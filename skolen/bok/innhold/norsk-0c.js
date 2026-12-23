@@ -58,7 +58,7 @@ return [
     { f: ordslange(["is", "sol", "log", "kanin", "nal"]), t: "En ordslange: is – sol – løk – kanin – nål. Hvert ord begynner med lyden det forrige sluttet på." },
     { gjor: "Lag ordslange i bilen eller på bussen. Den ene sier et ord. Den andre finner et ord som **begynner** med lyden det første **sluttet** med. Er det vanskelig? Ta dyr, mat og ting om hverandre, og hjelp hverandre.", navn: "Ordslange" }
   ], oppg: [
-    O(1, "Hvem **slutter** med sss, som i *is*? Sett ring.", rute(["gris", "sol", "saks", "eple", "bil", "hus"], { h: 220 }), "gris, saks og hus"),
+    O(1, "Hvem **slutter** med sss, som i *is*? Sett ring.", rute(["gris", "sol", "saks", "eple", "bil", "hus"], { h: 188 }), "gris, saks og hus"),
     O(2, "Hvem slutter med **samme lyd** som bildet i den gule ruta? Sett ring.", rader([["sol", "bil", "katt", "is"], ["tann", "sko", "kanin", "ost"], ["bok", "tre", "fly", "krok"]], { foran: true, h: 176 }), "bil, kanin, krok"),
     O(3, "Hvem slutter likt? Sett strek.", strek(["is", "ball", "stein", "hatt"], ["mann", "gris", "fot", "stol"]), "is – gris, ball – stol, stein – mann, hatt – fot"),
     O(4, "Hvem kommer etterpå i ordslangen? Hør på **slutten** av det første ordet, og finn det som **begynner** slik.", rader([["hus", "ball", "sko", "ku"], ["sol", "lampe", "sopp", "maane"], ["tann", "te", "eple", "nal"], ["bok", "bil", "kurv", "ost"]], { foran: true, h: 164 }), "sko, lampe, nål og kurv"),
@@ -71,7 +71,7 @@ return [
     { gjor: "- Syng «Bæ, bæ, lille lam» bare med **iii**. Så bare med **ooo**.\n- Si navnene deres med **aaa** på alle syngelydene. Una blir *Ana*, og Omar blir *Amar*.", navn: "Sangen som gikk i stykker" },
     { tenk: "Hva tror **du** Omar tenkte på? Prøv flere syngelyder mellom mmm og sss.", svar: "Det røper vi ikke ennå! Hvisk svaret til en voksen. I kapittel 6 får du vite om du hadde rett." }
   ], oppg: [
-    O(1, "Syng ordene. Hvem har **ooo** i midten, som i *sol*? Sett ring.", rute(["stol", "bil", "hatt", "krok"], { kol: 4, h: 270 }), "stol og krok"),
+    O(1, "Syng ordene. Hvem har **ooo** i midten, som i *sol*? Sett ring.", rute(["stol", "bil", "hatt", "krok"], { kol: 4, h: 226 }), "stol og krok"),
     O(2, "Hvem har **iii** i midten, som i *bil*? Sett ring.", rute(["gris", "sol", "pil", "hus", "ris", "saks"]), "gris, pil og ris"),
     O(3, "Hvem har **samme lyd** i midten? Syng dem! Sett strek.", strek(["bil", "bok", "hus", "nal"], ["stol", "baat", "gris", "bur"]), "bil – gris, bok – stol, hus – bur, nål – båt"),
     O(4, "Én i hver rad har en **annen** lyd i midten. Sett kryss.", rader([["sol", "krok", "bil", "fot"], ["gris", "pil", "ris", "bur"], ["baat", "nal", "hus", "skaal"]], { h: 176 }), "bil, bur og hus"),

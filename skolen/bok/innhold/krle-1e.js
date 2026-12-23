@@ -120,7 +120,7 @@ return [
     O(2, "Er alle like mye verdt? Sett kryss.", jaNei([["👶", "En baby"], ["🧓", "En som er gammel"], ["🥇", "En som vinner"], ["🐌", "En som kommer sist"]]), "Ja på alle fire. Ingen er mer verdt enn andre."),
     O(3, "Jonas er **uenig** med Mira. Hvilken måte å si det på er best? Sett ring rundt.", snakkis([["jonas", "Det var dumt sagt!"], ["jonas", "Jeg tenker noe annet,\nfordi …"], ["jonas", "Haha! Tror du det?"]], 262), "Den i midten. Da får Mira vite hvorfor, og de kan snakke videre."),
     O(4, "Lag tre egne undrekort. Skriv eller tegn på dem.", ark(1000, 280, [0, 1, 2].map(i => `<rect x="${10 + i * 331}" y="8" width="318" height="264" rx="16" fill="#fff" ${st(2.6)} stroke-dasharray="10 7"/>`).join(""), "Tre tomme kort"), "Et godt undrespørsmål kan ikke svares med bare «ja» eller «nei» eller et tall."),
-    O(5, "Undre deg sammen med to andre. Hvem sa hva? Var det noen som **ombestemte seg**?", "", "For eksempel: «Mira trodde at ingen eier månen. Da sa Omar at alle eier den sammen, og da ombestemte Mira seg.»", { linjer: 3 })
+    O(5, "Undre deg sammen med to andre. Hvem sa hva? Var det noen som **ombestemte seg**?", "", "For eksempel: «Mira trodde at ingen eier månen. Da sa Omar at alle eier den sammen, og da ombestemte Mira seg.»", { linjer: 2 })
   ] },
   { navn: "Din egen lykt", km: "KM14588 KM14592", inn: [
     "Hvem skal ha lykta i sommer? Klassen sitter i ring og tenker. Da begynner Una å smile. «Hvem er det som har *sett* på den hele året?» sier hun.\n\nAlle snur seg mot vannet. Selma ser bak seg. Der er det ingen. «Meg?» sier Selma. «Men jeg har ikke noe vindu!» «Da får du ha den på hodet», sier Leo.\n\nSelma er stille en hel stund. Det har aldri hendt før.",

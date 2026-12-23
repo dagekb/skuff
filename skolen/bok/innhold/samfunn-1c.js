@@ -81,7 +81,7 @@ const leobilde = () => serie([
   (b, h) => rekt(0, 0, b, h, "#e3f1fa") + G(b / 2 - 70, h - 20, 1, nettbrett(250, 290, rekt(-130, -290, 260, 290, "#fff3d6") + G(0, -120, 2.4, isnese()))) + G(414, h - 26, 1.4, pp("mira", { munn: "smil", se: -2 })) + boble(300, 14, 190, 80, "Skal jeg vise\nalle sammen?", { til: [60, 34], s: 25 }),
   (b, h) => rekt(0, 0, b, h, "#fbe4e0") + rekt(0, h - 56, b, 56, "#d9c7b0") + G(130, h - 26, 1.4, pp("mira", { munn: "o", se: 2 })) + G(350, h - 26, 1.4, pp("leo", { munn: "rolig", h: [44, -90] })) + boble(12, 12, 226, 56, "Er det greit?", { til: [10, 32], s: 27 }) + boble(262, 12, 220, 56, "Nei, helst ikke.", { til: [0, 32], s: 26 }),
   (b, h) => rekt(0, 0, b, h, "#e9f6e6") + G(b / 2, h - 16, 1, nettbrett(330, 300, rekt(-170, -300, 340, 300, "#fff3d6") + G(-62, -106, 2.1, hodet("leo", { munn: "tunge" })) + G(66, -100, 2.1, hodet("mira", { munn: "tunge" })))) + EM(446, 100, "🗑️", 50) + EM(54, 100, "📸", 50),
-], { h: 350 });
+], { h: 330 });
 Object.assign(V, { hjelm, vestref, syklist, gangskilt, fareskilt, forbudt, gangelys, skolebygg, skolevei, kryss4, skiltrad, lysrad, refleks, landevei, rettigheter8, rettkort, barneombud, nodnummer, brannbil, politibil, ambulanse, arnefall, adressekort, livboye, vest, vannscene, brann4, isscene, livboyegammel, nettbrett, leobilde });
 const nummerhull = () => ark(1000, 220, [brannbil, politibil, ambulanse].map((b, i) => { const x = 5 + i * 333; return R(x, 5, 324, 210, "#f7f4ec", 16, 2) + G(x + 162, 104, .92, b()) + [["1", "1", ""], ["1", "1", ""], ["1", "1", ""]][i].map((c, j) => V.rute(x + 78 + j * 58, 128, 52, c, c ? "#f3f5fa" : "#fff")).join(""); }).join(""), "Brannbil, politibil og ambulanse med 1 1 og en tom rute");
 const tyv = () => G(0, 54, .64, P("M34 -96C74 -110 96 -66 78 -34C62 -18 34 -24 28 -44Z", "#b98a56", 3) + person({ hud: "#f0c9a4", haar: "#23232f", fris: "kort", genser: "#5b6078", stripe: "#23232f", bukse: "#23232f", sko: "#23232f" }, { munn: "rolig", se: -2, h: [32, -92], lue: "#23232f", over: P("M-28 -148Q0 -156 28 -148V-131Q0 -124 -28 -131Z", "#23232f", 1.6) + C(-10, -139, 6, "#fff", 0) + C(9, -139, 6, "#fff", 0) + C(-12, -139, 2.8, S, 0) + C(7, -139, 2.8, S, 0) }));
@@ -175,7 +175,7 @@ return [
     O(5, "Tegn veien din til skolen. Sett et rødt kryss der du må passe ekstra godt på.", tegn(270), "Snakk om tegningen: Hvorfor er det vanskelig akkurat der? Hva gjør du for å være trygg?"),
   ] },
 { navn: "Bilder, spill og nett", ferd: ["sf1-skjerm"], antall: 0, km: "KM14726", inn: [
-    "Mira har lånt telefonen til pappa. Hun tar et bilde av Leo akkurat idet han får is på nesa. Det er så morsomt at hun vil sende det til alle.",
+    "Mira låner telefonen til pappa og tar et bilde av Leo med is på nesa. Hun vil sende det til alle!",
     { f: leobilde().f, t: "Fortell historien. Hva gjorde Mira til slutt?" },
     { regel: "**Spør alltid først.** Den som er på bildet, bestemmer om det kan vises til andre. Sier den nei, sletter du bildet.", navn: "Spør først" },
     "Et bilde som er sendt, kan være vanskelig å få tilbake. Noen kan ha lagret det eller sendt det videre. Omtrent som når du heller vann ut av et glass.",

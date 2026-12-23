@@ -37,7 +37,7 @@ const roboddyr = () => scene(1000, 960, bg(1000, 960, "#fff", "#fff", 380) + omr
 // Ordbitene («s-k-o») skal aldri deles ved linjeskift: et usynlig tegn etter bindestreken holder dem sammen
 const samlet = o => typeof o === "string" ? o.replace(/([a-zæøå])-(?=[a-zæøå])/gi, "$1-\u2060") : Array.isArray(o) ? o.map(samlet) : o && typeof o === "object" ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, /^(f|ferd|km|grad|antall)$/.test(k) ? v : samlet(v)])) : o;
 
-return (x => x)([
+return samlet([
 { navn: "Lange navn og rare navn", f: samling(), laer: ["å klappe ord i biter, som kalles stavelser", "å forstå robotspråk", "å finne ord som rimer", "å si vers og lage dine egne", "å sette sammen to ord til ett"], inn: [], del: [
   { navn: "Klapp navnet", ferd: ["l0-stavelser"], antall: 0, km: "KM14145", inn: [
     { les: "Et altfor langt navn", av: "Historien om katten, del 5", tekst: "«Katten må ha et navn!» sier Leo. «Jeg har et. **Kaptein Støvelkatt Regnvær Mjausen!**»\n\nBarna klapper. Kap-tein Stø-vel-katt Regn-vær Mjau-sen. Ni klapp!\n\nNå er det mat. Leo står med skåla og roper så høyt han kan:\n\n«Kaptein! Støvelkatt! Regnvær! Mjausen! Kom og spis!»\n\nMen før han er ferdig med å rope, har katten spist opp. Og sovnet." },
@@ -102,8 +102,8 @@ return (x => x)([
   ], oppg: [
     O(1, "Sett sammen de to ordene. Hva blir det? Sett ring.", ordtog([["fot", "ball", "ballong", "fotball", "sokk"], ["regn", "bue", "paraply", "sol", "regnbue"], ["sno", "ball", "snoball", "snomann", "ball"]]), "fotball, regnbue, snøball"),
     O(2, "Finn de to som blir **ett** ord sammen. Sett strek.", strek(["tann", "regn", "hund", "sno"], ["bue", "mann", "kost", "hus"], { h: 122 }), "tann – kost, regn – bue, hund – hus, snø – mann"),
-    O(3, "Hvilke **to** bilder gjemmer seg i ordet? Sett ring rundt begge.", rader([["tannkost", "katt", "tann", "kost", "ku"], ["hundehus", "hus", "and", "stol", "hund"], ["snomann", "sol", "sno", "sko", "mann"]], { foran: true, h: 150 }), "tann og kost, hund og hus, snø og mann"),
-    O(4, "Ta bort en bit! Hva blir igjen? Sett ring.\n\n1. Si *fotball*. Ta bort *fot*.\n2. Si *tannkost*. Ta bort *kost*.\n3. Si *regnbue*. Ta bort *bue*.", rader([["fotball", "fot", "ball", "kopp"], ["tannkost", "tann", "sag", "kost"], ["regnbue", "bue", "rev", "regn"]], { foran: true, h: 170 }), "ball, tann, regn"),
+    O(3, "Hvilke **to** bilder gjemmer seg i ordet? Sett ring rundt begge.", rader([["tannkost", "katt", "tann", "kost", "ku"], ["hundehus", "hus", "and", "stol", "hund"], ["snomann", "sol", "sno", "sko", "mann"]], { foran: true, h: 140 }), "tann og kost, hund og hus, snø og mann"),
+    O(4, "Ta bort en bit! Hva blir igjen? Sett ring.\n\n1. Si *fotball*. Ta bort *fot*.\n2. Si *tannkost*. Ta bort *kost*.\n3. Si *regnbue*. Ta bort *bue*.", rader([["fotball", "fot", "ball", "kopp"], ["tannkost", "tann", "sag", "kost"], ["regnbue", "bue", "rev", "regn"]], { foran: true, h: 144 }), "ball, tann, regn"),
     O(5, "Tegn noe som **ikke** finnes: en *kattebil*, en *fiskesko* eller en *ballonghund*. Eller finn på et eget ord!", tegn(760), "Alt er riktig. Fortell hva det kan brukes til.")
   ] }
 ], sam: ["En *stavelse* er ett klapp: ba-nan.", "Robotspråk limer vi sammen: s-o-l blir *sol*.", "Ord som rimer, høres like ut på slutten: *katt* og *hatt*.", "Et vers har rytme, og ofte rim.", "To ord kan bli ett: *snø* + *mann* = *snømann*."] }

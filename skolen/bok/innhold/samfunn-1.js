@@ -264,11 +264,11 @@ return [
     O(2, "Hva kaller vi dem? Trekk strek.", kobl([["mora til far", "onkel"], ["broren til mor", "morfar"], ["faren til mor", "farmor"], ["søstera til far", "tante"]], [2, 0, 1, 3], { h: 84, s: 38 }), "Mora til far er farmor. Broren til mor er onkel. Faren til mor er morfar. Søstera til far er tante."),
     O(3, "Noen navn er blitt borte i treet til Mira. Hva skal stå i de tomme rutene? Si det, eller skriv det.", slektstre({ skjul: ["morfar", "farmor", "tante", "kusine"] }), "Øverst: morfar og farmor. I midten: tante. Nederst: kusine."),
     O(4, "To gåter fra Mira:\n- Hun er dattera til mormor, og hun er mora mi. Hvem er hun?\n- Han er sønnen til farfar, men han er ikke pappaen min. Hvem er han?", "", "Mamma, og onkel"),
-    O(4, "Tegn eller lim inn bilder av dem du vil ha i ditt tre. Skriv navn under, sammen med en voksen.", tomtTre(), "Treet ditt er ditt. Det er ikke farlig om noen ruter står tomme, eller om du trenger flere."),
+    O(4, "Tegn eller lim inn dem du vil ha i ditt tre. Skriv navnene.", tomtTre(), "Treet ditt er ditt. Det er ikke farlig om noen ruter står tomme, eller om du trenger flere."),
     O(5, "Mira og en gutt har samme mormor, men de er ikke søsken. Hva er gutten til Mira? Bruk treet hvis du vil.", "", "Han er fetteren til Mira. I treet er mammaen hans tanta til Mira, altså søstera til mamma."),
   ] },
   ],
-  sam: ["**Spørreord** hjelper deg å spørre: hvem, hva, hvor, når, hvordan og hvorfor.", "Du kan finne svar ved å se, spørre, lete og prøve.", "En **familie** er folk som tar vare på hverandre.", "Mormor er mora til mor. Farfar er faren til far.", "**Gåten:** Det gamle bildet er tatt foran naustet i Havna. Men hvem er på det?"] }
+  sam: ["**Spørreord** hjelper deg å spørre: hvem, hva, hvor, når, hvordan og hvorfor.", "Du kan finne svar ved å se, spørre, lete og prøve.", "En **familie** er folk som tar vare på hverandre.", "Mormor er mora til mor. Farfar er faren til far.", "**Gåten:** Hvem er på det gamle bildet fra naustet?"] }
 ]; });
 Object.assign(BOKER["samfunn-1"], { v, O });
 }

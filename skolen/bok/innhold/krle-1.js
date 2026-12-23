@@ -192,7 +192,7 @@ return [
     O(2, "Hva kan vi **telle eller måle**, og hva må vi **undre oss** over? Trekk strek til riktig rute.", boksene([["🪜", "Hvor mange trinn\ner det i trappa?"], ["💛", "Hva er\nå være glad i noen?"], ["🌡️", "Hvor varmt\ner vannet?"], ["🌍", "Hvorfor\nfinnes verden?"]], ["Tell eller mål", "Undre deg"], { h: 190 }), "Tell eller mål: trinnene i trappa og hvor varmt vannet er. Undre deg: hva det er å være glad i noen, og hvorfor verden finnes."),
     O(3, "Gjør setningen ferdig: «Jeg vil helst være en …, **fordi** …»", bilder([["🐟", ""], ["🐦", ""], ["🐈", ""], ["🌳", ""]], { h: 160 }), "For eksempel: «Jeg vil helst være et tre, fordi da kan fuglene bo hos meg.» Andre grunner er like gode.", { linjer: 1 }),
     O(4, "Kan man være modig og redd samtidig? Si hva du tror, og si **fordi**.", bilder([["🎢", ""], ["🧗", ""], ["🩹", ""]], { h: 150 }), "For eksempel: Ja, fordi den som er redd og prøver likevel, er modig. Den som ikke er redd, trenger ikke å være modig."),
-    O(5, "Finn på et stort spørsmål til lykta. Prøv det på to personer. Svarte de likt?", "", "For eksempel: «Hva er det motsatte av en hund?» eller «Kan man eie en stjerne?» Får du ulike svar med gode grunner, er det et godt undrespørsmål.", { linjer: 2 })
+    O(5, "Finn på et stort spørsmål til lykta. Prøv det på to personer. Svarte de likt?", "", "For eksempel: «Hva er det motsatte av en hund?» eller «Kan man eie en stjerne?» Får du ulike svar med gode grunner, er det et godt undrespørsmål.", { linjer: 1 })
   ] },
   { navn: "Hva tror folk på?", km: "KM14595 KM14596", inn: [
     "Selma har fått høre om de store spørsmålene. Nå stikker Selma hodet opp ved brygga og roper: «Hva tror dere på?»",
@@ -247,7 +247,7 @@ return [
     { snakk: "Når var noen sist en god venn for deg? Hva gjorde de? Har du vært en god venn for noen denne uka?" }
   ], oppg: [
     O(1, "Hva gjør en god venn? Sett kryss.", jaNei([["👂", "Hører på deg"], ["🤫", "Ler av deg"], ["🧩", "Hjelper deg"], ["🙋", "Spør: «Vil du være med?»"]], { s: 36 }), "Ja, nei, ja og ja."),
-    O(2, "Bruk den gylne regelen. Trekk strek.", kobl([[["🧸", "Ingen skal ta\ntingene mine."], "Jeg spør før\njeg låner."], [["🩹", "Noen skal\ntrøste meg."], "Jeg trøster\nandre."], [["⚽", "Jeg vil være\nmed i leken."], "Jeg spør om\nandre vil være med."]], [1, 2, 0], { vb: 420 }), "Ingen skal ta tingene mine: Jeg spør før jeg låner. Noen skal trøste meg: Jeg trøster andre. Jeg vil være med: Jeg spør om andre vil være med."),
+    O(2, "Bruk den gylne regelen. Trekk strek.", kobl([[["🧸", "Ingen skal ta\ntingene mine."], "Jeg spør før\njeg låner."], [["🩹", "Noen skal\ntrøste meg."], "Jeg trøster\nandre."], [["⚽", "Jeg vil være\nmed i leken."], "Jeg spør om\nandre vil være med."]], [1, 2, 0], { vb: 420, h: 100 }), "Ingen skal ta tingene mine: Jeg spør før jeg låner. Noen skal trøste meg: Jeg trøster andre. Jeg vil være med: Jeg spør om andre vil være med."),
     O(3, "Tuva står alene ved huskene. Tegn hva som skjer i neste rute.", huske(), "For eksempel: Maja hopper av huska og sier «Nå er det din tur», eller alle finner på en ny lek sammen."),
     O(4, "Omar har bursdag. Selma vil gi ham sild. Hva kan Selma spørre om først?", "", "For eksempel: «Hva liker du?», «Hva ønsker du deg?» eller «Liker du sild?»", { linjer: 1 }),
     O(5, "Det er lett å være snill mot en du liker. Er det like lett når du er sint på noen? Hva kan du gjøre da?", "", "For eksempel: Nei, det er vanskeligere. Jeg kan gå litt bort, puste og vente med å snakke til jeg er roligere. Jeg kan også hente en voksen.")
@@ -267,7 +267,7 @@ return [
     O(1, "Hva kan du takke dem for? Trekk strek.", kobl([[["🚌", "bussjåføren"], "kjører oss\ntil skolen"], [["🧹", "renholderen"], "gjør det rent\netter oss"], [["🍲", "kokken"], "lager maten"]], [1, 2, 0], { h: 108 }), "Bussjåføren kjører oss til skolen. Renholderen gjør det rent etter oss. Kokken lager maten."),
     O(2, "Hva kom først? Skriv 1, 2, 3 og 4 i rutene.", kort([[glassrute(3), ""], [glassrute(0), ""], [glassrute(5), ""], [glassrute(1), ""]], { h: 250, bs: 1.5, rute: true }), "3, 1, 4, 2. Leo løper, glasset knuser, han sier unnskyld, og lykta får en rød rute."),
     O(3, "Hvem sier et **ekte** unnskyld? Sett ring rundt.", V().snakkis([["maja", "Unnskyld, men\ndet var din feil!"], ["elias", "Unnskyld. Jeg dyttet.\nEr det vondt?"], ["nora", "Unnskyld, unnskyld,\nunnskyld! Ha det!"]]), "Den i midten. Han sier hva han gjorde, og spør hvordan det går."),
-    O(4, "Leo har dyttet Mira i køen. Hva kan han si, og hva kan han gjøre?", "", "For eksempel: «Unnskyld. Jeg dyttet deg.» Så kan han spørre om det går bra, la henne gå foran og passe på neste gang.", { linjer: 2 }),
+    O(4, "Leo har dyttet Mira i køen. Hva kan han si, og hva kan han gjøre?", "", "For eksempel: «Unnskyld. Jeg dyttet deg.» Så kan han spørre om det går bra, la henne gå foran og passe på neste gang.", { linjer: 1 }),
     O(5, "Mira har fått et unnskyld, men hun er fortsatt lei seg. Må hun si «det går bra»? Hvorfor eller hvorfor ikke?", "", "For eksempel: Nei, for det er ikke sant ennå. Hun kan si «Takk for at du sa det. Jeg er litt lei meg fortsatt.»")
   ] },
   { navn: "Nok til alle", km: "KM14593 KM14587", inn: [

@@ -154,7 +154,8 @@ bok("norsk-2", {
     "En konsonant for mye eller for lite kan gi et helt nytt ord. Se her:",
     { f: tvillinger([["bake", "🥐", "bakke", () => P("M-46 34Q-20 -30 10 -34T46 34Z", "#8fc487") + P("M-30 14L-12 -18", "none", 3)], ["reke", "🦐", "rekke", () => ["leo", "una", "mira"].map((n, i) => G(-28 + i * 28, 38, .42, person(n))).join("")]]) },
     "Hvordan vet du hvilket ord du skal skrive? Les **hele setningen** først. Hva handler den om? Så sier du ordet høyt og hører om vokalen er lang eller kort.\n\nVi sier **takk** for maten. A-en er kort, så det må to k-er til. Skriver du «tak for maten», ser den som leser for seg et tak med pølser på.",
-    { les: "Takk for taket", dikt: true, tekst: "Takk for tak når regnet plasker.\nTakk for saft på store flasker.\nTakk for hatt, og takk for sokk.\nTakk for suppe. Takk til kokk!\n\nTakk for natt, og takk for drøm.\nTakk for lys, og takk for strøm.\nTakk for alt som er litt bra.\nTakk til deg som sier: Ja!", f: kveld() },
+    { f: kveld() },
+    { les: "Takk for taket", dikt: true, tekst: "Takk for tak når regnet plasker.\nTakk for saft på store flasker.\nTakk for hatt, og takk for sokk.\nTakk for suppe. Takk til kokk!\n\nTakk for natt, og takk for drøm.\nTakk for lys, og takk for strøm.\nTakk for alt som er litt bra.\nTakk til deg som sier: Ja!" },
     { gjor: "Les verset høyt sammen. Den ene leser linjene, den andre sier bare ordet **takk** hver gang det kommer. Lag så to nye linjer som rimer. Hva vil du si takk for?", navn: "Les i kor" }
   ], oppg: [
     O(1, "Sett ring rundt ordet som passer.\n\na) Fuglen satt på et (tak / takk).\nb) Selma sa (tak / takk) for silda.\nc) K. skriver med en blå (pen / penn).", null, "a) tak, b) takk, c) penn"),

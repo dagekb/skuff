@@ -168,11 +168,11 @@ return { navn: "Fest på brygga", f: festen(), laer: ["hvilke tall som er tallve
     { grad: 5, sp: "Noen barn er på brygga. Så kommer to til. Nå er de **fem**. Hvor mange var der først?", svar: "Tre" }
   ] },
   { navn: "Letebilde: Festen", km: "KM13234 KM13229", antall: 0, inn: [{ f: letebilde() }, "Alle er kommet! Den **tiende** knappen er her også, og den har vært med på *hele* turen. Se nøye på alle, fra topp til tå."], oppg: [
-    { grad: 1, sp: "Finn kaptein Tora, trollet, reven, haren og bjørnen.", svar: "Tora står til venstre, og trollet til høyre. De tre dyrene står på rad under Tora." },
+    { grad: 1, sp: "Finn kaptein Tora, trollet, reven, haren og bjørnen.", svar: "Tora er til venstre, og trollet er til høyre. Dyrene står på rad under Tora." },
     { grad: 2, sp: "Tell på bildet. Skriv tallet.", f: celler([[ballong(), 1.1], [bolle(), 1], [gave(), .95], [G(0, 24, 1.3, mus()), 1]].map(([t, s]) => [G(0, 0, s, t), "rute"]), { kol: 4, h: 184 }), svar: "5 ballonger, 6 boller, 4 gaver og 3 mus" },
     { grad: 3, sp: "**To** av bollene blir spist. Hvor mange er igjen?", svar: "Fire boller" },
     { grad: 4, sp: "Hvor mange vinduer på Tia er tomme? Hvor mange er det noen i?", svar: "Fire er tomme, og i seks er det noen." },
-    { grad: 5, sp: "Hvor er den tiende knappen?", svar: "På lua til Selma! Til den voksne: La barnet oppdage det selv. Se så på neste side." }
+    { grad: 5, sp: "Hvor er den tiende knappen?", svar: "På lua til Selma! Til den voksne: La barnet finne den selv." }
   ] },
   { navn: "Den tiende knappen", km: "KM13229 KM13230", antall: 0, inn: [
     { les: "Alle ser på Selma", f: funnet(), tekst: "«Selma,» sier Una sakte. «Hva er det du har på lua?»\n\n«En dusk,» sier Selma.\n\n«Under dusken.»\n\nSelma tar av seg lua. Der sitter det en knapp. Den er rund og gul, og den har fire hull.\n\n«Åååå,» sier Selma. «Den har jeg jo ikke *sett*. Den satt jo på hodet mitt!»\n\nKaptein Tora syr den fast og knepper hele frakken. Så teller alle, så det høres helt til Trollfjellet: én, to, tre, fire, fem, seks, sju, åtte, ni …\n\n«TI!» roper Selma. «Ti er *akkurat* mange nok.»" },
@@ -180,7 +180,7 @@ return { navn: "Fest på brygga", f: festen(), laer: ["hvilke tall som er tallve
   ], oppg: [
     { grad: 1, sp: "Fargelegg den siste knappen! Tell alle knappene høyt.", f: frakkfig(9, 1), svar: "Ti. Ingen mangler." },
     { grad: 2, sp: "Bla tilbake til bildet der vinden kommer. Var knappen på lua alt da?", svar: "Ja, helt fra starten." },
-    { grad: 3, sp: "Tell ned fra ti til null, slik kapteinen gjør når Tia skal ut.", svar: "Ti, ni, åtte … to, én, null. TUUUT!" },
+    { grad: 3, sp: "Tell ned fra ti til null, slik kapteinen gjør når Tia skal ut.", svar: "Ti, ni, åtte … én, null!" },
     { grad: 4, sp: "Se på det aller første bildet i kapittel 1. Der har Selma *ingen* knapp på lua. Hvorfor ikke?", svar: "Vinden har ikke kommet. Alle ti sitter på frakken." },
     { grad: 5, sp: "Hva mister kapteinen neste gang? Finn på en ny historie, og tegn den.", f: ark(1000, 760, R(8, 8, 984, 744, HV, 22, 3)), svar: "Fortell historien til noen." },
     { grad: 5, sp: "Skriv navnet ditt på diplomet.", f: diplom(), bred: true, svar: "Gratulerer!" }

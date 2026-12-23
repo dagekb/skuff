@@ -59,7 +59,7 @@ return [
     O(5, "Tiden **12:21** er lik når du leser den baklengs. Finn minst fire andre tider som er slik. Hvorfor kan det ikke stå 06:60?", ark(1000, 104, [0, 1, 2, 3].map(i => dig(34 + i * 250, 8, "", 180)).join(""), "Fire tomme digitale klokker"), "For eksempel 01:10, 02:20, 03:30, 04:40, 05:50, 10:01, 11:11, 13:31, 14:41, 15:51, 20:02, 21:12, 22:22 og 23:32. Minuttene går bare til 59.")
   ] },
   { navn: "Dager, måneder og årstider", ferd: ["m2-kalender"], antall: 1, km: "KM13238", inn: [
-    "Uka har **sju dager**. Etter søndag begynner en ny uke, og da er det mandag igjen.",
+    "Uka har **sju dager**. Lørdag og søndag er *helg*. Etter søndag begynner en ny uke, og da er det mandag igjen.",
     { f: uke(["mandag", "tirsdag", "onsdag", "torsdag", "fredag", "lørdag", "søndag"]) },
     { regel: "Om **7 dager** er det samme ukedag.\n\nEr det tirsdag i dag, er det tirsdag om 7 dager, om 14 dager og om 21 dager.", navn: "En uke fram" },
     { feil: "I dag er det mandag. «Om to dager er det tirsdag,» sier Selma. «Mandag, tirsdag. Det er to!»", rett: "Dagen i dag skal ikke telles med. Tell **hoppene**: Ett hopp til tirsdag, to hopp til onsdag. Om to dager er det **onsdag**." },

@@ -346,7 +346,7 @@ return { navn: "Om bord i Tia", f: gangen(), laer: ["å kjenne igjen tallene fra
     "Se på **null**. Tallerkenen er tom! Null betyr *ingen*. Bak dør nummer null er det bare et tomt skap.",
     { feil: "Selma sier at 6 og 9 er samme tall, bare at det ene står på hodet.", rett: "De ligner, men 6 er **seks** og har ringen **nederst**. 9 er **ni** og har ringen **øverst**.", navn: "Oi, Selma!", f: ark(620, 200, sif(6, 120, 30, 1.4, "tykk", FA.gul) + sif(9, 500, 30, 1.4, "tykk", FA.bla) + Per("selma", 310, 196, .92, { munn: "skeptisk", hale: false }), "Selma mellom tallet 6 og tallet 9", 400) },
     { gjor: "Gå på talljakt! Se på klokka, telefonen, ytterdøra, bilene, skoene og melkekartongen. Hvilke tall finner du? Hvilket tall finner du flest ganger?", navn: "Talljakt" },
-    { snakk: "Hvor gammel er du? Vis det med fingrene. Bla til siden i boka som har samme tall nederst! Hvilket tall liker du best?" }
+    { snakk: "Hvilket tall fra 0 til 10 synes du er finest? Hvilket ser rarest ut? Finn yndlingstallet ditt et sted hjemme!" }
   ], oppg: [
     { grad: 1, sp: "Finn alle treerne: 3. Sett ring rundt dem. Hvor mange er det?", f: ark(1000, 268, spredt([[3, 90, 62], [5, 230, 80], [8, 370, 56], [3, 500, 80], [2, 640, 62], [3, 780, 76], [6, 915, 62], [7, 150, 206], [3, 300, 216], [9, 450, 204], [0, 590, 216], [3, 730, 212], [4, 880, 206]])), svar: "Fem" },
     { grad: 2, sp: "Hva hører sammen? Trekk strek fra tallet til bildet.", f: strek([4, 6, 2, 3].map(tall), [[ball(), 2], [koffert(), 4], [paraply(), 3], [egg(), 6]].map(([t, n]) => gr(t, n, { s: .68 })), { h: 420, bunn: 84 }), svar: "4 – kofferter, 6 – egg, 2 – baller, 3 – paraplyer" },
