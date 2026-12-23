@@ -44,7 +44,7 @@
 .b-gjor{border:1.5px solid var(--f)}.b-gjor h5{color:var(--fs)}
 .b-tenk{display:flex;align-items:baseline;gap:.6em;margin:1em 0;break-inside:avoid}.b-tenk>div{flex:1}.b-tenk p:last-child{margin-bottom:.2em}
 .b-nr{font-family:var(--bhode);font-weight:700;color:var(--fs);flex:none;min-width:2.1em}
-.b-les{margin:1.3em 0;padding:1.1em 1.4em;background:color-mix(in srgb,#f0c46a 13%,var(--kort));border-radius:var(--br)}.b-les h4{margin-top:0!important;font-size:1.3em}.b-av{font-size:.88em;color:var(--svak)}.b-les>p,.b-dikt{max-width:36em}
+.b-les{margin:1.3em 0;padding:1.1em 1.4em;background:color-mix(in srgb,#f0c46a 13%,var(--kort));border-radius:var(--br)}.b-les h4{margin-top:0!important;font-size:1.3em}.b-av{font-size:.88em;color:var(--svak)}.b-les>p,.b-dikt{max-width:36em}.b-les{-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .b-tab{border-collapse:collapse;margin:0 auto;font-size:.93em;line-height:1.4;font-variant-numeric:tabular-nums lining-nums}.b-tab th{font-family:var(--bhode);text-align:left;font-weight:700;border-bottom:2px solid var(--f);padding:.35em .8em .35em 0;vertical-align:bottom}.b-tab td{border-bottom:1px solid var(--strek);padding:.4em .8em .4em 0;vertical-align:top}.b-tab tr{break-inside:avoid}
 
 .b-rad>div{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:0 1.2em;align-items:end}.b-rad>div>div{display:grid;grid-row:span 2;grid-template-rows:subgrid;align-items:end;margin-bottom:.9em}.b-rad>div>div>p{align-self:start}.b-rad>div>div>p{font-size:.84em;font-family:var(--bhode);font-weight:500;color:var(--svak);text-align:center;margin:.4em 0 0}@media screen and (max-width:640px){.b-rad>div{grid-template-columns:repeat(min(2,var(--n)),1fr)}}
@@ -92,7 +92,7 @@
 /* Forsiden: måles i sin egen bredde, så den er lik i bokhylla og på papir */
 .b-forside{container-type:inline-size;position:relative;aspect-ratio:210/297;overflow:hidden;background:var(--f);color:#fff}
 .b-monster{position:absolute;inset:0;width:100%;height:100%;color:#fff;opacity:.2}.b-forside.lek .b-monster{opacity:.26}
-.b-forf{position:absolute;left:12%;right:12%;bottom:11%;display:flex;justify-content:center;background:#fff;color:#1d1a2f;border-radius:4cqw;padding:3cqw}.b-forf .fig{max-height:78cqw!important;max-width:100%!important;width:100%}.b-forside:has(.b-forf) .b-monster{opacity:.13}
+.b-forf{position:absolute;left:12%;right:12%;bottom:11%;display:flex;justify-content:center;background:#fff;color:#1d1a2f;border-radius:4cqw;padding:3cqw}.b-forf .fig{max-height:var(--fh,78cqw)!important;max-width:100%!important;width:100%}.b-forside:has(.b-forf) .b-monster{opacity:.13}
 .b-tittel{position:absolute;left:8%;right:8%;top:6.5%}.b-tittel p{font-family:var(--bhode);font-weight:600;font-size:4.3cqw;margin:0;line-height:1.3}.b-tittel h1{font-family:var(--bhode);font-weight:850;font-size:17cqw;line-height:.95;letter-spacing:-.025em;margin:2cqw 0 2.4cqw;color:#fff;text-wrap:balance}.b-forside.lek .b-tittel h1{letter-spacing:-.005em;font-weight:800}.b-tittel .b-under{font-weight:500;font-size:5cqw;max-width:75%}
 .b-forside .b-merke{position:absolute;left:8%;bottom:4%;margin:0;font:600 3.1cqw var(--bhode)}
 
@@ -106,7 +106,7 @@
   .bok.lek{--bs:13.5pt;line-height:1.55}.bok.lek[data-trinn="2"]{--bs:15pt}.bok.lek[data-trinn="0"],.bok.lek[data-trinn="1"]{--bs:17pt}.bok.toff{--bs:11.3pt}
   .b-cover,.b-baksiden{page:helside;break-after:page}.b-cover .b-forside{width:210.6mm;height:297mm;aspect-ratio:auto}.b-baksiden{width:210.6mm;height:297mm;background:var(--f);color:#fff;display:flex;align-items:center;break-before:page;break-after:auto}.b-baksiden>div{padding:0 28mm;font-size:1.15em;max-width:none}.b-baksiden .b-merke{margin-top:2em;font-family:var(--bhode);font-size:.85em}
   .b-foran,.b-bak{page:rolig;break-before:page}.b-kap{break-before:page}
-  .b-av{break-after:avoid}.lek .b-les{break-inside:avoid}.lek .b-les:has(>:nth-child(16)){break-inside:auto}
+  .b-av{break-after:avoid}.lek .b-les{break-inside:avoid}.lek .b-les:has(>:nth-child(16)){break-inside:auto}.lek .b-les>:is(:nth-child(-n+4),:nth-last-child(2),:nth-last-child(3)){break-after:avoid}
   .lek .p-valg.bilder,.lek .p-valg.mbilde{grid-template-columns:repeat(4,1fr);gap:.5em}.lek .p-valg:is(.bilder,.mbilde):has(>:last-child:nth-child(3)){grid-template-columns:repeat(3,1fr);max-width:80%}.lek .p-valg:is(.bilder,.mbilde):has(>:nth-child(5)){grid-template-columns:repeat(3,1fr);max-width:80%}.lek .p-valg .fig{max-height:6.2em}
   .b-del{break-before:auto}.b-del h3{break-after:avoid}
   .b-spalter{columns:2;column-gap:9mm}.b-spalter .bred{column-span:all}.b-spalter>.b-grad{margin:0}.b-spalter h5{margin-top:.7em}.b-samle{break-inside:avoid}.b-samle h5{margin-bottom:.45em}

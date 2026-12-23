@@ -23,8 +23,8 @@ const strand = () => scene(1000, 800, rekt(0, 0, 1000, 800, FA.himmel) + G(110, 
 
 /* ---------- Følelser ---------- */
 const FB = { leo: "#fff3d6", mira: "#e2f4ee", omar: "#e9f6e6", una: "#f1ecfa", kim: "#fdebdc", linh: "#fbe4e0", ella: "#fdf3e2", adam: "#e3f1fa", ahkku: "#e2f1f2", yasmin: "#fde8f0" };
-const fjesrute = (l, { kol = 4, h = 230, navn = true, s = 1.75 } = {}) => { const d = 1000 / kol; return ark(1000, Math.ceil(l.length / kol) * h, l.map(([n, f], i) => { const x = (i % kol) * d, y = Math.floor(i / kol) * h; return R(x + 5, y + 5, d - 10, h - 10, FB[n] || "#f7f4ec", 18, 2.2) + G(x + d / 2, y + (navn ? h * .44 : h * .52), s, fjes(n, f)) + (navn ? TX(x + d / 2, y + h - 24, FOLNAVN[f], { s: 32 }) : ""); }).join(""), "Ansikter som viser følelser" + (navn ? ": " + l.map(q => FOLNAVN[q[1]]).join(", ") : "")); };
-const folelsene = () => fjesrute([["leo", "glad"], ["mira", "lei"], ["omar", "sint"], ["una", "redd"], ["kim", "flau"], ["linh", "stolt"], ["ella", "over"], ["adam", "trott"]]);
+const fjesrute = (l, { kol = 4, h = 230, navn = true, s = 1.75 } = {}) => { const d = 1000 / kol; return ark(1000, Math.ceil(l.length / kol) * h, l.map(([n, f], i) => { const x = (i % kol) * d, y = Math.floor(i / kol) * h; return R(x + 5, y + 5, d - 10, h - 10, FB[n] || "#f7f4ec", 18, 2.2) + G(x + d / 2, y + (navn ? h * .43 : h * .52), navn ? s * .86 : s, fjes(n, f)) + (navn ? TX(x + d / 2, y + h - 24, FOLNAVN[f], { s: 32 }) : ""); }).join(""), "Ansikter som viser følelser" + (navn ? ": " + l.map(q => FOLNAVN[q[1]]).join(", ") : "")); };
+const folelsene = () => fjesrute([["leo", "glad"], ["mira", "lei"], ["omar", "sint"], ["una", "redd"], ["kim", "flau"], ["linh", "stolt"], ["ella", "over"], ["adam", "trott"]], { h: 204 });
 const kjennkropp = () => fig(1000, 600, G(500, 584, 3.1, pp("kim", { munn: "rolig", v: [-34, -62], h: [34, -62] })) + C(500, 392 - 44, 0, "none", 0) + G(500, 316, 1.5, P("M0 14C-22 -2 -16 -20 -4 -14L0 -9L4 -14C16 -20 22 -2 0 14Z", "#d8432a", 2.2)) + [[470, 384], [522, 396], [492, 412]].map(([x, y], i) => G(x, y, 1, P("M0 0C-14 -16 -22 -4 -12 2C-18 12 -4 12 0 2C4 12 18 12 12 2C22 -4 14 -16 0 0Z", ["#ffc93c", "#ff8fb3", "#7cc4f0"][i], 1.8))).join("")
   + [[60, 80, "Kinnene blir varme", 452, 176, "#fbe4e0"], [60, 236, "Hjertet dunker", 478, 314, "#fbe4e0"], [60, 400, "Sommerfugler i magen", 464, 392, "#fff3d6"], [664, 176, "En klump i halsen", 514, 246, "#e3f1fa"], [664, 316, "Hendene knytter seg", 604, 392, "#fbe4e0"], [664, 470, "Beina skjelver", 536, 500, "#f1ecfa"]].map(([x, y, t, a, b, f]) => { const h = x < 400; return strek(`M${h ? x + 316 : x} ${y + 32}L${a} ${b}`, S, 2.6) + C(a, b, 5, S, 0) + R(x - 40, y, h ? 356 : 356, 64, f, 16, 2.4) + TX(x + 138, y + 42, t, { s: 29 }); }).join(""), "En kropp med steder der følelser kan kjennes: varme kinn, klump i halsen, hjerte som dunker, sommerfugler i magen, knyttede hender og bein som skjelver");
 const hjelper = () => [
@@ -38,8 +38,8 @@ const kosekropp = () => fig(1000, 460, [["Sint: rød", "#d8432a"], ["Lei seg: bl
 
 /* ---------- Kroppen ---------- */
 const merke = (l, X, Y, s, hoyre) => l.map(([t, a, b, y]) => { const x0 = hoyre ? X + 200 : X - 200; return strek(`M${hoyre ? x0 - 6 : x0 + 6} ${y - 10}L${X + a * s} ${Y + b * s}`, "#5b6078", 2.2) + C(X + a * s, Y + b * s, 4.5, S, 0) + TX(x0, y, t, { s: 32, a: hoyre ? "start" : "end" }); }).join("");
-const kroppsdeler = ({ navn = true } = {}) => fig(1000, 620, G(340, 596, 3.3, bad("leo", { munn: "smil", v: [-36, -62], h: [36, -62] })) + G(690, 596, 3.3, bad("una", { munn: "smil", v: [-36, -62], h: [36, -62] }, "#7a5bd0", true)) + strek("M336 372q4 5 8 0", S, 4)
-  + (navn ? merke([["hår", -14, -160, 60], ["øre", -27, -137, 132], ["skulder", -17, -104, 256], ["albue", -33, -80, 330], ["navle", 0, -68, 400], ["kne", -11, -34, 482], ["tær", -20, -4, 590]], 340, 596, 3.3, false) + merke([["øye", 9, -140, 80], ["nese", 0, -134, 152], ["hals", 2, -111, 224], ["mage", 6, -76, 316], ["hånd", 36, -62, 396], ["legg", 11, -22, 520], ["hæl", 9, -3, 596]], 690, 596, 3.3, true) : ""), "Leo og Una i badetøy med navn på kroppsdelene");
+const kroppsdeler = ({ navn = true } = {}) => fig(1000, 646, G(0, 26, 1, G(340, 596, 3.3, bad("leo", { munn: "smil", v: [-36, -62], h: [36, -62] })) + G(690, 596, 3.3, bad("una", { munn: "smil", v: [-36, -62], h: [36, -62] }, "#7a5bd0", true)) + strek("M336 372q4 5 8 0", S, 4)
+  + (navn ? merke([["hår", -14, -160, 60], ["øre", -27, -137, 132], ["skulder", -17, -104, 256], ["albue", -33, -80, 330], ["navle", 0, -68, 400], ["kne", -11, -26, 494], ["tær", -20, -4, 590]], 340, 596, 3.3, false) + merke([["øye", 9, -140, 80], ["nese", 0, -134, 152], ["hals", 2, -111, 224], ["mage", 6, -76, 316], ["hånd", 36, -62, 396], ["legg", 11, -22, 520], ["hæl", 9, -3, 596]], 690, 596, 3.3, true) : "")), "Leo og Una i badetøy med navn på kroppsdelene");
 const livslop = (rekke = [0, 1, 2, 3, 4, 5], tom = false) => { const l = [["baby", () => G(0, -4, 1.3, baby("#ffd98a", "#d7a172"))], ["2 år", () => G(0, 0, .82, person({ ...U.yasmin, fris: "luggbob" }, { munn: "ler" }))], ["6 år", () => G(0, 0, 1.12, person({ ...U.yasmin, genser: "#4caf50" }, { munn: "smil" }))], ["ungdom", () => G(0, 0, 1.04, person({ ...U.yasmin, voksen: true, genser: "#7a5bd0", bukse: "#3a3f55" }, { munn: "smil" }))], ["voksen", () => G(0, 0, 1.16, person({ ...U.yasmin, voksen: true, genser: "#d9573f", fris: "bob" }, { munn: "ler" }))], ["gammel", () => G(0, 0, 1.1, person({ ...U.yasmin, voksen: true, haar: "#d5d5dc", fris: "knute", briller: "#3c3a52", genser: "#2d7f86" }, { munn: "ler", h: [44, -70], over: strek("M46 -72L48 2M34 -78Q40 -90 48 -76", S, 7) + strek("M46 -72L48 2M34 -78Q40 -90 48 -76", "#c98f55", 3.6) }))]]; const d = 1000 / rekke.length; return ark(1000, tom ? 350 : 320, rekt(0, 268, 1000, 8, "#d9c7b0") + rekke.map((k, i) => G(d * (i + .5), 268, 1, l[k][1]()) + (tom ? R(d * (i + .5) - 28, 288, 56, 56, "#fff", 8, 2.4) : TX(d * (i + .5), 308, l[k][0], { s: 32 }))).join(""), tom ? "Bilder av den samme personen i ulike aldre, i feil rekkefølge" : "Den samme personen som baby, to år, seks år, ungdom, voksen og gammel"); };
 const flekkscene = () => scene(1000, 460, rekt(0, 0, 1000, 460, "#fdf0dc") + rekt(0, 384, 1000, 76, "#c79a6a") + strek("M0 384H1000", S, 2) + G(150, 230, 1.9, vindu(80, 70, "#f6c98a")) + G(860, 190, 1.4, bilderamme("🦌", 70, 56)) + G(700, 420, 1.62, pp("ahkku", { munn: "ler", v: [-50, -106], h: [48, -80] })) + G(326, 420, 1.62, G(0, -26, 1, pp("una", { sitt: true, munn: "o", oye: "stor", h: [42, -56] }))) + G(470, 420, 1.62, bord(280)) + `<g transform="translate(396 218) rotate(6) scale(.23)">${V.fotokort()}</g>` + G(600, 304, 1.4, P("M-34 0V-18C-34 -34 34 -34 34 -18V0Z", "#d99a52") + strek("M-14 -26l6 14M4 -28l6 14M20 -24l5 12", "#8a5c38", 3)) + G(520, 306, 1.1, P("M-14 0V-26H14V0Z", "#fff") + strek("M14 -20q12 2 0 14", S, 3)), "Una sitter ved kjøkkenbordet og ser fra bildet til áhkku");
 
@@ -137,6 +137,7 @@ return [
     "Noen ganger vises ikke følelsen i ansiktet. Da kan du spørre: «Hvordan har du det?»",
     { f: kjennkropp(), t: "Følelser kjennes i kroppen. Hvor kjenner du at du er sint? Hvor kjenner du at du gruer deg?" },
     "Du kan ha to følelser på en gang. Kim skal begynne på ny skole. Kim gleder seg til å få venner og gruer seg til å gå inn døra.",
+    "Noen ganger blir vi glad i en person på en helt egen måte. Magen kribler bare vi ser den vi tenker på. Da er vi **forelsket**. Du kan bli forelsket i ei jente eller en gutt, og det er helt greit å ikke være forelsket i noen.",
     { regel: "**Alle følelser er lov.** Det er lov å være sint. Det er ikke lov å slå, sparke eller ødelegge.", navn: "Husk" },
     "### Når følelsen er stor",
     { rad: hjelper().slice(0, 2) },
@@ -149,7 +150,7 @@ return [
     O(2, "Hvor i kroppen kjenner du følelsene? Fargelegg.", kosekropp(), "Det finnes ikke noe feil svar. Mange blir varme i ansiktet og hendene når de er sinte."),
     O(3, "Stemmer det? Sett kryss for ja eller nei.", jaNei([["", "Det er lov å være sint."], ["", "Det er lov å slå når du er sint."], ["", "Voksne kan bli redde."], ["", "Bare små barn gråter."]], { h: 84 }), "Ja, nei, ja, nei"),
     O(4, "Una skal sove hos Ella for første gang. Hun har to følelser på en gang. Sett ring rundt to ansikter, og fortell hvorfor Una føler det slik.", fjesrute([["una", "glad"], ["una", "redd"], ["una", "sint"], ["una", "over"], ["una", "trott"]], { kol: 5, navn: false, h: 190, s: 1.5 }), "For eksempel glad og redd. Una gleder seg til å leke, og hun gruer seg litt til å sove borte."),
-    O(5, "Tegn en gang du hadde en stor følelse. Hva hjalp deg?", tegn(340), "Fortell om tegningen til en du er trygg på. Det kan hjelpe å pusse tårene, få en klem, være alene litt eller snakke om det."),
+    O(5, "Tegn en gang du hadde en stor følelse. Hva hjalp deg?", tegn(280), "Fortell om tegningen til en du er trygg på. Det kan hjelpe å pusse tårene, få en klem, være alene litt eller snakke om det."),
   ] },
 { navn: "Kroppen vår", ferd: ["sf1-kropp"], antall: 0, km: "KM14727", inn: [
     "På stranda ser vi mange kropper. Noen er små, og noen er store. Noen har fregner, arr eller rynker. Noen har lys hud, og noen har mørk. Omar bruker rullestol på land og badering i vannet. Ingen kropper er helt like.",
@@ -158,12 +159,12 @@ return [
     "Noen deler av kroppen er **private**. Det er de delene badetøyet dekker. De heter **rumpe**, **vulva** og **penis**. De fleste jenter har vulva, og de fleste gutter har penis. Mange familier har egne ord også, som tiss. Det er vanlige kroppsdeler, akkurat som nese og tær. Derfor er det fint å vite hva de heter.",
     { regel: "Det er ikke lov å erte noen for kroppen deres.", navn: "Husk" },
     "### Fra baby til gammel",
-    "Du har ikke alltid vært seks år. En baby vokser i **livmora**, inni magen, i omtrent ni måneder. Der får den mat gjennom ei myk snor. Når babyen er født, trenger den ikke snora lenger, og den klippes av. Merket etter den har du ennå. Det er navlen!",
+    "Du har ikke alltid vært seks år. En baby blir til når en eggcelle fra en kvinne og en sædcelle fra en mann møtes. Så vokser babyen i **livmora**, inni magen, i omtrent ni måneder. Der får den mat gjennom ei myk snor. Når babyen er født, trenger den ikke snora lenger, og den klippes av. Merket etter den har du ennå. Det er navlen!",
     { f: livslop(), t: "Den samme personen på seks bilder. Kroppen forandrer seg hele livet." },
     { visste: "Hver finger har et eget mønster av streker. Ingen andre i verden har akkurat de fingeravtrykkene du har." },
     { les: "Flekken på haka", f: flekkscene(), tekst: "Una har lånt med seg det gamle bildet hjem. Hun ser på jenta i midten. Jenta har fletter, og på haka har hun en liten, mørk flekk.\n\nUna gnir på flekken. Den sitter fast. Det er en **føflekk**.\n\nÁhkku setter ferskt brød på bordet. Una ser på brødet. Så ser hun på haka til áhkku. Så ser hun på bildet.\n\n«Áhkku!» roper Una. «Det er deg!»\n\nÁhkku ler så brillene hopper. «Ja, det er meg. Jeg var sju år.»\n\n«Hvem er de to andre?»\n\n«Det sier jeg ikke», sier áhkku. «Dere er jo en klubb som finner ut ting. Finn det ut!»" },
   ], oppg: [
-    O(1, "Pek på deg selv: kne, albue, navle, skulder, hæl og hake. Så prøver dere fortere og fortere. Den som peker feil, må hoppe på ett bein.", "", "Se på tegningen av Leo og Una hvis dere er i tvil."),
+    O(1, "Pek på deg selv: kne, albue, navle, skulder, hæl og hake. Så prøver dere fortere og fortere. Den som peker feil, må lage et rart fjes.", "", "Se på tegningen av Leo og Una hvis dere er i tvil."),
     O(2, "Den samme personen, men rekkefølgen er feil. Skriv 1, 2, 3 og 4 i rutene. Begynn med den yngste.", livslop([3, 0, 5, 2], true), "3, 1, 4, 2"),
     O(3, "Er delen privat? Sett kryss.", jaNei([["", "nese"], ["", "rumpe"], ["", "kne"], ["", "vulva"], ["", "penis"]], { h: 74 }), "Nese: nei. Rumpe: ja. Kne: nei. Vulva: ja. Penis: ja."),
     O(4, "Finn to ting som er likt hos Leo og Omar, og to ting som er ulikt.", bilder([() => G(0, 118, 1.35, pp("leo", { munn: "ler" })), () => G(0, 106, 1.45, pp("omar", { munn: "smil" }))], { h: 270, s: 1 }), "Likt: for eksempel øyne, nese, ti fingre, og at begge smiler. Ulikt: håret, genseren, og at Omar bruker rullestol."),
@@ -174,16 +175,17 @@ return [
     { f: kile().f, t: "Yasmin kiler lillebror. Les bildene, og pek på hva som skjer." },
     { tenk: "Først lo Adam, og så sa han stopp. Hva gjorde Yasmin riktig?", svar: "Hun stoppet med en gang. Så fant hun på noe begge hadde lyst til. Det er lov å ombestemme seg, også når du nettopp lo." },
     "### Å si stopp",
-    { eks: "Slik sier du stopp så alle forstår det", f: stoppfig(), los: ["Se på den andre.", "Hold opp hånda.", "Si høyt og tydelig: «Stopp! Jeg vil ikke.»", "Slutter ikke den andre, går du til en voksen."] },
+    { f: stoppfig(), side: true },
+    "Slik sier du stopp så alle forstår det:\n- **Se** på den andre.\n- **Hold opp** hånda.\n- **Si** høyt og tydelig: «Stopp! Jeg vil ikke.»\n- Slutter ikke den andre, går du til en **voksen**.",
+    { les: "Farmor kommer på besøk", f: klemscene(), tekst: "Leo er glad i farmor. Men i dag vil ikke Leo ha klem. Han vet ikke hvorfor. Det er bare sånn.\n\nFarmor strekker ut armene. Leo stiller seg bak far.\n\n«Leo vil ikke klemme i dag», sier far.\n\nDet blir helt stille. Leo ser ned på skoene sine. Blir farmor lei seg nå?\n\n«Så fint at du sier fra», sier farmor. «Hva med å vinke?»\n\nLeo vinker. Farmor vinker med begge hendene, så kofferten faller i gulvet. Da ler de begge to." },
     "Noen sier nei uten ord. Da må vi se på kroppen.",
     { rad: kroppnei() },
     { regel: "Er du usikker, så **spør** først: «Vil du ha en klem?» Sier den andre nei, eller ingenting, lar du være.", navn: "Spør først" },
-    { les: "Farmor kommer på besøk", f: klemscene(), tekst: "Leo er glad i farmor. Men i dag vil ikke Leo ha klem. Han vet ikke hvorfor. Det er bare sånn.\n\nFarmor strekker ut armene. Leo stiller seg bak far.\n\n«Leo vil ikke klemme i dag», sier far.\n\nDet blir helt stille. Leo ser ned på skoene sine. Blir farmor lei seg nå?\n\n«Så fint at du sier fra», sier farmor. «Hva med å vinke?»\n\nLeo vinker. Farmor vinker med begge hendene, så kofferten faller i gulvet. Da ler de begge to." },
     "### Når en voksen må hjelpe",
     "Noen ganger må noen ta på kroppen din for å hjelpe deg. Legen må kanskje kjenne på magen. Tannlegen må se på tennene. En du er trygg på, må kanskje vaske deg. Da skal den voksne fortelle hva som skjer, og du kan be om en pause.",
-    "Men ingen skal ta på de private delene dine for moro, og ingen skal be deg ta på sine. Ingen skal ta bilder av dem heller. Det gjelder også folk du kjenner godt.",
+    "Men ingen skal ta på de private delene dine for moro, og ingen skal be deg ta på sine. Ingen skal ta bilder av dem heller. Det gjelder alle: voksne, større barn og folk du kjenner godt.",
     { rad: hemmelig() },
-    { regel: "Gjør noen noe med kroppen din som ikke er lov, er det **aldri din skyld**. Det er heller ikke din skyld om du ikke klarte å si nei. **Fortell det** til en voksen du er trygg på. Hører ikke den voksne etter, så fortell det til en til. Du kan også ringe Alarmtelefonen for barn og unge: **116 111**. Det er gratis.", navn: "Du kan alltid si fra" },
+    { regel: "Gjør noen noe med kroppen din som ikke er lov, er det **aldri din skyld**. Det er heller ikke din skyld om du ikke klarte å si nei. **Fortell det** til en voksen du er trygg på, også om du har lovet å ikke si det. Hører ikke den voksne etter, så fortell det til en til. Du kan også ringe Alarmtelefonen for barn og unge: **116 111**. Det er gratis, og noen svarer både dag og natt.", navn: "Du kan alltid si fra" },
     { f: notat([["1", "Jenta i midten er áhkku!", 1], ["1", "Hvem er gutten til venstre?"], ["1", "Hvem er jenta til høyre?"]]), t: "Nå vet klubben hvem den ene er." },
   ], oppg: [
     O(1, "Hvordan liker du å hilse? Sett ring rundt en eller flere. Prøv dem på hverandre. Husk å spørre først!", hilse(), "Du bestemmer. Du kan velge forskjellig fra dag til dag."),
@@ -203,11 +205,11 @@ return [
 { navn: "En god venn", ferd: ["sf1-venner"], antall: 0, km: "KM14722", inn: [
     "Omar snur det gamle bildet. Baksiden er full av rare streker, og øverst står det noe.",
     { f: fotobak(), t: "Baksiden av bildet" },
-    "«**Bestevenner!**» leser Una. «E er for Elle. Det er áhkku som heter Elle!» Men hvem er A? Hvem er G? Og hva er alle strekene?",
+    "«**Bestevenner!**» leser Una. «E er for Elle. Áhkku heter Elle!» Men hvem er A og G? Og hva er alle strekene?",
     "De tre på bildet var bestevenner. Hva gjør egentlig en god venn?",
+    "Venner trenger ikke være like gamle. Leo og Arne er venner fordi begge liker å fiske. Noen har mange venner, og noen har én.",
     { rad: venn4().slice(0, 2) },
     { rad: venn4().slice(2) },
-    "Venner trenger ikke være like gamle. Leo og naboen Arne er venner fordi begge liker å fiske. Noen har mange venner, og noen har én.",
     { les: "Kim ved gjerdet", f: kimserie(), tekst: "Kim er ny i Havnegata. Kim står ved gjerdet og later som om gjerdet er veldig spennende.\n\nOmar ser det. Han husker selv hvordan det var å være ny. Man vet ikke hva de andre heter, og man vet ikke hvor man skal gjøre av hendene.\n\nOmar triller bort. «Vil du være med?» spør han. «Vi mangler en i mål.»\n\n«Jeg er ikke så god», sier Kim.\n\n«Ikke jeg heller», sier Omar. «Det er derfor vi mangler en.»\n\nOm kvelden forteller Una om det hjemme. Áhkku smiler for seg selv. «Vil du være med? Det var akkurat det A sa til meg», sier hun. «Den dagen jeg flyttet hit.»" },
     { regel: "«**Vil du være med?**» Det er fire små ord, og de kan redde en hel dag.", navn: "Et godt spørsmål" },
     { eks: "Leo har sølt saft på tegninga til Una. Hvordan kan Leo si unnskyld på en god måte?", los: ["Stoppe, og se på Una. Hun er lei seg.", "Si det som det er: «Unnskyld. Det var jeg som sølte.»", "Spørre: «Hva kan jeg gjøre?»", "Gi Una tid. Hun kan være lei seg litt til, selv om Leo har sagt unnskyld."] },
@@ -217,7 +219,7 @@ return [
   ], oppg: [
     O(1, "Hvem er gode venner her? Sett ring rundt to bilder.", vennval(), "Bilde 1, der to spiller ball, og bilde 3, der den ene trøster"),
     O(2, "Leo vil være med på en lek. Hva er lurt å si? Sett ring rundt to.", V.parvalg([["", ["Kan jeg være med?", "Flytt dere!"]], ["", ["Den leken er dum.", "Hva leker dere?"]]], { h: 96, s: 36 }), "«Kan jeg være med?» og «Hva leker dere?»"),
-    O(2, "Tegn deg selv og en venn. Hva liker dere å gjøre sammen?", tegn(320), "Vennen kan være gammel eller ung, et søsken, en katt eller en du skulle ønske du ble kjent med."),
+    O(2, "Tegn deg selv og en venn. Hva liker dere å gjøre sammen?", tegn(420), "Vennen kan være gammel eller ung, et søsken, en katt eller en du skulle ønske du ble kjent med."),
     O(3, "Er det mobbing? Sett kryss.", jaNei([["", "To vil ha den samme spaden."], ["", "Noen erter Per hver dag."], ["", "Ingen svarer Ida. Uke etter uke."], ["", "Una og Mira krangler én gang."]], { h: 84, s: 36 }), "Nei, ja, ja, nei"),
     O(4, "Hva tror du har hendt her? Hvordan har gutten det? Una står og ser på. Hva kan Una gjøre?", luekrangel(), "Noen har tatt lua, og gutten får ikke tak i den. Han er lei seg. Una kan si stopp, gå bort til ham og hente en voksen."),
     O(5, "Leo er seks år, og Arne er nesten sytti. Kan de være gode venner? Hva kan Leo lære av Arne, og hva kan Arne lære av Leo?", "", "Ja. Arne kan for eksempel lære bort å fiske og fortelle om gamle dager. Leo kan lære bort nye leker og vitser."),
@@ -225,15 +227,16 @@ return [
 { navn: "Enig og uenig", ferd: ["sf1-uenig"], antall: 0, km: "KM14721 KM14722", inn: [
     "Selma har fått en benk til brygga. Den er ikke malt ennå. Hvilken farge skal den ha?",
     { f: farger4() },
-    "Barna er **uenige**. De mener forskjellige ting, og det er helt greit. Du kan være uenig med noen og være god venn med dem samtidig.",
+    "Barna er **uenige**. De mener forskjellige ting, og det er helt greit. Du kan godt være uenig med en god venn.",
     "Vi mener forskjellig fordi vi er forskjellige og har opplevd forskjellige ting. Ella elsker hunder, for hun er vokst opp med en. Leo ble en gang skremt av en hund og går over på andre siden av veien. Begge har en grunn.",
-    { tab: [["Dette er sant", "Dette er noe vi synes"], ["Benken er laget av tre.", "Benken blir finest i gult."], ["Vann er vått.", "Det er gøy å bade."], ["Du kan sjekke det.", "Folk svarer forskjellig."]], t: "Noe kan vi sjekke. Annet må hver og en finne ut selv." },
     "### Fire måter å bli enige på",
     { rad: enige().slice(0, 2) },
     { rad: enige().slice(2) },
     { eks: "Alle i Havnegata får legge én stein i bøtta med fargen sin. Hvilken farge blir det?", f: stemmebord(), los: ["Tell steinene: 9 i gul, 6 i blå og 5 i rød.", "Finn det største tallet. Det er 9.", "Benken blir **gul**."] },
     { les: "Den blå fisken", f: benkscene(), tekst: "Mira ville ha blå. Nå står benken der, gul som en banan.\n\n«Det er dumt», sier Mira og setter seg på gulvet i naustet.\n\n«Men alle fikk stemme», sier Omar.\n\n«Jeg vet det. Jeg er skuffet likevel!»\n\nSelma legger seg ned ved siden av. En stund sier ingen noe.\n\n«Hva om det var en *liten* ting på benken som var blå?» spør Selma til slutt.\n\nMira tenker lenge. Så går de ut og spør de andre. Alle rekker opp hånda.\n\nNå har brygga i Havna en gul benk med en blå fisk. Mira sitter alltid rett ved fisken." },
     { tenk: "Mira sa: «Jeg er skuffet likevel!» Er det lov å være skuffet når alle har stemt? Hva gjorde Selma som hjalp?", svar: "Ja, det er lov. Selma satt der sammen med Mira først, uten å mase. Så fant de på noe alle kunne si ja til." },
+    "### Sant, eller noe vi synes?",
+    { tab: [["Dette er sant", "Dette er noe vi synes"], ["Benken er laget av tre.", "Benken blir finest i gult."], ["Vann er vått.", "Det er gøy å bade."], ["Du kan sjekke det.", "Folk svarer forskjellig."]], t: "Noe kan vi sjekke. Annet må hver og en finne ut selv." },
   ], oppg: [
     O(1, "Se på bildet av benken og barna. Hvem er enige? Sett ring rundt de to.", bilder([hd("leo"), hd("mira"), hd("omar"), hd("una")], { h: 170 }), "Leo og Una. Begge vil ha gul."),
     O(2, "Hvilken is er best? Spør fem personer. Sett én strek for hver person. Hvilken smak vant?", istabell(), "Tell strekene. Smaken med flest streker vant. Fikk to smaker like mange, må dere finne en løsning."),

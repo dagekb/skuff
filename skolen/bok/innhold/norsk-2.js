@@ -62,7 +62,7 @@ const brevdeler = () => fig(1000, 520, R(5, 5, 700, 510, "#fffdf2", 10, 3) + ["H
 
 bok("norsk-2", {
   navn: "Norsk 2", under: "Hvem er K.?", fag: ["lesing", "skriving"], trinn: 2, sett: ["norsk-2"], tegn: ["folk"],
-  om: "En morgen står det en grønn postkasse på brygga. I den ligger det et brev fra ei øy langt ute i havet, og det er bare skrevet under med én bokstav: **K.**\n\nHvem er K.? Leo, Mira, Omar og Una vil finne det ut. Selma vet svaret, men Selma er blitt postsel, og en postsel røper ingenting.\n\nInni boka finner du åtte brev, over førti små og litt større tekster, gåter, vitser, dikt, fakta, et kart og en møtebok for bokstaver som aldri sier noe. Du leser, du leter etter spor, og du svarer med dine egne ord. Når boka er slutt, har du lært å lese lange tekster og å skrive dine egne.",
+  om: "En morgen står det en grønn postkasse på brygga. I den ligger det et brev fra ei øy langt ute i havet, og det er bare skrevet under med én bokstav: **K.**\n\nHvem er K.? Leo, Mira, Omar og Una vil finne det ut. Selma vet svaret, men Selma er blitt postsel, og en postsel røper ingenting.\n\nInni boka finner du åtte brev, over femti små og litt større tekster, gåter, vitser, dikt, fakta, et kart og en møtebok for bokstaver som aldri sier noe. Du leser, du leter etter spor, og du svarer med dine egne ord. Når boka er slutt, har du lært å lese lange tekster og å skrive dine egne.",
   bruk: "I denne boka skal barnet lese mer og mer selv.\n\n**De gule rutene** er tekster barnet leser. De er korte i starten og lange på slutten. Er en tekst for lang, kan dere lese annenhver side eller annethvert avsnitt. Les gjerne den samme teksten flere ganger.\n\n**Vanlig tekst** forklarer hvordan språket virker. Den kan en voksen lese høyt, eller dere kan lese den sammen.\n\n**Brevene fra K.** åpner hvert kapittel. Hvert kapittel slutter med at barnet svarer. Ta vare på svarene. Det er fint å se hvor mye lengre de blir.\n\n**Oppgavene** gjøres med blyant rett i boka. Dere trenger ikke gjøre alle. I skriveoppgavene er det viktigste at barnet har noe å si. Rett heller én ting om gangen enn alt på en gang.\n\nHemmeligheten om K. står i kapittel 7. Ikke bla dit!\n\nFlere oppgaver finnes på skuff.no/skolen.",
   ord: {
     vokal: "En bokstav du kan synge på: a, e, i, o, u, y, æ, ø og å.", konsonant: "Alle de andre bokstavene, for eksempel k, s og t.", "lang vokal": "En vokal du kan dra ut: sooool.", "kort vokal": "En vokal som går fort: katt.", "dobbel konsonant": "To like konsonanter etter hverandre: tt i katt.", "stum bokstav": "En bokstav som står i ordet, men som vi ikke hører: d i hund.",
@@ -81,7 +81,7 @@ bok("norsk-2", {
   { snakk: "Se på bildet av havna. Hva er nytt? Hvem tror du har satt det der? Hvordan ser Selma ut i ansiktet?\n\nBytt på å snakke. Den som lytter, stiller ett spørsmål når den andre er ferdig.", navn: "Snakk om bildet" }
 ], del: [
   { navn: "Et brev fra K.", ferd: ["s2-skrivav"], antall: 1, km: "KM14147 KM14146 KM14144", inn: [
-    { les: "Postkassa", tekst: "Mandag morgen sto det en grønn postkasse på brygga.\n\n«Hvem har satt den der?» spurte Mira.\n\n«Ikke jeg», sa Leo.\n\nUna ristet på hodet. Omar ristet på hodet. Selma plystret og så på skyene.\n\n«Selma?» sa Omar. «Hvorfor har du ei veske på magen?»\n\n«Jeg har fått jobb», sa Selma. «Jeg er postsel.»\n\n«Hvem har du fått jobb av?»\n\n«Det sier jeg ikke», sa Selma. «En postsel kan tie stille. Jeg sier ikke et ord om hvem som har skrevet brevet.»\n\n«Hvilket brev?» sa Leo.\n\n«Oi», sa Selma.\n\nUna løftet på lokket." },
+    { les: "Postkassa", tekst: "Mandag morgen sto det en grønn postkasse på brygga.\n\n«Hvem har satt den der?» spurte Mira.\n\n«Ikke jeg», sa Leo.\n\nUna ristet på hodet. Omar ristet på hodet. Selma så på skyene.\n\n«Selma?» sa Omar. «Hvorfor har du ei veske på magen?»\n\n«Jeg har fått jobb», sa Selma. «Jeg er postsel.»\n\n«Hvem har du fått jobb av?»\n\n«Det sier jeg ikke», sa Selma. «En postsel kan tie stille. Jeg sier ikke hvem som har skrevet brevet.»\n\n«Hvilket brev?» sa Leo.\n\n«Oi», sa Selma.\n\nUna løftet på lokket." },
     { f: brev(BLA, K_BREV1) },
     { snakk: "Hva vet vi om K. nå? Finn fire ting som står i brevet.\n\nBarna gjetter. Leo tror det er en kaptein. Una tror det er en konge. Omar tror det er en katt som kan skrive. Hva tror du? Si hvorfor.", navn: "Hvem er K.?" },
     "Mira vil ha sitt eget eksemplar av brevet. Da må hun skrive det av. Det høres lett ut, men det er fort gjort å hoppe over en bokstav.",
@@ -93,7 +93,7 @@ bok("norsk-2", {
     O(1, "Åtte bokstaver har falt ut av alfabetet. Skriv dem inn.", alfahull(), "c, f, j, m, q, u, y og ø"),
     O(2, "Skriv av setningen fra brevet.", spor(["Jeg liker fiskekaker."], { tom: 2, sc: .62 }), undefined, { fri: 1 }),
     O(3, "Hvilken tast trenger du? Sett strek.", strekTil([["Ny linje", "=⌫"], ["Slette", "=⇧"], ["Stor K", "=↵"]], [0, 1, 2], { h: 320 }), "Ny linje: ↵. Slette: ⌫. Stor K: ⇧."),
-    O(5, "Mellomromstasten virket ikke. Hva skulle det stått?\n\n**JegserdegfravinduethverkveldhilsenK.**\n\nSkriv det med mellomrom, punktum og stor bokstav på rett plass.", null, "Jeg ser deg fra vinduet hver kveld. Hilsen K.", { linjer: 2 })
+    O(5, "Mellomromstasten virket ikke. Hva skulle det stått?\n\n**JegserlysetfrahavnahverkveldhilsenK.**\n\nSkriv det med mellomrom, punktum og stor bokstav på rett plass.", null, "Jeg ser lyset fra havna hver kveld. Hilsen K.", { linjer: 2 })
   ] },
   { navn: "To ord blir ett", ferd: ["l2-sammensatte", "s2-sammensatt"], antall: 1, km: "KM14148 KM14146", inn: [
     "Se på ordet **postkasse**. Det er langt, men inni det bor det to ord du kan: *post* og *kasse*. Slike ord heter **sammensatte ord**.",
@@ -112,9 +112,9 @@ bok("norsk-2", {
     O(5, "To lapper ser nesten like ut. Hva betyr de? Tegn.", smorbrod(), "«Smør brød!» er en beskjed: Du skal smøre brødet. Et smørbrød er noe du kan spise.")
   ] },
   { navn: "Bit for bit", ferd: ["l2-stavelser"], antall: 1, km: "KM14145 KM14146", inn: [
-    "Hvordan spiser du en hel vannmelon? Bit for bit. Slik leser du et langt ord også. Bitene heter **stavelser**, og i hver bit er det **én vokal**.",
+    "Hvordan spiser du en hel vannmelon? Bit for bit. Slik leser du et langt ord også. Bitene heter **stavelser**, og i hver bit hører du **én vokal**.",
     { f: buer([["pa", "ra", "ply"], ["fis", "ke", "ka", "ke"], ["ham", "mer"]]), t: "Tegn buer under ordet. Les én bue om gangen. Så leser du hele ordet i én fart." },
-    "Er det to konsonanter midt inne i ordet, deler vi gjerne mellom dem: *fis-ke* og *ham-mer*.\n\nKlapp for hver bit. *Sel* får ett klapp. *Selma* får to. Hvor mange får navnet ditt?",
+    "Er det to konsonanter midt inne i ordet, deler vi gjerne mellom dem: *fis-ke* og *ham-mer*.\n\nKlapp for hver bit. *Sel* får ett klapp. *Selma* får to. Og *øy* får bare ett, for *øy, au* og *ei* er to vokaler som henger sammen. Hvor mange klapp får navnet ditt?",
     { les: "Den lengste lappen", dikt: true, tekst: "På skolen henger en lapp på ei dør.\nEt lengre ord har du aldri sett før:\n**Sjokoladekakespisekonkurranse!**\nLes det i takt, så begynner du å danse.\n\nSjo-ko-la-de! Klapp, klapp, klapp, klapp.\nKa-ke! Spi-se! Tramp i ei trapp.\nKon-kur-ran-se! Der tok det slutt.\nLeo har lest det på bare ett minutt.\n\nMen da han var ferdig og løp bort til bordet,\nvar kaka spist opp av dem som kunne ordet.", f: liten(scene(620, 250, bg(620, 250, "#fbe9d0", "#d0a679", 200) + R(300, 150, 300, 14, "#c98f55", 4) + P("M326 164V236M574 164V236", "none", 8) + E(450, 146, 90, 10, "#fff") + [[400, 138], [430, 142], [470, 140], [500, 138]].map(([x, y]) => C(x, y, 4, "#5b3420", 0)).join("") + G(170, 236, 1, person("leo", { munn: "o", oye: "stor", se: 2, h: [54, -92] })), "Leo ser på et fat med bare smuler igjen"), 420) },
     { gjor: "Les diktet høyt to ganger. Den ene leser, den andre klapper stavelsene i det lange ordet. Så bytter dere. Klarer dere hele ordet uten å stoppe?", navn: "Klapp og les" }
   ], oppg: [
@@ -123,8 +123,9 @@ bok("norsk-2", {
     O(5, "Hvor mange stavelser er det i **sjokoladekakespisekonkurranse**? Lag så ditt eget monsterord av minst tre ord. Les det for noen!", null, "12 stavelser. Et eget monsterord kan være skolesekkglidelåsknapp.", { linjer: 1 })
   ] },
   { navn: "Kan du rope vokalen?", ferd: ["s2-lang-kort"], antall: 1, km: "KM14145 KM14146", inn: [
-    { les: "Ekkoet", tekst: "Una og Leo sto øverst på haugen bak havna. Langt ute i havet lå det ei øy.\n\n«Kanskje K. bor der?» sa Una. «Vi roper!»\n\nHun ropte: «Halloooo! Er du K.?»\n\n«Kååå», svarte det.\n\n«Hørte du?» sa Leo. «Det var K.!»\n\n«Det var ekko», sa Una. «Fjellet sier det vi sier. Prøv selv.»\n\n«Kaaaatt!» ropte Leo.\n\n«Det går ikke», sa Una. «Du kan ikke dra i *katt*. Da blir det bare rart.»\n\n«Baaaall!» ropte Leo.\n\n«Rop *sol*», sa Una.\n\n«Sooool!» ropte Leo.\n\n«Sooool», sang fjellet." },
+    "Una og Leo roper ut over havet. Er det noen som svarer?",
     { f: ropeberg() },
+    { les: "Ekkoet", tekst: "Una og Leo sto øverst på haugen bak havna. Langt ute i havet lå det ei øy.\n\n«Kanskje K. bor der?» sa Una. «Vi roper!»\n\nHun ropte: «Halloooo! Er du K.?»\n\n«Kååå», svarte det.\n\n«Hørte du?» sa Leo. «Det var K.!»\n\n«Det var ekko», sa Una. «Fjellet sier det vi sier. Prøv selv.»\n\n«Kaaaatt!» ropte Leo.\n\n«Det går ikke», sa Una. «Du kan ikke dra i *katt*. Da blir det bare rart.»\n\n«Baaaall!» ropte Leo.\n\n«Rop *sol*», sa Una.\n\n«Sooool!» ropte Leo.\n\n«Sooool», sang fjellet." },
     "Una har rett. Noen vokaler er **lange**. Dem kan du dra ut når du roper: *sooool, huuuus, båååt*. Andre er **korte**. De er over med en gang: *katt, ball, buss*.",
     { f: langkort() },
     { regel: "Prøv å rope ordet over havet. Går det fint å dra ut vokalen? Da er den **lang**. Høres det rart ut? Da er den **kort**.", navn: "Ropetesten" },
@@ -145,8 +146,8 @@ bok("norsk-2", {
   ], oppg: [
     O(1, "Skriv bokstavene som mangler. Én eller to?", ark(1000, 250, [["sopp", "so"], ["bil", "bi", "🚗"], ["buss", "bu"], ["nett", "ne", "🕸️"], ["hus", "hu"], ["kopp", "ko", "☕"]].map(([n, o, e], i) => { const x = (i % 3) * 333, y = Math.floor(i / 3) * 124; return bilde(x + 56, y + 62, e || n, .86) + TX(x + 118, y + 82, o, { s: 56, a: "start" }) + lin(x + 196, y + 90, 110); }).join(""), "Seks bilder: sopp, bil, buss, nett, hus og kopp, med første del av ordet"), "sopp, bil, buss, nett, hus, kopp"),
     O(2, "Skriv ordene.", skrivTil(["🐱", "sol", "⚽", "baat", "🧦", "🌹"]), "katt, sol, ball, båt, sokk, rose"),
-    O(3, "Ord på **m** får to m-er når de blir lengre. Skriv resten.\n\na) et rom, det rom____\nb) en drøm, den drøm____\nc) et lam, det lam____\nd) en klem, den klem____", null, "a) rommet, b) drømmen, c) lammet, d) klemmen"),
-    O(4, "Selma sparer på blyanten og skriver bare én konsonant. Fire ord ble feil, og to er riktige. Skriv de fire ordene slik de skal være.", liten(ark(1000, 400, G(190, 14, 1, lapp(["en hat", "en kop", "en ost", "to eg", "ti drops i pose", "en bal"], { b: 620, s: 42 })), "Handlelapp: en hat, en kop, en ost, to eg, ti drops i pose, en bal"), 640), "en hatt, en kopp, to egg, en ball. (Ost og drops er riktig.)", { linjer: 2 }),
+    O(3, "Vokalen er kort, så lengre ord får to m-er. Skriv resten.\n\na) et rom, det rom____\nb) en drøm, den drøm____\nc) et lam, det lam____\nd) en klem, den klem____", null, "a) rommet, b) drømmen, c) lammet, d) klemmen"),
+    O(4, "Selma sparer på blyanten og skriver bare én konsonant. Fire ord ble feil, og to er riktige. Skriv de fire ordene slik de skal være.", liten(ark(1000, 400, G(190, 14, 1, lapp(["en hat", "en kop", "en ost", "to eg", "ti drops i pose", "en bal"], { b: 620, s: 42 })), "Handlelapp: en hat, en kop, en ost, to eg, ti drops i pose, en bal"), 460), "en hatt, en kopp, to egg, en ball. (Ost og drops er riktig.)", { linjer: 2 }),
     O(5, "Skriv fortsettelsen på fortellingen om skatten. Hvem eide den gule sokken? Bruk minst fire av ordene: **sokk, tung, hytte, redd, gull, hoppe, lukket**.", null, undefined, { linjer: 5 })
   ] },
   { navn: "Tak eller takk?", ferd: ["s2-tak-takk"], antall: 1, km: "KM14146 KM14148", inn: [
@@ -163,7 +164,7 @@ bok("norsk-2", {
   { navn: "Svar til K.", km: "KM14143 KM14147 KM14144 KM14142", inn: [
     { les: "Hvordan får K. svaret?", tekst: "«Vi må svare», sa Mira. «K. spurte jo om noe.»\n\n«Men hvordan får K. svaret?» sa Omar. «Vi vet ikke hvor K. bor.»\n\n«*Jeg* vet det», sa Selma.\n\nAlle så på Selma.\n\n«Jeg mener, *veska* vet det», sa Selma fort. «Veska er veldig klok.»\n\nMira skrev et brev og brettet det. Selma la det i den gule veska, lukket den og hoppet. Plask!\n\n«Blir ikke brevet vått?» ropte Una.\n\n«Veska er vanntett!» ropte Selma. «Jeg prøvde fire vesker før jeg fant en som var det!»" },
     { f: svargang() },
-    "Et brev har alltid **tre deler**. Se på brevet til Mira:",
+    "Et brev har gjerne **tre deler**. Se på brevet til Mira:",
     { f: brevdeler() },
     "Mira svarte ikke bare på spørsmålet. Hun fortalte også noe om seg selv, og hun spurte om noe. Da får K. lyst til å skrive tilbake.",
     { regel: "Les brevet ditt høyt før du sender det.\n\n- Har du skrevet hvem det er til?\n- Har du svart på det K. spurte om?\n- Er det stor bokstav først og punktum til slutt i hver setning?\n- Har du skrevet navnet ditt?", navn: "Før du sender brevet" },
@@ -176,7 +177,7 @@ bok("norsk-2", {
     O(4, "Les brevet ditt høyt for noen. Hva forsto de godt? Hva lurte de på? Rett én ting i brevet etterpå.", null, undefined, { linjer: 1 }),
     O(5, "Hvilke tre spørsmål ville du stilt K. for å finne ut hvem det er? Hvorfor ville akkurat de hjelpe deg?", null, "Gode spørsmål kan bare ha ett svar, for eksempel: Hva heter øya? Hva heter du? Hva ser du fra vinduet ditt?", { linjer: 4 })
   ] }
-], sam: ["Et **sammensatt ord** er to ord som blir ett: post + kasse = postkasse. Det siste ordet sier hva det er.", "Et langt ord leser du bit for bit. I hver **stavelse** er det én vokal.", "En **lang vokal** kan du rope: sooool. En **kort vokal** går fort: katt.", "Etter en kort vokal kommer det ofte **to like konsonanter**. Nesten ingen ord slutter på mm.", "Et brev sier hvem det er til, hva du vil si, og hvem det er fra."] }
+], sam: ["Et **sammensatt ord** er to ord som blir ett: post + kasse = postkasse. Det siste ordet sier hva det er.", "Et langt ord leser du bit for bit. I hver **stavelse** hører du én vokal.", "En **lang vokal** kan du rope: sooool. En **kort vokal** går fort: katt.", "Etter en kort vokal kommer det ofte **to like konsonanter**. Nesten ingen ord slutter på mm.", "Et brev sier hvem det er til, hva du vil si, og hvem det er fra."] }
 ]);
 BOKER["norsk-2"].v = V;
 }

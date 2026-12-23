@@ -225,7 +225,7 @@ const gjem1 = () => scene(1000, 1060, `<rect width="1000" height="1060" fill="#e
   + G(860, 690, 1, pushode({ ore: "opp", oye: "stor" })) + P("M756 686H964V840H756Z", "#e58a5a") + P("M756 686H964", "none", 7) + bilde(860, 766, "bil", .9) + staar(730, 860, "tromme", 1.1) + staar(934, 960, "bamse", 1.4)
   + G(500, 910, 1, pus({ oye: "aapen" })) + staar(500, 922, "bord", 3.6) + staar(410, 780, "eple", .9) + staar(490, 780, "lampe", 1.1) + staar(590, 780, "kopp", .9) + staar(704, 1010, "stol", 1.7) + staar(110, 1010, "botte", 1.4) + G(226, 1012, .84, pus({ oye: "glad" })) + staar(322, 1012, "ball", 1.2) + staar(500, 1030, "sokk", .7, { snu: 60 }), "Et lekerom der katten gjemmer seg fem steder");
 const diktat1 = () => scene(1000, 860, bg(1000, 860, "#fff", "#fff", 620) + `<g>${omriss(staar(230, 650, "hus", 3.4) + G(570, 660, 2.1, tre()) + staar(840, 700, "benk", 2.2))}</g>`, "Et hus, et tre og en benk å tegne ved");
-const strekfam = () => felt([["rett", "M0 -50V50"], ["liggende", "M-52 0H52"], ["skrå", "M36 -50L-36 50"], ["bue", "M-50 30C-50 -56 50 -56 50 30"], ["ring", "M4 -50C-68 -50 -68 50 0 50S68 -50 4 -50"], ["løkke", "M-60 40C50 40 50 -50 4 -50S-44 40 60 40"]].map(([t, d]) => b => G(b / 2, 86, 1, `<path d="${d}" fill="none" stroke="${S}" stroke-width="9" stroke-linecap="round"/>`) + G(b / 2, 86, 1, startp(...d.match(/-?\d+/g).slice(0, 2).map(Number), 11)) + TX(b / 2, 200, t, { s: 36 })), { kol: 3, h: 224 });
+const strekfam = () => felt([["stående", "M0 -50V50"], ["liggende", "M-52 0H52"], ["skrå", "M36 -50L-36 50"], ["bue", "M-50 30C-50 -56 50 -56 50 30"], ["ring", "M4 -50C-68 -50 -68 50 0 50S68 -50 4 -50"], ["løkke", "M-60 40C50 40 50 -50 4 -50S-44 40 60 40"]].map(([t, d]) => b => G(b / 2, 86, 1, `<path d="${d}" fill="none" stroke="${S}" stroke-width="9" stroke-linecap="round"/>`) + G(b / 2, 86, 1, startp(...d.match(/-?\d+/g).slice(0, 2).map(Number), 11)) + TX(b / 2, 200, t, { s: 36 })), { kol: 3, h: 224 });
 Object.assign(V, { ute, vindu, sklie, dam, garderobe, bolger1, tak1, lokker1, buer1 });
 
 bok("norsk-0", {
@@ -246,7 +246,7 @@ bok("norsk-0", {
     { f: lyder1(), t: "Hvem sier hva? Vær dyrene, én etter én." },
     { gjor: "- **Hva var det?** Barnet lukker øynene. Den voksne lager en lyd: rasler med nøkler, heller vann, river papir. Hva var det? Bytt etterpå.\n- **Katten sover:** Én er katten og sitter med lukkede øyne. De andre lister seg fram og tar en ting som ligger foran katten. Hører katten noen, peker den dit lyden kom fra.", navn: "To lytteleker" },
     "Noen ganger får vi en **beskjed**. Da må vi lytte helt til slutten. «Finn et håndkle, og legg det på stolen,» sier Jonas, som jobber i barnehagen. Først det ene, så det andre. Si beskjeden inni deg før du begynner.",
-    { regel: "Lytt til alt er sagt. Vent litt. Så gjør du det.", navn: "Når du får en beskjed" }, sideskift
+    { regel: "Lytt til alt er sagt. Vent litt. Så gjør du det.", navn: "Når du får en beskjed" }
   ], oppg: [
     O(1, "Hva kan bråke? Sett ring.", rad([() => G(-4, 42, .9, hund({ munn: "ler" })), "sokk", "tromme", "stein", "bil"]), "hunden, tromma og bilen"),
     O(2, "Lytt til beskjeden: Fargelegg ballongen **rød**. Fargelegg koppen **blå**. De andre skal være hvite.", farglegg(["kopp", "bil", "ballong", "hatt"], { kol: 2, h: 320, s: 2.9 }), "Ballongen er rød, og koppen er blå."),
@@ -260,7 +260,7 @@ bok("norsk-0", {
     { f: grupper1(), t: "Noen ting hører sammen. Da kan ett ord passe på alle." },
     "Katt, ku, and og krabbe er **dyr**. Er en krabbe et dyr, selv om den ikke har pels? Ja! Hva heter gruppene for bil, tog og fly? Og for ball, bamse og drage?",
     { gjor: "«Jeg ser noe som er **rødt**, og som du kan ha på **føttene**.» Den som gjetter riktig, finner neste ting. Si to ting om den: hvilken farge den har, og hva vi bruker den til.", navn: "Jeg ser noe" },
-    { f: felt([["katt", "Norge", "katt"], ["Sápmi", "", "bussá"], ["England", "", "cat"], ["Spania", "", "gato"], ["Polen", "", "kot"], ["Somalia", "", "bisad"]].map(([a, , o], i) => { const o1 = ["katt", "bussá", "cat", "gato", "kot", "bisad"][i], s1 = ["norsk", "samisk", "engelsk", "spansk", "polsk", "somali"][i]; return d => G(d / 2, 172, .92, pus({ lapp: false, munn: i % 2 ? "ler" : "smil", oye: ["aapen", "glad", "aapen", "stor", "glad", "aapen"][i], ore: i === 3 ? "opp" : "vanlig" })) + TX(d / 2, 222, o1, { s: 38 }) + TX(d / 2, 256, s1, { s: 24, v: 400, f: "#5b6078" }); }), { h: 274 }), t: "Den samme katten har ulike navn på ulike språk. Hva heter katt hjemme hos deg?" }
+    { f: felt([["katt", "Norge", "katt"], ["Sápmi", "", "bussá"], ["England", "", "cat"], ["Spania", "", "gato"], ["Polen", "", "kot"], ["Somalia", "", "bisad"]].map(([a, , o], i) => { const o1 = ["katt", "bussá", "cat", "gato", "kot", "bisad"][i], s1 = ["norsk", "nordsamisk", "engelsk", "spansk", "polsk", "somali"][i]; return d => G(d / 2, 172, .92, pus({ lapp: false, munn: i % 2 ? "ler" : "smil", oye: ["aapen", "glad", "aapen", "stor", "glad", "aapen"][i], ore: i === 3 ? "opp" : "vanlig" })) + TX(d / 2, 222, o1, { s: 38 }) + TX(d / 2, 256, s1, { s: 24, v: 400, f: "#5b6078" }); }), { h: 274 }), t: "Den samme katten har ulike navn på ulike språk. Hva heter katt hjemme hos deg?" }
   ], oppg: [
     O(1, "Sett ring rundt **kaka** og **kaninen**.", rad(["kanin", "klokke", "kake", "kurv", "koffert"]), "kanin og kake"),
     O(2, "Hva kan vi **spise**? Sett ring.", rad(["banan", "saks", "ost", "eple", "ball"]), "banan, ost og eple"),
@@ -287,7 +287,7 @@ bok("norsk-0", {
     "Bokstavene er laget av slike streker: rette, runde og skrå. Før vi skriver bokstaver, må hånda varme opp.\n\nVi begynner til **venstre** og går mot **høyre**. Den veien leser og skriver vi også. Sett et lite merke på venstre side av bordet, så er det lett å huske.",
     { gjor: "Tegn store løkker i lufta med hele armen. Tegn bølger på ryggen til noen, og la dem gjette. Tegn i sand, i dugg på vinduet eller i mel på et brett. Til slutt med blyant.", navn: "Store streker først" },
     { regel: "Start ved den **grønne prikken**. Hold blyanten lett. Det gjør ingenting om du kommer utenfor.", navn: "Slik følger du en strek" },
-    { f: strekfam(), t: "Strekene som bokstavene er laget av. Tegn dem i lufta." }, sideskift
+    { f: strekfam(), t: "Strekene som bokstavene er laget av. Tegn dem i lufta." }
   ], oppg: [
     O(1, "Vis veien. Følg strekene fra venstre mot høyre.", sporrader([["katt", "melk", "M150 0H850"], ["bie", () => G(0, 44, 1.7, blomst()), "M150 30L850 -20"], ["maur", "kake", "M150 -30L850 26"], ["snegl", "eple", "M150 0H850"]], { h: 225, s: 1.6 }), "Strekene går fra venstre til høyre."),
     O(2, "Bølger og fjell. Følg strekene.", sporrader([["baat", "krabbe", bolger1(5, 90)], ["sol", "snomann", tak1(5, 84)], ["kanin", "gulrot", buer1(5, 88)]], { h: 170 }), "Bølger, fjell og hopp."),

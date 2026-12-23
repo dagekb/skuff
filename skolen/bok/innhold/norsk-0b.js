@@ -1,6 +1,6 @@
 /* Norsk førskole, kapittel 2: stavelser, robotspråk, rim, vers og sammensatte ord */
 BOKER["norsk-0"].mer = [...(BOKER["norsk-0"].mer || []), () => {
-const V = BOKER["norsk-0"].v, FF = F.folk, { O, T, ark, scene, bilde, staar, omriss, rad, rute, rader, strek, farglegg, tegn, felt, sideskift, pus, pushode, pusgaa, pussover, barn, regn, vindu, JONAS, ST, oyne } = V, { S, P, C, E, R, G, lem, TX, person, selvann, sol, sky, tre, gran, sau, hund, hane, flue, luen, sopp, boble, boka, bg, sjo, baat, blomst } = FF;
+const V = BOKER["norsk-0"].v, FF = F.folk, { O, T, ark, scene, bilde, staar, omriss, rad, rute, rader, strek, farglegg, tegn, felt, pus, pushode, pusgaa, pussover, barn, regn, vindu, JONAS, ST, oyne } = V, { S, P, C, E, R, G, lem, TX, person, selvann, sol, sky, tre, gran, sau, hund, hane, flue, luen, sopp, boble, boka, bg, sjo, baat, blomst } = FF;
 const LYS = "#c98f55", RØD = "#d8432a", tr = "#d9b98c";
 
 /* ---------- Flere ting ---------- */
@@ -29,12 +29,15 @@ const haand5 = (inni = "", farge = "#f0c9a4", h = 700) => { const f = [[210, 470
 const fingernavn = [[104, 248, "Tommeltott"], [250, 64, "Slikkepott"], [480, 24, "Langemann"], [724, 64, "Gullebrand"], [860, 180, "Lille Petter"]].map(([x, y, t]) => TX(x, y, t, { s: 27 })).join("");
 const steinkatt = () => scene(1000, 330, bg(1000, 330, "#cdeaf7") + sjo(1000, 330, 170, "#5fb3d9") + P("M-10 250C300 220 700 250 1010 236V340H-10Z", "#a9d08f") + staar(500, 310, "stein", 2.4) + G(500, 212, 1.1, pus({ oye: "glad", munn: "smil", pote: [-28, -58] })) + G(190, 130, .9, sol()) + G(820, 200, .6, selvann({ lue: null })), "Ein katt på ein stein");
 const pluss = l => ark(1000, l.length * 190, l.map(([a, b, c], i) => { const y = i * 190; return [[a, 130], [b, 440]].map(([n, x]) => R(x - 90, y + 8, 180, 174, "#fff", 18, 2.4) + bilde(x, y + 95, n, 1.4)).join("") + TX(285, y + 118, "+", { s: 70 }) + TX(600, y + 118, "=", { s: 70 }) + (c ? R(690, y + 8, 220, 174, "#fdeccd", 18, 2.6) + bilde(800, y + 95, c, 1.5) : R(690, y + 8, 220, 174, "#fff", 18, 2.6)); }).join(""), "To ord blir til ett");
-const ordtog = l => ark(1000, l.length * 210, l.map(([a, b, ...v], i) => { const y = i * 210 + 26; return R(8, y + 6, 340, 142, "#fdeccd", 18, 2.4) + bilde(92, y + 78, a, 1.15) + TX(178, y + 96, "+", { s: 50 }) + bilde(264, y + 78, b, 1.15) + v.map((n, j) => bilde(450 + j * 206, y + 78, n, 1.55)).join(""); }).join(""), "Hva blir det?");
+const ordtog = l => ark(1000, l.length * 190, l.map(([a, b, ...v], i) => { const y = i * 190 + 16; return R(8, y + 6, 340, 142, "#fdeccd", 18, 2.4) + bilde(92, y + 78, a, 1.15) + TX(178, y + 96, "+", { s: 50 }) + bilde(264, y + 78, b, 1.15) + v.map((n, j) => bilde(450 + j * 206, y + 78, n, 1.55)).join(""); }).join(""), "Hva blir det?");
 const verslinjer = l => ark(1000, l.length * 92, l.map(([t, n], i) => TX(20, i * 92 + 60, t, { s: 42, a: "start", v: 400 }) + [...Array(8)].map((_, j) => C(500 + j * 62, i * 92 + 46, 24, "#fff", 2.8)).join("")).join(""), "Linjer med ringer til å fargelegge");
 const pose = () => tegn(940, "", P("M160 230H840L900 900H100Z", "#fff", 5) + P("M370 230C370 40 630 40 630 230", "none", 6) + TX(500, 290, "HANDLEPOSE", { s: 30, f: "#5b6078" }));
 const roboddyr = () => scene(1000, 960, bg(1000, 960, "#fff", "#fff", 380) + omriss(G(240, 500, 3.4, hund({ munn: "ler" })) + G(640, 900, 3.6, sau()) + staar(760, 480, "ku", 3.4)), "En hund, en sau og en ku å fargelegge");
 
-return [
+// Ordbitene («s-k-o») skal aldri deles ved linjeskift: et usynlig tegn etter bindestreken holder dem sammen
+const samlet = o => typeof o === "string" ? o.replace(/([a-zæøå])-(?=[a-zæøå])/gi, "$1-\u2060") : Array.isArray(o) ? o.map(samlet) : o && typeof o === "object" ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, /^(f|ferd|km|grad|antall)$/.test(k) ? v : samlet(v)])) : o;
+
+return (x => x)([
 { navn: "Lange navn og rare navn", f: samling(), laer: ["å klappe ord i biter, som kalles stavelser", "å forstå robotspråk", "å finne ord som rimer", "å si vers og lage dine egne", "å sette sammen to ord til ett"], inn: [], del: [
   { navn: "Klapp navnet", ferd: ["l0-stavelser"], antall: 0, km: "KM14145", inn: [
     { les: "Et altfor langt navn", av: "Historien om katten, del 5", tekst: "«Katten må ha et navn!» sier Leo. «Jeg har et. **Kaptein Støvelkatt Regnvær Mjausen!**»\n\nBarna klapper. Kap-tein Stø-vel-katt Regn-vær Mjau-sen. Ni klapp!\n\nNå er det mat. Leo står med skåla og roper så høyt han kan:\n\n«Kaptein! Støvelkatt! Regnvær! Mjausen! Kom og spis!»\n\nMen før han er ferdig med å rope, har katten spist opp. Og sovnet." },
@@ -42,12 +45,12 @@ return [
     { f: rad([["ku", "ku"], ["banan", "ba-nan"], ["elefant", "e-le-fant"], ["marihone", "ma-ri-hø-ne"]], { h: 290 }), t: "Klapp ordene: ett klapp, to klapp, tre klapp, fire klapp." },
     { regel: "Legg hånda under haka, og si ordet sakte: **e-le-fant**. Hver gang haka dytter på hånda, har du funnet en ny stavelse.", navn: "Hånda under haka" },
     { gjor: "- **Trappa:** Gå ett trinn for hver stavelse i navnet ditt. Hvem kommer høyest?\n- **Maten:** Klapp det dere spiser. Er *agurk* lengre enn *ost*?\n- **Trampedans:** Tramp stavelsene i stedet for å klappe. Hvisk dem. Hopp dem på ett bein.", navn: "Klapp, tramp og hopp" },
-    { tenk: "Klapp **Leo**, **Mira**, **Omar** og **Una**. Hva oppdager du?", svar: "Alle fire navnene har to klapp: Le-o, Mi-ra, O-mar, U-na." }, sideskift
+    { tenk: "Klapp **Leo**, **Mira**, **Omar** og **Una**. Hva oppdager du?", svar: "Alle fire navnene har to klapp: Le-o, Mi-ra, O-mar, U-na." }
   ], oppg: [
     O(1, "Klapp ordet. Fargelegg **én ring for hvert klapp**.", rad(["ku", "banan", "paraply", "bil"], { under: "ringer3" }), "ku: 1, banan: 2, paraply: 3, bil: 1"),
     O(2, "Hvilke ord har bare **ett** klapp? Sett ring.", rute(["sko", "sitron", "ost", "spade", "melk", "kaktus"]), "sko, ost og melk"),
     O(3, "Hvem har **like mange** klapp? Sett strek.", strek(["ball", "kanin", "elefant", "krokodille"], ["paraply", "marihone", "saks", "eple"], { h: 138 }), "ball – saks (1), kanin – eple (2), elefant – paraply (3), krokodille – marihøne (4)"),
-    O(4, "Hvilket ord har **flest** klapp? Sett ring i hver rad.", rader([["and", "snegl", "sykkel"], ["krokodille", "banan", "hatt"], ["koffert", "sommerfugl", "tog"], ["bie", "bur", "helikopter"]], { h: 150 }), "sykkel (2), krokodille (4), sommerfugl (3), helikopter (4)"),
+    O(4, "Hvilket ord har **flest** klapp? Sett ring i hver rad.", rader([["and", "sag", "sykkel"], ["krokodille", "banan", "hatt"], ["koffert", "sommerfugl", "tog"], ["bie", "bur", "helikopter"]], { h: 150 }), "sykkel (2), krokodille (4), sommerfugl (3), helikopter (4)"),
     O(5, "Finn på et navn til katten med **fem** klapp. Den voksne skriver det på linja. Tegn katten i finstasen sin!", tegn(1060, "", P("M60 990H940", "none", 3)), "For eksempel Kong Sokke Mjausen: Kong Sok-ke Mjau-sen.")
   ] },
   { navn: "Robotspråk", ferd: ["l0-robot"], antall: 0, km: "KM14145 KM14146", inn: [
@@ -55,22 +58,22 @@ return [
     "En robot sier ordene i små biter. Du er **limet**. Gjenta bitene, litt fortere for hver gang: s … o … l. S-o-l. Sol!",
     { f: lydhand(["s", "o", "l"], "sol") + lydhand(["i", "s"], "is"), t: "Lydene må holde hverandre i hånda. Da blir det et ord." },
     "Er det vanskelig? Begynn med store biter: *ka-nin*, *gul-rot*. Når det går fint, prøver dere små: *b-i-l*, *k-u*.",
-    { gjor: "Den voksne er robot ved matbordet: «Kan du sende o-s-t-en?» «Vil du ha m-e-l-k?» Bytt etterpå. Da får den voksne streve litt også.", navn: "Robot ved bordet" }, sideskift
+    { gjor: "Den voksne er robot ved matbordet: «Kan du sende o-s-t-en?» «Vil du ha m-e-l-k?» Bytt etterpå. Da får den voksne streve litt også.", navn: "Robot ved bordet" }
   ], oppg: [
     O(1, "Den voksne er robot. Sett ring rundt det roboten sier. Rad 1: **ka-nin**. Rad 2: **gul-rot**. Rad 3: **ba-nan**.", rader([["krone", "kanin", "ku"], ["gulrot", "gitar", "gris"], ["ball", "bamse", "banan"]], { h: 240 }), "kanin, gulrot, banan"),
     O(2, "Nå er bitene mindre. Sett ring. Rad 1: **b-i-l**. Rad 2: **k-u**. Rad 3: **s-o-l**.", rader([["ball", "bie", "bil"], ["ku", "kopp", "katt"], ["sag", "sol", "stein"]], { h: 154 }), "bil, ku, sol"),
     O(3, "Ord som ligner. Lytt til alle lydene! Sett ring. Rad 1: **s-k-o**. Rad 2: **h-a-tt**. Rad 3: **t-a-nn**. Rad 4: **f-l-y**.", rader([["sokk", "sol", "sko"], ["katt", "hatt", "hus"], ["tann", "te", "tog"], ["flueN", "fly", "fisk"]], { h: 148 }), "sko, hatt, tann, fly"),
     O(4, "Roboten vil ha noe i posen. Tegn det den sier: **o-s-t**, **e-gg**, **b-a-ll** og **i-s**.", pose(), "ost, egg, ball og is"),
-    O(5, "Robotbeskjed! Les én om gangen.\n\n- Tegn en **h-a-tt** på **h-u-n-d-en**.\n- Tegn en **b-a-ll** foran **s-au-en**.\n- Lag flekkene på **k-u-a** **b-l-å**.", roboddyr(), "Hunden har hatt, det ligger en ball foran sauen, og kua har blå flekker.")
+    O(5, "Robotbeskjed! Les én om gangen.\n\n- Tegn en **h-a-tt** på hunden.\n- Tegn en **b-a-ll** foran **s-au-en**.\n- Lag flekkene på **k-u-a** **b-l-å**.", roboddyr(), "Hunden har hatt, det ligger en ball foran sauen, og kua har blå flekker.")
   ] },
   { navn: "Rim", ferd: ["l0-rim"], antall: 0, km: "KM14145", inn: [
     { les: "Skatt, natt og matt", av: "Historien om katten, del 7", f: scene(1000, 330, golv(1000, 330, 250) + G(500, 316, 1.5, pus({ munn: "gjesp", oye: "lukket" })) + bilde(500, 92, "hatt", 1.15) + bilde(180, 200, "skatt", 1.9) + bilde(820, 190, "seng", 2) + bilde(700, 62, "maane", .9), "Katten med hatt, en skatt og en seng"), tekst: "«Hva rimer på **katt**?» spør Una.\n\n«Hatt!» roper Leo.\n«Skatt!» roper Mira.\n«Natt!» roper Omar.\n\nKatten har fått en hatt på hodet. Den ser på dem med smale øyne.\n\n«Kan du hete *Skatt*?» Katten gjesper.\n«Kan du hete *Natt*?» Katten gjesper enda mer.\n«Kan du hete *Matt*?»\n\nDet ene øret spretter opp. Men bare litt." },
     "Ord som **rimer**, høres like ut på **slutten**. *Katt* og *hatt* rimer. *Katt* og *kake* begynner likt, men de rimer ikke. Si ordene høyt, og lytt til slutten.",
     { f: felt([["katt", "hatt"], ["sol", "stol"], ["krok", "bok"], ["egg", "skjegg"]].map(([a, b]) => d => bilde(d * .3, 96, a, 1.35) + bilde(d * .7, 96, b === "skjegg" ? () => FF.klipp('<rect x="-50" y="-54" width="100" height="100"/>', G(0, 262, 1.5, person(JONAS))) : b, 1.35) + `<rect x="${d * .52}" y="172" width="${d * .4}" height="60" fill="#fff"/>` + TX(d * .3, 218, a, { s: 40 }) + TX(d * .7, 218, b, { s: 40 })), { kol: 2, h: 244 }), t: "Fire rim. Si ordene høyt." },
-    { gjor: "Den voksne sier et ord. Barnet tar på det stedet på kroppen som rimer.\n\n**lese** (nese) · **varm** (arm) · **tre** (kne) · **vann** (tann) · **bånd** (hånd) · **rund** (munn) · **rot** (fot)\n\nKom gjerne med tulleord: Rimer *dott* på *tott*? Ja! Det er lov å finne på.", navn: "Rim på kroppen" }, sideskift
+    { gjor: "Den voksne sier et ord. Barnet tar på det stedet på kroppen som rimer.\n\n**lese** (nese) · **varm** (arm) · **tre** (kne) · **vann** (tann) · **bånd** (hånd) · **rund** (munn) · **rot** (fot)\n\nKom gjerne med tulleord: Rimer *dott* på *tott*? Ja! Det er lov å finne på.", navn: "Rim på kroppen" }
   ], oppg: [
-    O(1, "Hva rimer på bildet i den gule ruta? Sett ring.", rader([["katt", "sko", "hatt", "eple"], ["sol", "stol", "ball", "ost"], ["bil", "ku", "melk", "pil"]], { foran: true, h: 230 }), "hatt, stol og pil"),
-    O(2, "Hvem rimer? Sett strek.", strek(["kopp", "tre", "bok", "rev"], ["brev", "krok", "sopp", "te"], { h: 190 }), "kopp – sopp, tre – te, bok – krok, rev – brev"),
+    O(1, "Hva rimer på bildet i den gule ruta? Sett ring.", rader([["katt", "sko", "hatt", "eple"], ["sol", "stol", "ball", "ost"], ["bil", "ku", "melk", "pil"]], { foran: true, h: 180 }), "hatt, stol og pil"),
+    O(2, "Hvem rimer? Sett strek.", strek(["kopp", "tre", "bok", "rev"], ["brev", "krok", "sopp", "te"], { h: 140 }), "kopp – sopp, tre – te, bok – krok, rev – brev"),
     O(3, "Velkommen til **Rimlandet**! Her må alt rime. Hvem har hatt? Hvem har lue? Finn tolv rim, og sett kryss på dem.", rimlandet(), "katt – hatt, flue – lue, sol – stol, fly – sky, hane – svane, rev – brev, kopp – sopp, gris – is, bok – krok, egg – skjegg, ost – kost, bil – pil. (Og selen? Den er med i nesten alle bildene ved sjøen.)"),
     O(4, "Én i hver rad rimer **ikke**. Sett kryss over den.", rader([["hane", "svane", "krone"], ["flueN", "sokk", "lue"], ["stein", "stol", "bein"], ["nal", "aal", "nokkel"]], { h: 150 }), "krone, sokk, stol og nøkkel (nål rimer på ål)"),
     O(4, "Pass opp! Noen **begynner** likt. Du skal finne det som **rimer**.", rader([["sol", "sokk", "stol", "spade"], ["bok", "ball", "bil", "krok"], ["kost", "ost", "kopp", "katt"]], { foran: true, h: 160 }), "stol, krok og ost"),
@@ -82,7 +85,7 @@ return [
     { gjor: "Hvordan går katten når den er våt? Og når den drømmer om sild? Den voksne leser, og barnet er katten. Lag gjerne en melodi, og syng verset.", navn: "Dans verset" },
     "Vi skriver norsk på to måter: **bokmål** og **nynorsk**. Denne boka er på bokmål. Her er et vers på nynorsk. Forstår du det? Ja, nesten alt! *Ein* betyr *en*, og *eg* betyr *jeg*.",
     { les: "Ein fin katt", av: "Nynorsk vers", f: steinkatt(), dikt: true, tekst: "Ein katt sat på ein stein\nog sleikte sine bein.\nHan sa: «Eg er så fin i dag,\neg er ein katt av beste slag.»" },
-    { les: "Fem fingre", av: "Fingervers. Vis fram én finger for hver linje.", f: haand5(fingernavn), dikt: true, tekst: "Tommeltott tar på seg hatt.\nSlikkepott sier: God natt!\nLangemann er lang som et tre.\nGullebrand har vondt i et kne.\nOg Lille Petter Spillemann\ntar bad i et lite glass med vann." }, sideskift
+    { les: "Fem fingre", av: "Fingervers. Vis fram én finger for hver linje.", f: haand5(fingernavn), dikt: true, tekst: "Tommeltott tar på seg hatt.\nSlikkepott sier: God natt!\nLangemann er lang som et tre.\nGullebrand har vondt i et kne.\nOg Lille Petter Spillemann\ntar bad i et lite glass med vann." }
   ], oppg: [
     O(1, "Den voksne leser. Hvilket ord mangler til slutt? Sett ring.\n\n1. Det var en katt som fant en …\n2. En liten flue fikk en ny …\n3. Det var en bok som hang på en …", rader([["hatt", "sokk", "ball"], ["sko", "lue", "kopp"], ["spade", "stol", "krok"]], { h: 230 }), "hatt, lue, krok"),
     O(2, "Les «Fem fingre» en gang til, og tegn på hånda: hatten til Tommeltott, plasteret til Gullebrand og glasset til Lille Petter.", haand5("", "#ffffff", 620), "Hatt på tommelen, plaster på ringfingeren og et glass med vann rundt lillefingeren."),
@@ -95,13 +98,13 @@ return [
     "To ord kan settes sammen til ett nytt. *Snø* og *mann* blir **snømann**. Den siste delen forteller hva det er: En *fotball* er en ball. Hva er en *ballfot*, da?",
     { f: pluss([["sno", "mann", "snomann"], ["hund", "hus", "hundehus"], ["tann", "kost", "tannkost"]]), t: "snø + mann = snømann. hund + hus = hundehus. tann + kost = tannkost." },
     "Noen ganger kommer det en liten lyd i midten, som limet mellom to klosser: hund-**e**-hus.",
-    { gjor: "Se dere rundt i rommet. Hvor mange slike ord finner dere? *Dørhåndtak, stuebord, tannkrem …* Bytt så om på delene, og lag ting som ikke finnes: *kattebord, snøkrem, håndtann*. Hva bruker vi dem til?", navn: "Klosseord" }, sideskift
+    { gjor: "Se dere rundt i rommet. Hvor mange slike ord finner dere? *Dørhåndtak, stuebord, tannkrem …* Bytt så om på delene, og lag ting som ikke finnes: *kattebord, snøkrem, håndtann*. Hva bruker vi dem til?", navn: "Klosseord" }
   ], oppg: [
     O(1, "Sett sammen de to ordene. Hva blir det? Sett ring.", ordtog([["fot", "ball", "ballong", "fotball", "sokk"], ["regn", "bue", "paraply", "sol", "regnbue"], ["sno", "ball", "snoball", "snomann", "ball"]]), "fotball, regnbue, snøball"),
-    O(2, "Finn de to som blir **ett** ord sammen. Sett strek.", strek(["tann", "regn", "hund", "sno"], ["bue", "mann", "kost", "hus"], { h: 134 }), "tann – kost, regn – bue, hund – hus, snø – mann"),
-    O(3, "Hvilke **to** bilder gjemmer seg i ordet? Sett ring rundt begge.", rader([["tannkost", "katt", "tann", "kost", "ku"], ["hundehus", "hus", "and", "stol", "hund"], ["snomann", "sol", "sno", "sko", "mann"]], { foran: true, h: 160 }), "tann og kost, hund og hus, snø og mann"),
-    O(4, "Ta bort en bit! Hva blir igjen? Sett ring.\n\n1. Si *fotball*. Ta bort *fot*.\n2. Si *tannkost*. Ta bort *kost*.\n3. Si *regnbue*. Ta bort *bue*.", rader([["fotball", "fot", "ball", "kopp"], ["tannkost", "tann", "sag", "kost"], ["regnbue", "bue", "rev", "regn"]], { foran: true, h: 200 }), "ball, tann, regn"),
+    O(2, "Finn de to som blir **ett** ord sammen. Sett strek.", strek(["tann", "regn", "hund", "sno"], ["bue", "mann", "kost", "hus"], { h: 122 }), "tann – kost, regn – bue, hund – hus, snø – mann"),
+    O(3, "Hvilke **to** bilder gjemmer seg i ordet? Sett ring rundt begge.", rader([["tannkost", "katt", "tann", "kost", "ku"], ["hundehus", "hus", "and", "stol", "hund"], ["snomann", "sol", "sno", "sko", "mann"]], { foran: true, h: 150 }), "tann og kost, hund og hus, snø og mann"),
+    O(4, "Ta bort en bit! Hva blir igjen? Sett ring.\n\n1. Si *fotball*. Ta bort *fot*.\n2. Si *tannkost*. Ta bort *kost*.\n3. Si *regnbue*. Ta bort *bue*.", rader([["fotball", "fot", "ball", "kopp"], ["tannkost", "tann", "sag", "kost"], ["regnbue", "bue", "rev", "regn"]], { foran: true, h: 170 }), "ball, tann, regn"),
     O(5, "Tegn noe som **ikke** finnes: en *kattebil*, en *fiskesko* eller en *ballonghund*. Eller finn på et eget ord!", tegn(760), "Alt er riktig. Fortell hva det kan brukes til.")
   ] }
 ], sam: ["En *stavelse* er ett klapp: ba-nan.", "Robotspråk limer vi sammen: s-o-l blir *sol*.", "Ord som rimer, høres like ut på slutten: *katt* og *hatt*.", "Et vers har rytme, og ofte rim.", "To ord kan bli ett: *snø* + *mann* = *snømann*."] }
-]; }];
+]); }];

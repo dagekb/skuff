@@ -23,7 +23,7 @@ const adventrom = () => rom({ vegg: "#f7dcc4", gulv: "#a9764e", vin: [[92, 60, 2
 return [
 { navn: "Lys i mørket", laer: ["Vite hvem som feirer **diwali**, **hanukka** og **jul**.", "Fortelle julefortellingen med egne ord.", "Vite hva som står i Bibelen, og hva som er **juleskikker**."], inn: [
   { f: havna("desember", { lykta: "blokk" }), t: "Nå er det lys overalt. **Hvor er lykta?** Se etter den røde ruta.", stor: true },
-  "Selma dukker opp av vannet, og haken faller ned. I går var det ett lys i Havna. I kveld er det femti! «Lyset har fått unger», hvisker Selma.\n\nI november og desember er dagene korte. Sola går ned før barna er ferdige på skolen, og noen steder i nord kommer den ikke opp i det hele tatt. Kanskje er det derfor så mange fester har med lys å gjøre. Lykta får se tre av dem på nært hold."
+  "Selma dukker opp av vannet, og haken faller ned. I går var det ett lys i Havna. I kveld er det femti! «Lyset har fått unger», hvisker Selma.\n\nI november og desember er dagene korte. Det er ofte mørkt når barna går til skolen, og langt mot nord kommer sola ikke opp i det hele tatt på flere uker. Kanskje er det derfor så mange fester har med lys å gjøre. Lykta får se tre av dem på nært hold."
 ], del: [
   { navn: "Diwali hos Elias", km: "KM14587 KM14598", inn: [
     "Elias bærer lykta hjem i november. Han må gå på tå opp trappa, for det står små lamper på hvert eneste trinn.",
@@ -50,7 +50,7 @@ return [
     "Derfor varer hanukka i åtte kvelder, og derfor steker mange jøder mat i **olje**: boller med syltetøy og sprø potetlapper. Barna spiller med en snurrebass som heter **dreidel**. Vinneren får sjokoladepenger, og de forsvinner fort.",
     { tenk: "Tror du det var dumt eller lurt å tenne lampen når de bare hadde olje til én dag?", svar: "Her kan folk mene ulikt. Noen sier: Det var lurt, fordi litt lys er bedre enn ikke noe lys. Andre sier: De kunne ventet til de hadde nok." }
   ], oppg: [
-    O(1, "Hva heter det? Trekk strek.", kobl([[[() => snurrebass(0, 34, 1.1), ""], "dreidel"], [[() => G(0, 44, .3, stake(8)), ""], "hanukkastake"], [["🍩", ""], "boller stekt\ni olje"]], [2, 0, 1], { vb: 150, h: 112 }), "Snurrebassen heter dreidel. Staken med ni lys heter hanukkastake. Den siste er boller stekt i olje."),
+    O(1, "Hva heter det? Trekk strek.", kobl([[[() => snurrebass(0, 34, 1.1), ""], "dreidel"], [[() => G(0, 44, .3, stake(8)), ""], "hanukkastake"], [[T3("boller"), ""], "boller stekt\ni olje"]], [2, 0, 1], { vb: 150, h: 112 }), "Snurrebassen heter dreidel. Staken med ni lys heter hanukkastake. Den siste er boller stekt i olje."),
     O(2, "Det er den **femte** kvelden. Tegn flammer på lysene som skal brenne. Ikke glem tjenerlyset!", ark(1000, 330, G(500, 316, 1.2, stake(5, { flammer: false })), "En stake der fem lys og tjenerlyset mangler flammer"), "Fem lys og tjenerlyset. Det blir seks flammer."),
     O(3, "Hva brant lampen i tempelet med? Hvor mange dager brant den?", "", "Den brant med olje, og den brant i åtte dager.", { linjer: 1 }),
     O(4, "Hvor mange lys brenner det den siste kvelden når du teller med tjenerlyset?", "", "Ni lys. Åtte lys og tjenerlyset."),
@@ -58,8 +58,8 @@ return [
   ] },
   { navn: "Vi venter på jul", km: "KM14587 KM14596", inn: [
     "Lykta er hos Leo igjen. Denne gangen har han båret den med begge hendene, og han har *gått*.",
-    "**Advent** er ukene før jul. Ordet betyr at noe skal *komme*. I kirkene er det kristne venter på, julenatta, da de feirer at Jesus ble født. Hver søndag i advent tennes ett nytt lys. Når alle fire brenner, er det snart jul.",
-    { f: adventrom(), t: "I dag er det første søndag i **advent**. Hvor mange lys mangler?" },
+    "**Advent** er ukene før jul. Ordet betyr at noe skal *komme*. I kirken venter folk på julenatta. Da feirer kristne at Jesus ble født. Hver søndag i advent blir det tent ett nytt lys. Når alle fire brenner, er det snart jul.",
+    { f: adventrom(), t: "I dag er det første søndag i **advent**. Hvor mange lys er ikke tent ennå?" },
     { rad: [1, 2, 3, 4].map(n => ({ f: TROB("adventsstake", { antall: n, utsnitt: [60, 50, 270, 190] }), t: `${n}. søndag` })) },
     "Leo og far tror ikke på noen gud, men de har adventslys, stjerne i vinduet og grøt med mandel. «Hva feirer *vi*, da?» spør Leo. Far tenker seg om. «At vi har hverandre», sier han. «Og at sola snart snur.»\n\nSlik er det mange steder i Norge. Folk gjør mye av det samme i desember, men de har ulike grunner.",
     { snakk: "Å vente kan krible, og det kan være kjedelig. Hva venter du på? Hvor i kroppen kjenner du det? Hva gjør du når det er lenge igjen?" }
@@ -75,10 +75,10 @@ return [
     { f: TROB("julekrybbe", { navn: true }), t: "En **krybbe** er en kasse med mat til dyrene.", stor: true },
     { snakk: "Pek på en og en. Hvem tror du har gått lengst? Hvem ser mest trøtt ut? Hvem ville du helst sittet ved siden av?" },
     { visste: "Mange kristne har en slik **julekrybbe** hjemme eller i kirken. Noen steder ligger krybba tom helt til julaften. Da kommer barnet." },
-    { les: "Den natta i Betlehem", av: "Kristne forteller, fra Bibelen", tekst: "Maria og Josef hadde gått i mange dager. Maria skulle snart ha barn, og hun var trøtt. Da de kom til Betlehem, var byen full av folk. Det var ikke plass til dem der folk pleide å sove.\n\nDen natta ble barnet født. Det var Jesus. Maria tullet ham inn i tøy og la ham i en krybbe, for de hadde ingen seng.\n\nUte på markene satt noen **gjetere** og passet på sauene sine. Plutselig ble det lyst rundt dem, og der sto en engel! Gjeterne ble kjemperedde. «**Vær ikke redde!**» sa engelen. «I natt er det født et barn som dere skal bli glade for.» Gjeterne løp inn til byen, og alt var slik engelen hadde sagt." },
+    { les: "Den natta i Betlehem", av: "Kristne forteller, fra Bibelen", tekst: "Maria og Josef hadde reist langt. Maria skulle snart ha barn, og hun var trøtt. Da de kom til Betlehem, var byen full av folk. Det var ikke plass til dem der folk pleide å sove.\n\nDen natta ble barnet født. Det var Jesus. Maria tullet ham inn i tøy og la ham i en krybbe, for de hadde ingen seng.\n\nUte på markene satt noen **gjetere** og passet på sauene sine. Plutselig ble det lyst rundt dem, og der sto en engel! Gjeterne ble kjemperedde. «**Vær ikke redde!**» sa engelen. «Jeg kommer med en stor glede til alle! I dag er det født et barn.» Gjeterne løp inn til byen, og alt var slik engelen hadde sagt." },
     { rad: [{ f: TROB("julekrybbe", { utsnitt: [2, 166, 100, 92] }), t: "gjeterne" }, { f: TROB("julekrybbe", { utsnitt: [20, 36, 114, 104] }), t: "engelen" }, { f: TROB("julekrybbe", { utsnitt: [284, 158, 100, 92] }), t: "de vise mennene" }] },
     "**De vise mennene** kom langveisfra. De fulgte en stjerne og hadde med gull og to ting som luktet godt: røkelse og myrra. De ga gavene til barnet og dro hjem en annen vei.\n\nFor kristne er dette en av de viktigste fortellingene som finnes. De tror at Jesus er Guds sønn.",
-    { feil: "Mange tror det står i Bibelen at det var **tre** vise menn.", rett: "Bibelen forteller om tre *gaver*. Den sier ikke hvor mange menn som kom." },
+    { feil: "Mange tror det står i Bibelen at det var **tre** vise menn.", rett: "Bibelen forteller om tre *gaver*. Den sier ikke hvor mange menn som kom. På bilder er det ofte tre, én til hver gave." },
     "### Nissen står ikke i Bibelen\nNissen, juletreet, pepperkakene og strømpa på veggen er **skikker**. De er kommet til på andre måter og fra mange land. Noen feirer jul fordi Jesus ble født. Noen feirer for å være sammen med familien, og mange gjør begge deler. Andre feirer ikke jul. De har kanskje en stor fest en annen gang på året, og på julaften spiser de taco.",
     { gjor: "Spill **julefortellingen**. Dere kan være folk, eller bruke steiner, klosser eller sokker. Hvem er engelen? Hvordan ser det ut når man blir redd og så glad?", navn: "Prøv selv: et lite skuespill" },
     { snakk: "Una sender lykta videre med dette: **Hvorfor tror du at engelen gikk til gjeterne først, og ikke til en konge?**", navn: "Spørsmålet i Lykteboka" }

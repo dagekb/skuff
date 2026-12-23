@@ -1,6 +1,6 @@
 /* Norsk førskole, kapittel 3: lydene først, sist og midt i ordet */
 BOKER["norsk-0"].mer = [...(BOKER["norsk-0"].mer || []), () => {
-const V = BOKER["norsk-0"].v, FF = F.folk, { O, T, ark, scene, bilde, staar, rad, rute, rader, strek, tegn, felt, lydruter, sideskift, pus, pushode, pusgaa, pussover, barn, regn, vindu, JONAS, ASTA, ST, hjul } = V, { S, P, C, E, R, G, lem, TX, person, selvann, maake, sol, sky, tre, hund, hus, sekk, boble, bg, sjo, baat, blomst, is, brygge, telt } = FF;
+const V = BOKER["norsk-0"].v, FF = F.folk, { O, T, ark, scene, bilde, staar, rad, rute, rader, strek, tegn, felt, lydruter, pus, pushode, pusgaa, pussover, barn, regn, vindu, JONAS, ASTA, ST, hjul } = V, { S, P, C, E, R, G, lem, TX, person, selvann, maake, sol, sky, tre, hund, hus, sekk, boble, bg, sjo, baat, blomst, is, brygge, telt } = FF;
 const LYS = "#c98f55", RØD = "#d8432a";
 
 T.muffins = () => P("M-26 4H26L18 44H-18Z", "#8fc3ee") + P("M-14 6L-10 42M0 6V42M14 6L10 42", "none", 2) + P("M-34 6C-44 -8 -30 -20 -24 -20C-20 -40 20 -40 24 -20C32 -20 44 -8 34 6C20 14 -20 14 -34 6Z", "#b9793f") + C(-12, -14, 3, "#5b3b24", 0) + C(8, -20, 3, "#5b3b24", 0) + C(16, -6, 3, "#5b3b24", 0) + C(-4, -2, 3, "#5b3b24", 0) + C(0, -36, 7, RØD);
@@ -38,27 +38,27 @@ const torgM = () => scene(1000, 1240, bg(1000, 1240, "#cdeaf7") + sjo(1000, 430,
 return [
 { navn: "Ørene til katten", f: lytt3(), laer: ["å høre den første lyden i et ord", "å høre den siste lyden", "å høre lyden midt inni", "å telle lydene"], inn: [], del: [
   { navn: "Først i ordet", ferd: ["l0-forste-lyd"], antall: 0, km: "KM14145", inn: [
-    { les: "Øret som spretter", av: "Historien om katten, del 10", f: navneprove([["Felix?", 0], ["Kalle?", 0], ["Mango?", { ore: orepaa }], ["Molly?", { ore: orepaa, oye: "stor" }]]), tekst: "«Vi prøver mange navn,» sier Jonas. «Og så ser vi på katten.»\n\n«Pelle?» Katten sover.\n«Kalle?» Katten sover.\n«Mango?» Ett øre spretter rett opp!\n«Bella?» Øret faller ned.\n«Molly?» Opp igjen!\n\nUna hvisker: «Mmmango. Mmmolly. De begynner likt!»" },
+    { les: "Øret som spretter", av: "Historien om katten, del 10", f: navneprove([["Pelle?", 0], ["Kalle?", 0], ["Mango?", { ore: orepaa }], ["Molly?", { ore: orepaa, oye: "stor" }]]), tekst: "«Vi prøver mange navn,» sier Jonas. «Og så ser vi på katten.»\n\n«Pelle?» Katten sover.\n«Kalle?» Katten sover.\n«Mango?» Ett øre spretter rett opp!\n«Bella?» Øret faller ned.\n«Molly?» Opp igjen!\n\nUna hvisker: «Mmmango. Mmmolly. De begynner likt!»" },
     "Når vi sier et ord sakte, kan vi høre den **første lyden**. *Melk* begynner med mmm, og *sol* begynner med sss. Noen lyder er for korte til å dra ut. Da sier vi dem flere ganger: b, b, *ball*.",
     { f: rad([["melk", "mmm"], ["sol", "sss"], ["fisk", "fff"], ["ball", "b, b, b"]], { h: 270 }), t: "Hør på starten av ordet." },
     { regel: "Si **lyden**, ikke navnet på bokstaven. Melk begynner med *mmm*, ikke med *em*.", navn: "Si lyden" },
-    { gjor: "- **Lydkurven:** Ta med en kurv eller en bøtte. Finn tre ting som begynner med samme lyd.\n- **Jeg ser noe:** «Jeg ser noe som begynner med **mmm**.» Den som gjetter, tar neste.\n- **Hvem får gå?** «Alle som begynner med **lll**, kan gå og vaske hendene!»", navn: "Lydjakt" }, sideskift
+    { gjor: "- **Lydkurven:** Ta med en kurv eller en bøtte. Finn tre ting som begynner med samme lyd.\n- **Jeg ser noe:** «Jeg ser noe som begynner med **mmm**.» Den som gjetter, tar neste.\n- **Hvem får gå?** «Alle som begynner med **lll**, kan gå og vaske hendene!»", navn: "Lydjakt" }
   ], oppg: [
     O(1, "Si ordet i den gule ruta. Hvem **begynner** med samme lyd? Sett ring.", rader([["melk", "stol", "maane", "eple"], ["sol", "sag", "banan", "ku"], ["fisk", "and", "tog", "fly"], ["ball", "bil", "nal", "hus"]], { foran: true, h: 210 }), "måne, sag, fly, bil"),
     O(2, "Hvem begynner med **k**, som i *katt*? Sett ring.", rute(["ku", "sol", "kaktus", "ball", "krabbe", "kurv"]), "ku, kaktus, krabbe og kurv"),
     O(3, "Hvem begynner likt? Sett strek.", strek(["fly", "sykkel", "lampe", "mynt"], ["melon", "fot", "sag", "log"]), "fly – fot, sykkel – sag, lampe – løk, mynt – melon"),
-    O(3, "**Stranda.** Hvor mange ting finner du som begynner med **sss**? Sett et kryss på hver.", strandS(), "Vi fant sol, svane, sel, seil, stige, stol, spade, sandslott, sykkel, snegl, sko, stein, sokk, slange, solbriller, sitron, sekk, saks, såpe og sag. Og sand! *Sky* begynner med lyden *sj*, så den teller ikke. Finner dere flere, er det flott."),
+    O(3, "**Stranda.** Hvor mange ting finner du som begynner med **sss**? Sett et kryss på hver.", strandS(), "Vi fant sol, svane, sel, seil, stige, stol, spade, sandslott, sykkel, snegl, sko, stein, sokk, slange, solbriller, sitron, sekk, saks, såpe og sag. Og sand! *Sky* begynner med lyden *sj*, så den teller ikke. Sier dere *sjlange*, bestemmer dere selv om slangen får være med. Finner dere flere, er det flott."),
     O(4, "**Torget.** Her er det fullt av ting som begynner med **mmm**. Finn så mange du kan. (Navnet til en av barna begynner også slik!)", torgM(), "Vi fant måne, måke, mygg, mur, melon, mais, melk, muffins, mamma, Mira, mann, mikrofon, mynter, marihøne og maur. Finner dere flere, er det flott."),
     O(4, "Én i hver rad begynner **ikke** med samme lyd som de andre. Sett kryss.", rader([["bil", "ball", "pil", "bok"], ["nal", "maur", "nese", "nokkel"], ["tann", "te", "drage", "tromme"], ["hatt", "hus", "hund", "kopp"]], { h: 158 }), "pil, maur, drage og kopp"),
-    O(5, "Hvilken lyd begynner navnet ditt med? Tegn tre ting som begynner med den samme lyden.", felt(["", "", ""], { h: 380 }), "For eksempel: Una – ugle, ull og ut. Er lyden sjelden, kan dere bruke navnet til en venn.")
+    O(5, "Hvilken lyd begynner navnet ditt med? Tegn tre ting som begynner med den samme lyden.", felt(["", "", ""], { h: 380 }), "For eksempel: Una – ugle, ull og ulv. Er lyden sjelden, kan dere bruke navnet til en venn.")
   ] },
   { navn: "Sist i ordet", ferd: ["l0-siste-lyd"], antall: 0, km: "KM14145", inn: [
     { les: "Halen som banker", av: "Historien om katten, del 11", f: navneprove([["Jonas?", { hale: "slaar" }, 1], ["Mira?", { ore: orepaa }], ["Markus?", { ore: orepaa, hale: "slaar", oye: "stor" }, 1]]), tekst: "Leo ligger på magen. Han ser på den andre enden av katten.\n\n«Jonas?» BANK, sier halen i gulvet.\n«Hei, det er jo meg!» sier Jonas.\n«Mira?» Øret spretter opp. Halen er stille.\n«Markus?» Øret opp OG halen i gulvet. BANK!\n\n«Mmmarkusss,» sier Una. «Navnet begynner med mmm. Og det slutter med sss!»\n\nOmar tenker. Så begynner han å le.\n\n«Nei,» sier han. «Ingen katt kan hete *det*.»" },
     "Den **siste lyden** er den vi hører helt til slutt. Bli stående på den: *isss*. *Is* slutter med sss, og *sol* slutter med lll. Pass på! *Sol* begynner med sss, men den slutter med noe annet.",
     { f: ordslange(["is", "sol", "log", "kanin", "nal"]), t: "En ordslange: is – sol – løk – kanin – nål. Hvert ord begynner med lyden det forrige sluttet på." },
-    { gjor: "Lag ordslange i bilen eller på bussen. Den ene sier et ord. Den andre finner et ord som **begynner** med lyden det første **sluttet** med. Er det vanskelig? Ta dyr, mat og ting om hverandre, og hjelp hverandre.", navn: "Ordslange" }, sideskift
+    { gjor: "Lag ordslange i bilen eller på bussen. Den ene sier et ord. Den andre finner et ord som **begynner** med lyden det første **sluttet** med. Er det vanskelig? Ta dyr, mat og ting om hverandre, og hjelp hverandre.", navn: "Ordslange" }
   ], oppg: [
-    O(1, "Hvem **slutter** med sss, som i *is*? Sett ring.", rute(["gris", "sol", "saks", "eple", "bil", "hus"], { h: 330 }), "gris, saks og hus"),
+    O(1, "Hvem **slutter** med sss, som i *is*? Sett ring.", rute(["gris", "sol", "saks", "eple", "bil", "hus"], { h: 220 }), "gris, saks og hus"),
     O(2, "Hvem slutter med **samme lyd** som bildet i den gule ruta? Sett ring.", rader([["sol", "bil", "katt", "is"], ["tann", "sko", "kanin", "ost"], ["bok", "tre", "fly", "krok"]], { foran: true, h: 176 }), "bil, kanin, krok"),
     O(3, "Hvem slutter likt? Sett strek.", strek(["is", "ball", "stein", "hatt"], ["mann", "gris", "fot", "stol"]), "is – gris, ball – stol, stein – mann, hatt – fot"),
     O(4, "Hvem kommer etterpå i ordslangen? Hør på **slutten** av det første ordet, og finn det som **begynner** slik.", rader([["hus", "ball", "sko", "ku"], ["sol", "lampe", "sopp", "maane"], ["tann", "te", "eple", "nal"], ["bok", "bil", "kurv", "ost"]], { foran: true, h: 164 }), "sko, lampe, nål og kurv"),
@@ -69,9 +69,9 @@ return [
     "Den **midterste lyden** kan ofte synges. Syng *sooool*, *biiiil* og *saaaag*! Da hører du den godt. Syngelydene heter **vokaler**, og munnen lager en ny form for hver av dem.",
     { f: munner(), t: "Lag de samme munnene foran speilet. Hvilken lyd er midt inni ordet?" },
     { gjor: "- Syng «Bæ, bæ, lille lam» bare med **iii**. Så bare med **ooo**.\n- Si navnene deres med **aaa** på alle syngelydene. Una blir *Ana*, og Omar blir *Amar*.", navn: "Sangen som gikk i stykker" },
-    { tenk: "Hva tror **du** Omar tenkte på? Prøv flere syngelyder mellom mmm og sss.", svar: "Det røper vi ikke ennå! Hvisk svaret til en voksen. I kapittel 6 får du vite om du hadde rett." }, sideskift
+    { tenk: "Hva tror **du** Omar tenkte på? Prøv flere syngelyder mellom mmm og sss.", svar: "Det røper vi ikke ennå! Hvisk svaret til en voksen. I kapittel 6 får du vite om du hadde rett." }
   ], oppg: [
-    O(1, "Syng ordene. Hvem har **ooo** i midten, som i *sol*? Sett ring.", rute(["stol", "bil", "hatt", "krok"], { kol: 2, h: 330 }), "stol og krok"),
+    O(1, "Syng ordene. Hvem har **ooo** i midten, som i *sol*? Sett ring.", rute(["stol", "bil", "hatt", "krok"], { kol: 4, h: 270 }), "stol og krok"),
     O(2, "Hvem har **iii** i midten, som i *bil*? Sett ring.", rute(["gris", "sol", "pil", "hus", "ris", "saks"]), "gris, pil og ris"),
     O(3, "Hvem har **samme lyd** i midten? Syng dem! Sett strek.", strek(["bil", "bok", "hus", "nal"], ["stol", "baat", "gris", "bur"]), "bil – gris, bok – stol, hus – bur, nål – båt"),
     O(4, "Én i hver rad har en **annen** lyd i midten. Sett kryss.", rader([["sol", "krok", "bil", "fot"], ["gris", "pil", "ris", "bur"], ["baat", "nal", "hus", "skaal"]], { h: 176 }), "bil, bur og hus"),
@@ -81,7 +81,7 @@ return [
     { les: "Steinene", av: "Historien om katten, del 13", f: steinbord(), tekst: "Una legger én stein for hver lyd.\n\n*Is*: i – s. To steiner.\n*Katt*: k – a – tt. Tre steiner.\n\nSå legger hun tre steiner for lappen. Mmm. En hemmelig lyd. Sss.\n\nKatten ser på steinene. Den løfter poten. Veldig, veldig sakte dytter den på den midterste.\n\nKlirr!" },
     "Klapp og lyder er ikke det samme. *Sol* er **ett** klapp, men ordet har **tre** lyder: s – o – l. Si ordet sakte, og legg en stein for hver lyd du hører.",
     { f: steinruter(), t: "Én stein for hver lyd. Pek mens du sier dem." },
-    { gjor: "Legg fire ark på rad på gulvet. Den voksne sier et ord. Barnet hopper ett hopp for hver lyd: **s – k – o**. Hvor mange ark trengte dere? Prøv *is, bil, sko, gris*. En bamse kan også hoppe.", navn: "Hopp lydene" }, sideskift
+    { gjor: "Legg fire ark på rad på gulvet. Den voksne sier et ord. Barnet hopper ett hopp for hver lyd: **s – k – o**. Hvor mange ark trengte dere? Prøv *is, bil, sko, gris*. En bamse kan også hoppe.", navn: "Hopp lydene" }
   ], oppg: [
     O(1, "Si ordet sakte. Fargelegg **én rute for hver lyd**.", lydruter([["is", 3], ["sol", 3], ["ku", 3], ["bil", 3]], { h: 200, s: 1.45 }), "is: 2, sol: 3, ku: 2, bil: 3"),
     O(2, "To lyder eller tre? Sett ring rundt prikkene.", prikkvalg(["te", "sko", "aal", "hatt"]), "te: 2, sko: 3, ål: 2, hatt: 3"),

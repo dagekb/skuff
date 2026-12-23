@@ -29,15 +29,14 @@ BOKER["matte-1"].mer = [...(BOKER["matte-1"].mer || []), () => {
     { f: linjeark(230, 160, { fra: 5, til: 16, merk: [8], hoppe: [[8, 10, "+ 2"], [10, 13, "+ 3"]] }, "", "Tallinje med hopp fra 8 til 10 og fra 10 til 13") },
     { eks: "Regn ut 9 + 4.", f: F1(150, G(120, 8, 1, eske(9, 1, { c: 56 })) + G(560, 8, 1, eske(0, 3, { c: 56 })), "En full eske med 9 røde og 1 blå, og en eske med 3 blå"), los: ["9 mangler **1** på å bli 10.", "Vi deler 4 i 1 og 3. Da får vi 9 + 1 + 3.", "10 + 3 = **13**"] },
     { feil: "7 + 5: «7 pluss 3 er 10. Svaret er 10!»", rett: "Husk **resten**. 5 er 3 og 2. Vi har brukt 3, så det er 2 igjen: 10 + 2 = 12.", navn: "Ikke glem resten" },
-    { gjor: "Bruk de to store, tomme eskene. Ta kortene fra 5 til 9 ut av en kortstokk. Trekk to kort. Legg så mange knapper i hver eske, og fyll opp den første. Hvor mange er det til sammen?", navn: "Eskespillet" },
-    { f: F1(210, G(12, 6, 1, eske(0, 0, { c: 90 })) + G(514, 6, 1, eske(0, 0, { c: 90 })), "To store, tomme esker") }
+    { gjor: "Ta kortene fra 5 til 9 ut av en kortstokk. Trekk to kort. Legg så mange knapper i hver eske, og fyll opp den første. Hvor mange er det til sammen?", navn: "Eskespillet", f: F1(210, G(12, 6, 1, eske(0, 0, { c: 90 })) + G(514, 6, 1, eske(0, 0, { c: 90 })), "To store, tomme esker") }
   ], oppg: [
     O(1, "Tegn de blå prikkene. Fyll den første esken først. Skriv svaret.", F1(400, [[9, 3], [8, 4]].map(([a, b], i) => G(20, 8 + i * 200, 1, eske(a, 0, { c: 58 })) + G(360, 8 + i * 200, 1, eske(0, 0, { c: 58 })) + G(690, 88 + i * 200, 1, regn(`${a} + ${b} = __`, { s: 48 }).u)).join(""), "To par esker. Den første har 9 og den andre 8 røde prikker."), "12 og 12"),
     O(2, "Tegn de to hoppene. Skriv svaret.", linjestykke({ fra: 4, til: 15, merk: [7] }, "7 + 6 = __", 186) + linjestykke({ fra: 6, til: 17, merk: [9] }, "9 + 7 = __", 186), "13 og 16. Hoppene er + 3 og + 3, og + 1 og + 6."),
     O(2, "Hva mangler?", stykker(["9 + 5 = 9 + 1 + _", "8 + 6 = 8 + 2 + _", "7 + 4 = 7 + 3 + _", "6 + 9 = 5 + 1 + _"], { kol: 2, s: 42, h: 92, x0: 16 }), "4, 4, 1 og 9"),
     O(3, "Regn ut.", stykker(["9 + 2 = __", "8 + 3 = __", "9 + 6 = __", "7 + 7 = __", "8 + 7 = __", "6 + 5 = __", "9 + 9 = __", "5 + 8 = __"], { h: 88 }), "11, 11, 15, 14, 15, 11, 18 og 13"),
     O(4, "Hva mangler? Skriv tallet.", stykker(["9 + _ = 12", "8 + _ = 14", "_ + 7 = 11", "_ + 9 = 17"], { h: 92 }), "3, 6, 4 og 8"),
-    O(5, "Selma har glemt hva som sto på to av skjellene. De to tallene er **like**, og summen er 16. Hvilket tall står det på dem? Hva om summen var 17?", F1(110, ting(430, 56, () => skjell("#fff"), 1.3) + ting(570, 56, () => skjell("#fff"), 1.3), "To tomme skjell"), "8 på begge. 17 går ikke, for 17 er et oddetall og kan ikke deles i to like tall.")
+    O(5, "Selma har glemt hva som sto på to av skjellene. De to tallene er **like**, og til sammen er de 16. Hvilket tall står det på dem? Kunne de vært 17 til sammen?", F1(110, ting(430, 56, () => skjell("#fff"), 1.3) + ting(570, 56, () => skjell("#fff"), 1.3), "To tomme skjell"), "8 på begge. Nei, 17 er et oddetall og kan ikke deles i to like tall.")
   ] },
   { navn: "Ned til ti først", ferd: ["m1-minus-20"], antall: 0, inn: [
     "Selma har 13 skjell: en full eske og tre løse. En kunde vil kjøpe **fem**.\n\n«Ta de tre løse først,» sier Omar. «Så trenger vi bare å ta to fra esken.»",
@@ -77,7 +76,7 @@ BOKER["matte-1"].mer = [...(BOKER["matte-1"].mer || []), () => {
     { f: bilderegn([[hel(0, 3).map(i => G(-230 + i * 88, 40, .78, geit())).join("") + TX(100, 20, "+", { s: 52, f: ROEDM }) + [0, 1].map(i => G(172 + i * 88, 40, .78, geit())).join(""), "4 + 2 = 6"]], { h: 130, x: 290, xs: 690, s: 56 }), t: "Det **kom** noen. Vi legger sammen." },
     { f: bilderegn([[hel(0, 4).map(i => G(-230 + i * 104, 40, .85, sau())).join("") + [3, 4].map(i => P(`M${-272 + i * 104} -36L${-192 + i * 104} 40M${-192 + i * 104} -36L${-272 + i * 104} 40`, "none", 6, `style="stroke:${ROEDM}"`)).join(""), "5 − 2 = 3"]], { h: 130, x: 290, xs: 690, s: 56 }), t: "Fem sauer sto på kaia. To **gikk** om bord. Vi tar bort." },
     { regel: "1. Lytt til hele fortellingen.\n2. Tegn den, eller spill den med knapper.\n3. Kommer det noen? Blir noe borte? Skal vi finne forskjellen?\n4. Regn ut.\n5. Tenk: Kan svaret stemme?", navn: "Slik løser du en regnefortelling" },
-    { eks: "Leo solgte 9 skjell. Una solgte 6. Hvor mange flere solgte Leo?", f: F1(150, hel(0, 8).map(i => ting(150 + i * 82, 38, "skjell", .82)).join("") + hel(0, 5).map(i => ting(150 + i * 82, 114, "rosa", .82)).join("") + fjes("leo", 50, 44, .9) + fjes("una", 50, 118, .9), "Ni skjell til Leo og seks til Una"), los: ["Det er ingen som får noe, og ingen som mister noe. Vi skal finne **forskjellen**.", "9 − 6 = 3", "Leo solgte **3** flere. Se på tegningen: Stemmer det?"] },
+    { eks: "Leo solgte 9 skjell. Una solgte 6. Hvor mange flere solgte Leo?", f: F1(150, hel(0, 8).map(i => ting(150 + i * 82, 38, "skjell", .82)).join("") + hel(0, 5).map(i => ting(150 + i * 82, 114, "rosa", .82)).join("") + fjes("leo", 50, 44, .9) + fjes("una", 50, 118, .9), "Ni skjell til Leo og seks til Una"), los: ["Vi skal ikke legge noe til og ikke ta noe bort. Vi skal finne **forskjellen**.", "9 − 6 = 3", "Leo solgte **3** flere. Se på tegningen: Stemmer det?"] },
     { feil: "«Det står **flere** i oppgaven, så jeg må ta pluss!»", rett: "Ett ord er ikke nok. Du må forstå **hva som skjer**. «Hvor mange flere har Leo?» er et minusstykke.", navn: "Ord kan lure deg" },
     { gjor: "Finn på en fortelling til et stykke, for eksempel 7 − 3. Den må gjerne være tullete! Fortell den til noen, og la dem gjette stykket.\n\n«Sju pølser gikk på tur. Tre ramlet i grøfta …»", navn: "Tullefortelling" }
   ], oppg: [
@@ -89,7 +88,7 @@ BOKER["matte-1"].mer = [...(BOKER["matte-1"].mer || []), () => {
     O(3, "Det er 9 på bussen. På stoppet går 4 på. Ingen går av. Hvor mange er det nå? Tegn, og skriv stykket.", rammeMed("_ + _ = __", 250), "9 + 4 = 13"),
     O(4, "Leo hadde noen skjell. Leo fant 5 til. Nå har Leo 11. Hvor mange hadde Leo først?", F1(100, iMidten(500, 70, regn("_ + 5 = 11", { s: 56 })), "En rute pluss 5 er lik 11"), "6, for 6 + 5 = 11"),
     O(4, "Det er 10 på ferga. 3 går av, og 6 går på. Hvor mange er det nå?", F1(100, iMidten(500, 70, regn("10 − _ + _ = __", { s: 56 })), "10 minus en rute pluss en rute er lik en rute"), "13. 10 − 3 = 7, og 7 + 6 = 13."),
-    O(5, "Lag en fortelling som passer til stykket **12 − 5 = 7**. Tegn den.", ramme(190), "For eksempel: Selma har 12 skjell og selger 5. Eller: Omar er 12 år, og Mira er 5. Hvor mange år er det mellom dem?")
+    O(5, "Lag en fortelling som passer til stykket **12 − 5 = 7**. Tegn den.", ramme(190), "For eksempel: Selma har 12 skjell og selger 5. Eller: Storebror er 12 år, og lillesøster er 5. Hvor mange år er det mellom dem?")
   ] }
 ], sam: ["Går svaret over ti, fyller du tieren først: 8 + 5 = 8 + 2 + 3 = 13.", "Skal du under ti, går du ned til ti først: 13 − 5 = 13 − 3 − 2 = 8.", "Det finnes flere riktige måter å regne på.", "I en regnefortelling må du finne ut hva som skjer: Kommer noen? Går noen? Skal vi finne forskjellen?"] },
 

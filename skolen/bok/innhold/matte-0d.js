@@ -29,6 +29,7 @@ const letebilde = () => { let u = bg(1000, 1310, "#dbeaf5", "#9fbf8a", 520) + G(
 const LAPP = (t, k) => [t, "rute"];
 
 return { navn: "Trollfjellet", f: fjellet(), laer: ["å finne ut hva som er størst, høyest og lengst", "å måle med hender, føtter og klosser", "å finne ut hva som er tyngst", "å snakke om tid"], inn: [
+  "Her bor trollene. Hvor mange troll ser du? Hvor mange fjelltopper med snø er det? Er det like mange?",
   { les: "Fem føtter bort", tekst: "På Trollfjellet bor det troll. Små, mellomstore og ett så stort at det vokser trær på hodet.\n\n«Knappen?» brummer det største trollet. «Den ligger bak den steinen der. Det er **fem føtter** bort.»\n\n«Lett!» sier Leo. Han setter foten ned fem ganger. Én, to, tre, fire, fem.\n\nHan er ikke engang i nærheten.\n\n«Trollet lurer oss!» sier Selma.\n\nMira ser på foten til Leo. Så ser hun på foten til trollet.\n\n«Nei,» sier hun. «Men det er litt forskjell på føtter.»" },
   { snakk: "Hvorfor kom ikke Leo fram? Hvor mange av dine føtter tror du det er plass til i én trollfot?" }
 ], del: [
@@ -100,7 +101,7 @@ return { navn: "Trollfjellet", f: fjellet(), laer: ["å finne ut hva som er stø
 const GJEST = ["ahkku", "far", "bib", "nabo", "mor"];
 const tegnet = (t, x, y, s = 80, f = "#d8432a") => TX(x, y + s * .36, t, { s, f });
 // Tre ruter med tre deler av en fortelling
-const tre3 = (l, alt) => ark(1000, 300, l.map(([t, n, f], i) => R(i * 333 + 7, 8, 319, 284, f || ["#e4f2fb", "#fff3d6", "#e6f5e2"][i], 18, 2.6) + G(i * 333 + 166, 118, 1, t) + TX(i * 333 + 166, 272, n, { s: 38 })).join(""), alt);
+const tre3 = (l, alt, h = 232) => ark(1000, h, l.map(([t, n, f], i) => R(i * 333 + 7, 6, 319, h - 12, f || ["#e4f2fb", "#fff3d6", "#e6f5e2"][i], 18, 2.6) + G(i * 333 + 166, h * .39, 1, t) + TX(i * 333 + 166, h - 24, n, { s: 38 })).join(""), alt);
 const flokk = (t, n, s = .8, kol) => gr(t, n, { s, kol });
 // Bilde, tegn, bilde og ei rute å skrive i
 const stykke = (l, { h = 170, a = 190, b = 560 } = {}) => ark(1000, l.length * h, l.map(([t1, n1, op, t2, n2, s = .75], r) => { const y = r * h + h / 2; return (r ? `<path d="M20 ${r * h}H980" stroke="#d9dce8" stroke-width="2.4"/>` : "") + G(a, y, 1, flokk(t1, n1, s)) + tegnet(op, (a + b) / 2, y, 84) + G(b, y, 1, flokk(t2, n2, s)) + P(`M${b + 130} ${y}H${b + 200}M${b + 180} ${y - 18}L${b + 202} ${y}L${b + 180} ${y + 18}`, "none", 6) + R(860, y - 52, 104, 104, "#fff", 12, 3); }).join(""));
@@ -117,13 +118,14 @@ const funnet = () => scene(1000, 440, `<rect width="1000" height="440" fill="#ff
 const diplom = () => ark(1000, 700, R(14, 14, 972, 672, "#fff8e6", 30, 5) + R(34, 34, 932, 632, "none", 22, 2.4) + seq(5).map(i => G(120, 130 + i * 110, 1.15, knapp()) + G(880, 130 + i * 110, 1.15, knapp())).join("") + TX(500, 130, "Diplom", { s: 84 }) + TX(500, 200, "til", { s: 36, w: 500 }) + `<path d="M230 300H770" stroke="${S}" stroke-width="3" stroke-dasharray="4 8"/>` + TX(500, 356, "som har funnet ti knapper,", { s: 34, w: 500 }) + TX(500, 402, "telt til ti og hjulpet Selma", { s: 34, w: 500 }) + TX(500, 448, "minst hundre ganger.", { s: 34, w: 500 }) + G(290, 652, .78, tora({ knapper: 10 })) + G(710, 652, .92, Selma({ munn: "ler", uten: true, hale: false })) + TX(500, 560, "Hilsen", { s: 30, w: 500 }) + TX(500, 606, "Tora og Selma", { s: 36 }), "Diplom med ti knapper");
 
 return { navn: "Fest på brygga", f: festen(), laer: ["hvilke tall som er tallvenner", "å finne ut hvor mange det blir når noen kommer", "å finne ut hvor mange som er igjen når noen går"], inn: [
+  "Endelig hjemme! Det henger to snorer med vimpler over brygga. Tell vimplene på hver snor. Er det like mange?",
   { les: "Ni knapper", tekst: "Tia er hjemme igjen. TUUUT! Hele byen kommer ut på brygga, og snart er det kake, boller og ballonger overalt.\n\nKaptein Tora har sydd fast knappene. Hun teller dem en gang til. «Én, to, tre, fire, fem, seks, sju, åtte, ni.»\n\nHun ser under brygga. Hun ser i kaka.\n\n«Ni,» sier hun. «Vi får feste likevel.»\n\n«Jeg skal passe ekstra godt på,» sier Selma. «Jeg ser *alt*. Jeg har ikke tatt av meg lua en eneste gang på hele turen!»" },
-  { snakk: "Hva ville du ha gjort hvis én knapp fortsatt var borte? Har du noen gang lett etter noe du hadde på deg?" }
+  { snakk: "Hva ville du ha gjort hvis én knapp fortsatt var borte? Hvor ville du ha lett?" }
 ], del: [
   { navn: "Tallvenner", ferd: ["m0-tallvenner-5"], km: "KM13234 KM13241 KM13235", antall: 0, inn: [
     "Fem boller skal fordeles på to fat. Det kan gjøres på mange måter, men det er fem boller hele tiden.",
     { f: ark(1000, 420, [[4, 1], [3, 2], [2, 3], [1, 4]].map(([a, b], i) => { const x = (i % 2) * 500, y = Math.floor(i / 2) * 210; return R(x + 7, y + 7, 486, 196, ["#fff3d6", "#e4f2fb", "#e6f5e2", "#fbe9e4"][i], 18, 2.6) + [[a, 130], [b, 370]].map(([n, X]) => G(x + X, y + 74, 1.1, fat("", 92)) + G(x + X, y + 78, 1, gr(bolle(), n, { s: .46, kol: n > 3 ? 2 : n, dy: 56 })) + TX(x + X, y + 176, n, { s: 50 })).join("") + TX(x + 250, y + 176, "og", { s: 32, w: 500 }); }).join(""), "Fem boller delt som 4 og 1, 3 og 2, 2 og 3, 1 og 4"), t: "4 og 1. 3 og 2. 2 og 3. 1 og 4. Alltid fem!" },
-    { regel: "To tall som blir fem til sammen, er **femmervenner**: 4 og 1, og 3 og 2.\n\nDet er det samme om du sier **3 og 2** eller **2 og 3**. Bollene er like mange.", navn: "Femmervenner" },
+    { regel: "To tall som blir fem til sammen, er **femmervenner**: 4 og 1, 3 og 2, og 5 og 0.\n\nDet er det samme om du sier **3 og 2** eller **2 og 3**. Bollene er like mange.", navn: "Femmervenner" },
     { tenk: "Hold opp fem fingre. Bøy ned to. Hvor mange står igjen?", svar: "Tre. To og tre er venner." },
     { gjor: "Legg fem klosser på bordet. Den ene lukker øynene. Den andre gjemmer noen under en kopp. Hvor mange er under koppen? Tell dem du ser, og finn vennen!", navn: "Under koppen" }
   ], oppg: [
@@ -137,7 +139,7 @@ return { navn: "Fest på brygga", f: festen(), laer: ["hvilke tall som er tallve
     "**Tre** måker sitter på brygga. Så kommer det **to** til. Hvor mange er det nå?",
     { f: tre3([[flokk(maake({ vinge: "ned" }), 3, .85), "3 sitter der"], [flokk(maake(), 2, .85), "2 kommer"], [gr(maake({ vinge: "ned" }), 5, { s: .72, kol: 3 }), "5 til sammen"]], "Tre måker, to måker til, og fem måker til sammen") },
     "Det var tre. Det kom to. Nå er det **fem**. Når noen *kommer*, blir det flere. Da bruker vi tegnet **+**. Det heter **pluss**.",
-    { regel: "Tre **pluss** to blir fem.", navn: "3 + 2", f: ark(620, 110, TX(110, 82, 3, { s: 84 }) + tegnet("+", 220, 52, 90) + TX(330, 82, 2, { s: 84 }) + TX(430, 76, "blir", { s: 40, w: 500 }) + TX(530, 82, 5, { s: 84 }), "3 pluss 2 blir 5", 400) },
+    { regel: "Tre **pluss** to blir fem.", navn: "3 + 2", f: ark(620, 104, TX(110, 82, 3, { s: 84 }) + tegnet("+", 220, 52, 90) + TX(330, 82, 2, { s: 84 }) + TX(430, 76, "blir", { s: 40, w: 500 }) + TX(530, 82, 5, { s: 84 }), "3 pluss 2 blir 5", 320) },
     { eks: "Det ligger **fire** boller på fatet. Leo legger på **to** til. Hvor mange boller er det?", los: ["Du trenger ikke begynne på én. Du *vet* at det er fire. Si «fire».", "Tell videre for hver bolle som kommer: «**fem, seks**».", "Det er **seks** boller. 4 + 2 blir 6."] },
     { feil: "Selma teller videre slik: «*Fire*, fem!» og peker på de to nye bollene. Da blir det bare fem.", rett: "Fire er bollene som lå der fra før. Den første nye heter **fem**, og den neste heter **seks**.", navn: "Oi, Selma!" },
     { gjor: "Kast to terninger. Hvor mange prikker er det til sammen? Prøv å telle videre fra den største.", navn: "To terninger" }
@@ -151,7 +153,7 @@ return { navn: "Fest på brygga", f: festen(), laer: ["hvilke tall som er tallve
   ] },
   { navn: "Noen går", ferd: ["m0-minus-historie"], km: "KM13234 KM13230", antall: 0, inn: [
     "Una har **fem** ballonger. Oi! Vinden tar **to** av dem. Hvor mange har hun igjen?",
-    { f: tre3([[flokk(ballong("rosa"), 5, .85), "5 ballonger"], [G(0, 0, 1, G(-40, 0, .9, ballong("rosa")) + G(44, -14, .9, ballong("rosa")) + vind(-100, 66, .8)), "2 flyr bort"], [flokk(ballong("rosa"), 3, .85), "3 igjen"]], "Fem ballonger, to flyr bort, tre igjen") },
+    { f: tre3([[flokk(ballong("rosa"), 5, .85), "5 ballonger"], [G(0, 0, 1, G(-40, 0, .9, ballong("rosa")) + G(44, -14, .9, ballong("rosa")) + vind(-100, 66, .8)), "2 flyr bort"], [flokk(ballong("rosa"), 3, .85), "3 igjen"]], "Fem ballonger, to flyr bort, tre igjen", 310) },
     "Det var fem. To ble borte. Nå er det **tre** igjen. Når noen *går*, blir det færre. Da bruker vi tegnet **−**. Det heter **minus**.",
     { regel: "Fem **minus** to blir tre.", navn: "5 − 2", f: ark(620, 110, TX(110, 82, 5, { s: 84 }) + tegnet("−", 220, 52, 90) + TX(330, 82, 2, { s: 84 }) + TX(430, 76, "blir", { s: 40, w: 500 }) + TX(530, 82, 3, { s: 84 }), "5 minus 2 blir 3", 400) },
     { eks: "Det er **sju** boller på bordet. Trollet spiser **tre**. Hvor mange er igjen?", los: ["Sett en strek over dem trollet spiste, én og én: tre streker.", "Tell dem som *ikke* har strek: én, to, tre, **fire**.", "Det er **fire** boller igjen. 7 − 3 blir 4."], f: ark(1000, 120, seq(7).map(i => G(92 + i * 136, 56, 1.1, bolle()) + (i > 3 ? `<path d="M${92 + i * 136 - 44} 96L${92 + i * 136 + 44} 18" stroke="#d8432a" stroke-width="7" stroke-linecap="round"/>` : "")).join(""), "Sju boller, og tre av dem har strek over seg") },
@@ -165,21 +167,22 @@ return { navn: "Fest på brygga", f: festen(), laer: ["hvilke tall som er tallve
     { grad: 5, sp: "Det er **ti** boller. Omar spiser to, og trollet spiser fire. Hvor mange er det igjen?", f: ark(1000, 90, seq(10).map(i => G(54 + i * 99, 44, 1, bolle())).join("")), svar: "Fire" },
     { grad: 5, sp: "Noen barn er på brygga. Så kommer to til. Nå er de **fem**. Hvor mange var der først?", svar: "Tre" }
   ] },
-  { navn: "Letebilde: Festen", km: "KM13234 KM13229", antall: 0, inn: [{ f: letebilde() }, "Alle er kommet! Den **tiende** knappen er her også. Den har vært med på *hele* turen. Kan du finne den før kapteinen gjør det? Se nøye på alle."], oppg: [
-    { grad: 1, sp: "Finn kaptein Tora, trollet, reven, haren og bjørnen.", svar: "Tora står til venstre. Bjørnen, reven og haren står på rad under henne, og trollet står til høyre." },
-    { grad: 2, sp: "Tell på bildet. Skriv tallet.", f: celler([[ballong(), 1.1], [bolle(), 1], [gave(), .95], [G(0, 24, 1.3, mus()), 1]].map(([t, s]) => [G(0, 0, s, t), "rute"]), { kol: 4, h: 200 }), svar: "5 ballonger, 6 boller, 4 gaver og 3 mus" },
+  { navn: "Letebilde: Festen", km: "KM13234 KM13229", antall: 0, inn: [{ f: letebilde() }, "Alle er kommet! Den **tiende** knappen er her også, og den har vært med på *hele* turen. Se nøye på alle, fra topp til tå."], oppg: [
+    { grad: 1, sp: "Finn kaptein Tora, trollet, reven, haren og bjørnen.", svar: "Tora står til venstre, og trollet til høyre. De tre dyrene står på rad under Tora." },
+    { grad: 2, sp: "Tell på bildet. Skriv tallet.", f: celler([[ballong(), 1.1], [bolle(), 1], [gave(), .95], [G(0, 24, 1.3, mus()), 1]].map(([t, s]) => [G(0, 0, s, t), "rute"]), { kol: 4, h: 184 }), svar: "5 ballonger, 6 boller, 4 gaver og 3 mus" },
     { grad: 3, sp: "**To** av bollene blir spist. Hvor mange er igjen?", svar: "Fire boller" },
-    { grad: 4, sp: "Hvor mange vinduer på Tia er tomme? Hvor mange er det noen i?", svar: "Fire er tomme, og i seks er det noen. Seks og fire er tiervenner." },
+    { grad: 4, sp: "Hvor mange vinduer på Tia er tomme? Hvor mange er det noen i?", svar: "Fire er tomme, og i seks er det noen." },
     { grad: 5, sp: "Hvor er den tiende knappen?", svar: "På lua til Selma! Til den voksne: La barnet oppdage det selv. Se så på neste side." }
   ] },
   { navn: "Den tiende knappen", km: "KM13229 KM13230", antall: 0, inn: [
     { les: "Alle ser på Selma", f: funnet(), tekst: "«Selma,» sier Una sakte. «Hva er det du har på lua?»\n\n«En dusk,» sier Selma.\n\n«Under dusken.»\n\nSelma tar av seg lua. Der sitter det en knapp. Den er rund og gul, og den har fire hull.\n\n«Åååå,» sier Selma. «Den har jeg jo ikke *sett*. Den satt jo på hodet mitt!»\n\nKaptein Tora syr den fast og knepper hele frakken. Så teller alle, så det høres helt til Trollfjellet: én, to, tre, fire, fem, seks, sju, åtte, ni …\n\n«TI!» roper Selma. «Ti er *akkurat* mange nok.»" },
+    { snakk: "Har du noen gang lett etter noe du hadde på deg? Hva var det?" }
   ], oppg: [
     { grad: 1, sp: "Fargelegg den siste knappen! Tell alle knappene høyt.", f: frakkfig(9, 1), svar: "Ti. Ingen mangler." },
-    { grad: 2, sp: "Bla tilbake til bildet der vinden kommer. Var knappen på lua alt da?", svar: "Ja. Den landet der med en gang." },
-    { grad: 3, sp: "Tell ned fra ti til null, slik kapteinen gjør når Tia skal ut.", svar: "Ti, ni, åtte, sju, seks, fem, fire, tre, to, én, null. TUUUT!" },
-    { grad: 4, sp: "Se på det aller første bildet i kapittel 1. Der har Selma *ingen* knapp på lua. Hvorfor ikke?", svar: "Vinden har ikke kommet ennå. Alle de ti knappene sitter på frakken." },
-    { grad: 5, sp: "Hva mister kapteinen neste gang? Finn på en ny historie, og tegn den.", f: ark(1000, 560, R(8, 8, 984, 544, HV, 22, 3)), svar: "Fortell historien til noen." },
+    { grad: 2, sp: "Bla tilbake til bildet der vinden kommer. Var knappen på lua alt da?", svar: "Ja, helt fra starten." },
+    { grad: 3, sp: "Tell ned fra ti til null, slik kapteinen gjør når Tia skal ut.", svar: "Ti, ni, åtte … to, én, null. TUUUT!" },
+    { grad: 4, sp: "Se på det aller første bildet i kapittel 1. Der har Selma *ingen* knapp på lua. Hvorfor ikke?", svar: "Vinden har ikke kommet. Alle ti sitter på frakken." },
+    { grad: 5, sp: "Hva mister kapteinen neste gang? Finn på en ny historie, og tegn den.", f: ark(1000, 760, R(8, 8, 984, 744, HV, 22, 3)), svar: "Fortell historien til noen." },
     { grad: 5, sp: "Skriv navnet ditt på diplomet.", f: diplom(), bred: true, svar: "Gratulerer!" }
   ] }
 ], sam: ["**Tallvenner** er to tall som hører sammen. 3 og 2 blir fem. 9 og 1 blir ti.", "**Pluss** (+): Noen kommer, og det blir flere.", "**Minus** (−): Noen går, og det blir færre.", "Tell videre fra det største tallet, så går det fortere."] };

@@ -187,6 +187,7 @@ const D = {};
 |jump;hopp;g|clap;klapp;g|stop;stopp;g|run;løp;g|sleep;sov;g|wave;vink;g|dance;dans;g|sit down;sett deg;g|eat;spis;g|stand up;reis deg;g|swim;svøm;g|drink;drikk;g|sing;syng;g|climb;klatre;g|turn around;snu deg rundt;g|walk;gå;g|read;les;g|kick;spark;g`
   .replace(/\n/g, "").split("|").forEach(l => { const [w, n, b] = l.split(";"), k = D[w] ? w + " (colour)" : w; if (b === "c") { D[w === "orange" ? "orange (colour)" : w] = { no: n, b: flekk(w) }; return; } D[k] = { no: n, b: b === "f" ? ansikt(w) : b === "g" ? () => { const u = GP[w](), s = /climb/.test(w) ? .52 : /sleep|run/.test(w) ? .5 : .56; return G(w === "run" ? 6 : w === "stop" ? -16 : w === "kick" ? -8 : /sit|stand/.test(w) ? -6 : 0, w === "swim" ? 14 : w === "sleep" ? 30 : 42, s, u); } : /^\d+$/.test(b) ? tall(b) : b || w }; });
 Object.assign(T, { parrot: () => G(0, 42, .68, pick({ munn: "aapen" })), dbuss: () => G(0, 42, .31, dbuss()), sel: () => BILDE.sel(), nese2: () => P("M-6 -42C-8 -16 -22 0 -28 18C-32 34 -16 40 -8 32C-4 42 12 42 16 32C24 40 38 32 32 16C26 0 14 -16 12 -42", "#e9b48f") + C(-12, 28, 3.6, S, 0) + C(18, 28, 3.6, S, 0), stein0: () => P("M-44 42C-46 16 -26 -4 4 -4C34 -4 50 20 43 42Z", GRA) + P("M-20 12Q-6 2 10 8M14 26Q22 22 28 28", "none", 2.2), head: folk({ hud: "#d7a172", haar: "#2e2320", fris: "kort" }, { munn: "smil" }, 1.25), mum: folk(MUM, {}, 1.2), dad: folk(DAD, {}, 1.2), sister: folk(SIS, {}, 1.12), brother: folk(BRO, {}, 1.12), baby, grandma: folk(GMA, { munn: "smil" }, 1.2), grandpa: folk(GPA, { munn: "smil" }, 1.2) });
+D.mouse.b = () => G(-3, 24, .96, mus());
 const ord = w => D[w] || (() => { throw new Error("Ordet mangler: " + w); })(), pic = q => { if (typeof q === "function") return q; const b = D[q] ? D[q].b : q, f = typeof b === "function" ? b : T[b] || BILDE[b]; if (typeof f !== "function") throw new Error("Bildet mangler: " + q); return f; };
 const bilde = (x, y, n, s = 1, o) => G(x, y, s, pic(n)(), o), staar = (x, y, n, s = 1, o) => bilde(x, y - 44 * s, n, s, o);
 /* ---------- Oppgavearkene ----------  alle er 1000 brede */
@@ -205,7 +206,7 @@ const felt = (l, { h = 300, kol = l.length, f = HV } = {}) => { const d = 1000 /
 const helside = s => s.replace('style="', 'style="max-height:none!important;');
 const skygge = n => `<g>${pic(n)().replace(/fill="(?!none)[^"]*"/g, 'fill="#3c3a52"').replace(/stroke="#[^"]*"/g, 'stroke="#3c3a52"').replace(/style="stroke:[^"]*"/g, 'style="stroke:#3c3a52"')}</g>`;
 // Ordkort: bilde, engelsk og norsk. l: ord, eller [bilde, engelsk, norsk]
-const kort = (l, { kol = 4, s = 1, farge = HV } = {}) => `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(${{ 2: 11, 3: 8.4, 4: 6.2, 5: 4.9 }[kol]}em,1fr));gap:.5em">${(Array.isArray(l) ? l : l.split(/\s+/).filter(Boolean).map(w => w.replace(/_/g, " "))).map(w => Array.isArray(w) ? w : [w, eng(w), no(w)]).map(([b, e, n]) => `<div style="border:1.6px solid var(--strek);border-radius:.8em;padding:.35em .15em .45em;text-align:center;break-inside:avoid;background:var(--kort)">${fig(120, 108, bilde(60, 55, b, s), n || e, 170)}<b lang="en" class="en" style="display:block;font-family:var(--bhode);font-size:.98em;line-height:1.15;margin-top:.15em">${e}</b>${n ? `<span style="display:block;font-size:.72em;line-height:1.2;color:var(--svak)">${n}</span>` : ""}</div>`).join("")}</div>`;
+const kort = (l, { kol = 4, s = 1, farge = HV } = {}) => `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(${{ 2: 11, 3: 8.4, 4: 6.2, 5: 4.9, 6: 4 }[kol]}em,1fr));gap:${kol > 5 ? .38 : .5}em">${(Array.isArray(l) ? l : l.split(/\s+/).filter(Boolean).map(w => w.replace(/_/g, " "))).map(w => Array.isArray(w) ? w : [w, eng(w), no(w)]).map(([b, e, n]) => `<div style="border:1.6px solid var(--strek);border-radius:.8em;padding:${kol > 5 ? ".2em .1em .25em" : ".35em .15em .45em"};text-align:center;break-inside:avoid;background:var(--kort)">${kol > 5 ? fig(124, 100, bilde(62, 51, b, s), n || e, 170) : fig(120, 108, bilde(60, 55, b, s), n || e, 170)}<b lang="en" class="en" style="display:block;font-family:var(--bhode);font-size:${kol > 5 ? .88 : .98}em;line-height:1.15;margin-top:.15em">${e}</b>${n ? `<span style="display:block;font-size:.72em;line-height:1.2;color:var(--svak)">${n}</span>` : ""}</div>`).join("")}</div>`;
 // Snakkeboble som måler seg selv. cx er midten, y toppen
 const si = (cx, y, t, { til = [0, 34], s = 34, f = HV } = {}) => { const l = String(t).split("\n"), w = Math.max(64, Math.max(...l.map(q => q.length)) * s * .55 + 36), h = l.length * s * 1.2 + 22; return boble(rd(cx - w / 2), y, rd(w), rd(h), t, { til, s, f }); };
 const serie = (l, o = {}) => FF.serie(l.map((f, i) => (w, h) => f(w, h) + (o.tall === false ? "" : o.tom ? R(12, 12, 58, 58, HV, 10, 3) : nr(38, 38, i + 1, ENG, 24))), o).f;
@@ -277,7 +278,7 @@ const halvt = () => ring([["ball", "banana", "cat"], ["elephant", "egg", "lion"]
 /* 1C */
 const humor = () => felt(["happy", "sad", "angry", "scared", "tired", "hungry", "thirsty", "cold", "hot", "ill"].map(w => d => G(d / 2, 104, 1.62, ansikt(w)()) + TX(d / 2, 214, w, { s: 38 })), { kol: 5, h: 234, f: ["#fdf0d3", "#e3f1fb", "#fbe3e0", "#ece4fa", "#e6f4df"] });
 const sulten = () => scene(1000, 400, `<g transform="translate(0 -50)">` + rom(1000, 460, 330) + staar(230, 410, "table", 2.4) + G(230, 284, 1, E(0, 0, 62, 15, HV) + E(0, -2, 40, 8, "#eef3f8", 2) + C(-8, -3, 3, "#c98f55", 0) + C(12, -1, 2.4, "#c98f55", 0)) + G(470, 430, 1.75, pick({ v: "foran", oye: "trist", munn: "aapen" })) + si(560, 66, "I'm hungry!", { til: [-50, 80], s: 52 }) + barn("omar", 830, 440, { munn: "ler", v: [-56, -96] }, 1.6) + bilde(722, 270, "apple", 1) + "</g>", "Pickle er sulten, og Omar kommer med et eple");
-const trenger = () => strek(["hungry", "cold", "tired", "thirsty"], ["bed", "water", "apple", "lue"], { h: 138, s: 1.25 });
+const trenger = () => strek(["hungry", "cold", "tired", "thirsty"], ["bed", "water", "apple", "lue"], { h: 100, s: .95 });
 const utenMunn = () => felt([0, 1, 2, 3].map(i => d => C(d / 2, 138, 92, ["#ffe27a", "#bfe6fa", "#ffc9d8", "#cfeec4"][i]) + C(d / 2 - 32, 116, 9, S, 0) + C(d / 2 + 32, 116, 9, S, 0) + nr(40, 40, i + 1, ENG, 24)), { h: 270 });
 const ikke = () => ring([["sad", "happy", "angry"], ["hot", "cold", "sad"], ["tired", "happy", "hungry"]], { h: 146, s: 1.3 });
 const hvorfor = () => serie([
@@ -366,7 +367,7 @@ bok("engelsk-0", {
           O(2, hoyt("Ansiktene mangler munn. Hør hvordan de har det, og tegn resten.", "~I'm happy!~", "~I'm sad.~", "~I'm angry!~", "~I'm surprised!~"), B.utenMunn(), "1 glad, 2 lei seg, 3 sint, 4 overrasket."),
           O(3, hoyt("Hør godt etter det lille ordet ~not~. Det betyr ikke. Sett ring rundt riktig Pickle.", "~I'm not sad. I'm not angry.~", "~I'm not hot. I'm not sad.~", "~I'm not happy. I'm not hungry.~"), B.ikke(), "1 glad, 2 kald, 3 trøtt."),
           O(4, "Hva har skjedd på bildene? Fortell. Hva sier de? Velg mellom ~I'm happy~, ~I'm sad~ og ~I'm scared~.", B.hvorfor(), "1 Una har mistet isen: ~I'm sad.~ 2 Pickle er redd for tordenværet: ~I'm scared!~ 3 Leo ser en kake: ~I'm happy!~"),
-          O(5, "Hvordan har du det akkurat nå? Tegn ansiktet ditt, og si ~I'm …~ Kan du ha det på to måter samtidig?", tegn(480, "I'm …"), "Ja, det går an. Du kan være både ~tired~ og ~happy~ når du har lekt hele dagen.")
+          O(5, "Hvordan har du det akkurat nå? Tegn ansiktet ditt, og si ~I'm …~ Kan du ha det på to måter samtidig?", V.helside(tegn(1060, "I'm …")), "Ja, det går an. Du kan være både ~tired~ og ~happy~ når du har lekt hele dagen.")
         ] },
       { navn: "Where is Pickle?", km: "KM13334",
         inn: [
@@ -374,7 +375,7 @@ bok("engelsk-0", {
           { f: B.leter() },
           { gjor: "Én går ut av rommet. De andre gjemmer en bamse, men litt av den må stikke fram. Så roper alle: ~Where is teddy?~\n\nDen som leter, peker og spør: ~Here?~ Dere svarer ~No!~ helt til det er riktig. Da roper dere ~Yes!~", navn: "Where is teddy?" },
           "Nå er det din tur. Finner du Pickle på det store bildet, peker du og roper: «~Here!~»",
-          { f: B.stua(), t: "Finn også tingene i raden nederst. Fargelegg ringen under når du har funnet dem." }
+          { f: B.stua(), t: "Finn også tingene i raden nederst. Fargelegg ringen når du har funnet dem." }
         ],
         oppg: [
           O(1, hoyt("Spør og pek. Barnet svarer ~Here!~ når det har funnet tingen.", "~Where is the cat? Where is the banana? Where is the ball? Where is the mouse?~"), "", "Katten er på sofaen, bananen på bordet, ballen under bordet og musa ved hullet i veggen."),

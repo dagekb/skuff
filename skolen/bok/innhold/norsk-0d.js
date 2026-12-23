@@ -1,19 +1,19 @@
 /* Norsk førskole, kapittel 4: de store bokstavene og tallene */
 BOKER["norsk-0"].mer = [...(BOKER["norsk-0"].mer || []), () => {
-const V = BOKER["norsk-0"].v, FF = F.folk, { O, T, ark, scene, bilde, staar, omriss, rad, rute, rader, strek, tegn, felt, lydruter, sideskift, prikk, startp, lapp, pus, pushode, pusgaa, pussover, barn, regn, vindu, sklie, portrett, JONAS, ST, oyne } = V, { S, P, C, E, R, G, lem, TX, person, selvann, maake, sol, sky, tre, gran, hund, hus, sekk, boble, boka, buss, bg, sjo, baat, blomst, blokk, bokst, BST, MORK, VOK, xylofon } = FF;
-const LYS = "#c98f55", RØD = "#d8432a", BLAA = "#1f5f99", bf = c => VOK.includes(c.toLowerCase()) ? MORK : BLAA;
+const V = BOKER["norsk-0"].v, FF = F.folk, { O, T, ark, scene, bilde, staar, omriss, rad, rute, rader, strek, tegn, felt, lydruter, prikk, startp, lapp, pus, pushode, pusgaa, pussover, barn, regn, vindu, sklie, portrett, JONAS, ST, oyne } = V, { S, P, C, E, R, G, lem, TX, person, selvann, maake, sol, sky, tre, gran, hund, hus, sekk, boble, boka, buss, bg, sjo, baat, blomst, blokk, bokst, BST, MORK, VOK, xylofon } = FF;
+const LYS = "#c98f55", RØD = "#d8432a", BLAA = "#1f5f99", GRAA = "#c9ccd8", bf = c => VOK.includes(c.toLowerCase()) ? MORK : BLAA;
 Object.assign(V.EMO, { croissant: "🥐", ulv: "🐺", zebra: "🦓", quiz: "❓" });
 T.jakke = () => G(0, -40, .8, P("M-10 -4L-34 14L-48 78H-30L-24 48V104H24V48L30 78H48L34 14L10 -4Z", "#2bb3a3") + P("M0 0V104M-10 -4L0 14L10 -4", "none", 2.6) + [30, 54, 78].map(y => C(8, y, 3.4, "#fff", 1.6)).join(""));
-T.yoghurt = () => P("M-30 -24H30L22 44H-22Z", "#fff") + P("M-28 -8H28L24 24H-24Z", "#ff9fb8", 2.2) + E(0, -24, 32, 8, "#dfe5ec") + P("M10 -26L26 -48", "none", 7) + ST("M10 -26L26 -48", "#dfe5ec", 3) + C(-8, 8, 6, RØD, 2) + C(8, 10, 6, RØD, 2);
+T.ytterdor = () => R(-47, -46, 94, 90, "#ffe3a0", 3) + ST("M-45 -28H45M-45 -10H45M-45 8H45M-45 26H45", "#dcb765", 2) + R(-23, -37, 46, 78, "#fff", 3) + R(-17, -31, 34, 71, RØD, 2) + R(-10, -24, 20, 20, "#cfeaf7", 2, 2.2) + C(10, 10, 3.2, "#ffd23f", 1.8) + R(-30, 38, 60, 8, GRAA, 2, 2.4) + P("M29 -24H41L38 -10H32Z", "#ffd23f", 2.2) + P("M35 -24V-31", "none", 2.6);
 T.wok = () => P("M34 -2L58 -14", "none", 11) + P("M-44 -6H40C38 26 18 36 -2 36C-22 36 -42 26 -44 -6Z", "#3c3a52") + E(-2, -6, 42, 10, "#6a6880") + E(-16, -8, 9, 5, "#6cc070", 2) + E(4, -9, 9, 5, "#f0853a", 2) + E(20, -6, 8, 5, "#ffd23f", 2);
 T.xylofon = () => xylofon();
 T.aerfugl = () => P("M-34 20C-30 40 26 42 44 14C36 14 32 6 22 2C6 -4 -12 -2 -16 6Z", "#fff") + P("M-34 20C-30 40 26 42 44 14C20 26 -6 26 -34 20Z", "#3c3a52") + C(-22, -8, 18, "#fff") + P("M-39 -14C-36 -30 -8 -30 -5 -12C-16 -8 -28 -8 -39 -14Z", "#3c3a52") + P("M-38 -8L-52 0L-36 4Z", "#c9a84c") + C(-26, -6, 2.4, S, 0) + P("M-48 40Q-38 34 -28 40T-8 40T12 40T32 40T48 40", "none", 3, 'style="stroke:#5fb3d9"');
 
 /* ---------- Bokstaver og tall å følge ---------- */
 const stor = (c, x, y, sc, hv = "prikk") => `<g transform="translate(${rd(x)} ${rd(y)}) scale(${sc})">${bokst(c, hv)}</g>`;
-const RIM = { I: ["is", "Rett ned."], L: ["lampe", "Rett ned. Så bort."], T: ["tann", "Rett ned. Så et tak."], H: ["hatt", "Ned. Ned. Så en bro."], E: ["eple", "Ned. Så tre hyller."], F: ["fly", "Ned. Så to hyller."], A: ["and", "Skrått ned, skrått ned. Så en bro."], M: ["maane", "Ned. Ned i dalen, opp igjen, og ned."], N: ["nokkel", "Ned. Ned sklia, og rett opp."], V: ["vott", "Ned i dalen, og opp igjen."], K: ["ku", "Ned. Så inn, og ut med foten."], Y: ["yoghurt", "En kort. Så en lang, helt ned."],
-  O: ["ost", "Rundt og rundt, og hjem igjen."], C: ["croissant", "Rundt, men stopp før du er hjemme."], U: ["ulv", "Ned, sving, og opp."], J: ["jakke", "Ned, og sving som en krok."], S: ["sol", "En sving, og en sving til. Sss!"], D: ["drage", "Ned. Så én stor mage."], P: ["paraply", "Ned. Så en mage øverst."], B: ["ball", "Ned. Så to mager."], R: ["ring", "Ned. En mage. Så et bein."], G: ["gris", "Som en C. Så en liten hylle."], "Æ": ["aerfugl", "Skrått ned. Rett ned. Så tre hyller."], "Ø": ["oks", "En O med en strek over."], "Å": ["aal", "En A med en ring på toppen."], X: ["xylofon", "Skrått ned, og skrått ned."], Z: ["zebra", "Bort, skrått ned, og bort."], W: ["wok", "Ned, opp, ned, opp."], Q: ["quiz", "En O med hale."] };
-const ORD = { maane: "måne", nokkel: "nøkkel", aerfugl: "ærfugl", oks: "øks", aal: "ål", loek: "løk", kraake: "kråke" }, ordet = n => (ORD[n] || n);
+const RIM = { I: ["is", "Rett ned."], L: ["lampe", "Rett ned. Så bort."], T: ["tann", "Rett ned. Så et tak."], H: ["hatt", "Ned. Ned. Så en bro."], E: ["eple", "Ned. Så tre hyller."], F: ["fly", "Ned. Så to hyller."], A: ["and", "Skrått ned, skrått ned. Så en bro."], M: ["maane", "Ned. Ned i dalen, opp igjen, og ned."], N: ["nokkel", "Ned. Ned sklia, og rett opp."], V: ["vott", "Ned i dalen, og opp igjen."], K: ["ku", "Ned. Så inn, og ut med foten."], Y: ["ytterdor", "En kort. Så en lang, helt ned."],
+  O: ["ost", "Rundt, og hjem igjen."], C: ["croissant", "Rundt, men stopp før du er hjemme."], U: ["ulv", "Ned, sving, og opp."], J: ["jakke", "Ned, og sving som en krok."], S: ["sol", "En sving, og en sving til. Sss!"], D: ["drage", "Ned. Så én stor mage."], P: ["paraply", "Ned. Så en mage øverst."], B: ["ball", "Ned. Så to mager."], R: ["ring", "Ned. En mage. Så et bein."], G: ["gris", "Som en C. Så en liten hylle."], "Æ": ["aerfugl", "Skrått ned. Rett ned. Så tre hyller."], "Ø": ["oks", "En O med en strek over."], "Å": ["aal", "En A med en ring på toppen."], X: ["xylofon", "Skrått ned, og skrått ned."], Z: ["zebra", "Bort, skrått ned, og bort."], W: ["wok", "Ned, opp, ned, opp."], Q: ["quiz", "En O med hale."] };
+const ORD = { maane: "måne", nokkel: "nøkkel", aerfugl: "ærfugl", oks: "øks", aal: "ål", loek: "løk", kraake: "kråke", ytterdor: "ytterdør" }, ordet = n => (ORD[n] || n);
 const skrivkort = (l, h = 215) => { const sc = (h - 78) / 100, s2 = sc * .92; return ark(1000, l.length * h, [...l].map((c, i) => { const [n, t] = RIM[c], b = BST[c].b, a = c === "Å", k = a ? .84 : 1, y0 = a ? 34 + 100 * sc * .16 : 34; return `<g transform="translate(0 ${i * h})">` + R(5, 5, 990, h - 10, "#fff", 18, 2.4) + stor(c, 44, y0, sc * k, "modell") + bilde(290, h * .4, n, sc * .95) + `<text x="290" y="${h - 20}" text-anchor="middle" font-size="32" font-weight="700" fill="${S}"><tspan fill="${bf(c)}">${c}</tspan>${ordet(n).slice(1).toUpperCase()}</text>` + [0, 1, 2, 3].map(j => stor(c, 410 + j * Math.max(b * s2 + 34, 148), y0, s2 * k, j < 3 ? "prikk" : "start")).join("") + TX(410, h - 20, t, { s: 30, a: "start", v: 400 }) + "</g>"; }).join(""), "Bokstaver å følge: " + [...l].join(", ")); };
 const smaakort = (l, h = 300) => ark(1000, h, [...l].map((c, i) => { const d = 1000 / l.length, x = d * i; return R(x + 5, 5, d - 10, h - 10, "#fff", 18, 2.4) + stor(c, x + 34, 36, 1.2, "modell") + stor(c, x + 60 + BST[c].b * 1.2, 36, 1.2) + bilde(x + 78, h - 66, RIM[c][0], .92) + `<text x="${x + 140}" y="${h - 54}" font-size="30" font-weight="700" fill="${S}"><tspan fill="${bf(c)}">${c}</tspan>${ordet(RIM[c][0]).slice(1).toUpperCase()}</text>`; }).join(""), "Bokstaver å følge: " + [...l].join(", "));
 const ordbredde = (t, sc) => [...t].reduce((a, c) => a + BST[c].b * sc + 15 * sc, 0);
@@ -27,7 +27,8 @@ const tallkort = (l, h = 250) => ark(1000, Math.ceil(l.length / 2) * h, l.map(([
 const strø = (t, { h = 460, fro = 4 } = {}) => { const r = tilfeldig(fro), n = t.length, k = 7, d = 1000 / k, hh = h / Math.ceil(n / k); return ark(1000, h, [...t].map((c, i) => { const s = [64, 78, 92][r.hel(0, 2)]; return TX(d * (i % k + .5) + r.hel(-16, 16), hh * (Math.floor(i / k) + .5) + s * .34 + r.hel(-6, 6), c, { s, f: [RØD, BLAA, "#2f7d3a", "#7a5bd0", S][r.hel(0, 4)] }); }).join(""), "Bokstaver strødd utover"); };
 const speil = l => ark(1000, 190, l.map((c, i) => { const d = 1000 / l.length; return R(d * i + 5, 5, d - 10, 178, "#fff", 16, 2.4) + `<g transform="translate(${d * (i + .5)} 128)${c.s ? " scale(-1 1)" : ""}">` + TX(0, 0, c.c, { s: 104 }) + "</g>"; }).join(""), "Bokstaver, noen er snudd feil vei");
 const mal = (r, s = 82) => ark(1000, r.length * s + 8, r.map((q, y) => [...q].map((c, x) => { const x0 = (1000 - q.length * s) / 2; return R(x0 + x * s, 4 + y * s, s, s, "#fff", 0, 2) + TX(x0 + (x + .5) * s, 4 + (y + .7) * s, c, { s: 44, v: 400 }); }).join("")).join(""), "Rutenett med bokstaver. Fargelegger du dem riktig, kommer det fram et bilde.");
-const bokvalg = (l, { kol = 2, h = 250 } = {}) => { const d = 1000 / kol; return ark(1000, h * Math.ceil(l.length / kol), l.map(([n, v], i) => { const x = d * (i % kol), y = h * Math.floor(i / kol); return R(x + 5, y + 5, d - 10, h - 10, "#fff", 18, 2.4) + bilde(x + d * .27, y + h / 2, n, 1.75) + v.map((c, j) => C(x + d * .72, y + h * (j + .5) / 3 + (1 - j) * 6, 33, "#fff", 2.2) + TX(x + d * .72, y + h * (j + .5) / 3 + (1 - j) * 6 + 17, c, { s: 46 })).join(""); }).join(""), "Bilder og bokstaver å velge mellom"); };
+// Et bilde og tre bokstaver under
+const bokvalg = (l, { h = 310 } = {}) => { const d = 1000 / l.length; return ark(1000, h, l.map(([n, v], i) => { const x = d * i; return R(x + 5, 5, d - 10, h - 10, "#fff", 18, 2.4) + bilde(x + d / 2, (h - 80) / 2, n, 1.8) + v.map((c, j) => C(x + d / 2 + (j - 1) * 76, h - 54, 33, "#fff", 2.2) + TX(x + d / 2 + (j - 1) * 76, h - 37, c, { s: 46 })).join(""); }).join(""), "Bilder og bokstaver å velge mellom"); };
 // Bilde og ord med ruter. "_" er en tom rute
 const ordruter = (l, { kol = 2, h = 180, s = 1.4, r = 78 } = {}) => lydruter(l.map(([n, o]) => [n, o]), { kol, h, s, r });
 const lapp0 = b => ark(1000, 340, lapp(500, 210, 1.45, b), "Lappen på halsbåndet, stor");
@@ -35,7 +36,7 @@ const G0lapp = () => ark(1000, 340, lapp(500, 210, 1.45, "7 hus", { rute: false 
 const knagger = () => ark(1000, 420, R(10, 30, 980, 30, LYS, 6) + [["leo", "LEO"], ["mira", "MIRA"], ["omar", "OMAR"], ["una", "UNA"]].map(([n, t], i) => { const x = 130 + i * 247; return C(x, 62, 12, LYS, 3) + G(x - 104, 90, 1, portrett(G(105, 238, 1.2, person(n, n === "omar" ? { munn: "ler" } : {}))).replace(/<svg[^>]*>|<\/svg>/g, "")) + R(x - 104, 330, 208, 78, "#fff", 12, 3) + TX(x, 388, t, { s: 56 }); }).join(""), "Fire knagger med navnelapper: Leo, Mira, Omar og Una");
 const nestenlike = () => felt([["E", "F", "tre hyller", "to hyller"], ["M", "N", "to fjell", "ett fjell"], ["O", "Q", "ingen hale", "hale"], ["P", "R", "bare mage", "mage og bein"]].map(([a, b, x, y]) => d => TX(d * .28, 128, a, { s: 118, f: bf(a) }) + TX(d * .73, 128, b, { s: 118, f: bf(b) }) + TX(d * .28, 182, x, { s: 29, v: 400 }) + TX(d * .73, 182, y, { s: 29, v: 400 })), { kol: 2, h: 212 });
 const kroppsbokstaver = () => felt([["leo", { v: [-24, -58], h: [24, -58], munn: "smil" }, "I"], ["mira", { v: [-80, -98], h: [80, -98], munn: "ler" }, "T"], ["una", { v: [-62, -176], h: [62, -176], munn: "ler" }, "Y"]].map(([n, o, c]) => d => G(d / 2, 372, 1.75, person(n, o)) + TX(d / 2, 470, c, { s: 92, f: bf(c) })), { h: 500 });
-const slangebokstaver = () => felt([..."OCSU"].map(c => d => { const b = BST[c].b, q = BST[c].s[0], sc = 1.75, x = d / 2 - b * sc / 2, y = 40, e = c === "O" ? q.start : q.slutt; return `<g transform="translate(${rd(x)} ${y}) scale(${sc})">${bokst(c, "tykk", "#6cc070")}` + E(e[0], e[1], 14, 11, "#6cc070", 2.4) + C(e[0] - 4, e[1] - 4, 2.2, S, 0) + C(e[0] + 5, e[1] - 4, 2.2, S, 0) + P(`M${e[0]} ${e[1] + 5}v9m0 0l-3.500 4m3.500 -4l3.500 4`, "none", 1.8, `style="stroke:${RØD}"`) + "</g>"; }), { h: 270 });
+const slangebokstaver = () => felt([..."OCSU"].map(c => d => { const b = BST[c].b, q = BST[c].s[0], sc = 3.2, x = d / 2 - b * sc / 2, y = 50, e = c === "O" ? q.start : q.slutt; return `<g transform="translate(${rd(x)} ${y}) scale(${sc})">${bokst(c, "tykk", "#6cc070")}` + E(e[0], e[1], 14, 11, "#6cc070", 2.4) + C(e[0] - 4, e[1] - 4, 2.2, S, 0) + C(e[0] + 5, e[1] - 4, 2.2, S, 0) + P(`M${e[0]} ${e[1] + 5}v9m0 0l-3.500 4m3.500 -4l3.500 4`, "none", 1.8, `style="stroke:${RØD}"`) + "</g>"; }), { kol: 2, h: 440 });
 const tallrundt = () => felt([d => G(d / 2, 222, 1.15, hus({ farge: "#8fbf7c", b: 104, vindu: 1 })) + R(d / 2 + 2, 118, 48, 36, "#fff", 6, 2.6) + TX(d / 2 + 26, 146, "12", { s: 28 }), d => bilde(d / 2, 120, "sko", 1.9) + TX(d / 2 - 34, 162, "28", { s: 32, f: "#fff" }), d => G(d / 2, 200, .78, buss()) + R(d / 2 - 36, 86, 72, 40, "#ffcf5a", 6, 2.6) + TX(d / 2, 118, "5", { s: 34 }), d => bilde(d / 2, 120, "klokke", 1.9)], { h: 240 });
 const alfabetrute = () => ark(1000, 470, [..."ABCDEFGHIJKLMNOPQRSTUVWXYZÆØÅ"].map((c, i) => { const x = 8 + (i % 8) * 123, y = 6 + Math.floor(i / 8) * 115; return R(x, y, 115, 106, "#fff", 14, 2) + TX(x + 57, y + 76, c, { s: 66 }); }).join(""), "Alle de store bokstavene");
 const abc = () => ark(1000, 1250, "ABCDEFGHIJKLMNOPQRSTUVWXYZÆØÅ".split("").map((c, i) => { const n = ({ K: "krabbe", S: "snegl", T: "tromme", H: "hatt" })[c] || RIM[c][0], x = 5 + (i % 5) * 199, y = 5 + Math.floor(i / 5) * 208; return R(x, y, 191, 200, VOK.includes(c.toLowerCase()) ? "#ffe9e2" : "#e8f2fb", 16, 2.2) + TX(x + 44, y + 72, c, { s: /[MWÆ]/.test(c) ? 58 : 68, f: bf(c) }) + bilde(x + 128, y + 78, n, 1.02) + `<text x="${x + 95}" y="${y + 178}" text-anchor="middle" font-size="31" font-weight="700" fill="${S}"><tspan fill="${bf(c)}">${c}</tspan>${ordet(n).slice(1).toUpperCase()}</text>`; }).join("") + G(900, 1240, 1.35, pus({ oye: "glad" })), "Alfabetet med et bilde til hver bokstav");
@@ -52,12 +53,15 @@ const bybilde = () => { const v = (x, y, b, h, inni) => R(x, y, b, h, "#cfeaf7",
   + staar(210, 1060, "benk", 2.3) + barn("una", 210, 1064, { sitt: true, munn: "ler" }, 1.35) + staar(400, 1060, "ballong", 1.6) + staar(460, 1050, "ballong", 1.4) + staar(610, 1060, "bord", 2.2) + staar(560, 966, "briller", .8) + staar(660, 966, "kopp", .7) + G(860, 1080, 1.5, hund({ munn: "ler" }))
   + staar(100, 1206, "ball", 1.2) + staar(270, 1206, "sko", 1) + staar(420, 1210, "botte", 1.2) + G(560, 1210, 1.6, blomst()) + staar(700, 1200, "eple", 1) + staar(880, 1210, "bein", 1.2), "En by full av ting. Mange begynner på B."); };
 const hustall = (l, h = 330) => ark(1000, h, l.map((t, i) => { const x = 1000 / l.length * (i + .5), f = ["#d8432a", "#ffcf5a", "#8fbf7c", "#f7a8c4", "#5b91d8", "#f0a63a"][i % 6]; return G(x, h - 14, 1.25, hus({ farge: f, b: 116, h: 104, vindu: 2 })) + R(x - 34, h - 304 + 76, 68, 60, "#fff", 8, 3) + (t ? TX(x, h - 304 + 122, t, { s: 48 }) : ""); }).join("") + `<path d="M0 ${h - 12}H1000" stroke="${S}" stroke-width="3"/>`, "En rad med hus og husnumre");
-const telleruter = l => rute(l.map(([n, k]) => [() => [...Array(k)].map((_, i) => G((i % 3 - (Math.min(k, 3) - 1) / 2) * 34, (Math.floor(i / 3) - (Math.ceil(k / 3) - 1) / 2) * 36, .34, T[n]())).join(""), "rute"]), { kol: 3, h: 300, s: 2.1 });
+const telleruter = l => rute(l.map(([n, k]) => [() => [...Array(k)].map((_, i) => G((i % 3 - (Math.min(k, 3) - 1) / 2) * 34, (Math.floor(i / 3) - (Math.ceil(k / 3) - 1) / 2) * 36, .34, T[n]())).join(""), "rute"]), { kol: 3, h: 270, s: 1.9 });
+// De åtte bokstavene på lekeplassen, med en rute til krysset
+const bokstavliste = () => ark(1000, 176, [..."AELMORST"].map((c, i) => { const x = 5 + i * 124.3; return R(x, 5, 118, 166, "#fff", 14, 2.4) + TX(x + 59, 86, c, { s: 78, f: bf(c) }) + R(x + 38, 112, 42, 42, "#fff", 8, 2.6); }).join(""), "Åtte bokstaver med hver sin rute: A, E, L, M, O, R, S og T");
 
 Object.assign(V, { LYS, RØD, BLAA, bf, stor, skrivkort, ordspor, siffer, lapp0, strø, speil, bokvalg, ordruter, hustall, abc });
 return [
 { navn: "Bokstavjakten", f: bokstavgjemsel(), laer: ["å kjenne igjen og skrive navnet ditt", "de store bokstavene, fra A til Å", "å følge strekene til hver bokstav", "å finne bokstaven til en lyd", "å skrive tallene"], inn: [
   { snakk: "Åtte bokstaver har gjemt seg på lekeplassen: **A, E, L, M, O, R, S og T**. Finner du alle? Er noen av dem i navnet ditt?", navn: "Finn bokstavene" },
+  { f: bokstavliste(), t: "Sett kryss for hver bokstav du finner." },
   "En **bokstav** er en liten tegning av en lyd. Vi har 29 av dem. Med de 29 kan vi skrive alt som finnes, og alt som ikke finnes også.",
   { regel: "Ingen må kunne alle bokstavene før de begynner på skolen. Velg dem barnet bryr seg om. Navnet er ofte det beste stedet å starte. Hopp fram og tilbake som dere vil.", navn: "Til den voksne" }
 ], del: [
@@ -66,7 +70,7 @@ return [
     "Du har også et navn. Det er kanskje det viktigste ordet du kan skrive. Navn begynner alltid med **stor bokstav**.",
     { f: knagger(), t: "Knaggene i Fjæra barnehage. Hvem har en M i navnet sitt? Se godt etter. Det er to!" },
     "Se etter navnet ditt der du er: på knaggen, på matboksen, på en tegning. Hvor mange bokstaver har det? Hvem i familien har den lengste navnelappen?",
-    { gjor: "Skriv navnet til barnet med store bokstaver på et ark, og klipp mellom bokstavene. Bland dem, og legg navnet på nytt. Lag det i leire eller med pinner. Lager dere det med rosiner, kan dere spise det opp etterpå.", navn: "Navnepuslespill" }, sideskift
+    { gjor: "Skriv navnet til barnet med store bokstaver på et ark, og klipp mellom bokstavene. Bland dem, og legg navnet på nytt. Lag det i leire eller med pinner. Lager dere det med rosiner, kan dere spise det opp etterpå.", navn: "Navnepuslespill" }
   ], oppg: [
     O(1, "Den voksne skriver navnet ditt tynt og stort i ruta. Følg bokstavene med mange farger.", tegn(330, "", P("M40 90H960M40 270H960", "none", 2.4, 'style="stroke:#9db7d3"')), "Navnet ditt, i alle regnbuens farger."),
     O(2, "Hvilke bokstaver er med i navnet ditt? Sett ring rundt dem.", alfabetrute(), "Bokstavene i navnet ditt. Er det to like, holder det med én ring."),
@@ -80,8 +84,8 @@ return [
     { tenk: "Se på teppet. Hvilken bokstav er det katten sitter på? Syng alfabetet hvis du trenger hjelp.", svar: "U. Den kommer mellom T og V." },
     "Noen bokstaver ligner på hverandre. Da må du se nøye etter. Hva er det som skiller dem?",
     { f: nestenlike(), t: "Nesten like, men ikke helt." },
-    { gjor: "Den voksne tegner en bokstav på ryggen til barnet med fingeren. Hvilken var det? Begynn med O, I og T. Bytt etterpå.", navn: "Bokstav på ryggen" }, sideskift,
-    { f: abc(), t: "De røde bokstavene er vokaler. Dem kan du synge på: A, E, I, O, U, Y, Æ, Ø, Å." }, sideskift
+    { gjor: "Den voksne tegner en bokstav på ryggen til barnet med fingeren. Hvilken var det? Begynn med O, I og T. Bytt etterpå.", navn: "Bokstav på ryggen" },
+    { f: abc(), t: "De røde bokstavene er vokaler. Dem kan du synge på: A, E, I, O, U, Y, Æ, Ø, Å." }
   ], oppg: [
     O(1, "Finn alle **S**-ene. Sett ring. Hvor mange er det?", strø("SOLSTMAESIKSRFSLOPSTHSEBSNK", { h: 450 }), "Det er åtte S-er."),
     O(2, "Finn to og to like bokstaver. Sett strek.", strek(["=E", "=O", "=M", "=B"], ["=M", "=B", "=E", "=O"], { h: 112, ts: 80 }), "E – E, O – O, M – M, B – B"),
@@ -93,43 +97,43 @@ return [
     { les: "Fjellene i duggen", av: "Historien om katten, del 16", f: dugg(), tekst: "Det regner ennå, og det er dugg på vinduet. Mira skriver bokstaven sin med fingeren.\n\n«Det ser ut som to fjell,» sier Leo.\n\nKatten vil også skrive. Den skriver med nesa. Det blir en prikk.\n\nUte i sjøen er det noe som ser inn. Men akkurat da er det ingen som ser ut." },
     "Mange store bokstaver er laget av bare **rette** streker. De starter **øverst**, og vi drar fingeren ned. Se på tallene: Strek 1 kommer først, og så strek 2.",
     { regel: "Først med fingeren i lufta. Så med fingeren på arket. Så med blyant. Bokstaver blir penere av å bli skrevet store.", navn: "Tre ganger" },
-    { gjor: "- Legg L, T og H med fyrstikker, sugerør eller pinner fra skogen.\n- **Bli en bokstav:** Stå som en I. Strekk armene ut til en T. Ligg på gulvet to og to og lag en V.", navn: "Bygg bokstaver" },
-    { f: kroppsbokstaver(), t: "Leo er en I, Mira er en T, og Una er en Y. Hvilken bokstav kan du være?" }, sideskift
+    { gjor: "- Legg L, T og H med ispinner, sugerør eller pinner fra skogen.\n- **Bli en bokstav:** Stå som en I. Strekk armene ut til en T. Ligg på gulvet to og to og lag en V.", navn: "Bygg bokstaver" },
+    { f: kroppsbokstaver(), t: "Leo er en I, Mira er en T, og Una er en Y. Hvilken bokstav kan du være?" }
   ], oppg: [
-    O(1, "Følg strekene. Hvilke ting begynner bokstavene?", skrivkort("ILTH", 225), "IS, LAMPE, TANN, HATT"),
+    O(1, "Følg strekene. Si ordet under bildet. Hvilken lyd begynner det med?", skrivkort("ILTH", 225), "IS, LAMPE, TANN, HATT"),
     O(2, "Følg strekene. Tell hyllene!", skrivkort("EFA"), "EPLE, FLY, AND"),
     O(3, "Fjell og daler. Følg strekene.", skrivkort("MN"), "MÅNE, NØKKEL"),
-    O(4, "Skrå streker. Følg dem.", skrivkort("VKY"), "VOTT, KU, YOGHURT"),
+    O(4, "Skrå streker. Følg dem.", skrivkort("VKY"), "VOTT, KU, YTTERDØR"),
     O(4, "X, Z og W bruker vi nesten aldri på norsk. Men de er fine å tegne!", smaakort("XZW"), "XYLOFON, ZEBRA, WOK"),
     O(5, "Hele ord! Følg prikkene, og skriv en gang til ved siden av.", ordspor([["te", "TE"], ["katt", "KATT"], ["", "HEI"]], { sc: 1.3 }), "TE, KATT, HEI"),
     O(5, "Oi! Noen bokstaver har snudd seg feil vei. Sett kryss over dem.", speil([{ c: "E" }, { c: "L", s: 1 }, { c: "K" }, { c: "F", s: 1 }, { c: "N", s: 1 }, { c: "E", s: 1 }, { c: "L" }]), "Den første L-en, F, N og den siste E-en er speilvendt. Det skjer alle som lærer å skrive.")
   ] },
   { navn: "Runde svinger", ferd: ["s0-store-runde"], antall: 0, km: "KM14147 KM14144", inn: [
     { les: "Slangen i den siste ruta", av: "Historien om katten, del 17", f: lapp0(["M", "#", "S"]), tekst: "Skrubb, skrubb, skrubb. Nå er det den siste ruta sin tur.\n\nFørst en sving den ene veien. Så en sving den andre.\n\n«En slange!» sier Leo.\n\n«En S!» sier Una. «Sss. Halen hadde rett hele tiden!»\n\nBANK, sier halen." },
-    "Noen bokstaver er **runde**. **O** starter på toppen. Vi går rundt mot venstre, forbi hjertet, helt til vi er hjemme igjen. **S** svinger to ganger, som en slange. Andre har både strek og **mage**: P har én mage, og B har to. Magen peker alltid mot høyre, dit vi skal skrive videre.",
+    "Noen bokstaver er **runde**. **O** starter på toppen. Vi går rundt mot venstre, dit hjertet sitter, og helt hjem igjen. **S** svinger to ganger, som en slange. Andre har både strek og **mage**: P har én mage, og B har to. Magen peker alltid mot høyre, dit vi skal skrive videre.",
     { gjor: "Lag slanger av leire, og bøy dem til O, C, S og U. Eller legg et tau på gulvet som en stor S, og gå på det med bare føtter. Hvor starter bokstaven? Hvor slutter den?", navn: "Slangebokstaver" },
-    { f: slangebokstaver(), t: "Fire slanger. Følg dem med fingeren fra halen til hodet." }, sideskift
+    { f: slangebokstaver(), t: "Fire slanger. Følg dem med fingeren fra halen til hodet." }
   ], oppg: [
     O(1, "Rundt og rundt! Følg strekene.", skrivkort("OCUJ", 225), "OST, CROISSANT, ULV, JAKKE"),
     O(2, "Sving som en slange, og lag en mage. Følg strekene.", skrivkort("SD"), "SOL, DRAGE"),
     O(3, "Hvor mange mager? Følg strekene.", skrivkort("PBR"), "PARAPLY, BALL, RING. P og R har én mage, og B har to."),
-    O(4, "Følg strekene. **Æ**, **Ø** og **Å** kommer helt til slutt i alfabetet. De fleste land har dem ikke!", skrivkort("GQÆØÅ"), "GRIS, QUIZ, ÆRFUGL, ØKS, ÅL"),
+    O(4, "Følg strekene. **Æ**, **Ø** og **Å** kommer helt til slutt i alfabetet. De fleste andre språk har dem ikke!", skrivkort("GQÆØÅ"), "GRIS, QUIZ, ÆRFUGL, ØKS, ÅL"),
     O(5, "Hele ord! Følg prikkene, og skriv en gang til ved siden av.", ordspor([["sol", "SOL"], ["bok", "BOK"], ["ost", "OST"]], { sc: 1.3 }), "SOL, BOK, OST"),
     O(5, "Hvem har snudd seg feil vei? Sett kryss.", speil([{ c: "B" }, { c: "D", s: 1 }, { c: "S", s: 1 }, { c: "R" }, { c: "J" }, { c: "C", s: 1 }, { c: "G" }]), "D, S og C er speilvendt.")
   ] },
   { navn: "Hør lyden, finn bokstaven", ferd: ["l0-lyd-bokstav", "s0-lyd-bokstav", "s0-forste-bokstav"], antall: 0, km: "KM14145 KM14146 KM14144", inn: [
     { les: "Lapper på alt", av: "Historien om katten, del 18", f: lapper(), tekst: "«Alt skal ha en bokstav,» bestemmer Leo. Han skriver lapper og limer dem på.\n\n**B** på bamsen. **S** på stolen. **T** på teen til Jonas.\n\nOg **K** på katten? Lappen sitter i to sekunder. Så sitter den på Omar.\n\n«Jeg begynner ikke med K!» sier Omar.\n\n«Nei,» sier Una og ser på ham. «Du begynner med O.»" },
-    "Hver **lyd** har en bokstav. Si *sol* sakte: ssssol. Den første lyden er sss, og den skriver vi med **S**. Slik gjør du når du vil skrive et ord: Si det. Dra ut starten. Finn bokstaven.",
-    { f: felt([["sol", "S"], ["fly", "F"], ["ku", "K"]].map(([n, c]) => d => bilde(d * .3, 92, n, 1.5) + TX(d * .56, 112, "→", { s: 50 }) + TX(d * .8, 122, c, { s: 92, f: BLAA })), { h: 186 }), t: "sss … S. fff … F. k, k … K." },
+    "De fleste **lydene** har sin egen bokstav. Si *sol* sakte: ssssol. Den første lyden er sss, og den skriver vi med **S**. Slik gjør du når du vil skrive et ord: Si det. Dra ut starten. Finn bokstaven.",
+    { f: felt([["sol", "S"], ["fly", "F"], ["ku", "K"]].map(([n, c]) => d => bilde(d * .27, 92, n, 1.35) + TX(d * .59, 110, "→", { s: 44 }) + TX(d * .82, 122, c, { s: 92, f: BLAA })), { h: 186 }), t: "sss … S. fff … F. k, k … K." },
     "Når du **hører** en lyd og skal finne bokstaven, hjelper det å tenke på noe som begynner slik. Hører du *mmm*, kan du tenke på *Mira*. Hører du *aaa*, kan du tenke på *and*. Kjenn etter i munnen også: Leppene er lukket når du sier *mmm*, og de er åpne når du sier *aaa*.",
     "Når du skal **skrive** den første bokstaven i et ord, sier du ordet høyt først. Ikke *ess-ol*, men *sss-ol*. Er du i tvil, er det lov å spørre. Det gjør de voksne også.",
-    { gjor: "Lag ti lapper med hver sin bokstav. Gå rundt i huset, og legg dem på noe som begynner slik. **D** på døra. **S** på senga. Hvem kan få **P**? La lappene ligge til neste dag.", navn: "Lapper hjemme" }, sideskift
+    { gjor: "Lag ti lapper med hver sin bokstav. Gå rundt i huset, og legg dem på noe som begynner slik. **D** på døra. **S** på senga. Hvem kan få **P**? La lappene ligge til neste dag.", navn: "Lapper hjemme" }
   ], oppg: [
-    O(1, "Hvilken bokstav begynner det med? Sett ring.", bokvalg([["ball", ["S", "B", "M"]], ["sol", ["S", "L", "T"]], ["ku", ["A", "F", "K"]], ["maane", ["N", "M", "O"]]], { h: 400 }), "ball: B, sol: S, ku: K, måne: M"),
-    O(2, "Hvilken bokstav begynner bildet med? Sett strek.", strek(["fisk", "eple", "tromme", "hatt"], ["=H", "=F", "=T", "=E"], { h: 210, ts: 100 }), "fisk – F, eple – E, tromme – T, hatt – H"),
+    O(1, "Hvilken bokstav begynner det med? Sett ring.", bokvalg([["ball", ["S", "B", "M"]], ["sol", ["S", "L", "T"]], ["ku", ["A", "F", "K"]], ["maane", ["N", "M", "O"]]]), "ball: B, sol: S, ku: K, måne: M"),
+    O(2, "Hvilken bokstav begynner bildet med? Sett strek.", strek(["fisk", "eple", "tromme", "hatt"], ["=H", "=F", "=T", "=E"], { h: 160, ts: 90 }), "fisk – F, eple – E, tromme – T, hatt – H"),
     O(2, "Den voksne sier en lyd. Du skriver bokstaven: **sss**, **ooo**, **lll**, **iii**, **mmm**.", felt(["", "", "", "", ""], { h: 220 }), "S, O, L, I, M"),
     O(3, "Skriv den **første** bokstaven i ordet.", ordruter([["sol", "_OL"], ["bil", "_IL"], ["hus", "_US"], ["tann", "_ANN"], ["melk", "_ELK"], ["fly", "_LY"]], { h: 190, r: 66 }), "SOL, BIL, HUS, TANN, MELK, FLY"),
-    O(3, "**Byen.** Alt som begynner med **B**, vil gjerne bli funnet! Sett kryss på hver ting. Hvor mange finner du?", bybilde(), "Vi fant butikk, brød, bananer, bok, bamse, bur, blomster, bukse, båt, bie, buss, bil, benk, ballonger, bord, briller, ball, bøtte og bein. Finner dere flere, er det flott."),
+    O(3, "**Byen.** Alt som begynner med **B**, vil gjerne bli funnet! Sett kryss på hver ting. Hvor mange finner du?", bybilde(), "Vi fant butikk, brød, bananer, bok, bamse, bur, blomster, bukse, båt, bie, buss, bil, benk, ballonger, bord, briller, ball, bøtte, bein, blokk og barn. Finner dere flere, er det flott."),
     O(4, "Lytt til første lyd. Skriv bokstaven under bildet.", rute(["nal", "lampe", "aal", "ring", "vott", "gris"].map(n => [n, "rute"]), { h: 290 }), "N, L, Å, R, V, G"),
     O(5, "Lapper til ting hjemme! Skriv den første bokstaven i hver av disse: **dør**, **seng**, **bord**, **vindu**, **kopp**, **pute**. Den voksne sier ordet.", felt([1, 2, 3, 4, 5, 6].map(() => d => P(`M40 170H${rd(d - 40)}`, "none", 2.4)), { kol: 3, h: 230 }), "D, S, B, V, K, P")
   ] },
@@ -138,9 +142,9 @@ return [
     "Nå hører vi etter helt til **slutt** i ordet. Bli stående på den siste lyden: *solll*. Hvilken bokstav er det? **L**! Så skriver vi den i den siste ruta. Pass på at du ikke skriver den første lyden en gang til. *Sol* har S først og L sist.",
     { visste: "Noen ord har en bokstav til slutt som er helt stille. I *hund* står det en D, men vi sier *hunn*. I *bord* og *sand* er det også en slik stille D. Dem lærer du på skolen." },
     { gjor: "Si et ord, og la den andre finne bokstaven det **slutter** på. Velg korte ord der vi hører alle lydene: *is, sol, bil, tann, bok, fot, ost*. Bruk bokstavlappene fra leken før.", navn: "Hvem kommer sist?" },
-    { f: felt([["is", "IS", "S"], ["bil", "BIL", "L"], ["bok", "BOK", "K"]].map(([n, o, c]) => d => bilde(d / 2, 96, n, 1.6) + `<text x="${d / 2}" y="236" text-anchor="middle" font-size="60" font-weight="700" fill="${S}">${o.slice(0, -1)}<tspan fill="${BLAA}">${c}</tspan></text>`), { h: 264 }), t: "Den siste lyden får den siste bokstaven." }, sideskift
+    { f: felt([["is", "IS", "S"], ["bil", "BIL", "L"], ["bok", "BOK", "K"]].map(([n, o, c]) => d => bilde(d / 2, 96, n, 1.6) + `<text x="${d / 2}" y="236" text-anchor="middle" font-size="60" font-weight="700" fill="${S}">${o.slice(0, -1)}<tspan fill="${BLAA}">${c}</tspan></text>`), { h: 264 }), t: "Den siste lyden får den siste bokstaven." }
   ], oppg: [
-    O(1, "Hvilken bokstav **slutter** det med? Sett ring.", bokvalg([["is", ["I", "S", "L"]], ["bil", ["L", "B", "T"]], ["ost", ["O", "S", "T"]], ["bok", ["B", "K", "M"]]], { h: 400 }), "is: S, bil: L, ost: T, bok: K"),
+    O(1, "Hvilken bokstav **slutter** det med? Sett ring.", bokvalg([["is", ["I", "S", "L"]], ["bil", ["L", "B", "T"]], ["ost", ["O", "S", "T"]], ["bok", ["B", "K", "M"]]]), "is: S, bil: L, ost: T, bok: K"),
     O(2, "Hvilken bokstav er **sist**? Sett strek.", strek(["gris", "sol", "kanin", "krok"], ["=N", "=S", "=K", "=L"], { h: 146, ts: 84 }), "gris – S, sol – L, kanin – N, krok – K"),
     O(3, "Skriv den **siste** bokstaven i ordet.", ordruter([["sol", "SO_"], ["is", "I_"], ["hus", "HU_"], ["fot", "FO_"], ["stol", "STO_"], ["bur", "BU_"]], { h: 176, r: 72 }), "SOL, IS, HUS, FOT, STOL, BUR"),
     O(4, "Er **T** først eller sist? Skriv T i riktig rute.", lydruter([["tog", 3], ["fot", 3], ["ost", 3], ["te", 2]], { h: 230, s: 1.55 }), "TOG: først. FOT: sist. OST: sist. TE: først."),
@@ -150,11 +154,11 @@ return [
     { les: "Baksiden", av: "Historien om katten, del 20", f: G0lapp(), tekst: "«Har dere sett på baksiden?» spør Una.\n\nDet har de ikke. Der står det et tall. Det er ikke slitt i det hele tatt.\n\n«Sju!» sier Leo. «Kanskje katten er sju år.»\n\n«Kanskje den har spist sju fisker,» sier Omar.\n\nVed siden av tallet står det tre bitte små bokstaver. De ligner ikke på dem på teppet." },
     "**Tall** er tegn, de også. Tegnet 3 betyr *så mange*: ● ● ●. Tallene starter øverst, akkurat som bokstavene. **2** er en svane: rund hals, og så bort langs vannet. **3** har to mager. **8** er en snømann du kan tegne uten å løfte blyanten.",
     { gjor: "Hvor er det tall hos dere? På døra, på klokka, på skoene, på komfyren? Finn et tall på noe **stort** og et tall på noe **lite**. Hvor gammel er den eldste dere kjenner?", navn: "Talljakt" },
-    { f: tallrundt(), t: "Tall finnes overalt: på hus, sko, busser og klokker." }, sideskift
+    { f: tallrundt(), t: "Tall finnes overalt: på hus, sko, busser og klokker." }
   ], oppg: [
-    O(1, "Følg strekene. Tell tingene under tallet.", tallkort([["1", "bil"], ["2", "eple"], ["3", "ball"], ["4", "bie"]], 335), "Én bil, to epler, tre baller, fire bier."),
-    O(2, "Følg strekene.", tallkort([["5", "sokk"], ["6", "egg"], ["7", "fisk"], ["8", "maur"]], 270), "Fem sokker, seks egg, sju fisker, åtte maur."),
-    O(3, "Følg strekene. 0 betyr at det ikke er noen igjen.", tallkort([["9", "stein"], ["0", "stein"]], 270), "Ni steiner. Null er ingen."),
+    O(1, "Følg strekene. Tell tingene under tallet.", tallkort([["1", "bil"], ["2", "eple"], ["3", "ball"], ["4", "bie"]], 310), "Én bil, to epler, tre baller, fire bier."),
+    O(2, "Følg strekene.", tallkort([["5", "sokk"], ["6", "egg"], ["7", "fisk"], ["8", "maur"]], 250), "Fem sokker, seks egg, sju fisker, åtte maur."),
+    O(3, "Følg strekene. 0 betyr at det ikke er noen igjen.", tallkort([["9", "stein"], ["0", "stein"]], 250), "Ni steiner. Null er ingen."),
     O(3, "Hvor mange? Skriv tallet i ruta.", telleruter([["ball", 3], ["eple", 5], ["bil", 2]]), "3, 5, 2"),
     O(4, "Postbudet er forvirret. Skriv tallene som mangler på husene.", hustall(["3", "", "5", "", "7", ""]), "4, 6 og 8"),
     O(5, "Lag ditt eget sykkelskilt! Skriv alderen din, telefonnummeret til en voksen eller bare de fineste tallene du vet om.", tegn(360, "", C(60, 60, 14, "#fff", 4) + C(940, 60, 14, "#fff", 4)), "Tallene dine. Kan du telefonnummeret utenat, er det veldig lurt.")
