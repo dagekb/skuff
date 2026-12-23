@@ -210,7 +210,7 @@ ferdighet({
     { t: "Hånda di er varm. Når is blir varm, **smelter** den og blir til vann.", f: F.svg(340, 110, [1, 2, 3, 4].map((x, i) => A.inn(inniF(isF(x), 44 + i * 84, 54, 78), i * .7)).join(""), { maks: 420 }) },
     { t: "Når vann blir veldig kaldt, **fryser** det og blir til is igjen. Is, snø og vann er samme stoff!", f: flate(340, 170, emo("💧", 60, 84, 70) + A.vis(F.linje(106, 84, 138, 84, { f: "oransje", b: 5, pil: true }), .5) + A.inn(emo("❄️", 172, 84, 50), .7) + A.vis(F.linje(206, 84, 238, 84, { f: "oransje", b: 5, pil: true }), 1.2) + A.inn(emo("🧊", 282, 84, 70), 1.4), "#eaf4ff") },
     { t: "Når vann blir kokende varmt, blir det til **damp** som stiger opp. Damp kan brenne deg. Vi holder oss unna komfyren.", f: flate(340, 180, inniF(gryte(true), 130, 90, 190) + A.inn(emo("✋", 280, 92, 66), .8), "#fff1d6") },
-    { t: "Prøv hjemme med en voksen: Legg én isbit i vinduet og én i kjøleskapet. **Gjett** hvem som smelter først!", f: flate(340, 170, A.inn(emo("☀️", 60, 38, 40), .2) + inniF(isF(3), 96, 108, 110) + inniF(isF(1), 246, 108, 110) + A.inn(emo("❄️", 290, 38, 38), .6), "#e3f6e4") }
+    { t: "Prøv hjemme med en voksen: Legg én isbit i vinduet og én i kjøleskapet. **Gjett** hvilken som smelter først!", f: flate(340, 170, A.inn(emo("☀️", 60, 38, 40), .2) + inniF(isF(3), 96, 108, 110) + inniF(isF(1), 246, 108, 110) + A.inn(emo("❄️", 290, 38, 38), .6), "#e3f6e4") }
   ],
   oppgave(n, r) {
     const b = r.av(BARNA), med = s => s.replace(/\{n\}/g, b), v = r.av([[1, 1, 2], [3, 4, 2], [5, 6, 3], [7, 6, 5, 8], [8, 9, 7]][n - 1]);

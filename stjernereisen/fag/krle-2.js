@@ -186,7 +186,7 @@ const NOL = liste(`
 23|🕊️|Til slutt kom duen ikke tilbake. Hva skjønte Noa da?|Den hadde funnet et sted å bo.|Den var sint på Noa og familien. / Den hadde glemt hvor arken var hen.|Da var det tørt land. Snart kunne alle gå ut.
 23|¤noa.ark|Hvor stoppet arken da vannet sank?|⛰️ på et fjell|🏙️ i en by / 🏖️ på en strand|Bibelen forteller at den ble stående på fjellet **Ararat**.
 23|😂|Noen har fortalt videre at naboene lo av Noa da han bygde båt på land. Hva kan han ha følt?|@lei|@glad / @trott|Det er vondt når andre ler av oss.
-23|👷|Det tok lang tid å bygge arken. Hvordan var Noa?|Han prøvde å gjøre rett.|Han var den slemmeste av alle. / Han brydde seg bare om seg selv.|**Tålmodig** er å holde på lenge uten å gi opp.
+23|👷|Det tok lang tid å bygge arken. Hvordan var Noa?|tålmodig|utålmodig / lat|**Tålmodig** er å holde på lenge uten å gi opp.
 23|🐾|Hvorfor kom det to av hvert dyr, og ikke bare ett?|De skulle få unger.|De skulle løpe om kapp. / De var redde for å være store.|Slik kunne det bli mange dyr igjen etterpå.
 23|✡️|Hvem forteller også om Noa, i tillegg til kristne?|jøder og muslimer|bare folk i Norge / vikinger og troll|Fortellingen finnes i Toraen, Bibelen og Koranen. I Koranen heter han **Nuh**.
 34|🕊️|I dag er duen et tegn på noe mange ønsker seg. Hva?|fred|krig / regn|En hvit due med en grein er et **fredstegn**.
@@ -345,10 +345,10 @@ const JSL = liste(`
 34|🌳|Sakkeus ble glad da Jesus sa: «Jeg vil hjem til deg.» Hvorfor?|Noen ville være med ham.|Han slapp å betale skatt. / Han ble plutselig høy og sterk.|Det er godt å bli sett når man er utenfor.
 34|👶|Hvorfor er fortellingen om Jesus og barna så kjent?|Den viser at barn er viktige.|Den viser at barn må være stille. / Den viser at barn kan fiske.|I mange kirker leses den når et barn blir døpt.
 34|🌊|Hva spurte Jesus disiplene om etter stormen?|«Hvorfor var dere så redde?»|«Hvorfor vekket dere ikke fisken?» / «Hvem har spist opp brødet?»|Han ville at de skulle stole på ham.
-34|📅|Hvilken fest handler om at Jesus ble født?|jul|påske / pinse|I **jula** feirer kristne at Jesus ble født.
+34|🗓️|Hvilken fest handler om at Jesus ble født?|jul|påske / pinse|I **jula** feirer kristne at Jesus ble født.
 34|🏠|Jesus var ikke rik. Hva slags arbeid hadde Josef, som var gift med Maria?|Han var snekker.|Han var konge. / Han var soldat.|Bibelen forteller at Josef var håndverker.
 45|✡️|Jesus og vennene hans var ikke kristne fra før. Hvilken religion hørte de til?|jødedommen|buddhismen / hinduismen|Jesus var **jøde**. Kristendommen kom etter ham.
-45|📅|Vi skriver tall på årene, for eksempel 2026. Hva teller vi fra?|Da Jesus ble født, omtrent|Da Noa var ferdig med arken / Da Norge fikk sin første konge|Det er over to tusen år siden.
+45|🗓️|Vi skriver tall på årene, for eksempel 2026. Hva teller vi fra?|Da Jesus ble født, omtrent|Da Noa var ferdig med arken / Da Norge fikk sin første konge|Det er over to tusen år siden.
 45|🤒|Hva ligner på det Jesus gjorde mot dem ingen ville være med?|Å sette seg ved en som er alene|Å gå en stor omvei rundt noen / Å velge de beste først på laget|Å se den som er utenfor, er å være **nestekjær**.
 45|🌍|Mange som ikke er kristne, synes også at Jesus sa mye klokt. Hva kan de være enige i?|At vi skal være gode mot andre|At han er Guds sønn / At alle må døpes|Det er tro at Jesus er Guds sønn. Det kan folk mene ulikt om.
 45|🌳|Hva forandret Sakkeus?|At noen var god mot ham|At noen kjeftet lenge på ham / At noen tok alle pengene hans|Vennlighet kan være sterkere enn kjeft.
@@ -404,7 +404,7 @@ const MOL = liste(`
 23|¤moske.nisje|Hva viser nisjen i veggen?|Hvilken vei man ber|Hvor man henger jakka / Hvor man kjøper billett|Nisjen heter **mihrab**. Den viser retningen mot Mekka.
 23|🕋|Hva heter byen muslimer vender seg mot når de ber?|Mekka|Roma / Bergen|**Mekka** er den helligste byen i islam. Der står Kaba.
 23|¤moske.trapp|Hva bruker imamen denne trappa til?|Å stå der når han taler|Å vaske de høyeste vinduene / Å sove på toppen|Trappa heter **minbar**. Den brukes på fredager.
-23|📅|Hvilken dag samles mange muslimer til felles bønn midt på dagen?|fredag|mandag / torsdag|**Fredagsbønnen** er ukens viktigste bønn i moskeen.
+23|🗓️|Hvilken dag samles mange muslimer til felles bønn midt på dagen?|fredag|mandag / torsdag|**Fredagsbønnen** er ukens viktigste bønn i moskeen.
 23|🌙|Hvilket ord betyr **Gud** på arabisk?|Allah|Imam / Minaret|**Allah** er det arabiske ordet for Gud. Kristne som snakker arabisk, bruker det også.
 23|🎨|Hva er veggene i mange moskeer pyntet med?|mønstre og vakker skrift|bilder av dyr / plakater av biler|I moskeer er det nesten aldri bilder av mennesker. I stedet er det vakre **mønstre**.
 23|¤hijab|Hva heter skjerfet som noen muslimske kvinner har på håret?|hijab|kippa / turban|Noen bruker **hijab**, og noen gjør det ikke.
@@ -412,7 +412,7 @@ const MOL = liste(`
 34|🧒🏼|Klassen til Emil besøker moskeen. Emil er ikke muslim. Må han be?|Nei, han kan se og lytte.|Ja, alle som er inne, må be. / Nei, da må han vente ute.|Gjester er velkomne, og ingen må be hvis de ikke vil.
 34|🍖|Mange muslimer spiser ikke kjøtt fra ett bestemt dyr. Hvilket?|gris|høne / ku|Mat som er tillatt, kalles **halal**.
 34|📖|Hvordan behandler muslimer Koranen?|forsiktig og med respekt|som en vanlig leke / som et underlag for kopper|Mange vasker hendene før de tar i den. Den legges gjerne høyt.
-34|🇳🇴|Finnes det moskeer i Norge?|Ja, mange.|Nei, ingen. / Ja, men bare én.|Mange muslimer bor i Norge. Noen moskeer har kuppel og minaret, og andre er i helt vanlige hus.
+34|🕌|Finnes det moskeer i Norge?|Ja, mange.|Nei, ingen. / Ja, men bare én.|Mange muslimer bor i Norge. Noen moskeer har kuppel og minaret, og andre er i helt vanlige hus.
 34|🤝|Mange muslimer gir noe til dem som har lite. Hvorfor?|Det er en viktig del av troen.|Da slipper de å gå på jobb. / De har kjøpt for mye mat.|Å dele heter **zakat** i islam.
 34|👋|Mange muslimer hilser med «salam». Hva betyr det?|fred|frokost / fort deg|**Salam aleikum** betyr «fred være med dere».
 34|🗣️|Koranen ble først skrevet på et språk. Hvilket?|arabisk|norsk / engelsk|Mange barn lærer å lese den på **arabisk**.
@@ -471,7 +471,7 @@ const SYL = liste(`
 12|🛋️|Hva gjør mange jøder på sabbaten?|😌 Hviler sammen|🧹 Vasker hele huset / 🛒 Handler mat|Sabbaten er **hviledagen**. Da er familien sammen.
 12|¤syn.lys|Lyset foran toraskapet slukkes aldri. Hva heter det?|det evige lyset|kjøkkenlyset / bursdagslyset|**Det evige lyset** minner om at Gud alltid er der.
 12|✡️|Hva heter religionen til jøder?|jødedom|islam / hinduisme|**Jødedommen** er en veldig gammel religion.
-23|📅|Når er sabbaten?|fra fredag kveld til lørdag kveld|fra mandag morgen til tirsdag morgen / hele den siste uka i juli|Sabbaten begynner når sola går ned på fredag.
+23|🗓️|Når er sabbaten?|fra fredag kveld til lørdag kveld|fra mandag morgen til tirsdag morgen / hele den siste uka i juli|Sabbaten begynner når sola går ned på fredag.
 23|⭐|Når er sabbaten over?|Når tre stjerner er på himmelen|Når klokka ringer i friminuttet / Når alle har sovet i tre timer|Når det er mørkt nok til å se tre stjerner lørdag kveld, er sabbaten over.
 23|👆|Hvorfor peker de med en liten stav når de leser i Toraen?|Da tar ingen på skriften.|Da går lesingen mye fortere. / Staven lyser når det er mørkt.|Staven ser ut som en liten hånd. Den heter **yad**.
 23|📜|Hvilket språk er torarullen skrevet på?|hebraisk|norsk / fransk|**Hebraisk** leses fra høyre mot venstre.
@@ -482,7 +482,7 @@ const SYL = liste(`
 23|🍽️|Mat som følger de jødiske reglene, har et eget navn. Hva heter den?|kosher|taco / dessert|I **kosher** mat er det for eksempel ikke svinekjøtt.
 34|📜|Å skrive en torarull for hånd tar omtrent et år. Hvordan må den som skriver, være?|nøyaktig og tålmodig|veldig rask og litt slurvete / veldig sterk og høy|Ikke en eneste bokstav skal være feil.
 34|🎉|Når jødiske barn er 12 eller 13 år, leser de fra Toraen for alle. Hva heter festen?|bar mitsva eller bat mitsva|dåp, akkurat som i kirken / ramadan, akkurat som i moskeen|Guttene har **bar mitsva**, og jentene har **bat mitsva**.
-34|🇳🇴|I Norge er det synagoger i to byer. Hvilke?|Oslo og Trondheim|Hammerfest og Halden / Bodø og Arendal|Det bor ikke så mange jøder i Norge, men de har vært her i over 150 år.
+34|🕍|I Norge er det synagoger i to byer. Hvilke?|Oslo og Trondheim|Hammerfest og Halden / Bodø og Arendal|Det bor ikke så mange jøder i Norge, men de har vært her i over 150 år.
 34|🧒🏻|Hanna spiser ikke kjøttpizzaen på klassefesten. Hun spiser kosher. Hva er lurt neste gang?|Spørre hva hun kan spise|Si at hun må smake litt / La være å be henne på festen|Når vi spør, kan alle være med.
 34|🛐|Hva er likt i en synagoge og en kirke?|Folk ber og synger der.|Begge har en døpefont til babyer. / Begge har kors på taket.|I begge gudshusene samles folk for å be, synge og lytte.
 34|📖|Toraen finnes også i Bibelen. Hvilke fortellinger deler jøder og kristne?|Noa, Josef og Moses|Sakkeus og stormen / Krishna og smøret|Derfor kalles religionene gjerne søsken.
@@ -495,7 +495,7 @@ const SYL = liste(`
 45|📜|Hvorfor leser de fortsatt fra en rull, når de har vanlige bøker?|For å ta vare på en skikk|For å slippe å bla i en tung bok / For å spare papir og blekk|Slik har jøder lest Toraen i flere tusen år.
 5|📖|Hvorfor har jøder og kristne noen av de samme fortellingene?|Kristendommen vokste fram fra jødedommen.|De har samme forfatter i dag. / De har byttet bøker ved en feil.|Jesus og de første kristne var jøder.
 5|🍽️|Kosher betyr «passende». Hva er da kosher mat?|Mat som passer til reglene|Mat som passer i lomma / Mat som er veldig dyr|Noen jøder følger alle reglene, og andre følger noen få.
-5|🛋️|Bestemor sier: «På sabbaten er vi gjester i vår egen uke.» Hva mener hun?|At de skal hvile og ha det fint|At de må reise bort fra huset / At det kommer mange fremmede|På sabbaten skal alle ta en pause fra arbeidet.
+5|🛋️|Bestemor sier: «Sabbaten er en gave hver uke.» Hva mener hun?|At de skal hvile og ha det fint|At de må reise bort fra huset / At alle får pakker|På sabbaten skal alle ta en pause fra arbeidet.
 5|⭐|Det er lørdag. Leo ser to stjerner. Er sabbaten over?|Nei, det må være tre.|Ja, to er mer enn nok. / Nei, det må være hundre.|Når **tre** stjerner er på himmelen, er sabbaten over.
 5|📜|En torarull blir gammel og utslitt. Hva gjør jøder med den?|Begraver den med respekt|Kaster den i søpla / Lager papirfly av den|Det som er hellig, behandles pent, også når det er slitt.
 5|👂|Klassen er på besøk. Rabbineren synger på hebraisk, og du forstår ikke ordene. Hva passer best?|Lytte og kjenne på stemningen|Synge noe annet høyere / Le av språket|Vi kan ha glede av noe vi ikke forstår.
@@ -553,7 +553,7 @@ const TEL = liste(`
 23|¤=hinduisme|Hvem bruker dette tegnet?|hinduer|jøder / kristne|Tegnet leses **om** og er en hellig lyd.
 34|🤔|Er Buddha en gud?|Nei, han var et menneske og en lærer.|Ja, han er guden for elefanter. / Ja, han skapte verden på seks dager.|Buddhister følger rådene til **Buddha**.
 34|🐘|Hvorfor ber mange hinduer til Ganesha når de skal begynne på noe nytt?|Han fjerner det som står i veien.|Han er den raskeste til å løpe. / Han passer på at det regner.|For eksempel før skolestart, en reise eller et bryllup.
-34|🇳🇴|Finnes det templer i Norge?|Ja, det finnes flere.|Nei, de finnes bare i India. / Ja, men bare under vann.|I Norge finnes det både hindutempler og buddhistiske templer.
+34|🛕|Finnes det templer i Norge?|Ja, det finnes flere.|Nei, de finnes bare i India. / Ja, men bare under vann.|I Norge finnes det både hindutempler og buddhistiske templer.
 34|🧘|Hvorfor mediterer mange buddhister?|For å bli rolige og kloke|For å vinne en konkurranse / For å slippe å spise|Når tankene er rolige, er det lettere å være snill.
 34|🎨|Bønneflaggene har fem farger. Hvilke?|blå, hvit, rød, grønn og gul|svart, grå, brun, lilla og rosa / bare oransje|Fargene står for himmel, luft, ild, vann og jord.
 34|🍌|Når presten har gitt maten til gudene, får folk litt av den tilbake. Hvordan føles det for hinduer?|Som en velsignelse|Som en straff / Som en vits|Maten heter **prasad**.
@@ -564,12 +564,12 @@ const TEL = liste(`
 45|🙏|En kristen har ett kors i stua. En hindu har flere gudebilder. Hva er likt?|Begge har noe som minner om troen.|Begge har kjøpt det samme bildet. / Begge har pynt til jul.|Folk viser troen sin på ulike måter.
 45|🧘|Emil er sint. Han setter seg og puster rolig ti ganger. Hvem gjør noe som ligner?|munken|kokken / løperen|Man trenger ikke å være buddhist for å bli rolig av å puste.
 5|🧘|Du sitter stille og hører bare på pusten. En tanke dukker opp. Hva sier mange buddhister at du kan gjøre?|La den komme og gå|Bli sint på tanken / Reise deg og gi opp|Å meditere er å øve. Tankene kommer, og så går de videre.
-5|🐘|Fire barn ser fire ulike guder i et hindutempel. Mange hinduer sier at alle gudene er deler av noe. Av hva?|Det samme store|Samme tegneserie / Samme fotballag|Mange hinduer mener at det finnes én stor kraft som viser seg på mange måter.
+5|🐘|Hinduer har mange guder. Mange hinduer sier at alle gudene likevel hører sammen. Hva er de da en del av?|Én stor kraft|En lang tegneserie / Et stort fotballag|Den store kraften heter **brahman**, og den viser seg på mange måter.
 5|🔔|Hvorfor ringer mange med klokka når de går inn i et hindutempel?|For å si fra til guden|For å si at det er friminutt / For å vekke naboene|Klokka kan også hjelpe folk til å samle tankene.
 5|👑|Buddha var en prins som hadde alt han ønsket seg. Likevel dro han hjemmefra. Hva ville han finne ut?|Hvorfor folk har det vondt|Hvor det fineste slottet lå / Hvem som var rikest|Prinsen het **Siddharta**. Siden fikk han navnet Buddha.
 5|🌺|Priya tar med en blomst til Lakshmi. Mamma sier: «Det er tanken som teller.» Hva mener hun?|En liten gave er også god.|Blomsten er for liten til å gis. / Priya må telle blomstene.|Det viktigste er at gaven gis med glede.
 5|☸️|Hjulet er tegnet til buddhistene. Det har åtte eiker. Hva minner de om?|Åtte råd for å leve godt|Åtte dager i uka / Åtte sjokoladebiter|Rådene handler for eksempel om å snakke vennlig og ikke skade noen.
-5|🙏|Emil går inn i et tempel med skitne sko og lue. Hva kan vertinnen si på en vennlig måte?|«Hos oss tar vi av skoene.»|«Du er en slem gutt!» / «Vi vil ikke ha gjester!»|Vi kan ikke vite alt. Da er det fint når noen forklarer.
+5|🙏|Emil glemmer å ta av skoene i tempelet. Hvordan kan en voksen si fra på en vennlig måte?|«Hos oss tar vi av skoene.»|«Du er en slem gutt!» / «Vi vil ikke ha gjester!»|Vi kan ikke vite alt. Da er det fint når noen forklarer.
 5|🎵|I hindutempelet synger folk, og i det buddhistiske tempelet er det helt stille. Hvem gjør det riktig?|Begge|Bare de som synger / Bare de som er stille|Folk ber og samler tankene på ulike måter.`);
 tips(TEL, [[/dyr/, "Tenk på et stort dyr med snabel, eller et dyr som gir melk."], [/likt/, "Hva finner du begge steder?"]]);
 TEL.forEach(x => { if (/hvilket dyr ligner/i.test(x.sp)) x.hint = "Se på nesen og ørene."; if (/ekstra hellig/.test(x.sp)) x.hint = "Dyret gir oss melk."; });
@@ -641,7 +641,7 @@ const HYL = liste(`
 34|¤pes.fat|På pesachfatet ligger det bitre urter. Hva skal de minne om?|At slavene hadde det vondt|At kokken var i dårlig humør / At grønnsaker er dyre|Smaken får folk til å huske fortellingen.
 34|🧒🏼|Ved bordet i pesach stiller det yngste barnet spørsmål. Hvorfor?|Da får de høre fortellingen.|Da får de mindre mat. / Da slipper de å vaske opp.|Barnet spør: «Hvorfor er denne kvelden annerledes?»
 34|¤*vaisakhi|Sikher i Oslo har hatt en **turbandag**, der alle fikk prøve turban. Hvorfor gjorde de det?|Så folk skulle bli kjent|Så alle skulle bli sikher / Så ingen skulle bruke lue|Når vi vet mer om hverandre, blir vi tryggere.
-34|📅|Hvorfor er det ikke påske på samme dato hvert år?|Den følger månen om våren.|Den er når kyllingene klekkes. / Den er når snøen er borte.|Påsken er etter den første **fullmånen** om våren.
+34|🗓️|Hvorfor er det ikke påske på samme dato hvert år?|Den følger månen om våren.|Den er når kyllingene klekkes. / Den er når snøen er borte.|Påsken er etter den første **fullmånen** om våren.
 34|¤holi.folk|I holi er alle dekket av farger. Hvem ser rikest ut?|Ingen, alle ser like ut.|Den som har mest gult på seg / Den som står foran|Fargene gjør at ingen ser forskjell på rik og fattig.
 34|¤=humanisme|Humanistdagen er når det er lyst lengst. Hva kan lyset minne humanister om?|kunnskap og håp|mørke og kulde / torden og lyn|Mange humanister sier at kunnskap er som et lys.
 45|🎄|Mange pynter juletre, enda de ikke tror på Gud. Hvordan kan det være?|Det er en koselig skikk for dem.|De har misforstått datoen. / De må gjøre det.|En høytid kan bety ulike ting for ulike folk.

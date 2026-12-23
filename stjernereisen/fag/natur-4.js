@@ -439,11 +439,11 @@ lag({ id: "nf4-kravspek", kap: "Teknologi som virker", navn: "Kravspesifikasjone
       KLAR.hva, KLAR.sorter
     ],
     2: [
-      (r) => { const x = spek(r, 2, [1, 2]); return { type: "valg", sp: `Klassen skal velge ${x.P.en}. Dette er kravene:\n\n${x.krav}\n\nHvem oppfyller **begge**?`, fig: x.fig, valg: x.N, svar: x.N[x.best], losning: x.N.map((_, i) => ({ t: x.hvorfor(i) })), hint: "Ta ett krav om gangen. Stryk dem som ikke klarer det." }; },
+      (r) => { const x = spek(r, 2, [1, 2]); return { type: "valg", sp: `Klassen skal velge ${x.P.en}. Dette er kravene:\n\n${x.krav}\n\nHvilket forslag oppfyller **begge**?`, fig: x.fig, valg: x.N, svar: x.N[x.best], losning: x.N.map((_, i) => ({ t: x.hvorfor(i) })), hint: "Ta ett krav om gangen. Stryk dem som ikke klarer det." }; },
       KLAR.ett, KLAR.flere
     ],
     3: [
-      (r) => { const x = spek(r, 3, [1, 2]); return { type: "valg", sp: `Klassen skal velge ${x.P.en}. Dette er kravene:\n\n${x.krav}\n\nHvem oppfyller **alle tre**?`, fig: x.fig, valg: x.N, svar: x.N[x.best], losning: x.N.map((_, i) => ({ t: x.hvorfor(i) })), hint: "Ta ett krav om gangen. Stryk dem som ikke klarer det." }; },
+      (r) => { const x = spek(r, 3, [1, 2]); return { type: "valg", sp: `Klassen skal velge ${x.P.en}. Dette er kravene:\n\n${x.krav}\n\nHvilket forslag oppfyller **alle tre**?`, fig: x.fig, valg: x.N, svar: x.N[x.best], losning: x.N.map((_, i) => ({ t: x.hvorfor(i) })), hint: "Ta ett krav om gangen. Stryk dem som ikke klarer det." }; },
       KLAR.ikke
     ],
     4: [

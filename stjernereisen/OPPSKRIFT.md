@@ -72,7 +72,7 @@ Felles felt: `sp` (spørsmålet, må være med), `fig` (figur over svaret), `lyd
 | `penger` | `svar: kroner`, `mynter: [1, 5, 10, 20, 50, 100, 200, 500]` |
 | `kart` | trykk på kartet: `kart: "europa"`, `svar: "FR"` eller `["NO", "SE"]` (alle skal trykkes på), eller et sted: `punkt: [["Oslo", 59.9, 10.7], …]` (3–8, uten navn på kartet) + `svar: "Oslo"`. Ellers som `F.kart`: `utsnitt`, `rundt`, `farg`, `navn`, `elver`, `tekst`, `linje` |
 | `trykk` | trykk på en del av en tegning: `bilde: "hjerte"`, `svar: "aorta"` eller `["hoyreForkammer", "venstreForkammer"]` (nøklene til delene), `blant: ["aorta", …]` hvis bare noen deler skal kunne trykkes på, `o: { demp: false }` = valg til `F.bilde` |
-| `sim` | still inn en modell: `sim: "kast"`, `start: { v: 15, a: 30 }`, `maal: { rekkevidde: [39, 42] }` (tallene fra `verdi`, minst og størst), `riktige: { v: 20, a: 45 }` (én innstilling som er riktig), `vis: ["v"]` = bare disse gliderne, `avlesning: false` skjuler tallene |
+| `sim` | still inn en modell: `sim: "kast"`, `start: { v: 15, a: 30 }`, `maal: { rekkevidde: [39, 42] }` (tallene fra `verdi`, minst og størst), `riktige: { v: 20, a: 45 }` (én innstilling som er riktig), `vis: ["v"]` = bare disse gliderne, `avlesning: false` skjuler tallene, `bare: { ting: ["stein", "korkpropp"] }` tar med bare noen av knappene i et valg |
 | `balanser` | reaksjonslikning med pluss og minus: `venstre: ["H2", "O2"]`, `hoyre: ["H2O"]`, `svar: [2, 1, 2]` (minste hele tall), `tell: true` viser atomene på hver side (grad 1–2), `navn: [...]`, `tilstand: ["g", "g", "l"]`, ioner skrives `"Fe^3+"` |
 | `fri` | `sjekk: [2–5 ting å se etter]`, `eksempel`: et godt svar, `min`: antall ord (eksempelet må ha minst like mange), `start` |
 
