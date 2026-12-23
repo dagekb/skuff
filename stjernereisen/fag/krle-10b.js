@@ -513,8 +513,8 @@ sola er en bror # Frans # Hillel|Khan|Konfucius
 hær uten våpen # Badshah Khan # Nansen|Konfucius|Heschel`
 });
 /* ============================== FILOSOFER OG ETISKE SPØRSMÅL ============================== */
-const ETN = ["pliktetikk", "konsekvensetikk", "dygdsetikk", "nærhetsetikk"];
-const ETH = ["Pliktetikken spør: Hva er rett i seg selv? Kan dette bli en regel for alle?", "Konsekvensetikken spør: Hva blir følgene, og for hvor mange?", "Dygdsetikken spør: Hva ville et klokt og godt menneske gjort?", "Nærhetsetikken spør: Hva trenger den jeg står overfor?"];
+const ETN = ["pliktetikk", "konsekvensetikk", "dydsetikk", "nærhetsetikk"];
+const ETH = ["Pliktetikken spør: Hva er rett i seg selv? Kan dette bli en regel for alle?", "Konsekvensetikken spør: Hva blir følgene, og for hvor mange?", "Dydsetikken spør: Hva ville et klokt og godt menneske gjort?", "Nærhetsetikken spør: Hva trenger den jeg står overfor?"];
 /* sak # plikt # konsekvens # dygd # nærhet */
 const SAKER = R(`En elev finner oppgavene til eksamen på et bord. # Juks er galt, også når ingen oppdager det. # Hvis oppgavene spres, mister karakterene verdi for alle. # Et ærlig menneske leverer dem uten å nøle lenge. # Læreren som glemte dem, stoler på meg.
 En venn sier i fortrolighet at hun skader seg selv. # Jeg har plikt til å verne liv, også når jeg har lovet å tie. # Sjansen for at hun får hjelp, er størst hvis en voksen får vite det. # Det krever mot å si fra, og mot er en god egenskap. # Hun viste meg sårbarheten sin, og da har jeg fått et ansvar for henne.
@@ -543,7 +543,7 @@ const FILO = { vekt: 3, omv: "Hvilken filosof passer dette til?", rader: { arist
   { navn: "Eksempel", g: "2345", sp: x => `Hvilket spørsmål er typisk for **${x}**?`, v: { arist: "«Hva er modig her, og ikke bare dumdristig?»", kant: "«Hva om alle brøt løftene sine når det passet?»", mill: "«Hvilket valg gjør flest mennesker lykkeligere?»", wolls: "«Hvorfor lærer jentene å behage, mens guttene lærer å tenke?»", logstrup: "«Hvordan tar jeg vare på tilliten hun viser meg?»", levinas: "«Hva krever den fremmedes ansikt av meg?»", rawls: "«Ville jeg godtatt dette hvis jeg kunne bli den fattigste?»", arendt: "«Hvorfor stilte ingen spørsmål ved ordren?»", naess: "«Har elva verdi selv om ingen bruker den?»", singer: "«Hvorfor hjelper vi barnet i dammen foran oss, men ikke barnet i et annet land?»", jonas: "«Hva skylder vi dem som ikke er født ennå?»" } }
 ] };
 Object.assign(FIG, {
-  fire: () => F.tabell([["Tenkemåte", "Spør om", "Kjent fra"], ["pliktetikk", "Hva er rett i seg selv?", "Kant"], ["konsekvensetikk", "Hva blir følgene?", "Mill"], ["dygdsetikk", "Hva slags menneske vil jeg være?", "Aristoteles"], ["nærhetsetikk", "Hva trenger den andre?", "Løgstrup, Levinas"]]),
+  fire: () => F.tabell([["Tenkemåte", "Spør om", "Kjent fra"], ["pliktetikk", "Hva er rett i seg selv?", "Kant"], ["konsekvensetikk", "Hva blir følgene?", "Mill"], ["dydsetikk", "Hva slags menneske vil jeg være?", "Aristoteles"], ["nærhetsetikk", "Hva trenger den andre?", "Løgstrup, Levinas"]]),
   midten: () => F.tabell([["For lite", "Den gylne middelvei", "For mye"], ["feighet", "mot", "dumdristighet"], ["gjerrighet", "gavmildhet", "ødselhet"], ["underdanighet", "selvrespekt", "hovmod"]]),
   slor: () => F.kilde("Tenk deg at du skal lage reglene for et samfunn. Du vet ikke om du blir rik eller fattig, frisk eller syk, født i Norge eller et annet land. Hvilke regler velger du?", { slag: "Tankeeksperiment, etter John Rawls (1971)" }),
   fremgang: () => F.flyt(["Beskriv saken og hvem den gjelder", "Finn hvilke verdier som står mot hverandre", "Se saken med minst to etiske tenkemåter", "Vurder svakheter ved hvert svar", "Ta stilling og begrunn"]),
@@ -562,10 +562,10 @@ tiende({
     { t: "**Husk oppskriften** på en etisk drøfting. Navnet på en filosof gir ikke poeng alene. Du må vise *hvordan* ideen virker i saken, og *hva den overser*. Så tar du stilling og begrunner det.", f: FIG.fremgang() }
   ],
   E: [[1, 5, 6, sakO]], TAB: [FILO],
-  DEL: [{ g: "12", b: "etikk", k: "plikt konsekvens dygd naerhet" }],
+  DEL: [{ g: "12", b: "etikk", k: "plikt konsekvens dyd naerhet" }],
   B: `pliktetikk # rett og galt avgjøres av regler og verdighet, ikke av følgene
 konsekvensetikk # det rette er det som gir best resultat
-dygdsetikk # gode egenskaper som mot og ærlighet står i sentrum
+dydsetikk # gode egenskaper som mot og ærlighet står i sentrum
 nærhetsetikk # ansvaret oppstår i møtet med et annet menneske
 nyttemoral # et annet navn på etikken der mest mulig lykke teller
 den gylne middelvei # tanken om at gode egenskaper ligger mellom to ytterpunkter
@@ -587,7 +587,7 @@ universalisering # å spørre om alle kunne ha gjort det samme`,
 1 # Er frihet viktigere enn trygghet? # To verdier står mot hverandre
 1 # Bør en maskin få avgjøre hvem som får lån? # Spørsmålet gjelder rettferdighet` }],
   S: `1 # Konsekvensetikk ser på følgene av en handling. # Konsekvensetikk ser bare på hva loven sier.
-1 # Aristoteles er kjent for dygdsetikk. # Aristoteles er kjent for å ha skrevet menneskerettighetene.
+1 # Aristoteles er kjent for dydsetikk. # Aristoteles er kjent for å ha skrevet menneskerettighetene.
 2 # Kant mente at et menneske aldri bare skal brukes som et middel. # Kant mente at det er greit å bruke noen få hvis mange tjener på det.
 2 # Løgstrup mente at tillit gir ansvar. # Løgstrup mente at man bare har ansvar for seg selv.
 2 # Rawls ba oss tenke på regler uten å vite hvem vi selv blir. # Rawls ba oss lage regler som passer best for de rikeste.
@@ -602,7 +602,7 @@ universalisering # å spørre om alle kunne ha gjort det samme`,
 34 # Sett filosofene i rekkefølge etter når de levde. Den eldste først. # Aristoteles|Immanuel Kant|John Stuart Mill|Arne Næss # Aristoteles levde i antikken. # 300-tallet f.Kr., 1700-tallet, 1800-tallet og 1900-tallet.
 5 # Sett setningene i dette resonnementet i rekkefølge. # Et stort sykehus vil bruke KI til å sortere pasienter|En konsekvensetiker vil peke på at flere kan få hjelp raskere|En pliktetiker vil innvende at ingen bør få avslag uten en grunn de kan forstå|Derfor bør KI bare gi råd, mens en lege bestemmer # Saken først, så argument, motargument og konklusjon. # Konklusjonen tar hensyn til begge argumentene.`,
   L: `12 # Kant spør: Kan du [ville at alle gjør det samme|tjene på det|slippe unna med det]? Mill spør: Hva gir [mest lykke for flest|den strengeste regelen|minst arbeid]? # Den ene ser på regelen, den andre på følgene.
-34 # Argumentet «hun stolte på meg» hører til [nærhetsetikken|konsekvensetikken|pliktetikken]. «Jeg vil være en ærlig person» hører til [dygdsetikken|nærhetsetikken|konsekvensetikken]. # Det første handler om et møte, det andre om karakter.
+34 # Argumentet «hun stolte på meg» hører til [nærhetsetikken|konsekvensetikken|pliktetikken]. «Jeg vil være en ærlig person» hører til [dydsetikken|nærhetsetikken|konsekvensetikken]. # Det første handler om et møte, det andre om karakter.
 45 # Bak sløret av uvitenhet ville mange valgt [et sikkerhetsnett for de fattigste|null skatt for de rike|egne lover for hver familie], fordi de [kunne ha blitt fattige selv|visste at de var rike|ikke brydde seg om rettferd]. # Uvitenheten tvinger oss til å tenke upartisk.`,
   M: `34 # Merk de delene av innlegget som bygger på **konsekvenser**. # Elever bør ikke få bruke KI på hjemmelekser. *De lærer mindre av det.|Det er uærlig å levere noe man ikke har skrevet.|*Til slutt kan ingen stole på karakterene.|Læreren har tillit til oss. # De to merkede setningene handler om hva som kommer til å skje. Uærlighet er plikt eller dygd, og tillit er nærhet. # Hvilke setninger handler om framtiden?
 45 # Merk setningene som er **innvendinger mot konsekvensetikken**. # *Vi kan ikke vite alle følgene på forhånd.|Følgene er lette å forstå for alle.|*Et mindretall kan bli ofret for flertallet.|Den kan brukes til å fordele penger.|*Lykke er vanskelig å måle. # De tre peker på problemer. De andre to er styrker. # Hva ville en pliktetiker ha sagt?`,
@@ -613,7 +613,7 @@ Alle er enige om at du må gjøre det.
 Så spør han: Et sted langt borte dør barn av sykdommer som kan kureres for prisen av et par sko. Hva er egentlig forskjellen? At barnet er langt borte? At andre også kunne ha hjulpet?
 
 Kritikere sier at det *er* en forskjell. I dammen er det bare deg. Og hvis vi må gi til det gjør vondt, får ingen leve et vanlig liv. Andre mener at fattigdom først og fremst krever rettferdig politikk, ikke gaver.`, sp: `Hva vil Singer vise med eksemplet? # At avstand ikke fjerner ansvaret # At man ikke bør gå forbi dammer|At sko er for dyre i Norge|At bare foreldre har ansvar for barn # Han mener at et barn langt borte teller like mye.
-Hvilken etisk tenkemåte bygger Singer på? # konsekvensetikk # dygdsetikk|nærhetsetikk|religiøs etikk # Han ser på følgene: Hvor mye lidelse kan vi hindre, og hva koster det oss?
+Hvilken etisk tenkemåte bygger Singer på? # konsekvensetikk # dydsetikk|nærhetsetikk|religiøs etikk # Han ser på følgene: Hvor mye lidelse kan vi hindre, og hva koster det oss?
 Hvordan kunne en **nærhetsetiker** forklare forskjellen på de to barna? # Barnet i dammen møter jeg ansikt til ansikt # Barnet i dammen er rikere enn det andre|Barnet langt borte har ikke rettigheter|Skoene er dyrere i det ene tilfellet # Møtet gir et ansvar som er vanskelig å gå fra. Singer vil si at det er en følelse, ikke et argument.
 Hva er innvendingen til dem som vil ha rettferdig politikk? # Gaver alene fjerner ikke årsakene # Fattige land trenger ikke noe utenfra|Politikere er flinkere til å svømme|Det er galt å redde barn i nød # De vil endre handel, skatt og gjeld, ikke bare sende penger.` },
   { g: "2345", tittel: "Maskinen som velger", tekst: `En kommune vil bruke kunstig intelligens til å avgjøre hvem som skal få sommerjobb. Programmet er trent på hvem som fikk jobb de ti siste årene.
@@ -627,7 +627,7 @@ Hvilket argument ville en **pliktetiker** løftet fram for Leila? # Hun har krav
 Hva er argumentet til ordføreren? # Det er raskt og hindrer vennetjenester # Det gjør at alle får jobb|Det er bestemt av Stortinget|Det gir ungdommen mer lønn # Det er et konsekvensargument, og det kan være et godt et. Men det overser skjevheten.
 Hva ville Arendt trolig ha advart mot her? # At ingen tenker selv og tar ansvar # At ungdom får for mye fritid|At maskiner blir smartere enn filosofer|At kommunen har for få datamaskiner # «Det er maskinen» er en måte å skyve fra seg ansvaret på.` }],
   Q: `1 # Hvilken filosof er kjent for spørsmålet «Hva om alle gjorde det?»? # Immanuel Kant # Aristoteles|Arne Næss|Peter Singer # Kants prøve går ut på om regelen kan gjelde for alle. # f:kant
-1 # Hvilken etisk tenkemåte handler om å utvikle **gode egenskaper**? # dygdsetikk # pliktetikk|konsekvensetikk|nærhetsetikk # *Dygd* eller *dyd* er et gammelt ord for en god egenskap, som mot, ærlighet og måtehold.
+1 # Hvilken etisk tenkemåte handler om å utvikle **gode egenskaper**? # dydsetikk # pliktetikk|konsekvensetikk|nærhetsetikk # *Dyd* er et gammelt ord for en god egenskap, og det skrives også *dygd*. Eksempler er, som mot, ærlighet og måtehold.
 1 # Hva er et **dilemma**? # Et valg der alle løsninger har en ulempe # Et valg der bare én løsning finnes|En krangel mellom to land|En regel som alle er enige om # Derfor holder det ikke å finne et svar. Du må begrunne hvorfor du tar akkurat den ulempen.
 1 # Hva er et **tankeeksperiment**? # En oppdiktet situasjon som prøver en idé # Et forsøk med kjemikalier|En undersøkelse av hjernen|En drøm man skriver ned # Vognen uten bremser er et eksempel. # Se på bildet: Skjer dette i virkeligheten? # b:trikk
 1 # Hva mente **Mary Wollstonecraft** om jenter og utdanning? # Jenter må få samme utdanning som gutter # Jenter trenger bare å lære å sy|Jenter lærer best uten bøker|Jenter bør gå på skole i kloster # I 1792 skrev hun at kvinner virker mindre kloke bare fordi de ikke får lære.
@@ -647,7 +647,7 @@ Hva ville Arendt trolig ha advart mot her? # At ingen tenker selv og tar ansvar 
 4 # Et stort flertall vil forby et lite trossamfunn fordi de synes det er plagsomt. Hvilket svar ville **Kant** gitt en konsekvensetiker? # Verdigheten til noen få kan ikke byttes mot trivsel for mange # Flertallet har alltid rett når de er mange nok|Trossamfunnet bør flytte dit færre er plaget|Vi må først regne ut hvor plagsomt det er # Rettigheter setter en grense for hva flertallet kan bestemme.
 4 # Du skal bruke **Rawls** på fattigdom i verden. Hvilket spørsmål er best? # Hvilke regler ville vi valgt uten å vite hvilket land vi ble født i? # Hvilket land har de hyggeligste innbyggerne og det beste været?|Hvordan kan vårt land tjene mest på handelen med andre?|Hva sier de hellige tekstene om å gi til fattige? # Rawls skrev mest om samfunnet i ett land. Andre har brukt tanken på hele verden. # slor
 4 # KI-programmer kan lage bilder av folk uten at de vet om det. Hvilket argument er **pliktetisk**? # Et menneske skal ikke brukes som ting for andres moro # Bildene kan ødelegge ryktet til noen|Et klokt menneske deler ikke alt han kan lage|Tenk på hun som våkner og ser bildet # De tre andre handler om følger, karakter og møtet med den andre.
-4 # Hvilken svakhet har **dygdsetikken** når et storting skal lage en lov? # Den sier lite om hva reglene skal være # Den krever at alle er filosofer|Den bryr seg bare om følgene|Den forbyr folk å være modige # Den er sterk når det gjelder personer, svakere når det gjelder systemer. Men den kan si noe om hva slags samfunn vi vil bygge.
+4 # Hvilken svakhet har **dydsetikken** når et storting skal lage en lov? # Den sier lite om hva reglene skal være # Den krever at alle er filosofer|Den bryr seg bare om følgene|Den forbyr folk å være modige # Den er sterk når det gjelder personer, svakere når det gjelder systemer. Men den kan si noe om hva slags samfunn vi vil bygge.
 4 # Hva er mest **rettferdig** for Rawls når en kake skal deles? # At den som deler, får det siste stykket # At den eldste får mest|At den som bakte, får alt|At den sultneste ikke får vite om kaken # Da har den som deler, grunn til å dele likt. Det er samme tanke som sløret av uvitenhet.
 4 # To elever er enige om at tortur er galt. Den ene er pliktetiker og den andre konsekvensetiker. Når kan de bli **uenige**? # Hvis noen sier at tortur kan redde mange liv # Hvis torturen skjer i et annet land|Hvis de har lest den samme boka|Hvis tortur er forbudt i loven # Pliktetikeren sier nei uansett. Konsekvensetikeren må regne, men kan også si nei, for tortur gir ofte falske svar og mer vold.
 5 # En elev skriver: «Kant ville sagt nei til KI, og Mill ville sagt ja.» Hva mangler mest? # Begrunnelsen for hvorfor de ville svart slik # Fødselsårene til Kant og Mill|En påstand om hvem av dem som er best|Et bilde av de to filosofene # Å nevne navn er ikke å bruke en idé. Vis hvordan tankegangen virker i saken.
@@ -663,10 +663,10 @@ den andres ansikt # Levinas # Kant|Mill|Aristoteles
 slør av uvitenhet # Rawls # Singer|Næss|Arendt
 naturens egenverdi # Næss # Mill|Rawls|Kant
 barnet i dammen # Singer # Kant|Jonas|Løgstrup
-ser på følgene # konsekvensetikk # pliktetikk|dygdsetikk|nærhetsetikk
-ser på regelen # pliktetikk # konsekvensetikk|dygdsetikk|nærhetsetikk
-gode egenskaper # dygdsetikk # pliktetikk|nærhetsetikk|konsekvensetikk
-møtet med den andre # nærhetsetikk # pliktetikk|dygdsetikk|konsekvensetikk`
+ser på følgene # konsekvensetikk # pliktetikk|dydsetikk|nærhetsetikk
+ser på regelen # pliktetikk # konsekvensetikk|dydsetikk|nærhetsetikk
+gode egenskaper # dydsetikk # pliktetikk|nærhetsetikk|konsekvensetikk
+møtet med den andre # nærhetsetikk # pliktetikk|dydsetikk|konsekvensetikk`
 });
 /* ============================== DE STORE SPØRSMÅLENE ============================== */
 const EKS = { vekt: 3, omv: "Hvem passer dette til?", rader: { kierk: "Søren Kierkegaard", sartre: "Jean-Paul Sartre", beau: "Simone de Beauvoir", frankl: "Viktor Frankl", epiktet: "Epiktet", budd: "mange buddhister", job: "Jobs bok i Bibelen", isl: "mange muslimer", hindu: "mange hinduer" }, emner: [

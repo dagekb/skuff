@@ -94,7 +94,7 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
       { tenk: D`Vis at $x^2+4x+7$ aldri kan bli null, uansett hvilket tall $x$ er.`, svar: D`$x^2+4x+7=(x+2)^2+3$. Et kvadrat er minst 0, så uttrykket er alltid minst 3.` }
     ], oppg: [
       { grad: 2, sp: D`Tegn en figur som viser at $x^2+10x$ mangler 25 for å bli et fullstendig kvadrat.`, linjer: 5, svar: D`Et kvadrat med side $x$ og to rektangler på $5\cdot x$, ett til høyre og ett under. Hjørnet som mangler, er $5\cdot 5=25$.` },
-      { grad: 4, sp: D`Skriv $f(x)=-3x^2+12x-5$ med et fullstendig kvadrat. Hva er den største verdien?`, svar: D`$-3(x^2-4x)-5=-3\left((x-2)^2-4\right)-5=-3(x-2)^2+7$. Største verdi er 7, når $x=2$.` },
+      { grad: 4, sp: D`Skriv $f(x)=-3x^2+12x-5$ med et fullstendig kvadrat. Hva er den største verdien?`, svar: D`$-3(x^2-4x)-5$ $=-3\left((x-2)^2-4\right)-5$ $=-3(x-2)^2+7$. Største verdi er 7, når $x=2$.` },
       { grad: 5, sp: D`Vis at $a^2+b^2\geq 2ab$ for alle tall $a$ og $b$. Når er de to sidene like?`, svar: D`$a^2+b^2-2ab=(a-b)^2\geq 0$. De er like bare når $a=b$.` }
     ] },
   { navn: "Uttrykk, likning, identitet og funksjon", ferd: ["m11-identitet"], inn: [
@@ -133,7 +133,7 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
       { tenk: D`Er $\frac{x^2-x}{x}=x-1$ en identitet? Hva skjer når $x=0$?`, svar: D`Venstresiden har ikke mening når $x=0$. For alle andre $x$ er de to sidene like. Vi kaller den en identitet, men skriver gjerne $x\neq 0$ ved siden av.` }
     ], oppg: [
       { grad: 2, sp: D`Lag et uttrykk, en likning, en identitet og en funksjon som alle inneholder $2x+6$.`, linjer: 4, svar: D`For eksempel: uttrykk $2x+6$, likning $2x+6=0$, identitet $2x+6=2(x+3)$ og funksjon $f(x)=2x+6$.` },
-      { grad: 4, sp: D`Vis at $\left(\frac{a+b}{2}\right)^2-\left(\frac{a-b}{2}\right)^2=ab$ er en identitet.`, svar: D`Venstresiden er $\frac{(a^2+2ab+b^2)-(a^2-2ab+b^2)}{4}=\frac{4ab}{4}=ab$.` },
+      { grad: 4, sp: D`Vis at $\left(\frac{a+b}{2}\right)^2-\left(\frac{a-b}{2}\right)^2=ab$ er en identitet.`, svar: D`Venstresiden er $\frac{1}{4}\left(a^2+2ab+b^2\right)$ $-\frac{1}{4}\left(a^2-2ab+b^2\right)$ $=\frac{4ab}{4}=ab$.` },
       { grad: 5, sp: D`Finn $a$, $b$ og $c$ slik at $2x^2-4x+9=a(x-b)^2+c$ for alle $x$.`, svar: D`$a(x-b)^2+c=ax^2-2abx+ab^2+c$. Da er $a=2$, $2ab=4$ gir $b=1$, og $ab^2+c=9$ gir $c=7$.` }
     ] },
   { navn: "Rasjonale uttrykk og likninger", ferd: ["m11-rasjonale"], inn: [
@@ -362,7 +362,7 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
       { grad: 4, sp: MED + D`Billettprisen til en revy er 120 kr, og da kommer 300 personer. For hver krone prisen økes, kommer det 2 færre. Hvilken pris gir størst inntekt, og hvor stor er den?`, svar: D`Øker prisen $x$ kr, er inntekten $I(x)=(120+x)(300-2x)$. Nullpunktene er $-120$ og $150$, og symmetrilinja er $x=15$. Prisen bør være 135 kr. Inntekten er $135\cdot 270=36\,450$ kr.` },
       { grad: 4, sp: UTEN + D`Hypotenusen i en rettvinklet trekant er 2 cm lengre enn den lengste kateten, som igjen er 2 cm lengre enn den korteste. Finn sidene.`, svar: D`La den lengste kateten være $x$: $(x-2)^2+x^2=(x+2)^2$ gir $x^2-8x=0$. $x=0$ passer ikke, så $x=8$. Sidene er 6, 8 og 10 cm.` },
       { grad: 5, sp: UTEN + D`Linja $y=2x+k$ er tangent til parabelen $y=x^2$, det vil si at de har nøyaktig ett felles punkt. Finn $k$ og punktet.`, svar: D`$x^2-2x-k=0$ skal ha én løsning: $4+4k=0$ gir $k=-1$. Da er $(x-1)^2=0$, og punktet er $(1, 1)$.` },
-      { grad: 5, sp: UTEN + abc(D`La $f(x)=ax^2+bx+c$ med $a>0$.`, D`Vis at den minste verdien er $c-\frac{b^2}{4a}$.`, D`Bruk dette til å forklare at $f$ har to nullpunkter bare når $b^2-4ac>0$.`), svar: svar(D`$f\left(-\frac{b}{2a}\right)=\frac{b^2}{4a}-\frac{b^2}{2a}+c=c-\frac{b^2}{4a}$`, D`Grafen vender opp. Den krysser $x$-aksen to ganger bare når bunnpunktet er under aksen: $c-\frac{b^2}{4a}<0$. Gang med $4a>0$: $4ac-b^2<0$, altså $b^2-4ac>0$.`) }
+      { grad: 5, sp: UTEN + abc(D`La $f(x)=ax^2+bx+c$ med $a>0$.`, D`Vis at den minste verdien er $c-\frac{b^2}{4a}$.`, D`Bruk dette til å forklare at $f$ har to nullpunkter bare når $b^2-4ac>0$.`), svar: svar(D`$f\left(-\frac{b}{2a}\right)=\frac{b^2}{4a}-\frac{b^2}{2a}+c$ $=c-\frac{b^2}{4a}$`, D`Grafen vender opp. Den krysser $x$-aksen to ganger bare når bunnpunktet er under aksen: $c-\frac{b^2}{4a}<0$. Gang med $4a>0$: $4ac-b^2<0$, altså $b^2-4ac>0$.`) }
     ] }
   ],
   sam: [
@@ -604,7 +604,7 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
         D`$x+3=x-(-3)$, så vi krever at $P(-3)=0$.`,
         D`$P(-3)=-27+9k+12+6=9k-9$.`,
         D`$9k-9=0$ gir $k=1$. Vi slapp å dele.`] },
-      { tenk: D`Et rom har volumet $V(x)=x^3+9x^2+26x+24$ og høyden $x+2$. Hvordan vet du at divisjonen må gå opp? Finn lengde og bredde når alle målene er på formen $x$ pluss et helt tall.`, svar: D`Volumet er høyde ganger grunnflate, så høyden er en faktor. ($V(-2)=-8+36-52+24=0$.) Grunnflaten er $x^2+7x+12=(x+3)(x+4)$.` }
+      { tenk: D`Et rom har volumet $V(x)=x^3+9x^2+26x+24$ og høyden $x+2$. Hvordan vet du at divisjonen må gå opp? Finn lengde og bredde når alle målene er på formen $x$ pluss et helt tall.`, svar: D`Volumet er høyde ganger grunnflate, så høyden er en faktor. ($V(-2)=$ $-8+36-52+24=0$.) Grunnflaten er $x^2+7x+12$ $=(x+3)(x+4)$.` }
     ], oppg: [
       { grad: 2, sp: D`Finn resten når $x^{10}-3x+5$ deles på $x-1$, uten å dele.`, svar: D`$P(1)=1-3+5=3$` },
       { grad: 4, sp: D`Løs likningen $2x^3-3x^2-11x+6=0$.`, svar: D`$x=3$ passer: $54-27-33+6=0$. Divisjon gir $(x-3)(2x^2+3x-2)$. abc-formelen gir $x=\frac{1}{2}$ og $x=-2$.` },
@@ -632,7 +632,7 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
       For brøker er oppskriften den samme som før: Samle alt på én side, sett på felles brøkstrek og faktoriser både teller og nevner.`,
       { eks: D`Løs ulikheten $\frac{x^2+3}{x-1}>x+3$.`, los: [
         D`Samle: $\frac{x^2+3}{x-1}-(x+3)>0$. Parentesen er viktig.`,
-        D`Felles brøkstrek: $\frac{x^2+3-(x+3)(x-1)}{x-1}=\frac{x^2+3-(x^2+2x-3)}{x-1}=\frac{-2x+6}{x-1}$.`,
+        D`Felles brøkstrek: $\frac{x^2+3-(x+3)(x-1)}{x-1}$ $=\frac{x^2+3-(x^2+2x-3)}{x-1}=\frac{-2x+6}{x-1}$.`,
         D`Altså $\frac{-2(x-3)}{x-1}>0$. Teller og nevner må ha samme fortegn. Telleren er positiv når $x<3$, nevneren når $x>1$.`,
         D`Begge er positive når $1<x<3$. Begge er negative når $x>3$ og $x<1$ samtidig, og det er umulig. Svaret er $1<x<3$.`] },
       { feil: D`$\frac{x+1}{x-5}>2$ gir $x+1>2(x-5)$.`, rett: D`Det er bare riktig når $x>5$. Er $x<5$, er nevneren negativ, og tegnet må snus. Bruk fortegnslinje, så slipper du å dele opp i tilfeller.` },

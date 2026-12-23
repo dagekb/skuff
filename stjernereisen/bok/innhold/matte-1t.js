@@ -386,7 +386,7 @@ bok("matte-1t", { navn: "Matte 1T", under: "Teoretisk matematikk for VG1", fag: 
       { grad: 3, sp: UTEN + D`Skriv som én potens av 3: $\frac{9^2\cdot\sqrt{3}}{27}$`, svar: D`$3^4\cdot 3^{\frac{1}{2}}\cdot 3^{-3}=3^{\frac{3}{2}}$` },
       { grad: 4, sp: UTEN + D`En rettvinklet trekant har katetene $\sqrt{6}$ og $\sqrt{10}$. Finn hypotenusen og arealet eksakt.`, svar: D`Hypotenusen er $\sqrt{6+10}=4$. Arealet er $\frac{\sqrt{6}\cdot\sqrt{10}}{2}=\frac{\sqrt{60}}{2}=\sqrt{15}$.` },
       { grad: 4, sp: MED + D`Et rødt blodlegeme er omtrent $8\cdot 10^{-6}$ m bredt. En voksen har rundt $2,5\cdot 10^{13}$ av dem. Hvor lang blir rekka hvis alle ligger etter hverandre? Hvor mange ganger rundt ekvator ($4,0\cdot 10^7$ m) er det?`, svar: D`$8\cdot 10^{-6}\cdot 2,5\cdot 10^{13}=2\cdot 10^8$ m, altså 200 000 km. Det er $\frac{2\cdot 10^8}{4\cdot 10^7}=5$ ganger rundt jorda.` },
-      { grad: 5, sp: UTEN + D`Vis at $\frac{1}{\sqrt{2}+1}+\frac{1}{\sqrt{3}+\sqrt{2}}+\frac{1}{2+\sqrt{3}}=1$.`, svar: D`Gang over og under med differansen. Første brøk: $\frac{\sqrt{2}-1}{2-1}=\sqrt{2}-1$. De to neste: $\sqrt{3}-\sqrt{2}$ og $2-\sqrt{3}$. Summen er $\sqrt{2}-1+\sqrt{3}-\sqrt{2}+2-\sqrt{3}=1$.` },
+      { grad: 5, sp: UTEN + D`Vis at $\frac{1}{\sqrt{2}+1}+\frac{1}{\sqrt{3}+\sqrt{2}}+\frac{1}{2+\sqrt{3}}=1$.`, svar: D`Gang over og under med differansen. Første brøk: $\frac{\sqrt{2}-1}{2-1}=\sqrt{2}-1$. De to neste: $\sqrt{3}-\sqrt{2}$ og $2-\sqrt{3}$. Summen er $\sqrt{2}-1+\sqrt{3}-\sqrt{2}$ $+\,2-\sqrt{3}=1$.` },
       { grad: 5, sp: UTEN + D`Løs likningen $9^{x+1}=27^{x-2}$.`, svar: D`$3^{2x+2}=3^{3x-6}$, så $2x+2=3x-6$ og $x=8$.` }
     ] }
   ],

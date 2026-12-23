@@ -18,7 +18,7 @@ plan("krle", 7, {
     "Snakke om livets store spørsmål, levekår og klodens framtid med gode grunner"
   ],
   ikke: [
-    ["Dygdsetikk, pliktetikk og konsekvensetikk med teorinavn", 8],
+    ["Dydsetikk, pliktetikk og konsekvensetikk med teorinavn", 8],
     ["Kant og Mill i dybden", 9],
     ["Nye religiøse bevegelser og religion i mediene", 9],
     ["Religion, politikk og konflikt i verden", 10]

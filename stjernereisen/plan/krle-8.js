@@ -15,7 +15,7 @@ plan("krle", 8, {
     "Forklare de fem søylene, Koranen og hadith, og forskjellen på sunni og sjia, og vise at muslimer lever ulikt.",
     "Kjenne igjen antisemittisme, muslimfiendtlighet og andre fordommer, og forklare hvorfor de er urettferdige.",
     "Forklare hvordan samfunn og religion påvirker hverandre, og hvordan religionsfriheten kom til Norge.",
-    "Kjenne igjen og bruke pliktetikk, konsekvensetikk og dygdsetikk i vanlige valg.",
+    "Kjenne igjen og bruke pliktetikk, konsekvensetikk og dydsetikk i vanlige valg.",
     "Finne ut hva en uenighet handler om, gjengi motparten rettferdig og avsløre stråmenn og personangrep.",
     "Se de etiske spørsmålene i meldinger, bilder, rykter og løfter, og vite når en voksen må få vite noe.",
     "Tenke over identitet, frihet, mening, lidelse og død, og begrunne det du mener."

@@ -139,7 +139,7 @@ BOKER["samfunn-6"].mer = [...(BOKER["samfunn-6"].mer || []), () => [
     Unionen med Sverige knirket. Norge hadde mange flere skip på havet enn Sverige og ville ha egne konsulater i utlandet, kontorer som hjelper sjøfolk og kjøpmenn. Kongen sa nei. Den **7. juni 1905** erklærte Stortinget at unionen var slutt. Hærene på begge sider gjorde seg klare. Mange var redde for krig.
 
     Sverige krevde at folket skulle spørres. 13. august var det **folkeavstemning**. 368 208 menn stemte ja til å gå ut av unionen, og 184 stemte nei.`,
-    { f: F.soyler([["Ja", 368208, "gronn"], ["Nei", 184, "rod"]], { d: -1, steg: 100000, over: true }), t: "Folkeavstemningen i august 1905. Hvorfor kan du ikke se den røde søylen?" },
+    { f: F.soyler([["Ja", 368208, "gronn"], ["Nei", 184, "rod"]], { d: -1, h: 150, steg: 100000, over: true }), t: "Folkeavstemningen i august 1905. Hvorfor kan du ikke se den røde søylen?" },
     `Kvinnene fikk ikke stemme. Men **Fredrikke Marie Qvam** og foreningene hennes satte i gang likevel. På få uker gikk de fra dør til dør, fra kysten til fjellbygdene, og samlet nesten 280 000 underskrifter fra kvinner som sa ja. Politikerne sa takk. Nå var det vanskeligere å påstå at kvinner ikke brydde seg om landet sitt.
 
     Norge og Sverige ble enige i byen Karlstad, uten krig. En dansk prins ble valgt til konge og tok navnet **Haakon 7.** Endelig var Norge helt selvstendig.`,

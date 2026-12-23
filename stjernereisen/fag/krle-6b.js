@@ -550,17 +550,17 @@ const MIDT = [
   ["hissighet", "tålmodighet", "ettergivenhet", "sinne", ["kaster brettet når tårnet faller", "puster, sier fra og prøver igjen", "lar andre ødelegge tårnet uten å si noe"], true]
 ];
 const midtO = (n, r) => {
-  const [a, b, c, om, ek] = r.av(MIDT), navn = [a, b, c], i = r.hel(0, 2), x = ["for lite", "passe", "for mye"], hint = "Tenk på en vippe: Den ene enden er for lite, den andre er for mye, og dygden er et sted i midten.";
-  const los = `Når det gjelder ${om}:\n**Dygden** er ${b}. Den ligger mellom ${a} og ${c}.`;
+  const [a, b, c, om, ek] = r.av(MIDT), navn = [a, b, c], i = r.hel(0, 2), x = ["for lite", "passe", "for mye"], hint = "Tenk på en vippe: Den ene enden er for lite, den andre er for mye, og dyden er et sted i midten.";
+  const los = `Når det gjelder ${om}:\n**Dyden** er ${b}. Den ligger mellom ${a} og ${c}.`;
   const andre = r.trekk(MIDT.filter(m => m[1] !== b), 3);
-  const k = r.av(n < 2 ? ["dygd"] : n < 3 ? ["dygd", "hvilken"] : n < 4 ? ["hvilken", "hvilken", "sorter"] : ["hvilken", "sorter", "rek"]);
-  if (k === "dygd") return { type: "valg", sp: `Hvilken dygd ligger i midten mellom **${a}** og **${c}**?`, svar: stor(b), feil: andre.map(m => stor(m[1])), hint, losning: los };
+  const k = r.av(n < 2 ? ["dyd"] : n < 3 ? ["dyd", "hvilken"] : n < 4 ? ["hvilken", "hvilken", "sorter"] : ["hvilken", "sorter", "rek"]);
+  if (k === "dyd") return { type: "valg", sp: `Hvilken dyd ligger i midten mellom **${a}** og **${c}**?`, svar: stor(b), feil: andre.map(m => stor(m[1])), hint, losning: los };
   if (k === "hvilken") return { type: "valg", sp: `Hva ville Aristoteles kalt dette?\n\n{lilla:En elev ${ek[i]}.}`, valg: navn.map(stor), svar: stor(navn[i]), hint, losning: los };
   if (k === "sorter") return { type: "sorter", sp: `Det gjelder ${om}. Sorter handlingene.`, kurver: navn.map(stor), ting: r.bland(ek.map((t, j) => [stor(t), j])), hint, losning: los };
-  return { type: "flervalg", sp: "Velg alle som er **dygder**, altså i midten.", riktige: [b, andre[0][1]].map(stor), feil: [a, c, andre[1][r.av([0, 2])]].map(stor), hint: "Stryk alt som er for lite eller for mye.", losning: `**${stor(b)}** ligger mellom ${a} og ${c}.\n**${stor(andre[0][1])}** ligger mellom ${andre[0][0]} og ${andre[0][2]}.` };
+  return { type: "flervalg", sp: "Velg alle som er **dyder**, altså i midten.", riktige: [b, andre[0][1]].map(stor), feil: [a, c, andre[1][r.av([0, 2])]].map(stor), hint: "Stryk alt som er for lite eller for mye.", losning: `**${stor(b)}** ligger mellom ${a} og ${c}.\n**${stor(andre[0][1])}** ligger mellom ${andre[0][0]} og ${andre[0][2]}.` };
 };
 Object.assign(FIG, {
-  midttab: () => F.tabell([["For lite", "Dygden", "For mye"], ["feighet", "mot", "overmot"], ["gjerrighet", "gavmildhet", "sløseri"], ["latskap", "flid", "overarbeid"]]),
+  midttab: () => F.tabell([["For lite", "Dyden", "For mye"], ["feighet", "mot", "overmot"], ["gjerrighet", "gavmildhet", "sløseri"], ["latskap", "flid", "overarbeid"]]),
   venn3: () => F.tabell([["Vennskap for", "Hva man liker", "Hva skjer når det forandrer seg?"], ["nytte", "det den andre kan hjelpe med", "vennskapet slutter ofte"], ["glede", "det er gøy å være sammen", "varer så lenge det er gøy"], ["det gode", "den andre som menneske", "varer lenge"]]),
   arilinje: () => F.tidslinje([[-470, "Sokrates blir født"], [-428, "Platon blir født"], [-384, "Aristoteles blir født"], [-322, "Aristoteles dør"]]),
   vane: () => F.flyt(["Du gjør det én gang, og det er vanskelig", "Du gjør det mange ganger", "Det blir en vane", "Du er blitt en som gjør det"]),
@@ -572,14 +572,14 @@ sjette({
   forklar: () => [
     { t: "**Aristoteles** (384–322 f.Kr.) kom til Aten som syttenåring og ble elev av *Platon*, som igjen hadde vært elev av *Sokrates*. Senere startet han sin egen skole, *Lykeion*. Han skrev om nesten alt: dyr, stjerner, teater, politikk, *logikk* (å trekke riktige slutninger) og hvordan vi bør leve. Trykk på portrettene, og finn de tre som underviste i Aten.", f: F.bilde("filosofer", { utforsk: true }) },
     { t: "Han stilte et stort spørsmål: Hva er målet med livet? Svaret hans var **eudaimonia**. Det blir ofte oversatt med *lykke*, men betyr mer enn å være glad akkurat nå. Det er å leve et helt liv der du bruker evnene dine og er et godt menneske.", f: FIG.svale() },
-    { t: "For å få det til trenger vi **dygder**, gode egenskaper som *mot*, *ærlighet* og *gavmildhet*. Vi blir ikke født med dem. Vi må **øve**, akkurat som når man lærer å spille piano. Trykk på de fire tenkemåtene, og finn den som Aristoteles er kjent for.", f: F.bilde("etikk", { utforsk: true }) },
+    { t: "For å få det til trenger vi **dyder**, gode egenskaper som *mot*, *ærlighet* og *gavmildhet*. Vi blir ikke født med dem. Vi må **øve**, akkurat som når man lærer å spille piano. Trykk på de fire tenkemåtene, og finn den som Aristoteles er kjent for.", f: F.bilde("etikk", { utforsk: true }) },
     { t: "Hvordan vet man hva som er riktig egenskap? Se etter **den gylne middelvei**. For lite mot er *feighet*, og for mye er *overmot*. Midten er ikke nøyaktig halvparten. Den kommer an på personen og situasjonen, og derfor trenger vi **klokskap**.", f: FIG.midttab() },
     { t: "Slik blir en god handling til en god egenskap. Første gang du sier unnskyld, er det vondt. Tiende gang er det lettere. Til slutt er du blitt *en som sier unnskyld*. Det du gjør ofte, former *karakteren* din, summen av egenskapene dine.", f: FIG.vane() },
     { t: "Aristoteles mente at ingen kan ha et godt liv uten **venner**. Han delte vennskap i tre: for *nytte*, for *glede* og for *det gode*. Det siste er sjeldnest, for det tar tid å bli ordentlig kjent.", f: FIG.venn3() },
     { t: "**Slik bruker du metoden:** 1. Hvilken egenskap gjelder det? 2. Hva er for lite og for mye? 3. Hva er klokt akkurat her? **Vanlig feil:** å tro at middelveien alltid er «litt av alt». Du skal ikke være litt slem! Husk også at Aristoteles tok feil i noe: Han mente at kvinner og slaver ikke var like mye verdt.", f: F.filosof("aristoteles") }
   ],
-  DEL: [{ g: "1", b: "filosofer", k: "sokrates platon aristoteles konfucius", former: ["besk", "trykk"] }, { g: "2345", b: "etikk", k: "plikt konsekvens dygd naerhet", former: ["besk", "hva"], t: { plikt: "Noen handlinger er rette eller gale i seg selv.", konsekvens: "Det rette er det som gir best resultat for flest mulig.", dygd: "Spør hva slags menneske du vil være, og øv på det.", naerhet: "Når du møter et annet menneske, får du ansvar for det." }, hint: "Regler, følger, egenskaper eller møtet med et annet menneske?" }],
-  B: `dygd # en god egenskap man øver seg opp til
+  DEL: [{ g: "1", b: "filosofer", k: "sokrates platon aristoteles konfucius", former: ["besk", "trykk"] }, { g: "2345", b: "etikk", k: "plikt konsekvens dyd naerhet", former: ["besk", "hva"], t: { plikt: "Noen handlinger er rette eller gale i seg selv.", konsekvens: "Det rette er det som gir best resultat for flest mulig.", dyd: "Spør hva slags menneske du vil være, og øv på det.", naerhet: "Når du møter et annet menneske, får du ansvar for det." }, hint: "Regler, følger, egenskaper eller møtet med et annet menneske?" }],
+  B: `dyd # en god egenskap man øver seg opp til
 eudaimonia # et helt liv som går godt fordi man er et godt menneske
 den gylne middelvei # det kloke punktet mellom for lite og for mye
 klokskap # å se hva som er rett i akkurat denne situasjonen
@@ -588,11 +588,11 @@ overmot # å ta farlige sjanser uten å tenke
 feighet # å la være å gjøre det rette av frykt
 gavmildhet # å gi gjerne, men ikke mer enn det er klokt
 Lykeion # skolen Aristoteles startet i Aten
-dygdsetikk # etikk som spør hva slags menneske man vil være
+dydsetikk # etikk som spør hva slags menneske man vil være
 karakter # summen av egenskapene til et menneske
 logikk # læren om å trekke riktige slutninger`,
   Q: `1 # Hvem var læreren til Aristoteles? # Platon # Sokrates ~ Sokrates var læreren til Platon og døde før Aristoteles ble født.|Hypatia ~ Hypatia levde mange hundre år senere.|Konfucius ~ Konfucius levde i Kina. # Aristoteles var på skolen til Platon i omtrent tjue år. # Rekken er Sokrates, P… og Aristoteles. # arilinje
-1 # Hva er en **dygd**? # En god egenskap # En straff for en feil|En gresk mynt|En regel i et spill # Mot, ærlighet og rettferdighet er eksempler. # Aristoteles mente at vi kan øve på den.
+1 # Hva er en **dyd**? # En god egenskap # En straff for en feil|En gresk mynt|En regel i et spill # Mot, ærlighet og rettferdighet er eksempler. # Aristoteles mente at vi kan øve på den.
 1 # Hva het skolen til Aristoteles? # Lykeion # Akademiet ~ Akademiet var skolen til Platon.|Parthenon ~ Parthenon er et tempel i Aten.|Kolosseum ~ Kolosseum ligger i Roma. # Det franske ordet for videregående skole, *lycée*, kommer herfra. # Navnet begynner på L.
 1 # Hvordan får man gode egenskaper, ifølge Aristoteles? # Ved å øve # Ved å arve dem|Ved å kjøpe dem|Ved å be om dem # Man blir ikke god til å spille fløyte av å lese om fløyter. Slik er det med mot også. # Hvordan blir man god til å spille piano?
 1 # Hva het målet med livet, ifølge Aristoteles? # Eudaimonia # Nirvana ~ Nirvana er målet i buddhismen.|Moksha ~ Moksha er målet i hinduismen.|Ramadan ~ Ramadan er fastemåneden i islam. # Ordet blir ofte oversatt med lykke eller et godt liv. # De andre ordene hører til i religioner.
@@ -600,18 +600,18 @@ logikk # læren om å trekke riktige slutninger`,
 2 # Hva kalles vennskap der man liker den andre **som menneske**? # Vennskap for det gode # Vennskap for nytte ~ Der liker man det den andre kan hjelpe med.|Vennskap for glede ~ Der liker man det man gjør sammen.|Vennskap på avstand # Slike vennskap tar tid og varer lenge. # Finn raden i tabellen. # venn3
 2 # Hva mener Aristoteles med at «én svale gjør ingen sommer»? # Én god dag er ikke nok til et godt liv # Svaler er late fugler om sommeren|Sommeren er for kort i Hellas|Man blir lykkelig av å se på fugler # Lykke handler om hele livet og ikke om et øyeblikk. # Hva gjelder for svalen, og hva gjelder for lykken? # svale
 2 # Hvordan blir man **modig**, ifølge kilden? # Ved å gjøre modige ting # Ved å tenke lenge på mot|Ved å ha modige foreldre|Ved å unngå alt som er farlig # Først kommer handlingen, så kommer egenskapen. # Les den siste delen av sitatet. # ovelse
-2 # Hva spør **dygdsetikken** om? # Hva slags menneske vil jeg være? # Hva er mest nyttig for flest mulig? ~ Det spør konsekvensetikken om.|Hvilken regel gjelder for alle? ~ Det spør pliktetikken om.|Hvem kan jeg skylde på nå? # Man ser på egenskapene bak handlingen. # Ordet dygd betyr god egenskap. # b:etikk?dygd
-3 # Hvorfor holder det ikke å gjøre **én** god handling for å få en dygd? # Egenskaper vokser fram når vi gjør noe ofte # Den første handlingen blir aldri lagt merke til|Man må først få lov av læreren sin|Gode handlinger virker bare i helgene # Se for deg en sti i skogen. Den blir tydelig først når mange har gått der mange ganger. # Følg pilene. Hva må skje før det blir en vane? # vane
+2 # Hva spør **dydsetikken** om? # Hva slags menneske vil jeg være? # Hva er mest nyttig for flest mulig? ~ Det spør konsekvensetikken om.|Hvilken regel gjelder for alle? ~ Det spør pliktetikken om.|Hvem kan jeg skylde på nå? # Man ser på egenskapene bak handlingen. # Ordet dyd betyr god egenskap. # b:etikk?dyd
+3 # Hvorfor holder det ikke å gjøre **én** god handling for å få en dyd? # Egenskaper vokser fram når vi gjør noe ofte # Den første handlingen blir aldri lagt merke til|Man må først få lov av læreren sin|Gode handlinger virker bare i helgene # Se for deg en sti i skogen. Den blir tydelig først når mange har gått der mange ganger. # Følg pilene. Hva må skje før det blir en vane? # vane
 3 # En brannmann går inn i et brennende hus, men bare når det er trygt nok. Hvorfor kaller vi det **mot** og ikke overmot? # Han bruker klokskap og ser an faren # Han er aldri redd for noe som helst|Han får betalt for å gjøre det|Han har på seg uniform og hjelm # Mot er ikke å være uten frykt. Det er å gjøre det rette på en klok måte. # Hva tenker han på før han går inn?
 3 # Er den gylne middelvei den samme for alle? # Nei, den kommer an på person og situasjon # Ja, den er nøyaktig halvparten av alt|Ja, for Aristoteles skrev den ned i tall|Nei, den gjelder bare for grekere # En som er god til å svømme, kan gjøre modige ting i vannet som ville vært overmot for andre. # Kan noe være mot for én og overmot for en annen?
 3 # To er venner fordi de spiller i samme lag. Så slutter den ene, og de snakker aldri mer. Hvilket vennskap var det trolig? # For glede # For det gode ~ Da ville de trolig ha holdt kontakten.|For alltid|For nytte ~ De hjalp ikke hverandre med noe særlig, de hadde det gøy. # Slike vennskap er også fine, men de slutter ofte når aktiviteten slutter. # Hva var det de hadde sammen? # venn3
-3 # Hvordan passer det norske ordtaket «øvelse gjør mester» med tanken til Aristoteles? # Man blir god av å gjøre det gode igjen og igjen # Man trenger en mester for å kunne øve|Man bør slutte når man er blitt god nok|Man må øve på det man allerede er best i # Aristoteles sammenlignet dygder med håndverk: Man blir byggmester av å bygge. # Bytt ut «mester» med «et godt menneske».
+3 # Hvordan passer det norske ordtaket «øvelse gjør mester» med tanken til Aristoteles? # Man blir god av å gjøre det gode igjen og igjen # Man trenger en mester for å kunne øve|Man bør slutte når man er blitt god nok|Man må øve på det man allerede er best i # Aristoteles sammenlignet dyder med håndverk: Man blir byggmester av å bygge. # Bytt ut «mester» med «et godt menneske».
 4 # «Litt juks er greit, for det er en middelvei mellom mye juks og ingen juks.» Hva ville Aristoteles **svart**? # Noe er galt uansett mengde # Ja, litt av alt er alltid det beste|Ja, så lenge læreren ikke ser det|Nei, man bør jukse mye eller slett ikke # Middelveien gjelder egenskaper som mot og gavmildhet. Å jukse, stjele og hate har ikke noen god mengde. # Finnes det en passe mengde tyveri?
 4 # Hva er forskjellen på hvordan en **pliktetiker** og **Aristoteles** ville begrunnet at man skal si sannheten? # Regel hos den ene, karakter hos den andre # Følger hos den ene, flaks hos den andre|Straff hos den ene, belønning hos den andre|Gud hos den ene, kongen hos den andre # Pliktetikeren sier at det er galt å lyve. Aristoteles sier at du blir et ærlig menneske av å si sannheten. # Hva spør de to om: hva er lov, eller hvem vil jeg være?
 4 # Hvorfor mente Aristoteles at vi trenger **venner** for å leve godt? # Vi blir bedre sammen med gode mennesker # Vi får flere gaver på bursdagen|Vi slipper å ta egne valg|Vi kan låne penger av dem # Venner gir glede, men de er også som et speil. De kan si fra når du tar feil. # Hva kan en god venn gjøre for deg som du ikke klarer alene?
 4 # Aristoteles mente at kvinner ikke kunne styre like godt som menn. Hvordan bør vi **bruke** ham i dag? # Prøve ideene hans én for én # Slutte å lese alt han har skrevet|Godta alt, siden han var så klok|Late som om han aldri skrev det # Også store tenkere var preget av tiden sin. Vi kan bruke det som holder, og forkaste det som ikke gjør det. # Hva gjør man med et godt eple som har en dårlig flekk?
-4 # Kari er snill mot andre bare når læreren ser det. Hva mangler for at det skal være en **dygd**? # Hun gjør det ikke fordi hun selv vil det gode # Hun gjør det for sakte og for stille|Hun gjør det mot feil personer i klassen|Hun har ikke skrevet det ned i en bok # For Aristoteles teller også grunnen. En dygdig person er glad for å gjøre det gode. # Hva ville Kari gjort når ingen så på?
-5 # Hva er en god **innvending** mot dygdsetikken? # Den sier ikke alltid tydelig hva man skal gjøre # Den er skrevet av en som er død|Den bruker for mange vanskelige ord på gresk|Den handler om noe ingen mennesker bryr seg om # I et vanskelig valg kan to dygder peke hver sin vei, som ærlighet og omtanke. Da må man bruke klokskap. # Hva gjør du når ærlighet og omtanke sier ulike ting?
+4 # Kari er snill mot andre bare når læreren ser det. Hva mangler for at det skal være en **dyd**? # Hun gjør det ikke fordi hun selv vil det gode # Hun gjør det for sakte og for stille|Hun gjør det mot feil personer i klassen|Hun har ikke skrevet det ned i en bok # For Aristoteles teller også grunnen. En dydig person er glad for å gjøre det gode. # Hva ville Kari gjort når ingen så på?
+5 # Hva er en god **innvending** mot dydsetikken? # Den sier ikke alltid tydelig hva man skal gjøre # Den er skrevet av en som er død|Den bruker for mange vanskelige ord på gresk|Den handler om noe ingen mennesker bryr seg om # I et vanskelig valg kan to dyder peke hver sin vei, som ærlighet og omtanke. Da må man bruke klokskap. # Hva gjør du når ærlighet og omtanke sier ulike ting?
 5 # En venn viser deg en tegning hun er usikker på. Hva er den **gylne middelvei** her? # Si noe ekte som er bra, og et råd hvis hun vil ha det # Si at den er perfekt, selv om du ikke mener det|Si alt som er feil med en gang, så hun lærer det|Si ingenting og begynne å snakke om noe annet # Det ligger mellom smiger og sårende åpenhet. # Hva er for lite ærlighet, og hva er for mye?
 5 # Hva har Aristoteles og Buddha **til felles** når de snakker om en vei i midten? # Begge advarer mot ytterpunkter # Begge ville avskaffe alle religioner|Begge mente at gudene bestemmer alt|Begge var elever hos Platon i Aten # Buddhas middelvei går mellom luksus og sult, og målet er å bli fri fra lidelse. Aristoteles tenkte på gode egenskaper. De kjente neppe til hverandre. # Hva var galt med både slottet og sultingen?
 5 # Hvilket spørsmål ville Aristoteles **helst** stilt om mobilbruk? # Hva slags vaner gir deg et godt liv? # Hvor mye koster den nyeste modellen?|Hvem fant opp telefonen, og når?|Hvilken farge har dekselet ditt? # Han ville nok sett på om du styrer vanen, eller om vanen styrer deg. # Hva var han opptatt av: ting, tall eller vaner?`,
@@ -630,13 +630,13 @@ logikk # læren om å trekke riktige slutninger`,
   S: `1 # Aristoteles var elev av Platon. # Aristoteles var læreren til Sokrates.
 1 # Aristoteles levde i Hellas. # Aristoteles levde i Norge.
 2 # Mot ligger mellom feighet og overmot. # Mot ligger mellom latskap og sinne.
-2 # Dygder må øves. # Dygder er noe man bare er født med.
+2 # Dyder må øves. # Dyder er noe man bare er født med.
 3 # En modig person kan være redd. # En modig person er aldri redd.
 3 # Klokskap er å se hva som passer her og nå. # Klokskap er å gjøre det samme uansett hva som skjer.
 4 # Middelveien er ikke alltid nøyaktig halvparten. # Middelveien er alltid nøyaktig halvparten.
 4 # Tyveri har ingen gyllen middelvei. # Litt tyveri er en gyllen middelvei.
 5 # Aristoteles tok feil i synet på kvinner. # Alt Aristoteles mente, er riktig i dag.
-5 # Dygdsetikk ser på hva slags menneske man blir. # Dygdsetikk ser bare på hvilke regler som gjelder.`,
+5 # Dydsetikk ser på hva slags menneske man blir. # Dydsetikk ser bare på hvilke regler som gjelder.`,
   K: `123 # Du vil bli mer tålmodig. Sett i rekkefølge slik Aristoteles tenkte. # Velg egenskapen du vil øve på|Gjør det én gang, selv om det er vanskelig|Gjør det igjen og igjen|Det blir en vane|Du er blitt et mer tålmodig menneske # Først må du bestemme deg. # Handlinger blir til vaner, og vaner blir til karakter.
 45 # Du skal finne den gylne middelvei. Sett i rekkefølge. # Finn ut hvilken egenskap det gjelder|Tenk ut hva som er for lite|Tenk ut hva som er for mye|Spør hva som er klokt akkurat her|Gjør det, og lær av hvordan det gikk # Ytterpunktene må være klare før du kan finne midten. # Klokskap kommer av erfaring, så det siste punktet er viktig.`,
   L: `1 # Aristoteles var elev av [Platon|Luther]. Han mente at gode egenskaper må [øves|kjøpes].
@@ -646,13 +646,13 @@ logikk # læren om å trekke riktige slutninger`,
   vekt: 6, E: [[1, 5, 3.5, midtO]],
   RA: `Læreren hans # Platon # Kant|Hypatia|Konfucius
 Skolen hans # Lykeion # Parthenon|Khalsa|Stiklestad
-God egenskap # dygd # synd|vane|regel
+God egenskap # dyd # synd|vane|regel
 Et godt liv # eudaimonia # samsara|liturgi|avlat
 For lite mot # feighet # flid|skryt|sløseri
 For mye mot # overmot # feighet|flid|ærlighet
 For mye giverglede # sløseri # gjerrighet|latskap|skryt
 Midt i mellom # middelvei # snarvei|pilegrimsvei|omvei
-Det man gjør ofte # vane # dygd|lov|flaks
+Det man gjør ofte # vane # dyd|lov|flaks
 Vennskap som varer # for det gode # for nytte|for glede|for moro
 Ser hva som er rett # klokskap # flaks|styrke|alder`
 });
@@ -705,7 +705,7 @@ håp # troen på at noe kan bli bedre`,
 2 # Amal vil bygge brønner. Hvilket **levekår** vil det gjøre bedre? # Vann # Klær|Sport|Musikk # Kortere vei til vann gir også mer tid til skole. # Hva bruker hun en time på? # amal
 2 # Hva kan en **buddhist** svare på hvorfor vi lider? # Vi klamrer oss til det som forandrer seg # Kongen har bestemt det|Vi har for lite sukker i maten|Lidelse finnes ikke # Dette er den andre av de fire edle sannhetene. # Finn raden i tabellen. # lidelse
 2 # Hva er en **innvending**? # En grunn til å være uenig # En dør på innsiden|En måte å snu på|En slutt på samtalen # Å lytte til innvendinger gjør at du kan tenke enda bedre. # Når noen sier «men hva med …»?
-2 # Hva kaller vi en fordel man har fått **uten** å ha gjort noe for den? # Et privilegium # En belønning|En dygd|En rettferdig lønn # Å bli født i et trygt land er et eksempel. # Er det noe man har gjort seg fortjent til?
+2 # Hva kaller vi en fordel man har fått **uten** å ha gjort noe for den? # Et privilegium # En belønning|En dyd|En rettferdig lønn # Å bli født i et trygt land er et eksempel. # Er det noe man har gjort seg fortjent til?
 3 # Hvorfor er det **ikke** nok å si «alle har rett til sin mening» og så slutte å snakke? # Meninger kan være godt eller dårlig begrunnet # Meninger er forbudt når det gjelder religion|Bare én person kan ha en mening om gangen|Det er uhøflig å mene noe som helst # Alle har rett til å mene, men det gjør ikke alle grunner like gode. # Hva er forskjellen på å få mene noe og å ha gode grunner?
 3 # Jonas sier til de andre at han ikke hadde **lyst**. Hva er trolig grunnen? # Han vil ikke at de skal vite at familien har lite penger # Han misliker alle turer og liker best å være inne|Han har glemt når turen er|Han vil at moren skal bli lei seg # Mange skammer seg selv om de ikke har gjort noe galt. Skolen skal være gratis, og derfor skal ingen måtte stå utenfor. # Hva vet vi som de andre ikke vet? # jonas
 3 # Hvem i chatten har et syn som ligner på **hinduismen** eller **buddhismen**? # Ravi # Theo|Sara|Ella # Ravi tror på flere liv. Sara mener at livet blir viktig fordi det tar slutt. # Let etter tanken om gjenfødsel. # mening
@@ -771,7 +771,7 @@ Object.assign(FIG, {
   fjell: () => F.chat([["Mikkel", "Vindmøller gir strøm uten utslipp. Vi må bygge flere!"], ["Elle", "Men ikke der reinen beiter. Da mister vi levebrødet."], ["Tor", "Kan vi bruke mindre strøm først?"], ["Aida", "Eller bygge dem der det alt er fabrikker?"]]),
   elv: () => F.kilde("I 2017 fikk elven Whanganui på New Zealand rettigheter som en person. Maoriene der sier: Jeg er elven, og elven er meg.", { slag: "Fra nyhetene, gjenfortalt" }),
   ulikt: () => F.kilde("Øya vår blir mindre for hvert år. Vi har nesten ikke biler her. Likevel er det vi som må flytte først.", { slag: "Tenkt brev", hvem: "en jente på en lav øy i Stillehavet", tenkt: true }),
-  jordtab: () => F.tabell([["Tenkemåte", "Spørsmål om klima"], ["pliktetikk", "Hva skylder vi dem som kommer etter oss?"], ["konsekvensetikk", "Hva hjelper mest?"], ["dygdsetikk", "Hva gjør et måteholdent menneske?"], ["nærhetsetikk", "Hvem trenger meg akkurat nå?"]])
+  jordtab: () => F.tabell([["Tenkemåte", "Spørsmål om klima"], ["pliktetikk", "Hva skylder vi dem som kommer etter oss?"], ["konsekvensetikk", "Hva hjelper mest?"], ["dydsetikk", "Hva gjør et måteholdent menneske?"], ["nærhetsetikk", "Hvem trenger meg akkurat nå?"]])
 });
 sjette({
   id: "kr6-klima", navn: "Klima, natur og ansvar", ikon: "🌱", om: "Hva sier religioner, livssyn og filosofer om kloden, og hvem har ansvaret?",
@@ -784,7 +784,7 @@ sjette({
     { t: "Klima handler også om **rettferdighet**. Noen har sluppet ut mye, og andre blir rammet først. *Klimarettferdighet* betyr at ansvar og hjelp blir delt på en rettferdig måte. Og gode ting kan krasje: Vindmøller gir strøm uten utslipp, men de kan ødelegge natur og beiteland for rein. Da må man høre på alle og veie grunnene.", f: FIG.fjell() },
     { t: "**Husk:** Fakta sier hva som *skjer*. Verdier sier hva vi *bør* gjøre. **Vanlig feil:** å tro at én person må redde alt. Du har ansvar for ditt, men de største valgene tas av mange sammen: familier, bedrifter og land. Mye går framover, og blir du urolig, hjelper det å snakke med noen.", f: F.flyt(["Hva vet vi?", "Hva er viktig for oss?", "Hvem blir rammet?", "Hva kan vi gjøre sammen?"]) }
   ],
-  DEL: [{ g: "2345", b: "etikk", k: "plikt konsekvens dygd naerhet", former: ["besk"], t: { plikt: "Vi skylder dem som kommer etter oss en god klode, uansett hva andre gjør.", konsekvens: "Vi bør velge det tiltaket som kutter mest utslipp.", dygd: "Jeg vil være en som tar vare på ting og ikke sløser.", naerhet: "Når jeg møter en som har mistet huset i flommen, må jeg hjelpe." }, hint: "Handler argumentet om en plikt, om følger, om egenskaper eller om et møte?" }],
+  DEL: [{ g: "2345", b: "etikk", k: "plikt konsekvens dyd naerhet", former: ["besk"], t: { plikt: "Vi skylder dem som kommer etter oss en god klode, uansett hva andre gjør.", konsekvens: "Vi bør velge det tiltaket som kutter mest utslipp.", dyd: "Jeg vil være en som tar vare på ting og ikke sløser.", naerhet: "Når jeg møter en som har mistet huset i flommen, må jeg hjelpe." }, hint: "Handler argumentet om en plikt, om følger, om egenskaper eller om et møte?" }],
   B: `forvalteransvar # tanken om at mennesket skal passe på jorda for Gud
 khalifa # forvalter eller stedfortreder for Gud på jorda i islam
 bal tashchit # jødisk regel om ikke å ødelegge uten grunn
@@ -813,8 +813,8 @@ kommende generasjoner # de som skal leve etter oss`,
 3 # Hvorfor er **vindmøller i beiteland** et ekte dilemma? # Begge sider vil beskytte noe viktig # Ingen av dem har noen gode grunner|Den ene siden lyver om alt|Det finnes en regel som løser det helt # Strøm uten utslipp er viktig. Det er også natur, og retten samer har til å drive med rein. # Hva vil Mikkel verne, og hva vil Elle verne? # fjell
 3 # Hva gjør Tor og Aida i samtalen som er **nyttig**? # De leter etter flere løsninger # De sier at de andre er dumme|De skifter tema til noe annet|De bestemmer hvem som har vunnet # I et dilemma er det lurt å spørre: Finnes det en tredje mulighet? # Er det bare to valg? # fjell
 3 # En hindu, en kristen og en humanist rydder en strand sammen. Hva er **sant**? # De kan ha ulike grunner for det samme # De må først bli enige om hvem som skapte havet|Bare den ene gjør det av en ekte grunn|De må ha samme livssyn for å samarbeide # Den ene tenker kanskje på ahimsa, den andre på forvalteransvar og den tredje på barnebarna. # Må man være enig om hvorfor for å gjøre noe sammen?
-4 # «Vi skylder barna våre en god klode, uansett hva det koster.» Hvilken **tenkemåte** bygger det på? # Pliktetikk # Konsekvensetikk ~ Da ville man regnet på hva som gir best resultat.|Dygdsetikk ~ Da ville man spurt hva slags menneske man vil være.|Nærhetsetikk ~ Da ville man tatt utgangspunkt i et møte med et menneske. # Ordet «skylder» og «uansett» peker mot en plikt. # Se etter ordene «skylder» og «uansett». # jordtab
-4 # «Vi bør velge det som kutter mest utslipp for pengene.» Hvilken **tenkemåte**? # Konsekvensetikk # Pliktetikk ~ Da ville man snakket om hva som er rett uansett resultat.|Dygdsetikk ~ Da ville man snakket om å være måteholden.|Nærhetsetikk ~ Da ville man snakket om et menneske man møter. # Her er det resultatet som teller. # Er det følgene som teller? # jordtab
+4 # «Vi skylder barna våre en god klode, uansett hva det koster.» Hvilken **tenkemåte** bygger det på? # Pliktetikk # Konsekvensetikk ~ Da ville man regnet på hva som gir best resultat.|Dydsetikk ~ Da ville man spurt hva slags menneske man vil være.|Nærhetsetikk ~ Da ville man tatt utgangspunkt i et møte med et menneske. # Ordet «skylder» og «uansett» peker mot en plikt. # Se etter ordene «skylder» og «uansett». # jordtab
+4 # «Vi bør velge det som kutter mest utslipp for pengene.» Hvilken **tenkemåte**? # Konsekvensetikk # Pliktetikk ~ Da ville man snakket om hva som er rett uansett resultat.|Dydsetikk ~ Da ville man snakket om å være måteholden.|Nærhetsetikk ~ Da ville man snakket om et menneske man møter. # Her er det resultatet som teller. # Er det følgene som teller? # jordtab
 4 # Elven fikk rettigheter som en person. Hvilken **tanke** passer det med? # At naturen har verdi i seg selv # At elver kan snakke i telefonen|At elven må gå på skole|At mennesker ikke trenger vann # To mennesker taler på vegne av elven når noen vil gjøre noe med den. # Hva ville Arne Næss sagt? # elv
 4 # Noen leser «legg jorden under dere» i Bibelen som en **tillatelse** til å bruke alt. Andre leser det som et **ansvar**. Hva viser det? # Den samme teksten kan tolkes på ulike måter # Den ene har lest i feil bok|Bibelen handler ikke om naturen|Alle kristne er enige om klima # I 2015 skrev pave Frans et langt brev, *Laudato si'*, der han sa at teksten ikke gir oss lov til å herje med jorda. # Hva gjør mennesker med gamle tekster?
 4 # Hva er **svakheten** ved å si: «Det nytter ikke at jeg gjør noe, for jeg er bare én»? # Alle kan si det samme, og da skjer ingenting # Det er ikke lov å si noe slikt på skolen|Det er bare voksne som kan gjøre noe|Én person kan stoppe alle utslipp alene # Mange små valg blir store sammen, og folk påvirker hverandre. Men de største valgene må land og bedrifter ta. # Hva om alle tenkte slik?
@@ -865,7 +865,7 @@ Forvalter i islam # khalifa # imam|khanda|halal
 Trærnes nyttår # tu bisjvat # pesach|holi|vaisakhi
 Ikke skade # ahimsa # avlat|zakat|samsara
 Verdi i seg selv # egenverdi # pris|nytte|lønn
-Verdi fordi vi bruker # nytteverdi # egenverdi|menneskeverd|dygd
+Verdi fordi vi bruker # nytteverdi # egenverdi|menneskeverd|dyd
 Holder over tid # bærekraftig # gammeldags|dyrt|hellig
 Brev fra paven 2015 # Laudato si' # Koranen|Talmud|katekismen
 Elv med rettigheter # Whanganui # Ganges|Glomma|Jordan

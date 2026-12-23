@@ -137,7 +137,7 @@ function T(s) {
     .replace(/([(«]?)\uE000(\d+)\uE001((?:[.,:;!?)»]|-[a-zæøå]+)*)/g, (_, foran, i, tegn) => { const l = formler[i], n = l.length - 1; return l.map((x, k) => { const a = k ? "" : foran, b = k === n ? tegn : ""; return a || b ? `<span class="fm">${a}${x}${b}</span>` : x; }).join("<wbr>"); }).replace(/\uE002/g, "*").replace(/\uE003/g, "$");
 }
 // Lange formler deles foran =, ⇒ og +/− på ytterste nivå, så linjen kan brytes på en smal skjerm.
-function delFormel(s) {
+function delFormel(s) { s = String(s).replace(/(\d)\{,\}(?=\d)/g, "$1,");
   if (s.length < 22 || /\\(left|right|q?quad)/.test(s)) return [s];
   const ut = []; let d = 0, naa = "", lik = 0, strek = false; // strek: inne i |…|
   const brytt = () => { ut.push(naa); naa = ""; };

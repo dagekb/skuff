@@ -823,7 +823,7 @@ F.bilde("adventsstake", { antall: 2 }) 0–4 tente lys.
 - `filosofer` Åtte filosofer: sokrates (Sokrates), platon (Platon), aristoteles (Aristoteles), hypatia (Hypatia), konfucius (Konfucius), kant (Kant), mill (Mill), naess (Arne Næss)
 - `hule` Platons hulelignelse: fanger (fangene), skygger (skyggene), baerere (de som bærer ting), baal (bålet), fri (en slipper fri), sol (sola)
 - `trikk` Trikkeproblemet: vogn (vognen), fem (fem mennesker), en (ett menneske), spak (spaken), deg (hva gjør du?)
-- `etikk` Fire måter å tenke etikk på: plikt (pliktetikk), konsekvens (konsekvensetikk), dygd (dygdsetikk), naerhet (nærhetsetikk)
+- `etikk` Fire måter å tenke etikk på: plikt (pliktetikk), konsekvens (konsekvensetikk), dyd (dydsetikk), naerhet (nærhetsetikk)
 - `gyldenregel` Den gylne regel: regel (Vær mot andre som du vil de skal være mot deg), kristendom (kristendom), jodedom (jødedom), islam (islam), hinduisme (hinduisme), buddhisme (buddhisme), sikhisme (sikhisme), humanisme (humanisme)
 - `samtale` En god samtale: snakker (en snakker), lytter (de andre lytter), ulike (ulike livssyn), ring (alle får plass), lys (lyset)
 - `familier` Familier er forskjellige: morfar (mamma, pappa og barn), mammaer (to mammaer), pappaer (to pappaer), alene (én forelder), storfamilie (mange generasjoner), tohjem (to hjem)

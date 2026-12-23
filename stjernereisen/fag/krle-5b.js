@@ -667,7 +667,7 @@ visdom # å forstå noe viktig om livet`,
 });
 
 /* ============================== DILEMMAER ============================== */
-// Dilemmaer fra hverdagen med ett argument av hver slag: p regel (plikt), k følge (konsekvens), d hvem vil jeg være (dygd), n den andre (nærhet)
+// Dilemmaer fra hverdagen med ett argument av hver slag: p regel (plikt), k følge (konsekvens), d hvem vil jeg være (dyd), n den andre (nærhet)
 const DIL = [
   { t: "Du finner en hundrelapp i garderoben på skolen.", p: "Man skal ikke ta det som ikke er ens eget.", k: "Hvis jeg leverer den, blir den som mistet den, glad.", d: "Jeg vil være en ærlig person.", n: "Tenk på den som leter og er fortvilet nå." },
   { t: "Vennen din spør om du liker den nye genseren. Du synes den er stygg.", p: "Man skal si sannheten når noen spør.", k: "Hvis jeg sier det rett ut, kan hele dagen bli ødelagt.", d: "Jeg vil være både ærlig og vennlig.", n: "Jeg ser på ansiktet hans at han er nervøs." },
@@ -682,7 +682,7 @@ const DIL = [
   { t: "Du har ødelagt noe hjemme, og broren din får skylden.", p: "Det er galt å la en uskyldig få skylden.", k: "Hvis jeg sier det nå, blir det mindre bråk enn om det blir oppdaget.", d: "Jeg vil være en som står for det jeg gjør.", n: "Han sitter på rommet og er lei seg for noe han ikke har gjort." },
   { t: "En du ikke kjenner så godt, blir ertet i bussen.", p: "Man skal si fra når noen blir plaget.", k: "Hvis én sier stopp, slutter de ofte.", d: "Jeg vil være modig.", n: "Hun ser ned i gulvet og sier ingenting." }
 ];
-const TM = { p: ["Regler og plikter", "plikt", "pliktetikk"], k: ["Følger", "konsekvens", "konsekvensetikk"], d: ["Hvem jeg vil være", "dygd", "dygdsetikk"], n: ["Den andre", "naerhet", "nærhetsetikk"] };
+const TM = { p: ["Regler og plikter", "plikt", "pliktetikk"], k: ["Følger", "konsekvens", "konsekvensetikk"], d: ["Hvem jeg vil være", "dyd", "dydsetikk"], n: ["Den andre", "naerhet", "nærhetsetikk"] };
 const TS = { p: "Hvilke regler eller løfter gjelder?", k: "Hva skjer etterpå, og for hvem?", d: "Hva slags menneske vil jeg være?", n: "Hvordan har den andre det akkurat nå?" };
 const dilO = (n, r) => {
   const d = r.av(DIL), k = n < 3 ? r.trekk(["p", "k", "d", "n"], 3) : ["p", "k", "d", "n"], a = r.av(k), los = { t: `«${d[a]}» bygger på **${TM[a][0].toLowerCase()}**. Spørsmålet bak er: ${TS[a]}${d.x ? "\n" + d.x : ""}`, f: F.rute("etikk", TM[a][1], { ...ALT, maks: 210 }) }, sit = `{lilla:${d.t}}`;
@@ -704,18 +704,18 @@ femte({
   forklar: () => [
     { t: "Et **dilemma** er en situasjon der du må velge, og der det finnes gode grunner på flere sider. Du har lovet å holde på en hemmelighet, men hemmeligheten er farlig. Skal du holde løftet eller si fra? Da trekker to *verdier* i hver sin retning: *lojalitet*, å være trofast og til å stole på, og *omsorg*, å bry seg om hvordan vennen har det.", f: FIG.steg() },
     { t: "Er alle vanskelige valg dilemmaer? Nei. «Skal jeg ta is eller kake?» er bare et valg. «Skal jeg stjele sykkelen?» er en *fristelse*, for du vet hva som er rett. I et ekte dilemma koster det noe uansett hva du velger.", f: FIG.tre3() },
-    { t: "Filosofer har funnet flere **tenkemåter** som hjelper oss. Trykk på de fire bildene. De voksne navnene er *pliktetikk*, *konsekvensetikk*, *dygdsetikk* og *nærhetsetikk*, men du klarer deg fint med spørsmålene under.", f: F.bilde("etikk", { utforsk: true }) },
+    { t: "Filosofer har funnet flere **tenkemåter** som hjelper oss. Trykk på de fire bildene. De voksne navnene er *pliktetikk*, *konsekvensetikk*, *dydsetikk* og *nærhetsetikk*, men du klarer deg fint med spørsmålene under.", f: F.bilde("etikk", { utforsk: true }) },
     { t: "Her er de fire spørsmålene samlet. Still alle fire når noe er vanskelig. Ofte ser du noe nytt med hvert av dem.", f: FIG.fire4() },
     { t: "La oss prøve: Noen vil dele et flaut bilde. *Regel:* Man skal spørre før man deler. *Følge:* Hvis jeg deler, ser enda flere det. *Hvem jeg vil være:* Jeg vil ikke være en som ler av andre. *Den andre:* Hvordan har han det nå? Her peker alle fire samme vei. I et dilemma gjør de ikke det. Da kan et *kompromiss* hjelpe, en løsning der begge gir litt.", f: FIG.rykte() },
     { t: "Et berømt tankeeksperiment er **vognen på sporet**. Trykk på delene. Hvis du bare ser på følgene, teller du mennesker. Hvis du tenker på plikter, spør du om det er lov å bruke ett menneske for å redde andre. Kloke folk svarer ulikt.", f: F.bilde("trikk", { utforsk: true }) },
     { t: "**Husk:** I KRLE får du aldri «feil» for meningen din. Du øver på å *begrunne* og på å se hva andre bygger på. Hør også på *samvittigheten*, stemmen inni deg som sier hva som er rett, og prøv å *inkludere*, la alle få være med. **Vanlig feil:** å si «det er bare å …» før du har spurt hvem det gjelder. Og når noen er i fare, skal du alltid si fra til en voksen. Alarmtelefonen er 116 111." }
   ],
-  DEL: [{ g: "12345", b: "etikk", k: "plikt konsekvens dygd naerhet", former: ["besk", "hva"], t: { plikt: "Hvilken regel gjelder her?", konsekvens: "Hva skjer hvis jeg gjør det, og for hvem?", dygd: "Hva slags menneske vil jeg være?", naerhet: "Hvordan har den andre det?" }, hint: "Se på rødt lys, vekten, øvingen og de to som møtes." }],
+  DEL: [{ g: "12345", b: "etikk", k: "plikt konsekvens dyd naerhet", former: ["besk", "hva"], t: { plikt: "Hvilken regel gjelder her?", konsekvens: "Hva skjer hvis jeg gjør det, og for hvem?", dyd: "Hva slags menneske vil jeg være?", naerhet: "Hvordan har den andre det?" }, hint: "Se på rødt lys, vekten, øvingen og de to som møtes." }],
   B: `dilemma # valg der det finnes gode grunner på flere sider
 verdi # noe man synes er viktig, som ærlighet
 konsekvens # det som skjer etterpå
 plikt # noe man må gjøre fordi det er rett
-dygd # en god egenskap man kan øve opp
+dyd # en god egenskap man kan øve opp
 samvittighet # stemmen inni deg som sier hva som er rett
 å begrunne # å si hvorfor man mener noe
 fristelse # lyst til å gjøre noe man vet er galt
@@ -732,7 +732,7 @@ kompromiss # løsning der begge gir litt`,
 2 # To verdier krasjer: Du har lovet å komme på kamp, men bestefar er blitt syk. Hvilke verdier er det? # Pålitelighet og omsorg # Mot og skjønnhet|Fart og styrke|Rikdom og ære # Løftet handler om å være til å stole på. Besøket handler om å bry seg. # Hva handler løftet om, og hva handler besøket om?
 2 # Hva er forskjellen på en **fristelse** og et **dilemma**? # I en fristelse vet du hva som er rett # I et dilemma er alt lov å gjøre|En fristelse handler bare om mat|Et dilemma varer alltid lenger # Når du har lyst til å ta en kjeks du ikke har lov til å ta, er det en fristelse. # Er du i tvil om hva som er rett, eller bare om hva du vil?
 2 # Hva bør du gjøre **først** når noe er vanskelig? # Finne ut hvem det gjelder # Velge det som er lettest|Spørre hvem som er sterkest|Kaste mynt om det # Når du vet hvem som blir berørt, ser du bedre hva som står på spill. # Se på de første boksene. # steg
-2 # Hvem stiller spørsmålet: «Hva slags menneske vil jeg være?» # Den som tenker på gode egenskaper # Den som teller følger|Den som følger regler|Den som vil bli berømt # Å øve seg på å være ærlig, modig og vennlig kalles dygdsetikk. # Se på tabellen med de fire spørsmålene. # fire4
+2 # Hvem stiller spørsmålet: «Hva slags menneske vil jeg være?» # Den som tenker på gode egenskaper # Den som teller følger|Den som følger regler|Den som vil bli berømt # Å øve seg på å være ærlig, modig og vennlig kalles dydsetikk. # Se på tabellen med de fire spørsmålene. # fire4
 3 # Eli og Ada er enige om å ikke dele bildet, men har **ulike** grunner. Hva bygger Ada på? # Hvordan den andre har det # En regel om å spørre først ~ Det er Eli som bygger på regelen.|Hva slags bilde det er|Hvor mange som har sett det # Eli tenker på regelen. Ada tenker på ham på bildet. # Les det Ada skriver. # rykte
 3 # «Det er lov så lenge ingen oppdager det.» Hva er svakheten i tanken? # Det gale skjer også når ingen ser det # Det er alltid noen som oppdager det|Loven gjelder bare om dagen|Tanken er for kort til å diskuteres # Den som ble stjålet fra, har mistet noe uansett om tyven blir tatt. # Hvem blir skadet, selv om det ikke oppdages?
 3 # Hvorfor kan to som er enige om **hva** som er rett, være uenige om **hvorfor**? # De bygger på ulike tenkemåter # En av dem må ha misforstått|De har hver sin skole|De har ikke tenkt seg om # Den ene kan tenke på regler og den andre på følger, og likevel velge det samme. # Se på chatten om bildet. # rykte
@@ -774,14 +774,14 @@ kompromiss # løsning der begge gir litt`,
   K: `234 # Hvordan kan du arbeide med et dilemma? Sett i rekkefølge. # Finn ut hva problemet er|Finn ut hvem det gjelder|Tenk ut hva du kan gjøre|Finn grunner for og imot|Velg, og si hvorfor # Man må forstå før man velger. # Den som begynner med å velge, går lett glipp av noe viktig.`,
   L: `12 # Et [dilemma|leksikon] er et vanskelig valg. Det som skjer etterpå, kalles [konsekvenser|verdier].
 34 # Den som spør «hvilken regel gjelder?», tenker på [plikt|følger]. Den som spør «hva skjer etterpå?», tenker på [følger|plikt].
-5 # Når du øver deg på å være ærlig, øver du på en [dygd|konsekvens]. Når du ser hvordan den andre har det, bygger du på [nærhet|regler].`,
+5 # Når du øver deg på å være ærlig, øver du på en [dyd|konsekvens]. Når du ser hvordan den andre har det, bygger du på [nærhet|regler].`,
   vekt: 6, E: [[1, 5, 5, dilO]],
   RA: `Vanskelig valg # dilemma # fristelse|regel|ordtak
-Det som skjer etterpå # konsekvens # verdi|plikt|dygd
+Det som skjer etterpå # konsekvens # verdi|plikt|dyd
 Noe man må gjøre # plikt # fristelse|følge|verdi
-God egenskap # dygd # regel|fare|dilemma
+God egenskap # dyd # regel|fare|dilemma
 Noe som er viktig # verdi # pris|følge|fristelse
-Lyst til noe galt # fristelse # dygd|plikt|omsorg
+Lyst til noe galt # fristelse # dyd|plikt|omsorg
 Begge gir litt # kompromiss # dilemma|krangel|plikt
 Å si hvorfor # begrunne # befale|gjette|gjenta
 Å være trofast # lojal # gjerrig|nysgjerrig|streng

@@ -40,7 +40,7 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
     ], oppg: [
       { grad: 2, sp: D`Et stearinlys er 24 cm høyt når det tennes, og brenner ned 1,6 cm i timen. Sett opp en funksjon for høyden, og finn definisjonsmengden.`, svar: D`$h(t)=24-1,6t$. Lyset er brent ned når $t=15$, så $D_h=[0, 15]$ (timer).` },
       { grad: 4, sp: D`Et vindu har form som et rektangel med en halvsirkel på toppen. Omkretsen av hele vinduet er 6 m. La bredden være $2r$. Finn et uttrykk for arealet som bare inneholder $r$.`, linjer: 5, svar: D`$2r+2h+\pi r=6$ gir $h=3-r-\frac{\pi r}{2}$. $A(r)=2rh+\frac{\pi r^2}{2}=6r-2r^2-\frac{\pi r^2}{2}$.` },
-      { grad: 5, sp: D`To biler kjører fra samme kryss, den ene rett nord i 60 km/h, den andre rett øst i 80 km/h. Den andre starter en halv time senere. Finn avstanden mellom dem $t$ timer etter at den første startet, for $t\geq 0,5$. Når er den 100 km?`, linjer: 5, svar: D`$a(t)=\sqrt{(60t)^2+(80(t-0,5))^2}=\sqrt{10\,000t^2-6400t+1600}$. $a(t)=100$ gir $100t^2-64t-84=0$ og $t\approx 1,29$ timer, ca. 1 t 17 min.` }
+      { grad: 5, sp: D`To biler kjører fra samme kryss, den ene rett nord i 60 km/h, den andre rett øst i 80 km/h. Den andre starter en halv time senere. Finn avstanden mellom dem $t$ timer etter at den første startet, for $t\geq 0,5$. Når er den 100 km?`, linjer: 5, svar: D`$a(t)^2=(60t)^2$ $+(80(t-0,5))^2$ $=10\,000t^2-6400t+1600$. $a(t)=100$ gir $100t^2-64t-84=0$ og $t\approx 1,29$ timer, ca. 1 t 17 min.` }
     ] },
   { navn: "Regresjon", ferd: ["m11-regresjon"], inn: [
       D`Ofte finnes det ingen formel vi kan tenke oss fram til. Vi har bare målinger. Tabellen viser hvor mye CO₂ det har vært i lufta på Mauna Loa, og punktene ligger nesten på en linje. **Regresjon** er å finne den funksjonen som passer best til slike punkter. Vi bestemmer hvilken *type* funksjon det skal være, og et digitalt verktøy finner tallene.`,
@@ -280,7 +280,7 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
       { eks: D`Finn eksakte verdier: **a)** $\;\sin 120°$ $\quad$ **b)** $\;\cos 135°$ $\quad$ **c)** $\;\tan 150°$`, los: [
         D`**a)** $120°=180°-60°$, så $\sin 120°=\sin 60°=\frac{\sqrt{3}}{2}$.`,
         D`**b)** $135°=180°-45°$, så $\cos 135°=-\cos 45°=-\frac{\sqrt{2}}{2}$.`,
-        D`**c)** $\tan 150°=\frac{\sin 150°}{\cos 150°}=\frac{1}{2}:\left(-\frac{\sqrt{3}}{2}\right)=-\frac{1}{\sqrt{3}}=-\frac{\sqrt{3}}{3}$.`] },
+        D`**c)** $\tan 150°=\frac{\sin 150°}{\cos 150°}$ $=\frac{1}{2}:\left(-\frac{\sqrt{3}}{2}\right)$ $=-\frac{1}{\sqrt{3}}=-\frac{\sqrt{3}}{3}$.`] },
       { eks: D`I en rettvinklet trekant er en vinkel 30° og den hosliggende kateten 12. Finn de andre sidene eksakt.`, los: [
         D`Motstående katet: $x=12\cdot\tan 30°=12\cdot\frac{\sqrt{3}}{3}=4\sqrt{3}$.`,
         D`Hypotenusen er dobbelt så lang som den korteste kateten i en 30°-60°-90°-trekant: $8\sqrt{3}$.`,
@@ -299,7 +299,7 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
       { grad: 4, sp: D`En regulær sekskant har side 6 cm. Finn arealet eksakt. Tips: Den består av likesidede trekanter.`, svar: D`Seks trekanter med areal $\frac{\sqrt{3}}{4}\cdot 36=9\sqrt{3}$. Til sammen $54\sqrt{3}$ cm².` },
       { grad: 5, sp: D`Finn alle $v$ mellom 0° og 180° slik at $\sin v=\cos v$, og alle slik at $\sin v=-\cos v$. Begrunn med enhetssirkelen.`, svar: D`Koordinatene er like på linja $y=x$: $v=45°$. De er motsatte på linja $y=-x$: $v=135°$.` }
     ] },
-  { navn: "Arealsetningen og sinussetningen", ferd: ["m11-sinussetningen"], inn: [
+  { navn: "Arealsetningen og sinussetningen", ferd: ["m11-sinussetningen"], antall: 1, inn: [
       D`De fleste trekanter har ingen rett vinkel. Men vi kan alltid lage en ved å trekke en høyde. Det er hele hemmeligheten bak setningene i resten av kapitlet.
 
       Vi bruker faste navn. Hjørnene heter $A$, $B$ og $C$, og siden rett overfor et hjørne får samme bokstav, men liten: $a$ ligger overfor $A$, og så videre.`,
@@ -335,11 +335,14 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
       { feil: D`$T=\frac{1}{2}\cdot 8\cdot 5,5\cdot\sin 35°$ i trekanten over.`, rett: D`35° ligger ikke mellom sidene på 8 og 5,5. Vinkelen mellom dem er $C$. Riktig er $\frac{1}{2}\cdot 8\cdot 5,5\cdot\sin 88,5°\approx 22,0$ for den store trekanten.` },
       { tenk: D`Når får vi aldri to løsninger? Prøv samme oppgave med $a=9$ i stedet for 5,5.`, svar: D`$\sin B\approx 0,510$ gir $30,7°$ eller $149,3°$. Men $35°+149,3°>180°$, så bare den spisse passer. Er siden overfor den kjente vinkelen lengst av de to, finnes det alltid bare én trekant.` }
     ], oppg: [
+      { grad: 1, sp: D`I trekant $ABC$ er $A=64°$, $b=7$ og $c=12$. Finn arealet.`, svar: D`$\frac{1}{2}\cdot 7\cdot 12\cdot\sin 64°\approx 37,7$` },
       { grad: 2, sp: D`I trekant $ABC$ er $c=10$, $A=40°$ og $B=75°$. Finn $a$ og arealet.`, svar: D`$C=65°$. $a=\frac{10\sin 40°}{\sin 65°}\approx 7,09$. $T=\frac{1}{2}\cdot 7,09\cdot 10\cdot\sin 75°\approx 34,2$.` },
+      { grad: 3, sp: D`I trekant $ABC$ er $A=42°$, $b=10$ og $a=7$. Vis at det finnes to slike trekanter, og finn $c$ i begge.`, svar: D`$\sin B\approx 0,956$ gir $B\approx 72,9°$ eller $107,1°$. Da er $C\approx 65,1°$ eller $30,9°$, og $c=\frac{7\sin C}{\sin 42°}\approx 9,5$ eller $5,4$.` },
+      { grad: 4, sp: D`Fra to steder $A$ og $B$ på en rett vei, 850 m fra hverandre, ser du et kirketårn $C$. $\angle A=48°$ og $\angle B=63°$. Hvor langt er det fra $A$ til tårnet, og hvor langt er tårnet fra veien?`, svar: D`$C=69°$. $AC=\frac{850\sin 63°}{\sin 69°}\approx 811$ m. Avstanden til veien er høyden $AC\cdot\sin 48°\approx 603$ m.` },
       { grad: 4, sp: D`En trekant har arealet 30, og to av sidene er 8 og 10. Hvilke vinkler kan det være mellom dem? Hva er det største arealet en trekant med disse to sidene kan ha?`, svar: D`$\sin v=\frac{30}{40}=0,75$ gir $48,6°$ eller $131,4°$. Størst areal er 40, når vinkelen er 90°.` },
       { grad: 5, sp: D`Vis at arealet av en trekant også kan skrives $T=\frac{a^2\sin B\sin C}{2\sin A}$.`, linjer: 4, svar: D`$T=\frac{1}{2}ab\sin C$, og sinussetningen gir $b=\frac{a\sin B}{\sin A}$. Sett inn.` }
     ] },
-  { navn: "Cosinussetningen", ferd: ["m11-cosinussetningen"], inn: [
+  { navn: "Cosinussetningen", ferd: ["m11-cosinussetningen"], antall: 1, inn: [
       D`To veier går ut fra et kryss med 40° mellom seg. Den ene er 5 km, den andre 8 km. Hvor langt er det mellom endene? Vi kjenner to sider og vinkelen mellom dem, men vi har ikke noe *par* av side og motstående vinkel. Sinussetningen er til ingen hjelp. Pytagoras gjelder bare når vinkelen er 90°. Vi trenger noe mer.
 
       Igjen trekker vi høyden. Den deler grunnlinja $c$ i to stykker, $x$ og $c-x$.`,
@@ -377,8 +380,12 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
       { tab: [["Du kjenner", "Bruk"], ["To sider og vinkelen mellom dem", "Cosinussetningen (tredje side) eller arealsetningen (areal)"], ["Alle tre sidene", "Cosinussetningen (en vinkel)"], ["En side og to vinkler", "Vinkelsummen og sinussetningen"], ["To sider og vinkelen overfor den ene", "Sinussetningen. Kan gi to trekanter"], ["En rett vinkel", "Pytagoras, sinus, cosinus eller tangens"]], t: "Hvilken setning passer?" },
       { tenk: D`Finnes det en trekant med sidene 3, 4 og 8? Hva skjer hvis du prøver å regne ut den største vinkelen?`, svar: D`$\cos A=\frac{9+16-64}{24}=-1,625$, og cosinus kan aldri bli mindre enn $-1$. Det finnes ingen slik trekant, for $3+4<8$. De to korte sidene når ikke sammen.` }
     ], oppg: [
+      { grad: 1, sp: D`I trekant $ABC$ er $b=7$, $c=10$ og $A=50°$. Finn $a$.`, svar: D`$a^2=149-140\cos 50°\approx 59,0$, så $a\approx 7,7$.` },
+      { grad: 2, sp: D`Sidene i en trekant er 6, 8 og 11. Finn den største vinkelen.`, svar: D`$\cos v=\frac{36+64-121}{2\cdot 6\cdot 8}\approx -0,219$, så $v\approx 102,6°$.` },
       { grad: 2, sp: D`I trekant $ABC$ er $a=6$, $b=9$ og $C=60°$. Finn $c$ eksakt.`, svar: D`$c^2=36+81-108\cdot\frac{1}{2}=63$, så $c=\sqrt{63}=3\sqrt{7}$.` },
       { grad: 3, sp: D`Avgjør uten å regne ut vinkler om trekanten med sidene 5, 6 og 8 er spissvinklet, rettvinklet eller stumpvinklet.`, svar: D`$5^2+6^2=61$ og $8^2=64$. Den lengste siden er for lang for en rett vinkel, så $\cos$ er negativ og trekanten er stumpvinklet.` },
+      { grad: 3, sp: D`Viserne på en klokke er 12 cm og 8 cm lange. Hvor langt er det mellom spissene når klokka er nøyaktig fire?`, svar: D`Vinkelen er $4\cdot 30°=120°$. $d^2=144+64-192\cos 120°=304$, så $d\approx 17,4$ cm.` },
+      { grad: 4, sp: D`Et parallellogram har sidene 6 cm og 9 cm, og den ene vinkelen er 65°. Finn lengden av begge diagonalene.`, svar: D`Vinklene er 65° og 115°. $\sqrt{117-108\cos 65°}\approx 8,4$ cm og $\sqrt{117-108\cos 115°}\approx 12,8$ cm.` },
       { grad: 5, sp: D`I en trekant er $a^2=b^2+c^2+bc$. Finn $\angle A$. Hva er vinkelen hvis $a^2=b^2+c^2-bc$?`, svar: D`$-2bc\cos A=bc$ gir $\cos A=-\frac{1}{2}$ og $A=120°$. I det andre tilfellet er $\cos A=\frac{1}{2}$ og $A=60°$.` }
     ] },
   { navn: "Hvorfor setningene stemmer", ferd: ["m11-trigbevis"], inn: [
@@ -419,7 +426,7 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
     ], oppg: [
       { grad: 3, sp: D`Bruk cosinussetningen til å vise at alle vinklene i en likesidet trekant er 60°.`, svar: D`$\cos A=\frac{s^2+s^2-s^2}{2s^2}=\frac{1}{2}$, så $A=60°$. Det samme gjelder de to andre.` },
       { grad: 4, sp: D`Bruk sinussetningen til å vise at hvis to vinkler i en trekant er like store, så er sidene overfor dem like lange.`, svar: D`Er $A=B$, er $\sin A=\sin B$. $\frac{a}{\sin A}=\frac{b}{\sin B}$ gir da $a=b$.` },
-      { grad: 5, sp: D`I et parallellogram med sidene $a$ og $b$ er diagonalene $d$ og $e$. Vis at $d^2+e^2=2a^2+2b^2$.`, linjer: 6, svar: D`Vinklene er $v$ og $180°-v$. $d^2=a^2+b^2-2ab\cos v$ og $e^2=a^2+b^2-2ab\cos(180°-v)=a^2+b^2+2ab\cos v$. Legg sammen.` }
+      { grad: 5, sp: D`I et parallellogram med sidene $a$ og $b$ er diagonalene $d$ og $e$. Vis at $d^2+e^2=2a^2+2b^2$.`, linjer: 6, svar: D`Vinklene er $v$ og $180°-v$. $d^2=a^2+b^2-2ab\cos v$ og $e^2=a^2+b^2$ $-2ab\cos(180°-v)$ $=a^2+b^2+2ab\cos v$. Legg sammen.` }
     ] },
   { navn: "Sammensatte problemer", ferd: ["m11-trigproblem"], inn: [
       D`I virkeligheten står det ikke hvilken setning du skal bruke. Du må selv finne trekantene. Den viktigste vanen er å tegne en figur og skrive på alt du vet. Så spør du: Finnes det en trekant der jeg kjenner **tre** ting, og minst én av dem er en side? Da kan den løses, og svaret gir ofte det som mangler i neste trekant.`,

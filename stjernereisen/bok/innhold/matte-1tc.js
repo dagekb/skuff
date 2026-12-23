@@ -308,7 +308,7 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
       Skal vi da alltid velge $h$ så liten som mulig? Nei. Maskinen regner med omtrent 16 siffer. Er $h$ altfor liten, blir $f(x+h)$ og $f(x)$ helt like for maskinen, og svaret blir 0. En $h$ mellom 0,001 og 0,000 001 pleier å være fin. Prøv selv, og se når svarene begynner å bli rare.`,
       { tenk: D`Hva er den deriverte av $f(x)=4x+7$? Finn svaret uten å regne, og kontroller med definisjonen.`, svar: D`Grafen er en rett linje med stigningstall 4, så $f'(x)=4$ overalt. $\frac{4(x+h)+7-(4x+7)}{h}=\frac{4h}{h}=4$.` }
     ], oppg: [
-      { grad: 3, sp: D`Finn $f'(x)$ fra definisjonen når $f(x)=x^2+7x$.`, linjer: 4, svar: D`$\frac{(x+h)^2+7(x+h)-(x^2+7x)}{h}=\frac{2xh+h^2+7h}{h}=2x+h+7$. Grenseverdien er $f'(x)=2x+7$.` },
+      { grad: 3, sp: D`Finn $f'(x)$ fra definisjonen når $f(x)=x^2+7x$.`, linjer: 4, svar: D`Telleren er $(x+h)^2+7(x+h)$ $-(x^2+7x)=2xh+h^2+7h$. Delt på $h$ blir det $2x+h+7$. Grenseverdien er $f'(x)=2x+7$.` },
       { grad: 4, sp: D`Vis med definisjonen at $(x^3)'=3x^2$. Du trenger at $(x+h)^3=x^3+3x^2h+3xh^2+h^3$.`, linjer: 4, svar: D`$\frac{3x^2h+3xh^2+h^3}{h}=3x^2+3xh+h^2$. De to siste leddene går mot null.` },
       { grad: 5, sp: abc(D`La $f(x)=ax^2+bx+c$.`, D`Finn $f'(x)$ fra definisjonen.`, D`For hvilken $x$ er $f'(x)=0$? Hvor har du sett svaret før, og hvorfor er det rimelig?`), linjer: 6, svar: svar(D`$\frac{2axh+ah^2+bh}{h}=2ax+ah+b$, så $f'(x)=2ax+b$.`, D`$x=-\frac{b}{2a}$. Det er symmetrilinja til parabelen. Der ligger topp- eller bunnpunktet, og tangenten er vannrett.`) }
     ] },
@@ -521,7 +521,7 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
       { grad: 1, sp: UTEN + D`Deriver $f(x)=4x^3-x^2+7x-3$.`, svar: D`$f'(x)=12x^2-2x+7$` },
       { grad: 1, sp: UTEN + D`Finn den gjennomsnittlige vekstfarten til $f(x)=x^2-3x$ fra $x=1$ til $x=5$.`, svar: D`$\frac{10-(-2)}{4}=3$` },
       { grad: 2, sp: UTEN + D`Finn likningen for tangenten til $f(x)=x^2+3x$ i punktet der $x=-1$.`, svar: D`$f(-1)=-2$ og $f'(-1)=1$. $y=x-1$.` },
-      { grad: 2, sp: UTEN + D`Finn $f'(x)$ fra definisjonen når $f(x)=2x^2+1$.`, svar: D`$\frac{2(x+h)^2+1-(2x^2+1)}{h}=\frac{4xh+2h^2}{h}=4x+2h$. Når $h\to 0$, blir $f'(x)=4x$.` },
+      { grad: 2, sp: UTEN + D`Finn $f'(x)$ fra definisjonen når $f(x)=2x^2+1$.`, svar: D`$\frac{2(x+h)^2+1-(2x^2+1)}{h}$ $=\frac{4xh+2h^2}{h}=4x+2h$. Når $h\to 0$, blir $f'(x)=4x$.` },
       { grad: 3, sp: UTEN + D`Finn topp- og bunnpunktene til $f(x)=x^3-12x+5$.`, svar: D`$f'(x)=3(x+2)(x-2)$. Toppunkt $(-2, 21)$ og bunnpunkt $(2, -11)$.` },
       { grad: 3, sp: MED + D`Antall syke i en epidemi er $S(t)=-t^3+30t^2+100$ etter $t$ dager, $0\leq t\leq 25$. Når er flest syke, og hvor mange? Når øker antallet raskest?`, svar: D`$S'(t)=-3t^2+60t=0$ gir $t=20$ og $S(20)=4100$. $S'$ er størst midt mellom nullpunktene, etter 10 dager.` },
       { grad: 4, sp: UTEN + D`Tangenten til $f(x)=x^2+ax+5$ i $x=2$ er parallell med $y=7x-1$. Finn $a$ og likningen for tangenten.`, svar: D`$f'(2)=4+a=7$ gir $a=3$. $f(2)=15$ og $15=14+b$ gir $b=1$. Tangenten er $y=7x+1$.` },

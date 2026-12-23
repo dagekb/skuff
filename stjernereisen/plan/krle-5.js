@@ -22,7 +22,7 @@ plan("krle", 5, {
     ["Samisk religion og de nasjonale minoritetene", 6],
     ["Hinduismen, sikhismen og humanismen grundig", 6],
     ["Ulike kristne kirker og retninger i de andre religionene", 6],
-    ["Aristoteles og dygdene", 6],
+    ["Aristoteles og dydene", 6],
     ["Menneskerettighetene og religionsfriheten i dybden", 7],
     ["De fire etiske retningene med navn og filosofer", 8]
   ],
