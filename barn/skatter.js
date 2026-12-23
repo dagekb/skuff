@@ -212,7 +212,7 @@ HANDLING.klse = k => { const [, ord, kilde] = finnKl(k.dataset.id); PLING.plopp(
 
 /* ---------------- Medaljene ---------------- */
 // Navnene på kildene bestemmes av de andre spillene, så de kjennes igjen på et ord i navnet.
-const KILDER = [["reise", /reise|stjerne/i, "Stjernereisen", "stjerne"], ["skrive", /skriv/i, "Skriveboka", "skrive"], ["tegne", /tegn/i, "Tegnebrettet", "tegne"], ["piano", /piano/i, "Pianoboka", "musikk"], ["gitar", /gitar/i, "Gitarboka", "musikk"], ["floyte", /fl(ø|oe?)yte/i, "Fløyteboka", "musikk"], ["pusle", /pusle/i, "Puslespill", "pusle"], ["mindag", /mindag/i, "Min dag", "staaopp"], ["voksen", /voksen/i, "Fra en voksen", "familie"]];
+const KILDER = [["reise", /reise|stjerne/i, "Stjernereisen", "stjerne"], ["skrive", /skriv/i, "Skriveboka", "skrive"], ["tegne", /tegn/i, "Tegnebrettet", "tegne"], ["piano", /piano/i, "Pianoboka", "musikk"], ["gitar", /gitar/i, "Gitarboka", "musikk"], ["floyte", /fl(ø|oe?)yte/i, "Fløyteboka", "musikk"], ["pusle", /pusle/i, "Puslespill", "pusle"], ["flagg", /flagg/i, "Flagg", "flagg"], ["mindag", /mindag/i, "Min dag", "staaopp"], ["voksen", /voksen/i, "Fra en voksen", "familie"]];
 function tjentFra(id) { const re = KILDER.find(k => k[0] === id)[1]; return Object.entries(SKATT.kilder()).reduce((s, [k, n]) => s + (re.test(k) ? n : 0), 0); }
 const MEDALJER = [
   ["reise", "Stjernereisen", "i:stjerne", [20, 100, 300], () => tjentFra("reise"), "mynter fra Stjernereisen"],
@@ -222,6 +222,7 @@ const MEDALJER = [
   ["gitar", "Gitar", "t:gitar", [20, 100, 300], () => tjentFra("gitar"), "mynter fra Gitarboka"],
   ["floyte", "Fløyte", "i:musikk", [20, 100, 300], () => tjentFra("floyte"), "mynter fra Fløyteboka"],
   ["pusle", "Puslespill", "i:pusle", [20, 100, 300], () => tjentFra("pusle"), "mynter fra Puslespill"],
+  ["flagg", "Flagg", "i:flagg", [15, 60, 140], () => tjentFra("flagg"), "mynter fra Flagg"],
   ["rekke", "Dager på rad", "e:sol", [3, 7, 30], () => Math.max(tall("rekke"), SKATT.dager()), "dager på rad"],
   ["hele", "Raketten fram", "t:romrakett", [1, 10, 50], () => antallI(data().hele), "hele dager med kort"],
   ["tann", "Tannpuss", "i:tenner", [5, 30, 100], () => tall("tann"), "ganger med tannpuss-klokka"],
