@@ -105,7 +105,7 @@ Hellige bøker er både tekst og ting. De er skrevet, skrevet av, pyntet, kysset
 Religiøse tekster finnes i mange slag: *lover*, *salmer*, *brev*, *myter* og *lignelser*. En **lignelse** er en kort fortelling fra hverdagen med en mening til. Finn alltid ut hva slags tekst det er, før du spør hva den betyr. Den som leser en lignelse som en avisnotis, går glipp av det meste.`,
     { les: "Sønnen som ble sett på lang avstand", av: "Gjenfortalt etter Lukasevangeliet i Bibelen, kapittel 15", tekst: `En mann hadde to sønner. Den yngste ba om å få arven sin med en gang. Han reiste langt bort og brukte opp alt. Så ble det sult i landet. Han fikk arbeid med å passe griser, og han var så sulten at han ville ha spist maten deres.
 
-Da tenkte han: «Jeg går hjem og sier at jeg ikke fortjener å være sønnen min fars. Kanskje jeg kan få være arbeider.» Mens han ennå var langt borte, fikk faren øye på ham. Den gamle mannen løp imot ham og omfavnet ham før han rakk å si alt han hadde øvd på. Det ble fest.
+Da tenkte han: «Jeg går hjem og sier at jeg ikke lenger fortjener å være sønnen hans. Kanskje jeg kan få være arbeider.» Mens han ennå var langt borte, fikk faren øye på ham. Den gamle mannen løp imot ham og omfavnet ham før han rakk å si alt han hadde øvd på. Det ble fest.
 
 Den eldste sønnen ville ikke gå inn. «Jeg har vært her hele tida», sa han. «For meg har du aldri laget noen fest.»` },
     { les: "Sønnen som ikke kjente igjen huset", av: "Gjenfortalt etter Lotus-sutraen, en hellig tekst for mange buddhister", tekst: `En gutt gikk hjemmefra og ble borte i femti år. Han ble fattig og gikk fra by til by. Faren lette etter ham og ble samtidig svært rik.

@@ -46,7 +46,7 @@ Tenk deg at du får låne en hytte. Du kan bruke alt, men du skal levere den i g
 Klima handler også om **rettferdighet**. De som har sluppet ut minst, blir ofte rammet hardest, for eksempel bønder i områder med tørke og folk på lave øyer.`,
     { f: soyler([["USA", 14.3, "14,3 tonn"], ["Kina", 8.6, "8,6 tonn"], ["Norge", 7, "7 tonn"], ["India", 2.1, "2,1 tonn"], ["Kenya", .4, "0,4 tonn"]], { v: 90, maks: 520 }), t: "Utslipp av CO₂ per person i ett år. Omtrentlige tall fra rundt 2023 etter Global Carbon Budget." },
     `### Når to gode ting krasjer
-«Der borte ligger Fosen», sa Vebjørn og pekte. På fjellet sto det vindturbiner. De lager strøm uten utslipp. Men de står midt i vinterbeitet til reindriftssamer. I 2021 sa Høyesterett at utbyggingen brøt med samenes rett til å bruke kulturen sin. Senere kom partene fram til avtaler, og turbinene står der fortsatt.
+«Der borte ligger Fosen», sa Vebjørn og pekte. Bak åsene står det vindturbiner. De lager strøm nesten uten utslipp. Men de står midt i vinterbeitet til reindriftssamer. I 2021 sa Høyesterett at utbyggingen brøt med samenes rett til å bruke kulturen sin. Senere kom partene fram til avtaler, og turbinene står der fortsatt.
 
 Her holder det ikke å være «for klimaet» eller «for naturen». Vi må spørre: *Hvem får det bedre? Hvem betaler prisen? Hvem fikk være med og bestemme?*`,
     { eks: "En by kan bygge et nytt badeanlegg på en myr. Myra lagrer karbon, og der hekker det fugler. Hva bør byen tenke på?", los: ["**Følgene for mennesker:** Mange får svømme, og barn lærer å berge livet.", "**Følgene for klimaet:** Når myra graves opp, slipper karbonet ut.", "**Naturen selv:** Arne Næss ville sagt at myra har verdi også uten oss.", "**De som kommer etter:** Et bad kan flyttes. En myr bruker tusenvis av år på å bli til.", "Det finnes flere gode svar, men et godt sted å begynne er: Må badet ligge akkurat der?"] },
@@ -69,7 +69,7 @@ Ved inngangen lå det en tykk bok der pilegrimer kan skrive navnet sitt. Hawra b
 
 **3. Synagogen.** Huset var jernbanestasjon før det ble synagoge i 1925. Hallvard og Brage fikk låne hver sin **kipa** ved døra. Det bor få jøder i byen, men de har vært her siden slutten av 1800-tallet. Her er det også et museum.
 
-**4. Cissi Klein.** I en liten park sitter en jente av bronse. **Cissi Klein** var tretten år og gikk på Kalvskinnet skole. I oktober 1942 kom politiet inn i klasserommet og hentet henne, fordi hun var jøde. I mars 1943 ble hun drept i Auschwitz sammen med faren og broren. Hun var like gammel som de eldste i 7B. Hvert år legger folk ned blomster her.
+**4. Cissi Klein.** I en liten park sitter en jente av bronse. **Cissi Klein** var tretten år og gikk på Kalvskinnet skole. Høsten 1942 kom politiet til skolen og hentet henne, fordi hun var jøde. I mars 1943 ble hun drept i Auschwitz sammen med faren og broren. Hun var like gammel som de eldste i 7B. Hvert år legger folk ned blomster her.
 
 De ble stående lenge. Ingen skrev noe i loggboka.
 

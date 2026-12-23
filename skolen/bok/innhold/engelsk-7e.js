@@ -191,7 +191,7 @@ and a map that can't be found.`, "woolly = av ull /WUL-li/; chorus = refreng /K�
     W(5, "Write a non-fiction article (120 to 200 words) about something you know well: a sport, an animal, an instrument, a place. Use a title, two subheadings, one <because>, one honest <probably> or <may>, and finish with your own opinion.", 0, "<**The loneliest player on the pitch.** My sister is a goalkeeper, and she touches the ball less than anybody else. **Wrong foot, right moment.** A good keeper watches the player's hips, not the ball, because hips can't lie. A penalty takes less than half a second, so she has to guess before the kick. **Why do they shout so much?** Keepers can see the whole pitch. That's probably why many captains are keepers. I think that they should get a medal every time they do nothing, because it means that they've placed everybody else right.>")
   ] },
 
-  { navn: "The case so far", ferd: ["e7-gjenfortell"], km: "KM13362 KM13366 KM13363", antall: [1, 1, 1, 1, 1], inn: [
+  { navn: "The case so far", ferd: ["e7-gjenfortell"], km: "KM13362 KM13366 KM13363", antall: [1, 1, 1, 1, 0], inn: [
     Les("The case so far", "<The Sixth Door>, del 13. Lørdag 20. februar.", `“Three weeks left,” said Ms Rao. “Let's sum up. What do we actually know? One fact each. No guessing.”
 
       “All the changes were made at about a quarter past four, British time,” said Carys. “That's a quarter past five in Norway.”
@@ -216,7 +216,7 @@ and a map that can't be found.`, "woolly = av ull /WUL-li/; chorus = refreng /K�
 
       “I've written it all down,” said Sadie. “It's four pages.”
 
-      “Four pages!” said Lachie. “Mate, I'll be thirteen before I've finished that. Can't you make it shorter?”`, "case = sak; sum up = oppsummere; fact = faktum, opplysning; old-fashioned = gammeldags /FÆSJ-end/; fit = passe inn; for a while = en stund"),
+      “Four pages!” said Lachie. “Mate, I'll be thirteen before I've finished that. Can't you make it shorter?”`, "case = sak; sum up = oppsummere; fact = faktum, opplysning; old-fashioned = gammeldags /FÆSJ-end/; fit = passe inn; for a while = en stund", { bred: true }),
     Spm(["Which five facts do they mention? Use keywords.", "<Time, old school, Norwegian mistakes, sounds, Vetle's account.>"], ["What doesn't fit?", "<The words “I AM LATE” on the blackboard. Nobody knows what the builder is late for.>"], ["Hvilket spor har de glemt? Se i sporboka di.", "For eksempel lista over steder der Vetle har logget inn (2A), eller at laget aldri har funnet ut hva det klikker i. Du har kanskje flere."]),
     "### Å koke ned en tekst\n\nEt sammendrag, <a summary>, er teksten uten vann. Du beholder smaken, men det tar mindre plass. Sadie gjorde det i tre steg:",
     { f: ark("Four pages → one page → one sentence", [["1 Keep", "Who? What happened? When and where? Why does it matter?"], ["2 Cut", "examples, dialogue, colours, jokes, exact numbers"], ["3 Rewrite", "Close the text. Tell it in your own words."], "-", ["About 40", "Somebody is using Vetle's account to build an extra room in our game. It's an old classroom. The builder works early every morning, writes English like a Norwegian and learns fast. A new password didn't stop it. We don't know who it is."], ["Ten words", "An unknown Norwegian is building a school in Five Doors."]], { f: DYP, min: 5.5 }), t: "Sadies sammendrag, først på omtrent førti ord og så på ti." },

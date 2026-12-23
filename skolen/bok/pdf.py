@@ -1,8 +1,11 @@
-"""Hjelper til lag-pdf.js. forside: forsiden som lite bilde. steder: hvilken side hvert merke står på. tomt og hopp: hvor tomme sidene er nederst. ferdig: bokmerker, tittel og språk."""
+"""Hjelper til lag-pdf.js. forside: forsiden som lite bilde. steder: hvilken side hvert merke står på. tomt og hopp: hvor tomme sidene er nederst. bredde: om noe er bredere enn arket. ferdig: bokmerker, tittel og språk."""
 import json, re, sys
 from pypdf import PdfReader, PdfWriter
 from pypdf.generic import NameObject, TextStringObject
 gjor, fil = sys.argv[1:3]
+if gjor == "bredde":  # hvor bredt det bredeste i boka er (px). Er noe bredere enn arket (652), krymper Chrome hele boka
+    k = [float(x) for p in PdfReader(fil).pages[3:40:6] for x in re.findall(rb"\nq\n([\d.]+) 0 0 [\d.]+ [\d.\-]+ [\d.\-]+ cm", p.get_contents().get_data()[:6000])]
+    print(round(172 / 25.4 * 96 * 3.125 / min([x for x in k if 2 < x <= 3.125] or [3.125]))); sys.exit()
 if gjor == "forside":
     from PIL import Image
     Image.open(fil).convert("RGB").resize((420, 594), Image.LANCZOS).save(sys.argv[3], quality=82, method=6); sys.exit()

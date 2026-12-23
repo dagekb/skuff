@@ -12,7 +12,8 @@ BOKER["engelsk-7"].mer = [...(BOKER["engelsk-7"].mer || []), () => {
   "Du kan kunne tusen engelske ord og alle verbene, og likevel få til en elendig samtale. Det handler ikke bare om hva du sier, men om hvem du sier det til, hvordan du sier det, og om du hører på svaret.\n\nTeam Lag fikk lære det på den harde måten. Lørdag 13. februar gikk møtet deres i grøfta på under to minutter. Her får du hele samtalen, slik at du kan finne ut hva som gikk galt, og gjøre det bedre selv."
 ], del: [
   { navn: "The meeting that went wrong", ferd: ["e7-samtale"], km: "KM13358 KM13357 KM13355", antall: [1, 1, 1, 1, 1], inn: [
-    Les("Ninety seconds", "<The Sixth Door>, del 11. Lørdag 13. februar. Les teksten høyt sammen, og fordel rollene.", `**Ms Rao:** I've had an answer from the company. They've checked which account has made the changes in Room 6. I'm sorry, but it's Vetle's.
+    "Fordel rollene, og les møtet høyt: Ms Rao, Vetle, Sadie, Carys, Tobi og Lachie. Den som er Lachie, har få replikker, men en viktig jobb. Legg merke til når han prøver å si noe, og hva som skjer da. Les én gang til, og stopp der du mener at samtalen kunne ha snudd.",
+    Les("Ninety seconds", "<The Sixth Door>, del 11. Lørdag 13. februar.", `**Ms Rao:** I've had an answer from the company. They've checked which account has made the changes in Room 6. I'm sorry, but it's Vetle's.
 
       **Vetle:** That's impossible.
 
@@ -135,7 +136,7 @@ BOKER["engelsk-7"].mer = [...(BOKER["engelsk-7"].mer || []), () => {
 
       **Danny:** Right. So we're looking for somebody with a kettle who likes trees. That's, like, hardly anybody.
 
-      **Bex:** Thank you, Danny. You've been a great help, as always.`, "heating = varmeanlegg; guest = gjest; noise = støy; headphones = hodetelefoner; kettle = vannkoker, kjele; regular = jevn, regelmessig; recording = opptak; hardly anybody = nesten ingen"),
+      **Bex:** Thank you, Danny. You've been a great help, as always.`, "heating = varmeanlegg; guest = gjest; noise = støy; headphones = hodetelefoner; kettle = vannkoker, kjele; regular = jevn, regelmessig; recording = opptak; hardly anybody = nesten ingen", { bred: true }),
     { f: lydbolge(), t: "Lydfila til Lachie. Klikkene kommer i små grupper, ikke jevnt og trutt." },
     Spm(["What is the main news in the podcast? Use one sentence.", "<Lachie has heard a kettle, a clicking sound and a voice in Room 6.>"], ["Why can't it be a clock?", "<Because a clock is regular, and this sound stops and starts.>"], ["Find three lines where Danny or Bex means the opposite of what they say.", "<“I've never been happier.” “That sounds really exciting.” “You've been a great help, as always.”> Også <“That's, like, hardly anybody”> er ironisk: Danny mener at det kan være nesten hvem som helst."], ["What do you think the voice is really saying?", "Tenk på hvordan <three> høres ut hvis du ikke får til den første lyden."]),
     "### Lytt i tre omganger\n\n1. **Før:** Hva handler det om? Gjett fem ord du tror du får høre.\n2. **Første gang:** Hør bare etter hovedsaken. Ikke stopp ved ord du ikke kan, for da mister du de ti neste.\n3. **Andre gang:** Les spørsmålene først, og jakt på detaljene.\n\nTrenger du en tredje gang, tar du den. Det gjør voksne også.",
