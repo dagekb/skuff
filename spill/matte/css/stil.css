@@ -1,0 +1,13 @@
+/* Mattestykker: bygger på /spill/felles.css og /spill/quiz.css */
+.visboks{min-height:150px}
+.stykke{margin:0;font-size:clamp(44px,14vw,84px);font-weight:800;line-height:1.1;text-align:center;font-variant-numeric:tabular-nums;animation:inn .3s ease-out}.stykke.lang{font-size:clamp(32px,9.5vw,60px)}.stykke em{font-style:normal;color:#177a35}@keyframes inn{from{transform:scale(.9);opacity:0}}
+:root[data-tema="mork"] .stykke em{color:#6fe08a}@media (prefers-color-scheme:dark){:root:not([data-tema="lys"]) .stykke em{color:#6fe08a}}
+.brok{display:inline-grid;vertical-align:middle;text-align:center;font-size:.72em;line-height:1.05}.brok i{font-style:normal;padding:0 .15em}.brok i+i{border-top:.09em solid currentColor}
+.valg{font-size:24px;font-variant-numeric:tabular-nums}
+.tegning{display:block;width:100%;max-height:270px;margin:2px auto}.tegning .a{fill:#6b5cff}.tegning .b{fill:#ff8a3d}.tegning .bort{fill:none;stroke:#8d86ad;stroke-width:2;stroke-dasharray:3 3}.tegning .tom{fill:none;stroke:currentColor;stroke-width:2}.tegning rect.a,.tegning rect.b{stroke:#1d1a2f;stroke-width:1.500}.tegning path{stroke:#1d1a2f66;stroke-width:1}.tegning .pl{stroke:currentColor;stroke-width:4;stroke-linecap:round}
+:root[data-tema="mork"] .tegning .a{fill:#a99eff}@media (prefers-color-scheme:dark){:root:not([data-tema="lys"]) .tegning .a{fill:#a99eff}}
+.slik{margin:0;font-size:19px;font-weight:700;line-height:1.4;font-variant-numeric:tabular-nums}#hinttekst p{font-size:18px;line-height:1.35}#hinttekst .tegning,.etter .tegning,#svar .tegning{padding:10px;background:var(--card);border:2px solid var(--line);border-radius:14px}
+.mini{font-size:20px;justify-content:center;min-height:64px;font-variant-numeric:tabular-nums}
+.tabellboks{padding:8px}.tabell{width:100%;border-collapse:separate;border-spacing:3px;table-layout:fixed;font-variant-numeric:tabular-nums}.tabell th{font-size:14px;font-weight:800;color:var(--soft);padding:0}.tabell td{padding:0}.tabell button{width:100%;aspect-ratio:1;display:grid;place-items:center;padding:0;border:0;border-radius:7px;background:color-mix(in srgb,var(--line) 12%,transparent);color:var(--soft);font-weight:800;font-size:clamp(11px,3.3vw,17px);line-height:1}.tabell button.har{background:var(--green);color:#10281a}
+#stykkedlg .stykke{font-size:44px;margin-bottom:8px}#stykkedlg .slik{margin:8px 0;text-align:center}#stykkedlg .big{margin-top:14px;min-height:50px;font-size:19px}
+#s-duell.vist .visboks{min-height:0;padding:14px}.vist .stykke{font-size:clamp(34px,10vw,56px)}.vist .stykke.lang{font-size:clamp(26px,7.5vw,44px)}.etter .slik{margin-bottom:10px}.gjennom li>button{font-size:18px;font-variant-numeric:tabular-nums}

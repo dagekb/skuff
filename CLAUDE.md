@@ -126,12 +126,17 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   de skal aldri til GitHub, i logger eller i svar fra tjenesten. Lokal test: `epost_logg` og `varsel_opphav` i `_config.php`.
 
 ## Pinkode-mur (hele skuff.no)
-- `/pinmur.js?v=2` lastes rett etter `<meta charset>` på ALLE html-sidene (ikke de rene videresendingene `livsplan/` og `imposter/`,
+- `/pinmur.js?v=3` lastes rett etter `<meta charset>` på ALLE html-sidene (ikke de rene videresendingene `livsplan/` og `imposter/`,
   og ikke `slektstre/`, som har sin egen lås med to koder, se Slektstre).
   Nye sider må også ha den. Uten riktig kode skjules alt i `<body>` (`html.pinmur`), og en tastatur-mur med fire sifre vises.
   Koden sjekkes med PBKDF2-SHA256 (200 000 runder, `SALT`/`HASH` i filen); riktig kode lagres som `skuff_pin` i localStorage,
   så hver enhet (og hver hjemskjerm-app) taster den én gang, og siden lastes på nytt. Fem feil gir 30 sekunders ventetid.
-- Selve pinkoden skal aldri stå i repoet. Ny kode: regn ut ny `SALT`/`HASH` med Node `crypto.pbkdf2Sync` og øk `?v=` på alle sidene.
+- Spill har i tillegg en egen kode som kan deles (eieren ba om den 23. desember 2026, etter mønster fra slektstreet). Sidene under `/spill/` har
+  `data-kode="spill"` på skriptet til muren, og koden står som hash i `EGNE` i `pinmur.js` (samme `SALT`), lagret som `skuff_pin_spill`. Hovedkoden
+  åpner også Spill. Spillkoden åpner bare Spill: `<html>` får klassen `pin-egen`, og portalen skjuler lenken til skuff.no. Nye spill må ha
+  `data-kode="spill"`. `/spill/18-pluss/` skal aldri ha det, for spillkoden er for barn og familie.
+- Selve pinkodene skal aldri stå i repoet. Ny kode: regn ut ny `HASH` med Node `crypto.pbkdf2Sync` og øk `?v=` på alle sidene.
+  Behold `SALT`, ellers slutter de egne kodene i `EGNE` å virke til de også er regnet ut på nytt.
 - Eieren vet at muren bare stopper vanlige besøkende: filene ligger åpent på GitHub, og en firesifret kode kan knekkes.
 
 ## Skjermlås (alle tre sidene)
@@ -398,18 +403,37 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 
 
 ## Spill (skuff.no/spill/)
-- Spillportal for familien, alt på én mobil. `spill/index.html` er portalen med kort til hvert spill.
+- Spillportal for familien, alt på én mobil (Flagg og Mattestykker også på hver sin enhet). `spill/index.html` er portalen med kort til hvert spill.
 - Spillene: `imposter/`, `hva-er-jeg/`, `pantomime/`, `sannhet-eller-utfordring/`, `stopp-dans/`, `mest-sannsynlig/`,
-  `reaksjon/`, `skattejakt/`, `kjenner-du-meg/` (210 samtalekort for familien), `puslespill/` og `flagg/`. Legges et spill til, må det også inn i portalen.
+  `reaksjon/`, `skattejakt/`, `kjenner-du-meg/` (210 samtalekort for familien), `puslespill/`, `flagg/` og `matte/`.
+  Legges et spill til, må det også inn i portalen.
 - Felles filer: `spill/felles.css` (farger, knapper, kort; hvert spill setter `--bg` og `--aksent`), `spill/felles.js`
   (`$`, `esc`, `les`/`skriv` for localStorage, `bland`, `trekk`, `vis()` for skjermer, lyd med `PIP`, `konfetti()`,
   `vaaken()` som holder skjermen på, dialoger og `spillerliste()`) og `spill/ord.js` (1000 ord i 34 kategorier,
   `ORD_RAW` som «Ord|hint|emoji|nivå», `ORD` og `ORD_KAT`). Et ord står bare i én kategori.
 - Imposter har egen CSS, men bruker `ord.js`. `/imposter/` sender videre til `/spill/imposter/`.
-- Alt lagres bare i nettleseren (nøkler som `imp-set`, `hva-set`, `panto-lag`, `skatt-set`).
+- Alt lagres bare i nettleseren (nøkler som `imp-set`, `hva-set`, `panto-lag`, `skatt-set`), unntatt rommene under.
 - Stopp-dans lager musikken selv med Web Audio (ingen lydfiler). Hva er jeg? bruker `deviceorientation`
   (iOS spør om lov ved start), med trykk som reserve.
 - Innholdet skal passe for barn: ingen flaue eller skumle spørsmål og oppdrag, og ingen kjente figurer med opphavsrett.
+
+### Rom: spille mot hverandre på hver sin enhet
+- Eieren ba om det 23. desember 2026, først for Flagg: «litt sånn som kahoot», alene og flere, der man blir med i samme rom med en kode, og «når alle har svart, så
+  ser man hva som er riktig, og hvem som har valgt hva». Samme dag kom Mattestykker «med samme opplegg».
+- `spill/rom.js` (`ROM.start({...})`) lager fanene «Alene» og «Flere spillere» og alle skjermene til rommet (rom, oppgave med svar, sluttavle). Spillet gir bare
+  oppgavene, bildet, svarene og tekstene. `spill/quiz.css` er stilen som Flagg, Mattestykker og rommene deler. Øk `?v=` på begge i alle spillene som bruker dem.
+- `webhotell/onskeliste/spillrom.php` er tjenesten (tabellene `sr_rom`, `sr_spillere` og `sr_svar`, skjemanummer `sr_skjema` i `ol_meta`). Den ligger sammen med
+  ønskelisten fordi databasen er der, og publiseres av samme arbeidsflyt. Enhetene spør omtrent én gang i sekundet, og tjenesten bestemmer fasen, tiden (databasens
+  klokke) og poengene: 50 for riktig svar og opptil 50 til for fart, eller 100 uten tid. Hva de andre valgte, og hva som er riktig, sendes først når alle har svart.
+- Et nytt spill med rom legges inn i `SR_SPILL` med nivåer og et snevert mønster for oppgaver og svar, så rommene ikke kan brukes til å sende annet. Nye figurer i
+  `FIGURER` i `rom.js` må telles med i `SR_FIGURER`.
+- Koden er fem tall. Høyst 20 spillere. Den som laget rommet, styrer; er vedkommende borte i 20 sekunder, tar en annen over. Det ventes ikke på en som har vært borte
+  i 12 sekunder, og den som laster siden på nytt, kommer inn igjen. Delt lenke: `?rom=<kode>`. En kode til et annet spill sender videre dit.
+- Ingen innlogging. Bare kallenavn, figur og svar lagres. Rommet slettes når alle har gått ut, ellers når det har stått ubrukt i tre timer og noen lager et nytt.
+  Navn og figur huskes på enheten i `spill-meg`. Riktige svar i et rom teller også i flaggboka og gangetabellen.
+- Timer når man spiller alene (eieren ba om den 23. desember 2026): `spill/timer.js` (`TIMER`) med Av, 10, 20, 30 eller 60 sekunder på hver oppgave, av fra start og husket
+  per spill på enheten (`flagg-timer`, `matte-timer`). Går tiden ut, vises svaret, og oppgaven teller som bom. Rommene har sin egen klokke.
+- Lokalt bruker siden `http://<vert>:8099/spillrom.php`, med `varsel_opphav` i `_config.php`.
 
 ### Puslespill (skuff.no/spill/puslespill/)
 - Eieren ba om det 22. desember 2026 («med flere nivåer», under Spill): tolv nivåer fra 4 til ca. 500 brikker (`NIVAA` i `js/app.js`), 30 egne
@@ -433,6 +457,18 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - Kartet i hintet leser `/skolen/fag/kart.js` (hentes i bakgrunnen). Endres formatet der, må `kart()` i `js/app.js` følge med.
 - localStorage `skuff-flagg-v1` (`s` stjerner, `r` rekord, `ok`/`feil` per flagg; tall som bare øker, synkes). Mynter med kilden `flagg`: 3 per ny stjerne og 5 for hvert tiende
   nye flagg i flaggboka.
+- «Flere spillere» bruker rommene over. Flaggmester (skrive selv) er bare med når man spiller alene.
+
+### Mattestykker (skuff.no/spill/matte/)
+- Eieren ba om det 23. desember 2026 («et spill for mattestykker også med samme opplegg»): seks nivåer fra pluss og minus til 10 til prosent, brøk, potenser og likninger, og
+  én runde for pluss, minus, gange, deling, tiervenner og dobbelt/halvparten. Ti stykker per runde, hint (tips, tegning, fjern gale svar) og poeng som i Flagg. Alene
+  skriver man svaret selv på det siste nivået; i rom har alle nivåene svar å velge i.
+- `js/oppgaver.js` lager og leser stykkene. Et stykke er en tekst («7 · 8»), og `SLAG` sier for hvert slag hvordan det kjennes igjen, regnes ut, forklares, og hvilke feil som er
+  vanlige (de blir gale svar). Skriv minus som «−», gange som «·» og deling som «:». Nye slag må også passe mønsteret for `matte` i `SR_SPILL`.
+- Kjør `node spill/matte/test.js` etter endringer: tusenvis av stykker på hvert nivå regnes ut på nytt på en annen måte, og hint som røper svaret, blir funnet.
+- «Gangetabellen min» fylles med stykkene man klarer på første forsøk. localStorage `skuff-matte-v1` (`s` stjerner, `r` rekord, `ok`/`feil` per gangestykke; tall som
+  bare øker, synkes). Mynter med kilden `matte`: 3 per ny stjerne og 5 for hver tiende
+  nye rute i gangetabellen.
 
 ## Barnas side (skuff.no/barn/)
 - Barnets eget sted på iPaden (eieren ba om lærespill med belønning og mer struktur 22. desember 2026): Hjem, Min dag, Klokka, Netter og
@@ -691,12 +727,18 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   (`statistikk()`): snittalder ved død per generasjon og kjønn, bare for dem som ble over 18 år (`P[id].k` = m/k),
   et varmekart over steder (`P[id].sted`, koordinater i `D.steder`; Leaflet og leaflet.heat lastes fra unpkg med
   integrity først når fanen Steder åpnes, kartfliser fra OpenStreetMap) og «Visste du?». Ingen tidslinje.
-- Bilder (eieren ba om dem 15. desember 2026, hentet fra nettet): `D.bilder` (JPEG som data-URL, med tekst, fotograf, år, arkiv,
-  lisens og kilde) og `P[id].bl` (nøklene). Vises øverst i personboksen (det første, resten under «N bilder til»), og 📷 på kortet
-  når personen har et portrett. Fanen Bilder viser alle (gårder og steder, portretter) med personene
-  de er knyttet til, og et trykk på et bilde åpner det større (`<dialog id="bildedlg">`). Bare portretter av døde, og bilder av gårder og bygder, fra åpne arkiv (Nasjonalbiblioteket,
-  UiB Spesialsamlingene, Riksantikvaren o.l.) som er falt i det fri eller har åpen lisens, alltid med kreditering. Ingen bilder
-  fra dødsannonser, minnesider eller sosiale medier. Bildene ligger kryptert i `ENC` som resten av dataene.
+- Bilder (eieren ba om dem 15. desember 2026, hentet fra nettet, og om flere 23. desember 2026): `D.bilder` med `f` (filen), tekst,
+  kreditering, kilde, mål, gård (`g`), område (`o`), `p` (portrett) og `m` (merke foran teksten), og `P[id].bl` (nøklene). Bildene ligger som
+  egne filer i `slektstre/bilde/<tilfeldig navn>.bin` (12 byte iv + AES-GCM, felles nøkkel `D.bn` inne i `ENC`) og hentes først når de skal
+  vises (`bildeUrl()`, `lastBilder()`). Filnavnene skal ikke si noe om innholdet. Bildene og siden må publiseres sammen.
+  Fanen Bilder er delt i områder med knapper øverst og valg for Klakegg/Bergheim, og et trykk på et bilde åpner det større
+  (`<dialog id="bildedlg">`). I personboksen vises det første, resten under «N bilder til».
+  Nøklene: `p_` er personens eget, sikre portrett (gir 📷 på kortet), `g_` gårder og steder, `s_` slektninger som ikke står i treet
+  og portretter der det er usikkert hvem det er (merkes i teksten, aldri 📷).
+  Bare portretter av døde, og bilder av gårder og bygder, fra åpne arkiv (Nasjonalbiblioteket, UiB Spesialsamlingene, Riksantikvaren,
+  Norsk Folkemuseum o.l.) som er falt i det fri eller har åpen lisens (ikke NC eller ND), alltid med kreditering. Ingen bilder
+  fra dødsannonser, minnesider eller sosiale medier. Mange gårder har samme navn: kontroller kommune, sokn eller gårdsnummer
+  (Kartverkets stedsnavn) før et bilde knyttes til en person, og skriv i teksten når folk er ukjente eller bildet bare viser bygda.
 - Innholdet bygger på eierens fars slektsbøker (farssiden, 15 generasjoner), folketellinger, kirkebøker, dødsregistre og
   aviser. Bøkene og andre personopplysninger skal aldri inn i repoet, heller ikke skriptene som leser dem.
 - Alle personopplysningene ligger kryptert i `ENC` (AES-GCM med en tilfeldig datanøkkel). Datanøkkelen ligger kryptert én gang per

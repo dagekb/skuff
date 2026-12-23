@@ -207,7 +207,7 @@ document.addEventListener("synk-status", () => { if ($("synk")) $("synk").innerH
 ENDRING.navn = k => { const n = k.value.trim().slice(0, 20); if (n) SKATT.settProfil({ navn: n }); else k.value = navnet(); };
 ENDRING.lyd = k => ENHET.sett("lyd", k.checked);
 HANDLING.taleprov = () => si("Hei! Slik høres jeg ut når jeg leser for deg.", true);
-const KOPINOKLER = ["skuff-skatt-v1", "skuff-stjernereisen-v1", "skuff-skrivebok-v1", "skuff-skrivebok-mine-v1", "skuff-pianobok-v1", "skuff-gitarbok-v1", "skuff-floytebok-v1", "skuff-mindag-v1", "skuff-puslespill-v1", "skuff-flagg-v1"];
+const KOPINOKLER = ["skuff-skatt-v1", "skuff-stjernereisen-v1", "skuff-skrivebok-v1", "skuff-skrivebok-mine-v1", "skuff-pianobok-v1", "skuff-gitarbok-v1", "skuff-floytebok-v1", "skuff-mindag-v1", "skuff-puslespill-v1", "skuff-flagg-v1", "skuff-matte-v1"];
 HANDLING.kopiut = async () => {
   const deler = {};
   for (const k of KOPINOKLER) { try { const o = JSON.parse(localStorage.getItem(k)); if (o) deler[k] = o; } catch (e) {} }

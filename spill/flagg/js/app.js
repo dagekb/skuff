@@ -32,7 +32,7 @@ function si(t, alltid) { if (!kanSnakke || !alltid && !(window.STEMME && STEMME.
 /* ---------- Forsiden ---------- */
 const stjerner = n => `<span class="stj" aria-label="${n} av 3 stjerner">${[1, 2, 3].map(i => `<i class="${i <= n ? "paa" : ""}">★</i>`).join("")}</span>`;
 function forside() {
-  runde = null; const kort = n => { const p = pulje(n); return `<button class="nivaa" data-nivaa="${n.id}"><span class="e" aria-hidden="true">${n.ikon}</span><span class="t"><b>${n.navn}</b><span>${n.om ? n.om + ". " : ""}${p.length} flagg${n.valg && !n.del ? ", " + n.valg + " svar å velge i" : ""}</span>${stjerner(S.s[n.id] || 0)}</span></button>`; };
+  TIMER.stopp(); runde = null; const kort = n => { const p = pulje(n); return `<button class="nivaa" data-nivaa="${n.id}"><span class="e" aria-hidden="true">${n.ikon}</span><span class="t"><b>${n.navn}</b><span>${n.om ? n.om + ". " : ""}${p.length} flagg${n.valg && !n.del ? ", " + n.valg + " svar å velge i" : ""}</span>${stjerner(S.s[n.id] || 0)}</span></button>`; };
   $("nivaaer").innerHTML = NIVAAER.filter(n => !n.del).map(kort).join(""); $("deler").innerHTML = NIVAAER.filter(n => n.del).map(kort).join(""); $("bokantall").textContent = `${samlet()} av ${KODER.length} samlet`; $("bokstrek").style.width = samlet() / KODER.length * 100 + "%"; vis("s-oppsett");
 }
 
@@ -46,9 +46,9 @@ function lagValg(k, n) {
 }
 function start(id, liste) { const n = NIVAAER.find(x => x.id === id); hentKart(); runde = { n, liste: liste || velgFlagg(pulje(n), PER), i: 0, poeng: 0, bom: [], ny: [], ov: !!liste, svart: false }; lyd(); vis("s-spill"); sporsmal(); }
 function sporsmal() {
-  const r = runde, k = r.liste[r.i], n = r.n; Object.assign(r, { k, svart: false, hint: [], feil: [], fjernet: [], verdt: FULL, valg: n.skriv ? null : lagValg(k, n) }); if (r.liste[r.i + 1]) new Image().src = bilde(r.liste[r.i + 1]);
+  const r = runde, k = r.liste[r.i], n = r.n; Object.assign(r, { k, svart: false, ute: 0, hint: [], feil: [], fjernet: [], verdt: FULL, valg: n.skriv ? null : lagValg(k, n) }); if (r.liste[r.i + 1]) new Image().src = bilde(r.liste[r.i + 1]);
   $("prikker").innerHTML = r.liste.map((x, i) => `<i class="${i < r.i ? (r.bom.includes(x) ? "bom" : "ok") : i === r.i ? "naa" : ""}"></i>`).join(""); $("prikker").setAttribute("aria-label", `Flagg ${r.i + 1} av ${r.liste.length}`); $("poeng").textContent = r.poeng; $("flaggboks").innerHTML = flaggimg(k, "Flagget du skal gjette", "inn"); $("svar").innerHTML = ""; $("svar").hidden = true; $("hint").hidden = false; tegnValg(); tegnHint(); scrollTo(0, 0);
-  if (n.skriv && matchMedia("(pointer:fine)").matches) $("skriv").focus(); lesSporsmal();
+  if (n.skriv && matchMedia("(pointer:fine)").matches) $("skriv").focus(); lesSporsmal(); TIMER.start(() => svar(null, "", true));
 }
 const lesSporsmal = alltid => { const r = runde; if (!r) return; si("Hvilket land har dette flagget?" + (r.valg ? " " + r.valg.filter(x => !r.fjernet.includes(x) && !r.feil.includes(x)).map(x => LAND[x][0]).join(", ").replace(/, ([^,]*)$/, " eller $1") + "?" : ""), alltid); };
 function tegnValg() {
@@ -76,16 +76,17 @@ function tegnHint() {
 }
 function brukHint(id) { const r = runde, h = HINT[id]; if (!r || r.svart || r.hint.includes(id) || !h.kan(r)) return; r.tekst = r.hint.length ? r.tekst : {}; r.tekst[id] = h.tekst(r.k); r.hint.push(id); if (h.gjor) h.gjor(r); r.verdt = Math.max(1, r.verdt - HINTPOENG); tone(520, 0, .1, .12, "triangle"); if (id === "fjern") tegnValg(); tegnHint(); if (!h.html) si(r.tekst[id]); }
 
-/* ---------- Svaret ----------  Feil én gang: prøv igjen for ett poeng. Feil to ganger: svaret vises. */
-function svar(k, tekst) {
+/* ---------- Svaret ----------  Feil én gang: prøv igjen for ett poeng. Feil to ganger, eller tiden er ute: svaret vises. */
+function svar(k, tekst, ute) {
   const r = runde; if (!r || r.svart) return; const ok = k === r.k, navn = LAND[r.k][0];
-  if (!ok) { r.feil.push(tekst || k); r.verdt = 1; if (!r.bom.includes(r.k)) { r.bom.push(r.k); S.feil[r.k] = (S.feil[r.k] || 0) + 1; lagre(); } PIP.pass(); vibrer(80); if (r.feil.length < 2 && (!r.valg || r.valg.length - r.fjernet.length - r.feil.length > 1)) { tegnValg(); tegnHint(); $("flaggboks").classList.remove("rist"); void $("flaggboks").offsetWidth; $("flaggboks").classList.add("rist"); if (!r.valg && matchMedia("(pointer:fine)").matches) $("skriv").focus(); return; } }
-  r.svart = true; const p = ok ? r.verdt : 0; r.poeng += p; if (ok) { PIP.riktig(); if (!r.feil.length) { if (!S.ok[r.k]) r.ny.push(r.k); S.ok[r.k] = (S.ok[r.k] || 0) + 1; lagre(); mynter(); } }
+  if (!ok) { if (!ute) r.feil.push(tekst || k); r.verdt = 1; if (!r.bom.includes(r.k)) { r.bom.push(r.k); S.feil[r.k] = (S.feil[r.k] || 0) + 1; lagre(); } PIP.pass(); vibrer(80); if (!ute && r.feil.length < 2 && (!r.valg || r.valg.length - r.fjernet.length - r.feil.length > 1)) { tegnValg(); tegnHint(); $("flaggboks").classList.remove("rist"); void $("flaggboks").offsetWidth; $("flaggboks").classList.add("rist"); if (!r.valg && matchMedia("(pointer:fine)").matches) $("skriv").focus(); return; } }
+  TIMER.stopp(); r.svart = true; r.ute = ute ? Date.now() : 0; const p = ok ? r.verdt : 0; r.poeng += p; if (ok) { PIP.riktig(); if (!r.feil.length) { if (!S.ok[r.k]) r.ny.push(r.k); S.ok[r.k] = (S.ok[r.k] || 0) + 1; lagre(); mynter(); } }
   tegnValg(); $("hint").hidden = true; $("poeng").textContent = r.poeng; const s = $("svar"), siste = r.i + 1 >= r.liste.length; s.hidden = false; s.className = "box svar " + (ok ? "ok" : "bom");
-  s.innerHTML = `<div class="rad1"><p class="dom">${ok ? `Riktig! ${esc(navn)}` : `Det er ${esc(navn)}`}${p ? ` <b>+${p}</b>` : ""}</p><button class="big teal" id="neste">${siste ? "Se resultatet" : "Neste"}</button></div>${omLandet(r.k)}`; $("neste").focus({ preventScroll: true }); const b = s.getBoundingClientRect(); if (b.top + 90 > innerHeight) s.scrollIntoView({ block: "nearest", behavior: rolig() ? "auto" : "smooth" }); si(ok ? "Riktig! " + navn : "Det er " + navn);
+  s.innerHTML = `<div class="rad1"><p class="dom">${ok ? `Riktig! ${esc(navn)}` : `${ute ? "Tida gikk ut. " : ""}Det er ${esc(navn)}`}${p ? ` <b>+${p}</b>` : ""}</p><button class="big teal" id="neste">${siste ? "Se resultatet" : "Neste"}</button></div>${omLandet(r.k)}`; $("neste").focus({ preventScroll: true }); const b = s.getBoundingClientRect(); if (b.top + 90 > innerHeight) s.scrollIntoView({ block: "nearest", behavior: rolig() ? "auto" : "smooth" }); si(ok ? "Riktig! " + navn : (ute ? "Tida gikk ut. " : "") + "Det er " + navn);
 }
 const omLandet = k => { const l = L(k); return `<p class="fakta">${OM[k] ? esc(OM[k]) + " " : ""}${l.merk === "!" ? "" : `Hovedstaden heter ${esc(l.hovedstad)}. `}${esc(HINT.del.tekst(k))}</p>${KART ? kart(k) : ""}`; };
-function neste() { const r = runde; if (!r || !r.svart) return; r.i++; if (r.i < r.liste.length) sporsmal(); else slutt(); }
+// Et trykk på et svar i det tiden går ut, skal ikke hoppe rett til neste flagg
+function neste() { const r = runde; if (!r || !r.svart || Date.now() - r.ute < 700) return; r.i++; if (r.i < r.liste.length) sporsmal(); else slutt(); }
 const mynter = () => { if (typeof SKATT === "undefined") return; const n = Math.floor(samlet() / 10); let sum = 0; for (let i = 1; i <= n; i++) sum += SKATT.gi(5, "flagg", "flagg-samlet-" + i * 10) || 0; if (runde) runde.mynt = (runde.mynt || 0) + sum; };
 function slutt() {
   const r = runde, maks = r.liste.length * FULL, andel = r.poeng / maks, st = andel >= .9 ? 3 : andel >= .65 ? 2 : andel >= .35 ? 1 : 0, rekord = !r.ov && r.poeng > (S.r[r.n.id] || 0) && S.r[r.n.id] > 0; let m = r.mynt || 0;
@@ -108,4 +109,17 @@ document.addEventListener("submit", e => { if (e.target.id !== "skjema") return;
 document.addEventListener("input", e => { if (e.target.id !== "skriv") return; const s = vask(e.target.value), l = s.length < 2 ? [] : KODER.filter(k => navnene(k).some(n => n.startsWith(s))).slice(0, 5); $("forslag").innerHTML = l.map(k => `<button type="button" class="chip" data-forslag="${k}">${esc(LAND[k][0])}</button>`).join(""); });
 document.addEventListener("keydown", e => { if (e.target.matches("input") || e.ctrlKey || e.metaKey || $("landdlg").open || !$("s-spill").classList.contains("on")) return; const r = runde, x = r && r.valg && !r.svart && r.valg[+e.key - 1]; if (x && !r.feil.includes(x) && !r.fjernet.includes(x)) svar(x); });
 window.SYNK_NYTT = () => { lesAlt(); if (!runde && $("s-oppsett").classList.contains("on")) forside(); };
-forside(); setTimeout(hentKart, 800);
+TIMER.oppsett({ spill: "flagg", paa: s => `${s} sekunder på hvert flagg. Går tida ut, får du se svaret.` }); forside(); setTimeout(hentKart, 800);
+
+/* ---------- Flere spillere ----------  Rommene, poengene og tegningen er i /spill/rom.js. Der skriver man aldri navnet selv, så Flaggmester er ikke med. */
+ROM.start({
+  spill: "flagg", navn: "Flagg", ett: "Flagg", noe: "flagg",
+  nivaaer: NIVAAER.filter(n => !n.skriv).map(n => ({ id: n.id, navn: n.navn, ikon: n.ikon, antall: pulje(n).length })),
+  // Flagg som ikke har vært med i rommet før, kommer først
+  lag: (id, antall, brukt) => { hentKart(); const n = NIVAAER.find(x => x.id === id), p = bland(pulje(n)); return bland(p.filter(k => !brukt.has(k)).concat(p.filter(k => brukt.has(k))).slice(0, antall)).map(k => { const v = lagValg(k, n); return [k, v, v.indexOf(k)]; }); },
+  sporsmal: () => "Hvilket land er det?", bilde: s => flaggimg(s[0], "Flagget dere skal gjette", "inn"), hent: k => { new Image().src = bilde(k); hentKart(); },
+  svar: k => LAND[k][0], fasit: s => "Det er " + LAND[s[0]][0], etter: s => omLandet(s[0]), rad: s => flaggimg(s[0], "") + `<span>${esc(LAND[s[0]][0])}</span>`,
+  les: s => "Hvilket land har dette flagget? " + s[1].map(k => LAND[k][0]).join(", ").replace(/, ([^,]*)$/, " eller $1") + "?", si,
+  tell: (k, ok) => { S[ok ? "ok" : "feil"][k] = (S[ok ? "ok" : "feil"][k] || 0) + 1; lagre(); if (ok) mynter(); },
+  hjem: forside
+});

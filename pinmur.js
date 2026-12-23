@@ -1,12 +1,18 @@
 // Pinkode-mur for hele skuff.no.
-// Last filen øverst i <head> på hver side: <script src="/pinmur.js?v=2"></script>
+// Last filen øverst i <head> på hver side: <script src="/pinmur.js?v=3"></script>
 // Hver enhet husker riktig kode i localStorage («skuff_pin»), så koden tastes bare én gang per enhet.
 // Byttes koden, får HASH ny verdi og alle enheter må taste den nye. Øk da også ?v= på alle sidene.
+// Noen sider kan også åpnes med en egen kode som eieren kan dele, se EGNE. De merkes med data-kode på skriptet:
+// <script src="/pinmur.js?v=3" data-kode="spill"></script>. Hovedkoden åpner alltid alt, den egne koden bare de merkede sidene.
 // Muren hindrer vanlige besøkende i å se sidene. Den er ingen ekte lås: filene ligger åpent på GitHub.
 (function () {
   var SALT = "25652c92748c557d6083ee3202ca1ade";
   var RUNDER = 200000;
   var HASH = "6cf6ac84245d6423a7f416fc8f3ed777a9f33f2a30273e62b30beee0b5871569";
+  // Egne koder: samme SALT og RUNDER som hovedkoden.
+  var EGNE = {
+    spill: { navn: "Spill", nokkel: "skuff_pin_spill", hash: "c089bfa42595fef88629ef5c363a0bf71059dfb528f6f97d5ac7b7ac7ae67e86" }
+  };
   var NOKKEL = "skuff_pin", FEIL = "skuff_pin_feil", VENT = "skuff_pin_vent";
   var LENGDE = 4, MAKS_FEIL = 5, VENTETID = 30000;
 
@@ -17,6 +23,12 @@
   if (hent(NOKKEL) === HASH) return;
 
   var rot = document.documentElement;
+  var skript = document.currentScript;
+  var egen = EGNE[(skript && skript.getAttribute("data-kode")) || ""] || null;
+  if (egen && hent(egen.nokkel) === egen.hash) {
+    rot.classList.add("pin-egen");   // siden kan skjule lenker til det som fortsatt er låst
+    return;
+  }
   rot.classList.add("pinmur");
 
   var css = document.createElement("style");
@@ -92,8 +104,10 @@
     opptatt = true;
     tegn("Sjekker …", false);
     beregn(kode).then(function (h) {
-      if (h === HASH) {
-        lagre(NOKKEL, HASH);
+      var hoved = h === HASH;
+      if (hoved || (egen && h === egen.hash)) {
+        if (hoved) lagre(NOKKEL, HASH);
+        else lagre(egen.nokkel, egen.hash);
         fjern(FEIL); fjern(VENT);
         tegn("Velkommen!", false);
         location.reload();
@@ -142,7 +156,7 @@
     mur.innerHTML =
       '<div class="pm-boks">' +
       '<svg class="pm-ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>' +
-      "<h1>skuff</h1><p>Skriv pinkoden</p>" +
+      "<h1>" + (egen ? egen.navn : "skuff") + "</h1><p>Skriv pinkoden</p>" +
       '<div class="pm-prikker" aria-hidden="true">' + tomme + "</div>" +
       '<div class="pm-taster">' + taster + "</div></div>";
     document.body.appendChild(mur);
