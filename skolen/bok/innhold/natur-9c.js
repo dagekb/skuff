@@ -51,7 +51,7 @@ Grete har altså en ny oppgave. Hun må finne ut *når* de blir stille, før det
 I et metall er noen av elektronene frie. Kobles en ledning til et batteri, begynner de å drive samme vei. **Strøm** er ladninger som flytter seg.
 
 De har ikke hastverk. Et elektron i en vanlig ledning kryper mindre enn en millimeter i sekundet. Likevel lyser lampa med en gang. Ledningen er nemlig full av elektroner fra før, hele veien rundt, og alle begynner å bevege seg samtidig. Tenk på en hageslange som alt er full av vann: Skrur du opp krana, renner det ut i den andre enden med det samme, selv om vannet fra krana ikke er kommet fram ennå.`,
-    { f: vannrenne(), t: "Batteriet er pumpa. Pæra er møllehjulet. Vannet blir ikke brukt opp, det går rundt." },
+    { f: vannrenne(), t: "Batteriet er pumpen. Pæra er møllehjulet. Vannet blir ikke brukt opp, det går rundt." },
     { feil: "«Strømmen brukes opp i pæra, så det kommer mindre ut enn det går inn.»", rett: "Det går like mange elektroner ut som inn. Det pæra tar, er *energi*. På samme måte tar møllehjulet energi fra vannet uten å drikke det." },
     `Kretsen må være **lukket**, hel hele veien rundt. Er det brudd ett sted, stopper strømmen overalt på en gang.
 
@@ -175,7 +175,7 @@ Vikler du ledningen til en **spole**, legges feltene fra hver runde sammen. Sett
     `Går strømmen gjennom en spole som henger mellom to magneter, blir den dyttet rundt. Det er en **elektromotor**. Strøm inn, bevegelse ut.
 
 Da begynte mange å lure på om det gikk an å snu det. Kan magnetisme lage strøm? Michael Faraday i London prøvde flere ganger gjennom ti år. Han la magneter ved siden av spoler, og ingenting hendte. I 1831 så han hvorfor. Måleren rykket til akkurat i det øyeblikket han *flyttet* magneten.`,
-    { sim: "induksjon", o: { v: 2, n: 10 }, tid: .3, t: "En magnet på vei inn i en spole. Måleren slår ut bare mens magneten beveger seg." },
+    { sim: "induksjon", o: { v: 2, n: 10 }, tid: 2.6, t: "Magneten er ført inn i spolen og er på vei ut igjen. Spenningen U skifter fortegn når bevegelsen snur." },
     { regel: "Når magnetfeltet gjennom en spole **endrer seg**, blir det en spenning i spolen.\n\nSpenningen blir større når magneten er sterkere, bevegelsen er raskere, eller spolen har flere vindinger.\n\nLigger magneten stille, er spenningen null.", navn: "Induksjon" },
     `### Generatoren
 
@@ -224,7 +224,7 @@ De fleste kraftverk i verden koker vann. **Varmekraftverk** brenner kull eller g
 
 Når vi skal vurdere en energikilde, må vi spørre om to ting: Hva gjør den med stedet der den er? Det er **lokale** virkninger. Og hva gjør den med hele jorda? Det er **globale** virkninger. De to svarene kan peke hver sin vei.`,
     { tab: [["Kilde", "Der den er", "For hele jorda"], ["Vannkraft", "tørre elver, vann som stiger og synker, fisk som mister gyteplasser", "små utslipp"], ["Vindkraft", "veier og master i naturen, støy, fugler, beite for rein", "små utslipp"], ["Sol", "tar plass, gruver for metaller", "små utslipp"], ["Kull og gass", "støv, sur nedbør, gruver", "store utslipp av CO₂"], ["Kjernekraft", "avfall som må voktes, liten fare for store ulykker", "små utslipp"]], t: "Lokale og globale virkninger." },
-    { f: co2(), t: "Gram karbondioksid per kilowattime strøm, regnet fra gruve til skrothaug (FN-tall fra 2021, midt i store spenn)." },
+    { f: co2(), t: "Gram karbondioksid per kilowattime strøm, regnet fra gruve til skrothaug (FN-tall fra 2021, midt i store spenn). Andre undersøkelser gir litt andre tall." },
     `Tallene i figuren tar med *hele* livet til kraftverket: stålet i turbinen, betongen i dammen, transporten og rivingen. Derfor er ingen av dem null. Men legg merke til forskjellen. Kull slipper ut omtrent 80 ganger så mye som vind for den samme strømmen. Karbondioksid blandes i lufta over hele jorda, så utslipp ett sted varmer opp alle steder, også isen på Grønland. Hvordan det skjer, er tema i Naturfag 10.
 
 ### Når nær og fjern er i konflikt

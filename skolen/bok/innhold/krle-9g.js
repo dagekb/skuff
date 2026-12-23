@@ -28,7 +28,7 @@ return [
     { f: treLesere(), t: "Én tekst, tre lesere. De fleste veksler mellom måtene uten å legge merke til det." },
     { eks: "I et av brevene sine skriver Paulus at kvinner skal tie i forsamlingen (1. Korinterbrev 14,34). I et annet skriver han at det ikke er mann og kvinne, for alle er én i Kristus (Galaterbrevet 3,28). Kan en kvinne være prest?", los: ["**Ordrett:** Det første verset er tydelig. Noen kirker sier derfor nei. De legger ofte til at Jesus valgte tolv menn som apostler.", "**Historisk:** Brevet ble skrevet til én menighet i en by der det var uro i møtene. Noen forskere mener også at verset kan ha kommet inn i teksten senere. Da er det ikke sikkert at det gjelder alle, for alltid.", "**Ut fra helheten:** Hvis likeverdet i Kristus er det viktigste, må enkeltversene leses i lys av det. Da blir svaret ja.", "**Merk:** Alle tre leser Bibelen, og alle tre tar den på alvor."] },
     `### Hvem kan lede?
-    Den norske kirke fikk sin første kvinnelige prest i 1961, **Ingrid Bjerkås**. Flere biskoper nektet å godta det. Den første kvinnelige biskopen, **Rosemarie Köhn**, kom i 1993. Den katolske kirken og de ortodokse kirkene ordinerer bare menn.
+    Den norske kirke fikk sin første kvinnelige prest i 1961, **Ingrid Bjerkås**. Seks av biskopene tok offentlig avstand fra det. Den første kvinnelige biskopen, **Rosemarie Köhn**, kom i 1993. Den katolske kirken og de ortodokse kirkene ordinerer bare menn.
 
     Samtalen føres i andre religioner også. I jødedommen ble **Regina Jonas** rabbiner i Tyskland i 1935. I dag er det mange kvinnelige rabbinere, men sjelden i ortodokse menigheter. I islam er det vanligst at en mann leder fredagsbønnen når menn og kvinner ber sammen, mens kvinner er lærere og lærde. Noen få steder, blant annet i Mariam-moskeen i København, som åpnet i 2016, er det kvinner som er imamer. I buddhismen er det uenighet om kvinner kan bli fullt ordinerte nonner i alle retninger. Det leste du om i kapittel 2.
 
@@ -70,7 +70,7 @@ return [
     Noen velger **sølibat**, å leve uten ekteskap og sex, for å bruke livet på Gud eller på øvelse. Det gjelder blant andre katolske prester og nonner og mange buddhistiske munker og nonner.
 
     ### Mer enn to
-    Forestillinger om kjønn har variert mer enn mange tror. I hinduismen blir Shiva noen ganger framstilt som **Ardhanarishvara**, halvt mann og halvt kvinne i den samme kroppen. Bildet er over tusen år gammelt. I Sør-Asia har **hijraer** hatt en egen plass i flere hundre år, både æret og utstøtt. De blir ofte bedt om å velsigne nyfødte og brudepar, og mange blir likevel nektet jobb og bolig. I 2014 anerkjente Indias høyesterett et tredje kjønn.`,
+    Forestillinger om kjønn har variert mer enn mange tror. I hinduismen blir Shiva noen ganger framstilt som **Ardhanarishvara**, halvt mann og halvt kvinne i den samme kroppen. De eldste bildene av dette er nesten 2000 år gamle. I Sør-Asia har **hijraer** hatt en egen plass i flere hundre år, både æret og utstøtt. De blir ofte bedt om å velsigne nyfødte og brudepar, og mange blir likevel nektet jobb og bolig. I 2014 anerkjente Indias høyesterett et tredje kjønn.`,
     { feil: "Mange tror at religiøse er imot skeive, og at skeive er imot religion.", rett: "Mange er begge deler. Øyvind har vært det i 58 år. Spør heller: *Hvem* mener *hva*, og *hvorfor*?" },
     { visste: `Partnerskapsloven fra 1993 var nesten lik ekteskapsloven, men ordet *ekteskap* ble ikke brukt. Norge var det andre landet i verden som fikk en slik lov. Danmark var først, i 1989.` }
   ], oppg: [

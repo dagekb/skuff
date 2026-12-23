@@ -1,4 +1,4 @@
-/* Matte 8, kapittel 3: Trekanter og Pytagoras. Tegnesakene og tallene i rammen står i matte-9.js. */
+/* Matte 9, kapittel 3: Trekanter og Pytagoras. Tegnesakene og tallene i rammen står i matte-9.js. */
 {
 const { D, K, n1, tx, L, R, C, P, svg, inni, maal, graf, geo, linje, intervall, felt, stang, NM, kart, kompass, stiplet, ROM, rom, boks, prikker, tregren, venn, akse, kurve, bilag, dobbel, maskin, kode, ark, tabell, stolper, O, abc, svar } = BOKER["matte-9"].hj;
 // Kvadrater med ruter på sidene i en 3-4-5-trekant
@@ -106,11 +106,11 @@ BOKER["matte-9"].mer = [...(BOKER["matte-9"].mer || []), () => [
 /* ---------------------------------------------------------------- 3C */
   { navn: "Pytagoras i praksis", ferd: ["m9-pytagoras-praksis"], antall: [0, 1, 1, 0, 1], inn: [
       D`Pytagoras er nyttig når du kan måle to lengder, men ikke den tredje. Kunsten er å finne den rettvinklede trekanten. Den er sjelden tegnet for deg. Let etter ting som er loddrette mot bakken, rutenett, kanter på skjermer og bygninger, og retninger som nord og øst.`,
-      { eks: D`En stige er 5,0 m lang. Den skal stå med foten 1,3 m fra veggen. Hvor høyt når den? Hvor mye lavere når den hvis foten sklir ut til 2,0 m?`, f: geo({ p: { A: [0, 0], B: [1.3, 0], C: [1.3, 4.828] }, l: [["AB", "1,3 m"], ["BC", "h", { f: "bla" }], ["AC", "5,0 m", { f: "oransje" }]], v: [["ABC", "90"]], n: { A: "", B: "", C: "" }, b: 190, hoy: 280, kant: 30, ekstra: (X, Y) => L(X(1.3), Y(0), X(1.3), Y(5.3), { b: 4 }) + L(X(-.6), Y(0), X(1.7), Y(0), { b: 3 }), alt: "Stige mot en vegg" }), los: [
+      { eks: D`En stige er 5,0 m lang. Den skal stå med foten 1,3 m fra veggen. Hvor høyt når den? Hvor mye lavere når den hvis foten sklir ut til 2,0 m?`, f: geo({ p: { A: [0, 0], B: [1.3, 0], C: [1.3, 4.828] }, l: [["AB", "1,3 m"], ["BC", "h", { f: "bla" }], ["AC", "5,0 m", { f: "oransje" }]], v: [["ABC", "90"]], n: { A: "", B: "", C: "" }, b: 170, hoy: 215, kant: 26, ekstra: (X, Y) => L(X(1.3), Y(0), X(1.3), Y(5.3), { b: 4 }) + L(X(-.6), Y(0), X(1.7), Y(0), { b: 3 }), alt: "Stige mot en vegg" }), los: [
         D`Stigen er hypotenusen: $h=\sqrt{5,0^2-1,3^2}=\sqrt{25-1,69}=\sqrt{23,31}\approx 4,8$ m.`,
         D`Med 2,0 m: $\sqrt{25-4}=\sqrt{21}\approx 4,6$ m.`,
         D`Foten flytter seg 70 cm, men toppen bare omtrent 25 cm. I begynnelsen merker du det knapt. Jo flatere stigen ligger, desto fortere går det.`] },
-      { eks: D`I et koordinatsystem er $A=(-2,1)$ og $B=(4,5)$. Hvor langt er det mellom dem?`, f: graf({ x: [-3, 5], y: [0, 6], b: 330, steg: 1, f: [], linje: [{ x1: -2, y1: 1, x2: 4, y2: 5, farge: "rod" }, { x1: -2, y1: 1, x2: 4, y2: 1, farge: "bla" }, { x1: 4, y1: 1, x2: 4, y2: 5, farge: "gronn" }], punkt: [{ x: -2, y: 1, navn: "A" }, { x: 4, y: 5, navn: "B" }] }, M => tx(M.X(1), M.Y(1) + 20, "6", { f: "bla" }) + tx(M.X(4) + 9, M.Y(3) + 5, "4", { f: "gronn", a: "start" })), los: [
+      { eks: D`I et koordinatsystem er $A=(-2,1)$ og $B=(4,5)$. Hvor langt er det mellom dem?`, f: graf({ x: [-3, 5], y: [0, 6], b: 330, h: 230, steg: 1, f: [], linje: [{ x1: -2, y1: 1, x2: 4, y2: 5, farge: "rod" }, { x1: -2, y1: 1, x2: 4, y2: 1, farge: "bla" }, { x1: 4, y1: 1, x2: 4, y2: 5, farge: "gronn" }], punkt: [{ x: -2, y: 1, navn: "A" }, { x: 4, y: 5, navn: "B" }] }, M => tx(M.X(1), M.Y(1) + 20, "6", { f: "bla" }) + tx(M.X(4) + 9, M.Y(3) + 5, "4", { f: "gronn", a: "start" })), los: [
         D`Bortover: $4-(-2)=6$. Oppover: $5-1=4$.`,
         D`Avstanden er $\sqrt{6^2+4^2}=\sqrt{52}\approx 7,2$.`] },
       D`### Er vinkelen rett?

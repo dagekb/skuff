@@ -66,7 +66,7 @@ Hva er forskjellen? Alt er bygd av atomer. Det som skiller dem, er hvordan atome
 
 ### Det ytterste skallet bestemmer
 
-Elektronene i et atom ligger i skall utenfor kjernen, og bare det ytterste skallet møter andre atomer. Edelgassene har fullt ytterskall. De reagerer nesten aldri med noe. Alle andre atomer blir mer stabile hvis de også får åtte elektroner ytterst (de aller minste nøyer seg med to). Det kalles **åtteregelen**, og det finnes tre måter å oppnå det på: gi bort, dele eller slippe løs.
+Elektronene i et atom ligger i skall utenfor kjernen, og bare det ytterste skallet møter andre atomer. Edelgassene har fullt ytterskall. De reagerer nesten aldri med noe. Alle andre atomer blir mer stabile hvis de også får åtte elektroner ytterst (de aller minste nøyer seg med to). Det kalles **åtteregelen**, og det finnes tre måter å oppnå det på: flytte elektroner, dele dem eller slippe dem løs.
 
 ### Ionebinding: elektroner flyttes
 
@@ -98,7 +98,7 @@ I et metall gir alle atomene fra seg de ytterste elektronene, men det er ingen s
 Frie elektroner kan flytte seg, og derfor leder metaller **strøm**. De frakter også energi raskt videre, og derfor leder de **varme**. Får du bar hud mot aluminium i 25 minusgrader, fryser fuktigheten på huden fast på et øyeblikk. Metallet er ikke kaldere enn snøen ved siden av. Det trekker bare varmen ut av fingeren mye raskere.`,
     { tab: [["Binding", "Elektronene", "Leder strøm", "Slag"], ["Ione (NaCl)", "flyttes", "smeltet eller løst", "sprekker"], ["Kovalent (sukker)", "deles i par", "nei", "smuldrer"], ["Metall (Al)", "er frie", "ja", "bøyes"]], t: "Tre måter å binde på, og hva de fører til. Grafitt er et unntak: kovalent binding, men leder strøm." },
     { tenk: "Fast salt leder ikke strøm, men saltvann gjør det. Hva har forandret seg? Ionene er jo de samme.", svar: "I fast salt sitter ionene fast i gitteret. I vann er de skilt fra hverandre og kan bevege seg. Strøm er ladninger som flytter seg." },
-    { gjor: "**Du trenger:** salt, sukker, natron og potetmel, åtte små glass, vann, eddik, teskje, lupe og et multimeter med motstandsmåling. Få noen til å blande opp rekkefølgen, så du ikke vet hva som er hva.\n\n1. Se på kornene i lupe. Hvilke har rette kanter?\n2. Rør en halv teskje av hvert stoff i et halvt glass vann. Hva løser seg?\n3. Hold målepinnene like langt fra hverandre i hvert glass. Hvor er motstanden lavest?\n4. Ha en halv teskje av hvert tørt stoff i et nytt glass, og drypp på litt eddik. Hva bruser?\n5. Bestem hva som er hva. Begrunn med minst to observasjoner for hvert stoff.\n\n**Sikkerhet:** Smak aldri på stoffer i et forsøk, heller ikke når du tror du vet hva det er. Bruk bare multimeteret, ikke noe annet strømuttak.", navn: "Forsøk: Fire hvite stoffer" }
+    { gjor: "**Du trenger:** salt, sukker, natron og potetmel, åtte små glass, vann, eddik, teskje, lupe og et multimeter med motstandsmåling. Få noen til å blande opp rekkefølgen, så du ikke vet hva som er hva.\n\n1. Se på kornene i lupe. Hvilke har rette kanter?\n2. Rør en halv teskje av hvert stoff i et halvt glass vann. Hva løser seg?\n3. Hold målepinnene like langt fra hverandre i hvert glass. Hvor er motstanden lavest?\n4. Ha en halv teskje av hvert tørt stoff i et nytt glass, og drypp på litt eddik. Hva bruser?\n5. Bestem hva som er hva. Begrunn med minst to observasjoner for hvert stoff.\n\n**Sikkerhet:** Smak aldri på stoffer i et forsøk, heller ikke når du tror du vet hva det er. Bruk bare multimeteret, aldri stikkontakten.", navn: "Forsøk: Fire hvite stoffer" }
   ], oppg: [
     { grad: 1, sp: "Hvilken slags binding er det i\n\na) kobber\n\nb) karbondioksid\n\nc) kaliumklorid", svar: "a) metallbinding, b) kovalent binding, c) ionebinding" },
     { grad: 2, sp: "Finn formelen og navnet på saltet som dannes av\n\na) litium og fluor\n\nb) magnesium og klor\n\nc) natrium og oksygen", svar: "a) LiF, litiumfluorid. b) MgCl₂, magnesiumklorid. c) Na₂O, natriumoksid." },
@@ -138,7 +138,7 @@ Heptan er bygd av karbon og hydrogen. Når det er nok oksygen, blir alt karbonet
     { feil: "«Sprit gir mer varme enn noe annet i forhold til vekten.» Det skrev Fridtjof Nansen etter Grønlandsferden i 1888.", rett: "Etanol, som er det kjemiske navnet på sprit, gir omtrent 27 MJ per kilo. Parafin gir omtrent 43 og heptan 45. Etanolmolekylet inneholder alt et oksygenatom, så det er på en måte litt brent fra før. Nansen brukte parafin på den neste store ferden." },
     `### For lite oksygen
 
-I teltet hadde snøen tettet luftingen. Flammen brukte opp oksygenet raskere enn det kom nytt inn. Da får ikke alt karbonet to oksygenatomer hver. Noe får bare ett og blir **karbonmonoksid**, CO, også kalt kullos. Noe får ingen og blir **sot**. Dette er **ufullstendig forbrenning**.`,
+I teltet hadde snøen tettet luftingen. Flammen brukte opp oksygenet raskere enn det kom nytt inn. Da får ikke hvert karbonatom to oksygenatomer. Noen får bare ett og blir **karbonmonoksid**, CO, også kalt kullos. Noen får ingen og blir **sot**. Dette er **ufullstendig forbrenning**.`,
     { f: flammer(), t: "Gul flamme og sot er et varsel. Men CO kan også dannes uten at flammen blir gul." },
     `Karbonmonoksid har ingen farge og ingen lukt. Det farlige er at gassen ligner på oksygen for de røde blodcellene. Den setter seg på de samme plassene i **hemoglobinet**, og den sitter omtrent 200 ganger sterkere. Blodet strømmer som før, men det frakter ikke oksygen. Hjernen merker det først.`,
     { f: blodceller(), t: "Forenklet: Plassene er opptatt, og oksygenet slipper ikke til." },
@@ -245,7 +245,7 @@ I et **raffineri** varmes oljen opp til det meste blir damp. Dampen stiger i et 
     `### Ett atom fra eller til
 
 Bytt ut en liten del av molekylet, og du har et helt annet stoff. Slike deler kalles **funksjonelle grupper**.`,
-    { tab: [["Gruppe", "Endelse", "Eksempel", "Finnes i"], ["dobbelt-binding", "-en", "eten, C₂H₄", "umoden frukt, plast"], ["OH", "-ol", "etanol, C₂H₅OH", "sprit"], ["COOH", "-syre", "etansyre, CH₃COOH", "eddik"]], t: "Tre stoffer med to karbonatomer hver, og svært ulike egenskaper." },
+    { tab: [["Gruppe", "Endelse", "Eksempel", "Finnes i"], ["C=C", "-en", "eten, C₂H₄", "umoden frukt, plast"], ["OH", "-ol", "etanol, C₂H₅OH", "sprit"], ["COOH", "-syre", "etansyre, CH₃COOH", "eddik"]], t: "Tre stoffer med to karbonatomer hver, og svært ulike egenskaper." },
     { feil: "«Alkohol er alkohol. Litt hjemmebrent er vel ikke verre enn annet.»", rett: "Metanol, CH₃OH, ligner på etanol både i lukt og smak, men kroppen gjør den om til et stoff som ødelegger synsnerven. Smuglersprit med metanol tok flere liv i Norge i 2002–2004. Den som får tåkesyn, magesmerter eller pusteproblemer etter å ha drukket noe av ukjent opphav, må til lege med en gang. Ring 113. Det finnes behandling, og den virker best tidlig." },
     `### Kjemper
 

@@ -34,7 +34,7 @@ return [
     ### Stedene
     En **sieidi** er et hellig sted, ofte en stein eller et fjell som skiller seg ut. Der la folk gaver: horn, fisk, mynter eller fett som ble smurt på steinen. De ba om noe eller takket for det de hadde fått. Skikken bygde på gjensidighet: Du tar ikke fisk opp av et vann år etter år uten å gi noe tilbake.`,
     { f: F.bilde("sieidi", { navn: true, anim: false }), t: "En sieidi. Slik omtrent beskrev Aud stedet i låneboka, bortsett fra at hun ikke visste hva hun så på." },
-    { feil: "Mange tror at folk tilba selve steinen, omtrent som en gudestatue.", rett: "Det var misjonærene som skrev det slik. Andre kilder tyder på at steinen var et *møtested*: Der kunne man få kontakt med kreftene som rådde over dyr, fisk og vær. Nila sa noe lignende om bildet av Ganesha i kapittel 1." },
+    { feil: "Mange tror at folk tilba selve steinen, omtrent som en gudestatue.", rett: "Det var misjonærene som skrev det slik. Andre kilder tyder på at steinen var et *møtested*: Der kunne man få kontakt med kreftene som rådde over dyr, fisk og vær. Det ligner det du leste om *murti* i kapittel 1." },
     `### Hvem spør man om en stein?
     Kacper ringte Sametinget. Det er samenes folkevalgte organ i Norge, og det har ansvaret for samiske kulturminner. Han ble satt over to ganger og havnet hos en saksbehandler som ikke lo.
 
@@ -71,7 +71,7 @@ return [
     ### Hva Anders Poulsen sa
     Det var 25 tegn på tromma. Fem av dem forklarte han med naturen: storm, torden, villrein, sol og måne. Resten forklarte han med kristne ord, som treenigheten, kirka og djevelen. Han sa at han brukte tromma til å hjelpe folk som var i nød.
 
-    Hva skal man tro om det? Noen lesere har ment at han var kristen på sin egen måte og hadde satt de to tradisjonene sammen. Andre har pekt på at han sto for en domstol som kunne dømme ham til døden, og at det da er klokt å legge vekt på Gud og kirka. Begge deler kan være sant samtidig. Vi får aldri vite hvordan det hadde gått. Dagen etter rettsmøtet ble Anders Poulsen drept av en mann som ikke var tilregnelig, og noen dom falt aldri.
+    Hva skal man tro om det? Noen lesere har ment at han var kristen på sin egen måte og hadde satt de to tradisjonene sammen. Andre har pekt på at han sto for en domstol som kunne dømme ham til døden, og at det da er klokt å legge vekt på Gud og kirka. Begge deler kan være sant samtidig. Vi får aldri vite hvordan det hadde gått. Dagen etter rettsmøtet ble Anders Poulsen drept av en tjener hos amtmannen, en mann som retten mente ikke var tilregnelig. Noen dom over Poulsen falt aldri.
 
     ### Misjonen
     Fra 1716 ledet presten **Thomas von Westen** misjonen blant samene. Året etter åpnet han *Seminarium Scholasticum* i Trondheim, en skole for misjonærer. Trommer ble samlet inn eller ødelagt, i hundrevis. Mange av dem ble sendt til København og brant opp der i den store bybrannen i 1728. Mellom 70 og 80 gamle trommer er bevart i dag, de fleste på museer langt fra Sápmi.`,

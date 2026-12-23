@@ -1,4 +1,4 @@
-/* Matte 8, kapittel 4: Overflate og volum. Tegnesakene og tallene i rammen står i matte-9.js. */
+/* Matte 9, kapittel 4: Overflate og volum. Tegnesakene og tallene i rammen står i matte-9.js. */
 {
 const { D, K, n1, tx, L, R, C, P, svg, inni, maal, graf, geo, linje, intervall, felt, stang, NM, kart, kompass, stiplet, ROM, rom, boks, prikker, tregren, venn, akse, kurve, bilag, dobbel, maskin, kode, ark, tabell, stolper, O, abc, svar } = BOKER["matte-9"].hj;
 // Terning med linjer fra midten til hjørnene: seks pyramider
@@ -183,6 +183,10 @@ BOKER["matte-9"].mer = [...(BOKER["matte-9"].mer || []), () => [
         D`Halvkulene har radius 0,6 m og tar 0,6 m hver av lengden. Sylinderen er $4,2-1,2=3,0$ m lang.`,
         D`To halvkuler er én kule. $V=\pi\cdot 0,6^2\cdot 3+\frac{4}{3}\pi\cdot 0,6^3=1,08\pi+0,288\pi=1,368\pi\approx 4,30$ m³, altså omtrent 4300 liter.`,
         D`Overflaten: $2\pi\cdot 0,6\cdot 3+4\pi\cdot 0,6^2=3,6\pi+1,44\pi=5,04\pi\approx 15,8$ m². Sirklene mellom delene er ikke med, for de er ikke på utsiden.`] },
+      { eks: D`En iskule med radius 3,0 cm ligger på et kjeks som er en kjegle med samme radius og høyde 12 cm. Isen smelter. Renner det over? (Kjekset er tett, og vi regner ikke med at isen krymper.)`, f: rom([ROM.kule(3, { k: 11, t: ["3,0 cm"] }), ROM.kjegle(3, 12, { k: 11, t: ["3,0 cm", "12 cm"] })], { maks: 330, alt: "En kule med radius 3 cm og en kjegle med radius 3 cm og høyde 12 cm" }), los: [
+        D`Kula: $\frac{4}{3}\pi\cdot 3^3=36\pi\approx 113$ cm³.`,
+        D`Kjegla: $\frac{\pi\cdot 3^2\cdot 12}{3}=36\pi$. Den blir *akkurat* full.`,
+        D`Er det tilfeldig? Sett volumene like: $\frac{4}{3}\pi r^3=\frac{1}{3}\pi r^2h$. Del på $\frac{1}{3}\pi r^2$ på begge sider, og du får $h=4r$. Er kjekset fire ganger så høyt som radien, passer det alltid. Ekte is inneholder mye luft, så den fyller mindre.`] },
       D`### Protokollen, linje 4
       Juryen sier: *Tjuetre pøser er umulig i en så liten båt.*
 

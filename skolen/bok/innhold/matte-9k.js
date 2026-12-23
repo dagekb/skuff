@@ -1,4 +1,4 @@
-/* Matte 8, kapittel 11: Funksjoner på vei mot 10. trinn. Tegnesakene og tallene i rammen står i matte-9.js. */
+/* Matte 9, kapittel 11: Funksjoner på vei mot 10. trinn. Tegnesakene og tallene i rammen står i matte-9.js. */
 {
 const { D, K, n1, tx, L, R, C, P, svg, inni, maal, graf, geo, linje, intervall, felt, stang, NM, kart, kompass, stiplet, ROM, rom, boks, prikker, tregren, venn, akse, kurve, bilag, dobbel, maskin, kode, ark, tabell, stolper, O, abc, svar } = BOKER["matte-9"].hj;
 // Papiravis en gjennomsnittsdag, prosent, 2016-2025. Kilde: SSB, tabell 11556
@@ -31,7 +31,7 @@ BOKER["matte-9"].mer = [...(BOKER["matte-9"].mer || []), () => [
         D`C: Verken forholdene (3,5 og 2,6) eller produktene (14 og 65) er like. Ingen av delene. Det er likevel et mønster: $y$ øker med 6 når $x$ øker med 3.`] },
       D`Konstanten $k$ har alltid en betydning, og enheten forteller hvilken. I $y=1,852x$ er $k$ antall kilometer per nautisk mil. I $x\cdot y=24$ er $k$ distansen: knop ganger timer blir nautiske mil.
 
-      ### Bare to punkter er for lite
+      ### To tall er for lite
       Pass på at du ikke bestemmer deg for fort. Koster 2 boller 50 kr og 3 boller 75 kr, *kan* prisen være proporsjonal. Men kanskje får du ti for 200. Har du bare to tall, finnes det mange regler som passer til begge. Derfor bør du regne ut forholdet eller produktet for minst tre par, og helst vite hvorfor sammenhengen må være slik.
 
       ### Fart og tid lurer oss
@@ -65,7 +65,7 @@ BOKER["matte-9"].mer = [...(BOKER["matte-9"].mer || []), () => [
       - To linjer med samme $a$ er **parallelle**.
       - En loddrett linje har ikke noe stigningstall, for da måtte du delt på 0.`,
       D`### Fra to punkter til formel
-      To punkter er nok til å bestemme en rett linje, for det går bare én linje gjennom dem. Først finner du $a$ med trappa. Da vet du hvor bratt linja er, men ikke hvor høyt den ligger. Det er uendelig mange parallelle linjer å velge mellom, og du må finne den ene som går gjennom punktene dine. Derfor setter du inn et av punktene og finner $b$.`,
+      To punkter er nok til å bestemme en rett linje, for det går bare én linje gjennom dem. Først finner du $a$ med trappa. Da vet du hvor bratt linja er, men ikke hvor høyt den ligger. Det er uendelig mange parallelle linjer å velge mellom, og du må finne den ene som går gjennom punktene dine. Derfor setter du inn et av punktene og finner $b$. Det spiller ingen rolle hvilket av dem du velger. Ta det som gir de enkleste tallene, og bruk det andre til å kontrollere.`,
       { eks: D`Finn formelen for linja gjennom $(2,3)$ og $(6,11)$.`, los: [
         D`$a=\frac{11-3}{6-2}=\frac{8}{4}=2$. Da er $y=2x+b$.`,
         D`Bruk det ene punktet til å finne $b$: $3=2\cdot 2+b$, så $b=-1$.`,
@@ -74,7 +74,7 @@ BOKER["matte-9"].mer = [...(BOKER["matte-9"].mer || []), () => [
         D`Pass på fortegnene: $a=\frac{-4-8}{3-(-1)}=\frac{-12}{4}=-3$.`,
         D`$8=-3\cdot (-1)+b$ gir $8=3+b$ og $b=5$. $y=-3x+5$.`,
         D`Kontroll: $-3\cdot 3+5=-4$.`] },
-      D`Et veiskilt som sier 8 %, oppgir også et stigningstall. Veien stiger 8 meter for hver 100 meter du kommer fram målt vannrett, så $a=0,08$. En bakke på 100 % er altså ikke loddrett. Den stiger én meter for hver meter, og det er 45°. Det er like bratt som en stige mot et tak, og ingen vanlig vei er i nærheten av det.`,
+      D`Et veiskilt som sier 8 %, oppgir også et stigningstall. Veien stiger 8 meter for hver 100 meter du kommer fram målt vannrett, så $a=0,08$. En bakke på 100 % er altså ikke loddrett. Den stiger én meter for hver meter, og det er 45°. Det er brattere enn de fleste trapper, og ingen vanlig vei er i nærheten av det. På et skilt med 8 % er vinkelen under 5 grader.`,
       { feil: D`$(1,2)$ og $(4,8)$ gir $a=\frac{4-1}{8-2}=\frac{1}{2}$.`, rett: D`Brøken er snudd. $y$ skal øverst: $\frac{8-2}{4-1}=2$. Tenk *opp* delt på *bort*. Og begynn med det samme punktet oppe og nede.` }
     ], oppg: [
       O(1, D`Hva er stigningstall og konstantledd? a) $y=3x-4$ b) $y=2-x$ c) $y=5$`, D`a) 3 og −4 b) −1 og 2 c) 0 og 5`),
@@ -100,7 +100,7 @@ BOKER["matte-9"].mer = [...(BOKER["matte-9"].mer || []), () => [
       D`### Hvor langt rekker modellen?
       I 2030 er $x=14$. Modellen gir $-2,6\cdot 14+35,2=-1,2$ prosent. En negativ andel lesere finnes ikke. Et sted på veien må kurven flate ut, og se på de to siste punktene: Det kan hende at den alt har begynt. Noen kommer kanskje til å lese papiravis så lenge det finnes en.
 
-      Å regne *mellom* målingene er som regel trygt. Å regne *utenfor* dem er å tippe at alt fortsetter som før. Jo lenger ut du går, desto dårligere er grunnen under deg.`,
+      Å regne *mellom* målingene er som regel trygt. Å regne *utenfor* dem er å tippe at alt fortsetter som før. Jo lenger ut du går, desto dårligere er grunnen under deg. Skriv derfor alltid ned hvor modellen kommer fra, og hvor langt du mener at den holder.`,
       { regel: D`1. Bestem hva $x$ og $y$ er, med enheter.
         2. Finn $a$ og $b$ fra situasjonen eller fra to punkter.
         3. Prøv modellen på et tall du ikke har brukt.

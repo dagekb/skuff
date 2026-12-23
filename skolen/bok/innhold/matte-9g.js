@@ -1,4 +1,4 @@
-/* Matte 8, kapittel 7: Statistikk i mediene. Tegnesakene og tallene i rammen står i matte-9.js. */
+/* Matte 9, kapittel 7: Statistikk i mediene. Tegnesakene og tallene i rammen står i matte-9.js. */
 {
 const { D, K, n1, tx, L, R, C, P, svg, inni, maal, graf, geo, linje, intervall, felt, stang, NM, kart, kompass, stiplet, ROM, rom, boks, prikker, tregren, venn, akse, kurve, bilag, dobbel, maskin, kode, ark, tabell, stolper, O, abc, svar } = BOKER["matte-9"].hj;
 // En befolkning på 96, der en tredel er røde og bor til høyre. valg: plassene som er spurt

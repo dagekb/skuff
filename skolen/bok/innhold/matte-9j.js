@@ -1,4 +1,4 @@
-/* Matte 8, kapittel 10: Algebra på vei mot 10. trinn. Tegnesakene og tallene i rammen står i matte-9.js. */
+/* Matte 9, kapittel 10: Algebra på vei mot 10. trinn. Tegnesakene og tallene i rammen står i matte-9.js. */
 {
 const { D, K, n1, tx, L, R, C, P, svg, inni, maal, graf, geo, linje, intervall, felt, stang, NM, kart, kompass, stiplet, ROM, rom, boks, prikker, tregren, venn, akse, kurve, bilag, dobbel, maskin, kode, ark, tabell, stolper, O, abc, svar } = BOKER["matte-9"].hj;
 // Konjugatsetningen: et kvadrat uten hjørnet, klippet og lagt om til et rektangel
@@ -93,7 +93,7 @@ BOKER["matte-9"].mer = [...(BOKER["matte-9"].mer || []), () => [
       For $n=9$ får du $9\cdot 10=90$, altså $95^2=9025$. Slik er det med mange knep i hoderegning. De ser ut som magi helt til noen skriver dem med bokstaver. Da ser du ikke bare *at* knepet virker, men også når det slutter å virke.
 
       ### Kjenn dem igjen baklengs
-      Er $x^2+10x+25$ et kvadrat? Se på endene: $x^2$ er $x$ i andre, og 25 er 5 i andre. Kontroller så midten: $2\cdot x\cdot 5=10x$. Den stemmer med leddet i midten, så uttrykket er $(x+5)^2$. Med $x^2+12x+25$ stemmer ikke midten, og da er det ikke et kvadrat, selv om endene ser riktige ut. Kontroller derfor alltid midten. Det er den folk glemmer begge veier, både når de ganger ut, og når de skal tilbake igjen.`,
+      Er $x^2+10x+25$ et kvadrat? Se på endene: $x^2$ er $x$ i andre, og 25 er 5 i andre. Kontroller så midten: $2\cdot x\cdot 5=10x$. Den stemmer med leddet i midten, så uttrykket kan skrives som $(x+5)^2$. Med $x^2+12x+25$ stemmer ikke midten, og da er det ikke et kvadrat, selv om endene ser riktige ut. Kontroller derfor alltid midten. Det er den folk glemmer begge veier, både når de ganger ut, og når de skal tilbake igjen.`,
       { eks: D`Bevis Pytagoras uten å flytte på noe. Fire like rettvinklede trekanter med katetene $a$ og $b$ ligger i hjørnene av et kvadrat med side $a+b$. Midt i ligger $c^2$.`, f: BEV(), los: [
         D`Hele kvadratet regnet på én måte: $(a+b)^2=a^2+2ab+b^2$.`,
         D`På en annen måte: $c^2+4\cdot \frac{ab}{2}=c^2+2ab$.`,

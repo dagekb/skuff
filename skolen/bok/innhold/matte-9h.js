@@ -1,4 +1,4 @@
-/* Matte 8, kapittel 8: Sannsynlighet. Tegnesakene og tallene i rammen står i matte-9.js. */
+/* Matte 9, kapittel 8: Sannsynlighet. Tegnesakene og tallene i rammen står i matte-9.js. */
 {
 const { D, K, n1, tx, L, R, C, P, svg, inni, maal, graf, geo, linje, intervall, felt, stang, NM, kart, kompass, stiplet, ROM, rom, boks, prikker, tregren, venn, akse, kurve, bilag, dobbel, maskin, kode, ark, tabell, stolper, O, abc, svar } = BOKER["matte-9"].hj;
 // Tre kjøringer av 600 terningkast, laget i Python (random.seed 5, 4 og 2): [kast, andel seksere]
@@ -9,6 +9,7 @@ const HJUL = l => { const c = 100, r = 90, p = (a, q = r) => `${n1(c + q * Math.
 // Signalflagg: tre plasser med antall valg
 const FLAGG = () => { const F0 = [["rod", "5"], ["gul", "4"], ["bla", "3"]]; let u = L(20, 14, 340, 14, { b: 2.4 }); F0.forEach(([f, t], i) => { const x = 34 + i * 106; u += P(`M${x} 14h64v44h-64z`, f, { o: .5, w: 2 }) + tx(x + 32, 82, t + " valg", { s: 16 }) + (i < 2 ? tx(x + 85, 44, "·", { s: 26 }) : ""); }); return svg(360, 92, u, "Tre flagg på rad: 5 valg, 4 valg og 3 valg", 380); };
 const HAND = n => { const c = 92, r = 70, p = i => [c + r * Math.sin(2 * Math.PI * i / n), c - r * Math.cos(2 * Math.PI * i / n)]; let u = ""; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) u += L(...p(i), ...p(j), { f: "bla", b: 1.8 }); for (let i = 0; i < n; i++) u += C(...p(i), 13, "oransje", { k: "oransje" }) + F.tx(p(i)[0], p(i)[1] + 6, "ABCDEFGH"[i], { s: 16 }); return svg(184, 184, u, n + " personer med en strek mellom hvert par", 200); };
+const KORT = () => { const h = (x, n, f1, f2, t1, t2) => tx(x + 47, 16, n, { s: 15 }) + [[0, f1, t1], [50, f2, t2]].map(([d, f, t]) => R(x + d, 26, 44, 62, f === "hvit" ? "var(--kort)" : f, { o: f === "hvit" ? 1 : .5, w: 2, r: 4 }) + tx(x + d + 22, 63, t, { s: 16 })).join(""); return svg(400, 96, h(14, "kort A", "rod", "rod", "A1", "A2") + h(152, "kort B", "hvit", "hvit", "B1", "B2") + h(290, "kort C", "rod", "hvit", "C1", "C2"), "For- og bakside av tre kort: A er rødt på begge sider, B er hvitt på begge sider, C er rødt på den ene og hvitt på den andre", 420); };
 BOKER["matte-9"].mer = [...(BOKER["matte-9"].mer || []), () => [
 { navn: "Sannsynlighet", laer: [
     "Regne ut sannsynligheter i spill, også når utfallene ikke er like sannsynlige",
@@ -191,6 +192,11 @@ BOKER["matte-9"].mer = [...(BOKER["matte-9"].mer || []), () => [
         D`Uten tilbakelegging: $\frac{15}{25}\cdot \frac{14}{24}=\frac{210}{600}=0,35$.`,
         D`Ingen: $\frac{10}{25}\cdot \frac{9}{24}=\frac{90}{600}=0,15$. Minst én: $1-0,15=0,85$.`,
         D`Kontroll ved å telle par: $\frac{15\cdot 14}{2}=105$ av $\frac{25\cdot 24}{2}=300$. $\frac{105}{300}=0,35$.`] },
+      { eks: D`I en hatt ligger tre kort. Ett er rødt på begge sider, ett er hvitt på begge sider, og ett er rødt på den ene og hvitt på den andre. Du trekker et kort og legger det på bordet uten å se på baksiden. Forsiden er rød. Hva er sannsynligheten for at baksiden også er rød?`, f: KORT(), los: [
+        D`De fleste svarer $\frac{1}{2}$: Det må være det røde eller det blandede kortet. Men de to er ikke like sannsynlige lenger.`,
+        D`Tell *sider* i stedet for kort. Det er seks sider, og alle er like sannsynlige. Tre av dem er røde: A1, A2 og C1.`,
+        D`Bak A1 er det rødt, bak A2 er det rødt, og bak C1 er det hvitt. Sannsynligheten er $\frac{2}{3}$.`,
+        D`Er du i tvil, lager du kortene og prøver 60 ganger. Tell bare med de gangene forsiden er rød.`] },
       D`### Protokollen, linje 8
       Leserbrevet sier: *Det var ikke skodde 20. juni, for vinden var nordvestlig.*
 

@@ -25,12 +25,12 @@ I byane er natta likevel sjeldan heilt mørk. Lys frå gatelykter, skilt og vind
 
 Vil du prøve, må du gi auga om lag tjue minutt til å venje seg til mørket. Eitt blikk på telefonen er nok til at dei må byrje på nytt.`);
 
-// Oversikten i sammendraget: alle mønstrene fra kapitlet samlet på én side
+// Oversikten i sammendraget: alle mønstrene fra kapitlet samlet på én side. Høyst fire kolonner, så den får plass på mobil
 const OVERSIKT = `<div style="width:100%;max-height:none">${[
   ["Pronomen", [["", "Den som gjør noe", "Den det gjelder", "Den som eier"], ["jeg", "eg", "meg", "min"], ["han", "han", "han", "hans"], ["hun", "ho", "henne / ho", "hennar"], ["vi", "vi / me", "oss", "vår"], ["dere", "de / dokker", "dykk / dokker", "dykkar / dokkar"], ["de", "dei", "dei", "deira"]]],
-  ["Substantiv", [["", "Entall", "Bestemt", "Flertall", "Bestemt"], ["hankjønn", "ein buss", "bussen", "bussar", "bussane"], ["hunkjønn", "ei jakke", "jakka", "jakker", "jakkene"], ["ord på *-ing*", "ei melding", "meldinga", "meldingar", "meldingane"], ["intetkjønn", "eit brev", "brevet", "brev", "breva"]]],
-  ["Verb", [["", "Infinitiv", "Nå", "I går", "Har …"], ["a-verb", "å opne", "opnar", "opna", "opna"], ["e-verb", "å kjøpe", "kjøper", "kjøpte", "kjøpt"], ["e-verb", "å køyre", "køyrer", "køyrde", "køyrt"], ["j-verb", "å spørje", "spør", "spurde", "spurt"], ["sterkt", "å skrive", "skriv", "skreiv", "skrive"]]]
-].map(([navn, rader]) => `<h5 style="margin:.9em 0 .3em">${navn}</h5><table class="b-tab" style="width:100%;margin:0;table-layout:fixed">${rader.map((r, i) => `<tr>${r.map((c, j) => i ? `<td>${T(j ? nn(c) : c)}</td>` : `<th>${T(c)}</th>`).join("")}</tr>`).join("")}</table>`).join("")}</div>`;
+  ["Substantiv", [["Én", "Den, det", "Flere", "Alle de"], ["ein buss", "bussen", "bussar", "bussane"], ["ei jakke", "jakka", "jakker", "jakkene"], ["ei øving", "øvinga", "øvingar", "øvingane"], ["eit brev", "brevet", "brev", "breva"]]],
+  ["Verb", [["Infinitiv", "Nå", "I går", "Har …"], ["å opne", "opnar", "opna", "opna"], ["å kjøpe", "kjøper", "kjøpte", "kjøpt"], ["å køyre", "køyrer", "køyrde", "køyrt"], ["å spørje", "spør", "spurde", "spurt"], ["å skrive", "skriv", "skreiv", "skrive"]]]
+].map(([navn, rader], n) => `<h5 style="margin:.9em 0 .3em">${navn}</h5><table class="b-tab" style="width:100%;margin:0;font-size:.86em;table-layout:fixed">${rader.map((r, i) => `<tr>${r.map((c, j) => i ? `<td style="padding-right:${j < 3 ? .3 : 0}em">${T(n || j ? nn(c) : c)}</td>` : `<th style="padding-right:${j < 3 ? .3 : 0}em">${T(c)}</th>`).join("")}</tr>`).join("")}</table>`).join("")}</div>`;
 
 const GLOYMT = nn(`28 hanskar. 31 vottar. Ingen av dei er like.
 11 paraplyar.

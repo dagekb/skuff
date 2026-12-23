@@ -137,7 +137,7 @@ Det så ut som et råd fra en venn. Men Linnea har 64 000 følgere, og Hopp er e
 ### Loven
 
 I Norge skal reklame se ut som reklame. **Markedsføringsloven** sier at det tydelig skal gå fram at noe er markedsføring. Er det gjemt, kalles det **skjult reklame**, og det er forbudt. **Forbrukertilsynet** passer på loven. De råder folk til å skrive *reklame* eller *annonse* tydelig og helt først. Ord som *sponset*, *samarbeid*, *ad* eller *gifted* er for uklare, sier de, og det er ikke nok at det står etter «vis mer».`,
-      { tab: [["Dette ser du", "Kalles", "Hvem snakker?"], ["En sak skrevet av en journalist", "redaksjonelt innhold", "avisa"], ["En boks merket «Annonse»", "annonse", "bedriften"], ["En tekst som ligner en artikkel, merket «Annonsørinnhold»", "innholdsmarkedsføring", "bedriften"], ["Et «råd» med betaling i bakgrunnen, uten tydelig merking", "skjult reklame", "det skal du ikke merke"]] },
+      { tab: [["Dette ser du", "Kalles", "Hvem snakker?"], ["En sak skrevet av en journalist", "redaksjonelt innhold", "avisa"], ["En boks merket «Annonse»", "annonse", "bedriften"], ["En tekst som ligner en artikkel, merket «Annonsør\u00adinnhold»", "innholds\u00admarkeds\u00adføring", "bedriften"], ["Et «råd» med betaling i bakgrunnen, uten tydelig merking", "skjult reklame", "det skal du ikke merke"]] },
       `### Hvorfor det virker
 
 Reklame bruker de samme grepene som andre tekster som skal overbevise. Her er noen du vil kjenne igjen:

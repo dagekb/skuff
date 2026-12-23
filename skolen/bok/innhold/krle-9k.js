@@ -179,7 +179,7 @@ return [
     { f: poding(), t: "Poding. Slik er epletrær blitt flyttet fra hage til hage i over to tusen år." },
     { les: "Kvittering nr. 12", av: "Skrevet i låneboka, den siste linja 15. juni 2027", tekst: `**9. februar.** Treet er felt. Det sov. Vi skar 40 kvister først og la dem i kjøleskapet på skolekjøkkenet, i fuktig avispapir, merket «Ikke pålegg». Magne saget. Aud sto med lua i hånda. Kacper sa at det var støv i lufta.
 
-**6. mai.** Vi har podet tolv, for man vet aldri hvor mange som klarer seg. Vi har tatt vare på en skive av stammen også. Ronja teller 27 ringer. Aud sier at det var ett år da hun kjøpte det.
+**5. mai.** Vi har podet tolv, for man vet aldri hvor mange som klarer seg. Vi har tatt vare på en skive av stammen også. Ronja teller 27 ringer. Aud sier at det var ett år da hun kjøpte det.
 
 **15. juni.** Vi har telt. Ni av tolv har slått ut. De er til Nila, Hanh, Unni, Grete, Jeanette, Kristoffer, Øyvind og Mikael, og Risten, som sier at Karasjok ikke er noe epleland, men at det skal få prøve seg i en bøtte på trappa. Det niende står i skolegården, ved siden av rampa. Det er 38 centimeter høyt. Aud ville ikke ha noe. «Gi det til noen som rekker å se det», sa hun.
 
