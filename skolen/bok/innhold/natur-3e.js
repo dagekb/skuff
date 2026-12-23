@@ -12,7 +12,6 @@ const skritt = () => fig(1000, 230, `<rect width="1000" height="230" fill="#f3f7
 // Tråder i gresset til kamuflasjejakten
 const traader = () => { let q = 7; const t = () => (q = (q * 73 + 41) % 997) / 997; return fig(1000, 300, `<rect width="1000" height="300" fill="#8cc06a"/>` + [...Array(190)].map(() => { const x = t() * 1000, y = 20 + t() * 280, h = 18 + t() * 26, k = t() * 16 - 8; return strek(`M${rd(x)} ${rd(y)}q${rd(k / 2)} ${rd(-h / 2)} ${rd(k)} ${rd(-h)}`, t() > .5 ? "#5e9a45" : "#74ad55", 4); }).join("") + [...Array(18)].map((_, i) => { const x = 40 + t() * 900, y = 30 + t() * 230; return strek(`M${rd(x)} ${rd(y)}q14 -16 28 0t28 0`, ["#e24b3b", "#5a9443", "#ffd23f"][i % 3], 6); }).join(""), "Røde, gule og grønne tråder ligger i gresset. De grønne er vanskelige å se.", 1000); };
 return { passer, rekka, skritt, traader, paki, doru }; };
-BOKER["natur-3"].b5 = BIT;
 BOKER["natur-3"].mer = [...(BOKER["natur-3"].mer || []), () => { const V = BOKER["natur-3"].v(), { bilde5, skjema, ruter, d } = V, B = BIT(); return [
 { navn: "Dyr nå og for lenge siden", f: bilde5(),
   laer: ["hvordan dyr og planter er tilpasset stedet de lever", "hva dyr trenger for å ha det godt hos mennesker", "hva fossiler forteller om dyr som levde før", "hvorfor noen arter dør ut, og hva vi kan gjøre"],
@@ -27,7 +26,7 @@ BOKER["natur-3"].mer = [...(BOKER["natur-3"].mer || []), () => { const V = BOKER
     { f: B.passer(), stor: true, t: "En spekkhogger på jobb. Nesten alt på kroppen passer til et liv i havet." },
     "Hvorfor er spekkhoggeren mørk oppå og lys under? Sett ovenfra er havet mørkt, og da forsvinner den mørke ryggen. Sett nedenfra er vannet lyst, og da forsvinner den lyse buken. Å gå i ett med omgivelsene heter **kamuflasje**.",
     "### Vinteren har tre løsninger\nI Norge er vinteren den vanskeligste tida. Dyra klarer den på hver sin måte.",
-    { tab: [["Løsning", "Hvem?", "Hvordan?"], ["**Sove**", "pinnsvin, hoggorm, flaggermus", "Går i dvale. Kroppen bruker nesten ikke energi."], ["**Reise**", "svale, gjøk, linerle", "Flyr dit det finnes insekter."], ["**Bli**", "hare, rype, elg, fjellrev", "Tykk pels eller fjær, og ofte hvit farge."]] },
+    { tab: [["Løsning", "Hvem?", "Hvordan?"], ["**Sove**", "pinnsvin, hoggorm, flaggermus", "Går i dvale. Kroppen bruker nesten ikke energi."], ["**Reise**", "svale, gjøk, linerle", "Flyr dit det finnes insekter."], ["**Bli**", "hare, rype, elg, fjellrev", "Tykk pels eller tette fjær. Noen blir hvite."]] },
     { f: F.bilde("tilpasning", { navn: true, anim: false }), t: "Haren om sommeren og om vinteren. De store bakføttene virker som truger." },
     "### Nebb er verktøy\nEt nebb forteller hva fuglen spiser. Dompapen knuser frø. Storspoven stikker det lange nebbet dypt i myra. Ørnen river kjøtt.",
     { f: F.bilde("nebb", { navn: true, anim: false }), stor: true },
@@ -38,7 +37,7 @@ BOKER["natur-3"].mer = [...(BOKER["natur-3"].mer || []), () => { const V = BOKER
   ], oppg: [
     { grad: 1, sp: "Hvem har denne tilpasningen? Velg mellom elg, mus, spekkhogger og pinnsvin.\na) pigger på ryggen\nb) lange bein som passer i dyp snø\nc) et tykt lag med spekk\nd) så liten kropp at den kommer inn i de trangeste hullene", svar: "a) pinnsvin b) elg c) spekkhogger d) mus" },
     { grad: 2, sp: "En fugl har et langt, tynt og bøyd nebb. En annen har et kort og tykt nebb. Hva spiser de, tror du?", linjer: 2, svar: "Den med langt, bøyd nebb henter mark og smådyr dypt nede i myr eller mudder. Den med kort, tykt nebb knuser frø." },
-    { grad: 3, sp: "Hvorfor er dette lurt?\na) Elgen har svært lange bein.\nb) Reven har små ører når den bor på fjellet, og store ører når den bor i ørkenen.", linjer: 3, svar: "a) Den kan gå i dyp snø og nå høyt opp i trærne. b) Mye varme forsvinner gjennom ørene. Små ører holder på varmen på fjellet, og store ører kjøler kroppen i ørkenen." },
+    { grad: 3, sp: "Hvorfor er dette lurt?\na) Elgen har svært lange bein.\nb) Fjellreven har små, runde ører, og ørkenreven har svært store ører.", linjer: 3, svar: "a) Den kan gå i dyp snø og nå høyt opp i trærne. b) Mye varme forsvinner gjennom ørene. Små ører holder på varmen på fjellet, og store ører kjøler kroppen i ørkenen." },
     { grad: 4, sp: "Tenk deg at det slutter å komme snø der haren bor. Hva kan skje med harene de første årene? Hva kan skje etter mange, mange generasjoner?", linjer: 4, svar: "Først blir mange hvite harer spist, fordi de er lette å se på brun bakke. Noen harer er kanskje litt mindre hvite enn de andre. De overlever oftere og får flest unger. Etter mange generasjoner kan de fleste harene være brune hele året. Det kan også hende at det blir svært få harer." },
     { grad: 5, sp: "Finn opp et dyr som kan leve i en kald, helt mørk grotte med en liten bekk. Tegn dyret, gi det et navn, og sett navn på fire tilpasninger. Forklar hva hver av dem er bra for.", f: ruter([""], { h: 400 }), svar: "Se etter: Hvordan finner det fram uten lys (lange følehår, god hørsel, god luktesans)? Hva spiser det? Hvordan holder det varmen? Hvordan slipper det å bli spist? Det trenger ikke øyne eller farger i mørket." }
   ] },
@@ -47,8 +46,8 @@ BOKER["natur-3"].mer = [...(BOKER["natur-3"].mer || []), () => { const V = BOKER
     { regel: "Finner du et skadet, vilt dyr, skal du **ikke ta på det**. Hold avstand, og hent en voksen. Den voksne kan ringe en dyrlege, eller politiet på **02800** når dyret er stort eller påkjørt.", navn: "Skadet dyr" },
     "**Dyrevelferd** betyr at dyr har det godt. Ville dyr klarer seg som oftest best når vi lar dem være i fred. Men dyra som bor *hos* oss, kan ikke gå ut og ordne opp selv. De er helt avhengige av at vi skjønner hva de trenger.",
     "### Fem ting alle dyr trenger\n1. **Mat og vann** som passer til akkurat dem\n2. **Et godt sted å være**, med plass, ly og et tørt sted å hvile\n3. **Hjelp** når de er syke eller skadet\n4. **Å slippe å være redde**\n5. **Å få gjøre det som er naturlig** for dem",
-    { f: F.bilde("dyrehold", { navn: true, anim: false }), stor: true, t: "Finn de fem tingene i hønsehuset. Hva brukes sandbadet og vagla til?" },
     "Høna sover høyt på ei **vagle**, for i naturen sover den i trær, der reven ikke når den. Den **sandbader** for å bli kvitt lus. Den vil skrape i bakken og legge egg i et mørkt reir. Får høna bare mat og vann, har den det ikke godt.",
+    { f: F.bilde("dyrehold", { navn: true, anim: false }), stor: true, t: "Finn de fem tingene i hønsehuset. Hva brukes sandbadet og vagla til?" },
     { feil: "Mange tror at et dyr har det bra så lenge det får mat og vann.", rett: "Dyr kan kjede seg, være redde og føle seg alene. En kanin som sitter alene i et lite bur, får mat nok, men den får ikke løpe, grave, gnage eller ligge inntil en annen kanin. Det trenger den også." },
     "### Dyr er ulike\n**Hester, sauer, kyr og kaniner** er flokkdyr. De vil være sammen med noen av sin egen sort. **Griser** er nysgjerrige og må få rote med trynet. **Katter** vil klatre, klore og gjemme seg. **Hunder** vil være med familien og bruke nesen.",
     "### Kroppen snakker\nDyr kan ikke si fra med ord. Du må se på hele kroppen.",

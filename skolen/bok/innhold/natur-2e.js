@@ -1,6 +1,6 @@
 /* Naturfag 2, kapittel 5: mars. Leker med sansene, bakterier og virus, kroppen som borg. Vannet i Plaskomaten lukter, så nummer 4 må kunne vaskes. */
 BOKER["natur-2"].mer = [...(BOKER["natur-2"].mer || []), () => {
-const { S, P, C, E, R, G, TX, EM, N, fig, klipp, scene, ark, person, selma, sol, sky, bolge, FOLK, hode, hodet, ho, vi, midt, d, dyr, plante, bilde, ut, pil, merk, skilt, lys, farget, tust, draape, lupen, potte, flaska, glasset, plaskomat, drivhus, loggside, kort, strek, kasser, jn, felt, telletabell, soyle, ramme } = BOKER["natur-2"].v();
+const { lapper, dings, S, P, C, E, R, G, TX, EM, N, fig, klipp, scene, ark, person, selma, sol, sky, bolge, FOLK, hode, hodet, ho, vi, midt, d, dyr, plante, bilde, ut, pil, merk, skilt, lys, farget, tust, draape, lupen, potte, flaska, glasset, plaskomat, drivhus, loggside, kort, strek, kasser, jn, felt, telletabell, soyle, ramme } = BOKER["natur-2"].v();
 /* ---------- Tegninger ---------- */
 const virus = (x, y, s = 1, f = "#e2604e", munn = true) => G(x, y, s, [...Array(10)].map((_, i) => { const v = i * Math.PI / 5; return farget(`M${rd(20 * Math.cos(v))} ${rd(20 * Math.sin(v))}L${rd(30 * Math.cos(v))} ${rd(30 * Math.sin(v))}`, S, 3.4) + C(31 * Math.cos(v), 31 * Math.sin(v), 4.6, f, 2); }).join("") + C(0, 0, 21, f, 2.8) + (munn ? C(-7, -4, 3, S, 0) + C(7, -4, 3, S, 0) + farget("M-7 8Q0 3 7 8", S, 2.4) : ""));
 const bakterie = (x, y, s = 1, f = "#7fc46a", v = 0, glad = true) => `<g transform="translate(${x} ${y}) rotate(${v}) scale(${s})">` + farget("M30 0q8 -8 14 0t14 0t14 0", S, 2.6) + R(-34, -16, 66, 32, f, 16, 2.8) + C(-20, -3, 3, S, 0) + C(-6, -3, 3, S, 0) + farget(glad ? "M-19 5Q-13 11 -7 5" : "M-19 8Q-13 3 -7 8", S, 2.2) + "</g>";
@@ -29,7 +29,7 @@ return [
     "**Mars.** Det drypper fra taket. Snøen er grå og blaut. Sola varmer mer for hver dag, og inne i drivhuset skjer det noe: Små, grønne spirer stikker opp av jorda!",
     "For to uker siden hentet barna Plaskomaten ned fra hylla og fylte den med vann. Så glemte de den i sola. Nå lukter Una på vannet. «ÆSJ!» Det er grønt og stinker.",
     "Noe lever i vannet. Noe så lite at ingen kan se det. Dette kapitlet handler om hvordan kroppen din merker verden, og hvordan den passer på seg selv.",
-    { gjor: "Les av termometrene, og tell pottene med spirer og planter i.", navn: "Loggboka", f: loggside(4), bred: true }
+    { gjor: "Les av termometrene, og tell pottene **på benken** som har noe grønt i seg.", navn: "Loggboka", f: loggside(4), bred: true }
   ],
   del: [
   { navn: "Lek med sansene", ferd: ["nf2-sansebruk"], km: "KM13813 KM13806", antall: [0, 1, 1, 1, 1], inn: [
@@ -38,30 +38,30 @@ return [
     { f: hjernen(), t: "Øynene ser, men hjernen forstår." },
     "Tunga kjenner fem smaker: **søtt**, **surt**, **salt**, **bittert** og **umami**. Umami er den gode smaken i ost, kjøtt og sopp.",
     { gjor: "**Mysterieposen.** En voksen legger tre ting i hver sin tøypose, for eksempel en stein, en kongle og en skje. Først rister du på posen og lytter. Så kjenner du utenpå. Så stikker du hånda ned. Når ble du sikker? Forskere bruker flere sanser, for da blir svaret sikrere." },
-    { gjor: "**Blindløypa.** Bind et tau mellom fire eller fem trær. Heng små ting på tauet: en kvast gran, en myk ullklut, noe som lukter godt. Gå langs tauet med bind for øynene, og en venn ved siden av. Hva la du merke til som du aldri ser ellers?" },
+    { gjor: "**Blindløypa.** Bind et tau mellom fire eller fem trær. Heng små ting på tauet: en kvast gran, en myk ullklut, noe som lukter godt. Gå langs tauet med bind for øynene, og en venn ved siden av. Hva la du merke til som du aldri ser ellers? Ta ned tauet når dere er ferdige." },
     { gjor: "**Bokstelefon.** Lag hull i bunnen av to plastbegre. Tre ei snor på fem meter gjennom, og knyt en knute på innsiden. Stram snora. En hvisker, og en lytter. Lyden går gjennom snora! Hva skjer når snora er slapp?", f: boks(), bred: true },
     "### Sansene kan bli lurt\nSe på tegningen. Hvilken strek er lengst, A eller B? Hvilken rød sirkel er størst, C eller D? Gjett først. Mål så med linjal.",
     { f: lurebilder(), t: "Stoler du på øynene dine?" },
-    "De er like lange og like store! Hjernen gjetter hele tida, og av og til gjetter den feil. Derfor bruker forskere linjal, vekt og termometer. En måler lar seg ikke lure.",
+    "De er like lange og like store! Hjernen gjetter hele tida, og av og til gjetter den feil. Derfor bruker forskere linjal, vekt og termometer. Linjalen blir ikke lurt av piler og sirkler.",
     { regel: "Lukt forsiktig på ting du ikke kjenner. Smak bare når en voksen sier at det er greit. Høy lyd og sterk sol kan skade ører og øyne." }
   ], oppg: [
     { grad: 1, sp: "Hvilken sans bruker du mest? Tegn strek.", f: strek([["t@se på\nen film", "👁️"], ["t@kjenne om\nputa er myk", "🖐️"], ["t@høre\nfugler", "👂"], ["t@lukte\npå mat", "👃"]], [2, 3, 0, 1], { h: 380, s: 30 }), svar: "Film: øynene. Puta: huden. Fugler: ørene. Mat: nesa." },
     { grad: 1, sp: "Sett kryss for tingene du kan bruke nesa til.", f: kort([["🧦", "sure sokker"], ["🌈", "regnbue"], ["🌹", "ei rose"], ["🎵", "musikk"]], { rute: true, h: 260 }), svar: "Sure sokker og ei rose. Regnbuen ser du, og musikk hører du." },
-    { grad: 2, sp: "Hvilken smak er det? Skriv **søtt**, **surt**, **salt** eller **bittert**.\n\na) sitron\n\nb) honning\n\nc) potetgull\n\nd) grapefrukt", svar: "a) surt, b) søtt, c) salt, d) bittert (og litt surt)" },
+    { grad: 2, sp: "Hvilken smak er det? Skriv **søtt**, **surt**, **salt** eller **bittert**.\n\na) sitron\n\nb) honning\n\nc) potetgull\n\nd) svart kaffe", svar: "a) surt, b) søtt, c) salt, d) bittert" },
     { grad: 3, sp: "Gå ut og stå stille i ett minutt. Skriv én ting for hver sans du bruker.", linjer: 4, svar: "For eksempel: Jeg ser ei skjære. Jeg hører en bil. Jeg lukter våt jord. Jeg kjenner vind på kinnet." },
     { grad: 4, sp: "Stå på ett bein i 20 sekunder. Prøv så med øynene lukket. Hva var vanskeligst? Hva forteller det deg om synet?", linjer: 2, svar: "Det er vanskeligst med øynene lukket. Øynene hjelper oss med å holde balansen." },
     { grad: 5, sp: "Lag en egen sanselek for to. Skriv reglene, og prøv den. Hva måtte du endre?", linjer: 4, svar: "For eksempel: En gjemmer en klokke som tikker. Den andre skal finne den med ørene. Vi måtte ha det helt stille i rommet." }
   ] },
   { navn: "Bakterier og virus", ferd: ["nf2-bakterier"], km: "KM13814", antall: 1, inn: [
-    "Hva var det som stinket i Plaskomaten? Det var **bakterier**. De er små, levende vesener. De er så små at tusen av dem kan stå på rekke på en millimeter! I det gamle vannet hadde de spist og blitt flere og flere.",
+    "Hva var det som stinket i Plaskomaten? Det grønne var **alger**, som er bitte små og liker sol. Lukta kom fra **bakterier**. Det er også små, levende vesener. De er så små at tusen av dem kan stå på rekke på en millimeter! I det gamle vannet spiste de og ble flere og flere.",
     "Mira skrubber plastglasset med såpe og varmt vann. Hun bytter tråden også. **Plaskomat nummer 4** kan tas fra hverandre og vaskes. Det skal den bli en gang i uka.",
     { f: scene(1000, 270, `<rect width="1000" height="270" fill="#f4f6e8"/>` + [[120, 90, 1.3, "#7fc46a", 12], [330, 180, 1.2, "#8ec9e8", -20], [520, 84, 1.1, "#e0b04a", 8]].map(([x, y, s, f, v]) => bakterie(x, y, s, f, v)).join("") + virus(760, 110, 1.4) + virus(890, 190, 1, "#c45fb0") + TX(300, 254, "bakterier", { s: 32 }) + TX(820, 254, "virus", { s: 32 }), "Bakterier og virus tegnet svært store"), t: "Slik kan vi tegne bakterier og virus. På ordentlig har de ikke øyne." },
     "Er alle bakterier farlige? Nei! De aller fleste er **ufarlige**, og mange er **nyttige**. Noen lager yoghurt av melk. Noen gjør gamle blader til ny jord. I magen din bor det mange som hjelper deg.",
-    "**Virus** er enda mindre. De må inn i kroppen til noen for å bli flere. Da kan vi bli syke.",
+    "**Virus** er enda mindre. De må inn i noe som lever, for å bli flere. Kommer de inn i oss, kan vi bli syke.",
     { tab: [["Sykdom", "Kommer av", "Slik kan det kjennes"], ["Forkjølelse", "virus", "Nesa renner, og du nyser."], ["Omgangssyke", "virus", "Du kaster opp og er slapp."], ["Vannkopper", "virus", "Du får prikker som klør."], ["Influensa", "virus", "Du får feber og vondt i kroppen."], ["Halsbetennelse", "ofte virus, av og til bakterier", "Det gjør vondt å svelge."]] },
     "### Slik smitter det\nOmar nyser: ATSJO! Små dråper flyr ut. Leo puster dem inn. Omar tar på dørhåndtaket. Mira tar på det samme håndtaket og gnir seg i øyet. Nå har viruset **smittet** begge to.",
     { f: bilde("smitte"), t: "To måter det smitter på, og to måter å stoppe det på." },
-    { gjor: "**Glittervirus.** Ha litt håndkrem og glitter på den ene hånda. Glitteret er «virus». Hils på en venn. Ta på døra, en blyant og et glass. Hvor har glitteret havnet etter fem minutter? Vask hendene bare med kaldt vann. Vask igjen med såpe. Hva virker best?" },
+    { gjor: "**Kanelvirus.** Ha en dråpe matolje i hånda, og dryss litt kanel på. Kanelen er «virus». Hils på en venn. Ta på døra, en blyant og et glass. Hvor har kanelen havnet etter fem minutter? Vask hendene bare med kaldt vann. Vask igjen med såpe. Hva virker best? Ikke gni deg i øynene før du er ferdig." },
     "### Vask hendene\nVask før du spiser og etter at du har vært på do. Bruk 40 til 60 sekunder. Såpa løsner skitten, og vannet skyller den bort. Syng «Bæ, bæ, lille lam» to ganger, så passer det omtrent.",
     { f: vask(), t: "Seks steg til rene hender." },
     { regel: "Slik verner vi hverandre:\n- Vask hendene med såpe.\n- Host og nys i albuen.\n- Ikke del flaske og skje.\n- Er du syk med feber, blir du hjemme og hviler." },
@@ -94,5 +94,6 @@ return [
     { grad: 5, sp: "Lillebroren til Aisha gruer seg til vaksine. Forklar ham hva som skjer i kroppen, så en på fem år forstår det.", linjer: 4, svar: "For eksempel: Inni deg bor det små vakter. Vaksinen viser dem et bilde av sykdommen, så de vet hvem de skal se etter. Det stikker et lite øyeblikk. Etterpå er vaktene klare i lang tid." }
   ] }
   ],
+  samf: lapper([[R(-26, -160, 52, 320, "#c98f55", 0, 2.6) + dings(2, 0, 2.3), "Dingsen i mars.\nFortsatt helt stille."], [R(-240, 104, 480, 60, "#d8a468", 0, 2.4) + G(-34, 104, 2, plaskomat(0, 0, 1, { hva: "liten" })) + [[-150, -20, 20], [-120, -70, 13], [-164, -84, 9], [130, -96, 15], [164, -50, 10]].map(q => C(...q, "#fff", 2.4)).join(""), "Plaskomat nummer 4\nkan vaskes."]], "To lapper på veggen: Dingsen på stolpen i mars, og Plaskomat nummer 4 med rent vann og såpebobler"),
   sam: ["Sansene sender beskjeder til **hjernen**, og hjernen forstår hva det er.", "Sansene kan bli lurt. Derfor bruker forskere målere.", "**Bakterier** og **virus** er bitte små. De fleste bakterier er ufarlige, og mange er nyttige.", "Forkjølelse, omgangssyke, vannkopper og influensa kommer av virus og kan **smitte**.", "Vask hendene med såpe i 40 til 60 sekunder, og host i albuen.", "Huden er muren, og de hvite blodcellene er vaktene. En **vaksine** lar vaktene øve."] }
 ]; }];

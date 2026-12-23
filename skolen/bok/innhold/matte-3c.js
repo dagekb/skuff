@@ -2,7 +2,7 @@
 BOKER["matte-3"].mer = [...(BOKER["matte-3"].mer || []), () => { const { S, R, P, C, G, TX, EM, ark, fig, person, selma, esko, blokka, filmrute, byen, teller, regn, hopp, linja, kort, sier, lapp, rute, koble, kryss, vekt, vekter, inni, tabell, ramme, under, klippkort, tannhjul, O, Sk } = BOKER["matte-3"].hent();
 const port = (inni = "") => R(-150, -250, 300, 250, "#8a94ad", 4) + P("M-110 0V-150Q0 -240 110 -150V0Z", "#7a5a3c") + P("M0 -204V0M-55 -186V0M55 -186V0M-110 -90H110", "none", 3) + [-150, -90, -30, 30, 90].map(x => R(x, -276, 40, 28, "#8a94ad", 2)).join("") + inni;
 return [
-{ navn: "Likt, ulikt og i balanse", f: filmrute(byen(390, { lys: () => false }) + G(560, 440, 1.25, port()) + G(560, 158, 1, R(-172, -70, 344, 58, "#ffe27a", 6) + TX(0, -31, "LIKT PÅ BEGGE SIDER", { s: 29, f: "#a8301c" })) + G(190, 452, 1.3, esko({ munn: "rett", se: 1.6 })) + G(850, 440, .62, `<path d="M0 0V-190M-60 0H60" stroke="${S}" stroke-width="12"/>` + P("M-150 -170L150 -190", "none", 10) + P("M-210 -130H-90Q-100 -96 -150 -96Q-200 -96 -210 -130ZM90 -150H210Q200 -116 150 -116Q100 -116 90 -150Z", "#dfe5ec") + C(0, -190, 13, "#ff5a45")), "Esko foran den låste byporten"), laer: ["hva likhetstegnet egentlig betyr", "å bruke tegnene < og >", "å finne tallene som passer i en likhet eller en ulikhet", "å tenke med ei vekt når et tall er ukjent"], inn: [
+{ navn: "Likt, ulikt og i balanse", f: filmrute(byen(390, { lys: () => false }) + G(540, 440, 1.25, port()) + G(540, 158, 1, R(-172, -70, 344, 58, "#ffe27a", 6) + TX(0, -31, "LIKT PÅ BEGGE SIDER", { s: 29, f: "#a8301c" })) + G(190, 452, 1.3, esko({ munn: "rett", se: 1.6 })) + G(840, 440, .5, `<path d="M0 0V-190M-60 0H60" stroke="${S}" stroke-width="12"/>` + P("M-210 -130L-150 -170L-90 -130M90 -150L150 -190L210 -150", "none", 5) + P("M-150 -170L150 -190", "none", 10) + P("M-210 -130H-90Q-100 -96 -150 -96Q-200 -96 -210 -130ZM90 -150H210Q200 -116 150 -116Q100 -116 90 -150Z", "#dfe5ec") + C(0, -190, 13, "#ff5a45")), "Esko foran den låste byporten"), laer: ["hva likhetstegnet egentlig betyr", "å bruke tegnene < og >", "å finne tallene som passer i en likhet eller en ulikhet", "å tenke med ei vekt når et tall er ukjent"], inn: [
   "Scene 3: Esko har lett i alle gatene. Nå står Esko foran byporten. Den er låst. Over porten henger et skilt:",
   { f: ark(1000, 150, R(120, 8, 760, 132, "#ffe27a", 10) + TX(500, 62, "Porten åpner seg bare når det er", { s: 38, v: 400 }) + TX(500, 116, "LIKE MYE PÅ BEGGE SIDER.", { s: 42, f: "#a8301c" }), "Skilt over porten", 520) },
   "Ved siden av porten står det ei stor vekt. På den ene skåla ligger det en pose og en stein på 5 kg. På den andre skåla ligger det 12 kg.\n\n«Dette er jo et regnestykke,» sier Mira. «Et som du kan ta på.»",
@@ -20,7 +20,7 @@ return [
     { f: ark(1000, 130, TX(500, 62, "5 + 3 = 8 + 2 = 10", { s: 54 }) + P("M286 84H598", "none", 5) + TX(442, 118, "Er 5 + 3 like mye som 8 + 2?", { s: 28, f: "#d8432a", v: 400 }), "5 + 3 = 8 + 2 = 10", 460) },
     "Nei! 5 + 3 er 8, og 8 + 2 er 10. Svaret til slutt er riktig, men det som står, er ikke sant. Bruk to linjer i stedet: 5 + 3 = 8, og så 8 + 2 = 10.",
     { visste: "Likhetstegnet ble funnet opp av Robert Recorde i 1557. Før det måtte folk skrive «er lik» med ord hver gang. Recorde valgte to like lange streker, for *ingenting kan være likere enn dem*." },
-    { gjor: "Skriv tallene fra 1 til 20 på lapper, og bland dem. Alle får fem lapper.\n\nLegg ut en likhet med fire av tallene dine, for eksempel 3 + 9 = 7 + 5 eller 14 − 2 = 11 + 1. De andre sjekker. Trekk nye lapper, så du har fem igjen. Klarer du det ikke, bytter du en lapp.\n\nDen som først har lagt fire likheter, vinner.", navn: "Spill: Likt på begge sider" }
+    { gjor: "Skriv tallene fra 1 til 20 på lapper, og bland dem. Alle får fem lapper. Resten ligger i en bunke.\n\n1. Legg en likhet med fire av tallene dine, for eksempel 3 + 9 = 7 + 5 eller 14 − 2 = 11 + 1. De andre sjekker om den stemmer.\n2. Klarte du det, får du et poeng. Legg de fire lappene tilbake i bunken, bland, og trekk fire nye.\n3. Klarte du det ikke, bytter du én lapp med bunken. Så er det nestemann.\n\nDen som først har fire poeng, vinner.", navn: "Spill: Likt på begge sider" }
   ], oppg: [
     O(1, "Sett kryss ved de som er sanne.", kryss(["7 + 3 = 10", "10 = 7 + 3", "6 + 2 = 9", "5 + 5 = 8 + 2", "4 = 4", "12 = 6 + 5"]), "7 + 3 = 10; 10 = 7 + 3; 5 + 5 = 8 + 2; 4 = 4"),
     O(2, "Hvilket tall mangler?", regn(["9 + 4 = _ + 3", "_ + 6 = 8 + 8", "15 − 5 = 2 + _", "20 = _ + 7"]), "10, 10, 8 og 13"),
@@ -30,7 +30,7 @@ return [
     O(4, "Bruk tallene 1, 2, 3, 4, 5 og 6 én gang hver, så alt blir likt.", regn(["_ + _ = _ + _ = _ + _"], { kol: 1 }), "1 + 6 = 2 + 5 = 3 + 4. Summen er 7 alle tre stedene."),
     O(5, "Finn fem forskjellige løsninger på 7 + ___ = ___ + 3. Skriv dem under hverandre.\n\nHva legger du merke til med de to tallene hver gang?", "", "For eksempel 7 + 0 = 4 + 3, 7 + 1 = 5 + 3, 7 + 2 = 6 + 3, 7 + 3 = 7 + 3 og 7 + 10 = 14 + 3. Tallet til høyre er alltid 4 større enn tallet til venstre.", { linjer: 5 })
   ] },
-  { navn: "Større enn og mindre enn", ferd: ["m3-ulikhet"], antall: 1, km: "KM13249", inn: [
+  { navn: "Større enn og mindre enn", ferd: ["m3-ulikhet"], antall: [1, 0, 1, 1, 1], km: "KM13249", inn: [
     "Esko har 7 skruer. Porten vil ha 4. Det er ikke like mye. Da bruker vi ett av tegnene **<** og **>**. De heter **ulikhetstegn**.",
     { f: ark(1000, 220, TX(170, 128, "7", { s: 110 }) + P("M300 36L450 90L300 144", "none", 12) + TX(580, 128, "4", { s: 110 }) + TX(300, 196, "åpen side mot det største", { s: 29, f: "#1a7f41" }) + TX(690, 196, "spissen mot det minste", { s: 29, f: "#b3301c" }), "7 er større enn 4", 440), t: "Vi leser fra venstre: «7 er større enn 4»." },
     { tab: [["Tegn", "Vi leser", "Eksempel"], [">", "er større enn", "7 > 4"], ["<", "er mindre enn", "4 < 7"], ["=", "er lik", "4 + 3 = 7"]] },
@@ -42,7 +42,7 @@ return [
     "Noen ganger bruker vi ord i stedet. **Minst 5** betyr 5 eller mer. **Høyst 5** betyr 5 eller mindre. Her *er* 5 med. Tar en heis **høyst** 8 personer, kan 8 bli med, men ikke 9.",
     { eks: "Hva er mest, 2 m eller 150 cm?", los: ["Tallet 150 er større enn 2. Men **enhetene** er ulike, så vi kan ikke sammenligne ennå.", "Gjør om, så begge har samme enhet: 2 m er 200 cm.", "200 cm > 150 cm. Altså er **2 m > 150 cm**."] },
     { tenk: "Hvilke hele tall kan stå i begge rutene samtidig? Det er det samme tallet: 6 < ___ og ___ < 10", svar: "7, 8 og 9. Vi kan skrive det kortere: 6 < ___ < 10." },
-    { gjor: "Bland en kortstokk uten bildekort. Snu to kort hver, og lag et tall med to siffer. Legg to fyrstikker mellom tallene som < eller >. Den som har det **minste** tallet denne gangen, får kortene. Hva gjør du annerledes enn når det største vinner?", navn: "Spill: Minst vinner" }
+    { gjor: "Bland en kortstokk uten 10, knekt, dame og konge. Esset er 1. Snu to kort hver, og lag et tall med to siffer. Legg to fyrstikker mellom tallene som < eller >. Den som har det **minste** tallet denne gangen, får kortene. Hva gjør du annerledes enn når det største vinner?", navn: "Spill: Minst vinner" }
   ], oppg: [
     O(1, "Skriv <, > eller = i ruta.", regn(["72 _ 27", "340 _ 430", "8 + 5 _ 13", "99 _ 101"]), ">, <, = og <"),
     O(2, "Finn tegnet uten å regne ut.", regn(["15 + 20 _ 15 + 25", "60 − 10 _ 60 − 20", "7 + 8 _ 8 + 7", "50 + 3 _ 35 + 3"]), "<, >, = og >"),
@@ -133,7 +133,7 @@ return [
     "**Selma** forteller: «Fire barn lager tre trær **hver**.» Ordet *hver* er ofte et tegn på at du kan gange.\n\nOg alle kan skrive det med tall: 4 · 3 = 12.",
     { regel: "Tegning, brikker, tallinje, tabell, ord og tall kan vise det samme gangestykket. Kan du bytte mellom dem, har du skjønt hva ganging er.", navn: "Samme stykke, nye klær" },
     { feil: "Leo hopper **tre** hopp på **4** og sier at det viser 4 · 3.", rett: "Tre hopp på 4 er 3 grupper med 4, altså **3 · 4**. Du lander på 12 begge gangene, men tegningen viser noe annet. Tre barn med fire trær hver er ikke det samme som fire barn med tre trær hver.", f: hopp([[0, 4, "+4"], [4, 8, "+4"], [8, 12, "+4"]], { maks: 400 }) },
-    "### Å lese en tabell\n\nI en gangetabell for noe er det alltid en **regel**. Finn den, så kan du regne ut hvilket som helst tall.",
+    "### Å lese en tabell\n\nI en slik tabell er det alltid en **regel**. Finn den, så kan du regne ut hvilket som helst tall.",
     { eks: "Hvor mange vinduer er det i 10 etasjer?", f: tabell(hode([["Etasjer", 1, 2, 5, 10], ["Vinduer", 6, 12, 30, "?"]]), { maks: 440 }), los: ["Se på hver kolonne. 1 etasje har 6, og 2 etasjer har 12. Regelen er **gang med 6**.", "Sjekk med 5 etasjer: 5 · 6 = 30. Det stemmer.", "10 · 6 = **60**. Pass på at tabellen hopper fra 5 til 10. Du kan ikke bare legge til 6."] },
     { gjor: "Velg et gangestykke, for eksempel 3 · 6. Del et stort ark i seks felt. Vis stykket på seks måter: med grupper, i rader og kolonner, på tallinja, i en tabell, som en liten fortelling og med noe ekte (klosser, knapper eller pasta).\n\nHeng opp plakaten. Kan noen andre gjette stykket hvis du dekker over tallene?", navn: "Gangeplakat" }
   ], oppg: [
@@ -143,7 +143,7 @@ return [
     O(3, "Fyll ut tabellen. Pass på at noen tall er hoppet over.", tabell(hode([["Etasjer", 1, 2, 4, 8, 10], ["Vinduer", 5, 10, "_", "_", "_"]])), "20, 40 og 50"),
     O(4, "Hvor mange barn, og hvor mange til hver? Skriv gangestykket som passer.\n\na) 5 barn får 3 pensler hver.\nb) 3 bord har plass til 5 barn hver.\nc) På hvert av de 7 bordene ligger det 2 sakser.", "", "a) 5 · 3 = 15 pensler b) 3 · 5 = 15 barn c) 7 · 2 = 14 sakser", { linjer: 3 }),
     O(5, "En tallmaskin gjør det samme med alle tall som går inn. Finn regelen, og fyll ut resten.", tabell(hode([["Inn", 2, 3, 5, 6, 10], ["Ut", 11, 16, 26, "_", "_"]])), "Regelen er: gang med 5, og legg til 1. 6 gir 31, og 10 gir 51."),
-    O(5, "Lag din egen tallmaskin med en hemmelig regel. Skriv fire par med tall inn og ut. La noen finne regelen.", tabell(hode([["Inn", "", "", "", ""], ["Ut", "", "", "", ""]])), "", { linjer: 1 })
+    O(5, "Lag din egen tallmaskin med en hemmelig regel. Skriv fire par med tall inn og ut. La noen finne regelen.", tabell(hode([["Inn", "", "", "", ""], ["Ut", "", "", "", ""]])), "Regn ut dine egne tall en gang til. Alle fire må følge regelen.", { linjer: 1 })
   ] },
   { navn: "Doble og halvere", ferd: ["m3-dobling"], antall: 1, km: "KM13254", inn: [
     "Læreren har et triks som mange filmskapere bruker: «Ta **to** like bilder hver gang du har flyttet figuren. Da får dere en dobbelt så lang film av de samme bevegelsene.»\n\nBarna har planlagt 48 bevegelser i scene 4. Hvor mange bilder blir det når hvert bilde tas to ganger?",
@@ -161,7 +161,7 @@ return [
     O(2, "Halver tallene.", regn(["18 → _", "50 → _", "64 → _", "90 → _"], { kol: 4 }), "9, 25, 32 og 45"),
     O(3, "a) Hva er det dobbelte av 38, 47 og 125?\nb) Hva er halvparten av 58, 74 og 110?", "", "a) 76, 94 og 250 b) 29, 37 og 55", { linjer: 2 }),
     O(3, "**Filmtelleren.** Etter scene 3 hadde barna 300 bilder. Scene 4 hadde 48 bevegelser, og hvert bilde ble tatt to ganger.\n\na) Hvor mange nye bilder ble det?\nb) Hvor mange har de nå?\nc) Hvor mange mangler til 1000?", teller(0, { tom: true }), "a) 96 b) 396 c) 604"),
-    O(4, "Oppskriften på pappmasjé er til én stor stein: 6 dl vann, 3 dl mel og 14 ark avispapir.\n\na) Skriv oppskriften til **to** steiner.\nb) Skriv oppskriften til en stein som er **halvparten** så stor.", "", "a) 12 dl vann, 6 dl mel og 28 ark. b) 3 dl vann, 1 og en halv dl mel og 7 ark.", { linjer: 2 }),
+    O(4, "Oppskriften på pappmasjé er til én stor stein: 6 dl vann, 4 dl mel og 15 ark avispapir.\n\na) Skriv oppskriften til **to** steiner.\nb) Skriv oppskriften til en stein som er **halvparten** så stor.", "", "a) 12 dl vann, 8 dl mel og 30 ark. b) 3 dl vann, 2 dl mel og 7 og et halvt ark.", { linjer: 2 }),
     O(4, "Leo tenker på et tall. Leo dobler det, og dobler en gang til. Svaret er 60. Hvilket tall tenkte Leo på?", "", "15. Halvparten av 60 er 30, og halvparten av 30 er 15.", { linjer: 1 }),
     O(5, "Selma får betalt i fisk: 1 fisk den første dagen, 2 den andre, 4 den tredje. Slik dobles det hver dag.\n\na) Hvilken dag får Selma mer enn 100 fisker på én dag?\nb) Hvor mange fisker har Selma fått til sammen etter 7 dager?", "", "a) Dag 8. Da er det 128. (1, 2, 4, 8, 16, 32, 64, 128.) b) 127", { linjer: 2 })
   ] }

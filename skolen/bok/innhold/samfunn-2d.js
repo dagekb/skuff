@@ -57,8 +57,8 @@ return [
   del: [
 { navn: "Bures!", ferd: ["sf2-samer"], antall: 1, inn: [
     "I dag er det **samefolkets dag**. **Samene** er et **urfolk**. Det betyr at de bodde her før Norge fikk de grensene landet har nå. Området der samene har bodd fra gammelt av, heter **Sápmi**. Det går over fire land.",
-    { f: sapmikart(), t: "Sápmi ligger i Norge, Sverige, Finland og Russland." },
-    { rad: [{ f: F.flagg("SAPMI", { b: 300 }), t: "Den røde delen av ringen er sola. Den blå er månen." }, { f: lite(G(94, 240, 1.24, kofteU({ munn: "ler" })) + G(214, 242, 1.06, kofteA({ munn: "smil" })), "#f7f0e3", "Una og áhkku i kofte"), t: "Una og áhkku har på **kofte**. Koftene er ulike fra sted til sted." }] },
+    { f: sapmikart(), t: "Sápmi ligger i Norge, Sverige, Finland og Russland. Det går langt sørover også." },
+    { rad: [{ f: F.flagg("SAPMI", { b: 300 }), t: "Den røde delen av ringen er sola. Den blå er månen." }, { f: lite(G(94, 240, 1.24, kofteU({ munn: "ler" })) + G(214, 240, .97, kofteA({ munn: "smil" })), "#f7f0e3", "Una og áhkku i kofte"), t: "Una og áhkku har på **kofte**. Koftene er ulike fra sted til sted." }] },
     { regel: "**Lihkku beivviin!** Det betyr «gratulerer med dagen» på nordsamisk. Det sier vi til hverandre 6. februar.", navn: "Lær å si" },
     "### Snakk samisk",
     "Samisk er ikke ett språk, men flere. I Norge er **nordsamisk**, **lulesamisk** og **sørsamisk** mest brukt. Hei heter **bures** på nordsamisk og **buaregh** på sørsamisk. Her er seks ord på nordsamisk:",
@@ -109,11 +109,11 @@ return [
     "**Halvor er skogfinne.** «Folka mine kom gjennom Sverige for nesten 400 år siden. De slo seg ned i skogen langs grensen. De brente ned trær og sådde rug i asken. Da vokste den godt! Vi har fortsatt mange finske navn på åser og vann der jeg bor.»",
     { rad: [{ f: fem(2), t: "**Jeanette** er sykepleier." }, { f: fem(3), t: "**Luka** er ti år og er keeper." }] },
     "**Jeanette er fra romanifolket.** Noen sier også **tatere**. «Slekta mi reiste fra sted til sted, med hest og vogn, og med båt langs kysten. De solgte kniver og annet de hadde laget selv. Jeg bor i rekkehus. Men når det blir vår, kribler det i føttene mine.»",
-    "**Luka er rom.** «Hjemme snakker vi **romanes**. Mange tror at rom og romanifolket er det samme, siden navnene ligner. Det er to forskjellige folk. Og nei, jeg kan ikke trylle. Men jeg kan redde straffer.»",
+    "**Luka er rom.** «Hjemme snakker vi **romanes**. Mange tror at rom og romanifolket er det samme, siden navnene ligner. Det er to forskjellige folk. Det må jeg forklare hele tida. Ingen spør om straffene jeg har reddet!»",
     { rad: [{ f: fem(4), t: "**Hanna** er tannlege." }, { f: lite(R(20, 176, 260, 16, "#c98f55", 4) + strek("M46 192V246M254 192V246", S, 8) + [[116], [184]].map(([x]) => R(x - 9, 118, 18, 46, "#fffdf5", 3) + P(`M${x - 18} 176L${x - 10} 162H${x + 10}L${x + 18} 176Z`, "#d9a441") + P(`M${x} 88C${x + 10} 102 ${x + 7} 114 ${x} 114C${x - 7} 114 ${x - 10} 102 ${x} 88Z`, "#ffb03a", 2)).join("") + G(236, 174, 1, P("M-32 0C-34 -18 -20 -26 -8 -22C0 -30 14 -28 20 -20C32 -20 34 -6 30 0Z", "#c9813a") + strek("M-20 -4q4 -10 10 -14M-4 -2q4 -12 10 -16M12 -2q4 -8 8 -12", "#8a5228", 3)), "#33406b", "To tente lys og et brød på et bord"), t: "Fredag kveld hjemme hos Hanna" }] },
-    "**Hanna er jøde.** «Hver fredag når det blir mørkt, tenner vi to lys og spiser et langt måltid sammen. Da begynner **sabbaten**, hviledagen. Noen jøder er religiøse, og andre er det ikke. Synagogen er huset der vi møtes. Det er én i Oslo og én i Trondheim.»",
+    "**Hanna er jøde.** «Hver fredag, rett før sola går ned, tenner vi to lys. Da begynner **sabbaten**, hviledagen, og vi spiser et langt måltid sammen. Noen jøder er religiøse, og andre er det ikke. Synagogen er huset der vi møtes. Det er én i Oslo og én i Trondheim.»",
     { regel: "Vi kan ikke se på folk hvilket folk de hører til. Og ingen trenger å fortelle om hele folket sitt. Eila forteller bare om **Eila**.", navn: "Husk" },
-    "Norge har ikke alltid vært snilt mot disse folkene. Noen fikk ikke bruke språket sitt. Noen fikk ikke bo der de ville, eller ble jaget bort. Det var urett, og de som styrer landet, har sagt unnskyld. I dag har de fem folkene rett til å ta vare på språket og kulturen sin.",
+    "De som bestemte i Norge, behandlet disse folkene dårlig i mange år. Noen fikk ikke bruke språket sitt. Noen fikk ikke bo der de ville, eller ble jaget bort. Det var urett, og de som styrer landet, har sagt unnskyld. I dag har de fem folkene rett til å ta vare på språket og kulturen sin.",
     { gjor: "Alle i familien, eller alle i klassen, skriver **en setning om seg selv** på en lapp, uten navn: «Jeg er redd for høner.» «Jeg har bodd i tre land.» Legg lappene i en lue. Trekk én, les den, og gjett hvem det er. Hva visste dere ikke fra før?", navn: "Hvem er det?" },
   ], oppg: [
     O(1, "Hva jobber de med? Trekk strek.", kobl([[hd("eila"), "🚒"], [hd("halvor"), "🦷"], [hd("jeanette"), "⚡"], [hd("hanna"), "🏥"]], [2, 0, 3, 1], { h: 116, vb: 200, hb: 200 }), "Eila er elektriker, Halvor kjører brannbil, Jeanette er sykepleier på sykehus, og Hanna er tannlege."),
@@ -125,7 +125,7 @@ return [
 { navn: "Velkommen-skiltet", ferd: ["sf2-folk"], antall: 1, inn: [
     "Dagen etter festen har noen satt opp en plate ved gjerdet. Det er Omar som har funnet på det: Alle i gata skal skrive **hei** på det språket de snakker hjemme.",
     { f: velkomst(), t: "Skiltet på tomta. Hvor mange av ordene kan du si? Kan du hei på et språk som mangler?" },
-    { tab: [["Hei på …", "Slik skriver vi det"], ["nordsamisk", "Bures"], ["sørsamisk", "Buaregh"], ["kvensk", "Hyvvää päivää"], ["polsk", "Dzień dobry"], ["arabisk", "Marhaba"], ["vietnamesisk", "Xin chào"], ["somali", "Salaan"], ["ukrainsk", "Pryvit"], ["spansk", "Hola"], ["kurdisk", "Rojbaş"]], t: "Noen av språkene skriver med andre bokstaver. Her er ordene skrevet med våre." },
+    { tab: [["Hei på …", "Slik skriver vi det"], ["nordsamisk", "Bures"], ["sørsamisk", "Buaregh"], ["kvensk", "Hyvvää päivää"], ["polsk", "Dzień dobry"], ["arabisk", "Marhaba"], ["vietnamesisk", "Xin chào"], ["somali", "Salaan"], ["ukrainsk", "Pryvit"], ["spansk", "Hola"], ["kurdisk", "Rojbaş"]], t: "Noen av ordene betyr «god dag». Noen av språkene har andre bokstaver, men her er alt skrevet med våre." },
     { visste: "Folk som ikke hører, kan bruke **tegnspråk**. Det er et ordentlig språk, med tegn for alt fra «hei» til «dinosaur»." },
     "Noen familier har alltid bodd i Havna. Andre flyttet hit for å arbeide, for å bo sammen med noen de er glad i, eller fordi det var krig der de bodde.",
     "### Flere ting på én gang",
@@ -148,6 +148,6 @@ return [
     O(5, "Finn på en helt ny tradisjon for familien, gata eller klassen. Når skal den være? Hva skal dere gjøre? Hvorfor skal dere gjøre den **hvert** år?", tegn(260, "Den nye tradisjonen"), "Alle tradisjoner var nye en gang. For eksempel: «Den første dagen med is på bekken spiser vi vafler ute.»"),
   ] },
   ],
-  sam: ["**Samene** er urfolk. **Sápmi** går over fire land. Samefolkets dag er 6. februar.", "Mange samer fikk ikke snakke samisk på skolen før. Nå lærer mange språket på nytt.", "Norge har fem **nasjonale minoriteter**: kvener og norskfinner, skogfinner, romanifolket, rom og jøder.", "Familier er forskjellige. En familie er de som tar vare på hverandre.", "«**Mange**» er nesten alltid riktigere enn «alle».", "**Tomta:** Folk stopper der det er varmt. Men de trenger noe å sitte på."] }
+  sam: ["**Samene** er urfolk. **Sápmi** går over fire land. Samefolkets dag er 6. februar.", "Mange samer fikk ikke snakke samisk på skolen før. Nå lærer mange språket på nytt.", "Norge har fem **nasjonale minoriteter**: kvener og norskfinner, skogfinner, romanifolket (tatere), rom og jøder.", "Familier er forskjellige. En familie er de som tar vare på hverandre.", "«**Mange**» er nesten alltid riktigere enn «alle».", "**Tomta:** Folk stopper der det er varmt. Men de trenger noe å sitte på."] }
 ]; }];
 }

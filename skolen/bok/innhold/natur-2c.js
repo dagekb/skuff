@@ -1,6 +1,6 @@
 /* Naturfag 2, kapittel 3: oktober og november. Tilpasset, overvintring, dyrenes sanser og din egen plass i naturen. Plaskomaten er av plast nå og sover om vinteren. Ikke røp hva Dingsen er. */
 BOKER["natur-2"].mer = [...(BOKER["natur-2"].mer || []), () => {
-const { S, P, C, E, R, G, TX, EM, N, fig, klipp, scene, ark, person, selma, sol, sky, bolge, FOLK, hodet, ho, vi, midt, d, dyr, plante, pl, fr, bl, bilde, ut, pil, merk, skilt, lys, farget, tust, lauv, draape, lupen, potte, drivhus, loggside, kort, strek, kasser, jn, felt, telletabell, soyle, ramme, grant } = BOKER["natur-2"].v();
+const { lapper, dings, plaskomat, S, P, C, E, R, G, TX, EM, N, fig, klipp, scene, ark, person, selma, sol, sky, bolge, FOLK, hodet, ho, vi, midt, d, dyr, plante, pl, fr, bl, bilde, ut, pil, merk, skilt, lys, farget, tust, lauv, draape, lupen, potte, drivhus, loggside, kort, strek, kasser, jn, felt, telletabell, soyle, ramme, grant } = BOKER["natur-2"].v();
 /* ---------- Tegninger ---------- */
 const haug = (x, y, s = 1, dy = "") => G(x, y, s, P("M-80 4C-70 -34 -34 -58 2 -56C44 -54 70 -30 82 4Z", "#b9803a", 2.4) + dy + [...Array(26)].map((_, i) => lauv(-66 + (i * 37) % 134, -4 - ((i * 23) % 44) * (1 - Math.abs(-66 + (i * 37) % 134) / 110), ["#e8a63a", "#d9792f", "#f0c14a", "#b9603a"][i % 4], i * 41, 1.3)).join(""));
 const fuglv = (x, y, s = 1) => G(x, y, s, [[0, 0], [-26, 16], [-52, 32], [-78, 48], [26, 16], [52, 32], [78, 48]].map(([a, b]) => farget(`M${a - 12} ${b - 6}Q${a - 5} ${b - 10} ${a} ${b}Q${a + 5} ${b - 10} ${a + 12} ${b - 6}`, S, 3)).join(""));
@@ -26,10 +26,10 @@ return [
 { navn: "Før vinteren kommer", f: bilde3(),
   laer: ["hvordan dyr og planter passer til stedet de lever", "hva dyrene gjør når det blir vinter", "at noen dyr sanser mer enn oss", "å bli kjent med din egen plass i naturen"],
   inn: [
-    "**November.** Bjørka er naken. Trekkfuglene er borte, og det blir tidlig mørkt. Snart kommer vinteren.",
+    "**November.** Bjørka er naken. De siste trekkfuglene flyr sørover, og det blir tidlig mørkt. Snart kommer vinteren.",
     "Plaskomat nummer 3 er av plast, så den ikke knuser. Men nå tømmer barna den og setter den på hylla. Den skal sove til våren. Det skal nesten alt i hagen.",
     "Dingsen har ikke rørt seg. «Kanskje den er tørr og død?» sier Leo. «Eller så venter den på noe», sier Una.",
-    { gjor: "Les av termometrene, og tell pottene med noe grønt i.", navn: "Loggboka", f: loggside(2), bred: true }
+    { gjor: "Les av termometrene, og tell pottene på benken som har noe grønt i seg.", navn: "Loggboka", f: loggside(2), bred: true }
   ],
   del: [
   { navn: "Laget for stedet", ferd: ["nf2-tilpasset"], km: "KM13810", antall: 1, inn: [
@@ -38,10 +38,10 @@ return [
     { f: bilde("nebb"), t: "Seks nebb til seks jobber. Hvem river kjøtt, og hvem hakker i tre?" },
     { tenk: "Se på nebbene. Hvem ville klart seg best på stranda, der maten ligger nede i sanda?", svar: "Spoven, den med det lange, buede nebbet. Den stikker nebbet ned i sanda og finner mark." },
     "### Gjemt midt i synet\nNoen dyr har farger som ligner på stedet. Det kalles **kamuflasje**. Rypa er brun om sommeren og hvit om vinteren. Reven ser den nesten ikke. Haren bytter også pels mange steder i landet.",
-    { f: rypene(), t: "Hvor mange dyr gjemmer seg i snøen?" },
+    { tenk: "Hvor mange dyr gjemmer seg i snøen? Hvilke er det?", f: rypene(), svar: "Fire dyr: tre ryper og én hare." },
     { tenk: "Hva skjer med en hvit hare hvis snøen ikke kommer?", svar: "Da blir den lett å se på den brune bakken. Reven, gaupa og ørna finner den lettere." },
     { gjor: "**Kamuflasjejakt.** Klipp 20 biter med grønt ullgarn og 20 med rødt. En voksen strør dem ut på gresset. Dere har ett minutt. Hvor mange av hver farge finner dere? Tell med streker. Plukk opp alle bitene etterpå." },
-    "### Planter er tilpasset også\nLøvetannen har en lang rot som når vann dypt nede. Grana har smale nåler med voks på, så den ikke mister vann om vinteren. Bjørka slipper heller bladene. Små fjellplanter ligger lavt mot bakken, der det blåser minst.",
+    "### Planter er tilpasset også\nLøvetannen har en lang rot som når vann dypt nede. Grana har smale nåler med voks på, så den mister lite vann om vinteren. Bjørka slipper heller bladene. Små fjellplanter ligger lavt mot bakken, der det blåser minst.",
     { rad: [{ f: pl("lovetann"), t: "Løvetann: dyp rot" }, { f: bl("gran"), t: "Gran: nåler med voks" }, { f: pl("nokkerose"), t: "Nøkkerose: blad som flyter" }] },
     "### Tilpasset hverandre\nDyr og planter hører sammen. Humla får mat av blomsten. Blomsten får hjelp til å lage frø. Rogna har røde bær som trosten liker. Trosten spiser, flyr og bæsjer ut frøene et nytt sted. Slik får rogna plantet barna sine.",
     { feil: "Mange tror at haren bestemmer seg for å bli hvit.", rett: "Kroppen til haren gjør det av seg selv når dagene blir kortere. Haren velger det ikke." }
@@ -49,20 +49,20 @@ return [
     { grad: 1, sp: "Hvor passer dyret best? Tegn strek.", f: strek([[d("torsk"), "t@i havet"], [d("ekorn"), "t@i skogen"], [d("frosk"), "t@i dammen"]], [2, 0, 1], { h: 380 }), svar: "Torsken: i havet. Ekornet: i skogen. Frosken: i dammen." },
     { grad: 2, sp: "Hva hjelper den med? Tegn strek.", f: strek([["t@pigger", "t@verner mot\nfiender"], ["t@svømmehud", "t@svømme\nfort"], ["t@lang tunge", "t@fange\nfluer"], ["t@tykk pels", "t@holde\nvarmen"]], [2, 3, 0, 1], { h: 380, s: 32 }), svar: "Pigger: verner mot fiender. Svømmehud: svømme fort. Lang tunge: fange fluer. Tykk pels: holde varmen." },
     { grad: 3, sp: "I kamuflasjejakta fant Omar 14 røde og 5 grønne tråder i gresset. Hvorfor fant han flest røde?", linjer: 2, svar: "De grønne trådene ligner på gresset. De er kamuflert. De røde er lette å se." },
-    { grad: 4, sp: "Finn opp et dyr som bor i drivhuset. Det spiser snegler, er redd for katten og tåler varme. Tegn det, og skriv hva kroppsdelene er gode til.", linjer: 2, f: felt(["Drivhusdyret"], { h: 340 }), svar: "Det du fant på. Sjekk at kroppen hjelper dyret å finne snegler, gjemme seg for katten og tåle varme." },
+    { grad: 4, sp: "Finn opp et dyr som bor i drivhuset. Det spiser snegler, må gjemme seg for katter og tåler varme. Tegn det, og skriv hva kroppsdelene er gode til.", linjer: 2, f: felt(["Drivhusdyret"], { h: 340 }), svar: "Det du fant på. Sjekk at kroppen hjelper dyret å finne snegler, gjemme seg for katter og tåle varme." },
     { grad: 5, sp: "En isbjørn har tykt fett og hvit pels. Hvorfor ville den fått det vanskelig i en varm skog? Skriv to grunner.", linjer: 2, svar: "Den ville blitt altfor varm av fettet og pelsen. Den hvite pelsen ville synes godt i den grønne skogen. Den ville heller ikke funnet sel å spise." }
   ] },
   { navn: "Slik klarer de vinteren", ferd: ["nf2-overvintre"], km: "KM13811 KM13810", antall: 1, inn: [
-    "Det er fire grader i drivhuset. Leo har på lue inne. «Hva gjør de som ikke har lue?» spør han og ser ut i skogen.",
+    "Det er så kaldt i drivhuset at Leo har på seg lue inne. «Hva gjør de som ikke har lue?» spør han og ser ut i skogen.",
     "Om vinteren er det kaldt, og det er lite mat. Dyrene har ulike måter å klare det på:\n- **Reise.** Trekkfugler som linerla og svala flyr sørover. Der er det insekter å spise.\n- **Sove.** Pinnsvinet og flaggermusa går i **dvale**. Kroppen blir kald, og hjertet slår sakte. Da varer fettet på kroppen til våren.\n- **Samle.** Ekornet gjemmer kongler, nøtter og sopp. Beveren lagrer greiner under vannet.\n- **Bytte tøy.** Hare, rype og røyskatt blir hvite. Elgen og reven får tykkere pels.",
     { f: vinterkart(), t: "Vinterens hemmelige kart. Finn: 1 trekkfugler, 2 ekorn, 3 kjøttmeis, 4 grevling i hi, 5 pinnsvin i løvhaug, 6 humledronning, 7 frosk, 8 mus og 9 hare." },
-    "Frosken ligger på bunnen av dammen, under isen. Der er det kaldt, men det fryser ikke. Den puster gjennom huden. Humledronningen sover alene i et lite hull i jorda. De andre humlene er døde. Hele humleboet neste år begynner med henne! Biene gjør det annerledes. De klumper seg sammen i kuben og holder varmen.",
+    "Frosken ligger på bunnen av dammen, under isen. Der er det kaldt, men det fryser ikke. Den puster gjennom huden. Humledronningen sover alene i et lite hull i jorda. De andre humlene er døde. Hele humleboet neste år begynner med henne! Honningbiene gjør det annerledes. De klumper seg sammen i kuben og holder varmen.",
     "Bjørnen og grevlingen sover i **hi**. De spiser seg tykke om høsten. Bjørnen sover lettere enn pinnsvinet og kan våkne hvis noen bråker. Hoggormen ligger stiv og stille i et hull i bakken til sola varmer igjen.",
     { regel: "Reise, sove, samle eller bytte pels. Det er fire måter å klare vinteren på." },
     { gjor: "**Lag et vinterhotell.** Rak løv til en stor haug i et rolig hjørne, gjerne under en busk. Legg kvister oppå, så løvet ikke blåser bort. La haugen ligge til mai. Kanskje flytter et pinnsvin inn. Insekter gjør det helt sikkert." },
     "### Hvorfor fryser ikke Selma?\nSelma bader i iskaldt vann uten å fryse. Under huden har selen et tykt lag med fett. Det heter **spekk**. Fettet holder varmen inne.",
-    { gjor: "**Lag en spekkvott.**\n\n1. Ha margarin i en plastpose.\n2. Sett en tom pose inni. Klem, så fettet ligger rundt.\n3. Fyll en bolle med vann og is.\n4. Stikk den ene hånda i spekkvotten og den andre i to tomme poser.\n5. Hold begge i isvannet. Hvilken fryser først?\n\nTa hendene opp når det blir vondt.", f: spekk() },
-    { visste: "Noen fugler blir her hele vinteren. Kjøttmeis, dompap og spurv finner frø. Hvis du mater dem, må du fortsette til våren. Gi dem usaltede frø og nøtter." },
+    { gjor: "**Lag en spekkvott.**\n\n1. Ha margarin i en plastpose.\n2. Sett en tom pose inni. Klem, så fettet ligger rundt.\n3. Fyll en bolle med vann og is.\n4. Stikk den ene hånda i spekkvotten og den andre i to tomme poser.\n5. Hold begge i isvannet. Hvilken fryser først?\n\nTa hendene opp med en gang det blir vondt.", f: spekk() },
+    { visste: "Noen fugler blir her hele vinteren. Kjøttmeis, dompap og spurv finner frø. Begynner du å mate dem, er det fint å fortsette til våren. Gi dem usaltede frø og nøtter, og hold fuglebrettet rent." },
     { feil: "Mange tror at alle dyr som sover om vinteren, går i dvale.", rett: "Bjørnen sover i hi, men kroppen er nesten like varm som før. Pinnsvinet i dvale blir nesten like kaldt som lufta rundt." }
   ], oppg: [
     { grad: 1, sp: "Hva gjør dyret om vinteren? Tegn strek.", f: strek([[d("pinnsvin"), "t@sover"], [d("ekorn"), "t@samler\nmat"], [d("harevinter"), "t@blir hvit"], [(x, y) => fuglv(x, y - 16, .8), "t@reiser"]], [2, 3, 1, 0], { h: 380 }), svar: "Pinnsvinet sover. Ekornet samler mat. Haren blir hvit. Trekkfuglene reiser." },
@@ -76,7 +76,7 @@ return [
     "Det var ei flaggermus. Den **hører** seg fram. Den skriker så lyst at vi ikke kan høre det. Lyden treffer en mygg og kommer tilbake. Det heter **ekko**. Flaggermusa hører ekkoet og vet akkurat hvor myggen er.",
     { f: ekko(), t: "Flaggermusa lager et kart av lyd." },
     { gjor: "**Flaggermus og mygg.** Finn en trygg plass uten ting å snuble i. En er flaggermus og har bind for øynene. En er mygg. Flaggermusa roper «flagg!», og myggen må svare «mygg!» med en gang. Klarer flaggermusa å fange myggen med ørene? De andre står i ring og passer på." },
-    "### Selma i mørket\nNede i havet er det mørkt. Likevel finner selen fisken. Den bruker **værhårene**, de lange hårene på snuta. Når en fisk svømmer, rister vannet litt etter den. Selen kjenner det og følger sporet.",
+    "### Selma i mørket\nNede i havet er det mørkt. Likevel finner selen fisken. Den bruker **værhårene**, de lange hårene på snuta. Når en fisk svømmer, lager den små virvler i vannet. Selen kjenner virvlene og følger sporet.",
     { f: selfisk(), t: "Fisken er borte, men sporet er i vannet ennå." },
     "Katten har værhår også. Med dem kjenner den om et hull er bredt nok, helt i mørket.",
     "### Nese, øyne og ører\n- **Hunden** lukter mye bedre enn oss. Den kan finne en person under snøen.\n- **Ørna** ser en liten hare på lang avstand.\n- **Ugla og reven** hører ei mus som rasler under snøen.\n- **Slangen** fanger lukter med tunga.\n- **Flua** smaker med føttene, og **torsken** med skjeggtråden under haken!",
@@ -98,7 +98,7 @@ return [
     { gjor: "**Første tur.** Ta med blyant, denne boka og gjerne lupe.\n\n1. Legg et tau eller fire pinner rundt en liten rute.\n2. Sitt helt stille i to minutter. Hva hører du?\n3. Se på bakken. Løft et blad. Hvem bor under?\n4. Tegn tre ting du finner.\n5. Legg alt tilbake der det lå.\n\n**Voksen med** når dere er nær vann. Spis aldri bær eller sopp uten at en voksen er helt sikker på hva det er." },
     "### Fire besøk\nKom tilbake til plassen din i alle årstidene. Tegn det samme stedet hver gang, fra samme side. Da ser du hva som endrer seg, og hva som er likt.",
     { f: felt(["Høst", "Vinter", "Vår", "Sommer"], { kol: 2, h: 300 }), t: "Min plass: ______________________" },
-    { eks: "Mira har valgt ei gran ved dammen. Hvem hører sammen der?", los: ["Hun finner gnagde kongler på bakken. **Ekornet** spiser frøene i konglene.", "Hun ser hull i stammen. **Hakkespetten** har lett etter larver.", "Under grana er det tørt. Der sover **marihøner** under løvet.", "Grana gir mat og hus til mange. Hogger vi den, mister alle noe."] },
+    { eks: "Mira har valgt ei gran ved dammen. Hvem hører sammen der?", los: ["Hun finner gnagde kongler på bakken. **Ekornet** spiser frøene i konglene.", "Hun ser hull i stammen. **Hakkespetten** har lett etter larver.", "Under grana er det tørt. Der sover **marihøner** under gamle barnåler.", "Grana gir mat og hus til mange. Hogger vi den, mister alle noe."] },
     { visste: "I en neve skogsjord kan det være flere levende vesener enn det er mennesker på hele jorda. De fleste er så små at du ikke kan se dem." },
     { tenk: "Hvorfor skal du legge steinen tilbake når du har sett under den?", svar: "Den er taket til dem som bor der. Uten steinen blir det for lyst og tørt for dem." }
   ], oppg: [
@@ -109,5 +109,6 @@ return [
     { grad: 5, sp: "Tenk deg at noen vil bygge parkeringsplass der plassen din er. Hvem mister noe? Lag en liste med minst fire.", linjer: 4, svar: "For eksempel: maurene i tua, fuglene som har reir, blomstene, humlene som spiser av blomstene, og barna som leker der." }
   ] }
   ],
+  samf: lapper([[R(-26, -160, 52, 320, "#c98f55", 0, 2.6) + dings(2, 0, 2.3), "Dingsen i november.\nSover den?"], [R(-240, 84, 480, 26, "#c98f55", 0, 2.6) + G(-34, 84, 1.9, plaskomat(0, 0, 1, { hva: "", niva: 0 })), "Plaskomat nummer 3\nsover på hylla."]], "To lapper på veggen: Dingsen på stolpen i november, og Plaskomat nummer 3 som står tom på hylla"),
   sam: ["Dyr og planter er **tilpasset** stedet de lever.", "**Kamuflasje** gjør et dyr vanskelig å se.", "Dyr klarer vinteren ved å reise, sove, samle mat eller bytte pels.", "I **dvale** blir kroppen kald, og hjertet slår sakte.", "Flaggermusa bruker **ekko**. Selen og katten bruker **værhår**.", "På feltarbeid ser vi nøye etter, og vi legger alt tilbake."] }
 ]; }];

@@ -1,7 +1,7 @@
 /* Naturfag 2, kapittel 7: juni. Gode valg, sortering og kompost, og festen. Forsøket fra september graves opp, loggboka samles, og Plaskomat nummer 5 bruker badekaret.
    Vannet i karet må stå høyere enn pottene, derfor står pottene på gulvet. Svarene til loggboka regnes ut av LOGG og GRONNE i natur-2.js. */
 BOKER["natur-2"].mer = [...(BOKER["natur-2"].mer || []), () => {
-const { LOGG, GRONNE, S, P, C, E, R, G, TX, EM, N, fig, klipp, scene, ark, person, selma, selmakar, selvann, sol, sky, bolge, FOLK, hodet, ho, midt, d, dyr, plante, bilde, ut, pil, merk, skilt, lys, farget, tust, draape, lupen, nokkel, potte, svalestjert, kvann, smaablomst, plaskomat, flaska, lauv, drivhus, loggside, kort, strek, kasser, jn, felt, telletabell, ramme, TRAAD, vannet } = BOKER["natur-2"].v();
+const { lapper, LOGG, GRONNE, S, P, C, E, R, G, TX, EM, N, fig, klipp, scene, ark, person, selma, selmakar, selvann, sol, sky, bolge, FOLK, hodet, ho, midt, d, dyr, plante, bilde, ut, pil, merk, skilt, lys, farget, tust, draape, lupen, nokkel, potte, svalestjert, kvann, smaablomst, plaskomat, flaska, lauv, drivhus, loggside, kort, strek, kasser, jn, felt, telletabell, ramme, TRAAD, vannet } = BOKER["natur-2"].v();
 const pynt = (n, o) => person(FOLK[n], o), VF = ["#ffc62e", "#e2406a", "#4a8fd6", "#5cb84d"], minus = v => String(v).replace("-", "−");
 /* ---------- Tegninger ---------- */
 const flagg = (x, y, f, s = 1) => P(`M${x - 13 * s} ${y}H${x + 13 * s}L${x} ${y + 30 * s}Z`, f, 2.2);
@@ -26,6 +26,7 @@ const storfest = () => { const bord = R(330, 660, 420, 16, "#fff", 4, 2.6) + P("
   return drivhus("juni", { H: 780, vimpler: true, dingsen: "tom", kar: { tom: true }, alt: "Sommerfesten: Drivhuset er pyntet, áhkku, barna og Selma feirer ved et bord med jordbær og saft.", ute: svalestjert(196, 250, .5, -18) + svalestjert(560, 34, .3, 16),
     inne: G(706, 556, .98, person("ahkku", { munn: "ler", h: [44, -120], over: nokkel(46, -128, .55) })), foran: G(96, 590, .8, selvann({ munn: "ler" })) + G(250, 752, 1.06, pynt("una", { munn: "ler", h: [50, -118] })) + G(820, 756, 1.1, pynt("omar", { munn: "aapen", v: [-54, -136], h: [54, -136] })) + G(416, 742, 1.04, pynt("leo", { munn: "ler", v: [-46, -132], h: [48, -98] })) + G(650, 742, 1.04, pynt("mira", { munn: "ler", v: [-48, -104], h: [46, -136] })) + bord }); };
 const egget = () => ark(1000, 268, farget("M905 200L960 256", S, 26) + farget("M905 200L960 256", "#c98f55", 18) + farget("M40 230Q360 200 640 90", "#5a9f45", 11) + [[250, 200, -60], [420, 164, -20], [540, 128, -50]].map(([x, y, v]) => `<path d="M0 0C40 -44 120 -44 160 0C120 36 40 36 0 0Z" fill="#6fb35a" stroke="${S}" stroke-width="3" transform="translate(${x} ${y}) rotate(${v}) scale(.8)"/>`).join("") + C(486, 140, 5, "#f7eeb0", 2) + C(820, 124, 108, "#eaf5dc", 5) + klipp('<circle cx="820" cy="124" r="105"/>', P("M700 190C760 120 880 110 960 170V260H700Z", "#6fb35a", 3) + farget("M720 190Q820 140 950 200", "#4f8c3d", 5) + C(822, 118, 30, "#f7eeb0", 3.4) + lys("M806 108Q812 98 822 96", 5)) + pil(500, 138, 700, 128, S, 5), "Et bitte lite, gult egg på et blad, og det samme egget stort i en lupe");
+const glassto = (x, y, b, h) => G(x, y + h * .5, h / 100, R(-32, -80, 64, 80, "#dff1fb", 12, 3) + R(-28, -96, 56, 17, "#d8432a", 4, 3) + R(-32, -56, 64, 34, "#fff", 0, 2.4) + C(0, -39, 9, "#e2406a", 2) + lys("M-22 -70V-62", 4));   // syltetøyglass
 const diplom = () => ark(1000, 640, R(8, 8, 984, 624, "#fffdf4", 20, 6) + R(28, 28, 944, 584, "none", 14, 2.6) + [[90, 96, 20], [910, 96, -20]].map(([x, y, v]) => svalestjert(x, y, .5, v)).join("") + TX(500, 124, "DIPLOM", { s: 78, f: "#2f7d32" }) + G(446, 200, 1.9, nokkel(0, 0, 1)) + TX(500, 300, "Navn:", { s: 34 }) + farget("M220 372H780", S, 3) + TX(500, 436, "er nå drivhusforsker.", { s: 42 }) + TX(500, 492, "Du kan lure, gjette, prøve og fortelle.", { s: 32 }) + TX(500, 560, "Hilsen áhkku, Una, Leo, Mira, Omar og Selma", { s: 30, f: "#8a4a12" }) + G(96, 600, .62, potte(0, 0, 1.4, "solsikke")) + G(904, 600, .62, potte(0, 0, 1.4, "tomat")), "Diplom til drivhusforskeren");
 return [
 { navn: "Drivhuset er våkent", f: bilde7(),
@@ -34,7 +35,7 @@ return [
     "**Juni.** Det spirer. Det surrer. Det drypper. Drivhuset er våkent! I morgen skal hele gata på fest.",
     "«Jeg har én ting til», sier áhkku. «Etter festen reiser jeg bort i en hel uke. Hvem skal vanne?»",
     "Barna ser på Plaskomat nummer 4. Den vanner én potte. Så ser de på alle pottene i drivhuset. «Oi», sier Omar.",
-    { gjor: "Den siste siden i loggboka! Les av, og tell alle pottene med noe grønt, både på benken og på hylla.", navn: "Loggboka", f: loggside(6), bred: true }
+    { gjor: "Den siste siden i loggboka! Les av, og tell alle pottene med noe grønt i, både på benken og på hylla.", navn: "Loggboka", f: loggside(6), bred: true }
   ],
   del: [
   { navn: "Gode valg", ferd: ["nf2-miljovalg"], km: "KM13815", antall: 1, inn: [
@@ -52,8 +53,8 @@ return [
     { grad: 1, sp: "Hvilke valg er bra for naturen? Sett kryss.", f: kort([["🚲", "sykle"], ["💡", "la lyset stå på"], ["🪡", "reparere"], ["📚", "låne bøker"]], { rute: true, h: 270, s: 28 }), svar: "Sykle, reparere og låne bøker." },
     { grad: 2, sp: "Skriv eller tegn tre ting hjemme som du bruker om igjen.", f: felt(["1", "2", "3"], { h: 260 }), svar: "For eksempel: syltetøyglass til perler, esker til leker og handlenett." },
     { grad: 3, sp: "Vannet renner mens Leo pusser tennene i 2 minutter. Det går 6 liter i minuttet. Hvor mange liter kunne han spart?", linjer: 1, svar: "12 liter: 6 + 6 = 12" },
-    { grad: 4, sp: "Hvorfor er det lurt å telle søppelet både før og etter at klassen rydder?", linjer: 2, svar: "Da vet vi om det hjalp. Vi kan vise tallene til andre i stedet for bare å tro." },
-    { grad: 5, sp: "Dere vil at færre skal bli kjørt til skolen. Hva kan dere gjøre? Hvordan finner dere ut om det virket?", linjer: 4, svar: "For eksempel: Lage gågrupper som møtes på et trygt sted. Telle biler ved skolen en uke før og en uke etter. Tellingen må være til samme tid hver dag." }
+    { grad: 4, sp: "Hvorfor er det lurt å telle søppelet både før og etter at klassen rydder?", linjer: 2, svar: "Da vet vi om det hjalp, og kan vise det til andre." },
+    { grad: 5, sp: "Dere vil at færre skal bli kjørt til skolen. Hva kan dere gjøre? Hvordan finner dere ut om det virket?", linjer: 4, svar: "For eksempel: Lage gågrupper. Telle biler ved skolen en uke før og en uke etter, til samme tid hver dag." }
   ] },
   { navn: "Søppel som blir til noe", ferd: ["nf2-sortering"], km: "KM13815 KM13809", antall: [1, 1, 1, 1, 0], inn: [
     "Husker du pinnen i jorda? I september grov barna ned et epleskrott, et blad, et papir og et plastlokk. Nå henter Mira spaden. Hva tror du de finner?",
@@ -68,10 +69,10 @@ return [
     { feil: "Noen tror at vi kan kaste så mye vi vil, bare vi sorterer.", rett: "Det tar også energi å lage nye ting av gamle. Det aller beste er å kaste mindre." },
     { f: trapp(), t: "Begynn nederst. Den største hylla hjelper mest." }
   ], oppg: [
-    { grad: 1, sp: "Hvor skal det? Tegn strek til riktig dunk.", f: kasser(["🍌", "📰", "🥫", "🍎", "🫙", "📦"], [["Mat"], ["Papir"], ["Glass og metall"]], { h: 420, s: 32 }), svar: "Mat: bananskall og eple. Papir: avis og pappeske. Glass og metall: boks og syltetøyglass." },
+    { grad: 1, sp: "Hvor skal det? Tegn strek til riktig dunk.", f: kasser(["🍌", "📰", "🥫", "🍎", glassto, "📦"], [["Mat"], ["Papir"], ["Glass og metall"]], { h: 420, s: 32 }), svar: "Mat: bananskall og eple. Papir: avis og pappeske. Glass og metall: boks og syltetøyglass." },
     { grad: 2, sp: "Hva kan det bli til? Tegn strek.", f: strek([["t@avis", "t@toalett-\npapir"], ["t@brusboks", "t@sykkel"], ["t@potetskall", "t@jord"]], [2, 0, 1], { h: 370, s: 34 }), svar: "Avis: toalettpapir. Brusboks: sykkel. Potetskall: jord." },
     { grad: 3, sp: "Finn fem ting i et søppelspann hjemme eller på skolen. Hva er de laget av? Lå noe i feil dunk?", linjer: 4, svar: "For eksempel: melkekartong (papp), agurkbit (mat), beger (plast), boks (metall) og tegning (papir). Tegningen lå i feil dunk." },
-    { grad: 4, sp: "Lag et nytt forsøk: Hva går fortest over til jord, et salatblad eller en pinne? Hvordan vil du gjøre det?", linjer: 3, svar: "Jeg graver ned begge like dypt på samme sted og dag. Jeg ser på dem hver måned. Jeg tror salaten blir borte først, for den er myk." },
+    { grad: 4, sp: "Lag et nytt forsøk: Hva går fortest over til jord, et salatblad eller en pinne? Hvordan vil du gjøre det?", linjer: 3, svar: "Grave ned begge like dypt på samme dag, og se på dem hver måned. Salaten blir nok borte først, for den er myk." },
     { grad: 5, sp: "Finn på noe nyttig du kan lage av søppel. Tegn det, og skriv hva det er laget av.", f: felt(["Min gjenbruksting"], { h: 340 }), linjer: 1, svar: "For eksempel: en fuglemater av en melkekartong med to hull og en pinne." }
   ] },
   { navn: "Festen", ferd: [], km: "KM13807 KM13808 KM13812 KM13815", inn: [
@@ -101,5 +102,6 @@ return [
     { grad: 5, sp: "Hva lurer du på nå? Skriv ditt eget spørsmål, og lag en plan for hvordan du kan finne svaret i sommer.", linjer: 5, svar: "Sjekk: Kan du måle eller telle? Er forsøket rettferdig?" }
   ] }
   ],
+  samf: lapper([[R(-240, 104, 480, 60, "#d8a468", 0, 2.4) + potte(0, 104, 1.8, "spire"), "Det spirer."], [G(0, 60, 1, dyr("humle", 0, 60, 210)), "Det surrer."], [R(-240, 104, 480, 60, "#d8a468", 0, 2.4) + G(-34, 104, 1.6, plaskomat(0, 0, 1)), "Det drypper."]], "Tre lapper på veggen: En spire, en humle og en Plaskomat. Drivhuset er våkent."),
   sam: ["Et **miljøvennlig** valg skader naturen lite. Bruk lenge, lån, bytt og reparer.", "Kast mindre. Bruk det om igjen. Sorter det som blir igjen.", "Meitemark, sopp og bakterier lager matrester og løv om til **jord**. Plast kan de ikke spise.", "Batterier og maling er **farlig avfall** og skal leveres av en voksen.", "Vannet i Plaskomaten må stå høyere enn potta.", "Lure, gjette, prøve, feile og prøve igjen: Slik blir ideer bedre."] }
 ]; }];

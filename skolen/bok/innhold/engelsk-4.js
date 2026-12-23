@@ -27,12 +27,13 @@ const verktoy = () => {
     zara: { hud: "#b57d4f", haar: "#1d1614", fris: "hale", genser: "#d9573f", stripe: "#ffe9e0", bukse: "#28324a", sko: "#8a4a2a" },
     mei: { hud: "#f0cda4", haar: "#17110f", fris: "luggbob", genser: "#ffc93c", bukse: "#2f7f8a", sko: "#f2f2f2" },
     gwen: { hud: "#f3cfae", haar: "#5a3722", fris: "fletter", genser: "#2b2740", bukse: "#5b5f77", sko: "#d8432a", briller: "#1f1f2b" },
+    kelner: { hud: "#e0b08a", haar: "#2b1d19", fris: "kort", genser: "#2f6f73", bukse: "#28324a", sko: "#1f1f2b", voksen: true },
     dame: { hud: "#8a5838", haar: "#2a1c17", fris: "bob", genser: "#7a5bd0", bukse: "#3a3f55", sko: "#1f1f2b", voksen: true },
     vakt: { hud: "#e8bd98", haar: "#6b4a2f", fris: "kort", genser: "#1f3f6b", bukse: "#1f2a44", sko: "#1f1f2b", voksen: true, lue: "#1f3f6b" }
   };
   const ALLE = { ...FOLK, ...NY };
-  const NAVN = { ...Object.fromEntries(Object.keys(NY).map(n => [n, n[0].toUpperCase() + n.slice(1)])), abena: "Auntie Abena", pocket: "Mrs Pocket", karim: "Uncle Karim", salma: "Aunt Salma", chef: "The chef", dame: "Woman", vakt: "Guard", leo: "Leo", mira: "Mira", omar: "Omar", una: "Una", mamma: "Tone", gerald: "Gerald", rev: "Miss Fox", sel: "Selma", laerer: "Doctor", bib: "Shop assistant", sjafor: "Driver", deg: "You", venn: "Friend", lege: "Doctor", a: "A", b: "B" };
-  const TONE = { kofi: "#fbdcd6", abena: "#fde3c6", pocket: "#e6eed6", layla: "#fbe0ea", karim: "#dbe7f7", salma: "#d6eeeb", chef: "#f1ece4", niamh: "#d9f0e0", eli: "#d9eff6", zara: "#fbdfd8", mei: "#fff0c2", gwen: "#e4e2ee", dame: "#e8e1f8", vakt: "#dbe4f0", leo: "#fff0c2", mira: "#d8f3ee", omar: "#dff2df", una: "#e8e1f8", mamma: "#fbdfd8", gerald: "#e4f0d4", rev: "#fde3c6", sel: "#dde9f1", laerer: "#fdebcf", lege: "#fdebcf", bib: "#e4def4", sjafor: "#dde8f4", deg: "#fff", venn: "#f1ece4", a: "#fff", b: "#eef1f8" };
+  const NAVN = { ...Object.fromEntries(Object.keys(NY).map(n => [n, n[0].toUpperCase() + n.slice(1)])), abena: "Auntie Abena", pocket: "Mrs Pocket", karim: "Uncle Karim", salma: "Aunt Salma", chef: "The chef", dame: "Woman", kelner: "Waiter", vakt: "Guard", leo: "Leo", mira: "Mira", omar: "Omar", una: "Una", mamma: "Tone", gerald: "Gerald", rev: "Miss Fox", sel: "Selma", laerer: "Doctor", bib: "Shop assistant", sjafor: "Driver", deg: "You", venn: "Friend", lege: "Doctor", a: "A", b: "B" };
+  const TONE = { kofi: "#fbdcd6", abena: "#fde3c6", pocket: "#e6eed6", layla: "#fbe0ea", karim: "#dbe7f7", salma: "#d6eeeb", chef: "#f1ece4", niamh: "#d9f0e0", eli: "#d9eff6", zara: "#fbdfd8", mei: "#fff0c2", gwen: "#e4e2ee", dame: "#e8e1f8", kelner: "#d8f3ee", vakt: "#dbe4f0", leo: "#fff0c2", mira: "#d8f3ee", omar: "#dff2df", una: "#e8e1f8", mamma: "#fbdfd8", gerald: "#e4f0d4", rev: "#fde3c6", sel: "#dde9f1", laerer: "#fdebcf", lege: "#fdebcf", bib: "#e4def4", sjafor: "#dde8f4", deg: "#fff", venn: "#f1ece4", a: "#fff", b: "#eef1f8" };
   const kokkelue = () => P("M-26 -26C-44 -34 -38 -62 -20 -58C-16 -74 16 -74 20 -58C38 -62 44 -34 26 -26Z", HV) + R(-26, -30, 52, 14, HV, 3);
   const flosshatt = (f = "#23203a") => E(0, -22, 38, 7, f) + P("M-24 -24L-27 -66Q0 -74 27 -66L24 -24Q0 -17 -24 -24Z", f) + P("M-25 -36Q0 -28 25 -36L24.500 -27Q0 -19 -24.500 -27Z", RO, 2);
   const hoydeHode = (n, o = {}) => { const p = ALLE[n], ned = p.stol && !o.gaa || o.sitt; return (ned ? -42 : p.voksen ? -88 : -58) - (p.voksen ? 66 : 50) - 30; };
@@ -113,7 +114,8 @@ const verktoy = () => {
   const rute = (tegn, t, { s = 27 } = {}) => (w, h) => { const L = t.split("\n"), th = L.length * s * 1.22 + 18; return klipp(`<rect width="${w}" height="${h - th}"/>`, tegn(w, h - th)) + `<rect y="${h - th}" width="${w}" height="${th}" fill="#fff8e2"/><path d="M0 ${h - th}H${w}" stroke="${S}" stroke-width="2.4"/>` + L.map((q, i) => TX(w / 2, h - th + s * 1.16 + i * s * 1.22, q, { s, v: 600 })).join(""); };
   // Personer på rad med snakkebobler: [["kofi", "Hello!", { munn: "ler" }], …]
   const HOYT = { gerald, rev, sel };
-  const prat = (l, { s = 31, sk = 1.12, himmel = "#dff2ff", bakke = "#e9d3ae", ekstra = "", foran = "", gulv = 26, bak } = {}) => { const m = Math.max(0, ...l.map(q => q[1] ? String(q[1]).split("\n").length * s * 1.2 + 20 : 0)), h = 14 + m + 34 + 200 * sk + gulv, d = 1000 / l.length; return fig(1000, h, (bak ? bak(1000, h) : bg(1000, h, himmel, bakke, h - 74)) + (typeof ekstra === "function" ? ekstra(h) : ekstra) + l.map(([n, t, o = {}], i) => { const x = d * (i + .5) + (o.x || 0), stor = ALLE[n] && ALLE[n].voksen ? .82 : 1; return G(x, h - gulv, sk * stor, HOYT[n] ? HOYT[n](o) : hvem(n, o)) + (t ? si(x + (o.dx || 0), 14 + (m - (t.split("\n").length * s * 1.2 + 20)), t, { s, til: [-(o.dx || 0), 28] }) : ""); }).join("") + (typeof foran === "function" ? foran(h) : foran), l.map(q => `${NAVN[q[0]] || ""}: ${q[1] || ""}`).join(" ").replace(/\n/g, " "), 900); };
+  const brekk = (t, maks) => String(t).split("\n").map(l => { let u = "", n = 0; l.split(" ").forEach(w => { const q = bredde(w + " "); if (n && n + q > maks) { u += "\n" + w; n = q; } else { u += (u ? " " : "") + w; n += q; } }); return u; }).join("\n");
+  const prat = (l, { s = 31, sk = 1.12, himmel = "#dff2ff", bakke = "#e9d3ae", ekstra = "", foran = "", gulv = 26, bak } = {}) => { l = l.map(([n, t, o]) => [n, t && brekk(t, (1000 / l.length - 52) / (s * 1.04)), o || {}]); const m = Math.max(0, ...l.map(q => q[1] ? String(q[1]).split("\n").length * s * 1.2 + 20 : 0)), h = 14 + m + 34 + 200 * sk + gulv, d = 1000 / l.length; return fig(1000, h, (bak ? bak(1000, h) : bg(1000, h, himmel, bakke, h - 74)) + (typeof ekstra === "function" ? ekstra(h) : ekstra) + l.map(([n, t, o = {}], i) => { const x = d * (i + .5) + (o.x || 0), stor = ALLE[n] && ALLE[n].voksen ? .82 : 1; return G(x, h - gulv, sk * stor, HOYT[n] ? HOYT[n](o) : hvem(n, o)) + (t ? si(x + (o.dx || 0), 14 + (m - (t.split("\n").length * s * 1.2 + 20)), t, { s, til: [-(o.dx || 0), 28] }) : ""); }).join("") + (typeof foran === "function" ? foran(h) : foran), l.map(q => `${NAVN[q[0]] || ""}: ${q[1] || ""}`).join(" ").replace(/\n/g, " "), 900); };
   const lite = p => typeof p === "function" ? fig(120, 120, p(), "", 90) : /^@/.test(p) ? fig(150, 130, G(75, 118, p === "@sokk" ? .7 : 1.05, TING[p.slice(1)]()), "", 110) : fig(100, 100, EM(50, 72, p, 66), "", 80);
 
   /* ---------- Rammer som HTML ----------  mørk skrift på lys bunn, så de virker i begge temaene */
@@ -131,10 +133,10 @@ const verktoy = () => {
   const plakat = (l, { f = FF, bunn = "#fffdf6", side = "center", s = 1.4 } = {}) => `<div style="border:3px solid ${f};border-radius:.7em;background:${bunn};color:#1d1a2f;padding:.6em 1em .8em;text-align:${side};break-inside:avoid"><p style="margin:0 0 .15em;font-family:var(--bhode);font-weight:800;font-size:${s}em;line-height:1.2;color:${f};text-align:center">${T(en(l[0]))}</p>${l.slice(1).map(t => t === "-" ? `<hr style="border:0;border-top:2px dashed ${f};margin:.45em 0">` : Array.isArray(t) ? `<p style="margin:.1em 0;display:flex;justify-content:space-between;gap:1em;text-align:left"><span>${T(en(t[0]))}</span><b style="white-space:nowrap">${T(en(t[1]))}</b></p>` : `<p style="margin:.12em 0">${T(en(t))}</p>`).join("")}</div>`;
   const skilt = (l, { f = BL, s = 1.15 } = {}) => `<div style="display:flex;flex-wrap:wrap;gap:.7em;justify-content:center">${l.map(([t, no, g]) => `<div style="text-align:center;break-inside:avoid;max-width:14em"><div style="background:${g || f};color:#fff;border:2.4px solid #1d1a2f;border-radius:.5em;padding:.4em .9em;font-family:var(--bhode);font-weight:750;font-size:${s}em;line-height:1.25">${T(en(t)).replace(/\n/g, "<br>")}</div>${no ? `<p style="margin:.2em 0 0;font-size:.78em;line-height:1.3;color:var(--svak)">${T(no)}</p>` : ""}</div>`).join("")}</div>`;
   const oppslag = (ord, klasse, l, { lyd = "" } = {}) => `<div style="break-inside:avoid;border-left:4px solid ${FF};padding:.1em 0 .1em .8em;margin:.2em 0"><p style="margin:0"><b style="font-size:1.15em">${T(en(ord))}</b> ${lyd ? `<span style="color:var(--svak)">${lyd}</span> ` : ""}<i>${klasse}</i></p>${l.map((q, i) => `<p style="margin:.1em 0 0 .2em">${l.length > 1 ? `<b style="color:var(--fs)">${i + 1}</b> ` : ""}${T(q)}</p>`).join("")}</div>`;
-  const ordhjelp = s => `<div style="background:var(--kort);border:1.4px solid var(--strek);border-radius:.7em;padding:.4em .9em .5em;font-size:.86em;line-height:1.5;margin:.5em 0 .3em;break-inside:avoid"><b style="font-family:var(--bhode);color:var(--fs)">Ordhjelp</b> ${s.split("|").map(q => { const [a, b] = q.split(";"); return `<span style="white-space:nowrap"><b>${T(en(a))}</b> ${T(b)}</span>`; }).join(" · ")}</div>`;
+  const ordhjelp = s => `<div style="background:var(--kort);border:1.4px solid var(--strek);border-radius:.7em;padding:.4em .9em .5em;font-size:.86em;line-height:1.5;margin:.5em 0 .3em;break-inside:avoid"><b style="font-family:var(--bhode);color:var(--fs)">Ordhjelp</b> ${s.split("|").map(q => { const [a, b] = q.split(";"); return `<span style="display:inline-block"><b>${T(en(a))}</b> ${T(b)}</span>`; }).join(" · ")}</div>`;
   // Fortellingen: nr, tittel, når og hvor, avsnitt skilt med tom linje, ordhjelp "wave;vinke|…", bilde
   let del = 0; const ep = (tittel, hvor, tekst, hjelp, bilde = "") => ({ les: tittel, av: `**The Yellow Case, part ${++del}.** ${hvor}`, f: (bilde || "") + (hjelp ? ordhjelp(hjelp) : ""), tekst: engelsk(tekst) });
-  const engelsk = t => t.trim().split(/\n\s*\n/).map(a => a.split("\n").map(q => /\{/.test(q) ? q : en(q.trim())).join("\n")).join("\n\n");
+  const engelsk = t => t.trim().split(/\n\s*/).map(q => /\{/.test(q) ? q : en(q.trim())).join("\n\n");
   // Saksmappa sist i hvert kapittel
   const saken = (nr, dato, sted, vet, gjett, spm) => `<div style="background:#fbf0cd;color:#1d1a2f;border:2.4px solid #1d1a2f;border-radius:.2em .9em .9em .9em;padding:.6em 1.2em 1em;break-inside:avoid"><p style="margin:0 0 .3em;display:flex;justify-content:space-between;gap:.2em 1em;flex-wrap:wrap;border-bottom:3px solid ${GU};padding-bottom:.25em"><b style="font-family:var(--bhode);font-size:1.25em">${T(en("THE CASE FILE"))} ${nr}</b><span>${T(en(dato))} · ${T(en(sted))}</span></p><p style="margin:.4em 0 .1em;font-size:.82em;color:#5b6078">${T(en("What we know"))} (det vi vet)</p>${vet.map(t => `<p style="margin:0 0 .1em;padding-left:1.1em;text-indent:-1.1em">✓ ${T(en(t))}</p>`).join("")}<p style="margin:.55em 0 .1em;font-size:.82em;color:#5b6078">${T(en("What we think"))} (det vi tror)</p>${gjett.map(([n, t]) => `<p style="margin:0 0 .1em"><b>${n}:</b> ${T(en(t))}</p>`).join("")}<p style="margin:.55em 0 0"><b>${T(spm || "Hva tror du?")}</b></p><p style="margin:0;border-bottom:1.3px solid #b9a566;height:1.9em"></p><p style="margin:0;border-bottom:1.3px solid #b9a566;height:1.9em"></p></div>`;
   const skjema = (tittel, l, { f = FF } = {}) => `<div style="border:2.4px solid ${f};border-radius:.8em;padding:.5em 1em .9em;break-inside:avoid"><p style="margin:0 0 .1em;font-family:var(--bhode);font-weight:800;color:${f}">${T(tittel)}</p>${l.map(([t, n = 1]) => `<p style="margin:.55em 0 0;display:flex;gap:.6em;align-items:flex-end"><span style="flex:none;max-width:62%">${T(t)}</span><span style="flex:1;border-bottom:1.3px solid var(--strek);height:1.6em"></span></p>` + `<p style="margin:0;border-bottom:1.3px solid var(--strek);height:2em"></p>`.repeat(n - 1)).join("")}</div>`;
@@ -164,34 +166,263 @@ const verktoy = () => {
   // Bare ringene, til bruk i Lytt: [["seven", "eleven"], …], første er riktig
   const ringer = (l, fro = 1) => { const r = tilfeldig(fro * 31 + l.length), v = l.map(q => r.bland(q)); return l.map((q, i) => `<div style="display:flex;gap:.7em;align-items:baseline;margin:.35em 0;break-inside:avoid"><b style="color:var(--f);min-width:.8em">${i + 1}</b><ul class="p-ring rad" style="margin:0!important">${v[i].map(w => `<li>${T(en(w))}</li>`).join("")}</ul></div>`).join(""); };
   const kart = (navn, o) => F.kart(navn, { d: 0, ...o });
-  const vits = (sp, svar, hvorfor) => ({ navn: "Kofi's joke book", f: fig(150, 150, G(75, 96, 1.5, hode(NY.kofi, { munn: "ler" })), "Kofi ler", 150), visste: `**${en(sp)}**\n\n**${en(svar)}**\n\n${hvorfor}` });
-  Object.assign(V, K, { klar: 1, en, HV, RO, BL, GR, GU, BR, FF, MO, NY, ALLE, NAVN, TONE, hvem, portrett, gerald, geraldhode, rev, revhode, sel, koffert, aapenKoffert, urskive, vekkeur, sokk, egg, kortbunke, boksen, notatbok, hone, eske, TING, flosshatt, vogn, lok, spor, perrong, stskilt, hengeur, hvelv, slott, bigben, dekker, rekkehus, hvalbein, klippe, pir, hoteller, hylle, teppe, scenerom, dukketeater, stjerner, foto, scene, si, bredde, nr, serie, rute, prat, lite, boks, lin, kort, samtale, lang, epost, melding, notat, plakat, skilt, oppslag, ordhjelp, ep, engelsk, saken, skjema, rutenett, fyll, setninger, sjekk, fet, O, Skriv, Lytt, Par, Bygg, Sorter, Rekke, Ring, ringer, kart, vits });
+  const vits = (sp, svar, hvorfor, o = {}) => ({ navn: "Geralds vits", f: fig(150, 150, G(75, 88, 1.12, geraldhode({ munn: "ler", ...o })), "Trolldukken ler", 150), visste: `**${en(sp)}**\n\n**${en(svar)}**\n\n${hvorfor}` });
+  Object.assign(V, K, { klar: 1, en, HV, RO, BL, GR, GU, BR, FF, MO, NY, ALLE, NAVN, TONE, hvem, portrett, gerald, geraldhode, rev, revhode, sel, koffert, aapenKoffert, urskive, vekkeur, sokk, egg, kortbunke, boksen, notatbok, hone, eske, TING, flosshatt, vogn, lok, spor, perrong, stskilt, hengeur, hvelv, slott, bigben, dekker, rekkehus, hvalbein, klippe, pir, hoteller, hylle, teppe, scenerom, dukketeater, stjerner, foto, scene, brekk, si, bredde, nr, serie, rute, prat, lite, boks, lin, kort, samtale, lang, epost, melding, notat, plakat, skilt, oppslag, ordhjelp, ep, engelsk, saken, skjema, rutenett, fyll, setninger, sjekk, fet, O, Skriv, Lytt, Par, Bygg, Sorter, Rekke, Ring, ringer, kart, vits });
   return V;
 };
-bok("engelsk-4", { navn: "Engelsk 4", under: "x", fag: ["engelsk"], trinn: 4, sett: ["engelsk-4"], om: "x", tegn: ["folk"], ord: {} }, () => {
- const V=verktoy(),{G,fig,bg,hvem,gerald,rev,sel,koffert,aapenKoffert,vekkeur,sokk,egg,kortbunke,boksen,notatbok,hone,vogn,lok,spor,perrong,stskilt,hengeur,hvelv,slott,bigben,dekker,rekkehus,hvalbein,klippe,pir,hoteller,sjo,hylle,scenerom,dukketeater,foto,prat,samtale,epost,notat,saken,portrett,NAVN,scene,sky,TX,kart,flosshatt,stjerner,ordhjelp,oppslag,skilt,melding,serie,rute}=V;
- return [{navn:"T",laer:["x"],sam:["x"],del:[{navn:"d",ferd:[],oppg:[{sp:"x",svar:"x"}],inn:[
- {f:fig(1000,420,bg(1000,420,"#eef6fb","#d9c9a8",380)+["kofi","abena","pocket","layla","karim","salma","chef"].map((n,i)=>G(80+i*140,390,1,hvem(n))).join(""))},
- {f:fig(1000,300,bg(1000,300,"#eef6fb","#d9c9a8",270)+["niamh","eli","zara","mei","gwen","dame","vakt"].map((n,i)=>G(80+i*140,280,1,hvem(n))).join(""))},
- {f:fig(1000,280,bg(1000,280,"#eef6fb","#d9c9a8",240)+G(100,250,1.2,gerald())+G(270,250,1.2,gerald({munn:"ler",v:[-60,-110]}))+G(430,250,1.2,gerald({munn:"trist"}))+G(590,250,1.2,gerald({munn:"o",oye:"lukket"}))+G(750,250,1.2,rev())+G(900,250,1.2,sel()))},
- {f:fig(1000,280,bg(1000,280,"#eef6fb","#d9c9a8",240)+G(130,250,1.2,koffert())+G(400,250,1,aapenKoffert(G(0,-40,.8,gerald({munn:"ler"}))))+G(600,250,1.2,vekkeur())+G(700,250,1.2,egg())+G(800,250,1.2,kortbunke())+G(920,250,1.2,boksen()))},
- {f:fig(1000,200,bg(1000,200,"#eef6fb","#d9c9a8",170)+G(40,130,1.2,sokk())+G(560,180,1.4,notatbok())+G(720,170,1.5,hone())+G(880,180,1,hvem("kofi",{hatt:true,munn:"ler"})))},
- {f:fig(1000,360,hvelv(1000,360)+spor(1000,246)+G(160,250,1,vogn())+G(500,250,1,vogn(340,{stripe:"#2f6fd0"}))+G(830,250,1,lok())+perrong(1000,360,270)+G(150,110,1,stskilt("York"))+G(850,90,1,hengeur(7,30))) },
- {f:fig(1000,360,bg(1000,360,"#cfeaf7","#8fb06a",340)+G(280,350,1,slott())+G(620,350,.9,bigben())+G(840,350,.9,dekker()))},
- {f:fig(1000,300,bg(1000,300,"#e6eef6","#b9b3bd",270)+G(20,280,1,rekkehus(5))+G(500,280,1,hoteller(4)))},
- {f:fig(1000,360,'<rect width="1000" height="360" fill="#7f94b8"/>'+G(480,150,1.1,hvalbein()))},
- {f:fig(1000,360,bg(1000,360,"#cfeaf7","",0)+sjo(1000,360,240)+G(300,250,1,klippe())+G(500,260,1,pir()))},
- {f:fig(1000,460,scenerom(1000,460,G(330,90,1,dukketeater(340,310,(b,h)=>G(b*.3,h+20,.8,gerald())+G(b*.7,h+20,.8,rev())))))},
- {f:foto((b,h)=>bg(b,h,"#cfeaf7","#8fb06a",h-60)+G(b/2-40,h-50,.8,slott())+G(b*.78,h-10,1.2,gerald({munn:"ler"})),"Gerald in Edinburgh. He likes the castle."),side:true},
- "Tekst ved siden av bildet {en:The dog} og mer tekst.",
- {f:kart("europa",{utsnitt:[49.5,-9,60.5,4],farg:{GB:"gul"},punkt:[["Edinburgh",55.95,-3.19,"rod","v"],["London",51.51,-.13,"rod","h"],["Crewe",53.09,-2.44,"rod","v"],["York",53.96,-1.08,"rod","h"],["Llandudno",53.32,-3.83,"rod","v"]],linje:[{p:[[55.95,-3.19],[51.51,-.13]],farge:"bla"}]})},
- {f:prat([["kofi","Hello! I'm Kofi."],["una","Hi!\nIs this your case?",{munn:"o"}],["mamma","I want tea!"],["gerald","Grrr."]])},
- {f:samtale([["kofi","Hello!"],["una","Hi!"],["gerald","Grrr!"],["rev","Oh dear."],["sel","Fish?"],["pocket","Now then."],["chef","Yes?"],["lege","Open wide."]])},
- {f:epost({fra:"Una",til:"Lost Property",emne:"Yellow case",dato:"Sunday 4 October",tekst:"Dear Mrs Pocket,\n\nHello there.\n\nBest wishes,\nUna",vedlegg:"photo.jpg"})},
- {f:notat("MAGIC E",["Put an E at the end.","cap → cape"])},
- {f:saken(1,"Sunday 4 October","Edinburgh",["The case is not ours.","There is a clock with no hands."],[["Leo","The owner is a spy."]])},
- {f:ordhjelp("wave;vinke|aunt;tante|suitcase;koffert|lost;mistet")},{f:oppslag("case","substantiv",["koffert, kasse","sak: {en:a police case}"])},{f:skilt([["WAY OUT","utgang"],["Mind the gap","pass på åpningen","#c93a2b"]])},{f:melding("Hello there!","Mrs Pocket")},
- {f:serie([rute((b,h)=>bg(b,h,"#cfeaf7","#8fb06a",h-40)+G(b/2,h-20,1,hvem("kofi")),"On Saturday Kofi\nopens his case."),rute((b,h)=>bg(b,h,"#cfeaf7","#8fb06a",h-40)+G(b/2,h-20,1,gerald()),"There is a troll in it.")],{kol:2,h:330})}
- ]}]}];
+// Ordlista: engelsk;norsk. Samlet under forbokstaven
+const ORDLISTE = "";
+const ORDBOK = {};
+ORDLISTE.split("|").filter(Boolean).forEach(q => { const [a, b] = q.split(";"), k = a[0].toUpperCase(); ORDBOK[k] = (ORDBOK[k] ? ORDBOK[k] + " · " : "") + `**{en:${a}}** ${b}`; });
+bok("engelsk-4", {
+  navn: "Engelsk 4", under: "The Yellow Case", fag: ["engelsk"], trinn: 4, sett: ["engelsk-4"], tegn: ["folk"],
+  om: "To gule kofferter står under et bord på en kafé i Edinburgh. De er helt like. Klokka er nesten ett. Så sier det BANG, og etterpå er ingenting som før.\n\nNå har Leo, Mira, Omar og Una feil koffert. I den ligger det ei klokke uten visere, et egg av tre, en tre meter lang sokk og et bilde av ei høne med hatt. I den andre kofferten ligger trolldukken Grums, og han skal på scenen om sju dager.\n\nHvem eier den gule kofferten? Barna leter fra Skottland til London, fra London til York og helt ut til havet i Wales. Hver gang de nesten får tak i eieren, er det ett engelsk ord som ødelegger alt.\n\nKan du oppdage feilen før dem? Da trenger du det du lærer i denne boka: å snakke med folk, lese, stave, slå opp ord, spørre, fortelle hva som skjedde i går, og skrive dine egne historier.",
+  bruk: "Boka er ei fortelling i mange deler, og hver del heter {en:The Yellow Case}. Forklaringene er på norsk. Det folk sier på reisen, er på engelsk.\n\n**Les det engelske høyt.** Er det flere som snakker, kan dere ta hver deres rolle.\n\n**Ikke stopp på hvert nye ord.** Les hele avsnittet først. De vanskeligste ordene står i ruta *Ordhjelp*, og ordlista bakerst har resten.\n\n**Vær detektiv.** I hver del av fortellingen er det spor. Sist i kapitlet ligger saksmappa, {en:The Case File}. Skriv hva du tror før du leser videre.\n\n**Lån et par ører.** Noen oppgaver har tegnet 👂. Da skal en annen lese en tekst høyt for deg, to ganger. Teksten står i fasiten bakerst. Ikke kikk!",
+  ord: ORDBOK,
+  forside: () => {
+    const { fig, klipp, G, C, R, P, hvem, gerald, koffert, vogn, lok, spor, perrong, tre, gran, sol, sky, si } = verktoy();
+    const hue = "#8fb06a";
+    return fig(1000, 1040, klipp('<rect width="1000" height="1040" rx="26"/>', '<rect width="1000" height="1040" fill="#cfeaf7"/>' + G(850, 150, 1.3, sol()) + G(160, 120, 1.2, sky()) + G(560, 90, .9, sky())
+      + P("M-10 470C160 330 330 340 470 430C640 320 820 330 1010 440V700H-10Z", "#a9c98a", 0) + P("M-10 540C200 440 420 460 620 540C780 470 900 480 1010 530V760H-10Z", hue, 0) + G(90, 560, .9, gran()) + G(150, 580, .7, gran()) + G(930, 560, .9, gran()) + G(620, 560, .8, tre())
+      + spor(1000, 716) + G(176, 722, 1.5, vogn(400, { vindu: 4 })) + G(690, 722, 1.55, lok()) + perrong(1000, 1040, 760)
+      + G(120, 1000, 1.25, hvem("leo", { munn: "ler", h: [48, -120] })) + G(265, 1000, 1.2, hvem("omar", { munn: "o" })) + G(430, 1000, 1.25, hvem("mira", { munn: "ler" })) + G(860, 1000, 1.25, hvem("una", { munn: "o", v: [-46, -120] }))
+      + G(645, 1010, 1.5, koffert({ lapp: "?" })) + G(645, 836, 1.05, gerald({ munn: "ler", v: [-64, -112] }))), "Fire barn på en perrong. Et tog kjører forbi. På en gul koffert sitter en trolldukke og vinker.", 1000);
+  }
+}, () => {
+  const V = verktoy(), { fig, klipp, bg, G, C, R, P, E, TX, EM, S, HV, RO, BL, GR, GU, BR, FF, tre, gran, sky, hvem, portrett, gerald, rev, sel, koffert, aapenKoffert, urskive, vekkeur, sokk, egg, kortbunke, boksen, notatbok, hone, slott, dekker, foto, scene, si, nr, serie, rute, prat, boks, lin, kort, samtale, lang, epost, melding, notat, plakat, skilt, ordhjelp, ep, saken, skjema, rutenett, fyll, setninger, sjekk, fet, O, Skriv, Lytt, Par, Bygg, Sorter, Rekke, Ring, ringer, vits, sjo } = V;
+  const veggklokke = (x, y, t, m, r = 40) => G(x, y, 1, urskive(r, { t, m }));
+  // Kafeen på stasjonen: to like kofferter under bordet
+  const kafe = () => scene(1000, 520, '<rect width="1000" height="520" fill="#f4e3c8"/>' + '<rect y="400" width="1000" height="120" fill="#c99a6b"/>' + [0, 1, 2, 3, 4, 5].map(i => `<path d="M${i * 200 - 60} 520L${i * 190 + 30} 400" stroke="#a9784a" stroke-width="3"/>`).join("")
+    + R(330, 40, 340, 150, "#bfe0f2", 6, 4) + G(500, 188, .62, slott()) + P("M500 40V190M330 115H670", "none", 4) + R(330, 40, 340, 150, "none", 6, 4) + veggklokke(236, 92, 12, 59, 44) + G(880, 118, 1, R(-90, -60, 180, 110, "#33566b", 6) + TX(0, -26, "TEA", { s: 26, f: HV }) + TX(0, 6, "SCONES", { s: 24, f: "#ffe9b8" }) + TX(0, 36, "SOUP", { s: 24, f: HV }))
+    + G(560, 398, 1.05, hvem("vakt", { munn: "smil" })) + EM(500, 300, "✉️", 34) + G(655, 398, 1.05, hvem("chef".length && "nabo", { munn: "lukket" })) + G(700, 330, .5, vekkeur())
+    + G(930, 404, 1.1, hvem("dame", { munn: "smil" })) + G(888, 404, .95, P("M-34 -26H34L26 0H-26Z", "#b0713f") + G(4, -22, .62, hone({ hatt: false })) + P("M-34 -26H34L26 0H-26Z", "#c98f55"))
+    + G(70, 430, 1.2, hvem("leo", { munn: "smil" })) + G(170, 424, 1.2, hvem("mira", { munn: "ler" })) + G(262, 424, 1, hvem("mamma", { munn: "ler", h: [44, -168] })) + G(372, 430, 1.2, hvem("una", { munn: "smil", se: 1.6 }))
+    + G(742, 432, 1.02, hvem("abena", { munn: "smil" })) + G(628, 440, 1.2, hvem("kofi", { munn: "smil", se: -1.6, v: [-44, -100] })) + C(574, 312, 9, "#ffd34d", 2.4)
+    + R(20, 366, 410, 18, "#a9784a", 5) + P("M60 384V500M390 384V500", "none", 9) + EM(120, 366, "🥪", 34) + EM(220, 366, "☕", 34) + EM(320, 366, "🥤", 34) + R(566, 372, 250, 18, "#a9784a", 5) + P("M596 390V500M790 390V500", "none", 9) + EM(690, 372, "🥪", 32)
+    + G(300, 500, .92, hvem("omar", { munn: "smil" })) + G(478, 508, .84, koffert({ lapp: false })) + G(664, 508, .84, koffert({ lapp: false })) + EM(735, 506, "🎒", 50), "Kafeen på stasjonen i Edinburgh. Leo, Mira, Tone, Una og Omar sitter ved et bord. Ved nabobordet sitter en gutt med rød genser og en dame med kamera. To gule kofferter står på gulvet.");
+  // Vandrerhjemmet: kofferten er åpen
+  const funnet = () => fig(1000, 430, klipp('<rect width="1000" height="430" rx="22"/>', '<rect width="1000" height="430" fill="#dfe8f6"/><rect y="250" width="1000" height="180" fill="#c9a27a"/>' + G(170, 330, 1.18, aapenKoffert()) + G(330, 230, .98, sokk(21)) + G(400, 396, 1.15, vekkeur()) + G(520, 380, 1.15, egg()) + G(650, 392, 1.1, kortbunke()) + G(790, 392, 1, boksen("000")) + G(918, 392, 1.02, notatbok()) + G(850, 172, 1, `<g transform="rotate(5)">${R(-66, -122, 132, 146, "#fffefa", 3, 2.2)}${R(-55, -111, 110, 104, "#cfe8d6", 0, 1.8)}${G(-6, -22, .92, hone())}</g>`)
+    + [[60, 390], [330, 200], [345, 390], [474, 390], [590, 390], [722, 392], [868, 392], [760, 70]].slice(1).map(([x, y], i) => nr(x, y, i + 1)).join("")) + R(1.8, 1.8, 996.4, 426.4, "none", 22, 3.6), "En åpen gul koffert. Ved siden av ligger 1 en lang, stripete sokk, 2 en klokke uten visere, 3 et egg av tre, 4 tomme kort, 5 en boks med hengelås, 6 en notatbok og 7 et bilde av en høne med hatt", 1000);
+  // Byen: tre gater på tvers. Man starter nederst på Station Road og går oppover. o.vei: [[x, y], …], o.navn: false gir bokstaver i stedet for navn
+  const STED = [["station", 500, 560, "🚉"], ["library", 350, 440, "📚"], ["bakery", 650, 440, "🥐"], ["park", 160, 440, "🌳"], ["church", 350, 270, "⛪"], ["bank", 160, 270, "🏦"], ["museum", 650, 270, "🏛️"], ["school", 160, 105, "🏫"], ["hospital", 840, 270, "🏥"], ["post office", 650, 105, "📮"], ["café", 840, 105, "☕"], ["bookshop", 350, 105, "📖"], ["toy shop", 840, 440, "🧸"]];
+  const bykart = ({ vei, navn = true, uten = [], meg = true } = {}) => fig(1000, 640, klipp('<rect width="1000" height="640" rx="22"/>', '<rect width="1000" height="640" fill="#dbe9c9"/>' + [185, 355, 520].map(y => `<rect x="0" y="${y - 27}" width="1000" height="54" fill="#fffdf6"/>`).join("") + `<rect x="473" y="0" width="54" height="640" fill="#fffdf6"/>` + ["CASTLE STREET", "KING STREET", "MILL STREET"].map((t, i) => TX(900, [192, 362, 527][i], t, { s: 18, f: "#7d7a80" })).join("") + `<g transform="translate(507 90) rotate(-90)">${TX(0, 0, "STATION ROAD", { s: 18, f: "#7d7a80" })}</g>`
+    + STED.filter(q => q[0] !== "station" && !uten.includes(q[0])).map(([t, x, y, e]) => R(x - 82, y - 54, 164, 104, "#fff8e8", 10, 2.4) + EM(x, y + 6, e, 48) + (navn ? TX(x, y + 38, t, { s: 23 }) : "")).join("") + R(400, 562, 200, 70, "#cfe0f7", 10, 2.4) + EM(436, 612, "🚉", 40) + TX(524, 606, "station", { s: 25 })
+    + (vei ? P("M" + vei.map(q => q.join(" ")).join("L"), "none", 9, `style="stroke:${RO}" stroke-dasharray="4 16"`) + C(...vei[vei.length - 1], 13, RO, 3) : "") + (meg ? C(500, 545, 13, RO, 3) : "")), "Kart over en by. Station Road går rett opp fra stasjonen. Tre gater krysser: Mill Street, King Street og Castle Street.", 1000);
+  const pilrute = (d, t, no, x = "") => ({ f: fig(200, 170, '<rect width="200" height="170" rx="16" fill="#dbe9c9"/>' + x + P(d, "none", 15) + P(d, "none", 8, `style="stroke:${RO}"`), t, 200), t: `**{en:${t}}** ${no}` });
+  const pilhode = (x, y, v) => `<path d="M0 -24L18 6H-18Z" fill="${RO}" stroke="${S}" stroke-width="3" transform="translate(${x} ${y}) rotate(${v})"/>`;
+  const etasjer = () => fig(1000, 470, '<rect width="1000" height="470" rx="22" fill="#e6f1fa"/><rect y="424" width="1000" height="46" fill="#b9b3bd"/>' + R(300, 40, 400, 384, "#e9d9bd", 4) + P("M284 44L500 -6L716 44Z", "#5b5166") + [136, 232, 328].map(y => `<path d="M300 ${y}H700" stroke="${S}" stroke-width="7"/>`).join("") + [["second floor", "🧸", 128], ["first floor", "☕", 224], ["ground floor", "📚", 414]].map(([t, e, y], i) => EM(i === 2 ? 380 : 380, y - (i === 2 ? 10 : 6), e, 50)).join("") + EM(450, 318, "🗺️", 50) + EM(560, 414, "🐈", 40) + TX(500, 90, "", {})
+    + [[86, "second floor", "3. etasje"], [184, "first floor", "2. etasje"], [376, "ground floor", "1. etasje"]].map(([y, a, b], i) => TX(150, y + 10, a, { s: 32, f: FF }) + TX(850, y + 10, b, { s: 32 }) + P(`M${i === 2 ? 268 : 252} ${y}H296M704 ${y}H760`, "none", 3)).join("") + R(618, 340, 56, 84, "#9a6a52", 3) + C(628, 384, 4, GU, 0), "x", 1000);
+  // Huset med tre etasjer: engelske navn til venstre, norske til høyre
+  const hus3 = () => fig(1000, 420, '<rect width="1000" height="420" rx="22" fill="#e6f1fa"/><rect y="378" width="1000" height="42" fill="#b9b3bd"/>' + P("M284 66L500 8L716 66Z", "#5b5166") + R(300, 66, 400, 312, "#e9d9bd", 4) + [[170, "second floor", "3. etasje", "🧸", "🪁"], [274, "first floor", "2. etasje", "☕", "🍰"], [378, "ground floor", "1. etasje", "📚", "🐈"]].map(([y, a, b, e1, e2], i) => (i < 2 ? `<path d="M300 ${y}H700" stroke="${S}" stroke-width="7"/>` : "") + EM(380, y - 14, e1, 58) + EM(500, y - 14, e2, 48) + (i === 2 ? R(610, y - 86, 56, 84, "#9a6a52", 3) + C(620, y - 42, 4, GU, 0) : R(600, y - 84, 60, 48, "#cfeaf7", 3)) + TX(146, y - 40, a, { s: 33, f: FF }) + TX(856, y - 40, b, { s: 33 }) + P(`M262 ${y - 52}H294M706 ${y - 52}H764`, "none", 3)).join(""), "Et hus med tre etasjer. Ground floor er første etasje, first floor er andre etasje, second floor er tredje etasje", 1000);
+
+  const en = V.en;
+  return fet([
+  { navn: "Not my suitcase!",
+    f: scene(1000, 460, '<rect width="1000" height="460" fill="#cfeaf7"/>' + G(160, 100, 1, sky()) + G(800, 70, 1.1, sky()) + '<rect y="330" width="1000" height="130" fill="#b9b3bd"/>' + G(500, 338, 1.35, slott()) + '<rect y="330" width="1000" height="10" fill="#8fb06a"/>' + G(110, 440, 1.2, hvem("leo", { munn: "ler" })) + G(240, 440, 1.2, hvem("mira", { munn: "o", v: [-46, -118] })) + G(380, 440, 1.15, hvem("omar", { munn: "smil" })) + G(560, 440, .98, hvem("mamma", { munn: "ler", h: [52, -178] })) + G(720, 440, 1.2, hvem("una", { munn: "smil" })) + G(836, 446, 1.02, koffert({ lapp: false })), "Leo, Mira, Omar, Tone og Una med den gule kofferten foran slottet i Edinburgh"),
+    laer: ["Holde en samtale i gang, og være uenig på en vennlig måte", "Bestille mat og drikke, lese en meny og spørre om prisen", "Spørre om veien og forstå svaret", "Skrive en e-post og bruke engelsk trygt på nettet"],
+    inn: [
+      "Leo, Mira, Omar og Una har laget dukketeater. Stykket heter {en:The Troll Who Couldn't Sleep}, og det handler om et troll som ikke får sove. Nå er de bedt til en festival i Wales! Der skal barn fra hele verden vise fram fortellingene sine, og alt skal være på engelsk.\n\nReisen går med tog gjennom Skottland, England og Wales, og den tar ei uke. Tone er med. Hun er mammaen til Mira, og hun elsker å snakke engelsk. Hun sier feil hele tida, og det bryr hun seg ikke om.",
+      { f: boks(`<div style="display:flex;gap:1.2em;align-items:center;flex-wrap:wrap"><div style="flex:1 1 11em;text-align:center;color:#1f6b4a"><p style="margin:0;font-family:var(--bhode);font-weight:800;font-size:1.5em;line-height:1.1">${T(en("THEATR FACH"))}</p><p style="margin:0">${T(en("Llandudno, Wales"))}</p></div><div style="flex:2 1 16em">${lin("**{en:Stories from everywhere}**")}${lin("{en:Saturday 10 October, 7.30 pm}")}${lin("{en:Puppets from Norway:} *{en:The Troll Who Couldn't Sleep}*")}</div></div>`, { bunn: "#fdf6dd", kant: "#1f6b4a" }), t: "Billetten. {en:Theatr Fach} er walisisk. Barna tror det bare er et navn." }
+    ],
+    del: [
+    /* ---------- 1A ---------- */
+    { navn: "Kast ballen tilbake", ferd: ["e4-samtale"], antall: [0, 0, 0, 1, 0], inn: [
+      ep("Under the table", "Edinburgh, Saturday 3 October", `It is Saturday, and it is nearly one o'clock. The café at the station in Edinburgh is full.
+
+“Five people, four sandwiches and one yellow suitcase,” says Tone. “Everything is here!”
+
+Una pushes the yellow suitcase under the table. There are three puppets in it: a troll, a fox and a seal. “Careful,” she says. “The stars of the show are in there.”
+
+A boy in a red jumper sits at the next table. He is playing with a coin.
+
+“Is this your first time in Scotland?” he asks.
+“Yes, it is,” says Una. “What about you?”
+“Me too!” says the boy. “Do you like trains?”
+“I love trains, because you can walk around in them,” says Una. “Do you like them?”
+“I like the trains, but I don't like the sandwiches,” says the boy.
+
+Then it happens. BOOM!
+
+The cups jump. A hen in a basket jumps. Tone jumps too, and now there is tea everywhere. Chairs fall over. Bags fall over. Everybody talks at the same time.
+
+“Don't worry!” says the woman behind the counter. “It's only the gun at the castle. It goes off at one o'clock.”
+
+“One o'clock?” says Leo. “Our bus!”
+
+Everybody takes their bags and runs. Una takes a yellow suitcase. It feels heavy today. But she doesn't stop, and she doesn't look inside.`, "suitcase;koffert|puppet;dukke i dukketeater|next;neste, ved siden av|coin;mynt|hen;høne|basket;kurv|fall over;velte|everybody;alle|counter;disk|gun;kanon|goes off;smeller|heavy;tung", ""),
+      { f: kafe(), t: "Kafeen, ett minutt før det smeller. Se godt etter. Hvem er her, og hva har de med seg?" },
+      { visste: "I slottet i Edinburgh står det en kanon som heter {en:the One O'Clock Gun}. Den smeller klokka ett, nesten hver dag, og har gjort det siden 1861. Den ble laget for skipene på fjorden. De trengte å stille klokkene sine riktig før de seilte ut. På søndager er kanonen stille.", navn: "Er det sant med kanonen?" },
+      { tenk: "Hva skjedde med koffertene, tror du? Finn setningen i teksten som er det første sporet.", svar: "De to gule koffertene ble byttet om i bråket. Sporet er {en:It feels heavy today.} Una har fått en koffert som er tyngre enn hennes." },
+      "Du kaster en ball til en venn. Vennen tar imot, legger den i lomma og går. Litt rart? Slik føles det når du spør {en:Do you like trains?} og bare får {en:Yes.} til svar.\n\nEn god samtale går fram og tilbake. Se på gutten i den røde genseren og Una. De har aldri møtt hverandre før, og likevel går det av seg selv. Hvorfor?",
+      { f: prat([["una", "I love trains, because you can walk around in them."], ["kofi", "I like the trains, but I don't like the sandwiches.", { munn: "ler" }]], { s: 33, ekstra: h => `<path d="M300 ${h - 120}Q500 ${h - 250} 700 ${h - 120}" fill="none" stroke="#1d1a2f" stroke-width="4" stroke-dasharray="3 13" stroke-linecap="round"/>` + EM(500, h - 168, "⚽", 46) }), t: "Den ene kaster, og den andre kaster tilbake." },
+      "Una gjør tre ting. Hun **svarer**, hun sier **litt til**, og så **spør** hun tilbake.",
+      { tab: [["Det du gjør", "Det Una sier"], ["Svar", "{en:I love trains}"], ["Si litt til", "{en:because you can walk around in them.}"], ["Spør tilbake", "{en:Do you like them?}"]] },
+      { regel: "Svar, si litt til og spør tilbake. Den letteste måten å spørre tilbake på er {en:What about you?} Det betyr «Hva med deg?» og passer nesten alltid.", navn: "Ballregelen" },
+      { eks: "Gjør det korte svaret til et godt svar: {en:Do you have a pet?} {en:No.}", los: ["**Svar:** {en:No, I don't.}", "**Si litt til:** {en:But my grandmother has two sheep.}", "**Spør tilbake:** {en:What about you?}"] },
+      "### Vis at du hører etter\n\nI en samtale er det også viktig hva du gjør når den andre snakker. Små ord viser at du lytter.",
+      { f: kort("Really?;Er det sant?|Me too!;Jeg også!|Me neither.;Ikke jeg heller.|That's great!;Så bra!|Oh no!;Å nei!|I agree.;Det er jeg enig i.", { kol: 3 }) },
+      "Hva er forskjellen på {en:Me too} og {en:Me neither}? Se på setningen du svarer på. Er det et *ikke* i den, bruker du {en:Me neither}.",
+      { f: samtale([["leo", "I like cheese."], ["mira", "Me too!"], ["leo", "I don't like hot milk."], ["mira", "Me neither."]]) },
+      { feil: "{en:I am agree.}", rett: "{en:I agree.} På norsk *er* vi enige. På engelsk er {en:agree} et verb, noe du gjør, så det skal ikke stå {en:am} foran. Tone sier dette feil minst én gang om dagen." },
+      "### Når du er uenig\n\nDet er helt greit å være uenig. Men sier du {en:No, that's wrong!}, faller ballen i bakken. Start heller med å vise at du har hørt etter:",
+      { f: samtale([["omar", "I think dogs are the best pets."], ["una", "I see what you mean, but I think cats are easier. They wash themselves!"], ["omar", "That's true. But a cat never brings my shoes."]]), t: "{en:I see what you mean, but …} betyr «Jeg skjønner hva du mener, men …»" },
+      { snakk: "To sitter ved siden av hverandre på toget og har aldri møtt hverandre. Begynn med {en:Hello! Is this seat free?} Hold samtalen i gang så lenge dere klarer. Den som ikke kaster ballen tilbake, må reise seg og bytte plass.\n\nTing å snakke om: {en:pets, food, trains, school, football, brothers and sisters}.", navn: "Togkupeen" },
+      { ...vits("Why did the bicycle fall over?", "Because it was two-tired!", "{en:Two-tired} betyr «med to dekk». Men det høres ut som {en:too tired}, og det betyr «for trøtt».") }
+    ], oppg: [
+      Par(1, "Hva betyr uttrykkene? Trekk strek.", "Really?;Er det sant?|Me too!;Jeg også!|Me neither.;Ikke jeg heller.|What about you?;Hva med deg?|I agree.;Det er jeg enig i."),
+      O(1, "Hva passer: {en:Me too!} eller {en:Me neither}?", fyll(["I love pancakes. ____________", "I don't like spiders. ____________", "I'm tired today. ____________", "I can't whistle. ____________"]), "a) {en:Me too!} b) {en:Me neither.} c) {en:Me too!} d) {en:Me neither.}"),
+      Ring(2, "Noen snakker til deg. Hvilket svar kaster ballen tilbake?", [["I play the drums.", "Really? Are they loud?", "I have a bike and a dog."], ["Do you like rain?", "No, I don't. Do you?", "No. No. No, thank you."], ["We've got a new kitten!", "Oh, what's its name?", "It is Tuesday today."]]),
+      Rekke(2, "Samtalen er hakket i biter. Skriv tall, så den kommer i riktig rekkefølge.", ["Hi! What are you reading?", "It's a book about sharks.", "Sharks? Are they dangerous?", "Some of them are. Do you like sharks?", "Only in books!"]),
+      Skriv(3, "Svar på spørsmålet. Husk alle de tre tingene i ballregelen.\n\n{en:What do you like to eat on a trip?}", 3, "{en:I like to eat apples and buns, because they taste good on a train. What about you?}"),
+      Skriv(4, "Si det på en vennlig måte. Begynn med {en:I see what you mean, but …}\n\na) {en:No! Football is boring!}\n\nb) {en:You're wrong. Winter is the best!}", 4, "a) {en:I see what you mean, but I think football is a bit boring.} b) {en:I see what you mean, but I think winter is the best.}"),
+      O(4, "Les samtalen mellom Una og gutten i teksten {en:Under the table} en gang til.\n\na) Hvor mange ganger blir ballen kastet tilbake med et spørsmål?\n\nb) Hvem sier litt til uten at noen ber om det?", "", "a) Fire spørsmål: {en:Is this your first time in Scotland?} {en:What about you?} {en:Do you like trains?} {en:Do you like them?} To av dem er Unas, og de sender ballen *tilbake*. b) Begge. Una sier {en:because you can walk around in them}, og gutten sier {en:but I don't like the sandwiches}.", { linjer: 3 }),
+      Skriv(5, "Skriv en samtale på åtte linjer mellom Leo og postmannen på kafeen. De skal være uenige om én ting, men fortsatt være venner til slutt. Bruk minst tre av uttrykkene du har lært.", 7, "{en:Leo: Hello! Do you like your job?} {en:Postman: Yes, I do. I walk all day. What about you? Do you like walking?} {en:Leo: No, I don't. I like buses.} {en:Postman: I see what you mean, but you can't say hello to a dog from a bus.} {en:Leo: That's true! Do you like dogs?} {en:Postman: Most of them. Do you?} {en:Leo: I love dogs.} {en:Postman: Me too, but not when they eat my letters!}")
+    ] },
+    /* ---------- 1B ---------- */
+    { navn: "Kan jeg få, takk?", ferd: ["e4-butikk"], antall: [0, 1, 0, 0, 1], inn: [
+      ep("A sock, a clock and a hen", "Edinburgh, Saturday evening", `“Let's wake up the troll,” says Leo. They are sitting on the floor in their room at the hostel.
+
+Una opens the yellow suitcase. Then she closes it again.
+
+“That's not a troll,” she says.
+“What is it?” asks Omar.
+“It's a sock.”
+
+She opens the suitcase one more time. There is a sock on top, with red, white, blue and green stripes. Leo pulls it. He pulls and pulls. The sock is three metres long!
+
+“Who has a foot like that?” says Mira. “A giraffe?”
+
+Under the sock there is a clock with no hands. There is a wooden egg, and there are seven blank cards. There is a small box with a lock, and a black notebook. Last of all, Omar finds a photo of a hen. The hen is wearing a hat.
+
+Nobody speaks for a long time.
+
+“This is not my suitcase,” says Una. Her voice is very small. “Where's Grums?”
+
+Grums is the troll. He has purple hair, two button eyes and only one tooth. Una and her grandmother made him.
+
+“Somebody out there has a yellow suitcase with a troll in it,” says Mira. “And they don't know why.”
+“The show is next Saturday,” says Omar. “We've got one week.”
+“Then we've got a case,” says Leo.
+“Yes,” says Una. “The wrong one.”
+“No, a *case*! Like detectives!”`, "hostel;vandrerhjem|stripes;striper|pull;dra|metre;meter|hands;visere (og hender)|wooden;av tre|blank;tom, uten skrift|lock;lås|notebook;notatbok|is wearing;har på seg|button;knapp|tooth;tann|wrong;feil"),
+      { f: funnet(), t: "Alt som lå i kofferten. Behold denne siden i hodet. Du får bruk for den helt til siste kapittel." },
+      { tenk: "Hva heter tingene på engelsk? Bruk tallene på bildet, og let i teksten. Hvem tror du eier sånne ting?", svar: "1 {en:a sock} · 2 {en:a clock with no hands} · 3 {en:a wooden egg} · 4 {en:seven blank cards} · 5 {en:a small box with a lock} · 6 {en:a black notebook} · 7 {en:a photo of a hen}. Hvem som eier dem? Det får du ikke vite ennå.", linjer: 4 },
+      "Detektiver må ha frokost. Søndag morgen sitter de på en kafé, og Tone vil bestille.",
+      { f: prat([["mamma", "Hello! I want a tea!", { munn: "ler" }], ["kelner", "Oh. Do you?", { munn: "skeptisk" }]], { s: 34, bakke: "#c99a6b", himmel: "#f4e3c8", ekstra: h => R(560, 40 + h * .1, 0, 0, "none", 0, 0) }) },
+      "Tone mener det godt. Likevel høres det ut som en ordre. I Storbritannia pakker man bestillingen inn i høflige ord.",
+      { tab: [["Litt brått", "Høflig"], ["{en:I want a tea.}", "{en:Can I have a tea, please?}"], ["{en:Give me a scone.}", "{en:I'd like a scone, please.}"], ["{en:What does it cost?}", "{en:How much is it, please?}"], ["{en:No.}", "{en:No, thank you.}"]], t: "{en:I'd like} er en kort måte å si {en:I would like} på. Det betyr «Jeg vil gjerne ha»." },
+      { regel: "Be om noe med {en:Can I have …, please?} eller {en:I'd like …, please.}\n\nSpør om prisen med {en:How much is it?}", navn: "Høflig ved disken" },
+      { feil: "{en:How much costs it?}", rett: "{en:How much is it?} På norsk sier vi «Hvor mye koster det?». Oversetter du ord for ord, blir det rart på engelsk." },
+      ...lang([["kelner", "Good morning! What can I get you?"], ["omar", "Good morning! Can I have a cheese toastie, please?"], ["kelner", "Of course. Anything to drink?"], ["omar", "I'd like an orange juice, please. How much is it?"], ["kelner", "That's five pounds seventy, please."], ["omar", "Here you are."], ["kelner", "Thank you. Here's your change. Enjoy your breakfast!"]], 4),
+      "{en:Here you are} betyr «vær så god» når du gir noen noe. {en:Change} er vekslepengene. Og {en:a toastie} er et varmt, klemt smørbrød.",
+      "### Pund og pence\n\nI Storbritannia betaler man med **pund** og **pence**. Pund skrives med tegnet £, og det står *foran* tallet. Hundre pence er ett pund.",
+      { f: fig(1000, 190, '<rect width="1000" height="190" rx="18" fill="#eef4ea"/>' + [["1p", 26, "#c98a5a"], ["5p", 24, "#dfe3ea"], ["10p", 31, "#dfe3ea"], ["20p", 29, "#dfe3ea"], ["50p", 36, "#dfe3ea"]].map(([t, r, f], i) => C(70 + i * 92, 95, r + 6, f, 3) + TX(70 + i * 92, 104, t, { s: 23 })).join("") + C(548, 95, 40, "#f0d58a", 3) + C(548, 95, 28, "#e9edf2", 2) + TX(548, 105, "£1", { s: 28 }) + C(650, 95, 46, "#f0d58a", 3) + C(650, 95, 33, "#e9edf2", 2) + TX(650, 105, "£2", { s: 30 }) + R(724, 52, 120, 84, "#9fcfd6", 6, 3) + TX(784, 106, "£5", { s: 38 }) + R(860, 48, 128, 92, "#e2b678", 6, 3) + TX(924, 106, "£10", { s: 38 }), "Mynter på 1, 5, 10, 20 og 50 pence, 1 pund og 2 pund, og sedler på 5 og 10 pund", 1000), t: "Noen av pengene. {en:A coin} er en mynt, og {en:a note} er en seddel." },
+      { tab: [["Vi skriver", "Vi sier"], ["£3", "{en:three pounds}"], ["£2.50", "{en:two pounds fifty}"], ["80p", "{en:eighty pence} eller {en:eighty p} (si «pi»)"], ["£1.20", "{en:one pound twenty}"]] },
+      { visste: "Tre skotske banker lager sine egne pengesedler. Du kan altså få en tier i Edinburgh som ser helt annerledes ut enn en tier i London. Begge er ekte penger.", navn: "Skotske sedler" },
+      { f: plakat(["THE TARTAN TEAPOT", "Breakfast and lunch", "-", ["Porridge with honey", "£3.40"], ["Cheese toastie", "£3.90"], ["Tomato soup with bread", "£4.50"], ["Scone with butter and jam", "£2.80"], "-", ["Tea", "£1.60"], ["Orange juice", "£1.80"], ["Hot chocolate", "£2.20"], "-", "Please tell us if you have an allergy."], { f: "#2f6f73" }), t: "Menyen på kafeen. {en:Porridge} er havregrøt, og {en:jam} er syltetøy." },
+      { gjor: "Åpne en kafé på kjøkkenet eller i klasserommet. Skriv en meny med priser i pund. Én er kelner ({en:waiter}), og to er gjester.\n\nGjestene må si {en:please} i hver bestilling. Glemmer de det, får de noe helt annet enn det de ba om!", navn: "Kafeen din" },
+      { ...vits("Waiter, waiter! There's a fly in my soup!", "Not so loud, or everybody will want one!", "En klassisk kelnervits. {en:Waiter} er kelner, og {en:a fly} er ei flue.") }
+    ], oppg: [
+      Par(1, "Hva sier du? Trekk strek.", "Here you are.;Når du gir noen noe|How much is it?;Når du lurer på prisen|Can I have a tea, please?;Når du bestiller|No, thank you.;Når du ikke vil ha mer|Excuse me!;Når du vil at noen skal høre på deg"),
+      O(1, "Skriv prisen med tall og tegn.", fyll(["four pounds ________", "two pounds twenty ________", "ninety pence ________", "six pounds fifty ________"]), "a) £4 b) £2.20 c) 90p d) £6.50"),
+      Sorter(2, "Er det høflig eller brått? Skriv setningene på riktig plass.", "Høflig: I'd like a scone, please.;Can I have some water, please?;No, thank you. | Brått: Give me the menu!;I want soup now!;Hey, you! Tea!"),
+      O(2, "Bruk menyen fra {en:The Tartan Teapot}. Svar på engelsk.\n\na) {en:How much is the soup?}\n\nb) {en:What can you buy for two pounds twenty?}\n\nc) {en:Which food has jam in it?}", "", "a) {en:It's four pounds fifty.} b) {en:Hot chocolate.} (Du kan også kjøpe te eller juice, og få vekslepenger.) c) {en:The scone.}", { linjer: 4 }),
+      Skriv(3, "Skriv det gjesten sier.\n\n{en:Waiter: Hello! What can I get you?}\n\n{en:You:} ______________________________\n\n{en:Waiter: Anything to drink?}\n\n{en:You:} ______________________________\n\n{en:Waiter: That's six pounds, please.}\n\n{en:You:} ______________________________", 0, "{en:Can I have the soup, please?} · {en:Yes, please. I'd like a tea.} · {en:Here you are.}", { linjer: undefined }),
+      Lytt(3, "Tre gjester bestiller hos {en:The Tartan Teapot}. Se på menyen, og skriv hva hver av dem får, og hva de må betale.", "{en:Guest one: Good morning! I'd like the porridge, please. And can I have a tea?} … {en:Guest two: Hello! Can I have a scone, please? No, wait. Two scones, please. Nothing to drink, thank you.} … {en:Guest three: Hi! I don't like tea. Can I have a hot chocolate and a cheese toastie, please?}", rutenett(["Gjest", "Mat og drikke", "Pris"], ["1", "2", "3"]), "1: {en:porridge} og {en:tea}, £5.00 · 2: to {en:scones}, £5.60 · 3: {en:hot chocolate} og {en:cheese toastie}, £6.10"),
+      O(4, "Tone har £7. Hun vil ha suppe og noe å drikke, og hun vil ha minst 50 pence igjen. Hvilke drikker kan hun velge? Vis hvordan du tenker.", "", "Suppen koster £4.50. Da har hun £2.50 igjen. Skal hun ha 50p til overs, kan drikken koste høyst £2.00. Hun kan velge {en:tea} (£1.60) eller {en:orange juice} (£1.80), men ikke {en:hot chocolate} (£2.20).", { linjer: 4 }),
+      Skriv(5, "Lag en morsom samtale på en kafé der alt går galt. Kanskje kelneren hører feil, eller kanskje maten rømmer? Alle må være høflige hele veien, uansett hva som skjer.", 6, "{en:Guest: Excuse me. Can I have a soup, please?} {en:Waiter: Of course. Here you are. One shoe!} {en:Guest: Thank you, but this is a shoe. I'd like a soup, please.} {en:Waiter: Oh, I'm so sorry! How is the shoe?} {en:Guest: It's a bit hard. How much is it?}")
+    ] },
+    /* ---------- 1C ---------- */
+    { navn: "Unnskyld, hvor er …?", ferd: ["e4-vei"], antall: [0, 0, 0, 1, 0], inn: [
+      ep("The first floor", "Edinburgh, Sunday 4 October", `On Sunday morning Una phones the café at the station.
+
+“A yellow suitcase? Yes!” says the woman. “Somebody phoned an hour ago. They've got your suitcase, and you've got theirs! They'll be at the Thistle Bookshop at three o'clock. There's a café on the first floor. You can meet them there.”
+
+Una writes it down: *Thistle Bookshop. 3 o'clock. First floor.*
+
+“Excuse me,” says Mira to a man with a dog. “How do we get to the Thistle Bookshop?”
+“Go straight on, past the church,” says the man. “Take the third street on the left. The bookshop is on the corner.”
+
+It is a big bookshop with a lift, a cat and a thousand books. Tone looks at Una's note.
+
+“First floor,” she says. “It's here! We are standing on it!” She jumps up and down on the floor to show them.
+
+They wait by the door with the yellow suitcase. Three o'clock. Half past three. Four o'clock. A lot of people come in, but nobody has a yellow suitcase.
+
+“They're not here,” says Una.
+
+Then Omar looks at the sign by the lift. He reads it once. He reads it again.
+
+“Oh no,” he says. “We're on the wrong floor.”
+
+They take the lift up. The café is nearly empty.
+
+“The people with the yellow suitcase?” says the waiter. “They waited for an hour! They left two minutes ago. There's a door to the street up here too. That's Edinburgh for you.”
+
+On the table there is a paper napkin. Somebody has written on it:
+
+*Sorry we missed you! Your troll says hello. What's his name? I call him Gerald.*`, "phone;ringe|theirs;deres|past;forbi|corner;hjørne|lift;heis|note;lapp|stand;stå|sign;skilt|floor;gulv og etasje|empty;tom|left;dro (og venstre)|ago;for … siden|napkin;serviett|missed;gikk glipp av"),
+      "Stakkars Una. Beskjeden var helt riktig, og alle ordene var lette. Likevel ventet de på feil sted i en hel time! Synderen er ett lite uttrykk: {en:first floor}.",
+      { f: hus3(), t: "I Storbritannia begynner de å telle én etasje lenger opp enn oss." },
+      { regel: "**{en:ground floor}** = 1. etasje (den på bakken)\n\n**{en:first floor}** = 2. etasje\n\n**{en:second floor}** = 3. etasje", navn: "Britiske etasjer" },
+      { visste: "I USA teller de som i Norge. Der er {en:first floor} den nederste etasjen. Så det holder ikke å vite *hva* folk sier. Du må også vite *hvor* de kommer fra.", navn: "Ikke likt overalt" },
+      "### Spør om veien\n\nMira gjorde det riktig. Hun begynte med {en:Excuse me}, som betyr «unnskyld» når du vil snakke med noen. Så spurte hun:",
+      { f: melding("How do I get to the bookshop, please?"), t: "«Hvordan kommer jeg til bokhandelen?» Du kan også si {en:Where's the bookshop, please?}" },
+      { rad: [pilrute("M100 150V62", "Go straight on", "Gå rett fram", pilhode(100, 40, 0)), pilrute("M130 150V80H64", "Turn left", "Ta til venstre", pilhode(44, 80, -90)), pilrute("M70 150V80H136", "Turn right", "Ta til høyre", pilhode(156, 80, 90))] },
+      { gjor: "Hold opp begge hendene med håndbaken mot deg. Strekk ut tommelen og pekefingeren. Den ene hånda lager en riktig L. Det er venstre hånd, {en:left}!", navn: "L-trikset" },
+      "Nå kan du lese kartet over byen. De røde prikkene viser veien til Mira og de andre fra stasjonen.",
+      { f: bykart({ vei: [[500, 545], [500, 185], [350, 185]] }), t: "{en:Go straight on. Take the third street on the left. The bookshop is on the corner.}" },
+      { tab: [["Hvor er det?", "På norsk"], ["{en:next to the bank}", "ved siden av banken"], ["{en:opposite the bank}", "rett overfor banken, på den andre siden av gata"], ["{en:between the bank and the church}", "mellom banken og kirken"], ["{en:on the corner}", "på hjørnet"], ["{en:on the left / on the right}", "på venstre / høyre side"], ["{en:past the church}", "forbi kirken"]] },
+      { eks: "Forklar veien fra stasjonen til {en:the museum} på kartet.", los: ["Finn første gate du skal svinge i. Museet ligger mellom {en:King Street} og {en:Castle Street}.", "Tell gatene på høyre side fra stasjonen: {en:Mill Street} er den første, og {en:King Street} er den andre.", "Si hvor du skal: {en:Go straight on. Take the second street on the right. The museum is on the left, opposite the bakery.}"] },
+      { feil: "{en:Take the second street to left.}", rett: "{en:Take the second street on the left.} Gata ligger *på* venstre side: {en:on the left}. Skal du svinge, sier du {en:turn left}, helt uten småord." },
+      "Skjønner du ikke svaret, er det bare å si {en:Sorry, can you say that again, please?} Alle gjør det. Og takk til slutt: {en:Thank you for your help!}",
+      { snakk: "Den ene er turist, og den andre bor i byen. Turisten velger et sted på kartet i hemmelighet og spør om veien *fra* stasjonen til et *annet* sted. Den som svarer, får ikke peke. Turisten følger veien med fingeren.\n\nByttet dere roller? Da kan dere prøve med ryggen mot hverandre og hvert deres kart.", navn: "Turist i byen" }
+    ], oppg: [
+      Par(1, "Hvor er katten? Trekk strek mellom engelsk og norsk.", "next to the box;ved siden av esken|opposite the box;rett overfor esken|between the boxes;mellom eskene|past the box;forbi esken|on the corner;på hjørnet"),
+      Ring(1, "Se på kartet. Hva er riktig?", [["Where is the park?", "It's next to the library.", "It's next to the hospital."], ["Where is the café?", "It's next to the post office.", "It's opposite the library."], ["Where is the church?", "It's opposite the library.", "It's next to the hospital."]]),
+      O(2, "Se på kartet. Du står på stasjonen. Skriv {en:left} eller {en:right}.", fyll(["The bakery is on the ________.", "The library is on the ________.", "The post office is on the ________.", "The school is on the ________."]), "a) {en:right} b) {en:left} c) {en:right} d) {en:left}"),
+      O(2, "Skiltet ved heisen i bokhandelen ser slik ut. Hvor skal de gå? Svar med den engelske etasjen.", plakat(["LIFT", ["2", "Toys and games"], ["1", "Café, maps"], ["G", "Children's books"]], { f: "#33566b" }) + fyll(["Leo wants a new game: ______________", "Tone wants a cup of tea: ______________", "Omar wants a comic for children: ______________"]), "a) {en:second floor} b) {en:first floor} c) {en:ground floor}"),
+      O(3, "Følg veien på kartet, og skriv hvor du kommer.\n\na) {en:Go straight on. Take the first street on the right. It's next to the bakery.}\n\nb) {en:Go straight on. Take the second street on the left. It's next to the church, on the right.}", "", "a) {en:The toy shop.} b) {en:The bank.}", { linjer: 2 }),
+      Lytt(3, "Du står på stasjonen på kartet. Den som leser, forklarer veien til tre steder. Følg med fingeren, og skriv hvor du kommer.", "{en:One. Go straight on. Take the third street on the right. It's opposite the museum, on the left.} … {en:Two. Go straight on. Take the second street on the right. Go past the museum. It's next to the museum, on the left.} … {en:Three. Don't walk far! Go straight on. It's the first building on the left.}", fyll(["______________", "______________", "______________"]), "a) {en:the post office} b) {en:the hospital} c) {en:the library}"),
+      Skriv(3, "Skriv et spørsmål og et svar. Du vil til {en:the school}, og den du spør, forklarer veien fra stasjonen.", 4, "{en:Excuse me, how do I get to the school?} {en:Go straight on. Take the third street on the left. The school is on the right, next to the bookshop. Thank you!}"),
+      O(4, "En engelsk venn og en amerikansk venn skal møte deg i hvert sitt hus. Begge sier {en:Meet me on the first floor}. Hvor går du?", "", "Til den engelske vennen går du opp til 2. etasje. Til den amerikanske blir du nede i 1. etasje.", { linjer: 3 }),
+      Skriv(5, "Skriv svaret på servietten. Una vil fortelle hva som gikk galt, hva trollet egentlig heter, og foreslå et nytt sted å møtes. Vær så nøyaktig at ingen kan gå feil denne gangen.", 5, "{en:Hello! Sorry! We were on the ground floor, and you were on the first floor. The troll's name is Grums, but Gerald is nice too. Can we meet at the station at ten o'clock? We'll be under the big clock, next to the bakery.}")
+    ] },
+    /* ---------- 1D ---------- */
+    { navn: "E-post til hittegodset", ferd: ["e4-nett"], antall: [1, 0, 0, 0, 1], inn: [
+      "Søndag kveld er Una fortvilet. Hun vil legge ut et bilde på nettet, så hele verden kan se det.",
+      { f: boks(lin("**{en:HELP!!!}**") + lin("{en:My name is Una} ▇▇▇▇▇▇▇▇{en:. I'm 9. I'm at the} ▇▇▇▇▇▇ {en:Hostel, room} ▇▇{en:. My phone number is} ▇▇▇▇▇▇▇▇{en:. Bring me my suitcase!}"), { kant: RO }), t: "Dette skrev Una først. Omar tok en svart tusj og strøk ut noe. Hvorfor?" },
+      "«Stopp», sier Omar. «Nå vet alle på jorda hvor du sover.»\n\nDe fleste på nettet er helt vanlige folk. Men du vet aldri hvem som leser. Derfor har Una og Omar laget to lister.",
+      { tab: [["Det er greit å skrive", "Det holder du for deg selv"], ["fornavnet ditt, eller et kallenavn", "hele navnet ditt"], ["at du liker hunder og sjakk", "adressen, skolen og hvor du er nå"], ["at du leter etter en gul koffert", "telefonnummer og passord"], ["bilder av ting, dyr og tegninger", "bilder av deg selv og andre uten lov"]] },
+      { regel: "Lurer du på om noe er greit å sende? Spør en voksen *før* du trykker på send.\n\nEr noen ekle mot deg på nettet, er det aldri din feil. Si det til en voksen du stoler på. Du kan også ringe Alarmtelefonen for barn og unge på **116 111**. Det er gratis, og de svarer hele døgnet.", navn: "Trygg på nettet" },
+      "### Hvem skal få e-posten?\n\nTone vet råd. Togselskapet har et eget kontor for ting folk mister. På norsk heter det *hittegods*, og på engelsk heter det {en:Lost Property}. Kontoret ligger i byen York, og der jobber {en:Mrs Pocket}.",
+      { f: epost({ fra: "Una", til: "Lost Property Office, York", emne: "A yellow suitcase", dato: "Sunday 4 October", tekst: "Dear Mrs Pocket,\n\nMy name is Una. We were at the station café in Edinburgh on Saturday, and I took the wrong suitcase. It is yellow, and mine is yellow too!\n\nThere are three puppets in my suitcase: a troll, a fox and a seal. The troll has purple hair and only one tooth. We need them on Saturday 10 October.\n\nCan you help us, please?\n\nBest wishes,\nUna" }), t: "Unas e-post. Hun forteller det som trengs, og ikke mer." },
+      { tab: [["Del", "Hva er det?", "Hos Una"], ["{en:Subject}", "emnet: hva handler det om?", "{en:A yellow suitcase}"], ["{en:Greeting}", "hilsenen", "{en:Dear Mrs Pocket,}"], ["{en:Text}", "det du vil si", "Hvem, hva, når og hva hun vil"], ["{en:Ending}", "avslutningen", "{en:Best wishes,}"], ["{en:Name}", "navnet ditt", "{en:Una}"]], t: "En e-post har fem deler. Mangler emnet, vet ikke den som får den, hva den gjelder." },
+      "{en:Dear} betyr «kjære», og det brukes også til folk du ikke kjenner. Til en venn kan du skrive {en:Hi Leo,} og slutte med {en:See you!}",
+      { feil: "{en:Hello Mrs Pocket. i have lost my suitcase can you find it}", rett: "{en:Hello Mrs Pocket,} (ny linje) {en:I have lost my suitcase. Can you find it, please?} Ordet {en:I} er alltid stor bokstav på engelsk, også inne i en setning. Husk punktum, spørsmålstegn og {en:please}." },
+      "### Oversetteren tar feil\n\nUna skrev først på norsk og lot en oversetter på nettet gjøre jobben. Den skrev {en:I have lost three dolls.} Mrs Pocket lette lenge i hylla med dokker og barnevogner!",
+      { tab: [["Norsk", "Engelsk", "Hva er det?"], ["dukke", "{en:doll}", "en dukke du leker med"], ["dukke", "{en:puppet}", "en dukke i et dukketeater"]] },
+      "Oversetteren visste ikke hva slags dukke Una mente. Den gjettet. En **ordbok** viser deg *begge* ordene, og så kan du velge selv.",
+      { regel: "Bruk oversetteren til å skjønne en tekst fort. Bruk ordboka når du skal finne det riktige ordet. Les alltid over til slutt: Betyr det virkelig det jeg vil si?", navn: "Oversetter eller ordbok?" },
+      "Allerede mandag morgen kommer svaret.",
+      { f: epost({ fra: "Mrs Pocket, Lost Property Office", til: "Una", emne: "Re: A yellow suitcase", dato: "Monday 5 October", tekst: "Dear Una,\n\nThank you for your email. What a mystery!\n\nThe owner of the other suitcase wrote to me yesterday. They are very sorry. They are on a train trip, just like you.\n\nI can't tell you their name. I never give names or addresses to people I don't know. That's my rule, and it's a good one! But I can send messages from you to them, and from them to you.\n\nThe troll is fine. He has a new name. Here is a photo.\n\nBest wishes,\nMrs Pocket\n\nP.S. My cardigan has eleven pockets, so I never lose anything.", vedlegg: "gerald-1.jpg" }), t: "{en:Re:} betyr at dette er et svar. {en:Cardigan} er strikkejakke, og {en:P.S.} er noe man legger til etterpå." },
+      { side: true, f: foto((b, h) => bg(b, h, "#cfeaf7", "#8fb06a", h - 70) + G(110, 70, .7, sky()) + G(b / 2 - 60, h - 56, 1.02, slott()) + G(b * .76, h + 4, 1.5, gerald({ munn: "ler", v: [-60, -100] })), "Gerald at the castle. He likes Scotland.", { h: 380 }), t: "Bildet som lå ved. Grums har det visst ganske fint." },
+      { tenk: "Mrs Pocket skriver {en:they} om eieren, selv om det kanskje bare er én person. Hvorfor gjør hun det, tror du?", svar: "Hun vil ikke røpe om eieren er en gutt, en jente, en mann eller en kvinne. På engelsk kan man si {en:they} om én person når man ikke vet det, eller ikke vil si det." },
+      { snakk: "Leo har kjøpt ei gul mappe. På den har han skrevet {en:THE CASE FILE} med tykk tusj. Hver gang de finner ut noe nytt, skal det inn der. Du finner mappa sist i hvert kapittel.\n\nVelg én ting fra kofferten hver. Hva kan den brukes til, og hvem kan eie den? Begynn med {en:I think} (jeg tror) eller {en:Maybe} (kanskje). Den andre svarer {en:I agree} eller {en:I see what you mean, but …}", navn: "Hvem eier kofferten?" },
+      { f: saken(1, "Monday 5 October", "Edinburgh", ["We have the wrong yellow suitcase.", "The owner is on a train trip.", "The owner is kind, because they wrote on the napkin.", "They call our troll Gerald."], [["Leo", "The owner is a clockmaker. The clock isn't finished."], ["Mira", "It's a postman. That's why there are blank cards."], ["Omar", "It's a farmer. Look at the hen!"], ["Una", "I don't know. But I want my troll."]], "Hva tror du? {en:I think the owner is …, because …}") }
+    ], oppg: [
+      Sorter(1, "Hva kan Una skrive på nettet, og hva holder hun for seg selv?", "Greit: I like trolls.;I have a yellow suitcase.;My favourite food is soup. | For deg selv: This is my password.;I live at number 12.;My phone number is …", { fro: 2 }),
+      Rekke(2, "Sett delene i e-posten i riktig rekkefølge. Skriv tall.", ["Subject: Lost umbrella", "Dear Mrs Pocket,", "I lost my umbrella on the train to York. It is green.", "Best wishes,", "Mira"]),
+      O(2, "Les svaret fra Mrs Pocket. Riktig ({en:true}) eller galt ({en:false})?", fyll(["The owner is on a bus trip. ________", "Mrs Pocket knows the owner's name. ________", "Mrs Pocket can send messages. ________", "Her cardigan has seven pockets. ________"]), "a) {en:false} (det er en togtur) b) {en:true} c) {en:true} d) {en:false} (elleve)"),
+      O(3, "Oversetteren har valgt feil ord. Hva skulle det ha stått? Velg mellom {en:glasses · bank · letter}.", fyll(["Jeg har mistet brillene mine. {en:I have lost my} **{en:drinking glass}**. → {en:my} ________", "Jeg skrev et brev til bestefar. {en:I wrote a} **{en:board}** {en:to Grandad}. → {en:a} ________"]), "a) {en:glasses} b) {en:letter} (Oversetteren tok feil av *brev* og *brett*.) {en:Bank} blir til overs."),
+      Skriv(3, "Du har mistet noe på toget. Skriv en e-post til Mrs Pocket med alle de fem delene. Fortell hva du mistet, og hvordan det ser ut.", 7, "{en:Subject: Lost hat} {en:Dear Mrs Pocket,} {en:I lost my hat on the train on Friday. It is red, and it has a white star on it. Can you look for it, please?} {en:Best wishes, Omar}"),
+      Skriv(4, "Denne meldingen er ikke trygg. Skriv den på nytt, så Omar ville ha vært fornøyd.\n\n> {en:Hi! I'm Mia Lund from Elm School. I'm home alone every Tuesday. My address is 7 Hill Road. I want to sell my bike!}", 4, "{en:Hi! I want to sell my bike. It is blue and nearly new. Please write to my dad.} Etternavnet, skolen, adressen og det at hun er alene hjemme, er tatt bort."),
+      O(4, "Mrs Pocket vil ikke si hva eieren heter, selv om Una spør pent. Er det dumt eller lurt av henne? Gi to grunner.", "", "For eksempel: Det er lurt. Hun vet ikke sikkert hvem Una er, for hun har bare en e-post. Og hun har lovet alle som skriver til henne, at navnet deres er trygt.", { linjer: 4 }),
+      Skriv(5, "Skriv svaret fra Una til Mrs Pocket. Du skal ha med en takk, én ting trollet liker, ett spørsmål til eieren og et forslag om hvor de kan møtes. Bruk det du har lært om å være høflig.", 7, "{en:Dear Mrs Pocket, Thank you for the photo! The troll likes porridge, but he doesn't like alarm clocks. Can you ask the owner a question, please? Why is there a hen in the suitcase? We are in London on Tuesday. Can we meet there? Best wishes, Una}")
+    ] }
+    ],
+    sam: ["Kast ballen tilbake i en samtale: svar, si litt til og spør {en:What about you?}", "Er du uenig, kan du si {en:I see what you mean, but …}", "Bestill med {en:Can I have …, please?} eller {en:I'd like …, please.} Prisen finner du med {en:How much is it?}", "£2.50 leses {en:two pounds fifty}.", "Spør om veien med {en:Excuse me, how do I get to …?} Husk {en:left}, {en:right}, {en:straight on}, {en:next to} og {en:opposite}.", "{en:First floor} er 2. etasje i Storbritannia.", "En e-post har emne, hilsen, tekst, avslutning og navn. Ikke skriv adresse, telefonnummer eller passord til fremmede."] }
+  ]);
 });
+BOKER["engelsk-4"].verktoy = verktoy;
 }

@@ -629,7 +629,7 @@ const HYL = liste(`
 12|¤pes.brod|Hva er spesielt med dette brødet?|Det er helt flatt.|Det er fullt av rosiner. / Det er laget av is.|Brødet heter **matse**. Det har ikke gjær i seg.
 23|¤pes.fat|Hva husker jøder når de feirer pesach?|At de ble fri fra Egypt|At de vant en fotballkamp / At de fikk nye hus|Toraen forteller at de hadde det vondt som slaver i Egypt. **Moses** førte dem ut.
 23|¤pes.brod|Hvorfor spiser jøder flatt brød i pesach?|De hadde det travelt da de dro.|De liker ikke vanlig brød. / Bakeren hadde stengt.|Toraen forteller at brødet ikke rakk å heve før de måtte reise.
-23|📯|Rosh hashana er nyttår for jøder. Når på året er det?|om høsten|om våren / i desember|**Rosh hashana** er i september eller oktober.
+23|¤musikk:shofar|Rosh hashana er nyttår for jøder. Når på året er det?|om høsten|om våren / i desember|**Rosh hashana** er i september eller oktober.
 23|🧒🏽|Når er **vaisakhi**, den store festen til sikher?|om våren|om høsten / på nyttårsaften|Vaisakhi er 13. eller 14. **april**.
 23|¤*langar|Etter toget i vaisakhi kan alle spise gratis. Hvem får være med?|alle som vil|bare de rikeste / bare de som er 100 år|Sikher deler mat med alle. Det heter **langar**.
 23|¤*pinse|Kristne kaller pinsen for bursdagen til noe. Til hva?|kirken|klokka / skolen|Bibelen forteller at vennene til Jesus fikk mot til å fortelle om ham. Slik startet kirken.
@@ -650,7 +650,7 @@ const HYL = liste(`
 45|🕯️|Nyttår, holi og påske har noe til felles. Hva?|De handler om noe nytt.|De er i samme uke. / De er bare for barn.|Nytt år, ny vår og nytt liv.
 45|👩🏽‍🏫|Prøven er lagt til samme dag som Ali feirer id. Hva er best?|Flytte prøven til en annen dag|Si at Ali må la være å feire / La Ali ta prøven midt på natta|Med årshjulet på veggen kan læreren se slikt på forhånd.
 45|¤pes.fat|Hvorfor gjør folk det samme hver gang det er høytid, år etter år?|For å huske fortellingen|For å slippe å tenke selv / For å bli fort ferdig|Det kalles en **tradisjon**. Den går fra de gamle til de unge.
-45|📯|Ved jødisk nyttår sier mange unnskyld til folk de har såret. Hvorfor akkurat da?|For å starte året på en god måte|For å få flere gaver / For å slippe å gjøre det senere|Det er lettere å begynne på nytt når man har ordnet opp.
+45|¤musikk:shofar|Ved jødisk nyttår sier mange unnskyld til folk de har såret. Hvorfor akkurat da?|For å starte året på en god måte|For å få flere gaver / For å slippe å gjøre det senere|Det er lettere å begynne på nytt når man har ordnet opp.
 45|🧒🏾|Zara feirer id. Leo sier: «Id er feil dag, for den var i en annen måned i fjor.» Hva er riktig?|Id flytter seg fordi muslimer følger månen.|Leo har rett, og Zara må vente. / Id er alltid den første i måneden.|Måneåret er kortere enn solåret.`);
 tips(HYL, [[/årstid|Når|måned/, "Tenk på årshjulet. Er det kaldt, varmt eller midt imellom?"], [/pesach/, "Tenk på fortellingen om Egypt."]]);
 const HYTR = [["humanist", "humanistdagen", "I **juni** er dagen lengst. Da er det humanistdag."], ["rosh", "rosh hashana", "Rosh hashana er i **september**. Det er jødisk nyttår."], ["diwali", "diwali", "Diwali er om høsten, i **oktober eller november**."], ["holi", "holi", "Holi er om våren, i **mars**."], ["jul", "jul", "Jul er i **desember**."], ["islam", "id og ramadan", "Id og ramadan **flytter seg**, fordi muslimer følger månen. Derfor står månen i midten."], ["vesak", "vesak", "Vesak er i **mai**."], ["hanukka", "hanukka", "Hanukka er rett før jul."]];

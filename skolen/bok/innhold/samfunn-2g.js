@@ -2,7 +2,7 @@
 {
 const B = BOKER["samfunn-2"], O = B.O;
 B.mer = [...(B.mer || []), () => {
-const V = B.v(), { S, P, C, E, R, G, lem, TX, EM, fig, klipp, selma, ark, scene, hus, blokk, baat, gran, sky, hane, jaNei, tegn, serie, plakat, rk, TL, rekt, strek, pp, benk, sykkel, bil, vindu, lite, kobl, parvalg, hd, huske, sklie, pinn, lovhaug, pumpe, PUMPENY, hoygress, epletre, gjerde, tomt, gulrot, baal, mlek, vilt, mball, mbil, FORSLAG, botte, SONER, plantegn } = V;
+const V = B.v(), { S, P, C, E, R, G, lem, TX, EM, fig, klipp, selma, ark, scene, hus, blokk, baat, gran, sky, hane, jaNei, tegn, serie, plakat, rk, TL, rekt, strek, pp, benk, sykkel, bil, vindu, lite, kobl, parvalg, hd, sklie, pinn, lovhaug, pumpe, PUMPENY, hoygress, epletre, gjerde, tomt, gulrot, baal, mlek, vilt, mball, mbil, FORSLAG, botte, SONER, plantegn, dekk } = V;
 /* ---------- Kapittel 7: møtet, dugnaden og det nye skiltet ---------- */
 const mikrofon = () => strek("M0 0Q2 -16 -8 -26", S, 4) + E(-10, -30, 6, 8, "#3c3a52", 2);
 const miniplan = (b = 200) => G(0, 0, b / 860, rekt(-430, -290, 860, 580, "#fffdf5") + Object.values(SONER).map(([, f, l]) => l.map(([c, r]) => rekt(-420 + c * 140, -280 + r * 140, 140.500, 140.500, f)).join("")).join("") + Object.entries(plantegn).map(([k, [cx, cy]]) => G(-420 + cx * 140, -280 + cy * 140, 1.6, k === "ball" ? mball() : k === "bil" ? mbil() : FORSLAG[k][2]())).join("") + R(-430, -290, 860, 580, "none", 6, 14));
@@ -31,7 +31,7 @@ const ferdig = () => scene(1000, 900, rekt(0, 0, 1000, 900, "#cdeaf7") + G(560, 
   + G(330, 560, 1.02, pumpe({ f: PUMPENY, vann: true, ned: true })) + G(236, 582, 1.1, badekar()) + klipp('<rect x="150" y="380" width="180" height="156"/>', G(236, 588, .74, selma({ munn: "ler" }))) + P("M174 538H298C292 560 288 572 280 578H190C182 570 178 560 174 538Z", "#fff", 0) + strek("M168 538C170 570 184 582 198 582H274C288 582 302 570 304 538", S, 3.4)
   + G(432, 590, .84, pp("arne", { munn: "ler", v: [-34, -100] }))
   + G(610, 690, 1.2, ballvegg(0, 0)) + G(560, 748, .9, pp("leo", { munn: "ler", h: [44, -86] })) + EM(632, 700, "⚽", 36) + G(700, 756, .9, pp("ella", { munn: "ler", v: [-44, -100], h: [44, -100] }))
-  + G(170, 756, .96, huske("", {})) + G(170, 712, .8, pp("mkusine", { munn: "ler", sitt: true })) + G(338, 758, .94, sklie()) + G(466, 712, .9, pp("omar", { munn: "ler", h: [44, -110] })) + G(60, 772, .9, pp("adam", { munn: "ler", h: [44, -90] }))
+  + G(170, 756, .96, strek("M-96 0L-70 -210H70L96 0M-44 0L-70 -210M44 0L70 -210", S, 11) + strek("M-96 0L-70 -210H70L96 0M-44 0L-70 -210M44 0L70 -210", "#c98f55", 6) + strek("M-22 -208L-18 -84M22 -208L18 -84", S, 2.8) + G(0, -58, 1, dekk(33))) + G(170, 712, .8, pp("mkusine", { munn: "ler", sitt: true })) + G(338, 758, .94, sklie()) + G(466, 712, .9, pp("omar", { munn: "ler", h: [44, -110] })) + G(60, 772, .9, pp("adam", { munn: "ler", h: [44, -90] }))
   + plakat(926, 604, 44, 46, ["P"], { s: 28, stolpe: 60 }) + G(880, 730, .92, bil("#4f8f63")) + G(782, 736, .84, pp("odd", { munn: "smil", h: [44, -110] })) + EM(884, 660, "🐈", 40)
   + gjerde(-6, 440, 822) + gjerde(600, 1010, 822) + rekt(0, 820, 1000, 90, "#cfd5de") + strek("M0 820H1000", S, 2.4) + G(520, 884, .9, pp("kim", { munn: "ler" })) + G(646, 886, .9, pp("una", { munn: "ler", v: [-40, -104] })) + G(376, 886, .9, pp("mira", { munn: "ler", h: [44, -96] })) + G(220, 888, .8, sykkel("#3f78c4")) + G(900, 888, .5, pumpaskilt2()), "Pumpa ett år senere. Folk sitter rundt bålet, Selma ligger i badekaret ved den grønne pumpa, barn husker, sklir og spiller ball mot veggen. Under epletreet, i løvkroken, bor pinnsvinet.");
 const pumpaskilt2 = () => R(-130, -30, 14, 60, "#8a5c38", 2) + R(116, -30, 14, 60, "#8a5c38", 2) + R(-170, -160, 340, 140, PUMPENY, 14, 5) + R(-156, -146, 312, 112, "#fffdf5", 8, 2.6) + TX(0, -70, "PUMPA", { s: 72, f: "#2f7a4a" });
@@ -86,7 +86,7 @@ return [
 { navn: "Et nytt skilt", km: "KM14719 KM14725", antall: 0, inn: [
     "Når mange hjelper hverandre med en jobb uten å få betalt, kaller vi det **dugnad**. En lørdag i juni kommer nesten hele gata.",
     { f: dugnad(), t: "Dugnad. Hvem gjør hva?" },
-    "En mann fra vannverket har byttet noen deler i pumpa. Bjørg får prøve først. Hun drar armen ned og opp, ned og opp. Det hvesker. Det gurgler. Så kommer vannet.",
+    "En mann fra vannverket har byttet noen deler i pumpa og sjekket at vannet er rent. Bjørg får prøve først. Hun drar armen ned og opp, ned og opp. Det hvesker. Det gurgler. Så kommer vannet.",
     "«Like kaldt som før», sier hun.",
     { les: "Hva skal det hete?", tekst: "«Et sted må ha et navn», sier Arne.\n\n«Tomta», sier Leo.\n\n«Men den er jo ikke tom», sier Kim.\n\nDe prøver mange navn. Leoparken. Selmas bad. Piggstedet.\n\nBjørg sitter på en av de nye benkene og drikker vann av et krus.\n\n«Da jeg var liten», sier hun, «sa vi bare: **Vi møtes på Pumpa**.»\n\nIngen trenger å stemme." },
     { f: pumpaskilt(), t: "Skiltet i Havnegata" },

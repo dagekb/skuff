@@ -5,10 +5,10 @@ const hyllerG = (h, e, t, { eb = 150, eh = 96 } = {}) => { const W = e * (eb + 1
 const hyller = (h, e, t, o = {}) => { const q = hyllerG(h, e, t, o); return ark(q.b, q.h, q.u, `${h} hyller med ${e} esker på hver og ${t} tannhjul i hver eske`, o.maks || 380); };
 return [
 { navn: "Lure regler for ganging", f: filmrute(`<rect width="952" height="470" fill="#3a3f63"/>` + [[150, 40], [470, 40], [790, 40]].map(([x, y]) => `<path d="M${x - 26} ${y + 24}L${x - 130} 410H${x + 130}L${x + 26} ${y + 24}Z" fill="#fff3b0" opacity=".16"/>` + P(`M${x} 0V${y}`, "none", 4) + P(`M${x - 26} ${y + 24}L${x - 12} ${y}H${x + 12}L${x + 26} ${y + 24}Z`, "#ffd23f")).join("") + `<rect y="410" width="952" height="60" fill="#6b7196"/>` + P("M0 410H952", "none", 3) + G(330, 120, .92, hyllerG(2, 3, 5).u) + R(330, 352, 480, 58, "#8a94ad", 3) + TX(570, 392, "TANNHJULFABRIKKEN", { s: 34, f: "#fff" }) + G(180, 452, 1.35, esko({ munn: "o", se: 1.5, h: [70, -110] })), "Esko i tannhjulfabrikken foran hyller med esker"), laer: ["at du kan bytte om tallene når du ganger, og hvorfor", "å velge rekkefølgen selv når du ganger tre tall", "å dele opp et vanskelig gangestykke i to lette", "å gange med tall som er større enn 10"], inn: [
-  "Hundre vinduer lyser i Lystårnet. Fra toppen kan Esko se hele byen. Der borte er torget. Der er havna. Og der, bak gasstanken, er det en fabrikk med et skilt på taket: TANNHJULFABRIKKEN.\n\nScene 6: Esko løper dit. Inne er det hyller med esker, og eskene er fulle av tannhjul. Kanskje Eskos tannhjul er her?\n\nBarna må lage alle hyllene. Da oppdager de noe. Regner man smart, slipper man å bygge halvparten av regnestykkene på nytt.",
+  "Hundre vinduer lyser i Lystårnet. Fra toppen kan Esko se hele byen. Der borte er torget. Der er havna. Og der, bak gasstanken, er det en fabrikk med et skilt på taket: TANNHJULFABRIKKEN.\n\nScene 6: Esko løper dit. Inne er det hyller med esker, og eskene er fulle av tannhjul. Kanskje Eskos tannhjul er her?\n\nBarna må finne ut hvor mange tannhjul som trengs. Da oppdager de noe. Kan du noen lure regler, slipper du å regne så mye!",
   { snakk: "Mira har et brett med 4 rader og 7 brikker i hver. Hva skjer med antallet brikker når Mira dreier brettet, så det blir 7 rader? Prøv med noe dere har hjemme: et eggebrett, en sjokolade eller en muffinsform." }
 ], del: [
-  { navn: "Bytt om", ferd: ["m3-gange-bytt"], antall: 1, km: "KM13248", inn: [
+  { navn: "Bytt om", ferd: ["m3-gange-bytt"], antall: [1, 0, 1, 1, 1], km: "KM13248", inn: [
     "Hva er lettest å regne ut, 9 · 2 eller 2 · 9? De fleste synes 2 · 9. Det er bare å doble. Heldigvis er det lov å **bytte om**.",
     { f: nettene([[3, 6, "3 · 6 = 18", { farg: "bla" }], [6, 3, "6 · 3 = 18", { farg: "bla" }]], { maks: 440, s: 44 }), t: "Vi har bare dreid rutenettet." },
     "Se på rutenettene. Når vi dreier det første, blir radene til kolonner. Men ingen ruter er borte, og ingen er kommet til. Derfor må svaret være det samme.",
@@ -16,7 +16,7 @@ return [
     "Svaret er likt, men **historien** er ikke den samme. Tre poser med seks tannhjul er ikke det samme som seks poser med tre tannhjul. Tegner du dem, ser de ulike ut. Teller du tannhjulene, er det 18 begge gangene.",
     { rad: [{ f: grupper(3, 6, "🟡", { form: "pose", maks: 300 }), t: "3 · 6: tre poser med seks" }, { f: grupper(6, 3, "🟡", { form: "pose", kol: 3, maks: 300 }), t: "6 · 3: seks poser med tre" }] },
     { eks: "Hva er 100 · 3?", los: ["Hundre treere er mye å legge sammen.", "Bytt om: 3 · 100 er tre hundrere.", "Det er **300**. Da er 100 · 3 også 300."] },
-    { feil: "«Når jeg kan bytte om i 3 · 6, kan jeg vel bytte om i 8 − 3 og 12 : 3 også?»", rett: "Nei. **Pluss** og **ganging** kan du bytte om. **Minus** og **deling** kan du ikke. 8 − 3 er 5, men har du 3, kan du ikke ta bort 8. Tolv kjeks delt på 3 barn er fint, men 3 kjeks delt på 12 barn blir bare smuler." },
+    { feil: "«Når jeg kan bytte om i 3 · 6, kan jeg vel bytte om i 8 − 3 og 12 : 3 også?» (Tegnet : leser vi «delt på».)", rett: "Nei. **Pluss** og **ganging** kan du bytte om. **Minus** og **deling** kan du ikke. 8 − 3 er 5, men har du 3, kan du ikke ta bort 8. Tolv kjeks delt på 3 barn er fint, men 3 kjeks delt på 12 barn blir bare smuler." },
     { tenk: "I gangetabellen er det 100 ruter. Når du kan bytte om, hvor mange av dem må du egentlig lære? Tips: De ti kvadrattallene har ingen makker.", svar: "55. De 10 kvadrattallene står alene. De andre 90 hører sammen to og to, og det blir 45 par. 10 + 45 = 55." }
   ], oppg: [
     O(1, "Hvilket tall mangler?", regn(["4 · 7 = 7 · _", "_ · 6 = 6 · 9", "5 · _ = 8 · 5", "10 · 3 = _ · 10"]), "4, 9, 8 og 3"),
@@ -50,7 +50,7 @@ return [
   { navn: "Del opp", ferd: ["m3-gange-del-opp"], antall: 1, km: "KM13248", inn: [
     "I fabrikken går tannhjulene rundt og rundt. Barna trenger 12 bilder for å vise ett tannhjul som går én runde. Det er 6 tannhjul i scenen, og de filmes ett om gangen. Hvor mange bilder blir det?\n\n6 · 12 står ikke i gangetabellen din. Men du kan **dele opp** 12 i 10 og 2.",
     { f: nett(6, 12, { delK: 10, farg: (i, j) => j < 10 ? "bla" : "gul", maks: 420 }), t: "6 · 12 er 6 · 10 og 6 · 2." },
-    { eks: "Hva er 6 · 12?", los: ["Del 12 i 10 og 2.", "Gang **begge** delene med 6: 6 · 10 = 60, og 6 · 2 = 12.", "Legg sammen: 60 + 12 = **72**. Det blir 72 bilder."] },
+    { eks: "Hva er 6 · 12?", los: ["Del 12 i 10 og 2.", "Gang **begge** delene med 6. 6 · 10 = 60, og 6 · 2 = 12.", "Legg sammen: 60 + 12 = **72**. Det blir 72 bilder."] },
     "Hvorfor er det lov? Tenk deg at rutenettet er av papir. Klipper du det i to, er det like mange ruter som før. Du bare teller dem i to omganger.",
     { regel: "Du kan dele opp det ene tallet i et gangestykke.\n\nGang **hver del**, og legg sammen.\n\n4 · 13 = 4 · 10 + 4 · 3 = 40 + 12 = 52", navn: "Oppdelingsregelen" },
     { feil: "Selma regner 4 · 13: «4 · 10 = 40. Og så 3 til. **43**!»", rett: "Treeren skal også ganges med 4. Det er fire rader, og det er 3 ekstra i **hver** rad. Det blir 12 ekstra, ikke 3. 40 + 12 = **52**.", f: nett(4, 13, { delK: 10, farg: (i, j) => j < 10 ? "bla" : i === 0 ? "rod" : "gul", maks: 380 }) },
@@ -65,7 +65,7 @@ return [
     O(3, "**Filmtelleren.** Etter scene 5 hadde barna 452 bilder. Scenen i fabrikken ble 6 · 12 nye bilder.\n\na) Hvor mange bilder har de nå?\nb) Er de kommet halvveis til 1000?\nc) Hvor mange mangler?", teller(0, { tom: true }), "a) 452 + 72 = 524 b) Ja. Halvparten av 1000 er 500. c) 476"),
     O(4, "Slå sammen til ett gangestykke, og regn ut.", regn(["3 · 7 + 4 · 7 = _ · 7 = _", "6 · 8 + 4 · 8 = _ · 8 = _", "9 · 6 + 6 = _ · 6 = _"], { kol: 1 }), "7 · 7 = 49; 10 · 8 = 80; 10 · 6 = 60"),
     O(4, "Ta litt for mye, og trekk fra.\n\na) 5 · 19\nb) 3 · 98\nc) 5 · 99", "", "a) 100 − 5 = 95 b) 300 − 6 = 294 c) 500 − 5 = 495", { linjer: 3 }),
-    O(5, "Selma sier at 14 · 6 er 10 · 6 + 4, altså 64. Tegn på rutearket, og vis hvorfor det er galt. Hva er riktig svar?", rutepapir(8, 15), "84. Det er 10 rader med 6 og 4 rader med 6: 60 + 24 = 84. Selma la bare til 4 ruter i stedet for 4 rader."),
+    O(5, "Selma sier at 14 · 6 er 10 · 6 + 4, altså 64. Tegn på rutearket, og vis hvorfor det er galt. Hva er riktig svar?", rutepapir(8, 15), "84. Det er 10 rader med 6 og 4 rader med 6. 60 + 24 = 84. Selma la bare til 4 ruter i stedet for 4 rader."),
     O(5, "Finn 12 · 12 ved å dele opp **begge** tallene. Skriv hvor mange ruter det er i hver av de fire delene.", nett(12, 12, { delR: 10, delK: 10, farg: (i, j) => i < 10 ? j < 10 ? "#bfe0f7" : "#ffe27a" : j < 10 ? "#cdeccf" : "#ffc9d8", s: 34, maks: 260 }), "100 + 20 + 20 + 4 = 144")
   ] }
 ], sam: ["Du kan bytte om tallene når du ganger: 3 · 6 = 6 · 3. Det gjelder pluss også, men ikke minus og deling.", "Tre tall: Velg selv hvilke to du ganger først. Se etter 10.", "4 · 30 er 4 · 3 tiere, altså 12 tiere = 120.", "Du kan halvere det ene tallet og doble det andre.", "Del opp: 4 · 13 = 4 · 10 + 4 · 3 = 52. Husk å gange begge delene."] }
@@ -85,7 +85,7 @@ return [
     "Esko har 24 oster. Seks mus skal ha like mange hver. Hvor mange får hver mus?\n\nEsko **deler ut**: én til hver, så én til hver, helt til det er tomt.",
     { f: musene(6, 4), t: "Hver mus får 4 oster." },
     "Vi skriver **24 : 6 = 4** og leser: «Tjuefire delt på seks er fire.» Tallet vi deler opp, står først. Tallet etter tegnet sier hvor mange vi deler på.",
-    "### Et annet spørsmål, det samme regnestykket\n\nDagen etter har Esko 24 oster igjen. Nå vil hver mus ha en pose med **6** oster. Hvor mange poser blir det?\n\nDenne gangen vet vi hvor mange det er i hver gruppe. Vi leter etter **hvor mange grupper** det blir. Vi tar bort 6 og 6 til det er tomt.",
+    "### Et annet spørsmål, det samme regnestykket\n\nDagen etter kommer Esko med 24 nye oster. Nå vil musene ha **6** oster i hver pose. Hvor mange poser blir det?\n\nDenne gangen vet vi hvor mange det er i hver gruppe. Vi leter etter **hvor mange grupper** det blir. Vi tar bort 6 og 6 til det er tomt.",
     { f: grupper(4, 6, "🧀", { form: "pose", maks: 440 }), t: "Det blir 4 poser. 24 : 6 = 4." },
     { regel: "24 : 6 kan bety to ting:\n\n- **Dele ut:** 24 oster til 6 mus. Hvor mange får hver?\n- **Lage grupper:** 24 oster i poser med 6. Hvor mange poser blir det?\n\nSvaret er 4 begge gangene.", navn: "To slags spørsmål" },
     { feil: "Selma deler 12 fisker på tre og gir 5, 4 og 3. «Alle fikk fisk! 12 : 3.»", rett: "Når vi *deler*, må alle få **like mange**. 12 : 3 = 4, så hver skal ha 4 fisker. Sjekk ved å legge sammen eller gange: 3 · 4 = 12." },
@@ -109,7 +109,7 @@ return [
     "Se på rutenettet. 4 rader med 7 er 28.\n\nDeler vi de 28 rutene i 4 like rader, er det 7 i hver: 28 : 4 = 7.\n\nLager vi grupper med 7, blir det 4 rader: 28 : 7 = 4.",
     { tab: [["Gange", "Dele"], ["4 · 7 = 28", "28 : 7 = 4"], ["7 · 4 = 28", "28 : 4 = 7"]], t: "Familien 4, 7 og 28 har fire regnestykker." },
     { eks: "Hva er 42 : 6?", los: ["Still spørsmålet baklengs: **6 ganger hva er 42?**", "Husker du det? 6 · 7 = 42.", "Da er 42 : 6 = **7**. Husker du det ikke, går du opp fra et du kan: 6 · 5 = 30, 6 · 6 = 36, 6 · 7 = 42."] },
-    { regel: "Skal du regne 24 : 6, tenker du: 6 · **?** = 24.\n\nDeler du på **1**, får du det samme tallet: 8 : 1 = 8.\n\nDeler du på **seg selv**, får du 1: 8 : 8 = 1.", navn: "Tenk gange" },
+    { regel: "Skal du regne 24 : 6, tenker du: 6 · **?** = 24.\n\nDeler du på **1**, får du det samme tallet. 8 : 1 = 8.\n\nDeler du på **seg selv**, får du 1. 8 : 8 = 1.", navn: "Tenk gange" },
     { feil: "Selma skriver 3 : 12 = 4. «Jeg kan jo bytte om!»", rett: "Det kan du når du ganger, men ikke når du deler. Det du deler **opp**, skal stå først. 12 oster til 3 mus: 12 : 3 = 4. Skriver du 3 : 12, har du bare 3 oster og 12 sultne mus." },
     "### Finn det ukjente tallet\n\nHva når tallet som mangler, står et annet sted? Tenk familie. Det **største** tallet i familien er det du får når du ganger de to andre.",
     { eks: "___ : 8 = 9", los: ["Noe er delt på 8, og hver fikk 9.", "Det som ble delt, er det hele, altså det største tallet.", "Gang tilbake: 8 · 9 = 72. Tallet er **72**. Sjekk: 72 : 8 = 9."] },
@@ -139,7 +139,7 @@ return [
   ], oppg: [
     O(1, "Skriv · eller : ved siden av hver fortelling. Du trenger ikke regne ut.\n\na) 6 bord har plass til 4 barn hver. Hvor mange får plass?\nb) 20 boller fordeles likt på 5 barn. Hvor mange får hver?\nc) 35 bilder limes inn med 7 på hver side. Hvor mange sider blir fulle?\nd) Et program varer 10 minutter og vises 3 ganger. Hvor lang tid tar det?", "", "a) · b) : c) : d) ·"),
     O(2, "Una har 6 korker.\n\na) Omar har **fire ganger så mange**. Hvor mange har Omar?\nb) Leo har **fire flere** enn Una. Hvor mange har Leo?", "", "a) 4 · 6 = 24 b) 6 + 4 = 10"),
-    O(3, "Lag en fortelling som passer til 5 · 7. Skriv spørsmålet og svaret også.", "", "For eksempel: En film vises 5 dager i uka i 7 uker … eller: 5 mus får 7 oster hver. Hvor mange oster er det? Svaret er 35.", { linjer: 4 }),
+    O(3, "Lag en fortelling som passer til 5 · 7. Skriv spørsmålet og svaret også.", "", "For eksempel: 5 mus får 7 oster hver. Hvor mange oster er det? Svaret er 35.", { linjer: 4 }),
     O(3, "Mira er 9 år og kjøper 4 pakker med 8 ballonger. Til sammen koster det 60 kroner.\n\na) Hvor mange ballonger er det?\nb) Hvor mye koster én pakke?\nc) Hvilket tall trengte du ikke?", "", "a) 32 ballonger b) 15 kroner c) 9 (alderen)", { linjer: 2 }),
     O(4, "Et tårn i Pappbyen er 60 cm høyt. Det er **tre ganger så høyt** som treet. Hvor høyt er treet?", "", "20 cm. Her må vi dele: 60 : 3 = 20. Mange ganger og får 180, men treet er lavere enn tårnet.", { linjer: 2 }),
     O(4, "Lag **to** forskjellige fortellinger til 18 : 3. I den ene skal noe deles ut. I den andre skal noe legges i grupper.", "", "For eksempel: 18 nøtter deles likt på 3 ekorn. Hvor mange får hver? Og: 18 nøtter legges i poser med 3. Hvor mange poser blir det?", { linjer: 5 }),
@@ -152,7 +152,7 @@ return [
     { eks: "3 popkorn til 25 kroner og en juice til 15 kroner. Hvor mye koster det til sammen?", los: ["**Hva vet jeg?** Prisen på ett popkorn og prisen på juicen.", "**Steg 1:** Alle popkornene koster 3 · 25 = 75 kroner.", "**Steg 2:** Legg til juicen: 75 + 15 = **90** kroner."] },
     { feil: "Selma regner 3 · 25 = 75 og svarer **75 kroner**.", rett: "Da er Selma bare ferdig med det første steget. Hva med juicen? Les **spørsmålet en gang til** når du er ferdig: Har jeg svart på det som det ble spurt om?" },
     { regel: "1. Les hele oppgaven. Se for deg hva som skjer.\n2. Hva spørres det om?\n3. Hva må jeg finne ut **først**?\n4. Regn ett steg om gangen, på hver sin linje.\n5. Les spørsmålet en gang til.", navn: "Når det er flere steg" },
-    { eks: "Barna har 5 esker med 8 lyspærer. 6 av lyspærene virker ikke. Resten skal fordeles likt på 2 lamper. Hvor mange blir det i hver lampe?", los: ["**Steg 1:** Alle lyspærene: 5 · 8 = 40.", "**Steg 2:** De som virker: 40 − 6 = 34.", "**Steg 3:** Del på 2 lamper: 34 : 2 = **17**. Her var det tre steg!"] },
+    { eks: "Barna har 5 esker med 8 lyspærer. 6 av lyspærene virker ikke. Resten skal fordeles likt på 2 lyslenker. Hvor mange blir det i hver lenke?", los: ["**Steg 1:** Alle lyspærene: 5 · 8 = 40.", "**Steg 2:** De som virker: 40 − 6 = 34.", "**Steg 3:** Del på 2 lyslenker: 34 : 2 = **17**. Her var det tre steg!"] },
     "Skriv hvert steg for seg. Selma ville skrevet 5 · 8 = 40 − 6 = 34, men det er ikke sant. 5 · 8 er ikke like mye som 40 − 6.",
     { tenk: "Ordene *til sammen*, *igjen* og *hver* kan hjelpe deg. Men kan du stole på dem? Se på denne: «Una har 20 kroner **igjen** etter å ha brukt 30. Hvor mange hadde Una?»", svar: "Her står det «igjen», men vi må legge sammen: 20 + 30 = 50. Ordene kan lure deg. Se for deg hva som skjer." },
     { snakk: "Bruk prislista. Lag en bestilling med minst to slags varer, og si den høyt: «Jeg skal ha to juice og tre epler, og jeg betaler med en hundrelapp.» Den andre regner ut hvor mye du skal ha igjen. Bytt på.", navn: "Kiosken" }

@@ -29,7 +29,7 @@ return [
     "Badekaret har frosset til is. Selma har flyttet ut i dammen og lager et hull i isen. Der stikker hodet opp når Selma skal puste.",
     "«Alt sover», sier Mira. «Ikke alt», sier áhkku og løfter lykta. «Se opp!» Barna bøyer hodet bakover. Aldri har de sett så mange stjerner.",
     { visste: "Ringselen er en liten sel som lever der det er is. Den lager pustehull i isen med klørne og holder dem åpne hele vinteren." },
-    { gjor: "Les av termometrene. Hvor mange grønne planter finner du i drivhuset nå? Husk minustegnet når det er kuldegrader.", navn: "Loggboka", f: loggside(3), bred: true }
+    { gjor: "Les av termometrene. Hvor mange potter på benken har noe grønt i seg nå? Husk minustegnet når det er kuldegrader.", navn: "Loggboka", f: loggside(3), bred: true }
   ],
   del: [
   { navn: "Vær i tall", ferd: ["nf2-vaermaaling"], km: "KM13812 KM13811", antall: 1, inn: [
@@ -37,13 +37,13 @@ return [
     "Et **termometer** måler temperaturen. Finn toppen av den røde eller blå søyla, og les tallet ved siden av. Tall under null er **kuldegrader**. Da skriver vi et minustegn foran.",
     { rad: [{ f: temp(8), t: "8 grader" }, { f: temp(0), t: "0 grader: Her fryser vann." }, { f: temp(-10), t: "−10 grader, ti kuldegrader" }] },
     { feil: "Mange tror at −10 er varmere enn −2, fordi 10 er mer enn 2.", rett: "Se på termometeret. Jo lenger ned under null, jo kaldere. −10 er kaldere enn −2." },
-    "En **regnmåler** samler regnet i et rør. Vi måler i **millimeter**. En millimeter er den minste streken på linjalen din. **Vindfløya** har en pil. Den peker dit vinden kommer **fra**. Kommer vinden fra vest, heter det vestavind.",
+    "En **regnmåler** samler regnet i et rør. Vi måler i **millimeter**. Det er en millimeter mellom de minste strekene på linjalen din. **Vindfløya** har en pil. Den peker dit vinden kommer **fra**. Kommer vinden fra vest, heter det vestavind.",
     { f: bilde("vaermaling"), t: "En værstasjon. Termometeret henger i skyggen, for i sola viser det for mye." },
     { gjor: "**Lag en regnmåler.** **Voksen med** saksa.\n\n1. Klipp toppen av ei gjennomsiktig flaske.\n2. Sett toppen opp ned i flaska, som en trakt.\n3. Teip en linjal på siden. Null skal være ved bunnen inni flaska.\n4. Sett den ute der det ikke er tak eller tre over.\n5. Les av hver dag til samme tid. Tøm den etterpå.", f: regnmaaler(), bred: true },
     { gjor: "**Snø i en kopp.** Fyll et beger helt fullt med snø. Ikke klem. Sett det inne og gjett: Hvor høyt vil vannet stå når snøen har smeltet? Mål med linjal. Overrasket? Det er mye luft i snø." },
     "### Vår egen værstasjon\nMål på **samme sted** og til **samme tid** hver dag. Ellers kan du ikke sammenligne. Klokka åtte er det ofte kaldere enn klokka tolv.",
-    { eks: "Slik så uka ut hos áhkku. Hvilken dag var kaldest? Hvor mye varmere var fredag enn torsdag?", f: uketabell(["ma", "ti", "on", "to", "fr"], [[temp(20), "grader"], [vs("lettskyet"), "vær"]], [[-2, -5, -8, -9, -4], [vs("sno"), vs("skyet"), vs("sol"), vs("sol"), vs("sno")]]), los: ["Finn tallet lengst under null. Det er −9. **Torsdag** var kaldest.", "Fra −9 opp til −4 er det 5 streker på tallinja. Fredag var **5 grader** varmere.", "Se: De kaldeste dagene var det sol og klar himmel. Slik er det ofte om vinteren."] },
-    "### Værtegn\nFør folk hadde værmeldinger, så de etter **tegn** i naturen. Mørke, tunge skyer gir ofte regn. En ring rundt månen betyr ofte at det kommer regn eller snø. Kongler åpner seg i tørr luft og lukker seg i fuktig luft.",
+    { eks: "Slik så uka ut hos áhkku. Hvilken dag var kaldest? Hvor mye varmere var fredag enn torsdag?", f: uketabell(["ma", "ti", "on", "to", "fr"], [[temp(20), "grader"], [vs("lettskyet"), "vær"]], [[-2, -5, -8, -9, -4], [vs("sno"), vs("skyet"), vs("sol"), vs("sol"), vs("sno")]]), los: ["Finn tallet lengst under null. Det er −9. **Torsdag** var kaldest.", "Fra −9 opp til −4 er det 5 hopp på tallinja. Fredag var **5 grader** varmere.", "Se: De kaldeste dagene var det sol og klar himmel. Slik er det ofte om vinteren."] },
+    "### Værtegn\nFør folk hadde værmeldinger, så de etter **tegn** i naturen. Mørke, tunge skyer gir ofte regn. En ring rundt månen kan bety at det kommer regn eller snø. Kongler åpner seg i tørr luft og lukker seg i fuktig luft.",
     { gjor: "**Konglevarsleren.** Finn en åpen furukongle. Legg den i vann i to timer. Hva skjer? Legg den til tørk til neste dag. Hva skjer nå? Heng en kongle ute ved døra. Se på den hver dag, og sjekk om den varsler rett.", f: kort([[kongle(true), "tørr"], [kongle(false), "våt"]], { h: 216 }), bred: true },
     { regel: "Termometeret måler varme. Regnmåleren måler regn. Vindfløya viser hvor vinden kommer fra. Mål på samme sted og til samme tid." }
   ], oppg: [
@@ -94,7 +94,7 @@ return [
   { navn: "Áhkkus år", ferd: ["nf2-samiskaar"], km: "KM13811", antall: [1, 1, 1, 0, 1], inn: [
     "De setter seg inn i drivhuset med tepper og varm kakao. Áhkku tenner lykta. «Hvor mange årstider er det?» spør hun. «Fire!» sier Leo. «Åtte», sier Una og smiler.",
     { les: "Åtte skiver av året", av: "Áhkku forteller", tekst: "«Da jeg var liten, hadde vi rein», sier áhkku. «Reinen har ikke kalender. Den går dit det er mat. Vi gikk med den.\n\nOm vinteren graver reinen etter lav under snøen. Så kommer lyset tilbake, men snøen ligger der ennå. Er det vinter? Er det vår? Det er midt imellom. Vi har et eget navn på den tida: giđđadálvi.\n\nNår de små kalvene blir født, er det giđđa. Da må det være stille. Når bærene er modne, er det snart høst, men ikke helt. Det har også et navn.»\n\n«Så dere har navn på det som er midt imellom», sier Mira.\n\n«Ja», sier áhkku. «For det er der mye av det viktige skjer.»" },
-    "Samene er et **urfolk**. De bodde her lenge før landene fikk grenser, og de bor her i dag. I samisk tradisjon deles året i **åtte** årstider. Reinen flytter seg gjennom hele året, og da er det nyttig med mange navn.",
+    "Samene er et **urfolk**. De bodde her lenge før landene fikk grenser, og de bor her i dag. I samisk tradisjon deles året i **åtte** årstider. Reinen flytter seg gjennom hele året, og da er det nyttig med mange navn. Noen samer lever av rein i dag også. Andre er lærere, fiskere, leger eller noe helt annet.",
     { f: bilde("arstider8", { navn: true }), t: "Det samiske året. Begynn øverst og gå samme vei som klokka." },
     { tab: [["Nordsamisk", "Norsk", "Dette skjer"], ...AAR] },
     "Se på ordene. **Giđđa** er vår, og **geassi** er sommer. Sett dem sammen: **giđđageassi**, vårsommer. Hvert år er litt ulikt, så grensene mellom årstidene flytter seg. Det er naturen som bestemmer, ikke datoen.",

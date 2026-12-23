@@ -14,7 +14,7 @@ return [
     { regel: "En brøk har to tall:\n\n- **Nevneren** står *under* streken. Den sier hvor mange **like store** deler det hele er delt i.\n- **Telleren** står *over* streken. Den **teller** hvor mange av delene vi har.\n\nI " + B(3, 8) + " er 3 telleren og 8 nevneren.", navn: "Teller og nevner" },
     { eks: "Hvor stor del av filmremsa er farget?", f: bro([["strek", 5, 2]], { h: 120 }).replace(/viewBox="0 0 1000/, 'viewBox="350 0 300').replace(/max-width:\d+px/, "max-width:200px"), los: ["Tell **alle** delene: 5. Det er nevneren.", "Er de like store? Ja.", "Tell de fargede: 2. Det er telleren.", "Det er " + B(2, 5) + ", altså **to femdeler**."] },
     { feil: "To deler er farget, og tre er hvite. Selma skriver " + B(2, 3) + ".", rett: "Nevneren er **alle** delene, ikke bare de hvite. 2 + 3 = 5, så det er " + B(2, 5) + "." },
-    { feil: "Leo klipper en pizza i fire biter og tar den største. «Jeg tok en firedel.»", rett: "Bare hvis bitene er **like store**. Er de ulike, kan vi ikke si " + B(1, 4) + ".", f: ark(1000, 220, [[340, 0], [660, 1]].map(([x, k]) => C(x, 108, 92, "#fff3c4", 4) + (k ? P(`M${x} 16V200M${x - 92} 108H${x + 92}`, "none", 4) : P(`M${x - 50} 31V185M${x - 50} 108H${x - 91}M${x + 40} 25V191`, "none", 4)) + TX(x, 214, "", { s: 20 })).join("") + TX(340, 120, "✗", { s: 40, f: "#d8432a" }) + TX(780, 120, "✓", { s: 40, f: "#1a7f41" }), "En rund pizza delt i fire ulike biter, og en delt i fire like", 380) },
+    { feil: "Leo klipper en pizza i fire biter og tar den største. «Jeg tok en firedel.»", rett: "Bare hvis bitene er **like store**. Er de ulike, kan vi ikke si " + B(1, 4) + ".", f: ark(1000, 220, [[340, 0], [660, 1]].map(([x, k]) => C(x, 108, 92, "#fff3c4", 4) + (k ? P(`M${x} 16V200M${x - 92} 108H${x + 92}`, "none", 4) : P(`M${x - 50} 31V185M${x - 50} 108H${x - 91}M${x + 40} 25V191`, "none", 4)) + TX(x, 214, "", { s: 20 })).join("") + TX(460, 120, "✗", { s: 40, f: "#d8432a" }) + TX(780, 120, "✓", { s: 40, f: "#1a7f41" }), "En rund pizza delt i fire ulike biter, og en delt i fire like", 380) },
     "Er **alle** delene farget, har vi **en hel**: " + B(4, 4) + ", " + B(6, 6) + " og " + B(10, 10) + " er alle det samme som 1.",
     { tenk: "Hva er størst av " + B(1, 2) + " og " + B(1, 8) + " av den samme kaka? Selma tror " + B(1, 8) + ", for 8 er mer enn 2.", svar: "En halv er størst. Jo flere biter kaka deles i, jo mindre blir hver bit." },
     { gjor: "Ta fire like lange papirstrimler. La den første være hel. Brett den andre én gang, den tredje to ganger og den fjerde tre ganger. Brett dem ut, og skriv brøken på hver del.\n\nLegg strimlene under hverandre. Hvor mange firedeler er like langt som en halv? Hvor mange åttedeler?", navn: "Brettebrøker" }
@@ -31,7 +31,7 @@ return [
     { eks: "Hva er " + B(3, 4) + " av 12?", los: ["Del i 4 like grupper: 12 : 4 = 3 i hver.", "Telleren er 3. Vi skal ha **tre** av gruppene.", "3 · 3 = **9**."] },
     { regel: "**Del på nevneren, og gang med telleren.**\n\n" + B(2, 5) + " av 20: Først 20 : 5 = 4. Så 2 · 4 = 8.", navn: "Brøk av et antall" },
     { feil: "«" + B(1, 4) + " av 12 er 4, for det står jo 4 der.»", rett: "4 er antall **grupper**. Vi skal vite hvor mange det er **i** gruppen: 12 : 4 = 3." },
-    { eks: "Det er 80 stoler i salen. " + B(3, 10) + " av dem er røde. Hvor mange er **ikke** røde?", los: ["En tidel: 80 : 10 = 8 stoler.", "Tre tideler: 3 · 8 = 24 røde stoler.", "Resten: 80 − 24 = **56** stoler."] },
+    { eks: "I en liten kinosal er det 80 stoler. " + B(3, 10) + " av dem er røde. Hvor mange er **ikke** røde?", los: ["En tidel: 80 : 10 = 8 stoler.", "Tre tideler: 3 · 8 = 24 røde stoler.", "Resten: 80 − 24 = **56** stoler."] },
     { gjor: "Hent 24 knapper, bønner eller klosser. Én sier en brøk med 2, 3, 4, 6, 8 eller 12 i nevneren, for eksempel " + B(2, 3) + ". Den andre viser hvor mange det er av de 24.\n\nHvorfor er 24 et lurt tall å bruke? Hva skjer hvis dere prøver " + B(1, 5) + "?", navn: "Brøkjakt med 24" }
   ], oppg: [
     O(1, "Sett ring rundt halvparten av stjernene. Hvor mange er " + B(1, 2) + " av 14?", ark(1000, 190, [...Array(14)].map((_, i) => EM(120 + (i % 7) * 126, 74 + Math.floor(i / 7) * 88, "⭐", 58)).join(""), "14 stjerner", 380), "7"),
@@ -41,6 +41,7 @@ return [
     O(5, B(1, 4) + " av en pose popkorn er 9 popkorn. Hvor mange er det i hele posen?", "", "36. Det er fire slike deler: 4 · 9 = 36.", { linjer: 2 })
   ] },
   { navn: "Litt av alt", ferd: [], inn: [
+    { f: ark(260, 250, G(130, 236, 1.55, esko({ munn: "smil", hjul: true, h: [66, -108] })), "Esko vinker", 150), side: true },
     "Når filmen er ferdig, ser regissøren gjennom hele én gang til. Det kan du også gjøre. Her er det oppgaver fra alle kapitlene, stokket om. Står du fast, blar du tilbake til kapitlet og leser det på nytt. Slik gjør alle som blir gode i noe.",
     { regel: "1. **Les** hele oppgaven, og se den for deg.\n2. **Tegn** eller skriv det du vet.\n3. **Velg** en måte å regne på.\n4. **Sjekk:** Kan svaret stemme? Svarte du på spørsmålet?", navn: "Når du står fast" },
     { eks: "En brosjyre har 8 sider. Barna skal skrive ut 24 brosjyrer. En pakke har 100 ark, og det er plass til 4 sider på hvert ark. Holder én pakke?", los: ["**Se det for deg:** Hver brosjyre har 8 sider, og hvert ark har 4. Det blir 8 : 4 = 2 ark til hver.", "**Regn:** 24 · 2 = 48 ark.", "**Sjekk:** 48 er mindre enn 100. Ja, én pakke holder. Det blir 100 − 48 = **52 ark** til overs."] },
@@ -51,13 +52,12 @@ return [
     O(2, "Regn ut på den måten du synes er lurest.\n\na) 299 + 156\nb) 503 − 497\nc) 378 + 245\nd) 612 − 238", "", "a) 455 b) 6 c) 623 d) 374", { linjer: 3 }),
     O(2, "Hvilket tall mangler?", regn(["_ · 8 = 56", "54 : _ = 9", "? + 9 = 3 · 7".replace("?", "_"), "250 + _ = 1000".replace("_", "__")]), "7, 6, 12 og 750"),
     O(3, "Et rom er 6 m langt og 4 m bredt.\n\na) Hvor stort er arealet av gulvet?\nb) Lister går rundt hele kanten. Hvor mange meter er det rundt?", "", "a) 24 m² b) 20 m"),
-    O(3, "Omar kjøper 3 ruller teip til 45 kroner og en saks til 39 kroner. Omar betaler med en 200-lapp. Hvor mye får Omar igjen?", "", "26 kroner. 135 + 39 = 174.", { linjer: 2 }),
+    O(3, "Omar kjøper 3 ruller teip til 45 kroner stykket og en saks til 39 kroner. Omar betaler med en 200-lapp. Hvor mye får Omar igjen?", "", "26 kroner. 135 + 39 = 174.", { linjer: 2 }),
     O(4, "Tegn figuren (2, 1), (8, 1), (8, 4), (5, 6), (2, 4) med strek fra punkt til punkt og tilbake til start. Hva ligner den på? Hvor stort er arealet?", koord(10, 7, { maks: 380 }), "Et hus på 24 ruter: 6 · 3 = 18 i veggen, og halvparten av 6 · 2 i taket."),
     O(4, "Premieren starter 18:30. Først er det tale i 10 minutter, så 6 filmer på 5 minutter hver. Når er alt ferdig?", "", "19:10. 10 + 6 · 5 = 40 minutter etter 18:30.", { linjer: 2 }),
     O(5, "62 personer skal sitte på rader med 8 stoler. Hvor mange rader trengs? Hvor mange stoler blir tomme?", "", "8 rader, og 2 tomme stoler. 7 · 8 = 56 er for lite. 8 · 8 = 64.", { linjer: 2 }),
     O(5, "Bruk sifrene 2, 3, 5 og 7 én gang hver.\n\na) Lag to tosifrede tall med **størst** mulig sum.\nb) Lag to tosifrede tall med **minst** mulig forskjell.", "", "a) 73 + 52 = 125 (eller 72 + 53) b) 35 og 27. Forskjellen er 8."),
-    O(5, "Neste år skal filmen ha 2000 bilder. Lag en plan med minst fire scener, og skriv hvor mange bilder det skal være i hver.", "", "For eksempel fire scener på 500.", { linjer: 5 }),
-    O(5, "Du er ferdig med boka. Fyll ut diplomet ditt!", diplom, "Godt jobbet!")
+    O(5, "Neste år skal filmen ha 2000 bilder. Lag en plan med minst fire scener, og skriv hvor mange bilder det skal være i hver.", "", "For eksempel fire scener på 500.", { linjer: 5 })
   ] }
-], sam: ["En brøk er en del av noe. Nevneren sier hvor mange like deler det hele er delt i. Telleren sier hvor mange vi har.", "Jo større nevner, jo mindre er hver del.", "Skal du finne en brøk av et antall: Del på nevneren, og gang med telleren.", "Står du fast: Les, tegn, velg og sjekk.", "Gratulerer! Du har lest hele boka."] }
+], sam: ["En brøk er en del av noe. Nevneren sier hvor mange like deler det hele er delt i. Telleren sier hvor mange vi har.", "Jo større nevner, jo mindre er hver del.", "Skal du finne en brøk av et antall: Del på nevneren, og gang med telleren.", "Står du fast: Les, tegn, velg og sjekk.", "Gratulerer! Du har lest hele boka. Fyll ut diplomet ditt."], samf: diplom }
 ]; }];

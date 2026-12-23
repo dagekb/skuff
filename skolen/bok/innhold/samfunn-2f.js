@@ -18,7 +18,7 @@ const streker = (n, s = 1) => rk(0, Math.ceil(n / 5) - 1).map(g => { const m = M
 const detektivbok = () => { const L = [["Skal bort", "#b03a26", [[() => brusboks(), "brusbokser", 8], [pose, "plastposer", 4], [() => EM(0, 0, "🥾", 34), "rare ting", 3]]], ["Skal bli", "#2f7a4a", [[() => humle(0, -14, 1.3), "humler", 5], [() => EM(0, 2, "🐦", 34), "fuglereir", 1], [() => EM(0, 2, "🐜", 34), "maurtuer", 1], [() => TX(0, 0, "?", { s: 44, f: "#7a5bd0" }), "noe som puster", 1]]]]; return ark(1000, 560, R(6, 6, 988, 548, "#3f78c4", 18, 3.4) + R(26, 22, 472, 516, "#fffdf5", 8, 2.4) + R(502, 22, 472, 516, "#fffdf5", 8, 2.4) + L.map(([t, f, r], i) => { const x = 26 + i * 476; return TX(x + 236, 76, t, { s: 38, f }) + r.map(([g, n, a], j) => { const y = 168 + j * 104; return G(x + 50, y, 1.1, g()) + TX(x + 92, y - 6, n, { s: 32, a: "start", v: 500 }) + G(x + (n.length > 11 ? 356 : 280), y - 2, .92, streker(a)); }).join(""); }).join("") + TX(262, 506, "Tomta, 14. april, klokka 10", { s: 26, v: 400 }), "To sider i en notatbok. Skal bort: brusbokser åtte streker, plastposer fire streker, rare ting tre streker. Skal bli: humler fem streker, fuglereir én, maurtuer én, noe som puster én."); };
 const hjorne = etter => lite(rekt(0, 0, 300, 250, "#d4ecf8") + rekt(0, 96, 300, 160, "#b6d083") + strek("M0 96H300", S, 2) + G(60, 100, .9, buske("#93b468")) + G(230, 104, 1.1, buske("#93b468")) + hoygress([[40, 150, .8], [270, 160, .8], [150, 130, .7]], "#8fb55c") + (etter ? hvitveis(90, 170, 1.4) + hvitveis(150, 214, 1.4) + hvitveis(216, 180, 1.4) + humle(180, 134, 1.3) + G(262, 226, 1, brusboks("#3f9d5a"), { snu: 80 }) : G(70, 200, 1.4, brusboks(), { snu: 70 }) + G(130, 170, 1.2, pose()) + G(196, 222, 1.4, flaske(), { snu: 80 }) + G(240, 170, 1.3, brusboks("#3f9d5a"), { snu: -60 }) + EM(110, 232, "🥾", 44) + G(262, 226, 1, brusboks("#3f78c4")) + hvitveis(170, 190, 1)), "#fff", etter ? "Et hjørne av tomta etter rydding, med hvitveis og én boks" : "Et hjørne av tomta før rydding, med bokser, pose, flaske og en støvel");
 const natt = () => scene(1000, 600, rekt(0, 0, 1000, 600, "#26305a") + C(860, 90, 44, "#fdf3c8", 3) + [[80, 60], [200, 110], [330, 50], [470, 96], [600, 44], [720, 120], [940, 190], [140, 180], [420, 170]].map(([x, y], i) => C(x, y, i % 2 ? 3 : 4, "#fff", 0)).join("") + P("M-10 250C200 190 400 220 620 200C800 184 900 220 1010 200V620H-10Z", "#22402f", 0) + rekt(0, 300, 1000, 300, "#2f5a3c") + strek("M0 300H1000", "#16213f", 2) + G(800, 330, 1.2, `<g opacity=".7">${epletre("mars")}</g>`)
-  + `<g opacity=".5">${P("M214 420L690 390V552L214 432Z", "#ffe98a", 0) + E(690, 472, 200, 82, "#ffe98a", 0)}</g>` + G(756, 480, 1.7, lovhaug()) + G(630, 500, 1.9, pinn())
+  + `<g opacity=".5">${P("M214 420L690 390V552L214 432Z", "#ffe98a", 0) + E(690, 472, 200, 82, "#ffe98a", 0)}</g>` + G(756, 480, 1.7, lovhaug()) + G(630, 502, 1.3, pinn())
   + G(330, 578, 1.24, pp("kim", { munn: "o", oye: "stor", se: 3 })) + G(156, 582, 1.24, pp("una", { munn: "o", oye: "stor", se: 3, h: [40, -122], over: G(50, -124, 1, R(-14, -9, 30, 18, "#d8432a", 4, 2.6) + R(14, -13, 10, 26, "#ffe08a", 3, 2.4)) })) + G(44, 584, 1.2, pp("omar", { munn: "ler", se: 3 })) + G(460, 590, .8, selma({ munn: "smil", se: 3 })), "Kveld på tomta. Una lyser med lommelykt på et pinnsvin ved løvhaugen. Kim, Omar og Selma står helt stille.");
 const behov = () => ark(1000, 330, [["#fdf0dc", () => G(0, 30, .8, lovhaug()), "en haug med løv\nå sove i"], ["#e3f1fa", () => P("M-50 4H50C46 34 -46 34 -50 4Z", "#d9702b") + E(0, 4, 50, 11, "#7cc4ea"), "ei skål\nmed vann"], ["#e9f6e6", () => G(0, 40, 1, gjerde(-66, 70, 0)) + P("M-20 42V14Q-20 -2 0 -2Q20 -2 20 14V42Z", "#4f7a3c") , "et hull i gjerdet,\nså det kommer ut"], ["#f1ecfa", () => EM(-28, 22, "🐌", 46) + EM(30, 22, "🐛", 46), "snegler, biller\nog meitemark"]].map(([f, g, t], i) => G(4 + i * 250, 4, 1, R(0, 0, 240, 320, f, 18, 3) + G(120, 118, 1.2, g()) + TL(120, 244, t, { s: 27, lh: 34 }))).join(""), "Fire ting et pinnsvin trenger: en haug med løv å sove i, ei skål med vann, et hull i gjerdet, og snegler, biller og meitemark å spise");
 /* ---------- Vær og klima ---------- */
@@ -63,7 +63,7 @@ return [
     { f: natt(), t: "Klokka halv ti om kvelden. Odd passer på litt lenger borte." },
     { les: "Den som ingen spurte", av: "Les selv", tekst: "Det er et **pinnsvin**.\n\nDet snuser. Det fnyser.\n\nDet går rett forbi skoen til Omar.\n\n«Tomta var aldri tom», hvisker Kim.\n\n«Nei», sier Selma. «Jeg spurte dere i august.»" },
     { gjor: "Pinnsvinet har vært med hele tida! Bla tilbake til det store bildet først i hvert kapittel, og finn det.", navn: "Bla tilbake" },
-    { tenk: "I ett av de store bildene er det et **annet** pinnsvin. Hvilket bilde er det, og hvorfor kan det ikke være det samme?", svar: "Bildet fra 1946, først i kapittel 3. Pinnsvin lever bare noen få år. Kanskje er det tippoldemora til pinnsvinet på tomta." },
+    { tenk: "I ett av de store bildene er det et **annet** pinnsvin. Hvilket bilde er det, og hvorfor kan det ikke være det samme?", svar: "Bildet fra 1946, først i kapittel 3. De fleste pinnsvin blir bare noen få år gamle. På åtti år er det født mange nye. Kanskje er det en tipp-tipp-tipp-tippoldemor til pinnsvinet på tomta." },
     "### Hva trenger et pinnsvin?",
     "Pinnsvinet sover hele vinteren og våkner om våren. Det sover om dagen og leter etter mat om natta. Det er færre pinnsvin i Norge enn før. Mange hager er blitt så ryddige at de ikke finner noe sted å bo.",
     { f: behov(), t: "Pinnsvinets ønskeliste" },
@@ -97,7 +97,7 @@ return [
     "### Hvem ordner opp?",
     "Det er ikke **din** jobb å redde jorda. Den jobben har de voksne, og særlig de som styrer land og store fabrikker. Mange er i gang, og mye går an å gjøre annerledes:",
     { rad: losninger() },
-    { visste: "En av de første store bilfergene i verden som bare går på strøm, begynte å gå i Norge i 2015. Nå er det mange av dem." },
+    { visste: "Den første store bilferga i verden som går bare på batteri, begynte å gå i Norge i 2015. Nå er det mange av dem." },
     "Barn kan også være med. Det nytter å spise opp maten, passe på tingene sine og gå når det ikke er langt. Og så kan du spørre de voksne: **Hva gjør dere?**",
   ], oppg: [
     O(1, "Vær eller klima? Sett kryss.", jaNei([["🌧️", "Det regner i dag."], ["📅", "Slik pleier vinteren å være."], ["🌬️", "I morgen blir det vind."]], { h: 104, s: 32, ja: "vær", nei: "klima" }), "Vær, klima, vær"),
@@ -112,12 +112,12 @@ return [
     "«Hvor kommer dekket fra?» spør Linh. «Fra bilen min», sier Arne. Men det er ikke hele svaret.",
     { f: dekkreise(), t: "Dekket var på reise lenge før det møtte Arne." },
     "I mange bildekk er det **gummi fra et tre**. Gummitreet vokser der det er varmt og regner mye, for eksempel i **Thailand**. En bonde lager et lite snitt i barken. Så drypper det hvit saft ned i en kopp. Av safta blir det gummi.",
-    { f: dekkart(), t: "En vei dekket kan ha reist. Hvilke verdensdeler går den forbi?" },
+    { f: dekkart(), t: "En vei dekket kan ha reist: fra Asia, forbi Afrika og hjem til Europa" },
     { tenk: "Når det regner veldig mye i Thailand, kan ikke bonden tappe trærne. Hva kan skje med prisen på dekk i Norge?", svar: "Det blir lite gummi. Da kan dekk bli dyrere, også her. Det som skjer langt borte, kan vi merke hjemme." },
     { regel: "Bak hver ting er det **mennesker**: noen som dyrket, noen som sydde eller bygde, noen som kjørte og noen som solgte. De skal ha ordentlig betalt og trygt arbeid.", navn: "Hvem har laget det?" },
     "### Den mest norske maten?",
     "«I hagen vil jeg bare ha **norsk** mat», sier Mira. «Poteter, gulrøtter og epler.» Hun slår opp i ei bok. Så blir hun stille.",
-    { f: hagekart(), t: "Her vokste de først, for lenge siden." },
+    { f: hagekart(), t: "Her dyrket folk dem først, for lenge siden." },
     "Poteten kom med skip fra Sør-Amerika. Gulrota og eplet kom fra Asia. Folk tok med seg frø fra sted til sted i mange hundre år. Nå vokser alt sammen i Havna.",
     { visste: "Vi sender også ting ut i verden. I 2025 ble fisk og annen sjømat fra Norge solgt til mer enn 150 land." },
     "Og det er ikke bare ting som reiser. En dans, en sang eller en idé kan komme fra den andre siden av jorda på et øyeblikk.",

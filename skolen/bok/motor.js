@@ -96,6 +96,7 @@ function bokKapittel(b, i) {
   const K = bokKap(b)[i], stil = bokStil(b), svar = []; let n = 0, eks = 0, denne = [];
   const c = { get eks() { return eks; }, set eks(v) { eks = v; }, nr: () => `${i + 1}.${++n}`, svar: (n, s) => { if (s) denne.push([n, s]); } }, sett = new Set();
   const lek = stil === "lek", oppgave = (h, s, bred, kart) => ({ h, s, bred: bred || !lek && trengerBredde(h, kart) });
+  const kapInn = (K.inn || []).map(x => bokBlokk(x, c)).join(""), foran = denne;   // innledningen lages først, så spørsmålene der får de første numrene
   const deler = K.del.map((d, j) => {
     denne = []; const inn = d.inn.map(x => bokBlokk(x, c)).join(""), bok = BOKST[j].toUpperCase(), id = `${b.id}-${i + 1}${bok}`, alle = []; let opg = "";
     for (let g = 1; g <= 5; g++) {
@@ -106,9 +107,8 @@ function bokKapittel(b, i) {
     svar.push({ navn: `${i + 1}${bok} ${d.navn}`, l: denne });
     return `<section class="b-del" id="${id}"><h3><span>${i + 1}${bok}</span> ${T(d.navn)}</h3>${inn}${opg = lek ? opg : bokSpalter(alle, stil, c), opg ? `<div class="b-oppgaver"><h4 class="b-opgtittel"><span>Oppgaver til ${i + 1}${bok}</span></h4>${stil === "lek" && /class="p-(valg|biter|ring)\b/.test(opg) ? `<p class="p-hint">Sett ring rundt svaret når det er flere å velge mellom.</p>` : ""}${opg}</div>` : ""}</section>`;
   }).join("");
-  denne = [];
-  const h = `<section class="b-kap" id="${b.id}-${i + 1}" style="page:kap${i + 1}"><header class="b-kaph"><p class="b-kapnr">Kapittel ${i + 1}</p><h2>${T(K.navn)}</h2>${K.f ? `<div class="b-kapf">${K.f}</div>` : ""}${K.laer && K.laer.length ? `<div class="b-laer"><h5>Dette skal du lære</h5><ul>${K.laer.map(x => `<li>${T(x)}</li>`).join("")}</ul></div>` : ""}</header>${(K.inn || []).map(x => bokBlokk(x, c)).join("")}${deler}${K.sam && K.sam.length ? `<section class="b-sam"><h3>Sammendrag</h3>${K.samf ? `<div class="b-samf">${K.samf}</div>` : ""}<ul>${K.sam.map(x => `<li>${T(x)}</li>`).join("")}</ul></section>` : ""}</section>`;
-  if (denne.length) svar.unshift({ navn: "Innledning", l: denne });
+  const h = `<section class="b-kap" id="${b.id}-${i + 1}" style="page:kap${i + 1}"><header class="b-kaph"><p class="b-kapnr">Kapittel ${i + 1}</p><h2>${T(K.navn)}</h2>${K.f ? `<div class="b-kapf">${K.f}</div>` : ""}${K.laer && K.laer.length ? `<div class="b-laer"><h5>Dette skal du lære</h5><ul>${K.laer.map(x => `<li>${T(x)}</li>`).join("")}</ul></div>` : ""}</header>${kapInn}${deler}${K.sam && K.sam.length ? `<section class="b-sam"><h3>Sammendrag</h3>${K.samf ? `<div class="b-samf">${K.samf}</div>` : ""}<ul>${K.sam.map(x => `<li>${T(x)}</li>`).join("")}</ul></section>` : ""}</section>`;
+  if (foran.length) svar.unshift({ navn: "Innledning", l: foran });
   return (b.ferdig = b.ferdig || [])[i] = { h, svar };
 }
 const bokFasit = b => bokKap(b).map((K, i) => `<section class="b-fasitkap"><h3>Kapittel ${i + 1} ${T(K.navn)}</h3>${bokKapittel(b, i).svar.filter(d => d.l.length).map(d => `<h5>${T(d.navn)}</h5><ol class="b-fasit">${d.l.map(([n, s]) => `<li><b>${n}</b> <span>${s}</span></li>`).join("")}</ol>`).join("")}</section>`).join("");

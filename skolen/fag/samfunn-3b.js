@@ -37,7 +37,7 @@ const KIL = R(`Hvordan var skolen da farmor var liten? # Et intervju med farmor
 Hva betyr ordet «kongedømme»? # En ordbok
 Hvor ligger Hammerfest? # Et kart
 Når går bussen til byen i dag? # Rutetabellen til bussen
-Hvordan ser helleristningene ut? # Et besøk eller bilder fra Alta
+Hvordan ser helleristningene i Alta ut? # Bilder av helleristningene
 Hvor mange i klassen har husdyr? # En spørreundersøkelse i klassen
 Når åpner biblioteket? # Nettsiden til biblioteket
 Hvordan lager jeg vafler? # En kokebok

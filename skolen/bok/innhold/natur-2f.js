@@ -1,7 +1,7 @@
 /* Naturfag 2, kapittel 6: mai. Fra frø til plante, småkryp, og livet fra egg til voksen. Dingsen klekker på slutten av 6C: det er puppen til en svalestjert.
    Svalestjerten overvintrer som puppe, og larven lever på kvann og andre skjermplanter (snl.no). I et varmt drivhus klekker den litt før de andre. */
 BOKER["natur-2"].mer = [...(BOKER["natur-2"].mer || []), () => {
-const { S, P, C, E, R, G, TX, EM, N, fig, klipp, scene, ark, person, selma, sol, sky, bolge, FOLK, hodet, ho, vi, midt, d, dyr, plante, bilde, ut, pil, merk, skilt, lys, farget, tust, draape, lupen, potte, dings, larve, svalestjert, kvann, smaablomst, plaskomat, drivhus, loggside, kort, strek, kasser, jn, felt, telletabell, soyle, ramme, grant } = BOKER["natur-2"].v();
+const { lapper, S, P, C, E, R, G, TX, EM, N, fig, klipp, scene, ark, person, selma, sol, sky, bolge, FOLK, hodet, ho, vi, midt, d, dyr, plante, bilde, ut, pil, merk, skilt, lys, farget, tust, draape, lupen, potte, dings, larve, svalestjert, kvann, smaablomst, plaskomat, drivhus, loggside, kort, strek, kasser, jn, felt, telletabell, soyle, ramme, grant } = BOKER["natur-2"].v();
 /* ---------- Tegninger ---------- */
 const pynt = (n, o) => person(FOLK[n], o);
 const bilde6 = () => drivhus("mai", { alt: "Drivhuset i mai. Plantene er grønne, en humle flyr inn, og Selma sitter i badekaret.", kar: { munn: "ler" }, larve: false,
@@ -59,7 +59,7 @@ return [
     { grad: 2, sp: "Tegn strek fra delen til jobben.", f: strek([["t@rot", "t@fanger\nlys"], ["t@stengel", "t@suger\nvann"], ["t@blad", "t@lager\nfrø"], ["t@blomst", "t@bærer\nplanten"]], [1, 3, 0, 2], { h: 370, s: 34 }), svar: "Rot: suger vann. Stengel: bærer planten. Blad: fanger lys. Blomst: lager frø." },
     { grad: 3, sp: "Leo setter en plante i et mørkt skap i to uker. Han vanner den hver dag. Likevel blir den gul og slapp. Hvorfor?", linjer: 2, svar: "Den får ikke lys. Uten lys kan ikke bladene lage mat." },
     { grad: 4, sp: "Finn tre ulike frø, for eksempel i et eple, på en løvetann og i en paprika. Tegn dem. Hvordan tror du hvert frø reiser?", f: felt(["Frø 1", "Frø 2", "Frø 3"], { h: 280 }), svar: "For eksempel: Løvetannfrø flyr med vinden. Eplefrø blir spist av dyr og kommer ut igjen et annet sted. Paprikafrø blir også spredt når frukten blir spist." },
-    { grad: 5, sp: "Trenger frø lys for å spire? Lag et rettferdig forsøk med karse som gir svar. Skriv hva som skal være likt, og hva som skal være ulikt.", linjer: 4, svar: "Så karse i to like skåler. Sett den ene i lyset og den andre i et mørkt skap. Likt: antall frø, vann, bomull og varme. Ulikt: bare lyset. Tell hvor mange som spirer. (Karse spirer i mørket også, men spirene blir gule og lange.)" }
+    { grad: 5, sp: "Trenger frø lys for å spire? Lag et rettferdig forsøk med karse som gir svar. Skriv hva som skal være likt, og hva som skal være ulikt.", linjer: 4, svar: "Så karse i to like skåler. Sett den ene i lyset og den andre i et mørkt skap. Likt: antall frø, vann, bomull og varme. Ulikt: bare lyset. (Karse spirer i mørket også, men spirene blir gule og lange.)" }
   ] },
   { navn: "Det surrer!", ferd: ["nf2-insekter"], km: "KM13810 KM13806", antall: [1, 1, 1, 0, 1], inn: [
     "Humla lander på en bønneblomst. «Den stikker!» roper Leo. «Ikke hvis du står stille», sier áhkku. «Den er på jobb.»",
@@ -70,7 +70,7 @@ return [
     { gjor: "**Småkrypjakt.** Løft forsiktig på en stein eller en råtten grein. Se med lupe. Tell beina, og sett streker i tabellen. Legg steinen tilbake slik den lå. Noen bor der!", f: telletabell([["🐜", "6 bein"], ["🕷️", "8 bein"], [skrukketroll, "flere bein"], ["🪱", "ingen bein"]], ["Så mange fant jeg"]), bred: true },
     "### Hva gjør humla i blomsten?\nHumla henter søt saft, som heter **nektar**. Samtidig setter det seg gult støv i pelsen. Det er **pollen**. I neste blomst drysser litt av støvet av. Da kan blomsten lage frø og frukt!",
     { rad: [{ f: bilde("pollinering"), t: "Støvet reiser fra blomst til blomst." }, { f: fig(380, 330, `<rect width="380" height="330" rx="16" fill="#eef7e2"/>` + dyr("humle", 190, 300, 300), "En humle med gult pollen på beinet"), t: "Humla samler pollen på beina også. Finn den gule klumpen." }] },
-    { f: bar(), t: "Uten besøk av insekter hadde vi fått få og små jordbær." },
+    { f: bar(), t: "Uten besøk av insekter hadde mange jordbær blitt små og skjeve." },
     { gjor: "**Lek humle.** Lag to papirblomster med en liten kopp i midten. Ha litt knust, gul tavlekritt i den ene. Fest en bomullsdott på en blyant. Det er humla. Dypp den i den gule blomsten, og fly til den andre. Hva la humla igjen?" },
     { visste: "Humla har tykk pels. Derfor kan den fly på kalde vårdager når andre insekter holder seg hjemme. Den første humla du ser om våren, er ei dronning som leter etter et sted å bo." },
     "### Små dyr med store jobber\nInsekter er mat for fugler, frosker og flaggermus. En meisefamilie spiser tusenvis av larver. Andre småkryp spiser døde blader og lager ny jord.",
@@ -95,9 +95,9 @@ return [
     { f: klekk(), t: "Det tok bare noen minutter å komme ut. Vingene trengte en time eller to på å bli store og tørre." },
     "«Det er en **svalestjert**», sier áhkku. «En av de største sommerfuglene i landet.» Så åpner hun døra på vidt gap.",
     { f: storbilde(), stor: true },
-    "### Hele historien\nDingsen var en **puppe**! Inni det tørre skallet lå det en larve som ble til en sommerfugl. Hele kroppen ble bygd om. Den sov seg gjennom kulda, og varmen vekket den.",
+    "### Hele historien\nLarven på kvannen spiste seg stor i august. Så krøp den inn gjennom den knuste ruta og opp på stolpen. Der spant den en tynn tråd rundt seg og holdt seg fast. Dingsen var en **puppe**! Inni det tørre skallet ble larven bygd om til en sommerfugl. Den sov seg gjennom kulda, og varmen vekket den.",
     { f: svalering(), t: "Livsløpet til svalestjerten. Voksne svalestjerter legger egg på kvann om sommeren." },
-    { gjor: "**Bla tilbake!** Sporene var der hele tida. Finn dem i boka:\n\n1. Hva tegnet Una i august? (kapittel 1)\n2. Hvilken plante satt den på?\n3. Hva satt på stolpen i september? (kapittel 2)\n4. Hva gjorde den hele vinteren?", navn: "Detektiven" },
+    { tenk: "**Detektiven.** Bla tilbake! Sporene var der hele tida. Finn dem i boka:\n\n1. Hva tegnet Una i august? (kapittel 1)\n2. Hvor lang var den?\n3. Hvilken måned dukket Dingsen opp på stolpen?\n4. Hva gjorde den hele vinteren?", svar: "1 En stripete larve. 2 Den var 4 cm. 3 September. 4 Den satt stille og sov som puppe." },
     { tenk: "Hvorfor er det lurt for svalestjerten å være puppe om vinteren?", svar: "Om vinteren er det kaldt, og det er ingen blomster å drikke av. En puppe trenger ikke mat. Den venter til det blir varmt." },
     { regel: "Noen unger ligner på foreldrene. Andre forandrer seg helt. Egg, larve, puppe, sommerfugl og nye egg: Livet går i ring." }
   ], oppg: [
@@ -108,5 +108,6 @@ return [
     { grad: 5, sp: "Áhkku vil at det skal komme flere svalestjerter til hagen. Hva må de ha for å klare seg hele året? Tenk på egg, larve, puppe og voksen.", linjer: 4, svar: "Kvann til egg og larver. Et rolig sted der puppen kan sitte hele vinteren. Blomster med nektar til den voksne." }
   ] }
   ],
+  samf: lapper([[R(-26, -160, 52, 320, "#c98f55", 0, 2.6) + dings(2, 30, 1.9, { tom: true }) + `<g transform="rotate(8)">${svalestjert(6, -8, 1.2)}</g>`, "Dingsen i mai.\nDen var en puppe!"], [R(-240, 104, 480, 60, "#d8a468", 0, 2.4) + G(-34, 104, 1.45, plaskomat(0, 0, 1, { hva: "bonne" })), "Plaskomat nummer 4\nvanner bare én potte."]], "To lapper på veggen: En svalestjert ved siden av det tomme skallet, og Plaskomat nummer 4 som vanner en bønneplante"),
   sam: ["Et frø våkner når det får **vann** og varme. Rota kommer først.", "Rota suger vann, stengelen bærer, bladene fanger lys, og blomsten lager frø.", "Planten lager maten selv av **lys**, luft og vann.", "Et insekt har **seks bein** og tre kroppsdeler: hode, bryst og bakkropp.", "Humler og bier flytter **pollen** fra blomst til blomst. Da får vi frukt og bær.", "**Livsløpet** er veien fra egg til voksen. Noen dyr forandrer seg helt på veien.", "Dingsen var en **puppe**. Ut kom en svalestjert!"] }
 ]; }];
