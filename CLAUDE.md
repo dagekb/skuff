@@ -379,12 +379,18 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   (`statistikk()`): snittalder ved død per generasjon og kjønn, bare for dem som ble over 18 år (`P[id].k` = m/k),
   et varmekart over steder (`P[id].sted`, koordinater i `D.steder`; Leaflet og leaflet.heat lastes fra unpkg med
   integrity først når fanen Steder åpnes, kartfliser fra OpenStreetMap) og «Visste du?». Ingen tidslinje.
-- Bilder (eieren ba om dem 15. desember 2026, hentet fra nettet): `D.bilder` (JPEG som data-URL, med tekst, fotograf, år, arkiv,
-  lisens og kilde) og `P[id].bl` (nøklene). Vises øverst i personboksen (det første, resten under «N bilder til»), og 📷 på kortet
-  når personen har et portrett. Fanen Bilder viser alle (gårder og steder, portretter) med personene
-  de er knyttet til, og et trykk på et bilde åpner det større (`<dialog id="bildedlg">`). Bare portretter av døde, og bilder av gårder og bygder, fra åpne arkiv (Nasjonalbiblioteket,
-  UiB Spesialsamlingene, Riksantikvaren o.l.) som er falt i det fri eller har åpen lisens, alltid med kreditering. Ingen bilder
-  fra dødsannonser, minnesider eller sosiale medier. Bildene ligger kryptert i `ENC` som resten av dataene.
+- Bilder (eieren ba om dem 15. desember 2026, hentet fra nettet, og om flere 23. desember 2026): `D.bilder` med `f` (filen), tekst,
+  kreditering, kilde, mål, gård (`g`), område (`o`), `p` (portrett) og `m` (merke foran teksten), og `P[id].bl` (nøklene). Bildene ligger som
+  egne filer i `slektstre/bilde/<tilfeldig navn>.bin` (12 byte iv + AES-GCM, felles nøkkel `D.bn` inne i `ENC`) og hentes først når de skal
+  vises (`bildeUrl()`, `lastBilder()`). Filnavnene skal ikke si noe om innholdet. Bildene og siden må publiseres sammen.
+  Fanen Bilder er delt i områder med knapper øverst og valg for Klakegg/Bergheim, og et trykk på et bilde åpner det større
+  (`<dialog id="bildedlg">`). I personboksen vises det første, resten under «N bilder til».
+  Nøklene: `p_` er personens eget, sikre portrett (gir 📷 på kortet), `g_` gårder og steder, `s_` slektninger som ikke står i treet
+  og portretter der det er usikkert hvem det er (merkes i teksten, aldri 📷).
+  Bare portretter av døde, og bilder av gårder og bygder, fra åpne arkiv (Nasjonalbiblioteket, UiB Spesialsamlingene, Riksantikvaren,
+  Norsk Folkemuseum o.l.) som er falt i det fri eller har åpen lisens (ikke NC eller ND), alltid med kreditering. Ingen bilder
+  fra dødsannonser, minnesider eller sosiale medier. Mange gårder har samme navn: kontroller kommune, sokn eller gårdsnummer
+  (Kartverkets stedsnavn) før et bilde knyttes til en person, og skriv i teksten når folk er ukjente eller bildet bare viser bygda.
 - Innholdet bygger på eierens fars slektsbøker (farssiden, 15 generasjoner), folketellinger, kirkebøker, dødsregistre og
   aviser. Bøkene og andre personopplysninger skal aldri inn i repoet, heller ikke skriptene som leser dem.
 - Alle personopplysningene ligger kryptert i `ENC` (AES-GCM med en tilfeldig datanøkkel). Datanøkkelen ligger kryptert én gang per
