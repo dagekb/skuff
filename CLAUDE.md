@@ -571,7 +571,10 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - `bok/index.html`, `hylle.css` og `les.js` er bokhylla og leseren: `#<bok>`, `#<bok>-3`, `#<bok>-3B`, `#<bok>-fasit`, og `#for/<trinn>/<fag>/<kurs>` fra portalen.
 - Etter endringer i en bok: `node skolen/bok/test.js <bok-id>` (alle ferdigheter og kompetansemål er med, nok tekst, ingen formfeil), så
   `node skolen/bok/lag-pdf.js <mappe> <bok-id> --ferdig` (lager PDF-en, forsiden i `forsider/` og sidetallet i `pdf.json`) og til slutt
-  `node skolen/bok/lag-liste.js`. Uten ny `liste.js` vises ikke endringene. PDF-ene skal ikke ligge på `main`.
+  `node skolen/bok/lag-liste.js`. Uten ny `liste.js` vises ikke endringene.
+- Eieren sa 23. desember 2026 ja til å legge ut bøkene med PDF etter hvert som de er kontrollert. PDF-ene ligger ikke på `main`, men på grenen `boker` (én lagring uten
+  historikk), og siden laster dem ned derfra: `bash skolen/bok/legg-ut-pdf.sh <mappe> [<bok-id> …]`. Når siden publiseres, lages listen med `lag-liste.js --publiser`, som bare tar
+  med bøkene som står i `pdf.json`. Bøkene som mangler, skrives fortsatt.
 - Portalen viser lenken «Lærebok» bare for bøkene i `liste.js`: kjør `lag-indeks.js` etter `lag-liste.js` (`--uten-bok` lager indeksen uten lenkene).
   Tekstene på forsiden av portalen nevner selv fagene som finnes.
 - Endres en oppgave i `fag/`, endres den også i boka. Da må PDF-en lages på nytt, ellers er boka på siden og PDF-en ulike.

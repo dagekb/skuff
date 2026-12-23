@@ -60,7 +60,7 @@ return [
     { f: detektivbok(), t: "Notatboka til Omar" },
     { eks: "Hvor mange ting skal bort fra tomta?", los: ["Tell først femmerne, så resten.", "Brusbokser: 5 + 3 = 8. Plastposer: 4. Rare ting: 3.", "8 + 4 + 3 = **15** ting"] },
     { les: "Haugen snorker", tekst: "Kim sitter helt stille ved løvhaugen. Der har Kim sittet lenge.\n\n«Kom og rydd!» roper Leo. «Vi kan ta den haugen også.»\n\n«Hysj», sier Kim.\n\nLeo stopper.\n\n«Den **puster**», hvisker Kim.\n\nDe ser på haugen. Et blad løfter seg. Så legger det seg igjen. Opp. Ned. Opp. Ned.\n\n«Vi rører ingenting», sier Una. «Vi kommer tilbake når det blir mørkt.»" },
-    { f: natt(), t: "Klokka ti om kvelden. Odd har blitt med." },
+    { f: natt(), t: "Klokka halv ti om kvelden. Odd passer på litt lenger borte." },
     { les: "Den som ingen spurte", av: "Les selv", tekst: "Det er et **pinnsvin**.\n\nDet snuser. Det fnyser.\n\nDet går rett forbi skoen til Omar.\n\n«Tomta var aldri tom», hvisker Kim.\n\n«Nei», sier Selma. «Jeg spurte dere i august.»" },
     { gjor: "Pinnsvinet har vært med hele tida! Bla tilbake til det store bildet først i hvert kapittel, og finn det. I ett av bildene er det et **annet** pinnsvin. Hvilket bilde er det, og hvorfor kan det ikke være det samme?", navn: "Bla tilbake" },
     "### Hva trenger et pinnsvin?",
@@ -77,7 +77,7 @@ return [
     O(1, "Hva skal bort fra naturen? Sett ring.", bilder([() => G(0, 34, 2, brusboks()), () => EM(0, 26, "🍁", 66), () => G(0, 32, 1.5, pose()), () => EM(0, 26, "🐌", 66)], { h: 200 }), "Brusboksen og plastposen. Bladet og sneglen hører hjemme der."),
     O(2, "Hvor mange er det? Skriv tallet.", ark(1000, 130, [7, 11, 14].map((n, i) => G([60, 370, 690][i], 74, 1, streker(n)) + strek(`M${[60, 370, 690][i]} 118h150`, S, 2.4)).join(""), "Tre grupper med tellestreker"), "7, 11 og 14"),
     O(3, "Klassen telte søppel i parken. Hvor mye mindre ble det?", F.soyler([["Før", 18], ["Etter", 4]], { over: true }), "18 − 4 = 14 færre ting"),
-    O(4, "Hvorfor holder det ikke å skrive «Vi fant masse søppel»? Skriv en setning som er bedre.", "", "Vi vet ikke hvor mye «masse» er. Bedre: «Tirsdag 14. april fant vi 15 ting på tomta i Havnegata.»"),
+    O(4, "Hvorfor holder det ikke å skrive «Vi fant masse søppel»? Skriv en setning som er bedre.", "", "Vi vet ikke hvor mye «masse» er. Bedre: «Onsdag 14. april fant vi 15 ting på tomta i Havnegata.»"),
     O(5, "Ei gate vil klippe alt gresset kort, rake alle blader og tette hullene i gjerdet. «Så fint det blir!» sier én. Hva ville du ha sagt på vegne av pinnsvinet? Foreslå noe som er bra for begge.", "", "For eksempel: «Jeg trenger blader å sove i og hull å gå gjennom.» De kan ha det ryddig der folk går, og la ett hjørne være vilt."),
   ] },
 { navn: "Skiene til Bjørg", ferd: ["sf2-klima"], antall: 1, inn: [
@@ -99,7 +99,7 @@ return [
     { visste: "En av de første store bilfergene i verden som bare går på strøm, begynte å gå i Norge i 2015. Nå er det mange av dem." },
     "Barn kan også være med. Det nytter å spise opp maten, passe på tingene sine og gå når det ikke er langt. Og så kan du spørre de voksne: **Hva gjør dere?**",
   ], oppg: [
-    O(1, "Vær eller klima? Sett kryss.", jaNei([["🌧️", "Det regner i dag."], ["📅", "Slik har vintrene pleid å være i hundre år."], ["🌬️", "I morgen blir det vind."]], { h: 104, s: 32, ja: "vær", nei: "klima" }), "Vær, klima, vær"),
+    O(1, "Vær eller klima? Sett kryss.", jaNei([["🌧️", "Det regner i dag."], ["📅", "Slik pleier vinteren å være."], ["🌬️", "I morgen blir det vind."]], { h: 104, s: 32, ja: "vær", nei: "klima" }), "Vær, klima, vær"),
     O(2, "Hva skjer først? Skriv 1, 2 og 3.", parvalg([["", ["☐  Snøen smelter tidligere."]], ["", ["☐  Vi brenner mye bensin."]], ["", ["☐  Teppet rundt jorda blir tykkere."]]], { h: 84, s: 34 }), "3, 1, 2"),
     O(3, "Hvorfor er det bra at jorda har et teppe? Når blir teppet et problem?", "", "Uten teppet hadde det vært altfor kaldt. Det blir et problem når det blir for tykt, for da holder det på for mye varme."),
     O(4, "Hvem kan gjøre hva? Skriv **barn**, **familie** eller **kommune**.\n- bygge en trygg sykkelvei\n- spise opp maten på tallerkenen\n- velge toget i ferien\n- kjøpe busser som går på strøm", "", "Sykkelvei og busser: kommunen (eller andre som styrer). Spise opp maten: barn, og alle andre også. Toget: familien."),

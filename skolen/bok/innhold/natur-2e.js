@@ -73,7 +73,7 @@ return [
     { grad: 4, sp: "I brødforsøket er det tre skiver. Hvorfor har vi med en skive som ingen har tatt på?", linjer: 2, svar: "Da kan vi sammenligne. Vi ser hva som skjer med brød som ingen hender har tatt på." },
     { grad: 5, sp: "Klassen din får omgangssyke. Lag en plan med fire råd til klassen. Skriv hvorfor hvert råd virker.", linjer: 5, svar: "For eksempel: Vask hendene med såpe, for da skylles viruset bort. Vask dørhåndtak, for mange tar på dem. Del ikke mat og flasker, for viruset kan være i spyttet. Bli hjemme når du er syk, så smitter du ingen." }
   ] },
-  { navn: "Kroppen er en borg", ferd: ["nf2-forsvar"], km: "KM13814", antall: 1, inn: [
+  { navn: "Kroppen er en borg", ferd: ["nf2-forsvar"], km: "KM13814", antall: [1, 1, 1, 1, 0], inn: [
     "Bakterier og virus er overalt. Likevel er du frisk de fleste dagene. Hvorfor det? Fordi kroppen din har et **forsvar**. Tenk deg at kroppen er en borg.",
     { f: borg(), t: "Borgen din. Hvem holder fiendene ute, og hvem slåss hvis de kommer inn?" },
     "**Muren** er huden. Den er tett, så bakteriene kommer ikke gjennom. **Vollgraven** er slim, spytt og tårer. De fanger fiendene og skyller dem bort. Når nesa renner, er det forsvaret som jobber!",
@@ -81,9 +81,9 @@ return [
     "### Hull i muren\nMira har skrapt opp kneet. Nå er det hull i muren! Heldigvis kan kroppen reparere seg selv:",
     { f: bilde("saar"), t: "1 Det blør. 2 Blodet blir tykt og tetter hullet. 3 Det blir en skorpe, og vaktene rydder. 4 Ny hud er klar." },
     { gjor: "**Slik steller du et sår.**\n\n1. Vask hendene.\n2. Skyll såret med rent vann.\n3. Tørk rundt det.\n4. Sett på et rent plaster.\n\nIkke pill på skorpa. Den er lokket på såret. **Hent en voksen** hvis såret er stort, blør mye eller blir rødt og varmt." },
+    { feil: "Mange tror at de er syke fordi forsvaret ikke virker.", rett: "Når du nyser og har feber, er det nettopp fordi forsvaret virker. Det kaster fiendene ut og skrur opp varmen. Kroppen trenger hvile mens det jobber." },
     "### Vaktene kan øve\nVaktene husker. Har de slåss mot en sykdom før, kjenner de den igjen. Da vinner de fort. En **vaksine** viser vaktene hvordan sykdommen ser ut, uten at du blir ordentlig syk. Det er en øvelse. Kommer den ekte sykdommen, er vaktene klare.",
     { f: bilde("vaksinering"), t: "Sprøyta stikker et øyeblikk. Vaktene husker lenge." },
-    { feil: "Mange tror at de er syke fordi forsvaret ikke virker.", rett: "Når du nyser og har feber, er det nettopp fordi forsvaret virker. Det kaster fiendene ut og skrur opp varmen. Kroppen trenger hvile mens det jobber." },
     { regel: "Hjelp borgen din: Sov godt, spis variert, vær ute, vask hendene og hvil når du er syk." },
     { snakk: "Hva gjør dere når noen er syke hjemme? Hva hjelper best når man har feber? Hvem kan du si fra til på skolen når du kjenner deg dårlig?" }
   ], oppg: [

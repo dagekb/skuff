@@ -44,16 +44,16 @@ return [
     "### Vår egen værstasjon\nMål på **samme sted** og til **samme tid** hver dag. Ellers kan du ikke sammenligne. Klokka åtte er det ofte kaldere enn klokka tolv.",
     { eks: "Slik så uka ut hos áhkku. Hvilken dag var kaldest? Hvor mye varmere var fredag enn torsdag?", f: uketabell(["ma", "ti", "on", "to", "fr"], [[temp(20), "grader"], [vs("lettskyet"), "vær"]], [[-2, -5, -8, -9, -4], [vs("sno"), vs("skyet"), vs("sol"), vs("sol"), vs("sno")]]), los: ["Finn tallet lengst under null. Det er −9. **Torsdag** var kaldest.", "Fra −9 opp til −4 er det 5 streker på tallinja. Fredag var **5 grader** varmere.", "Se: De kaldeste dagene var det sol og klar himmel. Slik er det ofte om vinteren."] },
     "### Værtegn\nFør folk hadde værmeldinger, så de etter **tegn** i naturen. Mørke, tunge skyer gir ofte regn. En ring rundt månen betyr ofte at det kommer regn eller snø. Kongler åpner seg i tørr luft og lukker seg i fuktig luft.",
-    { gjor: "**Konglevarsleren.** Finn en åpen furukongle. Legg den i vann i to timer. Hva skjer? Legg den til tørk til neste dag. Hva skjer nå? Heng en kongle ute ved døra. Se på den hver dag, og sjekk om den varsler rett.", f: kort([[kongle(true), "tørr"], [kongle(false), "våt"]], { h: 260 }), bred: true },
+    { gjor: "**Konglevarsleren.** Finn en åpen furukongle. Legg den i vann i to timer. Hva skjer? Legg den til tørk til neste dag. Hva skjer nå? Heng en kongle ute ved døra. Se på den hver dag, og sjekk om den varsler rett.", f: kort([[kongle(true), "tørr"], [kongle(false), "våt"]], { h: 216 }), bred: true },
     { regel: "Termometeret måler varme. Regnmåleren måler regn. Vindfløya viser hvor vinden kommer fra. Mål på samme sted og til samme tid." }
   ], oppg: [
-    { grad: 1, sp: "Hvilket måler du med hva? Tegn strek.", f: strek([["t@regn", F.vaermaaler("regnmaaler", 14, { maks_b: 200 })], ["t@varme", temp(20)], ["t@vind", F.vaermaaler("vindfloy", "V", { maks_b: 200 })]], [1, 2, 0], { h: 400 }), svar: "Regn: regnmåler. Varme: termometer. Vind: vindfløy." },
+    { grad: 1, sp: "Hvilket måler du med hva? Tegn strek.", f: strek([["t@regn", F.vaermaaler("regnmaaler", 14, { maks_b: 200 })], ["t@varme", temp(20)], ["t@vind", F.vaermaaler("vindfloy", "V", { maks_b: 200 })]], [1, 2, 0], { h: 380 }), svar: "Regn: regnmåler. Varme: termometer. Vind: vindfløy." },
     { grad: 2, sp: "Fyll ut været i fem dager. Tegn sol, sky, regn eller snø.", f: uketabell(["ma", "ti", "on", "to", "fr"], [[temp(20), "grader"], [vs("regn"), "vær"], ["💨", "vind"]]), svar: "Det du målte. Skriv til samme tid hver dag." },
     { grad: 3, sp: "I Bergen var det 6 grader. I Tromsø var det −3. Hvor var det kaldest? Hvor mange grader forskjell var det?", linjer: 1, svar: "Kaldest i Tromsø. Forskjellen er 9 grader: 3 opp til null og 6 til." },
     { grad: 4, sp: "Omar målte klokka 12 mandag og klokka 21 tirsdag. Han sier at tirsdag var kaldere enn mandag. Hvorfor kan han ikke være sikker?", linjer: 2, svar: "Han målte ikke til samme tid. Om kvelden er det nesten alltid kaldere enn midt på dagen." },
     { grad: 5, sp: "Spør noen som er eldre enn 60 år om et værtegn de kan. Skriv det ned. Hvordan kan du finne ut om det stemmer?", linjer: 3, svar: "For eksempel: Når svalene flyr lavt, blir det regn. Jeg kan se på svalene hver dag i to uker og skrive ned om det ble regn etterpå." }
   ] },
-  { navn: "Sola og skyggene", ferd: ["nf2-himmelen"], km: "KM13812", antall: 1, inn: [
+  { navn: "Sola og skyggene", ferd: ["nf2-himmelen"], km: "KM13812", antall: [1, 1, 1, 1, 0], inn: [
     "Neste dag skinner sola. Una setter en pinne i snøen og går inn for å spise. Da hun kommer ut, har skyggen flyttet seg! «Hvem har rørt pinnen?» roper hun.",
     "Ingen. Sola har flyttet seg på himmelen. Om morgenen står den i **øst**. Midt på dagen står den i **sør**. Den går ned mot **vest**. Skyggen peker alltid **bort fra** sola.",
     { f: skygger(), t: "Samme pinne, tre skygger. Når sola står lavt, blir skyggen lang." },
@@ -91,7 +91,7 @@ return [
     { grad: 4, sp: "Hvorfor ser vi ikke stjernene om dagen?", linjer: 2, svar: "Sola gjør himmelen så lys at vi ikke ser det svake lyset fra stjernene. De er der hele tida." },
     { grad: 5, sp: "Du har gått deg bort en klar kveld og skal hjem mot sør. Du har ikke telefon. Hvordan kan stjernene hjelpe deg?", linjer: 3, svar: "Finn Karlsvogna, og finn Polarstjernen med den. Polarstjernen står i nord. Snu ryggen til den, så går du mot sør." }
   ] },
-  { navn: "Áhkkus år", ferd: ["nf2-samiskaar"], km: "KM13811", antall: 1, inn: [
+  { navn: "Áhkkus år", ferd: ["nf2-samiskaar"], km: "KM13811", antall: [1, 1, 1, 0, 1], inn: [
     "De setter seg inn i drivhuset med tepper og varm kakao. Áhkku tenner lykta. «Hvor mange årstider er det?» spør hun. «Fire!» sier Leo. «Åtte», sier Una og smiler.",
     { les: "Åtte skiver av året", av: "Áhkku forteller", tekst: "«Da jeg var liten, hadde vi rein», sier áhkku. «Reinen har ikke kalender. Den går dit det er mat. Vi gikk med den.\n\nOm vinteren graver reinen etter lav under snøen. Så kommer lyset tilbake, men snøen ligger der ennå. Er det vinter? Er det vår? Det er midt imellom. Vi har et eget navn på den tida: giđđadálvi.\n\nNår de små kalvene blir født, er det giđđa. Da må det være stille. Når bærene er modne, er det snart høst, men ikke helt. Det har også et navn.»\n\n«Så dere har navn på det som er midt imellom», sier Mira.\n\n«Ja», sier áhkku. «For det er der mye av det viktige skjer.»" },
     "Samene er et **urfolk**. De bodde her lenge før landene fikk grenser, og de bor her i dag. I samisk tradisjon deles året i **åtte** årstider. Reinen flytter seg gjennom hele året, og da er det nyttig med mange navn.",

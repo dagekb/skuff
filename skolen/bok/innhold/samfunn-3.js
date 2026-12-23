@@ -514,7 +514,7 @@ return [
 ] },
 /* ---------- 1E ---------- */
 { navn: "Landene i Norden", ferd: ["sf3-norden"], antall: 1, inn: [
-  "Una har ei áhkku i Sverige. Áhkku er det nordsamiske ordet for bestemor. Leo har vært på ferie i Danmark. «Der skjønte jeg nesten alt på skiltene», sier han, «men ikke det de sa.»\n\nNorge, Sverige, Danmark, Finland og Island heter **Norden** til sammen. Landene ligger nær hverandre og samarbeider om mye.",
+  "Una har ei tante i Sverige. Der sier de «tack» når vi sier «takk». Leo har vært på ferie i Danmark. «Der skjønte jeg nesten alt på skiltene», sier han, «men ikke det de sa.»\n\nNorge, Sverige, Danmark, Finland og Island heter **Norden** til sammen. Landene ligger nær hverandre og samarbeider om mye.",
   { f: F.kart("norden", { farg: { NO: "rod", SE: "gul", DK: "rosa", FI: "bla", IS: "gronn" }, navn: ["NO", "SE", "DK", "FI", "IS"], d: -1, alt: "Kart over de fem landene i Norden" }), t: "De fem landene i Norden." },
   { tab: [["Land", "Hovedstad", "Noe å huske"], ["Norge", "Oslo", "lang kyst og mange fjorder"], ["Sverige", "Stockholm", "størst, og med flest innbyggere"], ["Danmark", "København", "flatt, med mange øyer"], ["Finland", "Helsingfors", "tusenvis av innsjøer"], ["Island", "Reykjavik", "ei øy med vulkaner og varme kilder"]] },
   { rad: [["NO", "Norge"], ["SE", "Sverige"], ["DK", "Danmark"], ["FI", "Finland"], ["IS", "Island"]].map(([k, t]) => ({ f: F.flagg(k), t })), t: "Alle flaggene har et kors som ligger. Det heter **nordisk kors**." },

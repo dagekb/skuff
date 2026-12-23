@@ -32,7 +32,7 @@ const TEGNING = (() => {
 })();
 
 const STEDER = [
-  { id: "skole", navn: "Skolen", hva: "Lær og øv i alle fagene på skolen.", kort: "Lære og øve i alle fagene", href: "/skolen/" },
+  { id: "skole", navn: "Skolen", hva: "Øv i alle fagene på skolen, og les i lærebøkene.", kort: "Alle fagene, med øving og lærebøker", href: "/skolen/" },
   { id: "skrive", navn: "Skriveboka", hva: "Skriv bokstaver og ord med fingeren.", kort: "Skrive bokstaver", href: "/skriveboka/" },
   { id: "tegne", navn: "Tegnebrettet", hva: "Tegn og mal akkurat det du vil.", kort: "Tegne og male", href: "/tegnebrettet/" },
   { id: "piano", navn: "Pianoboka", hva: "Lær å spille piano med fuglen og bjørnen.", kort: "Spille piano", href: "/pianoboka/" },
