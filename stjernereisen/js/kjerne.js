@@ -122,7 +122,7 @@ function tallord(n) {
 const escT = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const FARGER = { rod: "var(--rod)", bla: "var(--bla)", gronn: "var(--gronn)", oransje: "var(--oransje)", lilla: "var(--lilla)", rosa: "var(--rosa)", turkis: "var(--turkis)", graa: "var(--svak)" };
 // Tall og enhet, og korte regnestykker, skal ikke brytes over to linjer: «6 m», «10 − 8».
-const holdSammen = s => s.replace(/(\d) (?=\d{3}(?!\d))/g, "$1\u00a0").replace(/(^|[\s«(*])-(?=[a-zæøå])/g, "$1-\u2060").replace(/(^|[\s«(*])([a-zæøåA-ZÆØÅ])-(?=[a-zæøå]{1,8}(?![a-zæøå]))/g, "$1$2-\u2060").replace(/(?:\d[\d,]*|__+)(?: [+−·:×] (?:\d[\d,]*|__+))+(?: = (?:−?\d[\d,]*|__+))?/g, m => m.length < 17 ? m.replace(/ /g, "\u00a0") : m.replace(/ ([+−·:×]) /g, " $1\u00a0")).replace(/= (?=[−\d])/g, "=\u00a0")
+const holdSammen = s => s.replace(/(\d) (?=\d{3}(?!\d))/g, "$1\u00a0").replace(/(^|[\s«(*])-(?=[a-zæøå])/g, "$1-\u2060").replace(/(^|[\s«(*])([a-zæøåA-ZÆØÅ])-(?=[a-zæøå]{1,8}(?![a-zæøå]))/g, "$1$2-\u2060").replace(/(?:\d[\d,]*|__+)(?: [+−·:×] (?:\d[\d,]*|__+))+(?: = (?:−?\d[\d,]*|__+))?/g, m => m.length < 17 ? m.replace(/ /g, "\u00a0") : m.replace(/ ([+−·:×]) /g, " $1\u00a0")).replace(/= (?=[−\d])/g, "=\u00a0").replace(/(\d\)?) (?=(?:[smgtNJVAKCWLTΩ%]|°C|kr|mm|cm|dm|km|nm|µm|kg|mg|mL|dL|kN|kJ|MJ|kW|kWh|MW|TWh|Hz|Pa|kPa|mA|mV|kV|kΩ|eV|MeV|Bq|mol|min|m\/s|km\/t)(?![\wæøåÆØÅ]))/g, "$1\u00a0")
   .replace(/(\d) (?=(?:mm|cm|dm|m|km|mil|mg|g|hg|kg|tonn|ml|cl|dl|l|liter|kr|kroner|min|timer|%|°C?|km\/t|m\/s|W|kW|kWh|MB|GB|Mbit)(?:[²³]|(?![a-zæøåA-ZÆØÅ])))/g, "$1\u00a0");
 // Regnearkformler («=B2*$C$1») skal vises som de er: * og $ er ikke tegn for kursiv og formel der.
 const arkformel = s => s.replace(/=(?=\S*[A-Z]\$?\d)[A-ZÆØÅ0-9$(](?:[A-ZÆØÅ0-9$().:;,+\-/]|\\[*$]|\*(?=[A-ZÆØÅ0-9$(]))*/g, m => m.replace(/\\?([*$])/g, "\\$1"));
@@ -181,7 +181,7 @@ const taleDeler = (s, en = false) => String(s == null ? "" : s).split(/(\{en:[^{
    \in \notin \cup \cap \subset \emptyset \mathbb{R} \sin \cos \tan \ln \log \lg \quad \, \% ° og ' for derivert. */
 const TEGN = { cdot: "·", times: "×", div: ":", pm: "±", mp: "∓", leq: "≤", le: "≤", geq: "≥", ge: "≥", neq: "≠", ne: "≠", approx: "≈", infty: "∞", to: "→", rightarrow: "→", Rightarrow: "⇒", Leftrightarrow: "⇔",
   leftarrow: "←", Leftarrow: "⇐", langle: "⟨", rangle: "⟩", in: "∈", notin: "∉", cup: "∪", cap: "∩", subset: "⊂", emptyset: "∅", angle: "∠", perp: "⊥", parallel: "∥", ldots: "…", dots: "…", sim: "∼", prime: "′", lt: "<", gt: ">", land: "∧", lor: "∨", circ: "∘", mid: "|" };
-const GRESK = { alpha: "α", beta: "β", gamma: "γ", delta: "δ", epsilon: "ε", theta: "θ", lambda: "λ", mu: "μ", pi: "π", rho: "ρ", sigma: "σ", tau: "τ", phi: "φ", varphi: "φ", omega: "ω", Delta: "Δ", Sigma: "Σ", Omega: "Ω", Phi: "Φ" };
+const GRESK = { alpha: "α", beta: "β", gamma: "γ", delta: "δ", epsilon: "ε", theta: "θ", lambda: "λ", mu: "μ", pi: "π", rho: "ρ", sigma: "σ", tau: "τ", phi: "φ", varphi: "φ", omega: "ω", Delta: "Δ", Sigma: "Σ", Omega: "Ω", Phi: "Φ", eta: "η", varepsilon: "ε", vartheta: "ϑ", nu: "ν", kappa: "κ", chi: "χ", psi: "ψ", zeta: "ζ", xi: "ξ", Gamma: "Γ", Lambda: "Λ", Theta: "Θ", Psi: "Ψ" };
 const FUNK = ["sin", "cos", "tan", "ln", "log", "lg", "lim", "max", "min", "exp", "sfd", "mfm", "arcsin", "arccos", "arctan"];
 function texTokens(s) { s = s.replace(/(\d)\{,\}(?=\d)/g, "$1,");   // LaTeX-vanen 0{,}5 er bare et komma
   const ut = []; let i = 0;

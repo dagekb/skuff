@@ -284,7 +284,8 @@ bok("matte-1t", { navn: "Matte 1T", under: "Teoretisk matematikk for VG1", fag: 
         D`Ett lysår er $3\cdot 10^8\cdot 3,15\cdot 10^7=9,45\cdot 10^{15}\approx 9,5\cdot 10^{15}$ m.`,
         D`Avstanden er $4,2\cdot 9,5\cdot 10^{15}\approx 4,0\cdot 10^{16}$ m, og farten er $1,7\cdot 10^4$ m/s. Tiden blir $\frac{4,0\cdot 10^{16}}{1,7\cdot 10^4}\approx 2,4\cdot 10^{12}$ s.`,
         D`Vi gjør om til år: $\frac{2,4\cdot 10^{12}}{3,15\cdot 10^7}\approx 7,5\cdot 10^4$, altså omtrent 75 000 år. Sonden Voyager 1 har omtrent denne farten.`] },
-      { tab: [["Kjennetegn", "Prøv dette"], [D`$\sqrt{\ }$ av et stort tall`, "Finn det største kvadrattallet som går opp i det"], ["Bokstaver med ulike eksponenter over og under brøkstreken", "Ta én bokstav om gangen, og trekk fra eksponentene"], ["Ulike grunntall, men samme «familie»", D`Skriv alt med det minste grunntallet, som $27=3^3$`], ["Rot i nevneren", "Gang over og under med roten"], ["Sum av tall på standardform", "Gjør tierpotensene like først"]], t: "En liten huskeliste" },
+      { tab: [["Kjennetegn", "Prøv dette"], ["Rot av et stort tall", "Finn det største kvadrattallet som går opp i det"], ["Bokstaver med ulike eksponenter over og under brøkstreken", "Ta én bokstav om gangen, og trekk fra eksponentene"], ["Ulike grunntall, men samme «familie»", D`Skriv alt med det minste grunntallet, som $27=3^3$`], ["Rot i nevneren", "Gang over og under med roten"], ["Sum av tall på standardform", "Gjør tierpotensene like først"]], t: "En liten huskeliste" },
+      { tab: [["Når det står …", "… vil oppgaven ha"], ["Regn ut, bestem, finn", "Et svar med mellomregning"], ["Eksakt", "Røtter og brøker, ikke desimaltall"], ["Vis at", "Svaret er gitt. Det er veien dit du får poeng for, så hvert steg må stå der"], ["Forklar, begrunn", "Setninger, gjerne sammen med en figur eller en utregning"], ["Vurder, drøft", "Argumenter for og imot, og en konklusjon"]], t: "Ordene i oppgaven forteller hva slags svar som ventes. De er de samme i hele boka og på eksamen." },
       D`Regn oppgavene på et ark, med mellomregning. Sammenlign med fasiten til slutt, ikke underveis. Står du fast, går du tilbake til eksemplet som likner mest, og prøver så oppgaven en gang til uten å se.`
     ], oppg: [
       { grad: 1, sp: UTEN + D`Regn ut $5^0+2^{-2}+16^{\frac{1}{2}}$.`, svar: D`$1+\frac{1}{4}+4=\frac{21}{4}$, altså 5,25.` },
@@ -306,5 +307,174 @@ bok("matte-1t", { navn: "Matte 1T", under: "Teoretisk matematikk for VG1", fag: 
     D`$\sqrt{a}\cdot\sqrt{b}=\sqrt{ab}$, men $\sqrt{a+b}$ er **ikke** $\sqrt{a}+\sqrt{b}$.`,
     D`Forenkle en rot ved å ta ut det største kvadrattallet: $\sqrt{72}=\sqrt{36\cdot 2}=6\sqrt{2}$.`,
     D`$\sqrt{a}$ er aldri negativ. Likningen $x^2=a$ har to løsninger, $x=\pm\sqrt{a}$, når $a>0$.`] },
+{ navn: "Prosent og enheter", laer: [
+    "Bruke vekstfaktor til å regne framover, bakover og over flere perioder",
+    "Skille mellom prosent, promille og prosentpoeng",
+    "Regne med sammensatte enheter, og bruke enheten som kontroll",
+    "Sette opp enkle formler for størrelser som endrer seg i samme takt"],
+  inn: [D`«Boligprisene steg med 8 %.» «Renta gikk opp et halvt prosentpoeng.» «Bilen bruker 0,6 liter per mil.» Slike setninger er små matematiske modeller. De forteller hvordan én størrelse henger sammen med en annen.
+
+  I dette fjellet av tall er det én idé som gjør nesten hele jobben: å gange med én faktor. Den idéen bærer langt. Når du senere møter eksponentialfunksjoner, er det vekstfaktoren herfra som dukker opp igjen.`],
+  del: [
+  { navn: "Prosent og vekstfaktor", ferd: ["m11-vekstfaktor"], inn: [
+      D`En jakke koster 800 kr og settes opp 15 %. Du kan finne 15 % av 800, som er 120, og legge til. Det tar to steg. Men tenk på hva du betaler til slutt: hele den gamle prisen (100 %) og 15 % til, altså 115 % av 800 kr. Det er ett steg:
+
+      $$800\cdot 1,15=920$$
+
+      Tallet 1,15 kaller vi **vekstfaktoren**. Vi skriver den ofte som $v$.`,
+      { f: F.svg(420, 176, `<rect x="60" y="22" width="260" height="42" fill="${FARGE.bla}" fill-opacity=".3" stroke="${FARGE.ink}" stroke-width="2"/>` + F.tx(190, 49, "800 kr = 100 %", { s: 17 }) + F.tx(52, 49, "før", { s: 16, a: "end" }) + `<rect x="60" y="86" width="260" height="42" fill="${FARGE.bla}" fill-opacity=".3" stroke="${FARGE.ink}" stroke-width="2"/><rect x="320" y="86" width="39" height="42" fill="${FARGE.oransje}" fill-opacity=".55" stroke="${FARGE.ink}" stroke-width="2"/>` + F.tx(190, 113, "100 %", { s: 17 }) + F.tx(340, 113, "15 %", { s: 14 }) + F.tx(52, 113, "etter", { s: 16, a: "end" }) + F.tx(210, 162, "115 % av 800 kr = 1,15 · 800 kr = 920 kr", { s: 17, f: "rod" }), { alt: "Prosentvis økning vist med søyler", maks: 460 }), t: "Den nye prisen er hele den gamle og 15 % til." },
+      D`Hvorfor virker det alltid? La den gamle verdien være $G$. Øker den med $p$ prosent, legger vi til $\frac{p}{100}$ av $G$. Da er $G$ en felles faktor:
+
+      $$G+\frac{p}{100}\cdot G=G\cdot\left(1+\frac{p}{100}\right)$$
+
+      Parentesen er vekstfaktoren. Går verdien ned, trekker vi fra i stedet. Settes jakka ned 30 %, betaler du 70 %, og $v=0,70$.`,
+      { regel: D`**Økning på $p$ %:** $v=1+\frac{p}{100}$. **Nedgang på $p$ %:** $v=1-\frac{p}{100}$.
+
+        $$\text{ny verdi}=\text{gammel verdi}\cdot v\qquad v=\frac{\text{ny verdi}}{\text{gammel verdi}}$$`, navn: "Vekstfaktor" },
+      { eks: D`Folketallet i Norge var 5 594 340 ved starten av 2025 og 5 627 400 ett år senere. Hvor mange prosent økte det?`, los: [
+        D`Finn vekstfaktoren ved å dele ny verdi på gammel: $v=\frac{5\,627\,400}{5\,594\,340}\approx 1,0059$.`,
+        D`Oversett tilbake: 1,0059 betyr 100,59 % av det gamle. Økningen er 0,59 %.`,
+        D`Kontroll: 1 % av 5,6 millioner er 56 000. Folketallet økte med 33 060, litt over halvparten av det. Det stemmer. (Tall fra Statistisk sentralbyrå.)`] },
+      { eks: D`En sykkel koster 6 960 kr etter at prisen er satt ned 20 %. Hva kostet den før?`, los: [
+        D`Vi kjenner den *nye* verdien. Nedgang på 20 % gir $v=0,80$, så $G\cdot 0,80=6960$.`,
+        D`Del på vekstfaktoren: $G=\frac{6960}{0,80}=8700$. Sykkelen kostet 8700 kr.`,
+        D`Kontroll: 20 % av 8700 er 1740, og $8700-1740=6960$.`] },
+      { feil: D`Sykkelen koster 6960 kr etter 20 % avslag. Før kostet den $6960\cdot 1,20=8352$ kr.`, rett: D`De 20 prosentene ble regnet av den **gamle** prisen, som var høyere. Å legge til 20 % av den nye prisen gir for lite. Å gange med 0,80 oppheves av å *dele* på 0,80.` },
+      D`### Flere endringer etter hverandre
+      En aksje til 500 kr stiger 20 % det første året og faller 20 % det neste. Er vi tilbake ved start? Følg faktorene: $500\cdot 1,20=600$, og så $600\cdot 0,80=480$. Nei, vi har tapt 20 kr.
+
+      Den samlede vekstfaktoren er $1,20\cdot 0,80=0,96$. Det er en nedgang på 4 %. Grunnen er at fallet på 20 % ble regnet av 600 kr, ikke av 500 kr. Prosenter av ulike grunnlag kan ikke legges sammen, men faktorer kan ganges.`,
+      { f: stolper([["Start", 500, "bla", "500 kr"], ["Etter +20 %", 600, "gronn", "600 kr"], ["Etter −20 %", 480, "oransje", "480 kr"]], { b: 400, h: 190 }), t: "Opp 20 % og ned 20 % fører ikke tilbake til start." },
+      { regel: D`Endrer en størrelse seg flere ganger, er den samlede vekstfaktoren **produktet** av vekstfaktorene. Er endringen like stor $n$ ganger på rad, blir verdien
+
+        $$G\cdot v^n$$`, navn: "Flere perioder" },
+      { eks: D`Leila setter 20 000 kr på en konto med 3,5 % rente i året. Hvor mye står det der etter 6 år? Hvor mange prosent har beløpet vokst med til sammen?`, los: [
+        D`Vekstfaktoren er $1+\frac{3,5}{100}=1,035$. Den virker seks ganger: $20\,000\cdot 1,035^6\approx 24\,585$.`,
+        D`Det står omtrent 24 585 kr på kontoen.`,
+        D`Samlet vekstfaktor er $1,035^6\approx 1,229$. Beløpet har vokst med omtrent 22,9 %. Det er mer enn $6\cdot 3,5\,\%=21\,\%$, fordi Leila også får renter av rentene.`] },
+      { eks: D`Et beløp vokste med til sammen 44 % på to år, like mange prosent hvert år. Hvor mye var det per år?`, los: [
+        D`Kall den årlige vekstfaktoren $v$. To like endringer gir $v\cdot v=1,44$, altså $v^2=1,44$.`,
+        D`Da er $v=\sqrt{1,44}=1,20$. En vekstfaktor kan ikke være negativ, så vi bruker bare den positive roten.`,
+        D`Veksten var 20 % per år, ikke 22 %. Halvparten av 44 er for mye, for det andre året regnes 20 % av et større beløp.`] },
+      { tenk: D`Butikken har «30 % på alt, og 20 % ekstra i kassa». Er det 50 % til sammen? Betyr det noe hvilket avslag som trekkes først?`, svar: D`$0,70\cdot 0,80=0,56$. Du betaler 56 %, så avslaget er 44 %. Rekkefølgen betyr ingenting, for $0,80\cdot 0,70$ er det samme.` }
+    ], oppg: [
+      { grad: 3, sp: D`En genser selges med 25 % merverdiavgift lagt til og koster da 625 kr. Hvor mange kroner av prisen er avgift? Hvor mange prosent av *utsalgsprisen* er det?`, svar: D`Uten avgift: $\frac{625}{1,25}=500$ kr. Avgiften er 125 kr. $\frac{125}{625}=0,20=20\,\%$ av utsalgsprisen.` },
+      { grad: 4, sp: D`En pris settes først ned 20 %. Hvor mange prosent må den settes opp for å komme tilbake til det den var?`, svar: D`$0,80\cdot v=1$ gir $v=\frac{1}{0,80}=1,25$. Den må opp 25 %.` },
+      { grad: 5, sp: D`En pris settes opp $p$ % og deretter ned $p$ %. Vis at den alltid ender lavere enn den startet (når $p>0$).`, linjer: 4, svar: D`Skriv $x=\frac{p}{100}$. Samlet vekstfaktor er $(1+x)(1-x)=1-x^2$. Siden $x^2>0$, er faktoren mindre enn 1, og prisen har gått ned.` }
+    ] },
+  { navn: "Promille og prosentpoeng", ferd: ["m11-promille"], inn: [
+      D`Flåmsbana går fra fjorden i Aurland til Myrdal på høyfjellet, 864 meter over havet. Der linja er brattest, er stigningen 55 promille. Det høres ikke mye ut. Likevel er den en av de bratteste jernbanene i verden med vanlige skinner. For å forstå tallet må vi vite hva en promille er, og hva stigning betyr.`,
+      { regel: D`**Prosent** (%) betyr «av hundre» og **promille** (‰) betyr «av tusen»:
+
+        $$1\,\%=\frac{1}{100}=0,01\qquad 1\,‰=\frac{1}{1000}=0,001\qquad 1\,\%=10\,‰$$`, navn: "Prosent og promille" },
+      D`Vi bruker promille når andelen er så liten at prosenten ville fått mange nuller. Havvann inneholder omtrent 35 ‰ salt, altså 35 gram i hvert kilo. Vi kunne skrevet 3,5 %, og det er den samme andelen. Regnemåten er også den samme, bare med 1000 i stedet for 100.`,
+      { eks: D`En kommune krever 3 ‰ eiendomsskatt av et hus som er verdsatt til 2 400 000 kr. Hvor stor er skatten?`, los: [
+        D`3 ‰ er $\frac{3}{1000}=0,003$.`,
+        D`$2\,400\,000\cdot 0,003=7200$. Skatten er 7200 kr i året.`,
+        D`Overslag: 1 ‰ av 2,4 millioner er 2400 kr. Tre av dem er 7200 kr.`] },
+      D`### Stigning
+      **Stigning** er høyden opp delt på avstanden bortover. En vei som går 8 meter opp på 100 meter bortover, har stigningen $\frac{8}{100}=8\,\%$. På jernbane bruker vi promille, for tog klarer bare svært slake bakker.`,
+      { f: geo({ p: { A: [0, 0], B: [10, 0], C: [10, 1.6] }, flate: [["ABC", "gronn"]], l: [["AB", "1000 m bortover"], ["BC", "55 m opp"], ["AC", "", { f: "bla" }]], v: [["ABC", "90"]], n: { A: "", B: "", C: "" }, b: 400, hoy: 130, kant: 40, ekstra: (X, Y) => "" }), t: D`Stigning på 55 ‰. Tegningen er gjort brattere enn virkeligheten, ellers ville den sett nesten flat ut.` },
+      { eks: D`Flåmsbana er 20,2 km lang, og den stiger fra 2 til 864 meter over havet. Hva er den gjennomsnittlige stigningen?`, los: [
+        D`Høyden er $864-2=862$ m. Lengden er 20 200 m. Vi regner i samme enhet.`,
+        D`Stigningen er $\frac{862}{20\,200}\approx 0,0427=42,7\,‰$.`,
+        D`20,2 km er målt langs skinnene, ikke rett bortover. For så slake bakker er forskjellen liten: Pytagoras gir $\sqrt{20\,200^2-862^2}\approx 20\,182$ m. Stigningen blir fremdeles 42,7 ‰. Å se om en forenkling betyr noe, er en viktig del av modellering.`] },
+      D`### Poeng eller prosent?
+      Renta på et lån går fra 4 % til 5 %. Har den økt med 1 % eller med 25 %? Begge tallene er på bordet, men de svarer på ulike spørsmål.
+
+      - **Forskjellen** mellom satsene er $5-4=1$. Vi kaller det ett **prosentpoeng**.
+      - **I prosent** måler vi forskjellen mot det vi startet med: $\frac{5-4}{4}=0,25=25\,\%$.
+
+      Den som betaler renter av 2 millioner, går fra 80 000 til 100 000 kr i året. Det er 25 % mer, så økningen merkes godt selv om det «bare» er ett poeng.`,
+      { f: stolper([["Før", 4, "bla", "4 %"], ["Etter", 5, "oransje", "5 %"]], { b: 300, h: 180, topp: 5.4 }), t: "Forskjellen er 1 prosentpoeng. Søylen er blitt 25 % høyere." },
+      { feil: D`Et parti gikk fra 10 % til 15 % på en meningsmåling og «økte med 5 %».`, rett: D`Det økte med 5 **prosentpoeng**. I prosent økte det med $\frac{5}{10}=50\,\%$. Ordet «poeng» forteller at vi snakker om forskjellen mellom to prosenttall.` },
+      { eks: D`I 2015 var 17,1 % av de nye personbilene i Norge elbiler. I 2025 var andelen 95,9 %. Beskriv endringen med både prosentpoeng og vekstfaktor.`, los: [
+        D`Forskjellen er $95,9-17,1=78,8$ prosentpoeng.`,
+        D`Vekstfaktoren er $\frac{95,9}{17,1}\approx 5,61$. Andelen ble mer enn fem ganger så stor.`,
+        D`Kan den vokse like mye en gang til? Nei. En andel kan aldri bli mer enn 100 %. Det skal vi huske når vi lager modeller i kapittel 11. (Tall fra Statistisk sentralbyrå.)`] },
+      { tenk: D`To medisiner halverer risikoen for en sykdom. Den ene fra 20 % til 10 %, den andre fra 2 ‰ til 1 ‰. Er de like nyttige? Bruk ordene prosent og poeng i svaret.`, svar: D`I prosent er nedgangen like stor, 50 %. Men i poeng er den første 10 prosentpoeng og den andre bare 0,1 prosentpoeng. Av 1000 personer slipper 100 sykdommen med den første og 1 med den andre.` }
+    ], oppg: [
+      { grad: 3, sp: D`En rullestolrampe skal ikke være brattere enn 1 : 15. Hvor mange promille er det? Hvor lang må den være (bortover) for å komme 45 cm opp?`, svar: D`$\frac{1}{15}\approx 0,0667=66,7\,‰$. Lengden er $45\cdot 15=675$ cm $=6,75$ m.` },
+      { grad: 4, sp: D`En avis skriver: «Arbeidsledigheten falt fra 4,0 % til 3,6 %, en nedgang på 0,4 %.» Rett setningen på to måter, slik at begge blir riktige.`, svar: D`«… en nedgang på 0,4 prosentpoeng.» Eller: $\frac{0,4}{4,0}=10\,\%$, altså «… en nedgang på 10 %.»` },
+      { grad: 5, sp: D`En løsning på 2 kg inneholder 9 ‰ salt. Hvor mye rent vann må tappes i for at saltinnholdet skal bli 6 ‰?`, svar: D`Saltet veier $2000\cdot 0,009=18$ g. Da må hele løsningen veie $\frac{18}{0,006}=3000$ g. Det må i 1 kg vann.` }
+    ] },
+  { navn: "Sammensatte enheter", ferd: ["m11-enheter"], inn: [
+      D`I 1999 brant romsonden *Mars Climate Orbiter* opp i atmosfæren til Mars. Et dataprogram oppga skyvekraften i en amerikansk enhet, mens et annet trodde tallet var i den metriske. Regningen var riktig, men enheten var feil. Tall uten enhet er bare halve svaret.`,
+      { regel: D`En **sammensatt enhet** er bygd av andre enheter. Ordet «per» betyr **delt på**:
+
+        $$\text{fart}=\frac{\text{km}}{\text{h}}\qquad\text{tetthet}=\frac{\text{g}}{\text{cm}^3}\qquad\text{literpris}=\frac{\text{kr}}{\text{L}}$$
+
+        Enheten forteller altså hvilket regnestykke som ligger bak.`, navn: "Sammensatte enheter" },
+      D`### Enheter kan regnes med
+      Vi kan gange, dele og forkorte enheter som om de var bokstaver. Kjører du 80 km/h i 1,5 timer, blir det
+
+      $$80\,\frac{\text{km}}{\text{h}}\cdot 1,5\,\text{h}=120\,\text{km}$$
+
+      Timene over og under brøkstreken forsvinner, og kilometer står igjen. Hadde du delt i stedet, ville enheten blitt km/h², og da vet du at regnestykket er feil. Dette er den raskeste kontrollen som finnes, og den virker for alle formler.`,
+      D`### Å regne om
+      Å regne om er å bytte ut enheten med noe som er like mye. Fra km/h til m/s bytter vi 1 km med 1000 m og 1 h med 3600 s:
+
+      $$72\,\frac{\text{km}}{\text{h}}=72\cdot\frac{1000\,\text{m}}{3600\,\text{s}}=\frac{72}{3,6}\,\frac{\text{m}}{\text{s}}=20\,\frac{\text{m}}{\text{s}}$$
+
+      Tallet 3,6 er ikke magisk. Det er $\frac{3600}{1000}$. Glemmer du om du skal gange eller dele, kan du tenke at en rask gåtur er 5 km/h, og at det ikke er mer enn et par meter i sekundet.`,
+      { f: F.svg(420, 140, [[70, "km/h", "bla"], [350, "m/s", "gronn"]].map(([x, t, f]) => `<rect x="${x - 55}" y="46" width="110" height="48" rx="6" fill="${FARGE[f]}" fill-opacity=".22" stroke="${FARGE.ink}" stroke-width="2"/>` + F.tx(x, 77, t, { s: 20 })).join("") + F.linje(130, 58, 290, 58, { pil: true, b: 2.6, f: "rod" }) + F.linje(290, 84, 130, 84, { pil: true, b: 2.6, f: "oransje" }) + F.tx(210, 44, "del på 3,6", { s: 17, f: "rod" }) + F.tx(210, 110, "gang med 3,6", { s: 17, f: "oransje" }), { alt: "Omregning mellom km/h og m/s", maks: 420 }) },
+      { eks: D`Usain Bolt løp 100 meter på 9,58 sekunder i 2009. Hva var snittfarten i km/h?`, los: [
+        D`Farten er strekning delt på tid: $\frac{100\,\text{m}}{9,58\,\text{s}}\approx 10,44$ m/s.`,
+        D`Fra m/s til km/h ganger vi med 3,6: $10,44\cdot 3,6\approx 37,6$ km/h.`,
+        D`Rimelig? Det er raskere enn en syklist i bytrafikk, men tregere enn en bil. Toppfarten midt i løpet var enda høyere, for snittet tar med starten.`] },
+      { eks: D`Gull har tettheten 19,3 g/cm³. Hvor stort er volumet til en gullbarre på 1 kg?`, los: [
+        D`Tetthet er masse delt på volum: $\rho=\frac{m}{V}$. Vi vil ha $V$, så vi ganger med $V$ og deler på $\rho$: $V=\frac{m}{\rho}$.`,
+        D`Massen må være i gram, siden tettheten er i gram: $V=\frac{1000\,\text{g}}{19,3\,\text{g/cm}^3}\approx 51,8$ cm³.`,
+        D`Det er en liten kloss, omtrent $3\cdot 4\cdot 4,3$ cm. En kartong melk full av gull ville veid 19,3 kg.`] },
+      { f: F.svg(400, 170, `<rect x="30" y="30" width="110" height="110" fill="${FARGE.gul}" fill-opacity=".25" stroke="${FARGE.ink}" stroke-width="2.2"/>` + Array.from({ length: 9 }, (_, i) => F.linje(41 + i * 11, 30, 41 + i * 11, 140, { b: .8, f: "graa" }) + F.linje(30, 41 + i * 11, 140, 41 + i * 11, { b: .8, f: "graa" })).join("") + `<rect x="30" y="129" width="11" height="11" fill="${FARGE.rod}" fill-opacity=".8"/>` + F.tx(85, 22, "1 m = 10 dm", { s: 16 }) + F.tx(85, 162, "1 m² = 100 dm²", { s: 16, f: "bla" }) + F.tx(176, 64, "Lengder: gang med 10", { s: 16, a: "start" }) + F.tx(176, 92, "Arealer: gang med 10² = 100", { s: 16, a: "start" }) + F.tx(176, 120, "Volumer: gang med 10³ = 1000", { s: 16, a: "start" }), { alt: "En kvadratmeter delt i hundre kvadratdesimeter", maks: 440 }), t: D`Ett steg i lengde blir to steg i areal og tre i volum. Derfor er 1 m³ = 1000 dm³ = 1000 liter.` },
+      { feil: D`1 time og 45 minutter er 1,45 timer.`, rett: D`Det er 60 minutter i en time, ikke 100. $\frac{45}{60}=0,75$, så det er 1,75 timer. Regner du med 1,45, blir farten altfor høy.` },
+      { eks: D`En bil bruker 0,55 liter bensin per mil. Bensinen koster 21,50 kr per liter, og bilen kjører 1200 mil i året. Hvor mye koster bensinen?`, los: [
+        D`Skriv opp enhetene først og se hva som må forkortes: $\frac{\text{L}}{\text{mil}}\cdot\frac{\text{kr}}{\text{L}}\cdot\text{mil}=\text{kr}$. Alt skal ganges.`,
+        D`$0,55\cdot 21,50\cdot 1200=14\,190$. Bensinen koster 14 190 kr i året.`,
+        D`Den samme tenkemåten gir en formel. Kjører bilen $x$ mil, er kostnaden $K(x)=0,55\cdot 21,50\cdot x=11,825x$ kroner. Tallet foran $x$ er kroner per mil.`] },
+      { tenk: D`Du sykler til skolen i 10 km/h og hjem samme vei i 30 km/h. Hvorfor er ikke snittfarten 20 km/h? Finn den riktige.`, svar: D`Du bruker mye lengre tid på den sakte turen, så den teller mest. Velg for eksempel 30 km hver vei: 3 timer dit og 1 time hjem. Det er 60 km på 4 timer, altså 15 km/h. Lengden på veien betyr ikke noe for svaret.` }
+    ], oppg: [
+      { grad: 2, sp: D`Vann har tettheten 1000 kg/m³. Hvor mange g/cm³ er det?`, svar: D`$\frac{1000\cdot 1000\,\text{g}}{1\,000\,000\,\text{cm}^3}=1$ g/cm³` },
+      { grad: 4, sp: D`I en formel for bremselengde står det $s=\frac{v^2}{2\cdot a}$, der $v$ er fart i m/s og $a$ er i m/s². Vis at enheten til $s$ blir meter.`, svar: D`$\frac{(\text{m/s})^2}{\text{m/s}^2}=\frac{\text{m}^2}{\text{s}^2}\cdot\frac{\text{s}^2}{\text{m}}=\text{m}$. Tallet 2 har ingen enhet.` },
+      { grad: 5, sp: D`Du sykler en strekning i farten $a$ og samme vei tilbake i farten $b$. Vis at snittfarten er $\frac{2ab}{a+b}$.`, linjer: 4, svar: D`La strekningen være $s$. Tiden er $\frac{s}{a}+\frac{s}{b}=\frac{s(a+b)}{ab}$. Snittfarten er $2s$ delt på dette: $\frac{2ab}{a+b}$.` }
+    ] },
+  { navn: "Test deg selv", km: "KM12756 KM12762", inn: [
+      D`Oppgaver med prosent og enheter er sjelden vanskelige å regne ut. Det vanskelige er å oversette teksten til et regnestykke. Her er tre spørsmål som sorterer nesten alt:
+
+      1. **Hva er 100 %?** Prosent er alltid *av* noe. Skriv opp hva grunnlaget er, og om du kjenner det. Kjenner du det ikke, må du dele på vekstfaktoren.
+      2. **Skjer det én eller flere endringer?** Flere endringer betyr å gange faktorer, aldri å legge sammen prosenter.
+      3. **Hvilken enhet skal svaret ha?** Skriv enhetene ved siden av tallene og se hvilke som må forkortes.`,
+      { f: F.svg(440, 150, [[70, "gammel verdi", "bla", 112], [370, "ny verdi", "gronn", 100]].map(([x, t, f, b]) => `<rect x="${x - b / 2}" y="50" width="${b}" height="48" rx="6" fill="${FARGE[f]}" fill-opacity=".22" stroke="${FARGE.ink}" stroke-width="2"/>` + F.tx(x, 80, t, { s: 16 })).join("") + F.linje(132, 62, 314, 62, { pil: true, b: 2.6, f: "rod" }) + F.linje(314, 88, 132, 88, { pil: true, b: 2.6, f: "oransje" }) + F.tx(222, 48, "gang med vekstfaktoren", { s: 16, f: "rod" }) + F.tx(222, 114, "del på vekstfaktoren", { s: 16, f: "oransje" }), { alt: "Fra gammel til ny verdi og tilbake", maks: 440 }), t: "Framover ganger du. Bakover deler du." },
+      { eks: D`Verdien av en bil faller 18 % det første året og deretter 12 % hvert år. Etter fire år er den verdt 223 500 kr. Hva kostet den som ny?`, navn: "Bakover gjennom flere endringer", los: [
+        D`Sett opp historien framover først. La nyprisen være $x$. Ett år med 0,82 og tre år med 0,88 gir $x\cdot 0,82\cdot 0,88^3=223\,500$.`,
+        D`Den samlede vekstfaktoren er $0,82\cdot 0,88^3\approx 0,5588$. Bilen har altså mistet omtrent 44 % av verdien.`,
+        D`Del på faktoren: $x=\frac{223\,500}{0,5588}\approx 399\,964$. Bilen kostet omtrent 400 000 kr.`,
+        D`Kontroll framover: $400\,000\cdot 0,82\cdot 0,88^3\approx 223\,525$. Det passer med det vi fikk oppgitt.`] },
+      { eks: D`Regnet et døgn var 40 mm. Et tak er 120 m² (sett ovenfra). Hvor mange liter vann falt på taket?`, navn: "Når enhetene er oppgaven", los: [
+        D`40 mm regn betyr et 40 mm høyt lag vann over hele flaten. Volumet er grunnflate ganger høyde.`,
+        D`Bruk samme enhet: 40 mm = 0,040 m. Da er $V=120\,\text{m}^2\cdot 0,040\,\text{m}=4,8\,\text{m}^3$.`,
+        D`1 m³ er 1000 liter, så det falt 4800 liter. Det er fint å huske at 1 mm regn alltid er 1 liter per kvadratmeter.`] },
+      D`Legg merke til at begge eksemplene starter med å beskrive situasjonen i vanlige ord eller med en enkel likning. Først etterpå kommer tallene. Den vanen sparer deg for de fleste feilene i tekstoppgaver.
+
+      En modell med vekstfaktor bygger alltid på en antakelse: at endringen er *like mange prosent* i hver periode. En bil som faller 12 % hvert år, blir aldri verdt null i modellen, men i virkeligheten havner den på skraphaugen en dag. En befolkning som vokser 1 % i året, kan ikke gjøre det i tusen år. Spør derfor hvor langt fram det er rimelig å regne, og skriv det i svaret. Det gir uttelling på eksamen, og det er god vane ellers også.`
+    ], oppg: [
+      { grad: 1, sp: UTEN + D`Skriv vekstfaktoren til a) 7 % økning, b) 0,5 % økning og c) 35 % nedgang.`, svar: D`a) 1,07 b) 1,005 c) 0,65` },
+      { grad: 1, sp: UTEN + D`Gjør om 54 km/h til m/s.`, svar: D`$\frac{54}{3,6}=15$ m/s` },
+      { grad: 2, sp: UTEN + D`En vare koster 360 kr etter en prisøkning på 20 %. Hva kostet den før?`, svar: D`$\frac{360}{1,20}=300$ kr` },
+      { grad: 2, sp: UTEN + D`En sats går fra 8 ‰ til 10 ‰. Beskriv økningen med promillepoeng og med prosent.`, svar: D`2 promillepoeng, og $\frac{2}{8}=25\,\%$.` },
+      { grad: 3, sp: MED + D`En hytte steg 5 %, 8 % og 11 % i verdi tre år på rad. Hvor mange prosent steg den til sammen?`, svar: D`$1,05\cdot 1,08\cdot 1,11\approx 1,259$, altså 25,9 %.` },
+      { grad: 3, sp: MED + D`Lyd går omtrent 340 m/s i luft. Du ser et lyn og hører tordenen 7 sekunder senere. Hvor mange km unna var lynet? Forklar hvorfor «del på tre» er en god tommelfingerregel.`, svar: D`$340\cdot 7=2380$ m, omtrent 2,4 km. På 3 s går lyden $1020$ m, altså omtrent 1 km.` },
+      { grad: 4, sp: MED + D`Et kakestykke på 80 g inneholder 26 % sukker. Et annet på 120 g inneholder 16 %. Du spiser begge. Hvor mange prosent sukker var det i maten til sammen?`, svar: D`Sukker: $80\cdot 0,26+120\cdot 0,16=20,8+19,2=40$ g av 200 g. Det er 20 %.` },
+      { grad: 4, sp: MED + D`Prisen på en vare økte like mange prosent to år på rad, fra 250 kr til 302,50 kr. Hvor mange prosent var det hvert år?`, svar: D`$v^2=\frac{302,50}{250}=1,21$, så $v=1,10$. Det var 10 % hvert år.` },
+      { grad: 5, sp: UTEN + abc(D`Lønna til Jonas øker med $p$ % i året. Prisene øker med 2 % i året.`, D`Lønna øker 5 % ett år. Hvor mange prosent mer kan han kjøpe for lønna, omtrent? Sett opp regnestykket.`, D`Hvorfor er ikke svaret nøyaktig 3 %?`), svar: svar(D`$\frac{1,05}{1,02}\approx 1,029$, altså omtrent 2,9 %.`, D`Kjøpekraften er lønn *delt på* priser. Vi deler vekstfaktorer, vi trekker ikke fra prosenter.`) }
+    ] }
+  ],
+  sam: [
+    D`Vekstfaktoren er $1+\frac{p}{100}$ ved økning og $1-\frac{p}{100}$ ved nedgang. Ny verdi er gammel verdi ganger vekstfaktoren.`,
+    D`Regner du bakover, **deler** du på vekstfaktoren.`,
+    D`Flere endringer: gang vekstfaktorene. Like store endringer $n$ ganger gir $G\cdot v^n$.`,
+    D`Promille er tusendeler: $1\,\%=10\,‰$. **Poeng** er forskjellen mellom to satser, **prosent** er forskjellen målt mot starten.`,
+    D`«Per» betyr delt på. Regn med enhetene som med bokstaver, og bruk dem til å kontrollere svaret.`,
+    D`Fra km/h til m/s deler du på 3,6. Fra m/s til km/h ganger du med 3,6.`] },
 ]);
 }

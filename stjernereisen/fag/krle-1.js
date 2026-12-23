@@ -378,7 +378,7 @@ const HTL = liste(`
 12|¤*diwali|Hva er det mye av når hinduer feirer diwali?|🪔 lys|❄️ snø / 🍂 tørre blader|**Diwali** er en lysfest. Små lamper lyser overalt.
 12|¤*vesak|Hva henger mange opp når det er vesak?|🏮 lykter|🧦 strømper / 🥚 egg|Fargede **lykter** lyser opp i mørket.
 12|👗|Hva har mange på seg når det er fest?|👗 de fineste klærne|🩱 badetøy og svømmeføtter / 🧤 bare vottene|Mange pynter seg når de feirer noe.
-12|🍽️|Hva gjør mange familier når de feirer en høytid?|🍽️ Spiser god mat sammen|😴 Sover hele dagen / 🚗 Vasker den store bilen sin|Mat og fellesskap hører til i nesten alle høytider.
+12|🍽️|Hva gjør mange familier når de feirer en høytid?|🍽️ Spiser god mat sammen|😴 Sover hele dagen / 🚗 Vasker bilen med såpe|Mat og fellesskap hører til i nesten alle høytider.
 12|¤id.gave|Hva får mange barn når det er id?|🎁 gaver eller penger|🥕 en gulrot / 📚 mange ekstra lekser|Mange barn får gaver eller litt penger når det er **id**.
 12|¤han.snurre|Hva gjør barna med denne i hanukka?|🌀 Snurrer den i en lek|🍽️ Spiser den / 🧼 Vasker seg med den|Det er en snurrebass. Den heter **dreidel**.
 12|¤div.moenster|Hva er mønsteret på bakken laget av?|🎨 farget pulver|🧊 is / 🧶 garn|Mange lager vakre mønstre når det er diwali. Det heter **rangoli**.

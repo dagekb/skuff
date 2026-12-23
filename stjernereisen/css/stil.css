@@ -289,7 +289,7 @@ math:has(mfrac){margin-block:3px}
 .kurvkn{hyphens:auto;overflow-wrap:anywhere}
 
 /* Felles figurer: kode, regneark, samtale og ark */
-.mono :is(.merko,.rekkek),.mono.merktekst{font-family:ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;text-align:left}
+.mono.merktekst.setn{white-space:normal}.mono :is(.merko,.rekkek),.mono.merktekst:not(.setn){font-family:ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;text-align:left}
 .fkode{display:inline-block;max-width:100%;text-align:left;background:#1d1a2f;color:#f4f1ff;border-radius:calc(12px*var(--rk));overflow:hidden;font:600 16px/1.6 ui-monospace,Menlo,Consolas,monospace;white-space:pre}
 .fk-inn,.fk-ut{padding:10px 16px;overflow-x:auto}.fkode .gul{background:#5a4bd1;border-radius:5px;margin:0 -7px;padding:0 7px}
 .fk-ut{background:#2d294a;border-top:2px solid #6b6490}.fk-ut small{display:block;font:700 13px/1.4 system-ui,sans-serif;color:#c5bde0}

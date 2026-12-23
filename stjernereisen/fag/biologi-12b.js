@@ -256,8 +256,9 @@ bio({
 12 # blodarer # vene # åren med lavt trykk og klaffer
 12 # blodarer # kapillar # åren der veggen er bare én celle tykk
 23 # blodarer # klaff # det som hindrer blodet i å renne tilbake
-12 # blodomlop # lungeven # åren med oksygenrikt blod på vei til hjertet
-12 # blodomlop # lungepuls # åren med oksygenfattig blod på vei til lungene
+123 # hjerte # lungevene # årene som fører oksygenrikt blod tilbake til hjertet
+12 # blodomlop # lunger # stedet der blodet tar opp oksygen
+12 # blodomlop # kropp # stedet der blodet gir fra seg oksygen
 12 # blodomlop # arterier # årene som fører blod ut til kroppen
 12 # blodomlop # vener # årene som fører blodet fra kroppen til hjertet
 12 # blodomlop # kapillar # de tynneste årene, der stoffene byttes`,
@@ -1030,7 +1031,7 @@ bio({
 123 # synapse # mottakere # proteinene signalstoffet fester seg til
 23 # synapse # pumpe # proteinet som henter signalstoffet tilbake
 23 # synapse # stoff # molekylene på vei over spalten
-123 # aksjonspotensial # hvile # delen av kurven der ingenting skjer
+123 # aksjonspotensial # hvile # delen av kurven der cellen venter på et signal
 234 # aksjonspotensial # opp # delen der natrium strømmer inn
 234 # aksjonspotensial # ned # delen der kalium strømmer ut
 234 # aksjonspotensial # terskel # grensen som må nås

@@ -964,7 +964,7 @@ bio({
 12 # suksesjon # pioner # de første artene på bart fjell
 12 # suksesjon # lov # trærne som vokser fram etter noen tiår
 12 # suksesjon # gammel # skogen der gran overtar
-12 # naeringsnett # gress # en produsent
+12 # naeringsnett # gress # produsenten med lange, smale blader
 123 # naeringsnett # gaupe # topprovdyret i nettet
 123 # naeringsnett # larve # planteeteren fugleungene spiser
 2 # naeringsnett # ugle # rovfuglen som jakter om natta

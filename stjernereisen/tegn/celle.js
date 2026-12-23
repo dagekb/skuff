@@ -1025,7 +1025,7 @@
       sentromer: ["sentromer", [90, 177], [144, 182, "start"], "Stedet der de to kromatidene henger sammen."],
       telomer: ["telomer", [58, 92], [6, 58, "start"], "Enden på kromosomet. Den virker som plasttuppen på en skolisse og beskytter DNA-et."],
       kromatin: ["kromatin", [174, 84], [168, 24, "middle"], "DNA og proteiner pakket tett sammen."],
-      histon: ["histoner", [286, 92], [326, 24, "middle"], "Proteiner som DNA-et er surret rundt. Uten dem ville DNA-et i én celle vært omtrent 2 meter langt."],
+      histon: ["histoner", [286, 92], [326, 24, "middle"], "Proteiner som DNA-et er surret rundt. Strukket ut er DNA-et i én celle omtrent 2 meter langt."],
       dna: ["DNA", [330, 206], [282, 180, "end"], "Dobbelspiralen med basene."],
       gen: ["gen", [240, 284], [296, 326, "middle"], "En strekning av DNA-et med oppskriften på for eksempel ett protein. Ett kromosom har hundrevis av gener."]
     },

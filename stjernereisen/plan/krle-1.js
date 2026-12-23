@@ -5,7 +5,7 @@ plan("krle", 1, {
   kort: "Jul og påske, kirken, fester i mange religioner, fortellinger, følelser, vennskap, takk og unnskyld, og undring.",
   laere: [
     "Fortelle julefortellingen og påskefortellingen med egne ord.",
-    "Vite hva vi gjør i advent, og hva som er forskjell på Bibelen og skikkene våre.",
+    "Vite hva advent er, og hva som er fra Bibelen og hva som er juleskikker.",
     "Finne fram i en kirke: alteret, døpefonten, orgelet og prekestolen.",
     "Kjenne igjen id, hanukka, diwali og vesak, og vite hvem som feirer dem.",
     "Vite at familier er ulike, tror ulikt og er like bra.",

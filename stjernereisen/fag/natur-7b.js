@@ -242,7 +242,7 @@ const BEH7 = R(`1 # en klasse på tur # «Vi blir våte på rumpa når vi sitter
 2 # noen elever på bussen # «Vi finner aldri igjen nøklene i sekken.» # En fast plass til nøklene # En ny sekk hver eneste høst|Nøkler som er laget av gull|En buss med flere seter # Det egentlige behovet er å slippe å lete. En krok med farget snor kan være nok.
 2 # en familie # «Potteplantene dør hver gang vi er på ferie.» # Jevn vanning når ingen er hjemme # Planter i sterkere farger enn før|En dyrere potte med gullkant|En feriebolig med flere vinduer # Behovet er vann til riktig tid. Et system kan ta jobben.
 3 # en gutt som bruker rullestol # «Jeg kommer inn, men jeg får ikke pulten under armlenene.» # En pult som kan heves og senkes # En rullestol i en annen farge|En pult med flere skuffer under|Et klasserom med flere vinduer # Løsningen må passe med det brukeren har. Skuffer under pulten ville gjort det verre.
-3 # en elev med lese- og skrivevansker # «Teksten danser når den er tett.» # Større mellomrom, eller å få høre teksten # Kortere skoledag og ingen bøker å lese i|Tekst med mange flere bilder og farger rundt|En blyant som er lettere å spisse # Behovet er å få tak i innholdet. Flere bilder rundt kan gjøre siden enda travlere.
+3 # en elev med lese- og skrivevansker # «Teksten danser når den er tett.» # Større mellomrom, eller å få høre teksten # Kortere skoledag uten bøker|Tekst med flere bilder rundt|En blyant som er lettere å spisse # Behovet er å få tak i innholdet. Flere bilder rundt kan gjøre siden enda travlere.
 3 # noen som jobber på sykehjem # «Beboerne tør ikke gå til toalettet om natta.» # Et svakt lys langs gulvet # Et sterkt lys i taket som alltid er på|Et skilt med teksten «Toalett»|En ny farge på døra til badet # Sterkt lys vekker folk, og et skilt ser ingen i mørket. Lys langs gulvet viser veien.
 4 # en fisker på kysten # «Hansker som er varme, gjør at jeg mister grepet.» # Varme, men fortsatt god følelse # Hansker som er enda tykkere enn dagens|Fisk som er lettere å holde fast|En båt med større motor # To behov trekker i hver sin retning. God design finner et kompromiss, som en tynn hanske med varmetråd.
 4 # en familie i et land uten stabil strøm # «Barna får ikke gjort lekser når det blir mørkt.» # Lys som får energi fra sola # En sterkere pære som krever mye strøm|Lekser som bare kan gjøres på nett|En stikkontakt til på kjøkkenet # Løsningen må passe der den skal brukes. Mer utstyr som trenger strøm, hjelper ikke.
@@ -251,13 +251,13 @@ const BEH7 = R(`1 # en klasse på tur # «Vi blir våte på rumpa når vi sitter
 5 # noen som skal bruke en app # «Jeg forstår ikke hvor jeg skal trykke.» # Færre valg og tydeligere knapper # Flere forklaringer som må leses først|Enda flere funksjoner å velge blant|En video på 20 minutter om appen # Forstår ikke brukeren det, er det **produktet** som må endres, ikke brukeren.`).map(([n, hvem, sier, svar, galt, los]) => ({ n: +n, hvem, sier, svar, galt: D(galt), los }));
 const behovQ = (r, n) => { const x = r.av(BEH7.filter(y => Math.abs(y.n - n) < 2)); return { type: "valg", sp: `Dere skal lage noe for **${x.hvem}**. Det de sier, er:\n\n*${x.sier}*\n\nHva er det egentlige behovet?`, svar: x.svar, feil: x.galt, losning: x.los, hint: "Hva er det som gjør det vanskelig? Løsningen må treffe akkurat det." }; };
 /* Krav til et produkt: kan det testes? */
-const KRAVPAR = R(`1 # Den må tåle å falle fra bordet uten å gå i stykker. # Den må være bra nok til det meste vi skal bruke den til.
+const KRAVPAR = R(`1 # Den må tåle å falle fra bordet uten å gå i stykker. # Den må være bra nok til det meste.
 1 # Den må veie under 300 gram. # Den må være passe lett å bære på en lang tur.
 2 # Den skal kunne åpnes med én hånd på under tre sekunder. # Den skal være enkel og grei for alle som bruker den.
 2 # Den må holde drikken over 50 °C i to timer. # Den må holde drikken skikkelig varm hele turen.
-3 # Den må koste under 80 kroner å lage. # Den må ikke være altfor dyr for vanlige folk.
-3 # Åtte av ti prøvepersoner skal finne knappen uten hjelp. # Knappen skal være lett å forstå for de fleste.
-4 # Den må kunne vaskes 50 ganger uten at fargen forsvinner. # Den må tåle vanlig bruk i ganske lang tid.
+3 # Den må koste under 80 kroner å lage. # Den må ikke være altfor dyr.
+3 # Åtte av ti prøvepersoner skal finne knappen uten hjelp. # Knappen skal være lett å forstå.
+4 # Den må kunne vaskes 50 ganger uten at fargen forsvinner. # Den må tåle vanlig bruk.
 4 # Minst 80 % av materialet skal kunne gjenvinnes. # Den skal være ganske miljøvennlig og bra for naturen.
 5 # Lyden må høres over 60 dB støy på fem meters avstand. # Lyden må være høy nok til at folk hører den.`).map(([n, god, vag]) => ({ n: +n, god, vag }));
 const kravQ = (r, n) => { const l = KRAVPAR.filter(y => Math.abs(y.n - n) < 2), t = r.trekk(l, 3), test = r.sjanse(.5), x = t[0]; return test ? { type: "valg", sp: "Hvilket av disse kravene er laget slik at dere kan **teste** om produktet klarer det?", svar: x.god, feil: r.trekk(KRAVPAR.filter(y => y !== x), 3).map(y => y.vag), losning: `**${x.god}** kan måles, så alle er enige om svaret. «${x.vag}» kan bety mye rart.`, hint: "Hvilket krav kan to personer ikke være uenige om?" } : { type: "par", sp: "Gjør det vage kravet om til noe som kan testes. Hva hører sammen?", par: t.map(y => [y.vag, y.god]), losning: t.map(y => `${y.vag} → ${y.god}`).join("\n"), hint: "Det gode kravet har alltid et tall eller en tydelig grense." }; };
@@ -269,7 +269,7 @@ const PROTO = [
   { ting: "en nattlampe til en toåring", krav: [["Overflate", "<", "°C når den er på", 35, [24, 28, 33, 45, 60]], ["Lyser i", ">", "timer på batteri", 8, [4, 6, 9, 12, 20]], ["Pris", "<", "kr", 200, [90, 150, 190, 250, 340]]] }
 ];
 const protoQ = (r, n) => { const P = r.av(PROTO), K = n < 3 ? P.krav.slice(0, 2) : P.krav, ok = (k, v) => k[1] === ">" ? v > k[3] : v < k[3], gyldig = k => k[4].filter(v => ok(k, v)), ugyldig = k => k[4].filter(v => !ok(k, v)); const antall = n < 3 ? 3 : 4, i = r.hel(0, antall - 1), rader = Array.from({ length: antall }, (_, j) => { if (j === i) return K.map(k => r.av(gyldig(k))); const svikt = r.hel(0, K.length - 1); return K.map((k, m) => m === svikt ? r.av(ugyldig(k)) : r.av(gyldig(k))); });
-  const navn = "ABCD".split("").slice(0, antall), fig = F.tabell([["Prototype", ...K.map(k => `${k[0]} (${k[2]})`)], ...rader.map((x, j) => [navn[j], ...x.map(tall)])]), kt = K.map(k => `${k[0].toLowerCase()} ${k[1] === ">" ? "mer enn" : "mindre enn"} ${tall(k[3])} ${k[2]}`);
+  const navn = "ABCD".split("").slice(0, antall), fig = F.tabell([["Prototype", ...K.map(k => `${k[0]} (${k[2]})`)], ...rader.map((x, j) => [navn[j], ...x.map(v => tall(v))])]), kt = K.map(k => `${k[0].toLowerCase()} ${k[1] === ">" ? "mer enn" : "mindre enn"} ${tall(k[3])} ${k[2]}`);
   return { type: "valg", sp: `En klasse lager ${P.ting}. Kravene er: ${og(kt)}.\n\nHvilken prototype oppfyller **alle** kravene?`, fig, valg: navn.map(x => "Prototype " + x), svar: "Prototype " + navn[i], losning: rader.map((x, j) => { const f = K.filter((k, m) => !ok(k, x[m])); return `${navn[j]}: ${f.length ? `faller på ${og(f.map(k => k[0].toLowerCase()))}` : "oppfyller alt"}.`; }).join("\n"), hint: "Sjekk ett krav om gangen, og stryk dem som ikke klarer det." }; };
 /* Tilbakemelding fra brukere: grad # produkt # det brukerne gjør eller sier # den beste endringen # galt|galt|galt # hvorfor */
 const TILB = R(`1 # matboksen # Lokket spretter av når den ligger i sekken. # Lag en lås på lokket # Skriv «ikke rist» på boksen|Gi boksen en ny farge|Gjør boksen større # Endre det som svikter. Et skilt flytter jobben over på brukeren.
@@ -306,7 +306,7 @@ lag({
     { t: "Det du lærer, gjør du om til **krav**. Et krav er bare nyttig hvis du kan teste det. Se forskjellen:", f: FIG.kravT() },
     { t: "Så lager du en **prototype**: en første utgave av papp og teip. Den skal ikke være pen. Den skal svare på et spørsmål. Å finne en feil i papp er billig. Å finne den i 10 000 ferdige produkter er dyrt." },
     { t: "Når du har målt, kan du sammenligne med kravene. Kravene her er minst 500 mL, under 200 gram og under 150 kroner. Hvilken flaske klarer alle tre?", f: FIG.flask() },
-    { t: "Flaske B! Ofte finnes det ikke noe som er best på alt. Da må du velge hva som er viktigst. Det kalles et **kompromiss**. Lett *og* billig *og* sterkt går sjelden på en gang.", f: F.sim("materialtest", { test: "vann", ting: "korkpropp" }, { bare: { ting: ["korkpropp", "trepinne", "stein", "glasskule", "badeand"] } }) },
+    { t: "Flaske B! Ofte finnes det ikke noe som er best på alt. Da må du velge hva som er viktigst. Det kalles et **kompromiss**. Prøv materialene: Hvilket flyter, og hvilket leder strøm? Ingen av dem er best til alt.", f: F.sim("materialtest", { test: "vann", ting: "korkpropp" }, { bare: { ting: ["korkpropp", "trepinne", "stein", "glasskule", "badeand"] } }) },
     { t: "Tenk på **alle** som skal bruke det. En rampe er laget for rullestoler, men den hjelper også den med koffert og den med sykkel. Når noe er laget så flest mulig kan bruke det, heter det **universell utforming**.", f: FIG.fortau() },
     { t: "Første utgave blir aldri helt riktig. La brukerne prøve, se hva som skjer, og endre. Så prøver du igjen.\n\n**Husk:** behov, krav, prototype, test, forbedre. Klarer ikke brukeren å bruke det, er det produktet som må endres, ikke brukeren.", f: FIG.runden() }
   ],
@@ -367,5 +367,290 @@ lag({
 1 # En krok med en rød snor` }],
   V: { Q: 3.8 },
   X: [[2.6, 1, 5, behovQ], [1.8, 1, 5, kravQ], [2.4, 1, 5, protoQ], [2, 1, 5, tilbQ], [1.6, 1, 5, dataQ(D7B)]]
+});
+
+/* ============================== TEKNOLOGI OG DILEMMAER ============================== */
+/* Saker: hver har et dilemma, argumenter for (f) og imot (m), like mange av hver, og fakta (x) som begge sider må bruke */
+const SAK = [
+  { n: 1, navn: "vindturbiner på fjellet", utf: "Vi trenger strøm som ikke gir klimagasser.", f: ["De lager fornybar strøm uten utslipp når de er i gang", "Kommunen kan få inntekter til skole og helse", "Vi kan slutte å bruke kull, olje og gass til mer"], m: ["Veier og turbiner forandrer natur som var urørt", "Fugler kan kollidere med bladene", "Reinen kan holde seg unna områder den trenger"], x: ["En turbin lager strøm bare når det blåser passe", "Turbiner kan tas ned, men veiene er vanskelige å fjerne"] },
+  { n: 1, navn: "mobiltelefoner i skoletiden", utf: "Elevene har mobil med seg, og skolen skal bestemme reglene.", f: ["Mobilen kan brukes til å måle, filme og finne fakta", "Det er lett å få tak i foreldre når noe skjer", "Elevene får øve på å bruke mobilen fornuftig"], m: ["Varsler gjør det vanskelig å følge med", "Friminuttene kan bli stillere og mer ensomme", "Noen kan bli filmet uten at de vil"], x: ["Mange norske skoler har fått regler om mobil", "Noen elever trenger mobilen som hjelpemiddel"] },
+  { n: 2, navn: "elbiler", utf: "Transport gir store utslipp, og mange bytter til elbil.", f: ["De slipper ikke ut eksos der de kjører", "Motoren bruker energien mye bedre enn en bensinmotor", "De støyer mindre i lav fart"], m: ["Å lage batteriet krever mye energi og metaller", "Dekkene og veien gir fortsatt svevestøv", "De trenger like mye plass som andre biler"], x: ["Hvordan strømmen lages, har mye å si for klimaet", "Buss og tog tar mindre plass per person"] },
+  { n: 2, navn: "plast i matemballasje", utf: "Mye mat pakkes i plast.", f: ["Maten holder seg lenger, så mindre blir kastet", "Plast er lett, så det trengs mindre drivstoff til frakten", "Den holder smitte og smuss ute"], m: ["Plast som havner i naturen, blir der svært lenge", "Den er som regel laget av olje", "Mye blir brukt én gang og så kastet"], x: ["Agurk i plast holder seg lenger enn agurk uten", "Bare en del av plasten blir til ny plast"] },
+  { n: 3, navn: "gruver etter metaller til batterier", utf: "Batterier og telefoner trenger metaller som må graves ut.", f: ["Vi trenger metallene til elbiler og vindkraft", "En gruve i Norge kan ha strengere regler enn en langt borte", "Gruva gir arbeidsplasser der folk bor"], m: ["Avfall fra gruva kan skade fjord og elv", "Natur og reinbeite blir borte", "Vi kan gjenvinne mer i stedet for å grave nytt"], x: ["Metallene kan ikke lages, bare hentes eller gjenvinnes", "Gjenvinning alene dekker ikke hele behovet i dag"] },
+  { n: 3, navn: "droner som leverer pakker", utf: "Droner kan fly små varer dit bilen ikke kommer.", f: ["Medisin kan komme raskt fram til øyer og fjellgårder", "En liten elektrisk drone bruker mindre energi enn en bil med én pakke", "De kan hjelpe i en ulykke der veien er stengt"], m: ["De kan forstyrre fugler og folk på tur", "De kan filme steder der folk vil være i fred", "En drone som faller ned, kan skade noen"], x: ["Det finnes regler for hvor det er lov å fly", "Dronen kan ikke fly i all slags vær"] },
+  { n: 4, navn: "kunstig intelligens i skolen", utf: "Programmer kan svare på spørsmål og skrive tekster.", f: ["Elever kan få hjelp i sitt eget tempo", "Den kan lese opp og oversette for dem som trenger det", "Læreren kan få mer tid til samtaler med elevene"], m: ["Du lærer mindre hvis den gjør tenkejobben", "Svarene kan være feil, selv om de høres sikre ut", "Opplysninger om eleven kan havne hos firmaer"], x: ["Programmet er laget av tekster mennesker har skrevet", "Datasentrene som driver programmene, bruker mye strøm"] },
+  { n: 4, navn: "oppdrett av laks i fjordene", utf: "Laks er blitt en av de største varene Norge selger til andre land.", f: ["Oppdrett gir mat til svært mange mennesker", "Det gir arbeid langs hele kysten", "Laks trenger mindre fôr per kilo enn storfe"], m: ["Lakselus kan smitte over på villaksen", "Rømt oppdrettslaks kan blande seg med villaksen", "Avfall under anleggene kan skade bunnen"], x: ["Det forskes på lukkede merder og anlegg på land", "Villaksen ble satt på rødlista i 2021"] },
+  { n: 5, navn: "endring av gener i matplanter", utf: "Forskere kan endre små biter i oppskriften til en plante.", f: ["Planten kan tåle tørke eller sykdom bedre", "Da kan bonden bruke mindre sprøytemidler", "Mat kan få flere næringsstoffer"], m: ["Noen er redd for at genene kan spre seg til ville planter", "Store firmaer kan få makt over såkornet", "Vi kan ikke være sikre på alle virkninger i naturen"], x: ["Norge har en egen lov om genteknologi", "Folk har endret planter med avl i tusenvis av år"] },
+  { n: 5, navn: "armbånd som måler kroppen", utf: "Klokker og armbånd kan måle puls, søvn og bevegelse hele døgnet.", f: ["De kan oppdage sykdom tidlig", "Noen blir motivert til å bevege seg mer", "Leger kan følge med på pasienter som er hjemme"], m: ["Noen blir stresset av å se på tallene hele tiden", "Firmaet som lagde klokka, kan få vite mye om deg", "Målingene er ikke alltid nøyaktige"], x: ["Helseopplysninger har ekstra sterkt vern i loven", "Klokka er ikke det samme som en undersøkelse hos lege"] }
+];
+const sakValg = (r, n) => r.av(SAK.filter(s => Math.abs(s.n - n) < 2));
+const sakQ = (r, n) => {
+  const s = sakValg(r, n), v = r.des(0, 1, 2);
+  if (v < .45) return { type: "sorter", sp: `${s.utf}\n\nSorter argumentene om **${s.navn}**.`, kurver: ["Taler for", "Taler imot"], ting: [...s.f.map(x => [x, 0]), ...s.m.map(x => [x, 1])], losning: `**For:** ${s.f.join(". ")}.\n**Imot:** ${s.m.join(". ")}.\nBegge sider har noe å fare med. Å sortere argumentene er ikke det samme som å bestemme seg.`, hint: "Vil den som sier dette, helst ha mer eller mindre av det?" };
+  if (v < .7) { const t = r.sjanse(.5), svar = r.av(t ? s.f : s.m), feil = r.trekk([...(t ? s.m : s.f), r.av(s.x)], 3); return { type: "valg", sp: `Sak: **${s.navn}**.\n\nHvilket argument taler **${t ? "for" : "imot"}**?`, svar, feil, losning: `${pkt(svar)} Det er et argument ${t ? "for" : "imot"}. De andre taler ${t ? "imot" : "for"}, eller er fakta begge sider kan bruke.`, hint: t ? "Hva er bra med det?" : "Hva kan være et problem med det?" }; }
+  const svar = r.av(s.x), v2 = r.av(["Jeg synes det er stygt, og det burde være forbudt", "Jeg liker ikke at ting forandrer seg så fort", "Alle fornuftige folk er helt enige med meg i dette", "Det kommer til å gå bra til slutt, det bare føler jeg"]); return { type: "valg", sp: `Sak: **${s.navn}**.\n\nHva av dette er **fakta** som begge sider må ta med?`, svar, feil: [v2, ...r.trekk(["Dette er det viktigste som har skjedd i Norge", "De som er uenige, har ikke tenkt seg ordentlig om", "Det var mye bedre før i tiden, uansett hva folk sier", "Vi burde slutte å snakke om det og bestemme oss i dag"], 2)], losning: `«${svar}» kan sjekkes. De andre er meninger eller følelser. De kan være viktige, men de er ikke fakta.`, hint: "Hvilken setning kan du undersøke om er sann?" };
+};
+/* Hvem blir berørt, og hvordan: grad # sak # hvem # hva de er opptatt av */
+const HVEM = R(`1 # en ny vei gjennom skogen # de som går tur der # at stien og stillheten blir borte
+1 # en ny vei gjennom skogen # de som kjører til jobb # at reisen blir kortere
+2 # et nytt datasenter i kommunen # de som mangler jobb # at det kan bli noen nye arbeidsplasser
+2 # et nytt datasenter i kommunen # de som er bekymret for strømmen # hvor mye energi det kommer til å bruke
+3 # vindturbiner i fjellet # reindriftssamene # at reinen må flytte fra beite den trenger
+3 # vindturbiner i fjellet # kommunen # at det kan gi penger til skolen
+3 # vindturbiner i fjellet # fugleforskerne # at sjeldne fugler kan bli truffet
+4 # nye regler mot plastposer # butikken # hva kundene skal bære varene i
+4 # nye regler mot plastposer # de som rydder strender # at mindre plast havner i havet
+5 # bruk av ansiktsgjenkjenning på stasjoner # politiet # å finne savnede og farlige personer raskere
+5 # bruk av ansiktsgjenkjenning på stasjoner # de som vil være i fred # at noen kan se hvor de reiser hver dag`).map(([n, sak, hvem, hva]) => ({ n: +n, sak, hvem, hva }));
+const hvemQ = (r, n) => { const l = HVEM.filter(y => Math.abs(y.n - n) < 2), x = r.av(l), andre = r.trekk(l.filter(y => y !== x && y.hvem !== x.hvem), 3); return { type: "valg", sp: `Forslaget er: **${x.sak}**.\n\nHva er **${x.hvem}** mest opptatt av?`, svar: x.hva, feil: andre.map(y => y.hva), losning: `${stor1(x.hvem)}: ${x.hva}. Den samme saken ser ulik ut fra hver side. Derfor må alle berørte få si hva de mener.`, hint: "Sett deg i skoene til den personen." }; };
+/* Et dilemma beskrevet: hva er selve valget? */
+const DIL = R(`1 # Det er kaldt i klasserommet. Dere kan skru opp varmen eller ta på genser. # Å fryse litt eller bruke mer strøm # Å ha på genser eller jakke|Å være i klasserommet eller ute|Å ha vindu mot sola eller mot veien
+1 # En vei gjennom myra gjør skoleveien trygg, men myra lagrer karbon og er hjem for mange arter. # Trygg skolevei eller en vernet myr # Å gå eller å sykle til skolen|Asfalt i svart eller i grå farge|En vei med ett eller to felt
+2 # Et nytt medisinsk utstyr redder liv, men er så dyrt at bare noen få sykehus kan ha det. # Å hjelpe noen veldig mye eller flere litt # Å kjøpe det i rødt eller i blått|Å vaske det om kvelden eller om morgenen|Å gi det navn etter den som lagde det
+2 # Elektronikk går fort i stykker. Billige varer blir kjøpt oftere. # Billig nå eller varig lenge # Ny farge eller gammel farge|Kjøpe på nett eller i butikk|Pakket i papp eller i plast
+3 # Et kraftverk gir ren strøm til 5000 hus, men elva under demningen tørker inn. # Ren strøm eller en levende elv # En stor turbin eller to små|Demning av stein eller av betong|Vann fra fjellet eller fra regn
+3 # Kamera i skolegården kan stoppe mobbing, men alle blir filmet hele tiden. # Mer trygghet eller mer personvern # Svart-hvitt-film eller farger|Ett kamera eller to kameraer|Å filme om sommeren eller vinteren
+4 # En plante som tåler tørke, kan gi mat til mange. Noen er redd for at den sprer seg. # Mer mat nå eller mindre risiko i naturen # Å plante i rader eller i ruter|Å vanne om morgenen eller kvelden|Å selge den i store eller små poser
+4 # Et land kan bygge ut mye fornybar energi raskt, eller la naturen være og bruke fossil energi lenger. # Raskere kutt i utslipp eller mer urørt natur # Å bygge på hverdager eller i helgene|Å kjøpe deler i Europa eller i Asia|Å skrive planen på papir eller på skjerm
+5 # En app finner hudsykdommer på bilder, og den tar feil oftere på mørk hud fordi den er trent på lys hud. # Å bruke den nå eller vente til den er god for alle # Å laste den ned hjemme eller på skolen|Å ta bilde med mobil eller nettbrett|Å lagre bildene i farger eller i svart-hvitt
+5 # Et program kan foreslå hvem som bør få jobb. Det er raskt, men ingen kan forklare hvorfor det velger som det gjør. # Raske svar eller svar som kan forklares # Å søke om dagen eller om natta|Å skrive søknaden kort eller langt|Å sende den på e-post eller i post`).map(([n, h, svar, galt]) => ({ n: +n, h, svar, galt: D(galt) }));
+const dilQ = (r, n) => { const x = r.av(DIL.filter(y => Math.abs(y.n - n) < 2)); return { type: "valg", sp: `${x.h}\n\nHva er selve **dilemmaet**?`, svar: x.svar, feil: x.galt, losning: `**${pkt(x.svar)}** I et dilemma er det gode grunner på begge sider, og du kan ikke få alt på en gang.`, hint: "Hvilke to **gode** ting står mot hverandre?" }; };
+const D7D = [
+  { n: [1, 5], hva: "En klasse laget et regnestykke om utslippene fra to tenkte biler gjennom livet. Den ene er en elbil, den andre en bensinbil.", x: ["Kjørt", "km"], y: ["Elbil", "tonn CO₂"], xs: [0, 50000, 100000, 150000], ys: [12, 13, 14, 15], vis: "tabell", regn: false, q: `2 # Bensinbilen har 7 tonn ved start og slipper ut mer for hver kilometer. Hvorfor starter elbilen høyere? # Det krever mye energi å lage batteriet # Den slipper ut eksos når den lades|Den er tyngre å kjøre i oppoverbakker|Den må males flere ganger enn andre # Fabrikken og gruvene gir utslipp før bilen har kjørt en meter.
+3 # Bensinbilen har 7 tonn ved start og 27 tonn etter 100 000 km. Hvilken bil har sluppet ut minst da? # elbilen # bensinbilen|De har sluppet ut like mye|Det er umulig å si noe om det # Elbilen er på 14 tonn, og bensinbilen er på 27. Når man kjører langt, tar elbilen igjen forspranget.
+4 # Hva forandrer regnestykket for elbilen aller mest? # Hvordan strømmen den bruker, er laget # Hvilken farge bilen er malt i|Hvor mange speil bilen har|Hvem som sitter i baksetet # Lages strømmen med kull, blir utslippene for hver kilometer mye høyere. Med vannkraft blir de lave.
+5 # En som kjører 3000 km i året, spør om råd. Hva bør vedkommende tenke på? # Hvor lang tid det tar før elbilen har tatt igjen forspranget # At elbilen alltid er best fra første dag|At bensinbilen alltid er best for miljøet|At utslipp bare teller mens man kjører # Med lite kjøring tar det lang tid. Å dele bil, gå eller ta buss kan bety mer enn hvilken bil man kjøper.` }
+];
+Object.assign(FIG, {
+  vekt7: () => F.svg(360, 168, F.linje(60, 54, 300, 54, { b: 6 }) + F.linje(180, 54, 180, 140, { b: 6 }) + F.linje(130, 142, 230, 142, { b: 6 }) + F.linje(60, 54, 60, 80, { b: 3 }) + F.linje(300, 54, 300, 80, { b: 3 }) + `<rect x="16" y="80" width="88" height="30" rx="6" fill="${fv("gronn")}" opacity=".8"/><rect x="256" y="80" width="88" height="30" rx="6" fill="${fv("oransje")}" opacity=".85"/>` + F.tx(60, 101, "strøm", { s: 16 }) + F.tx(300, 101, "natur", { s: 16 }) + F.tx(180, 30, "Hva veier mest?", { s: 17 }), { alt: "En vekt med strøm på den ene siden og natur på den andre", maks: 400 }),
+  spm4: () => F.flyt(["Hva er problemet vi vil løse?", "Hvem blir berørt, og hvordan?", "Hva vet vi? Hva vet vi ikke?", "Hvilke løsninger finnes?", "Hva veier tyngst for meg, og hvorfor?"], { farger: ["bla", "lilla", "turkis", "oransje", "gronn"] }),
+  forimot: () => F.tabell([["For", "Imot"], ["strøm uten utslipp når den er i gang", "veier og turbiner i urørt natur"], ["penger til kommunen", "fare for fugler og beite"], ["mindre bruk av fossil energi", "strømmen kommer bare når det blåser"]])
+});
+lag({
+  id: "nf7-dilemma", kap: "Teknologi og strøm", navn: "Teknologiens dilemmaer", ikon: "⚖️", om: "Når det finnes gode grunner på begge sider.",
+  forklar: () => [
+    { t: "En vindturbin lager strøm uten utslipp når den er i gang. Samtidig kan veien opp til den ødelegge natur og reinbeite. To gode ting står mot hverandre. Det kalles et **dilemma**, og ny teknologi gir oss nesten alltid noen.", f: FIG.vekt7() },
+    { t: "Teknologi har løst enorme problemer: rent vann, varme hus, medisiner og mat nok til mange. Hver løsning har også gitt oss **nye spørsmål**. Batterier må lages av noe. Plasten må bli av et sted." },
+    { t: "Vi tar en sak på ordentlig. Her er argumenter **for** og **imot** vindkraft på land. Legg merke til at det er like mange av hver. Ingen av sidene er dumme.", f: FIG.forimot() },
+    { t: "Prøv å stille vindfarten og størrelsen på bladene. Se på **hvor mange boliger** den dekker. Hva skjer når det er vindstille? Da må strømmen komme fra et annet sted.", f: F.sim("vindkraft", { v: 8, D: 90 }) },
+    { t: "Ikke alle rundt en sak ønsker det samme. En sauebonde, en reineier, en ordfører, en fugl og en som skal ha strøm til verkstedet, ser hver sin side. Spør alltid: **Hvem blir berørt?**" },
+    { t: "Skill mellom **fakta** og **meninger**. «Denne turbinen lager strøm til 1500 hus» er fakta. «Det er verdt det» er en mening. Fakta kan alle bli enige om. Hva som er *viktigst*, må hver av oss veie selv." },
+    { t: "Bruk disse fem spørsmålene når du møter et dilemma. De gir ikke svaret, men de gir deg et ærlig valg.", f: FIG.spm4() },
+    { t: "Du kan ombestemme deg når du får vite mer. Det er ikke feigt, det er å tenke. I et demokrati er det mange som skal bestemme sammen, også de som er uenige.\n\n**Husk:** finn dilemmaet, hør på begge sider, skill fakta fra meninger, og spør hvem som blir berørt." }
+  ],
+  Q: `1 # Hva er et **dilemma**? # Et valg der det er gode grunner på begge sider # Et spørsmål som bare har ett riktig svar|En krangel mellom to som er uvenner|Et problem der begge løsningene er dumme # Derfor er det vanskelig. Velger du det ene, mister du noe av det andre.
+1 # Hvorfor lager mennesker ny teknologi? # For å løse et behov # For å få flest mulig dilemmaer|Fordi gammel teknologi er forbudt|For at ting skal bli dyrere # Teknologi er løsninger mennesker har laget. Løsningen kan likevel gi nye problemer.
+1 # Hvem bør få si hva de mener når noe skal bygges? # De som blir berørt av det # Bare de som tjener penger på det|Bare de som bor lengst unna|Ingen, for byggeren bestemmer alt selv # Den samme saken ser ulik ut fra hver side. Derfor blir folk hørt før det blir bestemt.
+2 # Hva er en **fordel** med vindkraft? # Strøm uten utslipp når den er i gang # Strøm også når det er helt vindstille|Den trenger ingen plass i naturen|Den kan aldri bli slitt eller gå i stykker # Bladene drives av vind. Men når det ikke blåser, lager den ikke strøm.
+2 # Hvilken setning er en **mening**? # Turbinene ødelegger utsikten min # Turbinen er 150 meter høy|Turbinen ble satt opp i 2020|Turbinen lager ikke strøm når den er i stykker # Andre kan synes at turbiner er vakre. De andre setningene kan sjekkes. # Hvilken setning kan to personer være uenige om uten at noen tar feil?
+2 # Hvorfor er det lurt å høre på en som er uenig med deg? # Du kan lære noe du ikke har tenkt på # Du må gi personen rett til slutt|Du slipper å ha en mening selv|Du viser at du egentlig ikke bryr deg # Å lytte er ikke å gi opp. Gode motargumenter gjør dine egne tanker klarere.
+2 # Hvilken teknologi har **løst** et stort problem og **lagt til** et nytt? # Plast: holder maten fersk, men blir værende i naturen # Tau: har blitt brukt siden før hjulet fantes|Hammeren: er god å ha når du skal slå|Blyanten: kan viskes ut når du skriver feil # Tenk på både nytten og på hva som skjer etterpå.
+3 # Hvorfor kan ikke naturfag alene bestemme om en gruve bør åpnes? # Naturfag sier hva som skjer, ikke hva som er viktigst # Naturfag handler ikke om stein i det hele tatt|Forskere har ikke lov til å si noe om gruver|Alle er alltid enige når forskerne har svart # Forskere kan fortelle hva som skjer med vannet. Hva som skal veie tyngst, må folk bestemme sammen.
+3 # Et nytt middel dreper skadedyr og kan også skade bier. Hva er det første dere bør finne ut? # Hvor stor skaden på biene er # Hva midlet heter på engelsk|Hvem som lagde den første reklamen|Hvor mange sider det er i rapporten # Uten gode fakta blir valget gjetting. Biene bestøver også matplantene våre.
+3 # Hva betyr **føre var**? # Å være forsiktig når skaden kan bli stor # Å gjøre noe fort før andre rekker det|Å vente helt til skaden har skjedd|Å være redd for all ny teknologi # Når vi ikke vet nok, og skaden kan bli alvorlig, velger mange den forsiktige veien.
+3 # Hvorfor finnes det dilemmaer om **data** i mobilen? # Data gjør tjenester bedre, men sier mye om deg # Data tar opp for mye plass i lomma|Data blir borte når du skrur av|Data kan ikke brukes til noe nyttig # Et kart som viser kø, trenger å vite hvor folk er. Hvem skal få vite det?
+4 # Noen sier: «Vi må velge: enten teknologi eller natur.» Hva kan være svakt med den setningen? # Det finnes ofte flere løsninger enn to # Teknologi og natur er akkurat det samme|Naturen ødelegger alltid teknologien|Ingen bryr seg om teknologi lenger # Vindkraft til havs, oppgraderte kraftverk og å spare strøm er andre veier. Å bare vise to valg kalles et falskt valg.
+4 # Hva er en **avveining**? # Å veie fordeler og ulemper mot hverandre # Å måle hvor mange kilo noe er|Å gi begge sider akkurat like mye rett|Å spørre den eldste hva som er riktig # Du bestemmer hvor mye hver fordel og hver ulempe betyr. To kloke mennesker kan veie ulikt.
+4 # En avgjørelse gir store fordeler for mange, men stor skade for noen få. Hva er et rettferdig spørsmål å stille? # Kan de som blir skadet, få hjelp eller bli hørt? # Kan vi la være å fortelle dem om det?|Hvor mange av dem kan stemme?|Hvem av dem har den dyreste bilen? # Et flertall kan ha rett til å bestemme, men de få har også rettigheter.
+4 # Hvorfor kan en løsning være god i ett land og dårlig i et annet? # Naturen og behovene er ulike # Naturlovene er ulike i hvert land|Folk har ulike navn på løsningen|Noen land har ikke lov til å løse noe # Solceller gir mer i Spania om vinteren enn i Finnmark. Vannkraft trenger fjell og regn.
+5 # Etter ti år viser det seg at en teknologi hadde en skjult ulempe. Hva er den klokeste læren? # Vi bør følge med og kunne endre oss # Vi burde aldri ha funnet opp noe nytt|Ulemper kan alltid forutses hvis man vil|De som lagde den, må ha løyet hele tiden # Slik var det med gassene som skadet ozonlaget. Forskerne oppdaget det, og landene ble enige om å slutte med dem.
+5 # Hva gjør et argument sterkere i en debatt om miljø? # Fakta med kilde og svar på motargumenter # At du sier det høyere og oftere enn de andre|At du bare nevner det som støtter deg|At du sier at alle er enige med deg # Du blir mer til å stole på når du viser at du har forstått den andre siden.
+5 # Klimaet blir varmere på grunn av menneskers utslipp, sier forskningen. Hva er da det **politiske** spørsmålet? # Hvilke tiltak vi skal velge, og hvem som skal betale # Om termometrene egentlig virker som de skal|Om CO₂ finnes i lufta i det hele tatt|Om været i morgen blir varmere enn i dag # Fakta om klimaet er godt undersøkt. Hva vi skal **gjøre** med det, er et valg der folk mener ulike ting.`,
+  P: `1 # I et dilemma har begge sider gode grunner. # I et dilemma er det alltid én side som er dum.
+1 # Ny teknologi kan både løse og skape problemer. # Ny teknologi løser alt og lager aldri problemer.
+2 # Fakta kan sjekkes, meninger kan ikke bevises. # Fakta og meninger er det samme.
+2 # Det finnes ofte flere enn to løsninger. # Det finnes alltid bare to ting å velge mellom.
+3 # Alle som blir berørt, bør bli hørt. # Bare de som tjener på det, bør bli hørt.
+3 # Du kan endre mening når du lærer noe nytt. # Å endre mening er å tape.
+4 # Forskning kan si hva som skjer, men ikke hva vi skal mene er viktigst. # Forskning kan bestemme hva alle skal mene.
+4 # To kloke mennesker kan veie det samme ulikt. # Er to uenige, må den ene mangle fakta.
+5 # Å svare på motargumenter gjør din egen sak sterkere. # Nevner du motargumenter, taper du debatten.`,
+  B: `1 # dilemma # et valg med gode grunner på begge sider
+1 # teknologi # løsninger mennesker har laget
+2 # fordel # noe som er bra med en løsning
+2 # ulempe # noe som er dumt med en løsning
+2 # berørt # at noe får følger for deg
+3 # føre var # å være forsiktig når skaden kan bli stor
+3 # bærekraftig # at det kan fortsette uten å ødelegge for dem som kommer
+4 # avveining # å veie fordeler og ulemper mot hverandre
+4 # interesser # det ulike grupper ønsker seg i en sak`,
+  K: `1 # Sett det i en lur rekkefølge når klassen skal bestemme noe vanskelig. # Finn ut hva saken gjelder|Hør argumentene fra begge sider|Tenk etter hva som veier tyngst|Stem # Stem til slutt, ikke først.
+2 # En by lurer på om de skal bygge en bro over elva. Hva kommer først? # Finn ut hva broen skal løse|Undersøk hva den gjør med elva og naturen|La folk si hva de mener|Ta avgjørelsen # Slik jobber kommuner når noe stort skal bygges.
+3 # Slik utvikler et dilemma seg ofte. Sett det i rekkefølge. # Folk har et problem|Noen finner en ny løsning|Løsningen blir vanlig|En ulempe blir oppdaget|Folk blir uenige om hva de skal gjøre # Bil, plast og sosiale medier har alle gått denne veien.
+4 # Du skal holde et innlegg om noe du mener. Hva er en god oppbygning? # Si hva saken gjelder|Si hva du mener|Vis fakta som støtter deg|Svar på det viktigste motargumentet|Avslutt med det du vil skal skje # Å ta opp motargumentet selv viser at du har tenkt.`,
+  Y: `1 # Et [dilemma|svar|forsøk] er et valg der det finnes [gode|dårlige|morsomme] grunner på begge sider.
+2 # «Turbinen er 150 meter høy» er [fakta|en mening]. «Turbinen er stygg» er [en mening|fakta].
+3 # Når vi er usikre og skaden kan bli stor, er det lurt å være [forsiktig|rask|stille]. Det kalles å være [føre var|etter snar|opp ned].
+4 # Forskning kan vise hva som [skjer|er viktigst], men folk må bestemme hva som er [viktigst|sant]. Derfor kan to som vet det samme, være [uenige|gale].`,
+  S: [{ n: [1, 5], sp: "Er dette fakta som kan sjekkes, eller en mening?", k: ["Fakta", "Mening"], hint: "Kan du måle eller undersøke om det stemmer?", t: `0 # Vannkraftverk lager strøm av rennende vann
+0 # Elbiler har batteri
+0 # Plast brytes svært sakte ned i naturen
+0 # En mobil må lades for å virke
+0 # En drone trenger strøm for å fly
+0 # Solceller lager mer strøm om sommeren
+1 # Det er finest med fjell uten turbiner
+1 # Mobiler hører ikke hjemme på skolen
+1 # Alle burde kjøre elbil
+1 # Roboter er litt skumle
+1 # Gamle ting er bedre enn nye
+1 # Strøm er viktigere enn utsikt` }],
+  V: { Q: 3.8 },
+  X: [[3, 1, 5, sakQ], [1.6, 1, 5, hvemQ], [1.8, 1, 5, dilQ], [1, 2, 5, dataQ(D7D)]]
+});
+
+/* ============================== ELEKTRISITET OG MAGNETISME ============================== */
+const ladQ = (r, n) => {
+  const a = r.av([-1, 1]) * (n < 3 ? 1 : r.hel(1, 3)), b = r.av([-1, 1]) * (n < 3 ? 1 : r.hel(1, 3)), ulik = a * b < 0;
+  if (n > 2 && r.sjanse(.35)) { const v = r.av([["Avstanden blir mindre", "sterkere"], ["Avstanden blir større", "svakere"], ["Begge ladningene blir større", "sterkere"], ["Begge ladningene blir mindre", "svakere"]]); return { type: "valg", sp: `Her er to ladninger. **${v[0]}.** Hva skjer med kraften mellom dem?`, fig: F.ladning(a, b, { avstand: 130 }), valg: ["Den blir sterkere", "Den blir svakere", "Den blir helt lik", "Den snur"], svar: `Den blir ${v[1]}`, losning: "Kraften er sterkest når ladningene er store og står nær hverandre. Slik er det med magneter også.", hint: "Tenk på to magneter du holder tett sammen, og så langt fra hverandre." }; }
+  return { type: "valg", sp: "Hva gjør disse to ladningene med hverandre?", fig: F.ladning(a, b, { avstand: 130 }), valg: ["De trekker på hverandre", "De skyver hverandre bort", "Bare den største merker noe", "Ingenting"], svar: ulik ? "De trekker på hverandre" : "De skyver hverandre bort", losning: { t: `Den ene er ${a > 0 ? "pluss" : "minus"}, og den andre er ${b > 0 ? "pluss" : "minus"}. ${ulik ? "**Ulike** ladninger trekker på hverandre." : "**Like** ladninger skyver hverandre bort."}${Math.abs(a) !== Math.abs(b) ? " Kraften er like stor på begge, selv om ladningene er ulike." : ""}`, f: F.ladning(a, b, { avstand: 130, kraft: true }) }, hint: "Er tegnene like eller ulike?" };
+};
+const spoleSim = (r, n) => {
+  const v = r.des(0, 1, 2, 3);
+  if (v < .3) { const m = r.av([6, 8, 9, 10, 12, 14]), i = r.av([2, 2.5, 3]), vind = 25; return { type: "sim", sp: `Hent **minst ${m} binders** med kranen.`, sim: "elektromagnet", start: { i: .5, n: 5, kjerne: r.av(["ja", "nei"]) }, maal: { binders: [m, 999] }, riktige: { i: 3, n: vind, kjerne: "ja" }, losning: "Tre ting gjør en elektromagnet sterk: mye strøm, mange vindinger og en kjerne av jern. Uten jern løfter den nesten ingenting.", hint: "Endre én ting om gangen. Hva hjelper mest?" }; }
+  if (v < .5) { const s = r.av(["høyre", "venstre"]), i0 = s === "høyre" ? -2 : 2; return { type: "sim", sp: `Snu magneten, så **nordpolen kommer til ${s}**.`, sim: "elektromagnet", start: { i: i0, n: 15, kjerne: "ja" }, maal: { nord: s }, riktige: { i: -i0, n: 15, kjerne: "ja" }, losning: "Snur du strømmen, bytter polene plass. Det kan du ikke gjøre med en vanlig stavmagnet, og nettopp det gjør at motorer kan gå rundt.", hint: "Hva skjer når strømmen går andre veien?" }; }
+  if (v < .8) { const m = r.av([5, 6, 7, 8, 9]); return { type: "sim", sp: `Få spenningen opp i **minst ${m} millivolt** på det meste.`, sim: "induksjon", start: { v: 1, n: 5, pol: "nord" }, maal: { topp: [m, 999] }, riktige: { v: 4, n: 15, pol: "nord" }, losning: "Farten til magneten og antallet vindinger avgjør. Står magneten stille, er spenningen null, uansett hvor sterk den er.", hint: "Prøv magneten raskere, og prøv flere vindinger." }; }
+  const [h, inn, ut] = r.av([[.1, 230, 23], [.5, 240, 120], [.2, 100, 20], [.4, 50, 20], [.25, 200, 50]]); return { type: "sim", sp: `Transformatoren får ${inn} V inn. Still den så det kommer **omtrent ${ut} V ut**.`, sim: "transformator", start: { u: inn, n1: 200, n2: 400 }, maal: { ut: [ut * .96, ut * 1.04] }, riktige: { u: inn, n1: 1000, n2: 1000 * h }, losning: `Med halvparten så mange vindinger ut som inn blir spenningen halvert. Her trengs ${tall(h * 100)} % så mange vindinger på den andre siden.`, hint: "Færre vindinger ut enn inn gir lavere spenning." };
+};
+const kraftQ = (r, n) => {
+  const kj = [["et vannkraftverk", "rennende vann", ["Vann samler seg høyt oppe", "Vannet faller gjennom røret", "Turbinen går rundt", "Generatoren lager strøm"]], ["et vindkraftverk", "vind", ["Vinden treffer bladene", "Bladene snurrer rundt", "Generatoren går rundt", "Strømmen går ut på nettet"]], ["et varmekraftverk", "damp", ["Noe brennes og koker vannet", "Dampen presses mot turbinen", "Turbinen går rundt", "Generatoren lager strøm"]], ["en sykkeldynamo", "beina dine", ["Du tråkker på pedalene", "Hjulet dreier rundt", "En magnet snurrer ved spolen", "Lykta lyser"]]];
+  const x = r.av(kj); if (r.sjanse(.5)) return { type: "rekke", sp: `Hva skjer i **${x[0]}**? Sett det i rekkefølge.`, svar: x[2], losning: "Noe beveger seg → generatoren går rundt → det blir strøm. Nesten all strøm i verden lages slik.", hint: "Noe må dreie rundt før det blir strøm." };
+  return { type: "valg", sp: `Hva er det som får det til å gå rundt i **${x[0]}**?`, svar: stor1(x[1]), feil: [...r.trekk(kj.filter(y => y !== x), 2).map(y => stor1(y[1])), "Et batteri"], losning: `I ${x[0]} er det ${x[1]} som skyver. Resten er likt: en magnet og en spole som beveger seg i forhold til hverandre.`, hint: "Hvor kommer bevegelsen fra?" };
+};
+/* Omforming av energi: grad # ting # form for energi ut */
+const OMF = R(`1 # panelovnen # varme
+1 # lampa # lys
+1 # vifta # bevegelse
+1 # høyttaleren # lyd
+2 # heisen # bevegelse
+2 # komfyren # varme
+2 # drillen # bevegelse
+2 # hårføneren # varme
+3 # ringeklokka # lyd
+3 # elsykkelen # bevegelse
+3 # strykejernet # varme
+3 # røykvarsleren når den piper # lyd
+4 # dataskjermen # lys`).map(([n, t, e]) => ({ n: +n, t, e }));
+const omfQ = (r, n) => { if (r.sjanse(.5)) { const t = r.trekk(OMF.filter(x => x.n <= n + 1), 6), k = [...new Set(t.map(x => x.e))].slice(0, 4); const p = t.filter(x => k.includes(x.e)); if (p.length >= 5 && k.length > 1) return { type: "sorter", sp: "Hva gjør apparatene den elektriske energien **mest** om til?", kurver: k.map(stor1), ting: p.map(x => [x.t, k.indexOf(x.e)]), losning: `${p.map(x => `${x.t}: ${x.e}`).join(". ")}. Litt varme blir det nesten alltid i tillegg. Kjenn på laderen når mobilen lader!`, hint: "Hva er det du egentlig bruker apparatet til?" }; } const x = r.av(OMF.filter(y => y.n <= n + 1)); return { type: "valg", sp: `Hva gjør **${x.t}** mest om strømmen til?`, svar: stor1(x.e), feil: r.trekk(["varme", "lys", "bevegelse", "lyd"].filter(e => e !== x.e), 3).map(stor1), losning: `${stor1(x.t)} gjør elektrisk energi om til ${x.e}${x.e === "varme" ? "" : ". Litt varme blir det også"}.`, hint: "Hva vil du at apparatet skal gjøre?" }; };
+const D7E = [
+  { n: [1, 5], hva: "En gruppe viklet ledning rundt en spiker og telte hvor mange binders den løftet. Strømmen var hele tiden 2 ampere.", x: ["Vindinger", ""], y: ["Binders", ""], xs: [10, 20, 30, 40, 50], ys: [5, 10, 15, 20, 25], vis: "linje", sl: 2, q: `2 # Hva er sammenhengen? # Dobbelt så mange vindinger gir dobbelt så mange binders # Flere vindinger gir færre binders på spikeren|Antall vindinger betyr ingenting|Magneten blir svakere for hver runde # 10 vindinger ga 5 binders, og 20 vindinger ga 10.
+3 # Hva måtte gruppa holde likt i alle forsøkene? # Strømmen og spikeren # Antall vindinger og antall binders|Fargen på bordet og været ute|Hvem som teller, og hvor de bor # Endres to ting samtidig, vet du ikke hva som gjorde magneten sterkere.
+4 # De slo av strømmen, og alle bindersene falt. Hva viser det? # Magneten virker bare når det går strøm # Spikeren er ikke laget av jern|Bindersene ble for tunge|Ledningen ble for varm til å holde dem # Derfor kan en kran løfte en bil på skraphaugen og slippe den på riktig sted.` },
+  { n: [2, 5], hva: "En elev flyttet en magnet inn og ut av en spole og målte spenningen på det meste.", x: ["Ganger inn og ut per minutt", ""], y: ["Spenning", "mV"], xs: [0, 30, 60, 90, 120], ys: [0, 1.5, 3, 4.5, 6], vis: "tabell", ut: false, q: `2 # Hva skjedde når magneten lå helt stille? # Spenningen var null # Spenningen var på det høyeste|Spolen begynte å bevege seg|Magneten mistet kraften sin # Det er **endringen** som lager spenning. En magnet i ro gir ingenting.
+3 # Hva viser tabellen? # Jo raskere bevegelse, jo høyere spenning # Jo lenger man holder på, jo mindre spenning|Spenningen kommer fra hånda til eleven|Magneten blir sterkere av å bevege seg # Dobbelt så mange ganger ga dobbelt så høy spenning.
+5 # Hva er den største forskjellen på dette og et vannkraftverk? # Vannet gjør jobben hånda gjør her # I kraftverket brukes det batterier i stedet for magneter|I kraftverket må spolen være av plast|I kraftverket ligger magneten helt stille # Samme oppdagelse, bare mye større. I en stor generator snurrer rotoren flere ganger i sekundet, hele døgnet.` }
+];
+Object.assign(FIG, {
+  stat7: () => F.bilde("statisk", { navn: true }), oersted: () => F.sim("ledningsfelt", { i: 10, r: 4 }), motor7: () => F.bilde("motor", { navn: ["spole", "kommutator", "batteri"] }), gen7: () => F.bilde("generator", { utforsk: true }),
+  vannk: () => F.bilde("vannkraftverk", { navn: true })
+});
+lag({
+  id: "nf7-elmagnet", kap: "Teknologi og strøm", navn: "Strøm og magneter hører sammen", ikon: "🧲", om: "Elektromagneter, motorer og hvordan strømmen til huset ditt blir laget.",
+  forklar: () => [
+    { t: "Gni en ballong mot håret. Den fester seg til håret og løfter det! Ballongen har tatt til seg små **minusladninger**. Like ladninger skyver hverandre bort, og ulike trekker på hverandre. Akkurat som magneter.", f: FIG.stat7() },
+    { t: "I 1820 holdt dansken H.C. Ørsted en ledning ved siden av et kompass. Da han slo på strømmen, svingte nåla! **Strøm lager magnetfelt.** Prøv å snu strømmen, og se på kompassene.", f: FIG.oersted() },
+    { t: "Vikler du ledningen mange ganger rundt en jernspiker, blir magnetfeltet mye sterkere. Det kalles en **elektromagnet**, og den kan slås av og på. Prøv selv: strøm, vindinger og jern. Hvilken betyr mest?", f: F.sim("elektromagnet", { i: 1.5, n: 10, kjerne: "nei" }) },
+    { t: "Nå kommer trikset. En ledning med strøm blir **dyttet** når den ligger i et magnetfelt. Bøyer vi ledningen til en ring, dyttes den ene siden opp og den andre ned. Da går den rundt. Det er en **motor**!", f: FIG.motor7() },
+    { t: "Så snur vi det hele. Beveger vi en magnet ved en spole, får vi **spenning**. Michael Faraday oppdaget det i 1831. Prøv å flytte magneten fort og sakte. Hva skjer når den ligger stille?", f: F.sim("induksjon", { v: 2, n: 10, pol: "nord" }) },
+    { t: "Dette kalles **induksjon**. En **generator** er en motor baklengs: Du dreier, og det kommer strøm ut. Trykk på delene.", f: FIG.gen7() },
+    { t: "I Norge er det nesten alltid vann som gjør jobben. Vannet faller ned gjennom røret, får turbinen til å gå rundt, og turbinen dreier generatoren. Omtrent ni av ti kilowattimer som lages i Norge, kommer fra vannkraft (SSB, 2024).", f: FIG.vannk() },
+    { t: "Strømmen i kraftnettet har svært høy spenning, opptil 420 000 volt, så mindre energi går tapt på veien. En **transformator** senker den til 230 volt før den kommer til deg. Derfor skal vi holde oss langt unna kraftlinjer og trafokiosker.\n\n**Husk:** strøm lager magnetisme, og bevegelse ved en magnet lager strøm. Motoren og generatoren er samme idé, hver sin vei." }
+  ],
+  rask: `Like ladninger … # skyver hverandre bort # trekker på hverandre|gjør ingenting|blir borte
+Ulike ladninger … # trekker på hverandre # skyver hverandre bort|gjør ingenting|blir like
+Like magnetpoler … # skyver hverandre bort # trekker på hverandre|gjør ingenting|slukker lyset
+Hva lager strømmen i en ledning rundt seg? # et magnetfelt # en vind|en lukt|et lyn
+Hva gjør en elektromagnet sterkere? # flere vindinger # færre vindinger|mindre strøm|plast i midten
+Hva trengs i midten av en god elektromagnet? # jern # tre|plast|glass
+Hva gjør en motor? # strøm til bevegelse # bevegelse til strøm|lys til lyd|varme til is
+Hva gjør en generator? # bevegelse til strøm # strøm til bevegelse|vann til luft|lyd til lys
+Hvem oppdaget induksjon i 1831? # Michael Faraday # Isaac Newton|Marie Curie|Alfred Wegener
+Hva skjer med spenningen når magneten ligger stille? # den blir null # den blir størst|den snur|den blir varm
+Hva får turbinen i et vannkraftverk til å gå? # vann som faller # et batteri|sollys|vind
+Hva gjør en transformator? # endrer spenningen # lager strømmen|lagrer strømmen|måler strømmen
+Hvilken spenning er det i stikkontakten hjemme? # 230 volt # 9 volt|1,5 volt|230 000 volt
+Hva slags kraft virker mellom magneter? # magnetisk kraft # tyngdekraft|friksjon|lydkraft
+Hva blir strømmen til i en panelovn? # varme # lyd|bevegelse|lys
+Hva kan du slå av? # en elektromagnet # en stavmagnet|jordas magnetfelt|tyngdekraften`,
+  Q: `1 # Hvor finnes det en **motor**? # I vifta # I stearinlyset|I lommelykta|I brødristeren # Der noe går rundt av strøm, er det som regel en motor. # Hva går rundt når du skrur det på?
+1 # Hva er en **elektromagnet**? # En magnet som virker når det går strøm # En magnet som alltid er på|En magnet av plast med strøm inni|En magnet som bare virker i vann # Slår du av strømmen, er den bare en spiker med ledning rundt.
+1 # Hva må til for at en elektromagnet skal virke? # Strøm i ledningen # Sollys på ledningen|Vann på spikeren|At den ligger helt stille # Ingen strøm, ingen magnet.
+1 # Hvorfor er elektromagneten nyttig på en skraphaug? # Den kan slås av når bilen er på rett plass # Den er lettere enn en vanlig magnet|Den virker bare på gamle biler|Den gjør bilen til en ny bil # En vanlig magnet ville aldri slippe bilen igjen.
+2 # Hva oppdaget **Ørsted** i 1820? # At strøm påvirker et kompass # At magneter kan spises|At strøm bare finnes i batterier|At jorda er en stor magnet # Nåla svingte da han slo på strømmen. Dermed visste vi at strøm lager magnetfelt.
+2 # Hva kaller vi det når en magnet i bevegelse lager spenning i en spole? # induksjon # refleksjon|friksjon|fotosyntese # Michael Faraday beskrev det i 1831. Nesten all strøm i verden lages slik.
+2 # Hva gjør en **generator**? # Gjør bevegelse om til strøm # Gjør strøm om til bevegelse|Lagrer strøm til senere|Gjør spenningen høyere eller lavere # Motoren gjør det omvendte. Transformatoren endrer spenningen.
+2 # Hvorfor gir et sykkellys med dynamo lys bare når du sykler? # Magneten må bevege seg for å lage strøm # Lyset trenger vind for å virke|Batteriet lades opp av sola mens du sykler|Lampa er redd for å stå stille # Når hjulet står, står magneten også. Da blir det ingen induksjon. Mange sykkellykter har et lite lager, så de lyser litt etter at du har stoppet.
+2 # Hva driver turbinen i et **vannkraftverk**? # vannet som faller # et batteri|sollyset|dampen fra vannet # Vann høyt oppe har stillingsenergi. På vei ned skyver det skovlene rundt.
+3 # Hvorfor bruker vi **jern** i midten av en elektromagnet? # Jern forsterker magnetfeltet # Jern er det billigste metallet|Jern leder strømmen til bakken|Jern gjør ledningen kaldere # Feltet fra spolen gjør jernet magnetisk også. Da blir magneten hundre ganger sterkere eller mer.
+3 # Hvordan kan du gjøre en motor sterkere? # Mer strøm eller flere vindinger på spolen # Mindre strøm og færre vindinger|Ta bort magnetene ved siden av|Male spolen i en lys farge # Kraften på ledningen vokser med både strømmen og magnetfeltet.
+3 # Hvorfor er **spenningen** så høy i kraftlinjene? # Da går mindre energi tapt på veien # Da blir strømmen billigere å lage|Da slipper vi å bruke generatorer|Da blir det tryggere å klatre i mastene # Med høy spenning trengs mindre strøm for å sende den samme energien. Mindre strøm gir mindre varme i ledningene.
+3 # En elev sier: «Magneten lager strøm når den ligger inni spolen.» Hva er galt? # Den må bevege seg # Det må være en gullmagnet|Spolen må være av plast|Magneten må være varm # Det er endringen som teller, ikke at magneten er der.
+3 # Hva skjer når du bytter pluss og minus på en leketøysmotor? # Den går andre veien # Den går dobbelt så fort|Den slutter å virke|Den blir til en generator # Når strømmen snur, snur kraften på spolen også. Slik kan en radiostyrt bil rygge.
+4 # Tenk på en gitar med strøm. Under strengene er det små magneter med spoler. Hvordan blir det lyd? # Strengen svinger, og spolen lager strøm av bevegelsen # Magneten drar i strengen til den ryker|Spolen lytter gjennom et lite hull|Strengen er en ledning med strøm i # Det er induksjon. Metallstrengen får magnetfeltet til å endre seg i samme takt som tonen.
+4 # En høyttaler og en mikrofon har begge en spole og en magnet. Hva er forskjellen? # Høyttaleren gjør strøm til bevegelse, mikrofonen gjør motsatt # Mikrofonen bruker strøm, høyttaleren gjør det ikke|Høyttaleren er mye større inni|De er helt like og kan byttes # Slik er det med motor og generator også: samme deler, motsatt vei.
+4 # En elbil bremser uten å bruke bremseklossene. Motoren blir til noe annet mens bilen ruller. Hva? # En generator som lader batteriet # En elektromagnet som fester bilen til veien|En vifte som kjøler ned dekkene|En transformator som gjør strømmen sterkere # Hjulene dreier motoren, og da går strømmen andre veien. Det kalles å bremse med **regenerering**.
+4 # Et vindkraftverk og et vannkraftverk har to like deler. Hvilke? # Turbin og generator # Demning og rør|Blader og vannmagasin|Tårn og sluseport # Det som skyver, er forskjellig. Resten er likt.
+5 # Et solcelleanlegg har ingen deler som beveger seg. Hva forteller det? # At strøm også kan lages uten induksjon # At det egentlig er små motorer inni|At det ikke lager ordentlig strøm|At det bruker magnetfeltet til sola # I solceller er det **lyset** som setter elektronene i bevegelse. Også batterier lager strøm uten bevegelse, ved kjemiske reaksjoner.
+5 # En elev lager en elektromagnet med dobbelt så mange vindinger, men den løfter ikke mer. Hva bør sjekkes først? # Om strømmen ble svakere med den lange ledningen # Om bindersene er redde for magneten|Om spikeren er blitt for blank|Om det er for mange binders på bordet # En lengre ledning gir mer motstand, så strømmen blir mindre. Da kan effekten av flere vindinger bli borte.
+5 # Kraftledninger er laget av aluminium, ikke jern. Hva er grunnen? # Aluminium er lett og leder strøm godt # Aluminium er magnetisk|Aluminium er det tyngste metallet|Aluminium lager strøm selv # Mellom to master henger det flere hundre meter ledning, så vekta betyr mye. Inni er det ofte en stålkjerne som gjør den sterk.`,
+  P: `1 # Strøm i en ledning lager et magnetfelt. # Bare magneter kan lage magnetfelt.
+1 # Ulike ladninger trekker på hverandre. # Ulike ladninger skyver hverandre bort.
+2 # En elektromagnet kan slås av. # En elektromagnet er alltid på.
+2 # En generator gjør bevegelse om til strøm. # En generator gjør strøm om til bevegelse.
+3 # Magneten må bevege seg for å lage spenning. # En magnet som ligger stille i en spole, lager strøm.
+3 # Motoren og generatoren har de samme delene. # En motor kan aldri brukes som generator.
+4 # Høy spenning i kraftnettet gir mindre energitap. # Høy spenning brukes fordi det er tryggest.
+4 # Snur du strømmen, snur motoren. # Motoren går samme vei uansett strømretning.
+5 # Strøm kan også lages av lys og kjemi. # All strøm må lages med magneter.`,
+  B: `1 # ladning # det som gjør at ting trekker på eller skyver hverandre bort
+1 # elektromagnet # magnet som kan slås av og på med strøm
+1 # spole # ledning viklet mange ganger rundt
+2 # motor # gjør strøm om til bevegelse
+2 # generator # gjør bevegelse om til strøm
+2 # turbin # et hjul med blader som vann, vind eller damp skyver rundt
+3 # induksjon # at en endring i magnetfeltet gir spenning i en spole
+3 # transformator # gjør spenningen høyere eller lavere
+4 # vindinger # hvor mange ganger ledningen er viklet rundt
+4 # stillingsenergi # energien vannet har fordi det ligger høyt`,
+  K: `1 # Slik løfter en kran på skraphaugen en bil. Sett i rekkefølge. # Strømmen slås på|Magneten griper bilen|Kranen svinger over til haugen|Strømmen slås av og bilen faller # Magneten virker bare mens strømmen er på.
+2 # Slik blir strøm til i et vannkraftverk. # Regn og smeltevann samles i magasinet|Vannet faller gjennom røret|Vannet dreier turbinen|Turbinen dreier generatoren|Strømmen sendes ut på nettet # Vannet må falle for å gjøre en jobb.
+3 # Følg strømmen fra kraftverket hjem til deg. # Generatoren lager strømmen|En transformator gjør spenningen høyere|Strømmen går langt i kraftlinjer|En transformator gjør spenningen lavere|Sikringsskapet deler strømmen mellom rommene # Først opp i spenning, så ned igjen.
+4 # Sett oppdagelsene i den rekkefølgen de kom. # Folk bruker kompass til å finne veien|Ørsted ser at strøm flytter kompassnåla|Faraday lager strøm av bevegelse|Byer får elektrisk lys # Hver oppdagelse bygger på den før.`,
+  Y: `1 # Like poler [skyver hverandre bort|trekker på hverandre], og ulike poler [trekker på hverandre|skyver hverandre bort].
+2 # En motor gjør strøm om til [bevegelse|varme|lys]. En generator gjør bevegelse om til [strøm|lyd|varme].
+3 # Når magneten står [stille|varmt|høyt] i spolen, er spenningen null. Beveger du den [raskere|saktere], blir spenningen høyere.
+4 # I kraftlinjene er spenningen [høy|lav] for at [mindre|mer] energi skal gå tapt. Hjemme er den [230 volt|9 volt].`,
+  S: [
+    { n: [1, 5], sp: "Hva gjør apparatet strømmen om til?", k: ["Bevegelse", "Varme"], hint: "Går noe rundt, eller blir noe varmt?", t: `0 # vaskemaskinens trommel
+0 # drillen
+0 # vifta
+0 # elsykkelen
+0 # heisen
+0 # robotstøvsugeren
+1 # brødristeren
+1 # panelovnen
+1 # vannkokeren
+1 # hårføneren når den blir varm
+1 # komfyrplata
+1 # varmekablene i gulvet` },
+    { n: [2, 5], sp: "Er dette en motor eller en generator?", k: ["Motor (strøm inn)", "Generator (strøm ut)"], hint: "Bruker tingen strøm, eller lager den strøm?", t: `0 # i en bil på batteri som kjører oppover
+0 # i en miksmaster
+0 # i en elektrisk togmotor på vei opp bakken
+0 # i en tannbørste med batteri
+1 # i vindturbinen
+1 # i vannkraftverket
+1 # i sykkeldynamoen
+1 # i elbilen når den bremser med motoren` }
+  ],
+  I: [{ b: "generator", n: [1, 4], sp: "Her er en generator.", d: `1 # magnet # magneten # lager magnetfeltet
+1 # lampe # lampa # viser at det er laget strøm
+2 # spole # spolen # er ledningen strømmen blir laget i
+2 # sveiv # sveiva # er det du dreier rundt
+3 # borster # børstene # leder strømmen ut av spolen som går rundt` }, { b: "vannkraftverk", n: [2, 5], sp: "Dette er et vannkraftverk.", d: `2 # magasin # magasinet # lagrer vann høyt oppe
+2 # turbin # turbinen # skyves rundt av vannet
+3 # gen # generatoren # gjør bevegelsen om til strøm
+4 # trafo # transformatoren # gjør spenningen høyere før kraftlinjene
+3 # luke # inntaket # slipper vannet inn i røret` }],
+  V: { Q: 3.8, I: 1.8 },
+  X: [[2, 1, 5, ladQ], [2.6, 1, 5, spoleSim], [1.8, 1, 5, kraftQ], [1.4, 1, 5, omfQ], [1.4, 1, 5, dataQ(D7E)]]
 });
 }

@@ -468,7 +468,7 @@ const masseQ = (r, n) => {
 /* Åpen eller lukket beholder på vekta */
 const vektQ = (r, n) => {
   const s = r.hel(2200, 3900) / 10, g = r.hel(4, 24) / 10, aapen = r.sjanse(.55), v = r.hel(1, n < 3 ? 2 : 3);
-  if (v === 1) return { type: "valg", sp: `En brusetablett ligger ved siden av et glass vann på vekta. Så slippes den oppi. Beholderen er **${aapen ? "åpen" : "helt tett"}**. Hva viser vekta når det har sluttet å bruse?`, fig: F.digitalvekt(s, { ting: "ingen" }), valg: ["mindre enn før", "det samme som før", "mer enn før"], svar: aapen ? "mindre enn før" : "det samme som før", losning: aapen ? "Karbondioksidet går ut i lufta og er ikke lenger på vekta. Vekta viser **mindre**, men ingen atomer er borte. Teller du med gassen, er massen den samme." : "Ingenting slipper ut. Gassen veier like mye som stoffene den ble laget av, så vekta viser **det samme**.", hint: "Kan gassen slippe ut?" };
+  if (v === 1) return { type: "valg", sp: `En brusetablett ligger ved siden av et glass vann på vekta. Så slippes den oppi. Beholderen er **${aapen ? "åpen" : "helt tett"}**. Hva viser vekta når det har sluttet å bruse?`, fig: F.digitalvekt(s, { ting: "begerglass" }), valg: ["mindre enn før", "det samme som før", "mer enn før"], svar: aapen ? "mindre enn før" : "det samme som før", losning: aapen ? "Karbondioksidet går ut i lufta og er ikke lenger på vekta. Vekta viser **mindre**, men ingen atomer er borte. Teller du med gassen, er massen den samme." : "Ingenting slipper ut. Gassen veier like mye som stoffene den ble laget av, så vekta viser **det samme**.", hint: "Kan gassen slippe ut?" };
   if (v === 2) return { type: "tall", sp: `Glass, vann og brusetablett veier **${tall(s)} g**. Etter at tabletten har bruset i et **åpent** glass, viser vekta **${tall(runde(s - g, 1))} g**. Hvor mye karbondioksid har gått ut i lufta?`, svar: runde(g, 1), enhet: "g", losning: `${tall(s)} g − ${tall(runde(s - g, 1))} g = **${tall(runde(g, 1))} g**. Så mye veier gassen som slapp ut.`, hint: "Forskjellen på vekta er det som har forlatt glasset." };
   const m = r.hel(20, 80) / 10, o = r.hel(5, 25) / 10; return { type: "tall", sp: `En dott stålull veier **${tall(m)} g**. Etter at den har reagert med lufta, veier den **${tall(runde(m + o, 1))} g**. Hvor mye oksygen er bundet i den?`, svar: runde(o, 1), enhet: "g", losning: `${tall(runde(m + o, 1))} g − ${tall(m)} g = **${tall(runde(o, 1))} g** oksygen. Atomene kom fra lufta.`, hint: "Hvor kom den ekstra massen fra?" };
 };
@@ -568,7 +568,7 @@ lag({
     { t: "Et lysmikroskop har **to linser** du ser gjennom. **Objektivet** er nærmest prøven, og **okularet** er nærmest øyet. Lyset kommer nedenfra og går gjennom prøven. Trykk på delene.", f: F.bilde("mikroskop", { utforsk: true }) },
     { t: "Hvor mye forstørrer det? Okularet forstørrer bildet som objektivet har laget. Derfor skal du **gange**:\n\nokular 10 × og objektiv 40 × gir 10 · 40 = **400 ganger**\n\nMange tror at tallene skal legges sammen, men da ville det bare blitt 50." },
     { t: "Slik bruker du det:\n1. Start med det **minste** objektivet.\n2. Skru bordet opp mens du ser fra **siden**.\n3. Se i okularet, og skru bordet sakte **ned** til bildet blir skarpt.\n4. Finn det du leter etter, og bytt til større objektiv.\n5. Bruk nå bare **finskruen**." },
-    { t: "Prøven må være så **tynn** at lyset slipper gjennom. Et løkskall er perfekt, for laget er bare én celle tykt. Vi legger det i en vanndråpe på et objektglass og senker dekkglasset skrått ned, så det ikke blir luftbobler. Mange celler er gjennomsiktige. Derfor bruker vi et fargestoff som gjør kjernen synlig." },
+    { t: "Prøven må være så **tynn** at lyset slipper gjennom. Den tynne hinnen på innsiden av et løkskall er perfekt, for den er bare én celle tykk. Vi legger den i en vanndråpe på et objektglass og senker dekkglasset skrått ned, så det ikke blir luftbobler. Mange celler er gjennomsiktige. Derfor bruker vi et fargestoff som gjør kjernen synlig." },
     { t: "Celler er så små at millimeter blir upraktisk. Vi bruker **mikrometer** (µm) og **nanometer** (nm).", f: FIG.prefiks() },
     { t: "Her er noen størrelser. Trykk deg gjennom dem. Øyet ditt klarer ned til omtrent 0,1 mm. Et lysmikroskop klarer ned til omtrent 0,2 µm. Virus er mindre enn det og krever et **elektronmikroskop**.", f: F.bilde("storrelser", { utforsk: true }) },
     { t: "Du kan **måle** med mikroskopet. Er synsfeltet 2 mm bredt, og det er plass til 10 løkceller på rekke, er hver celle 2 mm : 10 = 0,2 mm = 200 µm.\n\n**Husk:** Forstørrelse = okular · objektiv. 1 mm = 1000 µm. Start alltid med minst forstørrelse." }
@@ -584,7 +584,7 @@ lag({
 3 # elektronmikroskop # bruker elektroner i stedet for lys og ser mye mindre ting
 4 # oppløsning # hvor tett to punkter kan være og fortsatt ses som to`,
   K: `1 # Slik begynner du å bruke mikroskopet. # Slå på lampen|Velg det minste objektivet|Legg preparatet på bordet|Skru til bildet er skarpt|Bytt til et større objektiv # Med liten forstørrelse ser du mye og finner lett fram.
-2 # Slik lager du et preparat av løk. # Riv av et tynt skall fra en løkbit|Legg det i en vanndråpe på objektglasset|Drypp på litt fargestoff|Senk dekkglasset skrått ned|Legg preparatet på bordet i mikroskopet # Senker du dekkglasset skrått, blir det færre luftbobler.
+2 # Slik lager du et preparat av løk. # Riv av den tynne hinnen på innsiden av et løkskall|Legg den i en vanndråpe på objektglasset|Drypp på litt fargestoff|Senk dekkglasset skrått ned|Legg preparatet på bordet i mikroskopet # Senker du dekkglasset skrått, blir det færre luftbobler.
 3 # Sorter fra **minst** til **størst** forstørrelse. # okular 10 × og objektiv 4 ×|okular 5 × og objektiv 10 ×|okular 15 × og objektiv 10 ×|okular 10 × og objektiv 40 × # 40, 50, 150 og 400 ganger.
 4 # Sorter fra **minst** til **størst**. # 500 nm|2 µm|0,05 mm|200 µm|1 mm # I mikrometer: 0,5, 2, 50, 200 og 1000.`,
   Y: `1 # Du ganger forstørrelsen til [okularet|lampen|stativet] med forstørrelsen til [objektivet|bordet|skruen]. # De to linsene arbeider sammen.
@@ -608,22 +608,146 @@ lag({
 3 # revolver # revolveren # dreies når du vil bytte forstørrelse
 3 # kondensor # kondensoren og blenderen # samler lyset og bestemmer hvor mye som slipper gjennom
 3 # tubus # tubusen # er røret mellom de to linsene` }],
-  Q: `1 # Hvorfor må du starte med **liten** forstørrelse? # Da ser du et stort område og finner fram # Da sparer du strøm i lampen|Da blir cellene større|Da trenger du ikke dekkglass # Ved stor forstørrelse ser du bare en bitte liten del, og det er lett å lete på feil sted. # Når er det lettest å finne fram: med oversiktskart eller detaljkart?
+  Q: `1 # Hvorfor må du starte med **liten** forstørrelse? # Det er lettere å finne fram # Lampen bruker mindre strøm|Cellene blir større av det|Da trenger du ikke dekkglass # Ved stor forstørrelse ser du bare en bitte liten del, og det er lett å lete på feil sted. # Når er det lettest å finne fram: med oversiktskart eller detaljkart?
 1 # Hva er **1 µm**? # en tusendels millimeter # en hundredels millimeter|en tusendels meter~Det er en millimeter.|tusen millimeter # Det går 1000 µm på 1 mm. # Mikro er mindre enn milli.
-1 # Hvorfor drypper vi fargestoff på cellene? # For å se delene tydeligere # For å gjøre cellene større|For å holde cellene i live|For å feste dekkglasset # Mange celler er nesten gjennomsiktige. Fargestoffet fester seg godt i kjernen. # Hvilken farge har en celle uten fargestoff?
+1 # Hvorfor drypper vi fargestoff på cellene? # For å se delene bedre # For å gjøre cellene større|For å holde cellene i live|For å feste dekkglasset # Mange celler er nesten gjennomsiktige. Fargestoffet fester seg godt i kjernen. # Hvilken farge har en celle uten fargestoff?
 2 # Hva kan du se i et vanlig lysmikroskop? # bakterier # virus~De er for små for lysmikroskopet.|atomer|elektroner # Bakterier er omtrent 1 til 5 µm. Lysmikroskopet klarer ned til omtrent 0,2 µm. # Hvilken er størst?
 2 # Bildet i mikroskopet er helt svart. Hva bør du sjekke først? # om lampen og blenderen er på og åpne # om okularet er dyrt nok|om prøven er fra en plante|om finskruen er rød # Uten lys gjennom prøven ser du ingenting. # Hvor kommer lyset fra?
 2 # Du ser en rund ring med tykk, mørk kant og ingenting inni. Hva er det trolig? # en luftboble # en cellekjerne|et virus|en bakterie # Bobler kommer når dekkglasset slippes rett ned. # Hva kan ligge fanget under dekkglasset?
-3 # Hvorfor ser vi bare finskruen når vi bruker det største objektivet? # Grovskruen kan presse objektivet mot glasset # Grovskruen virker bare i mørket|Finskruen gir mer lys|Grovskruen endrer forstørrelsen # Det største objektivet er svært nær prøven. Et lite skritt for mye kan knuse glasset. # Hvor langt er det mellom linsen og glasset?
+3 # Hvorfor bruker vi bare finskruen med det største objektivet? # Grovskruen kan presse objektivet mot glasset # Grovskruen virker bare i mørket|Finskruen gir mer lys|Grovskruen endrer forstørrelsen # Det største objektivet er svært nær prøven. Et lite skritt for mye kan knuse glasset. # Hvor langt er det mellom linsen og glasset?
 3 # Okularet er 10 ×. Hvilke to objektiver gir 40 og 400 ganger? # 4 × og 40 × # 30 × og 390 ×~Da har du lagt sammen.|40 × og 400 ×|10 × og 100 × # 10 · 4 = 40 og 10 · 40 = 400. # Del begge tallene på 10.
 3 # En tegning av en celle er 10 cm lang. Cellen er 0,1 mm i virkeligheten. Hvor mange ganger er den forstørret? # 1000 # 100|10|10 000 # 10 cm = 100 mm. 100 : 0,1 = 1000. # Gjør om til samme enhet før du deler.
 4 # Synsfeltet er 4 mm bredt med 40 ganger forstørrelse. Hvor bredt er det med 400 ganger? # 0,4 mm # 40 mm~Synsfeltet blir mindre når forstørrelsen øker.|4 mm|0,04 mm # Ti ganger så stor forstørrelse gir et synsfelt som er en tidel så bredt. # Blir området du ser, større eller mindre?
-4 # Hvorfor blir ikke bildet bedre av å forstørre det 5000 ganger i et lysmikroskop? # Lysbølgene er for lange til å vise mindre detaljer # Lampen blir for varm|Øyet kan ikke se så store bilder|Cellene krymper når de blir forstørret # Da får du et stort, uklart bilde, som når du zoomer for mye på et foto. # Hva skjer når du zoomer inn på et bilde på mobilen?
+4 # Hvorfor blir ikke bildet bedre av å forstørre det 5000 ganger i et lysmikroskop? # Lysbølgene er for lange til det # Lampen blir altfor varm av det|Øyet kan ikke se så store bilder|Cellene krymper når de blir forstørret # Da får du et stort, uklart bilde, som når du zoomer for mye på et foto. # Hva skjer når du zoomer inn på et bilde på mobilen?
 4 # To elever tegner den samme cellen i ulik størrelse. Hva må de skrive på tegningen for at andre skal forstå den? # hvor mange ganger den er forstørret # hvilken blyant de brukte|hvem som tegnet penest|hvilken ukedag det var # Uten forstørrelsen eller en målestokk vet ingen hvor stor cellen er. # Hva står det på et kart?
 5 # Et hårstrå er 0,08 mm bredt og fyller hele synsfeltet i bredden. Du legger en ukjent celle ved siden av. Den er en fjerdedel så bred. Hvor stor er den? # 20 µm # 0,2 µm|320 µm|80 µm # 0,08 mm = 80 µm. 80 : 4 = 20 µm. Slik brukte de første forskerne ting de kjente som målestokk. # Gjør om hårstrået til µm først.
 5 # Et foto viser noe på 0,02 µm med skarpe detaljer. Hva slags mikroskop er brukt? # elektronmikroskop # lysmikroskop med objektiv 100 ×|en lupe|lysmikroskop med to okularer # 0,02 µm er ti ganger mindre enn det et lysmikroskop klarer. # Hvor er grensen for lysmikroskopet?
 5 # Hvorfor er celler fra et tykt blad vanskelige å se uten å skjære tynne snitt? # Mange lag ligger oppå hverandre og stopper lyset # Cellene er mindre i tykke blader|Tykke blader har ikke celler|Tykke blader er for varme # Lyset må passere gjennom prøven, og da må den være bare noen få celler tykk. # Hvilken vei går lyset?`,
   rask: r => { const a = r.av([5, 10, 15]), b = r.av([4, 10, 20, 40]), s = a * b; return { q: `${a} × og ${b} ×`, svar: String(s), feil: [...new Set([a + b, s * 10, s + 10, s / 2])].filter(x => x !== s).slice(0, 3).map(x => tall(x).replace(/\s/g, "\u00a0")) }; }
+});
+
+/* ============================== CELLER ============================== */
+const HAR = { "cellekjerne": [1, 1, 1, 0], "cellevegg": [0, 1, 1, 1], "kloroplaster": [0, 1, 0, 0], "mitokondrier": [1, 1, 1, 0], "cellemembran": [1, 1, 1, 1], "ribosomer": [1, 1, 1, 1], "DNA": [1, 1, 1, 1] }, CSL = ["dyrecelle", "plantecelle", "soppcelle", "bakterie"];
+const harQ = (r, n) => {
+  const v = r.hel(1, n < 3 ? 2 : 3);
+  if (v === 1) { const d = r.av(Object.keys(HAR).filter(k => n > 2 || k !== "ribosomer")), rik = CSL.filter((_, i) => HAR[d][i]), feil = CSL.filter((_, i) => !HAR[d][i]); if (!feil.length || rik.length === 1) return harQ(r, n); return { type: "flervalg", sp: `Hvilke av cellene har **${d}**?`, riktige: rik.map(x => stor1(x)), feil: feil.map(x => stor1(x)), losning: `${stor1(d)}: ${CSL.map((c, i) => `${c} ${HAR[d][i] ? "**ja**" : "nei"}`).join(", ")}.${d === "kloroplaster" ? "" : d === "cellekjerne" || d === "mitokondrier" ? " Bakterier er enklere bygd og har DNA-et fritt i cellen." : ""}`, hint: "Tenk på hver av de fire cellene for seg. Bakterien er enklest bygd." }; }
+  if (v === 2) { const s = r.trekk(Object.keys(HAR), n < 3 ? 4 : 5), i = r.av([0, 1, 3]); if (s.every(d => HAR[d][i]) || s.every(d => !HAR[d][i])) return harQ(r, n); return { type: "sorter", sp: `Har en **${CSL[i]}** dette?`, kurver: ["Ja", "Nei"], ting: s.map(d => [stor1(d), HAR[d][i] ? 0 : 1]), losning: `En ${CSL[i]} har ${og(Object.keys(HAR).filter(d => HAR[d][i]))}.`, hint: ["Dyreceller har verken cellevegg eller kloroplaster.", "Plantecellen har mest av alt.", "", "Bakterier mangler cellekjerne og de store celledelene."][i] || "Tenk på tegningen." }; }
+  const m = r.hel(0, 3), ja = Object.keys(HAR).filter(d => HAR[d][m]), nei = Object.keys(HAR).filter(d => !HAR[d][m]); const fakta = { 0: "cellekjerne og mitokondrier, men ikke cellevegg", 1: "cellekjerne, cellevegg og kloroplaster", 2: "cellekjerne og cellevegg av kitin, men ikke kloroplaster", 3: "cellevegg og DNA, men ikke cellekjerne" }; return { type: "valg", sp: `I mikroskopet ser du en celle med **${fakta[m]}**. Hva er den fra?`, valg: ["et dyr", "en plante", "en sopp", "en bakterie"], svar: ["et dyr", "en plante", "en sopp", "en bakterie"][m], losning: `Det passer med **${["et dyr", "en plante", "en sopp", "en bakterie"][m]}**. Kjennetegnene er ${fakta[m]}.`, hint: "Kjerne eller ikke? Cellevegg eller ikke? Kloroplaster eller ikke?" };
+};
+/* Celletype # trekk ved formen # jobben */
+const SPES = R(`rothårcelle # et langt, tynt hår ut i jorda # å ta opp mye vann
+rød blodcelle # en flat skive uten kjerne # å frakte oksygen
+nervecelle # en lang utløper # å sende signaler over lang avstand
+muskelcelle # tråder som glir inn i hverandre og mange mitokondrier # å trekke seg sammen
+tarmcelle # små totter på overflaten # å ta opp næring
+bladcelle # mange kloroplaster # å fange lys og lage sukker
+sædcelle # en hale og mange mitokondrier # å svømme til eggcellen
+hvit blodcelle # evnen til å endre form # å presse seg fram og spise bakterier`).map(([c, f, j]) => ({ c, f, j }));
+const spesQ = (r, n) => {
+  const x = r.av(SPES), a = r.trekk(SPES.filter(y => y !== x), 3), v = r.hel(1, n < 3 ? 2 : 3);
+  if (v === 1) return { type: "valg", sp: `Hvilken jobb har en **${x.c}**?`, svar: stor1(x.j), feil: a.map(y => stor1(y.j)), losning: `En ${x.c} har ${x.f}. Det passer til jobben: ${x.j}.`, hint: "Navnet på cellen gir et hint." };
+  if (v === 2) return { type: "valg", sp: `Hvilken celle er bygd med **${x.f}**?`, svar: stor1(x.c), feil: a.map(y => stor1(y.c)), losning: `${stor1(x.c)} har ${x.f}. Det passer til jobben: ${x.j}.`, hint: "Hvilken jobb blir lettere med denne formen?" };
+  return { type: "valg", sp: `Hvorfor er det nyttig for en **${x.c}** å ha ${x.f}?`, svar: `Det hjelper cellen ${x.j}`, feil: a.map(y => `Det hjelper cellen ${y.j}`), losning: `Oppbygningen henger sammen med oppgaven. En ${x.c} skal klare ${x.j}.`, hint: "Hva er jobben til denne cellen?" };
+};
+/* Terningen: overflate og volum */
+const ovQ = (r, n) => { const s = r.hel(1, 5), A = 6 * s * s, V = s ** 3, v = r.hel(1, 3); if (v === 1) return { type: "tall", sp: `Tenk deg en celle som en terning med side **${s} µm**. Hvor stor er **overflaten**?`, svar: A, enhet: "µm²", losning: `En terning har 6 like flater: 6 · ${s} · ${s} = **${A} µm²**`, hint: "Regn ut én flate, og gang med antall flater." }; if (v === 2) return { type: "tall", sp: `En terningformet celle har side **${s} µm**. Hvor stort er **volumet**?`, svar: V, enhet: "µm³", losning: `${s} · ${s} · ${s} = **${V} µm³**`, hint: "Lengde ganger bredde ganger høyde." }; const t = r.av([1, 2, 3, 6]); return { type: "tall", sp: `En terningformet celle har side **${t} µm**. Hvor mange µm² overflate har den for **hver** µm³ volum? (Del overflaten på volumet.)`, svar: 6 / t, losning: `Overflate: 6 · ${t} · ${t} = ${6 * t * t}. Volum: ${t ** 3}. ${6 * t * t} : ${t ** 3} = **${6 / t}**. Jo større cellen er, jo mindre blir tallet. Da kommer det ikke nok inn gjennom hinnen.`, hint: "Regn ut overflaten (6 like flater) og volumet, og del." }; };
+Object.assign(FIG, {
+  cdyr: () => F.bilde("dyrecelle"), cplante: () => F.bilde("plantecelle"), cbakt: () => F.bilde("bakterie"),
+  ovtab: () => F.tabell([["Side", "Overflate", "Volum", "Overflate : volum"], ["1 µm", "6 µm²", "1 µm³", "6"], ["2 µm", "24 µm²", "8 µm³", "3"], ["3 µm", "54 µm²", "27 µm³", "2"], ["6 µm", "216 µm²", "216 µm³", "1"]]),
+  mito: () => F.soyler([["hud", 200], ["lever", 1500], ["hjertemuskel", 5000]], { over: "Antall mitokondrier i en celle (omtrent)" })
+});
+lag({
+  id: "nf8-celler", kap: "Celler", navn: "Celler hos ulike organismer", ikon: "🦠", om: "Hva dyr, planter, sopp og bakterier har felles, og hva som skiller dem.",
+  forklar: () => [
+    { t: "Hva har du felles med en gulrot, en fluesopp og bakteriene i yoghurten? Alle er bygd av **celler**. Noen er bare én celle. Du har mange tusen milliarder. Cellen er den minste delen som er **levende**: Den tar opp næring, får energi, kvitter seg med avfall og kan lage nye celler." },
+    { t: "Her er en **dyrecelle**. Hver del har sin jobb, som i en fabrikk. Finn disse fire først: **cellemembranen** (porten), **cellekjernen** (kontoret med oppskriftene), **mitokondriet** (kraftverket) og **ribosomene** (maskinene som bygger proteiner).", f: F.bilde("dyrecelle", { utforsk: true }) },
+    { t: "**Plantecellen** har alt dette og tre ting til: en stiv **cellevegg**, **kloroplaster** som fanger lys, og en stor **vakuole** full av vann. Hvorfor trenger en plante cellevegg når du ikke gjør det? Den har ikke noe skjelett!", f: F.bilde("plantecelle", { utforsk: true }) },
+    { t: "En **bakterie** er mye mindre og enklere. Den har **ingen cellekjerne**. DNA-et ligger fritt i cellen. Likevel klarer den alt som trengs for å leve. De fleste bakterier er ufarlige, og mange er nyttige, for eksempel i tarmen din.", f: F.bilde("bakterie", { utforsk: true }) },
+    { t: "**Sopp** er verken plante eller dyr. Soppceller har cellevegg, men av et annet stoff enn plantene: **kitin**, det samme som i skallet til insekter. De har ikke kloroplaster, så de må få næring fra andre, akkurat som dyr.", f: F.bilde("soppcelle", { utforsk: true }) },
+    { t: "Slik kan du sammenligne dem:", f: F.tabell([["", "Dyr", "Plante", "Sopp", "Bakterie"], ["kjerne", "ja", "ja", "ja", "nei"], ["membran", "ja", "ja", "ja", "ja"], ["cellevegg", "nei", "ja", "ja", "ja"], ["kloroplast", "nei", "ja", "nei", "nei"], ["mitokondrie", "ja", "ja", "ja", "nei"]]) },
+    { t: "En vanlig misforståelse er at planter bare har kloroplaster, og dyr bare mitokondrier. **Planter har begge!** Kloroplastene lager sukker, og mitokondriene frigjør energien i sukkeret. Røttene er mørke og har nesten ingen kloroplaster, men mange mitokondrier." },
+    { t: "I kroppen er cellene **spesialiserte**. Formen passer til jobben. Trykk på dem og finn ut hvorfor de ser ut som de gjør. Legg merke til at mange celler som skal *ta opp* noe, har **stor overflate**.", f: F.bilde("celler", { utforsk: true }) },
+    { t: "Like celler som samarbeider, danner et **vev**. Flere vev blir et **organ**, og organer jobber sammen i et **organsystem**.\n\n**Husk:** Alt liv er bygd av celler. Bare bakterier mangler cellekjerne (av disse fire). Formen på cellen passer til jobben.", f: F.bilde("vev", { utforsk: true }) }
+  ],
+  V: { Q: 3, I: 3 }, X: [[2, 1, 5, harQ], [2, 1, 5, spesQ], [.8, 4, 5, ovQ]],
+  B: `1 # cellemembran # styrer hva som slipper inn og ut av cellen
+1 # cellekjerne # har DNA-et og styrer cellen
+1 # cellevegg # stivt skall utenfor membranen hos planter, sopp og bakterier
+1 # kloroplast # fanger lys og lager sukker
+2 # mitokondrie # frigjør energien i sukkeret
+2 # vakuole # et rom med vann som holder plantecellen stiv
+2 # ribosom # bygger proteiner
+2 # cytoplasma # geleen som fyller cellen
+3 # vev # mange like celler med samme oppgave
+3 # organ # flere vev som gjør en jobb sammen
+3 # kitin # stoffet i celleveggen til sopp
+4 # overflate # flaten der stoffer går inn og ut`,
+  K: `1 # Sorter fra **minst** til **størst**. # celle|vev|organ|organsystem|organisme # Celler bygger vev, vev bygger organer, og så videre.
+2 # Fra minst til størst. # et molekyl|et ribosom|en cellekjerne|en dyrecelle|et organ # Molekyler bygger celledeler, og celledeler er inne i cellen.
+3 # Slik lager cellen et protein og sender det ut. # Oppskriften i DNA-et blir kopiert i kjernen|Kopien går ut til et ribosom|Ribosomet bygger proteinet|Golgiapparatet pakker proteinet|Proteinet blir sendt ut gjennom membranen # Fra kjernen og utover i cellen.
+4 # Følg et oksygenmolekyl fra lufta til kraftverket i cellen. # Det kommer ned i lungene|Det går over i blodet|En rød blodcelle frakter det|Det går gjennom cellemembranen|Det blir brukt i et mitokondrie # Mitokondriet bruker oksygenet når det frigjør energi fra sukker.`,
+  Y: `1 # Den tynne hinnen rundt alle celler heter [cellemembran|cellevegg|vakuole]. Planter har i tillegg en stiv [cellevegg|cellekjerne|flagell]. # Membranen er innerst, veggen er utenfor.
+2 # I [kloroplastene|mitokondriene|ribosomene] lages det sukker. I [mitokondriene|kloroplastene|vakuolen] frigjøres energien i sukkeret. # Planter har begge deler.
+3 # En bakterie har [ikke cellekjerne|cellekjerne], og DNA-et ligger [fritt i cellen|i mitokondriet|utenfor cellen]. # Bakterier er den eldste og enkleste celletypen.
+4 # Når en celle blir større, øker [volumet|overflaten] raskere enn [overflaten|volumet]. Derfor er de fleste celler [små|store]. # Alt cellen trenger, må gå gjennom overflaten.
+5 # Røde blodceller mangler kjerne. Det gir mer [plass til oksygen|DNA|varme], men de kan ikke [dele seg|flyte i blodet]. # Kroppen lager derfor nye i beinmargen hele tiden.`,
+  P: `1 # Alle levende ting er bygd av celler. # Bare dyr og mennesker er bygd av celler.
+1 # Planteceller har cellevegg. # Dyreceller har cellevegg.
+2 # Planteceller har både kloroplaster og mitokondrier. # Planteceller har ikke mitokondrier, for de har kloroplaster.
+2 # De fleste bakterier er ufarlige. # Alle bakterier gjør oss syke.
+3 # Sopp må få næring fra andre, fordi de ikke har kloroplaster. # Sopp er planter som mangler farge.
+3 # En elefant har flere celler enn en mus, ikke større. # En elefant er stor fordi hver celle er kjempestor.
+4 # Celler som skal ta opp mye, har ofte stor overflate. # Celler som skal ta opp mye, er alltid runde.
+5 # Virus er ikke bygd av celler. # Virus er små bakterier uten cellevegg.`,
+  I: [{ b: "dyrecelle", n: [1, 5], d: `1 # kjerne # cellekjernen # har oppskriften på alt cellen lager
+1 # membran # cellemembranen # bestemmer hva som slipper inn og ut
+1 # plasma # cytoplasmaet # er geleen som fyller cellen
+2 # mito # mitokondriet # gjør energien i maten om til en form cellen kan bruke
+2 # ribosom # ribosomene # bygger proteiner
+3 # golgi # golgiapparatet # pakker proteiner og sender dem dit de skal
+4 # lyso # lysosomet # bryter ned avfall
+4 # er # endoplasmatisk nettverk # er et nettverk av hinner der proteiner blir formet` }, { b: "plantecelle", n: [1, 5], d: `1 # vegg # celleveggen # er et stivt skall som støtter planten
+1 # kloro # kloroplasten # fanger lys og lager sukker
+1 # kjerne # cellekjernen # har DNA-et
+2 # vakuole # vakuolen # er et stort rom med vann som holder planten stiv
+2 # membran # cellemembranen # er den tynne hinnen innenfor celleveggen
+3 # mito # mitokondriet # frigjør energien i sukkeret, også hos planter` }, { b: "bakterie", n: [2, 5], d: `2 # dna # DNA-et # ligger i en ring uten kjerne rundt
+2 # flagell # flagellen # snurrer og driver bakterien fram
+2 # vegg # celleveggen # gir bakterien form
+3 # kapsel # kapselen # er et slimlag ytterst som beskytter
+4 # plasmid # plasmidet # er en liten ekstra ring med DNA` }, { b: "celler", n: [2, 5], d: `2 # nerve # nervecellen # har en lang utløper og sender signaler
+2 # blod # de røde blodcellene # frakter oksygen
+2 # blad # bladcellen # er full av grønne kloroplaster
+3 # rot # rothårcellen # har et langt hår som suger opp vann
+3 # tarm # tarmcellen # har små totter som gir stor overflate
+3 # muskel # muskelcellen # kan trekke seg sammen` }],
+  Q: `1 # Hva har **alle** celler? # en cellemembran # en cellekjerne~Bakterier har ikke kjerne.|en cellevegg~Dyreceller har ikke cellevegg.|kloroplaster # Alle celler må ha en hinne rundt seg som skiller innsiden fra utsiden. # Hva må til for å holde cellen samlet?
+1 # Hvilken celledel gjør planter grønne? # kloroplastene # vakuolen|cellekjernen|celleveggen # Klorofyllet i kloroplastene er grønt. # Hvor er klorofyllet?
+1 # Hvorfor har en dyrecelle ikke kloroplaster? # Dyr får energi av å spise # Dyr har ikke plass til dem|Dyr lever bare i mørket|Dyrene har brukt dem opp # Planter lager maten sin selv. Dyr må spise planter eller andre dyr. # Hvordan får dyr mat?
+2 # Hva skjer med en plante som får for lite vann? # Vakuolene mister trykk, og planten henger # Celleveggen blir borte|Kjernen løser seg opp|Kloroplastene blir til mitokondrier # Vannet i vakuolen presser utover og holder planten stiv, som luft i en ballong. # Hvilken celledel er full av vann?
+2 # Hvilken celle er dette mest sannsynlig? Den har cellevegg, men ingen kjerne. # en bakterie # en plantecelle|en dyrecelle|en soppcelle # Av de fire er det bare bakterien som mangler cellekjerne. # Hvem mangler kjerne?
+2 # Hvilken celle har flest mitokondrier i figuren, og hvorfor er det nyttig? # hjertemuskel, fordi den arbeider hele tiden # hud, fordi den er ytterst|lever, fordi den er størst|alle har like mange # Hjertet slår hele livet og trenger mye energi. Mitokondriene er kraftverkene. # Hvem trenger mest energi? # mito
+3 # Hvorfor har tarmcellene små totter? # De gir større overflate til å ta opp næring # De beveger maten framover|De gjør cellen tyngre|De beskytter mot lys # Jo større overflate, jo mer næring kan komme inn samtidig. # Hva er jobben til tarmcellen?
+3 # Hvorfor har løkceller ingen kloroplaster selv om løk er en plante? # Løken vokser under jorda uten lys # Løk er en sopp|Løkceller mangler DNA|Løken har brukt dem opp # Uten lys er kloroplaster til ingen nytte. Bladene over jorda har dem. # Hvor vokser løken?
+3 # Hva er det beste argumentet for at sopp ikke er planter? # De har ikke kloroplaster og må få næring fra andre # De har ikke celler|De vokser i skogen|De har cellekjerne~Det har planter også. # Sopp bryter ned døde planter og dyr eller samarbeider med røtter. Celleveggen er dessuten av kitin. # Hvordan får planter og sopp mat?
+3 # Du trener kondisjon i mange uker. Muskelcellene lager etter hvert flere mitokondrier. Hva fører det til? # De kan frigjøre energi raskere # De blir grønne|De mister kjernen|De trenger mindre oksygen til energien # Flere kraftverk gir mer energi per sekund, og du blir mer utholdende. # Hva gjør mitokondriene?
+4 # Hva viser tabellen om celler som blir større? # De får mindre overflate for hvert volum # De får mer overflate for hvert volum|Overflaten blir mindre~Overflaten øker, men ikke så fort som volumet.|Volumet og overflaten øker like fort # Forholdet går fra 6 til 1. En stor celle får for lite næring inn gjennom hinnen. # Se på den siste kolonnen. # ovtab
+4 # Hvorfor er røde blodceller flate i stedet for runde som kuler? # Oksygenet kommer raskere inn og ut # De blir lettere å telle|De får plass til en større kjerne|De beveger seg saktere # Flat form gir stor overflate og kort vei inn til midten. # Hva er jobben deres?
+4 # En antibiotikatype ødelegger celleveggen av det stoffet bakterier har. Hvorfor skader den ikke cellene dine? # Dyreceller har ikke cellevegg # Dyreceller er for store|Dyreceller har kjerne|Dyreceller er for varme # Medisinen angriper noe som bare finnes hos bakteriene. # Hva mangler dyreceller?
+4 # Hva er forskjellen på et vev og et organ? # Et organ har flere slags vev som samarbeider # Et vev er større enn et organ|Et organ har bare én slags celler|Vev finnes bare hos planter # Hjertet har muskelvev, nervevev og bindevev. # Hvilket av dem er bygd av det andre?
+5 # Mitokondrier har eget DNA i ring og sin egen dobbelthinne. Hvilken idé støtter det? # De var en gang frie bakterier # De kommer fra maten vi spiste i går|De er en slags virus|De er laget av cellekjernen hver dag # DNA i ring ligner på det bakterier har. For svært lenge siden begynte trolig en celle å samarbeide med en bakterie inni seg. # Hvem andre har DNA i ring?
+5 # Du ser en celle med kjerne, uten cellevegg, med noen grønne alger den har spist, inni seg. Er det en plante? # Nei, den spiser og mangler cellevegg # Ja, for den er grønn inni|Ja, for den har kjerne|Nei, for planter har aldri kjerne # Det grønne er mat. Encellede dyr som amøber gjør dette. # Hvordan får cellen næring?
+5 # En forsker vil lage en «kunstig bladcelle». Hvilke to celledeler må med for å lage sukker av lys og slippe gasser inn og ut? # kloroplast og cellemembran # mitokondrie og kjernelegeme|ribosom og flagell|vakuole og kapsel # Kloroplasten lager sukkeret, og membranen styrer hva som passerer. # Hvem fanger lyset, og hvem er porten?`,
+  rask: `Cellens kraftverk # mitokondrie # kloroplast|ribosom|vakuole
+Lager sukker av lys # kloroplast # mitokondrie|kjerne|membran
+Har DNA-et # cellekjerne # vakuole|cellevegg|ribosom
+Porten inn og ut # cellemembran # cellevegg|kjerne|vakuole
+Bygger proteiner # ribosom # vakuole|membran|cellevegg
+Stivt skall # cellevegg # membran|cytoplasma|ribosom
+Rom med vann # vakuole # kjerne|ribosom|mitokondrie
+Mangler kjerne # bakterie # sopp|plante|dyr
+Vegg av kitin # sopp # plante|dyr|bakterie
+Verken vegg eller kloroplast # dyrecelle # plantecelle|soppcelle|bakterie`
 });
 
 }

@@ -28,9 +28,9 @@ const bobler = (h, x0, x1, y0, y1, n, f = "#ffffff") => Array.from({ length: n }
 const glass = (h, P, { n, rx, f = VANN, ry, k = 2, inni = "", bak = "", lys = "", bunn = 0, tett = .92 } = {}) => {
   ry = ry ?? (rx || 0) * .15;
   const v = n === undefined ? "" : h.klipp(`<path d="${P}"/>`, `<rect x="-150" y="${n1(n)}" width="300" height="${n1(-n + 6)}" fill="${mm(h, "v" + f, () => h.lin([lysere(f, .25), f, mork(f, .14)]))}" opacity="${tett}"/><ellipse cx="0" cy="${n1(n)}" rx="${n1(rx)}" ry="${n1(ry)}" fill="${lysere(f, .5)}" stroke="${mork(f, .12)}" stroke-width="1.1"/>`);
-  return `<path d="${P}" fill="#e6f3fb" fill-opacity=".5"/>${bak}${v}${inni}<path d="${P}" stroke="none" fill="${mm(h, "gl", () => h.lin([["#7fb0cd", 0, .5], ["#ffffff", .2, .1], ["#ffffff", .75, 0], ["#7fa9c6", 1, .46]], 0))}"/><path d="${P.replace(/Z$/, "")}" fill="none" stroke="#6f97b4" stroke-width="${k}" stroke-linejoin="round" stroke-linecap="round"/>${lys}`;
+  return `<path d="${P}" fill="#e6f3fb" fill-opacity=".5"/>${bak}${v}${inni}<path pointer-events="none" d="${P}" stroke="none" fill="${mm(h, "gl", () => h.lin([["#7fb0cd", 0, .5], ["#ffffff", .2, .1], ["#ffffff", .75, 0], ["#7fa9c6", 1, .46]], 0))}"/><path d="${P.replace(/Z$/, "")}" fill="none" pointer-events="none" stroke="#6f97b4" stroke-width="${k}" stroke-linejoin="round" stroke-linecap="round"/>${lys}`;
 };
-const stripe = (d, b = 4, o = .7) => `<path d="${d}" fill="none" stroke="#fff" stroke-width="${b}" stroke-linecap="round" stroke-linejoin="round" opacity="${o}"/>`;
+const stripe = (d, b = 4, o = .7) => `<path pointer-events="none" d="${d}" fill="none" stroke="#fff" stroke-width="${b}" stroke-linecap="round" stroke-linejoin="round" opacity="${o}"/>`;
 const kantring = (y, rx, ry = rx * .16, k = 1.8, tut = 0) => `<path d="${tut ? `M${rx} ${y}C${rx} ${n1(y + ry * 1.3)} ${n1(-rx * .72)} ${n1(y + ry * 1.45)} ${n1(-rx * .94)} ${n1(y + ry * .2)}Q${n1(-rx - tut * .3)} ${n1(y - ry * .1)} ${n1(-rx - tut)} ${n1(y - ry * .5)}Q${n1(-rx - tut * .2)} ${n1(y - ry * .75)} ${n1(-rx * .8)} ${n1(y - ry * .7)}C${n1(-rx * .5)} ${n1(y - ry * 1.15)} ${rx} ${n1(y - ry * 1.3)} ${rx} ${y}Z` : `M${-rx} ${y}A${rx} ${n1(ry)} 0 1 1 ${rx} ${y}A${rx} ${n1(ry)} 0 1 1 ${-rx} ${y}Z`}" fill="#f4fbff" fill-opacity=".6" stroke="#6f97b4" stroke-width="${k}" stroke-linejoin="round"/>`;
 
 /* ---------- Flammer ---------- */
