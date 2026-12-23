@@ -1,11 +1,11 @@
 # Fortsette på lærebøkene
 
-Planen er 92 bøker: én per fag og trinn fra førskolen til VG3 (alle id-ene står i `OPPSKRIFT.md`). Eieren vil ha dem «nok utfylt til å dekke alt som skal læres», til å lese på siden og laste ned som PDF, og med én samlet norskbok per trinn. 23. desember 2026 ble det bestemt å gjøre ferdig førskolen, 1. og 2. trinn og bøkene som alt var begynt på. Samme kveld ba eieren om alle bøkene til 6. og 7. trinn. Resten (8. trinn til VG3) venter til eieren ber om det.
+Planen er 92 bøker: én per fag og trinn fra førskolen til VG3 (alle id-ene står i `OPPSKRIFT.md`). Eieren vil ha dem «nok utfylt til å dekke alt som skal læres», til å lese på siden og laste ned som PDF, og med én samlet norskbok per trinn. 23. desember 2026 ble det bestemt å gjøre ferdig førskolen, 1. og 2. trinn og bøkene som alt var begynt på. Samme kveld ba eieren om alle bøkene til 6. og 7. trinn. Senere samme kveld ba eieren om bøkene for ungdomsskolen (8.–10. trinn). Videregående venter til eieren ber om det.
 
 ## Status
 Bøkene som er ferdige og ligger ute, står i `pdf.json`. Resten av planen (92 id-er i `OPPSKRIFT.md`) mangler:
 - **Ferdig (48):** alle fagene fra førskolen til og med 7. trinn, altså hele barneskolen. `matte-1t` er den første boka på videregående, laget som forbilde for stilen der.
-- **Mangler på ungdomsskolen:** hele 8., 9. og 10. trinn.
+- **Bestilt og i arbeid:** hele ungdomsskolen, 18 bøker: norsk, matte, engelsk, samfunnsfag, naturfag og KRLE på 8., 9. og 10. trinn.
 - **Mangler på videregående:** alt unntatt `matte-1t`.
 
 En bok tar omtrent en time å skrive og en halv time å kontrollere, og flere kan lages samtidig.
@@ -28,7 +28,7 @@ Er motoren (`motor.js`, `papir.js`, `bok.css`) eller en oppgave i `fag/` endret,
 - Mange halvtomme sider. En fortelling i bøkene til og med 4. trinn deles ikke, så legg noe nyttig foran den: skrivelinjer, en figur eller et spørsmål. Sammendrag blir finere med en figur (`samf`). To figurer i samme `samf` må ligge i en `<div style="display:grid">`.
 - `tegn: [...]` med en fil som ikke finnes, eller hjelpefunksjoner som bare finnes i testene. Da åpner ikke boka seg på siden.
 - Emojier fra 2021 eller nyere, som mangler på eldre iPad-er. Se alltid på PDF-en, for papir og skjerm er ikke like.
-- Mørk tekst rett på siden i egne figurer. I bøkene til og med 7. trinn får figurene lys bunn i mørkt tema (`hylle.css`), men ikke i stilen `ren` fra 8. trinn. Der må egne figurer bruke `var(--ink)` og de andre fargevariablene.
+- Mørk tekst rett på siden i egne figurer. Figurene får lys bunn i mørkt tema (`hylle.css`), men bruk likevel `var(--ink)` og de andre fargevariablene i egne figurer.
 - Navn, lover og tall som er skrevet etter hukommelsen. Kontrollen har rettet slike i nesten hver bok i samfunnsfag, naturfag og KRLE.
 - Oppgavene i `fag/` bruker av og til navnene på figurene i småskolebøkene (Selma, Leo, Mira, Omar og Una). Bytt dem fra og med 5. trinn.
 - Nakne påstander om tro. Skriv «mange kristne tror». Profeter i islam avbildes aldri.

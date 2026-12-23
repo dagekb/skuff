@@ -50,6 +50,8 @@ function bokTekst(s) {
     return `<p>${T(l.join(" "))}</p>`;
   }).join("");
 }
+// Engelske bøker fra 8. trinn: rette anførselstegn i de automatiske oppgavene blir “ ”, som i resten av boka
+const enSitat = h => String(h).replace(/&quot;/g, (m, i, s) => { while (s[i - 1] === ">") { const j = s.lastIndexOf("<", i - 1); if (!/^<\/(b|i|em|strong|span)>/.test(s.slice(j, i))) return "“"; i = j; } return /[\s([–—‘/]/.test(s[i - 1] || " ") ? "“" : "”"; });
 const bokFigur = (f, t, kl = "") => f ? `<figure class="b-fig ${kl}">${f}${t ? `<figcaption>${T(t)}</figcaption>` : ""}</figure>` : "";
 // Figuren i en boks: ved siden av teksten, men brede figurer og tabeller får hele bredden under den
 const bokSide = (x, t) => { const m = /^\s*<svg[^>]*viewBox="[-\d.]+ [-\d.]+ ([\d.]+) ([\d.]+)"/.exec(x.f || ""), bred = x.bred ?? (!m || m[1] / m[2] > 1.7); return x.f && !bred ? bokFigur(x.f, "", "side") + bokTekst(t) : bokTekst(t) + bokFigur(x.f); };
@@ -101,7 +103,7 @@ function bokKapittel(b, i) {
     denne = []; const inn = d.inn.map(x => bokBlokk(x, c)).join(""), bok = BOKST[j].toUpperCase(), id = `${b.id}-${i + 1}${bok}`, alle = []; let opg = "";
     for (let g = 1; g <= 5; g++) {
       const egne = (d.oppg || []).filter(o => (o.grad || 2) === g).map(o => oppgave(`<div class="p-sp">${bokTekst(abc(o.sp))}</div>${bokFigur(o.f)}${o.linjer && stil !== "ren" ? pLinjer(o.linjer) : ""}`, o.svar ? T(o.svar) : "", o.bred || lek && !!o.linjer));
-      const auto = (d.ferd || []).flatMap(id => { const f = FERD[id]; if (!f || !f.oppgave) throw new Error("Ukjent ferdighet: " + id); return papirOppgaver(f, { antall: d.antall === undefined ? 2 : Array.isArray(d.antall) ? d.antall[g - 1] || 0 : d.antall, grader: [g], sett })[g] || []; }).map(p => oppgave(p.h, p.svar, (lek ? ["passasje", "sorter", "par", "kart", "trykk", "tallinje", "fri"] : ["passasje", "tallinje"]).includes(p.type) || p.h.length > 6000 && /class="p-valg (mbilde|bilder)"/.test(p.h), p.type === "kart"));
+      const auto = (d.ferd || []).flatMap(id => { const f = FERD[id]; if (!f || !f.oppgave) throw new Error("Ukjent ferdighet: " + id); return papirOppgaver(f, { antall: d.antall === undefined ? 2 : Array.isArray(d.antall) ? d.antall[g - 1] || 0 : d.antall, grader: [g], sett })[g] || []; }).map(p => b.fag[0] === "engelsk" && b.trinn > 7 ? { ...p, h: enSitat(p.h), svar: enSitat(p.svar) } : p).map(p => oppgave(p.h, p.svar, (lek ? ["passasje", "sorter", "par", "kart", "trykk", "tallinje", "fri"] : ["passasje", "tallinje"]).includes(p.type) || p.h.length > 6000 && /class="p-valg (mbilde|bilder)"/.test(p.h), p.type === "kart"));
       if (egne.length + auto.length) { alle.push([g, egne.concat(auto)]); if (lek) opg += `<div class="b-grad g${g}">${gradTittel(g, stil)}<ol class="b-opgl">${egne.concat(auto).map(o => bokOppgave(o, c)).join("")}</ol></div>`; }
     }
     svar.push({ navn: `${i + 1}${bok} ${d.navn}`, l: denne });
