@@ -15,7 +15,7 @@ BOKER["matte-8"].mer = [...(BOKER["matte-8"].mer || []), () => [
     Torunn vet litt. Den siste vevstolen vevde smale bånd, 14 tråder brede. «Før hvert slag ble noen av trådene løftet, og resten ble liggende. Så gikk skyttelen tvers igjennom. Løftet eller ikke løftet, noe annet fantes ikke.»
 
     Marte tegner én tråd på et ark, så to, så tre. For hver tråd er det to muligheter. Hvor mange forskjellige rader kan man da lage med fjorten? Det spørsmålet er grunnen til at dette kapitlet kommer allerede nå.`,
-    { rad: [{ f: trad(1), t: "1 tråd: 2 rader" }, { f: trad(2), t: "2 tråder: 4 rader" }, { f: trad(3), t: "3 tråder: 8 rader" }], t: "Rødt er løftet, hvitt er ikke løftet. Hver ny tråd dobler antallet, for alle radene fra før kan få den nye tråden løftet eller ikke." }],
+    { rad: [{ f: trad(1), t: "1 tråd: 2 rader" }, { f: trad(2), t: "2 tråder: 4 rader" }, { f: trad(3), t: "3 tråder: 8 rader" }], t: "Rød rute er løftet, tom rute er ikke løftet. Hver ny tråd dobler antallet, for alle radene fra før kan få den nye tråden løftet eller ikke." }],
   del: [
 /* ---------------------------------------------------------------- 2A */
   { navn: "Hva er en potens?", ferd: ["m8-potensbegrep"], antall: [1, 1, 1, 1, 0], inn: [

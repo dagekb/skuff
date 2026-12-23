@@ -290,7 +290,7 @@ firefighter = brannkonstabel
 flat = leilighet (USA: apartment)
 flat tyre = punktert dekk (USA: flat tire)
 flit = flytte (skotsk), flakse
-flood = flom /flad/
+flood = flom /fladd/
 floor = gulv, etasje
 floorboard = gulvplanke
 foghorn = tåkelur
@@ -602,7 +602,7 @@ therefore = derfor
 though = selv om /dhåu/
 thread = tråd /thredd/
 throat = hals, strupe
-through = gjennom /thru/
+through = gjennom /thruu/
 throw (threw, thrown) = kaste
 thumb = tommel /thamm/
 thumbnail = tommelnegl
@@ -667,7 +667,7 @@ const FORSIDE = () => {
   const punkt = [[104, 520, 1], [108, 300, 2], [250, 130, 3], [500, 96, 4], [750, 130, 5], [892, 300, 6], [896, 520, 7]];
   const lyd = Array.from({ length: 56 }, (_, i) => { const n = Math.floor(i / 8), h = 14 + 96 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * .61)) * (.55 + .45 * Math.sin((i % 8) / 7 * Math.PI)); return s(`M${252 + i * 9} ${350 - h}V${350 + h}`, SPORF[n + 1], 5.5); }).join("");
   return fig(1000, 1000, r(0, 0, 1000, 1000, KREM) + s(sti, "#5b4334", 13) + s(sti, "#8d6a54", 3)
-    + punkt.map(([x, y, i]) => c(x, y, 78, "#ffffff", `stroke="${SPORF[i]}" stroke-width="7"`) + g(x, y, 1, DOODLE[i](0, 0, .88, SPORF[i]))).join("") + lyd
+    + punkt.map(([x, y, i]) => c(x, y, 78, "#ffffff", `stroke="${SPORF[i]}" stroke-width="7"`) + g(x, y + (i === 7 ? 8 : 0), 1, DOODLE[i](0, 0, i === 7 ? .8 : .88, SPORF[i]))).join("") + lyd
     + g(500, 740, 1, g(-288, -182, .96, kassett(0, 0, 1, { side: "B", fyll: .6 })), { snu: -2 }), "En kassett merket B. Båndet er trukket ut og går i en stor bue forbi sju små tegninger: en paraply, en melkeflaske, en matboks, et grantre, et tak, et fjell og en bølge. Midt i står en lydbølge i sju farger.", 1000);
 };
 
