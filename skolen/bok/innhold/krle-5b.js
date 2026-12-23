@@ -65,7 +65,7 @@ Neste jul, på Mære, sto det enda flere bønder rundt ham. Da spiste han noen b
     { f: toTegn(), t: "Kors eller hammer? **Hvorfor kunne Sigurd jarl slippe unna med det han sa?**" },
     `Håkon ville være kristen, og han ville være konge for folk som ikke var det. Laget til Hov kjente igjen problemet. «Han sto over middagen», sa Yusuf. «Nei», sa Rakel. «Han *prøvde* å stå over middagen.»`,
     `### Konger med sverd og lover
-Tretti år senere, i 995, kom **Olav Tryggvason** til landet. Han var ikke like forsiktig. Han reiste rundt og lot folk velge mellom dåp og kamp. Mange lot seg døpe fordi kongen var sterkest. Noen gjorde det for å få en mektig venn, og noen fordi de trodde.
+Mer enn tretti år senere, i 995, kom **Olav Tryggvason** til landet. Han var ikke like forsiktig. Han reiste rundt og lot folk velge mellom dåp og kamp. Mange lot seg døpe fordi kongen var sterkest. Noen gjorde det for å få en mektig venn, og noen fordi de trodde.
 
 Omkring 1024 sto **Olav Haraldsson** på tinget på **Moster**, sammen med biskopen Grimkjell. Der ble det bestemt at Norge skulle ha kristne lover. Men Olav fikk mange fiender. Han måtte flykte, og da han kom tilbake for å ta landet, falt han i **slaget på Stiklestad** i 1030.
 

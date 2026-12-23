@@ -88,7 +88,7 @@ I **dåpen** øser presten vann over hodet tre ganger, i Faderens, Sønnens og D
     `**Nattverden** er til minne om det siste måltidet. Folk får et lite brød og en slurk vin eller druesaft. Mange kristne tror at Jesus er til stede i måltidet, og kirkene forklarer *hvordan* på litt ulike måter.`,
     `### Vi hører til tre steder
 Zofia ble litt lei av å høre at «slik gjør vi det i kirka». «Hvilken kirke?» sa hun. Så de laget en tabell i garderoben.`,
-    { tab: [["", "Ingrid: Den norske kirke", "Zofia: Den katolske kirke", "Lukas: pinsemenigheten"], ["Søndag heter det", "gudstjeneste", "messe", "møte"], ["Lederen", "prest, kvinne eller mann", "prest, bare menn, og de gifter seg vanligvis ikke", "pastor eller forstander"], ["Dåp", "mest babyer", "mest babyer", "de som selv har valgt å tro"], ["Musikken", "orgel og salmer", "orgel, kor og salmer", "ofte band og lovsang"], ["Noe særegent", "biskoper i hele landet, og kongen er medlem", "paven i Roma, Maria og helgenene, skriftemål", "Den hellige ånd og bønn for syke er viktig"]], t: "Hver kolonne er *en* menighet. I andre menigheter kan noe være annerledes." },
+    { tab: [["", "Ingrid", "Zofia", "Lukas"], ["**Søndag**", "guds­tjeneste", "messe", "møte"], ["**Leder**", "prest, kvinne eller mann", "prest, bare menn", "pastor, eller flere som leder"], ["**Dåp**", "mest babyer", "mest babyer", "de som selv vil det"], ["**Musikk**", "orgel og salmer", "orgel, kor og salmer", "ofte band og lovsang"], ["**Viktig**", "kongen er medlem", "paven i Roma, og helgener", "bønn for syke"]], t: "Ingrid går i Den norske kirke, Zofia i Den katolske kirke og Lukas i pinsemenigheten. I andre menigheter kan noe være annerledes." },
     `I familien til Lukas er det storesøsteren Naomi som skal døpes. Hun skal gå ned i et basseng, og pastoren skal dyppe henne helt under vann. «Først må hun si at hun tror», sa Lukas. «En baby kan jo ikke si noe.»
 
 «Men er ikke det litt av grunnen?» sa Ingrid. «At man får det *før* man har gjort noe som helst?»
@@ -120,7 +120,7 @@ Før påske er det **fastetid** i førti dager. Noen kristne lar være å spise 
 En dag spurte en mann Jesus hvilket bud som var det største. Jesus svarte med to: Du skal elske Gud av hele ditt hjerte, og du skal **elske din neste som deg selv**. Begge sto alt i de jødiske skriftene. Jesus satte dem sammen og sa at alt det andre hviler på dem.
 
 Men hvem er **nesten**? Da noen spurte om det, fortalte Jesus om en mann som ble slått ned på veien fra Jerusalem til Jeriko. En prest og en levitt, som arbeidet i tempelet, gikk forbi. Så kom en **samaritan**. Samaritanene og jødene likte ikke hverandre. Han stoppet, stelte sårene og betalte for et sted å bo.`,
-    { f: F.bilde("samaritan", { navn: false, nr: true, anim: false }), t: "Fire bilder fra liknelsen. **Hvem på bildene hadde regnet med hjelp fra ham som stoppet?**" },
+    { f: F.bilde("samaritan", { navn: false, nr: true, anim: false }), t: "Fire bilder fra liknelsen. **Hva gjør samaritanen som de to andre ikke gjorde?**" },
     `Legg merke til at Jesus snudde spørsmålet. Mannen spurte: «Hvem er min neste?» Jesus spurte tilbake: «Hvem av de tre *var* en neste for ham?» Da handler det ikke lenger om hvem som fortjener hjelp. Det handler om hva slags person du vil være.
 
 Jesus gikk enda lenger. I **Bergprekenen**, den mest kjente talen hans, sa han: «Elsk fiendene deres.» Det synes de fleste er vanskelig, og det gjør kristne også.`,

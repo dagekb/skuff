@@ -216,6 +216,10 @@ Uansett hvilken tegning du får, er det første spørsmålet det samme: Hva er *
     O(5, `En ballong stiger fra bakken. Etter 25 minutter har den nådd ${fr(1, 4)} av høyden den skal til. Den stiger like fort hele tiden. a) Hvor lang tid tar hele turen opp? b) Hvor stor del av høyden har den nådd etter 60 minutter? Forkort hvis du kan. c) Vis det på ei tallinje der 1 er toppen.`, `a) 4 · 25 = 100 minutter b) ${M(FR(60, 100) + "=" + FR(3, 5))} c) Del linja i fem biter, og sett prikken etter tre.`)
   ] }
   ],
+  samf: (() => { const u = [0, 1, 2, 3].map(i => R(20 + i * 52, 10, 52, 34, i < 3 ? "bla" : HV, { w: 2.2 })).join("") + TX(124, 66, "del av en hel", { s: 14.5 }) + [0, 1, 2, 3].map(i => R(18 + i * 54, 92, 50, 34, "none", { r: 17, w: 1.8 }) + C(31 + i * 54, 109, 9.5, i < 3 ? "bla" : "graa") + C(55 + i * 54, 109, 9.5, i < 3 ? "bla" : "graa")).join("") + TX(124, 148, "del av en mengde", { s: 14.5 }) + BR(280, 78, [3, 4], { s: 40 })
+      + F.linje(328, 24, 546, 24, { b: 2.6, pil: true }) + [0, 1, 2, 3, 4].map(i => F.linje(336 + i * 48, i % 4 ? 17 : 13, 336 + i * 48, i % 4 ? 31 : 35, { b: i % 4 ? 2 : 3 })).join("") + C(480, 24, 7, "bla") + TX(336, 54, "0") + TX(528, 54, "1") + TX(432, 66, "et tall på tallinja", { s: 14.5 })
+      + [0, 1, 2].map(i => { const x = 372 + i * 60; return C(x, 109, 20, HV) + P(`M${x} 109V89A20 20 0 0 1 ${x + 20} 109Z`, "bla") + F.linje(x, 89, x, 129, { b: 1.8 }) + F.linje(x - 20, 109, x + 20, 109, { b: 1.8 }); }).join("") + TX(432, 148, "3 : 4, tre delt på fire", { s: 14.5 });
+    return svg(560, 158, u, "Tre firedeler vist på fire måter: tre av fire deler av en stang, tre av fire grupper kuler, et punkt på tallinja mellom 0 og 1, og tre sirkler der en firedel av hver er farget.", 560); })(),
   sam: [
     `**Nevneren** sier hvor mange like deler det er i alt. **Telleren** sier hvor mange av dem vi har.`,
     `Hele tingen er alle delene: ${M(FR(8, 8) + "=1")}.`,

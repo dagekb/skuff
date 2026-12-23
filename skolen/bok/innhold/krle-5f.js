@@ -31,7 +31,7 @@ Den kvelden spiste han ikke. Neste dag tok han det samme sparket igjen i hodet i
 Han ble sint, for det var sant. To uker senere manglet Minh. I protokollen sto det: «Søn. 23. mai. Berg. Mangler: Minh. Grunn: vesak.» Under hadde Arvid skrevet med små bokstaver: «Han sier at alle kan bli med etter kampen.»`,
   { f: fig(900, 230, R(0, 0, 900, 230, "#4f8a4c") + R(0, 0, 900, 90, "#bfe0ee") + P("M0 90Q240 60 470 84T900 70V110H0Z", "#3f7244", 0) + R(520, 42, 260, 118, "none", 0, 7, "#fffdf7") + [...Array(12)].map((_, i) => L(`M${540 + i * 20} 44V158`, "#ffffff88", 1.4)).join("") + [...Array(5)].map((_, i) => L(`M522 ${62 + i * 20}H778`, "#ffffff88", 1.4)).join("") + E(330, 196, 16, 5, "#fffdf7", 0) + G(210, 214, .86, kropp("minh", { bak: true })) + `<path d="M330 190Q480 60 660 14" fill="none" stroke="#fffdf7" stroke-width="3" stroke-dasharray="6 8"/>` + ball(664, 18, .9), { maks: 660, alt: "Minh sett bakfra ved straffemerket. Ballen går over tverrliggeren." }), t: "Skuddet Minh tok igjen og igjen." }
 ], laer: ["hvordan Siddharta Gautama ble Buddha", "hva de fire edle sannhetene og den åttedelte veien går ut på", "hva buddhister mener med karma, gjenfødsel og nirvana", "hvordan buddhister mediterer og feirer, og at buddhismen er ulik fra land til land"], del: [
-  { navn: "Prinsen som gikk ut", ferd: ["kr5-buddhisme"], km: "KM14609", antall: [2, 2, 2, 2, 1], inn: [
+  { navn: "Prinsen som gikk ut", ferd: ["kr5-buddhisme"], km: "KM14609", antall: [2, 2, 1, 2, 2], inn: [
     `Buddhismen begynte i Nord-India og Nepal for omtrent 2500 år siden. Den skiller seg fra de tre religionene du nettopp har lest om: Buddhister tror ikke på én Gud som har skapt verden. I midten står et menneske som fant en vei.
 
 Han het **Siddharta Gautama**, og fortellingen sier at han var prins. Da han ble født i **Lumbini**, sa en gammel mann at gutten kom til å bli en mektig konge eller en stor lærer. Kongen likte bare det første. Derfor bygde han høye murer og sørget for at sønnen aldri så noe trist.`,
@@ -98,10 +98,10 @@ Målet er **nirvana**. Da slokner uroen og begjæret, omtrent som en flamme, og 
     `### Én lære, mange land
 Læren spredte seg med munker, nonner og handelsfolk, og den ble blandet med skikkene på hvert sted. Derfor ser en buddhist i Thailand noe helt annet i tempelet sitt enn en buddhist i Japan.`,
     { f: F.kart("verden", { utsnitt: [-2, 62, 44, 146], punkt: [["Lumbini", 27.47, 83.28, "rod", "v"], ["Bodh Gaya", 24.7, 84.99, "gronn", "h"], ["Lhasa", 29.65, 91.1, "bla", "h"], ["Colombo", 6.93, 79.86, "lilla", "v"], ["Kyoto", 35.01, 135.77, "gul", "v"], ["Hanoi", 21.03, 105.85, "rod", "h"]], d: -1, maks: 460 }), t: "**Hvilken vei har buddhismen gått lengst fra Bodh Gaya på kartet?**" },
-    { tab: [["Retning", "Hvor?", "Litt om den"], ["**Teravada**", "Sri Lanka, Thailand, Myanmar", "Den eldste. Munker og nonner er viktige, og folk gir dem mat hver morgen."], ["**Mahayana**", "Vietnam, Kina, Korea, Japan", "Man kan vente med nirvana for å hjelpe andre først. **Zen** i Japan er en del av denne retningen."], ["**Vajrayana**", "Tibet, Bhutan, Mongolia", "Bønneflagg, mandalaer og lærere som kalles lamaer. Dalai Lama er den mest kjente."]] },
+    { tab: [["Retning", "Hvor?", "Litt om den"], ["**Teravada**", "Sri Lanka, Thailand, Myanmar", "Den eldste av retningene i dag. Munker og nonner er viktige, og folk gir dem mat hver morgen."], ["**Mahayana**", "Vietnam, Kina, Korea, Japan", "Man kan vente med nirvana for å hjelpe andre først. **Zen** i Japan er en del av denne retningen."], ["**Vajrayana**", "Tibet, Bhutan, Mongolia", "Bønneflagg, mandalaer og lærere som kalles lamaer. Dalai Lama er den mest kjente."]] },
     `I mahayana finnes det et løfte som laget likte. En **bodhisattva** er en som er nesten framme ved målet, men som snur og sier: Jeg går ikke inn før alle er med. «Så ingen skal mangle», sa Rakel.
 
-I Norge er det litt over tjue tusen medlemmer i buddhistiske samfunn. Mange har familie fra Vietnam, Thailand eller Sri Lanka. Andre er vokst opp uten religion og har begynt å meditere som voksne.`,
+I Norge har de buddhistiske samfunnene nesten 23 000 medlemmer (1. januar 2026). Mange har familie fra Vietnam, Thailand eller Sri Lanka. Andre er vokst opp uten religion og har begynt å meditere som voksne.`,
     { rad: [{ f: F.bilde("buddhisttempel", { anim: false }), t: "I et tempel: en Buddha-figur, røkelse, lys og en **stupa**, som man går rundt med klokka" }, { f: lotusen(), t: "**Lotusen** vokser opp gjennom gjørma. **Hva kan den være et bilde på?**" }] },
     `### Å sitte stille
 Da alle hadde spist, satte en nonne seg på gulvet. «Nå skal vi gjøre det vanskeligste som finnes», sa hun. «Ingenting.»
@@ -111,7 +111,7 @@ De skulle følge pusten og telle til ti. Hver gang en tanke dro av sted med dem,
     { gjor: `Sett deg godt. Se ned i gulvet eller lukk øynene. Tell hvert pust til ti. Glemmer du deg, begynner du på én igjen, uten å bli sur.
 
 Prøv i to minutter. Skriv etterpå tre ting hodet ditt ville tenke på. Hvis det kjennes ubehagelig, åpner du øynene og slutter. Mange som ikke er buddhister, bruker slike øvelser for å bli rolige.`, navn: "Prøv selv: to minutter" },
-    `Før de gikk, fortalte nonnen en historie. Den er vond, og den er trist, og buddhister har fortalt den i mer enn to tusen år fordi den også trøster.`,
+    `Før de gikk, ville nonnen fortelle en historie. «Den er trist», sa hun først, «så dere kan gå ut hvis dere vil.» Ingen gikk. Buddhister har fortalt den i godt over tusen år, fordi den også trøster.`,
     { les: "Kisa og sennepsfrøet", av: "Fra de gamle buddhistiske fortellingene. Gjenfortalt.", tekst: `**Kisa** hadde en liten gutt som akkurat hadde lært å gå. Så ble han syk og døde. Hun ville ikke tro det. Hun bar ham fra hus til hus og ba om medisin.
 
 En gammel mann sendte henne til Buddha.

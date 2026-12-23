@@ -239,9 +239,9 @@ Den nye kula som kom i 1953, hjalp ikke. Det visste M.F., for M.F. hadde **prøv
   { navn: "Det du ser, og det du tror", ferd: ["nf6-feilkilder"], antall: 1, inn: [
     `En mandag morgen er montren til terna knust. Oddny Vik stopper gruppa i døra. «Ikke rør noe. Hva ser dere?»`,
     { f: knust(), stor: true },
-    `«Noen har brutt seg inn», sier Emil.
+    `– Noen har brutt seg inn, sier Emil.
 
-«Det *ser* du ikke», sier Oddny. Hun har rett. Emil har hoppet over et steg.
+– Det *ser* du ikke, sier Oddny. Hun har rett. Emil har hoppet over et steg.
 
 En **observasjon** er noe du ser, hører, lukter, kjenner eller måler. En **slutning** er noe du tenker deg til ut fra observasjonene. «Vinduet er åpent» er en observasjon. «En tyv kom inn gjennom vinduet» er en slutning. Den kan stemme, men de samme sporene passer også med andre forklaringer.`,
     { tab: [["Observasjoner", "Mulige slutninger"], ["Vinduet står åpent, og gardinen blafrer.", "Noen glemte å lukke det. Vinden blåste det opp."], ["Montren har et hull i siden, og det ligger glass på golvet.", "Noe traff glasset."], ["Det ligger tre grå fjær på golvet. Terna i montren mangler ingen.", "En annen fugl har vært inne."]] },

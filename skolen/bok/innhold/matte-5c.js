@@ -176,7 +176,7 @@ Bytt lapper. Den som får oppgaven, skal både **løse** den og gi den en karakt
   ],
   samf: svg(560, 292, [[1, "graa"], [2, "rod"], [3, "bla"], [4, "gronn"], [5, "oransje"], [6, "lilla"], [8, "turkis"], [10, "rosa"], [12, "gul"]].map(([n, f], j) => Array.from({ length: n }, (_, i) => R(10 + i * 540 / n, 6 + j * 31, 540 / n, 31, f, { o: .4, w: 1.6 }) + TB(10 + (i + .5) * 540 / n, 21.5 + j * 31, n === 1 ? "1" : [1, n], { s: n === 1 ? 16 : 11.5 })).join("")).join(""), "Brøkmur: Den øverste raden er én hel. Under er den delt i 2, 3, 4, 5, 6, 8, 10 og 12 like deler.", 560),
   sam: [
-    "**Brøkmuren** viser hvilke brøker som er like mye. Legg en linjal loddrett: Streker som står rett under hverandre, er like langt fra kanten.",
+    `**Brøkmuren** viser hvilke brøker som er like mye. Legg en linjal loddrett. Der to streker står rett under hverandre, er brøkene like store, som ${fr(1, 2)} og ${fr(3, 6)}.`,
     "**Pluss og minus:** Lag like store biter først (samme nevner). Legg så sammen eller trekk fra tellerne. Nevneren står.",
     `**Gange med et helt tall:** Gang bare telleren. ${M("3\\cdot" + FR(2, 5) + "=" + FR(6, 5))}`,
     "Ganger du både oppe og nede, har du bare utvidet brøken.",

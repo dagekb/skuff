@@ -167,7 +167,7 @@ Ballongen stiger 300 meter hvert minutt. Skulle vi skrevet hoyde = hoyde + 300 h
 
 Bokstaven *i* er også en variabel. Den teller rundene for deg. Men datamaskiner begynner å telle på **0**. Med range(4) er i først 0, så 1, 2 og 3. Det er fire runder, men tallet 4 kommer aldri.`,
     { eks: "Hva skrives ut?", f: K(["for i in range(5):", "    print(i * 300)"]), los: ["i er 0, 1, 2, 3 og 4.", "0 · 300 = 0. 1 · 300 = 300. Og så videre.", "**0, 300, 600, 900, 1200**. Det er høyden ved start og etter hvert av de fire første minuttene."] },
-    { tenk: "Se på programmet på bildet først i kapitlet. Hvorfor ble det bare tre bilder? Idris hadde skrevet det slik med vilje, en uke tidligere. Hva tror du grunnen var?", svar: "Det står range(3), så løkka går bare tre ganger. Da Idris testet kameraet første gang, var tre bilder nok. Så ble det glemt. Det er en av de vanligste feilene som finnes, også hos voksne som programmerer." },
+    { tenk: "Se på programmet på bildet først i kapitlet. Hvorfor ble det bare tre bilder? Idris hadde skrevet det slik med vilje, en uke tidligere. Hva tror du grunnen var?", svar: "Det står range(3), så løkka går bare tre ganger. Da Idris testet kameraet første gang, var tre bilder nok. Så ble det glemt. Slike feil gjør også voksne som programmerer." },
     { gjor: `Dere trenger tre kopper, lapper og en blyant.
 
 1. Skriv **a**, **b** og **sum** på hver sin kopp. Det er variablene.

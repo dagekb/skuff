@@ -91,7 +91,7 @@ En meter er 10 desimeter. Hvor mange kvadratdesimeter er en kvadratmeter? Mange 
 
 Tenk på enheten hele veien. Skriv den på hver linje, ikke bare til slutt. Da ser du med en gang når noe er blandet.`,
       { eks: "En gangvei på 14 m skal få et lag med grus. Den er 80 cm bred, og laget skal være 4 cm tykt. Hvor mange liter grus trengs?", los: ["Her er det både m og cm, og svaret skal være i liter. En liter er 1 dm³, så la oss gjøre alt om til **dm**.", "14 m = 140 dm, 80 cm = 8 dm og 4 cm = 0,4 dm.", "140 · 8 · 0,4 = 1120 · 0,4 = **448 dm³ = 448 liter**.", "Kontroll i meter: 14 · 0,8 · 0,04 = 0,448 m³. Det er 448 liter.", "Kan det stemme? Et badekar rommer omtrent 150 liter. Tre badekar med grus på 14 meter høres rimelig ut."] },
-      { f: svg(470, 132, P("M20 92L390 92L446 56L76 56z", "graa", { o: .35, w: 2.4 }) + P("M20 92H390V104H20z", "graa", { o: .6, w: 2.4 }) + P("M390 92L446 56V68L390 104z", "graa", { o: .5, w: 2.4 }) + TX(205, 126, "14 m = 140 dm", { f: "rod", v: 700 }) + TX(436, 92, "80 cm", { s: 14, f: "bla", v: 700, a: "start" }) + TX(12, 80, "4 cm", { s: 14, f: "gronn", v: 700, a: "start" }) + TX(230, 44, "Et langt og flatt prisme (ikke i riktige mål)", { s: 14 }), "Gruslaget som et langt, flatt prisme", 440) },
+      { f: svg(520, 134, G(36, 0, 1, P("M20 92L390 92L446 56L76 56z", "graa", { o: .35, w: 2.4 }) + P("M20 92H390V104H20z", "graa", { o: .6, w: 2.4 }) + P("M390 92L446 56V68L390 104z", "graa", { o: .5, w: 2.4 }) + TX(205, 126, "14 m = 140 dm", { f: "rod", v: 700 }) + TX(430, 92, "80 cm", { s: 14, f: "bla", v: 700, a: "start" })) + TX(10, 110, "4 cm", { s: 14, f: "gronn", v: 700, a: "start" }) + TX(230, 44, "Et langt og flatt prisme (ikke i riktige mål)", { s: 14 }), "Gruslaget som et langt, flatt prisme", 440) },
       { visste: "I 1999 mistet den amerikanske romfartsorganisasjonen NASA en romsonde på vei inn mot Mars. Ett lag hadde regnet i amerikanske enheter, og et annet trodde tallene var i metriske. Sonden kom altfor lavt og ble ødelagt. Alle hadde regnet riktig. Ingen hadde spurt: «Hva?»", navn: "En dyr feil" },
 `Mens dammen fylles, flyter noe opp fra bunnen. Det er et syltetøyglass med skrulokk, helt tett. Inni ligger den siste lappen.
 
@@ -130,13 +130,13 @@ Før du kan bygge banen, må du kunne lese oppskriften. Vi bruker et nyere språ
     inn: [
 `Tenk deg en skilpadde med en penn under magen. Den starter ved den grønne prikken og ser mot **høyre**. Den kan ikke mye, men den gjør nøyaktig det du sier.`,
       { tab: [["Kommando", "Hva skilpadda gjør"], ["fram(80)", "Går 80 skritt rett fram og tegner en strek."], ["høyre(90)", "Snur seg 90° mot høyre. Den går ikke."], ["venstre(90)", "Snur seg 90° mot venstre. Den går ikke."]] },
-      { rad: [{ f: KODE(["fram(100)", "høyre(90)", "fram(60)", "venstre(90)", "fram(50)"]), t: "Programmet" }, { f: skilp([["f", 100], ["h", 90], ["f", 60], ["v", 90], ["f", 50]], { m: 1.05, marg: 30, alt: "Skilpadda går mot høyre, så ned og så mot høyre igjen", tekst: [[50, -10, "100", { f: "rod", v: 700 }], [108, 34, "60", { f: "rod", v: 700, a: "start" }], [124, 50, "50", { f: "rod", v: 700 }]] }), t: "Figuren" }] },
+      { rad: [{ f: KODE(["fram(100)", "høyre(90)", "fram(60)", "venstre(90)", "fram(50)"]), t: "Programmet" }, { f: skilp([["f", 100], ["h", 90], ["f", 60], ["v", 90], ["f", 50]], { m: .95, marg: 26, alt: "Skilpadda går mot høyre, så ned og så mot høyre igjen", tekst: [[50, -10, "100", { f: "rod", v: 700 }], [108, 34, "60", { f: "rod", v: 700, a: "start" }], [122, 86, "50", { f: "rod", v: 700 }]] }), t: "Figuren" }] },
 `Høyre og venstre er sett **fra skilpadda**, ikke fra deg. Når den går nedover på arket, er dens høyre side til venstre for deg. Drei boka hvis du blir i tvil. Eller reis deg og gå programmet på gulvet.
 
 ### Løkker
 
 Et kvadrat er det samme fire ganger: fram og høyre. I stedet for å skrive åtte linjer bruker vi en **løkke**. Linjene som er rykket inn, gjentas.`,
-      { rad: [{ f: KODE(["for i in range(4):", "  fram(80)", "  høyre(90)"]), t: "Gjenta 4 ganger" }, { f: skilp(MANGE(4, 80), { m: 1.05, alt: "Et kvadrat tegnet av skilpadda" }), t: "Et kvadrat med side 80" }] },
+      { rad: [{ f: KODE(["for i in range(4):", "  fram(80)", "  høyre(90)"]), t: "Gjenta 4 ganger" }, { f: skilp(MANGE(4, 80), { m: .85, marg: 20, alt: "Et kvadrat tegnet av skilpadda" }), t: "Et kvadrat med side 80" }] },
 `### Hvor mye skal den dreie?
 
 Når figuren er lukket og skilpadda ser samme vei som i starten, har den snudd seg nøyaktig **én hel omgang**: 360°. I en regulær figur er alle svingene like store. Da er det bare å dele.`,
@@ -173,7 +173,7 @@ Det virkelig smarte er at tallet kan **endre seg underveis**. Linja s = s + 10 e
       { feil: "I range(6) er i lik 6 i den siste runden.", rett: "Tellingen starter på 0. De seks rundene er 0, 1, 2, 3, 4 og 5. Tallet 6 kommer aldri." },
 `### Vilkår
 
-Et **vilkår** lar programmet velge. **if** betyr «hvis», og **else** betyr «ellers». Under velger det farge på streken.`,
+Et **vilkår** lar programmet velge. **if** betyr «hvis», og **else** betyr «ellers». Under bestemmer det hvor lang streken skal bli.`,
       { rad: [{ f: KODE(["for i in range(8):", "  if i < 4:", "    fram(60)", "  else:", "    fram(30)", "  høyre(45)"]), t: "De fire første strekene er lange." }, { f: skilp(gjenta(8, i => [["f", i < 4 ? 60 : 30], ["h", 45]]), { m: .95, farger: i => i < 4 ? "rod" : "bla", alt: "Åtte streker. De fire første er lange og de fire siste korte, så figuren ikke lukker seg" }), t: "Figuren lukker seg ikke. Hvorfor?" }] },
 `### Funksjoner
 
@@ -201,7 +201,7 @@ En **funksjon** er en oppskrift med navn. Du skriver den én gang med **def**, o
       { rad: [{ f: KODE(["TIL SNEGL :VEGG", "GJENTA 8 [", "  FRAM :VEGG", "  VENSTRE 90", "  VEGG = VEGG − 40 ]", "SLUTT", "", "SNEGL 400"]), t: "LOGO, 1987" }, { f: KODE(["def snegl(s):", "  for i in range(8):", "    fram(s)", "    venstre(90)", "    s = s - 40", "", "", "snegl(400)"]), t: "Python, i dag" }] },
 `Det er den samme oppskriften! **TIL** er en funksjon, **GJENTA** er en løkke, og **VEGG** er en variabel. Programmet tegner åtte vegger. Den første er 400 cm, og hver ny vegg er 40 cm kortere. For hver vegg svinger skilpadda mot venstre, altså innover.`,
       { eks: "Spor programmet. Hvor lange blir de åtte veggene, og hvor mange meter planke trengs?", los: ["Lag en tabell. s starter på 400 og blir 40 mindre for hver runde.", "Veggene blir 400, 360, 320, 280, 240, 200, 160 og 120 cm.", "Bruk par: 400 + 120 = 520, 360 + 160 = 520, 320 + 200 = 520 og 280 + 240 = 520.", "4 · 520 = 2080 cm = **20,8 m**."] },
-      { f: snegl({ m: 30, rute: true, tall: true, hullet: true, kloss: true, vei: true, mal: ["4,0 m", "3,6 m", "3,2 m", "2,8 m", "2,4 m", "2,0 m", "1,6 m", "1,2 m"], alt: "Sneglehuset sett ovenfra med alle åtte veggene, sju hjørneklosser, hullet i (5, 4) og veien til ballen" }), stor: true, t: "Bane 10. Én rute er 40 cm. Ballen spretter på de sju klossene og ender i hullet." },
+      { f: snegl({ m: 25, marg: [40, 30, 44, 54], maks: 345, rute: true, tall: true, hullet: true, kloss: true, vei: true, mal: ["4,0 m", "3,6 m", "3,2 m", "2,8 m", "2,4 m", "2,0 m", "1,6 m", "1,2 m"], alt: "Sneglehuset sett ovenfra med alle åtte veggene, sju hjørneklosser, hullet i (5, 4) og veien til ballen" }), t: "Bane 10. Én rute er 40 cm. Ballen spretter på de sju klossene og ender i hullet." },
       { gjor: "Tegn banen i ruteboka. La én rute være 40 cm.\n\n- Start nederst til venstre, og følg programmet: 10 ruter mot høyre, 9 opp, 8 mot venstre, 7 ned …\n- Sett en trekantet kloss med vinkler på 45° i hvert av de sju hjørnene.\n- Marker hullet i (5, 4). Er det 10 cm i diameter, blir det en fjerdedels rute bredt.\n- Tegn veien til ballen midt i gangen.\n\nMål med linjalen at gangen er like bred overalt. Da har du bygd den tiende banen, på papir.", navn: "Tegn Sneglehuset" },
 `### Holder pengene?
 
@@ -223,7 +223,7 @@ Fra regnskapet har komiteen 5354,80 kr igjen. Hodan fører opp det som trengs.`,
   { navn: "Siste slag: Åpningsdagen", ferd: [], km: "KM13281 KM13280",
     inn: [
 `Den andre lørdagen i juni henger det vimpler mellom trærne på Furumo. Køen går helt ned til veien. Borte ved jordet, der det i alle år bare sto et skilt, ligger det nå en grønn spiral med lyse trevegger.`,
-      { f: (() => { const { u } = snegl3(620, 330, { cx: 5, d: 8.5, H: 9.6, f: 430, hor: 34, vegg: .8 }); return svg(620, 330, `<clipPath id="apn"><rect width="620" height="330" rx="12"/></clipPath><g clip-path="url(#apn)"><rect width="620" height="330" fill="#cfe9f7"/><path d="M0 78Q160 46 320 74T620 66V330H0z" fill="#a9d08c"/>` + u + gran(48, 112, .8) + tre(588, 88, 1) + P("M-10 14Q150 52 310 20T640 16", "none", { k: "#1d1a2f", w: 1.8 }) + Array.from({ length: 13 }, (_, i) => { const x = 14 + i * 49, y = 17 + 17 * Math.abs(Math.sin((x + 10) / 100)); return P(`M${x} ${rd(y)}h22l-11 26z`, ["#d8432a", "#f0c33c", "#3b7fc4", "#3f9b5c"][i % 4], { k: "#1d1a2f", w: 1.4 }); }).join("") + "</g>", "Sneglehuset ferdig bygd, med vegger av tre, grønt teppe og flagg med tallet 10, og vimpler over", 600); })(), stor: true },
+      { f: (() => { const { u } = snegl3(620, 330, { cx: 5, d: 8.5, H: 5.6, f: 425, hor: 16, vegg: .8 }); return svg(620, 330, `<clipPath id="apn"><rect width="620" height="330" rx="12"/></clipPath><g clip-path="url(#apn)"><rect width="620" height="330" fill="#cfe9f7"/><path d="M0 78Q160 46 320 74T620 66V330H0z" fill="#a9d08c"/>` + u + gran(48, 112, .8) + tre(588, 88, 1) + P("M-10 14Q150 52 310 20T640 16", "none", { k: "#1d1a2f", w: 1.8 }) + Array.from({ length: 13 }, (_, i) => { const x = 14 + i * 49, y = 17 + 17 * Math.abs(Math.sin((x + 10) / 100)); return P(`M${x} ${rd(y)}h22l-11 26z`, ["#d8432a", "#f0c33c", "#3b7fc4", "#3f9b5c"][i % 4], { k: "#1d1a2f", w: 1.4 }); }).join("") + "</g>", "Sneglehuset ferdig bygd, med vegger av tre, grønt teppe og flagg med tallet 10, og vimpler over", 600); })(), stor: true },
 `En eldre dame med stokk stopper foran banen. Hun sier ingenting på lenge. Så går hun langs den ytterste veggen og teller plankene med stokken.
 
 – Fire meter, sier hun. – Og tre seksti.

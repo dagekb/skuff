@@ -3,7 +3,7 @@
 {
 BOKER["krle-5"].mer = [...(BOKER["krle-5"].mer || []), () => {
 const { S, FA, rd, G, P, L, C, E, R, TX, TL, PENN, toning, fig, scene, slump, byste, FOLK, portrett, kropp, lem, ball, drakt, tavle, protokoll, kortrad, flamme, gran, pilrad, toRinger, tid } = BOKER["krle-5"].v();
-// Sju hender i været og én som ikke har løftet sin: slik ble det avgjort i 1966
+// Åtte hender i været: slik ble det avgjort i 1966
 const hender = () => { const h = [["#e9b48f", "#7a8a9a"], ["#f0c3a0", "#a8583f"], ["#e2a983", "#5d7a6a"], ["#f0c3a0", "#8a7a4a"], ["#dfa37c", "#4a5f86"], ["#eab994", "#7a5a74"], ["#f0c3a0", "#5a6a52"], ["#e6b08a", "#96643f"]];
   return scene(1000, 300, R(0, 0, 1000, 300, "#b9a98a") + [...Array(12)].map((_, i) => L(`M${40 + i * 86} 0V300`, "#a5946f", 2.4)).join("") + R(330, 26, 340, 62, "#e9dfc4", 3, 3) + TX(500, 66, "Hov IL 1966", { s: 28, v: 800 }) + h.map(([hud, erme], i) => { const x = 92 + i * 116, y = 118 + (i * 37 % 34); return G(x, y, 1, P("M-24 190L-20 62Q0 50 20 62L26 190Z", erme, 3) + P("M-15 64V24Q-17 4 -14 -16Q-11 -26 -7 -16L-6 -2V-34Q-3 -44 1 -34V-2L4 -36Q9 -44 11 -34L10 0L15 -24Q21 -30 21 -20L17 14Q18 30 15 64Z", hud, 2.6) + L("M-15 22q-14 -10 -20 -20q-4 -9 5 -8q8 4 16 14", hud, 9) + L("M-14 30Q-30 14 -35 2q-2 -12 8 -10q9 6 12 14", S, 2.2)); }).join(""), { alt: "Åtte hender i været foran et skilt der det står Hov IL 1966" }); };
 // Tribunen på siste kamp: den skeive plassen er ikke tom
@@ -84,7 +84,7 @@ Arvid ble hvit, og så rød. «Hva svarte han?»
 Da gikk Arvid inn i garderoben og hentet den gamle protokollen. Hendene hans skalv litt. «Da får dere høre det av meg først», sa han. «Rakel hadde nesten rett. Reinert holdt sabbat. Men han var ikke jødisk. Familien hans var **adventister**.»`,
     { regel: `**Adventistene** er en kristen kirke. De tror på Jesus, og de døper dem som selv har valgt det. Men de mener at budet om hviledagen gjelder den sjuende dagen i uka, slik også jødene mener. Derfor holder de lørdagen hellig, fra solnedgang fredag til solnedgang lørdag. Navnet kommer av *advent*, «komme», fordi de venter på at Jesus skal komme igjen.
 
-Kirka kom til Norge i 1878. I dag har den mer enn 4000 medlemmer her i landet.`, navn: "Adventistene" },
+Den første menigheten i Norge ble stiftet i 1879. I dag har kirka mer enn 4000 medlemmer her i landet.`, navn: "Adventistene" },
     { les: "Det Arvid fortalte", av: "Tirsdag 8. juni, på gresset", tekst: `«Reinert var elleve, som meg. Han scoret ni mål på tre kamper. Vi elsket ham, på hverdager.
 
 På lørdager gikk han ikke på skolen heller. Den gangen hadde vi skole på lørdag, alle sammen. Vi syntes at han slapp unna. Noen kalte ham Lørdags-Reinert. Jeg lo av det. De to første gangene han manglet, skrev jeg ingen grunn. Jeg var redd for at de skulle le av ordet også.
@@ -128,7 +128,7 @@ Hva hjelper mot fordommer? Mange har forsket på det. Fakta hjelper litt. Men de
     `### Onsdag 9. juni
 Det var sol, og tribunen var full. Drakta til Zofia hang på stolpen. På tredje benk var det en skeiv plass der ingen satte seg.
 
-Klokka ti på seks kom det en mann gående over parkeringsplassen. Han var 71 år og hadde sagflis på jakka. Arvid reiste seg så fort at han veltet kaffen.
+Klokka ti på seks kom det en mann gående over parkeringsplassen. Han var 72 år og hadde sagflis på jakka. Arvid reiste seg så fort at han veltet kaffen.
 
 «Jeg fikk et brev», sa mannen. «Med ni underskrifter og veldig dårlig håndskrift.»
 

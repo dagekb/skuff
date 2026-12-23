@@ -93,8 +93,8 @@ I stikkontakten er det **230 volt**. Det kan drepe. Alle forsøk i denne boka br
     `I sikringsskapet er det **sikringer**. Går det for mye strøm, blir ledningene varme, og det kan begynne å brenne. Sikringen bryter kretsen før det skjer. Går den ofte, skal en elektriker se på det.
 
 Får noen strøm i seg: **Slå av strømmen først** hvis du kan gjøre det trygt, og ikke ta på personen før den er borte. Ring **113**. Brenner det, ring **110**.`,
-    NOTAT(5, "Vi satte nummer 47 inn i kretsen vår, og lampa lyste. Klumpen leder strøm. Det gjør slagg svært dårlig, men alle metaller gjør det, så det var ikke nok til å velge.\n\nDa lånte Oddny Vik et apparat fra universitetet. Det sender røntgenstråler på en liten, blank flekk på undersida og leser av hvilke grunnstoffer som svarer. Resultatet: **91 % jern og 8 % nikkel**. Resten er litt kobolt og andre stoffer.\n\nI jern fra gamle jernbruk er det nesten ikke nikkel. I jernmeteoritter er det omtrent alltid det, minst 5 %. Hypotesen vår får støtte.", testkrets()),
     { feil: "Mange tror at strømmen blir brukt opp i lampa, så det går mindre strøm tilbake til batteriet.", rett: "Like mange elektroner går inn i lampa som ut av den. Det som blir brukt, er *energien* de har med seg. Batteriet blir flatt når det ikke har mer energi å gi, ikke når det er tomt for elektroner." },
+    NOTAT(5, "Vi satte nummer 47 inn i kretsen vår, og lampa lyste. Klumpen leder strøm. Det gjør slagg svært dårlig, men alle metaller gjør det, så det var ikke nok til å velge.\n\nDa lånte Oddny Vik et apparat fra universitetet. Det sender røntgenstråler på en liten, blank flekk på undersida og leser av hvilke grunnstoffer som svarer. Resultatet: **91 % jern og 8 % nikkel**. Resten er litt kobolt og andre stoffer.\n\nI jern fra gamle jernbruk er det nesten ikke nikkel. I jernmeteoritter er det omtrent alltid det, minst 5 %. Hypotesen vår får støtte.", testkrets()),
     { gjor: "**Du trenger:** to AA-batterier, tre korte ledninger, ei lommelyktpære (3 V) i sokkel, teip og ting å teste: mynt, spiker, viskelær, aluminiumsfolie, tre, plast og blyantstift.\n\n**Hypotese:** Del tingene i «leder» og «leder ikke» før du begynner.\n\n1. Teip batteriene etter hverandre, pluss mot minus.\n2. Koble pæra til den ene enden, og la det være et gap i kretsen.\n3. Test at pæra lyser når ledningene i gapet møtes. Det er **kontrollen** din.\n4. Sett tingene i gapet én etter én. Slipp ledningene med en gang hvis noe blir varmt.\n\n**Resultat:** Før tabell.\n\n**Forklaring:** Var det noe som overrasket? Midten i en blyant er av grafitt. Det er ikke et metall, men elektronene slipper likevel fram.", navn: "Forsøk: hva leder strøm?" },
     { gjor: "**Du trenger:** en stor jernspiker, 1,5 m isolert kobbertråd, et AA-batteri, binders og en voksen.\n\n1. Vikle tråden 10 ganger rundt spikeren, alltid samme vei. La det være 20 cm løst i hver ende.\n2. Den voksne fjerner litt plast i endene. Hold dem mot batteripolene i **høyst fem sekunder**, for tråden blir varm.\n3. Tell hvor mange binders spikeren løfter. Gjenta med 20, 30 og 40 vindinger.\n\nTegn et diagram. Stemmer mønsteret med Emils?", navn: "Forsøk: magneten du kan slå av" }
   ], oppg: [
@@ -107,17 +107,18 @@ Får noen strøm i seg: **Slå av strømmen først** hvis du kan gjøre det tryg
 
   { navn: "Hvor blir energien av?", ferd: ["nf6-energibruk"], antall: 1, inn: [
     `**Energi** er det som må til for at noe skal skje: varme, lyse, løfte, flytte. Energi kan ikke lages, og den kan ikke bli borte. Den **skifter form**. I maten din er den kjemisk, når du løper er den bevegelse, og etterpå er den varme i lufta rundt deg.`,
-    { f: F.bilde("energiformer", { navn: true, anim: false }), stor: true },
+    { f: F.bilde("energiformer", { navn: true, anim: false }) },
     { f: kjede(), stor: true, t: "Fra et vann på fjellet til lyset på rommet ditt." },
     `### Fra fjellet til kontakten
 
 I Norge kom omtrent **90 prosent** av strømmen fra vannkraft i 2025. Regn og snø samler seg i magasiner høyt oppe. Når vannet slippes ned, blir stillingsenergien til fart. Vannet dreier en **turbin**, og turbinen dreier en **generator**. Den er bygd som en elmotor som går baklengs: Du snurrer på den, og den gir strøm.`,
-    { f: F.bilde("vannkraftverk", { navn: true, anim: false }), stor: true },
+    { f: F.bilde("vannkraftverk", { navn: true, anim: false }) },
     `Det meste av resten kom fra vindkraft. Vann, vind og sol er **fornybare** kilder. De blir ikke brukt opp. Kull, olje og gass er **ikke fornybare**. De ble til over millioner av år og kan bare brennes én gang, og da slipper de ut karbondioksid.
 
-I en vindturbin er det vinden som dreier generatoren. En solcelle har ingen deler som beveger seg. Der får lyset elektronene i to tynne lag til å flytte seg.`,
+I en vindturbin er det vinden som dreier generatoren. En solcelle har ingen deler som beveger seg. Der får lyset elektronene i to tynne lag til å flytte seg.
+
+Ingen av kildene er uten ulemper. Tabellen viser noen av dem.`,
     { rad: [{ f: F.bilde("vindturbin", { navn: ["vind", "blad", "gir", "gen", "taarn"], anim: false }), t: "Vindturbin." }, { f: F.bilde("solcelle", { navn: ["sol", "glass", "elektron", "lampe"], anim: false }), t: "Solcelle." }] },
-    `Ingen måte er uten ulemper:`,
     { tab: [["Kilde", "Fordeler", "Ulemper"], ["vannkraft", "kan spares i magasiner til vinteren", "elver tørrlegges og daler settes under vann"], ["vindkraft", "ingen utslipp mens den går", "tar plass, kan forstyrre dyr og folk, trenger vind"], ["solkraft", "kan stå på tak som alt er der", "gir lite om vinteren i nord"], ["gass og kull", "kan gi strøm når som helst", "slipper ut klimagasser og blir brukt opp"]] },
     { snakk: "Et selskap vil bygge fem vindmøller på åsen over Tindvik. Hvem i bygda kan være for, og hvem kan være mot? Finn to gode argumenter for hver side, og ett spørsmål dere ville hatt svar på før dere bestemte dere." },
     `### Hva går strømmen til hjemme?

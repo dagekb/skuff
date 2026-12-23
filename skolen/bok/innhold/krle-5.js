@@ -1,4 +1,4 @@
-/* KRLE 5: «Laget som manglet én». Kapittel 1 står her sammen med tegnehjelperne, resten i krle-5b.js til krle-5h.js.
+/* KRLE 5: «Laget som manglet én». Kapittel 1 står her sammen med tegnehjelperne, resten i krle-5b.js til krle-5i.js.
    Rammen er Hov IL, et oppdiktet sjuerlag i Trøndelag, og protokollen til oppmann Arvid: hvem som manglet i hver kamp, og hvorfor.
    Hver spiller snakker bare for seg selv. Ingen profet i islam er tegnet, heller ikke Nuh, Ibrahim, Musa og Isa: der vises bare steder, ting og dyr. */
 {
@@ -146,7 +146,6 @@ Bli med laget gjennom et helt år. Du får møte kristendommen, islam, jødedomm
 
 Ord med tykk skrift står ofte i ordlista bakerst.`,
   ord: {
-    "adventist": "Medlem av en kristen kirke som holder lørdagen som hviledag.",
     "agnostiker": "En som mener at vi ikke kan vite om det finnes en gud.",
     "almisse": "En gave til noen som trenger den.",
     "antisemittisme": "Hat eller fordommer mot jøder.",
@@ -198,7 +197,7 @@ Ord med tykk skrift står ofte i ordlista bakerst.`,
     "meditasjon": "Å øve på å samle tankene, for eksempel ved å følge pusten.",
     "menighet": "Gruppa av folk som hører til en kirke, en moské, en synagoge eller et tempel.",
     "menneskeverd": "At alle mennesker er like mye verdt, bare fordi de er mennesker.",
-    "minjan": "De ti som må være til stede for at jøder skal kunne holde hele gudstjenesten.",
+    "minjan": "De ti voksne som må være til stede for at jøder skal kunne holde hele gudstjenesten.",
     "minoritet": "En gruppe som er mindre enn de andre i et samfunn.",
     "misjon": "Å spre en religion til andre.",
     "moteksempel": "Et eksempel som viser at en påstand om «alle» eller «alltid» er feil.",
@@ -255,10 +254,10 @@ const kap1 = { navn: "Ni navn og en tom linje", f: tavle(["I", "M", "Z", "Y", ""
 Hva er viktig nok til å slå en kamp mot Nes? Det handler denne boka om. For noen er svaret Gud. For andre er det bestefar, slekten eller et løfte. Og noen ganger er to ting viktige samtidig, og da må du velge.`,
   `### Ni navn
 Hov IL er et sjuerlag. Sju spiller om gangen, og laget har ni spillere. Her er kortene deres. Les dem godt, for du skal være sammen med de ni i et helt år.`,
-  { rad: [kortet("ingrid", "Ingrid", "1 · keeper", "«Jeg er døpt i Hov kirke. Vi går der noen ganger i året. Jeg vet ikke helt hva jeg tror, men jeg liker salmene.»"), kortet("zofia", "Zofia", "9 · spiss", "«Vi er katolikker, og familien min kommer fra Polen. På søndager går vi til messe. Der snakker de tre språk i kirkekaffen.»"), kortet("lukas", "Lukas", "6 · back", "«Vi går i pinsemenigheten. Der er det trommer og gitar. Mamma synger, og hun synger *høyt*.»")] },
+  { rad: [kortet("ingrid", "Ingrid", "1 · keeper", "«Jeg er døpt i Hov kirke. Vi går der noen ganger i året. Jeg vet ikke helt hva jeg tror, men jeg liker salmene.»"), kortet("zofia", "Zofia", "9 · spiss", "«Vi er katolikker, og familien min kommer fra Polen. På søndager går vi til messe. Der hører du tre språk på kirkekaffen.»"), kortet("lukas", "Lukas", "6 · back", "«Vi går i pinsemenigheten. Der er det trommer og gitar. Mamma synger, og hun synger *høyt*.»")] },
   { rad: [kortet("yusuf", "Yusuf", "7 · midtbane", "«Jeg er muslim. Jeg ber noen av bønnene hver dag. Storesøsteren min ber alle fem.»"), kortet("rakel", "Rakel", "10 · spiss", "«Jeg er jødisk. Fra fredag kveld til lørdag kveld spiller jeg ikke kamp. Ellers vil jeg spille hele tiden.»"), kortet("minh", "Minh", "4 · stopper", "«Bestemor er buddhist og har et lite alter i stua. Jeg har ansvaret for vannskåla.»")] },
   { rad: [kortet("anjali", "Anjali", "8 · ving", "«Vi er hinduer. Jeg kan navnet på flere guder enn laget har spillere.»"), kortet("sindre", "Sindre", "5 · back", "«Pappa er humanist. Mamma sier at hun ikke er noe spesielt. Jeg har ikke bestemt meg.»"), kortet("jovna", "Jovna", "3 · stopper", "«Jeg er sørsamisk, og vi har rein. Bestemor går i kirka. Oldefaren til oldefaren hennes hadde ei tromme.»")] },
-  { regel: `Yusuf kan fortelle hva *han* gjør. Han kan ikke svare for nesten to milliarder andre muslimer. Slik er det med alle på laget. Når Ingrid sier «jeg», er det Ingrid som snakker, og ikke kristendommen.
+  { regel: `Yusuf kan fortelle hva *han* gjør. Han kan ikke svare for to milliarder andre muslimer. Slik er det med alle på laget. Når Ingrid sier «jeg», er det Ingrid som snakker, og ikke kristendommen.
 
 Derfor står det **«mange kristne»**, **«noen jøder»** og **«buddhister flest»** i denne boka. Ordene er små, men de er viktige.`, navn: "Én spiller, én stemme" },
   `### De blanke linjene
