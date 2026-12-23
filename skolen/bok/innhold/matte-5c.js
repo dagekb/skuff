@@ -298,7 +298,7 @@ Hva var beste og dårligste forsøk i gruppa? Hvor stor er forskjellen mellom de
     O(3, "Regn ut. a) 5 · 0,4 b) 3 · 1,25 c) 8 · 2,6 d) 4 · 9,95", "a) 2 b) 3,75 c) 20,8 d) 39,80 (eller 4 · 10 − 4 · 0,05)"),
     O(3, "Fire venner løper stafett. Tidene er 9,8 s, 10,25 s, 9,64 s og 10,1 s. a) Hvem av dem var raskest: nummer én, to, tre eller fire? b) Hva ble tiden til sammen?", "a) Nummer tre (9,64) b) 39,79 s"),
     O(4, "Finn feilen, og regn riktig. a) 0,8 + 0,5 = 0,13 b) 6 − 1,25 = 5,25 c) 3 · 0,25 = 0,075", "a) 8 + 5 tideler er 13 tideler, altså 1,3. b) 4,75. Sjekk: 5,25 + 1,25 er 6,5. c) Regn uten komma: 75. To desimaler: 0,75."),
-    O(4, "Sander veier utstyret i kilogram: kamera 0,18, datamaskin 0,12, radio 0,09 og seks batterier på 0,04 hver. a) Hvor mye veier det til sammen? b) Grensa er 1,2 kg. Hvor mye er det igjen til resten?", "a) 0,18 + 0,12 + 0,09 + 0,24 = 0,63 kg b) 0,57 kg"),
+    O(4, "Sander veier utstyret i kilogram: kamera 0,18, datamaskin 0,12, radio 0,09 og fallskjerm 0,15. a) Hvor mye veier det til sammen? b) Grensa er 1,2 kg. Hvor mye er det igjen til resten?", "a) 0,54 kg b) 1,20 − 0,54 = 0,66 kg"),
     O(5, "Bruk sifrene 2, 4, 7 og 9 én gang hver, og lag to tall med én desimal. a) Hvilken sum er den største du kan få? b) Hvilken forskjell er den minste du kan få?", "a) 9,4 + 7,2 (eller 9,2 + 7,4) = 16,6 b) 1,8. Det går på to måter: 9,2 − 7,4 og 4,7 − 2,9.")
   ] }
   ],

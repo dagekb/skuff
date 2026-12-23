@@ -200,6 +200,7 @@ Slå dem av, hvis du vil.
 De blir ikke sinte.
 De bare går videre
 og leter etter noen andre.` },
+      { snakk: "**Prøv de to gangene.** Først leser én høyt, og de andre lukker øynene. Hva ser dere for dere?\n\nSå leser alle hver for seg, stille. Hva la du merke til nå, som du ikke hørte i stad?\n\nFinn linja du liker best, og si hvorfor." },
       { les: "Direktøren", av: "Leo", dikt: true, f: fig(300, 260, R(4, 4, 292, 252, "#f7c9a0", 18, 0) + C(210, 150, 46, "#f08a5c", 0) + `<path d="M150 256V150" stroke="#3a3f4e" stroke-width="10"/>` + G(150, 152, 1, skarv()), "Skarven på masta i solnedgang", 300), tekst: `Øverst på masta, med frakken så vid,
 sitter en herre med all verdens tid.
 Han eier en stolpe, et skjær og litt vær,

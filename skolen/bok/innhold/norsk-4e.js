@@ -156,7 +156,8 @@ Bodil smiler og stempler ei bok. «Jeg røper aldri hva lånerne mine driver med
       O(5, "Skriv en omtale av ei bok du har lest. Den skal ha: hva den handler om (uten slutten), hva du mente, *hvorfor*, og hvem den passer for.", "Sjekk: Er «hvorfor» med minst to ganger? Kan en som er uenig med deg, også ha nytte av omtalen?", { linjer: 8 })
     ] }
   ],
-  sam: ["**Bruksanvisning:** Finn et stikkord, riktig overskrift og riktig rad. Les hele punktet. Se etter hvis, når og aldri.", "**Instruks:** Du trenger, så stegene i rekkefølge. Verb i imperativ: rør, bland, kom.", "**Preposisjoner** står foran et substantiv: på masta, under kaia. **Adverb** sier når, hvor, hvordan eller ikke.", "**E-post:** emne, hilsen, sak, ønske, avslutning. Kom til saken med en gang.", "**Bøker:** Velg etter sjanger, baksida, en prøveside og omtaler. Terningkast er en mening. Se etter hvorfor."]
+  sam: ["**Bruksanvisning:** Finn et stikkord, riktig overskrift og riktig rad. Les hele punktet. Se etter hvis, når og aldri.", "**Instruks:** Du trenger, så stegene i rekkefølge. Verb i imperativ: rør, bland, kom.", "**Preposisjoner** står foran et substantiv: på masta, under kaia. **Adverb** sier når, hvor, hvordan eller ikke.", "**E-post:** emne, hilsen, sak, ønske, avslutning. Kom til saken med en gang.", "**Bøker:** Velg etter sjanger, baksida, en prøveside og omtaler. Terningkast er en mening. Se etter hvorfor."],
+  samf: HAVN(500, G(700, 398, .92, vakthus({ rampe: true, lys: true })) + G(120, 452, .96, f4("omar", { munn: "smil" })) + G(270, 452, .96, f4("una", { munn: "smil", h: [44, -120] })) + G(410, 452, .96, f4("leo", { munn: "o" })) + boble(170, 40, 380, 76, "Åtte lyttere. To til!", { til: [-60, 96], s: 32 }), "Omar, Una og Leo på kaia. De teller: Åtte lyttere. To til!")
 },
 /* ==================== 9 ==================== */
 {
@@ -166,7 +167,9 @@ Bodil smiler og stempler ei bok. «Jeg røper aldri hva lånerne mine driver med
   inn: [
     { les: "Ti dager igjen", tekst: `Mira har skrevet det på tavla: *Åtte lyttere. Ti dager. Huset blir revet hvis vi ikke får to til.*
 
-«Folk hører ikke på fordi de ikke vet hva vi er», sier Omar. «Vi må fortelle dem det. Ikke på radio. Ansikt til ansikt.»
+«Folk vet jo ikke at vi finnes», sier Omar.
+
+«Da må vi fortelle dem det», sier Mira. «Ikke på radio. Ansikt til ansikt.»
 
 «Foran *folk*?» sier Leo. Han er blitt litt blek.
 
@@ -179,7 +182,7 @@ Det blir bestemt likevel. Den 23. juni, klokka fire, skal de fem holde et foredr
   del: [
     { navn: "Færre ord på veggen", ferd: ["s4-stikkord"], antall: [1, 1, 1, 0, 0], inn: [
       "Leo har laget et lysbilde. Mira har laget et annet om det samme. Hvilket vil du helst se på mens noen snakker?",
-      { rad: [{ f: lysbilde("", ["Vi begynte med Radio Skarv i september", "da vi fikk låne det gamle vaktrommet på", "havna som er fra 1958 og har en sender", "som heter S-40 og vi sender hver fredag", "klokka fem og vi har nyheter og leserbrev", "og intervjuer og fortellinger og dikt og", "Selma sier hvor mye sild det er og det er", "som regel litt og så har vi en skarv på"], "", { s: 20 }), t: "Leo sitt lysbilde" }, { f: lysbilde("Hver fredag klokka fem", [], G(150, 250, 1.15, skarv()) + bolger(330, 150, { n: 4, s: 1.4, f: RODT })), t: "Mira sitt lysbilde" }] },
+      { rad: [{ f: lysbilde("", ["Vi begynte med Radio Skarv i september", "da vi fikk låne det gamle vaktrommet på", "havna som er fra 1958 og har en sender", "som heter S-40 og vi sender hver fredag", "klokka fem og vi har nyheter og leserbrev", "og intervjuer og fortellinger og dikt og", "Selma sier hvor mye sild det er og det er", "som regel litt og så har vi en skarv på"], "", { s: 20 }), t: "Leo sitt lysbilde" }, { f: lysbilde("Hver fredag klokka fem", [], G(150, 232, 1.05, skarv()) + bolger(330, 150, { n: 4, s: 1.4, f: RODT })), t: "Mira sitt lysbilde" }] },
       "Vi klarer ikke å lese én ting og høre en annen samtidig. Prøv selv: Les en side mens noen forteller deg noe annet. Er veggen full av tekst, leser alle ferdig, og så hører de ikke på deg.\n\nEt **lysbilde** skal hjelpe den som *ser på*: et bilde og noen få ord. **Stikkordene** er til *deg*. De står på et lite kort i hånda.",
       "### Fra setning til stikkord\nEt stikkord er et ord eller to som får deg til å huske resten. Stryk alt du kan klare deg uten:",
       { eks: "Gjør om til stikkord: *Vaktrommet ble bygd i 1958, og her satt det folk hver natt og passet på båtene.*", los: ["**Stryk de små ordene:** og, her, satt det, på.", "**Behold det du kan komme til å glemme:** tall, navn og fagord. *1958.*", "**Behold ett ord som åpner resten:** *nattevakt, båter*.", "Kortet blir: **1958 – nattevakt – båter**. Fortell setningen høyt ut fra de tre ordene. Klarer du det, er stikkordene gode."] },
@@ -316,7 +319,7 @@ Selma ser på havnesjefen. Selma ser på alle menneskene. Så ser Selma på list
     ] }
   ],
   sam: ["**Stikkord** er til deg, og **lysbildet** er til dem som ser på: ett poeng, få ord, ett bilde.", "**Foredrag:** åpning som får folk til å lure, to–tre ting i midten og en tydelig avslutning. Øv høyt.", "**Sammensatt tekst:** Ord, lyd og bilde jobber sammen. Hvert uttrykk gjør det det er best til.", "**En hel bok** kan ha spor fra første til siste side. Let etter det som kommer igjen.", "**Den som leser, lytter også.** Takk for at du hørte på."],
-  samf: HAVN(500, G(480, 398, .92, vakthus({ rampe: true, lys: true, topp: skarv() })) + G(150, 446, 1, skarvunge()) + G(220, 452, .9, skarvunge()) + G(290, 446, 1, skarvunge()) + G(800, 450, .92, selma({ munn: "smil" })) + boble(730, 190, 170, 66, "Mye.", { til: [70, 110], s: 32 }), "Skarven er tilbake på masta over vaktrommet, og tre skarvunger står på kaia sammen med Selma")
+  samf: HAVN(500, G(480, 398, .92, vakthus({ rampe: true, lys: true, topp: skarv() })) + G(150, 446, 1, skarvunge()) + G(220, 452, .9, skarvunge()) + G(290, 446, 1, skarvunge()) + G(800, 450, .92, selma({ munn: "smil" })) + boble(730, 176, 170, 66, "Mye.", { til: [-10, 74], s: 32 }), "Skarven er tilbake på masta over vaktrommet, og tre skarvunger står på kaia sammen med Selma")
 }
 ]];
 }

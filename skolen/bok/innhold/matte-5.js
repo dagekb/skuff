@@ -59,7 +59,7 @@ const tidshopp = (l, { b = 480, farge = "rod", bak = false, alt = "Tidslinje med
 const gradskive = (v, { vis = false, bak = true, b = 420, maks = 380, alt = "Gradskive over en vinkel", farge = "rod" } = {}) => {
   const cx = b / 2, cy = 196, Ro = 172, pt = (g, r) => [cx + r * Math.cos(g * Math.PI / 180), cy - r * Math.sin(g * Math.PI / 180)]; let u = P(`M${cx - Ro} ${cy}A${Ro} ${Ro} 0 0 1 ${cx + Ro} ${cy}z`, "bla", { o: .1 });
   for (let g = 0; g <= 180; g += 5) { const a = pt(g, Ro), q = pt(g, Ro - (g % 10 ? 7 : 13)); u += F.linje(a[0], a[1], q[0], q[1], { b: g % 10 ? 1.2 : 2 }); if (g % 10 === 0) { const t = pt(g, Ro - 24), w = pt(g, Ro - 44); u += F.tx(t[0], t[1] + 4, g, { s: 11, v: 700 }); if (bak) u += F.tx(w[0], w[1] + 4, 180 - g, { s: 10.5, v: 600, f: "bla" }); } }
-  const e = pt(v, Ro + 16); u += F.linje(cx, cy, cx + Ro + 20, cy, { b: 4, f: farge }) + F.linje(cx, cy, e[0], e[1], { b: 4, f: farge }) + P(`M${rd(cx + 44)} ${cy}A44 44 0 0 0 ${pt(v, 44).map(rd).join(" ")}`, "none", { k: "oransje", w: 3 }) + C(cx, cy, 5, "ink");
+  const e = pt(v, Ro + 16); const i1 = pt(v, Ro - 54), i2 = pt(v, Ro - 6); u += F.linje(cx, cy, cx + Ro - 54, cy, { b: 4, f: farge }) + F.linje(cx + Ro - 6, cy, cx + Ro + 20, cy, { b: 4, f: farge }) + F.linje(cx, cy, i1[0], i1[1], { b: 4, f: farge }) + F.linje(i2[0], i2[1], e[0], e[1], { b: 4, f: farge }) + P(`M${rd(cx + 44)} ${cy}A44 44 0 0 0 ${pt(v, 44).map(rd).join(" ")}`, "none", { k: "oransje", w: 3 }) + C(cx, cy, 5, "ink");
   if (vis) { const m = pt(v / 2, 68); u += F.tx(m[0], m[1] + 6, v + "°", { s: 17, f: "oransje" }); } return svg(b, 212, u, alt, maks);
 };
 // En vinkel uten skive: retning = der det første benet peker

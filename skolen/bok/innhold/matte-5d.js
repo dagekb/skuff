@@ -100,14 +100,14 @@ Fem turer er 5x. Så kommer inngangen i tillegg, og alt sammen skal bli 120:`,
     `I en likning er x ett bestemt tall som vi leter etter. Men en bokstav kan også stå for et tall som *får lov til å variere*. Da kaller vi den en **variabel**.
 
 Ballongen stiger 300 meter i minuttet. Etter 2 minutter er den 300 · 2 meter oppe. Etter 5 minutter er den 300 · 5. Etter 40 minutter: 300 · 40. Vi kan skrive hele lista på én linje. La *t* være antall minutter:`,
-    { tab: [["Minutter", "Høyde"], ["2", "300 · 2 = 600 m"], ["5", "300 · 5 = 1500 m"], ["40", "300 · 40 = 12 000 m"], ["*t*", "**300 · *t***"]], t: "300 · t er et uttrykk. Det er svaret på alle spørsmålene på én gang." },
-    `**300 · t** er et **uttrykk**. Det har ikke noe likhetstegn, og det kan ikke «løses». Det venter bare på et tall. Gangetegnet foran bokstaven kan vi droppe: 300t.`,
+    { tab: [["Minutter", "Høyde"], ["2", "300 · 2 = 600 m"], ["5", "300 · 5 = 1500 m"], ["40", "300 · 40 = 12 000 m"], ["*t*", "300 · *t*"]], t: "300 · t er et uttrykk. Det er svaret på alle spørsmålene på én gang." },
+    `300 · *t* er et **uttrykk**. Det har ikke noe likhetstegn, og det kan ikke «løses». Det venter bare på et tall. Gangetegnet foran bokstaven kan vi droppe: 300t.`,
     { eks: "Hva er 3x + 2 når x = 4? Og når x = 10?", los: ["3x er 3 · x. Bytt ut x med 4: 3 · 4 + 2.", "Ganging først: 12 + 2 = **14**.", "Med 10: 3 · 10 + 2 = **32**."] },
     { feil: "«Når x = 4, er 3x = 34.»", rett: "Det ser slik ut hvis du bare setter fireren rett inn. Men det er et usynlig gangetegn der: 3x = 3 · 4 = **12**." },
     `### Fra ord til uttrykk
 
 La x være alderen din. Da er broren som er to år eldre, x + 2. Bestemoren som er seks ganger så gammel, er 6x. Den lille søsteren som er halvparten så gammel, er x : 2.`,
-    { eks: "Et stativ for sparkesykler tar 15 kr for å låse opp og 3 kr per minutt. Lag et uttrykk for prisen, og finn prisen for 12 minutter.", los: ["La m være antall minutter. Minuttene koster 3 · m.", "Opplåsingen kommer i tillegg, og bare én gang: **3m + 15**.", "Sett inn 12: 3 · 12 + 15 = 36 + 15 = **51 kr**."] },
+    { eks: "En leiesykkel i byen koster 15 kr å låse opp og så 3 kr per minutt. Lag et uttrykk for prisen, og finn prisen for 12 minutter.", los: ["La m være antall minutter. Minuttene koster 3 · m.", "Opplåsingen kommer i tillegg, og bare én gang: **3m + 15**.", "Sett inn 12: 3 · 12 + 15 = 36 + 15 = **51 kr**."] },
     `### Mønstre
 
 Legg kvadrater på rad med fyrstikker. Hvor mange trengs?`,
@@ -119,6 +119,7 @@ Legg kvadrater på rad med fyrstikker. Hvor mange trengs?`,
 
 Den siste er lettest å skrive: For x kvadrater er det **3x + 1** fyrstikker. Test: 3 · 3 + 1 = 10. Ja. Hundre kvadrater? 3 · 100 + 1 = 301, og vi slapp å tegne dem.`,
     { eks: "Du har 61 fyrstikker. Hvor mange kvadrater på rad kan du lage?", los: ["Nå vet vi *svaret* på uttrykket, og leter etter x. Da er det blitt en likning: 3x + 1 = 61.", "Trekk fra 1: 3x = 60. Del på 3: x = 20.", "**20 kvadrater**"] },
+    { visste: "Hvorfor akkurat x? Det var franskmannen René Descartes som gjorde det vanlig, i en bok fra 1637. Han brukte de siste bokstavene i alfabetet (x, y, z) for tall han lette etter, og de første (a, b, c) for tall han kjente. Du kan bruke hvilken bokstav du vil. Den må bare bety det samme hele veien." },
     { gjor: `Lag et eget mønster med fyrstikker, knapper eller klosser som vokser på samme måte hver gang. Legg de tre første figurene.
 
 Bytt plass. Den andre skal finne ut hvor mange som trengs til figur nummer 4, nummer 10 og nummer 100, og prøve å skrive det med x. Vanskelig? Spør: Hvor mye *øker* det hver gang? Hva var det *før* den første?`, navn: "Mønstermaker" },
@@ -126,6 +127,7 @@ Bytt plass. Den andre skal finne ut hvor mange som trengs til figur nummer 4, nu
   ], oppg: [
     O(1, "Hva blir uttrykket når x = 6? a) x + 8 b) 5x c) 2x + 3 d) 20 − x", "a) 14 b) 30 c) 15 d) 14"),
     O(2, "Skriv et uttrykk. a) Prisen for x bolleposer til 38 kr hver. b) Alderen til en som er 4 år yngre enn deg, når du er x år. c) x kroner delt likt på 3. d) Omkretsen av et kvadrat der sidene er x cm.", "a) 38x b) x − 4 c) x : 3 d) 4x"),
+    O(2, "Fuglekongen er x meter over bakken. a) Hva betyr x + 300? b) Hva betyr x : 2? c) Hva er x når x + 300 = 1500?", "a) 300 meter høyere opp, altså der den er ett minutt senere. b) Halvparten så høyt. c) 1200"),
     O(3, "Trekanter på rad med fyrstikker. a) Hvor mange fyrstikker er det i figur 4? b) Lag et uttrykk for figur nummer x. c) Hvor mange trengs til figur 50?", "a) 9 b) 2x + 1 c) 101", { f: svg(420, 78, [1, 2, 3].map((n, j) => { const x0 = [14, 116, 256][j]; let u = ""; const p = i => [x0 + i * 26, i % 2 ? 12 : 57]; for (let i = 0; i < n; i++) u += [[i, i + 1], [i, i + 2], ...(i === n - 1 ? [[i + 1, i + 2]] : [])].map(([a, b]) => F.linje(...p(a), ...p(b), { b: 4, f: "bla" })).join(""); return u + TX(x0 + (n + 1) * 13, 76, ["Figur 1", "Figur 2", "Figur 3"][j], { s: 13 }); }).join(""), "Tre figurer med en, to og tre trekanter på rad. De bruker 3, 5 og 7 fyrstikker.", 420) }),
     O(3, "Sjakklubben A koster 20 kr i måneden. Sjakklubben B koster 60 kr å melde seg inn i, og så 5 kr i måneden. a) Skriv et uttrykk for hver. b) Hva koster de etter 3 måneder? c) Når er de like dyre?", "a) 20x og 60 + 5x b) 60 kr og 75 kr c) Etter 4 måneder: 80 kr"),
     O(4, "Finn feilen. «Seks elever får x drops hver, og det er 4 igjen. Uttrykket er 10x.»", "De 4 som er igjen, er ikke drops til hver. Uttrykket er 6x + 4. Du kan ikke slå sammen 6x og 4, for de betyr ulike ting."),
@@ -140,3 +142,146 @@ Bytt plass. Den andre skal finne ut hvor mange som trengs til figur nummer 4, nu
     "En **variabel** er en bokstav som står for et tall som kan byttes ut. 3x betyr 3 · x.",
     "Et **uttrykk**, som 3x + 1, gir svaret for alle tall på én gang."
   ] },
+/* ==================== 7 FIGURER OG MÅL ==================== */
+{ navn: "Figurer og mål", f: (() => { const B = 640, H = 340, S = 3, X = x => 214 + x * S, Y = y => 40 + y * S, iso = "#fbfbf7";
+    const flate = (x, y, b, h) => `<rect x="${X(x)}" y="${Y(y)}" width="${b * S}" height="${h * S}" fill="${iso}" stroke="#1d1a2f" stroke-width="2.4"/>`;
+    let prikk = ""; for (let i = 0; i < 90; i++) prikk += `<circle cx="${rd(X((i * 37) % 69 + .5))}" cy="${rd(Y((i * 53) % 79 + .5))}" r="1.6" fill="#dfe3e8"/>`;
+    const net = `M${X(20)} ${Y(0)}H${X(50)}V${Y(20)}H${X(70)}V${Y(40)}H${X(50)}V${Y(80)}H${X(20)}V${Y(40)}H${X(0)}V${Y(20)}H${X(20)}z`;
+    return svg(B, H, `<defs><clipPath id="m5bord"><rect width="${B}" height="${H}" rx="12"/></clipPath><clipPath id="m5net"><path d="${net}"/></clipPath></defs><g clip-path="url(#m5bord)"><rect width="${B}" height="${H}" fill="#c99a68"/>` + [60, 128, 196, 262, 318].map((y, i) => `<path d="M0 ${y}q160 ${i % 2 ? 10 : -10} 320 0t320 0" fill="none" stroke="#b07f4e" stroke-width="2"/>`).join("") + `<path d="${net}" fill="#7a5a3a" opacity=".35" transform="translate(6 7)"/><path d="${net}" fill="${iso}"/><g clip-path="url(#m5net)">${prikk}</g><path d="${net}" fill="none" stroke="#1d1a2f" stroke-width="2.6"/><path d="M${X(20)} ${Y(20)}H${X(50)}M${X(20)} ${Y(40)}H${X(50)}M${X(20)} ${Y(60)}H${X(50)}M${X(20)} ${Y(20)}V${Y(40)}M${X(50)} ${Y(20)}V${Y(40)}" stroke="#2f7ad8" stroke-width="2.4" stroke-dasharray="8 6"/>` + TX(X(35), Y(-3), "30 cm", { s: 17, v: 800, f: "#1d1a2f" }) + TX(X(60), Y(17), "20 cm", { s: 17, v: 800, f: "#1d1a2f" }) + TX(X(55), Y(53), "20 cm", { s: 17, v: 800, f: "#1d1a2f", a: "start" })
+      /* gradskive */ + `<g transform="translate(118 250) rotate(-12)"><path d="M-92 0A92 92 0 0 1 92 0z" fill="#bfe3f7" fill-opacity=".85" stroke="#1d1a2f" stroke-width="2.4"/>${Array.from({ length: 19 }, (_, i) => { const a = i * Math.PI / 18, r = i % 3 ? 82 : 74; return `<path d="M${rd(92 * Math.cos(a))} ${rd(-92 * Math.sin(a))}L${rd(r * Math.cos(a))} ${rd(-r * Math.sin(a))}" stroke="#1d1a2f" stroke-width="1.8"/>`; }).join("")}<path d="M-30 0A30 30 0 0 1 30 0" fill="none" stroke="#1d1a2f" stroke-width="1.8"/><circle r="3" fill="#1d1a2f"/></g>`
+      /* linjal */ + `<g transform="translate(470 296) rotate(-7)"><rect x="-4" y="0" width="164" height="26" fill="#f2c94c" stroke="#1d1a2f" stroke-width="2.4"/>${Array.from({ length: 16 }, (_, i) => `<path d="M${6 + i * 10} 0v${i % 5 ? 7 : 13}" stroke="#1d1a2f" stroke-width="1.6"/>`).join("")}</g>`
+      /* kniv */ + `<g transform="translate(520 92) rotate(38)"><path d="M0 -7h70q12 0 12 7t-12 7H0z" fill="#d8452f" stroke="#1d1a2f" stroke-width="2.4"/><path d="M0 -6H-30L-16 7H0z" fill="#d9dde6" stroke="#1d1a2f" stroke-width="2"/><rect x="24" y="-3" width="22" height="6" rx="3" fill="#1d1a2f"/></g>`
+      /* tape */ + `<circle cx="572" cy="226" r="34" fill="#8a8fa3" stroke="#1d1a2f" stroke-width="2.6"/><circle cx="572" cy="226" r="19" fill="#c99a68" stroke="#1d1a2f" stroke-width="2.4"/><path d="M572 260H628" stroke="#1d1a2f" stroke-width="7"/><path d="M572 260H640" stroke="#8a8fa3" stroke-width="3.4"/>`
+      /* blyant */ + `<g transform="translate(64 66) rotate(20)"><path d="M0 -6h86v12H0z" fill="#2f9e57" stroke="#1d1a2f" stroke-width="2.2"/><path d="M0 -6L-18 0L0 6z" fill="#f0d2a8" stroke="#1d1a2f" stroke-width="2" stroke-linejoin="round"/><path d="M-12 -2L-18 0L-12 2z" fill="#1d1a2f"/></g></g>`, "Et arbeidsbord sett ovenfra. Midt på ligger boksen skåret ut i ett flatt stykke isopor: fire rektangler under hverandre og et kvadrat på hver side. Rundt ligger gradskive, linjal, kniv, tape og blyant.", 640); })(),
+  laer: ["Måle, tegne og regne ut vinkler i grader", "Finne omkrets og areal av figurer som er satt sammen av rektangler", "Velge riktig enhet og gjøre om mellom enheter"],
+  inn: [
+    logg("Loggbok, 25 dager igjen", `I dag skar vi isopor. Tuva hadde tegnet boksen brettet ut, så vi bare kunne skjære, brette og teipe. Se bildet over.
+
+Det gikk nesten bra. Da vi teipet sammen den siste kanten, var det en sprekk i hjørnet som jeg kunne stikke en finger inn i. Der oppe er det minus 57 grader.
+
+Tuva la gradskiva inntil hjørnet. «Femogåtti,» sa hun. «Det skulle vært nitti. Fem grader feil er alt som skal til.» Så gikk hun for å se om det var nok isopor igjen til en ny.`, "Skrevet av Johanne")
+  ],
+  del: [
+  { navn: "Vinkler i grader", ferd: ["m5-vinkler"], antall: 1, inn: [
+    `Still deg opp og snu deg helt rundt. Du har snudd deg **360 grader**, og vi skriver 360°. En snøbrettkjører som gjør en «three-sixty», har gjort akkurat det. Snur du deg halvveis, er det 180°, og en kvart runde er 90°.
+
+En **vinkel** forteller hvor mye noe er snudd. Tenk deg at de to strekene begynte oppå hverandre, og at den ene har svingt ut:`,
+    { rad: [[40, "**Spiss:** mindre enn 90°"], [90, "**Rett:** akkurat 90°, som hjørnet på et ark"], [135, "**Stump:** mellom 90° og 180°"]].map(([v, t]) => ({ f: vinkel(v, { b: 190, o: v > 90 ? [88, 104] : [36, 104], l: 92 }), t })) },
+    { feil: "«Vinkel B er størst, for strekene er lengst.»", rett: "Begge vinklene er 40°. Strekene kan være så lange du vil. Det er bare **åpningen** mellom dem som teller, altså hvor mye den ene er snudd.", f: svg(400, 150, `<g transform="translate(0 20)">${F.linje(20, 100, 90, 100, { b: 3.4 })}${F.linje(20, 100, 20 + 70 * Math.cos(40 * Math.PI / 180), 100 - 70 * Math.sin(40 * Math.PI / 180), { b: 3.4 })}${TX(24, 40, "A", { s: 18 })}</g><g transform="translate(150 20)">${F.linje(20, 100, 230, 100, { b: 3.4 })}${F.linje(20, 100, 20 + 170 * Math.cos(40 * Math.PI / 180), 100 - 170 * Math.sin(40 * Math.PI / 180), { b: 3.4 })}${TX(24, 40, "B", { s: 18 })}</g>`, "To like store vinkler. A har korte streker, og B har lange.", 400) },
+    `### Slik måler du
+
+1. Legg midten av gradskiva på spissen av vinkelen (**toppunktet**).
+2. Legg nullstreken langs det ene benet.
+3. Følg skiva fra **0** og oppover til det andre benet. Les av.
+
+Gradskiva har to tallrekker, for du kan begynne fra begge sider. Følg alltid den rekka som starter på 0 ved benet ditt.`,
+    { eks: "Hvor stor er vinkelen?", f: gradskive(50), los: ["Det nederste benet ligger mot høyre. Der er 0 i den ytterste rekka.", "Følg den ytterste rekka oppover: 10, 20, 30, 40, 50.", "**50°**", "Sjekk: Vinkelen er spiss, så 130 (det blå tallet) kan ikke være riktig."] },
+    { regel: "**Se før du leser av.** Er vinkelen spiss, er svaret mindre enn 90°. Er den stump, er det mer. Da velger du aldri feil tallrekke.", navn: "Spiss eller stump først" },
+    `### Vinkler du kan regne ut
+
+Noen vinkler trenger du ikke måle.`,
+    { eks: "Fallskjermen har åtte like felt. Hvor stor er vinkelen i spissen på hvert felt?", f: BOKER["matte-5"].hent().skjermOver(["oransje", "", "", "", "", "", "", ""], { s: 150 }), los: ["Rundt midten er det en hel runde, 360°.", "360 : 8 = **45°**", "Tuva tegner feltene med en mal på 45°. Da passer de sammen uten hull."] },
+    { eks: "De to vinklene ligger på en rett linje. Den ene er 130°. Hvor stor er den andre?", f: svg(360, 130, F.linje(20, 108, 340, 108, { b: 3.4 }) + F.linje(180, 108, 180 + 118 * Math.cos(50 * Math.PI / 180), 108 - 118 * Math.sin(50 * Math.PI / 180), { b: 3.4 }) + P(`M150 108A30 30 0 0 1 ${rd(180 + 30 * Math.cos(50 * Math.PI / 180))} ${rd(108 - 30 * Math.sin(50 * Math.PI / 180))}`, "none", { k: "oransje", w: 2.6 }) + P(`M224 108A44 44 0 0 0 ${rd(180 + 44 * Math.cos(50 * Math.PI / 180))} ${rd(108 - 44 * Math.sin(50 * Math.PI / 180))}`, "none", { k: "bla", w: 2.6 }) + TX(146, 72, "130°", { f: "oransje", s: 17 }) + TX(248, 88, "?", { f: "bla", s: 18 }), "En rett linje med en strek ut fra midten. Vinkelen til venstre er 130 grader, og den til høyre har spørsmålstegn.", 350), los: ["En rett linje er en halv runde: 180°.", "180 − 130 = **50°**"] },
+    { visste: "Hvorfor 360 og ikke 100? Vi har arvet tallet fra babylonerne, som bodde der Irak ligger nå. De regnet med 60 som grunntall. Derfor har også timen 60 minutter og minuttet 60 sekunder. 360 er et praktisk tall, for det kan deles likt på nesten alt: 2, 3, 4, 5, 6, 8, 9, 10 og 12." },
+    { gjor: `Du kan lage en gradskive uten å måle noe.
+
+1. Klipp ut en sirkel. Tegn gjerne rundt en skål.
+2. Brett den på midten: 180°. Brett en gang til: 90°.
+3. Brett en gang til. Hvor stor er spissen nå? Og én gang til?
+4. Brett ut, og skriv gradene på alle brettene, fra 0° til 360°.
+
+Bruk den til å måle fem vinkler i rommet du er i: ei halvåpen dør, en saks som er åpen, taket på et dukkehus. Mål etterpå med en vanlig gradskive. Hvor langt unna var du?`, navn: "Brett en gradskive" },
+    { tenk: "Hvor stor er vinkelen mellom viserne når klokka er 3? Når den er 5? Og, litt verre, når den er halv 4?", svar: "Mellom to tall på klokka er det 360 : 12 = 30°. Klokka 3 er det 90°, og klokka 5 er det 150°. Klokka halv 4 peker den lange på 6 og den korte midt mellom 3 og 4. Det er to og et halvt hopp: 75°." }
+  ], oppg: [
+    O(1, "Er vinkelen spiss, rett eller stump? a) 35° b) 100° c) 90° d) 179° e) 89°", "Spiss: a, e. Rett: c. Stump: b, d."),
+    O(1, "Hvor stor er vinkelen?", "110°", { f: gradskive(110) }),
+    O(2, "Hvor mange grader har du snudd deg? a) en halv runde b) tre kvarte runder c) to hele runder d) en tredels runde", "a) 180° b) 270° c) 720° d) 120°"),
+    O(2, "Tegn vinklene med linjal og gradskive. Skriv ved siden av om de er spisse, rette eller stumpe. a) 30° b) 145° c) 75° d) 90°", "a) spiss b) stump c) spiss d) rett. La en annen måle etter."),
+    O(3, "a) En pai deles i ni like stykker. Hvor stor er vinkelen i spissen? b) Et kakestykke har en spiss på 60°. Hvor mange slike blir det av hele kaka? c) Tre vinkler ligger på en rett linje. To av dem er 40° og 75°. Hvor stor er den tredje?", "a) 40° b) 6 c) 65°"),
+    O(4, "Du står og ser mot nord. a) Du snur deg 90° til høyre, så 180°, og så 90° til venstre. Hvilken vei ser du? b) Du snur deg 45° til høyre fem ganger. Hvilken vei ser du?", "a) Sør (øst, så vest, så sør) b) 225° til høyre: sørvest"),
+    O(5, "Idris retter kameraet rett ut, mot horisonten (0°). Han vil ha bilder der det peker 0°, 15°, 30° og så videre nedover, helt til det peker rett ned. a) Hvor mange bilder blir det? b) Han vil heller ha akkurat fem bilder med like stor vinkel mellom dem, fra rett ut til rett ned. Hvor stor blir vinkelen?", "a) 0, 15, 30, 45, 60, 75 og 90: sju bilder b) Fem bilder har fire mellomrom: 90 : 4 = 22,5°")
+  ] },
+
+  { navn: "Omkrets og areal av sammensatte figurer", ferd: ["m5-sammensatt"], antall: 1, inn: [
+    `Tape går *rundt* kanten av en isoporplate. Maling går *utover* flaten. Det er to forskjellige spørsmål, og de har hver sin enhet:`,
+    { rad: [{ f: grunnriss([[0, 0], [5, 0], [5, 3], [0, 3]], { s: 26, ruter: false, maal: [[2.5, -.5, "5 cm"], [5.95, 1.5, "3 cm"]], fyll: "graa", alt: "Et rektangel på 5 ganger 3 cm med tykk kant" }), t: "**Omkrets:** 5 + 3 + 5 + 3 = 16 cm. Så langt er det rundt." }, { f: grunnriss([[0, 0], [5, 0], [5, 3], [0, 3]], { s: 26, maal: [[2.5, -.5, "5 cm"], [5.95, 1.5, "3 cm"]], alt: "Det samme rektanglet delt i 15 ruter" }), t: "**Areal:** 5 · 3 = 15 cm². Så mange ruter får plass." }] },
+    `Hvorfor ganger vi? Fordi rutene ligger i 3 rader med 5 i hver. Én slik rute, 1 cm på hver side, heter en **kvadratcentimeter**, cm².
+
+### Når det mangler et hjørne
+
+Nesten ingen ting i virkeligheten er rene rektangler. Et rom har et skap i hjørnet, og en hage har et skur. Men kan du rektangler, kan du mye. Denne plata er 10 cm bred og 8 cm høy, og det er skåret ut et hakk på 6 · 3 cm:`,
+    { f: grunnriss([[0, 0], [4, 0], [4, 3], [10, 3], [10, 8], [0, 8]], { s: 24, ruter: false, maal: [[2, -.5, "?", "rod"], [5.05, 1.5, "3 cm"], [7, 2.45, "6 cm"], [10.6, 5.5, "?", "rod"], [5, 8.6, "10 cm"], [-1, 4, "8 cm"]], alt: "En L-figur: 10 cm nederst, 8 cm på venstre side, et hakk på 6 ganger 3 cm øverst til høyre. To sider er merket med spørsmålstegn.", luft: 48 }), t: "To sider mangler tall. Dem finner vi først." },
+    { eks: "Finn de to sidene som mangler, og omkretsen.", los: ["Toppen: Hele bredden er 10 cm, og hakket tar 6 av dem. 10 − 6 = **4 cm**.", "Høyre side: Hele høyden er 8 cm, og hakket tar 3. 8 − 3 = **5 cm**.", "Gå rundt kanten fra ett hjørne til du er tilbake: 4 + 3 + 6 + 5 + 10 + 8 = **36 cm**.", "Tell: Seks hjørner, altså seks sider. Vi har tatt med seks tall."] },
+    { feil: "Omkretsen er 10 + 8 + 3 + 6 = 27 cm.", rett: "Bare sidene som *sto* på tegningen, er tatt med. De to andre finnes også. Sett fingeren på et hjørne og gå hele runden." },
+    `### Areal på to måter`,
+    { rad: [{ f: grunnriss([[0, 0], [4, 0], [4, 3], [10, 3], [10, 8], [0, 8]], { s: 19, ruter: false, deler: [[0, 0, 4, 3, "oransje"], [0, 3, 10, 5, "bla"]], strek: [[0, 3, 4, 3]], maal: [[2, 1.5, "4 · 3"], [5, 5.5, "10 · 5"]], alt: "L-figuren delt i to rektangler, 4 ganger 3 og 10 ganger 5" }), t: "**Del opp og legg sammen:** 12 + 50 = 62 cm²" }, { f: grunnriss([[0, 0], [4, 0], [4, 3], [10, 3], [10, 8], [0, 8]], { s: 19, ruter: false, strek: [[4, 0, 10, 0], [10, 0, 10, 3]], maal: [[7, 1.4, "6 · 3", "rod"], [4, 5.5, "10 · 8"]], alt: "L-figuren med hakket tegnet inn, så det blir et stort rektangel" }), t: "**Stort minus hakk:** 80 − 18 = 62 cm²" }] },
+    `Regn alltid med begge når du har tid. Får du samme svar på to ulike måter, er det nesten sikkert riktig.`,
+    { tenk: "Omkretsen av L-figuren er 36 cm. Hva er omkretsen av det store rektangelet på 10 cm · 8 cm, før hakket ble skåret ut? Hvorfor blir det slik?", svar: "Også 36 cm. Sidene i hakket er like lange som de bitene som ble borte, de er bare flyttet innover. Arealet blir mindre, men omkretsen er den samme. (Et hakk midt på en side gjør derimot omkretsen større.)" },
+    { gjor: `Bruk ruteark. En figur skal ha **fem hele ruter**, og rutene må henge sammen side mot side. (Bare hjørne mot hjørne teller ikke.)
+
+Hvor mange forskjellige klarer du å lage? To figurer er like hvis den ene kan snus eller vendes så den passer oppå den andre.
+
+Alle har areal 5. Hva med omkretsen? Én av figurene skiller seg ut. Hvilken, og hvorfor?
+
+Klipp dem ut til slutt, og prøv å legge noen av dem sammen til et rektangel.`, navn: "Fem ruter" },
+    { eks: "Boksen skal skjæres ut i ett stykke, som på bildet først i kapitlet. Hvor mye isopor er det i den?", f: grunnriss([[2, 0], [5, 0], [5, 2], [7, 2], [7, 4], [5, 4], [5, 8], [2, 8], [2, 4], [0, 4], [0, 2], [2, 2]], { s: 26, ruter: false, deler: [[2, 0, 3, 2, "bla"], [2, 2, 3, 2, "bla"], [2, 4, 3, 2, "bla"], [2, 6, 3, 2, "bla"], [0, 2, 2, 2, "oransje"], [5, 2, 2, 2, "oransje"]], strek: [[2, 2, 5, 2], [2, 4, 5, 4], [2, 6, 5, 6], [2, 2, 2, 4], [5, 2, 5, 4]], maal: [[3.5, -.45, "30 cm"], [6.05, 1.5, "20 cm"], [6.05, 5, "20 cm"], [3.5, 1, "600"], [3.5, 3, "600"], [3.5, 5, "600"], [3.5, 7, "600"], [1, 3, "400"], [6, 3, "400"]], alt: "Boksen brettet ut: fire rektangler på 30 ganger 20 cm og to kvadrater på 20 ganger 20 cm" }), los: ["Figuren er satt sammen av seks deler. Fire av dem er 30 · 20 = 600 cm².", "To er 20 · 20 = 400 cm².", "4 · 600 + 2 · 400 = 2400 + 800 = **3200 cm²**"] },
+    { eks: "Du har 24 meter gjerde og vil lage en firkantet innhegning til kaninene. Hvordan får de størst plass?", f: F.tabell([["Sider", "Omkrets", "Areal"], ["11 m og 1 m", "24 m", "11 m²"], ["10 m og 2 m", "24 m", "20 m²"], ["9 m og 3 m", "24 m", "27 m²"], ["8 m og 4 m", "24 m", "32 m²"], ["7 m og 5 m", "24 m", "35 m²"], ["6 m og 6 m", "24 m", "36 m²"]]), los: ["To sider til sammen må være 12 m, for det er halve omkretsen.", "Sett opp alle mulighetene, og regn ut arealet.", "**Kvadratet** gir mest: 36 m². Den lange, smale gir bare 11 m² med like mye gjerde."] },
+    { tenk: "Fallskjermen er en sirkel, og den er 120 cm tvers over. På tegningen er hver rute 10 cm på hver side. Hvor stort areal har den, omtrent? Finn en lur måte å telle på.", f: svg(260, 262, (() => { let u = ""; const s = 20, o = 10; for (let i = 0; i <= 12; i++) u += `<path d="M${o + i * s} ${o}V${o + 12 * s}M${o} ${o + i * s}H${o + 12 * s}" stroke="var(--ink)" stroke-width="1" opacity=".45"/>`; return C(o + 6 * s, o + 6 * s, 6 * s, "oransje", { o: .4, w: 3 }) + u; })(), "En sirkel som akkurat får plass i et rutenett på 12 ganger 12 ruter", 270), svar: "Tell hele ruter i en firedel: 22. De delte rutene der er 11, og de er omtrent halve: 5,5. En firedel er altså ca. 27,5 ruter, og hele sirkelen ca. 110. Hver rute er 10 · 10 = 100 cm², så det blir omtrent 11 000 cm². (Det nøyaktige svaret er litt over 11 300.)" }
+  ], oppg: [
+    O(1, "Finn omkretsen og arealet av rektanglene. a) 7 cm og 4 cm b) 10 m og 6 m c) 9 cm og 9 cm", "a) 22 cm og 28 cm² b) 32 m og 60 m² c) 36 cm og 81 cm²"),
+    O(1, "Omkrets eller areal? Hva må du finne når du skal gjøre dette? a) kjøpe gulvbelegg b) sette list rundt gulvet c) løpe rundt en fotballbane d) så gress på fotballbanen", "Omkrets: b og c. Areal: a og d."),
+    O(2, "Hver rute er 1 cm². Finn arealet og omkretsen av figuren.", "Areal 20 cm², omkrets 22 cm", { f: grunnriss([[0, 0], [3, 0], [3, 2], [7, 2], [7, 4], [0, 4]], { s: 26, alt: "En L-figur på rutenett. Den er 7 ruter bred nederst, 4 ruter høy til venstre, 3 ruter bred øverst og 2 ruter høy til høyre." }) }),
+    O(3, "Se på figuren. a) Finn sidene som mangler. b) Finn omkretsen. c) Finn arealet, gjerne på to måter.", "a) Øverst er det 12 − 7 = 5 cm, og til høyre 9 − 4 = 5 cm. b) 42 cm c) 5 · 4 + 12 · 5 = 80 cm², eller 108 − 28 = 80 cm²", { f: grunnriss([[0, 0], [5, 0], [5, 4], [12, 4], [12, 9], [0, 9]], { s: 18, ruter: false, luft: 48, maal: [[2.5, -.6, "?", "rod"], [6.4, 2, "4 cm"], [8.5, 3.2, "7 cm"], [12.8, 6.5, "?", "rod"], [6, 9.8, "12 cm"], [-1.4, 4.5, "9 cm"]], alt: "En L-figur, 12 cm bred nederst og 9 cm høy til venstre. Hakket øverst til høyre er 7 cm bredt og 4 cm høyt." }) }),
+    O(3, "Et klasserom er 9 m langt og 7 m bredt. En scene på 3 m · 2 m står i det ene hjørnet. Resten av gulvet skal ha nytt belegg. a) Hvor mange kvadratmeter er det? b) Belegget koster 200 kr per kvadratmeter. Hva blir prisen?", "a) 63 − 6 = 57 m² b) 11 400 kr"),
+    O(4, "Tegn to figurer som begge har areal 12 ruter, men der den ene har mye større omkrets enn den andre. Skriv omkretsen på.", "For eksempel 3 · 4 (omkrets 14) og 1 · 12 (omkrets 26)."),
+    O(4, "Finn feilen. «En L-figur er delt i to rektangler. Omkretsen av det ene er 14 cm og av det andre 20 cm. Da er omkretsen av hele figuren 34 cm.»", "Streken der figuren ble delt, er regnet med to ganger, og den er ikke en del av kanten. Arealer kan legges sammen, men ikke omkretser."),
+    O(5, "Et bilde på 20 cm · 30 cm skal ha en ramme av papp som er 5 cm bred på alle kanter. a) Hvor stor blir hele rammen utvendig? b) Hvor mange kvadratcentimeter papp er det i den?", "a) 30 cm · 40 cm b) 1200 − 600 = 600 cm²")
+  ] },
+
+  { navn: "Fra stor til liten enhet", ferd: ["m5-maaleenheter"], antall: 1, inn: [
+    `«Boksen er 300 lang,» sier Sander. 300 hva? Han mener millimeter. Tuva tror han mener centimeter og ser for seg en boks på størrelse med en bil. **Et mål uten enhet er ikke et mål.**
+
+Navnene på enhetene er bygd som lego. Den siste delen sier hva vi måler, og den første sier hvor mye av det:`,
+    { tab: [["Forstavelse", "Betyr", "Lengde", "Vekt", "Væske"], ["kilo (k)", "tusen", "1 km = 1000 m", "1 kg = 1000 g", ""], ["desi (d)", "tidel", "1 dm = 0,1 m", "", "1 dl = 0,1 L"], ["centi (c)", "hundredel", "1 cm = 0,01 m", "", "1 cl = 0,01 L"], ["milli (m)", "tusendel", "1 mm = 0,001 m", "1 mg = 0,001 g", "1 ml = 0,001 L"]], t: "Lær fire ord, så kan du alle. Meter, gram og liter er grunnenhetene." },
+    `### Trappa
+
+Det er alltid 10 mellom ett trinn og det neste:`,
+    { f: svg(460, 178, ["m", "dm", "cm", "mm"].map((t, i) => { const x = 40 + i * 95, y = 34 + i * 32; return P(`M${x} ${y}h95v32`, "none", { w: 3.4 }) + TX(x + 47, y - 8, t, { s: 20 }) + (i < 3 ? P(`M${x + 66} ${y - 20}q34 -2 40 32`, "none", { k: "bla", w: 2.6 }) + P(`M${x + 100} ${y + 4}l6 9l6 -9`, "none", { k: "bla", w: 2.6 }) + TX(x + 122, y - 4, "· 10", { s: 14, f: "bla" }) : ""); }).join("") + P("M40 34V162H420V130", "none", { w: 3.4 }) + TX(150, 140, "opp: del på 10", { s: 15, f: "rod" }), "En trapp med fire trinn nedover: m, dm, cm og mm. Ned et trinn ganger du med 10, opp et trinn deler du på 10.", 440), t: "Ned til en **mindre** enhet: gang. Opp til en **større** enhet: del." },
+    `Hvorfor *ganger* vi når enheten blir *mindre*? Fordi det trengs flere av de små. Du kan fylle en bøtte med tre bøtter vann eller med tretti kopper. Det er like mye vann.`,
+    { eks: "Hvor mange cm er 3 m og 45 cm?", los: ["Fra m til cm er det to trinn ned: · 10 · 10, altså · 100.", "3 · 100 = 300. Legg til de 45: **345 cm**.", "Med desimaltall er det 3,45 m. Hundredelene er centimeterne."] },
+    { eks: "Hvor mange km er 4500 m?", los: ["Kilo betyr tusen, og vi går opp til en større enhet. Vi deler på 1000.", "4500 : 1000 = **4,5 km**", "Sjekk: Det skal bli *færre* av de store. 4,5 er færre enn 4500. Bra."] },
+    { eks: "En pose mel veier 1,5 kg. Du bruker 350 g. Hvor mye er igjen?", los: ["Vi kan ikke trekke gram fra kilo. Gjør om, så begge har samme enhet: 1,5 kg = 1500 g.", "1500 − 350 = **1150 g**, altså 1,15 kg."] },
+    { feil: "2 km = 0,002 m. «Jeg delte på 1000.»", rett: "Det er to kilometer til butikken. Er det to *tusendels* meter, er den nærmere enn tykkelsen på en mynt. Meter er mindre, så det må bli **flere**: 2 · 1000 = **2000 m**." },
+    `### Tid er annerledes
+
+Tida følger ikke titrappa. En time har 60 minutter, og et minutt har 60 sekunder. Derfor er 1,5 time ikke 1 time og 50 minutter. Det er en og en *halv* time: 1 time og **30** minutter. Mer om det i kapittel 11.`,
+    { visste: "I 1999 mistet NASA en romsonde til flere hundre millioner kroner på grunn av en enhet. Mars Climate Orbiter skulle gå i bane rundt Mars. Ett lag hadde regnet kraft i den engelske enheten *pund*, og et annet trodde tallene var i *newton*. Ingen oppdaget det. Sonden kom altfor nær planeten og gikk tapt." },
+    { gjor: `To eller flere spiller. Dere trenger målebånd og kjøkkenvekt.
+
+1. En velger en ting i rommet og sier hva som skal måles: lengde, høyde eller vekt.
+2. Alle skriver et anslag **med enhet**.
+3. Mål. Den som var nærmest, får 1 poeng. Den som glemte enheten, får ikke være med i runden.
+
+Spill til 5. Blir du bedre etter hvert? Finn deg noen faste merker å sammenligne med. En dør er omtrent 2 meter høy, og en melkekartong på en liter veier omtrent en kilo.`, navn: "Gjett målet" },
+    { tenk: "En kvadratmeter er et kvadrat med sider på 1 m. Hvor mange kvadratcentimeter er det? Mange svarer 100. Hva har de glemt?", svar: "Hver side er 100 cm, så det er 100 rader med 100 ruter: 100 · 100 = 10 000 cm². De som svarer 100, har bare regnet med én rad." },
+    { tenk: "**Sjekkpunkt 7.** Dette er alt laget har igjen av isopor. a) Hvor stort areal har plata? b) En ny boks trenger 3200 cm². Er det nok? c) Boksen trenger fire biter på 30 · 20 cm og to biter på 20 · 20 cm. Kan alle seks skjæres ut av denne plata? Tegn!", f: grunnriss([[0, 0], [6, 0], [6, 3], [10, 3], [10, 5], [0, 5]], { s: 32, ruter: false, luft: 52, fyll: "graa", maal: [[3, -.35, "60 cm"], [6.75, 1.5, "30 cm"], [8, 2.7, "40 cm"], [5, 5.5, "100 cm"], [-.85, 2.5, "50 cm"]], alt: "En L-formet isoporplate: 100 cm nederst, 50 cm høy til venstre, 60 cm øverst. Hakket er 40 cm bredt og 30 cm høyt." }), svar: `a) 100 · 50 − 40 · 30 = 5000 − 1200 = 3800 cm². b) Ja, 600 cm² mer enn nok. c) Ja, for eksempel slik. Nederst er det en stripe på 100 · 20: to lange og to korte biter. Øverst er det 60 · 30 igjen, og der er det plass til tre til når de står på høykant. Laget trenger bare to av dem.` }
+  ], oppg: [
+    O(1, "Hvilken enhet passer? a) avstanden fra Oslo til Bergen b) tykkelsen på en bok c) vekta av en sykkel d) saft i et glass", "a) km b) mm (eller cm) c) kg d) dl"),
+    O(1, "Gjør om. a) 5 m = ___ cm b) 3 km = ___ m c) 2 L = ___ dl d) 4 kg = ___ g", "a) 500 b) 3000 c) 20 d) 4000"),
+    O(2, "Gjør om. a) 70 mm = ___ cm b) 800 cm = ___ m c) 45 dl = ___ L d) 2500 g = ___ kg", "a) 7 b) 8 c) 4,5 d) 2,5"),
+    O(3, "Sett inn <, > eller =. a) 1,2 m ___ 130 cm b) 0,5 L ___ 5 dl c) 3 kg ___ 2900 g d) 4 cm 5 mm ___ 54 mm", "a) < b) = c) > d) <"),
+    O(3, "En flaske har 1,5 L vann. Hvor mange glass på 2 dl kan du fylle, og hvor mye blir igjen?", "1,5 L er 15 dl. 15 : 2 = 7 rest 1. Sju glass, og 1 dl igjen."),
+    O(4, "Finn feilen, og rett den. a) 6 L = 0,6 dl b) 350 m = 3,5 km c) 1,25 timer = 1 time og 25 minutter", "a) 60 dl. Desiliter er mindre, så det må bli flere. b) 0,35 km. Det skal deles på 1000. c) 1 time og 15 minutter. 0,25 er en firedel av 60."),
+    O(5, "Fuglekongen stiger 300 meter i minuttet. a) Hvor mange meter er det i sekundet? b) Hvor mange kilometer i timen er det? c) Tenk deg at den fortsatte i samme fart til verdensrommet, 100 km opp. Hvor lang tid ville det ta?", "a) 5 m b) 300 · 60 = 18 000 m, altså 18 km c) 100 000 : 300 er litt over 333 minutter, omtrent 5 og en halv time")
+  ] }
+  ],
+  sam: [
+    "Vinkler måles i grader. Hel runde 360°, rett linje 180°, rett vinkel 90°.",
+    "**Spiss** er under 90°, og **stump** er mellom 90° og 180°. Sjekk det før du leser av gradskiva.",
+    "**Omkrets** er veien rundt (cm). **Areal** er flaten (cm²).",
+    "Sammensatte figurer: Finn sidene som mangler. Del i rektangler, eller regn stort minus hakk.",
+    "Ned til en mindre enhet: gang. Opp til en større: del. Kilo = 1000, desi = tidel, centi = hundredel, milli = tusendel.",
+    "Gjør om til samme enhet **før** du plusser, trekker fra eller sammenligner."
+  ] }
+])];
+}

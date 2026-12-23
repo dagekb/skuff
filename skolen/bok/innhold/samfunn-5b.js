@@ -5,7 +5,7 @@ const V = BOKER["samfunn-5"].v, G = "var(--ink)";
 // Tidstrappa: 24 trinn på 500 år, fra i dag og ned til de første bøndene
 V.tidstrapp = () => {
   const X = n => 34 + n * 22, Y = n => 66 + n * 10.5; let d = `M${X(0) - 26} ${Y(0)}H${X(1) - 11}`; for (let n = 1; n <= 24; n++) d += `V${rd(Y(n))}H${n === 24 ? 594 : X(n + 1) - 11}`;
-  const L = [[0, "i dag", 26, "rod", "start", -14], [2, "vikinger", 50, "oransje", "start", 0], [4, "Romerriket", 72, "oransje", "start", 0], [9, "pyramidene", 98, "lilla", "start", 0], [11, "skriften", 124, "lilla", "start", 0], [12, "åkrer i Norge", 148, "gronn", "start", 0], [24, "de første bøndene", 252, "gronn", "end", 14]];
+  const L = [[0, "i dag", 26, "rod", "start", -14], [2, "vikinger", 50, "oransje", "start", 0], [4, "Romerriket", 72, "oransje", "start", 0], [9, "pyramidene", 98, "lilla", "start", 0], [11, "skriften", 124, "lilla", "start", 0], [12, "åkrer i Norge", 148, "gronn", "start", 0], [24, "de første bøndene", 196, "gronn", "end", 14]];
   return F.svg(600, 352, `<path d="${d}V348H${X(0) - 26}Z" fill="${FARGE.brun}" opacity=".3"/><path d="${d}" fill="none" stroke="${G}" stroke-width="2.500"/>` + L.map(([n, t, y, f, a, dx]) => `<path d="M${X(n)} ${rd(Y(n) - 3)}V${y + 5}" stroke="${FARGE[f]}" stroke-width="2.500"/><circle cx="${X(n)}" cy="${rd(Y(n))}" r="6" fill="${FARGE[f]}" stroke="var(--kort)" stroke-width="2"/>` + F.tx(X(n) + dx, y, (n ? n + ". trinn: " : "Øverst: ") + t, { s: 15, f, a })).join("") + F.tx(130, 326, "Hvert trinn er 500 år", { s: 16 }), { maks: 580, alt: "En trapp med 24 trinn. Øverst er i dag. Nedover kommer vikinger, Romerriket, pyramidene, skriften, åkrer i Norge og nederst de første bøndene." });
 };
 // Tallinje rundt år 1: det finnes ikke noe år 0
@@ -170,3 +170,161 @@ BOKER["samfunn-5"].mer = [...(BOKER["samfunn-5"].mer || []), () => [
     "Saken så langt: åtte bevis. Øya og arket er trolig laget mellom 2002 og 2009."
   ]
 },
+
+/* ==================== 3 DE FØRSTE BØNDENE OG BYENE ==================== */
+{
+  navn: "De første bøndene og byene",
+  laer: ["Forklare hvordan jordbruket forandret livet til folk, på godt og vondt", "Fortelle hvorfor de første byene vokste fram ved elver", "Fortelle om skrift, lover og arbeid i Mesopotamia og Egypt", "Lese og skrive tall med egyptiske tegn"],
+  inn: [
+    `«Bevis ni,» sier Oskar. «Potetene.»
+
+    Han har lest på arket igjen. *Allerede i steinalderen, rundt 4000 f.Kr., dyrket bøndene på Sennif poteter og mais.*
+
+    «Hva er galt med det?» spør Jakub. «Folk dyrket jo jorda i steinalderen.»
+
+    Det har han rett i. Men hva dyrket de? Og hvorfor begynte noen å dyrke jorda i det hele tatt? For å svare må vi langt ned i tidstrappa, til trinn 24.`
+  ],
+  del: [
+  /* ---------- 3A ---------- */
+  { navn: "Fra jakt til jordbruk", ferd: ["sf5-jordbruk"], km: "KM14685", inn: [
+    `I nesten hele historien har alle mennesker vært **jegere og sankere**. De jaktet, fisket og samlet røtter, nøtter, egg og bær. Når det ble lite mat ett sted, gikk de videre. De eide bare det de klarte å bære.
+
+    De var ikke dumme eller hjelpeløse. Barna lærte tidlig å kjenne igjen planter, følge spor og lage redskaper. De hadde også et husdyr lenge før de ble bønder: **hunden**.
+
+    ### Noen begynner å så
+    For rundt 12 000 år siden var siste istid slutt, og klimaet ble mildere. I **Den fruktbare halvmånen** i Midtøsten vokste det vill hvete og ville linser. Folk samlet frøene. Så begynte noen å legge litt til side og så det med vilje.
+
+    År etter år sådde de frø fra de beste plantene, og sakte forandret plantene seg. Slik ble det med dyrene også: De villeste geitene ble spist først, og de roligste fikk unger. Etter mange generasjoner var de husdyr.`,
+    { f: F.kart("verden", { d: -1, punkt: [["hvete, sau, geit", 34, 41, "rod", "v"], ["ris, soya", 32, 112, "gronn", "h"], ["mais, gresskar", 19, -99, "oransje", "h"], ["poteter, lama", -14, -72, "lilla", "v"], ["kaffe", 8, 38, "bla", "v"], ["bananer, sukkerrør", -6, 144, "rosa", "v"]] }), t: "Jordbruket ble funnet opp mange steder, uten at folk visste om hverandre." },
+    `Se på poteter og mais. De kommer fra **Amerika**. Folk i Europa hadde aldri sett dem før Kristoffer Columbus krysset Atlanterhavet i 1492. Ingen kan ha dyrket poteter i Nord-Atlanteren 5500 år før det! Der har du bevis nummer ni.`,
+    { tenk: "Hvilke av disse rettene kunne en bonde i Europa ha laget i år 1000: grøt av bygg, tomatsuppe, stekt fisk, popkorn, ertesuppe, pommes frites?", svar: "Grøt av bygg, stekt fisk og ertesuppe. Tomater, mais og poteter kommer fra Amerika og var ukjente i Europa." },
+    `### Åkeren kan ikke flyttes
+    Den som sår korn, må passe på det og vente til det er modent. Derfor måtte bønder **bo fast**. Så skjedde det én ting til. En god åker ga mer mat enn familien trengte. Det som blir til overs, heter **overskudd**.`,
+    { f: F.flyt(["Folk dyrker korn og bor fast", "Avlingen gir overskudd", "Noen slipper å lage mat selv", "De blir pottemakere, vevere, smeder og prester", "Landsbyer vokser til byer"], { d: -1 }), t: "Det ene førte til det andre, men det tok flere tusen år." },
+    `At folk har ulike jobber og bytter med hverandre, heter **arbeidsdeling**. Uten overskudd av mat hadde det ikke funnets verken tannleger, dataspill eller skoler.`,
+    { les: "Byen uten gater", av: "Çatalhöyük i Tyrkia, for rundt 9000 år siden", f: V.catal(), t: "Slik kan det ha sett ut. Taket var både gate og stue.", tekst: `Du skal hjem til en venn, men du finner ingen dør. Du finner ikke noen gate heller. Husene står vegg i vegg, som ruter i en sjokoladeplate. Du må opp en stige, gå bortover takene og klatre ned gjennom et hull i taket hans.
+
+    Slik bodde flere tusen mennesker i Çatalhöyük, et av de første stedene på jorda der så mange bodde tett sammen. De dyrket hvete og erter og holdt sauer og geiter. Veggene var pusset hvite, og noen hadde malerier av ville dyr. De døde ble gravlagt under gulvet, der familien sov.
+
+    Arkeologene kan se på skjelettene at det ikke bare var fint å bo slik. Røyken fra ildstedet gikk ut samme hull som folk klatret gjennom. Mange hadde hull i tennene, og sykdom smittet lett.` },
+    `### Var det egentlig bedre?`,
+    { tab: [["", "Jegere og sankere", "Bønder"], ["Mat", "variert, men usikker", "mye av det samme, men et lager til vinteren"], ["Arbeid", "jakt og sanking, ofte med mye fri", "lange dager, særlig om våren og høsten"], ["Helse", "få smittsomme sykdommer", "mer hull i tennene og mer smitte fra folk og dyr"], ["Farer", "dårlig jakt, ulykker", "tørke, skadedyr og krig om god jord"], ["Eiendeler", "det du kan bære", "hus, jord, dyr. Noen eier mye, andre ingenting"]], t: "Forskerne kan lese mye av dette ut av skjeletter, frø og avfall." },
+    `Hvorfor fortsatte de, hvis det var så slitsomt? Én grunn er at en åker kan mette mange flere enn en skog kan. Familiene ble større. Etter noen generasjoner var de så mange at det ikke gikk an å snu.`,
+    { f: F.soyler([["10 000 f.Kr.", 5, "bla"], ["år 1", 250, "bla"], ["1500", 500, "gronn"], ["1800", 1000, "gronn"], ["1900", 1650, "oransje"], ["2022", 8000, "rod"]], { over: true, b: 520, h: 230 }), t: "Omtrent hvor mange millioner mennesker det var på jorda. Tallene før 1900 er anslag. Kilde: Our World in Data og FN." },
+    `Se på den siste søylen. På 1800- og 1900-tallet kom **maskiner**, **kunstgjødsel** og bedre medisiner. En traktor gjør arbeidet til mange hester og mennesker. For 200 år siden arbeidet de fleste i Norge med mat. I dag er det bare to eller tre av hundre, selv om vi teller med både jordbruk, skogbruk og fiske. Fortsatt gjelder den gamle regelen: Når færre lager maten, kan flere gjøre noe annet, og byene vokser.`,
+    { feil: "En dag fant noen opp jordbruket, og så ble alle bønder.", rett: "Forandringen tok tusenvis av år. Til Oslofjorden kom de første bøndene for rundt 6000 år siden. Lenge levde folk der av både åker, jakt og fiske, og mange steder i Norge var fisket viktigst helt til vår tid." },
+    { visste: "Noen flytter med dyrene sine i stedet for å bo fast. De kalles **nomader**. Samer har i flere hundre år fulgt tamrein mellom vinterbeite og sommerbeite. I dag bor familiene i vanlige hus og bruker snøskuter og GPS, men reinen flytter fortsatt med årstidene. Det er ikke det samme som å jakte på villrein, for en reineier passer på dyrene sine og kjenner dem på merket i øret.", navn: "Å flytte med reinen" },
+    { eks: "Hvordan har jordbruket påvirket hvor du bor? Finn en kjede av årsak og virkning.", los: ["**Start nå:** Jeg bor i et tettsted med butikker og skole.", "**Hvorfor kan folk bo tett her?** Fordi noen andre lager maten og frakter den hit.", "**Hvorfor kan de lage så mye?** Fordi maskiner, gjødsel og gode kornslag gir stort overskudd.", "**Hvor begynte det?** Med dem som for 12 000 år siden la av frø og sådde dem.", "Mellom årsakene og virkningen kan det gå tusenvis av år."] },
+    { gjor: "Gå gjennom det du spiste i går. Velg fem ting, og finn ut hvor planten eller dyret først ble temmet. Sett dem på et verdenskart. Hvor mange av rettene dine var umulige i Norge før 1492?", navn: "Middagen din på kartet" }
+  ], oppg: [
+    { grad: 1, sp: "Hvilke av disse hører til bønder, og hvilke hører til jegere og sankere? *flytter ofte · har lager av korn · eier bare det de kan bære · bor i faste hus · har åker*", svar: "Bønder: har lager av korn, bor i faste hus, har åker. Jegere og sankere: flytter ofte, eier bare det de kan bære." },
+    { grad: 3, sp: "Bruk søylediagrammet over folketallet.\n\na) Omtrent hvor mange ganger så mange var vi i 2022 som i 1800?\n\nb) Hvorfor vokste folketallet så fort i den tida? Nevn to grunner.", svar: "a) 8000 : 1000 = 8 ganger så mange. b) For eksempel maskiner, kunstgjødsel, bedre medisiner og renere vann." },
+    { grad: 4, sp: "En arkeolog finner dette på en boplass: brente hvetekorn, en slitt kvernstein, bein av unge geiter og restene av et hus med tykt gulv. Hva kan hun si om dem som bodde der? Hvilke spor bygger hun det på?", linjer: 3, svar: "De var trolig bønder. Hvetekornene og kvernsteinen tyder på at de dyrket korn og malte mel. Mange unge geiter tyder på husdyr. Et hus med solid gulv tyder på at de bodde fast." },
+    { grad: 5, sp: "En forfatter har kalt jordbruket «det største feilgrepet i historien». Andre mener at det er den viktigste oppfinnelsen vi har gjort. Skriv ett godt argument for hver side. Hva mener du?", linjer: 4, svar: "Feilgrep: Folk fikk hardere arbeid, dårligere helse, større forskjeller og flere kriger om jord. Viktigste oppfinnelse: Uten overskudd av mat hadde vi ikke hatt byer, skrift, vitenskap eller leger, og jorda kunne ikke mettet så mange. Begge syn er greie når du begrunner dem." }
+  ] },
+  /* ---------- 3B ---------- */
+  { navn: "Mesopotamia: byen, skriften og loven", ferd: ["sf5-elver"], km: "KM14685 KM14697", inn: [
+    `For over 5000 år siden vokste de første store byene fram. De fleste lå ved elver. Finn dem på kartet.`,
+    { f: F.kart("midtosten", { d: -1, utsnitt: [21.5, 26, 38.5, 53], elver: ["Nilen", "Eufrat", "Tigris"], punkt: [["Babylon", 32.5, 44.4, "rod", "v"], ["Ur", 30.96, 46.1, "rod", "h"], ["Memfis", 29.85, 31.25, "oransje", "v"], ["Theben", 25.7, 32.6, "oransje", "h"]], tekst: [["Mesopotamia", 34.2, 47.4, "ink", 14], ["Egypt", 27.4, 28.6, "ink", 14], ["Eufrat", 34.2, 38.9, "bla", 12], ["Tigris", 36.6, 44.6, "bla", 12], ["Nilen", 23.3, 31.3, "bla", 12]] }), t: "Mesopotamia betyr «landet mellom elvene». Det ligger der Irak er i dag." },
+    `Hvorfor akkurat der, i et land der det nesten ikke regner? Fordi elvene gikk over breddene og la igjen næringsrik gjørme, **slam**. Folk gravde kanaler og ledet vannet ut til åkrene. Det heter **kunstig vanning**. Med vann og slam ga åkrene så mye korn at det ble mat til en hel by.
+
+    Men en kanal kan ingen grave alene. Noen måtte bestemme hvem som skulle grave, hvem som fikk vann først, og hvem som skulle betale skatt i korn. Slik fikk byene konger, prester og skrivere.`,
+    `### Skriften begynte som regnskap
+    Vi vet ikke navnet på den som fant opp skriften, men vi vet hva den ble brukt til først. Ikke eventyr og ikke brev, men *lister*: så mange krukker korn, så mange sauer. De trykte tegn i våt leire med et strå. Tegnene ser ut som små kiler, så vi kaller det **kileskrift**. Leire som er tørket eller brent, varer lenge. Derfor har vi hundretusener av leirtavler i dag.`,
+    { rad: [{ f: V.kile(3), t: "3" }, { f: V.kile(12), t: "12" }, { f: V.kile(35), t: "35" }], t: "Tall i kileskrift: En stående kile er 1, og en vinkel er 10." },
+    { visste: "I Mesopotamia talte de i grupper på 60. Derfor er det 60 sekunder i et minutt, 60 minutter i en time og 360 grader i en sirkel. Hver gang du ser på klokka, bruker du noe de fant på for 4000 år siden.", navn: "Klokka di er babylonsk" },
+    `### En sint kunde
+    Rundt 1750 f.Kr. fikk en kobberhandler i byen **Ur** et brev. Han het Ea-nasir. Avsenderen het Nanni, og han var rasende.`,
+    { f: F.kilde("Du lovte meg kobber av god kvalitet. Men du viste sendebudet mitt noe som ikke var bra, og sa: «Ta det eller la være!»\n\nHvem tror du at jeg er, siden du behandler meg slik? Jeg sendte folk etter pengene mine, og du sendte dem hjem med tomme hender, enda de måtte gjennom fiendeland.\n\nFra nå av tar jeg ikke imot dårlig kobber fra deg. Jeg velger ut hvert stykke selv.", { slag: "brev", tittel: "Til Ea-nasir, fra Nanni", hvem: "Kortet ned og gjenfortalt. Leirtavlen er i British Museum i London", naar: "ca. 1750 f.Kr." }), t: "Kanskje verdens eldste klagebrev." },
+    `Leirtavlen ble funnet i et hus i Ur sammen med flere brev fra misfornøyde kunder. Hva kan vi lære av den? At folk handlet over lange avstander. At noen leverte skikkelig dårlig vare. Og at det gikk an å bli like sint for 3700 år siden som i dag.
+
+    Men husk detektivens spørsmål. Vi har bare Nannis side av saken. Svaret fra Ea-nasir, hvis han svarte, er aldri funnet.
+
+    ### Havnebyen uten hav
+    Ur var en rik by med skip fra fjerne land. I dag ligger ruinene midt i tørt land, over 200 kilometer fra kysten. Hva har skjedd? Eufrat og Tigris har båret med seg slam i tusenvis av år, og nytt land har vokst utover i Persiabukta. Elva skiftet også løp. Da skipene ikke lenger kom fram, og åkrene manglet vann, flyttet folk. Naturen formet livet til folk, akkurat som i kapittel 1.`,
+    { f: F.flyt(["Elvene fører slam mot havet", "Nytt land vokser fram", "Elva og havet flytter seg bort fra Ur", "Skipene og vannet blir borte", "Byen blir forlatt"], { d: -1 }), t: "Hvorfor Ur ble en havn uten hav." },
+    `### Kong Hammurabis lover
+    Rundt 1750 f.Kr. fikk kong **Hammurabi** i Babylon hogd nesten 300 lover inn i en svart stein på over to meter. Den kan du se på museet Louvre i Paris. Loven gjaldt vanning, handel, lønn, ekteskap og skader. Øverst sto det at loven skulle hindre at den sterke skadet den svake.
+
+    Det var nytt og viktig at lovene sto der alle kunne se dem. Da kunne ikke dommeren finne på en ny regel fra dag til dag. Men les denne tabellen, og se hva som mangler.`,
+    { tab: [["Hvis en fri mann ødelegger øyet til …", "er straffen …"], ["en annen fri og mektig mann", "at han selv mister et øye"], ["en vanlig, fattigere mann", "å betale omtrent et halvt kilo sølv"], ["en annens slave", "å betale eieren halvparten av det slaven var verdt"]], t: "Gjenfortalt fra Hammurabis lover." },
+    { tenk: "Hva er bra med Hammurabis lover, og hva er urettferdig?", svar: "Bra: Lovene var skrevet ned, så folk kunne vite hva som gjaldt. Urettferdig: Straffen var avhengig av hvem du var. En slave var verdt mindre enn en rik mann. Straffene var også svært harde. I dag sier norsk lov at alle er like for loven." },
+    `**Slaver** var mennesker som andre eide. Noen var krigsfanger, andre hadde gjeld de ikke klarte å betale. Det fantes slaver i alle rikene du leser om i dette og det neste kapitlet, og mye av det vi beundrer fra den tida, bygde på arbeidet deres.`,
+    { regel: "**M**esopotamia ligger **m**ellom elvene. **P**yramider, **p**apyrus og farao hører til Egypt.", navn: "Hold dem fra hverandre" }
+  ], oppg: [
+    { grad: 1, sp: "Hvilke to elver lå Mesopotamia mellom, og i hvilket land er det i dag?", svar: "Eufrat og Tigris. Det meste ligger i Irak." },
+    { grad: 2, sp: "Hvilke tall står på leirtavlene?", f: F.svg(470, 68, [[21, 24, 89], [14, 144, 126], [43, 302, 173]].map(([v, x, w], i) => F.tx(x - 11, 38, "abc"[i], { s: 18 }) + V.inni(V.kile(v), x, 2, w * .96, 64)).join(""), { maks: 460, alt: "Tre leirtavler, a, b og c, med tall i kileskrift" }), svar: "a) 21. b) 14. c) 43." },
+    { grad: 3, sp: "Hvorfor var de første tekstene i verden lister og regnskap, og ikke fortellinger? Hvordan tror du fortellingene ble tatt vare på?", svar: "En by måtte holde orden på mye korn, mange dyr og skatt fra mange folk. Det klarer ingen å huske. Fortellinger kunne man lære utenat og fortelle videre, så det trengte man ikke skrift til. Først senere ble de skrevet ned." },
+    { grad: 4, sp: "Skriv brevet som Ea-nasir kunne ha sendt tilbake til Nanni. La ham forklare saken fra sin side. Bruk høyst seks setninger.", linjer: 4, svar: "For eksempel: «Nanni, sendebudet ditt kom to uker for sent, og da hadde jeg solgt det beste kobberet. Jeg tilbød ham det jeg hadde igjen. Pengene får du når du har betalt det du skylder meg fra i fjor.» Et godt svar gir en grunn og forklarer noe Nanni ikke har sagt." },
+    { grad: 5, sp: "Historien om Ur viser hva som kan skje når naturen forandrer seg rundt en by. Finn et sted i verden i dag der folk kan bli nødt til å flytte fordi havet, elva eller klimaet forandrer seg. Hva kan man gjøre?", linjer: 3, svar: "For eksempel lave øystater i Stillehavet, som Tuvalu, der havet stiger, eller Bangladesh, som har mange flommer. Man kan bygge diker, plante trær langs kysten, flytte hus til høyere land, og land kan samarbeide om å slippe ut mindre klimagasser." }
+  ] },
+  /* ---------- 3C ---------- */
+  { navn: "Egypt: Nilens gave", ferd: [], km: "KM14685 KM14697", inn: [
+    `Hver sommer hendte det samme i Egypt. Langt i sør regnet det kraftig i fjellene, og Nilen steg. Den la hele dalen under vann. Når vannet trakk seg tilbake, lå det igjen svart, fet jord. Så kunne bøndene så. På begge sider av den smale, grønne stripa lå ørkenen.
+
+    Ble flommen for lav, ble det sult. Ble den for høy, tok den husene. Derfor målte egypterne hvor høyt elva sto, hvert eneste år. I dag holder en stor demning ved Aswan vannet igjen. Den ble ferdig i 1970, og flommen kommer ikke lenger.`,
+    `### Farao og folket
+    Kongen het **farao**, og folk mente at han stod guden nær. De fleste faraoene var menn, men **Hatsjepsut** var kvinne og styrte i omtrent tjue år. Under farao var det prester, skrivere, håndverkere og soldater, og så de aller fleste: bønder, som betalte skatt i korn. Nederst sto slavene.
+
+    Egypterne trodde på et liv etter døden. Derfor tok de vare på kroppen til de døde som **mumier**, og de første store faraoene fikk pyramider til graver.`,
+    { f: V.kheops(), t: "Pyramiden til farao Kheops, rundt 2560 f.Kr. I nesten 4000 år var ingen byggverk i verden høyere." },
+    { feil: "Pyramidene ble bygd av slaver som ble pisket.", rett: "Arkeologer har funnet landsbyen der pyramidebyggerne bodde. Der var det hus, steder å bake brød, rester av mye kjøtt, og graver med fine innskrifter. Mange var bønder som arbeidet for farao en del av året som skatt, andre var faste håndverkere. De kunne nok ikke si nei. Men de var trolig ikke slaver." },
+    `### Formannen Merer
+    I 2013 fant forskerne noe ved Rødehavet som var enda eldre enn de hadde håpet: biter av **papyrus**, et slags papir laget av sivplanter. Det var arbeidsboka til en formann. Han het Merer og hadde rundt 40 mann. De fraktet hvit kalkstein med båt på Nilen til en byggeplass. Byggeplassen var Kheops' pyramide.
+
+    Merer skrev ikke noe om hvor mektig farao var. Han skrev hvor de var om morgenen, hvor de sov om natta, og hvor mye brød de fikk. Det er 4500 år siden, og det er den eldste papyrusen med skrift som er funnet.`,
+    { f: F.kilde("• syk\n• stukket av en skorpion\n• moren hans var syk\n• laget øl\n• vondt i øyet\n• begravelse i familien", { slag: "bok", tittel: "Grunner til å være borte fra jobben", hvem: "En skriver i arbeiderlandsbyen Deir el-Medina", naar: "ca. 1250 f.Kr." }).replace("Fra en bok", "Skrevet på en stein"), t: "Noen av grunnene på ei fraværsliste for 40 arbeidere som laget graver til faraoene." },
+    { snakk: "Tempelveggene forteller om konger og seire. Fraværslista forteller om skorpioner og øl. Hvilken av kildene lærer du mest av? Hva ville folk om 3000 år fått vite om oss hvis de bare fant fraværet i 5. klasse?", navn: "Store og små kilder" },
+    `### Skriften ingen kunne lese
+    Egypterne skrev med bildetegn, **hieroglyfer**. Noen tegn betydde et ord, andre en lyd. Etter hvert sluttet folk å bruke dem, og i over tusen år kunne ingen i verden lese dem.
+
+    Så, i 1799, fant franske soldater en stein ved byen Rosetta. På den sto den samme teksten tre ganger: med hieroglyfer, med egyptisk hverdagsskrift og på gresk. Gresk kunne de lese! Nå hadde de en nøkkel. Likevel tok det over tjue år før franskmannen Champollion knekte koden i 1822.`,
+    { regel: "En strek er 1, en bue er 10, og en spiral er 100. Tegn det du trenger av hver, og legg sammen. Det finnes ikke noe tegn for null.", navn: "Egyptiske tall", f: V.egnokkel() },
+    { eks: "Hvilket tall er dette?", f: V.egfig(243, 220), los: ["**Spiraler:** 2 stykker. Det er $2 \\cdot 100 = 200$.", "**Buer:** 4 stykker. Det er $4 \\cdot 10 = 40$.", "**Streker:** 3 stykker. Det er 3.", "**Legg sammen:** $200 + 40 + 3 = 243$."] },
+    `### Det Risten ser på kartet
+    «Vent,» sier Risten. Hun har lånt ei trappestige og står med nesa helt inntil veggkartet. «Det der er ikke pynt.»
+
+    Helt til venstre i remsa under kartet står det noen krøller. Alle har sett dem hundre ganger. Bla tilbake til bildet av kartet, og se selv.`,
+    { tenk: "Hva står det med egyptiske tall nederst på veggkartet?", svar: "Én spiral, to buer og fire streker: 100 + 20 + 4 = 124." },
+    `### Folk møtes, og ideer reiser
+    Egypt hadde lite tømmer. Derfor seilte de til kysten av Libanon og kjøpte sedertre. Mesopotamia manglet både stein og metall, og hentet det langveisfra. Med varene fulgte ideer: hvordan man lager hjul, regner med stjerner eller støper bronse.
+
+    Også andre steder vokste det fram byer ved elver, blant annet ved **Indus** i det som nå er Pakistan og India, og ved **Huang He** i Kina. I Indusdalen hadde mange hus bad og avløp for over 4000 år siden. Skriften deres har ingen klart å lese ennå. Kanskje mangler vi en Rosettastein.`,
+    `### I kjelleren
+    Tilbake til krøllene på kartet. Et tall er det. Men hva slags tall? Ikke et årstall, og ikke et sidetall. Klassen prøver alt fra rom til telefonnumre.
+
+    «Numrene på eskene,» sier Oskar plutselig. «Nederst i tidstrappa.»
+
+    Torunn låser opp kjellerrommet. Eske 122. Eske 123. Så står den der, brun og støvete.`,
+    { f: V.eske(), stor: true, t: "Det som lå i eske 124." },
+    `Øverst ligger en kladd til kartet av Sennif, i fargeblyant. Så er det en mynt av leire, malt med gullmaling. Det er en liten bok med tittelen *Grunnlov for Sennif*, en reisebrosjyre med store bokstaver, og et bilde av tre barn. De holder kartet foran ansiktene sine, så bare håret synes.
+
+    Nederst ligger to brev og en konvolutt. Alle tre er limt igjen.
+
+    «Åpne dem!» roper noen.
+
+    «Nei,» sier Idil. «Det er ikke vi som skal ha dem.»
+
+    Hun har rett. Det er forbudt å åpne andres brev, også når de er gamle. Først må klassen finne ut hvem som eier dem. Simon har ikke sagt et ord. Han ser på konvolutten lenge, og så går han og henter seg et glass vann.`,
+    { gjor: "Skriv alderen din, fødselsåret ditt og et hemmelig romnummer med egyptiske tall. La en medelev løse dem. Hvor mange tegn trenger du for å skrive 999? Hvor mange trenger vi med våre tall?", navn: "Skriv som en skriver" }
+  ], oppg: [
+    { grad: 1, sp: "Skriv tallene med våre tall.", f: F.svg(520, 56, [32, 105, 214].map((v, i) => { const r = V.egtall(v, [28, 204, 372][i], 42); return r.ut + F.tx([10, 186, 354][i], 34, "abc"[i], { s: 18 }); }).join(""), { maks: 480, alt: "Tre tall, a, b og c, med egyptiske talltegn" }), svar: "a) 32. b) 105. c) 214." },
+    { grad: 2, sp: "Tegn disse tallene med egyptiske tegn: a) 16 b) 120 c) 303", linjer: 2, svar: "a) 1 bue og 6 streker. b) 1 spiral og 2 buer. c) 3 spiraler og 3 streker." },
+    { grad: 3, sp: "Hvorfor var Rosettasteinen så viktig? Bruk ordene *gresk* og *samme tekst* i svaret.", svar: "På steinen sto den samme teksten med hieroglyfer og på gresk. Forskerne kunne lese gresk. Derfor kunne de sammenligne og finne ut hva hieroglyfene betydde." },
+    { grad: 4, sp: "Lag en tabell som sammenligner Mesopotamia og Egypt. Ha med elver, skrift, hva de skrev på, hvem som styrte og store byggverk.", linjer: 5, svar: "Mesopotamia: Eufrat og Tigris, kileskrift, leirtavler, konger som Hammurabi, trappetårn. Egypt: Nilen, hieroglyfer, papyrus og stein, farao, pyramider og templer." },
+    { grad: 5, sp: "Hva kan fraværslista fortelle som en tempelvegg ikke kan? Og hva må vi passe på før vi sier at «alle i Egypt hadde det slik»?", linjer: 3, svar: "Lista viser hverdagen: at folk var syke, laget øl, og fikk fri til begravelser. Den er laget for å holde orden, så skriveren hadde liten grunn til å skryte. Men den gjelder bare 40 arbeidere på ett sted. De var dyktige håndverkere og hadde det trolig bedre enn mange bønder og slaver." }
+  ] }
+  ],
+  sam: [
+    "**Jegere og sankere** flyttet etter maten. For rundt 12 000 år siden begynte noen i **Den fruktbare halvmånen** å dyrke korn.",
+    "Jordbruket ga **overskudd**. Da kunne noen gjøre andre ting enn å skaffe mat, og byer vokste fram.",
+    "Alt ble ikke bedre: hardere arbeid, mer sykdom og større forskjeller. Men folketallet vokste.",
+    "**Mesopotamia:** mellom Eufrat og Tigris, kileskrift på leire, Hammurabis lover.",
+    "**Egypt:** ved Nilen, hieroglyfer, papyrus, farao og pyramider.",
+    "Skriften ble først brukt til lister og regnskap.",
+    "Egyptiske tall: strek = 1, bue = 10, spiral = 100.",
+    "Saken så langt: ni bevis. Kartet sa **124**, og i eske 124 lå det et bilde av tre barn, en grunnlov og tre lukkede konvolutter."
+  ]
+}
+]];
+}

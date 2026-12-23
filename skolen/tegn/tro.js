@@ -313,9 +313,9 @@ bilde("katolsk", {
   navn: "Inne i en katolsk kirke", b: 390, h: 310, bunn: "varm",
   deler: {
     krusifiks: ["krusifikset", [195, 92], [195, 20, "middle"], "Et kors med Jesus på. Det henger ofte over eller bak alteret."],
-    alter: ["alteret", [214, 188], [224, 220, "start"], "Her feirer presten messen, og brødet og vinen blir velsignet."],
-    tabernakel: ["tabernakelet", [195, 146], [108, 118, "end"], "Et gullskap der det innviede brødet blir oppbevart."],
-    lampe: ["det evige\nlyset", [166, 106], [108, 72, "end"], "En rød lampe som alltid lyser ved tabernakelet."],
+    alter: ["alteret", [178, 190], [156, 200, "end"], "Her feirer presten messen, og brødet og vinen blir velsignet."],
+    tabernakel: ["tabernakelet", [195, 146], [108, 98, "end"], "Et gullskap der det innviede brødet blir oppbevart."],
+    lampe: ["det evige\nlyset", [166, 106], [108, 56, "end"], "En rød lampe som alltid lyser ved tabernakelet."],
     skriftestol: ["skriftestolen", [52, 200], [8, 300, "start"], "Her kan man fortelle presten om det man angrer på, og få tilgivelse."],
     maria: ["Maria-statuen", [286, 160], [384, 82, "end"], "Maria, moren til Jesus. Katolikker ber om at hun skal be for dem."],
     lys: ["lysene", [288, 212], [384, 206, "end"], "Folk tenner et lys når de ber for noen."],
