@@ -71,7 +71,7 @@ const grunnriss = (p, { s = 30, ruter = true, maal = [], deler = [], strek = [],
   u += P(d, "none", { w: 3.2 }) + strek.map(([a, b, c, e]) => F.linje(X(a), Y(b), X(c), Y(e), { f: "rod", b: 2.6, stiplet: true })).join("") + maal.map(([x, y, t, f = "ink"]) => F.tx(X(x), Y(y) + 6, t, { s: 16, f })).join(""); const B = bx * s + 2 * luft, H = hy * s + 1.7 * luft; return svg(B, H, u, alt, maks || Math.min(460, B * 1.05));
 };
 // Oppstilling: rader med siffer mot høyre. rader: ["34 · 26", "204", …], strek etter radnummer
-const stilt = (rader, { strek = [], farger = {}, noter = {}, s = 24, alt = "Oppstilling", maks } = {}) => { const w = s * .66, n = Math.max(...rader.map(r => [...r].length)), x1 = 12 + n * w, nl = Math.max(0, ...Object.values(noter).map(t => t.length * 7.6 + 18)); let u = ""; rader.forEach((r, i) => { const c = [...r]; c.forEach((q, k) => { u += F.tx(x1 - (c.length - 1 - k) * w - w / 2, 28 + i * (s + 8), q, { s, f: farger[i] || "ink" }); }); if (noter[i]) u += F.tx(x1 + 16, 26 + i * (s + 8), noter[i], { s: 14, a: "start", v: 500 }); }); strek.forEach(i => { u += F.linje(8, 36 + i * (s + 8), x1 + 2, 36 + i * (s + 8), { b: 2.4 }); }); const B = x1 + 10 + nl; return svg(B, 28 + rader.length * (s + 8) - 12, u, alt, maks || B * 1.05); };
+const stilt = (rader, { strek = [], farger = {}, noter = {}, s = 24, alt = "Oppstilling", maks } = {}) => { const w = s * .66, n = Math.max(...rader.map(r => [...r].length)), x1 = 12 + n * w, nl = Math.max(0, ...Object.values(noter).map(t => t.length * 7.6 + 18)); let u = ""; rader.forEach((r, i) => { const c = [...r]; let x = x1; [...c].reverse().forEach((q, k) => { const smal = q === " " && r.includes("·"); x -= smal ? w * .45 : w; if (q !== " ") u += F.tx(x + w / 2, 28 + i * (s + 8), q, { s, f: farger[i] || "ink" }); }); if (noter[i]) u += F.tx(x1 + 16, 26 + i * (s + 8), noter[i], { s: 14, a: "start", v: 500 }); }); strek.forEach(i => { u += F.linje(8, 36 + i * (s + 8), x1 + 2, 36 + i * (s + 8), { b: 2.4 }); }); const B = x1 + 10 + nl; return svg(B, 28 + rader.length * (s + 8) - 12, u, alt, maks || B * 1.05); };
 // Deling i etapper: tallet som er igjen til venstre, gruppene til høyre
 const etapper = (t, d, l, { alt = `Deling i etapper: ${t} delt på ${d}`, maks, tom = false } = {}) => { const s = 22, h = 30, x = 108; let u = F.tx(x, 26, tall(t), { s, a: "end" }) + F.tx(x + 24, 26, ": " + d, { s, a: "start" }), y = 26, r = t; l.forEach(([g, k]) => { u += F.tx(x, y + h, "− " + tall(k), { s, a: "end", f: "bla" }) + F.tx(x + 24, y + h, tom ? "" : tall(g), { s, a: "start", f: "rod" }) + F.linje(24, y + h + 8, x + 4, y + h + 8, { b: 2 }); r -= k; y += 2 * h + 2; u += F.tx(x, y, tall(r), { s, a: "end" }); }); const sum = l.reduce((a, q) => a + q[0], 0); u += F.linje(x + 14, 12, x + 14, y + 6, { b: 2 }) + F.linje(x + 20, y - 24, x + 78, y - 24, { b: 2 }) + F.tx(x + 24, y, tom ? "" : tall(sum), { s, a: "start", f: "gronn" }) + (r ? F.tx(x + 34 + String(sum).length * 14, y, "rest " + r, { s: 17, a: "start", v: 600 }) : ""); return svg(246, y + 14, u, alt, maks || 250); };
 // Termometer: [[tall, navn]] på samme skala
@@ -103,10 +103,10 @@ const skjermOver = (felt, { s = 220, alt = `Fallskjerm med ${felt.length} like s
 const logg = (naar, tekst, hvem) => ({ les: naar, tekst, av: hvem });
 const FELLES = { fr, bl, M, FR, O, TX, G, R, P, C, svg, BR, TB, stang, linje, kuler, hundre, tidshopp, gradskive, vinkel, grunnriss, stilt, etapper, termo, terning, terninger, hjul, ballong, skjerm, boks, rekka, fjell, himmel, sky, fly, folk, LAGET, skjermOver, logg, rens };
 /* ---------- Forsiden og kapittelbildene ---------- */
-const forsiden = () => { const B = 700, H = 760, stj = tilfeldig(5); let u = himmel(B, H, "m5for", [["0", "#04050d"], [".34", "#0a1236"], [".6", "#1f55ac"], [".76", "#8cc4f4"], [".84", "#e6f5ff"], ["1", "#e6f5ff"]]);
+const forsiden = () => { const B = 700, H = 730, stj = tilfeldig(5); let u = himmel(B, H, "m5for", [["0", "#04050d"], [".34", "#0a1236"], [".6", "#1f55ac"], [".76", "#8cc4f4"], [".84", "#e6f5ff"], ["1", "#e6f5ff"]]);
   for (let i = 0; i < 46; i++) u += `<circle cx="${rd(stj.tall() * B)}" cy="${rd(stj.tall() * 270)}" r="${rd(.8 + stj.tall() * 1.5)}" fill="#fff" opacity="${rd(.45 + stj.tall() * .5)}"/>`;
   u += `<ellipse cx="350" cy="1510" rx="1400" ry="880" fill="#7fb7e8"/><ellipse cx="350" cy="1524" rx="1400" ry="880" fill="#2c6b8f"/>` + `<clipPath id="m5jord"><ellipse cx="350" cy="1524" rx="1400" ry="880"/></clipPath><g clip-path="url(#m5jord)"><path d="M-10 662q60 -20 120 -2t110 12q50 30 20 70t-90 40h-170z" fill="#5f9150"/><path d="M280 700q70 -36 150 -30t120 -14q90 -20 160 6v110H250q-20 -40 30 -72z" fill="#5f9150"/><path d="M330 712q60 -26 120 -20q-30 18 -60 24t-60 -4zM520 690q60 -20 130 -12q-20 22 -70 26t-60 -14z" fill="#fff" opacity=".9"/><path d="M20 690q40 -14 90 -4q-20 22 -50 20t-40 -16z" fill="#fff" opacity=".9"/></g>`;
-  u += [[92, 640, .8], [176, 612, .5], [620, 628, .75], [512, 600, .45]].map(([x, y, s]) => G(x, y, s, `<path d="M-46 14a16 16 0 0 1 2 -31a24 24 0 0 1 44 -9a19 19 0 0 1 33 12a14 14 0 0 1 4 28z" fill="#fff" opacity=".93"/>`)).join("");
+  u += [[262, 636, .8], [176, 606, .5], [620, 628, .75], [512, 600, .45]].map(([x, y, s]) => G(x, y, s, `<path d="M-46 14a16 16 0 0 1 2 -31a24 24 0 0 1 44 -9a19 19 0 0 1 33 12a14 14 0 0 1 4 28z" fill="#fff" opacity=".93"/>`)).join("");
   // høydeskala
   const Y = m => 640 - m / 30000 * 420; u += F.linje(74, Y(0), 74, Y(30000) - 24, { f: "#fff", b: 3 }) + [0, 5000, 10000, 15000, 20000, 25000, 30000].map(m => F.linje(74, Y(m), m % 10000 ? 86 : 94, Y(m), { f: "#fff", b: m % 10000 ? 2 : 3 }) + (m % 10000 ? "" : `<text x="104" y="${rd(Y(m) + 7)}" font-size="21" font-weight="800" fill="#fff">${tall(m)} m</text>`)).join("");
   u += fly(604, Y(11000), .72) + `<path d="M640 ${Y(11000) - 2}h70" stroke="#fff" stroke-width="5" opacity=".6"/>`;
@@ -132,7 +132,7 @@ const ORDLISTA = {
   variabel: "En bokstav eller et navn som står for et tall. Tallet kan byttes ut.", vilkår: "Noe som er enten sant eller usant, for eksempel høyde > 100."
 };
 bok("matte-5", {
-  navn: "Matte 5", under: "Fuglekongen skal til svart himmel", fag: ["matte"], trinn: 5, sett: ["matte-5"],
+  navn: "Matte 5", under: "Opp til svart himmel", fag: ["matte"], trinn: 5, sett: ["matte-5"],
   om: "Tretti kilometer over bakken er himmelen svart midt på dagen. Dit skal Fuglekongen, en hvit isoporboks med kamera, hengende under en ballong.\n\nFor å få den opp og finne den igjen må laget regne: Hvor mye tåler ballongen? Hvor stor del av gassen er igjen? Hva koster det? Hvor sannsynlig er det at det blåser? Når må de starte?\n\nI denne boka lærer du brøk skikkelig: som del, som deling og som tall på tallinja, og hvordan du regner med den. Du lærer også smarte måter å regne med store tall på, desimaltall og prosent, likninger, figurer og mål, regneark, sjanse, tid og programmering. Hver metode er forklart med tegninger, så du ser hvorfor den virker. Det er oppgaver på fem nivåer, spill, fasit og ordliste.",
   forside: forsiden, ord: ORDLISTA,
   bruk: "Boka følger et prosjekt på 60 dager. Et lag på fem femteklassinger skal sende en boks med kamera opp under en ballong. Hvert kapittel begynner med en side fra loggboka deres og slutter med et sjekkpunkt. Laget og boksen er funnet på, men slike ballonger sendes opp på ordentlig hver dag, og tallene om lufta stemmer.\n\nHver del starter med en forklaring. Les den rolig, og se nøye på tegningene og eksemplene. Ha blyant og papir ved siden av deg. Løs så oppgavene. Begynn med de letteste, og gå videre når det sitter.\n\nSvarene står i fasiten bakerst. Prøv alltid selv før du ser etter. Skjønner du ikke hvorfor svaret er riktig, går du tilbake til eksemplet.\n\nPå skuff.no/skolen finner du mange flere oppgaver til hver del."
@@ -162,7 +162,7 @@ Laget har mye å finne ut før de slipper taket i snora. Nesten alt er regning. 
   { navn: "Store tall og avrunding", ferd: ["m5-store-tall"], km: "KM13268", antall: 1, inn: [
     `Tretti tusen meter. Er det mye? Galdhøpiggen er 2469 meter. Mount Everest er 8849 meter. Et rutefly holder omtrent 11 000 meter. Fuglekongen skal nesten tre ganger så høyt som flyet.
 
-For å snakke om slike tall må vi vite hva hvert siffer er verdt. På prøvedagen viste høydemåleren 28 457. Sånn er det bygd opp:`,
+For å snakke om slike tall må vi vite hva hvert siffer er verdt. I loggen fra en av ballongene Bjørk slapp på Jan Mayen, står det at den nådde 28 457 meter. Sånn er det bygd opp:`,
     { tab: [["Titusener", "Tusener", "Hundrere", "Tiere", "Enere"], ["2", "8", "4", "5", "7"], ["20 000", "8000", "400", "50", "7"]], t: "20 000 + 8000 + 400 + 50 + 7 = 28 457" },
     `Hver plass er verdt **ti ganger så mye** som plassen til høyre for seg. Derfor kan vi skrive så store tall vi vil med bare ti sifre. Vi trenger ikke nye tegn, bare flere plasser.
 
@@ -170,7 +170,7 @@ Mellomrommet deler tallet i grupper på tre. Les det som står foran mellomromme
     { eks: "Skriv tallet «førti tusen og sekstito» med siffer.", los: ["Førti tusen er 40 000. Foran mellomrommet står altså 40.", "Etter mellomrommet skal det alltid være **tre** sifre. Sekstito har bare to, så hundrerplassen må få en null: 062.", "Svaret er **40 062**. Uten nullen ville det blitt 4062, og det er ti ganger for lite."] },
     `### Å runde av er å finne en nabo
 
-Avisa vil skrive om prosjektet. Journalisten spør hvor høyt ballongen kom på prøven. Ingen vil lese «28 457 meter». De vil ha et rundt tall i nærheten.
+Avisa vil skrive om prosjektet. Journalisten spør hvor høyt ballongen til Bjørk kom. Ingen vil lese «28 457 meter». De vil ha et rundt tall i nærheten.
 
 Skal vi runde av til nærmeste tusen, må vi vite hvilke to hele tusen tallet ligger mellom, og hvem av dem det er nærmest:`,
     { f: linje({ fra: 28, til: 29, n: 10, b: 480, heltall: v => tall(v * 1000), merk: [[28.457, "28 457"], [28.5, "28 500", "graa", "ned"]], alt: "Tallinje fra 28 000 til 29 000 der 28 457 ligger rett før midten" }), t: "Midten er 28 500. Tallet vårt ligger før midten, så 28 000 er nærmest." },
@@ -187,7 +187,7 @@ Alle plassene etter blir null. Tegnet ≈ betyr «omtrent lik».`, navn: "Slik r
     `### Overslag
 
 Sander skal gange 7 · 389. Før han regner, tenker han: 389 er nesten 400, og 7 · 400 = 2800. Svaret må altså ligge rett under 2800. Det kalles et **overslag**. Det tar to sekunder, og det avslører de verste feilene.`,
-    { eks: `Laget har kjøpt utstyr for 398 kr, 1249 kr og 612 kr. Johanne skriver 2859 kr i regnskapet. Kan det stemme?`, los: ["Rund av hvert tall til nærmeste hundrer: 400 + 1200 + 600.", "Overslaget er 2200 kr.", "2859 er over 600 kroner for mye. Så stort avvik kan ikke komme av avrundingen.", "Riktig svar er 398 + 1249 + 612 = **2259 kr**. Johanne hadde skrevet feil siffer på hundrerplassen."] },
+    { eks: `En idrettsklubb har kjøpt utstyr for 398 kr, 1249 kr og 612 kr. Kassereren skriver 2859 kr i regnskapet. Kan det stemme?`, los: ["Rund av hvert tall til nærmeste hundrer: 400 + 1200 + 600.", "Overslaget er 2200 kr.", "2859 er over 600 kroner for mye. Så stort avvik kan ikke komme av avrundingen.", "Riktig svar er 398 + 1249 + 612 = **2259 kr**. Kassereren hadde skrevet feil siffer på hundrerplassen."] },
     `I ganging og deling velger du de runde tallene som gjør stykket lett. 6980 : 68 er omtrent 7000 : 70 = 100. Det gjør ingenting at 68 ble til 70, så lenge du vet at svaret bare er omtrent riktig.`,
     { snakk: `Når er et omtrentlig tall godt nok, og når er det farlig? Snakk om disse:
 
@@ -207,15 +207,15 @@ Bytt roller.`, navn: "Hva kan tallet være?" }
   ], oppg: [
     O(1, "Hva er sifferet 7 verdt i hvert av tallene? a) 7350 b) 74 021 c) 18 730 d) 90 007", "a) 7000 b) 70 000 c) 700 d) 7"),
     O(2, "Skriv med siffer. a) tolv tusen og fem b) seksti tusen fire hundre c) to millioner tre hundre tusen", "a) 12 005 b) 60 400 c) 2 300 000"),
-    O(2, "Ballongen er på 16 382 meter. Rund av til nærmeste a) hundrer b) tusen c) titusen", "a) 16 400 b) 16 000 c) 20 000"),
+    O(2, "Ballongen er på 16 382 meter. Hva blir det når du runder av? a) til nærmeste hundrer b) til nærmeste tusen c) til nærmeste titusen", "a) 16 400 b) 16 000 c) 20 000"),
     O(3, "Gjør et overslag først. Bruk det til å finne det ene svaret som kan stemme. a) 612 + 389 + 204: 805, 1205 eller 2205 b) 49 · 31: 1519, 159 eller 15 190 c) 8910 : 9: 99, 990 eller 9900", "a) 1205 (omtrent 600 + 400 + 200) b) 1519 (omtrent 50 · 30 = 1500) c) 990 (omtrent 9000 : 9 = 1000)"),
-    O(4, "Journalisten skriver at 13 000 mennesker har sett filmen fra prøveturen. Tallet er rundet av til nærmeste tusen. Hva er det minste og det største tallet det kan ha vært?", "Minst 12 500 og størst 13 499."),
+    O(4, "Journalisten skriver at 13 000 mennesker har sett filmen fra Jan Mayen. Tallet er rundet av til nærmeste tusen. Hva er det minste og det største tallet det kan ha vært?", "Minst 12 500 og størst 13 499."),
     O(4, "Finn feilen. Elias runder av 39 962 til nærmeste hundrer og får 39 900. Hva skulle det blitt, og hva tror du Elias gjorde?", "40 000. Til høyre for hundrerplassen står 6, så det skal rundes opp. Ni hundrere og én til er ti hundrere, og da blir det en ny tusener og en ny titusener. Elias rundet ned."),
-    O(5, "Bruk sifrene 1, 3, 5, 8 og 9 én gang hver. a) Lag tallet som er nærmest 40 000. b) Lag et tall som blir 60 000 når det rundes av til nærmeste titusen, og 59 000 når det rundes av til nærmeste tusen. c) Hvor mange tall finnes det som passer i b?", "a) 39 851 (det er 149 fra 40 000, og 51 389 er mye lenger unna). b) For eksempel 58 913 eller 59 138. c) Tusendelen må bli 59 når den rundes av. 59 fulgt av 138, 183, 318 eller 381 passer (hundrerne må være under 5), og 58 fulgt av 913, 931, 513 eller 531 passer. Det er 8 tall.")
+    O(5, "Bruk sifrene 1, 3, 5, 8 og 9 én gang hver. a) Lag tallet som er nærmest 40 000. b) Lag et tall som blir 60 000 når det rundes av til nærmeste titusen, og 59 000 når det rundes av til nærmeste tusen. c) Hvor mange tall finnes det som passer i b?", "a) 39 851 (det er 149 fra 40 000, og 51 389 er mye lenger unna). b) For eksempel 58 913 eller 59 138. c) Seks: 59 138, 59 183, 59 318 og 59 381 (hundreren er under 5, så det rundes ned), og 58 913 og 58 931 (hundreren er 9, så det rundes opp).")
   ] },
 
   { navn: "Smarte måter å regne på", ferd: ["m5-hode"], km: "KM13268", antall: 1, inn: [
-    `Alt som henger under ballongen, kan veie 1200 gram. Utstyret veier 398 gram så langt. Hvor mye er det igjen til boks, fallskjerm og batterier?
+    `Alt som henger under ballongen, kan veie 1200 gram. Kameraet, datamaskinen, radiosenderen og en bit tape veier 398 gram. Hvor mye er det igjen til boks, fallskjerm, snor og batterier?
 
 Tre på laget regnet i hodet, og alle fikk 802. Men de tenkte helt ulikt.`,
     { tab: [["Hvem", "Slik tenkte de"], ["Tuva", "398 opp til 400 er 2. Fra 400 til 1200 er 800. Til sammen 802."], ["Idris", "1200 − 400 = 800. Jeg tok bort 2 for mye, så jeg legger dem til igjen: 802."], ["Mei", "Jeg legger til 2 på begge tallene. 1202 − 400 = 802."]] },
@@ -224,7 +224,7 @@ Tre på laget regnet i hodet, og alle fikk 802. Men de tenkte helt ulikt.`,
 ### Rund av og rett opp
 
 364 − 199. Å ta bort 199 er tungvint, å ta bort 200 er lett. Men da har vi tatt bort 1 for mye, og den må vi gi tilbake.`,
-    { f: linje({ fra: 160, til: 370, n: .1, b: 480, heltall: v => [165, 200, 250, 300, 350].includes(v) ? v : "", merk: [], hopp: [[364, 164, "− 200", "bla"], [164, 176, "+ 1", "rod"]], alt: "Et langt hopp tilbake fra 364 til 164, og et lite hopp fram til 165" }).replace("Tallinje", "Tallinje"), t: "Først et langt hopp tilbake til 164, så ett lite hopp fram til 165. (Hoppet på 1 er tegnet for stort, ellers ville du ikke sett det.)" },
+    { f: svg(480, 142, F.linje(14, 98, 466, 98, { b: 2.6 }) + [[90, "164"], [138, "165"], [420, "364"]].map(([x, t]) => F.linje(x, 89, x, 107, { b: 3 }) + F.tx(x, 130, t, { s: 17 })).join("") + P("M420 88C420 14 96 14 91 82", "none", { k: "bla", w: 3 }) + P("M85 74L91 85L98 75", "none", { k: "bla", w: 3 }) + F.tx(268, 34, "− 200", { s: 17, f: "bla" }) + F.bue(92, 88, 136, 88, 24, { f: "rod" }) + F.tx(152, 74, "+ 1", { s: 17, f: "rod" }), "Et langt hopp tilbake fra 364 til 164, og et lite hopp fram til 165", 480), t: "Først et langt hopp tilbake til 164, så ett lite hopp fram til 165. (Hoppet på 1 er tegnet for langt. Ellers ville du ikke sett det.)" },
     { feil: "364 − 199: «364 − 200 = 164. Og så trekker jeg fra 1: 163.»", rett: "Spør deg selv: Tok jeg bort **for mye** eller **for lite**? 200 er mer enn 199, så vi tok bort 1 for mye. Da skal den legges til: 164 + 1 = **165**." },
     `### Flytt litt fra det ene til det andre
 
@@ -288,7 +288,7 @@ Ballongen stiger 300 meter i minuttet. På 40 minutter blir det 300 · 40. Tolv,
 Se på 6 · 40 + 6 · 7. Regner du fra venstre mot høyre uten å tenke, får du 240 + 6 = 246, og så 246 · 7. Det er helt galt. **Ganging og deling regnes alltid ut før pluss og minus.** Tenk på det som ferdige pakker: Seks pakker med 40 og seks pakker med 7. Pakkene må være klare før du kan telle dem sammen.
 
 Vil du at noe skal regnes først likevel, setter du **parentes**: 6 · (40 + 7) = 6 · 47.`,
-    { eks: "Hva blir a) 20 − 3 · 4 og b) (20 − 3) · 4?", los: ["a) Ganging først: 3 · 4 = 12. Så 20 − 12 = **8**.", "b) Parentesen først: 20 − 3 = 17. Så 17 · 4 = **68**.", "De samme tallene og tegnene, men to helt ulike svar. Derfor trenger vi en regel alle følger."] },
+    { eks: "Regn ut. a) 20 − 3 · 4 b) (20 − 3) · 4", los: ["I a må gangingen gjøres først: 3 · 4 = 12. Så 20 − 12 = **8**.", "I b står det en parentes. Den tar vi først: 20 − 3 = 17. Så 17 · 4 = **68**.", "De samme tallene og tegnene, men to helt ulike svar. Derfor trenger vi en regel alle følger."] },
     { tenk: "Leila har 19 · 21 på et kort og 20 · 20 på et annet. Hun mener at de må være like, for «den ene er én mindre, og den andre er én større». Regn ut. Hvor mye skiller?", svar: "19 · 21 = 399, og 20 · 20 = 400. Det skiller 1. Tar du bort en rad på 20 og legger til en kolonne på 19, mister du 1 rute." },
     { gjor: `Dere trenger fire terninger, blyant og papir.
 
@@ -301,8 +301,144 @@ Prøv også med 2000 som mål.`, navn: "Spill: Nærmest 1000", f: terninger([2, 
     O(1, "Tegn et rektangel for hvert stykke, del det i to, og regn ut. a) 7 · 26 b) 4 · 58", "a) 140 + 42 = 182 b) 200 + 32 = 232"),
     O(1, "a) 60 · 70 b) 300 · 8 c) 20 · 500 d) 90 · 90", "a) 4200 b) 2400 c) 10 000 d) 8100"),
     O(2, "Fyll ut de fire bitene, og finn svaret på 45 · 32.", "40 · 30 = 1200, 5 · 30 = 150, 40 · 2 = 80 og 5 · 2 = 10. Til sammen 1440.", { f: F.areal([40, 5], [30, 2], { d: 0, vis: () => "" }) }),
-    O(3, "Ballongen stiger 300 meter i minuttet. Hvor høyt er den etter a) 9 minutter b) 25 minutter c) 1 time og 12 minutter?", "a) 2700 m b) 7500 m c) 72 minutter: 21 600 m"),
+    O(3, "Ballongen stiger 300 meter i minuttet. Hvor høyt er den? a) etter 9 minutter b) etter 25 minutter c) etter 1 time og 12 minutter", "a) 2700 m b) 7500 m c) 72 minutter: 21 600 m"),
     O(3, "Regn ut. a) 5 + 3 · 6 b) 40 − 12 : 4 c) (5 + 3) · 6 d) 7 · 8 − 6 · 5", "a) 23 b) 37 c) 48 d) 56 − 30 = 26"),
     O(4, "Snora mellom boksen og fallskjermen lages av 12 tynne tråder. Hver tråd er 185 cm. a) Hvor mange centimeter tråd trengs? b) Snella har 25 meter. Rekker det? Hvor mye blir til overs eller mangler?", "a) 12 · 185 = 2220 cm b) 25 m er 2500 cm. Det rekker, og 280 cm blir til overs."),
-    O(5, "Bruk sifrene 1, 2, 3 og 4 én gang hver, og lag et stykke med to tosifrede tall som ganges. a) Finn det største svaret du kan få. b) Finn det minste. c) Hva er lurt å tenke på når du skal gjøre svaret stort?", "a) 41 · 32 = 1312 b) 13 · 24 = 312 c) De største sifrene må stå på tierplassene. Så skal det største tieren få den minste eneren, for da ganges den siste treeren eller toeren med det største tallet. (42 · 31 = 1302 er litt mindre.)")
+    O(5, "Bruk sifrene 1, 2, 3 og 4 én gang hver, og lag et stykke med to tosifrede tall som ganges. a) Finn det største svaret du kan få. b) Finn det minste. c) Hva er lurt å tenke på når du skal gjøre svaret stort?", "a) 41 · 32 = 1312 b) 13 · 24 = 312 c) De største sifrene må stå på tierplassene. Da er det bare to stykker å velge mellom, og 41 · 32 er litt mer enn 42 · 31 = 1302.")
   ] },
+
+  { navn: "Dele og tolke resten", ferd: ["m5-dele"], km: "KM13268", antall: 1, inn: [
+    `En kinosøndag i gymsalen skal gi penger til prosjektet. Det kommer 137 gjester, og stolene settes i rader med 6. Hvor mange rader må Sander sette fram?
+
+Vi spør: Hvor mange seksere er det i 137? Å telle opp 6, 12, 18 … tar lang tid. Ta heller en **stor bit** du kjenner først. Ti rader er 60 stoler, tjue rader er 120.`,
+    { f: etapper(137, 6, [[20, 120], [2, 12]], { maks: 260 }), t: "20 rader bruker opp 120. Da er det 17 igjen, og det blir 2 rader til. 5 gjester står uten stol." },
+    `Vi skriver 137 : 6 = 22 rest 5. **Resten** er det som blir til overs når det ikke går opp. Den er alltid mindre enn tallet vi deler på. Hadde det vært 6 til overs, kunne vi jo fylt en rad til.
+
+Men 22 er ikke svaret på spørsmålet! Fem gjester mangler stol. Sander må sette fram **23 rader**.
+
+### Resten betyr ulike ting
+
+Regnestykket 26 : 4 er alltid 6 rest 2. Men se hva det blir til:`,
+    { tab: [["Spørsmål", "Hva gjør vi med resten?", "Svar"], ["26 barn skal kjøres i biler med plass til 4. Hvor mange biler?", "De to siste må også fram. **Rund opp.**", "7 biler"], ["Et merke koster 4 kr. Hvor mange får du for 26 kr?", "To kroner er ikke nok til et merke. **Rund ned.**", "6 merker"], ["26 kr deles likt på 4 barn. Hvor mye får hver?", "To kroner kan deles videre. **Del resten også.**", "6 kr og 50 øre"], ["26 flagg henges opp 4 og 4. Hvor mange er det på den siste snora?", "Det er **resten selv** vi spør om.", "2 flagg"]], t: "Samme delestykke, fire ulike svar. Det er historien som bestemmer." },
+    { regel: `1. Regn ut delestykket med rest.
+2. Les spørsmålet en gang til.
+3. Bestem: Skal svaret rundes opp, rundes ned, deles videre, eller er det resten det spørres om?`, navn: "Når det ikke går opp" },
+    `### Del opp tallet
+
+Når tallet er stort, kan du dele det opp i biter som er lette å dele. 96 : 4: 96 er 80 og 16. Åttiseksten er ikke noe tall, men 80 : 4 = 20 og 16 : 4 = 4 er greit. Til sammen 24.
+
+Du velger bitene selv. 96 er også 100 − 4, og 100 : 4 − 4 : 4 = 25 − 1 = 24.
+
+En annen vei er å **halvere flere ganger**. Å dele på 4 er å halvere to ganger: 96 → 48 → 24. Å dele på 8 er å halvere tre ganger: 200 → 100 → 50 → 25.`,
+    { f: svg(480, 106, R(10, 34, 367, 40, "bla", { o: .45 }) + R(377, 34, 73, 40, "oransje", { o: .55 }) + [1, 2, 3].map(i => F.linje(10 + i * 91.75, 34, 10 + i * 91.75, 74, { b: 1.4 })).join("") + [1, 2, 3].map(i => F.linje(377 + i * 18.25, 34, 377 + i * 18.25, 74, { b: 1.4 })).join("") + TX(193, 24, "80") + TX(413, 24, "16") + [0, 1, 2, 3].map(i => TX(56 + i * 91.75, 60, "20")).join("") + [0, 1, 2, 3].map(i => TX(386 + i * 18.25, 60, "4", { s: 14 })).join("") + TX(230, 98, "Hver får én bit på 20 og én på 4", { s: 14 }), "En stang på 96 delt i 80 og 16. Begge delene er delt i fire.", 470) },
+    { eks: "324 : 6", los: ["Finn et tall i nærheten som er lett å dele på 6. 300 er lett, for 30 : 6 = 5, så 300 : 6 = 50.", "Det er 24 igjen: 24 : 6 = 4.", "50 + 4 = **54**", "Sjekk ved å gange tilbake: 54 · 6 = 300 + 24 = 324. Det stemmer."] },
+    { eks: "Laget har 100 batterier. Hver radiosender trenger 6. Hvor mange sendere kan få batterier, og hvor mange batterier blir det til overs?", los: ["100 er 60 + 40. 60 : 6 = 10. 40 : 6 = 6 rest 4.", "100 : 6 = 16 rest 4. Det blir **16 sendere** og **4 batterier** til overs.", "Sjekk: 16 · 6 + 4 = 96 + 4 = 100."] },
+    { feil: "612 : 6 = 12. «6 : 6 = 1, og 12 : 6 = 2. Altså 12.»", rett: "Sekseren i 612 er seks **hundre**. 600 : 6 = 100, og 12 : 6 = 2. Svaret er 102. Det mangler en null på tierplassen. Gang tilbake, så ser du det straks: 12 · 6 er bare 72." },
+    { tenk: "Du deler et tall på 5 og får rest. Hvilke rester er mulige? Og hva kan du si om tallet hvis resten er 0?", svar: "Resten kan være 0, 1, 2, 3 eller 4. Er den 0, går 5 opp i tallet, og da slutter tallet på 0 eller 5." },
+    { visste: "Tidligere lærte mange en regel for deling på 9: Legg sammen sifrene i tallet. Går 9 opp i summen, går 9 opp i tallet også. 738: 7 + 3 + 8 = 18, og 18 går opp i ni-gangen. Altså går 738 : 9 opp, og svaret er 82. Regelen virker for 3 også.", navn: "Triks med ni" },
+    { gjor: `Dere er to og trenger én terning. Start på 100 hver.
+
+Kast terningen. Del tallet du har, på det terningen viser, og skriv ned **resten**. Trekk resten fra tallet ditt, og send terningen videre. Får du 5 på 98, er resten 3, og du går ned til 95.
+
+Den som først kommer under 80, vinner. Hvilke kast er bra? Hvorfor er det dumt å få en ener?`, navn: "Spill: Restetyven" }
+  ], oppg: [
+    O(1, "Regn ut, og skriv resten hvis det blir noen. a) 48 : 6 b) 50 : 6 c) 35 : 4 d) 81 : 9", "a) 8 b) 8 rest 2 c) 8 rest 3 d) 9"),
+    O(2, "Del opp i to lette biter. a) 84 : 4 b) 135 : 5 c) 216 : 6 d) 232 : 8", "a) 80 + 4 gir 21 b) 100 + 35 gir 27 c) 180 + 36 gir 36 d) 160 + 72 gir 29"),
+    O(3, "Skriv regnestykket, resten og svaret på spørsmålet. a) 75 boller, 8 i hver pose. Hvor mange poser må til for å få med alle? b) 75 kr. En brus koster 18 kr. Hvor mange kan du kjøpe? c) 75 cm bånd deles i 6 like lange biter. Hvor lang blir hver?", "a) 9 rest 3: 10 poser b) 4 rest 3: 4 brus c) 12 rest 3, og 3 cm delt på 6 er en halv: 12,5 cm"),
+    O(3, "Lag to fortellinger til 38 : 5 = 7 rest 3. I den ene skal svaret være 7, i den andre skal det være 8.", "For eksempel: Hvor mange lag med 5 blir det av 38 elever? (7 hele lag) Hvor mange telt trengs til 38 personer når det er plass til 5 i hvert? (8 telt)", { linjer: 4 }),
+    O(4, "Et tall deles på 7. Svaret blir 13 rest 4. Hvilket tall er det?", "13 · 7 + 4 = 95"),
+    O(4, "Finn feilen, og rett den. a) 824 : 8 = 13 b) 59 : 7 = 7 rest 10", "a) 800 : 8 = 100 og 24 : 8 = 3, så svaret er 103. b) Resten er større enn 7, så det går en sjuer til: 8 rest 3."),
+    O(5, "Jeg tenker på et tall mellom 30 og 60. Deler jeg det på 4, blir resten 1. Deler jeg det på 5, blir resten 2. Hvilke tall kan det være? Hvordan kan du være sikker på at du har funnet alle?", "37 og 57. Skriv tallene som gir rest 2 når de deles på 5: 32, 37, 42, 47, 52 og 57. Bare 37 og 57 gir rest 1 når de deles på 4.")
+  ] },
+
+  { navn: "Regne skriftlig", ferd: ["m5-skriftlig"], km: "KM13268", antall: 1, inn: [
+    `Kassereren i borettslaget, kapteinen på ferja og den som bygger bruer har én ting til felles: Når tallene blir mange og store, regner de ikke i hodet. De skriver, eller de bruker maskin, og så sjekker de.
+
+Å stille opp er å la papiret huske for deg, så du kan ta **ett siffer om gangen**.
+
+### Pluss: ti av noe blir én av det neste
+
+Skriv enere under enere, tiere under tiere. Start til høyre.`,
+    { eks: "4785 + 2647", f: F.oppstilling("+", 4785, 2647), los: ["**Enere:** 5 + 7 = 12. Det er 1 tier og 2 enere. Skriv 2, og sett tieren over tierne.", "**Tiere:** 8 + 4 + 1 = 13. Skriv 3, og sett 1 over hundrerne.", "**Hundrere:** 7 + 6 + 1 = 14. Skriv 4, og sett 1 over tusenerne.", "**Tusener:** 4 + 2 + 1 = 7. Svaret er **7432**. Overslag: 4800 + 2600 = 7400. Bra."] },
+    `### Minus: veksle når det er for lite
+
+I minus kan det være for få å ta av. Da veksler du **én av det neste i ti av disse**, slik du veksler en hundrelapp i ti tiere. Pengene er de samme, bare i mindre biter.`,
+    { eks: "5032 − 1768", f: F.oppstilling("-", 5032, 1768), los: ["**Enere:** 2 − 8 går ikke. Veksle én av de 3 tierne. Nå er det 12 enere: 12 − 8 = 4. Det er 2 tiere igjen.", "**Tiere:** 2 − 6 går ikke. På hundrerplassen står det 0, så der er det ingenting å veksle. Gå ett hakk til: Veksle 1 tusener i 10 hundrere, og så 1 av dem i 10 tiere.", "Da er det 4 tusener, 9 hundrere og 12 tiere: 12 − 6 = 6 og 9 − 7 = 2.", "**Tusener:** 4 − 1 = 3. Svaret er **3264**. Sjekk med pluss: 3264 + 1768 = 5032."] },
+    { feil: "52 − 38 = 26. «8 − 2 er 6, og 5 − 3 er 2.»", rett: "Du kan ikke snu 2 − 8 til 8 − 2. Det er 38 som skal bort, ikke 32. Veksle: 12 − 8 = 4 og 4 − 3 = 1. Svaret er **14**. Overslaget avslører feilen: 50 − 40 = 10, og 26 er altfor mye." },
+    `### Ganging: en linje for hvert siffer
+
+Dette kjenner du igjen fra 1C. 58 · 47 er 58 · 7 og 58 · 40.`,
+    { eks: "58 · 47", f: stilt(["58 · 47", "406", "2320", "2726"], { strek: [0, 2], noter: { 1: "58 · 7", 2: "58 · 40", 3: "legg sammen" }, farger: { 1: "bla", 2: "oransje", 3: "gronn" }, maks: 330 }), los: ["58 · 7: 7 · 8 = 56, og 7 · 50 = 350. Til sammen 406.", "58 · 40: Gang med 4 og sett på en null. 58 · 4 = 232, så det blir 2320. **Nullen er der fordi fireren er 40, ikke 4.**", "406 + 2320 = **2726**. Overslag: 60 · 50 = 3000. Begge ble rundet opp, så svaret skal være litt mindre."] },
+    `### Deling på papir
+
+Du kan dele i etapper, som i 1D. Når du deler på et tosifret tall, er det lurt å skrive opp noen svar fra tolvgangen, eller hvilken gange det nå er, før du begynner.`,
+    { eks: "432 : 12", f: etapper(432, 12, [[30, 360], [6, 72]], { maks: 260 }), los: ["Hjelpetall: 12 · 10 = 120, 12 · 30 = 360, 12 · 6 = 72.", "30 tolvere er 360. Da er det 432 − 360 = 72 igjen.", "6 tolvere er 72. Da er det tomt.", "30 + 6 = **36**. Sjekk: 36 · 12 = 360 + 72 = 432."] },
+    `Mange lærer en kortere måte å skrive det samme på. Da deler du ett siffer om gangen fra venstre: Hvor mange tolvere er det i 43 (tiere)? 3, og det bruker opp 36. Da er det 7 tiere igjen. Trekk ned toeren, så har du 72. Seks tolvere er 72.`,
+    { rad: [{ f: stilt(["432 : 12 = 36", "36          ", "72         ", "72         ", "0         "], { strek: [1, 3], farger: { 1: "bla", 3: "bla" }, maks: 250, alt: "Kort oppstilling av 432 delt på 12. Svaret er 36." }), t: "Kort skrivemåte. 36 under 43 er egentlig 360." }, { f: etapper(432, 12, [[30, 360], [6, 72]], { maks: 230 }), t: "I etapper. De samme tallene, med nullene på plass." }] },
+    { tab: [["Regn i hodet når …", "Skriv når …", "Bruk maskin når …"], ["tallene er runde eller nær runde", "det er flere siffer å holde styr på", "tallene er mange, eller feil blir dyrt"], ["399 + 250 = 649", "4785 + 2647 = 7432", "summen av 200 kvitteringer"]], t: "Alle tre er lov. Et overslag passer til alle." },
+    { tenk: "Kan du regne 2000 − 1467 uten å veksle en eneste gang? Tips: Trekk 1 fra begge tallene først.", svar: "1999 − 1466 = 533. Avstanden mellom tallene er den samme når begge flyttes 1 ned, og nå er alle sifrene øverst store nok." },
+    { visste: "Ordet *siffer* kommer fra det arabiske *sifr*, som betyr «tom» eller null. Sifrene vi skriver med, ble til i India og kom til Europa gjennom den arabiske verden. Før det brukte folk i Europa romertall. Prøv å stille opp MDCCLXVIII under MMMMMXXXII, så skjønner du hvorfor de byttet." }
+  ], oppg: [
+    O(1, "Still opp og regn ut. a) 346 + 287 b) 5208 + 1937 c) 873 − 456 d) 6004 − 2358", "a) 633 b) 7145 c) 417 d) 3646"),
+    O(2, "Still opp og regn ut. a) 36 · 24 b) 72 · 58 c) 305 · 19", "a) 144 + 720 = 864 b) 576 + 3600 = 4176 c) 2745 + 3050 = 5795"),
+    O(3, "Regn ut. Sjekk ved å gange tilbake. a) 384 : 16 b) 675 : 25 c) 950 : 19", "a) 24 b) 27 c) 50"),
+    O(3, "Hvilke sifre mangler?", "4 **6** 8 + 2 7 **5** = 7 4 3, og 9 **0** 4 − 3 6 7 = 5 3 7", { f: svg(300, 126, [["468", "275", "743", "+", 0, [[1, 1], [2, 2]]], ["904", "367", "537", "−", 160, [[0, 1]]]].map(([a, b, c, t, x, h]) => [a, b, c].map((r, i) => [...r].map((q, k) => h.some(z => z[0] === (i === 1 ? 2 : i ? 9 : (t === "+" ? 1 : 0)) && z[1] === k) ? R(x + 40 + k * 26, 8 + i * 38, 22, 28, "var(--kort)", { k: "#c9402f", w: 1.8, r: 3 }) : F.tx(x + 51 + k * 26, 31 + i * 38, q, { s: 24 })).join("")).join("") + F.tx(x + 18, 69, t, { s: 24, f: "rod" }) + F.linje(x + 8, 79, x + 122, 79, { b: 2.4 })).join(""), "To oppstillinger med ruter der det mangler sifre", 300) }),
+    O(4, "Finn feilen, og regn riktig. Tariq har regnet 46 · 32 slik: 46 · 2 = 92 og 46 · 3 = 138. 92 + 138 = 230.", "Treeren i 32 er 30, ikke 3. 46 · 30 = 1380. Svaret er 92 + 1380 = 1472."),
+    O(4, "Fallskjermen er sydd av 8 felt. Til hvert felt gikk det 1365 cm² stoff, og 940 cm² ble kastet som avfall til sammen. Hvor mye stoff ble brukt i alt?", "8 · 1365 + 940 = 10 920 + 940 = 11 860 cm²"),
+    O(5, "Velg tre ulike sifre, for eksempel 2, 5 og 8. Lag det største og det minste tallet du kan med dem, og trekk fra: 852 − 258. Gjør det samme med svaret: største minus minste. Fortsett. a) Hva ender du på? b) Prøv med tre andre sifre. Hva skjer? (Blir svaret tosifret, skriver du 0 foran.)", "a) 852 − 258 = 594, 954 − 459 = 495, og så blir det 495 hver gang: 954 − 459 = 495. b) Du ender alltid på 495, uansett hvilke sifre du begynner med, bare ikke alle er like.")
+  ] },
+
+  { navn: "Tall under null", ferd: ["m5-negative"], antall: 1, inn: [
+    `På loggen står det −60. Det er ikke en skrivefeil. Folk som sender opp raketter og ballonger, teller dagene *før* oppskytingen med minus foran. Dag 0 er dagen det skjer. Dagen etter er dag 1.
+
+Den samme skrivemåten bruker vi når det blir kaldere enn null grader, når noe ligger under havet, og når en konto er tom og vel så det. Tall som er mindre enn null, heter **negative tall**.
+
+Laget har fått et værkart som viser hvor kaldt det er i lufta på vei opp:`,
+    { rad: [[6, "bakken"], [-19, "4000 m"], [-32, "6000 m"], [-57, "12 000 m"]].map(([v, t]) => ({ f: termo(v, { fra: -60, til: 20, steg: 20, alt: `Termometer som viser ${v} grader` }), t: `**${tall(v)} °C** ${t}` })), t: "Termometre fra bakken til 12 000 meter. Enda høyere oppe blir det litt varmere igjen." },
+    `### Tallinja går begge veier
+
+Legg termometeret ned, så har du tallinja. De negative tallene ligger til venstre for 0, og de speiler de positive: −4 ligger like langt fra 0 som 4.`,
+    { f: linje({ fra: -8, til: 8, b: 500, merk: [[-4, "−4", "bla"], [4, "4", "rod"], [-7, "−7", "gronn"]], alt: "Tallinje fra minus 8 til 8" }), t: "Jo lenger til venstre, jo mindre er tallet. −7 er mindre enn −4." },
+    { feil: "«−32 er større enn −19, for 32 er større enn 19.»", rett: "Tenk på gradene. Hvor er det kaldest? På 6000 meter, der det er −32. −32 ligger lenger til **venstre** på tallinja, så det er det **minste** av de to tallene. Med negative tall går alt speilvendt." },
+    { eks: "Sorter temperaturene fra kaldest til varmest: 3°, −8°, 0°, −15°, −2°.", los: ["De negative er alltid kaldere enn 0 og de positive. Blant dem er den som er **lengst fra null**, kaldest.", "Kaldest er −15°, så −8°, så −2°.", "Så kommer 0° og til slutt 3°.", "**−15°, −8°, −2°, 0°, 3°**"] },
+    `### Opp og ned over null
+
+Skal du regne med tall på hver side av null, går du innom null. Det er en trygg plass å stoppe.`,
+    { eks: "Klokka 18 er det 3 °C. Til midnatt synker temperaturen 8 grader. Hvor kaldt blir det?", f: linje({ fra: -7, til: 5, b: 480, hopp: [[3, 0, "3 ned"], [0, -5, "5 til", "bla"]], alt: "Hopp fra 3 til 0 og videre til minus 5" }), los: ["Fra 3 ned til 0 er 3 grader.", "Da er det 8 − 3 = 5 grader igjen å gå, og nå er vi under null.", "Det blir **−5 °C**."] },
+    { eks: "Hvor stor er forskjellen mellom bakken (6 °C) og 12 000 meter (−57 °C)?", los: ["Fra −57 opp til 0 er 57 grader.", "Fra 0 opp til 6 er 6 grader.", "57 + 6 = **63 grader**. Forskjellen er lang fordi tallene ligger på hver sin side av null."] },
+    { eks: "Hva er forskjellen mellom −19 °C og −32 °C?", los: ["Nå ligger begge på samme side av null. Da trenger vi ikke innom null.", "Fra −32 opp til −19 er 32 − 19 = **13 grader**."] },
+    { regel: `**Hver sin side av null:** Legg sammen avstandene til null.
+
+**Samme side av null:** Finn forskjellen på avstandene til null.`, navn: "Avstand mellom to tall" },
+    { tenk: "Loggen er på dag −60 i dag. Laget møtes hver sjette dag. Hvilke dager møtes de de fire neste gangene? Hvilket nummer har det møtet som er på selve oppskytingsdagen?", svar: "Dag −54, −48, −42 og −36. Fra −60 til 0 er det 60 dager, og 60 : 6 = 10. Det er altså det tiende møtet etter det første." },
+    { visste: "Den laveste temperaturen som er målt i Norge, er −51,4 °C, i Karasjok 1. januar 1886. Da Anders Celsius laget skalaen sin i 1742, satte han forresten 100 der vannet fryser, og 0 der det koker. Etter at han døde, ble den snudd. Ellers ville vi badet i 74 grader og gått på ski i 110." },
+    { gjor: `Tegn ei tallinje fra −10 til 10, og sett en brikke på 0. Dere trenger to terninger i hver sin farge, for eksempel rød og blå.
+
+- **Rød** terning er varme: Gå så mange steg mot høyre.
+- **Blå** terning er kulde: Gå så mange steg mot venstre.
+
+Den ene spilleren prøver å få brikka til 10, den andre til −10. Kast begge terningene annenhver gang, og si høyt hvor brikka lander før du flytter den. Hvilke kast er helt bortkastet?`, navn: "Spill: Varme mot kulde" },
+    { tenk: "**Sjekkpunkt 1.** Boksen skal tåle kulda. Batteriene slutter å virke når de blir kaldere enn −20 °C. Regn med at det er 40 grader varmere inne i boksen enn ute når den er høyt oppe. Klarer batteriene seg på 6000 meter? Og på 12 000 meter?", svar: "6000 meter: −32 + 40 = 8. Inne er det 8 °C, og det går fint. 12 000 meter: −57 + 40 = −17. Inne er det −17 °C, og det er 3 grader å gå på. Sjekkpunkt 1 er godkjent, men Tuva legger inn et ekstra lag isopor." }
+  ], oppg: [
+    O(1, "Skriv tallet. a) 3 mindre enn 0 b) 5 mindre enn 2 c) 1 større enn −8 d) 4 større enn −4", "a) −3 b) −3 c) −7 d) 0"),
+    O(2, "Sett inn < eller >. a) −3 ___ 1 b) −9 ___ −6 c) 0 ___ −2 d) −15 ___ −50", "a) < b) < c) > d) >"),
+    O(3, "Fyll ut tabellen.", "Oslo: −3 °C. Røros: 7 grader ned. Tromsø: 2 °C om morgenen. Kautokeino: 14 grader opp.", { f: F.tabell([["Sted", "Morgen", "Endring", "Kveld"], ["Oslo", "4 °C", "7 grader ned", ""], ["Røros", "−8 °C", "", "−15 °C"], ["Tromsø", "", "6 grader ned", "−4 °C"], ["Kautokeino", "−23 °C", "", "−9 °C"]]) }),
+    O(4, "En konto har 150 kr. Så trekkes det 210 kr for en regning, og senere settes det inn 100 kr. a) Hva står det på kontoen etter regningen? b) Og til slutt?", "a) −60 kr b) 40 kr"),
+    O(4, "Lufta blir omtrent 6 grader kaldere for hver tusende meter du går opp. Det er 8 °C ved havet. Hvor kaldt er det på toppen av Galdhøpiggen? Rund av høyden først.", "Galdhøpiggen er 2469 meter, omtrent 2500. Etter 2000 meter er det 12 grader kaldere: −4 °C. En halv tusenmeter til gir 3 grader: omtrent −7 °C."),
+    O(5, "En snegl sitter 10 meter nede i en brønn, altså på −10. Hver dag kryper den 3 meter opp, og hver natt sklir den 2 meter ned. a) Hvor er den etter én dag og én natt? b) Hvor er den etter fem døgn? c) Hvilken dag kommer den opp til 0? (Ikke svar for fort!)", "a) −9 b) −5 c) Dag 8. Etter sju døgn er den på −3, og den åttende dagen kryper den 3 meter opp til 0 før den rekker å skli ned igjen.")
+  ] }
+  ],
+  sam: [
+    "Hvert siffer er verdt **ti ganger så mye** som det ville vært én plass til høyre.",
+    "**Avrunding:** Se på sifferet til høyre. 0–4 ned, 5–9 opp. Rund av i ett hopp.",
+    "**Overslag** er å regne med runde tall. Gjør det før du regner, så ser du om svaret kan stemme.",
+    "**Strategier i hodet:** rund av og rett opp, tell oppover, doble og halver, del opp.",
+    "**Gange:** Del opp tallene, og gang hver bit med hver bit. 34 · 26 blir fire biter.",
+    "**Dele:** Ta en stor bit først. Resten er mindre enn det du deler på, og historien bestemmer hva du gjør med den.",
+    "**Ganging og deling** regnes før pluss og minus, men det som står i parentes, regnes aller først.",
+    "**Negative tall** ligger til venstre for 0. −9 er mindre enn −3."
+  ] }
+]));
+/* Figurene og hjelperne brukes av de andre delfilene */
+BOKER["matte-5"].hent = () => FELLES;
+}

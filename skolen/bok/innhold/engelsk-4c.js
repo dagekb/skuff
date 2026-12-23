@@ -113,7 +113,7 @@ Una gives him her scarf. Mira makes tea with honey. Tone brings him a banana, be
       Skriv(5, "Leo får ikke snakke. Skriv fem lapper han kan holde opp til de andre i løpet av dagen. Minst to skal handle om kroppen, og minst én skal være en liten vits.", 5, "{en:1. My throat hurts, but I'm OK. 2. Can I have some more tea, please? 3. You should eat Tone's bananas for me. 4. I have a headache. Layla's drums! 5. Why can't I tell you a joke? Because it's stuck in my throat!}")
     ] },
     /* ---------- 3D ---------- */
-    { navn: "Hva vil du bli?", ferd: ["e4-yrker"], antall: [0, 1, 0, 1, 0], inn: [
+    { navn: "Hva vil du bli?", ferd: ["e4-yrker"], antall: [0, 1, 0, 0, 1], inn: [
       "Onsdag ettermiddag. Leo drikker te, og de andre har lagt alle tingene fra den gule kofferten på kjøkkenbordet. Da kommer det en ny beskjed.",
       { f: melding("The hen in the photo is my assistant.\nHer name is Professor Peck.\nShe is very good at her job.\nThe Owner", "Videresendt av Mrs Pocket") },
       "«Assistent!» sier Omar. «Da har eieren en *jobb*. En jobb der man trenger en assistent med fjær.»",
@@ -150,7 +150,7 @@ Una gives him her scarf. Mira makes tea with honey. Tone brings him a banana, be
     ] },
     /* ---------- 3E ---------- */
     { navn: "Rever, fjell og hav", ferd: ["e4-natur"], antall: [0, 0, 1, 0, 1], inn: [
-      { side: true, f: foto((b, h) => bg(b, h, "#cfeaf7", "#7d9a5a", h - 60) + P(`M-10 ${h - 50}L120 190L200 240L330 50L460 210L540 170L660 ${h - 50}Z`, "#8c8f9a") + P("M296 100L330 50L364 92L346 88L330 104L314 90Z", HV, 2) + G(120, 60, .8, sky()) + G(110, h - 26, 1, sau()) + G(520, h - 14, 1, sau()) + G(b * .5, h + 6, 1.6, gerald({ munn: "ler", v: [-62, -112], h: [62, -112] })), "Gerald is higher than\na sheep. Snowdon, Wales.", { h: 380 }) },
+      { f: foto((b, h) => bg(b, h, "#cfeaf7", "#7d9a5a", h - 60) + P(`M-10 ${h - 50}L120 190L200 240L330 50L460 210L540 170L660 ${h - 50}Z`, "#8c8f9a") + P("M296 100L330 50L364 92L346 88L330 104L314 90Z", HV, 2) + G(120, 60, .8, sky()) + G(110, h - 26, 1, sau()) + G(520, h - 14, 1, sau()) + G(b * .5, h + 6, 1.6, gerald({ munn: "ler", v: [-62, -112], h: [62, -112] })), "Gerald is higher than\na sheep. Snowdon, Wales.", { h: 380, maks: 430 }) },
       "Dette bildet kom onsdag kveld. Una ser på det lenge. «Der er det fjell», sier hun. «Her er det bare hus.»\n\nMen Layla rister på hodet og slukker lyset på kjøkkenet. «Vent», hvisker hun, og peker ut i hagen.",
       { les: "The fox in the garden", av: "En faktatekst om dyrene i London", tekst: `{en:There are thousands of foxes in London. They live in parks, in gardens and under sheds. City foxes sleep in the day and look for food at night. They eat mice, worms, berries and old pizza.}
 

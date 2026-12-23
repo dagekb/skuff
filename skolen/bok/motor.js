@@ -112,7 +112,7 @@ function bokKapittel(b, i) {
   return (b.ferdig = b.ferdig || [])[i] = { h, svar };
 }
 const bokFasit = b => bokKap(b).map((K, i) => `<section class="b-fasitkap"><h3>Kapittel ${i + 1} ${T(K.navn)}</h3>${bokKapittel(b, i).svar.filter(d => d.l.length).map(d => `<h5>${T(d.navn)}</h5><ol class="b-fasit">${d.l.map(([n, s]) => `<li><b>${n}</b> <span>${s}</span></li>`).join("")}</ol>`).join("")}</section>`).join("");
-const bokOrd = b => Object.keys(b.ord).length ? `<dl class="b-ord">${Object.entries(b.ord).sort((x, y) => x[0].localeCompare(y[0], "nb")).map(([o, f]) => `<div><dt>${T(o)}</dt><dd>${T(f)}</dd></div>`).join("")}</dl>` : "";
+const bokOrd = b => Object.keys(b.ord).length ? `<dl class="b-ord">${Object.entries(b.ord).sort((x, y) => x[0].localeCompare(y[0], "nb")).map(([o, f]) => `<div${f.length > 260 ? ` class="lang"` : ""}><dt>${T(o)}</dt><dd>${T(f)}</dd></div>`).join("")}</dl>` : "";
 // Hvilke deler av boka som øver på hvert kompetansemål
 function bokMaal(b) {
   const hvor = {}; bokKap(b).forEach((K, i) => K.del.forEach((d, j) => { const m = new Set([...(d.km || "").split(/\s+/), ...(d.ferd || []).flatMap(id => (FERD[id] || {}).maal || [])].filter(Boolean)); m.forEach(k => { (hvor[k] = hvor[k] || []).push([i, j]); }); }));

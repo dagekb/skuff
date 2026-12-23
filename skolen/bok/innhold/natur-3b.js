@@ -37,9 +37,9 @@ BOKER["natur-3"].mer = [...(BOKER["natur-3"].mer || []), () => { const V = BOKER
   ],
   del: [
   { navn: "Seks lure triks", ferd: ["nf3-maskiner"], km: "KM13820", antall: 1, inn: [
-    "For flere tusen år siden bygde folk pyramider, kirker og store skip helt uten strøm og motor. Hvordan fikk de det til? De brukte **enkle maskiner**. En enkel maskin er et redskap som gjør det lettere å flytte, løfte, dele eller feste noe. Det finnes seks av dem.",
-    { f: F.bilde("enkelmaskiner", { navn: true, anim: false }), stor: true, t: "De seks enkle maskinene. Pilene viser hvordan de beveger seg." },
+    "For flere tusen år siden bygde folk pyramider, templer og store skip helt uten strøm og motor. Hvordan fikk de det til? De brukte **enkle maskiner**. En enkel maskin er et redskap som gjør det lettere å flytte, løfte, dele eller feste noe. Det finnes seks av dem.",
     "- **Skråplan:** en skrå flate, som en rampe.\n- **Kile:** noe spisst som deler ting eller holder dem fast. En kniv, en øks og en spiker er kiler.\n- **Skrue:** et skråplan som er rullet rundt en stang.\n- **Vektstang:** en stang som vipper om et fast punkt.\n- **Trinse:** et hjul med et spor til et tau.\n- **Hjul og aksling:** et hjul som sitter fast på en stang.",
+    { f: F.bilde("enkelmaskiner", { navn: true, anim: false }), stor: true, t: "De seks enkle maskinene. Pilene viser hvordan de beveger seg." },
     "### Hvorfor blir det lettere?\nKasse nummer 1 skal opp på en benk som er en meter høy. Se på de to måtene:",
     { f: B.loft(), stor: true },
     "Rett opp er veien bare **1 meter**, men da må du løfte *hele* kassa på én gang. Langs rampa er veien **4 meter**. Da løfter du bare *litt* for hvert skritt, og rampa bærer resten. Du bruker mindre kraft, men du må gå lenger.",
@@ -52,7 +52,7 @@ BOKER["natur-3"].mer = [...(BOKER["natur-3"].mer || []), () => { const V = BOKER
     "**Feilkilder** er ting som kan gjøre målingen litt feil. Her er det **friksjon**, altså at posen gnisser mot brettet. På et ru brett må du dra ekstra hardt. En annen feilkilde er at strikken blir slappere når den er strukket mange ganger.",
     { tenk: "Hvorfor går en vei opp et bratt fjell i svinger og ikke rett opp?", svar: "Svingene gjør veien lengre, men mye slakere. Da trenger bilen eller syklisten mindre kraft. Veien er et skråplan." }
   ], oppg: [
-    { grad: 1, sp: "Hvilken enkel maskin er det? Velg mellom skråplan, kile, skrue og trinse.\na) korken på ei flaske\nb) en spiker\nc) rampa inn til en buss\nd) hjulet på toppen av flaggstanga", svar: "a) skrue b) kile c) skråplan d) trinse" },
+    { grad: 1, sp: "Hvilken enkel maskin er det? Velg mellom skråplan, kile, skrue og trinse.\na) skrukorken på ei flaske\nb) en spiker\nc) rampa inn til en buss\nd) hjulet på toppen av flaggstanga", svar: "a) skrue b) kile c) skråplan d) trinse" },
     { grad: 2, sp: "Se på resultatene til Omar: 24 cm, 18 cm og 12 cm.\na) Når trengte Omar minst kraft?\nb) Hvor mye kortere var strikken på den slake rampa enn rett opp?", svar: "a) På den slake rampa. b) 24 − 12 = 12 cm kortere." },
     { grad: 3, sp: "En kasse skal 1 meter opp. Den ene rampa er 2 meter lang, og den andre er 5 meter lang.\na) Hvilken rampe trenger du minst kraft på?\nb) På hvilken rampe må du skyve lengst?\nc) Når kan det være lurt å velge den korte?", linjer: 2, svar: "a) Den på 5 meter. b) Den på 5 meter. c) For eksempel når det er liten plass, når kassa er lett, eller når dere er mange som skyver." },
     { grad: 4, sp: "En saks er satt sammen av to slags enkle maskiner. Se på en saks, og prøv den. Hvilke to er det, og hvor på saksa finner du dem?", linjer: 3, svar: "Vektstang: Hvert håndtak vipper om skruen i midten. Kile: Kantene er spisse og deler papiret. (Skruen i midten er også en enkel maskin!)" },
@@ -93,7 +93,7 @@ BOKER["natur-3"].mer = [...(BOKER["natur-3"].mer || []), () => { const V = BOKER
     "Olje er lettere enn like mye vann. Derfor flyter den. Og samme hvor mye du rører, så samler oljen seg igjen. **Fett og vann vil ikke blande seg.** Det merker barna når de skal få fettet ut av hvalknoklene. Vannet bare renner av.",
     "### Såpa er megleren\nHva gjør du når du er fettete på hendene? Du bruker **såpe**. Såpe er laget av bitte små deler med to ulike ender. Den ene enden fester seg i fett. Den andre enden liker vann.",
     { f: B.saape(), stor: true, t: "En modell av såpe. Ingen kan se dette, for delene er altfor små." },
-    "Såpa stiller seg rundt fettet i små dråper. Så drar vannet dråpene med seg bort. Knoklene får bade i lunkent såpevann i mange uker. Likevel siver det litt fett ut av dem. Hvalbein på museum kan dryppe i mange, mange år.",
+    "Såpa stiller seg rundt fettet i små dråper. Så drar vannet dråpene med seg bort. Knoklene får bade i lunkent såpevann i to uker. Likevel siver det litt fett ut av dem. Hvalbein på museum kan dryppe i mange, mange år.",
     "### Hvordan skiller vi en blanding?\nVi kan nesten alltid få stoffene fra hverandre igjen. Det gjelder å finne noe som er **ulikt** med dem.",
     { tab: [["Blanding", "Hva er ulikt?", "Slik gjør vi"], ["Sand og vann", "Sandkornene er større enn hullene", "**Filter**"], ["Salt og vann", "Vannet kan bli til damp, og saltet kan ikke", "La vannet **fordampe**"], ["Spiker og sagflis", "Jern henger fast i en magnet", "**Magnet**"], ["Kork og stein", "Korken flyter, og steinen synker", "Ha alt i **vann**"]] },
     { f: F.bilde("filtrering", { navn: true, anim: false }), t: "Et filter slipper vannet gjennom, men ikke sanda. Saltet i saltvann er så smått at det går rett gjennom." },
@@ -107,6 +107,7 @@ BOKER["natur-3"].mer = [...(BOKER["natur-3"].mer || []), () => { const V = BOKER
     { grad: 5, sp: "I en liter havvann er det omtrent 35 gram salt.\na) Hvor mye salt er det i 10 liter?\nb) Una lar en liter havvann fordampe og får bare 31 gram. Skriv to feilkilder som kan forklare det.", linjer: 3, svar: "a) 350 gram b) For eksempel: Noe salt satt igjen i skåla, det ble sølt litt, vekta var unøyaktig, eller vannet ble hentet nær en elv, der sjøen er mindre salt." }
   ] }
   ],
-  sam: ["De seks enkle maskinene er **skråplan, kile, skrue, vektstang, trinse** og **hjul og aksling**.", "En enkel maskin gjør at du trenger **mindre kraft**, men du må flytte **lenger**.", "Ei vippe er i balanse når **vekt · plass** er like mye på begge sider.", "I et **teknologisk system** har hver del sin jobb. Mangler én, stopper det.", "Et stoff som **løser seg**, er ikke borte. Du kan få det igjen når vannet **fordamper**.", "Fett og vann blander seg ikke. **Såpe** får dem til å gå sammen."]
+  sam: ["De seks enkle maskinene er **skråplan, kile, skrue, vektstang, trinse** og **hjul og aksling**.", "En enkel maskin gjør at du trenger **mindre kraft**, men du må flytte **lenger**.", "Ei vippe er i balanse når **vekt · plass** er like mye på begge sider.", "I et **teknologisk system** har hver del sin jobb. Mangler én, stopper det.", "Et stoff som **løser seg**, er ikke borte. Du kan få det igjen når vannet **fordamper**.", "Fett og vann blander seg ikke. **Såpe** får dem til å gå sammen."],
+  samf: F.bilde("enkelmaskiner", { navn: true, anim: false })
 }]; }];
 }

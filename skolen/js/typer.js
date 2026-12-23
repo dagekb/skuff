@@ -466,7 +466,7 @@ TYPER.kart = {
   fasit: o => T([].concat(o.svar).map(k => o.punkt ? k : kartNavn(o.kart, k)).join(", ")),
   bygg(el, o, api) {
     const K = KARTET.kart[o.kart], l = [].concat(o.svar), flere = l.length > 1, pa = new Set(), d = E("div", "kartb"), hele = kartUtsnitt(o.kart, o); let v = hele.slice(), laast = false, vis = {}; el.append(d);
-    const egne = K.egne.split(" ").filter(k => K.m[k]), punkt = o.punkt && o.punkt.map(p => [p[0], ...kartPunkt(o.kart, p[1], p[2])]), pynt = { utsnitt: o.utsnitt, rundt: o.rundt, luft: o.luft, navn: o.navn, elver: o.elver, fjell: o.fjell, tekst: o.tekst, linje: o.linje, plater: o.plater, farg: o.farg, maks: 620, d: -9, smaa: !punkt };
+    const egne = K.egne.split(" ").filter(k => K.m[k]), punkt = o.punkt && o.punkt.map(p => [p[0], ...kartPunkt(o.kart, p[1], p[2])]), pynt = { utsnitt: o.utsnitt, rundt: o.rundt, luft: o.luft, navn: o.navn, elver: o.elver, fjell: o.fjell, tekst: o.tekst, linje: o.linje, plater: o.plater, farg: o.farg, deler: o.deler, maks: 620, d: -9, smaa: !punkt };
     const tegn = () => {
       const farg = { ...(Array.isArray(o.farg) ? Object.fromEntries(o.farg.map(k => [k, "bla"])) : o.farg || {}) }; if (!punkt) { pa.forEach(k => { farg[k] = "gul"; }); Object.assign(farg, vis); }
       d.innerHTML = F.kart(o.kart, { ...pynt, farg, navn: laast && !punkt ? [...new Set([...Object.keys(vis), ...(Array.isArray(o.navn) ? o.navn : [])])] : o.navn, alt: "Kart. Trykk på riktig sted." }); const s = d.querySelector("svg"), k = v[2] / 360;

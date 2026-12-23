@@ -48,7 +48,7 @@ BOKER["engelsk-3"].mer = [...(BOKER["engelsk-3"].mer || []), () => {
           Rekke(3, "Hvilken rekkefølge står ordene i i ordboka?", ["bike", "biscuit", "boat", "bus", "cake"]),
           { ...Skriv(3, "Skriv navnet ditt med radioordene. Lær det utenat, så du er klar når noen spør.", 2, ""), svar: "For eksempel Jonas: {en:Juliett, Oscar, November, Alfa, Sierra.}" },
           O(4, "Noen bokstaver høres ut som hele ord! Skriv bokstaven.", fyll(["It is wet and blue, and fish swim in it: ____", "It is yellow and black, and it can fly: ____", "It is a hot drink: ____", "You see with it: ____", "It is small, green and round. You can eat it: ____"]), "a) C ({en:sea}, hav) b) B ({en:bee}, bie) c) T ({en:tea}, te) d) I ({en:eye}, øye) e) P ({en:pea}, ert)"),
-          O(5, "Slå opp i ordlista bakerst i boka. a) Hvilket ord står rett etter {en:goat}? b) Finn tre ord som begynner på {en:sh}. c) Hva betyr {en:mistake}? d) Finn et ord du ikke kunne, og bruk det i en setning.", `<p class="p-svar">${pLinjer(4)}</p>`, "a) Se i ordlista. b) For eksempel {en:shark, ship, shoe}. c) Feil. d) For eksempel: {en:I have a wee brother.}")
+          O(5, "Slå opp i ordlista bakerst i boka. a) Hvilket ord står rett etter {en:goat}? b) Finn tre ord som begynner på {en:sh}. c) Hva betyr {en:mistake}? d) Finn et ord du ikke kunne, og bruk det i en setning.", `<p class="p-svar">${pLinjer(4)}</p>`, "a) {en:Gold}, gull. b) For eksempel {en:shark, ship, shoe}. c) Feil. d) For eksempel: {en:I have a wee brother.}")
         ] },
       { navn: "A bug in a bag", ferd: ["e3-lydrett"], antall: [1, 1, 1, 1, 0],
         inn: [
@@ -69,7 +69,7 @@ BOKER["engelsk-3"].mer = [...(BOKER["engelsk-3"].mer || []), () => {
         oppg: [
           O(1, "Hvilken vokal mangler? Skriv den.", rader([["🐷", "p _ g"], ["🐔", "h _ n"], ["🚌", "b _ s"], ["🎩", "h _ t"], ["📦", "b _ x"], ["🛏️", "b _ d"], ["☀️", "s _ n"], ["🐱", "c _ t"], ["✏️", "p _ n"], ["🗺️", "m _ p"]].filter(q => q[0] !== "✏️").concat([["🥛", "m _ g"]]), { kol: 5, h: 176 }), "{en:pig, hen, bus, hat, box, bed, sun, cat, map, mug}"),
           Hor(2, "Hvilket ord sier den voksne? Sett ring rundt det.", ["Cup.", "Big.", "Pan.", "Hot.", "Bug."], [["cup", "cap", "cop"], ["big", "bag", "bug"], ["pan", "pen", "pin"], ["hot", "hat", "hut"], ["bug", "bag", "bog"]]),
-          O(3, "Omar har byttet om vokalene. Rett det ene ordet som er feil i hver setning.", fyll(["My cup is on my head. __________", "I sleep in a big bad. __________", "The pag is pink and fat. __________", "We go to school on the bas. __________"]), "a) {en:cap} b) {en:bed} c) {en:pig} d) {en:bus}"),
+          O(3, "Omar har byttet om vokalene. Rett det ene ordet som er feil i hver setning.", fyll(["My cup is on my head. __________", "I sleep in a big bad. __________", "The pag is pink and big. __________", "We go to school on the bas. __________"]), "a) {en:cap} b) {en:bed} c) {en:pig} d) {en:bus}"),
           O(4, "Fyll ut de tomme trinnene. Bytt én bokstav om gangen.", `<div style="display:flex;gap:1.5em;flex-wrap:wrap">${[["dog", "x", "big", "x", "pin"], ["sun", "x", "ran", "x", "pen"]].map(l => `<div style="width:11em">${stige(l.map(o => o === "x" ? "" : o), { tom: [1, 3] })}</div>`).join("")}</div>`, "For eksempel: {en:dog, dig, big, pig, pin} (eller {en:bin}). {en:sun, run, ran, pan, pen}."),
           Skriv(5, "Lag din egen ordstige med minst fem trinn. Skriv så en rar setning der du bruker tre av ordene.", 3, "{en:hat, hot, pot, pet, pen. My pet has a hot hat.}")
         ] },

@@ -275,7 +275,7 @@ ferdighet({
 const EMNE2 = [
   ["deg selv", "🙋🏽", ["I am …", "I like …", "I have …"], "seven, happy, a dog, a brother", ["I am seven.", "I like pizza.", "I have a brother.", "I can swim.", "My eyes are brown."]],
   ["et dyr", "🐶", ["It is …", "It has …", "It can …"], "big, small, black, a tail, run", ["This is a dog.", "It is big and brown.", "It has a long tail.", "It can run.", "I like dogs."]],
-  ["familien din", "👨‍👩‍👧", ["My mum is …", "My dad is …", "I have …"], "a sister, a grandma, nice, funny", ["I have a sister.", "We live in a red house.", "My sister is four.", "My dad is funny.", "My grandma has a cat."]],
+  ["familien din", "🏡", ["I have …", "My family is …", "We like …"], "a sister, a mum, a grandpa, big, small, nice, funny", ["I have a sister.", "We live in a red house.", "My sister is four.", "My mum is funny.", "My grandpa has a cat."]],
   ["maten du liker", "🍕", ["I like …", "I eat …", "I do not like …"], "pizza, fish, apples, milk, soup", ["I like pizza.", "I eat apples at school.", "I drink milk.", "I do not like soup.", "My mum likes fish."]],
   ["rommet ditt", "🛏️", ["I have …", "The bed is …", "My room is …"], "a bed, a lamp, toys, big, blue", ["This is my room.", "My bed is blue.", "I have a lamp.", "The books are on the bed.", "I like my room."]],
   ["været i dag", "🌦️", ["It is …", "The sun is …", "I have …"], "cold, hot, rain, snow, a hat", ["It is cold today.", "I can see snow.", "I have a red hat.", "The sun is not hot.", "We play in the snow."]],
