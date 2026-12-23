@@ -297,7 +297,11 @@ const stua = () => helside(scene(1000, 1330, rom(1000, 1160, 690, "#fbe6bf", "#d
   + teppe(520, 1010, 420, 120, "#e58a9a", "#f7c3cc") + R(300, 912, 420, 26, LYS, 8) + P("M340 938V1060M680 938V1060", "none", 16) + ST("M340 938V1060M680 938V1060", LYS, 10) + staar(380, 912, "banana", .9) + staar(480, 912, "milk", 1) + staar(570, 912, "ring", .62) + staar(650, 912, "tomato", .7)
   + staar(520, 1070, "ball", 1.05) + barn("omar", 850, 1110, { munn: "o", oye: "stor", se: -3, v: [-50, -120] }, 1.75) + barn("leo", 120, 1120, { munn: "smil", se: 2, h: [44, -92] }, 1.65) + staar(640, 1130, "shoe", .8) + staar(258, 1130, "train", .9) + staar(745, 1000, "key", .55, { snu: 40 }) + staar(420, 1140, "carrot", .6, { snu: 70 }) + P("M940 700V660Q960 640 984 660V700Z", "#4b3a2c") + G(930, 712, .9, mus({ munn: "smil" }))
   + strimmel(["cat", "banana", "ball", "ring", "fish", "mouse", "guitar", "robot"], 1160), "Stua til Omar. Pickle gjemmer seg bak gardinen"));
-return { rekke, utsikt, forside, balkong, dagen, vinker, naar, takk, rekkefolge, likt, lure, barnE, skyN, dressN, giftN, ropeN, bingo, farge2, lureRing, halvt, humor, sulten, trenger, utenMunn, ikke, hvorfor, strimmel, stua, dognet };
+const leter = () => serie([
+  (w, h) => rom(w, h, h - 70, "#e3f1fb") + staar(w * .3, h - 24, "bed", 2) + G(w * .24, h - 18, .5, V.pic("sock")().split("#29b3a4").join(HEX.green).split(TUR).join(HEX.green)) + barn("mira", w * .78, h - 14, { munn: "o", se: -3 }, 1.15),
+  (w, h) => rom(w, h, h - 70, "#fdf0d3") + staar(w * .3, h - 20, "suitcase", 1.5) + G(w * .3, h - 104, .6, sky(HEX.green, 3)) + barn("una", w * .76, h - 14, { munn: "o", se: -3 }, 1.15),
+  (w, h) => rom(w, h, h - 70, "#fbe3ec") + staar(w * .34, h - 20, "umbrella", 1.6, { snu: -20 }) + staar(w * .3, h - 18, "frog", .9) + barn("leo", w * .8, h - 14, { munn: "ler", se: -3 }, 1.15)], { h: 330, kol: 3, tall: false });
+return { leter, rekke, utsikt, forside, balkong, dagen, vinker, naar, takk, rekkefolge, likt, lure, barnE, skyN, dressN, giftN, ropeN, bingo, farge2, lureRing, halvt, humor, sulten, trenger, utenMunn, ikke, hvorfor, strimmel, stua, dognet };
 }
 bok("engelsk-0", {
   navn: "Engelsk førskole", under: "Papegøyen Pickle", fag: ["engelsk"], trinn: 0, sett: ["engelsk-2"], tegn: ["folk"],
@@ -311,7 +315,7 @@ bok("engelsk-0", {
   forside: () => K1(v()).forside()
 }, () => { const V = v(), B = K1(V), { kort, serie, en, hoyt, O, voksen, tegn, ring, fig, pick, bilde, G, T, HV, felt, si } = V; return en([
   { navn: "Hello!", f: B.balkong(), laer: ["å hilse på engelsk", "mange engelske ord som likner på norske", "å si hvordan du har det"],
-    inn: ["Omar bor øverst i blokka. I dag har han besøk av Leo, Mira og Una. Swisj! Noe grønt lander midt på rekkverket. Det er en papegøye!", { snakk: "Hva tror du papegøyen sier? Hvem på bildet er mest overrasket? Hva kan du se langt borte?" }],
+    inn: ["Omar bor øverst i blokka. I dag har han besøk av Leo, Mira og Una. Swisj! Noe grønt lander midt på rekkverket. Det er en papegøye!\n\nHvem på bildet er mest overrasket? Hva kan du se langt borte?"],
     del: [
       { navn: "Hello og goodbye", ferd: ["e0-hei"], antall: 0,
         inn: [
@@ -366,7 +370,10 @@ bok("engelsk-0", {
         ] },
       { navn: "Where is Pickle?", km: "KM13334",
         inn: [
-          "«~Where is Pickle?~» spør Una. «Hvor er Pickle?» Papegøyen er borte! Leo leter til venstre, og Omar leter til høyre.\n\nFinner du Pickle, peker du og roper: «~Here!~»",
+          "«~Where is Pickle?~» spør Una. «Hvor er Pickle?» Papegøyen er borte!\n\nMira ser noe grønt under senga. «~Is it Pickle?~» Nei, det er en sokk. ~A green sock!~ Una og Leo finner også noe grønt. Hva er det?",
+          { f: B.leter() },
+          { gjor: "Én går ut av rommet. De andre gjemmer en bamse, men litt av den må stikke fram. Så roper alle: ~Where is teddy?~\n\nDen som leter, peker og spør: ~Here?~ Dere svarer ~No!~ helt til det er riktig. Da roper dere ~Yes!~", navn: "Where is teddy?" },
+          "Nå er det din tur. Finner du Pickle på det store bildet, peker du og roper: «~Here!~»",
           { f: B.stua(), t: "Finn også tingene i raden nederst. Fargelegg ringen under når du har funnet dem." }
         ],
         oppg: [

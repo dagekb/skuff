@@ -20,11 +20,11 @@ const blande = () => felt([["red", "yellow", "orange"], ["blue", "yellow", "gree
 const ballonger = () => farglegg(Array(6).fill("balloon"), { h: 270, s: 2, nrs: true });
 const feilfarge = () => felt([om("banana", ["#ffdf3d", HEX.blue]), "carrot", om("elephant", ["#9fb0c4", "#ff8cc0"], ["#c3cfdd", "#ffc0dc"]), "tomato", om("frog", ["#6cc04f", "#a06ae0"], ["#4c9f3f", "#8a4fd0"], ["#d9f0b4", "#e4d3fa"]), "pig"].map(n => d => bilde(d / 2, 105, n, 1.65)), { kol: 3, h: 210 });
 const kode = () => helside(ark(1000, 900, omriss(G(500, 838, 5.7, pick({ v: "ut", munn: "lukket" }))) + ST("M150 420Q182 470 158 540M850 420Q818 470 842 540", S, 7) + [[500, 232, 1], [392, 392, 4], [608, 392, 4], [500, 372, 3], [500, 690, 3], [400, 610, 4], [600, 610, 4], [262, 516, 4], [738, 516, 4], [96, 500, 2], [904, 500, 2], [500, 96, 1]].map(([x, y, n]) => TX(x, y + 16, n, { s: 44, f: "#5b6078" })).join("") + [["red", 1], ["blue", 2], ["yellow", 3], ["green", 4]].map(([c, n], i) => nr(i < 2 ? 60 : 850, 60 + (i % 2) * 84, n, "#5b6078", 26) + G(i < 2 ? 130 : 920, 60 + (i % 2) * 84, .8, flekk(c)())).join(""), "Pickle å fargelegge etter tall"));
-const ikkeF = () => ring([["red", "blue", "yellow"].map(ballong), ["green", "pink", "black"].map(hattF), ["orange", "purple", "blue"].map(bilF)], { h: 156, s: 1.35 });
+const ikkeF = () => ring([["red", "blue", "yellow"].map(ballong), ["green", "pink", "black"].map(hattF), ["orange", "purple", "blue"].map(bilF)], { h: 222, s: 1.95 });
 const husmal = () => ark(1000, 560, omriss(G(500, 530, 3, hus({ b: 170, h: 100 })) + G(130, 530, 2.6, tre()) + G(870, 530, 3, "") + staar(840, 530, "car", 2) + G(300, 130, 1.6, sky(HV, 3)) + G(890, 110, 1.4, sol(34))), "Et hus, et tre, en bil og en sol å fargelegge");
 
 /* 2B */
-const epler = () => scene(1000, 440, V.rom(1000, 440, 330, "#e6f4df") + staar(420, 420, "table", 3.4) + G(420, 262, 1, seq(7).map(i => bilde([-70, -24, 22, 68, -46, 0, 46][i], i < 4 ? -30 : -66, "apple", .56)).join("") + P("M-110 -30H110L80 0H-80Z", "#7ab6e8")) + G(160, 420, 1.6, pick({ v: ["ned", 82], munn: "aapen" })) + bilde(226, 330, "apple", .5) + si(222, 62, "One, two, three …", { til: [-52, 78], s: 40 }) + barn("una", 690, 428, { munn: "ler", v: [-40, -98] }, 1.45) + barn("omar", 860, 432, { munn: "ler", v: [-12, -92], h: [14, -92] }, 1.45), "Pickle teller epler fra bollen");
+const epler = () => scene(1000, 440, V.rom(1000, 440, 330, "#e6f4df") + staar(420, 420, "table", 3.4) + G(420, 222, 1, seq(7).map(i => bilde([-70, -24, 22, 68, -46, 0, 46][i], i < 4 ? -30 : -66, "apple", .56)).join("") + P("M-110 -30H110L80 0H-80Z", "#7ab6e8")) + G(160, 420, 1.6, pick({ v: ["ned", 82], munn: "aapen" })) + bilde(226, 330, "apple", .5) + si(222, 62, "One, two, three …", { til: [-52, 78], s: 40 }) + barn("una", 690, 428, { munn: "ler", v: [-40, -98] }, 1.45) + barn("omar", 860, 432, { munn: "ler", v: [-12, -92], h: [14, -92] }, 1.45), "Pickle teller epler fra bollen");
 const G10 = [["boat", 1.5], ["shoe", 1], ["cat", .86], ["car", .7], ["star", .62], ["duck", .6], ["ball", .5], ["fish", .48], ["egg", .46], ["flower", .5]], ANT = ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
 const gruppe = (n, b, h, w, s) => { const kol = n < 3 ? n : n < 5 ? 2 : 3, r = Math.ceil(n / kol); return seq(n).map(i => { const y = Math.floor(i / kol), m = y === r - 1 ? n - kol * (r - 1) : kol; return bilde(b * ((i % kol) - (m - 1) / 2) / kol, h * (y - (r - 1) / 2) / r, w, s); }).join(""); };
 const tallplakat = () => helside(felt(ANT.map((w, i) => d => TX(i === 9 ? 46 : 36, 58, i + 1, { s: 56, f: ENG }) + G(d / 2, i < 2 ? 160 : 166, 1, gruppe(i + 1, d - 44, 158, G10[i][0], i === 0 ? 1.4 : i === 1 ? .82 : [0, 0, .64, .66, .46, .46, .46, .42, .44, .4][i])) + TX(d / 2, 286, w, { s: 40 })), { kol: 5, h: 306, f: ["#fdf0d3", "#e3f1fb", "#fbe3ec", "#e6f4df", "#ece4fa"] }));
@@ -67,7 +67,7 @@ B0.k2 = () => K2(B0.v());
 /* ---------- Kapittel 2: teksten ---------- */
 B0.mer = [...(B0.mer || []), () => { const V = B0.v(), B = B0.k2(), { hoyt, O, voksen, tegn, en, fig, G, pick, bilde, TX, felt } = V; return en([
   { navn: "Red, blue, one, two", f: B.maling(), laer: ["elleve farger på engelsk", "å telle til ti", "ord for stor og liten, opp og ned, varm og kald"],
-    inn: ["Pickle trenger et sted å sove. Barna maler et hus av en pappeske. Plask! Plask! Hvem har gått i malingen?", { snakk: "Følg fotsporene med fingeren. Hvilke spann har Pickle vært nedi? Hva er rart med de grønne sporene?" }],
+    inn: ["Pickle trenger et sted å sove. Barna maler et hus av en pappeske. Plask! Plask! Hvem har gått i malingen?\n\nFølg fotsporene med fingeren. Hvilke spann har Pickle vært nedi?"],
     del: [
       { navn: "Colours", ferd: ["e0-farger"], antall: 0,
         inn: [
@@ -106,7 +106,7 @@ B0.mer = [...(B0.mer || []), () => { const V = B0.v(), B = B0.k2(), { hoyt, O, v
         ] },
       { navn: "Big and small", ferd: ["e0-stor"], antall: 0,
         inn: [
-          "I gangen hjemme hos Omar står det en sko. Den er så stor at Pickle kan stå oppi den.\n\n«~Big!~» sier Pickle.\n\nVed siden av ligger en bitte liten sokk. Den er til lillesøsteren til Omar.\n\n«~Small!~» sier Pickle med pipestemme.",
+          "I gangen hjemme hos Omar står det en sko. Den er så stor at Pickle kan stå oppi den.\n\n«~Big!~» sier Pickle.\n\nVed siden av ligger en bitte liten sokk. Den er til Adam, lillebroren til Omar.\n\n«~Small!~» sier Pickle med pipestemme.",
           { f: B.sko() },
           "~Big~ og ~small~ er motsetninger. De er så ulike som to ord kan bli. Her er flere:",
           { f: B.motsatt() },
@@ -154,14 +154,14 @@ const gjemt = () => helside(felt([
   d => R(0, 214, d, 80, "#a8d58e", 0) + bilde(d * .5, 116, "giraffe", 2.1) + P(`M${d * .5 - 130} 190L${d * .5 + 4} 116L${d * .5 + 138} 190Z`, "#5b5166") + R(d * .5 - 110, 190, 226, 92, "#ffcf5a", 0) + P(`M${d * .5 - 110} 284V190H${d * .5 + 116}V284`, "none", 3) + R(d * .5 - 20, 216, 46, 70, "#3f78c4", 2),
   d => R(0, 214, d, 80, "#dcb589", 0) + rot(-84, G(0, 0, 1.9, V.fisk("#ff8f1f")), d * .5, 128) + P(`M${d * .5 - 72} 140H${d * .5 + 72}L${d * .5 + 54} 268H${d * .5 - 54}Z`, "#7ab6e8") + E(d * .5, 140, 72, 13, "#a9d8f2") + rot(-84, klipp('<rect x="8" y="-60" width="90" height="120"/>', G(0, 0, 1.9, V.fisk("#ff8f1f"))), d * .5, 128),
   d => R(0, 214, d, 80, "#a8d58e", 0) + bilde(d * .62, 168, "pig", 1.9) + laave(d * .17, 282, .62) ], { h: 296, kol: 2, f: ["#fdf0d3", "#e3f1fb", "#e6f4df", "#e3f1fb", "#ece4fa", "#fdf0d3"] }));
-const pek = () => ring([["cow", "pig", "horse"], ["hen", "duck", "bird"], ["lion", "bear", "tiger"], ["sheep", "rabbit", "dog"]], { h: 172, s: 1.55 });
+const pek = () => ring([["cow", "pig", "horse"], ["hen", "duck", "bird"], ["lion", "bear", "tiger"], ["sheep", "rabbit", "dog"]], { h: 124, s: 1.14 });
 const skygger = () => strek(["cow", "giraffe", "duck", "crocodile"], ["duck", "crocodile", "cow", "giraffe"].map(n => () => skygge(n)), { h: 106, s: 1 });
 const gaater = () => ring([["mouse", "elephant", "horse"], ["frog", "snake", "monkey"], ["penguin", "sheep", "cow"], ["bear", "monkey", "giraffe"]], { h: 106, s: 1 });
 /* 3B */
 const LYD = [["cow", "Moo!", "mø"], ["dog", "Woof!", "voff"], ["cat", "Meow!", "mjau"], ["pig", "Oink!", "nøff"], ["sheep", "Baa!", "bæ"], ["horse", "Neigh!", "vrinsk"], ["duck", "Quack!", "kvakk"], ["cockerel", "Cock-a-\ndoodle-doo!", "kykeliky"], ["frog", "Ribbit!", "kvekk"], ["mouse", "Squeak!", "pip"], ["lion", "Roar!", "brøl"], ["bee", "Buzz!", "summ"]];
 const lyder = () => helside(felt(LYD.map(([n, e, o]) => d => bilde(d / 2, 176, n, 1.55) + (n === "cockerel" ? si(d / 2, 12, e, { til: [-20, 26], s: 29 }) : si(d / 2, 18, e, { til: [-20, 30], s: 46 })) + TX(d - 24, 282, o, { s: 30, f: "#5b6078", a: "end" })), { kol: 3, h: 300, f: ["#e6f4df", "#fdf0d3", "#e3f1fb", "#fbe3ec", "#ece4fa"] }));
 const mcd = () => fig(1000, 330, bg(1000, 330, "#c9ebfb", "#a8d58e", 190) + laave(830, 262, .72) + traktor(250, 306, 1.35) + G(300, 150, .92, hode({ hud: "#e9b48f", haar: "#d6d6de", fris: "kort", skjegg: true }, { munn: "ler" }) + P("M-36 -16H36M-24 -18C-24 -46 24 -46 24 -18Z", "#e9c46a", 3)) + note(120, 60, 60) + note(400, 54, 60, RØD) + staar(450, 306, "cow", 1.5) + staar(570, 306, "pig", 1.2) + staar(660, 312, "duck", .9) + G(148, 188, .75, pick({ v: "ut", munn: "gaper", oye: "lukket" })), "En bonde med skjegg synger på traktoren sammen med dyrene");
-const tryne = () => ring([["cow", "cat", "bee"], ["duck", "horse", "dog"], ["mouse", "pig", "lion"], ["sheep", "frog", "cockerel"]], { h: 172, s: 1.55 });
+const tryne = () => ring([["cow", "cat", "bee"], ["duck", "horse", "dog"], ["mouse", "pig", "lion"], ["sheep", "frog", "cockerel"]], { h: 108, s: 1 });
 const tull = () => rad(["cow", "dog", "duck", "pig", "mouse", "frog"], { kol: 3, h: 300, s: 1.8, under: "rute", nrs: true });
 const floker = () => { const ys = [90, 250, 410, 570], dyr = ["horse", "frog", "sheep", "bee"], fr = [RØD, BLA, "#2f9e4a", "#a05ad8"], d = [`M150 90C330 40 380 330 520 420S640 640 800 570`, `M150 250C300 330 330 60 480 120S560 330 640 280S700 80 800 90`, `M150 410C260 560 420 560 440 420S300 260 420 230S700 440 800 410`, `M150 570C330 640 360 500 540 560S560 200 660 180S720 250 800 250`]; return helside(ark(1000, 860, `<g transform="scale(1 1.3)">` + d.map((q, i) => ST(q, HV, 16) + ST(q, fr[i], 8)).join("") + "</g>" + ys.map((y, i) => nr(104, y * 1.3, i + 1, fr[i], 40) + C(890, y * 1.3, 90, HV, 3) + bilde(890, y * 1.3, ["frog", "bee", "sheep", "horse"][i], 1.3)).join(""), "Fire sammenfiltrede streker fra tall til dyr")); };
 const monster = () => ark(1000, 4 * 140, [["cow", "duck", "cow", "duck", "cow"], ["cat", "cat", "dog", "cat", "cat"], ["frog", "pig", "bee", "frog", "pig"], ["mouse", "lion", "lion", "mouse", "lion"]].map((l, i) => (i ? skille(i * 140) : "") + l.map((n, j) => bilde(84 + j * 158, i * 140 + 70, n, 1.14)).join("") + R(844, i * 140 + 10, 130, 118, HV, 16, 3, 'stroke-dasharray="10 8"') + TX(909, i * 140 + 86, "?", { s: 46, f: "#a9aec4" })).join(""), "Rekker av dyr. Den siste ruta er tom");
@@ -188,7 +188,7 @@ B0.k3 = () => K3(B0.v());
 /* ---------- Kapittel 3: teksten ---------- */
 B0.mer = [...(B0.mer || []), () => { const V = B0.v(), B = B0.k3(), { hoyt, O, voksen, tegn, en, kort, felt, TX, ENG } = V; return en([
   { navn: "Animals", f: B.gaard(), laer: ["navn på mange dyr", "hva dyrene sier på engelsk", "å gjette og spørre: ~Is it a cat?~"],
-    inn: ["«Kanskje Pickle bor på en gård?» sier Leo. Barna tar på seg støvler og drar for å se. Pickle setter seg på ryggen til kua med en gang.", { snakk: "Hvor mange dyr finner du på bildet? Hvilke har du møtt på ordentlig? Hva ville du sagt til kua?" }],
+    inn: ["«Kanskje Pickle bor på en gård?» sier Leo. Barna tar på seg støvler og drar for å se. Pickle setter seg på ryggen til kua med en gang.\n\nHvilke dyr finner du på bildet? Hvem av dem har du møtt på ordentlig?"],
     del: [
       { navn: "What is it?", ferd: ["e0-dyr"], antall: 0,
         inn: [

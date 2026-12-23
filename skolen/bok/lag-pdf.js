@@ -1,6 +1,6 @@
 /* Setter lærebøkene som PDF: node skolen/bok/lag-pdf.js <mappe> <bok-id> [<bok-id> …] [--ferdig]
    --ferdig skriver også sidetall og størrelse i pdf.json og forsiden i forsider/ (brukes før publisering, sammen med lag-liste.js).
-   Trenger Playwright (Chromium) og python3 med pypdf. Siden settes to ganger: første gang for å finne sidetallene til innholdslista. */
+   Trenger Playwright (Chromium) og python3 med pypdf, pillow og helst pikepdf (som gjør filene mye mindre). Siden settes to ganger: første gang for å finne sidetallene til innholdslista. */
 const fs = require("fs"), path = require("path"), { execFileSync } = require("child_process"), { chromium } = require("playwright"), last = require("./last");
 const ferdig = process.argv.includes("--ferdig"), [ut, ...ider] = process.argv.slice(2).filter(x => x !== "--ferdig"), ROT = path.join(__dirname, ".."), fil = p => "file://" + path.join(ROT, p);
 const esc = s => String(s).replace(/\*\*/g, "").replace(/\\/g, "\\\\").replace(/"/g, '\\"');

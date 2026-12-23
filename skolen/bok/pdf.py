@@ -17,6 +17,12 @@ else:
         if merke not in side: continue
         p = w.add_outline_item(tekst, side[merke] - 1, parent=mor if nivaa else None)
         if not nivaa: mor = p
-    w.add_metadata({"/Title": o["tittel"], "/Author": "Stjernereisen, skuff.no", "/Subject": o["fag"]})
+    w.add_metadata({"/Title": o["tittel"], "/Author": "Skolen, skuff.no", "/Subject": o["fag"]})
     w.root_object[NameObject("/Lang")] = TextStringObject("nb-NO")
-    w.write(fil); print(f"{len(r.pages)} sider")
+    w.write(fil)
+    # Merkingen for skjermlesere er over hundre tusen små objekter i en mattebok. Pakket sammen blir filen under halvparten så stor
+    try:
+        import pikepdf
+        with pikepdf.open(fil, allow_overwriting_input=True) as q: q.save(fil, object_stream_mode=pikepdf.ObjectStreamMode.generate, compress_streams=True)
+    except ImportError: print("(pikepdf mangler: filen er ikke pakket)", file=sys.stderr)
+    print(f"{len(r.pages)} sider")

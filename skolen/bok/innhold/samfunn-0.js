@@ -133,6 +133,7 @@ const VO = { voksen: true }, U = { ...FOLK,
   emil: { hud: "#f3cfae", haar: "#d9b04a", fris: "luggbob", genser: "#5b91d8", bukse: "#7a5a3c", sko: "#4caf50" }, siri: { hud: "#e8bd98", haar: "#9a4a2a", fris: "knute", genser: "#e0a21e", bukse: "#3a3f55", sko: "#5b3b24", ...VO }, tom: { hud: "#6f4630", haar: "#1d1614", fris: "skallet", skjegg: true, genser: "#c0567a", bukse: "#4a4f63", sko: "#1f1f2b", ...VO },
   emilmor: { hud: "#f3cfae", haar: "#d9b04a", fris: "hale", genser: "#7fb8a4", bukse: "#4c4660", sko: "#3a2a22", ...VO }, lillesos: { hud: "#f3cfae", haar: "#d9b04a", fris: "bob", genser: "#ff8fb3", bukse: "#7a5bd0", sko: "#ffc93c" },
   iben: { hud: "#c68a5c", haar: "#2a1c17", fris: "afro", genser: "#6fc3e8", bukse: "#d8432a", sko: "#fff6e5" }, pappa1: { hud: "#e9c3a0", haar: "#a8682c", fris: "kort", bart: true, genser: "#3f6f8f", bukse: "#4a4f63", sko: "#5b3b24", ...VO }, pappa2: { hud: "#9a6640", haar: "#1d1614", fris: "kort", genser: "#f0853a", bukse: "#2f3b57", sko: "#f2f2f2", briller: "#1f1f2b", ...VO },
+  odd9: { hud: "#e8bd98", haar: "#8c3b2a", fris: "kort", genser: "#5b5166", bukse: "#2f3b57", sko: "#f2f2f2" },
   mmormor: { hud: "#f3cfae", haar: "#e6e2ea", fris: "bob", genser: "#d9573f", bukse: "#3a3f55", sko: "#8a4a2a", ...VO }, renhold: { hud: "#d7a172", haar: "#211a1c", fris: "kort", bart: true, genser: "#4f9aa8", bukse: "#2f3b57", sko: "#1f1f2b", ...VO }
 };
 // En person fra listen over. Áhkku har alltid en føflekk på haka, og voksne holder hendene lavere

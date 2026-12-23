@@ -106,7 +106,7 @@ bok("norsk-2", {
     "Hvordan hører du at det er ett ord? Si det høyt. I *ananasbiter* sier du alt i én fart, og du trykker hardest på starten.\n\nNoen ganger trengs det litt **lim** mellom ordene, en **e** eller en **s**: hund + e + hus = *hundehus*. Skip + s + hund = *skipshund*.",
     { gjor: "Skriv ti små ord på ti lapper: *sel, kake, hus, båt, sokk, regn, sol, bok, ost, lue*. Legg dem med teksten ned. Trekk to og sett dem sammen. Hva er ei *ostelue*? Hva kan ei *lueost* være? Tegn den rareste.", navn: "Ordfabrikken" }
   ], oppg: [
-    O(1, "Sett strek mellom de to ordene, slik: post|kasse.", ordrad(["fiskebåt", "sommerferie", "snøball", "melketann"], { s: 40 }), "fiske|båt, sommer|ferie, snø|ball, melke|tann"),
+    O(1, "Sett strek mellom de to ordene, slik: post|kasse.", ordrad(["fiskebåt", "sommerferie", "snøball", "melketann"], { s: 35 }), "fiske|båt, sommer|ferie, snø|ball, melke|tann"),
     O(2, "Bytt plass på de to ordene, og skriv det nye ordet. Hva er det?\n\na) kakeform → __________\nb) hageslange → __________", null, "a) formkake: en kake som er stekt i form. b) slangehage: en hage med slanger, eller en hage for slanger."),
     O(4, "På øya bor det en **saueklipper**, en **fyrvokter** og en **brevskriver**. Hva gjør de? Skriv én setning om hver.", null, "For eksempel: Saueklipperen klipper sauer. Fyrvokteren passer på fyret. Brevskriveren skriver brev.", { linjer: 3 }),
     O(5, "To lapper ser nesten like ut. Hva betyr de? Tegn.", smorbrod(), "«Smør brød!» er en beskjed: Du skal smøre brødet. Et smørbrød er noe du kan spise.")
@@ -119,7 +119,7 @@ bok("norsk-2", {
     { gjor: "Les diktet høyt to ganger. Den ene leser, den andre klapper stavelsene i det lange ordet. Så bytter dere. Klarer dere hele ordet uten å stoppe?", navn: "Klapp og les" }
   ], oppg: [
     O(1, "Tegn buer under ordene, én bue for hver stavelse.", ordrad(["banan", "postkasse", "øy", "gulrot"], { s: 46, h: 130 }), "ba-nan (2), post-kas-se (3), øy (1), gul-rot (2)"),
-    O(2, "Skriv ordene i ruta de hører hjemme i: **sau, melkeglass, vindu, kråke, is, trommeslager, sommerferie, lampe, brev**.", sorter(["1 bit", "2 biter", "3 eller 4 biter"], 3), "1 bit: sau, is, brev. 2 biter: vindu, kråke, lampe. 3 eller 4 biter: melkeglass (3), trommeslager (4), sommerferie (4)."),
+    O(2, "Skriv ordene i ruta de hører hjemme i: **sau, melkeglass, vindu, kråke, is, trommeslager, fiskekake, lampe, brev**.", sorter(["1 bit", "2 biter", "3 eller 4 biter"], 3), "1 bit: sau, is, brev. 2 biter: vindu, kråke, lampe. 3 eller 4 biter: melkeglass (3), trommeslager (4), fiskekake (4)."),
     O(5, "Hvor mange stavelser er det i **sjokoladekakespisekonkurranse**? Lag så ditt eget monsterord av minst tre ord. Les det for noen!", null, "12 stavelser. Et eget monsterord kan være skolesekkglidelåsknapp.", { linjer: 1 })
   ] },
   { navn: "Kan du rope vokalen?", ferd: ["s2-lang-kort"], antall: 1, km: "KM14145 KM14146", inn: [
@@ -138,7 +138,7 @@ bok("norsk-2", {
     "Når vokalen er **kort**, skriver vi ofte to like konsonanter etter den. Det heter **dobbel konsonant**. Den ekstra bokstaven er som et skilt til den som leser: *Skynd deg forbi vokalen!*",
     { f: tvillinger([["tak", "hus", "takk", "🙏"], ["gul", "🟡", "gull", "🥇"], ["pen", "🌸", "penn", "🖊️"], ["hat", "😠", "hatt", "🎩"]]), t: "Én bokstav skiller. Les begge ordene høyt, og hør på vokalen." },
     { regel: "**Kort** vokal: to like konsonanter etter. ka**tt**, ba**ll**, so**kk**\n\n**Lang** vokal: bare én. ta**k**, so**l**, bå**t**", navn: "Én eller to?" },
-    "Så er det to ting å passe på.\n\nEr det to **ulike** konsonanter fra før, trengs det ingen ekstra: *fisk, hest, melk*.\n\nOg ingen norske ord slutter på mm. Vi skriver *rom, drøm* og *lam*. Men inni ordet kommer den andre m-en fram: *rommet, drømmen, lammet*.",
+    "Så er det to ting å passe på.\n\nEr det to **ulike** konsonanter fra før, trengs det ingen ekstra: *fisk, hest, melk*.\n\nOg nesten ingen norske ord slutter på mm. Vi skriver *rom, drøm* og *lam*. Men inni ordet kommer den andre m-en fram: *rommet, drømmen, lammet*.",
     { feil: "en kat", rett: "A-en i *katt* er kort. Kan du rope den? Nei. Da skal det være to t-er: en **katt**." },
     { les: "Kista med gul", tekst: "Leo hadde tegnet et kart. Han hadde brent litt på kanten av det også, så det så gammelt ut. (Far hjalp til.)\n\n«Under den store steinen ligger det ei kiste med *gul*», leste Mira.\n\n«Gul hva da?» spurte Omar. «Gul maling?»\n\n«Gule bananer?» sa Una.\n\n«Gul sennep!» sa Selma. «Da blir jeg med.»\n\nLeo ble rød i ansiktet. «Gull!» sa han. «Det skal stå *gull*!»\n\n«Da mangler det en l», sa Mira. «Uten den graver vi etter sennep.»\n\nLeo skrev en l til. Så gravde de lenge.\n\nDe fant ikke gull. Men de fant en gul sokk." },
     { f: skattekart() }
@@ -176,7 +176,7 @@ bok("norsk-2", {
     O(4, "Les brevet ditt høyt for noen. Hva forsto de godt? Hva lurte de på? Rett én ting i brevet etterpå.", null, undefined, { linjer: 1 }),
     O(5, "Hvilke tre spørsmål ville du stilt K. for å finne ut hvem det er? Hvorfor ville akkurat de hjelpe deg?", null, "Gode spørsmål kan bare ha ett svar, for eksempel: Hva heter øya? Hva heter du? Hva ser du fra vinduet ditt?", { linjer: 4 })
   ] }
-], sam: ["Et **sammensatt ord** er to ord som blir ett: post + kasse = postkasse. Det siste ordet sier hva det er.", "Et langt ord leser du bit for bit. I hver **stavelse** er det én vokal.", "En **lang vokal** kan du rope: sooool. En **kort vokal** går fort: katt.", "Etter en kort vokal kommer det ofte **to like konsonanter**. Ingen ord slutter på mm.", "Et brev sier hvem det er til, hva du vil si, og hvem det er fra."] }
+], sam: ["Et **sammensatt ord** er to ord som blir ett: post + kasse = postkasse. Det siste ordet sier hva det er.", "Et langt ord leser du bit for bit. I hver **stavelse** er det én vokal.", "En **lang vokal** kan du rope: sooool. En **kort vokal** går fort: katt.", "Etter en kort vokal kommer det ofte **to like konsonanter**. Nesten ingen ord slutter på mm.", "Et brev sier hvem det er til, hva du vil si, og hvem det er fra."] }
 ]);
 BOKER["norsk-2"].v = V;
 }

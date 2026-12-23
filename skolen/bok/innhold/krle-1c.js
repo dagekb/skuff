@@ -21,11 +21,11 @@ const skopar = () => { const o = ["👟", "🥾", "👡", "👞"], n = ["👞", 
 return [
 { navn: "Huset med klokka", laer: ["Finne fram i en **kirke** og si hva tingene brukes til.", "Kjenne igjen en **moské**, en **synagoge** og et **tempel**.", "Vite hva samene feirer 6. februar."], inn: [
   { f: havna("januar", { lykta: "kirke" }), t: "Det er januar, og snøen ligger tykt på takene. **Hvor høyt oppe er lykta nå?**", stor: true },
-  "Selma må legge hodet helt bakover. Lyset har aldri bodd så høyt oppe før. «Det har klatret opp for å se etter meg», tenker Selma og vinker med luffen.\n\nI virkeligheten er det slik: Klassen har vært på besøk i kirken, og Leo satte lykta i tårnvinduet for å få begge hendene fri. Så glemte han den. Hvorfor trengte Leo begge hendene? Bla om, så ser du det."
+  "Selma må legge hodet helt bakover. Lyset har aldri bodd så høyt oppe før. «Det har klatret opp for å se etter meg», tenker Selma og vinker med luffen.\n\nI virkeligheten er det slik: Klassen har vært på besøk i kirken, og Leo satte lykta i tårnvinduet for å få begge hendene fri. Så glemte han den. Hvorfor trengte Leo begge hendene? Det ser du snart."
 ], del: [
   { navn: "Inne i kirken", ferd: ["kr1-kirken"], km: "KM14586 KM14588 KM14596", antall: 0, inn: [
     "Trappa i tårnet går rundt og rundt. På toppen venter kirketjeneren med et lurt smil. «Hold dere for ørene», sier hun.",
-    { f: taarnet(), t: "Klokka er like tung som en liten bil. Nede i kirken kjenner Omar det dirre i gulvet." },
+    { f: taarnet(), t: "En stor kirkeklokke kan være like tung som en bil. Nede i kirken kjenner Omar at gulvet dirrer." },
     "**Kirken** er huset der kristne samles. Klokkene ringer når folk skal komme. De ringer også når noen gifter seg, og når noen skal begraves. Lenge før folk hadde klokke på armen, kunne de høre på kirkeklokka at det var søndag.\n\nInne i kirken er det så stille at alle begynner å hviske. Ingen har bedt dem om det.",
     { f: TROB("kirke", { navn: true }), t: "**Pek og let:** Hvor er døpefonten? Hvor er orgelet?", stor: true },
     { f: rader([[T3("alter"), "Alteret", "er bordet lengst framme. Der står det ofte lys og et kors."], [T3("font"), "Døpefonten", "er skåla med vann. Der blir barn og voksne døpt."], [T3("prekestol"), "Prekestolen", "er høyt oppe. Der står presten og snakker til alle."], [T3("orgel"), "Orgelet", "spiller til salmene. En salme er en sang i kirken."]], { h: 116 }) },
@@ -34,7 +34,7 @@ return [
     { gjor: "Lag et **flaskeorgel**. Fyll litt ulikt med vann i tre like flasker. Blås rett over kanten på hver av dem. Hvilken flaske lager den dypeste tonen? Kan dere spille en melodi?", navn: "Prøv selv" },
     "Noen kirker er store, og noen er små. Noen er helt nye. De eldste vi har av tre, heter **stavkirker**. Flere av dem er over åtte hundre år gamle, og på taket sitter det drager.",
     { rad: [{ f: TROB("kirkeute"), t: "en hvit trekirke" }, { f: TROB("stavkirke"), t: "en stavkirke. Finner du dragene?" }] },
-    "Noen går i kirken hver søndag. Noen er der bare når det er dåp, bryllup eller begravelse, og noen er der aldri. Alle får komme inn."
+    "Noen går i kirken hver søndag, noen bare når det er dåp eller bryllup, og noen aldri. Alle får komme inn."
   ], oppg: [
     O(1, "Hva heter det? Trekk strek.", kobl([[[T3("orgel"), ""], "døpefonten"], [[T3("font"), ""], "alteret"], [[T3("alter"), ""], "prekestolen"], [[T3("prekestol"), ""], "orgelet"]].map((x, i) => [x[0], ["orgelet", "døpefonten", "alteret", "prekestolen"][i]]), [2, 0, 3, 1], { vb: 160, h: 112 }), "Øverst er orgelet. Så kommer døpefonten, alteret og prekestolen."),
     O(1, "Sett kryss for det du finner **i** eller **på** en kirke.", jaNei([["🔔", "Klokker i tårnet"], ["🕯️", "Lys på alteret"], ["🛗", "Heis på taket"], ["🪑", "Benker å sitte på"]]), "Ja, ja, nei og ja."),
