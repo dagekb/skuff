@@ -187,7 +187,7 @@ const bokst = (c, hv = "strek", f) => {
   const str = (w, farge, x = "") => B.s.map(q => `<path d="${q.d}" fill="none" stroke="${farge}" stroke-width="${q.prikk ? w * 1.25 : w}" stroke-linecap="round" stroke-linejoin="round" ${q.prikk ? "" : x}/>`).join("");
   if (hv === "strek") return str(8, f === RODB || f === BLAB ? S : f);
   if (hv === "tykk") return str(18, S) + str(13.5, f);
-  if (hv === "prikk") return str(5.4, "#a3a9bd", 'stroke-dasharray=".1 9.5"') + B.s.slice(0, 1).map(q => C(...q.start, 4.6, "#2f9e5b", 0)).join("");
+  if (hv === "prikk") return str(5.8, "#747b94", 'stroke-dasharray=".1 9.8"') + B.s.slice(0, 1).map(q => C(...q.start, 4.6, "#2f9e5b", 0)).join("");
   if (hv === "start") return C(...B.s[0].start, 4.6, "#2f9e5b", 0);
   return str(17, f) + str(2.2, S, 'stroke-dasharray="6 4.5"') + B.s.map(q => q.prikk ? "" : spiss(q.slutt, q.r2, 8, S)).join("") + B.s.map((q, i) => { const l = Math.hypot(...q.r1) || 1, o = (NRP[c] || [])[i] || [-q.r1[0] / l * 15, -q.r1[1] / l * 15]; return C(q.start[0] + o[0], q.start[1] + o[1], 8.4, "#1f7a45", 0) + TX(q.start[0] + o[0], q.start[1] + o[1] + 4.6, String(i + 1), { s: 13, f: "#fff" }); }).join("");
 };

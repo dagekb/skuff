@@ -30,10 +30,10 @@ return [
     { f: trapp(true), t: "Lampene heter **diyaer**. Mormor har fylt olje i dem." },
     "Elias og familien hans er hinduer, og i kveld er det **diwali**, lysfesten. Hele leiligheten er vasket. Mamma har laget søte kuler av melk og sukker. Elias har spist fire. Han sier to.\n\n«Hvorfor lager dere en vei av lys?» spør Omar, som er på besøk. Da forteller mormor.",
     { les: "Lampene som viste vei", av: "Hinduer forteller", f: veien(), tekst: "Prins Rama og Sita var gift og veldig glade i hverandre. De måtte bo i skogen i fjorten år.\n\nEn dag tok kongen Ravana med seg Sita til en øy langt ute i havet. Ravana hadde ti hoder! Rama lette overalt. Han fikk hjelp av den modige apen Hanuman og en hel hær av aper. De la stein etter stein i havet til det ble en bro. Rama vant over Ravana, og Sita ble fri.\n\nNå kunne de gå hjem. Men det var en natt uten måne, så mørk at de ikke så føttene sine. Folk i byen tenkte: Hvordan skal de finne veien? Da satte de ut lamper. Én ved hver dør, og så én til, og én til. Til slutt gikk det en stripe av lys helt fram til byen, og Rama og Sita kom hjem." },
-    { f: fig(300, 300, G(150, 150, .8, rangoli()), "Et rundt mønster i mange farger", 300), side: true },
+    { f: fig(300, 300, G(150, 150, .8, rangoli()), "Et rundt mønster i mange farger", 230), side: true },
     "Mange hinduer lager også et mønster av farget pulver foran døra. Det heter **rangoli** og sier velkommen. Noen forteller om gudinnen Lakshmi på diwali. De håper at hun kommer innom med lykke.",
-    { visste: "Sikher og jainer har også lysfest på denne tiden. Sikher forteller om lederen sin, **Guru Hargobind**. Da han slapp ut av fengselet, fikk han med seg 52 andre fanger." },
     { gjor: "Lag en **rangoli** på et brett eller ute på bakken. Bruk tørre bønner, makaroni, blader eller kritt. Begynn i midten, og bygg utover i ring.", navn: "Prøv selv: et mønster som sier velkommen" },
+    { visste: "Sikher og jainer har også lysfest på denne tiden. Sikher forteller om lederen sin, **Guru Hargobind**. Da han slapp ut av fengselet, fikk han med seg 52 andre fanger." },
     { snakk: "Elias sender lykta videre med dette: **Hva er den fineste måten å få noen hjem på?**", navn: "Spørsmålet i Lykteboka" }
   ], oppg: [
     O(1, "Noen har glemt å tenne lampene! Tegn en flamme på hver. Hvor mange er det?", trapp(false, false), "Det er åtte lamper."),

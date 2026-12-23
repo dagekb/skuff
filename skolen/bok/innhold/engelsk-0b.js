@@ -38,7 +38,7 @@ const rakett = () => { return ark(1000, 330, seq(10).map(i => { const n = 10 - i
 const bein = () => ark(1000, 330, ["bird", "cat", "spider", "snake"].map((n, i) => R(i * 250 + 8, 6, 234, 316, HV, 18, 2.6) + bilde(i * 250 + 125, 116, n, 1.9) + R(i * 250 + 82, 232, 86, 78, HV, 10, 3)).join(""), "Fire dyr, og en rute under hvert");
 
 /* 2C */
-const sko = () => scene(1000, 420, V.rom(1000, 420, 300, "#fdeee6") + staar(300, 396, "shoe", 3.7) + G(290, 330, 1.25, pick({ v: "opp", munn: "aapen", oye: "glad" })) + P("M150 300C190 280 200 262 210 242L300 226C330 262 390 296 460 316L470 380H132V250C140 280 146 292 150 300Z", "#3f78c4", 0).replace("fill=", 'opacity="0" fill=') + si(290, 26, "Big!", { til: [0, 26], s: 60 }) + staar(620, 396, "sock", .8) + si(620, 236, "Small!", { til: [0, 30], s: 40 }) + barn("omar", 850, 410, { munn: "ler", v: [-50, -110] }, 1.6), "Pickle står i en stor sko. Ved siden av ligger en liten sokk");
+const sko = () => scene(1000, 350, V.rom(1000, 350, 234, "#fdeee6") + `<g transform="translate(0 -72)">` + staar(300, 396, "shoe", 3.7) + G(290, 330, 1.25, pick({ v: "opp", munn: "aapen", oye: "glad" })) + P("M150 300C190 280 200 262 210 242L300 226C330 262 390 296 460 316L470 380H132V250C140 280 146 292 150 300Z", "#3f78c4", 0).replace("fill=", 'opacity="0" fill=') + si(494, 116, "Big!", { til: [-128, 60], s: 60 }) + staar(620, 396, "sock", .8) + si(620, 236, "Small!", { til: [0, 30], s: 40 }) + barn("omar", 850, 410, { munn: "ler", v: [-50, -110] }, 1.6) + "</g>", "Pickle står i en stor sko. Ved siden av ligger en liten sokk");
 const snegle = () => V.T.snegl ? V.T.snegl() : P("M-46 43C-42 32 -26 34 -12 34H18C30 32 32 14 32 2C32 -10 48 -10 48 2C50 26 42 44 22 44H-40Z", "#f3dcc0") + P("M36 -5L31 -24M43 -5L47 -24", "none", 2.6) + C(31, -26, 3.4, S, 0) + C(47, -26, 3.4, S, 0) + C(-6, 10, 27, "#d9843b") + P("M-4 12C-4 5 7 5 7 14C7 27 -17 27 -17 9C-17 -9 9 -11 16 3", "none", 3) + P("M38 10Q43 13 46 9", "none", 2.2);
 const dorAapen = () => R(-28, -44, 56, 88, "#4b3a2c", 2) + P("M-28 -44L14 -34V38L-28 44Z", BLA) + C(6, 4, 3.4, GUL, 1.6), orm = l => () => OS(l ? "M-46 24Q-34 -8 -20 14T6 14T32 14T46 0" : "M-14 18Q-6 2 4 14T14 10", "#6cc070", 12) + C(l ? 46 : 14, l ? -1 : 9, 2.6, S, 0);
 const par = [["big", "small", "elephant", "mouse", 1.5, .62], ["long", "short", orm(1), orm(0), 1.5, 1.5], ["up", "down", null, null], ["hot", "cold", "soup", "ice cream", 1.4, 1.4], ["fast", "slow", "car", snegle, 1.4, 1.4], ["open", "closed", dorAapen, "door", 1.35, 1.35]];
@@ -107,7 +107,7 @@ B0.mer = [...(B0.mer || []), () => { const V = B0.v(), B = B0.k2(), { hoyt, O, v
         ] },
       { navn: "Big and small", ferd: ["e0-stor"], antall: 0,
         inn: [
-          "I gangen hjemme hos Omar står det en sko. Den er så stor at Pickle kan stå oppi den.\n\n«~Big!~» sier Pickle.\n\nVed siden av ligger en bitte liten sokk. Den er til Adam, lillebroren til Omar.\n\n«~Small!~» sier Pickle med pipestemme.",
+          "I gangen hjemme hos Omar står det en sko. Den er så stor at Pickle kan stå oppi den.\n\n«~Big!~» sier Pickle.\n\nOg der ligger sokken til Adam, lillebroren til Omar.\n\n«~Small!~» sier Pickle med pipestemme.",
           { f: B.sko() },
           "~Big~ og ~small~ er motsetninger. De er så ulike som to ord kan bli. Her er flere:",
           { f: B.motsatt() },
@@ -125,14 +125,16 @@ B0.mer = [...(B0.mer || []), () => { const V = B0.v(), B = B0.k2(), { hoyt, O, v
         ] },
       { navn: "Where is Pickle?", km: "KM13334",
         inn: [
-          "Det er torgdag! Leo selger epler, og Una har kjøpt ballonger. Hunder, katter og fugler er også på besøk. Men ~where is Pickle?~\n\nFinn også alt som er i raden nederst. ~How many?~ Skriv tallet i ruta, eller tegn prikker.",
+          "Det er torgdag! Leo selger epler, og Una har kjøpt ballonger. Hunder, katter og fugler er også på besøk. Men ~where is Pickle?~",
+          { gjor: "Lek marked med små ting dere har: steiner, knapper eller klosser. Barnet selger, og den voksne handler.\n\n~Hello! Three buttons, please!~ sier den voksne. ~Please~ er det høflige ordet når vi ber om noe. Barnet teller opp: ~One, two, three!~\n\n~Thank you! Goodbye!~ Så bytter dere plass.", navn: "Hello! Three, please!" },
+          "Let på det store bildet. Finn også alt som er i raden nederst. ~How many?~ Skriv tallet i ruta, eller tegn prikker.",
           { f: B.torget() }
         ],
         oppg: [
           O(1, "Let etter Pickle. Pek og si ~Here!~ Tell så dyrene og tingene i raden nederst.", "", "Pickle sitter på pipa til det rosa huset. ~Two dogs, three cats, four balloons, five birds, six flowers, ten apples.~"),
           O(2, hoyt("Finn og pek.", "~A red bike.~", "~A green balloon.~", "~A black cat.~", "~A yellow house.~"), "", "Sykkelen står til høyre, den grønne ballongen henger nederst, den svarte katten sitter foran, og det gule huset er til venstre."),
           O(3, hoyt("Er det sant? Svar ~Yes!~ eller ~No!~", "~I can see three cats.~", "~I can see ten dogs.~", "~The boat is blue.~", "~Una is up in the tree.~"), "", "1 ~Yes!~ 2 ~No!~ Det er to hunder. 3 ~Yes!~ 4 ~No!~ Hun står på bakken."),
-          O(4, "Den ene hunden er ~big~, og den andre er ~small~. Hvilke andre ting på torget er store og små? Finn tre par.", "", "For eksempel huset og pipa, treet og blomsten, bilen og båten. Alt dere kan forklare, er riktig."),
+          O(4, "Den ene hunden er ~big~, og den andre er ~small~. Hvilke andre ting på torget er store og små? Finn tre par.", "", "For eksempel huset og blomsten, treet og fuglen, sykkelen og eplet. Alt dere kan forklare, er riktig."),
           O(5, "Tegn en bod du ville hatt på torget. Hva selger du? Hvor mange har du? Rop det ut så alle hører det!", tegn(470, "One, two, three …"), "For eksempel ~Five red apples!~ eller ~Two big cakes!~")
         ] }
     ],
@@ -160,7 +162,7 @@ const skygger = () => strek(["cow", "giraffe", "duck", "crocodile"], ["duck", "c
 const gaater = () => ring([["mouse", "elephant", "horse"], ["frog", "snake", "monkey"], ["penguin", "sheep", "cow"], ["bear", "monkey", "giraffe"]], { h: 106, s: 1 });
 /* 3B */
 const LYD = [["cow", "Moo!", "mø"], ["dog", "Woof!", "voff"], ["cat", "Meow!", "mjau"], ["pig", "Oink!", "nøff"], ["sheep", "Baa!", "bæ"], ["horse", "Neigh!", "vrinsk"], ["duck", "Quack!", "kvakk"], ["cockerel", "Cock-a-\ndoodle-doo!", "kykeliky"], ["frog", "Ribbit!", "kvekk"], ["mouse", "Squeak!", "pip"], ["lion", "Roar!", "brøl"], ["bee", "Buzz!", "summ"]];
-const lyder = () => helside(felt(LYD.map(([n, e, o]) => d => bilde(d / 2, 176, n, 1.55) + (n === "cockerel" ? si(d / 2, 12, e, { til: [-20, 26], s: 29 }) : si(d / 2, 18, e, { til: [-20, 30], s: 46 })) + TX(d - 24, 282, o, { s: 30, f: "#5b6078", a: "end" })), { kol: 3, h: 300, f: ["#e6f4df", "#fdf0d3", "#e3f1fb", "#fbe3ec", "#ece4fa"] }));
+const lyder = () => helside(felt(LYD.map(([n, e, o]) => d => bilde(d / 2, 166, n, 1.42) + (n === "cockerel" ? si(d / 2, 12, e, { til: [-20, 26], s: 29 }) : si(d / 2, 18, e, { til: [-20, 30], s: 46 })) + TX(d - 22, 258, o, { s: 30, f: "#5b6078", a: "end" })), { kol: 3, h: 274, f: ["#e6f4df", "#fdf0d3", "#e3f1fb", "#fbe3ec", "#ece4fa"] }));
 const mcd = () => fig(1000, 330, bg(1000, 330, "#c9ebfb", "#a8d58e", 190) + laave(830, 262, .72) + traktor(250, 306, 1.35) + G(300, 150, .92, hode({ hud: "#e9b48f", haar: "#d6d6de", fris: "kort", skjegg: true }, { munn: "ler" }) + P("M-36 -16H36M-24 -18C-24 -46 24 -46 24 -18Z", "#e9c46a", 3)) + note(120, 60, 60) + note(400, 54, 60, RØD) + staar(450, 306, "cow", 1.5) + staar(570, 306, "pig", 1.2) + staar(660, 312, "duck", .9) + G(148, 188, .75, pick({ v: "ut", munn: "gaper", oye: "lukket" })), "En bonde med skjegg synger på traktoren sammen med dyrene");
 const tryne = () => ring([["cow", "cat", "bee"], ["duck", "horse", "dog"], ["mouse", "pig", "lion"], ["sheep", "frog", "cockerel"]], { h: 88, s: .84 });
 const tull = () => rad(["cow", "dog", "duck", "pig", "mouse", "frog"], { kol: 3, h: 300, s: 1.8, under: "rute", nrs: true });

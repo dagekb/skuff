@@ -85,8 +85,8 @@ BOKER["norsk-2"].mer = [...(BOKER["norsk-2"].mer || []), () => [
     { les: "Brillene til bestefar", tekst: "Bestefar leitar etter brillene sine.\n\nHan leitar i skuffa. Han leitar under senga. Han leitar i kjøleskapet også.\n\n«Kvar er dei?» ropar han. «Eg ser ingenting!»\n\nIda ser på bestefar. Så byrjar ho å le.\n\n«Kva ler du av?» seier bestefar.\n\n«Du har dei på hovudet!» seier Ida.\n\nBestefar kjenner etter. «Der er dei, ja», seier han. «Men kvifor ligg osten i skuffa?»" },
     { f: brilleleit() },
     { regel: "Kan du ikke ordet **byrjar**? Les videre: *Så byrjar ho å le.* Hva gjør hun like før hun ler? Hun **begynner**. Setningen ga deg svaret.", navn: "La setningen hjelpe" },
-    { les: "Regn i natta", dikt: true, tekst: "Regnet på ruta slår tromme i natt,\nhoppar på taket og vekkjer ein katt.\nDet spring over vegen, det syng i ei renne,\nog no vil det inn, det kan eg kjenne.\n\nEg ligg under dyna, så tørr og så varm,\nmed bamsen min trygg på min høgre arm.\nI morgon tek eg på støvlar og hatt.\nDå skal vi leike. Men no: God natt!" },
     { f: regnnatt() },
+    { les: "Regn i natta", dikt: true, tekst: "Regnet på ruta slår tromme i natt,\nhoppar på taket og vekkjer ein katt.\nDet spring over vegen, det syng i ei renne,\nog no vil det inn, det kan eg kjenne.\n\nEg ligg under dyna, så tørr og så varm,\nmed bamsen min trygg på min høgre arm.\nI morgon tek eg på støvlar og hatt.\nDå skal vi leike. Men no: God natt!" },
     { les: "Gåte", tekst: "Kva er det som går og går,\n\nmen aldri kjem til døra?" }
   ], oppg: [
     O(1, "Hva fant dere ut? Sett kryss.", jaNei([[null, "Bestefar har brillene på hodet."], [null, "Brillene ligger i kjøleskapet."], [null, "Osten ligger i skuffen."]], { ja: "ja", nei: "nei", s: 38 }), "ja, nei, ja"),
@@ -111,14 +111,14 @@ BOKER["norsk-2"].mer = [...(BOKER["norsk-2"].mer || []), () => [
   ] },
   { navn: "Hund eller katt?", ferd: ["l2-samtale"], antall: 1, km: "KM14142 KM14149 KM14140", inn: [
     "Dette er et lite skuespill. Vær fire sammen, og velg hver deres rolle. Navnet foran viser hvem som skal snakke. Det leser dere ikke høyt.",
-    { les: "Klassedyret", dikt: true, tekst: "**Una:** Jeg synes klassen skal ha hund, fordi en hund kan være med ut i friminuttet.\n**Omar:** Jeg er uenig. En katt er bedre, fordi den ikke bjeffer når vi leser.\n**Una:** Godt poeng. Men en katt vil jo bare ligge i vinduet.\n**Mira:** Kan jeg si noe? Søsteren min er allergisk mot begge deler.\n**Omar:** Å, det hadde jeg ikke tenkt på.\n**Selma:** Hva med ei sild?\n**Una:** Selma! Du vil jo bare spise den!\n**Selma:** Ja. Men *etterpå* er det ingen som er allergiske.\n**Mira:** Hva med å lage dyret selv? Et kosedyr som får bli med hjem i helgene?\n**Omar:** Det er jeg enig i!\n**Una:** Jeg også. Kan det være litt hund og litt katt?" },
     { f: duell() },
+    { les: "Klassedyret", dikt: true, tekst: "**Una:** Vi bør ha hund, fordi den kan være med ut i friminuttet.\n**Omar:** Jeg er uenig. Vi bør ha katt, fordi den ikke bjeffer.\n**Una:** Godt poeng. Men en katt vil jo bare ligge i vinduet.\n**Mira:** Kan jeg si noe? Søsteren min er allergisk mot begge deler.\n**Omar:** Å, det hadde jeg ikke tenkt på.\n**Selma:** Hva med ei sild?\n**Una:** Selma! Du vil jo bare spise den!\n**Selma:** Ja. Men *etterpå* er det ingen som er allergiske.\n**Mira:** Hva med å lage dyret selv? Et kosedyr som får bli med hjem i helgene?\n**Omar:** Det er jeg enig i!\n**Una:** Jeg også. Kan det være litt hund og litt katt?" },
     "Una og Omar er uenige, men ingen er sure. De sier **hva** de mener, og så sier de **hvorfor**. Omar sier «Å, det hadde jeg ikke tenkt på». Det er lov å skifte mening når noen har en god grunn!",
     { f: samtaleball() },
     { tab: [["Når du vil …", "kan du si …"], ["ha ordet", "Kan jeg si noe?"], ["være enig", "Det er jeg enig i, fordi …"], ["være uenig", "Jeg ser det litt annerledes."], ["vite mer", "Hva mener du med det?"], ["ta med noen", "Hva synes du, Mira?"]] }
   ], oppg: [
-    O(2, "Hvilken grunn hadde Una, og hvilken grunn hadde Omar? Hvem fikk dem til å tenke nytt?", null, "Una: En hund kan være med ut i friminuttet. Omar: En katt bjeffer ikke når de leser. Mira fikk dem til å tenke nytt, for søsteren er allergisk.", { linjer: 3 }),
-    O(4, "Hva synes **du** klassen skal ha? Skriv hva du mener, og gi to grunner. Bruk **fordi**.", null, "For eksempel: Jeg synes vi skal ha et akvarium, fordi fisker er stille. Det er også fint å se på når vi er slitne.", { linjer: 4 }),
+    O(2, "Hvilken grunn hadde Una, og hvilken grunn hadde Omar? Hvem fikk dem til å tenke nytt?", null, "Una: En hund kan være med ut i friminuttet. Omar: En katt bjeffer ikke. Mira fikk dem til å tenke nytt, for søsteren er allergisk.", { linjer: 3 }),
+    O(4, "Hva synes **du** klassen skal ha? Skriv hva du mener, og gi to grunner. Bruk **fordi**.", null, "For eksempel: Jeg synes vi skal ha et akvarium, fordi fisker er stille. Det er også fint å se på.", { linjer: 4 }),
     { sp: "Hold en samtale i fem minutter. Velg ett spørsmål: Bør alle ha leksefri på fredag? Er sommer bedre enn vinter? Bør man få bruke lue inne? Den som holder en ball, snakker. Tell hvor mange ganger noen sier «fordi».", grad: 5, bred: true, svar: "Det finnes ikke ett riktig svar. Gode grunner svarer på hvorfor." }
   ] },
   { navn: "Svar til K.", km: "KM14143 KM14142 KM14147 KM14150", inn: [
@@ -130,10 +130,10 @@ BOKER["norsk-2"].mer = [...(BOKER["norsk-2"].mer || []), () => [
     O(1, "Hvilken haug hører det til? Skriv **blå**, **rød** eller **grønn**.\n\na) «Nå har en fisk tanna mi!»\nb) «Jeg har ni høner, men ingen hund.»\nc) «Mor mi køyrer båten.»", null, "a) rød, b) blå, c) grønn", { linjer: 3 }),
     O(2, "K. spør: *Kva gjer de når det regnar?* Hva betyr det? Skriv et svar.", null, "Det betyr: Hva gjør dere når det regner? For eksempel: Vi hopper i dammer og leser under et teppe.", { linjer: 3 }),
     O(3, "Skriv svar til K. Fortell om dialekten din, eller om et ord som bare din familie bruker.", null, undefined, { linjer: 7 }),
-    O(4, "Skriv tre spørsmål til K. som kan avsløre om Mira har rett. Velg spørsmål som K. ikke kan svare bare ja eller nei på.", null, "For eksempel: Hvor mange stoler er det i klasserommet ditt? Hvem lærte kråka å bære brev? Hva heter den som sitter ved siden av deg?", { linjer: 4 }),
-    O(5, "Fyll ut med dine egne grunner: *Jeg tror at K. er __________ fordi __________. Men det som ikke passer, er __________.*", null, undefined, { linjer: 5 })
+    O(4, "Skriv tre spørsmål til K. som kan avsløre om Mira har rett. Velg spørsmål som K. ikke kan svare bare ja eller nei på.", null, "For eksempel: Hvor mange stoler er det i klasserommet ditt? Hva heter den som sitter ved siden av deg?", { linjer: 4 }),
+    O(5, "Fyll ut med dine egne grunner: *Jeg tror at K. er __________ fordi __________. Men det som ikke passer, er __________.*", null, undefined, { linjer: 2 })
   ] }
-], sam: ["Vi snakker ulikt på ulike steder. Det heter **dialekt**, og alle dialekter er like fine.", "Når vi skriver, skriver vi ordene likt, selv om vi sier dem ulikt.", "**Nynorsk** og **bokmål** er to måter å skrive norsk på: ikkje og ikke, kva og hva.", "Ord kan varme, og ord kan stikke. Et ekte unnskyld sier hva du gjorde.", "I en god samtale lytter du, venter på tur og sier **hvorfor**."] },
+], sam: ["Vi snakker ulikt på ulike steder. Det heter **dialekt**, og alle dialekter er like fine.", "Når vi skriver, skriver vi ordene likt, selv om vi sier dem ulikt.", "**Nynorsk** og **bokmål** er to måter å skrive norsk på.", "Et ekte unnskyld sier **hva** du gjorde.", "I en god samtale lytter du, venter på tur og sier **hvorfor**."] },
 { navn: "Bøker, dikt og bilder", f: maibrygge(), laer: ["å finne ei bok du har lyst til å lese", "å skrive et boktips", "å kjenne stemningen i et dikt", "å fortelle med både bilder og ord", "å planlegge en lang fortelling"], inn: [
   "Det er mai, og vinden er vill. Selma skal akkurat til å legge et brev i postkassa da vinden tar det. *Ratsj!* Nå er det tre biter. Barna fanger dem, én etter én.",
   { f: bit(BLA, B7.kaja) },
@@ -199,9 +199,9 @@ BOKER["norsk-2"].mer = [...(BOKER["norsk-2"].mer || []), () => [
   ], oppg: [
     O(1, "Tegn planen til fortellingen din.", ark(1000, 330, ["Start", "Midt", "Slutt"].map((t, i) => R(6 + i * 332, 6, 322, 318, "#fff", 14, 2.6) + TX(26 + i * 332, 46, t, { s: 32, a: "start", f: MORK })).join(""), "Tre tomme ruter: start, midt og slutt"), undefined, { fri: 1 }),
     O(2, "Skriv en begynnelse som får andre til å lure på noe. Start med en lyd, en lukt eller noe noen sier.", null, "For eksempel: «Ikke snu deg», hvisket anda.", { linjer: 3 }),
-    O(3, "Gjør setningen levende. Vis det, ikke bare si det.\n\na) Hun var trøtt.\nb) Det var kaldt.", null, "For eksempel: a) Hodet hennes sank sakte ned i grøten. b) Pusten ble til hvit røyk, og nesa kjentes som en isbit.", { linjer: 4 }),
-    O(4, "Skriv fortellingen din, for hånd eller på tastatur. Her er plass til begynnelsen. Fortsett på et eget ark.", null, undefined, { linjer: 11 }),
-    O(5, "Les fortellingen for en annen. Be om **én ting som var bra**, og **ett spørsmål**. Hva endret du etterpå?", null, undefined, { linjer: 3 })
+    O(3, "Gjør setningen levende. Vis det, ikke bare si det.\n\na) Hun var trøtt.\nb) Det var kaldt.", null, "For eksempel: a) Hodet hennes sank sakte ned i grøten. b) Pusten ble til hvit røyk, og nesa kjentes som en isbit.", { linjer: 2 }),
+    O(4, "Skriv fortellingen din, for hånd eller på tastatur. Her er plass til begynnelsen. Fortsett på et eget ark.", null, undefined, { linjer: 6 }),
+    O(5, "Les fortellingen for en annen. Be om **én ting som var bra**, og **ett spørsmål**. Hva endret du etterpå?", null, undefined, { linjer: 2 })
   ] },
   { navn: "Svar til K.", km: "KM14142 KM14143 KM14145 KM14147", inn: [
     { les: "Det viktigste kommer først", tekst: "Barna satt på brygga med de tre bitene. De hadde lest dem så mange ganger at de kunne dem utenat.\n\n«Det viktigste kommer først», leste Leo fra konvolutten. «Men det første er jo bare: *Ku har vi ikke.*»\n\n«Kanskje K. er bonde», sa Omar.\n\nMira la den blå biten på skakke. Hun så på linjene. Hun så på begynnelsen av linjene. Så ble hun helt stille.\n\n«K», sa hun. «A. J. A.»\n\n«Hva sier du?» sa Una.\n\n«Ikke les *bortover*», sa Mira. «Les *nedover!*»\n\nUna grep den røde. «K, I, M … Kim!»\n\nLeo tok den grønne. Den var lang. «K, O, R, N, E …» Han måtte trekke pusten. «KORNELIUS!»\n\n«Kaja, Kim og Kornelius», sa Omar. «K., K. og K.!»\n\n**«ENDELIG!»** brølte Selma og hoppet så høyt at lua falt av. «Jeg har ikke sagt noe på NI MÅNEDER! Vet dere hvor *vondt* det gjør i en sel?»" },
@@ -211,7 +211,7 @@ BOKER["norsk-2"].mer = [...(BOKER["norsk-2"].mer || []), () => [
   ], oppg: [
     O(1, "Hvem er hvem? Trekk strek.", strekTil([["Kaja", () => EM(0, 28, "🐔", 80)], ["Kim", "hund"], ["Kornelius", () => G(0, 40, .9, kraake())]], [1, 2, 0], { h: 320 }), "Kaja – høner, Kim – hunden Vaffel, Kornelius – kråka"),
     O(2, "Kim har skrevet to ord feil i brevbiten sin. Finn dem, og skriv dem riktig.", null, "jette – gjette, hunn – hund", { linjer: 2 }),
-    O(3, "Hvilke spor pekte mot at K. var flere enn én? Skriv tre.", null, "For eksempel: tre farger blekk, tre par støvler, ett brev på nynorsk og resten på bokmål, både sju og åtte år, både «Jeg liker fiskekaker» og «Æsj».", { linjer: 4 }),
+    O(3, "Hvilke spor pekte mot at K. var flere enn én? Skriv tre.", null, "For eksempel: tre farger blekk, tre par støvler, ett brev på nynorsk, både sju og åtte år.", { linjer: 4 }),
     O(4, "Lag et hemmelig brev der den første bokstaven i hver linje blir **navnet ditt** eller navnet til en venn.", ark(1000, 480, [0, 1, 2, 3, 4, 5].map(i => rute(20, 14 + i * 78, 62) + linje(100, 72 + i * 78, 870)).join(""), "Seks linjer med ei rute til den første bokstaven foran hver linje"), "For eksempel OLA: Onsdag er best. / Lua mi er blå. / Alltid har jeg is i lomma.", { fri: 1 }),
     O(5, "Tenk på alle brevene. Var det greit av K. å ikke si at de var tre? Hva synes du? Gi en grunn.", null, undefined, { linjer: 3 })
   ] }

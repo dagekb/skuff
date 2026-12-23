@@ -39,7 +39,7 @@ BOKER["norsk-2"].mer = [...(BOKER["norsk-2"].mer || []), () => [
     { f: kaimote() }
   ], oppg: [
     O(1, "Hvem er hvem på bildet? Skriv navnene.", ark(1000, 330, ["kaja", "kim", "kornelius"].map((n, i) => G(167 + i * 332, 232, 1.24, folk2(n, { munn: "smil" })) + lin(40 + i * 332, 306, 254)).join(""), "Tre barn: ett i blå genser, ett i rød og ett i grønn"), "Kaja (blå), Kim (rød), Kornelius (grønn)", { fri: 1 }),
-    O(2, "Hva sier skipperen? Skriv det på bokmål.\n\na) «Reglar er reglar.»\nb) «Når vi ikkje kan sjå, må vi lytte.»", null, "a) Regler er regler. b) Når vi ikke kan se, må vi lytte.", { linjer: 2 }),
+    O(2, "Hva sier skipperen? Skriv det på bokmål.\n\na) «Reglar er reglar.» ____________________\nb) «Når vi ikkje kan sjå, må vi lytte.» ____________________________________", null, "a) Regler er regler. b) Når vi ikke kan se, må vi lytte."),
     O(3, "Hvorfor sa ingen noe da de møttes? Teksten sier det ikke rett ut. Hva i teksten får deg til å tro det?", null, "De var sjenerte. Leo så på støvlene, Kaja så på klokka, og Kim åpnet munnen uten å si noe.", { linjer: 3 }),
     O(4, "I teksten står det at tåka åpnet seg «som et teppe noen drar til side». Lag to sammenlikninger selv: Sjøen var blank som … Tåka var tett som …", null, "For eksempel: Sjøen var blank som et nyvasket gulv. Tåka var tett som grøt.", { linjer: 2 }),
     O(5, "Du skal møte noen for første gang. Hva kan du si eller gjøre, så det blir lettere for dere begge? Skriv tre råd.", null, "For eksempel: Si hei og navnet ditt. Spør om noe du lurer på. Foreslå en lek.", { linjer: 4 })
@@ -57,7 +57,7 @@ BOKER["norsk-2"].mer = [...(BOKER["norsk-2"].mer || []), () => [
   ], oppg: [
     O(1, "Sett kryss.", jaNei([[null, "Kim spiste fiskekaker."], [null, "Selma fikk lua av bestemor."], [null, "Kråka ville ha hårspenna."], [null, "Lua landet på Lillemor."]], { ja: "ja", nei: "nei", s: 38 }), "nei, ja, nei, ja"),
     O(2, "Hva ba Kornelius dem om å gjøre for å få lua tilbake? Bruk egne ord.", null, "De måtte bytte lua mot noe kråka likte bedre.", { linjer: 2 }),
-    O(3, "«Uten lue så Selma mindre ut.» Hvordan hadde Selma det da, tror du? Finn ett sted til i teksten som viser det.", null, "Selma var lei seg og redd for å miste noe viktig. Selma sa ingenting, og så snakket Selma veldig lavt.", { linjer: 3 }),
+    O(3, "«Uten lue så Selma mindre ut.» Hvordan hadde Selma det da, tror du? Finn ett sted til i teksten som viser det.", null, "Selma var lei seg. Først sa Selma ingenting, og så snakket Selma veldig lavt.", { linjer: 3 }),
     O(4, "Hva var det modigste noen gjorde i fortellingen? Skriv hva du mener, og hvorfor. Er dere enige?", null, "For eksempel: Selma ga bort den siste silda, fordi det var vanskelig å gi bort noe så godt.", { linjer: 3 }),
     O(5, "Skriv **del 5**. Det kan være noe som skjer i de fem minuttene Lillemor har lua, eller noe helt annet. Bruk minst én replikk og ett lydord.", null, undefined, { linjer: 9 })
   ] },
@@ -71,8 +71,8 @@ BOKER["norsk-2"].mer = [...(BOKER["norsk-2"].mer || []), () => [
   ], oppg: [
     O(1, "Hvilken fortelling fra boka passer stikkordene til?\n\na) dunk, kjeller, sild\nb) grytelokk, trapp, vafler\nc) hatt, gulrot, opp ned", null, "a) Natta i blokka, b) Bjørn på trappa, c) Snømannen som sto på hodet", { linjer: 3 }),
     O(2, "Velg noe du har opplevd. Lag tre kort med stikkord og en liten tegning.", ark(1000, 330, [1, 2, 3].map((n, i) => R(6 + i * 332, 6, 322, 318, "#fffbea", 12, 3) + TX(28 + i * 332, 50, String(n), { s: 36, a: "start", f: MORK }) + lin(30 + i * 332, 296, 274)).join(""), "Tre tomme kort"), undefined, { fri: 1 }),
-    { sp: "Fortell historien med kortene. Øv først for deg selv. Fortell den så for to andre. Bruk minst én pause.", grad: 3, bred: true, svar: "Be dem som lyttet, gjenta slutten. Klarer de det, har du fortalt godt." },
-    { sp: "Fortell den samme historien på to måter: først så den blir skummel, så slik at den blir morsom. Hva gjør du annerledes med stemmen og kroppen?", grad: 4, bred: true, svar: "For eksempel: lavt og sakte når det er skummelt, høyere og fortere med store bevegelser når det er morsomt." },
+    { sp: "Fortell historien med kortene. Øv først for deg selv. Fortell den så for to andre. Bruk minst én pause.", grad: 3, bred: true, svar: "Be dem som lyttet, gjenta slutten. Klarer de det, var du flink." },
+    { sp: "Fortell den samme historien på to måter: først så den blir skummel, så slik at den blir morsom. Hva gjør du annerledes med stemmen og kroppen?", grad: 4, bred: true, svar: "For eksempel: lavt og sakte når det er skummelt, høyt og fort når det er morsomt." },
     O(5, "Be en voksen fortelle om noe som hendte da den voksne gikk i 2. klasse. Lytt uten å avbryte. Still to spørsmål etterpå, og skriv det du likte best.", null, undefined, { linjer: 4 })
   ] },
   { navn: "Brev til noen du ikke kjenner", km: "KM14139 KM14140 KM14143 KM14147", inn: [
@@ -84,7 +84,7 @@ BOKER["norsk-2"].mer = [...(BOKER["norsk-2"].mer || []), () => [
   ], oppg: [
     O(1, "Finn tallene i teksten.\n\na) Når ble flaska kastet?\nb) Når ble den funnet?\nc) Hvor lenge ventet brevet?", null, "a) 12. juni 1886, b) 2018, c) mer enn 131 år", { linjer: 3 }),
     O(2, "Hvorfor kastet de flaska i havet?", null, "De ville finne ut hvordan vannet i havet beveger seg.", { linjer: 2 }),
-    O(3, "Leseren kjenner deg ikke. Gjør setningene tydeligere.\n\na) Vi var hos Per.\nb) Hun tok den igjen!", null, "For eksempel: a) Vi var hos onkelen min, som heter Per og bor på en gård. b) Kråka stjal lua til Selma igjen!", { linjer: 3 }),
+    O(3, "Leseren kjenner deg ikke. Gjør setningene tydeligere.\n\na) Vi var hos Per.\nb) Hun tok den igjen!", null, "For eksempel: a) Vi var på gården til onkel Per. b) Kråka stjal lua til Selma igjen!", { linjer: 3 }),
     O(4, "Skriv et brev til en som skal gå i 2. klasse om hundre år. Hva spiser vi? Hva leker vi? Hva lurer du på om livet i framtida?", null, undefined, { linjer: 14 }),
     O(5, "Skriv et brev til **deg selv** når du er ferdig med 7. klasse. Legg det i en konvolutt og gjem det. Hva håper du at du fortsatt liker? Skriv et utkast her.", null, undefined, { linjer: 14 })
   ] },

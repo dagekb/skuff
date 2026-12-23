@@ -71,7 +71,7 @@ return [
     { gjor: "- Syng «Bæ, bæ, lille lam» bare med **iii**. Så bare med **ooo**.\n- Si navnene deres med **aaa** på alle syngelydene. Una blir *Ana*, og Omar blir *Amar*.", navn: "Sangen som gikk i stykker" },
     { tenk: "Hva tror **du** Omar tenkte på? Prøv flere syngelyder mellom mmm og sss.", svar: "Det røper vi ikke ennå! Hvisk svaret til en voksen. I kapittel 6 får du vite om du hadde rett." }
   ], oppg: [
-    O(1, "Syng ordene. Hvem har **ooo** i midten, som i *sol*? Sett ring.", rute(["stol", "bil", "hatt", "krok"], { kol: 4, h: 226 }), "stol og krok"),
+    O(1, "Syng ordene. Hvem har **ooo**, som i *sol*? Sett ring.", rute(["stol", "bil", "hatt", "krok"], { kol: 4, h: 214 }), "stol og krok"),
     O(2, "Hvem har **iii** i midten, som i *bil*? Sett ring.", rute(["gris", "sol", "pil", "hus", "ris", "saks"]), "gris, pil og ris"),
     O(3, "Hvem har **samme lyd** i midten? Syng dem! Sett strek.", strek(["bil", "bok", "hus", "nal"], ["stol", "baat", "gris", "bur"]), "bil – gris, bok – stol, hus – bur, nål – båt"),
     O(4, "Én i hver rad har en **annen** lyd i midten. Sett kryss.", rader([["sol", "krok", "bil", "fot"], ["gris", "pil", "ris", "bur"], ["baat", "nal", "hus", "skaal"]], { h: 176 }), "bil, bur og hus"),

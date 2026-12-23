@@ -124,7 +124,7 @@ return [
   { navn: "Hør lyden, finn bokstaven", ferd: ["l0-lyd-bokstav", "s0-lyd-bokstav", "s0-forste-bokstav"], antall: 0, km: "KM14145 KM14146 KM14144", inn: [
     { les: "Lapper på alt", av: "Historien om katten, del 18", f: lapper(), tekst: "«Alt skal ha en bokstav,» bestemmer Leo. Han skriver lapper og limer dem på.\n\n**B** på bamsen. **S** på stolen. **T** på teen til Jonas.\n\nOg **K** på katten? Lappen sitter i to sekunder. Så sitter den på Omar.\n\n«Jeg begynner ikke med K!» sier Omar.\n\n«Nei,» sier Una og ser på ham. «Du begynner med O.»" },
     "De fleste **lydene** har sin egen bokstav. Si *sol* sakte: ssssol. Den første lyden er sss, og den skriver vi med **S**. Slik gjør du når du vil skrive et ord: Si det. Dra ut starten. Finn bokstaven.",
-    { f: felt([["sol", "S"], ["fly", "F"], ["ku", "K"]].map(([n, c]) => d => bilde(d * .27, 92, n, 1.35) + TX(d * .59, 110, "→", { s: 44 }) + TX(d * .82, 122, c, { s: 92, f: BLAA })), { h: 186 }), t: "sss … S. fff … F. k, k … K." },
+    { f: felt([["sol", "S"], ["fly", "F"], ["ku", "K"]].map(([n, c]) => d => bilde(d * .28, 92, n, 1.22) + TX(d * .59, 110, "→", { s: 44 }) + TX(d * .82, 122, c, { s: 92, f: BLAA })), { h: 186 }), t: "sss … S. fff … F. k, k … K." },
     "Når du **hører** en lyd og skal finne bokstaven, hjelper det å tenke på noe som begynner slik. Hører du *mmm*, kan du tenke på *Mira*. Hører du *aaa*, kan du tenke på *and*. Kjenn etter i munnen også: Leppene er lukket når du sier *mmm*, og de er åpne når du sier *aaa*.",
     "Når du skal **skrive** den første bokstaven i et ord, sier du ordet høyt først. Ikke *ess-ol*, men *sss-ol*. Er du i tvil, er det lov å spørre. Det gjør de voksne også.",
     { gjor: "Lag ti lapper med hver sin bokstav. Gå rundt i huset, og legg dem på noe som begynner slik. **D** på døra. **S** på senga. Hvem kan få **P**? La lappene ligge til neste dag.", navn: "Lapper hjemme" }
@@ -160,8 +160,8 @@ return [
     O(2, "Følg strekene.", tallkort([["5", "sokk"], ["6", "egg"], ["7", "fisk"], ["8", "maur"]], 250), "Fem sokker, seks egg, sju fisker, åtte maur."),
     O(3, "Følg strekene. 0 betyr at det ikke er noen igjen.", tallkort([["9", "stein"], ["0", "stein"]], 250), "Ni steiner. Null er ingen."),
     O(3, "Hvor mange? Skriv tallet i ruta.", telleruter([["ball", 3], ["eple", 5], ["bil", 2]]), "3, 5, 2"),
-    O(4, "Postbudet er forvirret. Skriv tallene som mangler på husene.", hustall(["3", "", "5", "", "7", ""], 262), "4, 6 og 8"),
-    O(5, "Lag ditt eget sykkelskilt! Skriv alderen din, telefonnummeret til en voksen eller bare de fineste tallene du vet om.", tegn(250, "", C(60, 60, 14, "#fff", 4) + C(940, 60, 14, "#fff", 4)), "Tallene dine. Kan du telefonnummeret utenat, er det veldig lurt.")
+    O(4, "Postbudet er forvirret. Skriv tallene som mangler.", hustall(["3", "", "5", "", "7", ""], 250), "4, 6 og 8"),
+    O(5, "Lag et sykkelskilt! Hvilke tall skal stå på ditt?", tegn(220, "", C(60, 60, 14, "#fff", 4) + C(940, 60, 14, "#fff", 4)), "Kanskje alderen din? Kan du telefonnummeret til en voksen utenat, er det veldig lurt.")
   ] }
 ], sam: ["En bokstav er en tegning av en lyd.", "Vi har 29 bokstaver, fra A til Å.", "Vi starter øverst når vi skriver.", "Navn begynner med stor bokstav.", "På lappen til katten står det M, noe som er slitt bort, og S. På baksiden står det 7."] }
 ];

@@ -167,7 +167,7 @@ const lydruter = (l, { kol = 2, h = 160, s = 1.25, r = 82 } = {}) => { const d =
 Object.assign(V, { skille, rad, rute, sideskift, under0, rader, strek, farglegg, tegn, felt, lydruter });
 
 // Prikkete strek å følge, med grønn start. bilder: [venstre, høyre]
-const prikk = (d, w = 6, f = "#a3a9bd") => `<path d="${d}" fill="none" stroke="${f}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray=".1 ${w * 1.9}"/>`;
+const prikk = (d, w = 6, f = "#747b94") => `<path d="${d}" fill="none" stroke="${f}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray=".1 ${w * 1.9}"/>`;
 const startp = (x, y, r = 9) => C(x, y, r, "#2f9e5b", 0);
 const sporrader = (l, { h = 160, s = 1.15 } = {}) => ark(1000, l.length * h, l.map(([a, b, d], i) => { const p = typeof d === "function" ? d(150, 850) : d, m = /^M([\d.-]+) ([\d.-]+)/.exec(p); return `<g transform="translate(0 ${i * h + h / 2})">` + (a ? bilde(66, 0, a, s) : "") + (b ? bilde(934, 0, b, s) : "") + prikk(p) + startp(+m[1], +m[2]) + "</g>"; }).join(""), "Prikkete streker å følge fra venstre mot høyre");
 // En vei å holde seg inne på

@@ -16,6 +16,7 @@ for (const id of ider.length ? ider : last.liste()) {
         const n = ord(tekstI(d.inn)), antallF = (d.ferd || []).length || 1, hvor = `${i + 1}${"ABCDEFGHIJKLMNOPQRSTUVWXYZ"[j]} ${d.navn}`, bilder = d.inn.filter(x => x && x.f || x && (x.sim || x.rad || x.tab)).length; sum += n; figurer += bilder; eks += antall(d.inn, "eks");
         const krav = Math.round(MINST(b.trinn) * antallF * (b.fag[0] === "matte" ? .7 : 1)); if (n < krav) f.push(`${hvor}: bare ${n} ord læretekst (minst ${krav})`); if (!bilder) v.push(`${hvor}: ingen figur`);
         if (["matte", "fysikk", "kjemi"].includes(b.fag[0]) && b.trinn > 2 && !antall(d.inn, "eks")) f.push(`${hvor}: ingen gjennomregnede eksempler`);
+        d.inn.forEach(x => { if (x && x.les && x.t && !x.f) f.push(`${hvor}: «${String(x.les).slice(0, 30)}» har t uten f, og t er bildeteksten: den vises ikke`); });
         (d.ferd || []).forEach(x => { if (!FERD[x]) f.push(`${hvor}: ukjent ferdighet ${x}`); else if (brukt[x]) f.push(`${x} står to steder`); brukt[x] = 1; });
         (d.km || "").split(/\s+/).filter(Boolean).forEach(m => { if (!MAAL[m]) f.push(`${hvor}: ukjent mål ${m}`); }); if (!(d.ferd || []).length && !(d.oppg || []).length) f.push(`${hvor}: ingen oppgaver`);
         (d.oppg || []).forEach(o => { if (!o.sp) f.push(`${hvor}: egen oppgave uten sp`); if (!o.svar && !o.linjer && !o.fri) f.push(`${hvor}: egen oppgave uten svar: ${String(o.sp).slice(0, 50)}`); });

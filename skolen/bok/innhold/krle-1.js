@@ -192,7 +192,7 @@ return [
     O(2, "Hva kan vi **telle eller måle**, og hva må vi **undre oss** over? Trekk strek til riktig rute.", boksene([["🪜", "Hvor mange trinn\ner det i trappa?"], ["💛", "Hva er\nå være glad i noen?"], ["🌡️", "Hvor varmt\ner vannet?"], ["🌍", "Hvorfor\nfinnes verden?"]], ["Tell eller mål", "Undre deg"], { h: 190 }), "Tell eller mål: trinnene i trappa og hvor varmt vannet er. Undre deg: hva det er å være glad i noen, og hvorfor verden finnes."),
     O(3, "Gjør setningen ferdig: «Jeg vil helst være en …, **fordi** …»", bilder([["🐟", ""], ["🐦", ""], ["🐈", ""], ["🌳", ""]], { h: 160 }), "For eksempel: «Jeg vil helst være et tre, fordi da kan fuglene bo hos meg.» Andre grunner er like gode.", { linjer: 1 }),
     O(4, "Kan man være modig og redd samtidig? Si hva du tror, og si **fordi**.", bilder([["🎢", ""], ["🧗", ""], ["🩹", ""]], { h: 150 }), "For eksempel: Ja, fordi den som er redd og prøver likevel, er modig. Den som ikke er redd, trenger ikke å være modig."),
-    O(5, "Finn på et stort spørsmål til lykta. Prøv det på to personer. Svarte de likt?", "", "For eksempel: «Hva er det motsatte av en hund?» eller «Kan man eie en stjerne?» Får du ulike svar med gode grunner, er det et godt undrespørsmål.", { linjer: 1 })
+    O(5, "Finn på et stort spørsmål til lykta. Prøv det på to personer. Svarte de likt?", "", "For eksempel: «Hva er det motsatte av en hund?» eller «Kan man eie en stjerne?» Får du ulike svar med gode grunner, er det et godt undrespørsmål.")
   ] },
   { navn: "Hva tror folk på?", km: "KM14595 KM14596", inn: [
     "Selma har fått høre om de store spørsmålene. Nå stikker Selma hodet opp ved brygga og roper: «Hva tror dere på?»",
@@ -267,7 +267,7 @@ return [
     O(1, "Hva kan du takke dem for? Trekk strek.", kobl([[["🚌", "bussjåføren"], "kjører oss\ntil skolen"], [["🧹", "renholderen"], "gjør det rent\netter oss"], [["🍲", "kokken"], "lager maten"]], [1, 2, 0], { h: 108 }), "Bussjåføren kjører oss til skolen. Renholderen gjør det rent etter oss. Kokken lager maten."),
     O(2, "Hva kom først? Skriv 1, 2, 3 og 4 i rutene.", kort([[glassrute(3), ""], [glassrute(0), ""], [glassrute(5), ""], [glassrute(1), ""]], { h: 250, bs: 1.5, rute: true }), "3, 1, 4, 2. Leo løper, glasset knuser, han sier unnskyld, og lykta får en rød rute."),
     O(3, "Hvem sier et **ekte** unnskyld? Sett ring rundt.", V().snakkis([["maja", "Unnskyld, men\ndet var din feil!"], ["elias", "Unnskyld. Jeg dyttet.\nEr det vondt?"], ["nora", "Unnskyld, unnskyld,\nunnskyld! Ha det!"]]), "Den i midten. Han sier hva han gjorde, og spør hvordan det går."),
-    O(4, "Leo har dyttet Mira i køen. Hva kan han si, og hva kan han gjøre?", "", "For eksempel: «Unnskyld. Jeg dyttet deg.» Så kan han spørre om det går bra, la henne gå foran og passe på neste gang.", { linjer: 1 }),
+    O(4, "Leo har dyttet Mira i køen. Hva kan han si og gjøre?", "", "For eksempel: «Unnskyld. Jeg dyttet deg.» Så kan han spørre om det går bra, la henne gå foran og passe på neste gang."),
     O(5, "Mira har fått et unnskyld, men hun er fortsatt lei seg. Må hun si «det går bra»? Hvorfor eller hvorfor ikke?", "", "For eksempel: Nei, for det er ikke sant ennå. Hun kan si «Takk for at du sa det. Jeg er litt lei meg fortsatt.»")
   ] },
   { navn: "Nok til alle", km: "KM14593 KM14587", inn: [
@@ -282,7 +282,7 @@ return [
   ], oppg: [
     O(1, "Del eplene, så alle får **like mange**. Trekk strek.", epler(8, ["leo", "mira", "omar", "una"]), "Hvert barn får to epler."),
     O(2, "Hva kan vi gjøre i stedet for å kaste? Trekk strek.", kobl([[["🧦", "sokk med hull"], "stoppe hullet"], [["🍌", "brun banan"], "lage bananbrød"], [["👢", "for små støvler"], "gi dem til\nen mindre"]], [2, 0, 1], { vb: 420, h: 108 }), "Sokken kan vi stoppe, bananen kan bli bananbrød, og støvlene kan vi gi til en som er mindre."),
-    O(3, "Du får lage suppe på brygga. Tegn hva du tar med, og hva fire andre tar med.", tegn(360, "Suppa vår"), "For eksempel: Jeg tar med mais, og andre tar med vann, ris, erter og brød."),
+    O(3, "Du får lage suppe på brygga. Tegn hva du tar med, og hva fire andre tar med.", tegn(450, "Suppa vår"), "For eksempel: Jeg tar med mais, og andre tar med vann, ris, erter og brød."),
     O(4, "Det er **tre** boller og **fire** barn. Finn to måter å løse det på.", bilder([bolle, bolle, bolle], { h: 150 }), "For eksempel: Del alle bollene i fire, så får hvert barn tre biter. Eller: Spør om noen ikke er sulten, eller lag en bolle til."),
     O(5, "Er det rettferdig at alle får like mye suppe? Adam er tre år, og søsteren hans Yasmin er tolv. Hva mener du, og hvorfor?", "", "For eksempel: Like mye er ikke alltid rettferdig, fordi den som er større, trenger mer mat. Det viktige er at alle blir mette.", { linjer: 2 })
   ] }

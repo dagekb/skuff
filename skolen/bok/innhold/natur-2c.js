@@ -42,7 +42,7 @@ return [
     { tenk: "Hva skjer med en hvit hare hvis snøen ikke kommer?", svar: "Da blir den lett å se på den brune bakken. Reven, gaupa og ørna finner den lettere." },
     { gjor: "**Kamuflasjejakt.** Klipp 20 biter med grønt ullgarn og 20 med rødt. En voksen strør dem ut på gresset. Dere har ett minutt. Hvor mange av hver farge finner dere? Tell med streker. Plukk opp alle bitene etterpå." },
     "### Planter er tilpasset også\nLøvetannen har en lang rot som når vann dypt nede. Grana har smale nåler med voks på, så den ikke mister vann om vinteren. Bjørka slipper heller bladene. Små fjellplanter ligger lavt mot bakken, der det blåser minst.",
-    { rad: [{ f: pl("lovetann", { del: "hel" }), t: "Løvetann: dyp rot" }, { f: bl("gran"), t: "Gran: nåler med voks" }, { f: pl("nokkerose"), t: "Nøkkerose: blad som flyter" }] },
+    { rad: [{ f: pl("lovetann"), t: "Løvetann: dyp rot" }, { f: bl("gran"), t: "Gran: nåler med voks" }, { f: pl("nokkerose"), t: "Nøkkerose: blad som flyter" }] },
     "### Tilpasset hverandre\nDyr og planter hører sammen. Humla får mat av blomsten. Blomsten får hjelp til å lage frø. Rogna har røde bær som trosten liker. Trosten spiser, flyr og bæsjer ut frøene et nytt sted. Slik får rogna plantet barna sine.",
     { feil: "Mange tror at haren bestemmer seg for å bli hvit.", rett: "Kroppen til haren gjør det av seg selv når dagene blir kortere. Haren velger det ikke." }
   ], oppg: [
@@ -65,15 +65,15 @@ return [
     { visste: "Noen fugler blir her hele vinteren. Kjøttmeis, dompap og spurv finner frø. Hvis du mater dem, må du fortsette til våren. Gi dem usaltede frø og nøtter." },
     { feil: "Mange tror at alle dyr som sover om vinteren, går i dvale.", rett: "Bjørnen sover i hi, men kroppen er nesten like varm som før. Pinnsvinet i dvale blir nesten like kaldt som lufta rundt." }
   ], oppg: [
-    { grad: 1, sp: "Hvem reiser bort om vinteren? Sett kryss.", f: kort([[d("svane"), "svane"], [d("ekorn"), "ekorn"], [d("svale" in F.dyrinfo ? "svale" : "trane" in F.dyrinfo ? "trane" : "humle"), "x"]], { rute: true, h: 260 }), svar: "x" },
-    { grad: 2, sp: "Hva gjør dyret om vinteren? Skriv **sover**, **samler** eller **skifter pels**.\n\na) pinnsvin\n\nb) ekorn\n\nc) hare", svar: "a) sover, b) samler, c) skifter pels" },
+    { grad: 1, sp: "Hva gjør dyret om vinteren? Tegn strek.", f: strek([[d("pinnsvin"), "t@sover"], [d("ekorn"), "t@samler\nmat"], [d("harevinter"), "t@blir hvit"], [(x, y) => fuglv(x, y - 16, .8), "t@reiser"]], [2, 3, 1, 0], { h: 380 }), svar: "Pinnsvinet sover. Ekornet samler mat. Haren blir hvit. Trekkfuglene reiser." },
+    { grad: 2, sp: "Stemmer det? Sett kryss.", f: jn([[d("frosk"), "Frosken sover på bunnen av dammen."], [d("ekorn"), "Ekornet sover hele vinteren."], [d("humle"), "Humledronningen sover i jorda."]]), svar: "Ja, nei, ja. Ekornet er våkent og spiser av maten det har samlet." },
     { grad: 3, sp: "Finn frosken på vinterkartet. Hvorfor fryser den ikke i hjel?", linjer: 2, svar: "Den ligger på bunnen av dammen. Isen ligger øverst. Nede ved bunnen er det vann som ikke fryser." },
     { grad: 4, sp: "Tegn hva du ville gjort hvis du var et dyr om vinteren. Ville du reist, sovet, samlet eller byttet pels? Hvorfor?", linjer: 2, f: felt(["Jeg som vinterdyr"], { h: 330 }), svar: "Det du valgte. Skriv også hvorfor, for eksempel: Jeg ville sovet, for da trenger jeg ikke finne mat." },
     { grad: 5, sp: "Svala spiser bare flygende insekter. Kjøttmeisa spiser både insekter og frø. Hvorfor kan meisa bli her om vinteren, men ikke svala?", linjer: 2, svar: "Om vinteren er det ingen flygende insekter. Da finner svala ikke mat. Meisa kan spise frø i stedet." }
   ] },
   { navn: "Dyr som sanser mer enn oss", ferd: ["nf2-dyresanser"], km: "KM13813 KM13810", antall: 1, inn: [
-    "Det blir mørkt klokka fire. Omar har lommelykt. Så kommer noe flaksende mellom trærne. Det svinger rundt en grein uten å treffe den. «Hvordan kan den se?» hvisker Omar.",
-    "Det er ei flaggermus, og den **hører** seg fram. Den skriker så lyst at vi ikke kan høre det. Lyden treffer en mygg og kommer tilbake. Det heter **ekko**. Flaggermusa hører ekkoet og vet akkurat hvor myggen er.",
+    "Omar husker en kveld i september. Det var nesten mørkt. Da kom noe flaksende mellom trærne. Det svingte rundt en grein uten å treffe den. «Hvordan kan den se?» hvisket Omar.",
+    "Det var ei flaggermus. Den **hører** seg fram. Den skriker så lyst at vi ikke kan høre det. Lyden treffer en mygg og kommer tilbake. Det heter **ekko**. Flaggermusa hører ekkoet og vet akkurat hvor myggen er.",
     { f: ekko(), t: "Flaggermusa lager et kart av lyd." },
     { gjor: "**Flaggermus og mygg.** Finn en trygg plass uten ting å snuble i. En er flaggermus og har bind for øynene. En er mygg. Flaggermusa roper «flagg!», og myggen må svare «mygg!» med en gang. Klarer flaggermusa å fange myggen med ørene? De andre står i ring og passer på." },
     "### Selma i mørket\nNede i havet er det mørkt. Likevel finner selen fisken. Den bruker **værhårene**, de lange hårene på snuta. Når en fisk svømmer, rister vannet litt etter den. Selen kjenner det og følger sporet.",
@@ -99,11 +99,11 @@ return [
     "### Fire besøk\nKom tilbake til plassen din i alle årstidene. Tegn det samme stedet hver gang, fra samme side. Da ser du hva som endrer seg, og hva som er likt.",
     { f: felt(["Høst", "Vinter", "Vår", "Sommer"], { kol: 2, h: 300 }), t: "Min plass: ______________________" },
     { eks: "Mira har valgt ei gran ved dammen. Hvem hører sammen der?", los: ["Hun finner gnagde kongler på bakken. **Ekornet** spiser frøene i konglene.", "Hun ser hull i stammen. **Hakkespetten** har lett etter larver.", "Under grana er det tørt. Der sover **marihøner** under løvet.", "Grana gir mat og hus til mange. Hogger vi den, mister alle noe."] },
-    { visste: "Mer enn halvparten av alt som lever i en skog, kan være så lite at du ikke legger merke til det. I en neve skogsjord er det flere levende vesener enn det er mennesker på jorda. De fleste er bakterier." },
+    { visste: "I en neve skogsjord kan det være flere levende vesener enn det er mennesker på hele jorda. De fleste er så små at du ikke kan se dem." },
     { tenk: "Hvorfor skal du legge steinen tilbake når du har sett under den?", svar: "Den er taket til dem som bor der. Uten steinen blir det for lyst og tørt for dem." }
   ], oppg: [
     { grad: 1, sp: "Hva tar du med på feltarbeid? Sett kryss.", f: kort([[(x, y) => lupen(x, y, 1.7), "lupe"], ["📺", "TV"], ["✏️", "blyant"], ["🥾", "gode sko"]], { rute: true, h: 260 }), svar: "Lupe, blyant og gode sko." },
-    { grad: 2, sp: "Gå til plassen din. Hvor mange ulike dyr finner du på ti minutter? Fugler, insekter og snegler teller også.", f: telletabell([["🐦", "fugler"], [d("bille" in F.dyrinfo ? "bille" : "marihone"), "insekter"], [d("snegle"), "andre dyr"]], ["Streker", "Tall"]), svar: "Det du fant. Om vinteren er det ofte få. Prøv igjen i mai!" },
+    { grad: 2, sp: "Gå til plassen din. Hvor mange ulike dyr finner du på ti minutter? Fugler, insekter og snegler teller også.", f: telletabell([["🐦", "fugler"], [d("marihone"), "insekter"], [d("snegle"), "andre dyr"]], ["Streker", "Tall"]), svar: "Det du fant. Om vinteren er det ofte få. Prøv igjen i mai!" },
     { grad: 3, sp: "Beskriv plassen din for en som aldri har vært der. Skriv hva du ser, hører og lukter.", linjer: 4, svar: "For eksempel: Det er en stor stein ved en bekk. Jeg hører vann som renner. Det lukter våt jord." },
     { grad: 4, sp: "Velg et dyr eller en plante på plassen din. Skriv to ting som gjør at den passer akkurat der.", linjer: 2, svar: "For eksempel: Mosen passer under trærne. Den tåler skygge, og den suger til seg vann som en svamp." },
     { grad: 5, sp: "Tenk deg at noen vil bygge parkeringsplass der plassen din er. Hvem mister noe? Lag en liste med minst fire.", linjer: 4, svar: "For eksempel: maurene i tua, fuglene som har reir, blomstene, humlene som spiser av blomstene, og barna som leker der." }

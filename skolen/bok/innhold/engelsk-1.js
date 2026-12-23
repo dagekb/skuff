@@ -142,9 +142,9 @@ bok("engelsk-1", {
   forside: () => {
     const { fig, klipp, bg, sjo, brygge, G, sol, sky, maake, hus, blokk, person, selma, skute, joe, ruby, biscuit, si, P } = verktoy();
     return fig(1000, 1040, klipp('<rect width="1000" height="1040" rx="26"/>', bg(1000, 1040, "#cdeaf7") + G(870, 130, 1.4, sol(42)) + G(130, 130, 1.4, sky()) + G(720, 210, 1, sky()) + G(110, 300, 1, maake()) + P("M-10 560C180 470 330 560 520 500C700 450 860 520 1010 470V700H-10Z", "#a9d3a0") + G(120, 580, .8, hus({ farge: "#d8432a" })) + G(890, 560, .8, blokk({ et: 4 })) + sjo(1000, 1040, 590)
-      + G(470, 700, 1.28, skute({ folk: G(-166, 0, .82, joe({ h: [44, -104] })) + G(140, 0, .86, ruby({ munn: "ler", h: [54, -136] })) + G(34, -66, .9, biscuit()) })) + brygge(-20, 880, 1040, 200)
-      + G(130, 900, 1.3, person("leo", { munn: "ler", se: 1.6, h: [48, -130] })) + G(300, 900, 1.3, person("mira", { munn: "smil", se: 1.6 })) + G(730, 900, 1.3, person("omar", { munn: "ler", se: -1.6, v: [-50, -128] })) + G(880, 900, 1.3, person("una", { munn: "ler", se: -1.6 })) + G(500, 904, 1.42, selma({ munn: "ler", h: [66, -128] }))
-      + si(820, 262, "Hello!", { s: 54, til: [-150, 62] })), "Ruby, bestefaren og hunden Biscuit kommer til havna i båten Puffin, og barna og Selma vinker fra brygga");
+      + G(410, 690, 1.28, skute({ folk: G(-166, 0, .82, joe({ h: [44, -104] })) + G(140, 0, .86, ruby({ munn: "ler", h: [54, -136] })) + G(34, -66, .9, biscuit()) })) + brygge(-20, 880, 1040, 200)
+      + G(105, 900, 1.3, person("leo", { munn: "ler", se: 1.6, h: [48, -130] })) + G(255, 900, 1.3, person("mira", { munn: "smil", se: 1.6 })) + G(775, 900, 1.3, person("omar", { munn: "ler", se: -1.6, v: [-50, -128] })) + G(910, 900, 1.3, person("una", { munn: "ler", se: -1.6 })) + G(604, 904, 1.36, selma({ munn: "ler", h: [66, -128] }))
+      + si(780, 262, "Hello!", { s: 54, til: [-150, 62] })), "Ruby, bestefaren og hunden Biscuit kommer til havna i båten Puffin, og barna og Selma vinker fra brygga");
   }
 }, () => {
   const { fig, bg, sjo, brygge, G, sol, sky, maake, hus, blokk, person, selma, selvann, hund, katt, skute, joe, ruby, biscuit, si, tom, bilde, P, C, R, TX, E, EM, S, HV, lite, scene, havna, serie, kort, samtale, prat, fet, lytt, O, pic, rader, ring, strek, tilhoyre, velgOrd, hull, skrivelinjer, tegn, strekTil, bilder, ark, linje, jaNei, lunde, ponni, fyr, flaggS, fart, spor, farget, flekk, HEX, TING, ballong, boka, fisk, D, b, nr, hode, krok, blomst, tre, sau, geit, mus, bolge, note } = verktoy();

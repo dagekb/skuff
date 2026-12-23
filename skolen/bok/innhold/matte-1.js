@@ -67,7 +67,7 @@ const lagTegnesaker = () => {
   const NRP = { 0: [[16, -10]], 1: [[-14, 4]], 2: [[-16, 0]], 3: [[-16, -2]], 4: [[-12, -10], [16, -4]], 5: [[-17, 8], [0, -16]], 6: [[15, -4]], 7: [[-4, -16]], 8: [[16, 0]], 9: [[16, -4]] }, SFARGE = [BLAA, "#ffb27a", "#9fd8a8", "#f3a6cf", "#c4b1f2", "#ffd76a", "#8fd6cf", ROED, "#b7d57a", "#e2b277"];
   const siffer = (n, hv = "strek", f) => {
     const B = SIFFER[n], str = (w, farge, x = "") => B.slice(1).map(q => `<path d="${q[0]}" fill="none" stroke="${farge}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`).join("");
-    if (hv === "strek") return str(9, f || S); if (hv === "prikk") return str(6, "#a3a9bd", 'stroke-dasharray=".1 10"') + C(...B[1][1], 6, GRONN, 0); if (hv === "start") return C(...B[1][1], 6, GRONN, 0); if (hv === "tykk") return str(20, S) + str(15, f || SFARGE[n]);
+    if (hv === "strek") return str(9, f || S); if (hv === "prikk") return str(6, "#747b94", 'stroke-dasharray=".1 10"') + C(...B[1][1], 6, GRONN, 0); if (hv === "start") return C(...B[1][1], 6, GRONN, 0); if (hv === "tykk") return str(20, S) + str(15, f || SFARGE[n]);
     return str(19, f || SFARGE[n]) + str(2.4, S, 'stroke-dasharray="6 4.5"') + B.slice(1).map(([, , , [x, y], [a, b]]) => `<path d="M-9 -5.500L0 0L-9 5.500" transform="translate(${x} ${y}) rotate(${rd(Math.atan2(b, a) * 180 / Math.PI)})" fill="none" stroke="${S}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`).join("") + B.slice(1).map(([, [x, y]], i) => { const o = NRP[n][i]; return C(x + o[0], y + o[1], 9, "#1f7a45", 0) + TX(x + o[0], y + o[1] + 4.8, i + 1, { s: 13.5, f: "#fff" }); }).join("");
   };
   // Et tall med ett eller flere siffer, skrevet for hånd. Høyden er 100
