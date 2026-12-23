@@ -97,3 +97,121 @@ BOKER["samfunn-9"].mer = [...(BOKER["samfunn-9"].mer || []), () => [
     { grad: 4, sp: "NS fikk under 30 000 stemmer i 1933, nazistene i Tyskland over 17 millioner. Kan vi slutte at nordmenn var «bedre mennesker» enn tyskere? Gi en forklaring som ikke handler om hvordan folk *er*.", svar: "Nei. Forklaringen ligger i forholdene: Norge hadde hatt folkestyre lenge og hadde ikke tapt en krig, partiene inngikk kompromiss, og få var organisert i væpnede grupper. I andre forhold kunne flere ha valgt annerledes. Dessuten meldte over 40 000 nordmenn seg inn i NS da partiet hadde makten i ryggen under krigen." },
     { grad: 5, sp: "Finn en plakat, et nettinnlegg eller en reklame fra i dag. Analyser den med de fem punktene i eksemplet. Hvor går grensen mellom ærlig påvirkning og propaganda etter din mening?", svar: "Et godt svar går gjennom blikkfang, farge og lys, ordvalg, det som mangler, og bytteprøven. Grensen kan begrunnes på flere måter: om avsenderen er tydelig, om påstandene kan sjekkes, og om den andre siden får svare. Svaret bør vurdere materialet, ikke bare si om man liker avsenderen." }
   ] },
+  /* ---------- 2C ---------- */
+  { navn: "Et papir i hånden", ferd: ["sf9-andre"], km: "KM14699 KM14702", antall: [1, 1, 1, 1, 1], inn: [
+    `30. september 1938 gikk den britiske statsministeren Neville Chamberlain ut av et fly med et papir i hånden. Han hadde vært i München og latt Hitler få en del av Tsjekkoslovakia. Til gjengjeld skulle det være fred. Folk jublet i gatene. Under et år senere var det krig.
+
+    Det er lett å le av Chamberlain. Da må vi først huske hva folkene i gata husket: Somme, gassen og de tomme stolene ved middagsbordet. Alt var bedre enn det en gang til.`,
+    `### Årsaker, igjen
+    Det vi lærte om 1914, gjelder her også. Vi leter etter langsiktige årsaker, valg og en utløsende hendelse.
+
+    - **Versailles** hadde etterlatt et sinne nazistene kunne bruke.
+    - **Den økonomiske krisen** gjorde land mer opptatt av seg selv.
+    - **Ideologi:** Hitler ville ha land i øst og mente at krig var et middel som andre.
+    - **Japan** ville ha råvarer og kolonier og angrep Kina for alvor i 1937.
+    - **Ettergivenhet:** Hver gang Tyskland brøt en avtale og ingen gjorde noe, ble neste brudd lettere.
+    - **Splittelse:** I august 1939 ble Hitler og Stalin enige om ikke å angripe hverandre. I en hemmelig del av avtalen delte de Øst-Europa mellom seg.
+
+    1. september 1939 angrep Tyskland Polen. To dager senere var Storbritannia og Frankrike i krig med Tyskland.`,
+    { eks: "Kunne andre verdenskrig ha vært hindret?", los: ["*Velg et tidspunkt.* «Hvis ting hadde vært annerledes» er for vagt. Ta 1936, da tyske soldater gikk inn i Rhinland, der de etter avtalen ikke skulle være.", "*Hva kunne ha vært gjort?* Frankrike hadde en større hær og kunne ha jaget dem ut.", "*Hvorfor ble det ikke gjort?* Franskmennene fryktet en ny storkrig, og britene mente at tyskerne bare gikk inn i sin egen bakhage.", "*Hva kunne ha hendt?* Et nederlag kunne ha svekket Hitler hjemme. Eller det kunne ha gjort ham til helt. Vi vet ikke.", "*Konklusjon med forbehold:* Det var trolig lettere å stoppe ham i 1936 enn i 1939. Men de som valgte, visste ikke hva alternativet ville koste. Vi vet det."] },
+    { f: F.tidslinje([[1939, "Polen", "rod"], [1940, "Norge, Frankrike", "rod"], [1941, "Sovjet og USA", "oransje"], [1944, "Normandie", "bla"], [1945, "Fred", "gronn"]], { b: 640 }), t: "I 1941 ble den europeiske krigen til en verdenskrig: Tyskland angrep Sovjetunionen i juni, og Japan angrep USA i desember." },
+    `### Vendepunktene
+    De tre første årene vant Tyskland, Italia og Japan, **aksemaktene**, nesten overalt. Fra slutten av 1942 snudde det. Ved Stalingrad ble en hel tysk hær omringet og måtte gi seg i februar 1943. 6. juni 1944 gikk **de allierte** i land i Normandie i Frankrike. I april 1945 møttes sovjetiske og amerikanske soldater midt i Tyskland. Hitler tok livet sitt, og 8. mai var krigen i Europa over.
+
+    I Asia fortsatte den. 6. august slapp et amerikansk fly én bombe over byen Hiroshima. Tre dager etter ble Nagasaki truffet. I Hiroshima døde omtrent 140 000 mennesker før året var over. Japan ga seg.`,
+    { f: H.liggende([["Sovjetunionen", 27, FARGE.rod], ["Kina", 15, FARGE.oransje], ["Polen", 6, FARGE.lilla], ["Tyskland", 6, FARGE.graa], ["Storbritannia", 0.45, FARGE.bla]], { enhet: " mill.", nb: 190 }), t: "Døde i andre verdenskrig, avrunda anslag. I alt døde rundt 70 millioner. Tallene er usikre, særlig for Kina. Langt over halvparten var sivile." },
+    `### Teknologi i fart
+    Krigen satte fart på oppfinnelser som ellers kunne ha brukt tiår. Britene hadde bygd **radar** langs kysten og så de tyske flyene før de kom. Matematikere i Bletchley Park brukte maskiner for å knekke tyske koder, et av stegene på veien mot datamaskinen. Penicillin ble laget i store mengder fordi hæren trengte det. Etterpå reddet det barn med lungebetennelse.
+
+    Samme krig ga verden atomvåpen. Teknologi er et svar på det noen er villig til å betale for. I krig er noen villig til å betale nesten hva som helst.
+
+    Noe av det skjedde i Norge. På Rjukan lagde Norsk Hydro **tungtvann**, som kunne brukes i forsøk med atomkraft. Natt til 28. februar 1943 sprengte en gruppe norske soldater som var trent i Storbritannia, produksjonen uten at noen ble drept. Et år senere ble ferja med resten av tungtvannet senket på Tinnsjå. Da døde 14 nordmenn og 4 tyskere. De som la bomben, visste at sivile kom til å være om bord.`,
+    { tenk: "I dag vet vi at tyskerne var langt fra å lage en atombombe. Var det riktig å senke ferja? Hva må du skille mellom når du svarer?", svar: "Mellom det sabotørene visste da, og det vi vet nå. De trodde at tungtvannet kunne gi Hitler et våpen som kunne drepe hundretusener. Med den kunnskapen er det mulig å forsvare valget. Det gjør ikke de 14 mindre døde, og det er lov å mene at de burde ha blitt advart. Et annet spørsmål er om faren kunne ha vært avverget på en annen måte." },
+    `### Etterpå
+    Verden hadde sett to verdenskriger på tretti år. I oktober 1945 trådte pakten for **De forente nasjoner**, FN, i kraft. Og i Nürnberg ble nazistiske ledere stilt for en domstol og anklaget for noe det først nå fantes et navn på: forbrytelser mot menneskeheten. Mer om det i kapittel 3 og 4.`
+  ], oppg: [
+    { grad: 1, sp: "Hvilket år? a) Tyskland angriper Polen b) Japan angriper USA c) landgangen i Normandie d) atombombene over Japan", svar: "a) 1939 b) 1941 c) 1944 d) 1945" },
+    { grad: 2, sp: "Hvorfor er 1941 et bedre svar enn 1939 på spørsmålet «Når ble krigen en *verdenskrig*?» Finn også et argument for 1939.", svar: "I 1941 kom Sovjetunionen og USA med, og krigene i Europa og Asia ble knyttet sammen. For 1939 taler det at Storbritannia og Frankrike hadde kolonier og allierte i flere verdensdeler, så soldater derfra ble med fra starten." },
+    { grad: 3, sp: "Regn på tapene. a) Norge hadde omtrent 3 millioner innbyggere og mistet rundt 10 000 i krigen. Hvor mange prosent er det? b) Polen hadde omtrent 35 millioner og mistet 6 millioner. Hvor mange prosent? c) Hva sier prosentene som antallet ikke sier?", svar: "a) 10 000 : 3 000 000 ≈ 0,3 prosent. b) 6 : 35 ≈ 17 prosent, omtrent hver sjette innbygger. c) De viser hvor stor del av samfunnet som ble rammet. I Polen må nesten alle ha mistet noen de kjente." },
+    { grad: 4, sp: "Sammenlign juli 1914 og september 1939. Bruk ordene *allianse*, *valg* og *ansvar*. Hvilken av krigene er det lettest å si hvem som startet?", svar: "I 1914 dro allianser flere land inn, og mange valg i flere land førte til krigen, så ansvaret er delt og omstridt. I 1939 angrep Tyskland etter en plan, mens motpartene hadde prøvd å unngå krig. Ansvaret er derfor mye tydeligere, selv om Sovjetunionen var med på å dele Polen og andre kunne ha stanset Hitler tidligere." },
+    { grad: 5, sp: "Var det rett å slippe atombomben over Hiroshima? Skriv to avsnitt: ett med det beste argumentet for og ett med det beste imot. Avslutt med det du ville ha trengt å vite for å bestemme deg.", svar: "For: De som bestemte, mente at en invasjon av Japan ville koste enda flere liv, også japanske, og at bomben ville gi rask fred. Mot: De fleste som døde, var sivile, og Japan var alt nær nederlag. En advarsel eller en prøve et sted uten folk kunne ha vært forsøkt. Det man kunne ha trengt å vite: hvor nær Japan var ved å gi seg, hva beslutningstakerne visste om stråling, og om de vurderte andre muligheter. Et godt svar gjør begge sidene sterke." }
+  ] },
+  /* ---------- 2D ---------- */
+  { navn: "Fem år med blending", ferd: ["sf9-okkupasjon"], km: "KM14699", antall: [1, 1, 1, 1, 1], inn: [
+    `Natt til 9. april 1940 seilte tyske krigsskip mot norske havner fra Oslo til Narvik. Skipet «Blücher» skulle ta Oslo før frokost. Oberst Birger Eriksen på Oscarsborg hadde ikke fått ordre om å skyte. Han skjøt likevel, og skipet gikk ned. Det ga kongen, regjeringen og Stortinget noen timer til å komme seg ut av byen.
+
+    De timene ble viktige. Tyskland krevde at kongen skulle godta Vidkun Quisling som statsminister. Kvelden samme dag hadde han tatt ordet i radio og utnevnt seg selv.
+
+    Statsrådet møttes på Trysil 10. april. Protokollen er tørr: «Statsrådet tilrådde Kongen å meddele avslag på det ultimatum som Tyskland i framlagt utkast har stilt om å utnevne major Quisling til Statsminister. Kongen bifalt Statsrådets tilråding.» Det er **kongens nei**. Kampene varte i to måneder. Så dro kongen og regjeringen til London.`,
+    `### Et land på tysk
+    Fram til 1945 sto det flere hundre tusen tyske soldater i et land med tre millioner innbyggere. **Okkupasjon** betyr at et annet land tar kontrollen med makt. Josef Terboven styrte på vegne av Hitler. Fra september 1940 var alle partier forbudt unntatt NS. Quisling fikk kalle seg ministerpresident i 1942, men det var tyskerne som bestemte.
+
+    For folk i Strandgata kom krigen i form av regler. Kaffe, sukker, mel og sko fikk man bare på **rasjoneringskort**. Avisene skrev det de fikk lov til. Høsten 1941 måtte alle levere inn radioen, unntatt medlemmer av NS. Og om kvelden skulle det være **blending**: svarte gardiner foran alle vinduer og ikke et lys mot gata, så allierte fly ikke kunne finne byen. I mørketiden gikk folk med hånden langs husveggen.`,
+    { les: "Fra Strandgata", tekst: `Arne Lorentzen hadde overtatt bakeriet. Han bakte det han fikk mel til, og det var stort sett grått. Hver torsdag kjørte han ut brød på sykkel, i tolv trekasser med lokk. Under brødene i kasse nummer 7 lå det av og til noe annet: fire maskinskrevne sider med nyheter fra London.
+
+    Å lage eller dele ut **illegale aviser** kunne gi fengsel, leir og i verste fall dødsstraff. Arne ble aldri tatt. Etter krigen sa han lite om det. Kassen finnes fortsatt. Den står i kafeen, og noen har satt en blomsterpotte i den.` },
+    `### Hva kunne man gjøre?
+    Vi deler gjerne folk i to: de gode som gjorde motstand, og de onde som var med tyskerne. De fleste levde et sted imellom.`,
+    { tab: [["Holdning", "Eksempler", "Risiko"], ["Væpnet motstand", "Milorg, sabotasje, Kompani Linge", "Døden, også for andre"], ["Sivil motstand", "Lærere, idrettslag, kirken, illegale aviser", "Fengsel og leir"], ["Tilpasning", "Gå på jobb, holde seg unna, bygge veier for tyskerne", "Liten"], ["Samarbeid", "Melde seg inn i NS, angi naboer, tjene på det", "Straff etterpå"]], t: "Samme person kunne høre hjemme på flere linjer. Sommeren 1941 arbeidet over 100 000 nordmenn på tyske anlegg. Mange av dem trengte lønna." },
+    `**Den sivile motstanden** er kanskje det mest særpregede ved Norge. I februar 1942 bestemte NS at alle lærere måtte bli med i et nytt lærerlag, og at alle mellom 10 og 18 år skulle i NS' ungdomstjeneste. Svaret kom i posten. Rundt 11 000 av landets 14 000 lærere sendte omtrent det samme brevet, der de skrev at de ikke kunne være med på det, «da dette strider mot min samvittighet». Departementet stengte skolene. 1100 lærere ble arrestert, og omtrent 650 ble sendt til tvangsarbeid i Kirkenes.
+
+    Ingen av dem hadde våpen. De vant: Ungdomstjenesten ble aldri noe av.`,
+    { regel: "Mange små nei på samme tid er vanskelig å straffe. Ett alene er lett. Derfor er organisasjoner, som en fagforening, et idrettslag eller en menighet, noe av det første et diktatur prøver å ta kontroll over.", navn: "Hvorfor det virket" },
+    `### Nord brenner
+    Høsten 1944 rykket den sovjetiske hæren inn i Øst-Finnmark. Kirkenes ble fritt 25. oktober. Tyskerne trakk seg tilbake vestover og brente det de forlot, så fienden ikke skulle finne et tak over hodet. Mer enn 37 000 mennesker i Finnmark og 12 000 i Nord-Troms ble tvunget sørover. Rundt 23 000 gjemte seg, noen i huler og gammer, vinteren igjennom. For samer og kvener forsvant ikke bare husene, men også bygninger, båter og gjenstander som fortalte hvem de var.
+
+    12. november kom den første båten med evakuerte til Ternvik. Kommunen satte inn køyesenger i alle bygninger som sto tomme.`,
+    { f: F.kart("norge", { punkt: [STED("Oslo", "rod", "h"), STED("Trondheim", "bla", "h"), STED("Narvik", "rod", "h"), STED("Tromsø", "gronn", "v"), STED("Kirkenes", "oransje", "v"), STED("Rjukan", "lilla", "v")], maks: 360, alt: "Norgeskart med Oslo, Rjukan, Trondheim, Narvik, Tromsø og Kirkenes merket." }), t: "Steder i kapitlet. Tromsø var landets hovedstad noen uker våren 1940, og slapp å bli brent i 1944.", side: true },
+    `### Tirsdag 8. mai
+    Klokka tre om ettermiddagen talte den britiske statsministeren i radio: Krigen i Europa var over. I Norge var det fortsatt over 300 000 tyske soldater, og ingen visste om de ville gi seg. De gjorde det. Folk rev ned blendingsgardinene og brente dem i gata.
+
+    I Ternvik skrudde Arne Lorentzen klokka ti den kvelden på lykta over bakerdøra. Et fotografi viser tretti–førti mennesker som ser opp på den. De fleste ler.`,
+    { snakk: "Hva tror du folk i Strandgata tenkte på da de så opp på lykta? Prøv å finne fem forskjellige svar, for fem forskjellige mennesker." }
+  ], oppg: [
+    { grad: 1, sp: "Hva betyr ordene? a) okkupasjon b) blending c) rasjonering d) illegal avis", svar: "a) At et land tar kontroll over et annet med makt. b) Å dekke til vinduer og slukke lys så fly ikke kan se byen. c) At varer deles ut etter kort, så alle får litt. d) En avis som er forbudt og blir laget og delt ut i hemmelighet." },
+    { grad: 2, sp: "Hvorfor var det viktig at kongen og regjeringen kom seg ut av Oslo 9. april? Finn minst to grunner.", svar: "De kunne ikke tvinges til å godta Quisling, så Norge fikk aldri en lovlig regjering som samarbeidet. Fra London kunne de styre handelsflåten og de norske styrkene, og folk hjemme hadde noen å lytte til." },
+    { grad: 3, sp: "Skriv brevet på nytt: Du er lærer i februar 1942 og skal svare departementet med tre setninger. Du skal si nei uten å true, og uten å nevne andre. Forklar etterpå hvorfor det var lurt å skrive likt med alle andre.", svar: "For eksempel: «Jeg viser til påbudet om medlemskap i Lærersambandet. Jeg kan ikke oppdra elevene mine etter partiets linjer, for det strider mot min samvittighet. Jeg regner meg derfor ikke som medlem.» Likt innhold gjorde at ingen kunne pekes ut som leder, og at alle tok den samme risikoen." },
+    { grad: 4, sp: "En baker selger hver dag brød til en tysk forlegning, fordi han må. Med pengene betaler han mel til brødene han kjører ut de illegale avisene i. Hvor i tabellen hører han hjemme? Drøft.", svar: "Han står på minst to linjer. Salget er tilpasning, kanskje tvang, og det hjelper okkupantene med mat. Avisene er sivil motstand med stor risiko. Et godt svar ser at de samme folkene kan gjøre begge deler, at det ene kan gjøre det andre mulig, og at tabellen beskriver handlinger bedre enn mennesker." },
+    { grad: 5, sp: "«Norge kunne ha unngått krigen hvis landet hadde vært bedre forberedt.» Vurder påstanden. Ha med både det Norge kunne styre, og det landet ikke kunne styre.", svar: "Norge kunne styre: størrelsen på forsvaret, mobiliseringen, og om advarslene de siste dagene ble tatt på alvor. Et sterkere forsvar kunne ha gjort angrepet dyrere eller forsinket det. Norge kunne ikke styre at kysten og malmen fra Narvik var viktig for begge sider. Danmark, Nederland og Belgia ble også angrepet. En rimelig konklusjon er at bedre beredskap kunne ha endret *hvordan* det gikk, men neppe fjernet grunnen til å angripe." }
+  ] },
+  /* ---------- 2E ---------- */
+  { navn: "Hvem fikk være med på freden?", km: "KM14699 KM14700", inn: [
+    `Berit Lorentzen ble født 12. april 1944 i leiligheten over bakeriet. Moren, Randi, var nettopp fylt tjue. Faren het Karl og var telegrafist i den tyske hæren. Han ble flyttet til Finland før hun ble født, og ingen har funnet ut hva som hendte med ham.
+
+    Da lykta ble tent 8. mai 1945, sto ikke Randi i gata. Hun satt bak gardinen med et barn på ett år på fanget. To dager før hadde noen skrevet et ord på døra.
+
+    Landet var fritt. Men det var noen som ikke ble regnet med da folk sa «vi».`,
+    `### Barna
+    Mellom 10 000 og 12 000 barn i Norge fikk en norsk mor og en tysk far under krigen. De kalles **krigsbarn**. Mange ble mobbet, også av voksne. Noen vokste opp på institusjon. Barna hadde ikke gjort noe. Myndighetene drøftet likevel på alvor å sende alle sammen ut av landet.
+
+    Først etter 55 år kom det en unnskyldning. Statsministeren nevnte krigsbarna i nyttårstalen da år 2000 begynte, og Stortinget fulgte etter i 2002.`,
+    `### Mødrene
+    Det var ikke forbudt å være kjæreste med en tysk soldat. Et sted mellom 30 000 og 120 000 norske jenter og kvinner hadde vært det i kortere eller lengre tid. At anslagene spriker så mye, sier litt om hvor lite man ville vite.
+
+    Våren 1945 fikk mange av dem håret klippet av på åpen gate, og mange ble satt i leir uten dom. De som hadde *giftet* seg med en tysker, mistet statsborgerskapet, og mange ble sendt ut av landet. Norske menn som giftet seg med tyske kvinner, fikk ingen slik straff. I 2018 sa statsministeren unnskyld på vegne av staten, fordi den hadde brutt regelen om at ingen kan straffes uten lov og dom.`,
+    { eks: "Hvorfor gikk det så hardt ut over kvinnene? Finn flere forklaringer, og skill mellom forklaring og unnskyldning.", los: ["*Sinne:* Folk hadde levd fem år med frykt og sult og ville at noen skulle betale.", "*Enkelt mål:* Kvinnene var kjente og lette å finne. Den som hadde tjent formuer på å bygge flyplasser for tyskerne, sto ikke på torget.", "*Synet på kvinner:* Mange mente at kvinnens kropp på en måte tilhørte landet. Samme regel gjaldt ikke for menn.", "*En forklaring er ingen unnskyldning.* Å forstå hvorfor folk gjorde det, betyr ikke at det var i orden. Og feilen lå hos dem som klipte og fengslet."] },
+    `### Oppgjøret
+    De som hadde samarbeidet med okkupantene, skulle dømmes. **Landssvikoppgjøret** ble det største rettsoppgjøret i norsk historie. Politiet undersøkte over 92 000 saker, og rundt 46 000 personer fikk straff, de fleste en bot. Rundt 17 000 måtte i fengsel. 25 nordmenn ble henrettet, blant dem Quisling.
+
+    Oppgjøret var grundig sammenlignet med mange andre land. Det var også skjevt. Det var straffbart å være medlem av NS, også for dem som bare hadde betalt kontingent. Mange som hadde tjent godt på å bygge for tyskerne, slapp billig unna. Og politimannen som hadde ledet arrestasjonene av jødene i Norge, Knut Rød, ble *frikjent*. Retten la vekt på at han også hadde hjulpet motstandsbevegelsen. Han fikk jobben i politiet tilbake.`,
+    { f: H.liggende([["Saker undersøkt", 92805, FARGE.bla], ["Fikk straff", 46085, FARGE.oransje], ["Fengsel el. lignende", 17000, FARGE.rod], ["Henrettet", 25, FARGE.graa]], { nb: 210 }), t: "Landssvikoppgjøret i Norge. Kilde: Store norske leksikon. Tallet 17 000 er avrundet." },
+    `### Sjøfolkene
+    Over 30 000 norske sjøfolk seilte for de allierte. De fraktet olje, mat og våpen gjennom farvann fulle av ubåter. Omtrent 3700 av dem døde. Pengene de hadde tjent ekstra for risikoen, ble lagt i et fond, og etter krigen nektet staten å betale dem ut. **Krigsseilerne** måtte vente til 1972 på et oppgjør, og mange slet med alkohol, mareritt og et land som helst snakket om gutta på skauen. Det finnes et ord for det nå: **posttraumatisk stresslidelse**. Den gangen kalte man det nerver.
+
+    ### Fangene
+    Omtrent 100 000 sovjetiske krigsfanger ble sendt til Norge for å bygge vei og jernbane. Rundt 13 000 døde, altså flere enn alle nordmenn som mistet livet i krigen. I de fleste minnetaler ble de ikke nevnt.`,
+    { regel: "Når du leser om en krig, still spørsmålet: *Hvem har fått en statue, og hvem har fått en fotnote?* Forskjellen handler sjelden om hvor mye folk opplevde. Den handler om hva etterpåtiden hadde bruk for.", navn: "Statue eller fotnote" },
+    { snakk: "Berit er 82 år i 2026 og bor fortsatt i Ternvik. Hun står bakerst når lykta blir tent hvert år. En journalist spør hvorfor. Hva tror du hun svarer?" }
+  ], oppg: [
+    { grad: 1, sp: "Hvem er det snakk om? a) seilte for de allierte b) hadde norsk mor og tysk far c) bygde jernbane som tvangsarbeidere d) ledet arrestasjonene av jøder og ble frikjent", svar: "a) krigsseilerne b) krigsbarna c) sovjetiske krigsfanger d) Knut Rød" },
+    { grad: 2, sp: "Bruk tallene i figuren. a) Omtrent hvor stor del av de undersøkte sakene endte med straff? b) Hvor stor del av de straffede måtte i fengsel eller lignende?", svar: "a) 46 085 av 92 805, altså omtrent halvparten. b) 17 000 av 46 085 ≈ 37 prosent, litt over en tredel." },
+    { grad: 3, sp: "Skriv et forslag til minnetavle ved en jernbanestrekning i Nordland som ble bygd av krigsfanger. Høyst 60 ord. Hvem skal nevnes, og hvem gjorde hva? Unngå setninger der ingen gjør noe, som «det ble bygd».", svar: "Et godt svar har handlende personer og tall. For eksempel: «Sovjetiske krigsfanger bygde denne jernbanen mellom 1942 og 1945. Den tyske hæren tvang dem til det og ga dem for lite mat. Rundt 13 000 av de 100 000 fangene i Norge døde. Nordmenn i bygda gjemte brød til dem langs veien. Vi reiser på linjen deres hver dag.» Opplysninger om akkurat dette stedet må sjekkes." },
+    { grad: 4, sp: "Hvorfor er setningen «Kvinnene mistet statsborgerskapet» mindre presis enn «Staten tok fra dem statsborgerskapet»? Finn ett eksempel til på en slik setning i en lærebok, en avis eller på nettet.", svar: "Den første høres ut som noe som bare skjedde, som å miste en vott. Den andre viser hvem som handlet, og hvem som har ansvaret. Andre eksempler kan være «det ble begått feil», «folk omkom» og «bygda ble brent». Man spør: Av hvem?" },
+    { grad: 5, sp: "Var landssvikoppgjøret rettferdig? Skriv en drøfting på 150–200 ord. Bruk minst tre opplysninger fra delkapitlet og vis at du har tenkt over hva alternativet kunne ha vært.", svar: "Et godt svar har kriterier: Var det lover og domstoler? Ble like tilfeller behandlet likt? For taler at folk fikk sin sak for retten i stedet for å bli drept i gata, som i flere andre land. Mot taler at små medlemmer ble straffet mens noen som tjente store penger, slapp lett, at Rød ble frikjent, og at kvinner ble internert uten dom. Alternativer kunne være ingen straff, full hevn eller et oppgjør begrenset til de verste handlingene. Konklusjonen kan variere, men må henge sammen med kriteriene." }
+  ] }
+  ],
+  sam: ["Demokratiet i Tyskland ble bygd ned i steg fra januar 1933 til august 1934. Krise, frykt og splittede motstandere gjorde det mulig.", "Propaganda bruker følelser, gjentakelse, syndebukker og enkle svar, og lar ikke den andre siden slippe til.", "Norge ble rammet av den samme krisen. Kriseforliket i 1935 viste at partier kunne samarbeide.", "Andre verdenskrig startet i september 1939 og ble en verdenskrig i 1941. Rundt 70 millioner mennesker døde.", "Norge ble okkupert 9. april 1940. Folk gjorde motstand, tilpasset seg eller samarbeidet, og mange gjorde mer enn én av delene.", "Da freden kom, ble krigsbarn, kvinner, krigsseilere og krigsfanger holdt utenfor fortellingen i mange år."],
+  samf: H.sjekkliste("Når noen prøver å påvirke deg", ["Hvem står bak, og sier de det selv?", "Hva får du vite, og hva blir ikke nevnt?", "Hvem får skylden? Kan de svare?", "Blir du redd eller sint før du har fått en opplysning?", "Finnes det andre kilder som er uenige?"])
+}
+]];
+}

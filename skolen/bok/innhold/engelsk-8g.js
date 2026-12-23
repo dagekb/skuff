@@ -197,7 +197,7 @@ BOKER["engelsk-8"].mer = [...(BOKER["engelsk-8"].mer || []), () => {
     ],
     sam: [
       "**Avsnitt:** Én ting om gangen: <topic sentence>, støtte, avslutning.",
-      "**Bindeord** viser hva som kommer: <in addition, therefore, for example>. Punktum foran <However,>.",
+      "**Bindeord** viser hva som kommer: <in addition, therefore, for example>. Punktum foran <However> og komma etter.",
       "**Formelt:** <Dear Ms …, I am writing to … Could you please …? Yours sincerely,>",
       "**Uformelt** er riktig mellom venner. Hold samme tone.",
       "**Skriv, og rett etterpå:** innhold, rekkefølge, setninger, språk.",
