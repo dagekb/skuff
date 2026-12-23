@@ -239,6 +239,7 @@ bok("engelsk-1", {
           O(5, "Du er språkdetektiv! Gjett hva de engelske ordene betyr. Tegn det du tror.\n\n{en:grass} · {en:ice} · {en:snowman} · {en:swan}", ark(1000, 300, ["grass", "ice", "snowman", "swan"].map((w, i) => R(i * 250 + 6, 6, 238, 220, HV, 14) + TX(i * 250 + 125, 278, w, { s: 40 })).join("")), "{en:Grass} er gress, {en:ice} er is, {en:snowman} er snømann og {en:swan} er svane.")
         ] }
     ],
+    samf: prat([["ruby", "Hello!", { munn: "ler", h: [54, -128] }], ["leo", "Hi! I'm Leo.", { munn: "smil" }], ["selma", "Thank you!", { munn: "ler" }]]),
     sam: ["{en:Hello! My name is …} betyr hei, jeg heter …", "{en:What's your name?} spør om navnet. {en:How old are you?} spør om alderen. {en:How are you?} spør hvordan du har det.", "Bruk {en:please} når du ber om noe, og {en:thank you} når du får det.", "{en:Sorry} når du har gjort noe galt. {en:Excuse me} når du vil spørre eller forbi.", "Mange ord likner: {en:house, cat, ship, fish}. Lureordene likner, men betyr noe annet: {en:gift, barn, sky}."] },
   /* ================= 2 ================= */
   { navn: "One, two, blue!", f: fig(1000, 560, bg(1000, 560, "#cdeaf7", "#8fc98a", 330) + G(870, 70, .9, sol(40)) + G(220, 80, 1, sky()) + G(800, 350, .95, hus({ farge: "#c9372c", b: 190, h: 120, tak: "#7a4b32", dor: "#fff", vindu: 0 })) + G(420, 420, 1.05, ponni()) + G(610, 400, .9, sau()) + G(730, 470, .9, sau()) + G(130, 520, 1.12, ruby({ munn: "ler", h: [56, -112] })) + G(270, 524, 1.1, person("omar", { munn: "ler" })) + G(560, 530, 1.15, biscuit({ munn: "ler" })) + G(900, 530, 1.1, person("una", { munn: "smil", v: [-50, -110] })) + EM(790, 510, "🐔", 60) + EM(70, 350, "🐮", 90), "Ruby, Omar og Una på en gård med ponni, sauer, høne og ku"),
@@ -315,7 +316,7 @@ bok("engelsk-1", {
           { f: kort("lion tiger elephant giraffe monkey zebra snake mouse") },
           { eks: "{en:I have a long nose. I'm big and grey. What am I?}\n\nJeg har en lang nese. Jeg er stor og grå. Hva er jeg?", los: "Hvem har lang nese? Det kan være flere dyr.\n\nHvem er i tillegg stor og grå?\n\n{en:An elephant!} En elefant." },
           { navn: "What am I?", gjor: "Én person er et dyr, uten ord. Gå, hopp eller kryp som dyret. De andre gjetter på engelsk: {en:Are you a frog?} Den som er dyret, svarer {en:Yes!} eller {en:No!}\n\nBlir det for vanskelig, kan dyret lage lyden sin. På engelsk, selvfølgelig." },
-          { snakk: "Hvilke dyrelyder kan dere på andre språk? På fransk sier hanen «cocorico». Hvorfor tror dere at lydene blir forskjellige?", navn: "Snakk om det" }
+          { snakk: "Hvilke dyrelyder kan dere på andre språk? På fransk sier hanen «cocorico». Hvorfor tror dere at lydene blir forskjellige?", f: prat([["leo", "kykeliky!", { munn: "ler" }], ["ruby", "cock-a-doodle-\ndoo!", { munn: "ler" }], ["omar", "cocorico!", { munn: "ler" }]], { s: 30 }), navn: "Snakk om det" }
         ],
         oppg: [
           O(1, lytt("Lytt, og sett ring rundt dyret.", "One. It's a pig.", "Two. It's a rabbit.", "Three. It's a whale.", "Four. It's an owl."), ring([["cow", "pig", "hen"], ["rabbit", "horse", "fox"], ["fish", "crab", "whale"], ["owl", "duck", "bee"]], { h: 112 }), "1: grisen. 2: kaninen. 3: hvalen. 4: ugla."),

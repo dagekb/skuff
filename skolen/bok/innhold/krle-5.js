@@ -131,7 +131,7 @@ const forside = () => { const b = 794, h = 740, n = ["ingrid", "minh", "zofia", 
 return { S, FA, rd, G, P, L, C, E, R, TX, TL, PENN, toning, klipp, fig, scene, slump, mork, FOLK, byste, portrett, spillerkort, kropp, lem, ball, drakt, TEGN, tavle, protokoll, kortrad, flamme, gran, kirkespir, flomlys, forside, pilrad, toRinger, tid };
 }
 
-bok("krle-5", { navn: "KRLE 5", under: "Laget som manglet én", fag: ["krle"], trinn: 5, sett: ["krle-7"], tegn: ["tro", "kart"], v: V, forside: () => V().forside(),
+bok("krle-5", { navn: "KRLE 5", under: "Laget som manglet én", fag: ["krle"], trinn: 5, sett: ["krle-7"], tegn: ["tro"], v: V, forside: () => V().forside(),
   om: `Hov IL har ni spillere. Likevel mangler det én i nesten hver kamp. Ingrid er i dåp. Rakel har nyttår i september. Yusuf har ikke spist siden før sola sto opp, og Minh skal helle vann over en liten statue.
 
 Oppmann Arvid skriver opp alle som mangler, og hvorfor. Bare tre linjer i protokollen er blanke. De er fra 1966.

@@ -230,6 +230,7 @@ BOKER["engelsk-1"].mer = [...(BOKER["engelsk-1"].mer || []), () => {
           O(5, "Nå er du værmelder på TV! Tegn været i rutene. Fortell så: {en:Hello! In Shetland it's … In London it's …}", ark(1000, 286, ["Shetland", "London", "Oslo", "My home"].map((w, i) => R(i * 250 + 6, 6, 238, 212, "#eef7fd", 14) + TX(i * 250 + 125, 264, w, { s: 36 })).join("")), "For eksempel: {en:In Shetland it's windy. In London it's raining. In Oslo it's cold.}")
         ] }
     ],
+    samf: rader(["pencil", "bag", "tree", "bus", "bike", "boat", "rain", "sun"], { kol: 4, h: 200, under: "", s: 1.4 }),
     sam: ["{en:Where is Biscuit? He's in the kitchen.}", "{en:Can I borrow your pencil, please?}", "{en:I can see a tree.} Jeg kan se et tre.", "{en:By bus, by bike, by boat.} Men {en:I walk}.", "{en:What's the weather like? It's raining.}"] }
   ]);
 }];

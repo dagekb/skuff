@@ -146,6 +146,7 @@ natur1c.mer = [...(natur1c.mer || []), () => [
     { grad: 5, sp: "Noen barn kan bli alvorlig syke av det andre bare blir litt snufsete av. Hva kan en klasse gjøre for å passe på hverandre?", svar: "Holde seg hjemme når de er syke, vaske hendene, hoste i albuen, lufte klasserommet og si fra. Vaksiner beskytter også dem rundt oss." }
   ] }
   ],
+  samf: kort([["🦴", "skjelettet"], ["💪", "musklene"], ["🫀", "hjertet"], ["🫁", "lungene"], ["🧠", "hjernen"], ["🧥", "klærne"], ["🪥", "tennene"], ["🧼", "hendene"]], { kol: 4, h: 216 }),
   sam: ["Skjelettet holder deg oppe, og musklene beveger deg.", "Hjertet pumper blod, lungene trekker inn luft, og hjernen styrer.", "Klær lager ikke varme. De holder på varmen din.", "Puss tennene morgen og kveld med fluortannkrem.", "Virus og bakterier kan smitte gjennom lufta og fra hendene.", "Vask hendene med såpe, og host i albuen."] },
 { navn: "Selma lager støvler", f: mars(),
   laer: ["ord for hvordan ting ser ut og kjennes ut", "å prøve hva ulike stoffer er gode til", "hva som flyter, og hva som synker", "å sortere ting på flere måter"],

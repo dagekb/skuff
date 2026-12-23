@@ -3,7 +3,7 @@
 {
 const V = BOKER["samfunn-5"].v, G = "var(--ink)";
 // Konflikttrappa, fra liten uenighet nederst til venstre til to leirer øverst til høyre
-V.trapp = l => F.svg(600, 262, l.map(([a, b, f], i) => { const y = 200 - i * 40, x = 6 + i * 118; return `<rect x="${x}" y="${y}" width="${118 * (l.length - i)}" height="42" fill="${FARGE[f]}" opacity=".22"/><rect x="${x}" y="${y}" width="118" height="${242 - y}" fill="${FARGE[f]}" opacity=".5"/><path d="M${x} ${y + 42}V${y}H${x + 118}" fill="none" stroke="${G}" stroke-width="2.500"/>` + F.tx(x + 59, y - 26, a, { s: 14 }) + F.tx(x + 59, y - 9, b, { s: 14 }); }).join("") + `<path d="M6 242H596V40" fill="none" stroke="${G}" stroke-width="2.500"/>` + F.tx(300, 259, "lettest å løse nederst", { s: 14, f: "gronn" }), { maks: 580, alt: "En trapp med fem trinn. " + l.map(x => x[0] + " " + x[1]).join(". ") });
+V.trapp = l => F.svg(600, 262, l.map(([a, b, f], i) => { const y = 200 - i * 40, x = 6 + i * 118; return `<rect x="${x}" y="${y}" width="118" height="${242 - y}" fill="${FARGE[f]}" opacity=".5"/><path d="M${x} ${y + 42}V${y}H${x + 118}" fill="none" stroke="${G}" stroke-width="2.500"/>` + F.tx(x + 59, y - 26, a, { s: 14 }) + F.tx(x + 59, y - 9, b, { s: 14 }); }).join("") + `<path d="M6 242H596V40" fill="none" stroke="${G}" stroke-width="2.500"/>` + F.tx(300, 259, "lettest å løse nederst", { s: 14, f: "gronn" }), { maks: 580, alt: "En trapp med fem trinn. " + l.map(x => x[0] + " " + x[1]).join(". ") });
 // Klassebildet med fire spor som forteller mer enn Oskar tenkte på
 V.foto = () => {
   const barn = (x, y, f, haar, hud) => `<path d="M${x - 26} 236v-${236 - y - 34}q26 -20 52 0v${236 - y - 34}z" fill="${FARGE[f]}"/><circle cx="${x}" cy="${y + 6}" r="19" fill="${hud}"/><path d="M${x - 20} ${y + 6}q0 -24 20 -24t20 24q-10 -13 -40 0z" fill="${haar}"/><circle cx="${x - 7}" cy="${y + 8}" r="2.200" fill="#1d1a2f"/><circle cx="${x + 7}" cy="${y + 8}" r="2.200" fill="#1d1a2f"/><path d="M${x - 7} ${y + 15}q7 6 14 0" fill="none" stroke="#1d1a2f" stroke-width="1.800"/>`, nr = (x, y, n) => `<circle cx="${x}" cy="${y}" r="13" fill="${FARGE.rod}" stroke="#fff" stroke-width="2"/><text x="${x}" y="${y + 6}" font-size="17" font-weight="800" text-anchor="middle" fill="#fff">${n}</text>`;
@@ -33,7 +33,7 @@ BOKER["samfunn-5"].mer = [...(BOKER["samfunn-5"].mer || []), () => [
   { navn: "Grunnlov for Sennif", ferd: ["sf5-regler"], km: "KM14696", inn: [
     { f: F.kilde("§ 1 Alle på Sennif skal være enige om alt.\n§ 2 På mandager bestemmer barna.\n§ 3 Den som rekker tunge til kongen, mister huset sitt.\n§ 4 Lovene er hemmelige.\n§ 5 Loven gjelder ikke for dem som bestemmer.", { slag: "lov", tittel: "Grunnlov for Sennif", hvem: "Funnet i eske 124", tenkt: true }), t: "Tegnet § leses «paragraf»." },
     { snakk: "Hvilken paragraf er den farligste? Hvordan ville det vært å bo på Sennif hvis du var uenig med kongen? Finnes det noe som er bra i denne loven?", navn: "Før du leser videre" },
-    `Fire av paragrafene bryter med noe som er viktig i Norge. Norge har også en **grunnlov**, fra 1814. Den står over alle andre lover.`,
+    `Fire av paragrafene bryter med noe som er viktig i Norge. (Den femte, om mandagene, kommer du tilbake til i oppgavene.) Norge har også en **grunnlov**, fra 1814. Den står over alle andre lover.`,
     { tab: [["Sennif", "Hva er galt?", "Slik er det i Norge"], ["§ 1", "Ingen får mene noe annet.", "**Ytringsfrihet:** Du har lov til å være uenig, også med dem som styrer."], ["§ 3", "Straffen er mye større enn det man gjorde.", "Straffen skal passe til det som er gjort."], ["§ 4", "Ingen kan følge en lov de ikke kjenner.", "Alle lover er åpne. De ligger gratis på nettet."], ["§ 5", "De mektige kan gjøre hva de vil.", "**Alle er like for loven.** Det står i Grunnloven."]], t: "Hvorfor vi har grunnloven vi har." },
     { visste: "Det finnes ett unntak i Norge: Kongen kan ikke stilles for retten. Men så får han heller ikke bestemme alene. Det er regjeringen som har ansvaret for det kongen skriver under på.", navn: "Hva med kong Haakon?" },
     `### Lov, regel eller norm?
@@ -115,7 +115,7 @@ BOKER["samfunn-5"].mer = [...(BOKER["samfunn-5"].mer || []), () => [
     { grad: 5, sp: "Finn en konflikt mellom to land eller to grupper i nyhetene. Hva vil hver side? Hvilken av de tre årsakene passer? Er det noen som megler?", linjer: 5, svar: "Et godt svar gjengir begge sider slik at begge ville ha kjent seg igjen, og sier hvor opplysningene er fra. Mange store konflikter har flere årsaker samtidig." }
   ] },
   /* ---------- 5C ---------- */
-  { navn: "Ingen er like", ferd: ["sf5-mangfold"], km: "KM14683 KM14684", inn: [
+  { navn: "Ingen er like", ferd: ["sf5-mangfold"], km: "KM14683 KM14684 KM14690", inn: [
     `På arket i leksikonet står det: *Alle på Sennif er like. De har samme tro, spiser det samme og er enige om alt.*
 
     «Vi syntes at det hørtes fredelig ut,» sier Simon.
@@ -133,7 +133,12 @@ BOKER["samfunn-5"].mer = [...(BOKER["samfunn-5"].mer || []), () => [
 
     «Oldemor sluttet å snakke samisk til barna sine,» forteller Risten. «Hun ville spare dem for det hun selv hadde opplevd. Derfor kunne ikke bestemor språket. Jeg lærer det nå, så bestemor lærer det av meg.»
 
-    I 1997 beklaget kong Harald fornorskingen på vegne av staten da han åpnet Sametinget. I 2024 ba Stortinget samer, kvener og skogfinner om unnskyldning. Romanifolket, jødene og rom har også fått unnskyldninger for urett de ble utsatt for. En unnskyldning gjør ikke det som skjedde, ugjort. Men den sier hvem som gjorde galt.`,
+    I 1997 beklaget kong Harald fornorskingen på vegne av staten da han åpnet Sametinget. I 2024 ba Stortinget samer, kvener og skogfinner om unnskyldning. Romanifolket, jødene og rom har også fått unnskyldninger for urett de ble utsatt for. En unnskyldning gjør ikke det som skjedde, ugjort. Men den sier hvem som gjorde galt.
+
+    ### Rettigheter i dag
+    I dag sier loven at samisk og norsk er **likeverdige språk**. En samisk elev har rett til å lære samisk på skolen, uansett hvor i Norge hun eller han bor. Noen får timene på skjerm med en lærer langt unna, slik Risten gjør. Sametinget velges hvert fjerde år av samer som har meldt seg inn i valgmanntallet, og det skal bli spurt når staten bestemmer noe som er viktig for samene.
+
+    De nasjonale minoritetene har rett til å ta vare på og utvikle språket og kulturen sin, og staten skal hjelpe til. I Troms og Finnmark kan elever lære kvensk eller finsk på skolen.`,
     `### Høre til og være seg selv
     Alle mennesker har to behov på en gang. Vi vil **høre til**, og vi vil **være oss selv**. I et dårlig fellesskap må du velge. I et godt fellesskap får du begge deler.`,
     { feil: "Å behandle alle rettferdig er å behandle alle helt likt.", rett: "Alle skal ha **like muligheter**, og da trenger folk av og til ulike ting. Sier læreren alt med stemmen, er det likt for alle, men ikke for en som er døv." },
@@ -211,7 +216,7 @@ BOKER["samfunn-5"].mer = [...(BOKER["samfunn-5"].mer || []), () => [
     { grad: 5, sp: "Lag fem regler for klassechatten deres. Hver regel skal være kort, mulig å følge og ha en grunn. Hva skal skje hvis noen bryter dem?", linjer: 5, svar: "For eksempel: «Spør før du deler bilde av noen, for ansiktet er deres eget.» «Ingen meldinger etter kl. 20, for folk skal få fred.» Følgen bør passe til det som er gjort, for eksempel å slette, si unnskyld og ta en prat." }
   ] },
   /* ---------- 5E ---------- */
-  { navn: "Skal kartet bli hengende?", ferd: ["sf5-drofte"], km: "KM14682 KM14693 KM14696", inn: [
+  { navn: "Skal kartet bli hengende?", ferd: ["sf5-drofte"], antall: [1, 1, 0, 1, 1], km: "KM14682 KM14693 KM14696", inn: [
     `Rektor har fått med seg hele saken. Hun kommer inn i 5B med et tilbud fra en butikk. «Vi har råd til et nytt europakart,» sier hun. «Det gamle er gammelt, det har feil grenser, og noen har tegnet på det. Skal vi kaste det? Skriv til meg hva dere mener.»
 
     Klassen er delt på midten.
@@ -222,7 +227,6 @@ BOKER["samfunn-5"].mer = [...(BOKER["samfunn-5"].mer || []), () => [
     { f: V.vekt(["vi lærer kritikk", "skolens historie", "sparer penger"], ["feil grenser", "øya kan lure", "det er slitt"], "Bli hengende", "Tas ned"), t: "Argumentene som 5B fant. Er alle like tunge?" },
     `Noen argumenter veier mer enn andre. «Det er slitt» er sant, men det er ikke så viktig. «Yngre elever kan lære noe feil» er tyngre. Når du drøfter, velger du de tyngste, også fra den siden du er uenig med.`,
     { regel: "1. Hva er saken?\n2. Et argument **for**, med grunn.\n3. Et argument **mot**, med grunn.\n4. Hva mener *du*, og hvorfor veier det tyngst?", navn: "Slik bygger du teksten" },
-    { tab: [["Når du vil …", "kan du skrive"], ["gi en grunn", "fordi, for, derfor"], ["vise den andre siden", "på den andre siden, derimot, noen vil si at"], ["vise at du forstår", "jeg skjønner at, det er sant at"], ["si hva du mener", "jeg mener at, etter min mening"]], t: "Ord som binder tanker sammen." },
     { les: "Til rektor", av: "Fra Hedda i 5B (diktet)", tekst: `Saken er om det gamle europakartet i 5B skal kastes.
 
     Et argument for å ta det ned er at grensene er gamle. En som går i 1. klasse, kan tro at Jugoslavia er et land i dag. Jeg skjønner at det er dumt når noe på en skole er feil.
@@ -231,6 +235,8 @@ BOKER["samfunn-5"].mer = [...(BOKER["samfunn-5"].mer || []), () => [
 
     Jeg mener at kartet bør få henge, men med et skilt der det står hvor gammelt det er. Ved siden av bør det henge et nytt. Da kan ingen bli lurt, og alle kan lete etter det som er forskjellig.` },
     { tenk: "Finn de fire delene (saken, for, mot, mening) i brevet til Hedda. Hvor viser hun at hun forstår dem som er uenige?", svar: "Saken er i første avsnitt. Argumentet for å ta det ned er i andre avsnitt, og argumentet mot er i tredje. Meningen står i siste avsnitt. Hun viser forståelse med «Jeg skjønner at det er dumt når noe på en skole er feil»." },
+    `Hedda bruker noen små ord som gjør at tankene henger sammen. Finn dem i brevet, og bruk dem når du skriver selv.`,
+    { tab: [["Når du vil …", "kan du skrive"], ["gi en grunn", "fordi, for, derfor"], ["vise den andre siden", "på den andre siden, derimot, noen vil si at"], ["vise at du forstår", "jeg skjønner at, det er sant at"], ["si hva du mener", "jeg mener at, etter min mening"]], t: "Ord som binder tanker sammen." },
     { feil: "Skriver jeg et argument for den andre siden, ødelegger jeg for min egen mening.", rett: "Det er omvendt. Når du viser at du har forstått de andre, stoler de mer på deg. Og du har et svar klart når de sier det." },
     `Legg merke til at Hedda ikke valgte ja eller nei. Hun fant en **tredje løsning** som tok vare på det viktigste fra begge sider. Det går ikke alltid, men det er alltid verdt å lete.
 

@@ -84,7 +84,7 @@ Også innenfor én religion er folk uenige. I Norge har to kvinner eller to menn
     `### Farvel
 Bestefaren til Sindre døde i oktober. Han kom på alle hjemmekampene, og han husket aldri hvem de spilte mot.
 
-Han trodde ikke på et liv etter døden. Derfor var det ingen prest. En **humanistisk seremonileder** fortalte om livet hans, noen spilte trekkspill, og Sindre leste et dikt han hadde skrevet på bussen. Etterpå spiste alle smørbrød og fortalte ting de aldri hadde sagt til ham.`,
+Han trodde ikke på et liv etter døden. Derfor var det ingen prest. En **humanistisk seremonileder** fortalte om livet hans, noen spilte trekkspill, og Sindre leste et dikt han hadde skrevet ved kjøkkenbordet. Etterpå spiste alle smørbrød og fortalte ting de aldri hadde sagt til ham.`,
     { les: "Feil navn", dikt: true, av: "Av Sindre", tekst: `Du sa Vik når det var Nes.
 Du ropte «Odd!» når du mente meg.
 Du mente at offside var noe tull
@@ -94,8 +94,8 @@ Nå er det ledig
 på tredje benk,
 den som er litt skeiv.
 
-Vi vant på onsdag.
-Eller, det var uavgjort.
+I kveld spiller de mot Berg
+uten meg.
 Du hadde sagt at vi vant.` },
     { f: F.bilde("begravelse", { navn: true, anim: false }), t: "En begravelse. **Hva på bildet forteller hvem den døde var?**" },
     `Mange ting er like når noen dør: Folk samles, sier navnet, og gjør noe med hendene. De bærer, tenner lys og lager mat. Men det folk *tror* har skjedd, er forskjellig.`,

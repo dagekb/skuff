@@ -114,6 +114,7 @@ natur1d.mer = [...(natur1d.mer || []), () => [
   { navn: "Skyggen, sola og månen", ferd: ["nf1-solmaane"], km: "KM13812", antall: 0, inn: [
     "«Noen følger etter meg,» sier Leo. «Det er svart, og det har samme frisyre som meg.»\n\nEn **skygge** blir til når noe står i veien for lyset. Leo hopper, og skyggen hopper. Men om morgenen er den mye lengre enn Leo, og midt på dagen er den kort. Hvorfor det?",
     { f: skygger(), t: "Når sola er lav, blir skyggen lang. Når sola er høyt, blir skyggen kort." },
+    { tenk: "Skyggen din ligger foran deg. Hvor er sola da?", svar: "Bak deg. Skyggen faller alltid på den andre siden av sola." },
     { gjor: "**Du trenger:** kritt, asfalt og en dag med sol.\n\nStå helt stille mens en annen tegner rundt skoene og skyggen din. Skriv klokkeslettet. Still deg i de samme skoavtrykkene igjen etter to timer, og tegn på nytt.\n\n**Se etter:** Har skyggen flyttet seg? Er den blitt lengre eller kortere?\n\n**Hvorfor?** Det ser ut som sola går over himmelen, men det er **jorda** som snurrer. Da kommer lyset fra en ny kant.", navn: "Fang skyggen din" },
     { regel: "Se aldri rett på sola, heller ikke med solbriller eller kikkert. Det kan skade øynene for alltid.", navn: "Pass på øynene" },
     "### Dag og natt\nSola er en **stjerne**. Den er en enorm, glødende ball, mye større enn jorda. Den ser liten ut fordi den er så langt borte.\n\nJorda snurrer rundt seg selv én gang i **døgnet**. Den siden som vender mot sola, har dag. Den andre siden har natt.",
@@ -140,6 +141,7 @@ natur1d.mer = [...(natur1d.mer || []), () => [
     { grad: 5, sp: "Tenk deg at jorda sluttet å snurre. Hva ville skjedd med dag og natt? Hvordan ville det vært å bo på hver side?", svar: "Det ville blitt svært lang dag på den ene siden og svært lang natt på den andre. Dagsiden ville blitt veldig varm og nattsiden veldig kald." }
   ] }
   ],
+  samf: kort([[pl("bjork", { tid: "vinter" }), "vinter"], [pl("bjork", { tid: "var" }), "vår"], [pl("bjork", { tid: "sommer" }), "sommer"], [pl("bjork", { tid: "host" }), "høst"], ["🌡️", "termometer"], ["☀️", "stjerne"], ["🌍", "jorda"], ["🌙", "månen"]], { kol: 4, h: 226 }),
   sam: ["Vinter, vår, sommer og høst kommer igjen og igjen.", "Samisk tradisjon deler året i åtte etter reinen og naturen.", "Dyr klarer vinteren på ulike måter.", "Vi kan måle været med termometer, vindpose og regnmåler.", "Jorda snurrer rundt seg selv. Derfor blir det dag og natt.", "Månen lyser ikke selv. Den blir lyst opp av sola."] },
 { navn: "Finne opp og ta vare på", f: jun(),
   laer: ["hvordan en oppfinnelse blir til", "å lage, prøve og forbedre noe selv", "hva du kan gjøre for å ta vare på naturen", "å vise fram det du har funnet ut"],
