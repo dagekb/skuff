@@ -50,6 +50,19 @@ Læretekst per ferdighet, uten oppgavene (`test.js` krever omtrent halvparten): 
 - Animasjoner står stille på papir og vises i sluttstillingen. Se at figuren gir mening da.
 - Mangler du en figur, tegner du den selv som SVG med `F.svg(b, h, …)`, i samme stil: rene flater, `var(--ink)`, `var(--bla)` osv. Lag den stor og tydelig nok til å leses på papir.
 
+- **Folk og dyr for de yngste:** `tegn/folk.js` (`tegn: ["folk"]` i boka, `F.folk` i koden) har selen Selma, barna Leo, Mira, Omar og Una, voksne, dyr, hus, båter og ferdige oppgaveark. Bøkene til og med 4. trinn bruker dem, så barnet kjenner dem igjen fra bok til bok. Selma omtales uten «han» eller «hun». Barna blir eldre: i 3. og 4. trinn er de 8–9 år og gjør andre ting. Andre personer kan komme i tillegg.
+
+## Lært av de første bøkene
+- **Sammenheng:** la noe gå igjen gjennom hele boka (en ramme, et sted, en gjeng, et stort spørsmål), så den blir en bok og ikke en samling sider. Finn noe som passer faget og alderen, ikke det samme som i de andre bøkene.
+- **Figurer:** mange store figurer etter hverandre gir halvtomme sider. Legg tekst mellom dem, sett små figurer ved siden av teksten (`side: true`) eller i `rad`, og ikke ha to figurer over en halv side rett etter hverandre. Se etter tomme felt på bildene av sidene.
+- **Egne oppgaver:** se hva de automatiske blir på papir. Blir en ferdighet dårlig på papir (bildevalg, lytting, «trykk på»), settes `antall: 0` og boka får egne oppgaver på alle fem gradene. Automatiske oppgaver kan endre seg når `fag/` endres, så vis aldri til oppgavenummer i teksten.
+- **Nivåene:** alle fem gradene skal finnes i hvert delkapittel. Er det få automatiske på Sterk og Ekspert, lager du egne: de skal kreve mer tenkning, ikke bare større tall.
+- **`feil`:** `feil` er det mange tror eller gjør (vises med ✗), og `rett` er det som stemmer og hvorfor (✓). Skriv `feil` slik at den gale tanken er tydelig gal: «Mange tror at …».
+- **`av`** er en kort linje under tittelen på en lesetekst. Flere mellomrom på rad slås sammen: skill ord i lister med « · ».
+- **Kart:** `F.kart(…, { navn: [...] })` flytter navn som kolliderer ut til siden med en strek. Zoom inn med `rundt` når landene er små.
+- **Fakta:** kontrollørene har funnet feil i det forfatterne var nesten sikre på (årstall, «først», «størst», avstander, antall). Er du ikke sikker, søker du, eller du skriver det rundere.
+- **Lengden:** 130–280 sider er vanlig. Er boka mye lengre, er det trolig for mye luft eller for mange store figurer.
+
 ## Prøv boka
 ```bash
 node stjernereisen/bok/test.js <id>                          # dekker boka planen og målene, og er alt i orden?

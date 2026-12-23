@@ -65,7 +65,7 @@ const lag = ({ Q = "", P = "", B = "", K = "", Y = "", S = [], I = [], X = [], V
 const rad = (l, b = 120) => `<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">${l.map(([f, t]) => `<div style="width:${b}px;text-align:center">${f}${t ? `<small>${escT(t)}</small>` : ""}</div>`).join("")}</div>`;
 // Regneoppgave: svaret er et tall med enhet. rund(3.456, 1) gir 3.5, og sif(0.04567, 2) gir 0.046 (gjeldende siffer)
 const regn1 = (sp, svar, enhet, losning, mer = {}) => ({ type: "tall", sp, svar, enhet, losning, ...mer });
-const rund = (v, d = 1) => +(Math.round(+(v + "e" + d)) + "e-" + d), sif = (v, n = 2) => +v.toPrecision(n);
+const rund = (v, d = 1) => +(Math.round(+(+(+v).toPrecision(12) + "e" + d)) + "e-" + d), sif = (v, n = 2) => +v.toPrecision(n);
 /* Datasett eleven skal finne sammenhengen i selv:
    { n: [fra, til], hva: "En klasse målte …", x: ["Temperatur", "°C"], y: ["Tid", "s"], xs: [tall eller navn], ys: […], sl: slingring, vis: "tabell" | "linje" | "soyler",
      q: "grad # spørsmål # svar # galt|galt # forklaring # hint", ut: true (kan få en måling som skiller seg ut), regn: false (ingen avlesning og forskjell) } */
@@ -221,7 +221,7 @@ lag({
       { n: [2, 5], hva: "Utslipp i hele livsløpet for ulike måter å lage strøm på (midtverdier, IPCC 2014).", x: ["Kilde", ""], y: ["Utslipp", "g/kWh"], xs: LIVSLOP.map(x => x[0]), ys: LIVSLOP.map(x => x[1]), vis: "tabell", regn: false, q: `2 # Hvilken kilde har lavest utslipp i tabellen? # vindkraft på land # vannkraft|solceller|gasskraft # 11 g per kWh er lavest. # Finn det minste tallet.
 3 # Omtrent hvor mange ganger så mye som vannkraft gir gasskraft? # 20 ganger # 2 ganger|5 ganger|100 ganger # $490:24\\approx20$. # Del gass på vann.
 4 # Hva kan du **ikke** si noe om ut fra tabellen? # hvor mye natur kraftverkene ødelegger # hvem som slipper ut mest per kWh|forskjellen mellom kull og gass|om sol er høyere enn vind # Tabellen måler klimagasser. Naturinngrep, avfall og støy er ikke med. # Hva måler enheten?
-5 # En kilde har 24 g i snitt, men enkelte anlegg ligger på over 200. Hva bør du skrive i en rapport? # midtverdien og hvor mye det kan variere # bare midtverdien, for den er offisiell|bare den høyeste, for sikkerhets skyld|den laveste, for den er enklest å huske # Et tall uten spredning gir falsk sikkerhet. # Hva er mest ærlig?` }])]
+5 # En kilde har 24 g som midtverdi, men enkelte anlegg ligger på over 200. Hva bør du skrive i en rapport? # midtverdien og hvor mye det kan variere # bare midtverdien, for den er offisiell|bare den høyeste, for sikkerhets skyld|den laveste, for den er enklest å huske # Et tall uten spredning gir falsk sikkerhet. # Hva er mest ærlig?` }])]
   ],
   rask: `Er vindkraft fornybar? # ja # nei, fossil|bare om vinteren|nei, kjemisk
 Hva gir mest CO₂ per kWh? # kull # sol|vind|vann
@@ -417,16 +417,16 @@ lag({
 2 # havis # isen som flyter # fortrenger alt like mye vann som den veier
 1 # naa # havnivået i dag # er utgangspunktet for målingene langs kysten` }],
   Q: `1 # Hva er forskjellen på **vær** og **klima**? # Været er nå, klimaet er gjennomsnittet over mange år # Været er i Norge, klimaet er i verden|Været er varmt, klimaet er kaldt|Klimaet er været om sommeren # Et kaldt døgn motsier ikke at klimaet varmes. # Hvor lenge ser vi på? # kvaer
-1 # Hva vil det si at en by er «klimanøytral»? # Den tar opp eller unngår like mye som den slipper ut # Den slipper aldri ut noe som helst, heller ikke om vinteren|Den kjøper all energi fra utlandet|Den har like varmt hele året # Man kan plante skog, kutte utslipp eller fange karbon. # Hva må regnskapet bli?
+1 # Hva vil det si at en by er «klimanøytral»? # Den fjerner like mye klimagass som den slipper ut # Den slipper aldri ut noe som helst, heller ikke om vinteren|Den kjøper all energi fra utlandet|Den har like varmt hele året # Man kan plante skog, kutte utslipp eller fange karbon. # Hva må regnskapet bli?
 2 # Hva var omtrent CO₂-nivået i lufta i 2025? # 427 ppm # 280 ppm|180 ppm|800 ppm # Det siste punktet er fra 2025. # Se på det siste punktet i grafen. # kco2
 2 # Hvordan vet vi hvor mye karbondioksid det var for 100 000 år siden? # Vi måler luft i bobler i gammel is # Vi har lest det i gamle dagbøker|Vi måler lufta i dag og gjetter bakover|Vi gravde opp den tids termometer # Snøen fanget lufta da den ble til is. Hvert lag er ett år. # Hva er inni isen? # kis
-2 # Når har mengden karbondioksid i lufta økt **raskest**? # de siste 60 årene # under forrige istid|for 10 000 år siden|på 1700-tallet # Fra 1960 til 2025 økte nivået med 110 ppm. Ved en overgang etter en istid tok like mye flere tusen år. # Sammenlign hvor lang tid det gikk.
+2 # Når har mengden karbondioksid i lufta økt **raskest**? # de siste 60 årene # under forrige istid|for 10 000 år siden|på 1700-tallet # Fra 1960 til 2025 økte nivået med 110 ppm. Ved en overgang etter en istid tok en like stor økning flere tusen år. # Sammenlign hvor lang tid det gikk.
 2 # Hvilke land skal kutte utslipp, og hvor mye? # Det er et politisk spørsmål som landene må avtale # Naturvitenskapen svarer på det med en formel|Bare de rikeste, for det er en naturlov|Ingen, for det går av seg selv # Fakta sier hva følgene kan bli. Hvem som skal betale, er et spørsmål om rettferdighet. # Er dette et faktum eller en verdi?
 3 # Isbreen på land smelter, og isen på havet smelter. Hva hever havnivået mest? # isen på land # isen på havet|begge like mye|ingen av dem # Isen som flyter, har alt sunket så dypt at vannet er løftet. Isen på land renner ut og kommer i tillegg. # Hva skjer med en isbit i et glass vann?
 3 # Hvor mye steg CO₂-nivået fra 1960 til 2025? # 110 ppm # 317 ppm|427 ppm|65 ppm # $427-317=110$ ppm. # Trekk 1960 fra 2025. # kco2
 3 # Når øker temperaturen raskest i grafen? # etter omtrent 1970 # rundt 1910|mellom 1940 og 1960|den øker like fort hele tiden # Kurven er brattest fra 1970-årene til i dag. # Finn det bratteste partiet. # ktemp
 3 # I 1991 hadde vulkanen Pinatubo et stort utbrudd. Hva skjedde med temperaturen året etter? # Den ble litt lavere # Den ble mye høyere|Den ble uendret for alltid|Alle breer smeltet # Partikler høyt oppe reflekterte sollys. Etter to til tre år var de borte. # Hva gjør partikler med sollyset?
-3 # Hvorfor er 2016 varmere enn 2018, enda klimaet varmes? # Naturlige svingninger kommer på toppen av trenden # Målingene i 2018 var feil|Klimagassene var borte i 2018|Sola var slukket i 2018 # Fenomenet El Niño gir varmere år. Derfor ser vi på tiår, ikke på enkeltår. # Er hvert år varmere enn det forrige?
+3 # Hvorfor var 2016 varmere enn 2018, enda klimaet blir varmere? # Naturlige svingninger kommer på toppen av trenden # Målingene i 2018 var feil|Klimagassene var borte i 2018|Sola var slukket i 2018 # Fenomenet El Niño gir varmere år. Derfor ser vi på tiår, ikke på enkeltår. # Er hvert år varmere enn det forrige?
 4 # Hva viser **scenario C** i grafen? # Oppvarmingen flater ut når utslippene kuttes kraftig # At temperaturen synker til null|At alt blir som i 1960|At oppvarmingen fortsetter like fort # Temperaturen går ikke ned til gammelt nivå, men den slutter å øke. # Hva skjer med kurven etter 40 år? # kscen
 4 # Hva er forskjellen på A og B i grafen? # A har mye høyere utslipp enn B # A er sikrere enn B|B gjelder bare Norge|A er målt, B er gjettet # Begge starter likt. Valgene i dag avgjør hvor langt fra hverandre de kommer. # Når begynner de å skille seg? # kscen
 4 # «Klimaet har endret seg før uten mennesker.» Hva er det beste svaret? # Det er sant, og det viser hvor følsomt klimaet kan være # Det beviser at mennesker ikke påvirker klimaet|Det er feil, for klimaet var alltid likt før oss|Det betyr at klimaet er umulig å måle # At noe kan skje på to måter, sier ikke at det bare skjer på den ene. Spørsmålet er hva som driver endringen nå. # Motsier det første det andre?
@@ -434,7 +434,7 @@ lag({
 5 # Hvorfor oppgis klimaforandringer ofte som 1,1 grader når 2024 var 1,55? # 1,1 er et snitt over ti år, og enkeltår varierer # 1,1 er gammelt, og 1,55 er det nye snittet over ti år|Det er to forskjellige måleinstrumenter|1,1 gjelder bare havet # Snittet for 2011–2020 var 1,1 °C (IPCC). 2024 var et enkeltår med El Niño. # Er det ett år eller mange?
 5 # En nettside viser global temperatur fra 1998 til 2012 og sier at oppvarmingen er stoppet. Hva er galt? # Valget av startår kan skjule trenden # Målingene i perioden var for dyre|Temperaturen kan ikke måles over så lang tid|Det er en matematisk feil i grafen # 1998 var et uvanlig varmt år. Når start velges slik, ser det flatere ut enn det er. # Hvorfor startet de akkurat der?
 5 # Havet fortsetter å stige i lang tid selv om utslippene stopper. Hva bør et land gjøre? # både kutte utslipp og forberede kysten # bare bygge høyere murer|ingenting, siden det skjer uansett|vente til havet er ferdig med å stige # Kutt gjør at det blir mindre endring, og tilpasning gjør at skadene blir mindre. # Trenger vi ett svar eller to?
-5 # Hva er den **største** usikkerheten i framtidige klimascenarioer? # hvor mye mennesker kommer til å slippe ut # om drivhuseffekten finnes|om karbondioksid er en gass|om jorda går rundt sola # Fysikken er godt kjent. Valgene folk og land tar, er det ikke. # Hva kan ingen formel forutsi?
+5 # Hva er den **største** usikkerheten i framtidige klimascenarioer? # hvor mye mennesker kommer til å slippe ut # om mer karbondioksid gjør det varmere eller kaldere|om havet kommer til å stige eller synke|om vulkanene slipper ut mer enn mennesker # Fysikken er godt kjent. Valgene folk og land tar, er det ikke. # Hva kan ingen formel forutsi?
 4 # Målinger viser at havnivået steg 2,65 mm per år i perioden 1993–2011 og 4,75 mm per år i 2012–2025 (WMO). Hva viser det? # Stigningen går raskere enn før # Havet stiger like mye hvert år|Målingene motsier hverandre|Havet synker noen år # Farten er nesten doblet. Mer smelting og varmere vann er årsaken. # Sammenlign de to tallene.`,
   X: [
     [1.8, 2, 5, (r, n) => { const l = CO2AAR, i = r.hel(0, l.length - 2), j = r.hel(i + 1, l.length - 1), [a1, v1] = l[i], [a2, v2] = l[j]; if (n < 4) return rt({ sp: `I ${a1} var CO₂-nivået ${v1} ppm. I ${a2} var det ${v2} ppm (NOAA).\n\nHvor mye steg det **i snitt per år**? Svar med én desimal.`, svar: rund((v2 - v1) / (a2 - a1), 1), enhet: "ppm", tol: .06, t: "Finn endringen, og del på antall år.", l: [`${v2}-${v1}=${v2 - v1}${tx(" ppm")}`, `${a2}-${a1}=${a2 - a1}${tx(" år")}`, `\\frac{${v2 - v1}}{${a2 - a1}}\\approx${tall(rund((v2 - v1) / (a2 - a1), 1))}`], hint: "Endring delt på tid." }); const p = rund((v2 / 280 - 1) * 100, 0); return rt({ sp: `Før industrien var det 280 ppm CO₂ i lufta. I ${a2} var det ${v2} ppm (NOAA).\n\nHvor mange **prosent** høyere var det? Rund av til nærmeste hele prosent.`, svar: p, enhet: "%", tol: .6, t: "Regn prosent av det gamle nivået.", l: [`${v2}-280=${v2 - 280}`, `\\frac{${v2 - 280}}{280}\\cdot100\\,\\%\\approx${p}\\,\\%`], hint: "Økningen delt på 280." }); }],
@@ -491,7 +491,7 @@ lag({
 2 # Energi strømmer gjennom et økosystem, og stoffene går i kretsløp # Energien går i kretsløp, akkurat som stoffene
 3 # Planter kan ikke bruke nitrogengassen i lufta direkte # Planter tar opp nitrogen fra lufta gjennom bladene
 3 # Nedbrytere frigjør karbondioksid når de bryter ned blader # Nedbrytere får atomene i bladene til å forsvinne
-4 # Gammelt karbon fra olje kommer i tillegg til det som alt er i omløp # Karbon fra olje er det samme som karbon fra et tre som ble hogd i fjor
+4 # Gammelt karbon fra olje kommer i tillegg til det som alt er i omløp # Karbonet i olje har vært i omløp i lufta hele tiden, som karbonet i et tre
 4 # For mye næring kan ta livet av fisk # Mer næring er alltid bra for livet i en fjord
 5 # Et tre som vokser, lagrer karbon, men gir det tilbake når det råtner # Et tre lagrer karbonet for alltid`,
   K: `2 # Følg et karbonatom gjennom skogen. # Karbondioksid i lufta|Glukose i et bjørkeblad|En larve spiser bladet|En kjøttmeis spiser larven|Meisen puster ut karbondioksid # Atomet er tilbake der det startet.
@@ -707,7 +707,7 @@ lag({
     { t: "Du har to utgaver av de fleste genene, én fra hver av foreldrene. Utgavene kalles **alleler**. En **dominant** utgave (stor bokstav) vises selv om du bare har én av den. En **vikende** (recessiv, liten bokstav) vises bare når du har to.", f: F.bilde("kryss", { utforsk: true }) },
     { t: "I et krysningsskjema setter du kjønnscellene fra den ene ut til siden og fra den andre øverst. Hver rute er like sannsynlig, altså 25 %. Her er det 3 av 4 som får lilla blomster. **Husk:** Det er *sannsynlighet* og ikke en liste over barna. Fire barn kan bli alle like.", f: FIG.gkrys() },
     { t: "Regn ut sannsynligheten for to brune valper på rad når hver har 25 % sjanse:", f: F.steg([["0,25\\cdot0,25=0,0625", "begge deler må skje"], ["0,0625\\cdot100\\,\\%\\approx6\\,\\%", "omtrent 1 av 16"]]) },
-    { t: "Her er koblingen til evolusjon: Mutasjoner og nye kombinasjoner gir **variasjon**. Er en variant nyttig der den bor, får de som har den, oftere barn. Da blir genet vanligere fra generasjon til generasjon. Det kalles **naturlig utvalg**.", f: F.sim("utvalg") }
+    { t: "Her er koblingen til evolusjon: Mutasjoner og nye kombinasjoner gir **variasjon**. Er en variant nyttig der den bor, får de som har den, flere unger. Da blir genet vanligere fra generasjon til generasjon. Det kalles **naturlig utvalg**.", f: F.sim("utvalg") }
   ],
   B: `1 # DNA # molekylet med oppskriftene i cellen
 1 # gen # oppskriften på ett protein
@@ -735,7 +735,7 @@ lag({
 4 # En mutasjon i en hudcelle [arves ikke|arves alltid], mens en mutasjon i en [kjønnscelle|muskelcelle|blodcelle] kan arves. # Bare kjønnscellene går videre til barna.`,
   S: [
     { n: [2, 4], sp: "Hva bestemmer mest: genene, miljøet eller begge?", k: ["Mest gener", "Mest miljø", "Begge tydelig"], t: `0 # blodtypen din
-0 # fargen på blomstene til en ert
+0 # fargen på blomstene til en erteplante
 0 # om en labrador er svart eller brun
 1 # hvilket språk du snakker
 1 # et arr på kneet
@@ -801,12 +801,12 @@ lag({
   id: "nf10-genteknologi", kap: "Liv i utvikling", navn: "Genteknologi: kan vi, og bør vi?", ikon: "✂️", om: "Hvordan gener klippes, limes og leses, og hvorfor folk er uenige om bruken.",
   forklar: () => [
     { t: "Diabetes type 1 var en dødsdom til 1922. Insulinet som reddet folk, ble hentet fra bukspyttkjertelen til griser og kuer. I dag lages det av **bakterier** som har fått det menneskelige genet for insulin. Hvordan får man en bakterie til å lage et menneskeprotein?" },
-    { t: "Følg stegene. Et **enzym** klipper plasmidet, genet for insulin limes inn, og bakterien leser oppskriften som sin egen. Det går fordi *alt liv bruker den samme genetiske koden*. Dette heter **genspleising**.", f: F.bilde("plasmid", { utforsk: true }) },
+    { t: "Følg stegene. Et **enzym** klipper plasmidet, genet for insulin limes inn, og bakterien leser oppskriften som sin egen. Det går fordi **nesten alt liv bruker den samme genetiske koden*. Dette heter **genspleising**.", f: F.bilde("plasmid", { utforsk: true }) },
     { t: "**CRISPR** er nyere og mer presist. Et stykke RNA er adressen, og proteinet Cas9 er saksa. Når DNA-et er kuttet, lager cellen det i stand igjen. Da kan et gen bli slått av, eller en ny bit kan settes inn.", f: F.bilde("crispr", { utforsk: true }) },
     { t: "Mennesker har endret arvestoffet til planter og husdyr i 10 000 år gjennom **avl**. Forskjellen på metodene er *hvor nøyaktig* og *hvor fort* det skjer, og om det kan komme gener fra en helt annen art.", f: FIG.ttre() },
     { t: "Vi kan også *lese* DNA uten å endre det. I **gelelektroforese** trekker strøm DNA-bitene gjennom en gelé. Korte biter går lengst. Mønsteret kan brukes til å sammenligne spor i en straffesak eller finne ut hvem som er i slekt.", f: F.bilde("gel", { utforsk: true }) },
     { t: "Hvor langt har det kommet? I 2023 ble den første behandlingen med CRISPR godkjent, mot sigdcellesykdom. Stamceller tas ut, genene endres, og cellene settes inn igjen. Den er effektiv, men krever mye utstyr og kostet over 20 millioner kroner per pasient i USA (listepris 2023)." },
-    { t: "Det går et viktig skille mellom **kroppsceller** og **kjønnsceller**. Endres blodceller, gjelder det bare pasienten. Endres et befruktet egg, går endringen videre til alle etterkommere. Å la slike barn bli født er forbudt i Norge og i de fleste andre land." },
+    { t: "Det går et viktig skille mellom **kroppsceller** og **kjønnsceller**. Endres blodceller, gjelder det bare pasienten. Endres et befruktet egg, går endringen videre til alle etterkommere. Å la slike barn bli født er forbudt i Norge og i mange andre land." },
     { t: "Mat er en annen diskusjon. Genmodifiserte planter kan gi større avlinger og mindre sprøytemiddel. Norsk lov krever at de også skal være *bærekraftige, nyttige for samfunnet og etisk forsvarlige*. EU vedtok i 2026 enklere regler for noen genredigerte planter. Om Norge skal ha de samme, er politikk.", f: FIG.tfor() },
     { t: "**Husk:** Spør alltid: *Hva blir endret? Hos hvem? Går det i arv? Hvem tjener på det, og hvem tar risikoen?* «Genmodifisert» sier ikke om noe er farlig eller trygt. Hvert tilfelle må vurderes for seg, med fakta og verdier hver for seg." }
   ],
@@ -819,7 +819,7 @@ lag({
 3 # gelelektroforese # å sortere DNA-biter etter størrelse med strøm
 4 # genterapi # å behandle sykdom ved å endre eller tilføre gener
 4 # føre var-prinsippet # å være forsiktig når følgene er usikre`,
-  P: `1 # Alt liv vi kjenner, bruker den samme genetiske koden # Bakterier har en helt annen genetisk kode enn mennesker
+  P: `1 # Alt liv vi kjenner, bruker nesten nøyaktig den samme genetiske koden # Bakterier har en helt annen genetisk kode enn mennesker
 2 # Mennesker har endret planter ved avl i tusenvis av år # Før genteknologien var alle matplanter uendret fra naturen
 3 # CRISPR ble først funnet i bakterier # CRISPR er en robot som forskerne bygde
 3 # Endringer i blodceller går ikke i arv # Alle genendringer går videre til barna
@@ -829,7 +829,7 @@ lag({
   K: `2 # Slik får bakterier til å lage insulin. # Forskerne finner genet for insulin|Et enzym klipper opp plasmidet|Genet limes inn i plasmidet|Bakterien tar opp plasmidet|Bakteriene formerer seg og lager insulin # Så renses insulinet fra bakteriene.
 3 # Slik virker CRISPR. # Forskerne lager et RNA som passer til målet|Cas9 følger RNA-et til riktig sted|Cas9 klipper DNA-et|Cellen reparerer kuttet|Genet er slått av eller endret # Celler reparerer DNA hele tiden. CRISPR utnytter det.
 4 # Slik kan en behandling prøves ut trygt. # forsøk på celler i laboratoriet|forsøk på dyr|en liten gruppe friske eller syke frivillige|en stor gruppe med kontrollgruppe|godkjenning og oppfølging # Hvert steg må gå bra før neste begynner.`,
-  Y: `2 # I dag lages insulin av [bakterier|griser|planter] som har fått et [menneskelig|syntetisk plastisk|dyrisk] gen. # Samme kode gir samme protein.
+  Y: `2 # I dag lages insulin av [bakterier|griser|planter] som har fått genet for insulin fra [mennesket|grisen|kua]. # Samme kode gir samme protein.
 3 # Endrer vi gener i en [kjønnscelle|hudcelle], kan endringen gå i [arv|glemmeboka]. Endrer vi en [blodcelle|eggcelle], gjelder det bare personen. # Derfor er reglene strengere for kjønnsceller.
 4 # Når følgene er [usikre|kjente|små], sier føre var-prinsippet at vi skal være [forsiktige|raske|likegyldige]. # Men å vente har også en kostnad.`,
   S: [
@@ -876,7 +876,7 @@ lag({
 1 # Hvorfor kan en bakterie lese et menneskegen? # Den genetiske koden er den samme # Bakterier er et slags menneske|Genet blir oversatt til norsk|Bakterien får tilført energi # Nesten alt liv bruker de samme kodonene. # Hva er likt i alt liv?
 2 # Hva gjør enzymet Cas9? # klipper DNA-et # limer sammen DNA-et|lager strøm|kopierer cellen # RNA-et viser vei, Cas9 klipper, og cellen reparerer. # Se på fargen på delen. # tcrispr
 2 # Hva er **avl**? # å velge hvilke foreldre som skal få avkom # å klippe et gen ut av DNA-et|å kopiere en celle i laboratoriet|å gi planter mer næring # Avl har gitt oss alt fra dagens hunder til hvete med store aks. # Hvem får barn med hvem?
-2 # Hvem er det **B** på gelen kan være? # den som la igjen sporet # en slektning til C|ingen av de tre|en bakterie # Båndene til B ligger på samme høyde som sporet. # Sammenlign høyden på alle båndene. # tgel
+2 # Hva kan du si om person **B** på gelen? # B kan ha lagt igjen sporet # B er i slekt med C|B har mindre DNA enn de andre|B har helt sikkert gjort noe galt # Båndene til B ligger på samme høyde som sporet. Gelen sier ikke hvorfor sporet er der. # Sammenlign høyden på alle båndene. # tgel
 3 # Hvorfor er det strengere regler for endringer i kjønnsceller? # Endringen går videre til etterkommerne # Kjønnsceller er dyrere å endre|Slike celler har ikke DNA|Kjønnsceller overlever ikke klipping # De som blir født, har ikke fått si hva de mener. Feil kan ikke rettes. # Hvem blir berørt? Bare pasienten?
 3 # Forskere lager steril laks. Hva kan de oppnå? # at rømt laks ikke krysses med villaks # at laksen vokser uten mat|at laksen ikke kan få sykdommer|at ingen kan spise den # Rømt oppdrettslaks kan forandre genene til villaksen. Steril fisk kan ikke formere seg. # Hva skjer hvis en rømt fisk ikke kan få avkom?
 3 # Hva er **ikke** et naturfaglig spørsmål? # Bør foreldre få velge øyefarge på barnet? # Hvilke celler har mest DNA?|Hvor presist er kuttet?|Overføres endringen til avkommet? # Fakta kan forklare hva som er mulig, men ikke hva vi skal tillate. # Kan svaret måles?
@@ -1020,7 +1020,7 @@ lag({
     { t: "**Klima mot natur:** En vindpark kan gi lavere utslipp i verden, men skader natur der den står. En gruve i fjellet kan gi metaller til batterier, men avfallet må legges et sted. Da må vi spørre: *Finnes det et sted der skaden er mindre? Kan vi bruke tingene lenger, så vi trenger færre gruver?*", f: F.bilde("sirkeloko", { utforsk: true }) },
     { t: "Noen begreper hjelper: **føre var** betyr å vente når skaden kan bli stor og usikker. **Forurenseren betaler** betyr at den som gir skaden, tar regningen. **Bærekraftig** betyr at de som kommer etter oss, også skal ha noe." },
     { t: "Slik bygger du en god begrunnelse, steg for steg:", f: FIG.uvekt() },
-    { t: "**Husk:** Den som er uenig med deg, er ikke dum. Finn det sterkeste argumentet til den andre siden *før* du svarer. Fakta har ikke mening, men menneskene som bruker dem, har. Og husk hvem som ikke er til stede: barna som kommer, og artene som ikke kan snakke." }
+    { t: "**Husk:** Den som er uenig med deg, er ikke dum. Finn det sterkeste argumentet til den andre siden *før* du svarer. Fakta har ingen meninger, men menneskene som bruker dem, har det. Og husk hvem som ikke er til stede: barna som kommer, og artene som ikke kan snakke." }
   ],
   B: `1 # dilemma # en sak der alle valg koster noe
 2 # naturressurs # noe i naturen som mennesker bruker
@@ -1081,10 +1081,10 @@ lag({
 4 # jord # det farlige avfallet i jorda # kan lekke ut i grunnvannet i mange år` }],
   Q: `1 # Hva er et **dilemma**? # Et valg der begge sider har en kostnad # Et valg der ett svar er riktig|Et regnestykke|En feil i loven # Derfor må man begrunne hva man legger mest vekt på. # Finnes det et svar uten ulemper?
 1 # Hvilket utsagn er en **verdi**? # Fjellet er for vakkert til å bygges ut # Fjellet er 1 800 moh.|Det er 14 turbiner der|Det beiter rein om vinteren # Verdier kan ikke måles, men de er like viktige å høre. # Kan utsagnet måles?
-2 # Hva er **bærekraftig** fiske? # Å ta så mye at bestanden holder seg # Å ta alt mens prisen er høy|Å ta bare de største|Å slutte å fiske for alltid # Fisken skal kunne formere seg, slik at det er fisk også om 50 år. # Hva må fisken rekke å gjøre?
+2 # Hva er **bærekraftig** fiske? # Å ta så lite at bestanden holder seg # Å ta alt mens prisen er høy|Å ta bare de største|Å slutte å fiske for alltid # Fisken skal kunne formere seg, slik at det er fisk også om 50 år. # Hva må fisken rekke å gjøre?
 2 # Hvorfor kan rømt oppdrettslaks være et problem for villaksen? # De får unger sammen, og genene blir annerledes # Rømt laks spiser opp villaksen med en gang|Rømt laks er giftig|Rømt laks svømmer for fort # Oppdrettslaksen er avlet for å vokse fort i merd og ikke for å klare seg i en elv. # Hva er de avlet til?
 2 # Hvem bør komme til orde i en sak om et nytt kraftverk? # alle som blir berørt # bare de som skal bygge og eie det|bare de som bor i byen|bare forskere # Loven sier at berørte skal høres før det bygges. # Hvem må leve med det?
-3 # En sak: Vindkraft på et vidde. Hvilket argument handler om **rettigheter**? # Reindriften har bruksrett der # Fjellet er pent|Strømmen blir billigere|Det blåser mye på vinteren # Rettigheter er noe loven skal beskytte, uansett om det lønner seg å bryte dem. # Hva står i loven?
+3 # En sak: Vindkraft på en vidde. Hvilket argument handler om **rettigheter**? # Reindriften har bruksrett der # Fjellet er pent|Strømmen blir billigere|Det blåser mye på vinteren # Rettigheter er noe loven skal beskytte, uansett om det lønner seg å bryte dem. # Hva står i loven?
 3 # Hva er forskjellen på «føre var» og «vent og se»? # Føre var stanser før skaden er bevist # Føre var betyr å bygge så raskt som mulig|Vent og se betyr å slippe ut mindre|Det er ingen forskjell # Med føre var er det den som vil gjøre noe, som må vise at det er trygt nok. # Hvem må vise noe?
 3 # Hvorfor er det en svakhet å bare telle **penger** i en sak om natur? # Noe kan ikke kjøpes tilbake # Penger kan ikke måles|Natur koster alltid mer enn gull|Det er ikke lov å bruke tall # En utdødd art, eller en kultur som mister sitt land, har ingen pris som gjør skaden god igjen. # Hva kan ikke repareres?
 3 # Grafen viser gytelaks i en tenkt elv. Omtrent hvor stor del er borte på åtte år? # over halvparten # en firedel|en tidel|nesten alle # Fra 420 til 180 er en nedgang på 240, altså 57 %. # Hvor mye er borte av de 420? # uelv
@@ -1192,7 +1192,7 @@ lag({
 4 # En forsker måler lite snø på en stasjon, men reineierne sier at beitet er vanskelig. Hva er den mest **sannsynlige** forklaringen? # Et islag på bakken stenger av laven # Reineierne har målt feil enhet|Det finnes ikke lav der|Snødybde har ingenting med mat å gjøre # Dybden sier ikke hvor hard snøen er. Ordet guohtun handler om nettopp det. # Måler stasjonen det som er viktig for reinen?
 4 # Laksefisket i Tana er stengt. Hva er en **følge** som ikke viser igjen i antall fisk? # At unge ikke får lære å fiske # At det blir flere mygg|At elva blir varmere|At laksen blir mindre # Kunnskap som ikke brukes, kan bli borte. Derfor er det ikke bare et spørsmål om fisk. # Hva lærer man når man er med ut?
 4 # Hvorfor bør forskere **spørre om lov** før de samler inn og skriver ned tradisjonell kunnskap? # Kunnskapen tilhører dem som har den # Den er hemmelig for alle|Den er vanligvis feil|Loven forbyr forskning på samisk # Folk må få vite hva opplysningene skal brukes til, og kunne si nei. Slik er det i all god forskning. # Hvem eier det du forteller?
-5 # En kommune vil verne en dal helt mot ferdsel. Samer har alltid beitet der. Hva er et viktig spørsmål før vernet blir bestemt? # Er dalen formet av bruken? # Er dalen lett å fotografere om vinteren?|Hvor mange turister kommer?|Er vernet moderne? # Noen landskap er formet av beiting og høsting. Forbud mot bruk kan endre dem. # Hva har formet landskapet?
+5 # En kommune vil verne en dal helt mot ferdsel. Samiske familier har hatt rein på beite der i generasjoner. Hva er et viktig spørsmål før vernet blir bestemt? # Er dalen formet av bruken? # Er dalen lett å fotografere om vinteren?|Hvor mange turister kommer?|Er vernet moderne? # Noen landskap er formet av beiting og høsting. Forbud mot bruk kan endre dem. # Hva har formet landskapet?
 5 # Forskere og reineiere ser samme år at beitet er dårlig, men er uenige om årsaken: for mange rein, eller mer mildvær. Hva ville hjelpe **mest**? # sammenligne områder med ulik flokk og ulikt vær # stemme over hvem som har rett|bruke bare den nyeste rapporten|la være å snakke om det # Da kan de se hvilken faktor som henger sammen med beitet. Begge kan også ha delvis rett. # Hvordan skiller du to årsaker?
 5 # Noen sier: «Samisk bruk bør ha førsterett, for de har brukt området lengst.» Andre sier: «Alle bør ha lik rett.» Hva kan naturfag bidra med? # hva hver løsning betyr for naturen og reinen # hvem som har rett|at begge tar feil|hvilken gruppe som er størst # Rettigheter er et spørsmål for lov og politikk. Naturfaget kan vise følgene. # Hvilken del kan måles?`,
   X: [

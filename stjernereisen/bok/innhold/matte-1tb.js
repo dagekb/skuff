@@ -123,7 +123,7 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
         D`$x=0$ gir $\sqrt{9}=3$ på begge sider. Det ser lovende ut.`,
         D`$x=4$ gir $\sqrt{16+9}=5$ til venstre og 7 til høyre. De er ulike.`,
         D`Ett moteksempel er nok. Dette er en likning, ikke en identitet. ($x=0$ er den eneste løsningen, for $x^2+9=(x+3)^2$ gir $6x=0$.)`] },
-      D`### Å finne ukjente tall i en identitet
+      D`### Ukjente tall i en identitet
       Når to andregradsuttrykk er like for *alle* $x$, må tallene foran $x^2$, foran $x$ og konstantleddene være like hver for seg. Ellers ville grafene ikke ligget oppå hverandre. Det gir en nyttig metode.`,
       { eks: D`Finn $a$ og $b$ slik at $x^2+ax+12=(x+3)(x+b)$ er en identitet.`, los: [
         D`Gang ut høyresiden: $(x+3)(x+b)=x^2+(b+3)x+3b$.`,

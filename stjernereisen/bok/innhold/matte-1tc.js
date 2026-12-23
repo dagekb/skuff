@@ -40,10 +40,10 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
       D`Er graden i nevneren høyere enn i telleren, vinner nevneren, og den vannrette asymptoten er $y=0$. Er graden høyere i telleren, vokser brøken uten grense, og da finnes det ingen vannrett asymptote.
 
       Pass også på ordene «og telleren ikke er det» i regelen. I $\frac{x^2-4}{x-2}$ er *både* teller og nevner null når $x=2$. Forkorter vi, får vi $x+2$. Grafen er en rett linje med ett punkt som mangler, og det er ingen asymptote der.`,
-      { eks: D`En saftblanding har 2 dl konsentrat i 10 dl ferdig blanding. Du heller i $x$ dl konsentrat til. Finn andelen konsentrat som funksjon av $x$. Når er den 50 %, og hva sier asymptoten?`, los: [
+      { eks: D`En saftblanding har 2 dl konsentrat i 10 dl ferdig blanding. Du heller i $x$ dl konsentrat til. Finn andelen konsentrat som funksjon av $x$. Når er den 50 %, og hva sier asymptoten?`, los: [
         D`Konsentratet blir $2+x$ og hele blandingen $10+x$ dl: $K(x)=\frac{2+x}{10+x}$, der $x\geq 0$.`,
         D`$\frac{2+x}{10+x}=\frac{1}{2}$ gir $2(2+x)=10+x$, så $x=6$. Du må helle i 6 dl.`,
-        D`Vannrett asymptote: $y=\frac{1}{1}=1$, altså 100 %. Uansett hvor mye konsentrat du heller i, blir det igjen litt vann.`,
+        D`Vannrett asymptote: $y=\frac{1}{1}=1$, altså 100 %. Uansett hvor mye konsentrat du heller i, blir det igjen litt vann.`,
         D`Den loddrette asymptoten $x=-10$ ligger utenfor definisjonsmengden og har ingen betydning her.`] },
       { tenk: D`Kan en graf krysse sin egen vannrette asymptote? Undersøk $g(x)=\frac{2x}{x^2+1}$ for $x=-10$, $-1$, $0$, $1$ og $10$.`, svar: D`Verdiene er omtrent $-0,2$, $-1$, $0$, $1$ og $0,2$. Asymptoten er $y=0$, og grafen krysser den i origo. Asymptoten sier bare hva som skjer langt ute.` }
     ], oppg: [
@@ -87,11 +87,11 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
       { tenk: D`En pizza med diameter 30 cm koster 150 kr. Hva burde en på 40 cm koste hvis prisen følger arealet?`, svar: D`Arealet er proporsjonalt med diameteren i andre: $\left(\frac{40}{30}\right)^2\approx 1,78$. Prisen blir omtrent 267 kr.` }
     ], oppg: [
       { grad: 2, sp: D`En modell av et fly er i målestokk 1 : 50. Hvor mange ganger så stort er arealet av vingene på det virkelige flyet? Og volumet av kroppen?`, svar: D`$50^2=2500$ ganger så stort areal og $50^3=125\,000$ ganger så stort volum.` },
-      { grad: 4, sp: D`Effekten fra en vindturbin er proporsjonal med vindfarten i tredje. Hvor mange prosent øker effekten når vinden øker fra 8 til 10 m/s?`, svar: D`$\left(\frac{10}{8}\right)^3=1,25^3\approx 1,95$. Effekten øker med ca. 95 %, altså nesten en dobling.` },
-      { grad: 5, sp: D`En ballong blåses opp til volumet er doblet. Hvor mange prosent øker radien, og hvor mange prosent øker overflaten?`, svar: D`Radien ganges med $2^{\frac{1}{3}}\approx 1,26$, altså 26 %. Overflaten ganges med $2^{\frac{2}{3}}\approx 1,59$, altså 59 %.` }
+      { grad: 4, sp: D`Effekten fra en vindturbin er proporsjonal med vindfarten i tredje. Hvor mange prosent øker effekten når vinden øker fra 8 til 10 m/s?`, svar: D`$\left(\frac{10}{8}\right)^3=1,25^3\approx 1,95$. Effekten øker med ca. 95 %, altså nesten en dobling.` },
+      { grad: 5, sp: D`En ballong blåses opp til volumet er doblet. Hvor mange prosent øker radien, og hvor mange prosent øker overflaten?`, svar: D`Radien ganges med $2^{\frac{1}{3}}\approx 1,26$, altså 26 %. Overflaten ganges med $2^{\frac{2}{3}}\approx 1,59$, altså 59 %.` }
     ] },
   { navn: "Eksponentialfunksjoner", ferd: ["m11-eksponential"], inn: [
-      D`Et gammelt sagn forteller om han som fant opp sjakkspillet. Som belønning ba han om ett riskorn på den første ruta, to på den andre, fire på den tredje, og så dobbelt så mange for hver rute. Kongen lo av den beskjedne bønnen. Men på den siste ruta skulle det ligge $2^{63}$ korn, og til sammen ble det over 18 trillioner. Det er flere hundre ganger så mye ris som hele verden høster på et år.
+      D`Husker du riskornene på sjakkbrettet i kapittel 1? Ett korn på den første ruta, to på den andre, og så dobbelt så mange for hver rute. I fortellingen ler kongen av den beskjedne bønnen. Han slutter å le når kornene skal telles opp. På den siste ruta alene skal det ligge $2^{63}$ korn, over ni trillioner.
 
       Kongen tenkte lineært. Han så for seg at det skulle komme *noen flere* korn hver gang. Men antallet ble *ganget* med det samme for hvert steg, og det er noe helt annet.`,
       { regel: D`En **eksponentialfunksjon** har formen
@@ -99,9 +99,9 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
         $$f(x)=a\cdot b^x$$
 
         $a$ er **startverdien**, fordi $f(0)=a\cdot b^0=a$. Tallet $b$ er positivt og kalles **vekstfaktoren**. For hvert steg på 1 ganges verdien med $b$.`, navn: "Eksponentialfunksjon" },
-      D`Vekstfaktoren kjenner du fra kapittel 2. Øker noe med 7 % per år, er $b=1,07$. Minker det med 7 %, er $b=0,93$. Nå er det nye at $x$ kan være et hvilket som helst tall, også 2,5 år eller $-3$ år. Et negativt tall betyr at vi regner bakover i tid.`,
+      D`Vekstfaktoren kjenner du fra kapittel 2. Øker noe med 7 % per år, er $b=1,07$. Minker det med 7 %, er $b=0,93$. Nå er det nye at $x$ kan være et hvilket som helst tall, også 2,5 år eller $-3$ år. Et negativt tall betyr at vi regner bakover i tid.`,
       { rad: [
-        { f: graf({ x: [-1, 8], y: [0, 500], steg: 2, stegY: 100, b: 320, h: 250, f: [{ f: x => 100 * 1.2 ** x, navn: "100 · 1,2ˣ", navnX: 5.5, ved: 1 }, { f: x => 100 + 20 * x, navn: "100 + 20x", navnX: 5.6, ved: -1 }] }), t: "Vekst med 20 % og med 20 hver gang" },
+        { f: graf({ x: [-1, 8], y: [0, 500], steg: 2, stegY: 100, b: 320, h: 250, f: [{ f: x => 100 * 1.2 ** x, navn: "100 · 1,2ˣ", navnX: 5.5, ved: 1 }, { f: x => 100 + 20 * x, navn: "100 + 20x", navnX: 5.6, ved: -1 }] }), t: "Vekst med 20 % og med 20 hver gang" },
         { f: graf({ x: [-1, 8], y: [0, 500], steg: 2, stegY: 100, b: 320, h: 250, f: [{ f: x => 400 * .7 ** x, navn: "400 · 0,7ˣ", navnX: 2.1, ved: 1 }] }), t: D`Vekstfaktor under 1: grafen synker mot $y=0$` }] },
       D`Legg merke til to ting. Den eksponentielle grafen starter roligere enn vi venter, og så løper den fra linja. Og når vekstfaktoren er under 1, blir verdien aldri null, for et positivt tall ganget med 0,7 er fortsatt positivt. $x$-aksen er en vannrett asymptote.
 
@@ -109,7 +109,7 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
       Ser du en tabell med måltall, kan du ofte avgjøre typen med enkel regning:`,
       { tab: [["Type", "Uttrykk", "Kjennetegn i en tabell med faste steg"], ["Lineær", D`$ax+b$`, D`**Differansen** er den samme hver gang`], ["Eksponentiell", D`$a\cdot b^x$`, D`**Forholdet** mellom et tall og det forrige er det samme`], ["Potens", D`$a\cdot x^b$`, D`Dobles $x$, ganges verdien alltid med det samme`]], t: "Lineær: legg til. Eksponentiell: gang med." },
       { feil: D`$f(x)=x^2$ er eksponentiell fordi den vokser så fort.`, rett: D`Se på hvor $x$ står. I $x^2$ står den i grunntallet, og det er en potensfunksjon. I $2^x$ står den i eksponenten. For $x=20$ er $x^2=400$, mens $2^x=1\,048\,576$.` },
-      { eks: D`En bil koster 420 000 kr og taper 15 % av verdien hvert år. Sett opp en modell, og finn verdien etter 5 år.`, los: [
+      { eks: D`En bil koster 420 000 kr og taper 15 % av verdien hvert år. Sett opp en modell, og finn verdien etter 5 år.`, los: [
         D`Vekstfaktoren er $1-0,15=0,85$. Startverdien er 420 000. $V(x)=420\,000\cdot 0,85^x$.`,
         D`$V(5)=420\,000\cdot 0,85^5\approx 186\,000$. Etter 5 år er bilen verdt omtrent 186 000 kr.`,
         D`Det første året tapte den 63 000 kr. Det femte året tapte den $V(4)-V(5)\approx 219\,000-186\,000=33\,000$ kr. Prosenten er den samme, men kronene blir færre.`] },
@@ -118,21 +118,21 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
       { eks: D`En kommune hadde 8000 innbyggere i 2015 og 9200 i 2023. Hva var den gjennomsnittlige prosentvise veksten per år?`, los: [
         D`Fra 2015 til 2023 er det 8 år: $8000\cdot b^8=9200$.`,
         D`$b^8=1,15$, så $b=1,15^{\frac{1}{8}}\approx 1,0176$.`,
-        D`Veksten var omtrent 1,8 % per år. Å dele 15 % på 8 gir 1,875 %, og det er litt for mye. Grunnen er at hver ny prosent regnes av et større tall.`] },
+        D`Veksten var omtrent 1,8 % per år. Å dele 15 % på 8 gir 1,875 %, og det er litt for mye. Grunnen er at hver ny prosent regnes av et større tall.`] },
       { eks: D`Halveringstiden til koffein i kroppen er omtrent 5 timer hos mange voksne. Du drikker en kopp kaffe med 90 mg koffein klokka 16. Hvor mye er igjen klokka 24?`, los: [
         D`Etter $t$ timer har mengden halvert seg $\frac{t}{5}$ ganger: $K(t)=90\cdot 0,5^{\frac{t}{5}}$.`,
         D`$K(8)=90\cdot 0,5^{1,6}\approx 30$. Ved midnatt er omtrent en tredel igjen, 30 mg.`,
-        D`Vekstfaktoren per time er $0,5^{\frac{1}{5}}\approx 0,871$. Mengden synker altså med ca. 13 % i timen, og vi kunne skrevet $K(t)=90\cdot 0,871^t$.`] },
+        D`Vekstfaktoren per time er $0,5^{\frac{1}{5}}\approx 0,871$. Mengden synker altså med ca. 13 % i timen, og vi kunne skrevet $K(t)=90\cdot 0,871^t$.`] },
       D`### Når noe nærmer seg et annet tall enn null
       En kopp te på 85 °C i et rom på 20 °C blir ikke null grader. Det er *forskjellen* mellom teen og rommet, 65 grader, som krymper eksponentielt. Da skriver vi for eksempel $T(t)=20+65\cdot 0,96^t$, der $t$ er minutter. Asymptoten er $y=20$, altså romtemperaturen. Teen kommer så nær den vi vil, men ikke under.`,
-      { tenk: D`En dam har vannliljer som dobler arealet hver dag. Etter 30 dager er dammen helt dekket. Når var den halvt dekket? Når var den dekket med omtrent 3 %?`, svar: D`Halvt dekket etter 29 dager. $0,5^5\approx 0,031$, så 3 % var dekket etter 25 dager. Fem dager før slutten så det altså nesten tomt ut.` }
+      { tenk: D`En dam har vannliljer som dobler arealet hver dag. Etter 30 dager er dammen helt dekket. Når var den halvt dekket? Når var den dekket med omtrent 3 %?`, svar: D`Halvt dekket etter 29 dager. $0,5^5\approx 0,031$, så 3 % var dekket etter 25 dager. Fem dager før slutten så det altså nesten tomt ut.` }
     ], oppg: [
       { grad: 2, sp: abc(D`Avgjør om tabellene viser lineær eller eksponentiell vekst, og finn uttrykket. $x$ er 0, 1, 2 og 3.`, D`5, 8, 11, 14`, D`5, 10, 20, 40`, D`800, 600, 450, 337,5`), svar: svar(D`Lineær: $3x+5$`, D`Eksponentiell: $5\cdot 2^x$`, D`Eksponentiell: $800\cdot 0,75^x$`) },
       { grad: 4, sp: D`En eksponentialfunksjon har $f(2)=45$ og $f(4)=405$. Finn uttrykket.`, svar: D`$b^2=\frac{405}{45}=9$ gir $b=3$. $a\cdot 9=45$ gir $a=5$. $f(x)=5\cdot 3^x$.` },
       { grad: 5, sp: D`Vis at når $f(x)=a\cdot b^x$, så er $\frac{f(x+h)}{f(x)}$ det samme for alle $x$. Forklar med ord hva det betyr.`, linjer: 4, svar: D`$\frac{a\cdot b^{x+h}}{a\cdot b^x}=b^h$, som ikke inneholder $x$. På like lange tidsrom ganges verdien alltid med det samme tallet, uansett når vi begynner. Derfor har en eksponentialfunksjon en fast doblingstid.` }
     ] },
   { navn: "Logaritmer", ferd: ["m11-logaritmer"], inn: [
-      D`Når er 1000 kr blitt til 2000 kr hvis renten er 4 % per år? Vi må løse $1,04^x=2$. Den ukjente står i eksponenten, og der hjelper verken røtter eller abc-formelen. Vi trenger en ny regneart som svarer på spørsmålet: «Hvilken eksponent gir dette tallet?»`,
+      D`Når er 1000 kr blitt til 2000 kr hvis renten er 4 % per år? Vi må løse $1,04^x=2$. Den ukjente står i eksponenten, og der hjelper verken røtter eller abc-formelen. Vi trenger en ny regneart som svarer på spørsmålet: «Hvilken eksponent gir dette tallet?»`,
       { regel: D`**Logaritmen** til et positivt tall $a$ er den eksponenten vi må opphøye 10 i for å få $a$:
 
         $$10^{\lg a}=a$$`, navn: "Hva en logaritme er" },
@@ -159,12 +159,12 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
         D`To like store positive tall har samme logaritme: $\lg 2^x=\lg 20$.`,
         D`Flytt eksponenten ned: $x\cdot\lg 2=\lg 20$.`,
         D`Del på tallet $\lg 2$: $x=\frac{\lg 20}{\lg 2}\approx 4,32$. Kontroll: $3\cdot 2^{4,32}\approx 59,9$.`] },
-      { eks: D`Hvor lang tid tar det før 1000 kr er blitt 2000 kr med 4 % rente per år? Hva om startbeløpet var 50 000 kr og vi ventet på 100 000?`, los: [
+      { eks: D`Hvor lang tid tar det før 1000 kr er blitt 2000 kr med 4 % rente per år? Hva om startbeløpet var 50 000 kr og vi ventet på 100 000?`, los: [
         D`$1000\cdot 1,04^x=2000$ gir $1,04^x=2$.`,
         D`$x=\frac{\lg 2}{\lg 1,04}\approx 17,7$. Det tar nesten 18 år.`,
         D`Med 50 000 blir likningen etter deling den samme, $1,04^x=2$. **Doblingstiden** avhenger bare av vekstfaktoren.`] },
       { feil: D`$\frac{\lg 20}{\lg 2}=\lg 10=1$`, rett: D`Regelen sier at $\lg 20-\lg 2=\lg\frac{20}{2}$. En brøk *av* logaritmer er noe annet: $\frac{\lg 20}{\lg 2}\approx\frac{1,301}{0,301}\approx 4,32$. Heller ikke $\lg(a+b)$ kan deles opp.` },
-      { eks: D`I levende vesener er andelen karbon-14 omtrent konstant. Når de dør, halveres den hvert 5730. år. Ismannen Ötzi ble funnet i en isbre i Alpene i 1991, og han hadde omtrent 53 % igjen. Hvor gammel er han?`, los: [
+      { eks: D`I levende vesener er andelen karbon-14 omtrent konstant. Når de dør, halveres den hvert 5730. år. Ismannen Ötzi ble funnet i en isbre i Alpene i 1991, og han hadde omtrent 53 % igjen. Hvor gammel er han?`, los: [
         D`Andelen etter $t$ år er $0,5^{\frac{t}{5730}}$. Vi løser $0,5^{\frac{t}{5730}}=0,53$.`,
         D`Ta logaritmen: $\frac{t}{5730}\cdot\lg 0,5=\lg 0,53$.`,
         D`$t=5730\cdot\frac{\lg 0,53}{\lg 0,5}\approx 5250$. Han levde for rundt 5250 år siden, lenge før pyramidene i Egypt ble bygd.`] },
@@ -192,7 +192,7 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
         D`**A**: Fra 1 til 2 ganges det med 2, fra 2 til 4 med $4=2^2$. Det er en fast vekstfaktor på 2 per steg: $3\cdot 2^x$. Kontroll: $3\cdot 2^4=48$.`] },
       { eks: D`Klokka 8 er det 2000 bakterier i en skål, og klokka 11 er det 5400. Veksten er eksponentiell. Finn en modell, og finn når antallet passerer 100 000.`, navn: "Modell med to målinger", los: [
         D`La $x$ være timer etter klokka 8. $N(x)=2000\cdot b^x$ og $N(3)=5400$ gir $b^3=2,7$.`,
-        D`$b=\sqrt[3]{2,7}\approx 1,392$. Veksten er omtrent 39 % i timen.`,
+        D`$b=\sqrt[3]{2,7}\approx 1,392$. Veksten er omtrent 39 % i timen.`,
         D`$2000\cdot 1,392^x=100\,000$ gir $1,392^x=50$ og $x=\frac{\lg 50}{\lg 1,392}\approx 11,8$.`,
         D`11,8 timer etter klokka 8 er litt før klokka 20 samme kveld.`,
         D`Modellen kan ikke gjelde lenge. Etter tre døgn ville den gitt over 40 billioner bakterier, men næringen i skåla tar slutt lenge før det.`] },
@@ -211,13 +211,13 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
       { grad: 1, sp: UTEN + D`Finn asymptotene til $f(x)=\frac{4x-1}{2x+6}$.`, svar: D`$x=-3$ og $y=2$` },
       { grad: 1, sp: UTEN + abc("Løs likningene.", D`$x^3=64$`, D`$2^x=64$`, D`$\lg x=-1$`), svar: svar(D`$x=4$`, D`$x=6$`, D`$x=0,1$`) },
       { grad: 2, sp: UTEN + D`Skriv så enkelt som mulig: $\lg 40+\lg 5-\lg 2$.`, svar: D`$\lg\frac{40\cdot 5}{2}=\lg 100=2$` },
-      { grad: 2, sp: MED + D`Antall ulver av en art minker med 6 % per år. Nå er det 850 dyr. Sett opp en modell og finn når det er under 500.`, svar: D`$850\cdot 0,94^x=500$ gir $x=\frac{\lg\frac{500}{850}}{\lg 0,94}\approx 8,6$. Etter knapt 9 år.` },
+      { grad: 2, sp: MED + D`Antall ulver av en art minker med 6 % per år. Nå er det 850 dyr. Sett opp en modell og finn når det er under 500.`, svar: D`$850\cdot 0,94^x=500$ gir $x=\frac{\lg\frac{500}{850}}{\lg 0,94}\approx 8,6$. Etter knapt 9 år.` },
       { grad: 3, sp: UTEN + D`En potensfunksjon har $f(2)=12$ og $f(4)=48$. Finn uttrykket.`, svar: D`Doblet $x$ gir 4 ganger så stor verdi, så $b=2$. $a\cdot 4=12$ gir $a=3$. $f(x)=3x^2$.` },
-      { grad: 3, sp: MED + D`En sum på 60 000 kr vokste til 81 000 kr på 7 år. Hva var den årlige renten i gjennomsnitt?`, svar: D`$b=1,35^{\frac{1}{7}}\approx 1,0438$. Omtrent 4,4 % per år.` },
+      { grad: 3, sp: MED + D`En sum på 60 000 kr vokste til 81 000 kr på 7 år. Hva var den årlige renten i gjennomsnitt?`, svar: D`$b=1,35^{\frac{1}{7}}\approx 1,0438$. Omtrent 4,4 % per år.` },
       { grad: 4, sp: UTEN + D`Løs likningen $\lg(x+6)=2\lg x$.`, svar: D`$x+6=x^2$ gir $x=3$ eller $x=-2$. $\lg(-2)$ finnes ikke, så $x=3$.` },
       { grad: 4, sp: MED + abc(D`Et verksted har 45 000 kr i faste kostnader i måneden, og 120 kr per produsert lampe.`, D`Finn et uttrykk $E(x)$ for kostnaden per lampe når det lages $x$ lamper.`, D`Hvor mange må lages for at kostnaden per lampe skal bli under 200 kr?`, D`Hva er den vannrette asymptoten, og hva betyr den?`), bred: true, svar: svar(D`$E(x)=\frac{120x+45\,000}{x}$`, D`$\frac{45\,000}{x}<80$ gir $x>562,5$, altså minst 563 lamper.`, D`$y=120$. Kostnaden per lampe kan ikke komme ned i 120 kr.`) },
       { grad: 5, sp: UTEN + D`Løs likningen $10^{2x}-7\cdot 10^x+10=0$. Tips: Sett $u=10^x$.`, svar: D`$u^2-7u+10=0$ gir $u=2$ eller $u=5$. Da er $x=\lg 2$ eller $x=\lg 5$.` },
-      { grad: 5, sp: MED + D`Et by har 90 000 innbyggere og vokser med 1,2 % per år. En annen har 120 000 og minker med 0,8 % per år. Når er de like store, og hvor mange bor det da i hver?`, svar: D`$90\,000\cdot 1,012^x=120\,000\cdot 0,992^x$ gir $\left(\frac{1,012}{0,992}\right)^x=\frac{4}{3}$, så $x=\frac{\lg\frac{4}{3}}{\lg\frac{1,012}{0,992}}\approx 14,4$ år. Da bor det ca. 106 900 i hver.` }
+      { grad: 5, sp: MED + D`Et by har 90 000 innbyggere og vokser med 1,2 % per år. En annen har 120 000 og minker med 0,8 % per år. Når er de like store, og hvor mange bor det da i hver?`, svar: D`$90\,000\cdot 1,012^x=120\,000\cdot 0,992^x$ gir $\left(\frac{1,012}{0,992}\right)^x=\frac{4}{3}$, så $x=\frac{\lg\frac{4}{3}}{\lg\frac{1,012}{0,992}}\approx 14,4$ år. Da bor det ca. 106 900 i hver.` }
     ] }
   ],
   sam: [
@@ -273,7 +273,7 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
       { grad: 3, sp: D`La $f(x)=x^2-6x$. Finn $b$ slik at den gjennomsnittlige vekstfarten fra 1 til $b$ er null. Forklar svaret med symmetrien til parabelen.`, svar: D`$f(1)=-5$. $b^2-6b=-5$ gir $b=5$ (eller $b=1$). Punktene ligger like langt fra symmetrilinja $x=3$.` },
       { grad: 5, sp: D`La $f(x)=x^2$. Vis at den gjennomsnittlige vekstfarten fra $p$ til $q$ alltid er $p+q$.`, svar: D`$\frac{q^2-p^2}{q-p}=\frac{(q+p)(q-p)}{q-p}=p+q$` }
     ] },
-  { navn: "Den deriverte fra definisjonen", ferd: ["m11-derivert-def"], inn: [
+  { navn: "Den deriverte fra definisjonen", ferd: ["m11-derivert-def"], antall: 1, inn: [
       D`Nå skal vi gjøre ideen fra forrige delkapittel om til en presis regnemåte. Vi ser på punktet der $x$-verdien er $x$, og et punkt litt lenger bort, der den er $x+h$. Bokstaven $h$ er avstanden mellom dem.`,
       { f: graf({ x: [0, 5], y: [0, 9], h: 300, f: [{ f: x => .3 * x * x + 1, navn: "f", navnX: 4.75, ved: 1 }, { f: x => 1.432 + 1.56 * (x - 1.2), farge: "oransje", fra: .3, til: 5 }], punkt: [{ x: 1.2, y: 1.432, farge: "rod" }, { x: 4, y: 5.8, farge: "gronn" }], linje: [{ x1: 1.2, y1: 1.432, x2: 4, y2: 1.432, farge: "graa", stiplet: true }, { x1: 4, y1: 1.432, x2: 4, y2: 5.8, farge: "graa", stiplet: true }] }, M => tx(M.X(2.6), M.Y(1.432) + 19, "h", { f: "rod" }) + tx(M.X(4) + 9, M.Y(3.5), "f(x + h) − f(x)", { f: "rod", s: 14, a: "start" }) + tx(M.X(1.2) - 12, M.Y(1.432) - 12, "(x, f(x))", { s: 14, a: "end" }) + tx(M.X(4) - 12, M.Y(5.8) - 10, "(x + h, f(x + h))", { s: 14, a: "end" })), t: D`Stigningstallet til sekanten er høyden i trekanten delt på bredden.` },
       D`Den gjennomsnittlige vekstfarten er altså $\frac{f(x+h)-f(x)}{h}$. Så lar vi $h$ gå mot null. Det tallet brøken nærmer seg, kaller vi en **grenseverdi**, og vi skriver $\lim_{h \to 0}$. Tegnet leses «grenseverdien når $h$ går mot null».`,
@@ -308,8 +308,13 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
       Skal vi da alltid velge $h$ så liten som mulig? Nei. Maskinen regner med omtrent 16 siffer. Er $h$ altfor liten, blir $f(x+h)$ og $f(x)$ helt like for maskinen, og svaret blir 0. En $h$ mellom 0,001 og 0,000 001 pleier å være fin. Prøv selv, og se når svarene begynner å bli rare.`,
       { tenk: D`Hva er den deriverte av $f(x)=4x+7$? Finn svaret uten å regne, og kontroller med definisjonen.`, svar: D`Grafen er en rett linje med stigningstall 4, så $f'(x)=4$ overalt. $\frac{4(x+h)+7-(4x+7)}{h}=\frac{4h}{h}=4$.` }
     ], oppg: [
+      { grad: 1, sp: D`La $f(x)=5x$. Finn $f(x+h)$, og regn ut $\frac{f(x+h)-f(x)}{h}$.`, svar: D`$f(x+h)=5x+5h$. Brøken blir $\frac{5h}{h}=5$, uansett $x$ og $h$. Det er stigningstallet til linja.` },
+      { grad: 2, sp: D`Finn $f'(x)$ fra definisjonen når $f(x)=3x^2$.`, svar: D`$f(x+h)=3x^2+6xh+3h^2$. Brøken blir $\frac{6xh+3h^2}{h}=6x+3h$, og $f'(x)=6x$.` },
+      { grad: 3, sp: D`Hva skriver programmet ut, omtrent? Finn først $f'(x)$ fra definisjonen.`, f: kode(["def f(x):", "    return x**2 + 3*x", "", "x = 4", "h = 0.0001", "print((f(x + h) - f(x))/h)"]), svar: D`Brøken i definisjonen blir $2x+h+3$, så $f'(x)=2x+3$ og $f'(4)=11$. Programmet skriver et tall svært nær 11.` },
       { grad: 3, sp: D`Finn $f'(x)$ fra definisjonen når $f(x)=x^2+7x$.`, linjer: 4, svar: D`Telleren er $(x+h)^2+7(x+h)$ $-(x^2+7x)=2xh+h^2+7h$. Delt på $h$ blir det $2x+h+7$. Grenseverdien er $f'(x)=2x+7$.` },
       { grad: 4, sp: D`Vis med definisjonen at $(x^3)'=3x^2$. Du trenger at $(x+h)^3=x^3+3x^2h+3xh^2+h^3$.`, linjer: 4, svar: D`$\frac{3x^2h+3xh^2+h^3}{h}=3x^2+3xh+h^2$. De to siste leddene går mot null.` },
+      { grad: 4, sp: D`En ball triller ned en slak bakke og har kommet $s(t)=0,5t^2$ meter etter $t$ sekunder. Finn farten $s'(t)$ fra definisjonen. Hvor fort triller ballen etter 6 sekunder?`, svar: D`$\frac{0,5(t+h)^2-0,5t^2}{h}=t+0,5h$, så $s'(t)=t$. Etter 6 sekunder er farten 6 m/s.` },
+      { grad: 5, sp: D`Vis med definisjonen at når $f(x)=\frac{1}{x}$, er $f'(x)=-\frac{1}{x^2}$.`, svar: D`$\frac{1}{x+h}-\frac{1}{x}=\frac{-h}{x(x+h)}$. Delt på $h$ blir det $-\frac{1}{x(x+h)}$. Når $h$ går mot null, står $-\frac{1}{x^2}$ igjen.` },
       { grad: 5, sp: abc(D`La $f(x)=ax^2+bx+c$.`, D`Finn $f'(x)$ fra definisjonen.`, D`For hvilken $x$ er $f'(x)=0$? Hvor har du sett svaret før, og hvorfor er det rimelig?`), linjer: 6, svar: svar(D`$\frac{2axh+ah^2+bh}{h}=2ax+ah+b$, så $f'(x)=2ax+b$.`, D`$x=-\frac{b}{2a}$. Det er symmetrilinja til parabelen. Der ligger topp- eller bunnpunktet, og tangenten er vannrett.`) }
     ] },
   { navn: "Derivasjonsregler for polynomer", ferd: ["m11-derivasjon"], inn: [
@@ -366,7 +371,7 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
         D`Punktet: $f(3)=9-12+5=2$, altså $(3, 2)$.`,
         D`Stigningstallet: $f'(x)=2x-4$, så $a=f'(3)=2$.`,
         D`Sett inn punktet i $y=2x+b$: $2=2\cdot 3+b$ gir $b=-4$.`,
-        { t: D`Tangenten er $y=2x-4$:`, f: graf({ x: [-1, 6], y: [-3, 8], h: 250, f: [{ f: x => x * x - 4 * x + 5, navn: "f", navnX: .15, ved: -1 }, { f: x => 2 * x - 4, farge: "rod", navn: "y = 2x − 4", navnX: 4.5, ved: -1 }], punkt: [{ x: 3, y: 2, farge: "rod" }] }) }] },
+        { t: D`Tangenten er $y=2x-4$:`, f: graf({ x: [-1, 6], y: [-3, 8], h: 250, f: [{ f: x => x * x - 4 * x + 5, navn: "f", navnX: .85, ved: 1 }, { f: x => 2 * x - 4, farge: "rod", navn: "y = 2x − 4", navnX: 4.5, ved: -1 }], punkt: [{ x: 3, y: 2, farge: "rod" }] }) }] },
       { feil: D`Stigningstallet er $f(3)=2$.`, rett: D`$f(3)$ er $y$-verdien i punktet, $f'(3)$ er stigningstallet. I eksemplet er begge tilfeldigvis 2, så svaret ble riktig ved et uhell. Gjør du det samme med $x=4$, går det galt: $f(4)=5$, men $f'(4)=4$.` },
       D`### Der grafen snur
       Går du over en fjelltopp, er det et øyeblikk der du verken går opp eller ned. I et toppunkt eller bunnpunkt på en polynomgraf er tangenten derfor **vannrett**, og da er den deriverte null.
@@ -464,7 +469,7 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
         4. Deriver, løs $f'(x)=0$, og vis med fortegn at det er et topp- eller bunnpunkt.
         5. Sjekk endepunktene, og svar på det oppgaven spør om, med enhet.`, navn: "Slik løser du en optimeringsoppgave" },
       { eks: D`Du har 40 m gjerde og skal lage en rektangelformet hundegård inntil en husvegg. Veggen er den ene siden, så gjerdet trengs bare på tre sider. Hvor stort kan arealet bli?`, los: [
-        { t: D`Kall de to sidene som står ut fra veggen, $x$ meter. Da er det $40-2x$ meter igjen til den siste siden.`, f: geo({ p: { A: [0, 0], B: [20, 0], C: [20, 10], D: [0, 10], V: [-3, 10], W: [23, 10] }, flate: [["ABCD", "gronn", .15]], l: [["AB", "40 − 2x"], ["BC", "x"], ["DA", "x"], ["VW", "vegg", { b: 7, f: "graa", tf: "ink", ved: 1 }]], n: { A: "", B: "", C: "", D: "", V: "", W: "" }, b: 380, hoy: 220, kant: 38 }) },
+        { t: D`Kall de to sidene som står ut fra veggen, $x$ meter. Da er det $40-2x$ meter igjen til den siste siden.`, f: geo({ p: { A: [0, 0], B: [20, 0], C: [20, 10], D: [0, 10], V: [-3, 10], W: [23, 10] }, flate: [["ABCD", "gronn", .15]], l: [["AB", "40 − 2x"], ["BC", "x"], ["DA", "x"], ["VW", "vegg", { b: 7, f: "graa", tf: "ink", ved: 1 }]], n: { A: "", B: "", C: "", D: "", V: "", W: "" }, b: 380, hoy: 220, kant: 38 }) },
         D`Arealet er $A(x)=x(40-2x)=40x-2x^2$. Begge sidene må være positive, så $0<x<20$.`,
         D`$A'(x)=40-4x$ er null når $x=10$. Den er positiv før og negativ etter, så dette er et toppunkt.`,
         D`$A(10)=10\cdot 20=200$. Det største arealet er 200 m², med 10 m ut fra veggen og 20 m langs den.`] },

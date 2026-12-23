@@ -216,6 +216,18 @@ videre, 3 lang, i retningen man tegner) og ^3 (pels som ligger mot retningen man
 - `dyretenner` Tenner som passer til maten: rev (rev: kjøtteter), sau (sau: planteeter), bever (bever: gnager), bjorn (bjørn: alteter), hjorne (hjørnetann), rov (rovtann), jeksler (jeksler), plate (plate uten tenner), for (fortenner), bjornjeksel (brede jeksler)
 - funksjoner: `F.dyrinfo`, `F.dyr` (se forklaringen øverst i filen)
 
+## folk
+Folk, dyr, hus og skrivelinjer til bøkene for de yngste (førskole–4. trinn). Selen Selma og barna Leo, Mira, Omar (rullestol) og Una kommer fra Norsk 1  
+og går igjen i bøkene, så barnet kjenner dem. Boka må ha tegn: ["folk"]. Alt ligger i F.folk:  
+const { person, selma, hode, G, P, C, E, R, TX, EM, scene, bg, sjo, serie, bilder, skrivTil, … } = F.folk;  
+scene(1000, 560, bg(1000, 560, "#cdeaf7", "#8fc47a", 380) + G(300, 500, 1, person("leo", { munn: "ler", h: [44, -90] })) + G(560, 500, 1, selma()), "Beskrivelse")  
+Hver tegning står med føttene i (0, 0), og G(x, y, størrelse, tegning, { speil, snu }) setter den på plass.  
+- person(navn, { v, h: hendene [x, y], munn: smil ler o sur trist rolig tunge, oye: aapen lukket stor ned, se, sitt, over, under }): leo mira omar una far mamma mor ahkku nabo laerer bib sjafor,  
+eller et eget utseende { hud, haar, fris, genser, bukse, sko, voksen }. Omar er i rullestol: { gaa: true } tegner uten  
+- dyr: selma selvann maake mus katt hane hund sau geit flue fisk sild trollet krok. Ting: is sol sky tre gran hus blokk baat badekar sekk boka kake buss telt sopp blomst brygge boble  
+- ark med oppgaver, alle 1000 brede: ruter velg strekTil skrivTil jaNei bilder bokstavrute tegn (tom tegneramme) serie (tegneserie) spor (skriverader å spore), kort og plakat (bokstavene)
+- funksjoner: `F.folk` (se forklaringen øverst i filen)
+
 ## fysikk
 Stjernereisen: illustrasjoner og modeller til fysikk (js/bilde.js og js/sim.js forklarer hvordan de er laget)  
 Faste farger: tyngde blå, normalkraft grønn, friksjon og luftmotstand rød, trekk og skyv oransje, snordrag og fjærkraft lilla, oppdrift turkis, fart rosa, akselerasjon brun.  

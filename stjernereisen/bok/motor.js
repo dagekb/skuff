@@ -55,7 +55,7 @@ const boksB = (kl, tittel, inni) => `<aside class="b-boks ${kl}">${tittel ? `<h5
 const BLOKKER = {
   regel: x => boksB("b-regel", x.navn || "Husk", bokTekst(x.regel) + bokFigur(x.f)),
   eks: (x, c) => boksB("b-eks", x.navn || `Eksempel ${++c.eks}`, `<div class="b-sp">${bokTekst(x.eks)}</div>${bokFigur(x.f)}${[].concat(x.los || []).length ? `<ol class="b-los">${[].concat(x.los).map(s => typeof s === "string" ? { t: s } : s).map(s => `<li>${bokTekst(s.t)}${bokFigur(s.f)}</li>`).join("")}</ol>` : ""}`),
-  feil: x => boksB("b-feil", x.navn || "En vanlig feil", bokTekst(x.feil) + (x.rett ? `<div class="b-rett">${bokTekst(x.rett)}</div>` : "") + bokFigur(x.f)),
+  feil: x => boksB("b-feil", x.navn || "En vanlig feil", x.rett ? `<div class="b-gal"><i aria-hidden="true">✗</i><div>${bokTekst(x.feil)}</div></div><div class="b-rett"><i aria-hidden="true">✓</i><div>${bokTekst(x.rett)}</div></div>` + bokFigur(x.f) : bokTekst(x.feil) + bokFigur(x.f)),
   visste: x => boksB("b-visste", x.navn || "Visste du?", bokFigur(x.f, "", "side") + bokTekst(x.visste)),
   gjor: x => boksB("b-gjor", x.navn || "Prøv selv", bokFigur(x.f, "", "side") + bokTekst(x.gjor)),
   snakk: x => boksB("b-gjor", x.navn || "Snakk sammen", bokFigur(x.f, "", "side") + bokTekst(x.snakk)),

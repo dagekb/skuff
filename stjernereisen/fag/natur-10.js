@@ -65,7 +65,7 @@ const lag = ({ Q = "", P = "", B = "", K = "", Y = "", S = [], I = [], X = [], V
 const rad = (l, b = 120) => `<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">${l.map(([f, t]) => `<div style="width:${b}px;text-align:center">${f}${t ? `<small>${escT(t)}</small>` : ""}</div>`).join("")}</div>`;
 // Regneoppgave: svaret er et tall med enhet. rund(3.456, 1) gir 3.5, og sif(0.04567, 2) gir 0.046 (gjeldende siffer)
 const regn1 = (sp, svar, enhet, losning, mer = {}) => ({ type: "tall", sp, svar, enhet, losning, ...mer });
-const rund = (v, d = 1) => +(Math.round(+(v + "e" + d)) + "e-" + d), sif = (v, n = 2) => +v.toPrecision(n);
+const rund = (v, d = 1) => +(Math.round(+(+(+v).toPrecision(12) + "e" + d)) + "e-" + d), sif = (v, n = 2) => +v.toPrecision(n);
 /* Datasett eleven skal finne sammenhengen i selv:
    { n: [fra, til], hva: "En klasse målte …", x: ["Temperatur", "°C"], y: ["Tid", "s"], xs: [tall eller navn], ys: […], sl: slingring, vis: "tabell" | "linje" | "soyler",
      q: "grad # spørsmål # svar # galt|galt # forklaring # hint", ut: true (kan få en måling som skiller seg ut), regn: false (ingen avlesning og forskjell) } */
@@ -261,7 +261,7 @@ lag({
     { n: [1, 3], sp: "Er dette en tilfeldig feil eller en systematisk feil?", k: ["Tilfeldig feil", "Systematisk feil"], t: `0 # Du trykker litt for sent på stoppeklokka noen ganger, og litt for tidlig andre ganger
 0 # Et vindkast flytter papirflyet litt i noen av kastene
 0 # Øyet ditt treffer litt ulikt på linjalen hver gang
-0 # Vekta blafrer mellom 2,3 og 2,5 g når noen går forbi
+0 # Vekta hopper mellom 2,3 og 2,5 g når noen går forbi
 1 # Målebåndet er strukket, så alt blir målt for kort
 1 # Termometeret viser 1,5 grader for mye hele tiden
 1 # Vekta ble ikke nullstilt med det tomme glasset på # Da er vekten av glasset med hver gang.
@@ -570,7 +570,7 @@ const sfd = (a, b) => b ? sfd(b, a % b) : a, iformel = (p, m) => { const l = p[1
 lag({
   id: "nf10-grunnstoffer", kap: "Stoffer og reaksjoner", navn: "Fra atom til egenskap", ikon: "⚛️", om: "Bruk atommodellen og periodesystemet til å forklare hvorfor stoffer er som de er.",
   forklar: () => [
-    { t: "Slipp litt natrium i vann, og det freser voldsomt. Neon gjør nesten ingenting med noen. Klor er en giftig gass, men natrium og klor sammen blir til bordsalt på eggene dine. Hvordan kan det henge sammen? Svaret ligger ytterst i atomet.", f: rad([[FIG.gna(), "natrium"], [FIG.gne(), "neon"]], 140) },
+    { t: "Når natrium treffer vann, freser det voldsomt. Neon gjør nesten ingenting med noen. Klor er en giftig gass, men natrium og klor sammen blir til bordsalt på eggene dine. Hvordan kan det henge sammen? Svaret ligger ytterst i atomet.", f: rad([[FIG.gna(), "natrium"], [FIG.gne(), "neon"]], 140) },
     { t: "Atomet har en kjerne av **protoner** (+) og **nøytroner** (uten ladning). Rundt den går **elektroner** (−) i skall. Antall protoner er **atomnummeret**, og det bestemmer hvilket grunnstoff det er. Protoner og nøytroner til sammen gir **massetallet**. Atomer av samme grunnstoff med ulikt antall nøytroner kalles **isotoper**.", f: F.steg([["23-11=12", "natrium har massetall 23 og 11 protoner, altså 12 nøytroner"]]) },
     { t: "Periodesystemet er et kart over dette. **Gruppen** (loddrett) forteller hvor mange elektroner som er i ytterste skall. I gruppe 13 til 18 trekker du fra 10: Gruppe 17 har 7. **Perioden** (vannrett) forteller hvor mange skall som er i bruk. Trykk på delene.", f: F.bilde("periodedeler", { utforsk: true }) },
     { t: "Atomer er mest stabile med fullt ytterskall, oftest åtte elektroner. Edelgassene har det alt, og derfor reagerer de nesten ikke. Natrium har *ett* elektron for mye, klor mangler *ett*. Trykk på bildet og se hva som skjer. Natrium **gir** elektronet, klor **tar imot**, og begge blir **ioner**.", f: F.bilde("ion", { utforsk: true }) },
@@ -761,7 +761,7 @@ lag({
   S: [
     { n: [1, 3], sp: "Er dette en kjemisk reaksjon?", k: ["Ja, nye stoffer", "Nei, samme stoff"], t: `0 # Ved brenner i peisen
 0 # En spiker ruster ute i regnet
-0 # Egg blir hardt i kokende vann
+0 # En brødskive blir brun i brødristeren
 0 # Melk surner på benken
 0 # En brusetablett bruser i vann
 1 # Is smelter til vann # Vannmolekylene er de samme.
@@ -878,7 +878,7 @@ lag({
 0 # Jevne ut strømmen i et hus over natta
 0 # En elbil til korte turer
 1 # Drivstoff til et skip i mange uker # Et batteri ville blitt for tungt.
-1 # Energi lagret i tanker i flere måneder uten lekkasje av strøm
+1 # Energi som skal ligge på tank i flere måneder
 1 # Drivstoff som skal veie lite per energimengde # Hydrogen har høy energi per kilogram.
 2 # Strøm til et helt land i en vintermåned
 2 # Lagre store mengder billig når det ligger til rette i fjellet
@@ -898,7 +898,7 @@ lag({
 1 # Hvilken energiform er **lettest** å bruke til mange ting? # elektrisk energi # varme med lav temperatur|lyd|varme i lufta # Strøm kan bli til lys, bevegelse, lyd og varme. # Hva kan du koble en maskin til?
 1 # Hvorfor blir en mobil varm når du bruker den mye? # Noe av den elektriske energien blir til varme # Mobilen lager ny energi inni seg|Batteriet lagrer varme fra lufta|Skjermen trekker til seg sollys # Nesten alt ender som varme til slutt. # Hva blir strømmen til?
 2 # Hva kan du si om energien i diagrammet? # Mest blir til varme # Mest blir til bevegelse|Alt blir til bevegelse|Noe av energien blir borte # 25 av 100 deler blir til bevegelse, og 75 blir til varme. Til sammen er det fortsatt 100. # Hvilken pil er tykkest? # kbil
-2 # En ovn og en LED-lampe bruker like mye strøm. Hvem gir rommet mest varme på kort sikt? # begge gir omtrent like mye # ovnen gir dobbelt så mye|lampen gir ingen varme|det kommer an på fargen # Lyset fra lampen treffer vegger og ting og blir også til varme. # Hvor havner lyset til slutt?
+2 # En ovn og en LED-lampe bruker like mye strøm. Hva gir rommet mest varme? # begge gir omtrent like mye # ovnen gir dobbelt så mye|lampen gir ingen varme|det kommer an på fargen # Lyset fra lampen treffer vegger og ting og blir også til varme. # Hvor havner lyset til slutt?
 2 # Hvorfor kan vi ikke bare bruke varmen fra klasserommet til å lage strøm? # Den er spredt og nesten like varm som omgivelsene # Det er ulovlig å bruke den varmen|Varme er ikke en form for energi|Strøm kan bare lages av vann # For å få arbeid ut av varme må det være en temperaturforskjell. # Hva trenger en varmekraftmaskin?
 2 # Hvorfor går en elbil lenger på samme energi som en bensinbil? # Mye mindre blir til varme i motoren # Elbilen veier alltid mindre|Strøm inneholder mer energi enn bensin|Elbilen har større hjul # En bensinmotor er en varmemaskin og må sende fra seg store mengder varme. # Hvor stor del blir til bevegelse?
 3 # Hvorfor fraktes strøm med mange tusen volt? # Da blir tapet i ledningene lite # Da går strømmen fortere fram|Da trengs det mindre kobber i huset|Da blir spenningen tryggere for folk # Samme effekt med høyere spenning krever mindre strøm. Tapet avhenger av strømmen. # Hva varmer opp ledningen?
@@ -937,7 +937,7 @@ lag({
     { t: "**Effekt** er hvor raskt energi omdannes. Den måles i **watt** (W), som er joule per sekund. En vannkoker på 2000 W omdanner 2000 J hvert sekund. **Energien** blir effekt ganger tid:", f: F.steg([["E=P\\cdot t"], ["2000\\text{ W}\\cdot 120\\text{ s}=240\\,000\\text{ J}", "to minutter med vannkoker"], ["240\\,000\\text{ J}=240\\text{ kJ}", "kilo betyr tusen"]]) },
     { t: "På strømregningen brukes **kilowattimer** (kWh): så mye energi som 1000 W bruker på én time. Da må effekten stå i **kilowatt** og tiden i **timer**. Koster strømmen 1,50 kr per kWh, blir det slik:", f: F.steg([["P=2000\\text{ W}=2\\text{ kW}", "gjør om først"], ["E=2\\text{ kW}\\cdot 0,5\\text{ h}=1\\text{ kWh}", "en halvtime"], ["1\\text{ kWh}\\cdot 1,50\\text{ kr}=1,50\\text{ kr}", "prisen"]]) },
     { t: "Hvor kommer tallet fra? $1\\text{ kWh}=1000\\text{ W}\\cdot3600\\text{ s}=3\\,600\\,000\\text{ J}=3,6\\text{ MJ}$. En kilowattime er altså mange joule. **Vanlig feil:** Å skrive kW når du mener kWh. kW er *hvor fort*, kWh er *hvor mye*." },
-    { t: "***Høydeenergi**, eller stillingsenergi, øker med massen og høyden: $E_p=mgh$, der $g\\approx9,81\\text{ N/kg}$. Noen bruker 10 for hoderegning. Prøv banen: Hva skjer med energien når du dobler høyden?", f: F.sim("energiskate") },
+    { t: "**Høydeenergi**, eller stillingsenergi, øker med massen og høyden: $E_p=mgh$, der $g\\approx9,81\\text{ N/kg}$. Noen bruker 10 for hoderegning. Prøv banen: Hva skjer med energien når du dobler høyden?", f: F.sim("energiskate") },
     { t: "Et eksempel: En ryggsekk på 10 kg løftes 200 m opp en bakke.", f: F.steg([["E_p=mgh"], ["10\\text{ kg}\\cdot9,81\\text{ N/kg}\\cdot200\\text{ m}", "sett inn med enheter"], ["=19\\,620\\text{ J}\\approx19,6\\text{ kJ}", "omtrent energien i ett gram sukker"]]) },
     { t: "**Bevegelsesenergien** er $E_k=\\frac{1}{2}mv^2$. Farten står i andre. *Dobler* du farten, blir energien **fire** ganger så stor. Det må bremsene ta. Derfor blir bremselengden mye lengre, og derfor betyr 10 km/t mer eller mindre så mye i et kræsj.", f: FIG.efart() },
     { t: "Uten friksjon blir all høydeenergi til bevegelsesenergi. Da kan du finne farten uten å vite massen:", f: F.steg([["mgh=\\frac{1}{2}mv^2", "høydeenergien øverst blir til bevegelsesenergi nederst"], ["gh=\\frac{1}{2}v^2", "massen kan strykes"], ["v=\\sqrt{2gh}"], ["\\sqrt{2\\cdot9,81\\cdot5}\\approx9,9\\text{ m/s}", "fra 5 m høyde"]]) },
@@ -970,7 +970,7 @@ lag({
 1 # 3 kWh
 1 # 500 kJ
 1 # det som står på strømregningen
-1 # kaloriene i en brødskive
+1 # varmen du får av en vedkubbe
 1 # effekt ganger tid`, hint: "Effekten er hvor fort, energien er hvor mye." }
   ],
   Q: `1 # Hva betyr **watt**? # joule per sekund # joule per time|energi til sammen|hvor varmt det er # Én watt er én joule hvert sekund. # Hva er effekt?
@@ -979,10 +979,10 @@ lag({
 2 # Når på døgnet bruker huset mest energi per time? # 15–18 # 18–24|00–06|06–09 # $11:3\\approx3,7$ kWh i timen. Fra 18 til 24 er det $9:6=1,5$. # Del på antall timer. # edogn
 2 # Hva har dette huset brukt i løpet av døgnet? # 36 kWh # 24 kWh|30 kWh|11 kWh # $4+7+5+11+9=36$ kWh. # Legg sammen alle søylene. # edogn
 2 # Hvilken bruker mest energi: en panelovn på 1000 W i en time, eller en vannkoker på 2000 W i ti minutter? # panelovnen # vannkokeren|de bruker like mye|det kan ikke sammenlignes # Panelovnen: 1 kWh. Vannkokeren: $2\\cdot\\frac{1}{6}\\approx0,33$ kWh. # Regn ut begge i kWh.
-3 # En bil dobler farten. Hvor mye lengre blir bremselengden? # omtrent fire ganger så lang # dobbelt så lang|dobbelt så lang pluss ett sekund|like lang med nye bremser # Bevegelsesenergien blir fire ganger så stor, og bremsene må bli kvitt alt. # Hvordan henger farten i formelen?
+3 # En bil dobler farten. Hvor mye lengre blir bremselengden? # omtrent fire ganger så lang # dobbelt så lang|åtte ganger så lang|like lang med nye bremser # Bevegelsesenergien blir fire ganger så stor, og bremsene må bli kvitt alt. # Hvordan henger farten i formelen?
 3 # Grafen viser bevegelsesenergien til en bil på 1200 kg. Hvor mange ganger så stor er den ved 90 km/t som ved 30 km/t? # 9 ganger # 3 ganger|6 ganger|27 ganger # Farten er tre ganger så stor, og $3^2=9$. # Hva skjer når farten blir tre ganger så stor? # efart
 3 # Hva betyr det at en ovn har virkningsgrad 95 %? # 95 av 100 deler av energien blir til varme i rommet # Ovnen bruker 95 % av strømmen i huset|Ovnen er varm 95 % av tiden|5 % av energien blir borte for alltid # De siste fem delene varmer kanskje opp noe annet, men er ikke borte. # Hvor blir det av resten?
-4 # En stein på 2 kg og en på 5 kg slippes fra samme høyde uten luftmotstand. Hvem får størst fart? # de får samme fart # den på 5 kg|den på 2 kg|det kommer an på formen # Massen strykes i regnestykket $v=\\sqrt{2gh}$. Luftmotstanden er grunnen til at en fjær faller sakte. # Er massen med i formelen for farten?
+4 # En stein på 2 kg og en på 5 kg slippes fra samme høyde uten luftmotstand. Hvilken får størst fart? # de får samme fart # den på 5 kg|den på 2 kg|det kommer an på formen # Massen strykes i regnestykket $v=\\sqrt{2gh}$. Luftmotstanden er grunnen til at en fjær faller sakte. # Er massen med i formelen for farten?
 4 # Karin løfter 20 kg opp 2 m. Så gjør hun det igjen, men dobbelt så fort. Hva endrer seg? # Effekten blir dobbelt så stor, men arbeidet er likt # Arbeidet blir dobbelt så stort, men effekten er lik|Både arbeidet og effekten blir dobbelt så store|Ingenting endrer seg når massen er den samme # Energien er $mgh$ og bryr seg ikke om tiden. Effekten er energi per sekund. # Hva bestemmer energien, og hva bestemmer effekten?
 5 # En brosjyre skriver: «Vindparken gir 50 MWh.» Hva mangler for å forstå tallet? # hvor lang tid det gjelder # hvor sterk vinden var|hvor mange turbiner det er|hva strømmen kostet # 50 MWh på en time er mye. 50 MWh på et år er lite. Effekt i MW sier hvor mye om gangen. # Er MWh hvor mye eller hvor fort?
 5 # Du skal bestemme virkningsgraden til en elektrisk vannkoker. Hva må du måle? # energien inn og hvor mye varmen til vannet øker # bare hvor lang tid det tar å koke|bare hvor mye vann det er|spenningen i stikkontakten # Nyttig energi er varmen til vannet. Tilført energi er effekten ganger tiden. # Hva er nyttig, og hva er tilført?`,
