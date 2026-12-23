@@ -57,7 +57,7 @@ BOKER["matte-8"].mer = [...(BOKER["matte-8"].mer || []), () => [
       O(5, D`Finn på en situasjon der $y$ er en funksjon av $x$, men $x$ ikke er en funksjon av $y$. Forklar hvorfor.`, D`For eksempel temperaturen i hallen: Hvert klokkeslett har én temperatur, men 15 grader hører til to klokkeslett. Eller kvadratet av et tall: 9 kommer fra både 3 og $-3$.`)
     ] },
 /* ---------------------------------------------------------------- 8B */
-  { navn: "Lineære funksjoner", ferd: ["m8-linear"], antall: [1, 1, 0, 1, 1], inn: [
+  { navn: "Lineære funksjoner", ferd: ["m8-linear"], antall: [1, 1, 0, 1, 0], inn: [
       D`Prisen for hallen er $K=250t+400$. Lag en tabell, sett hvert par inn som et punkt, og se hva som skjer.`,
       { tab: [["t", "0", "1", "2", "3", "4"], ["K", "400", "650", "900", "1150", "1400"]] },
       { f: graf({ x: [0, 6], y: [0, 2000], stegY: 500, h: 180, b: 420, xnavn: "timer", ynavn: "kr", f: [{ f: x => 250 * x + 400, farge: "bla" }], punkt: [0, 1, 2, 3, 4].map(x => ({ x, y: 250 * x + 400, farge: "bla" })) }), t: "Punktene ligger på en rett linje." },
@@ -94,6 +94,7 @@ BOKER["matte-8"].mer = [...(BOKER["matte-8"].mer || []), () => [
       O(3, D`Finn formelen til hver av de tre linjene.`, D`Blå: $y=x+1$. Oransje: $y=-2x+3$. Grønn: $y=\frac{1}{2}x-2$.`, { bred: true, f: graf({ x: [-4, 5], y: [-5, 5], b: 360, h: 380, f: [{ f: x => x + 1, farge: "bla" }, { f: x => -2 * x + 3, farge: "oransje" }, { f: x => .5 * x - 2, farge: "gronn" }] }) }),
       O(3, D`Linja $y=ax+2$ går gjennom punktet $(3,\,14)$. Finn $a$.`, D`$3a+2=14$ gir $a=4$.`),
       O(4, D`Tre av disse punktene ligger på samme rette linje: $A(0,\,5)$, $\;B(2,\,9)$, $\;C(3,\,12)$, $\;D(5,\,15)$. Hvilket punkt er det som ikke passer? Finn formelen til linja.`, D`$C$. Fra $A$ til $B$ og fra $A$ til $D$ stiger linja 2 per steg, så $y=2x+5$. For $x=3$ gir den 11, ikke 12.`),
+      O(5, D`En linje går gjennom $(0,\,6)$ og krysser $x$-aksen der $x=4$. Finn formelen. Finn så formelen til en linje som krysser $x$-aksen i det samme punktet, men som synker dobbelt så bratt. Hvor krysser den $y$-aksen?`, D`Linja synker 6 når $x$ øker med 4, så stigningstallet er $\frac{-6}{4}=-1,5$ og formelen $y=-1,5x+6$. Den andre har stigningstall $-3$. $0=-3\cdot 4+b$ gir $b=12$, altså $y=-3x+12$. Den krysser $y$-aksen i $(0,\,12)$.`),
       O(5, D`Lag formlene til fire linjer som til sammen lager en firkant rundt punktet $(0,\,0)$. Bruk minst to ulike stigningstall. Hva må være likt for at to av sidene skal være parallelle?`, D`For eksempel $y=x+3$, $\;y=x-3$, $\;y=-x+3$ og $y=-x-3$. Parallelle linjer har samme stigningstall. (Firkanten er et kvadrat som står på spissen.)`)
     ] },
 /* ---------------------------------------------------------------- 8C */

@@ -112,7 +112,7 @@ BOKER["matte-8"].mer = [...(BOKER["matte-8"].mer || []), () => [
       O(5, D`Skriv en funksjon **siffersum(n)** som legger sammen sifrene i et helt tall. Tips: Siste siffer er **n % 10**, og **n // 10** fjerner det. Spor den for 475.`, D`**total = 0**, **while n > 0:**, **total = total + n % 10**, **n = n // 10**, og til slutt **return total**. For 475: 5, så $5+7=12$, så $12+4=16$.`)
     ] },
 /* ---------------------------------------------------------------- 9D */
-  { navn: "Test og forbedre", ferd: ["m8-prog-feil"], antall: [1, 1, 0, 1, 1], inn: [
+  { navn: "Test og forbedre", ferd: ["m8-prog-feil"], antall: [0, 0, 0, 1, 1], inn: [
       D`Programmer med feil er normalt. Det viktige er å finne dem før noen andre gjør det. Vi skiller mellom to slag.
 
       **Programmet stopper.** Da får du en **feilmelding** med linjenummer. Les den. Den er ment som hjelp.`,
@@ -140,6 +140,8 @@ BOKER["matte-8"].mer = [...(BOKER["matte-8"].mer || []), () => [
       { visste: D`Ada Lovelace skrev i 1843 en lang kommentar til en regnemaskin som aldri ble bygget ferdig. Der beskrev hun, steg for steg, hvordan den kunne regne ut en vanskelig tallrekke. Mange kaller det verdens første publiserte dataprogram.` }
     ], oppg: [
       O(1, D`Programmet stopper med SyntaxError. Hvilken linje er feil, og hva mangler?`, D`Linje 2: Det mangler kolon til slutt.`, { f: kode(["poeng = 45", "if poeng >= 40", "    print(\"Bestått\")"]) }),
+      O(1, D`Programmet stopper med NameError i linje 3. Hva er galt?`, D`Python skiller mellom store og små bokstaver. Variabelen heter **pris**, ikke **Pris**. Når det er rettet, skriver programmet ut 1400.`, { f: kode(["timer = 4", "pris = 250 * timer + 400", "print(Pris)"]) }),
+      O(2, D`Programmet skal legge sammen 10, 20 og 30, men det skriver ut 30. Hvilken linje er feil? Rett den.`, D`Linje 3. Den legger ikke til, men bytter ut det som sto i **total**. Riktig er **total = total + n**, og da blir svaret 60.`, { f: kode(["total = 0", "for n in range(10, 31, 10):", "    total = n", "print(total)"]) }),
       O(2, D`Et program skal regne ut summen av tallene fra 1 til og med $n$. Skriv tre tester du kan gjøre, og hva svaret skal bli i hver.`, D`For eksempel $n=1$ (svar 1), $n=4$ (svar 10) og $n=100$ (svar 5050). $n=0$ er også en god test (svar 0).`),
       O(3, D`Programmet skal skrive ut det største av to tall. Finn et par tall der det svarer feil, og forklar hvorfor.`, D`Når tallene er like, for eksempel 5 og 5, skrives det ikke ut noe. Bruk **else** i stedet for den andre if-en, eller **>=** i den første.`, { f: kode(["if a > b:", "    print(a)", "if b > a:", "    print(b)"]) }),
       O(3, D`Dette programmet blir aldri ferdig. Hvorfor? Foreslå en rettelse.`, D`$x$ blir 1, 4, 7, 10, 13 og så videre, men aldri akkurat 12. Vilkåret er alltid sant. Bruk **while x < 12:**.`, { f: kode(["x = 1", "while x != 12:", "    x = x + 3"]) }),

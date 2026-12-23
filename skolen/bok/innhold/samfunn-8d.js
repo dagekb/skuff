@@ -105,7 +105,7 @@ BOKER["samfunn-8"].mer = [...(BOKER["samfunn-8"].mer || []), () => [
     { f: H.havn({ nr: true }), t: "Fem detaljer i det femte feltet på maleriet." },
     { tab: [["Spor", "Hva det tyder på"], ["1. Trær med runde nøtter", "Kokospalmer. De tåler ikke frost og trenger varme hele året"], ["2. Hus med buer i skygge", "Bygd for sterk sol og mye regn. Finnes mange steder"], ["3. Grønne åser", "Nok regn også om sommeren"], ["4. Lette klær", "Varmt. Men folk ved Middelhavet kledde seg også lett om sommeren"], ["5. Fat merket S", "Ikke fisk. Tørrfisk ble pakket i bunter, ikke i fat"]] },
     { rad: [{ f: klima("Livorno, Italia", ...KLIMA.livorno, { nmaks: 150 }), t: "Livorno, der norsk tørrfisk ble solgt" }, { f: klima("Christiansted, St. Croix", ...KLIMA.christiansted, { nmaks: 150 }), t: "Christiansted, byen på side 41" }], t: "Hvor kan det vokse kokospalmer?" },
-    `I Livorno er det rundt ni grader i januar, og somrene er tørre. I Christiansted går temperaturen aldri mye under 25, og det kommer regn i alle måneder. Det finnes palmer ved Middelhavet, men det er andre slag, og de får ikke kokosnøtter.
+    `I Livorno er det rundt ni grader i januar, og somrene er tørre. I Christiansted er det rundt 25 grader også i den kaldeste måneden, og det kommer regn i alle måneder. Det finnes palmer ved Middelhavet, men det er andre slag, og de får ikke kokosnøtter.
 
     Så fant Ylva et bilde av havna i Christiansted i dag: gule hus med buer mot vannet, og grønne åser bak. «S for sukker», sa hun.
 

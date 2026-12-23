@@ -234,7 +234,7 @@ bok("matte-8", { navn: "Matte 8", under: "Tall, bokstaver og en tom hall", fag: 
     { f: stolpe(), t: "Tallene på stolpen. De er med oss gjennom hele boka." }],
   del: [
 /* ---------------------------------------------------------------- 1A */
-  { navn: "Negative tall", ferd: ["m8-negative"], antall: 1, inn: [
+  { navn: "Negative tall", ferd: ["m8-negative"], antall: [1, 1, 1, 1, 0], inn: [
       D`Støtten på 40 000 kr kommer først i uke 3, men hallen trenger lås, søppelsekker og vaskeutstyr med en gang. Torunn legger ut 1850 kr. Idris åpner regnskapet og skriver det første tallet: $-1850$.
 
       Negative tall er tall under null. På tallinja ligger de til venstre, og hvert tall har en makker like langt fra null på den andre siden. $3$ og $-3$ er **motsatte tall**. Legger du dem sammen, får du alltid 0. Den egenskapen er nøkkelen til alt i dette avsnittet.`,
@@ -347,7 +347,7 @@ bok("matte-8", { navn: "Matte 8", under: "Tall, bokstaver og en tom hall", fag: 
       O(5, D`Vi finner opp en ny regneart: $a∗ b=\frac{a+b}{2}$, altså gjennomsnittet av de to tallene. Er $∗$ kommutativ? Er den assosiativ? Prøv med 2, 4 og 8.`, D`Kommutativ, ja: $\frac{a+b}{2}=\frac{b+a}{2}$. Assosiativ, nei: $(2∗ 4)∗ 8=3∗ 8=5,5$, mens $2∗(4∗ 8)=2∗ 6=4$. De to lovene følger altså ikke av hverandre.`)
     ] },
 /* ---------------------------------------------------------------- 1C */
-  { navn: "Del opp og gang", ferd: ["m8-distributiv"], antall: [1, 1, 1, 1, 0], inn: [
+  { navn: "Del opp og gang", ferd: ["m8-distributiv"], antall: [1, 1, 1, 0, 0], inn: [
       D`Runa har gått opp hallen med målebånd. Den er 24 meter lang og 18 meter bred. Hvor stort er gulvet?
 
       Hun tegner det på ruteark og deler det der tallene er greie. $20+4$ den ene veien, $10+8$ den andre. Da blir gulvet fire rektangler, og hvert av dem er lett å regne ut.`,

@@ -281,7 +281,7 @@ return [
 
     Det siste svaret er noe annet. «Sagt opp» er frekt, og det tar Arjunas problem på alvor. Hvis plikten din er å gjøre noe forferdelig, kan du da la være å ha den plikten? Krishna sier nei. Mange lesere har vært uenige med Krishna, også hinduer. Et kort svar kan altså være riktig tenkt. Men den som retter, kan bare gi poeng for det som står på arket, og derfor må tanken skrives helt ut.
 
-    Legg merke til at Aud ikke bare rettet. Hun lette etter det som var riktig, og spurte videre derfra. Prøv det på deg selv: Skriv ned det du husker om karma, puja og kaste uten å bla. Rett det etterpå med de tre spørsmålene i figuren, og se etter akkurat de tre feilene som R.H. gjorde: Har du gjort noe fremmed likere det du kjenner fra før, enn det egentlig er? Har du skrevet et tall eller et navn uten å forstå det? Har du skrevet om et land når det sto om et menneske? Det tar ti minutter og virker bedre enn å lese kapitlet en gang til.
+    Legg merke til at Aud ikke bare rettet. Hun lette etter det som var riktig, og spurte videre derfra. Det er slik gode samtaler om religion også fungerer. Prøv det på deg selv: Skriv ned det du husker om karma, puja og kaste uten å bla. Rett det etterpå med de tre spørsmålene i figuren, og se etter akkurat de tre feilene som R.H. gjorde: Har du gjort noe fremmed likere det du kjenner fra før, enn det egentlig er? Har du skrevet et tall eller et navn uten å forstå det? Har du skrevet om et land når det sto om et menneske? Det tar ti minutter og virker bedre enn å lese kapitlet en gang til.
 
     Oppgavene under er blandet, og det står ikke hvilket delkapittel de hører til.`
   ], oppg: [

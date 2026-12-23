@@ -90,8 +90,8 @@ BOKER["samfunn-8"].mer = [...(BOKER["samfunn-8"].mer || []), () => [
 
     ### Penger og et godt liv
     **Levestandard** er hva du har råd til. **Livskvalitet** er hvordan du har det. SSB spør folk hvert år hvor fornøyd de er, fra 0 til 10:`,
-    { tab: [["Hvor fornøyd er du med …", "Lavest inntekt", "Høyest inntekt"], ["livet alt i alt", "6,4", "7,4"], ["økonomien din", "4,7", "7,2"], ["vennene dine", "7,1", "7,5"]], t: "Voksne i Norge i 2026. Den fjerdedelen som har lavest inntekt i husholdningen, og den som har høyest. Kilde: SSB." },
-    `Dårlig råd gjør livet vanskeligere, og det er ikke noe å skamme seg over. Forskjellen i økonomi er stor, forskjellen i fornøydhet med livet er mindre, og vennene koster det samme for alle. Arbeid gir dessuten mer enn lønn: noe å gå til, noen å kjenne og følelsen av å være til nytte. Men for mye arbeid tar tid fra det pengene skulle brukes til.
+    { tab: [["Hvor fornøyd er du med …", "Lavest inntekt", "Høyest inntekt"], ["livet alt i alt", "6,4", "7,4"], ["økonomien din", "4,7", "7,2"], ["vennene dine", "7,1", "7,7"]], t: "Voksne i Norge i 2026. Den fjerdedelen som har lavest inntekt i husholdningen, og den som har høyest. Kilde: SSB." },
+    `Dårlig råd gjør livet vanskeligere, og det er ikke noe å skamme seg over. Forskjellen er stor når folk vurderer økonomien sin. Den er mye mindre når de vurderer hele livet, og minst når de tenker på vennene. Arbeid gir dessuten mer enn lønn: noe å gå til, noen å kjenne og følelsen av å være til nytte. Men for mye arbeid tar tid fra det pengene skulle brukes til.
 
     **Forbruket** ditt når også andre. Det du kjøper, gir noen arbeid. Det du lar være å kjøpe, sender også et signal. En jakke som brukes i fem år, koster en femdel så mye per år som en som brukes i ett.`,
     { feil: "«De som er rikest, er lykkeligst. Det viser jo tabellen.»", rett: "Tabellen viser en *sammenheng*, ikke en *årsak*, og bare i gjennomsnitt. Det kan være at penger gir trygghet. Det kan også være at folk med god helse både tjener mer og har det bedre. Mange med lav inntekt er svært fornøyde, og mange med høy er det ikke." },
@@ -128,7 +128,7 @@ BOKER["samfunn-8"].mer = [...(BOKER["samfunn-8"].mer || []), () => [
     - **retting**: å få endret det som er feil
     - **sletting**: å få fjernet det de ikke lenger trenger eller har lov til å ha
 
-    Fra du er 13, kan du selv si ja til at mange nettjenester bruker opplysninger om deg. **Datatilsynet** passer på at reglene følges. I desember 2026 fikk Stortinget et lovforslag om aldersgrense for sosiale medier, fra det året man fyller 16. Det er ikke vedtatt, så sjekk hva som gjelder når du leser dette.
+    Fra du er 13, kan du selv si ja til at mange nettjenester bruker opplysninger om deg. **Datatilsynet** passer på at reglene følges. I desember 2026 fikk Stortinget et lovforslag om aldersgrense for sosiale medier, fra det året man fyller 16. Etter forslaget er det selskapene som må kontrollere alderen. Det er ikke vedtatt, så sjekk hva som gjelder når du leser dette.
 
     ### Bilder av andre
     Et bilde av en person kan som hovedregel ikke deles uten at den som er på bildet, har sagt ja. Unntakene er for eksempel når bildet har allmenn interesse, eller når det viser folketog og forsamlinger. Er noen bildet av i en sårbar situasjon, er det enda strengere, og det kan være straffbart.
@@ -213,8 +213,8 @@ BOKER["samfunn-8"].mer = [...(BOKER["samfunn-8"].mer || []), () => [
       *Klasse 8B, Alkevåg ungdomsskole*` },
     `### Onsdag 16. desember
     Publikumsbenkene i kommunestyresalen er vanligvis tomme. Denne kvelden var det folk langs veggene. Fire grupper skulle stemme, og alle hadde begrunnelsen klar.`,
-    { tab: [["Gruppe", "Mente", "Begrunnelse"], ["A (11)", "dekke til (D)", "Elever skal slippe å ha dette over seg. Bildet blir bevart bak veggen"], ["B (8)", "skilt (C)", "Bildet er en del av byens historie, og nå vet vi hvilken"], ["C (5)", "skilt (C)", "Kunstneren skal få det svaret hun ikke fikk"], ["D (3)", "skilt (C)", "Ville først male over fordi det var enklest, men C holder seg under rammen"]], t: "Tallene i parentes er antall medlemmer. Til sammen 27 (laget for øving)." },
-    `Alle fire bygget på de samme fakta. Gruppe A la mest vekt på elevene som skal sitte der, B på historien, C på en gammel urett og D på penger. Det er slik det ser ut når folk med makt er uenige på en skikkelig måte. Ingen av dem foreslo lenger å male over.
+    { tab: [["Gruppe", "Stemte for", "Begrunnelse"], ["1 (11)", "dekke til (D)", "Elever skal slippe å ha dette over seg. Bildet blir bevart bak veggen"], ["2 (8)", "skilt (C)", "Bildet er en del av byens historie, og nå vet vi hvilken"], ["3 (5)", "skilt (C)", "Kunstneren skal få det svaret hun ikke fikk"], ["4 (3)", "skilt (C)", "Ville først male over fordi det var enklest, men C holder seg under rammen"]], t: "Tallet i parentes er antall medlemmer i gruppen, til sammen 27. Bokstavene C og D er alternativene (laget for øving)." },
+    `Alle fire bygget på de samme fakta. Den største gruppen la mest vekt på elevene som skal sitte der, de tre andre på historien, på en gammel urett og på penger. Det er slik det ser ut når folk med makt er uenige på en skikkelig måte. Ingen av dem foreslo lenger å male over.
 
     Alternativ C fikk 16 stemmer, D fikk 11.
 
@@ -225,7 +225,7 @@ BOKER["samfunn-8"].mer = [...(BOKER["samfunn-8"].mer || []), () => [
     «Vi ble lest», sa Idris. «Det er mer enn hun ble.»
 
     Ylva hadde fått oppgaven med å skrive forslag til tekst på skiltet. Hun hadde kommet til den siste setningen: *Navnet på gutten er ikke kjent.* Under hadde hun latt det stå en tom linje, i tilfelle.`,
-    { snakk: "Var du enig med klassen? Hvilket argument fra gruppe A er vanskeligst å svare på? Finnes det en vegg, en statue, et gatenavn eller en sang der du bor, som du aldri har spurt om?" },
+    { snakk: "Var du enig med klassen? Hvilket argument fra dem som ville dekke til bildet, er vanskeligst å svare på? Finnes det en vegg, en statue, et gatenavn eller en sang der du bor, som du aldri har spurt om?" },
     `### Test deg selv
     Oppgavene under er blandet fra hele boka.`
   ], oppg: [

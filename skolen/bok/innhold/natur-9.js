@@ -118,3 +118,213 @@ const forside = () => {
   u += seri(46, () => C(r() * 1000, r() * 900, 1.2 + r() * 2.2, "#fff", 0, S, `opacity="${rd(.2 + r() * .5)}"`));
   return fig(1000, 1060, u + "</g>", "Tre skiløpere trekker hver sin pulk over en endeløs flate av snø. Rundt den lave sola står en lysende ring, og langt borte ligger en forlatt radarstasjon. Nederst går en linjal fra dag 1 til dag 26", 1000);
 };
+const ORD = {
+  /*ORD*/
+};
+const V = { S, BLA, ROD, GRONN, GUL, GRA, ORANSJE, IS, ISBLA, DYP, KULL, LILLA, SERIF, P, C, E, R, G, TX, strek, pil, fig, inn, seri, terning, flytkort, diagram, gronlandskart, loper, telt, fellesaarsak, soylediagram, profil, PROFIL, KM, SUM };
+
+bok("natur-9", {
+  navn: "Naturfag 9", under: "26 dager på isen", fag: ["natur"], trinn: 9, sett: ["natur-10"], tegn: ["natur", "stoff", "fysikk", "kjemi", "bolger", "jord", "kropp", "celle", "dyr"], v: V, forside,
+  om: "Mandag 27. april 2026 går tre mennesker inn på innlandsisen på Grønland. De har 554 kilometer foran seg, mat til 30 dager og ett batteri som skal holde liv i alt som kan sende.\n\nVed et kjøkkenbord i Florø sitter en pensjonert telegrafist med en tykk bok. Hver kveld får hun noen få tall fra isen. Av dem skal hun forstå hvordan det går, og hva som kommer til å skje.\n\nFor å lese loggen trenger du det som står i denne boka: modeller og kode. Flammer og syrer. Strøm, lyd og radiobølger. Hvordan arter blir til, og hvordan nerver og hormoner holder et menneske i gang.\n\nHver del har forklaringer, figurer, oppgaver på fem nivåer og fasit. Forsøkene kan gjøres på skolen eller på kjøkkenet.",
+  bruk: "Boka har seks kapitler. Hver del begynner med forklaringer og eksempler, og slutter med oppgaver på fem nivåer: Start, Øve, Trygg, Sterk og Ekspert. Du trenger ikke gjøre alle. Gå videre når det sitter, og hopp tilbake når det ikke gjør det. Hvert kapittel ender med «Test deg selv», der oppgavene er blandet og du selv må finne ut hva som gjelder. Skriv svarene i din egen bok. Fasiten står bakerst, sammen med en ordliste.\n\nGjennom hele boka følger du loggen fra en skitur over Grønland. Ragnhild, Amir, Hedda og Grete er funnet på, og det er også målingene deres. Alt det andre er ekte: ruta, radarstasjonen DYE-2, Nansens tur i 1888, forskerne som omtales, og naturen som bestemmer hvordan det går. Tall som endrer seg, har årstall. Hvert kapittel ender med en **prognose**, en beregning av hva som kommer til å skje. Lag din egen før du blar om, for neste kapittel begynner med svaret.\n\nForsøkene er laget for et vanlig skolelaboratorium eller et kjøkken. Les hele framgangsmåten og punktet om sikkerhet først. Det som er merket med en voksen, gjør du sammen med en voksen.",
+  ord: ORD
+}, () => [
+
+/* ==================== 1 TALL, MODELLER OG KODE ==================== */
+{ navn: "Tall, modeller og kode", f: gronlandskart(),
+  laer: ["finne gjennomsnitt, spredning og trend i målinger, og si hva de forteller", "forklare hva som skiller en påstand, et belegg og en begrunnelse", "bruke en modell til å forutsi noe, og si hvor den slutter å gjelde", "lese, rette og lage små programmer som regner på og etterligner naturen", "lage en prognose som tåler å bli testet"],
+  inn: [
+    `Mandag 27. april 2026 klokka 13 norsk tid klikker tre mennesker seg inn i skibindingene ved vestkanten av innlandsisen på Grønland. På den andre siden av isen, 554 kilometer unna, ligger østkysten. Mellom de to kantene er det snø, vind og nesten ingenting annet. Det finnes én bygning på hele ruta, og den har stått tom siden 1988.
+
+Ragnhild Løkken er isforsker og leder turen. Amir Nazari er elektronikkingeniør og har ansvaret for alt som går på strøm. Hedda Myhre er sykepleier. Hver av dem trekker en pulk på 64 kilo, med mat og brensel til 30 dager.
+
+Den fjerde er ikke med på isen. Grete Solvang er 68 år og var telegrafist på Florø Radio til hun gikk av med pensjon. Nå sitter hun ved kjøkkenbordet i Florø med et kart, en kaffekopp og en tykk bok med harde permer. Hun er basen. Hver kveld klokka 21 kommer det en kort melding fra isen med tallene for dagen. Grete skriver dem inn. Så skriver hun hva hun tenker om dem.`,
+    { f: fig(640, 236, P("M0 214C160 204 420 206 640 212V236H0Z", IS, 0) + strek("M0 214C160 204 420 206 640 212", "#7ea4b8", 2.4) + loper(560, 208, .62, ROD) + G(118, 206, .8, P("M-150 0C-168 -16 -164 -32 -150 -36H40C58 -34 72 -20 80 -4C70 2 60 4 40 4H-130Z", "#d8472f", 3.6) + P("M-146 -36V-96H36V-36Z", "#e9b949", 3.6) + strek("M-100 -96V-36M-10 -96V-36", S, 2.4)) + TX(84, 90, "En pulk på dag 1", { s: 19 }) + TX(66, 116, "mat 33 kg · brensel 4 kg", { s: 17, v: 500 }) + "", "Til venstre en pulk lastet med mat og brensel. Til høyre en skiløper som trekker en pulk etter seg", 620), t: "Av 64 kilo er 37 mat og brensel. Det blir borte på veien, omtrent 1,2 kilo hver dag." },
+    `### Regelen om 24 timer
+
+Før avreise ble de enige om én regel. Den står på første side i Gretes bok.`,
+    { regel: "Går det 24 timer uten livstegn fra isen, ringer basen redningstjenesten på Grønland.", navn: "Basens regel" },
+    `Regelen er kort, og det er meningen. Men den gjør jobben til Grete vanskeligere enn den høres ut. Sendere kan gå i stykker, og batterier kan bli tomme. Blir det stille, må hun vite om stillheten er *ventet* eller ikke. Da er det ikke nok å lese tallene fra i går. Hun må kunne bruke dem til å si noe om i morgen.
+
+En begrunnet beregning av hva som kommer til å skje, kalles en **prognose**. Værmeldingen er en prognose. Det er ikke en spådom, for den som lager den, må vise hvordan hun kom fram til den, og den kan vise seg å være feil.
+
+I denne boka får du loggen i samme rekkefølge som Grete. Hvert kapittel ender med at du lager en prognose, og neste kapittel forteller hvordan det gikk. Her er den første siden:`,
+    { tab: [["Dag", "Gått (km)", "Til sammen (km)", "Kl. 6 (°C)"], ["1, mandag", "8", "8", "−14"], ["2, tirsdag", "11", "19", "−16"], ["3, onsdag", "13", "32", "−18"], ["4, torsdag", "15", "47", "−17"], ["5, fredag", "18", "65", "−19"]], t: "De fem første dagene. Det er 489 kilometer igjen, og maten rekker til og med dag 30." },
+    { les: "Basens bok", av: "Florø, fredag 1. mai", tekst: "Alt vel. Hedda har et gnagsår på hælen, Amir klager over kaffen.\n\n65 km på fem dager. Det blir 13 om dagen. 554 delt på 13 er nesten 43 dager. De har mat til 30.\n\nEnten regner jeg feil, eller så må noen snu. Ragnhild bare ler når jeg spør. «Du regner riktig, Grete. Men du bruker feil modell.»" },
+    `Ragnhild har rett. Delingen er det ikke noe galt med. For å finne ut hva som er galt, må vi se nøyere på hva tallene egentlig sier.`
+  ],
+  del: [
+  { navn: "Fra målinger til forklaring", ferd: ["nf9-analyse"], antall: [1, 1, 2, 1, 1], inn: [
+    `Den femte kvelden graver Ragnhild en grop i snøen. Én meter nede stikker hun et termometer inn i veggen. Hun gjør det fem ganger, med litt avstand: −16,4 °C, −15,9 °C, −16,2 °C, −16,6 °C og −15,9 °C.
+
+Hvorfor måle fem ganger? Fordi to målinger nesten aldri blir helt like. Termometeret kommer litt lenger inn den ene gangen, hun venter litt kortere den andre. Slike **tilfeldige feil** går begge veier, og da hjelper det å ta **gjennomsnittet**. **Spredningen** forteller hvor mye målingene spriker, og dermed hvor sikker hun kan være.`,
+    { f: F.usikkerhet({ data: [-16.4, -15.9, -16.2, -16.6, -15.9], enhet: "°C" }), t: "De fem målingene på en tallinje. Det fargede feltet viser gjennomsnittet med usikkerheten til hver side." },
+    { eks: "Regn ut snøtemperaturen med usikkerhet. Bruk (største − minste) : 2.", los: ["Gjennomsnittet: $\\frac{-16,4-15,9-16,2-16,6-15,9}{5}=\\frac{-81,0}{5}=-16,2$ °C.", "Den høyeste målingen er −15,9 °C, og den laveste er −16,6 °C. Forskjellen er 0,7 grader.", "Usikkerheten er $0,7:2=0,35$, som rundes opp til 0,4 grader.", "Svaret skrives **−16,2 ± 0,4 °C**. Temperaturen ligger trolig et sted mellom −16,6 °C og −15,8 °C."] },
+    `### Fra tabell til graf
+
+En tabell viser hva som skjedde hver dag. En graf viser hva som *holder på* å skje. Grete setter ett punkt for hver dag, og da ser hun det med en gang: Punktene stiger.`,
+    { f: kmgraf(), t: "Kilometer per dag, med en trendlinje. Den stiger med 2,4 kilometer for hver dag som går." },
+    `Den blå linja er en **trendlinje**, den rette linja som passer best med alle punktene på en gang. Den går ikke fra punkt til punkt, og den trenger ikke treffe noen av dem. Den skal ha omtrent like mange punkter over seg som under seg.
+
+Her ser vi også hva som var galt med regnestykket til Grete. Gjennomsnittet er 13 kilometer om dagen. Men når tallene vokser hele tiden, er gjennomsnittet av de *første* dagene et dårlig mål på de neste. Fra dag 4 har de gått lenger enn 13 hver eneste dag.`,
+    { eks: "Trendlinja følger formelen: km per dag = 5,8 + 2,4 · dag. Hva sier den om dag 3, og hva sier den om dag 26?", los: ["Dag 3: $5,8+2,4\\cdot 3=13,0$ km. Målingen var 13. Det passer.", "Dag 26: $5,8+2,4\\cdot 26=68,2$ km. På ski med pulk går man 3–4 kilometer i timen. Da måtte de gått i rundt 20 timer.", "Regningen er riktig begge gangene. Men å lese av *mellom* målingene er ganske trygt, mens å forlenge linja langt *utenfor* dem er å gjette med linjal."] },
+    `### Punktet som ikke passer
+
+Lørdag melder isen 17 kilometer. Trendlinja sier 20. Et slikt punkt er et **avvik**. Det er fristende å stryke det, men det skal du aldri gjøre før du vet hvorfor det er der. Er det lest av feil? Kan det måles på nytt? Skjedde det noe? Denne gangen står svaret i meldingen: «Heddas binding røk. To timer til reparasjon.» Da får punktet stå, med en merknad.
+
+Mandag 4. mai kommer et verre avvik. Ragnhilds termometer viser −12 °C klokka 14. Amirs logger, en liten boks som måler av seg selv hver time, viser +6 °C. Den har vist det samme hele ettermiddagen, mellom 5,8 og 6,2 grader.
+
+Målingene fra loggeren ligger tett samlet, så de er **presise**. Men de er ikke **nøyaktige**, for de ligger langt fra den riktige verdien. Boksen er svart og henger på solsiden av pulken. Sola varmer selve boksen, og den måler sin egen temperatur og ikke luftas. Det er en **systematisk feil**: Alle målingene er dratt samme vei. Den blir ikke borte om de måler tusen ganger. Den blir borte når Amir henger boksen i skyggen.`,
+    { regel: "**Tilfeldig feil:** spriker til begge sider. Mål flere ganger og ta gjennomsnittet.\n\n**Systematisk feil:** drar alle målingene samme vei. Finn årsaken, eller kontroller mot et instrument du stoler på.", navn: "To slags feil" },
+    `### To ting som følges ad
+
+Grete ser på tabellen igjen og gjør en oppdagelse. Den kaldeste morgenen gikk de lengst. Den mildeste gikk de kortest. Jo kaldere, jo lenger! Skal hun ønske dem kulde?
+
+At to ting varierer i takt, heter **samvariasjon**. Det beviser ikke at den ene er årsaken til den andre. Spør alltid om det kan finnes en tredje ting bak begge.`,
+    { f: fellesaarsak("Dagene går", "Høyere opp på isen:\nkaldere", "Lettere pulk, vant kropp:\nlenger", "Boksen Dagene går har piler til to andre bokser: høyere opp på isen, kaldere, og lettere pulk og vant kropp, lenger"), t: "Kulda gjør dem ikke raskere. Begge deler henger sammen med hvor lenge de har vært på vei." },
+    `Forklaringen er at hver dag bringer dem høyere opp, og der er det kaldere. Og hver dag spiser og brenner de 1,2 kilo hver, så pulkene blir lettere. Kulda og farten har en **felles årsak**.
+
+### Påstand, belegg, begrunnelse
+
+Et mønster er ikke en forklaring. Når du skal forklare noe med data, trenger du tre deler, og alle tre må være med.`,
+    { regel: "**Påstand:** Hva mener du?\n\n**Belegg:** Hvilke målinger støtter det?\n\n**Begrunnelse:** Hvilken teori forklarer *hvorfor* det blir slik?", navn: "En forklaring i tre deler" },
+    { eks: "Forklar hvorfor de går stadig lenger per dag.", navn: "Mønstersvar: en forklaring med tre deler", los: ["**Påstand:** De går lenger hver dag fordi pulken blir lettere og snøen jevnere.", "**Belegg:** Distansen økte fra 8 til 18 kilometer på fem dager. I den samme tiden ble hver pulk 5 · 1,2 = 6 kilo lettere. Loggen sier at de første kilometerne gikk mellom ishauger.", "**Begrunnelse:** Friksjonen mellom pulk og snø blir mindre når pulken veier mindre. Da må de bruke mindre kraft, og den samme energien rekker lenger.", "**Forbehold:** At kroppen venner seg til arbeidet, kan også ha betydd noe. Dataene kan ikke skille de tre årsakene fra hverandre."] },
+    `### Hvor god er undersøkelsen?
+
+De samme spørsmålene gjelder når du vurderer andres målinger. Ta den kaldeste natta på Fridtjof Nansens ferd over Grønland. 11. september 1888 la han et termometer under hodeputa. Om morgenen hadde spritsøyla krøpet *under* skalaen, som sluttet på −37 °C.`,
+    { f: skala1888(), t: "Hvor kaldt var det egentlig i teltet?" },
+    `Senere regnet meteorologen Henrik Mohn seg fram til at det hadde vært rundt −45 °C ute de kaldeste nettene. Han hadde målinger fra kveldene, og han brukte hvor raskt temperaturen falt til å beregne hvor langt den må ha sunket.
+
+Det tallet er altså ikke en måling. Det er en forlenget trend, laget av en som kunne faget sitt. Det kan godt være riktig. Men det er mindre sikkert enn en avlesning, og en ærlig tekst sier «omtrent» og «beregnet».`,
+    { tenk: "Grete vil skrive i boka: «Turen går bedre enn planlagt.» Hvilke tall trenger hun for å kunne skrive det?", svar: "Hun trenger planen: hvor langt de hadde regnet med å være etter fem dager. Uten noe å sammenligne med er «bedre» bare en følelse." },
+    { gjor: "**Du trenger:** to like kopper, varmt vann fra springen, et termometer, en ullsokk eller et skjerf, to tallerkener til lokk, klokke og papir.\n\n1. Pakk ullstoffet rundt den ene koppen. Skriv ned hva du tror kommer til å skje.\n2. Hell like mye varmt vann i begge, og legg på lokk.\n3. Mål temperaturen i begge koppene hvert femte minutt i en halv time.\n4. Tegn begge målerekkene i samme koordinatsystem.\n\n**Se etter:** Er kurvene rette linjer? Når synker temperaturen raskest? Skriv en forklaring med påstand, belegg og begrunnelse.\n\n**Vurder:** Hva er den største feilkilden, og hvilken vei drar den?\n\n**Sikkerhet:** Bruk vann fra springen, ikke kokende. Brannskader kjøles i 20 minutter med lunkent, rennende vann.", navn: "Forsøk: Kopp med ullgenser" }
+  ], oppg: [
+    { grad: 1, sp: "Hvilke av feilene er tilfeldige, og hvilke er systematiske?\n\na) En vekt viser 0,3 kg når den er tom.\n\nb) Du trykker litt for tidlig og litt for sent på stoppeklokka.\n\nc) Målebåndet har strukket seg.\n\nd) Vinden rister i termometeret når du leser av.", svar: "a og c er systematiske, for de slår ut samme vei hver gang. b og d er tilfeldige." },
+    { grad: 2, sp: "Hedda måler hvilepulsen sin fem morgener på rad: 58, 61, 57, 60 og 59 slag i minuttet. Skriv pulsen med usikkerhet.", svar: "Gjennomsnittet er 295 : 5 = 59. Usikkerheten er (61 − 57) : 2 = 2. Pulsen er 59 ± 2 slag i minuttet." },
+    { grad: 3, sp: "I en by selges det flest paraplyer de ukene det er flest kollisjoner. Forklar sammenhengen, og tegn den med piler.", svar: "Regn er en felles årsak: Regnvær fører til paraplysalg, og regnvær fører til glatte veier og dårlig sikt, som gir kollisjoner. Det går altså to piler fra «regn», og ingen pil mellom paraplyer og kollisjoner." },
+    { grad: 4, sp: "En elev skriver: «Jeg målte temperaturen i skolegården én gang klokka 12, og det var 14 °C. Dermed er skolegården varmere enn før.» Skriv en tilbakemelding der du peker på to svakheter og foreslår hvordan undersøkelsen kan bli bedre.", svar: "For eksempel: Én måling sier ingenting om spredningen, så det trengs flere målinger, gjerne samme klokkeslett over mange dager. Det mangler også noe å sammenligne med. «Varmere enn før» krever målinger fra tidligere år, gjort på samme sted og samme måte. Termometeret må henge i skyggen." },
+    { grad: 5, sp: "Grete har åtte dager med tall. Hun vil vite om de går kortere på dager med motvind. Hvilke data trenger hun, og hvilke andre forhold må hun ta hensyn til når hun sammenligner? Forklar hvorfor det er vanskelig å få et sikkert svar.", svar: "Hun trenger vindretning og vindstyrke for hver dag. Hun må ta hensyn til at de uansett går lenger for hver dag, så hun bør sammenligne med trendlinja og ikke bare med gjennomsnittet. Hun må også vite om føre, stigning, uhell og hvor mange timer de gikk. Det er vanskelig fordi mange ting endrer seg samtidig, og åtte dager er lite. Hun kan ikke gjenta dagene med alt likt unntatt vinden." },
+    { grad: 5, sp: "Lag en påstand om noe du kan undersøke hjemme, for eksempel søvn, skjermtid eller hvor lang tid du bruker til skolen. Skriv hvilket belegg du må samle, hvilken begrunnelse du tror på, og hva som ville fått deg til å endre mening.", svar: "Svaret er godt når påstanden kan måles, når belegget er mange nok målinger til å se spredningen, når begrunnelsen forklarer hvorfor, og når du har skrevet ned et resultat som ville vist at du tok feil." }
+  ] },
+
+  { navn: "Modeller som ser framover", ferd: ["nf9-modeller"], antall: [1, 1, 2, 1, 1], inn: [
+    `«Du bruker feil modell», sa Ragnhild. Hva mente hun?
+
+En **modell** er en forenklet utgave av virkeligheten. Den kan være en ting, en tegning, en formel eller et program. Felles for alle modeller er at noe er tatt bort med vilje. Et kart viser ikke hver stein. Det er ikke en mangel, det er det som gjør kartet nyttig.
+
+Kartet på kjøkkenbordet er altså en modell. Det er tegningen av isen under også, og den lyver på en interessant måte.`,
+    { f: profil(), t: "To modeller av den samme isen. I den øverste er høyden strukket 70 ganger." },
+    `På den øverste tegningen ser isen ut som et fjell. Den er god til å vise *hvor* det går oppover, og hvor det høyeste punktet ligger. Men får du inntrykk av at turen er en klatretur, har modellen lurt deg. I virkeligheten stiger isen i snitt bare rundt fem meter for hver kilometer de går. Den nederste streken er riktig, og nesten ubrukelig til å planlegge med.
+
+Ingen av dem er «den ekte». Vi spør heller hva en modell er god til.`,
+    { regel: "- **Styrken:** Hva viser modellen godt?\n- **Begrensningen:** Hva utelater den, eller viser den feil?\n- **Gyldighetsområdet:** Når kan den brukes, og når slutter den å stemme?", navn: "Tre spørsmål til en modell" },
+    `### Tre modeller, tre svar
+
+En modell kan også **forutsi**. Hvor mange dager bruker de på 554 kilometer? Her er tre modeller som alle bygger på de samme fem målingene:
+
+- **Modell A:** De går 13 kilometer hver dag, som er gjennomsnittet til nå.
+- **Modell B:** De følger trendlinja og går 2,4 kilometer lenger for hver dag.
+- **Modell C:** De går én kilometer lenger for hver dag til de når 27. Så holder de den farten resten av veien.`,
+    { f: tremodeller(), t: "De oransje punktene er målingene. Alle modellene passer med dem. Likevel er svarene dag 43, dag 19 og dag 25." },
+    `Se godt på figuren, for den viser noe viktig. **At en modell passer med det som har skjedd, er ikke nok til å stole på den.** Alle tre passer med de fem første dagene.
+
+Forskjellen ligger i hva vi vet om virkeligheten. Modell A later som om ingenting forandrer seg. Modell B later som om forandringen aldri tar slutt, og da må de på slutten av turen gå mer enn 50 kilometer om dagen. Modell C bygger på noe Ragnhild har erfart på seks tidligere turer: Farten øker mens pulken blir lettere og kroppen venner seg til arbeidet, men et døgn har bare så mange timer man orker å gå.
+
+Modell A og B er gode korte stykker om gangen. Sier vi at trendlinja gjelder én uke fram, er den et brukbart verktøy. Den uken er **gyldighetsområdet** dens.`,
+    { eks: "Brenselet følger en enkel modell: De startet med 16 liter og bruker 0,55 liter om dagen. Lag en formel, finn ut hvor mye som er igjen etter dag 20, og si når modellen slutter å gjelde.", los: ["Etter d dager er det igjen $b=16-0,55\\cdot d$ liter.", "Dag 20: $16-0,55\\cdot 20=16-11=5$ liter.", "Tanken er tom når $0,55\\cdot d=16$, altså $d=16:0,55\\approx 29$ dager.", "Etter dag 29 gir formelen negative tall, og det finnes ikke negativt brensel. Modellen gjelder altså bare fra dag 0 til dag 29. Den forutsetter også at forbruket er likt hver dag, og at ingenting blir sølt."] },
+    `### Moskusene i Kangerlussuaq
+
+Nær stedet der turen startet, går det moskus. De kom ikke dit selv. I 1962 og 1965 ble 27 unge dyr fanget på Nordøst-Grønland og sluppet fri her i vest, der det var mat i massevis og ingen fiender.
+
+Et slikt problem passer for en modell. Si at bestanden **dobler seg hvert fjerde år**. Da blir 27 til 54, til 108, til 216 … I 1990 sier modellen omtrent 2050 dyr. Det året telte forskere fra fly og anslo bestanden til 2600.`,
+    { f: moskusgraf(), t: "Oransje punkter er forskernes tall. Fra 1990 slutter modellen å passe." },
+    `Etter 25 år er altså modellen fortsatt ganske god. Seks år senere bommer den grovt. Den sier nær 6000, men tallet hadde stanset på rundt 3000. Hvorfor?
+
+Fordi noe kom til som ikke var med i modellen. I 1988 åpnet det for jakt, og etter hvert ble det felt omtrent like mange dyr som det ble født. Uten jakt ville noe annet ha satt en grense før eller siden. Et område har mat og plass til et visst antall dyr, og det antallet kalles **bæreevnen**. En dobling kan aldri fortsette for alltid. I 2022 ville modellen vår gitt en halv million moskus.`,
+    { feil: "«Modellen bommet i 1996, så den var feil.»", rett: "Modellen var god i 25 år. Så gikk den ut av gyldighetsområdet sitt. Feilen gjør den som bruker den videre uten å sjekke." },
+    `### Når modellen må byttes
+
+Når målingene ikke lenger passer, må modellen endres. Slik er det med de store modellene i vitenskapen også. Atommodellen er byttet ut flere ganger, og hver gang fordi et forsøk viste noe den gamle ikke kunne forklare.`,
+    { f: F.bilde("modeller", { navn: true, anim: false }), t: "Atomet, slik forskerne har tegnet det i ulike tider." },
+    `Likevel bruker vi fortsatt skallmodellen, som er over hundre år gammel. Den er for enkel til å forklare alt, men den er god nok til mesteparten av kjemien i neste kapittel. Det er et godt valg, så lenge vi vet at det er et valg.`,
+    { gjor: "**Du trenger:** en skjærefjøl, tykk sirup eller honning, en skje, linjal, klokke og noen bøker.\n\n1. Legg fjøla flatt, og ha to spiseskjeer sirup i den ene enden. Strø en stripe kanel eller pepper tvers over sirupen.\n2. Løft enden så fjøla heller. Støtt den med én bok.\n3. Mål hvor langt fronten har kommet hvert tiende sekund i to minutter.\n4. Tegn en graf. Bruk den til å forutsi hvor fronten er etter tre minutter, og sjekk.\n5. Se på krydderstripa. Hvilken form fikk den?\n\n**Tenk etter:** Dette er en modell av en isbre, som også siger under sin egen vekt, og raskest på midten. Hva er modellen god til? Nevn tre ting en bre gjør som sirupen ikke viser.", navn: "Forsøk: En isbre på kjøkkenbenken" }
+  ], oppg: [
+    { grad: 1, sp: "Skriv én ting hver av modellene viser godt, og én ting den ikke viser: en globus, et rutekart for buss, en plastfigur av et skjelett.", svar: "For eksempel: Globusen viser form og plassering av land, men ikke gater. Rutekartet viser hvilken rekkefølge stoppene har, men ikke riktige avstander. Skjelettet viser knoklene, men ikke muskler, og ikke hvordan knokler vokser." },
+    { grad: 2, sp: "Et badekar har 150 liter vann og tømmes med 12 liter i minuttet. Lag en formel for hvor mye som er igjen etter t minutter. Hvor mye er det igjen etter 9 minutter, og når slutter modellen å gjelde?", svar: "V = 150 − 12 · t. Etter 9 minutter: 150 − 108 = 42 liter. Modellen slutter å gjelde når karet er tomt, etter 150 : 12 = 12,5 minutter. (I virkeligheten renner det litt saktere mot slutten.)" },
+    { grad: 3, sp: "Bruk modell C til å fylle ut: Hvor langt går de på dag 6, 7 og 8, og hvor mange kilometer er de kommet til sammen etter dag 8? Sammenlign med kartet i begynnelsen av kapitlet: Har de passert DYE-2, som ligger 182 kilometer fra start?", svar: "Dag 5 var 18 km. Modellen gir 19, 20 og 21 km på dag 6, 7 og 8. Til sammen: 65 + 60 = 125 km. De har ikke passert DYE-2, det er 57 km igjen." },
+    { grad: 4, sp: "En elev mener at tegningen av isen med strukket høyde er «juks» og burde vært forbudt. Skriv et svar der du forklarer når den strukne tegningen er best, når den riktige er best, og hva som må stå under en slik figur.", svar: "For eksempel: Den strukne er best når leseren skal se formen, hvor det går opp og ned, og hvor stedene ligger. Den riktige er best når leseren skal forstå hvor tynn og flat isen er. Under figuren må det stå at høyden er strukket, og helst hvor mange ganger." },
+    { grad: 5, sp: "Moskusmodellen sier dobling hvert fjerde år fra 27 dyr i 1965. Foreslå en bedre modell som også passer etter 1988. Beskriv den med ord eller en regel, og forklar hvilke tall du måtte ha skaffet for å bruke den i dag.", svar: "For eksempel: Bestanden dobler seg hvert fjerde år til den når 3000, og holder seg der. Eller: Neste års bestand er årets bestand pluss kalver minus dyr som dør, og minus dyr som blir skutt. Da trenger du tall på hvor mange som blir født, hvor mange som dør av andre grunner, hvor mange som skytes, og nye tellinger å kontrollere modellen mot." },
+    { grad: 5, sp: "«En modell med flere detaljer er alltid bedre enn en med få.» Drøft påstanden. Bruk minst ett eksempel fra dette kapitlet.", svar: "Flere detaljer kan gi et riktigere bilde, slik moskusmodellen blir bedre når jakta er med. Men hver detalj krever data, og er dataene usikre, blir modellen ikke bedre. En modell med mye i blir også vanskeligere å forstå og kontrollere. Skallmodellen er enkel og likevel god nok til mye. Det beste er en modell som er så enkel som mulig, men tar med det som betyr mest for spørsmålet." }
+  ] },
+
+  { navn: "Programmer som prøver framtida", ferd: ["nf9-programmering"], antall: [1, 1, 2, 1, 1], inn: [
+    `Før Amir reiste, satte han en bærbar datamaskin på kjøkkenbordet til Grete. Den inneholder fire små programmer. «De gjør ingenting du ikke kan gjøre selv», sa han. «De bare blir aldri lei.»
+
+Det er en god beskrivelse. Forskere programmerer for å **samle data**, for å **regne på dem** og for å **simulere**, altså etterligne, det som er for stort, for farlig eller for tregt å prøve på ordentlig.
+
+### Program 1: gjennomsnittet
+
+Programmene er skrevet i Python. En **liste** holder på flere tall, og løkka «for» går gjennom dem ett for ett. Python bruker punktum der vi bruker komma.`,
+    { f: F.kode(["temp = [-16.4, -15.9, -16.2, -16.6, -15.9]", "total = 0", "for t in temp:", "    total = total + t", "snitt = total / len(temp)", "print(snitt)"], { ut: ["-16.2"] }), t: "Fem målinger inn, ett gjennomsnitt ut. len(temp) er antall tall i lista." },
+    `Grete kontrollerte svaret på papir. Det er en god vane. Et program gjør nøyaktig det som står i koden, også når det som står der, er feil. Prøv alltid først med tall du kan regne ut selv.
+
+### Program 2: turen på datamaskinen
+
+Modell C kan skrives som et program. Løkka «while» går om og om igjen *så lenge* det er noe igjen å gå.`,
+    { f: F.kode(["igjen = 489", "fart = 18", "dag = 5", "while igjen > 0:", "    dag = dag + 1", "    if fart < 27:", "        fart = fart + 1", "    igjen = igjen - fart", "print(dag)"], { ut: ["25"] }), t: "Programmet starter etter dag 5 og går én dag for hver runde i løkka." },
+    { eks: "Følg de to første rundene i program 2 for hånd. Hva er verdiene etterpå?", los: ["Før løkka: igjen er 489, fart er 18, dag er 5.", "Runde 1: dag blir 6. Farten er mindre enn 27, så den blir 19. Igjen blir $489-19=470$.", "Runde 2: dag blir 7. Farten blir 20. Igjen blir $470-20=450$.", "Slik fortsetter det til igjen ikke lenger er større enn 0. Da er dag 25, og den verdien blir skrevet ut."] },
+    `### Program 3: storm
+
+Modell C har en svakhet som alle som har vært på isen, ser med en gang. Det finnes ingen dårlige dager i den. I april og mai må ekspedisjoner ofte ligge i ro fordi det blåser for hardt til å gå.
+
+Ingen vet *når* stormen kommer. Men Ragnhild har erfart at det skjer omtrent hver tiende dag. Da kan vi la programmet trekke lodd. randint(1, 10) gir et tilfeldig tall fra 1 til 10, som å kaste en terning med ti sider. Blir tallet 1, er det storm, og de går ingen steder.`,
+    { f: F.kode(["from random import randint", "igjen = 489", "fart = 18", "dag = 5", "while igjen > 0:", "    dag = dag + 1", "    if randint(1, 10) > 1:", "        if fart < 27:", "            fart = fart + 1", "        igjen = igjen - fart", "print(dag)"], { ut: ["28"] }), t: "Bare hvis tallet er større enn 1, går de videre den dagen." },
+    `Kjør programmet en gang til, og svaret kan bli 27. Så 25, så 30. Hvilket svar er det riktige? Ingen av dem alene. Hvert svar er *én mulig* tur.
+
+Derfor kjører vi simuleringen mange ganger og ser på alle svarene under ett. Med en løkke utenpå, «for tur in range(1000):», gikk Gretes datamaskin tusen turer over Grønland på under et sekund.`,
+    { f: soylediagram([["25", 110], ["26", 261], ["27", 239], ["28", 202], ["29", 88], ["30", 65], ["31", 29], ["32", 5], ["33", 1]], { xn: "dag de er framme", yn: "antall turer av 1000", alt: "Søylediagram over 1000 simulerte turer. Flest kommer fram på dag 26 og 27, noen på dag 25 og noen få så sent som dag 33" }), t: "Tusen simulerte turer. 900 av dem er framme mellom dag 25 og dag 29." },
+    `Nå har Grete noe som er mye bedre enn ett tall. Hun kan si: *Trolig rundt dag 27. Ni av ti ganger mellom dag 25 og dag 29. Og i 35 av 1000 turer varer det lenger enn maten.*
+
+Slik lages værmeldingen også. Meteorologene kjører den samme modellen mange ganger med litt ulik start. Er alle kjøringene enige, er varselet sikkert. Spriker de, får du se det som «usikkert».`,
+    { feil: "«Datamaskinen har regnet det ut, så det må stemme.»", rett: "Datamaskinen regner riktig på det du har fortalt den. Er sjansen for storm egentlig 2 av 10, blir alle de tusen turene feil på samme måte." },
+    `### Program 4: vakta
+
+Det siste programmet passer på regelen om 24 timer. Det spør hvor lenge det er siden sist, og velger hva som skal skje. Bare den første grenen som er sann, blir utført.`,
+    { f: F.kode(["import time", "while True:", "    t = timer_siden_sist()", "    if t >= 24:", "        print(\"RING NÅ\")", "    elif t >= 12:", "        print(\"Varsle at det kan bli alvor\")", "    else:", "        print(\"Alt er som det skal\")", "    time.sleep(3600)"]), t: "timer_siden_sist() står for det mottakeren kan fortelle. time.sleep(3600) betyr vent i 3600 sekunder, altså en time." },
+    `Å la en maskin måle med faste mellomrom og ta vare på tallene heter **datalogging**. Amirs svarte boks på pulken gjør det samme med temperaturen. Løkka «while True» går for alltid, og det er det en vakt skal gjøre.`,
+    { gjor: "**Du trenger:** en terning, papir og blyant. Gjerne en datamaskin med Python eller et blokkprogram.\n\n1. De har 489 km igjen. Hvert kast er én dag. En ener betyr storm, 0 km. Alt annet betyr 25 km.\n2. Kast til de er framme. Hvor mange dager tok det?\n3. Gjør det fem ganger. Skriv opp svarene, og finn gjennomsnitt og spredning.\n4. Slå sammen svarene med resten av klassen, og tegn et søylediagram.\n5. Skriv det samme som et program, og la det gå tusen turer.\n\n**Tenk etter:** Hvor stor er sjansen for storm i denne utgaven? Hva skjer med svarene hvis den blir halvert?", navn: "Forsøk: Tusen turer med en terning" }
+  ], oppg: [
+    { grad: 1, sp: "Hva skriver programmet ut?", f: F.kode(["km = [8, 11, 13]", "total = 0", "for k in km:", "    total = total + k", "print(total)"]), svar: "32. Løkka legger sammen 8, 11 og 13." },
+    { grad: 2, sp: "Hvor mange ganger går løkka, og hva skrives ut?", f: F.kode(["brensel = 16", "dag = 0", "while brensel > 14:", "    brensel = brensel - 0.5", "    dag = dag + 1", "print(dag)"]), svar: "Fire ganger: 15,5, 15,0, 14,5 og 14,0. Da er brensel ikke lenger større enn 14. Programmet skriver ut 4." },
+    { grad: 3, sp: "Programmet skal gi gjennomsnittet av fire tall, men det gir feil svar. Finn feilen, forklar hva som skjer, og rett den.", f: F.kode(["tall = [20, 22, 21, 25]", "for t in tall:", "    total = 0", "    total = total + t", "print(total / len(tall))"]), svar: "total = 0 står inne i løkka, så summen blir nullstilt for hvert tall. Til slutt er total bare 25, og programmet skriver ut 6.25. Flytt total = 0 opp over løkka. Da blir summen 88 og svaret 22.0." },
+    { grad: 4, sp: "Et drivhus skal ha mellom 18 og 26 grader. Skriv et program med if, elif og else som leser temperaturen og skriver «Åpne luka», «Slå på varmen» eller «Alt i orden». Forklar hvordan du ville testet det uten å vente på riktig vær.", svar: "For eksempel:\n\nt = les_temperatur()\n\nif t > 26: print(\"Åpne luka\")\n\nelif t < 18: print(\"Slå på varmen\")\n\nelse: print(\"Alt i orden\")\n\nTest det ved å bytte ut den første linja med t = 30, t = 10 og t = 22, og også grensene 18 og 26. Da vet du hva svaret skal bli." },
+    { grad: 5, sp: "Endre program 3 slik at det er dobbelt så stor sjanse for storm. Hvilken linje må endres, og hvordan? Hva tror du skjer med søylediagrammet? Begrunn.", svar: "Linja med randint endres til if randint(1, 10) > 2. Da gir både 1 og 2 storm, altså 2 av 10. Søylene flytter seg mot høyre, fordi turene i snitt tar flere dager. De blir også spredt mer ut, fordi antallet stormdager kan variere mer." },
+    { grad: 5, sp: "Datoen for når isen går på et vann, kan simuleres. Beskriv et program med ord: Hva er startverdien, hva endrer seg for hver runde, hva er tilfeldig, og når stanser løkka? Nevn også én ting programmet ditt ikke tar hensyn til.", svar: "For eksempel: Startverdien er istykkelsen 1. april, som 50 cm. Hver runde er én dag. Dagens temperatur trekkes tilfeldig rundt det som er vanlig for datoen, og isen smelter litt mer jo varmere det er. Løkka stanser når tykkelsen er 0, og programmet skriver ut dagen. Det kan mangle vind, regn, snø på isen eller vann som renner inn fra elver." }
+  ] },
+
+  { navn: "Test deg selv", km: "KM13855 KM13856 KM13860", inn: [
+    `I de andre delene vet du hva oppgavene handler om. Her er de blandet, og du må selv finne ut om det gjelder målinger, modeller eller kode. Ofte er det alle tre.
+
+Til slutt i hvert kapittel lager du en prognose. Den skal være så tydelig at det går an å se om den slo til. «Det går nok bra» er ingen prognose.`,
+    { regel: "1. **Data:** Hvilke tall bygger du på?\n2. **Modell:** Hva regner du med kommer til å skje, og hvorfor?\n3. **Svar:** Gi et tall *og* et intervall. Hvor sikker er du?\n4. **Forbehold:** Hva kan få den til å bomme?", navn: "En prognose i fire ledd" },
+    { les: "Basens bok", av: "Florø, mandag 4. mai", tekst: "Lørdag 17 km, søndag 20, mandag 21. Til sammen 123.\n\nRagnhild spør når jeg tror de er ved DYE-2. Hun har veddet en kopp kaffe med Amir. Jeg får ikke vite hvem som har sagt hva.\n\nJeg har 182 minus 123, det er 59 kilometer igjen. Og så har jeg fire programmer og en blyant." },
+    { eks: "Lag en prognose for når de er framme ved DYE-2.", navn: "Mønstersvar: en kort prognose", los: ["**Data:** Etter dag 8 er det 59 km igjen. De siste tre dagene gikk de 17, 20 og 21 km.", "**Modell:** Farten øker fortsatt, men sakte. Jeg regner med 22, 23 og 24 km de neste dagene.", "**Svar:** Etter dag 9 er det igjen 37 km, og etter dag 10 er det igjen 14 km. De er framme på dag 11, torsdag 7. mai, trolig midt på dagen.", "**Forbehold:** Én dag med storm flytter det til fredag. De kan ikke komme fram før dag 11, for da måtte de gått 30 km begge de neste dagene. Jeg er ganske sikker på dag 11, og nesten helt sikker på dag 11, 12 eller 13."] },
+    `Legg merke til siste punkt. En god prognose sier også hva som *ikke* kan skje. Og den sier «ganske sikker» om noe og «nesten helt sikker» om noe annet, fordi det er forskjell på dem.
+
+### Prognose 1: Når er de framme?
+
+Nå er det din tur. Bruk alt du vet etter dag 8: 123 kilometer er gått, 431 er igjen, og maten rekker til og med dag 30. Når er de framme på østkysten? Skriv svaret med intervall og forbehold. Legg så lappen inn i boka, for den er det første du skal ta fram når du kommer til siste kapittel.`
+  ], oppg: [
+    { grad: 1, sp: "Hva er forskjellen på en spådom og en prognose?", svar: "En prognose bygger på data og en modell som andre kan kontrollere, og den sier hvor sikker den er. En spådom gir ingen begrunnelse." },
+    { grad: 2, sp: "Fire elever måler det samme tauet: 12,4 m, 12,7 m, 12,5 m og 14,6 m. Hva ville du gjort med den siste målingen før du regnet ut gjennomsnittet?", svar: "14,6 er et avvik. Først undersøke det: Er det lest av feil, for eksempel 12,6? Kan eleven måle på nytt? Finner du en feil, retter du den eller tar målingen ut og skriver hvorfor. Du skal ikke bare stryke den." },
+    { grad: 3, sp: "Hva er galt med programmet? Hva skjer når du kjører det?", f: F.kode(["hoyde = 20", "time = 0", "while hoyde > 0:", "    time = time + 1", "print(time)"]), svar: "Høyden endrer seg aldri inne i løkka, så vilkåret er alltid sant. Løkka går i det uendelige, og print blir aldri nådd. Det mangler en linje som gjør høyden mindre, for eksempel hoyde = hoyde - 2.5." },
+    { grad: 3, sp: "Trendlinja sa 20,2 km for dag 6, 22,6 for dag 7 og 25,0 for dag 8. De gikk 17, 20 og 21. Hvor mye bommet linja hver dag? Beskriv mønsteret, og forklar hva det betyr for modell B.", svar: "Den bommet med 3,2 km, 2,6 km og 4,0 km, og alle tre ganger var den for høy. Hadde feilene vært tilfeldige, ville noen vært for høye og andre for lave. Alle på samme side tyder på at farten øker saktere enn før. Modell B er på vei ut av gyldighetsområdet." },
+    { grad: 4, sp: "Skriv prognose 1 med alle fire ledd: Når er de framme på østkysten?", svar: "For eksempel: Data: 431 km igjen etter dag 8, og de går 21 km om dagen nå. Modell: Farten øker med 1 km per dag til 27 og holder seg der. Svar: Uten storm tar det 17 dager til, og de er framme på dag 25. Med én til fire dager storm blir det dag 26 til 29. Forbehold: Mer enn fem dager storm, sykdom eller ødelagt utstyr kan gjøre at maten ikke rekker." },
+    { grad: 5, sp: "Grete må bestemme når hun skal bli urolig. Et program sier at 35 av 1000 turer varer lenger enn 30 dager. Er det en liten eller en stor sjanse? Drøft, og foreslå hva laget bør gjøre med maten allerede nå.", svar: "3,5 prosent er en liten sjanse for noe som er svært alvorlig. Risiko handler om både sannsynlighet og konsekvens. Et billig tiltak nå er å spare en liten del av maten hver dag, for eksempel 5 prosent, slik at den rekker i 31–32 dager. Det koster lite tidlig, men er umulig å rette på sent." },
+    { grad: 5, sp: "Finn en prognose i en avis eller på nettet, om vær, folketall, strømpris eller sport. Vurder den: Hvilke data bygger den på? Sies det noe om usikkerhet? Hva kunne fått den til å bomme?", svar: "Svaret er godt når du skiller mellom data og modell, sier om det er oppgitt et intervall eller bare ett tall, og peker på noe konkret modellen ikke kan ha tatt med." }
+  ] }
+  ],
+  sam: ["Gjennomsnittet jevner ut tilfeldige feil. Spredningen viser hvor sikkert resultatet er. Systematiske feil drar alle målinger samme vei.", "En trendlinje passer best med alle punktene. Mellom punktene er den ganske trygg, langt utenfor er den usikker.", "Samvariasjon er ikke årsak. Let etter en felles årsak.", "En forklaring har påstand, belegg og begrunnelse.", "En modell er forenklet med vilje. Si hva som er styrken, begrensningen og gyldighetsområdet.", "Et program gjør nøyaktig det som står i koden. Test det med tall du kan regne ut selv.", "Er noe tilfeldig, kjøres simuleringen mange ganger. Se på gjennomsnitt og spredning.", "En prognose har data, modell, svar med intervall og forbehold."]
+}
+]);
+}

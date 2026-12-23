@@ -68,7 +68,7 @@ BOKER["matte-8"].mer = [...(BOKER["matte-8"].mer || []), () => [
       O(5, D`Hva er siste siffer i $2^{50}$? Skriv ned siste siffer i de første potensene av 2, og let etter et mønster.`, D`Siste siffer går i ring: 2, 4, 8, 6, 2, 4, 8, 6 … Mønsteret gjentar seg for hver fjerde potens. 50 delt på 4 gir 12 hele runder og 2 til overs, så siste siffer er det samme som i $2^2$, altså 4.`)
     ] },
 /* ---------------------------------------------------------------- 2B */
-  { navn: "Potensreglene", ferd: ["m8-potenser"], antall: [1, 1, 1, 0, 1], inn: [
+  { navn: "Potensreglene", ferd: ["m8-potenser"], antall: [0, 1, 1, 0, 0], inn: [
       D`Hva er $5^2\cdot 5^3$? Du kan regne ut $25\cdot 125$. Eller du kan telle femmere. Alle reglene i dette avsnittet kommer av å telle faktorer, og glemmer du en regel, kan du lage den på nytt på ti sekunder.`,
       { f: F.steg([[D`5^2\cdot 5^3`, "to femmere ganger tre femmere"], [D`=(5\cdot 5)\cdot(5\cdot 5\cdot 5)`, "skriv dem ut og tell: det er fem"], [D`=5^{2+3}=5^5`, "eksponentene legges sammen"]]) },
       D`Når vi deler, forsvinner faktorer. En femmer i telleren og en i nevneren blir til 1, og kan strykes:`,

@@ -62,7 +62,7 @@ BOKER["matte-8"].mer = [...(BOKER["matte-8"].mer || []), () => [
       O(5, D`To spillere kaster hver sin terning. A vinner hvis produktet blir et partall, B hvis det blir et oddetall. Er spillet rettferdig? Endre reglene så det blir det, og begrunn at det virker.`, D`Produktet er odde bare når begge er odde: $3\cdot 3=9$ av 36. A vinner i 75 % av tilfellene. Rettferdig blir det for eksempel hvis de bruker *summen*: 18 av 36 er partall. Eller B kan få tre poeng når B vinner, og A ett.`)
     ] },
 /* ---------------------------------------------------------------- 12B */
-  { navn: "Statistikk", ferd: ["m8-statistikk"], antall: [1, 0, 1, 0, 1], inn: [
+  { navn: "Statistikk", ferd: ["m8-statistikk"], antall: [1, 0, 1, 0, 0], inn: [
       D`Hver kveld teller Jonatan hvor mange som er innom hallen. Her er ti kvelder på rad:
 
       34, 41, 38, 36, 118, 40, 37, 39, 41, 36

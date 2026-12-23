@@ -48,7 +48,7 @@ return [
   ] },
 
   { navn: "Overgangene", km: "KM14624", inn: [
-    `«Han ville ha begravelse uten prest», sa Unni. «Bestemor spurte hvem som da skulle sørge for at han kom dit han skulle. Pappa sa at han skulle på Haugmyr kirkegård, og at det var begravelsesbyrået som kjørte.»
+    `«Han ville ha begravelse uten prest», sa Unni. «Tanta mi spurte hvem som da skulle sørge for at han kom dit han skulle. Pappa sa at han skulle på Haugmyr kirkegård, og at det var begravelsesbyrået som kjørte.»
 
     Mennesker har alltid markert de store overgangene: at noen blir født, blir voksen, finner en å leve med, og dør. Religionene har ritualer for dem. Hva gjør man når man ikke vil love noe til en gud man ikke tror på?
 
@@ -66,7 +66,7 @@ return [
     For mange humanister er det selve poenget. *Fordi* livet tar slutt, er det verdifullt mens det varer. Og noe blir igjen: det du har lært andre, det du har gjort for dem, og alt som er litt annerledes fordi du var der.`,
     { feil: "Noen tror at en humanistisk seremoni er en religiøs seremoni der Gud er strøket.", rett: "Da hadde det blitt hull i den. Humanistiske seremonier har sitt eget innhold: menneskelivet, ansvaret, musikk, dikt og taler om den det gjelder. Mange kjennetegn er likevel felles, som pene klær, gjester, faste ord og kake." },
     { eks: "Er en humanistisk gravferd et *ritual*?", los: ["**Hva ordet betyr:** Fra 8. trinn: en handling som gjøres på en bestemt måte og har en betydning.", "**Passer det?** Den har en fast oppbygning, foregår på et bestemt sted og betyr mer enn det praktiske. Kista kunne vært gravd ned uten et ord.", "**Svar:** Ja, det er et ritual, men ikke et *religiøst* ritual. Ritualer finnes også utenfor religionene."] },
-    { visste: `En undersøkelse av hva folk vil ha spilt i sin egen begravelse, ville sannsynligvis fortalt mer om dem enn mange av svarene i et livssynsskjema. Salmer blir sunget i gravferder for folk som ikke trodde, og popsanger blir spilt for folk som gjorde det.` }
+    { visste: `Mange humanistorganisasjoner bruker det samme symbolet. Det heter *Happy Human* og ble tegnet av Dennis Barrington til en konkurranse i 1965. H-en i ordet humanist er blitt til et menneske med armene i været.` }
   ], oppg: [
     { grad: 1, sp: "Hvilke fire overganger har Human-Etisk Forbund seremonier for?", svar: "Fødsel (navnefest), ungdomstid (konfirmasjon), samliv (vigsel) og død (gravferd)." },
     { grad: 2, sp: "Hva er *likt* i en kirkelig og en humanistisk konfirmasjon, og hva er den viktigste forskjellen?", svar: "Likt: Begge markerer at man er på vei til å bli voksen, begge har undervisning, en seremoni, familie og fest. Forskjellen er at den kirkelige bygger på kristen tro med lære om troen og forbønn, mens den humanistiske bygger på et livssyn uten gud, med blant annet etikk og kritisk tenkning." },
@@ -78,7 +78,7 @@ return [
   { navn: "Biblioteket i tredje time", ferd: ["kr9-livssyn"], km: "KM14624 KM14616", inn: [
     `Unni gikk på Haugmyr fra 1984 til 1987. Hver onsdag i tredje time hadde klassen kristendom. Da gikk hun på biblioteket.
 
-    «Det var fritaket mitt», sa hun. «Resten av klassen lærte hvem Jesus var. Jeg lærte hvordan man legger patience. I andre klasse kom Aud ned og satte seg. Hun hadde fått en vikar til å se film med de andre. Hun sa: ‘Det er jo du som burde vært der. Du har noe å spørre om.’»
+    «Det var fritaket mitt», sa hun. «Resten av klassen lærte hvem Jesus var. Jeg lærte hvordan man legger patience. Da jeg gikk i åttende, kom Aud ned og satte seg. Hun hadde fått en vikar til å se film med de andre. Hun sa: ‘Det er jo du som burde vært der. Du har noe å spørre om.’»
 
     ### Faget som ble dømt
     I over to hundre år var kristendomsfaget opplæring i den kristne troen. De som ikke ville ha det, kunne slippe, og fra 1970-årene fantes det på mange skoler et eget livssynsfag i stedet. I 1997 ble alt samlet i ett fag for alle: *kristendomskunnskap med religions- og livssynsorientering*, KRL. Tanken var at elevene skulle lære om hverandre i samme rom. Men man kunne ikke lenger få helt fritak, og faget inneholdt også bønner og salmer.
@@ -127,7 +127,7 @@ return [
 
     Vil du vite hva humanister flest mener, må du derfor ha en kilde til: for eksempel Amsterdam-erklæringen, som mange er blitt enige om, eller en undersøkelse der mange har svart. Og vil du vite om det de sier, stemmer med det de gjør, må du se på noe helt annet: hva de bruker tid og penger på, og hvordan de behandler folk. En god besvarelse bruker gjerne én kilde av hvert slag og sier hva hver av dem kan brukes til.
 
-    Merk deg også hva brevet *ikke* sier. Kåre skriver ikke at de som tror på Gud, tar feil. Han skriver at han ville hatt lampen tent. Det går an å være tydelig på hva man selv mener, og nysgjerrig på andre, i det samme avsnittet.`,
+    Merk deg også hva brevet *ikke* sier. Kåre skriver ikke at de som tror på Gud, tar feil. Han skriver at han ville hatt lampen tent. Det går an å være tydelig på hva man selv mener, og nysgjerrig på andre, i det samme avsnittet. Prøv å legge merke til hvordan han gjør det når du svarer på oppgavene.`,
     { tab: [["Kilde", "Viser deg", "Viser deg ikke"], ["Kåres brev", "Hvordan livssynet kjennes for én", "Hva humanister flest mener"], ["Amsterdam-erklæringen", "Hva mange er enige om", "Hvordan folk lever"], ["Medlemstall fra SSB", "Hvor mange som er med", "Hvorfor de er med"]], t: "Tre kilder til det samme livssynet" }
   ], oppg: [
     { grad: 1, sp: "Rett eller galt? a) En ateist er alltid humanist. b) Human-Etisk Forbund ble stiftet i 1956. c) Eksistensialister mener at livet har en ferdig mening vi må finne. d) Arne Næss mente at naturen har verdi i seg selv.", svar: "a) galt b) rett c) galt (de mener at vi skaper meningen selv) d) rett" },

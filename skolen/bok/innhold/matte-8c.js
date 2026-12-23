@@ -19,7 +19,7 @@ BOKER["matte-8"].mer = [...(BOKER["matte-8"].mer || []), () => [
     For å svare må de kunne legge sammen brøker med fire ulike nevnere, og da lønner det seg å vite hva tallene er bygget av.`],
   del: [
 /* ---------------------------------------------------------------- 3A */
-  { navn: "Primtallsfaktorisering", ferd: ["m8-primfaktor"], antall: [1, 1, 1, 1, 0], inn: [
+  { navn: "Primtallsfaktorisering", ferd: ["m8-primfaktor"], antall: [1, 1, 1, 0, 0], inn: [
       D`Tolv stoler kan stå i rader på flere måter: $3\cdot 4$, $2\cdot 6$ eller $1\cdot 12$. Med sju stoler finnes bare én lang rad. Tall som ganges sammen, heter **faktorer**. 12 har faktorene 1, 2, 3, 4, 6 og 12, mens 7 bare har 1 og 7.
 
       Et tall som har **nøyaktig to** faktorer, 1 og seg selv, er et **primtall**. De første er 2, 3, 5, 7, 11, 13, 17 og 19. Tallet 1 er ikke med, for det har bare én faktor. Tall med flere enn to faktorer kalles sammensatte.`,
@@ -112,7 +112,7 @@ BOKER["matte-8"].mer = [...(BOKER["matte-8"].mer || []), () => [
       O(5, D`Kikader av noen arter kommer opp av bakken bare hvert 13. eller hvert 17. år. Tenk deg en fiende som har gode år hvert 4. år. Hvor ofte faller de gode årene sammen med kikadeår på 12, 13 og 17 år? Hvorfor kan primtall være lurt for kikadene?`, D`12 og 4: hvert 12. år, altså hver eneste gang. 13 og 4: hvert 52. år. 17 og 4: hvert 68. år. Et primtall har ingen felles faktor med kortere rytmer, så mfm blir så stor som mulig. (Forskere har foreslått dette som forklaring, men det er ikke bevist.)`)
     ] },
 /* ---------------------------------------------------------------- 3C */
-  { navn: "Regne med brøk", ferd: ["m8-brok"], antall: [1, 1, 1, 1, 0], inn: [
+  { navn: "Regne med brøk", ferd: ["m8-brok"], antall: [1, 0, 1, 1, 0], inn: [
       D`Nå kan vi svare Jonatan. Planen til Runa er $\frac{1}{3}+\frac{1}{4}+\frac{1}{6}+\frac{1}{8}$ av gulvet. En tredel og en firedel kan ikke telles sammen direkte, for delene er ulike i størrelse. Det er som å legge sammen 3 euro og 4 kroner og få 7 av noe.
 
       Vi må dele gulvet i biter som passer for alle. Tallet må være i gangetabellen til 3, 4, 6 og 8. mfm av dem er 24.`,

@@ -18,7 +18,7 @@ BOKER["matte-8"].mer = [...(BOKER["matte-8"].mer || []), () => [
     Hun tar feil. Men for å oppdage det trenger hun litt geometri.`],
   del: [
 /* ---------------------------------------------------------------- 11A */
-  { navn: "Vinkler og trekanter", ferd: ["m8-vinkler"], antall: [1, 1, 0, 1, 1], inn: [
+  { navn: "Vinkler og trekanter", ferd: ["m8-vinkler"], antall: [1, 1, 0, 1, 0], inn: [
       D`En hel runde er 360°, en halv runde 180° og en rett vinkel 90°. Med de tre tallene og noen få regler kan du regne ut mange vinkler du ikke har målt.
 
       ### Når linjer krysser hverandre
