@@ -6,7 +6,7 @@ const regn = (n, w, h, f = "#8fb0cf") => [...Array(n)].map((_, i) => `<path d="M
 const krone = (x, y) => P(`M${x - 30} ${y}L${x - 36} ${y - 34}L${x - 14} ${y - 18}L${x} ${y - 42}L${x + 14} ${y - 18}L${x + 36} ${y - 34}L${x + 30} ${y}Z`, "#f3b321", 2.8);
 const geit = () => P("M-34 -30C-36 -56 30 -58 38 -34L36 -26H-30Z", "#efe7da") + [-26, -14, 20, 30].map(x => R(x, -28, 8, 28, "#efe7da", 2, 2.4)).join("") + P("M36 -40L48 -64C56 -72 72 -64 70 -54L60 -44Z", "#efe7da") + P("M54 -66C50 -84 42 -88 36 -88M60 -68C60 -84 54 -92 48 -94", "none", 4) + C(60, -58, 2.6, S, 0) + P("M58 -44v14", "none", 4) + P("M-34 -46l-10 -10", "none", 5) + C(46, -38, 6, "#f3b321", 2.2);
 // Fjellet: fortellingen som en kurve. t: [start, spenning, verre, topp, slutt] med tekst under
-const fjell = (ord, { h = 400, tom = false } = {}) => { const p = [[110, h - 100], [310, h - 160], [500, h - 226], [690, 74], [890, h - 120]]; return fig(1000, h, R(-5, -5, 1010, h + 10, "#eaf4fa", 0, 0) + `<path d="M20 ${h - 60}C120 ${h - 84} 200 ${h - 110} 310 ${h - 134}C420 ${h - 150} 460 ${h - 180} 520 ${h - 220}C600 ${h - 270} 640 96 690 90C750 96 800 ${h - 160} 890 ${h - 96}C940 ${h - 74} 970 ${h - 66} 1010 ${h - 62}V${h + 10}H-10V${h - 56}Z" fill="#a9c79a" stroke="${S}" stroke-width="3"/>` + P("M648 142C664 110 678 92 690 90C704 92 722 112 738 142C722 132 712 148 698 134C684 150 668 130 648 142Z", "#fff", 2.4) + p.map(([x, y], i) => C(x, y + (i === 3 ? -2 : 16), 22, [YF, GF, LF4, RF, NF][i], 3) + TX(x, y + (i === 3 ? 8 : 26), String(i + 1), { s: 28 })).join("") + ord.map((t, i) => { const [x, y] = p[i], l = brekk(t, 200, 25); return (tom ? "" : l.map((q, j) => TX(i === 3 ? 690 : x, i === 3 ? 190 + j * 32 : y + 66 + j * 30 > h - 14 ? y - 24 - (l.length - 1 - j) * 30 : y - 24 - (l.length - 1 - j) * 30, q, { s: 25 })).join("")); }).join(""), "Fortellingen som et fjell: " + ord.join(", ")); };
+const fjell = (ord, { h = 400, tom = false } = {}) => { const p = [[110, h - 100], [310, h - 160], [500, h - 226], [690, 74], [890, h - 120]]; return fig(1000, h, R(-5, -5, 1010, h + 10, "#eaf4fa", 0, 0) + `<path d="M20 ${h - 60}C120 ${h - 84} 200 ${h - 110} 310 ${h - 134}C420 ${h - 150} 460 ${h - 180} 520 ${h - 220}C600 ${h - 270} 640 96 690 90C750 96 800 ${h - 160} 890 ${h - 96}C940 ${h - 74} 970 ${h - 66} 1010 ${h - 62}V${h + 10}H-10V${h - 56}Z" fill="#a9c79a" stroke="${S}" stroke-width="3"/>` + P("M648 142C664 110 678 92 690 90C704 92 722 112 738 142C722 132 712 148 698 134C684 150 668 130 648 142Z", "#fff", 2.4) + p.map(([x, y], i) => C(x, y + (i === 3 ? -2 : 16), 22, [YF, GF, LF4, RF, NF][i], 3) + TX(x, y + (i === 3 ? 8 : 26), String(i + 1), { s: 28 })).join("") + ord.map((t, i) => { const [x, y] = p[i], l = brekk(t, [200, 200, 200, 140, 150][i], 25); return (tom ? "" : l.map((q, j) => TX(i === 3 ? 690 : i === 4 ? 908 : x, i === 3 ? 186 + j * 30 : y + 66 + j * 30 > h - 14 ? y - 24 - (l.length - 1 - j) * 30 : y - 24 - (l.length - 1 - j) * 30, q, { s: 25 })).join("")); }).join(""), "Fortellingen som et fjell: " + ord.join(", ")); };
 Object.assign(BOKER["norsk-4"].v, { buss, regn, krone, geit, fjell });
 
 BOKER["norsk-4"].mer = [...(BOKER["norsk-4"].mer || []), () => [
@@ -39,7 +39,8 @@ Slik blir *Kveldssendinga* til. Klokka åtte, hver fredag. Ingen nyheter. Bare f
   del: [
     { navn: "Endestasjonen", ferd: ["l4-fortelling"], antall: [0, 0, 0, 0, 0], inn: [
       "Den første kvelden leser Omar en **novelle**. Det er en kort fortelling om noe som kunne ha hendt. Som regel handler den om få personer og kort tid. Les den i ett strekk første gang.",
-      { les: "Endestasjonen", av: "Novelle", f: fig(1000, 300, R(4, 4, 992, 292, "#5b6f8c", 18, 0) + R(4, 236, 992, 60, "#8f8a7e", 0, 0) + G(430, 256, 1.2, buss(G(-190, -84, .56, hode({ ...{ hud: "#8a5a3c", haar: "#1d1614", fris: "krøll" } }, { munn: "lukket" })) + G(196, -88, .56, hode({ hud: "#b98256", haar: "#2a211c", fris: "hale", voksen: true }, { munn: "smil", se: -5 })))) + R(860, 90, 12, 150, "#3a3f4e", 2) + C(866, 84, 22, "#ffe08a", 3) + regn(34, 990, 230), "En buss på en grusplass i regnet. En gutt sitter helt bakerst, sjåføren foran."), tekst: `Bussen luktet våt hund, enda det ikke var noen hund der.
+      { f: fig(1000, 300, R(4, 4, 992, 292, "#5b6f8c", 18, 0) + R(4, 236, 992, 60, "#8f8a7e", 0, 0) + G(430, 256, 1.2, buss(G(-190, -84, .56, hode({ ...{ hud: "#8a5a3c", haar: "#1d1614", fris: "krøll" } }, { munn: "lukket" })) + G(196, -88, .56, hode({ hud: "#b98256", haar: "#2a211c", fris: "hale", voksen: true }, { munn: "smil", se: -5 })))) + R(860, 90, 12, 150, "#3a3f4e", 2) + C(866, 84, 22, "#ffe08a", 3) + regn(34, 990, 230), "En buss på en grusplass i regnet. En gutt sitter helt bakerst, sjåføren foran.") },
+      { les: "Endestasjonen", av: "Novelle", tekst: `Bussen luktet våt hund, enda det ikke var noen hund der.
 
 Yusuf hadde valgt setet helt bakerst, over hjulet, der det var varmt. Han la pannen mot ruta og kjente at den skalv. Han telte på samme måte som de tre andre dagene: kirka, butikken med de grønne stolene, rundkjøringen. Fire stopp til. Så var det hans.
 
@@ -156,7 +157,7 @@ Da Isak skulle hjem, fikk han med seg et godt råd: Når han så en skarv fly mo
       O(4, "Hvorfor mistet kongen stemmen, tror du? Finn setningen som forklarer det, og si det med egne ord.", "«Den hadde sittet fast hele tida, bak alt det han ikke hadde sagt.» For eksempel: Han holdt inne med alt som var sant og viktig, og til slutt var det ikke plass til flere ord.", { linjer: 3 }),
       O(5, "Lag et sagn om et sted du kjenner: en stein, en bru eller et rart tre. Fortell det muntlig for noen, som om det er sant. Hva må du ha med for at de skal tro på det?", "For eksempel et navn, et årstall og noe som fortsatt er der: «Ser du sprekken i brua? Den kom natta til 3. oktober i 1887, da …»", { linjer: 5 })
     ] },
-    { navn: "Dyr som ligner på folk", ferd: ["l4-fabel"], antall: [1, 0, 0, 0, 0], inn: [
+    { navn: "Dyr som ligner på folk", ferd: ["l4-fabel"], antall: [0, 0, 0, 0, 0], inn: [
       { les: "Skarven og måsen", av: "Fabel", f: fig(1000, 270, R(4, 4, 992, 262, "#d3ecf7", 18, 0) + R(4, 190, 992, 76, SJO, 0, 0) + P("M330 230C340 180 420 168 520 172C640 166 700 184 716 230Z", "#8d8f86", 3) + G(440, 176, .98, skarv()) + G(620, 172, 1.25, maake({ s: -1 })) + [[400, 206], [470, 214], [500, 200]].map(([x, y]) => `<path d="M${x} ${y}v8" stroke="#3f74c8" stroke-width="4" stroke-linecap="round"/>`).join(""), "Skarven tørker vingene på et skjær, og måsen ser på"), tekst: `Skarven hadde dykket hele morgenen. Nå satt den på skjæret med vingene ut og dryppet.
 
 «Se på deg», sa måsen. «Våt som en klut. Jeg er helt tørr.»
@@ -177,12 +178,13 @@ Det ble stille på skjæret. Så hørte de begge at det rumlet i måsen.` },
       { feil: "Moralen er: «Måser bør lære å dykke.»", rett: "Da handler den bare om måser. Moralen skal passe for **alle**, også for deg på mandag." },
       { regel: "1. Velg en **egenskap** som kan bli for mye av det gode: grådig, sjalu, utålmodig, skrytete.\n2. Finn et **dyr** som passer, og et som er motsatt.\n3. La dem **møtes**, og la egenskapen lage trøbbel.\n4. Stopp når det går galt. **Moralen** kan stå til slutt, eller leseren kan finne den selv.", navn: "Slik lager du en fabel" }
     ], oppg: [
+      O(1, "Skarven eller måsen?\n\na) Hvem skryter?\n\nb) Hvem svarer bare «ja»?\n\nc) Hvem er sulten til slutt? Hvordan vet du det?", "a) måsen, b) skarven, c) måsen, for det rumler i den"),
       O(2, "Hvilken egenskap passer til dyrene slik de ofte er i fabler? *lur, treg, stolt, flittig*\n\na) maur\n\nb) rev\n\nc) påfugl\n\nd) skilpadde", "a) flittig, b) lur, c) stolt, d) treg"),
       O(3, "Les fabelen, og skriv moralen: *Haren hadde sju venner. Den fortalte alle at de var bestevennen. Så hadde den bursdag, og alle sju kom for å sitte ved siden av den.*", "For eksempel: Si ikke det samme til alle bare for å bli likt. Eller: Den som lover alt til alle, får det trangt.", { linjer: 2 }),
       O(4, "Skriv din egen fabel med oppskriften over. Den skal ha minst fire replikker.", "Sjekk: Har hvert dyr én tydelig egenskap? Snakker dyrene med hverandre? Passer moralen for mennesker?", { linjer: 8 }),
       O(5, "Er skarven bare flink og måsen bare dum? Skriv en fortsettelse der **måsen** får rett i noe viktig. Hva blir moralen da?", "For eksempel: Neste dag sov skarven med våte vinger, og reven kom. Det var måsen som skrek så høyt at skarven våknet. Moral: Den som bråker, kan også være en god venn.", { linjer: 6 })
     ] },
-    { navn: "Radiobølger på kjøkkenet", ferd: ["l4-dikt"], antall: [0, 1, 0, 0, 0], inn: [
+    { navn: "Radiobølger på kjøkkenet", ferd: ["l4-dikt"], antall: [0, 0, 0, 0, 0], inn: [
       "Tredje kvelden er det dikt. Omar leser dem **to ganger** hver. «Første gang er for ørene», sier han. «Andre gang er for hodet.»",
       { les: "Radiobølger", av: "Mira", dikt: true, tekst: `Du ser dem ikke.
 De går gjennom veggen
@@ -198,7 +200,7 @@ Slå dem av, hvis du vil.
 De blir ikke sinte.
 De bare går videre
 og leter etter noen andre.` },
-      { les: "Direktøren", av: "Leo", dikt: true, f: fig(300, 260, R(4, 4, 292, 252, "#f7c9a0", 18, 0) + C(210, 150, 46, "#f08a5c", 0) + `<path d="M150 256V150" stroke="#3a3f4e" stroke-width="10"/>` + G(150, 152, 1, skarv()), "Skarven på masta i solnedgang", 300), tekst: `Øverst på masta, med frakken på vid,
+      { les: "Direktøren", av: "Leo", dikt: true, f: fig(300, 260, R(4, 4, 292, 252, "#f7c9a0", 18, 0) + C(210, 150, 46, "#f08a5c", 0) + `<path d="M150 256V150" stroke="#3a3f4e" stroke-width="10"/>` + G(150, 152, 1, skarv()), "Skarven på masta i solnedgang", 300), tekst: `Øverst på masta, med frakken så vid,
 sitter en herre med all verdens tid.
 Han eier en stolpe, et skjær og litt vær,
 og drypper på alle som står for nær.
@@ -223,6 +225,7 @@ og Selma har spist noe Kåre skulle berge.
       { feil: "«Et dikt må rime.»", rett: "Rim er morsomt, men det er ikke rimet som gjør det til et dikt. Dårlige rim kan ødelegge: Den som skriver «Jeg så en hval, og den var sval» tenkte mer på rimet enn på hvalen." }
     ], oppg: [
       O(1, "Hvilket ord rimer?\n\na) skjær: *skjul, bær, sjø*\n\nb) masta: *måse, kasta, natta*", "a) bær, b) kasta"),
+      O(2, "Se på diktet «Radiobølger».\n\na) Hvor mange strofer har det?\n\nb) I hvilket rom er bølgene i den tredje strofen?\n\nc) Hvilket dyr har de gått gjennom?", "a) fire, b) på kjøkkenet, c) ei ku"),
       O(3, "Er det sammenligning eller besjeling?\n\na) Vinden sang i masta.\n\nb) Havet var som et speil.\n\nc) Klokka gjespet og slo ni.", "a) besjeling, b) sammenligning, c) besjeling"),
       O(4, "Lag et dikt om noe usynlig: *vinden, en lukt, natta* eller *en lyd*. Det trenger ikke å rime. Bruk minst én besjeling, og prøv å stryke hvert ord du ikke trenger.", "For eksempel: Lukten av brød / kom ned trappa på strømpelesten / og satte seg / på fanget mitt.", { linjer: 6 }),
       O(5, "Lær et dikt eller en sang utenat, og framfør det. Prøv det på to måter: først stille og sakte, så som om det var farlig. Hva skjedde med meningen?", "Svaret er ditt eget. Legg merke til hvor du trekker pusten, og hvilke ord du legger trykk på. Det samme diktet kan bli både trist og morsomt.")
@@ -309,7 +312,7 @@ og Selma har spist noe Kåre skulle berge.
       O(3, "Skriv sceneanvisninger til de to replikkene, så de betyr hver sin ting.\n\na) (…) Så fin gave.\n\nb) (…) Så fin gave.", "For eksempel: a) (hopper av glede) b) (ser ned i esken og sukker)", { linjer: 2 }),
       O(5, "Skriv en kort scene med to roller som sitter fast et annet sted: i et pariserhjul, i et telt eller på toalettet på skolen. Den ene later som noe. Skriv minst åtte replikker, tre lyder og to parenteser om stemmen.", "Sjekk: Kan noen som ikke ser noe, forstå hva som skjer? Merker vi hva personen egentlig føler?", { linjer: 9 })
     ] },
-    { navn: "Fra idé til ferdig fortelling", ferd: ["s4-fortelling"], antall: [0, 1, 1, 0, 1], inn: [
+    { navn: "Fra idé til ferdig fortelling", ferd: ["s4-fortelling"], antall: [0, 1, 1, 0, 0], inn: [
       "Nå er det din tur. Radio Skarv trenger en fortelling til. Du skal få se hvordan Omar gjorde det, også det som ikke ble bra.",
       "### 1. Ideen\nEn idé trenger ikke å være stor. Spør: *Hva om …?* Hva om en låst dør sto åpen? Hva om noen sendte deg feil brev? Omar tenkte: *Hva om lyset i kjelleren gikk?*",
       "### 2. Planen\nTenk på fortellingen som et fjell. Den begynner rolig, blir brattere, når toppen og går ned igjen.",
@@ -328,7 +331,7 @@ Han holdt pusten. Der nede, mellom syltetøyglassene, lyste to grønne prikker. 
 
 – Mjau, sa mørket.` },
       { eks: "Hva gjorde Omar?", los: ["**Han begynte midt i.** «Det var en gutt som het Ali» er borte. Vi er i trappa med en gang.", "**Han viste i stedet for å si.** «Han var redd» ble til *Han holdt pusten* og *Stemmen ble tynn som tråd*.", "**Han brukte korte linjer på toppen.** «Noe knirket tilbake.» Det står helt alene, og da stopper vi også.", "**Han sluttet i tide.** Vaflene er borte. Den siste linja er den morsomste, og etter den trenger vi ingenting."] },
-      { regel: "**Les over tre ganger, én ting om gangen:**\n1. *Handlingen:* Henger det sammen? Er det noe leseren ikke skjønner?\n2. *Språket:* Begynner setningene ulikt? Er det for mange «så»?\n3. *Skrivemåten:* Bruk de fem rettingene fra kapittel 2." },
+      { regel: "**Les over tre ganger, én ting om gangen:**\n1. *Handlingen:* Henger det sammen? Er det noe leseren ikke skjønner?\n2. *Språket:* Begynner setningene ulikt? Er det for mange «så»?\n3. *Skrivemåten:* Bruk de fem rundene fra kapittel 2." },
       { feil: "«Jeg er ferdig når jeg har skrevet siste setning.»", rett: "Da er du ferdig med **utkastet**. Forfattere skriver om mange ganger. Legg teksten bort til i morgen, og les den høyt. Der du snubler, er det noe å rette." },
       { gjor: "Skriv fortellingen din, og send den inn. Den skal ha noe som går galt, minst én replikk og en topp. Den trenger ikke å være lang. «Katten i kjelleren» har færre enn femti ord.", navn: "Send inn til Radio Skarv" },
       "*Den siste kveldssendinga avslutter Omar med en fortelling fra postkassa. Den er skrevet med blyant. Det står ikke noe navn. Da han er ferdig, er det ingen som sier noe på en stund.*\n\n*«Den som har skrevet den der», sier Mira, «burde ha jobb her.»*"
@@ -339,7 +342,8 @@ Han holdt pusten. Der nede, mellom syltetøyglassene, lyste to grønne prikker. 
       O(5, "Bytt tekst med noen. Gi to stjerner og et spørsmål. Skriv om teksten din etter det du fikk vite, og forklar hva du endret og hvorfor.", "Svaret er ditt eget. God respons handler om teksten og ikke om personen, og den peker på ett bestemt sted.", { linjer: 6 })
     ] }
   ],
-  sam: ["**Handling** er det som skjer. **Tema** er det teksten egentlig handler om.", "**Novelle:** kort, få personer, kunne ha hendt. **Eventyr:** det var en gang, tretall og magi. **Sagn:** har et ekte sted. **Fabel:** dyr som ligner på folk, og en moral.", "**Dikt:** Les dem to ganger. Se etter sammenligning (som …) og besjeling (ting som gjør som mennesker).", "**Hørespill:** roller, replikker og sceneanvisninger i parentes. Stemme og lyd må vise alt.", "**Fortelling:** idé, plan, utkast, respons og retting. Begynn midt i, og vis i stedet for å si."]
+  sam: ["**Handling** er det som skjer. **Tema** er det teksten egentlig handler om.", "**Novelle:** kort, få personer, kunne ha hendt. **Eventyr:** det var en gang, tretall og magi. **Sagn:** har et ekte sted. **Fabel:** dyr som ligner på folk, og en moral.", "**Dikt:** Les dem to ganger. Se etter sammenligning (som …) og besjeling (ting som gjør som mennesker).", "**Hørespill:** roller, replikker og sceneanvisninger i parentes. Stemme og lyd må vise alt.", "**Fortelling:** idé, plan, utkast, respons og retting. Begynn midt i, og vis i stedet for å si."],
+  samf: fig(1000, 260, R(4, 4, 992, 252, "#2a2f4e", 18, 0) + [[80, 50], [190, 90], [320, 40], [700, 60], [860, 40], [930, 110]].map(([x, y]) => C(x, y, 4, "#fff", 0)).join("") + G(500, 236, 1.5, R(-26, -10, 52, 12, "#8b93a1", 3) + R(-20, -62, 40, 52, "#ffe08a", 6, 3) + P("M-24 -62H24L14 -80H-14Z", "#8b93a1", 3) + `<path d="M0 -20C-10 -30 -4 -40 0 -48C4 -40 10 -30 0 -20Z" fill="#e8622c"/>`) + G(250, 200, 1.1, skarv()) + G(740, 232, 1.2, geit()) + bolger(560, 130, { n: 4, s: 1, f: "#ffe9a8" }), "En lykt om natta, en skarv og ei geit")
 }
 ]];
 }

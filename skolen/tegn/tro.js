@@ -666,10 +666,10 @@ const regnbue = (x, y, r0, w = 5, o = 1) => `<g opacity="${o}">` + ["#e8514a", "
 bilde("noa", {
   navn: "Noas ark", b: 390, h: 280, bunn: "himmel",
   deler: {
-    ark: ["arken", [250, 196], [262, 236, "start"], "En stor båt av tre. Bibelen forteller at Noa bygde den fordi en flom skulle komme."],
+    ark: ["arken", [206, 98], [196, 75, "middle"], "En stor båt av tre. Bibelen forteller at Noa bygde den fordi en flom skulle komme."],
     regnbue: ["regnbuen", [60, 104], [8, 28, "start"], "I fortellingen er regnbuen tegnet på et løfte fra Gud: Aldri mer skal en slik flom komme."],
     due: ["duen", [318, 58], [384, 26, "end"], "Kom tilbake med et oljeblad. Da skjønte Noa at det var land igjen."],
-    par: ["to av hvert\ndyr", [110, 236], [8, 210, "start"], "Dyrene fikk komme om bord to og to, så de kunne leve videre."],
+    par: ["to av hvert\ndyr", [104, 226], [8, 194, "start"], "Dyrene fikk komme om bord to og to, så de kunne leve videre."],
     fjell: ["fjellet", [320, 226], [384, 162, "end"], "Arken strandet på et fjell da vannet sank."]
   },
   tegn: h => { const t0 = "#a8683c", d = "#4c2a12"; return h.d("regnbue", regnbue(195, 200, 186, 8, .8)) + h.pynt(sky(40, 60, .9) + sky(262, 40, .8) + vannflate(h, 0, 178, 390, 60, ["#8fd0ee", "#5aa8d4"])) + h.d("fjell", P("M0 250Q60 206 130 214Q220 204 300 216Q352 220 390 206V280H0Z", h.lin(["#a9cf82", "#6f9f4c"]), "#5a8040", 1.3) + S("M20 262q8 -6 16 0M340 246q8 -6 16 0M280 268q8 -6 16 0", "#4f7a38", 1.6)) +

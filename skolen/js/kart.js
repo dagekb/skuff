@@ -105,4 +105,4 @@ Object.assign(F, {
     return F.svg(b, h, g + (enhet ? F.tx(4, 14, enhet, { s: 12, a: "start", v: 600 }) : "") + S.map(([n, s, f], i) => { const c = f || FREK[i]; return A.tegn(`<path d="M${s.map(p => rd(X(p[0])) + " " + rd(Y(p[1]))).join("L")}" fill="none" stroke="${fv(c)}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>`, d + i * .4, 1.2) + A.vis(s.map(p => `<circle cx="${rd(X(p[0]))}" cy="${rd(Y(p[1]))}" r="4.500" fill="${fv(c)}" stroke="var(--kort)" stroke-width="1.5"/>`).join("") + (serier ? `<g style="paint-order:stroke;stroke:var(--kort);stroke-width:4px;stroke-linejoin:round">${F.tx(Math.min(b - 14, X(s[s.length - 1][0])), NY[i], n, { s: 13, f: c, a: "end" })}</g>` : ""), d + 1 + i * .4); }).join(""));
   },
 });
-if (typeof window === "undefined") Object.assign(globalThis, { KARTDATA, LAND, LANDLISTE, FYLKER, STEDENE, STED, FJELLKJEDER, flaggland, kartPunkt, kartUtsnitt, kartNavn, kartLand, aar, bryt, kartet: () => KARTET });
+if (typeof window === "undefined") Object.assign(globalThis, { KARTDATA, LAND, LANDLISTE, FYLKER, STEDENE, STED, FJELLKJEDER, flaggland, kartPunkt, kartUtsnitt, kartNavn, kartLand, aar, bryt });

@@ -21,7 +21,7 @@ Leo ser etter med kikkert. Mira ser etter uten. Una skriver «0 direktører» i 
 
 Ravdna ringer fra Skarvøya. «Er han ikke hos dere? Da er han nok her et sted. Det er hundre og trettifire skarver på øya nå, og alle er svarte.»
 
-«Det er tre uker til sankthans», sier Leo. «Vi har åtte lyttere, og nå har sjefen gått.»
+«Det er tre uker til sankthans», sier Leo. «Vi har åtte lyttere, og nå har Direktøren sluttet.»
 
 «Vi sender likevel», sier Omar.
 
@@ -32,7 +32,7 @@ Ingenting skjer. Den røde lampa er mørk. Senderen er helt stille. Selma legger
 «Død», sier Selma.` }
   ],
   del: [
-    { navn: "Sender S-40", ferd: ["l4-bruk"], antall: [0, 0, 0, 1, 0], inn: [
+    { navn: "Sender S-40", ferd: ["l4-bruk"], antall: [0, 0, 0, 0, 0], inn: [
       "I en skuff ligger det et gult hefte. Selma har aldri åpnet det. «Jeg *føler* meg fram», sier Selma. Nå må noen lese.",
       { les: "Bruksanvisning for sender S-40", av: "Fra det gule heftet, 1958", f: fig(420, 224, G(0, 2, 1, sender({ tall: true, lys: true })), "Sender S-40 med tall på delene", 460), t: "1 viser · 2 og 3 knotter · 4 lampe · 5 bryter · 6 mikrofonkontakt · 7 høyttaler", tekst: `**ADVARSEL**
 
@@ -48,7 +48,7 @@ Ingenting skjer. Den røde lampa er mørk. Senderen er helt stille. Selma legger
 4. Vri knott 3 til lyden er klar.` },
       { tab: [["Hva er galt?", "Hva kan det være?", "Gjør dette"], ["Lampa lyser ikke.", "Den får ikke strøm.", "Se etter støpselet."], ["Lampa lyser, men viseren står stille.", "Mikrofonen er løs.", "Trykk kontakten (6) helt inn."], ["Viseren går, men høyttaleren er stille.", "Lyden er skrudd ned.", "Vri knott 2 mot høyre."], ["Det piper.", "Mikrofonen er for nær høyttaleren.", "Flytt den minst to meter unna."]], t: "«Hva er galt?» Fra side 2 i heftet." },
       "Du leser ikke ei bruksanvisning fra begynnelsen til slutten, slik du leser en fortelling. Du leter etter **ett** svar:\n1. Hva er problemet mitt? Finn et stikkord: *lampe*.\n2. Se på overskriftene. Hvilken del handler om problemer?\n3. Finn riktig rad, og les **hele** raden.\n4. Se etter de små ordene *hvis, når, aldri* og *minst*. De er små, men de bestemmer.",
-      { eks: "Hva er galt med senderen?", los: ["**Stikkord:** Lampa er mørk.", "**Riktig sted:** «Hva er galt?», første rad. *Lampa lyser ikke. Den får ikke strøm. Se etter støpselet.*", "**De ser etter.** Støpselet ligger på golvet. I kontakten sitter det et annet støpsel. Det går til en liten, splitter ny fryseboks.", "«Silda», sier Selma."] },
+      { eks: "Hva er galt med senderen?", los: ["**Stikkord:** Lampa er mørk.", "**Riktig sted:** «Hva er galt?», første rad. *Lampa lyser ikke. Den får ikke strøm. Se etter støpselet.*", "**De ser etter.** Støpselet ligger på gulvet. I kontakten sitter det et annet støpsel. Det går til en liten, splitter ny fryseboks.", "«Silda», sier Selma."] },
       { les: "Ti minutter", tekst: `Ti minutter over fem kommer lyden tilbake. Da har telefonen ringt fire ganger. Edvard lurer på om de er syke. Samira spør om de vil ha boller. Petter sier at det var den dårligste sendinga til nå.
 
 I døra står havnesjefen. Hun er andpusten.
@@ -63,6 +63,7 @@ Una ser lenge på henne. «Hvordan visste du at det var stille?» spør hun.` },
       O(1, "Bruk bruksanvisningen.\n\na) Hvilket nummer har lampa?\n\nb) Hva gjør du hvis det piper?", "a) 4, b) Flytter mikrofonen minst to meter unna høyttaleren."),
       O(2, "Viseren står stille, men lampa lyser. Hva gjør du? Hvilken rad fant du svaret i?", "Jeg trykker mikrofonkontakten (6) helt inn. Svaret står i den andre raden under overskriftene.", { linjer: 2 }),
       O(3, "Hvorfor står advarselen **først** og ikke sist?", "For eksempel: Fordi du må lese den før du tar på senderen. Står den sist, kan det være for sent.", { linjer: 2 }),
+      O(4, "Kåre leste: «Ta aldri på senderen med våte hender.» Da tok han på seg våte votter. Hva har han misforstått? Skriv advarselen så tydelig at ikke engang Kåre kan ta feil.", "For eksempel: Det er vannet som er farlig, ikke hendene. Ny advarsel: Vann og strøm er farlig sammen. Alt som tar på senderen, må være helt tørt.", { linjer: 3 }),
       O(5, "Lag tabellen «Hva er galt?» for noe du kan: en sykkel, et spill eller en lillebror. Minst tre rader.", "For eksempel for en lillebror: Han skriker. Han er sulten. Gi ham banan. / Han er helt stille. Han har funnet tusjene. Løp.", { f: fig(1000, 330, R(6, 6, 988, 318, "#fffdf6", 14, 2.8) + R(6, 6, 988, 58, "#ffe3d6", 14, 2.8) + ["Hva er galt?", "Hva kan det være?", "Gjør dette"].map((t, i) => TX(170 + i * 330, 44, t, { s: 28 })).join("") + [150, 238].map(y => P(`M6 ${y}H994`, "none", 2)).join("") + [335, 665].map(x => P(`M${x} 6V324`, "none", 2)).join(""), "Tom tabell med tre kolonner") })
     ] },
     { navn: "Bland, rull og smak", ferd: ["s4-instruks"], antall: [1, 1, 0, 0, 1], inn: [
@@ -128,7 +129,7 @@ Vennlig hilsen Terje Moen, eiendomsavdelingen` },
       O(4, "Skriv en e-post til rektor eller kommunen om noe du vil spørre om. Bruk skjemaet.", "Sjekk: Forstår leseren saken etter første setning? Står det hva du ønsker, og når du trenger svar?", { f: skjema([["Emne", 1], ["Hilsen", 1], ["Saken", 2], ["Jeg ønsker", 1], ["Avslutning", 1]]) }),
       O(5, "Hva har Mira nettopp funnet ut om havnesjefen? Hvorfor sa hun «tau», tror du?", "For eksempel: Hun prøver å redde huset, og hun fikk kommunen til å vente. Kanskje sa hun tau fordi hun ikke ville at de skulle vite at huset kunne bli revet, eller fordi hun ikke vil vise at hun bryr seg.", { linjer: 4 })
     ] },
-    { navn: "Bodil og de tusen bøkene", ferd: ["l4-bok"], km: "KM14166", antall: [1, 0, 0, 1, 0], inn: [
+    { navn: "Bodil og de tusen bøkene", ferd: ["l4-bok"], km: "KM14166", antall: [0, 0, 0, 0, 0], inn: [
       "Det regner, og alle er litt motløse. Da er biblioteket et godt sted. «Hva slags bok vil dere ha?» spør bibliotekaren Bodil.\n\n«En god», sier Leo.\n\n«God for *hvem*?» spør Bodil.",
       "Det finnes bøker om alt, og ingen rekker å lese alle. Å finne *din* bok er en ferdighet, og du kan øve på den. Spør deg selv:\n- **Hva har jeg lyst på?** Noe skummelt, noe sant eller noe å le av? Det kalles **sjanger**: krim, fantasy, fakta, dikt, tegneserie, humor.\n- **Hva likte jeg sist?** Kanskje finnes det flere av samme forfatter.\n- **Hvor vanskelig er den?** Les en side. Er det mer enn fem ord du ikke forstår, kan boka bli tung alene. Da kan noen lese den med deg, eller du kan høre den som lydbok.",
       { f: fig(1000, 316, R(4, 4, 992, 308, "#f3e6d0", 18, 0) + forside(40, 22, 1, "Natta på Skjær 9", "#2a2f4e", R(0, 200, 200, 80, "#1c3a55", 0, 0) + P("M60 210C70 180 140 180 150 210Z", "#8d8f86", 2.6) + R(98, 140, 14, 46, "#fff", 2, 2.4) + R(94, 128, 22, 14, "#ffe08a", 3, 2.4), { av: "krim" }) + forside(280, 22, 1, "Alt om blekksprut", "#c96f8b", G(104, 176, 1, E(0, -14, 34, 40, "#f7c9a0") + [-30, -18, -6, 6, 18, 30].map(x => `<path d="M${x} 18q${x / 2} 22 ${x * .3} 40" fill="none" stroke="${S}" stroke-width="11" stroke-linecap="round"/><path d="M${x} 18q${x / 2} 22 ${x * .3} 40" fill="none" stroke="#f7c9a0" stroke-width="6" stroke-linecap="round"/>`).join("") + C(-11, -18, 6, "#fff", 2) + C(11, -18, 6, "#fff", 2) + C(-10, -17, 2.6, S, 0) + C(12, -17, 2.6, S, 0)), { av: "fakta" }) + forside(520, 22, 1, "Dragen som ikke tente", "#3f9d58", G(104, 210, 1, P("M-60 10C-70 -40 -20 -60 10 -50C20 -84 60 -80 62 -60C64 -44 40 -44 36 -34C50 -10 40 10 20 10Z", "#a9d38c") + C(44, -64, 4, S, 0) + P("M66 -58l20 -6M66 -52l18 4", "none", 3.4)), { av: "fantasy" }) + forside(760, 22, 1, "101 grusomme vitser", "#f3b321", G(106, 190, 1, C(0, 0, 46, "#fff6c9") + P("M-28 8C-14 40 14 40 28 8Z", "#8d2f45", 3) + P("M-26 -12l14 -6M26 -12l-14 -6", "none", 4)), { tf: S, av: "humor" }), "Fire bokforsider: Natta på Skjær 9, Alt om blekksprut, Dragen som ikke tente og 101 grusomme vitser"), t: "Bøkene på bordet til Bodil. (De finnes bare i denne boka, dessverre.)" },
@@ -148,6 +149,7 @@ Alle fem snur seg.
 Bodil smiler og stempler ei bok. «Jeg røper aldri hva lånerne mine driver med», sier hun.` },
       { gjor: "Gå til et bibliotek, og lån tre bøker: én du er sikker på, én i en sjanger du aldri har prøvd, og én du velger bare for forsida. Les ti sider i hver. Hvilken vant? Hadde du gjettet det på forhånd?", navn: "Tre bøker" }
     ], oppg: [
+      O(1, "Er det fakta om boka eller en mening?\n\na) Boka har 120 sider.\n\nb) Slutten kom litt fort.\n\nc) Den handler om et fyr.\n\nd) Den er fin for dem som liker båter.", "a) fakta, b) mening, c) fakta, d) mening"),
       O(2, "Hvilken av de fire bøkene passer til hvem?\n\na) Aisha vil vite hvor mange hjerter en blekksprut har.\n\nb) Noah vil ha magi.\n\nc) Mina liker å løse mysterier.", "a) Alt om blekksprut (svaret er tre), b) Dragen som ikke tente, c) Natta på Skjær 9"),
       O(3, "Baksida av «Natta på Skjær 9» bruker tre knep for å lokke deg. Finn minst to.", "For eksempel: Den stiller et spørsmål. Den gir dem dårlig tid (ett døgn). Den sier at noe er hemmelig (ikke hele sannheten).", { linjer: 2 }),
       O(4, "Skriv baksideteksten til «Dragen som ikke tente». Lokk leseren, men ikke røp slutten.", "For eksempel: Alle drager i Askedalen spruter ild når de fyller ti. Alle unntatt Glo. Hun hikker såpebobler. Så kommer den kaldeste vinteren på hundre år …", { linjer: 4 }),
@@ -159,7 +161,7 @@ Bodil smiler og stempler ei bok. «Jeg røper aldri hva lånerne mine driver med
 /* ==================== 9 ==================== */
 {
   navn: "Den tiende lytteren",
-  f: HAVN(500, G(760, 398, 1.12, vakthus({ rampe: true, lys: true })) + `<path d="M20 60Q250 120 500 60T990 60" fill="none" stroke="${S}" stroke-width="3"/>` + [...Array(14)].map((_, i) => { const x = 60 + i * 68; return P(`M${x - 18} ${78 + 14 * Math.sin(i * .9)}h36l-18 34Z`, ["#d8432a", "#f3b321", "#3f9d58", "#3f7fc1"][i % 4], 2.4); }).join("") + [["edvard", 70], ["samira", 150], ["petter", 226], ["gudrun", 302], ["elin", 384], ["marek", 466]].map(([n, x], i) => G(x, 446 + (i % 2) * 14, .92, f4(n, { munn: i % 2 ? "smil" : "ler", se: 5 }))).join("") + G(590, 450, .92, selma({ munn: "smil" })), "Sankthans på havna, med vimpler og mange lyttere foran vaktrommet"),
+  f: HAVN(486, G(760, 386, 1.08, vakthus({ rampe: true, lys: true })) + `<path d="M20 60Q250 120 500 60T990 60" fill="none" stroke="${S}" stroke-width="3"/>` + [...Array(14)].map((_, i) => { const x = 60 + i * 68; return P(`M${x - 18} ${78 + 14 * Math.sin(i * .9)}h36l-18 34Z`, ["#d8432a", "#f3b321", "#3f9d58", "#3f7fc1"][i % 4], 2.4); }).join("") + [["edvard", 70], ["samira", 150], ["petter", 226], ["gudrun", 302], ["elin", 384], ["marek", 466]].map(([n, x], i) => G(x, 434 + (i % 2) * 14, .92, f4(n, { munn: i % 2 ? "smil" : "ler", se: 5 }))).join("") + G(590, 438, .92, selma({ munn: "smil" })), "Sankthans på havna, med vimpler og mange lyttere foran vaktrommet"),
   laer: ["plukke ut stikkord og lage et godt lysbilde", "planlegge og holde et foredrag", "sette sammen tekst, bilde og lyd til ditt eget program", "samle spor fra en hel bok"],
   inn: [
     { les: "Ti dager igjen", tekst: `Mira har skrevet det på tavla: *Åtte lyttere. Ti dager. Huset blir revet hvis vi ikke får to til.*
@@ -177,11 +179,11 @@ Det blir bestemt likevel. Den 23. juni, klokka fire, skal de fem holde et foredr
   del: [
     { navn: "Færre ord på veggen", ferd: ["s4-stikkord"], antall: [1, 1, 1, 0, 0], inn: [
       "Leo har laget et lysbilde. Mira har laget et annet om det samme. Hvilket vil du helst se på mens noen snakker?",
-      { rad: [{ f: lysbilde("", ["Vi begynte med Radio Skarv i september", "da vi fikk låne det gamle vaktrommet på", "havna som er fra 1958 og har en sender", "som heter S-40 og vi sender hver fredag", "klokka fem og vi har nyheter og leserbrev", "og intervjuer og fortellinger og dikt og", "Selma sier hvor mye sild det er og det er", "som regel litt og så har vi en skarv på"], "", { s: 22 }), t: "Leo sitt lysbilde" }, { f: lysbilde("Hver fredag klokka fem", [], G(150, 250, 1.15, skarv()) + bolger(330, 150, { n: 4, s: 1.4, f: RODT })), t: "Mira sitt lysbilde" }] },
+      { rad: [{ f: lysbilde("", ["Vi begynte med Radio Skarv i september", "da vi fikk låne det gamle vaktrommet på", "havna som er fra 1958 og har en sender", "som heter S-40 og vi sender hver fredag", "klokka fem og vi har nyheter og leserbrev", "og intervjuer og fortellinger og dikt og", "Selma sier hvor mye sild det er og det er", "som regel litt og så har vi en skarv på"], "", { s: 20 }), t: "Leo sitt lysbilde" }, { f: lysbilde("Hver fredag klokka fem", [], G(150, 250, 1.15, skarv()) + bolger(330, 150, { n: 4, s: 1.4, f: RODT })), t: "Mira sitt lysbilde" }] },
       "Vi klarer ikke å lese én ting og høre en annen samtidig. Prøv selv: Les en side mens noen forteller deg noe annet. Er veggen full av tekst, leser alle ferdig, og så hører de ikke på deg.\n\nEt **lysbilde** skal hjelpe den som *ser på*: et bilde og noen få ord. **Stikkordene** er til *deg*. De står på et lite kort i hånda.",
       "### Fra setning til stikkord\nEt stikkord er et ord eller to som får deg til å huske resten. Stryk alt du kan klare deg uten:",
       { eks: "Gjør om til stikkord: *Vaktrommet ble bygd i 1958, og her satt det folk hver natt og passet på båtene.*", los: ["**Stryk de små ordene:** og, her, satt det, på.", "**Behold det du kan komme til å glemme:** tall, navn og fagord. *1958.*", "**Behold ett ord som åpner resten:** *nattevakt, båter*.", "Kortet blir: **1958 – nattevakt – båter**. Fortell setningen høyt ut fra de tre ordene. Klarer du det, er stikkordene gode."] },
-      { f: fig(1000, 236, [["1", "ÅPNING", ["åtte lyttere + én skarv", "spørsmål: hvem har radio?"]], ["2", "ROMMET", ["1958 – nattevakt", "Gudrun, skodda, sangen"]], ["3", "TAKK", ["fredag kl. 5", "«Hører du?»"]]].map(([n, t, l], i) => G(170 + i * 330, 118, 1, `<g transform="rotate(${[-2, 1, -1][i]})">` + R(-152, -96, 304, 192, "#fffdf6", 10, 3) + C(-122, -66, 20, YF, 2.6) + TX(-122, -57, n, { s: 25 }) + TX(-90, -56, t, { s: 27, a: "start", f: RODT }) + l.map((q, j) => TX(-130, 0 + j * 46, q, { s: Math.min(25, 25 * 262 / tb(q, 25)), a: "start", v: 400 })).join("") + "</g>")).join(""), "Tre talekort med stikkord"), t: "Talekortene til Omar. Tallet i hjørnet er lurt å ha hvis du mister dem i golvet." },
+      { f: fig(1000, 236, [["1", "ÅPNING", ["åtte lyttere + én skarv", "spørsmål: hvem har radio?"]], ["2", "ROMMET", ["1958 – nattevakt", "Gudrun, skodda, sangen"]], ["3", "TAKK", ["fredag kl. 5", "«Hører du?»"]]].map(([n, t, l], i) => G(170 + i * 330, 118, 1, `<g transform="rotate(${[-2, 1, -1][i]})">` + R(-152, -96, 304, 192, "#fffdf6", 10, 3) + C(-122, -66, 20, YF, 2.6) + TX(-122, -57, n, { s: 25 }) + TX(-90, -56, t, { s: 27, a: "start", f: RODT }) + l.map((q, j) => TX(-130, 0 + j * 46, q, { s: Math.min(25, 25 * 262 / tb(q, 25)), a: "start", v: 400 })).join("") + "</g>")).join(""), "Tre talekort med stikkord"), t: "Talekortene til Omar. Tallet i hjørnet er lurt å ha hvis du mister dem i gulvet." },
       { regel: "- **Ett** poeng per lysbilde.\n- Høyst **seks–sju ord**.\n- Et **bilde** som viser det du snakker om, stort nok til bakerste rad.\n- Skriv hvem som har laget bildet, hvis det ikke er deg.", navn: "Gode lysbilder" },
       { feil: "Et kult bilde av en tiger på lysbildet om havna, «fordi det er fint».", rett: "Da tenker alle på tigeren. Bildet skal **hjelpe** det du sier. Har du ikke et bilde som passer, er en tom vegg bedre." }
     ], oppg: [
@@ -220,7 +222,7 @@ Neste gang Leo prøver, ser han på Edvard. Stemmen skjelver på det første ord
     { navn: "Ditt eget program", ferd: [], km: "KM14155", inn: [
       "Hele boka har du lest om Radio Skarv. Nå skal du lage *din* sending. Den trenger ingen sender. Den kan være et opptak, en forestilling i stua, et veggprogram på papir eller en tegneserie med lydord.",
       "Et program er en **sammensatt tekst**. Det betyr at flere uttrykk jobber sammen: ord, lyd, musikk, bilder. Hvert av dem gjør det *det* er best til. Et bilde viser hvordan noe ser ut på et øyeblikk. Ord kan fortelle hva noen tenker. En lyd kan si at det er natt.",
-      { rad: [{ f: ruteS("", R(4, 150, 312, 86, "#5b6f8c", 0, 0) + G(160, 200, .9, P("M-80 -22H96C90 6 72 22 56 22H-46C-66 22 -76 4 -80 -22Z", "#3f7fc1")) , "#d3ecf7"), t: "Bare bildet: en båt." }, { f: ruteS("", R(4, 150, 312, 86, "#5b6f8c", 0, 0) + G(160, 200, .9, P("M-80 -22H96C90 6 72 22 56 22H-46C-66 22 -76 4 -80 -22Z", "#3f7fc1")) + TX(160, 60, "HVAL I HAVNA!", { s: 32, f: RODT }), "#d3ecf7"), t: "Bildet og feil overskrift." }, { f: ruteS("", R(4, 150, 312, 86, "#5b6f8c", 0, 0) + G(160, 200, .9, P("M-80 -22H96C90 6 72 22 56 22H-46C-66 22 -76 4 -80 -22Z", "#3f7fc1")) + TX(160, 60, "Hvem glemte Kåre?", { s: 30, f: BLA }), "#d3ecf7"), t: "Bildet og en ny overskrift." }].map(x => ({ ...x, f: fig(320, 240, x.f, x.t) })), t: "Bildet er helt likt. Det er samspillet med ordene som lager meningen." },
+      { rad: [["", RODT, "Bare bildet."], ["HVAL I HAVNA!", RODT, "Med én overskrift."], ["Hvem snudde Kåre?", BLA, "Med en annen."]].map(([t, f, u]) => ({ f: fig(320, 240, klipp(`<rect x="4" y="4" width="312" height="232" rx="18"/>`, R(0, 0, 320, 240, "#d3ecf7", 0, 0) + G(160, 176, 1, P("M-92 22C-88 -14 -64 -30 -40 -30H52C78 -28 94 -8 100 22Z", "#3f7fc1") + `<path d="M-78 -2H92" stroke="#fff6e0" stroke-width="5"/>`) + R(0, 184, 320, 60, "#5b6f8c", 0, 0) + `<path d="M20 200q14 -9 28 0t28 0M200 214q14 -9 28 0t28 0" fill="none" stroke="#fff" stroke-width="3.500" stroke-linecap="round"/>`) + R(4, 4, 312, 232, "none", 18, 2.6) + (t ? TX(160, 70, t, { s: 30, f }) : ""), "Noe blått og rundt i vannet. " + t), t: u })), t: "Bildet er helt likt i alle tre. Det er ordene som bestemmer hva du ser." },
       "### Kjøreplanen\nEn **kjøreplan** er lista over alt som skal med, i rekkefølge og med tid. Her er den til den aller siste sendinga før sommeren:",
       { tab: [["Tid", "Hva", "Hvem", "Lyd"], ["0.00", "Kjenningsmelodi", "Una", "fløyte: «Skru på»"], ["0.30", "Hilsen og hva som kommer", "Omar", "–"], ["1.00", "Nyheter fra havna", "Leo", "skrivemaskin"], ["3.00", "Leserbrev", "Mira", "–"], ["4.00", "Ordverkstedet", "Mira og Marek", "sag"], ["6.00", "Fortelling eller dikt", "Omar", "vind, svakt"], ["9.00", "Fiskemeldinga", "Selma", "bølger"], ["9.10", "Takk for i dag", "alle", "fløyte"]] },
       { eks: "Hvorfor kommer fiskemeldinga til slutt?", los: ["**Rekkefølgen lager stemning.** Begynn med noe som vekker folk, og slutt med noe de husker.", "**Veksle** mellom langt og kort, alvor og tull. Tre alvorlige ting på rad blir tungt.", "**De faste postene er som et refreng.** Folk venter på dem. «Sild. Litt.» er på ti sekunder. Noen skrur på bare for det."] },
@@ -250,17 +252,17 @@ Det er havnesjefen. Hun har med seg en stol. Hun setter den ned på kaia, og all
 
 «Du?» sier Leo. «Du ville jo ha plassen til tau!»
 
-«Tauet ligger i skuret», sier havnesjefen. «Det har ligget der siden i høst.» Hun ser på mannen fra kommunen, ikke på dem. «Huset skulle rives. De sa at ingen brukte det. Så skrev jeg at det var i bruk.»
+«Tauet ligger i skuret», sier havnesjefen. «Det har ligget der siden i høst.» Hun ser på mannen fra kommunen, ikke på dem. «Huset skulle rives. De sa at ingen brukte det. Samme kveld som dere kom, skrev jeg at det var i bruk.»
 
-«Men det var jo ikke det!»
+«Var det *det*?» sier Mira.
 
-«Nei», sier hun. «Så kom dere.»
+«Nei», sier havnesjefen. «Men jeg tenkte at det kunne bli det.»
 
 Una har funnet fram boka si. «Rampen», leser hun. «Ismaskinen. Stolen. *Skru på, skru på.*»
 
 «Hvorfor sa du det ikke?» spør Omar.
 
-Havnesjefen ser inn gjennom den åpne døra, på senderen. «Moren min satt der inne hver natt», sier hun. «Jeg sov under bordet, i ei kasse med tau. Jeg ville at noen skulle snakke i det rommet igjen. Men det nytter ikke å *be* folk om det. De må ville det selv.»
+Havnesjefen ser inn gjennom den åpne døra, på senderen. «Moren min satt der inne hver natt», sier hun. «Jeg sov under bordet, i ei kasse med tau. Jeg ville at noen skulle snakke i det rommet igjen. Men det nytter ikke å *be* folk om slikt. De må ville det selv.» Hun trekker på skuldrene. «Så jeg sa tau.»
 
 Lenger bak står ei gammel dame i blå genser. «Eg sa det», sier Gudrun til Edvard. «Ho nynnar.»
 
@@ -284,7 +286,9 @@ Selma holder fram en blyant.
 
 «Navnet ditt», sier Selma.` },
       { f: fig(1000, 620, R(150, 8, 700, 604, "#fffdf6", 12, 3.4) + R(150, 8, 700, 74, "#ffe3d6", 12, 3.4) + TX(500, 58, "LYTTERNE TIL RADIO SKARV", { s: 36, f: RODT }) + ["Edvard Lie", "Samira Haddad", "Petter", "Ravdna", "Marek", "Gudrun Nes", "Elin", "Máret", "Havnesjefen", ""].map((t, i) => TX(200, 126 + i * 50, (i + 1) + ".", { s: 28, a: "start" }) + (t ? `<text x="256" y="${126 + i * 50}" font-size="30" font-style="italic" fill="${BLA}">${t}</text>` : "") + `<path d="M250 ${134 + i * 50}H800" stroke="${i === 9 ? RODT : "#b9c3d0"}" stroke-width="${i === 9 ? 4 : 2}"/>`).join("") + G(884, 560, 1, `<g transform="rotate(38)">` + R(-10, -120, 20, 100, "#f3b321", 2, 3) + P("M-10 -20H10L0 8Z", "#f0dcb8", 3) + R(-10, -134, 20, 16, "#e88b9a", 4, 3) + "</g>"), "Lista over lytterne. Plass nummer ti er tom."), t: "Skriv navnet ditt på plass nummer ti." },
-      { les: "Klokka fem", f: HAVN(420, G(660, 366, 1.05, vakthus({ rampe: true, lys: true })) + bolger(570, 110, { n: 4, s: 1.2, f: RODT }) + G(180, 392, 1, stol()) + G(200, 398, .98, f4("sjef", { munn: "smil", sitt: true, se: 5 })) + G(320, 392, .95, f4("gudrun", { munn: "ler", se: 5 })) + G(410, 398, .8, selma({ munn: "ler" })), "Vaktrommet sender. Havnesjefen sitter på stolen sin foran, sammen med Gudrun og Selma."), tekst: `Kirkeklokka slår. Ismaskinen blir stille. Den røde lampa tennes.
+      { les: "Klokka fem", f: HAVN(420, G(660, 366, 1.05, vakthus({ rampe: true, lys: true })) + bolger(570, 110, { n: 4, s: 1.2, f: RODT }) + G(180, 392, 1, stol()) + G(200, 398, .98, f4("sjef", { munn: "smil", sitt: true, se: 5 })) + G(320, 392, .95, f4("gudrun", { munn: "ler", se: 5 })) + G(410, 398, .8, selma({ munn: "ler" })), "Vaktrommet sender. Havnesjefen sitter på stolen sin foran, sammen med Gudrun og Selma."), tekst: `Kirkeklokka slår. Havnesjefen vrir om en nøkkel, og ismaskinen blir stille. Denne gangen ser alle at det er hun som gjør det.
+
+Den røde lampa tennes.
 
 «Dette er Radio Skarv», sier Omar. «Vi har ti lyttere.»
 
@@ -311,7 +315,8 @@ Selma ser på havnesjefen. Selma ser på alle menneskene. Så ser Selma på list
       O(5, "Hva gjør Radio Skarv til høsten? Skriv starten på neste fortelling. Den skal begynne midt i noe, og det skal ligge ett spor i den som ingen legger merke til før til slutt.", "Svaret er ditt eget. Skriv slutten først, på et kladdeark. Da vet du hvilket spor du skal gjemme.", { linjer: 9 })
     ] }
   ],
-  sam: ["**Stikkord** er til deg, og **lysbildet** er til dem som ser på: ett poeng, få ord, ett bilde.", "**Foredrag:** åpning som får folk til å lure, to–tre ting i midten og en tydelig avslutning. Øv høyt.", "**Sammensatt tekst:** Ord, lyd og bilde jobber sammen. Hvert uttrykk gjør det det er best til.", "**En hel bok** kan ha spor fra første til siste side. Let etter det som kommer igjen.", "**Den som leser, lytter også.** Takk for at du hørte på."]
+  sam: ["**Stikkord** er til deg, og **lysbildet** er til dem som ser på: ett poeng, få ord, ett bilde.", "**Foredrag:** åpning som får folk til å lure, to–tre ting i midten og en tydelig avslutning. Øv høyt.", "**Sammensatt tekst:** Ord, lyd og bilde jobber sammen. Hvert uttrykk gjør det det er best til.", "**En hel bok** kan ha spor fra første til siste side. Let etter det som kommer igjen.", "**Den som leser, lytter også.** Takk for at du hørte på."],
+  samf: HAVN(500, G(480, 398, .92, vakthus({ rampe: true, lys: true, topp: skarv() })) + G(150, 446, 1, skarvunge()) + G(220, 452, .9, skarvunge()) + G(290, 446, 1, skarvunge()) + G(800, 450, .92, selma({ munn: "smil" })) + boble(730, 190, 170, 66, "Mye.", { til: [70, 110], s: 32 }), "Skarven er tilbake på masta over vaktrommet, og tre skarvunger står på kaia sammen med Selma")
 }
 ]];
 }

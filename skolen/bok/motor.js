@@ -143,7 +143,7 @@ function bokHele(b) {
   const K = bokKap(b), stil = bokStil(b);
   return `<main class="bok ${stil}" style="--f:${bokFarge(b)}" lang="nb"><section class="b-cover">${bokForside(b)}</section>
 <section class="b-foran"><h2 class="b-h">Innhold</h2>${bokInnhold(b)}</section>
-<section class="b-foran b-bruk"><h2 class="b-h">Slik bruker du boka</h2>${bokTekst(b.bruk || BRUK[stil])}<div class="b-grader">${GRADNAVN[stil].map((n, i) => `<p class="g${i + 1}"><span class="b-prikker">${"<i></i>".repeat(i + 1)}</span><b>${n}</b> ${["Rett etter forklaringen", "Vanlige oppgaver", "Dette skal du kunne på trinnet", "Sammensatte oppgaver", "Tenk selv og finn veien"][i]}</p>`).join("")}</div></section>
+<section class="b-foran b-bruk"><h2 class="b-h">Slik bruker du boka</h2>${bokTekst(b.bruk || (stil === "lek" && b.trinn > 2 ? BRUK.lek3 : BRUK[stil]))}<div class="b-grader">${GRADNAVN[stil].map((n, i) => `<p class="g${i + 1}"><span class="b-prikker">${"<i></i>".repeat(i + 1)}</span><b>${n}</b> ${["Rett etter forklaringen", "Vanlige oppgaver", "Dette skal du kunne på trinnet", "Sammensatte oppgaver", "Tenk selv og finn veien"][i]}</p>`).join("")}</div></section>
 ${K.map((_, i) => bokKapittel(b, i).h).join("\n")}
 <section class="b-bak b-fasitd" id="${b.id}-fasit"><h2 class="b-h">Fasit</h2><p class="b-liten">I oppgaver der du skriver selv, står det et eksempel eller ingenting. ${b.trinn < 5 ? "Vis fram svaret, og fortell om det." : "Vis svaret til en voksen eller en medelev."}</p><div class="b-fasitl">${bokFasit(b)}</div></section>
 ${Object.keys(b.ord).length ? `<section class="b-bak" id="${b.id}-ord"><h2 class="b-h">Ordliste</h2>${bokOrd(b)}</section>` : ""}
@@ -152,6 +152,7 @@ ${b.sett.length ? `<section class="b-bak" id="${b.id}-maal"><h2 class="b-h">Komp
 }
 const BRUK = {
   lek: "Les sammen med en voksen. Se på tegningene, og snakk om dem.\n\nDu kan skrive og tegne rett i boka. Fasiten står bakerst.\n\nVil du øve mer? På skuff.no/skolen finner du mange flere oppgaver, og der kan du høre tekstene.",
+  lek3: "Les forklaringen først, og se nøye på tegningene. Løs så oppgavene. Begynn med de letteste, og gå videre når det sitter.\n\nDu kan skrive og tegne rett i boka. Svarene står bakerst, men prøv selv før du ser etter. Står du fast, leser du forklaringen en gang til, eller spør noen.\n\nVil du øve mer? På skuff.no/skolen finner du mange flere oppgaver.",
   toff: "Hver del starter med en forklaring. Les den rolig, og se nøye på tegningene og eksemplene. Løs så oppgavene. Begynn med de letteste, og gå videre når det sitter.\n\nSvarene står i fasiten bakerst. Prøv alltid selv før du ser etter. Skjønner du ikke hvorfor svaret er riktig, går du tilbake til eksemplet.\n\nPå skuff.no/skolen finner du mange flere oppgaver til hver del, og modeller du kan stille på.",
   ren: "Hvert delkapittel har en forklaring, gjennomgåtte eksempler og oppgaver på fem nivåer. Les med blyant i hånda, og regn eller skriv eksemplene selv før du går videre.\n\nSvarene står i fasiten bakerst. Står du fast, er det som regel ett steg i forklaringen som mangler: gå tilbake og finn det.\n\nPå skuff.no/skolen finner du flere oppgaver til hvert delkapittel, prøver på hver vanskelighetsgrad og modeller du kan stille på."
 };

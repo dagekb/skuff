@@ -35,7 +35,7 @@ const parliste = (L, { sp = "Finn parene som hører sammen.", ab = "Hva betyr «
   const forkl = x => x[2] || `**${x[0]}:** ${x[1]}.`;
   return {
     par: (r, n) => { const ut = []; r.bland(liste(n)).forEach(x => { if (ut.length < Math.min(5, 3 + Math.floor(n / 2)) && !ut.some(y => y[0] === x[0] || y[1] === x[1])) ut.push(x); }); return { type: "par", sp, par: ut.map(x => [stor(x[0]), x[1]]), losning: ut.map(x => ({ t: forkl(x) })), hint }; },
-    ab: (r, n) => { const l = liste(n), x = r.av(l); return { type: "valg", sp: ab.replace("{}", x[0]), svar: stor(x[1]), feil: ulik(r, l, x, 1).map(stor), losning: forkl(x), hint }; },
+    ab: (r, n) => { const l = liste(n), x = r.av(l); return { type: "valg", sp: ab.replace("{}", /[a-zæøå] \*\*\{\}\*\*/.test(ab) && !/^(Stortinget|Alarmtelefonen|[A-ZÆØÅ]{2})/.test(x[0]) ? x[0][0].toLowerCase() + x[0].slice(1) : x[0]), svar: stor(x[1]), feil: ulik(r, l, x, 1).map(stor), losning: forkl(x), hint }; },
     ba: (r, n) => { const l = liste(n), x = r.av(l); return { type: "valg", sp: ba.replace("{}", x[1]), svar: stor(x[0]), feil: ulik(r, l, x, 0).map(stor), losning: forkl(x), hint: hintBa || hint }; }
   };
 };

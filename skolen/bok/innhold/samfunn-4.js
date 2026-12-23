@@ -183,7 +183,17 @@ bok("samfunn-4", {
     "urfolk": "Et folk som levde i et område før grensene til landene ble trukket.",
     "utenforskap": "Å ikke få være med, eller å kjenne at du ikke hører til.",
     "vikingtid": "Tiden fra omtrent 800 til 1050 i Norden.",
-    "ødegård": "En gård ingen bodde på lenger etter svartedauden."
+    "ødegård": "En gård ingen bodde på lenger etter svartedauden.",
+    "fordom": "En mening om en hel gruppe, uten at du kjenner dem.",
+    "mangfold": "At mennesker er ulike og hører til på mange ulike måter.",
+    "jeg-budskap": "En setning om hvordan du selv har det, som begynner med «jeg».",
+    "inntekt": "Penger som kommer inn.",
+    "utgift": "Penger som går ut.",
+    "dømmekraft": "Å velge klokt når ingen regel gir svaret.",
+    "norm": "Noe folk forventer av hverandre, uten at det er en lov.",
+    "fornybar energi": "Energi som blir fylt på av seg selv, for eksempel fra sol, vind og vann.",
+    "skatt": "Penger alle som tjener noe, betaler til fellesskapet.",
+    "kunstig intelligens": "Dataprogrammer som lager svar av mønstre i det de er trent på (KI)."
   }
 }, () => { const V = v(), { stikka, planen, former, FA } = V;
 return [
