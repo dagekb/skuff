@@ -9,6 +9,7 @@ for (const id of ider.length ? ider : last.liste()) {
   const f = [], v = []; let b; try { b = last(id); } catch (e) { feil++; console.log(`✗ ${id}: ${e.message}`); continue; }
   try {
     const K = bokKap(b), brukt = {}, plan = FERDIGHETER.filter(x => b.fag.includes(x.fag) && x.trinn === b.trinn && (!b.kurs || !x.kurs || x.kurs.split(" ").includes(b.kurs))); let sum = 0, figurer = 0, eks = 0;
+    for (const t of b.tegn || []) if (!require("fs").existsSync(__dirname + "/../tegn/" + t + ".js")) f.push(`tegn/${t}.js finnes ikke, så boka åpner seg ikke på siden`);
     if (!b.navn || !b.om) f.push("mangler navn eller om (baksiden)"); if (Object.keys(b.ord).length < (b.trinn < 3 ? 5 : 20)) v.push(`ordlista har bare ${Object.keys(b.ord).length} ord`);
     K.forEach((k, i) => {
       if (!(k.laer || []).length) f.push(`kapittel ${i + 1} mangler laer`); if (!(k.sam || []).length) f.push(`kapittel ${i + 1} mangler sam (sammendrag)`);

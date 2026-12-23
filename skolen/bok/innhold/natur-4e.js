@@ -117,7 +117,7 @@ return [
       "### Det femte sporet\nDen kvelden lå kikkerten ferdig på benken. Mira leste det siste sporet:",
       spor(5),
       "– Haiker? sa Leo. Med tommelen?\n\nSnegleunger haiker ikke. **Sneglen er ute.** Nå var alle forslagene strøket. Men Una smilte og tok fram et nytt ark. – Vi gjør som Torill sier, sa hun. Vi lager en kravliste for den i gåten!",
-      { tab: [["Må-krav", "Laks", "Stein", "Tre", "Ål", "Snegle"], ["Lever i elva", "✓", "✗", "✗", "✓", "✓"], ["Kan bli over 100 år", "✗", "✗", "✓", "?", "✗"], ["Drikker hele dagen og renser vannet", "?", "✗", "?", "?", "✗"], ["Har bare én fot", "✗", "✗", "✗", "✗", "✓"], ["Bygger hus av kalk", "✗", "✗", "✗", "✗", "✓"], ["Har unger som haiker", "✗", "✗", "✗", "✗", "✗"]], t: "Ingen klarer alle kravene. Vet du om noen som gjør det?" }
+      { tab: [["Må-krav", "Laks", "Stein", "Tre", "Ål", "Snegle"], ["Lever i elva", "✓", "✗", "✗", "✓", "✓"], ["Kan bli over 100 år", "✗", "✓", "✓", "?", "✗"], ["Drikker hele dagen og renser vannet", "?", "✗", "?", "?", "✗"], ["Har bare én fot", "✗", "✗", "✗", "✗", "✓"], ["Bygger hus av kalk", "✗", "✗", "✗", "✗", "✓"], ["Har unger som haiker", "✗", "✗", "✗", "✗", "✗"]], t: "Ingen klarer alle kravene. Vet du om noen som gjør det?" }
     ], oppg: [
       { grad: 1, sp: "Sett i riktig rekkefølge: *teste, tegne skisse, forbedre, bygge prototype, skrive kravliste*.", linjer: 2, svar: "skrive kravliste → tegne skisse → bygge prototype → teste → forbedre (og så teste igjen)" },
       { grad: 2, sp: "Bygg et tårn av ti ark papir og en meter tape. Det må stå i 10 sekunder. Hvor høyt ble det første? Hvor høyt ble det andre? Hva forandret du?", linjer: 3, svar: "Ditt eget svar. Papir som er rullet til rør eller brettet i trekanter, blir stivere enn flate ark." },

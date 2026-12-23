@@ -277,10 +277,10 @@ Spill til 5. Blir du bedre etter hvert? Finn deg noen faste merker å sammenlign
   ],
   sam: [
     "Vinkler måles i grader. Hel runde 360°, rett linje 180°, rett vinkel 90°.",
-    "**Spiss** er under 90°, og **stump** er mellom 90° og 180°. Sjekk det før du leser av gradskiva.",
+    "**Spiss** er under 90°, og **stump** er mellom 90° og 180°. Sjekk det først.",
     "**Omkrets** er veien rundt (cm). **Areal** er flaten (cm²).",
-    "Sammensatte figurer: Finn sidene som mangler. Del i rektangler, eller regn stort minus hakk.",
-    "Ned til en mindre enhet: gang. Opp til en større: del. Kilo = 1000, desi = tidel, centi = hundredel, milli = tusendel.",
+    "Sammensatte figurer: Del i rektangler, eller regn stort minus hakk.",
+    "Ned til en mindre enhet: gang. Opp til en større: del. Kilo betyr 1000, milli tusendel.",
     "Gjør om til samme enhet **før** du plusser, trekker fra eller sammenligner."
   ] }
 ])];

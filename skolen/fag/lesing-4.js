@@ -760,7 +760,7 @@ V: Hvorfor gravde folk ned smør i gamle dager? | De hadde ikke kjøleskap | De 
 V: Hvem vet mest om hvor gammelt smøret er? | arkeologen på museet | hunden | naboen // En arkeolog har studert gamle ting. // Hvem har dette som jobb?
 V: Hva er de **to** grunnene til at tønna står bak glass? | for å beskytte den, og fordi den lukter | for at den skal bli varm, og fordi den er stygg | fordi den er dyr, og fordi den er tung // «… både for å ta vare på den og på grunn av lukta.» // Let etter ordet «både».
 ## 5000 briller på vei | 👓 | 3.5
-**Hamna:** Da Selma Nguyen (10) fikk nye briller, lurte hun på hva som skjer med de gamle.
+**Hamna:** Da Lan Nguyen (10) fikk nye briller, lurte hun på hva som skjer med de gamle.
 
 – De lå bare i en skuff, sier hun. – Det var jo ikke noe galt med dem. Det var øynene mine som hadde forandret seg.
 
@@ -770,15 +770,15 @@ Nå er 5000 par på vei til folk som trenger dem. Optikere måler styrken på hv
 
 – Mange voksne kan ikke jobbe fordi de ikke ser godt nok, forteller optiker Per Aune. – Et par brukte briller kan forandre livet deres.
 
-Selma har fått en premie av kommunen. Den står i en skuff.
+Lan har fått en premie av kommunen. Den står i en skuff.
 
 – Jeg trenger ikke se på den, sier hun. – Men det er fint å vite at den er der.
-V: Hvordan begynte det? | Selma lurte på hva som skjer med gamle briller | Selma ville vinne en premie til hele klassen | En optiker ringte // Hennes egne lå i en skuff.
+V: Hvordan begynte det? | Lan lurte på hva som skjer med gamle briller | Lan ville vinne en premie til hele klassen | En optiker ringte // Hennes egne lå i en skuff.
 V: Hvorfor passet ikke de gamle brillene lenger? | Øynene hennes hadde forandret seg | De var knust | De var stygge og gammeldagse // Hun sier det selv.
 V: Hva gjør optikerne med brillene? | måler styrken | maler dem | selger dem dyrt // Da vet de hvem brillene kan passe til.
 V: Hvordan kan briller gjøre at noen får jobb? | Man kan ikke gjøre mange jobber hvis man ikke ser godt | Man må alltid ha på seg briller når man er på jobbintervju | Briller koster mye // «Mange voksne kan ikke jobbe fordi de ikke ser godt nok.» // Hvilke jobber trenger man å se godt til?
-V: Hva forteller slutten om Selma? | Hun gjorde det ikke for å få en premie | Hun er misfornøyd med premien hun fikk | Hun har mistet premien // Den ligger i en skuff, som brillene gjorde. // Hva synes hun er viktigst, premien eller brillene?
-M: Trykk på et **sitat** (noe en person har sagt). | Etter en uke var den full. | *– De lå bare i en skuff. | Nå er 5000 par på vei. | Selma har fått en premie av kommunen. // Tankestreken viser at noen snakker.
+V: Hva forteller slutten om Lan? | Hun gjorde det ikke for å få en premie | Hun er misfornøyd med premien hun fikk | Hun har mistet premien // Den ligger i en skuff, som brillene gjorde. // Hva synes hun er viktigst, premien eller brillene?
+M: Trykk på et **sitat** (noe en person har sagt). | Etter en uke var den full. | *– De lå bare i en skuff. | Nå er 5000 par på vei. | Lan har fått en premie av kommunen. // Tankestreken viser at noen snakker.
 ## Skal hunder få gå på kafé? | ☕ | 4
 **Storby:** Kafé Kopp & Krum har satt opp et nytt skilt: *Hunder velkommen*. Det har delt byen i to.
 

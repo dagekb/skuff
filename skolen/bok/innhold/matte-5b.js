@@ -110,7 +110,7 @@ Skriv brøkene. Kan noen av dem skrives enklere med grupper? Lag tre slike spør
     O(1, "Hvor stor del av kulene er gule?", `a) ${fr(3, 7)} b) ${fr(2, 10)}, eller ${fr(1, 5)}`, { f: svg(300, 84, TX(12, 26, "a") + [0, 1, 0, 0, 1, 1, 0].map((g, i) => C(40 + i * 26, 20, 10, g ? "gul" : "graa")).join("") + TX(12, 68, "b") + [0, 0, 1, 0, 0, 0, 0, 1, 0, 0].map((g, i) => C(40 + i * 26, 62, 10, g ? "gul" : "graa")).join(""), "To rader med kuler. Noen er gule.", 300) }),
     O(2, "I en korøvelse er det 9 sopraner, 6 alter og 5 basser. a) Hvor stor del synger sopran? b) Hvor stor del synger bass?", `Det er 20 i alt. a) ${fr(9, 20)} b) ${fr(5, 20)}, eller ${fr(1, 4)}`),
     O(2, `Tegn 10 ringer. Fargelegg ${fr(1, 5)} av dem grønne og ${fr(1, 2)} av dem blå. Hvor mange er uten farge?`, "2 grønne og 5 blå. 3 er uten farge."),
-    O(3, `a) ${fr(1, 4)} av plassene i bussen er opptatt. Det er 9 personer. Hvor mange plasser har bussen? b) ${fr(3, 7)} av plantene i et drivhus har fått blomster. Det er 12 planter. Hvor mange planter er det i alt?`, "a) 4 · 9 = 36 plasser b) 12 : 3 = 4 i hver gruppe, 7 · 4 = 28 planter"),
+    O(3, `a) ${fr(1, 4)} av plassene i bussen er opptatt. Det er 9 personer. Hvor mange plasser har bussen? b) ${fr(3, 7)} av plantene i et drivhus har fått blomster. De er 12. Hvor mange planter er det i alt?`, "a) 4 · 9 = 36 plasser b) 12 : 3 = 4 i hver gruppe, 7 · 4 = 28 planter"),
     O(3, `Skriv en brøk for hver, og gjør den så enkel du kan med grupper. a) 6 av 18 frø har spirt. b) 20 av 25 oppgaver er løst.`, `a) ${M(FR(6, 18) + "=" + FR(1, 3))} b) ${M(FR(20, 25) + "=" + FR(4, 5))}`),
     O(4, `Finn feilen. «I klassen vår er det like mange katteeiere som i klassen til Mina, for hos begge er det ${fr(1, 4)} som har katt.»`, `${fr(1, 4)} av 20 er 5, men ${fr(1, 4)} av 28 er 7. Det er bare like mange hvis klassene er like store.`),
     O(5, `En pose har røde, blå og hvite klinkekuler. ${fr(1, 2)} er røde, ${fr(1, 3)} er blå, og resten er hvite. Det er 4 hvite kuler. Hvor mange kuler er det av hver farge? Tegn gjerne grupper på seks.`, `I hver gruppe på 6 er 3 røde, 2 blå og 1 hvit. 4 hvite betyr 4 grupper: 12 røde, 8 blå og 4 hvite, til sammen 24.`)
@@ -190,7 +190,7 @@ Del den samme linja i to, og så i fire og i åtte. Se hva som skjer med midten:
     O(5, `På ei linje er det bare to merker: 0 og ${fr(3, 4)}. Avstanden mellom dem er 12 cm. a) Hvor langt fra 0 er 1? b) Hvor langt fra 0 er ${fr(1, 2)}? c) Hvilket tall står 20 cm fra 0?`, `Tre firedeler er 12 cm, så én firedel er 4 cm. a) 16 cm b) 8 cm c) 5 firedeler: ${M(FR(5, 4) + "=1\\," + FR(1, 4))}`)
   ] },
 
-  { navn: "Samme brøk på mange måter", ferd: ["m5-brok-oversett"], km: "KM13267 KM13269", antall: 1, inn: [
+  { navn: "Samme brøk på mange måter", ferd: ["m5-brok-oversett"], km: "KM13267 KM13269", antall: [1, 0, 1, 1, 1], inn: [
     `Tre femdeler. Du vet nå fem måter å vise det på, og alle betyr det samme tallet.`,
     { tab: [["Måte", "Slik ser det ut", "Hva er 5?", "Hva er 3?"], ["Del av en hel", "ei stang i 5 like biter, 3 farget", "alle bitene", "de fargede"], ["Del av en mengde", "5 kuler, 3 er blå", "alle kulene", "de blå"], ["Tallinje", "3 hopp av 5 på vei til 1", "bitene på én hel", "hoppene fra 0"], ["Delestykke", "3 pizzaer på 5 personer", "personene", "pizzaene"], ["Med ord", "tre femdeler", "navnet på delene", "antallet"]], t: "Fem måter å se " + fr(3, 5) },
     { f: svg(500, 210, TX(14, 28, "Hel", { a: "start", s: 14 }) + Array.from({ length: 5 }, (_, i) => R(110 + i * 72, 8, 72, 32, i < 3 ? "bla" : HV, { o: i < 3 ? .75 : 1 })).join("") + TX(14, 78, "Mengde", { a: "start", s: 14 }) + Array.from({ length: 5 }, (_, i) => C(146 + i * 72, 73, 13, i < 3 ? "bla" : "graa")).join("") + TX(14, 122, "Tallinje", { a: "start", s: 14 }) + F.linje(110, 118, 470, 118, { b: 2.6 }) + Array.from({ length: 6 }, (_, i) => F.linje(110 + i * 72, 110, 110 + i * 72, 126, { b: 2.4 })).join("") + C(326, 118, 7, "bla") + TX(110, 146, "0", { s: 14 }) + TX(470, 146, "1", { s: 14 }) + TX(14, 186, "Deling", { a: "start", s: 14 }) + [0, 1, 2].map(j => Array.from({ length: 5 }, (_, i) => R(110 + j * 124 + i * 22, 168, 22, 28, i === 0 ? "bla" : HV, { o: i === 0 ? .75 : 1, w: 1.6 })).join("")).join(""), "Tre femdeler vist som del av en stang, som tre av fem kuler, som punkt på tallinja og som tre ting delt på fem", 500), t: "Se hvordan den blå biten når like langt på stanga og på tallinja." },
@@ -320,7 +320,7 @@ Når du skal regne videre, er det ofte lettest å ha alt i like biter. Da går d
     O(5, `Bruk sifrene 2, 3 og 5 én gang hver til å lage blandede tall, for eksempel ${bl(3, 2, 5)}. Brøken må være mindre enn 1. a) Finn alle. b) Skriv det største og det minste som uekte brøk.`, `a) ${bl(5, 2, 3)}, ${bl(3, 2, 5)} og ${bl(2, 3, 5)} b) Størst: ${fr(17, 3)}. Minst: ${fr(13, 5)}.`)
   ] },
 
-  { navn: "Sammenligne brøker", ferd: ["m5-sammenlign"], km: "KM13268 KM13266", antall: 1, inn: [
+  { navn: "Sammenligne brøker", ferd: ["m5-sammenlign"], km: "KM13268 KM13266", antall: [1, 1, 0, 1, 1], inn: [
     `Hvilken er størst av ${fr(3, 8)} og ${fr(5, 8)}? Det ser du med en gang, for bitene er like store, og 5 er flere enn 3. Så lett er det ikke alltid. Men ofte finnes det en snarvei, og da er det tallene som sier hvilken.
 
 ### 1. Samme nevner: tell bitene

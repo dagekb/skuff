@@ -21,6 +21,9 @@ const solspeilet = () => { const b = 1000, h = 560; return ramme(b, h, rekt(0, 0
 
 const torget = () => rekt(18, 18, 452, 364, "#7d8a9d") + P("M18 18H470V150L380 90L300 170L190 60L90 160L18 110Z", "#b9cbe0", 3) + `<path d="M330 104L130 382H380L346 104Z" fill="#ffe08a" opacity=".55"/>` + G(336, 104, .8, P("M-24 -14L20 8L24 -2L-20 -24Z", "#fff", 3)) + rekt(18, 330, 452, 52, "#5f6b7e") + E(256, 352, 124, 22, "#ffe9a0", 0) + G(80, 334, .8, hus({ farge: "#8a5a4a", tak: "#4a5060" })) + G(414, 334, .8, hus({ farge: "#8a8470", tak: "#4a5060" })) + G(222, 360, .82, pp("aksel", { munn: "ler", h: [34, -146] })) + G(300, 360, .78, pp(v("#f3d3b6", "#6b4a2f", "knute", "#d8803c", { voksen: true }), { munn: "ler" }));
 
+/* Til sammendraget: hvem som hjelper */
+const hjelp = () => fig(1000, 246, TX(500, 34, "Når noe er vondt eller skummelt", { s: 32, v: 800 }) + [["#eef7e8", "Nei er nei", ["Kroppen din", "er din."]], ["#eaf1fb", "Fortell det", ["til en voksen", "du er trygg på."]], ["#fff6d6", "116 111", ["Alarmtelefonen", "svarer alltid."]], ["#fdeee2", "112", ["Politiet, når det", "er farlig nå."]]].map(([f, a, t], i) => { const x = 124 + i * 251; return R(x - 118, 60, 236, 176, f, 16, 3) + TX(x, 118, a, { s: 37, v: 800 }) + TL(x, 168, t, { s: 27, v: 600, lh: 36 }); }).join(""), "Når noe er vondt eller skummelt: Nei er nei. Fortell det til en voksen du er trygg på. Ring Alarmtelefonen 116 111. Ring politiet på 112 når det er farlig nå.", 1000);
+
 return [
 { navn: "Stikka som stoppet", f: friminutt(), laer: ["hva som gjør deg til deg", "hvordan det kan kjennes å stå utenfor, og hva andre kan gjøre", "å finne det som ligger under en krangel", "hvilke grenser kroppen din har", "hvem som alltid kan hjelpe", "at familier er av mange slag"],
   inn: [
@@ -48,9 +51,9 @@ return [
   O(5, "En skole vil kle seg likt, alle i blå genser, så ingen blir ertet for klærne sine. Hva kan bli bedre? Hva kan bli borte? Hva mener du?", "Her finnes det ikke ett riktig svar. Bedre: Ingen trenger å tenke på dyre klær. Borte: Klær kan vise hvem du er, for eksempel en kofte eller en drakt fra et lag. Et godt svar har grunner for begge sider.", { linjer: 5 })
 ] },
 { navn: "Krangelen om én strek", ferd: ["sf4-megling"], antall: 1, inn: [
-  { f: ferga(), t: "Ferga fra Moss til Horten bruker en halvtime. Krangelen begynte etter fem minutter." },
   { les: "To hender på en pinne", tekst: "«Det er jeg som skal skjære,» sa Nora. «Konvolutten er til meg.»\n\n«Det er til **oss**,» sa Samir. «Og det var jeg som svarte ja!»\n\n«Du spør aldri! Du bare tar!»\n\nBegge dro. Stikka ga et lite knirk fra seg. En eldre dame på benken så opp fra avisa. I sjøen var det plutselig et hode med værhår.\n\nStoresøsteren til Samir reiste seg.\n\n«Stikka først,» sa hun og holdt fram hånda. «Så dere.»" },
   { f: budkort(11) },
+  { f: ferga(), t: "Ferga fra Moss til Horten bruker en halvtime. Krangelen begynte etter fem minutter." },
   "En **konflikt** er at noen er uenige, og at det er blitt vanskelig. Det skjer med alle, også med bestevenner. Konflikter er ikke farlige når vi løser dem.\n\nOfte krangler vi om det som synes. Det viktigste ligger under:",
   { f: under(), t: "Det vi sier, er bare toppen. Under ligger grunnen." },
   { regel: "1. **Stopp.** Pust. Legg fra dere det dere krangler om.\n2. **Fortell** etter tur, uten å avbryte. Hva skjedde?\n3. **Si hva du kjenner og trenger.** Begynn med **jeg**.\n4. **Foreslå** minst tre løsninger. Ta med de rare også.\n5. **Velg** én begge kan leve med.\n6. **Sjekk** dagen etter. Går det bra?", navn: "Slik løser dere det" },
@@ -63,7 +66,7 @@ return [
   O(1, "Jeg-budskap eller du-budskap? a) Du er så barnslig! b) Jeg blir stresset når det er så høy lyd. c) Du hører aldri etter! d) Jeg vil gjerne prøve først i dag.", "Jeg-budskap: b og d. Du-budskap: a og c."),
   O(2, "Gjør om til et jeg-budskap: «Du kommer alltid for sent!»", "For eksempel: «Jeg blir urolig når jeg må vente og ikke vet om du kommer.»", { linjer: 2 }),
   O(3, "Mira og Leo har én data. Mira vil ha den **nå**. Leo vil ha den **nå**. Under vannet: Mira skal levere en tekst i morgen. Leo vil vise bestefar et bilde. Finn to løsninger.", "For eksempel: Leo viser bildet først, for det tar to minutter, og så får Mira resten av kvelden. Eller: Leo viser bildet på en telefon, så Mira kan skrive med en gang.", { linjer: 3 }),
-  O(4, "Er dette en konflikt eller mobbing? Forklar. a) To venner er uenige om hvem som vant. b) Tre elever gjemmer skoene til den samme gutten hver uke. c) To søsken vil se hver sin film.", "a) Konflikt. De er like sterke, og det handler om én sak. b) Mobbing. Det er flere mot én, og det skjer igjen og igjen. c) Konflikt.", { linjer: 4 }),
+  O(4, "Er dette en konflikt eller mobbing? Forklar. a) To venner er uenige om hvem som vant. b) Tre elever gjemmer skoene til den samme gutten hver uke. c) To søsken vil se hver sin film.", "a) Konflikt. De er like sterke, og det handler om én sak. b) Mobbing. Det er flere mot én, og det skjer igjen og igjen. c) Konflikt.", { linjer: 3 }),
   O(5, "Skriv samtalen når en megler hjelper Nora og Samir. Megleren skal ikke si hvem som har rett. Få med minst ett jeg-budskap fra hver av dem.", "Her finnes det ikke ett riktig svar. Sjekk at megleren stiller spørsmål, at begge får snakke, og at løsningen kommer fra Nora og Samir.", { linjer: 8 })
 ] },
 { navn: "Grensene dine", ferd: ["sf4-vern"], antall: 1, inn: [
@@ -88,9 +91,9 @@ return [
 { navn: "To hjem og ett speil", km: "KM14668", inn: [
   { f: budkort(12) },
   { les: "Mandagssekken", av: "Rjukan, 30. mai", tekst: "Aksel hadde stikka i den røde sekken. Den røde var for uker hos mamma. Den blå sto hos pappa, tre minutter unna på sykkel.\n\n«Er det ikke rart å ha to rom?» spurte Samir i telefonen.\n\n«Nei,» sa Aksel. «Er det ikke rart å ha ett?»\n\nDet eneste rare var beskjedene. I mars skulle klassen på skitur. Skolen skrev til mamma, men den uken var Aksel hos pappa. Aksel kom i joggesko.\n\n«Det var **skolen** som glemte,» sa pappa. «Ikke vi.» Aksel skrev det opp som sak til tinget." },
+  { tab: [["", "Aksels liste til skolen"], ["1", "Send beskjeder til **begge** hjemmene."], ["2", "Si «hjemme hos deg», ikke «hjemme hos mor og far»."], ["3", "La elevene lage to kort til jul hvis de vil."], ["4", "Spør oss. Vi vet hva som virker."]], t: "Små ting kan gjøre stor forskjell." },
   "Omtrent tre av fire barn i Norge bor sammen med begge foreldrene sine (2026). De andre bor på mange andre måter. Noen har to hjem. Noen bor med én forelder, hos besteforeldre eller i **fosterhjem**. Et fosterhjem er en familie der barn bor når de ikke kan bo hjemme, en stund eller til de blir voksne.\n\nDet finnes ingen vanlig familie som de andre skal måles mot. Det barn trenger, er det samme overalt: noen som er glad i dem, passer på dem og kommer når de har lovet det.",
   { f: familierad(), t: "Tre av familiene stikka har møtt eller skal møte." },
-  { tab: [["", "Aksels liste til skolen"], ["1", "Send beskjeder til **begge** hjemmene."], ["2", "Si «hjemme hos deg», ikke «hjemme hos mor og far»."], ["3", "La elevene lage to kort til jul hvis de vil."], ["4", "Spør oss. Vi vet hva som virker."]], t: "Små ting kan gjøre stor forskjell." },
   "### Da byen hentet sola ned\nRjukan ligger i en trang dal. Fra oktober til mars står sola så lavt at fjellet i sør skygger for den. Hele byen ligger i skygge.\n\nI 2013 satte de opp tre store **speil** høyt oppe på fjellet i nord. De følger sola og sender en flekk av lys ned på torget. Den oktoberdagen de ble tatt i bruk, sto folk på torget med solbriller og solstoler.",
   { f: solspeilet(), t: "Slik virker solspeilet på Rjukan. Dalen er sett fra siden." },
   { tenk: "Hva har speilet på Rjukan og lista til Aksel til felles?", svar: "For eksempel: Begge viser at folk kan gjøre noe med det som ikke er bra nok. De ventet ikke på at fjellet eller skolen skulle endre seg av seg selv." },
@@ -104,6 +107,6 @@ return [
   O(5, "Solspeilet kostet omtrent fem millioner kroner. Noen syntes at det var bortkastet. Andre elsker det. Skriv ett argument for hver side. Hva synes du?", "Her finnes det ikke ett riktig svar. Mot: Pengene kunne gått til skole eller veier. For: Folk blir glade, møtes på torget og får besøk av turister.", { linjer: 5 })
 ] }
   ],
-  sam: ["Identiteten din er alt som gjør deg til deg. Du er mange ting på samme tid.", "Å stå utenfor gjør vondt og er ikke din feil. Den som ser det, kan spørre, si fra og hente en voksen.", "I en konflikt ligger det viktigste ofte under det vi sier. Bruk jeg-budskap, og let etter det begge trenger.", "Mobbing er ikke en konflikt. Da må voksne stoppe det.", "Kroppen din er din. Vold og overgrep er alltid forbudt, og det er aldri barnets skyld.", "Alarmtelefonen for barn og unge har nummer 116 111. Den er gratis og svarer hele døgnet.", "Familier er av mange slag. Det viktigste er at noen er glad i deg og passer på deg."] },
+  sam: ["Identiteten din er alt som gjør deg til deg. Du er mange ting på samme tid.", "Å stå utenfor gjør vondt og er ikke din feil. Den som ser det, kan spørre, si fra og hente en voksen.", "I en konflikt ligger det viktigste ofte under det vi sier. Bruk jeg-budskap, og let etter det begge trenger.", "Mobbing er ikke en konflikt. Da må voksne stoppe det.", "Kroppen din er din. Vold og overgrep er alltid forbudt, og det er aldri barnets skyld.", "Alarmtelefonen for barn og unge har nummer 116 111. Den er gratis og svarer hele døgnet.", "Familier er av mange slag. Det viktigste er at noen er glad i deg og passer på deg."], samf: hjelp() },
 ]; }];
 }

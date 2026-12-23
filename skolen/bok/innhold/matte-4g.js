@@ -68,7 +68,7 @@ return [
     { eks: "Una spiser " + B(4, 5) + " vaffel, og så " + B(3, 5) + " til. Hvor mye blir det?", f: vafler([5, "og", 2]), los: ["Legg sammen tellerne: 4 + 3 = 7. Det blir " + B(7, 5) + ".", "7 femdeler er mer enn én hel, for en hel vaffel er 5 femdeler.", "Ta ut den hele: 7 − 5 = 2. Det er **1 hel og " + B(2, 5) + "**, og det skrives " + M("1 2/5") + "."] },
     { eks: "Det er 2 vafler på fatet. Selma tar " + B(3, 5) + ". Hvor mye er igjen?", los: ["Gjør de hele om til femdeler: 2 vafler er 10 hjerter, altså " + B(10, 5) + ".", M("10/5 − 3/5 = 7/5"), "Det er " + M("1 2/5") + " vaffel igjen. «Bare foreløpig,» sier Selma."] },
     { tenk: "Kan du legge sammen " + B(1, 2) + " og " + B(1, 4) + "? Nevnerne er jo ikke like.", svar: "Ja, hvis du gjør dem like først. En halv er to firedeler, og " + M("2/4 + 1/4 = 3/4") + "." },
-    { gjor: "Finn en vaffelplate eller tegn 6 vafler med 5 hjerter. Slå to terninger, og ta så mange hjerter som terningene viser til sammen. Skriv det du fikk som brøk **og** som hele vafler og femdeler. Den som først har fått 5 hele vafler, vinner.", navn: "Vaffelkappløp" }
+    { gjor: "Hver av dere tegner 6 vafler med 5 hjerter. Slå to terninger etter tur, og fargelegg så mange hjerter som terningene viser til sammen. Skriv hva du fikk som brøk **og** som hele vafler og femdeler. Den som først har fått 5 hele vafler, vinner.", navn: "Vaffelkappløp" }
   ], oppg: [
     O(1, "Regn ut.\n\na) " + M("1/5 + 3/5") + "\nb) " + M("5/8 − 2/8") + "\nc) " + M("4/9 + 4/9"), "", "a) " + B(4, 5) + " b) " + B(3, 8) + " c) " + B(8, 9)),
     O(2, "Hvor mye mangler på en hel?\n\na) " + B(3, 7) + "\nb) " + B(1, 6) + "\nc) " + B(7, 10), "", "a) " + B(4, 7) + " b) " + B(5, 6) + " c) " + B(3, 10)),

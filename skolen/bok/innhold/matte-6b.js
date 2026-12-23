@@ -54,7 +54,7 @@ Oppstilling virker alltid. Men mange stykker går fortere i hodet, om du ser på
       O(3, "Hvilke siffer mangler?\n\n__,4 + 2,_5 = 6,15", "3,4 + 2,75 = 6,15. Fra hundredelene ser vi at 5-tallet kommer fra det andre tallet. 4 tideler og 7 tideler blir 11 tideler, altså 1 tidel og en ny ener.", {}),
       O(3, "En plankebit er 3,6 m. Hodan sager først av 1,25 m og så 0,8 m. Hvor mye er igjen?", "1,25 + 0,8 = 2,05. 3,6 − 2,05 = 1,55 m."),
       O(4, "Finn feilen. Adil skriver 7 − 2,38 = 5,38. Hvordan har han tenkt, og hva er riktig?", "Han har tatt 7 − 2 = 5 og bare flyttet ned 38 hundredeler, som om det sto 7,38. Men hundredelene skal **trekkes fra**: 7,00 − 2,38 = 4,62."),
-      O(4, "Fire planker er 1,25 m, 0,85 m, 1,5 m og 2,05 m. Hvilke av dem kan du legge etter hverandre så lengden blir nøyaktig\na) 2,1 m\nb) 3,6 m\nc) 4,4 m", "a) 1,25 + 0,85   b) 1,25 + 0,85 + 1,5   c) 0,85 + 1,5 + 2,05"),
+      O(4, "Fire planker er 1,25 m, 0,85 m, 1,5 m og 2,05 m. Hvilke av dem kan du legge etter hverandre så lengden blir akkurat dette?\na) 2,1 m\nb) 3,6 m\nc) 4,4 m", "a) 1,25 + 0,85   b) 1,25 + 0,85 + 1,5   c) 0,85 + 1,5 + 2,05"),
       O(5, "I en magisk firkant er summen den samme i alle rader, kolonner og på begge skråstrekene. Fyll ut resten.", "Summen er 1,5 (den øverste raden: 0,4 + 0,9 + 0,2). Andre rad: 0,3   0,5   0,7. Tredje rad: 0,8   0,1   0,6.", { f: svg(170, 170, [["0,4", "0,9", "0,2"], ["", "0,5", ""], ["", "", ""]].map((r, j) => r.map((t, i) => R(6 + i * 52, 6 + j * 52, 52, 52, "var(--kort)", { w: 2 }) + (t ? TX(32 + i * 52, 39 + j * 52, t, { s: 19, v: 700 }) : "")).join("")).join(""), "Magisk firkant med 0,4, 0,9 og 0,2 øverst og 0,5 i midten", 170) }),
       O(3, "**Spill for to: Nøyaktig 10.** Start på 0. Bytt på å legge til et tall mellom 0,1 og 1,5 (høyst én desimal). Den som lander **nøyaktig** på 10, vinner. Kommer du over 10, har du tapt. Spill tre ganger. Finnes det et tall du helst vil lande på før 10?", "Ja. Lander du på 8,4, kan den andre bare komme til mellom 8,5 og 9,9. Derfra kan du alltid nå 10, for det mangler fra 0,1 til 1,5.", { bred: true })
     ] },
@@ -69,7 +69,7 @@ Når du ganger et tall med 10, blir **hvert siffer verdt ti ganger så mye**. 9 
       { f: plasstabell([["9,8", "bla"], ["98,0", "rod"]], { kol: "HTEth", navn: ["9,8", "9,8 · 10"], pil: [], alt: "Plasstabell med 9,8 i øverste rad og 98,0 i raden under" }), t: "Fra 9,8 cm til 98 mm. Hvert siffer har flyttet én plass til venstre." },
 `Kommaet står egentlig stille. Det er sifrene som flytter seg. Men når vi skriver tallet, ser det ut som om kommaet hopper mot høyre: én plass for hver null i 10, 100 eller 1000. Deler du, går alt motsatt vei.`,
       { regel: "- **Gange** med 10, 100, 1000: kommaet går 1, 2, 3 plasser mot **høyre**. Tallet blir større.\n- **Dele** på 10, 100, 1000: kommaet går 1, 2, 3 plasser mot **venstre**. Tallet blir mindre.\n- Mangler det siffer, fyller du på med nuller.", navn: "Kommaet og nullene" },
-      { eks: "Regn ut a) 2,5 · 1000, b) 7,2 : 100.", los: ["a) Tre nuller, tre plasser mot høyre. 2,5 har bare ett siffer etter kommaet, så vi fyller på: 2,500 blir **2500**.", "b) To nuller, to plasser mot venstre. Foran 7 er det tomt, så vi fyller på: 007,2 blir **0,072**.", "Kontroll: 7,2 : 100 skal være mye mindre enn 1. Det stemmer."] },
+      { eks: "Regn ut 2,5 · 1000 og 7,2 : 100.", los: ["Tre nuller, tre plasser mot høyre. 2,5 har bare ett siffer etter kommaet, så vi fyller på: 2,500 blir **2500**.", "To nuller, to plasser mot venstre. Foran 7 er det tomt, så vi fyller på: 007,2 blir **0,072**.", "Kontroll: 7,2 : 100 skal være mye mindre enn 1. Det stemmer."] },
       { feil: "«3,4 · 10 = 3,40. Når du ganger med 10, setter du på en null.»", rett: "Det trikset virker bare for hele tall. 3,40 er like mye som 3,4, så da har ingenting skjedd. Sifrene må flytte: 3,4 · 10 = **34**." },
 `### Bytte enhet
 
@@ -131,7 +131,7 @@ Vi må gange 2,4 med 39,50. Før vi gjør det, ser vi på noe enklere: Hva betyr
       O(3, "Regn i hodet. Skriv hvordan du tenkte.\na) 2,5 · 12\nb) 0,25 · 36\nc) 9 · 1,9", "a) 5 · 6 = 30   b) 36 : 4 = 9   c) 9 · 2 − 9 · 0,1 = 18 − 0,9 = 17,1"),
       O(4, "Hodan skal kjøpe kantlister til bane 2. Banen er 5,6 m lang og 0,9 m bred, og det skal være list på alle fire sidene. Lista koster 28,50 kr per meter.\na) Hvor mange meter list trengs?\nb) Hva koster det?", "a) 5,6 + 0,9 + 5,6 + 0,9 = 13 m   b) 13 · 28,50 = 370,50 kr"),
       O(4, "Finn feilen uten å regne ut nøyaktig. Tre av svarene er feil. Hvilke?\na) 4,9 · 3,1 = 15,19\nb) 0,6 · 21 = 126\nc) 0,9 · 0,9 = 8,1\nd) 12,5 · 0,8 = 100", "b), c) og d) er feil.\nb) Litt over halvparten av 21, altså 12,6.\nc) Må være mindre enn 0,9: 0,81.\nd) Må være mindre enn 12,5: 10.\na) 5 · 3 = 15, så den stemmer."),
-      O(5, "Hvor er regnestykket størst? Bruk sifrene 1, 2, 3 og 4 én gang hver i __,__ · __,__\na) Finn det største svaret du kan få.\nb) Finn det minste.", "a) 4,1 · 3,2 = 13,12. (4,2 · 3,1 = 13,02 og 4,3 · 2,1 = 9,03.)\nb) 1,3 · 2,4 = 3,12. (1,4 · 2,3 = 3,22.)"),
+      O(5, "Hvor er regnestykket størst? Bruk sifrene 1, 2, 3 og 4 én gang hver i __,__ · __,__.\na) Finn det største svaret du kan få.\nb) Finn det minste.", "a) 4,1 · 3,2 = 13,12. (4,2 · 3,1 = 13,02 og 4,3 · 2,1 = 9,03.)\nb) 1,3 · 2,4 = 3,12. (1,4 · 2,3 = 3,22.)"),
       O(5, "Ganger du et tall med seg selv, får du 0,49. Hvilket tall er det? Finn også et tall som ganget med seg selv blir 0,0001.", "0,7 · 0,7 = 0,49, og 0,01 · 0,01 = 0,0001.")
     ] },
 
@@ -158,7 +158,7 @@ Hvor mange biter på 0,6 m kan vi sage av en planke på 4,5 m? Spørsmålet er: 
       O(1, "Regn ut.\na) 6,4 : 2\nb) 9,6 : 3\nc) 2,5 : 5\nd) 3 : 0,5", "a) 3,2   b) 3,2   c) 0,5   d) 6"),
       O(2, "Regn ut. Hent ned nuller når du trenger dem.\na) 7 : 2\nb) 9 : 4\nc) 8,1 : 6", "a) 3,5   b) 2,25   c) 1,35"),
       O(2, "Skriv et lettere stykke med samme svar, og regn ut.\na) 1,8 : 0,3\nb) 5,6 : 0,7\nc) 4 : 0,8", "a) 18 : 3 = 6   b) 56 : 7 = 8   c) 40 : 8 = 5"),
-      O(3, "En saftkanne rommer 3 liter. Hvor mange glass blir det når hvert glass tar\na) 0,2 liter?\nb) 0,25 liter?\nc) 0,4 liter?", "a) 15 glass   b) 12 glass   c) 7,5, altså 7 fulle glass og et halvt"),
+      O(3, "En saftkanne rommer 3 liter. Hvor mange glass blir det når hvert glass tar så mye?\na) 0,2 liter\nb) 0,25 liter\nc) 0,4 liter", "a) 15 glass   b) 12 glass   c) 7,5, altså 7 fulle glass og et halvt"),
       O(3, "Del med rest eller med komma? Skriv svaret slik det passer.\na) 50 kr deles likt på 4 barn.\nb) 50 elever fordeles på 4 grupper.\nc) Et tau på 50 m deles i 4 like deler.", "a) 12,50 kr til hver   b) To grupper med 12 og to med 13   c) 12,5 m"),
       O(4, "Hva er billigst per kilo?\n- 0,4 kg til 35,60 kr\n- 0,75 kg til 63 kr\n- 2,5 kg til 215 kr", "35,60 : 0,4 = 89 kr. 63 : 0,75 = 84 kr. 215 : 2,5 = 86 kr. Pakken på 0,75 kg er billigst per kilo."),
       O(4, "Finn feilen. «8,4 : 0,04 = 21, for 84 : 4 = 21.» Hva er riktig, og hvordan kan et overslag vise at 21 er feil?", "Begge må ganges med 100: 840 : 4 = 210. Overslag: Det går 25 biter på 0,04 i 1. I 8 går det omtrent 200."),

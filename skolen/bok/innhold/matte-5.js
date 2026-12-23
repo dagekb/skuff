@@ -35,7 +35,7 @@ const linje = ({ fra = 0, til = 1, n = 1, merk = [], hopp = [], navn = false, b 
   const ma = 30, X = v => ma + (v - fra) / (til - fra) * (b - 2 * ma - 8), opp = merk.some(m => m[3] !== "ned"), y = hopp.length ? 92 : opp ? 62 : 20; let u = F.linje(10, y, b - 6, y, { b: 2.6, pil: true });
   const ant = Math.round((til - fra) * n); for (let i = 0; i <= ant; i++) { const v = fra + i / n, hel = Math.abs(v - Math.round(v)) < 1e-9; u += F.linje(X(v), y - (hel ? 11 : 7), X(v), y + (hel ? 11 : 7), { b: hel ? 3 : 2.2 }); if (hel && !skjul.includes(Math.round(v))) u += F.tx(X(v), y + 31, heltall(Math.round(v)), { s: 18 }); else if (navn && !hel) u += BR(X(v), y + 31, [Math.round(v * n), n], { s: 14 }); }
   if (fin) for (let i = 0; i <= (til - fra) * fin; i++) u += F.linje(X(fra + i / fin), y - 4, X(fra + i / fin), y + 4, { b: 1.4 });
-  hopp.forEach(([p, q, t, f = "rod"]) => { const h = Math.min(52, 24 + Math.abs(X(q) - X(p)) * .3); u += F.bue(X(p), y - 9, X(q), y - 9, h, { f }) + (t !== undefined ? TB((X(p) + X(q)) / 2, y - 22 - h * .5 - (Array.isArray(t) ? 9 : 0), t, { s: Array.isArray(t) ? 14 : 16, f }) : ""); });
+  hopp.forEach(([p, q, t, f = "rod"]) => { const h = Math.min(52, 24 + Math.abs(X(q) - X(p)) * .3); u += F.bue(X(p), y - 9, X(q), y - 9, h, { f }) + (t !== undefined ? TB((X(p) + X(q)) / 2, y - 15 - h * .75 - (Array.isArray(t) ? 6 : 0), t, { s: Array.isArray(t) ? 14 : 16, f }) : ""); });
   let ned = 0; merk.forEach(([v, t, f = "rod", r]) => { u += C(X(v), y, 7, f); if (t !== undefined && t !== "") { if (r === "ned") { ned = 1; u += TB(X(v), y + 34, t, { s: Array.isArray(t) ? 16 : 17, f }); } else u += TB(X(v), y - (Array.isArray(t) ? 34 : 24), t, { s: Array.isArray(t) ? 16 : 17, f }); } });
   return svg(b, y + (navn || ned && merk.some(m => m[3] === "ned" && Array.isArray(m[1])) ? 58 : 42), u, alt, maks);
 };
@@ -281,7 +281,7 @@ Du slipper å tegne. Gang hele det første tallet med enerne, så med tierne, og
 
 Ballongen stiger 300 meter i minuttet. På 40 minutter blir det 300 · 40. Tolv, og så tre nuller: 12 000 meter.`,
     { feil: "50 · 40 = 200. «5 · 4 er 20, og det skal være to nuller. Det er to nuller i 200.»", rett: "Nullen i 20 kommer fra 5 · 4 og teller ikke med. Først 20, og *så* to nuller: **2000**. Et overslag hjelper også: 50 · 4 er alene 200, og 40 er ti ganger så mye som 4." },
-    { eks: "Kameraet tar 15 bilder i minuttet. Turen varer i 150 minutter. Hvor mange bilder blir det?", los: ["Vi skal regne ut 15 · 150. Overslag: 15 · 100 = 1500 og 15 · 200 = 3000, så svaret ligger midt mellom.", "Del opp 150 i 100 og 50: 15 · 100 = 1500 og 15 · 50 = 750.", "1500 + 750 = **2250 bilder**. Det passer med overslaget."] },
+    { eks: "Datamaskinen måler temperaturen 15 ganger i minuttet. Turen varer i 150 minutter. Hvor mange målinger blir det?", los: ["Vi skal regne ut 15 · 150. Overslag: 15 · 100 = 1500 og 15 · 200 = 3000, så svaret ligger midt mellom.", "Del opp 150 i 100 og 50: 15 · 100 = 1500 og 15 · 50 = 750.", "1500 + 750 = **2250 målinger**. Det passer med overslaget."] },
     { eks: "Regn ut 128 · 23.", f: F.areal([100, 20, 8], [20, 3], { d: 0 }), los: ["Nå har det ene tallet tre sifre, og vi får seks biter i stedet for fire.", "Øverste rad: 2000 + 400 + 160 = 2560. Nederste rad: 300 + 60 + 24 = 384.", "2560 + 384 = **2944**", "Overslag: 130 · 20 = 2600. Vi rundet av 23 til 20, så svaret skal være litt større. Det er det."] },
     `### Ganging går foran pluss
 

@@ -101,7 +101,7 @@ Mrs Pocket looks at the dog. The dog looks at Mrs Pocket. Mrs Pocket finds a yel
       "### Sin finnes ikke\n\n«Leo finner sekken *sin*, og Mira finner sekken *sin*.» På engelsk må du tenke på *hvem* som eier: {en:Leo finds **his** bag, and Mira finds **her** bag.}",
       { f: prat([["leo", "his scarf"], ["mira", "her glasses"], ["una", "her suitcase", { ekstra: 1 }], ["rev", "its tail"]], { s: 32, foran: h => G(740, h - 14, .62, koffert({ lapp: false })) }) },
       { feil: "{en:The dog wags it's tail. Its a happy dog.}", rett: "{en:The dog wags **its** tail. **It's** a happy dog.} {en:Its} er noe den *eier*. {en:It's} er kort for {en:it is}. Kan du bytte ut med {en:it is}? Da skal apostrofen være med." },
-      { visste: "London har også et stort hittegodskontor, for alt som blir glemt på bussene og T-banen. Mest er det telefoner, vesker og nøkler. Men der har de også fått inn en dommerparykk, en gressklipper, en utstoppet kulefisk og et helt trommesett! I 2025 ble under én av fem ting hentet igjen.", navn: "Hva folk mister" },
+      { visste: "London har også et stort hittegodskontor, for alt som blir glemt på bussene og T-banen. Mest er det telefoner, vesker og nøkler. Men der har de også fått inn en dommerparykk, en gressklipper, en utstoppet kulefisk og et helt trommesett! Bare omtrent én av fem ting blir hentet igjen.", navn: "Hva folk mister" },
       { snakk: "Alle legger én ting på et bord. Én holder opp tingene og spør: {en:Whose pencil is this?} (Hvem sin blyant er dette?) Svar uten å bruke navnet på tingen: {en:It's mine! It's hers! It's Jakob's!} Gjør det skikkelig fort til slutt.", navn: "Whose is this?" }
     ], oppg: [
       O(1, "Skriv {en:my, your, his, her, our} eller {en:their}.", fyll(["(jeg) ________ hat", "(de) ________ train", "(han) ________ ticket", "(vi) ________ show", "(hun) ________ camera"]), "a) {en:my} b) {en:their} c) {en:his} d) {en:our} e) {en:her}"),
@@ -116,7 +116,7 @@ Mrs Pocket looks at the dog. The dog looks at Mrs Pocket. Mrs Pocket finds a yel
       ep("Yes or no", "York, Friday, after the biscuits", `“Please, Mrs Pocket,” says Una. “Who is the owner?”
 “I can't tell you,” says Mrs Pocket. “A rule is a rule.”
 
-Omar thinks for a while. “Can we ask you some questions? You don't say anything. You only do like this.” He nods. Then he shakes his head.
+Omar thinks for a while. “Can we ask you some questions? You don't say anything. You just do this.” He nods. Then he shakes his head.
 
 Mrs Pocket thinks about it too. “Hm. That isn't telling. That's *playing*. Ten questions!”
 
