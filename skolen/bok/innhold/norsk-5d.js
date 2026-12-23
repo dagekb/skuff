@@ -23,7 +23,7 @@ const skarkart = (alt = "Kart over Vindskaret med rutene A til E og 1 til 4") =>
     + g5(X(5) - 20, Y(2) + 28, 1, p5("M0 -20L8 6L0 1L-8 6Z", TX5) + t5(0, 22, "N", { s: 14 }))
     + g5(X(0), Y(4) + 26, 1, hus(14, 6) + t5(34, 9, "hus eller hytte", { a: "start", s: 13, v: 600 }) + buss(158, 4) + t5(180, 9, "buss", { a: "start", s: 13, v: 600 }) + p5("M232 4h46", "none", TX5, 3, `stroke-dasharray="2 8"`) + t5(290, 9, "løype om vinteren", { a: "start", s: 13, v: 600 }) + skred(424, -8, 32, 24) + t5(464, 9, "skredfare", { a: "start", s: 13, v: 600 }) + r5(1, 30, 26, 10, "#8a4b2a", 2) + t5(34, 40, "bru", { a: "start", s: 13, v: 600 }) + e5(158, 35, 16, 8, "#8cc3ea", `stroke="#5fa3d8" stroke-width="2"`) + t5(180, 40, "vann", { a: "start", s: 13, v: 600 }) + p5("M232 35h46", "none", "#5fa3d8", 5) + t5(290, 40, "elv", { a: "start", s: 13, v: 600 })), 620, alt); };
 // To plakater til samme foredrag
-const plakat = god => ark5(280, 190, r5(4, 4, 272, 182, "#fff", 6, `stroke="#8a93ad" stroke-width="2"`) + (god ? t5(140, 40, "Hvorfor uler det?", { s: 23 }) + g5(14, 58, .394, uler().replace(/^<svg[^>]*>|<\/svg>$/g, "")) .replace(/^/, `<g>`) + "</g>" : t5(140, 26, "Vinden og hvorfor den lager lyd i pipa på hytta", { s: 10.500 }) + Array.from({ length: 13 }, (_, i) => p5(`M18 ${40 + i * 10.500}H${[262, 250, 258, 240, 262, 254, 200, 262, 246, 258, 262, 236, 170][i]}`, "none", "#6b7390", 2.600, `stroke-dasharray="${[14, 22, 9, 17][i % 4]} 4"`)).join("") + g5(190, 126, .5, F.dyr("lemen", { b: 140, skygge: false }))), 280, god ? "Plakat med stor overskrift og ett stort bilde" : "Plakat full av bitte liten skrift");
+const plakat = god => ark5(280, 190, r5(4, 4, 272, 182, "#fff", 6, `stroke="#8a93ad" stroke-width="2"`) + (god ? t5(140, 40, "Hvorfor uler det?", { s: 23 }) + g5(14, 58, .394, uler().replace(/^<svg[^>]*>|<\/svg>$/g, "")) .replace(/^/, `<g>`) + "</g>" : t5(140, 26, "Vinden og hvorfor den lager lyd i pipa på hytta", { s: 10.500 }) + Array.from({ length: 13 }, (_, i) => p5(`M18 ${40 + i * 10.500}H${[262, 250, 258, 240, 262, 254, 200, 262, 246, 258, 262, 236, 170][i]}`, "none", "#6b7390", 2.600, `stroke-dasharray="${[14, 22, 9, 17][i % 4]} 4"`)).join("") + F.dyr("lemen", { x: 192, y: 118, b: 78, skygge: false })), 280, god ? "Plakat med stor overskrift og ett stort bilde" : "Plakat full av bitte liten skrift");
 
 BOKER["norsk-5"].mer = [...(BOKER["norsk-5"].mer || []), () => [
   {
@@ -102,7 +102,7 @@ Mattis skrev notat på to måter. Først slik: *Lufta dirrer og sånn. Flaske.* 
           `Idris hadde valgt vinden. Ikke lyden, men farten. Han fant en tekst med en tabell i, og det første han gjorde, var å hoppe over tabellen. Det gjør mange. Men i en fagtekst er tabellen en del av teksten, og ofte står det beste der.`,
           { les: "Da vinden fikk navn", av: "Fra «Fjellboka», side 8", tekst: `Hvor mye blåser det når det «blåser litt»? For en som henger opp klær, er svaret ett. For en som skal over havet i en seilbåt, er det et helt annet.
 
-Den irske sjømannen Francis Beaufort var lei av at offiserene skrev vind på hver sin måte i skipsdagbøkene. I 1806 begynte han derfor å bruke en liste med faste trinn. Han målte ikke vinden, for det fantes ikke gode instrumenter om bord. I stedet så han på seilene. Trinnet ble bestemt av hvor mye seil skipet kunne føre uten at noe røk.
+Den irske sjøoffiseren Francis Beaufort ville ha ord som alltid betydde det samme. I 1806 begynte han derfor å bruke en liste med faste trinn i dagboka si. Han målte ikke vinden, for det fantes ikke gode instrumenter om bord. I stedet så han på seilene. Trinnet ble bestemt av hvor mye seil skipet kunne føre uten at noe røk.
 
 I dag måler vi vinden i meter i sekundet, men navnene bruker vi ennå. Skalaen går fra 0, som er stille, til 12, som er orkan. En orkan er så sjelden inne i landet at mange aldri opplever en. Langs kysten og på fjellet må folk regne med å møte den.
 
@@ -176,11 +176,12 @@ På nettet er det du som må finne ordene. Tenk slik: *Hvilke ord står det på 
 Stedet du har opplysningene fra, kalles en **kilde**. Kasper leste opp fra ei gammel bok: «Når lemenet blir riktig sint, sprekker det.» Linh fant det motsatte i *Fjellboka*: «Lemen kan være hissige, men de sprekker ikke. Døde lemen med hull i pelsen er tatt av rovdyr.» To bøker, to svar. Hvem har rett? Still fire spørsmål til kilden:`,
           { regel: "**Hvem** har laget den? Kan de noe om dette?\n\n**Når** ble den laget? Har vi lært mer siden da?\n\n**Hvorfor** ble den laget? For å forklare, for å selge noe, eller for å få oss til å le?\n\n**Hva sier andre?** Finn minst én kilde til som ikke har skrevet av den første.", navn: "Fire spørsmål til en kilde" },
           { eks: "Kaspers bok heter *Sagn og skrøner fra fjellet* og er fra 1911. *Fjellboka* er skrevet av to biologer i 2019. Hvem bør vi stole på når det gjelder lemenet?", los: ["**Hvem?** Biologer studerer dyr. Den som samlet skrøner, ville bevare gode historier.", "**Når?** Mellom 1911 og 2019 har forskere funnet ut mye om lemen.", "**Hvorfor?** Den ene vil underholde, den andre forklare.", "**Svar:** *Fjellboka*. Men skrønene er en fin kilde til noe annet: hva folk trodde før."] },
+          { f: byste5("Bergljot", { mine: "undrer", maks: 150 }), t: "Bergljot Moen (71)", side: true },
           `Det samme gjelder på nettet og når du spør et KI-program. Et KI-program kan svare feil med akkurat like sikker stemme som når det svarer riktig. Spør det gjerne, men sjekk svaret i en kilde du vet hvem som har laget.
 
 ### Mennesker er også kilder
 Linh ville skrive om hvordan det var på Stormbu før. Den beste kilden satt på en krakk og skrelte poteter.`,
-          { les: "«Æ lærte å kok graut te mange»", av: "Intervju med Bergljot Moen, verten på Stormbu. Spørsmål: Linh. Referat: Ylva.", f: byste5("Bergljot", { mine: "undrer", maks: 170 }), t: "Bergljot Moen (71)", tekst: `**Hvor lenge har du vært vert her?**
+          { les: "«Æ lærte å kok graut te mange»", av: "Intervju med Bergljot Moen, verten på Stormbu. Spørsmål: Linh. Referat: Ylva.", tekst: `**Hvor lenge har du vært vert her?**
 «Det her e vinter nummer trettiåtte.»
 
 **Hva er det verste som har skjedd?**

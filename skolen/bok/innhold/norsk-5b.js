@@ -30,7 +30,7 @@ De la bøkene utover golvet og bladde. Der var det regn i 1931, tyttebær i 1946
 Det var Linh som fant det. «Februar 1967», ropte hun. «Fem døgn!»
 
 Alle bøyde seg over siden. Den var brun i kanten, og skriften var pen og litt skrå.` },
-      { f: bokark5(["Femte døgn med storm. Vi er fem ved bordet.", "Fem tallerkener graut, fem skjeer, og til slutt", "var gryta tom. Veden holder. I kveld fikk vi høre", "om rypa en gang til, for alle ba om det.", { t: "Ingeniør T. Halvorsen, Oslo", x: 70, s: 15 }, { t: "Fru E. Halvorsen, Oslo", x: 70, s: 15 }, { t: "Anna Lid, lærar, Jølster", x: 70, s: 15 }, { t: "Olav Moen, Oppdal", x: 70, s: 15 }, ""], { dato: "18. februar 1967", b: 500, gulnet: true, figur: g5(330, 224, 1.150, rypestrek5()), alt: "Side fra hytteboka 18. februar 1967 med fire navn og en tegning av ei rype" }), t: "Siden Linh fant" },
+      { f: bokark5(["Femte døgn med storm. Vi er fem ved bordet.", "Fem tallerkener graut, fem skjeer, og til slutt", "var gryta tom. Veden holder. I kveld fikk vi høre", "om rypa en gang til, for alle ba om det.", { t: "Ingeniør T. Halvorsen, Oslo", x: 70, s: 15 }, { t: "Fru E. Halvorsen, Oslo", x: 70, s: 15 }, { t: "Anna Lid, lærar, Jølster", x: 70, s: 15 }, { t: "Olav Moen, Trondheim", x: 70, s: 15 }, ""], { dato: "18. februar 1967", b: 500, gulnet: true, figur: g5(330, 224, 1.150, rypestrek5()), alt: "Side fra hytteboka 18. februar 1967 med fire navn og en tegning av ei rype" }), t: "Siden Linh fant" },
       `«Halvorsen, Halvorsen, Lid, Moen», leste Kasper. Han telte på fingrene. «Det er fire.»
 
 «Og fem tallerkener», sa Mattis.

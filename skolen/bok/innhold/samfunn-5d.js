@@ -142,7 +142,7 @@ BOKER["samfunn-5"].mer = [...(BOKER["samfunn-5"].mer || []), () => [
     `### Høre til og være seg selv
     Alle mennesker har to behov på en gang. Vi vil **høre til**, og vi vil **være oss selv**. I et dårlig fellesskap må du velge. I et godt fellesskap får du begge deler.`,
     { feil: "Å behandle alle rettferdig er å behandle alle helt likt.", rett: "Alle skal ha **like muligheter**, og da trenger folk av og til ulike ting. Sier læreren alt med stemmen, er det likt for alle, men ikke for en som er døv." },
-    { eks: "Klassen skal invitere til fest for Simon, Frida og Lars, med alle familiene. Hvordan kan alle bli med?", los: ["**Spør hva som stenger noen ute.** Ikke hvem som er «annerledes», men hva som er i veien.", "**Trappa:** Klasserommet ligger i andre etasje, og Lars bruker rullestol. De flytter festen til biblioteket i første etasje.", "**Språket:** Heddas far er døv. De bestiller tolk i god tid.", "**Maten:** Noen spiser ikke svin, noen er vegetarianere, og én tåler ikke nøtter. De setter lapp på alle fatene.", "**Prisen:** Ingen skal ta med gave eller betale.", "Rampa og lappene er til hjelp for mange flere enn dem de var ment for."] },
+    { eks: "Klassen skal invitere til fest for Simon, Frida og Lars, med alle familiene. Hvordan kan alle bli med?", los: ["**Spør hva som stenger noen ute.** Ikke hvem som er «annerledes», men hva som er i veien.", "**Trappa:** Klasserommet ligger i andre etasje, og Lars bruker rullestol. De flytter festen til biblioteket i første etasje.", "**Språket:** Heddas far er døv. De bestiller tolk i god tid.", "**Maten:** Noen spiser ikke svin, noen er vegetarianere, og én tåler ikke nøtter. De setter lapp på alle fatene.", "**Prisen:** Ingen skal ta med gave eller betale.", "Rommet uten trapp og lappene på fatene er til hjelp for mange flere enn dem de var ment for: besteforeldre, småsøsken i vogn og den som glemte å si fra."] },
     `Når noe er laget slik at flest mulig kan bruke det fra starten, heter det **universell utforming**. Heisen på togstasjonen er også god å ha for den som har barnevogn, koffert eller et brukket bein.
 
     ### Fordommer
@@ -216,7 +216,7 @@ BOKER["samfunn-5"].mer = [...(BOKER["samfunn-5"].mer || []), () => [
     { grad: 5, sp: "Lag fem regler for klassechatten deres. Hver regel skal være kort, mulig å følge og ha en grunn. Hva skal skje hvis noen bryter dem?", linjer: 5, svar: "For eksempel: «Spør før du deler bilde av noen, for ansiktet er deres eget.» «Ingen meldinger etter kl. 20, for folk skal få fred.» Følgen bør passe til det som er gjort, for eksempel å slette, si unnskyld og ta en prat." }
   ] },
   /* ---------- 5E ---------- */
-  { navn: "Skal kartet bli hengende?", ferd: ["sf5-drofte"], antall: [1, 1, 0, 1, 1], km: "KM14682 KM14693 KM14696", inn: [
+  { navn: "Skal kartet bli hengende?", ferd: ["sf5-drofte"], antall: [1, 1, 0, 0, 1], km: "KM14682 KM14693 KM14696", inn: [
     `Rektor har fått med seg hele saken. Hun kommer inn i 5B med et tilbud fra en butikk. «Vi har råd til et nytt europakart,» sier hun. «Det gamle er gammelt, det har feil grenser, og noen har tegnet på det. Skal vi kaste det? Skriv til meg hva dere mener.»
 
     Klassen er delt på midten.
@@ -244,8 +244,9 @@ BOKER["samfunn-5"].mer = [...(BOKER["samfunn-5"].mer || []), () => [
     { snakk: "Velg en sak som gjelder klassen deres: Skal alle ha leksefri i desember? Skal man få velge plass selv? Del klassen i to, uansett hva dere mener. Den ene halvdelen finner argumenter for, den andre mot. Bytt side etter fem minutter. Har noen ombestemt seg?", navn: "Bytt side" }
   ], oppg: [
     { grad: 1, sp: "Er det et argument eller bare en mening?\n\na) Lekser er teit.\n\nb) Vi bør ha lengre friminutt, for da rekker vi å spise ferdig.\n\nc) Hund er best.\n\nd) Vi bør gå til skolen, fordi det blir mindre biltrafikk.", svar: "a) bare mening. b) argument. c) bare mening. d) argument." },
-    { grad: 3, sp: "Skriv et argument **for** og et argument **mot**: Skolen skal samle inn alle telefoner om morgenen.", linjer: 3, svar: "For: Da får alle fred til å jobbe, og ingen blir tatt bilde av i smug. Mot: Noen trenger telefonen, for eksempel til å måle blodsukkeret, og man lærer ikke å la den ligge når man aldri får prøve." },
-    { grad: 4, sp: "En i klassen sier: «Alle vet at gamle kart er verdiløse.» Hvorfor er ikke dette et godt argument? Gjør det bedre.", svar: "«Alle vet» er ikke en grunn, og det stemmer ikke. Bedre: «Gamle kart passer dårlig til å lære dagens grenser, fordi flere land har blitt delt siden de ble trykt.»" }
+    { grad: 3, sp: "Skriv et argument **for** og et argument **mot**: Skolen skal samle inn alle telefoner om morgenen.", linjer: 3, bred: true, svar: "For: Da får alle fred til å jobbe, og ingen blir tatt bilde av i smug. Mot: Noen trenger telefonen, for eksempel til å måle blodsukkeret, og man lærer ikke å la den ligge når man aldri får prøve." },
+    { grad: 4, sp: "En i klassen sier: «Alle vet at gamle kart er verdiløse.» Hvorfor er ikke dette et godt argument? Gjør det bedre.", bred: true, svar: "«Alle vet» er ikke en grunn, og det stemmer ikke. Bedre: «Gamle kart passer dårlig til å lære dagens grenser, fordi flere land har blitt delt siden de ble trykt.»" },
+    { grad: 5, sp: "Skriv til rektor på skolen din om en sak du bryr deg om. Bruk de fire delene, vis at du forstår dem som er uenige, og prøv å finne en tredje løsning slik Hedda gjorde.", linjer: 8, bred: true, svar: "Sjekk teksten din: Står saken i den første setningen? Har du minst ett argument for og ett mot, med *fordi* eller *for*? Har du brukt *på den andre siden* eller *jeg skjønner at*? Står det til slutt hva du mener, og hvorfor det veier tyngst?" }
   ] }
   ],
   sam: [

@@ -124,7 +124,7 @@ Vennlig hilsen Terje Moen, eiendomsavdelingen` },
       { tab: [["", "Til en venn", "Til en du ikke kjenner"], ["**Hilsen**", "Heisann!", "Hei, / Til rektor Berg"], ["**Språk**", "Du aner ikke hva som skjedde", "Jeg skriver fordi …"], ["**Avslutning**", "Klem / Snakkes", "Vennlig hilsen + navnet ditt"]] },
       { eks: "Hva er et godt emne?", los: ["*Hei* sier ingenting. *Viktig!!!* ligner søppelpost.", "*Spørsmål* er bedre, men om hva?", "**Kan fjerdeklasse få låne gymsalen på torsdag?** Nå vet rektor hva det gjelder før hun har åpnet e-posten."] },
       { regel: "Send aldri passord eller adressen din til noen du ikke kjenner, og ikke bilder av andre uten at de har sagt ja. Får du et brev eller en e-post som sier at du må skynde deg og trykke på noe: Vis det til en voksen.", navn: "Nettvett" },
-      { feil: "Å skrive hele historien fra begynnelsen: «Hei! Det begynte i fjor da Omar fant ei dør …»", rett: "Kom til saken i den **første** setningen. Resten kan komme etterpå, hvis noen spør." }
+      { feil: "«Hei! Det begynte i fjor da Omar fant ei dør …»", rett: "Kom til saken i den **første** setningen. Resten kan vente." }
     ], oppg: [
       O(1, "Hvilken avslutning passer til rektor?\n\na) Klemklem og hadebra\n\nb) Vennlig hilsen Ibrahim, 4B\n\nc) Snakkes!", "b"),
       O(4, "Skriv en e-post til rektor eller kommunen om noe du vil spørre om. Bruk skjemaet.", "Sjekk: Forstår leseren saken etter første setning? Står det hva du ønsker, og når du trenger svar?", { f: skjema([["Emne", 1], ["Hilsen", 1], ["Saken", 2], ["Jeg ønsker", 1], ["Avslutning", 1]]) }),
