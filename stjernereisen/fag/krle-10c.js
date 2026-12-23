@@ -371,7 +371,7 @@ Hva viser fortellingen om **uenighetsfellesskap**? # Man kan samarbeide uten å 
 2 # Hva kan du si når du trenger tid i en diskusjon? # «Det må jeg tenke på før jeg svarer.» # «Du vant, og jeg gir meg for alltid.»|«Nå snakker vi om noe helt annet.»|«Det der sa jeg egentlig aldri.» # Å tenke seg om er ikke å tape. Det viser at du tar saken på alvor.
 3 # Hvorfor blir din egen mening bedre av å møte det **sterkeste** motargumentet? # Du oppdager svakheter og kan gjøre begrunnelsen bedre # Du får vist at motparten er dårlig til å tenke|Du slipper å ha en egen begrunnelse|Du kan gjenta det samme litt høyere # John Stuart Mill skrev at den som bare kjenner sin egen side av saken, kjenner lite til den.
 3 # To elever er uenige om hijab i politiet. Den ene sier «nøytralitet», den andre «mangfold». Hva er de uenige om? # Hvilken verdi som veier tyngst # Hva som står i Koranen om politiet|Hvor mange som jobber i politiet|Hvordan man staver ordet hijab # Begge verdiene er gode. Derfor må de veies, ikke bare slås opp.
-3 # Hvorfor er det problematisk å spørre: «Hva mener **muslimer** om dette, Fatima?» # Én person kan ikke svare for nesten to milliarder # Fatima vet sikkert ikke hva islam er|Man bør aldri stille spørsmål om religion|Spørsmålet er for lett for tiende trinn # Spør heller: «Hva tenker du?» Da får hun være seg selv.
+3 # Hvorfor er det problematisk å spørre: «Hva mener **muslimer** om dette, Fatima?» # Én person kan ikke svare for to milliarder # Fatima vet sikkert ikke hva islam er|Man bør aldri stille spørsmål om religion|Spørsmålet er for lett for tiende trinn # Spør heller: «Hva tenker du?» Da får hun være seg selv.
 3 # Hva er forskjellen på å være **respektfull** og å være **enig**? # Respekt gjelder personen, enighet gjelder meningen # Respekt er det man føler, enighet det man sier høyt|Respekt gjelder eldre, enighet gjelder venner|Det er to ord for det samme # Du kan si «jeg er helt uenig» på en respektfull måte.
 3 # Hva er en god måte å vise at du har **lyttet**? # Å gjengi poenget med egne ord # Å nikke mens du ser på mobilen|Å avbryte når du er enig|Å si det samme som du sa i sted # Da får den andre rettet deg hvis du har misforstått.
 3 # Når er det riktig å **avslutte** en diskusjon? # Når den er blitt til hets eller trusler # Når den andre har et godt poeng|Når du oppdager at du tok feil|Når dere er uenige om en verdi # Å gå er ikke å gi opp. Hets skal ikke behandles som et vanlig argument.
@@ -396,5 +396,156 @@ mening før du vet # fordom # fakta|dialog|toleranse
 egen kultur som fasit # etnosentrisme # toleranse|empati|dialog
 uenige, men sammen # uenighetsfellesskap # ekkokammer|monolog|sensur
 godta det som er annerledes # toleranse # fordom|propaganda|sensur`
+});
+/* ============================== KILDER TIL RELIGION OG LIVSSYN ============================== */
+/* tema: [[spørsmål, kilde, hvorfor]] */
+const KTEMA = [
+  ["pilegrimsreisen til Mekka", [["Hva sier islams hellige tekst om reisen?", "en oversettelse av Koranen", "Teksten selv er primærkilden når spørsmålet gjelder hva som står i den"], ["Hvordan opplevde en norsk kvinne reisen?", "et intervju med henne", "Bare hun kan fortelle hvordan det var for henne"], ["Hvor mange reiste i fjor?", "statistikk fra myndighetene i Saudi-Arabia", "De teller pilegrimene som kommer"], ["Hvordan har flytrafikken forandret reisen de siste hundre årene?", "en forskningsartikkel om pilegrimsreisens historie", "Forskere sammenligner mange kilder over lang tid"]]],
+  ["konfirmasjon i Norge", [["Hvor stor andel av 15-åringene konfirmerte seg i kirken i 2024?", "en tabell fra Statistisk sentralbyrå", "Statistikk svarer på spørsmål om antall og andel"], ["Hva vil kirken at konfirmantene skal lære?", "kirkens egen plan for konfirmasjonstiden", "Planen er en normativ kilde: Den sier hvordan det skal være"], ["Hvordan var det å stå til konfirmasjon i 1890?", "et brev fra en konfirmant på den tiden", "Brevet er en primærkilde fra tiden selv"], ["Hvorfor velger noen humanistisk konfirmasjon?", "en undersøkelse der ungdom begrunner valget", "Vi må spørre dem som har valgt"]]],
+  ["læstadianismen", [["Hva forkynte Læstadius selv?", "prekenene hans", "Prekenene er primærkilder til hans egne ord"], ["Hvordan er det å vokse opp i en læstadiansk familie i dag?", "intervjuer med ungdom fra flere familier", "Flere stemmer viser variasjonen"], ["Hvilken betydning hadde vekkelsen for samisk språk?", "en doktorgrad om språk og religion i nord", "Forskeren har brukt mange kilder og kan se utviklingen"], ["Hvordan så prestene fra sør på vekkelsen på 1800-tallet?", "brev fra prestene til biskopen", "Brevene viser hvordan prestene så det, ikke hvordan det nødvendigvis var"]]],
+  ["buddhisme i Norge", [["Hvor mange er medlem i buddhistiske trossamfunn?", "tall fra Statistisk sentralbyrå", "Medlemstall føres hvert år"], ["Hvordan foregår en feiring av vesak i et tempel?", "egen observasjon av feiringen, med notater", "Du ser selv hva som skjer"], ["Hva lærer Buddha om lidelse?", "en tekst fra Tripitaka i oversettelse", "Læren finner du i de hellige tekstene"], ["Hvorfor kom vietnamesiske flyktninger til Norge?", "en historisk artikkel om båtflyktningene", "Bakgrunnen for flukten krever historisk oversikt"]]],
+  ["reformasjonen", [["Hva mente Luther om avlat?", "Luthers egne teser fra 1517", "Tesene er skrevet av ham selv"], ["Hvordan ble klostrenes jord fordelt i Norge?", "gamle jordebøker og regnskaper", "Regnskap viser hvem som eide hva"], ["Hvordan tolker historikere betydningen av reformasjonen i dag?", "en ny fagbok i historie", "Nye fagbøker viser hva forskere mener nå"], ["Hvordan framstiller en spillefilm Luther?", "filmen selv", "Når spørsmålet gjelder framstillingen, er filmen primærkilden"]]],
+  ["holdninger til jøder i Norge", [["Hvor utbredt er fordommer mot jøder i befolkningen?", "en stor spørreundersøkelse om holdninger", "Et tilfeldig utvalg gir et bilde av hele befolkningen"], ["Hvordan er det å være ung jøde i Norge?", "samtaler med flere unge jøder", "De kjenner hverdagen selv"], ["Hva sto det i Grunnloven fra 1814 om jøder?", "den opprinnelige teksten til § 2", "Lovteksten er en primærkilde"], ["Hvilke stereotypier brukte aviser rundt 1920?", "et utvalg gamle avistegninger", "Tegningene viser stereotypiene direkte"]]]
+];
+const kildeO = (n, r) => {
+  const [tema, l] = r.av(KTEMA), i = r.hel(0, 3), [q, k, w] = l[i], andre = l.filter((_, j) => j !== i);
+  if (n < 3 || r.sjanse(0.55)) return { type: "valg", sp: `Du skriver om **${tema}**.\n*${q}*\nHvilken kilde egner seg best til å svare på det?`, svar: k, feil: andre.map(x => x[1]), hint: "Spør: Handler det om antall, om opplevelser, om hva en tekst sier, eller om en lang utvikling?", losning: `**${stor(k)}** passer best. ${w}.` };
+  return { type: "valg", sp: `Du skriver om **${tema}** og har funnet dette: ${k}.\nHvilket spørsmål kan kilden best svare på?`, svar: q, feil: andre.map(x => x[0]), hint: "Hvem har laget kilden, og hva vet de noe om?", losning: `**${stor(k)}** kan svare på «${q}» ${w}.` };
+};
+Object.assign(FIG, {
+  sporkilde: () => F.tabell([["Spør", "Se etter"], ["Hvem?", "Er avsenderen fagperson, troende, motstander eller ukjent?"], ["Hvorfor?", "Vil kilden informere, overbevise eller selge?"], ["Når?", "Er den fra tiden det gjelder, eller skrevet senere?"], ["Hva sier andre?", "Stemmer det med uavhengige kilder?"], ["Passer den?", "Svarer den på akkurat mitt spørsmål?"]]),
+  tokilder: () => F.tabell([["", "Kilde A", "Kilde B"], ["hva", "nettsiden til en menighet", "forskningsartikkel"], ["sier", "«Vi er et varmt fellesskap for alle»", "«Flere tidligere medlemmer følte seg presset»"], ["laget av", "menigheten selv", "forsker som intervjuet 24 personer"], ["svakhet", "vil vise seg fra sin beste side", "få personer, og alle har sluttet"]]),
+  kisvar: () => F.chat([["Du", "Hva sier Koranen om månen?"], ["KI", "I sure 114, vers 99, står det at månen er laget av sølv."], ["Du", "Sure 114 har bare seks vers …"]]),
+  andel: () => F.soyler([["alle over 16 år", 47, "bla"], ["resten", 53, "graa"]], { enhet: " %" }),
+  medl: () => F.kilde("Den norske kirke hadde 3 431 223 medlemmer ved utgangen av 2025. Det er 60,9 prosent av befolkningen.", { slag: "Statistikk", hvem: "Statistisk sentralbyrå", naar: "2026" }),
+  undersok: () => F.kilde("47 prosent av dem over 16 år sier at de tilhører en religion eller et livssyn.", { slag: "Spørreundersøkelse fra 2020", hvem: "Statistisk sentralbyrå" }),
+  avstem: () => F.kilde("91 prosent mener at religion hører fortiden til! 312 lesere har stemt.", { slag: "Avstemning på et nettsted for ateister", tenkt: true })
+});
+tiende({
+  id: "kr10-kildekritikk", navn: "Kilder til religion og livssyn", ikon: "🔎", om: "Velg kilder, sammenlign dem og vurder hva de kan og ikke kan brukes til.",
+  forklar: () => [
+    { t: "Du spør en KI hva Koranen sier om månen. Den svarer med sure og vers. Det ser overbevisende ut, helt til du slår opp og ser at verset ikke finnes. **Kildekritikk** handler ikke om å mistenke alt. Det handler om å vite *hva du kan bruke en kilde til*.", f: FIG.kisvar() },
+    { t: "Still fem spørsmål til kilden: Hvem? Hvorfor? Når? Hva sier andre? Passer den til mitt spørsmål? Det siste er det folk oftest glemmer. En helt sann kilde kan være ubrukelig hvis den svarer på noe annet.", f: FIG.sporkilde() },
+    { t: "Tekster *innenfra* er skrevet av dem som tror eller hører til. Tekster *utenfra* er skrevet av andre, for eksempel forskere. Innenfra får du vite hva troen betyr. Utenfra får du oftere sammenligning og kritikk. Ingen av dem er nøytral av seg selv, og de beste besvarelsene bruker begge.", f: F.bilde("helligeboker", { utforsk: true }) },
+    { t: "Når to kilder er **uenige**, må du ikke bare velge den du liker best. Finn ut hvorfor de er uenige. Kanskje spør de ulike mennesker, bruker ulike ord eller har ulike mål. Se på tabellen: Begge kildene kan være ærlige, men de forteller om hver sin del av virkeligheten.", f: FIG.tokilder() },
+    { t: "**Tall** må også tolkes. Over 60 prosent er medlem i Den norske kirke, men bare 47 prosent sier at de tilhører en religion eller et livssyn. Tallene er ikke i strid. Det ene måler *medlemskap*, det andre måler *hva folk selv svarer*. Se alltid etter hva som er målt, hvor mange som er spurt, og hvem som er spurt.", f: FIG.undersok() },
+    { t: "**KI** kan hjelpe deg å komme i gang, foreslå søkeord og forklare vanskelige ord. Men den lager tekst som høres sannsynlig ut, og kan finne på både sitater og bøker. Bruk den aldri som eneste kilde. Gå til leksikon, statistikk, hellige tekster og fagartikler, og skriv ned hvor du fant hver opplysning.", f: F.tabell([["Kilde", "Fin til", "Pass på"], ["SNL", "oversikt skrevet av fagfolk", "kort"], ["Wikipedia", "oversikt og lenker videre", "alle kan redigere"], ["KI", "ideer og forklaring", "kan dikte"], ["hellig tekst", "hva som faktisk står der", "må tolkes"]]) },
+    { t: "**Husk** formelen til muntlig: «Jeg har brukt … *fordi* … En svakhet ved kilden er … *Derfor* sammenlignet jeg den med …» Da viser du at du har valgt kildene med vilje." }
+  ],
+  E: [[1, 5, 6, kildeO]],
+  DEL: [{ g: "12", b: "helligeboker", k: "bibelen koranen toraen vedaene tripitaka guru" }],
+  B: `primærkilde # en kilde fra tiden eller personen selv
+sekundærkilde # en kilde som bygger på andre kilder
+normativ kilde # en kilde som sier hvordan noe bør være
+deskriptiv kilde # en kilde som beskriver hvordan noe er
+innenfraperspektiv # sett fra dem som selv tror eller hører til
+utenfraperspektiv # sett fra noen som ikke hører til gruppen
+tendens # at kilden er farget av hva avsenderen ønsker
+representativt utvalg # at de som er spurt, ligner på hele gruppen
+uavhengige kilder # kilder som ikke har hentet opplysningen fra hverandre
+kildehenvisning # opplysninger som viser hvor du har funnet noe
+troverdighet # hvor mye grunn vi har til å stole på en kilde
+relevans # hvor godt en kilde passer til spørsmålet`,
+  T: [{ sp: "Er kilden en primærkilde eller sekundærkilde til det som står i parentesen?", kurver: ["Primærkilde", "Sekundærkilde"], hva: ["er primærkilder til det som står i parentesen", "er sekundærkilder til det som står i parentesen"], vekt: 2.8, hint: "Er kilden selv en del av det du undersøker, eller forteller den om andres kilder?", ting: `0 # Et vitneutsagn fra en overlevende fra Auschwitz (livet i leiren) # Personen var der selv
+0 # Koranen (hva teksten sier om faste) # Teksten er selve det du undersøker
+0 # En video av en bryllupsseremoni (hvordan seremonien foregår) # Du ser hendelsen direkte
+0 # Et bønneopprop fra 1905 (hva menigheten ba om) # Det er laget av menigheten selv
+0 # Dagboka til en misjonær (hvordan misjonæren tenkte) # Den viser tankene hans selv om han tar feil om andre
+0 # En lærebok fra 1950 (hva elever lærte den gangen) # Når spørsmålet er læreboka selv, er den primærkilde # 2
+1 # En lærebok i KRLE (reformasjonen) # Forfatteren var ikke der, men har lest andres kilder
+1 # En leksikonartikkel om Buddha (livet til Buddha) # Artikkelen bygger på andre tekster
+1 # En dokumentar fra i fjor (korstogene) # Den er laget 900 år senere
+1 # Et foredrag om samisk religion (noaidier på 1600-tallet) # Foredraget bygger på andres kilder
+1 # En podkast om Gandhi (saltmarsjen) # Den gjenforteller det andre har skrevet` },
+  { sp: "Hva er den viktigste svakheten ved kilden?", kurver: ["For få eller feil personer", "Vil selge eller overbevise", "Vet ikke hvem som står bak"], hva: ["har for få eller feil personer", "vil selge eller overbevise", "har ukjent avsender"], fra: 2, vekt: 2.8, hint: "Se etter hvem som er spurt, hva avsenderen ønsker, og om avsenderen er oppgitt.", ting: `0 # En nettside spør tre elever og skriver at «ungdom har sluttet å tro». # Tre personer kan ikke stå for alle
+0 # En undersøkelse om synet på kirken er bare gjort på en kirkekaffe. # De spurte går allerede i kirken
+0 # Et program intervjuer én tidligere munk og kaller det «sannheten om buddhismen». # Én historie er ikke hele religionen
+0 # En avstemning på et ateistnettsted viser at nesten ingen tror. # Leserne er ikke representative
+1 # En hjemmeside for et kurssted skriver at kurset har «forandret tusenvis av liv». # De tjener på at du melder deg på
+1 # En brosjyre fra en menighet forteller at alle trives der. # Menigheten vil ha nye medlemmer
+1 # Et parti skriver at én religion ødelegger landet. # Partiet vil ha stemmer
+1 # En sponset video sier at krystaller gir bedre karakterer. # Noen har betalt for budskapet
+2 # Et bilde av en brennende kirke deles med teksten «Skjedde i natt!», uten navn eller sted. # Vi kan ikke vite hvor det kommer fra
+2 # En tekst om jøder er delt tusen ganger, men ingen vet hvem som skrev den. # Uten avsender kan den ikke vurderes
+2 # En konto med navnet «Sannhet123» legger ut et sitat fra paven. # Kontoen er anonym og har ingen kilde
+2 # En lydfil skal være en imam i Oslo, men ingen navn er oppgitt. # Det kan være hvem som helst, eller en KI` }],
+  S: `1 # Samme kilde kan være god til ett spørsmål og dårlig til et annet. # En god kilde er god til alle spørsmål.
+1 # En KI kan finne på kilder som ikke finnes. # En KI kan bare gjengi det som er sant.
+2 # Statistikk viser hvor mange, men sjelden hvorfor. # Statistikk forklarer hvorfor folk tror det de tror.
+2 # Et leksikon er vanligvis en sekundærkilde. # Et leksikon er vanligvis en primærkilde.
+2 # Forskere kan også være farget av sitt eget ståsted. # Forskere har ikke noe ståsted, og er derfor alltid nøytrale.
+3 # En partisk kilde kan være nyttig hvis du vet at den er partisk. # En partisk kilde kan aldri brukes i en oppgave.
+3 # To aviser som har kopiert samme melding, er ikke uavhengige kilder. # Når to aviser skriver det samme, er de alltid uavhengige.
+3 # Medlemskap og tro er to ulike ting å måle. # Medlemskap og tro er det samme i statistikk.
+4 # En hellig tekst sier hva som står der, ikke hva alle troende gjør. # En hellig tekst viser nøyaktig hvordan alle troende lever.
+4 # Det kilden lar være å nevne, kan også fortelle noe. # Det kilden lar være å nevne, er aldri viktig.
+5 # At en kilde er gammel, gjør den ikke automatisk troverdig. # Jo eldre en kilde er, jo mer troverdig er den.
+5 # Uenighet mellom kilder kan være et funn i seg selv. # Uenighet mellom kilder betyr at begge er ubrukelige.`,
+  K: `23 # Du skal finne ut hvor mange muslimer som bor i Norge. Sett stegene i en god rekkefølge. # Skrive et presist spørsmål|Finne offisiell statistikk|Sjekke hva tallet måler|Sammenligne med en annen kilde|Skrive ned kildene # Spørsmålet kommer først. # Tallet for medlemmer i muslimske trossamfunn er ikke det samme som antallet muslimer.
+45 # Sett delene i en god kildevurdering i en tekst i rekkefølge. # Presentere kilden: hvem, hva og når|Forklare hva kilden brukes til|Peke på en styrke|Peke på en svakhet|Si hvordan du har veid opp for svakheten # Leseren må vite hva kilden er først. # Å veie opp betyr ofte å bruke en kilde til.`,
+  L: `12 # Et brev fra 1842 er en [primærkilde|sekundærkilde|allusjon] til tankene hos den som skrev det. En lærebok er vanligvis en [sekundærkilde|primærkilde|hellig tekst]. # Læreboka bygger på det andre har funnet.
+34 # Menighetens nettside er skrevet [innenfra|utenfra|i framtiden]. Den er [nyttig|ubrukelig|nøytral] når vi vil vite hva menigheten selv legger vekt på. # Vi må huske at den vil vise seg fra sin beste side.
+45 # Undersøkelsen spurte 50 personer utenfor en moské. [Derfor|Likevel|Tvert imot] kan den ikke si noe om [alle i Norge|de 50|den fredagen]. En [svakhet|styrke|regel] er altså utvalget. # Utvalget er ikke representativt for befolkningen.`,
+  M: `34 # Merk ordene som viser at kilden har en **tendens**. # Den [vakre] kirken fra [1160] ble dessverre [skjemmet] av et [stygt] tilbygg i [1870], men heldigvis [reddet] av [arkitekten] som er min [oldefar]. # Vakre, skjemmet, stygt og reddet er vurderinger. Årstallene og arkitekten er fakta. Oldefar forklarer hvorfor skribenten er begeistret, men er ikke selv en vurdering. # Hvilke ord ville en motstander av arkitekten aldri ha brukt?
+45 # Merk opplysningene som mangler støtte i en **kilde**. # Ifølge SSB var 60,9 prosent medlem i Den norske kirke i 2025.|*Forskere er enige om at alle egentlig er religiøse.|I artikkel 18 står det om religionsfrihet.|*Det er kjent at de fleste i sekter er ensomme.|*Mange sier at templet er byens eldste. # «Forskere er enige», «det er kjent» og «mange sier» høres trygt ut, men viser ikke til noe vi kan sjekke. # Hvilke påstander kan du slå opp akkurat nå?`,
+  P: [{ g: "2345", tittel: "Tre kilder om det samme møtet", tekst: `**Kilde 1, lokalavisen:** Rundt 60 personer møtte opp til åpen dag i gurdwaraen på lørdag. Det ble servert mat til alle.
+
+**Kilde 2, nettsiden til gurdwaraen:** For en fantastisk dag! Over hundre glade gjester kom for å lære om sikhismen. Takk til alle frivillige på kjøkkenet!
+
+**Kilde 3, en gjest i sosiale medier:** Var innom i dag, men det var ingen andre der. Maten var kjempegod!!
+
+Du skal skrive hvor mange som kom.`, sp: `Hvorfor kan kilde 1 og 2 gi ulike tall uten at noen lyver? # De kan ha telt til ulike tider eller på ulike måter # Den ene må ha skrevet om et annet land|Gurdwaraer har ikke lov til å telle folk|Avisen telte bare barn under ti år # Kanskje talte avisen én gang, og gurdwaraen alle som var innom i løpet av dagen.
+Hvilken **tendens** kan kilde 2 ha? # Den vil vise at dagen var vellykket # Den vil skjule at noen kom|Den vil få folk til å gå i kirken|Den vil at avisen skal stenge # Ord som fantastisk og glade viser begeistring.
+Hva kan være forklaringen på kilde 3? # Gjesten kom på et tidspunkt med få folk # Gjesten har aldri vært der|Maten ble servert et annet sted|Dagen ble avlyst # Én persons opplevelse gjelder bare den tiden personen var der.
+Hva er den beste måten å skrive det på? # «Mellom 60 og litt over hundre deltok, ifølge avisen og arrangøren.» # «Det kom over hundre, for det står på nettet.»|«Ingen kom, ifølge en gjest.»|«Det er umulig å si noe om saken.» # Oppgi begge anslagene og hvor de kommer fra.` },
+  { g: "45", tittel: "Oldemors bibel", tekst: `I familiebibelen på loftet står det med blekk: «Gud ga oss Anne i dag, 3. mars 1891. Må hun få leve.»
+
+Kirkeboka sier at Anne ble født 27. februar og døpt 3. mars. Hun døde sju uker gammel.
+
+En slektsbok fra 1970 skriver: «Familien var ikke særlig religiøs.»
+
+Folketellingen fra 1891 forteller at de var ni personer i to rom.`, sp: `Hvordan kan bibelen og kirkeboka si ulikt om 3. mars? # Den som skrev i bibelen, kan ha tenkt på dåpen # Kirkeboka må være en forfalskning|Anne ble født to ganger|Kalenderen var ikke funnet opp # Dåpsdagen kan ha føltes viktigst, eller noen skrev det ned senere. Vi vet ikke sikkert.
+Hvilken kilde taler **mot** påstanden i slektsboka? # Skriften i familiebibelen # Folketellingen|Antallet rom|Årstallet 1970 # «Må hun få leve» ligner på en bønn. Men én setning er lite å bygge på.
+Hva kan folketellingen fortelle som de andre ikke kan? # Hvor trangt familien bodde # Hva familien trodde på|Hvorfor Anne døde|Hvem som skrev i bibelen # Den gir fakta om livet, men ingen følelser.
+Hva er styrken ved å bruke alle fire kildene? # De utfyller hverandre og avslører feil # Da er det sikkert at alt er sant|Da slipper man å tolke noe selv|Da blir teksten lengre # Tro, datoer og levekår kommer fra ulike kilder.` }],
+  Q: `1 # Hva er **kildekritikk**? # Å vurdere hva en kilde kan brukes til # Å si at alle kilder lyver|Å skrive kildene i alfabetisk rekkefølge|Å lese bare det forskere har skrevet # Kritikk betyr her å vurdere, ikke å kritisere.
+1 # Hvilken kilde er best når du vil vite hva som faktisk står i **Bergprekenen**? # Matteusevangeliet i Bibelen # Et maleri av et fjell|En film om Jesus|En kommentar på nettet # Bergprekenen står i Matteus kapittel 5 til 7.
+1 # Hva bør du alltid gjøre med svar fra en **KI** i en skoleoppgave? # Sjekke dem mot andre kilder # Kopiere dem ordrett|Stole på dem hvis de er lange|Skrive dem om uten å lese # KI kan ta feil og finne på ting. # kisvar
+1 # Hva forteller en **kildehenvisning**? # Hvor opplysningen er hentet fra # Hvor mange ord teksten har|Hvem som skal lese oppgaven|Hvilken karakter du bør få # Den gjør at andre kan sjekke det du skriver.
+1 # Hvilken bok er en hellig tekst i sikhismen og derfor en primærkilde til læren? # Guru Granth Sahib # Koranen|Tripitaka|Bibelen # Den inneholder hymner av sikhenes guruer og andre hellige menn. # b:helligeboker?guru
+1 # Hva er et tegn på at en nettside kan være lite å stole på? # Det står ikke hvem som har laget den # Den har korte avsnitt|Den har både tekst og bilder|Den er oppdatert i år # Uten avsender kan vi ikke vurdere hva som ligger bak.
+2 # Hva betyr det at en undersøkelse er **representativ**? # De som er spurt, ligner på hele gruppen # Alle i landet har svart|Bare ledere er spurt|Svarene er gitt anonymt # 1000 tilfeldig valgte kan si mer enn 10 000 som har meldt seg selv.
+2 # Hva er forskjellen på en **normativ** og en **deskriptiv** kilde? # Den ene sier hvordan det bør være, den andre hvordan det er # Den ene er gammel, den andre er ny|Den ene er på latin, den andre på norsk|Den ene er sann, den andre er falsk # En katekisme er normativ. En undersøkelse av hva folk gjør, er deskriptiv.
+2 # Hvorfor er **SNL** ofte en god start på en oppgave? # Fagfolk skriver artiklene under fullt navn # Artiklene er skrevet av elever på tiende trinn|Der finner du bare hellige tekster|Alle kan endre teksten når de vil # Store norske leksikon har fagansvarlige. Der ser du også når artikkelen ble oppdatert.
+2 # En imam skriver om hva islam betyr for ham. Hva slags perspektiv er det? # innenfra # utenfra|ovenfra|bakfra # Han hører til religionen selv. Det gir innsikt i hva troen betyr.
+2 # Hva er en styrke ved **intervju** som metode? # Du får vite hvordan folk selv forstår troen sin # Du får vite hva alle i landet mener|Du slipper å stille gode spørsmål|Du får alltid helt nøytrale svar # Svakheten er at få personer ikke kan stå for alle.
+2 # Du skal intervjue noen om tro. Hva må du gjøre først? # Fortelle hva svarene skal brukes til, og be om lov # Finne ut hvor mye personen tjener|Bestemme hva svarene bør bli|Ta opp samtalen i hemmelighet # Tro er en sensitiv opplysning. Personen må samtykke og kan trekke seg.
+3 # 60,9 prosent var medlem i Den norske kirke i 2025, men bare 47 prosent sa i 2020 at de tilhører en religion eller et livssyn. Hvordan kan begge være riktige? # Den ene måler medlemskap, den andre hva folk selv svarer # Den ene er fra Norge og den andre fra Sverige|Medlemstallet er regnet feil av kirken|Folk lyver alltid i undersøkelser # Mange ble døpt som små og er medlemmer uten å regne seg som religiøse. # Se på hva hver kilde spør om. # undersok
+3 # Hvorfor er fortellinger skrevet av **motstandere** av en religion likevel nyttige? # De kan inneholde opplysninger som ellers var tapt # De er mer nøytrale enn alle andre|De er alltid morsommere å lese|De viser hva de troende selv mente # Misjonærer beskrev for eksempel samiske trommer. Vi må skille det de så fra det de dømte.
+3 # En nettavstemning har 312 svar fra et nettsted for ateister. Hva er hovedproblemet? # De som svarer, ligner ikke på folk flest # 312 er et partall|Ateister har ikke lov til å svare på spørsmål|Avstemninger på nett er alltid falske # Utvalget er selvvalgt og skjevt. Det hjelper ikke om det blir 3000 svar fra samme sted. # avstem
+3 # Hvorfor er Snorre en **krevende** kilde til kristningen av Norge? # Han skrev omtrent 200 år etter hendelsene # Han skrev bare om kvinner i kjøkkenet|Han var imot at Norge skulle bli kristent|Tekstene hans er på et språk ingen kan lese # Han bygde på skaldekvad og fortellinger og var selv kristen. Forskere sammenligner ham med lover og arkeologi.
+3 # Hva mener vi med at to kilder er **uavhengige** av hverandre? # De har ikke fått opplysningen fra samme sted # De er skrevet i ulike land|De er helt uenige|De er skrevet av folk uten jobb # Ti nettsider som har kopiert den samme meldingen, er i praksis én kilde.
+3 # Du leser en tekst om hinduisme fra 1890, skrevet av en britisk offiser i India. Hva bør du særlig tenke på? # At han var en del av kolonimakten # At han ikke kunne lese og skrive|At hinduismen ikke fantes i 1890|At teksten må være på hindi # Synet på folket han styrte over, kan ha farget teksten. Den er en god kilde til hvordan britene så på India.
+4 # Kilde A er menighetens nettside, og kilde B er en forskningsartikkel om dem som har sluttet. Hvordan bør du bruke dem? # Bruke begge og forklare hva hver av dem kan si noe om # Bare bruke A, for menigheten kjenner seg selv best|Bare bruke B, for forskere tar aldri feil|Regne ut gjennomsnittet av det de skriver # Ingen av dem gir hele bildet. Hva med dem som fortsatt er medlem og trives? # tokilder
+4 # En KI gir deg et sitat fra «boka *Tro i nord*, 2014, side 88». Hva er det tryggeste å gjøre? # Finne boka og sjekke siden før du bruker sitatet # Bruke sitatet, siden det har sidetall|Endre sidetallet, så ingen kan sjekke|Spørre den samme KI-en om boka er ekte # Språkmodeller kan finne på titler og sidetall. Et presist tall er ikke et bevis.
+4 # Hvorfor er det nyttig å se på hva en kilde **ikke** nevner? # Tausheten kan vise hva avsenderen ikke ville fortelle # Det som ikke nevnes, er alltid løgn|Da kan man dikte opp resten selv|Da ser man hvor mange sider kilden har # En skolebok fra 1950 som ikke nevner fornorsking av samene, forteller noe om sin egen tid.
+4 # Hvilken kilde gir best svar på om **ungdom ber**? # En anonym undersøkelse med tilfeldig valgte ungdommer # En preken om hvor viktig det er å be|Antall kirker i kommunen|En video der en kjendis ber # Prekenen er normativ, og antall kirker sier ikke noe om bønn. Anonymitet gir ærligere svar.
+4 # En dokumentar viser bare de mest ekstreme i en religion. Hva kan bli resultatet? # Seerne tror at unntaket er det vanlige # Seerne blir selv ekstreme samme kveld|Seerne får et representativt bilde av religionen|Seerne glemmer hva religionen heter # Utvalget er skjevt. Hvert bilde kan være sant, men helheten blir feil.
+4 # Hva er en god grunn til å bruke en **eldre oversettelse** av en hellig tekst ved siden av en ny? # Forskjellene viser at oversettelse er tolkning # Den gamle er alltid nærmest sannheten|Den nye er skrevet for barn|Da blir kildelisten lengre # Ett ord på hebraisk, gresk eller arabisk kan ha flere mulige betydninger.
+5 # Hvilken setning viser best **kildebevissthet** i en muntlig prøve? # «Tallet gjelder medlemmer, så det sier ikke hvor mange som tror.» # «Jeg fant det på nettet, så det er nok riktig.»|«Læreren min sa det en gang i åttende.»|«Alle kildene mine er bra, for jeg har mange.» # Den viser at du vet hva kilden kan og ikke kan brukes til.
+5 # En forsker er selv medlem i trossamfunnet hun skriver om. Hva er den beste vurderingen? # Det gir innsikt, men hun bør være åpen om det # Det gjør forskningen verdiløs|Det spiller aldri noen rolle hvem forskeren er|Det er forbudt å forske på sin egen tro # Alle forskere har et ståsted. Åpenhet og god metode gjør at andre kan vurdere arbeidet.
+5 # Du har fem kilder som sier det samme om en liten sekt, men alle bygger på **én** avismelding fra 1998. Hva bør du skrive? # At opplysningen kommer fra én kilde og er usikker # At fem kilder beviser at det er sant|At avisen må ha tatt feil|Ingenting, for da ser oppgaven svak ut # Antall kilder teller mindre enn om de er uavhengige.
+5 # To historikere bruker de samme kildene, men er uenige om hvor viktig religion var i en konflikt. Hva er riktig? # Kilder må tolkes, og gode forskere kan vektlegge ulikt # Den ene må ha jukset med kildene|Da kan vi ikke vite noe om fortiden|Den yngste historikeren har alltid rett # Se på begrunnelsene: Hvem forklarer flest av kildene best?
+5 # Hva er den beste grunnen til å bruke både tall **og** intervjuer om religion? # Tallene viser hvor mange, og intervjuene viser hvorfor # Tallene er for mattelæreren, og intervjuene er for norsklæreren|Intervjuene kan rette opp regnefeil i tallene|Da slipper man å bruke skriftlige kilder # Metodene har ulike styrker. Sammen gir de både bredde og dybde.`,
+  RA: `kilde fra tiden selv # primærkilde # sekundærkilde|leksikon|lærebok
+bygger på andre kilder # sekundærkilde # primærkilde|dagbok|vitneutsagn
+hvordan det bør være # normativ # deskriptiv|representativ|relevant
+hvordan det er # deskriptiv # normativ|dogmatisk|religiøs
+skrevet av troende selv # innenfra # utenfra|anonymt|nøytralt
+farget framstilling # tendens # relevans|utvalg|metode
+passer til spørsmålet # relevant # normativ|partisk|anonym
+utvalget ligner på alle # representativt # normativt|partisk|anonymt
+kan finne på sitater # KI # SNL|kirkeboka|SSB
+viser hvor du fant det # kildehenvisning # konklusjon|problemstilling|innledning`
 });
 }

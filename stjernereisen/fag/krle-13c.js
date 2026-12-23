@@ -251,7 +251,7 @@ rel({
     { t: "**Gen- og bioteknologi:** Fosterdiagnostikk kan gi trygghet og behandling. Kritikere spør om samfunnet får et *sorteringspress*, og hva det sier til dem som lever med en diagnose. Tilhengere legger vekt på kvinnens **autonomi** og på å unngå alvorlig sykdom." },
     { t: "**Kunstig intelligens** kan finne kreft tidlig og oversette mellom språk. Den kan også videreføre fordommer i dataene den er trent på, og ta avgjørelser ingen kan forklare. Spørsmålet om **ansvar** blir vanskelig når ingen enkeltperson har bestemt.", f: FIG.te_ki() },
     { t: "**Å bruke modellene:** Konsekvensetikeren veier gevinst mot risiko. Pliktetikeren spør om noen blir bare et middel. Dydsetikeren spør hva teknologien gjør med oss: Blir vi mer eller mindre omsorgsfulle? Nærhetsetikeren spør om en robot kan *møte* et menneske. Diskursetikeren spør hvem som fikk være med å bestemme.", f: FIG.te_tab() },
-    { t: "**Religiøse stemmer** er delt også her. Den katolske kirke avviser mye fosterdiagnostikk som kan føre til abort, og bruk av embryoer. Mange jøder legger stor vekt på plikten til å helbrede. Mange muslimske lærde godtar assistert befruktning innenfor ekteskapet. Buddhister spør gjerne om hensikten og om lidelsen." },
+    { t: "**Religiøse stemmer** er delt også her. Den katolske kirke avviser abort etter fosterdiagnostikk og forskning som ødelegger embryoer. Mange jøder legger stor vekt på plikten til å helbrede. Mange muslimske lærde godtar assistert befruktning innenfor ekteskapet. Buddhister spør gjerne om hensikten og om lidelsen." },
     { t: "**Transhumanismen** vil bruke teknologi til å overskride menneskets grenser, for eksempel aldring. Kritikere spør om sårbarhet og død også er en del av det å være menneske, og hvem som får råd." },
     { t: "**Til muntlig:** Skill mellom *behandling* og *forbedring*, og mellom *hva som er mulig, lovlig og rett*. **Føre-var-prinsippet** sier at usikkerhet om alvorlig skade er grunn til forsiktighet. Motargumentet er at det også har en pris å la være." }
   ],
@@ -388,5 +388,348 @@ rel({
 1 # «Planten kan inneholde en ny medisin.»` } ],
   Y: `345 # Mennesket i sentrum: [antroposentrisme|biosentrisme|økosentrisme]. Alt levende har verdi: [biosentrisme|antroposentrisme|spesiesisme]. Arne Næss kalte sitt syn [dypøkologi|økoteologi|utilitarisme]. # Synene kan ordnes som ringer, fra mennesket og utover.`,
   M: `345 # Tenkt folkemøte om en foss. Trykk på setningene som bygger på fossens *egenverdi*. # Kraften kan gi billig strøm.|*Fossen har rent her lenge før oss og har rett til å få renne.|Turistene kommer for å se den.|*Noen ting er ikke til for vår skyld.|Arbeidsplassene er viktige for bygda. # De tre andre er nytteargumenter, både for og mot utbygging.`
+});
+
+/* ============================== EKSISTENSIELLE SPØRSMÅL ============================== */
+FIG.ek_svar = () => F.tabell([["Tradisjon", "Hva skjer etter døden?"], ["Kristendom", "Oppstandelse og evig liv hos Gud"], ["Islam", "Oppstandelse, dom, paradis eller helvete"], ["Jødedom", "Ulike syn, mest vekt på livet her og nå"], ["Hinduisme", "Gjenfødelse, og moksha som mål"], ["Buddhisme", "Gjenfødelse uten en fast sjel, nirvana som mål"], ["Livssynshumanisme", "Livet er slutt, men vi lever videre i minner og i det vi har gjort"]]);
+FIG.ek_syn = () => spalter([["Meningen er gitt", "bla", ["av Gud, kosmos eller naturen", "vår oppgave: finne den og leve etter den"]], ["Meningen skapes", "oransje", ["av mennesker selv", "vår oppgave: velge og ta ansvar"]], ["Spørsmålet er feil stilt", "gronn", ["mening finnes i øyeblikket", "vår oppgave: gi slipp på begjæret etter svar"]]], { pause: .3 });
+FIG.ek_epikur = () => kilde("Når vi er til, er ikke døden der, og når døden er der, er ikke vi til.", "Fra et brev, oversatt", "Epikur", "ca. 300 f.Kr.");
+FIG.ek_fork = () => kilde("Alt har sin tid, det er en tid for alt som skjer under himmelen: en tid for å fødes, en tid for å dø.", "Hellig tekst, gjengitt", "Forkynneren kapittel 3 (Bibelen)", "ca. 300 f.Kr.");
+rel({
+  id: "re-eksistens", navn: "De store spørsmålene", ikon: "🌌", om: "Mening, frihet, lidelse og død: religiøse og filosofiske svar på det å være menneske.",
+  forklar: () => [
+    { t: "Hvorfor er jeg til? Hva skjer når jeg dør? Er jeg fri? Dette er **eksistensielle spørsmål**. De angår alle, kan ikke avgjøres med et forsøk, og svaret påvirker hvordan vi lever.", f: F.bilde("livssyn", { utforsk: true, maks: 440 }) },
+    { t: "Svarene på spørsmålet om **mening** kan deles i tre. Noen mener at meningen er *gitt*, andre at vi *skaper* den, og noen at selve letingen må slippes. En person kan godt kjenne seg igjen i flere.", f: FIG.ek_syn() },
+    { t: "**Døden:** Tradisjonene gir ulike svar, og innenfor hver tradisjon er folk uenige. Ritualene er ofte minst like viktige som læren: De gir de sørgende noe å gjøre når ordene ikke strekker til.", f: FIG.ek_svar() },
+    { t: "Filosofen **Epikur** mente at døden ikke angår oss, for vi merker den ikke. Kritikere svarer at vi likevel kan sørge over det vi mister, og over dem vi mister.", f: FIG.ek_epikur() },
+    { t: "**Eksistensialismen** legger vekt på valget. Søren Kierkegaard skrev om *angsten* som følger med friheten. Jean-Paul Sartre mente at mennesket først er til og siden gjør seg selv til noe. Da kan vi ikke skylde på naturen vår: Vi er dømt til å velge." },
+    { t: "**Lidelse:** Viktor Frankl overlevde nazistenes leirer og mente at mennesket kan bære mye når det har noe å leve for. Buddhismen søker årsaken til lidelsen i begjæret. Kristne kan peke på en Gud som selv lider. Andre sier at noe lidelse ikke har noen mening, og at svaret er å hjelpe.", f: F.bilde("begravelse", { maks: 380 }) },
+    { t: "**Fri vilje:** Hvis alt har en årsak, kan jeg da velge? *Deterministen* sier nei. *Kompatibilisten* sier at fri er den som handler etter egne ønsker uten tvang. Islam og kristendom har egne debatter om Guds allmakt og menneskets ansvar." },
+    { t: "**Til muntlig:** Skill mellom å *gjøre rede for* et svar, å *sammenligne* svar og å *reflektere* over dem. Du trenger ikke fortelle hva du selv tror. Blir slike tanker tunge, er det godt å snakke med noen. Mental Helse svarer hele døgnet på telefon 116 123." }
+  ],
+  B: `1 # eksistensielle spørsmål # spørsmål om mening, død, frihet og det å være til # eksistensielt spørsmål
+1 # sjel # det mange mener er menneskets innerste, som ikke er kropp # sjelen
+2 # nihilisme # synet at ingenting har mening eller verdi i seg selv # nihilismen
+2 # fri vilje # evnen til selv å velge mellom ulike handlinger # =
+2 # eskatologi # læren om de siste ting: død, dom og evighet # eskatologien
+3 # eksistensialisme # filosofi om frihet, valg og ansvar for eget liv # eksistensialismen
+3 # determinisme # synet at alt som skjer, er bestemt av årsaker # determinismen
+3 # dualisme # synet at kropp og sjel er to ulike ting # dualismen
+4 # kompatibilisme # synet at fri vilje og årsaker kan forenes # kompatibilismen
+4 # det absurde # spriket mellom vårt behov for mening og en verden som er taus # det absurde|absurd`,
+  Q: `1 # Hva kjennetegner et eksistensielt spørsmål? # Det handler om det å være menneske # Det kan avgjøres med et nøyaktig forsøk|Det gjelder bare folk som er religiøse|Det har ett svar som alle er enige om # Mening, død, frihet og ansvar er typiske temaer.
+1 # Hvilket av disse er et eksistensielt spørsmål? # Hva gir livet mitt mening? # Hvor mange innbyggere har Norge?|Når ble Den norske kirke stiftet?|Hvilken blodtype er vanligst? # De tre andre kan besvares med fakta.
+1 # Hva er det vanligste synet på døden i livssynshumanismen? # At livet er slutt når vi dør # At sjelen fødes på nytt i en annen kropp|At alle blir dømt på den siste dagen|At vi blir til stjerner på himmelen # Det kan gjøre dette ene livet ekstra verdifullt, mener mange humanister.
+1 # Hva heter målet om å bli fri fra gjenfødelse i hinduismen? # Moksha # Jihad ~ Det er anstrengelse på Guds vei i islam.|Sabbat ~ Det er hviledagen i jødedommen.|Nåde ~ Det er sentralt i kristendommen. # Moksha betyr frigjøring.
+2 # Les Epikur. Hva er argumentet hans? # Vi opplever ikke å være døde # Døden er en straff for dem som har levd dårlig|Sjelen lever videre i en bedre verden|Døden kan unngås med riktig mat og trening # Han ville fjerne frykten, ikke gleden over livet. # Hvem er til stede når døden er det? # ek_epikur
+2 # Hva mente Kierkegaard med at frihet gir angst? # At det kan svimle for oss når vi kan velge # At bare de som er syke, er redde for noe|At frihet er farlig og bør begrenses ved lov|At modige mennesker aldri er redde for noe # Han sammenlignet det med å se ned i en avgrunn: Vi er redde for å falle, men også for at vi *kan* hoppe ut i noe.
+2 # Hvordan skiller buddhistisk og hinduistisk gjenfødelse seg fra hverandre? # Buddhismen lærer at det ikke finnes en fast sjel # Hinduismen avviser at handlinger har følger|Buddhismen lærer at alle blir født som dyr|Hinduismen lærer at gjenfødelse skjer bare én gang # Bildet av en flamme som tenner et nytt lys brukes ofte: Noe går videre, men ikke en uforanderlig ting.
+2 # Hva er determinisme? # Alt som skjer, er bestemt av årsaker # Alt som skjer, er helt tilfeldig|Alt som skjer, er noe vi selv har valgt|Alt som skjer, er til det beste for oss # Da er også valgene våre et ledd i en kjede av årsaker.
+3 # Hva mente Sartre med at eksistensen kommer før essensen? # Vi er først til og gjør oss selv til noe siden # Vi er skapt med en bestemt oppgave i verden|Vi arver personligheten vår fra foreldrene|Vi må først forstå verden for å kunne leve # En kniv er laget for å skjære. Mennesket har ifølge Sartre ingen slik bruksanvisning.
+3 # Hvorfor mente Viktor Frankl at spørsmålet om mening er viktig? # Den som har noe å leve for, kan tåle mer # Den som finner meningen, slipper all lidelse|Den som er rik, trenger ikke å tenke på mening|Den som spør om mening, er blitt psykisk syk # Han var psykiater og bygde på erfaringer fra konsentrasjonsleirene.
+3 # Hvordan kan en *kompatibilist* forsvare at vi er frie? # Vi er frie når vi handler etter egne ønsker # Vi er frie fordi ingenting har noen årsak|Vi er bare frie når vi gjør noe helt uventet|Vi er frie fordi loven i landet sier at vi er det # Årsaker finnes, men det avgjørende er om vi blir tvunget.
+3 # Les teksten fra Forkynneren. Hvilken holdning til livet uttrykker den? # Livet har rytmer vi ikke rår over # Mennesket bestemmer selv når alt skal skje|Døden er et tegn på at noe har gått galt|Bare det som er gledelig, har plass i livet # Teksten brukes ofte i begravelser, også av folk som ikke er religiøse. # Hvem bestemmer tidene i teksten? # ek_fork
+34 # Hva er et *ritual* sin rolle når noen dør? # Det gir sorgen form og samler fellesskapet # Det gjør at de etterlatte slipper å sørge|Det beviser hva som skjer etter døden|Det er bare viktig for den som er død # Også ikke-religiøse gravferder har faste ledd: ord, musikk, stillhet og avskjed.
+4 # To venner mister en bestefar. Den ene finner trøst i tanken om et gjensyn, den andre i minnene. Hva har svarene *felles*? # Begge gir båndet til den døde en plass videre # Begge bygger på troen på en udødelig sjel|Begge avviser at døden er trist for noen|Begge kan prøves og måles vitenskapelig # Innholdet er ulikt, men funksjonen ligner. Her kan du bruke en funksjonell synsvinkel.
+4 # Hva er den sterkeste innvendingen mot Epikurs syn på døden? # At vi kan tape noe uten å merke tapet # At Epikur ikke selv var død da han skrev det|At alle mennesker egentlig tror på et liv etter døden|At filosofer ikke bør skrive om slike temaer # Filosofen Thomas Nagel peker på at døden kan være et onde fordi den tar fra oss muligheter.
+4 # «Hvis livet ikke har en gitt mening, er alt tillatt.» Hvordan vil en livssynshumanist svare? # Ansvaret overfor andre trenger ingen gitt mening # Da er alt tillatt, og det er en god ting|Livet har en gitt mening, men den er hemmelig|Bare loven avgjør hva som gir livet mening # Humanisten vil begrunne moral i empati, fornuft og menneskeverd.
+4 # Hvordan kan man forene Guds allmakt og menneskets ansvar? Hvilket svar finnes i både islam og kristendom? # Gud vet hva vi velger, men vi velger selv # Gud har ingen kunnskap om det vi gjør|Mennesket har like stor makt som Gud|Ingen mennesker har noe ansvar for noe # Andre i begge tradisjonene har lagt mer vekt på forutbestemmelse. Spenningen er gammel og diskuteres fortsatt.
+45 # Hva er forskjellen på å si «livet er meningsløst» og «livet har ikke én gitt mening»? # Det siste gir rom for mening vi selv skaper # Det er ingen forskjell på de to setningene|Det første er religiøst, det andre er kristent|Det siste betyr at ingenting er viktig for noen # Den første setningen er nærmere nihilismen, den andre nærmere eksistensialisme og humanisme.
+5 # Hvordan kan man være uenig om livets mening uten at det ene svaret er *ufornuftig*? # Svarene bygger på ulike grunnantakelser # Alle svar om mening er like dårlig begrunnet|Mening er bare et ord uten noe innhold|Den som har lest mest, vil alltid ha rett # Vi kan likevel prøve om et svar henger sammen, og om det går an å leve etter det.
+5 # «Religion er bare til for å trøste mot døden.» Hva svekker påstanden mest? # Noen religioner lover ikke noe godt etter døden # Mange mennesker er ikke redde for å dø|Trøst er aldri viktig for religiøse|Alle religioner har den samme læren om døden # I gammel gresk religion og i tidlige deler av den hebraiske bibelen er dødsriket en skyggetilværelse. Religion handler også om fellesskap, etikk og natur.`,
+  P: `1 # Eksistensielle spørsmål angår både religiøse og ikke-religiøse. # Bare religiøse mennesker stiller eksistensielle spørsmål.
+1 # Folk innenfor samme tradisjon kan ha ulike syn på døden. # Alle i samme religion har nøyaktig samme syn på døden.
+2 # Buddhismen lærer at det ikke finnes et uforanderlig selv. # Buddhismen lærer at sjelen er uforanderlig og evig.
+2 # Eksistensialister legger vekt på valg og ansvar. # Eksistensialister mener at alt i livet er bestemt på forhånd.
+3 # Kierkegaard var kristen og regnes som forløper for eksistensialismen. # Alle som regnes til eksistensialismen, var ateister.
+3 # Nihilisme og humanisme er ulike syn. # Livssynshumanister mener at ingenting har verdi.
+4 # Et ritual kan ha verdi også for den som ikke tror. # Ritualer har bare verdi for den som tror på et liv etter døden.
+5 # Et syn på mening kan prøves mot om det henger sammen. # Syn på mening kan ikke drøftes i det hele tatt.`,
+  A: `123 # Koble tradisjonen til forestillingen om det siste målet. # Kristendom = Evig liv i fellesskap med Gud|Islam = Paradis etter dommen|Hinduisme = Moksha, frigjøring fra samsara|Buddhisme = Nirvana, lidelsens opphør|Livssynshumanisme = Et godt liv her og nå, også for dem som kommer etter
+345 # Koble tenkeren til tanken. # Epikur = Døden angår oss ikke, for vi merker den ikke|Kierkegaard = Friheten til å velge gir angst|Sartre = Mennesket gjør seg selv til den det er|Frankl = Den som har noe å leve for, kan bære mye|Nietzsche = Når gamle verdier faller, må vi skape nye`,
+  S: [ { g: "2345", sp: "Hvor kommer meningen fra ifølge utsagnet?", k: ["Meningen er gitt", "Meningen skapes"], t: `0 # «Gud har en plan med livet mitt.»
+0 # «Jeg er født til å følge min dharma.»
+0 # «Naturen har gitt mennesket et mål: å utvikle fornuften.» # Slik tenkte Aristoteles.
+0 # «Vi er satt på jorda for å tjene Gud.»
+1 # «Livet er et blankt ark, og jeg skriver det selv.»
+1 # «Det er vi som gjør dagene viktige for hverandre.»
+1 # «Ingen har laget en bruksanvisning for meg.»
+1 # «Jeg bestemte meg for at musikken skulle være grunnen.»` },
+    { g: "1234", sp: "Eksistensielt spørsmål eller faktaspørsmål?", k: ["Eksistensielt", "Fakta"], t: `0 # Hvorfor finnes det lidelse?
+0 # Er jeg den samme som jeg var som barn?
+0 # Hva skylder jeg andre mennesker?
+0 # Finnes det noe større enn oss?
+1 # Hvor mange blir gravlagt uten religiøs seremoni?
+1 # Når skrev Kierkegaard «Enten – Eller»?
+1 # Hva heter målet i buddhismen?
+1 # Hvor mange søyler er det i islam?` } ],
+  Y: `345 # Synet at alt er bestemt av årsaker, heter [determinisme|dualisme|nihilisme]. Synet at kropp og sjel er to ulike ting, heter [dualisme|determinisme|eksistensialisme]. Læren om de siste ting heter [eskatologi|etikk|epistemologi]. # Tre begreper som gjør en drøfting mer presis.`,
+  M: `345 # Tenkt samtale etter en begravelse. Trykk på setningene som uttrykker en *religiøs* tolkning av døden. # Jeg savner stemmen hans hver dag.|*Nå er han hos Gud, tror jeg.|Vi må ta vare på båten hans.|*Vi møtes igjen en gang.|Det var fint at så mange kom. # De andre setningene uttrykker sorg, minner og fellesskap, som er felles for religiøse og ikke-religiøse.`
+});
+
+/* ============================== DIALOG ============================== */
+FIG.di_tre = () => spalter([["Debatt", "oransje", ["mål: vinne", "lytter etter svakheter"]], ["Dialog", "gronn", ["mål: forstå", "lytter etter mening"]], ["Forhandling", "bla", ["mål: bli enige om noe praktisk", "lytter etter interesser"]]], { pause: .3 });
+FIG.di_syn = () => F.tabell([["Syn", "Hva sier det om andre religioner?"], ["Eksklusivisme", "Bare min religion er sann eller frelser"], ["Inklusivisme", "Min er sannest, men andre har del i sannheten"], ["Pluralisme", "Flere religioner kan være like gode veier"]]);
+FIG.di_chat = () => F.chat([["Elias", "Hvis du er muslim, må du mene at jeg havner i helvete."], ["Amina", "Har jeg sagt det?"], ["Elias", "Nei, men det står vel i boka."], ["Amina", "Spør meg heller hva jeg tror. Det er mange syn på det."]]);
+rel({
+  id: "re-dialog", navn: "Dialog og uenighet", ikon: "🤝", om: "Å ta andres perspektiv, bygge sterke versjoner av andres syn og leve godt med uenighet.",
+  forklar: () => [
+    { t: "I februar 2015 stilte unge muslimer seg i ring rundt synagogen i Oslo sammen med over tusen andre, for å vise at jøder skulle være trygge. De var ikke enige om tro. De var enige om *hvordan* uenige mennesker bør leve sammen.", f: F.bilde("samtale", { utforsk: true, maks: 420 }) },
+    { t: "**Dialog** er ikke det samme som debatt. I debatten vil du vinne. I dialogen vil du forstå og bli forstått. Begge har sin plass, men det går galt når den ene tror det er dialog og den andre debatt.", f: FIG.di_tre() },
+    { t: "**Å ta andres perspektiv** betyr å kunne gjengi den andres syn så godt at hen selv sier: «Ja, slik er det.» Det krever at du skiller mellom *å forstå* og *å være enig*. Prøven på forståelse er at du kan lage den **sterkeste versjonen** av synet, ikke den dummeste." },
+    { t: "**Hva gjør vi med sannheten?** Troende har ulike syn på andre religioner. En eksklusivist kan være en god dialogpartner: Man trenger ikke mene at alle har rett for å vise respekt.", f: FIG.di_syn() },
+    { t: "Filosofen **Martin Buber**, som var jøde, skilte mellom et *jeg–det*-forhold, der den andre er en ting jeg bruker eller vurderer, og et *jeg–du*-forhold, der jeg møter et helt menneske. Mange vanskelige samtaler snur når noen går fra «det» til «du».", f: FIG.di_chat() },
+    { t: "**Dialog i Norge:** Samarbeidsrådet for tros- og livssynssamfunn (STL) ble stiftet i 1996 og samler religiøse og Human-Etisk Forbund. Den norske kirke og Islamsk Råd Norge begynte faste samtaler i 1993, og sa i 2007 sammen at alle må få skifte religion fritt.", f: F.tidslinje([[1893, "Religionenes parlament i Chicago"], [1993, "Kristne og muslimer i Norge starter faste samtaler"], [1996, "STL stiftes"], [2007, "Felles erklæring om retten til å skifte tro"], [2015, "Ringen rundt synagogen i Oslo"]]) },
+    { t: "**Kritikk av dialogen:** Den kan bli en samtale mellom ledere, mest menn, mens kvinner, unge og tvilere ikke er med. Den kan bli så høflig at det vanskelige aldri sies. Og noen grupper har mer makt enn andre rundt bordet." },
+    { t: "**Når det blir vanskelig:** Spør før du svarer. Kritiser syn og handlinger, ikke personer. Si fra når noen blir krenket. Menneskerettighetene er en ramme, for uten likeverd finnes det ingen dialog. Uenighet er normalt i et demokrati, og **uenighetsfellesskap** er et godt ord for det." }
+  ],
+  B: `1 # dialog # samtale der målet er å forstå hverandre # dialogen
+1 # debatt # samtale der partene vil overbevise eller vinne # debatten
+2 # perspektivtaking # å sette seg inn i hvordan verden ser ut for en annen # =
+2 # toleranse # å la andre leve etter syn man selv er uenig i # toleransen
+3 # eksklusivisme # synet at bare én religion er sann eller frelser # eksklusivismen
+3 # inklusivisme # synet at andre religioner kan ha del i sannheten i min # inklusivismen
+3 # religionspluralisme # synet at flere religioner kan være likeverdige veier # pluralisme|pluralismen
+3 # synkretisme # blanding av elementer fra ulike religioner # synkretismen
+4 # uenighetsfellesskap # fellesskap der folk er uenige, men løser problemer sammen # uenighetsfellesskapet
+4 # stråmann # en fordreid og svakere versjon av motpartens syn # stråmannen|stråmannsargument`,
+  H: `1893 # Religionenes parlament i Chicago # religiøse ledere fra øst og vest møttes i Chicago
+1993 # faste kristen-muslimske samtaler i Norge # Den norske kirke og Islamsk Råd Norge begynte å møtes fast
+1996 # STL # Samarbeidsrådet for tros- og livssynssamfunn ble stiftet
+2007 # erklæringen om retten til å skifte tro # kristne og muslimer i Norge støttet retten til å konvertere
+2015 # ringen rundt synagogen i Oslo # unge muslimer inviterte til ring rundt synagogen`,
+  Q: `1 # Hva er målet med dialog? # Å forstå hverandre bedre # Å få flest poeng fra publikum|Å få den andre til å skifte tro|Å bli enige om alt før man går hjem # Enighet kan være et resultat, men er ikke et krav.
+1 # Hva betyr toleranse? # Å leve med syn man er uenig i # Å mene at alle syn er like riktige|Å aldri si hva man selv mener om noe|Å støtte alt andre velger å gjøre # Er man enig, trenger man ikke å tolerere noe.
+1 # Hva er STL? # Et samarbeidsråd for tros- og livssynssamfunn # Et politisk parti for religiøse i Norge|Et trossamfunn som blander flere religioner|En domstol som avgjør religiøse konflikter # Både religiøse samfunn og Human-Etisk Forbund er med.
+1 # Hvilket spørsmål åpner best for dialog? # Hva betyr dette for deg? # Hvordan kan du tro på noe så dumt?|Er det sant at dere hater oss andre?|Hvorfor tar du ikke avstand fra det? # Det ber om erfaring og ikke om forsvar.
+2 # Les samtalen mellom Elias og Amina. Hva er problemet med det Elias gjør? # Han forteller henne hva hun tror # Han stiller for mange åpne spørsmål|Han snakker om religion med en venninne|Han er uenig med henne om helvete # Han slutter fra en religion til en person. Amina ber om å bli spurt selv. # Hvem har sagt hva? # di_chat
+2 # Hva kjennetegner et «jeg–du»-forhold hos Buber? # Den andre møtes som et helt menneske # Den andre brukes til å nå et mål|Den andre er en i den nærmeste familien|Den andre har samme tro som en selv # Motstykket er «jeg–det», der den andre blir en ting eller et tilfelle.
+2 # Hva var viktig i den felles erklæringen fra 2007? # Alle har rett til å skifte religion # Alle bør ha samme religion som foreldrene|Kristne og muslimer har samme lære om Gud|Misjon skal være forbudt for alle i Norge # Den norske kirke og Islamsk Råd Norge sto sammen om den.
+2 # Hva er en stråmann? # En svak versjon av den andres syn # En person som leder en dialog|Et argument som ingen kan svare på|En religiøs figur laget av halm # «Du er mot julegudstjeneste, altså vil du forby jul» er et eksempel.
+3 # Kan en *eksklusivist* delta i religionsdialog? # Ja, å forstå krever ikke at man gir opp sin tro # Nei, dialog krever at alle regner alle religioner som sanne|Ja, men bare hvis hen later som om hen tviler|Nei, for eksklusivister vil aldri møte andre folk # Mange dialogdeltakere holder fast ved at egen tro er sann, og er åpne om det.
+3 # Hva skiller *inklusivisme* fra *pluralisme*? # Inklusivisten måler andre med sin egen tro # Inklusivisten mener at ingen religion er sann|Inklusivisten vil ha bare én stat i verden|Inklusivisten nekter å snakke med ateister # Inklusivisten kan si at gode hinduer er på vei mot den kristne Gud uten å vite det. Hinduen kan oppleve det som å bli tolket av andre.
+3 # Hvorfor er det nyttig å lage den *sterkeste* versjonen av motpartens syn? # Da prøver man det beste argumentet # Da blir motparten sliten og gir seg|Da slipper man å ha et eget syn|Da blir samtalen mye kortere # Tåler ditt eget syn møtet med den sterkeste versjonen, er det godt begrunnet.
+3 # Hva var betydningen av ringen rundt synagogen i 2015? # Solidaritet på tvers av tro # At jødedom og islam ble slått sammen|At synagogen ble stengt av sikkerhetsgrunner|At deltakerne ble enige om Midtøsten # Handlingen viste felles ansvar for trygghet, uten at noen måtte skjule uenighet.
+34 # Hva er forskjellen på *diapraksis* og en teologisk samtale? # I diapraksis gjør man noe praktisk sammen # I diapraksis diskuterer man bare hellige tekster|Diapraksis er bare for religiøse ledere|Diapraksis er en debatt med en vinner # Leksehjelp, gravplasser og flyktningarbeid kan bygge tillit før man snakker om lære.
+4 # I et dialogmøte er alle ti deltakerne menn over 50 år. Hvilken innvending er mest treffende? # Viktige erfaringer innad i gruppene mangler # Menn er dårligere til å snakke sammen enn kvinner|Dialog fungerer bare med like mange fra hver by|Eldre mennesker kan ikke mye om religion # Hvem som får representere en gruppe, er også et spørsmål om makt.
+4 # En elev sier: «I min tro er homofilt samliv synd.» En skeiv medelev er i rommet. Hvordan kan læreren ivareta begge? # Skille mellom å fortelle om et syn og å ramme en person # Forby alle spørsmål om religion resten av året|La klassen stemme over hvem av dem som har rett|Be den skeive eleven gå ut mens saken diskuteres # Trosfrihet gir rett til å ha et syn. Retten til et trygt miljø gjelder samtidig, og alle skal møtes med likeverd. Læreren kan også vise at det finnes ulike syn innenfor samme tro.
+4 # Hvilken situasjon trenger *ikke* først og fremst dialog, men at noen griper inn? # En elev får trusler på grunn av hijab # To elever er uenige om det finnes en gud|En klasse skal planlegge en felles avslutning|En hindu og en kristen snakker om bønn # Når noens sikkerhet er truet, må det stanses først. Dialog forutsetter trygghet.
+4 # Hvorfor kan det være *respektfullt* å si at man er uenig i en annens tro? # Man tar synet på alvor som et syn # Man får den andre til å skamme seg|Man slipper å høre mer om troen|Man viser at man selv vet best # Å tie av «hensyn» kan også være å behandle den andre som et barn. Måten og situasjonen avgjør.
+45 # «Dialog er meningsløst når ingen skifter mening.» Hvilket svar er best? # Forståelse og tillit kan øke uten enighet # Det stemmer, så debatt er alltid å foretrekke|De fleste skifter mening uten å si det høyt|Dialog har som mål at alle skal bli like # Målet kan være å leve sammen, løse praktiske saker og hindre at fordommer får feste.
+5 # Hvor går grensen for hva man bør ha toleranse for? Hvilket svar er best begrunnet? # Der andres rettigheter blir krenket # Der noen føler seg uvel over et syn|Der flertallet mener noe annet|Der synet er annerledes enn loven # Karl Popper pekte på et paradoks: Grenseløs toleranse overfor dem som vil avskaffe toleransen, kan ende med at den forsvinner.
+5 # Hva er den sterkeste kritikken *mot* religionspluralismen som ramme for dialog? # Den gir religionene et felles innhold de selv ikke godtar # Den fører til at religionene snakker sammen for ofte|Den er laget av folk som ikke var religiøse selv|Den hevder at bare kristendommen er sann # Når man sier at alle egentlig mener det samme, tar man ikke forskjellene på alvor. Forsvarere mener at det gir rom for likeverd.`,
+  P: `1 # Man kan forstå et syn uten å være enig i det. # Den som forstår et syn, må også være enig i det.
+1 # Dialog og debatt har ulike mål. # Dialog og debatt er to ord for det samme.
+2 # Human-Etisk Forbund er med i STL. # STL er bare for religiøse organisasjoner.
+2 # Troende kan ha ulike syn på andre religioner. # Alle troende mener at andre religioner er verdiløse.
+3 # En eksklusivist kan møte andre med respekt. # En eksklusivist kan aldri delta i dialog.
+3 # Felles praktisk arbeid kan bygge tillit. # Tillit må alltid komme før man kan gjøre noe sammen.
+4 # Hvem som får delta, er et spørsmål om makt. # I dialog har alle alltid like mye makt.
+5 # Menneskerettighetene er en ramme for uenighet. # I dialog må man godta alle handlinger som andre begrunner med tro.`,
+  S: [ { g: "123", sp: "Dialog eller debatt?", k: ["Dialog", "Debatt"], t: `0 # «Fortell mer om hvorfor det er viktig for deg.»
+0 # «Har jeg forstått deg riktig når jeg sier at …?»
+0 # «Det visste jeg ikke. Hvordan gjør dere det hjemme?»
+0 # «Jeg er uenig, men jeg ser hvorfor du tenker slik.»
+1 # «Argumentet ditt faller på tre punkter.»
+1 # «Publikum ser at jeg har rett.»
+1 # «Du svarte ikke på spørsmålet mitt. Poeng til meg.»
+1 # «Jeg skal bevise at du tar feil.»` },
+    { g: "345", sp: "Hvilket syn på andre religioner uttrykkes?", k: ["Eksklusivisme", "Inklusivisme", "Pluralisme"], t: `0 # «Det finnes én sann vei, og den har vi fått.»
+0 # «Andre religioner er oppriktige, men de tar feil om Gud.»
+0 # «Bare gjennom vår tro kan man bli frelst.»
+1 # «Alt godt i andre religioner peker mot vår Gud.»
+1 # «Andre har glimt av sannheten som vi har helt.»
+1 # «En god ateist følger Gud uten å vite det.»
+2 # «Religionene er ulike stier opp på samme fjell.»
+2 # «Ingen religion har monopol på det hellige.»
+2 # «Lampene er ulike, men lyset er det samme.»`, hint: "Spør: Hvem har sannheten, og hvor mye av den har de andre?" } ],
+  R: `234 # Sett stegene i en god samtale om et omstridt tema i rekkefølge. # Bli enige om rammer: ingen personangrep|Spør og lytt til den andre|Gjengi det du hørte, og la den andre rette deg|Si hva du selv mener, med grunner|Finn ut hva dere er enige og uenige om # Den som svarer før hen har gjengitt, svarer lett på noe den andre ikke har sagt.`,
+  Y: `345 # Å leve med syn man er uenig i, kalles [toleranse|synkretisme|eksklusivisme]. En fordreid versjon av den andres syn er en [stråmann|dialog|diapraksis]. Et fellesskap som tåler uenighet, kalles et [uenighetsfellesskap|enhetssamfunn|teokrati]. # Presise ord hjelper når samtalen blir vanskelig.`,
+  M: `345 # Tenkt klassedebatt om bønnerom på skolen. Trykk på setningene som viser *perspektivtaking*. # Dette er en skole og ikke en kirke.|*Hvis jeg skulle be fem ganger om dagen, hadde jeg også lett etter et rolig sted.|Rommet koster penger.|*Jeg skjønner at noen er redde for press fra andre elever.|Flertallet bør bestemme. # De merkede setningene setter seg inn i to *ulike* gruppers situasjon. De andre er argumenter uten det.`,
+  L: [ { g: "345", tittel: "Avslutning før jul", tekst: `Tenkt eksempel:
+
+Et elevråd skal planlegge avslutningen før jul.
+
+Oda: «Vi har alltid gått i kirken. Det er en del av skolen.»
+Yusuf: «Jeg har ikke noe imot kirken, men jeg vil ikke be der.»
+Live: «Jeg er humanetiker. Jeg vil ikke måtte velge mellom klassen og livssynet mitt.»
+Oda: «Så da skal vi kutte ut alt, fordi noen er mot jul?»
+Yusuf: «Det sa vi ikke. Kan vi finne noe der alle er sammen, og så kan de som vil, gå i kirken etterpå?»`, q: `Hva gjør Oda i den siste replikken sin? # Lager en stråmann # Gjengir de andre riktig|Kommer med et kompromiss|Stiller et åpent spørsmål # Ingen har sagt at de er mot jul eller vil kutte ut alt.
+Hva er interessen bak det Live sier? # Å høre til uten å skjule livssynet sitt # Å få klassen til å melde seg ut av kirken|Å få fri fra skolen den siste dagen|Å hindre de andre i å gå i kirken # Å finne interessen bak standpunktet gjør det lettere å finne løsninger.
+Hva kjennetegner Yusufs forslag? # Det skiller fellesskap fra religiøs handling # Det gjør alle elevene mer religiøse|Det gir flertallet alt de har bedt om|Det utsetter saken til året etter # Alle får være sammen, og deltakelse i det religiøse blir frivillig.
+Hva må på plass for at løsningen skal være likeverdig? # Et like godt opplegg for dem som ikke går i kirken # At de som ikke går i kirken, får fravær|At alle må forklare hvorfor de ikke blir med|At avslutningen blir holdt på en lørdag # Ellers blir valget i praksis en straff.` } ]
+});
+
+/* ============================== ANTIKKENS MENNESKESYN ============================== */
+FIG.an_sjel = () => F.flyt(["Fornuft: skal styre", "Vilje og mot: skal støtte fornuften", "Begjær: skal holdes i tømme"], { farger: ["bla", "oransje", "rosa"] });
+FIG.an_tre = () => rekken([[F.filosof("sokrates", { b: 110 }), "Sokrates (ca. 470–399 f.Kr.)"], [F.filosof("platon", { b: 110 }), "Platon (ca. 427–347 f.Kr.)"], [F.filosof("aristoteles", { b: 110 }), "Aristoteles (384–322 f.Kr.)"]], 130);
+FIG.an_sok = () => kilde("Et liv uten selvransakelse er ikke verdt å leve for et menneske.", "Fra en forsvarstale, oversatt", "Sokrates, slik Platon gjengir ham", "Apologien");
+FIG.an_prot = () => kilde("Mennesket er alle tings mål.", "Bevart sitat, oversatt", "Protagoras", "400-tallet f.Kr.");
+FIG.an_stoa = () => F.tabell([["I vår makt", "Ikke i vår makt"], ["meningene våre", "været og ulykker"], ["valgene våre", "hva andre synes om oss"], ["holdningen vår", "at vi en dag skal dø"]]);
+FIG.an_hule = () => F.bilde("hule", { maks: 440 });
+FIG.an_hule0 = () => F.bilde("hule", { navn: false, maks: 440 });
+rel({
+  id: "re-antikk", navn: "Antikkens menneskesyn", ikon: "🏛️", om: "Sofistene, Sokrates, Platon, Aristoteles, stoikerne og Epikur om hva et menneske er.",
+  forklar: () => [
+    { t: "Et **menneskesyn** svarer på tre spørsmål: Hva *er* et menneske? Hva *bør* det bli? Hva er forholdet mellom den enkelte og fellesskapet? Antikkens greske filosofer ga svar vi fortsatt bygger på og krangler med.", f: FIG.an_tre() },
+    { t: "**Sofistene** var lærere i talekunst. Protagoras mente at mennesket er målestokken for alt: Det finnes ikke noen sannhet uavhengig av oss. Det er et tidlig **relativistisk** syn.", f: FIG.an_prot() },
+    { t: "**Sokrates** svarte med spørsmål. Han mente at sann kunnskap finnes, og at den som virkelig vet hva som er rett, også gjør det. Å granske seg selv er menneskets viktigste oppgave. Han ble dømt til døden i Aten i 399 f.Kr.", f: FIG.an_sok() },
+    { t: "**Platon** var **dualist**: Sjelen er udødelig og hører til ideenes verden, kroppen er en midlertidig bolig. Sjelen har tre deler, og det gode mennesket har fornuften ved roret. Hulelignelsen viser hvor vanskelig veien til innsikt er.", f: F.bilde("hule", { utforsk: true, maks: 440 }) },
+    { t: "**Tredelingen** brukte Platon også om staten: De kloke skal styre, de modige forsvare, og resten skaffe det alle trenger. Kritikere ser en farlig tanke om at noen er født til å bestemme.", f: FIG.an_sjel() },
+    { t: "**Aristoteles** så sjelen som kroppens *form*, ikke som en egen ting. Mennesket er det levende vesenet som har fornuft, og et **samfunnsvesen**. Målet er **eudaimonia**: å blomstre ved å bruke evnene sine godt sammen med andre." },
+    { t: "Etter Aleksander den store kom nye skoler. **Stoikerne** mente at alle mennesker har del i verdensfornuften, enten de er slave som Epiktet eller keiser som Marcus Aurelius. Visdom er å skille mellom det vi rår over og ikke. **Epikur** søkte sinnsro gjennom vennskap og enkle gleder.", f: FIG.an_stoa() },
+    { t: "**Kritikk og arv:** Aristoteles forsvarte slaveri og mente at kvinner burde styres av menn. Samtidig ga antikken oss ideer om fornuft, dyd og felles menneskelighet. Kristne, jødiske og muslimske tenkere bygde videre: Augustin på Platon, og Ibn Rushd, Maimonides og Thomas Aquinas på Aristoteles.", f: F.bilde("filosof-hypatia", { maks: 200 }) }
+  ],
+  B: `1 # menneskesyn # oppfatning av hva et menneske er og bør være # menneskesynet
+1 # polis # gresk bystat # polisen
+2 # sofister # lærere i talekunst i antikkens Hellas # sofistene
+2 # eudaimonia # Aristoteles' ord for et godt og blomstrende liv # eudaimonien
+2 # zoon politikon # mennesket som samfunnsvesen hos Aristoteles # =
+2 # hulelignelsen # Platons fortelling om fanger som ser skygger # Platons hulelignelse
+3 # idélæren # Platons lære om evige og fullkomne former # ideelæren|idelæren
+3 # stoisisme # lære om sinnsro og om å godta det vi ikke rår over # stoisismen
+3 # epikureisme # lære om lykke gjennom vennskap og måteholdne gleder # epikureismen
+4 # teleologi # tanken om at alt har et mål eller formål # teleologien
+4 # ataraksia # sinnsro og fravær av uro # =`,
+  D: `123 # hule # fanger = Mennesker som tar det de ser, for hele virkeligheten|skygger = Sanseinntrykk og inntrykk fra andre|fri = Den som begynner å tenke selv|sol = Sannheten og det gode`,
+  H: `-399 # Sokrates' død # Sokrates ble dømt og måtte drikke gift i Aten
+-387 # Akademiet # Platon grunnla skolen sin (omtrent dette året)
+-335 # Lykeion # Aristoteles åpnet sin egen skole i Aten
+-300 # Stoa # Zenon begynte å undervise i Aten, og stoisismen ble til (omtrent dette året)
+415 # Hypatia blir drept # filosofen og matematikeren ble drept av en mobb i Alexandria`,
+  Q: `1 # Hva er et menneskesyn? # En oppfatning av hva mennesket er og bør være # En undersøkelse av hvordan øyet virker|Et syn på hvilke dyr mennesket ligner mest på|En statistikk over befolkningen i et land # Menneskesynet ligger ofte skjult under etikk, politikk og religion.
+1 # Hvem skrev hulelignelsen? # Platon # Epikur|Marcus Aurelius|Protagoras # Den står i dialogen *Staten*.
+1 # Hva mente Aristoteles at mennesket er av natur? # Et samfunnsvesen # Et vesen som er ondt fra fødselen|En sjel som er fanget i en kropp|Et vesen som bare søker nytelse # Den som lever helt utenfor fellesskapet, er enten et dyr eller en gud, skrev han.
+1 # Hva er kjernen i stoisismen? # Å godta det vi ikke rår over # Å søke mest mulig nytelse hver dag|Å tvile på all kunnskap hele livet|Å trekke seg helt bort fra andre # Vi rår over holdninger og valg, ikke over skjebnen.
+2 # Les sitatet fra Protagoras. Hvilket syn uttrykker det? # Relativisme # Dualisme|Stoisisme|Monoteisme # Hvis mennesket er målestokken, kan noe være sant for meg og ikke for deg. Protagoras var sofist. # Hvem avgjør hva som er sant? # an_prot
+2 # Hva mente Platon med de tre delene av sjelen? # Fornuften bør styre mot og begjær # Begjæret bør få bestemme over fornuften|Hvert menneske har bare én av de tre|Alle delene forsvinner når kroppen vokser # Når fornuften styrer, er mennesket rettferdig og helt.
+2 # Hva er forskjellen på Platons og Aristoteles' syn på sjelen? # Aristoteles knytter sjelen tett til kroppen # Platon mener at sjelen ikke finnes i det hele tatt|Aristoteles mener at sjelen er en gud|Platon mener at dyr har en bedre sjel # Platon mente at sjelen kan leve uten kroppen. For Aristoteles er sjelen det som gjør kroppen levende.
+2 # Hva var Sokrates' metode? # Å stille spørsmål til svaret ble prøvd # Å holde lange foredrag mot god betaling|Å skrive ned alle svarene i en lærebok|Å spørre guder om råd og følge dem blindt # Han sammenlignet seg med en jordmor som hjelper andre å føde tankene sine. Selv skrev han ingenting.
+2 # Hva betyr *eudaimonia*? # Et liv der man blomstrer og lever godt # En kort følelse av glede og rus|Et liv uten kontakt med andre mennesker|En belønning gudene gir etter døden # Ordet oversettes ofte med lykke, men handler om hele livet.
+3 # Hva skal hulelignelsen vise om kunnskap? # At vi kan ta skinn for virkelighet # At mennesker trives best i mørke rom|At sanser gir oss den sikreste kunnskapen|At bare filosofer har rett til å snakke # Den som har sett sola, har også en plikt til å gå tilbake til de andre, mener Platon.
+3 # Hvorfor kan stoisismen kalles en tidlig tanke om *likeverd*? # Alle har del i den samme fornuften # Stoikerne avskaffet slaveriet i Romerriket|Stoikerne mente at alle skal ha like mye penger|Keiseren ga alle folk stemmerett samtidig # Epiktet var slave og ble en av de viktigste stoikerne. Stoikerne avskaffet likevel ikke slaveriet.
+3 # Mange tror at epikureere levde for luksus og nytelse. Hva er riktigere? # De søkte ro gjennom enkle gleder # De avviste all glede som synd|De levde alene uten venner i ørkenen|De mente at smerte gjør oss bedre # Vennskap, brød og vann var nok, mente Epikur. Den som trenger lite, er vanskelig å gjøre ulykkelig.
+3 # Hva er en teleologisk tanke hos Aristoteles? # At mennesket har et mål i sin natur # At verden er blitt til ved en tilfeldighet|At fjerne ting kan ses med riktig utstyr|At tiden går i ring uten noen retning # *Telos* er gresk for mål. En eikenøtt har som mål å bli en eik.
+34 # Sett deg inn i Platons statstanke. Hvem bør styre? # De som har størst innsikt # De som er rikest|De som får flest stemmer|De som er sterkest i krig # Platon var skeptisk til demokratiet, som hadde dømt læreren hans til døden.
+4 # Hvordan ville Platon og Aristoteles vært uenige om hvor vi finner kunnskap om det gode livet? # Platon søker evige ideer, Aristoteles studerer livet slik det leves # Platon spør folk på torget, Aristoteles spør bare guder|Platon stoler på sansene, Aristoteles stoler på drømmer|De var enige om alt, siden den ene var læreren til den andre # Raffaels maleri av skolen i Aten viser det: Platon peker opp, Aristoteles holder hånden ut mot jorda.
+4 # Hvordan kan en stoiker svare på kritikken om at læren gjør folk *passive*? # Vi har plikt til å gjøre det som er i vår makt # Det stemmer, for stoikere skal aldri handle|Andre menneskers problemer angår ingen|Følelser er viktigere enn handlinger # Marcus Aurelius styrte et rike. Kritikere mener likevel at urett kan bli godtatt som skjebne.
+4 # Hvordan ble Aristoteles viktig for religionene i middelalderen? # Tenkere brukte ham til å forene tro og fornuft # Han ble regnet som profet i kristendommen|Han skrev kommentarer til Koranen og Bibelen|Kirken forbød alle å lese ham i tusen år # Ibn Sina og Ibn Rushd i islam, Maimonides i jødedommen og Thomas Aquinas i kristendommen brukte ham på hver sin måte.
+4 # Hvordan preget Platon kristen tenkning gjennom Augustin? # Skillet mellom sjel og kropp fikk stor plass # Læren om mange guder ble tatt inn i kirken|Tanken om gjenfødelse ble kirkens lære|Alle kristne sluttet å tro på oppstandelsen # Den bibelske tanken om oppstandelse legger vekt på hele mennesket. De to synene har levd i spenning.
+45 # Aristoteles skrev at noen er slaver «av natur». Hvordan bør vi bruke ham i dag? # Prøve ideene hans kritisk, også mot hans egne grunntanker # Slutte å lese ham, siden han tok feil om noe viktig|Godta slaveriet, siden han var en stor filosof|Late som om han aldri skrev noe om slaveri # Hvis alle mennesker har fornuft, rammer det hans eget forsvar for slaveri.
+5 # Hva er den beste innvendingen mot Sokrates' tanke om at den som vet det gode, gjør det? # Vi handler ofte mot det vi vet er rett # Ingen vet egentlig noe om det gode|Sokrates levde for lenge siden til å ha rett|Kunnskap finnes bare i bøker og ikke i folk # Aristoteles tok opp dette som *viljessvakhet*. Sokrates ville svart at da vet vi det ikke *ordentlig*.
+5 # En sosial medie-strøm kalles «vår tids hule». Hva er den mest presise bruken av bildet? # Vi ser et utvalg og tror det er hele virkeligheten # Vi sitter innendørs og ser på en skjerm for lenge|Alt vi ser på nett, er løgn laget av fiender|Bare de som er filosofer, kan bruke nettet trygt # Skyggene er ikke nødvendigvis løgn, men utsnitt. Poenget er å lære hvem som bærer figurene, og hvor lyset kommer fra.`,
+  P: `1 # Sokrates skrev ingen bøker. # Sokrates skrev hulelignelsen.
+1 # Aristoteles var elev av Platon. # Platon var elev av Aristoteles.
+2 # Platon mente at sjelen er udødelig. # Platon mente at sjelen dør sammen med kroppen.
+2 # Epiktet var stoiker og hadde vært slave. # Epiktet var keiser i Romerriket.
+3 # Epikur la vekt på vennskap og måtehold. # Epikur anbefalte et liv i luksus.
+3 # Aristoteles så mennesket som et samfunnsvesen. # Aristoteles mente at mennesket helst bør leve alene.
+4 # Muslimske filosofer kommenterte og utviklet Aristoteles. # Aristoteles var ukjent for muslimske filosofer.
+5 # En filosof kan ha gode ideer og samtidig forsvare urett. # Alle ideene til en stor filosof er riktige.`,
+  A: `123 # Koble tenkeren til tanken. # Protagoras = Mennesket er målestokken for alt|Sokrates = Gransk deg selv og det du tror du vet|Platon = Den synlige verden er en skygge av ideene|Aristoteles = Mennesket er et samfunnsvesen med fornuft|Epikur = Sinnsro gjennom vennskap og enkle gleder
+345 # Koble tanken i antikken til tenkeren som bygde videre på den. # Platons skille mellom sjel og kropp = Augustin|Aristoteles og kristen tro = Thomas Aquinas|Aristoteles og jødisk tro = Maimonides|Aristoteles og islamsk filosofi = Ibn Rushd|Dyd som øving, i moderne etikk = Alasdair MacIntyre`,
+  S: [ { g: "2345", sp: "Hvem kunne ha sagt det?", k: ["Platon", "Aristoteles", "En stoiker"], t: `0 # «Sjelen lengter tilbake til det den en gang så.»
+0 # «Sansene viser oss bare skygger.»
+0 # «Den som har sett det gode, bør styre staten.»
+1 # «Vi blir modige ved å gjøre modige handlinger.»
+1 # «Sjelen er kroppens form og kan ikke skilles ut som en ting.»
+1 # «Lykken er å bruke evnene sine godt gjennom et helt liv.»
+2 # «Det er ikke hendelsene som plager oss, men meningene våre om dem.»
+2 # «Skill mellom det du rår over, og det du ikke rår over.»
+2 # «Slave eller fri, vi har del i den samme fornuften.»` } ],
+  Y: `345 # Platon skilte skarpt mellom sjel og kropp og var [dualist|relativist|stoiker]. Aristoteles kalte det blomstrende livet [eudaimonia|ataraksia|polis]. Tanken om at alt har et mål, kalles [teleologi|teodisé|teologi]. # Legg merke til at teleologi og teologi er to forskjellige ord.`,
+  M: `345 # Trykk på setningene som uttrykker et *dualistisk* menneskesyn. # Mennesket er et samfunnsvesen.|*Kroppen er bare et klesplagg sjelen legger av seg.|Dyd kommer av øving.|*Mitt egentlige jeg er sjelen, og den kan ikke dø.|Lykke krever venner. # De tre andre setningene kan også en som ser kropp og sjel som én helhet, være enig i.`,
+  rask: `Hulelignelsen # Platon # Epikur|Protagoras|Aristoteles|Epiktet
+Samfunnsvesen # Aristoteles # Platon|Epikur|Protagoras|Zenon
+Alle tings mål # Protagoras # Sokrates|Platon|Epikur|Aristoteles
+Stilte spørsmål på torget # Sokrates # Epikur|Augustin|Zenon|Aristoteles
+Keiser og stoiker # Aurelius # Epikur|Sokrates|Epiktet|Platon
+Slave og stoiker # Epiktet # Aurelius|Epikur|Platon|Protagoras
+Enkle gleder og vennskap # Epikur # Zenon|Platon|Protagoras|Epiktet
+Drept i Alexandria # Hypatia # Epikur|Sokrates|Zenon|Platon`
+});
+
+/* ============================== OPPLYSNINGSTIDEN ============================== */
+FIG.op_kant = () => kilde("Ha mot til å bruke din egen forstand! Det er altså opplysningens valgspråk.", "Fra en artikkel, oversatt", "Immanuel Kant", "1784");
+FIG.op_natur = () => spalter([["Hobbes", "rod", ["Naturen: alles krig mot alle", "Løsning: en sterk stat"]], ["Locke", "bla", ["Naturen: frie med rettigheter", "Løsning: en stat som verner dem"]], ["Rousseau", "gronn", ["Naturen: fredelig og god", "Problem: samfunnet skaper ulikhet"]]], { pause: .3 });
+FIG.op_kilder = () => toKilder(kilde("Mennesker fødes og forblir frie og like i rettigheter.", "Erklæring, oversatt", "Den franske nasjonalforsamlingen", "1789"), kilde("Kvinnen fødes fri og forblir mannens like i rettigheter.", "Erklæring, oversatt", "Olympe de Gouges", "1791"));
+FIG.op_tid = () => F.tidslinje([[1637, "Descartes: Jeg tenker, altså er jeg til"], [1690, "Locke: rettigheter og erfaring"], [1762, "Rousseau: Samfunnskontrakten"], [1784, "Kant: Hva er opplysning?"], [1792, "Wollstonecraft: kvinners rettigheter"]]);
+rel({
+  id: "re-opplysning", navn: "Opplysningstiden", ikon: "🕯️", om: "Fornuft, frihet og rettigheter: fra Descartes til Kant, og stemmene som ble holdt utenfor.",
+  forklar: () => [
+    { t: "I 1784 skrev Kant at opplysning er å komme ut av en umyndighet vi selv har skylden for. Vi er umyndige når vi lar andre tenke for oss, fordi det er mest behagelig.", f: FIG.op_kant() },
+    { t: "**Veien dit:** På 1600-tallet spurte filosofene hva vi kan vite sikkert. Descartes tvilte på alt og fant ett fast punkt: Jeg tenker, altså er jeg til (*cogito, ergo sum*). Mennesket ble først og fremst et *tenkende jeg*.", f: FIG.op_tid() },
+    { t: "**Rasjonalister** som Descartes mente at fornuften er den viktigste kilden til kunnskap. **Empirister** som Locke og Hume mente at alt begynner med erfaring. Locke så sinnet til barnet som en tom tavle: Da blir oppdragelse og samfunn svært viktig." },
+    { t: "**Hva er mennesket uten stat?** Svaret avgjør hva slags samfunn du ønsker deg. Tanken om **samfunnskontrakten** sier at makten kommer fra folket og ikke fra Gud.", f: FIG.op_natur() },
+    { t: "**Kant** forente rasjonalisme og empirisme, og satte **autonomien** i sentrum: Mennesket er fritt når det gir seg selv en moralsk lov. Derfor har mennesket *verdighet* og ikke *pris*. Dette er en viktig bakgrunn for menneskerettighetene.", f: F.filosof("kant", { b: 150 }) },
+    { t: "**Religion:** De fleste opplysningsfilosofene var ikke ateister. Mange var **deister**: Gud har skapt verden, men griper ikke inn. Voltaire kjempet for toleranse. Kant ville ha en religion innenfor fornuftens grenser." },
+    { t: "**Hvem var med?** «Alle» betydde ofte hvite menn med eiendom. Olympe de Gouges og Mary Wollstonecraft krevde de samme rettighetene for kvinner. Slavehandelen fortsatte, og flere filosofer, også Kant, skrev nedsettende om folk i andre verdensdeler. I Haiti brukte slavegjorte frihetstanken til å frigjøre seg.", f: FIG.op_kilder() },
+    { t: "**Til muntlig:** Drøft om opplysningen er *fullført*, *mislykket* eller *uferdig*. Etter andre verdenskrig spurte Horkheimer og Adorno om fornuften også kan bli et redskap for å beherske mennesker. Habermas mente at svaret på fornuftens feil er mer samtale, ikke mindre fornuft." }
+  ],
+  B: `1 # opplysningstiden # 1700-tallets bevegelse for fornuft, frihet og kunnskap # opplysningstida
+1 # fornuft # evnen til å tenke, begrunne og trekke slutninger # fornuften
+2 # rasjonalisme # synet at fornuften er viktigste kilde til kunnskap # rasjonalismen
+2 # empirisme # synet at kunnskap bygger på erfaring # empirismen
+2 # samfunnskontrakt # tenkt avtale der folket gir staten makt # samfunnskontrakten
+2 # autonomi # evnen og retten til å bestemme over seg selv # autonomien
+3 # deisme # tro på en skaper som ikke griper inn i verden # deismen
+3 # tabula rasa # tanken om at sinnet er en tom tavle ved fødselen # =
+3 # maktfordeling # Montesquieus tanke om å dele statens makt # maktfordelingen|maktfordelingsprinsippet
+4 # universalisme # synet at noen verdier og rettigheter gjelder alle # universalismen
+4 # instrumentell fornuft # fornuft som bare spør etter midler, ikke etter mål # =`,
+  H: `1637 # Descartes' bok om metoden # Descartes ga ut boka om metoden, med «Jeg tenker, altså er jeg til»
+1690 # Lockes bøker om erfaring og styresett # Locke ga ut bøker om kunnskap og statsmakt (trykket i 1689, datert 1690)
+1762 # Rousseaus «Samfunnskontrakten» # Rousseau skrev at makten kommer fra folket
+1784 # Kants «Hva er opplysning?» # Kant oppfordret alle til å bruke sin egen forstand
+1789 # den franske menneskerettserklæringen # nasjonalforsamlingen vedtok at mennesker er frie og like i rettigheter
+1792 # Wollstonecrafts bok om kvinners rettigheter # Wollstonecraft krevde utdanning og rettigheter for kvinner`,
+  Q: `1 # Hva var et hovedideal i opplysningstiden? # Å bruke sin egen fornuft # Å følge tradisjonen uten spørsmål|Å avskaffe all form for vitenskap|Å gi kongen makt over folks tanker # Kunnskap og kritikk skulle gjøre menneskene friere.
+1 # Hvem skrev «Jeg tenker, altså er jeg til»? # Descartes # Kant|Rousseau|Hobbes # På latin: *Cogito, ergo sum*.
+1 # Hva mente Locke med at sinnet er en tom tavle? # At vi lærer gjennom erfaring # At mennesker flest er lite begavet|At barn ikke bør gå på skolen|At vi glemmer alt når vi blir gamle # Da er ikke noen født til å herske over andre på grunn av medfødt kunnskap.
+1 # Hvor kommer statens makt fra ifølge samfunnskontrakten? # Fra folket # Fra Gud|Fra hæren|Fra de eldste slektene # Tanken utfordret kongedømmet «av Guds nåde».
+2 # Les sitatet av Kant. Hva hindrer oss i å være opplyst? # Mangel på mot til å tenke selv # Mangel på intelligens hos folk flest|Mangel på bøker og gode skoler|Mangel på en klok konge som styrer # Han mener at umyndigheten er selvforskyldt når den skyldes latskap og feighet. # Hva er det Kant ber leseren om å ha? # op_kant
+2 # Hva er forskjellen på Hobbes og Rousseau om mennesket i naturtilstanden? # Hobbes ser krig, Rousseau ser fred # Hobbes ser fred, Rousseau ser krig|Begge mener at mennesket er født ondt|Ingen av dem skrev noe om mennesket # Hobbes hadde opplevd borgerkrig i England. Rousseau mente at eiendom og ulikhet ødela oss.
+2 # Hva mente deister? # At Gud skapte verden, men ikke griper inn # At det helt sikkert ikke finnes noen gud|At Gud styrer alle hendelser hver dag|At det finnes mange guder i naturen # Bildet av en urmaker ble ofte brukt.
+2 # Hva var budskapet til Mary Wollstonecraft? # Kvinner trenger utdanning og rettigheter # Kvinner er av natur mindre fornuftige|Kvinner bør styre samfunnet alene|Kvinner bør holde seg unna politikk # Ulikheten skyldtes oppdragelsen, ikke naturen, mente hun.
+3 # Sammenlign de to erklæringene fra 1789 og 1791. Hva avslører de Gouges? # At den første i praksis utelot kvinner # At den første var skrevet av kongen selv|At kvinner allerede hadde de samme rettighetene|At rettigheter bare bør gjelde for franskmenn # Ved å bytte ut «mennesker» med «kvinnen» viser hun hva «mennesker» egentlig betydde. # Hvem nevnes i hver tekst? # op_kilder
+3 # Hva mener Kant med at mennesket har *verdighet* og ikke *pris*? # Det kan ikke byttes mot noe annet # Det er for dyrt å betale lønn til alle|Det får sin verdi av arbeidet det gjør|Det må gjøre seg fortjent til respekt # Ting har pris og kan erstattes. Et menneske er et mål i seg selv.
+3 # Hvordan forener Kant rasjonalisme og empirisme? # Erfaring gir stoffet, fornuften gir formen # Fornuften gir oss alt vi trenger å vite|Erfaring er det eneste vi kan stole på|Kunnskap er umulig, uansett kilde # Vi ser for eksempel alltid verden ordnet i tid, rom og årsaker, mente han.
+3 # Hva innebærer *autonomi* hos Kant? # Å gi seg selv en moralsk lov # Å gjøre akkurat det man har lyst til|Å slippe å ta hensyn til andre|Å følge loven av frykt for straff # Den som bare følger lysten, er styrt av lysten og ikke fri.
+34 # Hva er *universalisme*? # At noen rettigheter gjelder alle # At alle kulturer er helt like|At verdensrommet er uendelig stort|At rettigheter må fortjenes # Menneskerettighetene bygger på denne tanken. Relativister spør om de likevel er preget av Vesten.
+4 # Hvordan utfordret revolusjonen i Haiti (1791–1804) opplysningstiden? # Den krevde friheten for dem som var holdt utenfor # Den viste at frihetstanken var ukjent i Karibia|Den innførte eneveldet på nytt i Frankrike|Den ble støttet av alle slaveeierne på øya # Haiti ble den første staten grunnlagt av tidligere slavegjorte.
+4 # Hvordan kan man si at kristendommen både *hemmet* og *fremmet* opplysningstankene? # Kirker sensurerte, men likeverd hadde også kristne røtter # Kirken forbød all lesing, men tillot all skriving|Kristne var alltid imot fornuften, men for vitenskapen|Kirken spilte ingen rolle for tenkningen på 1700-tallet # Mange opplysningsfolk var prester. I Norge kalles noen av dem *potetprester*, fordi de spredte nyttig kunnskap.
+4 # Hume skrev at vi aldri *ser* selve årsaken, bare at noe følger etter noe annet. Hvorfor er det viktig? # Det setter grenser for sikker kunnskap # Det beviser at ingenting har noen årsak|Det viser at vitenskapen er en religion|Det gjør all erfaring verdiløs # Kant sa at Hume vekket ham av en dogmatisk slummer.
+4 # Hvilken likhet er det mellom opplysningstidens menneskesyn og livssynshumanismen? # Tillit til fornuften og den enkeltes frihet # Troen på at Gud skapte verden som en urmaker|Tanken om at sjelen blir født på nytt|Synet på mennesket som syndig fra fødselen # Mange humanister regner opplysningstiden som en viktig rot, sammen med antikken og renessansen.
+45 # Kritikere sier at Kants menneskeverd gjelder *fornuftige* vesener. Hva blir problemet? # Små barn og alvorlig syke kan falle utenfor # Da får bare filosofer lov til å stemme|Da må alle mennesker bestå en logikkprøve|Da blir følelser viktigere enn regler # Mange kantianere svarer at verdien gjelder mennesket som slag. Andre bygger heller på sårbarhet.
+5 # Horkheimer og Adorno hevdet at fornuften kan slå om i barbari. Hvilket eksempel passer best til tanken? # Byråkrati og teknikk brukt til folkemord # En forsker som gjør en regnefeil|Et samfunn som slutter å bruke tall|En stat som gir alle gratis skole # Fornuft som bare spør *hvordan* og aldri *hvorfor*, kalles instrumentell.
+5 # Hvordan bør vi vurdere at Kant både begrunnet menneskeverdet og skrev rasistisk? # Prinsippet kan brukes til å kritisere ham selv # Alt han skrev, må derfor være galt|Det spiller ingen rolle hva han skrev om andre|Rasismen var riktig på hans egen tid # Vi må se begge deler. Samtidige av ham kritiserte rasisme og slaveri, så tiden forklarer ikke alt.`,
+  P: `1 # Kant oppfordret folk til å tenke selv. # Kant mente at vanlige folk ikke burde tenke selv.
+1 # Rousseau skrev om samfunnskontrakten. # Rousseau forsvarte kongens makt fra Gud.
+2 # Empirister legger vekt på erfaring. # Empirister mener at erfaring er uten betydning.
+2 # Mange opplysningsfilosofer trodde på Gud. # Alle opplysningsfilosofene var ateister.
+3 # Olympe de Gouges krevde rettigheter for kvinner. # Erklæringen fra 1789 ga kvinner stemmerett.
+3 # Autonomi hos Kant henger sammen med moral. # Autonomi hos Kant betyr å gjøre det man har lyst til.
+4 # Frihetsidealene levde samtidig med slavehandelen. # Slavehandelen var avskaffet før opplysningstiden.
+5 # Opplysningstidens egne prinsipper kan brukes til å kritisere den. # Man må velge mellom å godta eller forkaste hele opplysningstiden.`,
+  A: `123 # Koble tenkeren til tanken. # Descartes = Jeg tenker, altså er jeg til|Locke = Sinnet er en tom tavle|Rousseau = Samfunnet har fordervet det gode mennesket|Kant = Mennesket er mål i seg selv|Wollstonecraft = Kvinner har samme fornuft som menn
+345 # Koble spørsmålet til den som er kjent for å stille det. # Hva kan jeg ikke tvile på? = Descartes|Hvordan kan vi vite at noe er en årsak? = Hume|Hvordan bør statens makt deles? = Montesquieu|Hvorfor kalles bare menn frie? = Olympe de Gouges|Hvordan unngår vi alles krig mot alle? = Hobbes`,
+  S: [ { g: "1234", sp: "Rasjonalist eller empirist?", k: ["Rasjonalist", "Empirist"], t: `0 # «Sikker kunnskap finnes ved ren tenkning.»
+0 # «Sansene kan lure meg, men ikke logikken.»
+0 # «Noen ideer er medfødte.»
+1 # «Alt i sinnet har først vært i sansene.»
+1 # «Et nyfødt barn vet ingenting om verden.»
+1 # «Vis meg det du har observert.»
+1 # «Uten erfaring er tankene tomme ord.»` },
+    { g: "345", sp: "Hvem ligger tanken nærmest?", k: ["Hobbes", "Rousseau", "Kant"], t: `0 # «Uten en sterk stat ville vi aldri vært trygge.»
+0 # «Mennesker er drevet av frykt og egeninteresse.»
+0 # «Vi gir fra oss frihet for å slippe krig.»
+1 # «Den første som gjerdet inn jord og sa at den var hans, skapte ulikheten.»
+1 # «Barnet er godt fra naturens hånd.»
+1 # «Vi har mistet noe ekte på veien mot sivilisasjonen.»
+2 # «Handle bare slik at regelen din kan gjelde for alle.»
+2 # «Den frie følger loven hen selv har innsett er rett.»
+2 # «Et menneske har ingen pris.»` } ],
+  Y: `345 # Synet at kunnskap bygger på erfaring, er [empirisme|rasjonalisme|deisme]. Troen på en skaper som ikke griper inn, er [deisme|ateisme|empirisme]. Å gi seg selv en moralsk lov kaller Kant [autonomi|tabula rasa|naturtilstand]. # Tre begreper som går igjen i drøftinger om opplysningstiden.`,
+  M: `345 # Trykk på setningene som er *kritikk* av opplysningstiden. # Fornuften gjorde det mulig å utfordre eneveldet.|*Frihet for «alle» gjaldt i praksis menn med eiendom.|Maktfordeling er fortsatt viktig i demokratier.|*Fornuft uten etikk kan bli et redskap for undertrykking.|Toleranse ble et ideal. # En god drøfting tar med begge sider og sier hvilken målestokk kritikken bruker.`
 });
 }

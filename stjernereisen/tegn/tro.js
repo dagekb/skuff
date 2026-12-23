@@ -1093,7 +1093,7 @@ bilde("sieidi", {
   deler: {
     stein: ["sieidien", [186, 132], [186, 28, "middle"], "En stein eller klippe som skiller seg ut. Samene så den som hellig, og noen gjør det fortsatt."],
     offer: ["gaver", [236, 226], [296, 268, "middle"], "Folk la gaver ved steinen: horn, fisk, fett eller mynter. De ba om god jakt, godt fiske og god helse."],
-    vann: ["vannet", [66, 194], [8, 148, "start"], "Mange hellige steder ligger ved vann, på en topp eller der ferdselsveier møtes."],
+    vann: ["vannet", [40, 183], [8, 148, "start"], "Mange hellige steder ligger ved vann, på en topp eller der ferdselsveier møtes."],
     fjell: ["hellig fjell", [320, 84], [384, 40, "end"], "Også hele fjell kan være hellige."],
     vern: ["vis respekt", [38, 252], [84, 272, "middle"], "Mange slike steder er vernet. Man skal ikke flytte steiner eller ta med seg noe derfra."]
   },

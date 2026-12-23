@@ -84,7 +84,7 @@ const sjette = lag(6);
 
 /* ============================== KRISTNE TROSSAMFUNN ============================== */
 Object.assign(FIG, {
-  tregrener: () => F.flyt(["Én kirke fram til 1054", "Katolsk kirke i vest og ortodokse kirker i øst", "Protestantiske kirker skiller seg fra den katolske på 1500-tallet"]),
+  tregrener: () => F.flyt(["Kirkene i øst og vest glir fra hverandre", "Delt rundt 1054: katolsk i vest og ortodoks i øst", "Protestantiske kirker skiller seg fra den katolske på 1500-tallet"]),
   kirketab: () => F.tabell([["", "Katolsk", "Ortodoks", "Luthersk"], ["Leder", "pave", "patriark", "biskop"], ["Dåp av", "barn", "barn", "barn"], ["I kirken", "helgener", "ikonvegg", "talerstol"], ["Gifte prester?", "som regel ikke", "ja", "ja"]]),
   frikirker: () => F.tabell([["Trossamfunn", "Kjent for"], ["pinsebevegelsen", "Den hellige ånd og livlig lovsang"], ["baptistene", "dåp av ungdom og voksne"], ["metodistene", "et liv i bønn og hjelp til andre"], ["Frelsesarmeen", "uniformer, musikk og sosialt arbeid"], ["adventistene", "hviledag på lørdag"]]),
   maria: () => F.kilde("Messen er på polsk klokka ni og på norsk klokka elleve. I benken min sitter det folk fra Filippinene, Vietnam og Bergen.", { slag: "intervju", hvem: "Maria, 12 år, katolikk", tenkt: true }),
@@ -228,7 +228,7 @@ sjette({
   id: "kr6-mangfold", navn: "Mangfold i religionene", ikon: "🧩", om: "Hvorfor vi sier «mange» og ikke «alle», og hvilke retninger som finnes.",
   forklar: () => [
     { t: "Er alle elevene i klassen like? Nei. Slik er det med religioner også. **Mangfold** betyr at noe finnes i mange ulike former. Innenfor hver religion finnes det **retninger**, ulike land og familier, og til slutt hvert enkelt menneske. Tenk på det som lag på lag:", f: FIG.lag() },
-    { t: "**Islam:** Omtrent 85 av 100 muslimer er *sunni*, og de fleste andre er *sjia*. Delingen begynte med uenighet om hvem som skulle lede etter Muhammed. *Sufisme* finnes i begge og handler om å komme nær Gud, ofte med dikt, musikk og bønn. *Ahmadiyya* er en mindre gruppe med en stor moske på Furuset i Oslo. De regner seg selv som muslimer, men mange andre muslimer er uenige i det.", f: FIG.grener() },
+    { t: "**Islam:** Mellom 85 og 90 av 100 muslimer er *sunni*, og de fleste andre er *sjia*. Delingen begynte med uenighet om hvem som skulle lede etter Muhammed. *Sufisme* finnes i begge og handler om å komme nær Gud, ofte med dikt, musikk og bønn. *Ahmadiyya* er en mindre gruppe med en stor moske på Furuset i Oslo. De regner seg selv som muslimer, men mange andre muslimer er uenige i det.", f: FIG.grener() },
     { t: "**Jødedom:** *Ortodokse* jøder følger de gamle reglene nøye. *Reformjøder* tilpasser flere av dem til vår tid og har kvinnelige rabbinere. *Konservative* er midt imellom. Mange jøder er *sekulære*, altså ikke religiøse, men holder på høytider, mat og historie. Synagogen i Oslo er ortodoks, men medlemmene lever på mange måter.", f: FIG.ulikejoder() },
     { t: "**Buddhisme:** *Theravada* er vanligst i Thailand og på Sri Lanka og legger vekt på munkene og de eldste tekstene. *Mahayana* er vanligst i Kina, Japan og Vietnam. Der hjelper *bodhisattvaer* andre på veien. *Tibetansk* buddhisme har lamaer og fargerike mandalaer.", f: F.bilde("kunst", { navn: true }) },
     { t: "**Religion og kultur** er flettet sammen. En muslim fra Indonesia og en fra Bosnia spiser ulik mat til id. En kristen fra Etiopia og en fra Voss synger helt forskjellig. Klær kan være religion, tradisjon eller bare noe man liker. Trykk på plaggene.", f: F.bilde("klaer", { utforsk: true }) },
@@ -250,7 +250,7 @@ stereotypi # et forenklet bilde av en hel gruppe
 mangfold # at noe finnes i mange ulike former
 lama # lærer i tibetansk buddhisme
 sekulær # ikke-religiøs`,
-  Q: `1 # Hva er den største retningen i **islam**? # Sunni # Sjia ~ Sjia er den nest største.|Reform ~ Reform er en retning i jødedommen.|Theravada ~ Theravada er en retning i buddhismen. # Omtrent 85 av 100 muslimer er sunnimuslimer. # Den begynner på samme måte som den nest største.
+  Q: `1 # Hva er den største retningen i **islam**? # Sunni # Sjia ~ Sjia er den nest største.|Reform ~ Reform er en retning i jødedommen.|Theravada ~ Theravada er en retning i buddhismen. # Mellom 85 og 90 av 100 muslimer er sunnimuslimer. # Den begynner på samme måte som den nest største.
 1 # Hvilket ord gjør setningen riktigst? «… muslimer faster i ramadan.» # Mange # Alle ~ Noen er syke, små eller velger å la være.|Ingen ~ Det er jo svært mange som faster.|Bare # Ord som «mange» og «de fleste» gir plass til forskjeller. # Pass på ordet som ikke gir plass til unntak.
 1 # Hvilken religion har retningene **theravada** og **mahayana**? # Buddhismen # Islam|Jødedommen|Sikhismen # Theravada er vanligst i Sør- og Sørøst-Asia, mahayana i Øst-Asia. # Se på den tredje raden under overskriften. # grener
 1 # Hva betyr **mangfold**? # At noe finnes i mange former # At noe er helt likt overalt|At noe er brettet mange ganger|At noe er feil # Mangfold finnes i naturen, i klassen og i religionene. # Hør på begynnelsen av ordet.

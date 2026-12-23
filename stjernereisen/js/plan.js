@@ -50,9 +50,9 @@ const MAAL = {}; const lesMaal = l => l.forEach(s => s.maal.forEach(([k, t]) => 
 /* ---------- På siden ----------
    Innholdet er for stort til å lastes på en gang. plan/indeks.js (laget av lag-indeks.js) har navnene på alle ferdighetene, planene og
    målene. Selve oppgavene hentes fra fag/ når de trengs: hentFor(ferdighet eller liste) gir et løfte. */
-const FILER = {}, HENTET = {}; let MAALSETTENE = [];
+const FILER = {}, HENTET = {}; let MAALSETTENE = [], BOKHER = [];   // BOKHER: «trinn/fag/kurs» for lærebøkene som er ferdige
 function lesIndeks(I) {
-  Object.assign(FILER, I.filer); MAALSETTENE = I.maalsett; lesMaal(I.maalsett);
+  Object.assign(FILER, I.filer); MAALSETTENE = I.maalsett; BOKHER = I.bok || []; lesMaal(I.maalsett);
   I.ferd.forEach(([id, fag, trinn, kap, kurs, navn, ikon, om, maal, fil, mer], i) => { const f = Object.assign({ id, fag: FAGLISTE[fag], trinn, kap: I.kap[kap], kurs, navn, ikon, om, maal: maal ? maal.split(" ") : [], fil, orden: i, nr: i }, mer); FERDIGHETER.push(f); FERD[id] = f; });
   Object.assign(PLAN, I.planer); omraadeHurtig = {};
 }

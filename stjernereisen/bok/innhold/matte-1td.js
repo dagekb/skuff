@@ -522,7 +522,7 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
       { regel: D`$P\Rightarrow Q$ betyr «hvis $P$ er sann, så er $Q$ sann». Det kalles en **implikasjon**.
 
         $P\Leftrightarrow Q$ betyr at pila går **begge veier**. Utsagnene er **ekvivalente**: Enten er begge sanne, eller så er begge usanne.`, navn: "Implikasjon og ekvivalens" },
-      { f: F.svg(430, 190, `<rect x="6" y="6" width="418" height="178" rx="4" fill="none" stroke="${FARGE.graa}" stroke-width="1.6"/><ellipse cx="215" cy="98" rx="170" ry="80" fill="${FARGE.gul}" fill-opacity=".22" stroke="${FARGE.ink}" stroke-width="2.4"/><ellipse cx="172" cy="112" rx="92" ry="48" fill="${FARGE.bla}" fill-opacity=".22" stroke="${FARGE.ink}" stroke-width="2.4"/>` + tx(215, 44, "delelig med 5", { s: 15.5 }) + tx(172, 92, "delelig med 10", { s: 15 }) + tx(172, 118, "20   70", { s: 16, f: "bla" }) + tx(172, 142, "1000", { s: 16, f: "bla" }) + tx(318, 86, "15", { s: 16, f: "oransje" }) + tx(304, 128, "35", { s: 16, f: "oransje" }) + tx(340, 114, "5", { s: 16, f: "oransje" }) + tx(400, 160, "7", { s: 16, f: "graa" }) + tx(34, 36, "12", { s: 16, f: "graa" }), { alt: "Tallene som er delelige med 10, ligger inni dem som er delelige med 5", maks: 480 }), t: D`Alt som ligger i den blå mengden, ligger også i den gule. Det omvendte gjelder ikke: 15 er med i den gule, men ikke i den blå.` },
+      { f: F.svg(430, 190, `<rect x="6" y="6" width="418" height="178" rx="4" fill="none" stroke="${FARGE.graa}" stroke-width="1.6"/><ellipse cx="215" cy="98" rx="170" ry="80" fill="${FARGE.gul}" fill-opacity=".22" stroke="${FARGE.ink}" stroke-width="2.4"/><ellipse cx="172" cy="112" rx="92" ry="48" fill="var(--kort)"/><ellipse cx="172" cy="112" rx="92" ry="48" fill="${FARGE.bla}" fill-opacity=".22" stroke="${FARGE.ink}" stroke-width="2.4"/>` + tx(215, 44, "delelig med 5", { s: 15.5 }) + tx(172, 92, "delelig med 10", { s: 15 }) + tx(148, 118, "20", { s: 16, f: "bla" }) + tx(200, 122, "70", { s: 16, f: "bla" }) + tx(172, 142, "1000", { s: 16, f: "bla" }) + tx(318, 86, "15", { s: 16, f: "oransje" }) + tx(304, 128, "35", { s: 16, f: "oransje" }) + tx(340, 114, "5", { s: 16, f: "oransje" }) + tx(400, 160, "7", { s: 16, f: "graa" }) + tx(34, 36, "12", { s: 16, f: "graa" }), { alt: "Tallene som er delelige med 10, ligger inni dem som er delelige med 5", maks: 480 }), t: D`Alt som ligger i den blå mengden, ligger også i den gule. Det omvendte gjelder ikke: 15 er med i den gule, men ikke i den blå.` },
       D`Figuren viser hva en implikasjon lover, og hva den *ikke* lover. Er tallet delelig med 10, vet vi at det er delelig med 5. Vet vi bare at det er delelig med 5, kan vi ikke si noe om 10. Pila går én vei.
 
       Vil du vise at en implikasjon er *usann*, trenger du bare ett tilfelle der $P$ er sann og $Q$ er usann. Et slikt tilfelle kalles et **moteksempel**. Tallet 15 er et moteksempel til «hvis et tall er delelig med 5, så er det delelig med 10».`,
@@ -629,7 +629,7 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
         D`Men hvis både $p$ og $q$ er partall, kan brøken forkortes med 2. Det strider mot at den var forkortet så mye som mulig. Antakelsen var gal, og $\sqrt{2}$ er **irrasjonal**.`] },
       { eks: D`Bevis at det finnes uendelig mange primtall.`, navn: "Euklids bevis", los: [
         D`Anta at det bare finnes et bestemt antall, og at listen over *alle* er $p_1, p_2, …, p_n$.`,
-        D`Gang alle sammen og legg til 1. Kall tallet $N=p_1\cdot p_2\cdot …\cdot p_n+1$.`,
+        D`Gang alle sammen og legg til 1. Kall tallet $N=p_1\cdot p_2\cdot\text{…}\cdot p_n+1$.`,
         D`Deler vi $N$ på et av primtallene i listen, får vi 1 i rest. Ingen av dem går opp i $N$.`,
         D`Men alle hele tall større enn 1 er delelige med minst ett primtall. Det må altså finnes et primtall som ikke står på listen. Det strider mot at listen var fullstendig.`] },
       { visste: D`Beviset for at det finnes uendelig mange primtall, står i Euklids *Elementer* fra omkring 300 f.Kr. Det er rundt 2300 år gammelt og like riktig i dag. Niels Henrik Abel viste i 1824 at den generelle femtegradslikningen ikke har noen løsningsformel med røtter. Også det er et bevis for at noe ikke finnes.` },
@@ -664,7 +664,7 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
         D`Av $m$ og $m+1$ er det ene et partall, så $m(m+1)$ er et partall. Det samme gjelder $n(n+1)$. Begge leddene er dermed 4 ganger et partall, altså delelige med 8. Påstanden er sann.`,
         D`**c)** Usant: $\sqrt{2}$ og $-\sqrt{2}$ er irrasjonale, men summen er 0.`] },
       { f: F.svg(330, 190, (() => { let s = ""; for (let r = 0; r < 5; r++) for (let c = 0; c < 6; c++) s += `<rect x="${60 + c * 34}" y="${14 + r * 30}" width="34" height="30" fill="${FARGE[c <= r ? "bla" : "gul"]}" fill-opacity="${c <= r ? .4 : .3}" stroke="${FARGE.ink}" stroke-width="1.5"/>`; return s + tx(48, 95, "n", { s: 17, f: "rod", a: "end" }) + tx(162, 184, "n + 1", { s: 17, f: "rod" }); })(), { alt: "To like trapper danner et rektangel med sidene n og n + 1", maks: 360 }), t: D`To like trapper med $1+2+3+4+5$ ruter fyller et rektangel på $5\cdot 6$.` },
-      D`Figuren er et bevis for en berømt formel. Den blå trappa har $1+2+3+…+n$ ruter. Den gule er lik, bare snudd. Sammen fyller de et rektangel med $n(n+1)$ ruter, så summen må være $\frac{n(n+1)}{2}$. Tallene fra 1 til 100 blir $\frac{100\cdot 101}{2}=5050$. Merk at figuren er tegnet for $n=5$, men tanken virker for alle $n$. Det er det som skiller et figurbevis fra et eksempel.
+      D`Figuren er et bevis for en berømt formel. Den blå trappa har $1+2+3+\text{…}+n$ ruter. Den gule er lik, bare snudd. Sammen fyller de et rektangel med $n(n+1)$ ruter, så summen må være $\frac{n(n+1)}{2}$. Tallene fra 1 til 100 blir $\frac{100\cdot 101}{2}=5050$. Merk at figuren er tegnet for $n=5$, men tanken virker for alle $n$. Det er det som skiller et figurbevis fra et eksempel.
 
       ### Når du leser et bevis
       Du kommer til å lese flere bevis enn du lager selv. Les sakte og med blyant. Still tre spørsmål til hver linje: Hva er det som påstås? Hvorfor følger det av det som står over? Hvor brukes forutsetningene? Står det at $q$ ikke er null, eller at vinkelen er spiss, skal det komme til nytte et sted. Hvis ikke var det unødvendig, eller så er det et hull i beviset.
@@ -692,5 +692,173 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
     D`I et direkte bevis oversetter du til bokstaver og skriver om til en form som viser påstanden: $2n$ er et partall, $2n+1$ et oddetall.`,
     D`I geometri hjelper det å tegne en linje til, eller å skrive det samme arealet på to måter.`,
     D`Bevis ved selvmotsigelse: Anta det motsatte, og vis at det fører til noe umulig. Slik ser vi at $\sqrt{2}$ er irrasjonal.`] },
+{ navn: "Digitale verktøy og problemløsing", laer: [
+    "Lese, forklare og skrive små programmer i Python",
+    "Finne tilnærmede løsninger når det ikke finnes noen formel",
+    "Velge mellom CAS, graftegner, regneark og program, og vurdere svaret",
+    "Bruke strategier når du ikke ser løsningen med en gang"],
+  inn: [D`Likningen $x^3-2x-5=0$ ser uskyldig ut. Isaac Newton brukte den i 1669 for å vise fram en ny metode, og den har vært et prøvestykke for likningsløsere siden. Den har ingen hel løsning, og formelen for tredjegradslikninger gir et uttrykk ingen har lyst til å se på. Newton gjettet på 2 og forbedret gjetningen steg for steg, med penn og papir.
+
+  Du skal gjøre det samme på et brøkdel av et sekund. Men maskinen er bare rask, ikke klok. Den gjør nøyaktig det du ber om, også når du ber om noe dumt. Du må fortsatt vite hva du leter etter, og om svaret kan stemme.`],
+  del: [
+  { navn: "Programmering og tilnærmede løsninger", ferd: ["m11-program"], antall: 1, inn: [
+      D`En **algoritme** er en oppskrift med så klare steg at en maskin kan følge den. Å dele et problem opp i slike steg kalles **algoritmisk tenkning**. Du har sett noen programmer tidligere i boka. Her er byggeklossene samlet.`,
+      { tab: [["Kode", "Hva den gjør"], [D`**x = 5**`, D`Gir variabelen $x$ verdien 5. Tegnet betyr «settes lik», ikke «er lik».`], [D`**x = x + 1**`, D`Regner ut høyre side først, og legger svaret i $x$. Verdien øker med 1.`], [D`**for i in range(1, 10):**`, D`Gjentar det som er rykket inn, med $i=1, 2, …, 9$. Siste tall er *ikke* med.`], [D`**while x < 20:**`, "Gjentar så lenge påstanden er sann."], [D`**if … else …**`, "Velger mellom to veier."], [D`**a % b**`, D`Resten når $a$ deles på $b$.`], [D`**==**`, "Spør om to verdier er like."], [D`**def f(x):**`, "Lager en funksjon som kan brukes flere ganger."]], t: "Byggeklosser i Python" },
+      { eks: D`Lag et program som finner summen av alle tall under 1000 som er delelige med 3 eller 5.`, los: [
+        { t: D`Vi går gjennom tallene ett for ett og samler opp summen i en variabel.`, f: kode(["s = 0", "for i in range(1, 1000):", "    if i % 3 == 0 or i % 5 == 0:", "        s = s + i", "print(s)"], { ut: ["233168"] }) },
+        D`**Linje 1:** Summen er 0 før vi har begynt. **Linje 2:** $i$ går fra 1 til 999. **Linje 3:** Er resten null når $i$ deles på 3 eller på 5? **Linje 4:** I så fall legges $i$ til. **Linje 5:** Står helt til venstre, så den kjøres bare én gang, etter løkka.`,
+        D`Kontroll for hånd med formelen for $1+2+\text{…}+n$: Tallene i tregangen gir $3\cdot\frac{333\cdot 334}{2}=166\,833$ og femgangen $5\cdot\frac{199\cdot 200}{2}=99\,500$. Tall som er delelige med 15, er telt to ganger: $15\cdot\frac{66\cdot 67}{2}=33\,165$. Til sammen $166\,833+99\,500-33\,165=233\,168$.`] },
+      D`### Å løse en likning med små steg
+      Mange likninger har ingen enkel formel. Da kan maskinen lete. La $f(x)=x^3-2x-5$. Vi har $f(2)=-1$ og $f(3)=16$. Grafen er sammenhengende, så den må krysse $x$-aksen et sted mellom 2 og 3. Den enkleste metoden er å starte i 2 og ta små steg så lenge $f(x)$ er negativ.`,
+      { f: kode(["def f(x):", "    return x**3 - 2*x - 5", "", "x = 2", "while f(x) < 0:", "    x = x + 0.001", "print(round(x, 3))"], { ut: ["2.095"] }), t: "Små steg til fortegnet skifter. Løsningen ligger i det siste steget, mellom 2,094 og 2,095." },
+      D`Programmet tok 95 steg. Vil vi ha seks desimaler, må steget være en milliondel, og da trengs over 94 000 steg. Det finnes en mye smartere måte.
+
+      ### Halveringsmetoden
+      Tenk deg at noen har valgt et tall mellom 1 og 1000, og du får svarene «for høyt» eller «for lavt». Du gjetter ikke 1, 2, 3 og så videre. Du gjetter på midten, og kaster bort halvparten hver gang. Her gjør vi det samme: Regn ut midten $m$ av intervallet. Se på fortegnet til $f(m)$. Behold den halvdelen der fortegnet skifter.`,
+      { f: F.svg(430, 186, (() => { const X = v => 24 + (v - 2) * 372, iv = [[2, 3], [2, 2.5], [2, 2.25], [2, 2.125], [2.0625, 2.125]]; return iv.map(([a, c], i) => `<rect x="${n1(X(a))}" y="${12 + i * 27}" width="${n1((c - a) * 372)}" height="17" rx="2" fill="${FARGE.bla}" fill-opacity=".35" stroke="${FARGE.ink}" stroke-width="1.6"/>` + tx(X(c) + 8, 26 + i * 27, i ? [, "[2 ; 2,5]", "[2 ; 2,25]", "[2 ; 2,125]", "[2,0625 ; 2,125]"][i] : "", { s: 14, a: "start" })).join("") + F.linje(X(2.0946), 6, X(2.0946), 152, { f: "rod", b: 2.2, stiplet: true }) + F.linje(14, 152, 416, 152, { b: 2 }) + [2, 2.5, 3].map(v => F.linje(X(v), 147, X(v), 157, { b: 2 }) + F.tx(X(v), 175, tall(v), { s: 14.5 })).join("") + tx(X(2.0946) + 5, 171, "løsningen", { s: 14, f: "rod", a: "start" }); })(), { alt: "Intervallet halveres fire ganger rundt løsningen", maks: 500 }), t: D`Fire halveringer. Intervallet er 16 ganger smalere enn da vi startet.` },
+      { eks: D`Skriv et program som bruker halveringsmetoden på $x^3-2x-5=0$.`, navn: "Halveringsmetoden", los: [
+        { t: D`Start med et intervall der fortegnet skifter, og halver til det er smalere enn en milliondel.`, f: kode(["def f(x):", "    return x**3 - 2*x - 5", "", "a = 2", "b = 3", "while b - a > 0.000001:", "    m = (a + b)/2", "    if f(a)*f(m) <= 0:", "        b = m", "    else:", "        a = m", "print(round(a, 5))"], { ut: ["2.09455"] }) },
+        D`**Linje 8** er trikset. Produktet $f(a)\cdot f(m)$ er negativt når de to har *ulikt* fortegn. Da ligger løsningen mellom $a$ og $m$, og vi flytter $b$ inn til midten (linje 9). Ellers flytter vi $a$ (linje 11).`,
+        D`Hver runde halverer bredden. Etter 10 runder er den $\frac{1}{1024}$ av det den var, for $2^{10}=1024$. Etter 20 runder er den under en milliondel.`,
+        D`Skal du løse en annen likning, bytter du ut linje 2, 4 og 5. Resten kan stå. Det er fordelen med å dele programmet opp.`] },
+      { feil: D`$f(x)=\frac{1}{x}$ er $-1$ for $x=-1$ og 1 for $x=1$. Halveringsmetoden finner nullpunktet mellom dem.`, rett: D`Grafen hopper fra minus til pluss i bruddpunktet $x=0$ uten å krysse aksen. Metoden krever at grafen er **sammenhengende** i intervallet, og at $f(a)$ og $f(b)$ har ulikt fortegn.` },
+      D`### Når noe skal gjentas til et mål er nådd
+      En løkke av typen while passer også når du ikke vet hvor mange ganger noe skal skje. Det er vanlig i økonomi.`,
+      { eks: D`Du låner 100 000 kr til 0,5 % rente per måned og betaler 3000 kr hver måned. Hvor lenge varer lånet?`, los: [
+        { t: D`Hver måned vokser gjelden med vekstfaktoren 1,005, og så trekkes 3000 fra.`, f: kode(["gjeld = 100000", "måned = 0", "while gjeld > 0:", "    gjeld = gjeld*1.005 - 3000", "    måned = måned + 1", "print(måned, round(gjeld))"], { ut: ["37 -1332"] }) },
+        D`Det tar 37 måneder. Tallet $-1332$ betyr at den siste innbetalingen er 1332 kr for stor. Den blir på $3000-1332=1668$ kr.`,
+        D`Til sammen betaler du $36\cdot 3000+1668=109\,668$ kr, altså 9668 kr i renter.`] },
+      { tenk: D`Hva skjer hvis du bytter 3000 med 500 i programmet? Tenk gjennom det før du prøver.`, svar: D`Renta er $100\,000\cdot 0,005=500$ kr. Gjelden står stille på 100 000 kr, og løkka stopper aldri. Med mindre enn 500 kr vokser den.` }
+    ], oppg: [
+      { grad: 2, sp: D`Hva skriver programmet ut? Svar uten å kjøre det.`, f: kode(["a = 5", "for i in range(3):", "    a = 2*a - 1", "print(a)"]), svar: D`$5\to 9\to 17\to 33$. Det skriver 33.` },
+      { grad: 3, sp: D`Lag et program som skriver ut alle positive hele tall $n$ under 100 der $n^2+n+41$ *ikke* er et primtall. Tips: Lag først en funksjon som tester om et tall er et primtall. Hvilket tall kommer først?`, svar: D`40` },
+      { grad: 3, sp: D`Bruk halveringsmetoden for hånd på $x^3-10=0$. Start med intervallet fra 2 til 3, og gjør tre halveringer.`, svar: D`$f(2,5)>0$, $f(2,25)>0$, $f(2,125)<0$. Løsningen ligger mellom 2,125 og 2,25. ($\sqrt[3]{10}\approx 2,154$)` },
+      { grad: 4, sp: D`Programmet skal finne $\sqrt{3}$ med halveringsmetoden, men det er to feil i løkka. Finn dem og rett dem.`, f: kode(["def f(x):", "    return x**2 - 3", "", "a = 1", "b = 2", "while b - a > 0.001:", "    m = a + b/2", "    if f(a)*f(m) < 0:", "        a = m", "    else:", "        b = m", "print(a)"]), svar: D`Linje 7 mangler parentes: **m = (a + b)/2**. Linje 9 og 11 er byttet om: Er fortegnene ulike, er det $b$ som skal flyttes.` },
+      { grad: 5, sp: abc(D`Newtons metode bruker tangenten. Start med en gjetning $x_0$. Neste gjetning $x_1$ er stedet der tangenten i $x_0$ krysser $x$-aksen.`, D`Vis at $x_1=x_0-\frac{f(x_0)}{f'(x_0)}$.`, D`Bruk metoden to ganger på $x^3-2x-5=0$ med $x_0=2$.`), svar: svar(D`Tangenten er $y=f(x_0)+f'(x_0)(x-x_0)$. Sett $y=0$ og løs for $x$.`, D`$f'(x)=3x^2-2$. $x_1=2-\frac{-1}{10}=2,1$ og $x_2=2,1-\frac{0,061}{11,23}\approx 2,0946$.`) }
+    ] },
+  { navn: "CAS, graftegner og regneark", ferd: ["m11-cas"], antall: 1, inn: [
+      D`Et **CAS** er et program som regner med bokstaver. Bokstavene står for *computer algebra system*. Det kan løse likninger, faktorisere, derivere og regne eksakt med røtter og brøker. Det gjør nesten all algebraen i denne boka på et øyeblikk. Hvorfor har du da lært den for hånd? Fordi du må vite *hva* du skal be om, og kunne se om svaret er rimelig. Og fordi du trenger algebraen for å forstå det neste kapitlet, og det neste faget.`,
+      { tab: [["Verktøy", "Best når", "Pass på"], ["CAS", "du vil ha eksakte svar eller regne med bokstaver", "Det kjenner ikke situasjonen. Du må selv forkaste svar som er umulige."], ["Graftegner", "du vil se form, skjæringspunkter og toppunkter", "Du ser bare det som er i vinduet."], ["Regneark", "samme regning skal gjentas for mange tall", "Feil i én formel kopieres til alle."], ["Program", "noe skal prøves eller gjentas svært mange ganger", "Test med tall der du vet svaret."]], t: "Hvilket verktøy passer?" },
+      D`### Skriv det du mener
+      På papir viser brøkstreken og rottegnet hva som hører sammen. På et tastatur står alt på én linje, og du må bruke parenteser i stedet. Programmet følger regnerekkefølgen helt bokstavelig.`,
+      { tab: [["På papir", "Riktig", "Galt, og hva det blir"], [D`$\frac{x+1}{x-2}$`, "(x + 1)/(x - 2)", D`x + 1/x - 2 blir $x+\frac{1}{x}-2$`], [D`$\sqrt{x^2+9}$`, "sqrt(x^2 + 9)", D`sqrt(x^2) + 9 blir $|x|+9$`], [D`$2^{x+1}$`, "2^(x + 1)", D`2^x + 1 blir $2^x+1$`], [D`$\frac{6}{2x}$`, "6/(2x)", D`6/2*x blir $3x$`]], t: "Parentesene er ditt ansvar" },
+      { eks: D`Et rektangel er 3 m lengre enn det er bredt, og diagonalen er 15 m. Finn sidene med CAS.`, los: [
+        { t: D`Kall bredden $x$. Pytagoras gir $x^2+(x+3)^2=15^2$. Først må likningen lages, og det gjør ikke programmet for deg.`, f: cas([["Løs(x^2 + (x + 3)^2 = 15^2)", D`$x=-12$, $x=9$`]]) },
+        D`En bredde kan ikke være negativ, så $x=9$. Rektanglet er 9 m × 12 m.`,
+        D`Kontroll: $81+144=225=15^2$.`] },
+      { eks: D`Parabelen $f(x)=ax^2+bx+c$ går gjennom $(1, 2)$ og $(3, 8)$, og tangenten i $x=1$ har stigningstallet $-1$. Finn $a$, $b$ og $c$.`, los: [
+        D`Oversett hver opplysning til en likning. $f(1)=2$ gir $a+b+c=2$. $f(3)=8$ gir $9a+3b+c=8$.`,
+        D`$f'(x)=2ax+b$, og $f'(1)=-1$ gir $2a+b=-1$.`,
+        { t: D`Tre likninger med tre ukjente er kjedelig for hånd, men lett for et CAS:`, f: cas([["Løs({a + b + c = 2, 9a + 3b + c = 8, 2a + b = -1}, {a, b, c})", D`$a=2$, $b=-5$, $c=5$`]]) },
+        D`$f(x)=2x^2-5x+5$. Kontroll: $f(1)=2-5+5=2$ og $f(3)=18-15+5=8$.`] },
+      D`### Grafen viser ikke alt
+      Tegn grafen til $f(x)=0,1(x+1)(x-2)(x-15)$. I et vanlig vindu ligner den på en parabel med to nullpunkter. Men dette er en tredjegradsfunksjon. Zoomer du ut, svinger den opp igjen langt til høyre.`,
+      { rad: [
+        { f: graf({ x: [-4, 6], y: [-6, 6], steg: 2, stegY: 2, h: 220, b: 260, f: [{ f: x => .1 * (x + 1) * (x - 2) * (x - 15) }] }), t: "To nullpunkter?" },
+        { f: graf({ x: [-4, 18], y: [-60, 60], steg: 5, stegY: 20, h: 220, b: 260, f: [{ f: x => .1 * (x + 1) * (x - 2) * (x - 15) }] }), t: D`Nei, tre. Det siste er $x=15$.` }] },
+      D`Bruk det du vet om funksjonstypen til å bestemme hvor du skal lete. En tredjegradsfunksjon kan ha tre nullpunkter. En eksponentialfunksjon har en vannrett asymptote. En rasjonal funksjon kan ha et bruddpunkt som graftegneren tegner rett over. Kontroller med CAS når du er i tvil.
+
+      ### Regneark
+      I et regneark står det tall og formler i ruter. Skriver du **=B2\*1,05** i B3 og kopierer nedover, blir det **=B3\*1,05** i B4, og så videre. Rutenavnet følger med. Skal en rute stå fast, setter du dollartegn foran: **\$E\$1**. Da kan du endre renta i én rute, og hele arket regnes ut på nytt.`,
+      { tab: [["", "A", "B", "Formel i B"], ["1", "Måned", "Gjeld", ""], ["2", "0", D`$100\,000,00$`, ""], ["3", "1", D`$97\,500,00$`, D`=B2\*(1+\$E\$1)-\$E\$2`], ["4", "2", D`$94\,987,50$`, D`=B3\*(1+\$E\$1)-\$E\$2`], ["5", "3", D`$92\,462,44$`, D`=B4\*(1+\$E\$1)-\$E\$2`]], t: D`Lånet fra forrige delkapittel i et regneark. I E1 står renta 0,5 %, og i E2 står 3000.` },
+      { eks: D`En tredjegradsfunksjon har nullpunktene $a$, $b$ og $c$. Tegn tangenten midt mellom $a$ og $b$. Hvor treffer den $x$-aksen?`, navn: "CAS som bevisverktøy", los: [
+        { t: D`Utforsk med tall først. $f(x)=\frac{1}{4}(x+2)(x-2)(x-3)$ har nullpunktene $-2$, 2 og 3. Midt mellom $-2$ og 2 er $x=0$. Tangenten der ser ut til å gå gjennom det tredje nullpunktet, $(3, 0)$.`, f: graf({ x: [-3, 5], y: [-3, 5], steg: 1, h: 270, b: 300, f: [{ f: x => .25 * (x * x - 4) * (x - 3), navn: "f", navnX: -1.7, ved: 1 }, { f: x => 3 - x, farge: "oransje", stiplet: true, navn: "tangenten", navnX: 1.2, ved: 1, dx: 8 }], punkt: [{ x: 0, y: 3, farge: "rod" }, { x: 3, y: 0, farge: "rod" }] }) },
+        D`Er det tilfeldig? Bruk bokstaver, så gjelder det alle. $f(x)=k(x-a)(x-b)(x-c)$, midtpunktet er $m=\frac{a+b}{2}$, og tangenten er $y=f(m)+f'(m)(x-m)$.`,
+        { t: D`Vi ber CAS finne hvor $y=0$:`, f: cas([["f(x) := k*(x - a)*(x - b)*(x - c)", D`$f(x)=k(x-a)(x-b)(x-c)$`], ["m := (a + b)/2", D`$m=\frac{a+b}{2}$`], ["Løs(f(m) + f'(m)*(x - m) = 0, x)", D`$x=c$`]]) },
+        D`Svaret er $x=c$ uansett hva $a$, $b$, $c$ og $k$ er (når $k\neq 0$ og $a\neq b$). Tangenten går *alltid* gjennom det tredje nullpunktet. CAS gjorde regningen, men ideen og oversettelsen var våre.`] },
+      { feil: D`CAS sier $x=1,41421356$. Det er den eksakte løsningen.`, rett: D`Mange CAS har to knapper eller kommandoer, én for eksakte svar og én for tilnærmede. Den eksakte løsningen er $\sqrt{2}$. Får du mange desimaler, er tallet avrundet.` },
+      { tenk: D`Et CAS svarer med en tom liste, { }, når du ber om å løse $x^2-4x+5=0$. Er det en feil?`, svar: D`Nei. Den tomme listen betyr at likningen ikke har noen reell løsning. Diskriminanten er $16-20=-4$.` }
+    ], oppg: [
+      { grad: 2, sp: D`Et teater solgte 340 billetter for 68 100 kr. Barnebilletter koster 120 kr og voksenbilletter 250 kr. Sett opp likningene og løs dem med CAS.`, svar: D`$b+v=340$ og $120b+250v=68\,100$ gir $b=130$ og $v=210$.` },
+      { grad: 3, sp: D`Lag et regneark som viser hvordan 20 000 kr vokser med 4 % rente per år. Når passerer beløpet 30 000 kr? Kontroller med en eksponentiallikning.`, svar: D`Etter 11 år er det 30 789 kr (29 605 kr etter 10). $\frac{\lg 1,5}{\lg 1,04}\approx 10,3$.` },
+      { grad: 4, sp: D`$f(x)=x^3+ax^2+bx$ har et bunnpunkt i $(2, -4)$. Finn $a$ og $b$, gjerne med CAS. Hva er koordinatene til toppunktet?`, svar: D`$f(2)=-4$ og $f'(2)=0$ gir $8+4a+2b=-4$ og $12+4a+b=0$. $a=-3$ og $b=0$. Toppunkt $(0, 0)$.` },
+      { grad: 5, sp: D`La $f(x)=x^3-3p^2x+q$ med $p>0$. Vis at midtpunktet mellom toppunktet og bunnpunktet alltid ligger på grafen. Prøv uten CAS først.`, svar: D`$f'(x)=3x^2-3p^2=0$ gir $x=\pm p$. $f(-p)=2p^3+q$ og $f(p)=-2p^3+q$. Midtpunktet er $(0, q)$, og $f(0)=q$.` }
+    ] },
+  { navn: "Problemløsing", ferd: ["m11-problemlosing"], antall: 1, inn: [
+      D`En oppgave du vet hvordan du skal løse, er en øvelse. Et **problem** er noe annet: Du ser ikke veien med en gang. Det er ikke et tegn på at du er dårlig i matematikk. Det er da matematikken begynner. Matematikeren George Pólya skrev i 1945 en berømt bok om hvordan man løser problemer. Rådene hans kan samles i fire punkter.`,
+      { regel: D`1. **Forstå.** Hva er gitt, og hva skal finnes? Tegn, og sett navn på det ukjente.
+        2. **Lag en plan.** Har du løst noe som ligner? Hvilken strategi passer?
+        3. **Gjennomfør.** Ett steg om gangen, og begrunn hvert av dem.
+        4. **Se tilbake.** Er svaret rimelig? Kunne det vært gjort enklere? Hva om tallene var andre?`, navn: "Pólyas fire trinn" },
+      D`Når du står fast i punkt 2, hjelper det å ha noen strategier i verktøykassa.
+
+      - **Gjør problemet mindre.** Prøv med 1, 2 og 3 i stedet for 100.
+      - **Se etter et mønster**, og finn ut hvorfor det er der.
+      - **Gå baklengs** fra svaret.
+      - **Tegn**, eller lag en tabell.
+      - **Prøv systematisk**, gjerne med et program.
+      - **Gjett og forbedre.** En dårlig gjetning forteller hvilken vei du skal gå.`,
+      { eks: D`Hvor mange diagonaler har en 20-kant?`, navn: "Gjør problemet mindre", los: [
+        D`Tegn små utgaver: En firkant har 2, en femkant 5, en sekskant 9. Økningen er 3, så 4.`,
+        D`*Hvorfor?* Fra hvert hjørne går det diagonaler til alle hjørner unntatt hjørnet selv og de to naboene. Det blir $n-3$ fra hvert, altså $n(n-3)$ til sammen.`,
+        D`Men da er hver diagonal telt to ganger, én fra hver ende. Antallet er $\frac{n(n-3)}{2}$. Kontroll: $n=6$ gir $\frac{6\cdot 3}{2}=9$.`,
+        D`En 20-kant har $\frac{20\cdot 17}{2}=170$ diagonaler.`] },
+      D`Legg merke til at vi ikke stoppet ved mønsteret 2, 5, 9. Vi spurte *hvorfor*. Det er viktig, for mønstre kan lure deg.`,
+      { f: F.svg(520, 150, [2, 3, 4, 5].map((k, i) => { const cx = 66 + i * 129, r = 48, P = [...Array(k)].map((_, j) => { const a = (90 + 360 * j / k + (k === 4 ? 45 : 0) + (j === 1 ? 9 : 0)) * Math.PI / 180; return [cx + r * Math.cos(a), 60 - r * Math.sin(a)]; }); return `<circle cx="${cx}" cy="60" r="${r}" fill="${FARGE.gul}" fill-opacity=".25" stroke="${FARGE.ink}" stroke-width="2.2"/>` + P.flatMap((p, a) => P.slice(a + 1).map(q => F.linje(p[0], p[1], q[0], q[1], { f: "bla", b: 1.8 }))).join("") + P.map(p => `<circle cx="${n1(p[0])}" cy="${n1(p[1])}" r="4.5" fill="${FARGE.rod}"/>`).join("") + tx(cx, 138, k + " punkter: " + [, , 2, 4, 8, 16][k], { s: 14.5 }); }).join(""), { alt: "Sirkler med 2, 3, 4 og 5 punkter der alle er forbundet", maks: 600 }), t: "Punkter på en sirkel er forbundet med rette linjer. Hvor mange områder deles sirkelen i?" },
+      { eks: D`Figuren viser 2, 4, 8 og 16 områder. Hvor mange blir det med 6 punkter?`, navn: "Mønsteret som lurer", los: [
+        D`Alle vil svare 32. Tegn det og tell nøye. Det blir høyst **31**.`,
+        D`Doblingen var tilfeldig. Fire tall som passer, beviser ingenting, akkurat som Eulers primtallsformel i kapittel 13.`,
+        D`Lærdommen: Et mønster er en *idé*. Finn en grunn til at det må fortsette, eller prøv ett tilfelle til.`] },
+      { eks: D`I den kinesiske regneboka *Sunzi Suanjing*, som er rundt 1600 år gammel, står denne oppgaven: Et ukjent antall ting gir rest 2 når de telles tre og tre, rest 3 når de telles fem og fem, og rest 2 når de telles sju og sju. Hvor mange er det?`, navn: "Prøv systematisk", los: [
+        { t: D`Oversett hvert krav til en betingelse, og la en løkke prøve alle tallene.`, f: kode(["for n in range(1, 400):", "    if n % 3 == 2 and n % 5 == 3 and n % 7 == 2:", "        print(n)"], { ut: ["23", "128", "233", "338"] }) },
+        D`Det minste svaret er 23, som også er svaret i boka. Kontroll: $23=7\cdot 3+2=4\cdot 5+3=3\cdot 7+2$.`,
+        D`Se tilbake: Avstanden mellom svarene er alltid 105. Hvorfor? Fordi $105=3\cdot 5\cdot 7$. Legger vi til 105, endres ingen av restene. Det finnes altså uendelig mange svar.`] },
+      { eks: D`To motsatte hjørner er klippet av et sjakkbrett, så 62 ruter er igjen. Kan de dekkes nøyaktig med 31 dominobrikker, der hver brikke dekker to naboruter?`, navn: "Finn det som ikke endrer seg", los: [
+        { t: D`Du kan prøve lenge. Se heller på fargene.`, f: F.svg(190, 190, (() => { let s = ""; for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) { if (r === 0 && c === 7 || r === 7 && c === 0) continue; s += `<rect x="${7 + c * 22}" y="${7 + r * 22}" width="22" height="22" fill="${(r + c) % 2 ? FARGE.ink : "var(--kort)"}" fill-opacity="${(r + c) % 2 ? .55 : 1}" stroke="${FARGE.ink}" stroke-width="1"/>`; } return s + `<rect x="75" y="75" width="40" height="18" rx="4" fill="${FARGE.oransje}" fill-opacity=".85" stroke="${FARGE.ink}" stroke-width="1.6"/>`; })(), { alt: "Sjakkbrett uten to motsatte hjørner, med én dominobrikke", maks: 210 }) },
+        D`En dominobrikke dekker alltid én lys og én mørk rute, uansett hvordan den ligger. 31 brikker dekker altså 31 lyse og 31 mørke.`,
+        D`To motsatte hjørner har *samme* farge. På figuren mangler to mørke, så det er 32 lyse og 30 mørke igjen.`,
+        D`Det er umulig. Vi trengte ikke å prøve en eneste plassering. Det var nok å finne noe som alltid er likt.`] },
+      { feil: D`En skriver bruker 6 minutter på en jobb, og en annen bruker 3 minutter. Sammen bruker de $\frac{6+3}{2}=4,5$ minutter.`, rett: D`To skrivere kan ikke være tregere enn den raskeste alene. Regn på hvor mye de gjør *per minutt*: $\frac{1}{6}+\frac{1}{3}=\frac{1}{2}$ jobb. Da tar det 2 minutter. En rask rimelighetstest hadde avslørt feilen.` },
+      { tenk: D`Du går inn i en park med noen epler. Ved hver av tre porter gir du bort halvparten av det du har, og ett eple til. Til slutt har du ett igjen. Hvor mange hadde du?`, svar: D`Gå baklengs: Før hver port hadde du $2\cdot(\text{resten}+1)$. $1\to 4\to 10\to 22$. Du hadde 22.` }
+    ], oppg: [
+      { grad: 2, sp: D`Hvor mange kvadrater, store og små, finnes det på et sjakkbrett med 8 × 8 ruter? Start med 1 × 1, 2 × 2 og 3 × 3.`, svar: D`$1+4+9+16+25+36+49+64=204$` },
+      { grad: 3, sp: D`Hva er det siste sifferet i $7^{100}$? Finn et mønster, og forklar hvorfor det fortsetter.`, svar: D`7, 9, 3, 1, 7, … gjentar seg hver fjerde gang, for det siste sifferet bestemmes bare av det forrige. 100 er delelig med 4, så svaret er 1.` },
+      { grad: 4, sp: D`En syklist kjører opp en bakke med 10 km/h og den samme bakken ned med 30 km/h. Hva er gjennomsnittsfarten? Forklar hvorfor svaret ikke er 20 km/h.`, svar: D`La bakken være $s$ km. Tiden er $\frac{s}{10}+\frac{s}{30}=\frac{4s}{30}$ timer på $2s$ km. Farten er $2s:\frac{4s}{30}=15$ km/h. Syklisten bruker mer tid på den langsomme delen.` },
+      { grad: 5, sp: D`100 skap står lukket på rad. Person 1 endrer alle skapene, person 2 endrer hvert andre, person 3 hvert tredje, og så videre til person 100. «Endre» betyr å åpne et lukket skap og lukke et åpent. Hvilke skap er åpne til slutt, og hvorfor?`, linjer: 5, svar: D`Skap $n$ endres én gang for hver faktor i $n$. Faktorene kommer i par, unntatt når $n$ er et kvadrattall. Skapene 1, 4, 9, 16, 25, 36, 49, 64, 81 og 100 er åpne.` }
+    ] },
+  { navn: "Test deg selv", km: "KM12756 KM12762", inn: [
+      D`Dette er siste kapittel, og nå har du hele verktøykassa. En oppgave sier sjelden hvilket verktøy du skal ta fram. Det første du gjør, er derfor å tenke gjennom hva slags svar du trenger. Skal det være eksakt? Bruk hånd eller CAS. Skal det være et tall i en praktisk situasjon? Da holder det med en graf eller et program.
+
+      **Skriv det du gjør**, også når maskinen regner. Den som leser, skal se hvilken likning du løste, hvilken kommando eller hvilket program du brukte, og hvordan du tolket svaret. Et naket tall er ikke en løsning. Tegner du en graf, skal aksene ha navn, og punktene du bruker, skal være merket.
+
+      **Kontroller med noe annet.** Fant du nullpunktene med CAS, kan du se på grafen. Skrev du et program, kan du prøve det på et tilfelle du kan regne ut for hånd. To ulike veier til samme svar er den beste sikkerheten du kan få.`,
+      { eks: D`En trekule med radius 10 cm flyter i vann. Tettheten er 60 % av vannets, så 60 % av volumet ligger under vannflaten. Når $h$ cm av kula er under vann, er volumet av den delen $\frac{\pi h^2(30-h)}{3}$. Hvor dypt ligger kula?`, navn: "Når likningen har for mange svar", los: [
+        D`Volumet av hele kula er $\frac{4}{3}\pi\cdot 10^3=\frac{4000\pi}{3}$. Likningen blir $\frac{\pi h^2(30-h)}{3}=0,6\cdot\frac{4000\pi}{3}$.`,
+        D`Gang med 3 og del på $\pi$: $h^2(30-h)=2400$, altså $h^3-30h^2+2400=0$.`,
+        { t: D`Heltallene som går opp i 2400, gir ingen løsning. Vi bruker CAS med tilnærmede svar:`, f: cas([["NLøs(h^3 - 30h^2 + 2400 = 0)", D`$h=-7,95$, $h=11,34$, $h=26,61$`]]) },
+        D`Kula er 20 cm høy, så $0<h<20$. Den eneste mulige er $h\approx 11,3$.`,
+        D`Rimelig? Er 50 % under vann, er $h=10$. Med 60 % må $h$ være litt større. Det stemmer. Kula ligger 11,3 cm nede i vannet.`] },
+      { f: graf({ x: [-10, 30], y: [-1800, 3000], steg: 5, stegY: 1000, h: 230, b: 400, xnavn: "h", ynavn: "", f: [{ f: x => x ** 3 - 30 * x * x + 2400 }], punkt: [{ x: 11.341, y: 0, farge: "rod" }] }, M => `<rect x="${n1(M.X(0))}" y="${n1(M.Y(3000))}" width="${n1(M.X(20) - M.X(0))}" height="${n1(M.Y(-1800) - M.Y(3000))}" fill="${FARGE.gul}" opacity=".22"/>`), t: D`$y=h^3-30h^2+2400$. Bare det gule området, der $0<h<20$, har mening for kula.` },
+      { eks: D`Et program skal finne to positive hele tall med sum 100 og størst mulig produkt av det første og kvadratet av det andre. Skriv programmet, og kontroller med derivasjon.`, navn: "To veier til samme svar", los: [
+        { t: D`Prøv alle muligheter, og husk den beste så langt:`, f: kode(["best = 0", "for x in range(1, 100):", "    y = 100 - x", "    if x*y**2 > best:", "        best = x*y**2", "        svar = x", "print(svar, 100 - svar, best)"], { ut: ["33 67 148137"] }) },
+        D`Med derivasjon: $f(x)=x(100-x)^2=x^3-200x^2+10\,000x$ og $f'(x)=3x^2-400x+10\,000$.`,
+        D`$f'(x)=0$ gir $x=\frac{400\pm\sqrt{160\,000-120\,000}}{6}=\frac{400\pm 200}{6}$, altså $x=100$ eller $x=\frac{100}{3}\approx 33,3$. Den siste gir toppunktet.`,
+        D`Programmet prøvde bare hele tall og fant 33. Det passer. Nå vet vi også at svaret ville vært $33\frac{1}{3}$ hvis alle tall var lov.`] },
+      D`De to metodene forteller ulike ting. Programmet gir et sikkert svar for hele tall, fordi det har prøvd *alle*. Derivasjonen gir det nøyaktige toppunktet og viser hvorfor det ligger der. Velg etter hva du blir spurt om.
+
+      ### Før du leverer
+      Gå tilbake til spørsmålet og les det en gang til. Har du svart på akkurat det? Har svaret riktig enhet? Er antall desimaler fornuftig? En kule flyter ikke 11,34137846 cm nede i vannet, for ingen har målt radien så nøyaktig. Har du et svar du ikke tror på, så skriv det. «Svaret virker for stort, men jeg finner ikke feilen» er mye bedre enn å late som ingenting.
+
+      Du har nå vært gjennom hele 1T. Se tilbake på de første kapitlene. Der regnet du med potenser og løste likninger. Nå kan du bygge en modell, derivere den, løse likningen med et program du har laget selv, og forklare hvorfor svaret stemmer. Resten av matematikken bygger på akkurat disse ideene.`
+    ], oppg: [
+      { grad: 1, sp: UTEN + abc(D`Skriv på én linje, slik du ville skrevet det i et CAS:`, D`$\frac{x+2}{3x}$`, D`$\sqrt{x^2+9}$`, D`$2^{x-1}$`), svar: svar("(x + 2)/(3x)", "sqrt(x^2 + 9)", "2^(x - 1)") },
+      { grad: 1, sp: UTEN + D`I A1 i et regneark står 200. I A2 står **=A1\*1,1**, og formelen er kopiert til A3. Hvilken formel står i A3, og hva er verdien?`, svar: D`**=A2\*1,1**, og verdien er 242.` },
+      { grad: 2, sp: UTEN + D`Hva skriver programmet ut, og hva har det regnet ut?`, f: kode(["n = 1", "while 2**n < 1000:", "    n = n + 1", "print(n)"]), svar: D`10. Det finner det minste hele tallet $n$ der $2^n\geq 1000$.` },
+      { grad: 2, sp: MED + D`Løs $x^3-4x^2+2=0$ med et digitalt verktøy. Oppgi svarene med to desimaler.`, svar: D`$x\approx -0,66$, $x\approx 0,79$ og $x\approx 3,87$` },
+      { grad: 3, sp: UTEN + D`Figurtallene i et mønster er 1, 5, 13, 25, 41. Finn et mønster og en formel for figur $n$. Tips: $13=9+4$ og $25=16+9$.`, svar: D`$n^2+(n-1)^2=2n^2-2n+1$` },
+      { grad: 3, sp: MED + D`Lag et program som finner hvor mange år det tar før 50 000 kr er blitt til 100 000 kr med 3,5 % rente per år. Kontroller med logaritmer.`, svar: D`21 år. $\frac{\lg 2}{\lg 1,035}\approx 20,1$, så grensen passeres i det 21. året.` },
+      { grad: 4, sp: MED + D`Finn alle rettvinklede trekanter med hele tall som sider og hypotenus høyst 30. Bruk et program med to løkker inni hverandre. Hvor mange er det?`, svar: D`11: (3, 4, 5), (5, 12, 13), (6, 8, 10), (7, 24, 25), (8, 15, 17), (9, 12, 15), (10, 24, 26), (12, 16, 20), (15, 20, 25), (18, 24, 30) og (20, 21, 29).` },
+      { grad: 4, sp: UTEN + D`En maler bruker $a$ timer på et gjerde, og en annen bruker $b$ timer. Vis at de sammen bruker $\frac{ab}{a+b}$ timer. Hva blir det hvis $a=b$, og er det rimelig?`, svar: D`Per time gjør de $\frac{1}{a}+\frac{1}{b}=\frac{a+b}{ab}$ av jobben, så tiden er det omvendte. $a=b$ gir $\frac{a}{2}$, halve tiden, som er rimelig.` },
+      { grad: 5, sp: MED + D`En kjegle har sidekant 12 cm. Vis at volumet er $V(h)=\frac{\pi}{3}(144h-h^3)$ når høyden er $h$. Finn høyden som gir størst volum, og hvor stort det er.`, linjer: 4, svar: D`$r^2=144-h^2$ i $V=\frac{\pi r^2h}{3}$. $V'(h)=0$ gir $h^2=48$ og $h=4\sqrt{3}\approx 6,9$ cm. Volumet er ca. 696 cm³.` },
+      { grad: 5, sp: MED + D`Halveringsmetoden trenger omtrent like mange runder for hver ny desimal. Hvor mange runder må til for å gjøre et intervall med bredde 1 smalere enn $10^{-12}$? Løs med logaritmer.`, svar: D`$2^n>10^{12}$ gir $n>\frac{12}{\lg 2}\approx 39,9$. Det trengs 40 runder.` }
+    ] }
+  ],
+  sam: [
+    D`En algoritme er en oppskrift av klare steg. Variabler, løkker, if og funksjoner er byggeklossene.`,
+    D`Halveringsmetoden: Start med et intervall der $f$ skifter fortegn og er sammenhengende. Behold den halvdelen der fortegnet skifter.`,
+    D`CAS regner eksakt og med bokstaver, graftegneren viser formen, regnearket gjentar, og et program kan prøve alt.`,
+    D`Skriv parenteser rundt teller, nevner, rot og eksponent når alt står på én linje.`,
+    D`Verktøyet kjenner ikke situasjonen. Du må selv forkaste svar som ikke har mening.`,
+    D`Står du fast: Forstå, lag en plan, gjennomfør og se tilbake. Gjør problemet mindre, finn et mønster, og spør hvorfor.`] }
 ]];
 }

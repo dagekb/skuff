@@ -96,7 +96,7 @@ const dataQ = L => (r, n) => {
 const ohmkr = (u, r, o = {}) => F.krets({ serie: ["amperemeter", { t: "motstand", r, navn: "R", volt: !!o.volt, verdi: o.rv }], spenning: u, maal: o.maal !== false, alt: "Koblingsskjema med batteri, amperemeter og motstand", ...(o.kilde ? { kilde: o.kilde } : {}) });
 Object.assign(FIG, {
   t9tab: () => F.tabell([["Størrelse", "Symbol", "Enhet", "Måles med"], ["Strøm", "I", "ampere (A)", "amperemeter"], ["Spenning", "U", "volt (V)", "voltmeter"], ["Motstand", "R", "ohm (Ω)", "ohmmeter"]]),
-  t9ohm: () => F.steg(["U=R\\cdot I", "I=\\frac{U}{R}", "R=\\frac{U}{I}"]), t9eks: () => F.steg(["I=\\frac{U}{R}", "I=\\frac{6\\text{ V}}{20\\ \\Omega}", "I=0{,}3\\text{ A}"]),
+  t9ohm: () => F.steg(["U=R\\cdot I", "I=\\frac{U}{R}", "R=\\frac{U}{I}"]), t9eks: () => F.steg(["I=\\frac{U}{R}", "I=\\frac{6\\text{ V}}{20\\ \\Omega}", "I=0,3\\text{ A}"]),
   t9ved: () => F.tabell([["Endring", "Motstanden blir"], ["lengre ledning", "større"], ["tykkere ledning", "mindre"], ["varmere metall", "større"], ["kobber i stedet for jern", "mindre"]]),
   t9ma: () => F.krets({ serie: ["amperemeter", { t: "paere", volt: true }], spenning: 4.5, lys: true, alt: "Krets med amperemeter i serie og voltmeter over pæra" }),
   t9graf: () => F.graf({ x: [0, 12], y: [0, 1.2], steg: 2, stegY: .2, h: 250, xnavn: "Spenning (V)", ynavn: "Strøm (A)", f: [{ f: x => x / 10, farge: "rod", navn: "A" }, { f: x => x / 20, farge: "bla", navn: "B" }] }),
@@ -122,10 +122,10 @@ const ledQ = [
 2 # Omtrent hvor stor er motstanden i 50 cm av tråden? # 5 Ω # 2 Ω|8 Ω|10 Ω # 50 cm ligger midt mellom 40 cm (4 Ω) og 60 cm (6 Ω). # Les av på linja mellom punktene.
 3 # Hvor stor motstand vil **2 m** av den samme tråden ha? # omtrent 20 Ω # omtrent 10 Ω|omtrent 12 Ω|omtrent 200 Ω # 100 cm har 10 Ω. Dobbelt så lang tråd gir dobbelt så stor motstand.
 4 # Klassen bytter til en **tykkere** tråd av samme metall. Hvordan blir den nye linja? # Mindre bratt # Brattere|Helt lik|Synkende # I en tykk tråd er det plass til flere elektroner ved siden av hverandre. Da er motstanden per centimeter mindre.
-5 # Tråden på 100 cm kobles til 5 V. Omtrent hvor stor blir strømmen? # 0,5 A # 2 A|5 A|50 A # $I=\\frac{U}{R}=\\frac{5}{10}=0{,}5$ A. # Les av motstanden, og bruk Ohms lov.` },
+5 # Tråden på 100 cm kobles til 5 V. Omtrent hvor stor blir strømmen? # 0,5 A # 2 A|5 A|50 A # $I=\\frac{U}{R}=\\frac{5}{10}=0,5$ A. # Les av motstanden, og bruk Ohms lov.` },
   { n: [2, 5], hva: "Elever målte strømmen gjennom en motstand ved ulike spenninger.", x: ["Spenning", "V"], y: ["Strøm", "A"], xs: [2, 4, 6, 8, 10], ys: [.1, .2, .3, .4, .5], sl: 0, vis: "linje", q: `2 # Hva skjer med strømmen når spenningen dobles? # Den dobles # Den halveres|Den er den samme|Den blir fire ganger så stor # Fra 4 V til 8 V går strømmen fra 0,2 A til 0,4 A. De er proporsjonale.
-3 # Hvor stor er motstanden? # 20 Ω # 2 Ω|0,05 Ω|10 Ω # $R=\\frac{U}{I}=\\frac{10}{0{,}5}=20$ Ω. Du kan bruke hvilket punkt som helst. # Velg et punkt og regn U delt på I.
-4 # Hvor stor blir strømmen ved **15 V** hvis motstanden er den samme? # 0,75 A # 0,6 A|1,5 A|0,5 A # $I=\\frac{15}{20}=0{,}75$ A.
+3 # Hvor stor er motstanden? # 20 Ω # 2 Ω|0,05 Ω|10 Ω # $R=\\frac{U}{I}=\\frac{10}{0,5}=20$ Ω. Du kan bruke hvilket punkt som helst. # Velg et punkt og regn U delt på I.
+4 # Hvor stor blir strømmen ved **15 V** hvis motstanden er den samme? # 0,75 A # 0,6 A|1,5 A|0,5 A # $I=\\frac{15}{20}=0,75$ A.
 5 # De bytter til en lyspære, og kurven flater ut ved høy spenning. Hva er forklaringen? # Glødetråden blir varm og får større motstand # Batteriet slutter å gi spenning|Pæra får mindre motstand når den lyser|Elektronene blir brukt opp i pæra # I varmt metall svinger ionene mer, og elektronene kolliderer oftere. Da gjelder ikke Ohms lov med fast motstand.` }
 ];
 lag({
@@ -137,7 +137,7 @@ lag({
     { t: "Tre størrelser henger sammen:\n\n**Strøm (I)**: hvor mye ladning som passerer hvert sekund.\n**Spenning (U)**: hvor kraftig batteriet dytter, altså energien hver ladning får.\n**Motstand (R)**: hvor mye noe bremser strømmen.", f: FIG.t9tab() },
     { t: "**Ohms lov:** $U=R\\cdot I$. Dra i gliderne. Hva skjer med strømmen når du dobler spenningen? Og når du dobler motstanden? Følg med på elektronene og grafen.", f: F.sim("ohm") },
     { t: "**Regneeksempel.** En motstand på 20 Ω kobles til et batteri på 6 V. Hvor stor er strømmen?\n\n1. Skriv det du vet: $U=6$ V, $R=20$ Ω.\n2. Velg formelen med I alene.\n3. Sett inn og regn ut. Ta med enheten.", f: FIG.t9eks() },
-    { t: "Ohms lov kan skrives på tre måter. Små strømmer oppgis ofte i **milliampere**: 1 A = 1000 mA. Regn om til ampere **før** du setter inn. Eksempel: 200 mA = 0,2 A gjennom 15 Ω gir $U=15\\cdot 0{,}2=3$ V.", f: FIG.t9ohm() },
+    { t: "Ohms lov kan skrives på tre måter. Små strømmer oppgis ofte i **milliampere**: 1 A = 1000 mA. Regn om til ampere **før** du setter inn. Eksempel: 200 mA = 0,2 A gjennom 15 Ω gir $U=15\\cdot 0,2=3$ V.", f: FIG.t9ohm() },
     { t: "Hvor stor motstanden er, kommer an på ledningen. Tenk på et sugerør: Et langt og tynt er tungt å drikke gjennom, et kort og tykt er lett.", f: FIG.t9ved() },
     { t: "**Slik måler du.** Amperemeteret (A) kobles **i serie**, så hele strømmen går gjennom det. Voltmeteret (V) kobles **over** det du vil måle. Bruk bare batterier når du eksperimenterer. Strømmen i veggen er på 230 V og kan drepe.", f: FIG.t9ma() },
     { t: "**Vanlig misforståelse:** «Strømmen brukes opp i pæra.» Nei. Det er like mange elektroner som går inn, som kommer ut. Det pæra bruker, er **energi**.\n\n**Husk:** spenning dytter, motstand bremser, og strøm er resultatet." }
@@ -154,23 +154,23 @@ lag({
 2 # Hvilken vei går elektronene? # fra minus til pluss utenfor batteriet # fra pluss til minus utenfor batteriet|fram og tilbake i en batterikrets|de står stille # Elektronene er negative og frastøtes av minuspolen. Strømretningen I er definert motsatt. #  # t9leder
 2 # Spenningen er den samme, men motstanden blir dobbelt så stor. Hva skjer med strømmen? # Den halveres # Den dobles|Den er den samme|Den blir fire ganger så stor # $I=\\frac{U}{R}$. Når nevneren dobles, blir brøken halvparten.
 2 # Hvilken ledning har **minst** motstand? # kort og tykk # lang og tynn|lang og tykk|kort og tynn # Kort vei og god plass gir lite motstand.
-2 # Hvor mye er **350 mA** i ampere? # 0,35 A # 3,5 A|35 A|350 000 A # Milli betyr tusendel: $350:1000=0{,}35$.
+2 # Hvor mye er **350 mA** i ampere? # 0,35 A # 3,5 A|35 A|350 000 A # Milli betyr tusendel: $350:1000=0,35$.
 2 # Hva måler et voltmeter over en pære? # hvor mye energi hver ladning gir fra seg i pæra # hvor mange elektroner som passerer|hvor varm pæra er|hvor lang ledningen er # Spenningen over en del er energien hver ladningsenhet gir fra seg der.
 2 # Hvor mye strøm er det i ledningen **etter** pæra, sammenlignet med før? # like mye # mindre, for noe er brukt opp|mer, for pæra lager strøm|ingenting # Elektroner forsvinner ikke. Pæra gjør energien om til lys og varme.
 2 # Hva betyr det når et batteri er «tomt»? # Stoffene som gir spenning, er brukt opp # Alle elektronene er borte|Det har rent ut strøm|Ledningen er slitt # Elektronene er like mange som før. Det er den kjemiske energien som er brukt.
 3 # Hvilken av linjene har størst motstand? # B # A|de har like stor|det går ikke an å se # Ved 12 V gir A 1,2 A og B 0,6 A. Mindre strøm ved samme spenning betyr større motstand. # Hvilken slipper gjennom minst strøm? # t9graf
-3 # Hvor stor er motstanden til A? # 10 Ω # 20 Ω|1,2 Ω|12 Ω # $R=\\frac{U}{I}=\\frac{12}{1{,}2}=10$ Ω. # Les av et punkt på linja A, og del. # t9graf
+3 # Hvor stor er motstanden til A? # 10 Ω # 20 Ω|1,2 Ω|12 Ω # $R=\\frac{U}{I}=\\frac{12}{1,2}=10$ Ω. # Les av et punkt på linja A, og del. # t9graf
 3 # Hvorfor blir en ledning varm når det går mye strøm? # Elektronene støter mot ionene og gir fra seg energi # Elektronene er varme når de forlater batteriet|Metallet brenner|Ledningen blir ladet # Ionene svinger mer, og det merker vi som høyere temperatur.
 3 # Hvorfor er kobberledninger dekket av plast? # Plast er en isolator og hindrer støt og kortslutning # Plast leder strøm bedre enn kobber|Plasten gir ledningen spenning|Plasten gjør ledningen kortere # Uten isolasjon kunne strømmen gå gjennom deg eller rett over i en annen ledning.
 3 # En fugl sitter trygt på én høyspentledning. Hvorfor? # Det er nesten ingen spenning mellom beina på den # Fugler er isolatorer|Fjærene stopper all strøm|Ledningen er slått av når fugler sitter der # Strøm går bare når det er spenningsforskjell. Tar fuglen borti en annen ledning eller masten samtidig, blir den drept.
 3 # Hvorfor er det farligere å ta på noe elektrisk med **våte** hender? # Motstanden i huden blir mindre # Vannet øker spenningen i veggen|Våte hender er kaldere|Vann gir flere elektroner i ledningen # Med lavere motstand går det større strøm gjennom kroppen ved samme spenning.
 3 # Hva skjer med strømmen når både spenningen og motstanden dobles? # Den er den samme # Den dobles|Den halveres|Den blir fire ganger så stor # $\\frac{2U}{2R}=\\frac{U}{R}$. De to endringene opphever hverandre.
-4 # En ledning er 10 m og har motstanden 0,4 Ω. Hva er motstanden i 25 m av den samme? # 1 Ω # 0,16 Ω|0,4 Ω|10 Ω # Motstanden er proporsjonal med lengden: $0{,}4\\cdot 2{,}5=1$ Ω.
+4 # En ledning er 10 m og har motstanden 0,4 Ω. Hva er motstanden i 25 m av den samme? # 1 Ω # 0,16 Ω|0,4 Ω|10 Ω # Motstanden er proporsjonal med lengden: $0,4\\cdot 2,5=1$ Ω.
 4 # En termistor får mindre motstand når den blir varm. Hva skjer med strømmen i kretsen? # Den øker når det blir varmere # Den synker når det blir varmere|Den påvirkes ikke|Den snur # $I=\\frac{U}{R}$, så mindre motstand gir mer strøm. Slik kan en krets måle temperatur.
 4 # Hvorfor kan et batteri på 9 V ikke skade deg når du tar på polene, mens 230 V kan drepe? # Lav spenning gir liten strøm gjennom kroppen # Batterier har ingen elektroner|Strømmen fra et batteri går ikke gjennom hud|9 V har mindre motstand # Kroppen har stor motstand. Med lav spenning blir strømmen svært liten. Med 230 V kan den stoppe hjertet.
 4 # Hva er **kortslutning**? # Strømmen finner en vei nesten uten motstand # Ledningen er for kort til å nå fram|Bryteren er åpen|Batteriet er koblet feil vei # Da blir strømmen svært stor, og ledningen kan bli så varm at det tar fyr. En sikring skal bryte først.
 4 # I en modell med vann er pumpa batteriet. Hva tilsvarer **spenning**? # trykkforskjellen pumpa lager # hvor mye vann som passerer per sekund|en trang del av røret|vannet som renner ut # Vannstrømmen tilsvarer strøm, og et trangt rør tilsvarer motstand.
-5 # En lyspære er merket 6 V og 0,3 A. Du har bare et batteri på 9 V. Hvor stor ekstra motstand trengs i serie? # 10 Ω # 20 Ω|30 Ω|3 Ω # Motstanden må ta $9-6=3$ V, og strømmen skal være 0,3 A. $R=\\frac{3}{0{,}3}=10$ Ω. # Hvor mange volt er det til overs?
+5 # En lyspære er merket 6 V og 0,3 A. Du har bare et batteri på 9 V. Hvor stor ekstra motstand trengs i serie? # 10 Ω # 20 Ω|30 Ω|3 Ω # Motstanden må ta $9-6=3$ V, og strømmen skal være 0,3 A. $R=\\frac{3}{0,3}=10$ Ω. # Hvor mange volt er det til overs?
 5 # Glødetråden i en pære har 40 Ω når den er kald og 400 Ω når den lyser. Når går det mest strøm? # akkurat når den slås på # etter at den har lyst en stund|like mye hele tiden|når den slås av # Lav motstand gir mye strøm. Derfor ryker slike pærer ofte i det de slås på.
 5 # To tråder er av samme metall. Tråd 2 er dobbelt så lang og har dobbelt så stort tverrsnitt. Hva er motstanden til tråd 2? # den samme som tråd 1 # dobbelt så stor|halvparten så stor|fire ganger så stor # Dobbel lengde gir dobbelt så stor motstand, og dobbelt tverrsnitt gir halvparten. Til sammen blir det likt.
 5 # Hvorfor gjelder ikke Ohms lov med fast R for en glødepære? # Motstanden øker når tråden blir varm # Pæra bruker opp elektroner|Pæra har ingen motstand|Spenningen er alltid null over en pære # Du kan fortsatt regne $R=\\frac{U}{I}$, men svaret blir ulikt ved ulike spenninger.`,
@@ -203,7 +203,7 @@ lag({
 2 # Strømretningen er fra [pluss til minus|minus til pluss], mens elektronene går fra [minus til pluss|pluss til minus]. # Retningen ble bestemt før elektronet var oppdaget.
 3 # Dobles spenningen, blir strømmen [dobbelt så stor|halvparten så stor|den samme]. Dobles motstanden, blir strømmen [halvparten så stor|dobbelt så stor|den samme]. # Se på formelen I = U : R.
 3 # En lang og tynn ledning har [stor|liten|ingen] motstand. Blir den varmere, blir motstanden [større|mindre|null]. # Da kolliderer elektronene oftere.
-4 # 0,25 A er det samme som [250|25|2500] mA. Gjennom 20 Ω gir det [5|500|80] V. # $20\\cdot 0{,}25=5$.
+4 # 0,25 A er det samme som [250|25|2500] mA. Gjennom 20 Ω gir det [5|500|80] V. # $20\\cdot 0,25=5$.
 5 # En motstand i serie med pæra [tar noe av|øker|snur] spenningen, så pæra får [mindre|mer] strøm. # Slik kan en pære på 6 V brukes med et batteri på 9 V.`,
   S: [
     { n: [1, 3], sp: "Er materialet en leder eller en isolator?", k: ["Leder", "Isolator"], hint: "Har stoffet frie elektroner eller ioner som kan flytte seg?", t: `0 # kobber
@@ -263,8 +263,8 @@ const mot = (r, navn, o = {}) => ({ t: "motstand", r, navn, ...o }), KAL = "Kobl
 Object.assign(FIG, {
   k9to: () => F.bilde("serieparallell", {}), k9loes: () => F.bilde("serieparallell", { loes: true }),
   k9serie: () => F.krets({ serie: [mot(10, "R1"), mot(20, "R2")], spenning: 9, alt: KAL }), k9par: () => F.krets({ parallell: [mot(10, "R1"), mot(15, "R2")], spenning: 6, alt: KAL }),
-  k9regs: () => F.steg(["R=R_1+R_2=10+20=30\\ \\Omega", "I=\\frac{U}{R}=\\frac{9}{30}=0{,}3\\text{ A}", "U_1=R_1\\cdot I=10\\cdot 0{,}3=3\\text{ V}", "U_2=R_2\\cdot I=20\\cdot 0{,}3=6\\text{ V}"]),
-  k9regp: () => F.steg(["I_1=\\frac{6}{10}=0{,}6\\text{ A}", "I_2=\\frac{6}{15}=0{,}4\\text{ A}", "I=0{,}6+0{,}4=1\\text{ A}", "R=\\frac{U}{I}=\\frac{6}{1}=6\\ \\Omega"]),
+  k9regs: () => F.steg(["R=R_1+R_2=10+20=30\\ \\Omega", "I=\\frac{U}{R}=\\frac{9}{30}=0,3\\text{ A}", "U_1=R_1\\cdot I=10\\cdot 0,3=3\\text{ V}", "U_2=R_2\\cdot I=20\\cdot 0,3=6\\text{ V}"]),
+  k9regp: () => F.steg(["I_1=\\frac{6}{10}=0,6\\text{ A}", "I_2=\\frac{6}{15}=0,4\\text{ A}", "I=0,6+0,4=1\\text{ A}", "R=\\frac{U}{I}=\\frac{6}{1}=6\\ \\Omega"]),
   k9tab: () => F.tabell([["", "Serie", "Parallell"], ["Strømmen", "lik overalt", "deler seg"], ["Spenningen", "deler seg", "lik over alle"], ["Motstanden til sammen", "blir større", "blir mindre"], ["En pære ryker", "alle slukker", "de andre lyser"]]),
   k9sik: () => F.bilde("sikring", { utforsk: true }), k9tre: () => F.krets({ serie: ["paere", { parallell: [["bryter", "paere"], "paere"] }], spenning: 6, lys: true, alt: "Krets med tre pærer og en bryter" }),
   k9s2: () => F.krets({ serie: ["paere", "paere"], spenning: 6, lys: true, alt: "To pærer etter hverandre" }), k9p2: () => F.krets({ parallell: ["paere", "paere"], spenning: 6, lys: true, alt: "To pærer ved siden av hverandre" }),
@@ -333,7 +333,7 @@ lag({
 3 # To motstander på 10 Ω og 40 Ω står i parallell. Hvilken får størst **strøm**? # den på 10 Ω # den på 40 Ω|de får like mye|ingen av dem # Spenningen er lik, og $I=\\frac{U}{R}$. Minst motstand gir mest strøm.
 3 # Hvorfor blir motstanden **mindre** når man kobler en motstand til i parallell? # Strømmen får en vei til # Den nye motstanden bruker opp noe av den gamle|Spenningen blir delt på to|Batteriet blir sterkere # Mer strøm ved samme spenning betyr mindre motstand til sammen.
 3 # En skjøteledning får mange kraftige apparater. Hvorfor er det farlig? # Strømmene legges sammen, og ledningen blir varm # Spenningen blir 230 V ganger antall apparater|Apparatene får for lite spenning og stopper|Motstanden i ledningen blir null # Apparatene er i parallell. Alle strømmene må gjennom den samme skjøteledningen.
-3 # Strømmen før en forgreining er 0,9 A. I den ene grenen går det 0,3 A. Hva er strømmen i den andre? # 0,6 A # 0,9 A|0,3 A|1,2 A # Det som går inn, må gå ut: $0{,}9-0{,}3=0{,}6$.
+3 # Strømmen før en forgreining er 0,9 A. I den ene grenen går det 0,3 A. Hva er strømmen i den andre? # 0,6 A # 0,9 A|0,3 A|1,2 A # Det som går inn, må gå ut: $0,9-0,3=0,6$.
 4 # En kurs har sikring på 10 A og 230 V. En ovn trekker 5 A og en vannkoker 8 A. Hva skjer når begge er på? # Sikringen slår av # Alt virker som normalt|Ovnen får bare 2 A|Spenningen dobles # $5+8=13$ A, og det er mer enn 10 A.
 4 # Du måler 4 V over den ene av to motstander i serie. Batteriet er på 9 V. Hva er spenningen over den andre? # 5 V # 4 V|9 V|13 V # Spenningene i en løkke må bli det samme som batteriet gir: $9-4=5$.
 4 # To like pærer i serie får 6 V til sammen. Så fjernes den ene, og kretsen kobles sammen igjen. Hva skjer med strømmen? # Den dobles # Den halveres|Den er uendret|Den blir null # Motstanden er halvert (når vi ser bort fra at glødetråden blir varmere), og da blir strømmen dobbelt så stor.
@@ -409,8 +409,8 @@ lag({
 
 /* ============================== EFFEKT OG STRØMFORBRUK ============================== */
 Object.assign(FIG, {
-  e9form: () => F.steg(["P=U\\cdot I", "E=P\\cdot t"]), e9eks: () => F.steg(["P=U\\cdot I", "P=230\\text{ V}\\cdot 8\\text{ A}", "P=1840\\text{ W}\\approx 1{,}8\\text{ kW}"]),
-  e9kwh: () => F.steg(["2000\\text{ W}=2\\text{ kW}", "30\\text{ min}=0{,}5\\text{ h}", "E=2\\text{ kW}\\cdot 0{,}5\\text{ h}=1\\text{ kWh}"]),
+  e9form: () => F.steg(["P=U\\cdot I", "E=P\\cdot t"]), e9eks: () => F.steg(["P=U\\cdot I", "P=230\\text{ V}\\cdot 8\\text{ A}", "P=1840\\text{ W}\\approx 1,8\\text{ kW}"]),
+  e9kwh: () => F.steg(["2000\\text{ W}=2\\text{ kW}", "30\\text{ min}=0,5\\text{ h}", "E=2\\text{ kW}\\cdot 0,5\\text{ h}=1\\text{ kWh}"]),
   e9app: () => F.tabell([["Apparat", "Effekt omtrent"], ["mobillader", "20 W"], ["LED-pære", "8 W"], ["PC", "60 W"], ["TV", "100 W"], ["støvsuger", "700 W"], ["vannkoker", "2000 W"], ["dusj (vannet varmes)", "20 000 W"]]),
   e9virk: () => F.bilde("virkningsgrad", { utforsk: true }),
   e9graf: () => F.graf({ x: [0, 4], y: [0, 8], steg: 1, stegY: 2, h: 240, xnavn: "Tid (timer)", ynavn: "Energi (kWh)", f: [{ f: x => 2 * x, farge: "rod", navn: "A" }, { f: x => .5 * x, farge: "bla", navn: "B" }] }),
@@ -441,7 +441,7 @@ lag({
     { t: "I en krets er effekten **spenning ganger strøm**: $P=U\\cdot I$. Eksempel: En ovn kobles til 230 V, og strømmen er 8 A.", f: FIG.e9eks() },
     { t: "Dra i gliderne og følg med på effekten. Dobler du spenningen, blir også strømmen dobbelt så stor. Da blir effekten **fire** ganger så stor. Prøv med 3 V og 6 V.", f: F.sim("ohm", { u: 3, r: 10 }) },
     { t: "**Energi (E)** er effekt ganger tid: $E=P\\cdot t$. Hjemme måles den i **kilowattimer (kWh)**: 1 kW i 1 time. Eksempel: En vannkoker på 2000 W står på i til sammen 30 minutter.", f: FIG.e9kwh() },
-    { t: "Prisen? Koster strømmen 1,50 kr per kWh, koster 4 kWh $4\\cdot 1{,}50=6$ kr.\n\n**Nå svaret på gåten:** En mobil trenger rundt 0,015 kWh per lading. På et år blir det $365\\cdot 0{,}015\\approx 5{,}5$ kWh. En dusj på 20 kW i 10 minutter bruker $20\\cdot \\frac{1}{6}\\approx 3{,}3$ kWh. To dusjer slår altså et helt års lading." },
+    { t: "Prisen? Koster strømmen 1,50 kr per kWh, koster 4 kWh $4\\cdot 1,50=6$ kr.\n\n**Nå svaret på gåten:** En mobil trenger rundt 0,015 kWh per lading. På et år blir det $365\\cdot 0,015\\approx 5,5$ kWh. En dusj på 20 kW i 10 minutter bruker $20\\cdot \\frac{1}{6}\\approx 3,3$ kWh. To dusjer slår altså et helt års lading." },
     { t: "**Energi forsvinner ikke**, men noe av den blir til varme vi ikke har bruk for. **Virkningsgraden** forteller hvor stor del som er nyttig: nyttig energi delt på tilført energi. De to pærene på tegningen gir **like mye lys**. Hvor mye energi trenger hver av dem?", f: FIG.e9virk() },
     { t: "**Vanlig misforståelse:** kW og kWh er ikke det samme. **kW** er hvor fort (som farten på en bil), **kWh** er hvor mye (som strekningen). En kraftig vannkoker på i to minutter kan bruke mindre energi enn en liten ovn på hele dagen.", f: FIG.e9graf() }
   ],
@@ -457,9 +457,9 @@ lag({
 2 # Hvor blir det av energien som ikke er nyttig i en glødepære? # Den blir til varme # Den forsvinner helt|Den går tilbake til kraftverket|Den blir til elektroner # Energi er alltid bevart. Omtrent 90 % blir varme i en glødepære.
 2 # Hva skjer med effekten når strømmen dobles, og spenningen er den samme? # Den dobles # Den halveres|Den er uendret|Den blir fire ganger så stor # $P=U\\cdot I$. Dobles den ene, dobles svaret.
 2 # En vask på 40 °C i stedet for 60 °C bruker mindre strøm. Hvorfor? # Det går mest energi til å varme vannet # Trommelen går saktere|Klærne blir lettere|Vannet renner tregere # Motoren bruker lite. Oppvarmingen av vannet er det som koster.
-2 # Strømprisen er 1,20 kr per kWh. Hva koster 5 kWh? # 6 kr # 1,20 kr|60 kr|4,20 kr # $5\\cdot 1{,}20=6$.
+2 # Strømprisen er 1,20 kr per kWh. Hva koster 5 kWh? # 6 kr # 1,20 kr|60 kr|4,20 kr # $5\\cdot 1,20=6$.
 3 # Hvor stor er effekten til apparat A? # 2 kW # 8 kW|4 kW|0,5 kW # På 1 time bruker det 2 kWh. $P=\\frac{E}{t}=\\frac{2}{1}=2$ kW. # Les av etter én time. # e9graf
-3 # Hvor lang tid bruker apparat B på å bruke like mye energi som A på én time? # 4 timer # 1 time|2 timer|8 timer # A bruker 2 kWh på en time. B bruker 0,5 kWh per time: $2:0{,}5=4$. # Les av hvor mye B bruker per time. # e9graf
+3 # Hvor lang tid bruker apparat B på å bruke like mye energi som A på én time? # 4 timer # 1 time|2 timer|8 timer # A bruker 2 kWh på en time. B bruker 0,5 kWh per time: $2:0,5=4$. # Les av hvor mye B bruker per time. # e9graf
 3 # Hvilken forklaring på kW og kWh er riktig? # kW er hvor fort energien brukes, kWh er hvor mye # kW og kWh er to navn på det samme|kWh er kilowatt delt på timer|kW brukes om dagen, kWh om natten # kWh er kilowatt **ganger** timer, ikke delt på.
 3 # En lader på 20 W har strømmen 4 A på ledningen til telefonen. Hvor stor er spenningen der? # 5 V # 80 V|16 V|230 V # $U=\\frac{P}{I}=\\frac{20}{4}=5$ V.
 3 # Spenningen over en motstand dobles. Hva skjer med effekten? # Den blir fire ganger så stor # Den dobles|Den er uendret|Den halveres # Strømmen dobles også, siden $I=\\frac{U}{R}$. To ganger to er fire.
@@ -467,7 +467,7 @@ lag({
 3 # Når på døgnet bruker denne familien mest strøm? # rundt klokka 16 # om natten|rundt klokka 12|rundt klokka 20 # Middag og varme gjør at forbruket er høyest om ettermiddagen. # Finn den høyeste søylen. # e9dag
 4 # Hvilket tiltak sparer mest energi i et vanlig hus om vinteren? # Å senke innetemperaturen noen grader # Å trekke ut mobilladeren|Å se en halvtime mindre på TV|Å bytte én LED-pære # Oppvarming bruker mest. Små apparater betyr lite i forhold.
 4 # En varmepumpe bruker 1 kWh strøm og gir 3 kWh varme. Hvordan er det mulig? # Den henter resten av varmen fra lufta ute # Den lager energi av ingenting|Måleren viser feil|Varmen blir brukt tre ganger # Energien er bevart: 1 kWh strøm og 2 kWh fra utelufta gir 3 kWh inne.
-4 # En motor får 500 J og utfører et arbeid på 400 J. Hva er virkningsgraden? # 80 % # 125 %|20 %|100 % # $\\frac{400}{500}=0{,}8$. Virkningsgraden kan aldri bli over 100 %.
+4 # En motor får 500 J og utfører et arbeid på 400 J. Hva er virkningsgraden? # 80 % # 125 %|20 %|100 % # $\\frac{400}{500}=0,8$. Virkningsgraden kan aldri bli over 100 %.
 4 # Hvor mange joule er 1 kWh? # 3 600 000 J # 1000 J|3600 J|60 000 J # 1000 W i 3600 sekunder: $1000\\cdot 3600=3\\,600\\,000$ J. # Hvor mange sekunder er det i en time?
 4 # To vannkokere varmer like mye vann. Den ene er på 1000 W, den andre på 2000 W. Hva er riktig? # Den på 2000 W er raskere, men energien er omtrent lik # Den på 2000 W bruker dobbelt så mye energi|Den på 1000 W er raskest|De bruker like lang tid # Å varme vannet krever en bestemt mengde energi. Dobbel effekt halverer tiden.
 5 # En sikring på 10 A står på en kurs med 230 V. Hvor stor effekt kan apparatene ha til sammen? # 2300 W # 23 W|230 W|10 000 W # $P=230\\cdot 10=2300$ W.
@@ -497,9 +497,9 @@ lag({
 3 # Sorter etter energi, minst først. # 2000 W i 3 minutter|100 W i 2 timer|800 W i 1 time|1000 W i 3 timer # 0,1 kWh, 0,2 kWh, 0,8 kWh og 3 kWh.
 4 # Sorter etter energi, minst først. # 1 joule|1 kilojoule|1 kilowattime|1 megawattime # 1 J, 1000 J, 3,6 millioner J og 3,6 milliarder J.`,
   Y: `1 # Effekt måles i [watt|volt|ampere] og sier hvor [fort|langt|varmt] energien brukes. # 1 W er 1 J per sekund.
-2 # 1500 W er [1,5|15|150] kW. På 2 timer blir det [3|0,75|30] kWh. # $1{,}5\\cdot 2=3$.
+2 # 1500 W er [1,5|15|150] kW. På 2 timer blir det [3|0,75|30] kWh. # $1,5\\cdot 2=3$.
 3 # Effekt er [spenning ganger strøm|spenning delt på strøm|motstand ganger strøm]. Energi er effekt [ganger|delt på|pluss] tid. # P = U · I og E = P · t.
-4 # Får en motor 200 J og gir 50 J nyttig arbeid, er virkningsgraden [25 %|50 %|75 %|400 %]. Resten blir for det meste [varme|lys|spenning]. # $50:200=0{,}25$.
+4 # Får en motor 200 J og gir 50 J nyttig arbeid, er virkningsgraden [25 %|50 %|75 %|400 %]. Resten blir for det meste [varme|lys|spenning]. # $50:200=0,25$.
 5 # Høy spenning på kraftlinjene gir [liten|stor] strøm og derfor [mindre|mer] varmetap. # Effekten er den samme: P = U · I.`,
   S: [
     { n: [1, 3], sp: "Bruker apparatet mye eller lite effekt?", k: ["Over 500 W", "Under 500 W"], hint: "Lager apparatet varme?", t: `0 # vannkoker
@@ -571,7 +571,7 @@ lag({
     { t: "I en **elektromotor** går det strøm i en spole mellom to magneter. Magnetfeltet dytter den ene siden opp og den andre ned, så spolen dreier rundt. Trykk på delene for å se hva de gjør.", f: F.bilde("motor", { utforsk: true }) },
     { t: "I 1831 fant Michael Faraday ut at det også går andre veien: Når en magnet **beveges** inn og ut av en spole, blir det spenning. Det heter **induksjon**. Spill av. Hva skjer når magneten ligger stille, altså når farten er 0?", f: F.sim("induksjon") },
     { t: "En **generator** er nesten en motor kjørt baklengs. Noe dreier spolen (eller magneten) rundt, og det induseres en spenning. Vann, vind og damp gjør den jobben i kraftverkene.", f: F.bilde("generator", { utforsk: true }) },
-    { t: "Spenningen fra en generator skifter retning hele tiden. Det kalles **vekselspenning**. I Norge er det 50 hele svingninger i sekundet, altså **50 Hz**. Tiden for én svingning heter **perioden**: $T=\\frac{1}{f}=\\frac{1}{50}=0{,}02$ s. Et batteri gir **likespenning**, som alltid har samme retning. Sveiv fortere: Hva skjer med frekvensen og toppen?", f: F.sim("vekselgenerator") },
+    { t: "Spenningen fra en generator skifter retning hele tiden. Det kalles **vekselspenning**. I Norge er det 50 hele svingninger i sekundet, altså **50 Hz**. Tiden for én svingning heter **perioden**: $T=\\frac{1}{f}=\\frac{1}{50}=0,02$ s. Et batteri gir **likespenning**, som alltid har samme retning. Sveiv fortere: Hva skjer med frekvensen og toppen?", f: F.sim("vekselgenerator") },
     { t: "En **transformator** endrer vekselspenningen med to spoler på samme jernkjerne: **primærspolen** (inn) og **sekundærspolen** (ut). Flere vindinger ut gir høyere spenning. Har den 1000 vindinger inn og 100 ut, blir spenningen en tidel.", f: FIG.i9trafo() },
     { t: "Høy spenning brukes på lange kraftlinjer, for da blir strømmen liten og varmetapet lite. Nær husene senkes spenningen til 230 V.\n\n**Vanlig misforståelse:** «En magnet ved siden av en spole gir strøm.» Bare når noe **endrer seg**. Uten bevegelse, ingen strøm.", f: FIG.i9nett() }
   ],
@@ -689,8 +689,8 @@ Object.assign(FIG, {
 });
 const ENQ = [
   { n: [1, 5], hva: "Andel av strømproduksjonen i **Norge** i 2025 (Statistisk sentralbyrå, avrundet).", x: ["Kilde", ""], y: ["Andel", "%"], xs: ["vann", "vind", "varme", "sol"], ys: [89.9, 8.6, 1.3, .2], sl: 0, vis: "tabell", regn: false, q: `1 # Hvilken kilde gir mest strøm i Norge? # vann # vind|varme|sol # Norge har fjell, mye nedbør og høye fosser.
-2 # Omtrent hvor stor del av strømmen er fornybar (vann, vind og sol)? # 99 % # 90 %|50 %|9 % # $89{,}9+8{,}6+0{,}2=98{,}7$, altså omtrent 99 %.
-3 # Produksjonen var omtrent **162 TWh**. Omtrent hvor mye kom fra vind? # 14 TWh # 8,6 TWh|140 TWh|1,4 TWh # $162\\cdot 0{,}086\\approx 14$ TWh. # Finn 8,6 % av 162.
+2 # Omtrent hvor stor del av strømmen er fornybar (vann, vind og sol)? # 99 % # 90 %|50 %|9 % # $89,9+8,6+0,2=98,7$, altså omtrent 99 %.
+3 # Produksjonen var omtrent **162 TWh**. Omtrent hvor mye kom fra vind? # 14 TWh # 8,6 TWh|140 TWh|1,4 TWh # $162\\cdot 0,086\\approx 14$ TWh. # Finn 8,6 % av 162.
 4 # Hva kan føre til at vannkraften gir mindre strøm et år? # lite nedbør # mye snø i fjellet|mange vindstille dager|høy strømpris i utlandet # Uten regn og snø fylles ikke magasinene.
 5 # Kan du ut fra tabellen si at Norge ikke bruker olje og gass? # Nei, tabellen gjelder bare strøm # Ja, for varme er bare 1,3 %|Ja, for alt i Norge går på strøm|Nei, for vannkraft er laget av olje # Biler, skip, fly og industri bruker også energi som ikke er strøm.` },
   { n: [2, 5], hva: "Andel av strømproduksjonen i **verden** i 2025 (Ember, avrundet).", x: ["Kilde", ""], y: ["Andel", "%"], xs: ["kull", "gass", "vann", "kjerne", "vind", "sol", "annet"], ys: [33, 22, 14, 9, 9, 9, 4], sl: 0, vis: "soyler", regn: false, q: `2 # Hvilken kilde ga mest strøm? # kull # gass|vann|sol # Kull er fortsatt størst, men andelen er på vei ned.
@@ -744,7 +744,8 @@ lag({
 2 # Hva er **fossile** energikilder? # kull, olje og gass # vann, vind og sol|uran og plutonium|ved og flis # De er dannet av rester av planter og små organismer over millioner av år.
 3 # Vindfarten går fra 4 til 8 m/s. Hvor mye øker effekten? # åtte ganger # to ganger|fire ganger|tre ganger # Effekten følger vindfarten i tredje potens: $2^3=8$.
 3 # Hvorfor kan ikke et land bare bruke sol og vind uten andre løsninger? # De gir ikke strøm når det er mørkt og stille # De er ikke fornybare|De gir strøm bare til små apparater|De bruker mer energi enn de gir # Batterier, vannmagasiner, kabler til andre land og andre kraftverk kan jevne ut.
-3 # Hvor blir det av mesteparten av energien i kullet i et kullkraftverk? # Den blir til varme som kjøles bort # Den blir til elektrisk energi|Den blir igjen i kullet|Den forsvinner helt # Omtrent 60 % går til omgivelsene som varme. #  # k9san
+3 # Hvor blir det av mesteparten av energien i kullet i et kullkraftverk? # Den blir til varme som kjøles bort # Den blir til elektrisk energi|Den blir igjen i kullet|Den forsvinner helt # Omtrent 60 % går til omgivelsene som varme.
+3 # Hvor mange ganger så mye av energien blir til varme som til strøm i dette kraftverket? # 1,5 ganger # 0,6 ganger|2 ganger|6 ganger # $60:40=1,5$. Bare 40 % av energien i kullet blir til strøm. # Del prosenten for varme på prosenten for strøm. # k9san
 3 # Hva skjer ved **fisjon**? # En tung atomkjerne deler seg # To lette kjerner smelter sammen|Elektroner hopper til et annet skall|Uran brenner med oksygen # Når kjernen deler seg, frigjøres mye energi. Det motsatte, fusjon, skjer i sola. #  # k9fis
 3 # Hvorfor trengs **kontrollstaver** i et kjernekraftverk? # De tar opp nøytroner og bremser reaksjonen # De måler temperaturen i det høye kjøletårnet|De gjør vannet radioaktivt|De dreier turbinen # Skyves de inn, går reaksjonen saktere eller stopper.
 3 # Hvor kommer energien i vinden opprinnelig fra? # sola # månen|jordas kjerne|havstrømmene # Sola varmer jorda ujevnt. Luft begynner å bevege seg, og det er vind.
@@ -866,7 +867,7 @@ const bolgQ = (r, n) => {
   const k = r.av([[20, 4], [30, 6], [12, 3], [60, 15], [100, 5], [45, 9], [15, 30], [10, 20], [6, 12]]); return regn1(`En gjenstand svinger **${k[0]}** ganger på **${k[1]} sekunder**. Hvor stor er frekvensen?`, k[0] / k[1], "Hz", `Frekvens er svingninger per sekund: $${k[0]}:${k[1]}=${tall(k[0] / k[1])}$ Hz.`, { hint: "Hvor mange svingninger blir det på ett sekund?" });
 };
 const bolgSim = (r, n) => {
-  if (n < 3) { const opp = r.sjanse(.5), l = r.av([1, 2, 3, 4]), f = 1, v = l; return r.sjanse(.5) ? { type: "sim", sp: `Bølgefarten er **2 m/s**. Still inn frekvensen så bølgelengden blir **${tall(2 / (opp ? 2 : .5))} m**.`, sim: "bolgesim", start: { a: 30, f: 1, v: 2 }, vis: ["f"], maal: { bolgelengde: [2 / (opp ? 2 : .5) - .001, 2 / (opp ? 2 : .5) + .001] }, riktige: { a: 30, f: opp ? 2 : .5, v: 2 }, losning: `$\\lambda=\\frac{v}{f}=\\frac{2}{${opp ? 2 : "0{,}5"}}=${tall(2 / (opp ? 2 : .5))}$ m. Høyere frekvens gir kortere bølger.`, hint: "Hva skjer med bølgelengden når frekvensen øker?" } : { type: "sim", sp: `Frekvensen er **1 Hz**. Still inn farten så bølgelengden blir **${l === 2 ? 5 : l} m**.`, sim: "bolgesim", start: { a: 30, f, v: 2 }, vis: ["v"], maal: { bolgelengde: [(l === 2 ? 5 : l) - .001, (l === 2 ? 5 : l) + .001] }, riktige: { a: 30, f, v: l === 2 ? 5 : l }, losning: `$\\lambda=\\frac{v}{f}=\\frac{${l === 2 ? 5 : l}}{1}=${l === 2 ? 5 : l}$ m.`, hint: "Bølgelengden er farten delt på frekvensen." }; }
+  if (n < 3) { const opp = r.sjanse(.5), l = r.av([1, 2, 3, 4]), f = 1, v = l; return r.sjanse(.5) ? { type: "sim", sp: `Bølgefarten er **2 m/s**. Still inn frekvensen så bølgelengden blir **${tall(2 / (opp ? 2 : .5))} m**.`, sim: "bolgesim", start: { a: 30, f: 1, v: 2 }, vis: ["f"], maal: { bolgelengde: [2 / (opp ? 2 : .5) - .001, 2 / (opp ? 2 : .5) + .001] }, riktige: { a: 30, f: opp ? 2 : .5, v: 2 }, losning: `$\\lambda=\\frac{v}{f}=\\frac{2}{${opp ? 2 : "0,5"}}=${tall(2 / (opp ? 2 : .5))}$ m. Høyere frekvens gir kortere bølger.`, hint: "Hva skjer med bølgelengden når frekvensen øker?" } : { type: "sim", sp: `Frekvensen er **1 Hz**. Still inn farten så bølgelengden blir **${l === 2 ? 5 : l} m**.`, sim: "bolgesim", start: { a: 30, f, v: 2 }, vis: ["v"], maal: { bolgelengde: [(l === 2 ? 5 : l) - .001, (l === 2 ? 5 : l) + .001] }, riktige: { a: 30, f, v: l === 2 ? 5 : l }, losning: `$\\lambda=\\frac{v}{f}=\\frac{${l === 2 ? 5 : l}}{1}=${l === 2 ? 5 : l}$ m.`, hint: "Bølgelengden er farten delt på frekvensen." }; }
   const f = r.av([.5, 1, 1.5, 2, 2.5, 3, 4]), l = r.av([1, 2, .5, 1.5, 3].filter(x => x * f >= 1 && x * f <= 6 && Number.isInteger(x * f * 2))); if (f === 1 && l * f === 2) return bolgQ(r, n);
   return { type: "sim", sp: `Lag en bølge med frekvensen **${tall(f)} Hz** og bølgelengden **${tall(l)} m**.`, sim: "bolgesim", start: { a: 30, f: 1, v: 2 }, vis: ["f", "v"], maal: { frekvens: [f, f], bolgelengde: [l - .001, l + .001] }, riktige: { a: 30, f, v: f * l }, losning: `Farten må være $v=f\\cdot \\lambda=${tall(f)}\\cdot ${tall(l)}=${tall(f * l)}$ m/s.`, hint: "Still inn frekvensen først. Regn så ut farten." };
 };
@@ -912,10 +913,10 @@ lag({
 4 # Lyden går fra luft til vann. Farten øker, men frekvensen er den samme. Hva skjer med bølgelengden? # Den blir lengre # Den blir kortere|Den er den samme|Den blir null # $\\lambda=\\frac{v}{f}$. Større fart ved samme frekvens gir lengre bølger.
 4 # To elever snakker på 60 dB. Hvorfor er det **ikke** 120 dB til sammen? # Desibelskalaen legges ikke sammen som vanlige tall # Lydene slukker hverandre helt|Øret hører bare én om gangen|Den ene lyden går fortere # Dobbelt så mye lydenergi gir bare omtrent 3 dB mer, altså 63 dB.
 4 # Hvordan kan ultralyd vise et foster i magen? # Lyden kastes tilbake fra overgangen mellom ulike vev # Lyden lyser opp innsiden|Fosteret lager ultralyd selv|Lyden gjør vevet gjennomsiktig # Maskinen måler tiden til ekkoet og regner ut avstanden, akkurat som et ekkolodd.
-5 # Et ekkolodd måler 0,4 s. Lydfarten i sjøvann er 1500 m/s. Hva er dybden? # 300 m # 600 m|3750 m|150 m # $1500\\cdot 0{,}4=600$ m fram og tilbake. Halvparten er 300 m.
-5 # En flaggermus sender ut lyd på 50 000 Hz. Hvor lange er bølgene i luft (340 m/s)? # omtrent 7 mm # omtrent 7 cm|omtrent 15 cm|omtrent 7 m # $\\frac{340}{50\\,000}=0{,}0068$ m, altså 6,8 mm. Korte bølger kan reflekteres fra små insekter.
+5 # Et ekkolodd måler 0,4 s. Lydfarten i sjøvann er 1500 m/s. Hva er dybden? # 300 m # 600 m|3750 m|150 m # $1500\\cdot 0,4=600$ m fram og tilbake. Halvparten er 300 m.
+5 # En flaggermus sender ut lyd på 50 000 Hz. Hvor lange er bølgene i luft (340 m/s)? # omtrent 7 mm # omtrent 7 cm|omtrent 15 cm|omtrent 7 m # $\\frac{340}{50\\,000}=0,0068$ m, altså 6,8 mm. Korte bølger kan reflekteres fra små insekter.
 5 # Støydempende hodetelefoner sender ut en «motlyd». Hvordan virker det? # Topper i den ene bølgen møter bunner i den andre # Den nye lyden er så sterk at den overdøver støyen|Lyden gjøres om til lys|Støyen får høyere frekvens enn vi kan høre # Når utslagene er like store og motsatte, blir summen nesten null.
-5 # Du sitter 85 m fra en scene. Hvor lenge etter trommeslaget hører du det? # 0,25 s # 4 s|2,5 s|0,085 s # $t=\\frac{s}{v}=\\frac{85}{340}=0{,}25$ s. Derfor kan lyd og bilde virke litt ute av takt.`,
+5 # Du sitter 85 m fra en scene. Hvor lenge etter trommeslaget hører du det? # 0,25 s # 4 s|2,5 s|0,085 s # $t=\\frac{s}{v}=\\frac{85}{340}=0,25$ s. Derfor kan lyd og bilde virke litt ute av takt.`,
   P: `1 # Bølger frakter energi # Bølger frakter vannet med seg over havet
 1 # Lyd trenger et stoff å gå i # Lyd går lettest i tomt rom
 2 # Amplituden måles fra midtlinja til toppen # Amplituden måles fra bunnen til toppen
@@ -1207,7 +1208,7 @@ lag({
 3 # Hva skjer når du øker antall målinger per sekund i en lydfil? # Lyden blir mer nøyaktig, og fila blir større # Lyden blir dårligere, og fila blir mindre|Lyden blir høyere|Ingenting # Det er alltid en avveining mellom kvalitet og størrelse.
 3 # Hvorfor er landet delt i mange små **celler** med hver sin basestasjon? # Da kan de samme frekvensene brukes om igjen i andre celler # Da trengs det ingen kabler mellom mastene|Da går bølgene fortere fram|Da kan mobilene snakke direkte sammen # Det gir plass til mange flere brukere. #  # d9mob
 3 # Hvorfor er det nesten ingen forsinkelse når du ringer til den andre siden av jorda via kabel? # Lyset går 200 000 km i sekundet i fiberen # Stemmen går som lyd inne i den lange kabelen|Kabelen er ladet med strøm fra før av|Samtalen er spilt inn på forhånd # 20 000 km tar omtrent 0,1 sekund.
-4 # Et GPS-signal er 0,000001 s (en milliontedels sekund) feil. Hvor stor blir feilen i avstand? # 300 m # 3 m|30 km|1 mm # $300\\,000\\,000\\cdot 0{,}000001=300$ m. Derfor har satellittene atomklokker.
+4 # Et GPS-signal er 0,000001 s (en milliontedels sekund) feil. Hvor stor blir feilen i avstand? # 300 m # 3 m|30 km|1 mm # $300\\,000\\,000\\cdot 0,000001=300$ m. Derfor har satellittene atomklokker.
 4 # En melding må sendes slik at bare mottakeren kan lese den. Hva heter det? # kryptering # modulasjon|digitalisering|refleksjon # Innholdet stokkes om med en nøkkel. De som fanger opp bølgene, ser bare tilfeldige tegn.
 4 # Hvorfor har fjernkontrollen problemer når noen står foran TV-en? # Infrarødt lys stoppes av kroppen # Kroppen sender ut radiobølger|TV-en registrerer bare bevegelse|Lyden dempes # Radiobølger ville gått rundt og delvis gjennom. Lys går rett fram.
 4 # Hvorfor lager vi filer mindre med **komprimering**? # Da tar de mindre plass og sendes raskere # Da får de flere farger|Da kan de ikke kopieres|Da blir de analoge # Noen metoder fjerner detaljer vi knapt merker. Andre pakker uten å miste noe.
