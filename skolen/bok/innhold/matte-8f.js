@@ -195,6 +195,7 @@ BOKER["matte-8"].mer = [...(BOKER["matte-8"].mer || []), () => [
       O(5, D`Lag en likning som ser vanskelig ut, men som du vet svaret på. Begynn med $x=6$, og gjør det samme på begge sider flere ganger: gang, legg til $x$, sett i en brøk. Skriv hvert steg, og la en medelev løse den baklengs.`, D`For eksempel: $x=6$, $\;2x=12$, $\;3x=12+x$, $\;3x+5=17+x$, $\;\frac{3x+5}{2}=\frac{17+x}{2}$. Fordi du har gjort det samme på begge sider hele veien, er løsningen fortsatt 6.`)
     ] }
   ],
+  samf: svg(560, 128, [["3x + 2 = 14", 70, "bla"], ["3x = 12", 280, "oransje"], ["x = 4", 490, "gronn"]].map(([t, x, f]) => R(x - 64, 12, 128, 46, f, { r: 4, o: .3 }) + F.tx(x, 42, t, { s: 19 })).join("") + L(138, 35, 212, 35, { pil: true }) + L(348, 35, 422, 35, { pil: true }) + F.tx(175, 26, "− 2", { s: 16, f: "rod" }) + F.tx(385, 26, ": 3", { s: 16, f: "rod" }) + P("M490 62V84H70V66", "none", { k: "gronn" }) + P("M64 74L70 64L76 74", "none", { k: "gronn" }) + F.tx(280, 110, "Prøve i den opprinnelige likningen: 3 · 4 + 2 = 14", { s: 16, f: "gronn" }), "En likning løst i to steg, med prøve til slutt", 560),
   sam: [
     D`En likning sier at to uttrykk er like mye verdt. Løsningen er tallet som får den til å stemme.`,
     D`Gjør det samme på begge sider. Samle $x$ på den ene siden og tallene på den andre.`,

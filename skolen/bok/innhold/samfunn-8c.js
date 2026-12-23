@@ -221,10 +221,12 @@ BOKER["samfunn-8"].mer = [...(BOKER["samfunn-8"].mer || []), () => [
     2. Hva slutter vi å gjøre når vi begynner å bruke den?
     3. Hvem kan bestemme over den, og hvem kan stanse den hvis det går galt?
 
-    Teknologi bestemmer ikke alene hvordan samfunnet blir. Den samme spinnemaskinen kunne ha gitt kortere arbeidsdager i stedet for lengre. At den ikke gjorde det i starten, og at den gjorde det senere, skyldtes mennesker. Slik er det også med makt. Her er seks steder i dette kapitlet der noen sa imot:`,
-    { f: makt(), t: "Å si imot kan føre fram straks, først etter lang tid, eller ende i en katastrofe." },
+    Teknologi bestemmer ikke alene hvordan samfunnet blir. Den samme spinnemaskinen kunne ha gitt kortere arbeidsdager i stedet for lengre. At den ikke gjorde det i starten, og at den gjorde det senere, skyldtes mennesker.`,
     { tenk: "Dampmaskinen brukte omtrent hundre år på å spre seg, kunstig intelligens noen få. Hva blir vanskeligere for et samfunn når noe sprer seg så fort? Finn to ting.", svar: "For eksempel: Lover og regler rekker ikke å bli laget før teknologien er i bruk. Folk som mister oppgavene sine, får mindre tid til å lære noe nytt. Skoler må endre undervisningen før noen vet hva som virker. Det er også vanskelig å oppdage skadene tidlig, for man har ikke noe å sammenligne med." },
     { snakk: "Én skole vil la elevene bruke kunstig intelligens på alle skriftlige oppgaver. En annen vil forby det helt. Still de tre spørsmålene til begge skolene. Hvilket forslag klarer seg best, og hva ville dere ha endret i det?" },
+    `### Da noen sa imot
+    At noe er slik, betyr altså ikke at det må være slik. Det gjelder makt like mye som maskiner. Her er seks steder i dette kapitlet der noen sa imot dem som bestemte.`,
+    { f: makt(), t: "Å si imot kan føre fram straks, først etter lang tid, eller ende i en katastrofe." },
     H.utkast(3, `Vi har lest regnskapsboka til Engelbret Rafn i arkivet. I 1787 og 1788 eide han en åttedel av et skip som drev slavehandel. 3. mars 1788 førte han inn salget av en kvinne på omtrent 20 år og en gutt på omtrent tolv. Navnene deres står ikke der. Dette nevner verken avisa fra 1957 eller kommunens brev til oss.`),
     `### Test deg selv
     Oppgavene under er blandet fra hele kapitlet.`
@@ -236,7 +238,8 @@ BOKER["samfunn-8"].mer = [...(BOKER["samfunn-8"].mer || []), () => [
     { grad: 5, sp: "Velg en teknologi fra de siste femti årene. Vurder den på de tre nivåene (enkeltmennesket, samfunnet, naturen), med minst én fordel og én ulempe på hvert. Avslutt med én regel du mener bør gjelde for den, og hvem som skal passe på at den blir fulgt.", svar: "Et godt svar har seks konkrete punkter, ikke bare «bra» og «dårlig», skiller mellom dem som får nytte, og dem som betaler, og foreslår en regel som faktisk kan kontrolleres." }
   ] }
   ],
-  sam: ["Den industrielle revolusjonen begynte i Storbritannia på slutten av 1700-tallet. Arbeidet flyttet til fabrikker, og folk flyttet til byene.", "I Norge kom fabrikkene fra 1840-årene, og en ny bølge med vannkraft etter 1905. Konsesjonslovene ga staten kontroll med fossene.", "Fagforeninger, streik og tariffavtaler ga arbeidere makt sammen. Lover om barnearbeid og arbeidstid kom etter lang kamp.", "Minst 12,5 millioner mennesker ble tvunget om bord i slaveskip fra Afrika, rundt 100 000 av dem på danske og norske skip.", "I 1914 styrte europeiske stater nesten hele Afrika. Følgene er politiske, økonomiske og kulturelle.", "Vurder teknologi på tre nivåer: enkeltmennesket, samfunnet og naturen."]
+  sam: ["Den industrielle revolusjonen begynte i Storbritannia på slutten av 1700-tallet. Arbeidet flyttet til fabrikker, og folk flyttet til byene.", "I Norge kom fabrikkene fra 1840-årene, og en ny bølge med vannkraft etter 1905. Konsesjonslovene ga staten kontroll med fossene.", "Fagforeninger, streik og tariffavtaler ga arbeidere makt sammen. Lover om barnearbeid og arbeidstid kom etter lang kamp.", "Minst 12,5 millioner mennesker ble tvunget om bord i slaveskip fra Afrika, rundt 100 000 av dem på danske og norske skip.", "I 1914 styrte europeiske stater nesten hele Afrika. Følgene er politiske, økonomiske og kulturelle.", "Vurder teknologi på tre nivåer: enkeltmennesket, samfunnet og naturen."],
+  samf: F.tidslinje([[1768, "Fredensborg går ned", "rod"], [1792, "Kongen forbyr slavehandelen fra 1803", "rod"], [1845, "Spinneri i Nydalen", "gronn"], [1884, "Møtet i Berlin", "oransje"], [1905, "Norsk Hydro", "gronn"]], { b: 520, perioder: [[1733, 1917, "St. Croix er dansk", "bla"]] })
 }
 ]];
 }

@@ -1005,7 +1005,7 @@ N Hvorfor finnes det så mange dialekter av engelsk? | Språket har utviklet seg
 N En nordmann sier: «Alle amerikanere er slik.» Hva er problemet? | Det er en stereotypi om mer enn 330 millioner mennesker | Setningen mangler verb | USA har få innbyggere | Det er alltid riktig || Folk i samme land er like ulike som folk i Norge. Spør heller den du møter.
 B Hvilken setning unngår en stereotypi? | Some people in Australia live far from the coast, but most live in cities. | All Australians surf. | Australians have kangaroos in the garden. || Ordene <some> og <most> gjør setningen mer nøyaktig.
 N Stemmer dette? <Around half of the world's countries use English as an official language.> | Nei, det er færre | Ja, omtrent halvparten | Ja, enda flere || Det er om lag seksti land, altså rundt en tredel av verdens nesten to hundre land.
-N Hva er <Welsh>? | Et keltisk språk i Wales | En dialekt av engelsk i Wales | En rett med ost | Et fjell || Walisisk er et eget språk, og er i slekt med irsk og skotsk-gælisk.`);
+N Hva slags språk er walisisk (<Welsh>)? | Et keltisk språk, i slekt med irsk | En dialekt av engelsk | Et nordisk språk som kom med vikingene | Et romansk språk, i slekt med fransk || Walisisk er et eget språk, og er i slekt med irsk og skotsk-gælisk.`);
 const VTEKST = tekster(`# Three Postcards
 **Dublin, 17 March.** Dear Gran! The whole city is green today. It's St Patrick's Day, and we stood in the rain for two hours to watch the parade. A man on stilts waved to me. The street signs here are in two languages, so now I know a word of Irish: *sráid*. It means "street". Love, Thea
 

@@ -312,7 +312,7 @@ Til slutt i hvert kapittel lager du en prognose. Den skal være så tydelig at d
     { f: kmgraf({ til: 9, topp: 28, n: 8, slutt: 8.6, h: 300, alt: "Åtte punkter for dag 1 til 8: 8, 11, 13, 15, 18, 17, 20 og 21 kilometer. Trendlinja fra de fem første dagene ligger over de tre siste punktene" }), t: "Trendlinja er den samme som før, laget av de fem første dagene. De tre siste punktene er nye." },
     `Se på figuren. Trendlinja er tegnet av de fem første punktene, og nå kan vi se hvordan det gikk med den. Alle de tre nye dagene ligger *under* linja. Farten øker fortsatt, men ikke så raskt som linja ville. Det var derfor prognosen brukte 22, 23 og 24 og ikke tallene fra trendlinja.
 
-Slik arbeider alle som lager prognoser. De ser hvor de bommet, og retter modellen før neste gang. En prognose som slår feil, er ikke bortkastet, så lenge noen har skrevet den ned og går tilbake og ser på den.
+Slik arbeider alle som lager prognoser. De ser hvor de bommet, og retter modellen før neste gang. En prognose som slår feil, er ikke bortkastet, så lenge noen har skrevet den ned og går tilbake og ser på den. Værvarslerne gjør det hver eneste dag: De sammenligner gårsdagens varsel med det været faktisk ble, og stiller på modellen. Derfor blir varslene stadig bedre. Et varsel for seks dager fram er i dag omtrent like godt som et varsel for fem dager var for ti år siden.
 
 Legg også merke til det siste punktet i mønstersvaret. En god prognose sier også hva som *ikke* kan skje. Og den sier «ganske sikker» om noe og «nesten helt sikker» om noe annet, fordi det er forskjell på dem.
 

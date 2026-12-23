@@ -226,6 +226,7 @@ BOKER["matte-8"].mer = [...(BOKER["matte-8"].mer || []), () => [
       O(5, D`To linjer har formlene $y=ax+b$ og $y=cx+d$. Hva må gjelde for $a$, $b$, $c$ og $d$ hvis linjene aldri skal møtes? Og hvis de skal ligge oppå hverandre? Koble svaret til likninger uten løsning.`, D`De møtes aldri når $a=c$ og $b\neq d$ (parallelle). De faller sammen når $a=c$ og $b=d$. Setter vi $ax+b=ax+d$, forsvinner $x$, og vi står igjen med $b=d$: usant i det første tilfellet, alltid sant i det andre.`)
     ] }
   ],
+  samf: graf({ x: [0, 6], y: [0, 500], stegY: 100, h: 250, b: 440, xnavn: "timer", ynavn: "kr", f: [{ f: x => 50 * x + 150, farge: "bla", navn: "y = 50x + 150", navnX: 1.5 }, { f: x => 100 * x, farge: "oransje", navn: "y = 100x", navnX: 4.35 }], punkt: [{ x: 3, y: 300, farge: "rod" }, { x: 0, y: 150, farge: "bla" }] }, M => tx(M.X(3) + 12, M.Y(300) + 24, "like dyrt ved 3 timer", { s: 14.5, f: "rod", a: "start" }) + tx(M.X(0) + 10, M.Y(150) + 24, "b = 150", { s: 14.5, f: "bla", a: "start" })),
   sam: [
     D`$y$ er en funksjon av $x$ når hver $x$ gir nøyaktig én $y$. Les alltid hva aksene viser.`,
     D`En lineær funksjon kan skrives $y=ax+b$, og grafen er en rett linje. $b$ er startverdien, og $a$ er stigningstallet.`,

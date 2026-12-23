@@ -248,6 +248,7 @@ BOKER["matte-8"].mer = [...(BOKER["matte-8"].mer || []), () => [
       O(5, D`Lag en sammensatt oppgave om en skole, en kantine eller et lag, der man må bruke både sff eller mfm og regning med brøk. Skriv fasit, og la en annen prøve den.`, D`Åpen oppgave. Sjekk at svaret går opp, at alle tallene er rimelige, og at det virkelig trengs både en felles faktor (eller et felles multiplum) og en brøk for å løse den.`)
     ] }
   ],
+  samf: `<div style="display:flex;flex-wrap:wrap;gap:.6em 1.6em;align-items:center;justify-content:center;width:100%"><div style="width:9.5em">${tre([60, [4, 2, 2], [15, 3, 5]])}</div><div style="width:9.5em">${tre([84, [4, 2, 2], [21, 3, 7]])}</div><div style="width:20em;max-width:100%">${inni(ringer("60", "84", ["5"], ["2", "2", "3"], ["7"]).replace(/viewBox="0 0 380 172"/, 'viewBox="0 0 380 230"'), tx(190, 194, "sff = 2 · 2 · 3 = 12", { s: 18 }) + tx(190, 220, "mfm = 12 · 5 · 7 = 420", { s: 18 }))}</div></div>`,
   sam: [
     D`Et primtall har nøyaktig to faktorer. Alle andre hele tall over 1 kan skrives som et produkt av primtall, på bare én måte.`,
     D`sff er det tallene har felles. Den bruker du når noe skal deles likt. mfm er det første tallet begge går opp i. Den bruker du når noe gjentar seg.`,

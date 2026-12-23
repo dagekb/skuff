@@ -35,7 +35,9 @@ return [
     { f: F.kart("verden", { farg: { NO: "bla", NZ: "gronn", AU: "oransje", JP: "rosa", PE: "gul", BO: "gul", US: "lilla", CA: "lilla" }, punkt: [["samer", 69, 24], ["maori", -39, 176], ["anangu", -25.3, 131], ["ainuer", 43.5, 143], ["quechua", -14, -71], ["ojibwe", 47, -88]], alt: "Verdenskart med seks urfolk markert: samer, maori, anangu, ainuer, quechua og ojibwe" }), t: "Seks av verdens mange tusen urfolk. Alle seks er med i denne boka." },
     `Finnes det da en «urfolksreligion»? Nei. Men noen trekk går igjen mange steder. Bruk dem som *spørsmål* du kan stille, ikke som en fasit:`,
     { tab: [["Spørsmål", "Vanlig svar mange steder", "Men husk"], ["Hvordan læres troen videre?", "Muntlig: Noen forteller, synger og viser", "Noen har skrift, og alle har telefon"], ["Hvor er det hellige?", "På bestemte steder i landskapet", "Stedene er ulike og har egne regler"], ["Hvem hører man sammen med?", "Forfedre, dyr og natur", "Forholdet kan være fullt av konflikter"], ["Er alle med?", "Mange er også kristne eller noe annet", "Noen er ikke religiøse"]], t: "Fire spørsmål til en tradisjon du ikke kjenner" },
-    { feil: "«Urfolk lever i pakt med naturen.»", rett: "Setningen er ment som ros, men den er en **stereotypi**: et fast og for enkelt bilde av en gruppe. Den som alltid må være klok, stille og ett med naturen, får aldri lov til å være en vanlig person som er sur, moderne eller uenig med broren sin. Ordet «primitiv» er enda verre. Det sier at andre ikke er kommet like langt." }
+    { feil: "«Urfolk lever i pakt med naturen.»", rett: "Setningen er ment som ros, men den er en **stereotypi**: et fast og for enkelt bilde av en gruppe. Den som alltid må være klok, stille og ett med naturen, får aldri lov til å være en vanlig person som er sur, moderne eller uenig med broren sin. Ordet «primitiv» er enda verre. Det sier at andre ikke er kommet like langt." },
+    `### Begynn med navnet
+    Mange urfolk er kjent under navn de ikke har valgt selv. *Lapp* ble brukt om samer, og *eskimo* om blant andre inuitter, ofte som skjellsord. Når du skal skrive om et folk, er det første du bør finne ut, hva de kaller seg selv. Det neste er hva *de* har skrevet eller fortalt om religionen sin. Først da er det tid for å lese hva andre har skrevet om dem.`
   ], oppg: [
     { grad: 1, sp: "Hvilket folk kommer drømmefangeren fra, og hva heter edderkoppkvinnen i fortellingene deres?", svar: "Ojibwefolket. Hun heter Asibikaashi." },
     { grad: 2, sp: "Hva er et *urfolk*? Omtrent hvor stor del av verdens befolkning er urfolk?", svar: "Folk som bodde i et område før statsgrensene eller nye folk kom, og som har tatt vare på egne tradisjoner. Omtrent seks av hundre, rundt 476 millioner." },
@@ -92,7 +94,9 @@ return [
     ### Fra vugga til campingplassen
     Hvordan havnet edderkoppnettet i Telemark? På 1960- og 1970-tallet kjempet urfolk i Nord-Amerika sammen for rettighetene sine, og mange folk tok i bruk drømmefangeren som et felles tegn. Så oppdaget andre at den var pen. I dag lages de fleste på fabrikker i Asia og selges over hele verden, som regel uten at noen fra ojibwefolket er spurt eller tjener på det.
 
-    Folk i urfolkene er ikke enige om hva de synes. Noen selger drømmefangere de lager selv, og er glade for at folk liker dem. Andre mener at noe hellig er blitt til en luftfrisker i bilen. Når du skal vurdere slikt, hjelper to spørsmål langt på vei: **Hvem bestemmer? Hvem tjener på det?**`,
+    Folk i urfolkene er ikke enige om hva de synes. Noen selger drømmefangere de lager selv, og er glade for at folk liker dem. Andre mener at noe hellig er blitt til en luftfrisker i bilen. Når du skal vurdere slikt, hjelper to spørsmål langt på vei: **Hvem bestemmer? Hvem tjener på det?**
+
+    Prøv dem på to reiser til Uluru. På den ene er guiden fra anangu, og folket bestemmer hva som blir fortalt. På den andre selger et reisebyrå en «hemmelig seremoni» med en skuespiller. Begge koster penger. Begge har fornøyde kunder. Det er svarene på de to spørsmålene som skiller dem.`,
     { les: "Kvittering nr. 7", av: "Skrevet i låneboka", tekst: `**Drømmefanger, plast.** Levert tilbake til Jeanette mandag 14. september.
 
     Betingelsen: når hun begynte å drømme igjen. Hun sa at hun drømte om en kano i natt, så det får holde.
@@ -125,11 +129,15 @@ return [
 
     Hvorfor ble den da «gammel» og «indiansk»? Trolig fordi den *passet*. Mange ville gjerne at urfolk skulle si akkurat det. En vis, gammel stemme gjør dessuten en setning tyngre enn en brosjyre fra 1974. Men da har man brukt et folk som pynt på sine egne tanker, og det er en stereotypi, selv om setningen er klok.
 
+    I 1971 skrev den amerikanske bonden og forfatteren Wendell Berry noe som ligner: at en god mann vet at verden ikke er gitt ham av fedrene, men lånt fra barna. Kanskje er det han som er opphavet. Kanskje hadde han hørt det et sted. Noen setninger går så lett fra munn til munn at de blir slipt runde på veien, omtrent som steiner i en elv, og til slutt husker ingen hvem som kastet dem uti.
+
     ### Slik sjekker du et sitat
     1. **Finn den eldste kilden**, ikke den som er delt mest. Tusen nettsider som har skrevet av hverandre, er én kilde.
     2. **Let etter navn, år og sted.** «Gammelt ordtak» og «en vis mann sa» er tegn på at ingen vet.
     3. **Spør om det kunne vært sagt da.** Bruker sitatet ord eller bekymringer fra vår egen tid?
     4. **Skill mellom to spørsmål:** Hvem sa det? Er det klokt? Et sitat kan ha feil avsender og likevel være verdt å tenke på.
+
+    Legg merke til at Aud brukte over fire år. Hun ga ikke opp da hun fant et svar, for hun spurte også hvor svaret kom fra. Den siste setningen hennes er heller ikke «jeg hadde rett» eller «jeg tok feil», men en liten liste over hvor sikker hun er på hver del.
 
     Ronja ble sittende med låneboka oppslått på side 12. «*Låner*», sa hun. «Hun beholdt setningen.» Men hva det betydde, kunne ingen av dem si.`,
     { f: fig(640, 150, [["Hvem sa det?", "Et spørsmål om fakta.", "Se etter kilden.", 8, "#e6eef0", FA.sjo], ["Er det klokt?", "Et spørsmål om verdier.", "Tenk selv, og drøft.", 330, "#f7ead2", FA.oker]].map(([a, b, c, x, bg, f]) => R(x, 6, 302, 136, bg, 8, 2.4, f) + TX(x + 151, 46, a, { s: 23, v: 800, f: S }) + TL(x + 151, 84, [b, c], { s: 18.5, v: 500, f: S, lh: 27 })).join(""), { maks: 560, alt: "To spørsmål til et sitat. Hvem sa det? Et spørsmål om fakta, se etter kilden. Er det klokt? Et spørsmål om verdier, tenk selv, og drøft." }), t: "To spørsmål til samme sitat. Svaret på det ene avgjør ikke det andre." }

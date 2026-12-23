@@ -20,7 +20,7 @@ return [
   ],
   del: [
   { navn: "Et landskap fullt av noen", km: "KM14614", inn: [
-    `Samene er et **urfolk**. De bodde i området sitt før statsgrensene ble trukket opp, og har egne språk og tradisjoner. Området heter **Sápmi** og ligger i fire land. Fra Hedmark til Kolahalvøya er det langt, og skikker og navn varierte. Når det står «samene mente» i en bok, bør du derfor alltid tenke: Hvilke samer, hvor og når?`,
+    `Samene er et **urfolk**. De bodde i området sitt før statsgrensene ble trukket opp, og har egne språk og tradisjoner. Området heter **Sápmi** og ligger i fire land. Fra Engerdal i sør til Kolahalvøya i øst er det langt, og skikker og navn varierte. Når det står «samene mente» i en bok, bør du derfor alltid tenke: Hvilke samer, hvor og når?`,
     { f: F.kart("europa", { utsnitt: [61, 6, 71.5, 40], farg: { NO: "bla", SE: "gul", FI: "turkis", RU: "rosa" }, tekst: [["Norge", 63.9, 10.6, "ink"], ["Sverige", 64.2, 17, "ink"], ["Finland", 64, 27, "ink"], ["Russland", 65.6, 35.5, "ink"], ["Sápmi", 68.7, 23.5, "rod", 17]], maks: 520, alt: "Kart over nordlige deler av Norge, Sverige, Finland og Russland, der Sápmi ligger" }), t: "Sápmi strekker seg over fire land. I dag snakkes flere samiske språk, blant annet nordsamisk, lulesamisk og sørsamisk." },
     `Før kristendommen hadde samene sin egen religion. Den hadde ingen hellig bok, ingen stifter og ikke noe navn. Den var en del av måten å leve på, og ble båret videre i fortellinger, steder, handlinger og sang.
 
@@ -155,7 +155,7 @@ return [
     ### Aud som kilde
     Turdagboka er selv en kilde, og kan leses på samme måte som brevet fra misjonæren. Aud i 1978 er til å stole på når hun sier at det lå horn og mynter ved det tredje vannet. Hun er ikke til å stole på når hun sier at ingen hadde vært der. Den ene setningen er noe hun så. Den andre er noe hun tok for gitt.
 
-    Det som gjør siden uvanlig, er at vi får se den samme personen to ganger. De færreste kilder har en rød penn med seg. Da må leseren ha den, og det er deg.
+    Det som gjør siden uvanlig, er at vi får se den samme personen to ganger. De færreste kilder har en rød penn med seg. Da må leseren ha den. Når du leser på nettet, er det du som må huske å ta den med.
 
     Det går an å være for forsiktig også. Den som er så redd for å si noe galt at hen bare skriver «samene hadde en spennende kultur», har ikke sagt noe som helst. Bruk navn, årstall, steder og kilder. Presise ord er en måte å vise respekt på.`,
     { f: fig(640, 172, [["«Samene trodde at", "steiner var guder.»", 8, FA.rust, "Hvem? Når? Hvem sier det?"], ["«Folk la gaver ved en", "sieidi, viser funnene.»", 330, FA.salvie, "Handling, sted og kilde"]].map(([a, b, x, f, u]) => R(x, 6, 302, 112, "#fffdf8", 8, 2.6, f) + TL(x + 151, 52, [a, b], { s: 20, v: 700, f: S, lh: 27 }) + TX(x + 151, 148, u, { s: 18, v: 700, f: SVAK })).join(""), { maks: 600, alt: "To setninger ved siden av hverandre. Samene trodde at steiner var guder: Hvem, når og hvem sier det? Folk la gaver ved en sieidi, viser funnene: handling, sted og kilde." }), t: "Den samme kunnskapen, skrevet på to måter" }

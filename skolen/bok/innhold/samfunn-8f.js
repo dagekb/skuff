@@ -191,7 +191,7 @@ BOKER["samfunn-8"].mer = [...(BOKER["samfunn-8"].mer || []), () => [
     «En måtte jo gjøre det.»`,
     `### Med lift
     Mandag 23. november fikk vaktmesteren låne en lift av byggefirmaet. To og to ble de heist opp, åtte meter fra døra og tre meter over scenen, til de hadde den malte boka rett foran seg. Bokstavene var tre millimeter høye.`,
-    { f: H.hovedbok(H.BOK41.map((r, i) => i === 2 ? ["3 Marts", "1 Dreng, omtr. 12 Aar. Hans Navn?", ""] : r), { tittel: "Skibet Haabet. Min Andeel 1/8", side: "Side 41", malt: true, lys: 2 }), t: "Boka slik den er malt på veggen i 1957. Bla tilbake til side 41 i kapittel 3 og sammenlign." },
+    { f: H.hovedbok(H.BOK41.map((r, i) => i === 2 ? ["3 Marts", "1 Dreng, omtr. 12 Aar. Hans Navn?", ""] : r), { tittel: "Skibet Haabet. Min Andeel 1/8", side: "Side 41", malt: true, lys: 2 }), t: "Boka slik den er malt på veggen i 1957. Bla tilbake til regnskapsboka i 3C og sammenlign." },
     `Hun hadde kopiert siden, linje for linje. Bare ett sted hadde hun forandret noe. Der Rafn førte opp prisen på gutten, har hun strøket beløpet. I stedet står det et spørsmål.`,
     { f: vegg({ lys: [2, 4] }), t: "Rafn ser bort fra havna. Gutten ser på oss." },
     `Alle andre på bildet ser på Rafn. Han ser den andre veien, vekk fra havna, og boka ligger åpen foran ham. Maleriet hadde vært en anklage hele tiden. Det hang bare så høyt at ingen kunne lese det, og avisa hadde fortalt alle hva de skulle se.

@@ -121,7 +121,7 @@ BOKER["engelsk-8"].mer = [...(BOKER["engelsk-8"].mer || []), () => {
         O(4, "Read “A third of it” again. Moira gives Synne several pieces of advice. Which do you think is the most important for someone who is learning a language? Give two reasons.", "For eksempel: <“Never say yes when you mean I've no idea.” If you say yes, nobody knows that you need help, and the misunderstanding gets bigger. And people usually like to explain.>"),
         W(5, "Write a message (60–80 words) where the most important information is changed near the end by <but, unless> or <instead>. Read it to a partner. Did they catch the change? Forklar hva som gjorde det lett eller vanskelig.", "<Hi, it's Dad. I'm picking you up after practice at six, so wait by the main door, and remember your boots. Gran's coming for dinner, and we're having fish. Actually, forget that, the car won't start. Take the bus instead, the one at ten past six, and buy some bread on the way.> Mange husker hoveddøra, fordi den kom først.")
       ] },
-      { navn: "Can I ask you something?", ferd: ["e8-samtale"], antall: [1, 1, 1, 1, 1], inn: [
+      { navn: "Can I ask you something?", ferd: ["e8-samtale"], antall: [1, 1, 1, 1, 0], inn: [
         "En god samtale er som å kaste ball. Svarer du bare <Yes>, faller ballen i bakken, og den andre må gå og hente den.",
         { f: ball(), t: "Svar, legg til én ting, og spør tilbake." },
         "Ailsa ringte til et besøkssenter i Montana. Der var klokka ni om morgenen, og i Glasgow var den fire. Hun hadde skrevet ned det første hun skulle si, og ingenting mer.",

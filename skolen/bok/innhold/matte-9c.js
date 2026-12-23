@@ -2,8 +2,8 @@
 {
 const { D, K, n1, tx, L, R, C, P, svg, inni, maal, graf, geo, linje, intervall, felt, stang, NM, kart, kompass, stiplet, ROM, rom, boks, prikker, tregren, venn, akse, kurve, bilag, dobbel, maskin, kode, ark, tabell, stolper, O, abc, svar } = BOKER["matte-9"].hj;
 // Kvadrater med ruter på sidene i en 3-4-5-trekant
-const PYT = () => { const s = 26, x0 = 100, y0 = 150, u = [1, 0]; let r = ""; const rute = (o, a, b, n, f) => { let q = `<path d="M${o[0]} ${o[1]}l${a[0] * n} ${a[1] * n}l${b[0] * n} ${b[1] * n}l${-a[0] * n} ${-a[1] * n}z" fill="${fv(f)}" fill-opacity=".26" stroke="${K}" stroke-width="2"/>`; for (let i = 1; i < n; i++) q += L(o[0] + a[0] * i, o[1] + a[1] * i, o[0] + a[0] * i + b[0] * n, o[1] + a[1] * i + b[1] * n, { b: .9 }) + L(o[0] + b[0] * i, o[1] + b[1] * i, o[0] + b[0] * i + a[0] * n, o[1] + b[1] * i + a[1] * n, { b: .9 }); return q; };
-  const A = [x0, y0], B = [x0 + 4 * s, y0], CC = [x0, y0 - 3 * s]; r += rute(A, [s, 0], [0, s], 4, "bla") + rute(CC, [0, s], [-s, 0], 3, "gronn") + rute(CC, [4 * s / 5, 3 * s / 5], [3 * s / 5, -4 * s / 5], 5, "rod") + P(`M${A.join(" ")}L${B.join(" ")}L${CC.join(" ")}z`, "gul", { o: .5, w: 3 }) + tx(x0 + 2 * s, y0 + 2 * s + 6, "16", { s: 20 }) + tx(x0 - 1.5 * s, y0 - 1.5 * s + 6, "9", { s: 20 }) + tx(x0 + 3.5 * s, y0 - 3.5 * s + 7, "25", { s: 20 }); return svg(300, 264, r, "Rettvinklet trekant med sidene 3, 4 og 5 og et kvadrat med ruter på hver side: 9, 16 og 25 ruter", 330); };
+const PYT = () => { const s = 24, x0 = 80, y0 = 176, u = [1, 0]; let r = ""; const rute = (o, a, b, n, f) => { let q = `<path d="M${o[0]} ${o[1]}l${a[0] * n} ${a[1] * n}l${b[0] * n} ${b[1] * n}l${-a[0] * n} ${-a[1] * n}z" fill="${fv(f)}" fill-opacity=".26" stroke="${K}" stroke-width="2"/>`; for (let i = 1; i < n; i++) q += L(o[0] + a[0] * i, o[1] + a[1] * i, o[0] + a[0] * i + b[0] * n, o[1] + a[1] * i + b[1] * n, { b: .9 }) + L(o[0] + b[0] * i, o[1] + b[1] * i, o[0] + b[0] * i + a[0] * n, o[1] + b[1] * i + a[1] * n, { b: .9 }); return q; };
+  const A = [x0, y0], B = [x0 + 4 * s, y0], CC = [x0, y0 - 3 * s]; r += rute(A, [s, 0], [0, s], 4, "bla") + rute(CC, [0, s], [-s, 0], 3, "gronn") + rute(CC, [4 * s / 5, 3 * s / 5], [3 * s / 5, -4 * s / 5], 5, "rod") + P(`M${A.join(" ")}L${B.join(" ")}L${CC.join(" ")}z`, "gul", { o: .5, w: 3 }) + tx(x0 + 2 * s, y0 + 2 * s + 6, "16", { s: 20 }) + tx(x0 - 1.5 * s, y0 - 1.5 * s + 6, "9", { s: 20 }) + tx(x0 + 3.5 * s, y0 - 3.5 * s + 7, "25", { s: 20 }); return svg(260, 278, r, "Rettvinklet trekant med sidene 3, 4 og 5 og et kvadrat med ruter på hver side: 9, 16 og 25 ruter", 330); };
 // Beviset: samme store kvadrat, samme fire trekanter
 const BEVIS = (nr, a = 44, b = 84) => { const s = a + b, o = 8, T3 = (p, f = "gul") => P(`M${p.map(q => (o + q[0]) + " " + (o + q[1])).join("L")}z`, f, { o: .5 }); let u = R(o, o, s, s, "var(--kort)", { o: 1, w: 2.4 });
   if (nr === 1) u += T3([[0, 0], [a, 0], [0, b]].map(([x, y]) => [x, y])) + T3([[a, 0], [s, 0], [s, a]]) + T3([[s, a], [s, s], [b, s]]) + T3([[b, s], [0, s], [0, b]]) + tx(o + s / 2, o + s / 2 + 7, "c²", { s: 22, f: "rod" }) + tx(o + a / 2 + 3, o + b / 2 + 2, "c", { s: 15, f: "rod" });
@@ -194,7 +194,8 @@ BOKER["matte-9"].mer = [...(BOKER["matte-9"].mer || []), () => [
       - Finn den rette vinkelen først. Hypotenusen ligger overfor den.
       - Legg sammen kvadratene for hypotenusen, trekk fra for en katet.
       - Sjekk med trekantulikheten: Hypotenusen er lengst, men kortere enn katetene til sammen.
-      - Finnes det ingen rett vinkel, kan du ofte lage en med en høyde eller en diagonal.`
+      - Finnes det ingen rett vinkel, kan du ofte lage en med en høyde eller en diagonal.
+      - Rund av til slutt, ikke underveis.`
     ], oppg: [
       O(1, D`Finn den ukjente siden: a) kateter 12 og 16 b) hypotenus 17 og katet 8`, D`a) 20 b) 15`),
       O(1, D`Kan 5 cm, 5 cm og 11 cm bli en trekant? Hvorfor?`, D`Nei, $5+5=10$, og det er mindre enn 11.`),
