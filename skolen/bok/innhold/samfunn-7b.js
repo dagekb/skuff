@@ -30,15 +30,15 @@ BOKER["samfunn-7"].mer = [...(BOKER["samfunn-7"].mer || []), () => [
   /* ---------- 2A ---------- */
   { navn: "Klimaet endrer seg", ferd: ["sf7-klima"], km: "KM14692", inn: [
     `### Hvordan måler man en bre?
-    Gerd og de andre studentene boret lange stenger ned i isen om våren. I mai målte de hvor mye snø som hadde lagt seg. I september gikk de tilbake og så hvor mye av stanga som stakk opp.`,
-    { f: stang(), t: "Kom det mer snø om vinteren enn det som smeltet om sommeren, vokste breen. Her smeltet all snøen, og litt til. Breen ble mindre dette året." },
-    `Ett slikt tall sier nesten ingenting. En snøfattig vinter kan være en tilfeldighet. Men målingene på Storbreen begynte i 1949 og har fortsatt hvert eneste år siden. Bare én bre i verden, i Sverige, har en lengre måleserie. Når du har over 75 tall på rad, ser du et mønster: Fronten av breen har trukket seg mer enn en kilometer tilbake siden 1902, og siden år 2000 har alle de målte breene i Norge blitt mindre.
+    Gerd og de andre studentene boret lange stenger ned i isen om våren. I mai målte de hvor mye snø som hadde lagt seg. I september gikk de tilbake og så hvor mye av stanga som stakk opp.
 
-    Det er forskjellen på vær og klima. **Været** er én vinter. **Klimaet** er mønsteret over minst 30 år.`,
+    Ett slikt tall sier nesten ingenting. En snøfattig vinter kan være en tilfeldighet. Men målingene på Storbreen begynte i 1949 og har fortsatt hvert eneste år siden. Bare én bre i verden, i Sverige, har en lengre måleserie. Når du har over 75 tall på rad, ser du et mønster: Fronten av breen har trukket seg mer enn en kilometer tilbake siden 1902, og siden år 2000 har alle de målte breene i Norge blitt mindre.`,
+    { f: stang(), t: "Kom det mer snø om vinteren enn det som smeltet om sommeren, vokste breen. Her smeltet all snøen, og litt til. Breen ble mindre dette året." },
+    `Det er forskjellen på vær og klima. **Været** er én vinter. **Klimaet** er mønsteret over minst 30 år.`,
     `### En dyne av gass
     Lufta rundt jorda slipper sollyset inn. Lyset varmer bakken, og bakken sender varmen ut igjen. Men noen gasser i lufta, **klimagassene**, fanger opp en del av varmen og sender den tilbake. Det heter **drivhuseffekten**.`,
-    `Uten den ville gjennomsnittet på jorda ha vært rundt 18 minusgrader. Drivhuseffekten er altså bra. Problemet er at vi gjør dyna tykkere. Når vi brenner **fossile brennstoffer**, det vil si kull, olje og gass, slipper vi ut karbondioksid (CO₂) som har ligget under bakken i millioner av år. Metan fra kyr, rismarker og søppelfyllinger er en annen klimagass. Den virker sterkere, men forsvinner raskere. I tillegg hugges skog som ellers ville ha tatt opp CO₂.`,
     { f: F.bilde("drivhus", { navn: true, anim: false }), t: "Drivhuseffekten. Følg varmen fra sola, ned til bakken og ut igjen." },
+    `Uten den ville gjennomsnittet på jorda ha vært rundt 18 minusgrader. Drivhuseffekten er altså bra. Problemet er at vi gjør dyna tykkere. Når vi brenner **fossile brennstoffer**, det vil si kull, olje og gass, slipper vi ut karbondioksid (CO₂) som har ligget under bakken i millioner av år. Metan fra kyr, rismarker og søppelfyllinger er en annen klimagass. Den virker sterkere, men forsvinner raskere. I tillegg hugges skog som ellers ville ha tatt opp CO₂.`,
     `Siden 1958 har forskere målt CO₂ på toppen av en vulkan på Hawaii, langt fra fabrikker og byer:`,
     { f: F.utvikling([[1960, 316.9], [1970, 325.7], [1980, 338.8], [1990, 354.5], [2000, 369.7], [2010, 390.1], [2020, 414.2], [2025, 427.4]], { enhet: "deler CO₂ per million deler luft", farge: "rod", fraNull: false, d: -1 }), t: "CO₂ i lufta på Mauna Loa, Hawaii. Kilde: NOAA. Se nøye på tallene til venstre: aksen begynner ikke på null." },
     { tenk: "Aksen i diagrammet begynner på 300. Hva gjør det med inntrykket du får? Er det juks?", svar: "Kurven ser brattere ut enn om aksen hadde begynt på 0. Det er ikke juks så lenge tallene står der, for da kan alle lese av at økningen er fra 317 til 427, altså omtrent 35 prosent. Men du må alltid lese av aksen før du lar deg imponere av en kurve." },
@@ -53,9 +53,10 @@ BOKER["samfunn-7"].mer = [...(BOKER["samfunn-7"].mer || []), () => [
 
     I Norge merker vi det på andre måter: mer styrtregn og flom, kortere vintre og makrell lenger nord enn før. For reindriften kan mildvær midt på vinteren være en katastrofe. Da fryser regnet til is på bakken, og reinen kommer ikke ned til laven.`,
     `### Hvem slipper ut mest?
-    Her finnes det to måter å regne på, og de gir helt ulike svar. Kina slipper ut mest i alt. Men i Kina bor det 1,4 milliarder mennesker. Deler vi på antall innbyggere, ser det slik ut:`,
+    Her finnes det to måter å regne på, og de gir helt ulike svar. Kina slipper ut mest i alt. Men i Kina bor det 1,4 milliarder mennesker. Deler vi på antall innbyggere, ser det helt annerledes ut. Se på diagrammet lenger ned.
+
+    De som har sluppet ut minst, blir ofte rammet hardest, fordi de lever av jorda og har minst penger til å beskytte seg. Derfor krangler landene også om *hvem som skal betale*. Det kalles spørsmålet om klimarettferdighet.`,
     { f: F.soyler([["USA", 14.2, "rod"], ["Kina", 8.7, "oransje"], ["Norge", 6.6, "bla"], ["Verden", 4.7, "graa"], ["India", 2.2, "gronn"], ["Tsjad", .1, "lilla"]], { over: true, steg: 5, d: -1, enhet: "tonn" }), t: "Tonn CO₂ per innbygger i 2024. Utslipp fra varer vi kjøper fra andre land, telles der varen blir laget. Kilde: Global Carbon Budget 2025." },
-    `De som har sluppet ut minst, blir ofte rammet hardest, fordi de lever av jorda og har minst penger til å beskytte seg. Derfor krangler landene også om *hvem som skal betale*. Det kalles spørsmålet om klimarettferdighet.`,
     `### Hva kan gjøres?
     Det finnes to slags svar, og vi trenger begge:
     - **Kutte utslipp:** strøm fra sol, vind og vann, tog og sykkel, varme hus som bruker lite energi, mindre matsvinn, å ta vare på skog og myr.
@@ -81,7 +82,7 @@ BOKER["samfunn-7"].mer = [...(BOKER["samfunn-7"].mer || []), () => [
 
     «Det spørs hva du mener med det», sier Gunnar. Det har han helt rett i.`,
     `### Hva ordet betyr
-    I 1987 la en gruppe som var satt ned av FN, fram rapporten «Vår felles framtid». Lederen var Gro Harlem Brundtland, som selv hadde vært statsminister i Norge. Rapporten gjorde ordet **bærekraftig utvikling** kjent over hele verden. Det betyr å dekke behovene til dem som lever i dag, uten å ødelegge mulighetene for dem som kommer etter.
+    I 1987 la en gruppe som var satt ned av FN, fram rapporten «Vår felles framtid». Lederen var Gro Harlem Brundtland, som også var statsminister i Norge. Rapporten gjorde ordet **bærekraftig utvikling** kjent over hele verden. Det betyr å dekke behovene til dem som lever i dag, uten å ødelegge mulighetene for dem som kommer etter.
 
     Tenk på en fiskebestand. Vokser det opp 1000 fisk i året, kan du ta 900 hvert år så lenge det finnes hav. Tar du 1500, spiser du av framtida.
 
@@ -122,14 +123,14 @@ BOKER["samfunn-7"].mer = [...(BOKER["samfunn-7"].mer || []), () => [
     `Bak på Peders billett står det bare «Hvalen». Haldis har funnet en side til fra ham, skrevet hjemme på gården om høsten 1931.`,
     { f: F.kilde("I våres var vi 41 kokerier i isen, og 29 av dem var norske. Aldrig har det været tat så meget hval. Nu er lagrene fulle av olje som ingen vil kjøpe, og hele flåten ligger i oplag. Jeg har søkt på kraftverket.\n\nJeg tænker på at vi mot slutten av turen måtte lete i dagevis efter en blåhval. Det første året så vi dem hver time.", { slag: "dagbok", hvem: "Peder", naar: "oktober 1931", tenkt: true }) },
     `Peder er oppdiktet, men tallene hans stemmer. Hvalolje ble brukt til margarin og såpe. I sesongen 1930/31 ble det tatt rundt 40 000 hval i Antarktis, flere enn noen gang før. Norge var størst. Prisen på olje falt sammen, og neste sesong ble den norske flåten liggende hjemme. Så begynte det igjen, med stadig flere land.`,
-    { f: F.soyler([["Før fangsten", 250, "bla"], ["Tidlig i\n1970-årene", .4, "rod"], ["Rundt\n2026", 4, "gronn"]], { over: true, steg: 50, d: -1, enhet: "tusen dyr" }), t: "Antarktisk blåhval, det største dyret som noen gang har levd. Tallene er anslag fra forskere. Søylen for 1970-årene er 400 dyr, så liten at den nesten ikke synes." },
+    { f: F.soyler([["Før fangsten", 200, "bla"], ["Tidlig i\n1970-årene", .4, "rod"], ["Rundt\n2026", 4, "gronn"]], { over: true, steg: 50, d: -1, enhet: "tusen dyr" }), t: "Antarktisk blåhval, det største dyret som noen gang har levd. Tallene er anslag fra forskere. Søylen for 1970-årene er 400 dyr, så liten at den nesten ikke synes." },
     `### Hvorfor stoppet ingen?
     Alle visste at det ble færre hval. Likevel fortsatte de. Se det fra rederiets side: Lar *vi* en hval svømme, tar det neste skipet den. Da er det best å ta den selv. Når alle tenker slik, går det galt for alle.
 
     Dette mønsteret finnes overalt der noe er felles og ingen eier det: fisk i havet, beitemark, ren luft. Løsningen er nesten alltid den samme. De som bruker det felles godet, må bli enige om regler, noen må måle, og noen må kontrollere.`,
     { gjor: "Fire spillere, en skål med 20 knapper (fisken) og en pose med minst 30 til. I hver runde tar alle samtidig 0, 1, 2 eller 3 knapper, uten å snakke sammen. Etterpå dobles det som er igjen i skålen, men det kan aldri bli mer enn 20. Spill ti runder, eller til skålen er tom. Tell hvor mange dere fikk til sammen. Spill så en gang til, men nå får dere snakke sammen og lage regler først. Hva skjedde med summen?", navn: "Fiskespillet" },
     `### Det virket
-    I 1946 ble hvalfangstlandene enige om en felles kommisjon, **IWC**. Den satte kvoter, men de var altfor høye. Først i 1960-årene ble blåhvalen fredet, og fra 1986 ble det stans i all fangst for salg. Nå øker den antarktiske blåhvalen med noen få prosent i året. Den er fortsatt langt fra like tallrik som før, men den er her.
+    I 1946 ble hvalfangstlandene enige om en felles kommisjon, **IWC**. Den satte kvoter, men de var altfor høye. Først midt i 1960-årene ble blåhvalen fredet, og noen fortsatte å fange den ulovlig. Fra 1986 ble det stans i all fangst for salg. Nå øker den antarktiske blåhvalen med noen få prosent i året. Den er fortsatt langt fra like tallrik som før, men den er her.
 
     Et annet eksempel er ozonlaget, som beskytter oss mot farlig stråling fra sola. I 1985 fortalte forskere at det var blitt et hull i det over Antarktis. Årsaken var gasser fra blant annet kjøleskap og spraybokser. To år senere ble landene enige om **Montrealprotokollen**, som steg for steg forbød gassene. Alle land i verden er med, og ozonlaget er i ferd med å bli helt igjen.
 
@@ -147,7 +148,7 @@ BOKER["samfunn-7"].mer = [...(BOKER["samfunn-7"].mer || []), () => [
     { f: H.notat("2 av 8 billetter.\n\nPeder: reiste for å tjene penger. Gerd: reiste for å finne ut noe.\n\nDen i luka spurte ALLTID hvorfor. Er det det tavla handler om? Hvorfor folk reiser?\n\nFarah tror at B. er en forkortelse for «billettluka». Tollef tror det er et navn.", "15. september") }
   ], oppg: [
     { grad: 2, sp: "I en innsjø er det 800 fisk, og hvert år kommer det 200 nye. Fem fiskere deler sjøen. a) Hva skjer med antallet hvis hver av dem tar 30 fisk i året? b) Hva skjer hvis hver tar 50? c) Alle øker til 60. Hvor mange fisk er igjen etter fem år?", svar: "a) De tar 150, så det blir 50 flere hvert år. b) De tar 250, så det blir 50 færre hvert år. c) De tar 300, og det blir 100 færre hvert år. Etter fem år er det 300 igjen." },
-    { grad: 3, sp: "Bruk diagrammet over blåhvalen. a) Omtrent hvor mange ganger flere blåhval er det nå enn tidlig i 1970-årene? b) Omtrent hvor mange prosent er det av antallet før fangsten? c) En avis skriver «Blåhvalen er reddet». Hva svarer du?", linjer: 3, svar: "a) Omtrent ti ganger flere (4 000 mot 400). b) 4 av 250 er 1,6 prosent, altså under to av hundre. c) For eksempel: Den er på bedring, men langt fra trygg. Det tar lang tid, for en blåhval får bare én unge hvert andre eller tredje år." },
+    { grad: 3, sp: "Bruk diagrammet over blåhvalen. a) Omtrent hvor mange ganger flere blåhval er det nå enn tidlig i 1970-årene? b) Omtrent hvor mange prosent er det av antallet før fangsten? c) En avis skriver «Blåhvalen er reddet». Hva svarer du?", linjer: 3, svar: "a) Omtrent ti ganger flere (4 000 mot 400). b) 4 av 200 er 2 prosent, altså bare to av hundre. c) For eksempel: Den er på bedring, men langt fra trygg. Det tar lang tid, for en blåhval får bare én unge hvert andre eller tredje år." },
     { grad: 4, sp: "Landene klarte å bli kvitt gassene som ødela ozonlaget på noen tiår. Med klimagassene går det mye tregere. Finn minst to grunner til forskjellen.", linjer: 4, svar: "For eksempel: Ozongassene ble laget av få firmaer og brukt til få ting, og det fantes andre gasser som kunne erstatte dem. Olje, kull og gass brukes til nesten alt: strøm, biler, varme og fabrikker. Noen land tjener mye på å selge dem, og de som har sluppet ut minst, må ofte betale like mye for å bytte." },
     { grad: 1, sp: "Hva er et felles gode som ingen eier alene? Skriv ja eller nei. a) fisken i havet b) sykkelen din c) lufta vi puster i d) en isbod på torget e) ozonlaget", svar: "a) ja, b) nei, c) ja, d) nei, e) ja" },
     { grad: 2, sp: "Sett i rekkefølge. a) Landene lager Montrealprotokollen. b) Ozonlaget begynner å bli helt igjen. c) Forskere måler et hull i ozonlaget. d) Kjøleskap og spraybokser slipper ut skadelige gasser.", svar: "d, c, a, b" },

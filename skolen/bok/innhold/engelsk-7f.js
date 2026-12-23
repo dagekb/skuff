@@ -15,7 +15,7 @@ BOKER["engelsk-7"].mer = [...(BOKER["engelsk-7"].mer || []), () => {
     Les("Two opinions", "Av Vetle og Tobi, lørdag 27. februar", `**Delete it, by Vetle.** In my opinion, we should delete Room 6. First of all, the rules say that everything must be made by the team, and none of us has made it. In addition, it isn't fair to the other teams. For example, Team Wind had to throw away a whole level because somebody's uncle had helped them. Some people say that Room 6 is the best part of our game. That may be true, but it isn't ours. Therefore, I think that we should take it out before the deadline, even if it hurts.
 
       **Keep it, by Tobi.** I think that we should keep Room 6. The main reason is that somebody has worked on it for nearly seven weeks without asking for anything. For example, every single note has been corrected, because the builder wanted to get it right. Of course, rules are important. However, they were made to stop people from cheating, and nobody here is cheating. In conclusion, we should find the builder first and decide afterwards. You can delete a room in one second, but you can't bring it back.`, "fair = rettferdig; throw away = kaste; deadline = frist; even if = selv om; main = viktigste; cheat = jukse; afterwards = etterpå; bring back = få tilbake"),
-    Les("The vote", "<The Sixth Door>, del 15. Lørdag 27. februar.", `Vetle's dad was away for the weekend, so Vetle was sitting on the sofa at his grandmother's with the laptop on his knees.
+    Les("The vote", "<The Sixth Door>, del 15. Lørdag 27. februar.", `Vetle's dad was away for the weekend and his mum was working, so Vetle was sitting on the sofa at his grandmother's with the laptop on his knees.
 
       “All right,” said Ms Rao. “Hands up if you want to delete the room.”
 
@@ -99,6 +99,7 @@ BOKER["engelsk-7"].mer = [...(BOKER["engelsk-7"].mer || []), () => {
 
       I am a pupil. I am late. But I am here now.`, "wool = ull; birch wood = bjørkeved; until = til, helt til; sharpen = spisse; one by one = én etter én; keep quiet = tie stille; go on = fortsette"),
     { f: fig(1000, 380, oya(), "En liten øy med et hvitt skolehus og fire andre hus. En båt ligger ved brygga."), t: "Teistvær, slik Solveig husker det. Skolen er det hvite huset på toppen. Den ble lagt ned lørdag 20. juni 1964." },
+    Egg("Teistvær, Solveig og klassen hennes er funnet på. Men det som skjedde med dem, skjedde med mange: På 1950- og 1960-tallet ble små skoler lagt ned, og familier flyttet fra øyer og fiskevær langs kysten. Engelsk ble ikke et fag for alle norske elever før med grunnskoleloven i 1969. Før det bestemte skolestyret i hver kommune."),
     { f: fig(1000, 480, klasserom({ navn: true, tavle: ["TODAY:", "I AM A PUPIL.", "I AM LATE."] }), "Klasserommet med navn på pultene: Kåre, Solveig, Arne, Bergljot og Odd."), t: "Room 6, with names on the desks at last." },
     Spm(["What has Solveig added after Carys's questions?", "<The names, the smell of wool and wood, the pencil, the question from the teacher and the laughter.>"], ["Which sentence replaces <I was sad>?", "<“Somebody laughed. After that I sat at the back and kept quiet …”> Nå **ser** vi at hun er lei seg."], ["What was she late for?", "<Her first English lesson. She should have started in 1964.>"]),
     "### Fem steg fra kladd til ferdig",

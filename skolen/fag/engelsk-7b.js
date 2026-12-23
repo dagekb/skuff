@@ -147,7 +147,7 @@ lesing({
   forklar: () => [
     { t: "De fleste fortellinger er bygget som et fjell: En vanlig dag, så et **problem**, så stiger spenningen til et **vendepunkt**, og til slutt løser det seg (eller ikke!).", f: bokser([["Start", "Hvem, hvor og når?", "bla"], ["Problem", "Noe går galt eller mangler.", "oransje"], ["Vendepunkt", "Alt kan skje. Hva velger personen?", "rod"], ["Slutt", "Hva er forandret?", "gronn"]]) },
     { t: "**Hvem forteller?** Står det <I>, er fortelleren selv med. Da får du bare vite det hen vet, og hen kan ta feil. Står det <he> eller <she>, ser vi personen utenfra.", f: spalter([["I …", "bla", ["<I heard a noise.>"]], ["She / he …", "gronn", ["<She heard a noise.>"]]]) },
-    { t: "Vil du forstå en person, så se på hva hen **gjør**, ikke bare hva hen sier.", f: linjer([["\"I'm not scared,\" said Leo,", ["and held on to the door", "rod", "handlingen røper ham"], "."]]) },
+    { t: "Vil du forstå en person, så se på hva hen **gjør**, ikke bare hva hen sier.", f: linjer([["\"I'm not scared,\" said Max,", ["and held on to the door", "rod", "handlingen røper ham"], "."]]) },
     { t: "**Vanlig feil:** Å tro at tema og handling er det samme. Handlingen er **hva som skjer**. Temaet er hva fortellingen egentlig **handler om**, for eksempel mot, vennskap eller savn." }
   ]
 }, tekster(`
@@ -286,12 +286,12 @@ The young man's mouth opened, but nothing came out.
 
 "Sit down," she said. "You look frozen. Milk? Sugar?"
 
-Half an hour later, Mrs Bird knew that his name was Danny, that he had lost his job, that he was good with his hands and that he had never done anything like this before. "I can see that," she said. "You came in through the only window that is always open. Everybody knows you should use the door. It isn't locked, either."
+Half an hour later, Mrs Bird knew that his name was Ricky, that he had lost his job, that he was good with his hands and that he had never done anything like this before. "I can see that," she said. "You came in through the only window that is always open. Everybody knows you should use the door. It isn't locked, either."
 
 The next morning, the neighbours saw a young man on Mrs Bird's roof. He was repairing it. "My new helper," she told them. "He just dropped in."
-? Why was Danny in the kitchen? | He wanted to steal something. | He was a friend. | He wanted to repair the roof. || Han hadde sølvkanna i hendene midt på natta. Tittelen røper det også: <burglar> er en innbruddstyv.
+? Why was Ricky in the kitchen? | He wanted to steal something. | He was a friend. | He wanted to repair the roof. || Han hadde sølvkanna i hendene midt på natta. Tittelen røper det også: <burglar> er en innbruddstyv.
 ? How did Mrs Bird react? | She offered him tea. | She screamed. | She called the police. || <If you're making tea, that one leaks. Take the blue one.>
-? What did she find out about Danny? | He had lost his job. | He was rich. | He was her neighbour's son. || <he had lost his job, that he was good with his hands>
+? What did she find out about Ricky? | He had lost his job. | He was rich. | He was her neighbour's son. || <he had lost his job, that he was good with his hands>
 ? Why is "He just dropped in" funny? | It usually means a friendly visit. | He fell from the roof. | He was very late. || <Drop in> betyr å stikke innom. Naboene vet ikke hvordan han egentlig kom inn!
 O leaks | lekker | leker | liker || Ei tekanne som lekker, er ikke god å lage te i.
 ? What does the story say about Mrs Bird? | She sees the person behind the mistake. | She is easy to fool. | She is afraid of strangers. || Hun gir ham en ny sjanse i stedet for å ringe politiet.
@@ -385,12 +385,12 @@ O puddles | sølepytter | puter | poser || Vannet som ligger igjen på gata ette
 # Who has seen the wind? (Christina Rossetti, 1872)
 Who has seen the wind?
 Neither I nor you:
-But when the leaves hang trembling,
+But when the leaves hang trembling
 The wind is passing through.
 
 Who has seen the wind?
 Neither you nor I:
-But when the trees bow down their heads,
+But when the trees bow down their heads
 The wind is passing by.
 ? Who has seen the wind, according to the poem? | nobody | only the poet | the trees || <Neither I nor you>: verken jeg eller du.
 ? How do we know that the wind is there? | We see what it does to the leaves and trees. | We can see its colour. | Somebody tells us. || Bladene skjelver, og trærne bøyer seg.
@@ -802,14 +802,14 @@ ferdighet({
 /* ---------- Bearbeide etter tilbakemelding ----------  tilbakemelding | bedre | feil | feil | hvorfor */
 const TILB = R(`
 Show, don't tell. How do we see that he is nervous?|His hands were shaking, and he dropped the key twice.|He was very, very nervous.|He was very nervous, more nervous than he had ever been.|I stedet for å **si** hvordan han har det, viser du hva han gjør.
-You use "said" in every line. Can you vary it?|"Run!" shouted Mei. "I can't," whispered Leo.|"Run!" said Mei. "I can't do it," said Leo.|"Run!" Mei. "I can't," Leo.|<Shouted> og <whispered> forteller oss også **hvordan** det blir sagt.
-The beginning is a bit slow. Start in the middle of the action!|The door slammed behind us, and the light went out.|My name is Leo, I am twelve, and I have brown hair.|This is a story about a door.|En start midt i handlingen drar leseren rett inn.
+You use "said" in every line. Can you vary it?|"Run!" shouted Mei. "I can't," whispered Max.|"Run!" said Mei. "I can't do it," said Max.|"Run!" Mei. "I can't," Max.|<Shouted> og <whispered> forteller oss også **hvordan** det blir sagt.
+The beginning is a bit slow. Start in the middle of the action!|The door slammed behind us, and the light went out.|My name is Max, I am twelve, and I have brown hair.|This is a story about a door.|En start midt i handlingen drar leseren rett inn.
 You jump between past and present. Choose one.|She opened the box and looked inside.|She opened the box and looks inside.|She opens the box and looked inside.|Hold deg til én tid når du forteller. Her er begge verbene i fortid.
 This sentence is too long. Can you split it?|We took the bus to the lake. Then we swam until it got dark.|We took the bus to the lake and we swam and it got dark and we went home and we ate and we slept.|We bus lake swam dark.|Et punktum gir leseren en pust i bakken.
 Too many short sentences. Can you join some of them?|When the rain stopped, we ran outside and jumped in the puddles.|The rain stopped. We ran. We went outside. We jumped.|The rain stopped we ran outside we jumped in the puddles it was fun.|Bruk <when> og <and> for å binde sammen. Men husk tegnene!
 I don't understand why she left. Can you explain?|She left because she had promised to call her grandmother at six.|She left. She just left.|She left, and then she was gone, and nobody ever saw her again.|Nå får vi grunnen: <because …>.
 "Nice" doesn't tell me much. Find a more precise word.|The soup was hot and spicy.|The soup was very nice.|The soup was nice, nice, nice.|<Hot and spicy> lar oss nesten smake suppa.
-Your ending comes too suddenly. What did he learn?|After that day, Omar never laughed at anyone's accent again.|And then it was over. The end.|Omar had a blue jacket.|Slutten viser hva som har forandret seg.
+Your ending comes too suddenly. What did he learn?|After that day, Bilal never laughed at anyone's accent again.|And then it was over. The end.|Bilal had a blue jacket.|Slutten viser hva som har forandret seg.
 This is a formal letter. Look at the tone.|Could you please let me know when the hall is free?|Hey, when's the hall free? We wanna play there, OK?|Tell me when the hall is free!!!|Høflig og rolig passer i et formelt brev.
 You repeat the same information twice.|The lake is deep and full of fish.|The lake is deep. It is a deep lake, and the water is deep.|The lake lake is deep.|Si det én gang, og legg heller til noe nytt.
 Who is "they"? I get confused.|The twins waved to the neighbours, and the neighbours waved back.|They waved to them, and they waved back.|They waved, and them, too.|Når to grupper er med, må du bruke navn eller substantiv.
@@ -841,7 +841,7 @@ const BE = {
   bytt: (r, n) => { const x = r.av(vindu(BYTT, n, 7)); return V(`<${x.s}>\n\nHvilket ord er mer presist enn <${x.w}> og beholder meningen?`, x.a, x.f, [{ t: `<${x.s.replace(x.w, x.a)}>` }, { t: `<${stor(x.a)}> sier det samme som <${x.w}>, men tydeligere.` }], { ...EN, hint: "Sett ordet inn i setningen. Betyr den fortsatt det samme, bare sterkere?" }); },
   finn: (r, n) => { const x = r.av(vindu(UTK, n, 7)); return { type: "merk", sp: "Du leser korrektur på et utkast. Trykk på feilen.", tekst: x.s, ...EN, losning: [{ t: `<${x.f}> → <${x.a}>. ${x.h}` }], hint: "Les én setning om gangen. Sjekk verbene først." }; },
   skriv: (r, n) => { const x = r.av(vindu(UTK, n, 7)); return TE(`Det er én feil i utkastet. Skriv det som skal stå **i stedet for** feilen.\n\n<${x.s.replace(/[[\]]/g, "")}>`, x.alle, [{ t: `<${x.f}> → <${x.a}>. ${x.h}` }], { ...EN, hint: `Feilen er i setning nummer ${tallord(x.s.slice(0, x.s.indexOf("[")).split(/[.!?] /).length)}.` }); },
-  god: (r, n) => { const l = R(`I like the way you describe the storm. Could you tell us more about how Leo feels?|It's not very good. Can you write another one?|It's good. Is it long?|Den sier hva som er bra, og foreslår **én** konkret ting.\nYour reasons are clear. Maybe you can add an example in paragraph two?|I don't like it. Why did you write about this and not about football?|Perfect! Don't change anything!|Konkret, vennlig og lett å gjøre noe med.\nThe ending surprised me! I got a bit lost in the middle, though. Who is Sam?|You should write better. Don't you agree?|It's OK, I guess. I have read better texts.|Leseren forteller hvor hen falt av. Det er nyttig for den som skriver.\nGreat title! Check the verbs in the first paragraph. Some are in the present tense.|There are lots of mistakes in this text. Find them!|Your handwriting is ugly, so I stopped reading.|Den sier akkurat **hvor** og **hva** du skal se etter.\nI could almost smell the kitchen. What if you started with that sentence?|Why did you write about a kitchen?|My text is better. Do you want to read it?|Ros + et forslag. Da får den som skriver, lyst til å fortsette.`), x = r.av(l); return V("Hvilken tilbakemelding er mest til hjelp for den som har skrevet?", x[0], [x[1], x[2]], [{ t: `<${x[0]}>` }, { t: x[3] }], { ...EN, hint: "Hvilken kan du gjøre noe med etterpå?" }); }
+  god: (r, n) => { const l = R(`I like the way you describe the storm. Could you tell us more about how Max feels?|It's not very good. Can you write another one?|It's good. Is it long?|Den sier hva som er bra, og foreslår **én** konkret ting.\nYour reasons are clear. Maybe you can add an example in paragraph two?|I don't like it. Why did you write about this and not about football?|Perfect! Don't change anything!|Konkret, vennlig og lett å gjøre noe med.\nThe ending surprised me! I got a bit lost in the middle, though. Who is Sam?|You should write better. Don't you agree?|It's OK, I guess. I have read better texts.|Leseren forteller hvor hen falt av. Det er nyttig for den som skriver.\nGreat title! Check the verbs in the first paragraph. Some are in the present tense.|There are lots of mistakes in this text. Find them!|Your handwriting is ugly, so I stopped reading.|Den sier akkurat **hvor** og **hva** du skal se etter.\nI could almost smell the kitchen. What if you started with that sentence?|Why did you write about a kitchen?|My text is better. Do you want to read it?|Ros + et forslag. Da får den som skriver, lyst til å fortsette.`), x = r.av(l); return V("Hvilken tilbakemelding er mest til hjelp for den som har skrevet?", x[0], [x[1], x[2]], [{ t: `<${x[0]}>` }, { t: x[3] }], { ...EN, hint: "Hvilken kan du gjøre noe med etterpå?" }); }
 };
 ferdighet({
   ...T7, id: "e7-bearbeid", kap: "Skrive og bli bedre", navn: "From draft to final text", ikon: "🛠️", om: "Bruk tilbakemeldinger, finn feil og velg bedre ord.",
@@ -849,7 +849,7 @@ ferdighet({
     { t: "Det første du skriver, heter et **utkast** (<a draft>). Det skal ikke være perfekt! Jobben etterpå er det som gjør teksten god.", f: bokser([["Draft", "Få ned ideene.", "gul"], ["Feedback", "Hva ser en annen?", "bla"], ["Edit", "Endre innhold, så språk.", "oransje"], ["Final text", "Les én gang til.", "gronn"]]) },
     { t: "<Show, don't tell>: Vis hva personen gjør, så skjønner leseren følelsen selv.", f: linjer([[["He was nervous.", "rod", "sier det"]], [["His hands were shaking.", "gronn", "viser det"]]]) },
     { t: "Bytt slappe ord med presise. <Very cold> blir <freezing>, og <went slowly> blir <walked> eller <crept>.", f: tab([["Slapt", "Presist"], ["<very tired>", "<exhausted>"], ["<very funny>", "<hilarious>"], ["<very hungry>", "<starving>"]]) },
-    { t: "**Gi god tilbakemelding til andre:** Si én ting som virker, still ett spørsmål, og foreslå én ting.", f: prat("Mei: I love the first line! Who is Sam? Maybe you can tell us earlier.\nLeo: Oh, right! I'll fix it.") }
+    { t: "**Gi god tilbakemelding til andre:** Si én ting som virker, still ett spørsmål, og foreslå én ting.", f: prat("Mei: I love the first line! Who is Sam? Maybe you can tell us earlier.\nMax: Oh, right! I'll fix it.") }
   ],
   oppgave: grader([[BE.tilb, BE.bytt, B.velg(RETT7), BE.finn, BE.god], [BE.tilb, BE.bytt, B.finn(RETT7), BE.finn, BE.god], [BE.tilb, BE.bytt, B.finn(RETT7), BE.skriv, BE.god], [BE.tilb, BE.skriv, B.rett(RETT7), BE.bytt], [BE.tilb, BE.skriv, B.rett(RETT7), B.flere(RETT7)]])
 });

@@ -511,7 +511,7 @@ ferdighet({
 
 /* ---------- Alle tidene ---------- */
 // person | verb (grunnform, fortid, partisipp, ing) | resten
-const TV = R(`Maya|write|wrote|written|writing|a letter\nOmar|drive|drove|driven|driving|to work\nthe children|eat|ate|eaten|eating|soup\nmy brother|take|took|taken|taking|the bus\nwe|play|played|played|playing|chess\nElla|make|made|made|making|dinner\nthe dog|chase|chased|chased|chasing|cats\nthey|sing|sang|sung|singing|in a choir\nKofi|ride|rode|ridden|riding|his bike\nmy parents|buy|bought|bought|buying|fruit\nMei|swim|swam|swum|swimming|in the lake\nNora|speak|spoke|spoken|speaking|to the teacher`).map(([p, g, f, q, i, o]) => ({ p, g, f, q, i, o, fl: /children|we|they|parents/.test(p) }));
+const TV = R(`Maya|write|wrote|written|writing|a letter\nBilal|drive|drove|driven|driving|to work\nthe children|eat|ate|eaten|eating|soup\nmy brother|take|took|taken|taking|the bus\nwe|play|played|played|playing|chess\nElla|make|made|made|making|dinner\nthe dog|chase|chased|chased|chasing|cats\nthey|sing|sang|sung|singing|in a choir\nKofi|ride|rode|ridden|riding|his bike\nmy parents|buy|bought|bought|buying|fruit\nMei|swim|swam|swum|swimming|in the lake\nNora|speak|spoke|spoken|speaking|to the teacher`).map(([p, g, f, q, i, o]) => ({ p, g, f, q, i, o, fl: /children|we|they|parents/.test(p) }));
 const TN = { p: "som regel, vanlig (presens)", ing: "akkurat nå (presens med -ing)", f: "før, ferdig (fortid)", h: "har skjedd (perfektum)", w: "framtid" };
 const tf = (x, k) => ({ p: x.fl ? x.g : /(ss|sh|ch|x|o)$/.test(x.g) ? x.g + "es" : x.g === "buy" || !/[^aeiou]y$/.test(x.g) ? x.g + "s" : x.g.slice(0, -1) + "ies", ing: `${x.fl ? "are" : "is"} ${x.i}`, f: x.f, h: `${x.fl ? "have" : "has"} ${x.q}`, w: `will ${x.g}` })[k];
 const TX = { p: ["on Fridays", "on Mondays"], ing: ["right now", "at the moment"], f: ["yesterday", "last night"], h: ["already", "every day since Monday"], w: ["tomorrow", "next week"] };
@@ -631,7 +631,7 @@ ferdighet({
     { t: "Slik hekter du to setninger sammen. Se at <she> forsvinner!", f: linjer([["I have a friend.", ["She", "rod"], "can juggle."], ["I have a friend", ["who", "gronn", "i stedet for she"], "can juggle."]]) },
     { t: "<Whose> viser hvem som **eier** noe, og <where> peker på et **sted**.", f: linjer([["the boy", ["whose", "bla", "hvis"], "dog can dance"], ["the café", ["where", "gronn", "der"], "we met"]]) },
     { t: "**Vanlig feil:** <What> betyr «hva», aldri «som».", f: feilrett([["The film what I saw was good.", "The film that I saw was good."]]) },
-    { t: "**Supertriks:** Har du glemt et ord? Forklar det! <It's a thing that you boil water in.> Da skjønner alle at du mener en kjele til tevann.", f: prat("Leo: I need a … It's a thing that you boil water in.\nMr Hill: A kettle? Here you are!") }
+    { t: "**Supertriks:** Har du glemt et ord? Forklar det! <It's a thing that you boil water in.> Da skjønner alle at du mener en kjele til tevann.", f: prat("Max: I need a … It's a thing that you boil water in.\nMr Hill: A kettle? Here you are!") }
   ],
   oppgave: grader([[B.fyll(WHO), WH.def, B.fyll(WHO), WH.sla], [B.fyll(WHO), WH.def, WH.sla, B.velg(WHO)], [B.fyll(WHO), WH.sla, WH.def, B.finn(WHO), WH.bort], [B.rett(WHO), WH.sla, B.fylle(WHO, 2), WH.bort, WH.def], [B.rett(WHO), WH.bort, B.fylle(WHO, 3), B.flere(WHO), WH.sla]])
 });
@@ -662,7 +662,7 @@ They went home.|Did they go home?|They didn't go home.
 He can swim.|Can he swim?|He can't swim.
 Mei has eaten.|Has Mei eaten?|Mei hasn't eaten.
 We will win.|Will we win?|We won't win.
-Omar likes cheese.|Does Omar like cheese?|Omar doesn't like cheese.
+Bilal likes cheese.|Does Bilal like cheese?|Bilal doesn't like cheese.
 The bus was late.|Was the bus late?|The bus wasn't late.
 You saw the film.|Did you see the film?|You didn't see the film.
 Your parents work here.|Do your parents work here?|Your parents don't work here.
@@ -784,9 +784,9 @@ ferdighet({
 
 /* ---------- Tegnsetting og direkte tale ----------  riktig | feil | feil | regel */
 const TGN = R(`
-"I'm hungry," said Leo.|"I'm hungry", said Leo.|"I'm hungry" said Leo.|I'm hungry, "said Leo."|tale1
+"I'm hungry," said Max.|"I'm hungry", said Max.|"I'm hungry" said Max.|I'm hungry, "said Max."|tale1
 "Where is my hat?" asked Mei.|"Where is my hat"? asked Mei.|"Where is my hat?", asked Mei.|"Where is my hat." asked Mei?|tale2
-Omar said, "Let's go home."|Omar said "let's go home".|Omar said: – Let's go home.|Omar said, Let's go home.|tale3
+Bilal said, "Let's go home."|Bilal said "let's go home".|Bilal said: – Let's go home.|Bilal said, Let's go home.|tale3
 "Stop!" shouted the guard.|"Stop"! shouted the guard.|"Stop!" Shouted the guard.|"Stop, shouted the guard!"|tale2
 We bought apples, bread and milk.|We bought apples bread and milk.|We bought, apples, bread and milk.|We bought apples; bread; and milk.|liste
 I live in Oslo, but I was born in India.|I live in Oslo. but I was born in India.|I live in oslo, but I was born in India.|I live in Oslo but, I was born in India.|men
@@ -805,7 +805,7 @@ My friends' house is near the school. (two friends)|My friend's house is near th
 `);
 const TGR = { tale1: "Det som blir sagt, står i anførselstegn, og kommaet kommer **inni** dem.", tale2: "Spørsmålstegn og utropstegn står **inni** anførselstegnene. <Said, asked> får liten bokstav.", tale3: "Kommer <said> først, setter du komma, og så anførselstegn og stor bokstav. På norsk kan vi bruke tankestrek, men det gjør vi ikke på engelsk.", tale4: "Når replikken deles i to, må anførselstegnene lukkes og åpnes igjen. <He> får liten bokstav.", liste: "Komma mellom tingene i en liste. Foran <and> er det valgfritt.", men: "Komma foran <but> når det kommer en ny hel setning.", stor: "Språk, land, ukedager og måneder har **stor** bokstav på engelsk. Det er annerledes enn på norsk!", apo: "Apostrofen står der bokstaver er **borte**: <do not – don't>.", its: "<Its> uten apostrof betyr «sin».", innl: "Komma etter ord som <However, Finally> og <First> når de starter setningen.", innskudd: "En ekstra opplysning midt i setningen får komma på **begge** sider.", if: "Starter setningen med <If> eller <When>, kommer komma etter den delen.", eier: "Flere eiere som slutter på s: bare apostrof." };
 const STORB = R(`on monday|on Monday|1\nin the morning|in the morning|0\nin july|in July|1\nin the summer|in the summer|0\nenglish food|English food|1\nmy cousin|my cousin|0\nuncle sam|Uncle Sam|1\na scottish song|a Scottish song|1\nthe river thames|the River Thames|1\na big city|a big city|0\nmr khan|Mr Khan|1\nour teacher|our teacher|0\nan indian restaurant|an Indian restaurant|1\nat christmas|at Christmas|1\nin spring|in spring|0\na polish car|a Polish car|1`);
-const TALE = R(`I am tired|Leo|said|.\nWhere are we going|Mei|asked|?\nWatch out|the driver|shouted|!\nI like your hat|Nora|said|.\nCan you help me|the old man|asked|?\nWe won|Kofi|shouted|!\nIt is getting late|Grandma|said|.\nWho wants cake|Omar|asked|?\nDon't touch it|Mum|shouted|!\nI have never been here before|Ella|said|.`);
+const TALE = R(`I am tired|Max|said|.\nWhere are we going|Mei|asked|?\nWatch out|the driver|shouted|!\nI like your hat|Nora|said|.\nCan you help me|the old man|asked|?\nWe won|Kofi|shouted|!\nIt is getting late|Grandma|said|.\nWho wants cake|Bilal|asked|?\nDon't touch it|Mum|shouted|!\nI have never been here before|Ella|said|.`);
 const TG = {
   velg: (r, n) => { const x = r.av(vindu(TGN, n)); return V("Hvilken setning er riktig skrevet?", x[0], n < 3 ? [x[1], x[2]] : [x[1], x[2], x[3]], [{ t: `<${x[0]}>` }, { t: e(TGR[x[4]]) }], { ...EN, hint: "Sjekk ett tegn om gangen: store bokstaver, komma, apostrof, anførselstegn." }); },
   rett: (r, n) => { const l = vindu(TGN.filter(x => !/^tale/.test(x[4]) && !/two friends/.test(x[0]) && !["liste", "innskudd"].includes(x[4])), n), x = r.av(l), f = r.av([x[1], x[2]]); return TE("Skriv setningen riktig.", x[4] === "men" ? [x[0], x[0].replace(", but", ". But"), x[0].replace(", but", " but")] : x[0], [{ t: `<${x[0]}>` }, { t: TGR[x[4]] }], { ...EN, noye: true, start: f, hint: "Se etter store bokstaver, komma og apostrofer." }); },
@@ -817,7 +817,7 @@ const TG = {
 ferdighet({
   ...T7, id: "e7-tegn", kap: "Riktig og ryddig språk", navn: "Commas, capitals and quotes", ikon: "❝", om: "Tegnsetting, store bokstaver og direkte tale.",
   forklar: () => [
-    { t: "Når noen snakker i en engelsk fortelling, bruker vi **anførselstegn**. Alle tegn som hører til replikken, står **inni**.", f: linjer([[["\"I'm hungry,\"", "bla", "replikken"], "said Leo."], [["\"Where is it?\"", "gronn", "spørsmålstegn inni"], "asked Mei."]]) },
+    { t: "Når noen snakker i en engelsk fortelling, bruker vi **anførselstegn**. Alle tegn som hører til replikken, står **inni**.", f: linjer([[["\"I'm hungry,\"", "bla", "replikken"], "said Max."], [["\"Where is it?\"", "gronn", "spørsmålstegn inni"], "asked Mei."]]) },
     { t: "Engelsk er rausere med store bokstaver enn norsk: språk, folk, ukedager og måneder skal ha det.", f: tab([["Norsk", "Engelsk"], ["på mandag", "<on Monday>"], ["i juli", "<in July>"], ["engelsk mat", "<English food>"]]) },
     { t: "Komma er en liten pause. Du trenger det i lister, foran <but> med en ny setning, og etter <First, However> og <If …>-delen.", f: linjer([["If it rains", [",", "rod"], "we'll stay at home."], ["I called him", [",", "rod"], "but he didn't answer."]]) },
     { t: "**Vanlig feil:** Ny replikk uten ny linje. Når en ny person snakker, begynner du på en ny linje.", f: arket("<\"Are you ready?\" asked Dad.>\n\n<\"Almost,\" said Ella.>") }
@@ -839,7 +839,7 @@ Aisha: I think zoos should be closed.
 You: …
 = I see what you mean, but some zoos help endangered animals. | That's wrong. You don't know anything about wild animals. | Stop it! Zoos are fun, so I'm right. || <I see what you mean, but …> viser at du har lyttet, før du sier din egen mening.
 @ Du må gå, men vil ikke være uhøflig.
-Omar: … and then we went to the lake, and then …
+Bilal: … and then we went to the lake, and then …
 You: …
 = That sounds great! I have to run, but tell me more tomorrow. | Stop talking now. I don't want to hear any more. | I'm leaving. This is boring, I'm hungry, and you never stop. || Slik avslutter du fint: Si noe hyggelig, forklar at du må gå, og nevn neste gang.
 @ Du skjønte ikke et ord vennen din brukte.
@@ -847,7 +847,7 @@ Skye: My brother is really stubborn.
 You: …
 = What does "stubborn" mean? | Really? Is he good at it? | Oh, how nice! Can I try it? || Å spørre er ikke flaut. Later du som du forstår, kan svaret ditt bli helt feil. <Stubborn> betyr sta.
 @ Dere snakker om klima.
-Leo: I don't think one person can change anything.
+Max: I don't think one person can change anything.
 You: …
 = Maybe not alone, but together we can. What do you think we could do? | I don't care about it. Can we talk about football? | You're wrong. Why do you always say things like that? || Si din mening, gi en grunn, og spør tilbake.
 @ Vennen din forteller noe trist.
@@ -898,13 +898,13 @@ Reporter: When did you start cycling?
 Rider: When I was six. My sister taught me.
 Reporter: And what is your next goal?
 Rider: Right now, my goal is to sleep for ten hours.
-@ Omar har glemt en avtale.
+@ Bilal har glemt en avtale.
 Mei: Where were you yesterday? We waited for an hour!
-Omar: Oh no, I completely forgot. I'm so sorry.
+Bilal: Oh no, I completely forgot. I'm so sorry.
 Mei: You could at least have sent a message.
-Omar: You're right. Can I make it up to you?
+Bilal: You're right. Can I make it up to you?
 Mei: Well, you could buy me an ice cream.
-Omar: Deal! Tomorrow after school?
+Bilal: Deal! Tomorrow after school?
 @ Du ringer til et museum.
 Museum: City Museum, good morning. How can I help you?
 Caller: Good morning. I'd like to bring my class next week. Is that possible?
@@ -962,14 +962,14 @@ ferdighet({
 });
 
 /* ---------- Tilpasse språket til mottakeren ----------  uformelt | nøytralt eller formelt | norsk */
-const FORM = R(`Hi!|Good morning.|hilsen\nSee ya!|Goodbye.|avskjed\nThanks a lot!|Thank you very much.|takk\nWhat's up?|How are you?|spørre hvordan det går\nCheers, Omar|Yours sincerely, Omar Khan|slutt på en melding\nHey Ben,|Dear Mr Hill,|start på en melding\nCan you help me?|Could you please help me?|be om hjelp\nSorry!|I apologise for this.|unnskyldning\nI wanna know …|I would like to know …|si at du vil vite noe\nNo problem!|You're welcome.|svare på takk\nkids|children|barn\nawesome|excellent|kjempebra\nI can't come.|Unfortunately, I am unable to come.|si at du ikke kan\nGimme a sec.|Please wait a moment.|be noen vente\nWrite back soon!|I look forward to hearing from you.|be om svar`);
+const FORM = R(`Hi!|Good morning.|hilsen\nSee ya!|Goodbye.|avskjed\nThanks a lot!|Thank you very much.|takk\nWhat's up?|How are you?|spørre hvordan det går\nCheers, Bilal|Yours sincerely, Bilal Khan|slutt på en melding\nHey Ben,|Dear Mr Hill,|start på en melding\nCan you help me?|Could you please help me?|be om hjelp\nSorry!|I apologise for this.|unnskyldning\nI wanna know …|I would like to know …|si at du vil vite noe\nNo problem!|You're welcome.|svare på takk\nkids|children|barn\nawesome|excellent|kjempebra\nI can't come.|Unfortunately, I am unable to come.|si at du ikke kan\nGimme a sec.|Please wait a moment.|be noen vente\nWrite back soon!|I look forward to hearing from you.|be om svar`);
 const MOTT = R(`
 Du skriver til en hotellsjef for å få tilbake en genser du glemte.|Dear Sir or Madam, I left a blue jumper in room 12 last weekend. Could you please look for it?|Hey! Room 12 here. I left my jumper. Can u send it???|My jumper is blue, and I like it very much. It was a gift from my grandma, and I miss it every day.|Hotellsjefen kjenner deg ikke. Vær høflig, og ta med det sjefen trenger å vite: hva, hvor og når.
-Du sender melding til bestevennen din om kino.|Hey! Wanna see a film tonight? Starts at 7.|Dear Mr Omar Khan, I am writing to invite you to the cinema.|To whom it may concern: There is a film.|Til en venn kan du være kort og uformell. Et formelt brev ville virket rart.
+Du sender melding til bestevennen din om kino.|Hey! Wanna see a film tonight? Starts at 7.|Dear Mr Bilal Khan, I am writing to invite you to the cinema.|To whom it may concern: There is a film.|Til en venn kan du være kort og uformell. Et formelt brev ville virket rart.
 Du skriver til en forfatter du liker.|Dear Ms Evans, I have just finished your book, and I loved the ending. May I ask you two questions?|Yo! Ur book was ok. Can u answer me?|Dear Ms Evans, Your book has 212 pages and a green cover. It is written in English. That was all.|Vær høflig, fortell hva du likte, og si hvorfor du skriver.
 Du skriver takkekort til tanten din i Skottland.|Dear Auntie Fiona, Thanks for the lovely scarf! I wear it every day. Love, Ella|Dear Sir or Madam, I have received one scarf. Yours faithfully, Ella Berg|Scarf ok. Bye.|Til familie er du varm og personlig: <Love, Ella>.
 Du søker om å få hjelpe til på et dyresenter.|I am twelve, and I would like to help on Saturdays. I have looked after my neighbour's dog for two years.|I want to pet dogs. When can I come?|Dogs are the best animals in the world!!! Big dogs, small dogs, brown dogs: I love them all, every day.|Fortell hvem du er, hva du kan, og hva du ønsker.
-Du legger igjen en lapp til familien på kjøkkenet.|Gone to Leo's. Back at 6. Love, Mei|Dear family, I am writing to inform you that I have left the house.|I was here, but now I am not here.|En lapp skal være kort. Hvor er du, og når kommer du?
+Du legger igjen en lapp til familien på kjøkkenet.|Gone to Max's. Back at 6. Love, Mei|Dear family, I am writing to inform you that I have left the house.|I was here, but now I am not here.|En lapp skal være kort. Hvor er du, og når kommer du?
 Du skal klage på et spill som ikke virker.|I bought this game on 3 May, but it stops after five minutes. I would like a refund, please.|This game is rubbish, and so are you!|I like games. My favourite is chess.|Du får lettere hjelp når du er saklig og sier hva du vil: <a refund> er å få pengene tilbake.
 Du skriver til rektoren for å foreslå noe.|Dear Ms Hill, I am writing on behalf of class 7B. We would like to suggest a book swap in the library.|Hi! Book swap. Good idea, right?|Hey Ms Hill! The library is boring, lol. We want a book swap. Can u fix it before Friday? Thx! 7B|Si hvem du skriver for, og hva du foreslår. <On behalf of> betyr «på vegne av».
 Du svarer en fremmed som har rettet på engelsken din på nettet.|Thanks for the help! I'm still learning.|Mind your own business!!!|Your English is bad, too. Who asked you, anyway?|Rolig og vennlig er alltid lurt på nettet. Mange lærer engelsk, akkurat som du.
@@ -986,7 +986,7 @@ const MO = {
   velg: (r, n) => { const x = r.av(vindu(MOTT, n, 7)); return V(`${x[0]} Hva passer best?`, x[1], [x[2], x[3]], x[4], { ...EN, hint: "Hvem skal lese det? Kjenner dere hverandre? Hva trenger leseren å vite?" }); },
   om: (r, n) => { const x = r.av(vindu(FORM, n)); return V(`Du skriver til en du ikke kjenner. Hva passer i stedet for dette?\n\n<${x[0]}>`, x[1], uformL(r, x), [{ t: `Det gjelder å ${x[2].replace(/^hilsen$/, "hilse").replace(/^avskjed$/, "si ha det").replace(/^takk$/, "takke").replace(/^start på en melding$/, "begynne en melding").replace(/^slutt på en melding$/, "avslutte en melding").replace(/^unnskyldning$/, "be om unnskyldning").replace(/^barn$/, "snakke om barn").replace(/^kjempebra$/, "si at noe er kjempebra")}: <${x[1]}>` }], { ...EN, hint: "Den må bety det samme, men være litt mer høflig." }); },
   kort: (r, n) => { const l = r.trekk(TEGNK, 4); return PA("Forkortelser på nett. Koble dem til betydningen.", l.map(x => [`<${x[0]}>`, T1(x[1])]), l.map(x => ({ t: `<${x[0]}> = <${x[1].split(": ")[0]}> (${x[1].split(": ")[1]})` })), { hint: "Bokstavene er de første i hvert ord. Slike forkortelser hører hjemme i meldinger til venner, ikke i e-poster til voksne du ikke kjenner." }); },
-  feil: (r, n) => { const l = R(`Dear Mr Hill, | I am writing to ask about the school trip. | Can u tell me when we leave? | Yours sincerely, Nora Lie|2|Bruk hele ord: <Can you …> eller <Could you …>.\nDear Ms Khan, | Thank you for the interview last week. | It was awesome lol. | I look forward to hearing from you.|2|<Awesome lol> er for uformelt her. Skriv heller <I enjoyed it very much>.\nHey dude, | I would like to apologise for the broken window. | It was an accident, and I will pay for it. | Yours sincerely, Omar Khan|0|<Hey dude> passer ikke til resten. Skriv <Dear Mr Lund,>.\nDear Sir or Madam, | We would like to visit your farm in May. | Could you tell me what it costs? | Bye bye, kisses, Leo|3|Til en du ikke kjenner, avslutter du med <Yours faithfully> eller <Best regards>.\nDear Dr Evans, | I have read your article about whales. | Gimme more info. | Best regards, Mei Chen|2|<Gimme> er veldig uformelt. Skriv <Could you please send me more information?>\nHi Grandma! | Thank you for the lovely book. | I hereby confirm that I have started reading it. | Lots of love, Ella|2|<I hereby confirm> er kjempeformelt. Til bestemor skriver du <I've started reading it already!>`).map(x => ({ b: x.slice(0, 4).map(y => y.trim()), i: +x[4], h: x[5] })), x = r.av(l); return { type: "merk", sp: "Én del passer ikke med tonen i resten av teksten. Hvilken?", biter: x.b, svar: [x.i], ...EN, losning: x.h, hint: "Er teksten formell eller uformell? Finn delen som ikke passer inn." }; }
+  feil: (r, n) => { const l = R(`Dear Mr Hill, | I am writing to ask about the school trip. | Can u tell me when we leave? | Yours sincerely, Nora Lie|2|Bruk hele ord: <Can you …> eller <Could you …>.\nDear Ms Khan, | Thank you for the interview last week. | It was awesome lol. | I look forward to hearing from you.|2|<Awesome lol> er for uformelt her. Skriv heller <I enjoyed it very much>.\nHey dude, | I would like to apologise for the broken window. | It was an accident, and I will pay for it. | Yours sincerely, Bilal Khan|0|<Hey dude> passer ikke til resten. Skriv <Dear Mr Lund,>.\nDear Sir or Madam, | We would like to visit your farm in May. | Could you tell me what it costs? | Bye bye, kisses, Max|3|Til en du ikke kjenner, avslutter du med <Yours faithfully> eller <Best regards>.\nDear Dr Evans, | I have read your article about whales. | Gimme more info. | Best regards, Mei Chen|2|<Gimme> er veldig uformelt. Skriv <Could you please send me more information?>\nHi Grandma! | Thank you for the lovely book. | I hereby confirm that I have started reading it. | Lots of love, Ella|2|<I hereby confirm> er kjempeformelt. Til bestemor skriver du <I've started reading it already!>`).map(x => ({ b: x.slice(0, 4).map(y => y.trim()), i: +x[4], h: x[5] })), x = r.av(l); return { type: "merk", sp: "Én del passer ikke med tonen i resten av teksten. Hvilken?", biter: x.b, svar: [x.i], ...EN, losning: x.h, hint: "Er teksten formell eller uformell? Finn delen som ikke passer inn." }; }
 };
 const T1 = s => { const [a, b] = s.split(": "); return e(`<${a}> (${b})`); };
 ferdighet({

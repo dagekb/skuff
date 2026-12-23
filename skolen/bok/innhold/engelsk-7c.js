@@ -51,7 +51,7 @@ BOKER["engelsk-7"].mer = [...(BOKER["engelsk-7"].mer || []), () => {
     "### Norsk bytter plass, engelsk gjør det ikke\n\nPå norsk skal verbet stå på plass nummer to. Begynner vi med tiden, må subjektet derfor hoppe bak verbet: *I går **kom båten***. På engelsk blir subjektet stående foran verbet uansett hva du begynner med: <Yesterday **the boat came**.>",
     { f: byttes() },
     "Resten av rekkefølgen er lett å huske: **hvem, gjør, hva, hvor, når**. <We found a map in the cupboard today.> Stedet kommer altså før tiden.",
-    "### Tre typer setninger\n\n- **Utsagn** starter med subjektet: <She can swim.>\n- **Spørsmål** starter med hjelpeverbet: <Can she swim? Where is he going?>\n- **Oppfordring** starter med verbet: <Swim faster! Don't open it!>\n\nHar setningen ikke noe hjelpeverb, låner du <**do, does**> eller <**did**>. Da tar det lille ordet på seg tiden, og hovedverbet går tilbake til grunnform: <She went home. **Did** she **go** home?>",
+    "### Tre typer setninger\n\n- **Utsagn** har subjektet foran verbet: <She can swim. Yesterday she swam.>\n- **Spørsmål** starter med hjelpeverbet: <Can she swim? Where is he going?>\n- **Oppfordring** starter med verbet: <Swim faster! Don't open it!>\n\nHar setningen ikke noe hjelpeverb, låner du <**do, does**> eller <**did**>. Da tar det lille ordet på seg tiden, og hovedverbet går tilbake til grunnform: <She went home. **Did** she **go** home?>",
     "### Spørsmål inni en setning\n\nNår spørsmålet blir pakket inn i en annen setning, slutter det å være et ordentlig spørsmål. Da skal ordene stå som i et utsagn:",
     { tab: [["Spørsmål", "Inni en setning"], ["<Where **is it**?>", "<Do you know where **it is**?>"], ["<What **does she want**?>", "<I don't know what **she wants**.>"], ["<When **did they leave**?>", "<Can you tell me when **they left**?>"], ["<Is it true?>", "<I wonder **if** it is true.>"]], t: "Ingen hjelp av <do, does> eller <did>, og ingen snuing." },
     Bug("<Yesterday came the boat. Now have we five books. Where lives she? Do you know what is this? He gave a map us.>", "<Yesterday **the boat came**. Now **we have** five books. Where **does she live**? Do you know what **this is**? He gave **us a map**.>"),
@@ -114,9 +114,9 @@ BOKER["engelsk-7"].mer = [...(BOKER["engelsk-7"].mer || []), () => {
   ] },
 
   { navn: "Let's eat, Moth!", ferd: ["e7-tegn"], km: "KM13360", antall: [1, 1, 1, 1, 1], inn: [
-    "Søndag 7. februar skrev Lachie en melding til Vetle. Han skrev fort, for hestene ventet, og han brydde seg ikke om tegnsetting. Det burde han ha gjort.",
-    { f: chat([["lachie", "i think i know who did it vetle"]], { tittel: "Sunday 7 February, 07.12" }), t: "Eight words, no comma, one big misunderstanding." },
-    Les("One small comma", "<The Sixth Door>, del 10. Søndag 7. februar.", `Vetle read the message three times. *I think I know who did it: Vetle.* So Lachie thought so, too.
+    "Rett etter møtet skrev Lachie en melding til Vetle. Hos ham var det søndag morgen, og i Harstad var det fortsatt lørdag kveld. Han skrev fort, for hestene ventet, og han brydde seg ikke om tegnsetting. Det burde han ha gjort.",
+    { f: chat([["lachie", "i think i know who did it vetle"]], { tittel: "Sunday 7 February, 07.12 in Australia" }), t: "Eight words, no comma, one big misunderstanding." },
+    Les("One small comma", "<The Sixth Door>, del 10. Natt til søndag 7. februar.", `Vetle read the message three times. *I think I know who did it: Vetle.* So Lachie thought so, too.
 
       He put the phone face down on the table and didn't answer.
 
