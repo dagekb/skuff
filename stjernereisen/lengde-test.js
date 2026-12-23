@@ -3,7 +3,7 @@
      node stjernereisen/lengde-test.js lesing-9 9b …   alle ferdighetene i disse filene
    Rundt 20–35 % er som det skal være. Gjør gale svar lengre og mer fristende, eller det riktige kortere. Tall og formler kan stå. */
 const fs = require("fs"), path = require("path"), vm = require("vm"); global.window = global;
-const les = f => vm.runInThisContext(fs.readFileSync(path.join(__dirname, f), "utf8"), { filename: f }); ["js/kjerne.js", "js/figurer.js", "js/typer.js"].forEach(les);
+const les = f => vm.runInThisContext(fs.readFileSync(path.join(__dirname, f), "utf8"), { filename: f }); ["js/kjerne.js", "js/figurer.js", "js/kart.js", "fag/kart.js", "js/typer.js"].forEach(les);
 const { FERDIGHETER, tilfeldig } = vm.runInThisContext("({FERDIGHETER,tilfeldig})"), arg = process.argv.slice(2).map(a => a.replace(/\.js$/, "")), GRENSE = .45;
 const filer = fs.readdirSync(path.join(__dirname, "fag")).filter(f => f.endsWith(".js")), ren = x => String(x).replace(/\{en:|\}|\*|\$/g, "");
 let over = 0;

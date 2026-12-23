@@ -3,7 +3,7 @@
      node stjernereisen/lag-indeks.js            lager filen
      node stjernereisen/lag-indeks.js --sjekk    sier fra hvis den er for gammel */
 const fs = require("fs"), path = require("path"), vm = require("vm"), crypto = require("crypto"), her = f => path.join(__dirname, f), last = f => vm.runInThisContext(fs.readFileSync(her(f), "utf8"), { filename: f });
-["js/kjerne.js", "js/figurer.js", "js/tegninger.js", "js/typer.js", "plan/maal.js", "js/plan.js"].forEach(last);
+["js/kjerne.js", "js/figurer.js", "js/kart.js", "js/tegninger.js", "js/typer.js", "plan/maal.js", "js/plan.js"].forEach(last);
 const filer = {}, fra = {};
 for (const f of fs.readdirSync(her("fag")).filter(f => f.endsWith(".js")).sort()) { const n = f.slice(0, -3), for0 = FERDIGHETER.length; last("fag/" + f); filer[n] = crypto.createHash("sha1").update(fs.readFileSync(her("fag/" + f))).digest("hex").slice(0, 8); FERDIGHETER.slice(for0).forEach(x => { fra[x.id] = n; }); }
 for (const f of fs.readdirSync(her("plan")).filter(f => f.endsWith(".js") && !["maal.js", "indeks.js"].includes(f))) last("plan/" + f);

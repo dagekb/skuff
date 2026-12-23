@@ -1,15 +1,15 @@
 # Slik lages innholdet i Stjernereisen
 
 Innholdet ligger i `fag/<fag>-<trinn>.js` (for eksempel `fag/matte-5.js`), og planen for trinnet i `plan/<fag>-<trinn>.js`. Fagene er
-matte, lesing, skriving og engelsk. En fil er bare en rekke kall på `ferdighet({...})`, inni `{ … }`
+matte, lesing, skriving, engelsk og samfunnsfag (`samfunn`). En fil er bare en rekke kall på `ferdighet({...})`, inni `{ … }`
 så hjelpefunksjonene i filen ikke kolliderer med andre filer. Alt må virke uten nettleser (ingen `document`/`window`).
 
 ```js
 {
 const ferdig = 1;           // egne hjelpere og ordlister er greit her inne
 ferdighet({
-  id: "m2-ganging-5",       // unik og FAST: endres den, mister barnet stjernene. m/l/s/e + trinn + navn, små bokstaver
-  fag: "matte",             // "matte" | "lesing" | "skriving" | "engelsk"
+  id: "m2-ganging-5",       // unik og FAST: endres den, mister barnet stjernene. m/l/s/e/sf + trinn + navn, små bokstaver
+  fag: "matte",             // "matte" | "lesing" | "skriving" | "engelsk" | "samfunn"
   trinn: 3,                 // 0 førskole, 1–10, 11 = VG1, 12 = VG2, 13 = VG3
   kap: "Gangetabellen",     // kapittel. Ferdigheter med samme kapittel samles
   navn: "Femgangen", ikon: "5·", om: "Tell med fem og finn svaret.",   // ikon: emoji eller høyst 4 tegn
@@ -54,7 +54,7 @@ Felles felt: `sp` (spørsmålet, må være med), `fig` (figur over svaret), `lyd
 |---|---|
 | `valg` | `svar` + `feil: [1–5]` (stokkes), eller `valg: [fast rekkefølge]` + `svar`. Et valg kan være `{f: svg, t: tekst}` |
 | `flervalg` | `riktige: []`, `feil: []` (velg alle som passer) |
-| `tall` | `svar`: tall, `[teller, nevner]` eller `[hel, teller, nevner]`. `enhet`, `foran`, `tol` (tillatt avvik, bruk ved avrunding), `forkortet: true` |
+| `tall` | `svar`: tall, `[teller, nevner]` eller `[hel, teller, nevner]`. `enhet`, `foran`, `tol` (tillatt avvik, bruk ved avrunding), `forkortet: true`, `aar: true` når svaret er et årstall (vises 1814, ikke 1 814) |
 | `tekst` | `svar`: ord/setning eller liste med godtatte. `noye: true` når store bokstaver og tegn teller. `start`: feil tekst som skal rettes. `tegn: ["é"]` ekstra taster |
 | `haand` | `ord` (1–9 bokstaver/sifre, skrives med finger eller Apple Pencil). `spor: true` følger strekene |
 | `bygg` | `svar: [biter i rekkefølge]`, `ekstra: []`, `skille: " "` for ord til setning (standard ""), `ogsaa: ["annen riktig rekkefølge"]` (mellomrom betyr ingenting), `tomt: "teksten før noe er valgt"` |
@@ -63,13 +63,14 @@ Felles felt: `sp` (spørsmålet, må være med), `fig` (figur over svaret), `lyd
 | `sorter` | `kurver: [2–4 navn]`, `ting: [[tekst, kurvnummer], …]` 3–10 |
 | `fyll` | `tekst: "Jeg [har|hadde|ha] en [hund]."` Første er riktig, resten er feil. Bare ett alternativ: eleven skriver selv. Finnes det flere riktige svar da, settes `godta: [["I am"], [], …]`, én liste per hull |
 | `merk` | `tekst: "Den [store] hunden løp [fort]."` (trykk på ordene i klammer), eller `biter: [setninger]` + `svar: [nummer fra 0]`, `mono: true` for kodelinjer. `godta: ["ord"]`: ord som ikke er med i fasiten, men som ikke regnes som feil |
-| `tallinje` | `fra`, `til`, `steg` (streker), `vis` (avstanden mellom strekene som får tall, for eksempel 10), `snapp` (hvor nøyaktig), `svar`, `tol` |
+| `tallinje` | `fra`, `til`, `steg` (streker), `vis` (avstanden mellom strekene som får tall, for eksempel 10), `snapp` (hvor nøyaktig), `svar`, `tol`, `fmt: aar` når tallene er årstall |
 | `plott` | `x: [fra, til]`, `y: [fra, til]`, `svar: [[x, y], …]` eller `paa: x => 2 * x + 1` med `antall`. `linje: true`, `graf: {f: […]}` |
 | `uttrykk` | `svar: "2x+3"` (alt som er matematisk likt, godtas), `vars: "x"`, `form: "faktorisert"/"utvidet"/"enkel"`, `foran: "$f'(x)=$"`, `konstant: true` (+ C) |
 | `losninger` | `svar: ["2", "-3"]` (uttrykk; tom liste = ingen løsning), `navn: "x"`, `tol` |
 | `klokke` | `svar: [time, minutt]`, `steg: 5` |
 | `brokfarg` | `svar: [teller, nevner]`, `deler` (antall ruter i figuren), `form: "sirkel"/"rekt"` |
 | `penger` | `svar: kroner`, `mynter: [1, 5, 10, 20, 50, 100, 200, 500]` |
+| `kart` | trykk på kartet: `kart: "europa"`, `svar: "FR"` eller `["NO", "SE"]` (alle skal trykkes på), eller et sted: `punkt: [["Oslo", 59.9, 10.7], …]` (3–8, uten navn på kartet) + `svar: "Oslo"`. Ellers som `F.kart`: `utsnitt`, `rundt`, `farg`, `navn`, `elver`, `tekst`, `linje` |
 | `fri` | `sjekk: [2–5 ting å se etter]`, `eksempel`: et godt svar, `min`: antall ord (eksempelet må ha minst like mange), `start` |
 
 Lesetekster: `return { passasje: { tittel, tekst, fig }, deler: [oppgave, oppgave, …] }`. Avsnitt skilles med tom linje. 3–5 spørsmål per tekst. Er teksten på et annet språk, settes `sprak: "en"`, `"sv"`, `"da"` eller `"se"` i `passasje`: bare norsk og engelsk kan leses høyt.
@@ -83,6 +84,19 @@ F.oppstilling F.brok F.klokke F.penger F.vekt F.soyler F.sektor F.graf F.tabell 
 eller egne med `F.svg(bredde, høyde, innhold)` og `F.tx F.linje F.bue F.smil`. `F.steg(["2x+3=11", ["2x=8", "trekk fra 3"], "x=4"])` viser en
 utregning linje for linje. Linjene i `F.steg` er formler: vanlig tekst må stå i `\\text{…}`, eller som den lille forklaringen ved siden av. Animasjon: `A.inn A.ut A.vis A.flytt A.puls A.rist A.voks A.snu A.tegn A.rekke` (sekunder: d = når, v = hvor lenge).
 Farger: `rod bla gronn oransje lilla rosa gul turkis graa brun ink`. Bruk bare disse navnene: et ukjent navn blir svart, og testen sier fra. I en forklaring står figuren over teksten, men under når teksten slutter med kolon. En figur i spørsmålet må aldri røpe svaret (husk alt-teksten og `navn`).
+
+## Samfunnsfag: kart, flagg, tidslinjer og kilder (`js/kart.js`)
+Kartdataene ligger i `fag/kart.js` (laget av `lag-kart.js`, ikke rør den) og lastes av seg selv.
+- `LAND.FR` = { k, navn, hovedstad, del (verdensdel), naboer: ["BE", …], tvil, delikat }, `LANDLISTE` = alle selvstendige land (`tvil`: verdensdelen er delt, ikke
+  spør om den. `delikat`: ikke spør om hovedstaden). `FYLKER["46"]` = { k, navn, senter }. `flaggland()` = kodene som har flagg. Kodene er ISO (NO, SE, GB, US, DE …).
+- `F.kart(navn, {farg, navn, merk, punkt, linje, utsnitt, rundt, elver, fjell, plater, tekst, alt})`. Kartene: `verden europa norden afrika asia midtosten
+  nordamerika mellomamerika soramerika oseania norge` (fylkene). `farg: { FR: "bla" }` eller `["FR", "DE"]`, `navn: ["FR"]` eller `true`, `merk: "FR"` (blinker), `punkt: [STED("Bergen")]`
+  eller `[[tekst, bredde, lengde, farge, "v"/"h"]]`, `linje: [{ p: [[bredde, lengde], …], farge, stiplet, pil: false, navn }]`, `tekst: [["Nordsjøen", 56.5, 3]]`, `utsnitt: [sør, vest, nord, øst]` eller `rundt: "BE"`,
+  `elver: ["Donau"]` (se `KARTET.elver`), `fjell: ["Alpene"]` (se `FJELLKJEDER`), `plater: true`. `kartLand("europa")` = kodene som kan spørres om på kartet. `STEDENE` har plassen til ca. 90 byer og steder.
+- `F.flagg("NO", {b: 120})`, også `"SAPMI"`, `"EU"`. Som svar: `valg: [{ f: F.flagg("SE") }, …]`. Bruk aldri flagg-emojier: de vises som bokstaver på Windows.
+- `F.tidslinje([[1814, "Grunnloven"], …], { perioder: [[793, 1066, "Vikingtiden"]], skjul: [1814] })` (år før Kristus er negative, høyst fem korte hendelser), `F.flyt(["Tørke", "Sult"], { ring })` for årsak
+  og virkning, `F.kilde("teksten", { slag: "dagbok" | "brev" | "avis" | "nett" | "plakat" | "lov" | "intervju" | "reklame" | "post", tittel, hvem, naar, adresse })`, `F.pyramide([["0–14", 5, 5], …])` og
+  `F.utvikling([[1900, 2.2], [1950, 3.3]], { enhet })`. `aar(-500)` gir «500 f.Kr.». Årstall settes rett inn i teksten, aldri med `tall()` (den gir 1 814).
 
 ## Prøving
 `node stjernereisen/test.js matte-5` lager 200 oppgaver av hver ferdighet og sjekker dem. `--vis <id>` skriver ut eksempler. Testen finner

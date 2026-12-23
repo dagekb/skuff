@@ -13,7 +13,7 @@
    });
    På videregående er det én plan per kurs: plan("matte", 12, { kurs: "R1", navn: "R1", sett: ["matte-R1"], … }) i plan/matte-12-r1.js. Øver et kapittel på noe som
    også er i et annet kurs, står begge i kapitlet: { navn: "Derivasjon", kurs: "R1 S1", … }. En ferdighet står bare i én av planene.
-   «kurs» brukes bare på videregående, der elevene har ulike fag: 1P 1T 2P R1 S1 R2 S2. Planen bestemmer trinn, kapittel og rekkefølge. Ferdigheten kan ligge i hvilken som helst fil i fag/. Tom streng betyr «ikke et
+   «kurs» brukes bare på videregående, der elevene har ulike fag: 1P 1T 2P R1 S1 R2 S2 i matte, og Geografi og Samfunnskunnskap (VG1) i samfunnsfag. Planen bestemmer trinn, kapittel og rekkefølge. Ferdigheten kan ligge i hvilken som helst fil i fag/. Tom streng betyr «ikke et
    mål på dette trinnet, men fint å kunne».
 
    De fem vanskelighetsgradene: hver ferdighet har fem oppdrag med like mange oppgaver, ett per nivå n i oppgave(n, r).
@@ -58,7 +58,7 @@ function lesIndeks(I) {
 function hentFil(n) {
   return HENTET[n] || (HENTET[n] = new Promise((ok, nei) => { const s = document.createElement("script"); s.src = `fag/${n}.js?v=${FILER[n]}`; s.onload = () => ok(); s.onerror = () => { delete HENTET[n]; s.remove(); nei(new Error("Får ikke hentet " + n)); }; document.head.append(s); }));
 }
-const filerFor = l => [...new Set([].concat(l).filter(Boolean).flatMap(f => [f.fil, ...(f.krever || []).flatMap(k => Object.keys(FILER).filter(n => new RegExp("^" + k + "(\\D|$)").test(n)))]))].filter(n => FILER[n]);
+const filerFor = l => [...new Set([].concat(l).filter(Boolean).flatMap(f => [...(f.fag === "samfunn" ? ["kart"] : []), f.fil, ...(f.krever || []).flatMap(k => Object.keys(FILER).filter(n => new RegExp("^" + k + "(\\D|$)").test(n)))]))].filter(n => FILER[n]);
 const hentFor = l => Promise.all(filerFor(l).map(hentFil));
 const erHentet = f => !!f.oppgave;
 if (typeof window === "undefined") Object.assign(globalThis, { GRADER, PER_OPPDRAG, PLAN, plan, brukPlanene, MAAL });

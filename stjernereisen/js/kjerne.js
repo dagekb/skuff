@@ -10,9 +10,10 @@ const FAG = {
   lesing:   { id: "lesing",   navn: "Lesing",   farge: "#ff7a59", lys: "#ffe1d8", ikon: "📖" },
   skriving: { id: "skriving", navn: "Skriving", farge: "#1fb5a8", lys: "#d3f3ef", ikon: "✏️" },
   matte:    { id: "matte",    navn: "Matte",    farge: "#6b5cff", lys: "#e4e0ff", ikon: "🔢" },
-  engelsk:  { id: "engelsk",  navn: "Engelsk",  farge: "#e0408a", lys: "#ffdcec", ikon: "💬" }
+  engelsk:  { id: "engelsk",  navn: "Engelsk",  farge: "#e0408a", lys: "#ffdcec", ikon: "💬" },
+  samfunn:  { id: "samfunn",  navn: "Samfunnsfag", farge: "#e0a100", lys: "#fbefcc", ikon: "🌍" }
 };
-const FAGLISTE = ["lesing", "skriving", "matte", "engelsk"];   // nye fag legges til SIST: rekkefølgen brukes i lagret fremgang
+const FAGLISTE = ["lesing", "skriving", "matte", "engelsk", "samfunn"];   // nye fag legges til SIST: rekkefølgen brukes i lagret fremgang
 
 // Ett trinn på skolen er én planet. Fargene brukes til å tegne planeten, [hav, land, sky/ring].
 const TRINN = [

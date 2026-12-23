@@ -59,10 +59,11 @@ const LINJE = d => `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" 
 const KNT = k => STIL === "ren" ? { lyd: LINJE('<path d="M4 9v6h4l5 4V5L8 9zM16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/>'), bok: LINJE('<path d="M12 6c-2-1.500-5-2-8-2v14c3 0 6 .5 8 2 2-1.500 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/>'), hint: LINJE('<path d="M9 18h6M10 21h4M8.500 14.500a6 6 0 1 1 7 0c-.8.700-1 1.500-1 1.500h-5s-.2-.8-1-1.500z"/>') }[k] : { lyd: "🔊", bok: "📘", hint: "💡" }[k];
 
 /* ---------- Kurs på videregående ---------- */
-const KURS = { 11: ["1P", "1T"], 12: ["2P", "R1", "S1"], 13: ["R2", "S2"] };
-const kursValg = (fag, t) => fag === "matte" && KURS[t] && omraadeAlle(fag, t).some(f => f.kurs) ? KURS[t] : [];
+const KURS = { matte: { 11: ["1P", "1T"], 12: ["2P", "R1", "S1"], 13: ["R2", "S2"] }, samfunn: { 11: ["Geografi", "Samfunnskunnskap"] } };
+const kursene = (fag, t) => (KURS[fag] || {})[t] || [], kursNavn = (fag, t) => (fag === "matte" ? "kurs" : "kurs-" + fag) + t;   // hva valget heter i S.innst
+const kursValg = (fag, t) => omraadeAlle(fag, t).some(f => f.kurs) ? kursene(fag, t) : [];
 const omraadeAlle = (fag, t) => FERDIGHETER.filter(f => f.fag === fag && f.trinn === t);
-kursFor = (fag, t) => fag === "matte" && KURS[t] && S && KURS[t].includes(S.innst["kurs" + t]) ? S.innst["kurs" + t] : "";
+kursFor = (fag, t) => S && kursene(fag, t).includes(S.innst[kursNavn(fag, t)]) ? S.innst[kursNavn(fag, t)] : "";
 const nk2 = (fag, t) => fag + "-" + t + (kursFor(fag, t) ? "-" + kursFor(fag, t) : "");
 
 /* ---------- Fremgang ---------- */
