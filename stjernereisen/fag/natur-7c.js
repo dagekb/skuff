@@ -539,4 +539,225 @@ lag({
   V: { Q: 3.6 },
   X: [[2.6, 1, 5, tiltQ], [1.8, 1, 5, truQ], [2, 1, 5, ruteQ], [1.6, 1, 5, dataQ(D7M)]]
 });
+
+/* ============================== TILTAK I NORDOMRÅDENE ============================== */
+/* Saker: grad # art # problem # tiltak # galt|galt|galt # hvorfor */
+const NORD7 = R(`1 # hvalrossen på Svalbard # Den ble jaktet på til det nesten ikke var noen igjen. # Frede den # Mate den med fisk fra båter|Flytte den til fastlandet|Male isen hvit # Hvalrossen ble fredet i 1952. I 2018 telte forskerne over 5000 (MOSJ). Vern virker, men det tar tid.
+1 # isbjørnen # Folk forstyrrer den når den hviler og jakter. # Holde god avstand # Legge ut mat til den|Lage bål nær hiet|Kjøre etter den med snøscooter # På Svalbard er det forbudt å oppsøke isbjørn. Et dyr som må flykte, taper energi det trenger.
+2 # torsken i Barentshavet # Mange land og båter vil fiske den. # Bli enige om hvor mye som kan fiskes hvert år # La hver båt ta så mye den vil|Fiske bare de største, for de har flest egg|Stenge hele havet for alltid # Norge og Russland har blitt enige om en grense hvert år siden 1970-tallet. Den største torsken er viktig, for den legger flest egg.
+2 # fjellreven # Bestandene er små og ligger langt fra hverandre. # Avle opp rever og slippe dem ut # Flytte alle til samme fjell|Vente til de finner hverandre|Så gress på fjellet # Mellom 2006 og 2025 ble over 500 fjellrever satt ut i Norge. Nå finnes det rundt 300 voksne (Miljødirektoratet, 2025).
+2 # krykkja, en måke som hekker i bratte fjell # Den slår seg ned på vinduskarmene i byene i nord. # Bygge egne hyller til den # Fjerne eggene hvert år|Spyle husene med vann daglig|Skremme den med ballonger # Krykkja er sterkt truet. I flere byer i nord har folk bygd egne krykkjehoteller, så fuglene og menneskene kan bo tett.
+3 # reinen # Regn på snø gir et islokk over laven. # Ha flere vinterbeiter å velge mellom # Hogge hull i all isen med øks|Slippe reinen løs i byene|Bruke bare ett stort beite # Når ett sted er låst av is, må flokken kunne flytte. Derfor betyr det mye at beiteområdene ikke blir delt opp.
+3 # sjøfuglene # Garn og liner fanger fugler som dykker etter fisk. # Bruke garn som fuglene lettere ser # Fiske bare om natta med lys på|Sette flere garn i sjøen|Fôre fuglene med garnrester # Små endringer i redskap kan redde mange fugler, uten at fiskerne mister fangsten.
+4 # laksen i Tana # Det kommer altfor få voksne laks tilbake fra havet. # Fiske mindre til bestanden øker igjen # Fiske mer mens det finnes noe igjen|Stenge elva for båter for alltid|Bytte ut laksen med en annen art # Laksefisket i Tana har vært stengt hvert år siden 2021 (regjeringen, 2026). For samene langs elva er fisket også språk, mat og kunnskap. Derfor er det viktig at de er med når det skal åpnes igjen.
+4 # vågehvalen og fisken i samme område # Forskerne er ikke sikre på hvor mye hvalen spiser. # Undersøke mer før kvoten blir satt # Velge det svaret som passer best|Slutte å forske på hval|Doble kvoten med en gang # Er vi usikre, bør vi være forsiktige. Det kalles å være **føre var**.
+5 # vindkraft i et reinbeiteområde # Landet trenger ren strøm, og reineierne trenger beiteland. # Kartlegge og snakke sammen før noe blir bestemt # Bygge først og undersøke etterpå|La være å tenke på reinen i det hele tatt|Spørre bare dem som bor lengst unna # Reineiere vet hvor flokken går om våren og i dårlig vær. Den kunnskapen finnes ikke alltid på kartet.
+5 # isbjørnen # Isen den jakter på, smelter tidligere hvert år. # Kutte utslipp i alle land # Flytte bjørnen til Finnmark|Lage kunstig is med fryseskap|Gi den tran om sommeren # Fredning stopper jakten, men ikke varmen. Den største trusselen kan ikke løses der bjørnen bor.`).map(([n, a, p, svar, galt, los]) => ({ n: +n, a, p, svar, galt: D(galt), los }));
+const nordQ = (r, n) => { const x = r.av(NORD7.filter(y => Math.abs(y.n - n) < 2)); return { type: "valg", sp: `**${stor1(x.a)}:** ${x.p}\n\nHvilket tiltak passer best?`, svar: x.svar, feil: x.galt, losning: x.los, hint: "Hva er det som faktisk er galt? Løsningen må treffe det." }; };
+/* Hvem vet hva: grad # person # hva de vet mest om */
+const KUNN = R(`1 # reineieren # hvor snøen er trygg, og hvor reinen finner mat
+1 # fiskeren # når torsken kommer inn i fjorden
+2 # sjøfuglforskeren # hvor mange fugler som hekker i fjellet hvert år
+2 # den eldre i bygda # hvor tidlig isen la seg for femti år siden
+3 # satellitten # hvor mye av havet som er dekket av is
+3 # genforskeren # om to laksebestander er i slekt
+3 # jegeren på Grønland # hvor selen kommer opp for å puste
+4 # målestasjonen # temperaturen hver time gjennom tretti år
+4 # vokteren på Vega # hvilke steiner ærfuglen velger å ruge bak
+5 # datamodellen # hvordan isen kan bli om femti år`).map(([n, h, v]) => ({ n: +n, h, v }));
+const TRAD7 = ["reineieren", "fiskeren", "den eldre i bygda", "jegeren på Grønland", "vokteren på Vega"];
+const kunnQ = (r, n) => { const l = KUNN.filter(x => Math.abs(x.n - n) < 2), x = r.av(l); if (r.sjanse(.4)) { const t = r.trekk(KUNN, 5), k = ["Tradisjonell kunnskap", "Målinger og forskning"], s = t.map(y => [stor1(y.h), TRAD7.includes(y.h) ? 0 : 1]); if (new Set(s.map(y => y[1])).size > 1) return { type: "sorter", sp: "Hvor kommer kunnskapen fra?", kurver: k, ting: s, losning: t.map(y => `${stor1(y.h)} vet ${y.v}.`).join("\n") + "\nBegge deler er verdifulle, og sammen gir de et mye bedre bilde.", hint: "Er det lært av å leve der, eller av å måle?" }; } const f = r.trekk(KUNN.filter(y => y !== x), 3); return { type: "valg", sp: `Hvem vet mest om **${x.v}**?`, svar: stor1(x.h), feil: f.map(y => stor1(y.h)), losning: `${stor1(x.h)} vet ${x.v}. Ulike mennesker og målere ser ulike ting. Setter vi det sammen, blir valgene bedre.`, hint: "Hvem bruker mest tid på akkurat det?" }; };
+/* Sant fra tall om nord */
+const D7N = [
+  { n: [1, 5], hva: "Hvalrossen på Svalbard ble fredet i 1952. Da var det bare noen få igjen. Forskerne teller dem fra fly (MOSJ, Norsk Polarinstitutt).", x: ["År", ""], y: ["Hvalrosser", ""], xs: [2006, 2012, 2018], ys: [2629, 3886, 5503], vis: "soyler", ut: false, q: `1 # Hva har skjedd med hvalrossene? # De har blitt mange flere # De er nesten borte igjen|Antallet er helt likt|De har flyttet til Finnmark # Søylen for 2018 er over dobbelt så høy som den for 2006.
+2 # Hvorfor tok det så lang tid etter fredningen? # Hvalrossen får få unger # Hvalrossen flytter om vinteren|Hvalrossen glemte at den var fredet|Forskerne telte feil i femti år # En hunn får som oftest én unge omtrent hvert tredje år. Da vokser bestanden sakte.
+4 # Noen sier: «Da kan vi begynne å jakte igjen.» Hva må vi vite før vi kan mene noe om det? # Om bestanden tåler det # Om hvalrossen smaker godt|Hvor mye en hvalrosstann er verdt|Hvem som eide båtene i 1952 # Mindre is og mer båttrafikk kan også påvirke hvalrossen. Tallene er et godt utgangspunkt, men de avgjør ikke alene.
+5 # Forskerne teller fra fly og bruker tall for hvor mange som er i vannet. Hvorfor trengs det? # Noen ligger under vann og blir ikke sett # Hvalrossene er redde for båter|Det er morsommere med tall|Flyet teller altfor mange # Da blir svaret et anslag. Derfor oppgir forskere også hvor usikkert tallet er.` },
+  { n: [2, 5], hva: "Havisen i Arktis er minst i september. Tallene er fra satellitter (NSIDC og NASA, 2026).", x: ["År", ""], y: ["Havis", "millioner km²"], xs: [2012, 2020, 2024, 2025, 2026], ys: [3.4, 3.8, 4.3, 4.6, 4.6], vis: "linje", ut: false, regn: false, q: `2 # Når var det minst is? # i 2012 # i 2020|i 2024|i 2026 # 2012 er rekorden for minst is siden målingene startet i 1978.
+3 # Betyr tallene at isen er i ferd med å komme tilbake? # Nei, fem år er for få til å si det # Ja, for tallet går opp hvert år|Ja, for 2026 er høyere enn 2012|Nei, for isen er borte allerede # Året 2012 var uvanlig lavt. Alle somrene siden 2007 er blant de tjue med minst is. For å se en trend må vi se på mange tiår.
+4 # Hvorfor er dette et problem for isbjørnen? # Den jakter på sel fra isen # Den drikker havvann og trenger det kaldt|Den kan ikke svømme i åpent vann|Den bor på isen hele året uten å spise # Mindre is betyr kortere jaktsesong. Isbjørnen kan svømme langt, men den fanger selen ved hullene i isen.
+5 # Hva er det beste argumentet for å måle isen hvert år i stedet for hvert tiende? # Da ser vi både utviklingen og de rare årene # Da får satellitten mer å gjøre|Da blir isen vant til å bli målt|Da kan vi gjette resten # Med få målinger kan ett spesielt år lure oss. Det var akkurat det som skjedde med 2012 og 2020 her.` }
+];
+Object.assign(FIG, {
+  fjellN: () => F.bilde("fjell", { utforsk: true }), reinB: () => F.bilde("reindrift", { utforsk: true }), nordkjede: () => F.naeringskjede(["planteplankton", "krill", "torsk", "sel", "isbjorn"]),
+  tiltN: () => F.flyt(["Hva vet vi? Hva sier de som bor der?", "Hva vil vi oppnå?", "Velg tiltak sammen", "Gjennomfør", "Tell og lytt på nytt"], { farger: ["bla", "gronn", "oransje", "lilla", "turkis"], ring: true }), hvalr: () => F.soyler([["2006", 2629], ["2012", 3886], ["2018", 5503]], { over: true })
+});
+lag({
+  id: "nf7-nordomraadet", kap: "Livet på jorda", navn: "Ta vare på naturen i nord", ikon: "🐻‍❄️", om: "Tiltak som virker, og kunnskap fra dem som bor der.",
+  forklar: () => [
+    { t: "I 1952 var det nesten ingen hvalrosser igjen på Svalbard. De ble **fredet**. I 2018 telte forskerne over 5000. Vern kan altså virke, men det tar tiår (tall fra MOSJ, Norsk Polarinstitutt).", f: FIG.hvalr() },
+    { t: "Nordområdene er landet og havet lengst nord, fra Finnmark til Nordpolen. Artene her er bygd for kulde. Mange lever lenge og får få unger, så det tar tid før en bestand kommer seg igjen. Trykk og bli kjent med fjellet.", f: FIG.fjellN() },
+    { t: "Et tiltak som løser ett problem, kan være helt feil for et annet. **Fredning** stopper jakt. **Kvoter** passer på fisken. **Verneområder** redder leveområder. Men ingen av dem stopper varmere klima. Det må alle landene gjøre sammen." },
+    { t: "I havet henger alt sammen. Under isen og i iskanten vokser små alger, **planteplankton**. Får de mindre is, merkes det hele veien opp til selen og isbjørnen. Derfor nytter det lite å verne bare én art.", f: FIG.nordkjede() },
+    { t: "Hvem vet hvor snøen er trygg? **Samene** har drevet med rein, fiske og jakt i nord i uminnelige tider. Kunnskapen heter **árbediehtu** på nordsamisk, og den er i bruk hver dag. Trykk på årstidene i reindriften.", f: FIG.reinB() },
+    { t: "Etter regn på snø kan laven ligge under is. Da må flokken flytte til et annet beite, og det krever at det **finnes** et annet beite. Slik kunnskap sier noe om hvor veier, kraftlinjer og hytter kan ligge. Derfor skal samene bli spurt før det bestemmes noe i områdene de bruker." },
+    { t: "Torsken i Barentshavet blir forvaltet av Norge og Russland sammen. Forskerne regner ut hvor mye fisk det er, og landene blir enige om hvor mye som kan fiskes. Slike avtaler er vanskelige, særlig når landene er uenige om andre ting." },
+    { t: "Et godt tiltak begynner med kunnskap fra alle som har den, og slutter med å måle på nytt.\n\n**Husk:** finn årsaken, spør dem som lever der, gjør noe som treffer, og følg med. Natur og mennesker i nord hører sammen.", f: FIG.tiltN() }
+  ],
+  Q: `1 # Hvor er **nordområdene**? # landet og havet lengst nord # bare Nordpolen uten land|alt land nord for Oslo|havet rundt Sørpolen # Finnmark, Svalbard, Barentshavet og Grønland hører med.
+1 # Hvorfor ble hvalrossen nesten borte? # Folk jaktet på den # Isen ble for kald|Den flyttet til Afrika|Den sluttet å spise skjell # Tennene og spekket var verdt mye. Den ble fredet i 1952.
+1 # Hva betyr det at et dyr er **fredet**? # Det er forbudt å jakte på det # Det blir passet på av dyrleger|Det er tamt og kan klappes|Det må bo i en park # Fredning er en regel som beskytter arten der den lever.
+1 # Hva er **tradisjonell kunnskap**? # det folk har lært gjennom generasjoner # det som står i den nyeste læreboka|det barn finner på når de leker|det alle mennesker vet om alt # Kunnskapen er i bruk i dag, og den forandrer seg når forholdene gjør det.
+2 # Hvorfor er det lurt å ha **få unger** når kulden er hard? # Hver unge får mer hjelp # Da slipper de å være sammen|Da vokser bestanden fortere|Da blir det flere rovdyr # Mange dyr i nord får få unger og passer godt på dem. Baksiden er at bestanden bruker lang tid på å komme seg igjen.
+2 # Hvor mye av kunnskapen om isen får vi fra satellitter? # Hvor stort område isen dekker # Hvor hard isen er å gå på|Hvor gammel hver isbjørn er|Hvilken smak isen har # Satellitten ser utbredelsen, men ikke alt. De som ferdes der, vet mer om hvordan isen er å gå på.
+2 # Hva kan skje når det regner på snøen om vinteren? # Laven blir låst under is # Laven vokser raskere under isen|Snøen blir mykere å grave i|Reinen får mer vann å drikke # Islokket gjør at reinen ikke får gravd seg ned. På nordsamisk er **goavvi** et år med svært dårlige beiter.
+3 # Hvorfor er det mange land som må bli enige om havet i nord? # Fisken svømmer på tvers av grensene # Havet tilhører ingen i det hele tatt|Bare store land kan bruke havet|Fisken følger flagget på båten # Er det ett land som fisker for mye, går det ut over alle. Derfor lager landene avtaler om kvoter.
+3 # Hvorfor er **åtte** årstider nyttig i reindriften? # De forteller når reinen trenger noe nytt # De gjør året lengre enn tolv måneder|De brukes bare i gamle fortellinger|De gjør at reinen får mer pels # Hver tid har sitt: kalving, flytting, merking og vinterbeite. Kalenderen er laget for arbeidet.
+3 # Kongekrabben kom til norskekysten etter at russiske forskere satte den ut på 1960-tallet. Hva er en **god og en dårlig** side? # Den gir inntekt, men spiser mye av bunnlivet # Den er pen, men tar opp mye plass i havet|Den er lett å fange, men har for mange bein|Den er god mat, men kan ikke leve lenge # I øst fiskes den med kvote. Vest for en grense er det fritt fiske, så den ikke skal spre seg lenger.
+3 # Hvorfor hjelper det å bygge **krykkjehoteller**? # Fuglene får reirplass uten å forstyrre folk # Fuglene betaler for å bo der|Turistene kan sove sammen med fuglene|Fuglene slutter å spise fisk # Krykkja er sterkt truet, og i byene er det færre rovdyr. En hylle på et stille sted løser to problemer på en gang.
+4 # Hva er **føre var**? # Å være forsiktig når vi ikke vet nok # Å gjøre noe raskt før andre rekker det|Å vente til alt er helt sikkert|Å gjøre det samme som året før # Er skaden stor og vanskelig å rette opp, er det klokt å være forsiktig fra starten.
+4 # En kommune i nord vil verne et fjell. Hvem bør være med i samtalen? # De som bruker fjellet i dag # Bare forskerne|Bare de som bor i Oslo|Bare de som er mot vern # Reineiere, jegere, turgåere og forskere kjenner hver sin del. Slike valg får ofte bedre støtte når folk er med.
+4 # Kartet viser ingen hytter i området, men reineieren sier at det er viktig. Hva kan kartet mangle? # Hvor flokken går i dårlig vær # Hvor høyt fjellet er|Hva fjellet heter på tysk|Hvilken farge steinen har # Kart viser det som er tegnet inn. Kunnskap om flytting, vær og beite må ofte hentes hos dem som er der.
+4 # Hva er en **kvote**? # hvor mye det er lov å fiske # hvor stor fisken må være|hvem som eier en båt|når på dagen fisket skjer # Kvoten blir satt etter at forskerne har regnet ut hvor stor bestanden er.
+5 # Hvorfor er det ikke nok å verne **ett** område for å redde en art som trekker? # Den trenger trygge steder langs hele ruta # Den kan bare fly i én retning|Den liker best områder som ikke er vernet|Vernet gjelder ikke for fugler # Mange gjess og vadere hekker i nord og overvintrer i sør. Går ett stoppested tapt, merkes det på bestanden.
+5 # Fjellreven får mat og ble avlet opp i årevis, og nå er den flere. Hva er et godt spørsmål til slutt? # Klarer den seg uten hjelp etterpå? # Kan vi avle opp en i stua hjemme?|Hvorfor er den hvit om vinteren?|Skal den få navn når den er stor? # Et tiltak er best når målet er at arten til slutt klarer seg selv.
+5 # Reindriften, laksefisket og forskerne er uenige om et vassdrag. Hva er den beste måten å løse det på? # Møtes og legge fram det hver av dem vet # Stemme uten å snakke sammen|La den som roper høyest, få viljen sin|Bestemme noe tilfeldig så alle blir like misfornøyde # Uenighet betyr ikke at noen tar feil. Ofte kan løsningen bli bedre når kunnskapen legges sammen.`,
+  P: `1 # Hvalrossen på Svalbard er blitt flere etter fredningen. # Fredning hjelper aldri.
+1 # Tradisjonell kunnskap er i bruk i dag. # Tradisjonell kunnskap er bare gamle fortellinger.
+2 # Ett tiltak passer ikke for alle problemer. # Fredning løser alle problemer for en art.
+2 # Kvoter skal sikre at det finnes fisk neste år også. # Kvoter finnes for å gi mer fisk til alle.
+3 # Reineiere kan vite ting som ikke står på kartet. # Alt som er viktig, står allerede på kartet.
+3 # Noen problemer må løses av mange land sammen. # Hvert land kan løse alle problemene i nord alene.
+4 # Når vi er usikre og skaden kan bli stor, bør vi være forsiktige. # Når vi er usikre, bør vi gjøre det vi har lyst til.
+5 # Et tiltak må følges opp med nye målinger. # Etter et tiltak er saken ferdig.`,
+  B: `1 # fredning # regel som gjør at en art ikke kan jaktes på
+1 # bestand # alle av en art på ett sted
+2 # kvote # grense for hvor mye som kan fiskes eller felles
+2 # reindrift # å leve av og med rein
+3 # árbediehtu # samisk ord for kunnskap arvet gjennom generasjoner
+3 # leveområde # stedet der en art har mat og plass
+3 # goavvi # år med svært dårlige beiter
+4 # føre var # å være forsiktig når vi vet for lite
+4 # forvaltning # å styre hvordan naturen brukes og vernes
+5 # verneområde # sted med egne regler for hva folk kan gjøre`,
+  K: `1 # Slik kom hvalrossen tilbake på Svalbard. # Folk jaktet på hvalrossen|Det ble nesten ingen igjen|Den ble fredet i 1952|Bestanden vokste sakte # Vernet kom i siste liten.
+2 # Slik bestemmes hvor mye torsk som kan fiskes. # Forskere er ute på havet og teller|De regner ut hvor stor bestanden er|Norge og Russland møtes|De blir enige om en kvote # Kunnskapen må komme før avgjørelsen.
+3 # Reineieren får melding om regn på snø. Hva skjer? # Det regner på snøen|Vannet fryser til is|Reinen får ikke gravd fram laven|Flokken må flyttes til et annet beite # Derfor betyr det mye å ha flere vinterbeiter.
+4 # Et samfunn i nord vil verne en fjord. Sett det i rekkefølge. # Forskere og folk i bygda deler det de vet|De blir enige om hva de vil oppnå|De velger tiltak|De teller på nytt etter noen år # Begge kunnskapene trengs fra starten.`,
+  Y: `1 # Hvalrossen ble [fredet|matet|flyttet] i 1952. Nå er det [mange flere|ingen] av dem.
+2 # Tradisjonell kunnskap er [i bruk i dag|borte for lenge siden]. Reindriften har [åtte|fire|tolv] årstider.
+3 # Regn på snø gir et [islokk|sandlag] over laven. Da må reinen ha [flere beiter|mer vann] å velge mellom.
+4 # Fredning stopper [jakt|varme], men ikke [klimaendringer|jakt]. Derfor må landene [samarbeide|vente].`,
+  S: [{ n: [1, 5], sp: "Er dette et tiltak for naturen i nord, eller en trussel mot den?", k: ["Tiltak", "Trussel"], hint: "Gjør det situasjonen bedre eller verre for artene?", t: `0 # Frede en art som er truet
+0 # Bli enige om en fiskekvote
+0 # Sette opp hyller til krykkja
+0 # Avle opp og slippe ut fjellrev
+0 # La reineiere være med og bestemme
+0 # Telle bestanden hvert femte år
+1 # Regn som fryser på snøen
+1 # Havis som smelter tidligere
+1 # Jakt uten grenser
+1 # Fremmede arter i fjorden
+1 # Miljøgift som kommer med havstrømmene
+1 # Beiteområder som deles opp av veier` }],
+  I: [{ b: "reindrift", n: [2, 5], sp: "Reindriften følger året.", d: `2 # vinter # vinteren # er tiden da reinen graver fram lav under snøen
+3 # var # våren # er tiden da kalvene blir født
+3 # sommer # sommeren # er tiden da reinen beiter på fjellet og ved kysten` }, { b: "fjell", n: [1, 4], sp: "Livet på fjellet i nord.", d: `1 # rype # rypa # blir hvit om vinteren
+2 # reinlav # reinlaven # er vintermat for reinen
+2 # fjellrev # fjellreven # er truet og har fått hjelp med avl og fôring` }],
+  V: { Q: 3.6 },
+  X: [[2.6, 1, 5, nordQ], [2, 1, 5, kunnQ], [1.8, 1, 5, dataQ(D7N)]]
+});
+
+/* ============================== TRADISJONELL KUNNSKAP OG VITENSKAP ============================== */
+/* Bidrag: grad # hvem # hva de visste # hva forskningen fikk ut av det # galt|galt|galt */
+const BID = R(`1 # folk i mange land # at te av barken på piletreet dempet feber # Et stoff i barken førte til smertestillende tabletter # Forskerne fant ut at også trær kan få feber om vinteren|Barken blir brukt til å lage papir til medisinesker|Piletrær ble forbudt i alle hager og parker
+1 # båtbyggere langs norskekysten # hvordan man lager lette båter av planker som ligger over hverandre # Forskere kan bygge kopier av vikingskip # Forskerne fant ut at tunge båter ikke kan flyte|Alle store skip i dag er laget av tre på samme måte|Ingen har lov til å bygge slike båter lenger
+2 # inuittene i Canada # hva som hendte med to skip som forsvant for 180 år siden # Skipene ble funnet på havbunnen # Skipene ble bygd på nytt og seilte hjem til England|Fortellingene viste at skipene aldri hadde fantes|Forskerne fant et kart i en flaske på stranda
+2 # reineiere i Sápmi # hvordan ulike lag av snø og is ser ut og kjennes ut # Forskere lærer ordene og bruker dem om snø # Forskerne laget en helt ny type snø til reinen|Snøen ble delt i bare to typer, hvit og grå|Reineierne sluttet å snakke om snø
+3 # folk i Andesfjellene # at barken på et bestemt tre hjalp mot feberanfall # Barken ga oss kinin mot malaria # Barken ble brukt til å brygge en ny slags kaffe|Malaria ble borte fra hele verden på ett år|Treet ble flyttet til Norge og plantet i byene
+3 # inuittene i det nordlige Canada # hvordan man kler seg og reiser i sterk kulde # Roald Amundsen klarte turen til Sørpolen # Amundsen lærte dem å gå på ski over isen|De fant Nordpolen sammen med Amundsen|Amundsen fant ut at bomullsklær er varmest
+3 # sjøfolk på øyene i Stillehavet # hvordan bølger, stjerner og fugler viser vei over havet # Vi forstår hvordan folk fant fram til øyene # Forskerne laget et kompass av kokosnøtter|Vi vet nå at øyene ble funnet ved flaks|Bølgene blir i dag styrt av satellitter
+4 # urfolk i Australia # hvordan små branner i den kjølige årstiden kan hindre de store # Brannvesen flere steder lærer metoden # All skog i Australia er blitt gjort om til åker|All slags brenning er nå forbudt i hele landet|Forskerne fant ut at skogen der ikke kan brenne
+4 # bønder i Mellom-Amerika # at mais, bønner og gresskar vokser godt sammen # Forskere ser hvordan plantene hjelper hverandre # Forskerne laget én ny plante av alle de tre slagene|Bønder over hele verden dyrker nå bare én av dem|Forskerne fant ut at mais bare vokser i tørr sand
+5 # vokterne på Vega # hvor og hvordan ærfuglen vil ha det når den ruger # Forskere og voktere passer på fuglene sammen # Ærfuglene er flyttet til trygge hus inne i byene|Forskerne lar roboter bygge alle husene til fuglene|Ærfuglen er blitt et vanlig husdyr på gårdene
+5 # tørrfiskarbeidere i Lofoten # når vær og vind er riktig for å henge opp fisken # Forskere kan måle hva klimaet gjør med tørkingen # Forskerne har funnet ut at fisk ikke kan tørke ute|Fisken blir nå tørket i store mikrobølgeovner i byen|Værmeldingene i Lofoten blir ikke lenger laget av meteorologer`).map(([n, hvem, hva, res, galt]) => ({ n: +n, hvem, hva, res, galt: D(galt) }));
+const bidQ = (r, n) => { const l = BID.filter(x => Math.abs(x.n - n) < 2), x = r.av(l), v = r.des(0, 1, 2); if (v < .5) return { type: "valg", sp: `**${stor1(x.hvem)}** visste ${x.hva}. Hva har det ført til?`, svar: x.res, feil: x.galt, losning: `${stor1(x.hvem)}: ${x.hva}. ${pkt(x.res)}`, hint: "Hvordan kan det folk visste, komme til nytte for andre?" }; if (v < .75) { const f = r.trekk(BID.filter(y => y !== x), 3); return { type: "valg", sp: `Hvem visste ${x.hva}?`, svar: stor1(x.hvem), feil: f.map(y => stor1(y.hvem)), losning: `${stor1(x.hvem)}. ${pkt(x.res)}`, hint: "Hvor i verden er dette viktig i hverdagen?" }; } const t = r.trekk(l, Math.min(3, l.length)); return { type: "par", sp: "Hvem visste hva?", par: t.map(y => [stor1(y.hvem), y.hva]), losning: t.map(y => `${stor1(y.hvem)}: ${y.hva}.`).join("\n"), hint: "Tenk på hvor de bor, og hva de trenger der." }; };
+/* Samiske stedsnavn: første ledd + siste ledd */
+const LEDD1 = [["Stuora", "stor"], ["Guhkes", "lang"], ["Čáhppes", "svart"], ["Guolle", "fisk"], ["Rukses", "rød"]], LEDD2 = [["jávri", "vann"], ["johka", "elv"], ["várri", "fjell"], ["vággi", "dal"], ["jeaggi", "myr"], ["njárga", "nes"], ["vuotna", "fjord"], ["suolu", "øy"]];
+const navnQ = (r, n) => { const b = r.av(LEDD2.slice(0, n < 3 ? 5 : 8)), a = r.av(LEDD1.filter(x => x[0] === "Guolle" ? ["jávri", "johka", "vuotna"].includes(b[0]) : true)), ord = a[0] + b[0]; if (r.sjanse(.5)) return { type: "valg", sp: `Tenk deg at du ser navnet **${ord}** på et kart i nord. Hva slags sted er det?`, fig: F.tabell([["Nordsamisk", "Norsk"], ...LEDD2.slice(0, n < 3 ? 5 : 8).map(x => [`…${x[0]}`, x[1]])]), svar: stor1(b[1]), feil: r.trekk(LEDD2.filter(x => x !== b), 3).map(x => stor1(x[1])), losning: `Endelsen **${b[0]}** betyr ${b[1]}. Første delen, *${a[0]}*, betyr «${a[1]}». Samiske stedsnavn beskriver ofte landskapet.`, hint: "Se på slutten av ordet." }; const feil = LEDD1.filter(x => x !== a && !(x[0] === "Guolle" && !["jávri", "johka", "vuotna"].includes(b[0]))).slice(0, 3); return { type: "valg", sp: `*${b[0].replace(/^./, c => c.toUpperCase())}* betyr ${b[1]}. Hva forteller navnet **${ord}** mer?`, fig: F.tabell([["Første del", "Betyr"], ...LEDD1.map(x => [x[0] + "…", x[1]])]), svar: `At det er «${a[1]}»${a[1] === "fisk" ? " der" : ""}`, feil: feil.map(x => `At det er «${x[1]}»${x[1] === "fisk" ? " der" : ""}`), losning: `*${a[0]}* betyr «${a[1]}». Navnet er en liten beskrivelse som er lett å huske og fortelle videre.`, hint: "Slå opp den første delen i tabellen." }; };
+/* Teste et værtegn: treff, og hva det betyr */
+const TEGNV = [["Rød himmel om kvelden gir fint vær", "det ble fint vær"], ["Lave svaler gir regn", "det kom regn"], ["Ring rundt månen gir uvær", "det ble uvær"], ["Kuene legger seg før regn", "det kom regn"]];
+const tegnQ = (r, n) => { const [t, hva] = r.av(TEGNV), dager = r.av([10, 20, 20, 25, 50]), treff = Math.round(dager * r.des(.35, .9, 2)), p = treff / dager * 100, v = r.sjanse(.5); if (v || n < 3) return { type: "tall", sp: `Klassen testet værtegnet «${t}» i ${dager} dager. I **${treff}** av dem stemte det at ${hva}.\n\nHvor mange prosent er det?`, svar: +p.toFixed(1), enhet: "%", losning: `$${treff}:${dager}\\cdot 100=${tall(+p.toFixed(1))}$ prosent. ${p >= 60 ? "Det er mer enn halvparten. Kanskje har tegnet en forklaring. De bør teste flere dager for å være sikre." : p <= 45 ? "Det er omtrent som gjetning. Tegnet hjelper ikke mye." : "Det er rundt halvparten. Fra dette kan vi ikke si om tegnet virker."}`, hint: `Del ${treff} på ${dager}, og gang med 100.` }; const best = r.sjanse(.5); return { type: "valg", sp: `Klassen testet «${t}» i ${dager} dager. Det stemte ${treff} ganger. Hva er den ærligste konklusjonen?`, svar: "Tegnet stemmer noen ganger, men vi trenger flere dager", feil: ["Tegnet er sant, for folk har sagt det i flere hundre år", "Tegnet er bare tull, for det bommet minst én gang", "Tegnet virker bare for dem som tror på det"], losning: `Noe som er gammelt, er verken riktig eller galt av den grunn. Det må testes. Noen værtegn har en forklaring: ${/svaler/.test(t) ? "Insektene svever lavere når lufta er fuktig, og svalene følger etter." : /måne/.test(t) ? "Ringen kommer av iskrystaller i høye skyer, som ofte kommer før et lavtrykk." : /kvelden/.test(t) ? "Fint vær med høytrykk kommer ofte fra vest hos oss, og da er kveldshimmelen rød." : "Ingen har funnet noen sikker forklaring på akkurat det tegnet."}`, hint: "Hvem har mest rett: den gamle boka, eller målingene?" }; };
+/* Fra erfaring til kunnskap: rekkefølge og tørking */
+const D7R = [
+  { n: [1, 5], hva: "Å tørke mat har holdt folk i live om vinteren i tusenvis av år. Klassen hang eplebiter til tørk ved vinduet og veide dem hver dag.", x: ["Dag", ""], y: ["Masse", "g"], xs: ["0", "1", "2", "3", "4"], ys: [100, 58, 34, 22, 18], sl: 1, vis: "linje", q: `2 # Hva forsvant fra eplebitene? # vann # sukker|farge|skall # Vannet fordampet ut i lufta. Smaken og sukkeret ble igjen, og derfor blir tørket frukt søt.
+3 # Hvorfor holder tørket mat seg så lenge? # Bakterier og sopp trenger vann for å vokse # Tørking gjør maten giftig for bakterier|Tørr mat er alltid iskald inni|Maten er for hard til at de får tak # Uten vann stopper de opp. Det samme gjelder tørrfisk, spekemat og rugmel.
+4 # Massen gikk ned mye de første dagene, og så nesten ikke. Hvorfor? # Det var mest vann å miste i starten # Eplene ble varmere og varmere til slutt|Vekta virket bare de første dagene|Vinden blåste sterkere den første dagen # Når det er lite vann igjen, går fordampingen saktere.
+5 # Folk hang fisken ute når det var kaldt og tørt. Hvorfor ikke om sommeren? # Da kunne den råtne før den tørket # Da var fisken for tung til å henges opp|Da blåste det for mye til å henge noe|Da hadde ingen tid til å tørke fisk # Varme og fukt gir bakteriene fest før tørkingen er ferdig. Årstiden var en del av oppskriften.` }
+];
+Object.assign(FIG, {
+  kjedeT: () => F.flyt(["Folk ser noe mange ganger", "De forteller det videre", "Noen undersøker og måler", "Vi forstår **hvorfor** det virker"], { farger: ["gronn", "gronn", "bla", "lilla"] }),
+  tors: () => rad([[F.emoji("🐟"), "tørrfisk"], [F.emoji("🧶"), "ull"], [F.emoji("⛵"), "klinkbåt"]], 80), navnT: () => F.tabell([["Nordsamisk", "Norsk"], ["jávri", "vann"], ["johka", "elv"], ["várri", "fjell"], ["vággi", "dal"], ["jeaggi", "myr"]]),
+  torvtak: () => F.svg(320, 190, `<path d="M30 110L160 40L290 110Z" fill="${fv("gronn")}" opacity=".85"/><path d="M46 118H274V172H46Z" fill="${fv("oransje")}" opacity=".55"/><path d="M30 110H290V122H30Z" fill="${fv("brun")}"/><path d="M132 172V134H170V172Z" fill="${fv("brun")}"/>` + F.tx(160, 98, "torv: holder på varmen", { s: 13 }) + F.linje(250, 92, 264, 56, { b: 2.5 }) + F.tx(262, 48, "never: vanntett", { s: 13 }) + F.tx(100, 152, "lafta tømmer", { s: 13 }), { alt: "Et hus med torvtak, bjørkenever under og tømmervegger" })
+});
+lag({
+  id: "nf7-tradisjon", kap: "Livet på jorda", navn: "Kunnskap gjennom generasjoner", ikon: "🧭", om: "Hvordan det folk har lært av naturen, har gjort vitenskapen bedre.",
+  forklar: () => [
+    { t: "I 1845 seilte to engelske skip nordover for å finne en vei gjennom isen i Canada. De forsvant. I over 150 år lette folk etter dem. Inuittene hadde hele tiden fortalt hva som hendte og hvor. Da letemannskapene **hørte ordentlig etter**, fant de vrakene i 2014 og 2016.", f: rad([[F.emoji("🚢"), "forsvant etter 1845"], [F.emoji("🗣️"), "fortalt videre"], [F.emoji("🗺️"), "funnet 2014 og 2016"]], 100) },
+    { t: "**Tradisjonell kunnskap** er det folk har lært av å leve i et område og gitt videre i generasjoner. Den ligger i ferdigheter, ord, historier og steder. Den er ikke gammeldags. Den endrer seg når forholdene gjør det.", f: FIG.kjedeT() },
+    { t: "Slik kunnskap har gitt oss medisiner. I uminnelige tider drakk folk te av pilebark mot feber. Rundt 1830 fant kjemikerne stoffet i barken, og det ble starten på smertestillende tabletter. Ikke prøv dette selv. Naturstoffer kan være farlige i feil dose." },
+    { t: "Et gammelt norsk hus er fullt av kunnskap. Under torvtaket ligger **never** fra bjørka. Den er vanntett. Torven holder på varmen og holder neveren på plass. I dag bygges grønne tak i byer, blant annet for å dempe regnvann.", f: FIG.torvtak() },
+    { t: "Stedsnavn er også kunnskap. Et samisk navn som ender på *jeaggi*, forteller at her er det myr. Den som kjenner navnene, vet hvor det er lett å gå, uten å ha vært der før.", f: FIG.navnT() },
+    { t: "Kunnskap kan være riktig uten at noen kan forklare hvorfor. Vitenskapen spør: Stemmer det? Hvor ofte? Og hvorfor? Noen gamle råd holder, som å tørke fisk. Andre gjør ikke det. Før tappet leger blod av syke, og det gjorde mange sykere." },
+    { t: "I dag arbeider mange sammen. Reineiere og forskere undersøker snø. Brannvesen i Australia lærer av urfolk hvordan små branner kan stoppe store. I Norge er klinkbåtene og seterkulturen med på UNESCOs liste over levende kulturarv.", f: FIG.tors() },
+    { t: "Kunnskapen tilhører dem som har båret den videre. Derfor må forskere spørre om lov, fortelle hvem de lærte av, og dele det de finner ut.\n\n**Husk:** lytt til dem som har levd der, test det som kan testes, og forklar hvorfor. Da blir kunnskapen sterkere enn hver del alene." }
+  ],
+  Q: `1 # Hva er **tradisjonell kunnskap**? # det folk har lært gjennom generasjoner # alt som er eldre enn hundre år|det som står i gamle eventyr og sagn|det som bare gamle mennesker får vite # Den er i bruk i dag, og den kan endre seg.
+1 # Hvordan blir tradisjonell kunnskap som regel gitt videre? # Eldre viser og forteller # Den sendes som brev i posten|Den trykkes på medisinflasker|Den kommer automatisk når man blir voksen # Du lærer å lese snøen ved å gå på den sammen med noen som kan det.
+1 # Hvorfor er **tørrfisk** et godt eksempel på gammel kunnskap? # Den holder seg fordi vannet er borte # Den er laget av plast|Den ble funnet opp i en fabrikk|Den må ligge i kjøleskap # Bakterier trenger vann. Uten det råtner ikke fisken.
+1 # Hva brukte folk piletreets bark til? # å dempe feber # å lage gull|å koke gryteretter|å farge håret # Kjemikerne fant ut hvorfor det virket flere hundre år senere.
+2 # Hva er forskjellen på en **myte** og tradisjonell kunnskap? # Kunnskapen er prøvd ut mange ganger # Myten er alltid lengre|Kunnskapen er alltid på latin|Myten er bare for barn # Begge kan fortelles videre. Forskjellen er om den hjelper når du bruker den.
+2 # Hvorfor er et gammelt stedsnavn nyttig i naturfag? # Det kan fortelle hvordan stedet er eller var # Det viser hvem som eier stedet|Det er alltid på engelsk|Det bestemmer hvilke planter som vokser der # Heter en bakke «Myrlia», var det kanskje en gang vått der.
+2 # Hva lærte **Roald Amundsen** av inuittene i nord? # Å klare seg i kulde # Å seile uten kart og kompass|Å jakte på pingviner|Å bygge store hus av stein # Han lå med skipet Gjøa hos netsilik-inuittene i nesten to år og skrev ned det han lærte. Skinnklær og hundespann hjalp ham til Sørpolen i 1911.
+2 # Hvorfor er samiske ord for snø viktige for **forskere**? # Ordene skiller mellom mange slags snø # Ordene gjør at snøen smelter mye saktere|Forskere har ingen egne ord for snø fra før|Ordene er lettere å skrive på maskin enn norsk # Noen ord sier at snøen bærer, andre at reinen får tak i mat. Det måler ikke et termometer.
+3 # Hva mener vi når vi sier at kunnskapen er **testet av tiden**? # Mange har brukt den lenge og sett at den virker # Den er så gammel at ingen har lov til å si imot|Den er skrevet ned i en bok for lenge siden|Den virker bare så lenge folk tror på den # Å prøve noe i generasjoner er også en slags test. Men vitenskapen måler nøyere og leter etter forklaringen.
+3 # Hvorfor er det lurt at reineiere og snøforskere jobber sammen? # De vet ulike ting om snøen # Da slipper forskerne å gå på ski|Da blir snøen lettere å måke|Da må ikke reinen flyttes # Den ene vet hvordan snøen føles for dyra, den andre måler temperatur og vekt. Sammen forstår de mer.
+3 # Hva var det nyttige med **sennegress** i gamle skaller og komager? # Det holdt føttene tørre # Det gjorde at skoene luktet godt|Det gjorde skoene lettere å selge|Det lyste svakt i mørket # Gresset suger opp svette og har luft inni, så det isolerer. Det kunne tas ut og tørkes hver kveld.
+3 # En forsker lærer et hemmelig råd av et folk og lager en medisin som selger for millioner. Hva er rett å gjøre? # Fortelle hvem de lærte av, og dele # Beholde pengene, for forskerne skrev det ned|Si at de kom på ideen helt på egen hånd|Skrive rapporten på et språk ingen der kan lese # I dag finnes det internasjonale regler for dette. Kunnskapen kommer fra noen, og de skal ha igjen for det.
+4 # Folk har sagt «ring rundt månen gir uvær». Hvorfor kan det stemme noen ganger? # Skyene som lager ringen, kan varsle uvær # Månen blir varmere når det skal bli regn|Ringen lager vinden som så gir uværet|Månen flytter seg nærmere jorda før uvær # Iskrystaller i høye, tynne skyer lager ringen. Slike skyer kommer ofte foran et lavtrykk.
+4 # En gammel resept sier at en plante «renser blodet». Hvordan kan man undersøke det? # Teste den på en trygg måte i laboratoriet # Spise mye av den og se hva som skjer|Spørre folk om den smaker veldig bittert|Se om den vokser godt i hagen til naboen # Medisiner blir testet grundig før mennesker får dem. Mange planter er giftige, så dette er arbeid for forskere.
+4 # Hvorfor kan tradisjonell kunnskap bli **feil** når klimaet endrer seg? # Isen og været er ikke som før # Kunnskapen har alltid vært feil|Folk glemmer alt de har lært|Ordene mister meningen når det er varmt # Regelen «isen er trygg i november» gjelder ikke lenger alle steder. Folk som ferdes ute, merker det først, og de lærer nytt.
+4 # Et barn sier: «Bestemor sier at det blir regn når det lukter jord.» Hva er en lur måte å svare på? # «Vi noterer og ser om det stemmer.» # «Det er sant fordi hun er eldre enn oss.»|«Det er tull, for det står ikke i boka.»|«Vi må spørre på internett før vi lukter.» # Å teste er respekt. Lukten kommer faktisk når lufta blir fuktig, så hun kan ha rett.
+5 # Den gamle bondekunnskapen sa at jorda måtte hvile hvert tredje år. Hvordan forklarer vi det i dag? # Næringen i jorda må få tid til å komme tilbake # Jorda blir for varm når det vokser noe på den|Det regner bare nok hvert tredje år|Plantene liker best jord som er helt hard # Bønder så virkningen lenge før noen forsto hvorfor. I dag kan man også dyrke kløver, som gir næring tilbake.
+5 # Hvordan er forholdet mellom tradisjonell kunnskap og vitenskap, sett rettferdig? # De kan styrke hverandre, og begge kan ta feil # Vitenskapen er alltid best, så den andre trengs ikke lenger|Tradisjonell kunnskap er alltid best, for den er eldst|De handler om helt ulike ting og har ingenting med hverandre å gjøre # Begge bygger på erfaring fra naturen. De bruker ulike måter å samle og sjekke den på.
+5 # Et firma vil selge et «urgammelt middel som kurerer alt». Hva er grunnen til å være skeptisk? # Ett middel kan ikke kurere alt # Alt som er gammelt, er farlig å ta i|Firmaer har ikke lov til å selge planter|Midler som virker, har alltid en dyr eske # «Gammelt» blir brukt som lokkemiddel i reklame. Ekte tradisjonell kunnskap handler om bestemte ting, og den sier også når noe ikke virker.`,
+  P: `1 # Tradisjonell kunnskap er i bruk i dag. # Tradisjonell kunnskap hører bare til på museum.
+1 # Mange medisiner har røtter i gammel kunnskap om planter. # Alle medisiner er funnet opp i dataspill.
+2 # Et stedsnavn kan fortelle om landskapet. # Stedsnavn er bare tilfeldige ord.
+2 # Vitenskap og tradisjonell kunnskap kan samarbeide. # Vitenskap og tradisjonell kunnskap er fiender.
+3 # Gammel kunnskap må også testes. # Gammel kunnskap er sann fordi den er gammel.
+3 # Den som lærer noe av andre, bør si hvem de lærte av. # Kunnskap er gratis, så ingen trenger å nevnes.
+4 # Kunnskapen må endres når naturen endrer seg. # Et råd som virket i 1950, virker alltid.
+5 # Det finnes både gode og dårlige gamle råd. # Gamle råd er enten alle riktige eller alle gale.`,
+  B: `1 # tradisjonell kunnskap # det folk har lært gjennom mange generasjoner
+1 # never # ytterbarken på bjørka, brukt til tak og kar
+2 # myte # en gammel fortelling som ikke trenger å være sann
+2 # generasjon # alle som er omtrent like gamle
+2 # árbediehtu # tradisjonell kunnskap på nordsamisk
+3 # urfolk # folk som bodde i et område før staten der ble til
+3 # kildehenvisning # å si hvor du har kunnskapen fra
+4 # patent # enerett til å bruke en oppfinnelse
+4 # værtegn # noe i naturen som skal varsle været`,
+  K: `1 # Slik ble pilebark til medisin. # Folk drakk te av barken mot feber|Kjemikere fant stoffet i barken|En fabrikk lagde tabletter av et lignende stoff # Erfaringen kom først, forklaringen etterpå.
+2 # Slik ble de forsvunne skipene funnet. # Skipene ble sittende fast i isen|Inuittene så dem og fortalte om det|Fortellingene gikk videre i generasjoner|Forskerne lyttet og lette på rett sted # Svaret hadde ligget i fortellingene hele tiden.
+3 # Sett arbeidet i rekkefølge når forskere og folk som bor der, undersøker noe sammen. # De blir enige om hva de vil vite|De samler det folk allerede vet|De måler og noterter i ett år|De sammenligner svarene|De forteller alle hva de fant ut # Å gi svaret tilbake er en del av avtalen.
+4 # Klassen vil teste et værtegn. Hva er en god rekkefølge? # Bestem hva tegnet sier|Noter tegnet og været hver dag|Tell hvor ofte det stemte|Sammenlign med å gjette hver dag # Uten å sammenligne med gjetning kan du bli lurt.`,
+  Y: `1 # Kunnskap som gis videre fra eldre til yngre, er [tradisjonell|digital|hemmelig] kunnskap. Den er [i bruk i dag|borte].
+2 # Bark mot [feber|kvalme|sult] ble til tabletter. Folk visste at den virket [før|etter] forskerne visste hvorfor.
+3 # Et samisk navn som slutter på *jávri*, er et [vann|fjell|nes]. Slutter det på *johka*, er det en [elv|myr|øy].
+4 # Et gammelt råd kan [testes|glemmes|gjettes]. Stemmer det omtrent halve gangene, er det som å [gjette|bevise].`,
+  S: [{ n: [1, 5], sp: "Er dette tradisjonell kunnskap eller en moderne måling?", k: ["Tradisjonell kunnskap", "Måling med utstyr"], hint: "Er det erfaring gjennom generasjoner, eller tall fra et instrument?", t: `0 # Når og hvor fisken kommer inn til land
+0 # Hvordan man legger never under torv på taket
+0 # Hvilke planter som farger garn gult
+0 # Hvordan man finner vei etter bølger og stjerner
+0 # Når torvmosen er tørr nok til å isolere
+1 # Temperaturen hver time fra en værstasjon
+1 # Bilder av skogen fra satellitt
+1 # pH-verdien i innsjøen
+1 # Vekta på snøen i gram per liter
+1 # DNA fra to laksebestander` }],
+  V: { Q: 4 },
+  X: [[2.4, 1, 5, bidQ], [1.8, 1, 5, navnQ], [1.6, 2, 5, tegnQ], [1.4, 1, 5, dataQ(D7R)]]
+});
 }

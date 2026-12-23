@@ -83,7 +83,7 @@ const kjedeQ = (r, n) => {
 };
 /* Fangst og gjenfangst, og ruteanalyse: telle uten å se alle */
 const tellQ = (r, n) => {
-  if (r.sjanse(.55)) { const A = r.av([20, 25, 40, 50, 100, 200]), a = r.trekk([0, 1, 2, 3, 4, 5, 6, 7, 8], 4), s = a.reduce((x, y) => x + y, 0), m = s / 4; if (s % 2) return tellQ(r, n); return { type: "tall", sp: `Du teller løvetann i fire tilfeldige ruter på **1 m²**: **${og(a.map(String))}**. Plenen er **${A} m²**. Omtrent hvor mange løvetann er det på hele plenen?`, svar: m * A, losning: `Gjennomsnitt: ${a.join(" + ")} = ${s}, og ${s} : 4 = ${tall(m)} per m².\n${tall(m)} · ${A} = **${tall(m * A)}** løvetann, omtrent.`, hint: "Finn gjennomsnittet for én rute først. Gang så med arealet." }; }
+  if (r.sjanse(.55)) { const A = r.av([20, 25, 40, 50, 100, 200]), a = r.trekk([0, 1, 2, 3, 4, 5, 6, 7, 8], 4), s = a.reduce((x, y) => x + y, 0), m = s / 4; if (s % 2 || m * A % 1) return tellQ(r, n); return { type: "tall", sp: `Du teller løvetann i fire tilfeldige ruter på **1 m²**: **${og(a.map(String))}**. Plenen er **${A} m²**. Omtrent hvor mange løvetann er det på hele plenen?`, svar: m * A, losning: `Gjennomsnitt: ${a.join(" + ")} = ${s}, og ${s} : 4 = ${tall(m)} per m².\n${tall(m)} · ${A} = **${tall(m * A)}** løvetann, omtrent.`, hint: "Finn gjennomsnittet for én rute først. Gang så med arealet." }; }
   const M = r.av([20, 30, 40, 50]), andel = r.av([4, 5, 10]), fang = r.av([2, 3, 4]) * andel, merket = fang / andel; return { type: "tall", sp: `Forskere merker **${M} mus** og slipper dem ut. Noen dager etter fanger de **${fang} mus**, og **${merket}** av dem er merket. Omtrent hvor mange mus er det i skogen?`, svar: M * andel, losning: `${merket} av ${fang} er det samme som 1 av ${andel}. Da er de merkede omtrent en ${{ 4: "firedel", 5: "femdel", 10: "tidel" }[andel]} av alle musene: ${M} · ${andel} = **${tall(M * andel)}**.\nDette forutsetter at de merkede har blandet seg godt med resten.`, hint: "Hvor stor del av fangsten var merket? Samme del av alle musene er merket." };
 };
 const okoSim = (r, n) => {
@@ -152,7 +152,7 @@ lag({
 4 # Slik gjør du en ruteundersøkelse. # Bestem hva du vil finne ut|Trekk tilfeldige steder for rutene|Tell i hver rute|Regn ut gjennomsnittet|Gang opp til hele området|Vurder hvor sikkert svaret er # Velger du rutene selv, tar du lett de fine stedene, og svaret blir skjevt.
 5 # En grusvei blir stengt og gror igjen. Hva kommer når? # bar grus|mose og små urter|gress og busker|bjørk og rogn|granskog # Hver gruppe gjør det lettere for den neste. Dette heter suksesjon.`,
   Y: `1 # Temperaturen i vannet er en [abiotisk|biotisk] faktor, og en gjedde som jakter, er en [biotisk|abiotisk] faktor. # Bio betyr liv.
-2 # I en næringskjede peker pilene fra [maten til den som spiser|den som spiser, til maten]. De viser hvor [energien|solen|vannet] går. # Energien går fra gresset og inn i haren.
+2 # I en næringskjede peker pilene fra [maten til den som spiser|den som spiser, til maten]. De viser hvor [energien|sola|vannet] går. # Energien går fra gresset og inn i haren.
 3 # Omtrent [10 %|50 %|90 %] av energien går videre til neste ledd. Resten blir brukt til å leve og ender som [varme|oksygen|sollys]. # Derfor har næringskjeder sjelden mer enn fire eller fem ledd.
 4 # Når rovdyrene blir flere, blir byttedyrene [færre|flere]. Etter en stund får rovdyrene [for lite|for mye] mat og blir [færre|flere]. # Slik svinger bestandene.`,
   P: `1 # Et økosystem har både levende og ikke-levende deler. # Et økosystem er bare dyrene i et område.
@@ -307,7 +307,7 @@ Gass ut av bladet i lys # oksygen # karbondioksid|nitrogen|helium
 Her skjer fotosyntesen # kloroplast # mitokondrie|kjerne|vakuole
 Her skjer celleåndingen # mitokondrie # kloroplast|cellevegg|vakuole
 Grønt stoff # klorofyll # stivelse|cellulose|glukose
-Gass du puster ut mer av # karbondioksid # oksygen|nitrogen|argon
+Mer av i lufta du puster ut enn inn # karbondioksid # oksygen|nitrogen|argon
 Lagret sukker i poteter # stivelse # klorofyll|kitin|protein
 Åpning i bladet # spalteåpning # bladnerve|palisade|vakuole
 Celleånding skjer … # hele døgnet # bare om natta|bare i lys|bare hos dyr
@@ -351,7 +351,7 @@ lag({
 0 # karbondioksid løser seg i havet
 0 # en åker med korn vokser om sommeren
 0 # blåbærlyngen får nye blader
-0 # karbondioksid blir pumpet ned i en gammel brønn under havbunnen # Der kan det lagres i tett stein.
+0 # torvmose vokser i en våt myr # Der blir mye av karbonet liggende i tusenvis av år.
 1 # du puster ut
 1 # en bil kjører på bensin
 1 # sopp bryter ned en stubbe
@@ -432,8 +432,8 @@ geassi # sommer # juli # Kalvene får merke i øret
 čakčadálvi # høstvinter # november # Flokken samles og flytter mot vinterbeitet`).map(([s, no, naar, hva], i) => ({ s, no, naar, hva, i }));
 const arQ = (r, n) => {
   const x = r.av(AR8), a = r.trekk(AR8.filter(y => y !== x), 3), v = r.hel(1, n < 3 ? 3 : 4);
-  if (v === 1) return { type: "valg", sp: `Hva heter **${x.no}** på nordsamisk?`, svar: x.s, feil: a.map(y => y.s), losning: `${stor1(x.no)} heter **${x.s}**. Giđđa er vår, geassi er sommer, čakča er høst og dálvi er vinter. De fire andre er satt sammen av to av dem.`, hint: "De fire årstidene imellom er satt sammen av to ord: først den som går, eller den som kommer." };
-  if (v === 2) return { type: "valg", sp: `Hva er typisk for reindriften i **${x.s}** (${x.no})?`, svar: x.hva, feil: a.map(y => y.hva), losning: `**${stor1(x.s)}**, ${x.naar}: ${pkt(x.hva)} Tidene varierer med hvor i landet det er, og med været.`, hint: "Hva trenger reinen på denne tiden av året?" };
+  if (v === 1) return { type: "valg", sp: `Hva heter **${x.no}** på nordsamisk?`, svar: x.s, feil: a.map(y => y.s), losning: `${stor1(x.no)} heter **${x.s}**. Giđđa er vår, geassi er sommer, čakča er høst og dálvi er vinter. De fire andre er satt sammen av to av dem.`, hint: "De fire årstidene imellom er satt sammen av to av de andre ordene, akkurat som på norsk." };
+  if (v === 2) return { type: "valg", sp: `Hva er typisk for reindriften i **${x.s}** (${x.no})?`, svar: x.hva, feil: r.trekk(AR8.filter(y => ![0, 1, 7].includes((y.i - x.i + 8) % 8)), 3).map(y => y.hva), losning: `**${stor1(x.s)}**, ${x.naar}: ${pkt(x.hva)} Tidene varierer med hvor i landet det er, og med været.`, hint: "Hva trenger reinen på denne tiden av året?" };
   if (v === 3) { const st = r.hel(0, 7), l = [0, 1, 2, 3].map(i => AR8[(st + i) % 8]); return { type: "rekke", sp: `Sett årstidene i rekkefølge. Start med **${l[0].no}**.`, svar: l.map(y => y.no), losning: l.map(y => `${stor1(y.no)} (${y.s}): ${y.naar}`).join("\n"), hint: "De åtte årstidene er de fire vanlige med én mellom hver." }; }
   const l = r.trekk(AR8, 4); return { type: "par", sp: "Hva skjer i hvilken årstid?", par: l.map(y => [stor1(y.no), y.hva]), losning: l.map(y => `**${stor1(y.no)} (${y.s}):** ${pkt(y.hva)}`).join("\n") };
 };
@@ -453,7 +453,7 @@ lag({
     { t: "I reindriften deles året tradisjonelt i **åtte** årstider, ikke fire. Trykk på dem. Hva er det som bestemmer når en ny årstid begynner: kalenderen eller naturen?", f: F.bilde("arstider8", { utforsk: true }) },
     { t: "Hvorfor åtte? Fordi reinen trenger forskjellig **beite** gjennom året: lav om vinteren, spirer om våren og gress, urter og sopp om sommeren og høsten. Flokken flytter seg etter maten. Da får beitet hvile og kan vokse opp igjen. Her er et år i reindriften.", f: F.bilde("reindrift", { utforsk: true }) },
     { t: "**Snø** er ikke bare snø. Et eget ord for hver type er like nyttig som fagord i kjemien:", f: F.tabell([["Ord", "Betydning"], ["čearga", "vindpakket, hard snø"], ["cuoŋu", "skare som bærer"], ["seaŋáš", "løs, kornete snø mot bakken"], ["guohtun", "hvor lett reinen når beitet"]]) },
-    { t: "**Guohtun** er et ord som rommer et helt økosystem: snølagene, isen, laven og reinen. Regner det på snøen om vinteren og så fryser, kan det legge seg is over laven. Da kommer ikke reinen fram til maten, selv om det er nok av den. I 2010-årene begynte forskere og reindriftsutøvere å sammenligne samiske snøord med den internasjonale klassifiseringen av snø. De fant at begge måtene å vite på utfyller hverandre." },
+    { t: "**Guohtun** er et ord som rommer et helt økosystem: snølagene, isen, laven og reinen. Regner det på snøen om vinteren og så fryser, kan det legge seg is over laven. Da kommer ikke reinen fram til maten, selv om det er nok av den. I 2010-årene sammenlignet forskere og reindriftsutøvere samiske snøord med den internasjonale klassifiseringen av snø. De fant at begge måtene å vite på utfyller hverandre." },
     { t: "Å bruke naturen uten å bruke den opp heter **bærekraftig forvaltning**. Slike regler finnes i samisk tradisjon: Ikke ta mer enn du trenger. La de beste dyrene formere seg. Flytt før beitet er slitt. Se etter spor og tegn i god tid. **Meahcci** er utmarka der man høster: bær, fisk, vilt, ved og sennegress." },
     { t: "I dag er det også uenighet om hvordan områdene skal brukes. Vindkraft, veier, hytter, turisme, gruver, rovdyr og reindrift kan alle ha interesser i det samme stedet. Loven sier at samiske interesser skal høres. Hva som skal veie tyngst, er et politisk spørsmål der folk mener ulikt.\n\n**Husk:** Árbediehtu er overført, prøvd kunnskap. Ordene er presise fordi de trengs. Forskning og árbediehtu kan utfylle hverandre." }
   ],
@@ -469,7 +469,7 @@ lag({
   K: `1 # Sett årstidene i rekkefølge. Start med vinter. # vinter|vårvinter|vår|vårsommer|sommer # Mellom hver av de fire vanlige årstidene er det én til.
 2 # Slik blir det vanskelig vinterbeite. # Det legger seg snø på laven|Det blir mildt og regner|Vannet trekker ned i snøen|Det blir kaldt, og vannet fryser til is|Reinen kommer ikke gjennom til laven # Oftere vekslinger mellom mildt og kaldt gir oftere slike vintre.
 3 # Slik tar man vare på et lavbeite. # Flokken beiter vinterlaven|Flokken flytter i god tid|Laven får ligge i fred|Laven vokser sakte opp igjen|Flokken kan komme tilbake en senere vinter # Lav vokser bare noen få millimeter i året.`,
-  Y: `1 # I samisk tradisjon deles året ofte i [åtte|fire|tolv] årstider, som følger [naturen|kalenderen|månen]. # Når snøen bærer, er det vårvinter, uansett dato.
+  Y: `1 # I samisk tradisjon deles året ofte i [åtte|fire|tolv] årstider, som følger [naturen|kalenderen|månen]. # Naturen avgjør når årstiden skifter, ikke en fast dato.
 2 # Når regn fryser til is over laven, blir [guohtun|dálvi|siida] dårlig, og reinen får [ikke tak i maten|mer mat]. # Da må reinen ofte få fôr.
 3 # Lav vokser [svært sakte|svært fort]. Derfor er det viktig å [flytte flokken i tide|beite helt ned]. # Et nedslitt lavbeite kan trenge flere tiår.
 4 # Forskere som sammenlignet, fant at de samiske snøordene ofte beskriver [både snøen og hvordan den ble til|bare fargen på snøen]. # Mange av ordene passer også godt med de internasjonale fagordene.`,
@@ -488,7 +488,7 @@ lag({
 2 # cakcageassi # čakčageassi (høstsommer) # er når bær og sopp er modne
 2 # cakca # čakča (høst) # er når reinen er i brunst
 2 # cakcadalvi # čakčadálvi (høstvinter) # er når den første snøen kommer` }],
-  Q: `1 # Hva er **árbediehtu**? # overført kunnskap som brukes og prøves # en samisk rett med reinkjøtt|en årstid mellom vår og sommer|en lov fra 1800-tallet # Ordet er nordsamisk og kan oversettes med «arvet kunnskap». # Bediehtu ligner på et ord for viten.
+  Q: `1 # Hva er **árbediehtu**? # overført kunnskap som brukes og prøves # en samisk rett med reinkjøtt|en årstid mellom vår og sommer|en lov fra 1800-tallet # Ordet er nordsamisk og kan oversettes med «arvet kunnskap». # Ordet er satt sammen av árbi (arv) og diehtu (viten).
 1 # Hva spiser reinen mest av om vinteren? # lav # bark|korn|mose # Laven ligger under snøen, og reinen graver den fram. # Hva vokser på bakken på vidda og tåler frost?
 2 # Hvorfor er det nyttig å vite om snøen er **čearga** eller **cuoŋu** før du skal på tur? # Det forteller hvor hard snøen er og om den bærer # Det forteller hvor varmt det er i lufta|Det forteller hvor mange rein det er|Det forteller hvilken dato det er # Čearga er vindpakket, og cuoŋu er skare. Begge er harde, men de blir til på ulik måte. # Hva er forskjellen på vindpakket snø og skare?
 2 # Hvorfor flytter flokken til nye beiter gjennom året? # Reinen trenger ulik mat, og beitet får hvile # Reinen liker ikke å se de samme fjellene|Beitet blir borte av regn|Reinen vil være der det er varmest # Slik kan samme land brukes år etter år. # Hva skjer med planter som blir beitet hele tiden?
@@ -507,7 +507,7 @@ dálvi # vinter # sommer|høst|vår
 muohta # snø # is|regn|vind
 cuoŋu # skare som bærer # løs snø|regn|slush
 čearga # vindpakket snø # våt snø|løs snø|is på vann
-Antall årstider # åtte # fire|seks|tolv
+Samiske årstider i året # åtte # fire|seks|tolv
 Vintermat for rein # lav # gress|bær|sopp
 Samarbeid om flokken # siida # meahcci|geassi|muohta`
 });
@@ -537,7 +537,7 @@ en solcelle # sollyset # elektrisk energi # 18 # 24 # solcelle`).map(([ting, inn
 const virkQ = (r, n) => {
   const x = r.av(APP), v = n < 3 ? r.hel(1, 2) : n === 3 ? r.hel(2, 3) : r.hel(3, 5), p = r.hel(Math.ceil(x.a / 5), Math.floor(x.b / 5)) * 5 || x.a, W = r.av([100, 200, 400, 500, 1000, 2000]), nyt = W * p / 100;
   if (v === 1) return { type: "tall", sp: `${stor1(x.ting)} får **${tall(W)} J** energi. **${tall(nyt)} J** blir til ${x.ut}. Hvor mange joule blir til noe annet?`, svar: W - nyt, enhet: "J", losning: `Energi blir ikke borte: ${tall(W)} J − ${tall(nyt)} J = **${tall(W - nyt)} J**. Det meste av dette blir til varme i omgivelsene.`, hint: "Summen av alt som kommer ut, er lik det som gikk inn." };
-  if (v === 2) return { type: "tall", sp: `Figuren viser hvor energien i ${x.ting} går. Hvor mange prosent går **ikke** til ${x.ut}?`, fig: F.sankey({ inn: ["energi inn", 100], ut: [[x.ut === "elektrisk energi" ? "strøm" : x.ut, p, true], ["resten", 0 + (100 - p)]] }).replace(new RegExp(`${100 - p}\\s?%`), "? %"), svar: 100 - p, enhet: "%", losning: `100 % − ${p} % = **${100 - p} %**. Til sammen må det alltid bli 100 %.`, hint: "Alt som kommer ut, er 100 % til sammen." };
+  if (v === 2) return { type: "tall", sp: `Figuren viser hvor energien i ${x.ting} går. Hvor mange prosent går **ikke** til ${x.ut}?`, fig: F.sankey({ inn: ["energi inn", 100], ut: [[x.ut === "elektrisk energi" ? "strøm" : x.ut, p, true], ["resten", 0 + (100 - p)]] }).replace(new RegExp(`(\\D)${100 - p}\\s?%`, "g"), "$1? %"), svar: 100 - p, enhet: "%", losning: `100 % − ${p} % = **${100 - p} %**. Til sammen må det alltid bli 100 %.`, hint: "Alt som kommer ut, er 100 % til sammen." };
   if (v === 3) return { type: "tall", sp: `${stor1(x.ting)} får **${tall(W)} J** og gir **${tall(nyt)} J** ${x.ut}. Hva er **virkningsgraden**? Svar i prosent.`, svar: p, enhet: "%", losning: `Virkningsgrad = nyttig energi : energi inn\n= ${tall(nyt)} : ${tall(W)} = ${tall(p / 100)} = **${p} %**`, hint: "Del det nyttige på det som gikk inn, og gang med 100." };
   if (v === 5) { const a = r.av([90, 80, 70, 50]), b = r.av([90, 80, 60, 50, 40, 20]), inn = r.av([1000, 2000, 5000]); return { type: "tall", sp: `Energien går gjennom **to ledd**. Det første har virkningsgrad **${a} %**, og det andre **${b} %**. Det går inn **${tall(inn)} J**. Hvor mye nyttig energi kommer ut til slutt?`, svar: inn * a * b / 1e4, enhet: "J", losning: `Første ledd: ${tall(a / 100)} · ${tall(inn)} = ${tall(inn * a / 100)} J.\nAndre ledd: ${tall(b / 100)} · ${tall(inn * a / 100)} = **${tall(inn * a * b / 1e4)} J**.\nI alt er virkningsgraden ${tall(runde(a * b / 100, 1))} %. Jo flere ledd, jo mer blir til varme.`, hint: "Ta ett ledd om gangen. Det som kommer ut av det første, går inn i det andre." }; }
   return { type: "tall", sp: `${stor1(x.ting)} har en virkningsgrad på **${p} %** og får **${tall(W)} J**. Hvor mye blir til ${x.ut}?`, svar: nyt, enhet: "J", losning: `${p} % av ${tall(W)} J = ${tall(p / 100)} · ${tall(W)} = **${tall(nyt)} J**. Resten, ${tall(W - nyt)} J, blir til varme.`, hint: "Finn 1 % først, eller gang med desimaltallet." };
@@ -637,7 +637,7 @@ lag({
 2 # Hva skjer med stillingsenergien til vannet på vei ned fra magasinet? # Den blir til bevegelsesenergi # Den blir til kjemisk energi|Den blir borte|Den øker # Vannet får stor fart og kan drive turbinen. # Hva endrer seg når vannet faller? # vkv
 3 # Hvor mye av energien i ballen er igjen etter **første** sprett? # 64 % # 36 %~Det er det som er blitt til varme.|100 %|41 % # Stillingsenergien følger høyden: 64 cm av 100 cm er 64 %. # Sammenlign høydene. # ballhopp
 3 # Hvorfor spretter ikke ballen like høyt som den ble sluppet fra? # Noe av energien ble til varme og lyd # Energien ble borte i gulvet|Ballen ble tyngre|Tyngdekraften ble sterkere # Ballen og gulvet blir litt varmere for hvert sprett. # Hvor kan energien ha tatt veien? # ballhopp
-3 # En bil i 60 km/t bremser til den står stille. Hvor er bevegelsesenergien nå? # i varme bremser, dekk og luft # i bensintanken|den finnes ikke lenger|i motoren som kjemisk energi # Kjenn på en sykkelfelg etter en hard oppbremsing, så merker du det samme. # Hva blir varmt når du bremser?
+3 # En bil i 60 km/t bremser til den står stille. Hvor er bevegelsesenergien nå? # i varme bremser, dekk og luft # i bensintanken|den finnes ikke lenger|i motoren som kjemisk energi # Bremsene på en bil kan bli flere hundre grader varme i en lang nedoverbakke. # Hva blir varmt når du bremser?
 3 # Hvorfor er strøm en nyttig måte å **transportere** energi på? # Den går langt på kort tid og kan bli til nesten alt # Den veier mest|Den mister aldri noe på veien~Litt blir alltid til varme i ledningene.|Den kan lagres i ledningen # Elektrisk energi har høy kvalitet. # Hva kan du gjøre med strømmen når den kommer fram?
 4 # En venn har tegnet en maskin der en motor driver en generator, som gir strøm til den samme motoren. Hva skjer når den settes i gang? # Den stopper, for noe blir til varme # Den går for alltid|Den går fortere og fortere|Den lager strøm til hele huset # Ingen maskin har 100 % virkningsgrad i alle ledd. # Hva skjer i lagrene og ledningene?
 4 # Når er det nyttig å pumpe vann **opp** i et magasin med strøm? # når det er mer strøm enn vi trenger # når alle trenger strøm samtidig|når magasinet er fullt|aldri, for vi får igjen mer enn vi bruker # Da lagres overskuddet som stillingsenergi. Vi får igjen omtrent tre firedeler. # Når har vi for mye strøm, for eksempel fra vind?

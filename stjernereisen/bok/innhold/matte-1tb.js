@@ -77,13 +77,13 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
         D`Løsningene er $x=4+\sqrt{13}\approx 7,61$ og $x=4-\sqrt{13}\approx 0,39$. Med metoden «sum og produkt» hadde vi aldri funnet dem, for de er ikke hele tall.`] },
       { feil: D`$(x-4)^2=13$ gir $x=4+\sqrt{13}$.`, rett: D`Den ene løsningen mangler. Både $\sqrt{13}$ og $-\sqrt{13}$ blir 13 når de kvadreres, så det må stå $\pm$.` },
       D`### Største og minste verdi
-      Et kvadrat er aldri negativt. Derfor er $(x-4)^2$ minst når det er null, og det skjer når $x=4$. Uttrykket $(x-4)^2-13$ kan altså aldri bli mindre enn $-13$. Uten å tegne vet vi at grafen til $f(x)=x^2-8x+3$ har **bunnpunktet** $(4,\,-13)$.`,
+      Et kvadrat er aldri negativt. Derfor er $(x-4)^2$ minst når det er null, og det skjer når $x=4$. Uttrykket $(x-4)^2-13$ kan altså aldri bli mindre enn $-13$. Uten å tegne vet vi at grafen til $f(x)=x^2-8x+3$ har **bunnpunktet** $(4, -13)$.`,
       { f: graf({ x: [-1, 9], y: [-15, 6], stegY: 5, h: 270, f: [{ f: x => (x - 4) ** 2 - 13, navn: "f(x) = (x − 4)² − 13", navnX: 7.6, ved: -1, dx: -62, dy: 74 }], punkt: [{ x: 4, y: -13, farge: "rod" }, { x: 4 + Math.sqrt(13), y: 0, farge: "gronn" }, { x: 4 - Math.sqrt(13), y: 0, farge: "gronn" }], linje: [{ x1: 4, y1: -15, x2: 4, y2: 6, farge: "graa", stiplet: true }] }, M => tx(M.X(4) - 8, M.Y(-13) + 5, "(4, −13)", { f: "rod", s: 15.5, a: "end" })), t: D`Bunnpunktet er i $x=4$, midt mellom de to nullpunktene. Avstanden ut til hvert av dem er $\sqrt{13}$.` },
       { eks: D`Skriv $f(x)=2x^2-12x+13$ med et fullstendig kvadrat, og finn bunnpunktet.`, los: [
         D`Regelen krever at tallet foran $x^2$ er 1. Sett 2 utenfor i de to første leddene: $f(x)=2(x^2-6x)+13$.`,
         D`Inni parentesen: $x^2-6x=(x-3)^2-9$. Da er $f(x)=2\left((x-3)^2-9\right)+13$.`,
         D`Gang 2 inn i **begge** leddene: $f(x)=2(x-3)^2-18+13=2(x-3)^2-5$.`,
-        D`Den minste verdien er $-5$, og den får vi når $x=3$. Bunnpunktet er $(3,\,-5)$.`] },
+        D`Den minste verdien er $-5$, og den får vi når $x=3$. Bunnpunktet er $(3, -5)$.`] },
       { eks: D`Du har 40 meter gjerde og skal gjerde inn et rektangel. Hvor stort kan arealet bli?`, los: [
         D`La den ene siden være $x$ meter. To slike sider bruker $2x$ meter, så den andre siden er $\frac{40-2x}{2}=20-x$.`,
         D`Arealet er $A(x)=x(20-x)=-x^2+20x$. Sett $-1$ utenfor: $A(x)=-(x^2-20x)$.`,
@@ -288,8 +288,8 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
     ] },
   { navn: "Likning, ulikhet og parabel", ferd: ["m11-andregrad-graf"], inn: [
       D`En parabel er en av de mest «lesbare» kurvene som finnes. Kjenner du tre ting ved den, kjenner du alt. Og de tre tingene kan du lese rett ut av funksjonsuttrykket, bare du skriver det på riktig form.`,
-      { tab: [["Form", "Eksempel", "Det du ser med en gang"], ["Utgangspunktet", D`$f(x)=x^2-2x-3$`, D`Skjæringen med $y$-aksen: $-3$`], ["Faktorisert", D`$f(x)=(x+1)(x-3)$`, D`Nullpunktene: $-1$ og $3$`], ["Fullstendig kvadrat", D`$f(x)=(x-1)^2-4$`, D`Bunnpunktet: $(1,\,-4)$`]], t: "Den samme funksjonen på tre måter. Kvadratsetningene er veien mellom dem." },
-      { f: graf({ x: [-3, 5], y: [-5, 6], h: 290, f: [{ f: x => x * x - 2 * x - 3, navn: "f", navnX: 3.9, ved: -1 }], linje: [{ x1: 1, y1: -5, x2: 1, y2: 6, farge: "graa", stiplet: true }], punkt: [{ x: -1, y: 0, farge: "gronn" }, { x: 3, y: 0, farge: "gronn" }, { x: 1, y: -4, farge: "rod" }, { x: 0, y: -3, farge: "oransje" }] }, M => tx(M.X(1) + 10, M.Y(5.2), "symmetrilinja x = 1", { f: "graa", s: 15, a: "start" }) + tx(M.X(1) + 10, M.Y(-4) + 22, "(1, −4)", { f: "rod", s: 15.5, a: "start" })), t: D`$f(x)=x^2-2x-3$. Symmetrilinja ligger midt mellom nullpunktene, og bunnpunktet ligger på den.` },
+      { tab: [["Form", "Eksempel", "Det du ser med en gang"], ["Utgangspunktet", D`$f(x)=x^2-2x-3$`, D`Skjæringen med $y$-aksen: $-3$`], ["Faktorisert", D`$f(x)=(x+1)(x-3)$`, D`Nullpunktene: $-1$ og $3$`], ["Fullstendig kvadrat", D`$f(x)=(x-1)^2-4$`, D`Bunnpunktet: $(1, -4)$`]], t: "Den samme funksjonen på tre måter. Kvadratsetningene er veien mellom dem." },
+      { f: graf({ x: [-3, 5], y: [-5, 6], h: 290, f: [{ f: x => x * x - 2 * x - 3, navn: "f", navnX: 3.9, ved: -1 }], linje: [{ x1: 1, y1: -5, x2: 1, y2: 6, farge: "graa", stiplet: true }], punkt: [{ x: -1, y: 0, farge: "gronn" }, { x: 3, y: 0, farge: "gronn" }, { x: 1, y: -4, farge: "rod" }, { x: 0, y: -3, farge: "oransje" }] }, M => tx(M.X(1) + 8, M.Y(5.2), "x = 1", { f: "graa", s: 15, a: "start" }) + tx(M.X(1) + 10, M.Y(-4) + 22, "(1, −4)", { f: "rod", s: 15.5, a: "start" })), t: D`$f(x)=x^2-2x-3$. Symmetrilinja ligger midt mellom nullpunktene, og bunnpunktet ligger på den.` },
       D`### Hva abc-formelen egentlig sier
       Del formelen i to, så får den en geometrisk betydning:
 
@@ -306,13 +306,13 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
       { f: graf({ x: [-4, 4], y: [-4, 6], h: 250, stegY: 2, f: [{ f: x => 2 * x * x, navn: "2x²", navnX: 1.55, ved: -1 }, { f: x => x * x, navn: "x²", navnX: -2.1, ved: 1 }, { f: x => .25 * x * x, navn: "¼x²", navnX: 3.2, ved: -1 }, { f: x => -.5 * x * x, navn: "−½x²", navnX: 2.4, ved: 1, farge: "rod" }] }), t: D`Tallet foran $x^2$ bestemmer om parabelen er smal eller vid, og hvilken vei den snur.` },
       { eks: D`Finn toppunktet, nullpunktene og verdimengden til $f(x)=-2x^2+4x+6$.`, los: [
         D`$a=-2$ er negativ, så grafen har et toppunkt. Symmetrilinja er $x=-\frac{4}{2\cdot(-2)}=1$.`,
-        D`$f(1)=-2+4+6=8$. Toppunktet er $(1,\,8)$.`,
+        D`$f(1)=-2+4+6=8$. Toppunktet er $(1, 8)$.`,
         D`Nullpunkter: $-2x^2+4x+6=0$. Del på $-2$: $x^2-2x-3=0$, altså $(x+1)(x-3)=0$ og $x=-1\lor x=3$. De ligger like langt fra 1, som de skal.`,
-        D`Ingen verdi er større enn 8, så $V_f=\langle\leftarrow,\,8]$.`] },
-      { eks: D`En parabel har nullpunktene $-2$ og $4$, og den går gjennom $(1,\,18)$. Finn funksjonsuttrykket.`, los: [
+        D`Ingen verdi er større enn 8, så $V_f=\langle\leftarrow, 8]$.`] },
+      { eks: D`En parabel har nullpunktene $-2$ og $4$, og den går gjennom $(1, 18)$. Finn funksjonsuttrykket.`, los: [
         D`Kjente nullpunkter gir formen $f(x)=a(x+2)(x-4)$. Bare $a$ er ukjent.`,
         D`Sett inn punktet: $f(1)=a\cdot 3\cdot(-3)=-9a$. Dette skal være 18, så $a=-2$.`,
-        D`$f(x)=-2(x+2)(x-4)=-2x^2+4x+16$. Siden $x=1$ er midt mellom nullpunktene, er $(1,\,18)$ toppunktet.`] },
+        D`$f(x)=-2(x+2)(x-4)=-2x^2+4x+16$. Siden $x=1$ er midt mellom nullpunktene, er $(1, 18)$ toppunktet.`] },
       D`### Fra likning til ulikhet
       Likningen $x^2-2x-3=0$ spør hvor grafen *treffer* $x$-aksen. Ulikheten $x^2-2x-3<0$ spør hvor grafen ligger *under* den. Har du løst likningen, gjenstår bare å se på formen: En parabel med $a>0$ ligger under aksen mellom nullpunktene og over aksen utenfor. En skisse med nullpunktene og riktig form er nok. Du trenger verken bunnpunkt eller nøyaktig målestokk for å svare.
 
@@ -345,7 +345,7 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
       { eks: D`Funksjonen $f(x)=x^2-2px+4$ er gitt. For hvilke $p$ har $f$ to nullpunkter? Hvor er bunnpunktet, uttrykt ved $p$?`, navn: "Når det er en bokstav til", los: [
         D`To nullpunkter krever positiv diskriminant: $(-2p)^2-4\cdot 1\cdot 4>0$, altså $4p^2>16$ og $p^2>4$.`,
         D`Det er en andregradsulikhet i $p$. $p^2-4>0$ utenfor nullpunktene, så $p<-2$ eller $p>2$.`,
-        D`Symmetrilinja er $x=-\frac{-2p}{2}=p$, og $f(p)=p^2-2p^2+4=4-p^2$. Bunnpunktet er $(p,\,4-p^2)$.`,
+        D`Symmetrilinja er $x=-\frac{-2p}{2}=p$, og $f(p)=p^2-2p^2+4=4-p^2$. Bunnpunktet er $(p, 4-p^2)$.`,
         D`Kontroll: Når $p=\pm 2$, er bunnpunktet på $x$-aksen. Det er grensen mellom to og ingen nullpunkter, akkurat som vi fant.`] },
       D`Det siste eksemplet viser en type oppgave som er vanlig på eksamen: En av bokstavene er en **parameter**. Den er et fast tall vi ikke har bestemt ennå. Behandle parameteren som et tall når du løser med hensyn på $x$, og spør til slutt hvilke verdier som gir det du vil ha.
 
@@ -354,14 +354,14 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
       Det motsatte skjer også: Noen forkaster en løsning bare fordi den er negativ. Er $x$ en temperatur, en posisjon på en tallinje eller bare et tall, kan den godt være mindre enn null. Spør hva bokstaven står for før du stryker noe. Har oppgaven ingen sammenheng med virkeligheten, skal begge løsningene alltid med.`
     ], oppg: [
       { grad: 1, sp: UTEN + D`Løs likningene $x^2-7x+12=0$ og $4x^2=9$.`, svar: D`$(x-3)(x-4)=0$ gir $x=3\lor x=4$. $x^2=\frac{9}{4}$ gir $x=\pm\frac{3}{2}$.` },
-      { grad: 1, sp: UTEN + D`Finn symmetrilinja og bunnpunktet til $f(x)=x^2+6x+4$.`, svar: D`$x=-3$, og $f(-3)=9-18+4=-5$. Bunnpunktet er $(-3,\,-5)$.` },
+      { grad: 1, sp: UTEN + D`Finn symmetrilinja og bunnpunktet til $f(x)=x^2+6x+4$.`, svar: D`$x=-3$, og $f(-3)=9-18+4=-5$. Bunnpunktet er $(-3, -5)$.` },
       { grad: 2, sp: UTEN + D`Løs likningen $3x^2+2x-8=0$.`, svar: D`$x=\frac{-2\pm\sqrt{4+96}}{6}=\frac{-2\pm 10}{6}$, så $x=\frac{4}{3}\lor x=-2$.` },
       { grad: 2, sp: UTEN + D`Løs ulikheten $x^2-5x<0$.`, svar: D`$x(x-5)<0$ mellom nullpunktene: $0<x<5$.` },
       { grad: 3, sp: UTEN + D`Løs likningen $\frac{x+3}{x}=\frac{x}{x-2}$, og kontroller svaret.`, svar: D`$(x+3)(x-2)=x^2$ gir $x^2+x-6=x^2$, så $x=6$. Kontroll: $\frac{9}{6}=\frac{6}{4}$.` },
-      { grad: 3, sp: UTEN + D`En parabel har bunnpunktet $(2,\,-3)$ og går gjennom $(0,\,5)$. Finn funksjonsuttrykket.`, svar: D`$f(x)=a(x-2)^2-3$ og $f(0)=4a-3=5$ gir $a=2$. $f(x)=2(x-2)^2-3=2x^2-8x+5$.` },
+      { grad: 3, sp: UTEN + D`En parabel har bunnpunktet $(2, -3)$ og går gjennom $(0, 5)$. Finn funksjonsuttrykket.`, svar: D`$f(x)=a(x-2)^2-3$ og $f(0)=4a-3=5$ gir $a=2$. $f(x)=2(x-2)^2-3=2x^2-8x+5$.` },
       { grad: 4, sp: MED + D`Billettprisen til en revy er 120 kr, og da kommer 300 personer. For hver krone prisen økes, kommer det 2 færre. Hvilken pris gir størst inntekt, og hvor stor er den?`, svar: D`Øker prisen $x$ kr, er inntekten $I(x)=(120+x)(300-2x)$. Nullpunktene er $-120$ og $150$, og symmetrilinja er $x=15$. Prisen bør være 135 kr. Inntekten er $135\cdot 270=36\,450$ kr.` },
       { grad: 4, sp: UTEN + D`Hypotenusen i en rettvinklet trekant er 2 cm lengre enn den lengste kateten, som igjen er 2 cm lengre enn den korteste. Finn sidene.`, svar: D`La den lengste kateten være $x$: $(x-2)^2+x^2=(x+2)^2$ gir $x^2-8x=0$. $x=0$ passer ikke, så $x=8$. Sidene er 6, 8 og 10 cm.` },
-      { grad: 5, sp: UTEN + D`Linja $y=2x+k$ er tangent til parabelen $y=x^2$, det vil si at de har nøyaktig ett felles punkt. Finn $k$ og punktet.`, svar: D`$x^2-2x-k=0$ skal ha én løsning: $4+4k=0$ gir $k=-1$. Da er $(x-1)^2=0$, og punktet er $(1,\,1)$.` },
+      { grad: 5, sp: UTEN + D`Linja $y=2x+k$ er tangent til parabelen $y=x^2$, det vil si at de har nøyaktig ett felles punkt. Finn $k$ og punktet.`, svar: D`$x^2-2x-k=0$ skal ha én løsning: $4+4k=0$ gir $k=-1$. Da er $(x-1)^2=0$, og punktet er $(1, 1)$.` },
       { grad: 5, sp: UTEN + abc(D`La $f(x)=ax^2+bx+c$ med $a>0$.`, D`Vis at den minste verdien er $c-\frac{b^2}{4a}$.`, D`Bruk dette til å forklare at $f$ har to nullpunkter bare når $b^2-4ac>0$.`), svar: svar(D`$f\left(-\frac{b}{2a}\right)=\frac{b^2}{4a}-\frac{b^2}{2a}+c=c-\frac{b^2}{4a}$`, D`Grafen vender opp. Den krysser $x$-aksen to ganger bare når bunnpunktet er under aksen: $c-\frac{b^2}{4a}<0$. Gang med $4a>0$: $4ac-b^2<0$, altså $b^2-4ac>0$.`) }
     ] }
   ],
@@ -388,7 +388,7 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
 
       $$\cases{2x+y=125 \\ x+2y=115}$$
 
-      Løsningen er et tallpar $(x,\,y)$ som gjør **begge** likningene sanne samtidig.`,
+      Løsningen er et tallpar $(x, y)$ som gjør **begge** likningene sanne samtidig.`,
       { f: graf({ x: [0, 80], y: [0, 130], steg: 10, stegY: 25, h: 270, xnavn: "x", ynavn: "y", f: [{ f: x => 125 - 2 * x, fra: 0, til: 62.5, navn: "2x + y = 125", navnX: 19, ved: 1 }, { f: x => (115 - x) / 2, navn: "x + 2y = 115", navnX: 66, ved: 1 }], punkt: [{ x: 45, y: 35, farge: "rod" }] }, M => tx(M.X(45) - 12, M.Y(35) + 20, "(45, 35)", { f: "rod", s: 16, a: "end" })), t: D`Hver likning er en linje: alle parene som passer med den. Bare skjæringspunktet ligger på begge. Kaffen koster 45 kr og bollen 35 kr.` },
       D`Grafen viser hva som foregår, men den er sjelden nøyaktig nok. Derfor har vi to regnemetoder. Begge har samme mål: å bli kvitt den ene ukjente.`,
       { regel: D`**Innsettingsmetoden:** Finn et uttrykk for den ene ukjente i den ene likningen, og sett det inn i den andre.
@@ -414,8 +414,8 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
         D`I et skjæringspunkt har de to grafene samme $y$. Sett uttrykkene lik hverandre: $x^2-4x+1=x-3$.`,
         D`Samle på én side: $x^2-5x+4=0$, altså $(x-1)(x-4)=0$.`,
         D`$x=1$ gir $y=1-3=-2$. $x=4$ gir $y=4-3=1$.`,
-        D`Skjæringspunktene er $(1,\,-2)$ og $(4,\,1)$. Bruk alltid den enkleste likningen, her linja, når du finner $y$. Kontroller gjerne med den andre: $4^2-4\cdot 4+1=1$.`] },
-      { f: graf({ x: [-1, 6], y: [-5, 5], h: 260, f: [{ f: x => x * x - 4 * x + 1, navn: "y = x² − 4x + 1", navnX: .15, ved: 1, dx: 98, dy: -4 }, { f: x => x - 3, navn: "y = x − 3", navnX: 5.3, ved: -1, dx: -6 }], punkt: [{ x: 1, y: -2, farge: "rod" }, { x: 4, y: 1, farge: "rod" }] }), t: "En linje og en parabel med to skjæringspunkter" },
+        D`Skjæringspunktene er $(1, -2)$ og $(4, 1)$. Bruk alltid den enkleste likningen, her linja, når du finner $y$. Kontroller gjerne med den andre: $4^2-4\cdot 4+1=1$.`] },
+      { f: graf({ x: [-1, 6], y: [-5, 5], h: 260, f: [{ f: x => x * x - 4 * x + 1, navn: "y = x² − 4x + 1", navnX: 3.2, ved: -1 }, { f: x => x - 3, navn: "y = x − 3", navnX: 2.2, ved: 1 }], punkt: [{ x: 1, y: -2, farge: "rod" }, { x: 4, y: 1, farge: "rod" }] }), t: "En linje og en parabel med to skjæringspunkter" },
       { eks: D`Et rektangel har omkretsen 34 cm og diagonalen 13 cm. Finn sidene.`, los: [
         D`La sidene være $x$ og $y$. Omkretsen gir $2x+2y=34$, altså $y=17-x$. Pytagoras gir $x^2+y^2=169$.`,
         D`Sett inn med parentes: $x^2+(17-x)^2=169$.`,
@@ -425,10 +425,10 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
     ], oppg: [
       { grad: 2, sp: D`Løs likningssettet $x+y=10$ og $x-y=3$ i hodet. Forklar hvorfor addisjonsmetoden er så rask her.`, svar: D`Legg sammen: $2x=13$, så $x=6,5$ og $y=3,5$. $y$ faller bort med en gang fordi tallene foran er $1$ og $-1$.` },
       { grad: 4, sp: D`En båt bruker 3 timer på 36 km medstrøms og 4 timer på samme strekning motstrøms. Finn farten i stille vann og farten til strømmen.`, svar: D`$x+y=12$ og $x-y=9$. Båten går 10,5 km/h og strømmen 1,5 km/h.` },
-      { grad: 5, sp: D`Parabelen $y=ax^2+bx+1$ går gjennom $(1,\,6)$ og $(-2,\,3)$. Finn $a$ og $b$.`, svar: D`$a+b=5$ og $4a-2b=2$, altså $2a-b=1$. Legg sammen: $3a=6$, så $a=2$ og $b=3$.` }
+      { grad: 5, sp: D`Parabelen $y=ax^2+bx+1$ går gjennom $(1, 6)$ og $(-2, 3)$. Finn $a$ og $b$.`, svar: D`$a+b=5$ og $4a-2b=2$, altså $2a-b=1$. Legg sammen: $3a=6$, så $a=2$ og $b=3$.` }
     ] },
   { navn: "Ulikheter og fortegnslinje", ferd: ["m11-ulikheter"], inn: [
-      D`En **ulikhet** har ofte uendelig mange løsninger. $3x+2<14$ er sann for alle tall mindre enn 4, og svaret skrives $x<4$ eller $\langle\leftarrow,\,4\rangle$. Vi løser den som en likning, med ett unntak som du må forstå for å huske:`,
+      D`En **ulikhet** har ofte uendelig mange løsninger. $3x+2<14$ er sann for alle tall mindre enn 4, og svaret skrives $x<4$ eller $\langle\leftarrow, 4\rangle$. Vi løser den som en likning, med ett unntak som du må forstå for å huske:`,
       { regel: D`Når vi ganger eller deler begge sider med et **negativt** tall, må ulikhetstegnet **snus**.`, navn: "Snu tegnet" },
       { f: F.svg(440, 134, [36, 100].map((y, i) => { const X = v => 220 + v * 34; let s = F.linje(10, y, 432, y, { b: 2, pil: true }); for (let v = -6; v <= 5; v++) s += F.linje(X(v), y - 4, X(v), y + 4, { b: 1.8 }) + F.tx(X(v), y + 22, tall(v), { s: 13.5 }); (i ? [[-2, "bla"], [-5, "rod"]] : [[2, "bla"], [5, "rod"]]).forEach(([v, f]) => { s += `<circle cx="${X(v)}" cy="${y}" r="6.5" fill="${FARGE[f]}" stroke="#1d1a2f" stroke-width="1.8"/>`; }); return s + F.tx(X(i ? -3.5 : 3.5), y - 12, i ? "−2 > −5" : "2 < 5", { s: 15.5 }); }).join(""), { alt: "Tallene 2 og 5, og speilbildene −2 og −5", maks: 480 }), t: D`Å gange med $-1$ speiler tallinja om null. Det tallet som lå lengst til høyre, havner lengst til venstre.` },
       { eks: D`Løs ulikheten $4-3x\leq 2(x+7)$.`, los: [
@@ -496,7 +496,7 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
       { grad: 1, sp: UTEN + D`Løs ulikheten $5-2x>11$.`, svar: D`$-2x>6$, så $x<-3$.` },
       { grad: 2, sp: UTEN + D`Løs likningssettet $4x+3y=1$ og $2x-y=8$.`, svar: D`Gang den andre med 3 og legg sammen: $10x=25$, så $x=2,5$ og $y=-3$.` },
       { grad: 2, sp: UTEN + D`Løs ulikheten $x^2+x-12\leq 0$.`, svar: D`$(x+4)(x-3)\leq 0$ gir $-4\leq x\leq 3$.` },
-      { grad: 3, sp: UTEN + D`Finn skjæringspunktene mellom $y=x^2-2$ og $y=-x+4$.`, svar: D`$x^2+x-6=0$ gir $x=-3$ og $x=2$. Punktene er $(-3,\,7)$ og $(2,\,2)$.` },
+      { grad: 3, sp: UTEN + D`Finn skjæringspunktene mellom $y=x^2-2$ og $y=-x+4$.`, svar: D`$x^2+x-6=0$ gir $x=-3$ og $x=2$. Punktene er $(-3, 7)$ og $(2, 2)$.` },
       { grad: 3, sp: UTEN + D`Løs ulikheten $\frac{2x-6}{x+1}\geq 0$.`, svar: D`Fortegnet skifter i $-1$ (×) og 3. Svaret er $x<-1$ eller $x\geq 3$.` },
       { grad: 4, sp: UTEN + D`For hvilke verdier av $k$ har $y=x^2$ og $y=4x+k$ to felles punkter?`, svar: D`$x^2-4x-k=0$ må ha positiv diskriminant: $16+4k>0$, så $k>-4$.` },
       { grad: 4, sp: MED + D`To mobilabonnementer koster $A(x)=149+1,2x$ og $B(x)=329+0,3x$ kr når du bruker $x$ GB ekstra data. Når er B billigst? Hva koster de da de er like dyre?`, svar: D`$329+0,3x<149+1,2x$ gir $0,9x>180$ og $x>200$. Ved 200 GB koster begge 389 kr.` },
@@ -511,5 +511,190 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
     D`Snu ulikhetstegnet når du ganger eller deler med et negativt tall.`,
     D`Fortegnslinje: samle på én side, faktoriser, tegn en linje for hver faktor og tell de negative.`,
     D`Gang aldri en ulikhet med noe som inneholder $x$. Tall som gjør nevneren null, er aldri med.`] },
+{ navn: "Polynomer", laer: [
+    "Kjenne igjen polynomfunksjoner og beskrive formen på grafen ut fra uttrykket",
+    "Utføre polynomdivisjon, og forklare hva resten forteller",
+    "Løse likninger av tredje grad når én løsning er et helt tall",
+    "Løse ulikheter av høyere grad og med brøk"],
+  inn: [D`I 1545 ga italieneren Girolamo Cardano ut en bok med en formel for likninger av tredje grad. En av elevene hans fant en for fjerde grad. I nesten tre hundre år lette matematikere etter en for femte grad. Så viste nordmannen Niels Henrik Abel i 1824, bare 21 år gammel, at en slik formel ikke finnes. Beviset er en av de største bragdene i norsk vitenskap.
+
+  Formlene til Cardano er så kronglete at nesten ingen bruker dem. I dette kapitlet lærer du i stedet å redusere: Finner vi én løsning, kan vi dele bort en faktor, og da er graden blitt én lavere. En tredjegradslikning blir til en andregradslikning, og den kan vi.`],
+  del: [
+  { navn: "Polynomfunksjoner", ferd: ["m11-polynom"], inn: [
+      D`Et **polynom** er en sum av ledd på formen $ax^n$, der $n$ er 0, 1, 2, 3 og så videre. $x^3-4x+1$ er et polynom. $\frac{1}{x}$, $\sqrt{x}$ og $2^x$ er ikke det. Den høyeste eksponenten kalles **graden**. En lineær funksjon har grad 1, og en andregradsfunksjon har grad 2.
+
+      Graden sier mye om hvor svingete grafen kan være. En linje snur aldri. En parabel snur én gang. En tredjegradsgraf kan snu to ganger, og en av grad $n$ kan snu høyst $n-1$ ganger.`,
+      { rad: [
+        { f: graf({ x: [-4, 4], y: [-5, 5], b: 215, h: 200, steg: 2, stegY: 2, f: [{ f: x => .5 * x * x * x - 2.5 * x, farge: "bla" }] }), t: "Grad 3: to vendinger" },
+        { f: graf({ x: [-4, 4], y: [-5, 5], b: 215, h: 200, steg: 2, stegY: 2, f: [{ f: x => .2 * x * x * x + .5 * x, farge: "gronn" }] }), t: "Grad 3: ingen vendinger" },
+        { f: graf({ x: [-4, 4], y: [-5, 5], b: 215, h: 200, steg: 2, stegY: 2, f: [{ f: x => .3 * x ** 4 - 2.4 * x * x + 1.5, farge: "oransje" }] }), t: "Grad 4: tre vendinger" }] },
+      { regel: D`Et **nullpunkt** er en $x$-verdi der $f(x)=0$.
+
+        Et **toppunkt** er et punkt på grafen som ligger høyere enn punktene like ved. Et **bunnpunkt** ligger lavere enn punktene like ved. Med ett ord heter de **ekstremalpunkter**.`, navn: "Viktige punkter på grafen" },
+      D`Legg merke til ordene «like ved». Et toppunkt trenger ikke være det høyeste stedet på hele grafen, akkurat som en fjelltopp ikke trenger å være den høyeste i landet.
+
+      ### Fra faktorer til graf
+      Er polynomet faktorisert, kan vi tegne en god skisse uten verktøy. Nullpunktene leser vi rett av, for et produkt er null når en av faktorene er null. Resten handler om hva som skjer langt ute.
+
+      Ta $f(x)=x^3-100x^2$. For $x=10$ er $-100x^2=-10\,000$ mye viktigere enn $x^3=1000$. Men for $x=1000$ er $x^3$ en milliard, mens $100x^2$ bare er 100 millioner. **Leddet av høyest grad vinner alltid til slutt.** Derfor er det nok å se på det når vi lurer på hva som skjer ytterst til venstre og ytterst til høyre.`,
+      { tab: [["Leddet av høyest grad", "Langt til venstre", "Langt til høyre"], [D`$2x^2$ (jevn grad, positivt tall)`, "opp", "opp"], [D`$-2x^2$ (jevn grad, negativt tall)`, "ned", "ned"], [D`$x^3$ (odde grad, positivt tall)`, "ned", "opp"], [D`$-x^3$ (odde grad, negativt tall)`, "opp", "ned"]], t: "Et negativt tall opphøyd i en odde eksponent er negativt. I en jevn eksponent er det positivt." },
+      { eks: D`Skisser grafen til $f(x)=\frac{1}{2}(x+3)(x-1)(x-4)$.`, los: [
+        D`Nullpunktene er $-3$, $1$ og $4$.`,
+        D`Skjæringen med $y$-aksen: $f(0)=\frac{1}{2}\cdot 3\cdot(-1)\cdot(-4)=6$.`,
+        D`Ganger vi ut, blir det høyeste leddet $\frac{1}{2}x^3$. Grafen kommer altså nedenfra til venstre og går opp til høyre.`,
+        { t: D`Tegn en jevn kurve gjennom punktene. Den må være over aksen mellom $-3$ og $1$, og under mellom $1$ og $4$:`, f: graf({ x: [-5, 6], y: [-10, 12], stegY: 2, h: 270, f: [{ f: x => .5 * (x + 3) * (x - 1) * (x - 4), navn: "f", navnX: 4.6, ved: 1 }], punkt: [{ x: -3, y: 0, farge: "gronn" }, { x: 1, y: 0, farge: "gronn" }, { x: 4, y: 0, farge: "gronn" }, { x: 0, y: 6, farge: "oransje" }] }) }] },
+      { eks: D`En tredjegradsfunksjon har nullpunktene $-1$, $2$ og $5$, og skjærer $y$-aksen i $-20$. Finn uttrykket.`, los: [
+        D`Nullpunktene gir faktorene: $f(x)=a(x+1)(x-2)(x-5)$. Faktoren $a$ må med, for den endrer ikke nullpunktene, bare hvor bratt grafen er.`,
+        D`$f(0)=a\cdot 1\cdot(-2)\cdot(-5)=10a$. Dette skal være $-20$, så $a=-2$.`,
+        D`$f(x)=-2(x+1)(x-2)(x-5)$. Tallet foran $x^3$ er negativt, så grafen går ned mot høyre.`] },
+      D`### Når to nullpunkter faller sammen
+      Funksjonen $g(x)=(x-2)^2(x+1)$ har bare to nullpunkter, $2$ og $-1$, selv om graden er 3. Faktoren $x-2$ er der to ganger. Vi sier at $x=2$ er et **dobbelt nullpunkt**. Kvadratet $(x-2)^2$ er aldri negativt, så $g$ skifter ikke fortegn der. Grafen så vidt rører aksen og snur, akkurat som en parabel med ett nullpunkt.`,
+      { f: graf({ x: [-3, 4], y: [-5, 7], stegY: 2, h: 230, f: [{ f: x => (x - 2) ** 2 * (x + 1), navn: "g", navnX: 3, ved: -1 }], punkt: [{ x: 2, y: 0, farge: "rod" }, { x: -1, y: 0, farge: "gronn" }] }), t: D`I $x=-1$ krysser grafen aksen. I $x=2$ berører den den bare.` },
+      D`Toppunkter og bunnpunkter for grad 3 og høyere finner vi foreløpig med graftegner. I kapittel 10 lærer du å regne dem ut.`,
+      { eks: D`Av en papplate på 30 cm × 20 cm klippes like store kvadrater bort i hjørnene, og sidene brettes opp til en eske uten lokk. Hvor store kvadrater gir størst volum?`, los: [
+        D`La siden i kvadratene være $x$ cm. Høyden blir $x$, lengden $30-2x$ og bredden $20-2x$.`,
+        D`Volumet er $V(x)=x(30-2x)(20-2x)$, et polynom av tredje grad. Vi kan ikke klippe mer enn halve bredden, så $D_V=\langle 0, 10\rangle$.`,
+        { t: D`Graftegneren gir toppunktet, omtrent $(3,92; 1056)$:`, f: graf({ x: [0, 18], y: [-400, 1200], steg: 2, stegY: 200, h: 250, xnavn: "cm", ynavn: "cm³", f: [{ f: x => x * (30 - 2 * x) * (20 - 2 * x), fra: 0, til: 10, navn: "V", navnX: 7, ved: 1 }, { f: x => x * (30 - 2 * x) * (20 - 2 * x), fra: 10, til: 18, stiplet: true, farge: "graa" }], punkt: [{ x: 3.92, y: 1056.3, farge: "rod" }] }) },
+        D`Kvadratene bør ha side på omtrent 3,9 cm, og esken rommer da litt over 1 liter. Den stiplede delen av grafen hører til formelen, men ikke til virkeligheten: Der er bredden negativ.`] },
+      { feil: D`Nullpunktet er $(4, 0)$.`, rett: D`Nullpunktet er **tallet** $x=4$. Punktet $(4, 0)$ er skjæringspunktet med $x$-aksen. Lærere og sensorer skiller mellom de to.` },
+      { tenk: D`Hvorfor har alle tredjegradsfunksjoner minst ett nullpunkt, mens andregradsfunksjoner kan være uten?`, svar: D`En tredjegradsgraf går ned i den ene enden og opp i den andre. Den er sammenhengende og må derfor krysse $x$-aksen et sted. En parabel peker samme vei i begge ender og kan holde seg på én side.` }
+    ], oppg: [
+      { grad: 2, sp: D`Hvor går grafen til $f(x)=-3x^4+50x^3+7$ langt til venstre og langt til høyre?`, svar: D`Leddet $-3x^4$ bestemmer. Jevn grad og negativt tall: ned i begge ender.` },
+      { grad: 4, sp: D`Løs likningen $x^4-5x^2+4=0$ ved å sette $u=x^2$. Skisser grafen til $f(x)=x^4-5x^2+4$.`, linjer: 5, svar: D`$u^2-5u+4=0$ gir $u=1$ eller $u=4$. Da er $x=\pm 1$ eller $x=\pm 2$. Grafen går opp i begge ender, skjærer $y$-aksen i 4 og er symmetrisk om den.` },
+      { grad: 5, sp: D`Finn et polynom av grad 3 som har et dobbelt nullpunkt i $x=1$, et nullpunkt i $x=-4$, og der $f(2)=12$.`, svar: D`$f(x)=a(x-1)^2(x+4)$ og $f(2)=6a=12$ gir $a=2$. $f(x)=2(x-1)^2(x+4)$.` }
+    ] },
+  { navn: "Polynomdivisjon", ferd: ["m11-polynomdivisjon"], inn: [
+      D`Du kan å dele tall på papiret: Hvor mange ganger går divisoren opp i de første sifrene? Gang tilbake, trekk fra, flytt ned neste siffer, og gjenta. Polynomer deles på akkurat samme måte. Den eneste forskjellen er at vi har potenser av $x$ der vi før hadde potenser av 10.`,
+      { f: divisjon([1, -2, -5, 6], [1, -1]), t: D`$(x^3-2x^2-5x+6):(x-1)=x^2-x-6$` },
+      { eks: D`Utfør divisjonen $(x^3-2x^2-5x+6):(x-1)$ steg for steg.`, los: [
+        D`**Del:** Se bare på leddene av høyest grad. $x^3:x=x^2$. Det er første ledd i svaret.`,
+        D`**Gang tilbake:** $x^2\cdot(x-1)=x^3-x^2$. Skriv det under, i parentes med minus foran.`,
+        D`**Trekk fra:** $x^3-2x^2-(x^3-x^2)=-x^2$. Flytt ned neste ledd, $-5x$.`,
+        D`**Gjenta:** $-x^2:x=-x$. Gang tilbake: $-x^2+x$. Trekk fra: $-5x-x=-6x$. Flytt ned 6.`,
+        D`Siste runde: $-6x:x=-6$. Gang tilbake: $-6x+6$. Trekk fra: 0. Divisjonen går opp.`,
+        D`Kontroll: $(x-1)(x^2-x-6)=x^3-x^2-6x-x^2+x+6=x^3-2x^2-5x+6$.`] },
+      { feil: D`$x^3-2x^2-x^3-x^2=-3x^2$ når vi trekker fra $x^3-x^2$.`, rett: D`Minustegnet gjelder begge leddene i parentesen: $x^3-2x^2-(x^3-x^2)=-2x^2+x^2=-x^2$. Skriv alltid parentesen. Det er den vanligste feilen i hele kapitlet.` },
+      { eks: D`Utfør divisjonen $(2x^3+3x^2-5):(x+2)$.`, los: [
+        D`Det mangler et ledd med $x$. Skriv $0x$, så kolonnene stemmer.`,
+        { t: D`Still opp og regn:`, f: divisjon([2, 3, 0, -5], [1, 2]) },
+        D`Vi står igjen med $-9$, og $-9$ kan ikke deles på $x$. Det er **resten**: $\frac{2x^3+3x^2-5}{x+2}=2x^2-x+2-\frac{9}{x+2}$.`] },
+      D`### Hva resten forteller
+      Når vi deler 17 på 5, får vi 3 og rest 2. Det betyr at $17=5\cdot 3+2$. For polynomer er det likedan. Deler vi $P(x)$ på $x-a$, får vi et svar $Q(x)$ og en rest $r$ som er et tall:
+
+      $$P(x)=(x-a)\cdot Q(x)+r$$
+
+      Dette er en identitet, så den gjelder for alle $x$. Sett inn $x=a$. Da blir parentesen null, og alt som blir igjen, er $P(a)=r$. Uten å dele kan vi altså finne resten!`,
+      { regel: D`Når $P(x)$ deles på $x-a$, er resten $P(a)$.
+
+        Derfor går divisjonen opp **hvis og bare hvis** $P(a)=0$:
+
+        $$(x-a)\text{ er en faktor i }P(x)\quad\Leftrightarrow\quad P(a)=0$$`, navn: "Rest og faktor" },
+      D`Setningen binder sammen to ting vi har sett hver for seg. Et nullpunkt gir en faktor, og en faktor gir et nullpunkt. Det er nøkkelen til likninger av tredje grad.
+
+      ### Å løse en tredjegradslikning
+      Vi må finne den første løsningen selv. Heldigvis er det få kandidater. Er alle tallene i $x^3+bx^2+cx+d=0$ hele, og er $n$ en heltallig løsning, så er $n^3+bn^2+cn=-d$. Venstresiden har $n$ som faktor. Altså må $n$ **gå opp i konstantleddet** $d$.
+
+      Oppskriften blir: Prøv tallene som går opp i konstantleddet, de minste først. Når ett av dem gir null, deler du bort faktoren og løser andregradslikningen som er igjen. Gir ingen av dem null, har likningen ingen heltallige løsninger. Da må du bruke digitale verktøy, for løsninger finnes det likevel.`,
+      { eks: D`Løs likningen $x^3-7x+6=0$.`, los: [
+        D`Tallene som går opp i 6, er $\pm 1$, $\pm 2$, $\pm 3$ og $\pm 6$. Prøv $x=1$: $1-7+6=0$. Vi har truffet på første forsøk.`,
+        { t: D`Da er $x-1$ en faktor. Del, og husk $0x^2$:`, f: divisjon([1, 0, -7, 6], [1, -1]) },
+        D`Likningen er blitt $(x-1)(x^2+x-6)=0$. Den andre faktoren kan vi: $x^2+x-6=(x+3)(x-2)$.`,
+        D`Løsningene er $x=1$, $x=2$ og $x=-3$. Kontroller den siste: $-27+21+6=0$.`] },
+      { eks: D`For hvilken verdi av $k$ er $x+3$ en faktor i $P(x)=x^3+kx^2-4x+6$?`, los: [
+        D`$x+3=x-(-3)$, så vi krever at $P(-3)=0$.`,
+        D`$P(-3)=-27+9k+12+6=9k-9$.`,
+        D`$9k-9=0$ gir $k=1$. Vi slapp å dele.`] },
+      { tenk: D`Et rom har volumet $V(x)=x^3+9x^2+26x+24$ og høyden $x+2$. Hvordan vet du at divisjonen må gå opp? Finn lengde og bredde når alle målene er på formen $x$ pluss et helt tall.`, svar: D`Volumet er høyde ganger grunnflate, så høyden er en faktor. ($V(-2)=-8+36-52+24=0$.) Grunnflaten er $x^2+7x+12=(x+3)(x+4)$.` }
+    ], oppg: [
+      { grad: 2, sp: D`Finn resten når $x^{10}-3x+5$ deles på $x-1$, uten å dele.`, svar: D`$P(1)=1-3+5=3$` },
+      { grad: 4, sp: D`Løs likningen $2x^3-3x^2-11x+6=0$.`, svar: D`$x=3$ passer: $54-27-33+6=0$. Divisjon gir $(x-3)(2x^2+3x-2)$. abc-formelen gir $x=\frac{1}{2}$ og $x=-2$.` },
+      { grad: 5, sp: D`Når $P(x)=x^3+ax^2+bx-4$ deles på $x-1$, blir resten $-6$. Når det deles på $x+2$, blir resten 0. Finn $a$ og $b$.`, svar: D`$P(1)=a+b-3=-6$ gir $a+b=-3$. $P(-2)=4a-2b-12=0$ gir $2a-b=6$. Legg sammen: $3a=3$, $a=1$ og $b=-4$.` }
+    ] },
+  { navn: "Ulikheter med polynomer og brøker", ferd: ["m11-ulikhet-hoyere"], inn: [
+      D`En bedrift finner ut at overskuddet er $O(x)=-x^3+6x^2+15x-56$ tusen kroner når den produserer $x$ hundre enheter i uka. Når går den med overskudd? Det er en ulikhet av tredje grad, og nå har vi alt vi trenger. Metoden fra kapittel 7 er uendret. Det nye er at faktoriseringen krever polynomdivisjon.
+
+      La oss begynne med et enklere eksempel og se hvorfor metoden virker. Et polynom har en graf uten hopp og hull. Skal den komme fra undersiden av $x$-aksen til oversiden, må den krysse aksen, og det skjer i et nullpunkt. Kjenner vi alle nullpunktene, har vi derfor delt tallinja i områder der fortegnet er fast. Ett testtall fra hvert område ville vært nok. Fortegnslinja gjør det samme, men mer oversiktlig.`,
+      { f: graf({ x: [-4, 5], y: [-8, 10], stegY: 2, h: 260, f: [{ f: x => x ** 3 - 2 * x * x - 5 * x + 6, fra: -4, til: -2, farge: "rod" }, { f: x => x ** 3 - 2 * x * x - 5 * x + 6, fra: -2, til: 1, farge: "gronn" }, { f: x => x ** 3 - 2 * x * x - 5 * x + 6, fra: 1, til: 3, farge: "rod" }, { f: x => x ** 3 - 2 * x * x - 5 * x + 6, fra: 3, til: 5, farge: "gronn" }], punkt: [{ x: -2, y: 0, farge: "ink" }, { x: 1, y: 0, farge: "ink" }, { x: 3, y: 0, farge: "ink" }] }), t: D`$P(x)=x^3-2x^2-5x+6$. Grafen er sammenhengende, så den kan bare bytte side av $x$-aksen i et nullpunkt. Mellom to nullpunkter er fortegnet det samme hele veien.` },
+      { eks: D`Løs ulikheten $x^3-2x^2-5x+6<0$.`, los: [
+        D`Finn et nullpunkt: $x=1$ gir $1-2-5+6=0$. Divisjonen gjorde vi i forrige delkapittel: $(x-1)(x^2-x-6)$.`,
+        D`Faktoriser ferdig: $(x-1)(x+2)(x-3)<0$.`,
+        { t: D`Fortegnslinje med én rad for hver faktor:`, f: fortegn([-2, 1, 3], [["x + 2", [-1, 1, 1, 1], ["0"]], ["x − 1", [-1, -1, 1, 1], ["", "0"]], ["x − 3", [-1, -1, -1, 1], ["", "", "0"]], ["P(x)", [-1, 1, -1, 1], ["0", "0", "0"]]], { los: [[-1, 0], [1, 2]] }) },
+        D`Tre minustegn gir minus, to gir pluss, ett gir minus, og ingen gir pluss. Løsningen er $x<-2$ eller $1<x<3$.`,
+        D`Kontroll med $x=0$: $6<0$ er usant, og 0 er heller ikke i løsningen vår.`] },
+      D`### Når en faktor er kvadrert
+      Mange tror at fortegnet *alltid* skifter i et nullpunkt. Det gjør det ikke når faktoren er der to ganger. De to like faktorene skifter fortegn samtidig, og minus ganger minus er pluss.`,
+      { eks: D`Løs ulikheten $x^3-3x+2\geq 0$.`, los: [
+        D`$x=1$ gir $1-3+2=0$. Divisjon med $x-1$ gir $x^2+x-2=(x+2)(x-1)$.`,
+        D`Altså $(x-1)^2(x+2)\geq 0$. Kvadratet er null når $x=1$ og positivt ellers.`,
+        { t: D`Bare $x+2$ avgjør fortegnet:`, f: fortegn([-2, 1], [["(x − 1)²", [1, 1, 1], ["", "0"]], ["x + 2", [-1, 1, 1], ["0"]], ["(x − 1)²(x + 2)", [-1, 1, 1], ["0", "0"]]], { los: [[0, 2]] }) },
+        D`Løsningen er $x\geq -2$. I $x=1$ er uttrykket null, og det er tillatt når tegnet er $\geq$. Hadde det stått $>$, måtte vi skrevet $x>-2$ og $x\neq 1$.`] },
+      D`### Brøker med polynomer
+      For brøker er oppskriften den samme som før: Samle alt på én side, sett på felles brøkstrek og faktoriser både teller og nevner.`,
+      { eks: D`Løs ulikheten $\frac{x^2+3}{x-1}>x+3$.`, los: [
+        D`Samle: $\frac{x^2+3}{x-1}-(x+3)>0$. Parentesen er viktig.`,
+        D`Felles brøkstrek: $\frac{x^2+3-(x+3)(x-1)}{x-1}=\frac{x^2+3-(x^2+2x-3)}{x-1}=\frac{-2x+6}{x-1}$.`,
+        D`Altså $\frac{-2(x-3)}{x-1}>0$. Teller og nevner må ha samme fortegn. Telleren er positiv når $x<3$, nevneren når $x>1$.`,
+        D`Begge er positive når $1<x<3$. Begge er negative når $x>3$ og $x<1$ samtidig, og det er umulig. Svaret er $1<x<3$.`] },
+      { feil: D`$\frac{x+1}{x-5}>2$ gir $x+1>2(x-5)$.`, rett: D`Det er bare riktig når $x>5$. Er $x<5$, er nevneren negativ, og tegnet må snus. Bruk fortegnslinje, så slipper du å dele opp i tilfeller.` },
+      { eks: D`Når går bedriften fra innledningen med overskudd? $O(x)=-x^3+6x^2+15x-56$, der $x\geq 0$.`, los: [
+        D`Prøv tall som går opp i 56. $x=7$ gir $-343+294+105-56=0$.`,
+        D`Sett $-1$ utenfor og del: $x^3-6x^2-15x+56=(x-7)(x^2+x-8)$.`,
+        D`abc-formelen på den siste: $x=\frac{-1\pm\sqrt{33}}{2}$, altså $x\approx 2,37$ og $x\approx -3,37$. Bare den positive er aktuell.`,
+        D`$O(x)=-(x-7)(x^2+x-8)$. Test et tall mellom: $O(5)=-125+150+75-56=44>0$. Utenfor: $O(0)=-56<0$ og $O(8)=-512+384+120-56=-64<0$.`,
+        D`Bedriften går med overskudd når den produserer mellom omtrent 237 og 700 enheter i uka.`] },
+      { tenk: D`Hvor mange minustegn må det være i en kolonne på fortegnslinja for at produktet skal bli negativt? Gjelder det samme når noen av faktorene står i nevneren?`, svar: D`Et odde antall. Det gjelder også for brøker, for å dele på et negativt tall skifter fortegn på samme måte som å gange med det.` }
+    ], oppg: [
+      { grad: 3, sp: D`Løs ulikheten $x^3>4x$.`, svar: D`$x(x+2)(x-2)>0$ gir $-2<x<0$ eller $x>2$. (Vi kan ikke dele på $x$, for fortegnet er ukjent.)` },
+      { grad: 4, sp: D`Løs ulikheten $\frac{x^2-x-6}{x^2-1}\leq 0$.`, svar: D`$\frac{(x+2)(x-3)}{(x+1)(x-1)}\leq 0$. Fortegnet skifter i $-2$, $-1$, $1$ og $3$: $-2\leq x<-1$ eller $1<x\leq 3$.` },
+      { grad: 5, sp: D`Vis at $x^3+1\geq x^2+x$ for alle $x\geq -1$.`, svar: D`$x^3-x^2-x+1=x^2(x-1)-(x-1)=(x-1)(x^2-1)=(x-1)^2(x+1)$. Kvadratet er aldri negativt, og $x+1\geq 0$ når $x\geq -1$.` }
+    ] },
+  { navn: "Test deg selv", km: "KM12761 KM12768", inn: [
+      D`Fra kapittel 5 til 8 har du bygd opp en verktøykasse: kvadratsetninger, abc-formelen, polynomdivisjon og fortegnslinje. I oppgavene her trenger du ofte flere av dem etter hverandre. Rekkefølgen er nesten alltid slik:
+
+      1. Få alt på én side.
+      2. Se etter felles faktor og kvadratsetninger.
+      3. Er det grad 3 igjen, finn et nullpunkt blant tallene som går opp i konstantleddet.
+      4. Del, og faktoriser andregradsuttrykket som blir igjen.
+      5. Likning: les av nullpunktene. Ulikhet: tegn fortegnslinje.`,
+      { eks: D`Gitt $f(x)=x^3-4x^2+x+6$. Faktoriser $f(x)$, løs $f(x)\leq 0$, og forkort $\frac{f(x)}{x^2-9}$.`, navn: "Tre spørsmål om samme polynom", los: [
+        D`Prøv $\pm 1$: $f(1)=4$, men $f(-1)=-1-4-1+6=0$. Altså er $x+1$ en faktor.`,
+        { t: D`Divisjon:`, f: divisjon([1, -4, 1, 6], [1, 1]) },
+        D`$x^2-5x+6=(x-2)(x-3)$, så $f(x)=(x+1)(x-2)(x-3)$.`,
+        D`Leddet av høyest grad er $x^3$, så grafen kommer nedenfra. Fortegnet er minus, pluss, minus, pluss. Derfor er $f(x)\leq 0$ når $x\leq -1$ eller $2\leq x\leq 3$.`,
+        D`$\frac{(x+1)(x-2)(x-3)}{(x+3)(x-3)}=\frac{(x+1)(x-2)}{x+3}$, for $x\neq\pm 3$.`] },
+      { eks: D`Grafene til $f(x)=x^3-2x$ og $g(x)=x^2$ er gitt. Finn skjæringspunktene ved regning, og avgjør når $f(x)>g(x)$.`, navn: "Med og uten digitale verktøy", los: [
+        D`$x^3-2x=x^2$ gir $x^3-x^2-2x=0$. Her er $x$ en felles faktor, så vi slipper å dele: $x(x^2-x-2)=x(x-2)(x+1)=0$.`,
+        D`$x=-1$, $x=0$ og $x=2$. Bruk $g$ til å finne $y$: punktene er $(-1, 1)$, $(0, 0)$ og $(2, 4)$.`,
+        D`$f(x)>g(x)$ når $x(x-2)(x+1)>0$: $-1<x<0$ eller $x>2$.`,
+        { t: D`I CAS kan alt kontrolleres med to kommandoer:`, f: cas([["Løs(x^3 - 2x = x^2)", D`$x=-1$, $x=0$, $x=2$`], ["Løs(x^3 - 2x > x^2)", D`$-1<x<0$, $x>2$`]]) }] },
+      { f: graf({ x: [-3, 4], y: [-4, 8], stegY: 2, h: 250, f: [{ f: x => x ** 3 - 2 * x, navn: "f", navnX: 2.2, ved: 1 }, { f: x => x * x, navn: "g", navnX: 2.6, ved: -1 }], punkt: [{ x: -1, y: 1, farge: "rod" }, { x: 0, y: 0, farge: "rod" }, { x: 2, y: 4, farge: "rod" }] }), t: D`Mellom $-1$ og $0$, og til høyre for 2, ligger $f$ over $g$.` },
+      D`Se hvordan de to første eksemplene startet likt: Alt ble samlet på én side, og så faktorisert. Det første krevde polynomdivisjon, det andre bare en felles faktor. Gå aldri rett på polynomdivisjon uten å ha sett etter en felles faktor først. Den som deler $x^3-x^2-2x$ på $x-2$, får riktig svar, men bruker fem ganger så lang tid.
+
+      Kontroller også faktoriseringen på en rask måte: Gang sammen de siste leddene i hver parentes. Produktet skal bli konstantleddet i polynomet. I $(x+1)(x-2)(x-3)$ er det $1\cdot(-2)\cdot(-3)=6$, som stemmer. Gang så sammen de første leddene, og se at du får leddet av høyest grad. Stemmer begge deler, er det liten sjanse for at noe er galt. Vil du være helt sikker, setter du inn et tall, for eksempel $x=1$, i både det faktoriserte og det opprinnelige uttrykket og ser at svarene blir like.
+
+      ### Når tallene ikke er hele`,
+      D`CAS står for et program som regner med bokstaver. Det er nyttig, men det svarer bare på det du spør om. Får du beskjed om å løse «ved regning», skal mellomregningen stå på papiret, og da bruker du verktøyet som kontroll. Er hjelpemidler tillatt, er det lov å la det gjøre arbeidet. Skriv likevel alltid hvilken kommando du brukte og hva svaret betyr.
+
+      Finner du ikke noe heltallig nullpunkt, er det to muligheter. Enten har du regnet feil, eller så har polynomet bare nullpunkter som ikke er hele tall. Da trenger du en graftegner, CAS eller en numerisk metode. I kapittel 14 skriver vi et program som finner slike nullpunkter med så mange desimaler vi vil. Abel viste som nevnt at det ikke finnes noen generell formel fra grad 5 og oppover, så numeriske metoder er på ingen måte juks. Ofte er de den eneste veien.`
+    ], oppg: [
+      { grad: 1, sp: UTEN + D`Finn nullpunktene til $f(x)=2x(x-3)(x+7)$.`, svar: D`$x=0$, $x=3$ og $x=-7$` },
+      { grad: 1, sp: UTEN + D`Utfør divisjonen $(x^2+2x-15):(x-3)$.`, svar: D`$x+5$` },
+      { grad: 2, sp: UTEN + D`Utfør divisjonen $(x^3-3x^2+4):(x-2)$, og faktoriser polynomet så mye som mulig.`, svar: D`$x^2-x-2$. $x^3-3x^2+4=(x-2)^2(x+1)$` },
+      { grad: 2, sp: UTEN + D`Løs likningen $x^3-x^2-12x=0$.`, svar: D`$x(x-4)(x+3)=0$ gir $x=0$, $x=4$ og $x=-3$.` },
+      { grad: 3, sp: UTEN + D`Løs likningen $x^3+2x^2-5x-6=0$.`, svar: D`$x=2$ passer. Divisjon gir $x^2+4x+3=(x+1)(x+3)$. Løsningene er $2$, $-1$ og $-3$.` },
+      { grad: 3, sp: UTEN + D`Løs ulikheten $(x-1)(x+2)^2<0$.`, svar: D`Kvadratet er positivt når $x\neq -2$. Da må $x<1$. Svaret er $x<1$ og $x\neq -2$.` },
+      { grad: 4, sp: UTEN + D`Vis at $x-2$ er en faktor i $x^3+x^2-4x-4$, og forkort $\frac{x^3+x^2-4x-4}{x^2-x-2}$.`, svar: D`$P(2)=8+4-8-4=0$. $P(x)=(x-2)(x+1)(x+2)$, og nevneren er $(x-2)(x+1)$. Svaret er $x+2$, for $x\neq 2$ og $x\neq -1$.` },
+      { grad: 4, sp: MED + D`En sylinder uten lokk skal lages av 600 cm² blikk. Volumet kan skrives $V(r)=300r-\frac{\pi r^3}{2}$, der $r$ er radien i cm. Finn med graftegner hvilken radius som gir størst volum.`, svar: D`Toppunktet er omtrent $(7,98; 1596)$. Radien bør være ca. 8,0 cm, og volumet er ca. 1,6 liter.` },
+      { grad: 5, sp: UTEN + D`For hvilke verdier av $k$ har $f(x)=(x-1)(x^2+kx+4)$ tre ulike nullpunkter?`, svar: D`Andregradsfaktoren må ha to nullpunkter: $k^2-16>0$, altså $k<-4$ eller $k>4$. Ingen av dem kan være 1: $1+k+4\neq 0$, så $k\neq -5$. Svaret er $k<-4$ (men $k\neq -5$) eller $k>4$.` },
+      { grad: 5, sp: UTEN + abc(D`Se på divisjonen $(x^n-1):(x-1)$ for $n=2$, $3$ og $4$.`, D`Utfør divisjonene.`, D`Hva tror du svaret blir for et vilkårlig $n$? Begrunn ved å gange ut.`, D`Bruk det til å regne ut $1+2+4+8+…+2^9$.`), bred: true, svar: svar(D`$x+1$, $x^2+x+1$ og $x^3+x^2+x+1$`, D`$x^{n-1}+…+x+1$. Ganger vi med $x-1$, opphever alle leddene hverandre unntatt $x^n$ og $-1$.`, D`Sett $x=2$ og $n=10$: $\frac{2^{10}-1}{2-1}=1023$.`) }
+    ] }
+  ],
+  sam: [
+    D`Et polynom er en sum av ledd $ax^n$. Leddet av høyest grad bestemmer hvordan grafen går langt ute.`,
+    D`Et faktorisert polynom viser nullpunktene. En dobbel faktor gir et nullpunkt uten fortegnsskifte.`,
+    D`Polynomdivisjon: del, gang tilbake, trekk fra med parentes, flytt ned. Skriv $0x$ der et ledd mangler.`,
+    D`Resten når $P(x)$ deles på $x-a$, er $P(a)$. Er $P(a)=0$, er $x-a$ en faktor.`,
+    D`Tredjegradslikning: prøv tall som går opp i konstantleddet, del, og løs andregradslikningen som blir igjen.`,
+    D`Ulikhet: samle på én side, faktoriser og bruk fortegnslinje.`] }
 ]];
 }

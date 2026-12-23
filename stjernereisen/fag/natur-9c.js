@@ -1,0 +1,475 @@
+/* Stjernereisen: naturfag, 9. trinn, tredje del (evolusjon, arv og kroppens signaler). Formatet står i OPPSKRIFT.md, og planen i plan/natur-9.js. */
+{
+/* ---------- Hjelpere (de samme øverst i alle filene for 9. trinn) ----------
+   Innholdet skrives som linjer med felt skilt av #. Flere ting i ett felt skilles med |, og ¤ er linjeskift.
+   Q spørsmål:  grad # spørsmål # svar # galt|galt|galt # forklaring # hint # figur (navn i FIG). «galt~hvorfor» gir egen melding. Flere svar: svar|svar
+   P påstander: grad # sann # usann (den usanne er en vanlig misforståelse, og den sanne retter den)
+   B begreper:  grad # ord # forklaring
+   K rekkefølge: grad # oppgave # første|andre|tredje # forklaring # hint
+   Y fyll inn:  grad # tekst med [riktig|galt|galt] # forklaring # hint
+   I bilder:    { b: "vulkan", d: "grad # nøkkel til delen # navnet i setning # hva delen er eller gjør" }
+   S sortering, X egne oppgaver [vekt, fra grad, til grad, (r, n) => oppgave], V vekt på hver liste */
+const R = s => s.trim().split("\n").filter(l => l.trim()).map(l => l.split("#").map(x => x.trim()));
+const D = s => (s || "").split("|").map(x => x.trim()).filter(Boolean);
+const og = l => l.length < 2 ? l.join("") : l.slice(0, -1).join(", ") + " og " + l[l.length - 1];
+const stor1 = s => s[0].toUpperCase() + s.slice(1);
+const pkt = s => /[.!?»]$/.test(s) ? s : s + ".";
+const ny = s => (s || "").replace(/ ?¤ ?/g, "\n");
+const nar = (l, n, d = 0) => l.filter(x => Math.abs(x.n - n) <= d);
+const velg = (r, l) => { let t = r.des(0, 1, 4) * l.reduce((a, x) => a + x[0], 0); for (const [v, f] of l) if ((t -= v) <= 0) return f; return l[l.length - 1][1]; };
+const FIG = {};
+const figur = f => !f ? undefined : FIG[f] ? FIG[f]() : (() => { throw new Error("mangler figur " + f); })();
+const VINK = { valg: "Stryk først de svarene du er sikker på er feil.", flervalg: "Vurder hver påstand for seg. Se etter ord som «alle», «bare» og «aldri».", sorter: "Ta én ting om gangen. Hva kjennetegner den?", par: "Ta det du er sikrest på først. Da blir det færre igjen å velge mellom.", rekke: "Finn det som må komme først, og det som må komme sist.", fyll: "Les hele setningen med hvert av ordene.", trykk: "Se nøye på hele tegningen før du trykker.", tall: "Skriv opp tallene med enhet. Hvilken formel har akkurat de størrelsene?", sim: "Flytt litt om gangen, og se hva som endrer seg.", bygg: "Hva må skje aller først?" };
+const lesQ = s => R(s).map(([n, sp, svar, feil, los, hint, fig]) => { const hvis = {}; const fl = D(feil).map(x => { const [a, b] = x.split("~").map(z => z.trim()); if (b) hvis[a] = b; return a; }); return { n: +n, sp: ny(sp), svar: D(svar), feil: fl, hvis, los: ny(los), hint, fig }; });
+const still = (q, r) => ({ ...(q.svar.length > 1 ? { type: "flervalg", riktige: q.svar, feil: r.trekk(q.feil, Math.min(4, q.feil.length)) } : { type: "valg", svar: q.svar[0], feil: r.trekk(q.feil, Math.min(3, q.feil.length)), ...(Object.keys(q.hvis).length ? { hvis: q.hvis } : {}) }), sp: q.sp + (q.svar.length > 1 && !/[Vv]elg/.test(q.sp) ? " Velg alle som passer." : ""), fig: figur(q.fig), losning: q.los, hint: q.hint });
+const spm = (l, n, r) => still(r.av(nar(l, n)), r);
+// Påstander: velg dem som stemmer, eller sorter dem
+const sant = (l, n, r) => {
+  const t = r.trekk(nar(l, n, 1), n < 3 ? 4 : 5), k = r.hel(2, t.length - 1), ja = t.slice(0, k), nei = t.slice(k), los = nei.map(x => `«${x.nei}» stemmer ikke. ${x.ja}`).join("\n");
+  return r.sjanse(.6) ? { type: "flervalg", sp: "Hvilke påstander stemmer?", riktige: ja.map(x => x.ja), feil: nei.map(x => x.nei), losning: los } : { type: "sorter", sp: "Stemmer påstanden, eller stemmer den ikke?", kurver: ["Stemmer", "Stemmer ikke"], ting: r.bland([...ja.map(x => [x.ja, 0]), ...nei.map(x => [x.nei, 1])]), losning: los };
+};
+// Begreper: par, ordet til forklaringen, eller forklaringen til ordet
+const begrep = (l, n, r) => {
+  const f = nar(l, n, 1), x = r.av(f), andre = r.trekk(f.filter(y => y !== x), 3), los = `**${stor1(x.ord)}:** ${pkt(x.fork)}`, v = r.hel(1, 10);
+  if (v <= 3) { const p = r.trekk(f, Math.min(f.length, n < 3 ? 4 : 5)); return { type: "par", sp: "Hvilken forklaring hører til hvert ord?", par: p.map(y => [stor1(y.ord), y.fork]), losning: p.map(y => `**${stor1(y.ord)}:** ${pkt(y.fork)}`).join("\n") }; }
+  if (v <= 7) return { type: "valg", sp: `Hvilket ord passer til forklaringen?\n\n{lilla:«${x.fork}»}`, svar: x.ord, feil: andre.map(y => y.ord), losning: los, hint: "Prøv hvert ord sammen med forklaringen. Hvilket passer helt?" };
+  return { type: "valg", sp: `Hva betyr **${x.ord}**?`, svar: x.fork, feil: andre.map(y => y.fork), losning: los, hint: "Tenk på hvor du har hørt ordet før. Ligner det på et annet ord du kan?" };
+};
+const rekke = (l, n, r) => { const x = r.av(nar(l, n)); return { type: "rekke", sp: x.sp, svar: x.svar, losning: x.los || `Slik blir det: ${x.svar.map((t, i) => `${i + 1}. ${pkt(t)}`).join(" ")}`, hint: x.hint }; };
+const fyll = (l, n, r) => { const x = r.av(nar(l, n)); return { type: "fyll", sp: "Velg ordene som passer.", tekst: x.tekst, losning: `${x.tekst.replace(/\[([^|\]]+)[^\]]*\]/g, "**$1**")}${x.los ? "\n" + x.los : ""}`, hint: x.hint }; };
+// Ting som skal i kurver: { n: [fra, til], sp, k: [kurver], t: "kurv # ting # hvorfor", hint }
+const sorter = (l, n, r) => {
+  const x = r.av(l.filter(s => n >= s.n[0] && n <= s.n[1])), T0 = x.ting || (x.ting = R(x.t).map(([k, t, h]) => [t, +k, h])), m = x.antall || (n < 3 ? 5 : 6), ut = x.k.map((_, i) => r.av(T0.filter(t => t[1] === i)));
+  for (const t of r.bland(T0)) if (ut.length < m && !ut.includes(t)) ut.push(t);
+  return { type: "sorter", sp: x.sp, kurver: x.k, ting: r.bland(ut).map(t => [t[0], t[1]]), hint: x.hint, losning: x.k.map((k, i) => `**${k}:** ${ut.filter(t => t[1] === i).map(t => t[0]).join(" · ")}`).join("\n") + ut.filter(t => t[2]).slice(0, 2).map(t => "\n" + t[2]).join("") };
+};
+// Oppgaver til en tegning: trykk på delen, delen med spørsmålstegn, eller tallene på tegningen
+const bildeQ = (l, n, r) => {
+  const B = r.av(l.filter(x => n >= (x.n ? x.n[0] : 1) && n <= (x.n ? x.n[1] : 5))), L = B.l || (B.l = R(B.d).map(([g, k, navn, om]) => ({ n: +g, k, navn, om }))), mulig = L.filter(d => d.n <= n), nye = mulig.filter(d => d.n >= n - 1), d = r.av(nye.length > 1 ? nye : mulig), andre = r.trekk(L.filter(y => y !== d && y.n <= n + 1), 3), blant = L.map(y => y.k), o = B.o || {}, los = [{ t: `**${stor1(d.navn)}:** ${pkt(d.om)}`, f: F.bilde(B.b, { ...o, navn: [d.k], lys: [d.k] }) }];
+  const slag = velg(r, [[n < 4 ? 3 : 0, "navn"], [n < 5 ? 3 : 1, "spor"], [n > 1 && L.length > 3 ? 2 : 0, "tall"], [n > 1 ? 3 : 0, "ledd"], [n > 2 ? 2.5 : 0, "gjor"]].filter(x => x[0]));
+  if (slag === "navn") return { type: "trykk", sp: `Hvor er **${d.navn}**? Trykk på tegningen.`, bilde: B.b, svar: d.k, blant, o, losning: los };
+  if (slag === "spor") return { type: "valg", sp: B.sp || "Hva heter delen med spørsmålstegnet?", fig: F.bilde(B.b, { ...o, spor: d.k }), svar: d.navn, feil: andre.map(y => y.navn), losning: los };
+  if (slag === "tall") { const p = r.bland([d, ...andre]).slice(0, 4); return { type: "par", sp: "Hvilket navn hører til hvert tall på tegningen?", fig: F.bilde(B.b, { ...o, tall: p.map(y => y.k) }), par: p.map((y, i) => [String(i + 1), y.navn]), losning: [{ t: p.map((y, i) => `**${i + 1}** er ${y.navn}.`).join(" "), f: F.bilde(B.b, { ...o, navn: p.map(y => y.k) }) }] }; }
+  if (slag === "ledd") return { type: "trykk", sp: `Trykk på det beskrivelsen passer til:\n\n{lilla:«${pkt(d.om)}»}`, bilde: B.b, svar: d.k, blant, o, losning: los };
+  return { type: "valg", sp: "Hva passer til delen med spørsmålstegnet?", fig: F.bilde(B.b, { ...o, spor: d.k }), svar: pkt(d.om), feil: andre.map(y => pkt(y.om)), losning: los };
+};
+/* En ferdighet av listene over */
+const lag = ({ Q = "", P = "", B = "", K = "", Y = "", S = [], I = [], X = [], V = {}, hint = {}, rask, ...f }) => {
+  const q = lesQ(Q), p = R(P || "").filter(x => x.length > 2).map(([n, ja, nei]) => ({ n: +n, ja: pkt(ja), nei: pkt(nei) })), b = R(B || "").filter(x => x.length > 2).map(([n, ord, fork]) => ({ n: +n, ord, fork })), k = R(K || "").filter(x => x.length > 2).map(([n, sp, svar, los, h]) => ({ n: +n, sp: ny(sp), svar: D(svar), los: ny(los), hint: h })), y = R(Y || "").filter(x => x.length > 1).map(([n, tekst, los, h]) => ({ n: +n, tekst: ny(tekst), los, hint: h }));
+  const W = { Q: 5, P: 1.2, B: 1.4, K: .9, Y: 1, S: 1.6, I: 3, ...V }, har = x => x.n ? n => n >= x.n[0] && n <= x.n[1] : () => true;
+  const slag = n => [[W.Q, nar(q, n).length && ((r, n) => spm(q, n, r))], [W.P, nar(p, n, 1).length > 4 && ((r, n) => sant(p, n, r))], [W.B, nar(b, n, 1).length > 3 && ((r, n) => begrep(b, n, r))], [W.K, nar(k, n).length && ((r, n) => rekke(k, n, r))], [W.Y, nar(y, n).length && ((r, n) => fyll(y, n, r))], [W.S, S.some(s => har(s)(n)) && ((r, n) => sorter(S, n, r))], [W.I, I.some(x => har(x)(n)) && ((r, n) => bildeQ(I, n, r))], ...X.filter(x => n >= x[1] && n <= x[2]).map(x => [x[0], x[3]])].filter(x => x[1] && x[0]);
+  const rl = rask && typeof rask === "string" ? R(rask).map(([q, svar, feil]) => ({ q, svar, feil: D(feil) })) : null;
+  return ferdighet({ fag: "natur", trinn: 9, ...f, ...(rask ? { rask: rl ? r => { const x = r.av(rl); return { q: x.q, svar: x.svar, feil: r.trekk(x.feil, 3) }; } : rask } : {}), oppgave(n, r) { const d = velg(r, slag(n))(r, n); if (!d.hint && !d.passasje) d.hint = hint[d.type] || VINK[d.type]; return d; } });
+};
+// Flere tegninger ved siden av hverandre, med tekst under: rad([[svg, "tekst"], …])
+const rad = (l, b = 120) => `<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">${l.map(([f, t]) => `<div style="width:${b}px;text-align:center">${f}${t ? `<small>${escT(t)}</small>` : ""}</div>`).join("")}</div>`;
+// To HTML-figurer ved siden av hverandre
+const side = (...l) => `<div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;align-items:flex-start">${l.map(x => `<div style="flex:0 1 160px">${x}</div>`).join("")}</div>`;
+// Regneoppgave: svaret er et tall med enhet. rund(3.456, 1) gir 3.5, og sif(0.04567, 2) gir 0.046 (gjeldende siffer)
+const regn1 = (sp, svar, enhet, losning, mer = {}) => ({ type: "tall", sp, svar, enhet, losning, ...mer });
+const rund = (v, d = 1) => +(Math.round(+(v + "e" + d)) + "e-" + d), sif = (v, n = 2) => +v.toPrecision(n);
+/* Datasett eleven skal finne sammenhengen i selv:
+   { n: [fra, til], hva: "En klasse målte …", x: ["Temperatur", "°C"], y: ["Tid", "s"], xs: [tall eller navn], ys: […], sl: slingring, vis: "tabell" | "linje" | "soyler",
+     q: "grad # spørsmål # svar # galt|galt # forklaring # hint", ut: true (kan få en måling som skiller seg ut), regn: false (ingen avlesning og forskjell) } */
+const pent = v => { const p = 10 ** Math.floor(Math.log10(v)); return [1, 2, 2.5, 5, 10].map(q => q * p).find(q => q >= v - 1e-9); };
+const enh = ([t, e]) => e ? `${t} (${e})` : t;
+const punktgraf = (D, m) => {
+  const X1 = Math.max(...D.xs), sx = pent(X1 / 6), x1 = Math.ceil(X1 / sx - 1e-9) * sx, Y1 = Math.max(...m), sy = pent(Y1 / 5), y1 = Math.ceil(Y1 / sy + .2) * sy;
+  return F.graf({ x: [0, x1], y: [0, y1], steg: sx, stegY: sy, h: 250, xnavn: enh(D.x), ynavn: enh(D.y), linje: D.xs.slice(1).map((v, i) => ({ x1: D.xs[i], y1: m[i], x2: v, y2: m[i + 1], farge: "bla" })), punkt: D.xs.map((v, i) => ({ x: v, y: m[i], farge: "bla", d: 0 })) });
+};
+const visData = (D, m, vis = D.vis) => vis === "linje" ? punktgraf(D, m) : vis === "soyler" ? F.soyler(D.xs.map((v, i) => [String(v), m[i]]), { over: true }) : F.tabell([[enh(D.x), enh(D.y)], ...D.xs.map((v, i) => [typeof v === "number" ? tall(v) : v, tall(m[i])])]);
+const dataQ = L => (r, n) => {
+  const D = r.av(L.filter(x => n >= x.n[0] && n <= x.n[1])), Q = D.Q || (D.Q = lesQ(D.q)), d = (String(D.ys.find(v => v % 1) || "").split(".")[1] || "").length, rund = v => +v.toFixed(d), m = D.ys.map(v => rund(v + (D.sl ? r.des(-D.sl, D.sl, d) : 0)));
+  const kan = Q.filter(q => q.n <= n && q.n >= n - 1), mer = kan.length ? kan : Q.filter(q => q.n <= n), hode = `${D.hva}\n\n`, e = D.y[1] || undefined, nv = v => typeof v === "number" ? `${tall(v)}${D.x[1] ? " " + D.x[1] : ""}` : `«${v}»`, k = r.des(0, 1, 3);
+  if (D.ut && n > 2 && k < .22) { const i = r.hel(1, m.length - 2), a = [...m], opp = r.sjanse(.5), sp = Math.max(...m) - Math.min(...m); a[i] = rund(m[i] + (opp || m[i] < sp * .7 ? 1 : -1) * sp * r.des(.55, .75, 2)); return { type: "valg", sp: hode + "Hvilken måling bør de sjekke på nytt?", fig: visData(D, a, "tabell"), svar: nv(D.xs[i]), feil: r.trekk(D.xs.filter((_, j) => j !== i), 3).map(nv), losning: `Målingen ved ${nv(D.xs[i])} er ${tall(a[i])}${e ? " " + e : ""}. Den passer ikke inn mellom de andre. Kanskje noe gikk galt? De bør måle på nytt og fortelle om det, ikke bare stryke tallet.`, hint: "Se om tallene følger et mønster. Hvilket tall bryter det?" }; }
+  if (D.regn !== false && n < 4 && k > (n < 2 ? .6 : .72)) {
+    const i = r.hel(0, m.length - 1);
+    if (n < 2 || k > .86) return { type: "tall", sp: hode + `Hva var **${D.y[0].toLowerCase()}** ved ${nv(D.xs[i])}?`, fig: visData(D, m, "tabell"), svar: m[i], enhet: e, losning: `Finn raden med ${nv(D.xs[i])}. Der står det ${tall(m[i])}${e ? " " + e : ""}.`, hint: "Finn riktig rad i tabellen først." };
+    const a = m.indexOf(Math.max(...m)), b = m.indexOf(Math.min(...m)), s = rund(m[a] - m[b]); return { type: "tall", sp: hode + "Hvor stor er forskjellen mellom den **høyeste** og den **laveste** målingen?", fig: visData(D, m, "tabell"), svar: s, enhet: e, losning: `Høyest er ${tall(m[a])}, og lavest er ${tall(m[b])}. $${tall(m[a])}-${tall(m[b])}=${tall(s)}$.`, hint: "Finn det største og det minste tallet, og trekk fra." };
+  }
+  const q = r.av(mer); return { ...still(q, r), sp: hode + q.sp, fig: visData(D, m) };
+};
+/* ---------- slutt på hjelperne ---------- */
+
+/* ============================== NATURLIG UTVALG ============================== */
+Object.assign(FIG, {
+  v9fink: () => F.bilde("finker", {}), v9art: () => F.bilde("artsdanning", {}), v9res: () => F.bilde("resistens", {}), v9bil: () => F.sim("utvalg", { bark: "mork", fugler: 3 }, { avlesning: false, vis: [] }), v9lys: () => F.sim("utvalg", { bark: "lys", fugler: 3 }, { avlesning: false, vis: [] }),
+  v9fly: () => F.flyt(["variasjon", "noen overlever og får flere avkom", "egenskapen arves", "den blir vanligere"], { farger: ["bla", "gul", "lilla", "gronn"], ring: true }), v9har: () => F.bilde("tilpasning", {}),
+  v9kamp: () => F.tabell([["Uttrykk", "Betyr"], ["tilpasset", "har arvede egenskaper som passer til miljøet"], ["å tilpasse seg (evolusjon)", "bestanden endres over generasjoner"], ["å venne seg til", "ett individ endrer seg, men det arves ikke"]])
+});
+const utvQ = (r, n) => {
+  const v = velg(r, [[2, 1], [n > 2 ? 2.4 : .6, 2], [n > 1 ? 1.6 : .8, 3], [n > 2 ? 1.2 : 0, 4]]), dyr = r.av([["biller", "lyse", "mørke"], ["mus", "lyse", "mørke"], ["snegler", "stripete", "ensfargede"], ["øgler", "korthalede", "langhalede"]]);
+  if (v === 1) { const T = r.av([20, 25, 40, 50, 80, 100, 200]), a = r.hel(1, 9) * T / (T % 10 ? 5 : 10); if (a >= T || !Number.isInteger(a * 100 / T)) return utvQ(r, n); return regn1(`I en bestand er **${a} av ${T}** ${dyr[0]} ${dyr[2]}. Hvor mange prosent er det?`, a * 100 / T, "%", `$\\frac{${a}}{${T}}=${tall(a / T)}=${tall(a * 100 / T)}\\,\\%$.`, { hint: "Del delen på det hele, og gang med 100." }); }
+  if (v === 2) { const l = r.av([40, 50, 60, 80, 100]), m = r.av([20, 40, 50, 60, 100]), pl = r.av([50, 60, 80, 90]), pm = r.av([10, 20, 0]), L = l * (100 - pl) / 100, M = m * (100 - pm) / 100, p = M * 100 / (L + M); return regn1(`En bestand har **${l} ${dyr[1]}** og **${m} ${dyr[2]}** ${dyr[0]}. Rovdyr tar **${pl} %** av de ${dyr[1]} og ${pm ? `**${pm} %**` : "**ingen**"} av de ${dyr[2]}. Hvor mange prosent av de som er igjen, er ${dyr[2]}? Rund av til hele prosent.`, Math.round(p), "%", `Igjen er ${tall(L)} ${dyr[1]} og ${tall(M)} ${dyr[2]}, til sammen ${tall(L + M)}. $\\frac{${tall(M)}}{${tall(L + M)}}\\approx ${tall(rund(p / 100, 2))}$, altså ${Math.round(p)} %. Før var det ${Math.round(m * 100 / (l + m))} %.`, { tol: .6, hint: "Finn først hvor mange som er igjen av hver type." }); }
+  if (v === 3) { const min = r.av([20, 30]), t = r.av([1, 2, 3, 4]), k = t * 60 / min; if (k > (n < 3 ? 5 : 9)) return utvQ(r, n); return regn1(`Én bakterie blir til to på **${min} minutter**. Hvor mange kan det bli av én bakterie på **${t} ${t === 1 ? "time" : "timer"}** hvis alle overlever?`, 2 ** k, undefined, `På ${t} ${t === 1 ? "time" : "timer"} deler de seg $${t * 60}:${min}=${k}$ ganger. $2^{${k}}=${tall(2 ** k)}$.`, { hint: "Hvor mange delinger rekker de? Antallet dobles hver gang." }); }
+  const g = r.av([[25, 1000, "mennesker"], [25, 10000, "mennesker"], [2, 1000, "mus"], [5, 10000, "rever"], [1, 500, "ettårige planter"]]); return regn1(`En generasjon ${g[2]} varer omtrent **${g[0]} år**. Hvor mange generasjoner blir det på **${tall(g[1])} år**?`, g[1] / g[0], undefined, `$${tall(g[1])}:${g[0]}=${tall(g[1] / g[0])}$ generasjoner. Jo kortere generasjoner, desto raskere kan evolusjonen gå.`, { hint: "Hvor mange ganger går generasjonen opp i tiden?" });
+};
+const billSim = (r, n) => { const m = r.sjanse(.5), v = n < 3 ? 1 : r.hel(1, 2); if (v === 1) return { type: "sim", sp: `Still inn modellen så **${m ? "de mørke" : "de lyse"} billene** blir nesten helt enerådende etter åtte generasjoner.`, sim: "utvalg", start: { bark: m ? "lys" : "mork", fugler: r.hel(0, 1) }, avlesning: false, maal: { [m ? "morke" : "lyse"]: [22, 24] }, riktige: { bark: m ? "mork" : "lys", fugler: 5 }, losning: `På ${m ? "mørk" : "lys"} bark er de ${m ? "mørke" : "lyse"} vanskelige å se, så fuglene tar flest av de andre. Uten fugler skjer det ikke noe utvalg.`, hint: "Hvem er best skjult, og hvem spiser billene?" }; return { type: "sim", sp: "Still inn modellen så det blir **like mange** lyse og mørke biller etter åtte generasjoner.", sim: "utvalg", start: { bark: m ? "lys" : "mork", fugler: r.hel(2, 5) }, avlesning: false, maal: { lyse: [12, 12], morke: [12, 12] }, riktige: { bark: "mork", fugler: 0 }, losning: "Uten fugler som jakter, er det ingen fordel å være skjult. Da er det ikke noe utvalg, og fordelingen er den samme.", hint: "Hva må være borte for at det ikke skal være noen fordel å ha en bestemt farge?" }; };
+const EVD = [
+  { n: [1, 5], hva: "Tenkt eksempel: Andelen mørke biller i en skog der barken er blitt mørk av sot.", x: ["Generasjon", ""], y: ["Mørke", "%"], xs: [0, 2, 4, 6, 8, 10], ys: [10, 22, 41, 63, 80, 90], sl: 2, vis: "linje", regn: false, q: `1 # Hva skjer med andelen mørke biller? # Den øker # Den synker|Den er lik|Den går opp og ned # Fra 10 % til omtrent 90 % på ti generasjoner.
+2 # Hva er den beste forklaringen? # Mørke biller blir sjeldnere sett og spist # Billene farger seg mørke av soten|Fuglene liker best mørke biller|Lyse biller velger å bli mørke # De mørke får flere avkom, og fargen arves.
+3 # I hvilken generasjon var omtrent halvparten mørke? # rundt generasjon 5 # rundt generasjon 1|rundt generasjon 8|rundt generasjon 10 # Mellom generasjon 4 (41 %) og 6 (63 %).
+4 # Lufta blir ren, og barken blir lys igjen. Hva venter du? # Andelen mørke synker over flere generasjoner # Alle blir lyse med en gang|Ingenting, evolusjon går bare én vei|De mørke billene dør samme dag # Nå er det de lyse som er best skjult.
+5 # Hva må være sant for at kurven skal bli slik? # Fargen må arves fra foreldre til avkom # Hver bille må skifte farge i løpet av livet|Fuglene må være blinde|Billene må ha like mange avkom # Uten arv ville hver generasjon startet med den samme fordelingen.` },
+  { n: [2, 5], hva: "Tenkt eksempel: Forskere målte tykkelsen på nebbet hos finker på en øy. Et tørt år var det bare store, harde frø igjen.", x: ["Tidspunkt", ""], y: ["Snitt", "mm"], xs: ["før tørken", "de som overlevde", "ungene deres"], ys: [9.4, 10, 9.8], sl: 0, vis: "tabell", regn: false, q: `2 # Hvem overlevde best tørken? # de med tykke nebb # de med tynne nebb|de yngste|alle like godt # Tykke nebb kan knuse harde frø.
+3 # Hvorfor er nebbene hos ungene i snitt tykkere enn før tørken? # Foreldrene som overlevde, ga egenskapen videre # Ungene trente nebbet på harde frø til det ble tykt|Alle nebb vokste under tørken|Ungene ønsket seg tykke nebb # Det er arv og utvalg, ikke trening.
+4 # Hva vil trolig skje hvis det blir mange små, myke frø i årene etter? # Tykke nebb er ikke lenger en like stor fordel # Nebbene fortsetter å bli tykkere uansett|Finkene dør ut|Finkene får tenner # Hvilken egenskap som lønner seg, avhenger av miljøet.
+5 # Hvorfor er snittet hos ungene litt lavere enn hos foreldrene? # Ikke alt ved nebbet arves # Ungene har lært å spise myke frø|Forskerne målte på feil fugl|Nebbet krymper hver generasjon # Noen foreldre hadde tykke nebb delvis på grunn av god mat, og det arves ikke.` }
+];
+lag({
+  id: "nf9-evolusjon", kap: "Livets utvikling", navn: "Naturlig utvalg", ikon: "🐢", om: "Hvordan arter forandrer seg, og hvorfor ingen har bestemt det.",
+  forklar: () => [
+    { t: "Hvorfor er isbjørnen hvit? Fordi den trenger det? Nei. Ingen dyr kan velge farge. Svaret ligger i en prosess som er så enkel at den kan forklares på ett minutt, og så kraftig at den har formet alt liv på jorda." },
+    { t: "**Naturlig utvalg** har fire ledd:\n\n1. Individene er **ulike** (variasjon).\n2. Noen egenskaper gjør at man oftere overlever og får **flere avkom**.\n3. Egenskapene **arves**.\n4. Da blir de **vanligere** i neste generasjon.\n\nBjørner med litt lysere pels fikk lettere tak i sel på isen, og de fikk flere unger. Etter mange generasjoner var alle hvite.", f: FIG.v9fly() },
+    { t: "Prøv selv. Fugler spiser billene de ser best. Velg bark, og spill av i åtte generasjoner. Hva skjer når du bytter bark? Og hva skjer når det er **0** fugler?", f: F.sim("utvalg") },
+    { t: "Hvor kommer variasjonen fra? Fra **mutasjoner**, som er tilfeldige endringer i arvestoffet, og fra at mor og far blander genene sine. Mutasjoner er tilfeldige. **Utvalget er ikke tilfeldig**: Miljøet avgjør hva som lønner seg." },
+    { t: "Over lang tid gir utvalget **tilpasninger**. På Galápagosøyene lever finker som stammer fra samme art, men har ulike nebb, fordi de spiser ulik mat. Trykk på nebbene.", f: F.bilde("finker", { utforsk: true }) },
+    { t: "**Slik kan én art bli til to:** En bestand blir delt, for eksempel av hav eller fjell. Hver gruppe får sine egne mutasjoner og sitt eget miljø. Etter svært mange generasjoner er de så ulike at de ikke lenger kan få fruktbare unger sammen.", f: F.bilde("artsdanning", { utforsk: true }) },
+    { t: "Evolusjon skjer også **nå**. Når vi bruker antibiotika, dør de fleste bakteriene, men noen få tåler det. De formerer seg. Slik blir **resistente** bakterier vanligere. Derfor skal antibiotika bare brukes når det trengs.", f: F.bilde("resistens", { utforsk: true }) },
+    { t: "**Tre vanlige misforståelser:**\n\n«Dyr tilpasser seg fordi de **vil** eller **trenger** det.» Nei, de som tilfeldigvis passer, får flest avkom.\n\n«Den **sterkeste** overlever.» Nei, den som passer best til miljøet. Det kan være den minste.\n\n«**Individer** utvikler seg.» Nei, det er **bestanden** som endres over generasjoner.", f: FIG.v9kamp() }
+  ],
+  Q: `1 # Hva er **variasjon** i en bestand? # at individene er litt ulike # at alle er helt like|at bestanden flytter seg|at det blir flere dyr # Uten ulikheter er det ingenting å velge mellom.
+1 # Hvilke individer får egenskapene sine videre? # de som får avkom # de som er størst|de som lever alene|de som er eldst # Bare det som arves av neste generasjon, betyr noe for evolusjonen.
+1 # Hva er en **tilpasning**? # en arvet egenskap som passer til miljøet # noe et dyr lærer av foreldrene mens det er lite|noe et dyr bestemmer seg for|en skade som er grodd # Tykk pels hos dyr i kulde er et eksempel.
+1 # Hva er en **mutasjon**? # en tilfeldig endring i arvestoffet # et dyr som flytter til et nytt sted|en sykdom som smitter fra dyr til dyr|en ny art # Noen er skadelige, noen er nyttige, og mange betyr ingenting.
+1 # Billene sitter på mørk bark, og fugler jakter. Hvilke overlever oftest? # de mørke # de lyse|like mange av hver|ingen # De er vanskeligere å få øye på. #  # v9bil
+1 # Hva er en **bestand**? # alle av samme art på et sted # alle dyr og planter i en hel skog|én familie av dyr|et dyr som er i ro # Det er bestanden som endrer seg i evolusjonen.
+1 # Hva betyr **avkom**? # barna eller ungene til et individ # foreldrene og besteforeldrene til et individ|maten et dyr spiser|stedet et dyr bor # Hos planter er det de nye plantene fra frøene.
+2 # Hvilken fugl på tegningen er best til å knuse harde frø? # den med tykt nebb # den med tynt nebb|den med langt, spisst nebb|den med pinne # Et tykt nebb gir stor kraft. #  # v9fink
+2 # En hare skifter til hvit pels om vinteren. Hvorfor er det en fordel? # Rovdyr ser den dårligere i snøen # Hvit pels er tyngre og holder dyret i ro|Hvit pels skremmer reven|Den slipper å spise # Harer som var godt skjult, har overlevd oftere og fått flere unger. #  # v9har
+2 # Hva betyr det at utvalget er **naturlig**? # Miljøet avgjør hvem som får flest avkom # En dommer plukker ut de beste i hver flokk|Dyrene stemmer over hvem som skal leve|Mennesker velger hvilke som får unger # Når mennesker velger, heter det avl eller kunstig utvalg.
+2 # Hva er **avl**? # Mennesker velger hvem som får avkom # Dyr velger selv mat etter lukt og smak|Naturen velger helt tilfeldig|Dyr får medisin mot sykdom # Hunderasene er laget slik, fra ulven.
+2 # Er det tilfeldig hvilke mutasjoner som oppstår? # Ja, de oppstår uten noen plan # Nei, dyret lager dem det trenger|Nei, miljøet bestiller dem|Ja, men bare de nyttige oppstår # Utvalget etterpå er derimot ikke tilfeldig.
+2 # En kvinne trener mye og får sterke muskler. Arver barna musklene hennes? # Nei, det man trener opp, arves ikke # Ja, alltid|Ja, men bare døtrene|Nei, for muskler har ikke gener # Trening endrer ikke genene i kjønnscellene.
+2 # Hva kalles bakterier som tåler antibiotika? # resistente # immune|digitale|fossile # De har en egenskap som gjør at medisinen ikke virker på dem.
+3 # Hvorfor er setningen «Sjiraffen strakte halsen, og derfor ble den lang» feil? # Det et dyr gjør, endrer ikke genene # Halsen på en sjiraff er egentlig ikke lang|Halsen må ha vokst ut på bare én dag|Sjiraffer spiser gress og ikke blader # De som tilfeldigvis hadde litt lengre hals, kan ha klart seg bedre og fått flere unger.
+3 # Hva må til for at én bestand skal bli to arter? # Gruppene må være skilt fra hverandre lenge # Dyrene må bli store nok til å klare seg alene|Dyrene må bestemme seg for å bli ulike|Gruppene må treffes ofte # Da blandes ikke genene, og de utvikler seg hver sin vei. #  # v9art
+3 # Hvordan vet vi at to grupper er blitt **ulike arter**? # De kan ikke få fruktbare avkom sammen # De har litt ulik farge|De bor på hver sin side av en elv|De spiser ulik mat # Hest og esel kan få muldyr, men muldyr er nesten alltid sterile.
+3 # Hvorfor blir resistente bakterier vanligere når vi bruker mye antibiotika? # De vanlige dør, og de resistente får plassen # Antibiotika lærer hver bakterie å tåle medisinen|Kroppen blir vant til medisinen|Bakteriene blir sinte og sterkere # Resistensen fantes hos noen få på forhånd, eller oppsto tilfeldig. Medisinen velger dem ut. #  # v9res
+3 # Hva betyr «den best tilpassede overlever» i biologien? # den som passer best til miljøet # den som er sterkest i kamp|den som er størst|den som er smartest # En liten og treg skapning kan være best tilpasset der den lever.
+3 # Hvorfor går evolusjonen raskere hos bakterier enn hos elefanter? # Bakterier har mye kortere generasjoner # Bakterier er smartere og lærer fortere|Elefanter har ikke gener|Bakterier har mer lyst til å forandre seg # En bakterie kan dele seg på under en halv time. Elefanter blir kjønnsmodne etter omtrent ti år eller mer.
+3 # Alle bananplantene på en plantasje er kloner (genetisk like). Hvorfor er det risikabelt? # En sykdom kan ramme alle # De smaker ulikt|De utvikler seg for fort|De kan ikke få sollys # Uten variasjon er det ingen som tilfeldigvis tåler sykdommen.
+4 # Påfuglhannen har en tung og fargerik hale som gjør den lettere å fange. Hvordan kan den ha oppstått? # Hunnene velger hanner med flotte haler # Halen gjør at den flyr fortere enn rovdyrene|Halen er en skade som arves|Rovdyr liker ikke farger # Det heter **seksuell seleksjon**. Fordelen ved å få flere unger veier tyngre enn risikoen.
+4 # Mange hulefisker har mistet synet. Hva er den beste forklaringen? # I mørket er øyne ingen fordel # De sluttet å bruke øynene, så de krympet hos hver fisk|Mørket ødelegger øynene hos hver ny fisk som blir født|De valgte å bli blinde # Mutasjoner som svekker øynene, blir ikke luket bort når synet ikke hjelper.
+4 # En mutasjon gir musene tykkere pels. Er den en fordel? # Det kommer an på miljøet # Ja, alltid|Nei, aldri|Bare hvis musa vet om det # I kulde kan den redde liv. I varme kan den være en ulempe.
+4 # Hvorfor er «evolusjon er bare tilfeldig» en dårlig beskrivelse? # Utvalget er ikke tilfeldig # Ingen ting i evolusjonen er tilfeldig, heller ikke mutasjoner|Mutasjonene er planlagt av dyret|Evolusjonen har et mål den arbeider mot # Miljøet favoriserer noen egenskaper på en systematisk måte.
+4 # Er mennesket «målet» med evolusjonen? # Nei, evolusjon har ikke noe mål # Ja, den stopper når den kommer til oss|Ja, fordi vi er smartest av alle dyr|Nei, målet er bakteriene # Alle arter som lever i dag, har utviklet seg like lenge.
+5 # Ti år etter at en ny sprøytemiddeltype ble tatt i bruk, virker den dårlig mot et insekt. Hva er mest sannsynlig? # Insekter som tålte middelet, har fått flest avkom # Hvert insekt har vent seg til middelet i løpet av livet|Middelet har blitt gammelt på boksen|Insektene har lært å gjemme seg # Det er samme prosess som ved antibiotikaresistens.
+5 # Hva kan redusere problemet med antibiotikaresistens? # Bruke antibiotika bare når det trengs # Ta antibiotika mot forkjølelse for sikkerhets skyld|Dele rester med venner|Slutte å vaske hender # Antibiotika virker ikke på virus. Unødvendig bruk gir bare mer utvalg av resistente bakterier.
+5 # På en liten øy er elefantene blitt små over mange tusen år. Hva kan ha gitt fordel til de små? # De trenger mindre mat # De kunne ikke vokse i saltluft|De ble slitt av vinden|De hadde mindre plass og krympet hver dag # Dvergformer av store dyr er funnet på flere øyer. Når maten er knapp, klarer små individer seg oftere.`,
+  P: `1 # Individene i en bestand er ulike # Alle individer i en art er helt like
+1 # Egenskaper må arves for å bety noe i evolusjonen # Det du trener opp, går i arv til barna
+2 # Mutasjoner er tilfeldige # Dyr lager de mutasjonene de trenger
+2 # Bestander utvikler seg over generasjoner # Ett enkelt dyr utvikler seg til en ny art i løpet av livet
+3 # Hva som er en fordel, avhenger av miljøet # Å være sterkest er alltid en fordel
+3 # Antibiotika velger ut bakterier som tåler medisinen # Antibiotika lærer bakteriene å tåle medisinen
+4 # Evolusjon skjer også i dag # Evolusjonen stoppet da mennesket oppsto
+5 # Evolusjon har ingen plan eller mål # Evolusjonen går alltid mot mer kompliserte dyr`,
+  B: `1 # variasjon # ulikheter mellom individer i samme art
+1 # tilpasning # arvet egenskap som passer til miljøet
+1 # mutasjon # tilfeldig endring i arvestoffet
+2 # naturlig utvalg # de som passer best til miljøet, får flest avkom
+2 # avl # mennesker velger hvem som får avkom
+2 # art # gruppe som kan få fruktbare avkom sammen
+2 # generasjon # tiden fra foreldre til barn får egne barn
+3 # resistent # tåler et stoff som dreper de andre
+3 # artsdanning # én art blir til to eller flere
+4 # seksuell seleksjon # egenskaper som gjør det lettere å få en make
+4 # isolasjon # grupper av en art er skilt fra hverandre`,
+  K: `1 # Sett leddene i naturlig utvalg i rekkefølge. # Individene er ulike|Noen passer bedre til miljøet|De får flere avkom|Egenskapen blir vanligere # Fortsetter det lenge, kan hele bestanden se annerledes ut.
+2 # Slik blir resistente bakterier vanlige. # Noen få bakterier tåler medisinen|Pasienten får antibiotika|De vanlige bakteriene dør|De resistente formerer seg # Medisinen lager ikke resistensen, men velger den ut.
+3 # Slik blir én art til to. # Én bestand lever samlet|Havet skiller bestanden i to|Gruppene får ulike egenskaper|Gruppene kan ikke lenger få unger sammen # Det tar oftest mange tusen generasjoner.
+4 # Fra ulv til hund: Sett i rekkefølge. # Noen ulver var mindre redde for mennesker|Mennesker lot de tamme bli hos seg|De tamme fikk valper sammen|Valpene ble tammere for hver generasjon|Mennesker avlet fram ulike raser # Først utvalg som skjedde av seg selv, så bevisst avl.`,
+  Y: `1 # Naturlig utvalg krever at individene er [ulike|like], og at egenskapene [arves|læres]. # Ellers blir det ingen endring.
+2 # Mutasjoner er [tilfeldige|planlagte], men hvilke som blir vanlige, avgjøres av [miljøet|dyrets vilje|flaks alene]. # Det er forskjellen på variasjon og utvalg.
+3 # Det er [bestanden|individet] som utvikler seg, over mange [generasjoner|dager|timer]. # Et dyr skifter ikke art.
+4 # Når mennesker velger ut hvilke kuer som får kalver, heter det [avl|naturlig utvalg|mutasjon]. Når miljøet «velger», heter det [naturlig utvalg|avl|isolasjon]. # Prosessen er den samme, men den som velger, er en annen.
+5 # En bestand blir delt av en ny fjellkjede. Det kalles [isolasjon|resistens]. Etter lang tid kan det gi [artsdanning|avl|kloning]. # Genene blandes ikke lenger.`,
+  S: [
+    { n: [1, 4], sp: "Kan dette arves av barna?", k: ["Arves gjennom gener", "Arves ikke"], hint: "Ligger det i genene, eller skjedde det i løpet av livet?", t: `0 # naturlig hårfarge
+0 # blodtype
+0 # formen på nebbet hos en fugl
+0 # hvit vinterpels hos hare
+0 # fargen på kronbladene til en rose
+1 # et arr etter et fall
+1 # farget hår
+1 # muskler fra trening
+1 # å kunne sykle
+1 # en tatovering
+1 # et språk du har lært` },
+    { n: [2, 5], sp: "Er forklaringen riktig etter evolusjonsteorien?", k: ["Riktig forklart", "Feil forklart"], hint: "Se etter ord som «ville», «trengte» og «for å».", t: `0 # Mus med mørk pels ble sjeldnere tatt av ugler
+0 # Bakterier som tålte medisinen, formerte seg
+0 # Fisk med litt bedre finner fikk flere unger
+0 # Planter med torner ble spist mindre
+1 # Fisken ville opp på land og laget seg bein
+1 # Sjiraffen strakte halsen til den ble lang
+1 # Bjørnen ble hvit fordi den trengte det
+1 # Musa lærte ungene sine å få mørk pels
+1 # Fuglene bestemte seg for å få vinger` }
+  ],
+  I: [{ b: "finker", n: [1, 3], sp: "Hvilken type nebb er merket?", d: `1 # fro # det tykke nebbet # passer til å knuse harde frø
+1 # insekt # det tynne nebbet # passer til å plukke små insekter
+2 # kaktus # det lange, spisse nebbet # passer til å spise fra kaktuser
+2 # pinne # nebbet med pinne # brukes til å lirke fram larver` },
+  { b: "resistens", n: [2, 5], sp: "Hva viser spørsmålstegnet?", d: `2 # vanlig # en vanlig bakterie # dør av antibiotika
+2 # motst # en resistent bakterie # tåler medisinen
+3 # medisin # antibiotika # dreper de fleste bakteriene
+3 # overlever # de resistente som overlever # får mye plass og mat
+4 # former # de som formerer seg # gir resistensen videre` }],
+  X: [[4, 1, 5, utvQ], [2, 1, 5, billSim], [2.2, 1, 5, dataQ(EVD)]], V: { I: 1.8 }
+});
+
+/* ============================== SLIK KOM FORSKERNE FRAM TIL EVOLUSJONSTEORIEN ============================== */
+Object.assign(FIG, {
+  w9tre: () => F.bilde("artstre", {}), w9fos: () => F.bilde("fossil", {}), w9men: () => F.bilde("menneskelinje", {}), w9geo: () => F.bilde("geotid", {}), w9fli: () => F.bilde("fossilisering", {}),
+  w9tid: () => F.tidslinje([[1809, "Lamarck"], [1831, "Beagle"], [1859, "Boka til Darwin"], [1953, "DNA"]], { alt: "Tidslinje for evolusjonsteorien" }),
+  w9bev: () => F.tabell([["Bevis", "Hva det viser"], ["fossiler", "livet var annerledes før, og eldre lag har enklere former"], ["kroppsbygning", "samme bein i arm, vinge og finne"], ["DNA", "nære slektninger har mest likt arvestoff"], ["utbredelse", "øyer har arter som ligner dem på nærmeste fastland"], ["observasjon", "vi ser evolusjon hos bakterier og insekter"]])
+});
+const TRE9 = [
+  { t: ["torsk", { e: "fire bein", g: ["frosk", [["firfisle", ["krokodille", "svane"]], { e: "pels og melk", g: ["hare", "menneske"] }]] }], n: { torsk: "torsken", frosk: "frosken", firfisle: "firfisla", krokodille: "krokodillen", svane: "svana", hare: "haren", menneske: "mennesket" }, q: [["krokodille", "svane", ["firfisle", "frosk", "torsk"]], ["menneske", "hare", ["svane", "frosk", "krokodille"]], ["svane", "krokodille", ["hare", "frosk", "menneske"]]], u: "torsk", e: ["fire bein", 6, "Alt som sitter på greina etter merket, har arvet egenskapen, også svana, som har vinger av forbeina."] },
+  { t: [["mus", "menneske"], [["rev", "bjorn"], ["spekkhogger", "ku"]]], n: { mus: "musa", menneske: "mennesket", rev: "reven", bjorn: "bjørnen", spekkhogger: "spekkhoggeren", ku: "kua" }, q: [["spekkhogger", "ku", ["rev", "mus", "menneske"]], ["rev", "bjorn", ["mus", "ku", "spekkhogger"]], ["menneske", "mus", ["ku", "bjorn", "rev"]], ["bjorn", "rev", ["ku", "menneske", "mus"]]] },
+  { t: ["edderkopp", ["krabbe", ["maur", "sommerfugl"]]], n: { edderkopp: "edderkoppen", krabbe: "krabben", maur: "mauren", sommerfugl: "sommerfuglen" }, q: [["maur", "sommerfugl", ["krabbe", "edderkopp"]], ["sommerfugl", "maur", ["edderkopp", "krabbe"]]], u: "edderkopp" },
+  { t: ["sjostjerne", ["hai", ["laks", ["padde", "hest"]]]], n: { sjostjerne: "sjøstjerna", hai: "haien", laks: "laksen", padde: "padda", hest: "hesten" }, q: [["padde", "hest", ["laks", "hai", "sjostjerne"]], ["hest", "padde", ["laks", "hai", "sjostjerne"]]], u: "sjostjerne" },
+  { t: ["katt", ["mus", ["ape", "menneske"]]], n: { katt: "katten", mus: "musa", ape: "sjimpansen", menneske: "mennesket" }, q: [["menneske", "ape", ["mus", "katt"]], ["ape", "menneske", ["katt", "mus"]]], u: "katt" }
+];
+const treQ = (r, n) => {
+  const T = r.av(TRE9), N = k => T.n[k], fig = (o = {}) => F.artstre(T.t, { alt: "Slektstre", ...o }), v = velg(r, [[3, 1], [T.u ? 1.4 : 0, 2], [T.e ? 1.4 : 0, 3], [n > 2 ? 1.6 : 0, 4]]);
+  if (v === 2) return { type: "valg", sp: "Hvilken art skilte lag med de andre **først**?", fig: fig({ egenskaper: false }), svar: N(T.u), feil: r.trekk(Object.keys(T.n).filter(k => k !== T.u).map(N), 3), losning: `Greina til ${N(T.u)} går ut nærmest starten av treet, til venstre.`, hint: "Begynn til venstre, og finn den første forgreiningen." };
+  if (v === 3) return regn1(`Hvor mange av artene i treet stammer fra dyret som fikk **${T.e[0]}**?`, T.e[1], undefined, `${T.e[2]} Det er ${T.e[1]}.`, { fig: fig(), hint: "Finn merket, og tell alle greinene som kommer etter." });
+  const [a, b, f] = r.av(T.q); if (v === 4) { const x = r.av(f), fel = F.artstre(T.t, { felles: [a, x], egenskaper: false, alt: "Slektstre med felles stamfar markert" }); return { type: "valg", sp: `Hva viser den gule ringen på treet?`, fig: fel, svar: `siste felles stamfar til ${N(a)} og ${N(x)}`, feil: [`stamfaren til bare ${N(a)}, og ingen andre arter`, "stedet der begge artene døde ut", "en art som lever i dag"], losning: `Følg greinene bakover fra ${N(a)} og ${N(x)}. De møtes i ringen. Der levde den siste felles stamfaren.`, hint: "Gå bakover i tid langs begge greinene. Hvor møtes de?" }; }
+  return { type: "valg", sp: `Hvem er **${N(a)}** nærmest i slekt med?`, fig: fig({ egenskaper: false }), svar: N(b), feil: r.bland(f).map(N), losning: { t: `${stor1(N(a))} og ${N(b)} har den nærmeste felles stamfaren. Utseendet kan lure deg. Det er forgreiningen som teller.`, f: F.artstre(T.t, { felles: [a, b], egenskaper: false, alt: "Slektstre med veien til felles stamfar markert" }) }, hint: "Gå bakover fra arten til den første forgreiningen. Hvem møter du der?" };
+};
+const alderQ = (r, n) => { const v = r.hel(1, n < 3 ? 2 : 3); if (v === 1) { const L = [["trilobitt", 500], ["ammonitt", 160], ["dinosaur", 80], ["mammut", .02]], [a, b] = r.trekk(L.slice(0, 3), 2), d = Math.abs(a[1] - b[1]); return regn1(`Et ${a[0] === "dinosaur" ? "dinosaurfossil" : a[0] + "fossil"} er **${a[1]} millioner år**, og et ${b[0]}fossil er **${b[1]} millioner år**. Hvor mange millioner år er det mellom dem?`, d, "millioner år", `$${Math.max(a[1], b[1])}-${Math.min(a[1], b[1])}=${d}$ millioner år.`, { hint: "Trekk det yngste fra det eldste." }); } if (v === 2) { const s = r.av([.5, 1, 2, 5]), l = r.av([10, 20, 50, 100]); return regn1(`På en havbunn legger det seg **${tall(s)} mm** slam i året. Hvor mange år tar det å dekke et skjelett med **${l} cm**?`, l * 10 / s, "år", `${l} cm er ${l * 10} mm. $${l * 10}:${tall(s)}=${tall(l * 10 / s)}$ år.`, { hint: "Gjør om til millimeter først." }); } const p = r.av([[1000, 12], [500, 6], [2000, 180], [1000, 150], [400, 60], [200, 4]]); return regn1(`Forskere sammenligner **${tall(p[0])}** baser i DNA-et til to arter og finner **${p[1]}** forskjeller. Hvor mange prosent er **like**?`, rund((p[0] - p[1]) * 100 / p[0], 2), "%", `$${tall(p[0])}-${p[1]}=${tall(p[0] - p[1])}$ er like. $\\frac{${tall(p[0] - p[1])}}{${tall(p[0])}}=${tall(rund((p[0] - p[1]) * 100 / p[0], 2))}\\,\\%$.`, { tol: .06, hint: "Finn hvor mange som er like, og del på alle." }); };
+const DNAD = [{ n: [2, 5], hva: "Tenkt eksempel: Antall forskjeller i det samme genet mellom mennesket og fire andre dyr.", x: ["Dyr", ""], y: ["Forskjeller", ""], xs: ["sjimpanse", "hund", "høne", "torsk"], ys: [1, 14, 38, 71], sl: 0, vis: "tabell", regn: false, q: `2 # Hvilket dyr er nærmest i slekt med mennesket etter tabellen? # sjimpanse # hund|høne|torsk # Færrest forskjeller betyr nærmest slektskap.
+3 # Hvorfor er det flest forskjeller mellom menneske og torsk? # De skilte lag for lengst tid siden # Torsken lever i vann og blir våt|Torsken er mindre|Torsken har ikke gener # Jo lenger tid, jo flere mutasjoner har samlet seg i begge greinene.
+4 # Hva venter du hvis forskerne sammenligner hund og ulv? # nesten ingen forskjeller # omtrent 38 forskjeller|omtrent 71 forskjeller|bare forskjeller # Hunden stammer fra ulven og har skilt lag for kort tid siden.
+5 # Passer tabellen med det fossilene viser? Hva betyr det for teorien? # Teorien blir styrket av to ulike kilder # Fossilene er overflødige når vi har DNA|Teorien blir svekket, for metodene er ulike|Tallene må være kopiert # Når ulike typer bevis gir samme svar, kan vi stole mer på det.` }];
+lag({
+  id: "nf9-darwin", kap: "Livets utvikling", navn: "Bevisene for evolusjon", ikon: "🔎", om: "Darwin, Wallace, fossiler og DNA: slik kom forskerne fram til teorien.",
+  forklar: () => [
+    { t: "I 1831 gikk en 22 år gammel mann om bord i seilskipet Beagle. Han var sjøsyk nesten hele turen, og den varte i fem år. Han het **Charles Darwin**, og det han samlet og skrev ned, forandret måten vi forstår livet på." },
+    { t: "Darwin så at dyr på øyer lignet dem på **nærmeste** fastland, men med små forskjeller fra øy til øy. Han fant fossiler av utdødde kjempedyr som lignet små dyr som levde der nå. Og han visste hva bønder fikk til med **avl**. Hva om naturen gjorde det samme, bare mye langsommere?" },
+    { t: "Han ventet i omtrent 20 år med å gi det ut, for han ville ha mange bevis. I 1858 fikk han brev fra **Alfred Russel Wallace**, som hadde kommet på den samme ideen på egen hånd. Ideene deres ble lagt fram sammen, og året etter kom boka til Darwin.", f: FIG.w9tid() },
+    { t: "**Fossiler** er spor etter liv i stein. De yngste lagene ligger øverst, de eldste nederst (når lagene ikke er brettet). Jo dypere vi graver, desto mer ulikt er livet det vi har i dag. Trykk på fossilene.", f: F.bilde("fossil", { utforsk: true }) },
+    { t: "Et **slektstre** viser hvem som har felles stamfar. Følg greinene **bakover** til de møtes. Jo nærmere møtepunktet er i tid, desto nærmere slektninger. Trykk på delene.", f: F.bilde("artstre", { utforsk: true }) },
+    { t: "Darwin visste ikke **hvordan** egenskaper arves. Det fant Gregor Mendel ut med erteplanter, og på 1900-tallet kom DNA. Nå kan vi sammenligne arvestoffet direkte. Svaret ble det samme som fossilene hadde vist. Når helt ulike bevis peker samme vei, blir en teori sterk.", f: FIG.w9bev() },
+    { t: "Hva med oss? Mennesket stammer ikke fra sjimpansen. Vi og sjimpansene har en **felles stamfar** som levde for omtrent 6–7 millioner år siden. Vår art, *Homo sapiens*, oppsto i Afrika for rundt 300 000 år siden. Trykk på slektningene våre.", f: F.bilde("menneskelinje", { utforsk: true }) },
+    { t: "**Vanlig misforståelse:** «Evolusjon er **bare** en teori.» I dagligtale betyr teori en gjetning. I naturvitenskap er en **teori** en forklaring som er testet mange ganger, og som binder sammen store mengder observasjoner. Evolusjonsteorien er en av de best underbygde vi har.\n\nMange mennesker har også en tro om hvorfor livet finnes. Det er et annet slags spørsmål enn det naturvitenskapen undersøker." }
+  ],
+  Q: `1 # Hva het skipet Darwin reiste med? # Beagle # Fram|Titanic|Santa Maria # Turen varte fra 1831 til 1836.
+1 # Hva er et **fossil**? # spor etter liv som er bevart i stein # et dyr som lever nede i en mørk hule|en tegning av et dyr|en gammel stein uten liv # Det kan være bein, skjell, avtrykk eller fotspor.
+1 # Hvor ligger vanligvis de **eldste** lagene i bakken? # nederst # øverst|i midten|bare ved kysten # Nye lag legger seg oppå de gamle. #  # w9fos
+1 # Hvem kom på naturlig utvalg omtrent samtidig med Darwin? # Alfred Russel Wallace # Isaac Newton|Marie Curie|Gregor Mendel # Wallace studerte dyrelivet i Sørøst-Asia og sendte ideen sin til Darwin.
+1 # Hva viser et **slektstre** i biologien? # hvem som har felles stamfar # hvor høye trær kan bli|hva dyr spiser|hvor dyr bor # Greinene viser når artene skilte lag.
+1 # Hva kom ut i 1859? # boka til Darwin om hvordan arter oppstår # det aller første bildet av formen på DNA|kartet over øyene i Galápagos|brevet fra Mendel # Den engelske tittelen begynner med «On the Origin of Species».
+1 # Hva betyr det at en art er **utdødd**? # Ingen av den lever lenger # Den har flyttet|Den er svært sjelden|Den bor i dyreparker # De fleste artene som noen gang har levd, er utdødd.
+2 # Hva kaller vi en god forklaring som er testet mange ganger, i naturvitenskap? # teori # gjetning|mening|tilfeldighet # Ordet betyr noe annet enn i dagligtale.
+2 # Hva hadde Darwin sett hos bønder som hjalp ham? # at avl kan endre dyr på få generasjoner # at kuer kan bli til hester når de vil|at dyr lærer av hverandre gjennom livet|at alle husdyr er like # Hvis mennesker kan endre dyr ved å velge, kan naturen også gjøre det.
+2 # Hvorfor blir de fleste dyr aldri til fossiler? # De råtner eller blir spist # De er for små til å synes|De mangler blod i kroppen|De dør om natten # Kroppen må dekkes raskt av slam eller sand. Det skjer sjelden. #  # w9fli
+2 # Hva fant Mendel ut? # hvordan egenskaper arves # hvor gammel jorda er|hvordan fossiler blir til|at jorda går rundt sola # Han krysset tusenvis av erteplanter.
+2 # Hvor oppsto arten vår, *Homo sapiens*? # i Afrika # i Europa|i Amerika|i Australia # De eldste fossilene er rundt 300 000 år. Senere spredte vi oss over hele jorda.
+2 # Hva er riktig om mennesker og sjimpanser? # De har en felles stamfar # Mennesket stammer fra sjimpansen|Sjimpansen stammer fra mennesket|De er ikke i slekt # Stamfaren var verken menneske eller sjimpanse. #  # w9men
+2 # Hvilken gruppe fra menneskeslekten levde i Europa før oss? # neandertalere # dinosaurer|sjimpanser|mammuter # De forsvant for omtrent 40 000 år siden. Mange av oss har litt DNA fra dem.
+3 # Armen din, vingen til en flaggermus og luffen til en hval har de samme beina. Hva er forklaringen? # De har arvet dem fra en felles stamfar # De har samme størrelse på kroppen|De brukes til akkurat det samme hver dag|De har lært det av hverandre # Beina har samme rekkefølge, men er formet til ulike oppgaver.
+3 # Tiktaalik er et fossil med både finner og en hals som kunne bøyes. Hvorfor er det viktig? # Det viser overgangen fra fisk til landdyr # Det er den største dinosauren|Det viser at fisk kunne fly|Det er det første dyret som fantes # Det er omtrent 375 millioner år gammelt. Forskerne lette i bergarter med akkurat den alderen.
+3 # Hvorfor er det et sterkt tegn på slektskap at nesten alt liv bruker den samme koden i DNA? # Den er trolig arvet fra en felles stamfar # Den er den eneste som finnes i kjemien|Forskere har satt den inn|Alle dyr spiser det samme # Fra bakterier til blåhval leses genene på nesten samme måte.
+3 # Hva var problemet til Darwin da han skulle forklare arv? # Han visste ikke hva gener var # Han trodde ikke på variasjon|Han hadde aldri sett dyr|Han kunne ikke skrive # Mendels arbeid ble først kjent rundt 1900, etter at Darwin var død.
+3 # Lamarck mente at egenskaper man skaffer seg i livet, arves. Hva sier vi nå? # Trening og bruk endrer ikke genene barna får # Han hadde rett om alle dyr|Han hadde rett om planter, men ikke dyr|Ingen har undersøkt det # Men Lamarck var tidlig ute med å si at arter forandrer seg, og det var viktig.
+3 # Hvor mange dinosaurer levde samtidig med mennesker? # ingen, bortsett fra fuglene # bare de største av dem på land|bare de som svømte i havet|mange av dem # Dinosaurene døde ut for 66 millioner år siden. Men fuglene stammer fra dem. #  # w9geo
+3 # Hvorfor har øyer ofte arter som ikke finnes andre steder? # Bestandene har vært isolert lenge # Dyrene har flyktet dit fra mennesker|Øyer lager nye dyr av havvann|Alle øyer har samme klima # Få arter kommer fram, og de får lang tid alene.
+4 # Hva ville vært et problem for evolusjonsteorien hvis det ble funnet? # en hare i et lag som er 500 millioner år # en ny art av bille dypt inne i regnskogen|et ufullstendig skjelett|et fossil uten farge # Da ville rekkefølgen vært feil. Slike funn er aldri gjort. En god teori kan testes på denne måten.
+4 # «Det mangler fossiler i rekken, altså er teorien feil.» Hva er det beste svaret? # Teorien har mange andre bevis også # Alle fossiler som finnes, er alt funnet|Fossiler beviser egentlig ingenting|Rekken er helt komplett # DNA, kroppsbygning og utbredelse peker samme vei uten fossiler.
+4 # Hvordan kunne DNA **teste** evolusjonsteorien? # Ved å sammenligne slektstrær # DNA kunne vise hvor gammel Darwin var|DNA finnes bare i svært gamle fossiler|DNA er helt likt i alle arter # Slektstreet fra DNA kan sammenlignes med det fra fossiler. Teorien ble laget lenge før DNA var kjent, og at svarene stemmer, styrker den.
+4 # Hvaler har små rester av hoftebein inni kroppen. Hva kan forklare det? # Forfedrene deres hadde bakbein og levde på land # De holder på å utvikle bein så de kan gå på land|Alle fisker har hoftebein|Beina kommer fra dyr de har spist # Slike rester heter **rudimentære organer**.
+4 # Hvem får æren for teorien, og hvorfor er det rettferdig å nevne to? # Darwin og Wallace, for begge fikk ideen # Darwin og Mendel, for de skrev boka sammen|Wallace og Newton, for de reiste sammen|bare Lamarck, for han var først # Ideene deres ble presentert på det samme møtet i 1858.
+5 # Hai og delfin har begge ryggfinne og strømlinjeform, men er fjerne slektninger. Hvordan er det mulig? # Likt miljø har gitt lik form hver for seg # De har nettopp skilt lag|Delfinen har kopiert haien|Finner er alltid tegn på nært slektskap # Det heter **konvergent evolusjon**. DNA og skjelett viser at delfinen er et pattedyr.
+5 # Hvorfor er «vi ser ingen aper bli til mennesker i dag» ikke et argument mot evolusjon? # Teorien sier ikke at de skal det # Det skjer, men så sakte at ingen ser det|Apene er ferdig utviklet|Mennesker stammer fra dagens gorillaer # Apene har utviklet seg i sine egne retninger like lenge som oss.
+5 # Hva skiller et vitenskapelig spørsmål fra et spørsmål om tro? # Det kan testes med observasjoner # Det har alltid et enkelt svar|Det er viktigere enn andre spørsmål|Det handler bare om fortiden # Begge typer spørsmål kan være viktige for mennesker, men de besvares på ulike måter.
+5 # To lag med fossiler er foldet, så det eldste ligger øverst. Hvordan kan geologene vite det? # De kan måle alderen med radioaktive stoffer # De kan veie lagene og se hvilket som er tyngst|De kan se på fargen til den øverste steinen|De kan ikke vite det # Radioaktive stoffer i bergarter brytes ned i fast takt og virker som en klokke.`,
+  P: `1 # Fossiler viser at livet har forandret seg # Alle dyr som har levd, finnes fortsatt
+1 # Mennesker og sjimpanser har en felles stamfar # Mennesket stammer fra dagens sjimpanser
+2 # En vitenskapelig teori er grundig testet # En vitenskapelig teori er bare en gjetning
+2 # Wallace kom fram til samme idé som Darwin # Darwin var helt alene om ideen
+3 # Fugler er etterkommere av dinosaurer # Mennesker og store dinosaurer levde samtidig
+3 # Like bein i arm og vinge tyder på felles opphav # Like bein i arm og vinge er helt tilfeldig
+4 # DNA støtter det fossilene viser # DNA og fossiler gir helt ulike slektstrær
+5 # Arter kan ligne på hverandre uten å være nære slektninger # Arter som ligner på hverandre, er alltid nære slektninger`,
+  B: `1 # fossil # bevart spor etter liv fra gammel tid
+1 # utdødd # ingen individer lever lenger
+1 # slektstre # viser hvordan arter er i slekt
+2 # stamfar # et individ eller en art som andre stammer fra
+2 # teori # en forklaring som er grundig testet
+2 # Galápagos # øygruppe der Darwin studerte dyrelivet
+3 # Homo sapiens # det latinske navnet på vår art
+3 # neandertaler # utdødd slektning av oss fra istiden
+3 # overgangsform # fossil med trekk fra to grupper
+4 # rudimentært organ # rest av noe forfedrene hadde bruk for
+4 # konvergent evolusjon # ulike arter får lik form i likt miljø`,
+  K: `1 # Slik blir et fossil til. # Dyret dør|Slam dekker kroppen|Slammet blir til stein|Regn og vind sliter steinen ned|Noen finner fossilet # Hele prosessen kan ta millioner av år.
+2 # Sett hendelsene i livets historie i rekkefølge. # første bakterier|dyr i havet|planter på land|dinosaurer|mennesker # Omtrent 3500, 540, 470, 230 og 0,3 millioner år siden.
+3 # Sett historien om teorien i rekkefølge. # Darwin reiser med Beagle|Wallace skriver til Darwin|«Om artenes opprinnelse» blir utgitt|Formen på DNA blir oppdaget # 1831, 1858, 1859 og 1953.
+4 # Sett slektningene våre i rekkefølge, eldst først. # Ardipithecus|Australopithecus|Homo erectus|Homo sapiens # De levde fra over 4 millioner år siden til i dag. Det er et tre med mange greiner, ikke en rett linje.`,
+  Y: `1 # Et [fossil|slektstre|gen] er bevarte spor etter liv. De eldste ligger vanligvis [nederst|øverst]. # Nye lag legger seg på toppen.
+2 # Darwin fikk ideen om naturlig utvalg på 1830-tallet, men ventet til [1859|1953|1700] med å gi ut boka. [Wallace|Mendel|Newton] hadde da kommet på det samme. # Brevet fra Wallace fikk fart på saken.
+3 # Få forskjeller i DNA betyr at artene er [nære|fjerne] slektninger og skilte lag for [kort|lang] tid siden. # Mutasjoner samler seg over tid.
+4 # En vitenskapelig teori kan [testes|bestemmes ved avstemning|aldri endres] og må passe med [observasjonene|det folk liker|det som står i eldre bøker]. # Nye funn kan gjøre den bedre.
+5 # Hai og delfin ligner fordi de har [likt miljø|samme foreldre|likt DNA]. Det heter [konvergent evolusjon|avl|resistens]. # Delfinen er nærmere i slekt med deg enn med haien.`,
+  S: [
+    { n: [1, 3], sp: "Hva slags bevis er dette?", k: ["Fossiler", "Kroppsbygning", "DNA"], hint: "Er det funnet i stein, sett i kroppen eller lest i cellene?", t: `0 # avtrykk av en bregne i stein
+0 # et skjelett i et gammelt steinlag
+0 # fotspor i stivnet leire
+1 # arm og vinge har de samme beina
+1 # hvalen har rester av hoftebein
+1 # alle pattedyr har de samme tre ørebeina
+2 # to arter har nesten like gener
+2 # antall forskjeller i basene telles
+2 # nesten alt liv bruker samme genetiske kode` },
+    { n: [2, 5], sp: "Er dette naturvitenskap eller noe annet?", k: ["Kan testes med observasjoner", "Kan ikke testes slik"], hint: "Kan vi måle eller finne noe som avgjør det?", t: `0 # Hvor gammelt er fossilet?
+0 # Hvilken art er hvalen nærmest i slekt med?
+0 # Blir nebbene tykkere etter tørkeår?
+0 # Har mennesker og neandertalere fått barn sammen?
+1 # Hva er meningen med livet?
+1 # Er isbjørner vakrere enn brunbjørner?
+1 # Bør vi verne alle arter?
+1 # Er det galt å spise dyr?` }
+  ],
+  I: [{ b: "fossil", n: [1, 4], sp: "Hva viser spørsmålstegnet?", d: `1 # yngst # det yngste laget # ligger øverst
+1 # eldst # det eldste laget # ligger nederst
+2 # mammut # mammuttanna # er fra istiden
+2 # dino # dinosauren # levde i jordas mellomtid
+3 # trilobitt # trilobitten # levde i havet i jordas oldtid
+3 # ammonitt # ammonitten # var i slekt med blekksprutene` },
+  { b: "menneskelinje", n: [3, 5], sp: "Hvilken slektning er merket?", d: `3 # sapiens # Homo sapiens # er arten vår
+3 # neander # neandertalerne # forsvant for omtrent 40 000 år siden
+4 # erectus # Homo erectus # levde i nesten to millioner år
+4 # austra # australopithecus # gikk på to bein, men hadde liten hjerne
+4 # sjimpanse # sjimpansene # er våre nærmeste nålevende slektninger` }],
+  X: [[4.6, 1, 5, treQ], [2.4, 1, 5, alderQ], [1.2, 2, 5, dataQ(DNAD)]], V: { I: 1.8 }
+});
+
+/* ============================== GENER OG ARV ============================== */
+Object.assign(FIG, {
+  h9kro: () => F.bilde("kromosom", {}), h9kar: () => F.bilde("karyotype", {}), h9kry: () => F.bilde("kryss", {}), h9sla: () => F.bilde("slektstavle", {}), h9dna: () => F.bilde("dna", {}),
+  h9rute: () => F.krysning("Aa", "Aa", { vis: { A: "blomst:#a765cf", a: "blomst:#ffffff" } }), h9nivaa: () => F.flyt(["celle", "cellekjerne", "46 kromosomer", "DNA", "gen", "egenskap"], { farger: ["gul", "gul", "lilla", "bla", "rod", "gronn"] }),
+  h9xy: () => F.krysning("XX", "XY", {}), h9tab: () => F.tabell([["Genpar", "Kalles", "Blomsten blir"], ["AA", "to like, dominant", "lilla"], ["Aa", "to ulike", "lilla"], ["aa", "to like, vikende", "hvit"]]), h9hel: () => F.slektstavle({ par: ["m+", "k+"], barn: ["k", "m*", "k+"] }, { nummer: true, alt: "Slektstavle for en familie" })
+});
+const KRY = [["blomstene til en erteplante", "A", "lilla", "a", "hvite", "blomst:#a765cf", "blomst:#ffffff", "blomst"], ["ertene til en plante", "G", "gule", "g", "grønne", "ert:#f1c93b", "ert:#6fae3e", "ert"], ["pelsen til mus", "S", "svart", "s", "brun", "#3a3431", "#a9744a", "pels"], ["ertene til en plante", "R", "runde", "r", "rynkete", "ert:#8fbf4a", "rynket:#8fbf4a", "ert"]];
+const krysQ = (r, n) => {
+  const [hva, D, dn, v, vn, f1, f2] = r.av(KRY), par = r.av(n < 2 ? [[1, 1], [0, 2], [1, 2]] : [[1, 1], [0, 1], [0, 2], [1, 2], [1, 1]]), G = k => [D + D, D + v, v + v][k], [m, f] = r.bland(par).map(G), al = [m[0] + f[0], m[0] + f[1], m[1] + f[0], m[1] + f[1]].map(x => x === v + D ? D + v : x), tell = g => al.filter(x => x === g).length * 25, dom = 100 - tell(v + v), fig = F.krysning(m, f, { skjul: n > 2 ? true : false, alt: "Krysningsskjema" }), los = F.krysning(m, f, { vis: { [D]: f1, [v]: f2 }, alt: "Krysningsskjema med svar" }), inn = `**${D}** gir ${dn}, og **${v}** (vikende) gir ${vn}. Foreldrene har genene **${m}** og **${f}**.`, sk = r.hel(1, 3);
+  const fordel = { t: `De fire rutene blir ${al.join(", ")}. ${dom / 25} av 4 har minst én **${D}**.`, f: los };
+  if (sk === 1) { const q = r.sjanse(.5), sv = q ? dom : 100 - dom; return { type: "tall", sp: `Vi ser på ${hva}: ${inn}\n\nHvor mange prosent av avkommet venter vi får ${q ? dn : vn}${hva.startsWith("pels") ? " pels" : ""}?`, fig, svar: sv, enhet: "%", losning: { ...fordel, t: fordel.t + ` Hver rute er 25 %, så svaret er ${sv} %.` }, hint: `Fyll ut de fire rutene. Den vikende egenskapen vises bare ved ${v}${v}.` }; }
+  if (sk === 2) { const g = r.av([D + D, D + v, v + v]), sv = tell(g); return { type: "tall", sp: `Vi ser på ${hva}: ${inn}\n\nHvor mange prosent av avkommet venter vi får genparet **${g}**?`, fig, svar: sv, enhet: "%", losning: { ...fordel, t: `De fire rutene blir ${al.join(", ")}. ${sv / 25} av 4 er ${g}, altså ${sv} %.` }, hint: "Ta ett gen fra hver forelder i hver rute, og tell." }; }
+  const N = r.av([40, 80, 120, 200, 400]); return { type: "tall", sp: `Vi ser på ${hva}: ${inn}\n\nEn krysning gir **${N}** avkom. Omtrent hvor mange venter vi er ${dn}?`, fig, svar: N * dom / 100, losning: { ...fordel, t: fordel.t + ` $${N}\\cdot ${tall(dom / 100)}=${N * dom / 100}$. I virkeligheten blir det sjelden akkurat dette, for det er tilfeldig.` }, hint: "Finn andelen i rutene, og gang med antallet." };
+};
+const kromQ = (r, n) => { const K = r.av([["mennesket", 46], ["hunden", 78], ["katten", 38], ["erteplanten", 14], ["bananfluen", 8], ["hesten", 64], ["musa", 40]]), v = r.hel(1, n < 3 ? 2 : 3); return v === 1 ? regn1(`En vanlig kroppscelle hos ${K[0]} har **${K[1]}** kromosomer. Hvor mange har en kjønnscelle (egg eller sædcelle${K[0] === "erteplanten" ? ", pollen" : ""})?`.replace("egg eller sædcelle, pollen", "eggcelle eller pollen"), K[1] / 2, undefined, `Kjønnscellene har halvparten: $${K[1]}:2=${K[1] / 2}$. Når to kjønnsceller smelter sammen, blir det ${K[1]} igjen.`, { hint: "Barnet skal få like mange som foreldrene. Hvor mange må da komme fra hver?" }) : v === 2 ? regn1(`En eggcelle hos ${K[0].replace("erteplanten", "erteplanten")} har **${K[1] / 2}** kromosomer. Hvor mange har en vanlig kroppscelle?`, K[1], undefined, `$2\\cdot ${K[1] / 2}=${K[1]}$. Halvparten kommer fra hver forelder.`, { hint: "Kroppscellene har fått kromosomer fra begge foreldrene." }) : regn1(`Kroppscellene til ${K[0]} har **${K[1]}** kromosomer. Hvor mange **par** er det?`, K[1] / 2, undefined, `Kromosomene ligger to og to, ett fra hver forelder: $${K[1]}:2=${K[1] / 2}$ par.`, { hint: "To kromosomer i hvert par." }); };
+const taviQ = (r, n) => {
+  const L = [
+    { t: { par: ["m", "k"], barn: ["k", "m*", "k"] }, sp: "Fylte figurer har rødt hår (**vikende** egenskap, a). Hvilke gener må **begge** foreldrene ha?", s: "Aa", f: ["AA", "aa", "det går ikke an å si noe"], l: "Barnet med rødt hår er aa og har fått én a fra hver. Foreldrene viser det ikke selv, så de er Aa. De er **bærere**." },
+    { t: { par: ["m*", "k*"], barn: ["k*", "m*"] }, sp: "Fylte figurer har en **vikende** egenskap (aa). Kan disse foreldrene få et barn **uten** egenskapen?", s: "nei, de har bare a å gi videre", f: ["ja, omtrent halvparten av barna deres", "ja, men bare gutter kan slippe unna", "ja, hvert fjerde barn"], l: "Begge er aa. Alle barna får a fra begge og blir aa." },
+    { t: { par: ["m*", "k"], barn: ["k*", "m", "k", "m*"] }, sp: "Fylte figurer har en **dominant** egenskap (A). Hvilke gener har faren øverst til venstre?", s: "Aa", f: ["AA", "aa", "A og B"], l: "Han har egenskapen, så han har minst én A. To av barna mangler den (aa) og har fått a fra ham. Derfor er han Aa." },
+    { t: { par: ["m", "k*"], barn: ["k", "m", "k"] }, sp: "Fylte figurer har en **vikende** egenskap (aa). Hvilke gener har **barna**?", s: "Aa, alle sammen", f: ["AA, alle sammen", "aa, alle sammen", "bare A"], l: "Alle får a fra moren. De viser ikke egenskapen, så de må ha A fra faren: Aa. De er bærere." },
+    { t: { par: ["m", "k"], barn: ["k", { par: ["m*", "k"], barn: ["k", "m*"] }] }, sp: "Fylte figurer har en **vikende** egenskap (aa). Moren nederst til høyre har den ikke selv, men sønnen har den. Hvilke gener har hun?", s: "Aa", f: ["AA", "aa", "bare a"], l: "Sønnen er aa og har fått én a fra moren. Hun viser det ikke, så hun er Aa." }
+  ], x = r.av(n < 3 ? L.slice(0, 4) : L); return { type: "valg", sp: x.sp, fig: F.slektstavle(x.t, { alt: "Slektstavle. Fylte figurer har egenskapen." }), svar: x.s, feil: x.f, losning: x.l + " (Firkant er mann, sirkel er kvinne.)", hint: "Den som har en vikende egenskap, er aa og må ha fått a fra begge foreldrene." };
+};
+lag({
+  id: "nf9-arv", kap: "Livets utvikling", navn: "Gener og arv", ikon: "🧬", om: "Hvorfor søsken er ulike, og hvordan en egenskap kan hoppe over en generasjon.",
+  forklar: () => [
+    { t: "To foreldre med brunt hår får et barn med knallrødt hår. Har noe gått galt? Nei. Begge foreldrene kan bære på en oppskrift de ikke viser selv. For å forstå det må vi inn i cellekjernen." },
+    { t: "I nesten hver celle ligger det **DNA**, kveilet opp i **kromosomer**. Et **gen** er en bit av DNA-et med oppskriften på noe kroppen skal lage, oftest et protein. Vi har rundt 20 000 gener. Trykk på delene.", f: F.bilde("kromosom", { utforsk: true }) },
+    { t: "Vi har **46 kromosomer i 23 par**. I hvert par er ett fra mor og ett fra far. Derfor har du **to utgaver** av de fleste genene. Det siste paret er kjønnskromosomene: oftest XX hos jenter og XY hos gutter. Noen få fødes med andre kombinasjoner, og det er også en naturlig variasjon.", f: F.bilde("karyotype", { utforsk: true }) },
+    { t: "En **kjønnscelle** får bare **ett** kromosom fra hvert par, altså 23. Hvilket den får, er tilfeldig. Når egg og sædcelle smelter sammen, blir det 46 igjen. Spill av delingen, og se hvordan parene skiller lag.", f: F.sim("meiose") },
+    { t: "Noen utgaver av et gen er **dominante** (stor bokstav, A) og vises selv om du bare har én. Andre er **vikende** (liten bokstav, a) og vises bare når du har **to**. En som er Aa, viser ikke den vikende egenskapen, men er **bærer**.", f: FIG.h9tab() },
+    { t: "**Krysningsskjema.** Genene fra den ene forelderen står øverst, fra den andre til venstre. Fyll ut hver rute med ett gen fra hver. Her er begge Aa: 3 av 4 (75 %) får lilla blomster, og 1 av 4 (25 %) får hvite.", f: FIG.h9rute() },
+    { t: "En **slektstavle** viser hvem i familien som har en egenskap. Firkant er mann, sirkel er kvinne. Rødt hår er i hovedsak vikende, og derfor kan det «hoppe over» en generasjon. Trykk på delene.", f: F.bilde("slektstavle", { utforsk: true }) },
+    { t: "**Vanlige misforståelser:**\n\n«25 % betyr at hvert fjerde barn får egenskapen.» Nei, det er sjansen **for hvert barn**, hver gang.\n\n«Dominant betyr vanligst eller best.» Nei, bare at én utgave er nok.\n\n«Alt styres av ett gen.» Nei. Høyde, hudfarge og øyenfarge styres av mange gener, og miljøet spiller også inn." },
+    { t: "Nå ser du hvor **variasjonen** i evolusjonen kommer fra: nye blandinger i hver generasjon, og en gang iblant en **mutasjon**, en endring i selve oppskriften." }
+  ],
+  Q: `1 # Hvor i cellen ligger det meste av arvestoffet? # i cellekjernen # i cellemembranen|i blodet|utenfor cellen # Litt DNA finnes også i mitokondriene.
+1 # Hva heter molekylet som inneholder arvestoffet? # DNA # ATP|vann|hemoglobin # DNA har form som en vridd stige.
+1 # Hvor mange kromosomer har en vanlig menneskecelle? # 46 # 23|92|20 000 # De ligger i 23 par. #  # h9kar
+1 # Hva er et **gen**? # en bit av DNA-et med en oppskrift # en hel celle med kjerne og membran|et organ i kroppen|et annet ord for blod # Oppskriften er oftest på et protein.
+1 # Hvor kommer genene dine fra? # halvparten fra mor og halvparten fra far # alle fra mor, for det er hun som er gravid|alle fra far|fra maten du spiser # Egget og sædcellen har 23 kromosomer hver.
+1 # Hva er riktig rekkefølge fra størst til minst? # cellekjerne, kromosom, gen # gen, kromosom, cellekjerne|kromosom, gen, cellekjerne|gen, cellekjerne, kromosom # Kjernen inneholder kromosomene, og kromosomene inneholder genene.
+1 # Hvem har helt like gener? # eneggede tvillinger # to søsken med samme fødselsdag|mor og datter|to fettere # De kommer fra samme befruktede egg som delte seg i to.
+2 # En plante har genparet **Aa**. A gir lilla og er dominant. Hvilken farge får blomsten? # lilla # hvit|rosa|stripete # Én dominant utgave er nok. #  # h9tab
+2 # Når vises en **vikende** egenskap? # når begge genene i paret er vikende # når bare det ene genet i paret er vikende|når ett gen er dominant|alltid hos gutter # Den blir ellers overstyrt av den dominante utgaven.
+2 # Hva er en **bærer**? # en som har genet, men ikke viser det # en som har mistet genet før fødselen|en som er syk uten å vite det|en som har 47 kromosomer # Bæreren kan gi genet videre til barna.
+2 # Hvor mange kromosomer har en sædcelle hos mennesket? # 23 # 46|2|92 # Halvparten, så det blir 46 når den smelter sammen med egget.
+2 # Hvorfor er søsken ulike selv om de har de samme foreldrene? # Hvilke kromosomer de får, er tilfeldig # De har ulikt antall kromosomer i kroppen|De yngste får færre gener|Genene endres av navnet de får # Hver kjønnscelle får en ny blanding. Det finnes over 8 millioner kombinasjoner fra hver forelder.
+2 # Hvilken forelder avgjør om egget får XX eller XY? # den som gir sædcellen, for den har X eller Y # den som gir egget, for det har X eller Y|begge like mye|ingen, det skjer etter fødselen # Egget har alltid X. Sædcellen har enten X eller Y. #  # h9xy
+2 # Hvilken egenskap styres av **mange** gener? # høyde # blodtype i ABO-systemet|fargen på blomsten til en erteplante|om en ert er rund eller rynkete # Derfor finnes det alle mulige høyder, ikke bare to.
+3 # Begge foreldrene er Aa. Hva er sjansen for at et barn blir aa? # 25 % # 50 %|75 %|0 % # Én av fire ruter er aa. #  # h9rute
+3 # Foreldre som begge er Aa, har fått ett barn med aa. Hva er sjansen for at **neste** barn blir aa? # 25 % # 0 %, for det har alt skjedd|100 %|75 % # Hver gang er det en ny, uavhengig trekning. Genene husker ikke forrige barn.
+3 # En forelder er AA og den andre aa. Hvordan blir barna? # alle blir Aa # alle blir aa|halvparten blir AA|en firedel blir aa # Alle får A fra den ene og a fra den andre.
+3 # Hva er en **mutasjon**? # en endring i DNA-et # en ny celle|en skade på huden|et ekstra organ # Noen skyldes feil når DNA kopieres, andre skyldes for eksempel UV-stråling.
+3 # Hvilke mutasjoner kan arves av barna? # de som er i kjønnscellene # alle som skjer i kroppen|bare de som skjer i huden|bare de som er nyttige # En mutasjon i en hudcelle blir ikke med til egget eller sædcellen.
+3 # To personer på slektstavla mangler egenskapen, men har et barn med den. Hva betyr det? # Egenskapen er vikende, og begge er bærere # Egenskapen er dominant, og ingen er bærere|Egenskapen smitter fra andre barn|Egenskapen sitter i Y-kromosomet # Barnet har fått det vikende genet fra begge. # Se på foreldrene øverst og barnet med fylt figur. # h9hel
+3 # Hvorfor ligner eneggede tvillinger mer på hverandre enn toeggede? # De har samme gener # De er født samme dag|De har delt morkake|De har samme navn i gener # Toeggede kommer fra to egg og er like ulike som vanlige søsken.
+4 # Mennesker med blodtype AB har genene $I^A$ og $I^B$. Begge vises. Hva kan vi si om dem? # Ingen av dem er vikende for den andre # A er vikende for B, men ikke motsatt|B er vikende for A, men ikke motsatt|Begge er mutasjoner # Når begge vises samtidig, heter det **kodominant**.
+4 # En sykdom er vikende. Ingen i familien har den, men de vet at begge foreldrene er bærere. Hvor stor er sjansen for at et barn verken er syk **eller** bærer? # 25 % # 75 %|50 %|0 % # Bare ruten AA. Rutene er AA, Aa, Aa og aa.
+4 # Hvorfor er vikende sykdommer vanligere hos barn av nære slektninger? # Foreldrene har oftere det samme vikende genet # Nære slektninger har flere kromosomer|De har bare dominante gener|Genene blir utslitt # De kan ha arvet det fra de samme besteforeldrene.
+4 # To personer har samme gener for høyde, men ulik høyde. Hva kan forklare det? # Miljøet, som mat og sykdom i oppveksten # At de har ulike navn|At gener bestemmer alt|At den ene har mutert til lavere høyde # Gener setter rammer, og miljøet påvirker hvor i rammen vi havner.
+4 # Hvorfor er det ikke riktig å si at noen har «genet for å bli flink»? # Mange gener og miljøet virker sammen # Flinke folk har helt andre gener enn oss andre|Det finnes ett slikt gen, men det er sjeldent|Gener virker bare på utseendet # Øving, støtte og interesse betyr svært mye.
+5 # Du ser en svart mus (svart er dominant). Hvordan kan du finne ut om den er SS eller Ss? # krysse den med en brun mus og se på ungene # se om pelsen er ekstra svart|veie den|krysse den med en annen svart mus som er SS # Får den brune unger, må den være Ss. Får den mange unger og alle er svarte, er den trolig SS.
+5 # To Aa-planter ga 100 frø. 71 ga lilla og 29 hvite blomster. Er arvelovene feil? # Nei, tallene svinger litt rundt 75 og 25 # Ja, det skulle vært nøyaktig 75 og 25|Ja, det skulle vært 50 og 50|Nei, for 71 er det samme som 100 # Hvert frø er en tilfeldig trekning. Med tusenvis av frø kommer andelen nærmere 75 %.
+5 # Hvordan henger mutasjoner og evolusjon sammen? # Mutasjoner gir ny variasjon # Mutasjoner stopper evolusjonen i en art|Evolusjon lager mutasjoner når de trengs|De har ingenting med hverandre å gjøre # Uten nye varianter ville utvalget gå tom for noe å velge mellom.
+5 # Den ene forelderen er **Rr** og den andre er **rr**. De får åtte barn, og alle viser den dominante egenskapen. Hva er mest riktig å si? # Det er lite sannsynlig, men mulig # Det er helt umulig med åtte barn på rad|Det er det vanligste som skjer|Da må begge være RR # Sjansen er $\\left(\\frac{1}{2}\\right)^8=\\frac{1}{256}$. Hvert barn hadde 50 % sjanse.`,
+  P: `1 # Du har fått halvparten av kromosomene fra hver forelder # Jenter arver bare fra mor, og gutter bare fra far
+1 # Nesten alle cellene i kroppen har det samme DNA-et # Hudceller og nerveceller har helt ulikt DNA
+2 # En vikende egenskap kan være skjult i mange generasjoner # En vikende egenskap forsvinner når den ikke vises
+2 # Dominant betyr at én utgave er nok til å vises # Dominant betyr at egenskapen er vanligst
+3 # Sjansen er den samme for hvert nytt barn # Har første barn egenskapen, kan ikke det neste få den
+3 # Mange egenskaper styres av flere gener og miljøet # Alle egenskaper styres av nøyaktig ett gen
+4 # En mutasjon kan være skadelig, nyttig eller uten betydning # Alle mutasjoner er skadelige
+5 # En bærer kan få friske barn # En bærer får alltid syke barn`,
+  B: `1 # gen # bit av DNA med oppskrift på et protein
+1 # kromosom # tråd av DNA som er pakket tett sammen
+1 # arvestoff # det samme som DNA
+2 # dominant # vises selv om du bare har én utgave
+2 # vikende # vises bare når du har to like
+2 # bærer # har genet, men viser ikke egenskapen
+2 # kjønnscelle # eggcelle eller sædcelle
+3 # krysningsskjema # rutenett som viser mulige genpar hos barna
+3 # slektstavle # viser hvem i en familie som har en egenskap
+3 # befruktning # eggcelle og sædcelle smelter sammen
+4 # genotype # hvilke gener et individ har
+4 # fenotype # hvordan genene vises, altså utseende og egenskaper`,
+  K: `1 # Sett i rekkefølge fra størst til minst. # celle|cellekjerne|kromosom|gen|basepar # Hver ligger inni den forrige.
+2 # Fra gen til egenskap. Sett i rekkefølge. # Cellen leser oppskriften i genet|Cellen lager et protein|Proteinet gjør en jobb i kroppen|Vi ser egenskapen, for eksempel øyenfargen # Genet er bare oppskriften. Det er proteinene som gjør jobben.
+3 # Slik fyller du ut et krysningsskjema. # Skriv genene til den ene forelderen øverst|Skriv genene til den andre forelderen til venstre|Sett ett gen fra hver i alle rutene|Tell hvor mange ruter som har egenskapen # Hver rute er 25 % når det er fire ruter.`,
+  Y: `1 # Kromosomene ligger i [cellekjernen|cellemembranen|blodet]. Mennesket har [46|23|92] i hver vanlig celle. # 23 par.
+2 # En plante med Aa viser den [dominante|vikende] egenskapen og er [bærer|uten gen] av den andre. # Bare aa viser den vikende.
+3 # To foreldre som er Aa, venter [75 %|50 %|25 %] med den dominante egenskapen og [25 %|50 %|75 %] med den vikende. # 3 av 4 ruter og 1 av 4 ruter.
+3 # Kjønnsceller har [halvparten så mange|dobbelt så mange|like mange] kromosomer som andre celler. Ved [befruktning|celledeling i huden|fordøyelse] blir antallet helt igjen. # 23 + 23 = 46.
+4 # Hvilke gener du har, heter [genotype|fenotype]. Det vi kan se, heter [fenotype|genotype]. # AA og Aa har ulik genotype, men samme fenotype.
+5 # Høyde styres av [mange gener og miljøet|bare ett gen|bare miljøet]. Blodtypen styres av [ett gen|maten du spiser|mange gener og trening]. # Derfor er det mange høyder, men bare noen få blodtyper.`,
+  S: [
+    { n: [1, 3], sp: "Styres dette mest av gener, mest av miljø eller begge deler?", k: ["Gener", "Miljø", "Begge deler"], hint: "Kan du endre det, eller er det bestemt ved befruktningen?", t: `0 # blodtype
+0 # naturlig øyenfarge
+0 # om erten er rund eller rynkete
+1 # hvilket språk du snakker
+1 # et arr på kneet
+1 # hvilke sanger du kan
+2 # hvor høy du blir
+2 # hvor god kondisjon du kan få
+2 # fargen på huden etter sommeren
+2 # risikoen for mange sykdommer` },
+    { n: [2, 5], sp: "A er dominant, a er vikende. Hva viser planten?", k: ["Den dominante egenskapen", "Den vikende egenskapen"], hint: "Er det minst én stor bokstav?", antall: 4, ting: [["AA", 0], ["Aa", 0], ["aa", 1], ["BB", 0], ["Bb", 0], ["bb", 1], ["Rr", 0], ["rr", 1], ["GG", 0], ["gg", 1]] }
+  ],
+  I: [{ b: "kryss", n: [2, 5], sp: "Hva viser spørsmålstegnet?", d: `2 # p # foreldrene # starter krysningen
+2 # f1 # den første generasjonen barn # har fått ett gen fra hver forelder
+3 # gam # kjønnscellene # har bare én utgave av genet
+3 # f2 # barnebarna # viser begge egenskapene igjen
+4 # vik # planten med den vikende egenskapen # har to like vikende gener` },
+  { b: "kromosom", n: [2, 5], sp: "Hva heter delen?", d: `2 # dna # DNA-tråden # er formet som en vridd stige
+2 # gen # genet # er en bit av DNA med en oppskrift
+4 # sentromer # sentromeren # holder de to halvdelene sammen
+4 # kromatid # kromatiden # er den ene av to like halvdeler
+5 # histon # histonene # er proteiner som DNA er surret rundt` },
+  { b: "slektstavle", n: [2, 4], sp: "Hva viser spørsmålstegnet?", d: `2 # mann # en mann # tegnes som en firkant
+2 # kvinne # en kvinne # tegnes som en sirkel
+3 # baerer # en bærer # har genet, men viser ikke egenskapen
+3 # har # en med egenskapen # har to vikende gener` }],
+  X: [[4.6, 1, 5, krysQ], [1.8, 1, 4, kromQ], [2, 2, 5, taviQ]], V: { I: 1.8 }
+});
+}

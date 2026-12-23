@@ -133,7 +133,7 @@ religionsfrihet # retten til å velge tro eller la være
 3 # Hvorfor var det en fordel for **kongen** at Norge ble luthersk? # Han fikk makt og eiendom fra kirken # Han slapp å betale lønn til soldatene|Han fikk bli pave etter noen år|Han kunne flytte til Nidaros # Kirken hadde eid mye av jorda i Norge. Nå ble den kongens. # Hvem overtok jorda og sølvet?
 3 # Listen viser hva som ble sendt til København. Hva forteller den **sikrest**? # At kongen tok verdisaker fra kirken # At alle nordmenn var glade for det|At Nidaros ikke hadde noe igjen å eie|At skipet forliste på veien # En liste kan vise hva som ble tatt, men ikke hva folk mente om det. # Hva står det faktisk i listen? # kyrkjesolv
 3 # Hvorfor holdt mange nordmenn lenge på de katolske skikkene? # Ingen hadde spurt dem om de ville ha noe nytt # De hadde ikke hørt at jorda var rund|De ville gjerne bli munker alle sammen|Loven sa at man måtte gjøre begge deler # Folk hadde bedt til Olav i fem hundre år. Slikt forsvinner ikke med en ny lov. # Hvordan kom reformasjonen til Norge?
-3 # Hvilken sammenheng er det mellom **konfirmasjonen** i 1736 og **skolen** i 1739? # Barna måtte kunne lese for å bli konfirmert # Barna fikk fri fra skolen for å bli konfirmert|Skolen skulle lære barna å bli prester|Skolen ble bygd av kirkesølvet fra Nidaros # Nesten alle i Norge lærte å lese i løpet av 1700-tallet, og det fikk stor betydning. # Hva måtte barna kunne for å lære katekismen?
+3 # Hvilken sammenheng er det mellom **konfirmasjonen** i 1736 og **skolen** i 1739? # Barna måtte kunne lese for å bli konfirmert # Barna fikk fri fra skolen for å bli konfirmert|Skolen skulle lære barna å bli prester|Skolen ble bygd av kirkesølvet fra Nidaros # De fleste i Norge lærte å lese i løpet av 1700-tallet, og det fikk stor betydning. # Hva måtte barna kunne for å lære katekismen?
 3 # Hvorfor ble Hans Nielsen Hauge fengslet? # Han holdt egne møter uten å være prest # Han solgte avlat på kirketrappa|Han ville at paven skulle styre Norge|Han hadde stjålet kirkesølvet i Nidaros # Loven fra 1741 forbød slike møter. Den ble opphevet i 1842, etter at Hauge var død. # Hvem var det som fikk lov til å tale om Gud? # hauge
 4 # Hva er forskjellen på hvordan reformasjonen begynte i **Tyskland** og i **Norge**? # I Tyskland nedenfra, i Norge ovenfra # I Tyskland med våpen, i Norge med avstemning|I Tyskland på latin, i Norge på samisk|I Tyskland i 1537, i Norge i 1517 # Hos Luther begynte det med en munk og ideene hans. I Norge kom det som en ordre fra kongen. # Hvem tok det første skrittet i hvert land?
 4 # Presten i brevet er bekymret. Hvilken **annen** kilde ville vært nyttig for å få et mer helt bilde? # Et brev fra en som var glad for endringen # En roman om middelalderen fra i fjor|Et kart over dagens veier i Trøndelag|En avis fra 1814 om Grunnloven # Når noe er omstridt, trenger vi flere stemmer fra samme tid. # Hvilken stemme mangler? # olavbrev
@@ -225,7 +225,7 @@ sjette({
     { t: "**I dag** er de fleste religiøse samer kristne, mange er ikke religiøse, og flere er blitt opptatt av den gamle troen igjen. Bibelen finnes på nordsamisk, og noen steder høres *joik* i kirken. **Vanlig feil:** å si at samisk religion bare er noe fra gamle dager, eller å kalle tegnene på tromma for runer. Det er bilder, ikke bokstaver.", f: FIG.idagsam() }
   ],
   DEL: [{ g: "1234", b: "runebomme", k: "skinn sol rein hammer viser ramme", hint: "Se på hva som er laget av tre, horn og skinn." }, { g: "1235", b: "sieidi", k: "stein offer vann", former: ["besk", "trykk"], t: { stein: "En stein som skiller seg ut, og som regnes som hellig.", offer: "Det folk la igjen da de ba om god jakt og helse.", vann: "Mange hellige steder ligger ved dette." } }],
-  H: [[1692, "Rettssak om en tromme", "Anders Poulsen blir stilt for retten i Vadsø fordi han eier en tromme"], [1716, "Misjonen blant samene begynner", "Thomas von Westen begynner misjonen blant samene"], [1852, "Opprøret i Kautokeino", "Læstadianere gjør opprør i Kautokeino mot presten og handelsmannen"], [1895, "Hele Bibelen på nordsamisk", "Hele Bibelen blir trykt på nordsamisk for første gang"], [1997, "Kirken tar ansvar", "Kirkemøtet sier at kirken var med på å gjøre urett mot samene"], [2022, "Tromma kommer hjem", "Museet i Karasjok blir eier av tromma til Anders Poulsen"]],
+  H: [[1692, "Rettssak om en tromme", "Anders Poulsen blir stilt for retten i Vadsø fordi han eier en tromme"], [1716, "Misjonen blant samene begynner", "Thomas von Westen begynner misjonen blant samene"], [1852, "Opprøret i Kautokeino", "En gruppe læstadianere gjør opprør mot myndighetene i Kautokeino"], [1895, "Hele Bibelen på nordsamisk", "Hele Bibelen blir trykt på nordsamisk for første gang"], [1997, "Kirken tar ansvar", "Kirkemøtet sier at kirken var med på å gjøre urett mot samene"], [2022, "Tromma kommer hjem", "Museet i Karasjok blir eier av tromma til Anders Poulsen"]],
   B: `noaide # samisk ekspert på det hellige
 Beaivi # sola
 sieidi # hellig stein eller sted
@@ -248,7 +248,7 @@ hammer # redskap av horn til å slå på tromma`,
 2 # Hvordan kunne tromma brukes nesten som et **kart**? # En ring flyttet seg over tegnene # Man brettet den ut på et bord|Den hadde navn på alle byene|Man la den på bakken mot nord # Når man slo med hammeren, hoppet ringen. Stedet den stoppet, ga råd. # Hva er viseren?
 2 # Hva hadde Sáráhkká ansvar for? # Fødsler # Torden|Vind|Fiske # Hun var en av døtrene til Máttaráhkká. Mange fortsatte å ære henne lenge etter at de var døpt. # Hun hjalp mødre. # guder
 2 # Hva skjedde med mange trommer på 1700-tallet? # De ble tatt og brent # De ble gjemt i kirker|De ble gitt i gave til paven|De ble solgt til turister # Misjonærene mente at de var avguderi. Derfor finnes det så få i dag. # Les hva misjonæren skriver. # misjon
-2 # Hvem ledet misjonen blant samene fra 1716? # Thomas von Westen # Martin Luther ~ Luther levde to hundre år før.|Lars Levi Læstadius ~ Læstadius var prest på 1800-tallet.|Olav Haraldsson # Han reiste flere ganger til Finnmark, og han ville at misjonærene skulle lære samisk. # Han hadde kontor i Trondheim.
+2 # Hvem ledet misjonen blant samene fra 1716? # Thomas von Westen # Martin Luther ~ Luther levde to hundre år før.|Lars Levi Læstadius ~ Læstadius var prest på 1800-tallet.|Olav Haraldsson # Han reiste flere ganger til Finnmark, og han ville at misjonærene skulle lære samisk. # Han holdt til i Trondheim.
 2 # Hva er **joik**? # En samisk måte å synge på # En samisk vinterjakke|En fest midt på sommeren|En hellig stein ved vannet # Noen sier at man ikke joiker *om* noen, men at man joiker personen. Joik ble lenge sett på som synd av mange kristne. # Du hører den.
 3 # Barnebarnet sier: «Det som er i tromma, kan ingen brenne.» Hva mente bestefar? # Troen og kunnskapen lever i menneskene # Tromma var laget av stein|Han hadde laget en kopi av den|Bål virker ikke i kaldt vær # Man kan ta en ting fra noen, men ikke det de vet og husker. # Hva kan man ikke ta fra et menneske? # nils
 3 # Hvorfor kan rapporten fra misjonæren og fortellingen fra barnebarnet ikke være like? # De ser det som skjedde fra hver sin side # En av dem er skrevet på feil språk|De handler om helt ulike århundrer|Begge er funnet på av misjonæren # For misjonæren var det en seier, for familien et tap. Vi trenger begge for å forstå. # Hvem forteller, og hvem mister noe? # misjon
@@ -333,7 +333,7 @@ sjette({
     { t: "**Jødene** har sin egen religion. I Grunnloven fra 1814 sto det at jøder ikke fikk komme inn i landet! Dikteren *Henrik Wergeland* kjempet mot dette i mange år, men døde før forbudet ble fjernet i **1851**. Synagogen i Oslo ble åpnet i 1920, og den i Trondheim i 1925.", f: FIG.paragraf() },
     { t: "I 1942, under andre verdenskrig, ble jødene i Norge arrestert. Norsk politi hjalp til. Over 770 mennesker ble sendt til tyske leirer, også barn. Færre enn 40 av dem overlevde. Folkemordet på jødene i Europa kalles **holocaust**. *Snublesteiner* i fortauet viser hvor noen av dem bodde. Hat mot jøder heter *antisemittisme*, og det er like galt i dag.", f: FIG.snublestein() },
     { t: "**Kvener og norskfinner** kom fra finske områder til Nord-Norge. Mange ble med i den læstadianske vekkelsen, der man talte og sang på finsk. **Skogfinnene** slo seg ned i skogene på Østlandet på 1600-tallet. Begge gruppene måtte legge bort språket sitt i skolen og kirken.", f: FIG.kven() },
-    { t: "**Romanifolket**, som også kalles tatere, reiste rundt med håndverk og handel. Fra 1897 fikk en kristen organisasjon, *Misjonen blant hjemløse*, ansvar for dem på vegne av staten. Barn ble tatt fra foreldrene for at familiene skulle slutte å reise. I **1998** ba både staten og kirken om unnskyldning. **Rom** er en annen gruppe, som også er blitt forfulgt.", f: FIG.tall() },
+    { t: "**Romanifolket**, som også kalles tatere, reiste rundt med håndverk og handel. Fra 1897 arbeidet en kristen organisasjon, *Norsk misjon blant hjemløse*, for å endre levemåten deres, med støtte fra staten. Barn ble tatt fra foreldrene for at familiene skulle slutte å reise. I **1998** ba både staten og kirken om unnskyldning. **Rom** er en annen gruppe, som også er blitt forfulgt.", f: FIG.tall() },
     { t: "I dag verner **menneskerettighetene** alle. *Religionsfrihet* er retten til å tro, til å la være, og til å bytte. *Ytringsfrihet* er retten til å si det du mener, også kritikk av religion. Men å spre hat og trusler mot *mennesker* på grunn av troen deres, er forbudt i Norge.", f: F.bilde("menneskerett", { utforsk: true }) },
     { t: "**Husk:** Du kan være uenig i en *tanke* og likevel vise respekt for *mennesket*. **Vanlig feil:** å tro at Norge alltid har hatt religionsfrihet. Den er kjempet fram, steg for steg, og den må tas vare på. Blir du lei deg av å lese om dette, så snakk med en voksen.", f: FIG.kommentarer() }
   ],
@@ -430,6 +430,358 @@ Rett til å si # ytringsfrihet # religion|skoleplikt|taushet
 Menneskerettigheter # 1948 # 1814|1920|1998
 Svedjebruk på Østlandet # skogfinner # jøder|rom|kvener
 Synagoge i Oslo # 1920 # 1851|1948|1537`
+});
+
+/* ============================== HINDUISME ============================== */
+const HSTED = [["Varanasi", 25.32, 83.01, "Den hellige byen ved elven Ganges, der mange vil bade.", "12345"], ["Dandi", 20.89, 72.8, "Kysten der saltmarsjen til Gandhi endte i 1930.", "2345"], ["Angkor", 13.41, 103.87, "Et kjempestort tempel i Kambodsja. Det ble bygd for Vishnu og senere brukt av buddhister.", "345"], ["Jaffna", 9.66, 80.01, "Byen nord på Sri Lanka som mange norske tamiler har familie fra.", "12345"], ["Bali", -8.4, 115.2, "En øy i Indonesia der de fleste er hinduer.", "12345"]];
+Object.assign(FIG, {
+  tre3g: () => F.tabell([["Gud", "Oppgave i fortellingene"], ["Brahma", "skaper verden"], ["Vishnu", "tar vare på verden"], ["Shiva", "ødelegger, så noe nytt kan begynne"]]),
+  hinduret: () => F.tabell([["Retning", "Hvem er viktigst?"], ["vishnuisme", "Vishnu, ofte som Krishna eller Rama"], ["shivaisme", "Shiva"], ["shaktisme", "gudinnen (Shakti eller Devi)"]]),
+  bolge: () => F.kilde("Havet har mange bølger, men alt er vann. Slik er det med gudene også, sier mor.", { slag: "intervju", hvem: "Arjun, 12 år", tenkt: true }),
+  gita: () => F.kilde("Gjør det som er din plikt, og gjør det godt. Men ikke tenk hele tiden på hva du får igjen for det.", { slag: "Fra Bhagavadgita, fritt gjenfortalt", hvem: "Krishna til krigeren Arjuna" }),
+  kaste: () => F.kilde("Ingen skal bli behandlet dårligere på grunn av religion, rase, kaste, kjønn eller fødested.", { slag: "lov", tittel: "Grunnloven i India", hvem: "fra paragraf 15, fritt gjenfortalt", naar: "1950" }),
+  gandhi: () => F.kilde("I mars 1930 gikk Gandhi omtrent 390 kilometer til havet for å lage salt. Det var forbudt, for britene ville ha skatt på saltet. Ingen brukte vold.", { slag: "Fra historien" }),
+  tamil: () => F.kilde("På fredager går vi i tempelet på Ammerud. Vi ringer med klokken, får aske i pannen og spiser prasad. Hjemme snakker vi tamil og norsk om hverandre.", { slag: "intervju", hvem: "Kavya, 11 år", tenkt: true })
+});
+sjette({
+  id: "kr6-hinduisme", navn: "Hinduismen", ikon: "🕉️", om: "Mange guder, ett kretsløp og tusenvis av måter å være hindu på.",
+  forklar: () => [
+    { t: "Hinduismen har over en milliard tilhengere, og de fleste bor i India. Den har ingen grunnlegger og ingen felles leder. Den har vokst fram gjennom flere tusen år. Mange hinduer kaller den *sanatana dharma*, «den evige loven». Symbolet er **om**, en hellig lyd.", f: F.symbol("hinduisme", { b: 150 }) },
+    { t: "Hinduer ber til **mange guder og gudinner**. Samtidig sier mange at alle er sider av den samme kraften, **brahman**, som finnes i alt. Trykk på de tre du ser her, og finn ut hva de er kjent for.", f: F.bilde("hinduguder", { utforsk: true }) },
+    { t: "I noen fortellinger deler tre guder på arbeidet: *Brahma* skaper, *Vishnu* tar vare på, og *Shiva* ødelegger, så noe nytt kan begynne. Vishnu kommer til jorda i ulike skikkelser når verden trenger hjelp. En slik skikkelse kalles **avatar**. Krishna og Rama er de mest kjente.", f: FIG.tre3g() },
+    { t: "Hinduer tror at sjelen, **atman**, blir født på nytt mange ganger. Kretsløpet heter **samsara**. Det du gjør, virker inn på neste liv, og det kalles **karma**. Målet er **moksha**, å bli fri fra kretsløpet. Trykk deg rundt i sirkelen.", f: F.bilde("samsara", { utforsk: true }) },
+    { t: "**Dharma** betyr plikten til å gjøre det rette. Et viktig ideal er **ahimsa**: å ikke skade noe levende. Derfor er mange hinduer vegetarianere. *Mahatma Gandhi* brukte ahimsa for å gjøre India fritt, uten vold.", f: FIG.gandhi() },
+    { t: "**Puja** er å be og gi gaver til gudene, hjemme eller i tempelet. *Diwali* er lysfesten om høsten, og *holi* er fargefesten om våren. I Norge har mange hinduer tamilsk bakgrunn, og det finnes templer blant annet i Oslo, Bergen og Trondheim. Trykk på tingene.", f: F.bilde("puja", { utforsk: true }) },
+    { t: "**Mangfold og uenighet:** Hinduer har ulike hovedguder, tekster og fester. *Kastesystemet* delte folk i grupper fra fødselen av. Å diskriminere på grunn av kaste er forbudt i India, men det skjer fortsatt, og mange hinduer kjemper imot. **Vanlig feil:** å blande *karma* og *skjebne*. Karma handler om det du selv gjør.", f: FIG.hinduret() }
+  ],
+  DEL: [{ g: "12", b: "hinduguder", k: "ganesha lakshmi krishna" }, { g: "123", b: "puja", k: "lys royk klokke gaver tikka" }, { g: "234", b: "hindutempel", k: "murti klokke prest aarti gaver kolam" }, { g: "12", b: "diwali", k: "diya rangoli girlander fyr" }, { g: "2345", b: "samsara", k: "fodsel dod ny fri alder", former: ["besk", "hva"], t: { fodsel: "Her begynner et nytt liv.", dod: "Kroppen er slutt, men ikke sjelen.", ny: "Man kommer tilbake som menneske, dyr eller noe annet.", fri: "Her er man ute av kretsløpet. Det heter moksha.", alder: "Kroppen blir gammel." } }],
+  B: `brahman # den guddommelige kraften som finnes i alt
+atman # sjelen, det innerste i et menneske
+samsara # kretsløpet av fødsel, død og gjenfødsel
+karma # at det du gjør, får følger, også i neste liv
+moksha # å bli fri fra kretsløpet
+dharma # plikten til å gjøre det rette
+ahimsa # å ikke skade noe levende
+puja # bønn og gaver til gudene
+avatar # en skikkelse en gud tar på jorda
+diwali # lysfesten om høsten
+holi # fargefesten om våren
+Vedaene # de eldste hellige tekstene i hinduismen
+prasad # mat som er velsignet og deles ut
+Ganges # den hellige elven i India`,
+  Q: `1 # Hvilken gud har elefanthode? # Ganesha # Krishna ~ Krishna har blå hud og fløyte.|Shiva|Lakshmi ~ Lakshmi er gudinnen som sitter på en lotus. # Mange ber til Ganesha før de skal begynne på noe nytt, for han rydder bort hindringer. # Navnet begynner på G. #  b:hinduguder
+1 # I hvilket land bor de fleste hinduer? # India # Norge|Egypt|Italia # Omtrent åtte av ti i India er hinduer. # Elven Ganges renner gjennom dette landet.
+1 # Hva heter lysfesten i hinduismen? # Diwali # Holi ~ Holi er fargefesten om våren.|Vesak ~ Vesak er en buddhistisk høytid.|Hanukka ~ Hanukka er en jødisk lysfest. # Man tenner oljelamper og ønsker Lakshmi velkommen. # Lampene heter diyaer. #  b:diwali
+1 # Hva skjer på **holi**? # Folk kaster farger på hverandre # Folk faster i en hel måned|Folk tenner fire lys i en krans|Folk blåser i et horn # Denne dagen er alle like, og mange blir venner igjen. # Klærne blir ikke hvite lenger!
+1 # Hva heter den hellige elven i India? # Ganges # Nilen ~ Nilen er i Egypt.|Jordan ~ I elven Jordan ble Jesus døpt.|Glomma # Mange bader i elven for å bli rene, både i kroppen og innvendig. # Den renner forbi byen Varanasi.
+2 # Hva er **moksha**? # Å bli fri fra kretsløpet # Å bli født på nytt som konge|Et måltid for gudene|En kjole til bryllup # Etter mange liv kan sjelen slippe ut av samsara. # Det er målet i hinduismen. Buddhistene kaller det nirvana.
+2 # Hva gjør en familie når de har **puja**? # Ber og gir gaver til gudene # Rydder i kjelleren og kaster ting|Bader i elven og blir døpt|Leser fra Toraen på hebraisk # Mange har et lite alter hjemme med gudebilder, lys og blomster. # Se hva som ligger foran bildene. # b:puja
+2 # Hva betyr **ahimsa**? # Å ikke skade noe levende # Å ofre til flere guder samtidig|Å bli rik på en ærlig måte|Å være sterkere enn fienden # Ahimsa er viktig for hinduer, buddhister og jainer. # Tenk på Gandhi, som ikke ville bruke vold.
+2 # Hva gjør **Vishnu**, ifølge mange fortellinger? # Tar vare på verden # Skaper verden ~ Det er Brahma som skaper.|Ødelegger verden ~ Det er Shiva som ødelegger, så noe nytt kan begynne.|Lager torden # Når verden er i fare, kommer han til jorda som en avatar. # Se på den midterste raden. # tre3g
+2 # Hva er en **avatar** i hinduismen? # En skikkelse en gud tar på jorda # En figur i et dataspill ~ Ordet i dataspill kommer faktisk herfra!|En lampe av leire|Et tempel med høyt tårn # Krishna er en avatar av Vishnu. Ordet betyr «nedstigning». # Krishna er et eksempel.
+3 # Arjun forteller om bølger og hav. Hva er **havet** et bilde på? # Den ene kraften bak alle gudene # Den hellige elven i India|Alle menneskene som er på reise|Regnet som kommer hver sommer # Mange hinduer ser gudene som ulike sider av brahman. # Hva er likt i alle bølgene? # bolge
+3 # Hva er forskjellen på **karma** og **skjebne**? # Karma kommer av det du selv gjør # Karma gjelder bare på fredager|Karma blir bestemt av en dommer|Karma er det samme, bare på et annet språk # Skjebne er bestemt på forhånd. I karma kan du påvirke hva som skjer videre. # Hvem har ansvaret for karmaen din?
+3 # Hvorfor er mange hinduer **vegetarianere**? # De vil ikke skade levende vesener # De har ikke lov til å ha kjøleskap|De er redde for å bli tykke|Det vokser ikke dyr i India # Noen hinduer spiser kjøtt, men svært mange lar være å spise storfe, for kua blir sett på som hellig. # Hvilket ideal passer?
+3 # Hva mener Krishna i Bhagavadgita? # Gjør det rette uten å tenke på belønning # Gjør bare det du får betalt for|La være å gjøre noe, for det er tryggest|Gjør det samme som alle de andre # Rådet handler om dharma: å gjøre plikten sin fordi den er rett. # Hva skal man ikke tenke på hele tiden? # gita
+3 # Hvorfor finnes det ingen **grunnlegger** av hinduismen? # Den har vokst fram over svært lang tid # Navnet på ham er hemmelig|Han ville ikke at noen skulle vite det|Den ble laget av en komité i Delhi # Kristendommen kan føres tilbake til Jesus og islam til Muhammed. Hinduismen er en samling av mange tradisjoner. # Kan noe bli til uten at én person har funnet på det?
+4 # Hvordan er saltmarsjen i 1930 et eksempel på **ahimsa**? # De brøt en lov, men brukte ikke vold # De angrep britene ved havet om natten|De ga saltet til kongen som en gave|De ba guden om at saltet skulle bli borte # Gandhi mente at man skal kjempe mot urett uten å skade mennesker. Martin Luther King lærte av ham. # Hva gjorde de, og hva lot de være å gjøre? # gandhi
+4 # I India er det forbudt å diskriminere på grunn av kaste, men det skjer likevel. Hva viser det? # Loven kan endres raskere enn vaner # Loven gjelder ikke i de store byene|Ingen i India kan lese loven|Kaste er det samme som karma # Mange hinduer arbeider for likeverd. En av dem som skrev loven, B.R. Ambedkar, kom selv fra en gruppe som ble regnet som den laveste. # Hva er lettest å forandre: et ark eller en tankemåte? # kaste
+4 # Hva har hinduismen og buddhismen til felles, og hva er **ulikt**? # Begge har gjenfødsel, men ulikt syn på sjelen # Begge har én gud, men ulikt navn på ham|Begge har paven som leder, men ulike templer|Begge kom fra Egypt, men til ulik tid # Hinduer tror på en evig sjel, atman. Buddha lærte at ingenting i oss er evig og uforandret. # Tenk på ordet atman.
+4 # Kavya forteller om tempelet i Oslo. Hva viser at tempelet er **mer** enn et sted å be? # Språk, mat og fellesskap er en del av det # Klokken er større enn i andre land|Hun går dit på en fredag og ikke en søndag|Det ligger i en by og ikke på landet # For mange med familie fra et annet land er gudshuset også et sted å holde på språket og kulturen. # Hva forteller hun om hjemme og i tempelet? # tamil
+4 # Hvorfor er det vanskelig å si «hinduer tror at …»? # Troen varierer mye mellom steder og familier # Hinduer har ikke lov til å fortelle om troen sin|Hinduer tror ikke på noe som helst|Ordet hindu er ikke et ordentlig ord # Derfor skriver vi «mange hinduer». Noen har én hovedgud, andre har mange, og noen tror ikke på guder i det hele tatt. # Hvor mange retninger finnes det? # hinduret
+5 # «Hinduismen er polyteistisk.» Hvordan kan man gjøre setningen **mer presis**? # Mange guder, men for mange er alle én kraft # Hinduismen er det samme som islam|Hinduismen har nøyaktig tre guder|Hinduismen er egentlig uten guder i det hele tatt # Fagordet er nyttig, men passer ikke helt. Noen forskere sier at det er flere svar samtidig. # Hva mener mange hinduer om brahman?
+5 # Hva er en god **innvending** mot tanken om at fattige har seg selv å takke på grunn av karma? # Den kan brukes til å slippe å hjelpe # Den er skrevet på et gammelt språk|Den er for vanskelig å uttale|Den er mye eldre enn kristendommen # Mange hinduer sier at det å hjelpe den som har det vondt, er selve plikten, dharma. # Hvem taper hvis man tenker slik?
+5 # Hvilken sammenligning er mest **rettferdig** når man skal forklare gudebilder for en som er protestant? # Bildet hjelper folk å be, som et kors kan gjøre # Bildet er en dukke som barna leker med|Bildet er det samme som et familiefoto|Bildet er en avgud, slik Bibelen advarer mot # Mange hinduer tror også at guden er til stede i bildet under puja. En god sammenligning forklarer uten å dømme. # Hvilken forklaring ville en hindu kjenne seg igjen i?
+5 # Hvorfor ble tankene til Gandhi viktige også **utenfor** hinduismen? # Ikke-vold kan brukes av alle som møter urett # Han tvang andre land til å bli hinduer|Han skrev en ny grunnlov for USA|Salt er viktig i alle land i verden # King i USA og mange andre har brukt metoden. En etisk idé kan reise lenger enn religionen den kom fra. # Hvem andre har kjempet uten vold?`,
+  T: [{ sp: "Hvilken gud eller gudinne handler dette om?", kurver: ["Ganesha", "Lakshmi", "Krishna"], hva: ["handler om Ganesha", "handler om Lakshmi", "handler om Krishna"], til: 3, hint: "Elefanthode, lykke eller fløyte?", ting: `0 # har elefanthode
+0 # rydder bort hindringer
+0 # mange ber til denne før en prøve
+0 # sønn av Shiva og Parvati # # 2
+1 # gudinne for lykke og rikdom
+1 # sitter på en lotus
+1 # blir ønsket velkommen på diwali
+1 # gullmynter faller fra hånden
+2 # har blå hud
+2 # spiller fløyte
+2 # en avatar av Vishnu
+2 # snakker med Arjuna i Bhagavadgita # # 2` }, { fra: 1, vekt: 3, sp: "Er dette noe hinduer gjør, eller noe mange av dem tror?", kurver: ["Praksis", "Tro"], hva: ["er noe hinduer gjør", "er noe mange hinduer tror"], hint: "Kan du se det på en film? Da er det praksis.", ting: `0 # å ringe med klokken i tempelet
+0 # å tenne diyaer
+0 # å bade i Ganges
+0 # å legge blomster foran gudebildet
+0 # å tegne rangoli foran døra
+0 # å dele prasad
+1 # sjelen blir født på nytt
+1 # alt er forbundet i brahman
+1 # handlinger får følger i neste liv
+1 # målet er moksha
+1 # Vishnu kommer til jorda når verden trenger det` }, { fra: 3, vekt: 3, sp: "Hinduisme, buddhisme eller begge?", kurver: ["Hinduisme", "Buddhisme", "Begge"], hva: ["hører til hinduismen", "hører til buddhismen", "finnes i begge"], hint: "De to religionene kommer fra samme område og deler noen ord.", ting: `0 # Vedaene
+0 # troen på en evig sjel, atman
+0 # Ganesha og Lakshmi
+0 # diwali som årets store fest
+1 # den åttedelte veien
+1 # Tripitaka
+1 # vesak
+1 # nirvana som navn på målet
+2 # karma
+2 # gjenfødsel
+2 # ahimsa, å ikke skade
+2 # begynte i India` }],
+  S: `1 # De fleste hinduer bor i India. # De fleste hinduer bor i Italia.
+1 # Diwali er en lysfest. # Diwali er en fastemåned.
+2 # Karma handler om følgene av det man gjør. # Karma handler om hvilken dag man er født.
+2 # Hinduismen har ingen grunnlegger. # Hinduismen ble grunnlagt av Moses.
+3 # Mange hinduer har et lite alter hjemme. # Hinduer kan bare be i templer.
+3 # Krishna er en avatar av Vishnu. # Krishna er sønnen til Buddha.
+4 # Gandhi kjempet uten vold. # Gandhi var general i en stor hær.
+4 # Mange norske hinduer har familie fra Sri Lanka. # Det finnes ingen hinduer i Norge.
+5 # Hinduismen har flere store retninger. # Alle hinduer har den samme hovedguden.
+5 # Å diskriminere på grunn av kaste er forbudt i India. # Loven i India sier at kastene skal behandles ulikt.`,
+  K: `12 # Hva skjer under en puja? Sett i rekkefølge. # Familien vasker seg og gjør klart alteret|De ringer med klokken|De gir blomster og frukt|Lyset føres i sirkel foran gudene|Alle deler maten # Man må gjøre klart først. # Rekkefølgen kan være litt ulik fra familie til familie.
+345 # Sett tankegangen om samsara i rekkefølge. # Et menneske blir født|Mennesket gjør gode og dårlige handlinger|Kroppen dør|Sjelen blir født på nytt|Etter mange liv blir sjelen fri # Kretsløpet begynner med en fødsel. # Å bli fri kalles moksha.`,
+  L: `1 # Guden med elefanthode heter [Ganesha|Krishna]. Lysfesten heter [diwali|holi].
+2 # Kretsløpet av fødsel og død heter [samsara|puja]. Å bli fri fra det heter [moksha|prasad].
+3 # Å ikke skade noe levende kalles [ahimsa|avatar]. Å gjøre plikten sin kalles [dharma|diya].
+45 # Mange hinduer tror at gudene er ulike sider av [brahman|Buddha]. Det innerste i mennesket kalles [atman|sura].`,
+  E: [[1, 5, 1.2, (n, r) => stedO("asia", HSTED, n, r)]],
+  RA: `Gud med elefanthode # Ganesha # Krishna|Shiva|Brahma
+Gudinne for lykke # Lakshmi # Frøya|Ganesha|Maria
+Blå hud og fløyte # Krishna # Shiva|Ganesha|Brahma
+Lysfesten # diwali # holi|id|pinse
+Fargefesten # holi # diwali|vesak|pesach
+Kretsløpet # samsara # moksha|puja|atman
+Å bli fri # moksha # samsara|holi|dharma
+Sjelen # atman # avatar|diya|prasad
+Ikke skade # ahimsa # avatar|holi|kolam
+Hellig elv # Ganges # Nilen|Jordan|Donau
+Skaper verden # Brahma # Shiva|Krishna|Ganesha
+Bønn og gaver # puja # sura|sabbat|preken
+Eldste tekster # Vedaene # Koranen|Toraen|Bibelen`
+});
+
+/* ============================== SIKHISME ============================== */
+Object.assign(FIG, {
+  femk: () => F.tabell([["De fem K-ene", "Hva det er"], ["kesh", "uklipt hår"], ["kangha", "en liten kam av tre"], ["kara", "en armring av stål"], ["kachera", "en kort bukse under klærne"], ["kirpan", "en liten dolk, tegn på å verne de svake"]]),
+  nanak: () => F.kilde("Da Nanak kom opp av elven, sa han: Det finnes ingen hindu og ingen muslim. Han mente at Gud ser mennesket og ikke merkelappen.", { slag: "Fra sikhenes fortellinger, fritt gjenfortalt" }),
+  tregrunn: () => F.tabell([["Tre grunnregler", "Betydning"], ["naam japna", "husk Gud og be"], ["kirat karni", "arbeid ærlig"], ["vand chhakna", "del med andre"]]),
+  sikhtid: () => F.tidslinje([[1469, "Guru Nanak blir født"], [1604, "Boka blir samlet"], [1699, "Khalsa blir til"], [1983, "Menighet i Norge"]]),
+  langarplakat: () => F.kilde("Velkommen til langar! Alle spiser sammen på gulvet. Maten er gratis og uten kjøtt. Ta av deg skoene og dekk håret.", { slag: "plakat", tittel: "Gurdwaraen på Alnabru", tenkt: true }),
+  harpreet: () => F.kilde("På fotballbanen bruker jeg patka i stedet for turban. Noen spør om jeg sover med den. Da ler jeg og sier nei.", { slag: "intervju", hvem: "Harpreet, 12 år", tenkt: true })
+});
+sjette({
+  id: "kr6-sikhisme", navn: "Sikhismen", ikon: "🍲", om: "Én Gud, ti guruer og et kjøkken der alle får mat.",
+  forklar: () => [
+    { t: "Sikhismen begynte i **Punjab**, et område som i dag er delt mellom India og Pakistan. Den er en av de yngste verdensreligionene, rundt 500 år gammel, og har mellom 25 og 30 millioner tilhengere. Ordet **sikh** betyr elev. Symbolet heter *khanda*.", f: F.symbol("sikhisme", { b: 150 }) },
+    { t: "Grunnleggeren var **Guru Nanak** (1469–1539). Rundt ham levde både hinduer og muslimer. Han lærte at det finnes **én Gud** for alle, og at alle mennesker er like mye verdt, uansett religion, kaste og kjønn. *Guru* betyr lærer.", f: FIG.nanak() },
+    { t: "Etter Nanak kom ni guruer til. Den tiende, *Gobind Singh*, sa at det ikke skulle komme flere mennesker som guruer. Fra da av er den hellige boka, **Guru Granth Sahib**, guruen. Derfor blir den behandlet som en levende lærer. Trykk på tingene i **gurdwaraen**, som er gudshuset til sikhene.", f: F.bilde("gurdwara", { utforsk: true }) },
+    { t: "I hver gurdwara er det et kjøkken, **langar**. Alle får gratis mat, og alle sitter på gulvet, enten de er konge eller tigger. Å hjelpe uten å få noe igjen heter **seva**. Slik viser sikher likeverd i praksis.", f: F.bilde("langar", { utforsk: true }) },
+    { t: "I 1699 startet Guru Gobind Singh fellesskapet **Khalsa**. De som blir døpt inn i det, bærer **de fem K-ene**. Mange menn får navnet *Singh* (løve), og mange kvinner *Kaur* (prinsesse). Håret som ikke klippes, dekkes ofte med **turban**.", f: FIG.femk() },
+    { t: "Slik blir en turban til. Den største festen er *vaisakhi* i april, til minne om 1699. I Norge har sikher blant annet en gurdwara på Alnabru i Oslo og en i Lier, og på *turbandagen* i april kan alle som vil, få knyttet en turban midt i byen.", f: F.bilde("turban", { navn: true }) },
+    { t: "**Husk de tre grunnreglene:** husk Gud, arbeid ærlig, og del med andre. **Mangfold:** Noen sikher er døpt inn i Khalsa og følger alle reglene. Andre klipper håret og bruker ikke turban, men er like fullt sikher. **Vanlig feil:** å tro at alle som bruker turban, er sikher, eller at sikhismen er en del av islam eller hinduismen.", f: FIG.tregrunn() }
+  ],
+  DEL: [{ g: "123", b: "gurdwara", k: "chandoa khanda bok chaur leser musikk" }, { g: "1234", b: "langar", k: "server mat gulv", former: ["besk", "trykk"] }, { g: "23", b: "vaisakhi", k: "fem flagg vogn vei" }, { g: "2345", b: "turban", k: "haar start ferdig barn fem", former: ["besk", "hva"], t: { haar: "Det blir aldri klippet hos mange sikher.", start: "Et langt tøystykke legges i folder og vikles.", ferdig: "Nå er alt på plass, og andre skal ikke ta på den uten lov.", barn: "Et lite tøystykke over en hårknute, en patka.", fem: "Kam, armring og andre ting med navn på samme bokstav." } }],
+  H: [[1469, "Guru Nanak blir født", "Guru Nanak blir født i Punjab"], [1604, "Den hellige boka blir samlet", "Den femte guruen samler sangene i den første utgaven av den hellige boka"], [1699, "Khalsa blir til", "Guru Gobind Singh starter fellesskapet Khalsa"], [1708, "Boka blir guru", "Den tiende guruen dør, og den hellige boka blir guruen til sikhene"], [1947, "Punjab blir delt", "Punjab blir delt mellom India og Pakistan"], [1983, "Sikhene i Norge samler seg", "Sikhene i Norge danner sin egen organisasjon"]],
+  B: `sikh # en som følger sikhismen, ordet betyr elev
+guru # lærer som viser vei
+gurdwara # gudshuset til sikhene
+Guru Granth Sahib # den hellige boka i sikhismen
+langar # felleskjøkken der alle får gratis mat
+seva # å hjelpe andre uten å få noe igjen
+Khalsa # fellesskapet av døpte sikher
+khanda # symbolet for sikhismen
+kara # armring av stål
+kesh # hår som ikke blir klippet
+vaisakhi # den store festen i april
+Punjab # området der sikhismen begynte
+Kaur # navn som betyr prinsesse
+Singh # navn som betyr løve
+patka # lite hodeplagg som mange gutter bruker`,
+  Q: `1 # Hvem grunnla sikhismen? # Guru Nanak # Siddharta Gautama ~ Han ble Buddha.|Mahatma Gandhi ~ Gandhi var hindu og levde på 1900-tallet.|Muhammed ~ Muhammed er profeten i islam. # Han ble født i 1469 i Punjab. # Guru betyr lærer.
+1 # Hva betyr ordet **sikh**? # Elev # Kriger|Konge|Prest # En sikh lærer av guruene og av den hellige boka. # Hva heter den som går på skole og lærer?
+1 # Hva heter gudshuset til sikhene? # Gurdwara # Synagoge ~ Synagogen er for jøder.|Moske ~ Moskeen er for muslimer.|Stupa ~ En stupa finnes i buddhismen. # Navnet betyr «døren til guruen». # Det begynner på samme måte som guru.
+1 # Hva er **langar**? # Et kjøkken der alle får gratis mat # En dans på vårfesten|Et langt sverd fra 1699|En sang fra den hellige boka # Maten er uten kjøtt, så nesten alle kan spise den. # Ordet ligner på «lang», men tenk på mat. #  b:langar
+1 # Hvor mange K-er bærer døpte sikher? # Fem # Tre ~ Det er tre grunnregler.|Ti ~ Det var ti guruer.|Åtte # Kesh, kangha, kara, kachera og kirpan. # Tell radene i tabellen, uten overskriften. # femk
+2 # Hvorfor sitter **alle** på gulvet når de spiser i langar? # Det viser at alle er like mye verdt # Det finnes ikke stoler i Punjab|Det er for at maten skal holde seg varm|Det er en straff for å komme for sent # Da Nanak levde, var det vanlig at folk fra ulike kaster ikke spiste sammen. Langar brøt med det. # Hvem sitter høyest når alle sitter på gulvet?
+2 # Hvor ligger **Punjab**? # Delt mellom India og Pakistan # Delt mellom Norge og Sverige|På en øy utenfor Japan|Ved Middelhavet i Egypt # Området ble delt i 1947. Mange sikher måtte flytte. # Det er i Sør-Asia.
+2 # Hvem er guru for sikhene i dag? # Den hellige boka # En konge i India|En prest på Alnabru|Den ellevte guruen # Guru Gobind Singh bestemte at boka skulle være guruen etter ham. # Den ligger under en baldakin og får vifte. # b:gurdwara?bok
+2 # Hva heter det å hjelpe uten å få noe igjen? # Seva # Karma ~ Karma er at handlinger får følger.|Kara ~ Kara er en armring av stål.|Khanda ~ Khanda er symbolet. # Man kan vaske gulv, lage mat eller passe på skoene til gjestene. # Det gjør de frivillige i langar.
+2 # Hva minner **vaisakhi** sikhene om? # At Khalsa ble startet i 1699 # At Guru Nanak ble født i 1469|At Punjab ble delt i 1947|At den første gurdwaraen kom til Norge # I toget går fem personer først, til minne om de fem som ble døpt først. # Se på tidslinjen. # sikhtid
+2 # Hva betyr navnet **Kaur**, som mange sikhkvinner har? # Prinsesse # Løve ~ Det betyr Singh.|Elev ~ Det betyr sikh.|Lærer ~ Det betyr guru. # Navnene Singh og Kaur viser at alle hører til i den samme familien, uansett kaste. # Singh betyr løve. Kaur er også et navn med ære i.
+3 # Guru Nanak sa: «Det finnes ingen hindu og ingen muslim.» Hva mente han trolig? # Gud ser mennesket bak merkelappen # Alle i Punjab hadde flyttet bort|Hinduer og muslimer var blitt venner|Han hadde aldri møtt noen av dem # Han var omgitt av begge gruppene og var opptatt av det som er felles. # Hva er viktigst for Gud, ifølge fortellingen? # nanak
+3 # Hvorfor er **kirpan**, dolken, et symbol på noe godt for sikhene? # Den minner om å verne de svake # Den viser at sikher er farlige|Den blir brukt til å lage langar|Den er en gave til kongen av India # De fleste bærer en svært liten og butt kirpan. Den er et religiøst tegn og ikke et våpen. # Les den nederste raden. # femk
+3 # Hvorfor får den hellige boka vifte og tak over seg? # Den blir æret som en levende guru # Den er laget av is og kan smelte|Den er redd for fluer og regn|Den skal se penere ut på bilder # Slik ble konger behandlet i India. Om kvelden blir boka båret til et eget rom. # Hvem behandlet man på den måten før? # b:gurdwara
+3 # Hvordan ble skillet mellom kaster brutt da alle fikk navnet Singh eller Kaur? # Etternavnet viste ikke lenger kasten # Alle ble like gamle på papiret|Kastene ble flyttet til et annet land|Ingen husket lenger sitt eget fornavn # I India kunne etternavnet røpe hvilken kaste man kom fra. # Hva kunne man lese ut av et etternavn?
+3 # Harpreet bruker **patka** på fotballbanen. Hva forteller det? # Religiøse regler kan tilpasses hverdagen # Turban er forbudt på alle fotballbaner|Patka gjør at man løper raskere|Han er ikke en ordentlig sikh lenger # Barn bruker ofte patka fordi den sitter godt og er lett å ha på. # Hva er praktisk når man spiller? # harpreet
+4 # Hva har sikhismen **felles** med islam, og hva har den felles med hinduismen? # Én Gud med islam, gjenfødsel med hinduismen # Koranen med islam, Vedaene med hinduismen|Mekka med islam, Ganges med hinduismen|Ramadan med islam, holi med hinduismen # Sikhismen er likevel en egen religion, ikke en blanding av de to. # Tenk på synet på Gud og på hva som skjer etter døden.
+4 # Hvilken av de tre grunnreglene passer best: Fatima finner feil i regningen og betaler det hun egentlig skylder? # Arbeid ærlig # Husk Gud og be ~ Det handler om bønn.|Del med andre ~ Det handler om å gi av det man har.|Ingen av dem # Kirat karni er å leve ærlig av det man gjør. Man trenger ikke være sikh for å være enig i regelen. # Handler det om bønn, om ærlighet eller om å dele? # tregrunn
+4 # I Norge er det forbudt å gå med kniv ute blant folk uten en god grunn. Hvilke to hensyn må veies når det gjelder **kirpan**? # Religionsfrihet og trygghet # Mote og pris på klær|Fart og styrke|Skatt og skolegang # Slike spørsmål må man snakke om på hvert sted, for eksempel på skoler og flyplasser. # Hva er viktig for den som bærer den, og hva er viktig for andre?
+4 # Hva kan en besøkende lære om sikhismen av **plakaten**, uten å snakke med noen? # At likeverd og gjestfrihet er viktig # At bare sikher har lov til å komme inn|At maten koster mer for gjester|At man må være medlem i ti år først # Alle spiser sammen, og maten er gratis. Skoene av og håret dekket viser respekt. # Hvem er velkommen, og hvor sitter de? # langarplakat
+5 # Hvorfor kan det være misvisende å si at «sikher er de som bruker turban»? # Ikke alle sikher bruker turban, og andre bruker det også # Turban er en slags hatt som er moderne nå|Turbaner ble forbudt i 1699|Turban er bare et annet ord for sikh # Noen sikher klipper håret. Og menn i mange land bruker turban av andre grunner, som sol eller tradisjon. # Finn moteksempler begge veier.
+5 # Guru Nanak og Martin Luther levde på samme tid, men langt fra hverandre. Hva har de **til felles**? # Begge mente at alle kan møte Gud uten mellommenn # Begge skrev tesene sine på latin i Wittenberg|Begge ble døpt inn i Khalsa som voksne|Begge ville at paven skulle bestemme mer # Nanak levde fra 1469 til 1539 og Luther fra 1483 til 1546. Vi vet ikke om noen kontakt mellom dem. # Hva mente Luther om å lese Bibelen selv?
+5 # Hva er den beste grunnen til å si at langar er **etikk i praksis**? # Troen på likeverd blir til en handling # Maten er laget etter en gammel oppskrift|Folk blir mette og kan gå hjem igjen|Gulvet er lettere å vaske enn bord # Etikk er ikke bare ord. I langar kan man se, smake og kjenne hva likeverd betyr. # Hva blir en tanke til når man gjør den?
+5 # En klasse vil besøke gurdwaraen og har allergi og ulike livssyn. Hva er den mest **respektfulle** forberedelsen? # Spørre verten hva som er vanlig, og fortelle om behov # Ta med egen mat og bli sittende i bussen|La være å dra, så ingen kan gjøre noe feil|Be verten endre alt det klassen ikke er vant til # Respekt går begge veier. Verten forklarer skikkene, og gjestene sier fra om det de trenger. # Hvem kan mest om skikkene der?`,
+  T: [{ sp: "Hvilken av de tre grunnreglene passer dette til?", kurver: ["Husk Gud", "Arbeid ærlig", "Del med andre"], hva: ["handler om å huske Gud", "handler om å arbeide ærlig", "handler om å dele med andre"], hint: "Bønn, ærlighet eller deling?", ting: `0 # å synge salmer fra den hellige boka
+0 # å stå opp tidlig og be
+0 # å tenke på Gud mens man går til skolen
+0 # å lytte til kirtan i gurdwaraen
+1 # å gjøre jobben skikkelig, også når sjefen er borte
+1 # å ikke jukse når man selger noe
+1 # å levere tilbake penger man har fått for mye
+1 # å tjene penger uten å lure noen
+2 # å hjelpe til i langar
+2 # å gi en del av lønnen til noen som trenger den
+2 # å gi bort maten som er til overs
+2 # å la en fremmed få plass ved siden av seg` }, { fra: 2, vekt: 3, sp: "Hvilken religion hører dette til?", kurver: ["Sikhisme", "Hinduisme", "Islam"], hva: ["hører til sikhismen", "hører til hinduismen", "hører til islam"], hint: "Gurdwara, tempel eller moske?", ting: `0 # Guru Granth Sahib
+0 # langar i gurdwaraen
+0 # vaisakhi med tog gjennom byen
+0 # Khalsa
+0 # armringen kara # # 1
+1 # diwali med Lakshmi
+1 # Ganesha
+1 # Vedaene
+1 # puja foran gudebilder
+2 # Koranen
+2 # ramadan
+2 # imam
+2 # reisen til Mekka` }],
+  S: `1 # Sikhismen begynte i Punjab. # Sikhismen begynte i Roma.
+1 # Guru betyr lærer. # Guru betyr turban.
+2 # Alle er velkomne til langar. # Bare menn får spise i langar.
+2 # Sikher tror på én Gud. # Sikher tror på Odin og Tor.
+3 # Det var ti menneskelige guruer. # Det finnes en ny guru hvert år.
+3 # Både kvinner og menn kan lese høyt i gurdwaraen. # Bare gamle menn får lese i gurdwaraen.
+4 # Noen sikher klipper håret. # Alle sikher må la håret vokse, ellers er de ikke sikher.
+4 # Sikhismen er en egen religion. # Sikhismen er en retning i islam.
+5 # Guru Nanak levde på samme tid som Luther. # Guru Nanak levde før Buddha.
+5 # Langar viser likeverd i praksis. # Langar er en restaurant for turister.`,
+  K: `23 # Du skal besøke en gurdwara. Sett i rekkefølge. # Ta av deg skoene og dekk håret|Vask hendene|Bøy deg for den hellige boka|Sett deg på gulvet og lytt|Spis i langar # Først gjør du deg klar. # Gjester trenger ikke å be, men viser respekt ved å følge skikkene.
+45 # Sett hendelsene i sikhismens historie i rekkefølge. # Guru Nanak lærer at alle er like mye verdt|Sangene samles i en hellig bok|Khalsa blir startet|Boka blir guruen til sikhene|Punjab blir delt mellom to land # Boka måtte samles før den kunne bli guru. # 1500-tallet, 1604, 1699, 1708 og 1947.`,
+  L: `1 # Gudshuset til sikhene heter [gurdwara|moske]. Kjøkkenet der alle får mat, heter [langar|minbar].
+2 # Den hellige boka heter [Guru Granth Sahib|Koranen] og blir behandlet som en levende [lærer|konge].
+3 # Mange sikher har uklipt [hår|skjegg av gull], som de dekker med [turban|kippa]. Å hjelpe andre heter [seva|samsara].
+45 # I 1699 startet Guru [Gobind Singh|Nanak] fellesskapet [Khalsa|Talmud].`,
+  RA: `Grunnla sikhismen # Nanak # Gandhi|Buddha|Luther
+Gudshus # gurdwara # moske|synagoge|stupa
+Gratis mat for alle # langar # iftar|prasad|kosher
+Hjelp uten lønn # seva # sura|samsara|sabbat
+Sikh betyr # elev # løve|konge|gud
+Singh betyr # løve # elev|lærer|prinsesse
+Kaur betyr # prinsesse # løve|elev|dronningmor
+Armring av stål # kara # kesh|kippa|kalk
+Uklipt hår # kesh # kara|kangha|kosher
+Fest i april # vaisakhi # diwali|id|vesak
+Khalsa # 1699 # 1469|1537|1947
+Antall guruer # ti # fem|tolv|tre
+Symbolet # khanda # hjulet|stjernen|lotusen`
+});
+
+/* ============================== HUMANISME ============================== */
+Object.assign(FIG, {
+  prinsipp: () => F.tabell([["Humanister legger vekt på", "Hva det betyr"], ["fornuft", "vi undersøker før vi tror"], ["medfølelse", "vi kan kjenne hvordan andre har det"], ["ansvar", "vi har bare hverandre og denne jorda"], ["frihet", "hver enkelt må få velge livssyn"]]),
+  sammenlign: () => F.tabell([["Spørsmål", "Kristen humanist", "Ikke-religiøs humanist"], ["Hvorfor er mennesket verdifullt?", "skapt av Gud", "det er en verdi vi gir hverandre"], ["Hvor finner vi svar?", "Bibelen, fornuft og erfaring", "fornuft, erfaring og samtale"], ["Hva skjer etter døden?", "håp om et liv hos Gud", "livet er slutt, minnene lever"]]),
+  heftid: () => F.tidslinje([[1951, "Første borgerlige konfirmasjon"], [1956, "Human-Etisk Forbund stiftes"], [1981, "Loven likestiller livssyn"]]),
+  tale: () => F.kilde("Dere må tenke selv. Men dere trenger ikke tenke alene. Still spørsmål, også til oss voksne.", { slag: "Tale", tittel: "Ved en humanistisk konfirmasjon", tenkt: true }),
+  lars: () => F.kilde("Jeg tror ikke på Gud. Når noe er vanskelig, spør jeg meg selv: Hva vet jeg? Hvem kan bli såret? Hva ville jeg synes om jeg var dem?", { slag: "intervju", hvem: "Lars, 13 år", tenkt: true }),
+  hypatiak: () => F.kilde("Hypatia underviste i matematikk og filosofi i Alexandria for 1600 år siden. Folk reiste langt for å høre henne.", { slag: "Fra historien" })
+});
+sjette({
+  id: "kr6-humanisme", navn: "Humanisme som livssyn", ikon: "🌍", om: "Et livssyn uten gud: fornuft, medfølelse og ansvar for hverandre.",
+  forklar: () => [
+    { t: "**Humanisme** er et livssyn som setter mennesket i sentrum. Ikke fordi mennesket er best, men fordi det er *vi* som må ta ansvar. En ikke-religiøs humanist tror ikke på noen gud eller på et liv etter døden. Symbolet er et *glad menneske*.", f: F.symbol("humanisme", { b: 150 }) },
+    { t: "Hvordan vet en humanist hva som er sant? Ved å **undersøke**. Man bruker fornuften og vitenskapen, og man er villig til å skifte mening når det kommer bedre grunner. Og hvordan vet man hva som er rett? Ved å bruke både *fornuft* og *medfølelse*.", f: FIG.prinsipp() },
+    { t: "Ordet er gammelt. På 1400-tallet kalte noen seg humanister fordi de studerte språk, historie og filosofi. Mange av dem var *kristne*. Derfor sier vi gjerne «ikke-religiøs humanist» eller «human-etiker» når vi mener livssynet. Se hva som er likt, og hva som er ulikt:", f: FIG.sammenlign() },
+    { t: "I Norge er **Human-Etisk Forbund** den største organisasjonen for ikke-religiøse. Den ble stiftet i 1956, og biologen *Kristian Horn* var den første lederen. Medlemmene ville ha gode seremonier for folk som ikke hørte til i kirken.", f: FIG.heftid() },
+    { t: "Humanister markerer de store dagene: *navnefest*, *humanistisk konfirmasjon*, *vigsel* og *gravferd*. Ingen ber til Gud. I stedet er det taler, musikk og dikt om livet. Trykk på bildet, og finn ut hva konfirmantene har lært.", f: F.bilde("humankonfirmasjon", { utforsk: true }) },
+    { t: "Hva er meningen med livet når det ikke finnes noen gud? Mange humanister svarer: **Vi lager den selv**, i kjærlighet, arbeid, natur, kunst og ved å gjøre verden litt bedre. Fordi livet er kort, er det ekstra viktig. *21. juni* er den internasjonale humanistdagen.", f: F.bilde("livssyn", { navn: true }) },
+    { t: "**Husk:** Å ikke tro på Gud er *én* ting. Å være humanist er å ha et helt livssyn, med verdier og ansvar. **Vanlig feil:** å tro at folk uten religion ikke har noen etikk, eller at humanister er imot religiøse mennesker. De fleste kjemper for at *alle* skal ha tros- og livssynsfrihet.", f: FIG.lars() }
+  ],
+  DEL: [{ g: "123", b: "humankonfirmasjon", k: "tale ungdom bevis musikk klaer" }, { g: "12", b: "navnefest", k: "barnet foreldre tale gjester lys" }, { g: "2345", b: "livssyn", k: "himmel sporsmal menneske jord", former: ["besk", "hva"], hint: "Se etter himmelen, spørsmålstegnet, menneskene og jorda." }],
+  H: [[1486, "En tale om menneskets verdighet", "Filosofen Pico skriver en berømt tale om menneskets verdighet i Italia"], [1951, "Første borgerlige konfirmasjon", "34 ungdommer i Oslo får den første borgerlige konfirmasjonen i Norge"], [1956, "Human-Etisk Forbund blir stiftet", "Human-Etisk Forbund blir stiftet med Kristian Horn som leder"], [1981, "Livssyn får samme støtte", "En ny lov gir livssynssamfunn rett til støtte fra staten på linje med trossamfunn"], [2017, "Kirken blir skilt fra staten", "Den norske kirke blir skilt fra staten"]],
+  B: `humanisme # livssyn der mennesket har ansvaret, uten en gud
+fornuft # evnen til å tenke og forstå
+medfølelse # å kjenne med en annen som har det vondt
+ansvar # å svare for det man gjør
+Human-Etisk Forbund # den største livssynsorganisasjonen for ikke-religiøse i Norge
+navnefest # feiring av et nytt barn uten religion
+kritisk tenkning # å undersøke før man tror på noe
+menneskeverd # at alle mennesker er verdifulle i seg selv
+livssyn # tanker om verden, mennesket og hva som er rett
+ateist # en som ikke tror at det finnes noen gud
+seremoni # høytidelig markering av noe viktig
+vitenskap # kunnskap vi får ved å undersøke og prøve ut
+selvstendig # som tenker og velger selv`,
+  Q: `1 # Hva står i sentrum i **humanismen**? # Mennesket # Månen|En hellig bok|En konge # Ordet kommer av latin, *humanus*, som betyr menneskelig. # Hør på ordet: human …
+1 # Hva heter den største organisasjonen for humanister i Norge? # Human-Etisk Forbund # Frelsesarmeen ~ Frelsesarmeen er en kristen kirke som driver mye hjelpearbeid.|Røde Kors ~ Røde Kors er en hjelpeorganisasjon og ikke et livssyn.|Den norske kirke # Forbundet har godt over hundre tusen medlemmer. # Navnet har ordet «etisk» i seg.
+1 # Tror en ikke-religiøs humanist på en gud? # Nei # Ja, på én gud ~ Det gjør monoteister.|Ja, på mange guder ~ Det gjør polyteister.|Bare på søndager # Humanister mener at mennesker må finne svarene selv. # Se på ordet «ikke-religiøs».
+1 # Hva kan foreldre velge når de vil feire et nytt barn uten religion? # Navnefest # Dåp ~ Dåpen er kristen.|Aqiqa ~ Aqiqa er en muslimsk feiring.|Bar mitsva ~ Bar mitsva er for jødiske gutter på 13 år. # Venner og familie samles, leser dikt og synger. # Barnet får vist fram noe nytt.
+1 # Hva betyr det å tenke **kritisk**? # Å undersøke før man tror # Å si noe stygt om andre|Å alltid være uenig|Å tenke så fort man kan # Man spør: Hvordan vet du det? Hvem sier det? Finnes det bevis? # Hva gjør en forsker?
+2 # Når ble Human-Etisk Forbund stiftet? # 1956 # 1537 ~ Da kom reformasjonen til Norge.|1814 ~ Da fikk vi Grunnloven.|2017 ~ Da ble kirken skilt fra staten. # Kristian Horn var den første lederen. # Se på tidslinjen. # heftid
+2 # Hvilke to ting bruker humanister når de skal finne ut hva som er **rett**? # Fornuft og medfølelse # Stjerner og drømmer|Lover og bøter|Tall og flaks # Fornuften hjelper oss å tenke over følgene, og medfølelsen hjelper oss å forstå andre. # Det ene er i hodet, det andre i hjertet. # prinsipp
+2 # Hva kan **erstatte** bønnen i en humanistisk seremoni? # Taler, musikk og dikt # En lang stillhet hver time|En reise til en hellig by|En prøve i matematikk # Målet er å samles om det som er viktig, uten å henvende seg til en gud. # Hva hører du i seremonien? # b:humankonfirmasjon
+2 # Hva mener mange humanister om **meningen med livet**? # Den lager vi selv # Den står i en hellig bok|Den får vi vite etter døden|Den finnes bare for voksne # Den kan ligge i vennskap, kunst, natur eller i å hjelpe andre. # Hvem har ansvaret, ifølge humanister?
+2 # Hva er **menneskeverd**? # At alle er verdifulle i seg selv # At man får betalt for å arbeide|At noen er mer verdt enn andre|At man må gjøre noe stort først # Du trenger ikke være flink, rik eller frisk for å ha menneskeverd. # Når får man det, og kan man miste det?
+3 # Se på tabellen. Hva er **likt** hos de to humanistene? # Begge mener at mennesket er verdifullt # Begge håper på et liv hos Gud|Begge bruker bare Bibelen for å finne svar|Begge mener at livet er slutt når man dør # Grunnen er ulik: Den ene sier at Gud har skapt mennesket, den andre at vi gir hverandre verdi. # Les rad for rad og se etter det som er felles. # sammenlign
+3 # Hva mener taleren med «dere trenger ikke tenke **alene**»? # Vi blir klokere av å snakke sammen # Vi bør la de voksne bestemme alt|Vi må alltid være enige med vennene våre|Vi kan slutte å tenke når vi blir store # Selvstendig tenkning og samtale hører sammen. Andre kan se det vi overser. # Hva skal konfirmantene gjøre med spørsmålene sine? # tale
+3 # Kan man være **ateist** uten å være humanist? # Ja, for ateisme sier bare noe om gud # Nei, for de to ordene betyr det samme|Nei, for alle ateister er medlemmer av forbundet|Ja, for humanister tror egentlig på en gud # Ateist er svar på ett spørsmål. Humanismen er et livssyn med verdier som ansvar og menneskeverd. # Hvor mye forteller ordet ateist deg om en person?
+3 # Lars stiller seg tre spørsmål når noe er vanskelig. Hva bygger de på? # Kunnskap og innlevelse # Lydighet og frykt|Flaks og magefølelse|Regler fra en hellig tekst # «Hva vet jeg?» handler om fornuft. «Hva om jeg var dem?» handler om medfølelse. # Hva spør han om først, og hva spør han om til slutt? # lars
+3 # Hvorfor passer det at humanister sier «vi har **bare** denne jorda»? # De regner ikke med et liv etter dette # De har målt hvor stor jorda er|De vil at alle skal bli bønder|De mener at andre planeter er kjedelige # Når det er her og nå det gjelder, blir det viktig å ta vare på kloden for dem som kommer etter. # Hva tror humanister om livet etter døden?
+4 # En kristen og en humanist hjelper til på det samme suppekjøkkenet. Hva er **mest** riktig? # De kan ha ulike grunner til å gjøre det samme # Bare den ene gjør det av en god grunn|De må bli enige om troen før de kan hjelpe|Den ene hjelper mennesker, den andre hjelper Gud # Den ene kan si «elsk din neste», den andre «alle har samme verdi». Suppen er like varm. # Hva er likt, og hva er ulikt?
+4 # Hva er en **svakhet** ved å si at hver enkelt lager sin egen mening med livet? # Noen kan føle seg alene med ansvaret # Ingen har noen gang klart å gjøre det|Det er forbudt i de fleste land|Det gjør at alle får den samme meningen # Mange humanister svarer at vi nettopp derfor trenger fellesskap, seremonier og gode samtaler. # Hva kan være tungt med å måtte finne ut av alt selv?
+4 # Hvorfor var det viktig for ikke-religiøse med egne **gravferdsseremonier**? # De ville ta farvel på en måte som var sann for dem # De ville slippe å invitere familien|Kirken hadde ikke plass til flere gjester|Loven krevde at alle hadde minst to seremonier # Uten et alternativ måtte mange bruke en seremoni som handlet om noe den døde ikke trodde på. # Hva skjer hvis ordene ikke passer til livet som er levd?
+4 # Hypatia levde for 1600 år siden og kalte seg ikke humanist. Hvorfor blir hun likevel ofte nevnt? # Hun trodde på fornuft og kunnskap # Hun startet Human-Etisk Forbund|Hun var den første kristne presten|Hun skrev menneskerettighetene # Man kan finne ideer som ligner lenge før et livssyn får navn. Men vi bør ikke gi henne meninger vi ikke vet at hun hadde. # Hva arbeidet hun med? # hypatiak
+5 # Noen sier: «Uten Gud er alt lov.» Hva er det beste **motargumentet** fra en humanist? # Vi kan forstå at andre lider, og det gir oss plikter # Politiet passer på, så da trenger vi ikke etikk|Alt er lov, men det gjør vi ikke så mye ut av|Gud finnes, men bare for noen av oss # En troende kan svare at Gud gir et tryggere grunnlag for etikken. Dette har filosofer diskutert i tusenvis av år. # Hvor henter humanister etikken sin fra?
+5 # Hvilken påstand er mest **presis**? # Humanister kritiserer noen religiøse ideer, men forsvarer retten til å tro # Humanister er imot alle som tror på noe|Humanister tror på det samme som kristne, men uten kirke|Humanister har ingen meninger om religion # Kritikk av ideer og respekt for mennesker kan gå hånd i hånd. # Tenk på forskjellen mellom en tanke og et menneske.
+5 # Hva er forskjellen på at noe er **bevist**, og at noe er en **verdi**? # Verdier velger vi, bevis finner vi # Verdier kan måles med linjal, bevis kan ikke|Bevis er for kristne, verdier er for humanister|Det er to ord for nøyaktig det samme # Vitenskapen kan vise at noen sulter. Den kan ikke alene bevise at vi *bør* hjelpe. Det er en verdi. # Kan man bevise at alle er like mye verdt?
+5 # Hva har humanisten Lars og filosofen Sokrates **til felles**? # Begge undersøker livet sitt med spørsmål # Begge er medlemmer av den samme foreningen|Begge ble dømt i en rettssak i Aten|Begge skrev bøker om hvordan man blir rik # Å stille spørsmål til seg selv er et gammelt verktøy som kan brukes i alle livssyn. # Hva gjør Lars når noe er vanskelig? # lars`,
+  T: [{ sp: "Hvem kunne sagt dette?", kurver: ["Ikke-religiøs humanist", "Kristen", "Begge"], hva: ["passer best til en ikke-religiøs humanist", "passer best til en kristen", "kan sies av begge"], hint: "Er Gud med i setningen? Eller sier den at det ikke finnes noen? Eller sier den noe felles?", ting: `0 # «Det finnes ikke noe liv etter døden.»
+0 # «Mennesker har funnet på gudene.»
+0 # «Vi må lage meningen med livet selv.»
+0 # «Vi hadde navnefest uten bønn.»
+1 # «Gud har skapt oss.»
+1 # «Jeg ber når jeg er redd.»
+1 # «Jesus viser hvordan vi bør leve.»
+1 # «Vi møtes igjen hos Gud.»
+2 # «Alle mennesker er like mye verdt.»
+2 # «Vi må ta vare på jorda.»
+2 # «Man bør hjelpe den som har det vondt.»
+2 # «Vi skal være ærlige mot hverandre.»
+2 # «Alle må få velge livssyn selv.» # # 2` }, { fra: 2, vekt: 3, sp: "Hvilken av verdiene til humanister passer best her?", kurver: ["Fornuft", "Medfølelse", "Frihet"], hva: ["viser fornuft", "viser medfølelse", "viser frihet"], hint: "Å undersøke, å føle med noen, eller å la folk velge selv?", ting: `0 # å sjekke kilden før man deler noe
+0 # å skifte mening når det kommer nye bevis
+0 # å spørre: Hvordan vet du det?
+0 # å teste om et råd faktisk virker
+1 # å trøste en som gråter
+1 # å tenke over hvordan den andre har det
+1 # å gi bort jakka si til en som fryser
+1 # å besøke en som er ensom
+2 # å la søsteren velge konfirmasjon selv
+2 # å forsvare retten til å være uenig
+2 # å godta at en venn bytter livssyn
+2 # å protestere når noen blir tvunget til å tro # # 2` }],
+  S: `1 # Humanisme er et livssyn. # Humanisme er en stor by i Tyskland.
+1 # Navnefest er en feiring uten religion. # Navnefest er en jødisk høytid.
+2 # Humanister legger vekt på fornuft. # Humanister mener at man aldri skal stille spørsmål.
+2 # Human-Etisk Forbund ble stiftet i 1956. # Human-Etisk Forbund ble stiftet i 1030.
+3 # Noen humanister på 1400-tallet var kristne. # Ordet humanist ble oppfunnet i 1956.
+3 # Humanister kan ha seremonier. # Humanister har ingen seremonier.
+4 # Etikk kan bygge på medfølelse. # Man kan ikke ha etikk uten en religion.
+4 # Alle som er ateister, er ikke humanister. # Ateist og humanist er nøyaktig det samme.
+5 # Verdier kan begrunnes, men ikke måles. # Verdier kan måles med en linjal.
+5 # Humanister forsvarer religionsfriheten. # Humanister vil forby alle religioner.`,
+  K: `234 # En humanist hører en overraskende påstand. Sett tankegangen i rekkefølge. # Jeg hører påstanden|Jeg spør: Hvordan vet du det?|Jeg undersøker flere kilder|Jeg bestemmer meg|Jeg er klar til å skifte mening hvis noe nytt dukker opp # Man undersøker før man bestemmer seg. # Dette er kritisk tenkning, og den kan alle bruke.`,
+  L: `1 # Humanister setter [mennesket|månen] i sentrum. De tror [ikke|alltid] på en gud.
+2 # Humanister bruker [fornuft|trylleformler] og [medfølelse|terninger] for å finne ut hva som er rett.
+3 # Human-Etisk Forbund ble stiftet i [1956|1517]. Feiringen av et nytt barn heter [navnefest|barnedåp].
+45 # At alle er verdifulle i seg selv, kalles [menneskeverd|reformasjon]. Det er en [verdi|naturlov], ikke noe man kan måle.`,
+  RA: `Mennesket i sentrum # humanisme # hinduisme|islam|buddhisme
+Stiftet i 1956 # HEF # FN|NATO|Khalsa
+Første leder # Kristian Horn # Martin Luther|Henrik Ibsen|Lars Levi
+Nytt barn, feiring # navnefest # dåp|aqiqa|bat mitsva
+Alle er verdifulle # menneskeverd # skjebne|karma|avlat
+Evnen til å tenke # fornuft # flaks|tro|drøm
+Å føle med andre # medfølelse # misunnelse|stolthet|fornuft
+Undersøke før man tror # kritisk # lydig|hellig|bokstavelig
+Uten gud # ateist # munk|pilegrim|monoteist
+Humanistdagen # 21. juni # 17. mai|29. juli|24. desember
+Første konfirmasjon # 1951 # 1736|1814|2017`
 });
 
 }

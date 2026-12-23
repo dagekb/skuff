@@ -59,7 +59,7 @@ const ren = (l, b = 420) => {
   return !ut.some(s => ut.some(m => { if (m.r >= s.r) return false; const h = 22 + s.r * 60, ved = y => s.x + (s.x0 + s.br / 2 - s.x) * Math.min(1, y / h), i = y => ved(y) > m.x0 - 3 && ved(y) < m.x0 + m.br + 3; return i(22 + m.r * 60) || i(40 + m.r * 60 + m.o * 16); }));
 };
 const tidO = (H, n, r) => {
-  const antall = n < 3 ? 3 : n < 5 ? 4 : 5, gap = n < 3 ? 60 : n < 5 ? 25 : 8, velg = k => { const l = []; for (const h of r.bland(H)) if (l.length < k && !l.some(y => Math.abs(y[0] - h[0]) < gap)) l.push(h); return l.sort((a, b) => a[0] - b[0]); };
+  const antall = n < 3 ? 3 : n < 5 ? 4 : 5, gap = n < 3 ? 60 : n < 5 ? 25 : 8, velg = k => { let l = []; for (const g of [gap, gap / 3, 1]) { l = []; for (const h of r.bland(H)) if (l.length < k && !l.some(y => Math.abs(y[0] - h[0]) < g)) l.push(h); if (l.length >= Math.min(k, 4)) break; } return l.sort((a, b) => a[0] - b[0]); };
   let form = r.av(n < 3 ? ["aar", "rekke"] : ["rekke", "linje", "aar"]), l = velg(antall); if (form === "linje") { for (let i = 0; i < 60 && !ren(l); i++) l = velg(Math.max(3, antall - (i >> 4))); if (!ren(l)) form = "rekke"; }
   const fas = l.map(h => `**${aar(h[0])}:** ${punktum(h[2] || h[1])}`).join("\n");
   if (form === "rekke") return { type: "rekke", sp: "Hva skjedde først? Sett hendelsene i riktig rekkefølge.", svar: l.map(h => h[1]), hint: "Finn den eldste og den nyeste først. Tenk på hva som måtte skje før noe annet kunne skje.", losning: fas };
@@ -81,13 +81,13 @@ const lag = TRINN => ({ Q, B, T = [], S, K, L, H, DEL, E = [], RA, vekt = 7, ...
   } });
 };
 /* Flere hjelpere for 7. trinn.
-   tabO: en tabell der hver rad (en religion, et livssyn, en tenker) har sin verdi i hvert emne. M = { rader: { nøkkel: "navn i teksten" }, ord: "Hvilken religion", emner: [{ navn, sp: rad => spørsmålet, omv: "Hvem gjør dette?", v: { nøkkel: "verdien" }, h: { nøkkel: "forklaring" } }] } */
+   tabO: en tabell der hver rad (en religion, et livssyn, en tenker) har sin verdi i hvert emne. M = { rader: { nøkkel: "navn i teksten" }, ord: "Hvilken religion", emner: [{ navn, sp: rad => spørsmålet, omv: "Hvem gjør dette?", v: { nøkkel: "verdien" }, h: { nøkkel: "forklaring" }, ogs: { nøkkel: "andre rader verdien også kan passe til" } }] } */
 const tabO = (M, n, r) => {
-  const e = r.av(M.emner.filter(x => !x.g || x.g.includes(n))), nk = Object.keys(e.v), k = r.av(nk), fkl = q => `**${stor(M.rader[q])}:** ${punktum(stor(e.v[q]))}${e.h && e.h[q] ? " " + punktum(e.h[q]) : ""}`, form = r.av([["omv", "sp", "par"], ["omv", "sp", "par"], ["omv", "sp", "par", "alle"], ["sp", "par", "alle"], ["par", "alle", "alle"]][n - 1]);
-  if (form === "par") { const l = r.trekk(nk, Math.min(nk.length, n < 3 ? 3 : n < 5 ? 4 : 5)); return { type: "par", sp: e.par || `**${e.navn}:** Hva hører sammen?`, par: l.map(q => [stor(M.rader[q]), stor(e.v[q])]), hint: "Begynn med den du er helt sikker på.", losning: l.map(fkl).join("\n") }; }
-  if (form === "omv") return { type: "valg", sp: `${e.omv || M.omv}\n\n{lilla:${stor(e.v[k])}}`, svar: stor(M.rader[k]), feil: r.trekk(nk.filter(q => q !== k), 3).map(q => stor(M.rader[q])), hint: e.hint || "Let etter et ord du kjenner igjen fra en av dem.", losning: fkl(k) };
-  if (form === "alle") { const har = (q, x) => x.v[q] && !(x.g && !x.g.includes(n)), q = r.av(Object.keys(M.rader).filter(z => M.emner.filter(x => har(z, x)).length > 1)), mine = M.emner.filter(x => har(q, x)), a = r.trekk(mine, r.hel(2, Math.min(3, mine.length))).map(x => [x, q]), b = []; for (const x of r.bland(M.emner.filter(x => !(x.g && !x.g.includes(n))))) if (b.length < 5 - a.length) b.push([x, r.av(Object.keys(x.v).filter(z => z !== q))]); return { type: "flervalg", sp: `Velg alt som passer best til **${M.rader[q]}**.`, riktige: a.map(([x, z]) => stor(x.v[z])), feil: b.map(([x, z]) => stor(x.v[z])), hint: "Ta én linje om gangen, og tenk på hvor den hører hjemme.", losning: [...a, ...b].map(([x, z]) => `${stor(x.v[z])}: **${M.rader[z]}**`).join("\n") }; }
-  return { type: "valg", sp: e.sp(M.rader[k]), svar: stor(e.v[k]), feil: r.trekk(nk.filter(q => q !== k), 3).map(q => stor(e.v[q])), hint: e.hint || "Stryk det du vet hører til en annen.", losning: fkl(k), hvis: Object.fromEntries(nk.filter(q => q !== k).map(q => [stor(e.v[q]), `Det passer på ${M.rader[q]}.`])) };
+  const e = r.av(M.emner.filter(x => !x.g || x.g.includes(n))), nk = Object.keys(e.v), k = r.av(nk), ogs = (x, a, b) => !!(x.ogs && x.ogs[a] && x.ogs[a].split(" ").includes(b)), fkl = q => `**${stor(M.rader[q])}:** ${punktum(stor(e.v[q]))}${e.h && e.h[q] ? " " + punktum(e.h[q]) : ""}`, form = r.av([["omv", "sp", "par"], ["omv", "sp", "par"], ["omv", "sp", "par", "alle"], ["sp", "par", "alle"], ["par", "alle", "alle"]][n - 1]);
+  if (form === "par") { const l = []; for (const q of r.bland(nk)) if (l.length < (n < 3 ? 3 : n < 5 ? 4 : 5) && !l.some(z => ogs(e, z, q) || ogs(e, q, z))) l.push(q); if (l.length > 2) return { type: "par", sp: e.par || `**${e.navn}:** Hva hører sammen?`, par: l.map(q => [stor(M.rader[q]), stor(e.v[q])]), hint: "Begynn med den du er helt sikker på.", losning: l.map(fkl).join("\n") }; }
+  if (form === "alle") { const har = (q, x) => x.v[q] && !(x.g && !x.g.includes(n)), q = r.av(Object.keys(M.rader).filter(z => M.emner.filter(x => har(z, x)).length > 1)), mine = M.emner.filter(x => har(q, x)), a = r.trekk(mine, r.hel(2, Math.min(3, mine.length))).map(x => [x, q]), b = []; for (const x of r.bland(M.emner.filter(x => !(x.g && !x.g.includes(n))))) { const l = Object.keys(x.v).filter(z => z !== q && !ogs(x, z, q)); if (b.length < 5 - a.length && l.length) b.push([x, r.av(l)]); } return { type: "flervalg", sp: `Velg alt som passer best til **${M.rader[q]}**.`, riktige: a.map(([x, z]) => stor(x.v[z])), feil: b.map(([x, z]) => stor(x.v[z])), hint: "Ta én linje om gangen, og tenk på hvor den hører hjemme.", losning: [...a, ...b].map(([x, z]) => `${stor(x.v[z])}: **${M.rader[z]}**`).join("\n") }; }
+  const hvem = nk.filter(q => q !== k && !ogs(e, k, q)); if (form === "omv" && hvem.length > 2) return { type: "valg", sp: `${e.omv || M.omv}\n\n{lilla:${stor(e.v[k])}}`, svar: stor(M.rader[k]), feil: r.trekk(hvem, 3).map(q => stor(M.rader[q])), hint: e.hint || "Let etter et ord du kjenner igjen fra en av dem.", losning: fkl(k) };
+  const andre = nk.filter(q => q !== k && !ogs(e, q, k)); return { type: "valg", sp: e.sp(M.rader[k]), svar: stor(e.v[k]), feil: r.trekk(andre, 3).map(q => stor(e.v[q])), hint: e.hint || "Stryk det du vet hører til en annen.", losning: fkl(k), hvis: Object.fromEntries(andre.map(q => [stor(e.v[q]), `Det passer bedre på ${M.rader[q]}.`])) };
 };
 // Tall i en tabell: størst, minst, forskjell og rekkefølge. D = { sp: "Tabellen viser …", hode: [a, b], enhet, rader: [[navn, tall]], mest: "Hvem har flest?", minst, kilde }
 const tallO = (D, n, r) => {
@@ -338,5 +338,495 @@ Bibel på nordsamisk # 1895 # 1537|1942|1692
 Finnskogen # skogfinner # rom|jøder|samer
 Blandet religion # synkretisme # ateisme|dissenter|dogme
 Presset til norsk # fornorsking # forsoning|misjon|vekkelse`
+});
+
+/* ============================== MENNESKERETTIGHETENE ============================== */
+Object.assign(FIG, {
+  art18: () => F.kilde("Alle har rett til tanke-, samvittighets- og religionsfrihet. Det betyr frihet til å skifte religion eller tro, og til å vise den alene eller sammen med andre, i det private og i det offentlige.", { slag: "Verdenserklæringen", tittel: "Artikkel 18, 1948", hvem: "forenklet" }),
+  art19: () => F.kilde("Alle har rett til meningsfrihet og ytringsfrihet. Det betyr frihet til å mene noe uten å bli hindret, og til å søke, få og gi opplysninger og tanker gjennom alle medier.", { slag: "Verdenserklæringen", tittel: "Artikkel 19, 1948", hvem: "forenklet" }),
+  barnart: () => F.tabell([["Artikkel", "Barnekonvensjonen sier"], ["2", "Ingen barn skal diskrimineres"], ["12", "Barn har rett til å bli hørt"], ["14", "Barn har tanke- og religionsfrihet, og foreldre skal veilede dem"], ["16", "Barn har rett til privatliv"], ["30", "Barn av minoriteter og urfolk har rett til egen kultur, religion og eget språk"]]),
+  kritikk: () => F.tabell([["Lov og vanlig", "Ikke greit"], ["«Jeg er uenig i den regelen.»", "«Slike som deg bør ikke få bo her.»"], ["«Jeg tror ikke på det dere tror.»", "«Alle i den gruppen er farlige.»"], ["Handler om **tanker**", "Rammer **mennesker**"]]),
+  tomater: () => F.flyt(["Alle har religionsfrihet", "En gruppe er liten og får lite støtte", "Loven beskytter den like godt som de store", "Også de få kan leve med troen sin"]),
+  nettdebatt: () => F.chat([["Iben", "Jeg synes ikke kirken burde ha en egen plass i Grunnloven."], ["Jonas", "Jeg er kristen og helt uenig. Den er en viktig del av historien vår."], ["Iben", "Skjønner. Men da burde de andre også stå der?"], ["Jonas", "Godt poeng. Det må jeg tenke på."]]),
+  avis1: () => F.kilde("Noen har malt stygge ord på porten til synagogen. Neste kveld kom både naboer, muslimer, kristne og humanister og stilte seg i en ring rundt huset.", { slag: "avis", tittel: "Slo ring om naboen", tenkt: true })
+});
+sjuende({
+  id: "kr7-rettigheter", navn: "Tro, tvil og ytring: rettighetene dine", ikon: "⚖️", om: "Religionsfrihet, ytringsfrihet og retten til å være i mindretall.",
+  forklar: () => [
+    { t: "Du er på besøk hos noen som tror noe helt annet enn deg. Kan de si det høyt? Kan du si at du er uenig? Ja, begge deler, fordi noen etter to grusomme verdenskriger satte seg ned og skrev **Verdenserklæringen om menneskerettighetene**. Den ble vedtatt av FN 10. desember 1948. Trykk deg rundt i bildet.", f: F.bilde("menneskerett", { utforsk: true }) },
+    { t: "**Religionsfrihet** har to sider. Du har frihet *til* å tro, be, kle deg og feire slik troen din sier. Men du har også frihet *fra* å bli tvunget. Du kan skifte religion, tvile, eller la være å tro. Retten er like mye for ateisten som for den som ber fem ganger om dagen.", f: FIG.art18() },
+    { t: "**Ytringsfrihet** betyr at du kan si hva du mener, også når andre blir irritert eller lei seg. Fram til 2015 hadde Norge en lov mot å spotte religion, *blasfemiparagrafen*, men den var ikke brukt på veldig lenge. I dag er det lov å kritisere og spøke med alle religioner og livssyn.", f: FIG.art19() },
+    { t: "Men ytringsfriheten har grenser. Det er forbudt å true, og å spre grovt hat mot *mennesker* på grunn av for eksempel religion, hudfarge eller hvem de er glad i. Et godt skille er dette: **Tanker tåler kritikk. Mennesker har krav på respekt.** Antisemittisme, muslimhat og rasisme er galt, uansett hvem det kommer fra.", f: FIG.kritikk() },
+    { t: "Rettigheter er viktigst for **de få**. Den som tror det samme som alle andre, trenger sjelden hjelp av en lov. Men jøder, sikher, samer og ikke minst folk som forlater en religion, kan trenge det. I noen land blir mennesker forfulgt for troen sin, enten de er kristne, muslimer, bahá'íer eller ateister.", f: FIG.tomater() },
+    { t: "Du har egne rettigheter fordi du er **barn**. Barnekonvensjonen er fra 1989 og er en del av norsk lov. Foreldrene kan ta deg med i sin tro, men de skal lytte til deg, og mer og mer jo eldre du blir. Fra du fyller 15 år, bestemmer du selv om du vil være medlem i et trossamfunn.", f: FIG.barnart() },
+    { t: "Noen ganger står to rettigheter mot hverandre, og da må vi veie. Ingen rettighet gir deg lov til å ødelegge andres. **Husk:** Å respektere en person er ikke det samme som å være enig. **Vanlig feil:** å tro at religionsfrihet betyr at ingen får kritisere religion. Blir du presset eller truet på grunn av tro, kan du snakke med en voksen du stoler på, eller ringe 116 111.", f: FIG.nettdebatt() }
+  ],
+  DEL: [{ g: "12", b: "menneskerett", k: "hender jord due ark" }],
+  H: [[1814, "Grunnloven", "Grunnloven gir noe frihet, men stenger jøder ute"], [1845, "Dissenterloven", "Kristne får melde seg ut av statskirken"], [1851, "Jødeforbudet blir fjernet", "Jøder får lov til å komme til Norge"], [1948, "Verdenserklæringen", "FN vedtar Verdenserklæringen om menneskerettighetene"], [1964, "Religionsfrihet i Grunnloven", "Religionsfrihet for alle blir skrevet inn i Grunnloven"], [1989, "Barnekonvensjonen", "FN vedtar Barnekonvensjonen"], [2015, "Blasfemiparagrafen fjernes", "Loven mot å spotte religion blir fjernet"]],
+  B: `religionsfrihet # retten til å ha, skifte eller la være å ha en religion
+ytringsfrihet # retten til å si og skrive det man mener
+diskriminering # å bli behandlet dårligere på grunn av hvem man er
+minoritet # gruppe som er i mindretall
+majoritet # gruppe som er i flertall
+blasfemi # å spotte det andre regner som hellig
+antisemittisme # hat eller fordommer mot jøder
+muslimfiendtlighet # hat eller fordommer mot muslimer
+Barnekonvensjonen # FN-avtale om rettighetene til alle under 18 år
+Verdenserklæringen # FN-dokumentet om menneskerettighetene fra 1948
+hatefull ytring # grovt nedsettende ord mot noen for hvem de er
+menneskeverd # at alle mennesker har samme høye verdi
+samvittighet # følelsen inni oss av hva som er rett og galt
+forfølgelse # å bli jaget, truet eller fengslet for troen sin`,
+  Q: `1 # Hvem gjelder menneskerettighetene for? # Alle mennesker # Bare voksne ~ Barn har alle rettighetene, og noen ekstra.|Bare de som er religiøse|Bare de som har pass ~ De gjelder også folk uten pass. # Man trenger ikke gjøre noe for å fortjene dem. Man har dem fordi man er menneske. # Hvem er det som **ikke** er et menneske?
+1 # Hva betyr **ytringsfrihet**? # Retten til å si det man mener # Retten til å få det siste ordet|Plikten til å si sin mening|Retten til å slippe kritikk # Andre har den samme retten, så de kan si at de er uenige med deg. # En ytring er noe man sier eller skriver.
+1 # Fra hvilken alder bestemmer du helt selv om du vil være medlem av et trossamfunn? # 15 år # 10 år|18 år|21 år # Før det er det foreldrene som melder inn og ut, men de skal høre på hva du mener. # Det er noen år før du blir myndig.
+1 # Hva er en religiøs **minoritet**? # En gruppe som er i mindretall # En gruppe med bare barn og unge|En gruppe som bestemmer over andre|En gruppe som ikke tror på noe # I Norge er for eksempel jøder, sikher og hinduer religiøse minoriteter. I India er kristne en minoritet. # Ordet ligner på «minus».
+1 # Når ble Verdenserklæringen om menneskerettighetene vedtatt? # 1948 # 1814|1989 ~ Da kom Barnekonvensjonen.|2012 # Det var tre år etter den andre verdenskrigen. Folk hadde sett hvor galt det kan gå når noen blir regnet som mindre verdt. # Det var like etter den andre verdenskrigen.
+12 # Kan man ha religionsfrihet uten å ha noen religion? # Ja, man kan fritt velge å ikke tro # Nei, man må ha en religion for å få retten|Nei, retten er bare for medlemmer av kirken|Ja, men bare hvis man er over 18 år # Religionsfrihet gjelder også livssyn, tvil og det å ikke tro på noe. # Friheten går begge veier.
+2 # Hvilken lov ble fjernet i Norge i 2015? # Loven mot å spotte religion # Loven om religionsfrihet|Loven mot å true folk|Loven om at alle må gå på skole # Den kaltes blasfemiparagrafen. Å true noen er fortsatt forbudt. # Ordet blasfemi betyr å spotte det hellige.
+2 # Hva sier artikkel 12 i Barnekonvensjonen? # At barn har rett til å bli hørt # At barn alltid skal få viljen sin ~ Voksne skal lytte og ta hensyn, men barnet bestemmer ikke alt.|At barn ikke får ha en egen mening|At barn må velge religion når de er tolv # Jo eldre du er, jo mer skal det du sier, telle. # Les raden med tallet 12. # barnart
+2 # Hva kan staten **ikke** gjøre når det er religionsfrihet? # Tvinge folk til å tro noe bestemt # Lage lover om skatt og trafikk|Støtte flere trossamfunn med penger|Lære elever om ulike religioner # Religionsfrihet beskytter mot tvang. Å lære *om* religioner er ikke å bli tvunget til å tro. # Se etter tvang. # art18
+2 # Hvilken setning er **kritikk av en tanke**, og ikke et angrep på mennesker? # «Jeg tror ikke at bønn virker.» # «Folk som ber, er dumme.»|«De som ber, bør flytte.»|«Ingen bør være venn med folk som ber.» # Den første handler om hva noen tror. De andre sier noe nedsettende om menneskene eller vil stenge dem ute. # Er det tanken eller menneskene det snakkes om? # kritikk
+2 # Hva er **antisemittisme**? # Hat eller fordommer mot jøder # En kristen vekkelse i nord|Kritikk av all religion|En jødisk høytid om høsten # Antisemittisme har ført til forfølgelse i mange hundre år, og til holocaust. Det finnes fortsatt, og det er galt. # Synagogen i Oslo har hatt politivakt på grunn av dette.
+2 # Hva kan foreldre og skole gjøre **uten** å bryte religionsfriheten til et barn? # Fortelle om troen sin og svare på spørsmål # Tvinge barnet til å si at det tror|Straffe barnet fordi det tviler|Nekte barnet å lære om andre religioner # Foreldre kan oppdra barna i sin tro. Men tvang og straff er noe annet, og barn har rett til kunnskap. # Hva er å dele, og hva er å tvinge?
+3 # Iben og Jonas er helt uenige. Hva viser samtalen? # At man kan være uenig og samtidig vise respekt # At den som er kristen, ikke har lov til å svare|At man må bli enig for at det skal være en samtale|At det er forbudt å mene noe om Grunnloven # De snakker om saken, og de hører på hverandre. Slik kan ytringsfrihet og respekt gå sammen. # Hvordan svarer de hverandre? # nettdebatt
+3 # En gutt på 12 år vil slutte å gå på koranskole. Hvilken rettighet passer **best** når han vil si det hjemme? # Retten til å bli hørt # Retten til privatliv|Retten til å slippe skolen|Retten til å stemme ved valg # Foreldrene bestemmer fortsatt mye, men de skal lytte og ta det han sier, på alvor. Det samme gjelder søndagsskole eller humanistkurs. # Finn artikkelen som handler om å si sin mening. # barnart
+3 # Hvorfor har jøder, samer og andre minoriteter ekstra nytte av menneskerettigheter? # De er for få til å vinne fram med flertall alene # De har flere rettigheter enn alle andre i landet|De trenger ikke følge de samme lovene som andre|De bestemmer over flertallet i Stortinget # I et demokrati bestemmer flertallet mye. Rettighetene sier hva selv et flertall ikke får lov til. # Hva kan skje når bare flertallet bestemmer? # tomater
+3 # En lærer ber hele klassen folde hendene og be til Gud i timen. Hvorfor er det **ikke** greit i norsk skole? # Skolen skal lære om religion, ikke få elever til å utøve den # Bønn er forbudt overalt i Norge|Det er bare rektor som kan be sammen med elever|Kristendom er ikke med i KRLE-faget # Elever kan be selv hvis de vil. Men skolen kan ikke be dem delta i det som er utøvelse av en tro. # Hva er forskjellen på å lære **om** og å **gjøre**?
+3 # Et tegneserieblad tuller med en religion, og noen blir såret. Hva sier loven i Norge? # Det er lov, og de sårede kan si fra # Det er forbudt å spøke med alt som er hellig|Det er bare lov hvis alle ler|De som blir såret, har ikke lov til å svare # At noe er lov, betyr ikke at det alltid er klokt eller snilt. Det er et etisk spørsmål. # Hvilken lov forsvant i 2015?
+3 # «Vi leier ikke ut til muslimer», står det i en annonse. Hva er dette? # Ulovlig diskriminering # Vanlig ytringsfrihet ~ Annonsen sier ikke bare en mening, den stenger folk ute.|Lovlig religionsfrihet ~ Religionsfrihet gir ikke rett til å stenge andre ute.|Et godt råd til dem som leter # Ingen kan bli nektet å leie bolig på grunn av religion. Det samme ville gjelde om det sto kristne, jøder eller ateister. # Blir noen behandlet dårligere for hvem de er?
+4 # Hva er den **viktigste** tanken i avisteksten? # At man kan forsvare andres rett selv om man ikke deler troen deres # At synagogen burde flytte til et sted uten naboer|At muslimer og kristne har den samme religionen|At det er bedre å tie når noen blir trakassert # De som sto i ringen, var ikke jøder. De mente likevel at angrepet angikk dem. # Hvem kom, og hvorfor? # avis1
+4 # En sykepleier vil bruke hijab på jobb. En pasient sier: «Jeg vil ikke se religiøse plagg.» Hvilke hensyn står mot hverandre? # Hennes religionsfrihet og pasientens ønske om å slippe # Hennes ytringsfrihet og sykehusets åpningstider|Pasientens stemmerett og hennes rett til skole|Hennes privatliv og pasientens rett til mat # I Norge er det vanlig at ansatte i helsevesenet kan bruke hijab når den er ren og praktisk. Landene i Europa har ulike regler. # Hva vil hun, og hva vil pasienten?
+4 # Hvorfor er retten til å **skifte** religion en viktig del av religionsfriheten? # Uten den kan man bli fanget i en tro man ikke har # Uten den ville alle religioner bli like store|Uten den måtte alle bytte tro hvert år|Uten den ville ingen kunne gå i kirken # Noen mister familie eller venner når de forlater en religion. Retten sier at valget er deres. # Hva hvis du ikke fikk lov til å ombestemme deg?
+4 # I et land sier loven: «Alle kan tro hva de vil, men bare hjemme.» Hva **mangler** etter artikkel 18? # Retten til å vise troen offentlig og sammen med andre # Retten til å få penger for å tro|Retten til å bestemme hva naboen tror|Retten til å slippe å betale skatt # Artikkelen sier både alene og sammen med andre, både i det private og i det offentlige. # Les den siste delen av teksten. # art18
+4 # Hvordan kan ytringsfrihet være **bra for religiøse** mennesker? # De kan fortelle åpent om troen sin # De slipper å høre at andre er uenige|De kan bestemme hva avisene får skrive|De får flere fridager enn andre # Den samme retten som lar noen kritisere en religion, lar andre snakke varmt om den. # Hva ville skjedd med en taler som Hauge i dag?
+45 # Hvilken grense for religionsfriheten finnes i alle disse eksemplene: tvangsekteskap, vold mot barn og trusler? # Man kan ikke bruke religion som grunn til å skade andre # Man kan ikke ha en religion hvis man har barn|Man kan ikke snakke om religion hjemme|Man kan ikke ha en annen religion enn flertallet # Slike ting er forbudt, uansett om grunnen er religion, tradisjon eller noe annet. Det skjer i mange slags miljøer, og de fleste religiøse tar avstand fra det. # Hva har de tre eksemplene til felles?
+5 # «Du er ikke for ytringsfrihet, for du sa at jeg tok feil!» Hva er galt med dette argumentet? # Å si imot er også å bruke ytringsfriheten # Ingen har lov til å si at andre tar feil|Ytringsfrihet gjelder bare på skolen|Den som snakker først, har alltid rett # Ytringsfrihet beskytter deg mot straff og sensur, ikke mot at noen er uenig. # Hva gjør den som sier imot?
+5 # Et flertall i en by stemmer nei til at hinduene får bygge tempel, «fordi vi er flest». Tempelet følger alle byggereglene. Hva er det **sterkeste** motargumentet? # Rettigheter gjelder også når flertallet ikke liker det # Hinduene har sikkert flere barn enn de andre|Templer er alltid penere enn andre bygninger|Flertallet har aldri rett i noen saker # Flertallet bestemmer mye i et demokrati, men ikke om de få skal ha religionsfrihet. # Hva kan et flertall ikke stemme bort?
+5 # Du skal finne ut om religionsfriheten **virker** i et land. Hva er lurest å undersøke? # Hvordan folk i små grupper har det i hverdagen # Om ordet står med store bokstaver i loven|Hvor mange kirker som er bygd av stein|Om lederen av landet selv er religiøs # Noen land har fine ord i loven, men folk blir likevel truet. Da må man se på hva som faktisk skjer. # Er det nok at det står i loven?
+5 # Hva er **likt** i kampen til haugianerne rundt 1800 og til en liten religiøs gruppe i dag? # Begge vil møtes uten å be de mektige om lov # Begge vil ha en statskirke som bestemmer alt|Begge vil forby alle andre å ha møter|Begge vil flytte hovedstaden til Neiden # Retten til å samles er en del av religionsfriheten. Den måtte noen kjempe fram. # Hva sa loven fra 1741?
+5 # To elever krangler. A: «Alle meninger er like gode.» B: «Nei, men alle har lik rett til å si dem.» Hvem beskriver **ytringsfrihet** best? # B, for retten sier ikke at alt er like klokt # A, for ytringsfrihet betyr at alt er sant|A, for ingen har lov til å være uenig med andre|Ingen av dem, for bare politikere har ytringsfrihet # En mening kan være dårlig begrunnet, og da kan vi si det. Retten til å si den er likevel den samme. # Er det retten eller meningen som er lik?`,
+  T: [{ sp: "Hvilken rettighet handler dette mest om?", kurver: ["Religionsfrihet", "Ytringsfrihet", "Vern mot diskriminering"], hva: ["handler mest om religionsfrihet", "handler mest om ytringsfrihet", "handler mest om vern mot diskriminering"], hint: "Handler det om å tro, om å si noe eller om å bli behandlet likt?", ting: `0 # En familie går i tempelet hver lørdag
+0 # En ungdom melder seg ut av kirken når hen er 15
+0 # En mann skifter fra islam til kristendom
+0 # En jente bestemmer seg for at hun ikke tror på noen gud
+0 # En menighet leier et lokale og holder møter # 2
+0 # En soldat får tid til å be # 2
+1 # En elev skriver et leserbrev om kirken
+1 # En komiker spøker med sin egen religion
+1 # En avis trykker en kritisk artikkel om et trossamfunn
+1 # En forfatter gir ut en bok som mange er uenige i
+1 # En gruppe går i tog med plakater # 2
+2 # En jobbsøker får nei fordi han er jøde
+2 # En elev får ikke være med på laget fordi hun bruker hijab # Regler for idrett må ikke stenge folk ute på grunn av tro
+2 # En utleier sier nei til alle med utenlandsk navn
+2 # En samisk elev blir nektet å snakke samisk i friminuttet
+2 # Noen slipper ikke inn på en kafé fordi de er kristne # 2` }, { fra: 2, vekt: 4, sp: "Er dette kritikk av tanker, eller et angrep på mennesker?", kurver: ["Kritikk av tanker", "Angrep på mennesker"], hva: ["er kritikk av tanker", "er angrep på mennesker"], enkel: false, hint: "Se etter hvem eller hva setningen handler om. Kan man svare med et argument?", ting: `0 # «Jeg synes ikke fortellingen om Noa kan ha skjedd.»
+0 # «Jeg er uenig i at bare menn kan være prester.»
+0 # «Humanister mangler et godt svar på hva som skjer etter døden.»
+0 # «Jeg synes regelen om å faste virker altfor streng.»
+0 # «Det finnes ikke bevis for at gjenfødsel skjer.»
+0 # «Kirken burde gjort mer for å stoppe fornorskingen.»
+1 # «Folk med den troen burde ikke få jobb her.»
+1 # «Alle ateister er onde mennesker.»
+1 # «Ikke sitt ved siden av henne, hun er jøde.»
+1 # «Alle muslimer er like.»
+1 # «Kristne er dumme.»
+1 # «Vi vil ikke ha slike som deg i gata vår.»` }],
+  S: `1 # Barn har menneskerettigheter. # Barn får menneskerettigheter når de blir 18 år.
+1 # Man kan skifte religion i Norge. # Man må ha den samme religionen hele livet i Norge.
+2 # Det er lov å kritisere religion i Norge. # Det er forbudt å kritisere religion i Norge.
+2 # Det er forbudt å true mennesker på grunn av troen deres. # Det er lov å true mennesker hvis man er uenig med dem.
+2 # Ateister er også beskyttet av religionsfriheten. # Ateister er ikke beskyttet av religionsfriheten.
+3 # Skolen kan lære om religion uten å forkynne. # Skolen må få elevene til å tro på det de lærer om.
+3 # Barn av minoriteter har rett til sin egen religion og sitt eget språk. # Barn av minoriteter må velge religionen til flertallet.
+4 # Å respektere en person er noe annet enn å være enig. # Å respektere en person betyr å være enig i alt.
+4 # Et flertall kan ikke stemme bort rettighetene til de få. # Et flertall kan bestemme hva alle skal tro på.
+5 # Noe kan være lov og likevel ukjærlig å si. # Alt som er lov å si, er også klokt å si.
+5 # Ytringsfrihet beskytter også meninger de fleste er uenige i. # Ytringsfrihet beskytter bare meninger som ingen blir sinte for.`,
+  K: `23 # Hvordan kom rettighetene? Sett i rekkefølge. # Grunnloven stenger jøder ute|Jøder får komme til Norge|Verdenserklæringen blir vedtatt|Barnekonvensjonen blir vedtatt|Blasfemiparagrafen blir fjernet # Verdenserklæringen kom etter andre verdenskrig. # Årstallene er 1814, 1851, 1948, 1989 og 2015.
+45 # Noen skriver hatefulle ord om troen til en i klassen. Hva er en god rekkefølge? # Ta vare på bilder av det som ble skrevet|Vis det til en voksen dere stoler på|Skolen snakker med dem det gjelder|Klassen snakker om hva som skal til for at alle er trygge # Man trenger å vise hva som har skjedd. # Du skal ikke ordne dette alene. Grove tilfeller kan meldes til politiet. 116 111 er gratis og åpen på telefon hele døgnet.`,
+  L: `1 # Retten til å tro eller la være heter [religionsfrihet|ytringsfrihet]. Retten til å si hva du mener, heter [ytringsfrihet|religionsfrihet].
+2 # Verdenserklæringen er fra [1948|1814]. Barnekonvensjonen er fra [1989|1948] og gjelder alle under [18|12] år.
+3 # Det er [lov|forbudt] å kritisere en religion i Norge, men det er [forbudt|lov] å true mennesker. Loven mot [blasfemi|diskriminering] ble fjernet i 2015.
+45 # Når to rettigheter står mot hverandre, må vi [veie|glemme] dem. Ingen kan bruke religion som grunn til å [skade|møte] andre.`,
+  RA: `Rett til å si noe # ytringsfrihet # stemmerett|privatliv|blasfemi
+Rett til å tro # religionsfrihet # blasfemi|majoritet|privatliv
+Verdenserklæringen # 1948 # 1814|1989|2015
+Barnekonvensjonen # 1989 # 1948|1851|2012
+Mindretall # minoritet # majoritet|blasfemi|menighet
+Flertall # majoritet # minoritet|diskriminering|biskop
+Hat mot jøder # antisemittisme # ateisme|judaisme|humanisme
+Å spotte det hellige # blasfemi # misjon|ritual|faste
+Bestemmer selv om tro # fra 15 år # fra 10 år|fra 18 år|fra 21 år
+Barn: bli hørt # artikkel 12 # artikkel 2|artikkel 16|artikkel 30
+Å bli stengt ute # diskriminering # ytringsfrihet|likeverd|majoritet
+Alle er like mye verdt # menneskeverd # flertall|blasfemi|samvittighet`
+});
+
+/* ============================== Å LEVE MED EN TRO ELLER ET LIVSSYN ============================== */
+const TRO7 = { kristendom: "kristendom", islam: "islam", jodedom: "jødedom", hinduisme: "hinduisme", buddhisme: "buddhisme", sikhisme: "sikhisme", humanisme: "humanisme" };
+const PRAKSIS = { rader: TRO7, omv: "Hvor hører dette hjemme?", emner: [
+  { navn: "Bønn og stillhet", sp: q => `Hva er vanlig for mange innen **${q}**?`, v: { kristendom: "ber Fadervår", islam: "ber vendt mot Mekka", jodedom: "ber på hebraisk med bønnesjal", hinduisme: "tenner lys foran gudebilder hjemme", buddhisme: "mediterer og følger pusten", sikhisme: "synger vers fra Guru Granth Sahib" }, ogs: { buddhisme: "hinduisme humanisme" }, h: { kristendom: "Det er bønnen som Jesus lærte disiplene, ifølge Bibelen.", islam: "Mange ber fem ganger om dagen, andre sjeldnere.", hinduisme: "Det kalles puja.", buddhisme: "Målet er å bli våken og rolig i sinnet." } },
+  { navn: "Hellige reiser", sp: q => `Hvor reiser mange på pilegrimsferd innen **${q}**?`, v: { kristendom: "til Nidaros, Roma eller Jerusalem", islam: "til Kaba i Mekka", jodedom: "til Vestmuren i Jerusalem", hinduisme: "til elva Ganges i Varanasi", buddhisme: "til Bodh Gaya, der Buddha våknet", sikhisme: "til Det gylne tempelet i Amritsar" } },
+  { navn: "Når noen dør", g: "2345", sp: q => `Hva er vanlig innen **${q}** når noen dør?`, v: { kristendom: "presten kaster jord på kisten", islam: "kroppen vaskes og svøpes i hvitt", jodedom: "familien sitter hjemme i en sorguke", hinduisme: "kroppen brennes, og asken kan spres i en elv", humanisme: "en taler forteller om livet, uten bønn" }, ogs: { islam: "jodedom", hinduisme: "sikhisme buddhisme humanisme kristendom" }, h: { jodedom: "Uken kalles shiva, og venner kommer med mat.", islam: "Den døde blir begravd med ansiktet mot Mekka, helst raskt." } },
+  { navn: "Mat", g: "2345", sp: q => `Hvilken matskikk passer til **${q}**?`, v: { islam: "mat som er halal", jodedom: "mat som er kosher", hinduisme: "mange spiser ikke kjøtt fra kua", sikhisme: "gratis vegetarmat til alle i langar", kristendom: "noen lar være å spise kjøtt i fastetiden før påske" }, ogs: { hinduisme: "sikhisme buddhisme", kristendom: "humanisme" }, h: { kristendom: "Det er mest vanlig blant ortodokse og katolikker." } },
+  { navn: "Et nytt barn i familien", g: "345", sp: q => `Hva er en vanlig markering for små barn innen **${q}**?`, v: { kristendom: "barnet får vann på hodet i kirken", islam: "bønneropet blir hvisket i øret til barnet", hinduisme: "barnet får navn i en seremoni med prest", sikhisme: "boken åpnes, og første bokstav gir ideen til navnet", humanisme: "familien holder navnefest uten bønn og prest" }, ogs: { hinduisme: "sikhisme kristendom" } },
+  { navn: "Å samles", sp: q => `Hvordan samles mange innen **${q}**?`, v: { kristendom: "til gudstjeneste eller messe på søndag", islam: "til felles bønn fredag midt på dagen", jodedom: "til sabbat fra fredag kveld", sikhisme: "til sang og måltid i gurdwara", humanisme: "til temakvelder og seremonier uten gud" } }
+] };
+Object.assign(FIG, {
+  hvorfor: () => F.tabell([["Et ritual kan …", "Eksempel"], ["minne om noe", "nattverd, pesach"], ["markere en overgang", "dåp, konfirmasjon, bar mitsva"], ["takke eller be", "fredagsbønn, puja"], ["binde folk sammen", "langar, kirkekaffe"]]),
+  kirkeaar: () => F.flyt(["Advent: vente", "Jul: Jesus blir født", "Fastetid: førti dager", "Påske: død og oppstandelse", "Pinse: Den hellige ånd"], { ring: true }),
+  dapmaater: () => F.tabell([["Hvem", "Dåp"], ["Den norske kirke", "mest små barn, vann på hodet"], ["Den ortodokse kirken", "små barn, dyppes helt i vannet"], ["Baptister og pinsevenner", "unge og voksne som selv vil, hele kroppen under"], ["Frelsesarmeen", "bruker ikke dåp"]]),
+  daglig: () => F.kilde("Mormor tenner et lys ved ikonet hver morgen. Pappa går i kirken til jul. Jeg er med i koret, men er ikke sikker på hva jeg tror.", { slag: "intervju", hvem: "tenkt elev i 7. klasse", tenkt: true }),
+  taus: () => F.kilde("I pausen på jobben ruller jeg ut teppet i et tomt møterom. Det tar fem minutter. Kollegaen min bruker det samme rommet til å puste ut.", { slag: "intervju", hvem: "tenkt ingeniør", tenkt: true })
+});
+sjuende({
+  id: "kr7-praksis", navn: "Ritualer: det folk gjør", ikon: "🕯️", om: "Bønn, dåp, høytid og hellige reiser, og hva ritualene betyr for dem som er med.",
+  forklar: () => [
+    { t: "Tenk på en bursdag. Lyset på kaken er bare stearin, og sangen er enkel. Likevel betyr det mye. Slik er det med **ritualer** også: en fast handling som har en mening *for dem som er med*. En som ser på utenfra, ser vann, brød eller et teppe. Den som er med, kan kjenne at noe hellig skjer.", f: FIG.hvorfor() },
+    { t: "I kristendommen er **dåp** og **nattverd** viktigst. Dåpen er inngangen til kirken. I nattverden får man brød og vin eller saft til minne om det siste måltidet til Jesus. Katolikker og ortodokse tror at Jesus virkelig er til stede i brødet og vinen, og det gjør lutheranere også. Andre ser det mest som et minnemåltid. Trykk på delene.", f: F.bilde("nattverd", { utforsk: true }) },
+    { t: "Kristne gjør altså ikke alt likt. Her er fire måter å tenke om dåpen på. Alle er kristne, og alle viser til Bibelen:", f: FIG.dapmaater() },
+    { t: "Kirkeåret forteller livet til Jesus på nytt hvert år. Det starter ikke 1. januar, men med første søndag i **advent**. Ortodokse kirker følger ofte en eldre kalender, så der kan både julen og påsken falle på en annen dato.", f: FIG.kirkeaar() },
+    { t: "I **islam** er bønnen, *salat*, en rytme gjennom dagen. Kroppen er med: man står, bøyer seg og legger pannen mot gulvet. Mange ber fem ganger om dagen, noen ber mest på fredager og i høytider, og noen ber sjelden. Kvinner og menn ber ofte hver for seg.", f: F.bilde("bonn") },
+    { t: "Hos mange **hinduer** er hjemmet det viktigste stedet. Ved husalteret holder de *puja* med lys, blomster og frukt til en gud. **Buddhister** kan meditere foran en Buddha-figur uten å tro at Buddha er en gud. **Sikher** lager mat til alle som kommer. **Jøder** tenner lys når sabbaten begynner.", f: F.bilde("puja", { navn: ["lys", "gaver", "gud"] }) },
+    { t: "Humanister har også ritualer, men uten gud: navnefest, konfirmasjon, vigsel og gravferd. **Husk** å spørre både *hva* folk gjør og *hvorfor*. **Vanlig feil:** å si at «alle kristne går i kirken på søndag» eller «alle muslimer faster». Mennesker lever på mange måter, også når de har den samme troen.", f: FIG.daglig() }
+  ],
+  DEL: [{ g: "1234", b: "bonn", k: "loft staa boye kne sitte fred", o: {}, former: ["besk"], t: { loft: "Bønnen starter når hendene løftes.", staa: "Personen står rolig og sier vers fra Koranen.", boye: "Ryggen bøyes fram, med hendene på knærne.", kne: "Pannen og hendene er mot gulvet.", sitte: "Personen sitter på knærne.", fred: "Bønnen slutter når hodet vendes til siden med en hilsen om fred." } }, { g: "123", b: "dap", k: "font vann kjole prest lys fadder" }, { g: "123", b: "gurdwara", k: "bok chaur gulv musikk leser khanda" }],
+  B: `ritual # fast handling som har en spesiell mening
+nattverd # kristent måltid til minne om Jesus
+dåp # kristent ritual med vann, inngangen til kirken
+messe # gudstjeneste i den katolske kirken
+puja # hinduistisk tilbedelse med lys, blomster og mat
+salat # den faste bønnen i islam
+meditasjon # å trene sinnet til å være rolig og våkent
+langar # felles gratis måltid i en gurdwara
+pilegrimsferd # reise til et hellig sted
+sabbat # jødisk hviledag fra fredag kveld til lørdag kveld
+faste # å la være å spise eller drikke en tid
+skriftemål # å fortelle presten om det gale man har gjort
+advent # tiden før jul, starten på kirkeåret
+velsignelse # ord eller handling som ønsker noen Guds gode`,
+  Q: `1 # Hva er et **ritual**? # En fast handling som har en mening # En hemmelig kode i en gammel bok|En straff for å bryte en regel|En leder i en religion # Både dåp, bønn og bursdagssang er handlinger som gjøres på nesten samme måte hver gang. # Tenk på noe som gjøres likt hver gang.
+1 # Hva brukes i nattverden? # Brød og vin eller saft # Olje og salt|Melk og honning|Dadler og vann ~ Dadler og vann er vanlig når fasten brytes i ramadan. # Mange bruker små, tynne brød som kalles oblater. # Tenk på det siste måltidet. # b:nattverd
+1 # Hvilken dag samles mange muslimer til felles bønn i moskeen? # Fredag # Lørdag ~ Lørdag er sabbat for jøder.|Søndag ~ Søndag er vanlig for kristne.|Onsdag # Fredagsbønnen er midt på dagen, og imamen holder en tale. # Det er rett før helgen i Norge.
+1 # Hva heter det felles måltidet hos sikhene? # Langar # Puja ~ Puja er tilbedelse hos hinduer.|Kosher ~ Kosher er jødiske matregler.|Oblat ~ Oblaten er brødet i nattverden. # Alle sitter på gulvet, og maten er gratis for alle som kommer. # b:langar
+1 # Når begynner den jødiske sabbaten? # Fredag kveld # Søndag morgen|Mandag kveld|Lørdag kveld ~ Da slutter den. # Mange familier tenner to lys og spiser sammen. # Den varer til lørdag kveld. #  b:sabbat
+12 # Hva kommer **først** i kirkeåret? # Advent # Påske|Pinse|Fastetiden # Kirkeåret starter fire søndager før jul. # Det handler om å vente. # kirkeaar
+12 # Hva er en **pilegrimsferd**? # En reise til et hellig sted # En reise for å selge varer|En tur bare for prester|En ferie ved en strand # Kristne går til Nidaros, muslimer reiser til Mekka, og hinduer reiser til Varanasi. # Tenk på Mekka og Nidaros.
+2 # Hvorfor feirer kristne **pinse**? # Til minne om at Den hellige ånd kom til disiplene # Til minne om at Jesus ble født i Betlehem ~ Det er jul.|Til minne om at jødene dro ut av Egypt ~ Det er den jødiske høytiden pesach.|Til minne om at Buddha våknet under treet ~ Det er vesak. # Mange kaller pinsen for bursdagen til kirken. Den kommer 50 dager etter påske. # Hva står det i det siste leddet? # kirkeaar
+2 # Hva er spesielt med dåpen hos baptister og pinsevenner? # Den er for dem som selv velger det # Den gjøres uten at noen får vann på seg|Den gjøres bare i Neiden ved midtsommer|Den gjøres hver eneste uke hele livet # De mener at man bør tro selv før man blir døpt. Små barn kan bli velsignet i stedet. # Se på tabellen. # dapmaater
+2 # Mange buddhister bøyer seg for en Buddha-figur. Hva betyr det ofte? # At de viser respekt og takknemlighet # At de tror figuren er levende|At de tror Buddha skapte verden|At de ber om å få kjøpe figuren # Buddha blir vanligvis sett på som en lærer, ikke en gud. Det finnes ulike syn blant buddhister. # Hva gjør man for en god lærer?
+2 # Hva heter det når en katolikk forteller presten om det gale hen har gjort, og ber om tilgivelse? # Skriftemål # Konfirmasjon|Meditasjon|Pilegrimsferd # Presten har taushetsplikt. I kirken finnes ofte en egen skriftestol. # Ordet har ikke noe med å skrive å gjøre. # b:katolsk?skriftestol
+2 # Hva er en humanistisk seremoni? # En markering uten gud og bønn # En gudstjeneste ledet av en biskop|En fest bare for dyr|En reise til et hellig fjell # Den kan ha tale, dikt og musikk. Fokus er på mennesker og verdier. # Hva tror humanister på?
+3 # Tre i samme familie er kristne, men lever ulikt med troen. Hva er en **riktig** måte å si det på? # Folk med samme religion kan ha ulik praksis # Bare den som tenner lys, er kristen|Eleven kan ikke være med i koret uten å tro|Pappa har en annen religion enn mormor # Religion kan være tro, vaner, sang og fellesskap. Det er ulikt hva som er viktigst for hver enkelt. # Hva gjør de tre? # daglig
+3 # Hvorfor er det **stille rommet** på jobben til nytte for flere enn muslimer? # Alle kan bruke det til ro på sin måte # Alle må be der minst én gang om dagen|Rommet er bare for dem som er sjefer|Rommet er en liten moské med minaret # Noen ber, noen mediterer, og noen puster ut. Slik kan ett rom passe for ulike livssyn. # Hva gjør kollegaen? # taus
+3 # Hva har dåp, bar mitsva og navnefest **til felles**? # De markerer en ny del av livet # De handler om det samme skriftet|De gjøres når noen dør|De må gjøres i et tempel # Forskere kaller dem overgangsritualer. Barnet får en ny plass i fellesskapet. # Hva skjer i livet når de gjøres? # hvorfor
+3 # Hvorfor bruker så mange religioner **vann** i ritualer? # Vann gir liv og gjør rent, så det passer som symbol # Vann er det eneste som fantes i gamle dager|Vann er dyrt og derfor en god gave|Vann kan ikke brukes til noe annet # Kristne døper med vann, muslimer vasker seg før bønn, hinduer bader i Ganges, og ortodokse velsigner vann. # Hva bruker du vann til?
+3 # Ortodokse kristne i Norge feirer ofte påske en annen dag enn Den norske kirke. Hvorfor? # De regner ut datoen med en eldre kalender # De feirer noe helt annet enn oppstandelsen|De har bestemt seg for å feire om høsten|De feirer bare når det er fullt i kirken # Høytiden handler om det samme, men kalenderen er en annen. Noen år faller de på samme dag. # Hva kan være ulikt når meningen er lik?
+3 # Hvorfor ber mange muslimer **sammen, side om side**, i moskeen? # Det viser at alle er like for Gud # Det gjør at bønnen blir fortere ferdig|Det er fordi moskeen alltid er liten|Det er fordi bare imamen kan bønnen # Rik og fattig står på samme rad. Lignende tanker finner du når alle sitter på gulvet hos sikhene. # Hva betyr det at ingen står foran de andre?
+4 # Hva er **likt** i nattverden og i pesach, det jødiske påskemåltidet? # Maten hjelper dem å huske en fortelling # Begge må spises stående i en båt|Begge er bare for munker og nonner|Begge minner om Muhammeds reise # Pesach minner om utgangen fra Egypt. Etter fortellingen i Bibelen var det siste måltidet til Jesus knyttet til denne høytiden. # Hva har brødet med fortellingene å gjøre?
+4 # Hva forteller det at **Frelsesarmeen** ikke bruker dåp og nattverd? # At kristne kan være uenige om hvilke ritualer som trengs # At Frelsesarmeen ikke er en kristen bevegelse|At dåp er forbudt i Norge|At de har glemt hva som står i Bibelen # De legger vekt på tro og på å hjelpe andre i praksis. Kvekerne har også valgt bort faste ritualer. # Kan en gruppe være kristen uten akkurat disse ritualene? # dapmaater
+4 # En turist ser puja og sier: «De gir mat til en statue.» Hva mangler i beskrivelsen? # Hva det betyr for dem som gjør det # Hvor mye statuen har kostet|Hva slags mat turisten selv liker|Hvilket årstall statuen er fra # For mange hinduer er guden til stede i bildet, og maten blir velsignet og delt etterpå. Et utenfrablikk er ikke nok alene. # Hva kan man ikke se utenfra? # b:puja
+4 # Et ritual kan **endre seg** når folk flytter til et nytt land. Hva er et godt eksempel? # Hinduer i Norge feirer Diwali i en gymsal # Kristne slutter å bruke Bibelen|Muslimer i Norge har byttet ut Mekka med Oslo|Jøder feirer sabbat på onsdager # Festen handler om det samme, men stedet er nytt. Mye rundt et ritual kan endres uten at meningen forsvinner. # Hva kan byttes uten at meningen blir borte?
+4 # Mange som ikke tror på Gud, vil likevel ha begravelse i kirken. Hva er en rimelig **forklaring**? # Et kjent ritual kan gi trøst og ro # Det er forbudt å ha begravelse andre steder|De har misforstått hva en kirke er|Kirken gir penger til alle som kommer # Tradisjon, musikk og fellesskap kan bety mye, også for den som tviler. Andre velger en humanistisk gravferd. # Hva trenger folk når de sørger?
+5 # Du skal undersøke om folk i Norge **faster** i dag. Hvilket spørsmål gir best svar? # «Hva gjør du, om noe, i fastetiden eller i ramadan?» # «Du faster vel ikke, gjør du det?»|«Faster alle i religionen din?»|«Synes du faste er bra eller dumt?» # Spørsmålet er åpent, og det legger ikke svaret i munnen på folk. Det spør om hva personen selv gjør. # Hvilket spørsmål lar folk svare fritt?
+5 # «Ritualer er bare tomme vaner.» Hvilket svar viser **best** forståelse? # Noen gjør det av vane, andre opplever noe dypt # Ritualer er alltid tomme, for man kan ikke se Gud|Ritualer er aldri vaner, for de er hellige|Bare gamle mennesker kan gjøre ritualer # Den samme handlingen kan bety ulike ting for to som står ved siden av hverandre. # Er det mulig at begge deler finnes?
+5 # En forsker filmer en dåp, og hun snakker med familien etterpå. Hvorfor gjør hun **begge** deler? # Filmen viser handlingen, og samtalen viser meningen # Filmen er til familien, og samtalen er til politiet|Filmen viser hva Gud tenker, og samtalen viser været|Hun må gjøre det for at dåpen skal være gyldig # Handling og mening er to sider av samme sak. Den ene kan observeres, den andre må fortelles. # Hva ser man, og hva må man spørre om?
+5 # Hva er en **svakhet** ved å lære om religion bare fra tabeller? # De skjuler at folk i samme religion gjør det ulikt # De viser alltid feil årstall|De kan ikke inneholde ord fra andre språk|De er vanskelige å skrive ut # Tabeller er nyttige for oversikt. Så må vi huske ordene «mange», «noen» og «ofte». # Hva får ikke plass i en rute? # dapmaater`,
+  T: [{ sp: "Hva er det viktigste med dette ritualet?", kurver: ["Å minnes noe", "Å markere en overgang", "Å hjelpe eller dele"], hva: ["handler mest om å minnes noe", "handler mest om å markere en overgang", "handler mest om å hjelpe eller dele"], hint: "Ser det bakover, markerer det noe nytt i livet, eller gir det til andre?", ting: `0 # pesach, til minne om utgangen fra Egypt
+0 # nattverd, til minne om det siste måltidet
+0 # vesak, til minne om livet til Buddha
+0 # pinse, til minne om da Den hellige ånd kom # 2
+0 # hanukka, til minne om lysene i tempelet # 2
+1 # konfirmasjon i kirken
+1 # humanistisk vigsel
+1 # bar mitsva
+1 # dåp av et lite barn
+1 # å motta turban for første gang # 2
+2 # langar, gratis mat til alle
+2 # zakat, å gi en del av det man eier
+2 # kollekt til kirkens nødhjelpsarbeid
+2 # gaver av mat til munkene om morgenen
+2 # suppekjøkken hos Frelsesarmeen # 2` }],
+  S: `1 # Nattverd er et kristent ritual. # Nattverd er et buddhistisk ritual.
+1 # Muslimer kan be andre steder enn i moskeen. # Muslimer kan bare be når de er i Mekka.
+2 # Puja kan holdes hjemme. # Puja kan bare holdes på fjellet.
+2 # Kirkeåret begynner med advent. # Kirkeåret begynner med pinse.
+2 # Alle er velkomne til å spise i langar. # Bare sikher får lov til å spise i langar.
+3 # Noen kristne døper små barn, andre døper bare dem som er store nok til å velge. # Alle kristne døper på nøyaktig samme måte.
+3 # Mange buddhister ser på Buddha som en lærer. # Alle buddhister tror at Buddha skapte jorda.
+4 # Et ritual kan bety ulike ting for to som er med. # Et ritual betyr det samme for alle som er med.
+4 # Skikker kan endre seg når folk flytter. # Skikker er helt like i alle land og til alle tider.
+5 # For å forstå et ritual må man også spørre dem som er med. # For å forstå et ritual er det nok å se et bilde av det.
+5 # Noen kaller seg religiøse uten å gjøre faste ritualer. # Ingen kan være religiøse uten å gjøre faste ritualer.`,
+  K: `12 # Sett høytidene i kirkeåret i rekkefølge, fra starten av kirkeåret. # advent|jul|påske|pinse # Kirkeåret starter om vinteren. # Advent kommer før jul. Påsken er om våren, og pinsen er 50 dager senere.
+34 # Hva er rekkefølgen i den muslimske bønnen? # vaske seg|løfte hendene|bøye ryggen|legge pannen mot gulvet|hilse om fred til siden # Man gjør seg ren først. # Etter vaskingen begynner bønnen med løftede hender og slutter med en fredshilsen.
+45 # Du skal forstå et ritual du aldri har sett. Hva er en god rekkefølge? # Se nøye på hva folk gjør|Beskriv det uten å dømme|Spør dem som er med, om hva det betyr|Sammenlign med noe du kjenner fra før # Å beskrive kommer før å forklare. # Først ser og beskriver du. Så spør du om meningen, og til slutt kan du sammenligne.`,
+  L: `1 # Kristne samles ofte på [søndag|fredag], og mange muslimer samles til bønn på [fredag|onsdag]. Jødenes hviledag heter [sabbat|advent].
+2 # Tilbedelse ved et hinduistisk husalter heter [puja|langar]. Måltidet hos sikhene heter [langar|nattverd].
+3 # Baptister døper [dem som selv vil|bare biskoper], mens Den norske kirke mest døper [små barn|besteforeldre]. Frelsesarmeen bruker [ikke dåp|dåp hver uke].
+45 # Utenfra ser vi hva folk [gjør|tenker]. Vil vi vite hva det betyr, må vi [spørre|gjette].`,
+  E: [[1, 5, 5.5, (n, r) => tabO(PRAKSIS, n, r)]],
+  RA: `Kristent måltid # nattverd # puja|langar|salat
+Bønnen i islam # salat # puja|messe|sabbat
+Hinduistisk ritual # puja # nattverd|dåp|salat
+Måltid hos sikher # langar # oblat|sabbat|kosher
+Jødisk hviledag # sabbat # advent|pinse|vesak
+Start på kirkeåret # advent # påske|pinse|faste
+50 dager etter påske # pinse # jul|advent|allehelgen
+Muslimsk pilegrimsmål # Mekka # Roma|Amritsar|Nidaros
+Sikhenes gylne tempel # Amritsar # Mekka|Roma|Varanasi
+Elv for hinduer # Ganges # Nilen|Jordan|Rhinen
+Katolsk gudstjeneste # messe # puja|shiva|langar
+Fest uten gud # navnefest # pinse|id|dåp`
+});
+
+/* ============================== NORMER OG VERDIER ============================== */
+const NORMER7 = { rader: TRO7, omv: "Hvor hører dette hjemme?", emner: [
+  { navn: "Å dele med andre", sp: q => `Hva kalles det å dele med dem som trenger det, eller hvordan gjøres det, innen **${q}**?`, v: { kristendom: "diakoni, omsorg i praksis", islam: "zakat, en fast del av det man eier", jodedom: "tsedaka, å gi av rettferdighet", buddhisme: "gavmildhet, for eksempel mat til munkene", sikhisme: "langar, mat til alle på samme gulv", humanisme: "hjelp fordi alle har samme menneskeverd" }, ogs: { humanisme: "kristendom islam jodedom sikhisme hinduisme" }, h: { islam: "Mange regner ut 2,5 prosent av sparepengene.", jodedom: "Ordet er i slekt med det hebraiske ordet for rettferdighet." } },
+  { navn: "En kjent regel eller samling råd", sp: q => `Hvilken samling regler eller råd passer til **${q}**?`, v: { kristendom: "Bergprekenen, talen til Jesus", islam: "rådene i Koranen og hadith", jodedom: "de 613 budene i Toraen", buddhisme: "de fem leveregler, som ikke å skade", sikhisme: "å huske Gud, arbeide ærlig og dele", humanisme: "menneskerettigheter og egen fornuft" } },
+  { navn: "En god grunn til å være god", g: "2345", sp: q => `Hvilken begrunnelse for å gjøre godt er vanlig innen **${q}**?`, v: { kristendom: "Gud elsket oss først, så vi skal elske andre", islam: "Gud er barmhjertig og ser det vi gjør", jodedom: "Gud har en pakt med folket sitt", hinduisme: "handlingene følger oss, også til neste liv", buddhisme: "det minsker lidelsen for alle som lever", sikhisme: "det samme gudslyset finnes i alle", humanisme: "vi har bare hverandre og dette livet" }, ogs: { islam: "kristendom jodedom sikhisme", hinduisme: "buddhisme sikhisme", buddhisme: "hinduisme humanisme" } },
+  { navn: "Et ord for noe viktig", g: "345", sp: q => `Hvilket ord hører til **${q}**?`, v: { kristendom: "nåde, å bli elsket uten å ha fortjent det", islam: "sadaka, frivillige gaver til andre", jodedom: "tikkun olam, å reparere verden", hinduisme: "dharma, plikten og den rette veien", buddhisme: "metta, vennlighet mot alle vesener", sikhisme: "seva, å hjelpe uten å få betalt" }, ogs: { hinduisme: "buddhisme sikhisme", sikhisme: "hinduisme" } }
+] };
+Object.assign(FIG, {
+  normtrapp: () => F.tabell([["Ord", "Betyr", "Eksempel"], ["verdi", "noe vi synes er viktig", "ærlighet"], ["norm", "en regel som bygger på verdien", "du skal ikke lyve"], ["handling", "det vi gjør", "si at det var du som knuste ruta"]]),
+  slaghender: () => F.kilde("Dere har hørt at det er sagt: Øye for øye og tann for tann. Men jeg sier dere: Ta ikke igjen når noen gjør deg noe ondt. Elsk fiendene deres.", { slag: "Fra Bergprekenen", tittel: "Matteus 5", hvem: "gjengitt kort med egne ord" }),
+  nattkafe: () => F.kilde("Hver torsdag lager vi suppe til hundre stykker. Noen av oss er med i menigheten, noen er muslimer, og kokken tror ikke på noe. Ingen spør gjestene om hva de tror.", { slag: "avis", tittel: "Suppe til alle", tenkt: true }),
+  krigsnei: () => F.tabell([["Kristne er uenige", "Grunn"], ["Noen sier nei til all krig", "«Elsk fiendene deres», sa Jesus"], ["Andre sier at krig kan være lov for å forsvare folk", "Man må beskytte dem som ikke kan forsvare seg selv"]])
+});
+sjuende({
+  id: "kr7-normer", navn: "Hva er et godt liv? Normer og verdier", ikon: "🧭", om: "Regler for å leve godt sammen, i religioner og livssyn, og hvorfor folk tolker dem ulikt.",
+  forklar: () => [
+    { t: "Du finner en tjueår gammel mobil og en lommebok med penger på bussen. Ingen ser deg. Hva gjør du med lommeboka, og hvorfor? Svaret ditt bygger på **verdier** og **normer**. En *verdi* er noe som er viktig for deg. En *norm* er en regel som passer på verdien.", f: FIG.normtrapp() },
+    { t: "Kjernen i kristen etikk er **det dobbelte kjærlighetsbudet**: Du skal elske Gud, og du skal elske din neste som deg selv. I **Bergprekenen** går Jesus enda lenger. Han sier at det ikke er nok å la være å slå. Du skal også ønske fienden din godt. Mange kristne synes dette er det vanskeligste i hele Bibelen.", f: FIG.slaghender() },
+    { t: "Kristne ord blir til handling i **diakoni**: Kirkens Bymisjon, Frelsesarmeen, sykehus og besøkstjenester. Legg merke til at folk med ulik tro ofte gjør det samme arbeidet, men med litt ulike grunner:", f: FIG.nattkafe() },
+    { t: "Andre religioner og livssyn har egne ord for det å dele. **Zakat** er en plikt i islam. **Tsedaka** i jødedommen ligner på ordet rettferdighet: Den fattige har *rett* til hjelp. Buddhister øver seg på gavmildhet for å bli mindre grådige. Sikher kaller hjelp uten betaling for **seva**.", f: F.bilde("langar", { navn: ["server", "gulv", "gratis"] }) },
+    { t: "Hinduer, buddhister og jainister har en gammel norm som heter **ahimsa**: ikke å skade noe levende. Noen spiser derfor ikke kjøtt. Andre mener at det viktigste er å ikke være grusom. Det er samme norm, men ulik *tolkning*.", f: F.bilde("attedeltevei", { navn: ["tale", "handling", "levevei"] }) },
+    { t: "**Humanister** begrunner normene sine uten gud. De sier omtrent: Alle mennesker har samme verdi, og vi kan bruke fornuft og medfølelse for å finne ut hva som er rett. Fordi vi er ansvarlige selv, må vi også tåle å ombestemme oss.", f: F.bilde("gyldenregel", { navn: ["regel"] }) },
+    { t: "Ofte er folk med den samme religionen uenige. Begge sider kan være oppriktige, og begge kan vise til de samme tekstene. Se bare her: **Vanlig feil:** å tro at en religion har ett svar på alt. **Husk** å spørre: Hvilken verdi ligger bak?", f: FIG.krigsnei() }
+  ],
+  DEL: [{ g: "2345", b: "attedeltevei", k: "tale handling levevei tanke oppmerksom", former: ["besk", "hva"], t: { tale: "Å snakke sant og vennlig.", handling: "Å ikke drepe, stjele eller skade.", levevei: "Å ha et arbeid som ikke skader andre.", tanke: "Å ønske andre godt.", oppmerksom: "Å merke hva som skjer i kroppen og sinnet akkurat nå." }, hint: "Les ordet inni eiken, og tenk på hva det betyr." }],
+  B: `norm # regel for hvordan vi bør oppføre oss
+verdi # noe vi synes er viktig og godt
+nestekjærlighet # å bry seg om og hjelpe andre mennesker
+diakoni # kristent hjelpearbeid i praksis
+zakat # fast gave fra det man eier, en plikt i islam
+tsedaka # det å gi til dem som trenger det, i jødedommen
+seva # å hjelpe andre uten betaling, i sikhismen
+ahimsa # å ikke skade noe levende
+nåde # å bli tatt imot uten å ha fortjent det
+Bergprekenen # kjent tale av Jesus i Matteusevangeliet
+dharma # plikt og rett levemåte i hinduismen
+barmhjertighet # å vise medfølelse og hjelpe den som har det vondt
+tolkning # måten man forstår en tekst eller regel på
+moral # det folk faktisk mener er rett og galt`,
+  Q: `1 # Hva er en **norm**? # En regel for hva vi bør gjøre # En straff for å gjøre feil|En leder i et tempel|En fortelling om en gud # Noen normer står i lover eller hellige tekster. Andre er vaner alle kjenner, som å ikke snike i køen. # Tenk på ordet «normalt».
+1 # Hva er **nestekjærlighet**? # Å bry seg om andre mennesker # Å være glad i det nest beste|Å bare hjelpe familien sin|Å forelske seg i naboen # «Neste» betyr her et medmenneske, hvem som helst du møter. # Hva gjorde samaritanen for den skadde mannen?
+1 # Hva er det **dobbelte kjærlighetsbudet**? # Elsk Gud, og elsk din neste som deg selv # Elsk familien, og elsk landet ditt høyt|Elsk maten din, og elsk klærne dine|Elsk venner, og hat fiender like mye # Jesus sa at hele loven hviler på disse to. Begge står også i Toraen. # Det har to deler, og én handler om Gud.
+1 # Hva heter den faste gaven som er en av islams fem søyler? # Zakat # Seva ~ Seva er å hjelpe uten betaling, hos sikhene.|Diakoni ~ Diakoni er kristent hjelpearbeid.|Tsedaka ~ Tsedaka hører til jødedommen. # Den som har nok, skal gi en del til dem som trenger det. # Ordet begynner på en bokstav som er sjelden på norsk. # b:femsoyler
+1 # Hva betyr **ahimsa**? # Ikke å skade noe levende # Å spise så mye man vil|Å reise til en hellig by|Å adlyde kongen i alt # Ideen er viktig i hinduisme, buddhisme og jainisme. Gandhi bygde kampen sin på den. # Gandhi kjempet uten vold.
+12 # Hva er **diakoni**? # Kristent hjelpearbeid # Kristen kunst på veggene|En liten kirke på landet|En bok med salmer # Kirkens Bymisjon og Frelsesarmeen er eksempler. # En diakon arbeider med omsorg.
+2 # Hva er forholdet mellom en **verdi** og en **norm**? # Normen er en regel som beskytter verdien # Normen er alltid viktigere enn verdien|Verdien er en straff for å bryte normen|Det er to ord for nøyaktig det samme # Verdien ærlighet gir normen «du skal ikke lyve». # Følg radene i tabellen. # normtrapp
+2 # Hva sier Jesus om fiender i Bergprekenen? # At man skal elske dem # At man skal ta igjen like hardt|At man skal glemme navnene deres|At man skal flytte langt bort # Mange kristne sier at dette er et mål som er svært vanskelig å nå. # Les den siste setningen. # slaghender
+2 # Hva kaller sikher det å hjelpe andre **uten** å få betalt? # Seva # Puja|Kosher|Nåde # Å lage mat, vaske gulv og pusse sko i en gurdwara er vanlige eksempler. # Ordet har fire bokstaver og ender på a. # b:langar
+2 # Hvordan begrunner en humanist at man skal hjelpe andre? # Alle mennesker har samme verdi # Gud har bestemt det i en hellig bok|Man får et bedre liv etter gjenfødsel|Presten sier at man må # Humanister viser til menneskeverd, medfølelse og fornuft, ikke til en gud. # Hvilket svar trenger ingen gud?
+2 # Hva betyr ordet **nåde** for mange kristne? # At Gud tar imot dem uten at de har fortjent det # At Gud bare er glad i dem som aldri gjør noe feil|At man må betale for å bli tilgitt av Gud|At man ikke trenger å bry seg om andre # Luther la stor vekt på dette. Gode handlinger blir da en takk, ikke en betaling. # Kan man kjøpe det, eller får man det?
+2 # Hvilken norm finnes i nesten alle religioner og livssyn? # Vær mot andre som du vil at de skal være mot deg # Man skal bare hjelpe dem som tror det samme|Man skal alltid ta igjen når noen er slemme|Man skal gi bort alt man eier og har # Den kalles den gylne regel, og finnes i mange utgaver. # Den har med gull å gjøre i navnet. # b:gyldenregel?regel
+3 # Tre frivillige lager suppe: en kristen, en muslim og en uten gudstro. Hva viser det? # Ulike grunner kan føre til samme gode handling # Bare den kristne gjør det av riktig grunn|De må ha blitt enige om hvilken gud som finnes|De må ha den samme religionen uten å vite det # Den ene tenker kanskje på nestekjærlighet, den andre på sadaka og den tredje på menneskeverd. # Hva er likt, og hva er ulikt? # nattkafe
+3 # Jøder bruker ordet **tsedaka** for å gi til fattige. Ordet er i slekt med «rettferdighet». Hva kan det si oss? # At hjelp er noe den fattige har krav på # At det bare er dommere som kan gi hjelp|At man må ha en god advokat for å få hjelp|At det er urettferdig å hjelpe noen # Da er det å gi ikke bare snilt, men riktig. Måten vi snakker på, viser hva vi tenker. # Hvis hjelpen er rettferdig, er den da en tjeneste eller en rett?
+3 # To kristne er uenige om krig. Hvorfor kan **begge** være oppriktige? # De tolker de samme tekstene ulikt # Den ene kan ikke lese|Den ene er egentlig hindu|Bibelen sier ingenting om fred # Den ene legger vekt på å elske fienden, den andre på å beskytte den svake. # Hvilken grunn gir hver av dem? # krigsnei
+3 # «Du skal ikke drepe.» Hvilken **verdi** ligger bak denne normen? # At livet er verdifullt # At alle må være like rike|At det er lurt å stå tidlig opp|At man skal adlyde de eldste # Normen finnes i de ti bud, i de fem levereglene til buddhistene og i alle lands lover. # Hva er det normen passer på?
+3 # En buddhist lar være å jobbe med å selge våpen. Hvilken del av den åttedelte veien passer? # Rett levevei # Rett konsentrasjon ~ Det handler om meditasjon.|Rett tale ~ Det handler om hva man sier.|Rett forståelse ~ Det handler om å se verden slik den er. # Rett levevei betyr å tjene til livet uten å skade andre. # Hva handler om arbeid? # b:attedeltevei
+3 # Hvorfor er **«kristne verdier»** et vanskelig uttrykk å bruke presist? # Mange av verdiene deles av folk med andre livssyn # Kristne har aldri hatt noen verdier|Det er forbudt å snakke om verdier i Norge|Verdier kan bare telles i kroner # Ærlighet, nestekjærlighet og menneskeverd finnes mange steder. Kristendommen har likevel preget Norge mye. # Er det bare kristne som setter pris på dem?
+4 # Reglene sier: «Hold hviledagen hellig.» En lege jobber på en hviledag fordi en pasient er syk. Hvordan forsvarer mange **både** jøder og kristne det? # Å redde liv går foran regelen om hvile # Regler gjelder aldri for leger|Hviledagen er bare for barn|Legen kan bare hvile dobbelt neste gang # I jødedommen heter dette prinsippet pikuach nefesh. I evangeliene helbreder Jesus på sabbaten. # Hvilken verdi er viktigst her?
+4 # Hva er forskjellen på zakat og sadaka? # Zakat er en plikt, og sadaka er frivillig # Zakat er for rike, og sadaka er for barn|Zakat er mat, og sadaka er klær|Zakat er fra Bibelen, og sadaka er fra Koranen # Et smil eller en hjelpende hånd kan også regnes som sadaka. # Den ene er en av de fem søylene.
+4 # Hva er **likt** i ahimsa og i budet om å elske fienden? # Begge ber oss bryte kjeden av hevn og vold # Begge sier at man aldri må spise kjøtt|Begge kommer fra Koranen|Begge sier at man skal gjemme seg for andre # Gandhi leste Bergprekenen og fant tanker som lignet på dem han kjente fra hinduismen. # Hva skjer når ingen tar igjen? # slaghender
+4 # En menighet samler inn penger, men skryter mye av det på nettet. Hvilket ord fra Jesus passer som **kritikk**? # «Gi uten at venstre hånd vet hva den høyre gjør.» # «La de små barna komme til meg.»|«Gå ut i hele verden og fortell.»|«Salige er de som sørger.» # I Bergprekenen sier Jesus at man ikke skal gi for å få ros. Andre vil si at det er bra å vise det, så flere blir med. # Hvilket ord handler om å gi i det skjulte?
+4 # Normer kan **endre seg**. Hvilket eksempel fra kristendommen i Norge er riktig? # Før kunne bare menn være prester i Den norske kirke # Før var det lov for alle å lyve i kirken|Før var alle kristne imot å hjelpe syke|Før var det forbudt for barn å høre om Jesus # Ingrid Bjerkås ble den første kvinnelige presten i 1961. Den katolske og den ortodokse kirken har fortsatt bare mannlige prester. # Hvem får stå ved alteret i dag?
+5 # Hvilken verdi og hvilken norm hører **best** sammen? # Rettferdighet: Del kaken likt # Ærlighet: Vær stille når læreren snakker|Fred: Betal regningene i tide|Trygghet: Spis det du har på tallerkenen # Normen må faktisk ta vare på verdien. Lik deling er én måte å være rettferdig på. # Prøv: Hjelper regelen verdien?
+5 # En gutt sier: «Jeg hjelper bare fordi jeg får gå til himmelen.» En venn sier: «Da hjelper du jo deg selv.» Hva er vennen uenig i? # Grunnen til å hjelpe # At det er bra for den som får hjelp|At himmelen er et ord|At gutten har hjulpet noen # Begge er enige om at hjelpen er god. De er uenige om motivet teller. Slik har både religiøse og filosofer diskutert i to tusen år. # Er det handlingen eller motivet de snakker om?
+5 # Hvilken påstand kan vi **undersøke** med tall, og hvilken er en verdi? «Mange kirker driver matutdeling. Det er viktig å dele.» # Den første kan telles, den andre er en verdi # Begge kan telles nøyaktig|Den første er en verdi, den andre kan telles|Ingen av dem betyr noe # Vi kan telle matutdelinger. Men tall alene kan ikke bevise at det er viktig å dele. # Hvilken av dem kan du sjekke ved å telle?
+5 # To familier har samme religion. Den ene spiser ikke kjøtt, den andre gjør det. Begge viser til **ahimsa**. Hva er den beste forklaringen? # De er enige om normen, men tolker den ulikt # Den ene familien har byttet religion uten å si det|Den ene familien vet ikke hva kjøtt er|De er uenige om det er bra å skade dyr # Den ene tenker at alle dyr skal få leve, den andre at dyr ikke skal plages. # Hva er de enige om?`,
+  T: [{ sp: "Er dette en verdi, en norm eller en handling?", kurver: ["Verdi", "Norm", "Handling"], hva: ["er en verdi", "er en norm", "er en handling"], hint: "Verdien er et ord for noe viktig. Normen kan starte med «du skal».", ting: `0 # ærlighet
+0 # rettferdighet
+0 # frihet
+0 # medfølelse
+0 # respekt
+1 # Du skal ikke stjele.
+1 # Hjelp den som faller.
+1 # Snakk ikke stygt om andre.
+1 # Vis gjester at de er velkomne.
+1 # Del med dem som har lite.
+2 # Kaja leverer lommeboka hun fant.
+2 # Et suppekjøkken serverer hundre porsjoner.
+2 # Farid gir en del av sparepengene sine.
+2 # En nabo måker snø for en som er syk.` }, { fra: 3, vekt: 3, sp: "Hva slags begrunnelse er dette?", kurver: ["Religiøs begrunnelse", "Begrunnelse uten gud"], hva: ["er en religiøs begrunnelse", "er en begrunnelse uten gud"], enkel: false, hint: "Trenger man å tro på en gud eller et neste liv for å være enig?", ting: `0 # «Vi er alle skapt i Guds bilde.»
+0 # «Gud ser det jeg gjør.»
+0 # «Handlingene mine følger meg til neste liv.»
+0 # «Jesus hjalp dem som ingen ville ha.»
+0 # «Det samme gudslyset finnes i alle.»
+1 # «Alle kan kjenne smerte, så vi bør ikke skade noen.»
+1 # «Samfunnet blir tryggere når folk er ærlige.»
+1 # «Jeg ville selv ha ønsket hjelp.»
+1 # «Vi har skrevet under på menneskerettighetene.»
+1 # «Vi lever bare én gang, så vi må ta vare på hverandre nå.»` }],
+  S: `1 # Zakat er en av islams fem søyler. # Zakat er en jødisk høytid om våren.
+1 # Diakoni er kristent hjelpearbeid. # Diakoni er en muslimsk bønn.
+2 # Mange normer finnes i flere religioner. # Hver religion har bare normer som ingen andre har.
+2 # Bergprekenen står i Det nye testamentet. # Bergprekenen står i Koranen.
+3 # Kristne kan være uenige om hva et bud betyr i praksis. # Kristne er alltid enige om hva et bud betyr i praksis.
+3 # Man kan ha sterke normer uten å tro på en gud. # Man må tro på en gud for å ha normer.
+4 # En norm kan beskytte mer enn én verdi. # En norm kan aldri ha noe med verdier å gjøre.
+4 # Å redde liv går foran sabbatsreglene for de fleste jøder. # Jødiske leger har ikke lov til å redde liv på sabbaten.
+5 # Samme handling kan ha ulike motiver. # Når to gjør det samme, tenker de alltid det samme.
+5 # Tolkningen av gamle normer kan endre seg med tiden. # Gamle normer har blitt tolket helt likt i alle år.`,
+  K: `23 # Gå fra det store til det konkrete. # verdi: trygghet|norm: ikke mobb andre|handling: be en som står alene, om å være med # Verdien er et ord for noe viktig. # Verdien trygghet gir en norm, og normen kan bli til en handling.
+45 # Du vil forstå hvorfor to med samme religion er uenige. Hva er en god rekkefølge? # Finn ut hva de er uenige om|Spør hvilken tekst eller regel de viser til|Se hvordan hver av dem tolker den|Finn verdien som ligger bak hvert syn # Start med uenigheten, og grav deg innover. # Bak ulike tolkninger ligger det ofte gode verdier på begge sider.`,
+  L: `1 # En [norm|verdi] er en regel, og en [verdi|norm] er noe vi synes er viktig.
+2 # I islam er [zakat|puja] en plikt. I kristendommen kalles hjelpearbeid [diakoni|sabbat]. Hos sikhene heter det [seva|messe].
+3 # I [Bergprekenen|Verdenserklæringen] sier Jesus at man skal elske [fiendene|bare vennene] sine.
+45 # To personer kan være enige om [normen|været], men [tolke|glemme] den ulikt. Da må vi se etter [verdien|prisen] bak.`,
+  E: [[1, 5, 4.5, (n, r) => tabO(NORMER7, n, r)]],
+  RA: `Regel for oppførsel # norm # verdi|ritual|myte
+Noe vi synes er viktig # verdi # norm|lov|straff
+Kristent hjelpearbeid # diakoni # zakat|seva|puja
+Fast gave i islam # zakat # tsedaka|diakoni|metta
+Å gi, i jødedommen # tsedaka # zakat|langar|dharma
+Hjelp uten lønn, sikhisme # seva # nåde|metta|kosher
+Ikke skade noe levende # ahimsa # sadaka|messe|dharma
+Tale av Jesus # Bergprekenen # Tripitaka|Vedaene|hadith
+Ufortjent kjærlighet # nåde # plikt|dogme|norm
+Hinduistisk plikt # dharma # zakat|nåde|sabbat
+Vennlighet, buddhisme # metta # moské|bima|zakat
+Som du vil at andre … # gylne regel # ti bud|dogme|nattverd`
+});
+
+/* ============================== MANGFOLD INNENFOR HVER RELIGION ============================== */
+const KIRKER = { rader: { katolsk: "Den katolske kirken", ortodoks: "Den ortodokse kirken", dnk: "Den norske kirke", pinse: "pinsebevegelsen", kveker: "kvekerne", fa: "Frelsesarmeen" }, omv: "Hvilket kristent samfunn er dette?", emner: [
+  { navn: "Ledelse", sp: q => `Hvem leder, eller hvordan ledes, **${q}**?`, v: { katolsk: "paven i Roma er øverst", ortodoks: "patriarker leder hver sin del", dnk: "biskoper og valgte råd styrer", pinse: "hver menighet styrer seg selv", kveker: "ingen prest, alle kan snakke", fa: "en general leder offiserer og soldater" } },
+  { navn: "Gudstjenesten", sp: q => `Hvordan er en vanlig samling i **${q}**?`, v: { katolsk: "messe med nattverd, ofte hver dag", ortodoks: "sang uten orgel, røkelse og ikoner", dnk: "salmer med orgel og preken fra prest", pinse: "lovsang med band og fri bønn", kveker: "de sitter stille sammen og venter", fa: "musikk med hornorkester og uniformer" }, h: { kveker: "Den som kjenner at noe må sies, kan reise seg og si det." } },
+  { navn: "Dåp", g: "2345", sp: q => `Hvordan ser **${q}** på dåp?`, v: { dnk: "oftest små barn, med vann på hodet", ortodoks: "små barn dyppes helt under vann", pinse: "dåp for dem som selv har valgt å tro", kveker: "ingen dåp med vann" }, ogs: { dnk: "katolsk", kveker: "fa" } },
+  { navn: "Kjennetegn", sp: q => `Hva er typisk for **${q}**?`, v: { katolsk: "ber rosenkransen til Maria", ortodoks: "gullmalte ikoner på en vegg foran alteret", dnk: "luthersk, og størst i Norge", pinse: "Den hellige ånd og helbredelse", kveker: "nekter ofte å gå i krig", fa: "«suppe, såpe og frelse»" } }
+] };
+const RETNING = { rader: { sunni: "sunniislam", sjia: "sjiaislam", thera: "theravadabuddhisme", maha: "mahayanabuddhisme", ortjode: "ortodoks jødedom", reform: "reformjødedom", vishnu: "hinduer som tilber Vishnu", shiva: "hinduer som tilber Shiva" }, omv: "Hvilken retning passer dette til?", emner: [
+  { navn: "Kjennetegn", sp: q => `Hva passer til **${q}**?`, v: { sunni: "størst: rundt ni av ti muslimer", sjia: "holder Ali og imamene etter ham høyt", thera: "vanlig i Thailand og Sri Lanka", maha: "vanlig i Vietnam, Kina og Japan", ortjode: "følger budene i Toraen så nøye som mulig", reform: "tilpasser skikkene til tiden vi lever i", vishnu: "feirer ofte Krishna og Rama", shiva: "ser guden som den store danseren" } },
+  { navn: "Mer om retningene", sp: q => `Hva er riktig om **${q}**?`, v: { sunni: "følger ofte en av fire gamle lovskoler", sjia: "minnes sorgen over Husayn hvert år", thera: "legger stor vekt på livet som munk", maha: "ber til bodhisattvaer, som hjelper andre", ortjode: "kvinner og menn sitter hver for seg", reform: "kan ha kvinnelige rabbinere" }, ogs: { ortjode: "sunni sjia" }, h: { sjia: "Husayn var barnebarnet til Muhammed. Dagen heter ashura.", maha: "En bodhisattva venter med å gå inn i nirvana for å hjelpe andre." } }
+] };
+Object.assign(FIG, {
+  kirketre: () => F.svg(360, 236, F.linje(180, 214, 180, 176, { b: 6, f: "lilla" }) + F.linje(180, 176, 70, 116, { b: 5, f: "oransje" }) + F.linje(180, 176, 230, 116, { b: 5, f: "bla" }) + F.linje(230, 116, 160, 58, { b: 5, f: "gul" }) + F.linje(230, 116, 296, 58, { b: 5, f: "gronn" }) + F.tx(180, 232, "De første kristne", { s: 15, v: 700 }) + F.tx(70, 104, "Ortodokse", { s: 15, v: 700 }) + F.tx(262, 140, "1054", { s: 13, f: "bla", a: "start" }) + F.tx(262, 100, "1517", { s: 13, f: "gronn", a: "start" }) + F.tx(130, 46, "Katolikker", { s: 15, v: 700 }) + F.tx(290, 46, "Protestanter", { s: 15, v: 700 })),
+  tospoken: () => F.chat([["Amir", "Jeg faster hele ramadan."], ["Leila", "Jeg faster noen dager. Mamma faster ikke, hun er syk."], ["Amir", "Bestefar sier at det er det du gjør mot andre, som teller mest."], ["Leila", "Det sier vi også hjemme!"]]),
+  ordstyrke: () => F.tabell([["Ord", "Hva det betyr"], ["alle", "hver eneste en, uten unntak"], ["de fleste", "mer enn halvparten"], ["mange", "ganske stort antall"], ["noen", "minst et par stykker"], ["ingen", "ikke en eneste en"]]),
+  gladsporsmal: () => F.soyler([["Ofte", 4, "gronn"], ["Av og til", 11, "bla"], ["Sjelden", 16, "gul"], ["Aldri", 9, "oransje"]], { over: true }),
+  feilbilde: () => F.kilde("«Kristne» i Norge er mange: en polsk familie i katolsk messe, en læstadiansk bestefar på samling, en pinseungdom med gitar og en som bare går i kirken på julaften.", { slag: "nett", tittel: "Hvem er de kristne?", tenkt: true })
+});
+sjuende({
+  id: "kr7-innenfor", navn: "Mangfold i samme religion", ikon: "🌈", om: "Retninger, kirkesamfunn og folk som tror det samme på hver sin måte.",
+  forklar: () => [
+    { t: "To søstre har samme foreldre, samme mat og samme hus. Likevel er de ulike. Slik er det med folk som deler religion også. Vi kan se etter mangfold på tre nivåer: *mellom retninger*, *mellom land og familier* og *mellom enkeltmennesker*.", f: FIG.tospoken() },
+    { t: "Kristendommen har delt seg flere ganger. Regn med to store: I **1054** ble kirken delt i en vestlig (*katolsk*) og en østlig (*ortodoks*) del. Fra **1517** kom *reformasjonen*, og de protestantiske kirkene ble til. Delingene skjedde ikke på én dag. Årstallene er merkesteiner.", f: FIG.kirketre() },
+    { t: "Alle de kristne samfunnene bruker Bibelen og samles om Jesus. Men de er uenige om hvem som skal lede, om dåpen og om hvor frie formene kan være. **Den katolske kirken** er størst i verden. I Norge er den størst av kirkene utenfor Den norske kirke, med messer på polsk, vietnamesisk, tagalog og mange andre språk.", f: F.bilde("katolsk", { utforsk: true }) },
+    { t: "I **islam** er rundt ni av ti *sunnimuslimer*, og de fleste andre er *sjiamuslimer*. Delingen begynte med et spørsmål: Hvem skulle lede etter at Muhammed døde? Begge har den samme Koranen, ber mot Mekka og faster i ramadan. Noen muslimer legger mest vekt på det indre livet, og kalles *sufier*.", f: F.tabell([["Felles for begge", "Koranen, bønn, faste, Mekka"], ["Sunni", "lederen kunne velges blant dem som sto Muhammed nær"], ["Sjia", "lederen skulle være fra familien hans, først Ali"]], { topp: false }) },
+    { t: "**Buddhister** i Thailand og Vietnam feirer ulikt og har ulike tempel. **Hinduer** velger ofte én gud de er særlig glad i, som Vishnu, Shiva eller gudinnen Durga. **Jøder** kan være ortodokse, konservative eller reform. **Humanister** er uenige om mye, for de har ingen hellig bok å lene seg på.", f: F.bilde("buddhisttempel", { navn: ["stupa", "buddha", "flagg"] }) },
+    { t: "Derfor er *små ord* viktige når vi snakker om religion. «Alle» er nesten alltid feil. Prøv heller «mange», «noen» eller «i noen familier». Da blir setningen både sannere og mer rettferdig.", f: FIG.ordstyrke() },
+    { t: "**Vanlig feil:** å gjøre én person til talsperson for en hel religion. Spør du Amir om islam, får du svaret til Amir. Det er et ekte og verdifullt svar, men det er ikke svaret til to milliarder mennesker. **Husk:** Slik er det med kristne, jøder og humanister også.", f: FIG.feilbilde() }
+  ],
+  DEL: [{ g: "123", b: "katolsk", k: "krusifiks tabernakel skriftestol maria vievann lampe" }, { g: "234", b: "ortodoks", k: "ikonostase dorer maria kristus lys sidedor" }],
+  B: `kirkesamfunn # gruppe av kristne menigheter med felles lære
+katolikk # en som hører til kirken med paven som leder
+ortodoks # hører til kirken i øst, kjent for ikonene sine
+protestant # kristen fra kirkene som kom etter reformasjonen
+sunni # den største retningen i islam
+sjia # retningen i islam som holder Ali særlig høyt
+sufi # muslim som søker nærhet til Gud gjennom det indre livet
+theravada # retning i buddhismen, vanlig i Thailand
+mahayana # retning i buddhismen, vanlig i Vietnam og Kina
+reformjøde # jøde som tilpasser skikkene til vår tid
+frikirke # kirke som ikke er eller har vært styrt av staten
+retning # del av en religion med egne tanker og skikker
+stereotypi # et altfor enkelt bilde av en gruppe
+generalisering # å si at noe gjelder alle når det bare gjelder noen
+økumenikk # samarbeid mellom ulike kristne kirker`,
+  Q: `1 # Hvem er øverste leder i Den katolske kirken? # Paven # Kongen|Imamen|Dalai Lama ~ Han er en leder for tibetanske buddhister. # Paven bor i Vatikanet i Roma. Katolikker er den største gruppen kristne i verden. # Han bor i Roma.
+1 # Hva er den største retningen i **islam**? # Sunni # Sjia ~ Rundt en av ti muslimer er sjia.|Theravada ~ Det er en retning i buddhismen.|Baptisme ~ Det er en retning i kristendommen. # Rundt ni av ti muslimer i verden er sunnimuslimer. # Den begynner på samme bokstav som den nest største.
+1 # Hva er **ikoner**, som er viktige i ortodokse kirker? # Hellige bilder # Sanger uten ord|Små brød|Lange taler # De viser Jesus, Maria og helgener. Mange tenner lys og kysser ikonene. # Du kan se dem på veggen foran alteret. # b:ortodoks
+1 # Hvilket ord er **best** å bruke? «… kristne går i kirken på julaften.» # Mange # Alle ~ Det er ikke sant for hver eneste en.|Ingen ~ Kirkene er jo ofte fulle.|Bare # «Mange» er både sant og rettferdig. # Velg ordet som er sant.
+1 # Hva heter lederen som reiste seg i kampen for den lutherske kirken på 1500-tallet? # Martin Luther # Hans Nielsen Hauge ~ Han levde rundt 1800, i Norge.|Olav Haraldsson ~ Han var katolsk konge.|Lars Levi Læstadius ~ Han levde på 1800-tallet i nord. # I 1517 kritiserte han kirken for å selge avlat, altså slipp fra straff. # Navnet ligner på ordet «luthersk».
+12 # Hvilken gruppe er kjent for uniform, hornmusikk og hjelp til fattige? # Frelsesarmeen # Kvekerne ~ De er kjent for stille samlinger.|Pinsebevegelsen|Den ortodokse kirken # Frelsesarmeen kom til Norge i 1888. Den er en del av den kristne kirken. # De ligner litt på soldater.
+2 # Når ble kirken delt i en katolsk og en ortodoks del? # 1054 # 1030 ~ Da falt Olav på Stiklestad.|1517 ~ Da begynte reformasjonen.|1948 # De var blant annet uenige om hvor mye paven i Roma skulle bestemme. # Følg den nederste greina. # kirketre
+2 # Hva var sunnimuslimer og sjiamuslimer uenige om i starten? # Hvem som skulle lede etter Muhammed # Om det finnes én eller to guder|Hvor Mekka ligger|Om man skal ha en hellig bok # Sjiamuslimer mente at Ali, som var i familien, skulle ta over. Koranen er den samme for begge. # Tenk på hva som skjer når en leder dør.
+2 # Hva gjør **kvekere** når de samles? # De sitter stille sammen # De synger med hornorkester|De tenner røkelse foran ikoner|De danser i ring rundt et bål # De tror at det er noe av Gud i hvert menneske, og at stillheten hjelper dem å lytte. # Ordet «stille andakt» passer.
+2 # Hvorfor har Den katolske kirken vokst mye i Norge de siste tiårene? # Mange har flyttet hit fra katolske land # Den norske kirke er lagt ned|Alle norske skoler er blitt katolske|Paven har flyttet til Oslo # Mange kommer fra Polen, Filippinene, Litauen og Vietnam. # Hvor kommer medlemmene fra?
+2 # Hva betyr **økumenikk**? # Samarbeid mellom kirker # Studier av økonomi i kirken|En stor deling av kirken|En sang uten melodi # Ordet kommer av gresk og betyr omtrent «hele den bebodde verden». Mange kirker ber og arbeider sammen. # Det er det motsatte av å dele seg.
+2 # Hva er riktig om **hinduer**? # De kan ha ulike guder som sin viktigste # De har alle paven som leder|De har alle bare ett tempel i verden|De leser alle Koranen på arabisk # Noen tilber mest Vishnu, andre Shiva eller gudinnen. Mange sier at gudene er ulike sider av det samme. # Tenk på alle gudene du har hørt om.
+3 # Hva viser samtalen mellom Amir og Leila? # At to muslimer kan praktisere fasten ulikt # At bare Amir er ordentlig muslim|At Leila har byttet religion|At ingen faster lenger # Syke, gravide og små barn trenger ikke faste. Folk legger også vekt på ulike ting. # Faster de like mye? # tospoken
+3 # Hva er **felles** for katolikker, ortodokse og protestanter? # De tror at Jesus er Guds sønn # De har paven som sin leder|De døper bare voksne|De bruker hornorkester # De har også Bibelen felles, og alle feirer jul og påske. Det de er uenige om, er mindre enn det de deler. # Hva må til for at noe skal være kristendom?
+3 # «Buddhister bor i kloster.» Hvordan bør setningen **rettes**? # «Noen buddhister bor i kloster.» # «Alle buddhister bor i kloster.»|«Ingen buddhister bor i kloster.»|«Buddhister bor i moskeer.» # Munker og nonner er en liten del. De fleste buddhister har vanlige jobber og familier. # Hvilket lite ord gjør setningen sann? # ordstyrke
+3 # Hva er en **stereotypi**? # Et altfor enkelt bilde av en gruppe # En stor høyttaler i en kirke|En regel om hva man kan spise|En person som skifter religion # Stereotypier kan høres snille ut også, som «alle buddhister er rolige». De skjuler likevel hvem den enkelte er. # Hva blir borte når alle tegnes likt?
+3 # Hvorfor finnes det både katolske og lutherske kirker i Norge i dag? # Reformasjonen delte kirken, og siden ble det lov å ha flere # Katolikkene bygde alle kirkene etter 2012|Stortinget bestemte at hver by må ha to kirker|Lutherske kirker er bare for folk fra Tyskland # Etter 1537 var bare den lutherske kirken lov. Fra 1840-årene kunne katolikker ha menighet igjen. # Hva skjedde i 1537, og hva skjedde på 1800-tallet?
+4 # Hva er den **beste** måten å starte et foredrag om jødedom på? # «Jøder lever på ulike måter. Mange tenner lys på sabbaten.» # «Alle jøder tenner lys på sabbaten.»|«Jeg kjenner en jøde, så jeg vet hvordan de er.»|«Jøder er sånn og sånn, og det er det.» # Den første sier noe sant og konkret uten å presse alle inn i samme form. # Se etter ordene «alle» og «mange».
+4 # 40 personer i samme menighet svarte på hvor ofte de ber. Hva kan vi si? # De fleste i denne gruppen ber sjelden eller av og til # Alle i menigheten ber ofte|Ingen i menigheten tror på Gud|Alle kristne i verden svarer slik # 16 og 11 er 27 av 40. Tallene gjelder bare denne tenkte gruppen, og ikke alle kristne. # Legg sammen de to høyeste søylene. # gladsporsmal
+4 # Hvorfor kan en sunnimuslim i Oslo ha mer **til felles i hverdagen** med en kristen nabo enn med en sunnimuslim i en annen verdensdel? # Språk, skole og sted former også livet # Fordi de har den samme hellige boken|Fordi religion ikke betyr noe for noen|Fordi naboer alltid blir like gamle # Religion er bare en del av hvem vi er. Land, alder, familie og interesser betyr også mye. # Hva mer enn religion former deg?
+4 # Den norske kirke og Den katolske kirken er uenige om kvinnelige prester. Hva er et **nøytralt** utsagn? # «Kirkene tolker tradisjonen ulikt.» # «Den ene kirken er dum.»|«Den ene kirken er egentlig ikke kristen.»|«Alle katolikker er imot kvinner.» # Mange katolikker er også uenige med hverandre om dette. Nøytralt betyr å beskrive uten å dele ut karakterer. # Hvilket utsagn kunne begge parter godtatt?
+4 # Hva er forskjellen på **mangfold mellom** religioner og **mangfold innenfor** en religion? # Det første er ulike religioner, det andre er ulikhet i samme religion # Det første gjelder barn, det andre gjelder voksne|Det første gjelder Norge, det andre gjelder resten av verden|Det første er bra, det andre er et problem # Kristendom og islam er mangfold mellom. Pinsevenner og ortodokse er mangfold innenfor. # Se på ordene «mellom» og «innenfor».
+5 # Hvilken setning **generaliserer mest**? # «Muslimer er strenge.» # «Noen muslimer er strenge.»|«Faren til Ali er streng.»|«Mange i undersøkelsen sa at de var strenge.» # Når det ikke står noe lite ord foran, høres det ut som om det gjelder alle. # Hvilken setning gjelder flest mennesker?
+5 # En avis intervjuer én person og skriver: «Dette mener hinduer.» Hva er den beste **kritikken**? # Én person kan ikke svare for over en milliard mennesker # Avisen burde bare ha intervjuet kristne|Hinduer har ikke lov til å være i avisen|Overskriften mangler et utropstegn # En bedre overskrift er: «Dette mener Priya, som er hindu.» # Hvor mange ble spurt?
+5 # Rekk opp hånda, sier læreren til den ene muslimske eleven, og fortell oss hva islam mener. Hvorfor kan det være **uheldig**? # Eleven blir gjort til talsperson for alle muslimer # Eleven har ikke lov til å snakke om religion|Bare lærere vet noe om islam|Det finnes ingen muslimer i Norge # Det er fint å få fortelle hvis man vil. Men da forteller man om sitt eget liv. # Hva om du måtte svare for alle på din alder?
+5 # Hvorfor er det **vanskelig** å lage en klar grense for hva som er en egen religion og hva som er en retning? # Gruppene selv og andre kan være uenige om det # Det er forbudt å snakke om grenser|Alle religioner ble laget samme år|Ingen religioner har retninger # Forskere hører på hva folk kaller seg selv, og ser også på historien. Slike spørsmål kan være såre. # Hvem får bestemme hva en gruppe er?`,
+  T: [{ sp: "Hvilken religion hører dette til?", kurver: ["Kristendom", "Islam", "Buddhisme", "Jødedom"], hva: ["hører til kristendommen", "hører til islam", "hører til buddhismen", "hører til jødedommen"], hint: "Ta de ordene du kjenner best først.", utvalg: 3, ting: `0 # pinsebevegelsen
+0 # Den ortodokse kirken
+0 # baptister
+0 # Frelsesarmeen
+0 # læstadianere
+0 # kvekere # 2
+1 # sunni
+1 # sjia
+1 # sufier # 2
+2 # theravada
+2 # mahayana
+2 # zen # Zen er en del av mahayana # 2
+3 # reform
+3 # menigheter der kvinner og menn sitter hver for seg i synagogen # Det er vanlig i ortodokse synagoger # 2
+3 # Det Mosaiske Trossamfund i Oslo` }, { fra: 2, vekt: 4, enkel: false, sp: "Er setningen presis, eller generaliserer den?", kurver: ["Presis", "Generaliserer"], hva: ["er presis", "generaliserer"], hint: "Se etter små ord som «alle», «noen» og «mange».", ting: `0 # «Mange katolikker ber til Maria.»
+0 # «I noen familier faster også ungdommene.»
+0 # «Min venn Jonatan spiser kosher.»
+0 # «De fleste muslimer i verden er sunnimuslimer.»
+0 # «Noen humanister er med i Human-Etisk Forbund.»
+0 # «Det varierer hvor ofte kristne går i kirken.»
+1 # «Buddhister er alltid rolige.»
+1 # «Alle kristne er imot vitenskap.»
+1 # «Jøder feirer sabbat på akkurat samme måte.»
+1 # «Ateister bryr seg ikke om andre.»
+1 # «Hinduer spiser aldri kjøtt.»
+1 # «Muslimske jenter bruker hijab.»` }],
+  S: `1 # Kristne kan tilhøre ulike kirker. # Alle kristne tilhører den samme kirken.
+1 # Både sunni og sjia bruker Koranen. # Sunni og sjia har hver sin Koran.
+2 # Katolikker og ortodokse har begge prester. # Katolikker og ortodokse har ingen prester.
+2 # Noen buddhister er munker og nonner. # Alle buddhister er munker og nonner.
+3 # En pinsemenighet styrer seg selv. # En pinsemenighet blir styrt av paven.
+3 # Ortodoks jødedom og ortodoks kristendom er to forskjellige ting. # Ortodoks jødedom og ortodoks kristendom er det samme.
+3 # Kirker som er uenige, kan samarbeide om nødhjelp. # Kirker som er uenige, har ikke lov til å samarbeide.
+4 # Også snille stereotypier kan være urettferdige. # Stereotypier er rettferdige når de er snille.
+4 # Læstadianismen vokste fram inne i den lutherske kirken. # Læstadianismen er en retning i islam.
+5 # Et utsagn med «noen» kan være sant selv om det finnes unntak. # Et utsagn med «alle» er sant selv om det finnes unntak.`,
+  K: `23 # Sett delingene i kristendommen i rekkefølge. # De første kristne|Kirken deles i øst og vest|Reformasjonen|Frelsesarmeen|Pinsebevegelsen # Pinsebevegelsen er yngst. # Kirken ble delt i 1054, reformasjonen begynte i 1517, Frelsesarmeen kom på 1800-tallet og pinsebevegelsen på begynnelsen av 1900-tallet.
+45 # Sett ordene fra **flest** til **færrest**. # alle|de fleste|noen|ingen # Tenk på en klasse med 30 elever. # Alle er 30, de fleste er minst 16, noen er et par stykker, og ingen er null.`,
+  L: `1 # Katolikker har [paven|kongen] som leder. Ortodokse kirker er kjent for [ikoner|hornmusikk].
+2 # De fleste muslimer er [sunnimuslimer|sjiamuslimer]. Begge retningene ber mot [Mekka|Roma] og leser [Koranen|Vedaene].
+3 # Kirken ble delt i [1054|1814], og reformasjonen begynte i [1517|1030]. Lutheranere, baptister og pinsevenner er alle [protestanter|katolikker].
+45 # Når vi sier at noe gjelder [alle|noen] uten å ha dekning for det, [generaliserer|erkjenner] vi. Da kan det bli en [stereotypi|tradisjon].`,
+  E: [[1, 5, 4, (n, r) => tabO(KIRKER, n, r)], [2, 5, 2.5, (n, r) => tabO(RETNING, n, r)]],
+  RA: `Katolikkenes leder # paven # imamen|rabbineren|kongen
+Størst i islam # sunni # sjia|sufi|zen
+Holder Ali høyt # sjia # sunni|reform|theravada
+Kirken deles # 1054 # 1030|1517|1814
+Reformasjonen starter # 1517 # 1054|1845|1964
+Stille samlinger # kvekere # pinsevenner|baptister|jesuitter
+Hornmusikk og uniform # Frelsesarmeen # kvekerne|katolikkene|lutheranerne
+Hellige bilder # ikoner # oblater|salmer|dogmer
+Buddhisme i Thailand # theravada # sjia|reform|sunni
+Buddhisme i Vietnam # mahayana # sufi|sunni|theravada
+For enkelt bilde # stereotypi # symbol|tradisjon|ikon
+Samarbeid av kirker # økumenikk # reformasjon|misjon|dogme`
 });
 }

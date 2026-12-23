@@ -709,8 +709,8 @@ lag({
     { t: "Regn ut sannsynligheten for to brune valper på rad når hver har 25 % sjanse:", f: F.steg([["0,25\\cdot0,25=0,0625", "begge deler må skje"], ["0,0625\\cdot100\\,\\%\\approx6\\,\\%", "omtrent 1 av 16"]]) },
     { t: "Her er koblingen til evolusjon: Mutasjoner og nye kombinasjoner gir **variasjon**. Er en variant nyttig der den bor, får de som har den, oftere barn. Da blir genet vanligere fra generasjon til generasjon. Det kalles **naturlig utvalg**.", f: F.sim("utvalg") }
   ],
-  B: `1 # DNA # molekylet som oppskriftene i cellen er skrevet i
-1 # gen # en bit av DNA-et som er oppskriften på et protein
+  B: `1 # DNA # molekylet med oppskriftene i cellen
+1 # gen # oppskriften på ett protein
 2 # basepar # to baser som sitter sammen i DNA-et
 2 # mutasjon # en varig endring i DNA-et
 2 # allel # en utgave av et gen
@@ -767,27 +767,240 @@ lag({
 2 # f1 # den første generasjonen # viser alle den dominante egenskapen her
 3 # f2 # den andre generasjonen # viser den vikende egenskapen hos omtrent én av fire` }],
   Q: `1 # Hvilken base sitter sammen med **G** i DNA? # C # A|T|U # A med T, og G med C. # Sammenlign trinnene i tegningen. # gdna
-1 # Hva er et gen? # En bit av DNA-et med oppskriften på et protein # En hel celle med kjerne|En type bakterie som lager protein|Et helt kromosom # Mennesker har rundt 20 000 gener for proteiner. # Er gen eller kromosom minst?
+1 # Hva er et gen? # En bit av DNA-et med oppskriften på et protein # En hel celle med kjerne og mange kromosomer|En type bakterie som lager protein|Et helt kromosom # Mennesker har rundt 20 000 gener for proteiner. # Er gen eller kromosom minst?
 2 # Hva er den andre tråden til **ATG**? # TAC # ATG|UAC|GCA # A parer med T, T med A og G med C. # Ta én base om gangen.
-2 # Hva slags mutasjon kan gis videre til barn? # en mutasjon i en kjønnscelle # en mutasjon i huden|en mutasjon i en tann|en mutasjon i leveren # Bare eggceller og sædceller blir til nye mennesker. # Hvilken celle blir til et barn?
+2 # Hva slags mutasjon kan gis videre til barn? # en mutasjon i en kjønnscelle # en mutasjon i en hudcelle på hånda|en mutasjon i en tann|en mutasjon i leveren # Bare eggceller og sædceller blir til nye mennesker. # Hvilken celle blir til et barn?
 3 # Hvorfor er en mutasjon der én base **forsvinner** ofte verre enn når én blir byttet? # Alle kodonene etter den blir forskjøvet # Cellen dør alltid med en gang|RNA-et blir for kort til å leses|DNA-et går i stykker # Ribosomet leser tre og tre. Flyttes rammen, blir hele resten feil. # Hva skjer med resten av bokstavene? # gmut
 3 # Foreldrene er begge **Aa**. Hva er sannsynligheten for et barn med genene **aa**? # 25 % # 50 %|75 %|100 % # Én av fire ruter er aa. # Tell rutene. # gkrys
 3 # Hvor stor sannsynlighet er det for at **neste** barn blir aa, hvis de tre første ble det? # 25 % # 0 %|100 %|1,6 % # Barna påvirker ikke hverandre. Hver gang trekkes det på nytt. # Husker kjønnscellene hva som skjedde sist?
 4 # En baby kommer til verden med en mutasjon som ingen av foreldrene har. Hvordan er det mulig? # Den oppsto i en kjønnscelle # Den kommer fra jordmoren|Den er en dominant egenskap|Foreldrene har skjult den # Rundt 60 nye mutasjoner er vanlig, og nesten alle er uten betydning. # Når blir kjønnscellene laget?
-4 # Foreldrene er friske og bærere av en vikende sykdom. Hva viser **slektstavlen**? # Et barn kan bli syk selv om ingen av foreldrene er det # Sykdommen er dominant|Barna må få sykdommen fra bestemor|Bare gutter kan få sykdommen # Den røde ruten er barnet med sykdommen. Begge foreldrene er bærere. # Hva betyr den røde sirkelen inne i tegnet? # gtavle
+4 # Foreldrene er friske og bærere av en vikende sykdom. Hva viser **slektstavlen**? # Et barn kan bli syk selv om ingen av foreldrene er det # Sykdommen er dominant, for den vises hos ett av barna|Barna må få sykdommen fra bestemor|Bare gutter kan få sykdommen # Den røde ruten er barnet med sykdommen. Begge foreldrene er bærere. # Hva betyr den røde sirkelen inne i tegnet? # gtavle
 4 # To bestander av samme art lever på hver sin side av et fjell. Hvorfor kan de bli ulike? # Mutasjoner og utvalg virker ulikt på hver side # Genene bytter plass over fjellet|De ene spiser DNA fra maten|De får alltid de samme mutasjonene # Etter lang tid kan de bli så ulike at de ikke får unger sammen. Da er de to arter. # Er forholdene like på begge sider?
 4 # Hva skiller en **kjønnscelle** fra en vanlig kroppscelle? # Den har bare én utgave av hvert gen # Den har ingen DNA|Den har dobbelt så mange gener|Den har bare vikende gener # Når eggcelle og sædcelle smelter sammen, blir det to igjen. # Hvor mange får barnet fra hver?
 5 # Sommerfugler på mørk bark blir spist sjeldnere hvis de er mørke. Hvorfor er det **feil** å si at de «ble mørke for å overleve»? # Mutasjonen var der før, og de mørke ble flere # Sommerfugler kan ikke bli mørke|Fuglene endret DNA-et deres|Fargen er bare miljø # Utvalget styrer hvem som får flest unger. Ingen velger mutasjonen selv. # Hva kom først?
-5 # En test viser at du har en genutgave som gir 20 % høyere risiko for en sykdom som 1 av 1 000 får. Hva er din risiko? # omtrent 1,2 av 1 000 # 20 av 1 000|21 av 100|1 av 5 # $1\\cdot1,2=1,2$. Relativ risiko sier lite hvis du ikke vet hvor vanlig sykdommen er. # Hva er 20 % av 1?
+5 # En test viser at du har en genutgave som gir 20 % høyere risiko for en sykdom som 1 av 1 000 får. Hva er din risiko? # 1,2 av 1 000 # 20 av 1 000|200 av 1 000|21 av 100 # $1\\cdot1,2=1,2$. Relativ risiko sier lite hvis du ikke vet hvor vanlig sykdommen er. # Hva er 20 % av 1?
 5 # Hvorfor er det nesten umulig å forutsi hvor høyt et barn blir ved å lese DNA-et? # Mange gener og miljøet virker sammen # Høyde har ingenting med gener å gjøre|Bare kosten bestemmer høyden|Genene for høyde er ennå ikke funnet # Forskerne har funnet flere tusen steder i DNA-et som bidrar litt hver. # Er det én eller mange årsaker?`,
   X: [
     [1.7, 1, 4, (r, n) => { if (n < 3 || r.sjanse(.5)) { const L = n < 2 ? 4 : n < 3 ? 6 : 8, s = dnaTil(r, L); return { type: "tekst", sp: "Skriv den manglende tråden, fra venstre mot høyre, med bare bokstaver.", fig: F.dna(s, { skjul: true }), svar: komp(s), hint: "A med T, G med C.", losning: [{ t: `Den ene tråden er ${s}. Bytt hver base med den som passer.`, f: F.dna(s) }] }; } const a = r.hel(3, 9) * 5; if (a === 25) return { type: "tall", sp: "I et DNA-molekyl er **25 %** av basene adenin (A).\n\nHvor mange prosent er guanin (G)?", svar: 25, enhet: "%", losning: [{ t: "A og T er like mange, og G og C er like mange.", f: F.steg([["25+25=50", "prosent A og T"], ["\\frac{100-50}{2}=25", "resten deles likt på G og C"]]) }], hint: "Hvor mye T er det da?" }; return rt({ sp: `I et DNA-molekyl er **${a} %** av basene adenin (A).\n\nHvor mange prosent er **guanin (G)**?`, svar: 50 - a, enhet: "%", t: "Det er like mye A som T, og like mye G som C.", l: [`${a}\\cdot2=${2 * a}${tx(" % er A og T")}`, `\\frac{100-${2 * a}}{2}=${50 - a}${tx(" % er G")}`], hint: "Finn hvor mye A og T er til sammen først." }); }],
     [2, 2, 5, (r, n) => { const E = r.av(EGENSK), G = n < 4 ? r.av([["Aa", "Aa"], ["Aa", "aa"], ["AA", "aa"], ["AA", "Aa"]]) : r.av([["Aa", "Aa"], ["Aa", "aa"]]), k = krysTall(G[0], G[1]), vik = r.sjanse(.6), ant = vik ? k.aa : k.AA + k.Aa, p = ant * 25, eg = vik ? E[2] : E[1], intro = `Hos ${E[0]} er **${E[1]}** (A) dominant over **${E[2]}** (a). Foreldrene har genene **${G[0]}** og **${G[1]}**.\n\n`; const los = [{ t: `Tell rutene som gir ${eg}.`, f: F.krysning(G[0], G[1], { vis: E[3] }) }, `${ant} av 4 ruter gir ${eg}, altså ${p} %.`]; if (n < 4 || p === 0) return { type: "tall", sp: intro + `Hvor mange prosent sannsynlighet er det for **${eg}** hos avkommet?`, fig: n < 3 ? F.krysning(G[0], G[1], { skjul: true }) : "", svar: p, enhet: "%", losning: los, hint: "Tegn et krysningsskjema med fire ruter." }; if (r.sjanse(.5)) { const N = r.av([8, 12, 16, 20, 24, 40, 60, 80, 100, 200]); return { type: "tall", sp: intro + `De får **${N} ${E[4]}**. Hvor mange kan du *vente* at har **${eg}**?`, svar: N * p / 100, losning: [los[0], { t: "Bruk sannsynligheten på alle.", f: F.steg([[`${N}\\cdot${tall(p / 100)}=${tall(N * p / 100)}`, "så mange venter vi, men det kan bli flere eller færre"]]) }], hint: "Finn sannsynligheten først." }; } const q = rund(p * p / 100, 2); return { type: "tall", sp: intro + `De får to ${E[4]}. Hvor stor er sannsynligheten for at **begge** har ${eg}? Svar i prosent.`, svar: q, enhet: "%", tol: .6, losning: [los[0], { t: "Begge må skje, så vi ganger.", f: F.steg([[`${tall(p / 100)}\\cdot${tall(p / 100)}=${tall(rund(q / 100, 4))}`, `${tall(q)} prosent`]]) }], hint: "Gang sannsynlighetene med hverandre." }; }],
-    [1.3, 3, 5, (r, n) => { const ks = r.trekk(Object.keys(KODON).filter(k => k !== "AUG"), 5), rn = ["AUG", ...ks.slice(0, n < 4 ? 1 : 2)], s = rn.join(""), sv = rn.map(k => KODON[k]).join(", "), galt = [[...rn].reverse(), ["AUG", ks[2], ...rn.slice(2)], [...rn.slice(0, -1), ks[3]]].map(l => l.map(k => KODON[k]).join(", ")), tab = F.tabell([["Kodon", "Aminosyre"], ...r.bland([...new Set([...rn, ks[2], ks[3]])]).map(k => [k, KODON[k]])]); return { type: "valg", sp: `Ribosomet leser RNA-et **${s}** fra venstre.\n\nHvilke aminosyrer blir satt sammen?`, fig: tab, svar: sv, galt: [...new Set(galt)].filter(x => x !== sv), losning: [`Del i grupper på tre: **${rn.join(" ")}**. Slå opp hver gruppe i tabellen: ${sv}.`], hint: "Del opp bokstavene i grupper på tre." }; }]
+    [1.3, 3, 5, (r, n) => { const ks = r.trekk(Object.keys(KODON).filter(k => k !== "AUG"), 5), rn = ["AUG", ...ks.slice(0, n < 4 ? 1 : 2)], s = rn.join(""), sv = rn.map(k => KODON[k]).join(", "), galt = [[...rn].reverse(), ["AUG", ks[2], ...rn.slice(2)], [...rn.slice(0, -1), ks[3]]].map(l => l.map(k => KODON[k]).join(", ")), tab = F.tabell([["Kodon", "Aminosyre"], ...r.bland([...new Set([...rn, ks[2], ks[3]])]).map(k => [k, KODON[k]])]); return { type: "valg", sp: `Ribosomet leser RNA-et **${s}** fra venstre.\n\nHvilke aminosyrer blir satt sammen?`, fig: tab, svar: sv, feil: [...new Set(galt)].filter(x => x !== sv), losning: [`Del i grupper på tre: **${rn.join(" ")}**. Slå opp hver gruppe i tabellen: ${sv}.`], hint: "Del opp bokstavene i grupper på tre." }; }]
   ],
   rask: `Basen som passer til A i DNA? # T # G|C|U
 Hvor mange baser er det i et kodon? # 3 # 2|4|1
 Aa × Aa gir aa med sannsynlighet # 25 % # 50 %|75 %|10 %
 Hvilken celle gir gener videre? # kjønnscelle # hudcelle|nervecelle|blodcelle`
+});
+
+/* ============================== GENTEKNOLOGI ============================== */
+FIG.tcrispr = () => F.bilde("crispr", { navn: true });
+FIG.tplasmid = () => F.bilde("plasmid", { navn: true });
+FIG.tgel = () => F.gel({ spor: [[900, 600, 350], [900, 450, 200], [900, 600, 350], [700, 600, 250]], navn: ["spor", "A", "B", "C"], stige: -1 });
+FIG.ttre = () => F.tabell([["Metode", "Hva gjøres?", "Eksempel"], ["**Avl**", "velger foreldre", "melkeku, hvete"], ["**Genspleising**", "setter inn et gen", "insulin fra bakterier"], ["**Genredigering**", "endrer på bestemt sted", "salat som tåler sopp"]]);
+FIG.tfor = () => F.tabell([["For", "Mot"], ["mindre sprøytemiddel", "kan spre seg i naturen"], ["mer mat på samme jord", "få selskaper kan få makt"], ["kan gi sunnere mat", "vi vet ikke alt på lang sikt"]]);
+lag({
+  id: "nf10-genteknologi", kap: "Liv i utvikling", navn: "Genteknologi: kan vi, og bør vi?", ikon: "✂️", om: "Hvordan gener klippes, limes og leses, og hvorfor folk er uenige om bruken.",
+  forklar: () => [
+    { t: "Diabetes type 1 var en dødsdom til 1922. Insulinet som reddet folk, ble hentet fra bukspyttkjertelen til griser og kuer. I dag lages det av **bakterier** som har fått det menneskelige genet for insulin. Hvordan får man en bakterie til å lage et menneskeprotein?" },
+    { t: "Følg stegene. Et **enzym** klipper plasmidet, genet for insulin limes inn, og bakterien leser oppskriften som sin egen. Det går fordi *alt liv bruker den samme genetiske koden*. Dette heter **genspleising**.", f: F.bilde("plasmid", { utforsk: true }) },
+    { t: "**CRISPR** er nyere og mer presist. Et stykke RNA er adressen, og proteinet Cas9 er saksa. Når DNA-et er kuttet, lager cellen det i stand igjen. Da kan et gen bli slått av, eller en ny bit kan settes inn.", f: F.bilde("crispr", { utforsk: true }) },
+    { t: "Mennesker har endret arvestoffet til planter og husdyr i 10 000 år gjennom **avl**. Forskjellen på metodene er *hvor nøyaktig* og *hvor fort* det skjer, og om det kan komme gener fra en helt annen art.", f: FIG.ttre() },
+    { t: "Vi kan også *lese* DNA uten å endre det. I **gelelektroforese** trekker strøm DNA-bitene gjennom en gelé. Korte biter går lengst. Mønsteret kan brukes til å sammenligne spor i en straffesak eller finne ut hvem som er i slekt.", f: F.bilde("gel", { utforsk: true }) },
+    { t: "Hvor langt har det kommet? I 2023 ble den første behandlingen med CRISPR godkjent, mot sigdcellesykdom. Stamceller tas ut, genene endres, og cellene settes inn igjen. Den er effektiv, men krever mye utstyr og kostet over 20 millioner kroner per pasient i USA (listepris 2023)." },
+    { t: "Det går et viktig skille mellom **kroppsceller** og **kjønnsceller**. Endres blodceller, gjelder det bare pasienten. Endres et befruktet egg, går endringen videre til alle etterkommere. Å la slike barn bli født er forbudt i Norge og i de fleste andre land." },
+    { t: "Mat er en annen diskusjon. Genmodifiserte planter kan gi større avlinger og mindre sprøytemiddel. Norsk lov krever at de også skal være *bærekraftige, nyttige for samfunnet og etisk forsvarlige*. EU vedtok i 2026 enklere regler for noen genredigerte planter. Om Norge skal ha de samme, er politikk.", f: FIG.tfor() },
+    { t: "**Husk:** Spør alltid: *Hva blir endret? Hos hvem? Går det i arv? Hvem tjener på det, og hvem tar risikoen?* «Genmodifisert» sier ikke om noe er farlig eller trygt. Hvert tilfelle må vurderes for seg, med fakta og verdier hver for seg." }
+  ],
+  B: `1 # genteknologi # metoder for å lese eller endre arvestoff
+2 # genspleising # å sette et gen inn i en annen organisme
+2 # CRISPR # verktøy som klipper DNA på et bestemt sted
+2 # plasmid # liten DNA-ring som finnes i bakterier
+3 # GMO # organisme der genene er endret med genteknologi
+3 # avl # å velge ut foreldre med ønskede egenskaper
+3 # gelelektroforese # å sortere DNA-biter etter størrelse med strøm
+4 # genterapi # å behandle sykdom ved å endre eller tilføre gener
+4 # føre var-prinsippet # å være forsiktig når følgene er usikre`,
+  P: `1 # Alt liv vi kjenner, bruker den samme genetiske koden # Bakterier har en helt annen genetisk kode enn mennesker
+2 # Mennesker har endret planter ved avl i tusenvis av år # Før genteknologien var alle matplanter uendret fra naturen
+3 # CRISPR ble først funnet i bakterier # CRISPR er en robot som forskerne bygde
+3 # Endringer i blodceller går ikke i arv # Alle genendringer går videre til barna
+4 # Hvert genmodifisert produkt må vurderes for seg # Alt som er genmodifisert, er farlig å spise
+4 # Korte DNA-biter går lengst i gelen # Lange DNA-biter går lengst i gelen fordi de er tyngre
+5 # Naturvitenskap kan si hva som er mulig, og politikken bestemmer hva som er lov # Naturvitenskapen avgjør alene hva samfunnet skal tillate`,
+  K: `2 # Slik får bakterier til å lage insulin. # Forskerne finner genet for insulin|Et enzym klipper opp plasmidet|Genet limes inn i plasmidet|Bakterien tar opp plasmidet|Bakteriene formerer seg og lager insulin # Så renses insulinet fra bakteriene.
+3 # Slik virker CRISPR. # Forskerne lager et RNA som passer til målet|Cas9 følger RNA-et til riktig sted|Cas9 klipper DNA-et|Cellen reparerer kuttet|Genet er slått av eller endret # Celler reparerer DNA hele tiden. CRISPR utnytter det.
+4 # Slik kan en behandling prøves ut trygt. # forsøk på celler i laboratoriet|forsøk på dyr|en liten gruppe friske eller syke frivillige|en stor gruppe med kontrollgruppe|godkjenning og oppfølging # Hvert steg må gå bra før neste begynner.`,
+  Y: `2 # I dag lages insulin av [bakterier|griser|planter] som har fått et [menneskelig|syntetisk plastisk|dyrisk] gen. # Samme kode gir samme protein.
+3 # Endrer vi gener i en [kjønnscelle|hudcelle], kan endringen gå i [arv|glemmeboka]. Endrer vi en [blodcelle|eggcelle], gjelder det bare personen. # Derfor er reglene strengere for kjønnsceller.
+4 # Når følgene er [usikre|kjente|små], sier føre var-prinsippet at vi skal være [forsiktige|raske|likegyldige]. # Men å vente har også en kostnad.`,
+  S: [
+    { n: [1, 4], sp: "Er dette avl eller genteknologi?", k: ["Avl", "Genteknologi"], t: `0 # Bonden velger de kuene som gir mest melk
+0 # Hundeoppdretteren velger foreldre med rolig lynne
+0 # Såkorn tas fra de sterkeste plantene
+0 # Man krysser to eplesorter
+1 # Et gen fra en bakterie settes inn i mais
+1 # Cas9 klipper et gen i en salatplante
+1 # Bakterier får genet for insulin
+1 # Et gen slås av i en fisk så den blir steril`, hint: "Velger man foreldre, eller endrer man på DNA-et selv?" },
+    { n: [3, 5], sp: "Er dette et argument **for** eller **mot** å tillate en genredigert potet som tåler tørråte?", k: ["For", "Mot"], t: `0 # Bonden kan sprøyte mye mindre
+0 # Mindre av avlingen går tapt
+0 # Tørråte gir store tap av poteter hvert år
+0 # Genet finnes naturlig i ville poteter
+1 # Vi vet ikke alt om følgene på lang sikt
+1 # Få selskaper kan komme til å eie såfrøene
+1 # Kunder som ikke vil ha den, kan få vansker med å velge
+1 # Tørråten kan utvikle motstand etter en tid`, hint: "Hvem får en fordel, og hvem får en ulempe?" },
+    { n: [3, 5], sp: "Går endringen i **arv** til barna?", k: ["Går i arv", "Går ikke i arv"], t: `0 # en endring i et befruktet egg
+0 # en endring i alle sædcellene
+0 # en genredigert potetplante som brukes til frø # Poteten formeres som regel med knoller, men frøet bærer endringen.
+0 # en gammel mutasjon i en eggcelle
+1 # en endring i blodceller hos en pasient
+1 # en endring i en leversvulst
+1 # solskadet DNA i huden
+1 # genredigerte immunceller mot kreft`, hint: "Er det en kjønnscelle eller en kroppscelle?" }
+  ],
+  I: [{ b: "crispr", n: [1, 5], sp: "Hva er markert på tegningen?", d: `1 # cas9 # Cas9 # er proteinet som klipper
+2 # guide # guide-RNA-et # finner stedet der det skal klippes
+1 # kutt # kuttet # er stedet der DNA-et er delt
+3 # av # genet som er slått av # er resultatet når cellen reparerer unøyaktig
+3 # ny # den nye biten # er satt inn der kuttet var` },
+    { b: "plasmid", n: [1, 5], sp: "Hva er markert på tegningen?", d: `1 # plasmid # plasmidet # er en liten DNA-ring fra en bakterie
+1 # bakterie # bakterien # leser genet og formerer seg fort
+3 # saks # restriksjonsenzymet # klipper DNA-et på et bestemt sted
+3 # gen # genet for insulin # kommer fra et menneske
+4 # ender # de klebrige endene # gjør at bitene passer sammen
+1 # insulin # insulinet # er proteinet bakterien har laget` }],
+  Q: `1 # Hva lager bakteriene som har fått genet for insulin? # insulin # antibiotika|blod|enzymer til vaskepulver # Oppskriften kommer fra oss, men bakterien leser den. # Hva står genet for? # tplasmid
+1 # Hva er **insulin**? # et hormon som senker blodsukkeret # et sukker som gir energi|en bakterie i tarmen|en type DNA # Mennesker med diabetes type 1 må få det tilført hver dag. # Hva trenger folk med diabetes type 1?
+1 # Hva gjør en genforsker som bruker **CRISPR**? # klipper i DNA på et valgt sted # teller cellene i en blodprøve|ser på bakterier uten mikroskop|måler hvor fort planter vokser # Verktøyet er oppkalt etter noe forskerne fant hos bakterier. # Hva er den lille saksa til?
+1 # Hvor kom insulin til medisin fra **før** genteknologien? # fra bukspyttkjertelen til griser og kuer # fra røttene til planter|fra blodet til friske mennesker|fra bakterier i jorda # I dag lager bakterier det menneskelige insulinet, og det trengs ikke dyr. # Tenk på første steg i forklaringen.
+1 # Hvorfor kan en bakterie lese et menneskegen? # Den genetiske koden er den samme # Bakterier er et slags menneske|Genet blir oversatt til norsk|Bakterien får tilført energi # Nesten alt liv bruker de samme kodonene. # Hva er likt i alt liv?
+2 # Hva gjør enzymet Cas9? # klipper DNA-et # limer sammen DNA-et|lager strøm|kopierer cellen # RNA-et viser vei, Cas9 klipper, og cellen reparerer. # Se på fargen på delen. # tcrispr
+2 # Hva er **avl**? # å velge hvilke foreldre som skal få avkom # å klippe et gen ut av DNA-et|å kopiere en celle i laboratoriet|å gi planter mer næring # Avl har gitt oss alt fra dagens hunder til hvete med store aks. # Hvem får barn med hvem?
+2 # Hvem er det **B** på gelen kan være? # den som la igjen sporet # en slektning til C|ingen av de tre|en bakterie # Båndene til B ligger på samme høyde som sporet. # Sammenlign høyden på alle båndene. # tgel
+3 # Hvorfor er det strengere regler for endringer i kjønnsceller? # Endringen går videre til etterkommerne # Kjønnsceller er dyrere å endre|Slike celler har ikke DNA|Kjønnsceller overlever ikke klipping # De som blir født, har ikke fått si hva de mener. Feil kan ikke rettes. # Hvem blir berørt? Bare pasienten?
+3 # Forskere lager steril laks. Hva kan de oppnå? # at rømt laks ikke krysses med villaks # at laksen vokser uten mat|at laksen ikke kan få sykdommer|at ingen kan spise den # Rømt oppdrettslaks kan forandre genene til villaksen. Steril fisk kan ikke formere seg. # Hva skjer hvis en rømt fisk ikke kan få avkom?
+3 # Hva er **ikke** et naturfaglig spørsmål? # Bør foreldre få velge øyefarge på barnet? # Hvilke celler har mest DNA?|Hvor presist er kuttet?|Overføres endringen til avkommet? # Fakta kan forklare hva som er mulig, men ikke hva vi skal tillate. # Kan svaret måles?
+4 # En studie viser at 95 % av kuttene ble på riktig sted. Hvorfor kan de resterende 5 % være viktige? # Kutt på feil sted kan ødelegge andre gener # De viser at metoden er umulig|De gjør at pasienten får flere gener|De gjør pasienten smittsom # Slike feil kalles «off-target». Leger må vite hvor de havner før metoden brukes. # Hva kan skje når det klippes i et annet gen?
+4 # Et selskap har patent på en genmodifisert maissort. Hvilken følge kan det få? # Bønder kan bli avhengige av å kjøpe frø hvert år # Maisen blir farlig å spise|Maisen kan ikke vokse i jord|Ingen kan forske på mais lenger # Noen land godtar det, andre ikke. Spørsmålet handler om eierskap og ikke om biologi. # Hvem eier frøet?
+4 # Hvorfor kan man ikke si at «genmodifisert mat er farlig» i én setning? # Hvert produkt er ulikt og må vurderes for seg # Alle er enige om at den er trygg|Genmodifisert mat er bare for dyr|Naturlig mat er aldri farlig # Det er ulikt hvilke gener som er endret og hvordan planten brukes. Myndighetene vurderer hvert enkelt. # Er alle endringer like?
+4 # Hva er den mest **presise** beskrivelsen av CRISPR-behandling i dag? # Metoden er lovende, men dyr og lite brukt # Metoden har kurert alle arvelige sykdommer|Metoden er farlig fordi den er ny|Metoden virker ikke på mennesker # I 2020-årene er noen få sykdommer behandlet slik, med mye oppfølging. # Hvilket utsagn lover ikke for mye?
+5 # To land vurderer samme genredigerte plante. Det ene tillater den, det andre ikke, enda begge er enige om risikotallene. Hva er grunnen? # De har ulike regler for hvor forsiktig man skal være # En av dem har regnet helt feil med risikotallene i saken|Den ene bruker biologi, den andre ikke|Planten endrer seg når den passerer grensa # Uenigheten ligger i hva man vektlegger, ikke i tallene. Det er en politisk avgjørelse. # Er tallene like? Hva er da ulikt?
+5 # Et gen gjør at 1 av 10 000 får en alvorlig sykdom. En test oppdager bærere, men gir iblant feil svar. Hva er **viktig** å tenke på før alle testes? # hvor mange som får feil svar, og hva de gjør med det # om testen er oppfunnet i Norge av kjente forskere|at alle som tester positivt, helt sikkert er syke|om testen kan gjøres på kort tid # Med få syke kan de falske positive bli flere enn de ekte. Folk har også rett til ikke å vite. # Hvor mange av svarene er riktige når sykdommen er sjelden?`,
+  X: [
+    [1.7, 2, 5, (r, n) => { const L = [150, 200, 250, 300, 350, 400, 500, 600, 700, 800, 900, 1000], tre = () => r.trekk(L, 3).sort((a, b) => b - a); if (n < 4) { const sp = tre(), alle = [sp, ...Array.from({ length: 2 }, tre)], bl = r.bland([0, 1, 2]), nv = ["A", "B", "C"], svar = nv[bl.indexOf(0)]; if (alle.slice(1).some(x => x.join() === sp.join())) return { type: "valg", sp: "Hvilke DNA-biter går **lengst** i gelen?", svar: "de korteste", feil: ["de lengste", "de med mest guanin", "alle går like langt"], losning: ["Korte biter møter mindre motstand i geleen og kommer lengre."], hint: "Hvem kommer lettest gjennom?" }; return { type: "valg", sp: "Politiet sammenligner et spor med tre personer. Hvem kan ha lagt igjen sporet?", fig: F.gel({ spor: [sp, ...bl.map(i => alle[i])], navn: ["spor", ...nv], stige: -1 }), svar, feil: [...nv.filter(x => x !== svar), "ingen av dem"], losning: [`Alle båndene til ${svar} ligger på samme sted som i sporet. Et samsvar er sterkt, men er ikke alene et bevis for at personen har gjort noe galt.`], hint: "Sammenlign høyden på alle båndene." }; } const mor = r.trekk(L, 4).sort((a, b) => b - a), rest = r.trekk(L.filter(x => !mor.includes(x)), 6), far1 = rest.slice(0, 4), far2 = [...rest.slice(4, 6), ...r.trekk(mor, 2)], fikk = r.trekk(mor, 2), fra = r.trekk(far1, 2), barn = [...new Set([...fikk, ...fra])], s = r.sjanse(.5) ? "A" : "B", srt = a => [...a].sort((x, y) => y - x); return { type: "valg", sp: "Et barn får halvparten av båndene fra mor og halvparten fra far. Hvem av A og B kan være far?", fig: F.gel({ spor: [srt(mor), srt(barn), srt(s === "A" ? far1 : far2), srt(s === "A" ? far2 : far1)], navn: ["mor", "barn", "A", "B"], stige: -1 }), svar: s, feil: [s === "A" ? "B" : "A", "begge", "ingen av dem"], losning: [`Finn først båndene barnet har fra mor. De to som er igjen, må komme fra far. Bare ${s} har begge.`], hint: "Stryk ut barnets bånd som også mor har." }; }],
+    [1, 3, 5, (r, n) => { const k = r.av([5, 6, 8, 10, 12]), s = r.av([1, 2, 10]), sv = s * 2 ** k; return rt({ sp: `PCR er en metode som dobler antall DNA-biter for hver runde. Du starter med **${s}** ${s === 1 ? "bit" : "biter"}.\n\nHvor mange er det etter **${k} runder**?`, svar: sv, tol: sv * .001, l: [`${s}\\cdot2^{${k}}=${tall(sv)}`], t: "For hver runde blir det dobbelt så mange.", etter: "Slik kan et bitte lite spor bli nok til å undersøkes. En forurensning blir også kopiert.", hint: "Gang med 2 så mange ganger som det er runder." }); }]
+  ],
+  rask: `Hva klipper Cas9? # DNA # proteiner|celler|fett
+Hva heter bakteriens lille DNA-ring? # plasmid # kjerne|ribosom|flagell
+Hva slags celler gir endringer videre til barn? # kjønnsceller # blodceller|nerveceller|muskelceller
+Hvem lager insulinet i medisinen i dag? # bakterier # griser|kyr|planter`
+});
+
+/* ============================== BIOLOGISK MANGFOLD ============================== */
+const RODL = [["kritisk truet", 289], ["sterkt truet", 959], ["sårbar", 1504]];
+FIG.mrod = () => F.soyler([["kritisk", 289], ["sterkt", 959], ["sårbar", 1504]], { over: true });
+FIG.mart = () => F.bilde("artsdanning", { navn: true });
+FIG.mtre = () => F.bilde("artstre", { navn: true });
+FIG.menger = () => F.tabell([["Art", "Eng A", "Eng B"], ["prestekrage", "10", "37"], ["blåklokke", "10", "1"], ["tiriltunge", "10", "1"], ["rødkløver", "10", "1"]]);
+FIG.mflaske = () => F.flyt(["stor bestand, mange genutgaver", "katastrofe", "få overlever, få genutgaver", "ny, stor bestand med lite variasjon"]);
+lag({
+  id: "nf10-mangfold", kap: "Liv i utvikling", navn: "Arter blir til og blir borte", ikon: "🦊", om: "Hvordan mangfoldet har oppstått, hvorfor det trengs, og hva som truer det.",
+  forklar: () => [
+    { t: "Rundt år 2000 var det bare noen titalls voksne fjellrever igjen i Norge og Sverige. Så begynte forskere å avle rever og sette dem ut. I 2021 ble fjellreven flyttet fra *kritisk* til *sterkt truet* på rødlista. Hvorfor bruke så mye arbeid på én art, og hvordan blir det arter i det hele tatt?" },
+    { t: "En **art** er vanligvis dyr eller planter som kan få fruktbart avkom med hverandre. Nye arter blir til når en bestand blir delt. Følg stegene. Hver gruppe får sine egne mutasjoner, og ulike forhold gir **ulikt utvalg**.", f: F.bilde("artsdanning", { utforsk: true }) },
+    { t: "Alt liv er i slekt. Derfor kan artene ordnes i et tre med **felles stamfedre**. Jo likere DNA-et er, jo kortere tid er det siden de skilte lag. Slektstrær bygd på DNA og på skjelett stemmer oftest godt overens. Det er et av de sterkeste bevisene for evolusjon.", f: F.bilde("artstre", { utforsk: true }) },
+    { t: "Mangfold har tre nivåer: **genetisk variasjon** i en art, **antall arter**, og **ulike økosystemer**. Når nesten alle dør i en katastrofe, blir det få genutgaver igjen, selv om bestanden vokser etterpå. Det kalles en **flaskehals** og gjør arten sårbar.", f: FIG.mflaske() },
+    { t: "Variasjon er forsikring. På 1840-tallet dyrket Irland mest av én potetsort. Da tørråten kom, fantes det ikke planter som tålte den. Nesten hele avlingen råtnet, og rundt én million mennesker døde. Politikk og fattigdom gjorde sulten enda verre, men *lik genetikk* var en del av årsaken." },
+    { t: "Hva trenger vi mangfoldet til? Insekter bestøver, bakterier og planter renser vann og jord, skog demper flom, og mange medisiner kommer fra planter og sopp. I tillegg mener mange at arter har **egenverdi**, uansett nytte. Det er en verdi og ikke noe som kan måles." },
+    { t: "Hva truer artene? I Norge er **arealendringer** den største trusselen og påvirker omtrent 9 av 10 truede arter. Trykk på tegningen og se hva som skjer når et leveområde deles opp.", f: F.bilde("rodliste", { utforsk: true }) },
+    { t: "Rødlista fra 2021 vurderte 23 405 arter. 2 752 av dem er truet. Hvor stor del er det?", f: F.steg([["289+959+1504=2752", "kritisk, sterkt og sårbar"], ["\\frac{2752}{23\\,405}\\cdot100\\,\\%\\approx12\\,\\%", "omtrent hver åttende art"]]) },
+    { t: "**Husk:** Isolasjon + mutasjoner + utvalg kan gi nye arter over lang tid. Dør en art ut, kommer den ikke tilbake. Genetisk variasjon gir bedre odds når miljøet endrer seg. Tapet i dag går mye raskere enn det som er vanlig i naturen, og hovedårsaken er oss." }
+  ],
+  B: `1 # biologisk mangfold # variasjon i gener, arter og økosystemer
+1 # art # grupper som får fruktbart avkom med hverandre
+2 # rødlista # oversikt over arter som kan bli borte
+2 # genetisk variasjon # at individene i en art har ulike genutgaver
+3 # flaskehals # at nesten alle dør, og få genutgaver blir igjen
+3 # artsdanning # at én art blir til to
+3 # fragmentering # at et leveområde deles opp i små biter
+3 # pollinering # at pollen flyttes mellom blomster
+4 # endemisk # en art som bare finnes ett sted
+4 # egenverdi # at noe er verdt noe uansett om vi har nytte av det`,
+  P: `1 # Når en art er helt borte, kommer den ikke tilbake # Arter som er borte, blir snart til igjen av seg selv
+2 # Genetisk variasjon gjør en bestand bedre rustet mot sykdom # Alle individer bør være like for at bestanden skal overleve
+3 # Mennesker og sjimpanser har felles stamfar # Mennesker stammer fra sjimpansene som lever i dag
+3 # Det er arealendringer som truer flest arter i Norge # Det er jakt som truer flest arter i Norge
+4 # Arter kan dø ut uten at vi oppdager det # Vi har oversikt over alle arter på jorda
+4 # Arter har alltid dødd ut, men det går mye raskere nå # Det er helt nytt at arter dør ut
+5 # Rødlista viser risiko for å dø ut # Rødlista bestemmer hvilke arter som er verdt å ta vare på`,
+  K: `2 # Slik kan én art bli til to. Sett i rekkefølge. # én bestand|et hinder skiller dem|ulike mutasjoner og forhold|store forskjeller etter lang tid|de kan ikke få fruktbart avkom # Hinderet kan være hav, fjell, en vei eller bare avstand.
+3 # Sorter trusselkategoriene fra minst til mest alvorlig. # livskraftig|nær truet|sårbar|sterkt truet|kritisk truet # «Truet» er de tre siste sammen.
+4 # Slik kan en liten bestand havne i en ond sirkel. # få individer igjen|nære slektninger får avkom|mer sykdom og færre unger|enda færre individer # Derfor flytter forskere iblant dyr mellom bestander for å tilføre nye gener.`,
+  Y: `2 # Når en bestand blir delt av et fjell, blir det ulike [mutasjoner|egenskaper som velges fritt] på hver side, og [utvalget|fargen|navnet] kan bli forskjellig. # Over lang tid kan de bli to arter.
+3 # Færre genutgaver gir [mindre|mer] variasjon, og det gjør bestanden [mer sårbar|mer robust|udødelig]. # Slik er det etter en flaskehals.
+4 # At insekter bestøver planter, er en [nytte|egenverdi] for oss. At noen mener at isbjørnen har rett til å leve, er en [egenverdi|nytte]. # Begge argumentene kan brukes for å ta vare på naturen.`,
+  S: [
+    { n: [1, 3], sp: "Hva slags mangfold er dette?", k: ["Gener", "Arter", "Økosystemer"], t: `0 # ulik motstand mot sykdom hos villaks
+0 # pels i ulike farger hos rødrev
+0 # epletrær av samme art med forskjellige egenskaper
+1 # 25 fugleslag i samme skog
+1 # antall insekter av ulik art i enga
+1 # tolv forskjellige planter på en kvadratmeter
+2 # myr, løvskog og strand i samme kommune
+2 # fjell og fjord langs samme vei
+2 # tundra, regnskog og korallrev på jorda`, hint: "Sammenlignes individer, arter eller hele områder?" },
+    { n: [2, 5], sp: "Hvilken trussel er dette et eksempel på?", k: ["Arealendring", "Fremmed art", "Forurensning"], t: `0 # en myr blir fylt igjen til hytter
+0 # en vei deler et reinbeite
+0 # gammel skog blir hogd ned
+0 # en havn bygges der det var ålegress
+1 # stillehavsøsters tar plassen i fjæra
+1 # hagelupin sprer seg langs veikanten
+1 # kongekrabbe spiser bunndyr i nord
+2 # næring renner ut i en innsjø
+2 # plast og giftstoffer havner i sjøfugl
+2 # sur nedbør når et vassdrag`, hint: "Forsvinner plassen, kommer det en ny art eller slippes det ut noe?" }
+  ],
+  I: [{ b: "artstre", n: [1, 4], sp: "Hva er markert på tegningen?", d: `1 # naalevende # artene i dag # er ytterst på greinene
+2 # grein # greina # viser en utviklingslinje over tid
+2 # stamfar # den felles stamfaren # er der to grener møtes
+3 # bein # utviklingen av fire bein # deles av alle artene videre på denne greina
+3 # fjaer # utviklingen av fjær # skjedde bare på greina som fører til fuglene` },
+    { b: "artsdanning", n: [2, 5], sp: "Hva er markert på tegningen?", d: `2 # en # den opprinnelige bestanden # utveksler gener fritt med hverandre
+2 # skille # havet som skiller dem # hindrer at de får unger sammen
+3 # ulike # de ulike forholdene # gir ulikt naturlig utvalg
+3 # to # de to nye artene # kan ikke lenger få fruktbart avkom sammen` },
+    { b: "rodliste", n: [2, 4], sp: "Hva er markert på tegningen?", d: `2 # for # området før utbyggingen # henger sammen og har plass til mange
+2 # etter # området etter utbyggingen # er delt i små biter
+3 # livskraftig # de livskraftige artene # har så store bestander at det ikke er fare
+3 # truet # de truede artene # er kritisk, sterkt truet eller sårbare
+3 # re # den utdødde arten # finnes ikke lenger i Norge` }],
+  Q: `1 # Hva betyr at en art er **kritisk truet**? # Den har svært stor risiko for å dø ut # Den er svært farlig for mennesker og husdyr|Den er allerede borte|Den finnes i alle land # Det er den mest alvorlige kategorien for arter som fortsatt lever her. # Hvor stor er sjansen for at den blir borte?
+1 # Hvilken trussel påvirker flest truede arter i Norge? # arealendringer # jakt|sykdom|plast # Omtrent 9 av 10 truede arter påvirkes av at leveområdet endres (Artsdatabanken 2021). # Hva skjer der de bor?
+2 # Hvilket spørsmål må du stille for å vite om to dyr er samme art? # Kan de få fruktbart avkom sammen? # Har de lik farge på pelsen?|Bor de i samme land?|Spiser de den samme maten? # Regelen har unntak, men den er vanlig. En hest og et esel får muldyr, som nesten alltid er sterile. # Hva må avkommet klare?
+2 # Hvilken eng har størst mangfold? # A # B|de er like|umulig å vite # Begge har fire arter og omtrent like mange planter, men i B er nesten alle prestekrager. I A er de jevnt fordelt. # Er det nok å telle arter? # menger
+2 # Hvor er den **felles stamfaren** i et slektstre? # der to greiner møtes # ytterst på greinene|midt på ei grein uten forgrening|under jorda # Deretter går de hver sin vei. # Hvor begynner forgreningen? # mtre
+3 # Hvorfor er det risikabelt å dyrke bare **én** sort av en plante? # En sykdom kan ta alle på én gang # Plantene vokser for sakte|Sorten bruker opp alt vannet|Plantene endrer sort av seg selv # Like planter har like svakheter. Slik gikk det med potetene i Irland på 1840-tallet. # Hva skjer hvis en sykdom treffer?
+3 # Mennesket og sjimpansen har over 98 % likt DNA. Hva betyr det? # De har en felles stamfar noen millioner år tilbake # Sjimpanser er på vei til å bli mennesker|Vi stammer fra en sjimpanse i dagens Afrika|Likheten er tilfeldig # Stamfaren var verken sjimpanse eller menneske. De skilte lag for rundt 6–7 millioner år siden. # Hvem er i slekt med hvem?
+3 # Hva er den **viktigste** grunnen til å koble sammen små biter av skog med trær langs veien? # Dyrene kan møtes, og gener kan flyte # Det blir penere å kjøre langs veien om sommeren|Da kan skogen vokse raskere|Dyrene får mindre plass # Små isolerte bestander får mindre variasjon og blir lettere borte. # Hva mangler i en isolert bit?
+4 # Fjellreven ble satt ut fra avlsstasjon. Hvorfor bør dyrene komme fra **ulike** foreldre? # Da blir det mer genetisk variasjon # Da blir revene tammere|Da får de tykkere pels|Da slipper de å jakte selv # Få foreldre gir en ny flaskehals. # Hva er faren når alle er i nær slekt?
+4 # Hva ville skjedd med maten vår hvis alle insekter forsvant? # Mye frukt ville blitt sjelden, men ikke hvete # All mat ville forsvunnet i løpet av én eneste dag|Bare kjøttet ville blitt borte|Ingenting ville endret seg # Mange frukter og nøtter trenger bestøvning. Korn bestøves av vinden. # Hvilke planter trenger insekter?
+4 # Rødlista fra 2021 har flere truede arter enn den fra 2015. Hvorfor kan man ikke bare si at naturen er blitt så mye verre? # Flere arter kan være vurdert, og kunnskapen har økt # Rødlista er bare en liste over farlige dyr|Artene har byttet navn siden sist|Tallene er ikke basert på målinger # Forskerne må skille mellom endringer i naturen og i kunnskapen. # Hva annet kan ha endret seg?
+5 # En fuglebestand vokser igjen fra 10 til 1 000 individer. Hvorfor er forskerne fortsatt urolige? # Den genetiske variasjonen er fortsatt lav # Fuglene er blitt for mange|Mutasjoner gir alle arter variasjon med en gang|Fuglene har blitt en ny art # Tallet på dyr kommer raskt tilbake, men nye genutgaver oppstår sakte. # Kommer variasjonen tilbake like fort som antallet?
+5 # «Ulven er en truet art og må vernes.» Hvilken del er **fakta**, og hvilken er **verdi**? # Truet er fakta, at den må vernes er en verdi # Begge deler er fakta|Begge deler er verdier|Må vernes er fakta, truet er en verdi # Tallene kan måles. Hva vi skal gjøre med dem, må avgjøres politisk, og folk er uenige. # Hvilken del kan undersøkes?`,
+  X: [
+    [1.8, 2, 5, (r, n) => { if (n < 4) { const l = r.av([["insektene", 1300, r.hel(120, 380)], ["karplantene", 1200, r.hel(150, 320)], ["fuglene", 250, r.hel(40, 90)], ["soppene", 3600, r.hel(250, 500)]]), p = rund(l[2] / l[1] * 100, 0); return rt({ sp: `Tenkt eksempel: I et område er **${tall(l[2])}** av **${tall(l[1])}** arter av ${l[0]} truet.\n\nHvor mange prosent er det? Rund av til nærmeste hele prosent.`, svar: p, enhet: "%", tol: .6, l: [`\\frac{${l[2]}}{${tall(l[1])}}\\cdot100\\,\\%\\approx${p}\\,\\%`], t: "Del de truede på alle som er vurdert.", hint: "Del delen på helheten." }); } const M = r.hel(3, 12) * 10, C = r.hel(3, 12) * 10, R = r.hel(2, Math.min(M, C) / 5 | 0 || 2), N = M * C / R; if (N % 1 || N < Math.max(M, C)) { const N2 = 20 * M; return rt({ sp: `Forskere merker **${M}** rever og slipper dem. Senere fanger de 20 rever, og **1** av dem er merket.\n\nOmtrent hvor mange rever er det i området?`, svar: N2, l: [`\\frac{1}{20}=\\frac{${M}}{N}`, `N=20\\cdot${M}=${tall(N2)}`], t: "Andelen merkede i fangsten er omtrent lik andelen merkede i hele området.", hint: "Hvor stor del av fangsten var merket?" }); } return rt({ sp: `Forskere merker **${M}** rever og slipper dem. En måned senere fanger de **${C}** rever, og **${R}** av dem er merket.\n\nOmtrent hvor mange rever er det i området?`, svar: N, l: [`\\frac{${R}}{${C}}=\\frac{${M}}{N}`, `N=\\frac{${M}\\cdot${C}}{${R}}=${tall(N)}`], t: "Andelen merkede i fangsten er omtrent lik andelen merkede i hele bestanden.", etter: "Det er et anslag. Merkene må ikke falle av, og dyrene må blande seg godt.", hint: "Merkede i fangsten delt på fangsten er lik merkede delt på bestanden." }); }],
+    [1.2, 2, 5, dataQ([{ n: [2, 5], hva: "Antall arter på den norske rødlista fra 2021, etter kategori (Artsdatabanken).", x: ["Kategori", ""], y: ["Antall", ""], xs: ["kritisk truet", "sterkt truet", "sårbar", "nær truet"], ys: [289, 959, 1504, 1279], vis: "tabell", regn: false, q: `2 # Hvilken kategori har flest arter? # sårbar # kritisk truet|sterkt truet|nær truet # 1 504 er det høyeste tallet. # Finn den største.
+3 # Hvor mange er **truet** til sammen? # 2 752 # 4 031|1 248|3 742 # Kritisk, sterkt truet og sårbar regnes som truet: $289+959+1504=2752$. Nær truet er ikke med. # Hvilke tre kategorier regnes som truet?
+4 # Omtrent hvor mange ganger flere er sårbare enn kritisk truet? # 5 ganger # 2 ganger|10 ganger|3 ganger # $1504:289\\approx5,2$. # Del de to tallene.
+5 # Hva kan du **ikke** lese av tallene? # hvilken art som er viktigst for økosystemet # hvilken kategori det er flest av|om det er flere sårbare enn nær truet|om listen har over 1 000 arter # Tallene viser risiko og ikke hvor viktig hver art er. # Måler tabellen betydning?` },
+      { n: [2, 5], hva: "Folk sluttet å slå ei eng, og den grodde igjen. En klasse teller artene (tenkt eksempel).", x: ["År etter", ""], y: ["Antall arter", ""], xs: [0, 2, 5, 10, 20], ys: [28, 26, 21, 15, 9], q: `2 # Hva skjedde med mangfoldet da enga grodde igjen? # Det gikk ned # Det gikk opp|Det var likt|Det gikk opp og så ned # Fra 28 til 9 arter på 20 år. # Se på retningen.
+3 # Hvor mange arter forsvant per år i snitt? # nesten én # nesten fem|nesten to|nesten ti # $(28-9):20=0,95$. # Del nedgangen på antall år.
+4 # Hvorfor blir det færre arter når enga gror igjen? # Høyt gress og busker tar lyset # Det blir for mye sol på bakken|Insektene spiser alle frøene|Jorda blir for tørr til busker # Lave planter som trenger mye lys, taper når de store tar over. # Hva trenger en liten blomst?
+5 # Hva må klassen vite før de sier at slåtten er årsaken? # hvordan det gikk i ei lik eng som fortsatt ble slått # hva enga het før i tida|om tallet i starten er høyere enn 20|om elevene var like gamle hver gang de telte # Uten en kontroll kan endringen skyldes vær, beite eller noe annet. # Hva trenger de å sammenligne med?` }])]
+  ],
+  rask: `Hva truer flest arter i Norge? # arealendringer # jakt|klima|plast
+Hva betyr «utdødd»? # helt borte # truet|sjelden|liten
+Hvor mange truede arter i 2021 (Norge)? # 2 752 # 289|10 000|50
+Kategorien rett før «kritisk truet»? # sterkt truet # sårbar|nær truet|livskraftig`
 });
 }

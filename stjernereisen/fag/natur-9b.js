@@ -1170,7 +1170,7 @@ const modQ = (r, n) => { const am = r.sjanse(.5), f = r.hel(1, 5), a = r.hel(6, 
 lag({
   id: "nf9-sender", kap: "Bølger og signaler", navn: "Sender og mottaker", ikon: "📡", om: "Hvordan stemmen din blir til tall, bølger og stemme igjen.",
   forklar: () => [
-    { t: "Du sender «hei» til en venn. Et øyeblikk senere står det på en annen skjerm. Ingen ledning går mellom dere. Hva var det egentlig som fløy gjennom lufta? Ikke bokstaver, men **radiobølger** med nuller og enere." },
+    { t: "Du sender «hei» til en venn. Et øyeblikk senere står det på en annen skjerm. Telefonen din har ingen ledning. Hva var det egentlig som fløy gjennom lufta? Ikke bokstaver, men **radiobølger** med nuller og enere." },
     { t: "Alle systemer for kommunikasjon er bygget likt. **Senderen** gjør informasjon om til et signal. Signalet går gjennom luft, kabel eller tomt rom. **Mottakeren** gjør det tilbake. Begge må bruke den samme **koden**.", f: FIG.d9kj() },
     { t: "Her er en vanlig radio. Mikrofonen gjør lyd om til elektriske svingninger, senderen lager radiobølger, og radioen gjør alt baklengs. Trykk på delene.", f: F.bilde("radio", { utforsk: true }) },
     { t: "En radiobølge uten innhold heter **bærebølge**. For å sende noe må vi forandre den i takt med signalet. Det kalles **modulasjon**. Ved AM endres høyden, ved FM endres frekvensen. Sammenlign.", f: F.sim("modulasjon") },

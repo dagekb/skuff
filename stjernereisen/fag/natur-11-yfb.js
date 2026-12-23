@@ -474,4 +474,498 @@ Får 100 J, gir 60 J nytte # 60 % # 40 %|160 %|6 %
 Bør gjøres før varmepumpe # tette og isolere # male|bytte gulv|kjøpe solceller
 Mest strøm i en bolig går til # romvarme # TV|lys|lading`
 });
+
+/* ============================== 6. ELEKTRISK ENERGI (elektro og datateknologi, teknologi- og industrifag) ============================== */
+// Strømnettet fra kraftverk til hus, med nummer 1 til 5. navn viser listen under, spor setter spørsmålstegn på en del
+const NETT = [["kraftverk", "Lager vekselstrøm med noen tusen volt."], ["transformator opp", "Hever spenningen, så strømmen i ledningen blir mindre."], ["høyspentledning", "Frakter energien langt. I hovedlinjene er spenningen 300 000 til 420 000 volt."], ["transformator ned", "Senker spenningen i flere steg, til den passer for hus og verksted."], ["hus og verksted", "Får 230 volt i stikkontakten, og ofte 400 volt til store maskiner."]];
+const nett = ({ navn = true, spor = -1 } = {}) => {
+  const x = [34, 100, 170, 240, 306], y = 74, S = 'stroke="#1d1a2f" stroke-width="2"', trafo = (a, s) => `<circle cx="${a - 8 * s}" cy="${y}" r="${s > 0 ? 13 : 18}" fill="none" stroke="#d9730d" stroke-width="3"/><circle cx="${a + 10 * s}" cy="${y}" r="${s > 0 ? 18 : 13}" fill="none" stroke="#2f6fd6" stroke-width="3"/>`;
+  let ut = F.linje(54, y, 80, y, { b: 3 }) + F.linje(126, y - 26, 214, y - 26, { b: 2.5 }) + F.linje(126, y - 26, 122, y - 10, { b: 2.5 }) + F.linje(214, y - 26, 218, y - 10, { b: 2.5 }) + F.linje(260, y, 288, y, { b: 3 });
+  ut += `<rect x="14" y="54" width="40" height="42" rx="3" fill="#cfd6e4" ${S}/><path d="M36 58l-10 18h8l-4 16 14-21h-9l5-13z" fill="#ffb21c" stroke="#1d1a2f" stroke-width="1.2"/>` + trafo(100, 1) + `<path d="M158 112L170 40L182 112M162 92H178M165 72H175M152 48H188" fill="none" stroke="#5b6480" stroke-width="3" stroke-linejoin="round"/>` + trafo(240, -1) + `<path d="M284 74L306 52L328 74V102H284Z" fill="#f3e3c8" ${S} stroke-linejoin="round"/><rect x="299" y="82" width="14" height="20" fill="#a8703c" ${S}/>`;
+  x.forEach((a, i) => { ut += `<circle cx="${a}" cy="18" r="11" fill="${i === spor ? "#ffd23f" : "#fff"}" stroke="#1d1a2f" stroke-width="1.5"/><text x="${a}" y="23" font-size="14" font-weight="800" text-anchor="middle" fill="#1d1a2f">${i === spor ? "?" : i + 1}</text>`; });
+  if (navn) NETT.forEach((v, i) => { ut += F.tx(i % 2 ? 182 : 12, 138 + (i >> 1) * 20, `${i + 1} ${v[0]}`, { s: 14, a: "start" }); });
+  return F.svg(340, navn ? 188 : 120, ut, { alt: "Strømnettet i fem deler, fra venstre til høyre" + (navn ? ": " + NETT.map(v => v[0]).join(", ") : ""), maks: 430 });
+};
+
+yf({
+  id: "effekt", kap: "Elektrisk energi", navn: "Effekt og energi", ikon: "⚡", om: "Elektro og datateknologi. Watt, kilowattimer, strømpris og energieffektive løsninger i bygg.",
+  tips: "Effekt er hvor fort energien brukes. Energi er effekt ganger tid.",
+  F: { app: () => F.tabell([["Apparat", "Effekt", "Tid per dag"], ["Varmtvannstank", "2 000 W", "4 h"], ["Kjøleskap", "100 W", "8 h (går av og på)"], ["LED-lys, hele huset", "60 W", "5 h"], ["Ruter", "10 W", "24 h"]]), last: () => F.soyler([["kl. 6", 2], ["kl. 8", 7], ["kl. 12", 3], ["kl. 17", 9], ["kl. 23", 2]], { over: true, enhet: "kW" }) },
+  forklar: () => [
+    { t: "To ord blandes ofte: **effekt** og **energi**. Tenk på en vannkran. Effekten er hvor mye som renner per sekund. Energien er hvor mye som har rent ut til slutt. En sterk stråle i kort tid kan gi like mye som en svak stråle lenge." },
+    { t: "**Effekt** (P) måles i **watt** (W). 1 W er 1 joule per sekund. Effekten er spenningen ganger strømmen. Spenningen (U) er det som dytter, og måles i volt. Strømmen (I) er hvor mye ladning som går, og måles i ampere.", f: F.steg([R`P=U\cdot I`, R`P=230\,\text{V}\cdot 10\,\text{A}`, R`P=2\,300\,\text{W}`]) },
+    { t: "**Elektrisk energi** (E) er effekt ganger tid. I bygg bruker vi **kilowattimer** (kWh): 1 kW i 1 time. Husk å gjøre watt om til kilowatt ved å dele på 1000.", f: F.steg([R`E=P\cdot t`, R`E=2\,\text{kW}\cdot 3\,\text{h}=6\,\text{kWh}`, R`1\,\text{kWh}=3\,600\,000\,\text{J}`]) },
+    { t: "Strømregningen har to slags kostnader. Du betaler for **energien** (kWh), og i **nettleien** er det ofte også et ledd for hvor høy **effekt** du bruker på det meste. Da kan det lønne seg å ikke lade bilen, dusje og steke samtidig.", f: F.soyler([["kl. 6", 2], ["kl. 8", 7], ["kl. 12", 3], ["kl. 17", 9], ["kl. 23", 2]], { over: true, enhet: "kW" }) },
+    { t: "I et bygg fordeles strømmen fra sikringsskapet. Trykk på delene. Måleren registrerer kilowattimene, og hver kurs har sin egen sikring. **Alt arbeid på faste installasjoner krever elektriker.** Det du kan gjøre selv, er for eksempel å bytte lyspære og sette på et støpsel riktig.", f: F.bilde("sikring", { utforsk: true }) },
+    { t: "**Energieffektive løsninger** gir samme nytte med mindre energi: LED, varmepumpe, motorer med turtallsstyring, og lys som slår seg av selv. Først ser du etter det som har **høy effekt og går lenge**. En ruter på 10 W som står på hele året, bruker faktisk omtrent 88 kWh.", f: F.tabell([["Før", "Etter", "Spart"], ["halogen 50 W", "LED 6 W", "88 %"], ["vifte på full fart", "behovsstyrt vifte", "ofte halvparten eller mer"], ["panelovn 1 000 W", "varmepumpe 350 W", "ca. 65 %"]]) },
+    { t: "En vifte er et godt eksempel på hvorfor **styring** lønner seg. Går den på halv fart, trenger den i teorien bare en åttedel av effekten. Derfor er en vifte som følger behovet, mye bedre enn en som står på fullt med et halvstengt spjeld." }
+  ],
+  Q: `
+1 # Hvilken enhet har **effekt**? # Watt # Volt ~ Det er spenning.|Ampere ~ Det er strøm.|Kilowattime ~ Det er energi. # Effekt er energi per tid: 1 W er 1 joule per sekund.
+1 # Hva måler strømmåleren i sikringsskapet? # Energi i kilowattimer # Motstanden i ledningene|Temperaturen i skapet|Farten på elektronene # Regningen bygger på hvor mange kilowattimer du har brukt.
+1 # Hvem skal montere en ny fast stikkontakt? # En elektriker fra et registrert firma # Den som eier huset ~ Det er ikke lov uten fagbrev og registrert firma.|En snekker|Den som selger kontakten # Feil på faste installasjoner kan gi støt og brann.
+12 # Hvilken formel gir elektrisk energi? # Effekt ganger tid # Spenning delt på tid|Strøm delt på effekt|Effekt delt på tid ~ Da blir svaret mindre jo lenger du bruker apparatet, og det stemmer ikke. # E = P · t. Dobbelt så lang tid gir dobbelt så mye energi.
+2 # Hvilket apparat i tabellen bruker mest energi per dag? # Varmtvannstanken # Kjøleskapet|LED-lyset|Ruteren # 2 kW i 4 timer er 8 kWh. De andre bruker under 1 kWh hver. # Gang effekten med tiden. # app
+2 # Når på dagen er effekten høyest i dette huset? # Klokka 17 # Klokka 8|Klokka 12|Klokka 23 # Da er det 9 kW. Mange lager middag, dusjer og lader bilen på samme tid. # Finn den høyeste søylen. # last
+2 # En bormaskin er merket 230 V og 750 W. Hva betyr 750 W? # Hvor mye energi den bruker per sekund ved full belastning # Hvor lenge den kan gå før motoren må få hvile | Hvor mye den veier med batteri | Hvor mange omdreininger den gjør # 750 W er 750 J hvert sekund.
+2 # Hvilke tiltak senker **effekttoppen** i et hus? # Lade bilen om natta|Styre varmtvannstanken til andre tider # Slå på alt samtidig|Bytte til lengre ledninger # Du bruker like mye energi, men sprer den ut i tid.
+23 # Hvorfor er LED mer energieffektivt enn halogen? # En større del av energien blir til lys # LED bruker høyere spenning|LED har lengre ledning|LED lager energi av varmen i rommet # Halogenpærer gir mest varme. LED gir samme lys med en brøkdel av effekten.
+3 # En vannkoker på 2 000 W bruker 3 minutter. En på 1 000 W bruker 6 minutter på det samme vannet. Hvilken bruker mest energi? # Omtrent like mye # Den på 2 000 W|Den på 1 000 W|Det går ikke an å si noe # 2 000 W i 180 s er 360 000 J, og 1 000 W i 360 s er det samme. Den langsomme mister litt mer varme på veien.
+3 # Hvorfor kan nettselskapet ta betalt for høy effekt? # Nettet må bygges stort nok til toppene # Strøm er tyngre når mange bruker den | Effekt sliter ut måleren i hvert enkelt hus | Høy effekt gjør strømmen skitten # Bruker alle mye samtidig, trengs det tykkere kabler og større transformatorer.
+3 # En vifte i et kontorbygg går på fullt hele døgnet. Hvilket tiltak sparer mest? # La den gå saktere når få er på jobb # Rengjøre utsiden av vifta | Bytte farge på luftventilene | Flytte vifta til et annet rom # Halv fart krever i teorien bare en åttedel av effekten. Behovsstyring med CO₂-føler er vanlig.
+3 # Hva er galt med setningen «Ovnen bruker 1 200 watt i timen»? # Watt er allerede energi per tid # Ovner bruker volt, og ikke watt | Det skulle stått 1 200 ampere i timen | Ingenting, det er en vanlig og riktig måte å si det på # Si «ovnen har en effekt på 1 200 W» eller «ovnen bruker 1,2 kWh på en time».
+34 # En kunde har ti halogenspotter på 50 W og vil bytte til LED på 6 W. Hvor mye synker effekten når alle lyser? # 440 W # 44 W ~ Det er for én pære.|500 W|60 W # 10 · (50 − 6) = 440 W. Dimmeren må også passe til LED, så spør elektrikeren.
+4 # En bedrift bruker 40 kW på dagtid og 15 kW om natta, da ingen er der. Hva bør undersøkes? # Hva som står på om natta # Hvorfor de bruker strøm på dagen | Om måleren er riktig malt | Hvor mange vinduer bygget har # 15 kW i 12 timer er 180 kWh hver natt. Ventilasjon, trykkluft og lys er vanlige syndere.
+4 # Hvorfor er en varmepumpe en energieffektiv løsning, selv om den bruker strøm? # Den gir flere kWh varme enn den bruker strøm # Den bruker ikke strøm når det er kaldt | Den lager strøm av varmen inne | Den har lavere spenning enn en panelovn # Resten av varmen hentes ute. Energien kommer altså fra to steder.
+4 # Hva er en ulempe med lys som slår seg av med bevegelsesføler? # Det kan slukke mens noen sitter helt i ro # Det bruker mer strøm enn vanlige lys hele tiden | Det kan bare brukes utendørs om sommeren | Det må skrus på med en vanlig bryter hver gang # Riktig plassering og lang nok tid løser det meste. Feil innstilling gjør at folk kobler det ut.
+45 # Et hus kan bruke 14 kW før hovedsikringen går. Komfyr 7 kW, varmtvann 2 kW og elbil 7 kW er på samtidig. Hva skjer trolig? # Hovedsikringen slår ut # Spenningen i huset dobles|Alt går som normalt|Bilen lader fortere # 7 + 2 + 7 = 16 kW. En ladeboks med lastbalansering senker ladingen når resten av huset trenger strøm.
+5 # To fryseskap har samme størrelse. A koster 4 000 kr og bruker 300 kWh i året. B koster 5 200 kr og bruker 180 kWh. Strømmen koster 1,50 kr per kWh. Etter hvor lang tid er B billigst? # Nesten 7 år # Nesten 2 år|Omtrent 12 år|Aldri # B sparer 120 kWh, altså 180 kr per år. 1 200 : 180 ≈ 6,7 år.
+5 # Du måler at en lader trekker 0,4 W uten at noe er koblet til. En kollega sier at dette er den viktigste energityven i huset. Hva svarer du? # 0,4 W hele året er bare 3,5 kWh # Du har rett, for alt som står på, bruker like mye | Laderen bruker ikke strøm når ingenting er koblet til | 0,4 W er mer enn varmtvannstanken bruker # 0,0004 kW · 8 760 h ≈ 3,5 kWh. Trekk den gjerne ut, men begynn med varme og varmtvann.
+5 # Et tiltak kutter 20 % av energien, men øker effekttoppen. For hvem kan det være et problem? # Nettselskapet og de som betaler for effekt # Ingen, for mindre energi er alltid bedre | Bare den som leser av måleren hver måned | Lampene, som lyser svakere når energien går ned # Nettet må tåle toppene. Et godt tiltak ser på både energi og tidspunkt.`,
+  P: `
+1 # Effekt måles i watt. # Effekt måles i kilowattimer.
+1 # Fast installasjon er arbeid for elektriker. # Alle kan koble en ny stikkontakt hvis de slår av strømmen.
+2 # Energi er effekt ganger tid. # Energi er effekt delt på tid.
+2 # 1 000 W er det samme som 1 kW. # 1 000 W er det samme som 1 kWh.
+3 # Et svakt apparat som står på hele året, kan bruke mye energi. # Bare apparater med høy effekt kan bruke mye energi.
+3 # To ovner med samme effekt gir like mye varme på en time. # En stor ovn gir alltid mer varme enn en liten med samme effekt.
+4 # Å flytte forbruk til natta senker effekttoppen. # Å flytte forbruk til natta senker alltid energibruken.
+4 # Styring kan spare mye uten å bytte maskinen. # Du må alltid kjøpe ny maskin for å spare energi.
+5 # Et godt tiltak vurderes på både energi, effekt og pris. # Det holder å se på prisen når du velger tiltak.`,
+  B: `
+1 # effekt # hvor mye energi som brukes eller leveres per sekund # =
+1 # spenning # det som driver strømmen, målt i volt # =
+2 # strøm # hvor mye ladning som går forbi per sekund, målt i ampere # =
+2 # kilowattime # energien som brukes når 1 kW står på i én time # =|kWh
+3 # effekttopp # det høyeste forbruket på én gang i løpet av en periode # =
+3 # behovsstyring # at anlegget bare gir så mye som trengs akkurat da # =
+4 # lastbalansering # at ladingen senkes når resten av huset bruker mye strøm # =
+4 # tomgangsforbruk # strømmen et apparat bruker uten å gjøre nytte # =|standby`,
+  R: `
+23 # Sett etter hvor mye energi de bruker, fra **minst** til **mest**. # LED 6 W i 10 timer | Drill 600 W i 1 time | Vannkoker 2 000 W i 1 time | Panelovn 1 000 W i 8 timer # 0,06 kWh, 0,6 kWh, 2 kWh og 8 kWh.
+45 # Hvordan går du fram for å kutte energibruken i et kontorbygg? Sett i rekkefølge. # Les av forbruket time for time | Finn det som går når ingen er der | Regn ut hva hvert tiltak sparer | Gjør de billigste først | Mål på nytt # Uten måling før og etter vet du ikke om det virket.`,
+  A: `
+12 # Koble størrelsen til enheten. # effekt = watt | spenning = volt | strøm = ampere | energi = kilowattime | motstand = ohm #
+345 # Koble tiltaket til hvorfor det sparer. # LED = mindre av energien blir varme | turtallsstyrt vifte = går bare så fort som trengs | varmepumpe = henter varme utenfra | bevegelsesføler = lyset er av når ingen er der | flytte ladingen til natta = lavere effekttopp #`,
+  Y: `
+23 # En ovn på 1 500 W er [1,5 kW|15 kW|0,15 kW]. Står den på i 4 timer, bruker den [6 kWh|6 kW|600 kWh]. # 1,5 kW · 4 h = 6 kWh.
+45 # Øker strømmen fra 5 A til 10 A ved samme spenning, blir effekten [doblet|halvert|den samme]. Går apparatet samtidig halvparten så lenge, blir energien [den samme|doblet|firedoblet]. # Dobbelt så stor effekt i halvparten så lang tid gir lik energi.`,
+  M: `
+34 # Trykk på setningene der **enheten** er feil. # Varmtvannstanken er på 2 kW. | *Vi brukte 40 kW i går. | Regningen gjaldt 900 kWh. | *Spenningen i kontakten er 230 W. # Forbruket i går måles i kWh, og spenningen i volt.`,
+  S: [{ g: "123", sp: "Er dette effekt eller energi?", k: ["Effekt", "Energi"], hint: "Gjelder det akkurat nå, eller summen over tid?", t: `
+0 # 60 W
+0 # 7,4 kW fra ladeboksen
+0 # Det som står på merkeskiltet til motoren
+0 # Joule per sekund
+1 # 12 kWh
+1 # Det du betaler for hver kilowattime
+1 # Batteriet på 60 kWh
+1 # Det huset brukte i januar` },
+    { g: "345", sp: "Hva sparer tiltaket mest av?", k: ["Energi", "Effekttopp"], hint: "Blir forbruket mindre, eller blir det bare flyttet?", t: `
+0 # Bytte halogen med LED
+0 # Senke romtemperaturen
+0 # Kortere dusj
+0 # Skru av ventilasjonen når bygget er tomt
+1 # Lade truckene etter hverandre, ikke samtidig
+1 # La varmtvannet varmes klokka tre om natta
+1 # Batteri som lades når få bruker strøm` }],
+  X: [[12, .6, paaBilde("sikring")],
+    [2345, 2, (r, n) => { const [t, P] = r.av([["En panelovn", [800, 1000, 1200, 1500]], ["En varmtvannstank", [2000, 3000]], ["En arbeidslampe", [50, 100, 150]], ["Et avsug", [500, 750, 1000]], ["En kompressor", [2200, 3000, 4000]]]), p = r.av(P), h = r.av([2, 4, 5, 6, 8, 10]), E = p * h / 1000; if (n > 2 && r.sjanse(.55)) { const d = r.av([5, 20, 30, 200]), k = r.av([1, 1.5, 2]), x = E * d * k; return regn1(`${t} på ${tall(p)} W står på ${h} timer om dagen i ${d} dager. Strømmen koster ${tall(k)} kr per kWh med nettleie. Hva koster det?`, x, "kr", [R`E=${tall(p / 1000)}\,\text{kW}\cdot ${h}\,\text{h}\cdot ${d}=${tall(+(E * d).toFixed(3))}\,\text{kWh}`, R`${tall(+(E * d).toFixed(3))}\cdot ${tall(k)}\,\text{kr}=${tall(+x.toFixed(2))}\,\text{kr}`], { eks: true, feil: [[E * k, "Det er prisen for én dag."], [x * 1000, "Gjør watt om til kilowatt først: del på 1000."]], hint: "Finn energien i kWh først, og gang med prisen." }); } return regn1(`${t} på ${tall(p)} W står på i ${h} timer. Hvor mye energi bruker den?`.replace(/^Et avsug(.*)den\?/, "Et avsug$1det?"), E, "kWh", [R`P=${tall(p)}\,\text{W}=${tall(p / 1000)}\,\text{kW}`, R`E=P\cdot t=${tall(p / 1000)}\,\text{kW}\cdot ${h}\,\text{h}=${tall(E)}\,\text{kWh}`], { eks: true, feil: [[p * h, "Det er i wattimer. Del på 1000 for å få kWh."], [p / h / 1000, "Energien er effekt **ganger** tid."]], hint: "Gjør watt om til kilowatt først." }); }],
+    [345, 1, r => { const I = r.av([2, 4, 5, 8, 10, 13, 16]), P = 230 * I; return r.sjanse(.5) ? regn1(`Et apparat er koblet til 230 V, og strømmen er ${I} A. Hvor stor er effekten?`, P, "W", [R`P=U\cdot I`, R`P=230\,\text{V}\cdot ${I}\,\text{A}=${tall(P)}\,\text{W}`], { eks: true, feil: [[230 / I, "Du delte. Effekt er spenning ganger strøm."]] }) : regn1(`Et apparat på ${tall(P)} W er koblet til 230 V. Hvor stor er strømmen?`, I, "A", [R`I=\frac{P}{U}`, R`I=\frac{${tall(P)}\,\text{W}}{230\,\text{V}}=${I}\,\text{A}`], { eks: true, feil: [[P * 230, "Del effekten på spenningen."]] }); }]],
+  rask: `
+Effekt måles i # watt # volt|ohm|joule
+Spenning måles i # volt # watt|ampere|ohm
+2 kW i 3 timer # 6 kWh # 5 kWh|1,5 kWh|0,67 kWh
+230 V og 10 A # 2 300 W # 240 W|23 W|220 W
+Energi er effekt ganger # tid # spenning|motstand|strøm
+1 500 W i kilowatt # 1,5 kW # 15 kW|150 kW|0,15 kW
+Fast installasjon gjøres av # elektriker # huseier|snekker|selger`
+});
+
+yf({
+  id: "belastning", kap: "Elektrisk energi", navn: "Kurser, sikringer og spenningsfall", ikon: "🔌", om: "Elektro og datateknologi, og nyttig for alle på en byggeplass. Ohms lov, belastning og trygg bruk av strøm.",
+  tips: "Hvor stor blir strømmen, og tåler ledningen og sikringen det?",
+  F: { skap: () => F.bilde("sikring", { navn: true }), sp: () => F.bilde("serieparallell", { navn: true }), tromm: () => F.tabell([["Kabeltrommel", "Rullet helt ut", "Rullet sammen"], ["Høyeste effekt", "3 500 W", "1 000 W"]]), tab: () => F.tabell([["Kabel, kobber", "Lengde", "Spenning ved maskinen"], ["1,5 mm²", "20 m", "223 V"], ["1,5 mm²", "50 m", "212 V"], ["2,5 mm²", "50 m", "219 V"]]) },
+  forklar: () => [
+    { t: "Først det viktigste: **Strøm fra nettet kan drepe.** Faste anlegg er bare for elektrikere. Men alle som bruker verktøy, må forstå hvorfor en sikring går, hvorfor en kabeltrommel blir varm, og hvorfor saga mister kraft i enden av en lang ledning." },
+    { t: "**Ohms lov** binder sammen spenning, motstand og strøm. Stor motstand gir liten strøm. Dra i spenningen og motstanden i modellen, som bruker lav og ufarlig spenning, og se hva som skjer.", f: F.sim("ohm", { u: 6, r: 20 }) },
+    { t: "Regn slik: Spenningen er motstanden ganger strømmen. Vet du to av dem, finner du den tredje.", f: F.steg([R`U=R\cdot I`, R`I=\frac{U}{R}=\frac{12\,\text{V}}{6\,\Omega}=2\,\text{A}`]) },
+    { t: "I et bygg er alt koblet i **parallell**. Da får hvert apparat full spenning, og ett kan slås av uten at resten stopper. Men strømmene **legges sammen** i ledningen frem til sikringen. Trykk på figuren og sammenlign med serie.", f: F.bilde("serieparallell", { utforsk: true }) },
+    { t: "En **sikring** bryter strømmen før ledningen blir farlig varm. En kurs på 16 A og 230 V tåler til sammen omtrent 3 700 W. To byggtørkere på 2 000 W på samme kurs er altså for mye. Går sikringen, skal du **koble fra noe**, aldri «lure» sikringen. **Jordfeilbryteren** slår ut hvis strøm går feil vei, for eksempel gjennom et menneske.", f: F.steg([R`P_{\text{maks}}=230\,\text{V}\cdot 16\,\text{A}`, R`P_{\text{maks}}=3\,680\,\text{W}`]) },
+    { t: "Ledninger har også motstand. En lang og tynn kabel «spiser» noe av spenningen, så maskinen får mindre. Det heter **spenningsfall**, og energien blir til varme i kabelen. Tykkere eller kortere kabel hjelper. ρ er resistiviteten, for kobber omtrent 0,0175 Ω·mm²/m.", f: F.steg([R`\Delta U=\frac{2\cdot\rho\cdot L\cdot I}{A}`, R`\Delta U=\frac{2\cdot 0{,}0175\cdot 50\cdot 10}{2{,}5}=7\,\text{V}`]) },
+    { t: "Trygg bruk: Rull **kabeltrommelen** helt ut. Ikke koble skjøteledninger etter hverandre. Ovner og andre store apparater skal rett i veggkontakten. Elbil lades med fast ladeboks montert av elektriker. Bruk aldri utstyr med skadet ledning.", f: F.tabell([["Kabeltrommel", "Rullet helt ut", "Rullet sammen"], ["Høyeste effekt", "3 500 W", "1 000 W"]]) },
+    { t: "Får noen strøm i seg: **Bryt strømmen først.** Rører du personen, kan du få støt selv. Får du ikke brutt den, må du holde avstand og ringe 113. Alle som har hatt strøm gjennom kroppen, bør til lege, også når de føler seg fine. Hjerterytmen kan bli påvirket." }
+  ],
+  Q: `
+1 # Hva gjør en sikring? # Bryter strømmen når den blir for stor # Lager strøm når nettet er nede|Øker spenningen til maskinene|Lagrer energi til natta # Sikringen beskytter ledningen mot å bli så varm at den kan ta fyr.
+1 # En kollega får strøm i seg fra en maskin. Hva gjør du **først**? # Bryter strømmen # Drar i armen til kollegaen ~ Da kan du få støt selv.|Heller vann på maskinen|Henter kaffe # Slå av bryteren eller sikringen. Så ringer du 113 og hjelper.
+1 # Hvordan skal en kabeltrommel ligge når du bruker mye effekt? # Rullet helt ut # Rullet stramt sammen|Under et teppe|I en bøtte så den ikke er i veien # Når den er rullet opp, slipper ikke varmen ut, og plasten kan smelte.
+12 # Hva heter det som slår ut hvis det går strøm til jord, for eksempel gjennom et menneske? # Jordfeilautomat # Strømmåler|Inntakskabel|Kurs # Den merker at det går mer strøm ut enn det kommer tilbake. # Hvilken del nevner jord? # skap
+2 # Hva skjer med strømmen når motstanden blir dobbelt så stor og spenningen er den samme? # Den halveres # Den dobles|Den blir den samme|Den blir borte # I = U/R. Dobbelt så stor nevner gir halvparten så stort svar.
+2 # Hvorfor er stikkontaktene i et rom koblet i parallell? # Så alle får full spenning og virker hver for seg # Så strømmen blir borte når en ting slås av | Så det trengs mindre kobber enn i en vanlig seriekobling | Så sikringen aldri kan gå # I serie ville alt stoppet når ett apparat ble slått av. # Hva skjer om én pære går i stykker? # sp
+2 # Se på tabellen. Hva er den største effekten du kan bruke på trommelen når den er rullet sammen? # 1 000 W # 3 500 W ~ Det er når den er rullet helt ut.|4 500 W|2 500 W # Rullet sammen blir den fort varm. Tallene står på trommelen. # Finn riktig kolonne. # tromm
+2 # Hva er **riktig** når du bruker elektrisk verktøy ute på en våt byggeplass? # Bruke jordfeilvern|Sjekke ledningen for skader # Tape over en brukket ledning|Koble tre skjøteledninger etter hverandre # Vann og skadet ledning er farlig sammen. Utstyr med skade tas ut av bruk.
+23 # Hvilken kabel i tabellen gir minst spenningsfall? # 1,5 mm² på 20 m # 1,5 mm² på 50 m|2,5 mm² på 50 m|De er like # Der har maskinen 223 V, altså 7 V mindre enn 230 V. Kort og tykk kabel er best. # Hvor er spenningen høyest i enden? # tab
+3 # Sirkelsaga går tregt i enden av 50 meter tynn skjøteledning. Hvorfor? # Det er spenningsfall i ledningen # Strømmen blir borte ut gjennom plasten | Elektronene rekker ikke fram før saga er slått av | Saga trenger høyere frekvens når den er langt unna # Motstanden øker med lengden. Bruk kortere eller tykkere kabel.
+3 # Hvorfor er det farlig å bytte en 10 A sikring med en på 16 A uten at en elektriker har vurdert det? # Ledningen kan bli for varm før sikringen går # Apparatene får for høy spenning og går for fort | Sikringen er for stor til å få plass i skapet | Strømmåleren slutter å telle # Sikringen skal passe til tykkelsen på ledningen i veggen.
+3 # Hvorfor er strøm farligere når du er våt på hendene? # Våt hud har mindre motstand, så strømmen gjennom kroppen blir større # Vann øker spenningen i kontakten | Strømmen blir kaldere av vannet | Vann gjør at sikringen slutter å virke # Det er strømmen gjennom kroppen som skader. Tørk hendene, og bruk aldri elektrisk utstyr i vann.
+3 # En ledning blir varm når den er i bruk. Hva har skjedd med energien? # Den er blitt til varme i motstanden i ledningen # Den er blitt borte, siden maskinen ikke fikk den | Den er sendt tilbake til kraftverket som varme | Den er lagret i plasten til neste gang # Energi blir ikke borte, men den gjør ingen nytte der. Kjennes en ledning varm, er belastningen for stor.
+34 # Sikringen på 16 A går hver gang to byggtørkere på 2 000 W står på samme kurs. Hva er riktig løsning? # Sette dem på hver sin kurs # Holde sikringen inne med tape|Bytte til en større sikring selv|Bruke en lengre skjøteledning # 4 000 W : 230 V ≈ 17 A, altså over 16 A. Fordel lasten, eller få elektriker til å vurdere anlegget.
+4 # Hvorfor bruker store maskiner ofte 400 V i stedet for 230 V? # Samme effekt krever mindre strøm # 400 V er tryggere å ta på | Da trenger de ikke sikring | 400 V gir lavere energiforbruk for all slags arbeid # P = U · I. Høyere spenning gir mindre strøm, og da holder det med tynnere kabler.
+4 # Et koblingspunkt i en gammel stikkontakt er blitt brunt. Hva har trolig skjedd? # Dårlig kontakt har gitt varme # Den er blitt solbrent | Spenningen har vært for lav | Støvet i lufta har farget den # Dårlig kontakt har stor motstand på et lite sted. Slutt å bruke den, slå av kursen og kontakt elektriker.
+4 # Lengden på kabelen dobles, og tverrsnittet dobles også. Hva skjer med spenningsfallet når strømmen er lik? # Det blir uendret # Det dobles|Det halveres|Det blir fire ganger så stort # Dobbelt så lang gir dobbelt så stor motstand, og dobbelt så tykk gir halvparten. Det går opp i opp.
+45 # Du måler 230 V i kontakten og 209 V ved maskinen. Hvor stort er spenningsfallet i prosent? # Omtrent 9 % # Omtrent 4 %|Omtrent 21 % ~ 21 er i volt.|Omtrent 91 % # 21 : 230 ≈ 0,091. Det er høyt. Mange regner med at det helst skal være under 4 %.
+5 # Jordfeilbryteren slår ut hver gang det regner. Hvilken feil passer best? # Fukt i en utelampe eller utekontakt # For mange lamper på samtidig ~ Da er det overlast, og det henger ikke sammen med regn.|For høy strømpris|For tykk kabel # Vann gjør at litt strøm finner veien til jord. Koble fra uteutstyr og kontakt elektriker.
+5 # En lærling foreslår å koble to skjøteledninger etter hverandre for å nå fram til en byggtørker på 2 000 W. Hva er det beste svaret? # Vi bruker én lang og tykk nok kabel som er rullet ut # Det er greit hvis vi legger dem i skyggen | Det er greit så lenge de har samme farge | Vi tar tre, så blir det mindre strøm på hver # Hver skjøt kan gi dårlig kontakt og varme, og spenningsfallet øker.
+5 # På en byggeplass går sikringen klokka sju hver morgen, men ikke ellers. Hvordan finner du årsaken? # Skrive ned hva som slås på klokka sju, og regne ut summen # Bytte sikringen til en større, og se om det hjelper en stund | Vente en uke for å se om det går over når det blir varmere | Slå på alt på en gang flere ganger til den slutter å gå # Kanskje starter varmer, kaffetrakter og kompressor samtidig. Tallene avgjør.`,
+  P: `
+1 # Ovner skal rett i veggkontakten. # Ovner bør kobles til med skjøteledning.
+1 # Bryt strømmen før du hjelper den som har fått støt. # Dra den som har strøm i seg, bort med hendene med en gang.
+2 # Stor motstand gir liten strøm. # Stor motstand gir stor strøm.
+2 # Sikringen beskytter ledningen mot overoppheting. # Sikringen øker spenningen når det trengs.
+3 # Strømmene i en parallellkobling legges sammen. # Strømmen er like stor i alle grenene uansett motstand.
+3 # Lang og tynn kabel gir stort spenningsfall. # Lang og tynn kabel gir mindre spenningsfall enn kort og tykk.
+4 # Alle som har hatt strøm gjennom kroppen, bør til lege. # Føler du deg fin etter et støt, er det alltid trygt å la være.
+4 # Dårlig kontakt kan gi brann. # Dårlig kontakt gir bare litt svakere lys.
+5 # En sikring som går ofte, er et varsel om en feil. # En sikring som går ofte, bør byttes til en større.`,
+  B: `
+1 # sikring # bryter kretsen når strømmen blir for stor # =
+1 # kurs # en egen krets i bygget med sin egen sikring # =
+2 # motstand # hvor vanskelig det er for strømmen å komme fram, målt i ohm # =|resistans
+2 # jordfeilbryter # slår av når strøm lekker ut til jord # =|jordfeilautomat
+3 # spenningsfall # spenningen som går tapt i ledningen # =
+3 # overlast # at en kurs får mer strøm enn den er laget for # =
+4 # tverrsnitt # arealet av lederen, målt i kvadratmillimeter # =
+4 # kortslutning # at strømmen går en snarvei med nesten ingen motstand # =`,
+  R: `
+12 # En kollega har fått støt. Sett det du gjør, i rekkefølge. # Bryt strømmen | Ring 113 | Sjekk om personen puster | Start hjerte-lunge-redning hvis det trengs # Din egen sikkerhet først. 113 veileder deg mens du hjelper.
+345 # Sikringen gikk. Hva gjør du? Sett i rekkefølge. # Trekk ut støpslene på kursen | Slå på sikringen igjen | Sett i ett apparat om gangen | Merk utstyret som får sikringen til å gå # Går sikringen uten at noe er koblet til, er feilen i anlegget. Ring elektriker.`,
+  A: `
+12 # Koble størrelsen til instrumentet eller symbolet. # strøm = amperemeter | spenning = voltmeter | motstand = ohm | effekt = watt #
+345 # Koble hendelsen til den vanligste årsaken. # sikringen går når to ovner er på = overlast | jordfeilbryteren går når det regner = fukt i utstyr ute | saga er svak i enden av lang kabel = spenningsfall | stikkontakten er brun = dårlig kontakt | lampene i lenka slukner alle = seriekobling #`,
+  Y: `
+23 # En kurs på 10 A og 230 V tåler [2 300 W|230 W|23 000 W]. Kobler du på mer, blir det [overlast|jordfeil|spenningsfall]. # 230 V · 10 A = 2 300 W.
+45 # Dobler du tverrsnittet på kabelen, blir motstanden [halvert|doblet|firedoblet]. Dobler du lengden, blir den [doblet|halvert|den samme]. # Motstanden er resistiviteten ganger lengden, delt på tverrsnittet.`,
+  M: `
+34 # Trykk på det som er **farlig**. # Trommelen er rullet helt ut. | *Han tapet over en sprekk i ledningen. | Hun sjekket at jordfeilbryteren virket. | *De koblet tre skjøteledninger etter hverandre. # Skadet utstyr skal ut av bruk, og skjøter i serie gir varme.`,
+  S: [{ g: "123", sp: "Kan du gjøre dette selv, eller må det være en elektriker?", k: ["Selv", "Elektriker"], hint: "Er det fast installasjon, eller noe du plugger i?", t: `
+0 # Bytte en lyspære
+0 # Sette på en vanlig bordlampe
+0 # Slå på en sikring som har gått
+0 # Teste jordfeilbryteren med testknappen
+1 # Montere ladeboks til elbil
+1 # Flytte en fast stikkontakt
+1 # Koble ny kurs til verkstedet
+1 # Koble varmekabler på badet` },
+    { g: "345", sp: "Blir spenningsfallet større eller mindre?", k: ["Større", "Mindre"], hint: "Lengde, tykkelse og strøm: Hva gjør motstanden og strømmen større?", t: `
+0 # Kabelen blir dobbelt så lang
+0 # Du bytter til tynnere kabel
+0 # Maskinen trekker mer strøm
+0 # Aluminium i stedet for kobber, samme tykkelse # aluminium har høyere resistivitet
+1 # Kabelen blir kortere
+1 # Du bytter til tykkere kabel
+1 # Samme effekt leveres ved høyere spenning
+1 # To av tre maskiner slås av` }],
+  X: [[12, .6, paaBilde("serieparallell", ["serie", "parallell", "delt", "knute"])],
+    [2345, 1, (r, n) => { const I = r.av([.2, .3, .4, .5]), R0 = r.av([10, 15, 20, 30].filter(x => x * I <= 12)), U = +(I * R0).toFixed(2); if (n < 4 && r.sjanse(.4)) return simO("ohm", `Motstanden er ${R0} Ω. Still inn spenningen så strømmen blir ${tall(I)} A.`, { r: R0, u: U > 6 ? 1 : 12 }, { u: U }, "strom", .5 / R0 * .9, `U = R · I = ${R0} Ω · ${tall(I)} A = ${tall(U)} V.`); const k = r.hel(0, 2), Rs = r.av([12, 23, 46, 115]), i = 230 / Rs; return k === 0 ? regn1(`En motstand på ${R0} Ω er koblet til ${tall(U)} V. Hvor stor er strømmen?`, I, "A", [R`I=\frac{U}{R}=\frac{${tall(U)}\,\text{V}}{${R0}\,\Omega}=${tall(I)}\,\text{A}`], { eks: true, feil: [[U * R0, "Del spenningen på motstanden."], [R0 / U, "Snu brøken: spenning delt på motstand."]] }) : k === 1 ? regn1(`Det går ${tall(I)} A gjennom en motstand på ${R0} Ω. Hvor stor er spenningen over den?`, U, "V", [R`U=R\cdot I=${R0}\,\Omega\cdot ${tall(I)}\,\text{A}=${tall(U)}\,\text{V}`], { eks: true, feil: [[R0 / I, "Gang motstanden med strømmen."]] }) : regn1(`Varmeelementet i en maskin har motstand ${Rs} Ω. Maskinen er koblet til 230 V. Hvor stor er strømmen?`, i, "A", [R`I=\frac{230\,\text{V}}{${Rs}\,\Omega}=${sg(i)}\,\text{A}`]); }],
+    [345, 1.4, (r, n) => { const S = r.av([10, 16]), m = 230 * S, l = r.trekk([["byggtørker", 2000], ["arbeidslampe", 150], ["støvsuger", 1200], ["kaffetrakter", 1000], ["vifteovn", 1500], ["kappsag", 1400], ["lader", 200]], 3), sum = l.reduce((a, x) => a + x[1], 0), i = sum / 230; if (n > 3 && r.sjanse(.4)) { const L = r.av([20, 30, 40, 50]), I = r.av([5, 8, 10, 12]), A = r.av([1.5, 2.5, 4]), d = 2 * .0175 * L * I / A; return regn1(`En kobberkabel er ${L} m lang og har tverrsnitt ${tall(A)} mm². Strømmen er ${I} A. Resistiviteten er 0,0175 Ω·mm²/m. Hvor stort er spenningsfallet?`, d, "V", [R`\Delta U=\frac{2\cdot\rho\cdot L\cdot I}{A}`, R`\Delta U=\frac{2\cdot 0{,}0175\cdot ${L}\cdot ${I}}{${tall(A)}}=${sg(d)}\,\text{V}`], { feil: [[d / 2, "Strømmen går både fram og tilbake. Husk 2-tallet."]], hint: "Strømmen må gjennom to ledere: fram og tilbake." }); } if (r.sjanse(.5) && abs(i - S) > .4) return { type: "valg", sp: `På samme kurs (230 V, ${S} A) står: ${l.map(x => `${x[0]} ${tall(x[1])} W`).join(", ")}. Tåler kursen det?`, svar: i < S ? `Ja, strømmen er ca. ${sg(i)} A` : `Nei, strømmen er ca. ${sg(i)} A`, feil: [i < S ? `Nei, strømmen er ca. ${sg(i)} A` : `Ja, strømmen er ca. ${sg(i)} A`, `Ja, strømmen er ca. ${sg(230 / S)} A`, `Nei, strømmen er ca. ${sg(sum / 100 + 8)} A`].filter((x, k, a) => a.indexOf(x) === k && x !== (i < S ? `Ja, strømmen er ca. ${sg(i)} A` : `Nei, strømmen er ca. ${sg(i)} A`)), losning: [st("Legg sammen effektene, og del på spenningen.", R`P=${l.map(x => tall(x[1])).join("+")}=${tall(sum)}\,\text{W}`, R`I=\frac{${tall(sum)}\,\text{W}}{230\,\text{V}}=${sg(i)}\,\text{A}`), { t: `Sikringen er på ${S} A, så dette ${i < S ? "går bra" : "er for mye"}.` }] }; return regn1(`På samme kurs står: ${l.map(x => `${x[0]} ${tall(x[1])} W`).join(", ")}. Spenningen er 230 V. Hvor stor er strømmen til sammen?`, i, "A", [R`P=${l.map(x => tall(x[1])).join("+")}=${tall(sum)}\,\text{W}`, R`I=\frac{P}{U}=\frac{${tall(sum)}\,\text{W}}{230\,\text{V}}=${sg(i)}\,\text{A}`]); }]],
+  rask: `
+Bryter strømmen når den er for stor # sikring # måler|transformator|bryterpanel
+10 A og 230 V tåler # 2 300 W # 230 W|1 000 W|3 680 W
+12 V over 6 Ω gir # 2 A # 72 A|0,5 A|18 A
+Alt i huset er koblet i # parallell # serie|stjerne|rekke
+Tap av spenning i lang kabel # spenningsfall # jordfeil|overlast|effekttopp
+Trommel med stor last skal være # rullet helt ut # sammenrullet|tildekket|våt
+Først når noen har strøm i seg # bryt strømmen # dra i dem|gi vann|ring sjefen`
+});
+
+yf({
+  id: "stromtyper", kap: "Elektrisk energi", navn: "Vekselstrøm og likestrøm", ikon: "〰️", om: "Elektro og datateknologi. Hvor de to strømtypene brukes, og hva det betyr for fornybar energi.",
+  tips: "Går strømmen samme vei hele tiden, eller snur den?",
+  F: { ac: () => F.bilde("vekselstrom", { navn: true }), gen: () => F.bilde("generator", { navn: true }), sol: () => F.bilde("solcelle", { navn: true }), virk: () => F.tabell([["Energikilde", "Virkningsgrad (omtrent)"], ["Vannkraft", "90 %"], ["Vindkraft", "40–45 %"], ["Solceller", "20–23 %"], ["Kullkraft", "35–45 %"]]) },
+  forklar: () => [
+    { t: "**Likestrøm** (DC) går samme vei hele tiden. Batterier og solceller gir likestrøm, og alt med elektronikk inni bruker den: mobil, LED, datamaskin. **Vekselstrøm** (AC) skifter retning hele tiden. Det er den du får i stikkontakten.", f: F.tabell([["", "Likestrøm (DC)", "Vekselstrøm (AC)"], ["Retning", "samme hele tiden", "snur 100 ganger i sekundet"], ["Kilde", "batteri, solcelle", "generator i kraftverk"], ["Brukes i", "elektronikk, elbilbatteri", "stikkontakt, store motorer"]]) },
+    { t: "I Norge er **frekvensen** 50 hertz (Hz): 50 hele svingninger i sekundet. Vi sier 230 V, men det er en slags gjennomsnittsverdi (**effektivverdi**). På det høyeste er spenningen omtrent 325 V. Trykk på kurven.", f: F.bilde("vekselstrom", { utforsk: true }) },
+    { t: "Vekselstrøm kommer av at noe **snurrer**. Når en spole roterer i et magnetfelt, blir det spenning i den. Det heter **induksjon**. Vann, vind eller damp får generatoren til å gå rundt.", f: F.bilde("generator", { utforsk: true }) },
+    { t: "Hvorfor valgte verden vekselstrøm? Fordi en **transformator** kan heve og senke spenningen lett, og den virker bare med vekselspenning. Forholdet mellom vindingene bestemmer. Prøv modellen.", f: F.sim("transformator", { u: 230, n1: 1000, n2: 100 }) },
+    { t: "Vi kan bytte fram og tilbake. En **likeretter** gjør AC om til DC, for eksempel i mobilladeren. En **vekselretter** gjør DC om til AC, for eksempel fra solcellene på taket til huset. Hver omforming gir et lite tap, ofte 2–10 %.", f: F.flyt(["Solceller: likestrøm", "Vekselretter", "Huset: vekselstrøm 230 V", "Lader (likeretter)", "Mobil: likestrøm"], { d: 0 }) },
+    { t: "En **solcelle** gjør lys rett om til likestrøm, uten noe som snurrer. Trykk på delene. Solcelleanlegg på tak monteres av fagfolk, og det elektriske må kobles av elektriker, fordi panelene gir spenning så lenge det er lyst.", f: F.bilde("solcelle", { utforsk: true }) },
+    { t: "**Virkningsgraden** varierer mye. Men en lav virkningsgrad er ikke alltid dårlig: Sola er gratis, så 20 % av mye sollys er nyttig. Det viktige er hvor mye **areal**, materialer og penger som går med, og om vi får energien når vi trenger den.", f: F.tabell([["Energikilde", "Virkningsgrad (omtrent)"], ["Vannkraft", "90 %"], ["Vindkraft", "40–45 %"], ["Solceller", "20–23 %"], ["Kullkraft", "35–45 %"]]) },
+    { t: "I 2025 kom omtrent 90 % av norsk kraftproduksjon fra vann, 9 % fra vind og 0,2 % fra sol (SSB). Hver kilde har fordeler og ulemper. Vannkraft kan reguleres, men endrer elver. Vindkraft trenger areal, og noen steder reinbeite. Sol på tak tar lite plass, men gir minst om vinteren." }
+  ],
+  Q: `
+1 # Hva slags strøm gir et batteri? # Likestrøm # Vekselstrøm ~ Den får du i stikkontakten.|Begge deler samtidig|Trefasestrøm # I et batteri er plusspolen alltid pluss, så strømmen går samme vei.
+1 # Hvor mange hele svingninger gjør vekselstrømmen i Norge per sekund? # 50 # 230 ~ Det er spenningen i volt.|100 ~ Den snur 100 ganger, men det blir 50 hele svingninger.|1 000 # Frekvensen er 50 Hz.
+1 # Hvilke apparater bruker likestrøm inni seg? # Mobil|LED-lampe|Bærbar datamaskin # Panelovn uten elektronikk # Elektronikk trenger likestrøm. En enkel varmeovn virker med begge, og får vekselstrøm fra kontakten.
+12 # Hva heter det høyeste punktet på kurven for vekselspenning? # Toppverdi # Effektivverdi ~ Det er 230 V.|Periode|Frekvens # Toppverdien er omtrent 325 V. # Hva heter toppen? # ac
+2 # Hva gjør en vekselretter i et solcelleanlegg? # Gjør likestrøm om til vekselstrøm # Gjør vekselstrøm om til likestrøm ~ Det er en likeretter.|Lagrer strømmen til natta|Snur panelene mot sola # Solcellene gir DC, og huset trenger AC.
+2 # Hva må snurre i en generator for at det skal bli spenning? # Spolen, i et magnetfelt # Lampa|Batteriet|Ledningen ut til huset # Bevegelse i magnetfelt gir induksjon. I store kraftverk er det ofte magneten som går rundt inne i spolene. # Hvilken del ligger mellom magnetpolene? # gen
+2 # Hvorfor blir mobilladeren litt varm? # Noe energi går tapt når AC blir til DC # Den varmer opp batteriet med vilje for å lade raskere | Strømmen slites når den går gjennom en kabel | Den tar varme fra rommet for å lade mobilen # Ingen omforming har virkningsgrad på 100 %.
+2 # Hvilket ord passer: «Spenningen måtte vært 230 V likestrøm for å gi like mye varme»? # Effektivverdi # Toppverdi|Frekvens|Periode # Derfor kan vi regne P = U · I med 230 V, selv om spenningen varierer.
+23 # Hvilken energikilde i tabellen utnytter mest av energien den får inn? # Vannkraft # Vindkraft|Solceller|Kullkraft # Omtrent 90 % av energien i vannet blir til strøm. # Finn det høyeste tallet. # virk
+3 # Hvorfor virker ikke en transformator med likestrøm? # Magnetfeltet må endre seg hele tiden # Likestrøm er for svak til å gå gjennom kobber | Likestrøm finnes bare i batterier | Vindingene smelter når strømmen ikke snur # Spenning blir bare indusert når feltet endrer seg. Med likestrøm står feltet stille.
+3 # Hvorfor lager solceller likestrøm? # Det elektriske feltet i cella sender elektronene én vei # Det er likestrøm i sollyset før det treffer panelet | Solcellene er laget av batterier | Panelene snurrer bare én vei # Grensesjiktet mellom n- og p-laget virker som en enveisdør for elektronene. # Se på grensesjiktet i figuren. # sol
+3 # En transformator har 1 000 vindinger inn og 50 vindinger ut. Hva skjer med 230 V? # Den blir 11,5 V # Den blir 4 600 V ~ Da måtte det vært flest vindinger på utsiden.|Den blir 115 V|Den er fortsatt 230 V # 230 · 50/1 000 = 11,5 V.
+3 # Hvorfor er det nyttig at vannkraft kan **reguleres**? # Den kan dekke opp når vind og sol gir lite # Da kan vi få mer regn når vi trenger det | Da trenger vi ikke strømnett mellom byene | Da blir virkningsgraden over 100 % # Vannet i magasinet venter til vi trenger det. Vind og sol kommer når de kommer.
+34 # Et solcellepanel får 400 W sollys og gir 84 W. Hva er virkningsgraden? # 21 % # 84 %|4,8 %|316 % # 84 : 400 = 0,21.
+4 # Et argument mot vindkraft er arealbruk. Hva er et argument **for** i samme sak? # Lite klimagassutslipp per kilowattime # Vinden blåser alltid like mye | Turbiner bråker ikke | Det trengs ikke veier for å bygge dem # En god drøfting veier klima og strømbehov mot natur, reindrift og naboer.
+4 # Hvorfor er det fordelaktig å bruke likestrøm hele veien fra solceller til et batteri i huset? # Da slipper man tap i omforminger # Da blir spenningen høyere enn i nettet av seg selv | Da kan batteriet lagre vekselstrøm | Da lades batteriet om natta # Hver omforming mellom AC og DC koster noen prosent.
+4 # I lange kabler under havet brukes ofte likestrøm med svært høy spenning. Hva er hovedgrunnen? # Tapene blir mindre enn med vekselstrøm # Fisk tåler bare likestrøm|Likestrøm går av seg selv i vann|Likestrøm trenger ikke isolasjon # Vekselstrøm i lange sjøkabler må hele tiden lade kabelen opp og ut, og det koster strøm. Kabelen mellom Norge og Tyskland er et eksempel.
+45 # Et solcelleanlegg gir 900 kWh per år for hver installert kilowatt. Et hus vil ha 5 400 kWh. Hvor stort må anlegget være? # 6 kW # 0,17 kW|4 500 kW|60 kW # 5 400 : 900 = 6 kW. Hvor mye det gir, avhenger av sted, retning og skygge.
+5 # Et anlegg på 10 kW ga bare 4 kW en solrik dag i juni. Hvilke forklaringer er rimelige? # Skygge på noen paneler|Smuss på panelene # Det er for varmt til at sola skinner|Likestrømmen er brukt opp # Skygge på ett panel kan dra ned flere. Retning og høy temperatur på panelene kan også senke effekten litt.
+5 # En annonse sier: «Solceller med 22 % virkningsgrad er dårligere enn kullkraft med 40 %.» Hva er det beste svaret? # Tallene kan ikke brukes til å rangere miljøet, for sollys er gratis og gir ikke utslipp # Det stemmer, for høyest virkningsgrad er alltid best for klimaet, uansett hva som blir brent | Det stemmer ikke, for solceller har høyere virkningsgrad enn alle andre kilder i hele verden | Virkningsgrad betyr hvor mange år et anlegg varer, så tallene handler om noe annet # Virkningsgrad sier hvor stor del vi får ut. For kull betyr lav virkningsgrad mer brensel og mer utslipp.
+5 # Du måler spenningen fra et lite solcellepanel gjennom dagen: kl. 9: 5,1 V, kl. 12: 5,9 V, kl. 15: 1,2 V. Hva bør du sjekke først? # Om noe skygget klokka 15 # Om sola er i ferd med å slukne|Om voltmeteret måler i ampere|Om panelet har brukt opp lyset # Spenningen faller lite når det er skyet, men mye i tung skygge. Skriv ned vær og skygge hver gang.`,
+  P: `
+1 # Stikkontakten gir vekselstrøm. # Stikkontakten gir likestrøm.
+1 # Likestrøm går samme vei hele tiden. # Likestrøm snur 50 ganger i sekundet.
+2 # En likeretter gjør vekselstrøm om til likestrøm. # En likeretter gjør spenningen dobbelt så høy.
+2 # Generatorer virker ved induksjon. # Generatorer virker ved at magneter blir brukt opp.
+3 # Transformatorer trenger vekselspenning. # Transformatorer virker best med likestrøm fra batteri.
+3 # Hver omforming mellom AC og DC gir litt tap. # Å bytte mellom AC og DC gir gratis energi.
+4 # Vannkraft med magasin kan reguleres etter behovet. # Solceller kan reguleres opp om natta.
+4 # Alle energikilder har både fordeler og ulemper. # Fornybar energi påvirker aldri naturen.
+5 # Virkningsgrad alene sier ikke hva som er best for miljøet. # Den energikilden som har høyest virkningsgrad, er alltid best.`,
+  B: `
+1 # likestrøm # strøm som går samme vei hele tiden # =|DC
+1 # vekselstrøm # strøm som skifter retning hele tiden # =|AC
+2 # frekvens # hvor mange svingninger det er per sekund, målt i hertz # =
+2 # transformator # apparat som hever eller senker vekselspenning # =|trafo
+3 # vekselretter # gjør likestrøm om til vekselstrøm # =|inverter
+3 # likeretter # gjør vekselstrøm om til likestrøm # =
+4 # induksjon # at det blir spenning i en spole når magnetfeltet endrer seg # =
+4 # effektivverdi # likespenningen som ville gitt like mye varme # =`,
+  R: `
+12 # Følg energien fra fjellet til lampa. Sett i rekkefølge. # vann i magasinet | turbinen snurrer | generatoren lager vekselstrøm | spenningen heves | strømmen går i nettet | lampa lyser # Vannets stillingsenergi blir til bevegelse og så til elektrisk energi.
+345 # Hva skjer fra sollys til kaffe? Sett i rekkefølge. # Lyset treffer solcella | Elektroner gir likestrøm | Vekselretteren lager vekselstrøm | Kaffetrakteren varmer vannet # Panelene gir DC, og stikkontakten gir AC.`,
+  A: `
+12 # Koble tingen til strømtypen eller jobben. # stikkontakt = 230 V vekselstrøm | bilbatteri = 12 V likestrøm | generator = lager strøm av bevegelse | solcelle = lager strøm av lys #
+345 # Koble energikilden til en utfordring. # vannkraft = endrer vannføringen i elver | vindkraft på land = trenger areal og veier | solceller = gir lite om vinteren | kullkraft = store utslipp av karbondioksid | kjernekraft = avfall som er radioaktivt lenge #`,
+  Y: `
+23 # En mobillader gjør [vekselstrøm|likestrøm|trykkluft] om til [likestrøm|vekselstrøm|varme]. Derfor heter den en likeretter. # Batteriet i mobilen kan bare lades med likestrøm.
+45 # En transformator med 200 vindinger inn og 1 000 ut [hever|senker|stopper] spenningen [fem ganger|to ganger|ti ganger]. # 1 000 : 200 = 5.`,
+  M: `
+45 # Trykk på argumentene som handler om **natur og areal**. # Vindkraft gir inntekter til kommunen. | *Veiene deler opp leveområdet til reinen. | Prisen på solceller har falt. | *Mindre vann i elva gjør det vanskelig for laksen. # De to andre er økonomiske argumenter.`,
+  S: [{ g: "123", sp: "Er det likestrøm eller vekselstrøm?", k: ["Likestrøm", "Vekselstrøm"], hint: "Batteri og solcelle, eller nettet?", t: `
+0 # Batteriet i en drill
+0 # Et solcellepanel
+0 # USB-kabelen til mobilen
+0 # Startbatteriet i en bil
+1 # Stikkontakten på veggen
+1 # Ledningene i kraftnettet over land
+1 # Rett ut av en generator i et vannkraftverk
+1 # 400 V-kontakten på verkstedet` },
+    { g: "345", sp: "Er dette en fordel eller en ulempe med solceller på tak?", k: ["Fordel", "Ulempe"], hint: "Gjør det valget lettere eller vanskeligere?", t: `
+0 # Tar ikke ekstra areal i naturen
+0 # Ingen bevegelige deler
+0 # Kan dekke noe av forbruket i eget hus
+0 # Lite vedlikehold
+1 # Gir minst når vi bruker mest, om vinteren
+1 # Høy pris i starten
+1 # Krever energi og metaller å lage
+1 # Skygge gir mindre strøm` }],
+  X: [[123, .6, paaBilde("generator")], [234, .5, paaBilde("vekselstrom", ["topp", "effektiv", "periode", "snur"])], [345, .4, paaBilde("solcelle", ["glass", "n", "p", "felt", "kontakt", "elektron"])],
+    [345, 1.4, (r, n) => { const N1 = r.av([200, 400, 500, 1000]), N2 = r.av([50, 100, 200, 250]), U = r.av([230, 200, 100, 120]), x = U * N2 / N1; if (r.sjanse(.35)) return simO("transformator", `Du har ${U} V inn og ${N1} vindinger på primærsiden. Still inn sekundærsiden så du får omtrent ${sg(x, 3)} V ut.`, { u: U, n1: N1, n2: N2 > 500 ? 50 : 1000 }, { n2: N2 }, "ut", U / N1 * 20, `Spenningen ut er ${U} V · ${N2}/${tall(N1)} = ${sg(x, 3)} V. Du trenger ${N2} vindinger.`); return regn1(`En transformator har ${tall(N1)} vindinger på primærsiden og ${N2} på sekundærsiden. Spenningen inn er ${U} V vekselspenning. Hva er spenningen ut?`, x, "V", [R`\frac{U_2}{U_1}=\frac{N_2}{N_1}`, R`U_2=${U}\,\text{V}\cdot\frac{${N2}}{${tall(N1)}}=${sg(x)}\,\text{V}`], { feil: [[U * N1 / N2, "Færre vindinger ut gir lavere spenning ut. Snu brøken."]] }); }],
+    [345, 1, r => { const [k, l] = r.av([["et solcellepanel", [18, 20, 21, 22]], ["en vindturbin", [40, 42, 45]], ["et vannkraftverk", [88, 90, 92]]]), e = r.av(l), inn = r.av([200, 500, 1000, 2000, 5000]), ut = inn * e / 100, en = k === "et solcellepanel" ? "W" : "kW"; return r.sjanse(.5) ? regn1(`${stor(k)} får inn ${tall(inn)} ${en} og gir ${tall(ut)} ${en} elektrisk effekt. Hva er virkningsgraden?`, e, "%", [R`\eta=\frac{P_{\text{ut}}}{P_{\text{inn}}}=\frac{${tall(ut)}}{${tall(inn)}}=${e}\,\%`], { eks: true, feil: [[100 - e, "Det er tapet."]] }) : regn1(`${stor(k)} får inn ${tall(inn)} ${en} og har virkningsgrad ${e} %. Hvor stor er den elektriske effekten ut?`, ut, en, [R`P_{\text{ut}}=\eta\cdot P_{\text{inn}}=${tall(e / 100)}\cdot ${tall(inn)}=${tall(ut)}\,\text{${en}}`], { eks: true, feil: [[inn - ut, "Det er det som går tapt."]] }); }]],
+  rask: `
+Batteri gir # likestrøm # vekselstrøm|trefase|induksjon
+Stikkontakten gir # vekselstrøm # likestrøm|statisk strøm|solstrøm
+Frekvensen i nettet # 50 Hz # 230 Hz|100 Hz|400 Hz
+DC til AC # vekselretter # likeretter|sikring|måler
+AC til DC # likeretter # vekselretter|generator|spole
+Hever og senker spenning # transformator # batteri|sikring|solcelle
+Størst del av norsk strøm # vannkraft # solkraft|kullkraft|kjernekraft`
+});
+
+yf({
+  id: "lagring", kap: "Elektrisk energi", navn: "Lagre energi til senere", ikon: "🔋", om: "Elektro og datateknologi, og teknologi- og industrifag. Batteri, vannmagasin, hydrogen, varme og fjær.",
+  tips: "Hvor mye energi kommer ut igjen, hvor lenge kan den ligge, og hva er faren?",
+  F: { batt: () => F.bilde("ladebatteri", { navn: true }), hyd: () => F.bilde("hydrogenenergi", { navn: true }), sam: () => F.tabell([["Lager", "Ut igjen (omtrent)", "Passer til"], ["Litiumbatteri", "90 %", "timer og døgn"], ["Pumpekraft", "70–80 %", "døgn til sesong"], ["Hydrogen", "rundt en tredel", "tung transport, lang tid"]]) },
+  forklar: () => [
+    { t: "Strøm må lages i samme øyeblikk som den brukes. Men sola skinner ikke om natta, og vinden tar pauser. Derfor trenger vi **energilagre**. Du har mange rundt deg: batteriet i drillen, varmtvannstanken og fjæra i en klokke." },
+    { t: "Et **litiumionbatteri** lagrer energien kjemisk. Når du bruker det, går ionene gjennom væska inni og elektronene gjennom ledningen utenpå. Laderen presser dem tilbake. Trykk på delene.", f: F.bilde("ladebatteri", { utforsk: true }) },
+    { t: "Prøv å lade og bruke batteriet i modellen, og følg litiumet. Batterier slites litt for hver runde. De varer lenger når de ikke blir svært varme, og ikke står helt fulle eller helt tomme lenge.", f: F.sim("litiumlading", { ladet: 70, hva: "bruk" }) },
+    { t: "**Faren:** Et skadet litiumbatteri kan ta fyr, og brannen er vanskelig å slokke. Bruk riktig lader, lad på et underlag som ikke brenner, og ikke mens du sover. Er batteriet bulkete, hovent eller varmt: Slutt å bruke det, og lever det som **farlig avfall**." },
+    { t: "**Vannkraft med magasin** er Norges største energilager. I et **pumpekraftverk** pumpes vannet opp igjen når det er mye billig strøm. Energien er stillingsenergi: masse ganger 9,81 ganger høyde.", f: F.steg([R`E=m\cdot g\cdot h`, R`E=1\,000\,\text{kg}\cdot 9{,}81\,\text{m/s}^2\cdot 367\,\text{m}`, R`E\approx 3{,}6\,\text{MJ}=1\,\text{kWh}`]) },
+    { t: "**Hydrogen** lages ved å dele vann med strøm (elektrolyse). I en brenselcelle blir det til strøm igjen. Omtrent to tredeler av energien går tapt på veien, men hydrogen kan passe der batterier blir for tunge. Gassen er svært brennbar, så den krever egne regler og opplæring.", f: F.bilde("hydrogenenergi", { utforsk: true }) },
+    { t: "Andre lagre er **varme** (tank, stein, borehull), **trykkluft**, **svinghjul** og **fjærer**. Hvilket som er best, kommer an på bruken. Total virkningsgrad finner du ved å gange virkningsgradene med hverandre.", f: F.steg([R`\eta=0{,}65\cdot 0{,}55`, R`\eta\approx 0{,}36=36\,\%`]) },
+    { t: "Batterier trenger blant annet litium, kobber, nikkel og noen ganger kobolt. Utvinning kan skade natur og folk der gruvene er. Derfor er lang levetid, ombruk og **gjenvinning** viktig. Når du vurderer, ta med både det vi sparer og det vi må lage." }
+  ],
+  Q: `
+1 # Hva slags energi er lagret i et batteri? # Kjemisk energi # Stillingsenergi ~ Den er i vann og ting som er høyt oppe.|Lydenergi|Kjerneenergi # Stoffene i batteriet reagerer, og da går det strøm.
+1 # Hvor er energien lagret i et vannkraftverk? # I vannet høyt oppe i magasinet # I ledningene ned til byen|I generatoren mens den står stille|I turbinen # Vannet har stillingsenergi fordi det ligger høyt.
+1 # Hvor leverer du et ødelagt litiumbatteri? # Som farlig avfall # I restavfallet ~ Det kan ta fyr i søppelbilen.|I plastavfallet|I matavfallet # Butikker som selger batterier, må også ta imot brukte.
+12 # Hva går gjennom ledningen når batteriet brukes? # Elektroner # Litiumioner ~ De går inne i batteriet.|Atomkjerner|Luft # Elektronene går ute, og ionene går inni. # Hva er strøm i en metalltråd? # batt
+2 # Hvilke av disse lagrer energi? # Varmtvannstank|Spent fjær|Vannmagasin # Stikkontakt # Kontakten leder bare strømmen videre. De andre har energi som kan brukes senere.
+2 # Hva kommer ut av eksosrøret på en bil med brenselcelle? # Vanndamp # Karbondioksid|Hydrogen|Bensindamp # Hydrogen og oksygen blir til vann og strøm. # Se bakerst på bilen. # hyd
+2 # Hvilket lager i tabellen gir mest av energien tilbake? # Litiumbatteri # Hydrogen|Pumpekraft|De er like # Omtrent 90 % kommer ut igjen. # Finn det høyeste tallet. # sam
+2 # Batteriet i drillen er blitt hovent. Hva er riktig? # Slutte å bruke det og levere det inn # Stikke hull så gassen kommer ut ~ Det kan starte en brann. | Lade det en gang til for å se om det går over | Legge det i fryseren til neste dag # Et hovent batteri er skadet inni og kan ta fyr.
+23 # Hvorfor bruker vi ikke bare batterier til å lagre strøm fra sommer til vinter? # Det ville kreve enormt mange batterier # Batterier virker ikke når det er sommer | Batterier kan bare lagre vekselstrøm | Loven forbyr å lagre strøm lenge # Batterier egner seg for timer og døgn. Store magasin passer bedre for lang tid.
+3 # Hvorfor blir batteriet i en elbil svakere om vinteren? # Kjemien går saktere i kulde # Elektronene fryser fast i ledningen | Batteriet lekker strøm ut i snøen | Bilen blir tyngre når den er kald # Noe energi går også til å varme bilen. Rekkevidden kommer tilbake når det blir varmere.
+3 # Et varmtvannslager på 200 liter varmes om natta. Hva er fordelen? # Mindre belastning på nettet om dagen # Vannet blir varmere om natta | Vannet veier mindre om natta | Det trengs ikke isolasjon # Varme er lett å lagre i vann, men tanken må være godt isolert. Vannet må også holde minst 60–65 °C, så legionella ikke får vokse.
+3 # Hvorfor er hydrogen mer aktuelt for skip enn for vanlige personbiler? # Skip trenger mye energi på lange turer # Skip kan ikke bruke strøm når de er i saltvann | Hydrogen fryser ikke på havet | Personbiler er for lette til å kjøre på hydrogen # Batterier ville blitt svært store og tunge. På korte strekninger går ferger fint på batteri.
+3 # Hva er galt med setningen «Batteriet er en energikilde»? # Batteriet må først lades med energi fra noe annet # Batteriet har ingen energi, bare spenning | Batterier er alltid tomme når de er nye | Energi kan ikke være inne i ting # Et batteri er et **lager**. Kilden er for eksempel vannkraft eller sol.
+34 # Et batteri på 50 kWh tar imot 55 kWh under ladingen. Hva er det nærmeste til virkningsgraden? # 91 % # 110 %|50 %|5 % # 50 : 55 ≈ 0,91. Resten ble til varme i lader og batteri.
+4 # Du trenger et lager til en hytte uten strømnett, med solceller. Hva er mest praktisk? # Et batteri # Et pumpekraftverk|En hydrogentank med elektrolyse|Et svinghjul på taket # Batteriet passer til døgn og små mengder. Anlegg med høy strøm bør vurderes av elektriker.
+4 # Hvilket argument taler **mot** å bygge et pumpekraftverk? # Vannstanden endres ofte og kan skade livet i vannet # Vann kan ikke pumpes oppover | Det gir lavere virkningsgrad enn å la være å lagre noe | Vannet blir ødelagt og kan ikke brukes igjen # Fordelen er at vi kan lagre mye energi og støtte vind og sol. Begge deler må veies.
+4 # Hvorfor er det bedre for miljøet å bruke et gammelt elbilbatteri som lager i et bygg enn å smelte det om med en gang? # Energien som gikk med til å lage det, utnyttes lenger # Gamle batterier har mer energi enn nye | Omsmelting av batterier er forbudt i hele Europa | Batteriet blir nytt av å stå stille # Ombruk går foran gjenvinning. Kapasiteten er lavere, men bygget trenger ikke et lett batteri.
+45 # Strøm går gjennom elektrolyse (70 %), trykklagring (90 %) og brenselcelle (50 %). Hva er samlet virkningsgrad? # Omtrent 32 % # Omtrent 70 %|Omtrent 210 %|Omtrent 50 % # 0,70 · 0,90 · 0,50 = 0,315. Gang, ikke legg sammen.
+5 # Et verksted vil lade ti litiumbatterier om natta i et trangt trelager. Hva er den viktigste innvendingen? # Brann kan spre seg uten at noen merker det # Batteriene lader saktere i mørket | Lageret blir for kaldt av ladingen | Strømmen er dyrere om natta ~ Den er oftest billigere. # Lad der noen er til stede, på et sted som ikke brenner, med røykvarsler og avstand fra brennbare ting.
+5 # En leverandør oppgir at batteriet tåler «6 000 sykluser». Det lades én gang i døgnet. Hvor lenge varer det omtrent? # Rundt 16 år # Rundt 6 år|Rundt 60 år|Rundt 1,6 år # 6 000 : 365 ≈ 16,4. Batteriet virker fortsatt etterpå, men har mistet noe av kapasiteten.
+5 # En fergerute tar 20 minutter og går 30 ganger i døgnet. Hvilken løsning er best begrunnet? # Batteri, fordi turene er korte og den kan lade ved kai # Hydrogen, fordi det er det nyeste|Diesel, fordi motoren finnes fra før|Svinghjul, fordi det går rundt # Batteri gir høy virkningsgrad på korte strekninger. Kaia må ha nok effekt til hurtiglading.`,
+  P: `
+1 # Batterier lagrer kjemisk energi. # Batterier lager energi av ingenting.
+1 # Vann høyt oppe er et energilager. # Vann kan ikke brukes til å lagre energi.
+2 # Et hovent batteri skal ikke brukes. # Et hovent batteri er bare ekstra fullt.
+2 # Et batteri mister litt kapasitet med årene. # Et batteri blir bedre for hver gang det lades.
+3 # Batteri er best til timer og døgn, magasin til lang tid. # Batteri er best til å lagre strøm fra sommer til vinter.
+3 # Hydrogen lages ved å bruke energi. # Hydrogen er en gratis energikilde som ligger klar i vannet.
+4 # Samlet virkningsgrad finner du ved å gange. # Samlet virkningsgrad finner du ved å legge sammen.
+4 # Utvinning av metaller til batterier påvirker natur og folk. # Batterier er helt uten virkning på miljøet.
+5 # Valg av lager avhenger av mengde, tid, vekt og sikkerhet. # Det finnes ett energilager som er best til alt.`,
+  B: `
+1 # batteri # lagrer energi kjemisk og gir likestrøm # =
+1 # magasin # kunstig eller regulert innsjø der vann spares til kraftverket # =|vannmagasin
+2 # elektrolyse # å dele et stoff med strøm, for eksempel vann # =
+2 # brenselcelle # lager strøm av hydrogen og oksygen # =
+3 # pumpekraftverk # kraftverk som kan pumpe vannet opp igjen # =
+3 # kapasitet # hvor mye energi et lager kan romme # =
+4 # svinghjul # tungt hjul som lagrer bevegelsesenergi # =
+4 # energitetthet # hvor mye energi det er plass til per kilo eller liter # =`,
+  R: `
+23 # Sett veien for hydrogen i rekkefølge. # Vindkraft gir strøm | Strømmen deler vann | Hydrogenet lagres i en tank | Brenselcella lager strøm | Motoren driver bilen # Det er mange ledd, og det går tapt energi i hvert av dem.
+45 # Hvordan virker et pumpekraftverk gjennom et døgn? Sett i rekkefølge. # Strømmen er billig om natta | Pumpene løfter vannet opp i magasinet | Folk står opp, og forbruket øker | Vannet slippes ned gjennom turbinen | Kraftverket selger strøm # Kraftverket får igjen omtrent 70–80 % av energien, men til en høyere pris.`,
+  A: `
+12 # Koble lageret til energiformen. # vannmagasin = stillingsenergi | batteri = kjemisk energi | varmtvannstank = varme | svinghjul = bevegelsesenergi | spent fjær = elastisk energi #
+345 # Koble bruken til lageret som passer best. # drill = litiumbatteri | strøm til hele landet i en tørr vinter = vannmagasin | gulvvarme fra solfangere = vanntank | nødstrøm på sykehus de første minuttene = batteri i nødstrømsanlegg | spikerpistol = trykkluft #`,
+  Y: `
+23 # Når batteriet brukes, blir [kjemisk|elektrisk|kinetisk] energi til [elektrisk|kjemisk|lagret] energi. Når det lades, går det motsatt vei. # Laderen må bruke litt mer energi enn batteriet får lagret.
+45 # Et lager får 200 kWh inn og gir 150 kWh ut. Virkningsgraden er [75 %|50 %|133 %]. Det tapte, [50 kWh|150 kWh|350 kWh], er blitt til varme. # 150 : 200 = 0,75.`,
+  M: `
+34 # Trykk på det som er **utrygt** med litiumbatterier. # Han lader med laderen som fulgte med. | *Hun lader på sofaen mens hun sover. | De leverer brukte batterier i butikken. | *Han bruker et batteri som er bulkete. # Mykt underlag gir varme, og et skadet batteri kan ta fyr.`,
+  S: [{ g: "123", sp: "Hva slags energi er lagret her?", k: ["Kjemisk", "Stilling", "Varme"], hint: "Er det stoffer som kan reagere, noe høyt oppe, eller noe varmt?", t: `
+0 # Batteriet i drillen
+0 # Hydrogen i en tank
+0 # En sekk med ved
+1 # Vann bak en demning
+1 # Et lodd som er heist opp
+1 # Snø høyt oppe i fjellet
+2 # Vannet i varmtvannstanken
+2 # Varme steiner i en badstue
+2 # En kjeller med borehull som er varmet opp` },
+    { g: "345", sp: "Er dette en fordel med batteri eller med hydrogen?", k: ["Batteri", "Hydrogen"], hint: "Hvem har lite tap, og hvem har mye energi per kilo?", t: `
+0 # Omtrent 90 % av energien kommer ut igjen
+0 # Kan lades rett fra solceller
+0 # Enkelt å ha i en drill
+1 # Rask påfylling av store kjøretøy
+1 # Mye energi per kilo drivstoff
+1 # Kan lagres lenge uten å lades ut` }],
+  X: [[123, .8, paaBilde("ladebatteri")], [234, .5, paaBilde("hydrogenenergi")],
+    [345, 1.3, r => { const a = r.av([60, 65, 70, 75, 80]), b = r.av([40, 50, 55, 60]), c = r.sjanse(.4) ? 90 : 0, x = a * b * (c || 100) / 10000; return regn1(`Strøm lagres som hydrogen. Elektrolysen har virkningsgrad ${a} %${c ? ", kompresjon og lagring " + c + " %," : ""} og brenselcella ${b} %. Hva er den samlede virkningsgraden?`, x, "%", [R`\eta=${tall(a / 100)}${c ? `\\cdot ${tall(c / 100)}` : ""}\cdot ${tall(b / 100)}`, R`\eta=${sg(x / 100)}=${sg(x)}\,\%`], { feil: [[(a + b) / 2, "Du tok gjennomsnittet. Virkningsgradene skal ganges."], [a + b - 100, "Virkningsgradene skal ganges, ikke legges sammen."]], hint: "Gjør prosentene om til desimaltall og gang dem." }); }],
+    [345, 1.2, (r, n) => { if (r.sjanse(.5)) { const k = r.av([20, 40, 50, 60, 77]), p = r.av([2.3, 3.6, 7.4, 11]), t = k / p; return regn1(`Et batteri på ${k} kWh er tomt og skal lades med ${tall(p)} kW. Hvor lang tid tar det, hvis vi ser bort fra tap?`, t, "h", [R`t=\frac{E}{P}=\frac{${k}\,\text{kWh}}{${tall(p)}\,\text{kW}}=${sg(t)}\,\text{h}`], { feil: [[k * p, "Del energien på effekten."]] }); } const m = r.av([2000, 5000, 10000, 20000]), h = r.av([50, 100, 200, 400]), E = m * 9.81 * h / 1e6; return regn1(`Et pumpekraftverk løfter ${tall(m)} kg vann ${h} m opp. Hvor mye stillingsenergi får vannet?`, E, "MJ", [R`E=m\cdot g\cdot h=${tall(m)}\cdot 9{,}81\cdot ${h}`, R`E=${sg(E)}\,\text{MJ}`], { feil: [[m * h / 1e6, "Husk å gange med 9,81."]], hint: "Regn ut i joule først. 1 MJ er 1 000 000 J." }); }]],
+  rask: `
+Lagrer energi kjemisk # batteri # magasin|svinghjul|fjær
+Deler vann med strøm # elektrolyse # induksjon|forbrenning|filtrering
+Lager strøm av hydrogen # brenselcelle # solcelle|generator|transformator
+Hovent batteri er # farlig avfall # restavfall|ekstra fullt|som nytt
+40 kWh lades med 10 kW # 4 h # 400 h|0,25 h|30 h
+Vann pumpes opp igjen # pumpekraftverk # vindkraftverk|varmekraftverk|solcelleanlegg`
+});
+
+yf({
+  id: "overforing", kap: "Elektrisk energi", navn: "Energi på reise", ikon: "🗼", om: "Teknologi- og industrifag. Strømnett, tannhjul, hydraulikk, trykkluft og fjernvarme.",
+  tips: "Hvordan kommer energien fram, og hvor mye går tapt på veien?",
+  F: { nett: () => nett(), sys: () => F.tabell([["Overføring", "Virkningsgrad (omtrent)"], ["Tannhjul", "95–99 %"], ["Reim eller kjede", "90–98 %"], ["Hydraulikk", "70–85 %"], ["Trykkluft", "5–15 %"]]), hyd: () => F.tabell([["", "Lite stempel", "Stort stempel"], ["Areal", "5 cm²", "100 cm²"], ["Kraft", "200 N", "4 000 N"], ["Flytter seg", "40 cm", "2 cm"]]) },
+  forklar: () => [
+    { t: "En maskin i verkstedet får energien sin langveisfra. Først gjennom strømnettet, så kanskje gjennom en motor, en olje under trykk eller et tannhjul. Hvert ledd gir et **tap**. Å velge riktig måte å **overføre** energi på er en stor del av industrifaget." },
+    { t: "**Strømnettet:** Transformatoren hever spenningen før den lange reisen og senker den før husene. I Norge går tapet i nettet samlet på rundt 5–8 % av strømmen, og det blir til varme i ledningene.", f: nett() },
+    { t: "**Hvorfor høy spenning?** Samme effekt kan sendes med mye spenning og lite strøm. Tapet avhenger av strømmen **i andre**: Tidelen av strømmen gir en hundredel av tapet.", f: F.steg([R`I=\frac{P}{U}`, R`P_{\text{tap}}=R\cdot I^2`]) },
+    { t: "**Mekanisk overføring:** Tannhjul, reimer og aksler. Et lite hjul som driver et stort, gir lavere fart, men større dreiemoment. Tell tennene og prøv.", f: F.sim("tannhjul", { z1: 12, z2: 24, kob: "tenner" }) },
+    { t: "**Hydraulikk:** Olje kan nesten ikke presses sammen, så trykket er likt overalt. Et lite stempel gir stor kraft på et stort stempel. Men du får ingenting gratis: Det store flytter seg kortere. Prøv jekken.", f: F.sim("hydraulikk", { F: 200, A1: 5, A2: 300, s: 0 }) },
+    { t: "**Fare:** En tynn stråle av hydraulikkolje under høyt trykk kan gå rett gjennom huden. Det kan se ut som et lite stikk, men er **alltid** en akutt skade: Ring 113. Let aldri etter lekkasje med hånda, bruk et papp- eller trestykke. Slipp ut trykket før du åpner et anlegg." },
+    { t: "**Trykkluft** er praktisk og trygg i våte og eksplosjonsfarlige rom, men dyr: Det meste av strømmen blir til varme i kompressoren, og lekkasjer kan være store. Derfor lønner det seg å tette lekkasjer og ikke bruke trykkluft til å feie gulv.", f: F.tabell([["Overføring", "Virkningsgrad (omtrent)"], ["Tannhjul", "95–99 %"], ["Reim eller kjede", "90–98 %"], ["Hydraulikk", "70–85 %"], ["Trykkluft", "5–15 %"]]) },
+    { t: "Varme kan også sendes: I et **fjernvarmenett** går varmt vann i isolerte rør fra for eksempel et forbrenningsanlegg eller en fabrikk til boliger. Da brukes varme som ellers ville gått til spille. Det lønner seg når avstanden er kort og mange bor tett." }
+  ],
+  Q: `
+1 # Hva gjør en transformator før strømmen sendes langt? # Hever spenningen # Senker spenningen ~ Det skjer nær husene.|Lagrer strømmen|Gjør vekselstrøm om til likestrøm # Høyere spenning gir mindre strøm og mindre tap.
+1 # Hva fører energien videre i en hydraulisk jekk? # Olje under trykk # Luft|Et tau|Magneter # Olje kan nesten ikke presses sammen, så trykket går rett til det store stempelet.
+1 # Hva blir tapet i strømledningene til? # Varme # Lys|Ny strøm|Ingenting # Elektronene støter mot metallionene, og ledningen blir litt varmere.
+12 # Hvor i nettet er spenningen høyest? # I høyspentledningen # I huset|I stikkontakten|I kraftverket # Hovedlinjene har 300 000–420 000 V. # Hvilket nummer har de høye mastene? # nett
+2 # Hva skjer når et tannhjul med 10 tenner driver et med 40? # Det store går saktere, men med større dreiemoment # Det store går fortere, men med mindre dreiemoment | Begge går like fort, siden tennene er like store | Det store står stille til det lille har gått hundre ganger rundt # Forholdet er 40 : 10 = 4. Farten blir en firedel og dreiemomentet fire ganger så stort.
+2 # Hvilken overføring i tabellen har størst tap? # Trykkluft # Tannhjul|Hydraulikk|Reim # Bare 5–15 % av strømmen blir til nyttig arbeid. Resten blir mest varme i kompressoren. # Lavest virkningsgrad betyr størst tap. # sys
+2 # Hvordan skal du lete etter lekkasje på en hydraulikkslange? # Med et stykke papp # Med bar hånd ~ Strålen kan gå gjennom huden.|Med tunga|Med en lighter # Olje under høyt trykk skjærer seg inn i huden. Slipp ut trykket før reparasjon.
+2 # Hvilke fordeler har fjernvarme? # Kan bruke spillvarme|Mange deler ett anlegg # Virker best langt ute på bygda|Trenger ingen rør # Varmen må fraktes i isolerte rør, så det lønner seg der folk bor tett.
+23 # Se på tabellen for jekken. Hva må du «betale» for at kraften blir 20 ganger så stor? # Du må trykke 20 ganger så langt # Du må bruke 20 ganger så mye energi|Du må vente 20 timer|Du må ha 20 ganger så varm olje # Arbeidet er likt: 200 N · 0,40 m = 80 J og 4 000 N · 0,02 m = 80 J. # Sammenlign hvor langt stemplene flytter seg. # hyd
+3 # Samme effekt sendes med ti ganger så høy spenning. Hva skjer med tapet i ledningen? # Det blir en hundredel # Det blir en tidel ~ Strømmen blir en tidel, men tapet følger strømmen i andre.|Det blir ti ganger så stort|Det er uendret # Tapet er R · I². (1/10)² = 1/100.
+3 # Hvorfor brukes trykkluft i lakkbokser, selv om det er dyrt? # Verktøyet gir ikke gnister # Luft er lettere enn strøm å måle | Lakken tørker av trykket i slangen | Trykkluft har høyere virkningsgrad enn elektrisk verktøy # I lufta kan det være brennbar damp. Da veier sikkerhet tyngre enn energi.
+3 # Hvorfor er rør i et fjernvarmenett isolert? # For å minske varmetapet på veien # For å holde vannet flytende om sommeren | For at vannet skal gå fortere nedover | For å hindre at rørene lager strøm # Varmen går ellers ut i den kalde jorda.
+3 # En kompressor går hele helga selv om ingen er på jobb. Hva er trolig grunnen? # Det lekker luft et sted # Den øver seg til mandag | Lufta blir tyngre når det er stille | Det er for lite strøm i kontakten # Trykket faller, og kompressoren må fylle på. Lytt etter hvesing, og steng ventilen når dere går.
+34 # En jekk har stempler på 4 cm² og 80 cm². Du trykker med 150 N. Hvor stor blir kraften på det store? # 3 000 N # 7,5 N|600 N|12 000 N # 80 : 4 = 20, og 20 · 150 N = 3 000 N.
+4 # Et område skal få mer strøm. Valget står mellom luftledning og jordkabel. Hva taler for luftledningen? # Lavere pris og lettere å reparere # Den er usynlig|Den tar ikke plass i terrenget|Den tåler alltid vind og is bedre # Jordkabel synes mindre, men er dyrere og tar lengre tid å reparere. Både natur, naboer og kostnad må med.
+4 # En produksjonslinje kan bruke elektriske eller trykkluftdrevne sylindre. Hvordan bør du sammenligne? # Energibruk, sikkerhet og vedlikehold over hele levetiden # Bare hva sylindrene koster å kjøpe | Hvilken som lager mest lyd | Hvilken som er tyngst # Trykkluft er ofte billig å kjøpe, men dyrt å bruke.
+4 # Hvorfor går det tapt mindre energi med tannhjul enn med hydraulikk? # Oljen må gjennom ventiler og slanger med friksjon # Tannhjul har ingen friksjon, uansett hvor mye de brukes | Tannhjul lager litt ny energi hver gang de treffer hverandre | Oljen fordamper når den blir presset sammen # Hydraulikk er likevel best når det trengs stor kraft på et trangt sted.
+45 # En motor (90 %) driver en pumpe (80 %) som driver en sylinder (90 %). Hvor stor del av strømmen blir til arbeid? # Omtrent 65 % # Omtrent 87 % ~ Det er gjennomsnittet. Virkningsgradene skal ganges.|Omtrent 260 %|Omtrent 80 % # 0,90 · 0,80 · 0,90 = 0,648.
+5 # En lærling fikk et lite stikk i hånda fra en hydraulikkslange. Det gjør ikke vondt. Hva er riktig? # Ringe 113 med en gang # Sette på plaster og jobbe videre ~ Oljen kan ødelegge vevet inni hånda på få timer.|Skylle hånda og vente til i morgen|Klemme ut oljen # Slike skader ser ofte ufarlige ut, men trenger rask operasjon.
+5 # Du måler at en trykkluftmaskin bruker like mye strøm om natta som halvparten av dagforbruket. Hvor mye av dagforbruket kan være lekkasje? # Opptil halvparten # Ingenting|Alt sammen|En tidel # Når ingen bruker luft, går all strømmen til lekkasjer. De lekker like mye om dagen.
+5 # Et smelteverk har mye varmt vann til overs på 40 °C. Naboen er et veksthus. Hva er det beste forslaget? # Sende varmen i rør til veksthuset # Bruke vannet til å drive en dampturbin ~ 40 °C er for lav temperatur til det. | Slippe det i elva, siden det er rent | Varme det opp mer og lagre det i en bøtte # Lunkent vann har lav energikvalitet, men passer godt til å varme luft og jord til planter.`,
+  P: `
+1 # Høy spenning gir lite tap over lange avstander. # Lav spenning gir minst tap over lange avstander.
+1 # Tapt energi i ledninger blir til varme. # Tapt energi i ledninger er borte for alltid.
+2 # Trykket er likt overalt i en hydraulisk jekk. # Trykket er størst under det store stempelet.
+2 # Et lite tannhjul som driver et stort, gir lavere fart. # Et lite tannhjul som driver et stort, gir høyere fart.
+3 # Trykkluft har lav virkningsgrad. # Trykkluft er den billigste energien i et verksted.
+3 # Hydraulikkolje gjennom huden er en akutt skade. # Hydraulikkolje gjennom huden går over av seg selv.
+4 # Dobbelt så stor strøm gir fire ganger så stort tap. # Dobbelt så stor strøm gir dobbelt så stort tap.
+4 # Hydraulikk gir større kraft, men kortere bevegelse. # Hydraulikk gir både større kraft og lengre bevegelse.
+5 # Spillvarme må brukes i nærheten for å lønne seg. # Lunkent vann kan sendes over hele landet uten tap.`,
+  B: `
+1 # høyspentledning # frakter strøm langt med svært høy spenning # =
+1 # tannhjul # hjul med tenner som overfører bevegelse til et annet # =
+2 # hydraulikk # overføring av kraft med olje under trykk # =
+2 # pneumatikk # bruk av trykkluft til å gjøre arbeid # =|trykkluft
+3 # utveksling # forholdet mellom antall tenner på to tannhjul # =|girutveksling
+3 # nettap # energien som blir til varme i strømnettet # =
+4 # dreiemoment # hvor sterkt noe vris rundt # =
+4 # spillvarme # varme som blir til overs og ellers går tapt # =`,
+  R: `
+12 # Sett strømmens vei i rekkefølge. # kraftverk | transformator som hever spenningen | høyspentledning | transformator som senker spenningen | stikkontakt # Spenningen heves for reisen og senkes for bruken.
+345 # Sett rekkefølgen for trygt arbeid på et hydraulisk anlegg. # Stopp maskinen | Lås og merk bryteren | Senk det som henger | Slipp ut trykket | Åpne koblingen # Trykk kan være lagret i anlegget lenge etter at motoren er stoppet.`,
+  A: `
+12 # Koble overføringen til eksemplet. # kjede = sykkel | hydraulikk = gravemaskin | trykkluft = muttertrekker | aksel = propell på båt | fjernvarme = radiatorer i en blokk #
+345 # Koble overføringen til den viktigste ulempen. # trykkluft = lav virkningsgrad | hydraulikk = kan lekke olje | reim = kan slure | luftledning = synes i landskapet | fjernvarme = krever at mange bor tett #`,
+  Y: `
+23 # Et tannhjul med 20 tenner driver et med 60. Det store går rundt [en tredel|tre|en halv] ganger så fort, og dreiemomentet blir [tre ganger|en tredel|halvparten] så stort. # 60 : 20 = 3.
+45 # Dobles spenningen og effekten er den samme, blir strømmen [halvert|doblet|firedoblet]. Da blir tapet i ledningen [en firedel|halvert|doblet]. # Tapet følger strømmen i andre: (1/2)² = 1/4.`,
+  M: `
+34 # Trykk på det som er **farlig**. # Han lette etter lekkasjen med papp. | *Hun kjente etter lekkasjen med fingeren. | De låste bryteren før de åpnet anlegget. | *Han blåste støv av klærne med trykkluft. # Trykkluft mot kroppen kan skade øyne, ører og hud, og presse luft inn i kroppen.`,
+  S: [{ g: "123", sp: "Hva fører energien videre?", k: ["Olje", "Luft", "Faste deler"], hint: "Væske, gass eller metall og gummi?", t: `
+0 # Gravemaskin
+0 # Biljekk med stempel
+0 # Bremsene i en personbil # bremsevæske er en olje eller lignende væske
+1 # Spikerpistol med slange
+1 # Dørene på mange busser
+1 # Muttertrekker med slange
+2 # Girkasse
+2 # Sykkelkjede
+2 # Kilereim på en vifte` },
+    { g: "345", sp: "Minker eller øker tiltaket tapene?", k: ["Minker", "Øker"], hint: "Blir det mindre friksjon, mindre strøm eller mindre lekkasje?", t: `
+0 # Heve spenningen i nettet
+0 # Smøre tannhjulene
+0 # Tette lekkasjer i luftslangene
+0 # Isolere fjernvarmerørene
+1 # Bruke tynnere kabel
+1 # Skru opp lufttrykket mer enn nødvendig
+1 # La reimen være slakk så den slurer
+1 # Dra slangen gjennom mange skarpe bøyer` }],
+  X: [[123, 1, r => { const k = r.hel(0, 4); return r.sjanse(.5) ? { type: "valg", sp: "Hva heter delen med spørsmålstegn?", fig: nett({ navn: false, spor: k }), svar: NETT[k][0], feil: r.trekk(NETT.filter((_, i) => i !== k), 3).map(v => v[0]), hint: "Følg strømmen fra venstre mot høyre.", losning: `Fra venstre: ${NETT.map(v => v[0]).join(", ")}. **${stor(NETT[k][0])}**: ${NETT[k][1]}` } : { type: "valg", sp: "Hva skjer ved delen med spørsmålstegn?", fig: nett({ navn: false, spor: k }), svar: NETT[k][1], feil: r.trekk(NETT.filter((_, i) => i !== k), 3).map(v => v[1]), hint: "Finn først ut hva delen heter.", losning: `Det er **${NETT[k][0]}**. ${NETT[k][1]}` }; }],
+    [2345, 1, (r, n) => { const z1 = r.av([10, 12, 16, 20]), f = r.av([2, 3, 4].filter(x => z1 * x <= 40)), z2 = z1 * f, u = z2 / z1, o = r.av([600, 900, 1200, 1500]), x = o / u; if (r.sjanse(.4)) return simO("tannhjul", `Det blå hjulet har ${z1} tenner. Still inn det oransje så det går rundt ${u === 2 ? "halvparten" : tall(sif(1 / u, 2))}${u === 2 ? "" : " ganger"} så fort.`, { z1, z2: z2 === 8 ? 40 : 8 }, { z2 }, "forhold", 1.9 / z1, `Utvekslingen skal være ${tall(sif(u, 3))}. ${z1} · ${tall(sif(u, 3))} = ${z2} tenner.`); return regn1(`En motor går ${tall(o)} omdreininger per minutt og har et tannhjul med ${z1} tenner. Det driver et hjul med ${z2} tenner. Hvor fort går det store hjulet?`, x, "omdreininger per minutt", [R`i=\frac{${z2}}{${z1}}=${tall(sif(u, 3))}`, R`n=\frac{${tall(o)}}{${tall(sif(u, 3))}}=${sg(x)}`], { feil: [[o * u, "Et større hjul går saktere, ikke fortere."]] }); }],
+    [345, 1.2, r => { const A1 = r.av([2, 4, 5, 10]), f = r.av([10, 20, 25, 40]), A2 = A1 * f, F1 = r.av([100, 150, 200, 300]), F2 = F1 * f; return r.sjanse(.5) ? regn1(`En hydraulisk jekk har stempler på ${A1} cm² og ${A2} cm². Du trykker med ${F1} N på det lille. Hvor stor blir kraften på det store?`, F2, "N", [R`\frac{F_2}{A_2}=\frac{F_1}{A_1}`, R`F_2=${F1}\,\text{N}\cdot\frac{${A2}}{${A1}}=${tall(F2)}\,\text{N}`], { eks: true, feil: [[F1 / f, "Det store stempelet får **større** kraft. Snu brøken."]] }) : regn1(`En jekk har stempler på ${A1} cm² og ${A2} cm². Den skal løfte noe som krever ${tall(F2)} N. Hvor hardt må du trykke på det lille stempelet?`, F1, "N", [R`F_1=${tall(F2)}\,\text{N}\cdot\frac{${A1}}{${A2}}=${F1}\,\text{N}`], { eks: true, feil: [[F2 * f, "Du trenger mindre kraft enn lasten, ikke mer."]] }); }],
+    [45, 1, r => { const P = r.av([10000, 20000, 46000]), U = r.av([230, 400, 1000, 10000]), Rl = r.av([.2, .5, 1]), I = P / U, T = Rl * I * I; return T > 0 && T < .4 * P ? regn1(`En ledning har motstand ${tall(Rl)} Ω. Den skal frakte ${tall(P / 1000)} kW ved ${tall(U)} V. Hvor stor effekt går tapt i ledningen?`, T, "W", [R`I=\frac{P}{U}=\frac{${tall(P)}\,\text{W}}{${tall(U)}\,\text{V}}=${sg(I, 3)}\,\text{A}`, R`P_{\text{tap}}=R\cdot I^2=${tall(Rl)}\cdot ${sg(I, 3)}^2=${sg(T)}\,\text{W}`], { feil: [[Rl * I, "Husk at strømmen skal opphøyes i andre."]], hint: "Finn strømmen først." }) : regn1(`En ledning skal frakte ${tall(P / 1000)} kW ved ${tall(U)} V. Hvor stor blir strømmen?`, I, "A", [R`I=\frac{P}{U}=\frac{${tall(P)}\,\text{W}}{${tall(U)}\,\text{V}}=${sg(I)}\,\text{A}`]); }]],
+  rask: `
+Hever spenningen før nettet # transformator # generator|sikring|måler
+Kraft med olje under trykk # hydraulikk # pneumatikk|elektronikk|mekanikk
+Kraft med trykkluft # pneumatikk # hydraulikk|optikk|akustikk
+Halv strøm gir tap som er # en firedel # halvparten|dobbelt|likt
+10 tenner driver 30, farten blir # en tredel # tre ganger så stor|lik|en tidel
+Lavest virkningsgrad # trykkluft # tannhjul|kjede|hydraulikk`
+});
 }

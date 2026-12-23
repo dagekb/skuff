@@ -316,4 +316,444 @@ Et bønneteppe # ting # lære|myte|etikk
 Middag i menigheten # fellesskap # lære|myte|dogme
 Humanismen er et … # livssyn # ritual|dogme|tempel`
 });
+
+/* ============================== UTBREDELSE ==============================
+   Verden: Pew Research Center, tall for 2020 (rapport fra juni 2025). Norge: SSB, Den norske kirke ved utgangen av 2025, andre tros- og livssynssamfunn 1. januar 2026. */
+const VERDEN = [["kristne", 28.8, 30.6], ["muslimer", 25.6, 23.8], ["uten religion", 24.2, 23.3], ["hinduer", 14.9, 14.9], ["buddhister", 4.1, 4.9]];
+const NORGE8 = [["kristne samfunn utenfor Den norske kirke", 391292], ["muslimske samfunn", 201899], ["livssynssamfunn", 159275], ["buddhistiske samfunn", 22802], ["hinduistiske samfunn", 14903], ["sikhenes samfunn", 4518], ["bahá'í", 1030], ["jødiske samfunn", 770]];
+const LANDTRO = [
+  ["asia", "ID", "Landet med flest muslimer i verden, omtrent 240 millioner.", "12345", "Øyriket ligger mellom Asia og Australia."],
+  ["asia", "IN", "Her bor de aller fleste av verdens hinduer, og i tillegg over 200 millioner muslimer.", "12345", "Det er et av de to landene i verden med flest innbyggere."],
+  ["asia", "CN", "Omtrent to av tre mennesker i verden uten religion bor i dette landet.", "12345", "Det er et svært stort land i Øst-Asia."],
+  ["asia", "PH", "En øystat øst for Vietnam der de fleste er katolikker.", "2345", "Hovedstaden heter Manila."],
+  ["asia", "NP", "Et fjelland der de fleste er hinduer. Mange mener at Buddha ble født her.", "345", "Landet ligger mellom India og Kina."],
+  ["asia", "TH", "Rundt ni av ti er buddhister i dette landet i Sørøst-Asia.", "2345", "Hovedstaden heter Bangkok."],
+  ["asia", "IR", "De fleste her er sjiamuslimer, og hovedstaden er Teheran.", "345", "Landet ligger øst for Irak."],
+  ["asia", "JP", "Mange deltar i ritualer fra både shinto og buddhismen, selv om de fleste sier at de ikke har noen religion.", "345", "Landet består av øyer øst for Korea."],
+  ["asia", "PK", "Det ble et eget land for muslimer i 1947, da Britisk India ble delt. I dag er det et av landene med flest muslimer.", "45", "Landet ligger rett vest for India."],
+  ["midtosten", "SA", "Her ligger Mekka og Medina, de to helligste byene i islam.", "12345", "Landet dekker det meste av Den arabiske halvøya."],
+  ["midtosten", "IL", "Det eneste landet i verden der flertallet er jøder.", "2345", "Landet ligger ved østkysten av Middelhavet."],
+  ["midtosten", "TR", "De fleste her er muslimer. I den største byen, Istanbul, bor også lederen for den ortodokse kirken i Konstantinopel.", "345", "Landet ligger både i Asia og Europa."],
+  ["afrika", "EG", "De fleste er muslimer, men her finnes også den koptiske kirken, en av de eldste kirkene i verden.", "2345", "Tenk på Nilen og pyramidene."],
+  ["afrika", "ET", "Her ble kristendommen statsreligion alt på 300-tallet. I Lalibela er kirkene hogd ut av fjellet.", "345", "Landet ligger på Afrikas horn, vest for Somalia."],
+  ["afrika", "NG", "Afrikas mest folkerike land. Det bor mange muslimer i nord og mange kristne i sør.", "2345", "Landet ligger innerst i Guineabukta i Vest-Afrika."],
+  ["afrika", "ZA", "De fleste er kristne. Biskop Desmond Tutu kjempet mot rasismen her.", "345", "Se helt sør på kontinentet."],
+  ["europa", "GR", "Nesten alle her har tilknytning til den ortodokse kirken.", "2345", "Hovedstaden er Aten."],
+  ["europa", "PL", "Et land der de fleste er katolikker. Pave Johannes Paul 2. kom herfra.", "2345", "Landet ligger rett øst for Tyskland."],
+  ["europa", "CZ", "Et av landene i Europa der flertallet sier at de ikke har noen religion.", "345", "Hovedstaden er Praha."],
+  ["europa", "IE", "En øystat der de fleste er katolikker. Sankt Patrick er skytshelgen.", "345", "Landet ligger vest for Storbritannia."],
+  ["soramerika", "BR", "Landet med flest katolikker i verden.", "12345", "Det er det største landet i verdensdelen."]
+];
+const landtroO = (n, r) => { const x = r.av(LANDTRO.filter(l => l[3].includes(n))), navn = LAND[x[1]].navn; return { type: "kart", kart: x[0], svar: x[1], sp: n < 3 ? `Trykk på **${navn}**.\n\n${x[2]}` : `Hvilket land er dette? Trykk på det.\n\n«${x[2]}»`, hint: x[4], losning: { t: `**${navn}:** ${x[2]}`, f: F.kart(x[0], { farg: { [x[1]]: "oransje" }, navn: [x[1]] }) } }; };
+const KILDEPEW = "Tallene er fra Pew Research Center og gjelder 2020.", KILDESSB = "Kilde: SSB, 1. januar 2026.";
+const hundreFig = () => F.soyler([["kristne", 29], ["muslimer", 26], ["uten religion", 24], ["hinduer", 15], ["buddhister", 4], ["andre", 2]], { over: true });
+Object.assign(FIG, {
+  hundre: hundreFig,
+  krireg: () => F.soyler([["Afrika sør for Sahara", 31], ["Latin- Amerika", 24], ["Europa", 22], ["Nord- Amerika", 10], ["andre steder", 13]], { over: true, enhet: "%" }),
+  musreg: () => F.soyler([["Asia og Stillehavet", 59], ["Midtøsten og Nord-Afrika", 20], ["Afrika sør for Sahara", 18], ["Europa og Amerika", 3]], { over: true, enhet: "%" }),
+  norge8: () => F.tabell([["Medlemmer", "Antall"], ["Den norske kirke", "3 431 223"], ...NORGE8.map(([a, b]) => [stor(a), tall(b)])]),
+  kirkefall: () => F.utvikling([[1994, 85], [2020, 68], [2025, 61]], { enhet: "%", navn: "Andel av folket i Den norske kirke" }),
+  asiakart: () => F.kart("asia", { farg: { IN: "oransje", NP: "oransje", ID: "gronn", PK: "gronn", BD: "gronn", TH: "gul", KH: "gul", LA: "gul", MM: "gul", LK: "gul", BT: "gul", MN: "gul" }, navn: ["IN", "ID", "PK", "TH", "MN"], alt: "Kart over Asia der noen land er farget" }),
+  fire: () => F.tabell([["Spørsmålet", "Måler"], ["Er du medlem?", "medlemskap"], ["Regner du deg som kristen?", "tilhørighet"], ["Tror du på Gud?", "tro"], ["Hvor ofte ber du?", "praksis"]]),
+  tenktland: () => F.tabell([["Tenkt land", "2000", "2020"], ["Innbyggere", "10 millioner", "20 millioner"], ["Hinduer", "4 millioner", "6 millioner"], ["Andel hinduer", "40 %", "30 %"]]),
+  totider: () => F.tabell([["Andel av verden", "2010", "2020"], ...VERDEN.map(([a, b, c]) => [stor(a), tall(c) + " %", tall(b) + " %"])])
+});
+// Tall fra ekte tabeller: les, sammenlign og regn
+const norgeO = (n, r) => {
+  const l = r.trekk(NORGE8, n < 3 ? 4 : 5), s = [...l].sort((a, b) => b[1] - a[1]), fig = F.tabell([["Medlemmer i Norge", "Antall"], ...l.map(([a, b]) => [stor(a), tall(b)])]), k = r.av(n < 3 ? ["stor", "liten"] : ["rekke", "rekke", "runde"]);
+  if (k === "rekke") return { type: "rekke", sp: "Sett gruppene i rekkefølge etter antall medlemmer. Den største først.", fig, svar: s.slice(0, 5).map(x => stor(x[0])), hint: "Se på hvor mange sifre tallene har, før du ser på det første sifferet.", losning: s.map(x => `${stor(x[0])}: ${tall(x[1])}`).join("\n") + "\n" + KILDESSB };
+  if (k === "runde") { const x = r.av(l.filter(y => y[1] > 4000)), v = Math.round(x[1] / 1000) * 1000; return { type: "tall", sp: `Hvor mange medlemmer har gruppen **${x[0]}**? Rund av til nærmeste tusen.`, fig, svar: v, hint: "Se på hundrerne. Er det 5 eller mer, runder du opp.", losning: `${tall(x[1])} ligger nærmest **${tall(v)}**. Runde tall er lettere å huske og å sammenligne. ${KILDESSB}` }; }
+  const x = k === "stor" ? s[0] : s[s.length - 1]; return { type: "valg", sp: `Hvilken av gruppene i tabellen har ${k === "stor" ? "**flest**" : "**færrest**"} medlemmer?`, fig, svar: stor(x[0]), feil: l.filter(y => y !== x).map(y => stor(y[0])), hint: "Se på hvor mange sifre hvert tall har.", losning: `${stor(x[0])} har ${tall(x[1])} medlemmer. ${KILDESSB} Den norske kirke er ikke med i tabellen. Den er mye større.` };
+};
+const hundreO = (n, r) => {
+  const H = [["kristne", 29], ["muslimer", 26], ["uten religion", 24], ["hinduer", 15], ["buddhister", 4]], [a, b] = r.trekk(H, 2).sort((x, y) => y[1] - x[1]);
+  if (n < 2) return { type: "tall", sp: `Tenk deg at verden var en landsby med 100 innbyggere. Hvor mange av dem ville vært **${a[0]}**?`, fig: hundreFig(), svar: a[1], hint: `Finn søylen der det står ${a[0]}.`, losning: `Søylen viser ${a[1]}. Det betyr at omtrent ${a[1]} prosent av alle mennesker er ${a[0]}. ${KILDEPEW}` };
+  return { type: "tall", sp: `Verden er en landsby med 100 innbyggere. Hvor mange **flere** er ${a[0]} enn ${b[0]}?`, fig: hundreFig(), svar: a[1] - b[1], hint: "Les av begge søylene, og finn forskjellen.", losning: `${a[1]} − ${b[1]} = **${a[1] - b[1]}**. ${KILDEPEW}` };
+};
+const poengO = (n, r) => { const x = r.av(VERDEN.filter(v => v[1] !== v[2])), opp = x[1] > x[2], d = Math.round(Math.abs(x[1] - x[2]) * 10) / 10; return { type: "tall", sp: `Hvor mange **prosentpoeng** ${opp ? "økte" : "sank"} andelen ${x[0]} fra 2010 til 2020?`, fig: FIG.totider(), svar: d, hint: "Prosentpoeng er forskjellen mellom to prosenttall. Trekk det minste fra det største.", losning: `${tall(Math.max(x[1], x[2]))} − ${tall(Math.min(x[1], x[2]))} = **${tall(d)}** prosentpoeng. ${KILDEPEW}` }; };
+const andelO = (n, r) => {
+  const p = r.av([5, 10, 15, 20, 25, 30, 40, 60]), N = r.av([200, 400, 500, 800, 1000, 2000, 5000, 20000]), g = r.av(["katolikker", "muslimer", "humanister", "buddhister", "pinsevenner", "hinduer"]), a = N * p / 100;
+  if (n < 5) return { type: "tall", sp: `I en tenkt by bor det ${tall(N)} mennesker. ${tall(a)} av dem er ${g}. Hvor mange **prosent** er det?`, svar: p, enhet: "%", hint: "Finn først hvor mange én prosent av innbyggerne er.", losning: `Én prosent av ${tall(N)} er ${tall(N / 100)}. ${tall(a)} : ${tall(N / 100)} = **${p}**. Altså er ${p} % av byen ${g}.` };
+  const N2 = N * 2, p2 = r.av([5, 10, 15, 20, 25, 30, 35, 40, 45, 55].filter(q => q < p && q * 2 > p)), a2 = N2 * (p2 || 0) / 100; if (!p2) return andelO(4, r);
+  return { type: "valg", sp: `En tenkt by vokser fra ${tall(N)} til ${tall(N2)} innbyggere. Antallet ${g} går fra ${tall(a)} til ${tall(a2)}. Hva har skjedd?`, svar: "Antallet har økt, men andelen har sunket", feil: ["Både antallet og andelen har økt", "Antallet har sunket, men andelen har økt", "Både antallet og andelen har sunket"], hint: "Regn ut prosenten før og etter. Har byen vokst raskere enn gruppen?", losning: `Før: ${tall(a)} av ${tall(N)} er ${p} %. Etter: ${tall(a2)} av ${tall(N2)} er ${p2} %. Det er flere ${g} enn før, men byen har vokst enda mer.` };
+};
+aattende({
+  id: "kr8-utbredelse", navn: "Religion i verden og i Norge", ikon: "🗺️", om: "Hvor mange, hvor de bor, og hva tallene egentlig forteller.",
+  forklar: () => [
+    { t: "Tenk deg at hele verden var en landsby med 100 innbyggere. Omtrent 29 ville vært kristne, 26 muslimer, 24 uten religion og 15 hinduer. Søylen «andre» har plass til sikher, jøder, bahá'íer, folk med lokale religioner og flere til. Bare rundt 0,2 prosent av verden er jøder. *Kilde: Pew Research Center, tall for 2020.*", f: hundreFig() },
+    { t: "Hvem har telt? Ingen har spurt alle. Tallene er satt sammen av folketellinger, store spørreundersøkelser og registre fra over 200 land og områder. De er derfor *anslag*. «Uten religion» betyr heller ikke alltid «tror ikke på noe»: I USA sier omtrent halvparten av dem at de tror på Gud eller en høyere makt.", f: F.flyt(["Folketellinger, undersøkelser og registre", "Forskere sammenligner og regner", "Et anslag for hvert land", "Tall for hele verden"]) },
+    { t: "Mange tenker på **kristendommen** som europeisk. Men i dag bor det flest kristne i Afrika sør for Sahara. For litt over hundre år siden bodde de fleste i Europa. Flytter tyngden i en religion seg, endrer også sangene, gudstjenestene og lederne seg.", f: FIG.krireg() },
+    { t: "Mange tenker på **islam** som arabisk. Men bare rundt en femdel av muslimene bor i Midtøsten og Nord-Afrika. Flest bor i Asia, og Indonesia har flest av alle land. *Araber* sier noe om språk og kultur. *Muslim* sier noe om religion. Det finnes arabere som er kristne, og muslimer flest er ikke arabere.", f: FIG.musreg() },
+    { t: "På kartet er noen land i Asia farget. *Oransje:* land der flertallet er hinduer, India og Nepal. Der bor 97 prosent av alle hinduer. *Gult:* land der flertallet er buddhister. *Grønt:* tre av landene med flest muslimer. Jødene er bare rundt 15 millioner. De fleste bor i Israel og USA.", f: FIG.asiakart() },
+    { t: "Så til **Norge**. Den norske kirke er størst, med 61 prosent av folket ved utgangen av 2025. Over 800 000 er medlemmer av andre tros- og livssynssamfunn. Omtrent en av fire er ikke medlem noe sted. *Kilde: SSB.*", f: FIG.norge8() },
+    { t: "Å være **medlem** er ikke det samme som å **tro**. Noen ble meldt inn som barn og tror ikke. Andre tror uten å være medlem noe sted. I 2020 sa 47 prosent av voksne i Norge at de regnet seg som tilhørende en religion eller et livssyn, selv om langt flere var medlemmer. Spør alltid: Hva er det tallet måler?", f: FIG.fire() },
+    { t: "Tall endrer seg. I 1994 var 85 prosent av folket medlemmer i Den norske kirke, i 2025 var det 61. Noen melder seg ut, færre blir døpt, og mange som flytter hit, har en annen tro. Muslimske trossamfunn gikk fra 72 000 medlemmer i 2006 til 202 000 i 2026. Også her er innvandring en viktig grunn.", f: FIG.kirkefall() },
+    { t: "**Husk:** *Antall* er hvor mange, *andel* er hvor stor del av alle. Fra 2010 til 2020 ble det 122 millioner flere kristne i verden, men andelen sank, fordi folketallet vokste enda mer. Skriv alltid ned kilden og året når du bruker et tall.", f: FIG.tenktland() }
+  ],
+  B: `andel # hvor stor del noe er av helheten, ofte i prosent
+antall # hvor mange det er
+majoritet # den gruppen som er flest i et samfunn
+minoritet # en gruppe som er færre enn flertallet
+folketelling # når et land teller alle innbyggerne og noterer opplysninger om dem
+anslag # et tall man har regnet seg fram til, men ikke kan vite helt sikkert
+trossamfunn # en organisasjon for mennesker med samme religion
+livssynssamfunn # en organisasjon for mennesker med et livssyn uten religion
+innvandring # at mennesker flytter til et land for å bo der
+utmelding # når noen slutter som medlem
+prosentpoeng # forskjellen mellom to prosenttall
+folkekirke # en kirke som store deler av folket hører til
+tilhørighet # følelsen av å høre til en gruppe
+praksis # det folk faktisk gjør, som å be eller gå i kirken`,
+  Q: `1 # Hvilken religion har flest tilhengere i verden? # Kristendommen # Islam ~ Islam er nest størst.|Hinduismen ~ Hinduismen er på tredjeplass blant religionene.|Buddhismen # Omtrent 29 av 100 mennesker er kristne, og 26 av 100 er muslimer. Tallene er fra 2020. # Se på den høyeste søylen. # hundre
+1 # Hvilket land har **flest muslimer**? # Indonesia # Saudi-Arabia ~ Der ligger Mekka, men det bor langt flere i Indonesia.|Tyrkia|Egypt # Omtrent 240 millioner muslimer bor i Indonesia (Pew, 2020). # Det er et øyrike i Asia.
+1 # I hvilket land bor de aller fleste av verdens hinduer? # India # Kina ~ I Kina sier de fleste at de ikke har noen religion.|Thailand ~ I Thailand er de fleste buddhister.|Iran # India og Nepal har til sammen 97 prosent av alle hinduer i verden. # Hinduismen oppsto i det samme området.
+1 # Hvilket trossamfunn er størst i Norge? # Den norske kirke # Den katolske kirken|Human-Etisk Forbund ~ Det er et stort livssynssamfunn, men mye mindre.|Pinsebevegelsen # Omtrent 61 prosent av folket var medlemmer ved utgangen av 2025, ifølge SSB. # Se på tabellen. Hvilket tall har sju sifre? # norge8
+1 # Hva betyr det at en gruppe er en **minoritet**? # Den er færre enn flertallet # Den består bare av barn og unge ~ Ordet handler om hvor mange de er, ikke hvor gamle.|Den har kommet til landet de siste årene ~ Noen minoriteter har vært her i hundrevis av år.|Den er forbudt etter loven i landet # Katolikker er en minoritet i Norge, men en majoritet i Polen. Det kommer an på hvor man er. # *Minor* betyr mindre.
+1 # Hva må du alltid skrive ned sammen med et tall om religion? # Kilden og året # Hva du selv mener om tallet|Hvor lang tid du brukte på å finne det|Navnet på den største byen i landet # Tallene endrer seg, og ulike kilder kan telle på ulike måter. # Hva må andre vite for å kunne sjekke tallet?
+1 # Hvor bor det flest kristne i dag? # Afrika sør for Sahara # Europa ~ Slik var det før, men ikke nå.|Nord-Amerika|Asia og Stillehavet # Omtrent 31 prosent av alle kristne bor i Afrika sør for Sahara. Europa har 22 prosent. # Se på den høyeste søylen. # krireg
+1 # Hvilket land er det eneste i verden der flertallet er jøder? # Israel # USA ~ Der bor det mange jøder, men de er under to prosent av folket.|Polen|Tyskland # Nesten halvparten av verdens rundt 15 millioner jøder bor der. De fleste andre bor i USA. # Landet ligger ved Middelhavet.
+2 # Hva er forskjellen på **antall** og **andel**? # Antall er hvor mange, andel er hvor stor del av alle # Antall gjelder personer, andel gjelder bare penger og ting|Andel er alltid et større tall enn det antallet er|Det er to ord for det samme, så man kan bruke det man vil # 200 muslimer i en bygd med 1 000 er en stor andel. 200 i Oslo er en svært liten andel. # Hvilket av ordene brukes ofte med prosent?
+2 # Hvorfor er det galt å si at muslimer og arabere er det samme? # De fleste muslimer er ikke arabere # Ingen arabere er muslimer ~ De fleste arabere er muslimer, men langt fra alle.|Arabere finnes ikke lenger som gruppe|Muslimer kan ikke snakke arabisk # Araber handler om språk og kultur, muslim om religion. De største muslimske befolkningene er i Indonesia, Pakistan og India. # Hvor bor det flest muslimer? # musreg
+2 # Hva betyr «uten religion» i statistikken? # At man ikke regner seg til noen religion # At man er helt sikker på at Gud ikke finnes ~ Mange av dem tror på noe likevel.|At man har glemt å svare på spørsmålet|At man bor i et land der religion er forbudt # Gruppen er blandet. Noen er ateister, andre tror på Gud uten å høre til en religion. # Hva har du svart på når du krysser av for «ingen»?
+2 # Hvorfor er tallene for hele verden **anslag**? # Ingen har spurt alle mennesker # Forskerne vil ikke fortelle hva de vet|Tallene er funnet på for å gjøre det enklere|Religion kan ikke telles på noen måte # Man bygger på folketellinger og undersøkelser og regner seg fram til resten. Slik blir tallet omtrent riktig. # Kunne noen ha spurt åtte milliarder mennesker?
+2 # Hva er en viktig grunn til at det er flere hinduer, buddhister og muslimer i Norge nå enn i 1970? # Innvandring # Et nytt påbud i Grunnloven|At mange nordmenn har flyttet ut|Nye regler for hvem som får gå på skole # Mange har kommet for å arbeide, som flyktninger eller for å bo sammen med familien. Siden er barna deres født her. # Hva må ha skjedd for at grupper fra andre land er her?
+2 # Den norske kirke gikk fra 85 prosent av folket i 1994 til 61 i 2025. Hva er **ikke** en grunn til det? # Kirken ble forbudt i flere fylker # Flere barn vokser opp uten å bli døpt|Noen medlemmer har meldt seg ut|Mange som har flyttet hit, har en annen tro # Tre av svarene er virkelige grunner. Kirken er ikke forbudt noe sted i Norge. # Hvilket av svarene har du aldri hørt om? # kirkefall
+2 # Hvor bor de fleste av verdens muslimer? # I Asia # I Midtøsten og Nord-Afrika ~ Der bor omtrent en femdel.|I Afrika sør for Sahara ~ Der bor nesten en femdel.|I Europa ~ Der bor bare noen få prosent. # Nesten seks av ti bor i Asia og Stillehavet, blant annet i Indonesia, Pakistan, India og Bangladesh. # Les av den høyeste søylen. # musreg
+2 # Hvilken gruppe er **nest størst** i Norge når man holder Den norske kirke utenfor? # Muslimske samfunn # Hinduistiske samfunn|Buddhistiske samfunn|Jødiske samfunn ~ De har under tusen medlemmer. # Størst er de andre kristne samfunnene til sammen, for eksempel katolikker og pinsevenner. Så kommer de muslimske. # Finn det nest høyeste tallet under Den norske kirke. # norge8
+3 # Et barn blir døpt i Den norske kirke, men slutter å tro som voksen og glemmer å melde seg ut. Hvordan ser det ut i statistikken? # Som et medlem # Som en person uten religion|Som en person som er borte fra tallene|Som en ateist # Medlemstallet viser hvem som står i registeret, ikke hva de tror. # Hva er det kirken teller?
+3 # Fra 2010 til 2020 ble det 122 millioner flere kristne, men andelen sank fra 30,6 til 28,8 prosent. Hvordan er det mulig? # Folketallet i verden vokste enda raskere # Noen må ha regnet feil, for det er umulig|Det ble færre muslimer og hinduer i de samme årene ~ Det ble flere av dem også.|Prosenter kan ikke brukes på så store tall # Når helheten vokser raskere enn gruppen, blir andelen mindre selv om gruppen vokser. # Se på det tenkte landet i tabellen. # tenktland
+3 # Du vil vite hvor mange i Norge som **ber** hver uke. Hva hjelper best? # En spørreundersøkelse om vaner # Medlemslistene til trossamfunnene ~ De sier hvem som er medlem, ikke hva de gjør.|Tallet på kirker og moskeer|Et kart over hvor folk bor # Bønn er *praksis*. Da må man spørre folk om hva de gjør. # Er bønn medlemskap, tilhørighet, tro eller praksis? # fire
+3 # SSB skriver at det var 201 899 medlemmer i muslimske trossamfunn i 2026. Hvorfor er det ikke det samme som tallet på muslimer i Norge? # Mange muslimer er ikke medlemmer noe sted # Tallet gjelder bare dem som er født i Norge|Muslimer blir telt to ganger i Norge|SSB teller bare dem over 18 år # Tallet viser dem som er meldt inn i et trossamfunn. Noen muslimer er ikke det, og noen medlemmer er ikke så religiøse. # Hva er det SSB har telt?
+3 # Hva mener vi når vi sier at «tyngdepunktet» i kristendommen har flyttet seg sørover? # Flere kristne bor nå i Afrika og Latin-Amerika enn i Europa # Paven har flyttet fra Roma til en by i Afrika|Kristne i Europa har blitt bedt om å reise sørover|Bibelen er ikke lenger på europeiske språk # For litt over hundre år siden bodde de fleste kristne i Europa. I dag er det omtrent en av fem. # Se på søylene. # krireg
+3 # Hvilket land er **både** hjemlandet til de fleste hinduer og til et av de største antallene muslimer? # India # Nepal|Tyrkia|Indonesia # India har rundt 213 millioner muslimer (Pew, 2020). Likevel er de bare omtrent 15 prosent av folket. # Et land med svært mange innbyggere kan ha store minoriteter.
+3 # Den norske kirke er mye større enn alle andre. Hvorfor er det likevel ikke riktig å si at «nordmenn er kristne»? # Mange er medlemmer av andre samfunn, eller ingen # Kirken har flere medlemmer enn det bor folk i landet|Nordmenn er et ord som bare brukes om folk uten religion|Bare de som er født i Norge, kan være medlemmer # Rundt fire av ti er ikke medlem i Den norske kirke, og ikke alle medlemmer tror. # Hvem blir usynlig i en slik setning?
+3 # Hvor stor del av Norges befolkning er omtrent **ikke** medlem av noe tros- eller livssynssamfunn? # En av fire # En av to|En av hundre|Tre av fire ~ Det er omtrent andelen som er medlemmer. # Omtrent 75 prosent er medlem et sted (SSB, 2025). Da er rundt 25 prosent det ikke. # Tre av fire er medlemmer.
+4 # To kilder gir ulike tall: «47 prosent hører til en religion eller et livssyn» og «over 70 prosent er medlemmer». Hva er den beste forklaringen? # De har målt to forskjellige ting # Den ene kilden må ha løyet|Folk har skiftet religion mellom de to målingene|Den ene har spurt i en annen verdensdel # Det første er hva folk svarer om seg selv, det andre er hvem som står i et register. Begge kan være riktige. # Se på de fire spørsmålene i tabellen. # fire
+4 # I hvilket tilfelle vokser **andelen** til en gruppe? # Når gruppen vokser raskere enn folketallet # Når gruppen vokser like raskt som folketallet ~ Da er andelen den samme.|Når folketallet vokser raskere enn gruppen ~ Da synker andelen.|Når både gruppen og folketallet står helt stille # Andelen er gruppen delt på alle. Den øker bare når telleren vokser mer enn nevneren. # Tenk på en brøk.
+4 # En avis skriver: «Religion forsvinner fra verden.» Hva sier tallene fra 2020? # Rundt tre av fire mennesker hører til en religion # Under halvparten av alle mennesker har en religion nå|Alle religioner mister tilhengere hvert år|Bare kristendommen er igjen som stor religion # 75,8 prosent regnet seg til en religion i 2020, mot 76,7 i 2010. Nedgangen er liten, og den er ulik fra land til land. # 24 av 100 er uten religion. Hvor mange er da igjen? # hundre
+4 # Hvorfor vokser antallet muslimer raskere enn de fleste andre gruppene? # Mange er unge, og de får flere barn enn gjennomsnittet # Alle muslimske land har forbudt folk å flytte ut|De fleste som slutter i kirken, blir muslimer ~ De fleste av dem ender uten religion.|Muslimer blir telt på en annen måte enn andre # Forskerne i Pew peker på alder og fødselstall. En ung befolkning vokser raskere, uansett religion. # Tenk på hva som får et folketall til å vokse.
+4 # Hva er problemet med å lage et religionskart med **én farge** for hvert land? # Minoritetene i landet blir usynlige # Fargene kan ikke skrives ut på papir|Kartet blir for stort til å få plass i en bok|Land har ikke lov til å ha religion # Nigeria har mange kristne og mange muslimer. Med én farge ser det ut som om alle er like. # Hva skjer med de 40 prosentene når 60 bestemmer fargen?
+4 # Jødiske trossamfunn har bare 770 medlemmer i Norge. Hvorfor får jødene likevel plass i norsk historie? # Historien deres er en viktig del av landets historie # De var det største trossamfunnet i landet fram til 1900|De kom til Norge først etter 1950, så historien er ny ~ De første fikk komme etter 1851.|De har et eget fylke der de selv bestemmer # Forbudet fram til 1851, folkemordet under krigen og kulturen fram til i dag betyr mye, selv om gruppen er liten. Jøder er en av fem nasjonale minoriteter. # Er størrelse det samme som betydning?
+4 # Fra 2010 til 2020 sank andelen buddhister fra 4,9 til 4,1 prosent. Hva er mest sannsynlig? # Noen har sluttet å regne seg som buddhister # De fleste buddhister har flyttet til Europa|Buddhismen ble forbudt i Thailand|Forskerne bestemte at buddhismen ikke er en religion # Pew forklarer nedgangen med at mange forlater religionen, og at buddhister er eldre og får færre barn enn gjennomsnittet. # Hva kan få en gruppe til å krympe uten at noen forbyr den? # totider
+5 # Et trossamfunn får støtte fra staten for hvert medlem. Hvorfor er det viktig at tallene blir kontrollert? # Noen kan ha interesse av at tallet er høyt # Staten vil vite hva hvert enkelt medlem tror på|Medlemmene har glemt at de er medlemmer|Tallene er hemmelige for alle andre enn staten # Når tall gir penger, må noen utenfra sjekke at lista er riktig. I Norge går myndighetene gjennom registrene. # Hvem tjener på et høyt tall?
+5 # To land har begge 90 prosent kristne. Hva kan du **ikke** vite ut fra tallet? # Hvor viktig religionen er i hverdagen # Om de kristne er i flertall|Om det finnes innbyggere som ikke er kristne|Hvor stor andel som ikke er kristne # Andelen sier hvor mange som regner seg med. Den sier ikke hvor ofte de ber eller hva de mener. # Hva måler tallet, og hva måler det ikke? # fire
+5 # Forskere har laget en framskriving: «I 2050 kan det være slik.» Hvordan bør du lese den? # Som en beregning som gjelder hvis utviklingen fortsetter # Som en spådom som alltid slår til når årene går|Som ren gjetning uten verdi for noen|Som en plan land har blitt enige om å følge # Framskrivinger bygger på fødselstall, alder og hvor mange som bytter religion. Endrer det seg, blir resultatet et annet. # Hva må være likt i framtiden for at tallet skal stemme?
+5 # Hvorfor passer spørsmålet «Hvilken religion har du?» dårlig i Japan? # Mange deltar i flere tradisjoner uten å velge én # Folk i Japan forstår ikke hva ordet religion betyr|Alle i Japan har den samme religionen|Det er forbudt å spørre om religion der # Mange går til en shintohelligdom ved nyttår og har en buddhistisk begravelse, men svarer «ingen» når de må velge. Spørsmålet bygger på at man bare kan ha én. # Hva tar spørsmålet for gitt?
+5 # Hva er den største svakheten ved å telle hvor mange som går i kirken for å måle tro? # Man kan tro uten å gå, og gå uten å tro # Kirkene har ikke plass til å telle alle|Det finnes ingen tall på hvor mange som går|Bare prester vet hvem som er kristne # Kirkegang er praksis. Noen går for musikken eller for familien, andre ber hjemme. # Hvilke to ting blander man sammen? # fire
+5 # Et diagram viser at andelen katolikker i et norsk fylke har **doblet** seg fra 1 til 2 prosent. Hva er den mest nøkterne overskriften? # «Fra 1 til 2 prosent katolikker på ti år» # «Katolikkene tar over fylket» ~ To prosent er fortsatt en liten minoritet.|«Eksplosiv vekst: dobbelt så mange!» ~ Det er ikke galt, men det skjuler at tallet er lite.|«Nesten ingen katolikker i fylket» # Oppgi begge tallene. Da kan leseren selv vurdere hvor stor endringen er. # Hvilken overskrift gir leseren både start og slutt?`,
+  S: `1 # Kristendommen er den største religionen i verden. # Hinduismen er den største religionen i verden.
+1 # De fleste muslimer bor i Asia. # De fleste muslimer bor i Midtøsten og Nord-Afrika.
+2 # De fleste hinduer bor i India. # De fleste hinduer bor i Midtøsten og i Europa.
+2 # Omtrent en fjerdedel av verden regner seg ikke til noen religion. # Omtrent halvparten av verden regner seg ikke til noen religion.
+2 # Flere kristne bor i Afrika sør for Sahara enn i Europa. # Flere kristne bor i Europa enn i alle andre verdensdeler til sammen.
+3 # Man kan være medlem av et trossamfunn uten å tro. # Alle som er medlemmer av et trossamfunn, tror på det samme.
+3 # Den norske kirke hadde omtrent 61 prosent av folket som medlemmer i 2025. # Den norske kirke hadde omtrent 95 prosent av folket som medlemmer i 2025.
+4 # En gruppe kan få flere medlemmer og likevel bli en mindre andel. # Når en gruppe får flere medlemmer, blir andelen alltid større.
+4 # Det finnes arabere som er kristne. # Alle arabere er muslimer.
+5 # En framskriving bygger på at dagens utvikling fortsetter. # En framskriving forteller nøyaktig hva som kommer til å skje.`,
+  L: `12 # I verden er kristendommen [størst|nest størst|minst], og islam er [nest størst|størst|minst]. # Til sammen er over halvparten av alle mennesker kristne eller muslimer.
+23 # Katolikker er en [minoritet|majoritet] i Norge, men en [majoritet|minoritet] i Polen. # Det kommer an på hvor man er.
+23 # *Araber* sier noe om [språk og kultur|religion|alder], mens *muslim* sier noe om [religion|språk|hudfarge]. # Mange muslimer er ikke arabere, og noen arabere er kristne.
+34 # Hvor mange det er, kaller vi [antall|andel|anslag]. Hvor stor del det er av alle, kaller vi [andel|antall|anslag]. # En andel oppgis ofte i prosent.
+45 # Medlemstall viser hvem som står i et [register|kirkerom|kart], men ikke hva de [tror|heter|eier]. # Derfor trenger man også spørreundersøkelser.`,
+  E: [[1, 5, 5, landtroO], [1, 2, 3, hundreO], [1, 4, 3, norgeO], [3, 5, 2.2, poengO], [3, 5, 3, andelO]],
+  RA: `Størst i verden # kristendom # islam|hinduisme|buddhisme
+Nest størst i verden # islam # kristendom|hinduisme|jødedom
+Flest hinduer # India # Iran|Kina|Tyrkia
+Flest muslimer # Indonesia # Egypt|Tyrkia|Iran
+Flertall av jøder # Israel # USA|Polen|Egypt
+Flertall av buddhister # Thailand # Pakistan|Iran|Polen
+Hvor mange det er # antall # andel|prosent|kilde
+Hvor stor del det er # andel # antall|kilde|sum
+Flertallet # majoritet # minoritet|andel|mandat
+Mindretallet # minoritet # majoritet|monopol|folkekirke
+Størst i Norge # Den norske kirke # islam|buddhisme|hinduisme
+Omtrentlig tall # anslag # fasit|register|andel`
+});
+
+/* ============================== KILDER TIL RELIGION ============================== */
+Object.assign(FIG, {
+  rabbi: () => F.kilde("Hos oss er kjøkkenet en del av gudstjenesten. Når jeg skiller kjøtt og melk, husker jeg hvem jeg er, og hvem jeg hører sammen med.", { slag: "intervju", tittel: "Kosher hjemme hos oss", hvem: "Miriam, jødisk", tenkt: true }),
+  leksikonk: () => F.kilde("Kosher er de jødiske matreglene. De bygger på Toraen og på senere tolkninger. Hvor strengt reglene følges, varierer fra person til person.", { slag: "nett", tittel: "Kosher", hvem: "fra et leksikon, skrevet av en religionsforsker", tenkt: true }),
+  kommentar: () => F.kilde("Alle vet at de der er livredde for bacon. Haha. Helt sant, broren til kompisen min sa det.", { slag: "post", hvem: "brukernavn: SannhetenNå99", tenkt: true }),
+  papyrus: () => F.kilde("Et lite stykke papyrus med noen linjer fra Johannesevangeliet på gresk. Det er laget en gang på 100- eller 200-tallet, og er blant de eldste bitene vi har av Det nye testamentet.", { slag: "Om en kilde", tittel: "Papyrus 52, et fragment i Manchester" }),
+  tacitus: () => F.kilde("Kristus, som navnet kommer fra, ble henrettet under keiser Tiberius av stattholderen Pontius Pilatus.", { slag: "Fra en historiebok", hvem: "gjenfortalt etter den romerske historikeren Tacitus. Han var ikke kristen og likte dem ikke", naar: "omtrent år 116" }),
+  regelfakta: () => F.tabell([["", "Kilde A", "Kilde B"], ["Tekst", "«En muslim skal be fem ganger om dagen.»", "«I undersøkelsen svarte 4 av 10 at de ber hver dag.»"], ["Hvem", "en lærebok fra en moské", "forskere som spurte 900 personer"]]),
+  kibilde: () => F.kilde("Spørsmål: Lag et bilde av en jøde, en kristen og en muslim.\nBildet viste tre gamle menn med skjegg.", { slag: "nett", tittel: "Prøve med et bildeprogram (KI)", hvem: "9A", tenkt: true }),
+  kisvar: () => F.kilde("Den kjente biskopen Halvard Strømgren skrev i 1874: «Troen er en bro av glass.» Dette sitatet er sentralt i norsk kirkehistorie.", { slag: "nett", tittel: "Svar fra en KI-tjeneste", hvem: "uten kilde", tenkt: true }),
+  brosjyre: () => F.kilde("Hos oss finner du sann fred og glede. Alle er lykkelige her! Kom på søndag, så får du et nytt liv.", { slag: "reklame", tittel: "Velkommen til menigheten", hvem: "menigheten selv", tenkt: true }),
+  eksmedlem: () => F.kilde("Jeg sluttet i menigheten for to år siden. De sa at alle var velkomne, men de som stilte spørsmål, ble møtt med taushet.", { slag: "intervju", hvem: "tidligere medlem", tenkt: true }),
+  reise1800: () => F.kilde("De innfødte danset rundt steinen i sin uvitenhet. Jeg forsto ikke språket, men det var tydelig at de var redde for åndene.", { slag: "dagbok", hvem: "europeisk reisende", naar: "1840-årene", tenkt: true }),
+  tre: () => F.tabell([["Kilde", "Laget av", "Når"], ["1", "imamen i moskeen", "i år"], ["2", "en forsker ved universitetet", "i fjor"], ["3", "en reisebok", "1895"]]),
+  kildetyper: () => F.tabell([["", "Innenfra", "Utenfra"], ["Hvem", "en som er med selv", "en som ser på"], ["Styrke", "vet hvordan det kjennes", "kan sammenligne flere"], ["Svakhet", "kan pynte på eller ta ting for gitt", "kan misforstå eller mangle erfaring"]]),
+  kildejesus: () => F.flyt(["Jesus blir henrettet, omtrent år 30", "Brevene til Paulus, 50-årene", "Markusevangeliet, omtrent år 70", "Tacitus skriver om saken, omtrent år 116"]),
+  femsporsmal: () => F.ark("**Hvem** har laget kilden?\n\n**Når** og hvor ble den laget?\n\n**Hvorfor?** Vil den lære bort, overbevise, selge eller underholde?\n\n**Hvem** er den laget for?\n\n**Hva mangler?** Hvem får ikke komme til orde?", { tittel: "Fem spørsmål til en kilde", farge: "bla" })
+});
+aattende({
+  id: "kr8-kilder", navn: "Kilder til religion", ikon: "📚", om: "Innenfra og utenfra, gammelt og nytt, og hvordan du vet om en kilde er til å stole på.",
+  forklar: () => [
+    { t: "Du skal skrive om jødiske matregler, og finner tre kilder: et intervju med Miriam, en artikkel i et leksikon og et innlegg i et kommentarfelt. Den første forteller hvordan det *kjennes*. Den andre gir *oversikt*. Den tredje bygger på et rykte og gjør narr. En god kilde er en kilde som passer til det du skal finne ut.", f: FIG.rabbi() },
+    { t: "En kilde **innenfra** er laget av noen som selv hører til religionen. En kilde **utenfra** er laget av noen som ser på, for eksempel en forsker eller en journalist. Ingen av dem er best alene. De utfyller hverandre, og derfor bør du ha begge.", f: FIG.kildetyper() },
+    { t: "Pass på forskjellen mellom *hvordan det skal være* og *hvordan det er*. En **normativ** kilde sier hva folk bør gjøre. En **beskrivende** kilde sier hva de faktisk gjør. Kilde A og B snakker ikke imot hverandre. De svarer på to ulike spørsmål.", f: FIG.regelfakta() },
+    { t: "En **primærkilde** kommer rett fra personen eller tiden du undersøker: en bønn, et brev, en bygning, et intervju. En **sekundærkilde** er laget av noen som har brukt andre kilder, for eksempel en lærebok. Et tempel eller et klesplagg kan også være en kilde.", f: F.bilde("helligeboker", { utforsk: true }) },
+    { t: "**Hellige tekster** kan leses på to måter. Den troende leser dem for å møte Gud eller finne veiledning. Historikeren spør når de ble skrevet, av hvem og for hvem. Mange gjør begge deler. Den ene lesemåten ødelegger ikke den andre.", f: F.rute("helligeboker", "bibelen", { maks: 260, alt: "En åpen bibel" }) },
+    { t: "Et eksempel: Historikere flest mener at Jesus levde, og at han ble korsfestet i Jerusalem. Det står både i kristne tekster og hos forfattere som ikke var kristne, som romeren Tacitus. At Jesus **sto opp fra de døde**, er derimot et spørsmål om tro. Historiefaget kan verken bevise eller motbevise det.", f: FIG.kildejesus() },
+    { t: "På nettet må du være ekstra våken. En **KI-tjeneste** kan finne på sitater og personer som aldri har eksistert, og svare med stor sikkerhet. Søk alltid opp navnet eller sitatet et annet sted. Finner du det ikke, kan du ikke bruke det.", f: FIG.kisvar() },
+    { t: "Kilder kan også være skjeve i det de *ikke* viser. Får du bare bilder av gamle menn med skjegg når du leter etter «religion», mangler det kvinner, barn og helt vanlig hverdag. Spør: Hvem er ikke med?", f: FIG.kibilde() },
+    { t: "**Husk** de fem spørsmålene. **Vanlig feil:** å tro at en kilde innenfra er løgn fordi den er personlig, eller at en kilde utenfra er sann fordi den høres nøytral ut. Bruk flere kilder, og se hvor de er enige.", f: FIG.femsporsmal() }
+  ],
+  B: `primærkilde # en kilde som kommer rett fra personen eller tiden du undersøker
+sekundærkilde # en kilde laget av noen som bygger på andre kilder
+innenfraperspektiv # religionen sett av en som selv er med
+utenfraperspektiv # religionen sett av en som ikke er med
+normativ # sier hvordan noe bør være
+beskrivende # sier hvordan noe faktisk er
+kildekritikk # å undersøke hvor kilden kommer fra, og om den passer til bruken
+avsender # den som har laget kilden
+formål # det avsenderen vil oppnå
+fragment # en liten bit som er igjen av en større tekst eller ting
+manuskript # en tekst som er skrevet for hånd
+objektiv # uten at egne meninger eller følelser får bestemme
+subjektiv # preget av den som forteller
+stereotypi # et forenklet bilde av en hel gruppe
+relevant # har noe å si for akkurat det du spør om`,
+  Q: `1 # Hva er en kilde **innenfra**? # En som er laget av noen som selv hører til religionen # En som er funnet inne i en bygning, for eksempel i en kirke ~ Ordet handler om hvem som forteller, ikke hvor den lå.|En som er hemmelig og bare kan leses av lederne i religionen|En som er skrevet av en forsker uten tilknytning ~ Det er en kilde utenfra. # En konfirmant som forteller om konfirmasjonen sin, er en kilde innenfra. # Tenk på hvem som forteller.
+1 # Les innlegget. Hvorfor er det en dårlig kilde? # Det bygger på et rykte og gjør narr # Det er skrevet av en som er for ung|Det er altfor kort til å være sant ~ En kort tekst kan godt være sann.|Det handler om mat, og ikke om religion # Vi vet ikke hvem som har skrevet det, og «broren til kompisen min» er ikke en kilde man kan sjekke. # Hvor har avsenderen fått det fra? # kommentar
+1 # Hvilken kilde gir best svar på «Hvordan føles det å faste i ramadan?» # Et intervju med en som faster # En tabell over når sola står opp|Et leksikon som forklarer hvilke regler som gjelder|Et kart over land med mange muslimer # Følelser og erfaringer må fortelles av den som har hatt dem. # Hvem vet hvordan det føles?
+1 # Hva er et eksempel på en **primærkilde**? # Et brev fra en som ble døpt i 1850 # En lærebok om dåp i kristendommen ~ Den er laget av noen som har lest andre kilder.|Et leksikon om kirken på 1800-tallet|En film om dåp som ble laget i fjor # Brevet er skrevet av en som selv var der, i den tiden du undersøker. # Hvilken kilde kommer rett fra den tiden?
+1 # Hva betyr det å være **kildekritisk**? # Å undersøke hvem som står bak, og hvorfor # Å være uenig i alt man leser ~ Kritisk betyr å undersøke, ikke å være imot.|Å skrive stygge ting om en kilde|Å bare bruke bøker og aldri nettsider # Du kan være kildekritisk og ende med å stole på kilden. # Kritisk kommer av et gresk ord for å skille og vurdere.
+1 # Hvem er **avsenderen** av en kilde? # Den som har laget den # Den som leser den|Den som eier datamaskinen|Den som er med på bildet # Når du vet hvem avsenderen er, kan du spørre hva vedkommende vet, og hva hen vil. # Tenk på hvem som sender et brev.
+1 # Du finner et sitat på nettet uten navn og årstall. Hva bør du gjøre? # Lete etter det i en kilde til # Bruke det, for det står jo på nettet|Finne på et navn som passer til|Skrive det om, så ingen merker det # Finner du ikke ut hvor sitatet kommer fra, bør du la være å bruke det. # Hvordan kan du sjekke det?
+1 # Hvilken av disse er en kilde til religion, selv om den ikke er en tekst? # Et gammelt døpefat av sølv # Et tilfeldig valgt tall|En drøm du tror du har hatt|En lapp uten noe på # Gjenstander og bygninger forteller hva folk har gjort og syntes var viktig. # Hvilken ting har blitt brukt i en religiøs handling?
+2 # Hva er forskjellen på en **normativ** og en **beskrivende** kilde? # Den ene sier hva folk bør gjøre, den andre hva de gjør # Den ene er sann, og den andre er alltid oppdiktet ~ Begge kan være til å stole på.|Den ene er gammel, og den andre er skrevet i vår egen tid|Den ene handler om religion, den andre om vitenskap og tall # «Man skal faste» er normativt. «Seks av ti faster» er beskrivende. # Legg merke til ordene «bør» og «gjør». # regelfakta
+2 # Hva slags kilde er brosjyren? # Innenfra, og laget for å få folk til å komme # Utenfra, og laget for å gi nøytral oversikt ~ Det er menigheten selv som har skrevet den.|Innenfra, og laget for å advare mot menigheten|Utenfra, og laget av en forsker # Menigheten skriver om seg selv. Da får du vite hva de vil vise fram, men neppe hva som er vanskelig. # Hvem har laget den, og hva vil de? # brosjyre
+2 # Du har brosjyren fra menigheten og intervjuet med et tidligere medlem. Hva er lurest? # Bruke begge og si hvem som forteller # Bare bruke brosjyren, for menigheten vet best selv|Bare bruke intervjuet, for den som slutter, er alltid ærlig ~ Også den som slutter, ser saken fra sin side.|La være å bruke noen av dem i teksten # To stemmer med hver sin erfaring gir et rikere bilde. Leseren må få vite hvem de er. # Må du velge? # eksmedlem
+2 # Hva er en styrke ved å spørre en forsker utenfra? # Forskeren kan sammenligne mange grupper # Forskeren vet hvordan det kjennes å være med|Forskeren har alltid riktige meninger om tro|Forskeren har fått lov av Gud # En som ser utenfra, kan se mønstre som de som er midt i det, tar for gitt. # Hva kan man se bedre på avstand?
+2 # Hvorfor er en reisebok fra 1840-årene en vanskelig kilde til religion i Afrika? # Forfatteren forsto ikke språket og dømte det han så # Bøker fra 1840-årene er alltid oppdiktet fra start til slutt|Det fantes ingen religion i Afrika på den tiden|Boka er for gammel til at noen kan lese den i dag # Kilden forteller mer om synet til den reisende enn om dem han skriver om. Det kan også være nyttig å vite. # Hva sier forfatteren selv at han ikke kunne? # reise1800
+2 # Hvilken setning er en **trospåstand**? # Jesus sto opp fra de døde # Det nye testamentet er skrevet på gresk ~ Det kan man sjekke ved å se på manuskriptene.|Mange kristne feirer påske|Kirken på stedet er bygd i 1720 # De andre kan sjekkes med kilder. Oppstandelsen er noe man tror eller ikke tror. # Hvilken kan man **ikke** undersøke i et arkiv?
+2 # Hvorfor er det nyttig at Tacitus ikke var kristen? # Han hadde ingen grunn til å pynte på fortellingen # Han kunne derfor bevise at de kristne hadde rett|Han var den eneste i Roma som kunne skrive latin|Han hadde møtt Jesus selv og snakket med ham ~ Tacitus ble født flere tiår etter at Jesus døde. # Når både venner og motstandere forteller om den samme hendelsen, blir det mer sannsynlig at den skjedde. # Hva ville du tenkt hvis bare vennene hadde skrevet om det? # tacitus
+2 # Hvilken kombinasjon gir best svar på «Hvordan feirer norske hinduer diwali?» # En familie som feirer, og en fagartikkel # Tre bilder fra en reiseblogg om badestrender|En hinduistisk tekst som er 3 000 år gammel, og et kart|To innlegg fra folk som ikke vet hva diwali er # Familien viser hvordan det er hos dem. Artikkelen sier noe om hva som er vanlig. # Du trenger både nærhet og oversikt.
+3 # KI-tjenesten gir deg et sitat av en biskop. Du finner ham ikke noe annet sted. Hva er mest sannsynlig? # At biskopen og sitatet er funnet på # At biskopen er så kjent at ingen skriver om ham|At nettet er stengt for religiøse navn|At sitatet er hemmelig og bare KI har lest det # KI-tjenester lager tekst som *ligner* på riktig tekst. De kan blande sammen eller finne på både navn og årstall. # Hva kan det bety at ingen andre har skrevet om ham? # kisvar
+3 # Hva er skjevt i bildet fra KI-prøven? # Det viser bare én slags mennesker # Det viser for mange ulike religioner på en gang|Bildet er laget av elever i stedet for av en lærer|Det burde ikke være mulig å tegne en kristen # Bildet gjentar en stereotypi. De fleste troende er verken gamle eller menn med skjegg. # Hvem mangler på bildet? # kibilde
+3 # Du skal finne ut hva luthersk kristendom lærer om dåp. Hvilken kilde er mest **relevant**? # Trosbekjennelsen og en bok av en luthersk teolog # Et bilde av en døpefont fra en nettbutikk|En spørreundersøkelse om hvor mange som liker dåpskaker|En katolsk bønnebok fra 1500-tallet # Spørsmålet handler om *lære*. Da trenger du kilder som sier hva kirken lærer. # Spør du om lære, praksis eller historie?
+3 # Hvorfor er det **ikke** en selvmotsigelse at Miriam er både jøde og historiker? # Man kan både leve i en tradisjon og undersøke den # Historikere må love å slutte å tro|Hun kan ikke være begge deler samtidig ~ Mange forskere er troende.|Jødedommen har ingen historie å undersøke # Hun må være åpen om ståstedet sitt og bruke de samme metodene som andre historikere. # Kan en fotballspiller skrive om fotballhistorie?
+3 # Kilde A sier at muslimer skal be fem ganger om dagen. Kilde B sier at 4 av 10 ber hver dag. Hva er riktig tolkning? # Kildene svarer på ulike spørsmål # Kilde A lyver om hva islam lærer|Kilde B beviser at de andre ikke er muslimer ~ Det er de selv som avgjør hva de er.|En av dem må være feil, så begge bør kastes # A sier hva læren er. B sier hva folk i undersøkelsen gjør. Begge deler er nyttig å vite. # Er kildene normative eller beskrivende? # regelfakta
+3 # Papyrusbiten er eldre enn nesten alle andre bibeltekster. Hva kan den fortelle? # At teksten fantes og ble kopiert på den tiden # At alt som står i Bibelen, har skjedd akkurat slik|At Johannes selv holdt i akkurat denne biten|At de første kristne snakket engelsk # En gammel avskrift viser at teksten er minst like gammel som biten. Den sier ikke noe om hvorvidt innholdet er sant. # Hva kan man lese ut av alderen, og hva kan man ikke? # papyrus
+3 # Hvilket spørsmål kan historikere arbeide med? # Når ble Markusevangeliet skrevet? # Er Jesus Guds sønn? ~ Det er et trosspørsmål.|Finnes det et liv etter døden?|Hører Gud bønn? # Datering kan undersøkes med språk, manuskripter og hendelser som nevnes i teksten. # Hvilket spørsmål kan man lete etter spor for i gamle tekster og ting?
+3 # Du skal undersøke hva moskeen i dag mener om miljø. Hvilken kilde i tabellen er best å begynne med? # Kilde 1 # Kilde 2 ~ Forskeren kan hjelpe deg videre, men imamen kan svare for denne moskeen nå.|Kilde 3 ~ En reisebok fra 1895 sier ikke noe om i dag.|Ingen av dem # Imamen kan svare for moskeen, og kilden er ny. Forskeren er en god kilde nummer to. # Hvem kan svare for akkurat denne moskeen? # tre
+4 # En lærebok fra 1955 kaller samenes gamle religion «overtro». Hva er kilden god til? # Å vise hvordan majoriteten så på samene i 1955 # Å vise hva samene selv trodde på|Å vise hvordan samisk religion er i dag|Å vise at samene aldri hadde en egen religion # En kilde kan være dårlig til ett spørsmål og god til et annet. Alt avhenger av hva du spør om. # Hva forteller ordet «overtro» om den som skrev?
+4 # Hvorfor er mange eldre kilder til religion skrevet av menn med høy stilling? # De hadde oftest lært å skrive og fikk tekstene bevart # Kvinner og fattige hadde ingen tro å skrive om|Det var forbudt for andre å tenke på religion|Vanlige folk brente alltid det de hadde skrevet # Derfor vet vi mye om hva lederne lærte, og mindre om hva vanlige folk tenkte. Da må man lete etter andre spor, som gjenstander og rettssaker. # Hvem kunne lese og skrive?
+4 # Matteus, Markus, Lukas og Johannes forteller litt ulikt om påskedag. Hvordan tolker mange historikere det? # Fortellingene er fortalt videre og formet for ulike lesere # Minst tre av dem må ha løyet med vilje|Fortellingene handler om fire helt ulike personer|Ingen av dem kan ha blitt skrevet før på 1500-tallet # Ulikheter er vanlig når flere forteller om det samme. Mange kristne tenker også slik, og leser dem som fire vitnesbyrd. # Hva skjer når fire personer forteller om den samme dagen?
+4 # En nettside heter «Fakta om islam», men alle artiklene handler om vold. Hva er problemet? # Utvalget gir et skjevt bilde, selv om hver sak er sann # Nettsider har ikke lov til å bruke ordet «fakta»|Artiklene er for lange til å være riktige|Bare muslimer kan skrive om islam på nettet # Det som er utelatt, betyr like mye som det som er med. Milliarder av fredelige hverdager blir usynlige. # Hva får du ikke vite på denne nettsiden?
+4 # Hva er forskjellen på «Ifølge Bibelen gikk Jesus på vannet» og «Jesus gikk på vannet»? # Den første sier hvor påstanden kommer fra # Den første er en løgn, den andre er sann|Den andre er mer nøytral enn den første|Det er ingen forskjell på setningene # I KRLE skriver vi «Bibelen forteller at …» og «muslimer tror at …». Da er teksten riktig for alle lesere, uansett hva de tror. # Hvem sier det i den første setningen?
+4 # En tekst om en liten religiøs gruppe er bare bygd på intervjuer med folk som har sluttet. Hva bør du gjøre? # Finne ut hva de som fortsatt er med, sier # Kaste teksten, for den er helt sikkert usann|Anta at alle i gruppen har det like vanskelig|Skrive teksten om, så den blir mer positiv # Erfaringene til dem som sluttet, er viktige. Men de forteller ikke hele historien. # Hvem mangler?
+4 # En moské er bygd på 1500-tallet, men pusset opp i 1990. Du vil bruke fargene på veggen som kilde til 1500-tallet. Hva må du sjekke? # Om fargene er de opprinnelige # Hvor mange som ber der på fredager|Hvem som var statsminister i 1990|Om fargene er de samme som i andre bygninger i dag # En gjenstand kan være endret. Da er den en kilde til den tiden endringen ble gjort. # Hva kan ha skjedd med veggen i 1990?
+5 # To forskere er uenige om hvor gammel en tekst er. Hva er det beste å skrive? # At forskerne er uenige, og hvilke grunner de har # Det årstallet du synes virker mest spennende|Tallet midt mellom de to forslagene ~ Da oppgir du et tall ingen av dem mener er riktig.|Ingenting, for da vet man det jo ikke # Uenighet blant fagfolk er opplysninger i seg selv. En ærlig tekst viser hva som er sikkert, og hva som ikke er det. # Hva har leseren rett til å vite?
+5 # Pergamentet i et gammelt koranfragment i Birmingham er datert til mellom 568 og 645. Hva kan man være sikrest på? # Dyret som huden kommer fra, levde da # Teksten ble skrevet akkurat i 610|Muhammed eide selv dette bladet|Hele Koranen var ferdig i 568 ~ Da var Muhammed bare et lite barn eller ikke født. # Metoden daterer *huden*, ikke blekket. Skriften kan være noe yngre. Likevel er fragmentet blant de eldste vi kjenner. # Hva er det metoden måler alderen på?
+5 # «Jeg fant fem nettsider som sier det samme, så da er det sant.» Hva kan være galt? # Alle fem kan ha kopiert fra den samme kilden # Fem er et oddetall, og man må alltid ha et partall|Nettsider er alltid mindre sanne enn bøker|Kilder som er enige, er alltid mistenkelige # Fem kopier er fortsatt bare én kilde. Let etter hvor påstanden kom fra først. # Er de fem uavhengige av hverandre?
+5 # En forsker deltar i bønn i et tempel for å forstå bedre. Hva er fordelen og ulempen? # Hun får nærhet, men kan miste avstanden # Hun får avstand, men mister all kunnskap|Hun får flere kilder, men ingen av dem kan brukes|Det finnes bare ulemper ved å være til stede # Metoden kalles *deltakende observasjon*. Forskeren må fortelle leseren at hun var med, og tenke over hva det gjorde med henne. # Tenk på styrkene og svakhetene i tabellen. # kildetyper
+5 # Du skal skrive om en konflikt der to religiøse grupper er på hver sin side. Hvilket kildevalg er best? # Stemmer fra begge sider og fra noen utenfor # Den siden som har flest innlegg på nettet|Bare kilder fra de største avisene i ett av landene|Den gruppen du selv kjenner best fra før # Hver side ser sin egen historie tydeligst. En kilde utenfra kan hjelpe deg å se hva partene er enige om, og hva de strides om. # Hvordan unngår du å få bare halve saken?
+5 # Bilder av Jesus viser ofte en lys mann med blå øyne. Hva er dette bildet en god kilde til? # Hvordan europeiske kunstnere tenkte seg ham # Hvordan folk i Galilea så ut for 2 000 år siden|Hvordan Jesus blir beskrevet i Bibelen ~ Bibelen beskriver ikke utseendet hans.|Hvordan kristne i Etiopia har malt ham # Kunstnere har ofte malt Jesus slik at han ligner på dem selv. Bildene forteller om stedet og tiden de ble laget. # Hvem lagde bildet, og når?`,
+  T: [{ sp: "Er kilden laget innenfra eller utenfra?", kurver: ["Innenfra", "Utenfra"], hva: ["er kilder innenfra", "er kilder utenfra"], hint: "Hører den som forteller, selv til det han eller hun forteller om?", ting: `0 # en konfirmant som forteller om dåpen sin # Personen er selv med
+0 # en preken som en prest har skrevet # Presten hører til kirken
+0 # dagboken til en buddhistisk nonne # Hun lever selv i tradisjonen
+0 # nettsiden til en moské # Moskeen forteller om seg selv
+0 # en jødisk familie som viser fram sedermåltidet # De feirer selv
+0 # en imam som forklarer fasten på radio # Imamen er selv muslim
+0 # en salme skrevet av en troende bonde # Bonden skriver ut fra egen tro
+0 # en hinduistisk forsker som skriver om sin egen bønn # Her er forskeren selv med, og skriver om seg selv # 2
+0 # reglene en menighet har skrevet til medlemmene sine # Menigheten har laget dem selv # 2
+1 # en statistikk fra SSB over medlemstall # SSB teller, men er ikke en del av gruppene
+1 # en journalist som besøker et tempel for første gang # Hen er en gjest
+1 # en avisartikkel om en kirke, skrevet av en som ikke er kristen # Forfatteren ser det utenfra
+1 # et leksikon skrevet av religionsforskere # De beskriver mange religioner
+1 # dagboken til en turist som så en prosesjon # Turisten så på
+1 # en ateist som skriver bok om pilegrimer # Forfatteren deler ikke troen
+1 # en politirapport om et innbrudd i en kirke # Politiet hører ikke til menigheten
+1 # en kristen misjonær som beskriver en buddhistisk fest # Misjonæren er troende, men ikke buddhist # 2
+1 # en katolsk forfatter som skriver om synagogen i byen # Hen er religiøs, men ikke jøde # 2` },
+  { sp: "Sier kilden hvordan det bør være, eller hvordan det er?", kurver: ["Normativ (bør)", "Beskrivende (er)"], hva: ["er normative", "er beskrivende"], hint: "Gir setningen en regel eller et råd, eller forteller den hva folk faktisk gjør?", ting: `0 # «Du skal hedre din far og din mor.» # Det er et bud
+0 # «En kristen bør tilgi.» # Ordet «bør» viser at det er et ideal
+0 # «Man skal ikke arbeide på sabbaten.» # Det er en regel
+0 # «Den som har råd, skal gi til de fattige.» # Det er en plikt
+0 # «Munker må leve enkelt.» # Det er et krav
+0 # «En god hindu skader ikke levende vesener.» # Det høres ut som en beskrivelse, men er et ideal # 2
+0 # «Ekte kristne går i kirken på søndag.» # Ordet «ekte» viser at noen vil bestemme hvordan det bør være # 2
+1 # «Halvparten av de spurte går i kirken på julaften.» # Det er et resultat
+1 # «Mange familier i Norge pynter juletre.» # Det forteller hva folk gjør
+1 # «I moskeen sitter det mest ungdom på fredager.» # Det er en observasjon
+1 # «Tre av ti unge ber av og til.» # Det er et tall fra en undersøkelse
+1 # «Noen jøder kjører bil på sabbaten, andre går.» # Det forteller hva folk gjør
+1 # «Antallet dåp sank i fylket i fjor.» # Det er statistikk
+1 # «Presten sier at alle bør gi.» # Setningen beskriver hva presten sier. Rådet er prestens # 2
+1 # «Reglene sier at man skal faste, og de fleste hos oss prøver.» # Setningen forteller hva som gjelder og hva folk gjør # 2` }],
+  S: `1 # En gjenstand kan være en kilde. # Bare tekster kan være kilder.
+1 # En primærkilde kommer fra tiden eller personen du undersøker. # En primærkilde er den kilden du finner først.
+2 # En kilde innenfra kan vise hvordan troen oppleves. # En kilde innenfra er alltid uten feil.
+2 # En normativ kilde sier hva folk bør gjøre. # En normativ kilde viser hvor mange som gjør det.
+3 # KI-tjenester kan finne på sitater. # KI-tjenester oppgir alltid ekte sitater.
+3 # Om Jesus sto opp, er et spørsmål om tro. # Historikere har bevist at Jesus sto opp.
+4 # En skjev kilde kan fortelle mye om den som laget den. # En skjev kilde kan aldri brukes til noe.
+4 # Kilder kan være skjeve ved det de utelater. # En kilde er rettferdig så lenge hvert ord er sant.
+5 # Fem kopier av samme tekst er én kilde. # Fem kopier av samme tekst er fem gode kilder.`,
+  K: `123 # Du skal undersøke en påstand om en religion. Sett arbeidet i en god rekkefølge. # Formulere spørsmålet du vil ha svar på|Finne kilder som kan svare på det|Vurdere hvem som står bak kildene, og hvorfor|Sammenligne kildene med hverandre|Skrive svaret og oppgi kildene # Du må vite hva du lurer på, før du kan lete. # Spørsmålet bestemmer hvilke kilder som passer.
+345 # Hvordan ble fortellingene om Jesus til evangelier? Sett i rekkefølge. # Folk opplevde hendelsene|De fortalte om dem til andre, muntlig|Noen skrev fortellingene ned|Tekstene ble kopiert for hånd og spredt|Kirken samlet dem i Det nye testamentet # Tenk på hvilken form en fortelling har før den blir skrevet. # Slik beskriver forskere flest veien fra hendelse til bok.`,
+  L: `12 # En kilde [innenfra|utenfra|bakfra] er laget av en som selv er med. En kilde [utenfra|innenfra|nedenfra] er laget av en som ser på. # Bruk gjerne begge.
+23 # «Man skal faste» er [normativt|beskrivende|subjektivt]. «Fire av ti faster» er [beskrivende|normativt|hellig]. # Den ene gir en regel, den andre et resultat.
+23 # En [primærkilde|sekundærkilde|lærebok] kommer rett fra tiden du undersøker. En lærebok er en [sekundærkilde|primærkilde|trosbekjennelse]. # Læreboka bygger på andre kilder.
+34 # Skriv [«kristne tror at»|«det er bevist at»|«alle vet at»] når du gjengir en trospåstand. Da ser leseren [hvem|når|hvor] det er som mener det. # Slik blir teksten riktig for alle lesere.
+45 # Når kilder er uenige, bør du [fortelle om uenigheten|velge den korteste|regne ut gjennomsnittet] og oppgi [grunnene|bare årstallet|din egen alder]. # Uenighet er også en opplysning.`,
+  RA: `Kilde fra selve tiden # primærkilde # sekundærkilde|leksikon|lærebok
+Bygger på andre # sekundærkilde # primærkilde|gjenstand|avsender
+Laget av en som er med # innenfra # utenfra|normativ|anonym
+Laget av en som ser på # utenfra # innenfra|normativ|hellig
+Sier hva folk bør # normativ # beskrivende|relevant|gammel
+Sier hva folk gjør # beskrivende # normativ|hellig|falsk
+Den som laget kilden # avsender # mottaker|leser|fragment
+Skrevet for hånd # manuskript # trykk|kopi|nettside
+Bit av en tekst # fragment # manuskript|bind|register
+Forenklet gruppebilde # stereotypi # statistikk|kilde|formål
+Preget av fortelleren # subjektiv # objektiv|relevant|anonym
+Passer til spørsmålet # relevant # subjektiv|gammel|hellig`
+});
+
+/* ============================== KRISTENDOMMEN ============================== */
+Object.assign(FIG, {
+  treenig: () => F.bilde("krle8-treenighet", { ...ALT, navn: true, anim: false }),
+  kristlinje: () => F.tidslinje([[30, "Jesus blir korsfestet"], [325, "Kirkemøtet i Nikea"], [1054, "Øst og vest skilles"], [1517, "Reformasjonen"]], { perioder: [[30, 313, "Forfulgt i perioder"]] }),
+  kjerlighet: () => F.kilde("Du skal elske Herren din Gud av hele ditt hjerte. Og: Du skal elske din neste som deg selv.", { slag: "Fra Det nye testamentet", tittel: "Det dobbelte kjærlighetsbudet", hvem: "Jesus, forkortet etter Matteus 22,37–39" }),
+  kirkeaar: () => F.flyt(["Advent: å vente", "Jul: Gud blir menneske", "Faste og påske: død og oppstandelse", "Pinse: Ånden kommer", "Treenighetstiden: hverdagen og veksten"], { ring: true }),
+  trestemmer: () => F.chat([["Elias", "Jeg tror at alt i Bibelen skjedde akkurat som det står."], ["Hanna", "Jeg leser skapelsen som et dikt om hvorfor vi er her."], ["Abel", "Jeg er mest opptatt av å leve slik Jesus lærte."]]),
+  naade: () => F.kilde("En sjåfør har kjørt altfor fort og får en bot. Sjefen hans sier: «Jeg har betalt den. Du skylder ikke noe.» Sjåføren hadde ikke fortjent det.", { slag: "Et bilde på nåde", tenkt: true }),
+  bergpreken: () => F.kilde("Salige er de som skaper fred, for de skal kalles Guds barn.", { slag: "Fra Bergprekenen", hvem: "Matteus 5,9" }),
+  paulusk: () => F.kart("midtosten", { punkt: [["Jerusalem", 31.78, 35.22], ["Damaskus", 33.51, 36.29], ["Antiokia", 36.2, 36.16]], utsnitt: [29, 26, 42, 44], alt: "Kart over østkysten av Middelhavet" }),
+  sakr: () => F.tabell([["Handling", "Hva man gjør", "Hva kristne legger i det"], ["Dåp", "vann på hodet, eller hele kroppen under", "å bli Guds barn og del av kirken"], ["Nattverd", "deler brød og vin", "minnes Jesus og er nær ham"]]),
+  krok: () => F.kilde("I min familie går vi i kirken på julaften og i begravelser. Ellers snakker vi lite om Gud. Men vi er enige om at man skal stille opp for folk, og det sier mormor at hun har fra Jesus.", { slag: "intervju", hvem: "Tiril, 15 år", tenkt: true })
+});
+const JESULIV = [[1, "Jesus blir født"], [2, "Jesus blir døpt"], [3, "Jesus kaller disiplene"], [4, "Jesus rir inn i Jerusalem"], [5, "Jesus holder et siste måltid"], [6, "Jesus blir korsfestet"], [7, "Graven er tom"], [8, "Jesus viser seg for disiplene"], [9, "Disiplene får Den hellige ånd"]];
+const jesusO = (n, r) => { const l = r.trekk(JESULIV, n < 3 ? 4 : n < 5 ? 5 : 6).sort((a, b) => a[0] - b[0]); return { type: "rekke", sp: "Sett hendelsene fra Det nye testamentet i rekkefølge.", svar: l.map(x => x[1]), hint: "Tenk på kirkeåret: jul, palmesøndag, skjærtorsdag, langfredag, påskedag og pinse.", losning: "Slik er rekkefølgen i Det nye testamentet: " + l.map(x => x[1].replace(/^Disiplene/, "disiplene").replace(/^Graven/, "graven")).join(" → ") + "." }; };
+aattende({
+  id: "kr8-kristendom", navn: "Hva kristne tror", ikon: "✝️", om: "Jesus, treenigheten, synd og nåde, og livet som kristen i dag.",
+  forklar: () => [
+    { t: "Kristendommen er den største religionen i verden, med rundt 2,3 milliarder tilhengere. I sentrum står én person: **Jesus fra Nasaret**. Han var jøde og levde for omtrent 2 000 år siden. Trykk på bildene og se hvordan Bibelen forteller om livet hans.", f: F.bilde("jesuliv", { utforsk: true }) },
+    { t: "Mange tror at Kristus er et etternavn. Det er en *tittel*. Det greske ordet **Kristus** betyr det samme som det hebraiske **Messias**: «den salvede». Konger i det gamle Israel ble salvet med olje. Da de første kristne kalte Jesus for Kristus, sa de altså: Dette er kongen og redderen vi har ventet på.", f: F.symbol("kristendom", { b: 130 }) },
+    { t: "Kristne tror på **én Gud**, og at Gud er tre personer: Faderen, Sønnen og Den hellige ånd. Det kalles **treenigheten**. Det er vanskelig å forklare, og kristne sier selv at det er et mysterium. Men det betyr *ikke* at de tror på tre guder. Trykk på delene.", f: F.bilde("krle8-treenighet", { utforsk: true }) },
+    { t: "Hvem var Jesus? I år 325 møttes biskoper i **Nikea**, i dagens Tyrkia, fordi de var uenige. Flertallet slo fast at Jesus er like mye Gud som Faderen er. De fleste kirker lærer fortsatt at han er *både helt Gud og helt menneske*. At Gud ble menneske, feirer kristne i jula.", f: FIG.kristlinje() },
+    { t: "Tre ord henger sammen. **Synd** er det som skiller mennesker fra Gud og fra hverandre. **Nåde** er å få noe godt man ikke har fortjent. **Frelse** er å bli satt fri. Kristne tror at døden og oppstandelsen til Jesus gjør dette mulig. Historien om boten viser hva nåde er.", f: FIG.naade() },
+    { t: "Hvordan bør man leve? Jesus samlet det i **det dobbelte kjærlighetsbudet**: Elsk Gud, og elsk din neste som deg selv. *Din neste* er ikke bare naboen. I fortellingen om samaritanen er det den fremmede som hjelper, som viser hva ordet betyr.", f: F.rute("samaritan", "hjelp", { maks: 300, alt: "Samaritanen hjelper en skadet mann" }) },
+    { t: "To handlinger er med i nesten alle kirker: **dåp** og **nattverd**. De kalles *sakramenter*. I nattverden deler man brød og vin og minnes det siste måltidet til Jesus. Trykk på tingene på bordet.", f: F.bilde("nattverd", { utforsk: true }) },
+    { t: "**Kirkeåret** forteller den kristne historien om igjen hvert år. For mange er *påsken* den største høytiden, ikke jula, fordi oppstandelsen er selve grunnen til at kristendommen ble til. Hver søndag er egentlig en liten påskedag.", f: FIG.kirkeaar() },
+    { t: "Kristne er ulike. Noen leser Bibelen bokstavelig, andre leser deler av den som bilder og poesi. Noen ber hver dag, andre går i kirken til jul. **Husk:** én Gud i tre personer, Jesus som Gud og menneske, nåde, og kjærlighet til nesten. **Vanlig feil:** å tro at treenigheten betyr tre guder.", f: FIG.trestemmer() }
+  ],
+  DEL: [{ g: "123", b: "jesuliv", k: "fodsel dap disipler brod maltid kors oppstandelse", former: ["besk"] }, { g: "23", b: "paske", k: "palme skjaer lang dag", former: ["besk"], t: { palme: "Folk hilser Jesus som en konge når han kommer til byen.", skjaer: "Jesus spiser sammen med disiplene for siste gang og innstifter nattverden.", lang: "Jesus dør. For mange kristne er det årets mest alvorlige dag.", dag: "Kristne feirer at døden er overvunnet." } }, { g: "1234", b: "krle8-treenighet", k: "far sonn aand", former: ["besk", "navn"] }, { g: "12", b: "nattverd", k: "kalk oblat brod druer duk" }, { g: "34", b: "dap", k: "font vann kjole prest fadder lys", former: ["besk"], t: { fadder: "De lover å følge barnet mens det vokser opp.", vann: "Det er et tegn på renhet og nytt liv.", kjole: "Den er hvit, og mange familier har brukt den samme i generasjoner.", font: "Skålen der dåpen skjer.", prest: "Sier «i Faderens og Sønnens og Den hellige ånds navn».", lys: "Det tennes og blir med familien hjem." } }],
+  B: `treenigheten # læren om at Gud er én, men tre personer
+Kristus # en tittel som betyr «den salvede»
+Messias # den hebraiske tittelen på kongen og redderen folket ventet på
+nåde # å få noe godt man ikke har fortjent
+synd # det som skiller mennesker fra Gud og fra hverandre
+frelse # å bli satt fri fra synden og døden
+inkarnasjon # at Gud ble menneske i Jesus
+oppstandelsen # at Jesus sto opp fra de døde
+disippel # en av dem som fulgte Jesus og lærte av ham
+apostel # en utsending som sprer budskapet om Jesus
+sakrament # en hellig handling, som dåp og nattverd
+evangelium # et ord som betyr «godt budskap»
+nestekjærlighet # å ønske og gjøre godt for andre, også fremmede
+menighet # kristne som hører til den samme kirken
+bergprekenen # en kjent tale av Jesus om hvordan man bør leve
+kirkeåret # rekken av høytider som forteller den kristne historien hvert år`,
+  Q: `1 # Hvem står i sentrum av kristendommen? # Jesus # Moses ~ Moses er viktig også for kristne, men han er ikke sentrum.|Paulus ~ Paulus spredte troen, men han pekte på Jesus.|Paven ~ Paven er leder i én av kirkene. # Navnet på religionen kommer av Kristus, en tittel på Jesus. # Tenk på navnet på religionen.
+1 # Hvilken religion hørte Jesus selv til? # Jødedommen # Kristendommen ~ Den ble til etter hans tid.|Islam ~ Islam oppsto omtrent 600 år senere.|Romersk religion # Jesus vokste opp i en jødisk familie, gikk i synagogen og feiret de jødiske høytidene. # Hvilken religion var vanlig i Nasaret på den tiden?
+1 # Hva feirer kristne i **påsken**? # At Jesus sto opp fra de døde # At Jesus ble født ~ Det er jula.|At disiplene fikk Den hellige ånd ~ Det er pinsen.|At Bibelen ble skrevet ferdig # Langfredag minnes de at han døde, og påskedag at graven var tom. # Se på den siste ruta på bildet. # r:paske.dag
+1 # Hva betyr ordet **evangelium**? # Godt budskap # Hellig hus|Streng lov|Gammel konge # Det nye testamentet har fire evangelier: Matteus, Markus, Lukas og Johannes. # Kristne mener det er noe å glede seg over.
+1 # Hva er **nestekjærlighet**? # Å bry seg om andre, også fremmede # Å være glad i den som bor rett ved siden av ~ Ordet «neste» betyr mer enn nabo.|Å like alle like godt hele tiden|Å gi gaver til familien i jula # Ordet er viktig i kristen etikk. Det handler om handlinger, ikke bare følelser. # Tenk på fortellingen om samaritanen.
+1 # Hvor mange guder tror kristne på? # Én # Tre ~ Treenigheten er tre personer i den samme Gud.|To|Mange # Kristendommen er monoteistisk, slik som jødedom og islam. # Se på det som står i midten av trekanten. # treenig
+1 # Hva deler man i **nattverden**? # Brød og vin # Vann og salt|Honning og melk|Olje og hvete # Det minner om det siste måltidet Jesus hadde med disiplene. Mange menigheter bruker druesaft. # Hva står på bordet på bildet? # b:nattverd
+1 # Hva heter bønnen Jesus lærte disiplene? # Fader vår # Shahada ~ Det er trosbekjennelsen i islam.|Shema ~ Det er en viktig jødisk bønn.|Ave Maria ~ Det er en katolsk bønn til Maria. # Den står i Matteusevangeliet og blir bedt over hele verden. Den kalles også Vår Far. # Bønnen har fått navn etter de første ordene.
+2 # Hva betyr tittelen **Kristus**? # Den salvede # Den fattige|Den tredje|Den fremmede # Konger ble salvet med olje. Tittelen betyr det samme som Messias på hebraisk. # Tenk på hva man gjorde med nye konger i det gamle Israel.
+2 # Hva mener kristne med **treenigheten**? # At Gud er én, men tre personer # At Gud er tre ganger så sterk som andre guder|At det finnes tre hellige bøker i kristendommen|At tre konger besøkte Jesus i stallen # Faderen, Sønnen og Den hellige ånd er ett. Kristne sier selv at dette er vanskelig å forstå fullt ut. # Se på figuren. Hva er i midten? # treenig
+2 # Hva viser fortellingen om boten? # Nåde: å slippe fri uten å ha fortjent det # Rettferdighet: å få akkurat den straffen man fortjener ~ Da måtte sjåføren ha betalt selv.|Synd: å kjøre for fort og bli tatt for det|Bønn: å be sjefen om hjelp når man trenger det # Sjåføren gjorde feil, men en annen tok kostnaden. Slik forklarer mange kristne det Jesus gjorde. # Fikk sjåføren det han hadde fortjent? # naade
+2 # Hvilken dag er *langfredag*? # Dagen da Jesus døde på korset # Dagen da Jesus kom ridende inn i byen ~ Det er palmesøndag.|Dagen da Jesus spiste sitt siste måltid ~ Det er skjærtorsdag.|Dagen da kvinnene fant graven tom ~ Det er påskedag. # Mange kirker er uten pynt denne dagen. # Den kommer mellom skjærtorsdag og påskedag.
+2 # Hvorfor heter bygget kirke når ordet «kirke» også kan bety noe annet? # Kirken er både bygget og fellesskapet # Kirken var opprinnelig et navn på en by|Kirke er bare et annet ord for prest|Det er tilfeldig og har ingen forklaring # For mange kristne er kirken først og fremst menneskene. En menighet kan møtes i en stue eller ute. # Hva mener folk når de sier «kirken hjelper flyktninger»?
+2 # Hva er forskjellen på en disippel og en apostel? # En disippel lærer, en apostel sendes ut # En disippel er gammel, en apostel er ung|En disippel skriver, en apostel leser høyt|En disippel er jøde, en apostel er romer # Ordet disippel betyr elev. Apostel betyr utsending. Mange av disiplene ble apostler etter pinse. # Hva betyr det å sende noen ut?
+2 # I hvilken høytid feirer kristne at Den hellige ånd kom til disiplene? # Pinse # Advent|Jul|Palmesøndag # Pinsen kommer 50 dager etter påskedag og blir ofte kalt kirkens fødselsdag. # Se på duen og flammene. # b:pinse
+2 # Hvem var **Paulus**? # En jøde som først var imot de kristne, og så ble en av dem # En av de tolv som fulgte Jesus fra begynnelsen ~ Paulus møtte trolig aldri Jesus mens han levde.|En romersk keiser som gjorde kristendommen lovlig ~ Det var Konstantin.|En fisker som ble den første paven ~ Det tenker katolikker om Peter. # Han reiste rundt i Romerriket og skrev brev til menighetene. Flere av brevene står i Det nye testamentet. # Han skrev mange av brevene i Det nye testamentet.
+3 # Hva slo flertallet fast på kirkemøtet i Nikea i år 325? # At Jesus er like mye Gud som Faderen # At det skulle være fire evangelier i Bibelen ~ Det ble ikke bestemt i Nikea.|At prester ikke fikk lov til å gifte seg|At paven i Roma skulle bestemme over alle # Noen mente at Jesus var skapt av Gud og derfor sto under ham. Flertallet var uenig i det. Trosbekjennelsen fra Nikea er fortsatt i bruk. # Uenigheten handlet om hvem Jesus var.
+3 # Hva betyr **inkarnasjon**, og hvilken høytid passer det til? # At Gud ble menneske, og det passer til jul # At Jesus sto opp, og det passer til påske ~ Det heter oppstandelsen.|At Ånden kom, og det passer til pinse|At mennesket ble født på nytt, og det passer til nyttår # Ordet betyr «å bli kjøtt og blod». Kristne feirer at Gud kom som et lite barn. # *Karn* er i slekt med ordet for kjøtt.
+3 # Hvorfor regnes påsken som viktigere enn jula av mange kristne? # Uten oppstandelsen hadde det ikke blitt noen kristendom # Påsken varer lenger enn jula og har flere fridager i Norge|Jesus sa at ingen skulle feire fødselsdagen hans|Jula er bare en norsk høytid som ingen andre kjenner til # Troen på at Jesus sto opp, var det som fikk disiplene til å spre budskapet. # Hva var det de første kristne reiste rundt og fortalte om?
+3 # Hvem opptrer som **neste** i fortellingen om samaritanen? # Den fremmede som stopper og hjelper # Presten, for han er den mest religiøse ~ Han går forbi.|Den skadde mannen, for han ligger der|Han som eier herberget, for han får betalt # Jesus snur på spørsmålet. Han spør ikke hvem du må hjelpe, men om *du* er en neste for andre. # Hvem handler? # r:samaritan.hjelp
+3 # Tiril sier at familien nesten aldri snakker om Gud. Hva er **mest** kristent ved det hun forteller? # Verdien om å stille opp for andre, som mormor har fra Jesus # At de har bestemt seg for ikke å tro på noe ~ Det sier hun ikke.|At de går i kirken hver eneste søndag|At de har lest hele Bibelen sammen # For mange er kristendommen først og fremst verdier og tradisjoner. Andre legger mest vekt på troen. # Hva sier mormor at hun har fra Jesus? # krok
+3 # Hvilken rolle spilte Romerriket for kristendommen de første 300 årene? # Kristne ble forfulgt i perioder, men veiene og språket hjalp spredningen # Keiserne var kristne fra begynnelsen og betalte for alle kirkene|Romerne visste ikke at det fantes kristne før år 500|Alle innbyggerne ble tvunget til å bli kristne alt i år 40 # Gode veier, trygge havner og det greske språket gjorde det lettere å reise og fortelle. # Et rike kan både hindre og hjelpe på samme tid.
+3 # Hva mener Jesus når han sier «Salige er de som skaper fred»? # At de som skaper fred, lever slik Gud vil # At de som har fred, aldri kommer til å krangle igjen|At de som vinner krigen, er de som har rett|At fred bare er mulig etter døden # Bergprekenen snur ofte opp ned på hvem som er store. De som skaper fred, tåler urett eller er fattige i ånden, blir løftet fram. # Hvem blir rost i setningen? # bergpreken
+3 # Hva er **ikke** riktig om synd i kristen tro? # At bare de som ikke går i kirken, er syndere # At alle mennesker gjør feil og svikter andre|At man kan be om tilgivelse|At det handler om forholdet til både Gud og andre # Kristendommen lærer at alle er syndere, også prester og troende. # Hvem gjelder det?
+4 # Hvorfor er **korset** et merkelig symbol på noe godt? # Det var et redskap for henrettelse # Det var en gammel jødisk lysestake|Det var merket til den romerske hæren|Det var en bokstav som betydde håp # Romerne brukte korsfestelse som straff. For kristne ble det et tegn på at Gud er med i det verste, og at døden ikke får siste ord. # Hva brukte romerne kors til?
+4 # Jøder, kristne og muslimer har alle hørt om Jesus. Hva skiller det kristne synet fra de andre? # Kristne tror at Jesus er Guds sønn # Kristne tror at Jesus var et menneske ~ Det mener de andre også.|Kristne tror at Jesus levde i Galilea|Kristne tror at Jesus var jøde # I islam er han en viktig profet, men ikke Gud. I jødedommen regnes han verken som Messias eller Gud. # Hva ville en muslim være uenig i?
+4 # To kristne leser skapelsesfortellingen. En sier «seks døgn», en annen «et bilde på at Gud står bak alt». Hva kan man si? # Begge kan være kristne, men de leser teksten ulikt # Bare den første kan være kristen ~ Mange kirker lærer det samme som den andre.|Bare den andre har lest teksten|Ingen av dem har forstått hva en bibel er # Synet på hvordan Bibelen skal leses, varierer mye. Mange kristne ser ingen konflikt mellom tro og naturvitenskap. # Er de uenige om Gud eller om måten å lese på?
+4 # «Gud er tre guder som samarbeider.» Hva ville en kristen teolog si til denne forklaringen? # At den bryter med troen på at Gud er én # At den er den beste forklaringen som finnes|At den stemmer, men at det er fire og ikke tre|At den bare gjelder i Det gamle testamentet # Læren om treenigheten sier nettopp at de tre er *ett*. Tre guder ville vært polyteisme. # Er kristendommen monoteistisk eller polyteistisk?
+4 # Hvorfor er dåpen et ritual som viser mer enn navnet på barnet? # Den er et tegn på at man blir del av kirken og får nytt liv # Den er en kontroll av at barnet tåler kaldt vann|Den er en avtale om at barnet må tro når det blir voksent ~ Hver og en må selv ta stilling til troen.|Den er en gammel måte å registrere fødselsdatoen på # Vannet står for renhet og for å dø og stå opp med Jesus. Navnet er bare en del av seremonien. # Hva er vann et tegn på? # b:dap?vann
+4 # En kristen hjelpeorganisasjon hjelper alle, uansett tro. Hvilken kristen tanke passer best til det? # Nestekjærligheten gjelder også fremmede # Bare de som er døpt, har menneskeverd ~ Kristendommen lærer at alle har menneskeverd.|Den som gir mest penger, blir frelst først|Man må vente med å hjelpe til man har vunnet noen for troen # I fortellingen om samaritanen spør ingen hva den skadde mannen tror på. # Hva spurte samaritanen om før han hjalp?
+4 # Hva er den viktigste forskjellen på *nåde* og *belønning*? # Belønning fortjener man, det gjør man ikke med nåde # Nåde får man i kirken, belønning får man på skolen|Belønning er for voksne, nåde er for barn|Nåde varer kort, mens belønning varer hele livet # Luther la stor vekt på dette: Man kan ikke arbeide seg til frelse. Den er en gave. # Tenk på fortellingen om boten. # naade
+4 # «Kristendommen er en europeisk religion.» Hva er den beste innvendingen? # Den oppsto i Midtøsten og har flest tilhengere utenfor Europa # Den ble aldri kjent i Europa før på 1900-tallet|Den er forbudt i de fleste land i Europa|Den kom fra Amerika og ble tatt med til Norge av vikinger # Jesus levde i dagens Israel og Palestina. I dag bor omtrent en av fem kristne i Europa. # Hvor levde Jesus?
+5 # Hvorfor holdt kirken fast på at Jesus var **både** Gud og menneske? # Som Gud kan han frelse, og som menneske kan han forstå oss # Fordi romerne krevde det for å la dem få være i fred|Fordi de ikke klarte å bestemme seg og valgte et tilfeldig svar|Fordi det sto slik i Toraen fra begynnelsen # Slik begrunnet teologene det: Var han bare Gud, hadde han ikke levd vårt liv. Var han bare menneske, kunne han ikke redde andre. # Hva ville mangle hvis han bare var det ene?
+5 # Hvordan svarer mange kristne på spørsmålet «Hvorfor finnes det lidelse hvis Gud er god?» # Det finnes flere svar, og mange sier at det er et mysterium # Alle kristne er enige om at lidelse ikke finnes|De svarer at Gud ikke har noe med verden å gjøre|De mener at bare onde mennesker opplever lidelse ~ Det avviser både Jobs bok og Jesus. # Noen peker på menneskets frihet, andre på at Gud selv led på korset. Mange kristne lever med spørsmålet uten et ferdig svar. # Er kristne alltid enige med hverandre?
+5 # Paulus skriver: «Her er ikke jøde eller greker, ikke slave eller fri, ikke mann og kvinne.» Hvorfor var dette radikalt? # Samfunnet var delt etter akkurat disse skillene # Paulus kjente verken jøder, grekere eller slaver|Setningen gjorde slaveri forbudt i Romerriket ~ Slaveriet fortsatte i hundrevis av år.|Det fantes ingen forskjeller på folk i Romerriket # Paulus mente at alle er like for Gud. Kristne har siden vært uenige om hva det betyr for livet i samfunnet. # Hvem hadde makt i Romerriket, og hvem hadde det ikke?
+5 # Et maleri fra 1500-tallet viser den siste nattverden i et rikt italiensk hus. Hva lærer vi av det? # At kunstnere flyttet fortellingen til sin egen tid # At Jesus reiste til Italia rett før han døde|At det siste måltidet egentlig skjedde på 1500-tallet|At disiplene var rike kjøpmenn # Kunstneren ville vise at fortellingen gjaldt folk der og da. Bildet er en kilde til Italia på 1500-tallet. # Hvem ble bildet laget for?
+5 # Hvorfor kaller noen kristendommen «en religion for livet *før* døden også»? # Fordi troen skal vises i hvordan man behandler andre # Fordi kristne ikke tror på noe etter døden ~ Håp om evig liv er en viktig del av troen.|Fordi man må være ung for å bli medlem|Fordi Jesus ble svært gammel og fikk utrettet mye # Bergprekenen og kjærlighetsbudet handler om livet her og nå: om fattige, fiender, løgn og tilgivelse. # Hva handler kjærlighetsbudet om? # kjerlighet
+5 # En forsker sier: «Uten påsketroen hadde vi neppe hørt om Jesus.» Hva mener hun? # At troen på oppstandelsen fikk disiplene til å spre budskapet # At hun har bevist at graven var tom|At Jesus egentlig aldri har levd|At påsken er eldre enn Jesus, og at navnet derfor er feil # Forskeren sier noe om hva *troen* førte til. Hun tar ikke stilling til om oppstandelsen skjedde. # Skill mellom hva folk trodde, og hva som kan bevises.`,
+  T: [{ sp: "Hvilken høytid hører dette til?", vekt: 3, kurver: ["Jul", "Påske", "Pinse"], hva: ["hører til jula", "hører til påsken", "hører til pinsen"], hint: "Jul: fødselen. Påske: død og oppstandelse. Pinse: Den hellige ånd.", ting: `0 # Gud blir menneske # Det er inkarnasjonen
+0 # barnet i krybben # Jesus blir født
+0 # gjeterne på marka # De får høre om fødselen
+0 # adventstiden før festen # Advent betyr «komme»
+0 # de vise mennene med gaver # De følger stjernen til Betlehem # 2
+1 # den tomme graven # Kristne tror at Jesus sto opp
+1 # korsfestelsen # Det skjedde på langfredag
+1 # det siste måltidet # Det minnes man skjærtorsdag
+1 # inntoget med palmegrener # Palmesøndag er første dag i påskeuka
+1 # fastetiden på 40 dager før festen # Fastetiden er en forberedelse til påske # 2
+2 # Den hellige ånd kommer # Det fortelles i Apostlenes gjerninger
+2 # disiplene snakker mange språk # Det skjedde i Jerusalem, 50 dager etter påske
+2 # kirkens fødselsdag # Da begynte disiplene å spre budskapet
+2 # ildtunger og en sterk vind # Slik beskriver Bibelen det
+2 # Peter taler, og 3 000 blir døpt # Det fortelles i Apostlenes gjerninger 2 # 2` },
+  { sp: "Er dette noe historikere kan undersøke, eller er det et trosspørsmål?", sort: "Kan det undersøkes med kilder, eller er det et trosspørsmål? Sorter.", vekt: 2.5, kurver: ["Kan undersøkes", "Trosspørsmål"], hva: ["kan undersøkes med kilder", "er trosspørsmål"], hint: "Kan man finne svar i gamle tekster, gjenstander eller tall? Da kan det undersøkes.", ting: `0 # når Markusevangeliet ble skrevet # Man kan undersøke språk og manuskripter
+0 # hvor mange som ble døpt i Norge i fjor # Det finnes tall på det
+0 # om Pilatus var stattholder i Judea # Navnet hans er funnet på en stein fra den tiden
+0 # hvilke byer Paulus reiste til # Man kan lese brevene og se på kart
+0 # hvordan de første kristne feiret nattverd # Det finnes tekster om det
+0 # hva kristne i Etiopia tror om Jesus # Man kan spørre dem og lese tekstene deres # 2
+1 # om Gud hører når noen ber # Det kan ikke måles
+1 # om Jesus er Guds sønn # Det er et spørsmål om tro
+1 # om det finnes et liv etter døden # Ingen kilder kan avgjøre det
+1 # om Den hellige ånd virker i dag # Det er en trospåstand
+1 # om nåden er gratis # Det handler om hva Gud gjør
+1 # om det var Gud som talte til Paulus # At han fortalte om det, kan undersøkes, men ikke om det var Gud # 2` }],
+  S: `1 # Jesus var jøde. # Jesus var kristen fra han ble født.
+1 # Kristne tror på én Gud. # Kristne tror på tre ulike guder.
+2 # Kristus er en tittel. # Kristus var etternavnet til familien i Nasaret.
+2 # Nåde er en gave man ikke har fortjent. # Nåde er en lønn for gode gjerninger.
+3 # Kirkemøtet i Nikea ble holdt i år 325. # Kirkemøtet i Nikea ble ledet av Jesus.
+3 # Dåp og nattverd er sakramenter i de fleste kirker. # Dåp og nattverd finnes bare i Den norske kirke.
+4 # Mange kristne leser skapelsen som et bilde. # Alle kristne leser hele Bibelen helt bokstavelig.
+4 # I islam er Jesus en profet. # I islam er Jesus Guds sønn.
+5 # Kristne har ulike svar på hvorfor det finnes lidelse. # Kristne er enige om ett svar på hvorfor det finnes lidelse.
+5 # Paulus skrev brev før evangeliene ble skrevet. # Paulus skrev alle de fire evangeliene.`,
+  L: `12 # Kristne tror på én Gud i tre personer: Faderen, [Sønnen|Moses|Peter] og Den hellige [ånd|bok|by]. # Dette er treenigheten.
+12 # Langfredag minnes kristne at Jesus [døde|ble født|ble døpt], og påskedag at han [sto opp|reiste bort|skrev Bibelen]. # Derfor går påsken fra sorg til glede.
+23 # Å få noe godt man ikke har fortjent, heter [nåde|synd|faste]. Det som skiller mennesker fra Gud, heter [synd|nåde|dåp]. # Begge ordene er viktige i den kristne læren.
+34 # *Inkarnasjon* betyr at Gud ble [menneske|konge|usynlig]. Det feirer kristne i [jula|pinsen|fastetiden]. # Ordet er i slekt med det latinske ordet for kjøtt.
+45 # I [Nikea|Roma|Wittenberg] slo biskopene i 325 fast at Jesus er like mye Gud som [Faderen|Peter|keiseren]. # Trosbekjennelsen derfra er fortsatt i bruk.`,
+  E: [[1, 5, 2.2, jesusO]],
+  RA: `Jesus ble født # jul # påske|pinse|advent
+Jesus sto opp # påske # jul|pinse|faste
+Den hellige ånd kom # pinse # jul|påske|advent
+Den salvede # Kristus # apostel|disippel|prest
+Godt budskap # evangelium # sakrament|bekjennelse|salme
+Gave uten fortjeneste # nåde # synd|lov|faste
+Skiller fra Gud # synd # nåde|håp|dåp
+Gud ble menneske # inkarnasjon # oppstandelse|treenighet|reformasjon
+Én Gud, tre personer # treenighet # inkarnasjon|nattverd|bergpreken
+Elev som fulgte Jesus # disippel # keiser|farao|profet
+Utsending # apostel # munk|konge|fadder
+Brød og vin # nattverd # dåp|vigsel|konfirmasjon`
+});
 }

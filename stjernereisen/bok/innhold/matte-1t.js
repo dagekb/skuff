@@ -13,6 +13,7 @@ const graf = (o, ekstra) => {
   fs.forEach(g => {
     if (!g.navn) return; const v = g.navnX ?? a + (b - a) * .8, e = (b - a) / 1e4, k = (g.f(v + e) - g.f(v - e)) / 2 / e * py / px, l = Math.hypot(1, k), z = g.ved || 1, nx = -k / l * z, ny = 1 / l * z;
 const a2 = Math.abs(nx) * g.navn.length * 4.1 + Math.abs(ny) * 7 + 7; // hele navnet skal ligge på samme side av kurven
+    if (globalThis.KODELISTE) { const lx = M.X(v) + nx * a2 + (g.dx || 0), ly = M.Y(g.f(v)) - ny * a2 + (g.dy || 0), w = g.navn.length * 4.3; if (!(lx - w > -4 && lx + w < M.b + 4 && ly > 6 && ly < M.h - 4)) console.log("  navn utenfor: " + g.navn, Math.round(lx - w), Math.round(lx + w), Math.round(ly), M.b, M.h); }
     s += tx(M.X(v) + nx * a2 + (g.dx || 0), M.Y(g.f(v)) - ny * a2 + 5.5 + (g.dy || 0), g.navn, { s: 15.5, f: g.farge });
   });
   return inni(F.graf({ ...o, f: fs.filter(g => !g.stiplet).map(g => ({ ...g, navn: "", anim: false })) }).replace(/max-width:[\d.]+px/, `max-width:${o.maks || (o.b || 360) * 1.15}px`), s + (ekstra ? ekstra(M) : ""));
@@ -634,7 +635,7 @@ bok("matte-1t", { navn: "Matte 1T", under: "Teoretisk matematikk for VG1", fag: 
       { f: F.svg(440, 130, `<rect x="140" y="30" width="160" height="70" rx="8" fill="${FARGE.bla}" fill-opacity=".2" stroke="${FARGE.ink}" stroke-width="2.4"/>` + F.tx(220, 60, "f", { s: 22, f: "bla" }) + F.tx(220, 86, "kvadrer, trekk fra 3", { s: 14.5, v: 600 }) + F.linje(66, 65, 132, 65, { pil: true, b: 2.6 }) + F.linje(308, 65, 372, 65, { pil: true, b: 2.6 }) + F.tx(44, 72, "4", { s: 24, f: "rod" }) + F.tx(404, 72, "13", { s: 24, f: "gronn" }) + F.tx(44, 112, "inn: x", { s: 15 }) + F.tx(400, 112, "ut: f(x)", { s: 15 }), { alt: "En funksjon som en maskin", maks: 460 }), t: D`Funksjonen $f(x)=x^2-3$ som en maskin. $f(4)=4^2-3=13$.` },
       { regel: D`En **funksjon** $f$ er en regel som til hver tillatt verdi av $x$ gir **nøyaktig én** verdi $f(x)$.
 
-        $f(x)$ leses «f av x» og kalles **funksjonsverdien**. **Grafen** er alle punktene $(x,\,f(x))$.`, navn: "Funksjon" },
+        $f(x)$ leses «f av x» og kalles **funksjonsverdien**. **Grafen** er alle punktene $(x, f(x))$.`, navn: "Funksjon" },
       D`Parentesen i $f(4)$ betyr altså ikke gange. Den forteller hva som puttes inn. Alt som står i parentesen, skal inn på hver plass der det står $x$, også når det er et helt uttrykk.`,
       { eks: D`La $f(x)=x^2-3x$. Finn $f(-2)$, $f(a+1)$ og $f(a)+1$.`, los: [
         D`Sett parentes rundt det du setter inn, særlig når det er negativt: $f(-2)=(-2)^2-3\cdot(-2)=4+6=10$.`,
@@ -653,27 +654,27 @@ bok("matte-1t", { navn: "Matte 1T", under: "Teoretisk matematikk for VG1", fag: 
       - **Situasjonen forbyr det.** Er $x$ antall timer siden en tank begynte å lekke, gir ikke $x=-3$ mening, selv om formelen kan regnes ut.
 
       **Verdimengden**, $V_f$, er alle verdiene som faktisk kommer ut. På grafen kan du tenke deg at lys fra sidene kaster grafen som en skygge inn på $y$-aksen. Definisjonsmengden er på samme måte skyggen på $x$-aksen.`,
-      { f: graf({ x: [-2, 5], y: [-3, 8], h: 290, f: [{ f: x => x * x - 2 * x - 1, fra: -1, til: 4, navn: "f", navnX: 3.6, ved: 1 }], punkt: [{ x: -1, y: 2, farge: "bla" }, { x: 4, y: 7, farge: "bla" }, { x: 1, y: -2, farge: "rod" }] }, M => F.linje(M.X(-1), M.Y(0), M.X(4), M.Y(0), { f: "gronn", b: 6 }) + F.linje(M.X(0), M.Y(-2), M.X(0), M.Y(7), { f: "oransje", b: 6 }) + tx(M.X(2.6), M.Y(0) - 10, "D", { f: "gronn", s: 17 }) + tx(M.X(0) - 24, M.Y(4), "V", { f: "oransje", s: 17 })), t: D`$f(x)=x^2-2x-1$ med $D_f=[-1,\,4]$ (grønt). Den laveste verdien er i bunnpunktet, ikke i et endepunkt. Derfor er $V_f=[-2,\,7]$ (oransje).` },
-      { regel: D`$[a,\,b]$: alle tall fra og med $a$ til og med $b$, altså $a\leq x\leq b$.
+      { f: graf({ x: [-2, 5], y: [-3, 8], h: 290, f: [{ f: x => x * x - 2 * x - 1, fra: -1, til: 4, navn: "f", navnX: 3.6, ved: 1 }], punkt: [{ x: -1, y: 2, farge: "bla" }, { x: 4, y: 7, farge: "bla" }, { x: 1, y: -2, farge: "rod" }] }, M => F.linje(M.X(-1), M.Y(0), M.X(4), M.Y(0), { f: "gronn", b: 6 }) + F.linje(M.X(0), M.Y(-2), M.X(0), M.Y(7), { f: "oransje", b: 6 }) + tx(M.X(2.6), M.Y(0) - 10, "D", { f: "gronn", s: 17 }) + tx(M.X(0) - 24, M.Y(4), "V", { f: "oransje", s: 17 })), t: D`$f(x)=x^2-2x-1$ med $D_f=[-1, 4]$ (grønt). Den laveste verdien er i bunnpunktet, ikke i et endepunkt. Derfor er $V_f=[-2, 7]$ (oransje).` },
+      { regel: D`$[a, b]$: alle tall fra og med $a$ til og med $b$, altså $a\leq x\leq b$.
 
-        $\langle a,\,b\rangle$: alle tall mellom $a$ og $b$, uten endepunktene, altså $a<x<b$.
+        $\langle a, b\rangle$: alle tall mellom $a$ og $b$, uten endepunktene, altså $a<x<b$.
 
-        $\langle a,\,b]$ er en blanding. Er det ingen grense, bruker vi $\infty$, som i $[2,\,\rightarrow\rangle$ eller $[2,\,\infty\rangle$. $\mathbb{R}$ er alle reelle tall.`, navn: "Intervaller" },
-      { f: intervall(-4, 6, [[-3, 1, true, false], [3, null, true]]), t: D`$[-3,\,1\rangle$ i blått og $[3,\,\infty\rangle$ i oransje. Fylt sirkel betyr at tallet er med, åpen at det ikke er med.` },
+        $\langle a, b]$ er en blanding. Er det ingen grense, bruker vi $\infty$, som i $[2, \rightarrow\rangle$ eller $[2, \infty\rangle$. $\mathbb{R}$ er alle reelle tall.`, navn: "Intervaller" },
+      { f: intervall(-4, 6, [[-3, 1, true, false], [3, null, true]]), t: D`$[-3, 1\rangle$ i blått og $[3, \infty\rangle$ i oransje. Fylt sirkel betyr at tallet er med, åpen at det ikke er med.` },
       { eks: D`Finn definisjonsmengden til $f(x)=\frac{\sqrt{x+4}}{x-1}$.`, los: [
         D`Roten krever $x+4\geq 0$, altså $x\geq -4$.`,
         D`Brøken krever $x-1\neq 0$, altså $x\neq 1$.`,
-        D`Begge kravene må være oppfylt: alle tall fra og med $-4$ og oppover, bortsett fra 1. Med intervaller: $D_f=[-4,\,1\rangle\cup\langle 1,\,\infty\rangle$. Tegnet $\cup$ betyr «sammen med».`] },
+        D`Begge kravene må være oppfylt: alle tall fra og med $-4$ og oppover, bortsett fra 1. Med intervaller: $D_f=[-4, 1\rangle\cup\langle 1, \infty\rangle$. Tegnet $\cup$ betyr «sammen med».`] },
       { eks: D`En ball kastes opp, og høyden etter $t$ sekunder er $h(t)=1,8+12t-5t^2$ meter. Ballen treffer bakken etter omtrent 2,5 sekunder. Finn $h(0)$ og $h(1)$, og forklar hva de betyr. Hva er en fornuftig definisjonsmengde?`, los: [
         D`$h(0)=1,8$. Ballen forlater hånda 1,8 meter over bakken.`,
         D`$h(1)=1,8+12-5=8,8$. Etter ett sekund er ballen 8,8 meter oppe.`,
-        D`Modellen gjelder fra kastet til ballen lander, altså omtrent $D_h=[0,\,2,5]$. For større $t$ blir $h$ negativ, som om ballen fortsatte ned gjennom bakken. Regningen protesterer ikke, så det må vi gjøre selv.`] },
-      { feil: D`$f(0)=2$ betyr at grafen skjærer $x$-aksen i 2.`, rett: D`$f(0)=2$ betyr at $x=0$ gir $y=2$. Det er punktet $(0,\,2)$ på **$y$-aksen**. Skjæring med $x$-aksen i 2 skrives $f(2)=0$. En slik $x$-verdi kalles et **nullpunkt**.` },
+        D`Modellen gjelder fra kastet til ballen lander, altså omtrent $D_h=[0, 2,5]$. For større $t$ blir $h$ negativ, som om ballen fortsatte ned gjennom bakken. Regningen protesterer ikke, så det må vi gjøre selv.`] },
+      { feil: D`$f(0)=2$ betyr at grafen skjærer $x$-aksen i 2.`, rett: D`$f(0)=2$ betyr at $x=0$ gir $y=2$. Det er punktet $(0, 2)$ på **$y$-aksen**. Skjæring med $x$-aksen i 2 skrives $f(2)=0$. En slik $x$-verdi kalles et **nullpunkt**.` },
       { tenk: D`Hvert menneske har én høyde. Er «høyde» en funksjon av «menneske»? Er «menneske» en funksjon av «høyde»?`, svar: D`Den første er en funksjon, for hvert menneske har nøyaktig én høyde (på et gitt tidspunkt). Den andre er det ikke, for mange mennesker er 170 cm.` }
     ], oppg: [
       { grad: 2, sp: D`La $f(x)=5-2x$. Løs likningen $f(x)=11$, og regn ut $f(f(1))$.`, svar: D`$5-2x=11$ gir $x=-3$. $f(1)=3$, så $f(f(1))=f(3)=-1$.` },
-      { grad: 4, sp: D`Finn definisjonsmengden og verdimengden til $f(x)=3+\sqrt{x-2}$.`, svar: D`$D_f=[2,\,\infty\rangle$. En rot er aldri negativ, så $V_f=[3,\,\infty\rangle$.` },
-      { grad: 5, sp: D`Skisser en graf som passer til alt dette: $D_f=[-3,\,4]$, $V_f=[-2,\,5]$, $f(0)=3$, og $f$ har nøyaktig to nullpunkter. Forklar hvordan du tenkte.`, linjer: 5, svar: D`Mange svar er riktige. Kontroller at grafen starter i $x=-3$ og slutter i $x=4$, at laveste verdi er $-2$ og høyeste 5, at den går gjennom $(0,\,3)$, og at den treffer $x$-aksen to ganger. Den må også bestå loddrettprøven.` }
+      { grad: 4, sp: D`Finn definisjonsmengden og verdimengden til $f(x)=3+\sqrt{x-2}$.`, svar: D`$D_f=[2, \infty\rangle$. En rot er aldri negativ, så $V_f=[3, \infty\rangle$.` },
+      { grad: 5, sp: D`Skisser en graf som passer til alt dette: $D_f=[-3, 4]$, $V_f=[-2, 5]$, $f(0)=3$, og $f$ har nøyaktig to nullpunkter. Forklar hvordan du tenkte.`, linjer: 5, svar: D`Mange svar er riktige. Kontroller at grafen starter i $x=-3$ og slutter i $x=4$, at laveste verdi er $-2$ og høyeste 5, at den går gjennom $(0, 3)$, og at den treffer $x$-aksen to ganger. Den må også bestå loddrettprøven.` }
     ] },
   { navn: "Lineære funksjoner", ferd: ["m11-lineaer"], inn: [
       D`En drosje koster 95 kr når du setter deg inn, og så 18 kr per kilometer. For hver kilometer øker prisen like mye, enten det er den første eller den tjuende. Slike sammenhenger gir en rett linje, og de kalles **lineære**.
@@ -683,19 +684,19 @@ bok("matte-1t", { navn: "Matte 1T", under: "Teoretisk matematikk for VG1", fag: 
       Tallet 95 er starten, og 18 er økningen per kilometer. Alle lineære funksjoner har den samme oppbygningen.`,
       { regel: D`En **lineær funksjon** er $f(x)=ax+b$.
 
-        **Stigningstallet** $a$ er endringen i $y$ når $x$ øker med 1. **Konstantleddet** $b$ er verdien når $x=0$, og linja skjærer $y$-aksen i $(0,\,b)$.`, navn: "Lineær funksjon" },
+        **Stigningstallet** $a$ er endringen i $y$ når $x$ øker med 1. **Konstantleddet** $b$ er verdien når $x=0$, og linja skjærer $y$-aksen i $(0, b)$.`, navn: "Lineær funksjon" },
       D`Hvorfor er $a$ akkurat endringen per steg? Regn ut hvor mye $f$ øker når $x$ øker med 1:
 
       $$f(x+1)-f(x)=a(x+1)+b-(ax+b)=a$$
 
       $x$ forsvant! Økningen er den samme uansett hvor vi er på linja, og derfor blir grafen rett. Går vi $\Delta x$ steg bortover, blir endringen $a\cdot\Delta x$. Tegnet $\Delta$ (delta) betyr «endring i». Snur vi på det, får vi formelen for stigningstallet.`,
-      { f: graf({ x: [-1, 6], y: [-1, 9], h: 290, f: [{ f: x => 1.5 * x + 1, navn: "y = 1,5x + 1", navnX: 2, ved: 1 }], linje: [{ x1: 1, y1: 2.5, x2: 5, y2: 2.5, farge: "gronn" }, { x1: 5, y1: 2.5, x2: 5, y2: 8.5, farge: "rod" }, { x1: 0, y1: 1, x2: 1, y2: 1, farge: "gronn" }], punkt: [{ x: 1, y: 2.5 }, { x: 5, y: 8.5 }] }, M => tx(M.X(3), M.Y(2.5) + 20, "Δx = 4", { f: "gronn", s: 16 }) + tx(M.X(5) + 8, M.Y(5.5), "Δy = 6", { f: "rod", s: 16, a: "start" })), t: D`Fra $(1;\,2,5)$ til $(5;\,8,5)$ er $\Delta x=4$ og $\Delta y=6$. Stigningstallet er $\frac{6}{4}=1,5$, og du får det samme med hvilke to punkter du vil.` },
-      { regel: D`Går linja gjennom $(x_1,\,y_1)$ og $(x_2,\,y_2)$, er
+      { f: graf({ x: [-1, 6], y: [-1, 9], h: 290, f: [{ f: x => 1.5 * x + 1, navn: "y = 1,5x + 1", navnX: 2, ved: 1 }], linje: [{ x1: 1, y1: 2.5, x2: 5, y2: 2.5, farge: "gronn" }, { x1: 5, y1: 2.5, x2: 5, y2: 8.5, farge: "rod" }, { x1: 0, y1: 1, x2: 1, y2: 1, farge: "gronn" }], punkt: [{ x: 1, y: 2.5 }, { x: 5, y: 8.5 }] }, M => tx(M.X(3), M.Y(2.5) + 20, "Δx = 4", { f: "gronn", s: 16 }) + tx(M.X(5) + 8, M.Y(5.5), "Δy = 6", { f: "rod", s: 16, a: "start" })), t: D`Fra $(1; 2,5)$ til $(5; 8,5)$ er $\Delta x=4$ og $\Delta y=6$. Stigningstallet er $\frac{6}{4}=1,5$, og du får det samme med hvilke to punkter du vil.` },
+      { regel: D`Går linja gjennom $(x_1, y_1)$ og $(x_2, y_2)$, er
 
         $$a=\frac{\Delta y}{\Delta x}=\frac{y_2-y_1}{x_2-x_1}$$
 
-        Linja med stigningstall $a$ gjennom $(x_1,\,y_1)$ er $\;y-y_1=a(x-x_1)$. Den kalles **ettpunktsformelen**.`, navn: "Stigningstall og ettpunktsformel" },
-      { eks: D`Finn funksjonsuttrykket til linja gjennom $(-2,\,7)$ og $(4,\,-5)$.`, los: [
+        Linja med stigningstall $a$ gjennom $(x_1, y_1)$ er $\;y-y_1=a(x-x_1)$. Den kalles **ettpunktsformelen**.`, navn: "Stigningstall og ettpunktsformel" },
+      { eks: D`Finn funksjonsuttrykket til linja gjennom $(-2, 7)$ og $(4, -5)$.`, los: [
         D`Trekk fra i samme rekkefølge oppe og nede: $a=\frac{-5-7}{4-(-2)}=\frac{-12}{6}=-2$.`,
         D`Stigningstallet er negativt, og det stemmer: Når vi går fra venstre mot høyre, synker $y$ fra 7 til $-5$.`,
         D`Sett inn i ettpunktsformelen: $y-7=-2(x-(-2))$, altså $y=-2x-4+7=-2x+3$.`,
@@ -706,20 +707,20 @@ bok("matte-1t", { navn: "Matte 1T", under: "Teoretisk matematikk for VG1", fag: 
       ### Modeller med rette linjer
       En lineær modell passer når noe endrer seg med *like mye* for hver enhet. Da er arbeidet alltid det samme: Finn ut hva de to tallene betyr, med enhet.`,
       { eks: D`Et stearinlys er 24 cm langt når det tennes. Etter 3 timer er det 16,5 cm. Lag en modell for lengden $L(t)$, og finn når lyset er brent ned.`, los: [
-        D`To punkter er kjent: $(0;\,24)$ og $(3;\,16,5)$. Stigningstallet er $a=\frac{16,5-24}{3-0}=-2,5$. Lyset blir 2,5 cm kortere per time.`,
+        D`To punkter er kjent: $(0; 24)$ og $(3; 16,5)$. Stigningstallet er $a=\frac{16,5-24}{3-0}=-2,5$. Lyset blir 2,5 cm kortere per time.`,
         D`Konstantleddet er startlengden, 24 cm. Modellen er $L(t)=-2,5t+24$.`,
         D`Lyset er brent ned når $L(t)=0$: $2,5t=24$, så $t=9,6$. Det er 9 timer og 36 minutter.`,
-        D`Modellen gjelder for $D_L=[0;\,9,6]$. Den bygger på at lyset brenner like fort hele tiden, så det må være like tykt over det hele.`] },
+        D`Modellen gjelder for $D_L=[0; 9,6]$. Den bygger på at lyset brenner like fort hele tiden, så det må være like tykt over det hele.`] },
       { eks: D`Et mobilabonnement koster 199 kr i måneden pluss 0,49 kr per minutt. Et annet koster 349 kr med fri ringetid. Når lønner det siste seg?`, los: [
         D`La $x$ være antall minutter. Kostnadene er $A(x)=0,49x+199$ og $B(x)=349$.`,
         D`Finn ut når de er like: $0,49x+199=349$ gir $0,49x=150$ og $x\approx 306$.`,
         D`Ringer du mer enn omtrent 306 minutter i måneden, altså litt over 10 minutter hver dag, lønner det faste abonnementet seg.`] },
       { f: graf({ x: [0, 600], y: [0, 500], steg: 100, stegY: 100, h: 230, xnavn: "min", ynavn: "kr", f: [{ f: x => .49 * x + 199, navn: "A(x) = 0,49x + 199", navnX: 330, ved: 1 }, { f: () => 349, navn: "B(x) = 349", navnX: 490, ved: -1 }], punkt: [{ x: 306.1, y: 349, farge: "rod" }] }), t: "Til venstre for krysset er A billigst, til høyre er B billigst." },
-      { tenk: D`Punktene $(1,\,3)$, $(3,\,7)$ og $(8,\,17)$ er gitt. Hvordan kan du avgjøre om de ligger på samme linje uten å tegne?`, svar: D`Regn ut stigningstallet mellom to og to. Fra 1 til 3 er det $\frac{4}{2}=2$, og fra 3 til 8 er det $\frac{10}{5}=2$. De er like, så punktene ligger på samme linje, $y=2x+1$.` }
+      { tenk: D`Punktene $(1, 3)$, $(3, 7)$ og $(8, 17)$ er gitt. Hvordan kan du avgjøre om de ligger på samme linje uten å tegne?`, svar: D`Regn ut stigningstallet mellom to og to. Fra 1 til 3 er det $\frac{4}{2}=2$, og fra 3 til 8 er det $\frac{10}{5}=2$. De er like, så punktene ligger på samme linje, $y=2x+1$.` }
     ], oppg: [
-      { grad: 2, sp: D`En linje går gjennom $(3,\,1)$ og er parallell med $y=-4x+9$. Finn likningen.`, svar: D`$y-1=-4(x-3)$ gir $y=-4x+13$.` },
+      { grad: 2, sp: D`En linje går gjennom $(3, 1)$ og er parallell med $y=-4x+9$. Finn likningen.`, svar: D`$y-1=-4(x-3)$ gir $y=-4x+13$.` },
       { grad: 4, sp: D`Lufttemperaturen synker omtrent 6,5 grader per kilometer oppover. Det er 14 grader ved foten av et fjell, 300 moh. Lag en modell for temperaturen $x$ meter over havet. Når passerer vi null grader?`, svar: D`$a=-0,0065$ grader per meter. $T(x)=14-0,0065(x-300)=-0,0065x+15,95$. $T(x)=0$ gir $x\approx 2450$ moh.` },
-      { grad: 5, sp: D`Vis at linja gjennom $(a,\,a^2)$ og $(b,\,b^2)$ har stigningstallet $a+b$ når $a\neq b$.`, svar: D`$\frac{b^2-a^2}{b-a}=\frac{(b-a)(b+a)}{b-a}=a+b$. (Vi bruker konjugatsetningen, se kapittel 5.)` }
+      { grad: 5, sp: D`Vis at linja gjennom $(a, a^2)$ og $(b, b^2)$ har stigningstallet $a+b$ når $a\neq b$.`, svar: D`$\frac{b^2-a^2}{b-a}=\frac{(b-a)(b+a)}{b-a}=a+b$. (Vi bruker konjugatsetningen, se kapittel 5.)` }
     ] },
   { navn: "Ditt første program: en verditabell", km: "KM12756", inn: [
       D`En verditabell er enkel å lage for hånd med fire–fem verdier. Skal du ha hundre, er det en jobb for en datamaskin. Her skriver vi et program i **Python**. Alle programmene i boka er korte nok til å skrives av, og du bør gjøre det. Du lærer mer av å skrive ett program og få det til å virke enn av å lese ti.
@@ -746,7 +747,7 @@ bok("matte-1t", { navn: "Matte 1T", under: "Teoretisk matematikk for VG1", fag: 
       Vi kan kontrollere med en ulikhet: $18x+95>500$ gir $x>22,5$, og det minste hele tallet er 23.`,
       { tenk: D`Hva ville skjedd hvis linje 3 manglet i det siste programmet?`, svar: D`$x$ ville vært 0 for alltid, så betingelsen ville alltid vært sann. Programmet stopper aldri. Det kalles en evig løkke, og du må avbryte det selv.` }
     ], oppg: [
-      { grad: 2, sp: D`Skriv et program som lager en verditabell for $g(x)=3x-7$ for $x=0,\,1,\,2,\,…,\,10$. For hvilken $x$ blir verdien positiv første gang?`, svar: D`Som programmet i teksten, med **return 3\*x - 7** og **range(11)**. $g(2)=-1$ og $g(3)=2$, så det skjer ved $x=3$.` },
+      { grad: 2, sp: D`Skriv et program som lager en verditabell for $g(x)=3x-7$ for $x=0, 1, 2, …, 10$. For hvilken $x$ blir verdien positiv første gang?`, svar: D`Som programmet i teksten, med **return 3\*x - 7** og **range(11)**. $g(2)=-1$ og $g(3)=2$, så det skjer ved $x=3$.` },
       { grad: 3, sp: D`Et beløp på 1000 kr vokser med 4 % i året. Skriv et program med **while** som finner hvor mange år det tar før beløpet er doblet.`, svar: D`**b = 1000**, **n = 0**, og så **while b < 2000:** med **b = b\*1.04** og **n = n + 1** inni. Skriv ut **n**. Svaret er 18 år.` },
       { grad: 4, sp: D`Hva skriver programmet ut? Svar uten å kjøre det.`, f: kode(["s = 0", "for i in range(1, 5):", "    s = s + i**2", "print(s)"]), svar: D`Det summerer kvadrattallene $1+4+9+16=30$.` }
     ] },
@@ -758,10 +759,10 @@ bok("matte-1t", { navn: "Matte 1T", under: "Teoretisk matematikk for VG1", fag: 
         D`Fra 0 til 10: $\frac{165-180}{10}=-1,5$. Fra 10 til 25: $\frac{142,5-165}{15}=-1,5$. Fra 25 til 40: $\frac{120-142,5}{15}=-1,5$.`,
         D`Endringen per minutt er den samme hele veien, så en lineær modell passer: $h(t)=-1,5t+180$.`,
         D`Tomt basseng betyr $h(t)=0$: $t=\frac{180}{1,5}=120$. Bassenget er tomt etter 2 timer, dersom vannet renner like fort hele tiden. I virkeligheten renner det saktere når trykket blir mindre, så dette er nok et litt for lavt anslag.`] },
-      { eks: D`En funksjon er gitt ved $f(x)=\frac{1}{2}x-3$ med $D_f=[-2,\,10]$. Finn nullpunktet og verdimengden. For hvilke $x$ er $f(x)<1$?`, navn: "Alt om én linje", los: [
+      { eks: D`En funksjon er gitt ved $f(x)=\frac{1}{2}x-3$ med $D_f=[-2, 10]$. Finn nullpunktet og verdimengden. For hvilke $x$ er $f(x)<1$?`, navn: "Alt om én linje", los: [
         D`Nullpunkt: $\frac{1}{2}x-3=0$ gir $x=6$. Tallet er i definisjonsmengden, så det er et gyldig nullpunkt.`,
-        D`Linja stiger, så den laveste verdien er i venstre endepunkt og den høyeste i høyre: $f(-2)=-4$ og $f(10)=2$. Derfor er $V_f=[-4,\,2]$.`,
-        D`$\frac{1}{2}x-3<1$ gir $\frac{1}{2}x<4$ og $x<8$. Vi må holde oss i definisjonsmengden: $x\in[-2,\,8\rangle$.`] },
+        D`Linja stiger, så den laveste verdien er i venstre endepunkt og den høyeste i høyre: $f(-2)=-4$ og $f(10)=2$. Derfor er $V_f=[-4, 2]$.`,
+        D`$\frac{1}{2}x-3<1$ gir $\frac{1}{2}x<4$ og $x<8$. Vi må holde oss i definisjonsmengden: $x\in[-2, 8\rangle$.`] },
       { f: graf({ x: [-3, 11], y: [-5, 3], h: 220, f: [{ f: x => .5 * x - 3, fra: -2, til: 10, navn: "f", navnX: 9, ved: 1 }], linje: [{ x1: -3, y1: 1, x2: 11, y2: 1, farge: "oransje", stiplet: true }], punkt: [{ x: -2, y: -4 }, { x: 10, y: 2 }, { x: 8, y: 1, hul: true, farge: "rod" }, { x: 6, y: 0, farge: "gronn" }] }, M => tx(M.X(-1.4), M.Y(1) - 7, "y = 1", { f: "oransje", s: 15 })), t: D`Grafen til $f$ i eksemplet. $f(x)<1$ der grafen ligger under den stiplede linja.` },
       D`Når du tegner en rett linje for hånd, holder det med to punkter, men ta alltid et tredje som kontroll. Ligger ikke alle tre på linje, har du regnet feil et sted. Sett navn på aksene med enhet, og velg en skala der grafen fyller mesteparten av arket. En graf uten navn på aksene kan ikke leses av andre, og på eksamen trekker det ned.`,
       D`Spør deg også om det er meningsfullt å tegne en sammenhengende linje. Prisen på $x$ konsertbilletter er bare definert for hele tall, så egentlig er grafen en rekke prikker. Vi tegner ofte linja likevel fordi det er enklere å lese, men et svar som «12,7 billetter» må rundes av med omtanke. Har du råd til 12,7 billetter, får du 12. Trenger du 12,7 busser, må du bestille 13.
@@ -770,19 +771,19 @@ bok("matte-1t", { navn: "Matte 1T", under: "Teoretisk matematikk for VG1", fag: 
     ], oppg: [
       { grad: 1, sp: UTEN + D`La $f(x)=3x^2-x$. Regn ut $f(2)$ og $f(-1)$.`, svar: D`$f(2)=10$ og $f(-1)=4$` },
       { grad: 1, sp: UTEN + D`Hva er stigningstallet og konstantleddet til $y=\frac{5-2x}{4}$?`, svar: D`$y=-\frac{1}{2}x+\frac{5}{4}$, så $a=-\frac{1}{2}$ og $b=\frac{5}{4}$.` },
-      { grad: 2, sp: UTEN + D`Finn linja gjennom $(2,\,3)$ og $(6,\,1)$. Hvor skjærer den $x$-aksen?`, svar: D`$a=\frac{1-3}{6-2}=-\frac{1}{2}$. $y=-\frac{1}{2}x+4$. Den skjærer $x$-aksen i $x=8$.` },
-      { grad: 2, sp: UTEN + D`Finn definisjonsmengden til $f(x)=\frac{3}{\sqrt{5-x}}$.`, svar: D`Vi trenger $5-x>0$ (null er heller ikke lov, for vi deler på roten). $D_f=\langle\leftarrow,\,5\rangle$, altså $x<5$.` },
+      { grad: 2, sp: UTEN + D`Finn linja gjennom $(2, 3)$ og $(6, 1)$. Hvor skjærer den $x$-aksen?`, svar: D`$a=\frac{1-3}{6-2}=-\frac{1}{2}$. $y=-\frac{1}{2}x+4$. Den skjærer $x$-aksen i $x=8$.` },
+      { grad: 2, sp: UTEN + D`Finn definisjonsmengden til $f(x)=\frac{3}{\sqrt{5-x}}$.`, svar: D`Vi trenger $5-x>0$ (null er heller ikke lov, for vi deler på roten). $D_f=\langle\leftarrow, 5\rangle$, altså $x<5$.` },
       { grad: 3, sp: UTEN + D`En funksjon $f$ er lineær, $f(1)=4$ og $f(4)=-2$. Finn $f(10)$.`, svar: D`$a=\frac{-2-4}{3}=-2$. Fra 4 til 10 synker $f$ med 12, så $f(10)=-14$.` },
       { grad: 3, sp: MED + D`En idrettshall kan leies for 1500 kr pluss 450 kr per time, eller for 750 kr per time uten fastpris. Sett opp to modeller, og finn når det første tilbudet er billigst.`, svar: D`$A(x)=450x+1500$ og $B(x)=750x$. De er like når $300x=1500$, altså $x=5$. A er billigst ved leie i mer enn 5 timer.` },
-      { grad: 4, sp: UTEN + D`Trekanten med hjørner i origo, $(a,\,0)$ og $(0,\,b)$ har arealet 12. Hypotenusen ligger på linja $y=-\frac{2}{3}x+b$, der $b>0$. Finn $b$.`, svar: D`Linja skjærer $x$-aksen når $x=\frac{3b}{2}$, så $a=\frac{3b}{2}$. Arealet er $\frac{1}{2}\cdot\frac{3b}{2}\cdot b=\frac{3b^2}{4}=12$. Da er $b^2=16$ og $b=4$.` },
+      { grad: 4, sp: UTEN + D`Trekanten med hjørner i origo, $(a, 0)$ og $(0, b)$ har arealet 12. Hypotenusen ligger på linja $y=-\frac{2}{3}x+b$, der $b>0$. Finn $b$.`, svar: D`Linja skjærer $x$-aksen når $x=\frac{3b}{2}$, så $a=\frac{3b}{2}$. Arealet er $\frac{1}{2}\cdot\frac{3b}{2}\cdot b=\frac{3b^2}{4}=12$. Da er $b^2=16$ og $b=4$.` },
       { grad: 4, sp: MED + D`Folketallet i Norge var 5 165 802 i 2015 og 5 594 340 i 2025 (1. januar, SSB). Lag en lineær modell, og bruk den til å anslå folketallet i 2026. Sammenlign med det riktige tallet, 5 627 400.`, svar: D`$a=\frac{5\,594\,340-5\,165\,802}{10}\approx 42\,854$ per år. For 2026: $5\,594\,340+42\,854\approx 5\,637\,200$. Det er omtrent 9800 for mye, under 0,2 % feil.` },
       { grad: 5, sp: UTEN + D`La $f(x)=ax+b$, der $a\neq 0$. Vis at $f\left(\frac{p+q}{2}\right)=\frac{f(p)+f(q)}{2}$ for alle tall $p$ og $q$. Gjelder det også for $g(x)=x^2$?`, linjer: 4, svar: D`Begge sider blir $\frac{a(p+q)}{2}+b$. For $g$ holder det med ett moteksempel: $p=0$, $q=2$ gir $g(1)=1$, mens gjennomsnittet er $\frac{0+4}{2}=2$.` }
     ] }
   ],
   sam: [
-    D`En funksjon gir nøyaktig én verdi ut for hver tillatt verdi inn. Grafen er alle punktene $(x,\,f(x))$.`,
+    D`En funksjon gir nøyaktig én verdi ut for hver tillatt verdi inn. Grafen er alle punktene $(x, f(x))$.`,
     D`$D_f$ er alle $x$ som er lov, $V_f$ er alle verdiene som kommer ut. Se opp for null i nevneren og negative tall under roten.`,
-    D`$[a,\,b]$ har med endepunktene, $\langle a,\,b\rangle$ har dem ikke med.`,
+    D`$[a, b]$ har med endepunktene, $\langle a, b\rangle$ har dem ikke med.`,
     D`$f(x)=ax+b$: $a=\frac{\Delta y}{\Delta x}$ er endringen per steg, og $b$ er verdien ved $x=0$.`,
     D`Ettpunktsformelen: $y-y_1=a(x-x_1)$.`,
     D`I Python lager **def** en funksjon, **for** gjentar et bestemt antall ganger, og **while** gjentar så lenge noe er sant.`] }

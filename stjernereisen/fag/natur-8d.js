@@ -74,15 +74,15 @@ const taloppg = (r, sp, svar, gale, enhet, o) => { const t = x => `${tall(x)}${e
 
 /* ============================== KREFTER OG FART ============================== */
 const fartQ = (r, n) => {
-  const v = n < 3 ? r.hel(1, 2) : r.hel(1, 5);
+  const v = n < 3 ? r.hel(1, 2) : n === 3 ? r.hel(1, 4) : r.hel(n - 2, 5);
   if (v === 1) { const f = r.hel(2, 12), t = r.av([5, 10, 20, 30, 60]), s = f * t; const m = n < 2 ? 1 : r.hel(1, 3); return m === 1 ? { type: "tall", sp: `En syklist kjører **${s} m** på **${t} s**. Hva er gjennomsnittsfarten?`, svar: f, enhet: "m/s", losning: `fart = strekning : tid = ${s} : ${t} = **${f} m/s**`, hint: "Hvor mange meter blir det på ett sekund?" } : m === 2 ? { type: "tall", sp: `En løper holder **${f} m/s** i **${t} s**. Hvor langt kommer løperen?`, svar: s, enhet: "m", losning: `strekning = fart · tid = ${f} · ${t} = **${s} m**`, hint: "Så mange meter hvert sekund, i så mange sekunder." } : { type: "tall", sp: `En hund løper **${s} m** med farten **${f} m/s**. Hvor lang tid bruker den?`, svar: t, enhet: "s", losning: `tid = strekning : fart = ${s} : ${f} = **${t} s**`, hint: "Hvor mange ganger går farten opp i strekningen?" }; }
   if (v === 2) { const k = r.av([18, 36, 54, 72, 90, 108]); return r.sjanse(.5) ? { type: "tall", sp: `Hva er **${k} km/t** i meter per sekund?`, svar: k / 3.6, enhet: "m/s", losning: `Det er 3600 sekunder i en time og 1000 meter i en kilometer. Derfor deler vi på 3,6: ${k} : 3,6 = **${tall(runde(k / 3.6, 1))} m/s**`, hint: "Del på 3,6." } : { type: "tall", sp: `Hva er **${tall(runde(k / 3.6, 1))} m/s** i kilometer i timen?`, svar: k, enhet: "km/t", losning: `Vi ganger med 3,6: ${tall(runde(k / 3.6, 1))} · 3,6 = **${k} km/t**`, hint: "Gang med 3,6." }; }
-  if (v === 3) { const a = r.hel(3, 8), b = a - r.hel(1, 2), o = SIM.kapplop.verdi({ a, b }); return { type: "sim", sp: `Den blå løper med **${b} m/s**. Still inn farten til den **røde**, så den bruker mellom **${tall(runde(60 / a - .4, 1))} og ${tall(runde(60 / a + .4, 1))} sekunder** på 60 meter.`, sim: "kapplop", start: { a: a > 5 ? 2 : 10, b }, vis: ["a"], maal: { tida: [runde(60 / a - .4, 1), runde(60 / a + .4, 1)] }, riktige: { a }, losning: `tid = strekning : fart. 60 m : ${a} m/s = **${tall(runde(60 / a, 1))} s**`, hint: "60 meter delt på farten gir tiden." }; }
+  if (v === 3) { const a = r.hel(3, 8), b = a - r.hel(1, 2), o = SIM.kapplop.verdi({ a, b }); return { type: "sim", sp: `Den blå løper med **${b} m/s**. Still inn farten til den **røde**, så den bruker mellom **${tall(runde(60 / a - .4, 1))} og ${tall(runde(60 / a + .4, 1))} sekunder** på 60 meter.`, sim: "kapplop", start: { a: a > 5 ? 2 : 10, b }, vis: ["a"], maal: { tiden: [runde(60 / a - .4, 1), runde(60 / a + .4, 1)] }, riktige: { a }, losning: `tid = strekning : fart. 60 m : ${a} m/s = **${tall(runde(60 / a, 1))} s**`, hint: "60 meter delt på farten gir tiden." }; }
   if (v === 4) { const f1 = r.hel(2, 6), t1 = r.hel(2, 5), f2 = r.hel(1, 5), t2 = r.hel(2, 6), p = r.hel(1, 3), s1 = f1 * t1, T = t1 + p + t2, S2 = s1 + f2 * t2, f = F.fartsgraf({ slag: "s", punkter: [[0, 0], [t1, s1], [t1 + p, s1], [T, S2]] }), w = r.hel(1, 3); return w === 1 ? { type: "tall", sp: "Grafen viser hvor langt en person har gått. Hvor lenge sto personen **stille**?", fig: f, svar: p, enhet: "s", losning: `Grafen er flat fra ${t1} s til ${t1 + p} s. Da endrer ikke strekningen seg: **${p} s** pause.`, hint: "Når personen står stille, blir ikke strekningen større." } : w === 2 ? { type: "tall", sp: `Grafen viser hvor langt en person har gått. Hva var farten de første **${t1} sekundene**?`, fig: f, svar: f1, enhet: "m/s", losning: `På ${t1} s kom personen ${s1} m. ${s1} : ${t1} = **${f1} m/s**`, hint: "Les av hvor langt personen kom, og del på tiden." } : { type: "tall", sp: `Grafen viser hvor langt en person har gått. Hva var **gjennomsnittsfarten** for hele turen? Rund av til én desimal.`, fig: f, svar: runde(S2 / T, 1), tol: .051, enhet: "m/s", losning: `Hele strekningen delt på hele tiden, også pausen: ${S2} m : ${T} s ≈ **${tall(runde(S2 / T, 1))} m/s**`, hint: "Bruk den siste verdien på grafen, og ta med pausen i tiden." }; }
   const u = r.av(["torr", "vaat", "is"]), km = r.av([30, 40, 50, 60, 80]), tr = r.av([1, 1.5, 2]), o = SIM.bremselengde.verdi({ v: km, tr, u }), N = { torr: "tørr asfalt", vaat: "våt asfalt", is: "is" }[u]; return { type: "tall", sp: `En bil kjører i **${km} km/t** (${tall(runde(km / 3.6, 1))} m/s) på ${N}. Føreren bruker **${tall(tr)} s** på å reagere, og bremselengden er **${Math.round(o.brems)} m**. Hva blir **stopplengden**? Rund av til hele meter.`, svar: Math.round(km / 3.6 * tr + Math.round(o.brems)), tol: 1.1, enhet: "m", losning: `Reaksjonslengde: ${tall(runde(km / 3.6, 1))} · ${tall(tr)} ≈ ${Math.round(km / 3.6 * tr)} m. I den tiden har bilen full fart.\n${Math.round(km / 3.6 * tr)} + ${Math.round(o.brems)} ≈ **${Math.round(km / 3.6 * tr + Math.round(o.brems))} m**`, hint: "Hvor langt ruller bilen mens føreren reagerer? Legg til bremselengden." };
 };
 const kraftQ = (r, n) => {
-  const v = n < 3 ? r.hel(1, 3) : r.hel(2, 6);
+  const v = n < 3 ? r.hel(1, 3) : n === 3 ? r.hel(2, 4) : r.hel(3, 6);
   if (v === 1) { const m = r.hel(2, 60); return { type: "tall", sp: `Jorda drar i hvert kilogram med omtrent **10 newton**. Hvor stor er tyngdekraften på noe som veier **${m} kg**?`, svar: m * 10, enhet: "N", losning: `${m} · 10 = **${m * 10} N**. Masse måles i kilogram, og kraft måles i newton.`, hint: "Gang massen med 10." }; }
   if (v === 2) { const F1 = r.hel(3, 12) * 10, R1 = r.hel(1, F1 / 10) * 10, G = r.av([200, 300, 400]); return { type: "tall", sp: "Se på kreftene på kassa. Hvor stor er **summen** av kreftene bortover?", fig: F.krefter({ ting: "kasse", G, N: G, F: F1, R: R1, vis: "tall" }), svar: F1 - R1, enhet: "N", losning: `Kreftene bortover virker motsatt vei: ${F1} N − ${R1} N = **${F1 - R1} N**.${F1 === R1 ? " Summen er null, så farten endrer seg ikke." : ` Summen peker framover, så farten øker.`} Opp og ned er like store og opphever hverandre.`, hint: "Trekk den ene fra den andre, for de peker motsatt vei." }; }
   if (v === 3) { const F1 = r.hel(4, 10) * 10, R1 = r.av([F1, F1, F1 - 20, F1 + 20]), G = 300; return { type: "valg", sp: "Kassa er **i bevegelse** mot høyre. Hva skjer med farten?", fig: F.krefter({ ting: "kasse", G, N: G, F: F1, R: R1, vis: "tall", v: 1 }), valg: ["Den øker", "Den minker", "Den er den samme"], svar: F1 > R1 ? "Den øker" : F1 < R1 ? "Den minker" : "Den er den samme", losning: `Trekkraften er ${F1} N, og friksjonen er ${R1} N. ${F1 > R1 ? "Summen peker framover, så farten **øker**." : F1 < R1 ? "Summen peker bakover, så farten **minker**." : "Summen er null. Da fortsetter kassa med **samme fart**. Den stopper ikke!"}`, hint: "Hvilken kraft er størst? Hva skjer når de er like?", hvis: F1 === R1 ? { "Den minker": "Mange tror det. Men når summen er null, endrer ikke farten seg." } : undefined }; }
@@ -171,6 +171,267 @@ lag({
 5 # Rett etter at en fallskjermhopper har åpnet skjermen, minker farten. Hvilken vei peker summen av kreftene? # oppover # nedover~Tyngdekraften er da mindre enn luftmotstanden.|den er null|framover # Luftmotstanden er større enn tyngdekraften en kort stund. Hopperen beveger seg likevel nedover hele tiden. # Hvilken kraft er størst når farten minker på vei ned?
 5 # Astronauter på romstasjonen svever. Hva er riktig? # De og stasjonen faller sammen rundt jorda # Det er ingen tyngdekraft der ute|De er så langt unna at jorda ikke merkes|De har mistet massen sin # Tyngdekraften 400 km opp er omtrent 90 % av den vi har her. Men alt faller likt, så ingenting trykker mot gulvet. # Hvor langt over bakken går romstasjonen?`,
   rask: r => { const v = r.hel(1, 3), f = r.hel(2, 12), t = r.av([2, 3, 4, 5, 10]), s = f * t, m = r.hel(2, 30), gal = (sv, l, e) => [...new Set(l)].filter(x => x !== sv && x > 0).slice(0, 3).map(x => `${tall(x)} ${e}`); return v === 1 ? { q: `${s} m på ${t} s`, svar: `${f} m/s`, feil: gal(f, [f + 1, f + 3, s, f + 10], "m/s") } : v === 2 ? { q: `${f} m/s i ${t} s`, svar: `${s} m`, feil: gal(s, [f + t, s + f, s + 10, s * 2], "m") } : { q: `Tyngdekraft på ${m} kg`, svar: `${m * 10} N`, feil: gal(m * 10, [m, m * 100, m + 10, m * 10 + 10], "N") }; }
+});
+
+/* ============================== PLATETEKTONIKK ============================== */
+const GRENSE = { fra: ["Platene går fra hverandre", "platerfra"], mot: ["En havplate dykker under en annen plate", "platermot"], koll: ["To kontinenter kolliderer", "platerkollisjon"], forbi: ["Platene glir forbi hverandre", "platerforbi"] };
+/* Steder: navn # type # hva vi finner # hvorfor */
+const STED8 = R(`Island # fra # vulkaner og en sprekk som blir bredere # Island ligger på midthavsryggen, der den nordamerikanske og den eurasiske plata går fra hverandre.
+Himalaya # koll # de høyeste fjellene i verden # India presser mot resten av Asia.
+Andesfjellene # mot # en lang rekke vulkaner langs kysten # Nazca-plata dykker ned under Sør-Amerika.
+San Andreas i California # forbi # mange jordskjelv, men ingen vulkaner langs sprekken # Platene gnir mot hverandre sidelengs.
+Japan # mot # både kraftige jordskjelv og vulkaner # Havplater dykker ned under øyene.
+Øst-Afrika # fra # en dal som blir bredere, med vulkaner # Afrika er i ferd med å sprekke opp.
+Alpene # koll # foldede fjell midt i Europa # Afrika og Europa presses sammen.`).map(([navn, t, funn, h]) => ({ navn, t, funn, h }));
+const stedQ = (r, n) => {
+  const x = r.av(STED8), v = n < 3 ? r.hel(1, 2) : r.hel(1, 3);
+  if (v === 1) return { type: "valg", sp: `Hva skjer med jordplatene ved **${x.navn}**, der vi finner ${x.funn}?`, svar: GRENSE[x.t][0], feil: Object.keys(GRENSE).filter(k => k !== x.t).map(k => GRENSE[k][0]), losning: [{ t: x.h, f: F.bilde(GRENSE[x.t][1]) }], hint: "Ny havbunn, dype groper, høye folder eller en rett sprekk? Hvert funn peker på én type grense." };
+  if (v === 2) { const k = r.av(Object.keys(GRENSE)); return { type: "valg", sp: "Hva viser tegningen?", fig: F.bilde(GRENSE[k][1]), svar: GRENSE[k][0], feil: Object.keys(GRENSE).filter(j => j !== k).map(j => GRENSE[j][0]), losning: `Tegningen viser dette: **${GRENSE[k][0]}**. Slik er det for eksempel ved ${og(STED8.filter(s => s.t === k).map(s => s.navn))}.`, hint: "Hvilken vei beveger platene seg?" }; }
+  const l = r.trekk(Object.keys(GRENSE), 4).map(k => r.av(STED8.filter(s => s.t === k))); return { type: "par", sp: "Hvilken platebevegelse hører til hvert sted?", par: l.map(s => [s.navn, GRENSE[s.t][0]]), losning: l.map(s => `**${s.navn}:** ${s.h}`).join("\n") };
+};
+const farQ = (r, n) => {
+  const v = n < 3 ? 1 : n === 3 ? r.hel(1, 3) : r.hel(2, 4), f = r.av([2, 2.5, 4, 5, 7, 10]);
+  if (v === 1) { const a = r.av([10, 20, 50, 100, 200]); return { type: "tall", sp: `En plate beveger seg **${tall(f)} cm i året**. Hvor langt kommer den på **${a} år**? Svar i **cm**.`, svar: f * a, enhet: "cm", losning: `${tall(f)} · ${a} = **${tall(f * a)} cm**${f * a >= 100 ? `, altså ${tall(f * a / 100)} m` : ""}.`, hint: "Så mange centimeter hvert år, i så mange år." }; }
+  if (v === 2) { const mill = r.av([1, 2, 5, 10, 50]), km = f * mill * 10; return { type: "tall", sp: `En plate beveger seg **${tall(f)} cm i året**. Hvor mange **kilometer** kommer den på **${mill} ${mill === 1 ? "million" : "millioner"} år**?`, svar: km, enhet: "km", losning: `${tall(f)} cm · ${tall(mill * 1e6)} = ${tall(f * mill * 1e6)} cm.\n100 000 cm = 1 km, så det blir **${tall(km)} km**.\nSnarvei: 1 cm i året er 10 km på en million år.`, hint: "Én centimeter i året blir en million centimeter på en million år. Hvor mange kilometer er det?" }; }
+  if (v === 3) { const alder = r.av([10, 20, 40, 60, 100]), ff = r.av([1, 2, 2.5, 5]), km = alder * ff * 10; return { type: "tall", sp: `Havbunnen **${tall(km)} km** fra midthavsryggen er **${alder} millioner år** gammel. Hvor mange **cm i året** har den beveget seg?`, svar: ff, enhet: "cm", losning: `${tall(km)} km : ${alder} = ${tall(km / alder)} km på en million år.\n10 km på en million år er 1 cm i året, så det blir **${tall(ff)} cm i året**.`, hint: "Hvor mange kilometer blir det på én million år? Del så på 10." }; }
+  const b = r.av([10, 20, 30, 40, 50, 100, 150]), nr = r.sjanse(.5); return { type: "tall", sp: `Havbunnen er **${b} millioner år** gammel **${b * 10} km vest** for midthavsryggen. Hvor gammel er den trolig **${nr ? b * 10 : b * 5} km øst** for ryggen? Svar i millioner år.`, svar: nr ? b : b / 2, enhet: "millioner år", losning: `Havbunnen lages midt i og går ut til begge sider. ${nr ? "Like langt unna betyr like gammel" : "Halvparten så langt unna betyr halvparten så gammel"}: **${tall(nr ? b : b / 2)} millioner år**.`, hint: "Mønsteret er likt på begge sider av ryggen." };
+};
+Object.assign(FIG, {
+  bev8: () => F.bilde("bevis"), pkart: () => F.bilde("platekart"), pang8: () => F.pangea(200, { navn: true }),
+  havbunn: () => F.tabell([["Avstand fra ryggen", "Alder på havbunnen"], ["0 km", "0 mill. år"], ["200 km vest", "20 mill. år"], ["200 km øst", "20 mill. år"], ["600 km vest", "60 mill. år"], ["600 km øst", "?"]])
+});
+lag({
+  id: "nf8-plater", kap: "Jorda", navn: "Jordplatene beveger seg", ikon: "🌋", om: "Hvorfor kontinentene flytter seg, og hvordan vi vet det.",
+  forklar: () => [
+    { t: "Se på et verdenskart. Østkysten av Sør-Amerika passer til vestkysten av Afrika, som to brikker i et puslespill. Er det tilfeldig? I 1912 la **Alfred Wegener** fram en dristig idé: Kontinentene hang en gang sammen, og så drev de fra hverandre." },
+    { t: "Han kalte det gamle superkontinentet **Pangea**. Dra i glideren og gå 250 millioner år tilbake. Hvor lå landet som ble til Norge?", f: F.sim("pangea", { alder: 0, navn: "ja" }) },
+    { t: "Wegener hadde gode **observasjoner**. Trykk på bevisene. Hvordan kan det samme lille krypdyret ligge som fossil på begge sider av et hav?", f: F.bilde("bevis", { utforsk: true }) },
+    { t: "Likevel trodde de fleste ikke på ham. Han kunne ikke forklare **hva som flyttet** kontinentene. Først rundt 1960, da havbunnen ble kartlagt, kom gjennombruddet. Marie Tharp tegnet kart som viste en lang rygg med en dal midt i Atlanterhavet. Havbunnen var yngst ved ryggen og eldre jo lenger ut man kom. Ny havbunn lages altså midt i!" },
+    { t: "I dag kaller vi det **platetektonikk**. Jordskorpa og det øverste av mantelen er delt i store **plater**. De beveger seg noen centimeter i året, omtrent så fort som neglene vokser. Finn plata du bor på.", f: F.bilde("platekart", { utforsk: true }) },
+    { t: "Platene ligger på varm stein i mantelen. En vanlig misforståelse er at de flyter på et hav av lava. Mantelen er nesten helt **fast**, men så varm at den kan sige veldig sakte, litt som en isbre. Tunge, kalde havplater som synker, drar resten av plata etter seg.", f: F.bilde("jordlag", { utforsk: true }) },
+    { t: "Det meste skjer på **grensene** mellom platene. Velg type, og la tiden gå. Hva blir laget når platene går fra hverandre, og hva når en havplate møter et kontinent?", f: F.sim("plater", { type: "fra", tid: 0 }) },
+    { t: "Når to kontinenter kolliderer, er begge for lette til å synke. Da krølles skorpa sammen til fjell. India presser fortsatt mot Asia med noen centimeter i året, og Himalaya blir fortsatt løftet. Også de norske fjellene begynte slik, for over 400 millioner år siden.", f: F.bilde("platerkollisjon", { utforsk: true }) },
+    { t: "Hvordan vet vi at det skjer **nå**? Vi måler det med GPS. Europa og Nord-Amerika kommer omtrent to centimeter lenger fra hverandre hvert år.\n\n**Husk:** Platene bærer både land og havbunn. Fra hverandre: ny havbunn. Mot hverandre: fjell, groper og vulkaner. Forbi: jordskjelv. Bevisene er kystene, fossilene, bergartene, alderen på havbunnen og GPS." }
+  ],
+  V: { Q: 3, I: 2.6 }, X: [[2.2, 1, 5, stedQ], [1.6, 2, 5, farQ]],
+  S: [{ n: [2, 5], sp: "Er dette en **observasjon** eller en **forklaring**?", k: ["Observasjon", "Forklaring"], hint: "Er det noe som kan ses eller måles, eller en idé om hvorfor det er slik?", t: `0 # Kystene av Afrika og Sør-Amerika passer sammen
+0 # Fossiler av Mesosaurus finnes i både Afrika og Sør-Amerika
+0 # Havbunnen er yngst ved midthavsryggen
+0 # Avstanden mellom Oslo og New York øker litt hvert år
+0 # Jordskjelv skjer mest langs smale belter
+0 # Det er spor etter isbreer i dagens varme India
+1 # Kontinentene hang en gang sammen
+1 # Ny havbunn blir laget midt i havet
+1 # Havplata synker fordi den er kald og tung
+1 # Himalaya ble til da India kolliderte med Asia` }],
+  B: `1 # jordplate # stort stykke av skorpa og øverste del av mantelen
+1 # Pangea # superkontinentet der alt land hang sammen
+1 # mantel # laget av varm stein mellom skorpa og kjernen
+2 # midthavsrygg # fjellkjede under havet der ny havbunn blir laget
+2 # dyphavsgrop # dyp renne der en havplate bøyer seg ned
+2 # magma # smeltet stein under bakken
+3 # subduksjon # en plate synker ned under en annen
+3 # forkastning # sprekk der bergmasser har flyttet seg
+3 # Ildringen # beltet med vulkaner og jordskjelv rundt Stillehavet
+4 # havbunnsspredning # havbunnen lages midt i og flyttes ut til begge sider`,
+  K: `1 # Sorter lagene i jorda **utenfra og innover**. # skorpa|mantelen|den ytre kjernen|den indre kjernen # Skorpa er som skallet på et eple.
+2 # Slik blir et jordskjelv til. # Platene prøver å bevege seg|De henger fast i hverandre|Spenningen bygger seg opp|Bergarten glipper med et rykk|Bølger sprer seg og bakken rister # Jo lenger spenningen har bygget seg opp, jo kraftigere kan skjelvet bli.
+3 # Slik ble teorien til. # Wegener viser at kystene, fossilene og bergartene passer|Mange forskere avviser ideen|Havbunnen blir kartlagt og aldersbestemt|Ny havbunn forklarer hvordan platene flytter seg|GPS måler bevegelsen direkte # Nye observasjoner fikk forskerne til å skifte mening.
+4 # Fra havplate til vulkan. # Havplata møter et kontinent|Den tyngste plata synker|Vann fra plata får mantelen til å smelte|Magma stiger opp gjennom kontinentet|En vulkan får utbrudd # Slik er det langs vestkysten av Sør-Amerika.
+5 # Sorter etter alder, **eldst** først. # de norske fjellene begynner å bli til|Pangea er samlet|Atlanterhavet åpner seg|Himalaya begynner å vokse|de siste istidene # Over 400, omtrent 300, rundt 180, omtrent 50 og under 3 millioner år siden.`,
+  Y: `1 # Jordplatene beveger seg noen [centimeter|meter|kilometer] i året, omtrent så fort som [neglene vokser|en snegl kryper|du går]. # På en million år blir 2 cm i året til 20 km.
+2 # Ved midthavsryggen går platene [fra hverandre|mot hverandre], og det blir laget ny [havbunn|fjellkjede|isbre]. # Den yngste havbunnen ligger nærmest ryggen.
+3 # Når en havplate møter et kontinent, synker [havplata|kontinentet], fordi den er [tyngst|varmest|yngst]. # Tyngst betyr her at den har størst tetthet.
+4 # Mantelen er for det meste [fast|flytende|gass], men så varm at den kan [bevege seg sakte|brenne|fordampe]. # Smeltet stein finnes bare noen steder.
+5 # Wegener hadde gode [observasjoner|målinger med GPS], men manglet en [forklaring på hva som flytter platene|kartskisse av Afrika]. # Derfor tok det lang tid før teorien ble godtatt.`,
+  P: `1 # Kontinentene flytter seg fortsatt i dag. # Kontinentene flyttet seg før, men ligger i ro nå.
+1 # Platene bærer både land og havbunn. # Platene er bare kontinentene, og de flyter på havet.
+2 # Mantelen er stort sett fast stein som siger sakte. # Under skorpa er det et hav av flytende lava.
+2 # De fleste jordskjelv skjer der plater møtes. # Jordskjelv skjer like ofte overalt.
+3 # Havbunnen er mye yngre enn de eldste kontinentene. # Havbunnen er det eldste vi har på jorda.
+4 # En teori i naturfag er støttet av mange observasjoner. # En teori er bare noe man gjetter.
+5 # Forskere endret mening om platene da det kom nye bevis. # Når forskere endrer mening, betyr det at de ikke kan noe.`,
+  I: [{ b: "platekart", n: [1, 4], d: `1 # euras # den eurasiske plata # er plata Norge ligger på
+1 # afrik # den afrikanske plata # sprekker opp i øst
+1 # stille # stillehavsplata # er den største plata og har mange vulkaner rundt kanten
+2 # nordam # den nordamerikanske plata # går helt til midten av Atlanterhavet
+2 # soram # den søramerikanske plata # har Andesfjellene i vest
+2 # indoaus # den indoaustralske plata # presser India mot Asia
+3 # nazca # Nazca-plata # dykker ned under Sør-Amerika
+2 # antark # den antarktiske plata # ligger rundt Sydpolen` }, { b: "platermot", n: [2, 5], d: `2 # vulkan # vulkanen # blir til når magma stiger opp gjennom kontinentet
+2 # grop # dyphavsgropa # er der havplata bøyer seg ned
+2 # havplate # havplata # er tyngst og synker
+2 # kontinent # kontinentplata # er lettest og blir liggende øverst
+3 # skjelv # stedet der det blir jordskjelv # er der platene henger fast og løsner med et rykk` }, { b: "platerfra", n: [2, 4], d: `2 # rygg # midthavsryggen # er en lang fjellkjede på havbunnen
+2 # magma # magmaen # fyller sprekken og stivner
+2 # havplate # havbunnsplata # er yngst nærmest ryggen
+3 # strom # strømmen i mantelen # er varm stein som beveger seg sakte` }, { b: "bevis", n: [2, 5], sp: "Hva heter beviset med spørsmålstegnet?", d: `2 # kyst # kystene som passer sammen # ligner to puslespillbrikker
+2 # fossil # fossilene # er av samme dyr på begge sider av havet
+2 # fjell # bergartene # fortsetter fra den ene kysten til den andre
+3 # ung # den yngste havbunnen # ligger ved midthavsryggen
+3 # gammel # den eldste havbunnen # ligger lengst fra ryggen` }],
+  Q: `1 # Hva var **Pangea**? # et superkontinent der alt land hang sammen # et stort hav på månen|den største jordplata i dag|en vulkan på Island # Navnet betyr «alt land». Det begynte å sprekke opp for rundt 200 millioner år siden. # Pan betyr «alt».
+1 # Hvilken plate ligger Norge på? # den eurasiske # den nordamerikanske|den afrikanske|stillehavsplata # Den går fra midten av Atlanterhavet og langt østover i Asia. # Eurasia er Europa og Asia til sammen.
+2 # Hvorfor blir Atlanterhavet bredere? # Det blir laget ny havbunn i midten # Bølgene sliter på kystene|Det regner mer enn før|Kontinentene krymper # Magma stiger opp i sprekken mellom platene og stivner. # Hva finner vi midt i Atlanterhavet?
+2 # Hvor gammel er trolig havbunnen **600 km øst** for ryggen? # 60 millioner år # 6 millioner år|600 millioner år|20 millioner år # Alderen er lik på begge sider. 600 km vest er den 60 millioner år. # Sammenlign vest og øst på de andre radene. # havbunn
+2 # Det er få sterke jordskjelv i Norge. Hvorfor? # Norge ligger langt fra en plategrense # Norge har ikke jordplater|Fjellene holder bakken i ro|Det er for kaldt i Norge # Nærmeste grense er midthavsryggen. Det er likevel mange små skjelv, som de færreste merker. # Hvor skjer de fleste jordskjelvene?
+3 # Fossiler av bregner fra varmt klima er funnet på Svalbard. Hva er den beste forklaringen? # Landet lå mye nærmere ekvator før # Bregner tåler sterk kulde|Noen har fraktet fossilene dit|Sola var mye nærmere jorda # Plata har flyttet seg nordover i flere hundre millioner år. # Hva kan ha flyttet seg?
+3 # Hvorfor er det ingen vulkaner i Himalaya, men mange i Andesfjellene? # Ingen plate synker dypt nok til å lage magma der # Himalaya er for høyt|Det er for mye snø i Himalaya|Andesfjellene er eldre # I Himalaya møtes to lette kontinenter. I Andes synker en havplate med vann i seg, og da smelter stein i mantelen. # Hva må til for at stein i mantelen skal smelte?
+3 # Hvorfor finner vi ikke havbunn som er mye eldre enn 200 millioner år i de store havene? # Gammel havbunn synker ned i mantelen igjen # Havene var tørre før|Fossilene har spist den opp|Havbunn kan ikke bli gammel # Havbunnen lages ved ryggene og forsvinner i dyphavsgropene, som et rullebånd. # Hva skjer med havplata i en dyphavsgrop?
+4 # Hvorfor er **mange ulike** typer bevis bedre enn ett? # Det er lite trolig at alle har samme feil # Da slipper man å måle nøyaktig|Ett bevis er alltid feil|Da blir teorien kortere # Kyster kan ligne ved en tilfeldighet. Men når fossiler, bergarter og havbunn sier det samme, står teorien sterkt. # Kan kystene passe sammen ved en tilfeldighet?
+4 # Et belte med dype jordskjelv skråner nedover under et kontinent. Hva forteller det? # En plate er på vei ned i mantelen # Kontinentet er hult|Skorpa er tynnest der|Platene går fra hverandre # Jordskjelvene skjer i plata som synker, så de viser hvor den er. # Hvilken platebevegelse går på skrå nedover?
+4 # Kystene passer bedre når man bruker kanten **under vann** enn strandlinjen. Hvorfor? # Den ekte kanten på kontinentet ligger under vann # Vannet har presset kystene sammen|Fossilene ligger bare der|Strandlinjen er tegnet feil på kartet # Havnivået har gått opp og ned, men kanten der det blir dypt, viser hvor kontinentet slutter. # Hva skjer med strandlinjen når havet stiger?
+5 # Midt i Stillehavet, langt fra en plategrense, ligger en rekke øyer av vulkaner. Øyene er eldre jo lenger nordvest de ligger. Hva er den beste forklaringen? # Plata glir over et varmt sted i mantelen # Alle vulkanene kom samtidig|Øyene driver på havet|Vinden flytter lavaen # Det varme stedet ligger omtrent i ro, mens plata flytter seg og tar med de gamle vulkanene. Slik ble Hawaii til. # Plata flytter seg, men det varme stedet ligger i ro. Hvor havner de gamle vulkanene?
+5 # Magnetiske striper i havbunnen er **like på begge sider** av midthavsryggen. Hvordan støtter det teorien? # Havbunnen ble laget i midten og delt til hver side # Havbunnen ble laget ute ved kysten|Stripene er tegnet av strømmen i havet|Alle bergarter har slike striper # Jordas magnetfelt har snudd mange ganger. Magmaen «husker» retningen fra da den stivnet. # Hvor må bergarten ha vært da den stivnet?
+5 # Hva skilte Wegeners idé fra dagens teori? # Han trodde kontinentene pløyde seg gjennom havbunnen # Han trodde jorda var flat|Han trodde kontinentene sto stille|Han trodde alt land var vulkaner # I dag vet vi at land og havbunn sitter fast på de samme platene og flytter seg sammen. # Hva er det som flytter seg i dagens teori?`,
+  rask: `Alt land samlet # Pangea # Eurasia|Atlantis|Afrika
+Fart på platene # cm per år # m per år|km per år|mm per dag
+Norge ligger på # eurasisk plate # afrikansk plate|Nazca-plata|stillehavsplata
+Platene går fra hverandre # Island # Himalaya|Andes|Japan
+Kontinenter kolliderer # Himalaya # Island|Hawaii|California
+Havplate synker # Andes # Himalaya|Island|Alpene
+Yngst havbunn # ved ryggen # ved kysten|i gropene|overalt lik
+Smeltet stein under bakken # magma # lava|kalk|leire
+Kontinentaldrift, 1912 # Wegener # Newton|Darwin|Einstein
+Mantelen er mest # fast stein # flytende lava|gass|jern`
+});
+
+/* ============================== SENDER OG MOTTAKER ============================== */
+/* System # sender # signalet # mottaker # beskjeden */
+const SYS = R(`en fjernkontroll # lysdioden i kontrollen # infrarødt lys # sensoren på tv-en
+en radiosending # senderen på fjellet # radiobølger # antennen i radioen
+en dørklokke uten ledning # knappen ved døra # radiobølger # klokka i gangen
+et ekkolodd i en båt # høyttaleren under båten # lyd vi ikke hører # mikrofonen under båten
+GPS # satellitten # radiobølger # mobilen
+trådløse hodetelefoner # mobilen # radiobølger # hodetelefonene
+internett gjennom fiber # laseren i den ene enden # lys # lyssensoren i den andre enden
+et alarmsystem med vindussensor # sensoren på vinduet # radiobølger # alarmsentralen i huset`).map(([navn, s, sig, m]) => ({ navn, s, sig, m }));
+const sysQ = (r, n) => {
+  const x = r.av(SYS), v = r.hel(1, n < 3 ? 3 : 4), a = r.trekk(SYS.filter(y => y !== x), 3);
+  if (v === 1) return { type: "valg", sp: `Hva er **senderen** i ${x.navn}?`, svar: stor1(x.s), feil: [stor1(x.m), ...a.slice(0, 2).map(y => stor1(y.s)).filter(y => y !== stor1(x.m))], losning: `${stor1(x.s)} sender ut ${x.sig}. Mottakeren er ${x.m}.`, hint: "Hvor starter signalet?" };
+  if (v === 2) return { type: "valg", sp: `Hva er **mottakeren** i ${x.navn}?`, svar: stor1(x.m), feil: [stor1(x.s), ...a.slice(0, 2).map(y => stor1(y.m)).filter(y => y !== stor1(x.s))], losning: `${stor1(x.m)} fanger opp signalet fra ${x.s}.`, hint: "Hvor ender signalet?" };
+  if (v === 3) return { type: "rekke", sp: `Følg signalet i **${x.navn}** fra start til slutt.`, svar: [stor1(x.s), stor1(x.sig), stor1(x.m)], losning: `${stor1(x.s)} → ${x.sig} → ${x.m}`, hint: "Sender, signal, mottaker." };
+  const l = [x, ...a].slice(0, 3); return { type: "par", sp: "Hvilken mottaker hører til hvilken sender?", par: l.map(y => [stor1(y.s), stor1(y.m)]), losning: l.map(y => `**${stor1(y.navn)}:** ${y.s} → ${y.sig} → ${y.m}`).join("\n") };
+};
+/* Totallssystemet, biter og ekkolodd */
+const bin = (x, k) => x.toString(2).padStart(k, "0");
+const bitQ = (r, n) => {
+  const v = n < 3 ? r.hel(1, 3) : n === 3 ? r.hel(2, 4) : r.hel(4, 6);
+  if (v === 1) { const x = r.hel(1, 7), b = bin(x, 3); return { type: "tall", sp: `Tre biter viser hvert sitt tall: **4**, **2** og **1**. Hvilket tall er **${b}**?`, fig: F.tabell([["4", "2", "1"], [...b]]), svar: x, losning: `${[...b].map((c, i) => +c ? [4, 2, 1][i] : 0).filter(Boolean).join(" + ")} = **${x}**`, hint: "Legg sammen tallene der det står 1." }; }
+  if (v === 2) { const k = r.hel(1, n < 3 ? 4 : 8); return { type: "tall", sp: `Én bit kan være 0 eller 1. Hvor mange ulike beskjeder kan du lage med **${k} ${k === 1 ? "bit" : "biter"}**?`, svar: 2 ** k, losning: `Hver bit dobler antallet: ${Array(k).fill("2").join(" · ")} = **${2 ** k}**`, hint: "Med 1 bit er det 2 muligheter, med 2 biter er det 4. Fortsett å doble." }; }
+  if (v === 3) { const x = r.hel(1, 7); return { type: "tall", sp: `En sensor måler **${x * 10} ganger** i minuttet. Hvor mange målinger blir det på **${x + 1} minutter**?`, svar: x * 10 * (x + 1), losning: `${x * 10} · ${x + 1} = **${x * 10 * (x + 1)}**`, hint: "Så mange målinger i hvert minutt." }; }
+  if (v === 4) { const m = r.av([8, 12, 20, 40]), b = r.av([2, 3, 4, 5, 6]); if (r.sjanse(.45)) { return { type: "sim", sp: `Still inn slik at lyden blir målt med **${2 ** b} trinn** og bruker høyst **${b * m} bit** i alt, men med minst **${Math.max(4, m - 4)} målinger**.`, sim: "digitalisering", start: { m: m === 40 ? 10 : 40, b: b === 2 ? 5 : 2 }, maal: { trinn: 2 ** b, bit: [0, b * m], malinger: [Math.max(4, m - 4), 40] }, riktige: { m, b }, losning: `${b} bit gir 2 · 2 … (${b} ganger) = ${2 ** b} trinn. Antall bit i alt er målinger · bit per måling: ${m} · ${b} = ${m * b}.`, hint: "Finn antall bit først: Hvor mange ganger må du doble for å få riktig antall trinn?" }; } return { type: "tall", sp: `En lyd blir målt **${m} ganger**, og hver måling lagres med **${b} bit**. Hvor mange bit trengs i alt?`, svar: m * b, enhet: "bit", losning: `${m} · ${b} = **${m * b} bit**`, hint: "Hver måling bruker like mange bit." }; }
+  if (v === 5) { const d = r.hel(2, 20) * 15, t = 2 * d / 1500; if (r.sjanse(.4)) return { type: "sim", sp: `Ekkoet kom tilbake etter **${tall(t)} sekunder**. Still inn dybden som passer.`, sim: "ekkolodd", start: { d: d > 150 ? 30 : 300 }, maal: { tid: [t - .001, t + .001] }, riktige: { d }, losning: `Lyden går 1500 m/s i vann. På ${tall(t)} s går den ${tall(1500 * t)} m, men det er **fram og tilbake**. Dybden er ${tall(1500 * t)} : 2 = **${d} m**.`, hint: "Lyden går ned og opp igjen." }; return { type: "tall", sp: `Et ekkolodd sender lyd mot bunnen. Ekkoet kommer etter **${tall(t)} s**. Lyden går **1500 m/s** i vann. Hvor **dypt** er det?`, svar: d, enhet: "m", losning: `Hele veien: 1500 · ${tall(t)} = ${tall(1500 * t)} m. Lyden har gått ned **og** opp: ${tall(1500 * t)} : 2 = **${d} m**`, hint: "Finn hele veien lyden har gått. Hvor stor del av den er dybden?", hvis: { [String(1500 * t)]: "Det er hele veien, ned og opp igjen. Dybden er halvparten." } }; }
+  const s = r.av([3000, 6000, 30000, 60000, 150000, 300000]); return { type: "tall", sp: `Radiobølger går omtrent **300 000 km i sekundet**. Hvor mange sekunder bruker signalet på **${tall(s)} km**?`, svar: s / 300000, enhet: "s", losning: `${tall(s)} : 300 000 = **${tall(s / 300000)} s**`, hint: "tid = strekning : fart" };
+};
+/* Program for en sensor: hva skjer når? */
+const progQ = (r, n) => { const g = r.hel(15, 25), l = r.hel(2, 8) * 10, k = r.av([{ sp: `En vifte styres av denne regelen:\n\n**HVIS temperaturen er over ${g} °C, slå på vifta. ELLERS slå den av.**`, v: x => x > g, tall: () => r.av([g - r.hel(1, 5), g, g + r.hel(1, 6)]), e: "°C", hva: "Temperaturen er", paa: "Vifta går", av: "Vifta er av", los: "over", gr: g }, { sp: `Et gatelys styres av denne regelen:\n\n**HVIS lyset er under ${l} %, slå på lampa. ELLERS slå den av.**`, v: x => x < l, tall: () => r.av([l - r.hel(1, 9), l, l + r.hel(1, 15)]), e: "%", hva: "Lyset er", paa: "Lampa lyser", av: "Lampa er av", los: "under", gr: l }]), x = k.tall(); return { type: "valg", sp: `${k.sp}\n\n${k.hva} **${x} ${k.e}**. Hva skjer?`, valg: [k.paa, k.av], svar: k.v(x) ? k.paa : k.av, losning: `${x} er ${k.v(x) ? "" : "**ikke** "}${k.los} ${k.gr}, så ${liten1(k.v(x) ? k.paa : k.av)}.${x === k.gr ? ` Legg merke til at ${k.gr} ikke er ${k.los} ${k.gr}. Slike grensetilfeller er en vanlig kilde til feil i programmer.` : ""}`, hint: `Er tallet ${k.los} grensen, eller ikke?` }; };
+Object.assign(FIG, {
+  ldr: () => F.krets({ serie: ["ldr", "lysdiode"], spenning: 6, strom: true }), senstab: () => F.tabell([["Klokka", "Lys fra sensoren", "Lampa"], ["12", "95 %", "av"], ["17", "42 %", "av"], ["18", "28 %", "på"], ["22", "3 %", "på"]]),
+  bitTab: () => F.tabell([["Bokstav", "Kode"], ["A", "00"], ["R", "01"], ["S", "10"], ["T", "11"]])
+});
+lag({
+  id: "nf8-teknologi", kap: "Teknologi", navn: "Sender og mottaker", ikon: "📡", om: "Hvordan signaler går gjennom luft, vann og kabler, og hvordan maskiner sanser.",
+  forklar: () => [
+    { t: "Du trykker «send», og et sekund etter piper mobilen til en venn i en annen by. Beskjeden har vært innom lufta, en mast, en sentral og kabler med lys. Alle slike systemer har de samme delene: en **sender**, et **signal** og en **mottaker**." },
+    { t: "Senderen gjør beskjeden om til et signal som kan reise. Mottakeren fanger signalet og gjør det om til noe vi forstår. Følg en radiosending fra studio til øret.", f: F.bilde("radio", { utforsk: true }) },
+    { t: "Signalet kan være **radiobølger** (mobil, trådløst nett, GPS), **lys** (fiber, fjernkontroll), **lyd** (ekkolodd) eller **strøm** i en ledning. Radiobølger og lys er samme slags bølger og går 300 000 km i sekundet i lufta. En vanlig misforståelse er at radio er lyd som flyr gjennom lufta. Lyden blir først til i høyttaleren!" },
+    { t: "Slik kommer en melding fram mellom to mobiler. Er det sant at mobilene snakker rett med hverandre?", f: F.bilde("mobilnett", { utforsk: true }) },
+    { t: "Datamaskiner forstår bare to tegn: 0 og 1. Ett slikt tegn heter en **bit**. Lyd og bilder er jevne, *analoge* signaler. De blir målt mange ganger og rundet av til trinn. Da er signalet **digitalt**. Prøv å øke antall målinger og antall bit. Når ligner det digitale signalet mest på det ekte, og hva koster det?", f: F.sim("digitalisering", { m: 10, b: 2 }) },
+    { t: "Hvorfor digitalt? Et analogt signal får støy på veien, og den kan ikke fjernes. Et digitalt signal trenger bare å skille mellom 0 og 1. Er det litt støy, ser mottakeren likevel hva det skulle vært, og kopien blir helt lik." },
+    { t: "En **sensor** er en mottaker som gjør noe i omgivelsene om til et elektrisk signal. Hvilke av disse har du i mobilen din?", f: F.bilde("sensor", { utforsk: true }) },
+    { t: "Her er en enkel mottaker som kan bygges med batteri i naturfagrommet. De to små pilene inn er lys som treffer en **lysfølsom motstand** (LDR). I mørket slipper den lite strøm gjennom. Når lyset treffer, går det mer strøm, og lysdioden lyser. Pilene ut fra den er lyset den sender. En lommelykt er senderen, og kretsen er mottakeren!", f: FIG.ldr() },
+    { t: "En robot bruker alt sammen: Sensorene **sanser**, prosessoren **bestemmer** etter et program, og motorene **gjør**. Finn delene.\n\n**Husk:** Sender → signal → mottaker. Digitale signaler er 0 og 1. Sensorer gjør omgivelsene om til tall som et program kan bruke.", f: F.bilde("robot", { utforsk: true }) }
+  ],
+  V: { Q: 3, I: 2 }, X: [[1.8, 1, 5, sysQ], [2.4, 1, 5, bitQ], [1.1, 2, 5, progQ]],
+  S: [{ n: [1, 4], sp: "Er dette mest en **sender** eller en **mottaker**?", k: ["Sender", "Mottaker"], hint: "Går signalet ut fra den, eller inn i den?", t: `0 # en høyttaler
+0 # en radiomast på et fjell
+0 # lysdioden i en fjernkontroll
+0 # en GPS-satellitt
+0 # et fyrtårn
+1 # en mikrofon
+1 # en parabolantenne på et hus
+1 # en lyssensor
+1 # et kamera
+1 # øret ditt
+1 # en røykvarsler som kjenner etter røyk # Den er også en sender når den piper.` }, { n: [2, 5], sp: "Er dette analogt eller digitalt?", k: ["Analogt", "Digitalt"], hint: "Kan det ha alle verdier, eller bare bestemte trinn?", t: `0 # lydbølgen fra en gitar
+0 # viserne på en klokke som glir jevnt
+0 # væsken i et gammeldags termometer
+0 # rillene i en vinylplate
+1 # en lydfil på mobilen
+1 # et bilde satt sammen av piksler
+1 # tallene på en digital vekt
+1 # en melding skrevet med nuller og enere` }],
+  B: `1 # sender # gjør beskjeden om til et signal og sender det ut
+1 # mottaker # fanger opp signalet og gjør det om til noe nyttig
+1 # sensor # merker noe i omgivelsene og gjør det om til et elektrisk signal
+2 # antenne # sender ut eller fanger opp radiobølger
+2 # bit # én enkelt 0 eller 1
+2 # digitalt signal # bare bestemte verdier, skrevet med 0 og 1
+2 # analogt signal # endrer seg jevnt og kan ha alle verdier
+3 # støy # forstyrrelser som blander seg inn i signalet
+3 # sampling # å måle et signal mange ganger i sekundet
+3 # fiber # tynn glasstråd som leder lys
+4 # kryptering # beskjeden blir kodet, så bare mottakeren kan lese den
+4 # prosessor # følger programmet og bestemmer hva som skal skje`,
+  K: `1 # Slik kommer en radiosending fram. # Mikrofonen gjør lyd til strøm|Senderen lager radiobølger|Bølgene går gjennom lufta|Antennen fanger bølgene|Høyttaleren lager lyd # Lyden blir laget på nytt hos deg.
+2 # Slik når en melding fram. # Du trykker send|Mobilen sender radiobølger til en mast|Lys i en fiberkabel frakter meldingen videre|En mast nær mottakeren sender radiobølger|Den andre mobilen viser teksten # Mobilene snakker ikke rett med hverandre.
+3 # En automatisk dør åpner seg. # Sensoren merker at noen kommer|Signalet går til styringen|Programmet sjekker regelen|Motoren får strøm|Døra går opp # Sanse, bestemme, gjøre.
+4 # Slik blir sang til en fil. # Mikrofonen gir et analogt signal|Signalet måles mange tusen ganger i sekundet|Hver måling rundes av til et trinn|Trinnet skrives med nuller og enere|Bitene lagres i en fil # Jo flere målinger og trinn, jo større fil og bedre lyd.
+5 # Sorter etter hvor lang tid signalet bruker på 300 km, **kortest** først. # radiobølger i lufta|lys i en glassfiber|lyd i vann|lyd i luft # Lys i glass går omtrent to tredeler så fort som i luft. Lyd går 1500 m/s i vann og 340 m/s i luft.`,
+  Y: `1 # En mikrofon gjør [lyd|lys|varme] om til [et elektrisk signal|radiobølger|tekst]. En høyttaler gjør det motsatte. # Derfor er de to nesten like på innsiden.
+2 # Trådløst nett bruker [radiobølger|lydbølger|vannbølger]. En fiberkabel bruker [lys|lyd|strøm]. # Begge går svært fort.
+3 # Et digitalt signal tåler [støy|kulde|mørke] godt, fordi mottakeren bare må skille mellom [0 og 1|høyt og lavt volum|rødt og grønt]. # Derfor blir kopier like gode som originalen.
+4 # En lysfølsom motstand slipper gjennom [mer|mindre] strøm når det er lyst, fordi motstanden blir [mindre|større]. # Da kan kretsen merke forskjell på dag og natt.`,
+  P: `1 # En mobil er både sender og mottaker. # En mobil er bare en mottaker.
+1 # Radiobølger er usynlige og går med lysets fart. # Radiobølger er lyd som går gjennom lufta.
+2 # GPS-satellittene sender signaler, og mobilen regner ut stedet selv. # GPS-satellittene ser hvor du er og forteller det til mobilen.
+2 # Mobilen snakker med en mast, ikke rett med den andre mobilen. # To mobiler sender meldinger rett til hverandre.
+3 # Flere målinger i sekundet gir en likere kopi av lyden. # Digital lyd er alltid helt lik den ekte lyden.
+4 # En robot gjør det programmet sier, også når programmet har feil. # En robot forstår hva vi egentlig mener.
+5 # En sensor har alltid litt usikkerhet i målingene. # Digitale målinger er alltid helt nøyaktige.`,
+  I: [{ b: "radio", n: [1, 4], d: `1 # studio # mikrofonen # gjør lyd om til et elektrisk signal
+1 # sender # senderen # sender signalet ut med radiobølger
+1 # mottaker # radioen # fanger bølgene og lager lyd igjen
+2 # bolger # radiobølgene # går med lysets fart` }, { b: "robot", n: [1, 5], d: `1 # batteri # batteriet # gir energi til alle delene
+1 # motor # motoren # får hjulene til å gå rundt
+2 # avstand # avstandssensoren # sender ut lyd og måler tiden til ekkoet
+2 # prosessor # prosessoren # følger programmet og bestemmer
+2 # linje # linjesensoren # ser forskjell på lyst og mørkt gulv
+2 # mik # mikrofonen # fanger opp lyd
+3 # arm # gripearmen # har små motorer som åpner og lukker kloa` }, { b: "mobilnett", n: [2, 5], d: `2 # base # basestasjonen # fanger signalene fra mobilene i området
+2 # fiber # fiberkabelen # frakter signalet videre som lys
+2 # sentral # sentralen # finner ut hvor meldingen skal
+2 # til # mobilen som får meldingen # gjør radiobølgene om til tekst, lyd og bilde
+3 # celle # cellen # er området én basestasjon dekker` }, { b: "gps", n: [2, 5], d: `2 # satellitt # satellitten # sender hele tiden ut tid og sted
+2 # signal # radiosignalet # bruker litt tid på veien, og den tiden gir avstanden
+2 # mottaker # mottakeren # regner ut stedet sitt av signaler fra flere satellitter
+3 # avstand # sirkelen med samme avstand # viser alle stedene som er like langt fra satellitten` }],
+  Q: `1 # Hva har alle systemer for å sende beskjeder til felles? # sender, signal og mottaker # skjerm, tastatur og mus|batteri, ledning og bryter|satellitt, mast og kabel # Signalet kan være lyd, lys, strøm eller radiobølger. # Hvem lager beskjeden, hvordan reiser den, og hvem får den?
+1 # Når du snakker med en venn ansikt til ansikt, hva er **mottakeren**? # øret til vennen # munnen din|lufta|stemmen din # Stemmen er senderen, og lydbølgene er signalet. # Hvor ender lyden?
+2 # Hvorfor må fjernkontrollen pekes mot tv-en, mens trådløst nett virker gjennom vegger? # Infrarødt lys stoppes av vegger, radiobølger gjør det mindre # Fjernkontrollen har for lite batteri|Nettet går gjennom ledninger i veggen|Tv-en kan bare se framover # Lys og radiobølger er samme slags bølger, men med ulik bølgelengde. # Hva slags signal bruker hver av dem?
+2 # Med koden i tabellen: Hva betyr **10 11 00 01**? # STAR # ARTS|RATS|TARS # 10 = S, 11 = T, 00 = A og 01 = R. # Slå opp to og to sifre. # bitTab
+2 # Hvor mange bit trengs for å skrive et ord på **fem** bokstaver med koden i tabellen? # 10 # 5|2|25 # Hver bokstav bruker 2 bit: 5 · 2 = 10. # Hvor mange sifre har hver bokstav? # bitTab
+3 # Omtrent ved hvilken grense slår lampa seg på? # et sted mellom 28 og 42 % # nøyaktig 50 %|under 3 %|over 95 % # Ved 42 % er den av, og ved 28 % er den på. Grensen ligger et sted imellom, men vi vet ikke nøyaktig hvor. # Når skifter lampa fra av til på? # senstab
+3 # Hvorfor må mobilen ha signaler fra **flere** satellitter for å finne ut hvor den er? # Én avstand passer med mange steder # Én satellitt har for lite strøm|Satellittene må stemme over svaret|Den første er alltid feil # Hver avstand gir en hel sirkel av mulige steder. Der sirklene møtes, er du. Den fjerde brukes til å få tiden helt riktig. # Hvor mange steder er 20 000 km fra én satellitt?
+3 # Hva skjer hvis en lyd bare blir målt noen få ganger i sekundet? # Den digitale kopien mangler raske endringer # Lyden blir høyere|Lyden får flere trinn|Filen blir større # De lyse tonene svinger for fort til å bli med. # Hva kan skje mellom to målinger?
+4 # Hvorfor er en digital kopi av en kopi like god som originalen, mens analoge kopier blir dårligere? # Nullene og enerne kan leses helt riktig hver gang # Digitale filer veier ingenting|Digitale filer blir lagret to ganger|Analoge signaler går saktere # Litt støy endrer ikke om det er 0 eller 1. I et analogt signal blir støyen med i neste kopi. # Hva skjer med litt støy i hvert av tilfellene?
+4 # En automatisk lampe blinker av og på når det er skumring. Hva er den beste løsningen i programmet? # Slå på ved 30 % og av ved 40 % # Slå på ved 30 % og av ved 30 %|Bytte til en sterkere lampe|Fjerne sensoren helt # Med litt avstand mellom grensene vil små endringer i lyset ikke slå lampa av og på hele tiden. # Hva skjer når lyset svinger rundt én enkelt grense?
+4 # Du bygger en alarm som piper når noen løfter opp en veske. Hvilken sensor passer best? # trykksensor under veska # temperatursensor i rommet|lydsensor ved døra|fuktsensor i veska # Når veska løftes, forsvinner trykket. # Hva endrer seg under veska når den blir løftet?
+4 # Kretsen skal slå på en lampe når det blir **mørkt**, men den slår på når det er lyst. Hva kan du gjøre i programmet? # snu regelen fra over til under grensen # kjøpe en ny lampe|lese av sensoren sjeldnere|slå av strømmen # Sensoren virker, men betingelsen er feil vei. # Er det sensoren eller regelen som er feil?
+5 # En robot på en annen planet får beskjeder fra jorda med radiobølger som bruker 10 minutter. Hvorfor må den kunne bestemme noe selv? # Et svar fra jorda kommer først etter 20 minutter # Radiobølger virker ikke i verdensrommet|Roboten har ikke mottaker|Jorda har ikke sterke nok sendere # Ser den et hull foran seg, må den stoppe før noen på jorda rekker å svare. # Hvor lang tid tar det fram og tilbake?
+5 # Alt som er koblet til nettet, kan sende data om deg. Hvilket spørsmål er teknisk, og ikke et spørsmål om verdier? # Hvor ofte sender klokka fra seg posisjonen? # Er det riktig at andre får vite hvor jeg er?|Bør barn ha mobil?|Hvor viktig er privatliv? # De andre må vi diskutere. Men gode svar på dem krever at vi vet hva teknologien faktisk gjør. # Hvilket av dem kan måles?
+5 # Et ekkolodd viser 40 m, men blyloddet sier 44 m. Farten til lyden i det kalde vannet er litt lavere enn ekkoloddet regner med. Forklarer det feilen? # Nei, da ville ekkoloddet vist for mye # Ja, for da kommer ekkoet for tidlig|Ja, kaldt vann gir alltid for lite|Det går ikke an å si noe om det # Lavere fart gir lengre tid, og ekkoloddet tror da at det er **dypere** enn det er. Feilen må komme av noe annet, for eksempel en fiskestim. # Kommer ekkoet tidligere eller senere når lyden går saktere?`,
+  rask: `Sender ut signalet # sender # mottaker|støy|skjerm
+Fanger signalet # mottaker # sender|støy|batteri
+Én 0 eller 1 # bit # volt|piksel|trinn
+Lyd til strøm # mikrofon # høyttaler|lampe|motor
+Strøm til lyd # høyttaler # mikrofon|kamera|sensor
+Fiber bruker # lys # lyd|strøm|vann
+GPS bruker # radiobølger # lyd|ledninger|varme
+3 biter gir # 8 muligheter # 3 muligheter|6 muligheter|9 muligheter
+101 er tallet # 5 # 3|4|101
+Forstyrrelser i signalet # støy # bit|trinn|kode`
 });
 
 }

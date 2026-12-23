@@ -553,7 +553,7 @@ const IONA = [["F", 1, "fluorid"], ["Cl", 1, "klorid"], ["Br", 1, "bromid"], ["I
 const SENK = { 1: "", 2: "₂", 3: "₃" }, HEV = { 1: "", 2: "²", 3: "³" };
 const sfdiv = (a, b) => b ? sfdiv(b, a % b) : a;
 const saltf = (k, a) => { const g = sfdiv(k[1], a[1]), m = a[1] / g, n = k[1] / g; return { f: k[0] + SENK[m] + a[0] + SENK[n], m, n }; };
-FIG.enpoler = () => F.tabell([["Atom", "K", "Na", "Mg", "H", "C", "N", "Cl", "O", "F"], ["EN", "0,8", "0,9", "1,3", "2,2", "2,6", "3,0", "3,2", "3,4", "4,0"]]);
+FIG.enpoler = () => F.tabell([["Atom", "EN", "Atom", "EN", "Atom", "EN"], ["K", "0,8", "H", "2,2", "Cl", "3,2"], ["Na", "0,9", "C", "2,6", "O", "3,4"], ["Mg", "1,3", "N", "3,0", "F", "4,0"]]);
 FIG.bindtabell = () => F.tabell([["Mellom", "Binding", "Elektronene"], ["metall og ikke-metall", "ionebinding", "flytter over"], ["to ikke-metaller", "kovalent binding", "deles i par"], ["metallatomer", "metallbinding", "går fritt mellom alle"]]);
 FIG.vannpolar = () => F.bilde("polaritet", { navn: true });
 FIG.klorskall = () => F.atom("Cl"); FIG.naskall = () => F.atom("Na"); FIG.oskall = () => F.atom("O");
@@ -577,14 +577,14 @@ lag({
 1 # Hva blir natrium når det gir fra seg ett elektron? # Na⁺ # Na⁻ ~ Det mister en negativ ladning, og blir positivt.|Na₂|Cl⁻ # 11 protoner og 10 elektroner gir ladningen +1. # Blir det flest protoner eller flest elektroner igjen?
 1 # Hvor mange elektroner har klor i ytterste skall? # 7 # 17 ~ Det er alle elektronene til sammen.|3|1 # Klor står i gruppe 17, og har skallene 2, 8 og 7. # Tell elektronene i den ytterste ringen. # klorskall
 1 # Hva kjennetegner elektronene i et metall? # De ytterste er frie og kan flytte seg # De er låst mellom to atomer|Det finnes ingen elektroner|De er positivt ladd # Derfor leder metaller strøm. # Hva må elektronene kunne for at det skal gå strøm?
-2 # Hvorfor danner magnesium ionet Mg²⁺? # Det gir fra seg to elektroner fra ytterste skall # Det tar imot to elektroner ~ Da ville ladningen blitt 2−.|Det har to protoner|Det mister to protoner ~ Protonene sitter fast i kjernen. # Magnesium står i gruppe 2. # Hvilken gruppe står magnesium i?
+2 # Hvorfor danner magnesium ionet Mg²⁺? # Det gir fra seg to ytterelektroner # Det tar imot to elektroner utenfra ~ Da ville ladningen blitt 2−.|Det har bare to protoner i kjernen|Det mister to protoner fra kjernen ~ Protonene sitter fast i kjernen. # Magnesium står i gruppe 2. # Hvilken gruppe står magnesium i?
 2 # Hvorfor lager karbon **fire** bindinger? # Det mangler fire elektroner på et fullt skall # Det har fire skall|Det veier fire ganger så mye som hydrogen|Det har fire protoner ~ Karbon har seks protoner. # Karbon har fire ytterelektroner og deler dem med andre atomer. # Hvor mange av åtte har karbon allerede?
-2 # Hva betyr det at et molekyl er **polart**? # Det har en litt positiv og en litt negativ ende # Det kommer fra polområdene|Det er kaldt|Det har mistet et elektron ~ Da er det et ion. # Hele molekylet er nøytralt, men ladningen er ujevnt fordelt. # Tenk på en magnet med to ender.
+2 # Hva betyr det at et molekyl er **polart**? # Det har en positiv og en negativ ende # Det finnes bare i isen i polområdene|Det er alltid et fast stoff|Det har mistet et av elektronene sine ~ Da er det et ion. # Hele molekylet er nøytralt, men ladningen er ujevnt fordelt. # Tenk på en magnet med to ender.
 2 # Hvilken binding holder atomene sammen **inne i** et vannmolekyl? # Kovalent binding # Hydrogenbinding ~ Den virker mellom vannmolekylene.|Ionebinding|Metallbinding # Hydrogen og oksygen er ikke-metaller og deler elektroner. # Er hydrogen og oksygen metaller?
 2 # Hva er formelen for forbindelsen mellom Ca²⁺ og Cl⁻? # CaCl₂ # CaCl ~ Da blir ladningen +1.|Ca₂Cl|Ca₂Cl₂ # Det trengs to Cl⁻ for å veie opp Ca²⁺. # Ladningene skal bli null til sammen.
 2 # Oksygen har seks elektroner i ytterste skall. Hvor mange bindinger lager det vanligvis? # To # Seks|Fire|Én # Det mangler to på åtte. Derfor heter vann H₂O. # Hvor mange mangler på åtte? # oskall
 3 # Hvorfor er CO₂ upolart, selv om bindingene mellom C og O er polare? # De to trekkene er like og peker hver sin vei # Oksygen og karbon trekker like sterkt ~ Oksygen trekker sterkere.|CO₂ er en gass|Elektronene er borte # Molekylet er rett og symmetrisk. Vann er bøyd, og der opphever ikke trekkene hverandre. # Hvordan ser molekylet ut?
-3 # Det finnes ikke noe «NaCl-molekyl» i et saltkorn. Hvorfor? # Hvert ion er bundet til alle naboene, ikke til én partner # Salt består bare av natrium|Molekylene er for små til å telles|Klor fordamper fra saltet # I gitteret har hvert ion seks naboer med motsatt ladning. Formelen er bare et forhold. # Se på ionegitteret.
+3 # Det finnes ikke noe «NaCl-molekyl» i et saltkorn. Hvorfor? # Hvert ion er bundet til alle naboene # Salt består bare av natriumatomer|Molekylene er for små til å kunne telles|Klor fordamper fra saltet når det tørker # I gitteret har hvert ion seks naboer med motsatt ladning. Formelen er bare et forhold. # Se på ionegitteret.
 3 # Hydrogen kan både dele elektroner (H₂O) og gi dem fra seg (H⁺). Hva avgjør? # Hvilket atom det møter # Hvor stort beger man bruker|Om det er dag eller natt|Fargen på hydrogenet # Bindingen er et samspill mellom to atomer, ikke en egenskap ved ett alene. # Er det nok å kjenne bare det ene atomet?
 3 # Hvorfor reagerer edelgassene nesten ikke med noe? # Det ytterste skallet er fullt # De har ingen elektroner|De er for tunge|De er for kalde # Neon har åtte elektroner ytterst, og har verken bruk for å gi, ta eller dele. # Hva «ønsker» de andre atomene å oppnå?
 3 # Hvorfor er F₂ helt upolart, mens HF er svært polart? # I F₂ trekker begge atomene like sterkt # F₂ har flere elektroner|HF er et metall|F₂ har ingen binding # EN-forskjellen er 0 i F₂ og 4,0 − 2,2 = 1,8 i HF. # Regn ut forskjellen i EN. # enpoler
@@ -636,11 +636,11 @@ lag({
 0 # vann, H₂O
 0 # ammoniakk, NH₃
 0 # hydrogenklorid, HCl
-0 # etanol, C₂H₅OH ~ OH-gruppen gir en skjev fordeling
+0 # etanol, C₂H₅OH # OH-gruppen gir en skjev fordeling
 1 # oksygen, O₂
-1 # karbondioksid, CO₂ ~ rett og symmetrisk
-1 # metan, CH₄ ~ symmetrisk
-1 # heksan, C₆H₁₄ ~ bare C og H, som trekker nesten likt
+1 # karbondioksid, CO₂ # rett og symmetrisk
+1 # metan, CH₄ # symmetrisk
+1 # heksan, C₆H₁₄ # bare C og H, som trekker nesten likt
 1 # jod, I₂` }],
   I: [{ b: "ion", d: `
 1 # e # elektronet som flytter # går fra natrium til klor
@@ -694,27 +694,27 @@ lag({
   ],
   Q: `
 1 # Hvilket stoff leder strøm som fast stoff? # Kobber # Bordsalt ~ Ionene sitter fast i gitteret.|Sukker|Stearin # Metaller har frie elektroner. # Hva må kunne bevege seg for at det skal gå strøm?
-1 # Hva betyr «likt løser likt»? # Polare stoffer løses i polare, og upolare i upolare # Stoffer med samme farge løses i hverandre|Like tunge stoffer løses i hverandre|Bare væsker kan løses i væsker # Derfor løses salt i vann, men ikke i olje. # Tenk på olje og vann.
+1 # Hva betyr «likt løser likt»? # Polart løser polart # Stoffer med samme farge løser hverandre|Like tunge stoffer løser hverandre|Bare væsker kan løses i væsker # Derfor løses salt i vann, men ikke i olje. # Tenk på olje og vann.
 1 # Hvorfor flyter is på vann? # Is har lavere tetthet enn vann # Is er kaldere ~ Kulde i seg selv gjør ikke ting lettere.|Is er laget av luft|Is er et metall # Hydrogenbindingene holder molekylene i et åpent mønster. # Hva avgjør om noe flyter?
 1 # Hvilken kraft **mellom** små molekyler er sterkest? # Hydrogenbinding # Kovalent binding ~ Den er inne i molekylet.|Svake krefter mellom upolare molekyler|Gravitasjon # Den oppstår når H er bundet til N, O eller F. # Hva holder vannmolekylene sammen? # krefttab
 1 # Hva skjer når du slår hardt på en saltkrystall? # Den sprekker # Den bøyer seg ~ Det gjør metaller.|Den blir til metall|Den begynner å lede strøm # Når lagene forskyves, havner like ladninger ved siden av hverandre og frastøter hverandre. # Er salt seigt eller sprøtt?
 2 # Hvorfor leder saltvann strøm, men ikke tørt salt? # Ionene kan bevege seg når saltet er løst # Vannet lager nye elektroner|Tørt salt har ingen ladde partikler ~ Det har det, men de sitter fast.|Salt blir til metall i vann # Strøm er ladninger i bevegelse. # Hva må ladningene kunne gjøre?
-2 # Hva skjer når vann koker? # Kreftene mellom molekylene brytes # Bindingene mellom O og H brytes ~ Da ville vi fått hydrogen og oksygen.|Vannet blir til luft|Atomene blir borte # Dampen er fortsatt H₂O. # Er damp fortsatt vann?
-2 # Hvorfor kan metaller hamres flate uten å sprekke? # Lagene glir, og elektronene holder dem sammen # Metaller er laget av små gummikuler|Atomene er alltid flytende|Metaller har ingen bindinger # De frie elektronene følger med overalt. # Hva holder ionene sammen når de flytter seg?
-2 # Hvorfor løses ikke matolje i vann? # Olje er upolar, og vann er polart # Olje er tettere enn vann ~ Oljen flyter jo, så den er lettere.|Olje er en gass|Vannet er for kaldt # Vannmolekylene holder heller på hverandre med hydrogenbindinger. # Hva sier «likt løser likt»?
-2 # Hvordan fungerer såpe? # Den ene enden binder fett, den andre vann # Den gjør vannet om til olje|Den brenner bort fettet|Den gjør fettet til et metall # Fettet pakkes inn i små dråper som følger med vannet. # Såpemolekylet har to ulike ender.
+2 # Hva skjer når vann koker? # Molekylene slipper taket i hverandre # Bindingene mellom O og H inne i molekylet brytes ~ Da ville vi fått hydrogen og oksygen.|Vannet blir til vanlig luft|Atomene i vannet blir borte # Dampen er fortsatt H₂O. # Er damp fortsatt vann?
+2 # Hvorfor kan metaller hamres flate uten å sprekke? # Lagene kan gli forbi hverandre # Metaller er laget av små gummikuler|Atomene i metaller er alltid flytende|Metaller har ingen bindinger mellom atomene # De frie elektronene følger med overalt. # Hva holder ionene sammen når de flytter seg?
+2 # Hvorfor løses ikke matolje i vann? # Olje er upolar # Olje er tettere enn vann ~ Oljen flyter jo, så den er lettere.|Olje er en gass|Vannet er for kaldt # Vannmolekylene holder heller på hverandre med hydrogenbindinger. # Hva sier «likt løser likt»?
+2 # Hvordan fungerer såpe? # Den binder både fett og vann # Den gjør vannet om til en slags olje|Den brenner bort fettet på hendene|Den gjør fettet om til et salt med en gang # Fettet pakkes inn i små dråper som følger med vannet. # Såpemolekylet har to ulike ender.
 3 # Stoff **A** i tabellen har høyt smeltepunkt og leder bare når det er løst i vann. Hva slags stoff er det? # Et salt # Et metall ~ Det ville ledet som fast stoff også.|Et stoff med små molekyler ~ De har lavt smeltepunkt.|En edelgass # 801 °C er smeltepunktet til NaCl. # Når er ladningene frie? # egensk
 3 # Stoff **D** har smeltepunkt over 3500 °C og leder ikke strøm. Hva er mest sannsynlig? # Diamant # Jern ~ Metaller leder strøm.|Sukker|Is # I diamant er hvert karbonatom bundet kovalent til fire andre gjennom hele krystallen. # Kovalente bindinger overalt er svært vanskelige å bryte. # egensk
-3 # Metan, ammoniakk og vann veier nesten like mye per molekyl. Hvorfor koker vann ved mye høyere temperatur? # Vann har flest og sterke hydrogenbindinger # Vann har de tyngste atomene|Metan er en olje|Vann har svakere bindinger inne i molekylet # Metan har ingen hydrogenbindinger, og hvert vannmolekyl kan delta i opptil fire. # Hvilken kraft virker mellom vannmolekylene? # kokep
-3 # H₂S er nesten dobbelt så tungt som H₂O, men koker ved −60 °C. Hva viser det? # Hydrogenbinding betyr mer enn massen her # Tunge molekyler koker alltid lettere|Svovel er et metall|Vann er ikke et molekyl # Svovel trekker ikke sterkt nok på elektronene til å gi hydrogenbinding. # Hvilke tre atomer gir hydrogenbinding? # kokep
-3 # Hvorfor er det uheldig å helle vann på brennende olje? # Vannet synker, koker og slynger oljen ut # Oljen løser seg i vannet|Vannet er brennbart|Oljen blir til is # Vann er tettere enn olje, og blandes ikke med den. Bruk lokk eller brannteppe, og skru av plata. # Hva skjer med vann under olje på 300 °C?
-4 # Se på grafen. Hvorfor øker kokepunktet når alkanene blir lengre? # Større molekyler holder sterkere på hverandre # Bindingene inne i molekylet blir sterkere ~ C–C- og C–H-bindingene er de samme.|Lengre molekyler er varmere|Lange molekyler har hydrogenbindinger ~ De har bare C og H. # De svake kreftene virker langs hele kjeden. Lengre kjede gir større kontaktflate. # Hvor mange steder kan to lange molekyler berøre hverandre? # kokealkan
+3 # Metan, ammoniakk og vann veier nesten like mye per molekyl. Hvorfor koker vann ved mye høyere temperatur? # Vann har flest hydrogenbindinger # Vann har de aller tyngste atomene|Metan er egentlig en slags olje|Vann har svakere bindinger inne i molekylet # Metan har ingen hydrogenbindinger, og hvert vannmolekyl kan delta i opptil fire. # Hvilken kraft virker mellom vannmolekylene? # kokep
+3 # H₂S er nesten dobbelt så tungt som H₂O, men koker ved −60 °C. Hva viser det? # Hydrogenbinding betyr mer enn masse # Tunge molekyler koker alltid lettere enn lette|Svovel er et metall med lavt kokepunkt|Vann er ikke bygd av molekyler # Svovel trekker ikke sterkt nok på elektronene til å gi hydrogenbinding. # Hvilke tre atomer gir hydrogenbinding? # kokep
+3 # Hvorfor er det uheldig å helle vann på brennende olje? # Vannet koker og slynger oljen ut # Oljen løser seg i vannet og blir giftig|Vannet er brennbart når det blir varmt|Oljen blir til is og sprekker gryta # Vann er tettere enn olje, og blandes ikke med den. Bruk lokk eller brannteppe, og skru av plata. # Hva skjer med vann under olje på 300 °C?
+4 # Se på grafen. Hvorfor øker kokepunktet når alkanene blir lengre? # Kreftene mellom molekylene øker # Bindingene inne i molekylet blir sterkere ~ C–C- og C–H-bindingene er de samme.|Lengre molekyler er varmere|Lange molekyler har hydrogenbindinger ~ De har bare C og H. # De svake kreftene virker langs hele kjeden. Lengre kjede gir større kontaktflate. # Hvor mange steder kan to lange molekyler berøre hverandre? # kokealkan
 4 # Bruk grafen. Hvilket av stoffene er **væske** ved 20 °C? # Heksan (6 karbonatomer) # Metan (1 karbonatom)|Propan (3 karbonatomer) ~ Det koker ved −42 °C, så det er en gass ved 20 °C.|Butan (4 karbonatomer) ~ Det koker like under 0 °C. # Heksan koker ved 69 °C, altså er det væske ved 20 °C. # Kokepunktet må være høyere enn 20 °C. # kokealkan
-4 # Grafitt og diamant er begge rent karbon. Hvorfor leder bare grafitt strøm? # Hvert atom i grafitt har ett fritt elektron # Grafitt inneholder litt metall|Diamant er for hard til strøm|Grafitt er løst i vann # I grafitt har hvert atom tre naboer, og det fjerde elektronet er fritt. I diamant er alle fire bundet. # Karbon har fire ytterelektroner. Hvor er de?
-4 # Du skal finne ut om et hvitt pulver er salt eller sukker, **uten** å smake. Hva er den beste testen? # Løse det i vann og måle om det leder strøm # Se på det i godt lys|Veie det nøyaktig|Holde det opp mot en magnet # Bare saltet gir frie ioner. Vi smaker aldri på ukjente stoffer. # Hvilken egenskap skiller ioner fra molekyler?
+4 # Grafitt og diamant er begge rent karbon. Hvorfor leder bare grafitt strøm? # Grafitt har frie elektroner # Grafitt inneholder alltid litt metall|Diamant er for hard til å lede strøm|Grafitt er løst i vann # I grafitt har hvert atom tre naboer, og det fjerde elektronet er fritt. I diamant er alle fire bundet. # Karbon har fire ytterelektroner. Hvor er de?
+4 # Du skal finne ut om et hvitt pulver er salt eller sukker, **uten** å smake. Hva er den beste testen? # Løse det i vann og teste ledningsevnen # Se på det i godt lys og beskrive fargen|Veie det nøyaktig og regne ut massen|Holde det opp mot en sterk magnet # Bare saltet gir frie ioner. Vi smaker aldri på ukjente stoffer. # Hvilken egenskap skiller ioner fra molekyler?
 4 # Emre måler at destillert vann ikke leder strøm, men at vann fra springen leder litt. Hva er den beste forklaringen? # Vannet fra springen har oppløste ioner # Vannet fra springen er varmere|Destillert vann er ikke ekte vann|Rørene gir vannet strøm # Drikkevann inneholder blant annet Ca²⁺, Na⁺ og Cl⁻. # Hva er det som leder strøm i en væske?
 5 # Du skal undersøke hvilket løsemiddel som fjerner en fettflekk best: vann, vann med såpe eller matolje. Hvilken variabel er **uavhengig**? # Typen løsemiddel # Hvor mye av flekken som blir borte ~ Det er det du måler, altså den avhengige.|Mengden løsemiddel ~ Den skal holdes lik.|Temperaturen ~ Den skal holdes lik. # Den uavhengige er den du endrer med vilje. # Hva endrer du?
-5 # Etter et forsøk på skolen har du rester av kobbersulfat i vann. Hva gjør du med dem? # Heller dem i beholderen for tungmetaller # Heller dem i vasken med mye vann ~ Kobber er giftig for livet i vannet, også når det er fortynnet.|Tørker dem opp med papir|Tar dem med hjem # Kobberioner skader alger og smådyr i vann. Risikovurderingen skal si hvor avfallet skal, før du begynner. # Hvor ender det som går i vasken?
+5 # Etter et forsøk på skolen har du rester av kobbersulfat i vann. Hva gjør du med dem? # Tømmer dem i beholderen for metallrester # Heller dem i vasken med mye vann ~ Kobber er giftig for livet i vannet, også når det er fortynnet.|Tørker dem opp med papir|Tar dem med hjem # Kobberioner skader alger og smådyr i vann. Risikovurderingen skal si hvor avfallet skal, før du begynner. # Hvor ender det som går i vasken?
 5 # En gruppe får at saltvann leder, at sukkervann leder litt og at rent vann ikke leder. Sukkerresultatet er uventet. Hva bør de sjekke først? # Om utstyret var forurenset med salt # Om sukker egentlig er et metall|Om de kan utelate målingen ~ Du kan ikke fjerne en måling bare fordi den ikke passer.|Om lyspæra har riktig farge # Litt salt på elektrodene er nok. Skyll med destillert vann, og gjenta. # Hva ble målt rett før sukkervannet?
 5 # Is, vann og damp er alle H₂O. Hva viser det om egenskaper som hardhet og smeltepunkt? # De hører til mange partikler sammen, ikke til ett molekyl # De bestemmes bare av fargen|Ett molekyl kan være hardt|De endres ikke når molekylene ordnes annerledes # Ett vannmolekyl er verken fast eller flytende. Slike egenskaper oppstår i samspillet. # Kan ett enkelt molekyl være flytende?`,
   P: `
@@ -744,14 +744,14 @@ lag({
   S: [{ n: [1, 4], sp: "Hva er stoffet best løselig i?", k: ["Vann", "Olje"], hint: "Vann er polart, olje er upolar.", t: `
 0 # bordsalt
 0 # sukker
-0 # vitamin C ~ mange OH-grupper
+0 # vitamin C # mange OH-grupper
 0 # etanol
 0 # natron
 1 # smør
 1 # stearin
-1 # vitamin D ~ lang karbonkjede, derfor lagres det i fett
+1 # vitamin D # lang karbonkjede, derfor lagres det i fett
 1 # heksan
-1 # karoten fra gulrøtter ~ derfor blir fettet i gryta oransje` },
+1 # karoten fra gulrøtter # derfor blir fettet i gryta oransje` },
     { n: [3, 5], sp: "Hva må brytes når stoffet smelter eller koker?", k: ["Krefter mellom molekyler", "Bindinger i et gitter"], hint: "Består stoffet av små molekyler eller av et sammenhengende gitter?", t: `
 0 # vann som koker
 0 # stearin som smelter
@@ -787,5 +787,333 @@ lag({
     const g = r.av([4.5, 9, 18, 12, 6, 20, 35]), V = r.av([.25, .5, 1, 2]); return G(`${tall(g)} g salt løses i vann, og løsningen blir ${tall(V)} L. Hva er konsentrasjonen i gram per liter?`, g / V, "g/L", [["c=\\frac{m}{V}", "masse delt på volum"], `c=\\frac{${tall(g)}\\,\\text{g}}{${tall(V)}\\,\\text{L}}\\approx ${gs(g / V)}\\,\\text{g/L}`], { t: "Del massen på volumet.", feil: [[g * V, "Du har ganget. Konsentrasjon er masse delt på volum."]], hint: "Gram per liter: gram delt på liter." });
   }]],
   V: { Q: 5, I: 1.6 }
+});
+
+const ALKAN = [["metan", 1], ["etan", 2], ["propan", 3], ["butan", 4], ["pentan", 5], ["heksan", 6], ["heptan", 7], ["oktan", 8]];
+const nedtall = x => String(x).replace(/\d/g, c => "₀₁₂₃₄₅₆₇₈₉"[c]), cf = (n, e = "") => n === 1 ? "C" : "C" + nedtall(n);
+FIG.grupper = () => F.tabell([["Stoffgruppe", "Kjennetegn", "Eksempel"], ["alkaner", "bare enkeltbindinger", "metan"], ["alkener", "dobbeltbinding C=C", "eten"], ["alkoholer", "−OH", "etanol"], ["karboksylsyrer", "−COOH", "etansyre"], ["estere", "−COO−", "duftstoffer"]]);
+FIG.navn = () => F.tabell([["C-atomer", "1", "2", "3", "4", "5", "6"], ["Forstavelse", "met", "et", "prop", "but", "pent", "heks"]]);
+FIG.etanolstrek = () => F.strek("etanol", { type: "full" }); FIG.etansyregr = () => F.strek("etansyre", { type: "full", gruppe: true }); FIG.butanstrek = () => F.strek("butan"); FIG.pentansk = () => F.strek("pentan"); FIG.etenstrek = () => F.strek("eten", { type: "full" }); FIG.metylpr = () => F.strek("metylpropan", { type: "full" }); FIG.butfull = () => F.strek("butan", { type: "full" }); FIG.co2l = () => F.lewis("karbondioksid"); FIG.etylet = () => F.strek("etyletanoat", { type: "strek", gruppe: true });
+FIG.polyeten = () => F.polymer("eten"); FIG.polyvc = () => F.polymer("kloreten", { skjul: "monomer" });
+lag({
+  id: "nfs-organisk", kap: "Bindinger og karbon", navn: "Organiske forbindelser", ikon: "🧬", om: "Kjenn igjen, navngi og forklar organiske stoffer, fra metan til plast og aspirin.",
+  forklar: () => [
+    { t: "Bensin, sukker, aspirin, plast, duften av banan og DNA-et ditt: Alt er bygd rundt **karbon**. Det finnes flere titalls millioner kjente karbonforbindelser, langt flere enn alle andre stoffer til sammen. Hva er det karbon kan, som de andre ikke kan?" },
+    { t: "Karbon lager **fire bindinger**, og binder seg gjerne til seg selv. Da kan det bygge kjeder, greiner og ringer nesten uten ende. Velg metan, eten, etanol, benzen og glukose, og snu dem rundt. Tell bindingene til hvert karbonatom.", f: F.sim("molekyl3d", { mol: "metan", stil: "kule" }) },
+    { t: "**Hydrokarboner** har bare karbon og hydrogen. **Alkaner** har bare enkeltbindinger og følger formelen CₙH₂ₙ₊₂. Forstavelsen teller karbonatomene: met-, et-, prop-, but-, pent-, heks-. Her er propan, C₃H₈.", f: F.strek("propan", { type: "full" }) },
+    { t: "Å tegne alle atomene tar plass. I en **strekformel** er hver ende og hver knekk et karbonatom, og hydrogenene er underforstått. Denne har fire karbonatomer: butan.", f: F.strek("butan") },
+    { t: "**Alkener** har en dobbeltbinding (C=C) og følger CₙH₂ₙ. Dobbeltbindingen kan åpnes og ta imot nye atomer. Slik kobles tusenvis av eten-molekyler til **polyeten**, plasten i poser og flasker.", f: F.polymer("eten") },
+    { t: "En **funksjonell gruppe** er den delen av molekylet som bestemmer hvordan det reagerer. Alkoholer har **−OH** og karboksylsyrer har **−COOH**. Her er etansyre, som gir eddik smaken. Gruppen er farget.", f: F.strek("etansyre", { type: "full", gruppe: true }) },
+    { t: "En syre og en alkohol kan reagere og danne en **ester** og vann. Mange estere lukter frukt. Kroppen lagrer energi på samme måte: Fett er en ester av glyserol og tre fettsyrer. Trykk på delene.", f: F.bilde("forestring", { utforsk: true }) },
+    { t: "**Forbrenning:** Alle hydrokarboner gir CO₂ og vann når de brenner med nok oksygen. Er det for lite oksygen, dannes **karbonmonoksid (CO)**, en gass uten lukt som er dødelig. Derfor skal vi aldri grille inne eller i telt, og CO-varsler er lurt på hytta og i båten.", f: F.steg([["\\text{CH}_4+2\\,\\text{O}_2\\to\\text{CO}_2+2\\,\\text{H}_2\\text{O}", "metan og oksygen blir karbondioksid og vann"]]) },
+    { t: "**Husk:** Karbon har fire bindinger. Alkan: CₙH₂ₙ₊₂. Alken: C=C. Alkohol: −OH. Karboksylsyre: −COOH. Ester: syre + alkohol − vann. Strukturen bestemmer egenskapene, og egenskapene bestemmer hva vi bruker stoffet til.", f: FIG.grupper() }
+  ],
+  Q: `
+1 # Hvor mange bindinger lager et karbonatom? # Fire # To ~ Det er oksygen.|Én ~ Det er hydrogen.|Seks ~ Det er antall protoner. # Karbon har fire ytterelektroner. # Hvor mange elektroner mangler karbon på åtte?
+1 # Hva er et **hydrokarbon**? # Et stoff med bare karbon og hydrogen # Et stoff med karbon og vann|Et stoff som inneholder oksygen|Et stoff som er laget av hydrogen alene # Metan, propan og oktan er eksempler. # Del ordet i to.
+1 # Hvor mange karbonatomer har **propan**? # 3 # 2|4|8 ~ Det er antall hydrogenatomer. # Forstavelsen prop- betyr tre. # met, et, prop, but …
+1 # Hvilken gruppe kjennetegner en alkohol? # −OH # −COOH ~ Det er karboksylsyrer.|C=C ~ Det er alkener.|−H # OH-gruppen gjør at små alkoholer løses i vann. # Tenk på formelen til etanol: C₂H₅OH. # grupper
+1 # Hvilket stoff gir eddik den sure smaken? # Etansyre # Etanol|Metan|Glukose # Etansyre kalles også eddiksyre. # Hvilket av stoffene er en syre?
+1 # Hva heter dette stoffet? # Eten # Etan ~ Da ville det vært en enkeltbinding.|Metan|Etanol # To karbonatomer og en dobbeltbinding. # Endelsen -en betyr dobbeltbinding. # etenstrek
+2 # Hvor mange **karbonatomer** er det i dette molekylet? # 4 # 3 ~ Endene teller også som karbonatomer.|2 ~ Husk endene.|10 ~ Det er antall hydrogenatomer. # To ender og to knekker gir fire. # Tell endene og knekkene. # butanstrek
+2 # Hva dannes når metan brenner med nok oksygen? # Karbondioksid og vann # Karbonmonoksid og hydrogen|Karbon og oksygen|Etanol og vann # CH₄ + 2 O₂ → CO₂ + 2 H₂O # Hvor blir det av C-en og H-ene?
+2 # Hvorfor er karbonmonoksid (CO) så farlig? # Det fester seg til hemoglobinet i stedet for oksygen # Det lukter så sterkt ~ Det lukter ingenting, og det er en del av faren.|Det er etsende for huden|Det er radioaktivt # Kroppen får for lite oksygen uten at vi merker det. Ut i frisk luft og ring 113 ved mistanke. # Hva frakter hemoglobinet?
+2 # Hva er forskjellen på et **mettet** og et **umettet** hydrokarbon? # Det umettede har dobbelt- eller trippelbindinger # Det mettede har vann i seg|Det umettede har færre karbonatomer|Det mettede er alltid flytende # Et mettet molekyl har ikke plass til flere hydrogenatomer. # Kan det ta imot flere hydrogenatomer?
+2 # Hva dannes når en karboksylsyre reagerer med en alkohol? # En ester og vann # Et salt og oksygen|Et alkan og CO₂|En base og hydrogen # Mange estere brukes som duft- og smaksstoffer. # Hva heter stoffene som ofte lukter frukt?
+2 # Hva er **polyeten** laget av? # Mange eten-molekyler koblet sammen # Olje blandet med vann|Ett svært stort metanmolekyl|Eten og klor ~ Klor finnes i PVC. # Poly- betyr mange. # Hva betyr «poly»? # polyeten
+3 # Butan og metylpropan har begge formelen C₄H₁₀. Hva kalles slike stoffer? # Isomerer # Isotoper ~ Det er atomer av samme grunnstoff med ulikt antall nøytroner.|Polymerer|Ioner # Samme atomer, men ulik oppbygning. Derfor er kokepunktene ulike: −1 °C og −12 °C. # Ordet starter likt som isotoper, men handler om molekyler. # metylpr
+3 # Hvorfor løses etanol i vann, mens etan ikke gjør det? # OH-gruppen kan danne hydrogenbindinger # Etanol har flere karbonatomer ~ Begge har to.|Etan er tyngre|Etanol er et salt # Etan har bare C og H og er upolart. # Hva har etanol som etan mangler? # etanolstrek
+3 # Eten kan reagere med hydrogen og bli etan. Hvorfor kan ikke etan ta imot mer hydrogen? # Alle karbonatomene har allerede fire bindinger # Etan er for kaldt|Hydrogen er for lett|Etan inneholder oksygen # Etan er mettet. # Tell bindingene på hvert karbonatom i C₂H₆.
+3 # Hvorfor er plast så holdbart i naturen? # Få organismer kan bryte de lange kjedene # Plast er tyngre enn vann|Plast er laget av metall|Plast inneholder konserverende salt # C–C-bindingene er sterke, og få organismer har enzymer for dem. Sola og bølgene lager mikroplast av det. # Hvem bryter ned døde blader?
+3 # En flaske rødvin som står åpen, blir sur etter en stund. Hva har skjedd? # Etanol er blitt oksidert til etansyre # Etanol er blitt til metan|Vannet er blitt surt av lys|Sukkeret er blitt til salt # Bakterier bruker oksygen fra lufta til reaksjonen. Slik lages også vineddik. # Hvilken syre er det i eddik?
+3 # Hva har stivelse, cellulose og proteiner til felles kjemisk? # De er polymerer av små byggesteiner # De er alkaner|De er laget av glyserol|De inneholder metall # Glukose bygger stivelse og cellulose, og aminosyrer bygger proteiner. # Er de små eller store molekyler?
+4 # Se på strekformelen. Hvor mange **hydrogenatomer** har molekylet? # 12 # 5 ~ Det er antall karbonatomer.|10 ~ Det ville vært et alken.|14 # Fem karbonatomer og bare enkeltbindinger: C₅H₁₂. # Tell karbonatomene, og bruk 2n + 2. # pentansk
+4 # Hvilken monomer lager plasten på tegningen (PVC)? # Kloreten, CH₂=CHCl # Eten, CH₂=CH₂ ~ Da ville det ikke vært klor i plasten.|Kloretan, CH₃−CH₂Cl ~ Uten dobbeltbinding kan den ikke koble seg slik.|Klorgass, Cl₂ # Monomeren har en dobbeltbinding som åpnes når kjeden dannes. # Hvilke atomer finnes i enheten som gjentas? # polyvc
+4 # Alkoholen metanol ligner på etanol, men er svært giftig. Hva viser det? # Små forskjeller i struktur kan ha stor betydning # Alle alkoholer er like|Navnet bestemmer hvor giftig stoffet er|Bare store molekyler er giftige # Kroppen gjør metanol om til metansyre, som skader synsnerven. Ett karbonatom utgjør forskjellen. # Hva er forskjellen på CH₃OH og C₂H₅OH?
+4 # Et stoff inneholder 40,0 % karbon, 6,7 % hydrogen og 53,3 % oksygen. Hvilket stoff kan det være? # Glukose, C₆H₁₂O₆ # Metan, CH₄ ~ Metan har ikke oksygen.|Oktan, C₈H₁₈ ~ Oktan har ikke oksygen.|Karbondioksid, CO₂ ~ CO₂ har ikke hydrogen. # 6 · 12 = 72 av 180 er 40 %. Bare glukose har alle de tre grunnstoffene. # Hvilke stoffer har både C, H og O?
+4 # Legemidlet i aspirin ble først laget ut fra et stoff i pilebark. I dag lages det i fabrikk. Er det en kjemisk forskjell på molekylet fra naturen og det samme molekylet fra fabrikken? # Nei, like molekyler har like egenskaper # Ja, det naturlige er alltid sunnere ~ Mange naturlige stoffer er svært giftige.|Ja, det syntetiske mangler karbon|Nei, men det naturlige virker lenger # Det er strukturen som bestemmer, ikke opphavet. Renhet og dose er noe annet. # Kan et molekyl «huske» hvor det ble laget?
+5 # Du får to fargeløse væsker: heksan og heks-1-en. Bromvann mister fargen bare i den ene. Hvilken, og hvorfor? # Heks-1-en, fordi brom legger seg til dobbeltbindingen # Heksan, fordi den er mettet ~ Det er dobbeltbindingen som reagerer.|Heksan, fordi den har flest hydrogenatomer|Begge, hvis man venter lenge nok i mørket # Testen avslører umettede forbindelser. Læreren gjør den i avtrekk, for brom er giftig. # Hvilket stoff kan ta imot flere atomer?
+5 # En produsent skriver at en krem er «100 % kjemikaliefri». Hva er den mest presise innvendingen? # Alt stoff består av kjemikalier, også vann # Kremen må være radioaktiv|Bare organiske stoffer er kjemikalier|Det er riktig hvis kremen er grønn # «Kjemikalie» betyr bare et kjemisk stoff. Spørsmålet er hvilke stoffer og hvor mye. # Er vann et kjemisk stoff?
+5 # Bioplast av mais og vanlig plast av olje kan begge være polyeten. Hva er riktig? # Molekylene er like, så begge brytes like sakte ned # Bioplasten forsvinner i naturen på noen uker ~ Nedbrytbarhet avhenger av strukturen, ikke av råstoffet.|Bioplasten inneholder ikke karbon|Vanlig plast er sterkere fordi olje er sterkere # Fordelen kan være at karbonet kommer fra planter i stedet for fossil olje. Bruk av jord og vann teller på den andre siden. # Er det råstoffet eller strukturen som avgjør nedbrytingen?`,
+  P: `
+1 # Organisk i kjemien betyr karbonforbindelser # Organisk i kjemien betyr økologisk dyrket
+2 # Endene i en strekformel er karbonatomer # Endene i en strekformel er hydrogenatomer
+2 # CO₂ regnes som en uorganisk forbindelse # Alle stoffer med karbon regnes som organiske
+3 # Isomerer har samme molekylformel # Isomerer har alltid samme kokepunkt
+3 # Fett er estere # Fett er alkaner
+4 # Naturlige stoffer kan være giftige # Naturlige stoffer er alltid tryggere enn kunstige
+5 # Opphavet til et molekyl endrer ikke egenskapene # Vitamin C fra appelsin er et annet molekyl enn vitamin C fra fabrikk`,
+  B: `
+1 # alkan # hydrokarbon med bare enkeltbindinger
+1 # alkohol # organisk stoff med OH-gruppe
+2 # alken # hydrokarbon med en dobbeltbinding
+2 # karboksylsyre # organisk stoff med COOH-gruppe
+2 # polymer # svært langt molekyl av mange like enheter
+3 # monomer # den lille byggesteinen i en polymer
+3 # ester # stoffet som dannes av en syre og en alkohol
+3 # isomerer # stoffer med samme formel, men ulik struktur
+4 # funksjonell gruppe # den delen av molekylet som bestemmer reaksjonene`,
+  K: `
+1 # Sett alkanene etter antall karbonatomer, det minste først. # metan|etan|propan|butan|pentan
+3 # Slik blir råolje til en plastpose. Sett i rekkefølge. # Råolje pumpes opp|Oljen deles i deler ved destillasjon|Store molekyler deles til eten|Eten kobles til polyeten|Plasten formes til en pose
+4 # Sett stoffene etter hvor godt de løses i vann, det **beste** først. # etanol|butan-1-ol|heksan-1-ol|heksan # OH-gruppen trekker mot vann, men en lang karbonkjede trekker mot olje. Etanol blandes helt med vann, og heksan nesten ikke.`,
+  Y: `
+2 # Et alkan med tre karbonatomer heter [propan|etan|butan] og har formelen [C₃H₈|C₃H₆|C₃H₁₀]. Når det brenner med nok oksygen, dannes karbondioksid og [vann|hydrogen|oksygen].
+3 # En ester lages av en [karboksylsyre|base] og en [alkohol|alkan]. Samtidig spaltes det av [vann|oksygen|CO₂].`,
+  S: [{ n: [1, 5], sp: "Hvilken stoffgruppe hører stoffet til?", k: ["Hydrokarbon", "Alkohol", "Karboksylsyre"], hint: "Se på endelsen og på gruppen: bare C og H, −OH eller −COOH?", t: `
+0 # metan, CH₄
+0 # propan, C₃H₈
+0 # eten, C₂H₄
+0 # oktan, C₈H₁₈
+0 # benzen, C₆H₆
+1 # etanol, C₂H₅OH
+1 # metanol, CH₃OH
+1 # propan-2-ol, C₃H₇OH
+1 # glyserol, C₃H₅(OH)₃
+2 # etansyre, CH₃COOH
+2 # metansyre, HCOOH
+2 # butansyre, C₃H₇COOH` },
+    { n: [2, 4], sp: "Organisk eller uorganisk karbonforbindelse?", k: ["Organisk", "Uorganisk"], hint: "Oksider av karbon og karbonater regnes som uorganiske.", t: `
+0 # glukose
+0 # metan
+0 # etansyre
+0 # polyeten
+0 # koffein
+1 # karbondioksid
+1 # karbonmonoksid
+1 # kalsiumkarbonat (kalkstein)
+1 # natriumhydrogenkarbonat (natron)
+1 # diamant # rent karbon, altså et grunnstoff` }],
+  I: [{ b: "forestring", d: `
+1 # syre # karboksylsyren # har gruppen −COOH
+1 # alkohol # alkoholen # har gruppen −OH
+1 # vann # vannet # det lille molekylet som dannes i tillegg
+3 # ester # esterbindingen # binder syren og alkoholen sammen
+3 # av # atomene som spaltes av # blir til et vannmolekyl` },
+    { b: "fett", n: [3, 5], d: `
+3 # glyserol # glyserolet # en alkohol med tre OH-grupper
+3 # ester # esterbindingen # fester fettsyren til glyserolet
+3 # mettet # den mettede fettsyren # har bare enkeltbindinger og er rett
+4 # umettet # den umettede fettsyren # har en knekk i kjeden
+4 # dobbel # dobbeltbindingen # lager knekken i kjeden` }],
+  X: [[2.6, 1, 5, (r, n) => {
+    const a = r.av(ALKAN), i = n === 1 ? r.hel(0, 1) : r.hel(0, 4), H = 2 * a[1] + 2, fm = cf(a[1]) + "H" + nedtall(H);
+    if (i === 0) return { type: "valg", sp: `Hva heter alkanet med formelen **${fm}**?`, svar: stor1(a[0]), feil: r.trekk(ALKAN.filter(x => x !== a).map(x => stor1(x[0])), 3), losning: `${a[1]} karbonatom${a[1] > 1 ? "er" : ""} gir forstavelsen ${a[0].slice(0, -2)}-, og endelsen -an betyr alkan: **${a[0]}**.`, hint: "Tell karbonatomene: met, et, prop, but, pent, heks, hept, okt." };
+    if (i === 1) return { type: "tall", sp: `Hvor mange **hydrogenatomer** har ett molekyl ${a[0]}?`, svar: H, losning: `${stor1(a[0])} har ${a[1]} karbonatom${a[1] > 1 ? "er" : ""}. Alkaner har 2n + 2 hydrogenatomer: 2 · ${a[1]} + 2 = **${H}**.`, hvis: { [2 * a[1]]: "Dette er formelen for alkener. Alkaner har to til." }, hint: "Alkan: CₙH₂ₙ₊₂." };
+    if (i === 2) { const b = r.av(ALKAN.slice(1)), al = r.sjanse(.5), h = al ? 2 * b[1] : 2 * b[1] + 2; return { type: "valg", sp: `Hvilken formel er et **${al ? "alken" : "alkan"}** med ${b[1]} karbonatomer?`, svar: cf(b[1]) + "H" + nedtall(h), feil: [2 * b[1] + 2, 2 * b[1], b[1], 2 * b[1] + 4].filter(x => x !== h).map(x => cf(b[1]) + "H" + nedtall(x)), losning: al ? `Alkener har 2n hydrogenatomer, for dobbeltbindingen tar plassen til to: 2 · ${b[1]} = ${h}.` : `Alkaner har 2n + 2 hydrogenatomer: 2 · ${b[1]} + 2 = ${h}.`, hint: "Alkan: 2n + 2. Alken: 2n." }; }
+    if (i === 3) { const s = r.av([["propan", "Alkan"], ["butan", "Alkan"], ["heksan", "Alkan"], ["metylpropan", "Alkan"], ["eten", "Alken"], ["propen", "Alken"], ["etanol", "Alkohol"], ["propan-1-ol", "Alkohol"], ["propan-2-ol", "Alkohol"], ["glyserol", "Alkohol"], ["etansyre", "Karboksylsyre"], ["propansyre", "Karboksylsyre"], ["butansyre", "Karboksylsyre"], ["etyletanoat", "Ester"], ["metyletanoat", "Ester"]]); return { type: "valg", sp: "Hvilken stoffgruppe hører molekylet til?", fig: F.strek(s[0], { type: n > 3 && s[0] !== "eten" && s[0] !== "propen" ? "strek" : "full" }), svar: s[1], feil: r.trekk(["Alkan", "Alken", "Alkohol", "Karboksylsyre", "Ester"].filter(x => x !== s[1]), 3), losning: `Dette er ${s[0]}. ${{ Alkan: "Bare C og H, og bare enkeltbindinger.", Alken: "Bare C og H, med en dobbeltbinding.", Alkohol: "OH-gruppen viser at det er en alkohol.", Karboksylsyre: "−COOH viser at det er en karboksylsyre.", Ester: "−COO− mellom to karbonkjeder viser at det er en ester." }[s[1]]}`, hint: "Let etter oksygen og dobbeltbindinger." }; }
+    const b = r.av(ALKAN.slice(0, 6)), o = (3 * b[1] + 1) / 2, hva = r.av([["CO₂", b[1]], ["H₂O", b[1] + 1]]); return { type: "tall", sp: `Ett molekyl ${b[0]} (${cf(b[1])}H${nedtall(2 * b[1] + 2)}) brenner fullstendig. Hvor mange molekyler **${hva[0]}** dannes?`, svar: hva[1], losning: hva[0] === "CO₂" ? `Hvert karbonatom ender i ett CO₂-molekyl: **${b[1]}**.` : `${2 * b[1] + 2} hydrogenatomer fordeles med to i hvert vannmolekyl: ${2 * b[1] + 2} : 2 = **${b[1] + 1}**.`, hint: "Atomene blir ikke borte. Tell karbonatomene eller hydrogenatomene." };
+  }], [1.2, 3, 5, r => {
+    const S = r.av([["metan", 1, 4, 0], ["propan", 3, 8, 0], ["butan", 4, 10, 0], ["etanol", 2, 6, 1], ["metanol", 1, 4, 1], ["etansyre", 2, 4, 2], ["glukose", 6, 12, 6], ["oktan", 8, 18, 0], ["koffein", 8, 10, 2, 4], ["glyserol", 3, 8, 3]]), M = S[1] * 12 + S[2] + S[3] * 16 + (S[4] || 0) * 14, f = "C" + (S[1] > 1 ? nedtall(S[1]) : "") + "H" + nedtall(S[2]) + (S[4] ? "N" + nedtall(S[4]) : "") + (S[3] ? "O" + (S[3] > 1 ? nedtall(S[3]) : "") : "");
+    const ledd = `${S[1]} · 12 + ${S[2]} · 1${S[4] ? ` + ${S[4]} · 14` : ""}${S[3] ? ` + ${S[3]} · 16` : ""}`;
+    if (r.sjanse(.55) || S[0] === "glukose") return { type: "tall", sp: `Hva er molekylmassen til **${S[0]}**, ${f}? Bruk C = 12, H = 1${S[4] ? ", N = 14" : ""}${S[3] ? " og O = 16" : ""}.`, svar: M, enhet: "u", losning: `${ledd} = **${M} u**`, hint: "Gang antallet av hvert atom med massen, og legg sammen." };
+    return G(`Hvor mange prosent av massen til **${S[0]}** (${f}) er karbon? Molekylmassen er ${M} u, og C = 12 u.`, S[1] * 12 / M * 100, "%", [`\\frac{${S[1]}\\cdot 12}{${M}}\\cdot 100\\,\\%\\approx ${gs(S[1] * 1200 / M)}\\,\\%`], { t: "Finn massen av karbonet, og del på hele massen.", hint: "Del av helheten, ganger 100 %." });
+  }]],
+  V: { Q: 5, I: 1.6 }
+});
+
+FIG.lager = () => F.tabell([["Lager", "Karbon (mrd. tonn)"], ["dyphavet og overflatevannet", "ca. 38 000"], ["jordsmonn og permafrost", "ca. 3000"], ["lufta", "ca. 880"], ["levende planter", "ca. 450"]]);
+FIG.budsjett = () => F.tabell([["Milliarder tonn karbon per år", "2014–2023"], ["utslipp fra fossilt", "9,7"], ["utslipp fra avskoging", "1,1"], ["tatt opp av havet", "2,9"], ["tatt opp på land", "3,2"], ["økning i lufta", "5,2"]]);
+FIG.karbonformer = () => F.tabell([["Form", "Oppbygning", "Brukes til"], ["diamant", "hvert atom har fire naboer", "boring, skjæring, smykker"], ["grafitt", "lag med seksringer", "blyanter, batterier, smøring"], ["grafen", "ett enkelt lag", "ny elektronikk, forskning"]]);
+FIG.uorg = () => F.tabell([["Stoff", "Formel", "Hvor vi møter det"], ["karbondioksid", "CO₂", "pust, brus, lufta"], ["karbonmonoksid", "CO", "dårlig forbrenning"], ["kalsium- karbonat", "CaCO₃", "kalkstein, skjell"], ["natron", "NaHCO₃", "baksten"]]);
+lag({
+  id: "nfs-karbon", kap: "Bindinger og karbon", navn: "Karbon og livet på jorda", ikon: "♻️", om: "Følg karbonet gjennom organiske og uorganiske stoffer, og se hvorfor alt liv trenger det.",
+  forklar: () => [
+    { t: "Et karbonatom i hånda di kan ha vært i en dinosaur, i et kalkskjell på havets bunn og i pusten til en nabo. Atomene blir ikke brukt opp. De bytter bare plass, fra **uorganiske** stoffer som CO₂ til **organiske** stoffer som sukker, og tilbake." },
+    { t: "**Fotosyntesen** er inngangen til livet. Planter og alger tar uorganisk CO₂ og bygger det inn i glukose. Energien kommer fra lyset.", f: F.steg([["6\\,\\text{CO}_2+6\\,\\text{H}_2\\text{O}\\to\\text{C}_6\\text{H}_{12}\\text{O}_6+6\\,\\text{O}_2", "fotosyntese: energi fra lys lagres"], ["\\text{C}_6\\text{H}_{12}\\text{O}_6+6\\,\\text{O}_2\\to 6\\,\\text{CO}_2+6\\,\\text{H}_2\\text{O}", "celleånding: energien frigjøres"]]) },
+    { t: "Sammen danner prosessene et **kretsløp**. Trykk på pilene, og finn hvilke som tar CO₂ **ut** av lufta, og hvilke som slipper det **inn**.", f: F.bilde("karbonkretslop", { utforsk: true }) },
+    { t: "Karbonet ligger i **lagre**, og de er svært ulike i størrelse. Havet har over 40 ganger så mye som lufta. Derfor kan små endringer i de store lagrene bety mye for lufta.", f: FIG.lager() },
+    { t: "I naturen er strømmene inn og ut av lufta nesten like store. Når vi brenner kull, olje og gass, henter vi opp karbon som har ligget lagret i millioner av år. Havet og landjorda tar opp litt over halvparten. **Resten blir i lufta.** (Global Carbon Budget 2024)", f: FIG.budsjett() },
+    { t: "**Uorganiske karbonforbindelser** er viktige også. CO₂ gir bobler og brukes i brannslukking. Kalkstein blir til sement. Natron får kaken til å heve, fordi **karbonat reagerer med syre og gir CO₂**. Prøv selv: en teskje natron og litt eddik i et glass i vasken.", f: FIG.uorg() },
+    { t: "**Rent karbon** finnes i flere former. Atomene er like, men bindingene er ulike. Det er nok til å gjøre forskjellen på det hardeste stoffet i naturen og et stoff som smitter av på papir.", f: FIG.karbonformer() },
+    { t: "**Hvorfor nettopp karbon i alt liv?** Det lager fire sterke bindinger, bygger store og varierte molekyler, og binder seg til H, O, N, S og P. Slik får vi karbohydrater, fett, proteiner og DNA. Og som CO₂ er det en gass, som lett når fram til hvert eneste blad." },
+    { t: "**Husk:** Fotosyntese gjør uorganisk karbon organisk. Celleånding, nedbryting og forbrenning gjør det motsatte. Karbonat + syre gir CO₂. Fossilt karbon har vært ute av kretsløpet lenge, og derfor øker mengden i lufta når vi brenner det." }
+  ],
+  Q: `
+1 # Hvilken prosess gjør CO₂ om til sukker? # Fotosyntese # Celleånding ~ Den gjør det motsatte.|Forbrenning|Fordamping # Planter, alger og noen bakterier gjør det med energi fra lys. # Hvem lever av lys?
+1 # Hvilke av disse stoffene er **uorganiske**? Velg to. # Karbondioksid|Kalkstein # Glukose|Metan # Oksider av karbon og karbonater regnes som uorganiske. # Hvilke av stoffene mangler C–H-bindinger?
+1 # Hva skjer når du blander natron og eddik? # Det bobler av CO₂ # Det blir oksygen|Det begynner å brenne|Det blir til salt og sand # Et karbonat og en syre gir et salt, vann og CO₂. # Hvilken gass får kaken til å heve?
+1 # Hvilket lager inneholder mest karbon av disse? # Havet # Lufta|Trærne|Alle mennesker # Havet har omtrent 38 000 milliarder tonn, mest som hydrogenkarbonat. # Se på tabellen. # lager
+1 # Hva er kull, olje og gass laget av? # Rester av planter og alger # Smeltet stein|Gammelt vulkansk støv|Dinosaurer alene ~ Dinosaurene utgjorde svært lite. Det meste av oljen er fra alger og plankton. # Energien i dem kom en gang fra sola. # Hva har fotosyntese?
+2 # Hva skjer med karbonet i et tre som råtner? # Det blir til CO₂ når nedbrytere puster # Det blir liggende i jorda for alltid|Det blir til oksygen|Det forsvinner fra jorda # Sopp og bakterier bruker sukkeret i treet i celleåndingen. Er det lite oksygen, som i myr, blir mye liggende. # Hvem spiser det døde treet?
+2 # Hvorfor gir ikke det at du puster ut CO₂, noen økning i lufta over tid? # Planter tok det nylig ut av lufta # Vi puster ut for lite til at det kan måles ~ Det er ganske mye til sammen, men det er en del av kretsløpet.|CO₂ fra mennesker er en annen gass enn fra biler|Vi puster det inn igjen med en gang # Det er et raskt kretsløp. Fossilt karbon har derimot vært lagret i millioner av år. # Hvor kommer karbonet i maten fra?
+2 # Hvor blir det av CO₂-en fra fossil energi? # Omtrent halvparten blir i lufta # Alt blir liggende i lufta for alltid|Alt tas opp av trærne i løpet av året|Den forsvinner ut i verdensrommet ~ Tyngdekraften holder på gassen. # Se på tallene: 5,2 av 10,8 milliarder tonn per år. # Se på tabellen. # budsjett
+2 # Hvorfor er diamant hardt og grafitt mykt, når begge er rent karbon? # Atomene er bundet på ulike måter # Diamant har også atomer av metall|Grafitt inneholder litt vann og luft|Diamant er kaldere enn grafitten # I grafitt er det svake krefter mellom lagene, så de glir. I diamant er alt bundet i tre dimensjoner. # Hva kan være ulikt når atomene er like? # karbonformer
+2 # Hva heter reaksjonen når metan fra gassbluss brenner blått? # Fullstendig forbrenning # Ufullstendig forbrenning ~ Da er flammen gul og sotete.|Fotosyntese|Nøytralisering # Med nok oksygen dannes bare CO₂ og vann. # Er det sot i en blå flamme?
+3 # Er det riktig at å brenne ved ikke påvirker klimaet, siden CO₂ er en del av kretsløpet? # Bare hvis like mye skog vokser opp igjen # Ja, for ved inneholder nesten ikke noe karbon|Nei, for CO₂ fra ved er mer skadelig enn annen CO₂|Ja, alltid, uansett hvor mye vi hogger # CO₂ frigjøres med en gang, mens et nytt tre bruker mange tiår på å ta det opp. Hvor raskt dette skal regnes, diskuterer forskerne. # Hvor lang tid bruker et tre på å vokse?
+3 # Hvorfor er permafrosten i nord viktig i regnskapet for karbon? # Den lagrer mye gammelt plantemateriale # Den lager ny CO₂ av isen når det er kaldt|Den inneholder flytende karbon under trykk|Den stopper fotosyntesen på hele jorda # Nedbrytere kommer i gang når det blir varmere, og gir CO₂ og metan. Det kan forsterke oppvarmingen. # Hva skjer med mat i fryseren når strømmen går?
+3 # Havet tar opp mer CO₂ når det er mer av det i lufta. Hva er en ulempe med det? # Havet blir surere # Havet blir tommere for vann|Havet begynner å bruse|Fisken får for mye oksygen # CO₂ og vann gir karbonsyre. Da blir det vanskeligere for skjell og koraller å bygge kalk. Siden 1700-tallet har pH i overflaten falt med omtrent 0,1. # Hva skjer med pH når CO₂ løses i vann?
+3 # Hvorfor slipper produksjon av sement ut CO₂, selv om ovnen skulle gå på ren strøm? # Kalksteinen selv spaltes og gir CO₂ # Sement inneholder olje|Strøm er laget av CO₂|Sanden brenner # CaCO₃ → CaO + CO₂. Derfor er karbonfangst særlig aktuelt i sementfabrikker. # Hva er formelen til kalkstein?
+3 # Kan silisium brukes i stedet for karbon i levende celler? Hva er det sterkeste argumentet **mot**? # Silisiumdioksid er sand, ikke en gass # Silisium finnes nesten ikke på jorda ~ Det er det nest vanligste grunnstoffet i jordskorpa.|Silisium lager bare én binding ~ Det lager fire, som karbon.|Silisium er radioaktivt # Lange silisiumkjeder er også mindre stabile i vann og oksygen enn karbonkjeder. # Hvilket stoff får vi når silisium reagerer med oksygen?
+4 # Bruk tallene i tabellen. Utslippene er 10,8 og opptaket 6,1 milliarder tonn. Hva er riktig? # Tallene stemmer innenfor usikkerheten # Tallene er feil, siden 10,8 − 6,1 ikke er nøyaktig 5,2 ~ 4,7 mot 5,2: Hvert tall har en usikkerhet på noen tideler, særlig opptaket på land.|Lufta mister karbon|Havet slipper ut mer enn det tar opp # Avviket er 0,5, og usikkerheten på opptaket på land er alene omtrent 0,9. # Husk at alle tallene er målt med usikkerhet. # budsjett
+4 # CO₂ i lufta har økt mens oksygenet har minket litt. Hvorfor er det et viktig spor? # Forbrenning bruker opp oksygen # Det viser at trærne har sluttet å vokse|Det passer med at vulkaner er årsaken ~ Vulkaner slipper ut CO₂ uten å bruke oksygen.|Det viser at vi snart går tom for oksygen ~ Nedgangen er svært liten i forhold til de 21 prosentene. # Sammen med isotopene i CO₂ viser det at økningen kommer fra fossilt brensel. # Hva bruker en flamme fra lufta?
+4 # Kurven for CO₂ i lufta går opp og ned hvert år, samtidig som den stiger. Hva er årsaken til svingningene? # Plantene i nord vokser mest om sommeren # Målingene er unøyaktige om vinteren|Mennesker og dyr puster mye mer om vinteren|Havet fryser og tiner i hele verden samtidig # Det er mest land på den nordlige halvkule. Sommeren der trekker CO₂ ut av lufta. # Når er fotosyntesen størst i nord?
+4 # Myrer dekker bare tre prosent av landjorda, men lagrer mer karbon enn all skog til sammen. Hvorfor er det så mye i myra? # Lite oksygen gir svært langsom nedbryting # Myrplanter har mye mer fotosyntese enn trær|Myr er laget av kull fra gamle bål|Myrvann inneholder mye oppløst sukker # Når myra dreneres, kommer oksygenet til, og karbonet slippes ut. # Hva trenger nedbryterne for å puste?
+5 # Emma vil måle CO₂-en fra natron og eddik ved å veie glasset før og etter. Massen minker. Hvilken feilkilde er størst? # Væske som spruter ut av glasset # At CO₂ ikke har masse ~ Gass har masse. Det er jo den hun måler.|At natron er hvitt|At eddik lukter # Dråper som spruter, regnes feilaktig som gass. Et høyt glass og litt eddik om gangen hjelper. # Hva annet enn gass kan forlate glasset?
+5 # Et selskap selger «karbonnøytrale» flyreiser ved å plante trær. Hvilket spørsmål er viktigst å stille? # Blir skogen stående lenge nok? # Hvilken type drivstoff bruker bussen til flyplassen?|Er trærne plantet i rette rader?|Har selskapet mange følgere på nett? # Man bør også spørre om skogen ville vokst uansett. Utslippet er sikkert og skjer nå. Opptaket tar tiår, og kan bli borte i en brann eller ved hogst. # Når skjer utslippet, og når skjer opptaket?
+5 # Hva er en god grunn til å skille mellom det **raske** og det **langsomme** karbonkretsløpet? # Fossilt karbon lagres svært sakte igjen # De inneholder to ulike slags karbonatomer|Det raske kretsløpet finnes bare i havet|Det langsomme er en idé uten målinger bak # Fotosyntese og ånding tar dager til tiår. Å danne ny olje og kalkstein tar millioner av år. # Hvor lang tid tar det å danne olje?`,
+  P: `
+1 # Karbonatomer blir ikke brukt opp # Karbonatomer forsvinner når noe brenner
+2 # Planter driver også celleånding # Planter har fotosyntese i stedet for celleånding
+2 # Trær får det meste av karbonet sitt fra lufta # Trær får det meste av karbonet sitt fra jorda
+3 # Vulkaner slipper ut mye mindre CO₂ enn mennesker # Vulkaner slipper ut mer CO₂ enn mennesker
+4 # Halvparten av utslippene tas opp av hav og land # Alle utslippene blir liggende i lufta
+5 # Et karbonlager er bare nyttig så lenge det varer # Å plante et tre fjerner et utslipp med en gang`,
+  B: `
+1 # fotosyntese # planter lager sukker av CO₂ og vann med lys
+1 # celleånding # celler frigjør energi fra sukker, og gir fra seg CO₂
+2 # karbonlager # et sted der karbon blir liggende over tid
+2 # fossilt brensel # kull, olje og gass av gammelt organisk materiale
+3 # karbonat # et salt med ionet CO₃²⁻
+3 # permafrost # jord som har vært frossen i minst to år
+4 # karbonfangst # å skille ut CO₂ fra en gass og lagre den
+4 # havforsuring # at pH i havet synker når det tar opp CO₂`,
+  K: `
+2 # Følg et karbonatom fra lufta til lufta igjen. # CO₂ i lufta|Glukose i et gressblad|Protein i en ku|Melk i frokosten din|CO₂ i pusten din
+3 # Slik ble det olje i Nordsjøen. Sett i rekkefølge. # Alger binder karbon i havoverflaten|Døde alger synker til bunnen uten oksygen|Lag av slam legger seg over|Trykk og varme gjør restene til olje|Oljen samler seg under tett berg
+4 # Sett lagrene etter størrelse, det **største** først. # havet|jordsmonn og permafrost|lufta|levende planter`,
+  Y: `
+2 # I fotosyntesen blir [uorganisk|organisk] karbon til [organisk|uorganisk] karbon. Energien kommer fra [lys|varme fra jorda|vann].
+3 # Når karbonat reagerer med syre, dannes gassen [CO₂|O₂|H₂]. Derfor blir kalkstein sakte løst opp av [surt|basisk|saltfritt] vann.`,
+  S: [{ n: [1, 4], sp: "Tar prosessen CO₂ ut av lufta, eller slipper den det ut?", k: ["Tar CO₂ ut", "Slipper CO₂ ut"], hint: "Bygges det organisk stoff, eller brytes det ned?", t: `
+0 # alger som vokser i havet
+0 # en skog som vokser til
+0 # gress om våren
+0 # CO₂ som løses i kaldt havvann
+1 # en bil som kjører på bensin
+1 # sopp som bryter ned løv
+1 # en hest som puster
+1 # et bål
+1 # produksjon av sement
+1 # myr som dreneres` },
+    { n: [3, 5], sp: "Hører dette til det raske eller det langsomme karbonkretsløpet?", k: ["Raskt (dager til tiår)", "Langsomt (millioner av år)"], hint: "Hvor lenge blir karbonatomet liggende?", t: `
+0 # gress som blir spist av en sau
+0 # løv som råtner
+0 # du puster ut
+0 # et tre som vokser
+1 # olje som dannes under havbunnen
+1 # kalkstein som dannes av skjell
+1 # fjell som forvitrer
+1 # kull som dannes av sumpskog` }],
+  I: [{ b: "karbonkretslop", d: `
+1 # foto # fotosyntesen # tar CO₂ ut av lufta og bygger sukker
+1 # brenn # forbrenningen # slipper gammelt karbon ut i lufta
+2 # ande # celleåndingen # dyr og planter gir fra seg CO₂
+2 # ned # nedbrytingen # sopp og bakterier lever av døde rester
+2 # hav # havet # tar opp og gir fra seg CO₂
+3 # lag # lagringen under jorda # blir til kull, olje og gass over millioner av år
+3 # opp # utvinningen # karbon hentes opp fra gamle lagre` }],
+  X: [[2.4, 2, 5, (r, n) => {
+    const i = n < 3 ? r.hel(0, 1) : r.hel(0, 3);
+    if (i === 0) { const c = r.av([6, 12, 24, 30, 36, 60, 120, 150]); return G(`${c} g karbon brenner fullstendig. Hvor mange gram CO₂ dannes? Ett karbonatom veier 12 u, og ett CO₂-molekyl veier 44 u.`, c * 44 / 12, "g", [["\\frac{44}{12}\\approx 3,67", "så mye tyngre er CO₂ enn karbonet i det"], `m=${c}\\,\\text{g}\\cdot\\frac{44}{12}=${gs(c * 44 / 12)}\\,\\text{g}`], { t: "Hvor mye tyngre er CO₂ enn karbon alene?", feil: [[c * 12 / 44, "Feil vei: CO₂ veier mer enn karbonet, for oksygenet kommer i tillegg."], [c, "Husk oksygenet fra lufta, som også veier."]], etter: "Massen som er kommet til, er oksygen fra lufta.", hint: "Gang med 44 og del på 12." }); }
+    if (i === 1) { const L = r.av([5, 8, 12, 15, 20, 35, 40, 50]); return G(`Når 1 liter bensin brenner, dannes omtrent 2,3 kg CO₂. Hvor mye CO₂ gir ${L} liter?`, 2.3 * L, "kg", [`m=2,3\\,\\text{kg/L}\\cdot ${L}\\,\\text{L}\\approx ${gs(2.3 * L)}\\,\\text{kg}`], { t: "Gang antall liter med 2,3 kg.", etter: "CO₂-en veier mer enn bensinen, fordi oksygenet hentes fra lufta.", hint: "2,3 kg for hver liter." }); }
+    if (i === 2) { const u = r.av([[9.7, 1.1, 5.2, "2014–2023"], [7.8, 1.4, 4.0, "2000–2009"], [6.4, 1.6, 3.2, "1990–1999"]]); return G(`I årene ${u[3]} slapp verden i snitt ut ${tall(u[0])} milliarder tonn karbon per år fra fossilt og ${tall(u[1])} fra avskoging. ${tall(u[2])} milliarder tonn ble i lufta. Hvor mange prosent av utslippene ble i lufta?`, u[2] / (u[0] + u[1]) * 100, "%", [`${tall(u[0])}+${tall(u[1])}=${tall(rund(u[0] + u[1], 1))}`, `\\frac{${tall(u[2])}}{${tall(rund(u[0] + u[1], 1))}}\\cdot 100\\,\\%\\approx ${gs(u[2] / (u[0] + u[1]) * 100)}\\,\\%`], { t: "Finn de samlede utslippene først.", feil: [[u[2] / u[0] * 100, "Husk å ta med avskogingen i de samlede utslippene."]], etter: "Resten ble tatt opp av havet og landjorda.", hint: "Del økningen på summen av utslippene." }); }
+    const m = r.av([50, 80, 100, 200, 250, 400, 500]); return G(`Kalkstein spaltes når den varmes opp: CaCO₃ → CaO + CO₂. Hvor mange kilo CO₂ gir ${m} kg ren kalkstein? CaCO₃ veier 100 u, og CO₂ veier 44 u.`, m * .44, "kg", [`m=${m}\\,\\text{kg}\\cdot\\frac{44}{100}=${gs(m * .44)}\\,\\text{kg}`], { t: "44 av 100 deler av massen blir til CO₂.", hint: "Hvor stor del av massen er CO₂?" });
+  }]],
+  V: { Q: 5, I: 1.6 }
+});
+
+/* ============================== MAT, HELSE OG MILJØ ============================== */
+FIG.ddt = () => F.tabell([["Ledd", "DDT (mg/kg)"], ["vann", "0,00005"], ["plankton", "0,04"], ["små fisk", "0,5"], ["stor fisk", "2"], ["fiskeørn", "25"]]);
+FIG.pcbgraf = () => { const p = [[1990, 100], [1994, 82], [1998, 61], [2002, 48], [2006, 41], [2010, 33], [2014, 29], [2018, 25]]; return F.graf({ x: [1988, 2020], y: [0, 120], steg: 4, stegY: 20, h: 240, xnavn: "år", ynavn: "prosent av nivået i 1990", punkt: p.map(([x, y]) => ({ x, y, farge: "rod", d: 0 })), linje: p.slice(1).map((q, i) => ({ x1: p[i][0], y1: p[i][1], x2: q[0], y2: q[1], farge: "bla" })) }); };
+FIG.gifter = () => F.tabell([["Stoff", "Kilde", "Status"], ["PCB", "gamle bygninger", "forbudt fra 1980"], ["kvikksølv", "kull, industri", "global avtale"], ["PFAS", "turtøy, brannskum", "noen er forbudt"], ["bly", "gammel bensin", "sterkt begrenset"]]);
+FIG.gjedde = () => F.tabell([["Lengde på gjedda", "Kvikksølv (mg/kg)"], ["30 cm", "0,18"], ["45 cm", "0,31"], ["60 cm", "0,52"], ["75 cm", "0,80"], ["90 cm", "1,20"]]);
+lag({
+  id: "nfs-miljogifter", kap: "Mat, helse og miljø", navn: "Miljøgifter i næringskjeden", ikon: "🐻‍❄️", om: "Forklar hvorfor noen stoffer hoper seg opp, og vurder tiltakene mot dem.",
+  forklar: () => [
+    { t: "Isbjørnen på Svalbard har aldri vært i nærheten av en fabrikk. Likevel finner forskere stoffer fra fabrikker i blodet dens. Hvordan kom de dit, og hvorfor er det **mest** av dem nettopp i toppen av næringskjeden?" },
+    { t: "En **miljøgift** har tre kjennetegn: Den er **giftig**, den **brytes sakte ned**, og den **hoper seg opp** i levende organismer. Mange er **fettløselige**, så de lagres i fettet i stedet for å skylles ut med urinen. Noen fester seg til proteiner, som metylkvikksølv og PFAS." },
+    { t: "**Bioakkumulering** skjer i ett dyr: Det får i seg stoffet raskere enn det blir kvitt det, så mengden øker med alderen. **Biomagnifisering** skjer oppover i kjeden: Hver torsk spiser mange lodder, og beholder giften fra dem alle. Trykk på dyrene.", f: F.bilde("miljogift", { utforsk: true }) },
+    { t: "Et kjent datasett fra 1960-årene viser det tydelig. Fra vann til fiskeørn øker konsentrasjonen av sprøytemiddelet **DDT** rundt 500 000 ganger. Eggeskallene ble tynne, og ungene døde.", f: FIG.ddt() },
+    { t: "Hvorfor øker den? Omtrent 90 % av energien i maten går tapt i hvert ledd som varme og bevegelse, men giften følger **ikke** med ut. Mindre biomasse deler på den samme mengden gift.", f: F.steg([["\\frac{\\text{mg/kg i rovdyret}}{\\text{mg/kg i byttet}}", "hvor mange ganger høyere konsentrasjonen er"], ["\\frac{25}{2}=12,5", "fra stor fisk til fiskeørn"]]) },
+    { t: "Her er noen av stoffene. Vind og havstrømmer frakter dem over hele kloden, og kulda i Arktis får dem til å falle ned der. Derfor må løsningene være **internasjonale**.", f: FIG.gifter() },
+    { t: "**Virker tiltakene?** Ja, men sakte. Stockholmkonvensjonen (fra 2004) forbyr eller begrenser stoffer som PCB og DDT. Målinger i Arktis viser at nivåene av de gamle stoffene går ned. Samtidig dukker nye stoffer opp. Grafen er laget for oppgaven, men følger dette mønsteret.", f: FIG.pcbgraf() },
+    { t: "**Hva med maten?** Fisk er sunt, og helsemyndighetene anbefaler å spise mer av den. Noen råd gjelder likevel: Gravide, ammende og barn under fem år bør **ikke** spise ferskvannsfisk som er fisket selv. Andre bør unngå stor gjedde, stor abbor og stor ørret og røye. Mattilsynet har oppdaterte råd." },
+    { t: "**Husk:** Giftig + brytes sakte ned + hoper seg opp = miljøgift. Høyere i kjeden og høyere alder gir mer. Tiltak virker best ved **kilden**: forbud, rensing, bedre stoffer, og at farlig avfall leveres riktig." }
+  ],
+  Q: `
+1 # Hvilke tre egenskaper har en miljøgift? # Giftig, brytes sakte ned og hoper seg opp # Sur, rød og tung|Naturlig, kortlivet og vannløselig|Radioaktiv, varm og lysende # Alle tre må til for at stoffet skal bli et problem i hele næringskjeden. # Hvorfor blir den værende i dyrene?
+1 # Hvem i næringskjeden får vanligvis høyest konsentrasjon? # Rovdyret på toppen # Planteplanktonet|De små fiskene|Alle får like mye # Giften samles opp fra alt det har spist. # Hvem spiser flest ledd med gift?
+1 # Hvor lagres fettløselige miljøgifter i kroppen til et dyr? # I fettvevet # I skjelettet alene|I pelsen|I urinen ~ Vannløselige stoffer skilles ut der. # Derfor er spekk og lever ofte mest utsatt. # Hva betyr fettløselig?
+1 # Hvor skal et gammelt batteri kastes? # I en beholder for batterier # I restavfallet|I matavfallet|I naturen # Batterier kan inneholde kvikksølv, kadmium eller bly, og litiumbatterier kan ta fyr. Alle butikker som selger dem, må ta dem imot. # Butikkene som selger dem, må ta dem imot.
+1 # Hva heter det når konsentrasjonen øker fra ledd til ledd i næringskjeden? # Biomagnifisering # Fotosyntese|Fordamping|Fisjon # Ordet betyr omtrent «forstørrelse i det levende». # Magnify betyr å forstørre på engelsk.
+2 # Hvorfor hoper DDT seg opp, mens vitamin C ikke gjør det? # DDT er fettløselig og brytes sakte ned # DDT er tyngre enn vitamin C|Vitamin C er farlig, så kroppen kaster det|DDT er et vitamin # Overskudd av vannløselige stoffer skilles ut gjennom nyrene i løpet av kort tid. # Hva løses i fett, og hva løses i vann?
+2 # Hvorfor inneholder en gammel gjedde mer kvikksølv enn en ung? # Den har spist byttedyr i flere år # Kvikksølv dannes av seg selv i gamle fisker|Unge gjedder svømmer fra kvikksølvet|Gamle gjedder drikker mye mer vann # Dette er bioakkumulering. Stoffet tas opp raskere enn det skilles ut. # Hva skjer år etter år? # gjedde
+2 # Hvordan kommer miljøgifter til Arktis, der det nesten ikke er industri? # Med vind og havstrømmer # De dannes av seg selv i isen|Isbjørner lager dem i kroppen|De faller ned fra verdensrommet # Stoffene fordamper der det er varmt, og kondenserer der det er kaldt. # Hvordan flytter lufta seg?
+2 # Hvilket råd gir Mattilsynet til gravide om **selvfanget** ferskvannsfisk? # Ikke spise den # Spise den hver dag|Bare spise den rå|Spise bare de største # Kvikksølv kan skade hjernen til fosteret. Annen fisk er fortsatt sunn mat for gravide. # Hvem er mest sårbar for kvikksølv?
+2 # Hva står PFAS for? # Stoffer med karbon og fluor # Et sprøytemiddel fra 1940-årene ~ Det er DDT.|En type plastpose som løses i vann|Et grunnstoff i samme gruppe som klor # C–F-bindingen er svært sterk, så stoffene brytes nesten ikke ned. De kalles ofte «evighetskjemikalier». # Hva er spesielt med bindingen mellom karbon og fluor?
+3 # Hvorfor øker konsentrasjonen av gift oppover, når **biomassen** minker? # Giften blir igjen når energien brukes opp # Store dyr lager mer gift|Giften formerer seg|Små dyr skiller ut alt til vannet # Et rovdyr må spise mange ganger sin egen vekt. Maten forbrennes, men stoffet blir værende. # Hva skjer med energien, og hva skjer med giften?
+3 # Metylkvikksølv lagres i muskler, ikke i fett. Hva betyr det for råd om fisk? # Å skjære bort fettet hjelper ikke # Bare feit fisk kan inneholde kvikksølv|Det hjelper å koke fisken lenge ~ Kvikksølv er et grunnstoff og brytes ikke ned av varme.|Mager fisk er trygg uansett størrelse # Derfor er rådet knyttet til art og størrelse på fisken. # Hvor i fisken sitter det?
+3 # DDT reddet mange liv ved å drepe malariamygg, men skadet fuglene. Hva viser saken? # Stoffer kan ha både nytte og skade # Alle sprøytemidler er helt ufarlige|Forskerne løy om malaria|Fugler kan ikke leve sammen med mygg # Stockholmkonvensjonen tillater fortsatt begrenset bruk mot malariamygg der det ikke finnes gode alternativer. # Kan noe være bra for ett formål og dårlig for et annet?
+3 # Hvorfor er det mer effektivt å stoppe en miljøgift **ved kilden** enn å rense naturen etterpå? # Spredte stoffer er svært vanskelige å samle # Naturen renser seg alltid selv i løpet av uker|Det er forbudt å rense naturen for miljøgifter|Kilden ligger alltid i et annet land # Lave konsentrasjoner i enorme mengder vann og jord er svært kostbart å rense. # Hva er enklest: å skru av krana eller tørke opp?
+3 # Et nytt stoff erstatter en forbudt miljøgift. Det ligner mye på det gamle. Hva er risikoen? # At det nye stoffet har de samme skadelige egenskapene # At det nye stoffet er billigere|At det gamle stoffet kommer tilbake av seg selv|At fabrikken må bygges større # Det har skjedd flere ganger, blant annet med PFAS. Derfor vil EU vurdere hele grupper av stoffer samlet. # Hva betyr det at strukturen er nesten lik?
+4 # Hvilken forklaring passer best til at grafen synker raskt først og deretter saktere? # Gamle rester finnes fortsatt i miljøet # Dyrene er blitt vant til giften med årene|Målingene ble mye dårligere etter 2000|Stoffet ble først forbudt i 2018 # Rester i jord, sedimenter og gamle bygninger lekker ut i lang tid. # Forsvinner et stabilt stoff med en gang det blir forbudt? # pcbgraf
+4 # I tabellen øker kvikksølvet med lengden på gjedda. Kan vi si at lengden **forårsaker** kvikksølv? # Nei, lange gjedder er eldre og spiser større fisk # Ja, det er en tydelig sammenheng ~ En sammenheng er ikke alltid en årsak.|Ja, lange fisker suger opp mer vann|Nei, det finnes ingen sammenheng # Lengden er et tegn på alder og plass i kjeden. Det er de som er årsakene. # Hva annet er ulikt mellom korte og lange gjedder? # gjedde
+4 # En fjord har mye miljøgifter i bunnslammet. Forslaget er å dekke bunnen med ren sand. Hva er et godt argument **mot** å mudre det opp i stedet? # Mudring kan virvle opp giften og spre den # Sand er penere|Giften forsvinner i lys|Mudring er ulovlig # Begge metoder brukes, og de har ulike ulemper. Tildekking krever at laget ligger i ro. # Hva skjer når du rører i slam?
+4 # Grensen for fire PFAS i drikkevann er 4 ng/L i Norge (fra 2026). Hva betyr 4 ng/L? # 4 milliarddels gram i hver liter # 4 tusendels gram i hver liter ~ Det er milligram.|4 gram i hver liter|4 molekyler i hver liter # 1 ng = 0,000 000 001 g. Så lave grenser krever svært følsomme målemetoder. # Hva betyr forstavelsen nano?
+4 # Hvorfor kan to tilsynelatende like laks ha svært ulikt innhold av miljøgifter? # De har spist ulik mat og levd på ulike steder # Den ene er feil målt, alltid|Miljøgifter fordeler seg tilfeldig uten årsak|Fargen avgjør # Oppdrettslaks får for eksempel mye planter i fôret, og har ofte lavere innhold av noen miljøgifter enn vill laks. # Hvor kommer giften fra?
+5 # Forskere vil teste om miljøgifter gjør at fugler legger tynnere egg. Hvorfor er museumssamlinger med gamle egg nyttige? # De viser hvordan skallene var før stoffet ble tatt i bruk # Gamle egg inneholder mer gift|Egg blir alltid tynnere av å ligge|Det er forbudt å måle nye egg # Slik oppdaget forskere i 1960-årene at skallene ble tynnere etter at DDT kom. Det er en sammenligning med en kontroll i tid. # Hva kan du sammenligne med?
+5 # En artikkel har overskriften «Miljøgift funnet i norsk drikkevann!». Hva er det første du bør finne ut? # Hvor stor konsentrasjonen er # Hvor mange som har delt artikkelen|Hvilken kommune som har mest vann|Om journalisten har opplevd det selv # Moderne metoder finner nesten hva som helst i svært små mengder. Dosen avgjør. # Er «funnet» det samme som «farlig»?
+5 # Hvilket argument brukes **for** å forby alle PFAS i EU samlet, og hvilket brukes **mot**? # For: de er svært stabile. Mot: noen trengs i medisinsk utstyr # For: de er giftige for planter bare. Mot: ingen bruker dem|For: de er nye. Mot: de er gamle|For: de er dyre. Mot: de er billige # Fakta om stabiliteten er godt kjent. Hvor strengt forbudet skal være, er et politisk valg der ulike hensyn veies. # Finnes det bruk som er vanskelig å erstatte?`,
+  P: `
+1 # Miljøgifter kan reise langt med vind og hav # Miljøgifter finnes bare der de ble sluppet ut
+2 # Eldre dyr har ofte mer miljøgift enn unge # Unge dyr har ofte mest miljøgift
+2 # Fisk er sunt, men stor ferskvannsfisk bør noen unngå # All fisk er farlig å spise på grunn av miljøgifter
+3 # Kvikksølv brytes ikke ned når fisken stekes # Steking fjerner kvikksølvet i fisken
+4 # Nivåene av gamle, forbudte miljøgifter har gått ned i Arktis # Forbud mot miljøgifter har aldri hatt effekt
+5 # At et stoff kan måles, betyr ikke at det gjør skade # Alt som kan måles, er farlig`,
+  B: `
+1 # miljøgift # stoff som er giftig, stabilt og hoper seg opp
+2 # bioakkumulering # at et stoff hoper seg opp i ett dyr over tid
+2 # biomagnifisering # at konsentrasjonen øker for hvert ledd i kjeden
+2 # fettløselig # løses i fett, men dårlig i vann
+3 # føre-var-prinsippet # å handle ved fare for skade, også uten fullt bevis
+3 # tungmetaller # metaller som bly, kvikksølv og kadmium
+4 # sediment # lag av slam og partikler på bunnen
+4 # Stockholmkonvensjonen # internasjonal avtale mot de verste miljøgiftene`,
+  K: `
+1 # Sett næringskjeden i rekkefølge, fra **lavest** til **høyest** konsentrasjon av miljøgift. # planteplankton|dyreplankton|lodde|torsk|sel|isbjørn
+3 # Slik kom PCB fra en gammel fabrikk til isbjørnen. Sett i rekkefølge. # PCB lekker ut fra gammelt utstyr|Stoffet følger med lufta nordover|Det faller ned i det kalde havet|Plankton tar det opp|Fisk og sel samler det i fettet|Isbjørnen spiser selen
+4 # Sett enhetene fra **størst** til **minst**. # gram|milligram|mikrogram|nanogram|pikogram`,
+  Y: `
+2 # Et fettløselig stoff lagres i [fettvevet|blodplasmaet|tennene], mens et vannløselig stoff skilles ut med [urinen|pusten|svetten alene].
+3 # For hvert ledd i næringskjeden går omtrent [90 %|10 %|50 %] av energien tapt. Miljøgiften blir [værende|borte], og derfor [øker|minker] konsentrasjonen.`,
+  S: [{ n: [1, 5], sp: "Hva slags tiltak er dette?", k: ["Stopper kilden", "Rydder opp etterpå", "Beskytter mennesker"], hint: "Skjer det før stoffet slippes ut, etter, eller handler det om hva vi får i oss?", t: `
+0 # forbud mot kvikksølv i termometre
+0 # rensing av røyk fra en fabrikk
+0 # å bytte ut et farlig stoff med et trygt
+0 # å levere gammel maling som farlig avfall
+1 # dekke forurenset sjøbunn med ren sand
+1 # grave opp forurenset jord
+1 # filtrere PFAS fra grunnvann
+2 # råd til gravide om fisk
+2 # grenseverdier for drikkevann
+2 # stenge et område for salg av krabbe` },
+    { n: [2, 5], sp: "Hvor skal avfallet?", k: ["Farlig avfall eller spesialbeholder", "Vanlig kildesortering"], hint: "Kan det skade naturen eller ta fyr?", t: `
+0 # gammel lakk og maling
+0 # sparepærer med kvikksølv
+0 # batterier
+0 # gamle termometre med kvikksølv
+0 # impregnert trevirke
+0 # rester av kobberløsning
+1 # melkekartong
+1 # hermetikkboks
+1 # syltetøyglass
+1 # avispapir` }],
+  I: [{ b: "miljogift", d: `
+1 # sel # selen # spiser torsk og har mest gift her
+1 # plankton # dyreplanktonet # nederst, med lite gift i hvert dyr
+2 # torsk # torsken # spiser lodde
+2 # lodde # lodda # spiser dyreplankton
+2 # gift # prikkene som viser miljøgiften # blir tettere for hvert ledd` }],
+  X: [[2.6, 2, 5, (r, n) => {
+    const i = n < 3 ? r.hel(0, 1) : r.hel(0, 4), st = r.av(["PCB", "kvikksølv", "DDT", "PFOS"]);
+    if (i === 0) { const a = r.av([.02, .04, .05, .1, .2]), k = r.av([4, 5, 6, 8, 10, 12, 15]), [b, d] = r.av([["lodde", "torsk"], ["torsk", "sel"], ["små fisk", "gjedde"], ["sel", "isbjørn"], ["mus", "ugle"]]); return G(`${stor1(b)} har ${tall(a)} mg/kg ${st}, og ${d} har ${tall(rund(a * k, 3))} mg/kg. Hvor mange ganger høyere er konsentrasjonen i ${d}?`, k, "ganger", [`\\frac{${tall(rund(a * k, 3))}}{${tall(a)}}=${gs(k)}`], { t: "Del konsentrasjonen i rovdyret på den i byttet.", feil: [[1 / k, "Del det største på det minste."], [a * k - a, "Du har trukket fra. «Hvor mange ganger» betyr å dele."]], hint: "Største delt på minste." }); }
+    if (i === 1) { const c = r.av([.1, .2, .3, .4, .5, .8, 1.2]), m = r.av([100, 150, 200, 250]); return G(`En fiskefilet inneholder ${tall(c)} mg kvikksølv per kilo. Hvor mange **mikrogram** (µg) er det i en porsjon på ${m} g?`, c * m, "µg", [`${tall(c)}\\,\\text{mg/kg}\\cdot ${tall(m / 1000)}\\,\\text{kg}=${tall(rund(c * m / 1000, 4))}\\,\\text{mg}`, `=${gs(c * m)}\\,\\text{µg}`], { t: "Gjør om gram til kilogram, og så milligram til mikrogram.", feil: [[c * m / 1000, "Dette er i milligram. Gang med 1000 for å få mikrogram."]], hint: "1 mg = 1000 µg." }); }
+    if (i === 2) { const a = r.av([.002, .004, .005, .01]), k = r.av([3, 4, 5, 6]), l = r.av([2, 3]); return G(`Konsentrasjonen av ${st} er ${tall(a)} mg/kg i dyreplankton, og blir ${k} ganger høyere for hvert ledd. Hva er den ${l} ledd høyere opp?`, a * k ** l, "mg/kg", [`${tall(a)}\\cdot ${k}^{${l}}=${tall(a)}\\cdot ${k ** l}\\approx ${gs(a * k ** l)}\\,\\text{mg/kg}`], { t: "Gang én gang for hvert ledd.", feil: [[a * k * l, "Det er ganging for hvert ledd, ikke pluss: bruk potens."], [a * k, "Dette er bare ett ledd opp."]], hint: `${k} opphøyd i ${l}.` }); }
+    if (i === 3) { const e = r.av([10000, 20000, 50000, 80000, 100000]), l = r.av([1, 2, 3]); return { type: "tall", sp: `Planteplankton lagrer ${tall(e)} kJ. Omtrent 10 % av energien går videre til neste ledd. Hvor mye energi når fram ${l} ledd opp?`, svar: e / 10 ** l, enhet: "kJ", losning: `Del på 10 for hvert ledd: ${tall(e)} : ${tall(10 ** l)} = **${tall(e / 10 ** l)} kJ**. Resten går mest bort som varme.`, hvis: { [e * .9]: "90 % er det som går tapt." }, hint: "10 % er det samme som å dele på 10." }; }
+    const T = r.av([["PFOS", 5, "år"], ["metylkvikksølv", 50, "dager"], ["en type PCB", 10, "år"]]), h = r.av([1, 2, 3, 4]); return { type: "tall", sp: `Halveringstiden i kroppen for ${T[0]} er omtrent ${T[1]} ${T[2]}. Hvor mange prosent er igjen etter **${T[1] * h} ${T[2]}**, hvis det ikke kommer mer til?`, svar: 100 / 2 ** h, enhet: "%", losning: `${T[1] * h} : ${T[1]} = ${h} halveringstid${h > 1 ? "er" : ""}. ${h > 1 ? `100 % delt på 2 ${h} ganger` : "Halvparten"} er **${tall(100 / 2 ** h)} %**.`, hint: "Finn først hvor mange halveringstider det er." };
+  }]],
+  V: { Q: 5, I: 1.2 }
 });
 }
