@@ -126,12 +126,17 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   de skal aldri til GitHub, i logger eller i svar fra tjenesten. Lokal test: `epost_logg` og `varsel_opphav` i `_config.php`.
 
 ## Pinkode-mur (hele skuff.no)
-- `/pinmur.js?v=2` lastes rett etter `<meta charset>` på ALLE html-sidene (ikke de rene videresendingene `livsplan/` og `imposter/`,
+- `/pinmur.js?v=3` lastes rett etter `<meta charset>` på ALLE html-sidene (ikke de rene videresendingene `livsplan/` og `imposter/`,
   og ikke `slektstre/`, som har sin egen lås med to koder, se Slektstre).
   Nye sider må også ha den. Uten riktig kode skjules alt i `<body>` (`html.pinmur`), og en tastatur-mur med fire sifre vises.
   Koden sjekkes med PBKDF2-SHA256 (200 000 runder, `SALT`/`HASH` i filen); riktig kode lagres som `skuff_pin` i localStorage,
   så hver enhet (og hver hjemskjerm-app) taster den én gang, og siden lastes på nytt. Fem feil gir 30 sekunders ventetid.
-- Selve pinkoden skal aldri stå i repoet. Ny kode: regn ut ny `SALT`/`HASH` med Node `crypto.pbkdf2Sync` og øk `?v=` på alle sidene.
+- Spill har i tillegg en egen kode som kan deles (eieren ba om den 23. desember 2026, etter mønster fra slektstreet). Sidene under `/spill/` har
+  `data-kode="spill"` på skriptet til muren, og koden står som hash i `EGNE` i `pinmur.js` (samme `SALT`), lagret som `skuff_pin_spill`. Hovedkoden
+  åpner også Spill. Spillkoden åpner bare Spill: `<html>` får klassen `pin-egen`, og portalen skjuler lenken til skuff.no. Nye spill må ha
+  `data-kode="spill"`. `/spill/18-pluss/` skal aldri ha det, for spillkoden er for barn og familie.
+- Selve pinkodene skal aldri stå i repoet. Ny kode: regn ut ny `HASH` med Node `crypto.pbkdf2Sync` og øk `?v=` på alle sidene.
+  Behold `SALT`, ellers slutter de egne kodene i `EGNE` å virke til de også er regnet ut på nytt.
 - Eieren vet at muren bare stopper vanlige besøkende: filene ligger åpent på GitHub, og en firesifret kode kan knekkes.
 
 ## Skjermlås (alle tre sidene)

@@ -2,7 +2,7 @@
 <html lang="no">
 <head>
 <meta charset="utf-8">
-<script src="/pinmur.js?v=2"></script>
+<script src="/pinmur.js?v=3" data-kode="spill"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Spill</title>
 <meta name="robots" content="noindex">
@@ -22,6 +22,8 @@ main{max-width:720px}
 .figurer{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-bottom:10px}
 .figurer span{width:56px;height:56px;display:grid;place-items:center;font-size:30px;background:var(--c);border:3px solid var(--line);border-radius:18px;box-shadow:0 4px 0 var(--line)}
 .figurer span:nth-child(odd){transform:rotate(-6deg)}.figurer span:nth-child(even){transform:rotate(5deg) translateY(4px)}
+/* Åpnet med spillkoden: resten av skuff.no er fortsatt låst, så tilbakelenken dit vises ikke. */
+.pin-egen #topp .tilbake{visibility:hidden}
 .liste{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
 @media(min-width:620px){.liste{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .spill{display:flex;gap:14px;align-items:center;text-decoration:none;color:var(--ink);background:var(--card);border:3px solid var(--line);border-radius:22px;padding:14px;box-shadow:0 5px 0 var(--line);transition:transform .08s}
