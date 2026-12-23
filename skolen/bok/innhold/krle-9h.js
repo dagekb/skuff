@@ -9,7 +9,9 @@ return [
 { navn: "Medier og populærkultur", f: seddel(9, () => G(2, 0, .98, TING.merke79()), { av: "ingen. Kjøpt på tilbud, 79 kr.", dato: "2. desember 1999", naar: "til hvem?" }),
   laer: ["å finne religiøse symboler og fortellinger i film, spill, språk og reklame", "å drøfte når et lån er en hyllest, og når det sårer", "å forklare hvorfor nyheter og algoritmer gir et skjevt bilde", "å bruke pressens egne regler på en tekst om religion"],
   inn: [
-    { les: "Frids liste, onsdag 23. september", av: "Rom 23. Til stede: alle tre", tekst: `1. **Hva er det?** En Buddha med hull i hodet. I hullet skal det stå et telys. Prislappen sitter på: 79 kroner, «Zen-kos til stua».
+    { les: "Frids liste, onsdag 23. september", av: "Rom 23. Til stede: alle tre", tekst: `**Først:** Kula ble hentet på lørdag. Sønnen til Risten hadde nesten ikke sovet, og han takket fire ganger. Nå henger den i en komse i Karasjok.
+
+1. **Hva er det?** En Buddha med hull i hodet. I hullet skal det stå et telys. Prislappen sitter på: 79 kroner, «Zen-kos til stua».
 
 2. **Hvem eier den?** Aud. Dette er den eneste tingen i skapet som er hennes egen.
 
@@ -61,7 +63,7 @@ return [
     { les: "Tempelstorm", av: "Reklame for et oppdiktet spill", tekst: `I **Tempelstorm** finner du masker fra «de ville stammene» og selger dem for gull! Hver maske gir deg +10 i magi. Pass deg for sjamanen, han er alltid ute etter deg.
 
     Ny utvidelse: *Åpne graven og ta alt.*` },
-    `Etter seks kapitler med Auds låner er det vanskelig å lese den reklamen uten å telle. Folket har ikke noe navn. Maskene er bare penger. Det eneste mennesket som vil verne dem, er skurken. Og «å ta alt fra graven» er noe som har skjedd på ordentlig, mange ganger.
+    `Etter sju kapitler med Auds lån er det vanskelig å lese den reklamen uten å telle. Folket har ikke noe navn. Maskene er bare penger. Det eneste mennesket som vil verne dem, er skurken. Og «å ta alt fra graven» er noe som har skjedd på ordentlig, mange ganger.
 
     Spillet er ikke farlig. Ingen blir gravrøver av +10 i magi. Men hvis dette er den eneste gangen du møter ordet *sjaman* dette året, har det likevel lært deg noe.
 
@@ -75,7 +77,7 @@ return [
     1. **Sparker det oppover eller nedover?** Det er forskjell på å le av en leder med makt og å le av en gruppe som alt blir plaget på skolen.
     2. **Rammer det noe folk gjør, eller noe de er?**
 
-    Karikaturer har også vært brukt til å spre hat. I tiårene før andre verdenskrig trykte aviser i mange land, også i Norge, tegninger av jøder med faste, stygge trekk. Etter hvert var tegningen det folk så når de så en jødisk nabo.`,
+    Karikaturer har også vært brukt til å spre hat. I tiårene før andre verdenskrig trykte vittighetsblader i mange land, også i Norge, tegninger av jøder med faste, stygge trekk. Etter hvert var tegningen det folk så når de så en jødisk nabo.`,
     { f: fig(640, 188, L("M40 96H600", "#a99f8c", 5) + P("M596 84L622 96L596 108Z", "#a99f8c") + [["En minister", 88, 0], ["En rik predikant", 216, 1], ["En lære", 342, 0], ["En hel gruppe", 464, 1], ["Én elev i klassen", 556, 0]].map(([t, x, n], i) => C(x, 96, 11, ["#5f8a63", "#8aa17a", "#d9a33a", "#cf7a45", "#b5533f"][i], 2.4, "#fffdf8") + TX(x, n ? 134 : 74, t, { s: 17.5, v: 700 })).join("") + TX(20, 24, "Har makt", { a: "start", s: 18, v: 800, f: SVAK }) + TX(620, 24, "Har lite makt", { a: "end", s: 18, v: 800, f: SVAK }) + TX(320, 174, "Spøken er den samme. Den som får den i fanget, er det ikke.", { s: 17.5, v: 500, f: SVAK }), { maks: 600, alt: "En linje fra «har makt» til «har lite makt» med fem mål for en spøk: en minister, en rik predikant, en lære, en hel gruppe og én elev i klassen." }), t: "Hvem ler du av? Plasseringen kan drøftes." }
   ], oppg: [
     { grad: 1, sp: "Hva betyr *satire*, *karikatur* og *representasjon*?", svar: "Satire: humor som kritiserer noe eller noen. Karikatur: en tegning som overdriver. Representasjon: hvordan en gruppe blir vist fram, for eksempel i film og nyheter." },
@@ -128,7 +130,7 @@ return [
 
     **Side 17, dødsannonser:** *Fjorten stykker. Kors på ni, blomst på tre, noter på én og en fisk på én. Den siste var fisker, sa kona da jeg ringte. Eller kristen. «Begge deler», sa hun.*
 
-    **Side 23, sport:** «David slo Goliat», «frelst på overtid», «hellig gress», «dommeren må gå kanossagang» og «Judas vendte hjem». *Fem på én side. Sportsredaksjonen kan mer Bibel og kirkehistorie enn konfirmantene mine.*
+    **Side 23, sport:** «David slo Goliat», «frelst på overtid», «hellig gress», «dommeren må gå kanossagang» og «Judas vendte hjem». *Fem på én side. Sportsredaksjonen kan mer Bibel og kirkehistorie enn niendeklassen min.*
 
     **Side 28, TV:** *Tre filmer. I alle tre redder en mann verden. I to av dem dør han først.*` },
     `Det mest interessante på arket er forskjellen på side 5 og side 17. På side 5 står det *om* religion, med overskrift og bilde. Der snakker tre personer om noen som ikke er til stede. På side 17 står det ingenting om religion, og likevel er det den siden der flest har valgt et symbol for det viktigste de vet.
@@ -156,6 +158,7 @@ return [
     { grad: 5, sp: "Du er redaktør for skoleavisa. En elev vil skrive om en medelev som er sluttet i en streng menighet. Saken er viktig, og medeleven har sagt ja. Skriv en liste med fem ting du krever før du trykker den. Bruk punkt 4.3 og det du lærte i kapittel 4 og 7.", svar: "For eksempel: Medeleven får lese hele saken først og kan trekke seg. Menigheten får svare på kritikken. Vi skriver ikke «sekt», men hva som skjedde. Vi tar ikke med private ting om familien som ikke trengs. Vi skriver at andre i menigheten kan ha det annerledes. Og vi sier hvor man kan få hjelp. Et godt svar begrunner minst to av punktene." }
   ] }
   ],
+  samf: v.hylle(8),
   sam: ["**Populærkultur** låner fortellinger, symboler og ord fra religioner. Trossamfunn bruker også populærkultur.", "En **allusjon** er en skjult henvisning. Den som kjenner originalen, ser mer.", "**Kulturell appropriasjon** er å bruke noe viktig fra en gruppe med lite makt uten respekt. Spør: Hvem låner, med hvilken kunnskap, og hvem tjener?", "En **stereotypi** er et for enkelt bilde. **Representasjon** er hvordan en gruppe blir vist fram.", "Det er lov å gjøre narr av religion i Norge, men ikke å true eller hetse folk. Lov og dømmekraft er to ulike ting.", "Nyheter er et **utvalg**, og hver sak har en **vinkling**. Det vanlige blir sjelden en sak.", "**Vær varsom-plakaten** sier at pressen skal vise respekt for livssyn og ikke trekke fram private ting som ikke hører til saken.", "**Algoritmer** sprer det som vekker følelser. Noe er ikke vanlig fordi du ser det ofte."] }
 ]; }];
 }

@@ -158,6 +158,7 @@ return [
     { grad: 5, sp: "Kan en religion klare seg uten en gud? Bruk minst én av definisjonene fra 8. trinn (*innhold* og *funksjon*) og to eksempler fra dette kapitlet.", svar: "For eksempel: Hvis en religion må ha tro på en gud, faller deler av buddhismen utenfor, for ingen skapergud står i sentrum. Men ser vi på hva den gjør for folk, har den lære, ritualer (lesing til trefisken), fellesskap (sangha) og etikk (de fem levereglene). Den regner også med noe ut over hverdagen, nirvana. Mange vil derfor si at den klart er en religion, og at det er definisjonen som er for trang." }
   ] }
   ],
+  samf: v.hylle(2),
   sam: ["**Buddha** er en tittel og betyr «den oppvåknede». **Siddharta Gautama** regnes som et menneske, ikke en skapergud.", "**De fire edle sannhetene:** Det finnes **dukkha**, årsaken er begjær, det kan ta slutt, og **den åttedelte veien** fører dit.", "**Anicca** betyr at alt forandrer seg. **Anatta** betyr at vi ikke har et fast selv. Bildet er en flamme som tenner en annen.", "**Nirvana** er ikke et sted. Det er at begjær, hat og uvitenhet er sluknet.", "**Theravada**, **mahayana** og **vajrayana** er de tre store retningene. **Zen** hører til mahayana.", "**De tre juvelene** er Buddha, dharma (læren) og sangha (fellesskapet).", "Det er rundt 324 millioner buddhister i verden (2020). I Norge hadde de buddhistiske trossamfunnene 22 802 medlemmer 1. januar 2026.", "Når du sammenligner: samme spørsmål til begge, både likheter og forskjeller, og pass på ord som ser like ut."] }
 ]; }];
 }

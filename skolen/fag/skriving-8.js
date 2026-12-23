@@ -712,7 +712,7 @@ om|Jeg vet ikke **om** de kommer.|8|Boka handler **om** krig.|6
 løp|I går **løp** hun fem kilometer.|1|Hun vant et langt **løp**.|0
 så|Det regnet, **så** vi ble inne.|7|Vi **så** en rev i hagen.|1
 den|Jeg liker ikke **den** jakka.|4|Bilen er gammel, men **den** starter.|3
-noen|Har du **noen** spørsmål?|4|Det er **noen** ved døra.|3
+de|**De** bildene er mine.|4|**De** bor i Narvik.|3
 svar|Han ga meg et **svar**.|0|**Svar** på meldingen, er du snill!|1
 ringer|Hun har to **ringer** på hånda.|0|Klokka **ringer** om fem minutter.|1
 fisk|Vi spiste **fisk** til middag.|0|**Fisk** ikke her, det er forbudt!|1

@@ -1,5 +1,5 @@
 /* Norsk 8, kapittel 9: skjønnlitteratur på nynorsk, fra bokmål til nynorsk, hele setninger og egne tekster. Se norsk-8.js for rammen rundt.
-   All nynorsk er slått opp i Nynorskordboka. Vinje: «Ved Rundarne» (Diktsamling, 1864), ordlyden fra Wikisource. */
+   All nynorsk er slått opp i Nynorskordboka. Vinje: «Ved Rundarne», første gang trykt i Ferdaminni (1861), ordlyden etter Diktsamling (1864), Wikikilden. */
 {
 const { NATT, AMB, GUL8, ROD8, BLA8, GRO8, LIL8, ORA8, GRA8, PAP8, BLK8, nn, p8, r8, c8, t8, ark8, skilt8, boks8, rapport, ramme8, merk8, setn8, lapper8, buss8 } = BOKER["norsk-8"].v;
 
@@ -9,7 +9,7 @@ Det er ikkje så vanskeleg som det høyrest ut. Eg har øvd sidan august. På sk
 
 Mor merkar ikkje noko. Ho spør korleis dagen var, og eg seier at han var fin.
 
-I går sat eg mellom Thea og vindauget. Thea er den einaste som spør meg om ting. Ho fortalde om ein hund dei kanskje skulle få, og eg sa «så gøy» og «når da?» på dei rette stadene. Framfor oss sat ein gut på om lag seks år med ei altfor stor lue. Han og mora skulle av på det siste stoppet før brua. Ho stod alt i døra med ei handlepose i den eine handa og ein baby på den andre armen.
+I går sat eg mellom Thea og vindauget. Thea er den einaste som spør meg om ting. Ho fortalde om ein hund dei kanskje skulle få, og eg sa «så gøy» og «når da?» på dei rette stadene. Framfor oss sat ein gut på om lag seks år med ei altfor stor lue. Han og mora skulle av på det siste stoppet før brua. Ho stod alt i døra med ein handlepose i den eine handa og ein baby på den andre armen.
 
 På setet låg det ein vott.
 
@@ -41,7 +41,7 @@ Eg visste ikkje kva eg skulle seie. Så eg sa det.
 
 Då fortalde eg om hunden vi hadde då eg var lita, han som åt opp postkassa. Eg fortalde om den gongen han datt i elva, og om den gongen han følgde etter ein turist heilt til ferja og ville vere med. Thea lo så ho måtte halde seg i setet. Eg brukte alle orda eg hadde.
 
-Då eg endeleg såg ut, var vi over brua for lenge sidan.`);
+Då eg endeleg såg ut, var vi for lengst over brua.`);
 
 const VINJE = `No seer eg atter slike Fjell og Dalar,
 som deim eg i min fyrste Ungdom saag,
@@ -96,7 +96,7 @@ Så gjekk ho til kona på sjukehuset.
 
 «Eg treng natta», sa ho. «Det er då dei sjuke seier korleis dei har det.»
 
-«Du kan få låne ho av meg», sa kona. «Du treng berre ikkje å vere åleine om ho lenger.»
+«Du kan få låne ho av meg», sa kona. «Du treng berre ikkje vere åleine om ho lenger.»
 
 Det hadde den andre venta lenge på at nokon skulle seie. Så fekk kona den andre biten òg.
 
@@ -130,21 +130,21 @@ Jakob begynte å lese. Så snudde han seg.
 
 **Vendepunktet** er ett ord: *gløymde*. Hun rekker ikke å tenke, og derfor kommer det riktige språket ut. Legg også merke til hva som *ikke* skjer. Ingen ler. Det verste hun har sett for seg i fire måneder, er en som hoster.
 
-**Brua** er et sted i novellen, men den er også mer enn det. Når en ting i en tekst står for noe større, kalles det et *symbol*. Det kommer du tilbake til på 9. trinn.
+**Brua** er et sted i novellen, men den er også mer enn det. Når en ting i en tekst står for noe større, er den et **symbol**, slik du lærte i kapittel 5.
 
 ### Ord du møter ofte
 
 Noen få ord går igjen i nesten all nynorsk skjønnlitteratur:`,
-      { tab: [["Nynorsk", "Bokmål", "I en setning"], ["**framleis**", "fortsatt", nn("Det regnar framleis.")], ["**kjensle**", "følelse", nn("Eg fekk ei rar kjensle.")], ["**sakn**", "savn", nn("Det var eit sakn.")], ["**medan**", "mens", nn("Han venta medan ho leita.")], ["**berre**", "bare", nn("Det var berre vinden.")], ["**att**", "igjen, tilbake", nn("Ho kom att om våren.")], ["**nokre**", "noen (flere)", nn("Nokre dagar er slik.")]] },
+      { tab: [["Nynorsk", "Bokmål", "I en setning"], ["**framleis**", "fortsatt", nn("Det regnar framleis.")], ["**kjensle**", "følelse", nn("Eg fekk ei rar kjensle.")], ["**sakn**", "savn", nn("Det var eit sakn.")], ["**medan**", "mens", nn("Han venta medan ho leita.")], ["**berre**", "bare", nn("Det var berre vinden.")], ["**att**", "igjen, tilbake", nn("Ho kom att om våren.")], ["**nokre**", "noen (flere)", nn("Nokre dagar er lange.")]] },
       `Stopper du ved hvert ukjente ord, mister du historien. Les til slutten av setningen først. Som regel forstår du ordet når du ser hva det gjør der. Les replikkene høyt. Nynorsk har mange korte ord og sterke verb: *sat, låg, vart, åt, lo*. Da hører du tonen.
 
-### Et dikt fra 1864
+### Et dikt fra 1860-årene
 
 **Aasmund Olavsson Vinje** (1818–1870) var fra Vinje i Telemark, det samme fylket som Live kommer fra. Han var lærer, jurist, journalist og dikter, og han reiste til fots gjennom landet og skrev om det. Dette er første strofe av diktet «Ved Rundarne». Rundarne er det gamle navnet på Rondane.`,
-      { f: `<div style="max-width:470px;margin:0 auto;border-left:4px solid ${BLA8};padding:2px 0 2px 18px;font-size:1.06em;line-height:1.65">${VINJE.split("\n").map(l => T(l)).join("<br>")}</div>`, t: "A.O. Vinje: «Ved Rundarne» (første strofe), 1864." },
+      { f: `<div style="max-width:470px;margin:0 auto;border-left:4px solid ${BLA8};padding:2px 0 2px 18px;font-size:1.06em;line-height:1.65">${VINJE.split("\n").map(l => T(l)).join("<br>")}</div>`, t: "A.O. Vinje: «Ved Rundarne», første strofe. Trykt første gang i 1861, her etter «Diktsamling» (1864)." },
       `Skrivemåten er gammel. **Aa** er *å*, substantivene har stor bokstav, og der Vinje skrev *deim, so* og *fyrste*, skriver de fleste i dag *dei, så* og *første*. *Fjaag* betyr «glad». Prøv å lese strofen høyt og langsomt. De fleste forstår mer med øret enn med øyet.
 
-En voksen mann ser fjellene fra barndommen igjen. Vinden er den samme, og sola ligger på snøen som før. *Det er eit Barnemaal, som til meg talar*, skriver han: Landskapet snakker barnespråket hans, og det blir nesten for mye å ta inn. Edvard Grieg laget musikk til diktet, og det blir fortsatt sunget.`,
+En voksen mann ser fjell som ligner på dem han så da han var ung. Vinden er den samme, og sola ligger på snøen som før. *Det er eit Barnemaal, som til meg talar*, skriver han: Landskapet snakker barnespråket hans, og det blir nesten for mye å ta inn. Edvard Grieg laget musikk til diktet, og det blir fortsatt sunget.`,
       { eks: "Hva har «Over brua» og strofen av Vinje til felles?", los: ["**Finn følelsen i hver tekst.** Hos Live: lettelse. Hos Vinje: glede og vemod, *tankefull, men endaa fjaag*.", "**Finn det som setter den i gang.** Hos Live: et ord. Hos Vinje: fjellene, vinden, lyset.", "**Finn fellespunktet.** Begge møter igjen noe fra barndommen: språket sitt. Vinje bruker til og med ordet *Barnemaal*.", "**Finn forskjellen.** Vinje er alene i fjellet. Hos Live er det Thea som sier «mer»."] },
       { feil: "Teksten er vanskelig fordi den er på nynorsk.", rett: "Teksten har noen ord jeg ikke kjente, som *framleis* og *sakn*. Resten forstod jeg.\n\nTell de ukjente ordene. Det er nesten alltid færre enn du tror, og de kommer igjen i neste tekst." },
       { tenk: "Hvorfor skriver Live replikkene til Thea på bokmål når resten av novellen er på nynorsk?", svar: "Fordi Thea snakker slik, og fordi forskjellen er poenget. Hadde Thea sagt «Bestemora mi sa det. Eg har ikkje høyrt det sidan ho døydde», ville vi ikke ha hørt at hun kommer fra den andre siden av brua. Det gjør også at det virker sterkere når hun ber om mer av språket til bestemora." }
@@ -152,7 +152,7 @@ En voksen mann ser fjellene fra barndommen igjen. Vinden er den samme, og sola l
       { grad: 1, sp: "Hva betyr ordene på bokmål?\na) framleis\nb) medan\nc) nokre\nd) kjensle\ne) vindauge", svar: "a) fortsatt b) mens c) noen d) følelse e) vindu" },
       { grad: 2, sp: "Svar på spørsmålene:\na) Hvor bytter hovedpersonen språk?\nb) Hva er det som får henne til å bruke dialekten for tidlig?\nc) Hva har Thea ikke hørt siden bestemora døde?", svar: "a) På Kvernbrua. b) En gutt mister votten sin, og hun rekker ikke å tenke. c) Ordet *gløymde*." },
       { grad: 3, sp: "«Eg brukte alle orda eg hadde.» Hva betyr setningen i novellen? Hva har hun gjort med ordene tidligere?", svar: "Hun har holdt mange av ordene sine tilbake siden august. Nå forteller hun uten å velge dem ut først. Setningen handler derfor om mer enn at hun snakket mye: Hun viser hvem hun er." },
-      { grad: 4, sp: "Den siste setningen lyder: «Då eg endeleg såg ut, var vi over brua for lenge sidan.» Hvorfor er dette en god slutt? Sammenlign med å slutte slik: «Etter det snakka eg alltid dialekt.»", svar: "Den siste setningen viser at brua ikke lenger betyr noe, uten å si det. Hun la ikke engang merke til den. «Etter det snakka eg alltid dialekt» forteller hva som hendte videre og forklarer meningen, så leseren får ikke noe å gjøre. Den er dessuten mindre sann, for slikt går sjelden over på en dag." },
+      { grad: 4, sp: "Den siste setningen lyder: «Då eg endeleg såg ut, var vi for lengst over brua.» Hvorfor er dette en god slutt? Sammenlign med å slutte slik: «Etter det snakka eg alltid dialekt.»", svar: "Den siste setningen viser at brua ikke lenger betyr noe, uten å si det. Hun la ikke engang merke til den. «Etter det snakka eg alltid dialekt» forteller hva som hendte videre og forklarer meningen, så leseren får ikke noe å gjøre. Den er dessuten mindre sann, for slikt går sjelden over på en dag." },
       { grad: 5, sp: "Velg enten strofen av Vinje eller «Over brua», og skriv en tolkning på 150–200 ord. Bruk minst to sitater på nynorsk i setninger på ditt eget hovedmål. Svar på dette: Hva er det språket kan vekke, som et bilde ikke kan?", svar: "En god tolkning har en påstand, for eksempel «Hos Vinje er språket et sted man kan komme hjem til». Sitatene står i hermetegn og skrives nøyaktig som i teksten, også når skrivemåten er gammel. Siste del er åpen. Man kan for eksempel si at et ord har vært i munnen til noen vi har kjent, og at det gjør det nærmere enn et bilde." }
     ], antall: [0, 1, 1, 0, 0] },
     { navn: "Oversetteren", ferd: ["s8-oversette"], km: "KM14191 KM14194", inn: [
@@ -164,9 +164,9 @@ Live oversatte novellen på to kvelder. Her er stedet der Jonas setter seg:`,
 
 ### Mønstrene
 
-Kan du mønstrene, slipper du å pugge ord for ord. Hvert av disse gir deg hundrevis av ord:`,
+Kan du mønstrene, slipper du å pugge ord for ord. Til sammen gir disse deg hundrevis av ord:`,
       { tab: [["Bokmål", "Nynorsk", "Eksempler"], ["hv-", "kv-", nn("kval, kvit, kvar, kveite")], ["e", "ei", nn("stein, bein, heim, veit")], ["ø", "øy eller au", nn("høyre, køyre, draum, laus")], ["-lig", "-leg", nn("tidlegare, vanleg, endeleg")], ["-er (yrke)", "-ar", nn("lærar, forfattar, bakar")], ["-else", "-ing og andre", nn("oppleving, hending, kjensle")], ["-het", "-leik, -dom, -heit", nn("kjærleik, fridom, nyheit")]], t: "Mønstrene stemmer ofte, men ikke alltid. Slå opp når du er i tvil." },
-      `Mønstrene har unntak. *Hval* blir *kval*, men *hver* blir *kvar* og *hvem* blir *kven*. *Løs* blir *laus*, mens *sol* og *bok* er helt like.
+      `Mønstrene har unntak. *Hval* blir *kval*, men *hver* blir *kvar*. *Drøm* blir *draum*, mens *brød* er helt likt.
 
 ### Småordene som lurer flest
 
@@ -174,7 +174,7 @@ Kan du mønstrene, slipper du å pugge ord for ord. Hvert av disse gir deg hundr
       { f: par8([[["De", "Dei"], ["så", "såg"], ["oss", "oss"]], [["Dere", "De"], ["så", "såg"], ["oss", "oss"]], [["Vi", "Vi"], ["så", "såg"], ["dem", "dei"]], [["Vi", "Vi"], ["så", "såg"], ["dere", "dykk"]]]), t: "Bokmål øverst, nynorsk nederst. Rød ramme betyr at ordet må byttes." },
       `### Setninger som ikke kan oversettes ord for ord
 
-- **Eieren bakerst.** *Håvards mors tøfler* blir *tøflane til mor til Håvard*. Nynorsk bruker sjelden s-genitiv etter personer.
+- **Eieren bakerst.** *Håvards mors tøfler* blir *tøflane til mor til Håvard*. Nynorsk bruker s-genitiv sjeldnere enn bokmål.
 - **Unngå tunge substantiv.** *De foretok en undersøkelse av saken* blir *dei undersøkte saka*. Dette er et godt råd på bokmål også.
 - **Verb som skifter form.** *Er – var – har vært* blir *er – var – har vore*. *Gjør – gjorde – har gjort* blir *gjer – gjorde – har gjort*.`,
       { eks: "Oversett: «Forfatteren skrev om kjærligheten til hjemstedet og om en opplevelse hun ikke glemte.»", los: ["**Mønstrene først:** *forfatteren* → *forfattaren*. *kjærligheten* → *kjærleiken*. *opplevelse* → *oppleving*, og det er et hunkjønnsord: *ei oppleving*.", "**Verbene:** *skrev* → *skreiv*. *glemte* → *gløymde*.", "**Småordene:** *hun* → *ho*, *ikke* → *ikkje*. *Hjemstedet* → *heimstaden*, for *stad* er hankjønn.", "**Ferdig:** «Forfattaren skreiv om kjærleiken til heimstaden og om ei oppleving ho ikkje gløymde.»"] },
@@ -194,7 +194,7 @@ Kan du mønstrene, slipper du å pugge ord for ord. Hvert av disse gir deg hundr
       `Han hadde skjønt mye: *eg veit ikkje* satt med en gang. Så gled det. Slik går det nesten alltid. Den første linja begynner på nynorsk, og den siste slutter på bokmål.
 
 Live strøk ikke noe. Hun sa: «Gå fire runder. Se etter én ting hver gang.»`,
-      { f: F.flyt(["**Runde 1: småordene.** eg, ho, dei, ikkje, berre, noko, kva, korleis, frå", "**Runde 2: verbene.** -ar, -er eller ingen ending? Hva heter det i fortid?", "**Runde 3: substantivene.** Kjønn, og *-ane, -ene* eller *-a* i flertall?", "**Runde 4: høyt.** Hva skurrer?"]), t: "Den som ser etter alt på en gang, finner ingenting." },
+      { f: F.flyt(["**Runde 1: småordene.** eg, ho, dei, ikkje, berre, noko, kva, korleis, frå", "**Runde 2: verbene.** -ar, -er eller ingen endelse? Hva heter det i fortid?", "**Runde 3: substantivene.** Kjønn, og *-ane, -ene* eller *-a* i flertall?", "**Runde 4: høyt.** Hva skurrer?"]), t: "Den som ser etter alt på en gang, finner ingenting." },
       { les: "Etter fire runder", av: "Jakob Nes", tekst: nn(`Hei, Oddgeir! Eg veit ikkje korleis ein skriv dette. Vi har lese rapportane dine. Dei er veldig bra. Du skriv berre det som har hendt, og likevel ser eg alt saman. Takk for at vi får vere med på bussen.
 
 Jakob`) },
@@ -202,7 +202,7 @@ Jakob`) },
 
 ### Runde 1 gir mest
 
-Småordene er få, men de er overalt. Kan du disse femten, er du over halvveis i de fleste setninger:`,
+Småordene er få, men de er overalt. Kan du disse femten, kommer du langt i de fleste setninger:`,
       { f: par8([[["jeg", "eg"], ["hun", "ho"], ["de, dem", "dei"], ["ikke", "ikkje"], ["bare", "berre"]], [["noe", "noko"], ["noen", "nokon, nokre"], ["en", "ein"], ["et", "eit"], ["fra", "frå"]], [["hva", "kva"], ["hvem", "kven"], ["hvor", "kvar"], ["hvordan", "korleis"], ["hvorfor", "kvifor"]]]), t: "Bokmål øverst, nynorsk nederst. Lær én rad om dagen." },
       `### Ord for ord, og så litt til
 
@@ -218,8 +218,8 @@ Det er fristende å tro at nynorsk er et sett med andre ord som skal inn på de 
       { grad: 1, sp: "Skriv på nynorsk:\na) Jeg vet ikke.\nb) Hva heter hun?\nc) De kommer fra Bergen.", svar: "a) Eg veit ikkje. b) Kva heiter ho? c) Dei kjem frå Bergen." },
       { grad: 2, sp: "Finn og rett tre feil i hver setning:\na) Hun spør hvorfor vi ikke kjem.\nb) Guttene hadde ingen bøker å lese i, så de spela fotball i stedet.", svar: "a) Ho spør kvifor vi ikkje kjem. b) Gutane hadde ingen bøker å lese i, så dei spela fotball i staden." },
       { grad: 3, sp: "Skriv på nynorsk:\na) Hvor har dere vært?\nb) Vi så noen store fugler ved elva.\nc) Hun har glemt nøklene sine hjemme.", svar: "a) Kvar har de vore? b) Vi såg nokre store fuglar ved elva. c) Ho har gløymt nøklane sine heime." },
-      { grad: 4, sp: "Denne teksten er halvveis på nynorsk. Gå fire runder, og skriv den ferdig:\n«I går var eg på besøk hos ein venn. Vi laget pizza, men vi glemte han i ovnen. Når vi åpnet døra, kom det bare røyk ut. Naboen ringte på og spurte om alt var bra. Vi sa at det var meininga.»", svar: "«I går var eg på besøk hos ein ven. Vi laga pizza, men vi gløymde han i omnen. Då vi opna døra, kom det berre røyk ut. Naboen ringde på og spurde om alt var bra. Vi sa at det var meininga.» *Venn* er også riktig nynorsk, og det er *spurte*. Merk *då* i stedet for *når*: Det hendte én gang." },
-      { grad: 5, sp: "Lag en feiljakt til en medelev: seks setninger på nynorsk med til sammen åtte bokmålsord gjemt i. Minst tre av feilene skal være slike som bare den som leser høyt, finner. Lag fasit, og forklar hver feil.", svar: "Feil som er lette å finne: *jeg, ikke, bare*. Vanskeligere: *hjem, trøtt, venner, når* for *då*, *hennes*, *siden*. Kontroller at resten av teksten virkelig er riktig, for ellers er feiljakta umulig. Slå opp hvert ord." }
+      { grad: 4, sp: "Denne teksten er halvveis på nynorsk. Gå fire runder, og skriv den ferdig:\n«I går var eg på besøk hos ein venn. Vi laget pizza, men vi glemte han i ovnen. Når vi åpnet døra, kom det bare røyk ut. Naboen ringte på og spurte om alt var bra. Vi sa at det var meininga.»", svar: "«I går var eg på besøk hos ein venn. Vi laga pizza, men vi gløymde han i omnen. Då vi opna døra, kom det berre røyk ut. Naboen ringde på og spurde om alt var bra. Vi sa at det var meininga.» (*Ein ven* er også riktig.) Merk *då* i stedet for *når*: Det hendte én gang." },
+      { grad: 5, sp: "Lag en feiljakt til en medelev: seks setninger på nynorsk med til sammen åtte bokmålsord gjemt i. Minst tre av feilene skal være slike som bare den som leser høyt, finner. Lag fasit, og forklar hver feil.", svar: "Feil som er lette å finne: *jeg, ikke, bare*. Vanskeligere: *hjem, trøtt, ovn, når* for *då*, *hennes*, *siden*. Kontroller at resten av teksten virkelig er riktig, for ellers er feiljakta umulig. Slå opp hvert ord." }
     ], antall: 1 },
     { navn: "Skriv på nynorsk", ferd: ["s8-nynorsk-skriv"], km: "KM14191 KM14188 KM14187", inn: [
       `Mandag morgen lå det et brev i hylla til rektor.`,
@@ -227,7 +227,7 @@ Det er fristende å tro at nynorsk er et sett med andre ord som skal inn på de 
 
 I august kryssa eg av for bokmål. Det var ikkje fordi eg er betre i det. Det var fordi eg ikkje ville svare på spørsmål. No har eg fått spørsmåla likevel, og det gjekk fint.
 
-Eg veit at eg må lese nokre av lærebøkene på nynorsk, og at det er eg som må seie frå om det manglar noko. Det skal eg gjere.
+Eg veit at eg har rett til lærebøker på nynorsk, og at det kan hende eg må seie frå om det manglar noko. Det skal eg gjere.
 
 Eg skriv dette på nynorsk, så de ser at eg kan det.`), { slag: "brev", hvem: "Live Sætre, 8B", naar: "6. desember 2027", tenkt: true }), t: "På ungdomsskolen velger eleven selv om hovedmålet skal være bokmål eller nynorsk." },
       `Live hadde nynorsk i fingrene fra før. De fleste som leser denne boka, har det ikke. Det finnes bare én måte å få det på, og det er å **skrive**. Korte tekster, ofte, om noe du faktisk vil si.
@@ -260,7 +260,7 @@ Når du er ferdig, leser du teksten tre ganger, med én oppgave hver gang:`,
       { grad: 2, sp: "Skriv en melding på nynorsk til en venn på 40–60 ord. Du er forsinket, og grunnen er rar.", svar: "For eksempel: «Hei! Eg blir litt sein. Det står ein elg midt i vegen, og han har ikkje tenkt å flytte seg. Sjåføren har slått av motoren. No syng han for elgen. Eg trur det hjelper. Berre byrj utan meg, men et ikkje opp alt. Eg kjem når elgen er lei av songen.»" },
       { grad: 3, sp: "Skriv et dikt på nynorsk på seks–ti linjer om et sted du kjenner. Bruk minst tre konkrete detaljer, og ikke noen av ordene *fin, vakker, stille* og *deilig*.", svar: "Vurder: Kan leseren se stedet? Er det noe der som bare du vet? Diktet trenger ikke rim. Gå gjennom det tre ganger, og slå opp hvert ord med strek under. I et kort dikt synes hver feil." },
       { grad: 4, sp: "Skriv en novelle eller en skildring på nynorsk på 250–350 ord som begynner slik: «Døra stod open.» La minst én person si noe, og la slutten vise noe uten å forklare det.", svar: "Kontroller først innholdet: Er det én situasjon, et vendepunkt og en slutt som ikke forklarer? Gå så tre runder med språket. Vanlige feil i lengre tekster er *når* for *då*, *deres* for *deira/dykkar* og verb som glir over i bokmål når det blir spennende." },
-      { grad: 5, sp: "Skriv et leserinnlegg på nynorsk (200–250 ord) der du argumenterer for eller imot at alle elever skal ha vurdering i begge målformer. Ta med det beste motargumentet, og svar på det.", svar: "Argumenter for: Begge er offisielle språk, alle møter begge i arbeid og media, og uten krav ville få ha lært det. Argumenter imot: Det tar tid fra annet, og noen mener at tvang gjør at man misliker språket. Et godt innlegg skiller mellom å *lære* sidemålet og å få *karakter* i det. Språket skal være gjennomført: Velg én form av hvert ord, og hold på den." }
+      { grad: 5, sp: "Skriv et leserinnlegg på nynorsk (200–250 ord) der du argumenterer for eller imot at alle elever skal ha vurdering i begge målformer. Ta med det beste motargumentet, og svar på det.", svar: "Argumenter for: De to skriftspråkene er likeverdige, alle møter begge i arbeid og media, og uten krav ville få ha lært det. Argumenter imot: Det tar tid fra annet, og noen mener at tvang gjør at man misliker språket. Et godt innlegg skiller mellom å *lære* sidemålet og å få *karakter* i det. Språket skal være gjennomført: Velg én form av hvert ord, og hold på den." }
     ], antall: [1, 0, 0, 0, 0] },
     { navn: "Test deg selv", km: "KM14193 KM14191 KM14187", inn: [
       `Teksten er et **eventyr**, men det er ikke et gammelt folkeeventyr. Det er skrevet til denne boka. Slike tekster låner formen: Det begynner med *Det var ei gong*, ting skjer tre ganger, og til slutt får vi vite hvorfor verden er som den er.

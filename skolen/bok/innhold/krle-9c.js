@@ -138,6 +138,7 @@ return [
     { grad: 5, sp: "Skriv et svar til Kåre på 100–150 ord fra en som har et annet livssyn enn ham. Personen skal være enig i minst én ting, uenig i minst én ting og stille ett ekte spørsmål.", svar: "Et godt svar viser at skribenten har lest brevet, og er uenig om *saken* uten å gjøre narr. For eksempel fra en kristen: «Jeg kjente meg igjen i mikroskopet. Der tror jeg vi ser det samme. Men når du sier at du mangler en adresse å takke til, tenker jeg at det kanskje er fordi det finnes en. Hvordan er det for deg når noen takker Gud for noe *du* har gjort?»" }
   ] }
   ],
+  samf: v.hylle(3),
   sam: ["**Sekulære livssyn** svarer på hvordan verden er, hva et menneske er, og hva som er rett, uten en gud i sentrum.", "**Ateist**, **agnostiker** og **humanist** svarer på ulike spørsmål. Man kan være flere på en gang.", "**Humanismen** bygger på fornuft og vitenskap, menneskets verdi og frihet, og at ansvaret er vårt.", "Fakta sier hva som *er*. Verdier sier hva som *bør* være. Du trenger begge deler for å ta et valg.", "**Human-Etisk Forbund** ble stiftet i 1956 og har seremonier for fødsel, ungdomstid, vigsel og død.", "**Eksistensialister** mener at vi skaper meningen gjennom valgene våre. **Økofilosofien** til Arne Næss sier at naturen har verdi i seg selv.", "I 2007 ble Norge dømt fordi KRL-faget ikke respekterte foreldrenes overbevisning godt nok.", "Et **livssynsåpent** rom viser mange livssyn. Et **livssynsnøytralt** rom holder dem utenfor det som er felles."] }
 ]; }];
 }

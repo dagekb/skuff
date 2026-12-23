@@ -33,7 +33,7 @@ return [
 
     King hadde lært av både Jesus og Gandhi. I et brev fra fengselet i 1963 forklarte han hvorfor han brøt loven. En lov er urettferdig når den krenker menneskeverdet, skrev han, og da kan man bryte den. Men det må gjøres *åpent*, *uten vold* og med *vilje til å ta straffen*. Slik viser man respekt for loven som idé, samtidig som man sier nei til akkurat denne. Det kalles **sivil ulydighet**.
 
-    Brevet var et svar til åtte religiøse ledere i byen, som hadde bedt ham vente til tida var moden. King svarte at han ennå ikke hadde vært med på en aksjon som kom til rett tid, hvis man spurte dem som ikke led under uretten.`,
+    Brevet var et svar til åtte religiøse ledere i byen, som hadde bedt ham vente til tida var moden. King svarte at han ennå ikke hadde vært med på en aksjon som kom til rett tid, hvis man spurte dem som ikke led under uretten. Samme sommer holdt han talen om at han hadde en drøm.`,
     { eks: "Er dette sivil ulydighet? a) En gruppe setter seg på veien foran en maskin og blir sittende til politiet bærer dem bort. b) Noen knuser rutene hos firmaet om natta og stikker av.", los: ["**Bruk de tre kravene:** åpent, uten vold, villig til å ta straffen.", "**a)** De gjør det åpent, ingen blir skadet, og de venter på politiet. Ja.", "**b)** De skjuler seg, ødelegger og stikker av. Nei, uansett hvor god saken er.", "**Merk:** At noe *er* sivil ulydighet, betyr ikke at det er *riktig*. Det må drøftes for seg. Folk har brukt metoden for saker du ville vært helt uenig i."] },
     `### Etterpå
     Å stanse en urett er én ting. Hvordan skal folk leve sammen etterpå? I Sør-Afrika hadde **apartheid** delt folk etter hudfarge i over førti år. Da det tok slutt, ledet biskop **Desmond Tutu** en kommisjon der ofre fikk fortelle og overgripere kunne be om amnesti hvis de fortalte hele sannheten. Målet var **forsoning**, ikke hevn. Tutu brukte ordet **ubuntu**, som finnes i flere språk i det sørlige Afrika:`,
@@ -63,7 +63,7 @@ return [
     ### Hvem er «andre»?
     Det virkelig vanskelige ordet er *andre*. Gjelder det naboen, de som tror det samme, alle? Forbildene i flere religioner er kjent nettopp fordi de flyttet den grensen utover.
 
-    - **Jesus** fortalte om samaritaneren, en mann fra et folk tilhørerne så ned på, som hjalp en fremmed da de fromme gikk forbi. Han sa også at man skal elske fiendene sine.
+    - **Jesus** fortalte om samaritaneren, en mann fra et folk tilhørerne så ned på, som hjalp en fremmed da de fromme gikk forbi. Å hjelpe den som er i nød, uten å kreve noe igjen, heter **barmhjertighet**. Han sa også at man skal elske fiendene sine.
     - **Buddha** lærte at hat aldri tar slutt ved hat, men ved at noen slutter å hate. **Medfølelsen** skal gjelde alt som lever.
     - **Muhammed** sa ifølge overleveringene i en tale mot slutten av livet at ingen er bedre enn andre på grunn av folk eller hudfarge. Det som teller, er hvordan man lever.
     - **Guru Nanak**, den første guruen i sikhismen, gjorde det til mat. I et samfunn der folk av ulik kaste ikke spiste sammen, satte han rik og fattig på det samme gulvet til det samme måltidet.`,
@@ -93,7 +93,7 @@ return [
 
     **Bertha von Suttner** (1843–1914) mente at krig ikke er en naturlov. Mennesker har laget den, og da kan de slutte. Romanen *Ned med våpnene!* fra 1889 ble lest over hele Europa, og i 1905 var hun den første kvinnen som fikk Nobels fredspris. Motstanderne lo av henne og kalte henne naiv. Hun døde noen uker før første verdenskrig brøt ut.
 
-    **Konfucius** (551–479 f.Kr. etter tradisjonen) snakket lite om guder og mye om øving. Man blir ikke et godt menneske ved å mene det rette, men ved å gjøre det igjen og igjen, med foreldre, naboer og sjefer, til det sitter. Omtrent som å spille piano.`,
+    **Konfucius** (551–479 f.Kr. etter tradisjonen) snakket lite om guder og mye om riktige *forhold* mellom mennesker: barn og foreldre, venner, folk og leder. Og han snakket om øving. Man blir ikke et godt menneske ved å mene det rette, men ved å gjøre det igjen og igjen, til det sitter. Omtrent som å spille piano.`,
     { tab: [["Hvem", "Bygger på", "Idé"], ["Gandhi", "Hinduisme", "Kjemp uten å skade"], ["King", "Kristendom", "Bryt urettferdige lover åpent"], ["Edhi", "Islam", "Hjelp alle, uansett tro"], ["Suttner", "Humanistiske ideer", "Krig er noe vi kan slutte med"], ["Konfucius", "Kinesisk tradisjon", "Det gode må øves"]], t: "Ulike begrunnelser kan føre til ideer som ligner" },
     { regel: "1. Hva *gjorde* personen? 2. Hvorfor, og hva bygde hen på? 3. Hvilken etisk idé viser det? 4. Hva kan kritiseres, og hva sier det om ideen?", navn: "Fire spørsmål til et forbilde" },
     { les: "Kvittering nr. 10", av: "Skrevet i låneboka", tekst: `**Salt, 90 gram.** Levert tilbake til Kristoffer mandag 28. september.
@@ -122,17 +122,12 @@ return [
     Derfor er han mitt forbilde. *Du har skrevet om en person med feil, en handling med bevis og en idé som er verdt å tenke på. Det er mer enn de fleste får til om Gandhi. 6.*` },
     `Legg merke til at Kristoffer ikke prøver å gjøre oldefaren bedre enn han var. Løgnene kommer først. Det gjør det lettere å tro på resten, særlig når han viser til et brev fra en som ikke hadde noen grunn til å skryte av ham.
 
-    Se også på begrunnelsen: «Da hadde jeg jo måttet ligge der og være en som slapp.» Han sier ikke at det ville fått gode følger. Mannen var ikke en venn. Han sier heller ikke at Gud ville det, eller at det var en regel. Han snakker om *hva slags menneske* han ville være. Filosofer kaller det **dydsetikk**: Det viktigste er ikke enkelthandlingen, men dydene, altså de gode egenskapene du øver opp, som mot, ærlighet og tålmodighet. Konfucius ville nikket. I neste kapittel møter du to filosofer som ville stilt helt andre spørsmål til mannen i vannet.
+    Se også på begrunnelsen: «Da hadde jeg jo måttet ligge der og være en som slapp.» Han sier ikke at det ville fått gode følger. Mannen var ikke en venn. Han sier heller ikke at Gud ville det, eller at det var en regel. Han snakker om *hva slags menneske* han ville være. Filosofer kaller det **dydsetikk**: Det viktigste er ikke enkelthandlingen, men dydene, altså de gode egenskapene du øver opp, som mot, ærlighet og tålmodighet. Når det du gjør, stemmer med det du mener, også når det koster, har du **integritet**. Konfucius ville nikket. I neste kapittel møter du to filosofer som ville stilt helt andre spørsmål til mannen i vannet.
 
     ### Å sammenligne to forbilder
-    Får du en oppgave der du skal sammenligne, må du velge *hva* du sammenligner. «Gandhi og King var begge flinke» er ikke en sammenligning. Slik kan du bygge den opp:
-
-    1. **Ett spørsmål til begge.** For eksempel: Hva gjør man når loven er urettferdig?
-    2. **Likhet, med eksempel.** Begge brøt loven åpent og uten vold: saltet og bussene.
-    3. **Forskjell, med forklaring.** Gandhi hentet ideen fra ahimsa, King fra nestekjærligheten i Bergprekenen.
-    4. **Så hva?** At ulike religioner kan føre til den samme metoden, viser at folk kan samarbeide uten å være enige om hvorfor.
-
-    Punkt 4 er det som skiller et middels svar fra et godt et. Mangler du noe å skrive der, prøv å fullføre setningen «Det er overraskende at …». Det er for eksempel overraskende at en kinesisk lærer, en rabbiner og en snekkersønn fra Nasaret har sagt nesten det samme uten å ha møtt hverandre, eller at en ung mann med fordommer fant på en metode som andre brukte mot fordommer.`
+    Får du en oppgave der du skal sammenligne, må du velge *hva* du sammenligner. «Gandhi og King var begge flinke» er ikke en sammenligning. Bygg den opp i fire steg:`,
+    { tab: [["Steg", "Gandhi og King"], ["1. Ett spørsmål til begge", "Hva gjør man når loven er urettferdig?"], ["2. Likhet, med eksempel", "Begge brukte ikkevold, åpent og foran alle: saltet og bussene."], ["3. Forskjell, med forklaring", "Gandhi hentet ideen fra ahimsa, King fra Bergprekenen og fra Gandhi."], ["4. Så hva?", "Ulike religioner kan føre til den samme metoden. Folk kan samarbeide uten å være enige om hvorfor."]], t: "En sammenligning i fire steg" },
+    `Steg 4 er det som skiller et middels svar fra et godt et. Mangler du noe å skrive der, prøv å fullføre setningen «Det er overraskende at …». Det er for eksempel overraskende at en kinesisk lærer, en rabbiner og en snekkersønn fra Nasaret har sagt nesten det samme uten å ha møtt hverandre, eller at en ung mann med fordommer fant på en metode som andre brukte mot fordommer.`
   ], oppg: [
     { grad: 1, sp: "Koble sammen: *Edhi*, *Suttner*, *Tutu*, *Hillel* med a) ubuntu og forsoning b) ambulanser til alle c) «Ned med våpnene!» d) hele Toraen på ett bein.", svar: "Edhi b, Suttner c, Tutu a, Hillel d" },
     { grad: 2, sp: "Hvorfor tror Aud mer på fortellingen om vannet enn på den om kenguruen? Bruk ordet *kilde*.", svar: "Fordi det finnes en kilde til: et brev fra mannen han holdt, som ikke hadde noen grunn til å pynte på det. Om kenguruen har vi bare oldefaren selv, og mormoren sier noe annet." },
@@ -142,6 +137,7 @@ return [
     { grad: 5, sp: "Skriv «Mitt forbilde» på 150–200 ord om noen som *ikke* er kjent. Begynn med en feil personen har. Ta med én handling, én kilde til at den skjedde, og én idé som kan gjelde for alle. Spør personen først hvis hen lever.", svar: "En god tekst har en ekte feil og ikke en liksomfeil («hun er for snill»), en handling som blir vist og ikke bare skrytt av, og en kilde som ikke er deg selv. Ideen bør kunne sies i én setning." }
   ] }
   ],
+  samf: v.hylle(9),
   sam: ["**Ahimsa** er å ikke skade. Gandhi brukte ideen i **satyagraha**, kamp uten vold. Saltmarsjen var i 1930.", "**Sivil ulydighet** er å bryte en urettferdig lov åpent, uten vold og med vilje til å ta straffen.", "Desmond Tutu brukte ordet **ubuntu**: Vi er mennesker gjennom hverandre. Målet var **forsoning**.", "**Den gylne regel** finnes i svært mange tradisjoner. Noen sier hva du skal gjøre, andre hva du skal la være å gjøre.", "**Guru Nanak** viste likeverd med et måltid. **Edhi** hentet alle, uansett tro.", "**Schweitzer** snakket om ærefrykt for livet, **Suttner** om at krig kan ta slutt, og **Konfucius** om at det gode må øves.", "Skill mellom **personen**, **handlingen** og **ideen**. En flekk på personen gjør ikke ideen usann, men skal ikke skjules.", "**Dydsetikk** spør hva slags menneske du vil være."] }
 ]; }];
 }

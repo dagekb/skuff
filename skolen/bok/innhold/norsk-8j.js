@@ -1,5 +1,5 @@
 /* Norsk 8, kapittel 10: språkene i Norge, muntlig innlegg og diskusjon, sjangerlek og egen tekst. Her løses gåten. Se norsk-8.js for rammen rundt.
-   Fakta sjekket mot språkloven (2022), SNL og Stortinget (kommisjonsrapport 1. juni 2023, unnskyldning 12. november 2024). «Dehan hider»: Harvards innføring i tigrinja. */
+   Fakta sjekket mot språkloven (2022), SNL og Stortinget (kommisjonsrapport 1. juni 2023, unnskyldning 12. november 2024). «Lewam leyti» (tigrinja): Omniglot, Wikivoyage og easytigrinyatyping.com. «Buorre idja»: nordsamisk. */
 {
 const { NATT, AMB, GUL8, ROD8, BLA8, GRO8, LIL8, ORA8, GRA8, PAP8, BLK8, nn, p8, r8, c8, t8, ark8, skilt8, boks8, rapport, ramme8, merk8, setn8, lapper8, hode8 } = BOKER["norsk-8"].v;
 
@@ -53,14 +53,14 @@ const BRUKS = `Les dette før bruk.
 4. Finn et sete. Er det en sekk der, ser du på sekken til noen flytter den.
 5. Se ut. Byen går forbi av seg selv. Du trenger ikke å gjøre noe.
 6. Er det noen som gråter, setter du deg ikke for nær. Ikke for langt unna heller.
-7. Etter klokka 16 om vinteren kan ruta brukes som speil.
+7. Fra september til april kan ruta brukes som speil.
 8. Trykk på knappen i god tid. Alle andre har ventet på at du skulle gjøre det.
 9. Si takk.
 10. Gå hjem.
 
 **Feilsøking**
 
-*Bussen kommer ikke.* Kontroller at det er fredag.
+*Bussen kommer ikke.* Kontroller at det er fredag eller lørdag.
 
 *Du har kjørt forbi stoppet ditt.* Bli sittende. Bussen går i ring.
 
@@ -69,18 +69,18 @@ const ETTER = `Jeg begynte med dette fordi jeg ville at noen skulle lese det jeg
 
 Det hendte aldri. Det som hendte, var at en mann leste «Tøfler» fra Sykehuset til Torget med en boks med rester på fanget. Da han var ferdig, spiste han opp risen og gikk av. Jeg vet ikke hva han syntes. Jeg har tenkt på den mannen omtrent hver dag siden september.
 
-Halvard sa at teksten måtte holde til neste stopp. Jeg trodde at det handlet om at den skulle være kort. Så trodde jeg at det handlet om at den skulle være spennende. Nå tror jeg at det handler om at det sitter noen der. De skal av snart, de har vært på jobb, eller de skal fortelle noen noe når de kommer hjem. Du får låne dem i fire minutter. Da kan du ikke bruke dem til å vise hvor flink du er.
+Oddgeir sa at teksten måtte holde til neste stopp. Jeg trodde at det handlet om at den skulle være kort. Så trodde jeg at det handlet om at den skulle være spennende. Nå tror jeg at det handler om at det sitter noen der. De skal av snart, de har vært på jobb, eller de skal fortelle noen noe når de kommer hjem. Du får låne dem i fire minutter. Da kan du ikke bruke dem til å vise hvor flink du er.
 
-Den første teksten jeg skrev om sete 3, var den fineste jeg hadde skrevet. Den hadde et språkbilde i hver linje. Den var feil fra ende til annen. Jeg hadde sett på henne i to fredager uten å spørre om noe, og så skrev jeg slutten selv.
+Den første teksten om sete 3 var det fineste jeg hadde vært med på å skrive. Jeg hadde pusset på hver eneste setning. Det hjalp ikke, for den var feil. Vi hadde sett på henne en hel kveld uten å spørre om noe, og så skrev vi slutten selv.
 
-Oddgeir skriver korte. Jeg syntes først at det var fordi han ikke kunne bedre. Så leste jeg en rapport der det sto «Ho gjekk av på Steinåsen. Ho vinka», og jeg skjønte at han hadde sett akkurat det samme som meg den kvelden, og at jeg hadde brukt en hel side på det og likevel ikke fått med at hun vinket. Hvis jeg skal lære bort én ting jeg har lært i høst, så er det den: Man ser mer når man ikke holder på å finne på hva man skal si om det.
+Oddgeir skriver korte setninger. Jeg trodde først at det var fordi han ikke kunne bedre. Så leste jeg en rapport der det sto «Ho gjekk av på Steinåsen. Ho vinka», og jeg skjønte at han hadde sett akkurat det samme som meg den kvelden, og at jeg hadde brukt en hel side på det og likevel ikke fått med at hun vinket. Hvis jeg skal lære bort én ting jeg har lært i høst, så er det den: Man ser mer når man ikke holder på å finne på hva man skal si om det.
 
-Jeg skriver fortsatt for lange setninger. Jakob har telt dem. Men jeg har begynt å gjøre noe jeg ikke gjorde før. Når jeg er ferdig med en tekst, leser jeg den høyt i bussen, helt lavt, mellom to stopp, og så ser jeg på dem som sitter der, og spør meg selv om den er sann når de er med.
+Jeg skriver fortsatt for lange setninger. Jakob har telt dem. Men jeg har begynt å gjøre noe jeg ikke gjorde før. Når jeg er ferdig med en tekst, leser jeg den med stemme, men helt lavt, i bussen mellom to stopp, og så ser jeg på dem som sitter der, og spør meg selv om den er sann når de er med.
 
 Hvis den ikke er det, stryker jeg.`;
 
 /* God natt på seks språk, i bussvinduer */
-const vinduer8 = () => { const v = [["norsk", "God natt"], ["nordsamisk", "Buorre idjá"], ["tyrkisk", "İyi geceler"], ["polsk", "Dobranoc"], ["tigrinja", "Dehan hider"], ["engelsk", "Good night"]]; return ark8(640, 236, r8(6, 6, 628, 206, "#c23f1c", 18) + r8(6, 188, 628, 12, "#8f2c12") + v.map(([n, s], i) => { const x = 24 + (i % 3) * 200, y = 20 + (i / 3 | 0) * 84; return r8(x, y, 192, 76, GUL8, 6, `stroke="${BLK8}" stroke-width="2"`) + t8(x + 96, y + 34, s, { s: 22, v: 700, f: BLK8 }) + t8(x + 96, y + 60, n, { s: 17, v: 500, f: BLK8 }); }).join("") + c8(130, 210, 22, "#101319") + c8(130, 210, 9, "#8b9099") + c8(510, 210, 22, "#101319") + c8(510, 210, 9, "#8b9099"), "Seks bussvinduer med «god natt» på norsk, nordsamisk, tyrkisk, polsk, tigrinja og engelsk.", 600); };
+const vinduer8 = () => { const v = [["norsk", "God natt"], ["nordsamisk", "Buorre idja"], ["tyrkisk", "İyi geceler"], ["polsk", "Dobranoc"], ["tigrinja", "Lewam leyti"], ["engelsk", "Good night"]]; return ark8(640, 236, r8(6, 6, 628, 206, "#c23f1c", 18) + r8(6, 188, 628, 12, "#8f2c12") + v.map(([n, s], i) => { const x = 24 + (i % 3) * 200, y = 20 + (i / 3 | 0) * 84; return r8(x, y, 192, 76, GUL8, 6, `stroke="${BLK8}" stroke-width="2"`) + t8(x + 96, y + 34, s, { s: 22, v: 700, f: BLK8 }) + t8(x + 96, y + 60, n, { s: 17, v: 500, f: BLK8 }); }).join("") + c8(130, 210, 22, "#101319") + c8(130, 210, 9, "#8b9099") + c8(510, 210, 22, "#101319") + c8(510, 210, 9, "#8b9099"), "Seks bussvinduer med «god natt» på norsk, nordsamisk, tyrkisk, polsk, tigrinja og engelsk.", 600); };
 /* Et språk som blir borte og kommer tilbake */
 const slekt8 = () => { const l = [["Oldemor", "f. 1920", "snakket samisk hjemme", 1], ["Mormor", "f. 1945", "fikk ikke bruke det på skolen", .55], ["Mor", "f. 1972", "lærte det ikke hjemme", .08], ["Datter", "f. 2004", "lærer det på nytt", .7]]; return ark8(640, 196, p8("M80 62H560", "none", "color-mix(in srgb,var(--ink) 40%,var(--kort))", 3) + l.map(([n, a, h, d], i) => { const x = 80 + i * 160; return c8(x, 62, 34, "var(--kort)", `stroke="var(--ink)" stroke-width="3"`) + c8(x, 62, 30 * Math.sqrt(d), GRO8) + t8(x, 122, n, { s: 19, v: 700 }) + t8(x, 143, a, { s: 17, v: 500 }) + h.replace(/^(.{6,17}) (.*)$/, "$1\n$2").split("\n").map((t, j) => t8(x, 166 + j * 20, t, { s: 17, v: 500 })).join(""); }).join(""), "Fire generasjoner. Oldemor snakket samisk hjemme. Mormor fikk ikke bruke det på skolen. Mor lærte det ikke hjemme. Datteren lærer det på nytt.", 620); };
 /* Den tomme ramma: glasset speiler */
@@ -91,15 +91,15 @@ const kapittel10 = { navn: "Vendeplassen", f: skilt8(10), laer: ["å gjøre rede
     `Dette er det siste stoppet på runden. Det er også det siste kapitlet, og det er fire ting igjen: språkene på bussen, et møte i fylkestinget, ei lita bok med to kolonner og en ramme som fortsatt er tom.`],
   del: [
     { navn: "Hvem snakker her?", ferd: ["l8-spraknorge"], km: "KM14195 KM14196", inn: [
-      `Dawit hadde ført liste siden august. Ikke over hva folk *sa*, for det er deres sak, men over hvilke språk han hørte. Fredag 10. desember kom han til fjorten. Nesten alltid hører han noen si god natt, og det er ikke alltid på norsk:`,
-      { f: vinduer8(), t: "«Dehan hider» er skrevet med norske bokstaver. Tigrinja har sin egen skrift." },
+      `Dawit hadde ført liste siden september. Ikke over hva folk *sa*, for det er deres sak, men over hvilke språk han hørte. Fredag 10. desember kom han til fjorten. Nesten alltid hører han noen si god natt, og det er ikke alltid på norsk:`,
+      { f: vinduer8(), t: "«Lewam leyti» er skrevet med latinske bokstaver. Tigrinja har sin egen skrift." },
       `### Hvilke språk har Norge?
 
-Det finnes over hundre språk i bruk i Norge. Noen av dem har en egen plass i **språkloven**, som gjelder fra 2022. Den nevner:`,
+Ingen har full oversikt over hvor mange språk som er i bruk i Norge, men det er mange. Noen av dem har en egen plass i **språkloven**, som gjelder fra 2022. Den nevner:`,
       { tab: [["Språk", "Hva loven sier"], ["**Norsk**: bokmål og nynorsk", "Nasjonalt hovedspråk. De to skriftspråkene er likeverdige."], ["**Samiske språk**, blant andre nordsamisk, lulesamisk og sørsamisk", "Urfolksspråk. Likeverdige med norsk."], ["**Kvensk, romani og romanes**", "Nasjonale minoritetsspråk"], ["**Norsk tegnspråk**", "Nasjonalt tegnspråk"]] },
       `**Samene** er **urfolk** i Norge. Det betyr at de bodde i områdene sine før statsgrensene ble trukket. Samisk er ikke i slekt med norsk, men med finsk og kvensk. **Nasjonale minoriteter** er folkegrupper med lang tilknytning til landet, for eksempel kvener/norskfinner, romanifolket/taterne og rom.
 
-De to som ler bakerst, er **Aksel** og søsteren hans. De snakker **norsk tegnspråk**. Mange tror at det er norsk med hendene, eller at det er likt i hele verden. Begge deler er feil. Norsk tegnspråk har sin egen grammatikk, og de fleste land har sitt eget tegnspråk. «Jeg er den eneste på bussen som kan føre en samtale når motoren går», skrev Aksel til Dawit på en lapp.
+De to som ler bakerst, er **Aksel** og søsteren hans. De snakker **norsk tegnspråk**. Mange tror at det er norsk med hendene, eller at det er likt i hele verden. Begge deler er feil. Norsk tegnspråk har sin egen grammatikk, og de fleste land har sitt eget tegnspråk. «Vi er de eneste på bussen som kan føre en samtale når motoren går», skrev Aksel til Dawit på en lapp.
 
 ### Hvorfor trengs en lov?
 
@@ -111,7 +111,7 @@ I omkring hundre år, fra midten av 1800-tallet, førte staten en **fornorskings
 
 Fram til 1814 var Norge i union med Danmark, og folk skrev dansk. Det fortsatte de med, også etter at unionen var slutt. Hvordan skulle man skrive norsk? To menn hadde hvert sitt svar. **Ivar Aasen** reiste rundt, samlet dialekter og laget et nytt skriftspråk av dem: *landsmål*. **Knud Knudsen** ville endre det danske skriftspråket litt etter litt, så det ble likere talen i byene. I 1885 vedtok Stortinget at de to skriftspråkene skulle være likestilt. Siden 1929 har de hett **nynorsk** og **bokmål**. I 2025 hadde omtrent én av ni elever i grunnskolen nynorsk som hovedmål. Mer om denne historien får du på 9. trinn.
 
-Husk at dette gjelder *skrift*. Ingen snakker bokmål eller nynorsk. Vi snakker **dialekter**, og alle er like riktige.
+Husk at dette gjelder *skrift*. Til daglig snakker vi **dialekter**, og alle er like riktige. Noen, for eksempel mange av dem som leser nyheter, legger talen tett opp til bokmål eller nynorsk.
 
 ### Flere språk i ett hode
 
@@ -120,7 +120,7 @@ Dawit snakker tigrinja med foreldrene, norsk med vennene, litt engelsk når han 
       { feil: "Bokmål er vanlig norsk, og nynorsk er en dialekt.", rett: "Bokmål og nynorsk er to skriftspråk. Dialekter er det vi snakker.\n\nMange dialekter ligner mer på nynorsk enn på bokmål, og derfor blandes begrepene." },
       { regel: "- **Skriftspråk**: bokmål og nynorsk.\n- **Dialekt**: måten vi snakker på et sted.\n- **Urfolksspråk**: de samiske språkene.\n- **Minoritetsspråk**: kvensk, romani og romanes.\n- **Tegnspråk**: eget språk med egen grammatikk.", navn: "Hold dem fra hverandre" },
       { snakk: "Hvilke språk og dialekter finnes i klassen? Når bruker dere dem, og når lar dere være? Er det noen dere har lagt om språket for? Ingen må svare." },
-      { tenk: "En mann i sete 11 ringer bestemora si hver fredag og avslutter med «Buorre idjá». Han forteller Dawit at han lærte samisk som voksen. Hvorfor er det annerledes å lære et språk på nytt enn å lære et nytt språk?", svar: "Det er et språk han kunne ha hatt fra før. For mange handler det om familie og om noe som ble tatt fra dem, og ikke bare om ord. Det kan være sårt å bli rettet på i sitt eget språk. Samtidig kan han nå snakke med bestemora på det språket hun lærte først." }
+      { tenk: "En mann i sete 11 ringer bestemora si hver fredag og avslutter med «Buorre idja». Han forteller Dawit at han lærte samisk som voksen. Hvorfor er det annerledes å lære et språk på nytt enn å lære et nytt språk?", svar: "Det er et språk han kunne ha hatt fra før. For mange handler det om familie og om noe som ble tatt fra dem, og ikke bare om ord. Det kan være sårt å bli rettet på i sitt eget språk. Samtidig kan han nå snakke med bestemora på det språket hun lærte først." }
     ], oppg: [
       { grad: 1, sp: "Skriftspråk, dialekt, urfolksspråk eller minoritetsspråk?\na) nynorsk\nb) lulesamisk\nc) stavangersk\nd) kvensk", svar: "a) Skriftspråk. b) Urfolksspråk. c) Dialekt. d) (Nasjonalt) minoritetsspråk." },
       { grad: 2, sp: "Rett påstandene:\na) Tegnspråk er likt over hele verden.\nb) Samisk ligner på norsk fordi det snakkes i Norge.\nc) Barn blir forvirret av å lære to språk.", svar: "a) De fleste land har sitt eget tegnspråk med egen grammatikk. b) Samisk er i slekt med finsk og kvensk, ikke med norsk. c) Det er ikke noe forskerne finner støtte for. Barn kan lære flere språk samtidig." },
@@ -142,7 +142,7 @@ Et innlegg er ikke en tekst som leses opp. Den som *leser*, kan gå tilbake. Den
 - **Stikkord** i hånda, ikke hele manus. Lær den første og den siste setningen utenat.
 - **Se på noen.** Velg tre ansikter: ett til venstre, ett i midten og ett til høyre.
 
-Tre minutter er omtrent 350 ord. Emine brukte rundt 200. Resten var pauser, og en politiker som måtte snyte seg.`,
+Tre minutter er nesten 400 ord. Emine brukte rundt 200. Resten var pauser, og en politiker som måtte snyte seg.`,
       { f: F.flyt(["**Vekk**: noe konkret, ikke «jeg skal snakke om»", "**Si det**: hovedtanken, i én setning", "**Vis det**: ett eksempel eller ett tall", "**Svar**: det beste motargumentet", "**Be om noe**: Hva skal de gjøre?"]), t: "Fem trinn. Hvert av dem får plass på ett stikkordkort." },
       `### Når du er nervøs
 
@@ -205,7 +205,7 @@ De ni tekstene på bussen ble til på omtrent samme måte. Slik gjør du det:
       { grad: 2, sp: "Skriv en værmelding på fire setninger for stemningen i en matematikktime.", svar: "For eksempel: «Lett bris ved vinduene. Tåke midt i klasserommet fra oppgave 4, og tåka ventes å tetne utover. Fare for lokale skurer ved siste rad. Oppklaring når klokka ringer.» Formen holder når alle setningene kunne ha stått i en ekte værmelding." },
       { grad: 3, sp: "Skriv en egen bruksanvisning på åtte–ti punkter for noe som ikke trenger bruksanvisning: et søsken, en mandag, et vennskap. Ha med en del for feilsøking.", svar: "Bruk bydeform hele veien, og hold tonen saklig. La minst ett punkt være alvorlig. Det virker sterkest når resten er morsomt, slik punkt 6 gjør hos Dawit." },
       { grad: 4, sp: "Ta en tekst du har skrevet dette året. Lag en sammensatt versjon av den med bilde, tegning, lyd eller film. Bildet skal *utfylle* eller *motsi*, ikke gjenta. Forklar valgene på 100 ord.", svar: "Forklaringen bør vise at du har tenkt på hva hvert uttrykk gjør best. Ord kan si hva noen tenker, og bilder kan vise mange ting på en gang. Lyd bestemmer tempoet. Hvis du kan fjerne bildet uten at noe forandrer seg, gjentar det bare." },
-      { grad: 5, sp: "Skriv teksten til den tiende ramma. Velg sjanger og målform selv. Den skal holde til neste stopp, altså mellom to og fire minutter når den leses høyt. Skriv også en vurdering på 150 ord: Hva lånte du fra tekstene i denne boka, og hva er bare ditt?", svar: "Det finnes ingen fasit. Les den høyt med klokke. Be to personer svare på *Hva husker du?* og *Hvor falt du av?* Vurderingen bør nevne konkrete tekster og grep, for eksempel slutten i «Tøfler», tallene hos Oddgeir eller detaljene i «Steinen», og et sted der du gjorde noe annet." }
+      { grad: 5, sp: "Skriv teksten til den tiende ramma. Velg sjanger og målform selv. Den skal holde til neste stopp, altså høyst fire minutter når den leses høyt. Skriv også en vurdering på 150 ord: Hva lånte du fra tekstene i denne boka, og hva er bare ditt?", svar: "Det finnes ingen fasit. Les den høyt med klokke. Be to personer svare på *Hva husker du?* og *Hvor falt du av?* Vurderingen bør nevne konkrete tekster og grep, for eksempel slutten i «Tøfler», tallene hos Oddgeir eller detaljene i «Steinen», og et sted der du gjorde noe annet." }
     ] },
     { navn: "Test deg selv", km: "KM14193 KM14188 KM14196", inn: [
       `To tekster er igjen. Den første er en vaktrapport på nynorsk, og den andre er et **essay**: en personlig tekst der noen tenker høyt om noe de har opplevd. Les begge før du begynner på oppgavene.

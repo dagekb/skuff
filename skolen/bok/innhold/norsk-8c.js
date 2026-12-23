@@ -78,7 +78,7 @@ En person i en tekst er **flat** når hen bare har én egenskap: den sure naboen
     ], antall: [1, 1, 1, 0, 0] },
     { navn: "Å være fjorten", ferd: ["l8-ungdom"], km: "KM14198 KM14193", inn: [
       `Den neste fredagen hadde Borghild med seg en konvolutt. «Dere ville vite hvem jeg er», sa hun. «Da får dere begynne med begynnelsen.» I konvolutten lå et brev hun hadde skrevet til broren sin da hun var fjorten. Han var på sjøen og tok vare på det.`,
-      { les: "Et brev fra 1963", av: "Borghild, 14 år, september 1963. Den obligatoriske skolen var sju år, og mange begynte i arbeid etterpå. Realskolen var frivillig og ga videre utdanning.", tekst: BREV63 },
+      { les: "Et brev fra 1963", av: "Borghild, 14 år, september 1963. Den obligatoriske skolen var sju år de fleste steder, og mange begynte i arbeid etterpå. Realskolen var frivillig og ga videre utdanning.", tekst: BREV63 },
       `Tekster om å være ung finnes i alle sjangre: romaner, dagbøker, brev, spørrespalter, sanger, aviser og filmer. De ligner på hverandre på tvers av tidene, for mye av det samme står på spill: å **høre til**, å bli **selvstendig** og å finne ut **hvem man er**.
 
 Når du leser en slik tekst, kommer du langt med tre spørsmål:
@@ -91,7 +91,7 @@ Når du leser en slik tekst, kommer du langt med tre spørsmål:
 
 ### Det som er annerledes, og det som ikke er det
 
-Mye i brevet er borte. Femtenåringer har ikke huspost lenger, og alle får gå på skole til de er ferdige med videregående. Men å bli møtt med feil forventninger er ikke gått ut på dato. Les denne teksten, som er skrevet 64 år senere:`,
+Mye i brevet er borte. Fjortenåringer har ikke huspost lenger, og alle har rett til videregående opplæring. Men å bli møtt med feil forventninger er ikke gått ut på dato. Les denne teksten, som er skrevet 64 år senere:`,
       { les: "Tirsdag", av: "Fra dagboka til Live Sætre. Hun har sagt ja til at den trykkes her, men først etter jul.", tekst: `Norsk i tredje time. Jeg sa «jeg» 41 ganger i løpet av dagen. Jeg telte, for å ha noe å tenke på.
 
 I Fyresdal sa jeg aldri «jeg». Der sa jeg «eg», og det var ingen som hørte det. Her hører alle det. Den første dagen var det en som sa: «Åh, si noe mer!» Det var ikke stygt ment. Han smilte. Men da fant jeg ut at jeg kunne velge om jeg skulle være hun med dialekten eller bare hun nye. På skjemaet fra skolen krysset jeg av for bokmål.
@@ -122,21 +122,23 @@ Den samme høsten sto dette i Tverrsund Blad: *«Ungdom i dag ser ikke opp fra s
       `Før teksten om Borghild ble kastet, gikk Jakob gjennom den med to tusjer. Verbene fikk rødt, og adjektivene fikk blått. Det ble langt mer rødt enn blått. «Så det er ikke adjektivene som ødela den», sa han. «Det er ett av dem.» Det var *ensom*.
 
 For å si noe slikt må man vite hva slags ord man ser på. Ordene deles inn i ti **ordklasser** etter hva de gjør. Fem av dem kan bøyes eller står til et substantiv. Fem av dem er som regel uten bøying.`,
-      { tab: [["Ordklasse", "Jobben", "Eksempler"], ["substantiv", "navn på ting, folk og begreper", "buss, Borghild, frihet"], ["verb", "det som skjer eller er", "kjøre, nikker, var"], ["adjektiv", "hvordan noe er", "grå, liten, ensom"], ["pronomen", "står i stedet for et substantiv", "hun, den, noen"], ["determinativ", "står til et substantiv og peker det ut", "**min** kåpe, **tre** runder, **den** bussen"], ["adverb", "når, hvor, hvordan, hvor mye", "nå, der, aldri, veldig"], ["preposisjon", "plass, tid og retning", "på, etter, til, mellom"], ["konjunksjon", "binder sammen like ledd", "og, eller, men, for"], ["subjunksjon", "innleder en leddsetning", "at, om, fordi, hvis"], ["interjeksjon", "utrop og svar", "hei, ja, au"]] },
+      { tab: [["Ordklasse", "Jobben", "Eksempler"], ["substantiv", "navn på ting, folk og begreper", "buss, Borghild, frihet"], ["verb", "det som skjer eller er", "kjøre, nikker, var"], ["adjektiv", "hvordan noe er", "grå, liten, ensom"], ["pronomen", "står i stedet for et substantiv", "hun, den, hvem"], ["determinativ", "står til et substantiv og peker det ut", "**min** kåpe, **tre** runder, **den** bussen"], ["adverb", "når, hvor, hvordan, hvor mye", "nå, der, aldri, veldig"], ["preposisjon", "plass, tid og retning", "på, etter, til, mellom"], ["konjunksjon", "binder sammen like ledd", "og, eller, men, for"], ["subjunksjon", "innleder en leddsetning", "at, om, fordi, hvis"], ["interjeksjon", "utrop og svar", "hei, ja, au"]] },
       `### Det er setningen som bestemmer
 
 Du kan ikke pugge hvilken ordklasse et ord tilhører, for det samme ordet kan ha ulike jobber. Se på *så*:`,
       { f: `<div style="display:grid;gap:14px">${setn8([["Hun", ""], ["så", "verb", ROD8], ["på dørene.", ""]])}${setn8([["Bussen var", ""], ["så", "adverb", BLA8], ["sen.", ""]])}${setn8([["Det regnet,", ""], ["så", "konjunksjon", GRO8], ["vi ventet inne.", ""]])}</div>`, t: "Samme ord, tre jobber." },
       `### To som blandes: pronomen og determinativ
 
-Ord som *den, dette, noen* og *hans* kan være begge deler. Se om ordet står **alene** eller **til et substantiv**:
+Ordene *den, det* og *de* kan være begge deler. Se om ordet står **alene** eller **til et substantiv**:
 
 - *Den går klokka 22.40.* Ordet står alene, i stedet for *bussen*. Det er et **pronomen**.
 - *Den bussen går klokka 22.40.* Ordet står til *bussen*. Det er et **determinativ**.
 
+Andre ord som peker ut, eier eller teller, for eksempel *denne, min, noen* og *alle*, er determinativer i ordboka også når substantivet er utelatt: *Denne er min.*
+
 ### To andre som blandes: verb og substantiv
 
-Ord for handlinger er ikke alltid verb. *Kjøring* er et substantiv: Du kan si *kjøringen*, men ikke *i går kjøringte vi*. Når du er i tvil, prøver du å bøye ordet. Kan det få *-en*, *-a* eller *-et* og flertall, er det et substantiv. Kan det stå i fortid, er det et verb.
+Ord for handlinger er ikke alltid verb. *Kjøring* er et substantiv: Du kan si *kjøringen*, men ikke *i går kjøringte vi*. Når du er i tvil, prøver du å bøye ordet. Kan det stå i bestemt form (*kjøringen*), er det et substantiv. Kan det stå i fortid (*kjørte*), er det et verb.
 
 ### Hva skal vi med det?
 
@@ -148,15 +150,15 @@ Ordklasser er verktøy når du skal gjøre en tekst bedre. Du vet hva du skal le
 - **Substantivene** gjør den konkret. *Fugl* er bra. *Skjære* er bedre.`,
       { f: merk8(`Det var en veldig gammel, sliten og litt trist mann som egentlig bare gikk ganske sakte inn på bussen. [1]
 
-En mann subbet inn på bussen i tøfler. [2]`, ["Tre adjektiver, og fire adverb som sier omtrent ingenting: *veldig, litt, egentlig, ganske*. (*Bare* er det femte.)", "Ett verb og ett substantiv gjør hele jobben. Nå kan vi se ham."], { tittel: "Før og etter" }) },
+En mann subbet inn på bussen i tøfler. [2]`, ["Tre adjektiver, og fem adverb som sier omtrent ingenting: *veldig, litt, egentlig, bare, ganske*.", "Ett verb og ett substantiv gjør hele jobben. Nå kan vi se ham."], { tittel: "Før og etter" }) },
       { eks: "Finn ordklassen til hvert ord: *Den lille boka lå alltid på fanget hennes.*", los: ["**Den** står til *boka*, så det er et determinativ. **lille** sier hvordan boka er: adjektiv.", "**boka** og **fanget** kan bøyes i entall og flertall: substantiver.", "**lå** står i fortid: verb. **alltid** sier når og kan ikke bøyes: adverb.", "**på** viser plass: preposisjon. **hennes** står til *fanget* og sier hvem sitt det er: determinativ."] },
       { feil: "«Svømming» er et verb, for det er noe man gjør.", rett: "«Svømming» er et substantiv: *svømminga var avlyst*. Verbet er *å svømme*.\n\nSpør ikke hva ordet handler om. Spør hvordan det kan bøyes, og hva det gjør i setningen." },
       { regel: "1. Kan ordet bøyes? Da er det substantiv, verb, adjektiv, pronomen eller determinativ.\n2. Står det alene i stedet for et navn på noe? Pronomen. Står det til et substantiv og peker det ut? Determinativ.\n3. Kan det ikke bøyes? Se på jobben: Sier det når eller hvordan (adverb), viser det plass (preposisjon), binder det sammen (konjunksjon) eller innleder det en leddsetning (subjunksjon)?", navn: "Slik finner du ordklassen" },
-      `Pass på at reglene er hjelpemidler og ikke lover. Noen adjektiver bøyes ikke (*bra, ekstra*), og noen adverb gjør det (*fort, fortere, fortest*). Er du i tvil, står ordklassen i ordboka.`,
+      `Pass på at reglene er hjelpemidler og ikke lover. Noen adjektiver bøyes ikke (*bra, ekstra*), og noen adverb gjør det (*ofte, oftere, oftest*). Er du i tvil, står ordklassen i ordboka.`,
       { tenk: "«Det var hun som kunne brøk.» Hvilken ordklasse er *brøk*? Hva slags ordklasse kunne ha stått der i stedet, og hvordan ville setningen da ha endret seg?", svar: "*Brøk* er et substantiv. Der kunne det stått et annet substantiv («kunne tysk»), eller et verb i infinitiv («kunne regne», «kunne svømme»). Da blir *kunne* et hjelpeverb, og setningen sier hva hun var i stand til å gjøre." }
     ], oppg: [
       { grad: 1, sp: "Skriv ordklassen til ordene i kursiv: *Oddgeir* *drakk* *kald* kaffe *på* Vendeplassen, *og* han klaget *aldri*.", svar: "Oddgeir: substantiv. drakk: verb. kald: adjektiv. på: preposisjon. og: konjunksjon. aldri: adverb." },
-      { grad: 2, sp: "Pronomen eller determinativ?\na) *Denne* er min.\nb) *Denne* blyanten er kort.\nc) *Noen* har glemt en paraply.\nd) *Noen* passasjerer sov.", svar: "a) Denne: pronomen (står alene). (*Min* er et determinativ.) b) Determinativ. c) Pronomen. d) Determinativ." },
+      { grad: 2, sp: "Pronomen eller determinativ?\na) *Den* er nesten brukt opp.\nb) *Den* blyanten er kort.\nc) *De* gikk av på Torget.\nd) *De* passasjerene sov.", svar: "a) Pronomen, for det står alene. b) Determinativ, for det står til *blyanten*. c) Pronomen. d) Determinativ." },
       { grad: 3, sp: "Skriv tre setninger der ordet *fisker* eller *lys* har ulik ordklasse. Du trenger minst to ordklasser.", svar: "For eksempel: «Han er fisker.» (substantiv) «Hun fisker hver kveld.» (verb) «Se på det lyset!» / «Et lys sto i vinduet.» (substantiv) «Natta var lys.» (adjektiv) «Lys på meg med lykta!» (verb)" },
       { grad: 4, sp: "Rediger dette avsnittet. Bruk det du vet om verb, adjektiver og adverb, og stryk minst en tredel av ordene:\n«Det var en veldig mørk og kald og litt skummel kveld, og jeg gikk egentlig ganske fort nedover den lange, mørke gata, for jeg var faktisk litt redd.»", svar: "For eksempel: «Det var mørkt. Jeg hastet nedover gata og så meg tilbake.» Småordene *veldig, litt, egentlig, ganske, faktisk* er borte, *mørk* står bare én gang, og redselen vises i stedet for å forklares." },
       { grad: 5, sp: "Ta en halv side av en tekst du har skrevet, og tell: Hvor mange verb, adjektiver og adverb har du? Hvilke verb går igjen? Skriv tre setninger om hva tellingen forteller om måten du skriver på, og endre det du ikke er fornøyd med.", svar: "Mange finner ut at *var*, *hadde* og *gikk* utgjør det meste av verbene. Det er ikke feil, men det er et sted å begynne. En god vurdering nevner et konkret mønster («jeg bruker alltid to adjektiver») og viser en setning før og etter." }
@@ -193,13 +195,13 @@ Det ble stille på den måten det blir når folk later som de snakker videre.
 
 Jeg stakk hånda i lomma. Han hadde rett. Jeg kom gjennom hullet med to fingre, og helt nede i kanten kjente jeg noe hardt og rundt.
 
-Han så at jeg fant det. Han så ut som om han hadde tenkt å si noe mer. Så dro han opp glidelåsen på sin egen jakke, den var også litt for stor, og gikk inn.
+Han så at jeg fant det. Han så ut som om han hadde tenkt å si noe mer. Så dro han opp glidelåsen på sin egen jakke – den var også litt for stor – og gikk inn.
 
-Det var en kinobillett, brettet mange ganger rundt en femkrone. *Voksen: 1. Barn: 1.* Datoen var for fire år siden.
+Det var en kinobillett, brettet mange ganger rundt en femkrone. *Voksen: 1. Barn: 1.* Datoen var fire år gammel.
 
 Jeg har ikke gitt den tilbake. Jeg har ikke kastet den heller. Den ligger i lomma, den høyre, den uten hull.` },
       { tab: [["Utkast 1", "Utkast 3"], ["«Jeg var flau.»", "Han går med haka ned hele uka."], ["Vendepunktet er én setning.", "Vendepunktet er en scene med replikker."], ["Kasper er en rolle.", "Kasper har sin egen historie, og vi får bare se en flik av den."], ["Slutten forklarer.", "Slutten viser hva jeg-personen gjør med billetten."]] },
-      `Legg merke til ett ord i utkast 3: *også*. «Den var også litt for stor.» Det er det ordet som gjør at Kasper blir rund. Sivert satte det inn helt til slutt.
+      `Legg merke til ett ord i utkast 3: *også*. Jakka til Kasper «var også litt for stor». Det er det ordet som gjør at Kasper blir rund. Sivert satte det inn helt til slutt.
 
 ### 5. Rediger i to runder
 
@@ -245,7 +247,7 @@ Han gikk ut og lot døra stå på gløtt. På puta lå telefonen min. Den hadde 
       `Rettelsen gjaldt symaskinen. Dawit hadde skrevet at den var fra 1984.`
     ], oppg: [
       { grad: 1, sp: "Finn i teksten:\na) noe faren *gjør*\nb) noe han *sier*\nc) noe han *har rundt seg*\nd) hvordan *andre* reagerer på ham", svar: "For eksempel: a) Han lader telefonen til Dawit. b) «Det er garanti på deg.» c) En skuff med bruksanvisninger, en timeplan i lommeboka. d) De som kjenner ham, begynner å le før han er ferdig." },
-      { grad: 2, sp: "Skriv ordklassen til ordene i kursiv:\n«*Han* satte seg på sengekanten, *tok* på seg *brillene* og bladde opp *bakerst*.»", svar: "Han: pronomen. tok: verb. brillene: substantiv. bakerst: adverb." },
+      { grad: 2, sp: "Skriv ordklassen til ordene i kursiv:\n«*Han* satte seg på sengekanten, *tok* på seg *brillene* *og* bladde opp bakerst.»", svar: "Han: pronomen. tok: verb. brillene: substantiv. og: konjunksjon." },
       { grad: 3, sp: "«Han påstår at han ikke bryr seg.» Hvor i teksten ser du at ord og handling ikke stemmer? Hva forteller det om ham?", svar: "Han sier at han ikke bryr seg om skolen, men har timeplanen i lommeboka og maten klar på onsdager. Han bryr seg svært mye, men viser det gjennom det han gjør, og med humor i stedet for store ord." },
       { grad: 3, sp: "Er personskildringen for det meste direkte eller indirekte? Finn ett eksempel på hver type.", svar: "For det meste indirekte: «På puta lå telefonen min. … Nå var den fulladet.» Direkte: «Derfor snakker pappa litt annerledes enn andre.» Han sier aldri rett ut at faren er omsorgsfull." },
       { grad: 4, sp: "«Han sier at romaner er vanskelige fordi folk i dem ikke mener det de sier.» Forklar hvordan faren selv er et eksempel på akkurat det.", svar: "Faren sier «Har du ringt ham?» og leser om støpselet, men han snakker egentlig om vennskapet til Dawit. Han sier at det er garanti på sønnen, og mener at han er glad i ham. Han gjør altså det samme som folk i romaner. Teksten lar leseren oppdage det selv." },

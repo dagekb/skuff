@@ -29,7 +29,7 @@ Det er slik det skal være. Vi snakker ikke i ferdige setninger. Vi begynner på
       `På opptaket begynte Tor-Arne slik: «Jeg begynner jo klokka to da.» I ramma står det «Klokka to begynner jeg.» Ordene er nesten de samme. Likevel er den ene en opplysning og den andre en åpning. For å forstå hva som skjedde, må du kunne plukke en setning fra hverandre.
 
 Et **setningsledd** er en del av setningen med en bestemt jobb. Et ledd kan være ett ord eller mange. Begynn alltid med **verbalet**, for det er det alt henger på.`,
-      { tab: [["Ledd", "Slik finner du det", "Eksempel"], ["**verbal**", "Hva skjer, eller hva er?", "Han **har bakt** brød."], ["**subjekt**", "Hvem eller hva + verbalet?", "**Bakeren** sover."], ["**direkte objekt**", "Hva eller hvem + verbal + subjekt?", "Han lager **brød**."], ["**indirekte objekt**", "Til hvem?", "Han gir **naboen** et brød."], ["**subjektspredikativ**", "Hva er subjektet? (etter *være, bli, hete*)", "Natta er **stille**."], ["**adverbial**", "Når, hvor, hvordan, hvorfor?", "Han begynner **klokka to**."]] },
+      { tab: [["Ledd", "Slik finner du det", "Eksempel"], ["**verbal**", "Hva skjer, eller hva er?", "Han **har bakt** brød."], ["**subjekt**", "Hvem eller hva + verbalet?", "**Bakeren** sover."], ["**direkte objekt**", "Hva eller hvem + verbal + subjekt?", "Han lager **brød**."], ["**indirekte objekt**", "Til (eller for) hvem?", "Han gir **naboen** et brød."], ["**subjektspredikativ**", "Hva er subjektet? (etter *være, bli, hete*)", "Natta er **stille**."], ["**adverbial**", "Når, hvor, hvordan, hvorfor?", "Han begynner **klokka to**."]] },
       { f: `<div style="display:grid;gap:16px">${setn8([["Tor-Arne", "S"], ["har bakt", "V"], ["brød", "DO"], ["i trettien år", "A"]])}${setn8([["Klokka fire", "A"], ["gir", "V"], ["han", "S"], ["katta", "IO"], ["en skorpe", "DO"]])}${setn8([["Brød", "S"], ["er", "V"], ["et rart yrke", "subjektspredikativ", ORA8]])}</div>` },
       `### Objekt eller predikativ?
 
@@ -69,14 +69,14 @@ Live rettet *drikki* til *drukket* og *hang vi opp* til *hengte vi opp*. Resten 
 
 ### To slags verb
 
-**Svake verb** får en endelse i preteritum: *baker – bakte, kaster – kastet, bor – bodde*. De fleste verb er svake, og alle nye verb blir det: *strømmet, googlet, scrollet*.
+**Svake verb** får en endelse i preteritum: *baker – bakte, kaster – kastet, bor – bodde*. De fleste verb er svake, og nye verb blir det også: *strømmet, googlet, scrollet*.
 
 **Sterke verb** får ingen endelse. De skifter som regel vokal i stedet: *drikker – drakk, skriver – skrev*. De er færre, men de er blant dem vi bruker mest, og derfor må de sitte.`,
-      { tab: [["Mønster", "Infinitiv", "Preteritum", "Har …"], ["i – a – u", "drikke, finne, sitte", "drakk, fant, satt", "drukket, funnet, sittet"], ["i – e – e", "skrive, gripe, bli", "skrev, grep, ble", "skrevet, grepet, blitt"], ["y – ø – ø", "fryse, krype, lyve", "frøs, krøp, løy", "frosset, krøpet, løyet"], ["æ/e – a – å", "bære, stjele, skjære", "bar, stjal, skar", "båret, stjålet, skåret"], ["a – o – a/å", "dra, slå, ta", "dro, slo, tok", "dratt, slått, tatt"]], t: "Kan du ett verb i et mønster, kan du flere. Men mønstrene lekker: *sitte* får ikke u, og *fryse* får o." },
+      { tab: [["Mønster", "Infinitiv", "Preteritum", "Har …"], ["i – a – u", "drikke, finne, sitte", "drakk, fant, satt", "drukket, funnet, sittet"], ["i – e – e", "skrive, gripe, drive", "skrev, grep, drev", "skrevet, grepet, drevet"], ["y – ø – ø", "fryse, krype, lyve", "frøs, krøp, løy", "frosset, krøpet, løyet"], ["æ/e – a – å", "bære, stjele, skjære", "bar, stjal, skar", "båret, stjålet, skåret"], ["a/å – o – a/å", "dra, slå, ta", "dro, slo, tok", "dratt, slått, tatt"]], t: "Kan du ett verb i et mønster, kan du flere. Men mønstrene lekker: *sitte* får ikke u, og *fryse* får o." },
       `### Når samme verb finnes i to utgaver
 
 Noen verb har både en sterk og en svak bøyning, og de betyr ikke helt det samme. Den **sterke** brukes når noe skjer av seg selv. Den **svake** brukes når noen gjør noe med noe.`,
-      { tab: [["Av seg selv (sterk)", "Noen gjør det (svak)"], ["Skiltet **hang** over døra.", "Vi **hengte** opp skiltet."], ["Bakeriet **brant** i 1999.", "Han **brente** brødene."], ["Det **smalt** i kjelleren.", "Hun **smelte** igjen døra."], ["Isen **sprakk**.", "Vi **sprengte** fjellet. (eget verb)"]] },
+      { tab: [["Av seg selv (sterk)", "Noen gjør det (svak)"], ["Skiltet **hang** over døra.", "Vi **hengte** opp skiltet."], ["Bakeriet **brant** i 1999.", "Han **brente** brødene."], ["Det **smalt** i kjelleren.", "Hun **smelte** igjen døra."], ["Blyanten **knakk**.", "Hun **knekte** blyanten."]] },
       `Et triks: Har setningen et **direkte objekt**, er det nesten alltid den svake formen. *Vi hengte opp hva? Skiltet.* Da er setningsledd nyttig igjen.
 
 Det samme skillet finnes i par som *synke* og *senke*, *våkne* og *vekke*, *ligge* og *legge*. De to siste er så vanskelige at de får sitt eget delkapittel.
@@ -84,7 +84,7 @@ Det samme skillet finnes i par som *synke* og *senke*, *våkne* og *vekke*, *lig
 ### Dialekten din har også regler
 
 *Har drikki*, *har drukke*, *har drøkke*: Slik sier mange av oss det, og det er ikke feil. Det er dialekt, og dialekter følger sine egne mønstre. Men når du skriver bokmål, gjelder formene i Bokmålsordboka. De finner du på **ordbokene.no**. Skriv inn verbet, og velg «vis bøyning».`,
-      { visste: "Noen verb kan bøyes på begge måter uten at betydningen endrer seg: *grov* eller *gravde*, *skvatt* eller *skvettet*. Gjennom historien har mange sterke verb gått over til å bli svake. Det går sjelden andre veien." },
+      { visste: "Noen verb kan bøyes på begge måter uten at betydningen endrer seg: *grov* eller *gravde*, *fnøs* eller *fnyste*. Gjennom historien har mange sterke verb gått over til å bli svake. Det går sjelden andre veien." },
       { eks: "Fyll inn riktig form av *henge* og *brenne*: «Jakka ___ på knaggen. Noen hadde ___ den der. Da det begynte å ___, var det han som ___ papirene i ovnen, som fikk skylda.»", los: ["*Jakka ___ på knaggen.* Ingen gjør noe med noe: sterk form, **hang**.", "*Noen hadde ___ den der.* Etter *hadde* kommer partisippet, og det er likt for begge: **hengt**.", "*Da det begynte å ___* Etter *å* står infinitiv: **brenne**.", "*han som ___ papirene* Papirene er objekt, altså svak form: **brente**."] },
       { feil: "Jeg har aldri stjelt noe, men i går springte jeg på rødt lys.", rett: "Jeg har aldri stjålet noe, men i går sprang jeg på rødt lys.\n\nÅ gi et sterkt verb svak endelse er den vanligste verbfeilen. Er du i tvil, slår du opp." },
       { regel: "- **Svake verb**: endelse i preteritum (*bakte, kastet, bodde*).\n- **Sterke verb**: ingen endelse, ofte ny vokal (*drakk, skrev, bar*).\n- To utgaver av samme verb: med objekt brukes den svake (*hengte noe*), uten objekt den sterke (*hang*).\n- Lær verbet i tre: *drikke – drakk – har drukket*.", navn: "Husk" },
@@ -92,7 +92,7 @@ Det samme skillet finnes i par som *synke* og *senke*, *våkne* og *vekke*, *lig
     ], oppg: [
       { grad: 1, sp: "Skriv preteritum og *har*-formen:\na) skrive\nb) finne\nc) bære\nd) bake\ne) fryse", svar: "a) skrev, har skrevet b) fant, har funnet c) bar, har båret d) bakte, har bakt e) frøs, har frosset" },
       { grad: 2, sp: "Velg riktig form:\na) Lampa (hang / hengte) over bordet.\nb) Han (hang / hengte) opp plakaten.\nc) Døra (smalt / smelte) igjen av seg selv.\nd) Hun (brant / brente) seg på plata.", svar: "a) hang b) hengte c) smalt d) brente (*seg* er objekt)" },
-      { grad: 3, sp: "Skriv en scene på seks–åtte setninger i preteritum. Bruk minst seks av disse verbene: *gripe, slippe, bite, le, stjele, løpe, skrike, bli, krype*.", svar: "Formene er: grep, slapp, bet, lo, stjal, løp, skrek (eller skreik), ble (eller blei), krøp. Kontroller at alle står i preteritum, og at scenen henger sammen og ikke bare er en liste." },
+      { grad: 3, sp: "Skriv en scene på seks–åtte setninger i preteritum. Bruk minst seks av disse verbene: *gripe, slippe, bite, le, stjele, løpe, skrike, bli, krype*.", svar: "Formene er: grep, slapp, bet, lo, stjal, løp, skrek, ble, krøp. (Ordboka godtar også *greip, beit, skreik* og *blei*.) Kontroller at alle står i preteritum, og at scenen henger sammen og ikke bare er en liste." },
       { grad: 4, sp: "Finn fem feil i verbformene og rett dem:\n«Klokka to hadde han alt drikket tre kopper. Ovnen brente godt, og på veggen hengte det gamle skiltet. Så skjærte han brødet og bærte det ut på trappa.»", svar: "drikket → drukket, brente → brant, hengte → hang, skjærte → skar, bærte → bar." },
       { grad: 5, sp: "Noen mener at alle sterke verb burde få svake endelser, så språket ble lettere å lære: *drikkte, skrivde, finnte*. Skriv et kort innlegg for eller imot. Ta med et argument om dem som lærer norsk som voksne, og et om alt som alt er skrevet.", svar: "For: Det blir færre former å pugge, og språket forandrer seg i den retningen likevel (*gravde* ved siden av *grov*). Imot: De sterke verbene er blant de vanligste, så folk hører dem hele tiden og lærer dem raskt. Eldre tekster ville blitt vanskeligere å lese, og ingen kan bestemme hvordan folk snakker. Et godt innlegg svarer på det beste motargumentet." }
     ], antall: 1 },
@@ -145,7 +145,7 @@ I den nederste raden får adjektivet **-e** overalt. Det skjer etter ord som *de
 ### Adjektiver som ikke vil ha -t
 
 - Adjektiver på **-ig**: *et billig måltid, et viktig møte*. Ikke *billigt*.
-- De fleste på **-sk**: *et norsk flagg, et typisk svar*. (Men *et ferskt brød* og *et friskt pust*. Korte ord som *fersk, frisk* og *rask* får -t.)
+- De fleste på **-sk**: *et norsk flagg, et typisk svar*. (Men *et ferskt brød* og *et friskt pust*. Korte ord som *fersk, frisk* og *rask* får -t, men ikke ord for land og språk, som *norsk* og *dansk*.)
 - Noen kan ikke bøyes i det hele tatt: *en bra dag, et bra svar, bra folk*.
 
 ### Når det riktige ordet er langt unna
@@ -158,7 +158,7 @@ Den vanskeligste feilen kommer når det står et annet substantiv mellom:
       { f: `<div style="display:grid;gap:18px">${setn8([["Kvaliteten", "subjektet", BLA8], ["på brødene", "bare en del av leddet", GRA8], ["var", "verbal", ROD8], ["god", "bøyes etter subjektet", ORA8]])}</div>`, t: "Hele leddet er *kvaliteten på brødene*, men det er *kvaliteten* som er kjernen." },
       { eks: "Rett setningen: «Utvalget av boller og kaker var stort, men prisen på alle disse varene var altfor høye.»", los: ["Finn kjernen i det første subjektet: *Utvalget av boller og kaker*. Kjernen er *utvalget*, et et-ord i entall. **Stort** er riktig.", "Finn kjernen i det andre: *prisen på alle disse varene*. Kjernen er *prisen*, entall.", "Prisen var altfor **høy**. Det var varene som lurte deg til å skrive *høye*.", "Kontroller ved å stryke det som står mellom: «Prisen var altfor høy.»"] },
       { visste: "«Boller er godt» er ikke feil. Snakker vi om noe helt allment, for eksempel det å spise boller, kan vi bruke intetkjønn: *Boller er godt. Fisk er sunt. Svømming er moro.* Mener du bestemte boller, må du bøye: *Bollene er gode.* Språkforskere kaller slike setninger «pannekakesetninger»." },
-      { feil: "Læreren gav oss et tydeligt svar, og alle ble glad.", rett: "Læreren gav oss et tydelig svar, og alle ble glade.\n\n*Tydelig* slutter på -ig og får ikke -t. *Alle* er flertall, så *glad* får -e." },
+      { feil: "Læreren ga oss et tydeligt svar, og alle ble glad.", rett: "Læreren ga oss et tydelig svar, og alle ble glade.\n\n*Tydelig* slutter på -ig og får ikke -t. *Alle* er flertall, så *glad* får -e." },
       { regel: "- Finn **kjernen** i det adjektivet beskriver, og bøy etter den.\n- Et-ord gir **-t** (*et ferskt brød*), men ikke etter *-ig* og sjelden etter *-sk*.\n- Flertall gir **-e**, også etter *er* og *ble*.\n- Etter *den, det, de, min, denne*: **-e**.", navn: "Husk" },
       `Da var teksten til Tor-Arne ferdig. Live hadde rettet elleve verb og fire adjektiver, og hun hadde latt være å rette *lufteluka*, *noen av dem har bare den ene igjen* og alt annet som hørtes ut som ham. «Det er forskjell på en feil og en stemme», sa Halvard. Teksten kom opp i den fjerde ramma. Tor-Arne har aldri sagt noe om den, men den fredagen lå det en papirpose på dashbordet til Oddgeir med fire boller i. På posen sto det *til redaksjonen*. De var gode, og boller er godt.`,
       { tenk: "Hva er forskjellen på «en feil» og «en stemme», slik Halvard sier det? Hvordan kan den som retter en tekst for en annen, vite hva som er hva?", svar: "En feil gjør teksten vanskeligere å lese eller får den til å si noe annet enn den skal, uten at skriveren har valgt det. En stemme er måten nettopp denne personen velger ord og rytme på. Den som retter, kan spørre: Ville skriveren ha rettet dette selv hvis hen hadde sett det? Er svaret usikkert, spør man skriveren." }
@@ -173,7 +173,7 @@ Den vanskeligste feilen kommer når det står et annet substantiv mellom:
       `Etter at teksten kom opp i ramma, sendte Tor-Arne en melding til, denne gangen skrevet på telefonen i pausen klokka halv fem om natta. Redaksjonen fikk lov til å bruke den i boka slik den kom. Den har ti feil i verbformer og adjektiver. Den har også noen steder som ser ut som feil, men som bare er stemmen hans.
 
 Rett feilene, og la stemmen være i fred. Det er lettest å gjøre det i to omganger. Les først bare etter verbene, og spør: Hva står etter *har*, *hadde* og *burde*? Les så bare etter adjektivene, og finn det ordet de hører til. Den som leter etter alt på en gang, finner sjelden mer enn halvparten.`,
-      { les: "Pause", av: "Melding fra Tor-Arne, 04.31, natt til søndag 17. oktober. Med feil", tekst: `Hei. Nå har jeg satt meg på melsekken, og kaffen er varm. Her er en ting jeg glemte.
+      { les: "Pause", av: "Melding fra Tor-Arne, sendt 04.46, natt til søndag 17. oktober. Med feil", tekst: `Hei. Nå har jeg satt meg på melsekken, og kaffen er varm. Her er en ting jeg glemte.
 
 Det var den natta strømmen gikk. Det må ha vært for ti år siden, minst. Jeg hadde akkurat satt inn fire hundre brød, og så ble det svart. Helt svart. Ikke et lys i hele Industriveien. Jeg hadde aldri sett det så mørk før.
 

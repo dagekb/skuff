@@ -3,7 +3,7 @@
    Store norske leksikon, SSB, Stortinget, Lovdata, HL-senteret, NOU-er, Medietilsynet, NBIM, FN m.fl.
    Folk i gata: Hansine Lorentzen f. 1871, sønnen Arne f. 1901, datteren hans Randi f. 1924, barnet hennes Berit f. 12. april 1944, sønnen hennes Jon f. 1975 (nr. 3).
    Peder Nyborg f. 1888 (nr. 5). Herman Lubin f. 1887, Rosa f. 1894, David f. 1923, Ester f. 1929 d. 2009, barnebarnet Ada f. 1988 (nr. 9). Johan Heikkilä f. 1869,
-   sønnen Edvin Heggelund f. 1902, Maiken f. 2011 (nr. 11). Elen f. 1893 (nr. 13). Lykta: 5 (1920) -> 9 (1921) -> auksjon onsdag 10. februar 1943 -> 3. Løsningen kommer i 5C. */
+   sønnen Edvin Heggelund f. 1902, Maiken f. 2011 (nr. 11). Elen f. 1893 (nr. 13). Lykta: 5 (1919) -> 9 (1921) -> auksjon onsdag 10. februar 1943 -> 3. Løsningen kommer i 5C. */
 {
 // ---------- Gata ----------
 const G = { ink: "#2b2a33", himmel: "#e7eef3", vei: "#c9c2b4", sjo: "#7f9fb0", vindu: "#f6f3ea", gronn: "#1f9d55", tak: "#5a5560", tre: "#8a6a48" };
@@ -30,7 +30,7 @@ const GATE = (a, { lykt = { 1936: 4, 1946: 1, 1972: 1, 2026: 1 }[a], tent = fals
   HX.forEach((x, i) => { const f = HUSF[a][i]; if (!f) return; s += a === 1905 && i === 3 ? hus(x, HB[i], 60, f, { r: 1 }) : a === 1905 && i === 4 ? hus(x, HB[i], 70, f, { r: 1 }) : hus(x, HB[i], HH[i], f, { r: HR[i], skilt: SKILT[a][i], stort: [1, 4].includes(i) && a !== 1905, bord: a < 1950, mork }); });
   if (a >= 1972) s += `<path d="M366 220H450" stroke="#8f887a" stroke-width="5"/>`;
   if (a === 1972) s += bil(368, "#c8553d", 1) + `<path d="M140 96V74M130 78h20M134 84h12M590 94V74M580 78h20M584 84h12" stroke="${G.ink}" stroke-width="2" fill="none"/>` + folk(232, 46, "#7a5a8c") + folk(520, 50, "#4d6b52");
-  if (a === 2026) s += (tomt ? "" : [378, 400, 422].map(x => `<circle cx="${x}" cy="236" r="8" fill="none" stroke="${G.ink}" stroke-width="2"/><circle cx="${x + 18}" cy="236" r="8" fill="none" stroke="${G.ink}" stroke-width="2"/><path d="M${x} 236l6 -12h9l3 12M${x + 6} 224l5 12l4 -12M${x + 14} 220h5" fill="none" stroke="#b5563c" stroke-width="2"/>`).join("")) + `<path d="M546 128L586 102" stroke="#27405c" stroke-width="7"/>` + folk(236, 48, "#2f6f8f") + folk(256, 32, "#d08a3f") + folk(520, 50, "#5b4a78", { hode: "#9a6a45" });
+  if (a === 2026) s += (tomt ? "" : [378, 400, 422].map(x => `<circle cx="${x}" cy="236" r="8" fill="none" stroke="${G.ink}" stroke-width="2"/><circle cx="${x + 18}" cy="236" r="8" fill="none" stroke="${G.ink}" stroke-width="2"/><path d="M${x} 236l6 -12h9l3 12M${x + 6} 224l5 12l4 -12M${x + 14} 220h5" fill="none" stroke="#b5563c" stroke-width="2"/>`).join("")) + `<path fill="none" d="M546 128L586 102" stroke="#27405c" stroke-width="7"/>` + folk(236, 48, "#2f6f8f") + folk(256, 32, "#d08a3f") + folk(520, 50, "#5b4a78", { hode: "#9a6a45" });
   if (a === 1905) s += folk(170, 48, "#4b4458", { skjort: 1 }) + folk(300, 50, "#3b4a55") + folk(324, 30, "#a5614c", { skjort: 1 }) + `<path d="M418 242l6 -22h34v22" fill="#a9856a" stroke="${G.ink}" stroke-width="1.8"/><circle cx="430" cy="243" r="9" fill="none" stroke="${G.ink}" stroke-width="2.500"/><circle cx="454" cy="243" r="9" fill="none" stroke="${G.ink}" stroke-width="2.500"/>`;
   if (a === 1936) s += bil(296, "#3f5a52") + folk(240, 48, "#5a4f6b", { skjort: 1 }) + folk(520, 50, "#3b4a55") + folk(494, 34, "#b5563c", { skjort: 1 });
   if (a === 1946) s += `<path d="M358 168Q412 180 458 168" fill="none" stroke="${G.ink}" stroke-width="1.2"/>` + [370, 392, 416, 438].map((x, i) => `<path d="M${x} ${171 + (i % 3)}h14v${i % 2 ? 16 : 12}h-14z" fill="${["#fff", "#c9d6de", "#e4cfa8", "#fff"][i]}" stroke="${G.ink}" stroke-width="1.2"/>`).join("") + folk(366, 34, "#6b5a48") + folk(388, 28, "#8a4f3f", { skjort: 1 }) + folk(408, 48, "#4b4458", { skjort: 1 }) + folk(250, 50, "#59636b");
@@ -48,9 +48,9 @@ const H = {
   // Hele gata et år, med husnumre under
   gate: (a, o = {}) => F.svg(640, 292, `<svg x="0" y="0" width="640" height="260" viewBox="0 0 640 260">${GATE(a, o)}<text x="12" y="30" font-size="26" font-weight="800" fill="${G.ink}">${a}</text></svg>` + NUMMER(282), { alt: o.alt || `Strandgata i ${a}, sett fra sjøsiden: husrekka med de ulike numrene fra 1 til 13.`, maks: o.maks || 700 }),
   // Adresseboka: rader [nummer, tekst]
-  adresse: (a, rader) => { const h = 34, H0 = 62 + rader.length * h, t = (x, y, s, q, v = 500, an = "start") => `<text x="${x}" y="${y}" font-size="${s}" font-weight="${v}" text-anchor="${an}" fill="#2a2320" style="font-family:${PAPIR}">${q}</text>`; return F.svg(640, H0, `<rect x="3" y="3" width="634" height="${H0 - 6}" fill="#f7efdc" stroke="#6b5a45" stroke-width="2"/>` + t(22, 38, 23, "STRANDGATEN", 700) + t(618, 38, 21, a, 700, "end") + `<path d="M16 50H624M70 50V${H0 - 12}" stroke="#6b5a45" stroke-width="1.4"/>` + rader.map(([n, q], i) => t(54, 76 + i * h, 21, n, 700, "end") + t(84, 76 + i * h, 21, q)).join(""), { alt: `Utdrag av adresseboka for Ternvik ${a}, Strandgaten: ` + rader.map(r => `nummer ${r[0]}: ${r[1]}`).join(". ") + ".", maks: 560 }); },
+  adresse: (a, rader) => { const h = 34, H0 = 62 + rader.length * h, t = (x, y, s, q, v = 500, an = "start") => `<text x="${x}" y="${y}" font-size="${s}" font-weight="${v}" text-anchor="${an}" fill="#2a2320" style="font-family:${PAPIR}">${q}</text>`; return F.svg(640, H0, `<rect x="3" y="3" width="634" height="${H0 - 6}" fill="#f7efdc" stroke="#6b5a45" stroke-width="2"/>` + t(22, 38, 23, "STRANDGATEN", 700) + t(618, 38, 21, a, 700, "end") + `<path fill="none" d="M16 50H624M70 50V${H0 - 12}" stroke="#6b5a45" stroke-width="1.4"/>` + rader.map(([n, q], i) => t(54, 76 + i * h, 21, n, 700, "end") + t(84, 76 + i * h, 21, q)).join(""), { alt: `Utdrag av adresseboka for Ternvik ${a}, Strandgaten: ` + rader.map(r => `nummer ${r[0]}: ${r[1]}`).join(". ") + ".", maks: 560 }); },
   // Et gammelt dokument med linjer: [[tekst, størrelse, vekt, stil]]
-  dokument: (linjer, { b = 640, alt = "", maks = 560, farge = "#f7efdc", venstre = false } = {}) => { let y = 18; const s = linjer.map(([q, s = 20, v = 500, an = venstre ? "start" : "middle", hoyre]) => { y += s * 1.5; const T1 = (x, z, a2) => `<text x="${x}" y="${rd(y)}" font-size="${s}" font-weight="${v}" text-anchor="${a2}" fill="#2a2320" style="font-family:${PAPIR}">${z}</text>`; return q === "-" ? `<path d="M30 ${rd(y - 8)}H${b - 30}" stroke="#6b5a45" stroke-width="1.4"/>` : T1(an === "start" ? 34 : b / 2, q, an) + (hoyre ? T1(b - 34, hoyre, "end") : ""); }).join(""); const h = rd(y + 28); return F.svg(b, h, `<rect x="3" y="3" width="${b - 6}" height="${h - 6}" fill="${farge}" stroke="#6b5a45" stroke-width="2"/>` + s, { alt, maks }); },
+  dokument: (linjer, { b = 640, alt = "", maks = 560, farge = "#f7efdc", venstre = false } = {}) => { let y = 18; const s = linjer.map(([q, s = 20, v = 500, an = venstre ? "start" : "middle", hoyre]) => { y += s * 1.5; const T1 = (x, z, a2) => `<text x="${x}" y="${rd(y)}" font-size="${s}" font-weight="${v}" text-anchor="${a2}" fill="#2a2320" style="font-family:${PAPIR}">${z}</text>`; return q === "-" ? `<path fill="none" d="M30 ${rd(y - 8)}H${b - 30}" stroke="#6b5a45" stroke-width="1.4"/>` : T1(an === "start" ? 34 : b / 2, q, an) + (hoyre ? T1(b - 34, hoyre, "end") : ""); }).join(""); const h = rd(y + 28); return F.svg(b, h, `<rect x="3" y="3" width="${b - 6}" height="${h - 6}" fill="${farge}" stroke="#6b5a45" stroke-width="2"/>` + s, { alt, maks }); },
   // Liggende søyler med lange navn: [[navn, verdi, farge], …]
   liggende: (rader, { enhet = "", alt = "", nb = 250, des } = {}) => { const m = Math.max(...rader.map(r => r[1])); return F.svg(640, rader.length * 40 + 8, rader.map(([n, v, f], i) => { const y = 6 + i * 40, w = v / m * (540 - nb); return F.tx(nb - 12, y + 23, n, { s: 18, a: "end", v: 500 }) + `<rect x="${nb}" y="${y}" width="${rd(w)}" height="32" fill="${f || FARGE.bla}" stroke="var(--ink)" stroke-width="1.8"/>` + F.tx(nb + w + 8, y + 23, (des ? v.toFixed(des).replace(".", ",") : tall(v)) + enhet, { s: 18, a: "start" }); }).join(""), { alt: alt || rader.map(r => r[0] + ": " + String(r[1]).replace(".", ",") + enhet).join(", ") + ".", maks: 620 }); },
   papir: (b, h, innhold, o) => F.svg(b, h, `<rect width="${b}" height="${h}" rx="8" fill="#fffdf8"/><g style="--ink:#1d1a24">${innhold}</g>`, o),
@@ -63,11 +63,98 @@ const H = {
   // 26. november 2026: mørkt, og lykta henger på en stolpe der nummer 9 sto
   november: () => F.svg(640, 292, `<svg x="0" y="0" width="640" height="260" viewBox="0 0 640 260">${GATE(2026, { lykt: 0, tomt: true })}<rect width="640" height="260" fill="#0d1730" opacity=".8"/><path d="M409 220V128h16" fill="none" stroke="#c9c2b4" stroke-width="4"/><circle cx="425" cy="146" r="74" fill="${G.gronn}" opacity=".12"/>${lyktsvg(425, 146, { r: 9, lys: true })}${[332, 350, 372, 392, 446, 466, 484, 505].map((x, i) => `<path d="M${x - 8} 250L${x - 6} ${216 + i % 3 * 4}q6 -8 12 0l2 ${34 - i % 3 * 4}Z" fill="#1c2438" stroke="#5fae86" stroke-width="1.3"/><circle cx="${x}" cy="${206 + i % 3 * 4}" r="6" fill="#1c2438" stroke="#5fae86" stroke-width="1.3"/>`).join("")}</svg>` + NUMMER(282), { alt: "Strandgata i mørket. Husene er svarte. På den tomme plassen der nummer 9 sto, henger en tent grønn lykt på en stolpe, og folk står rundt den.", maks: 700 })
 };
-const ORDLISTA = {};
+const ORDLISTA = {
+  "aksemaktene": "Tyskland, Italia, Japan og landene som kjempet sammen med dem i andre verdenskrig",
+  "algoritme": "en oppskrift som en datamaskin følger, for eksempel for å velge hva du får se",
+  "allianse": "avtale mellom stater om å hjelpe hverandre i krig",
+  "de allierte": "landene som kjempet mot aksemaktene i andre verdenskrig, blant annet Storbritannia, Sovjetunionen og USA",
+  "allmenn stemmerett": "at alle voksne borgere har stemmerett",
+  "antisemittisme": "hat mot jøder eller fordommer mot jøder",
+  "assimilering": "at en minoritet gir opp språk og kultur og blir lik flertallet",
+  "behovsprøvd": "bare for dem som har lite eller trenger det mest",
+  "blending": "å dekke til vinduer og slukke lys så fly ikke kan se hvor det bor folk",
+  "bærekraftig utvikling": "utvikling som dekker behovene nå uten å ødelegge for dem som kommer etter",
+  "deportere": "sende noen ut av landet med tvang",
+  "dilemma": "et valg mellom hensyn der begge er gode, eller begge er dårlige",
+  "dimensjon": "her: en side ved en sak som må være med i vurderingen",
+  "dolkestøtlegenden": "løgnen om at den tyske hæren ble sviktet hjemmefra i 1918",
+  "dyrtid": "tid da prisene stiger mye raskere enn lønningene",
+  "ekkokammer": "et sted der folk mest møter sine egne meninger",
+  "fascisme": "ideologi der én sterk leder og staten går foran den enkeltes frihet",
+  "fattigstøtte": "hjelp fra kommunen til dem som ikke kunne forsørge seg selv",
+  "Folkeforbundet": "organisasjon som skulle hindre krig, i arbeid fra 1920 til 1946",
+  "folkemord": "handlinger som blir gjort for å ødelegge en folkegruppe helt eller delvis",
+  "folketrygden": "den norske ordningen som gir pensjon og stønad ved blant annet sykdom og arbeidsløshet",
+  "fornorskingspolitikk": "statens politikk for å erstatte samisk og kvensk språk og kultur med norsk",
+  "fornybar": "som blir til på nytt hvis vi ikke bruker for mye",
+  "getto": "avstengt del av en by der jøder ble tvunget til å bo",
+  "handlingsregelen": "regel for hvor mye staten bør bruke av oljefondet",
+  "hatefull ytring": "ytring som truer eller håner folk på grunn av for eksempel hudfarge, tro eller seksuell orientering",
+  "historiebruk": "det å bruke fortiden til noe i nåtiden",
+  "hjemfall": "at et kraftverk går over til staten uten betaling etter en viss tid",
+  "holocaust": "det nazistiske Tysklands drap på omtrent seks millioner jøder",
+  "holodomor": "ukrainsk navn på sultkatastrofen i 1932 og 1933",
+  "hypotese": "det du tror er svaret før du undersøker",
+  "identitet": "hvem du er, og hvem du føler at du er",
+  "illegal": "ulovlig, forbudt av dem som har makten",
+  "imperialisme": "at en stat skaffer seg makt over andre land og områder",
+  "innvandrer": "i statistikken: født i utlandet av utenlandsfødte foreldre og bosatt i Norge",
+  "integrering": "at folk blir med i samfunnet uten å måtte gi opp alt sitt eget",
+  "internat": "skole der elevene også bor",
+  "kommunisme": "ideologi der jord og fabrikker skal eies i fellesskap",
+  "kompromiss": "løsning der begge parter får noe og ingen får alt",
+  "konsesjonslover": "lover som krever tillatelse for å bygge ut for eksempel en foss",
+  "konspirasjonsteori": "forklaring som bygger på at noen styrer alt i hemmelighet",
+  "konsul": "person som hjelper landets borgere og bedrifter i utlandet",
+  "konvensjon": "avtale som stater forplikter seg til å følge",
+  "kriseforliket": "avtalen mellom Arbeiderpartiet og Bondepartiet i 1935",
+  "krigsbarn": "barn med norsk mor og tysk far, født under eller like etter krigen",
+  "krigsseiler": "sjømann på handelsskip under en verdenskrig",
+  "kvener": "minoritet med røtter i Nord-Finland og Nord-Sverige",
+  "landssvikoppgjøret": "rettssakene mot dem som hadde hjulpet okkupantene",
+  "menneskerettighet": "rettighet du har fordi du er et menneske",
+  "nasjonal minoritet": "folkegruppe med lang tilknytning til landet og egen kultur, språk eller religion",
+  "nasjonalisme": "tanken om at hvert folk bør ha sin egen stat, eller at eget folk er bedre enn andre",
+  "naturressurs": "noe i naturen som mennesker kan bruke",
+  "nazisme": "ideologi bygd på rasisme, jødehat og dyrkelse av én fører",
+  "nøytral": "som ikke tar parti i en krig",
+  "okkupasjon": "at et land tar kontroll over et annet med makt",
+  "opprustning": "at stater skaffer seg flere våpen og soldater",
+  "parlamentarisme": "at en regjering ikke kan sitte når flertallet i nasjonalforsamlingen er imot den",
+  "plattform": "digitalt sted der brukerne lager innholdet",
+  "pogrom": "voldelig angrep på en minoritet, ofte med støtte fra myndighetene",
+  "pomorhandelen": "byttehandelen mellom Nord-Norge og Russland, særlig fisk mot mel",
+  "problemstilling": "et spørsmål du kan undersøke",
+  "propaganda": "ensidig påvirkning med følelser og gjentakelse",
+  "provisorisk": "midlertidig",
+  "radikalisering": "å bli dratt mot stadig mer ytterliggående meninger",
+  "rasjonering": "at varer blir delt ut etter kort så alle får noe",
+  "redaktørstyrt": "som har en ansvarlig redaktør",
+  "republikk": "stat der statsoverhodet er valgt og ikke arver stillingen",
+  "rikskansler": "lederen for den tyske regjeringen",
+  "rom": "nasjonal minoritet som kom til Norge på 1800-tallet, med språket romanes",
+  "romanifolket": "nasjonal minoritet som har bodd og reist i Norge siden 1500-tallet, også kalt tatere",
+  "Sametinget": "samenes folkevalgte forsamling, åpnet i 1989",
+  "sivil ulydighet": "å bryte en lov åpent og uten vold for å protestere",
+  "skogfinner": "nasjonal minoritet på Østlandet med røtter i Finland",
+  "snublestein": "liten messingplate i fortauet med navnet på et offer for nazismen",
+  "sterilisere": "gjøre noen ute av stand til å få barn",
+  "syndebukk": "en som får skylden uten å ha den",
+  "total krig": "krig der hele samfunnet blir brukt i krigføringen",
+  "trepartssamarbeidet": "samarbeidet mellom staten, fagforeningene og arbeidsgiverne",
+  "tsar": "tittelen til keiseren i Russland",
+  "union": "forbund mellom stater, for eksempel med felles konge",
+  "universell": "som gjelder for alle",
+  "urfolk": "folk som levde i et område før dagens statsgrenser ble trukket",
+  "utløsende årsak": "hendelsen som setter noe i gang",
+  "velferdsstat": "stat som tar ansvar for innbyggernes helse, skole og økonomiske trygghet",
+  "veto": "rett til å stanse et vedtak alene"
+};
+
 // ---------- Figurer til kapittel 1 ----------
 const { kasse: K, pil: P } = H;
 // Unionen: to stater, én konge
-const union = () => F.svg(640, 250, K(200, 12, 240, 54, "Kongen i Stockholm", { f: LYS.gul, s: 20 }) + P(270, 68, 170, 116) + P(370, 68, 470, 116) + K(20, 118, 280, 118, ["Norge", "egen grunnlov, eget Storting", "egen regjering, egen hær"], { f: LYS.rod, s: 18 }) + K(340, 118, 280, 118, ["Sverige", "egen riksdag, egen regjering", "utenrikspolitikken for begge"], { f: LYS.bla, s: 18 }), { alt: "Kongen i Stockholm står over to stater. Norge har egen grunnlov, eget Storting, egen regjering og hær. Sverige har egen riksdag og regjering og styrer utenrikspolitikken for begge.", maks: 560 });
+const union = () => F.svg(400, 320, K(90, 10, 220, 46, "Kongen i Stockholm", { f: LYS.gul, s: 19 }) + P(150, 58, 104, 98) + P(250, 58, 296, 98) + K(6, 100, 190, 212, ["Norge", "", "egen grunnlov", "eget storting", "egen regjering", "egen hær"], { f: LYS.rod, s: 19, v: 600 }) + K(204, 100, 190, 212, ["Sverige", "", "egen riksdag", "egen regjering", "styrer utenriks-", "politikken for", "begge"], { f: LYS.bla, s: 19, v: 600 }), { alt: "Kongen i Stockholm står over to stater. Norge har egen grunnlov, eget storting, egen regjering og hær. Sverige har egen riksdag og regjering og styrer utenrikspolitikken for begge.", maks: 400 });
 // Hvem som kunne stemme: trapp fra 1814 til 1919
 const trapp = () => { const T9 = [["1814", "Embetsmenn, borgere og", "bønder med egen jord"], ["1898", "Alle menn over 25 år", "uten fattigstøtte"], ["1907", "Også kvinner med", "en viss inntekt"], ["1913", "Alle kvinner på", "samme vilkår som menn"], ["1919", "Også de som får", "fattigstøtte"]]; return F.svg(640, 346, T9.map(([a, b, c], i) => { const y = 270 - i * 64, b0 = 292 + i * 84; return `<rect x="8" y="${y}" width="${b0}" height="64" fill="${[LYS.graa, LYS.bla, LYS.gul, LYS.oransje, LYS.gronn][i]}" stroke="var(--ink)" stroke-width="2.2"/>` + F.tx(20, y + 40, a, { s: 22, a: "start", v: 800 }) + F.tx(86, y + 27, b, { s: 17, a: "start", v: 600 }) + F.tx(86, y + 49, c, { s: 17, a: "start", v: 600 }); }).join(""), { alt: "En trapp av felt som blir bredere: 1814 embetsmenn, borgere og bønder med egen jord. 1898 alle menn over 25 år uten fattigstøtte. 1907 også kvinner med en viss inntekt. 1913 alle kvinner på samme vilkår som menn. 1919 også de som får fattigstøtte.", maks: 580 }); };
 // Juli 1914: seks dager der noen kunne ha sagt nei
@@ -153,14 +240,14 @@ bok("samfunn-9", {
     Kvinnene i Norge hadde bedt regjeringen om å få være med i folkeavstemningen. Fredrikke Marie Qvam telegraferte 28. juli. Svaret var nei. En drøy uke senere gikk det ut et opprop til hele landet: Da skriver vi under i stedet.
 
     Listene lå i butikker, kirker og fabrikker. Frivillige gikk fra dør til dør. En liste kom fra dampskipet «Lofoten», på vei fra Hamburg til Kristiania. 22. august fikk Stortinget **244 765 underskrifter**, og da alle var talt, var det nesten 280 000. Til sammenligning stemte 368 000 menn ja.`,
-    { snakk: "Statsminister Jørgen Løvland kalte kvinnenes arbeid «et smukt blad i Norges historie» og mente det ville hjelpe dem til å få den retten de krevde. Hvorfor kan en underskrift på en liste være et sterkere argument enn en god tale om likestilling?" },
+    { snakk: "Utenriksminister Jørgen Løvland kalte kvinnenes arbeid «et smukt blad i Norges historie» og mente det ville hjelpe dem til å få den retten de krevde. Hvorfor kan en underskrift på en liste være et sterkere argument enn en god tale om likestilling?" },
     `### Steg for steg
     I dag betyr «folkestyre» at alle voksne kan være med. I 1814 mente nesten ingen det. Stemmeretten har vokst i trinn, og hvert trinn var en strid.`,
-    { f: trapp(), t: "Hvem som fikk stemme ved stortingsvalg. Aldersgrensen var 25 år i alle disse årene." },
     { tab: [["Trinn", "Hvem presset på?", "Hva sa de som var imot?"], ["1898: menn", "Venstre og arbeiderbevegelsen", "Folk uten eiendom kan bli kjøpt eller styrt"], ["1913: kvinner", "Kvinneforeninger over hele landet", "Mannen stemmer for familien. Politikk hører ikke hjemmet til"], ["1919: fattige", "Arbeiderpartiet, mange lokale lag", "Den som får støtte, vil stemme på dem som gir mer"]], t: "Argumentene ligner på hverandre. De handler sjelden om hva folk har rett til, og ofte om hva de kan komme til å bruke retten til." },
+    { f: trapp(), t: "Hvem som fikk stemme ved stortingsvalg. Aldersgrensen var 25 år i alle disse årene." },
     `Norge ble den første selvstendige staten i verden med **allmenn stemmerett** for både kvinner og menn. New Zealand, Australia og Finland var tidligere ute, men de styrte ikke seg selv fullt ut. Likevel var ordet «allmenn» for stort i 1913. Fikk du **fattigstøtte**, altså hjelp fra kommunen til mat og klær, mistet du stemmeretten helt fram til 1919. En arbeider kunne ha stemt i ti år og miste retten den vinteren fisken sviktet og barna ble syke.
 
-    Å ha stemmerett er heller ikke det samme som at stemmen teller likt. I 1918 fikk Arbeiderpartiet en tredel av stemmene, men bare 18 prosent av plassene på Stortinget, fordi bare den største i hver krets kom inn. Fra valget i 1921 ble plassene delt etter hvor stor andel av stemmene hvert parti fikk. Slik er det fortsatt.`,
+    Å ha stemmerett er heller ikke det samme som at stemmen teller likt. I 1918 fikk Arbeiderpartiet en tredel av stemmene, men bare 18 av de 126 plassene på Stortinget. Landet var delt i små kretser, og bare vinneren i hver krets kom inn. Fra valget i 1921 ble plassene delt etter hvor stor andel av stemmene hvert parti fikk. Slik er det fortsatt.`,
     { f: F.tidslinje([[1884, "Parlamentarisme", "lilla"], [1898, "Alle menn", "bla"], [1913, "Alle kvinner", "oransje"], [1919, "Også fattige", "gronn"], [1978, "18 år", "rod"]], { b: 640 }), t: "Aldersgrensen gikk fra 25 til 23 år i 1920, videre til 21 i 1946, 20 i 1967 og 18 i 1978." },
     `### Hvorfor vant de?
     Ingen vant alene. Forklaringen har minst tre lag:
@@ -174,7 +261,7 @@ bok("samfunn-9", {
     { visste: "Hansine Lorentzen fikk stemme første gang ved stortingsvalget i 1909, fordi hun og Edvard betalte nok skatt. Tjenestejenta deres måtte vente til 1915. Det er tretti skritt fra bakeriet til Arbeiderforeningen, der valget ble holdt.", navn: "Tretti skritt" }
   ], oppg: [
     { grad: 1, sp: "Hvem kunne stemme ved stortingsvalg i 1899? Svar ja eller nei: a) en fisker på 30 år b) en lærerinne på 30 år c) en gårdbruker på 22 år d) en arbeidsledig mann på 40 år som fikk fattigstøtte", svar: "a) ja b) nei c) nei, aldersgrensen var 25 år d) nei" },
-    { grad: 2, sp: "Forklar forskjellen på *stemmerett* og *innflytelse*. Bruk stortingsvalget i 1918 som eksempel.", svar: "Stemmerett betyr at du får lov til å stemme. Innflytelse er hvor mye stemmen din får å si. I 1918 hadde mange arbeidere stemmerett, men partiet deres fikk 18 prosent av plassene for en tredel av stemmene. Valgordningen gjorde stemmene deres mindre verdt." },
+    { grad: 2, sp: "Forklar forskjellen på *stemmerett* og *innflytelse*. Bruk stortingsvalget i 1918 som eksempel.", svar: "Stemmerett betyr at du får lov til å stemme. Innflytelse er hvor mye stemmen din får å si. I 1918 hadde mange arbeidere stemmerett, men partiet deres fikk 18 av 126 plasser, omtrent hver sjuende, for en tredel av stemmene. Valgordningen gjorde stemmene deres mindre verdt." },
     { grad: 3, sp: "Skriv to innlegg på tre–fire setninger fra 1912: ett for og ett mot stemmerett for alle kvinner. Motstanderen skal være så overbevisende som mulig, uten at du er enig.", svar: "Et godt svar bruker argumenter fra tiden. For: Kvinner arbeider, betaler skatt og må følge lovene. Da må de få være med på å lage dem. Mot: Familien er én enhet, og mannen taler for den. Kommer partistriden inn i stua, blir hjemmet splittet. Motstanderen skal høres ut som et menneske som mener det, ikke som en karikatur." },
     { grad: 4, sp: "Noen sier: «Kvinnene *fikk* stemmerett i 1913.» Andre sier: «Kvinnene *vant* stemmeretten i 1913.» Hva er forskjellen, og hvilket ord passer best til det du har lest?", svar: "*Fikk* gjør Stortinget til den som handler, som om det var en gave. *Vant* gjør kvinnene til dem som handler, og viser at det var en kamp. Kildene taler for *vant*: telegrammet, 280 000 underskrifter og foreninger i flere tiår. Men det var et storting av menn som vedtok det, så et presist svar kan være: Kvinnene presset fram et vedtak som Stortinget gjorde." },
     { grad: 5, sp: "I 2026 er det fortsatt folk som bor i Norge, men ikke har stemmerett ved stortingsvalg: ungdom under 18 år og voksne uten norsk statsborgerskap. Velg én av gruppene. Hvilke av argumentene fra 1898, 1913 og 1919 blir brukt om den i dag? Er de bedre nå?", svar: "Et godt svar finner likheter og forskjeller. Om 16-åringer sies det at de kan bli påvirket av andre, slik det ble sagt om folk uten eiendom. Men alder går over for alle, og det gjorde ikke kjønn. Om folk uten statsborgerskap kan man si at de bor her, betaler skatt og følger lovene. Mot det taler at de kan ha stemmerett i et annet land og kan søke om statsborgerskap. Ved kommunevalg er reglene annerledes: der kan mange utenlandske borgere stemme. Svaret bør si hva som veier tyngst." }
@@ -193,7 +280,7 @@ bok("samfunn-9", {
     - **Opprustning.** Alle bygde krigsskip og kanoner fordi de andre gjorde det.
     - **Nasjonalisme.** Mange mente at deres eget folk var bedre enn andres, eller at det måtte få sin egen stat. Østerrike-Ungarn var satt sammen av mange folkeslag, og flere av dem ville ut.
     - **Imperialisme.** Stormaktene hadde delt mye av verden mellom seg og kranglet om resten. Det lærte du om i 8. klasse.`,
-    { f: F.kart("europa", { farg: { DE: "rod", AT: "rod", HU: "rod", GB: "bla", FR: "bla", RU: "bla", RS: "bla", NO: "gronn", SE: "gronn", DK: "gronn", ES: "gronn", NL: "gronn", CH: "gronn" }, punkt: [STED("Sarajevo", "oransje", "v")], utsnitt: [38, -9, 62, 38], alt: "Kart over Europa. Røde land: Tyskland og Østerrike-Ungarn. Blå: Storbritannia, Frankrike, Russland og Serbia. Grønne: nøytrale land, blant annet Norge. Sarajevo er merket." }), t: "Sommeren 1914 med dagens grenser. Rødt: Tyskland og Østerrike-Ungarn (som var mye større enn Østerrike og Ungarn er nå). Blått: motstanderne. Grønt: noen av landene som holdt seg nøytrale." },
+    { f: F.kart("europa", { farg: { DE: "rod", AT: "rod", HU: "rod", GB: "bla", FR: "bla", RU: "bla", RS: "bla", NO: "gronn", SE: "gronn", DK: "gronn", ES: "gronn", NL: "gronn", CH: "gronn" }, punkt: [STED("Sarajevo", "oransje", "v")], utsnitt: [38, -9, 62, 38], alt: "Kart over Europa. Røde land: Tyskland og Østerrike-Ungarn. Blå: Storbritannia, Frankrike, Russland og Serbia. Grønne: nøytrale land, blant annet Norge. Sarajevo er merket." }), t: "Sommeren 1914 med dagens grenser. Rødt: Tyskland og Østerrike-Ungarn (som var mye større enn Østerrike og Ungarn er nå). Blått: motstanderne. Grønt: noen av landene som holdt seg nøytrale. Italia ventet til 1915 og skiftet da side." },
     `### Noen valgte
     28. juni 1914 ble tronfølgeren i Østerrike-Ungarn, Franz Ferdinand, og kona hans, Sophie, skutt i Sarajevo. Gjerningsmannen, Gavrilo Princip, var 19 år og bosnisk serber. Det var den utløsende hendelsen. Men et attentat er ikke en verdenskrig. Mellom skuddene og krigen gikk det fem uker, og i de ukene satt det menn rundt bord og valgte.`,
     { f: juli(), t: "Hvert felt i midten er en beslutning. Hver av dem kunne ha vært en annen." },
@@ -202,14 +289,14 @@ bok("samfunn-9", {
     Mange trodde krigen ville være over til jul. Tyske soldater skrev «Tur til Paris» på togvognene. Så møtte de maskingevær, piggtråd og kanoner som rakk mye lenger enn før. Den som reiste seg og gikk framover, ble skutt. Derfor gravde begge sider seg ned. **Skyttergravene** på **vestfronten** gikk fra Nordsjøen til Sveits, og i tre år flyttet de seg nesten ikke.
 
     Tallene er vanskelige å forstå. 1. juli 1916, den første dagen i slaget ved Somme, ble nesten 20 000 britiske soldater drept. Det er like mange som bor i en middels stor norsk by. Nye våpen kom til: ubåter, giftgass, fly og stridsvogner. Fabrikkene hjemme måtte lage dem, og siden mennene var borte, var det ofte kvinner som sto ved maskinene. En slik krig, der hele samfunnet blir en del av krigføringen, kalles **total krig**.`,
-    { les: "Fra Strandgata", tekst: `Peder Nyborg i nummer 5 var matros på dampskipet «Ternvik». Han var 29 år. Torsdag 19. april 1917 ble skipet torpedert vest for Irland, med kull i lasten og norsk flagg malt på skutesiden. Han satt tre døgn i livbåt. 21 mann hadde vært om bord, og 14 kom hjem.
+    { les: "Fra Strandgata", tekst: `Peder Nyborg i nummer 5 var matros på dampskipet «Ternvik». Han var 29 år. Torsdag 19. april 1917 ble skipet torpedert vest for Irland, med hvete i lasten og norsk flagg malt på skutesiden. Han satt tre døgn i livbåt. 21 mann hadde vært om bord, og 14 kom hjem.
 
-    Krigen som nesten tok livet av ham, var landet hans ikke med i.` },
+    Krigen som nesten tok livet av ham, var landet hans ikke med i. I 1919 gikk han i land for godt. Han tok med seg styrbordslykta fra en skute som skulle hugges, og et krus.` },
     `### Nøytralt, men ikke utenfor
     Norge var **nøytralt**. Det betyr at landet ikke tok parti. Men Norge levde av å frakte varer over havet, og Storbritannia trengte skipene. Tyske ubåter senket dem, også de nøytrale. Regnet med alle krigsforlis mistet Norge 889 skip og 2123 sjøfolk. Våren 1917 var verst.
 
     I land ble noen svært rike på frakt og aksjer. De fleste merket krigen på prisene. Årene kalles **dyrtiden**.`,
-    { f: F.soyler([["1914", 1.9], ["1916", 2.6], ["1918", 4.5], ["1920", 5.5]], { b: 420, h: 210 }), t: "Prisnivået i Norge, der 2015 er satt til 100. Kilde: SSB, konsumprisindeksen.", side: true },
+    { f: F.soyler([["1914", 1.9], ["1916", 2.6], ["1918", 4.5], ["1920", 5.5]], { b: 340, h: 220 }), t: "Prisnivået i Norge, der 2015 er satt til 100. Kilde: SSB, konsumprisindeksen.", side: true },
     `En vare som kostet 1 krone i 1914, kostet i snitt nesten 2,40 kroner i 1918. For en arbeider som hadde fått doblet lønna, betydde det at han var blitt fattigere. På toppen kom **spanskesyken**, en influensa som tok omtrent 15 000 liv i Norge. Den rammet særlig barn og unge voksne.`,
     `### Freden
     Klokka elleve 11. november 1918 ble det stille. Freden ble skrevet i Versailles sommeren etter, uten at tyskerne fikk være med på forhandlingene. Tyskland mistet nærmere 13 prosent av landet, alle koloniene og det meste av hæren, og skulle betale en enorm erstatning. Keiserdømmene i Tyskland, Østerrike-Ungarn og Russland var borte. Nye stater som Polen, Tsjekkoslovakia og Finland sto på kartet. **Folkeforbundet** skulle hindre at det hendte igjen.
@@ -253,13 +340,21 @@ bok("samfunn-9", {
     Norge og Russland ligger side om side. Begge hadde fattige bønder, sinte arbeidere og en konge eller tsar som sa nei. Hvorfor ble det revolusjon i det ene landet og lover i det andre?`,
     { tenk: "Prøv å svare før du leser videre. Finn minst tre forskjeller mellom Norge og Russland omkring 1905–1917.", svar: "For eksempel: Norge hadde et storting og parlamentarisme, så misnøye kunne bli til politikk. Mange norske bønder eide jorda si. Norge var ikke med i krigen og hadde ikke millioner av væpnede, sultne soldater. Foreninger og aviser var lovlige, så folk kunne organisere seg åpent. Landet var lite." },
     `Et svar er at den som kan vinne noe ved å stemme, streike og forhandle, har mindre grunn til å gripe til våpen. Det betyr ikke at misnøyen var mindre i Norge. Den hadde bare en dør å gå ut av.`,
-    { snakk: "Mange som støttet revolusjonen i 1917, gjorde det fordi de ville ha slutt på krig og urett. Hvor gikk det galt? Var det planen, menneskene, krigen eller at det ikke fantes noen som kunne si stopp?" }
+    { snakk: "Mange som støttet revolusjonen i 1917, gjorde det fordi de ville ha slutt på krig og urett. Hvor gikk det galt? Var det planen, menneskene, krigen eller at det ikke fantes noen som kunne si stopp?" },
+    `### Test deg selv
+    Oppgavene under er blandet: Noen hører til 1D, andre til hele kapitlet, og ingen sier hvilke. Svar først, og bla etterpå. Dagboken bruker du i én av dem.`,
+    { f: F.kilde("Edvard stemte igaar. Han kom hjem og sa at det var gjort paa to minutter. Jeg har faaet 212 navne paa en uge, og ingen har spurt mig hvad jeg selv mener om Kongen.", { slag: "dagbok", hvem: "Hansine Lorentzen", naar: "mandag 14. august 1905", tenkt: true }), t: "Rettskrivningen er slik den ofte var i 1905 (laget for øving)." }
   ], oppg: [
     { grad: 1, sp: "Sett i rekkefølge: a) Sovjetunionen blir opprettet b) tsaren går av c) bolsjevikene tar makten d) første verdenskrig begynner e) Stalin tar over", svar: "d) 1914, b) mars 1917, c) november 1917, a) 1922, e) etter 1924" },
     { grad: 2, sp: "Forklar hvorfor hvert av ordene *fred*, *jord* og *brød* traff så mange i 1917. Hvem ventet på hva?", svar: "Fred: soldatene og familiene deres, for millioner av russiske soldater var drept, såret eller tatt til fange. Jord: bøndene, som var de fleste, og som hadde for lite å leve av. Brød: folk i byene, der maten ikke kom fram og prisene steg." },
     { grad: 3, sp: "Finn feilene: «Februarrevolusjonen var i november 1917. Lenin hadde planlagt den i mange år. Da tsaren gikk av, tok bolsjevikene makten samme dag og holdt et valg som de vant.»", svar: "Februarrevolusjonen var i mars etter vår kalender. Den var ikke planlagt, men vokste fram av demonstrasjoner, og Lenin var i Sveits. Etter tsaren kom en provisorisk regjering, og bolsjevikene tok makten først i november. I valget etterpå fikk de ikke flertall, og de løste opp forsamlingen." },
     { grad: 4, sp: "Sammenlign unionsoppløsningen i 1905 med oktoberrevolusjonen i 1917: hvem handlet, hvordan ble det gjort lovlig, og hva hendte med motstanderne? Lag gjerne en tabell.", svar: "1905: Et valgt storting handlet, enstemmig. Vedtaket ble bekreftet i folkeavstemning og forhandlet fram med Sverige. De 184 som stemte nei, kunne leve videre som før. 1917: Ett parti handlet med våpen. Forsamlingen som skulle ha bestemt, ble oppløst da den hadde feil flertall. Motstanderne ble fengslet, drept eller flyktet, og det ble borgerkrig." },
-    { grad: 5, sp: "«Uten første verdenskrig hadde det ikke blitt noen kommunistisk revolusjon i Russland.» Drøft påstanden. Bruk skillet mellom langsiktige og utløsende årsaker.", svar: "Et godt svar viser at fattigdom, mangel på jord og tsarens makt var langsiktige årsaker som fantes før krigen, og at det hadde vært opprør i 1905. Krigen gjorde dem akutte: sult, soldater med våpen og en regjering som ikke turde slutte fred. Uten krigen kunne det ha kommet reformer eller en annen revolusjon. Konklusjonen kan gå begge veier, men skal si at vi ikke kan vite det, og hvorfor påstanden likevel er rimelig eller urimelig." }
+    { grad: 5, sp: "«Uten første verdenskrig hadde det ikke blitt noen kommunistisk revolusjon i Russland.» Drøft påstanden. Bruk skillet mellom langsiktige og utløsende årsaker.", svar: "Et godt svar viser at fattigdom, mangel på jord og tsarens makt var langsiktige årsaker som fantes før krigen, og at det hadde vært opprør i 1905. Krigen gjorde dem akutte: sult, soldater med våpen og en regjering som ikke turde slutte fred. Uten krigen kunne det ha kommet reformer eller en annen revolusjon. Konklusjonen kan gå begge veier, men skal si at vi ikke kan vite det, og hvorfor påstanden likevel er rimelig eller urimelig." },
+    { grad: 1, sp: "Rett det som er feil i hver setning: a) Kvinner stemte ved folkeavstemningen i august 1905. b) Norge kjempet på britisk side i første verdenskrig. c) Folkeforbundet ble opprettet for å starte krigen. d) I 1905 sa den svenske kongen ja til loven om egne norske konsuler.", svar: "a) Bare menn fikk stemme. Kvinnene samlet underskrifter. b) Norge var nøytralt, men skipene fraktet varer til britene, og mange ble senket. c) Folkeforbundet kom etter krigen og skulle hindre nye kriger. d) Han sa nei, og da gikk den norske regjeringen av." },
+    { grad: 2, sp: "Sett i riktig rekkefølge, og skriv årstallet: *kvinner får allmenn stemmerett, freden i Versailles, prins Carl blir konge, bolsjevikene tar makten, skuddene i Sarajevo.*", svar: "Prins Carl blir konge (1905), kvinner får allmenn stemmerett (1913), skuddene i Sarajevo (1914), bolsjevikene tar makten (1917), freden i Versailles (1919)." },
+    { grad: 3, sp: "Les dagboken. a) Hva kan den fortelle oss om stemmeretten i 1905? b) Hva kan den ikke fortelle? c) Er 212 underskrifter mye? Hva måtte du vite for å svare?", svar: "a) At kvinner arbeidet for å bli hørt, og at en av dem la merke til hvor lite det kostet mannen å stemme. b) Den sier ikke hva andre kvinner mente, og heller ikke hva Hansine mente. Hun klager over at ingen har spurt, men skriver det ikke selv. c) Du måtte vite hvor mange voksne kvinner som bodde i Ternvik, og hvor mange andre lister som gikk rundt." },
+    { grad: 4, sp: "I 1905 sto soldater på begge sider av grensen, og det ble fred. I 1914 ble det krig på fem uker. Forklar forskjellen. Bruk ordene *allianse*, *forhandling* og *valg*.", svar: "Et godt svar sier at Norge og Sverige ikke hadde allianser som dro andre inn, og at begge ga noe i forhandlingene i Karlstad. I 1914 hadde stormaktene lovet hverandre hjelp og laget krigsplaner som måtte settes i gang raskt. Begge ganger var det valg: Regjeringene i 1905 valgte å snakke sammen, mens flere i 1914 valgte å ta sjansen på krig. Det kan legges til at Norge og Sverige også hadde mye felles og lite å vinne." },
+    { grad: 5, sp: "Velg én person: Fredrikke Marie Qvam, Edward Grey eller en soldat som får ordre om å skyte i Petrograd i 1917. Skriv 120–150 ord om valget personen sto foran. Hva visste personen? Hva kostet det å si nei? Hva kunne ha gått annerledes?", svar: "Et godt svar holder seg til det personen kunne vite da. Soldaten visste for eksempel at ulydighet kunne straffes med døden, men også at moren hans sto i den samme brødkøen. Én soldat som nekter, blir straffet. Når et helt regiment nekter, faller tsaren. Svaret skal ha minst én nøktern «hvis … ikke hadde …», og si hva som er usikkert." }
   ] }
   ],
   sam: ["Unionen med Sverige ble oppløst 7. juni 1905. Folkeavstemning, forhandlinger og fredsvilje i begge land gjorde at det ikke ble krig.", "Parlamentarisme (1884) betyr at en regjering ikke kan sitte mot flertallet på Stortinget.", "Stemmeretten kom i trinn: menn i 1898, kvinner i 1913, også de som fikk fattigstøtte i 1919. Hvert trinn ble kjempet fram.", "Første verdenskrig hadde langsiktige årsaker, en utløsende hendelse og en rekke valg i juli 1914.", "Norge var nøytralt, men mistet over 2000 sjøfolk og fikk dyrtid.", "Russland fikk to revolusjoner i 1917. Den første veltet tsaren, den andre ga ett parti all makt.", "Når du spør om noe kunne ha gått annerledes, må du finne ut hvem som hadde et valg, og hva de visste da."],

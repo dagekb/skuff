@@ -150,6 +150,7 @@ return [
     { grad: 5, sp: "Velg et sitat du har sett på nettet, og skriv et «regnskap» slik Aud gjorde: minst tre steg, hva du fant, og en konklusjon på høyst fire korte setninger.", svar: "Et godt regnskap viser hvor du lette, hva hver kilde bygger på, og hvor sikkert svaret er. En god konklusjon kan være: «Vanligvis tillagt Einstein. Finnes ikke i noe han skrev. Første treff er fra 1980-årene. Lurt sagt, men ikke av ham.» Det er også et godt svar at du ikke fant ut av det." }
   ] }
   ],
+  samf: v.hylle(6),
   sam: ["**Urfolk** er folk som var der før statsgrensene eller nye folk kom. De er rundt 476 millioner, og det finnes ikke én felles «urfolksreligion».", "Drømmefangeren kommer fra **ojibwefolket**. Den er spredt, forandret og masseprodusert, og folk er uenige om det er greit.", "Hellige steder er ofte landskap: **Uluru** hos anangu og elva **Whanganui**, som har rettigheter omtrent som en person.", "**Pachamama** er Moder jord i Andesfjellene. **Kamuy** er åndelige vesener hos ainuene i Japan.", "Mange urfolk opplevde forbud og **assimilering**. Soldansen var forbudt fra 1883 til 1934.", "FN-erklæringen fra 2007 gir urfolk rett til å utøve religionen sin og ha hellige steder i fred. **ILO 169** gir rett til å bli rådført.", "Også en positiv **stereotypi** gjør folk til et bilde.", "Spør to ting om et sitat: *Hvem sa det?* og *Er det klokt?*"] }
 ]; }];
 }

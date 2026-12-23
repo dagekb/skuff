@@ -21,9 +21,16 @@ Natta er altså ikkje mørk berre fordi sola er borte. Ho er mørk fordi univers
 
 ### Mørket som forsvinn
 
-I byane er natta likevel sjeldan heilt mørk. Lys frå gatelykter, skilt og vindauge treffer skyer og støv i lufta og blir kasta ned att. Det kallar vi lysforureining. Frå Torget i ein by kan du kanskje sjå nokre titals stjerner. Der det ikkje finst lys, til dømes på fjellet, kan du sjå fleire tusen.
+I byane er natta likevel sjeldan heilt mørk. Lys frå gatelykter, skilt og vindauge treffer skyer og støv i lufta og blir kasta ned att. Det kallar vi lysforureining. Frå torget i ein by kan du kanskje sjå nokre titals stjerner. Der det ikkje finst lys, til dømes på fjellet, kan du sjå fleire tusen.
 
 Vil du prøve, må du gi auga om lag tjue minutt til å venje seg til mørket. Eitt blikk på telefonen er nok til at dei må byrje på nytt.`);
+
+// Oversikten i sammendraget: alle mønstrene fra kapitlet samlet på én side
+const OVERSIKT = `<div style="width:100%;max-height:none">${[
+  ["Pronomen", [["", "Den som gjør noe", "Den det gjelder", "Den som eier"], ["jeg", "eg", "meg", "min"], ["han", "han", "han", "hans"], ["hun", "ho", "henne / ho", "hennar"], ["vi", "vi / me", "oss", "vår"], ["dere", "de / dokker", "dykk / dokker", "dykkar / dokkar"], ["de", "dei", "dei", "deira"]]],
+  ["Substantiv", [["", "Entall", "Bestemt", "Flertall", "Bestemt"], ["hankjønn", "ein buss", "bussen", "bussar", "bussane"], ["hunkjønn", "ei jakke", "jakka", "jakker", "jakkene"], ["ord på *-ing*", "ei melding", "meldinga", "meldingar", "meldingane"], ["intetkjønn", "eit brev", "brevet", "brev", "breva"]]],
+  ["Verb", [["", "Infinitiv", "Nå", "I går", "Har …"], ["a-verb", "å opne", "opnar", "opna", "opna"], ["e-verb", "å kjøpe", "kjøper", "kjøpte", "kjøpt"], ["e-verb", "å køyre", "køyrer", "køyrde", "køyrt"], ["j-verb", "å spørje", "spør", "spurde", "spurt"], ["sterkt", "å skrive", "skriv", "skreiv", "skrive"]]]
+].map(([navn, rader]) => `<h5 style="margin:.9em 0 .3em">${navn}</h5><table class="b-tab" style="width:100%;margin:0;table-layout:fixed">${rader.map((r, i) => `<tr>${r.map((c, j) => i ? `<td>${T(j ? nn(c) : c)}</td>` : `<th>${T(c)}</th>`).join("")}</tr>`).join("")}</table>`).join("")}</div>`;
 
 const GLOYMT = nn(`28 hanskar. 31 vottar. Ingen av dei er like.
 11 paraplyar.
@@ -31,7 +38,7 @@ const GLOYMT = nn(`28 hanskar. 31 vottar. Ingen av dei er like.
 6 bøker. Eg har lese fem.
 2 par krykkjer. Dei gjekk altså heim utan.
 3 sekkar. Éin er min.
-1 brudeslør.
+1 brureslør.
 1 tuba.
 1 teikning av ein buss. Det er ikkje denne bussen. Denne har fleire vindauge.
 2 brev. Dei er ikkje opna.
@@ -121,19 +128,19 @@ Han slår på lyset, og vi myser, begge to. Eg rakk ikkje å spørje om badehett
 const boy8 = () => { const e = (s, a, f) => `<span>${s}</span><b style="color:${f}">${a}</b>`; const rad = (g, f, l) => `<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;border-left:7px solid ${f};padding:7px 0 7px 12px;margin:0 0 8px;background:color-mix(in srgb,${f} 9%,var(--kort))">${l.map(([a, b]) => `<span>${e(a, b, `color-mix(in srgb,${f} 78%,var(--ink))`)}</span>`).join("")}</div>`; return `<div style="max-width:560px;margin:0 auto;text-align:left;font-size:1.06em">${rad("m", BLA8, [["ein hanske", ""], ["hansk", "en"], ["hansk", "ar"], ["hansk", "ane"]])}${rad("f", ROD8, [["ei jakke", ""], ["jakk", "a"], ["jakk", "er"], ["jakk", "ene"]])}${rad("n", GRO8, [["eit brev", ""], ["brev", "et"], ["brev", ""], ["brev", "a"]])}</div>`; };
 
 const kapittel6 = { navn: "Vaktrapport", f: skilt8(6), laer: ["å lese nynorsk sakprosa uten å oversette ord for ord", "å bruke pronomen og spørreord på nynorsk", "å bøye substantiv, verb og adjektiv på nynorsk", "å slå opp i Nynorskordboka når du er i tvil"],
-  inn: [`Oddgeir skriver nynorsk. Det gjør også omtrent hver niende elev i norsk grunnskole, mange kommuner, en del av programmene i NRK og Jon Fosse, som fikk Nobelprisen i litteratur i 2023. Nynorsk og bokmål er to måter å skrive det samme språket på, og alle som går på skole i Norge, skal kunne lese begge og skrive litt av begge.
+  inn: [`Oddgeir skriver nynorsk. Det gjør også omtrent hver niende elev i norsk grunnskole (2025), mange kommuner, en del av programmene i NRK og Jon Fosse, som fikk Nobelprisen i litteratur i 2023. Nynorsk og bokmål er to måter å skrive det samme språket på, og på skolen skal du lære å lese og skrive begge.
 
-Fram til nå har du mest lest nynorsk. I dette kapitlet begynner du å skrive det. Kapitlet handler om **ordene**: hvilke som er annerledes, og hvordan de bøyes. Hele tekster kommer i kapittel 9.
+Har du bokmål som hovedmål, har du til nå mest lest nynorsk. I dette kapitlet begynner du å skrive det. Kapitlet handler om **ordene**: hvilke som er annerledes, og hvordan de bøyes. Hele tekster kommer i kapittel 9.
 
 Begynn med å lese denne rapporten. Hvor mange ord må du stoppe ved?`,
-    { f: rapport("Natt til laurdag 6. november 2027", [["22.46", "Torget. Ein mann song heile vegen. Han fekk applaus."], ["23.03", "Steinåsen. Ei dame skreik. Det var ein edderkopp."], ["00.13", "Steinåsen. Edderkoppen sat i sete 7. Ingen ville sitje i 6 eller 8."], ["00.22", "Kyrkjebakken. Ein liten gut bar han ut. Han hadde funne ein eske."], ["01.10", "Industrivegen. Bakaren sov. Eg vekte han."], ["01.55", "Kaia. Bussen er tom. Eg såg etter i setet likevel."]], "Eg er ikkje redd for edderkoppar. Eg nemner det berre."), t: "Alt i rapporten er vanlige ord. Mange av dem får du bruk for i dette kapitlet." }],
+    { f: rapport("Natt til laurdag 6. november 2027", [["22.46", "Torget. Ein mann song heile vegen. Han fekk applaus."], ["23.03", "Steinåsen. Ei dame skreik. Det var ein edderkopp."], ["00.13", "Steinåsen. Edderkoppen sat i sete 7. Ingen ville sitje i 6 eller 8."], ["00.22", "Kyrkjebakken. Ein liten gut bar han ut. Han hadde funne ei eske."], ["01.10", "Industrivegen. Bakaren sov. Eg vekte han."], ["01.55", "Kaia. Bussen er tom. Eg såg etter i setet likevel."]], "Eg er ikkje redd for edderkoppar. Eg nemner det berre."), t: "Alt i rapporten er vanlige ord. Mange av dem får du bruk for i dette kapitlet." }],
   del: [
     { navn: "Kvifor er natta mørk?", ferd: ["l8-nynorsk"], km: "KM14193 KM14201", inn: [
       `På Vendeplassen slår Oddgeir av lyset i de seks minuttene pausen varer. En gang spurte et barn hvorfor det er mørkt om natta. Han svarte at det måtte han undersøke. Den neste fredagen lå denne teksten på dashbordet.`,
       { les: "Kvifor er natta mørk?", av: "Fagtekst", tekst: NATTMORK },
       `### Ikke oversett ord for ord
 
-De som leser nynorsk uvant, gjør ofte en av to ting: De stopper ved hvert ukjente ord, eller de gir opp. Begge deler går langsomt. Bruk heller lesestrategiene du kan. Se på mellomtitlene, les den første setningen i hvert avsnitt, og finn poenget. Så går du tilbake til det du ikke skjønte.
+Den som er uvant med å lese nynorsk, gjør ofte en av to ting: stopper ved hvert ukjente ord eller gir opp. Begge deler går langsomt. Bruk heller lesestrategiene du kan. Se på mellomtitlene, les den første setningen i hvert avsnitt, og finn poenget. Så går du tilbake til det du ikke skjønte.
 
 Du kan mer enn du tror. *Skog, stjerne, natt* er like. *Avstandar, blikket, reisa* ser nesten like ut. Igjen står noen få små ord, og de er til gjengjeld med i alle tekster.
 
@@ -161,12 +168,12 @@ Verb på **-ast** betyr ofte at noe blir gjort: *skal byggjast* = skal bygges, *
     ], antall: [0, 0, 1, 0, 0] },
     { navn: "Eg, ho, dei og de", ferd: ["s8-nynorsk-pronomen"], km: "KM14191", inn: [
       `Live har en venninne i Fyresdal som heter Torunn. De skriver til hverandre nesten hver dag. Denne samtalen viste hun til Halvard, fordi han hadde sagt at pronomen er kjedelige:`,
-      { f: F.chat([["Torunn", nn("Kven er dei du sit saman med no?")], ["Live", nn("Emine, Jakob og Dawit. Dei er greie.")], ["Torunn", nn("Kva gjer de?")], ["Live", nn("Vi skriv. Vi heng opp ting i ein buss.")], ["Torunn", nn("Skriv du bokmål til dei?")], ["Live", nn("Ja. Dei veit ikkje noko om det.")], ["Torunn", nn("Kvifor ikkje?")], ["Live", nn("Eg veit ikkje. Korleis går det med hunden dykkar?")]]), t: "Trykt med lov fra begge to." },
-      `På åtte korte meldinger er det brukt *kven, kva, kvifor, korleis, eg, du, vi, de, dei* og *dykkar*. Det er grunnen til å lære pronomenene først. De er de vanligste ordene i språket, og kan du dem, ser teksten din ut som nynorsk med en gang.`,
+      { f: F.chat([["Torunn", nn("Kven er dei du sit saman med no?")], ["Live", nn("Emine, Jakob og Dawit. Dei er greie.")], ["Torunn", nn("Kva gjer de?")], ["Live", nn("Vi skriv. Vi hengjer opp ting i ein buss.")], ["Torunn", nn("Skriv du bokmål til dei?")], ["Live", nn("Ja. Dei veit ikkje noko om det.")], ["Torunn", nn("Kvifor ikkje?")], ["Live", nn("Eg veit ikkje. Korleis går det med hunden dykkar?")]]), t: "Trykt med lov fra begge to." },
+      `På åtte korte meldinger er det brukt *kven, kva, kvifor, korleis, eg, du, vi, de, dei* og *dykkar*. Det er grunnen til å lære pronomenene først. De er blant de vanligste ordene i språket, og kan du dem, ser teksten din ut som nynorsk med en gang.`,
       { tab: [["Bokmål", "Den som gjør noe", "Den det gjelder", "Den som eier"], ["jeg, meg", "**eg**", "meg", "min"], ["du, deg", "du", "deg", "din"], ["han, ham", "han", "**han**", "hans"], ["hun, henne", "**ho**", "**henne** / **ho**", "**hennar**"], ["vi, oss", "vi / **me**", "oss", "vår"], ["dere", "**de** / **dokker**", "**dykk** / **dokker**", "**dykkar** / **dokkar**"], ["de, dem", "**dei**", "**dei**", "**deira**"]], t: "Der det står to former, kan du velge. Velg én, og bruk den i hele teksten." },
       `### De og dei
 
-Dette er den feilen nesten alle gjør. På bokmål er *de* noen andre. På nynorsk er *de* noen du snakker **til**, og *dei* er noen du snakker **om**.`,
+Dette er en av de vanligste feilene. På bokmål er *de* noen andre. På nynorsk er *de* noen du snakker **til**, og *dei* er noen du snakker **om**.`,
       { f: `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;max-width:580px;margin:0 auto">${boks8(`<b style="font-size:1.5em;color:${ROD8}">de</b> <span style="opacity:.75">= dere</span><br><b>Er de trøytte?</b><br><span style="font-size:.92em">Du ser på dem og spør.<br>Eieren: <b>dykkar</b></span>`)}${boks8(`<b style="font-size:1.5em;color:${BLA8}">dei</b> <span style="opacity:.75">= de, dem</span><br><b>Er dei trøytte?</b><br><span style="font-size:.92em">Du spør noen andre om dem.<br>Eieren: <b>deira</b></span>`)}</div>`, t: "To bokstaver skiller. Det kan være forskjellen på en vennlig hilsen og en merkelig en." },
       `*Dem* finnes ikke på nynorsk. *Eg ser dei. Eg gav det til dei.*
 
@@ -185,7 +192,7 @@ Du så det i den forrige teksten: *«Sola er ei stjerne, og **ho** er langt frå
       `Ordet *man* er ikke vanlig på nynorsk. Skriv **ein** eller **du**: *Ein må øve for å bli god.* *Kan ein røykje på bussen? Nei.*`,
       { eks: "Skriv på nynorsk: «Jeg vet ikke hvem de er, men hun kjenner dem.»", los: ["*Jeg vet ikke* → **Eg veit ikkje**", "*hvem de er*: Det er noen vi snakker om. → **kven dei er**", "*men hun kjenner dem* → **men ho kjenner dei**", `Ferdig: *${nn("Eg veit ikkje kven dei er, men ho kjenner dei.")}*`] },
       { feil: "Dere må hugse billettane deres.", rett: `${nn("De må hugse billettane dykkar.")}\n\n*Dere* og *deres* er bokmål. Når du snakker til noen, heter det *de* (eller *dokker*) og *dykkar* (eller *dokkar*).` },
-      { regel: "- **eg, ho, dei**: de tre som viser at det er nynorsk.\n- **de – dykk – dykkar** når du snakker *til* noen.\n- **dei – dei – deira** når du snakker *om* noen.\n- Spørreordene begynner på **k**.\n- *dem, noen, noe, dere* finnes ikke.", navn: "Husk" },
+      { regel: "- **eg, ho, dei**: de tre som viser at det er nynorsk.\n- **de – dykk – dykkar** når du snakker *til* noen.\n- **dei – dei – deira** når du snakker *om* noen.\n- Spørreordene begynner på **k**, bortsett fra *når*.\n- *Dem, noen, noe* og *dere* er bokmål.", navn: "Husk" },
       { tenk: "Live skriver «Vi skriv», mens mange i Fyresdal ville sagt «Me skriv». Begge er riktige på nynorsk. Hva må hun passe på hvis hun velger *me*?", svar: "At hun bruker *me* hele veien i den samme teksten. Å velge mellom likestilte former er fritt, men en tekst der *vi* og *me* bytter på, virker uryddig." }
     ], oppg: [
       { grad: 1, sp: "Skriv på nynorsk:\na) jeg\nb) hun\nc) hvordan\nd) ikke\ne) noen", svar: "a) eg b) ho c) korleis d) ikkje e) nokon (eller *nokre*, når det betyr «noen få»)" },
@@ -211,13 +218,14 @@ Er du usikker på kjønnet, slår du opp ordet i **Nynorskordboka** på ordboken
 ### De viktigste unntakene
 
 - **Ord på -ing** er hunkjønn, men får *a* i flertall: *ei teikning, teikninga, teikningar, teikningane*. Det samme gjelder *melding, meining, opning* og alle de andre.
-- **Yrker** er hankjønn: *ein sjåfør – sjåførar*, *ein bakar – bakarar*, *ein lærar – lærarar – lærarane*. Det ser rart ut med *-arar*, men det er helt regelrett.
+- **Yrker** er som regel hankjønn: *ein sjåfør – sjåførar*, *ein bakar – bakarar*, *ein lærar – lærarar – lærarane*. Det ser rart ut med *-arar*, men det er helt regelrett.
 - **Noen skifter vokal**: *ei bok – bøker*, *ei natt – netter*, *ei hand – hender*, *ein fot – føter*, *ein mann – menn*.
+- **Noen få hankjønnsord** kan ha *-er*: *gjester, vegger, stader*. Ordboka viser hvilke.
 - ***Ein ting*** heter *ting* i flertall og *tinga* i bestemt form: *Alle tinga ligg att.*`,
       { tab: [["", "bokmål", "nynorsk"], ["en paraply", "paraplyer, paraplyene", "paraplyar, paraplyane"], ["ei/en veske", "vesker, veskene", "vesker, veskene"], ["et skilt", "skilt(er), skiltene", "skilt, skilta"], ["ei/en melding", "meldinger, meldingene", "meldingar, meldingane"], ["et eple", "epler, eplene", "eple, epla"]] },
       `### Noen ord ser annerledes ut
 
-Disse møter du hele tida, så lær dem som egne ord: *eit bilete – bileta* (et bilde), *eit auge – auga* (et øye), *ein song – songar* (en sang), *ei veke – veker* (ei uke). *Et sted* har til og med byttet kjønn. På nynorsk er det *ein stad*, og flere av dem er *stader*.`,
+Disse møter du hele tida, så lær dem som egne ord: *eit bilete – bileta* (et bilde), *eit auge – auga* (et øye), *ein song – songar* (en sang), *ei veke – veker* (ei uke). *Et sted* har til og med byttet kjønn. På nynorsk er det *ein stad*, og flere av dem er *stader* (eller *stadar*).`,
       { eks: "Bøy *nøkkel*, *dør* og *vindauge* på nynorsk, og skriv: «Alle nøklene, dørene og vinduene.»", los: ["**nøkkel**: *ein nøkkel*, hankjønn. Flertall *-ar, -ane*. En e faller bort, som på bokmål: *nøklar, nøklane*.", "**dør**: *ei dør*, hunkjønn. Flertall *-er, -ene*: *dører, dørene*.", "**vindauge**: *eit vindauge*, intetkjønn. Flertall uten endelse og med *-a*: *vindauge, vindauga*.", `Ferdig: *${nn("Alle nøklane, dørene og vindauga.")}*`] },
       { feil: "Alle bussene stod i kø, og passasjerene sat på hendene sine.", rett: `${nn("Alle bussane stod i kø, og passasjerane sat på hendene sine.")}\n\n*Ein buss* og *ein passasjer* er hankjønn og får *-ane*. *Ei hand* er hunkjønn, så *hendene* er riktig.` },
       { regel: "- **ein**: -en, -ar, -ane\n- **ei**: -a, -er, -ene (men -ing: -ar, -ane)\n- **eit**: -et, –, -a\n- Spør om kjønnet hver gang. Er du i tvil, slår du opp.", navn: "Tre mønstre" },
@@ -244,7 +252,7 @@ De har *-er* i presens. I preteritum får de fleste *-te*: *kjøpte, tenkte, mø
 
 ### J-verbene mister endelsen
 
-En liten gruppe med vanlige verb har *-je* i infinitiv og **ingen endelse** i presens. De skifter gjerne vokal i fortid:`,
+En liten gruppe med vanlige verb har *-je* i infinitiv og **ingen endelse** i presens. De skifter gjerne vokal i fortid. (Det gjelder ikke alle på *-je*: *å tenkje* blir *eg tenkjer*, og *å byrje* blir *eg byrjar*.)`,
       { tab: [["Infinitiv", "Nå", "I går", "Har …"], ["å spørje", "spør", "spurde", "spurt"], ["å fortelje", "fortel", "fortalde", "fortalt"], ["å velje", "vel", "valde", "valt"], ["å telje", "tel", "talde", "talt"], ["å smørje", "smør", "smurde", "smurt"]] },
       { f: F.flyt(["Har verbet -ar i presens?", "Ja: **-a** i fortid (vaknar, vakna)", "Nei, det har -er: **-te** eller **-de** (kjøper, kjøpte)", "Nei, det har ingen endelse: slå opp (spør, spurde)"]), t: "Presens er nøkkelen. Si «eg …» foran og hør etter." },
       { eks: "Skriv i preteritum på nynorsk: «Eg vaknar, opnar døra og køyrer til jobben. Eg spør om vegen.»", los: ["*vaknar*: -ar i presens, altså a-verb. **vakna**", "*opnar*: samme gruppe. **opna**", "*køyrer*: -er i presens, altså e-verb. *øyr* gir *-de*. **køyrde**", "*spør*: ingen endelse, j-verb. **spurde**", `Ferdig: *${nn("Eg vakna, opna døra og køyrde til jobben. Eg spurde om vegen.")}*`] },
@@ -267,7 +275,9 @@ En liten gruppe med vanlige verb har *-je* i infinitiv og **ingen endelse** i pr
 På bokmål får sterke verb *-er* i presens: *skriver, kommer, sover*. På nynorsk får de ingenting, men noen skifter vokal:
 
 - *å skrive*: eg **skriv** – *å drikke*: eg **drikk** – *å sitje*: eg **sit**
-- *å kome*: eg **kjem** – *å sove*: eg **søv** – *å halde*: eg **held** – *å stå*: eg **står**
+- *å kome*: eg **kjem** – *å sove*: eg **søv** – *å halde*: eg **held** – *å fare*: eg **fer**
+
+De helt korte har *-r*: *eg går, står, får, ser*.
 
 ### 2. Noen andre vokaler i preteritum
 
@@ -275,20 +285,20 @@ Særlig én er verd å huske: Der bokmål har lang *e* (*skrev, grep, bet*), har
 
 ### 3. Partisippet slutter på -e
 
-*Har skrive, har drukke, har sove, har funne.* Ingen *-et*.`,
+*Har skrive, har drukke, har sove, har funne.* Ingen *-et*. (De helt korte får *-tt*: *har gått, fått, sett*.)`,
       { tab: [["Infinitiv", "Nå", "I går", "Har …"], ["å skrive", "skriv", "skreiv", "skrive"], ["å gripe", "grip", "greip", "gripe"], ["å drikke", "drikk", "drakk", "drukke"], ["å finne", "finn", "fann", "funne"], ["å kome", "kjem", "kom", "kome"], ["å sove", "søv", "sov", "sove"], ["å ete", "et", "åt", "ete"], ["å lese", "les", "las", "lese"], ["å sjå", "ser", "såg", "sett"], ["å gå", "går", "gjekk", "gått"], ["å få", "får", "fekk", "fått"]], t: "Elleve verb. Kan du dem, klarer du de fleste vaktrapporter." },
       `### Adjektiv på nynorsk
 
 Adjektivene bøyes etter substantivet, som på bokmål. Forskjellene ligger i endelsene:
 
-- **-leg** og ikke *-lig*: *farleg, vanleg, vanskeleg*. Ingen *-t* i intetkjønn: *eit farleg dyr*.
+- **-leg** og ikke *-lig*: *farleg, vanleg, vanskeleg*. Ingen *-t* i intetkjønn: *eit farleg dyr*. (Ord som *viktig* og *ferdig* har *-ig* også på nynorsk.)
 - **-are, -ast** i gradbøying: *fin – finare – finast*, *roleg – rolegare – rolegast*.
 - Noen har egen form for hunkjønn: *ein **liten** gut, ei **lita** jente, eit **lite** barn, **små** barn*. Slik er også *eigen – eiga – eige – eigne*.
 - Noen ser annerledes ut: *kvit* (hvit), *raud* (rød), *grøn* (grønn), *tung – tyngre – tyngst*, *god – betre – best*, *mange – fleire – flest*.`,
       { f: `<div style="display:grid;gap:14px">${setn8([["Ein", "", BLA8], ["liten", "hankjønn", BLA8], ["gut", "", BLA8], ["bar edderkoppen ut.", "", GRA8]])}${setn8([["Ei", "", ROD8], ["lita", "hunkjønn", ROD8], ["jente", "", ROD8], ["klappa.", "", GRA8]])}${setn8([["Eit", "", GRO8], ["lite", "intetkjønn", GRO8], ["dyr", "", GRO8], ["vart redda.", "", GRA8]])}</div>` },
       { eks: "Rett teksten så alt blir nynorsk: «Eg skrev et brev i går. Det var det finaste brevet eg har skrevet, og det var ikkje farligt lang.»", los: ["*skrev* → **skreiv**. *et brev* → **eit** brev.", "*det finaste* er riktig: *-aste* i bestemt form.", "*har skrevet* → **har skrive**. Partisippet slutter på *-e*.", "*farligt* → **farleg**: *-leg*, og aldri *-t* etter det. *lang* skal rette seg etter *det* (brevet) → **langt**.", `Ferdig: *${nn("Eg skreiv eit brev i går. Det var det finaste brevet eg har skrive, og det var ikkje farleg langt.")}*`] },
       { feil: "Han skriver at han har sovet dårligt.", rett: `${nn("Han skriv at han har sove dårleg.")}\n\nTre feil på sju ord: *-er* i presens av et sterkt verb, *-et* i partisippet, og *-ligt*. Alle tre kommer av å tenke på bokmål og bytte ut bokstaver etterpå.` },
-      { regel: "- Sterke verb: **ingen endelse** i presens, **-e** etter *har*.\n- *-lig* → **-leg**, uten *-t*.\n- *-ere, -est* → **-are, -ast**.\n- **liten, lita, lite, små** følger kjønnet.", navn: "Husk" },
+      { regel: "- Sterke verb: som regel **ingen endelse** i presens og **-e** etter *har*.\n- *-lig* → **-leg**, uten *-t*.\n- *-ere, -est* → **-are, -ast**.\n- **liten, lita, lite, små** følger kjønnet.", navn: "Husk" },
       { visste: "*Bli* og *verte* er to verb som betyr det samme, og du kan velge: *det blir seint, det vart seint* eller *det vert seint, det vart seint*. I fortid kan du skrive *blei* eller *vart*. Oddgeir skriver *vert* og *vart*. Live skriver *blir* og *vart*." },
       { tenk: "Skriv ned hvordan *du* sier disse på dialekten din: *jeg skriver, jeg skrev, jeg har skrevet, hun kommer, hun sover*. Hvilket skriftspråk ligner talen din mest på, i akkurat disse formene?", svar: "Svaret kommer an på hvor du er fra. Svært mange dialekter har *skriv* uten endelse, *kjem* og *søv* eller *skreiv*, og ligger da nær nynorsk, også der folk skriver bokmål. Andre har *skriver* og *kommer*. Få dialekter er helt lik ett av skriftspråkene." }
     ], oppg: [
@@ -296,7 +306,7 @@ Adjektivene bøyes etter substantivet, som på bokmål. Forskjellene ligger i en
       { grad: 2, sp: "Skriv preteritum og *har*-formen på nynorsk:\na) å finne\nb) å gå\nc) å sjå\nd) å skrive", svar: "a) fann, har funne b) gjekk, har gått c) såg, har sett d) skreiv, har skrive" },
       { grad: 3, sp: "Sett inn riktig form av *liten*:\na) ei ___ dør\nb) eit ___ vindauge\nc) ein ___ sekk\nd) to ___ hundar", svar: "a) lita b) lite c) liten d) små" },
       { grad: 4, sp: "Skriv en vaktrapport på nynorsk fra en vanlig dag, med åtte klokkeslett, minst seks sterke verb i fortid og tre adjektiver.", svar: "Kontroller i tre omganger: først verbene (ingen *-et*, ingen *-er* i presens av sterke verb), så substantivene (kjønn og flertall), så adjektivene (*-leg*, *lita*). Vurder til slutt om noe kan strykes. Det pleier å bli bedre." },
-      { grad: 5, sp: "Oversett til nynorsk, og kommenter tre valg du måtte ta:\n«En liten hund satt igjen på bussen. Den hadde spist opp skiva til Oddgeir. Ingen ringte og spurte etter den, så den fikk bli med hjem.»", svar: "For eksempel: «Ein liten hund sat att på bussen. Han hadde ete opp skiva til Oddgeir. Ingen ringde og spurde etter han, så han fekk vere med heim.» Mulige kommentarer: *den* blir *han* fordi *hund* er hankjønn; *satt igjen* kan bli *sat att* eller *sat igjen*; *spist* finnes ikke på nynorsk, så det må bli *ete*; *ringte* blir *ringde*." }
+      { grad: 5, sp: "Oversett til nynorsk, og kommenter tre valg du måtte ta:\n«En liten hund satt igjen på bussen. Den hadde spist opp skiva til Oddgeir. Ingen ringte og spurte etter den, så den fikk bli med hjem.»", svar: "For eksempel: «Ein liten hund sat att på bussen. Han hadde ete opp skiva til Oddgeir. Ingen ringde og spurde etter han, så han fekk bli med heim.» Mulige kommentarer: *den* blir *han* fordi *hund* er hankjønn; *satt igjen* kan bli *sat att* eller *sat igjen*; *spist* finnes ikke på nynorsk, så det må bli *ete*; *ringte* blir *ringde*." }
     ], antall: [1, 0, 0, 1, 0] },
     { navn: "Test deg selv", km: "KM14193 KM14191 KM14194", inn: [
       `Halvard ba Live om å intervjue Oddgeir. «På hans språk eller mitt?» spurte hun. «Det bestemmer den som skriver», sa Halvard. Et **intervju** er en samtale som er redigert: Journalisten skriver ned svarene, stryker det som ikke trengs, og legger til det leseren må se for å forstå.
@@ -314,7 +324,8 @@ Les hele intervjuet uten ordbok først. Slå opp de ordene du fortsatt lurer på
       { grad: 5, sp: "Intervju en du kjenner, om en vane eller en jobb. Høyst seks minutter. Skriv det ut på nynorsk, 200–300 ord, med minst to observasjoner. La den du intervjuet, lese det før andre får se det.", svar: "Et godt intervju har korte spørsmål, svar som høres ut som personen, og observasjoner som forteller noe svarene ikke sier. Snakker personen bokmålsnært, må du velge: skrive svarene om til nynorsk, eller la sitatene stå slik de ble sagt. Begge deler er vanlig i aviser. Si hva du har gjort." }
     ] }
   ],
-  sam: ["Les hele avsnittet, finn bindeordene og si poenget på din egen målform.", "*De, dykk, dykkar* er dem du snakker til. *Dei, dei, deira* er dem du snakker om.", "Substantivets kjønn styrer flertallet: *bussane, jakkene, breva*.", "Svake verb: *-ar* i presens gir *-a* i fortid. Aldri *-et*.", "Sterke verb har ingen endelse i presens (*eg skriv*) og *-e* etter *har* (*har skrive*).", "Adjektiver: *-leg*, *-are*, *-ast*, og *liten, lita, lite, små*."] };
+  samf: OVERSIKT,
+  sam: ["Les hele avsnittet, finn bindeordene og si poenget på din egen målform.", "*De, dykk, dykkar* er dem du snakker til. *Dei, dei, deira* er dem du snakker om.", "Substantivets kjønn styrer flertallet: *bussane, jakkene, breva*.", "Svake verb: *-ar* i presens gir *-a* i fortid. Aldri *-et*.", "Sterke verb har som regel ingen endelse i presens (*eg skriv*) og *-e* etter *har* (*har skrive*).", "Adjektiver: *-leg*, *-are*, *-ast*, og *liten, lita, lite, små*."] };
 
 BOKER["norsk-8"].mer = [...(BOKER["norsk-8"].mer || []), () => [kapittel6]];
 }

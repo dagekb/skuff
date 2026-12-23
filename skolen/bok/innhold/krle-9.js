@@ -68,13 +68,113 @@ const notat = (l, o = {}) => { const lh = 34; let y = 40, u = "", n = 0; for (co
 const stolper = (l, o = {}) => { const m = o.maks || Math.max(...l.map(r => r[1])), v = o.venstre || 190, b = 640 - v - (o.hoyre || 92), h = o.rad || 38; return fig(640, l.length * h + 8 + (o.topp ? 28 : 0), (o.topp ? TX(v, 20, o.topp, { a: "start", s: 17, f: SVAK, v: 500 }) : "") + l.map(([n, x, f, t], i) => { const y = 6 + i * h + (o.topp ? 28 : 0), w = Math.max(2, b * x / m); return TX(v - 12, y + h / 2 + 2, n, { a: "end", s: 18 }) + R(v, y, w, h - 12, f || FA.brun, 3) + TX(v + w + 9, y + h / 2 + 2, t || String(x).replace(".", ","), { a: "start", s: 18, v: 800 }); }).join(""), { maks: o.bredde || 620, alt: o.alt || "Stolpediagram: " + l.map(r => `${r[0]} ${r[3] || r[1]}`).join(", ") + "." }); };
 // Tidslinje med punkter over og under: [år, tekst (| = ny linje), x 0–1]
 const tidslinje = (l, o = {}) => { const W = 640, y = o.y || 96; return fig(W, o.h || 196, L(`M20 ${y}H${W - 20}`, "#c9b295", 5) + l.map(([aar, t, x], i) => { const px = 20 + x * (W - 40), opp = i % 2 === 0, li = t.split("|"), a = px < 80 ? "start" : px > W - 80 ? "end" : "middle", tx = a === "start" ? px - 10 : a === "end" ? px + 10 : px; return L(`M${rd(px)} ${y}v${opp ? -18 : 18}`, "#c9b295", 2) + C(px, y, 8, o.f || FA.brun, 2.4, "#fffdf8") + (opp ? TL(tx, y - 26 - (li.length - 1) * 19, li, { s: 16.5, v: 500, lh: 19, a }) + TX(tx, y - 28 - li.length * 19, aar, { s: 18.5, v: 800, a }) : TX(tx, y + 36, aar, { s: 18.5, v: 800, a }) + TL(tx, y + 56, li, { s: 16.5, v: 500, lh: 19, a })); }).join(""), { maks: o.maks || 620, alt: o.alt || "Tidslinje: " + l.map(r => `${r[0]} ${r[1].replace(/\|/g, " ")}`).join(", ") + "." }); };
-return { FA, S, INK, SVAK, SERIF, P, L, C, E, R, G, TX, TL, rd, mork, lys, klipp, toning, fig, brytt, flamme, TING, REKKE, lapp, skap, seddel, notat, stolper, tidslinje };
+// Skapet etter hvert kapittel: hva er levert, og hva står igjen?
+const LEVERT = { 1: [1], 2: [1, 2], 3: [1, 2, 3], 4: [1, 2, 3, 4], 5: [1, 2, 3, 4], 6: [1, 2, 3, 4, 7], 7: [1, 2, 3, 4, 7, 8], 8: [1, 2, 3, 4, 6, 7, 8], 9: [1, 2, 3, 4, 6, 7, 8, 10], 10: [1, 2, 3, 4, 6, 7, 8, 10] };
+const TALL = ["", "Én er levert", "To er levert", "Tre er levert", "Fire er levert", "Fem er levert", "Seks er levert", "Sju er levert", "Åtte er levert"];
+const hylle = kap => { const ok = LEVERT[kap], w = 98, h = 104; return fig(640, 268, R(4, 4, 632, 226, FA.skap, 6, 2.4, "#2f4540") + REKKE.map((t, i) => { const x = 13 + (i % 6) * (w + 5.2), y = 13 + Math.floor(i / 6) * (h + 6), l = ok.includes(i + 1); return R(x, y, w, h, mork(FA.skapm, .78)) + R(x, y + h - 7, w, 7, FA.hylle, 0) + (l ? G(x + w / 2, y + h / 2, 1, R(-42, -16, 84, 32, "none", 4, 2.4, "#c9d6a8") + TX(0, 6.5, "levert", { s: 19, v: 800, f: "#dfe8c4" }), i % 2 ? 7 : -8) : t ? G(x + w / 2 - 6, y + h - 8, t === "lupe" ? .56 : .64, t === "lampe" ? TING.lampe({ tent: false }) : t === "fanger" ? G(0, -10, .94, TING.fanger()) : TING[t]()) : "") + TX(x + 8, y + 20, String(i + 1), { a: "start", s: 17, v: 800, f: "#c5b48c" }); }).join("") + TX(320, 258, `Skapet etter kapittel ${kap}: ${TALL[ok.length]}.`, { s: 18, v: 700, f: SVAK }), { maks: 620, alt: `Skapet etter kapittel ${kap}. Levert: nummer ${ok.join(", ")}. Resten står igjen, og rom 12 er tomt.` }); };
+return { FA, S, INK, SVAK, SERIF, P, L, C, E, R, G, TX, TL, rd, mork, lys, klipp, toning, fig, brytt, flamme, TING, REKKE, lapp, skap, hylle, seddel, notat, stolper, tidslinje };
 }
 const ORD = {
+  "agnostiker": "En som mener at vi ikke vet, eller ikke kan vite, om det finnes en gud.",
+  "ahimsa": "Å ikke skade levende vesener. En gammel idé i hinduisme, buddhisme og jainisme.",
+  "algoritme": "Oppskrift et dataprogram følger, for eksempel når det velger hva du får se på nettet.",
+  "allusjon": "Skjult henvisning til en annen fortelling, som leseren selv må oppdage.",
+  "alternativ behandling": "Behandling som brukes utenfor det vanlige helsevesenet.",
+  "anatta": "Buddhistisk tanke om at vi ikke har noe selv som er fast og uforanderlig.",
+  "anicca": "Buddhistisk ord for at alt forandrer seg.",
+  "animisme": "Forskernes ord for tanken om at også dyr, steder og ting i naturen kan ha ånd eller vilje.",
+  "apartheid": "Systemet i Sør-Afrika fram til 1990-årene som skilte folk etter hudfarge ved lov.",
+  "assimilering": "Å presse en gruppe til å bli lik flertallet, slik at språk og skikker går tapt.",
+  "ateist": "En som ikke tror at det finnes noen gud.",
+  "atman": "I hinduismen: det innerste i et menneske, ofte oversatt med sjel eller selv.",
+  "autonomi": "Å styre seg selv. Hos Kant: å følge en regel man selv har innsett er rett.",
+  "avatar": "I hinduismen: en gud som kommer til jorda i en kropp. I spill: figuren du styrer.",
+  "blasfemi": "Å krenke det som er hellig for andre, i ord, bilder eller handling.",
+  "bodhisattva": "I mahayana: en som er på vei mot oppvåkning og hjelper alle andre på veien.",
+  "brahman": "I hinduismen: den virkeligheten alt kommer fra og er en del av.",
+  "bærekraft": "Å dekke behovene våre uten å ødelegge for dem som kommer etter oss.",
+  "dana": "Å gi. En viktig øvelse for buddhister.",
+  "darshan": "I hinduismen: å se guden og bli sett av den.",
+  "det kategoriske imperativ": "Kants regel som gjelder uansett: Følg bare regler du kan ville at alle følger.",
+  "dharma": "I hinduismen: det rette, plikten og ordenen i verden. I buddhismen: Buddhas lære.",
+  "diskriminering": "At noen blir behandlet dårligere uten god grunn, for eksempel på grunn av tro eller kjønn.",
+  "dukkha": "Buddhistisk ord for at livet ofte skurrer: lidelse, uro og misnøye.",
+  "dydsetikk": "Etikk som spør hva slags menneske man vil være, og hvilke gode egenskaper man bør øve opp.",
+  "dypøkologi": "Arne Næss' tanke om at naturen har verdi i seg selv.",
+  "egenverdi": "At noe er verdifullt i seg selv, og ikke bare fordi noen har nytte av det.",
+  "fornorsking": "Norsk politikk som skulle få samer, kvener og andre til å gi opp språket og kulturen sin.",
+  "forsoning": "Å kunne leve sammen igjen etter en urett.",
+  "forvalteransvar": "Tanken om at mennesket har jorda til låns og skal ta vare på den.",
+  "gurdwara": "Sikhisk gudshus. Betyr omtrent *døra til guruen*.",
+  "healing": "Behandling der noen mener å overføre eller vekke en helende kraft.",
+  "hypotetisk imperativ": "Påbud som bare gjelder hvis du ønsker noe bestemt.",
+  "karikatur": "Tegning som overdriver noe for å få fram et poeng.",
+  "karisma": "Sterk utstråling som får folk til å følge en leder.",
+  "karma": "Tanken om at handlinger får følger, også for hvilket liv man fødes til neste gang.",
+  "kaste": "Gruppe man blir født inn i, i det gamle indiske samfunnssystemet.",
+  "kjønnsroller": "Forventninger til hvordan folk skal være på grunn av kjønn.",
+  "klimarettferdighet": "Spørsmålet om hvem som har skapt klimaproblemet, hvem som rammes, og hvem som skal betale.",
+  "kolonisering": "At en stat tar makten over et område der det alt bor folk.",
+  "kommersialisering": "At noe blir til en vare man kan tjene penger på.",
+  "konverteringsterapi": "Forsøk på å endre eller undertrykke noens seksuelle orientering eller kjønnsidentitet. Forbudt i Norge.",
+  "kulturell appropriasjon": "Å bruke noe viktig fra en gruppe med lite makt uten respekt for hva det betyr.",
+  "livssyn": "Et helhetlig syn på virkeligheten, mennesket og hva som er rett.",
+  "maksime": "Hos Kant: regelen du egentlig handler etter.",
+  "mantra": "Ord eller lyder som gjentas i bønn eller meditasjon.",
+  "meditasjon": "Øvelse der man samler oppmerksomheten, for eksempel om pusten.",
+  "moksha": "I hinduismen: å bli fri fra kretsløpet av liv, død og gjenfødsel.",
+  "murti": "Figur eller bilde der hinduer møter en gud.",
+  "negativ sosial kontroll": "Press og tvang som skal få noen til å leve slik familien eller gruppa krever.",
+  "nirvana": "I buddhismen: målet, at begjær, hat og uvitenhet er sluknet.",
+  "noaidi": "Samisk religiøs ekspert som kunne ha kontakt med åndene.",
+  "nyreligiøsitet": "Samleord for nye måter å være åndelig på, ofte satt sammen fra flere tradisjoner.",
+  "nytteprinsippet": "Den rette handlingen er den som gir mest lykke og minst lidelse for alle som blir berørt.",
+  "pliktkollisjon": "Når to plikter ikke kan følges samtidig.",
+  "populærkultur": "Film, musikk, spill og annen kultur som når mange.",
+  "prasad": "Mat som er gitt til guden og så delt ut til dem som er i tempelet.",
+  "puja": "Hinduistisk tilbedelse, med for eksempel lys, blomster og mat.",
+  "representasjon": "Hvordan en gruppe blir vist fram, for eksempel i film og nyheter.",
+  "rettighet": "Noe du har krav på, ikke noe du må takke for.",
+  "samsara": "Kretsløpet av fødsel, liv, død og ny fødsel.",
+  "samtykke": "At noen fritt sier ja. Et ja kan trekkes tilbake.",
+  "satire": "Humor som kritiserer noe eller noen.",
+  "satyagraha": "Gandhis ord for å kjempe mot urett uten vold: å holde fast ved sannheten.",
+  "sekulær": "Ikke religiøs. Et sekulært livssyn bygger ikke på troen på en gud.",
+  "sieidi": "Samisk ord for et hellig sted eller en stein der man ga gaver.",
+  "sivil ulydighet": "Å bryte en lov man mener er urettferdig, åpent, uten vold og med vilje til å ta straffen.",
+  "skadeprinsippet": "Mills regel om at samfunnet bare kan tvinge noen for å hindre skade på andre.",
+  "solidaritet": "Å stå sammen med dem som har det vanskelig.",
+  "stereotypi": "Et fast og for enkelt bilde av en gruppe.",
+  "synkretisme": "At tro og skikker fra flere religioner blir blandet til noe nytt.",
+  "theravada": "Hovedretning i buddhismen, særlig i Sri Lanka og Sørøst-Asia.",
+  "ubuntu": "Ord fra det sørlige Afrika for at vi er mennesker gjennom hverandre.",
+  "upartiskhet": "At alle teller like mye når man skal vurdere noe.",
+  "urfolk": "Folk som bodde i et område før staten eller andre grupper tok over.",
+  "utbytting": "Å tjene på andre uten å gi dem en rimelig del.",
+  "uvitenhetens slør": "Rawls' tankeeksperiment: Lag reglene uten å vite hvem du selv blir.",
+  "veldedighet": "Hjelp man gir av godhet, og som man kan slutte med.",
+  "vinkling": "Den siden av en sak journalisten velger å legge mest vekt på.",
+  "zakat": "I islam: en fast gave til fattige, som er en plikt."
 };
 bok("krle-9", { navn: "KRLE 9", under: "Lånt", fag: ["krle"], trinn: 9, sett: ["krle-10"], tegn: ["tro"], v: V, forside: () => V().skap(),
-  om: `OM`,
-  bruk: `BRUK`,
+  om: `Bak kartene i rom 23 står et grønt skap med elleve ting, en lånebok og et tomt rom. En lærer lånte tingene for over tjue år siden: en lampe fra et tempelrom, en fisk av tre, en stein på 640 gram, en giftering som ikke kunne brukes. Hver av dem har en eier. Hver av dem har en betingelse for når den skal leveres tilbake.
+
+Tre elever på niende trinn begynner å ringe. De møter hinduer, buddhister, humanister, en krystallselger, samer og et ektepar som måtte vente i tjue år. På veien lærer du om livssyn og nye religiøse bevegelser, urfolk, kjønn og samliv, medier, forbilder, Kant og Mill, fattigdom og klima.
+
+Lån nummer 12 fyller en hel side i boka. Rommet er tomt. Datoen for når det skal leveres tilbake, er bare en strek.
+
+*Hvem har vi glemt å spørre?*`,
+  bruk: `Boka følger tolv lån gjennom høsten 2026. Hvert kapittel begynner med en side fra låneboka og slutter med en kvittering, og hver ting fører inn i det du skal lære.
+
+- **Dette er diktet opp:** Haugmyr ungdomsskole, skapet, låneboka, de løse arkene, og alle som låner ut, ringer eller svarer. Avisen, filmen og spillet i kapittel 8 er også funnet på.
+- **Dette er ekte:** religionene og livssynene, historien, lovene, filosofene, forbildene og tallene med kilde og årstall. Tall som endrer seg, har år, så du kan finne nyere.
+- **Alle snakker bare for seg selv.** Når Hanh Tran forteller hva hun gjør, vet du noe om Hanh Tran. Andre buddhister kan gjøre det annerledes.
+- **Du trenger ikke si hva du tror.** Ingen oppgaver krever det. Spør en oppgave hva *du* mener, bestemmer du selv hvor mye du vil fortelle.
+- **Følg med på nr. 12.** Sporene ligger der fra første kapittel. I kapittel 1 skriver du ned en teori. Ta vare på den, og skriv dato når du endrer den.
+- **Skriv i skrivebok.** Mange spørsmål har flere gode svar. Da gir fasiten et eksempel, og ditt svar kan være like godt eller bedre.
+- **Noen sider er alvorlige.** Kapittel 4 handler blant annet om grupper som bestemmer for mye, kapittel 5 og 6 om overgrep mot urfolk, og kapittel 7 om press og tvang. Trenger du noen å snakke med, er Alarmtelefonen for barn og unge på 116 111 og Mental Helse på 116 123 åpne hele døgnet.
+
+De viktigste fagordene er forklart i ordlista bakerst.`,
   ord: ORD }, () => { const v = V(), { FA, S, INK, SVAK, SERIF, P, L, C, E, R, G, TX, TL, fig, seddel, notat, stolper, tidslinje } = v;
 // De fire ordene som henger sammen, som en vei ut av ringen
 const veier = () => fig(640, 214, [["Handlingens vei", "karma-yoga", ["Gjør plikten din", "uten å tenke på", "hva du får igjen."], "#c77a2c", "M-20 6l12 12l28 -32"], ["Kunnskapens vei", "jnana-yoga", ["Les, tenk og mediter", "for å forstå hva", "selvet er."], "#33658a", "M-22 -12Q-10 -18 0 -10Q10 -18 22 -12V14Q10 8 0 16Q-10 8 -22 14ZM0 -10V16"], ["Hengivenhetens vei", "bhakti-yoga", ["Elsk en gud av hele", "hjertet, med sang,", "bønn og gaver."], "#a8425f", "M0 18Q-26 0 -18 -12Q-8 -20 0 -6Q8 -20 18 -12Q26 0 0 18Z"]].map(([n, y, t, f, d], i) => { const x = 107 + i * 213; return R(x - 102, 6, 204, 202, "#fffdf8", 8, 2, f) + C(x, 40, 27, f) + G(x, 40, .8, L(d, "#fff", 4)) + TX(x, 92, n, { s: 19, v: 800, f: S }) + TX(x, 114, y, { s: 16, v: 500, k: 1, f: "#6b6459" }) + TL(x, 142, t, { s: 17, v: 500, lh: 21, f: S }); }).join(""), { maks: 620, alt: "Tre veier til frigjøring: handlingens vei, kunnskapens vei og hengivenhetens vei." });
@@ -248,7 +348,7 @@ return [
   ], oppg: [
     { grad: 3, sp: "Hvorfor sier Nila at man ikke spør om kaste, men at man gjerne kan spørre om tro?", svar: "Tro handler om hva hun selv mener. Kaste sier noe om hvilken gruppe hun er født inn i, og det er blitt brukt til å stenge folk ute fra yrker, ekteskap og steder. Spørsmålet kan derfor oppleves som en sortering av mennesker, også når den som spør, bare er nysgjerrig." },
     { grad: 4, sp: "Ambedkar og Gandhi ville begge ha slutt på «urørligheten», men valgte ulikt. Hva kan man oppnå ved å bli i en religion og endre den innenfra? Hva kan man oppnå ved å gå?", svar: "Den som blir, kan påvirke andre i tradisjonen, bruke tekster de kjenner og respekterer, og vise at det finnes flere måter å lese dem på. Den som går, sier tydelig fra om at noe er alvorlig galt, kan få frihet og verdighet med en gang og kan bygge noe nytt. Begge deler har en pris." },
-    { grad: 5, sp: "Skriv et kort oppslag (80–120 ord) om hinduismen til en utstilling. Du har ikke lov til å bruke ordet *alle*, og du må ha med minst tre fagord og én person som snakker for seg selv.", svar: "For eksempel: «Hinduismen er et felles navn på mange tradisjoner fra India. Den har ingen grunnlegger. Mange hinduer mener at livet går i ring, samsara, og at handlingene, karma, setter spor. Noen ber til flere guder, andre til én, og mange tenker at gudene er sider av den samme virkeligheten. Hjemme foran alteret tar mange imot guden som en gjest. Det heter puja. ‘Jeg tenner lampen på fredager, fordi mamma gjør det’, sier Nila (43) i Oslo.» Sjekk at ditt eget oppslag sier *mange* og *noen*, og at fagordene er forklart." }
+    { grad: 5, sp: "Skriv et kort oppslag (80–120 ord) om hinduismen til en utstilling. Du har ikke lov til å bruke ordet *alle*, og du må ha med minst tre fagord og én person som snakker for seg selv.", svar: "For eksempel: «Hinduismen er et felles navn på mange tradisjoner fra India. Den har ingen grunnlegger. Mange hinduer mener at livet går i ring, samsara, og at handlingene, karma, setter spor. Noen ber til flere guder, andre til én, og mange tenker at gudene er sider av den samme virkeligheten. Hjemme foran alteret tar mange imot guden som en gjest. Det heter puja. ‘Jeg tenner lampen på fredager, fordi mamma gjør det’, sier Nila (43), tannlege.» Sjekk at ditt eget oppslag sier *mange* og *noen*, og at fagordene er forklart." }
   ] },
 
   { navn: "Test deg selv", inn: [
@@ -295,6 +395,7 @@ return [
     { grad: 5, sp: "«Karma er urettferdig, for da kan man si at de fattige har skylden selv.» Gi det beste argumentet *for* denne kritikken og det beste *svaret* en hindu kan gi. Hva mener du selv?", svar: "For: Hvis dagens liv er en følge av tidligere handlinger, kan noen bruke det til å la være å hjelpe eller til å forsvare urett. Svar: Karma handler først og fremst om hva *jeg* bør gjøre nå. Å se noen lide uten å hjelpe er i seg selv en dårlig handling, og ingen kan vite hva andre har gjort. Mange hinduer har brukt tradisjonen til å kjempe *mot* urett. Din egen mening er god når den svarer på begge sider." }
   ] }
   ],
+  samf: V().hylle(1),
   sam: ["**Hinduisme** er en samlebetegnelse på mange tradisjoner fra India. Den har ingen grunnlegger, ingen felles trosbekjennelse og ingen øverste leder.", "**Vedaene** er de eldste tekstene. **Upanishadene** spør hva mennesket innerst inne er. **Bhagavadgita** er en samtale om plikt.", "**Brahman** er den ene virkeligheten bak alt, og **atman** er det innerste selvet. Hinduer er uenige om hvordan de to henger sammen.", "**Samsara** er ringen av liv og død, **karma** er handlinger og følger, **dharma** er plikten, og **moksha** er friheten.", "I **puja** blir guden tatt imot som en gjest. Mange ber til flere guder, blant andre Vishnu, Shiva og Devi.", "**Kaste** har stengt mennesker ute i lang tid. «Urørlighet» ble forbudt i India i 1950, men diskriminering finnes fortsatt. Hinduer har vært blant de sterkeste kritikerne.", "I 2020 var omtrent 15 prosent av verden hinduer. I Norge hadde de hinduistiske trossamfunnene 14 903 medlemmer 1. januar 2026."] }
 ]; });
 }

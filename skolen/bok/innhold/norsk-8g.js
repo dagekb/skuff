@@ -60,7 +60,7 @@ De lette i en hel time. Jakob regnet. Han fant ingen feil.`],
 
 En god nyhetsartikkel svarer på *hvem, hva, hvor, når, hvorfor* og *hvordan*. Se på saken fra Tverrsund Blad. Alle svarene er der.
 
-Journalisten har også latt to **parter** slippe til: Hauge, som vil legge ned linja, og Lien, som vil beholde den. Journalister i Norge følger et sett regler som heter **Vær Varsom-plakaten**. En av dem sier at den som blir utsatt for sterke beskyldninger, skal få svare i den samme saken.`,
+Journalisten har også latt to **parter** slippe til: Hauge, som vil legge ned linja, og Lien, som vil beholde den. Journalister i Norge følger et sett regler som heter **Vær Varsom-plakaten**. En av reglene sier at den som blir utsatt for sterke beskyldninger, skal få svare samtidig, så langt det er mulig.`,
       { f: pyr8(), t: "Nyheten kan kuttes nedenfra. Kutter du slutten på en reportasje, blir den ødelagt." },
       `### Reportasjen var der
 
@@ -78,12 +78,12 @@ Ikke alt i avisa er nyheter. I en **leder** står det hva avisa selv mener. En *
     ], oppg: [
       { grad: 1, sp: "Finn svarene i nyhetsartikkelen:\na) Hvem vil legge ned linja?\nb) Hva koster den?\nc) Når blir det avgjort?\nd) Hvor skal pengene brukes?", svar: "a) Randi Hauge, lederen for samferdselsutvalget. b) 1,9 millioner kroner i året. c) 14. desember. d) På to nye daglige avganger til Øvre Dal." },
       { grad: 2, sp: "Nyhet, reportasje eller kommentar?\na) «Det er på tide at noen sier det høyt: Skolegården vår er stygg.»\nb) «En lastebil veltet på E39 natt til torsdag.»\nc) «Det drypper fra taket når Hamid låser opp klokka fem.»", svar: "a) Kommentar. b) Nyhet. c) Reportasje." },
-      { grad: 3, sp: "Skriv om begynnelsen av «Alle skal av et sted» til en nyhetssak på fire setninger, med tittel. Hva forsvinner?", svar: "For eksempel: «Fikk rose på nattbussen. En mann ga fredag kveld bort en rose til en medpassasjer på linje N8. Rosen var ment for en person som ikke møtte opp. Jenta tok den med seg hjem.» Handlingen er der, men lyset, billetten i munnen og stillheten er borte, og da skjønner vi ikke hvorfor det er verd å fortelle." },
+      { grad: 3, sp: "Skriv om begynnelsen av «Alle skal av et sted» til en nyhetssak på fire setninger, med tittel. Hva forsvinner?", svar: "For eksempel: «Fikk rose på nattbussen. En mann ga fredag kveld bort en rose til en medpassasjer på nattbuss N8. Rosen var ment for en person som ikke møtte opp. Mannen gikk av på Torget. Jenta tok med seg rosen da hun gikk av ved Skolen.» Handlingen er der, men lyset, billetten i munnen og stillheten er borte, og da skjønner vi ikke hvorfor det er verd å fortelle." },
       { grad: 4, sp: "Skriv en reportasje på 250–350 ord fra et sted der det skjer noe hver uke: kiosken på en kamp, vaskeriet, øvingsrommet. Vær der i minst tjue minutter. Bruk oppskriften scene, fakta, scene, og ha med minst to sitater.", svar: "Kontroller: Begynner den med noe som skjer? Finnes det en lukt eller en lyd? Er sitatene det folk sa, og ikke det du skulle ønske de sa? Har du spurt om lov til å bruke navnet? Slutter den i et bilde og ikke i en oppsummering?" },
-      { grad: 5, sp: "«Alle skal av et sted» tar ikke stilling til om bussen skal bestå. Er teksten likevel et argument? Drøft valgene Emine har gjort: Hvem er med, hvem er ikke med, og hva slutter hun med?", svar: "Man kan si at den er et argument, fordi den viser mennesker vi blir glad i, og fordi ingen av dem som plager andre eller er fulle, er med. Man kan også si at alt i den har hendt, og at leseren må trekke slutningen selv. Et godt svar peker på bestemte valg, for eksempel Mikkel som tenker på moren sin, og sier at utvalg også er en måte å mene på." }
+      { grad: 5, sp: "«Alle skal av et sted» tar ikke stilling til om bussen skal bestå. Er teksten likevel et argument? Drøft valgene Emine har gjort: Hvem er med, hvem er ikke med, og hva slutter hun med?", svar: "Man kan si at den er et argument, fordi den viser mennesker vi blir glad i, og fordi ingen i den er fulle eller plager andre. Man kan også si at alt i den har hendt, og at leseren må trekke slutningen selv. Et godt svar peker på bestemte valg, for eksempel Mikkel som tenker på moren sin, og sier at utvalg også er en måte å mene på." }
     ], antall: [1, 0, 0, 0, 0] },
     { navn: "Tre måter å overbevise på", ferd: ["l8-appell"], km: "KM14192 KM14186", inn: [
-      `Torsdag kveld var det folkemøte i Idrettshallen. Randi Hauge og Tobias Lien fikk ett minutt hver. Begge to var gode, og det gjorde det vanskeligere å høre på.`,
+      `Torsdag kveld var det folkemøte i Idrettshallen. Randi Hauge og Tobias Lien fikk ett minutt hver. Begge to var gode, og det gjorde det vanskeligere å velge side.`,
       { les: "Randi Hauge", av: "Folkemøtet, torsdag 11. november", tekst: `Jeg kjørte skolebuss til Øvre Dal i elleve år. Jeg vet hvem som bor der, og jeg vet hvem som har flyttet.
 
 I dag går det én buss i døgnet. Den går klokka ti på sju om morgenen. Skal Reidun på 83 til legen klokka ett, må hun sitte seks timer på et venterom. Tenk deg at det var bestemora di.
@@ -233,9 +233,9 @@ De fleste feilene i fremmedord handler om hvor det skal være to like bokstaver.
 Stavekontrollen finner ikke disse, for alle er riktige ord. Du må tenke på meningen:
 
 - **vær** (av *å være*, og ute), **hver** (alle, ett for ett), **verdt** (har en verdi)
-- **enda** (mer: *enda bedre*), **ennå** (fortsatt: *ikke ennå*)
+- **enda** (mer: *enda bedre*, *enda en gang*), **ennå** (om tid: *ikke ennå*). Om tid er *enda* også lov, men *ennå bedre* er feil.
 - **da** (én bestemt gang før), **når** (nå, i framtida, eller hver gang)
-- **å** foran verb, **og** mellom to like ledd
+- **å** foran verb i infinitiv (*å kjøre*), **og** mellom to like ledd (*buss og bil*)
 
 ### Trenger du ordet?
 
@@ -246,9 +246,9 @@ Et fremmedord er bra når det er **mer presist** enn alternativet. *Demokrati* o
       { tenk: "Hvorfor skriver noen vanskelig med vilje? Hvem kan ha nytte av at en rapport er tung å lese?", svar: "Noen gjør det fordi de tror det virker klokere, eller fordi alle andre på jobben gjør det. Noen ganger er det også praktisk: Den som ikke forstår, protesterer ikke. Språkloven sier at offentlige organer skal bruke et klart og korrekt språk som er tilpasset dem de skriver til. Klart språk er altså noe folk har krav på." }
     ], oppg: [
       { grad: 1, sp: "Skriv riktig:\na) situation\nb) interresant\nc) garage\nd) komprommis", svar: "a) situasjon b) interessant c) garasje d) kompromiss" },
-      { grad: 2, sp: "Velg riktig ord:\na) Det er (hvert / verdt / vært) å prøve.\nb) Hun kommer (enda / ennå) ikke.\nc) (Da / Når) jeg var liten, bodde vi i Bodø.\nd) Han trener (vær / hver) dag.", svar: "a) verdt b) ennå c) Da d) hver" },
+      { grad: 2, sp: "Velg riktig ord:\na) Det er (hvert / verdt / vært) å prøve.\nb) I morgen blir det (enda / ennå) kaldere.\nc) (Da / Når) jeg var liten, bodde vi i Bodø.\nd) Han trener (vær / hver) dag.", svar: "a) verdt b) enda c) Da d) hver" },
       { grad: 3, sp: "Bytt ut fremmedordene med vanlige ord der det går:\n«Vi har konkludert med at det eksisterer et potensial for optimalisering av kantinas åpningstider.»", svar: "For eksempel: «Vi har kommet fram til at kantina kan ha bedre åpningstider.» Det er 11 ord i stedet for 14, og nå kan noen være uenig." },
-      { grad: 4, sp: "Finn og rett seks feil:\n«Journalisten foretok et intervju på resturanten. Hun syntes det var interresant, men kompromisset ble ingen suksse. Diskutionen var ferdig før den hadde begynnt, og hun hadde ennda ikke fått kaffe.»", svar: "resturanten → restauranten, interresant → interessant, suksse → suksess, Diskutionen → Diskusjonen, begynnt → begynt, ennda → ennå. I tillegg kan *foretok et intervju* byttes med *intervjuet noen*." },
+      { grad: 4, sp: "Finn og rett seks feil:\n«Journalisten foretok et intervju på resturanten. Hun syntes det var interresant, men kompromisset ble ingen suksse. Diskutionen var ferdig før den hadde begynnt, og hun hadde ennda ikke fått kaffe.»", svar: "resturanten → restauranten, interresant → interessant, suksse → suksess, Diskutionen → Diskusjonen, begynnt → begynt, ennda → ennå (eller *enda*). I tillegg kan *foretok et intervju* byttes med *intervjuet noen*." },
       { grad: 5, sp: "Finn en side fra kommunen, banken eller en app-avtale. Skriv om ett avsnitt slik at en på 13 år forstår det, uten at noe viktig blir borte. Legg ved en liste over fagord du *måtte* beholde, og forklar hvorfor.", svar: "Et godt resultat er kortere eller like langt, har aktive verb og sier hvem som skal gjøre hva. Lista over fagord bør være kort. Noen ord, som *samtykke* eller *rente*, har en bestemt betydning i lov og avtaler, og bytter man dem ut, kan innholdet endre seg." }
     ], antall: [1, 1, 1, 1, 0] },
     { navn: "Test deg selv", km: "KM14192 KM14193 KM14190", inn: [
@@ -277,8 +277,8 @@ La bussen få en siste runde på nyttårsaften. Pynt den med lys. Kjør forbi al
     ], oppg: [
       { grad: 1, sp: "Hvilken sjanger er teksten, og hvor ser du det? Hva mener skribenten?", svar: "Det er en kommentar. Det er merket under tittelen, og skribenten sier *jeg* og hva han mener. Han mener at nattbussen bør legges ned, og at pengene bør brukes på buss til Øvre Dal." },
       { grad: 2, sp: "Finn ett eksempel på hver appellform.", svar: "Etos: «Jeg elsker nattbussen», «Jeg er en av dem». Logos: «Fire passasjerer. 1,9 millioner kroner. Bussen har plass til førti.» Patos: barna som lærer «at de bor på feil sted», eller minnet om Anita." },
-      { grad: 3, sp: "Solheim bruker første halvdel av teksten på å fortelle at han er glad i bussen. Hvorfor, når han vil legge den ned?", svar: "Han bygger etos. Den som elsker noe og likevel vil fjerne det, virker mer troverdig enn en som aldri har brukt det. Han tar også fra motstanderne et svar, for ingen kan si at han ikke skjønner hva som går tapt." },
-      { grad: 4, sp: "Finn tre påstander i teksten som burde vært kontrollert. Hvilken kilde ville du brukt til hver av dem?", svar: "For eksempel: «For hver person kjører det ni tomme seter» (rapporten og hva *belegg* betyr). «Appene har biler» (hva det koster, hvem som kan bruke dem, og om de kjører til alle stopp). «Går den fra deg, må du vente i et helt døgn» (rutetabellen). «Jeg har aldri hørt noen si hvor pengene skal komme fra» (budsjettforslagene)." },
+      { grad: 3, sp: "Solheim begynner med å fortelle hvor glad han er i bussen. Hvorfor, når han vil legge den ned?", svar: "Han bygger etos. Den som elsker noe og likevel vil fjerne det, virker mer troverdig enn en som aldri har brukt det. Han tar også fra motstanderne et svar, for ingen kan si at han ikke skjønner hva som går tapt." },
+      { grad: 4, sp: "Finn tre påstander i teksten som burde vært kontrollert. Hvilken kilde ville du brukt til hver av dem?", svar: "For eksempel: «For hver person som sitter der, kjører det altså ni tomme seter rundt i natta» (rapporten og hva *belegg* betyr). «Appene har biler» (hva det koster, hvem som kan bruke dem, og om de kjører til alle stopp). «Går den fra deg, må du vente i et helt døgn» (rutetabellen). «Jeg har aldri hørt noen si hvor pengene skal komme fra» (budsjettforslagene)." },
       { grad: 5, sp: "Skriv en analyse på 150–200 ord av hvordan kommentaren virker. Velg to virkemidler og én appellform, bruk sitater, og avslutt med hva du mener er det svakeste punktet i argumentasjonen.", svar: "Virkemidler det er mye å si om: kontrasten mellom ungdomsminnet og tallene, metaforen «vi frakter luft», det retoriske spørsmålet «Skal vi ta dem fra skolene?», tretallet «telefoner, apper, biler», slutten som speiler begynnelsen («sin første»). Svake punkter kan være at det bare finnes to valg, at tallet fire ikke blir undersøkt, og at de som ikke har råd til bil eller app, ikke er nevnt." }
     ] }
   ],

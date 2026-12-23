@@ -5,8 +5,6 @@ BOKER["krle-9"].mer = [...(BOKER["krle-9"].mer || []), () => { const v = BOKER["
 const lapp = () => fig(420, 170, G(210, 84, 1, R(-176, -62, 352, 124, "#fffbe9", 3, 1.6, "#cdbf97") + L("M-176 -34H176M-176 -6H176M-176 22H176", "#cfdde6", 1.4) + `<g font-family="${SERIF}" font-style="italic">` + TL(-156, -14, ["Jeg skylder Aud 300 kr.", "Betales fredag."], { a: "start", s: 25, v: 500, f: INK, lh: 32 }) + TX(150, 50, "M.", { a: "end", s: 27, v: 500, f: INK }) + `</g>`, -2), { maks: 380, alt: "En lapp fra en linjert blokk. Det står: Jeg skylder Aud 300 kr. Betales fredag. M." });
 // Kants prøve i fire steg
 const prove = () => { const l = [["Situasjonen", "Jeg trenger penger og vet at jeg ikke kan betale tilbake."], ["Regelen (maksimen)", "«Når jeg trenger penger, lover jeg noe jeg ikke kan holde.»"], ["Alle gjør det", "Da tror ingen på løfter mer."], ["Går det an å ville?", "Nei. Et løfte ingen tror på, er ikke et løfte."]]; return fig(640, 292, l.map(([a, b], i) => { const y = 4 + i * 73; return (i ? P(`M44 ${y - 11}L62 ${y - 11}L53 ${y + 1}Z`, FA.sjo) : "") + R(4, y, 632, 60, i === 3 ? lys(FA.rust, .84) : "#fffdf8", 8, 2.4, i === 3 ? FA.rust : FA.sjo) + TX(20, y + 25, a, { a: "start", s: 18, v: 800, f: i === 3 ? FA.rust : FA.sjo }) + TX(20, y + 48, b, { a: "start", s: 18, v: 500 }); }).join(""), { maks: 600, alt: "Kants prøve i fire steg. Situasjonen: Jeg trenger penger og vet at jeg ikke kan betale tilbake. Regelen, maksimen: Når jeg trenger penger, lover jeg noe jeg ikke kan holde. Alle gjør det: Da tror ingen på løfter mer. Går det an å ville? Nei. Et løfte ingen tror på, er ikke et løfte." }); };
-// Mills vekt
-const vekt = () => fig(640, 252, P("M306 236H334L326 70H314Z", FA.messing, 2, mork(FA.messing, .5)) + R(262, 232, 116, 12, mork(FA.messing, .75), 4) + L("M112 76L528 62", mork(FA.messing, .6), 8) + C(320, 69, 10, FA.messing, 2, mork(FA.messing, .5)) + [[112, 76, ["Fem prøver til", "å se etter feil i", "matte og norsk"], "Beholde"], [528, 62, ["Fire timer", "mindre prat", "om karakterer"], "Avskaffe"]].map(([x, y, t, a], i) => L(`M${x} ${y}L${x - 78} ${y + 116}M${x} ${y}L${x + 78} ${y + 116}`, "#8a8274", 2) + P(`M${x - 96} ${y + 116}H${x + 96}Q${x + 60} ${y + 146} ${x} ${y + 146}Q${x - 60} ${y + 146} ${x - 96} ${y + 116}Z`, i ? FA.oker : FA.sjo, 2, S) + TX(x, y - 18, a, { s: 20, v: 800 }) + TL(x, y + 56, t, { s: 16, v: 600, lh: 22 })).join(""), { maks: 560, alt: "En vekt med to skåler" });
 // To spørsmål til den samme handlingen
 const toSp = () => fig(640, 222, [["Kant", "Pliktetikk", ["Hvilken regel", "følger du, og kan", "alle følge den?"], "Ser på: handlingen selv", FA.sjo], ["Mill", "Nytteetikk", ["Hvem blir berørt,", "og hvordan går", "det med dem?"], "Ser på: følgene", FA.oker]].map(([n, e, t, s, f], i) => { const x = 4 + i * 324; return R(x, 4, 308, 214, lys(f, .87), 10, 2.6, f) + TX(x + 154, 40, n, { s: 25, v: 800 }) + TX(x + 154, 66, e, { s: 18, v: 600, f: SVAK }) + TL(x + 154, 104, t, { s: 20, v: 600, lh: 27 }) + TX(x + 154, 200, s, { s: 17.5, v: 800, f: mork(f, .72) }); }).join(""), { maks: 600, alt: "Kant, pliktetikk: Hvilken regel følger du, og kan alle følge den? Han ser på handlingen selv. Mill, nytteetikk: Hvem blir berørt, og hvordan går det med dem? Han ser på følgene." });
 return [
@@ -42,7 +40,11 @@ return [
     `Prøven er altså en unntaksjeger. Snik i køen, kopier leksa, la være å betale på bussen: Alt sammen virker bare så lenge de fleste andre lar være.
 
     ### Andre spørsmål: Er noen bare et middel?
-    Kant mente at alle mennesker har **menneskeverd**, en verdi som ikke har noen pris. Derfor skal du aldri behandle noen *bare* som et middel. Ordet *bare* er viktig. Du bruker bussjåføren for å komme hjem, og det er helt greit. Hen har sagt ja til jobben og får lønn. Late som du er venn med noen for å få låne notatene, er noe annet. Da er hen et redskap og vet det ikke.
+    Kant mente at alle mennesker har **menneskeverd**, en verdi som ikke har noen pris. Et menneske er *et mål i seg selv*, verdifullt uansett hva det kan brukes til. Derfor skal du aldri behandle noen *bare* som et middel. Ordet *bare* er viktig. Du bruker bussjåføren for å komme hjem, og det er helt greit. Hen har sagt ja til jobben og får lønn. Late som du er venn med noen for å få låne notatene, er noe annet. Da er hen et redskap og vet det ikke.
+
+    Et kjent tankeeksperiment, **trikkeproblemet**, viser hva det betyr. En vogn uten bremser er på vei mot fem personer. Trekker du i spaken, svinger den inn på et spor der den treffer én. Mange svarer at de ville trukket. Så endrer vi litt: Det finnes ingen spak. Du kan bare stanse vogna ved å dytte en mann ned på sporet. Da svarer de fleste nei, enda regnestykket er det samme.`,
+    { f: F.bilde("trikk", { navn: true, anim: false }), t: "Trikkeproblemet. Fem mot én, men er det bare tallet som teller?" },
+    `Kant kan forklare forskjellen. Han som blir dyttet, blir brukt *bare som et middel*. Kroppen hans er bremsekloss.
 
     ### Hvorfor du gjør det
     En kjøpmann gir alltid riktige vekslepenger fordi han er redd for å miste kunder. Det er *i tråd med* plikten, sa Kant, men det er ikke *av* **plikt**. Handlingen får først full moralsk verdi når du gjør det rette fordi det er rett. Da har du en **god vilje**.`,
@@ -62,7 +64,7 @@ return [
 
     Hva er rett å gjøre når du får vite det? Mange svarte: Ikke kjøp ballene! Det høres riktig ut. **John Stuart Mill** ville likevel ha bedt deg vente litt og stille et spørsmål til: *Hva skjer da?*`,
     { f: F.filosof("mill"), t: "John Stuart Mill (1806–1873)" },
-    `Mill bygde videre på **Jeremy Bentham** og kalte læren **utilitarisme**, eller nytteetikk. Den bygger på **nytteprinsippet**: Den rette handlingen er den som gir mest mulig lykke og minst mulig lidelse for *alle* som blir berørt. Ordet *alle* er strengt. Din egen lykke teller akkurat like mye som en fremmeds i Sialkot, ikke mer. Det kalles **upartiskhet**.
+    `Mill bygde videre på **Jeremy Bentham** og kalte læren **utilitarisme**, eller nytteetikk. Den er den mest kjente formen for **konsekvensetikk**, etikk som ser på følgene. Den bygger på **nytteprinsippet**: Den rette handlingen er den som gir mest mulig lykke og minst mulig lidelse for *alle* som blir berørt. Ordet *alle* er strengt. Din egen lykke teller akkurat like mye som en fremmeds i Sialkot, ikke mer. Det kalles **upartiskhet**.
 
     Bentham tok med dyrene også. Det avgjørende er ikke om de kan tenke eller snakke, skrev han, men om de kan *lide*.`,
     { regel: "**1.** Hvilke handlinger er mulige? **2.** Hvem blir berørt, nå og senere? **3.** Hvor stor glede eller lidelse gir hvert valg, og hvor sikkert er det? **4.** Hvilket valg gir samlet best følger?", navn: "Slik tenker en nytteetiker" },
@@ -114,7 +116,7 @@ return [
     **Mill** ville spurt hvem som blir berørt. Hva skjer med det som er lånt i rom 12, hvis ingen får vite det i tide? Hva skjer med tilliten hvis Magne snakker? Kanskje er det verst om ingen ringer den som hver høst har brukt nøkkelen.
 
     **Dydsetikeren** ville spurt hva et *trofast og klokt* menneske gjør. Trofasthet er ikke å tie for enhver pris. Det er å gjøre det den andre stolte på deg for.`,
-    { visste: "Kant fikk selv bruk for forskjellen på å lyve og å la være å si alt. I 1794 krevde den prøyssiske kongen at han sluttet å skrive om religion. Kant lovet det «som Deres Majestets tro undersått». Da kongen døde tre år senere, begynte han å skrive igjen. Han var jo ikke lenger *den* kongens undersått. Filosofer krangler ennå om det var ærlig." },
+    { visste: "Kant fikk selv bruk for forskjellen på å lyve og å la være å si alt. I 1794 krevde den prøyssiske kongen at han sluttet å skrive om religion. Kant lovet det «som Deres Majestets tro undersått». Da kongen døde tre år senere, begynte han å skrive om religion igjen. Han var jo ikke lenger *den* kongens undersått. Filosofer krangler ennå om det var ærlig." },
     `Ronja hadde ikke sagt noe på en stund.
 
     «Et løfte tilhører den som *fikk* det», sa hun. «Ikke den som ga det. Du kan ikke slippe deg selv fri. Men hun kan.»
@@ -165,7 +167,9 @@ return [
     4. **Innvending.** Hva er svakheten ved svaret du heller mot?
     5. **Konklusjon.** Hva ville du gjort, og hva er grunnen som veier tyngst?
 
-    Skriv «Kant ville *spurt*» og ikke «Kant *mener* at du skal levere lommeboka». Han har aldri hørt om lommeboka. Det er du som bruker tanken hans, og det er du som kan bruke den feil. Prøv også å bytte ut navnet hans med «jeg» til slutt. Klarer du å stå for setningen da, har du forstått den.`,
+    Skriv «Kant ville *spurt*» og ikke «Kant *mener* at du skal levere lommeboka». Han har aldri hørt om lommeboka. Det er du som bruker tanken hans, og det er du som kan bruke den feil. Prøv også å bytte ut navnet hans med «jeg» til slutt. Klarer du å stå for setningen da, har du forstått den.
+
+    Vær like nøye med ordene *rett* og *lov*. At noe er lov, betyr at staten ikke straffer deg. At noe er rett, er en etisk vurdering, og den må du begrunne selv.`,
     { tab: [["Setning", "Hva er galt?", "Bedre"], ["Kant sier at det blir kaos.", "Det er en følge.", "Kant ville spurt om alle kan følge regelen."], ["Mill sier at flertallet bestemmer.", "Han talte lykke, ikke stemmer.", "Mill ville spurt hvor mye hver enkelt blir berørt."], ["Dyd er å være snill.", "For smalt.", "Dyder er gode egenskaper, som mot og ærlighet."]], t: "Tre vanlige feil i svar om etikk" }
   ], oppg: [
     { grad: 1, sp: "Hva betyr ordene? a) maksime b) autonomi c) upartiskhet d) utilitarisme", svar: "a) regelen du egentlig handler etter b) å styre seg selv etter egen fornuft c) at alle teller like mye d) nytteetikk: Det rette er det som gir best følger for alle" },
@@ -176,6 +180,7 @@ return [
     { grad: 5, sp: "Drøft med fem avsnitt: Er det galt å kjøpe en T-skjorte når du ikke vet hvem som har sydd den, og hvordan de har det?", svar: "Et godt svar avklarer saken (hva vet du, og hva kunne du funnet ut?), bruker for eksempel Kant (Blir den som syr, bare et middel, eller har hen sagt ja og fått lønn?) og Mill (Hvem mister hva hvis mange slutter å kjøpe?), har en innvending mot sitt eget syn og ender med noe man faktisk kan gjøre, som å spørre butikken, bruke klærne lenger eller støtte krav om bedre lønn." }
   ] }
   ],
+  samf: v.hylle(10),
   sam: ["**Kant** og pliktetikken ser på handlingen selv. **Mill** og nytteetikken ser på følgene.", "**Det kategoriske imperativ**: Følg bare en regel (**maksime**) du kan ville at alle følger, og behandle aldri noen *bare* som et middel.", "Handlingen har full moralsk verdi når den gjøres **av plikt**. Når to plikter ikke kan følges samtidig, heter det **pliktkollisjon**.", "**Nytteprinsippet**: Velg det som gir mest lykke og minst lidelse for alle. Alle teller likt (**upartiskhet**).", "**Skadeprinsippet**: Samfunnet kan bare tvinge noen for å hindre skade på andre.", "Kritikk mot nytteetikken: Følger er vanskelige å forutsi, lykke er vanskelig å måle, og et mindretall kan bli ofret. **Regelutilitarisme** er ett svar på det.", "**Dydsetikk** spør hva slags menneske du vil være.", "Se etter en tredje vei før du velger. Et løfte kan oppheves av den som fikk det."] }
 ]; }];
 }

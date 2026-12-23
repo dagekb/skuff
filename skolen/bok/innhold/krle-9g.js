@@ -16,7 +16,7 @@ return [
 3. **Hvem eier den?** Øyvind. Den var bestefarens. Han og Mikael lånte den ut i mai 1997.
 
 4. **Betingelsen.** «Når den kan brukes.» Kacper spurte om den var for liten. Mikael sa: «Nei. Det var det loven som var.»` },
-    `Øyvind er kristen og har sunget i kirkekor hele livet. Mikael er humanist og syns orgel er litt i overkant. I 1997 kunne to menn inngå partnerskap på et offentlig kontor, og det hadde de gjort. Men i kirka, der Øyvinds besteforeldre ble viet i 1931, kunne de ikke gifte seg.
+    `Øyvind er kristen og har sunget i kirkekor hele livet. Mikael er humanist og synes orgel er litt i overkant. I 1997 kunne to menn inngå partnerskap på et offentlig kontor, og det hadde de gjort. Men i kirka, der Øyvinds besteforeldre ble viet i 1931, kunne de ikke gifte seg.
 
     Så da Aud spurte om de hadde noe hun kunne vise elevene, fikk hun ringen. «Vi skulle jo ikke bruke den», sa Øyvind.`
   ],
@@ -97,7 +97,7 @@ return [
     - Press og tvang som styrer hvordan noen lever, hvem de er sammen med eller hva de tror, kalles **negativ sosial kontroll**. Det finnes i ulike miljøer, religiøse og ikke.
 
     Vanlige grenser hjemme er noe annet. «Du må være hjemme klokka ti» er en regel du kan være uenig i. «Du får ikke ha venner vi ikke har valgt, og hvis du sier fra, blir du sendt bort» er kontroll. Grensen går der du ikke lenger tør å si nei.`,
-    { les: "Hvis dette gjelder deg", av: "", tekst: `Det er aldri din skyld at noen presser deg eller gjør deg noe vondt. Du kan snakke med helsesykepleier på skolen, eller ringe **Alarmtelefonen for barn og unge, 116 111**. På **ung.no** kan du spørre uten å si hvem du er. **Mental Helse** svarer på **116 123**. Alle er åpne for spørsmål du syns er små.` },
+    { les: "Hvis dette gjelder deg", av: "", tekst: `Det er aldri din skyld at noen presser deg eller gjør deg noe vondt. Du kan snakke med helsesykepleier på skolen, eller ringe **Alarmtelefonen for barn og unge, 116 111**. På **ung.no** kan du spørre uten å si hvem du er. **Mental Helse** svarer på **116 123**. Alle er åpne for spørsmål du synes er små.` },
     `### Å være uenig med noen som sitter foran deg
     Mens de snakket, hadde Mikael og Øyvind vært uenige fire ganger. De hadde en fast måte å gjøre det på. Frid skrev den ned:
 
@@ -116,7 +116,7 @@ return [
     *Hvem har vi glemt å spørre?* «Dere sier hele tida at Aud *var*», sa Øyvind. Kacper har ringt Folkeregisteret. De sier ikke om folk lever, til en på fjorten år som ringer og spør.` }
   ], oppg: [
     { grad: 3, sp: "Hvor går grensen mellom en vanlig regel hjemme og *negativ sosial kontroll*? Lag ett eksempel på hver side av grensen, om det samme temaet.", svar: "For eksempel om venner. Vanlig regel: «Jeg vil hilse på dem du overnatter hos.» Kontroll: «Du får ikke snakke med noen vi ikke har godkjent, og broren din skal følge med på deg.» Grensen går der man mister friheten til å velge selv i vanlige ting, og er redd for hva som skjer hvis man sier nei." },
-    { grad: 4, sp: "En menighet sier nei til å ansette en kvinnelig prest. En kafé sier nei til å ansette en kvinne. Hvorfor ser loven ulikt på dem? Er det riktig, syns du?", svar: "Hvem som kan være prest, er en del av troen til menigheten, og religionsfriheten gir trossamfunn rom for å bestemme det selv. Kaféen har ingen slik grunn. Man kan mene at det er riktig, fordi staten ellers ville bestemt over troen, eller at det er galt, fordi diskriminering rammer like hardt uansett hvem som gjør det." },
+    { grad: 4, sp: "En menighet sier nei til å ansette en kvinnelig prest. En kafé sier nei til å ansette en kvinne. Hvorfor ser loven ulikt på dem? Er det riktig, synes du?", svar: "Hvem som kan være prest, er en del av troen til menigheten, og religionsfriheten gir trossamfunn rom for å bestemme det selv. Kaféen har ingen slik grunn. Man kan mene at det er riktig, fordi staten ellers ville bestemt over troen, eller at det er galt, fordi diskriminering rammer like hardt uansett hvem som gjør det." },
     { grad: 5, sp: "Velg en sak i kapitlet du har en mening om. Skriv en samtale på 8–10 replikker der begge følger de fire rådene til Mikael og Øyvind. Avslutt med det de *fortsatt* er uenige om.", svar: "Et godt svar har to personer som virkelig lytter: Den ene gjengir den andres syn slik at den nikker, begge sier «jeg mener», og ingen angriper personen. Slutten skal være ærlig, for eksempel: «Da er vi enige om at ingen skal tvinges, og uenige om hvem som burde fått bestemme.»" }
   ] },
 
@@ -153,12 +153,13 @@ return [
   ], oppg: [
     { grad: 1, sp: "Rett eller galt? a) Alle kristne kirker har kvinnelige prester. b) Konverteringsterapi er forbudt i Norge. c) Ardhanarishvara er halvt mann og halvt kvinne. d) Et trossamfunn i Norge må vie alle par som spør.", svar: "a) galt b) rett c) rett d) galt" },
     { grad: 2, sp: "Skriv setningen mer presis: «Muslimer mener at kvinner ikke kan være imamer.»", svar: "For eksempel: «I de fleste moskeer leder en mann fredagsbønnen, men noen få steder er kvinner imamer.» Setningen sier hvor vanlig det er, og at muslimer er uenige." },
-    { grad: 3, sp: "Hva gjør Aud når hun svarer på det første spørsmålet? Finn de tre stegene, og bruk dem til å svare på «Er det galt å skille seg?».", svar: "Hun sier hvem som mener hva, hvilken rolle hun svarer fra, og hva hun selv kan stå for. For eksempel: «Den katolske kirken lærer at ekteskapet varer til døden, mens mange andre kirker godtar skilsmisse. Jeg er medelev og ikke dommer. Jeg syns ikke at noen skal skamme seg over at foreldrene bor hver for seg.»" },
+    { grad: 3, sp: "Hva gjør Aud når hun svarer på det første spørsmålet? Finn de tre stegene, og bruk dem til å svare på «Er det galt å skille seg?».", svar: "Hun sier hvem som mener hva, hvilken rolle hun svarer fra, og hva hun selv kan stå for. For eksempel: «Den katolske kirken lærer at ekteskapet varer til døden, mens mange andre kirker godtar skilsmisse. Jeg er medelev og ikke dommer. Jeg synes ikke at noen skal skamme seg over at foreldrene bor hver for seg.»" },
     { grad: 4, sp: "Ringen til Øyvind kunne vært brukt fra 2009 eller fra 2017. Hvilket år ville *du* sagt at betingelsen «når den kan brukes» var oppfylt? Begrunn med hvem som bestemmer hva et ekteskap er.", svar: "Fra 2009 var ekteskapet gyldig etter loven, så hvis det er staten som bestemmer, kunne ringen brukes da. Men Øyvind ønsket å bli viet i kirka, og det var først mulig i 2017. For ham var ekteskapet også et løfte foran Gud. Mikael kunne ha svart 2009, eller 1993." },
     { grad: 4, sp: "«Religionsfrihet er retten til å slippe å høre at man tar feil.» Rett opp påstanden.", svar: "Religionsfrihet er retten til å ha, praktisere, bytte og forlate en religion eller et livssyn. Den verner mot tvang og diskriminering, men ikke mot kritikk. Andre har ytringsfrihet og kan si at de er uenige, så lenge de ikke truer eller hetser." },
     { grad: 5, sp: "Skriv et spørsmål du kunne ha lagt i esken, og et svar på 60–100 ord. Svaret skal være til å stole på, vise minst to syn og være skrevet slik at den som spurte, blir tryggere og ikke mindre. Ikke skriv noe du ikke vil at andre skal lese.", svar: "Et godt svar sier hvem som mener hva, bruker «mange» og «noen» riktig, skiller mellom fakta og egen mening og viser omsorg for den som spør. Hvis spørsmålet kan handle om noe vanskelig, er det fint å si hvor man kan få snakke med noen." }
   ] }
   ],
+  samf: v.hylle(7),
   sam: ["Uenigheten om kjønn og samliv går **innenfor** religionene. En viktig grunn er at de samme tekstene blir lest ordrett, historisk eller ut fra helheten.", "Å være **like mye verdt** og å ha **like roller** er to ulike spørsmål.", "Den norske kirke fikk sin første kvinnelige prest i 1961 og biskop i 1993. Den katolske og de ortodokse kirkene ordinerer bare menn.", "Partnerskapsloven kom i 1993 og felles ekteskapslov i 2009. Fra 2017 kan par av samme kjønn vies i Den norske kirke. Prester har **reservasjonsrett**.", "Forestillinger om kjønn varierer. **Hijraer** og **Ardhanarishvara** er to eksempler fra Sør-Asia.", "**Religionsfrihet** og **vern mot diskriminering** må noen ganger veies mot hverandre.", "Tvang er aldri greit: ikke til sex, ikke til ekteskap og ikke til å endre hvem man er. **Alarmtelefonen: 116 111.**", "Skriv presist: *hvem*, *hvor mange*, *når*, og om det er noe som *læres* eller *gjøres*."] }
 ]; }];
 }
