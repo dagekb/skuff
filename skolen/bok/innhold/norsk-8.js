@@ -27,7 +27,7 @@ const KM8 = [0, 1, 3, 5, 8, 10, 13, 15, 18, 21], R1 = ["22.40", "22.42", "22.46"
 // Skiltet foran i bussen: neste stopp, og hvor langt man er kommet på runden (1–10). Åpner hvert kapittel.
 const skilt8 = nr => { const n = STOPP[nr - 1].toUpperCase(), s = Math.min(70, 470 / (n.length * .6)); return ark8(640, 186, r8(4, 4, 632, 120, "#14161a", 10, `stroke="#3a3e46" stroke-width="4"`) + t8(26, 40, "N8", { s: 30, a: "start", f: AMB, v: 700, font: MONO8 }) + t8(614, 40, R1[nr - 1], { s: 30, a: "end", f: AMB, v: 700, font: MONO8 }) + t8(320, 102, n, { s: rd(s), f: AMB, v: 700, font: MONO8 }) + p8("M42 158H598", "none", "var(--ink)", 3) + STOPP.map((_, i) => c8(42 + i * 61.8, 158, i === nr - 1 ? 12 : 7, i < nr ? ROD8 : "var(--kort)", `stroke="var(--ink)" stroke-width="2.6"`)).join(""), `Skiltet i bussen viser N8, ${STOPP[nr - 1]}, klokka ${R1[nr - 1]}. Under er en linje med ti stopp. Bussen er ved stopp nummer ${nr}.`, 560); };
 // Hele linja som en liggende løkke: ti stopp på rad og elleve kilometer tilbake uten stopp
-const kart8 = () => { const X = [40, 40, 40, 40, 40, 40, 40, 40, 40, 40], y = i => 46 + i * 46; return ark8(420, 530, p8(`M60 46V460M60 460C60 520 330 520 330 460V70C330 14 60 -14 60 46`, "none", BLA8, 7) + p8("M320 262L330 240L340 262", "none", BLA8, 5) + STOPP.map((n, i) => c8(60, y(i), 11, "var(--kort)", `stroke="${BLA8}" stroke-width="5"`) + r8(82, y(i) - 15, n.length * 11.4 + 8, 28, "var(--kort)") + t8(86, y(i) + 6, n, { s: 19, a: "start" }) + t8(262, y(i) + 6, KM8[i] + " km", { s: 17, a: "end", f: GRA8 })).join("") + t8(376, 246, "11 km", { s: 18 }) + t8(376, 268, "uten", { s: 17, f: GRA8 }) + t8(376, 288, "stopp", { s: 17, f: GRA8 }), "Linjekart for N8. Ti stopp fra Kaia, 0 km, til Vendeplassen, 21 km. Derfra går bussen 11 kilometer uten stopp tilbake til Kaia.", 380); };
+const kart8 = () => { const X = [40, 40, 40, 40, 40, 40, 40, 40, 40, 40], y = i => 46 + i * 46; return ark8(420, 530, p8(`M60 46V460M60 460C60 520 330 520 330 460V70C330 14 60 -14 60 46`, "none", BLA8, 7) + p8("M320 262L330 240L340 262", "none", BLA8, 5) + STOPP.map((n, i) => c8(60, y(i), 11, "var(--kort)", `stroke="${BLA8}" stroke-width="5"`) + r8(82, y(i) - 15, n.length * 11.4 + 8, 28, "var(--kort)") + t8(86, y(i) + 6, n, { s: 19, a: "start" }) + t8(272, y(i) + 6, KM8[i] + " km", { s: 17, a: "end", f: GRA8 })).join("") + t8(376, 246, "11 km", { s: 18 }) + t8(376, 268, "uten", { s: 17, f: GRA8 }) + t8(376, 288, "stopp", { s: 17, f: GRA8 }), "Linjekart for N8. Ti stopp fra Kaia, 0 km, til Vendeplassen, 21 km. Derfra går bussen 11 kilometer uten stopp tilbake til Kaia.", 380); };
 /* ---------- Papir og rammer ---------- */
 const boks8 = (inni, { b = 520, bg = PAP8, kant = "#cfc8b8", ekstra = "", alt = "" } = {}) => `<div${alt ? ` role="img" aria-label="${escT(alt)}"` : ""} style="max-width:${b}px;margin:0 auto;background:${bg};color:${BLK8};border:1px solid ${kant};padding:13px 17px 14px;text-align:left;line-height:1.42;${ekstra}">${inni}</div>`;
 // Vaktrapporten til Oddgeir: [[klokkeslett, merknad], …]. Alltid på nynorsk.
@@ -263,6 +263,71 @@ bok("norsk-8", { navn: "Norsk 8", under: "Nattlinja", fag: ["lesing", "skriving"
 Lesing og skriving går om hverandre. Som regel leser du først en tekst, så ser du på hvordan den er laget, og så skriver du din egen. Noen av tekstene er på nynorsk. Kapittel 6 og 9 handler bare om det.
 
 Oppgavene har fem grader, fra Start til Ekspert. Du skriver svarene i en egen bok eller på maskin. Hvert kapittel slutter med «Test deg selv», der oppgavene er blandet. Fasiten står bakerst. Står det «for eksempel» der, finnes det flere gode svar, og da er det grunnen din som teller.`,
-  ord: {} }, () => [kapittel1]);
+  ord: {
+    "adverbial": "Leddet som sier når, hvor, hvordan eller hvorfor: Hun ventet *på Torget*.",
+    "algoritme": "Regler en datamaskin følger. På nettet bestemmer den blant annet hva du får se.",
+    "allvitende forteller": "En forteller som står utenfor historien og vet hva alle tenker.",
+    "andrehåndskilde": "En kilde som gjengir det andre har sagt, skrevet eller funnet ut.",
+    "appellform": "En måte å overbevise på. De tre er etos, logos og patos.",
+    "avkortet akse": "En akse som ikke starter på null, så små forskjeller ser store ut.",
+    "belegg": "Hvor mye av plassen som er i bruk. For en buss: hvor mange som er om bord i snitt for hver kilometer.",
+    "besjeling": "Å gi liv og vilje til noe som ikke lever: Bussen sukket.",
+    "bestemt form": "Formen som peker ut noe bestemt: bussen, boka, husa.",
+    "bindeord": "Ord som viser hvordan setninger henger sammen: fordi, likevel, derfor.",
+    "brødtekst": "Hoveddelen av en artikkel, etter tittel og ingress.",
+    "dialekt": "Måten folk snakker på i et område.",
+    "direkte objekt": "Leddet som handlingen går ut over: Hun leste *plakaten*.",
+    "essay": "En personlig tekst der skribenten tenker høyt om noe hen har opplevd eller lurer på.",
+    "etos": "Appellformen som gjør at vi stoler på den som snakker.",
+    "fagartikkel": "En saklig tekst som forklarer et emne og svarer på en problemstilling.",
+    "fornorskingspolitikk": "Statens forsøk på å få samer, kvener og andre til å legge bort språket og kulturen sin.",
+    "fremmedord": "Et lånt ord som fortsatt ser litt utenlandsk ut: kompromiss, garasje.",
+    "froskeperspektiv": "Bildet er tatt nedenfra, så motivet virker stort.",
+    "fugleperspektiv": "Bildet er tatt ovenfra, så motivet virker lite.",
+    "førstehåndskilde": "En kilde som selv var til stede eller selv laget opplysningen.",
+    "gjentakelse": "Å bruke det samme ordet eller mønsteret flere ganger for å forsterke noe.",
+    "hovedmål": "Den av målformene bokmål og nynorsk som en elev skriver mest på.",
+    "indirekte objekt": "Den som får eller mister noe: Han ga *Live* arket.",
+    "ingress": "De første, uthevede linjene i en artikkel. De gir saken i kortform.",
+    "innholdsmarkedsføring": "Reklame som er laget for å ligne på vanlig stoff i avis eller sosiale medier.",
+    "kildekritikk": "Å undersøke hvem som står bak en kilde, når og hvorfor den ble laget, og om andre sier det samme.",
+    "kommentar": "I en avis: en merket tekst der en journalist sier hva hen mener.",
+    "kontrast": "To ting som settes opp mot hverandre, så forskjellen blir tydelig.",
+    "leder": "I en avis: teksten der avisa selv sier hva den mener.",
+    "leserinnlegg": "En tekst med navn under, der en leser argumenterer for noe.",
+    "logos": "Appellformen som bruker fakta, tall og grunner.",
+    "metafor": "Et språkbilde uten *som*: Vi frakter luft.",
+    "motargument": "Det beste den som er uenig, kan si.",
+    "nasjonal minoritet": "En folkegruppe med lang tilknytning til landet, for eksempel kvener eller rom.",
+    "nynorsk": "Det ene av de to norske skriftspråkene. Bygger på dialektene Ivar Aasen samlet.",
+    "omvendt pyramide": "Oppbygningen av en nyhet: det viktigste først, detaljene sist.",
+    "partisipp": "En form av verbet: *skrevet* (perfektum) og *skrivende* (presens).",
+    "patos": "Appellformen som vekker følelser hos den som lytter.",
+    "personal forteller": "En forteller som sier *han* eller *hun*, men bare vet det én person vet.",
+    "preteritum": "Fortidsformen av verbet: gikk, kastet, bodde.",
+    "problemstilling": "Spørsmålet en fagtekst skal svare på.",
+    "pronomen": "Ord som står i stedet for et substantiv: jeg, hun, den, noen.",
+    "påstand": "Det du mener er sant, og som du må begrunne.",
+    "reportasje": "En journalistisk tekst med scener, sitater og sanseinntrykk fra stedet.",
+    "retorisk spørsmål": "Et spørsmål som ikke skal besvares, men få leseren til å tenke.",
+    "rytme": "Mønsteret av trykk og pauser i en tekst.",
+    "sammensatt tekst": "En tekst som bruker flere uttrykk på en gang, for eksempel ord, bilde og lyd.",
+    "samsvar": "Når ord retter seg etter hverandre: et *stort* hus, flere *store* hus.",
+    "skjult reklame": "Reklame som ikke er tydelig merket. Den er forbudt.",
+    "språkloven": "Loven fra 2022 om språkene i Norge og ansvaret for dem.",
+    "sterkt verb": "Et verb som ikke får endelse i preteritum: sitte – satt, skrive – skrev.",
+    "strofe": "En gruppe verselinjer med luft før og etter.",
+    "subjekt": "Den eller det som gjør noe eller er noe i setningen.",
+    "svakt verb": "Et verb som får endelse i preteritum: kaste – kastet, bo – bodde.",
+    "synsvinkel": "Hvem vi ser historien gjennom.",
+    "tekstbinding": "Ordene og grepene som viser hvordan en tekst henger sammen.",
+    "tilsvar": "Svaret ditt på et motargument.",
+    "tomrom": "Det teksten ikke sier, og som leseren må fylle ut.",
+    "urfolk": "Et folk som bodde i et område før statsgrensene ble trukket. I Norge: samene.",
+    "utsnitt": "Hvor mye av motivet et bilde viser: totalbilde, halvnært, nærbilde.",
+    "vendepunkt": "Stedet i en fortelling der noe forandrer seg for godt.",
+    "verbal": "Verbene i setningen, sett som ett ledd: *har skrevet*.",
+    "virkemiddel": "Et grep i en tekst som skal ha en bestemt virkning."
+  } }, () => [kapittel1]);
 BOKER["norsk-8"].v = v8;
 }

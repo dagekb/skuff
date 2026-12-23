@@ -168,7 +168,7 @@ Den vanskeligste feilen kommer når det står et annet substantiv mellom:
       { grad: 3, sp: "Velg riktig form, og skriv kjernen som avgjør det:\na) Lukta av nybakte boller var (deilig / deilige).\nb) Lysene i gata var (svak / svake).\nc) Antallet passasjerer var (lav / lavt / lave).", svar: "a) deilig, kjernen er *lukta*. b) svake, kjernen er *lysene*. c) lavt, kjernen er *antallet* (et-ord)." },
       { grad: 4, sp: "Lag tre setninger der kjernen i subjektet står i entall, mens det står et ord i flertall mellom kjernen og adjektivet. Skriv dem med feil, bytt med en medelev, og rett hverandres.", svar: "For eksempel: «Stemningen blant passasjerene var gode» (god). «Taket på begge husene er røde» (rødt). «Listen over gjenglemte ting var lange» (lang)." },
       { grad: 5, sp: "«Pannekaker er godt», «Pannekakene er gode» og «Pannekakene er godt». Hvilke er riktige? Forklar regelen for en som lærer norsk, og finn to egne eksempler på setninger av den første typen.", svar: "De to første er riktige. «Pannekaker» i ubestemt form betyr her pannekaker i sin alminnelighet, eller det å spise dem, og da kan adjektivet stå i intetkjønn. «Pannekakene» er bestemte pannekaker, og da må adjektivet bøyes i flertall. Egne eksempler: «Is er godt.» «Bananer er sunt.» «Nye sko er dyrt.»" }
-    ], antall: 1 },
+    ], antall: [1, 0, 0, 0, 0] },
     { navn: "Test deg selv", km: "KM14194 KM14191", inn: [
       `Etter at teksten kom opp i ramma, sendte Tor-Arne en melding til, denne gangen skrevet på telefonen i pausen klokka halv fem om natta. Redaksjonen fikk lov til å bruke den i boka slik den kom. Den har ti feil i verbformer og adjektiver. Den har også noen steder som ser ut som feil, men som bare er stemmen hans.
 

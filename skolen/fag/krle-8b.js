@@ -314,7 +314,7 @@ Object.assign(FIG, {
   skille: () => F.tabell([["Ordet", "Sier noe om"], ["Muslim", "religion"], ["Araber", "språk og kultur"], ["Allah", "det arabiske ordet for Gud"], ["Islam", "å overgi seg til Gud. I slekt med *salam*, fred"]]),
   mlinje: () => F.tidslinje([[570, "Muhammed fødes"], [610, "Den første åpenbaringen"], [622, "Hijra, reisen til Medina"], [632, "Han dør"], [650, "Koranen samles i én bok"]]),
   kildeisl: () => F.tabell([["Kilde", "Hva det er"], ["Koranen", "Guds ord, etter muslimsk tro"], ["Hadith", "fortellinger om hva Muhammed sa og gjorde"], ["Sunna", "eksemplet hans, som mange følger"], ["Tolkning", "det de lærde kommer fram til"]]),
-  sunnisjia: () => F.tabell([["", "Sunni", "Sjia"], ["Andel (cirka)", "85–90 %", "10–15 %"], ["Leder etter Muhammed", "den fellesskapet valgte", "en fra familien, først Ali"], ["Felles", "Koranen, Mekka, søylene", "Koranen, Mekka, søylene"]]),
+  sunnisjia: () => F.tabell([["", "Sunni", "Sjia"], ["Andel (cirka)", "85–90 %", "10–15 %"], ["Hvem skulle lede?", "den de fleste ville ha", "Ali, fra familien"], ["Felles", "Koranen, Mekka, søylene", "Koranen, Mekka, søylene"]]),
   mstemmer: () => F.chat([["Amina", "Jeg bruker hijab fordi jeg mener at Gud ønsker det."], ["Sara", "Jeg er like mye muslim uten. For meg handler tro om det inni."], ["Yusuf", "Jeg ber på fredager. Ellers tenker jeg mest på å være en god venn."]]),
   mnorge: () => F.utvikling([[2006, 72], [2016, 148], [2026, 202]], { enhet: "tusen", navn: "Medlemmer i muslimske trossamfunn" }),
   zakat: () => F.kilde("Hos oss samler moskeen inn i ramadan. Halvparten går til familier her i byen, resten til folk som er på flukt. Vi spør aldri hvem de er, eller hva de tror på.", { slag: "intervju", hvem: "Bilal, ansvarlig for innsamlingen", tenkt: true }),
@@ -420,7 +420,7 @@ muslimfiendtlighet # hat og fordommer mot muslimer`,
 0 # at Muhammed er en profet # Det står i trosbekjennelsen
 0 # at man skal hjelpe fattige # Almissen er en av søylene
 1 # om man bruker hijab # Noen gjør det, andre ikke
-1 # hvem som skulle ledet etter Muhammed # Sunni og sjia svarer ulikt
+1 # hvem som skulle ha ledet etter Muhammed # Sunni og sjia svarer ulikt
 1 # hvor ofte man ber # Læren sier fem ganger, men folk gjør det ulikt
 1 # hva slags musikk man hører på # Noen sier nei til musikk, men de fleste hører på det de liker
 1 # hvilken lovskole man følger # Det finnes flere

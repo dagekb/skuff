@@ -13,9 +13,9 @@ return [
 { navn: "Etikk: Hva bør vi gjøre?", f: gangen(),
   laer: ["å forklare hva pliktetikk, konsekvensetikk, dydsetikk og nærhetsetikk spør om", "å si hva hver av dem sliter med", "å drøfte et dilemma skritt for skritt", "å bruke tankegangene på spørsmål fra et sykehus og fra ditt eget liv"],
   inn: [
-    { les: "Referat, møte 6", av: "Rom 114, tirsdag 27. april. Til stede: alle", tekst: `**Sak 1: Vetle har telt.** Han har vært på sykehuset seks kvelder på rad fordi han «likevel hadde trening i nærheten». I gangen ved den nye operasjonsavdelingen sitter det folk på gulvet. Ikke alle kvelder like mange, men alltid noen. Rundt hjørnet er det et venterom med fjorten polstrede stoler, vannmaskin og TV. Det er nesten tomt.
+    { les: "Referat, møte 6", av: "Rom 114, tirsdag 27. april. Til stede: alle", tekst: `**Sak 1: Vetle har telt.** Han har vært på sykehuset seks kvelder på rad fordi han «likevel hadde trening i nærheten». I gangen ved den nye operasjonsavdelingen sitter det folk på gulvet hver eneste kveld. Rundt hjørnet er et venterom med fjorten gode stoler og TV. Nesten tomt.
 
-    **Sak 2:** Han viste oss notatene. Dato, klokkeslett, antall. Bak noen av tallene sto det litt til: «Dame i rød jakke, gråt», «far + jente ca. 6 år», «mannen fra fiskebutikken».
+    **Sak 2:** Han viste notatene: dato, klokkeslett, antall. Noen steder sto det mer: «Dame i rød jakke, gråt», «far + jente ca. 6 år», «mannen fra fiskebutikken».
 
     **Sak 3:** Det ble stille. Så spurte Lidia om de visste at han telte dem.
 

@@ -217,7 +217,7 @@ const ORD = {
   "modell": "Forenklet framstilling av noe, laget for å forklare eller forutsi.",
   "molekyl": "To eller flere atomer som er bundet sammen ved å dele elektroner.",
   "mottaker": "Den delen av et system som fanger opp et signal.",
-  "méd": "Måte å finne et sted på sjøen på, ved å bruke to linjer mellom merker på land.",
+  "méd": "Måte å finne et sted på sjøen på, ved å bruke to linjer mellom merker på land. Skrives også med.",
   "nedbryter": "Organisme som lever av døde rester, og som gjør at stoffene kan brukes på nytt.",
   "newton": "Enheten for kraft. Skrives N.",
   "næringsnett": "Alle næringskjedene i et økosystem, koblet sammen.",
@@ -282,7 +282,7 @@ Alle på Tangnes visste at det kunne være et skip der ute. Dampskipet «Hauktin
 
 ### Hvem eier et vrak?
 
-Skip som er mer enn hundre år gamle, tilhører staten når ingen eier lar seg finne. Det står i kulturminneloven. Alderen regnes fra året skipet ble bygd. Slike vrak er vernet: Du kan se på dem, men ikke ta med deg så mye som en skrue. Finner du et, skal du melde fra til museet som har ansvaret.
+Skip som er mer enn hundre år gamle, tilhører staten når ingen eier lar seg finne. Det står i kulturminneloven. Alderen regnes fra året skipet ble bygd. Slike vrak er vernet: Du kan se på dem, men ikke ta med deg så mye som en skrue. Finner du et, skal du melde fra til politiet eller til museet som har ansvaret. Og ligger det noe der som kan være farlig, som en mine, ammunisjon eller et fat med ukjent innhold, holder du avstand og ringer 112.
 
 Derfor er det marinarkeolog Solveig Aune som leder undersøkelsen. Med seg har hun Henrik Dahl, som styrer undervannsfarkosten, og marinbiolog Priya Nair. Og så har hun gjort en avtale med Tangnes skole, som ligger ni hundre meter fra stedet: Fire elever i 8B får være med gjennom hele skoleåret. Ravna, Kasper, Thea og Idris fører loggen.`,
     { f: dykket(), t: "Grensen for vanlig sportsdykking er 40 meter, og der nede har en dykker bare noen få minutter. Derfor bruker de en ROV, en fjernstyrt undervannsfarkost." },
@@ -290,7 +290,7 @@ Derfor er det marinarkeolog Solveig Aune som leder undersøkelsen. Med seg har h
 
 Det andre spørsmålet har egentlig et svar allerede. I februar 1919 var det **sjøforklaring**, et rettsmøte der de som overlevde, fortalte hva som hadde skjedd. Protokollen er på to sider.`,
     { les: "Fra sjøforklaringen etter DS «Hauktind»", av: "Tirsdag 18. februar 1919. Utdrag. Skrivemåten er fra tiden.", tekst: "Kapteinen forklarte: Skibet avgik fra Bergen søndag den 9de februar med 60 ton i jernfat, i papirene opført som «lys til gruberne», samt stykgods og post.\n\nOnsdag den 12te hadde man haardt veir over Vestfjorden. Sjøen stod over forluken det meste av dagen, og presenningen blev delvis revet op.\n\nFredag den 14de var det klart og stille med streng kulde. Kjelen var efterset i januar, og maskinen gik jevnt. Utpaa eftermiddagen klaget fyrbøter Lian over en stram lugt, som av hvitløk, ved forluken. Da det mørknet, gik letmatros Moe forut med lygte for at se til luken. Litt efter hørtes et voldsomt brak, og lukelemmene fløi til veirs.\n\nSkibet sank efter omtrent ti minutter. 13 av 15 mand blev berget i livbaaten. Ingen saa nogen mine. Efterat skibet var borte, kokte sjøen paa stedet som i en gryte, og det brændte en lys, sotende flamme paa vandet til langt paa kveld.\n\nFyrbøter Anton Lian og letmatros Peder Moe er ikke gjenfundet.\n\n*Retten finder at aarsaken antagelig har været en mine.*" },
-    `Minen var ingen dum gjetning. Første verdenskrig hadde nettopp sluttet, og sjøen var full av miner som hadde slitt seg. To ekte norske dampskip, «Egeria» og «Marie», gikk ned etter å ha truffet miner tidligere samme vinter.
+    `Minen var ingen dum gjetning. Første verdenskrig hadde nettopp sluttet, og sjøen var full av miner som hadde slitt seg. To ekte norske fartøyer, dampskipet «Egeria» og motorkutteren «Marie», gikk ned etter å ha truffet miner utenfor Haugesund og Karmøy bare to–tre uker før.
 
 Men retten i 1919 hadde ikke sett vraket. De så at noe *kunne* stemme, og stoppet der. En forsker gjør noe annet. Hun spør: Hvis dette er riktig, hva må vi da finne? Og så går hun for å se etter.`
   ],
@@ -393,12 +393,12 @@ De beste tiltakene fjerner faren helt. Kan du bruke eddik i stedet for saltsyre?
     { eks: "Elevene skal dryppe eddik på biter av kalkstein og se hva som skjer. Lag en risikovurdering.", los: ["**Farer:** Eddik kan sprute i øynene. Glass kan knuse. Noen kan få det for seg å smake.", "**Eddik i øyet:** sannsynlighet 2, konsekvens 3. Risikotall 2 · 3 = 6. Vanlig eddik er 7 % og svir kraftig. Eddikessens på 35 % er etsende og ville gitt konsekvens 5.", "**Tiltak:** Bruk vanlig eddik, ikke essens (mindre konsekvens). Drypp med pipette i stedet for å helle (mindre sannsynlighet). Vernebriller på alle, også dem som bare ser på.", "**Etter tiltakene:** sannsynlighet 1, konsekvens 2. Risikotallet er nede i 2.", "**Hvis det likevel skjer:** Skyll øyet med lunkent vann med en gang, og si fra."] },
     `### Merkene på flaskene
 
-Kjemikalier som selges, har faremerker. De er like i hele verden, slik at du kan lese dem selv om du ikke kan språket. Les også signalordet: «Fare» er mer alvorlig enn «Advarsel».`,
+Kjemikalier som selges, har faremerker. De samme merkene brukes i store deler av verden, slik at du kan lese dem selv om du ikke kan språket. Les også signalordet: «Fare» er mer alvorlig enn «Advarsel».`,
     { rad: [{ f: F.fare("etsende"), t: "Etsende" }, { f: F.fare("brannfarlig"), t: "Brannfarlig" }, { f: F.fare("giftig"), t: "Akutt giftig" }, { f: F.fare("kronisk"), t: "Kan gi varig skade på helsen" }], t: "Fire av de ni faremerkene. Utropstegnet, som ikke er vist her, betyr irriterende eller helseskadelig." },
     `På laboratoriet gjelder dette alltid: Ikke spis, drikk eller smak. Lukt ved å vifte lufta mot deg. Bruk vernebriller når noen i rommet varmer opp eller bruker kjemikalier. Skal en syre fortynnes, heller du syren sakte i vannet, aldri omvendt. Hell ikke rester tilbake i flaska. Vask hendene når du er ferdig.
 
 ### Når noe går galt`,
-    { tab: [["Uhell", "Hva du gjør"], ["Etsende stoff på huden eller i øyet", "Skyll med rennende, lunkent vann med en gang, i minst 30 minutter. Ta av tilsølte klær og kontaktlinser. Ring Giftinformasjonen: 22 59 13 00."], ["Brannskade", "Kjøl med lunkent, rennende vann (omtrent 20 °C) i 20 minutter. Ikke bruk is."], ["Kutt", "Press noe rent mot såret, og hold det høyt."], ["Brann du ikke kan slokke straks", "Varsle, gå ut, lukk døra. Ring 110 fra et trygt sted."], ["Alvorlig skade", "Ring 113."]] },
+    { tab: [["Uhell", "Hva du gjør"], ["Etsende stoff på huden eller i øyet", "Skyll med rennende, lunkent vann med en gang, i minst 30 minutter. Ta av tilsølte klær og kontaktlinser. Ring Giftinformasjonen: 22 59 13 00."], ["Brannskade", "Kjøl med lunkent, rennende vann (omtrent 20 °C) i 20 minutter. Ikke bruk is."], ["Kutt", "Press noe rent mot såret, og hold det høyt."], ["Brann du ikke kan slokke straks", "Varsle, gå ut, lukk døra. Ring 110 fra et trygt sted."], ["Alvorlig skade", "Ring 113."], ["Du finner noe ute som kan være ammunisjon eller giftig avfall", "Ikke rør det. Gå unna, merk deg stedet, og ring politiet på 112."]] },
     `Si alltid fra til læreren, også om små uhell. Det er ikke for å gi noen skylda. Et uhell ingen får vite om, skjer én gang til.
 
 ### Brann
@@ -430,9 +430,9 @@ Før kameraene har vært nær forskipet, skriver gruppa opp alle forklaringene d
     { tab: [["Hypotese", "Hvis den stemmer, må vi finne …"], ["Skipet traff en **mine**", "Et hull under vannlinja der platene er presset *inn*. Minen går av utenfor skroget."], ["Skipet gikk på **grunn**", "En lang flenge eller skrapemerker langs bunnen, og et skjær i nærheten."], ["**Kjelen** eksploderte", "En sprengt kjel og store skader midtskips."], ["Noe i **lasten** gikk av", "Skader rundt lasterommet, med plater som er presset …"]], t: "Den siste ruta står åpen. Den skal du fylle ut selv." },
     `Legg merke til hva dette gjør med undersøkelsen. Nå kan de ta feil. Finner de ut at platene peker den veien minehypotesen ikke kan forklare, er de nødt til å forkaste den, enten de liker det eller ikke. Uten forutsigelsene kunne de ha sett på det samme hullet og sagt: «Ja, se der, akkurat som en mine.»
 
-Den fella har et navn, **bekreftelsesfella**: Vi legger merke til det som passer med det vi alt tror, og overser resten. Retten hadde hørt om to minesprengte skip på to uker. Da de fikk høre om et brak, visste de svaret. Fyrbøter Lians klage over lukten kom med i protokollen, men ingen stilte et eneste spørsmål om den.
+Den fella har et navn, **bekreftelsesfella**: Vi legger merke til det som passer med det vi alt tror, og overser resten. Retten hadde hørt om to minesprengte fartøyer bare noen uker før. Da de fikk høre om et brak, visste de svaret. Fyrbøter Lians klage over lukten kom med i protokollen, men ingen stilte et eneste spørsmål om den.
 
-Elevene kan ikke undersøke forskipet ennå. Garnet er i veien, og sikten er dårlig til planktonet er borte. Det første de får opp fra vraket, blir noe helt annet: en hvit klump på størrelse med en knyttneve.`,
+Elevene kan ikke undersøke forskipet ennå. Garnet er i veien, og sikten er dårlig til planktonet er borte. Det første de får opp fra vraket, blir noe helt annet: en hvit klump, litt større enn et egg.`,
     { f: vrakplan(1, { garn: true }), t: "Kartet over vraket i september 2026. Det får flere tall etter hvert som gruppa finner mer." }
   ], oppg: [
     { grad: 1, sp: "Forklar hva som skiller en systematisk feil fra en tilfeldig feil, med ett eksempel på hver.", svar: "En systematisk feil slår ut like mye og samme vei hver gang, for eksempel en vekt som ikke er nullstilt. En tilfeldig feil slår ut begge veier, for eksempel at du trykker litt ulikt på stoppeklokka." },

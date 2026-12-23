@@ -51,7 +51,7 @@ Jorda er varm inni. Noe av varmen er igjen fra da kloden ble til, og resten komm
 Den viktigste kraften ser likevel ut til å være tyngden av platene selv. Gammel havbunn er kald og tett. Der den når kanten av et kontinent, synker den ned i mantelen og *trekker* resten av plata med seg, som en duk som glir av bordet.
 
 Farten er noen centimeter i året, omtrent som en negl vokser.`,
-    { eks: "Europa og Nord-Amerika går fra hverandre med omtrent 2 cm i året. Hvor mye bredere er Nord-Atlanteren blitt på 55 millioner år?", los: ["**Strekning = fart · tid:** 2 cm · 55 000 000 = 110 000 000 cm.", "**Gjør om:** 100 cm er 1 m, og 1000 m er 1 km. 110 000 000 : 100 000 = 1100 km.", "**Rimelig?** Det er omtrent så langt som fra Lofoten til Grønland. Nord-Atlanteren begynte å åpne seg for omtrent 55 millioner år siden, så størrelsen stemmer."] },
+    { eks: "Europa og Nord-Amerika går fra hverandre med omtrent 2 cm i året. Hvor mye bredere er Nord-Atlanteren blitt på 55 millioner år?", los: ["**Strekning = fart · tid:** 2 cm · 55 000 000 = 110 000 000 cm.", "**Gjør om:** 100 cm er 1 m, og 1000 m er 1 km. 110 000 000 : 100 000 = 1100 km.", "**Rimelig?** Havet mellom Norge og Grønland begynte å åpne seg for omtrent 55 millioner år siden. I dag er det rundt 1300 km fra Lofoten til Grønland, og litt av det er kontinent som ligger under vann ved kystene. Størrelsen stemmer."] },
     `### Fire slags møter
 
 Det er på *grensene* mellom platene det skjer noe.
@@ -84,7 +84,7 @@ Ikke bare det. De stilte et rimelig spørsmål: *Hvilken kraft* kan flytte et ko
 ### Det Wegener hadde
 
 - **Kystene passer sammen**, enda bedre hvis du ser på kanten av de grunne havområdene utenfor land.
-- **Samme fossiler på begge sider.** *Mesosaurus* var et lite krypdyr som levde i ferskvann. Det finnes i Brasil og i det sørlige Afrika. Det kan ikke ha svømt over Atlanterhavet.
+- **Samme fossiler på begge sider.** *Mesosaurus* var et lite krypdyr som levde i grunt vann inne på kontinentet. Det finnes i Brasil og i det sørlige Afrika. Det kan ikke ha svømt over Atlanterhavet.
 - **Samme bergarter og fjellkjeder** fortsetter på den andre siden av havet. De norske fjellene har fortsettelsen sin på Grønland og i Skottland.
 - **Spor av isbreer** i land som i dag er varme, og kull i land som i dag er iskalde.`,
     { f: F.bilde("bevis", { navn: true, anim: false }), stor: true },
@@ -92,7 +92,7 @@ Ikke bare det. De stilte et rimelig spørsmål: *Hvilken kraft* kan flytte et ko
 
 På 1950-tallet satt geologen **Marie Tharp** i New York og tegnet havbunnen ut fra tusenvis av ekkoloddmålinger. Kvinner fikk ikke være med på forskningsskipet, så hun fikk tallene av kollegaen Bruce Heezen. I 1952 så hun noe som gikk igjen på hver eneste linje over Atlanterhavet: en fjellrygg, og midt i den en dal.
 
-En slik dal betyr at noe blir dratt fra hverandre. Heezen avviste det først som «jentesnakk». Så la en annen på kontoret et kart over jordskjelv oppå hennes. Skjelvene lå nede i dalen, hele veien.
+En slik dal betyr at noe blir dratt fra hverandre. Heezen avviste det først som «jentesnakk». Så la en annen på kontoret et kart over jordskjelv oppå hennes. Skjelvene fulgte dalen, hele veien.
 
 ### Havbunnen som båndopptaker
 
@@ -109,14 +109,14 @@ GPS-mottakere som er boltet fast i fjell, kan finne posisjonen sin på noen mill
     { f: gpsgraf(), t: "Slik kan målingene se ut når de to stedene ligger på hver sin plate. Stiplet linje: 1,9 cm i året." },
     `Tre metoder som ikke har noe med hverandre å gjøre, gir altså samme svar: magnetiske striper, alder på havbunnen og satellitter. Når uavhengige metoder er enige, er det vanskelig å tro på en tilfeldighet.
 
-Slik ble en hypotese til en teori. **Platetektonikken** forklarer jordskjelv, vulkaner, fjell og fossiler på en gang, og den har klart hver eneste test så langt.`,
+Slik ble en hypotese til en teori. **Platetektonikken** forklarer jordskjelv, vulkaner, fjell og fossiler på en gang, og den har stått seg i seksti år med nye målinger.`,
     { gjor: "**Du trenger:** en utskrift av et verdenskart med lengde- og breddegrader, tusj, og en liste over jordskjelv fra de siste 30 dagene. Slike lister ligger åpent på nettet, for eksempel hos USGS (søk på «USGS earthquakes»).\n\n1. Velg skjelv med styrke 5 eller mer.\n2. Merk av de 40 siste på kartet ut fra bredde- og lengdegrad.\n3. Sammenlign med platekartet i 7A.\n\n**Tenk over:** Hvor mange ligger på en plategrense? Hva slags grense? Finner du noen midt på en plate? Hva kunne fått deg til å tvile på teorien?", navn: "Undersøk: Hvor rister det nå?" },
     { tenk: "En hypotese må kunne motbevises. Hvilken observasjon på havbunnen ville vært et alvorlig problem for platetektonikken?", svar: "For eksempel hvis havbunnen var like gammel overalt, eller eldst ved ryggen, hvis GPS viste at kontinentene sto stille, eller hvis jordskjelvene var jevnt fordelt over hele jorda." }
   ], oppg: [
     { grad: 1, sp: "Hvilke fire slags observasjoner bygde Wegener på?", svar: "At kystene passer sammen, samme fossiler på begge sider av havet, samme bergarter og fjellkjeder, og spor av annet klima (isbreer og kull) enn det er der i dag." },
     { grad: 2, sp: "Observasjon eller forklaring?\n\na) Skjelvene lå langs dalen midt i ryggen.\n\nb) Platene går fra hverandre.\n\nc) Havbunnen er yngst ved ryggen.\n\nd) Ny havbunn blir laget av magma.", svar: "a) observasjon b) forklaring c) observasjon d) forklaring" },
     { grad: 3, sp: "Les av GPS-grafen: Hvor mye har avstanden økt fra 2005 til 2025? Regn ut farten.", svar: "Omtrent 38 cm på 20 år: 38 : 20 = 1,9 cm i året" },
-    { grad: 4, sp: "Hvorfor er det et sterkere bevis at *Mesosaurus* levde i ferskvann, enn om det hadde levd i havet?", svar: "Et havdyr kunne ha svømt over. Et lite ferskvannsdyr kunne ikke krysse et verdenshav. Da må landområdene ha hengt sammen, eller så må det finnes en annen forklaring som er vanskeligere å tro på." },
+    { grad: 4, sp: "Hvorfor er det et sterkere bevis at *Mesosaurus* levde i grunt vann inne på kontinentet, enn om det hadde levd ute i havet?", svar: "Et havdyr kunne ha svømt over. Et lite dyr fra grunne innsjøer og laguner kunne ikke krysse et verdenshav. Da må landområdene ha hengt sammen, eller så må det finnes en annen forklaring som er vanskeligere å tro på." },
     { grad: 5, sp: "Var det *feil* av geologene å avvise Wegener i 1915? Drøft. Bruk ordene observasjon, mekanisme og bevis.", svar: "For at det var rimelig: Han hadde gode observasjoner, men ingen mekanisme som kunne flytte kontinenter, og kreftene han foreslo, var for små. Det er god vitenskap å kreve en forklaring som tåler utregning. For at det var feil: Observasjonene krevde en forklaring uansett, og noen avviste ham fordi han var meteorolog, eller uten å se på bevisene. Et rimelig svar er at tvilen var god, men at ideen burde vært undersøkt videre i stedet for lagt bort." },
     { grad: 5, sp: "Tharps oppdagelse ble avvist fordi den passet dårlig med det folk trodde, og kanskje fordi det var hun som kom med den. Hvordan kan forskere arbeide for at slikt skjer sjeldnere? Foreslå to tiltak og si hva de ikke løser.", svar: "For eksempel: Andre forskere vurderer resultater uten å vite hvem som har skrevet dem. Data deles åpent, så andre kan sjekke dem selv. Flere slags folk er med i forskergruppene. Det løser ikke alt: Navnet kan gjettes ut fra temaet, og folk har fortsatt lett for å avvise det som bryter med det de tror (bekreftelsesfella fra kapittel 1)." }
   ] },

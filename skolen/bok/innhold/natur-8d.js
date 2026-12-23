@@ -34,9 +34,9 @@ Torsdag 14. januar har gruppa to spørsmål med seg til laboratoriet. Lever det 
   ],
   del: [
   { navn: "Mikroskopet", ferd: ["nf8-mikroskop"], km: "KM13867", antall: [1, 1, 1, 2, 1], inn: [
-    `I 1665 så engelskmannen Robert Hooke på en tynn skive kork gjennom et mikroskop. Den var full av små, tomme rom, og han syntes de lignet munkenes celler i et kloster. Navnet ble hengende. Noen år senere lagde nederlenderen Antoni van Leeuwenhoek sterkere linser og så på dammvann, blod og belegget på sine egne tenner. Det krydde av bittesmå vesener. Han kalte dem «små dyr».
+    `I 1665 så engelskmannen Robert Hooke på en tynn skive kork gjennom et mikroskop. Den var full av små, tomme rom, og han syntes den lignet en bikake. Rommene kalte han *celler*, som betyr små kamre, og navnet ble hengende. Noen år senere lagde nederlenderen Antoni van Leeuwenhoek sterkere linser og så på dammvann, blod og belegget på sine egne tenner. Det krydde av bittesmå vesener. Han kalte dem «små dyr».
 
-Det tok enda 150 år før forskerne skjønte hvor viktig det var. I dag er **celleteorien** en av grunnsteinene i biologien.`,
+Det tok over 150 år før forskerne skjønte hvor viktig det var. I dag er **celleteorien** en av grunnsteinene i biologien.`,
     { regel: "1. Alt som lever, er bygd av én eller flere celler.\n2. Cellen er den minste enheten som er levende.\n3. Nye celler kommer bare fra celler som finnes fra før.", navn: "Celleteorien" },
     `### Slik er mikroskopet bygd
 
@@ -106,7 +106,7 @@ Kroppen din har rundt 200 ulike celletyper. Nesten alle har det samme DNA-et, me
 Alt cellen trenger, må gjennom membranen, altså *overflaten*. Alt den bruker, bruker den i hele *volumet*. Se hva som skjer når noe vokser:`,
     { f: kuber(), t: "Overflate i cm² mot volum i cm³. Den største terningen har bare en tredel så mye overflate for hver kubikkcentimeter." },
     { eks: "Vis at tallene for terningen på 2 cm stemmer, og forklar hva det betyr for en celle.", los: ["**Overflaten:** Seks sider på 2 cm · 2 cm: 6 · 4 cm² = 24 cm².", "**Volumet:** 2 cm · 2 cm · 2 cm = 8 cm³.", "**Forholdet:** 24 : 8 = 3. Terningen på 1 cm har 6.", "**Betydningen:** Når sidekanten dobles, får innholdet halvparten så mye overflate per volum. En celle som vokser for mye, rekker ikke å ta opp nok oksygen og næring. Derfor deler den seg i stedet."] },
-    `Dette er forklaringen på at elefanter ikke har større celler enn mus. De har *flere*. Og det er grunnen til at celler som skal ta opp mye, er flate, lange eller fulle av folder.`,
+    `Dette er en viktig grunn til at cellene i en elefant stort sett ikke er større enn cellene i en mus. Elefanten har bare *flere*. Og det er grunnen til at celler som skal ta opp mye, er flate, lange eller fulle av folder.`,
     { tenk: "I tarmen har cellene tusenvis av små utvekster på den siden som vender mot maten. Hva er vitsen med dem?", svar: "De gjør overflaten mange ganger større uten at cellen får større volum. Da kan den ta opp mye mer næring på samme tid." }
   ], oppg: [
     { grad: 1, sp: "Hvilke av delene finnes både i dyreceller og planteceller: cellemembran, cellevegg, cellekjerne, kloroplast, mitokondrie?", svar: "Cellemembran, cellekjerne og mitokondrie. Cellevegg og kloroplast finnes bare i plantecellen." },

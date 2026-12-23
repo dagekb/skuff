@@ -116,7 +116,8 @@ $$\\text{CaO(s)}+\\text{H₂O(l)}\\;\\rightarrow\\;\\text{Ca(OH)₂(s)}$$
 
 Nå er det **lesket kalk**. Den blandes med sand til mørtel og legges mellom steinene. I årene som følger, tar den opp karbondioksid fra lufta og blir hard:
 
-$$\\text{Ca(OH)₂(s)}+\\text{CO₂(g)}\\;\\rightarrow\\;\\text{CaCO₃(s)}+\\text{H₂O(l)}$$
+$$\\text{Ca(OH)₂(s)}+\\text{CO₂(g)}$$
+$$\\rightarrow\\;\\text{CaCO₃(s)}+\\text{H₂O(l)}$$
 
 Dermed er kalken tilbake der den begynte. Mange middelalderkirker holdes sammen av denne ringen.`,
     { f: F.flyt(["Kalkstein **CaCO₃** varmes, og CO₂ går ut", "Brent kalk **CaO** får vann og blir glovarm", "Lesket kalk **Ca(OH)₂** tar opp CO₂", "Kalkstein **CaCO₃** igjen"]) },
@@ -160,7 +161,7 @@ Det gjelder også på bunnen av Tangnesfjorden. Av de 11 millimeterne stål ligg
     { grad: 1, sp: "4 g hydrogen reagerer med 32 g oksygen, og alt blir til vann. Hvor mye vann blir det?", svar: "4 g + 32 g = 36 g" },
     { grad: 2, sp: "100 g kalkstein varmes til den er helt omdannet til 56 g brent kalk. Hvor mye karbondioksid har gått ut?", svar: "100 g − 56 g = 44 g" },
     { grad: 3, sp: "Hvor mye oksygen trengs for å brenne 60 g karbon fullstendig, og hvor mye karbondioksid blir det? Bruk at 12 g karbon trenger 32 g oksygen.", svar: "60 g er 5 ganger 12 g. Oksygen: 5 · 32 g = 160 g. Karbondioksid: 5 · 44 g = 220 g. Kontroll: 60 + 160 = 220." },
-    { grad: 4, sp: "Et stearinlys på 50 g brenner helt opp i et åpent rom. Det gir omtrent 157 g karbondioksid og 64 g vann. Hvor mye oksygen er brukt? Forklar for en som mener at lyset «ble borte».", svar: "157 g + 64 g = 221 g produkter. 221 g − 50 g = 171 g oksygen. Atomene i stearinen finnes fortsatt, men i karbondioksid og vanndamp i lufta. De har bundet seg til oksygen, og derfor veier produktene mer enn lyset gjorde." },
+    { grad: 4, sp: "Et lys av parafin på 50 g brenner helt opp i et åpent rom. Det gir omtrent 157 g karbondioksid og 64 g vann. Hvor mye oksygen er brukt? Forklar for en som mener at lyset «ble borte».", svar: "157 g + 64 g = 221 g produkter. 221 g − 50 g = 171 g oksygen. Atomene i parafinen finnes fortsatt, men i karbondioksid og vanndamp i lufta. De har bundet seg til oksygen, og derfor veier produktene mer enn lyset gjorde." },
     { grad: 5, sp: "En gruppe har brusetablett og vann i et åpent glass på vekta. Før: 212,6 g. Etter: 211,4 g. De skriver: «Loven om massebevaring gjelder ikke for brusetabletter.» Skriv et svar til gruppa, og et forslag til hvordan de kan vise at de tar feil.", svar: "Glasset er åpent, og 1,2 g karbondioksid har gått ut i lufta. Loven gjelder alt som var med, også gassen. De kan gjøre forsøket i en plastflaske med tett kork og veie før, etter, og når korken er åpnet. Da vil massen være lik til gassen slipper ut." },
     { grad: 5, sp: "Bruk likningen Ca(OH)₂ + CO₂ → CaCO₃ + H₂O. 74 g lesket kalk gir 100 g kalkstein og 18 g vann. Hvor mye karbondioksid er tatt opp? Forklar hvorfor en mur av kalkmørtel blir tyngre de første årene, når vi ser bort fra vannet.", svar: "100 g + 18 g − 74 g = 44 g. For hver 74 g lesket kalk kommer 44 g karbondioksid inn fra lufta, mens 18 g vann går ut. Den tørre mørtelen blir altså 26 g tyngre for hver 74 g lesket kalk." }
   ] },

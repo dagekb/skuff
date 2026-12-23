@@ -35,7 +35,7 @@ BOKER["engelsk-8"].mer = [...(BOKER["engelsk-8"].mer || []), () => {
 
       My other uncle fixes power lines. He's flying down to an island next week, 'cause there was a hurricane on Monday and they've got no lights at all. You're going with him in his toolbox.
 
-      Bye, roof kid. Keep looking up.`, "way off = langt borte; porch = veranda; sweep = feie; ash = aske; cereal = frokostblanding; edge = kant; chainsaw = motorsag; grown-up = voksen; cheer = juble; sign = skilt; great-grandma = oldemor; bill = regning; power line = kraftledning; hurricane = orkan /HAR-i-køn/; toolbox = verktøykasse"),
+      Bye, roof kid. Keep looking up.`, "way off = langt borte; porch = veranda; sweep = feie; ash = aske; cereal = frokostblanding; edge = kant; chainsaw = motorsag; grown-up = voksen; cheer = juble; sign = skilt; great-grandma = oldemor; bill = regning; power line = kraftledning; hurricane = orkan /HARR-i-køn/; toolbox = verktøykasse"),
       Spm("Let etter spor.", ["What has happened in the town? Put the events in order.", "<A fire started in July. It came close to the town. Everybody had to leave for a while. On Sunday it snowed. Now they are back, and his mum is sweeping up ash.>"], ["Hvor kommer oldemoren til gutten trolig fra? Hvordan vet du det?", "Fra Norge (eller Danmark): <Uff da> er norsk. På norsk sier vi det når noe er leit. I USA brukes det også når noen er overrasket eller sliten."], ["Look at the picture. The town is called C-something City, and somebody has added one letter. Can you guess the joke?", "Navnet får du til slutt i kapitlet. Hint: <What does a fire do to food?>"])
     ],
     del: [

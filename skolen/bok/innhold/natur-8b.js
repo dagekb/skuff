@@ -20,7 +20,7 @@ BOKER["natur-8"].mer = [...(BOKER["natur-8"].mer || []), () => [
 { navn: "Stoffene rundt oss", f: vrakplan(2, { garn: true }),
   laer: ["regne ut massetetthet og bruke den til å kjenne igjen et stoff", "skille mellom rene stoffer og blandinger, og velge en metode for å skille dem", "forklare hvordan et atom er bygd, og hva modellene viser og ikke viser", "lese egenskapene til et grunnstoff ut av plassen i periodesystemet", "forklare hvorfor atomer binder seg sammen, og hva bindingen gjør med stoffet"],
   inn: [
-    `Torsdag 15. oktober får Solveig lov til å ta en prøve. Museet har gitt tillatelse til én bit, og bare av det som ligger løst på bunnen. Henrik styrer gripearmen på ROV-en. Den lukker seg rundt en hvit klump på størrelse med en knyttneve, 38 meter under dem.
+    `Torsdag 15. oktober får Solveig lov til å ta en prøve. Museet har gitt tillatelse til én bit, og bare av det som ligger løst på bunnen. Henrik styrer gripearmen på ROV-en. Den lukker seg rundt en hvit klump, litt større enn et egg, 38 meter under dem.
 
 Klumpene ligger i en vifte ut fra åpningen i forskipet. De er merket med 2 på kartet. Oppe i dagslyset er klumpen hvit og hard utenpå, med små kalkrør fra ormer som har satt seg fast. Den lukter tang og gjørme.
 
@@ -127,7 +127,7 @@ Elektronene er fordelt i **skall** utenfor kjernen. I det innerste er det plass 
 Ingen har sett inn i et atom. Vi vet hvordan det er bygd, fordi forskere har skutt på det og sett hva som kom ut igjen.
 
 Rundt 1910 skjøt Hans Geiger og Ernest Marsden små, positive alfapartikler mot en svært tynn gullfolie. De arbeidet for Ernest Rutherford i Manchester. Den gangen trodde de fleste at atomet var en jevn, positiv masse med elektronene strødd utover, som rosiner i en bolle. Da burde alle partiklene gå omtrent rett gjennom.`,
-    { f: gullfolie(), t: "Omtrent 1 av 8000 alfapartikler spratt tilbake." },
+    { f: gullfolie(), t: "Bare én av mange tusen alfapartikler spratt tilbake." },
     `De fleste gikk gjennom. Men noen få kom *tilbake*. Rutherford skal ha sagt at det var som å skyte en granat mot et silkepapir og få den i retur. Bare én forklaring passet: Nesten all massen og all den positive ladningen måtte være samlet i en ørliten kjerne. Resten var tomrom. I 1911 la han fram en ny modell.`,
     { f: F.bilde("modeller", { navn: ["dalton", "thomson", "rutherford", "bohr", "sky"], anim: false }), stor: true },
     `Hver modell forklarte noe den forrige ikke klarte. Daltons kuler forklarte hvorfor stoffer reagerer i faste mengder. Thomson fikk plass til elektronet. Rutherford forklarte gullfolien. Niels Bohr plasserte i 1913 elektronene i skall, og kunne forklare hvorfor hydrogen sender ut lys i bestemte farger. I dag sier vi at elektronene ikke går i baner. De finnes i et område, en **elektronsky**, der vi bare kan regne ut hvor det er *sannsynlig* å treffe dem.

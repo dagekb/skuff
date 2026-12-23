@@ -195,7 +195,7 @@ Du så det i den forrige teksten: *«Sola er ei stjerne, og **ho** er langt frå
       { grad: 5, sp: "Lag en huskeregel, en tegneserie eller en kort scene som gjør det umulig å blande *de* og *dei*. Prøv den på tre andre, og forklar hvorfor den virket eller ikke virket.", svar: "En god forklaring viser forskjellen på å snakke *til* og *om* uten å bruke grammatikkord. Mange lager en scene der en person tror at noen snakker til ham, mens de snakker om ham." }
     ], antall: 1 },
     { navn: "Gløymde ting", ferd: ["s8-nynorsk-substantiv"], km: "KM14191 KM14194", inn: [
-      { les: "Gløymde ting", av: "Oddgeir Hjelle. Frå boka på hittegodskontoret, september og oktober. Ramme 6", tekst: GLOYMT },
+      { f: ramme8(6, `<b style="font:800 1.25em/1.2 'Schibsted Bok',system-ui,sans-serif">Gløymde ting</b><p style="margin:.1em 0 .6em;font-size:.86em">${T(nn("Frå boka på hittegodskontoret, september og oktober"))}</p>${GLOYMT.split("\n").map(l => `<div style="border-top:1px solid #d9d2c0;padding:.22em 0">${T(l)}</div>`).join("")}`, { b: 520 }), t: "Skrevet av Oddgeir Hjelle." },
       `Oddgeir ville ikke være med på at dette var en tekst. «Det er ei liste», sa han. Halvard svarte at en liste også er en tekst, og at denne handlet om sytten mennesker som sto utenfor ei dør. Så ble den hengende.
 
 Lista har også fem substantiver i flertall med endelsen *-ar*, fire med *-er* og noen uten noe i det hele tatt. Det er ikke tilfeldig.
@@ -297,7 +297,7 @@ Adjektivene bøyes etter substantivet, som på bokmål. Forskjellene ligger i en
       { grad: 3, sp: "Sett inn riktig form av *liten*:\na) ei ___ dør\nb) eit ___ vindauge\nc) ein ___ sekk\nd) to ___ hundar", svar: "a) lita b) lite c) liten d) små" },
       { grad: 4, sp: "Skriv en egen vaktrapport på nynorsk fra en vanlig dag, med minst åtte klokkeslett. Bruk minst seks sterke verb i fortid og tre adjektiver. Slå opp det du er usikker på.", svar: "Kontroller i tre omganger: først verbene (ingen *-et*, ingen *-er* i presens av sterke verb), så substantivene (kjønn og flertall), så adjektivene (*-leg*, *lita*). Vurder til slutt om noe kan strykes. Det pleier å bli bedre." },
       { grad: 5, sp: "Oversett til nynorsk, og kommenter tre valg du måtte ta:\n«En liten hund satt igjen på bussen. Den hadde spist opp skiva til Oddgeir. Ingen ringte og spurte etter den, så den fikk bli med hjem.»", svar: "For eksempel: «Ein liten hund sat att på bussen. Han hadde ete opp skiva til Oddgeir. Ingen ringde og spurde etter han, så han fekk vere med heim.» Mulige kommentarer: *den* blir *han* fordi *hund* er hankjønn; *satt igjen* kan bli *sat att* eller *sat igjen*; *spist* finnes ikke på nynorsk, så det må bli *ete*; *ringte* blir *ringde*." }
-    ], antall: 1 },
+    ], antall: [1, 1, 0, 1, 0] },
     { navn: "Test deg selv", km: "KM14193 KM14191 KM14194", inn: [
       `Halvard ba Live om å intervjue Oddgeir. «På hans språk eller mitt?» spurte hun. «Det bestemmer den som skriver», sa Halvard. Et **intervju** er en samtale som er redigert: Journalisten skriver ned svarene, stryker det som ikke trengs, og legger til det leseren må se for å forstå.
 

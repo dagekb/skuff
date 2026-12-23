@@ -103,7 +103,7 @@ Med det du vet om massebevaring fra kapittel 3, kan du se at han manglet noe i r
 ### Treet er laget av luft
 
 Planter tar inn karbondioksid gjennom bladene og vann gjennom røttene. Med energien i lyset setter de sammen atomene til **glukose**, som er et sukker. Oksygen blir til overs.`,
-    { regel: "karbondioksid + vann → glukose + oksygen\n\n$$6\\,\\text{CO₂}+6\\,\\text{H₂O}\\rightarrow \\text{C₆H₁₂O₆}+6\\,\\text{O₂}$$\n\nReaksjonen trenger lys.", navn: "Fotosyntesen" },
+    { regel: "karbondioksid + vann → glukose + oksygen\n\n$$6\\,\\text{CO₂}+6\\,\\text{H₂O}$$\n$$\\rightarrow\\;\\text{C₆H₁₂O₆}+6\\,\\text{O₂}$$\n\nReaksjonen trenger lys.", navn: "Fotosyntesen" },
     `Dette er en endoterm reaksjon. Energien fra lyset forsvinner ikke. Den blir lagret i glukosen, sammen med oksygenet den kan reagere med.
 
 Tell atomene: 6 karbon, 12 hydrogen og 18 oksygen på hver side. Alt karbonet i planten kommer fra lufta. Det gjelder også karbonet i gulrota du spiste i går, og dermed det meste av karbonet i deg.
@@ -120,7 +120,7 @@ Karbondioksid kommer inn gjennom **spalteåpninger** på undersiden. Når de st�
     `### Energien ut igjen
 
 Sukkeret er et lager, og lagre skal brukes. I mitokondriene reagerer glukosen med oksygen, og energien blir frigjort i en form cellen kan bruke. Det er **celleånding**.`,
-    { regel: "glukose + oksygen → karbondioksid + vann\n\n$$\\text{C₆H₁₂O₆}+6\\,\\text{O₂}\\rightarrow 6\\,\\text{CO₂}+6\\,\\text{H₂O}$$\n\nReaksjonen frigjør energi.", navn: "Celleåndingen" },
+    { regel: "glukose + oksygen → karbondioksid + vann\n\n$$\\text{C₆H₁₂O₆}+6\\,\\text{O₂}$$\n$$\\rightarrow\\;6\\,\\text{CO₂}+6\\,\\text{H₂O}$$\n\nReaksjonen frigjør energi.", navn: "Celleåndingen" },
     { f: kretsgang(), stor: true },
     `Stoffene er de samme i begge likningene, bare med motsatt retning. Det er fristende å si at den ene er den andre baklengs. Men energien går ikke i ring. Den kommer inn som lys og går ut som arbeid og varme.`,
     { feil: "«Dyr har celleånding, og planter har fotosyntese.»", rett: "Planter har *begge deler*. Cellene i en plante trenger energi hele døgnet, også i røttene, der det er stummende mørkt. Celleånding går alltid. Fotosyntese går bare når det er lys." },
@@ -135,7 +135,7 @@ Det er også de som bestemmer når det er sikt nok til å filme et vrak. Om vint
     { grad: 3, sp: "Se på kurven for døgnet.\n\na) Når er bladet i balanse?\n\nb) Hvor mye karbondioksid gir bladet ut i løpet av natta, fra klokka 21 til 5?", svar: "a) Omtrent klokka 7 og klokka 19 b) 8 timer · 4 enheter = 32 enheter" },
     { grad: 3, sp: "Hvorfor kan ikke Idris bruke rent, kokt vann uten natron i forsøket med bladskivene?", svar: "Det meste av gassene er kokt ut av vannet, så det er nesten ikke noe karbondioksid der. Da går fotosyntesen svært sakte, og det blir for lite oksygen til å løfte skivene." },
     { grad: 4, sp: "Lyset halveres for hver femte meter ned i fjorden. En alge trenger minst 1 % av lyset ved overflaten for å lage mer sukker enn den bruker. Finn ut omtrent hvor dypt den kan leve, og forklar hva som skjer med den litt dypere.", svar: "30 m: 1,6 %. 35 m: 0,8 %. Grensen ligger altså mellom 30 og 35 m, nærmere 33 m. Dypere driver algen fortsatt litt fotosyntese, men celleåndingen bruker mer sukker enn den lager. Den tærer på lagrene og dør til slutt." },
-    { grad: 5, sp: "En elev setter en plante og en mus i hver sin tette glasskuppel i lys, og en plante og en mus sammen i en tredje. Eleven venter at den tredje musa klarer seg lengst. Forklar hvorfor, og hvorfor forsøket likevel ikke går rundt for alltid. (Dette er et tankeeksperiment. Joseph Priestley gjorde noe lignende på 1770-tallet, men i dag er det dyrevernloven som setter grensen.)", svar: "Planten lager oksygen i lyset og bruker karbondioksidet fra musa. Derfor varer lufta lenger. Men en liten plante lager mye mindre oksygen enn en mus bruker, den lager ikke noe om natta, og musa mangler mat. For at det skal gå rundt, må det være mange planter per dyr, og energien må fylles på utenfra som lys." },
+    { grad: 5, sp: "En elev setter en plante og en mus i hver sin tette glasskuppel i lys, og en plante og en mus sammen i en tredje. Eleven venter at den tredje musa klarer seg lengst. Forklar hvorfor, og hvorfor forsøket likevel ikke går rundt for alltid. (Dette er et tankeeksperiment. Joseph Priestley gjorde noe lignende på 1770-tallet, men i dag er det dyrevelferdsloven som setter grensen.)", svar: "Planten lager oksygen i lyset og bruker karbondioksidet fra musa. Derfor varer lufta lenger. Men en liten plante lager mye mindre oksygen enn en mus bruker, den lager ikke noe om natta, og musa mangler mat. For at det skal gå rundt, må det være mange planter per dyr, og energien må fylles på utenfra som lys." },
     { grad: 5, sp: "Sammenlign forbrenning av ved med celleånding. Hva er likt, hva er ulikt, og hvorfor brenner du ikke opp når kroppen «brenner» sukker?", svar: "Likt: Begge bruker oksygen, gir karbondioksid og vann og frigjør like mye energi for samme stoff. Ulikt: Forbrenning går fort, med flamme og høy temperatur. Celleånding går i mange små trinn styrt av enzymer, ved 37 °C, og en del av energien blir fanget i stoffer cellen kan bruke, i stedet for å bli varme med en gang." }
   ] },
 
@@ -158,7 +158,7 @@ Kullet i fyrrommet på «Hauktind» var plantemateriale som hadde ligget i berge
 
 I 2025 slapp menneskene ut omtrent 42 milliarder tonn karbondioksid. Rundt 38 av dem kom fra kull, olje, gass og sement. Resten kom fra hogst og endret bruk av land. Omtrent halvparten blir værende i lufta. Hav og planter tar opp resten.
 
-Siden 1958 er mengden målt hver dag på vulkanen Mauna Loa på Hawaii, langt fra fabrikker og veier. Den som begynte, het Charles David Keeling, og han måtte flere ganger kjempe for å få penger til å fortsette. Måleserien hans er nå en av de viktigste i naturvitenskapen.`,
+Siden 1958 er mengden målt så å si hver dag på vulkanen Mauna Loa på Hawaii, langt fra fabrikker og veier. Den som begynte, het Charles David Keeling, og han måtte flere ganger kjempe for å få penger til å fortsette. Måleserien hans er nå en av de viktigste i naturvitenskapen.`,
     { f: ppm(), t: "Merk at aksen begynner på 300. **Ppm** betyr milliondeler: 427 ppm vil si 427 av en million molekyler." },
     { eks: "Hvor mye har CO₂-mengden økt i gjennomsnitt per år fra 1960 til 1970, og fra 2010 til 2020? Hva forteller forskjellen?", los: ["**1960–1970:** 326 − 317 = 9 ppm på 10 år = 0,9 ppm per år.", "**2010–2020:** 414 − 390 = 24 ppm på 10 år = 2,4 ppm per år.", "**Forskjellen:** Økningen var nesten tre ganger så rask i det siste tiåret.", "**Tolkning:** Det passer med at utslippene har økt i perioden."] },
     `### Hvordan vet vi at det er oss?
@@ -211,7 +211,7 @@ Så kommer en mild dag med regn. Vannet fryser til is i snøen. Nå er beitet *l
 Hvordan kan slik kunnskap brukes i dag?
 
 - **Fjorden.** Forskningsnettverket Fávllis har samlet det sjøsamiske fiskere vet om fjordene i nord. De fortalte om lokal fjordtorsk som ble borte, og om tareskog som forsvant mens kråkebollene ble flere. Slikt finnes sjelden i gamle måleserier.
-- **Elva.** I Deatnu, Tanaelva, har laksefisket vært stengt i flere år fra 2021 fordi det er for lite laks. Mange lokale fiskere har ment at det de vet om elva, i for liten grad har vært med når reglene ble laget.
+- **Elva.** I Deatnu, Tanaelva, var laksefisket stengt hver sommer fra 2021 til og med 2026, fordi det er for lite laks. Mange lokale fiskere har ment at det de vet om elva, i for liten grad har vært med når reglene ble laget.
 - **Vidda.** Når noen vil bygge vei, hytter, gruve eller vindkraftverk, har samiske interesser etter loven rett til å bli hørt. Hvor reinen går i dårlige år, vet ofte bare de som driver der.`,
     { tab: [["", "Overført kunnskap", "Måleserier"], ["**Styrke**", "Lang tid, ett sted, mange faktorer sett i sammenheng", "Tall som kan sammenlignes mellom steder"], ["**Svakhet**", "Vanskelig å bruke andre steder, og kan gå tapt", "Ofte korte, og ser bare det man valgte å måle"]] },
     `Ingen av delene er ufeilbarlige. Forskere har tatt feil, og det har fiskere også. Derfor er det nyttig når de er *uenige*: Da er det noe man bør undersøke. Hva som skal veie tyngst når interesser står mot hverandre, kan naturfag ikke avgjøre. Det kan bare sørge for at de som bestemmer, vet hva de bestemmer over.`

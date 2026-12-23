@@ -176,7 +176,10 @@ return [
 
     Teodor tok på seg å ringe. Han øvde først. «Hei, du kjenner ikke meg» var et dårlig utkast. «Hei, jeg heter Teodor, og jeg har lest om deg» var et mye bedre.
 
-    Når du repeterer kapitlet, kan du ta for deg den siste krangelen du var med på. Du trenger ikke fortelle om den til noen. Hva var dere uenige om: fakta, ord, verdier eller interesser? Brukte du et av de fire grepene? (Ja.) Hva var kravet ditt, og hva trengte du? Til slutt: Er det noen du skylder en unnskyldning? I så fall vet du nå hvordan den ikke skal begynne.`
+    ### Fire roller
+    En vanskelig samtale går lettere når alle har en jobb. Vær fire sammen og velg en påstand, for eksempel «Skolen bør ha et stille rom», «Alle høytider bør nevnes på skolen» eller «Man skal si fra når en venn tar feil, også når andre hører på». Bytt roller etter tre minutter. Ingen trenger å si hva de selv tror på.`,
+    { tab: [["Rolle", "Jobben", "Nyttig setning"], ["Taleren", "sier hva hen mener, og hvorfor", "«Jeg mener …, fordi …»"], ["Speilet", "gjengir meningen til taleren sier ja", "«Har jeg forstått deg rett hvis …?»"], ["Graveren", "spør til behovet kommer fram", "«Hva er viktigst med det for deg?»"], ["Vakta", "ser etter uheldige grep og hvem som mangler", "«Hvem har vi glemt?»"]], t: "Fire roller i en samtale" },
+    `Når du repeterer kapitlet, kan du ta for deg den siste krangelen du var med på. Du trenger ikke fortelle om den til noen. Hva var dere uenige om: fakta, ord, verdier eller interesser? Brukte du et av de fire grepene? (Ja.) Hva var kravet ditt, og hva trengte du? Til slutt: Er det noen du skylder en unnskyldning? I så fall vet du nå hvordan den ikke skal begynne.`
   ], oppg: [
     { grad: 1, sp: "Hva er forskjellen på debatt, diskusjon og dialog?", svar: "I en debatt prøver du å vinne. I en diskusjon leter dere etter det beste svaret sammen. I en dialog prøver du å forstå den andre." },
     { grad: 2, sp: "Gjør om til jeg-budskap: a) «Du kommer alltid for sent!» b) «Du hører aldri etter.»", svar: "For eksempel: a) «Da jeg sto og ventet i tjue minutter, ble jeg kald og litt lei meg.» b) «Når du ser på telefonen mens jeg snakker, tror jeg at det ikke er viktig for deg.»" },
