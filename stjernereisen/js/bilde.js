@@ -71,14 +71,14 @@ F.bilde = (id, o = {}) => {
   return o.utforsk ? `<div class="utf" data-bilde="${id}"${o.utforsk === true ? "" : ` data-tekst="${escT(JSON.stringify(o.utforsk))}"`}>${svg}<p class="utf-t" aria-live="polite">Trykk på delene for å lese hva de er.</p></div>` : svg;
 };
 // Delen under fingeren, ellers den nærmeste innen en fingerbredde. blant: nøklene som kan velges
-function finnDel(svg, x, y, blant) {
+function finnDel(svg, x, y, blant, naer = true) {
   const med = e => { for (let g = e && e.closest && e.closest("[data-d]"); g; g = g.parentElement && g.parentElement.closest("[data-d]")) { if (!svg.contains(g)) return null; if (blant.includes(g.dataset.d)) return g.dataset.d; } return null; };
   const ved = (a, b) => { for (const e of document.elementsFromPoint(a, b)) { if (!svg.contains(e)) continue; const k = med(e); if (k) return k; } return null; };
-  let k = ved(x, y); if (k) return k; for (const r of [7, 14, 21]) for (let i = 0; i < 8; i++) if ((k = ved(x + Math.cos(i * Math.PI / 4) * r, y + Math.sin(i * Math.PI / 4) * r))) return k; return null;
+  let k = ved(x, y); if (k || !naer) return k; for (const r of [7, 14, 21]) for (let i = 0; i < 8; i++) if ((k = ved(x + Math.cos(i * Math.PI / 4) * r, y + Math.sin(i * Math.PI / 4) * r))) return k; return null;
 }
 if (typeof document !== "undefined") document.addEventListener("click", e => {
   const u = e.target.closest && e.target.closest(".utf"); if (!u) return; const B = BILDER[u.dataset.bilde], svg = u.querySelector("svg"), t = u.querySelector(".utf-t"); if (!B || !svg.contains(e.target)) return;
-  const egne = u.dataset.tekst ? JSON.parse(u.dataset.tekst) : null, k = finnDel(svg, e.clientX, e.clientY, Object.keys(egne || B.deler)); svg.classList.toggle("dempet", !!k); svg.querySelectorAll("[data-d]").forEach(g => g.classList.toggle("pa", g.dataset.d === k || !!k && (B.deler[k][4] || []).includes(g.dataset.d)));
+  const egne = u.dataset.tekst ? JSON.parse(u.dataset.tekst) : null, alle = Object.keys(B.deler), kan = egne ? Object.keys(egne) : alle, k = finnDel(svg, e.clientX, e.clientY, kan, !egne || !finnDel(svg, e.clientX, e.clientY, alle, false));   // et trykk midt på en del uten egen tekst skal ikke gi naboen svg.classList.toggle("dempet", !!k); svg.querySelectorAll("[data-d]").forEach(g => g.classList.toggle("pa", g.dataset.d === k || !!k && (B.deler[k][4] || []).includes(g.dataset.d)));
   if (!k) { t.textContent = "Trykk på delene for å lese hva de er."; return; } const x = egne && egne[k], navn = Array.isArray(x) ? x[0] : B.deler[k][0], om = Array.isArray(x) ? x[1] : x || B.deler[k][3]; t.innerHTML = `<b>${escT(navn.replace(/-?\n/g, m => m[0] === "-" ? "" : " "))}</b>${om ? ": " + escT(om) : ""}`; if (typeof PLING !== "undefined") PLING.trykk(); if (window.STEMME && STEMME.paa() && typeof SI === "function") SI(t.textContent);
 });
 // Feil i et bilde (brukes av tegn-test.js): deler som ikke er tegnet, navn utenfor bildet og navn oppå hverandre
