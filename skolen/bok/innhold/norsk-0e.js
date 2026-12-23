@@ -149,7 +149,7 @@ const K6 = { navn: "Barna leser", f: kap6bilde(), laer: ["å trekke lyder sammen
     O(3, "**Klippeark.** Ta en kopi av siden, og klipp ut bokstavene. Bygg ord: SOL, KATT, BIL, OST. Bygg navn. Bygg tulleord!", bokstavark("AAAEEEIIOOUÅSSTTLLRRNNMMKKBFGH"), "Det blir mange forskjellige ord. Les dem høyt, også tulleordene."),
     O(4, "Følg prikkene. Si lydene mens du skriver.", ordhus([["bil", "bil"], ["sol", "sol"], ["tann", "tann"]], { sc: .84 }), "bil, sol, tann"),
     O(4, "Hvem har skrevet ordet riktig vei? Sett ring.", ark(1000, 164, [["OST", 0], ["OST", 1]].map(([t, s], i) => R(5 + i * 500, 5, 490, 152, "#fff", 18, 2.4) + bilde(80 + i * 500, 81, "ost", 1.1) + `<g transform="translate(${310 + i * 500} 111)${s ? " scale(-1 1)" : ""}">` + TX(0, 0, t, { s: 92 }) + "</g>").join(""), "OST skrevet riktig vei og speilvendt"), "Den første. Den andre er speilvendt. Hold den opp mot et speil!"),
-    O(5, "Lange ord! Skriv dem riktig.", byggord([["fisk", "SKIF"], ["ost", "TSO"], ["gris", "IRSG"], ["hus", "SHU"]]), "FISK, OST, GRIS, HUS")
+    O(5, "Lange ord! Skriv dem riktig.", byggord([["fisk", "SKIF"], ["krok", "OKRK"], ["gris", "IRSG"], ["stol", "TSLO"]]), "FISK, KROK, GRIS, STOL")
   ] },
   { navn: "Tre lyder", ferd: ["l0-les3", "s0-ord3"], antall: 0, km: "KM14146", inn: [
     { les: "Una leser", av: "Historien om katten, del 27", f: unalapp(), tekst: "Una ligger på gulvet sammen med katten. Hun ser på de tre små bokstavene. Ingen har bedt henne om det.\n\n«Hhh,» hvisker hun. «Hhhuuu. Hhhuuusss.»\n\nHun blir helt stille. Så sier hun det en gang til, høyere.\n\n«Hus. Det står **hus**. Jeg leste det!»\n\n«Men det visste vi jo,» sier Leo.\n\n«Ja,» sier Una. «Men nå var det *jeg* som leste det.»" },

@@ -70,7 +70,7 @@
 .p-rekke.liste li,.p-rekke.rad li{align-items:center}
 .p-tab{border-collapse:collapse;margin:.3em 0;width:100%}.p-tab td{vertical-align:middle;padding:.3em .5em .3em 0;width:44%}.p-tab .p-mell{width:12%}.p-tab b{color:var(--fs);font-family:var(--bhode);margin-right:.3em}
 .p-kurv{table-layout:fixed;width:calc(100% - 2px)}.p-kurv th{font-family:var(--bhode);font-size:.92em;border:1.3px solid var(--strek);background:var(--fl);padding:.35em .5em;text-align:left}.p-kurv td{border:1.3px solid var(--strek);height:2.5em;width:auto}
-.p-bank{display:flex;flex-wrap:wrap;gap:.4em}.p-bank span{border:1.3px solid var(--strek);border-radius:4px;padding:.05em .55em}
+.p-bank{display:flex;flex-wrap:wrap;gap:.4em}.p-bank>span{border:1.3px solid var(--strek);border-radius:4px;padding:.05em .55em}
 .p-fyll{line-height:2.05}.p-fyll small{color:var(--svak)}.p-merk{line-height:1.8}
 .p-rett{border-left:none;font-style:italic}.p-sjekk{list-style:none;padding:0!important;font-size:.9em}.mono{font-family:ui-monospace,"DejaVu Sans Mono",monospace;font-size:.88em}
 .p-sym{font-size:1.45em;line-height:1.1;vertical-align:-.12em}.p-sym+span{margin-left:.35em}.lek .p-sym{font-size:1.7em}
@@ -112,7 +112,7 @@
   .b-spalter{columns:2;column-gap:9mm}.b-spalter .bred{column-span:all}.b-spalter>.b-grad{margin:0}.b-spalter h5{margin-top:.7em}.b-samle{break-inside:avoid}.b-samle h5{margin-bottom:.45em}
   .b-fasitl{columns:2;column-gap:8mm}.ren .b-fasitl{columns:3;column-gap:6mm}.b-fasitkap h3{margin-top:1.4em!important;break-after:avoid}.b-fasitkap:first-child h3{margin-top:0!important}.b-fasitkap h5{break-after:avoid}
   .bok .b-ord{columns:2;column-gap:9mm}
-  .b-innhold{font-size:.98em}.toff .b-innhold,.ren .b-innhold{columns:2;column-gap:10mm}.b-maalt a{text-decoration:none}
+  .b-innhold{font-size:.98em}.lek .b-innhold{font-size:.84em;line-height:1.32}.lek .b-innhold a{padding:.07em 0}.lek .b-ik{margin-bottom:.6em}.toff .b-innhold,.ren .b-innhold{columns:2;column-gap:10mm}.b-maalt a{text-decoration:none}.lek .b-maalt{font-size:10pt!important;line-height:1.35}
   .bok a{color:inherit}.bok .p-fig .fig{max-height:88mm}.bok .b-fig .fig{max-height:100mm}.lek .b-fig .fig{max-height:115mm}
 }
 @media print{

@@ -33,7 +33,7 @@ Object.assign(U, {
   rektor: { hud: "#a8744a", haar: "#1d1614", fris: "kort", skjegg: true, briller: "#2b2b3a", genser: "#3f6f9f", bukse: "#3a3f55", sko: "#1f1f2b", ...VO },
   ordf: { hud: "#f0c9a4", haar: "#6b4327", fris: "luggbob", genser: "#8a3a5a", bukse: "#2f3b57", sko: "#1f1f2b", ...VO },
   marit: { hud: "#f0c4a0", haar: "#c9782f", fris: "hale", genser: "#4c7f6a", bukse: "#4a4238", sko: "#3a2a22", ...VO },
-  mfetter: { hud: "#f3cfae", haar: "#e0b45a", fris: "kroll", genser: "#4caf50", bukse: "#444a5c", sko: "#3a2a22" }, mkusine: { hud: "#e2b48c", haar: "#4a2c1c", fris: "fletter", genser: "#ff8fb3", bukse: "#444a5c", sko: "#3a2a22" }, mmormor: { hud: "#f3cfae", haar: "#e8e0d0", fris: "bob", genser: "#8a6fc0", bukse: "#444a5c", sko: "#3a2a22", ...VO },
+  lfar7: { hud: "#8a5a3a", haar: "#241812", fris: "kroll", genser: "#4aa3a0", bukse: "#3f5a8c", sko: "#e8e4da" }, mfetter: { hud: "#f3cfae", haar: "#e0b45a", fris: "kroll", genser: "#4caf50", bukse: "#444a5c", sko: "#3a2a22" }, mkusine: { hud: "#e2b48c", haar: "#4a2c1c", fris: "fletter", genser: "#ff8fb3", bukse: "#444a5c", sko: "#3a2a22" }, mmormor: { hud: "#f3cfae", haar: "#e8e0d0", fris: "bob", genser: "#8a6fc0", bukse: "#444a5c", sko: "#3a2a22", ...VO },
   mor46: { hud: "#f0c9a8", haar: "#8a5a34", fris: "knute", genser: "#7f8fa8", bukse: "#6b6a78", sko: "#3a2a22", skaut: "#c9665a", ...VO }, far46: { hud: "#e8bd98", haar: "#5b3b24", fris: "kort", genser: "#6b5a48", bukse: "#4a4238", sko: "#2b2320", ...VO },
   gutt46: { hud: "#f0bfa0", haar: "#c9a26a", fris: "kort", genser: "#6b7f5a", bukse: "#5a4a3c", sko: "#3a2a22" }, jente46: { hud: "#f2d2b8", haar: "#5a3a26", fris: "bob", genser: "#8f7fae", bukse: "#6b5a4a", sko: "#3a2a22" }
 });

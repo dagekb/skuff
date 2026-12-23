@@ -1,0 +1,129 @@
+/* Matte 3, kapittel 2: pluss og minus. Tegnesakene kommer fra hent() i matte-3.js. Se toppen av den filen. */
+BOKER["matte-3"].mer = [...(BOKER["matte-3"].mer || []), () => { const { S, R, P, C, G, TX, EM, ark, fig, person, selma, esko, blokka, filmrute, byen, teller, bildene, regn, hopp, linja, kort, metoder, sier, lapp, terning, rute, koble, stripe, kryss, oppst, trinnvis, pyramide, mynter, varer, tabell, ramme, under, inni, O, Sk } = BOKER["matte-3"].hent(); 
+const BUTIKK = [["🧴", 48, "lim"], ["🧵", 27, "tråd"], ["✂️", 39, "saks"], ["🎨", 85, "maling"], ["🔦", 129, "lommelykt"], ["📦", 64, "papp"]];
+return [
+{ navn: "Pluss og minus", f: filmrute(byen(390, { lys: () => false }) + `<path d="M405 330L900 210V470L405 356Z" fill="#fff3b0" opacity=".5"/>` + G(330, 450, 1.35, esko({ munn: "o", se: 1.4, v: [-58, -40], h: [48, -78] })) + G(405, 344, 1, R(-16, -10, 34, 20, "#ff9a1f", 4) + R(16, -14, 12, 28, "#ffd23f", 3)), "Esko går i den mørke byen med lommelykt"), laer: ["å regne pluss og minus i hodet på flere måter", "å se hvordan pluss og minus henger sammen", "å velge en måte som passer til tallene", "å stille opp store tall under hverandre, og regne med mente og veksling", "å lage og løse regnefortellinger"], inn: [
+  "Scene 2: Esko går ut i den mørke byen for å lete etter tannhjulet. Men vent. Det er *helt* mørkt i filmen. Ingen ser noe som helst!\n\n«Esko trenger en lommelykt,» sier Omar.\n\nElevrådet har gitt gjengen **500 kroner** til filmen. De ligger i en kakeboks. Mira har vært i hobbybutikken og skrevet ned prisene.",
+  { f: varer(BUTIKK, { kol: 6, h: 176 }), t: "Prisene i hobbybutikken." },
+  { snakk: "Hva ville dere kjøpt for 500 kroner hvis dere skulle lage film? Kan gjengen kjøpe én av alt? Tenk dere om før dere regner: Er det helt sikkert, kanskje, eller umulig?" }
+], del: [
+  { navn: "Regne i hodet", ferd: ["m3-hoderegning"], antall: 1, inn: [
+    "Lim koster 48 kroner, og tråd koster 27 kroner. Hvor mye blir det til sammen? Alle regner i hodet, og alle får 75. Men ingen har tenkt likt.",
+    { f: metoder([["leo", "Leo", ["40 + 20 = 60", "8 + 7 = 15", "*60 + 15 = 75"]], ["mira", "Mira", ["48 + 2 = 50", "50 + 25 = 75", "*Ferdig!"]], ["omar", "Omar", ["48 + 20 = 68", "68 + 7 = 75", "*Ferdig!"]], ["una", "Una", ["50 + 27 = 77", "2 for mye", "*77 − 2 = 75"]]], { s: 29 }), t: "Fire måter å regne ut 48 + 27 på." },
+    "Alle fire gjør det samme: De bytter vanskelige tall med **lettere tall**. Her er de beste triksene.\n\n### Del opp\n\nDel det ene tallet i tiere og enere. Ta tierne først. 64 + 27 er 64 + 20 + 7.",
+    { f: hopp([[64, 84, "+20"], [84, 91, "+7"]], { maks: 400 }) },
+    "### Fyll opp tieren\n\nRunde tall er lette å regne videre med. Skal du regne 85 + 27, tar du 5 fra 27 og fyller opp til 90. Da er det 22 igjen å legge til.",
+    { f: hopp([[85, 90, "+5"], [90, 112, "+22"]], { maks: 400 }) },
+    "### Ta litt for mye, og rett opp\n\nSaksa koster 39 kroner. Det er nesten 40. Da kan du regne med 40 og rette opp etterpå.",
+    { eks: "Mira har 85 kroner og kjøper saksa til 39 kroner. Hvor mye er igjen?", f: hopp([[85, 45, "−40"], [45, 46, "+1", "#22a559"]], { maks: 420 }), los: ["39 er nesten 40. Ta bort 40: 85 − 40 = 45.", "Nå har vi tatt bort **1 for mye**. Den ene krona skal tilbake.", "45 + 1 = **46**. Mira har 46 kroner igjen."] },
+    { feil: "Selma regner 85 − 39 slik: «85 − 40 = 45. Så retter jeg opp: 45 − 1 = **44**.»", rett: "Selma tok bort 40 i stedet for 39. Det er allerede 1 for **mye**. Da må vi legge 1 **tilbake**. Spør alltid: Tok jeg for mye eller for lite?" },
+    "### Tell opp\n\nLigger tallene nær hverandre, er det lettest å finne **avstanden**. 83 − 78: Fra 78 til 80 er det 2. Fra 80 til 83 er det 3. Avstanden er 5. Dette virker også når du skal gi igjen penger.",
+    { eks: "Omar kjøper lommelykta til 129 kroner og betaler med en femhundrelapp. Hvor mye skal Omar ha igjen?", f: hopp([[129, 130, "+1"], [130, 200, "+70"], [200, 500, "+300"]]), los: ["Tell opp fra 129 til 500.", "129 + 1 = 130. Så 70 til 200. Så 300 til 500.", "1 + 70 + 300 = **371**. Omar skal ha 371 kroner igjen."] },
+    "### Hele tiere og hundrere\n\n340 + 200 er like lett som 34 + 20. Tenk på det som 34 **tiere** pluss 20 **tiere**. Det blir 54 tiere, altså 540.",
+    { gjor: "Bruk en kortstokk uten 10, knekt, dame og konge. Esset er 1.\n\n1. Alle får fire kort.\n2. Lag to tall med to siffer av kortene dine.\n3. Regn ut summen i hodet, og si høyt hvordan du tenkte.\n4. Den som er nærmest **100**, får et poeng. Det er lov å komme over.\n\nMed 2, 5, 7 og 4 kan du for eksempel lage 52 + 47 = 99.", navn: "Spill: Nærmest hundre", f: kort(["5", "2", "4", "7"], { h: 120, b: 90, s: 56, maks: 260 }) }
+  ], oppg: [
+    O(1, "Regn i hodet.", regn(["35 + 20 = _", "90 − 40 = _", "62 + 30 = _", "78 − 50 = _", "46 + 4 = _", "30 − 6 = _"], { kol: 3, s: 38 }), "55, 50, 92, 28, 50 og 24"),
+    O(2, "Fyll opp tieren først. Fyll inn det som mangler.", under([hopp([[47, 50, "_"], [50, 55, "+5"]], { skjul: [55] }), hopp([[88, 90, "_"], [90, 104, "+14"]], { skjul: [104] })]), "47 + 8: +3, så 55. 88 + 16: +2, så 104."),
+    O(3, "Regn på den måten du liker best.", regn(["68 + 27 = _", "91 − 38 = _", "250 + 300 = __", "420 − 50 = __", "199 + 6 = __", "304 − 8 = __"]), "95, 53, 550, 370, 205 og 296"),
+    O(4, "Du har 200 kroner og kjøper lim, tråd og maling. Bruk prisene fra hobbybutikken først i kapitlet. Hvor mye har du igjen?", "", "40 kroner. 48 + 27 + 85 = 160, og 200 − 160 = 40.", { linjer: 2 }),
+    O(5, "Leo kjøper tre forskjellige ting i hobbybutikken og betaler 151 kroner. Hva kan Leo ha kjøpt? Det finnes to svar.", "", "Lim, saks og papp (48 + 39 + 64), eller tråd, saks og maling (27 + 39 + 85).", { linjer: 3 })
+  ] },
+  { navn: "Pluss og minus hører sammen", ferd: ["m3-pluss-minus-familie"], antall: 1, km: "KM13244", inn: [
+    "Av de 138 bildene viser 60 at Esko sover. 78 viser at lysene går ut. Vi kan tegne det som en **stolpe**. Hele er øverst, og delene er under.",
+    { f: stripe("138", ["60", "78"], { v: [60, 78], maks: 400 }) },
+    "Se på stolpen. Hvor mange regnestykker kan du lage med de tre tallene? Det blir fire!",
+    { tab: [["Sett delene sammen", "Ta bort en del"], ["60 + 78 = 138", "138 − 60 = 78"], ["78 + 60 = 138", "138 − 78 = 60"]], t: "En familie med fire regnestykker." },
+    "Pluss og minus er **motsatte**. Pluss setter sammen, og minus tar fra hverandre. Kan du ett av de fire, kan du alle.\n\n### Når et tall mangler\n\nI noen regnestykker er det ukjente tallet midt inni. Da er spørsmålet alltid: Er det **en del** som mangler, eller er det **hele**?",
+    { eks: "Hvilket tall mangler? ___ + 45 = 82", f: stripe("82", ["_", "45"], { v: [37, 45], maks: 380 }), los: ["82 er det hele. 45 er den ene delen. Den **andre delen** mangler.", "Ta bort delen vi vet: 82 − 45 = 37.", "Sjekk: 37 + 45 = 82. Tallet er **37**."] },
+    { eks: "Hvilket tall mangler? ___ − 27 = 36", f: stripe("_", ["27", "36"], { v: [27, 36], maks: 380 }), los: ["Vi hadde noe, tok bort 27 og har 36 igjen. **Hele** mangler!", "Sett delene sammen: 27 + 36 = 63.", "Sjekk: 63 − 27 = 36. Tallet er **63**."] },
+    { feil: "Mange ser minustegnet i ___ − 27 = 36 og regner 36 − 27 = **9**.", rett: "Kan 9 være riktig? 9 − 27 går ikke. Vi startet med **mer** enn 36, for vi tok bort noe. Tegn stolpen, så ser du at det er det hele som mangler." },
+    { regel: "- Mangler **hele**, bruker du pluss.\n- Mangler **en del**, bruker du minus.\n\nSjekk et minusstykke med pluss: 500 − 129 = 371, fordi 371 + 129 = 500.", navn: "Hele og del" },
+    { tenk: "I 74 − ___ = 28 står det ukjente tallet etter minustegnet. Er det hele eller en del? Hva blir svaret?", svar: "En del. 74 er det hele, og 28 er den andre delen. 74 − 28 = 46. Sjekk: 74 − 46 = 28." },
+    { gjor: "Klipp ut trekanter av papp. Skriv hele i det øverste hjørnet og de to delene i hjørnene nede. For eksempel 14, 6 og 8.\n\nHold tommelen over ett hjørne. Den andre skal si hvilket tall som er gjemt, og hvilket regnestykke som passer. Lag også noen med store tall, som 100, 35 og 65.", navn: "Trekantkort", f: ark(360, 300, P("M180 16L340 282H20Z", "#ffe9b0", 4) + TX(180, 108, "14", { s: 54, f: "#4c3fc4" }) + TX(86, 262, "6", { s: 50 }) + TX(276, 262, "8", { s: 50 }), "Trekantkort med 14, 6 og 8", 190) }
+  ], oppg: [
+    O(1, "Skriv de fire regnestykkene som passer til stolpen.", stripe("90", ["35", "55"], { v: [35, 55] }), "35 + 55 = 90, 55 + 35 = 90, 90 − 35 = 55 og 90 − 55 = 35", { linjer: 2 }),
+    O(2, "Hvilket tall mangler?", regn(["46 + _ = 80", "_ + 19 = 50", "72 − _ = 30", "_ − 15 = 25"]), "34, 31, 42 og 40"),
+    O(3, "Du vet at 125 + 75 = 200. Hva er da\n\na) 200 − 75?\nb) 200 − 125?\nc) 126 + 75?\nd) 201 − 75?", "", "a) 125 b) 75 c) 201 d) 126"),
+    O(3, "To og to tall ved siden av hverandre blir til sammen tallet over. Fyll ut pyramidene.", ark(1000, 250, G(10, 5, 1, inni(pyramide([["_"], ["45", "55"], ["20", "_", "_"]]))) + G(560, 5, 1, inni(pyramide([["200"], ["_", "80"], ["_", "50", "_"]]))), "To tallpyramider"), "Den første: øverst 100, nederst 25 og 30. Den andre: 120 i midten, nederst 70 og 30."),
+    O(4, "Una tenker på et tall. Una legger til 60 og trekker så fra 25. Da er svaret 100. Hvilket tall tenkte Una på? Tips: Gå baklengs.", "", "65. Baklengs: 100 + 25 = 125, og 125 − 60 = 65.", { linjer: 2 }),
+    O(5, "Selma tenker på to tall. Legger du dem sammen, får du 100. Trekker du det minste fra det største, får du 10. Hvilke tall er det? Hvordan fant du dem?", "", "55 og 45. 100 er 50 + 50. Flytt 5 fra det ene til det andre, så blir forskjellen 10.", { linjer: 2 })
+  ] },
+  { navn: "Velg en lur måte", ferd: ["m3-lur-maate"], antall: 1, km: "KM13243", inn: [
+    "«198 + 47,» leser Leo og begynner å stille opp tallene. «245,» sier Una før Leo har funnet blyanten.\n\n«Hvordan klarte du det så fort?»\n\n«Jeg så på tallene *før* jeg begynte å regne. 198 er jo nesten 200.»\n\nDet er hele hemmeligheten. Bruk to sekunder på å **se på tallene**. Så velger du en måte som passer.",
+    "### Flytt litt over\n\nI et plusstykke kan du flytte noe fra det ene tallet til det andre. Summen blir den samme, for ingenting blir borte. 48 + 26: Flytt 2 fra 26 til 48.",
+    { f: ark(1000, 200, [["48", "26", 48, 26], ["50", "24", 50, 24]].map(([a, b, x, y], i) => R(60, 8 + i * 102, x * 11.6, 80, "#ffd98a", 8) + TX(60 + x * 5.8, 62 + i * 102, a, { s: 44 }) + R(60 + x * 11.6, 8 + i * 102, y * 11.6, 80, "#bfe0f7", 8) + TX(60 + (x + y / 2) * 11.6, 62 + i * 102, b, { s: 44 })).join("") + P("M618 92V108", "none", 4), "To stolper som er like lange: 48 og 26, 50 og 24", 440), t: "Begge stolpene er like lange. 48 + 26 = 50 + 24 = 74." },
+    "### Skyv begge tallene\n\nI et minusstykke er det **avstanden** mellom tallene som teller. Skyver du begge like langt samme vei, er avstanden den samme. 63 − 29 blir til 64 − 30.",
+    { f: under([hopp([[29, 63, "34"]], { ekstra: [20, 70], topp: 100 }), hopp([[30, 64, "34"]], { ekstra: [20, 70], topp: 100 })]), t: "Avstanden er 34 begge gangene." },
+    { feil: "Selma har lært å flytte og regner 63 − 29 som 62 − 30 = **32**.", rett: "I pluss flytter vi fra det ene til det andre. I minus skyver vi begge **samme vei**. Fra 29 til 63 er det 34. Fra 30 til 62 er det bare 32, for de har kommet nærmere hverandre." },
+    "### Finn vennene først\n\nNår du legger sammen flere tall, velger du rekkefølgen selv. Se etter tall som passer sammen til 10 eller 100.",
+    { eks: "36 + 57 + 64", los: ["36 og 64 er venner. 6 + 4 er 10, og 30 + 60 er 90. Det blir 100.", "100 + 57 = **157**. Så slipper vi å tenke på 93 + 64."] },
+    { eks: "500 − 129. Kan vi gjøre det lettere?", los: ["Skyv begge tallene 1 ned: 499 − 128. Avstanden er den samme.", "Nå kan vi trekke fra plass for plass: 4 − 1 = 3, 9 − 2 = 7, 9 − 8 = 1.", "Svaret er **371**. Det var det samme som Omar fikk da vi talte opp."] },
+    { tab: [["Ser det slik ut?", "Prøv dette"], ["198 + 47: ett tall er nesten rundt", "flytt litt over: 200 + 45"], ["63 − 29: du skal ta bort et nesten-tall", "skyv begge: 64 − 30"], ["402 − 397: tallene er nesten like", "tell opp: 3 + 2"], ["36 + 57 + 64: flere tall", "finn vennene først"], ["247 + 185: ingenting passer", "still opp (neste delkapittel)"]], t: "Se på tallene først. Velg måte etterpå." },
+    { gjor: "Skriv ti regnestykker på hver sin lapp, for eksempel 99 + 36, 71 − 69, 25 + 48 + 75 og 83 − 39. Ikke regn dem ut!\n\nLegg lappene i bunker: *flytt*, *skyv*, *tell opp* og *venner*. Hvorfor la du dem der? Regn dem ut til slutt.", navn: "Sorter før du regner" }
+  ], oppg: [
+    O(1, "Sett strek mellom de som er like mye.", koble([["19 + 17", "20 + 16"], ["38 + 25", "40 + 23"], ["99 + 46", "100 + 45"], ["57 + 8", "60 + 5"]], [2, 0, 3, 1]), "19 + 17 og 20 + 16; 38 + 25 og 40 + 23; 99 + 46 og 100 + 45; 57 + 8 og 60 + 5"),
+    O(2, "Finn vennene først.", regn(["7 + 15 + 3 = _", "40 + 28 + 60 = __", "25 + 49 + 75 = __", "8 + 6 + 2 + 4 = _"]), "25, 128, 149 og 20"),
+    O(3, "Skyv begge tallene, og regn ut.", regn(["52 − 18 = 54 − _ = _", "83 − 39 = 84 − _ = _", "71 − 47 = 74 − _ = _", "300 − 99 = 301 − __ = __"], { kol: 1 }), "52 − 18 = 54 − 20 = 34; 83 − 39 = 84 − 40 = 44; 71 − 47 = 74 − 50 = 24; 300 − 99 = 301 − 100 = 201"),
+    O(4, "Regn ut, og skriv hvilken måte du brukte.\n\na) 99 + 99\nb) 1000 − 997\nc) 135 + 80 + 65", "", "a) 198 (for eksempel 100 + 100 − 2) b) 3 (tell opp) c) 280 (135 + 65 = 200 først)", { linjer: 3 }),
+    O(4, "Legg sammen alle tallene fra 1 til 10. Finn venner, så går det fort.", "", "55. 1 + 9, 2 + 8, 3 + 7 og 4 + 6 er fire tiere. Så kommer 10 og 5 til.", { linjer: 1 }),
+    O(5, "100 − 99 + 98 − 97 + 96 − 95 … og slik fortsetter det helt ned til … + 2 − 1.\n\nHva blir svaret? Du trenger ikke regne alt. Se etter en lur måte!", "", "50. Ta to og to tall: 100 − 99 = 1, 98 − 97 = 1, og så videre. Det blir 50 par, og hvert par er 1.", { linjer: 2 })
+  ] },
+  { navn: "Still opp: pluss med mente", ferd: ["m3-oppstilling-pluss"], antall: 1, inn: [
+    "Vinduene i Pappbyen skal glitre. Barna har samlet flaskekorker som de kan lime på. Una har 247 korker i ei kasse, og Omar har 185 i en pose. Hvor mange er det til sammen?\n\nHer er det ikke noe lurt triks. Da er det trygt å **stille opp**: Skriv tallene under hverandre, plass under plass. Så regner vi én plass om gangen.",
+    { f: bildene([[2, 4, 7, "247"], [1, 8, 5, "185"]]) },
+    "### Slik gjør du\n\nBegynn alltid med **enerne**, helt til høyre.",
+    trinnvis(247, "+", 185),
+    "1. **Enerne:** 7 + 5 = 12. Det er 1 tier og 2 enere. Skriv 2 under enerne. Den nye tieren skriver du som et lite ettall over tierne. Det kaller vi **mente**.\n2. **Tierne:** 4 + 8 = 12, og 1 i mente gir 13. Skriv 3 under tierne, og sett 1 i mente over hundrerne.\n3. **Hundrerne:** 2 + 1 = 3, og 1 i mente gir 4.\n\nSvaret er **432**. Det er 432 korker.",
+    { regel: "Blir det ti eller mer på en plass, er det nok til én ny på plassen til venstre. Menten er den nye tieren eller hundreren.", navn: "Hva er mente?" },
+    { feil: "Selma regner 247 + 185 og glemmer mentene. Da blir det **322**.", rett: "Sjekk om svaret *kan* stemme. 247 ≈ 250 og 185 ≈ 200. Det blir omtrent 450. 322 er altfor lite. 432 passer mye bedre." },
+    { eks: "365 + 48. Det ene tallet er kortere. Hvordan stiller vi det opp?", f: oppst([[365, "+", 48, { svar: true }]], { W: 420, maks: 190 }), los: ["**Enere under enere.** 8 skal stå under 5, og 4 skal stå under 6. Det blir tomt under 3.", "5 + 8 = 13. Skriv 3, og sett 1 i mente.", "6 + 4 + 1 = 11. Skriv 1, og sett 1 i mente.", "3 + 1 = 4. Svaret er **413**."] },
+    { tenk: "Hva skjer hvis du skriver 48 helt til venstre, slik at 4 står under 3?", svar: "Da regner du som om 48 var 480. Det blir 845 i stedet for 413. Det er plassen som bestemmer hvor mye sifrene er verdt." },
+    { gjor: "Legg 247 og 185 med penger eller med tall du klipper ut: hundrelapper, tikroninger og enkroninger. Skyv alt sammen. Veksle ti enkroninger i én tikroning. Veksle så ti tikroninger i én hundrelapp.\n\nHvor mange ganger måtte du veksle? Finn mentene i oppstillingen.", navn: "Se menten på ordentlig" }
+  ], oppg: [
+    O(1, "Regn ut. Her blir det ingen mente.", oppst([[234, "+", 152], [403, "+", 96], [520, "+", 348]]), "386, 499 og 868"),
+    O(2, "Regn ut. Husk menten.", oppst([[248, "+", 136], [365, "+", 172], [407, "+", 86]]), "384, 537 og 493"),
+    O(3, "Still opp på ruteark, og regn ut.\n\na) 278 + 354\nb) 589 + 267\nc) 95 + 248\nd) 158 + 74 + 206", "", "a) 632 b) 856 c) 343 d) 438"),
+    O(4, "Noen sifre er blitt klistret over. Hvilke er det?", oppst([["2_7", "+", "185", { sv: "43_" }], ["37_", "+", "_26", { sv: "804" }]], { maks: 420 }), "247 + 185 = 432 og 378 + 426 = 804"),
+    O(4, "Ett av svarene er riktig. Finn det ved å runde av, uten å regne ut.", under([regn(["318 + 279"], { kol: 1 }), kort(["497", "597", "697"], { h: 80, b: 130 })]), "597. 318 ≈ 300 og 279 ≈ 300, og det blir omtrent 600."),
+    O(5, "Bruk sifrene 1, 2, 3, 4, 5 og 6. Hvert siffer skal brukes én gang. Lag to tall med tre sifre, slik at summen blir så nær 500 som mulig.", "", "498 er det nærmeste, for eksempel 142 + 356.", { linjer: 3 }),
+    O(5, "Et tall har to siffer. Snu sifrene, og legg sammen de to tallene, som 14 + 41. For hvilke tall blir summen 121? Finn alle parene.", "", "29 + 92, 38 + 83, 47 + 74 og 56 + 65. Sifrene må være 11 til sammen.", { linjer: 2 })
+  ] },
+  { navn: "Still opp: minus med veksling", ferd: ["m3-oppstilling-minus"], antall: 1, inn: [
+    "Omar teller korkene for hver blokk. I kassa er det 352 korker. Til den høyeste blokka går det 127. Hvor mange er igjen?\n\nSkriv det største tallet øverst, og det du skal ta bort, under. Begynn med enerne her også.",
+    trinnvis(352, "−", 127),
+    "1. **Enerne:** 2 − 7 går ikke. Vi har bare 2 enere, og vi skal ta bort 7. Da **veksler** vi. Ta en av de 5 tierne, og bytt den i 10 enere. Nå er det 4 tiere og 12 enere. 12 − 7 = 5.\n2. **Tierne:** 4 − 2 = 2.\n3. **Hundrerne:** 3 − 1 = 2.\n\nSvaret er **225**. Er tallet blitt mindre når vi veksler? Nei! 5 tiere og 2 enere er 52. 4 tiere og 12 enere er også 52.",
+    { regel: "Er det for lite på en plass, veksler du én fra plassen til venstre. Den blir til **ti** på plassen der du mangler.", navn: "Veksle" },
+    { feil: "Selma skal regne 52 − 27. «2 − 7 går ikke, så jeg tar 7 − 2 i stedet. Svaret er **35**!»", rett: "Vi kan ikke snu sifrene. Det er 7 som skal bort, ikke 2. Veksle: 12 − 7 = 5, og 4 − 2 = 2. Svaret er **25**. Sjekk med pluss: 25 + 27 = 52. Men 35 + 27 = 62." },
+    "### Når det står 0 på plassen\n\nHva gjør vi når plassen til venstre er tom? I 304 − 128 trenger vi flere enere. Men det finnes ingen tier å veksle! Da må vi gå helt til hundreren.",
+    { eks: "304 − 128", f: oppst([[304, "−", 128, { svar: true }]], { W: 420, maks: 190 }), los: ["**Enerne:** 4 − 8 går ikke. Det er 0 tiere, så vi veksler **en hundrer** i 10 tiere. Nå er det 2 hundrere og 10 tiere.", "Så veksler vi **en tier** i 10 enere. Da er det 9 tiere og 14 enere.", "14 − 8 = 6, 9 − 2 = 7 og 2 − 1 = 1.", "Svaret er **176**. Sjekk: 176 + 128 = 304."] },
+    { tenk: "Leo stiller opp 304 − 298. Mira sier at det går mye fortere på en annen måte. Hva mener Mira?", svar: "Tallene er nesten like. Tell opp: Fra 298 til 300 er det 2, og fra 300 til 304 er det 4. Svaret er 6." },
+    { visste: "Velg tre sifre som ikke er like alle tre, for eksempel 7, 3 og 1. Lag det største og det minste tallet, og trekk fra: 731 − 137 = 594. Gjør det samme med sifrene i svaret: 954 − 459 = 495. Gjør det en gang til, og du får 495 igjen!\n\nSlik ender det hver gang, uansett hvilke sifre du begynner med. Blir svaret 99, skriver du 099. En indisk lærer som het Kaprekar, oppdaget slike tall.", navn: "Tallet du ikke slipper unna" }
+  ], oppg: [
+    O(1, "Regn ut. Her trenger du ikke veksle.", oppst([[586, "−", 243], [679, "−", 57], [848, "−", 608]]), "343, 622 og 240"),
+    O(2, "Regn ut. Her må du veksle én gang.", oppst([[462, "−", 137], [581, "−", 246], [390, "−", 58]]), "325, 335 og 332"),
+    O(3, "Still opp på ruteark, og regn ut. Sjekk svarene med pluss.\n\na) 634 − 276\nb) 805 − 347\nc) 700 − 256\nd) 421 − 85", "", "a) 358 b) 458 c) 444 d) 336"),
+    O(4, "Selma har regnet 403 − 158 = 355.\n\na) Hva har Selma gjort feil?\nb) Hva er det riktige svaret?", "", "a) Selma snudde sifrene der det ikke gikk: 5 − 0 og 8 − 3. b) 245", { linjer: 2 }),
+    O(5, "Hvilke sifre mangler?", oppst([["5_2", "−", "_78", { sv: "25_" }], ["_0_", "−", "264", { sv: "439" }]], { maks: 420 }), "532 − 278 = 254 og 703 − 264 = 439"),
+    O(5, "Velg tre sifre, og prøv trikset i «Tallet du ikke slipper unna». Hvor mange minusstykker trenger du før du kommer til 495?", "", "Det kommer an på sifrene. Du trenger aldri mer enn 6.", { linjer: 5 })
+  ] },
+  { navn: "Lag regnefortellinger", ferd: ["m3-lag-problem"], antall: 1, km: "KM13243", inn: [
+    "En regnefortelling er et regnestykke som har fått en **historie**. Det vanskeligste er sjelden å regne. Det er å skjønne *hva som skjer*.",
+    { tab: [["Hva skjer?", "Eksempel", "Regnestykke"], ["Noe kommer til", "Barna har 138 bilder og tar 97 nye. Hvor mange er det nå?", "138 + 97"], ["Noe blir borte", "Omar har 352 korker og bruker 127. Hvor mange er igjen?", "352 − 127"], ["Vi sammenligner", "Una har 247 korker. Omar har 185. Hvor mange flere har Una?", "247 − 185"]], t: "Tre slags fortellinger." },
+    "Se på den siste. Der står det **flere**, men vi legger ikke sammen. Vi leter etter forskjellen. Derfor kan du ikke bare se etter ett ord. Du må tenke på hele historien.",
+    { eks: "Omar har 125 korker. Det er 48 **færre** enn Una har. Hvor mange har Una?", f: ark(1000, 180, TX(20, 58, "Omar", { s: 36, a: "start" }) + R(150, 10, 125 * 4.6, 70, "#cdeccf", 8) + TX(150 + 125 * 2.3, 58, "125", { s: 40 }) + `<rect x="${150 + 125 * 4.6}" y="10" width="${48 * 4.6}" height="70" rx="8" fill="#fff" stroke="${S}" stroke-width="2.6" stroke-dasharray="9 7"/>` + TX(150 + 149 * 4.6, 58, "48", { s: 40, f: "#d8432a" }) + TX(20, 148, "Una", { s: 36, a: "start" }) + R(150, 100, 173 * 4.6, 70, "#e6e0fb", 8) + TX(150 + 173 * 2.3, 148, "?", { s: 44 }), "To stolper: Omar har 125, og Una har 48 mer", 480), los: ["Hvem har mest? Omar har færre enn Una. Da har **Una mest**.", "Una har like mange som Omar, og 48 til: 125 + 48 = 173.", "Kan svaret stemme? 173 er mer enn 125. Ja. Una har **173** korker."] },
+    { feil: "«Det står *færre*, så da er det minus. 125 − 48 = 77.»", rett: "Da ville Una hatt færre enn Omar. Men i fortellingen er det Omar som har færrest. Ordet *færre* betyr ikke alltid minus, og *flere* betyr ikke alltid pluss. Tegn to stolper, så ser du hvem som har mest." },
+    "### Lag din egen\n\nEn god fortelling har tre ting: noen eller noe som det handler om, tallene du trenger, og et **spørsmål**. Uten spørsmålet er det ingenting å regne ut.",
+    { eks: "Lag en regnefortelling som passer til 450 − 285.", los: ["Noe må bli borte, eller to ting må sammenlignes.", "**Historien:** I kulturhuset er det 450 stoler. 285 av dem er tatt.", "**Spørsmålet:** Hvor mange stoler er ledige?", "**Svaret:** 450 − 285 = 165. Det er 165 ledige stoler. Det er mindre enn 450, så det kan stemme."] },
+    { regel: "1. Hva skjer? Tegn det.\n2. Hva spørres det om?\n3. Velg regnestykke, og regn.\n4. Kan svaret stemme?", navn: "Fire trinn" },
+    { snakk: "Sitt i ring. Én begynner på en fortelling: «Det var en gang en selv som hadde 320 fisker.» Neste person forteller hva som skjer. Den tredje lager spørsmålet, og alle regner. Bytt på hvem som begynner." }
+  ], oppg: [
+    O(1, "Skriv + eller − ved siden av hver fortelling. Du trenger ikke regne ut.\n\na) Leo hadde 85 kroner og brukte 39.\nb) Mira tok 60 bilder på mandag og 45 på tirsdag. Hvor mange til sammen?\nc) Una er 132 cm. Omar er 9 cm høyere. Hvor høy er Omar?\nd) Det er 240 plasser og 156 folk. Hvor mange plasser er ledige?", "", "a) − b) + c) + d) −"),
+    O(2, "Se på prisene i hobbybutikken først i kapitlet. Hvor mye **mer** koster lommelykta enn malingen?", "", "44 kroner. 129 − 85 = 44.", { linjer: 1 }),
+    O(3, "Lag en regnefortelling som passer til 230 − 85. Husk spørsmålet, og regn ut svaret.", "", "For eksempel: Selma har 230 fisker og spiser 85. Hvor mange er igjen? Svaret er 145.", { linjer: 4 }),
+    O(3, "**Filmtelleren.** Barna hadde 138 bilder. Scene 2, der Esko går ut i byen, ble 97 nye bilder.\n\na) Hvor mange bilder har de nå?\nb) Hvor mange mangler det til 1000?", teller(0, { tom: true }), "a) 235 bilder. 138 + 100 − 3 = 235. b) 765 bilder. Tell opp: 5 + 60 + 700 = 765."),
+    O(4, "I kulturhuset er det 240 plasser. Det er solgt 156 billetter. Så kommer det en gruppe på 37 til. Hvor mange plasser er ledige etterpå?", "", "47 plasser. 156 + 37 = 193, og 240 − 193 = 47.", { linjer: 2 }),
+    O(5, "Una og Omar har 100 korker til sammen. Una har 16 flere enn Omar. Hvor mange har hver av dem?", "", "Una har 58, og Omar har 42. Ta bort de 16 ekstra: 84. Halvparten er 42. Una har 42 + 16 = 58.", { linjer: 3 }),
+    O(5, "Lag en fortelling der man først må legge sammen og så trekke fra. Svaret skal bli **100**. Gi den til noen, og se om de får 100.", "", "For eksempel: Mira har 80 kroner og får 50. Så kjøper Mira ei bok til 30 kroner. Hvor mye er igjen? 80 + 50 − 30 = 100.", { linjer: 4 })
+  ] }
+], sam: ["Gjør tallene lettere: del opp, fyll opp tieren, ta litt for mye og rett opp, eller tell opp.", "Pluss og minus er motsatte. Mangler hele, bruker du pluss. Mangler en del, bruker du minus.", "I pluss kan du flytte fra det ene tallet til det andre. I minus skyver du begge tallene like langt samme vei.", "Når du stiller opp, står enere under enere og tiere under tiere. Begynn til høyre.", "Blir det ti eller mer på en plass, setter du 1 i mente. Er det for lite, veksler du.", "I en regnefortelling: Hva skjer? Hva spørres det om? Regn. Kan svaret stemme?"] }
+]; }];

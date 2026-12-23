@@ -161,7 +161,7 @@ BOKER["engelsk-2"].mer = [...(BOKER["engelsk-2"].mer || []), () => {
           { f: kort([["barn", "låve, ikke barn", D.barn.b], ["gift", "gave, ikke gift", D.gift.b], ["sky", "himmel, ikke sky", D.sky.b], ["dress", "kjole, ikke dress", D.dress.b], ["rope", "tau, ikke rope", D.rope.b], ["chips", "pommes frites", D.chips.b], ["pen", "penn, ikke pen", D.pen.b], ["fast", "rask, ikke fast", "🚀"]], { kol: 4 }) },
           { eks: "Ruby skriver: {en:I have a gift for you.} Skal Leo bli redd?", los: ["{en:Gift} ser ut som gift, noe farlig.", "Men resten av setningen sier: Jeg har en … til deg.", "Da må det være noe fint. {en:Gift} betyr **gave**!"] },
           { feil: "«{en:Barn}? Det betyr jo barn!»", rett: "{en:Barn} betyr låve. Barn heter {en:child}, og flere barn heter {en:children}. Les hele setningen, så avslører du de falske vennene." },
-          "### Peerie\n\nSøndag ringer Ruby. En liten jente klatrer på fanget hennes. «{en:This is my peerie cousin}», sier Ruby.\n\nUna setter saften i halsen. «{en:Peerie?}»\n\n«{en:It's a Shetland word}», sier Ruby. «{en:It means small.}» Det betyr liten.\n\nUna ser ut av vinduet, mot havna. Men Skipperens plass er tom.",
+          "### Peerie\n\nSøndag ringer Ruby. En liten gutt klatrer på fanget hennes. «{en:This is my peerie cousin}», sier Ruby.\n\nUna setter saften i halsen. «{en:Peerie?}»\n\n«{en:It's a Shetland word}», sier Ruby. «{en:It means small.}» Det betyr liten.\n\nUna ser ut av vinduet, mot havna. Men Skipperens plass er tom.",
           { tenk: "Hvor kan Skipperen ha lært et ord som bare folk på Shetland bruker?", svar: "Kanskje har han vært på Shetland, eller kanskje kjenner han noen derfra. Skriv gjerne ned hva du tror, og se om du får rett senere i boka." }
         ],
         oppg: [

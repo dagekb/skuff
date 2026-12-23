@@ -119,7 +119,7 @@ return [
     O(1, "Velg et av undrekortene. Tegn svaret ditt.", tegn(360, "Jeg tror …"), "Alle svar er lov. Si hvorfor du tenker det du tenker."),
     O(2, "Er alle like mye verdt? Sett kryss.", jaNei([["👶", "En baby"], ["🧓", "En som er gammel"], ["🥇", "En som vinner"], ["🐌", "En som kommer sist"]]), "Ja på alle fire. Ingen er mer verdt enn andre."),
     O(3, "Jonas er **uenig** med Mira. Hvilken måte å si det på er best? Sett ring rundt.", snakkis([["jonas", "Det var dumt sagt!"], ["jonas", "Jeg tenker noe annet,\nfordi …"], ["jonas", "Haha! Tror du det?"]], 262), "Den i midten. Da får Mira vite hvorfor, og de kan snakke videre."),
-    O(4, "Lag tre egne undrekort. Skriv eller tegn på dem.", ark(1000, 280, [0, 1, 2].map(i => `<rect x="${10 + i * 331}" y="8" width="318" height="264" rx="16" fill="#fff" ${st(2.6)} stroke-dasharray="10 7"/>`).join(""), "Tre tomme kort"), "Et godt undrespørsmål kan ikke svares med bare «ja» eller «nei» eller et tall."),
+    O(4, "Lag tre egne undrekort. Skriv eller tegn på dem.", ark(1000, 280, [0, 1, 2].map(i => `<rect x="${10 + i * 331}" y="8" width="318" height="264" rx="16" fill="#fff" ${st(2.6)} stroke-dasharray="10 7"/>`).join(""), "Tre tomme kort"), "Et godt undrespørsmål har mer enn ett mulig svar. Den som svarer, må tenke og si **fordi**."),
     O(5, "Undre deg sammen med to andre. Hvem sa hva? Var det noen som **ombestemte seg**?", "", "For eksempel: «Mira trodde at ingen eier månen. Da sa Omar at alle eier den sammen, og da ombestemte Mira seg.»", { linjer: 2 })
   ] },
   { navn: "Din egen lykt", km: "KM14588 KM14592", inn: [

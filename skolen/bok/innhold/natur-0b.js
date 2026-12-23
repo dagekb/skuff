@@ -30,10 +30,10 @@ const lagK2 = () => {
     inn: [{ les: "En svær katt", tekst: "«Stopp!» roper Selma. «Se! En svær katt med flekker!»\n\n«Det er ei ku», sier Mira.\n\n«MØØØ», sier kua.\n\nSelma dukker ned bak kjølebagen. Bare øynene stikker opp.\n\n«Den er snill», sier Omar. «Den spiser gress. Og melka fra kua blir til ost og yoghurt.»\n\nSelma tenker lenge. «Spiser den gress, og så kommer det MELK?» hvisker Selma. «Det må være det rareste dyret i verden.»" }],
     del: [
       { navn: "Store og små", ferd: ["nf0-dyrunger"], antall: 0, inn: [
-        "På gården bor det både store og små. Mange unger har sitt eget navn. Kua har en **kalv**. Hesten har et **føll**. Sauen har et **lam**, og geita har et **kje**. Hunden har **valper**, og høna har **kyllinger**.\n\nNår en kalv blir født, er den våt og vinglete. Etter en time eller to står den på fire tynne bein. Da leter den etter melka til mora. Lam, føll, valper og kattunger drikker også melk. Kyllinger gjør ikke det. De hakker etter mat selv nesten med en gang.",
+        "På gården bor det både store og små. Mange unger har sitt eget navn. Kua har en **kalv**. Hesten har et **føll**. Sauen har et **lam**, og geita har et **kje**. Hunden har **valper**, og høna har **kyllinger**.\n\nNår en kalv blir født, er den våt og vinglete. Etter en time eller to står den på fire tynne bein. Da leter den etter melka til mora. Lam, føll, valper og kattunger drikker også melk. Kyllinger hakker etter mat selv.",
         { f: familier(), t: "Hvem ligner på hverandre? Hva er ulikt på den store og den lille?" },
         { visste: "Ei grisemor kan få mer enn ti unger på en gang. Da blir det trangt ved melka! Hver grisunge finner sin egen plass, og den bruker den nesten hver gang.", f: ark(220, 170, unge("grisunge")(110, 88, 200, 150), "En grisunge", 220) },
-        { snakk: "Hva het du før du ble født? Hadde du et kallenavn? Se på et bilde av deg selv som baby sammen med en voksen. Hva kan du nå, som du ikke kunne da? Hva kan et føll som er én dag gammelt, som en baby ikke kan?", navn: "Da du var liten" },
+        { snakk: "Hva het du før du ble født? Hadde du et kallenavn? Se på et bilde av deg selv som baby sammen med en voksen. Hva kan du nå, som du ikke kunne da?", navn: "Da du var liten" },
         { f: gaarden(), t: "Let i bildet! Finn alle ungene. Tre kattunger har gjemt seg. Finner du dem?" }
       ], oppg: [
         { grad: 1, sp: "Hvem er ungen til kua? Sett ring rundt.", f: kort([unge("lam"), unge("kalv"), unge("foll"), d("kylling")], { h: 200 }), svar: "kalven" },
