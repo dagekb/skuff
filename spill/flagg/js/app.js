@@ -109,3 +109,16 @@ document.addEventListener("input", e => { if (e.target.id !== "skriv") return; c
 document.addEventListener("keydown", e => { if (e.target.matches("input") || e.ctrlKey || e.metaKey || $("landdlg").open || !$("s-spill").classList.contains("on")) return; const r = runde, x = r && r.valg && !r.svart && r.valg[+e.key - 1]; if (x && !r.feil.includes(x) && !r.fjernet.includes(x)) svar(x); });
 window.SYNK_NYTT = () => { lesAlt(); if (!runde && $("s-oppsett").classList.contains("on")) forside(); };
 forside(); setTimeout(hentKart, 800);
+
+/* ---------- Flere spillere ----------  Rommene, poengene og tegningen er i /spill/rom.js. Der skriver man aldri navnet selv, så Flaggmester er ikke med. */
+ROM.start({
+  spill: "flagg", navn: "Flagg", ett: "Flagg", noe: "flagg",
+  nivaaer: NIVAAER.filter(n => !n.skriv).map(n => ({ id: n.id, navn: n.navn, ikon: n.ikon, antall: pulje(n).length })),
+  // Flagg som ikke har vært med i rommet før, kommer først
+  lag: (id, antall, brukt) => { hentKart(); const n = NIVAAER.find(x => x.id === id), p = bland(pulje(n)); return bland(p.filter(k => !brukt.has(k)).concat(p.filter(k => brukt.has(k))).slice(0, antall)).map(k => { const v = lagValg(k, n); return [k, v, v.indexOf(k)]; }); },
+  sporsmal: () => "Hvilket land er det?", bilde: s => flaggimg(s[0], "Flagget dere skal gjette", "inn"), hent: k => { new Image().src = bilde(k); hentKart(); },
+  svar: k => LAND[k][0], fasit: s => "Det er " + LAND[s[0]][0], etter: s => omLandet(s[0]), rad: s => flaggimg(s[0], "") + `<span>${esc(LAND[s[0]][0])}</span>`,
+  les: s => "Hvilket land har dette flagget? " + s[1].map(k => LAND[k][0]).join(", ").replace(/, ([^,]*)$/, " eller $1") + "?", si,
+  tell: (k, ok) => { S[ok ? "ok" : "feil"][k] = (S[ok ? "ok" : "feil"][k] || 0) + 1; lagre(); if (ok) mynter(); },
+  hjem: forside
+});

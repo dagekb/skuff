@@ -1,35 +1,8 @@
-/* Flagg: bygger på /spill/felles.css */
-main{max-width:640px}.hero{margin:4px 0 16px}
-h2.del{font-size:24px;margin-top:6px}
-.nivaaer{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
-.nivaa{display:flex;gap:12px;align-items:center;text-align:left;background:var(--card);border:3px solid var(--line);border-radius:20px;padding:10px 12px;box-shadow:0 5px 0 var(--line);transition:transform .08s}
-.nivaa:active{transform:translateY(4px);box-shadow:0 1px 0 var(--line)}
-.nivaa .e{flex:none;width:52px;height:52px;border-radius:16px;border:3px solid var(--line);background:var(--bg);display:grid;place-items:center;font-size:28px}
-.nivaa .t{display:flex;flex-direction:column;flex:1}.nivaa b{font-size:20px;line-height:1.15}.nivaa .t>span:not(.stj){font-size:14.500px;color:var(--soft);line-height:1.3}
-#deler{grid-template-columns:repeat(2,minmax(0,1fr))}#deler .nivaa{padding:8px 10px;gap:9px}#deler .e{width:42px;height:42px;font-size:23px;border-radius:13px}#deler b{font-size:17px}
-.stj{display:inline-flex;gap:2px;font-size:18px;line-height:1.2}.stj i{font-style:normal;color:color-mix(in srgb,var(--line) 22%,transparent)}.stj i.paa{color:#f5a800}
-.bokk{display:flex;flex-direction:column;gap:6px;text-align:left;width:100%;background:var(--card);border:3px solid var(--line);border-radius:20px;padding:12px 14px;box-shadow:0 5px 0 var(--line)}.bokk b{font-size:20px}.bokk span.l{height:12px;border:2px solid var(--line);border-radius:99px;overflow:hidden;display:block}.bokk span.l i{display:block;height:100%;background:var(--green)}
-#s-spill{gap:12px}
-.spilltopp{display:flex;align-items:center;gap:10px}.spilltopp .chip{flex:none}
-.prikker{flex:1;display:flex;gap:4px;justify-content:center}.prikker i{flex:1;max-width:26px;height:12px;border-radius:99px;border:2px solid var(--line);background:transparent}.prikker .ok{background:var(--green)}.prikker .bom{background:var(--red)}.prikker .naa{background:#ffd23f}
-.poeng{font-weight:800;font-size:22px;flex:none;min-width:3ch;text-align:right}
-.brett{display:grid;gap:12px}
-.flaggboks{display:grid;place-items:center;padding:14px;background:var(--card);border:3px solid var(--line);border-radius:24px;box-shadow:0 5px 0 var(--line)}
+/* Flagg: bygger på /spill/felles.css og /spill/quiz.css */
 .flagg{display:block;width:100%;height:auto;aspect-ratio:4/3;border-radius:6px;box-shadow:0 0 0 1px #0003,0 3px 10px #0003}.flagg.fri{box-shadow:none}
-.flaggboks .flagg{width:min(100%,38dvh,340px)}.flaggboks .inn{animation:flagginn .35s ease-out}@keyframes flagginn{from{transform:scale(.86) rotate(-2deg);opacity:0}}
-.rist{animation:rist .35s}@keyframes rist{25%{transform:translateX(-7px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}
-.spm{display:flex;align-items:center;justify-content:space-between;gap:8px}.spm h2{font-size:22px}
-.svarfelt{display:flex;flex-direction:column;gap:12px}
-#valg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#valg form,#valg .chips,#valg p{grid-column:1/-1}#valg form{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:9px}#valg form .felt{font-size:19px;font-weight:700;border-width:3px;background:var(--card);border-radius:16px;padding:6px 14px}#valg form .big{min-height:54px;font-size:20px}
-.valg{min-height:56px;padding:6px 10px;border:3px solid var(--line);border-radius:16px;background:var(--card);font-weight:800;font-size:18px;line-height:1.15;box-shadow:0 4px 0 var(--line);overflow-wrap:break-word;hyphens:auto}.valg small{display:none}
-.valg:nth-child(odd):last-child{grid-column:1/-1}.valg:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}.valg:disabled{cursor:default}.valg.riktig{background:var(--green);color:#10281a}.valg.feil{background:var(--red);color:#fff;text-decoration:line-through}.valg[data-fjernet]{opacity:.22}
-.hint{display:grid;gap:8px}.hint .chips{gap:7px}.hint .chip{font-size:15.500px;padding:3px 12px;background:var(--card);border-width:2.500px}.hint .chip[aria-pressed=true]{background:var(--teal);opacity:.75}.hint p{margin:0;font-weight:700}#hinttekst{display:grid;gap:6px}#hinttekst:empty{display:none}
+.visboks .flagg{width:min(100%,38dvh,340px)}.visboks .inn{animation:flagginn .35s ease-out}@keyframes flagginn{from{transform:scale(.86) rotate(-2deg);opacity:0}}
 .kart{display:block;width:100%;max-height:260px;border-radius:14px;border:2px solid var(--line);background:#cfe6f7}.kart .hav{fill:#cfe6f7}.kart path{stroke:#6d6653;stroke-width:.8px;vector-effect:non-scaling-stroke}.kart .land{fill:#f6eccb}.kart .rundt{fill:#e3e1da}.kart .her{fill:#ff4f3b}.kart .ring{fill:none;stroke:#ff4f3b;stroke-width:3px;vector-effect:non-scaling-stroke}.kart .prikk{fill:#ff4f3b}
-.svar{display:grid;gap:10px}.rad1{display:flex;align-items:center;justify-content:space-between;gap:10px}.dom{margin:0;font-size:21px;font-weight:800;line-height:1.15}.dom b{color:var(--teal)}.rad1 .big{width:auto;flex:none;min-height:50px;font-size:20px;padding:0 20px}.svar.ok{border-color:var(--green);box-shadow:0 5px 0 var(--green)}.svar.bom{border-color:var(--red);box-shadow:0 5px 0 var(--red)}.fakta{margin:0;line-height:1.4}
-#resultat{text-align:center;display:grid;gap:4px;justify-items:center}#resultat p{margin:0}#resultat .stor small{font-size:20px}.stjstor .stj{font-size:54px}
-.liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
-.mini{background:var(--card);border:3px solid var(--line);border-radius:16px;padding:8px;display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14px;line-height:1.15;text-align:center;overflow-wrap:break-word;hyphens:auto}.mini span{flex:1;display:grid;place-content:center}.mini i{font-style:normal;color:#e09a00}.mini.har{border-color:var(--green)}
 #landdlg .rad1{margin:12px 0 6px}#landdlg h2{font-size:26px}#landdlg .flagg{max-width:300px;margin:0 auto}#landdlg .kart{margin-top:10px}#landdlg .big{margin-top:14px;min-height:50px;font-size:19px}
-@media (min-width:600px){.nivaaer{grid-template-columns:repeat(2,minmax(0,1fr))}#deler{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (min-width:900px){main:has(#s-spill.on){max-width:1040px}.brett{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}.flaggboks .flagg{width:min(100%,56dvh,440px)}.valg small{display:inline;margin-right:8px;color:var(--soft);font-size:14px}.valg.riktig small,.valg.feil small{color:inherit}}
-@media (max-height:700px) and (max-width:599px){.flaggboks{padding:9px}.flaggboks .flagg{width:min(100%,30dvh)}.valg{min-height:48px;font-size:16.500px}}
+.vist .visboks .flagg{width:min(100%,24dvh,210px)}#s-duell.vist .visboks{min-height:0;padding:10px}.etter .fakta{margin-bottom:10px}.gjennom .flagg{width:60px;flex:none;border-radius:4px}
+@media (min-width:900px){.visboks .flagg,.vist .visboks .flagg{width:min(100%,56dvh,440px)}}
+@media (max-height:700px) and (max-width:599px){.visboks .flagg{width:min(100%,30dvh)}}

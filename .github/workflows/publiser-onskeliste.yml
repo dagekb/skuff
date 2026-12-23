@@ -118,6 +118,9 @@ jobs:
           k=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$ADRESSE/kalender.php?k=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa")
           [ "$k" = "404" ] || { echo "::error::kalender.php ga ikke 404 for en ukjent kalenderadresse (HTTP $k)."; exit 1; }
           echo "Kalenderen og morgenbrevet svarer"
+          k=$(curl -s -o rom.json -w '%{http_code}' --max-time 30 "$ADRESSE/spillrom.php")
+          grep -q '"tjeneste":"spillrom"' rom.json && [ "$k" = "200" ] || { echo "::error::spillrom.php svarer ikke som ventet (HTTP $k)."; head -c 400 rom.json; exit 1; }
+          echo "Rommene til spillene svarer (HTTP $k)"
           for sti in _config.php app/lib.php; do
             k=$(curl -s -o svar.txt -w '%{http_code}' --max-time 30 "$ADRESSE/$sti")
             if grep -q 'db_pass\|declare(strict_types' svar.txt; then echo "::error::$sti kan leses utenfra!"; exit 1; fi

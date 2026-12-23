@@ -403,18 +403,35 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 
 
 ## Spill (skuff.no/spill/)
-- Spillportal for familien, alt på én mobil. `spill/index.html` er portalen med kort til hvert spill.
+- Spillportal for familien, alt på én mobil (Flagg og Mattestykker også på hver sin enhet). `spill/index.html` er portalen med kort til hvert spill.
 - Spillene: `imposter/`, `hva-er-jeg/`, `pantomime/`, `sannhet-eller-utfordring/`, `stopp-dans/`, `mest-sannsynlig/`,
-  `reaksjon/`, `skattejakt/`, `kjenner-du-meg/` (210 samtalekort for familien), `puslespill/` og `flagg/`. Legges et spill til, må det også inn i portalen.
+  `reaksjon/`, `skattejakt/`, `kjenner-du-meg/` (210 samtalekort for familien), `puslespill/`, `flagg/` og `matte/`.
+  Legges et spill til, må det også inn i portalen.
 - Felles filer: `spill/felles.css` (farger, knapper, kort; hvert spill setter `--bg` og `--aksent`), `spill/felles.js`
   (`$`, `esc`, `les`/`skriv` for localStorage, `bland`, `trekk`, `vis()` for skjermer, lyd med `PIP`, `konfetti()`,
   `vaaken()` som holder skjermen på, dialoger og `spillerliste()`) og `spill/ord.js` (1000 ord i 34 kategorier,
   `ORD_RAW` som «Ord|hint|emoji|nivå», `ORD` og `ORD_KAT`). Et ord står bare i én kategori.
 - Imposter har egen CSS, men bruker `ord.js`. `/imposter/` sender videre til `/spill/imposter/`.
-- Alt lagres bare i nettleseren (nøkler som `imp-set`, `hva-set`, `panto-lag`, `skatt-set`).
+- Alt lagres bare i nettleseren (nøkler som `imp-set`, `hva-set`, `panto-lag`, `skatt-set`), unntatt rommene under.
 - Stopp-dans lager musikken selv med Web Audio (ingen lydfiler). Hva er jeg? bruker `deviceorientation`
   (iOS spør om lov ved start), med trykk som reserve.
 - Innholdet skal passe for barn: ingen flaue eller skumle spørsmål og oppdrag, og ingen kjente figurer med opphavsrett.
+
+### Rom: spille mot hverandre på hver sin enhet
+- Eieren ba om det 23. desember 2026, først for Flagg: «litt sånn som kahoot», alene og flere, der man blir med i samme rom med en kode, og «når alle har svart, så
+  ser man hva som er riktig, og hvem som har valgt hva». Samme dag kom Mattestykker «med samme opplegg».
+- `spill/rom.js` (`ROM.start({...})`) lager fanene «Alene» og «Flere spillere» og alle skjermene til rommet (rom, oppgave med svar, sluttavle). Spillet gir bare
+  oppgavene, bildet, svarene og tekstene. `spill/quiz.css` er stilen som Flagg, Mattestykker og rommene deler. Øk `?v=` på begge i alle spillene som bruker dem.
+- `webhotell/onskeliste/spillrom.php` er tjenesten (tabellene `sr_rom`, `sr_spillere` og `sr_svar`, skjemanummer `sr_skjema` i `ol_meta`). Den ligger sammen med
+  ønskelisten fordi databasen er der, og publiseres av samme arbeidsflyt. Enhetene spør omtrent én gang i sekundet, og tjenesten bestemmer fasen, tiden (databasens
+  klokke) og poengene: 50 for riktig svar og opptil 50 til for fart, eller 100 uten tid. Hva de andre valgte, og hva som er riktig, sendes først når alle har svart.
+- Et nytt spill med rom legges inn i `SR_SPILL` med nivåer og et snevert mønster for oppgaver og svar, så rommene ikke kan brukes til å sende annet. Nye figurer i
+  `FIGURER` i `rom.js` må telles med i `SR_FIGURER`.
+- Koden er fem tall. Høyst 20 spillere. Den som laget rommet, styrer; er vedkommende borte i 20 sekunder, tar en annen over. Det ventes ikke på en som har vært borte
+  i 12 sekunder, og den som laster siden på nytt, kommer inn igjen. Delt lenke: `?rom=<kode>`. En kode til et annet spill sender videre dit.
+- Ingen innlogging. Bare kallenavn, figur og svar lagres. Rommet slettes når alle har gått ut, ellers når det har stått ubrukt i tre timer og noen lager et nytt.
+  Navn og figur huskes på enheten i `spill-meg`. Riktige svar i et rom teller også i flaggboka og gangetabellen.
+- Lokalt bruker siden `http://<vert>:8099/spillrom.php`, med `varsel_opphav` i `_config.php`.
 
 ### Puslespill (skuff.no/spill/puslespill/)
 - Eieren ba om det 22. desember 2026 («med flere nivåer», under Spill): tolv nivåer fra 4 til ca. 500 brikker (`NIVAA` i `js/app.js`), 30 egne
@@ -438,6 +455,18 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - Kartet i hintet leser `/stjernereisen/fag/kart.js` (hentes i bakgrunnen). Endres formatet der, må `kart()` i `js/app.js` følge med.
 - localStorage `skuff-flagg-v1` (`s` stjerner, `r` rekord, `ok`/`feil` per flagg; tall som bare øker, synkes). Mynter med kilden `flagg`: 3 per ny stjerne og 5 for hvert tiende
   nye flagg i flaggboka.
+- «Flere spillere» bruker rommene over. Flaggmester (skrive selv) er bare med når man spiller alene.
+
+### Mattestykker (skuff.no/spill/matte/)
+- Eieren ba om det 23. desember 2026 («et spill for mattestykker også med samme opplegg»): seks nivåer fra pluss og minus til 10 til prosent, brøk, potenser og likninger, og
+  én runde for pluss, minus, gange, deling, tiervenner og dobbelt/halvparten. Ti stykker per runde, hint (tips, tegning, fjern gale svar) og poeng som i Flagg. Alene
+  skriver man svaret selv på det siste nivået; i rom har alle nivåene svar å velge i.
+- `js/oppgaver.js` lager og leser stykkene. Et stykke er en tekst («7 · 8»), og `SLAG` sier for hvert slag hvordan det kjennes igjen, regnes ut, forklares, og hvilke feil som er
+  vanlige (de blir gale svar). Skriv minus som «−», gange som «·» og deling som «:». Nye slag må også passe mønsteret for `matte` i `SR_SPILL`.
+- Kjør `node spill/matte/test.js` etter endringer: tusenvis av stykker på hvert nivå regnes ut på nytt på en annen måte, og hint som røper svaret, blir funnet.
+- «Gangetabellen min» fylles med stykkene man klarer på første forsøk. localStorage `skuff-matte-v1` (`s` stjerner, `r` rekord, `ok`/`feil` per gangestykke; tall som
+  bare øker, synkes). Mynter med kilden `matte`: 3 per ny stjerne og 5 for hver tiende
+  nye rute i gangetabellen.
 
 ## Barnas side (skuff.no/barn/)
 - Barnets eget sted på iPaden (eieren ba om lærespill med belønning og mer struktur 22. desember 2026): Hjem, Min dag, Klokka, Netter og
