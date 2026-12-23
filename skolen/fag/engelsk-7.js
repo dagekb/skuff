@@ -238,7 +238,7 @@ engineer|ingeniør|An [engineer|actor|author] planned the new bridge.|someone wh
 lawyer/attorney/solicitor|advokat|She is a [lawyer|carpenter|nurse] and helps people in court.|someone who knows the law and helps people with it
 customer/client|kunde|The [customer|boss|judge] wanted to buy a pair of boots.|someone who buys things in a shop
 boss/manager/chief|sjef|My [boss|customer|pupil] decides when I can go home from work.|the person who decides at work
-earn/make|å tjene (penger)|How much do you [earn|learn|spend] when you walk the neighbour's dog?|to get money for your work
+earn/make|å tjene penger|How much do you [earn|learn|spend] when you walk the neighbour's dog?|to get money for your work
 skill|ferdighet|Listening is an important [skill|skull|skirt] in many jobs.|something you have learned to do well
 colleague/co-worker/workmate|kollega|I have lunch with a [colleague|customer|stranger] from my office every day.|someone you work with
 experience|erfaring|She has twenty years of [experience|expense|exercise] as a pilot, so she stays calm.|what you have learned by doing something
