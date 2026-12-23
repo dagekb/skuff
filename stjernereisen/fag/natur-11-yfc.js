@@ -220,7 +220,7 @@ yf({
 4 # krysskontaminering # at mikrober flyttes fra noe skittent til noe rent # =|kryssmitte`,
   R: `
 12 # Sett håndvasken i rekkefølge. # Ta av ringer og klokke | Fukt hendene | Gni inn såpen overalt | Skyll | Tørk med rent papir # Bruk papiret til å stenge krana.
-345 # Du skal vaske et bad på sykehjemmet. Sett i rekkefølge. # Ta på hansker | Speil og servant | Dusj | Toalettet | Ta av hansker og desinfiser hendene # Fra rent til urent. Bytt klut mellom sonene.`,
+345 # Du skal vaske et bad på sykehjemmet. Sett i rekkefølge. # Ta på hansker | Vask speil og servant | Vask toalettet | Ta av hanskene | Desinfiser hendene # Fra rent til urent. Bytt klut mellom sonene.`,
   A: `
 12 # Koble tiltaket til smitteveien det stopper. # hoste i albuen = dråper | vaske hender = kontakt | koke vannet = vann | varme maten godt = mat #
 345 # Koble situasjonen til riktig tiltak. # synlig skitne hender = såpe og vann | rene hender mellom to pasienter = hånddesinfeksjon | kontakt med blod = hansker | omgangssyke hos deg = være hjemme i 48 timer etterpå | brukt saks i salongen = rengjøre og desinfisere #`,
@@ -312,7 +312,7 @@ yf({
 4 # spore # hvileform som gjør at en bakterie tåler varme og tørke # =|sporer
 4 # avvik # noe som ikke er slik rutinen sier # =`,
   R: `
-12 # Du tar imot en leveranse. Sett i rekkefølge. # Mål temperaturen på kjølevarene | Sett kjølevarene på kjøl | Sett tørrvarene på plass | Kast emballasjen | Vask hendene # Det som er kaldt, må først inn. Er kjølevarene for varme, sendes de tilbake.
+12 # Du tar imot en leveranse. Sett i rekkefølge. # Mål temperaturen på kjølevarene | Sett kjølevarene på kjøl | Sett tørrvarene på plass | Vask hendene før du lager mat igjen # Det som er kaldt, må først inn. Er kjølevarene for varme, sendes de tilbake.
 345 # Sett stegene i internkontroll i rekkefølge. # Finn farene | Velg de kritiske punktene | Sett en grense | Mål og skriv ned | Rett opp når grensen er brutt # Dette er kjernen i HACCP.`,
   A: `
 12 # Koble maten til temperaturen. # frossen fisk = −18 °C | melk i skapet = 4 °C | suppe på varmholding = over 60 °C | burger som stekes = 70 °C i kjernen #
@@ -536,7 +536,7 @@ yf({
 2 # Barna mister akebakken
 2 # Samiske familier får flytteveien stengt
 2 # Naboene får mer støy` }],
-  L: [{ g: "345", tittel: "Saken om Kråkemyra (oppdiktet)", tekst: "En bonde vil dyrke opp 20 dekar myr for å få nok fôr til dyrene. «Uten mer jord må jeg kjøpe fôr utenfra», sier bonden. Naturvernforbundet er imot: «Myra er to meter dyp og holder på karbon og vann.» Kommunen foreslår at bonden heller leier 25 dekar eng som ligger brakk hos naboen. Den ligger tre kilometer unna, så det blir mer kjøring.", fig: () => F.bilde("myr"), Q: `
+  L: [{ g: "345", tittel: "Saken om Kråkemyra (oppdiktet)", tekst: "En bonde vil dyrke opp 20 dekar myr for å få nok fôr til dyrene. «Uten mer jord må jeg kjøpe fôr utenfra», sier bonden. Et naturvernlag i bygda er imot: «Myra er to meter dyp og holder på karbon og vann.» Kommunen foreslår at bonden heller leier 25 dekar eng som ligger brakk hos naboen. Den ligger tre kilometer unna, så det blir mer kjøring.", fig: () => F.bilde("myr"), Q: `
 Hva er bondens viktigste grunn? # Å få nok eget fôr # Å bli kvitt våt mark|Å få en finere utsikt|Å slippe naboen # Bonden sier at alternativet er å kjøpe fôr.
 Hvilket argument handler om klima? # At myra holder på karbon # At enga ligger brakk|At dyrene trenger fôr|At det er 20 dekar # Når myra dreneres, slipper noe av karbonet ut som CO₂.
 Hva er ulempen ved forslaget fra kommunen? # Det blir lengre å kjøre # Det blir mindre jord|Myra må likevel dreneres|Bonden får ikke lov til å ha dyr # 25 dekar er mer enn 20, men de ligger tre kilometer unna.` }],
@@ -773,7 +773,7 @@ yf({
 1 # Hva måles i hertz? # Frekvens # Lydstyrke ~ Den måles i desibel.|Bølgelengde|Fart # 1 Hz er én svingning per sekund.
 1 # Du skrur frekvensen opp. Hva hører du? # En lysere tone # En sterkere tone ~ Det er amplituden.|En dypere tone|Ingen forandring # Høyere frekvens gir lysere tone. # Prøv i hodet: Blir bølgene tettere? # to
 12 # Hvilken lyd er omtrent 60 dB? # Vanlig samtale # Hvisking|En konsert|Et jetfly # En konsert er ofte rundt 100 dB. # Finn 60 på skalaen. # db
-2 # Hva skjer med luftpartiklene når lyden passerer? # De svinger fram og tilbake # De flyr fra kilden til øret|De forsvinner|De blir tyngre # Det er energien som flytter seg, ikke lufta. # Les om lufta på tegningen. # ly
+2 # Hva skjer med luftpartiklene når lyden passerer? # De svinger fram og tilbake rundt samme sted # De flyr fra kilden til øret|De forsvinner|De blir tyngre # Det er energien som flytter seg, ikke lufta. # Les om lufta på tegningen. # ly
 2 # Hvorfor hører vi ingen lyd i verdensrommet? # Det er ingen luft å svinge i # Det er for kaldt|Det er for mørkt|Lyden går for fort # Lyd må ha et stoff å gå gjennom: gass, væske eller fast stoff.
 2 # Hvilke påstander er riktige? # Høyere amplitude gir sterkere lyd|Høyere frekvens gir lysere tone # Høyere amplitude gir lysere tone|Lavere frekvens gir svakere lyd # Tonehøyde og styrke er to ulike ting.
 2 # Lynet kommer 3 sekunder før tordenen. Omtrent hvor langt unna er det? # 1 km # 3 km|340 m ~ Det er avstanden for ett sekund.|30 km # 3 · 340 m = 1 020 m.

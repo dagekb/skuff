@@ -190,7 +190,7 @@ lag({
 4 # Bakteriene i et sykehus er blitt **resistente**. Hvilken forklaring er riktig? # De som tålte medisinen, overlevde og formerte seg # Bakteriene vente seg til medisinen litt etter litt|Medisinen lærte bakteriene å forsvare seg|Pasientene ble vant til medisinen # Resistensen fantes hos noen få fra før, eller oppsto ved en tilfeldig mutasjon. Medisinen fjernet konkurrentene. # Har hver bakterie endret seg, eller er andelen endret? # ev_res
 4 # Hvorfor finnes det **«dårlige» løsninger** i naturen, som blindtarmen og ryggen vår? # Evolusjonen bygger videre på det som finnes # Evolusjonen er ferdig og kan ikke rette på feil|Alle slike deler er helt nye|Naturlig utvalg velger ofte det dårligste # Det holder at noe er *godt nok* til å få etterkommere. Utvalget kan ikke begynne på nytt. # Kan du bygge om et hus helt mens noen bor i det?
 4 # DNA-tallene i tabellen og fossilene gir **samme slektstre**. Hvorfor er det viktig? # Uavhengige metoder støtter hverandre # Da trenger vi ikke flere fossiler|Da er DNA laget av fossiler|Da må alle artene være like gamle # Hvis evolusjonsteorien var feil, var det ingen grunn til at de skulle passe sammen. # Hva styrker en teori? # ev_dna
-4 # En hingst og et esel kan få et **muldyr**, men muldyret er nesten alltid sterilt. Er hest og esel samme art? # Nei, for avkommet er ikke fruktbart # Ja, for de kan få unger sammen|Ja, for de ligner på hverandre|Nei, for eselet er mindre # Arvestoffet går ikke videre, så bestandene blandes ikke. # Hva må ungen kunne gjøre?
+4 # En hoppe og en eselhingst kan få et **muldyr**, men muldyret er nesten alltid sterilt. Er hest og esel samme art? # Nei, for avkommet er ikke fruktbart # Ja, for de kan få unger sammen|Ja, for de ligner på hverandre|Nei, for eselet er mindre # Arvestoffet går ikke videre, så bestandene blandes ikke. # Hva må ungen kunne gjøre?
 5 # En bestand elg har gått fra 5000 til 20 dyr og er nå 5000 igjen. Hva er fortsatt et **problem**? # Den genetiske variasjonen er liten # Dyrene har fått for mange mutasjoner|Dyrene er blitt en ny art|Bestanden kan ikke bli større # Alle stammer fra de 20. Det tar svært lang tid før nye mutasjoner bygger opp variasjonen. # Hvor mange ulike alleler kan 20 dyr bære?
 5 # Hva ville vært et funn som ga evolusjonsteorien **alvorlige problemer**? # et kaninfossil i 500 millioner år gammel stein # et fossil av en ny dinosaur|en fugl som ikke kan fly|en art som ikke har endret seg på lenge # En teori er vitenskapelig når den kan motbevises. Et slikt funn er aldri gjort. # Når fantes de første pattedyrene?
 5 # Hai og delfin ligner hverandre, men haien er en fisk og delfinen et pattedyr. Hva er den beste forklaringen? # Likt miljø har gitt likt utvalg # De har arvet formen fra samme fisk|Delfinen har kopiert haien|Haien stammer fra delfinen # Strømlinjeform er en fordel for alle som svømmer fort. Det kalles *konvergent* evolusjon. # Er likheten på utsiden eller i knoklene?`,
@@ -459,7 +459,7 @@ lag({
     { t: "Verktøyene:\n• **Restriksjonsenzymer** er sakser som klipper DNA ved en bestemt rekkefølge.\n• **Ligase** er limet.\n• **PCR** kopierer en bit av DNA millioner av ganger. Mengden dobles for hver runde.", f: FIG.bt_pcr() },
     { t: "**Gelelektroforese** sorterer DNA-biter etter lengde. DNA har negativ ladning og trekkes mot plusspolen gjennom en gel. **Korte biter går lengst.** Slik får vi et mønster av bånd som kan sammenlignes mellom prøver.", f: FIG.bt_gelb() },
     { t: "Et **DNA-spor** fra et åsted sammenlignes med prøver fra mistenkte. Bare passer *alle* båndene, kan sporet være fra personen. Samme metode avklarer slektskap: Hvert bånd hos barnet må finnes hos mor eller far. Et treff viser hvem DNA-et kommer fra, men ikke *hvordan* eller *når* det havnet der.", f: FIG.bt_spor() },
-    { t: "**Stamceller** er celler som ennå ikke har fått en fast oppgave. De kan dele seg og bli til andre typer celler. Stamceller fra beinmarg har reddet folk med blodkreft siden 1960-årene. Forskerne kan også gjøre hudceller om til stamceller i laboratoriet.", f: FIG.bt_stam() },
+    { t: "**Stamceller** er celler som ennå ikke har fått en fast oppgave. De kan dele seg og bli til andre typer celler. Stamceller fra beinmarg har reddet folk med blodkreft siden 1970-årene. Forskerne kan også gjøre hudceller om til stamceller i laboratoriet.", f: FIG.bt_stam() },
     { t: "**Kloning** er å lage en genetisk kopi. Et stiklingsskudd er en klon. Sauen Dolly (1996) var det første pattedyret som ble klonet fra en voksen celle: Kjernen fra en kroppscelle ble satt inn i et egg uten kjerne. Kloning av mennesker er forbudt i Norge etter bioteknologiloven.", f: FIG.bt_klon() },
     { t: "En **genmodifisert organisme (GMO)** har fått arvestoffet endret med genteknologi. I Norge er ingen GMO-er godkjent som mat til mennesker eller som såvarer (Mattilsynet, 2026). I EU er rundt hundre varianter av blant annet mais og soya godkjent til mat eller fôr. Mye bomull og medisiner lages derimot med GMO-er, også det vi bruker her." }
   ],
@@ -599,7 +599,7 @@ lag({
   S: [
     { n: [1, 4], sp: "Hvilken metode er brukt?", k: ["Avl", "Genmodifisering", "Genredigering"], t: `0 # en bonde parer kyrne som melker mest
 0 # en ny eplesort lages ved å krysse to gamle
-0 # en kjennel velger valper med rolig lynne
+0 # en hundeoppdretter velger foreldre med rolig lynne
 1 # mais har fått et gen fra en jordbakterie
 1 # gjær har fått menneskets insulingen
 1 # en nellik har fått et gen for blått fra en annen blomst
@@ -650,6 +650,351 @@ lag({
     [1.4, 2, 5, r => { const x = r.av([["En pasient får redigert egne stamceller, og endringen kan ikke arves.", "Kroppsceller: lov etter godkjenning", ["Kjønnsceller: forbudt", "Avl: ikke regulert", "Kloning: forbudt"], "Bare pasienten selv påvirkes. Behandlingen må være godkjent."], ["Et par ønsker at embryoet deres skal redigeres så barnet blir høyere, før det settes inn i livmoren.", "Arvelig endring: forbudt", ["Kroppsceller: lov etter godkjenning", "Avl: lov", "Utplanting: krever GMO-søknad"], "Endringen ville gått i arv. Det er forbudt etter bioteknologiloven."], ["Et firma vil så en genmodifisert mais på et jorde i Norge.", "Utsetting av GMO: må godkjennes først", ["Arvelig endring: forbudt etter bioteknologiloven", "Avl: ingen regler", "Kroppsceller: lov"], "Genteknologiloven krever vurdering av risiko, samfunnsnytte, bærekraft og etikk."], ["En bonde krysser to potetsorter for å få bedre motstand mot sykdom.", "Avl: ikke regnet som GMO", ["Utsetting av GMO: må godkjennes først", "Arvelig endring: forbudt etter bioteknologiloven", "Kloning: forbudt"], "Vanlig kryssing regnes ikke som genmodifisering."], ["En forsker vil sette kjernen fra en kroppscelle inn i et egg for å få et barn med samme DNA.", "Kloning av menneske: forbudt", ["Kroppsceller: lov etter godkjenning", "Avl: ikke regulert", "Utsetting av GMO: må godkjennes først"], "Kloning av mennesker er forbudt etter bioteknologiloven."], ["Bakterier i en lukket tank lager et protein til en medisin.", "Innesluttet bruk: lov med tillatelse", ["Arvelig endring: forbudt etter bioteknologiloven", "Kloning av menneske: forbudt", "Avl: ikke regnet som GMO"], "GMO-er i lukkede tanker skal ikke ut i naturen, og reglene er tilpasset det."]]); return { type: "valg", sp: `${x[0]}\n\nHva sier norske regler?`, svar: x[1], feil: x[2], losning: x[3], hint: "Hvilke celler gjelder det? Kan endringen gå i arv, eller kan organismen komme ut i naturen?" }; }],
     [1.3, 3, 5, r => { const k = r.hel(1, 5), N = r.av([1000, 2000, 5000]), p = r.av([80, 85, 90, 95]), h = N * p / 100, q = r.av([2, 4, 5]), f = N * q / 100; return r.sjanse(.6) ? { type: "tall", sp: `Et laboratorium redigerer **${tall(N)} celler**. ${p} % får riktig endring, og ${q} % får et utilsiktet kutt et annet sted. Hvor mange celler får **riktig** endring?`, svar: h, enhet: "celler", losning: `$\\frac{${p}}{100}\\cdot ${tall(N)}=${tall(h)}$. I tillegg må laboratoriet finne de ${tall(f)} cellene med kutt på feil sted.`, hint: "Regn ut prosenten av alle cellene." } : { type: "tall", sp: `**${q} %** av ${tall(N)} redigerte celler har et utilsiktet kutt. Hvor mange er det?`, svar: f, enhet: "celler", losning: `$\\frac{${q}}{100}\\cdot ${tall(N)}=${tall(f)}$. Også én farlig celle kan bety noe, fordi celler deler seg.`, hint: "Hva er én prosent av alle?" }; }],
     [1.1, 3, 5, r => { const x = r.hel(2, 5), v = 4 ** x; return { type: "tall", sp: `En guide er **${x} baser** lang. Hver plass kan være A, T, G eller C. Hvor mange ulike guider finnes det?`, svar: v, enhet: "guider", losning: `$${Array(x).fill(4).join("\\cdot ")}=4^{${x}}=${tall(v)}$. Derfor er lange guider mye sikrere enn korte.`, hint: "Fire muligheter på hver plass. Gang sammen." }; }]
+  ]
+});
+
+/* ============================== BIOTEKNOLOGI OG ETIKK ============================== */
+FIG.et_syn = () => F.tabell([["Etisk tenkemåte", "Spør om"], ["konsekvensetikk", "Hva blir følgene for alle som berøres?"], ["pliktetikk", "Er handlingen riktig i seg selv?"], ["dydsetikk", "Hva ville et klokt og godt menneske gjort?"]]);
+FIG.et_lov = () => F.tabell([["Tema", "Norsk lov (2026)"], ["eggdonasjon", "lov siden 2021"], ["assistert befruktning for enslige", "lov siden 2020"], ["surrogati", "ikke lov i Norge"], ["kloning av mennesker", "forbudt"], ["arvelige genendringer", "forbudt"], ["å kreve gentest av en kunde", "forbudt"]]);
+FIG.et_mod = () => F.flyt(["Hva er fakta?", "Hvem berøres?", "Hvilke verdier er i konflikt?", "Hvilke valg finnes?", "Begrunn et standpunkt"]);
+FIG.et_test = () => F.tabell([["10 000 gravide", "Fosteret har tilstanden", "Fosteret har den ikke"], ["testen slår ut", "20", "10"], ["testen slår ikke ut", "0", "9 970"]]);
+FIG.et_tid = () => F.tidslinje([[1978, "første barn etter prøverørsbefruktning"], [1994, "første norske bioteknologilov"], [2003, "menneskets arvestoff er lest"], [2020, "loven blir endret på mange punkter"]]);
+lag({
+  id: "nfp-etikk", kap: "Bioteknologi", navn: "Etikk og lovverk", ikon: "⚖️", om: "Hvordan du drøfter bioteknologi med fakta, verdier og lover, og argumenter fra flere sider.",
+  forklar: () => [
+    { t: "Bioteknologien svarer på hva vi **kan** gjøre. Etikken spør hva vi **bør** gjøre. Et fakta-spørsmål kan undersøkes: «Hvor sikker er testen?» Et verdispørsmål må drøftes: «Er det riktig å tilby den til alle?» I en drøfting trenger du begge, og du må vise hva som er hva." },
+    { t: "Tre måter å tenke på går igjen. De kan gi ulike svar i samme sak, og de fleste av oss bruker litt av alle.\n• **Konsekvensetikk** ser på følgene.\n• **Pliktetikk** ser på regler, rettigheter og menneskeverd.\n• **Dydsetikk** ser på holdningene våre.", f: FIG.et_syn() },
+    { t: "Noen begreper er nyttige:\n• **Selvbestemmelse**: retten til å velge selv, med god informasjon.\n• **Menneskeverd**: Alle har samme verdi, uansett egenskaper.\n• **Rettferdighet**: Hvem får tilbudet, og hvem betaler?\n• **Føre-var-prinsippet**: Når vi vet lite og skaden kan bli stor, bør vi være forsiktige." },
+    { t: "**Bioteknologiloven** setter grenser for bruk på mennesker. Formålet er at teknologien skal brukes «til beste for mennesker i et samfunn der det er plass til alle». Loven ble endret på mange punkter i 2020 og sist i 2025. Lover endrer seg, så sjekk alltid Lovdata.", f: FIG.et_lov() },
+    { t: "**Genteknologiloven** gjelder planter, dyr og mikroorganismer. Den krever at bruken er «etisk og samfunnsmessig forsvarlig», og at den ikke skader helse og miljø. **Bioteknologirådet** er et uavhengig råd som gir myndighetene uttalelser i slike saker." },
+    { t: "**Eksempel: gentester.** En test kan gi mulighet til å forebygge sykdom. Den kan også gi bekymring, og den forteller noe om familien din som *de* kanskje ikke vil vite. I Norge kan verken forsikringsselskaper eller arbeidsgivere be om slike opplysninger. Barn under 16 år kan ikke testes utenom helsetjenesten (fra 2025)." },
+    { t: "**Eksempel: fosterdiagnostikk.** Noen legger vekt på at foreldrene får kunnskap og kan velge selv. Andre er opptatt av at tilbudet kan sende et signal om hvem som er ønsket, og svekke plassen til mennesker med funksjonsnedsettelser. Begge syn bygger på viktige verdier. I en god drøfting framstilles begge slik at de som mener det, kjenner seg igjen." },
+    { t: "Slik bygger du en **drøfting** til muntlig eller skriftlig vurdering:\n1. Forklar teknologien riktig.\n2. Pek ut hvem som berøres.\n3. Gi argumenter for *og* imot, og si hvilke verdier de bygger på.\n4. Si hva loven sier i dag.\n5. Trekk en konklusjon du kan begrunne, og vis at du ser det sterkeste motargumentet.", f: FIG.et_mod() }
+  ],
+  B: `1 # etikk # systematisk tenkning om hva som er rett og galt
+1 # dilemma # en situasjon der viktige verdier står mot hverandre
+1 # samtykke # at noen sier ja frivillig og vet hva det gjelder
+2 # menneskeverd # at alle har samme verdi uansett egenskaper
+2 # selvbestemmelse # retten til å ta valg om eget liv
+2 # føre-var-prinsippet # å være forsiktig når skaden er uviss, men kan bli stor
+3 # konsekvensetikk # å vurdere en handling ut fra følgene
+3 # pliktetikk # å vurdere om en handling er riktig i seg selv
+3 # fosterdiagnostikk # undersøkelser av et foster i svangerskapet
+4 # surrogati # at en kvinne er gravid og føder for andre
+4 # sorteringssamfunn # et samfunn der mennesker velges bort etter egenskaper`,
+  P: `1 # Etiske spørsmål kan ikke avgjøres med måling alene # Alle etiske spørsmål kan besvares med et forsøk
+1 # Lover om bioteknologi kan bli endret # Lover om bioteknologi er like i alle land
+2 # Forsikringsselskaper i Norge kan ikke kreve en gentest # Forsikringsselskaper i Norge kan kreve en gentest
+2 # Eggdonasjon er lov i Norge # Eggdonasjon er forbudt i Norge
+3 # To personer kan være enige om fakta, men uenige om hva som bør gjøres # Er vi enige om fakta, må vi alltid komme til samme standpunkt
+3 # Bioteknologirådet gir råd, men vedtar ikke lover # Bioteknologirådet vedtar lovene om bioteknologi
+4 # At noe er lov, betyr ikke at alle mener det er etisk riktig # Alt som er lov, er etisk riktig
+4 # Kloning av mennesker er forbudt i Norge # Kloning av mennesker er lov i Norge til forskning
+5 # En god drøfting viser det sterkeste argumentet mot eget syn # En god drøfting nevner bare argumenter som støtter eget syn`,
+  Y: `1 # «Hvor ofte tar testen feil?» er et spørsmål om [fakta|verdier]. «Bør alle få den?» er et spørsmål om [verdier|fakta].
+2 # Retten til å velge selv kalles [selvbestemmelse|føre-var|menneskeverd]. Den krever at man får god [informasjon|betaling].
+3 # Et [konsekvensetisk|pliktetisk] argument ser på følgene, mens et [pliktetisk|konsekvensetisk] argument ser på om handlingen er riktig i seg selv.
+4 # [Bioteknologiloven|Genteknologiloven] gjelder mennesker, mens [genteknologiloven|bioteknologiloven] gjelder planter, dyr og mikroorganismer.
+5 # Når skaden er [uviss|liten], men kan bli [alvorlig|usynlig], taler [føre-var-prinsippet|selvbestemmelsen] for å vente til vi vet mer.`,
+  K: `2 # Slik kan du drøfte et etisk spørsmål. Sett i rekkefølge. # Finn ut hva som er fakta|Pek ut hvem som blir berørt|Vei argumentene for og imot|Begrunn en konklusjon
+4 # Hendelser i bioteknologien, fra eldst til nyest. Sett i rekkefølge. # Prøverørsbarn født for første gang (1978)|Norge får sin første bioteknologilov (1994)|Sauen Dolly blir født (1996)|Første CRISPR-behandling godkjent (2023)`,
+  S: [
+    { n: [1, 4], sp: "Er dette et spørsmål om fakta eller et etisk spørsmål?", k: ["Fakta", "Etisk spørsmål"], t: `0 # Hvor mange blir friske av behandlingen?
+0 # Hvilket gen gir sykdommen?
+0 # Kan pollenet spre seg til ville planter?
+0 # Hva koster behandlingen per pasient?
+0 # Går endringen i arv?
+1 # Er det riktig å bruke dyr til å dyrke organer?
+1 # Bør samfunnet betale for alle uansett pris?
+1 # Er det greit å velge kjønn på barnet?
+1 # Bør en forsker få patent på et gen?`, hint: "Kan spørsmålet avgjøres ved å måle eller telle?" },
+    { n: [2, 5], sp: "Hvilken tenkemåte bygger argumentet mest på?", k: ["Konsekvensetikk", "Pliktetikk"], t: `0 # «Flere blir friske, så det er verdt risikoen.»
+0 # «Avlingen øker, og færre sulter.»
+0 # «Prisen er høy, og pengene hjelper flere et annet sted.»
+0 # «Mindre sprøyting gir renere elver.»
+1 # «Et menneske skal aldri bare være et middel for andre.»
+1 # «Alle har rett til å bestemme over egne gener.»
+1 # «Vi har ikke lov til å love noe på vegne av de ufødte.»
+1 # «Det er galt å lyve om resultatet, uansett hva det fører til.»`, hint: "Handler det om resultatet eller om regler og rettigheter?" },
+    { n: [3, 5], sp: "Taler argumentet for eller mot å tillate **eggdonasjon mellom ukjente**?", k: ["For", "Mot"], t: `0 # Par som ikke har egne egg, får mulighet til å bli foreldre
+0 # Når sæddonasjon er lov, er det likebehandling å tillate egg også
+0 # Barnet kan få vite hvem donoren er når det blir gammelt nok
+1 # Uttak av egg innebærer en liten medisinsk risiko for en frisk kvinne
+1 # Noen mener barnet bør vokse opp med genetisk mor
+1 # Penger kan friste noen til å gi egg uten å tenke seg nok om`, hint: "Hvilken konklusjon støtter argumentet, uansett hva du selv mener?" }
+  ],
+  V: { S: 2.2, P: 1.4, Q: 5.5 },
+  Q: `1 # Hvilket spørsmål er **etisk**? # Bør vi bruke gris til å dyrke organer til mennesker? # Hvor mange venter på et nytt organ?|Hvor lenge virker et griseorgan i et menneske?|Hvilke gener må endres hos grisen? # De andre kan besvares med målinger og tall. Du trenger dem for å drøfte det etiske. # Hvilket spørsmål inneholder ordet «bør»?
+1 # Hva betyr det å gi et **informert samtykke**? # å si ja frivillig og vite hva det innebærer # å skrive under uten å lese|å bli spurt av en lege|å si ja fordi familien vil det # Du skal også kunne ombestemme deg. # Hva må du vite før ja-et teller?
+1 # Hvem **vedtar** lovene om bioteknologi i Norge? # Stortinget # Bioteknologirådet|legene på sykehusene|forskerne som lager metodene # Bioteknologirådet og andre fagmiljøer gir råd. De folkevalgte bestemmer. # Hvem vedtar alle norske lover?
+1 # Hva er et etisk **dilemma**? # et valg der viktige verdier står mot hverandre # et spørsmål som ingen har stilt før|en sak der alle er enige|et regnestykke uten svar # Uansett hva du velger, må du gi slipp på noe viktig. # Hva gjør valget vanskelig?
+1 # Hva er **selvbestemmelse** i helsetjenesten? # at pasienten bestemmer om hen vil ha behandlingen # at legen bestemmer hva som er best|at familien bestemmer|at staten bestemmer hvem som får barn # Prinsippet gjelder også retten til å *ikke* vite. # Hvem eier valget?
+2 # Hvilken påstand om norsk lov er **riktig**, ifølge tabellen? # Enslige kan få assistert befruktning # Surrogati er lov hvis det er gratis|Mennesker kan klones til forskning|En arbeidsgiver kan kreve gentest # Loven ble endret i 2020. Eggdonasjon ble tilbudt fra 2021. # Gå gjennom radene én etter én. # et_lov
+2 # Hvilken tenkemåte spør om handlingen er **riktig i seg selv**? # pliktetikk # konsekvensetikk|markedsetikk|føre-var-prinsippet # Eksempel: «Det er galt å bruke mennesker som et middel, også når det gir gode resultater.» # Se i tabellen. # et_syn
+2 # Et forsikringsselskap vil gi **billigere forsikring** til dem som viser en god gentest. Hva sier norsk lov? # Det er forbudt å be om eller bruke slike opplysninger # Det er lov hvis kunden sier ja|Det er lov for selskaper med over 1000 kunder|Det er lov hvis testen er gratis # Ellers ville de med dårlige gener måttet betale mer eller blitt uten forsikring. # Hva står i bioteknologiloven om bruk utenfor helsetjenesten?
+2 # Noen vil **ikke** vite om de har et gen for en alvorlig sykdom. Hvilken verdi er det snakk om? # retten til selvbestemmelse # retten til gratis medisin|plikten til å hjelpe andre|plikten til å teste seg # Det kan bli et dilemma hvis svaret også har betydning for søsken og barn. # Hvem skal bestemme over kunnskapen om egne gener?
+2 # Når får et barn som er unnfanget med donert **egg** i Norge, rett til å vite hvem donoren er? # når det er 15 år # når det er 7 år|når det er 25 år|aldri # Etter bioteknologiloven gjelder det fra fylte 15 år. Donor får ikke ansvar som forelder. # Det er før myndighetsalderen.
+3 # «Vi vet ikke nok om hva genendrede mygg gjør med økosystemet, og kan ikke hente dem tilbake. Da bør vi vente.» Hvilket **prinsipp** er dette? # føre-var-prinsippet # selvbestemmelse|likebehandling|informert samtykke # Motargumentet kan være at det også har en kostnad å vente når mange dør av malaria. # Hva gjør vi når skaden er uviss, men kan bli stor?
+3 # Hva betyr det at mange er redde for et **sorteringssamfunn**? # at noen mennesker kan bli sett på som uønsket # at avfall ikke blir sortert riktig|at sykehusene får for mange pasienter|at alle barn blir like høye # Andre mener at kunnskap og frie valg ikke trenger å føre til det, så lenge samfunnet har plass til alle. # Hvem eller hva blir sortert?
+3 # Hvem av disse er **berørte parter** når en familie tar en gentest? # også slektninger som deler genene # bare den som tar testen|bare legen|bare firmaet som selger testen # Søsken og barn deler i snitt halvparten av genene dine. # Hvem mer får vite noe om sine egne gener?
+3 # Genterapi for en sjelden sykdom koster **20 millioner kroner** per pasient. Hvilken verdi handler spørsmålet «skal staten betale?» mest om? # rettferdig fordeling # retten til å ikke vite|respekt for naturen|forskernes nysgjerrighet # Pengene kunne hjulpet mange andre. Samtidig har den som er alvorlig syk, et sterkt krav på hjelp. # Hvem får, og hvem må vente?
+3 # Hvilken setning er en **saklig** gjengivelse av et motargument? # «De som er imot, mener at risikoen for ville planter er for dårlig kjent.» # «De som er imot, forstår ikke genetikk.»|«De som er imot, er redde for alt nytt.»|«Bare de som ikke har lest seg opp, er imot.» # Du skal gjengi synet slik at de som har det, ville sagt «ja, det er det jeg mener». # Hvilken setning handler om saken, ikke om personene?
+4 # En test for en tilstand slår ut hos **30** av de 10 000 gravide i tabellen. Hvor mange av dem har fosteret tilstanden hos? # 20 av 30 # alle 30|10 av 30|9 970 av 30 # Et utslag må bekreftes med en ny prøve. Det er fakta som er viktige for den etiske vurderingen. (Tallene er laget for øving.) # Se på raden der testen slår ut. # et_test
+4 # Et embryo kan i Norge undersøkes for arvelig sykdom før det settes inn. **Når** er det tillatt? # når det er fare for en alvorlig arvelig sykdom # når foreldrene ønsker en jente|når foreldrene vil ha et høyt barn|når det er billigere enn en vanlig fødsel # Det heter preimplantasjonsdiagnostikk og gjøres på godkjente sykehus. # Hva skal undersøkelsen forhindre?
+4 # Hva er forskjellen mellom et **juridisk** og et **etisk** spørsmål? # Det ene spør hva som er lov, det andre hva som er rett # Det er ingen forskjell|Etikk gjelder bare leger|Juss gjelder bare penger # Loven kan være strengere eller mildere enn det du selv mener er rett. Derfor blir lover drøftet og endret. # Kan noe være lov, men galt?
+4 # Genteknologiloven krever **samfunnsnytte**. Hva er et argument *for* dette kravet? # Vi tar ikke risiko med naturen uten at det kommer til nytte # Kravet gjør alle produkter billigere|Kravet betyr at ingen trenger å vurdere risiko|Kravet gjør forskning unødvendig # Et argument *mot* er at nytte er vanskelig å måle på forhånd, og at kravet kan stoppe gode produkter. # Hva veies risikoen mot?
+4 # En forsker vil bruke **overtallige embryoer** til å studere sykdom. Hva sier norsk lov? # Det er lov på strenge vilkår, i høyst 14 dager # Det er helt fritt|Det er lov, men bare hvis barnet blir født|Det er forbudt å lage embryoer på alle måter # Paret må samtykke, og embryoet må ikke settes inn etterpå. Noen mener grensen er for streng, andre at embryoet har et vern fra første dag. # Loven setter en grense i antall dager.
+5 # To elever er **enige** om alle fakta om genredigert potet, men trekker ulik konklusjon. Hvorfor kan begge være fornuftige? # De legger ulik vekt på verdiene # Én av dem må ha regnet feil|Fakta gjelder ikke for poteter|Alle meninger er like godt begrunnet # Et standpunkt må likevel begrunnes, og det kan være godt eller dårlig begrunnet. # Hva kommer i tillegg til fakta når vi tar et valg?
+5 # «Det er **naturlig**, derfor er det rett.» Hva er problemet med argumentet? # At noe finnes i naturen, sier ikke at det er bra # Ingenting er naturlig|Naturen er alltid skadelig|Argumentet bruker for mange fakta # Sykdom er også naturlig. Du kan ikke gå rett fra «slik er det» til «slik bør det være». # Finnes det noe naturlig som vi helst vil unngå?
+5 # Hva er en god måte å **avslutte** en drøfting på? # begrunne et standpunkt og vise hva som taler mot det # si at alle meninger er like riktige|la være å nevne egne vurderinger av argumentene|gjenta det første argumentet flere ganger # Du får ikke trekk for hva du mener, men for hvordan du begrunner det. # Hva skal leseren sitte igjen med?`,
+  X: [
+    [2.2, 2, 5, r => { const x = r.av([
+      ["gentester som selges på nettet", "Folk har rett til å få vite om egne gener", "Svaret kan bli misforstått uten en lege til å forklare", "Testen viser bare en liten del av arvestoffet"],
+      ["genredigert laks som er steril", "Rømt fisk kan ikke lenger blande gener med villaksen", "Laksen er et levende dyr, ikke en ting som kan tilpasses anlegget", "Steril laks får ikke egg eller melke"],
+      ["kloning av kjæledyr", "Eieren bestemmer selv over sine egne penger", "Mange dyr må gjennom inngrep for at ett skal bli født", "Klonen har samme arvestoff som originalen"],
+      ["genmodifisert ris med mer vitamin A", "Barn som mangler vitaminet, kan få bedre syn og helse", "Bønder kan bli avhengige av ett firma for å få såkorn", "Kroppen lager vitamin A av stoffet som gjør risen gul"],
+      ["å lagre DNA fra hele befolkningen for forskning", "Mange kan få bedre behandling når sammenhenger blir funnet", "Opplysningene kan komme på avveie eller bli misbrukt", "Et DNA-register inneholder milliarder av bokstaver per person"],
+      ["bruk av griseorganer i mennesker", "Flere som venter på et organ, kan overleve", "Griser blir holdt i live bare for å bli reservedeler", "Grisen må endres genetisk for at organet ikke skal bli avvist"],
+      ["dyrket kjøtt laget av stamceller", "Færre dyr trenger å bli slaktet", "Små gårder kan miste inntekten og bygdene bli tommere", "Cellene vokser i en tank med næringsstoffer"]
+    ]), k = r.hel(0, 2), s = ["et argument **for**", "et argument **mot**", "en ren **faktaopplysning**, ikke et argument"][k]; return { type: "valg", sp: `Saken er **${x[0]}**.\n\nHvilken setning er ${s}?`, svar: x[1 + k], feil: [x[1], x[2], x[3]].filter((_, i) => i !== k), losning: `For: ${x[1]}.\nMot: ${x[2]}.\nFakta: ${x[3]}.\n\nFakta er viktige i en drøfting, men blir først et argument når de knyttes til en verdi.`, hint: "Hvilken konklusjon støtter setningen? Eller støtter den ingen?" }; }],
+    [1.5, 3, 5, r => { const x = r.av([
+      ["«Embryoet er et mulig menneske og skal ikke brukes som råstoff.»", "menneskeverd", "nytte for mange"], ["«Forskningen kan gi behandling til tusenvis av syke.»", "nytte for mange", "menneskeverd"],
+      ["«Hun er voksen og må få bestemme over sin egen kropp.»", "selvbestemmelse", "føre var"], ["«Vi vet for lite om langtidsvirkningene til å sette i gang nå.»", "føre var", "selvbestemmelse"],
+      ["«Behandlingen må ikke bare være for dem som har råd.»", "rettferdighet", "føre var"], ["«Høna får vondt i beina av å vokse så fort.»", "dyrevelferd", "rettferdighet"],
+      ["«Alle i samme situasjon bør få samme tilbud, også de som bor langt fra byen.»", "rettferdighet", "dyrevelferd"], ["«Pasienten har rett til å si nei, også når legen er uenig.»", "selvbestemmelse", "nytte for mange"],
+      ["«Et barn har samme verdi uansett hvilke gener det har.»", "menneskeverd", "selvbestemmelse"], ["«Når planten først er spredd, får vi den aldri tilbake. La oss undersøke mer først.»", "føre var", "nytte for mange"]
+    ]), alle = ["menneskeverd", "selvbestemmelse", "rettferdighet", "føre var", "nytte for mange", "dyrevelferd"]; return { type: "valg", sp: `${x[0]}\n\nHvilken **verdi** bygger argumentet mest på?`, svar: stor1(x[1]), feil: [x[2], ...r.trekk(alle.filter(q => q !== x[1] && q !== x[2]), 2)].map(stor1), losning: `Argumentet bygger på **${x[1]}**. Når du setter navn på verdien, blir det lettere å se hva uenigheten egentlig handler om.`, hint: "Hva er det viktigste for den som sier dette?" }; }],
+    [1.2, 4, 5, r => { const N = 10000, f = r.av([10, 20, 40, 50]), fp = r.av([5, 10, 20, 30, 60, 100]), tot = f + fp, p = Math.round(f / tot * 100); return rt({ sp: `En fostertest blir gitt til ${tall(N)} gravide. Hos **${f}** har fosteret tilstanden, og testen finner alle. I tillegg slår den feilaktig ut hos **${fp}** andre.\n\nHvor mange **prosent** av dem som får utslag, har fosteret faktisk tilstanden hos?`, svar: p, enhet: "%", tol: 1, t: "Finn hvor mange som får utslag i alt.", l: [`${f}+${fp}=${tot}`, `\\frac{${f}}{${tot}}\\approx ${p}\\%`], etter: "Slike tall må den gravide få forklart før hun velger. Ellers er ikke samtykket informert.", hint: "Hvor mange utslag er det til sammen, både riktige og gale?" }); }],
+    [.8, 5, 5, r => { const x = r.av([["Bør alle få tilbud om å lese hele sitt eget arvestoff gratis?", "Å lese arvestoffet kan vise risiko for sykdommer som kan forebygges. Det taler for et tilbud, for flere kan få hjelp tidlig. Men mange funn er usikre, og noen vil bli engstelige uten grunn. Resultatet sier også noe om slektninger som ikke har spurt. I Norge er det forbudt for forsikringsselskaper å bruke slike opplysninger. Jeg mener at tilbudet bør gis når det finnes en behandling. Det sterkeste argumentet mot meg er at folk selv bør få bestemme hva de vil vite."], ["Bør det bli lov å dyrke genredigert potet som tåler tørråte i Norge?", "Tørråte ødelegger mye potet, og bøndene sprøyter mot soppen flere ganger i sommeren. En genredigert potet kan gi mindre sprøyting, og det er bra for miljøet. På den andre siden kan soppen utvikle seg, og noen er bekymret for at store firmaer får makt over såvarene. Genteknologiloven krever at samfunnsnytte, bærekraft og etikk blir vurdert. Jeg mener at poteten kan prøves i liten skala først. Den som er føre var, vil si at vi heller bør vente."], ["Bør surrogati bli lov i Norge?", "Surrogati betyr at en kvinne er gravid og føder for andre. Det er ikke lov i Norge i dag. For noen er det den eneste muligheten til å få barn, og en voksen kvinne kan ønske å hjelpe. Det bygger på selvbestemmelse. Andre mener at kroppen ikke bør bli en vare, og at kvinner med lite penger kan bli presset. Barnets behov må også med. Min konklusjon er at spørsmålet krever klare regler uansett hva man velger, og at motargumentet om press er det vanskeligste å svare på."]]); return { type: "fri", lang: true, uprovd: true, sp: `Drøft spørsmålet:\n\n**${x[0]}**\n\nFå med fakta, minst ett argument for og ett mot, og hva loven eller verdiene sier.`, eksempel: x[1], sjekk: ["Har du forklart hva teknologien går ut på?", "Har du med minst ett argument for og ett mot?", "Har du satt navn på en verdi, for eksempel selvbestemmelse?", "Har du nevnt en lov eller regel?", "Har du begrunnet konklusjonen og vist det sterkeste motargumentet?"], min: 50, losning: "Det finnes ikke ett riktig standpunkt. En god drøfting er saklig mot begge sider og begrunner konklusjonen." }; }]
+  ]
+});
+
+/* ============================== MILJØGIFTER ============================== */
+FIG.mg_kj = () => F.bilde("miljogift", { navn: true });
+FIG.mg_stoff = () => F.tabell([["Stoff", "Brukt til", "Status"], ["PCB", "maling, fuger, elektrisk utstyr", "ny bruk forbudt i Norge fra 1980"], ["DDT", "insektmiddel", "forbudt, unntak mot malaria i noen land"], ["kvikksølv", "termometre, industri, utslipp fra kull", "avtale i verden fra 2017"], ["PFAS", "impregnering, brannskum, slippbelegg", "noen stoffer forbudt, flere på vei"]]);
+FIG.mg_ekte = () => F.tabell([["Ledd", "Gift (µg per kg)"], ["dyreplankton", "2"], ["lodde", "12"], ["torsk", "65"], ["sel", "700"]]);
+FIG.mg_alder = () => F.graf({ x: [0, 15], y: [0, 1.6], steg: 3, stegY: .4, h: 230, xnavn: "alder (år)", ynavn: "kvikksølv i gjedde (mg/kg)", f: [{ f: x => .1 + .09 * x, farge: "rod", anim: false }] });
+FIG.mg_forn = () => F.bilde("forurensning", { navn: true });
+FIG.mg_bjorn = () => F.graf({ x: [0, 35], y: [0, 100], steg: 5, stegY: 25, h: 230, xnavn: "år etter 1991", ynavn: "PCB i isbjørn (1991 = 100)", tallvis: false, f: [{ f: x => 100 * .944 ** x, farge: "bla", anim: false }] });
+lag({
+  id: "nfp-miljogifter", kap: "Miljøgifter", navn: "Miljøgifter i næringskjeden", ikon: "🐟", om: "Hvorfor noen stoffer hoper seg opp i naturen, og hvorfor de øverste i kjeden får mest.",
+  forklar: () => [
+    { t: "Et stoff regnes som en **miljøgift** når det både\n• er **giftig**, også i små mengder,\n• brytes **sakte ned**, og\n• **hoper seg opp** i levende organismer.\n\nKloakk er forurensning, men ikke en miljøgift, for bakterier bryter den ned på kort tid." },
+    { t: "To begreper må holdes fra hverandre:\n• **Bioakkumulering**: Ett dyr får i seg stoffet raskere enn det blir kvitt det. Mengden i kroppen øker med alderen.\n• **Biomagnifisering**: Konsentrasjonen øker for hvert ledd i næringskjeden.", f: FIG.mg_kj() },
+    { t: "Hvorfor øker det oppover? En torsk spiser mange kilo lodde for å vokse én kilo. Det meste av maten blir til energi og avfall. Men giften blir **værende**, fordi den er **fettløselig** og ikke kan tisses ut. Slik samles giften fra all maten i ett dyr.", f: FIG.mg_ekte() },
+    { t: "Noen viktige stoffer:\n• **PCB** og **DDT**: fettløselige, brukt mye før 1980.\n• **Kvikksølv**: tungmetall. Bakterier i bunnen av vann gjør det om til metylkvikksølv, som binder seg til proteiner.\n• **PFAS**: mange tusen stoffer med sterke bindinger mellom karbon og fluor. De kalles «evighetskjemikalier».", f: FIG.mg_stoff() },
+    { t: "**Alder og plass i kjeden** avgjør. En stor, gammel gjedde har mye mer kvikksølv enn en liten. Derfor sier Mattilsynet at ingen bør spise stor gjedde, abbor over cirka 25 cm, eller ørret og røye over én kilo. Barn, gravide og ammende bør ikke spise fisk de selv har fisket i ferskvann.", f: FIG.mg_alder() },
+    { t: "**Langt fra kilden.** Vind og havstrømmer frakter stoffene til Arktis. Der er det kaldt, så de brytes ned enda saktere. Isbjørnen spiser fet sel og ligger øverst i kjeden. PCB i isbjørn på Svalbard har gått ned med omtrent 5,6 % i året fra 1991 til 2024 (Miljøovervåking Svalbard og Jan Mayen, 2026). Forbudet virker, men det tar tiår.", f: FIG.mg_bjorn() },
+    { t: "**Hva gjør stoffene?** De kan skade nervesystemet, hormoner, immunforsvar og evnen til å få unger. DDT gjorde eggeskallet til rovfugler så tynt at eggene knuste. Hos mennesker er *foster og små barn* mest utsatt, fordi hjernen er under utvikling." },
+    { t: "Et stoff kan være farlig, uten at risikoen er stor. **Risiko** avhenger av hvor giftig stoffet er *og* hvor mye du får i deg. Sjømat er fortsatt sunt for de fleste. Rådene gjelder bestemte arter, størrelser og steder." }
+  ],
+  B: `1 # miljøgift # giftig stoff som brytes sakte ned og hoper seg opp
+1 # næringskjede # rekke som viser hvem som spiser hvem
+1 # PCB # stoff brukt i maling og fuger, forbudt i Norge fra 1980
+2 # bioakkumulering # at mengden øker i ett dyr gjennom livet
+2 # biomagnifisering # at konsentrasjonen øker for hvert ledd i kjeden
+2 # kvikksølv # tungmetall som finnes i stor, gammel ferskvannsfisk
+2 # PFAS # stoffer med svært sterke bindinger mellom karbon og fluor
+3 # fettløselig # løser seg i fett, ikke i vann
+3 # DDT # insektmiddel som ga tynne eggeskall hos rovfugl
+4 # metylkvikksølv # den formen for kvikksølv som lett tas opp i kroppen
+4 # eksponering # hvor mye du kommer i kontakt med et stoff`,
+  P: `1 # Miljøgifter brytes ned svært sakte # Miljøgifter brytes ned på noen dager
+1 # Det er mest gift øverst i næringskjeden # Det er mest gift nederst i næringskjeden
+2 # Gamle rovfisk har ofte mer kvikksølv enn unge # Unge rovfisk har ofte mer kvikksølv enn gamle
+2 # Fettløselige stoffer blir værende i kroppen # Vannløselige stoffer hoper seg mest opp i fettet
+3 # Miljøgifter kan finnes langt fra stedet de ble sluppet ut # Miljøgifter finnes bare ved fabrikkene
+3 # PCB i isbjørn på Svalbard har gått ned siden 1991 # PCB i isbjørn på Svalbard har økt hvert år siden 1991
+4 # Risiko avhenger av både giftighet og mengde # Et giftig stoff gir alltid stor risiko, uansett mengde
+4 # Ikke all forurensning er miljøgifter # All forurensning er miljøgifter
+5 # Et stoff kan øke i ett dyr uten at det øker oppover i kjeden # Bioakkumulering og biomagnifisering er det samme`,
+  Y: `1 # En miljøgift er [giftig|spiselig|fargerik], brytes [sakte|raskt] ned og [hoper seg opp|forsvinner] i levende dyr.
+2 # Når mengden øker i ett dyr gjennom livet, heter det [bioakkumulering|biomagnifisering]. Når den øker for hvert ledd, heter det [biomagnifisering|bioakkumulering].
+3 # PCB er [fettløselig|vannløselig]. Derfor blir den [lagret i kroppen|tisset ut på noen timer].
+4 # Bakterier i bunnen av vann gjør [kvikksølv|jern|natrium] om til en form som lett tas opp. Den binder seg til [proteiner|skjell].
+5 # PFAS er vanskelige å bryte ned fordi bindingen mellom karbon og [fluor|oksygen|klor] er svært [sterk|svak].`,
+  K: `1 # Sett leddene fra minst til mest miljøgift per kilo. # planteplankton|dyreplankton|lodde|torsk|sel|isbjørn
+3 # Slik havner PCB fra et gammelt hus i en isbjørn. Sett i rekkefølge. # Gammel maling flasser av og havner i jord og vann|Havstrømmer og vind frakter stoffet nordover|Plankton tar opp stoffet|Fisk spiser plankton, og sel spiser fisk|Isbjørnen spiser sel
+4 # Slik førte DDT til færre rovfugler. Sett i rekkefølge. # Åkrer ble sprøytet mot insekter|Småfugler spiste insekter og frø med DDT|Rovfugler spiste mange småfugler|Eggeskallene ble tynne|Eggene knuste under rugingen`,
+  S: [
+    { n: [1, 4], sp: "Er dette en miljøgift eller annen forurensning?", k: ["Miljøgift", "Annen forurensning"], t: `0 # PCB i gamle vindusfuger
+0 # kvikksølv i bunnslam
+0 # PFAS i gammelt brannskum
+0 # DDT i jorda ved en gammel planteskole
+0 # dioksiner fra industri
+1 # matrester i en bekk
+1 # støy fra en motorvei
+1 # CO₂ fra en bil
+1 # gjødsel som renner ut i et vann`, hint: "Er det giftig, brytes det sakte ned, og hoper det seg opp i dyr?" },
+    { n: [2, 5], sp: "Handler dette om bioakkumulering eller biomagnifisering?", k: ["Bioakkumulering", "Biomagnifisering"], t: `0 # en tolv år gammel gjedde har mer kvikksølv enn en på to
+0 # blåskjell får stadig mer metall i seg jo lenger de lever i forurenset vann
+0 # mengden PCB i ett menneske øker med alderen
+1 # isbjørn har mer PCB per kilo enn selen den spiser
+1 # falken har mer DDT per kilo enn småfuglene
+1 # torsk har mer gift per kilo enn lodda`, hint: "Sammenlignes samme dyr over tid eller ulike ledd i kjeden?" }
+  ],
+  I: [{ b: "miljogift", n: [1, 3], sp: "Hvem er merket med spørsmålstegn?", d: `1 # plankton # dyreplanktonet # nederst av de fire, har minst gift per kilo
+1 # lodde # lodda # spiser plankton
+1 # torsk # torsken # spiser lodde
+1 # sel # selen # øverst av de fire, har mest gift per kilo` }],
+  V: { I: 1 },
+  Q: `1 # Hvorfor er det **mest gift** øverst i næringskjeden? # Hvert ledd får i seg giften fra alt det spiser # Store dyr lager gift selv|Store dyr drikker mer vann|Giften stiger opp til overflaten # Giften brytes nesten ikke ned, så den samles ledd for ledd. # Hvor mange byttedyr spiser en sel? # mg_kj
+1 # Hvilket stoff er en **miljøgift**? # PCB # koksalt|sukker|oksygen # Den er giftig, brytes sakte ned og hoper seg opp. # Hvilket av stoffene er forbudt i nye produkter?
+1 # Hva betyr det at et stoff brytes **sakte ned**? # Det blir værende i naturen i lang tid # Det forsvinner med en gang det regner|Det synker alltid til bunnen|Det kan ikke flytte på seg # For noen stoffer tar det mange tiår. # Hva skjer med stoffet over tid?
+1 # Hvem er mest **utsatt** for skade av miljøgifter? # foster og små barn # voksne menn|friske 20-åringer|alle er like utsatt # Hjernen og nervesystemet er under utvikling. # Når er kroppen i størst endring?
+1 # Hvordan kan miljøgifter komme til **Svalbard**, der det er lite industri? # med vind og havstrømmer # med turister alene|de lages av isen|med nordlyset # Kalde områder virker som en felle for stoffer som fordamper lenger sør. # Hva beveger seg over store avstander?
+2 # Hvor mange **ganger** mer gift har selen enn dyreplanktonet, i tabellen? # 350 # 700|35|1 400 # 700 : 2 = 350. (Tallene er laget for øving, men mønsteret er som i naturen.) # Del det største på det minste. # mg_ekte
+2 # Hvorfor er det tryggere å spise en **liten** gjedde enn en stor? # Den er yngre og har samlet mindre kvikksølv # Den har spist mer|Den svømmer fortere|Den har tykkere skinn # Kvikksølvet øker med alderen, og store gjedder spiser dessuten store fisker. # Hva har den store hatt mer tid til? # mg_alder
+2 # Hvilket stoff i tabellen har vært mye brukt i **impregnering og brannskum**? # PFAS # PCB|DDT|kvikksølv # De avviser både vann og fett. Det er nyttig i produkter, men gjør dem svært varige i naturen. # Finn raden. # mg_stoff
+2 # Hva skjer med mengden PCB i isbjørn i **grafen**? # Den synker, mest i starten # Den synker like mye hvert år|Den øker|Den er borte etter ti år # Når nedgangen er en fast prosent, blir den mindre og mindre målt i antall. # Er grafen rett eller krum? # mg_bjorn
+2 # Hvorfor blir ikke PCB **tisset ut**? # Den løser seg i fett, ikke i vann # Den er for kald|Den blir til vann|Nyrene kan ikke lage urin av fisk # Urin er stort sett vann. Stoffer som ikke løser seg i vann, blir værende i fettvevet. # Hva er urin mest laget av?
+3 # DDT skadet **rovfuglene** mer enn småfuglene. Hvorfor? # De er høyere i kjeden og fikk mer gift per kilo # De ble sprøytet direkte|De fløy høyere og møtte giften i lufta|De la flere egg # Bestandene av blant annet vandrefalk har økt igjen etter forbudet. # Hva spiser rovfuglene?
+3 # Et stoff er giftig, men brytes ned på **tre dager**. Er det en miljøgift? # Nei, for det rekker ikke å hope seg opp # Ja, alt giftig er miljøgift|Ja, hvis det lukter vondt|Nei, for det er ikke giftig # Det kan likevel gi akutt skade der det slippes ut. # Hvilket av de tre kravene mangler?
+3 # Hvorfor bør **gravide** være ekstra forsiktige med stor ferskvannsfisk? # Kvikksølv kan skade hjernen til fosteret # Fisk inneholder for mye vitamin|Fosteret kan bli allergisk mot vann|Gravide kan ikke fordøye fisk # De bør likevel spise annen fisk, som gir viktige fettsyrer, jod og vitamin D. # Hva er under utvikling hos fosteret?
+3 # **Brunmaten** i krabbe frarådes barn og gravide, men det hvite kjøttet er greit. Hvorfor? # Brunmaten har mer fett og mer av miljøgiftene # Brunmaten er råtten|Det hvite kjøttet er vasket|Fargen er giftig # Brunmaten er blant annet krabbens «lever», der fremmede stoffer lagres. Rådet kommer fra Mattilsynet. # Hvor lagres fettløselige stoffer?
+3 # Hvilke kilder på bildet er **miljøgifter**, og ikke bare forurensning? # farlig avfall som er gravd ned i jorda # gjødsel som renner ut i elva|støv fra veien|røyk med bare vanndamp # Gjødsel gir algevekst, men brytes ned og hoper seg ikke opp i dyr. # Hva kan lekke ut i mange år? # mg_forn
+4 # Et laboratorium tester et nytt stoff. Det er **svært stabilt og fettløselig**, men lite er kjent om giftigheten. Hva er føre var? # begrense bruken til vi vet mer # bruke det fritt til noen blir syke|bare forby det i ett land|blande det med vann # To av tre kjennetegn er alt på plass. Slik begynte også historien om PCB. # Hva er vanskelig å angre på?
+4 # Hvorfor er **PFAS** vanskeligere å unngå enn PCB var? # Det er tusenvis av stoffer i svært mange produkter # Det lukter ikke|Det brytes ned til PCB|Det finnes bare i fisk # Når ett stoff forbys, kan et annet som ligner, bli tatt i bruk. Derfor vil EU vurdere hele gruppen samlet. # Hvor mange ulike stoffer er det snakk om?
+4 # En torsk på 5 kg har **mer gift i alt** enn en sel på 60 kg med samme gift per kilo? # Nei, selen har mer i alt fordi den veier mer # Ja, for torsken er mindre|De har like mye i alt|Det kan ikke avgjøres # Konsentrasjon er mengde *per kilo*. Totalen er konsentrasjon ganger masse. # Hva må du gange konsentrasjonen med?
+4 # Overvåkning viser at **PFAS øker** i noen arktiske dyr mens PCB synker. Hva er den beste forklaringen? # PCB ble forbudt tidligere, og PFAS er brukt lenger # PFAS er lettere å måle, så tallene er gale|Dyrene har byttet mat|Kulda gjør PCB om til PFAS # Tiltak virker, men med lang forsinkelse. Det tar mange år fra et forbud til naturen er ren. # Når ble hvert stoff forbudt eller regulert?
+5 # En elv får utslipp av et vannløselig og et fettløselig stoff. Etter ti år er **bare det ene** å finne i fisken. Hvilket, og hvorfor? # det fettløselige, fordi det lagres i kroppen # det vannløselige, fordi fisk lever i vann|begge like mye, fordi de kom samtidig|ingen, fordi fisk renser vannet # Det vannløselige er ført til havet eller skilt ut. # Hva skjer med hvert stoff når fisken skiller ut urin?
+5 # Giften i fisken i en fjord er **like høy** ti år etter at utslippet stoppet. Hva er den mest sannsynlige årsaken? # Stoffet lekker fra bunnslammet # Forbudet har gjort giften sterkere|Fiskene er de samme individene|Målingen må være feil # Dyr i bunnen tar opp stoffet, og fisk spiser dem. Derfor blir noen fjorder dekket til eller mudret. # Hvor kan stoffet ha blitt liggende?
+5 # Isbjørnen taper **20 % av fettet** sitt på en sulteperiode. Hva skjer med PCB i kroppen? # Konsentrasjonen i blodet kan øke # All PCB forsvinner med fettet|PCB blir til energi|Ingenting, for PCB er i pelsen # Når fettet brennes, frigjøres stoffet og går ut i blodet. Med kortere issesong er det en ekstra belastning. # Brytes PCB ned når fettet brukes?`,
+  X: [
+    [1.8, 2, 5, (r, n) => { const k = r.hel(0, 2), a = r.av([.02, .05, .1, .2, .5]), f = r.av([4, 5, 6, 8, 10]), L = r.av([3, 4]), v = rund(a * f ** (L - 1), 4); return k ? rt({ sp: `I en næringskjede har det første dyret **${tall(a)} mg gift per kilo**. Konsentrasjonen blir ${f} ganger så høy for hvert ledd oppover. Hvor mye er det i **ledd nummer ${L}**?`, svar: v, enhet: "mg/kg", tol: v * .01, t: `Fra ledd 1 til ledd ${L} er det ${L - 1} steg.`, l: [`${tall(a)}\\cdot ${f}^{${L - 1}}=${tall(v)}`], etter: "Økningen er kraftig selv om faktoren per ledd virker liten.", hint: `Gang med ${f} for hvert steg. Hvor mange steg er det?` }) : (() => { const m = r.av([2, 3, 4, 6, 8]), c = r.av([.1, .2, .3, .4, .5]), d = r.av([1.3, .3, .1]), g = rund(m * c, 2); return { type: "tall", sp: `En gjedde har **${tall(c)} mg** kvikksølv per kilo fisk. Den veier **${m} kg**. Hvor mye kvikksølv er det i hele fisken?`, svar: g, enhet: "mg", losning: `Totalen er konsentrasjonen ganger massen: $${tall(c)}\\cdot ${m}=${tall(g)}$ mg.`, hint: "Hvor mye er det i én kilo?" }; })(); }],
+    [1.4, 3, 5, r => { const vekt = r.av([50, 60, 70, 80]), c = r.av([.2, .3, .5, .8, 1]), g = r.av([100, 150, 200]), mg = c * g / 1000, ug = Math.round(mg * 1000), lim = 1.3 * vekt, ok = ug < lim; if (Math.abs(ug - lim) < 12) return { type: "tall", sp: `En porsjon på 200 gram fisk inneholder 0,5 mg kvikksølv per kilo. Hvor mange **mikrogram** er det i porsjonen? (1 mg = 1000 µg)`, svar: 100, enhet: "µg", losning: "$0{,}2\\cdot 0{,}5=0{,}1$ mg $=100$ µg.", hint: "Gjør 200 gram om til kilo først." }; return { type: "valg", sp: `Et tålbart inntak av metylkvikksølv er satt til **1,3 µg per kilo kroppsvekt per uke** (EFSA 2012). En person på ${vekt} kg spiser én porsjon på **${g} gram** ferskvannsfisk med **${tall(c)} mg/kg**.\n\nEr ukens inntak over eller under grensen?`, svar: ok ? "Under grensen" : "Over grensen", feil: [ok ? "Over grensen" : "Under grensen", "Det kan ikke regnes ut"], losning: { t: "Regn ut grensen og inntaket i mikrogram:", f: F.steg([`1{,}3\\cdot ${vekt}\\approx ${tall(rund(lim, 0))}${tx(" µg")}`, `${tall(g / 1000)}\\cdot ${tall(c)}=${tall(rund(mg, 3))}${tx(" mg")}=${ug}${tx(" µg")}`]) }, hint: "1 mg er 1000 µg, og 100 gram er 0,1 kg." }; }],
+    [1.4, 2, 5, dataQ([
+      { n: [2, 5], hva: "Kvikksølv i abbor fra samme innsjø (tallene er laget for øving):", x: ["Lengde", "cm"], y: ["Kvikksølv", "mg/kg"], xs: [15, 20, 25, 30, 35], ys: [.12, .2, .31, .47, .7], vis: "tabell", regn: false, q: `2 # Hva viser tabellen? # Større abbor har mer kvikksølv per kilo # Større abbor har mindre kvikksølv per kilo|Lengden har ingenting å si|All abbor har like mye # Fra 0,12 til 0,70. # Følg tallene fra venstre til høyre.
+3 # Fisk over **0,3 mg/kg** kan ikke selges. Hvilke av fiskene kan selges? # de som er 15 og 20 cm # alle|bare den på 35 cm|de som er 25 cm og lengre # Verdien for 25 cm er 0,31, altså så vidt over. Regn med denne grensen i oppgaven. # Hvilke har lavere tall enn 0,3?
+4 # Hvorfor øker kvikksølvet **raskere** hos de største? # Store abborer begynner å spise fisk # Store abborer drikker mer|Små abborer har tykkere skall|Store abborer lever i salt vann # De går fra å spise insekter til fisk, og rykker dermed opp et ledd i næringskjeden. # Hva spiser abboren når den blir stor?
+5 # En fiskeforening vil teste om vannet er blitt **renere** på ti år. Hva må de passe på? # sammenligne fisk av samme størrelse # bruke bare de største fiskene i år|måle på en varm dag|bytte innsjø # Ellers kan en forskjell bare skyldes at fiskene er eldre eller yngre. # Hva mer enn år kan forklare forskjellen?` },
+      { n: [3, 5], hva: "PCB i sjøfugl fra Arktis, med år 1990 satt til 100 (avrundede tall, laget for øving):", x: ["År", ""], y: ["PCB", "(1990 = 100)"], xs: [1990, 2000, 2010, 2020], ys: [100, 60, 36, 22], vis: "soyler", regn: false, q: `3 # Omtrent hvor stor er nedgangen per **tiår**? # 40 % # 100 %|10 %|78 % # 60 : 100 = 0,6 og 36 : 60 = 0,6. Hvert tiår er det 60 % igjen. # Del ett tall på det forrige.
+4 # Hva ventes i **2030**, hvis farten er den samme? # omtrent 13 # omtrent 0|omtrent 22|omtrent −16 # 22 · 0,6 ≈ 13. # Gang med samme faktor en gang til.
+5 # Hvorfor blir ikke mengden **null** med en gang stoffet er forbudt? # Gamle produkter og bunnslam slipper det fortsatt ut # Dyrene lager PCB selv|Forbudet gjaldt ikke for fugler|PCB er blitt mer giftig # PCB finnes i gamle bygninger, og det ligger lagret i havbunnen. # Hvor finnes stoffet som alt er laget?` }
+    ])],
+    [1, 2, 4, r => { const x = r.av([["stor gjedde fra et skogsvann", "Alle bør la være", "Stor rovfisk i ferskvann har mye kvikksølv."], ["brunmaten i en krabbe, til en femåring", "Barn bør la være", "Den kan ha mye dioksiner og PCB. Det hvite kjøttet er greit."], ["hvitt kjøtt fra krabbeklo", "Greit for alle", "Det har lite fett og lite av miljøgiftene."], ["torskefilet fra butikken", "Greit for alle", "Den er mager, og havet utenfor kysten er lite forurenset."], ["rognleverpostei til en gravid", "Gravide bør la være", "Leveren lagrer fettløselige miljøgifter."], ["selvfisket ferskvannsørret på 1,5 kg", "Alle bør la være", "Rådet gjelder ørret og røye over én kilo."]]); return { type: "valg", sp: `Hva er Mattilsynets råd om **${x[0]}**?`, svar: x[1], feil: ["Alle bør la være", "Greit for alle", x[1].startsWith("Barn") || x[1].startsWith("Gravide") ? "Bare voksne menn bør la være" : "Bare barn bør la være"].filter(q => q !== x[1]).slice(0, 3), losning: `${x[2]} Mattilsynet oppdaterer rådene, så sjekk nettsiden deres.`, hint: "Tenk på fettinnhold, alder på dyret og hvem som skal spise." }; }]
+  ]
+});
+
+/* ============================== TILTAK FOR HELSE OG MILJØ ============================== */
+FIG.ti_trapp = () => F.flyt(["Unngå stoffet", "Bytt til noe tryggere", "Stopp utslippet", "Rens", "Rydd opp"]);
+FIG.ti_rens = () => F.bilde("renseanlegg", { navn: true });
+FIG.ti_liv = () => F.bilde("livslop", { navn: true });
+FIG.ti_sirk = () => F.bilde("sirkeloko", { navn: true });
+FIG.ti_tid = () => F.tidslinje([[1980, "ny bruk av PCB forbudt i Norge"], [2004, "Stockholmkonvensjonen gjelder"], [2017, "Minamatakonvensjonen gjelder"], [2026, "grense for PFAS i norsk drikkevann"]]);
+FIG.ti_vei = () => F.tabell([["Tiltak i en forurenset fjord", "Pris", "Virkning"], ["gjøre ingenting, men overvåke", "lav", "tar mange tiår"], ["dekke bunnen med ren masse", "middels", "rask, må holde tett"], ["grave opp slammet", "høy", "fjerner giften, kan virvle den opp"]]);
+FIG.ti_pfas = () => F.tabell([["Vannkilde", "Sum av fire PFAS (ng/l)"], ["A", "1,2"], ["B", "3,6"], ["C", "9,0"], ["D", "0,4"]]);
+FIG.ti_merk = () => F.tabell([["Merking", "Betyr"], ["Svanemerket", "strenge krav til miljø og kjemikalier"], ["død fisk og tre", "skadelig for vannmiljøet"], ["utropstegn", "kan irritere hud eller øyne"], ["overkrysset søppeldunk", "skal leveres som elavfall"]]);
+lag({
+  id: "nfp-tiltak", kap: "Miljøgifter", navn: "Tiltak for helse og miljø", ikon: "♻️", om: "Forbud, rensing, opprydding og egne valg: hva som virker, og hvordan du vurderer det.",
+  forklar: () => [
+    { t: "Tiltak kan settes inn på mange steder, men rekkefølgen betyr noe. Det er nesten alltid billigst og best å stoppe problemet **ved kilden**. Når giften først er spredd i et hav, er den nesten umulig å samle inn.", f: FIG.ti_trapp() },
+    { t: "**Internasjonale avtaler** er nødvendige fordi gift krysser grenser. **Stockholmkonvensjonen** (gjelder fra 2004) forbyr eller begrenser stoffer som PCB og DDT. **Minamatakonvensjonen** (fra 2017) gjelder kvikksølv. Den er oppkalt etter en by i Japan der tusener ble syke av fisk med kvikksølv på 1950-tallet.", f: FIG.ti_tid() },
+    { t: "**Lover i Norge og EU.** Regelverket **REACH** krever at produsentene dokumenterer hvor farlige stoffene er. Den norske **prioritetslista** har over 35 stoffer og stoffgrupper som skal fases ut (Miljødirektoratet, 2025). Fra 2026 er det en grense på 4 ng/l for summen av fire PFAS i norsk drikkevann. EU vurderer et bredt forbud mot PFAS, men det var ikke vedtatt høsten 2026." },
+    { t: "**Rensing.** Et renseanlegg fjerner søppel, sand og slam, og bakterier bryter ned det organiske. Miljøgifter er vanskeligere, fordi de *ikke* brytes ned. De havner i slammet eller renner videre. Derfor må de helst aldri i avløpet.", f: FIG.ti_rens() },
+    { t: "**Opprydding.** Gammel forurensning ligger i jord og på havbunnen. Man kan grave den bort, dekke den til eller la den ligge og følge med. Hvert valg har fordeler og ulemper, og det må vurderes for hvert sted.", f: FIG.ti_vei() },
+    { t: "**Hva kan du gjøre?**\n• Lever elektronikk, maling, batterier og lyspærer til gjenvinning. Hell aldri kjemikalier i sluken.\n• Se etter miljømerker og faresymboler.\n• Følg rådene fra Mattilsynet.\n• Bruk tingene lenger. Da trengs det færre nye stoffer.", f: FIG.ti_merk() },
+    { t: "**På jobben.** Mange yrker møter miljøgifter: PCB i gamle vindusfuger, kvikksølv i gamle brytere og PFAS i brannskum. Farlig avfall skal sorteres, merkes og leveres til godkjent mottak. **Sikkerhetsdatabladet** forteller hvordan stoffet skal håndteres." },
+    { t: "Når du **vurderer et tiltak**, kan du spørre:\n1. Hvor mye virker det, og hvor raskt?\n2. Hva koster det, og hvem betaler?\n3. Kan det gi nye problemer?\n4. Hvor sikker er kunnskapen?\n\nDe første spørsmålene er faglige. Hvor mye det *er verdt*, må vi bestemme sammen.", f: FIG.ti_sirk() }
+  ],
+  B: `1 # farlig avfall # avfall som skal leveres til godkjent mottak
+1 # kildesortering # å skille avfall så det kan brukes igjen
+1 # miljømerke # merke som viser at et produkt oppfyller miljøkrav
+2 # Stockholmkonvensjonen # avtale om stoffer som PCB og DDT
+2 # Minamatakonvensjonen # avtale om kvikksølv
+2 # sirkulær økonomi # å bruke, reparere og gjenvinne så lite går tapt
+3 # REACH # regelverk i EU og EØS om kjemikalier
+3 # sikkerhetsdatablad # papir som forteller hvordan et stoff skal håndteres
+3 # utfasing # at bruken stoppes litt etter litt
+4 # substitusjon # å bytte et farlig stoff med et mindre farlig
+4 # grenseverdi # høyeste tillatte mengde av et stoff`,
+  P: `1 # Det er best å stoppe giften før den slipper ut # Det er best å vente til giften er spredt og så samle den inn
+1 # Batterier og elektronikk skal leveres til gjenvinning # Batterier kan kastes i restavfallet
+2 # Miljøgifter krysser landegrenser og krever internasjonale avtaler # Hvert land kan løse problemet med miljøgifter helt alene
+2 # Bakteriene i renseanlegget bryter ned matrester og kloakk # Bakteriene i renseanlegget bryter ned all PCB og PFAS
+3 # Et forbud virker ofte først etter mange år i naturen # Et forbud gjør naturen ren samme år
+3 # Et erstatningsstoff må også undersøkes # Et erstatningsstoff er alltid ufarlig
+4 # Å dekke til forurenset bunn kan hindre spredning # Å dekke til forurenset bunn bryter ned giften
+4 # Grenseverdier settes med en sikkerhetsmargin # Under grenseverdien er et stoff alltid nyttig
+5 # Fakta sier hva et tiltak gjør, verdier sier hva det er verdt # Naturvitenskapen avgjør alene hvilket tiltak et samfunn må velge`,
+  Y: `1 # Gammel maling og batterier er [farlig avfall|matavfall|restavfall] og skal leveres til [godkjent mottak|sluken|komposten].
+2 # Stoffer som PCB er regulert i [Stockholmkonvensjonen|Minamatakonvensjonen]. Kvikksølv er regulert i [Minamatakonvensjonen|Stockholmkonvensjonen].
+3 # Det er mest effektivt å sette inn tiltak ved [kilden|havbunnen], fordi giften er [samlet|spredd] der.
+4 # Å bytte et farlig stoff med et mindre farlig kalles [substitusjon|gjenvinning|destillasjon]. Det nye stoffet må [undersøkes|skjules] først.
+5 # Fra 2026 er grensen for summen av fire PFAS i norsk drikkevann [4 ng/l|4 mg/l|4 g/l]. En nanogram er en [milliarddel|tusendel|milliondel] av et gram.`,
+  K: `2 # Slik renses avløpsvannet. Sett i rekkefølge. # En rist stopper det største|Sand synker til bunnen|Slam skilles ut|Bakterier bryter ned resten|Rent vann slippes ut
+3 # Sett tiltakene etter hvor tidlig i kjeden de virker, tidligst først. # La være å bruke stoffet|Hindre at det slipper ut fra fabrikken|Rense vannet som er blitt forurenset|Fraråde folk å spise fisken
+4 # Slik kan et stoff bli forbudt. Sett i rekkefølge. # Forskere oppdager at stoffet hoper seg opp|Flere undersøkelser bekrefter skade|Myndighetene foreslår forbud|Bransjen og andre uttaler seg|Forbudet blir vedtatt og kontrollert`,
+  S: [
+    { n: [1, 3], sp: "Hvor skal det leveres?", k: ["Farlig avfall eller elavfall", "Matavfall", "Restavfall eller annen sortering"], t: `0 # halvtom boks med oljemaling
+0 # gammel mobiltelefon
+0 # brukte batterier
+0 # sprøytemiddel mot ugress
+0 # lysrør med kvikksølv
+1 # potetskrell
+1 # kaffegrut
+2 # skitten bleie
+2 # tom pappeske`, hint: "Er det kjemikalier, strøm, mat eller noe annet?" },
+    { n: [2, 5], sp: "Hvem må gjøre dette?", k: ["Den enkelte", "Bedriften", "Myndigheter og stater"], t: `0 # levere tom sprayboks til miljøstasjonen
+0 # sjekke rådene før selvfisket gjedde spises
+1 # bytte ut et giftig stoff i produksjonen
+1 # rense utslippet fra fabrikken
+1 # skrive sikkerhetsdatablad til produktet
+2 # forhandle om en internasjonal avtale
+2 # sette en grenseverdi for drikkevann
+2 # overvåke miljøgifter i Arktis over mange år`, hint: "Hvem har makt og ansvar til å gjøre akkurat dette?" }
+  ],
+  I: [{ b: "renseanlegg", n: [2, 4], sp: "Hvilket steg i renseanlegget er merket med spørsmålstegn?", d: `2 # inn # risten # stopper kluter, plast og annet søppel
+2 # sand # sandfanget # sand og grus synker ned
+2 # slam # bunnfellingen # slammet legger seg på bunnen
+2 # bio # bakteriene # spiser det organiske i vannet
+2 # ut # det rensede vannet # går til elv eller fjord` },
+  { b: "sirkeloko", n: [2, 4], sp: "Hva er merket med spørsmålstegn?", d: `2 # linje # lineær økonomi # ta, lag, bruk og kast
+2 # rep # å reparere # tingen varer lenger
+2 # om # å ombruke # noen andre bruker tingen
+2 # gjen # å gjenvinne # materialet blir til noe nytt` }],
+  V: { I: 1.6 },
+  Q: `1 # Hvor er det **best** å stoppe en miljøgift? # ved kilden, før den slipper ut # i havet, når den er tynnet ut|i fisken, når den er målt|i mennesket, med medisin # Når den er spredd, er den nesten umulig å samle inn. # Når er giften samlet på ett sted? # ti_trapp
+1 # Hva skal du gjøre med en halvfull boks **sprøytemiddel** du ikke trenger? # levere den som farlig avfall # helle den i vasken|tømme den i jorda|kaste den i restavfallet # Stoffene kan skade vannmiljøet, og renseanlegget klarer ikke å fjerne alt. # Hva står det på avfallssiden til kommunen?
+1 # Hva betyr symbolet med en **død fisk og et tre**? # stoffet er skadelig for vannmiljøet # stoffet er laget av fisk|stoffet kan spises av dyr|stoffet kan helles i vann # Slike produkter skal aldri i avløpet. # Hvem på bildet tar skade? # ti_merk
+1 # Hvorfor er det bra å bruke klær og elektronikk **lenge**? # Det trengs færre råvarer, kjemikalier og mindre avfall # Gamle ting har alltid færre miljøgifter|Da slipper vi å vaske dem|Nye ting er forbudt # Mye av miljøbelastningen skjer når tingen lages. # Hvor i livsløpet er utslippene store? # ti_liv
+1 # Hva er **målet** med Minamatakonvensjonen? # mindre utslipp av kvikksølv # mer handel med fisk|billigere strøm|å verne japanske tempel # Den er oppkalt etter byen der mange ble kvikksølvforgiftet. # Hvilket stoff handlet katastrofen om?
+2 # Hvilken vannkilde er **over** den norske grensen på 4 ng/l? # C # A|B|D # 9,0 er mer enn det dobbelte av grensen. (Tallene er laget for øving.) # Finn tallet som er større enn 4. # ti_pfas
+2 # Hvorfor klarer ikke renseanlegget å fjerne **alle** miljøgifter? # Bakteriene kan ikke bryte dem ned # Vannet renner for fort|Miljøgifter er for store for risten|Anleggene er bare for regnvann # Noe blir igjen i slammet og må håndteres. Noe følger vannet ut. # Hva er kjennetegnet på en miljøgift? # ti_rens
+2 # Hvorfor trengs **internasjonale** avtaler? # Miljøgifter flyttes med vind, hav og varer over grensene # Norge har ikke egne lover|Alle land har de samme fabrikkene|Avtaler er gratis å følge # Selv om ett land forbyr stoffet, kan det komme fra andre. # Stopper vinden ved grensen?
+2 # Hva er forskjellen på **ombruk** og gjenvinning? # Ombruk er å bruke tingen igjen, gjenvinning er å lage noe nytt av materialet # Det er to ord for det samme|Ombruk gjelder bare klær|Gjenvinning er å brenne avfall # Ombruk krever som regel mindre energi. # Blir tingen den samme, eller blir den smeltet om? # ti_sirk
+2 # Hvor lang tid gikk det fra norsk forbud mot ny bruk av PCB til Stockholmkonvensjonen **begynte å gjelde**? # 24 år # 4 år|46 år|13 år # 2004 − 1980 = 24. Internasjonale avtaler tar tid. # Finn de to årstallene. # ti_tid
+3 # Et snekkerlag river et hus fra 1970 og finner **gamle isolerglassvinduer**. Hva må de tenke på? # Fugene kan inneholde PCB og må leveres som farlig avfall # Glasset kan alltid gjenbrukes i nye hus|Vinduene kan knuses på tomta|Ingenting, for forbudet gjaldt etter 1980 # Forbudet gjaldt *ny* bruk. Det som alt var satt inn, er der fortsatt. # Når ble PCB forbudt?
+3 # Hva er **fordelen** med å grave opp forurenset slam, sammenlignet med å dekke det til? # Giften blir fjernet fra fjorden # Det er billigst|Det virvler aldri opp noe|Det krever ingen deponi # Ulempen er prisen og faren for å spre giften under arbeidet. # Hva står i kolonnen for virkning? # ti_vei
+3 # Et firma bytter ut ett PFAS-stoff med et **nytt PFAS-stoff**. Hva er risikoen? # At det nye stoffet er like varig og kanskje like giftig # At produktet slutter å virke straks|At det nye stoffet brytes ned for raskt|At det nye stoffet er naturlig # Det er grunnen til at EU vurderer å regulere hele gruppen samlet. # Hva har stoffene i gruppen til felles?
+3 # Et land vil bruke **DDT mot malariamygg** i hus. Hva må veies mot hverandre? # færre malariadødsfall mot skade på miljø og helse # penger mot farge på veggene|mygg mot isbjørn alene|ingenting, for DDT er alltid ulovlig # Stockholmkonvensjonen har et unntak for dette, men oppfordrer til å finne andre metoder. # Hvem får nytten, og hvem bærer risikoen?
+3 # Hva er hensikten med **føre-var-prinsippet** når et nytt stoff skal på markedet? # å unngå skade som ikke kan rettes opp # å forby alle kjemikalier|å gjøre produkter dyrere|å vente til noen blir syke # Produsenten må vise at bruken er trygg, i stedet for at samfunnet må bevise skade. # Hva lærte vi av PCB?
+4 # Rensing av PFAS fra et drikkevann koster 30 millioner. Et alternativ er å bytte **vannkilde** for 45 millioner. Hvilken opplysning er viktigst for å velge? # om filtrene må byttes og hva det koster hvert år # hvilken farge rørene har|hvor mange som liker vannet kaldt|hva naboen betaler for strøm # Et billig tiltak kan bli dyrt over tid. Man må også sjekke om den nye kilden er trygg. # Er byggeprisen hele kostnaden?
+4 # Hvorfor er det ofte uenighet om et **forbud**, selv når fakta er kjent? # Folk legger ulik vekt på helse, arbeidsplasser og kostnader # Fakta gjelder ikke for kjemikalier|Forbud virker aldri|Alle er egentlig enige # Kunnskapen må ligge til grunn, men verdiene avgjør hva vi gjør med den. # Hva kommer i tillegg til kunnskapen?
+4 # Hvordan kan en **sirkulær** økonomi gi et problem med miljøgifter? # Gamle giftstoffer kan følge med inn i nye produkter # Gjenvinning lager nye grunnstoffer|Reparerte ting blir giftige av alder|Ombruk øker utslippet av metan # Derfor må produkter lages uten farlige stoffer fra starten, og materialet må sorteres riktig. # Hva skjer med tilsetningene i gammel plast når den smeltes om? # ti_sirk
+4 # En skismøring uten fluor glir litt dårligere. Likevel ble **fluor forbudt** i skirenn fra 2023. Hvilken avveining ligger bak? # Miljø og helse ble vurdert som viktigere enn litt bedre gli # Fluor var blitt for billig|Skiene ble for raske for tilskuerne|Fluor er et grunnstoff som er sjeldent # Fluorstoffene er PFAS. Forbudet krevde også en test som kunne avsløre juks. # Hvilken type stoff er det i fluorsmøring?
+5 # Et stoff er forbudt i Norge, men finnes i **importerte leker** kjøpt på nettet. Hva er det mest treffsikre tiltaket? # felles regler og kontroll av nettbutikker og import # et strengere forbud i Norge alene|å fraråde barn å leke|å rense avløpsvannet # Forbudet finnes alt. Problemet er at varene slipper forbi kontrollen. # Hvor er hullet i systemet?
+5 # Fra 1991 til 2024 sank PCB i isbjørn med omtrent 5,6 % i året, men **PFAS øker** igjen i noen arter. Hva er den beste konklusjonen? # Forbud virker, men må komme tidlig og gjelde riktige stoffer # Forbud har ingen virkning|PCB er ikke lenger giftig|Arktis er rent nå # Det ene stoffet ble regulert for lenge siden, det andre er fortsatt i bruk i mange produkter. # Hva er forskjellen på hvordan stoffene er regulert?`,
+  X: [
+    [1.6, 2, 5, (r, n) => { const k = r.hel(0, 3); return [() => { const t = r.av([8, 10, 12, 15]), a = r.av([80, 100, 160, 200, 400]), m = r.hel(1, 4), v = rund(a / 2 ** m, 2); return rt({ sp: `Mengden av en miljøgift i fisken i en fjord halveres hvert **${t}. år** etter et forbud. Den starter på ${a} µg/kg. Hvor mye er det etter **${t * m} år**?`, svar: v, enhet: "µg/kg", tol: v * .01, t: `${t * m} år er ${m} ${m === 1 ? "halvering" : "halveringer"}.`, l: [`${a}\\cdot \\left(\\frac{1}{2}\\right)^{${m}}=${tall(v)}`], hint: "Hvor mange halveringer blir det?" }); }, () => { const a = r.av([5, 8, 10, 12, 20, 40]), p = r.av([80, 90, 95, 75]), v = rund(a * (1 - p / 100), 2), ok = v <= 4; return { type: "valg", sp: `Et drikkevann har **${a} ng/l** av fire PFAS til sammen. Et filter fjerner **${p} %**. Grensen er 4 ng/l. Er vannet innenfor etter rensing?`, svar: ok ? "Ja, det er innenfor" : "Nei, det er fortsatt over", feil: [ok ? "Nei, det er fortsatt over" : "Ja, det er innenfor", "Det kan ikke regnes ut"], losning: `Det er ${100 - p} % igjen: $${a}\\cdot ${tall(rund(1 - p / 100, 2))}=${tall(v)}$ ng/l. Det er ${ok ? "ikke mer enn" : "mer enn"} 4 ng/l.`, hint: "Hvor mange prosent er igjen etter filteret?" }; }, () => { const m = r.av([2, 5, 8, 10, 20]), pr = r.av([1500, 2000, 3000, 4000]), v = m * pr; return { type: "tall", sp: `Det skal fjernes **${m} tonn** forurenset jord fra en tomt. Det koster ${tall(pr)} kroner per tonn å levere den til godkjent mottak. Hva blir prisen?`, svar: v, enhet: "kroner", losning: `$${m}\\cdot ${tall(pr)}=${tall(v)}$ kroner. Prinsippet er at den som forurenser, skal betale.`, hint: "Gang antall tonn med prisen for ett tonn." }; }, () => { const f = r.av([120, 200, 250, 400, 600]), p = r.av([5, 10, 20, 25]), v = f * p / 100; return { type: "tall", sp: `En fabrikk slapp ut ${f} kg av et stoff i året. Med nytt renseanlegg er utslippet **${p} %** av det gamle. Hvor mye slippes ut nå?`, svar: v, enhet: "kg", losning: `$${tall(p / 100)}\\cdot ${f}=${tall(v)}$ kg. Det er ${tall(f - v)} kg mindre enn før.`, hint: "Regn ut prosenten av det gamle utslippet." }; }][k](); }],
+    [1.4, 2, 5, dataQ([
+      { n: [2, 5], hva: "En kommune målte et miljøskadelig stoff i avløpsvannet før og etter en kampanje om å levere farlig avfall (tallene er laget for øving):", x: ["År", ""], y: ["Mengde", "kg per år"], xs: [2021, 2022, 2023, 2024, 2025], ys: [50, 49, 31, 28, 27], vis: "soyler", regn: false, q: `2 # Når ser det ut til at kampanjen **startet**? # mellom 2022 og 2023 # mellom 2021 og 2022|mellom 2024 og 2025|før 2021 # Der er det store spranget, fra 49 til 31. # Hvor er den største endringen?
+3 # Hvor mange **prosent** lavere var 2025 enn 2021? # 46 % # 27 %|23 %|85 % # (50 − 27) : 50 = 0,46. # Finn nedgangen, og del på det det var.
+4 # Hva må du sjekke før du sier at **kampanjen** var årsaken? # om noe annet endret seg samtidig, som en fabrikk som la ned # om tallene er skrevet med riktig farge|om alle likte kampanjen|om vannet var kaldt # En kommune uten kampanje kan brukes som sammenligning. # Hva annet kan ha gitt samme fall?
+5 # Nedgangen flater ut etter 2023. Hva kan være et fornuftig **neste tiltak**? # finne de siste kildene og sette inn tiltak der # gjenta den samme kampanjen for alltid|slutte å måle|heve grenseverdien så tallet blir innenfor # Når de fleste har endret vaner, må resten finnes med målinger lenger opp i rørnettet. # Hvor kommer de siste 27 kiloene fra?` },
+      { n: [2, 5], hva: "Tre forslag for å fjerne en miljøgift fra et badevann (tallene er laget for øving):", x: ["Forslag", ""], y: ["Fjerner", "%"], xs: ["Filter", "Tildekking", "Graving"], ys: [40, 75, 95], vis: "soyler", regn: false, q: `2 # Hvilket forslag fjerner eller stopper **mest**? # graving # filter|tildekking|alle er like # 95 % er høyest. # Finn den høyeste søylen.
+3 # Graving koster ti ganger så mye som tildekking. Hvilket spørsmål er da **viktigst**? # Er de siste 20 prosentpoengene verdt prisen? # Hvilket ord er lettest å uttale?|Er 95 mer enn 75?|Hvilken farge har gravemaskinen? # Svaret avhenger av hvor farlig stoffet er, og hva pengene ellers kunne vært brukt til. # Hva får du ekstra for pengene?
+5 # Målinger viser at giften kommer fra en **bekk** som fortsatt er forurenset. Hva bør gjøres først? # stoppe tilførselen fra bekken # grave opp alt slammet|dekke til bunnen|bygge en større badestrand # Ellers blir badevannet forurenset på nytt, uansett tiltak. # Hvor er kilden?` }
+    ])],
+    [1.4, 2, 5, r => { const x = r.av([
+      ["Et kullkraftverk i et annet land slipper ut kvikksølv som havner i norske innsjøer.", "En internasjonal avtale med krav til rensing", ["Et norsk forbud mot kull", "Å dekke innsjøene med plast", "En kampanje om å spise mer gjedde"], "Kilden ligger utenfor Norge. Da må landene bli enige."],
+      ["Barn i en barnehage leker på jord med mye bly fra en gammel vei.", "Bytte ut eller dekke til jorda", ["Vente til blyet brytes ned", "Be barna holde pusten", "En avtale mellom alle land"], "Bly er et grunnstoff og brytes aldri ned. Barna må hindres i å få det i seg."],
+      ["Et brannøvingsfelt lekker PFAS til en bekk.", "Stanse bruken og rense vannet fra feltet", ["Vanne feltet mer så stoffet tynnes ut", "Sette ut mer fisk i bekken", "Vente til bakteriene har spist stoffet"], "Uttynning fjerner ikke stoffet, og det brytes nesten ikke ned."],
+      ["En familie fisker store gjedder og spiser dem hver uke.", "Følge kostrådene og velge annen fisk", ["Koke fisken lenger", "Skylle fisken i kaldt vann", "Bare spise halen"], "Kvikksølv sitter i kjøttet og forsvinner ikke ved koking eller skylling."],
+      ["En fabrikk bruker et giftig løsemiddel, og det finnes et tryggere som virker like godt.", "Bytte til det tryggere stoffet", ["Bygge en høyere pipe", "Slippe det ut om natta", "Merke fabrikken med et skilt"], "Substitusjon fjerner problemet ved kilden. En høy pipe sprer det bare lenger."],
+      ["Gamle lysrør med kvikksølv knuses i en container.", "Levere dem hele til godkjent mottak", ["Legge dem i glassbeholderen", "Grave dem ned dypt", "Kaste dem i restavfallet"], "Kvikksølvdampen slipper ut når rørene knuses."]
+    ]); return { type: "valg", sp: `${x[0]}\n\nHvilket tiltak er **best egnet**?`, svar: x[1], feil: x[2], losning: x[3], hint: "Hvor er kilden, og hva fjerner eller stopper faktisk stoffet?" }; }],
+    [.6, 5, 5, r => { const x = r.av([["å forby all PFAS i klær og utstyr", "PFAS brytes nesten ikke ned og hoper seg opp i dyr og mennesker. Et forbud stopper problemet ved kilden, og det er billigere enn å rense drikkevann i mange tiår. Samtidig brukes PFAS i medisinsk utstyr og verneklær der det ikke finnes gode erstatninger ennå. Et forbud kan derfor ha unntak som blir vurdert på nytt etter noen år. Jeg mener at vanlige klær bør komme først, fordi nytten der er liten. Usikkerheten er om erstatningsstoffene er tryggere."], ["å dekke til bunnen i en havn som er forurenset med PCB", "PCB ligger i slammet og blir tatt opp av dyr på bunnen, og så av fisk. Et lag med ren masse hindrer at stoffet kommer ut. Det virker raskt og koster mindre enn å grave opp alt. Ulempen er at giften fortsatt er der, og at ankere og propeller kan ødelegge laget. Derfor må området overvåkes. Tiltaket er godt hvis alle kilder på land er stoppet først. Ellers blir det nye laget også forurenset."]]); return { type: "fri", lang: true, uprovd: true, sp: `Vurder tiltaket: **${x[0]}**.\n\nForklar hvordan det virker, hva som er fordeler og ulemper, og hva du ville trengt å vite for å bestemme deg.`, eksempel: x[1], sjekk: ["Har du forklart hvorfor stoffet er et problem?", "Har du sagt om tiltaket virker ved kilden eller etterpå?", "Har du med minst én fordel og én ulempe?", "Har du nevnt noe som er usikkert eller må undersøkes?", "Har du en begrunnet konklusjon?"], min: 45, losning: "En god vurdering bruker kunnskap om stoffet, ser på både virkning og kostnad, og sier hva som er usikkert." }; }]
   ]
 });
 }

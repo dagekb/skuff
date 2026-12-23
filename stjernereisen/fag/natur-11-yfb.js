@@ -191,7 +191,7 @@ yf({
     { t: "**Rust** trenger både vann og oksygen. Se på reagensrørene: Tar vi bort én av delene, ruster ikke spikeren. Salt gjør at det går fortere, og derfor er veisalt og sjøluft hardt for biler og bruer.", f: F.bilde("rust", { utforsk: true }) },
     { t: "Vi kan stoppe rust på tre måter. **Maling** holder vann og luft ute. **Sink** (forsinking) beskytter også når det kommer en ripe, fordi sinken gir fra seg elektroner i stedet for jernet. En **offeranode** er en klump sink som ofres. Trykk og se.", f: F.bilde("korrosjonsvern", { utforsk: true }) },
     { t: "**Aluminium** lager sitt eget tynne, tette lag av oksid. Ved **eloksering** gjøres laget tykkere, og det kan farges. **Rustfritt stål** har krom som lager et slikt lag av seg selv. Men sterke syrer, klor og salt kan skade begge.", f: F.tabell([["Materiale", "Vanlig behandling"], ["Stål ute", "forsinking eller maling"], ["Aluminium", "eloksering, pulverlakk"], ["Kledning av tre", "beis eller maling"], ["Benkeplate av tre", "olje eller lakk"], ["Terrassebord", "impregnering, olje"]]) },
-    { t: "**Tre** må beskyttes mot fukt, sopp og UV-lys. **Beis** trekker inn, **maling** og **lakk** legger seg utenpå, og **olje** fyller fibrene. Trykkimpregnert tre er behandlet med kobber. Avkapp og gammelt impregnert tre er **farlig avfall** og skal aldri brennes i ovn eller på bål." },
+    { t: "**Tre** må beskyttes mot fukt, sopp og UV-lys. **Beis** trekker inn, **maling** og **lakk** legger seg utenpå, og **olje** fyller fibrene. Trykkimpregnert tre er behandlet med kobber. Eldre impregnert tre kan inneholde arsen eller kreosot og er **farlig avfall**. Fordi det er vanskelig å se forskjell, leveres alt impregnert tre for seg på gjenvinningsstasjonen. Det skal aldri brennes i ovn eller på bål." },
     { t: "Mange midler er helsefarlige før de har tørket. **Løsemidler** kan skade nervesystemet, og støv fra sliping skader lungene. Noen typer to-komponents lakk, lim og byggskum har **isocyanater**, som kan gi varig astma. Den som bruker dem på jobb, må ha egen opplæring. Les databladet, bruk avsug, hansker og riktig maske.", f: F.bilde("verneutstyr", { utforsk: true }) },
     { t: "En fare mange ikke kjenner: Filler med **linolje** eller annen olje som tørker, kan **ta fyr av seg selv**. Oljen reagerer med oksygen, det blir varmt, og i en krøllet fille slipper ikke varmen ut. Legg fillene i vann i en metallboks med lokk, eller følg det som står på boksen." },
     { t: "Hvor mye trenger du? **Dekkevnen** står på spannet, for eksempel 8 m² per liter. Riktig mengde sparer både penger og farlig avfall. Vannbaserte produkter gir mindre løsemidler i lufta, men tåler ikke alltid like mye. Da må du vurdere hvor lenge behandlingen varer.", f: F.steg([R`V=\frac{\text{areal}\cdot\text{strøk}}{\text{dekkevne}}`, R`V=\frac{40\cdot 2}{8}=10\,\text{L}`]) }
@@ -199,7 +199,7 @@ yf({
   Q: `
 1 # Hva må til for at jern skal ruste? # Vann og oksygen # Bare vann|Bare oksygen|Lys og varme # Mangler én av delene, ruster ikke jernet.
 1 # Hvilken overflatebehandling trekker **inn** i treet? # Beis # Lakk ~ Den legger seg som en film utenpå.|Pulverlakk|Eloksering # Beis og olje trekker inn, mens maling og lakk danner en film.
-1 # Hvor skal avkapp av trykkimpregnert tre leveres? # Som farlig avfall # I vedkurven ~ Røyken og asken kan være giftig.|I matavfallet|I papirdunken # Impregnert tre inneholder kobber, og gammelt kan ha arsen. Det skal aldri brennes hjemme.
+1 # Hvor skal avkapp av trykkimpregnert tre leveres? # For seg på gjenvinningsstasjonen #  I vedkurven ~ Røyken og asken kan være giftig.|I matavfallet|I papirdunken # Impregnert tre inneholder kobber. Gammelt kan ha arsen og er farlig avfall. Det skal aldri brennes hjemme.
 12 # I hvilket rør ruster spikeren? # I røret med både vann og luft # I røret med bare tørr luft|I røret med kokt vann og olje på toppen|I alle rørene # I de to andre mangler enten vann eller oksygen. # Hvilke to ting trengs? # rust
 2 # Hvorfor beskytter sink jernet selv om det er en ripe i belegget? # Sink gir lettere fra seg elektroner enn jern # Sink er hardere enn jern og stopper alle riper | Sinken smelter og renner over ripen i regnvær | Jern kan ikke ruste når det ligger ute i vinden # Sinken løses opp i stedet for jernet så lenge de har kontakt.
 2 # Hva heter det når det naturlige oksidlaget på aluminium gjøres tykkere? # Eloksering # Forsinking ~ Det gjelder stål.|Impregnering|Herding # Laget er hardt og kan farges.
@@ -212,7 +212,7 @@ yf({
 3 # Dette symbolet står på spannet. Hva betyr det? # Kan gi alvorlig skade på helsa over tid # Er etsende ~ Det symbolet viser væske som tærer på en hånd og en plate.|Er lett å tenne|Er farlig for fisk # Symbolet brukes blant annet for stoffer som kan gi kreft, astma eller skade på organer. Les databladet før du åpner. # Se på brystkassa i symbolet. # fare
 34 # Du skal male 60 m² to strøk. Malingen dekker 8 m² per liter. Hvor mye trenger du? # 15 L # 7,5 L ~ Det er bare ett strøk.|30 L|480 L # 60 · 2 : 8 = 15 L.
 4 # En kunde vil ha den billigste malingen, som må males på nytt hvert fjerde år. Den dyre varer i tolv. Hva bør du regne med? # Pris og arbeid per år # Bare prisen på spannet | Fargen på naboens hus | Hvor tungt spannet er å bære hjem # Arbeidet er ofte dyrere enn malingen. Tre runder med billig maling gir også mer avfall.
-4 # Hvorfor velger noen kjerneved av furu i stedet for impregnert tre på terrassen? # Den har naturlige stoffer som bremser råte, og blir ikke farlig avfall # Den er like hard som stål|Den råtner aldri, uansett hvor våt den er|Den trenger ikke skruer # Kjerneveden har harpiks og andre stoffer. Den er dyrere og må sorteres godt, men er vanlig treavfall etterpå.
+4 # Hvorfor velger noen kjerneved av furu i stedet for impregnert tre på terrassen? # Den har naturlige stoffer som bremser råte, og er vanlig treavfall etterpå # Den er like hard som stål|Den råtner aldri, uansett hvor våt den er|Den trenger ikke skruer # Kjerneveden har harpiks og andre stoffer. Den er dyrere og må sorteres godt. Impregnert tre må leveres for seg.
 4 # Hva er en ulempe med **vannbasert** maling i kaldt og fuktig vær? # Den tørker sakte og kan få dårlig feste # Den tar lettere fyr enn alt annet på verkstedet | Den gir fra seg mer løsemidler enn oljemaling | Den fryser til is på noen sekunder ved 10 °C # Les på spannet hvilken temperatur som trengs. Vannbasert gir til gjengjeld mindre løsemidler i lufta.
 45 # Et verksted går fra løsemiddelholdig til vannbasert lakk. Hvem har størst nytte av det i hverdagen? # De som lakkerer # Kundene som henter bilen|De som lager spannene|Naboene i en annen by # De puster inn mindre løsemidler. Men sliping og sprøyting krever fortsatt verneutstyr.
 5 # Malingen på en ny bu flasser etter ett år, bare på sørveggen. Hvilken forklaring er mest sannsynlig? # Sola varmet veggen, så den tørket for fort # Treet i sørveggen er yngre enn resten | Det regner bare på sørvegger | Fargen var for lys for denne veggen # Sterk sol og varm vegg kan gi dårlig feste, og veggen får mest UV-lys etterpå. Sjekk også om treet var tørt.
@@ -220,7 +220,7 @@ yf({
 5 # En bro ved sjøen skal vare i 100 år. Forslagene er å male hvert 15. år, eller å bruke forsinket stål som males utenpå. Hva taler for det siste? # Sinken beskytter også der malingen sprekker, så det går lenger mellom vedlikehold # Det trengs aldri ettersyn av broen igjen | Broen blir lettere enn om den bare var malt | Det er billigst akkurat den dagen den bygges # To slags vern sammen varer lenger, og det blir færre stengninger. Det koster mer i starten.`,
   P: `
 1 # Rust trenger både vann og oksygen. # Jern ruster like fort i helt tørr luft.
-1 # Impregnert tre skal leveres som farlig avfall. # Impregnert tre er fin ved når det er tørt.
+1 # Impregnert tre skal leveres for seg og aldri brennes. # Impregnert tre er fin ved når det er tørt.
 2 # Salt gjør at rust går fortere. # Salt beskytter stål mot rust.
 2 # Maling må ha ren og tørr overflate. # Maling fester seg best på våte og støvete flater.
 3 # Filler med linolje kan ta fyr av seg selv. # Filler med linolje er trygge å krølle sammen i en pose.
@@ -247,7 +247,7 @@ yf({
 23 # Maling beskytter stål ved å holde [vann og luft|lys og lyd|varme og støv] ute. Sink beskytter også ved riper fordi sinken [ofrer seg|er magnetisk|er gjennomsiktig]. # Sink gir lettere fra seg elektroner enn jern.
 45 # Spannet dekker 10 m² per liter. En vegg på 45 m² skal ha to strøk. Da trenger du [9 L|4,5 L|18 L]. Rester leveres som [farlig avfall|papir|matavfall]. # 45 · 2 : 10 = 9.`,
   M: `
-34 # Trykk på det som er gjort **feil**. # Hun leste databladet først. | *Hun tømte malingsresten i sluket. | Hun brukte avsug mens hun slipte. | *Hun kastet linoljefillene krøllet i søppelkassa. # Maling skal leveres som farlig avfall, og linoljefiller kan selvantenne.`,
+34 # Trykk på det som er gjort **feil**. # Databladet ble lest først. | *Malingsresten ble tømt i sluket. | Avsuget sto på under slipingen. | *Linoljefillene ble krøllet sammen og kastet i søppelkassa. # Maling skal leveres som farlig avfall, og linoljefiller kan selvantenne.`,
   S: [{ g: "123", sp: "Beskytter dette mest metall eller tre?", k: ["Metall", "Tre"], hint: "Hva slags skade skal den hindre: rust eller råte?", t: `
 0 # Forsinking
 0 # Offeranode
@@ -274,7 +274,7 @@ Rust trenger vann og # oksygen # nitrogen|lys|salt
 Stål med lag av sink # forsinket # eloksert|impregnert|herdet
 Tykkere oksidlag på aluminium # eloksering # forsinking|beising|sveising
 Linoljefiller kan # ta fyr av seg selv # fryse|eksplodere i vann|ruste
-Impregnert avkapp er # farlig avfall # ved|papir|kompost
+Gammelt impregnert tre er # farlig avfall # ved|papir|kompost
 40 m², 8 m² per liter, ett strøk # 5 L # 10 L|4 L|32 L`
 });
 
@@ -344,7 +344,7 @@ yf({
 23 # Isolasjon virker fordi den holder [lufta|vannet|lyset] i ro. Blir den våt, leder den varme [bedre|dårligere|ikke] enn før. # Bedre varmeledning betyr dårligere isolasjon.
 45 # Et vindu på 2 m² har U-verdi 1,2. Når forskjellen er 20 °C, går det [48 W|24 W|4,8 W] ut. Halveres U-verdien, blir tapet [halvert|doblet|det samme]. # 1,2 · 2 · 20 = 48.`,
   M: `
-34 # Trykk på setningene som er **feil** om varme. # Varme er energi som flytter seg. | *Kulden trenger seg inn gjennom veggen. | Stråling går gjennom tomrom. | *Ull lager varme av seg selv. # Det er varmen som går ut, og ulla bare bremser den.`,
+34 # Trykk på setningene som er **feil** om varme. # Varme er energi som flytter seg. | *Kulden trenger seg inn gjennom veggen. | Stråling går gjennom tomrom. | *En vinterjakke lager varme selv. # Det er varmen som går ut, og jakka bare bremser den.`,
   S: [{ g: "123", sp: "Hvordan flytter varmen seg her?", k: ["Ledning", "Strømning", "Stråling"], hint: "Går den gjennom et fast stoff, med luft eller vann, eller rett gjennom rommet?", t: `
 0 # Håndtaket på stekepanna blir varmt
 0 # Fingrene blir kalde av å holde i en jernstang
@@ -433,7 +433,7 @@ yf({
 4 # etterisolering # å legge mer isolasjon i et hus som alt står # =|etterisolere`,
   R: `
 23 # Følg varmen gjennom varmepumpa. Sett i rekkefølge. # Kald væske tar opp varme ute | Væska blir til gass | Kompressoren presser gassen sammen, så den blir varm | Gassen gir varmen til rommet | Trykket slippes ned, og væska blir kald igjen # Slik flyttes varme fra kaldt til varmt. Det går bare fordi kompressoren bruker strøm.
-45 # I hvilken rekkefølge bør energitiltakene i et gammelt hus vanligvis vurderes? # Tette og isolere | Gjenvinne varme | Velge effektiv oppvarming | Styre bruken med tidsur # Først minsker du behovet. Da kan resten av utstyret være mindre.`,
+45 # I hvilken rekkefølge bør energitiltakene i et gammelt hus vanligvis vurderes? # Finne ut hvor varmen blir borte | Tette og isolere | Gjenvinne varmen fra brukt luft | Velge varmekilde til det som mangler # Først minsker du behovet. Da kan varmekilden være mindre og billigere.`,
   A: `
 12 # Koble apparatet til energiovergangen. # panelovn = elektrisk energi til varme | vedovn = kjemisk energi til varme | solcelle = strålingsenergi til elektrisk energi | drill = elektrisk energi til bevegelse #
 345 # Koble tiltaket til hvorfor det virker. # LED = mer av energien blir til lys | tettelister = mindre varm luft siver ut | sparedusj = mindre vann må varmes | nattsenking = mindre forskjell mellom inne og ute | varmegjenvinner = varmen i brukt luft tas vare på #`,
@@ -638,7 +638,7 @@ yf({
 4 # tverrsnitt # arealet av lederen, målt i kvadratmillimeter # =
 4 # kortslutning # at strømmen går en snarvei med nesten ingen motstand # =`,
   R: `
-12 # En kollega har fått støt. Sett det du gjør, i rekkefølge. # Bryt strømmen | Ring 113 | Sjekk om personen puster | Start hjerte-lunge-redning hvis det trengs # Din egen sikkerhet først. 113 veileder deg mens du hjelper.
+12 # En kollega har fått støt. Sett det du gjør, i rekkefølge. # Bryt strømmen | Rop og rist lett for å se om personen svarer | Ring 113 og sett på høyttaleren | Følg rådene du får, til hjelpen er framme # Din egen sikkerhet først. 113 hjelper deg å sjekke pusten og å starte hjerte-lunge-redning hvis det trengs.
 345 # Sikringen gikk. Hva gjør du? Sett i rekkefølge. # Trekk ut støpslene på kursen | Slå på sikringen igjen | Sett i ett apparat om gangen | Merk utstyret som får sikringen til å gå # Går sikringen uten at noe er koblet til, er feilen i anlegget. Ring elektriker.`,
   A: `
 12 # Koble størrelsen til instrumentet eller symbolet. # strøm = amperemeter | spenning = voltmeter | motstand = ohm | effekt = watt #
@@ -647,7 +647,7 @@ yf({
 23 # En kurs på 10 A og 230 V tåler [2 300 W|230 W|23 000 W]. Kobler du på mer, blir det [overlast|jordfeil|spenningsfall]. # 230 V · 10 A = 2 300 W.
 45 # Dobler du tverrsnittet på kabelen, blir motstanden [halvert|doblet|firedoblet]. Dobler du lengden, blir den [doblet|halvert|den samme]. # Motstanden er resistiviteten ganger lengden, delt på tverrsnittet.`,
   M: `
-34 # Trykk på det som er **farlig**. # Trommelen er rullet helt ut. | *Han tapet over en sprekk i ledningen. | Hun sjekket at jordfeilbryteren virket. | *De koblet tre skjøteledninger etter hverandre. # Skadet utstyr skal ut av bruk, og skjøter i serie gir varme.`,
+34 # Trykk på det som er **farlig**. # Trommelen er rullet helt ut. | *En sprekk i ledningen er tapet over. | Jordfeilbryteren er prøvd med testknappen. | *Tre skjøteledninger er koblet etter hverandre. # Skadet utstyr skal ut av bruk, og skjøter i serie gir varme.`,
   S: [{ g: "123", sp: "Kan du gjøre dette selv, eller må det være en elektriker?", k: ["Selv", "Elektriker"], hint: "Er det fast installasjon, eller noe du plugger i?", t: `
 0 # Bytte en lyspære
 0 # Sette på en vanlig bordlampe
@@ -841,7 +841,7 @@ yf({
 23 # Når batteriet brukes, blir [kjemisk|elektrisk|kinetisk] energi til [elektrisk|kjemisk|lagret] energi. Når det lades, går det motsatt vei. # Laderen må bruke litt mer energi enn batteriet får lagret.
 45 # Et lager får 200 kWh inn og gir 150 kWh ut. Virkningsgraden er [75 %|50 %|133 %]. Det tapte, [50 kWh|150 kWh|350 kWh], er blitt til varme. # 150 : 200 = 0,75.`,
   M: `
-34 # Trykk på det som er **utrygt** med litiumbatterier. # Han lader med laderen som fulgte med. | *Hun lader på sofaen mens hun sover. | De leverer brukte batterier i butikken. | *Han bruker et batteri som er bulkete. # Mykt underlag gir varme, og et skadet batteri kan ta fyr.`,
+34 # Trykk på det som er **utrygt** med litiumbatterier. # Drillen lades med laderen som fulgte med. | *Telefonen lades i sofaen om natta. | Brukte batterier leveres i butikken. | *Et batteri med bulk i er fortsatt i bruk. # Mykt underlag gir varme, og et skadet batteri kan ta fyr.`,
   S: [{ g: "123", sp: "Hva slags energi er lagret her?", k: ["Kjemisk", "Stilling", "Varme"], hint: "Er det stoffer som kan reagere, noe høyt oppe, eller noe varmt?", t: `
 0 # Batteriet i drillen
 0 # Hydrogen i en tank
@@ -928,7 +928,7 @@ yf({
 4 # spillvarme # varme som blir til overs og ellers går tapt # =`,
   R: `
 12 # Sett strømmens vei i rekkefølge. # kraftverk | transformator som hever spenningen | høyspentledning | transformator som senker spenningen | stikkontakt # Spenningen heves for reisen og senkes for bruken.
-345 # Sett rekkefølgen for trygt arbeid på et hydraulisk anlegg. # Stopp maskinen | Lås og merk bryteren | Senk det som henger | Slipp ut trykket | Åpne koblingen # Trykk kan være lagret i anlegget lenge etter at motoren er stoppet.`,
+345 # Sett rekkefølgen for trygt arbeid på et hydraulisk anlegg. # Senk det som henger, helt ned | Stopp maskinen | Lås og merk bryteren | Slipp ut trykket | Åpne koblingen # Trykk kan være lagret i anlegget lenge etter at motoren er stoppet.`,
   A: `
 12 # Koble overføringen til eksemplet. # kjede = sykkel | hydraulikk = gravemaskin | trykkluft = muttertrekker | aksel = propell på båt | fjernvarme = radiatorer i en blokk #
 345 # Koble overføringen til den viktigste ulempen. # trykkluft = lav virkningsgrad | hydraulikk = kan lekke olje | reim = kan slure | luftledning = synes i landskapet | fjernvarme = krever at mange bor tett #`,
@@ -936,11 +936,11 @@ yf({
 23 # Et tannhjul med 20 tenner driver et med 60. Det store går rundt [en tredel|tre|en halv] ganger så fort, og dreiemomentet blir [tre ganger|en tredel|halvparten] så stort. # 60 : 20 = 3.
 45 # Dobles spenningen og effekten er den samme, blir strømmen [halvert|doblet|firedoblet]. Da blir tapet i ledningen [en firedel|halvert|doblet]. # Tapet følger strømmen i andre: (1/2)² = 1/4.`,
   M: `
-34 # Trykk på det som er **farlig**. # Han lette etter lekkasjen med papp. | *Hun kjente etter lekkasjen med fingeren. | De låste bryteren før de åpnet anlegget. | *Han blåste støv av klærne med trykkluft. # Trykkluft mot kroppen kan skade øyne, ører og hud, og presse luft inn i kroppen.`,
-  S: [{ g: "123", sp: "Hva fører energien videre?", k: ["Olje", "Luft", "Faste deler"], hint: "Væske, gass eller metall og gummi?", t: `
+34 # Trykk på det som er **farlig**. # Lekkasjen ble funnet med et stykke papp. | *Lekkasjen ble kjent etter med fingeren. | Bryteren ble låst før anlegget ble åpnet. | *Støvet på klærne ble blåst av med trykkluft. # Trykkluft mot kroppen kan skade øyne, ører og hud, og presse luft inn i kroppen.`,
+  S: [{ g: "123", sp: "Hva fører energien videre?", k: ["Væske", "Luft", "Faste deler"], hint: "Er det en slange med væske, en slange med trykkluft, eller hjul og kjeder?", t: `
 0 # Gravemaskin
 0 # Biljekk med stempel
-0 # Bremsene i en personbil # bremsevæske er en olje eller lignende væske
+0 # Bremsene i en personbil # pedalen trykker på bremsevæske
 1 # Spikerpistol med slange
 1 # Dørene på mange busser
 1 # Muttertrekker med slange
@@ -1190,7 +1190,7 @@ yf({
   Q: `
 1 # Et middel skal blandes 1 : 9. Hvor mange deler blir det til sammen? # 10 # 9 ~ Du må regne med konsentratet også.|8|19 # 1 del konsentrat og 9 deler vann er 10 deler.
 1 # Hva skal alltid stå på en flaske du har blandet? # Innhold og dato # Bare navnet ditt|Bare fargen|Ingenting hvis du husker det # Umerkede flasker fører til feilbruk og forgiftning. Farlige stoffer må også ha faremerker.
-1 # Hva betyr det at en løsning er **mettet**? # Det løses ikke mer stoff i den # Den er for varm til å brukes|Den er tom for vann|Den er blitt gammel # Heller du oppi mer, blir det liggende på bunnen.
+1 # Hva betyr det at en løsning er **mettet**? # Det løses ikke mer stoff i den, uansett hvor mye du rører # Den er for varm til å brukes|Den er tom for vann|Den er blitt gammel # Heller du oppi mer, blir det liggende på bunnen.
 12 # Hvor mye middel trengs til daglig vask i 10 liter vann? # 50 ml # 25 ml ~ Det er til 5 liter.|100 ml|250 ml # 25 ml per 5 liter blir 50 ml til 10 liter. # Tabellen gjelder 5 liter. # et
 2 # Du skal lage 6 dl saft i forholdet 1 : 5. Hvor mye konsentrat trengs? # 1 dl # 1,2 dl ~ Du delte på 5, men det er 6 deler.|5 dl|0,5 dl # 1 + 5 = 6 deler, og 6 dl : 6 = 1 dl.
 2 # Hva skjer med styrken når du dobler mengden vann i en løsning, slik at volumet blir dobbelt? # Den blir halvert # Den blir doblet|Den blir den samme|Den blir null # Like mye stoff i dobbelt så stort volum.
