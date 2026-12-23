@@ -756,4 +756,158 @@ Elev som fulgte Jesus # disippel # keiser|farao|profet
 Utsending # apostel # munk|konge|fadder
 Brød og vin # nattverd # dåp|vigsel|konfirmasjon`
 });
+
+/* ============================== BIBELEN ============================== */
+Object.assign(FIG, {
+  hylla: () => F.bilde("krle8-bokhylle", { ...ALT, navn: true, anim: false }),
+  henvis: () => F.tabell([["Slik står det", "Slik leser du det"], ["Matt 5,9", "Matteusevangeliet, kapittel 5, vers 9"], ["1 Mos 1,1", "Første Mosebok, kapittel 1, vers 1"], ["Luk 15,11–32", "Lukasevangeliet, kapittel 15, vers 11 til 32"], ["Sal 23", "Salme nummer 23"]]),
+  veien: () => F.tidslinje([[-250, "Gresk oversettelse"], [50, "De første brevene"], [70, "Markusevangeliet"], [367, "Liste med 27 bøker"], [400, "Bibelen på latin"]]),
+  trykktid: () => F.tidslinje([[1455, "Gutenbergs bibel"], [1534, "Luthers bibel på tysk"], [1550, "Bibel på dansk"], [1904, "Bibel på norsk riksmål"], [1921, "Bibel på nynorsk"]]),
+  sjangre: () => F.tabell([["Sjanger", "Eksempel", "Spør"], ["Fortelling", "Moses fører folket ut av Egypt", "Hva skjer, og hva vil den vise?"], ["Lov", "De ti bud", "Hvem gjaldt den for?"], ["Dikt", "Salmenes bok", "Hvilke bilder brukes?"], ["Brev", "Paulus til korinterne", "Hvem skrev til hvem?"], ["Lignelse", "Den bortkomne sønnen", "Hva er poenget?"]]),
+  salme23: () => F.kilde("Herren er min hyrde, jeg mangler ingen ting. Han lar meg ligge i grønne enger, han leder meg til stille vann.", { slag: "Fra Det gamle testamentet", tittel: "Salme 23, forkortet" }),
+  brevk: () => F.kilde("Jeg har hørt at dere er delt i grupper som krangler. Kan dere ikke bli enige? Hils alle i huset til Kloe.", { slag: "brev", tittel: "Fra Paulus til menigheten i Korint", hvem: "gjenfortalt og sterkt forkortet", naar: "omtrent år 55" }),
+  leserune: () => F.chat([["Bokstavelig", "Gud skapte verden på seks døgn. Det står der, og jeg tror det."], ["Historisk", "Når ble teksten skrevet, og hva betydde den for dem som først hørte den?"], ["Symbolsk", "De seks dagene er et bilde på orden og hvile."]]),
+  ordtak: () => F.tabell([["Uttrykk", "Betyr i dag"], ["Å være syndebukk", "å få skylden for det andre har gjort"], ["Forbuden frukt", "noe som frister fordi det ikke er lov"], ["Ulv i fåreklær", "en som later som han er snill"], ["Skriften på veggen", "et varsel om at noe går galt"]]),
+  rulle: () => F.kilde("I 1947 fant gjetere leirkrukker med skriftruller i en hule ved Dødehavet. En av rullene inneholder hele Jesajaboka. Den er omtrent tusen år eldre enn avskriftene man hadde fra før, og teksten er for det meste den samme.", { slag: "Om en kilde", tittel: "Dødehavsrullene" }),
+  tobibler: () => F.tabell([["", "Protestantisk", "Katolsk"], ["Det gamle testamentet", "39 bøker", "46 bøker"], ["Det nye testamentet", "27 bøker", "27 bøker"]])
+});
+const BIBELBOK = [["Matt", "Matteusevangeliet", "ny"], ["Mark", "Markusevangeliet", "ny"], ["Luk", "Lukasevangeliet", "ny"], ["Joh", "Johannesevangeliet", "ny"], ["1 Mos", "Første Mosebok", "ga"], ["2 Mos", "Andre Mosebok", "ga"], ["Jes", "Jesajaboka", "ga"], ["Rom", "Romerbrevet", "ny"], ["1 Kor", "Første Korinterbrev", "ny"], ["Ordsp", "Salomos ordspråk", "ga"], ["Dan", "Danielsboka", "ga"], ["Apg", "Apostlenes gjerninger", "ny"]];
+const henvisO = (n, r) => {
+  const b = r.av(BIBELBOK), k = r.tall(2, 12), v = r.tall(2, 21), ord = r.av(["kapittel", "vers"]);
+  if (n < 3 || r.sjanse(0.5)) return { type: "tall", sp: `En elev viser til **${b[0]} ${k},${v}**. Hvilket **${ord}** skal du slå opp?`, svar: ord === "kapittel" ? k : v, hint: "Tallet før kommaet og tallet etter kommaet betyr to ulike ting. Det største tallet på siden er kapittelet.", losning: `**${b[0]}** er ${b[1]}. Tallet foran kommaet er kapittelet (${k}), og tallet etter er verset (${v}).` };
+  const f = r.trekk(BIBELBOK.filter(x => x !== b), 2), riktig = `${b[1]}, kapittel ${k}, vers ${v}`;
+  if (k === v) return henvisO(n, r);
+  return { type: "valg", sp: `Hva betyr **${b[0]} ${k},${v}**?`, svar: riktig, feil: [`${b[1]}, kapittel ${v}, vers ${k}`, `${b[1]}, side ${k}, linje ${v}`, `${f[0][1]}, kapittel ${k}, vers ${v}`], hint: "Kapittelet står først, så et komma, så verset.", losning: `**${b[0]}** er forkortelsen for ${b[1]}. Så kommer kapittelet og til slutt verset. Tallene er de samme i alle bibler, så man finner fram på alle språk.` };
+};
+const bokhundO = (n, r) => { const m = r.av([["Det gamle testamentet", 39], ["Det nye testamentet", 27]]), kat = n > 3; if (!kat) return { type: "tall", sp: `Hvor mange bøker er det i **${m[0]}** i en protestantisk bibel?`, fig: FIG.hylla(), svar: m[1], hint: "Til sammen er det 66 bøker. Den delen som ble skrevet sist, er minst.", losning: `Det gamle testamentet har 39 bøker og Det nye testamentet 27. Til sammen er det 39 + 27 = 66.` }; return { type: "tall", sp: "Hvor mange **flere** bøker er det i en katolsk bibel enn i en protestantisk?", fig: FIG.tobibler(), svar: 7, hint: "Regn ut hvor mange bøker hver bibel har til sammen.", losning: "46 − 39 = **7**. De sju bøkene kalles ofte *de apokryfe* eller *de deuterokanoniske* bøkene. Protestanter kan lese dem, men regner dem ikke som en del av Bibelen." }; };
+aattende({
+  id: "kr8-bibelen", navn: "Bibelen", ikon: "📖", om: "Et helt bibliotek: hva som står der, hvordan den ble til, og hvordan den blir lest.",
+  forklar: () => [
+    { t: "Bibelen er ikke én bok. Ordet kommer fra gresk og betyr egentlig «bøkene». Den er et lite **bibliotek**, skrevet av mange mennesker gjennom omtrent tusen år. Trykk på hyllene og se hva slags bøker som finnes.", f: F.bilde("krle8-bokhylle", { utforsk: true }) },
+    { t: "**Det gamle testamentet** (39 bøker) er skrevet på hebraisk, med litt arameisk, og har det samme innholdet som den jødiske bibelen, *Tanakh*. Bare rekkefølgen er en annen. **Det nye testamentet** (27 bøker) er skrevet på gresk og handler om Jesus og de første kristne. *Testamente* betyr her «pakt». Katolske bibler har sju bøker til i den første delen.", f: FIG.tobibler() },
+    { t: "Bøkene har ulike **sjangre**. Du leser ikke en lov, et dikt og et brev på samme måte. «Herren er min hyrde» er et bilde, ikke en opplysning om et yrke. Spør derfor alltid først: Hva slags tekst er dette?", f: FIG.sjangre() },
+    { t: "Jesus skrev ingenting selv, så vidt vi vet. Folk *fortalte* videre. De eldste tekstene i Det nye testamentet er brevene til Paulus, fra 50-årene. Så kom evangeliene: Markus rundt år 70, og de andre i tiårene etter. Paulusbrevene er ekte brev, med hilsener og krangling.", f: FIG.brevk() },
+    { t: "Mange tekster var i bruk i de første menighetene. Etter hvert ble man enige om hvilke som skulle regnes som hellige. En slik liste kalles en **kanon**. I år 367 finner vi for første gang en liste med akkurat de 27 bøkene som står i Det nye testamentet i dag.", f: FIG.veien() },
+    { t: "I mange hundre år ble Bibelen skrevet av for hånd, og i Vest-Europa var den mest på latin. Med *boktrykkerkunsten* og reformasjonen ble den billigere, og folk kunne lese den på sitt eget språk. I dag finnes hele Bibelen på over 700 språk, blant annet bokmål, nynorsk og nordsamisk.", f: FIG.trykktid() },
+    { t: "Slik viser du til et sted i Bibelen: bok, kapittel, komma, vers. **Matt 5,9** er Matteus, kapittel 5, vers 9. Tallene er de samme på alle språk. Derfor kan en elev i Norge og en i Brasil finne den samme setningen på noen sekunder.", f: FIG.henvis() },
+    { t: "Kristne leser Bibelen ulikt. Noen leser den *bokstavelig*. Andre leser den *historisk* og spør hva teksten betydde da den ble skrevet. Mange leser deler av den *symbolsk*. Det handler ikke om hvor mye man tror, men om hvordan man forstår teksten.", f: FIG.leserune() },
+    { t: "Bibelen har satt spor i språket også hos dem som aldri leser den. **Husk:** et bibliotek, to deler, mange sjangre. **Vanlig feil:** å tro at Bibelen kom ferdig, eller at Det gamle testamentet bare er for jøder. Det er en del av den kristne bibelen også.", f: FIG.ordtak() }
+  ],
+  DEL: [{ g: "123", b: "krle8-bokhylle", k: "mose historie visdom profeter evangelier gjerninger brev apen", former: ["besk", "trykk"] }],
+  B: `kanon # listen over de bøkene som regnes som hellige
+testamente # brukes om de to delene av Bibelen, og betyr «pakt»
+pakt # en avtale mellom Gud og mennesker
+sjanger # hva slags tekst noe er, for eksempel brev eller dikt
+lignelse # en kort fortelling med et poeng om livet eller Gud
+profet # en person som taler på vegne av Gud
+salme # et religiøst dikt eller en sang
+evangelist # en som har skrevet et av de fire evangeliene
+Tanakh # den jødiske bibelen
+kapittel # tallet som står foran kommaet i en bibelhenvisning
+vers # tallet som står etter kommaet i en bibelhenvisning
+bokstavelig # lest akkurat slik det står
+symbolsk # lest som et bilde på noe annet
+oversettelse # en tekst som er ført over til et annet språk
+avskrift # en kopi av en tekst, skrevet for hånd`,
+  Q: `1 # Hva er **Bibelen**? # En samling av mange bøker # En lang roman av én forfatter|En avskrift av det Jesus skrev ~ Vi kjenner ingen tekster som Jesus skrev selv.|En lovbok som ble trykt på 1500-tallet # Ordet kommer fra gresk og betyr «bøkene». # Se på hylla. # hylla
+1 # Hvilken del av Bibelen handler om Jesus? # Det nye testamentet # Det gamle testamentet ~ Det ble skrevet før Jesus levde.|Mosebøkene|Salmenes bok # De fire evangeliene forteller om livet hans. De står først i Det nye testamentet. # Hvilken del er yngst?
+1 # Hva heter de fire **evangeliene**? # Matteus, Markus, Lukas og Johannes # Peter, Paulus, Jakob og Andreas ~ Dette er apostler, men ingen av evangeliene har navn etter dem.|Moses, Aron, David og Salomo ~ De er fra Det gamle testamentet.|Adam, Noah, Abraham og Isak # Alle fire forteller om Jesus, men de legger vekt på ulike ting. # De har navn etter personene som skal ha skrevet dem.
+1 # Hva står først i Bibelen? # Skapelsesfortellingen # Juleevangeliet|De ti bud ~ De kommer i Andre Mosebok.|Fader vår # Første Mosebok begynner med ordene «I begynnelsen». # Hva hender «i begynnelsen»?
+1 # Hvilket språk er Det nye testamentet skrevet på? # Gresk # Hebraisk ~ Det er språket i det meste av Det gamle testamentet.|Latin ~ Det ble oversatt til latin senere.|Arabisk ~ Det er språket i Koranen. # Mange i Romerriket kunne gresk. Derfor kunne tekstene leses langt utenfor Galilea. # Hvilket språk ble brukt av mange rundt det østlige Middelhavet?
+1 # Hva er en **lignelse**? # En kort fortelling med et poeng # Et maleri av en hellig person|En liste over gode gjerninger|En sang som synges i kirken # Jesus fortalte om en sønn som dro hjemmefra, om en samaritan og om en sau som ble borte. # Hva slags tekst er «Den bortkomne sønnen»?
+1 # Hva betyr det at noen er en **syndebukk**? # Noen får skylden for det andre har gjort # Noen angrer på noe de har gjort|Noen eier mange geiter og sauer|Noen blir valgt til leder av en gruppe # Uttrykket kommer fra Tredje Mosebok, der en bukk ble sendt ut i ørkenen med skylden til folket. # Se på tabellen. # ordtak
+1 # Hvem fører folket ut av Egypt i Andre Mosebok? # Moses # Paulus ~ Han levde mer enn tusen år senere, i romersk tid.|David ~ Han var konge i Jerusalem senere.|Noah ~ Han er knyttet til fortellingen om flommen. # Jøder minnes denne fortellingen i pesach, den jødiske påsken. # Han fikk også de ti bud.
+2 # Hva er forholdet mellom Det gamle testamentet og den jødiske bibelen? # Innholdet er det samme, men rekkefølgen er ulik # De handler om de samme folkene, men tekstene er ulike|Den jødiske bibelen er en kort utgave for barn|Den jødiske bibelen er yngre og bygger på evangeliene # Protestantiske bibler har de samme tekstene som Tanakh. Bøkene er delt opp og ordnet på en annen måte. # Hvilken religion hadde disse tekstene først?
+2 # Hva er en **kanon** i denne sammenhengen? # Listen over bøker som regnes som hellige # Et våpen som ble brukt i korstogene ~ Samme ord, men en helt annen betydning.|En sang der man begynner etter hverandre|En prest med ansvar for biblioteket # Ordet kommer fra gresk og betyr egentlig målestokk. # Hvilke tekster kom med, og hvilke kom ikke med?
+2 # Hvilken tekst er eldst? # Paulus sitt brev til korinterne # Markusevangeliet ~ Det ble skrevet omtrent femten år senere.|Johannesevangeliet ~ Det regnes ofte som det yngste av evangeliene.|Apostlenes gjerninger # Brevet er fra midten av 50-årene. Evangeliene kom etterpå, selv om de står først i boka. # Bøkene står ikke i den rekkefølgen de ble skrevet. # veien
+2 # «Herren er min hyrde.» Hva slags tekst er dette? # Et dikt som bruker et bilde # En lov om hvordan man skal passe sauer|Et brev til en bonde som har mistet dyrene sine|En historisk beskrivelse av en jobb # Salme 23 sammenligner Gud med en gjeter. Bildet sier noe om trygghet. # Er Gud *egentlig* en mann med stav? # salme23
+2 # Hva var viktig for at vanlige folk kunne begynne å lese Bibelen? # Boktrykk og oversettelser # At prestene sluttet å lese høyt|At den ble gjort kortere og enklere|At latin ble det felles språket for alle ~ De fleste forsto ikke latin. # Trykte bøker var billigere enn håndskrevne. Reformasjonen la vekt på at folk skulle lese på sitt eget språk. # Hva skjedde rundt 1455 og 1534? # trykktid
+2 # Hva ser vi av teksten til Paulus? # At menigheten i Korint kranglet # At alle de første kristne var enige om alt|At Paulus skrev for at vi skulle lese det i dag|At Paulus aldri hadde hørt om Korint # Det er et ekte brev til ekte mennesker. Han visste ikke at det skulle bli en del av en hellig bok. # Hva har Paulus hørt? # brevk
+2 # Hvorfor er kapitler og vers nyttige? # Man finner samme setning i alle utgaver # Teksten blir lettere å lære utenat i riktig tempo|De viser hvilke setninger som er viktigst|De forteller hvilket år teksten er fra # Kapitlene kom på 1200-tallet, versene på 1500-tallet. De var ikke med da tekstene ble skrevet. # Hva skjer hvis du bruker sidetall i stedet? # henvis
+2 # Hvilken uttalelse passer til å lese Bibelen **symbolsk**? # «De seks dagene er et bilde på orden og hvile» # «Det skjedde akkurat slik det står» ~ Det er en bokstavelig lesemåte.|«Teksten ble trolig skrevet på 500-tallet før Kristus» ~ Det er en historisk lesemåte.|«Jeg har aldri åpnet en bibel i hele mitt liv» # Symbolsk betyr at noe står for noe annet. # Hvem bruker ordet *bilde*? # leserune
+3 # Hvorfor var funnet av Dødehavsrullene så viktig? # De viste hvor lite teksten var endret på tusen år # De viste at Det nye testamentet er eldre enn det gamle|De inneholdt et brev som Jesus hadde skrevet selv|De beviste at alt i Jesajaboka har skjedd # Man kunne sammenligne to avskrifter med omtrent tusen år imellom. De fleste forskjellene er små. # Hva kunne man sammenligne? # rulle
+3 # Matteus begynner med slektstavlen til Jesus, tilbake til Abraham. Hva tyder det på om leserne? # At mange av dem var jøder # At mange av dem var romerske soldater|At de ikke hadde hørt om Abraham|At de var mest interessert i matematikk # Abraham er stamfaren i jødedommen. Matteus viser at Jesus hører til i den jødiske historien. # For hvem er Abraham ekstra viktig?
+3 # Hva er **ikke** en god grunn til at evangeliene er litt forskjellige? # Forfatterne ville lure leserne # Forfatterne skrev for ulike lesere|De bygde på ulike muntlige fortellinger|De la vekt på ulike sider ved Jesus # De tre andre er forklaringer forskere ofte bruker. Det er ingenting som tyder på lureri. # Finn den forklaringen som ikke har støtte i kildene.
+3 # En elev sier: «Det står øye for øye i Bibelen, så hevn er greit.» Hva har eleven oversett? # At Jesus sier noe annet i Bergprekenen # At setningen ikke står i Bibelen ~ Den står i Mosebøkene.|At regelen bare gjelder for leger og tannleger|At Bibelen aldri sier noe om straff # Regelen skulle begrense hevn: ikke *mer* enn et øye. I Bergprekenen ber Jesus folk om ikke å ta igjen. # Én setning er sjelden hele historien.
+3 # Hva er en fordel med at Bibelen oversettes på nytt av og til? # Språket endrer seg, og nye funn kan gi bedre tekst # Da kan man fjerne det folk ikke liker lenger|Da får forfatterne betalt for hver ny utgave|Gamle oversettelser blir ulovlige etter hundre år # En oversettelse fra 1904 kan være vanskelig å forstå i dag. Forskerne kjenner også flere gamle avskrifter enn før. # Tenk på gamle norske ord du ikke forstår.
+3 # Hvor i Bibelen leter du etter fortellingen om de første menighetene etter påske? # I Apostlenes gjerninger # I Første Mosebok|I Salmenes bok|I Markusevangeliet ~ Det slutter ved den tomme graven. # Boka forteller om pinsen, om Peter og om reisene til Paulus. # Hvilken bok har navn etter apostlene? # hylla
+3 # Hva betyr ordet *testamente* i «Det nye testamentet»? # En pakt mellom Gud og mennesker # Et papir om hvem som skal arve huset ~ Slik bruker vi ordet i dag.|En prøve man må ta før man blir døpt|En samling av gamle testresultater # Kristne tror at Gud inngikk en pakt med Israel, og at Jesus innstiftet en ny. # Ordet hadde en annen betydning før enn det har nå.
+3 # Hvilken sjanger er «Da en mann gikk fra Jerusalem til Jeriko, falt han blant røvere …»? # En lignelse # En lov|En salme|En profeti # Slik begynner fortellingen om den barmhjertige samaritanen. Poenget er viktigere enn om mannen har levd. # Hvem forteller den, og hvorfor? # sjangre
+4 # Hvorfor er det nyttig å vite at Markus er eldre enn Matteus og Lukas? # Man kan se hva de andre har lagt til eller endret # Den eldste er alltid den eneste som er riktig|Da slipper man å lese de to andre evangeliene|Det beviser at Markus var den beste skribenten # De fleste forskere tror at Matteus og Lukas brukte Markus som kilde. Forskjellene viser hva hver av dem ville få fram. # Hva kan du finne ut ved å sammenligne et førsteutkast med en senere tekst?
+4 # Noen brukte bibelvers til å forsvare slaveri. Andre brukte bibelvers til å bekjempe det. Hva viser dette? # At det betyr mye hvem som leser, og hvordan # At Bibelen ikke sier noe om slaver ~ Den omtaler slaver flere steder.|At bare den ene siden hadde en ekte bibel|At slaveri var et problem bare i Bibelen # Tekster må tolkes. Hvilke vers man velger, og hva man vil oppnå, har mye å si. # Hadde de to sidene ulike bøker?
+4 # Hva er forskjellen på å lese Bibelen som hellig tekst og som historisk kilde? # I det ene søker man veiledning, i det andre spor fra en tid # Det ene er lov, mens det andre er forbudt i kirken|Det ene gjør kristne, det andre er det bare ateister som gjør ~ Mange kristne gjør begge deler.|Det ene krever hebraisk, det andre klarer seg med norsk # De to lesemåtene stiller ulike spørsmål. En teolog kan bruke begge på samme dag. # Hva vil leseren finne ut?
+4 # En nettside skriver «Bibelen forbyr hunder i huset» uten å oppgi hvor. Hva bør du gjøre først? # Be om henvisningen: bok, kapittel og vers # Dele innlegget, så andre også får vite det|Svare at Bibelen aldri nevner dyr ~ Den nevner mange dyr.|Gå ut fra at det er riktig, siden Bibelen er så lang # Finner du ikke verset, er påstanden trolig oppdiktet. Finner du det, må du lese det som står rundt. # Hvordan kan du sjekke en påstand om en tekst? # henvis
+4 # Hvorfor lar mange kirker flere bibeltekster fra ulike deler bli lest i samme gudstjeneste? # Så tekstene kan belyse hverandre # Så gudstjenesten blir akkurat en time lang|Så ingen skal merke at bøkene er ulike|Så alle bøkene blir lest ferdig på en uke # En lesning fra en profet og en fra et evangelium kan få hverandre til å bety mer. # Hva skjer når du leser to tekster ved siden av hverandre?
+4 # Hva sier uttrykk som «forbuden frukt» om Bibelens rolle i Norge? # At den har påvirket språket, også hos dem som ikke tror # At alle som bruker uttrykkene, er kristne|At norsk er et av språkene Bibelen ble skrevet på|At uttrykkene kom til Norge med internett # I hundrevis av år hørte og leste nesten alle i Norge bibeltekster. Uttrykkene har blitt en del av dagligtalen. # Må man ha lest Bibelen for å bruke uttrykket? # ordtak
+4 # Hvorfor valgte trolig evangelistene å skrive ned fortellingene først flere tiår etter Jesus? # Øyenvitnene ble gamle, og menighetene ble flere # Det var forbudt å skrive bøker i Romerriket|Papir fantes ikke før år 70 ~ Papyrus og pergament hadde vært i bruk lenge.|De hadde glemt at de skulle gjøre det # I begynnelsen kunne man spørre dem som hadde vært der. Da de døde, ble det viktig å få fortellingene ned på skrift. # Hva skjer når de som husker, blir borte?
+5 # En oversetter må velge mellom «ung kvinne» og «jomfru» i et gammelt vers. Hvorfor betyr valget noe? # Ett ord kan endre hva leserne tror teksten sier # Det ene ordet er lenger og tar mer plass på siden|Det er forbudt å bruke ordet kvinne i en bibel|Oversettere har ikke lov til å velge selv # Det hebraiske ordet i Jesaja 7,14 betyr ung kvinne. Den greske oversettelsen brukte et ord for jomfru, og Matteus bygger på den. Oversettere må ta stilling. # Er en oversettelse helt nøytral?
+5 # «Bibelen er skrevet av mennesker, altså kan den ikke være hellig.» Hva ville mange kristne svare? # At Gud kan tale gjennom mennesker # At ingen mennesker har vært med på å skrive den ~ De fleste kirker lærer at mennesker skrev.|At den ikke er hellig før den er oversatt|At bare forfatterne selv var hellige # Mange kristne mener at Gud *inspirerte* forfatterne, men at de brukte sitt eget språk og sin egen tid. Andre deler ikke troen. # Må noe falle ned fra himmelen for å være hellig?
+5 # Hva er svakheten ved å lese ett enkelt vers alene? # Man mister sammenhengen det står i # Man bruker for lang tid på å finne det|Man kan bare lese vers på originalspråket|Man får ikke vite hvilket kapittel det er fra # Man kan bevise nesten hva som helst med løsrevne setninger. Les det som står før og etter, og spør hvem som taler. # Hva skjer hvis noen siterer en halv setning fra deg?
+5 # Hva kan skje når hele verden har Bibelen på sitt eget språk? # Folk kan lese og tolke selv, og det blir flere syn # Alle blir nødt til å tolke den på samme måte|Ingen trenger lenger menigheter eller prester ~ De fleste kristne er fortsatt med i en menighet.|De gamle språkene blir forbudt # Da reformatorene oversatte Bibelen, ble det både mer lesing og flere uenigheter. Det førte til flere kirkesamfunn. # Hva skjedde etter reformasjonen?
+5 # En historiker finner to avskrifter av samme tekst. I den yngste er det lagt til en setning. Hva er mest sannsynlig? # At en avskriver la til en forklaring # At den eldste er en forfalskning|At begge er skrevet av samme person|At den yngste egentlig er eldst # Slikt skjedde av og til. Derfor sammenligner forskere mange avskrifter for å komme så nær den første teksten som mulig. # Hva kunne den som skrev av for hånd, finne på å gjøre?`,
+  T: [{ sp: "Hører dette til Det gamle eller Det nye testamentet?", kurver: ["Det gamle testamentet", "Det nye testamentet"], hva: ["hører til Det gamle testamentet", "hører til Det nye testamentet"], hint: "Skjedde det før Jesus, eller handler det om Jesus og de første kristne?", ting: `0 # skapelsen av verden # Den står i Første Mosebok
+0 # Moses og de ti bud # Det står i Andre Mosebok
+0 # Noah og flommen # Den står i Første Mosebok
+0 # David og Goliat # Fortellingen står i Første Samuelsbok
+0 # Salmenes bok # Den er en samling med 150 gamle dikt og bønner
+0 # profeten Jona i den store fisken # Jona er en av de små profetene
+0 # Abraham som drar til et nytt land # Den står i Første Mosebok
+0 # Ester som redder folket sitt # Jøder minnes henne i høytiden purim # 2
+0 # Jobs bok, om en mann som mister alt # Den hører til visdomsbøkene # 2
+1 # fortellingen om samaritanen # Jesus forteller den i Lukasevangeliet
+1 # brevet til menigheten i Korint # Paulus skrev det
+1 # Bergprekenen # Den står i Matteusevangeliet
+1 # reisene til Paulus # De står i Apostlenes gjerninger
+1 # det siste måltidet # Det står i evangeliene
+1 # ildtungene i pinsen # Det står i Apostlenes gjerninger
+1 # Johannes' åpenbaring # Den er den siste boka i Bibelen
+1 # brevet til romerne # Paulus skrev det # 2
+1 # Fader vår # Jesus lærer bort bønnen i Matteus 6 # 2` },
+  { sp: "Hvilken sjanger er dette?", sort: "Hvilken sjanger? Sorter.", vekt: 3, utvalg: 3, kurver: ["Lov", "Dikt", "Brev", "Fortelling"], hva: ["er lover", "er dikt", "er brev", "er fortellinger"], hint: "Gir teksten en regel, bruker den bilder, hilser den til noen, eller skjer det noe?", ting: `0 # «Du skal ikke stjele.» # Det er en regel
+0 # «Husk hviledagen og hold den hellig.» # Det er et av de ti bud
+0 # «Hvis noen graver en grav og en okse faller nedi, skal han betale.» # Det er en regel om ansvar
+0 # «Du skal ikke lyve om din neste.» # Det er et av de ti bud
+1 # «Han lar meg ligge i grønne enger.» # Setningen bruker et bilde
+1 # «Himmelen forteller om Guds ære.» # Himmelen kan ikke snakke, så det er et bilde
+1 # «Som hjorten lengter etter bekken, lengter jeg etter deg.» # Det er en sammenligning i en salme
+1 # «Lær oss å telle våre dager, så vi får visdom i hjertet.» # Det er en bønn i en salme # 2
+2 # «Hilsen fra Paulus til alle i Roma.» # Den har en avsender og en mottaker
+2 # «Hils alle i huset til Kloe.» # Det er en hilsen
+2 # «Jeg skriver dette med min egen hånd.» # Slik avslutter Paulus et brev
+2 # «Jeg har hørt at det er strid blant dere.» # Avsenderen skriver til en bestemt gruppe # 2
+3 # «En mann hadde to sønner. Den yngste reiste langt bort.» # Det skjer noe
+3 # «Moses rakte ut hånden, og vannet delte seg.» # Det er en hendelse
+3 # «Da kvinnene kom til graven, var steinen rullet bort.» # Det er en hendelse
+3 # «David tok en stein og traff kjempen i pannen.» # Det er en hendelse` }],
+  S: `1 # Bibelen består av mange bøker. # Bibelen er skrevet av én person.
+1 # Det gamle testamentet er eldre enn det nye. # Det gamle testamentet handler mest om Jesus.
+2 # Det nye testamentet er skrevet på gresk. # Det nye testamentet er skrevet på latin.
+2 # Brevene til Paulus er eldre enn evangeliene. # Evangeliene er skrevet mens Jesus levde.
+3 # Katolske bibler har noen flere bøker enn protestantiske. # Alle kristne har nøyaktig de samme bøkene i Bibelen.
+3 # En lignelse har et poeng selv om den er oppdiktet. # En lignelse er en nyhet om noe som skjedde i går.
+4 # Mange kristne leser Bibelen både som hellig og som historisk kilde. # Man kan ikke være kristen og lese Bibelen historisk.
+4 # Det samme bibelverset kan tolkes ulikt. # Et bibelvers kan bare tolkes på én måte.
+5 # En oversetter må ofte velge mellom flere ord. # En oversettelse er alltid helt lik originalen.`,
+  K: `234 # Hvordan ble Det nye testamentet til? Sett i rekkefølge. # Folk forteller om Jesus|Paulus skriver brev til menighetene|Markusevangeliet blir skrevet|Tekstene kopieres og leses i mange menigheter|Kirken blir enig om hvilke 27 bøker som hører med # De eldste tekstene er brev. # Først kom det muntlige, så brevene, så evangeliene. Listen med de 27 bøkene finner vi først i år 367.
+345 # Sett hendelsene i rekkefølge. # Det gamle testamentet oversettes til gresk|Bibelen oversettes til latin|Gutenberg trykker Bibelen|Luther oversetter Bibelen til tysk|Bibelen kommer på nynorsk # Gresk var et vanlig språk før Romerriket ble stort. # Omtrent 250 før Kristus, rundt 400, 1455, 1534 og 1921.`,
+  L: `12 # Bibelen har to deler. [Det gamle|Det nye] testamentet er skrevet på hebraisk, og [Det nye|Det gamle] testamentet er skrevet på gresk. # Litt av den første delen er på arameisk.
+12 # I «Joh 3,16» er tallet 3 [kapittelet|verset|siden], og tallet 16 er [verset|kapittelet|linjen]. # Joh er forkortelsen for Johannesevangeliet.
+23 # «Du skal ikke stjele» er en [lov|lignelse|salme]. «Herren er min hyrde» er fra en [salme|lov|slektstavle]. # Sjangeren bestemmer hvordan man leser teksten.
+34 # Listen over bøkene som regnes som hellige, heter en [kanon|salme|pakt]. Listen med de 27 bøkene er kjent fra år [367|30|1517]. # Biskop Atanasius skrev den i et brev.
+45 # Den som spør «Hva betydde dette da det ble skrevet?», leser [historisk|bokstavelig|symbolsk]. Den som sier «Dette er et bilde», leser [symbolsk|bokstavelig|høyt]. # Mange bruker flere lesemåter.`,
+  E: [[1, 5, 3, henvisO], [2, 5, 1, bokhundO]],
+  RA: `Liste over bøkene # kanon # salme|profeti|pakt
+Den jødiske bibelen # Tanakh # Koranen|Vedaene|Talmud
+Testamente betyr # pakt # bok|regel|bønn
+Bøker i Det nye # 27 # 39|66|73
+Bøker i Det gamle # 39 # 27|12|66
+Språket i Det nye # gresk # latin|arabisk|norrønt
+Tallet før kommaet # kapittel # vers|side|linje
+Tallet etter kommaet # vers # kapittel|side|bok
+Den eldste evangelisten # Markus # Matteus|Lukas|Johannes
+Fortelling med poeng # lignelse # lov|kanon|slektstavle
+«Du skal ikke …» # lov # dikt|brev|lignelse
+Får andres skyld # syndebukk # profet|hyrde|apostel
+Skrev brev til Roma # Paulus # Moses|David|Lukas`
+});
 }

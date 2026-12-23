@@ -989,8 +989,8 @@ lag({
 5 # «Ulven er en truet art og må vernes.» Hvilken del er **fakta**, og hvilken er **verdi**? # Truet er fakta, at den må vernes er en verdi # Begge deler er fakta|Begge deler er verdier|Må vernes er fakta, truet er en verdi # Tallene kan måles. Hva vi skal gjøre med dem, må avgjøres politisk, og folk er uenige. # Hvilken del kan undersøkes?`,
   X: [
     [1.8, 2, 5, (r, n) => { if (n < 4) { const l = r.av([["insektene", 1300, r.hel(120, 380)], ["karplantene", 1200, r.hel(150, 320)], ["fuglene", 250, r.hel(40, 90)], ["soppene", 3600, r.hel(250, 500)]]), p = rund(l[2] / l[1] * 100, 0); return rt({ sp: `Tenkt eksempel: I et område er **${tall(l[2])}** av **${tall(l[1])}** arter av ${l[0]} truet.\n\nHvor mange prosent er det? Rund av til nærmeste hele prosent.`, svar: p, enhet: "%", tol: .6, l: [`\\frac{${l[2]}}{${tall(l[1])}}\\cdot100\\,\\%\\approx${p}\\,\\%`], t: "Del de truede på alle som er vurdert.", hint: "Del delen på helheten." }); } const M = r.hel(3, 12) * 10, C = r.hel(3, 12) * 10, R = r.hel(2, Math.min(M, C) / 5 | 0 || 2), N = M * C / R; if (N % 1 || N < Math.max(M, C)) { const N2 = 20 * M; return rt({ sp: `Forskere merker **${M}** rever og slipper dem. Senere fanger de 20 rever, og **1** av dem er merket.\n\nOmtrent hvor mange rever er det i området?`, svar: N2, l: [`\\frac{1}{20}=\\frac{${M}}{N}`, `N=20\\cdot${M}=${tall(N2)}`], t: "Andelen merkede i fangsten er omtrent lik andelen merkede i hele området.", hint: "Hvor stor del av fangsten var merket?" }); } return rt({ sp: `Forskere merker **${M}** rever og slipper dem. En måned senere fanger de **${C}** rever, og **${R}** av dem er merket.\n\nOmtrent hvor mange rever er det i området?`, svar: N, l: [`\\frac{${R}}{${C}}=\\frac{${M}}{N}`, `N=\\frac{${M}\\cdot${C}}{${R}}=${tall(N)}`], t: "Andelen merkede i fangsten er omtrent lik andelen merkede i hele bestanden.", etter: "Det er et anslag. Merkene må ikke falle av, og dyrene må blande seg godt.", hint: "Merkede i fangsten delt på fangsten er lik merkede delt på bestanden." }); }],
-    [1.2, 2, 5, dataQ([{ n: [2, 5], hva: "Antall arter på den norske rødlista fra 2021, etter kategori (Artsdatabanken).", x: ["Kategori", ""], y: ["Antall", ""], xs: ["kritisk truet", "sterkt truet", "sårbar", "nær truet"], ys: [289, 959, 1504, 1279], vis: "tabell", regn: false, q: `2 # Hvilken kategori har flest arter? # sårbar # kritisk truet|sterkt truet|nær truet # 1 504 er det høyeste tallet. # Finn den største.
-3 # Hvor mange er **truet** til sammen? # 2 752 # 4 031|1 248|3 742 # Kritisk, sterkt truet og sårbar regnes som truet: $289+959+1504=2752$. Nær truet er ikke med. # Hvilke tre kategorier regnes som truet?
+    [1.2, 2, 5, dataQ([{ n: [2, 5], hva: "Antall arter på den norske rødlista fra 2021, etter kategori (Artsdatabanken).", x: ["Kategori", ""], y: ["Antall", ""], xs: ["kritisk truet", "sterkt truet", "sårbar", "nær truet"], ys: [289, 959, 1504, 1359], vis: "tabell", regn: false, q: `2 # Hvilken kategori har flest arter? # sårbar # kritisk truet|sterkt truet|nær truet # 1 504 er det høyeste tallet. # Finn den største.
+3 # Hvor mange er **truet** til sammen? # 2 752 # 4 111|1 248|3 822 # Kritisk, sterkt truet og sårbar regnes som truet: $289+959+1504=2752$. Nær truet er ikke med. # Hvilke tre kategorier regnes som truet?
 4 # Omtrent hvor mange ganger flere er sårbare enn kritisk truet? # 5 ganger # 2 ganger|10 ganger|3 ganger # $1504:289\\approx5,2$. # Del de to tallene.
 5 # Hva kan du **ikke** lese av tallene? # hvilken art som er viktigst for økosystemet # hvilken kategori det er flest av|om det er flere sårbare enn nær truet|om listen har over 1 000 arter # Tallene viser risiko og ikke hvor viktig hver art er. # Måler tabellen betydning?` },
       { n: [2, 5], hva: "Folk sluttet å slå ei eng, og den grodde igjen. En klasse teller artene (tenkt eksempel).", x: ["År etter", ""], y: ["Antall arter", ""], xs: [0, 2, 5, 10, 20], ys: [28, 26, 21, 15, 9], q: `2 # Hva skjedde med mangfoldet da enga grodde igjen? # Det gikk ned # Det gikk opp|Det var likt|Det gikk opp og så ned # Fra 28 til 9 arter på 20 år. # Se på retningen.
@@ -1002,5 +1002,115 @@ lag({
 Hva betyr «utdødd»? # helt borte # truet|sjelden|liten
 Hvor mange truede arter i 2021 (Norge)? # 2 752 # 289|10 000|50
 Kategorien rett før «kritisk truet»? # sterkt truet # sårbar|nær truet|livskraftig`
+});
+
+/* ============================== DILEMMAER OM NATURRESSURSER ============================== */
+FIG.uulempe = () => F.tabell([["Sak", "Noen vinner", "Noe står på spill"], ["**Lakseoppdrett**", "arbeid og mat", "villaks og bunn"], ["**Vindkraft**", "strøm og klima", "fjell og reinbeite"], ["**Gruve**", "metaller", "fjord og vassdrag"], ["**Hyttebygging**", "ferie og inntekt", "myr og villrein"]]);
+FIG.uvekt = () => F.flyt(["Hva er problemet?", "Hvem berøres?", "Hvilke fakta har vi?", "Hvilke løsninger finnes?", "Hva velger vi, og hvorfor?"]);
+FIG.uelv = () => F.utvikling([[2016, 420], [2018, 390], [2020, 310], [2022, 250], [2024, 180]], { enhet: "laks", farge: "bla" });
+FIG.usirk = () => F.bilde("sirkeloko", { navn: true });
+lag({
+  id: "nf10-dilemma", kap: "Liv i utvikling", navn: "Dilemmaer om natur og ressurser", ikon: "⚖️", om: "Saker der alle løsninger koster noe. Øv på å finne fakta, verdier og gode argumenter.",
+  forklar: () => [
+    { t: "Et **dilemma** er en sak der du må velge mellom to ting du gjerne ville hatt begge av. Vi trenger strøm, metaller, mat og steder å bo. Vi trenger også myr, villaks og beiteland. Når noe må vike, finnes det sjelden ett riktig svar, men det finnes gode og dårlige begrunnelser." },
+    { t: "Først: skill **fakta** fra **verdier**. «Oppdrettslaks krysses med villaks i mange elver» kan måles. «Villaksen er viktigere enn arbeidsplassene» er en verdi. Diskusjonen går ofte i stå fordi folk krangler om det ene når de er uenige om det andre.", f: FIG.uulempe() },
+    { t: "**Laks:** Norge er størst i verden på oppdrett av laks. Det gir store inntekter og arbeid langs hele kysten. Samtidig er villaksen *nær truet*. Forskerne peker på lakselus, rømt laks, sykdom og klima. I 2024 kom det bare rundt 323 000 laks inn mot kysten, det laveste som er registrert. I 2026 fant forskere spor av rømt oppdrettslaks i to av tre undersøkte bestander." },
+    { t: "Hva kan gjøres? Færre fisk i merdene, lukkede anlegg, bedre stengsler, steril laks, eller strengere regler. Alt har en pris: dyrere fisk, mer strøm, usikker teknologi eller færre jobber. Legg merke til at spørsmålet ikke er *enten – eller*, men *hvor mye* og *hvordan*." },
+    { t: "**Vindkraft på Fosen:** 151 turbiner ble bygget i et område der samer har hatt vinterbeite til rein. Høyesterett sa i 2021 at tillatelsene brøt retten til å utøve egen kultur. Turbinene står, og partene ble senere enige om erstatning og andre tiltak. Saken viser at også *lover og rettigheter* er med i regnskapet." },
+    { t: "**Klima mot natur:** En vindpark kan gi lavere utslipp i verden, men skader natur der den står. En gruve i fjellet kan gi metaller til batterier, men avfallet må legges et sted. Da må vi spørre: *Finnes det et sted der skaden er mindre? Kan vi bruke tingene lenger, så vi trenger færre gruver?*", f: F.bilde("sirkeloko", { utforsk: true }) },
+    { t: "Noen begreper hjelper: **føre var** betyr å vente når skaden kan bli stor og usikker. **Forurenseren betaler** betyr at den som gir skaden, tar regningen. **Bærekraftig** betyr at de som kommer etter oss, også skal ha noe." },
+    { t: "Slik bygger du en god begrunnelse, steg for steg:", f: FIG.uvekt() },
+    { t: "**Husk:** Den som er uenig med deg, er ikke dum. Finn det sterkeste argumentet til den andre siden *før* du svarer. Fakta har ikke mening, men menneskene som bruker dem, har. Og husk hvem som ikke er til stede: barna som kommer, og artene som ikke kan snakke." }
+  ],
+  B: `1 # dilemma # en sak der alle valg koster noe
+2 # naturressurs # noe i naturen som mennesker bruker
+2 # bærekraftig # noe som også holder for dem som kommer etter oss
+3 # føre var # vær forsiktig når skaden kan bli stor og er usikker
+3 # interessekonflikt # at to grupper ønsker ulike ting på samme sted
+3 # konsekvensutredning # en undersøkelse av følgene før noe bygges
+4 # forurenseren betaler # den som gjør skaden, dekker kostnaden
+4 # økologisk kompensasjon # å gjøre et annet område bedre når ett ødelegges
+4 # kumulativ virkning # summen av mange små inngrep`,
+  P: `1 # Et dilemma har ulemper på begge sider # Et dilemma har alltid ett riktig svar
+2 # Vi kan være enige om fakta og likevel uenige om valget # Er vi enige om fakta, må vi mene det samme
+3 # Villaksen er på rødlista som nær truet # Villaksen er like tallrik som før
+3 # Loven kan gi rettigheter som går foran inntekter # Det som gir mest penger, er alltid lov
+4 # Små inngrep kan til sammen gi stor skade # Et lite inngrep kan aldri bety noe
+4 # Å bruke mindre er også et valg # Vi må alltid bygge mer for å løse problemer
+5 # Å høre den andre siden kan gjøre ditt eget argument bedre # Den som nevner motargumentet, taper`,
+  K: `2 # Lag en god begrunnelse i en sak. # Finn ut hva problemet er|Finn hvem som blir berørt|Hent fakta fra pålitelige kilder|Vei fordeler og ulemper|Ta en avgjørelse og si hvorfor # Du skal også si hva du er usikker på.
+4 # Ranger tiltakene etter hvor tidlig de stopper skaden. # la være å bygge|bygge et annet sted|gjøre skaden mindre|reparere etterpå|betale erstatning # Det beste er å unngå skade. Å betale kan ikke gi en utdødd art tilbake.`,
+  Y: `2 # At en turbin er 120 meter høy, er [et faktum|en verdi]. At fjellet er vakrere uten, er [en verdi|et faktum]. # Begge kan være viktige i avgjørelsen.
+3 # Lakselus er et [parasittproblem|klimaproblem] som blir større når det er [mange|få] fisk på samme sted. # Rømt laks er et problem fordi den [krysser seg|konkurrerer om vind] med villaksen.
+4 # At et fjell er brukt av reindriften i generasjoner, er et [historisk faktum|gjettverk]. Om det skal gå foran strøm, er et [politisk og rettslig spørsmål|måleproblem]. # Naturvitenskapen svarer på det første, men ikke på det andre.`,
+  S: [
+    { n: [1, 4], sp: "Er dette fakta som kan undersøkes, eller en verdi?", k: ["Faktum", "Verdi"], t: `0 # Oppdrett ga tusenvis av arbeidsplasser i 2025
+0 # Det er funnet mikroplast i havbunnen
+0 # Fjorden får mindre oksygen ved bunnen om høsten
+0 # Vindparken har 12 turbiner
+1 # Laks bør være billig for alle
+1 # Naturen har en rett til å være i fred
+1 # Jobb er viktigere enn utsikt
+1 # Vi bør ikke bygge noe i strandsonen`, hint: "Kunne noen motbevist det med en undersøkelse?" },
+    { n: [2, 5], sp: "Hvem har mest å vinne, og hvem har mest å tape på et nytt kraftverk i en elv?", k: ["Vinner mest", "Taper mest"], t: `0 # de som trenger mer strøm til industrien
+0 # kommunen som får inntekter
+0 # klimaet, hvis strømmen erstatter gass
+1 # en laksebestand i elva
+1 # folk som padler og fisker der
+1 # planter og dyr langs vannet
+1 # bonden som får mindre vann til jordet`, hint: "Hvem får strømmen, og hvem mister elva?" },
+    { n: [3, 5], sp: "Hvem vil **vanligvis** bruke dette argumentet: den som ønsker en gruve, eller den som er imot?", k: ["Ønsker gruva", "Er imot"], t: `0 # Verden trenger metaller til batterier
+0 # Bygda får 150 nye jobber
+0 # Vi kan lage metallene her i stedet for å kjøpe dem fra langt borte
+0 # Vi har strenge regler som andre land ikke har
+1 # Avfallet i fjorden kan skade livet på bunnen
+1 # Metallene kan brukes om igjen i stedet
+1 # Vannet i elva kan bli forurenset i lang tid
+1 # Området brukes til fiske og friluftsliv`, hint: "Hva ville du sagt hvis du bodde der?" }
+  ],
+  I: [{ b: "sirkeloko", n: [1, 4], sp: "Hva er markert på tegningen?", d: `1 # rep # reparasjonen # gjør at tingen kan brukes videre når noe går i stykker
+1 # om # ombruken # lar en ny person ta over tingen
+2 # gjen # gjenvinningen # gjør brukte ting om til råstoff
+2 # bruke # den lange bruken # er ofte det som sparer mest
+2 # linje # den lineære økonomien # ender med at råstoffene blir avfall` },
+    { b: "forurensning", n: [2, 5], sp: "Hvilken forurensning er markert?", d: `2 # luft # røyk og eksos # sprer seg med vinden over store områder
+2 # plast # plasten # brytes ned til små biter og havner i dyr
+2 # olje # oljesølet # klistrer seg til fjærene på sjøfugl
+3 # sur # den sure nedbøren # har tatt livet av fisk i mange sørnorske vann
+3 # gjodsel # gjødsla som renner ut # gir algevekst og lite oksygen
+4 # jord # det farlige avfallet i jorda # kan lekke ut i grunnvannet i mange år` }],
+  Q: `1 # Hva er et **dilemma**? # Et valg der begge sider har en kostnad # Et valg der ett svar er riktig|Et regnestykke|En feil i loven # Derfor må man begrunne hva man legger mest vekt på. # Finnes det et svar uten ulemper?
+1 # Hvilket utsagn er en **verdi**? # Fjellet er for vakkert til å bygges ut # Fjellet er 1 800 moh.|Det er 14 turbiner der|Det beiter rein om vinteren # Verdier kan ikke måles, men de er like viktige å høre. # Kan utsagnet måles?
+2 # Hva er **bærekraftig** fiske? # Å ta så mye at bestanden holder seg # Å ta alt mens prisen er høy|Å ta bare de største|Å slutte å fiske for alltid # Fisken skal kunne formere seg, slik at det er fisk også om 50 år. # Hva må fisken rekke å gjøre?
+2 # Hvorfor kan rømt oppdrettslaks være et problem for villaksen? # De får unger sammen, og genene blir annerledes # Rømt laks spiser opp villaksen med en gang|Rømt laks er giftig|Rømt laks svømmer for fort # Oppdrettslaksen er avlet for å vokse fort i merd og ikke for å klare seg i en elv. # Hva er de avlet til?
+2 # Hvem bør komme til orde i en sak om et nytt kraftverk? # alle som blir berørt # bare de som skal bygge og eie det|bare de som bor i byen|bare forskere # Loven sier at berørte skal høres før det bygges. # Hvem må leve med det?
+3 # En sak: Vindkraft på et vidde. Hvilket argument handler om **rettigheter**? # Reindriften har bruksrett der # Fjellet er pent|Strømmen blir billigere|Det blåser mye på vinteren # Rettigheter er noe loven skal beskytte, uansett om det lønner seg å bryte dem. # Hva står i loven?
+3 # Hva er forskjellen på «føre var» og «vent og se»? # Føre var stanser før skaden er bevist # Føre var betyr å bygge så raskt som mulig|Vent og se betyr å slippe ut mindre|Det er ingen forskjell # Med føre var er det den som vil gjøre noe, som må vise at det er trygt nok. # Hvem må vise noe?
+3 # Hvorfor er det en svakhet å bare telle **penger** i en sak om natur? # Noe kan ikke kjøpes tilbake # Penger kan ikke måles|Natur koster alltid mer enn gull|Det er ikke lov å bruke tall # En utdødd art, eller en kultur som mister sitt land, har ingen pris som gjør skaden god igjen. # Hva kan ikke repareres?
+3 # Grafen viser gytelaks i en tenkt elv. Omtrent hvor stor del er borte på åtte år? # over halvparten # en firedel|en tidel|nesten alle # Fra 420 til 180 er en nedgang på 240, altså 57 %. # Hvor mye er borte av de 420? # uelv
+3 # Du vil at færre mobiler skal kreve nye metaller. Hva hjelper **mest** per mobil? # å bruke den to år lenger # å kjøpe en i en annen farge|å slå den av om natta|å gjenvinne esken # Mesteparten av miljøbelastningen kommer når mobilen lages. # Når brukes det mest råstoff? # usirk
+4 # Du skal skrive et argument mot en gruve, men får se et sterkt argument for. Hva er best å gjøre? # Nevne det og svare på det # Late som du ikke har lest det|Slette det fra kilden|Kalle de som mener det, for dumme # Da ser leseren at du har vurdert begge sider. Det gjør argumentet sterkere. # Hva ville du selv stolt på?
+4 # To grupper leser samme rapport om et naturområde og kommer til ulik konklusjon. Hva er mest sannsynlig? # De vektlegger ulike ting i rapporten # Den ene gruppen kan ikke lese|Rapporten har to forskjellige svar|Fakta er bare meninger # Rapporten sier hva som skjer. Hvor viktig det er, avhenger av hva du legger vekt på. # Er tallene like?
+4 # En liten vei gjennom en myr virker ubetydelig. Hvorfor kan det **likevel** bli et problem? # Mange små inngrep blir til sammen store # En vei blir alltid til en by før eller siden|Myrer tåler ingen fotspor|Veien får skogen til å vokse fortere # Mange små valg kan gi en stor endring. Derfor må man se helheten. # Hva skjer når det gjøres hundre ganger?
+4 # Høyesterett sa i 2021 at tillatelsene på Fosen brøt samiske rettigheter. Hva kan vi **lære** av saken? # Rettigheter bør avklares før det bygges # Vindkraft er alltid forbudt i områder med dyr|Høyesterett måler miljøskade|Turbiner virker bedre uten tillatelse # Turbinene var allerede bygget da dommen kom. Det gjorde løsningen mye vanskeligere. # Når er det enklest å endre en plan?
+5 # Noen sier: «Vi må velge mellom klima og natur.» Hvordan kan du undersøke om det stemmer i en bestemt sak? # se etter løsninger som tar hensyn til begge # velge det som er billigst uansett hva det er|la naturen vente til klimaproblemet er løst|spørre hvem som roper høyest # Solceller på tak, mindre energibruk og utbygging der naturen alt er ødelagt, gir ofte mindre konflikt. Noen ganger må man likevel velge. # Må det være enten–eller?
+5 # En by vil bruke en våtmark til parkeringsplass og lover å lage en like stor dam et annet sted. Hva er det viktigste å spørre om? # Får de samme artene virkelig et like godt sted? # Er dammen nærmere butikken?|Får dammen flere besøkende?|Kommer dammen i avisen? # Kompensasjon virker bare hvis naturen faktisk kommer tilbake, og det kan ta tiår. # Er en ny dam det samme som en gammel våtmark?
+5 # Et parti vil verne en skog, et annet vil hogge den for klimaet, siden ung skog binder mer CO₂ per år. Hva er mest **riktig** å si? # Begge bruker fakta, men vektlegger dem ulikt # Bare den første har rett om CO₂|Hogst er alltid bra for klimaet|Vern er alltid bra for klimaet # Ung skog tar opp mye per år, men gammel skog lagrer mye karbon og har flere sjeldne arter. Regnestykket avhenger av tida du ser på. # Hva måles, og over hvor lang tid?`,
+  X: [
+    [1.6, 1, 5, dataQ([
+      { n: [1, 5], hva: "En kommune får inn svar på om en vindpark bør bygges (tenkt eksempel).", x: ["Gruppe", ""], y: ["For utbygging", "%"], xs: ["hele kommunen", "de som bor nærmest", "de som jobber med rein", "de som jobber i industri"], ys: [54, 31, 8, 72], vis: "tabell", q: `1 # Hvilken gruppe er **minst** positiv? # de som jobber med rein # hele kommunen|de som bor nærmest|de som jobber i industri # 8 % er lavest. # Finn det laveste tallet.
+2 # Hvilken konklusjon er riktig om hele kommunen? # litt over halvparten er for # alle er for|ingen er for|flertallet er mot # 54 % er for, men 46 % er det ikke. # Er 54 mer enn 50?
+3 # Hvorfor er det ikke nok å se på snittet for kommunen? # Noen få kan bli hardt rammet # Tallet er for høyt|Kommunen bestemmer ikke noe|Snittet er regnet ut feil # Flertallet kan tjene på det, mens et mindretall betaler prisen. # Hvem har mest å tape?
+4 # Hva bør kommunen gjøre med svaret fra reindriften? # vurdere det for seg, for de har rettigheter # se bort fra det, siden de er så få i kommunen|telle hver stemme dobbelt|vente med å svare til det er bygd # Rettigheter kan ikke stemmes bort av et flertall. # Er flertall det eneste som teller?
+5 # Undersøkelsen er sendt til 5 000 personer, og 40 % svarte. Hva er den største svakheten? # De som svarer, kan være mer opptatt av saken enn andre # 5 000 er for få til å spørre noen|Svarprosenten er for høy|Alle svarte det samme # Vi vet ikke hva de 60 prosentene som ikke svarte, mener. # Hvem lar være å svare?` },
+      { n: [2, 5], hva: "Antall gytelaks i en elv, og lus per fisk i merdene i fjorden (tenkt eksempel).", x: ["År", ""], y: ["Gytelaks", ""], xs: [2016, 2018, 2020, 2022, 2024], ys: [420, 390, 310, 250, 180], sl: 8, q: `2 # Hvordan har utviklingen vært? # færre laks for hver telling # flere laks for hver telling|like mange hele tida|opp og ned uten retning # Bestanden er mer enn halvert på åtte år. # Sammenlign første og siste tall.
+3 # Elva må ha 300 gytelaks for å fylles med yngel. Når ble det **første gang** for få? # i 2022 # i 2018|i 2020|i 2024 # I 2020 var det fortsatt over 300, i 2022 under. # Sammenlign hvert tall med 300.
+4 # I de samme årene økte mengden lus i fjorden. Hva kan du slå fast? # at de to skjer samtidig, men ikke årsaken alene # at lusa er den eneste årsaken|at lusa ikke har noe å si|at laksen lager lusa # Lus er en sannsynlig årsak, men klima, sykdom og fiske kan også virke inn. # Er samvariasjon det samme som årsak?
+5 # Forvalteren kan stoppe fisket nå eller vente tre år på sikrere tall. Hva sier **føre var**? # stopp fisket nå, og fortsett å telle # vent, for tallene er usikre|la folk stemme over hvor mange laks det er|fisk mer, så laksen får bedre plass # Skaden kan bli varig hvis man venter for lenge. Ulempen er at noen mister inntekt og glede. # Hva er verst: å stoppe unødig eller å stoppe for sent?` }])]
+  ],
+  rask: `Hva er «naturen har egenverdi»? # en verdi # et mål|et tall|et faktum
+Er villaksen på rødlista i Norge? # ja, som nær truet # nei|ja, som utdødd|bare i Sverige
+Hvilken art truer villaksen? # lakselus # hoppekrepsen raudåte|sild|torsk
+Hva er en konsekvensutredning? # undersøkelse før bygging # en rettssak|en byggeplan|en klage`
 });
 }

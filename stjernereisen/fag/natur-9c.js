@@ -472,4 +472,139 @@ lag({
 3 # har # en med egenskapen # har to vikende gener` }],
   X: [[4.6, 1, 5, krysQ], [1.8, 1, 4, kromQ], [2, 2, 5, taviQ]], V: { I: 1.8 }
 });
+
+/* ============================== NERVESYSTEMET ============================== */
+Object.assign(FIG, {
+  n9sys: () => F.bilde("nervesystem", {}), n9cel: () => F.bilde("nervecelle", {}), n9syn: () => F.bilde("synapse", {}), n9ref: () => F.bilde("refleks", {}), n9kart: () => F.bilde("hjernekart", {}), n9snitt: () => F.bilde("hjernesnitt", {}),
+  n9flyt: () => F.flyt(["sanseorgan", "sansenerve", "hjerne og ryggmarg", "bevegelsesnerve", "muskel"], { farger: ["bla", "bla", "lilla", "gronn", "rod"] }),
+  n9del: () => F.tabell([["Del", "Styres av viljen?", "Eksempel"], ["viljestyrt", "ja", "du løfter armen"], ["ikke-viljestyrt", "nei", "hjertet slår, magen arbeider"]]),
+  n9sp: () => F.tabell([["", "Sympatisk", "Parasympatisk"], ["Når", "fare, trening, stress", "hvile"], ["Pulsen", "går opp", "går ned"], ["Fordøyelsen", "bremses", "øker"]])
+});
+const nervQ = (r, n) => {
+  const v = r.hel(1, n < 2 ? 2 : n < 4 ? 3 : 4), s = r.av([.8, 1, 1.2, 1.5, .6]), f = r.av([50, 100, 60, 80, 120]);
+  if (v === 1) { const F1 = r.av([[1, 100, "en rask nerve til en muskel"], [.5, 50, "en rask nerve"], [1, 1, "en langsom smertenerve"], [.8, 1, "en langsom smertenerve"], [1.2, 60, "en rask nerve"], [.9, 90, "en nerve til en muskel"]]), t = F1[0] / F1[1]; return regn1(`Et signal går **${tall(F1[0])} m** gjennom ${F1[2]} med farten **${tall(F1[1])} m/s**. Hvor lang tid tar det?`, rund(t, 4), "s", `$t=\\frac{s}{v}=\\frac{${tall(F1[0])}}{${tall(F1[1])}}=${tall(rund(t, 4))}$ s.`, { hint: "Tid er strekning delt på fart.", tol: .0001 }); }
+  if (v === 2) { const t = r.av([.01, .02, .025, .005]), s1 = rund(t * f, 3); return regn1(`Et nervesignal bruker **${tall(t)} s** på en nerve på **${tall(s1)} m**. Hva er farten?`, f, "m/s", `$v=\\frac{s}{t}=\\frac{${tall(s1)}}{${tall(t)}}=${f}$ m/s.`, { hint: "Fart er strekning delt på tid.", tol: .5 }); }
+  if (v === 3) { const km = r.av([18, 36, 54, 72, 90]), ms = km / 3.6, rt = r.av([.5, 1, .8, 1.5]), sv = rund(ms * rt, 2); return regn1(`En syklist holder **${km} km/t** og bruker **${tall(rt)} s** på å reagere. Hvor langt ruller sykkelen før bremsingen starter?`.replace("En syklist", km > 40 ? "En bilist" : "En syklist").replace("ruller sykkelen", km > 40 ? "kjører bilen" : "ruller sykkelen"), sv, "m", `$${km}:3{,}6=${tall(ms)}$ m/s. $s=v\\cdot t=${tall(ms)}\\cdot ${tall(rt)}=${tall(sv)}$ m.`, { hint: "Gjør om til m/s først. Del på 3,6.", tol: .05 }); }
+  const cm = r.av([[5, .1], [20, .2], [45, .3], [80, .4]]); return regn1(`Du slipper en linjal, og en venn griper den etter **${cm[0]} cm**. Tiden er $t=\\sqrt{\\frac{2s}{g}}$, der $s$ er i meter og $g=10\\ \\text{m/s}^2$. Hva er reaksjonstiden?`, cm[1], "s", `$s=${tall(cm[0] / 100)}$ m. $t=\\sqrt{\\frac{2\\cdot ${tall(cm[0] / 100)}}{10}}=\\sqrt{${tall(rund(cm[0] / 500, 3))}}=${tall(cm[1])}$ s.`, { hint: "Gjør om centimeter til meter før du setter inn.", tol: .004 });
+};
+const REAKD = [{ n: [1, 5], hva: "Seks elever målte reaksjonstiden sin med en linjal, først i stillhet og så mens de snakket i telefonen.", x: ["Elev", ""], y: ["Tid i telefon", "s"], xs: ["A", "B", "C", "D", "E", "F"], ys: [.24, .28, .26, .3, .27, .25], sl: 0, vis: "soyler", q: `1 # Hvem reagerte **raskest** i telefonen? # A # D|B|F # Den laveste søylen viser kortest tid.
+2 # Hvorfor er det lurt at hver elev prøver mange ganger? # Da betyr tilfeldigheter mindre # Da blir de trøtte|Da går det fortere å måle|Da slipper de å skrive ned # Et gjennomsnitt av mange målinger er sikrere enn én.
+4 # I stillhet var snittet 0,20 s. Hva er den beste konklusjonen? # Disse elevene reagerte seinere når de snakket i telefonen # Alle mennesker reagerer seinere i telefonen|Telefonen skader nervene|Det er ingen forskjell # Seks elever er få, så vi må være forsiktige med å si at det gjelder alle.` }];
+lag({
+  id: "nf9-nervesystem", kap: "Kroppen styrer seg selv", navn: "Nervesystemet", ikon: "🧠", om: "Signaler på 100 meter i sekundet, synapser, reflekser og hjernen.",
+  forklar: () => [
+    { t: "Du tar på en varm kopp. Hånden er borte **før** du kjenner at det gjør vondt. Hvordan kan kroppen bestemme noe før du vet om det?" },
+    { t: "**Sentralnervesystemet** er hjernen og ryggmargen. Nervene som går ut til resten av kroppen, er **det perifere** nervesystemet. Trykk på delene.", f: F.bilde("nervesystem", { utforsk: true }) },
+    { t: "En **nervecelle** tar imot signaler med **dendrittene** og sender dem videre langs **aksonet**. Fettlaget **myelin** isolerer og får signalet til å hoppe fra innsnøring til innsnøring. Da kan farten bli rundt 100 m/s. Uten myelin er den ofte bare rundt 1 m/s.", f: F.bilde("nervecelle", { utforsk: true }) },
+    { t: "Inne i nervecellen er signalet **elektrisk**. Men cellene ligger ikke helt inntil hverandre. I **synapsen** slippes det ut **signalstoff** som driver over spalten og fester seg til **mottakere** på neste celle. Der er signalet **kjemisk**. Så blir stoffet ryddet bort. Trykk på delene.", f: F.bilde("synapse", { utforsk: true }) },
+    { t: "Vanligvis går signalet fra sanseorganet til hjernen, og et svar går tilbake til musklene. Lyset treffer øyet, hjernen kjenner igjen ballen, og armen får beskjed.", f: FIG.n9flyt() },
+    { t: "En **refleks** tar snarveien gjennom ryggmargen. Muskelen får beskjed med en gang, og hjernen får vite det etterpå. Det sparer viktige brøkdeler av et sekund. Følg veien.", f: F.bilde("refleks", { utforsk: true }) },
+    { t: "Hjernen har rundt 86 milliarder nerveceller. Ulike områder har hovedansvar for ulike oppgaver, men de samarbeider hele tiden. Det foreste området, som planlegger og bremser, er ikke ferdig utviklet før i midten av 20-årene.", f: F.bilde("hjernekart", { utforsk: true }) },
+    { t: "**Regneeksempel.** Du er 1,5 m fra hjernen til leggen. Med 100 m/s bruker signalet", f: F.steg(["$t=\\frac{s}{v}$", "$t=\\frac{1{,}5\\ \\text{m}}{100\\ \\text{m/s}}$", "$t=0{,}015\\ \\text{s}$"]) },
+    { t: "Mye styres uten at du tenker. Når du blir skremt eller løper, tar den **sympatiske** delen over: Pulsen stiger, og fordøyelsen bremses. I hvile tar den **parasympatiske** over. Rolig pust er en av de få måtene du kan påvirke dette på selv.", f: FIG.n9sp() },
+    { t: "**Vanlige misforståelser:**\n\n«Vi bruker bare 10 prosent av hjernen.» Nei, hele hjernen er i bruk i løpet av en dag.\n\n«Noen er venstrehjernet og andre høyrehjernet.» Nei, begge halvdelene samarbeider hos alle.\n\n**Husk:** Hver gang du øver, blir koblingene mellom nervecellene sterkere. Det er det som skjer når du lærer." }
+  ],
+  Q: `1 # Hva består sentralnervesystemet av? # hjernen og ryggmargen # hjernen og hjertet|nervene i armer og bein|øynene og ørene # Resten av nervene kalles det perifere nervesystemet. #  # n9sys
+1 # Hva heter cellene som sender signaler i nervesystemet? # nerveceller # blodceller|fettceller|hudceller # De kalles også nevroner.
+1 # Hva er en **refleks**? # en rask reaksjon uten at du tenker # en bevegelse du har øvd på|en tanke som kommer igjen|en sykdom i nervene # Reflekser beskytter kroppen.
+1 # Hvilken del av kroppen beskytter ryggmargen? # ryggraden # ribbeina|hodeskallen|bekkenet # Ryggmargen går i en kanal inne i ryggvirvlene.
+1 # Hvilket organ får signalene fra øynene til å bli til et bilde? # hjernen # øyelokket|ryggmargen|øremuslingen # Øyet fanger lyset, men det er hjernen som ser.
+1 # Hvilken del av hjernen er størst? # storehjernen # lillehjernen|hjernestammen|hypofysen # Den tar seg av tanker, sansing, språk og viljestyrte bevegelser.
+1 # Hva heter nervene som går **til** musklene? # bevegelsesnerver # sansenerver|synsnerver|hørselsnerver # Sansenervene går motsatt vei, inn til ryggmargen og hjernen.
+2 # Hva heter stedet der to nerveceller møtes? # synapse # akson|dendritt|cellekjerne # Der går signalet over som kjemiske stoffer. #  # n9syn
+2 # Hva er riktig om signalet i en nervecelle? # Det er elektrisk langs cellen og kjemisk i synapsen # Det er kjemisk langs cellen og elektrisk i synapsen|Det er lyd hele veien|Det er blod som strømmer # Signalstoffene gjør jobben i den lille spalten mellom cellene.
+2 # Hva gjør **myelin**? # Det isolerer og gir høyere fart # Det lager signalstoff til synapsen|Det bremser alle signaler|Det tar imot lys # Signalet hopper fra innsnøring til innsnøring. #  # n9cel
+2 # Hvilken del av hjernen holder pust og puls i gang? # hjernestammen # storehjernen|lillehjernen|synsområdet # Den virker også når du sover.
+2 # Hvilken del av hjernen er viktigst for balanse og jevne bevegelser? # lillehjernen # hjernestammen|pannelappen|hypofysen # Den finpusser bevegelsene når du sykler eller spiller. #  # n9snitt
+2 # Hvilken del av nervecellen **tar imot** signaler? # dendrittene # aksonet|myelinet|endeknoppene # De ser ut som greiner. Aksonet sender signalet videre.
+2 # Hvilken handling er **viljestyrt**? # å skrive en melding # at magen arbeider|at pupillen blir mindre i lys|at hjertet slår # Du bestemmer selv at fingrene skal bevege seg. #  # n9del
+3 # Hvorfor trekker du hånden bort før du kjenner smerten? # Signalet snur i ryggmargen # Smerten er bare noe du tror|Hånden har sin egen hjerne|Hjernen er raskere enn ryggmargen # Beskjeden til hjernen må gå en lengre vei. #  # n9ref
+3 # Hva er riktig rekkefølge i en refleks? # sansecelle, sansenerve, ryggmarg, bevegelsesnerve, muskel # muskel, ryggmarg, sansecelle, hjerne, bevegelsesnerve|hjerne, sansenerve, ryggmarg, muskel, sansecelle|bevegelsesnerve, hjerne, sansenerve, ryggmarg, muskel # Hjernen er ikke med i selve refleksen.
+3 # Hvorfor må signalstoffet fjernes fra synapsen? # Ellers ville signalet aldri ta slutt # Ellers ville cellen fryse|Fordi stoffet er giftig for blodet|Fordi det trengs i musklene # Det pumpes tilbake eller brytes ned, så synapsen er klar igjen.
+3 # Hva skjer med pulsen når det sympatiske nervesystemet tar over? # Den går opp # Den går ned|Den stopper|Den endrer seg ikke # Kroppen gjør seg klar til innsats. #  # n9sp
+3 # Hva skjer i hjernen når du øver på noe mange ganger? # Koblingene mellom nervecellene blir sterkere # Hjernen blir tyngre for hver øving|Nervecellene bytter plass|Du får en ny hjernehalvdel # Derfor går det lettere etter hvert.
+3 # Hvorfor sender synapser signaler bare **én** vei? # Signalstoffet er på den ene siden og mottakerne på den andre # Tyngdekraften trekker signalet nedover|Aksonet er tykkere i den ene enden|Hjernen stenger den andre veien # Derfor vet kroppen forskjell på signaler inn og ut.
+3 # Hvilken sykdom rammer myelinet i sentralnervesystemet? # multippel sklerose (MS) # diabetes type 1|astma|laktoseintoleranse # Når isolasjonen blir skadet, går signalene langsommere eller stopper.
+4 # En person har skadet ryggmargen nederst i ryggen og kan ikke bevege beina. Hvorfor virker armene? # Nervene til armene går ut høyere oppe # Armene trenger ingen nerver|Armene styres av hjertet|Musklene i armene er sterkere # Signalene fra hjernen når bare fram til skaden.
+4 # Hvorfor kan du ikke holde pusten til du blir skadet? # Hjernestammen overtar når det blir for mye karbondioksid # Lungene blir tomme etter et minutt|Musklene glemmer hvordan de gjør det|Storehjernen sovner av seg selv # Pusten kan styres litt av viljen, men ikke helt.
+4 # En lege slår lett under kneskåla, og foten spretter fram. Hva undersøker legen? # om refleksbuen virker # hvor sterk du er|om du er redd|om kneet er rent # Uteblir svaret, kan det være noe galt med nervene.
+4 # Hvorfor er tenåringer oftere impulsive enn voksne? # Området som bremser og planlegger, modnes sist # Tenåringer har færre nerveceller|Tenåringer har kortere nerver|Voksne har ikke følelser # Belønningssystemet er i full gang lenge før bremsen er ferdig. #  # n9kart
+4 # Hvorfor lærer du dårligere når du har sovet for lite? # Hjernen lagrer og rydder mens du sover # Øynene ser ikke bokstavene|Nervene blir kortere om natten|Hjernen er avslått når du sover # Hjernen er svært aktiv i søvne. Minner fra dagen blir festet.
+5 # To nerver er like lange. Den ene er 100 ganger raskere. Hva er den mest sannsynlige forklaringen? # Den raske har myelin # Den raske er mye varmere|Den raske inneholder blod|Den langsomme er død # Tykkelsen på aksonet spiller også inn.
+5 # Hvorfor ville kroppen ikke bare hatt reflekser? # Reflekser kan ikke vurdere situasjonen # Reflekser er for langsomme|Reflekser bruker for mye blod|Reflekser virker bare om dagen # Holder du en varm form over et lite barn, kan hjernen bestemme at du skal holde fast. Da trengs vurdering.
+5 # Et stoff **blokkerer mottakerne** i synapsene til musklene. Hva skjer? # Musklene får ikke beskjed og blir slappe # Musklene trekker seg sammen for alltid|Nervene vokser ut igjen med en gang|Signalet blir sterkere # Noen gifter fra dyr virker slik. Leger bruker lignende stoffer under operasjoner.
+5 # En forsker sier: «Området lyser opp når folk er glade, altså er det gledesområdet.» Hva er problemet? # Et område kan være med på mange ulike oppgaver # Hjernen kan ikke undersøkes|Glede finnes ikke i hjernen|Lyset ødelegger hjernen # At to ting skjer samtidig, viser ikke at området bare gjør det ene.`,
+  P: `1 # Hjernen og ryggmargen er sentralnervesystemet # Hjertet er en del av sentralnervesystemet
+1 # Sansenerver sender signaler inn til ryggmargen og hjernen # Sansenerver sender beskjed til musklene
+2 # Vi bruker hele hjernen # Vi bruker bare 10 prosent av hjernen
+2 # Signalet er kjemisk i synapsen # Nervecellene er loddet sammen uten mellomrom
+3 # En refleks går gjennom ryggmargen # En refleks må godkjennes av hjernen først
+3 # Fordøyelsen styres uten at du tenker på det # Alle bevegelser i kroppen er viljestyrte
+4 # Hjernen kan endre seg hele livet # Etter 10 år kan ikke hjernen lære noe nytt
+5 # Begge hjernehalvdelene samarbeider hos alle # Kreative mennesker bruker bare høyre hjernehalvdel`,
+  B: `1 # sentralnervesystemet # hjernen og ryggmargen
+1 # nervecelle # celle som sender signaler
+1 # refleks # rask reaksjon uten at du tenker
+2 # synapse # spalten der signalet går fra celle til celle
+2 # akson # den lange utløperen som sender signalet videre
+2 # dendritt # greinene som tar imot signaler
+2 # myelin # fettlag som isolerer og gir fart
+3 # signalstoff # kjemisk stoff som bærer beskjeden over spalten
+3 # reseptor # mottaker som signalstoffet fester seg til
+3 # lillehjernen # styrer balanse og jevne bevegelser
+4 # parasympatisk # delen som er mest aktiv i hvile
+4 # sympatisk # delen som gjør kroppen klar til innsats`,
+  K: `1 # Du ser en ball og griper den. Sett i rekkefølge. # Øyet fanger lyset|Synsnerven sender signal til hjernen|Hjernen bestemmer hva du skal gjøre|Bevegelsesnerver gir beskjed til armen|Musklene griper ballen # Sanse, behandle, gjøre.
+2 # Slik går et signal gjennom en nervecelle. # dendrittene|cellekroppen|aksonet|endeknoppene # Fra greinene, gjennom kroppen og ut til neste celle.
+3 # Slik går signalet over synapsen. # Signalet når endeknoppen|Blærene tømmer signalstoff i spalten|Stoffet fester seg til mottakerne|Den neste cellen lager et nytt signal|Signalstoffet blir ryddet bort # Etterpå er synapsen klar igjen.
+4 # Refleksen når du tar på noe varmt. # Sansecellen reagerer på varmen|Signalet går inn i ryggmargen|En bryternerve kobler signalet videre|Bevegelsesnerven gir beskjed til muskelen|Armen trekker seg bort # Smerten kjenner du etterpå, når hjernen får beskjed.`,
+  Y: `1 # [Hjernen|Hjertet|Magen] og [ryggmargen|blodet|leveren] er sentralnervesystemet. # Alle signaler går dit eller derfra.
+2 # Langs aksonet er signalet [elektrisk|kjemisk]. Over synapsen er det [kjemisk|elektrisk]. # Derfor kan medisiner og rusmidler virke i synapsen.
+3 # Når du blir skremt, blir det [sympatiske|parasympatiske] systemet mest aktivt, og pulsen går [opp|ned]. # Kroppen gjør seg klar til å løpe eller forsvare seg.
+3 # Et signal i en nerve med myelin går omtrent [100 m|1 km|1 cm] i sekundet. Uten myelin går det omtrent [1 m|1 mm|10 km]. # Derfor kjenner du ofte berøringen før smerten.
+4 # Reflekser går gjennom [ryggmargen|storehjernen|hjertet]. Derfor er de [raske|langsomme], men de kan ikke [vurdere|bevege|sanse] situasjonen. # Hjernen får beskjed litt senere.`,
+  S: [
+    { n: [1, 3], sp: "Viljestyrt eller ikke?", k: ["Viljestyrt", "Ikke-viljestyrt"], hint: "Må du bestemme deg for å gjøre det?", t: `0 # skrive navnet ditt
+0 # kaste en ball
+0 # reise deg fra stolen
+0 # synge en sang
+1 # hjertet slår
+1 # tarmene flytter maten
+1 # pupillen blir mindre i lys
+1 # du får gåsehud
+1 # svettekjertlene starter` },
+    { n: [2, 5], sp: "Hva har hovedansvaret?", k: ["Storehjernen", "Lillehjernen", "Hjernestammen"], hint: "Tanker og sanser, balanse, eller det som holder deg i live?", t: `0 # løse en matteoppgave
+0 # huske et telefonnummer
+0 # planlegge ferien
+0 # forstå det noen sier
+1 # holde balansen på én fot
+1 # gjøre bevegelser jevne og presise
+2 # holde pusten i gang når du sover
+2 # styre pulsen
+2 # svelge- og hosterefleksen` }
+  ],
+  I: [{ b: "nervecelle", n: [1, 4], sp: "Hva viser spørsmålstegnet?", d: `1 # kropp # cellekroppen # inneholder cellekjernen
+2 # dendritt # dendrittene # tar imot signaler
+2 # akson # aksonet # sender signalet videre
+3 # myelin # myelinet # isolerer og gir fart
+4 # innsnoring # innsnøringen # er der signalet «hopper» videre
+3 # ende # endeknoppene # slipper ut signalstoff` },
+  { b: "synapse", n: [2, 5], sp: "Hva viser spørsmålstegnet?", d: `2 # stoff # signalstoffet # driver over spalten
+3 # sekker # blærene # lagrer signalstoff
+3 # mottakere # reseptorene # tar imot signalstoffet
+4 # pumpe # pumpen # tar signalstoffet inn igjen
+5 # mito # mitokondriene # gir energi til cellen` },
+  { b: "hjernekart", n: [2, 5], sp: "Hva arbeider dette området mest med?", d: `2 # syn # syn # tar imot signaler fra øynene
+2 # balanse # balanse # sørger for jevne bevegelser
+3 # planer # planer og valg # er det siste som blir ferdig utviklet
+4 # beveg # bevegelse # sender beskjed til musklene
+4 # foles # berøring # tar imot signaler fra huden
+5 # horsel # hørsel # tar imot signaler fra ørene` },
+  { b: "refleks", n: [2, 5], sp: "Hva viser spørsmålstegnet i refleksbuen?", d: `2 # muskel # muskelen # trekker armen bort
+3 # sansenerve # sansenerven # fører signalet inn til ryggmargen
+3 # beveg # bevegelsesnerven # gir beskjed til muskelen
+4 # bryter # bryternerven # kobler signalet videre inne i ryggmargen
+4 # sanse # sansecellen # merker varmen` }],
+  X: [[3.4, 1, 5, nervQ], [1.4, 1, 5, dataQ(REAKD)]], V: { I: 3.4 }
+});
 }

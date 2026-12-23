@@ -829,4 +829,247 @@ Buddhisme i Vietnam # mahayana # sufi|sunni|theravada
 For enkelt bilde # stereotypi # symbol|tradisjon|ikon
 Samarbeid av kirker # økumenikk # reformasjon|misjon|dogme`
 });
+
+/* ============================== FAGORDENE ============================== */
+// Religionen, den som tilhører den, og ordet som beskriver: [religion, person, beskrivende ord i setningen, setning med _]
+const ORDFAM = [["kristendom", "kristen", "kristen", "Påske er en _ høytid."], ["islam", "muslim", "muslimsk", "Id er en _ høytid."], ["jødedom", "jøde", "jødisk", "Pesach er en _ høytid."], ["hinduisme", "hindu", "hinduistisk", "Diwali er en _ høytid."], ["buddhisme", "buddhist", "buddhistisk", "Vesak er en _ høytid."], ["sikhisme", "sikh", "sikhisk", "Vaisakhi er en _ høytid."], ["humanisme", "humanist", "humanistisk", "Navnefesten er en _ seremoni."], ["ateisme", "ateist", "ateistisk", "Den som sier at ingen gud finnes, har et _ syn."]];
+const ordfamO = (n, r) => {
+  const x = r.av(ORDFAM), [rel, per, adj, s] = x, fas = `Religion eller livssyn: **${rel}**\nPerson: **${per}**\nBeskrivende ord: **${adj}**`, form = r.av(n < 2 ? ["velg", "velg", "par"] : n < 4 ? ["skrivP", "skrivA", "skrivR", "velg"] : ["feil", "skrivA", "feil"]);
+  if (form === "par") { const l = r.trekk(ORDFAM, 4); return { type: "par", sp: "Hvilken religion eller hvilket livssyn hører personen til?", par: l.map(y => [stor(y[1]), stor(y[0])]), hint: "Se på begynnelsen av ordene. Ett av parene ligner ikke på hverandre.", losning: l.map(y => `En **${y[1]}** hører til ${y[0]}.`).join("\n") }; }
+  if (form === "velg") return { type: "valg", sp: `Hva kaller vi en person som hører til **${rel}**?`, svar: `En ${per}`, feil: r.trekk(ORDFAM.filter(y => y !== x), 3).map(y => `En ${y[1]}`), hint: "Tenk på hvordan ordet begynner. Pass på islam, for der er ordene ulike.", losning: fas };
+  if (form === "skrivP") return { type: "tekst", sp: `Skriv ordet som mangler.\n\nEn person som hører til **${rel}**, er en …`, svar: per, hint: "Skriv bare ett ord. Det er et navn på en person.", losning: fas };
+  if (form === "skrivR") return { type: "tekst", sp: `Skriv ordet som mangler.\n\nEn **${per}** hører til …`, svar: rel === "islam" ? ["islam"] : [rel, rel + (rel.endsWith("dom") ? "men" : "n")], hint: "Skriv navnet på religionen eller livssynet.", losning: fas };
+  if (form === "skrivA") return { type: "tekst", sp: `Skriv ordet som mangler. Det er laget av ordet **${rel}**.\n\n«${s.replace("_", "…")}»`, svar: adj, hint: "Ordet skal beskrive noe, slik «norsk» beskriver noe fra Norge.", losning: `${s.replace("_", `**${adj}**`)}\n${fas}` };
+  const y = r.av(ORDFAM.filter(z => z !== x && z[0] !== "ateisme" && z[0] !== "kristendom")), [q, p, a] = y; return { type: "valg", sp: `Hvilken setning bruker ordene riktig?`, svar: `Hun er ${p}, og hun leser en ${a} tekst.`, feil: [`Hun er ${a}, og hun leser en ${p} tekst.`, `Hun er ${q}, og hun leser en ${a} tekst.`, `Hun er ${p}, og hun leser en ${q} tekst.`], hint: "Finn ordet for en person, og ordet som beskriver en ting.", losning: `Person: **${p}**\nBeskrivende ord: **${a}**\nReligion eller livssyn: **${q}**` };
+};
+Object.assign(FIG, {
+  ordfam: () => F.tabell([["Religion", "Person", "Beskriver"], ["kristendom", "en kristen", "en kristen salme"], ["islam", "en muslim", "en muslimsk høytid"], ["jødedom", "en jøde", "en jødisk skole"], ["hinduisme", "en hindu", "et hinduistisk tempel"], ["buddhisme", "en buddhist", "en buddhistisk munk"]]),
+  bygg: () => F.tabell([["Byggekloss", "Betyr", "Ord"], ["mono", "én", "monoteisme"], ["poly", "mange", "polyteisme"], ["a", "ikke, uten", "ateisme"], ["teos", "gud", "teologi"], ["logi", "læren om", "teologi"], ["-isme", "tankesett eller lære", "humanisme"], ["-ist", "person", "humanist"]]),
+  upresis: () => F.kilde("Muslimene har en slags prest som står i en slags kirke og leser fra deres bibel.", { slag: "Fra et elevsvar", tenkt: true }),
+  sakral: () => F.flyt(["Religion bestemmer over mye", "Folk får flere forklaringer og mer frihet", "Skole og lover styres uten religion", "Religion blir et valg for den enkelte"]),
+  innute: () => F.tabell([["Innenfra", "Utenfra"], ["«Gud hører bønnen min.»", "«Mange opplever at Gud hører dem.»"], ["«Koranen er Guds ord.»", "«Muslimer tror at Koranen er Guds ord.»"], ["en som tror, snakker", "en som beskriver, snakker"]])
+});
+sjuende({
+  id: "kr7-fagord", navn: "Fagord: si det presist", ikon: "🔤", om: "Ordfamilier, byggeklosser og ordene som gjør at du sier akkurat det du mener.",
+  forklar: () => [
+    { t: "Et fagord er som et godt verktøy. Med en slikkepott får du ikke ut en skrue, og med ordet «greie» får du ikke fram hva du mener. Prøv å lese denne setningen. Hvilke fire ord ville du byttet ut?", f: FIG.upresis() },
+    { t: "Slik kunne det stått: «*Imamen* leder bønnen i *moskeen* og leser fra *Koranen*.» Setningen er kortere, og den er riktig. Og **muslimer** er et bedre ord enn «muslimene» når du ikke mener alle.", f: F.bilde("moske", { navn: ["imam", "koran", "mihrab"] }) },
+    { t: "Mange ord kommer i **familier**. Du trenger ett ord for religionen, ett for personen og ett som beskriver ting. Legg merke til islam: Religionen heter *islam*, men personen heter *muslim*.", f: FIG.ordfam() },
+    { t: "Lange ord er ofte bygd av **klosser** fra gresk. Kan du noen få klosser, kan du gjette hva helt nye ord betyr. Hva tror du *monoteologi* måtte bety, om det fantes?", f: FIG.bygg() },
+    { t: "Noen ord er lette å blande. En *religion* har gjerne noe hellig eller guddommelig. Et *livssyn* er et videre ord: alt du tror om livet, mennesket og rett og galt. *Humanisme* er et livssyn, men ikke en religion. *Sekulær* betyr «ikke styrt av religion», og *sekularisering* er når religion får mindre å si i samfunnet.", f: FIG.sakral() },
+    { t: "I KRLE snakker vi om tro på to måter. **Innenfra** er slik den troende selv sier det. **Utenfra** er slik en som beskriver, sier det. Begge er i orden, men de må ikke blandes. Utenfra bruker vi ord som «tror», «mener» og «opplever».", f: FIG.innute() },
+    { t: "**Vanlig feil:** å skrive navn på religioner med stor forbokstav. På norsk heter det *islam*, *kristendom* og *buddhisme* med liten. Men *Gud*, *Allah*, *Bibelen* og *Koranen* får stor, fordi de er navn. **Husk:** Velg ordet du kan forklare for en venn.", f: F.tabell([["Liten bokstav", "Stor bokstav"], ["islam, jødedom", "Koranen, Toraen"], ["muslim, jøde, kristen", "Gud, Jesus, Muhammed"], ["påske, ramadan", "Mekka, Jerusalem"]]) }
+  ],
+  B: `dogme # fast læresetning som en religion bygger på
+åpenbaring # at Gud viser seg eller sier noe til mennesker
+sekularisering # at religion får mindre å si i samfunnet
+sekulær # ikke styrt av religion
+kanon # samling tekster som regnes som de hellige i en religion
+teologi # læren om Gud og religion
+profet # person som bringer budskap fra Gud
+myte # fortelling om guder og hvordan verden ble til
+kult # det å dyrke noe hellig sammen
+konvertitt # person som har skiftet religion
+forkynne # å fortelle om troen for at andre skal tro
+hellig # noe som er satt til side for det guddommelige
+frelse # å bli reddet, i kristendommen særlig fra synd og død
+karma # tanken om at handlingene våre får følger for oss
+pluralisme # at mange ulike syn får leve side om side`,
+  Q: `1 # Hva heter den som følger **islam**? # En muslim # En islam|En moské|En imam ~ En imam er en leder i moskeen, og også en muslim. # Religionen heter islam, og personen heter muslim. # Se på den andre raden i tabellen. # ordfam
+1 # Hva betyr endelsen **-ist** i ord som buddhist og humanist? # En person som følger noe # Et sted der noen ber|En bok som er hellig|En fest om våren # Endelsen **-isme** er tankesettet, som buddhisme og humanisme. # Hva er forskjellen på humanisme og humanist?
+1 # Hvilket ord skal ha **stor** forbokstav på norsk? # Koranen # Islam|Muslim|Ramadan # Koranen er navnet på en bestemt bok. Religioner, personer og høytider skrives med liten. # Hvilket av ordene er navnet på en bok?
+1 # Hva er en **profet**? # En som bringer budskap fra Gud # En som selger billetter til tempelet|En som maler ikoner i kirken|En som ikke tror på noe # Moses og Jesaja er profeter i jødedommen. Muslimer regner Muhammed som den siste profeten. # Tenk på Moses.
+12 # Hva betyr **mono** i monoteisme? # Én # Mange ~ Det er poly.|Ingen|Stor # Monoteisme er troen på én gud. Kristendom, islam, jødedom og sikhisme er eksempler. # Tenk på «monolog», der bare én snakker. # bygg
+12 # Hva er en **konvertitt**? # En som har skiftet religion # En som leder et kor|En som bor i et kloster|En som aldri har hatt en religion # Å konvertere er å skifte tro. Religionsfriheten gir alle rett til det. # Ordet betyr omtrent «en som har snudd».
+2 # Hva betyr **teologi**? # Læren om Gud # Læren om stjerner ~ Det er astronomi.|Troen på mange guder ~ Det er polyteisme.|Et hus for bønn # Prester har studert teologi på universitetet. # Sett sammen teos og logi. # bygg
+2 # Hva er et **dogme**? # En læresetning som regnes som fast # En hund i en gammel fortelling|En fri tolkning av en salme|En dag uten arbeid # At Gud er én i tre personer, er et dogme i de fleste kirker. # Kan det endres lett?
+2 # Hva betyr det at en skole er **sekulær**? # Den er ikke styrt av en religion # Den er hemmelig|Den ligger i et kloster|Den er bare for ateister ~ Alle kan gå på en sekulær skole, også de som tror. # Elever med alle slags livssyn går der. # Det er ikke det samme som å være imot religion.
+2 # Hvilken setning er sagt **utenfra**? # «Kristne tror at Jesus sto opp fra de døde.» # «Jesus har reddet meg.»|«Gud passer på oss alle sammen.»|«Vår Herre er oppstanden!» # Ordet «tror» viser at noen beskriver troen til andre. # Let etter ordet «tror» eller «mener». # innute
+2 # Hva er en **åpenbaring**? # At noe guddommelig viser seg eller taler # At noen åpner kirkedøra|At en skatt blir funnet i jorda|At en munk forlater klosteret # Muslimer tror at Koranen ble åpenbart for Muhammed gjennom engelen Gabriel. # Se på ordet «åpen».
+23 # Hvilket ord passer? «Da sola sto opp fordi en gud dro den over himmelen» er en … # myte # dogme|norm|menighet # Myter forklarer verden med guder og sterke bilder. Ordet betyr ikke «løgn» når det brukes i faget. # Det er en slags fortelling.
+3 # Elevsvaret er upresist. Hvilken setning er **både** riktig og presis? # «Imamen leder bønnen i moskeen og leser fra Koranen.» # «Presten i moskeen leser fra den muslimske bibelen.»|«Rabbineren leder bønnen i moskeen og leser Toraen.»|«En mann leser noe fra en bok i et hus.» # Hvert fagord sier akkurat det du mener. Da trenger du ikke «en slags». # Finn ordene for lederen, huset og boken. # upresis
+3 # Hva er forskjellen på **religion** og **livssyn**? # Livssyn er videre og kan være uten noe guddommelig # Livssyn er bare for barn, og religion er for voksne|Religion er nytt, og livssyn er noe veldig gammelt|Det er ingen forskjell, det er to ord for det samme # Alle har tanker om hva som er viktig. Humanisme er et livssyn som ikke er en religion. # Hvor passer humanismen?
+3 # Hva er **sekularisering** et eksempel på? # At skolene ikke lenger styres av kirken # At det bygges et nytt tempel i en by|At flere begynner å faste i ramadan|At en prest får nytt orgel # Før skulle norsk skole oppdra barna i kristen tro. Nå er skolen for alle. # Får religionen mer eller mindre å si? # sakral
+3 # «Hun er **jødedom**.» Hva skulle det ha stått? # «Hun er jøde.» # «Hun er jødisme.»|«Hun er synagoge.»|«Hun er en Tora.» # Jødedom er religionen. En person er jøde. # Hvilket ord brukes om en person?
+3 # Hva er **kanon** i religion? # Tekstene som er godkjent som hellige # Et våpen som ble brukt i korstogene|En sang flere synger etter hverandre|Et stort bilde av en helgen # Ordet kan også bety våpen eller sang, men i religion handler det om hvilke skrifter som teller med. # Hvem bestemte hvilke bøker som skulle være i Bibelen?
+4 # Lag et nytt ord: Hva måtte **polyteist** bety, når du kjenner klossene? # En som tror på flere guder # En som tror på én gud|En som ikke tror på noen gud|En som lærer om mange språk # Poly er mange, teos er gud, og -ist er person. # Del ordet i tre. # bygg
+4 # Hvorfor skriver forskere «muslimer tror at Koranen er Guds ord» og ikke bare «Koranen er Guds ord»? # De beskriver troen uten å ta stilling til den # De vil vise at muslimer tar feil|De har ikke lest Koranen selv|De er nødt til å bruke mange ord # Det samme gjøres med alle religioner: «Kristne tror at …», «Hinduer mener at …». # Hvem snakker, den troende eller den som beskriver? # innute
+4 # I et ordskifte sier én: «Det er jo bare en **myte**!» Hva mener hen trolig, og hvordan brukes ordet i KRLE? # Hen mener løgn, men i KRLE er det en slags fortelling # Hen mener fortelling, men i KRLE er det en løgn|Hen mener en maur, men i KRLE er det en gud|Hen mener en bok, men i KRLE er det et hus # Samme ord kan ha én mening i dagligspråket og en annen i faget. Da må vi si hvilken vi mener. # Hva mener folk når de sier «vaksinemyter»?
+4 # Hva er forskjellen på å **forkynne** og å **undervise om** religion? # Å forkynne er å ville få noen til å tro # Å forkynne er å snakke lavt, å undervise er å rope|Å forkynne er lov på skolen, å undervise er ikke lov|Å forkynne er for barn, å undervise er for voksne # En prest kan forkynne i kirken. En lærer underviser, slik at alle kan være med uansett tro. # Hva er målet i kirken, og hva er målet i klasserommet?
+4 # Hvilket ord dekker **best** at Oslo har kirker, moskeer, templer og humanister side om side? # Pluralisme # Monoteisme ~ Det er tro på én gud.|Sekularisering ~ Det er at religion får mindre å si.|Åpenbaring # Pluralisme eller livssynsmangfold betyr at mange syn finnes sammen. # Tenk på «plural», som betyr flertall.
+5 # «Han er fundamentalist, for han går i kirken hver søndag.» Hva er galt med ordbruken? # Fundamentalist betyr noe mye strengere enn det # Fundamentalist er et ord for en byggmester|Fundamentalist kan bare brukes om barn|Det heter fundamentalist bare på lørdager # En fundamentalist mener at teksten alltid skal følges bokstavelig, uten tolkning. Å gå i kirken er bare å gå i kirken. # Passer det sterke ordet til det han gjør?
+5 # Hvilken definisjon av **religion** ville passet best på **både** islam og buddhisme? # Et fellesskap med tro, ritualer og regler for livet # Troen på én gud som skapte verden|Troen på mange guder med hver sin oppgave|En samling med hus som har tårn # Buddhismen har ingen skapergud, så definisjoner med «gud» blir for trange. Forskere er uenige om hva som er best. # Prøv definisjonen på begge to.
+5 # Når blir et fagord til et **problem**? # Når det brukes for å virke smart uten å forklares # Når det kommer fra gresk eller latin|Når det har mer enn åtte bokstaver|Når flere personer bruker det samme ordet # Fagord skal hjelpe leseren. Forklar ordet første gang du bruker det. # Hvem er fagordene til for?
+5 # To overskrifter: «Muslimer feirer id» og «Muslimene feirer id». Hva er forskjellen i **hva de sier om hvem**? # Den andre høres ut som om den gjelder absolutt alle # Den første gjelder bare barn, den andre voksne|Den første er feil, for det heter islamere|Den andre handler om en annen høytid # Den bestemte formen «-ene» kan samle alle i én bås. Små endelser kan ha mye å si. # Hva gjør endelsen -ene?`,
+  T: [{ sp: "Hva slags fagord er dette?", kurver: ["Tro og lære", "Handling", "Person"], hva: ["handler om tro og lære", "er en handling", "er en person"], hint: "Kan man tro på det, gjøre det eller være det?", ting: `0 # dogme
+0 # monoteisme
+0 # frelse
+0 # karma
+0 # treenighet # 2
+0 # åpenbaring # 2
+1 # puja
+1 # nattverd
+1 # meditasjon
+1 # pilegrimsferd
+1 # skriftemål # 2
+2 # rabbiner
+2 # konvertitt
+2 # noaidi
+2 # nonne
+2 # teolog # En som har studert teologi # 2` }, { fra: 2, vekt: 3.5, enkel: false, sp: "Er dette sagt innenfra eller utenfra?", kurver: ["Innenfra", "Utenfra"], hva: ["er sagt innenfra", "er sagt utenfra"], hint: "Snakker personen om sin egen tro, eller beskriver hen andres?", ting: `0 # «Gud har alltid tatt vare på meg.»
+0 # «Når jeg mediterer, nærmer jeg meg nirvana.»
+0 # «Vi takker Allah for maten.»
+0 # «Jesus er veien, sannheten og livet for meg.»
+0 # «Krishna er alltid med oss.»
+1 # «Kristne tror at Jesus er Guds sønn.»
+1 # «Mange buddhister mediterer for å bli rolige.»
+1 # «Ifølge Toraen fikk Moses budene på Sinai.»
+1 # «Undersøkelsen viser at en av fire ber.»
+1 # «For hinduer er elva Ganges hellig.»` }],
+  S: `1 # Navnet på en religion skrives med liten forbokstav. # Navnet på en religion skrives med stor forbokstav på norsk.
+1 # En hindu er en person. # En hindu er et tempel.
+2 # Teos betyr gud på gresk. # Teos betyr hus på gresk.
+2 # Ateisme er bygd av «a», som her betyr «uten». # Ateisme betyr å tro på alle guder.
+3 # En sekulær stat kan ha religiøse innbyggere. # I en sekulær stat er det forbudt å tro på Gud.
+3 # Et livssyn trenger ikke å ha en gud. # Et livssyn må ha minst én gud.
+4 # Samme ord kan bety ulike ting i faget og i dagligspråket. # Et ord har alltid nøyaktig samme betydning overalt.
+4 # Å beskrive en tro er ikke det samme som å dele den. # Den som beskriver en tro, må selv tro på den.
+5 # Definisjonen av religion er omdiskutert blant forskere. # Alle forskere er enige om én definisjon av religion.`,
+  K: `23 # Bygg ordet **monoteist** av klossene. Hvilken rekkefølge har de? # mono (én)|te (gud)|ist (person) # Hva kommer først i ordet? # Mono + te + ist blir en person som tror på én gud.
+45 # Du skal bruke et nytt fagord i en tekst. Hva er en god rekkefølge? # Finn ut hva ordet betyr|Sjekk at det passer til det du mener|Bruk det i en setning|Forklar det kort for leseren # Du må forstå det før du bruker det. # Et fagord hjelper bare når både du og leseren vet hva det betyr.`,
+  L: `1 # Religionen heter [islam|muslim], og personen er en [muslim|islam]. Religionen heter [buddhisme|buddhist], og personen er en [buddhist|buddhisme].
+2 # [Mono|Poly] betyr én, og [poly|mono] betyr mange. [Teologi|Biologi] er læren om Gud.
+3 # Humanisme er et [livssyn|dogme], men ikke en [religion|tanke]. En skole som ikke styres av religion, er [sekulær|hellig].
+45 # «Gud hører meg» er sagt [innenfra|utenfra]. «Hun tror at Gud hører henne» er sagt [utenfra|innenfra]. Den som vil få andre til å tro, [forkynner|beskriver].`,
+  E: [[1, 5, 5.5, ordfamO]],
+  RA: `Følger islam # muslim # imam|islamist|moské
+Følger jødedommen # jøde # rabbiner|hebraisk|Tora
+Følger hinduismen # hindu # hindi|mandir|puja
+Mono betyr # én # mange|ingen|gud
+Poly betyr # mange # én|gud|uten
+Teos betyr # gud # bok|hus|lære
+Læren om Gud # teologi # ateisme|biologi|kanon
+Fast læresetning # dogme # myte|norm|kult
+Har skiftet religion # konvertitt # profet|agnostiker|munk
+Uten styring av tro # sekulær # hellig|sakral|kristen
+Fortelling om guder # myte # dogme|norm|lov
+Godkjente tekster # kanon # dogme|kult|salme`
+});
+
+/* ============================== TEKSTER OG TING SOM KILDER ============================== */
+Object.assign(FIG, {
+  kuli: () => F.kilde("Tore og Hallvard reiste denne steinen etter Ulvljot. Tolv vintre hadde kristendommen vært i Norge.", { slag: "Runestein", tittel: "Kulisteinen, Smøla", hvem: "slik mange forskere leser den", naar: "trolig fra 1000-tallet" }),
+  form: () => F.tabell([["Ting", "En støpeform av kleberstein fra Danmark, 900-tallet"], ["Kan lage", "kristne kors **og** torshammere"], ["Kan fortelle", "at begge religionene fantes samtidig"], ["Forteller ikke", "hva smeden selv trodde"]], { topp: false }),
+  skapelser: () => F.tabell([["Fortelling", "Slik begynner den"], ["Bibelen og Toraen", "Gud sier: «Bli lys!» Menneskene blir skapt i Guds bilde."], ["Norrøn", "Odin og brødrene lager verden av kjempen Yme."], ["Samisk", "I en fortelling er samene barn av sola."], ["Naturvitenskap", "Universet utvider seg fra Big Bang for 13,8 milliarder år siden."]]),
+  hagia: () => F.tidslinje([[537, "kirke"], [1453, "moské"], [1935, "museum"], [2020, "moské igjen"]]),
+  sonn: () => F.kilde("En sønn krevde arven sin, reiste bort og brukte opp alt. Sulten gikk han hjem for å be om en jobb. Men faren så ham på lang avstand, løp ham i møte og kysset ham.", { slag: "Fra Det nye testamentet", tittel: "Lignelsen om sønnen som kom hjem, Lukas 15", hvem: "gjenfortalt" }),
+  salme: () => F.kilde("Deilig er jorden, prektig er Guds himmel, skjønn er sjelenes pilgrimsgang!", { slag: "Salme", hvem: "B. S. Ingemann", naar: "1850" }),
+  tekstslag: () => F.tabell([["Slag", "Kjennetegn"], ["lov", "du skal, du skal ikke"], ["lignelse", "en liten fortelling med en mening bak"], ["salme", "dikt eller sang til Gud"], ["brev", "en avsender og en mottaker"], ["myte", "guder og hvordan verden ble til"]])
+});
+sjuende({
+  id: "kr7-kulturarv", navn: "Tekster og ting som kilder", ikon: "🏺", om: "Les steiner, bilder, bygg og hellige tekster som en detektiv, og se hva de har til felles.",
+  forklar: () => [
+    { t: "En forsker finner en liten støpeform av stein. Smeden som brukte den, kunne lage *både* kristne kors og torshammere. Tenk deg det: to religioner i samme verksted! En ting kan altså fortelle noe ingen skrev ned. Men den svarer ikke på alt.", f: FIG.form() },
+    { t: "Religiøse tekster finnes i mange slag. Det er forskjell på å lese en *lov*, en *lignelse* og en *salme*. Finn ut hva slags tekst det er, før du spør hva den betyr. Slik slipper du å lese et dikt som om det var en oppskrift.", f: FIG.tekstslag() },
+    { t: "La oss prøve med en **lignelse**. På overflaten handler den om en far og en sønn. Mange kristne mener at faren er et bilde på Gud, som tar imot den som angrer. En lignende fortelling finnes i buddhismen, i *Lotus-sutraen*. Der lærer sønnen først å tro på seg selv, og poenget er et annet.", f: FIG.sonn() },
+    { t: "Alle folk har spurt: Hvor kommer alt fra? Når vi sammenligner **skapelsesfortellinger**, ser vi hva folk syntes var viktig. Naturvitenskapen svarer på *hvordan* og *når* og kan prøves. Fortellingene handler mest om *hvorfor* og *hva det betyr*. Mange troende har plass til begge.", f: FIG.skapelser() },
+    { t: "Kunst er også kilder. **Ikoner** viser hellige personer og blir kysset og æret. **Arabesker** er mønstre uten slutt, og mange muslimer ser dem som et bilde på at Gud er uendelig. En **mandala** er et kart over buddhisters indre reise. Trykk på bildene.", f: F.bilde("kunst", { utforsk: true }) },
+    { t: "Bygninger kan skifte religion. Hagia Sofia i Istanbul er nesten 1500 år gammel. Se hva den har vært! Slike bygg er **kulturarv** for mange på en gang, og derfor kan de også skape uenighet.", f: FIG.hagia() },
+    { t: "**Husk fire spørsmål til en kilde:** Hva slags kilde er det? Hvem laget den, og når? Hva var den til for? Hva sier den *ikke* noe om? **Vanlig feil:** å tro at en religiøs kilde er verdiløs hvis man ikke deler troen. Den er alltid en god kilde til hva folk trodde, håpet og var redde for.", f: F.bilde("helligeboker", { navn: ["bibelen", "koranen", "toraen"] }) }
+  ],
+  DEL: [{ g: "123", b: "kunst", k: "mosaikk ikon mandala arabesk", former: ["besk", "besk", "trykk"], t: { mosaikk: "Bildet er satt sammen av mange små biter i farger.", ikon: "Et hellig bilde på gullbunn, vanlig i ortodokse kirker.", mandala: "En sirkel full av mønster som hjelper buddhister å samle tankene.", arabesk: "Et mønster som kan fortsette uten slutt, vanlig i moskeer." } }, { g: "2345", b: "stavkirke", k: "drage takrytter tak portal sval apsis", t: { drage: "De likner på figurer fra vikingtiden, men sitter på en kirke.", sval: "En smal gang rundt kirken, der folk kunne stå i ly.", portal: "Inngangen, ofte med utskårne dyr og planter.", takrytter: "Det lille tårnet midt på taket.", tak: "Det er bratt og tekket med trespon, så regn og snø renner av.", apsis: "Den runde utbyggingen innerst, bak koret." } }, { g: "12", b: "helligeboker", k: "bibelen koranen toraen vedaene tripitaka guru" }],
+  H: [[537, "Hagia Sofia blir kirke", "Hagia Sofia i Konstantinopel står ferdig som kirke"], [1130, "Urnes stavkirke", "Stavkirken på Urnes blir bygd omtrent på denne tiden"], [1453, "Hagia Sofia blir moské", "Byen blir erobret, og Hagia Sofia blir moské"], [1550, "Danske bibler i Norge", "Bibelen på dansk kommer ut og blir brukt i norske kirker"], [1850, "«Deilig er jorden»", "Ingemann skriver «Deilig er jorden»"], [1895, "Bibelen på nordsamisk", "Hele Bibelen kommer på nordsamisk"], [1979, "Urnes på verdensarvlisten", "Urnes stavkirke kommer på verdensarvlisten til UNESCO"]],
+  B: `kulturarv # det vi har fått fra dem som levde før oss
+lignelse # kort fortelling med en dypere mening
+salme # sang eller dikt til Gud
+ikon # hellig bilde i ortodokse kirker
+arabesk # mønster uten slutt, vanlig i islamsk kunst
+mandala # mønster i en sirkel, brukt i buddhismen
+kalligrafi # vakker håndskrift, viktig i islamsk kunst
+runestein # stein med innskrift fra vikingtid og middelalder
+relikvie # levning etter en helgen, som et bein eller et plagg
+skapelsesfortelling # fortelling om hvordan verden ble til
+helgenskrin # vakker kasse for levningene etter en helgen
+verdensarv # steder UNESCO mener er viktige for alle
+førstehåndskilde # kilde fra en som selv var der
+materiell kilde # ting, bygninger og bilder vi kan lære av`,
+  Q: `1 # Hva kaller vi en **kort fortelling med en dypere mening**, slik Jesus ofte brukte? # Lignelse # Runestein|Kalligrafi|Relikvie # Den barmhjertige samaritan er en lignelse. # Ordet likner på «ligne». # tekstslag
+1 # Hva er en **salme**? # En sang eller et dikt til Gud # En regel om mat|En liste over konger|Et kart over et tempel # Bibelen har 150 salmer. Mange av sangene i kirken kalles også salmer. # Man synger den.
+1 # Hvilken av disse er en **materiell kilde**? # Et gammelt kors av sølv # En bønn noen kan utenat|En drøm noen fortalte om|En regel om ærlighet # En materiell kilde er en ting du kan ta på. # Hva kan ligge i et museum?
+1 # Hva er **kalligrafi**? # Vakker håndskrift # En form for faste|En lang reise|En type tårn # Mange moskeer er pyntet med vers fra Koranen i vakker skrift. # Man trenger penn og blekk.
+1 # Hvilken bygning kan ha **dragehoder** på taket? # En stavkirke # En gurdwara|En moské|En synagoge # Dragene ligner på dem man skar ut i vikingtiden. # Det er en norsk trebygning. # b:stavkirke
+12 # Hva kunne man lage med støpeformen fra 900-tallet? # Både kors og torshammere # Bare mynter med kongen på|Bare torshammere|Runer og bokstaver # Smeden solgte trolig til kunder med ulik tro. # Les raden «Kan lage». # form
+2 # Hvor lenge hadde kristendommen vært i Norge da Kulisteinen ble reist, etter innskriften? # Tolv vintre # Tolv dager|To hundre år|Én sommer # Forskere er usikre på hva man regnet fra. Steinen er den eldste i landet der navnet Norge er brukt. # Les den siste setningen. # kuli
+2 # Hva var Hagia Sofia **først**? # Kirke # Moské ~ Det ble den i 1453.|Museum ~ Det ble den i 1935.|Skole # I over 900 år var den en av de viktigste kirkene i verden. # Finn tallet lengst til venstre. # hagia
+2 # Hva er en **relikvie**? # Noe som er igjen etter en helgen # Et mønster av blomster|En leilighet for munker|En ny utgave av Bibelen # Pilegrimer reiste langt for å være nær dem. I Nidaros var det skrinet til Olav. # Pilegrimer kom til Nidaros på grunn av en.
+2 # Hvorfor finner man sjelden **bilder av mennesker** i moskeer? # Mange mener at bare Gud skal æres der # Kunstnere har ikke lov til å gå inn|Maling holder seg dårlig på stein|Bilder var ikke oppfunnet ennå # Derfor er mønstre og skrift blitt en rik kunst i islam. # Hva kunne skje om folk ba til bildet?
+2 # Hva er temaet i lignelsen om sønnen som kom hjem? # Å bli tilgitt og tatt imot # Å spare penger til arv|Å finne veien med kart|Å bli rik i et fremmed land # Mange kristne leser faren som et bilde på Gud. # Hva gjør faren når han ser sønnen? # sonn
+2 # Hva slags tekst er dette: «Du skal ikke stjele»? # En lov # En salme|En lignelse|Et brev # Budene sier hva man skal og ikke skal gjøre. # Se på de første ordene. # tekstslag
+3 # Hva kan støpeformen **ikke** fortelle oss? # Hva smeden selv trodde på # At det fantes kristne kors|At det fantes torshammere|Hva slags stein den er laget av # Kanskje var han kristen, kanskje ikke, kanskje litt av hvert. Da må vi si at vi ikke vet. # Hva må man spørre et menneske om? # form
+3 # Hva er forskjellen på hva fortellingen i Bibelen og naturvitenskapen svarer på? # Den ene mest på hvorfor, den andre på hvordan # Den ene er for barn, den andre for voksne|Den ene er ny, den andre er veldig gammel|Den ene handler om dyr, den andre om planter # Noen kristne leser fortellingen bokstavelig, men mange ser den som et bilde som passer sammen med vitenskapen. # Kan noen av dem prøves med målinger? # skapelser
+3 # Hva er **likt** i skapelsesfortellingene i tabellen? # De forteller hvor mennesker og verden kommer fra # De har den samme guden i hovedrollen|De ble skrevet ned av den samme personen|De sier at sola er en kjempe # Folk over hele verden har undret seg over det samme spørsmålet. # Hvilket spørsmål prøver alle å svare på? # skapelser
+3 # En stavkirke har både kors og dragehoder. Hva er en **rimelig** tolkning? # Håndverkerne brukte former de kjente fra før # Dragene var ekte og bodde på taket|Kirken var egentlig et vikingskip|Kors var forbudt, så de brukte drager # Mange tror også at dragene skulle holde det onde borte. Vi kan ikke vite det sikkert. # Når ble stavkirkene bygd? # b:stavkirke
+3 # Du leser strofen til Ingemann. Hva mener han trolig med «sjelenes **pilgrimsgang**»? # Livet er som en reise mot Gud # Alle må gå til fots til kirken|Sjelene har vondt i føttene|Jorda beveger seg rundt sola # Det er et bilde. Salmer bruker ofte bilder, som reisen, lyset og hyrden. # Hva er en pilegrim på vei mot? # salme
+3 # Hvorfor er Urnes stavkirke på **verdensarvlisten**? # Den er et enestående gammelt trebygg som angår hele verden # Den er det største bygget i Europa|Den er den eneste kirken i Norge|Den er bygd av UNESCO # Den er fra omtrent 1130 og har treskjæringer fra en enda eldre kirke. # Hva betyr ordet verdensarv?
+4 # Hvorfor blir folk **uenige** om et bygg som Hagia Sofia? # Det er viktig for flere grupper som husker ulike deler av historien # Det er for lite til at noen kan gå inn i det|Det er bygd på feil sted etter kartet|Det er umulig å vite hvor det ligger # For mange kristne er det en tapt kirke, for mange muslimer en kjær moské, og for andre et museum for alle. # Hvem har brukt bygget? # hagia
+4 # Kulisteinen er reist av to menn med makt. Hvorfor bør vi tenke på det når vi leser den? # De valgte hva som skulle stå for ettertiden # Mektige folk kunne ikke skrive runer|Da må alt på steinen være løgn|Da er den ikke en ekte kilde # Kilder er laget for noe. Steinen kan ha vist at familien var på lag med den nye troen. # Hvem betalte for steinen, og hvorfor? # kuli
+4 # Hva er forskjellen på hvordan et **ikon** brukes i kirken og på et museum? # I kirken blir det æret, på museet blir det sett på # I kirken er det kopier, på museet er det ekte|I kirken er det mørkt, på museet er det ingen|I kirken må det være gammelt, på museet nytt # Den samme tingen kan være hellig ett sted og kunst et annet sted. # Hva gjør en som er med i gudstjenesten?
+4 # Lignelsen fra Lukas og fortellingen i Lotus-sutraen handler begge om en sønn som kommer hjem. Hva er **klokest** å si? # De ligner, men skal lære bort ulike ting # Den ene er stjålet fra den andre|De har helt lik mening siden de ligner|Bare en av dem er en ekte religiøs tekst # Vi vet ikke om det er noen forbindelse. Når vi sammenligner, ser vi etter både likt og ulikt. # Er like fortellinger alltid like i mening?
+4 # Hva kan vi lære av at **Bibelen kom på dansk** til Norge og ikke på norsk? # At Danmark hadde makten over landet da # At nordmenn ikke kunne snakke ennå|At Bibelen egentlig er skrevet i Danmark|At ingen i Norge var kristne # Norge var i union med Danmark fra 1380 til 1814. Det preget skriftspråket vårt i lang tid. # Hvem styrte Norge på 1500-tallet?
+5 # Tre kilder om en vekkelse: en preken fra lederen, et politiforhør og dagboka til en motstander. Hva er den **beste** måten å bruke dem på? # Sammenligne dem og se hva de er enige om # Velge den som er lengst|Stole på politiet, for de er nøytrale|Kaste alle tre, for ingen er helt nøytrale # Det som går igjen hos både venner og motstandere, er ofte ganske sikkert. # Hva betyr det når både venn og uvenn sier det samme?
+5 # «Kilden er religiøs, altså er den ikke til å stole på.» Hva er det beste **motsvaret**? # Det kommer an på hva du vil bruke den til å finne ut # Alle religiøse kilder er alltid sanne|Religiøse kilder skal bare leses i kirken|Kilder er bare til å stole på når de er nye # En salme beviser ikke at Gud finnes. Men den er en svært god kilde til hva folk håpet på. # Hvilke spørsmål kan en salme svare på?
+5 # En klasse lager utstillingen «Tro i bygda vår». Hvilket utvalg viser **mangfold** best? # Bedehusbilde, runebomme-kopi, bønneteppe og konfirmasjonskort # Fire ulike bilder av den samme kirken|Fire bibler fra forskjellige år|Fire dåpskjoler fra samme familie # Et godt utvalg viser flere grupper, tider og bruksområder. # Hvor mange grupper blir synlige?
+5 # Et museum skriver «Avgudsbilde fra India» på et skilt. Hvordan kan teksten bli mer **nøytral**? # «Bilde av guden Ganesha, brukt i puja» # «Merkelig figur fra et fremmed land»|«Falsk gud, laget av bronse»|«Pyntegjenstand uten navn» # Ordet avgud betyr «falsk gud» og sier hva den som skrev, mente. Et godt skilt sier hva tingen er og hvordan den brukes. # Hvilket ord dømmer?`,
+  T: [{ sp: "Hva slags kilde er dette?", kurver: ["Tekst", "Bygning", "Kunst eller ting"], hva: ["er en tekst", "er en bygning", "er kunst eller en ting"], hint: "Kan du lese den, gå inn i den eller holde den?", ting: `0 # Bergprekenen
+0 # Bhagavadgita
+0 # et brev fra Paulus # Flere av bøkene i Det nye testamentet er brev
+0 # hadith # 2
+0 # «Deilig er jorden»
+1 # Hagia Sofia
+1 # Nidarosdomen
+1 # en stupa
+1 # Urnes stavkirke
+2 # et ikon
+2 # en mandala av sand
+2 # en støpeform for kors
+2 # en runebomme
+2 # et helgenskrin # 2` }, { fra: 2, vekt: 3.5, sp: "Hva slags tekst er dette?", kurver: ["Lov eller regel", "Fortelling", "Sang eller bønn"], hva: ["er en lov eller regel", "er en fortelling", "er en sang eller bønn"], enkel: false, hint: "Sier teksten hva du skal gjøre, hva som skjedde, eller snakker den til Gud?", ting: `0 # «Du skal ikke lyve om andre.»
+0 # «Hedre din far og din mor.»
+0 # «Hold hviledagen hellig.»
+1 # «En mann hadde to sønner …»
+1 # «Prinsen forlot palasset om natten.»
+1 # «Jona ble slukt av en stor fisk.»
+1 # «Odin hang i treet i ni netter.»
+2 # «Gi oss i dag vårt daglige brød.»
+2 # «Lovet være Gud, all verdens Herre.»
+2 # «Deilig er jorden, prektig er Guds himmel.»
+2 # «Pris Herren med harpespill!»` }],
+  S: `1 # Et kirkebygg kan fortelle oss om fortiden. # Et kirkebygg kan ikke fortelle noe om fortiden.
+1 # Jesus brukte ofte lignelser. # Jesus skrev alle lignelsene på runesteiner.
+2 # Mange moskeer har vakker skrift på veggene. # Mange moskeer har bilder av Muhammed på veggene.
+2 # Hagia Sofia har vært både kirke og moské. # Hagia Sofia har alltid vært en synagoge.
+3 # En fortelling kan være viktig uten å være en rapport om det som skjedde. # En fortelling er bare viktig når alt i den har skjedd.
+3 # Det finnes flere skapelsesfortellinger i verden. # Det finnes bare én skapelsesfortelling i verden.
+4 # Den som lager en kilde, velger hva som skal være med. # Den som lager en kilde, tar alltid med alt.
+4 # Kulturarv kan tilhøre flere grupper samtidig. # Kulturarv tilhører alltid bare én gruppe.
+5 # At to fortellinger ligner, beviser ikke at den ene er hentet fra den andre. # Når to fortellinger ligner, er den ene alltid hentet fra den andre.`,
+  K: `23 # Følg historien til Hagia Sofia. # kirke|moské|museum|moské igjen # Den ble bygd før islam fantes. # Kirke fra 537, moské fra 1453, museum fra 1935 og moské igjen fra 2020.
+45 # Du finner en gammel, religiøs ting i en kasse på museet. Hva er en god rekkefølge? # Beskriv hva du ser|Finn ut hvor gammel den er, og hvor den kommer fra|Spør hva den ble brukt til|Tenk på hva den ikke kan svare på # Beskriv før du tolker. # Først det du kan se, så opphav og bruk, og til slutt grensene for kilden.`,
+  L: `1 # En [lignelse|lov] er en liten fortelling med en dypere mening. En [salme|relikvie] kan synges.
+2 # Et mønster uten slutt heter [arabesk|ikon]. Et hellig bilde i en ortodoks kirke heter [ikon|arabesk]. Vakker skrift heter [kalligrafi|mandala].
+3 # Kulisteinen forteller at kristendommen hadde vært i Norge i [tolv vintre|tusen år]. En slik stein er en [materiell|muntlig] kilde.
+45 # En kilde er alltid laget av [noen|ingen] og for et [formål|museum]. Derfor spør vi også hva den [ikke|alltid] forteller.`,
+  RA: `Fortelling med mening # lignelse # lov|salme|liste
+Vakker skrift # kalligrafi # mosaikk|mandala|relikvie
+Ortodokst bilde # ikon # arabesk|mandala|runer
+Mønster uten slutt # arabesk # ikon|salme|relikvie
+Buddhistisk sirkel # mandala # menora|kalk|minaret
+Rest av en helgen # relikvie # lignelse|dogme|salme
+Hagia Sofia ligger i # Istanbul # Mekka|Roma|Jerusalem
+Hagia Sofia var først # kirke # moské|museum|skole
+Stavkirke i Sogn # Urnes # Nidaros|Neiden|Selja
+Sang til Gud # salme # lov|brev|norm
+Kjempen verden er av # Yme # Odin|Noa|Tor
+Fra dem før oss # kulturarv # nåtid|framtid|vekkelse`
+});
 }
