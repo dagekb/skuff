@@ -22,6 +22,16 @@ V.catal = () => {
 };
 // Kheopspyramiden målt mot fotballbaner og en trafikkert blokk
 V.kheops = () => F.svg(560, 236, `<path d="M40 190L270 44L500 190Z" fill="#dfbe7c" stroke="${G}" stroke-width="2.500"/><path d="M270 44L312 190H500Z" fill="#b98f4c" opacity=".7"/>` + [1, 2, 3, 4, 5].map(i => `<path d="M${270 - 230 * i / 6} ${44 + 146 * i / 6}H${270 + 230 * i / 6}" stroke="${G}" stroke-width=".8" opacity=".35"/>`).join("") + [0, 1].map(i => `<rect x="${40 + i * 212}" y="196" width="208" height="22" fill="${FARGE.gronn}"/><path d="M${144 + i * 212} 196v22" stroke="#fff" stroke-width="1.500"/><circle cx="${144 + i * 212}" cy="207" r="6" fill="none" stroke="#fff" stroke-width="1.500"/>`).join("") + `<path d="M524 44V190M518 44h12M518 190h12" stroke="${G}" stroke-width="2"/>` + F.tx(516, 122, "146 m", { s: 16, a: "end" }) + F.tx(270, 234, "Hver side er 230 meter: mer enn to fotballbaner", { s: 15 }), { maks: 520, alt: "Kheopspyramiden var 146 meter høy. Hver side er 230 meter, mer enn to fotballbaner." });
+// Oppslagstavla i sammendragene: hva klassen vet så langt. svar = lappene under de tre delene av remsa
+V.tavle = ({ bevis, naar, sub, hvem, svar, lapp }) => {
+  const kort = (x, b, v, tittel, inni) => `<g transform="rotate(${v} ${x + b / 2} 80)"><rect x="${x + 3}" y="28" width="${b}" height="108" fill="#0003"/><rect x="${x}" y="23" width="${b}" height="108" fill="#fffdf4" stroke="#7a6a4a" stroke-width="1.500"/><text x="${x + b / 2}" y="51" font-size="16" font-weight="800" text-anchor="middle" fill="#7a4d22">${tittel}</text>${inni}<circle cx="${x + b / 2}" cy="26" r="6" fill="${FARGE.rod}" stroke="#fff" stroke-width="1.500"/></g>`;
+  const t = (x, y, s, v, f = "#1d1a2f") => `<text x="${x}" y="${y}" font-size="${s}" font-weight="800" text-anchor="middle" fill="${f}">${v}</text>`;
+  const ruter = Array.from({ length: 10 }, (_, i) => { const x = 42 + (i % 5) * 28, y = 62 + Math.floor(i / 5) * 26; return `<rect x="${x}" y="${y}" width="19" height="19" rx="3" fill="${i < bevis ? "#d9f0e1" : "#fff"}" stroke="#5a3a16" stroke-width="1.800"/>` + (i < bevis ? `<path d="M${x + 4} ${y + 10}l4 5l8 -10" fill="none" stroke="#15803d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>` : ""); }).join("");
+  const barn = (x, h, f, n) => `<path d="M${x - 15} 112v-${h}q15 -12 30 0v${h}z" fill="${FARGE[f]}"/><circle cx="${x}" cy="${112 - h - 13}" r="11" fill="#e8b98f"/><path d="M${x - 12} ${112 - h - 12}q1 -15 12 -15t12 15q-12 -7 -24 0z" fill="#4a2f1a"/>` + t(x, 127, 13.5, n);
+  const under = [[92, 128], [320, 210], [530, 110]].map(([x], i) => { const b = Math.max(34, svar[i].length * 8.2 + 16); return `<path d="M${x} 206v10" stroke="${FARGE.rod}" stroke-width="2.500"/><rect x="${rd(x - b / 2)}" y="216" width="${rd(b)}" height="25" rx="4" fill="#fffdf4" stroke="#7a6a4a" stroke-width="1.500"/>` + t(x, 234, 15, svar[i], svar[i] === "?" ? "#c22a1c" : undefined); }).join(""), lb = lapp.length * 8 + 28;
+  return F.svg(620, 288, `<rect x="4" y="4" width="612" height="280" rx="10" fill="#c79a63" stroke="#7a4d22" stroke-width="7"/>` + kort(24, 172, -1.5, "Bevis mot øya", ruter) + kort(222, 172, 1, "Når ble den tegnet?", t(308, 89, naar.length > 5 ? 23 : 34, naar) + t(308, 116, 13.5, sub)) + kort(420, 176, -1, "Hvem gjorde det?", hvem ? hvem.map((n, i) => barn(452 + i * 56, [22, 38, 27][i], ["rod", "oransje", "turkis"][i], n)).join("") : t(508, 112, 48, "?", "#c22a1c"))
+    + `<rect x="22" y="156" width="576" height="50" fill="#efdfb8" stroke="#8a6234" stroke-width="2"/>${V.egtall(124, 34, 194, "#5a3a16").ut}<text x="320" y="189" font-size="21" font-weight="700" text-anchor="middle" fill="#5a3a16" letter-spacing="1">ΣΙΜΟΝ · ΦΡΙΔΑ · ΛΑΡΣ</text><text x="530" y="189" font-size="21" font-weight="700" text-anchor="middle" fill="#5a3a16" letter-spacing="3">MMIV</text>` + under + `<rect x="${rd(310 - lb / 2)}" y="249" width="${rd(lb)}" height="26" fill="#ffe680" stroke="#7a6a4a" stroke-width="1.200"/>` + t(310, 267, 15, lapp), { maks: 600, alt: `Oppslagstavla til 5B: ${bevis} av 10 bevis. Når: ${naar}. Hvem: ${hvem ? hvem.join(", ") : "ukjent"}. Remsa under kartet: ${svar.map(s => s === "?" ? "ikke løst" : s).join("; ")}. ${lapp}` });
+};
 // Esken fra kjelleren med innholdet
 V.eske = () => {
   const konv = (x, y, t, v, f = "#fffaf0") => `<g transform="translate(${x} ${y})rotate(${v})"><rect width="118" height="72" fill="${f}" stroke="${G}" stroke-width="1.800"/><path d="M0 0L59 38L118 0" fill="none" stroke="${G}" stroke-width="1.500"/><text x="59" y="60" font-size="17" font-weight="700" text-anchor="middle" fill="#1d1a2f">${t}</text></g>`;
@@ -64,7 +74,7 @@ BOKER["samfunn-5"].mer = [...(BOKER["samfunn-5"].mer || []), () => [
     `### Året som ikke finnes
     Hedda leser fra arket: *De første menneskene kom til øya i år 0.*
 
-    Men etter 1 f.Kr. kommer 1 e.Kr. Det finnes ikke noe år 0. Dionysius kjente ikke tallet null, for det ble ikke brukt i Europa den gangen.`,
+    Men etter 1 f.Kr. kommer 1 e.Kr. Det finnes ikke noe år 0. Dionysius regnet med romertall, og de har ikke noe tegn for null.`,
     { f: V.aarene(), t: "Fra 1 f.Kr. går vi rett til 1 e.Kr." },
     `Jakub ser noe mer. «Først står det at de første kom i år 0,» sier han. «Så står det at de dyrket jorda i 4000 f.Kr. Hvem var det som dyrket, da, hvis ingen hadde kommet?» Arket er uenig med seg selv. Det er bevis nummer seks.
 
@@ -168,7 +178,8 @@ BOKER["samfunn-5"].mer = [...(BOKER["samfunn-5"].mer || []), () => [
     "To kilder støtter hverandre bare når de ikke har tatt etter hverandre.",
     "Skill mellom det vi **vet**, det vi **tror** og det vi **ikke vet**. Nye spor kan endre historien.",
     "Saken så langt: åtte bevis. Øya og arket er trolig laget mellom 2002 og 2009."
-  ]
+  ],
+  samf: V.tavle({ bevis: 8, naar: "2002–2009", sub: "euro på arket, og Torunn", svar: ["?", "?", "?"], lapp: "Hva betyr tegnene under kartet?" })
 },
 
 /* ==================== 3 DE FØRSTE BØNDENE OG BYENE ==================== */
@@ -210,7 +221,7 @@ BOKER["samfunn-5"].mer = [...(BOKER["samfunn-5"].mer || []), () => [
     `### Var det egentlig bedre?`,
     { tab: [["", "Jegere og sankere", "Bønder"], ["Mat", "variert, men usikker", "mye av det samme, men et lager til vinteren"], ["Arbeid", "jakt og sanking, ofte med mye fri", "lange dager, særlig om våren og høsten"], ["Helse", "få smittsomme sykdommer", "mer hull i tennene og mer smitte fra folk og dyr"], ["Farer", "dårlig jakt, ulykker", "tørke, skadedyr og krig om god jord"], ["Eiendeler", "det du kan bære", "hus, jord, dyr. Noen eier mye, andre ingenting"]], t: "Forskerne kan lese mye av dette ut av skjeletter, frø og avfall." },
     `Hvorfor fortsatte de, hvis det var så slitsomt? Én grunn er at en åker kan mette mange flere enn en skog kan. Familiene ble større. Etter noen generasjoner var de så mange at det ikke gikk an å snu.`,
-    { f: F.soyler([["10 000 f.Kr.", 5, "bla"], ["år 1", 250, "bla"], ["1500", 500, "gronn"], ["1800", 1000, "gronn"], ["1900", 1650, "oransje"], ["2022", 8000, "rod"]], { over: true, b: 520, h: 230 }), t: "Omtrent hvor mange millioner mennesker det var på jorda. Tallene før 1900 er anslag. Kilde: Our World in Data og FN." },
+    { f: F.soyler([["10 000 f.Kr.", 5, "bla"], ["år 1", 250, "bla"], ["1500", 500, "gronn"], ["1800", 1000, "gronn"], ["1900", 1650, "oransje"], ["2022", 8000, "rod"]], { over: true, b: 520, h: 230 }), t: "Omtrent hvor mange millioner mennesker det var på jorda. Tallene fram til 1900 er anslag. Kilde: Our World in Data og FN." },
     `Se på den siste søylen. På 1800- og 1900-tallet kom **maskiner**, **kunstgjødsel** og bedre medisiner. En traktor gjør arbeidet til mange hester og mennesker. For 200 år siden arbeidet de fleste i Norge med mat. I dag er det bare to eller tre av hundre, selv om vi teller med både jordbruk, skogbruk og fiske. Fortsatt gjelder den gamle regelen: Når færre lager maten, kan flere gjøre noe annet, og byene vokser.`,
     { feil: "En dag fant noen opp jordbruket, og så ble alle bønder.", rett: "Forandringen tok tusenvis av år. Til Oslofjorden kom de første bøndene for rundt 6000 år siden. Lenge levde folk der av både åker, jakt og fiske, og mange steder i Norge var fisket viktigst helt til vår tid." },
     { visste: "Noen flytter med dyrene sine i stedet for å bo fast. De kalles **nomader**. Samer har i flere hundre år fulgt tamrein mellom vinterbeite og sommerbeite. I dag bor familiene i vanlige hus og bruker snøskuter og GPS, men reinen flytter fortsatt med årstidene. Det er ikke det samme som å jakte på villrein, for en reineier passer på dyrene sine og kjenner dem på merket i øret.", navn: "Å flytte med reinen" },
@@ -324,7 +335,8 @@ BOKER["samfunn-5"].mer = [...(BOKER["samfunn-5"].mer || []), () => [
     "Skriften ble først brukt til lister og regnskap.",
     "Egyptiske tall: strek = 1, bue = 10, spiral = 100.",
     "Saken så langt: ni bevis. Kartet sa **124**, og i eske 124 lå det et bilde av tre barn, en grunnlov og tre lukkede konvolutter."
-  ]
+  ],
+  samf: V.tavle({ bevis: 9, naar: "2002–2009", sub: "euro på arket, og Torunn", hvem: ["?", "?", "?"], svar: ["124 = esken", "?", "?"], lapp: "Tre konvolutter er lukket" })
 }
 ]];
 }

@@ -999,7 +999,7 @@ There is a smell of smoke in the house.#firefighter#hairdresser|baker|farmer#{en
 Somebody has stolen your bike.#police officer#mechanic|cook|nurse#{en:Stolen} betyr «stjålet». Politiet hjelper når noe er stjålet.
 The toilet won't stop running.#plumber#electrician|artist|vet#{en:Running} betyr her at vannet renner. Rørleggeren reparerer det.
 You have a hole in your tooth.#dentist#vet|carpenter|builder#Hull i tennene tar tannlegen seg av.
-All the lamps in the kitchen are dead.#electrician#plumber|painter|fisherman#Elektrikeren kan kabler og lys.
+All the lamps in the kitchen have stopped working.#electrician#plumber|painter|fisherman#Elektrikeren kan kabler og lys.
 The car makes a strange noise.#mechanic#singer|pilot|baker#Mekanikeren reparerer biler. {en:Noise} betyr «støy, lyd».
 Your hair is in your eyes all the time.#hairdresser#dentist|farmer|carpenter#Frisøren klipper håret ditt.
 You need a big cake for a party.#baker#builder|nurse|mechanic#Bakeren lager kaker.

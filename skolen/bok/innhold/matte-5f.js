@@ -34,7 +34,7 @@ Jeg spurte om vi ikke bare kunne håpe på et jorde. Mei så på kartet og telte
     { f: (() => { const X = v => 40 + v * 400; let u = F.linje(X(0), 70, X(1), 70, { b: 3 }); [[0, "0", "umulig"], [.5, "½", "like sannsynlig som ikke"], [1, "1", "sikkert"]].forEach(([v, t, n]) => { u += F.linje(X(v), 60, X(v), 80, { b: 3 }) + (t === "½" ? BR(X(v), 104, [1, 2], { s: 16 }) : TX(X(v), 102, t, { s: 18 })) + TX(X(v), t === "½" ? 142 : 124, n, { s: 14, v: 500 }); }); [[1 / 6, "sekser på terningen"], [.5, "krone på mynten"]].forEach(([v, t], i) => { u += C(X(v), 70, 7, ["rod", "bla"][i]) + TX(X(v), 46, t, { s: 14, f: ["rod", "bla"][i] }); }); u += C(X(.99), 70, 7, "gronn") + TX(X(.99) - 24, 46, "regn i Bergen i år", { s: 14, f: "gronn" }); return svg(500, 150, u, "En linje fra 0, umulig, til 1, sikkert. En sekser på terningen ligger ved en sjettedel, krone på mynten ved en halv, og regn i Bergen i løpet av et år nesten helt på 1.", 480); })() },
     `### Tell dem du ønsker deg
 
-Kast en terning. Den kan lande på seks måter, og vi kaller hver av dem et **utfall**. Terningen er like tung over alt, så alle utfallene er like sannsynlige. Hva er sannsynligheten for minst 5?`,
+Kast en terning. Den kan lande på seks måter, og vi kaller hver av dem et **utfall**. Terningen er like tung overalt, så alle utfallene er like sannsynlige. Hva er sannsynligheten for minst 5?`,
     { f: (() => { let u = ""; [1, 2, 3, 4, 5, 6].forEach((n, i) => { u += (n > 4 ? R(2 + i * 62, 2, 58, 58, "gul", { o: .7, r: 10 }) : "") + G(9 + i * 62, 9, 1, terning(n, 0, 0, 44)); }); return svg(376, 62, u, "Terninger med 1, 2, 3, 4, 5 og 6. 5 og 6 er markert.", 380); })(), t: "To utfall passer. Seks er mulige." },
     { regel: `Når alle utfallene er like sannsynlige:
 
@@ -108,7 +108,7 @@ Kaster du en mynt fire ganger, er det slett ikke rart om du får krone hver gang
 
 ### Gjennomsnitt: jevn ut
 
-Tre venner har plukket 2, 4 og 9 morkler, og vil dele likt. De legger alt i én haug og fordeler. Da er stolpene like høye, og høyden er **gjennomsnittet**:`,
+Tre venner har plukket 2, 4 og 9 kantareller, og vil dele likt. De legger alt i én haug og fordeler. Da er stolpene like høye, og høyden er **gjennomsnittet**:`,
     { rad: [{ f: stolper([2, 4, 9], { snitt: 5 }), t: "Før: 2, 4 og 9" }, { f: stolper([5, 5, 5], { topp: 9, f: "gronn" }), t: "Etter: 5 hver" }] },
     { regel: `**Gjennomsnitt** = summen av alle tallene, delt på hvor mange tall det er.
 

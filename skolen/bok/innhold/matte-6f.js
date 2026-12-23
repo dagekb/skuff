@@ -39,7 +39,7 @@ Det var det ikke. Hun treffer ni av ti.`,
     { tenk: "Ballen treffer speilet og spretter tilbake. Hvorfor havner den i hullet når du sikter på noe som bare er et speilbilde? Gjett nå. Svaret kommer i 6C.", svar: "Speilbildet er like langt bak speilet som hullet er foran. Veien fra speilet til hullet er derfor en nøyaktig speiling av veien videre til speilbildet." }
   ],
   del: [
-  { navn: "Symmetri i mønstre", ferd: ["m6-symmetri"], km: "KM13283", antall: 1,
+  { navn: "Symmetri i mønstre", ferd: ["m6-symmetri"], km: "KM13283", antall: [0, 1, 1, 1, 1],
     inn: [
 `En figur har **speilsymmetri** når du kan brette den langs en linje, så de to halvdelene dekker hverandre helt. Linja heter **symmetrilinje**. Noen figurer har ingen, noen har én, og noen har mange.`,
       { rad: [{ f: regsym(3, { fyll: "gronn" }), t: "3 symmetrilinjer" }, { f: regsym(4, { snu: Math.PI / 4 }), t: "4 symmetrilinjer" }, { f: regsym(5, { fyll: "oransje" }), t: "5 symmetrilinjer" }] },
@@ -79,7 +79,7 @@ Strikkerosen under finner du på votter og gensere. Den har fire symmetrilinjer:
 
   { navn: "Koordinatsystemet", ferd: ["m6-koordinat"], km: "KM13284", antall: [1, 1, 1, 0, 1],
     inn: [
-`Furumo vel har et kart over hele området. Bodens dør er i midten, og derfra går to tallinjer: én bortover og én oppover. Med to tall kan du si nøyaktig hvor noe er, uten å peke.`,
+`Furumo vel har et kart over hele området. Døra til boden er i midten, og derfra går to tallinjer: én bortover og én oppover. Med to tall kan du si nøyaktig hvor noe er, uten å peke.`,
       { f: koord({ x: [-5, 5], y: [-4, 4], b: 440, punkt: [{ x: 0, y: 0, navn: "Boden", farge: "gronn", dy: 20 }, { x: -4, y: 2, navn: "Brønnen" }, { x: 3, y: 2, navn: "Bane 2", dx: -20, dy: -12 }, { x: 3, y: -3, navn: "Flaggstanga", dx: -92, dy: -10 }, { x: -2, y: -3, navn: "Parkeringen", dx: -96, dy: -10 }], alt: "Kart over Furumo i et koordinatsystem, med boden i origo, brønnen, bane 2, flaggstanga og parkeringen" }), t: "Kart over Furumo. 1 rute er 10 m." },
 `Tallinja som ligger, heter **x-aksen**. Tallinja som står, heter **y-aksen**. De krysser hverandre i **origo**, som er (0, 0). Et punkt har to **koordinater**: (x, y). Den første sier hvor langt du går **bortover**, den andre hvor langt du går **opp eller ned**.
 
@@ -128,8 +128,8 @@ Kall hullet H og speilbildet H′. Speilbildet ligger like langt bak speilet som
     ],
     oppg: [
       O(1, "Forskyving, speiling eller rotasjon?\na) en skuff som trekkes ut\nb) viseren på ei klokke\nc) venstre og høyre håndflate mot hverandre\nd) et sykkelhjul som står og snurrer", "a) Forskyving   b) Rotasjon   c) Speiling   d) Rotasjon"),
-      O(2, "Punktet er (−2, 3). Hvor havner det når du\na) skyver det 5 til høyre og 1 ned?\nb) speiler det om x-aksen?\nc) speiler det om y-aksen?", "a) (3, 2)   b) (−2, −3)   c) (2, 3)"),
-      O(2, "Hvor mange grader dreier minuttviseren på\na) 15 minutter?\nb) 5 minutter?\nc) 1 minutt?", "a) 90°   b) 30°   c) 6°"),
+      O(2, "Punktet er (−2, 3). Hvor havner det?\na) Skyv det 5 til høyre og 1 ned.\nb) Speil det om x-aksen.\nc) Speil det om y-aksen.", "a) (3, 2)   b) (−2, −3)   c) (2, 3)"),
+      O(2, "Hvor mange grader dreier minuttviseren på så lang tid?\na) 15 minutter\nb) 5 minutter\nc) 1 minutt", "a) 90°   b) 30°   c) 6°"),
       O(3, "Drei punktet (1, 4) rundt origo. Tegn og finn det nye punktet.\na) 90° med klokka\nb) 90° mot klokka\nc) 180°", "a) (4, −1)   b) (−4, 1)   c) (−1, −4)"),
       O(3, "Ballen er i (1, 2), hullet er i (7, 4), og speilet går langs y = 6. Tegn, finn speilbildet av hullet, og finn ut hvor ballen skal treffe speilet.", "Hullet er 2 ruter fra speilet, så H′ er (7, 8). Linja fra (1, 2) går én bort for hver opp og treffer speilet i (5, 6)."),
       O(4, "Et punkt skyves først 4 til høyre og 2 opp, og så 6 til venstre og 5 opp. Hvilken ene forskyving gir det samme? Hvilken tar punktet tilbake til start?", "2 til venstre og 7 opp. Tilbake: 2 til høyre og 7 ned."),
@@ -138,7 +138,7 @@ Kall hullet H og speilbildet H′. Speilbildet ligger like langt bak speilet som
       O(5, "Du dreier en figur 90° med klokka tre ganger. Hvilken ene rotasjon gir det samme? Hva med 7 ganger? 100 ganger?", "Tre ganger er 270° med klokka, som er det samme som 90° mot klokka. 7 ganger: 4 av dem er en hel omgang, så det er også 270° med klokka. 100 går opp i 4, så figuren er tilbake der den startet.")
     ] },
 
-  { navn: "Flytt hele figurer", ferd: ["m6-figurflytt"], km: "KM13284 KM13283", antall: [1, 0, 1, 1, 1],
+  { navn: "Flytt hele figurer", ferd: ["m6-figurflytt"], km: "KM13284 KM13283", antall: [0, 0, 1, 1, 1],
     inn: [
 `Skal du flytte en hel figur, flytter du **hjørnene**, ett om gangen. Så trekker du strekene mellom dem. Sidene følger med av seg selv.
 
@@ -164,7 +164,8 @@ Noen ganger ser du figuren før og etter, og skal finne ut hva som har skjedd. B
     ],
     oppg: [
       O(1, "En trekant skyves, speiles og dreies. Hva er det samme hele tiden: sidelengdene, vinklene, arealet, koordinatene?", "Sidelengdene, vinklene og arealet. Koordinatene endrer seg."),
-      O(2, "Trekanten har hjørnene A(1, 1), B(4, 1) og C(4, 3). Finn de nye hjørnene når den\na) skyves 5 til venstre og 2 opp\nb) speiles om x-aksen", "a) A′(−4, 3), B′(−1, 3), C′(−1, 5)\nb) A′(1, −1), B′(4, −1), C′(4, −3)"),
+      O(1, "Er figurene kongruente?\na) to ark i samme skrivebok\nb) et bilde og en forstørrelse av det\nc) venstre og høyre hanske i et par\nd) to kvadrater med sidene 5 cm og 6 cm", "a) Ja   b) Nei   c) Ja, den ene er et speilbilde   d) Nei"),
+      O(2, "Trekanten har hjørnene A(1, 1), B(4, 1) og C(4, 3). Finn de nye hjørnene.\na) Skyv trekanten 5 til venstre og 2 opp.\nb) Speil den første trekanten om x-aksen.", "a) A′(−4, 3), B′(−1, 3), C′(−1, 5)\nb) A′(1, −1), B′(4, −1), C′(4, −3)"),
       O(2, "Hvilken flytting er brukt? Beskriv den så nøyaktig at en annen kan gjøre det samme.\na) A til B\nb) A til C\nc) A til D", "a) Speiling om den loddrette linja midt mellom dem.\nb) Forskyving 5 ned.\nc) Rotasjon 180° rundt punktet midt mellom dem, 5 ruter fra venstre kant og 4 fra bunnen.", { f: firL() }),
       O(3, "Et rektangel har hjørnene (1, 2), (5, 2), (5, 4) og (1, 4). Drei det 90° mot klokka rundt origo. Tegn, og skriv de nye hjørnene.", "(−2, 1), (−2, 5), (−4, 5) og (−4, 1)"),
       O(4, "Speil punktene (−1, 3) og (4, 1) om den loddrette linja x = 2. Finn en regel for x-koordinaten: Hva blir x og den nye x til sammen?", "(5, 3) og (0, 1). Summen av den gamle og den nye x-koordinaten er alltid 4, altså det dobbelte av 2."),
@@ -174,7 +175,7 @@ Noen ganger ser du figuren før og etter, og skal finne ut hva som har skjedd. B
 
   { navn: "Siste slag: Bruk symmetri", ferd: [], km: "KM13283",
     inn: [
-`Er noe symmetrisk, trenger du bare å gjøre halve jobben. Det gjelder ikke bare figurer. Tall kan også være symmetriske, når du ser dem på riktig måte.`,
+`Er noe symmetrisk, trenger du bare å gjøre halve jobben. Det gjelder ikke bare figurer. Tall kan også være symmetriske, når du ser dem på riktig måte. Spør deg selv: Er det to deler her som er like, eller som passer sammen? Da holder det å regne på den ene.`,
       { eks: "Regn ut 1 + 2 + 3 + 4 + 5 + 6 + 7 + 8 + 9 + 10 uten å legge sammen ett og ett tall.", f: svg(232, 214, Array.from({ length: 110 }, (_, k) => { const i = k % 11, j = Math.floor(k / 11); return R(6 + i * 19, 6 + j * 19, 19, 19, i <= j ? "bla" : "oransje", { o: .55, w: .9 }); }).join("") + P(D(Array.from({ length: 21 }, (_, k) => [6 + (Math.floor((k + 1) / 2)) * 19, 6 + Math.floor(k / 2) * 19]).slice(1).concat([[196 + 6 + 0, 196]]).slice(0, 20), false), "none", { w: 2.4 }), "En blå trapp med 1 til 10 ruter og en like stor oransje trapp som er dreid en halv omgang. Sammen blir de et rektangel", 232), los: ["Tegn summen som en trapp: 1 rute øverst, 10 nederst. Det er den blå.", "Lag en kopi, og drei den 180°. Det er den oransje.", "Sammen blir de et rektangel med 10 rader og 11 ruter i hver: 110 ruter.", "Trappa er halvparten: 110 : 2 = **55**.", "Uten tegning: 1 + 10 = 11, 2 + 9 = 11, 3 + 8 = 11 … Fem par på 11 er 55."] },
 `Det morsomme er at det virker med hundre tall også. Da er det 50 par på 101, altså 5050. Det sies at matematikeren Carl Friedrich Gauss fant det ut som skolegutt på 1700-tallet, mens læreren trodde at klassen skulle regne lenge.
 

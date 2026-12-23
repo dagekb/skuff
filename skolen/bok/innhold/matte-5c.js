@@ -40,7 +40,7 @@ Sander tok saksa. Tuva tok saksa fra Sander.`, "Skrevet av Johanne"),
 
 $$\\frac{2}{5}+\\frac{1}{5}=\\frac{2+1}{5}=\\frac{3}{5}$$
 
-Nevneren forandrer seg ikke. Den er jo bare *navnet* på bitene. Når to epler og ett eple blir tre epler, er det ingen som mener at det er blitt et nytt slags frukt.`,
+Nevneren forandrer seg ikke. Den er jo bare *navnet* på bitene. Når to epler og ett eple blir tre epler, er det ingen som mener at det er blitt en ny slags frukt.`,
     { feil: `«${M(FR(1, 2) + "+" + FR(1, 4) + "=" + FR(2, 6))}. Jeg la sammen oppe, og så la jeg sammen nede.»`, rett: `${fr(2, 6)} er en tredel, og det er *mindre* enn den halve du begynte med. Du kan ikke legge til noe og få mindre. Lag like biter først: ${M(FR(2, 4) + "+" + FR(1, 4) + "=" + FR(3, 4))}.`, f: stang([{ n: 2, t: 1, f: "bla", navn: [1, 2] }, { n: 6, t: 2, f: "rod", navn: [2, 6] }], { b: 400, h: 28, alt: "To seksdeler er kortere enn en halv" }) },
     `### Ulike biter: gjør dem like
 
@@ -213,7 +213,7 @@ Derfor er det lett å finne resten. Er 35 % av batteriet igjen, er 100 − 35 = 
 
 De vanligste brøkene bør du kjenne igjen uten å regne:`,
     { f: svg(480, 176, [[1, "100 %", "graa"], [2, "50 %", "rod"], [4, "25 %", "bla"], [5, "20 %", "oransje"], [10, "10 %", "gronn"]].map(([n, t, f], j) => Array.from({ length: n }, (_, i) => R(10 + i * 460 / n, 6 + j * 34, 460 / n, 28, f, { o: i ? .28 : .7 }) + F.tx(10 + (i + .5) * 460 / n, 26 + j * 34, n === 10 ? t.replace(" ", "\u00a0") : t, { s: n === 10 ? 12 : 15, v: 700 })).join("")).join(""), "Fem stenger som er like lange: 100 prosent, to ganger 50, fire ganger 25, fem ganger 20 og ti ganger 10 prosent", 480), t: `Hel, halv, firedel, femdel og tidel` },
-    { visste: `Hvorfor er himmelen svart på 30 000 meter? Fordi det nesten ikke er luft igjen der. Det blå lyset vi ser fra bakken, er sollys som treffer luft og blir spredt i alle retninger. Omtrent **50 %** av all lufta på jorda ligger lavere enn 5500 meter. Omtrent **75 %** ligger lavere enn 11 000 meter, der flyene går. Når Fuglekongen er på toppen, har den omtrent **99 %** av lufta under seg.`, navn: "Svart himmel", f: svg(440, 150, `<rect x="10" y="8" width="420" height="104" fill="#0a1236"/>` + [[0, 5.5, "#8cc4f4", "50 %"], [5.5, 11, "#4a8ad8", "25 %"], [11, 30, "#1f3f8c", "24 %"]].map(([a, b, f, t]) => `<rect x="${rd(10 + a * 12)}" y="8" width="${rd((b - a) * 12)}" height="104" fill="${f}"/><text x="${rd(10 + (a + b) * 6)}" y="66" font-size="19" font-weight="800" text-anchor="middle" fill="${f === "#8cc4f4" ? "#0d1836" : "#fff"}">${t}</text>`).join("") + `<text x="400" y="66" font-size="16" font-weight="800" text-anchor="middle" fill="#fff">1 %</text>` + [[0, "0"], [5.5, "5500 m"], [11, "11 000 m"], [30, "30 000 m"]].map(([h, t], i) => F.linje(10 + h * 12, 112, 10 + h * 12, 122, { b: 2.4 }) + TX(10 + h * 12, 142, t, { s: 14 })).join(""), "Lufta fra bakken til verdensrommet, lagt på siden. 50 prosent ligger under 5500 meter, 25 prosent mellom 5500 og 11 000, 24 prosent mellom 11 000 og 30 000, og 1 prosent over.", 440) },
+    { visste: `Hvorfor er himmelen svart på 30 000 meter? Fordi det nesten ikke er luft igjen der. Det blå lyset vi ser fra bakken, er sollys som treffer luft og blir spredt i alle retninger. Omtrent **50 %** av all lufta på jorda ligger lavere enn 5500 meter. Omtrent **75 %** ligger lavere enn 10 500 meter, der flyene går. Når Fuglekongen er på toppen, har den omtrent **99 %** av lufta under seg.`, navn: "Svart himmel", f: svg(440, 150, `<rect x="10" y="8" width="420" height="104" fill="#0a1236"/>` + [[0, 5.5, "#8cc4f4", "50 %"], [5.5, 10.5, "#4a8ad8", "25 %"], [10.5, 30, "#1f3f8c", "24 %"]].map(([a, b, f, t]) => `<rect x="${rd(10 + a * 12)}" y="8" width="${rd((b - a) * 12)}" height="104" fill="${f}"/><text x="${rd(10 + (a + b) * 6)}" y="66" font-size="19" font-weight="800" text-anchor="middle" fill="${f === "#8cc4f4" ? "#0d1836" : "#fff"}">${t}</text>`).join("") + `<text x="400" y="66" font-size="16" font-weight="800" text-anchor="middle" fill="#fff">1 %</text>` + [[0, "0"], [5.5, "5500 m"], [10.5, "10 500 m"], [30, "30 000 m"]].map(([h, t], i) => F.linje(10 + h * 12, 112, 10 + h * 12, 122, { b: 2.4 }) + TX(10 + h * 12, 142, t, { s: 14 })).join(""), "Lufta fra bakken til verdensrommet, lagt på siden. 50 prosent ligger under 5500 meter, 25 prosent mellom 5500 og 10 500, 24 prosent mellom 10 500 og 30 000, og 1 prosent over.", 440) },
     { tenk: "I en flokk fugler på fjæra er en firedel ender, og 65 % er måker. Resten er vadere. Hvor mange prosent er vadere?", svar: "En firedel er 25 %. 25 + 65 = 90, så resten er 10 %." },
     { gjor: `Lag et rutenett på 10 · 10 ruter. Tegn et bilde ved å fargelegge hele ruter. Bruk minst fire farger, og la noen ruter være hvite.
 
@@ -224,7 +224,7 @@ Skriv en fasit på baksiden: hvor mange prosent det er av hver farge, og hva sum
     O(2, `Gjør om til prosent. a) ${fr(23, 100)} b) ${fr(3, 10)} c) ${fr(4, 5)} d) ${fr(11, 50)}`, "a) 23 % b) 30 % c) 80 % d) 22 %"),
     O(3, "I en undersøkelse svarte 25 personer. 14 ville ha lengre friminutt, 8 ville ha det som nå, og resten visste ikke. Hvor mange prosent var det av hver?", "56 %, 32 % og 12 %. Til sammen 100 %."),
     O(3, "Skriv som desimaltall. a) 60 % b) 6 % c) 16 % d) 100 %", "a) 0,6 b) 0,06 c) 0,16 d) 1"),
-    O(4, "Nora fikk 17 av 20 rette på en prøve og 21 av 25 på den neste. Hvilken gikk best?", `Den første: ${M(FR(17, 20) + "=" + FR(85, 100))} = 85 %. Den andre: ${M(FR(21, 25) + "=" + FR(84, 100))} = 84 %.`),
+    O(4, "Nora fikk 17 av 20 rette på en prøve og 21 av 25 på den neste. Hvilken gikk best?", `Den første: ${M(FR(17, 20) + "=" + FR(85, 100))} = 85 %. Den andre: ${M(FR(21, 25) + "=" + FR(84, 100))} = 84 %. Den første gikk så vidt best.`),
     O(4, "Finn feilen. På en plakat står det: «40 % liker epler best, 35 % liker pærer best og 30 % liker plommer best.»", "Det blir 105 % til sammen. Hvis alle bare har valgt én frukt, kan det ikke bli mer enn 100 %."),
     O(5, `En femteklasse har 20 elever. 60 % av dem spiller et instrument, og ${fr(1, 4)} av dem som spiller, spiller piano. a) Hvor mange spiller piano? b) Hvor mange prosent av **hele** klassen er det?`, `a) 60 % er ${fr(3, 5)}: 12 elever spiller, og 3 av dem spiller piano. b) ${M(FR(3, 20) + "=" + FR(15, 100))} = 15 %`)
   ] },
@@ -266,7 +266,7 @@ Tenk på oppskrifter, lengdehopp, tilbud i butikken, musikk, batterier, klokka, 
 
 På den ene siden av kommaet er det hele. På den andre siden er bitene:`,
     { tab: [["Enere", ",", "Tideler", "Hundredeler"], ["9", ",", "4", "0"], ["9", ",", "3", "8"]], t: "9,4 er det samme som 9,40." },
-    `**Tideler** kommer først etter kommaet, så **hundredeler**. Plassene fortsetter altså nedover med den samme regelen som i kapittel 1: Hver plass er verdt ti ganger mindre enn den til venstre.
+    `**Tideler** kommer først etter kommaet, så **hundredeler**. Plassene fortsetter altså nedover med den samme regelen som i kapittel 1: Hver plass er verdt en tidel av den til venstre.
 
 38 er mer enn 4. Likevel er 9,38 *mindre* enn 9,4, for 4 tideler er 40 hundredeler. Løperen med 9,38 vant med 2 hundredeler. Vil du sammenligne trygt, setter du på en null, så de har like mange desimaler.
 
@@ -290,7 +290,7 @@ På den ene siden av kommaet er det hele. På den andre siden er bitene:`,
 3. Legg sammen de tre avstandene. Den som har minst sum, vinner.
 
 Hva var beste og dårligste forsøk i gruppa? Hvor stor er forskjellen mellom dem?`, navn: "Fem blanke" },
-    { tenk: `**Sjekkpunkt 5.** Laget krever at radioen skal ha minst 60 % strøm igjen etter tre timer i fryseren. Idris noterer: Etter én time 0,9. Etter to timer ${fr(39, 50)}. Etter tre timer ${fr(13, 20)}. Skriv alle tallene i prosent. Består radioen? Hvor mye mister den hver time?`, svar: `90 %, 78 % og 65 %. Den består, med 5 % å gå på. Den mister 10 første time, 12 neste og 13 den tredje. Den mister altså litt mer og mer. Turen tar to og en halv time, så det bør gå bra.` }
+    { tenk: `**Sjekkpunkt 5.** Laget krever at radioen skal ha minst 60 % strøm igjen etter tre timer i fryseren. Idris noterer: Etter én time 0,9. Etter to timer ${fr(39, 50)}. Etter tre timer ${fr(13, 20)}. Skriv alle tallene i prosent. Består radioen? Hvor mye mister den hver time?`, svar: `90 %, 78 % og 65 %. Den består, for 65 % er mer enn 60 %. Den mister 10 første time, 12 neste og 13 den tredje. Den mister altså litt mer og mer. Turen tar to og en halv time, så det bør gå bra.` }
   ], oppg: [
     O(1, "Regn ut. a) 2,3 + 4,5 b) 7,9 − 3,6 c) 0,6 + 0,7 d) 1 − 0,4", "a) 6,8 b) 4,3 c) 1,3 d) 0,6"),
     O(1, "Sett inn < eller >. a) 0,5 ___ 0,45 b) 3,07 ___ 3,7 c) 1,9 ___ 1,12", "a) > b) < c) >"),

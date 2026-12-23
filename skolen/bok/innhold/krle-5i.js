@@ -13,6 +13,9 @@ const tribunen = () => { const rad = (y, f) => R(60, y, 880, 18, f, 3, 3) + [90,
 const protokollBok = () => P("M-52 -30L0 -22L52 -30V22L0 30L-52 22Z", "#f7efdc", 2.6) + L("M0 -22V30M-42 -16L-10 -11M-42 -4L-10 1M-42 8L-10 13M10 -11L42 -16M10 1L42 -4M10 13L42 8", "#8a7f6a", 2) + P("M-56 -26L-52 -30V22L0 30L52 22V-30L56 -26V28L0 36L-56 28Z", "#2f5a4a", 2.4);
 const sisteSide = () => protokoll("Hov IL, smågutter 1966", ["Dato", "Mot", "Mangler", "Grunn"], [130, 90, 120, 330], [["lør. 7. mai", "Nes", "Reinert", "Sabbat"], ["lør. 14. mai", "Vik", "Reinert", "Sabbat"], ["lør. 21. mai", "Nes", "Reinert", "Sabbat"], ["tor. 26. mai", "Berg", "Reinert", "Vi spurte ikke."]], { gammel: 1, maks: 620, alt: "Den gamle siden, fylt ut. Tre ganger står det Sabbat. Ved 26. mai står det: Vi spurte ikke." });
 
+// Den tomme tabellen i 9C
+const tabellen = () => { const rad = ["Hvem står i midten?", "Hellige tekster", "Hvor samles de?", "En viktig dag", "Et symbol"], kol = ["Kristendom", "Islam", "Jødedom", "Buddhisme"], w = 170, x0 = 210, h = 46; return fig(x0 + w * 4 + 10, 40 + h * 5 + 8, R(4, 4, x0 + w * 4, 36, "#e9dcd3", 4, 1.6) + kol.map((t, i) => TX(x0 + w * i + w / 2, 29, t, { s: 19, v: 800 })).join("") + rad.map((t, j) => R(4, 40 + h * j, x0 + w * 4, h, j % 2 ? "#fbf6ee" : "#fffdf7", 0, 1.6) + TX(16, 40 + h * j + 30, t, { s: 18, a: "start", v: 700 })).join("") + kol.map((t, i) => L(`M${x0 + w * i} 4V${40 + h * 5}`, S, 1.6)).join(""), { maks: 700, alt: "En tom tabell med fire religioner bortover og fem spørsmål nedover" }); };
+
 const kap9 = { navn: "Den siste kampen", f: tavle(["I", "M", "Z", "Y", "S", "J", "A"], "vekt", ["M508 142C560 190 600 200 624 200", "M302 66C360 40 560 20 618 42"], { i: 4 }), inn: [
   `Mandag 7. juni kom det en e-post fra kretsen. Arvid leste den høyt to ganger, og stemmen ble rarere for hver gang.
 
@@ -46,7 +49,7 @@ Når folk er uenige om hva som er rett, er det ofte fordi de ser etter forskjell
 Sindre ble rød i ansiktet. Så gjorde han noe modig. «Hva synes du vi skal gjøre?» spurte han.
 
 Hun tenkte seg om. «Prøv å flytte den. Går det ikke, så spill. Men ikke be meg om å gjøre et unntak. Det er omtrent som om jeg skulle be deg om å spille på feil lag én gang.»`,
-    { eks: "Hva gjør laget med kampen?", los: ["**Hva er problemet?** Finalen er på en lørdag. Rakel holder sabbat.", "**Hvem gjelder det?** Rakel, de åtte andre, laget til Nes, dommeren og foreldrene som skal kjøre.", "**Hva kan vi gjøre?** Spille uten henne. La være å stille. Be henne gjøre et unntak. Spørre Nes om en annen dag.", "**Hvilke grunner finnes?** For å spørre: Det koster lite, og alle får kanskje være med. Imot: Nes har rett til å si nei, og en ny dag kan passe dårlig for noen andre.", "**Velg, og si hvorfor.** De spør. Sier Nes nei, spiller de lørdag, og Rakel er med på å bestemme laget."], navn: "Fem steg gjennom et dilemma" },
+    { eks: "Hva gjør laget med kampen?", los: ["**Hva er problemet?** Siste kamp er på en lørdag. Rakel holder sabbat.", "**Hvem gjelder det?** Rakel, de åtte andre, laget til Nes, dommeren og foreldrene som skal kjøre.", "**Hva kan vi gjøre?** Spille uten henne. La være å stille. Be henne gjøre et unntak. Spørre Nes om en annen dag.", "**Hvilke grunner finnes?** For å spørre: Det koster lite, og alle får kanskje være med. Imot: Nes har rett til å si nei, og en ny dag kan passe dårlig for noen andre.", "**Velg, og si hvorfor.** De spør. Sier Nes nei, spiller de lørdag, og Rakel er med på å bestemme laget."], navn: "Fem steg gjennom et dilemma" },
     `### Svaret fra Nes
 Nes svarte samme kveld: «Skjønner godt! Vi kan onsdag 9. juni klokka 18. Eneste dagen.»
 
@@ -79,9 +82,9 @@ Arvid ble hvit, og så rød. «Hva svarte han?»
 «Ingenting ennå.»
 
 Da gikk Arvid inn i garderoben og hentet den gamle protokollen. Hendene hans skalv litt. «Da får dere høre det av meg først», sa han. «Rakel hadde nesten rett. Reinert holdt sabbat. Men han var ikke jødisk. Familien hans var **adventister**.»`,
-    { regel: `**Adventistene** er en kristen kirke. De tror på Jesus, og de døper dem som selv har valgt det. Men de mener at budet om hviledagen gjelder den sjuende dagen i uka, slik det sto for jødene. Derfor holder de lørdagen hellig, fra solnedgang fredag til solnedgang lørdag. Navnet kommer av *advent*, «komme», fordi de venter på at Jesus skal komme igjen.
+    { regel: `**Adventistene** er en kristen kirke. De tror på Jesus, og de døper dem som selv har valgt det. Men de mener at budet om hviledagen gjelder den sjuende dagen i uka, slik også jødene mener. Derfor holder de lørdagen hellig, fra solnedgang fredag til solnedgang lørdag. Navnet kommer av *advent*, «komme», fordi de venter på at Jesus skal komme igjen.
 
-Kirka kom til Norge i 1878. I dag har den mer enn 4000 medlemmer her i landet.`, navn: "Den lørdagen heter også sabbat" },
+Kirka kom til Norge i 1878. I dag har den mer enn 4000 medlemmer her i landet.`, navn: "Adventistene" },
     { les: "Det Arvid fortalte", av: "Tirsdag 8. juni, på gresset", tekst: `«Reinert var elleve, som meg. Han scoret ni mål på tre kamper. Vi elsket ham, på hverdager.
 
 På lørdager gikk han ikke på skolen heller. Den gangen hadde vi skole på lørdag, alle sammen. Vi syntes at han slapp unna. Noen kalte ham Lørdags-Reinert. Jeg lo av det. De to første gangene han manglet, skrev jeg ingen grunn. Jeg var redd for at de skulle le av ordet også.
@@ -115,7 +118,7 @@ Etter andre verdenskrig skrev mange land ned rettigheter som alle skal ha. Det b
     { f: tid([["1814", ["Grunnloven stenger", "jøder ute"]], ["1845", ["Andre kristne får", "egne menigheter"]], ["1851", ["Jøder får", "komme inn"]], ["1948", ["FN vedtar", "menneskerettighetene"]], ["1964", ["Fri religion", "inn i Grunnloven"]], ["2012", ["Staten har ikke lenger", "en egen religion"]]], { b: 1040 }), t: "Veien mot religionsfrihet i Norge. **Hvor mange år gikk det fra Grunnloven til punktet om fri religion?**" },
     `Se på tallet 1964. To år etter det sto Reinert ved porten. Loven var på hans side. Men loven var ikke på treningsfeltet den dagen. Det var det bare barna og en trener som var.
 
-En **minoritet** er en gruppe som er mindre enn de andre i et samfunn. De som er mange, merker sjelden reglene, for reglene er laget rundt dem. Søndag er fridag i Norge fordi de fleste var kristne. Den som har hviledag på lørdag eller den viktigste bønnen på fredag, må spørre. Hver gang.`,
+En **minoritet** er en gruppe som er mindre enn de andre i et samfunn. De som er mange, merker sjelden reglene, for reglene er laget rundt dem. Søndag er fridag i Norge fordi landet lenge har vært kristent. Den som har hviledag på lørdag eller den viktigste bønnen på fredag, må spørre. Hver gang.`,
     { f: F.soyler([["Andre kristne", 391], ["Islam", 202], ["Livssyn", 159], ["Buddhisme", 23], ["Hinduisme", 15], ["Sikhisme", 5], ["Jødedom", 0.8]], { enhet: "tusen" }), t: "Medlemmer i tros- og livssynssamfunn utenfor Den norske kirke 1. januar 2026, i tusen. Den norske kirke har omtrent 3,4 millioner medlemmer. De jødiske menighetene har under tusen. Kilde: Statistisk sentralbyrå." },
     { feil: "«Reglene er like for alle, så det er rettferdig.»", rett: "Samme regel kan treffe ulikt. «Alle kamper går på lørdag» er likt for alle, men bare noen må velge mellom laget og troen sin. Å behandle folk rettferdig kan bety å spørre: Hvem er det denne regelen er vanskelig for?" },
     `### Fordommer
@@ -153,14 +156,14 @@ Reinert bladde til mai 1966. Tre ganger skrev han det samme ordet. Så ga han pe
     { f: sisteSide(), t: "Siden fra 1966, slik den ser ut nå. **Hvem har skrevet hva?**" },
     { snakk: `Arvid sa det først etter seksti år. Var det for seint? Hva kan en unnskyldning gjøre, og hva kan den ikke gjøre? Trengte Arvid å si det høyt foran alle?`, navn: "Bedre seint?" },
     `### Om seksti år
-Protokollen for i år er full. Bakerst er det en blank side. Bodil ba laget skrive til dem som skal spille på Hov om seksti år.
+Den siste kampen fikk den siste linja i protokollen.`,
+    { f: protokoll("Hov IL, siste side", ["Dato", "Mot", "Res.", "Mangler", "Grunn"], [130, 76, 70, 100, 270], [["ons. 9. juni", "Nes", "3–3", "Zofia", "Mormor fyller 80. Spurt."]], { maks: 600, alt: "Siste linje i årets protokoll: onsdag 9. juni, Nes, 3–3. Mangler: Zofia. Grunn: Mormor fyller 80. Spurt." }), t: "**Hvilket ord har Arvid aldri skrevet i den rubrikken før?**" },
+    `Bakerst i boka er det en blank side. Bodil ba laget skrive til dem som skal spille på Hov om seksti år.
 
 Minh skrev: «Vintrene er blitt kortere her. Vi håper at dere fortsatt har snø. Vi sluttet å kaste drakter, vi lapper dem.» Lukas skrev: «Noen hos oss hadde ikke råd til sko. Nå har vi et skap med sko som går på rundgang. Har alle råd hos dere?» Ingrid skrev bare: «Har dere det bra?»
 
 Det er store spørsmål. Hvordan bør vi leve når jorda skal rekke til flere enn oss? Mange kristne, jøder og muslimer sier at mennesket er satt til å passe på det Gud har skapt. Mange buddhister sier at alt henger sammen, så det vi gjør mot naturen, gjør vi mot oss selv. Mange humanister sier at vi har ansvar for hverandre, også for dem som ikke er født, fordi ingen andre kommer til å ta det for oss.`,
     { gjor: `Skriv et brev til en som er like gammel som deg om seksti år. Fortell om noe som er viktig nok til at *du* står over noe annet for det. Still ett spørsmål du virkelig lurer på. Legg brevet et sted det kan bli funnet.`, navn: "Til den som mangler ennå" },
-    `Den siste kampen fikk siste linje.`,
-    { f: protokoll("Hov IL, siste side", ["Dato", "Mot", "Res.", "Mangler", "Grunn"], [130, 76, 70, 100, 270], [["ons. 9. juni", "Nes", "3–3", "Zofia", "Mormor fyller 80. Spurt."]], { maks: 600, alt: "Siste linje i årets protokoll: onsdag 9. juni, Nes, 3–3. Mangler: Zofia. Grunn: Mormor fyller 80. Spurt." }), t: "**Hvilket ord har Arvid aldri skrevet i den rubrikken før?**" },
     `Øverst i den nye protokollen står det en regel. Alle ni har skrevet under, og Bodil, Arvid og en båtbygger fra Lo:
 
 > *Vi spør før vi stryker.*`
@@ -183,11 +186,11 @@ Det er lett å sammenligne slik at noen taper. Man tar det fineste fra sitt eget
 - **Se etter både likt og ulikt.** Finner du bare det ene, har du ikke lett lenge nok.
 - **Skriv «mange» eller «noen».** Ingen religion er lik hos alle som hører til den.
 - **La folk forklare seg selv.** Spør en som tror på det, hva det betyr.
-- **Vent med å mene.** Beskriv først. Du kan være uenig etterpå, og da vet du hva du er uenig *i*.`,
+- **Vent med å mene.** Beskriv først. Etterpå kan du være uenig, og da vet du hvorfor.`,
     { eks: "Er ramadan, fastetida og jom kippur det samme?", los: ["**Hva gjør de?** Muslimer lar være å spise og drikke fra det lysner til sola går ned. Kristne som faster, velger ofte noe å la være, for eksempel kjøtt eller godteri. Jøder verken spiser eller drikker.", "**Når?** En hel måned, som flytter seg gjennom året. Førti dager før påske. Ett døgn om høsten.", "**Hvorfor?** Å komme nærmere Gud går igjen hos alle tre. Mange muslimer nevner også dem som sulter. Kristne forbereder seg til påske. På jom kippur ber jøder om tilgivelse.", "**Hvem?** Barn og syke slipper i både islam og jødedom. I mange kirker bestemmer hver enkelt selv.", "**Svar:** Det er samme *slags* handling, men ikke den samme."], navn: "Svaret til Sindre" },
     `### Din tabell
 Lag en stor tabell på et ark, med fire religioner bortover og fem spørsmål nedover. Begynn med det du husker, og slå opp resten. Skriv til slutt ett felt der du er usikker, og finn noen du kan spørre.`,
-    { tab: [["", "Kristendom", "Islam", "Jødedom", "Buddhisme"], ["Hvem eller hva står i midten?", "", "", "", ""], ["Hellige tekster", "", "", "", ""], ["Hvor samles de?", "", "", "", ""], ["En viktig dag", "", "", "", ""], ["Et symbol", "", "", "", ""]] },
+    { f: tabellen(), t: "Slik kan tabellen se ut." },
     { f: kortrad([{ t: "1", i: G(0, 8, 1.2, L("M0 -40V40M-24 -14H24", "#8a6239", 11)) }, { t: "2", i: G(0, 6, 1.1, P("M14 -34A36 36 0 1 0 14 34A28 28 0 1 1 14 -34Z", "#4f8a4c", 2.6)) }, { t: "3", i: G(0, 8, 1.1, L("M0 -38L33 19H-33ZM0 38L33 -19H-33Z", "#3b6fb3", 6)) }, { t: "4", i: G(0, 8, 1.1, C(0, 0, 36, "none", 7, "#e2a21f") + C(0, 0, 8, "#e2a21f", 0) + [0, 45, 90, 135].map(v => `<g transform="rotate(${v})">` + L("M-36 0H36", "#e2a21f", 5) + "</g>").join("")) }, { t: "5", i: G(0, 8, 1.1, L("M0 -30V34M-34 -22H34M-34 -22L-46 8H-22ZM34 -22L22 8H46Z", "#7a5a9e", 4)) }], { w: 150, h: 160, maks: 640, alt: "Fem symboler: et kors, en halvmåne, en stjerne med seks spisser, et hjul med åtte eiker og en vekt" }), t: "**Hvilke religioner hører symbol 1 til 4 til? Hva kan nummer 5 stå for?**" }
   ], oppg: [
     { grad: 1, sp: `Hvem kan ha sagt det: en kristen, en muslim, en jøde eller en buddhist? Noen kan passe til flere.\na) «Vi leser fra rullen på lørdag.»\nb) «Jeg lærer meg den første suren utenat.»\nc) «Jeg øver meg på å gi slipp.»\nd) «I natt feirer vi at graven var tom.»`, svar: `a) jøde b) muslim c) buddhist, men en humanist kunne også sagt det d) kristen` },

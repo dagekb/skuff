@@ -317,7 +317,7 @@ To ord til trenger du på bussen, uansett hva du tror. En **fordom** er å ha be
     { grad: 4, sp: `Sindre sier: «Vi på laget er sekulære.» Yusuf sier: «Laget er sekulært, men ikke jeg.» Forklar hva Yusuf mener.`, svar: `Fotballaget bygger ikke på noen religion. Reglene er de samme for alle. Men spillerne kan ha en religion, og det har Yusuf. Et sekulært fellesskap kan være fullt av folk som tror.`, linjer: 3 },
     { grad: 5, sp: `Lag en test på tre spørsmål som kan avgjøre om noe er et ritual. Prøv testen på tre ting du gjør hver uke. Var det noe du måtte endre på i testen?`, svar: `For eksempel: 1 Gjøres det på samme måte hver gang? 2 Betyr det noe mer enn det man ser? 3 Ville noe manglet hvis vi lot være? En god test skal si nei til tannpuss og ja til dåp. Får du et rart svar, er det testen du skal se på først.`, linjer: 4 }
   ] },
-  { navn: "Fire spørsmål til en gammel side", ferd: ["kr5-tekster"], km: "KM14600", antall: [2, 2, 1, 2, 2], inn: [
+  { navn: "Fire spørsmål til en gammel side", ferd: ["kr5-tekster"], km: "KM14600", antall: [1, 2, 1, 2, 2], inn: [
     `Rakel fikk ikke fred for de blanke linjene. Hun tok bilde av siden fra 1966 og viste det til læreren sin.
 
 «Det er en **kilde**», sa læreren. «Da kan du stille de fire spørsmålene.»`,

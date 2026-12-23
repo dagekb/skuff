@@ -626,7 +626,7 @@ const KORTORD = lagLyd(`🐱#c[a]t#katt#a#The [cat|cup|bed] is asleep on my bed.
 🥛#m[i]lk#melk#i#The calf drinks [milk|mud|mint] from the cow.
 ✋#h[a]nd#hånd#a#Hold my [hand|hen|end] when we cross the road.
 💡#l[a]mp#lampe#a#It's dark. Turn on the [lamp|lump|limp].
-🪺#n[e]st#rede#e#The bird has three eggs in its [nest|next|net].
+🐣#n[e]st#rede#e#The bird has three eggs in its [nest|next|net].
 ⛺#t[e]nt#telt#e#We sleep in a [tent|ten|tin] in the forest.
 🦆#d[u]ck#and#u#The [duck|dock|desk] swims on the lake.`);
 const SMAA = R(`The fat [cat|dog] sat on a mat.#🐱#Den tykke katten satt på en matte.
@@ -758,7 +758,7 @@ const EEOO = lagLyd(`🐝#b[ee]#bie#ee#A [bee|tree|moon] makes honey.
 👑#qu[ee]n#dronning#ee#The [queen|green|wheel] has a gold crown.
 🧀#ch[ee]se#ost#ee#Mice like [cheese|teeth|trees].
 🦷#t[ee]th#tenner#ee#I brush my [teeth|feet|sheep] every night.
-🛞#wh[ee]l#hjul#ee#A bike has two of them: [wheels|weeks|queens].
+🚲#wh[ee]l#hjul#ee#A bike has two of them: [wheels|weeks|queens].
 🗓️#w[ee]k#uke#ee#There are seven days in a [week|wheel|sheep].
 🍬#sw[ee]t#søt#ee#Honey is very [sweet|sheep|feet].
 🌙#m[oo]n#måne#lang#The [moon|spoon|school] shines at night.
@@ -878,7 +878,7 @@ const SKOLE = lagTema(`📖#book#bok#t#Open your [book|chair|ruler] on page ten.
 👩‍🏫#teacher#lærer#p#Our [teacher|pupil|window] helps us with maths.#Læreren vår hjelper oss med matte.#This person works at school and helps you learn.
 🧑‍🎓#pupil/student#elev#p#There are twenty [pupils|teachers|doors] in my class, and we are all nine years old.#Det er tjue elever i klassen min, og vi er alle ni år gamle.#This is a child who goes to school.
 👭#classmates#klassekamerater#p#My [classmates|windows|rulers] and I are singing a song.#Klassekameratene mine og jeg synger en sang.#These are the children in your class.
-🛝#playground#skolegård#s#We play football in the [playground|pencil case|board].#Vi spiller fotball i skolegården.#You are outside here at break time.
+🤸#playground#skolegård#s#We play football in the [playground|pencil case|board].#Vi spiller fotball i skolegården.#You are outside here at break time.
 📚#library#bibliotek#s#Be quiet in the [library|playground|lunch]. People are reading.#Vær stille på biblioteket. Folk leser.#You can borrow books here.
 #classroom#klasserom#s#Our [classroom|rubber|teacher] has big windows and thirty chairs.#Klasserommet vårt har store vinduer og tretti stoler.#Your class sits in this room.
 🤸#gym#gymsal#s#We climb and run in the [gym|library|desk].#Vi klatrer og løper i gymsalen.#You run, jump and climb in this big room.

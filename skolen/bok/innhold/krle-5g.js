@@ -72,7 +72,7 @@ I **hinduismen** er ilden et vitne. Paret går rundt den, og for hver runde love
     { regel: `I Norge må begge være fylt 18 år, og begge må *ville* det. Ingen kan tvinge noen til å gifte seg, verken foreldre, familie eller menighet. Å tvinge noen er straffbart. Er du redd for at det skal skje med deg eller en venn, kan du snakke med helsesykepleier eller ringe Alarmtelefonen, **116 111**.`, navn: "Begge må ville" },
     `### Hva er en familie?
 Laget prøvde å lage en definisjon på bussen. «Mor, far og barn», sa noen. Da var Zofia ute, for hun bor hos mormor halve uka. Jovna har to mødre. Yusuf har ni søskenbarn som han kaller søsken. Bodil er skilt og sier at laget er familien hennes på tirsdager.`,
-    { f: F.bilde("familier", { anim: false }), t: "**Hva må til for at noen skal være en familie? Prøv å lage en regel som passer for alle på bildet.**" },
+    { f: F.bilde("familier", { navn: true, anim: false }), t: "**Hva må til for at noen skal være en familie? Prøv å lage en regel som passer for alle på bildet.**" },
     `Religioner og livssyn har tenkt mye på **familie** og **samliv**, altså på hvordan folk lever sammen.
 
 - I **jødedommen** og **islam** blir det å stifte familie sett på som noe godt som Gud ønsker, og barn skal vise foreldrene respekt.

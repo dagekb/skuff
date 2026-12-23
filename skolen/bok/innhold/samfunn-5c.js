@@ -55,17 +55,17 @@ BOKER["samfunn-5"].mer = [...(BOKER["samfunn-5"].mer || []), () => [
     { f: F.sektor([["Kunne stemme", 13, "gronn"], ["Kunne ikke stemme", 87, "rod"]], { d: -1 }), t: "Et anslag over alle som bodde i Aten rundt 430 f.Kr. Forskerne er ikke enige om tallene." },
     { tenk: "En reisende fra Persia besøker Aten og skriver hjem: «Her bestemmer alle.» Hvordan ville en slavejente i Aten ha rettet på brevet?", svar: "Hun kunne ha skrevet at bare frie menn med foreldre fra Aten fikk bestemme. Kvinner, slaver og folk som hadde flyttet til byen, fikk ikke stemme, og de var de aller fleste. Hun måtte selv gjøre det andre bestemte." },
     `### Ut av byen i ti år
-    Atenerne var redde for at én mann skulle få for mye makt. Derfor hadde de en egen avstemning. Borgerne risset navnet på en mann i et **potteskår**. Den som fikk flest, måtte forlate Aten i ti år. Han mistet ikke hus eller penger, og etterpå kunne han komme hjem. Dette heter **ostrakisme**, etter *ostrakon*, det greske ordet for skår.
+    Atenerne var redde for at én mann skulle få for mye makt. Derfor kunne de holde en egen avstemning én gang i året. Hver borger risset navnet på en mann i et **potteskår**. Minst 6000 borgere måtte være med. Den som fikk flest skår, måtte forlate Aten i ti år. Han mistet ikke hus eller penger, og etterpå kunne han komme hjem. Dette heter **ostrakisme**, etter *ostrakon*, det greske ordet for skår.
 
     Themistokles hadde reddet Aten i krig, men han var også stor på det. Rundt 470 f.Kr. ble han sendt bort.`,
     { f: V.skaar(), t: "I en gammel brønn ved Akropolis fant arkeologer omtrent 190 skår med navnet Themistokles. Se nøye på skriften." },
-    `Forskerne la merke til noe rart med skårene i brønnen. Mange hadde samme håndskrift. Noen få personer hadde skrevet nesten alle sammen!
+    `Forskerne la merke til noe rart med skårene i brønnen. Mange hadde samme håndskrift. Han som undersøkte dem først, mente at bare **fjorten** ulike hender hadde skrevet nesten alle sammen! (Noen forskere tror at det var flere.)
 
     Var det juks? Kanskje hadde motstanderne hans laget ferdige skår for å dele dem ut. Men det finnes en annen forklaring: Mange kunne ikke skrive, og noen tjente kanskje penger på å selge ferdige skår av alle slag. Vi vet ikke. At skårene ble funnet i en brønn, tyder på at de aldri ble brukt.`,
     { snakk: "Ved norske valg ligger det ferdige stemmesedler i avlukket, én bunke for hvert parti. Er det det samme som å dele ut ferdige skår? Hva er likt, og hva er forskjellen?", navn: "Ferdige stemmer" },
     `### Hvor mye kunne vanlige folk bestemme?
     Nå har du møtt flere samfunn. Vi kan sammenligne dem ved å stille ett spørsmål: Hva kunne en vanlig person gjøre for å påvirke?`,
-    { tab: [["Samfunn", "Hvem bestemte?", "Kunne vanlige folk påvirke?"], ["Egypt, 1150 f.Kr.", "farao", "Nesten ikke. Men da arbeiderne i Deir el-Medina ikke fikk lønna si i korn, la de ned arbeidet og satte seg ved templet. Det er den første streiken vi vet om, og de fikk korn."], ["Sparta, 450 f.Kr.", "to konger og et råd", "Litt. Når rådet skulle ha nye menn, ropte forsamlingen. Den som fikk høyest rop, vant."], ["Aten, 450 f.Kr.", "borgerne", "Mye for borgerne. Ingenting for de andre."], ["Norge, 2026", "Stortinget, som folk velger", "Alle borgere over 18 år kan stemme. Alle kan si meningen sin, skrive til politikere og demonstrere, også barn."]], t: "Hvem kan påvirke?" },
+    { tab: [["Samfunn", "Hvem bestemte?", "Kunne vanlige folk påvirke?"], ["Egypt, 1150 f.Kr.", "farao", "Nesten ikke. Men da arbeiderne i Deir el-Medina ikke fikk lønna si i korn, la de ned arbeidet og satte seg ved templet. Det er den første streiken vi vet om, og de fikk korn."], ["Sparta, 450 f.Kr.", "to konger og et råd", "Litt. Når rådet skulle ha nye menn, ropte forsamlingen. Den som fikk høyest rop, vant."], ["Aten, 450 f.Kr.", "borgerne", "Mye for borgerne. Ingenting for de andre."], ["Norge, 2026", "Stortinget, som folk velger", "Norske statsborgere kan stemme fra det året de fyller 18. Alle kan si meningen sin, skrive til politikere og demonstrere, også barn."]], t: "Hvem kan påvirke?" },
     `I Norge stemmer vi sjelden over én og én sak. Vi **velger noen** som gjør det for oss. Det kalles **representativt demokrati**. Fem og en halv million mennesker får ikke plass på en høyde.`,
     { f: F.tidslinje([[-508, "Aten: borgerne stemmer selv", "bla"], [1000, "Tinget: frie menn møtes i Norge", "oransje"], [1814, "Norge får en grunnlov", "gronn"], [1913, "Kvinner får stemme på lik linje med menn", "rod"]], {}), t: "Noen steg på veien til demokratiet vi har. De to siste får du vite mer om senere." }
   ], oppg: [
@@ -82,7 +82,7 @@ BOKER["samfunn-5"].mer = [...(BOKER["samfunn-5"].mer || []), () => [
     { rad: [{ f: F.bilde("gresk", { navn: true, anim: false }), t: "Zevs med lynet og ørnen, og Athene med ugla." }, { f: F.tabell([["Gud", "Rår over"], ["Hera", "ekteskap"], ["Afrodite", "kjærlighet"], ["Ares", "krig"], ["Apollon", "musikk, sol"], ["Artemis", "jakt"], ["Demeter", "korn"], ["Hermes", "bud og reiser"], ["Hefaistos", "smedarbeid"], ["Hades", "dødsriket"]]), t: "Noen av de andre." }], t: "Greske guder. Romerne lånte dem og ga dem nye navn." },
     `Til ære for Zevs møttes menn fra alle bystatene i Olympia hvert fjerde år. De eldste lekene vi har årstall på, var i 776 f.Kr. Krigene skulle ta pause, så folk kunne reise trygt dit. Vinneren fikk en krans av olivengreiner. Kvinner fikk ikke være med, men de hadde egne løp til ære for Hera.
 
-    I Aten bygde de templet **Parthenon** til Athene på høyden **Akropolis**. Der står det ennå. Nedenfor lå teatret, der opptil femten tusen kunne se skuespill. Skuespillerne var menn med store masker, og stykkene handlet ofte om hva som er rett og galt.`,
+    I Aten bygde de templet **Parthenon** til Athene på høyden **Akropolis**. Der står ruinen av det ennå. Nedenfor lå teatret, der opptil femten tusen kunne se skuespill. Skuespillerne var menn med store masker, og stykkene handlet ofte om hva som er rett og galt.`,
     `### Mannen som spurte for mye`,
     { les: "Et spørsmål på torget", av: "Diktet samtale, i Sokrates' stil", f: F.filosof("sokrates"), t: "Sokrates levde fra ca. 470 til 399 f.Kr.", tekst: `«Du er dommer,» sa Sokrates til en mann på torget. «Da vet du sikkert hva som er rettferdig?»
 
@@ -101,7 +101,7 @@ BOKER["samfunn-5"].mer = [...(BOKER["samfunn-5"].mer || []), () => [
     Mannen husket plutselig at han hadde dårlig tid.` },
     `**Filosofi** betyr «kjærlighet til visdom». Sokrates mente at den som later som han vet alt, slutter å lære. Han skrev ingenting selv. Vi kjenner ham fordi elevene hans skrev om ham, særlig **Platon**.
 
-    I 399 f.Kr. ble Sokrates stilt for retten. Han ble anklaget for ikke å tro på byens guder og for å ødelegge ungdommen. En jury på omtrent 500 borgere stemte, og flertallet dømte ham til døden. Demokratiet i Aten drepte altså en mann fordi han stilte spørsmål.`,
+    I 399 f.Kr. ble Sokrates stilt for retten. Han ble anklaget for ikke å tro på byens guder og for å ødelegge ungdommen. En jury på omtrent 500 borgere stemte, og flertallet dømte ham til døden. Et flertall kunne altså dømme en mann til døden, blant annet fordi han stilte ubehagelige spørsmål.`,
     { tenk: "I Norge i dag kan et flertall ikke dømme noen for å stille spørsmål. Hvorfor er det viktig at også flertallet må følge noen regler?", svar: "Flertallet kan ta feil eller være sint på noen. Derfor har vi en grunnlov og rettigheter som gjelder for alle, også den som mener noe upopulært. Ytringsfriheten beskytter den som stiller spørsmål." },
     `### Bokstaver på reise
     Grekerne fant ikke opp bokstavene sine. De lærte dem av **fønikerne**, som var sjøfolk og handelsmenn fra kysten der Libanon ligger nå. Fønikisk skrift hadde bare tegn for konsonanter. Grekerne la til vokaler. Romerne lærte av grekerne, og vi skriver med romernes bokstaver. (Æ, ø og å kom til i nord.)`,
@@ -129,7 +129,7 @@ BOKER["samfunn-5"].mer = [...(BOKER["samfunn-5"].mer || []), () => [
     Han peker på det siste tegnet nederst på kartet. «Les det, så vet dere det.»`,
     { gjor: "Skriv navnet ditt med greske bokstaver. Mangler det en lyd, finner du en som ligner. Skriv det på en bit kartong som er revet til som et potteskår, og heng alle opp. Klarer dere å lese hverandres?", navn: "Skåret ditt" }
   ], oppg: [
-    { grad: 1, sp: "Skriv de greske ordene med våre bokstaver: a) ΔΡΑΜΑ b) ΙΔΕΑ c) ΠΛΑΝΕΤ", svar: "a) drama. b) idea (idé). c) planet." },
+    { grad: 1, sp: "Skriv ordene med våre bokstaver: a) ΔΡΑΜΑ b) ΙΔΕΑ c) ΠΛΑΝΕΤ", svar: "a) drama. b) idea (idé). c) planet." },
     { grad: 2, sp: "Hvilken gud ville en greker ha bedt til før\n\na) en sjøreise\n\nb) en jakt\n\nc) kornhøsten\n\nd) en prøve der man må være klok", svar: "a) Poseidon (eller Hermes, som passet på reisende). b) Artemis. c) Demeter. d) Athene." },
     { grad: 3, sp: "Hvorfor skriver vi med bokstaver som kom fra folk som bodde i Libanon? Forklar veien i tre ledd.", svar: "Fønikerne hadde et alfabet. Grekerne handlet med dem, lånte tegnene og la til vokaler. Romerne lærte av grekerne og spredte det latinske alfabetet i Europa." },
     { grad: 4, sp: "Lag tre spørsmål i Sokrates' stil til en som sier: «En god venn er en som alltid er enig med deg.»", linjer: 3, svar: "For eksempel: Hva hvis du er i ferd med å gjøre noe farlig? Er den som sier fra, en dårlig venn? Hvis vennen din alltid er enig, hvordan vet du hva vennen din egentlig mener?" },
@@ -144,7 +144,7 @@ BOKER["samfunn-5"].mer = [...(BOKER["samfunn-5"].mer || []), () => [
     { f: F.tidslinje([[-509, "Kongen blir jaget", "oransje"], [-44, "Cæsar blir drept", "rod"], [-27, "Augustus blir keiser", "lilla"], [117, "Riket er størst", "lilla"], [476, "Vest-Roma faller", "graa"]], { perioder: [[-753, -509, "konger", "oransje"], [-509, -27, "republikk", "bla"], [-27, 476, "keisere", "lilla"]] }), t: "Tre styresett. Ordet republikk kommer fra «res publica», det som er felles." },
     `I **republikken** hadde de ingen konge. Hvert år valgte borgerne to **konsuler**, som styrte sammen. Sa den ene nei, måtte den andre stoppe. Ved siden av dem satt **senatet**, en forsamling av rike og mektige menn. Fattige borgere kunne også stemme, men de rikes stemmer telte mer.
 
-    Så kom **Julius Cæsar**. Han var hærfører og vant så mye land at han ble mektigere enn alle andre. Da han ble valgt til å styre alene på livstid, fikk noen av senatorene nok. 15. mars **44 f.Kr.** ble han drept med kniv i et møte.
+    Så kom **Julius Cæsar**. Han var hærfører og vant så mye land at han ble mektigere enn alle andre. Da han fikk makt til å styre alene resten av livet, fikk noen av senatorene nok. 15. mars **44 f.Kr.** ble han drept med kniv i et møte.
 
     De som drepte ham, ville redde republikken. Det gikk motsatt vei. Det ble borgerkrig, og Cæsars grandnevø vant til slutt. I 27 f.Kr. fikk han navnet **Augustus**, og han regnes som den første **keiseren**.`,
     { tenk: "På arket i leksikonet står det: «I år 30 f.Kr. fikk øya besøk av Julius Cæsar, Romas første keiser.» Finn to feil.", svar: "Cæsar ble drept i 44 f.Kr. og var altså død i 14 år i 30 f.Kr. Og han var aldri keiser. Den første keiseren var Augustus. Dette er bevis nummer ti." },
@@ -189,7 +189,7 @@ BOKER["samfunn-5"].mer = [...(BOKER["samfunn-5"].mer || []), () => [
     { grad: 5, sp: "Skriv to korte dagboktekster fra år 100, tre setninger hver: én fra en romersk kjøpmann og én fra en person i en provins som romerne nettopp har erobret. Hvordan ser de på veien som soldatene bygger?", linjer: 5, svar: "Kjøpmannen kan være glad: Vognene går raskere, og det er tryggere å reise. Den andre kan være redd eller sint: På veien kommer soldater og skattefolk, og kanskje måtte familien være med og bygge. Den samme veien kan bety to helt ulike ting." }
   ] },
   /* ---------- 4D ---------- */
-  { navn: "Simon forteller", ferd: [], km: "KM14686", inn: [
+  { navn: "MMIV", ferd: [], km: "KM14686", inn: [
     `To tusen og fire. Hedda skriver det på tavla.
 
     «I 2004 var du ti,» sier hun. «Hva er du nå, da?»
@@ -238,7 +238,8 @@ BOKER["samfunn-5"].mer = [...(BOKER["samfunn-5"].mer || []), () => [
     "Veier, hær, lover og **latin** holdt riket sammen.",
     "Romertall: I = 1, V = 5, X = 10, L = 50, C = 100, D = 500, M = 1000.",
     "Saken så langt: Ti bevis. Simon, Frida og Lars tegnet øya i 2004. To brev er fortsatt lukket."
-  ]
+  ],
+  samf: V.tavle({ bevis: 10, naar: "2004", sub: "MMIV, og Simon var ti år", hvem: ["Simon", "Frida", "Lars"], svar: ["Hvem tegnet dette?", "Simon, Frida, Lars", "2004"], lapp: "Tre konvolutter er lukket" })
 }
 ]];
 }

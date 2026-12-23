@@ -480,7 +480,7 @@ const BEHOVO = kurvene(["Noe man trenger", "Noe man ønsker seg"], `
 1 # Lysende skolisser # Vanlige lisser holder skoene fast.`, { sp: "Trenger man det, eller er det et ønske?", en: x => x, alle: (k, i) => i ? "Velg alt som er **ønsker**." : "Velg alt som man virkelig **trenger**.", hint: "Hva skjer hvis man ikke får det?" });
 FIG.sminke = () => F.kilde("«Denne kremen forandret livet mitt! ❤️ Bruk koden min og få 20 % avslag.»\n\nREKLAME", { slag: "post", hvem: "En influenser (oppdiktet)" });
 FIG.skjult = () => F.kilde("«Jeg bare ELSKER denne nye sjokoladen, dere må prøve! Takk for pakken 😘»", { slag: "post", hvem: "En influenser (oppdiktet)" });
-FIG.anmeld = () => F.tabell([["Hvem sier det?", "Hva sier de om hodetelefonene?"], ["Firmaet", "«Verdens beste lyd!»"], ["Betalt youtuber", "«Helt sykt bra, kjøp nå!»"], ["Forbrukertest", "«Grei lyd, men går lett i stykker»"]]);
+FIG.anmeld = () => F.tabell([["Hvem?", "Hva sier de?"], ["Firmaet", "«Best i verden!»"], ["Betalt youtuber", "«Sykt bra, kjøp!»"], ["Forbrukertest", "«God lyd, men skjør»"]]);
 FIG.lommep = () => F.tabell([["Uke", "Brukt på småting"], ["1", "35 kr"], ["2", "40 kr"], ["3", "25 kr"], ["4", "50 kr"]]);
 const REKLSPM = lesQ(`
 12 # Hva er målet med reklame? # Å få deg til å kjøpe noe eller like et merke # Å fortelle både det som er bra og dårlig med en vare|Å gi deg gode råd om helsa|Å gjøre nettsider penere # Den som betaler for reklamen, vil tjene penger på det. #  # 📢

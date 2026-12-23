@@ -72,7 +72,7 @@ BOKER["samfunn-5"].mer = [...(BOKER["samfunn-5"].mer || []), () => [
     Alle er av og til uenige. Det blir en **konflikt** når uenigheten går ut over noen. Her er det som skjedde i juni 2004, slik Simon og Lars husker det.`,
     { les: "Siste uka i juni", av: "Diktet", tekst: `Frida ville avsløre øya på den siste skoledagen. «Det blir den beste spøken noensinne!» Simon ville ikke. «En hemmelighet er bare gøy så lenge den er hemmelig.»
 
-    De krangla litt om det i to dager. Så kom Simon ut i friminuttet, og tre gutter fra 5A ropte: «Hvordan er været i Ekki?»
+    De kranglet litt om det i to dager. Så kom Simon ut i friminuttet, og tre gutter fra 5A ropte: «Hvordan er været i Ekki?»
 
     «Du har sladret!» sa Simon til Frida. Hun sa at hun ikke hadde det. Han trodde henne ikke. Frida ble så sint at hun kalte ham den verste vennen i verden. Resten av uka satt han med guttene i 5A og hun med jentene bakerst.
 
@@ -103,7 +103,7 @@ BOKER["samfunn-5"].mer = [...(BOKER["samfunn-5"].mer || []), () => [
     En **megler** hjelper to som er uenige. Megleren holder ikke med noen og bestemmer ikke hvem som har rett. Idil og Jakub prøver seg som meglere mellom Simon og Frida på telefonen, tjueto år for sent.`,
     { f: F.flyt(["Hver av dem forteller uten å bli avbrutt", "Megleren gjentar det de sa", "Hva trenger hver av dem?", "De foreslår løsninger selv", "De blir enige om en avtale"], { d: -1 }), t: "Slik arbeider en megler." },
     `De ender med en avtale: Alle tre skal møtes på skolen før jul. Frida får bestemme når den siste hemmeligheten på kartet skal avsløres. Simon får være den som viser den fram. Når begge gir litt og begge får litt, heter det et **kompromiss**.`,
-    { visste: "I 1905 ville Norge ut av unionen med Sverige. Begge landene hadde soldater ved grensen, og mange var redde for krig. I stedet møttes de i byen Karlstad og forhandlet i flere uker. Sverige gikk med på at Norge ble fritt, og Norge gikk med på å rive festninger ved grensen. Ingen skjøt. I dag prøver blant andre FN å hjelpe land som er i konflikt, til å snakke sammen.", navn: "Krigen som ikke kom" },
+    { visste: "I 1905 ville Norge ut av unionen med Sverige. Begge landene hadde soldater ved grensen, og mange var redde for krig. I stedet møttes de i byen Karlstad og forhandlet i flere uker. Sverige gikk med på å oppløse unionen, og Norge gikk med på å rive festninger ved grensen. Det ble ikke krig. I dag prøver blant andre FN å hjelpe land som er i konflikt, til å snakke sammen.", navn: "Krigen som ikke kom" },
     `### Mobbing er noe annet
     I en konflikt er det to sider som er uenige. Ved **mobbing** blir én person plaget eller holdt utenfor gang på gang, og klarer ikke å stoppe det selv. Det skal ikke megles. De voksne på skolen har plikt til å stoppe det, og det er aldri den som blir plaget, som har skylden. Du kan også ringe Alarmtelefonen for barn og unge på **116 111**. Det er gratis, og de svarer hele døgnet.`,
     { gjor: "Gå sammen tre og tre. To spiller at de er uenige om noe: hvem som skal ha målvaktplassen, hvilken film dere skal se, eller hvem som skal sitte ved vinduet. Den tredje er megler og bruker de fem stegene. Bytt roller. Hva var vanskeligst med å være megler?", navn: "Prøv som megler" }
@@ -138,7 +138,7 @@ BOKER["samfunn-5"].mer = [...(BOKER["samfunn-5"].mer || []), () => [
     ### Rettigheter i dag
     I dag sier loven at samisk og norsk er **likeverdige språk**. En samisk elev har rett til å lære samisk på skolen, uansett hvor i Norge hun eller han bor. Noen får timene på skjerm med en lærer langt unna, slik Risten gjør. Sametinget velges hvert fjerde år av samer som har meldt seg inn i valgmanntallet, og det skal bli spurt når staten bestemmer noe som er viktig for samene.
 
-    De nasjonale minoritetene har rett til å ta vare på og utvikle språket og kulturen sin, og staten skal hjelpe til. I Troms og Finnmark kan elever lære kvensk eller finsk på skolen.`,
+    De nasjonale minoritetene har rett til å ta vare på og utvikle språket og kulturen sin, og staten skal hjelpe til. I Troms og Finnmark har elever med kvensk bakgrunn rett til å lære kvensk eller finsk på skolen.`,
     `### Høre til og være seg selv
     Alle mennesker har to behov på en gang. Vi vil **høre til**, og vi vil **være oss selv**. I et dårlig fellesskap må du velge. I et godt fellesskap får du begge deler.`,
     { feil: "Å behandle alle rettferdig er å behandle alle helt likt.", rett: "Alle skal ha **like muligheter**, og da trenger folk av og til ulike ting. Sier læreren alt med stemmen, er det likt for alle, men ikke for en som er døv." },
@@ -258,7 +258,8 @@ BOKER["samfunn-5"].mer = [...(BOKER["samfunn-5"].mer || []), () => [
     "Spør før du deler bilde av andre. **Hastverk** er et tegn på svindel. Skjer det noe ekkelt, er det **aldri din feil**. Ring **116 111**.",
     "Å **drøfte** er å se en sak fra flere sider. Et **argument** er en grunn.",
     "Saken så langt: Lars tegnet 124 på kartet. Brevene er lest. En konvolutt er lukket, og én hemmelighet er igjen."
-  ]
+  ],
+  samf: V.tavle({ bevis: 10, naar: "2004", sub: "MMIV, og Simon var ti år", hvem: ["Simon", "Frida", "Lars"], svar: ["Lars tegnet dette", "Simon, Frida, Lars", "2004"], lapp: "Igjen: én konvolutt og én hemmelighet" })
 }
 ]];
 }

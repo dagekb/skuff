@@ -26,7 +26,7 @@ BOKER["matte-5"].mer = [...(BOKER["matte-5"].mer || []), () => rens([
 { navn: "Tid", f: oppskyting(),
   laer: ["Regne ut hvor lenge noe varer, når det slutter og når det må begynne", "Lese rutetabeller og planlegge en reise", "Regne med dager, uker og datoer", "Regne med tidssoner", "Bruke alt du har lært i oppgaver med mange steg"],
   inn: [
-    logg("Loggbok, oppskytingsdagen, klokka 07.50", `Alle kom for tidlig. Mei hadde med vindmåleren: 3 meter i sekundet. Himmelen er helt blå.
+    logg("Loggbok, oppskytingsdagen, klokka 07.50", `Vi fire som skal i bilen, kom for tidlig alle sammen. Mei og Idris er på vei med toget. De har med vindmåleren, men meldingen sier bare 3 meter i sekundet. Himmelen er helt blå.
 
 Bjørk har skrevet en liste over alt som må gjøres før klokka ti. Bak hvert punkt står det hvor mange minutter det tar. Nederst står det: *Regn bakover.*
 
@@ -108,7 +108,7 @@ Lag tre spørsmål til rutetabellen din, og bytt med noen. Minst ett av dem skal
   ] },
 
   { navn: "Fuglekongen lander", ferd: [], km: "KM13269 KM13273", inn: [
-    { les: "Loggbok, oppskytingsdagen", av: "Skrevet av Johanne, for det meste mens jeg løp", tekst: `**10.04** En knute måtte knytes på nytt, så vi ble fire minutter forsinket. Så slapp Tuva. Det var ingen lyd. Den bare gikk.
+    { les: "Loggbok, oppskytingsdagen", av: "Skrevet av Johanne, for det meste mens jeg løp", tekst: `**10.04** En knute måtte knytes på nytt, så vi ble fire minutter forsinket. Så slapp Tuva. Det var ingen lyd. Den bare gikk. I Tokyo var klokka 17.04, og kusina til Idris så alt på skjermen.
 
 **10.24** 6000 meter. Vi ser den ikke lenger. Minus 32 ute, pluss 4 inne i boksen. Varmeputa virker.
 
@@ -132,7 +132,7 @@ Lag tre spørsmål til rutetabellen din, og bytt med noen. Minst ett av dem skal
     { feil: "«Hvor fort falt den i snitt? 30 900 meter på 154 minutter: ca. 200 meter i minuttet.»", rett: "154 minutter er *hele* turen. Den falt bare de siste 51. 30 900 : 51 er omtrent **600** meter i minuttet. Det er tallene som hører til spørsmålet, du skal bruke, ikke de som står nærmest." },
     { eks: "Bruk diagrammet: Falt den like fort hele veien?", los: ["Fra minutt 110 til 120 falt den fra 22 000 til 13 500: 8500 meter på ti minutter.", "Fra minutt 140 til 150 falt den fra 4300 til 1100: bare 3200 meter på ti minutter.", "Nei. Høyt oppe er det nesten ingen luft som bremser fallskjermen. Jo lenger ned den kommer, desto tykkere er lufta, og desto **saktere** går det. Du ser det på kurven: Den blir slakere."] },
     { visste: "I oktober 2012 hoppet østerrikeren Felix Baumgartner ut fra en kapsel under en heliumballong, nesten 39 000 meter over bakken. Han falt i over fire minutter før han løste ut fallskjermen. I den tynne lufta kom han opp i over 1300 kilometer i timen. Så ble lufta tykkere, og da gikk det saktere, akkurat som for Fuglekongen." },
-    { gjor: `En værballong skal opp der flyene går, så den må voksne søke om lov til å slippe. Men du kan lage en mindre ferd: en fallskjerm til et kokt egg, en båt av melkekartonger eller en drage.
+    { gjor: `En værballong skal opp der flyene går, så den må voksne søke Luftfartstilsynet om lov til å slippe. Men du kan lage en mindre ferd: en fallskjerm til et kokt egg, en båt av melkekartonger eller en drage.
 
 Lag en plan der du bruker minst fem kapitler fra boka. Hva må måles? Hva koster det? Hvor lang tid tar det? Hva kan gå galt? Skriv loggbok underveis.
 
@@ -147,7 +147,7 @@ Hva bommet du mest på? Begynn der neste gang.`, navn: "Din egen ferd" },
     O(3, "Laget har 500 kr igjen. Pizza koster 115 kr, og de kjøper også saft til 40 kr. a) Skriv en likning, og finn ut hvor mange pizzaer de får. b) Hver pizza deles i 8 biter, og de er 6 personer. Hvor mange biter får hver, og hvor mange blir til overs?", "a) 115x + 40 = 500, 115x = 460, x = 4 b) 32 : 6 = 5 rest 2"),
     O(4, "Radioen sendte posisjonen hvert 10. sekund i hele turen på 154 minutter. a) Omtrent hvor mange meldinger ble det? b) En firedel kom aldri fram. Hvor mange kom fram?", "a) 6 i minuttet: 6 · 154 = 924 b) 924 : 4 = 231 ble borte, og 693 kom fram."),
     O(4, "Finn feilen i programmet. Det skulle skrive «Over målet!» når høyden var mer enn 30 000, og «Ikke ennå» ellers. Hva skriver det når høyden er 30 900?", "Tegnet er snudd. Med 30 900 er vilkåret usant, så det skriver «Ikke ennå». Riktig: if hoyde > 30000:", { f: F.kode(["if hoyde < 30000:", "    print(\"Over målet!\")", "else:", "    print(\"Ikke ennå\")"]) }),
-    O(5, "Neste år vil laget til 36 000 meter. Den nye ballongen stiger 400 meter i minuttet, veier 1000 g, skal løfte 1400 g og trenger 800 g ekstra løft. a) Hvor lang tid bruker den opp? b) Hvor mange liter helium trengs, når en liter løfter omtrent ett gram? c) Gassen koster 1 kr literen og ballongen 2500 kr. Hvor mange må kjøpe billett til 30 kr på en kinokveld for å betale begge deler, når popkornet koster 150 kr?", "a) 36 000 : 400 = 90 min b) 1000 + 1400 + 800 = 3200 liter c) 3200 + 2500 + 150 = 5850 kr. 5850 : 30 = 195 personer."),
+    O(5, "Neste år vil laget til 36 000 meter. Den nye ballongen stiger 400 meter i minuttet, veier 1600 g, skal løfte 1400 g og trenger 800 g ekstra løft. a) Hvor lang tid bruker den opp? b) Hvor mange liter helium trengs, når en liter løfter omtrent ett gram? c) Gassen koster 1 kr literen og ballongen 2500 kr. Hvor mange må kjøpe billett til 30 kr på en kinokveld for å betale begge deler, når popkornet koster 150 kr?", "a) 36 000 : 400 = 90 min b) 1600 + 1400 + 800 = 3800 liter c) 3800 + 2500 + 150 = 6450 kr. 6450 : 30 = 215 personer."),
     O(5, "Lag et eget sjekkpunkt til Fuglekongen. Oppgaven skal bruke tall fra boka og stoff fra minst tre kapitler, og den skal ha akkurat ett riktig svar. Skriv løsning med alle stegene.", "Forskjellige svar. La noen andre løse den. Hvis de får noe annet enn deg, må dere finne ut hvem som har rett.", { linjer: 3 })
   ] }
   ],

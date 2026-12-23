@@ -201,7 +201,7 @@ Jeg har **savnet** den skiva mange ganger siden.` },
           { feil: "«Vi spillte og byggde», «han bode» og «jeg prøvte».", rett: "**Spilte** og **bygde**: én konsonant foran endelsen. **Bodde**: to d-er etter trykksterk vokal, for vokalen er kort. **Prøvde**: *-de* etter *v*." }
         ],
         oppg: [
-          O(1, "Sett verbene i preteritum: *a) kaste b) lære c) leve d) bo e) hente f) nå*", "a) kastet (kasta) b) lærte c) levde d) bodde e) hentet (henta) f) nådde"),
+          O(1, "Sett verbene i preteritum: a) kaste b) lære c) leve d) bo e) hente f) nå", "a) kastet (kasta) b) lærte c) levde d) bodde e) hentet (henta) f) nådde"),
           O(2, "Skriv de to setningene til Ylva om suppa og kortspillet riktig, med alt i preteritum.", "Vi spiste suppe, og så spilte vi kort. Kasper jukset, og jeg merket det med en gang.", { linjer: 3 }),
           O(3, "Hvorfor savner Risten den skiva, enda hun hatet geitost? Finn svaret mellom linjene.", "Mannen delte maten sin med en fremmed uten å si noe. Det er vennligheten hun husker, ikke osten.", { linjer: 3 }),
           O(4, "Skriv om en gang du ventet på noe. Bruk preteritum hele veien og minst åtte svake verb, to fra hver knagg. Strek under dem.", "Du vurderer selv. Sjekk hvert verb mot knaggrekka.", { linjer: 11 }),
@@ -263,7 +263,7 @@ Torvald ble siden lærer.` },
           { f: kommabilde(), t: "Samme ord, to doktorer" },
           { tenk: "Hva gjorde Torvald feil, og hva kunne doktoren ha gjort? Hvorfor er den siste setningen morsom?", svar: "Torvald skrev uten komma, så meldingen kunne leses på to måter. Doktoren kunne ha spurt en gang til. Den siste setningen får oss til å tenke at Torvald nok underviste mye i kommaregler.", linjer: 4 },
           `Et **komma** viser leseren hvor det er et lite stopp, og hva som hører sammen. Her er fire regler som du får bruk for hver dag.`,
-          { regel: "**1. Oppramsing.** Komma mellom tingene, men ikke foran *og* før den siste.\n*Vi har ved, erter, havregryn og brunost.*\n\n**2. Foran *men*.** Alltid.\n*Det er kaldt, men vakkert.*\n\n**3. Mellom to hele setninger** som er bundet sammen med *og, eller, for* eller *så*.\n*Vinden løyet, og alle sovnet.*\n\n**4. Når du snakker til noen, og etter svarord.**\n*Kom inn, Mattis! Ja, det vil jeg gjerne. Oi, så mye snø!*", navn: "Fire kommaregler" },
+          { regel: "**1. Oppramsing.** Komma mellom tingene, men ikke foran *og* før den siste.\n*Vi har ved, erter, havregryn og brunost.*\n\n**2. Foran «men».** Alltid.\n*Det er kaldt, men vakkert.*\n\n**3. Mellom to hele setninger** som er bundet sammen med *og, eller, for* eller *så*.\n*Vinden løyet, og alle sovnet.*\n\n**4. Når du snakker til noen, og etter svarord.**\n*Kom inn, Mattis! Ja, det vil jeg gjerne. Oi, så mye snø!*", navn: "Fire kommaregler" },
           `### Fella i regel 3
 Kommaet kommer bare når det er en **hel setning på begge sider**, med hvert sitt subjekt og verbal. Se på disse:
 

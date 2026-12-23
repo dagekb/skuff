@@ -172,9 +172,9 @@ Bokstaven *i* er også en variabel. Den teller rundene for deg. Men datamaskiner
 
 1. Skriv **a**, **b** og **sum** på hver sin kopp. Det er variablene.
 2. En leser et program høyt, linje for linje. En annen er datamaskinen: skriver tall på lapper og legger dem i koppene. Når en kopp får et nytt tall, kastes det gamle.
-3. Begynn med dette: a = 4, b = 6, sum = a + b, a = b, b = sum, sum = a + b. Hva ligger i hver kopp til slutt?
+3. Begynn med dette: a = 4, b = 6, sum = a + b, a = b, b = sum, sum = a + b. Hva ligger i hver kopp til slutt? (Det skal bli 6, 10 og 16.)
 
-Lag programmer til hverandre. Klarer dere å bytte om på tallene i a og b? Det er vanskeligere enn det høres ut som.`, navn: "Kopper med navn" }
+Lag programmer til hverandre. Klarer dere å bytte om på tallene i a og b? Det er vanskeligere enn det høres ut som. Tips: Dere trenger en tom kopp til.`, navn: "Kopper med navn" }
   ], oppg: [
     O(1, "Hva skrives ut?", "17", { f: F.kode(["epler = 12", "epler = epler + 8", "epler = epler - 3", "print(epler)"]) }),
     O(1, "Hvor mange ganger skrives ordene ut? a) Hei b) Ha det", "a) 5 b) 1", { f: F.kode(["for i in range(5):", "    print(\"Hei\")", "print(\"Ha det\")"]) }),

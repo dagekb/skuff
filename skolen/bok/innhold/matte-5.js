@@ -1,4 +1,4 @@
-/* Matte 5: Fuglekongen skal til svart himmel. Her står figurene, rammen, ordlista og kapittel 1. Resten ligger i matte-5b.js til matte-5h.js.
+/* Matte 5: Fuglekongen skal til svart himmel. Her står figurene, rammen, ordlista og kapittel 1. Resten ligger i matte-5b.js til matte-5g.js.
    Rammen: et lag på fem sender en isoporboks med kamera under en værballong til 30 000 meter. Tallene om lufta følger standardatmosfæren, rundet av.
    Faste tall i hele boka: stigefart 300 m i minuttet, last 1200 g, boks 30 x 20 x 20 cm, fallskjerm med 8 felt, oppskyting lørdag 24. april kl. 10.00. */
 {
@@ -142,7 +142,7 @@ bok("matte-5", {
 { navn: "Hele tall og strategier", f: hoydebildet(),
   laer: ["Lese store tall, runde av og gjøre overslag", "Regne smart i hodet og forklare hvordan du tenker", "Gange og dele store tall, og forstå hvorfor metodene virker", "Finne ut hva resten i et delestykke betyr", "Regne skriftlig og oppdage når et svar er galt", "Bruke tall under null"],
   inn: [
-    logg("Loggbok, 60 dager igjen", `I dag satte Bjørk en hvit isoporboks på bordet. Den er like stor som en skoeske.
+    logg("Loggbok, 60 dager igjen", `I dag satte Bjørk en hvit isoporboks på bordet. Den er omtrent som en stor skoeske.
 
 «Den skal opp til 30 000 meter,» sa hun. «Med kamera.»
 
@@ -411,7 +411,7 @@ Skal du regne med tall på hver side av null, går du innom null. Det er en tryg
 
 **Samme side av null:** Finn forskjellen på avstandene til null.`, navn: "Avstand mellom to tall" },
     { tenk: "Loggen er på dag −60 i dag. Laget møtes hver sjette dag. Hvilke dager møtes de de fire neste gangene? Hvilket nummer har det møtet som er på selve oppskytingsdagen?", svar: "Dag −54, −48, −42 og −36. Fra −60 til 0 er det 60 dager, og 60 : 6 = 10. Det er altså det tiende møtet etter det første." },
-    { visste: "Den laveste lufttemperaturen som er målt på bakken, er −89,2 °C, på forskningsstasjonen Vostok i Antarktis i juli 1983. Så kaldt blir det aldri der Fuglekongen skal. Da Anders Celsius laget skalaen sin i 1742, satte han forresten 100 der vannet fryser, og 0 der det koker. Etter at han døde, ble den snudd. Ellers ville vi badet i 74 grader og gått på ski i 110." },
+    { visste: "Den laveste lufttemperaturen som er målt på bakken, er −89,2 °C, på forskningsstasjonen Vostok i Antarktis i juli 1983. Så kaldt blir det ikke der Fuglekongen skal i april. Da Anders Celsius laget skalaen sin i 1742, satte han forresten 100 der vannet fryser, og 0 der det koker. Etter at han døde, ble den snudd. Ellers ville vi badet i 74 grader og gått på ski i 110." },
     { gjor: `Tegn ei tallinje fra −10 til 10, og sett en brikke på 0. Dere trenger to terninger i hver sin farge, for eksempel rød og blå.
 
 - **Rød** terning er varme: Gå så mange steg mot høyre.
