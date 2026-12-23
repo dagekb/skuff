@@ -16,7 +16,7 @@ async function hentBok(B) {
 
 function visHylle() {
   document.title = "Lærebøkene"; const fag = ["norsk", "matte", "engelsk", "samfunn", "natur", "krle", "fysikk", "kjemi", "biologi"].filter(f => BOKLISTE.some(b => fagKode(b) === f)), navn = Object.fromEntries(BOKLISTE.map(b => [fagKode(b), fagNavn(b)])), l = BOKLISTE.filter(b => !fagValg || fagKode(b) === fagValg), mitt = mittTrinn ?? elevTrinn(), trinn = [...new Set(l.map(b => b.trinn))].sort((a, b) => (b === mitt) - (a === mitt) || a - b), sist = husk().sist, S = sist && BOKLISTE.find(b => sist.replace(/-\d+[A-Z]?$|-(fasit|ord|maal)$/, "") === b.id);
-  H.innerHTML = `<h1>Lærebøkene</h1><p class="h-ing">Én bok for hvert fag og trinn, fra førskolen til VG3. Les her, eller last ned som PDF og skriv ut.</p>
+  H.innerHTML = `<h1>Lærebøkene</h1><p class="h-ing">Én bok for hvert fag og trinn, fra førskolen til VG3. Les her, eller last ned som PDF og skriv ut.${BOKLISTE.length < 90 ? ` ${BOKLISTE.length} bøker er klare, og flere kommer etter hvert.` : ""}</p>
 <div class="hsok"><input type="search" id="hs" placeholder="Søk etter et tema, for eksempel brøk" aria-label="Søk i bøkene" value="${escT(sok)}">${S && sist !== S.id ? `<div class="hkn" style="margin:0"><a href="#${sist}">Fortsett i ${escT(S.navn)}</a></div>` : ""}</div>
 <div class="hfag" role="group" aria-label="Fag"><button type="button" data-fag="" aria-pressed="${!fagValg}">Alle fag</button>${fag.map(f => `<button type="button" data-fag="${f}" aria-pressed="${f === fagValg}">${escT(navn[f])}</button>`).join("")}</div><div id="hr"></div>`;
   const vis = () => { const q = sok.trim().toLowerCase(), r = document.getElementById("hr");
