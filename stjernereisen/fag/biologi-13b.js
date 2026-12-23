@@ -14,7 +14,7 @@ const W = String.raw, rader = s => (s || "").split("\n").map(l => l.trim()).filt
 const stor = s => /^[a-zæøå][A-Z]/.test(s) ? s : s[0].toUpperCase() + s.slice(1), pkt = s => /[.!?»]$/.test(s) ? s : s + ".";
 const HINT = { valg: "Stryk først de svarene du er sikker på er feil.", flervalg: "Vurder hver påstand for seg. Se etter ord som «alle», «bare» og «aldri».", rekke: "Finn det som må komme aller først. Hva bygger på noe annet?", par: "Ta det du er sikrest på først.", sorter: "Hva kjennetegner hver gruppe? Prøv hver ting mot det.", fyll: "Les hele setningen med hvert av alternativene.", merk: "Les alt før du trykker.", tekst: "Begrepet er forklart i innledningen til temaet.", trykk: "Tenk på formen og plassen til delen.", tall: "Skriv opp hva du vet, og hva du skal finne." };
 const enQ = (r, x, fig = {}) => { const [, sp, svar, feil, los, hint, fg] = x, hvis = {}, f = del(feil).map(y => { const [a, b] = y.split("~").map(z => z.trim()); if (b) hvis[a] = b; return a; }), rett = del(svar), fl = rett.length > 1; return { type: fl ? "flervalg" : "valg", sp, ...(fl ? { riktige: rett, feil: f } : { svar, feil: r.trekk(f, 3) }), hvis, hint: hint || HINT[fl ? "flervalg" : "valg"], losning: los, ...(fg ? { fig: fig[fg]() } : {}) }; };
-const delnavn = (b, k) => BILDER[b].deler[k][0].replace(/-\n/g, "").replace(/\n/g, " ");
+const delnavn = (b, k) => { const s = BILDER[b].deler[k][0]; return b === "reindrift" ? s.replace("\n", " (") + ")" : s.replace(/-\n/g, "").replace(/\n/g, " "); };
 const bio = o => {
   const Q = rader(o.Q), P = rader(o.P), B = rader(o.B), R = rader(o.R), A = rader(o.A), Y = rader(o.Y), M = rader(o.M), D = o.D || [], S = (o.S || []).map(s => ({ ...s, t: rader(s.t).map(([k, t, h]) => [t, +k, h]) })), RA = rader(o.rask);
   const paa = (l, n) => l.filter(x => x[0].includes(n)), nar = (l, n) => l.filter(x => [...x[0]].some(g => Math.abs(g - n) < 2)), med = (l, n) => l.filter(x => x.g.includes(n));
@@ -239,8 +239,8 @@ bio({
   ],
   fig: { klebrig: () => F.tabell([["Enzym", "Klipper slik (øverste tråd)", "Ender"], ["1", "G|AATTC", "AATT stikker ut"], ["2", "G|GATCC", "GATC stikker ut"], ["3", "A|GATCT", "GATC stikker ut"]]) },
   D: [
-    { g: "123", b: "plasmid", u: { ender: ["plasmid"] }, k: { plasmid: "DNA-ringen som skal frakte genet", saks: "Klipper DNA ved en bestemt rekkefølge", ender: "Gjør at bitene finner hverandre, fordi basene passer", ny: "DNA-ringen etter at ligase har limt", bakterie: "Kopierer ringen hver gang den deler seg", insulin: "Produktet som renses og brukes som medisin" } },
-    { g: "2345", b: "crispr", u: { cas9: ["kutt"] }, k: { cas9: "Det store proteinet som klipper begge trådene", guide: "RNA som finner riktig sted fordi basene passer", pam: "Et kort kjennemerke som må være der for at det skal klippes", av: "Endene limes med en liten feil, så genet ikke virker", ny: "En mal brukes til å rette eller sette inn noe" } }
+    { g: "123", b: "plasmid", u: { ender: ["plasmid", "gen"] }, k: { plasmid: "DNA-ringen som skal frakte genet", saks: "Klipper DNA ved en bestemt rekkefølge", ender: "Gjør at bitene finner hverandre, fordi basene passer", ny: "DNA-ringen etter at ligase har limt", bakterie: "Kopierer ringen hver gang den deler seg", insulin: "Produktet som renses og brukes som medisin" } },
+    { g: "2345", b: "crispr", u: { cas9: ["kutt"], guide: ["cas9", "mal"] }, k: { cas9: "Det store proteinet som klipper begge trådene", guide: "RNA som finner riktig sted fordi basene passer", pam: "Et kort kjennemerke som må være der for at det skal klippes", av: "Endene limes med en liten feil, så genet ikke virker", ny: "En mal brukes til å rette eller sette inn noe" } }
   ],
   Q: `
 1 # Hva er et **plasmid**? # En liten DNA-ring i en bakterie # Et enzym som klipper DNA|En celle uten kjerne|Et protein som leder Cas9 # Bakterier har ofte plasmider i tillegg til kromosomet. De er greie å flytte gener med. # Hvilken form har det?
@@ -742,7 +742,7 @@ bio({
   forklar: () => [
     { t: "Er en egenskap dominant, tror mange at den må bli vanligere og vanligere. Det stemmer ikke. Blodtype 0 er recessiv, men likevel svært vanlig. Så hva skjer med allelene i en *hel bestand* over tid? For å svare må vi slutte å se på familier og heller telle alle allelene." },
     { t: "Tenk at alle dyrene i bestanden legger allelene sine i en stor bolle. Det er **genlageret** (genpoolen). Andelen A kaller vi **p**, og andelen a kaller vi **q**. Det finnes bare de to, så summen er 1.", f: F.steg([["p + q = 1"], ["p = 0{,}7 \\Rightarrow q = 0{,}3"]]) },
-    { t: "Et nytt individ er to tilfeldige trekk fra bollen. Sjansen for A og A er $p \\cdot p = p^2$. Sjansen for a og a er $q^2$. Aa kan bli til på to måter, A først eller a først: $2pq$. Tallene i tabellen er med p = 0,7.", f: F.tabell([["", "A (0,7)", "a (0,3)"], ["A (0,7)", "AA 0,49", "Aa 0,21"], ["a (0,3)", "Aa 0,21", "aa 0,09"]]) },
+    { t: "Et nytt individ er to tilfeldige trekk fra bollen. Sjansen for A og A er $p \\cdot p = p^2$. Sjansen for a og a er $q^2$. Aa kan bli til på to måter, A først eller a først: $2pq$. Tallene i tabellen er med $p = 0{,}7$.", f: F.tabell([["", "A (0,7)", "a (0,3)"], ["A (0,7)", "AA 0,49", "Aa 0,21"], ["a (0,3)", "Aa 0,21", "aa 0,09"]]) },
     { t: "Legger vi sammen, får vi **Hardy–Weinberg-loven**. Den sier også at tallene holder seg like i generasjon etter generasjon, *hvis ingenting påvirker dem*. Dominans i seg selv endrer ingenting.", f: F.steg([["p^2 + 2pq + q^2 = 1"], ["0{,}49 + 0{,}42 + 0{,}09 = 1"]]) },
     { t: "**Slik bruker du den.** 9 av 100 marsvin er hvite (aa). Start *alltid* med de recessive, for der vet du genotypen:\n$q^2 = 0{,}09$, så $q = \\sqrt{0{,}09} = 0{,}3$ og $p = 0{,}7$.\nBærere: $2pq = 2 \\cdot 0{,}7 \\cdot 0{,}3 = 0{,}42$. Altså er 42 av de 91 svarte bærere, uten at det synes." },
     { t: "**Fem betingelser** må være oppfylt for at det skal stå stille: stor bestand, tilfeldig paring, ingen mutasjoner, ingen inn- eller utvandring og ingen seleksjon. I naturen er de nesten aldri oppfylt helt. Nettopp derfor er loven nyttig: Den er **nullhypotesen**. Avvik forteller at noe foregår." },
@@ -790,7 +790,7 @@ bio({
 4 # balansert seleksjon # at heterozygote har en fordel, så begge alleler holdes i bestanden
 `,
   A: `
-123 # Koble uttrykket til det det forteller. # p = andelen av allelet A|q = andelen av allelet a|p² = andelen med AA|2pq = andelen med Aa|q² = andelen med aa|p² + 2pq = andelen med den dominante egenskapen #
+123 # Koble uttrykket til riktig forklaring. # p = andelen av allelet A|q = andelen av allelet a|p² = andelen med AA|2pq = andelen med Aa|q² = andelen med aa|p² + 2pq = andelen med den dominante egenskapen #
 `,
   S: [{ g: "234", sp: "Hva er det som endrer genlageret?", k: ["Seleksjon", "Genetisk drift", "Genflyt"], hint: "Er det en fordel, en tilfeldighet eller en vandring?", t: `
 0 # hvite harer blir tatt av rev når snøen uteblir # fargen avgjør hvem som overlever

@@ -139,7 +139,7 @@ ortodoks kristen # en som hører til kirken som vokste fram i øst`,
 1 # Hva skjedde med kirken i Norge i 1537? # Den ble luthersk # Den ble ortodoks ~ Den ortodokse kirken fikk bare et kapell i Neiden.|Den ble stengt for alltid|Den fikk en egen pave # Kongen i København bestemte det. Klostrene ble stengt, og kongen tok over mye av jorda til kirken. # Ordet har navn etter Martin Luther.
 1 # Hva betyr **religionsfrihet**? # At man selv bestemmer hva man tror på # At alle må ha en religion|At kirken bestemmer hva som er sant|At man får fri fra skolen hver søndag # Det betyr også at man kan skifte religion, eller la være å tro. # Hvem er det som bestemmer?
 1 # Hvor åpnet den første moskeen i Norge i 1974? # I Oslo # I Neiden|I Trondheim|I Kautokeino # Det var i Oslo de fleste muslimene bodde da. Mange av dem hadde kommet for å arbeide. # Det er den største byen i landet.
-1 # Hva het bondesønnen som talte om Gud selv om det ikke var lov? # Hans Nielsen Hauge # Henrik Wergeland ~ Wergeland var dikter og kjempet for at jøder skulle få komme til Norge.|Olav Haraldsson ~ Han var konge på 1000-tallet.|Martin Luther ~ Luther var munk i Tyskland. # Hauge gikk til fots gjennom det meste av Sør-Norge. Han skrev også bøker som mange leste. # De som fulgte ham, ble kalt haugianere.
+1 # Hva het bondesønnen som talte om Gud selv om det ikke var lov? # Hans Nielsen Hauge # Henrik Wergeland ~ Wergeland var dikter og kjempet for at jøder skulle få komme til Norge.|Olav Haraldsson ~ Han var konge på 1000-tallet.|Martin Luther ~ Luther var munk i Tyskland. # Hauge gikk til fots gjennom store deler av landet. Han skrev også bøker som mange leste. # De som fulgte ham, ble kalt haugianere.
 1 # Hva er en **statskirke**? # En kirke som staten styrer # En kirke som bare kongen bruker|En kirke som ligger i hovedstaden|En kirke som er bygd av stein # Fra 1537 til 2012 var den lutherske kirken statens kirke i Norge. # Ordet er satt sammen av to ord.
 12 # Hvilket livssynssamfunn ble stiftet i 1956? # Human-Etisk Forbund # Den katolske kirken|Frelsesarmeen|Den norske kirke # Forbundet er for mennesker med et humanistisk livssyn, og arrangerer blant annet konfirmasjon. # Det er ikke et kristent samfunn.
 2 # Hvem ble øverst i kirken i Norge etter reformasjonen? # Kongen # Paven ~ Det var før 1537.|Biskopen i Neiden|Stortinget ~ Stortinget fantes ikke før 1814. # Før hadde paven i Roma det siste ordet. Nå ble kirken en del av måten kongen styrte landet på. # Han bodde i København.
@@ -170,7 +170,7 @@ ortodoks kristen # en som hører til kirken som vokste fram i øst`,
 0 # pilegrimer går til graven til Olav i Nidaros
 0 # gudstjenesten er på latin # Etterpå kom det dansk i kirken # 2
 1 # kongen i København bestemmer over kirken
-1 # Hans Nielsen Hauge blir fengslet # Det skjedde i 1804
+1 # Hans Nielsen Hauge sitter i fengsel # Han ble fengslet flere ganger, og det lengste oppholdet begynte i 1804
 1 # alle unge må konfirmeres # Fra 1736
 1 # religiøse møter er forbudt uten at presten vet det # Fra 1741 til 1842 # 2
 2 # den første moskeen åpner i Oslo
@@ -210,5 +210,133 @@ Ortodokst kapell # Neiden # Selja|Oslo|Utstein
 Hus for lekfolk # bedehus # synagoge|moské|domkirke
 Gammel jernbanestasjon # synagoge # kloster|bedehus|kapell
 Stiftet i 1956 # Human-Etisk # Frelsesarmeen|Pinsevennene|Statskirken`
+});
+
+/* ============================== SAMER OG NASJONALE MINORITETER: TROENS HISTORIE ============================== */
+Object.assign(FIG, {
+  tromme: () => F.tidslinje([[1691, "Trommen blir tatt"], [1692, "Rettssak i Vadsø"], [1979, "Lånt ut til Karasjok"], [2022, "Samene eier den igjen"]]),
+  forbud2: () => F.tabell([["Folk", "Hva myndighetene gjorde"], ["Samer", "tok trommene, straffet gammel religion og stoppet samisk språk"], ["Kvener og skogfinner", "ville ha bare norsk i skolen og kirken"], ["Jøder", "stengte landet for dem til 1851"], ["Romanifolket/taterne", "tok barn fra foreldrene"], ["Rom", "nektet dem å reise hjem i 1934"]]),
+  hjertesprak: () => F.kilde("Når presten talte norsk, hørte vi på. Når bestefar ba på kvensk, forsto vi. Mor sa at Gud kan alle språk, men at hjertet bare kan ett.", { slag: "intervju", hvem: "tenkt eldre kvinne fra Nord-Troms", tenkt: true }),
+  erkjenn: () => F.kilde("Kirkemøtet erkjenner at myndighetenes fornorskingspolitikk og Den norske kirkes rolle i denne sammenheng har medført overgrep mot det samiske folk.", { slag: "Vedtak", tittel: "Kirkemøtet i Den norske kirke", naar: "1997" }),
+  poulsen: () => F.kilde("Han forklarte figurene på trommen, én etter én. Trommen ble tatt fra ham og sendt til kongen i København. Dagen etter forhøret ble han drept av en annen fange før dommen falt.", { slag: "Om saken", tittel: "Anders Poulsen, noaidi", hvem: "gjenfortalt etter protokollen fra tinget i Vadsø", naar: "februar 1692" }),
+  dobbelt: () => F.kilde("Om dagen gikk de i kirken. Om kvelden la bestemor likevel litt mat ved ildstedet, til Sáráhkká. Hun sa det ikke til presten.", { slag: "Fortelling", hvem: "tenkt, men bygger på det misjonærer skrev på 1700-tallet", tenkt: true }),
+  biibbal: () => F.tabell([["År", "Kristne tekster på samisk"], ["1700-tallet", "en liten bok om troen, katekismen"], ["1840", "Det nye testamentet på nordsamisk"], ["1895", "hele Bibelen på nordsamisk"], ["2019", "en helt ny nordsamisk bibel, Biibbal"]])
+});
+sjuende({
+  id: "kr7-fornorsking", navn: "Samer og minoriteter: troens historie", ikon: "🪘", om: "Hva skjedde med troen og språket når staten ville at alle skulle bli like?",
+  forklar: () => [
+    { t: "Historien om tro i Norge er ikke lik for alle. **Samene** er urfolk, og de levde her før Norge ble en stat. **Kvener/norskfinner, skogfinner, jøder, romanifolket/tatere** og **rom** er *nasjonale minoriteter*. Alle har møtt en stat som mente at folk burde tro, snakke og leve på én måte.", f: FIG.forbud2() },
+    { t: "I den gamle **samiske religionen** var naturen full av liv og krefter. Sola het *Beaivi*, og gudinnen *Sáráhkká* passet på hjemmet og de fødende. *Noaidien* var en som kunne søke råd hos maktene, ofte med en tromme. Trykk på trommen, og les om figurene.", f: F.bilde("runebomme", { utforsk: true }) },
+    { t: "Trommen til **Anders Poulsen** forteller hele historien i kortform. Den ble tatt fra ham i 1691, og han ble stilt for retten i Vadsø for trolldom. Trommen havnet i København. Først i 2022 fikk samene i Karasjok den tilbake som sin egen.", f: FIG.tromme() },
+    { t: "Fra 1716 ledet **Thomas von Westen** en stor misjon blant samene. Misjonærene bygde skoler og skrev ned mye om den gamle troen, men de ville også få slutt på den, og mange trommer ble ødelagt. Her kan vi se to sider på en gang: von Westen mente at samer burde få lære på *samisk*. Senere, fra midten av 1800-tallet, ville staten ha bare *norsk*.", f: FIG.biibbal() },
+    { t: "På 1840-tallet begynte presten **Lars Levi Læstadius** en vekkelse i nord. Han hadde samiske røtter og talte på samisk og finsk. Mange samer og kvener ble *læstadianere*. Forsamlingen ble et sted der språket fikk leve, også da det var forbudt på skolen. Slik kunne kristendommen både ta fra folk noe og gi dem et sted å høre til.", f: FIG.hjertesprak() },
+    { t: "**Jødene** fikk komme til Norge fra 1851. Under andre verdenskrig ble 773 jøder sendt fra Norge til nazistenes leirer. Bare 38 av dem overlevde. Norsk politi var med på arrestasjonene. **Romanifolket/taterne** var for det meste kristne, og likevel drev en kristen organisasjon hjem og kolonier der barna ble tatt fra foreldrene. Dette var urett, og det er viktig å kunne det.", f: F.bilde("synagoge", { navn: ["menora", "tora", "lys"] }) },
+    { t: "**Hva skjer i dag?** Staten og Den norske kirke har erkjent uretten. I 2024 ba Stortinget om unnskyldning for fornorskingen av samer, kvener og skogfinner. Du kan høre samisk og kvensk i kirker, og hellige steder er vernet. **Vanlig feil:** å tro at alle samer har samme religion. Noen er læstadianere, noen er med i Den norske kirke, noen er ortodokse, noen vil ta vare på den gamle troen, og mange er ikke religiøse.", f: F.bilde("sieidi", { navn: ["stein", "offer", "vern"] }) }
+  ],
+  DEL: [{ g: "123", b: "runebomme", k: "skinn sol rein hammer viser ramme", t: { skinn: "Her er figurene malt.", hammer: "Denne slår man med. Den er laget av horn.", viser: "Den flytter seg over figurene når man slår.", ramme: "Den er av tre og holder skinnet stramt.", sol: "Beaivi, som gir lys og varme.", rein: "Dyret som ga mat, klær og hjelp på reiser." } }, { g: "1234", b: "sieidi", k: "stein offer vann vern", t: { stein: "Selve det hellige stedet, som skiller seg ut i landskapet.", offer: "Horn, fett eller mynter til takk for jakt og fiske.", vann: "Mange hellige steder ligger ved dette.", vern: "Man skal ikke flytte eller ta med seg noe herfra." } }],
+  H: [[1692, "Rettssaken mot Anders Poulsen", "Noaidien Anders Poulsen blir stilt for retten i Vadsø, og trommen blir tatt"], [1716, "Samemisjonen", "Thomas von Westen begynner misjonen blant samene"], [1851, "Jøder får komme til Norge", "Forbudet mot jøder i Grunnloven blir fjernet"], [1895, "Bibelen på nordsamisk", "Hele Bibelen kommer for første gang på nordsamisk"], [1942, "Jøder blir sendt til leirer", "Jøder i Norge blir arrestert og sendt til nazistenes leirer"], [1997, "Kirken erkjenner uretten", "Kirkemøtet erkjenner at kirken var med på fornorskingen"], [2024, "Stortinget ber om unnskyldning", "Stortinget ber om unnskyldning for fornorskingen"]],
+  B: `noaidi # religiøs ekspert i den gamle samiske religionen
+runebomme # samisk tromme med figurer på skinnet
+sieidi # hellig samisk sted, ofte en spesiell stein
+Beaivi # sola i samisk religion
+Sáráhkká # samisk gudinne som passer på hjemmet og de fødende
+fornorsking # press for at folk skulle bli norske i språk og levemåte
+urfolk # folk som levde i et område før staten ble til
+nasjonal minoritet # gruppe som har vært lenge i landet og har egen kultur
+læstadianisme # kristen vekkelse i nord som begynte på 1840-tallet
+misjonær # en som vil få andre til å ta imot troen
+forsoning # å prøve å bli venner igjen etter urett
+erkjenne # å innse og si høyt at noe er sant
+synkretisme # blanding av skikker fra flere religioner
+holocaust # nazistenes mord på seks millioner jøder`,
+  Q: `1 # Hva brukte noaidien trommen til? # Å søke råd hos maktene # Å varsle at reinen var på vei|Å spille i bryllup og bursdager|Å skremme bort bjørn og ulv # Viseren flyttet seg over figurene, og noaidien tolket hva det betydde. # Det handlet om å få vite noe. #  b:runebomme
+1 # Hva heter en hellig stein eller et hellig sted i samisk tradisjon? # Sieidi # Noaidi ~ Noaidien er en person.|Beaivi ~ Beaivi er sola.|Gákti ~ Gákti er kofta. # Folk la gaver der for å takke eller be om hjelp. # Ordet begynner på samme bokstav som «stein». # b:sieidi
+1 # Hvem er **urfolk** i Norge? # Samene # Kvenene ~ Kvenene er en nasjonal minoritet.|Jødene ~ Jødene er en nasjonal minoritet.|Skogfinnene ~ Skogfinnene er en nasjonal minoritet. # Samene levde i nord og øst før grensene ble trukket. # De har et eget ting i Karasjok.
+1 # Hva het presten som startede en stor vekkelse i nord på 1840-tallet? # Læstadius # Luther ~ Luther levde 300 år tidligere, i Tyskland.|Hauge ~ Hauge talte mest lenger sør, og han var ikke prest.|Wergeland ~ Wergeland var dikter og prest på Østlandet. # Læstadius talte på samisk og finsk. Vekkelsen har navn etter ham. # De som fulgte ham, kalles læstadianere.
+1 # Hva var **fornorsking**? # Folk ble presset til å bli norske # Norske bøker ble gitt til bibliotekene|Turister lærte å snakke norsk|Nordmenn flyttet til andre land # Det gjaldt språket, men også navn, klær og tro. # Ordet «norsk» er gjemt i det.
+12 # Hva slags religion har de fleste kvener hørt til siden 1800-tallet? # Kristendom # Islam|Buddhisme|Hinduisme # Mange var læstadianere og ba på sitt eget språk. # Hva var vekkelsen til Læstadius?
+2 # Hva skjedde til slutt med trommen til Anders Poulsen? # Den kom tilbake til samene # Den ble brent på torget i Vadsø|Den ble solgt på auksjon i Paris|Den ligger på bunnen av havet # Etter tre hundre år i danske samlinger er den nå på det samiske museet i Karasjok. # Se på slutten av tidslinjen. # tromme
+2 # Hvem var **Sáráhkká**? # En gudinne som passet på hjemmet # En prest som talte mot fornorsking|En dronning som bodde i Karasjok|En lærer på en internatskole # Mange kvinner ba til henne når de skulle føde. Navnet brukes fortsatt i Sápmi. # Hun hører til den gamle samiske troen.
+2 # Hvorfor ble læstadianske møter viktige for **språket**? # Folk fikk høre og bruke sitt eget språk der # Alle måtte snakke engelsk på møtene|Språkene ble forbudt på møtene|Man lærte å skrive med runer der # På skolen var det bare norsk. I forsamlingen kunne man be og synge på samisk, kvensk eller finsk. # Hvilke språk talte Læstadius? # hjertesprak
+2 # Når kom hele Bibelen på nordsamisk for første gang? # 1895 # 1537|1716|2019 ~ I 2019 kom den nye oversettelsen. # Da kunne samer lese alle tekstene på sitt eget språk. En ny oversettelse kom i 2019. # Finn raden der det står «hele Bibelen». # biibbal
+2 # Hva skjedde med mange jøder i Norge i 1942? # De ble arrestert og sendt til nazistenes leirer # De fikk komme til Norge for aller første gang|De ble bedt om å bygge en ny synagoge|De fikk egne skoler av norsk politi # 773 ble sendt bort i krigsårene, og bare 38 overlevde. Omtrent like mange eller flere rakk å flykte til Sverige. # Det var under andre verdenskrig.
+2 # Hva betyr **forsoning**? # Å prøve å reparere et forhold etter urett # Å late som at ingenting har skjedd|Å bestemme hvem som var sterkest|Å flytte langt bort fra hverandre # Først må sannheten fram. Så kan man be om unnskyldning og gjøre noe annerledes. # Hva må skje etter en alvorlig krangel?
+3 # Retten i Vadsø kalte det **trolldom**. Hva ville Anders Poulsen selv trolig ha kalt det? # En del av religionen hans # En morsom lek for barn|En måte å tjene penger på|En forbrytelse mot kongen # Han forklarte figurene som guder og hjelpere. Hvem som får sette navn på noe, har mye å si. # Hvem så det utenfra, og hvem så det innenfra? # poulsen
+3 # Hvorfor er det noe rart ved at vi vet så mye om samisk religion fra **misjonærene**? # De skrev ned det de selv ville få slutt på # De hadde aldri vært i Sápmi eller møtt samer|De kunne verken lese eller skrive|De var selv noaidier og brukte trommer # Tekstene deres er viktige kilder, men vi må huske at de så på religionen som feil. # Hva var målet deres?
+3 # Bestemor la fram mat til Sáráhkká, selv om familien gikk i kirken. Hvilket fagord passer? # Synkretisme # Ateisme ~ Det er å ikke tro på noen gud.|Reformasjon ~ Det var da kirken ble luthersk.|Religionsfrihet ~ Den hadde de nettopp ikke. # Gammelt og nytt levde side om side. Hun holdt det skjult fordi det var forbudt. # Finn ordet for å blande skikker fra flere religioner. # dobbelt
+3 # Hva var **likt** for samer og kvener i skolen fra slutten av 1800-tallet? # De skulle lære på norsk, ikke på sitt eget språk # De slapp å gå på skole om vinteren hvert år|De fikk hver sin lærer som kunne språket deres|De måtte lære latin før de fikk begynne # Barna forsto ofte ikke læreren, og mange lærte å skjule hvem de var. # Hva handler ordet fornorsking om?
+3 # Hvorfor er det viktig å fortelle at **norsk politi** var med på å arrestere jødene i 1942? # Fordi det er sant, og fordi vi må ta ansvar for det # Fordi politiet vil bli kjent for noe spennende|Fordi alle politifolk i dag har skyld i det|Fordi det viser at krigen bare varte én dag # De som lever i dag, har ikke skylden. Men vi har ansvar for å huske det og for å passe på at det ikke skjer igjen. # Er skyld og ansvar det samme?
+3 # Hva ble gjort mot **romanifolket/taterne** av en kristen organisasjon? # Barn ble tatt fra foreldrene # De fikk egne kirker i alle byer|De ble sendt til Neiden for å bli munker|De ble lært opp til å bli biskoper # Organisasjonen drev barnehjem og en arbeidskoloni for staten. Både staten og kirken har beklaget. # Se på tabellen. # forbud2
+4 # Thomas von Westen ville få slutt på samisk religion, men mente at samer burde få lære på samisk. Hva viser det? # At en person i historien kan ha flere sider # At han egentlig var noaidi i hemmelighet|At han ikke visste hva han holdt på med|At samisk språk ble oppfunnet av misjonærer # Vi forstår fortiden best når vi ser hele bildet, også det som ikke passer sammen. # Må en person være helt god eller helt ond?
+4 # Kirkemøtet brukte ordet **erkjenner** i 1997. Hvorfor er det et sterkt ord? # Det betyr å si høyt at uretten skjedde, og at man var med på den # Det betyr å glemme uretten og se framover|Det betyr å si at andre har all skylden|Det betyr å love å gi alle samer et hus # En unnskyldning uten erkjennelse er tom. Man må først si hva man beklager. # Hvem blir nevnt i vedtaket? # erkjenn
+4 # Hvorfor ville staten at kvener i nord skulle slutte å snakke kvensk og finsk? # Staten var redd de var mer lojale mot Finland enn Norge # Staten syntes at språket var vanskelig å synge på|Staten ville at alle i Finnmark skulle flytte sørover|Staten trodde at språket gjorde folk syke om vinteren # Myndighetene var urolige for grensene i nord. Folk som bare levde livet sitt, ble sett på som en fare. # Hvilket land ligger like ved?
+4 # Et museum har en tromme som ble tatt med makt for 300 år siden. Hvilket argument er **best** for å gi den tilbake? # Den ble tatt fra folk som ikke ville gi den fra seg # Den tar altfor stor plass i museets kjeller|Den er så gammel at ingen kan se figurene|Den er verdt mindre enn en ny tromme # Når noe er tatt med makt, spør mange om museet egentlig har rett til å eie det. # Hvordan fikk museet den?
+4 # Hvordan kunne kristendommen både ta bort og bevare samisk kultur? # Misjonen ødela trommer, men læstadianske møter holdt språket levende # Misjonen bygde nye trommer, og læstadianerne gjemte dem i kirker|Kirken forbød skoler, men læstadianerne bygde egne universiteter|Kirken ga samene landet tilbake, og læstadianerne tok det igjen # Religion kan virke på mange måter i historien. Se etter både skade og styrke. # Tenk på trommene og på språket.
+4 # Hva er den beste grunnen til at **flere** folk er med i sannhetskommisjonens rapport fra 2023? # Fornorskingen rammet både samer, kvener og skogfinner # Alle som bor i Norge, ble utsatt for fornorsking|Rapporten handlet om religion i hele verden|Kommisjonen trengte flere sider for å bli ferdig # Rapporten ble bestilt av Stortinget, og folk kunne fortelle hva de hadde opplevd. # Hvem opplevde det samme på skolen?
+5 # En elev skriver: «Samene hadde overtro, og så ble de kristne.» Hva er det **viktigste** å rette? # «Overtro» er et nedsettende ord for en religion # Samene ble aldri kristne, for det er de ikke lov til|Samene hadde ingen tro før misjonærene kom|Setningen mangler bare et årstall til slutt # Kall det samisk religion. Ordet overtro forteller hva skribenten mener, ikke hva folk trodde. # Hvilket ord sier noe om skribenten?
+5 # Staten har bedt om unnskyldning. Hva kan være et **godt argument** for at det ikke er nok alene? # Språk og tradisjoner må få hjelp til å leve videre # En unnskyldning kan bare gis én gang i året|Ingen husker lenger hva som skjedde|Unnskyldninger er forbudt i Grunnloven # Ord er en begynnelse. Mange mener at det også må føre til handling, som opplæring i språkene. # Hva ble ødelagt, og hva kan rette det opp?
+5 # Hvilken kilde forteller **mest** om hvordan fornorskingen føltes? # En kvensk mann som forteller om skoletiden sin # Skoleregelen fra 1898, slik den sto på trykk|En liste over hvor mange elever skolen hadde|Et kart over veiene i Finnmark på den tiden # Regler viser hva staten ville. Minner viser hva det gjorde med mennesker. Historikere trenger begge deler. # Hva slags spørsmål er dette?
+5 # Hva har trommen fra 1691 og Bibelen på nordsamisk fra 1895 **til felles** som kilder? # Begge viser hva tro betydde for samer på sin tid # Begge er laget av kongen i København|Begge viser at samer alltid har vært lutherske|Begge er skrevet med de samme bokstavene # Den ene viser gammel samisk religion, den andre samisk kristendom. Samisk historie har plass til begge. # Hvem brukte tingene, og til hva?
+5 # Noen samer bruker trommen i dag, andre vil ikke ha noe med den å gjøre. Hvordan kan det **forklares**? # Samer har ulik tro, som andre folk # De som sier nei, er ikke ekte samer|De som sier ja, bor i et annet land|Trommen virker bare for noen få # For noen er trommen hellig, for andre er den kulturarv, og for noen kristne samer er den noe man la bak seg. # Pass på ordet «alle».`,
+  T: [{ sp: "Hvem forteller dette mest om?", kurver: ["Samer", "Kvener og skogfinner", "Jøder", "Romanifolket og rom"], hva: ["handler mest om samer", "handler mest om kvener og skogfinner", "handler mest om jøder", "handler mest om romanifolket og rom"], utvalg: 3, hint: "Se etter navn på steder, språk og tradisjoner.", ting: `0 # noaidien Anders Poulsen
+0 # hellige steder som kalles sieidi
+0 # gudinnen Sáráhkká
+0 # Sametinget i Karasjok
+0 # skoltesamene i Neiden # De ble ortodokse kristne # 2
+0 # Biibbal fra 2019 # Bibelen på nordsamisk # 2
+1 # språket som ble godkjent som eget språk i 2005 # Kvensk ble et eget språk i 2005 # 2
+1 # svedjebruk på Finnskogen
+1 # innvandring til Troms og Finnmark fra Finland og Tornedalen
+1 # folk som mistet det finske språket sitt i skolen
+2 # synagogene i Oslo og Trondheim
+2 # stengt ute av Grunnloven til 1851
+2 # skipet «Donau» i november 1942 # Skipet fraktet 529 jøder fra Oslo # 2
+2 # sabbat fra fredag kveld til lørdag kveld
+3 # nektet å reise hjem til Norge i 1934 # Det skjedde med norske rom # 2
+3 # språkene romani og romanes
+3 # familier som reiste rundt med håndverk og handel
+3 # arbeidskolonien Svanviken # Den var for romanifolket/taterne og lå på Nordmøre # 2` }, { fra: 2, vekt: 3, sp: "Er dette urett, motstand eller forsoning?", kurver: ["Urett", "Motstand", "Forsoning"], hva: ["er urett", "er motstand", "er forsoning"], hint: "Hvem gjør noe mot hvem? Og hva vil de oppnå?", ting: `0 # Barn blir straffet for å snakke samisk på skolen
+0 # Trommer blir tatt og brent
+0 # Barn blir tatt fra foreldrene fordi familien reiser rundt
+0 # En lov nekter jøder å komme til Norge
+1 # En familie gjemmer trommen sin i fjellet
+1 # Henrik Wergeland skriver dikt mot forbudet
+1 # Foreldre snakker kvensk hjemme selv om skolen sier nei
+1 # Samer møtes til landsmøte i Trondheim i 1917
+1 # Naboer hjelper jøder å flykte til Sverige
+2 # Stortinget ber om unnskyldning i 2024
+2 # Et museum gir tilbake en tromme
+2 # Kirkemøtet erkjenner at kirken var med på uretten
+2 # En kommisjon hører på historiene og skriver dem ned` }],
+  S: `1 # Samene har vært i landet lenger enn staten Norge har fantes. # Samene kom til Norge for første gang i 1974.
+1 # Noaidien var en religiøs ekspert. # Noaidien var en norsk soldat.
+2 # Læstadius talte på samisk og finsk. # Læstadius talte bare på latin.
+2 # Trommer ble tatt fra samer og sendt til museer. # Trommer ble gitt bort av kongen som premie.
+2 # Mange kvener ble læstadianere. # Alle kvener er muslimer.
+3 # Von Westen mente at samer burde få lære på samisk. # Von Westen ville at samer bare skulle lære latin.
+3 # Mange jøder flyktet til Sverige under krigen. # Ingen jøder bodde i Norge før krigen.
+3 # Samer har ulik religion og ulikt livssyn i dag. # Alle samer har den samme religionen i dag.
+4 # Kirken var med på fornorskingen og har erkjent det. # Kirken visste ikke om fornorskingen før i 2024.
+4 # Tekstene til misjonærene er både nyttige og farget av synet deres. # Tekstene til misjonærene er helt nøytrale.
+5 # Fornorskingen rammet språk, tro og selvfølelse. # Fornorskingen rammet bare klær og mat.
+5 # Å huske urett er ikke det samme som å gi folk i dag skylden. # Den som husker urett, må straffe alle som lever nå.`,
+  K: `23 # Følg trommen til Anders Poulsen. Hva skjedde først? # Trommen blir tatt fra ham|Han må forklare seg for retten|Trommen blir sendt til København|Museet i Karasjok får låne den|Samene får eie den igjen # Den startet og sluttet i Finnmark. # Trommen ble tatt i 1691, lånt ut til Karasjok i 1979 og overført for godt i 2022.
+45 # Hvordan kan et land gjøre opp for gammel urett? Sett i en god rekkefølge. # Lytte til dem som ble rammet|Skrive ned hva som skjedde|Erkjenne at det var galt|Be om unnskyldning|Hjelpe språk og kultur til å leve videre # Kan man be om unnskyldning uten å vite hva som skjedde? # Slik jobbet Norge: Kommisjonen lyttet fra 2018 og leverte rapporten i 2023. Stortinget beklaget i 2024.`,
+  L: `1 # En [noaidi|prest] brukte tromme for å få råd fra maktene. Et hellig sted heter [sieidi|kirke] på samisk.
+2 # Vekkelsen i nord har navn etter [Læstadius|Luther]. Han talte på [samisk og finsk|latin og gresk], og det holdt [språkene|klostrene] levende.
+3 # Grunnloven stengte [jødene|kvenene] ute til 1851. Under krigen ble [773|38] av dem sendt til nazistenes leirer.
+45 # I 1997 [erkjente|benektet] Kirkemøtet at kirken hadde vært med på [fornorskingen|reformasjonen]. I [2024|1964] ba Stortinget om unnskyldning.`,
+  RA: `Religiøs ekspert # noaidi # rabbiner|imam|munk
+Hellig samisk sted # sieidi # siida|duodji|joik
+Sola på samisk # Beaivi # Biibbal|Sápmi|Sieidi
+Vekkelse i nord # Læstadius # Hauge|Luther|Wergeland
+Urfolk i Norge # samer # jøder|rom|kvener
+Trommen havnet i # København # Roma|Neiden|Paris
+Stengt ute til 1851 # jøder # kvener|samer|tatere
+Unnskyldning # 2024 # 1814|1716|1942
+Bibel på nordsamisk # 1895 # 1537|1942|1692
+Finnskogen # skogfinner # rom|jøder|samer
+Blandet religion # synkretisme # ateisme|dissenter|dogme
+Presset til norsk # fornorsking # forsoning|misjon|vekkelse`
 });
 }

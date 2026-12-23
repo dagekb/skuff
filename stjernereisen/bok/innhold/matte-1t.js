@@ -12,7 +12,8 @@ const graf = (o, ekstra) => {
   fs.filter(g => g.stiplet).forEach(g => { let p = "", inne = false; for (let i = 0; i <= 200; i++) { const x = (g.fra ?? a) + ((g.til ?? b) - (g.fra ?? a)) * i / 200, y = g.f(x), ok = isFinite(y) && y >= c && y <= d; if (ok) p += (inne ? "L" : "M") + n1(M.X(x)) + " " + n1(M.Y(y)); inne = ok; } s += `<path d="${p}" fill="none" stroke="${FARGE[g.farge]}" stroke-width="2.6" stroke-dasharray="7 6" stroke-linecap="round"/>`; });
   fs.forEach(g => {
     if (!g.navn) return; const v = g.navnX ?? a + (b - a) * .8, e = (b - a) / 1e4, k = (g.f(v + e) - g.f(v - e)) / 2 / e * py / px, l = Math.hypot(1, k), z = g.ved || 1, nx = -k / l * z, ny = 1 / l * z;
-    s += tx(M.X(v) + nx * 11 + (g.dx || 0), M.Y(g.f(v)) - ny * 11 + 5.5 * (1 - ny) + (g.dy || 0), g.navn, { s: 15.5, f: g.farge, a: nx > .4 ? "start" : nx < -.4 ? "end" : "middle" });
+const a2 = Math.abs(nx) * g.navn.length * 4.1 + Math.abs(ny) * 7 + 7; // hele navnet skal ligge på samme side av kurven
+    s += tx(M.X(v) + nx * a2 + (g.dx || 0), M.Y(g.f(v)) - ny * a2 + 5.5 + (g.dy || 0), g.navn, { s: 15.5, f: g.farge });
   });
   return inni(F.graf({ ...o, f: fs.filter(g => !g.stiplet).map(g => ({ ...g, navn: "", anim: false })) }).replace(/max-width:[\d.]+px/, `max-width:${o.maks || (o.b || 360) * 1.15}px`), s + (ekstra ? ekstra(M) : ""));
 };
@@ -642,7 +643,9 @@ bok("matte-1t", { navn: "Matte 1T", under: "Teoretisk matematikk for VG1", fag: 
       D`### Å lese en graf i to retninger
       Grafen kan svare på to slags spørsmål. «Hva er $f(3)$?» betyr at vi kjenner $x$. Start på $x$-aksen, gå loddrett til grafen og så vannrett til $y$-aksen. Svaret er alltid ett tall. «Når er $f(x)=3$?» betyr at vi kjenner $y$. Start på $y$-aksen, gå vannrett og finn alle punktene der du treffer grafen. Da kan det bli flere svar, ett eller ingen.`,
       { f: graf({ x: [-1, 7], y: [-2, 8], h: 270, f: [{ f: x => .5 * x * x - 3 * x + 4, fra: -1, til: 7, navn: "f", navnX: 6.6, ved: 1 }], linje: [{ x1: 0, y1: 1.5, x2: 5, y2: 1.5, farge: "rod", stiplet: true }, { x1: 1, y1: 0, x2: 1, y2: 1.5, farge: "rod", stiplet: true }, { x1: 5, y1: 0, x2: 5, y2: 1.5, farge: "rod", stiplet: true }], punkt: [{ x: 1, y: 1.5, farge: "rod" }, { x: 5, y: 1.5, farge: "rod" }] }), t: D`$f(5)=1,5$: ett svar. Men $f(x)=1,5$ har to løsninger, $x=1$ og $x=5$.` },
-      { f: (() => { const a = graf({ x: [-3, 4], y: [-3, 4], b: 210, h: 190, f: [{ f: x => .5 * x * x - 2 }], linje: [{ x1: 1.6, y1: -3, x2: 1.6, y2: 4, farge: "gronn", stiplet: true }], punkt: [{ x: 1.6, y: -.72, farge: "gronn" }] }); return a; })(), t: D`**Loddrettprøven:** Kan du trekke en loddrett linje som treffer kurven mer enn én gang, er kurven ikke grafen til en funksjon, for da har én $x$ flere $y$-verdier. Denne kurven består prøven. En sirkel gjør det ikke.` },
+      { rad: [
+        { f: graf({ x: [-3, 4], y: [-3, 4], b: 220, h: 200, f: [{ f: x => .5 * x * x - 2 }], linje: [{ x1: 1.6, y1: -3, x2: 1.6, y2: 4, farge: "gronn", stiplet: true }], punkt: [{ x: 1.6, y: -.72, farge: "gronn" }] }), t: "Grafen til en funksjon" },
+        { f: graf({ x: [-3, 4], y: [-3, 4], b: 220, h: 200, f: [{ f: x => Math.sqrt(x + 2), fra: -2, farge: "oransje" }, { f: x => -Math.sqrt(x + 2), fra: -2, farge: "oransje" }], linje: [{ x1: 1.6, y1: -3, x2: 1.6, y2: 4, farge: "rod", stiplet: true }], punkt: [{ x: 1.6, y: Math.sqrt(3.6), farge: "rod" }, { x: 1.6, y: -Math.sqrt(3.6), farge: "rod" }] }), t: "Ikke grafen til en funksjon" }], t: "**Loddrettprøven:** Kan du trekke en loddrett linje som treffer kurven mer enn én gang, har én $x$ flere $y$-verdier. Da er kurven ikke grafen til en funksjon." },
       D`### Hvilke tall er lov?
       Alle $x$-verdiene som er tillatt, kaller vi **definisjonsmengden**, $D_f$. Det er to grunner til at noen tall ikke er med.
 
@@ -763,7 +766,7 @@ bok("matte-1t", { navn: "Matte 1T", under: "Teoretisk matematikk for VG1", fag: 
       D`Når du tegner en rett linje for hånd, holder det med to punkter, men ta alltid et tredje som kontroll. Ligger ikke alle tre på linje, har du regnet feil et sted. Sett navn på aksene med enhet, og velg en skala der grafen fyller mesteparten av arket. En graf uten navn på aksene kan ikke leses av andre, og på eksamen trekker det ned.`,
       D`Spør deg også om det er meningsfullt å tegne en sammenhengende linje. Prisen på $x$ konsertbilletter er bare definert for hele tall, så egentlig er grafen en rekke prikker. Vi tegner ofte linja likevel fordi det er enklere å lese, men et svar som «12,7 billetter» må rundes av med omtanke. Har du råd til 12,7 billetter, får du 12. Trenger du 12,7 busser, må du bestille 13.
 
-      Når du har funnet et funksjonsuttrykk, bør du alltid teste det på et tall du kjenner fra før. Sett inn startverdien, eller et av punktene i oppgaven. Det tar ti sekunder, og det avslører både fortegnsfeil og ombyttede tall. Gjør det også når du har brukt et digitalt verktøy, for verktøyet vet ikke hva tallene skulle bety.`
+      Når du har funnet et funksjonsuttrykk, bør du alltid teste det på et tall du kjenner fra før. Sett inn startverdien, eller et av punktene i oppgaven. Det tar ti sekunder, og det avslører både fortegnsfeil og ombyttede tall. Gjør det også når du har brukt et digitalt verktøy, for verktøyet vet ikke hva tallene skulle bety. Det er det bare du som vet, og derfor er den siste kontrollen alltid din.`
     ], oppg: [
       { grad: 1, sp: UTEN + D`La $f(x)=3x^2-x$. Regn ut $f(2)$ og $f(-1)$.`, svar: D`$f(2)=10$ og $f(-1)=4$` },
       { grad: 1, sp: UTEN + D`Hva er stigningstallet og konstantleddet til $y=\frac{5-2x}{4}$?`, svar: D`$y=-\frac{1}{2}x+\frac{5}{4}$, så $a=-\frac{1}{2}$ og $b=\frac{5}{4}$.` },

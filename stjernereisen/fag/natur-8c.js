@@ -444,7 +444,7 @@ seaŋáš # løs, kornete snø nederst mot bakken
 muohta # snø`).map(([s, f]) => ({ s, f }));
 const snoQ = (r, n) => { const x = r.av(SNO), a = r.trekk(SNO.filter(y => y !== x), 3); if (r.sjanse(.35)) { const l = r.trekk(SNO, 4); return { type: "par", sp: "Hva betyr de nordsamiske ordene?", par: l.map(y => [y.s, y.f]), losning: l.map(y => `**${y.s}:** ${pkt(y.f)}`).join("\n") }; } return r.sjanse(.5) ? { type: "valg", sp: `Hva betyr det nordsamiske ordet **${x.s}**?`, svar: x.f, feil: a.map(y => y.f), losning: `**${x.s}** betyr: ${pkt(x.f)} Ett kort ord sier det vi må bruke en hel setning på norsk til å forklare.`, hint: "Muohta er det vanlige ordet for snø. De andre forteller noe mer." } : { type: "valg", sp: `Hvilket nordsamisk ord betyr «${x.f}»?`, svar: x.s, feil: a.map(y => y.s), losning: `**${x.s}** er riktig.`, hint: "Husk forklaringen: Cuoŋu bærer deg, čearga er laget av vind." }; };
 /* Bæreevne på beite med enkle tall */
-const beiteQ = (r, n) => { const v = r.hel(1, 3); if (v === 1) { const d = r.av([2, 3, 4]), f = r.hel(2, 9) * 100, dag = r.av([10, 20, 30]); return { type: "tall", sp: `En rein spiser omtrent **${d} kg** tørr lav om dagen om vinteren. Hvor mange **tonn** trenger en flokk på **${f} rein** i **${dag} dager**?`, svar: runde(d * f * dag / 1000, 1), enhet: "tonn", losning: `${d} · ${f} · ${dag} = ${tall(d * f * dag)} kg = **${tall(d * f * dag / 1000)} tonn**`, hint: "Regn ut for én dag først. 1000 kg er 1 tonn." }; } if (v === 2) { const a = r.av([25, 30]), dekke = r.hel(2, 4) * 10; return { type: "tall", sp: `Lav vokser sakte. Et nedslitt lavbeite trenger omtrent **${a} år** på å ta seg opp igjen. Hvor mange år har det igjen hvis **${dekke} %** av tiden er gått?`, svar: runde(a * (100 - dekke) / 100, 1), enhet: "år", losning: `${100 - dekke} % av ${a} år er ${tall((100 - dekke) / 100)} · ${a} = **${tall(runde(a * (100 - dekke) / 100, 1))} år**. Derfor er det viktig å flytte flokken før beitet er slitt ned.`, hint: "Hvor mange prosent er igjen?" }; } const tot = r.hel(3, 9) * 100, pr = r.av([5, 10, 20, 25]); return { type: "tall", sp: `En siida har **${tot} rein**. **${pr} %** av dem er okser. Hvor mange okser er det?`, svar: tot * pr / 100, losning: `${pr} % av ${tot} = ${tot} : 100 · ${pr} = **${tot * pr / 100}** okser.`, hint: "Finn 1 % først ved å dele på 100." }; };
+const beiteQ = (r, n) => { const v = r.hel(1, 3); if (v === 1) { const d = r.av([2, 2.5, 3]), f = r.hel(2, 9) * 100, dag = r.av([10, 20, 30]); return { type: "tall", sp: `Regn med at en rein spiser omtrent **${tall(d)} kg** tørr lav om dagen om vinteren. Hvor mange **tonn** trenger en flokk på **${f} rein** i **${dag} dager**?`, svar: runde(d * f * dag / 1000, 1), enhet: "tonn", losning: `${tall(d)} · ${f} · ${dag} = ${tall(d * f * dag)} kg = **${tall(d * f * dag / 1000)} tonn**`, hint: "Regn ut for én dag først. 1000 kg er 1 tonn." }; } if (v === 2) { const a = r.av([20, 25]), dekke = r.hel(2, 4) * 10; return { type: "tall", sp: `Lav vokser sakte. Et hardt nedslitt lavbeite kan trenge **${a} år** på å ta seg opp igjen. Hvor mange år har det igjen hvis **${dekke} %** av tiden er gått?`, svar: runde(a * (100 - dekke) / 100, 1), enhet: "år", losning: `${100 - dekke} % av ${a} år er ${tall((100 - dekke) / 100)} · ${a} = **${tall(runde(a * (100 - dekke) / 100, 1))} år**. Derfor er det viktig å flytte flokken før beitet er slitt ned.`, hint: "Hvor mange prosent er igjen?" }; } const tot = r.hel(3, 9) * 100, pr = r.av([5, 10, 20, 25]); return { type: "tall", sp: `En siida har **${tot} rein**. **${pr} %** av dem er okser. Hvor mange okser er det?`, svar: tot * pr / 100, losning: `${pr} % av ${tot} = ${tot} : 100 · ${pr} = **${tot * pr / 100}** okser.`, hint: "Finn 1 % først ved å dele på 100." }; };
 lag({
   id: "nf8-samisk", kap: "Økosystemet", navn: "Samisk kunnskap om naturen", ikon: "🦌", om: "Åtte årstider, snøens språk og naturen som skal vare.",
   forklar: () => [
@@ -510,6 +510,267 @@ cuoŋu # skare som bærer # løs snø|regn|slush
 Antall årstider # åtte # fire|seks|tolv
 Vintermat for rein # lav # gress|bær|sopp
 Samarbeid om flokken # siida # meahcci|geassi|muohta`
+});
+
+/* ============================== ENERGI ============================== */
+/* Energikjeder: [ting, energien, navnet] */
+const EKJ = [
+  { n: 1, sp: "en sykkeltur etter frokost", l: [["sol", "strålingsenergi"], ["plante", "kjemisk energi"], ["mat", "kjemisk energi"], ["syklist", "bevegelsesenergi"]] },
+  { n: 1, sp: "en lampe med batteri", l: [["batteri", "kjemisk energi"], ["lampe", "strålingsenergi"]], mid: "elektrisk energi" },
+  { n: 2, sp: "strøm fra et vannkraftverk", l: [["sol", "strålingsenergi"], ["vann", "stillingsenergi"], ["turbin", "bevegelsesenergi"], ["generator", "elektrisk energi"]] },
+  { n: 2, sp: "en ball som slippes", l: [["ball", "stillingsenergi", "høyt oppe"], ["ball", "bevegelsesenergi", "på vei ned"]] },
+  { n: 3, sp: "strøm fra en vindmølle", l: [["sol", "strålingsenergi"], ["vind", "bevegelsesenergi"], ["generator", "elektrisk energi"], ["ovn", "termisk energi"]] },
+  { n: 3, sp: "en bil som kjører på bensin", l: [["bensin", "kjemisk energi"], ["motor", "termisk energi"], ["bil", "bevegelsesenergi"]] }];
+const EFORM = ["strålingsenergi", "kjemisk energi", "elektrisk energi", "bevegelsesenergi", "stillingsenergi", "termisk energi", "elastisk energi", "kjerneenergi"];
+const ekjQ = (r, n) => {
+  const x = r.av(EKJ.filter(k => k.n <= Math.max(1, n) && k.l.length > (n > 3 ? 2 : 1))), i = r.hel(0, x.l.length - 1), rett = x.l[i][1];
+  return { type: "valg", sp: `Energikjeden viser **${x.sp}**. Hvilken energiform skal stå ved spørsmålstegnet?`, fig: F.energikjede(x.l.map((l, j) => j === i ? [l[0], "?", l[2]] : l)), svar: rett, feil: r.trekk(EFORM.filter(f => f !== rett), 3), losning: [{ t: `Det er **${rett}**. Energien skifter form, men den samlede mengden er den samme.`, f: F.energikjede(x.l) }], hint: "Hva er det i tingen som kan gjøre et arbeid: fart, høyde, varme, lys eller stoffer som kan reagere?" };
+};
+/* Virkningsgrad og regnskap */
+const APP = R(`en bensinbil # bensinen # bevegelse # 20 # 30 # bil
+en elbil # batteriet # bevegelse # 70 # 85 # bil
+en LED-pære # strømmen # lys # 30 # 45 # lampe
+en gammel glødepære # strømmen # lys # 5 # 5 # lampe
+en vannkoker # strømmen # varmt vann # 80 # 90 # ovn
+et vannkraftverk # vannet # elektrisk energi # 85 # 95 # generator
+en solcelle # sollyset # elektrisk energi # 18 # 24 # solcelle`).map(([ting, inn, ut, a, b, ik]) => ({ ting, inn, ut, a: +a, b: +b, ik }));
+const virkQ = (r, n) => {
+  const x = r.av(APP), v = n < 3 ? r.hel(1, 2) : r.hel(1, 4), p = r.hel(Math.ceil(x.a / 5), Math.floor(x.b / 5)) * 5 || x.a, W = r.av([100, 200, 400, 500, 1000, 2000]), nyt = W * p / 100, sf = x.ut === "varmt vann" ? "tap" : "varme";
+  const sank = () => F.sankey({ inn: [x.inn.replace(/(en|et)$/, "") || x.inn, 100], ut: [[x.ut === "elektrisk energi" ? "strøm" : x.ut, p, true], [sf === "tap" ? "varmetap" : "varme", 100 - p]] });
+  if (v === 1) return { type: "tall", sp: `${stor1(x.ting)} får **${tall(W)} J** energi. **${tall(nyt)} J** blir til ${x.ut}. Hvor mange joule blir til noe annet?`, svar: W - nyt, enhet: "J", losning: `Energi blir ikke borte: ${tall(W)} J − ${tall(nyt)} J = **${tall(W - nyt)} J**. Det meste av dette blir til varme i omgivelsene.`, hint: "Summen av alt som kommer ut, er lik det som gikk inn." };
+  if (v === 2) return { type: "tall", sp: `Figuren viser hvor energien i ${x.ting} går. Hvor mange prosent går **ikke** til ${x.ut}?`, fig: F.sankey({ inn: ["energi inn", 100], ut: [[x.ut === "elektrisk energi" ? "strøm" : x.ut, p, true], ["resten", 0 + (100 - p)]] }).replace(new RegExp(`${100 - p}\\s?%`), "? %"), svar: 100 - p, enhet: "%", losning: `100 % − ${p} % = **${100 - p} %**. Til sammen må det alltid bli 100 %.`, hint: "Alt som kommer ut, er 100 % til sammen." };
+  if (v === 3) return { type: "tall", sp: `${stor1(x.ting)} får **${tall(W)} J** og gir **${tall(nyt)} J** ${x.ut}. Hva er **virkningsgraden**? Svar i prosent.`, svar: p, enhet: "%", losning: `Virkningsgrad = nyttig energi : energi inn\n= ${tall(nyt)} : ${tall(W)} = ${tall(p / 100)} = **${p} %**`, hint: "Del det nyttige på det som gikk inn, og gang med 100." };
+  return { type: "tall", sp: `${stor1(x.ting)} har en virkningsgrad på **${p} %** og får **${tall(W)} J**. Hvor mye blir til ${x.ut}?`, svar: nyt, enhet: "J", losning: `${p} % av ${tall(W)} J = ${tall(p / 100)} · ${tall(W)} = **${tall(nyt)} J**. Resten, ${tall(W - nyt)} J, blir til varme.`, hint: "Finn 1 % først, eller gang med desimaltallet." };
+};
+/* Stillingsenergi: E = m · g · h med g ≈ 10 N/kg */
+const stillQ = (r, n) => {
+  if (r.sjanse(.4)) { const H = r.av([1.5, 2.5, 3, 3.5, 4]), m = r.av([40, 50, 60, 70, 80]), v0 = runde(Math.sqrt(2 * 9.81 * H), 1); return { type: "sim", sp: `Skateren skal få en toppfart på mellom **${tall(runde(v0 - .25, 1))} og ${tall(runde(v0 + .25, 1))} m/s**. Still inn starthøyden.`, sim: "energiskate", start: { H: H > 2.5 ? 1 : 4, m, f: "nei" }, vis: ["H", "m"], maal: { toppfart: [runde(v0 - .25, 1), runde(v0 + .25, 1)] }, riktige: { H }, losning: `Med ${tall(H)} m høyde blir toppfarten omtrent ${tall(v0)} m/s. Massen betyr ingenting for farten! En tyngre skater har mer energi, men trenger også mer energi for å få samme fart.`, hint: "Prøv begge gliderne. Hvilken av dem endrer toppfarten?" }; }
+  const m = r.av([2, 5, 10, 20, 40, 50, 60]), h = r.av([2, 3, 4, 5, 10]), E = m * 10 * h; if (r.sjanse(.5)) return { type: "tall", sp: `Stillingsenergi = masse · 10 · høyde\n\nHvor mye stillingsenergi får en ${m > 30 ? "person" : "kasse"} på **${m} kg** som løftes **${h} m** opp?`, svar: E, enhet: "J", losning: `${m} · 10 · ${h} = **${tall(E)} J**. Tallet 10 er en avrunding: Jorda drar i hvert kilogram med omtrent 10 newton.`, hint: "Sett tallene inn i regelen og gang." }; return { type: "tall", sp: `En ball med **${tall(E)} J** stillingsenergi slippes. Vi ser bort fra luftmotstand. Hvor mye **bevegelsesenergi** har den når **${tall(E / 4)} J** stillingsenergi er igjen?`, svar: E * 3 / 4, enhet: "J", losning: `Summen er hele tiden ${tall(E)} J. ${tall(E)} − ${tall(E / 4)} = **${tall(E * 3 / 4)} J** bevegelsesenergi.`, hint: "Stillingsenergi + bevegelsesenergi er det samme hele veien ned." };
+};
+Object.assign(FIG, {
+  ledglo: () => F.bilde("virkningsgrad"), vkv: () => F.bilde("vannkraftverk"), ekj1: () => F.energikjede([["bensin", "kjemisk energi"], ["motor", "termisk energi"], ["bil", "bevegelsesenergi"]], { tap: true }),
+  bilsankey: () => F.sankey({ inn: ["bensin", 100], ut: [["bevegelse", 25, true], ["varme", 75]], ting: "bil" }),
+  ballhopp: () => F.tabell([["Sprett nr.", "Høyde"], ["slippes fra", "100 cm"], ["1", "64 cm"], ["2", "41 cm"], ["3", "26 cm"]])
+});
+lag({
+  id: "nf8-energi", kap: "Energi og krefter", navn: "Energien er bevart", ikon: "⚡", om: "Energi skifter form, og noen former er mer nyttige enn andre.",
+  forklar: () => [
+    { t: "Du sykler opp en lang bakke og blir helt utslitt. Så ruller du ned uten å tråkke, raskere og raskere. Hvor kom farten fra? Fra frokosten din! Energien i maten ble til høyde, og høyden ble til fart. **Energi** er det som gjør at noe kan skje." },
+    { t: "Energi finnes i mange former. Trykk på dem, og finn minst tre som du har brukt i dag. Energi måles i **joule** (J). Det går med omtrent 1 joule for å løfte et lite eple én meter.", f: F.bilde("energiformer", { utforsk: true }) },
+    { t: "Energi kan ikke lages, og den kan ikke bli borte. Den går bare fra én form til en annen. Dette er **loven om energibevaring**. Vi viser det med en **energikjede**:", f: F.energikjede([["sol", "strålingsenergi"], ["plante", "kjemisk energi"], ["mat", "kjemisk energi"], ["syklist", "bevegelsesenergi"]], { tap: true }) },
+    { t: "Prøv skateren uten friksjon. Se på søylene. Når går stillingsenergien ned, og hva øker da? Slå så på friksjon. Hvor blir det av energien?", f: F.sim("energiskate", { H: 3, m: 50, f: "nei" }) },
+    { t: "Skateren stopper til slutt. Mange sier at energien er «brukt opp». Men den er blitt til **varme** i hjulene, banen og lufta. Der er den spredt så tynt utover at vi ikke kan bruke den til noe særlig.\n\nVi sier at energien har fått lavere **kvalitet**. Elektrisk energi har høy kvalitet, for den kan bli til nesten alt. Lunken luft har lav kvalitet." },
+    { t: "**Virkningsgraden** forteller hvor stor del av energien som blir til det vi vil ha:\n\nvirkningsgrad = nyttig energi : energi inn\n\nI en vanlig bensinbil går omtrent en firedel til bevegelse. Resten blir til varme.", f: FIG.bilsankey() },
+    { t: "Strøm må lages i samme øyeblikk som den brukes. Derfor er det viktig å kunne **lagre** energi. Et vannmagasin lagrer energien som stillingsenergi, et batteri som kjemisk energi. Trykk deg fra magasinet til huset, og nevn energiformen på hvert sted.", f: F.bilde("vannkraftverk", { utforsk: true }) },
+    { t: "Energi blir også **transportert**: som strøm i ledninger, som drivstoff i tankbiler og som varmt vann i rør til fjernvarme. Hver gang energien skifter form eller sted, blir litt til varme på veien.\n\n**Husk:** Mengden energi er alltid den samme, men kvaliteten synker. Energi blir aldri «brukt opp», den blir spredt." }
+  ],
+  V: { Q: 3, I: 2 }, X: [[1.8, 1, 5, ekjQ], [2, 1, 5, virkQ], [1.6, 3, 5, stillQ]],
+  S: [{ n: [1, 4], sp: "Hvilken energiform er viktigst her?", k: ["Kjemisk", "Bevegelse", "Stilling"], hint: "Er det stoffer som kan reagere, fart eller høyde?", t: `0 # en sjokolade
+0 # et ladet batteri
+0 # bensin på en tank
+0 # en vedkubbe
+0 # hvetekorn
+1 # en ball som triller
+1 # vinden
+1 # en løper i sprint
+1 # vannet i en foss, rett før det treffer bunnen
+1 # en turbin som snurrer
+2 # vannet bak en demning
+2 # en bok på øverste hylle
+2 # en skihopper som venter på toppen
+2 # et eple i toppen av treet
+2 # snøen på et bratt tak` }, { n: [2, 5], sp: "Har energien **høy** eller **lav** kvalitet?", k: ["Høy kvalitet", "Lav kvalitet"], antall: 5, hint: "Kan den lett gjøres om til mange andre former?", t: `0 # strømmen i en ledning
+0 # vannet i et høyt magasin
+0 # bensin på en kanne
+0 # energien i et ladet batteri
+0 # et kraftig sollys
+1 # lunken luft i et rom
+1 # varmen fra bremsene etter at bilen har stått en stund
+1 # varmen fra en pc som sprer seg i rommet
+1 # vannet i en badebalje med 25 grader` }],
+  B: `1 # energi # det som gjør at noe kan skje
+1 # joule # enheten vi måler energi i
+1 # stillingsenergi # energien noe har fordi det er høyt oppe
+1 # bevegelsesenergi # energien noe har fordi det er i fart
+2 # kjemisk energi # lagret i stoffer som mat, bensin og batterier
+2 # termisk energi # partiklene beveger seg tilfeldig, vi merker det som varme
+2 # energikjede # viser hvordan energien går fra én form til en annen
+3 # virkningsgrad # hvor stor del av energien som blir nyttig
+3 # energikvalitet # hvor lett energien kan brukes til noe annet
+3 # generator # gjør bevegelsesenergi om til elektrisk energi
+4 # energibevaring # mengden energi er alltid den samme
+4 # effekt # hvor mye energi som blir omdannet per sekund`,
+  K: `1 # Fra vannmagasin til lampe. # vannet i magasinet|vannet raser ned i røret|turbinen går rundt|generatoren lager strøm|lampa lyser # Stillingsenergi, bevegelsesenergi, elektrisk energi og stråling.
+2 # Følg energien fra sola til vannkraftverket. # Sola varmer havet|Vann fordamper og stiger|Det regner over fjellet|Vannet samles i et magasin|Vannet driver turbinen # All vannkraft er egentlig solenergi!
+3 # Sorter etter **energikvalitet**, høyest først. # elektrisk energi|varm damp på 500 °C|varmt vann på 80 °C|luft på 22 °C i et rom # Jo mer spredt og kald varmen er, jo mindre kan den brukes til.
+4 # En ball slippes og spretter. Sorter høydene fra **høyest** til **lavest**. # der ballen ble sluppet|toppen etter første sprett|toppen etter andre sprett|der ballen til slutt ligger # I hvert sprett blir noe av energien til varme i ballen og gulvet.`,
+  Y: `1 # Når en ball faller, går [stillingsenergi|kjemisk energi|lyd] over til [bevegelsesenergi|stillingsenergi|kjerneenergi]. # Summen er den samme på veien ned.
+2 # I et batteri er energien lagret som [kjemisk|elastisk|termisk] energi. I en spent bue er den lagret som [elastisk|kjemisk|elektrisk] energi. # Lagret energi kan brukes når vi trenger den.
+3 # En lampe får 10 J og gir 4 J lys. Virkningsgraden er [40 %|4 %|60 %], og [6|4|14] J blir til varme. # 4 : 10 = 0,40.
+4 # Når bilen bremser, blir [bevegelsesenergien|stillingsenergien|massen] til varme i bremsene. En elbil kan i stedet sende noe tilbake til [batteriet|veien|lufta]. # Motoren virker da som generator.`,
+  P: `1 # Energi kan gå fra én form til en annen. # Energi blir borte når noe stopper.
+1 # Et eple på en høy grein har energi selv om det henger i ro. # Bare ting som beveger seg, har energi.
+2 # En del av energien blir nesten alltid til varme. # En maskin kan gi ut mer energi enn den får inn.
+2 # Lufta i rommet får energien når kaffen blir kald. # Energien i kaffen forsvinner når den blir kald.
+3 # Å «spare energi» betyr å bruke mindre av energi med høy kvalitet. # Vi må spare energi fordi den blir brukt opp og borte.
+3 # Et batteri lagrer kjemisk energi. # Et batteri er fullt av strøm som renner ut.
+4 # En evighetsmaskin er umulig fordi noe alltid blir til varme. # Med gode nok hjul kan en maskin gå for alltid og samtidig drive en lampe.
+5 # En varmepumpe flytter varme og kan derfor gi mer varme enn strømmen den bruker. # En varmepumpe lager energi av ingenting.`,
+  I: [{ b: "energiformer", n: [1, 3], sp: "Hvilken energiform er dette?", d: `1 # str # strålingsenergien # er lys og varmestråling
+1 # bev # bevegelsesenergien # finnes i alt som er i fart
+1 # still # stillingsenergien # finnes i ting som er høyt oppe
+1 # kjem # den kjemiske energien # er lagret i mat, bensin og batterier
+2 # elast # den elastiske energien # finnes i noe som er spent
+2 # varm # den termiske energien # er partikler som beveger seg mye
+2 # kjer # kjerneenergien # er lagret i midten av atomene
+2 # elek # den elektriske energien # går i ledningene` }, { b: "vannkraftverk", n: [2, 5], d: `2 # magasin # magasinet # lagrer vannet som stillingsenergi
+2 # turbin # turbinen # blir satt i bevegelse av vannet
+2 # gen # generatoren # gjør bevegelse om til elektrisk energi
+2 # dam # demningen # holder vannet tilbake
+3 # ror # røret # er der vannet får stor fart og stort trykk
+3 # trafo # transformatoren # hever spenningen, så mindre går tapt i ledningene
+3 # nett # kraftnettet # transporterer den elektriske energien dit den trengs` }],
+  Q: `1 # Hvilken energiform har maten du spiser? # kjemisk energi # stillingsenergi|kjerneenergi|elastisk energi # Energien er lagret i bindingene mellom atomene og blir frigjort i celleåndingen. # Hva skjer med maten i cellene?
+1 # En gynge er på vei ned mot bunnen. Hvilken energiform **øker**? # bevegelsesenergi # stillingsenergi|kjemisk energi|strålingsenergi # Høyden blir mindre og farten større. # Går det fortere eller saktere?
+2 # Hvorfor blir hendene varme når du gnir dem mot hverandre? # Bevegelsesenergi blir til termisk energi # Kulden blir gnidd bort|Huden lager ny energi|Stillingsenergi blir til lyd # Friksjonen får partiklene i huden til å bevege seg mer. # Hva hadde hendene fra før, og hva fikk de?
+2 # Begge lampene gir like mye lys. Hvorfor er LED-pæra bedre? # Mindre av energien blir til varme # Den lager energi selv|Den er tyngre|Den lyser uten strøm # LED-pæra bruker 8 J hvert sekund, glødepæra 60 J. # Sammenlign hvor mye som går inn. # ledglo
+2 # Hva skjer med stillingsenergien til vannet på vei ned fra magasinet? # Den blir til bevegelsesenergi # Den blir til kjemisk energi|Den blir borte|Den øker # Vannet får stor fart og kan drive turbinen. # Hva endrer seg når vannet faller? # vkv
+3 # Hvor mye av energien i ballen er igjen etter **første** sprett? # 64 % # 36 %~Det er det som er blitt til varme.|100 %|41 % # Stillingsenergien følger høyden: 64 cm av 100 cm er 64 %. # Sammenlign høydene. # ballhopp
+3 # Hvorfor spretter ikke ballen like høyt som den ble sluppet fra? # Noe av energien ble til varme og lyd # Energien ble borte i gulvet|Ballen ble tyngre|Tyngdekraften ble sterkere # Ballen og gulvet blir litt varmere for hvert sprett. # Hvor kan energien ha tatt veien? # ballhopp
+3 # En bil i 60 km/t bremser til den står stille. Hvor er bevegelsesenergien nå? # i varme bremser, dekk og luft # i bensintanken|den finnes ikke lenger|i motoren som kjemisk energi # Kjenn på en sykkelfelg etter en hard oppbremsing, så merker du det samme. # Hva blir varmt når du bremser?
+3 # Hvorfor er strøm en nyttig måte å **transportere** energi på? # Den går langt på kort tid og kan bli til nesten alt # Den veier mest|Den mister aldri noe på veien~Litt blir alltid til varme i ledningene.|Den kan lagres i ledningen # Elektrisk energi har høy kvalitet. # Hva kan du gjøre med strømmen når den kommer fram?
+4 # En venn har tegnet en maskin der en motor driver en generator, som gir strøm til den samme motoren. Hva skjer når den settes i gang? # Den stopper, for noe blir til varme # Den går for alltid|Den går fortere og fortere|Den lager strøm til hele huset # Ingen maskin har 100 % virkningsgrad i alle ledd. # Hva skjer i lagrene og ledningene?
+4 # Når er det nyttig å pumpe vann **opp** i et magasin med strøm? # når det er mer strøm enn vi trenger # når alle trenger strøm samtidig|når magasinet er fullt|aldri, for vi får igjen mer enn vi bruker # Da lagres overskuddet som stillingsenergi. Vi får igjen omtrent tre firedeler. # Når har vi for mye strøm, for eksempel fra vind?
+4 # Et rom har en elektrisk ovn med tilnærmet 100 % virkningsgrad. Hvorfor kan en varmepumpe likevel være bedre? # Den flytter varme utenfra i tillegg til strømmen # Den lager mer energi enn den får|Den bruker ikke strøm|Den gir kald luft # Av 1 kWh strøm kan den gi omtrent 3 kWh varme, fordi resten hentes ute. # Hvor får varmepumpa varmen fra?
+4 # Hvorfor sier vi at elektrisk energi har høyere kvalitet enn varmen i et badekar? # Den kan gjøres om til mye mer # Den veier mindre|Den er alltid billigere|Den har flere joule # Du kan drive en pc med strøm, men ikke med lunkent vann, selv om vannet har mange flere joule. # Hva kan du bruke hver av dem til?
+5 # En strikkhopper har mest stillingsenergi på toppen. Hvor er energien i det **laveste** punktet, der hopperen står stille et øyeblikk? # i den spente strikken # i farten|den er borte|i hodet på hopperen # Farten er null og høyden er lavest. Da er energien elastisk energi, og litt varme. # Hva er spent akkurat da?
+5 # To biler er like, men den ene kjører dobbelt så fort. Bevegelsesenergien blir fire ganger så stor. Hva betyr det i trafikken? # Bremselengden blir omtrent fire ganger så lang # Bremselengden blir omtrent halvparten|Bremselengden er den samme|Bremselengden blir omtrent dobbelt så lang~Da ville energien også bare vært doblet. # Bremsene må gjøre om fire ganger så mye energi til varme. # Hva må skje med energien før bilen står?
+5 # En familie bytter fra glødepærer til LED i et hus som varmes med strøm. Hvorfor sparer de **mindre** om vinteren enn de trodde? # Varmen fra de gamle pærene varmet også huset # LED virker ikke i kulde|Strømmen er svakere om vinteren|De gamle pærene ga mer lys om vinteren # Nå må ovnen gi litt mer varme. Om sommeren er sparingen hele forskjellen. # Hva ble det av de 95 prosentene som ikke ble til lys?`,
+  rask: `Energi i mat # kjemisk # termisk|elastisk|kjerne
+Energi i fart # bevegelse # stilling|kjemisk|elastisk
+Energi i høyden # stilling # bevegelse|stråling|kjemisk
+Energi i en spent strikk # elastisk # termisk|elektrisk|kjemisk
+Energi i sollys # stråling # lyd|kjemisk|stilling
+Enhet for energi # joule # newton|volt|kelvin
+Lager strøm av bevegelse # generator # motor|ovn|batteri
+Nyttig del av energien # virkningsgrad # effekt|spenning|masse
+Lagrer kjemisk energi # batteri # turbin|demning|lampe
+Nesten all energi ender som # varme # lys|lyd|strøm`
+});
+
+/* ============================== VARME OG TEMPERATUR ============================== */
+const CV = { vann: [4.2, "vann"], olje: [2, "matolje"], alu: [.9, "aluminium"], jern: [.45, "jern"], kobber: [.39, "kobber"] };
+const varmQ = (r, n) => {
+  const v = n < 3 ? r.hel(1, 2) : r.hel(2, 5);
+  if (v === 1) { const c = r.av([-20, -10, 0, 10, 20, 25, 37, 80, 100]); return r.sjanse(.5) ? { type: "tall", sp: `Kelvinskalaen starter ved det kaldeste som er mulig: 0 K er omtrent −273 °C. Hva er **${c} °C** i kelvin?`, svar: c + 273, enhet: "K", losning: `${c < 0 ? "−" + -c : c} + 273 = **${c + 273} K**`, hint: "Legg til 273." } : { type: "tall", sp: `Hva er **${c + 273} K** i grader celsius? (0 °C er 273 K.)`, svar: c, enhet: "°C", losning: `${c + 273} − 273 = **${c < 0 ? "−" + -c : c} °C**`, hint: "Trekk fra 273." }; }
+  if (v === 2) { const s = r.av([[80, 20], [60, 20], [90, 10], [70, 30], [50, 10]]), m = r.av([100, 200, 300]); return { type: "tall", sp: `Du blander **${m} g** vann på **${s[0]} °C** med **${m} g** vann på **${s[1]} °C**. Hvilken temperatur får blandingen, omtrent?`, svar: (s[0] + s[1]) / 2, enhet: "°C", losning: `Like mye av hver gir midt imellom: (${s[0]} + ${s[1]}) : 2 = **${(s[0] + s[1]) / 2} °C**. Det varme vannet gir fra seg like mye varme som det kalde tar imot.`, hint: "Det er like mye av hver, så svaret ligger midt imellom." }; }
+  if (v === 3) { const m = r.hel(1, 4), d = r.av([5, 10, 20, 50]); return { type: "tall", sp: `Det trengs **4,2 kJ** for å varme **1 kg** vann **1 grad**. Hvor mye varme trengs for å varme **${m} kg** vann **${d} grader**?`, svar: runde(4.2 * m * d, 1), enhet: "kJ", losning: `4,2 · ${m} · ${d} = **${tall(runde(4.2 * m * d, 1))} kJ**`, hint: "Gang med massen, og så med antall grader." }; }
+  if (v === 4) { const k = r.av(["vann", "alu", "jern", "kobber"]), Q = r.av([20, 30, 40]), m = r.hel(1, 2), e = SIM.varmekapasitet.verdi({ stoff: k, m, Q }).endring, andre = ["vann", "alu", "jern", "kobber"].filter(x => x !== k); return { type: "sim", sp: `Gi **${CV[k][1]}** så mye varme at temperaturen stiger med mellom **${Math.floor(e - (e > 20 ? 3 : 1))} og ${Math.ceil(e + (e > 20 ? 3 : 1))} grader**.`, sim: "varmekapasitet", start: { stoff: r.av(andre), m, Q: 0 }, maal: { endring: [Math.floor(e - (e > 20 ? 3 : 1)), Math.ceil(e + (e > 20 ? 3 : 1))], kapasitet: [SIM.varmekapasitet.verdi({ stoff: k, m, Q }).kapasitet - 1, SIM.varmekapasitet.verdi({ stoff: k, m, Q }).kapasitet + 1] }, riktige: { stoff: k, Q }, losning: `Med ${m} kg ${CV[k][1]} og ${Q} kJ stiger temperaturen med omtrent ${tall(runde(e, 0))} grader. Vann trenger mye varme for hver grad. Metallene trenger lite.`, hint: "Velg stoffet først. Skru så opp varmen til tallet passer." }; }
+  const a = r.av(["vann", "olje", "alu", "jern", "kobber"]), b = r.av(["vann", "olje", "alu", "jern", "kobber"].filter(x => x !== a)), h = CV[a][0] < CV[b][0] ? a : b, l = h === a ? b : a; return { type: "valg", sp: `1 kg **${CV[a][1]}** og 1 kg **${CV[b][1]}** får like mye varme. Hvilket stoff blir varmest?\n\n${stor1(CV[a][1])} trenger ${tall(CV[a][0])} kJ per kg og grad, ${CV[b][1]} trenger ${tall(CV[b][0])} kJ.`, valg: [stor1(CV[a][1]), stor1(CV[b][1]), "De blir like varme"], svar: stor1(CV[h][1]), losning: `**${stor1(CV[h][1])}** trenger minst varme for hver grad, så temperaturen stiger mest. ${stor1(CV[l][1])} trenger mer.`, hint: "Lite varme per grad betyr at det går fort å bli varm." };
+};
+/* Avkjøling: to kopper */
+const kjolQ = (r, n) => { const s = r.hel(80, 90), a = [s], b = [s]; for (let i = 1; i < 5; i++) { a.push(Math.round(20 + (a[i - 1] - 20) * .72)); b.push(Math.round(20 + (b[i - 1] - 20) * .88)); } const f = F.tabell([["Minutter", "0", "10", "20", "30", "40"], ["Kopp A (°C)", ...a.map(String)], ["Kopp B (°C)", ...b.map(String)]]), v = r.hel(1, n < 4 ? 2 : 3); if (v === 1) return { type: "valg", sp: "To like kopper kakao står i et rom. Den ene har ull rundt seg. Hvilken?", fig: f, valg: ["Kopp A", "Kopp B", "Det kan vi ikke si noe om"], svar: "Kopp B", losning: `Kopp B har kjølnet minst: fra ${b[0]} til ${b[4]} °C. Ulla holder på stillestående luft, som leder varme dårlig.`, hint: "Hvilken kopp mister varmen saktest?" }; if (v === 2) { const k = r.av(["A", "B"]), l = k === "A" ? a : b; return { type: "tall", sp: `Hvor mange grader kjølnet **kopp ${k}** på 40 minutter?`, fig: f, svar: l[0] - l[4], enhet: "grader", losning: `${l[0]} − ${l[4]} = **${l[0] - l[4]} grader**`, hint: "Første tall minus siste tall." }; } return { type: "valg", sp: "Begge koppene kjølner **raskest i starten**. Hvorfor?", fig: f, svar: "Forskjellen til lufta er størst da", feil: r.trekk(["Kakaoen har mest vann i starten", "Koppen er tyngst i starten", "Varmen blir brukt opp etter hvert", "Lufta er kaldest i starten"], 3), losning: "Jo større forskjell det er i temperatur, jo raskere går varmen. Når koppen nærmer seg romtemperaturen, går det nesten ikke varme lenger.", hint: "Sammenlign temperaturen i koppen og i rommet i starten og på slutten." }; };
+Object.assign(FIG, {
+  termo8: () => F.bilde("termos"), leder: () => F.tabell([["Stoff", "Leder varme (W/m per grad, omtrent)"], ["kobber", "400"], ["stål", "50"], ["glass", "1"], ["vann", "0,6"], ["tre", "0,15"], ["ull", "0,04"], ["luft som står stille", "0,025"]]),
+  kelvinT: () => F.termometer(-18, { min: -30, maks: 30 })
+});
+lag({
+  id: "nf8-varme", kap: "Energi og krefter", navn: "Varme og temperatur", ikon: "🌡️", om: "Hvorfor ull varmer, metall kjennes kaldt, og termosen virker.",
+  forklar: () => [
+    { t: "Ta på et bordbein av metall og en treplate i samme rom. Metallet kjennes mye kaldere. Men mål dem, og du får **samme temperatur**! Hvordan kan det ha seg? Svaret handler om forskjellen på varme og temperatur." },
+    { t: "**Temperatur** forteller hvor mye partiklene beveger seg i gjennomsnitt. **Varme** er energi som flytter seg fra noe varmt til noe kaldere. Still på temperaturen, og se på partiklene. Hva skjer når du går helt ned til null kelvin?", f: F.sim("kelvin", { T: 290 }) },
+    { t: "En gnist fra et stjerneskudd kan være over 1000 grader uten å brenne deg. Et badekar på 40 grader kan varme deg i en time. Gnisten har høy temperatur, men svært få partikler. Badekaret har lavere temperatur, men mye mer **energi** til sammen." },
+    { t: "Varme sprer seg på tre måter. Den første er **varmeledning**: Partiklene dytter på naboene sine. Metaller leder godt, og tre, ull og stillestående luft leder dårlig. Metallet kjennes kaldt fordi det leder varmen **bort fra hånda di** så fort!", f: F.bilde("varmeledning", { utforsk: true }) },
+    { t: "Den andre er **konveksjon** (varmestrøm). Varm luft eller varmt vann utvider seg, får mindre tetthet og stiger. Kaldt synker og tar plassen. Mange sier at «varme stiger», men det er den varme *lufta* som stiger. I faste stoffer er det ingen konveksjon.", f: F.bilde("konveksjon", { utforsk: true }) },
+    { t: "Den tredje er **varmestråling**. Den trenger ikke noe stoff å gå gjennom. Slik får vi varme fra sola, tvers gjennom et tomt verdensrom. Mørke, matte flater tar opp mye stråling, og blanke flater speiler den tilbake.", f: F.bilde("varmestraling", { utforsk: true }) },
+    { t: "Termosen stopper alle tre. Finn ut hvilken del som stopper hva. Virker den også for kald saft?", f: F.bilde("termos", { utforsk: true }) },
+    { t: "Ulike stoffer trenger ulik mengde varme for å bli én grad varmere. Gi det samme til vann og jern. Hva ser du? Vann har stor **varmekapasitet**. Derfor er det mildere vintre ved kysten enn i innlandet: Havet gir fra seg varme hele vinteren.", f: F.sim("varmekapasitet", { stoff: "vann", m: 1, Q: 20 }) },
+    { t: "Ull og dun lager ikke varme. De holder på **luft som står stille**, og bremser varmen fra kroppen. En ulldott rundt en snøball gjør derfor at den smelter *saktere*!\n\n**Husk:** Varme går fra varmt til kaldt, aldri motsatt av seg selv. Tre måter: ledning, konveksjon og stråling. «Kulde» som kommer inn, er egentlig varme som går ut." }
+  ],
+  V: { Q: 3, I: 2.4, S: 1.6 }, X: [[2.4, 1, 5, varmQ], [1.4, 1, 5, kjolQ]],
+  S: [{ n: [1, 5], sp: "Hvordan sprer varmen seg her?", k: ["Ledning", "Konveksjon", "Stråling"], hint: "Partikler som dytter, stoff som strømmer, eller stråling som ikke trenger noe stoff?", t: `0 # skaftet på en metallskje i varm suppe blir varmt
+0 # du brenner hånda på en varm stekepanne
+0 # du blir kald i rumpa av å sitte på en stein
+0 # en isbit smelter på en metallplate
+1 # varm luft stiger over en panelovn
+1 # vannet i en gryte går rundt og rundt
+1 # det trekker kaldt ned fra et gammelt vindu
+1 # en varmluftsballong stiger
+1 # havstrømmer frakter varmt vann nordover
+2 # sola varmer ansiktet ditt en kald dag
+2 # du blir varm foran bålet, men kald på ryggen
+2 # en svart bil blir varmere enn en hvit i sola
+2 # et kamera som ser varme, viser folk i mørket` }, { n: [2, 5], sp: "Leder dette varme **godt** eller **dårlig**?", k: ["Godt", "Dårlig"], antall: 5, hint: "Metaller har elektroner som kan bevege seg fritt.", t: `0 # kobber
+0 # aluminium
+0 # jern
+0 # sølv
+1 # ull
+1 # tre
+1 # luft som står stille
+1 # isopor
+1 # kork
+1 # dun` }],
+  B: `1 # temperatur # hvor mye partiklene beveger seg i gjennomsnitt
+1 # varme # energi som går fra noe varmt til noe kaldere
+1 # isolasjon # noe som bremser varmen
+2 # varmeledning # partikler dytter på naboene og sender energien videre
+2 # konveksjon # varm luft eller væske strømmer og tar varmen med seg
+2 # varmestråling # varme som går uten noe stoff imellom
+3 # det absolutte nullpunkt # den laveste temperaturen som er mulig, −273 °C
+3 # kelvin # temperaturskala som starter ved det kaldeste som er mulig
+4 # varmekapasitet # hvor mye varme et stoff trenger for å bli én grad varmere
+4 # likevekt # to ting har fått samme temperatur, og varmen har sluttet å gå`,
+  K: `1 # Sorter fra **kaldest** til **varmest**. # flytende nitrogen|en fryser|kroppen din|kokende vann|glødende lava # Omtrent −196, −18, 37, 100 og 1100 °C.
+2 # Slik går konveksjonen i en gryte. # Plata varmer bunnen av gryta|Vannet nederst blir varmt|Vannet utvider seg og stiger|Vannet kjøles øverst|Vannet synker ned igjen # Slik går det rundt til alt er varmt.
+3 # Sorter fra **kaldest** til **varmest**. # 0 K|−100 °C|200 K|0 °C|300 K # I celsius: −273, −100, −73, 0 og 27.
+4 # Sorter stoffene etter hvor godt de leder varme, **dårligst** først. # luft som står stille|tre|glass|stål|kobber # Derfor er vinduer med to glass og luft eller gass mellom mye bedre enn ett.`,
+  Y: `1 # Varme går alltid av seg selv fra det [varme|kalde] til det [kalde|varme]. # Isbiten gir ikke kulde til saften. Saften gir varme til isen.
+2 # Når lufta over ovnen blir varm, [utvider|trekker] den seg, får mindre [tetthet|temperatur] og stiger. # Kald luft synker og tar plassen.
+3 # Ull holder deg varm fordi den holder på [stillestående luft|varme fra sauen|vann], som leder varme [dårlig|godt]. # Våt ull varmer dårligere, men bedre enn våt bomull.
+4 # Metall og tre i samme rom har [samme|ulik] temperatur, men metallet kjennes kaldere fordi det [leder varme bort fra hånda|gir fra seg kulde|er tyngre]. # Hånda er ikke et termometer. Den merker hvor fort den mister varme.`,
+  P: `1 # Varme og temperatur er to ulike ting. # Varme og temperatur betyr det samme.
+1 # Når du åpner døra om vinteren, går varmen ut. # Når du åpner døra om vinteren, går kulden inn og jager varmen.
+2 # En ulljakke bremser varmen fra kroppen. # En ulljakke lager varme.
+2 # Varm luft stiger fordi den har mindre tetthet. # Varme veier mindre enn kulde.
+3 # Varmestråling kan gå gjennom tomt rom. # All varme trenger luft for å spre seg.
+4 # En stor isblokk kan ha mer termisk energi enn en kopp kokende vann. # Det som har høyest temperatur, har alltid mest energi.
+5 # Det finnes ingen temperatur under 0 K. # Det går an å kjøle noe ned så mye man vil.`,
+  I: [{ b: "termos", n: [1, 5], d: `1 # kork # korken # hindrer varm luft og damp i å slippe ut
+1 # drikke # den varme drikken # holder seg varm i mange timer
+2 # vakuum # tomrommet # stopper ledning og konveksjon, for der er det nesten ingen partikler
+2 # blank # den blanke veggen # speiler varmestrålingen tilbake` }, { b: "varmeledning", n: [1, 4], d: `1 # varm # den varme enden # har partikler som vibrerer kraftig
+1 # kald # den kalde enden # har partikler som vibrerer lite
+2 # tre # trehåndtaket # leder varme dårlig, så du ikke brenner deg
+2 # voks # voksen # smelter etter hvert som varmen kommer fram` }, { b: "konveksjon", n: [2, 4], d: `2 # opp # det varme vannet # har mindre tetthet og flyter opp
+2 # ned # det kalde vannet # har større tetthet og synker
+2 # plate # den varme plata # varmer vannet nærmest bunnen
+3 # avkjol # vannet øverst # gir fra seg varme til lufta` }],
+  Q: `1 # Hvilken vei går varmen når du holder en isbit? # fra hånda til isbiten # fra isbiten til hånda|begge veier like mye|den står stille # Hånda mister varme, og derfor kjennes det kaldt. # Hva er varmest?
+1 # Hva skjer med partiklene i et stoff når temperaturen stiger? # De beveger seg mer # De blir større|De blir flere|De blir varme og røde # Det er selve betydningen av høyere temperatur. Hver partikkel er like stor som før. # Hva er temperatur et mål på?
+2 # Hvorfor står en panelovn vanligvis lavt på veggen? # Varm luft stiger og blander seg i rommet # Den blir penere der|Kald luft stiger|Strømmen renner nedover # Under et vindu møter den dessuten den kalde lufta som synker. # Hvilken vei går varm luft?
+2 # Hvorfor er kjøledelen i et gammelt kjøleskap øverst? # Kald luft synker og kjøler alt under # Varm luft synker|Maten på toppen er viktigst|Kulden stiger # Kald luft har større tetthet enn varm. # Hvilken vei går kald luft?
+2 # Hvilken del av termosen stopper **varmestrålingen**? # de blanke veggene # korken|tomrommet~Stråling går fint gjennom tomt rom.|drikken # Blanke flater speiler strålingen tilbake. # Hva gjør et speil med lys? # termo8
+3 # Du pakker en snøball i ull og legger den i stua ved siden av en uten ull. Hvilken smelter først? # den uten ull # den i ull~Ulla lager ikke varme.|de smelter likt|ingen av dem # Ulla bremser varmen som er på vei **inn** til snøballen. # Hvilken vei går varmen her?
+3 # Hvor mange ganger bedre leder kobber varme enn stål? # omtrent 8 ganger # omtrent 350 ganger|omtrent 2 ganger|omtrent 80 ganger # 400 : 50 = 8. # Del det største tallet på det minste. # leder
+3 # Hvorfor blir gjenstander i samme rom til slutt like varme? # Varmen går til forskjellen er borte # De er laget av de samme stoffene|Rommet lager varme til hver av dem|Temperaturen kan ikke endres inne # Når alt har samme temperatur, er det likevekt. # Når slutter varmen å gå fra det ene til det andre?
+3 # Hvorfor varmer en tykk genser mindre når det blåser rett gjennom den? # Vinden bytter ut den varme lufta i den # Vinden gjør ulla tyngre|Vinden er alltid kaldere enn lufta|Ulla slutter å virke ute # Det er den stillestående lufta som isolerer. En vindjakke utenpå holder den på plass. # Hva er det i genseren som isolerer?
+4 # Hvorfor er vintrene mildere i Bergen enn i innlandet på samme breddegrad? # Havet lagrer mye varme og gir den fra seg sakte # Havet er salt og fryser ikke|Det er kortere vei til sola|Fjellene lager varme # Vann har stor varmekapasitet. Vind og havstrømmer frakter varmen inn over kysten. # Hvem av vann og stein trenger mest varme per grad?
+4 # Et vindu med to glass isolerer mye bedre enn ett. Hva er den viktigste grunnen? # Gassen mellom glassene står stille og leder dårlig # Glasset er dobbelt så tungt|Lyset kommer ikke gjennom|Glass leder varme godt # Er mellomrommet for stort, begynner gassen å strømme, og da virker det dårligere. # Hva er det mellom glassene? # leder
+4 # 200 g vann på 80 °C blandes med 100 g på 20 °C. Hva blir temperaturen? # 60 °C # 50 °C~Det hadde vært riktig med like mye av hver.|100 °C|40 °C # Det er dobbelt så mye varmt vann, så temperaturen havner nærmest 80. (200 · 80 + 100 · 20) : 300 = 60. # Vil svaret ligge nærmest 80 eller 20?
+4 # En skje av metall og en av tre står i varm suppe. Etter litt er metallskaftet varmt og treskaftet kaldt. Hva viser det? # Metall leder varme bedre enn tre # Metall lager varme|Tre har ingen partikler|Suppa er varmest ved metallskjeen # I metallet kan også elektronene frakte energien. # Hvordan kom varmen opp til skaftet?
+5 # På månen er det ikke luft. En varm stein ligger på bakken i skyggen. Hvordan mister den varme? # ved stråling og litt ledning til bakken # bare ved konveksjon|den mister ikke varme|ved at varmen stiger opp # Uten luft er det ingen konveksjon. # Hvilke av de tre måtene trenger ikke luft?
+5 # Vann på 0 °C og is på 0 °C har samme temperatur. Likevel kjøler isen saften bedre. Hvorfor? # Det går mye varme med til å smelte isen # Isen er alltid mye kaldere|Isen er lettere|Isen gir fra seg kulde # Partiklene må løsnes fra hverandre, og det krever energi uten at temperaturen stiger. # Hva må skje med isen før den kan bli varmere?
+5 # I et forsøk smelter en isbit raskere på en metallplate enn på en treplate, men metallplata kjennes kaldest. Hva er forklaringen? # Metallet leder varme raskt til isen, og fra hånda # Metallplata er varmest|Treplata er kaldest|Isen liker metall best # Begge platene har romtemperatur. Metallet leder varme raskt, uansett om det er til isen eller fra hånda di. # Hvilken vei går varmen i hvert av tilfellene?`,
+  rask: `Varme går fra … # varmt til kaldt # kaldt til varmt|lett til tungt|lavt til høyt
+0 °C i kelvin # 273 K # 0 K|100 K|−273 K
+Varme uten stoff imellom # stråling # ledning|konveksjon|friksjon
+Varm luft … # stiger # synker|står stille|fryser
+Leder varme best # kobber # tre|ull|luft
+Isolerer best # stillestående luft # jern|vann|glass
+Partikler som dytter # ledning # stråling|konveksjon|fordamping
+Stoff som strømmer # konveksjon # ledning|stråling|isolasjon
+Kaldest mulig # −273 °C # −100 °C|−1000 °C|−40 °C
+Stor varmekapasitet # vann # jern|kobber|luft`
 });
 
 }

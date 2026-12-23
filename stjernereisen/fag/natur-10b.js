@@ -186,7 +186,7 @@ lag({
     { b: "arealbruk", n: [2, 5], sp: "Hva er markert på tegningen?", d: `2 # elv # den frie elva # renner uten demning og er hjem for fisk
 2 # vei # veien # deler leveområdet i to mindre biter
 3 # myr # myra # lagrer mye karbon og vann
-3 # drener # den drenerte myra # er grøftet ut og slipper ut karbon
+3 # drener # myra som er fylt igjen # er blitt til parkeringsplass og slipper ut karbon
 3 # skog # skogen # gir plass til mange arter og binder karbon
 4 # hytter # hyttefeltet # tar plass og gir mer ferdsel i området` }],
   Q: `1 # Hva betyr **fornybar** energi? # Den fylles på hele tiden # Den er alltid gratis|Den gir aldri utslipp|Den er oppfunnet nylig # Sola, vinden og vannkretsløpet gir oss ny energi hver dag. # Hva skjer med kilden når vi bruker den?
@@ -452,5 +452,133 @@ lag({
 Hva hever havet? # breer på land # havis som smelter|isfjell|isbiter
 Hvor lang tid er klima? # 30 år eller mer # en uke|et år|fem år
 Hva betyr 1,5 grader? # mål i Parisavtalen # temperaturen i 2010|økningen siden i går|økningen hvert år`
+});
+
+/* ============================== STOFFER I KRETSLØP ============================== */
+FIG.skarbon = () => F.bilde("karbonkretslop", { navn: true });
+FIG.snitro = () => F.bilde("nitrogenkretslop", { navn: true });
+FIG.sbudsjett = () => F.sektor([["blir i lufta", 50, "rod"], ["tas opp i havet", 29, "bla"], ["tas opp på land", 21, "gronn"]]);
+FIG.spyr = () => F.energipyramide(["gress", "hare", "rev"], { start: 10000, andel: .1 });
+FIG.slikn = () => F.tabell([["", "Fotosyntese", "Celleånding"], ["**Inn**", "karbondioksid og vann", "glukose og oksygen"], ["**Ut**", "glukose og oksygen", "karbondioksid og vann"], ["**Energi**", "tar opp lys", "frigjør energi"], ["**Når**", "når det er lys", "hele døgnet"]]);
+FIG.skrukke = () => F.graf({ x: [0, 24], y: [0, 10], steg: 6, stegY: 2, h: 230, tallvis: true, xnavn: "klokka", ynavn: "CO₂", f: [{ f: x => 5 + 3 * Math.cos((x - 6) * Math.PI / 12), farge: "gronn" }] });
+const KJEDER10 = [["gress", "hare", "gaupe"], ["planteplankton", "raudåte", "sild", "torsk"], ["lauv", "larve", "kjøttmeis", "spurvehauk"], ["lav", "rein", "jerv"], ["korn", "mus", "ugle"], ["planteplankton", "krill", "lodde", "sel"]];
+lag({
+  id: "nf10-kretslop", kap: "Klima og kretsløp", navn: "Stoffene går i ring", ikon: "♻️", om: "Karbon, nitrogen og energi: hva brukes om igjen, og hva må fylles på hele tiden?",
+  forklar: () => [
+    { t: "Man kan lukke jord, vann og en plante inne i en stor glassflaske med kork. Står den i lyset, kan planten leve i årevis. Ingen vanner den. Ingen gir den luft. Hvordan går det an? **Stoffene brukes om igjen.** Det eneste som må komme inn, er lys." },
+    { t: "Motoren er to reaksjoner som er hverandres motsetning. **Fotosyntesen** lagrer lysenergi i glukose. **Celleåndingen** frigjør den igjen, slik at cellene kan bruke den.", f: F.steg([[tx(kjem("6 CO2 + 6 H2O -> C6H12O6 + 6 O2")), "fotosyntese: energi inn som lys"], [tx(kjem("C6H12O6 + 6 O2 -> 6 CO2 + 6 H2O")), "celleånding: energien blir frigjort"]]) },
+    { t: "**Vanlig misforståelse:** «Planter har fotosyntese, og dyr har celleånding.» Planter har *begge*. Celleånding foregår i alle levende celler, døgnet rundt. Om natta tar en plante opp oksygen, akkurat som du gjør. Og massen i et tre kommer mest fra **lufta**, ikke fra jorda.", f: FIG.slikn() },
+    { t: "Slik flytter karbonet seg mellom luft, liv, hav og berggrunn. Finn pilene som *ikke* kan snus på noen få år. Hvilke er laget av mennesker?", f: F.bilde("karbonkretslop", { utforsk: true }) },
+    { t: "Naturen flytter enorme mengder: Planter på land tar opp rundt 140 milliarder tonn karbon i året, og nesten like mye går tilbake. Vi slipper ut omtrent 11. Er ikke det lite? Nei, for det kommer *i tillegg* hvert år. Omtrent halvparten blir værende i lufta (snitt 2015–2024, Global Carbon Budget).", f: FIG.sbudsjett() },
+    { t: "**Nitrogen** finnes i alle proteiner og i DNA. Lufta er 78 % nitrogen, men bindingen mellom de to atomene er så sterk at planter og dyr ikke kan bruke gassen. Noen **bakterier** kan. De gjør nitrogen om til stoffer plantene tar opp gjennom røttene. Følg pilene.", f: F.bilde("nitrogenkretslop", { utforsk: true }) },
+    { t: "Vi har lært å gjøre det samme i fabrikk. **Kunstgjødsel** gir mat til omtrent halvparten av verdens mennesker. Men regnet vasker noe ut i elver og fjorder. Der vokser alger og «lurv». Når de dør, bruker nedbryterne opp oksygenet på bunnen. Det skjer i Oslofjorden i dag. Nytten og skaden kommer fra det samme stoffet." },
+    { t: "**Energien går ikke i ring.** Den kommer inn som lys og ender som varme. For hvert ledd i næringskjeden går omtrent en tidel videre. Resten brukes til å leve, eller blir ikke spist. Derfor er det lite plass til rovdyr på toppen.", f: FIG.spyr() },
+    { t: "Regn slik når ti prosent går videre:", f: F.steg([["10\\,000\\text{ kJ}\\cdot0,1=1\\,000\\text{ kJ}", "fra gress til hare"], ["1\\,000\\text{ kJ}\\cdot0,1=100\\text{ kJ}", "fra hare til rev"]]) }
+  ],
+  B: `1 # fotosyntese # planter lager glukose ved hjelp av lys
+1 # celleånding # cellene frigjør energi fra glukose med oksygen
+1 # nedbrytere # sopp og bakterier som bryter ned dødt materiale
+2 # kretsløp # stoffer som brukes om igjen og om igjen
+2 # nitrogenfiksering # bakterier gjør nitrogengass om til plantenæring
+2 # produsent # lager sin egen næring av lys
+3 # karbonlager # et sted der karbon blir værende lenge
+3 # abiotisk faktor # noe som ikke lever, men påvirker livet
+3 # eutrofiering # for mye næring i vannet gir algevekst og lite oksygen
+4 # denitrifikasjon # bakterier sender nitrogen tilbake til lufta
+4 # begrensende faktor # det det er minst av, og som bremser veksten`,
+  P: `1 # Planter har celleånding hele døgnet # Planter har bare celleånding om natta
+2 # Det meste av massen i et tre kommer fra karbondioksid i lufta # Det meste av massen i et tre kommer fra jorda
+2 # Energi strømmer gjennom et økosystem, og stoffene går i kretsløp # Energien går i kretsløp, akkurat som stoffene
+3 # Planter kan ikke bruke nitrogengassen i lufta direkte # Planter tar opp nitrogen fra lufta gjennom bladene
+3 # Nedbrytere frigjør karbondioksid når de bryter ned blader # Nedbrytere får atomene i bladene til å forsvinne
+4 # Gammelt karbon fra olje kommer i tillegg til det som alt er i omløp # Karbon fra olje er det samme som karbon fra et tre som ble hogd i fjor
+4 # For mye næring kan ta livet av fisk # Mer næring er alltid bra for livet i en fjord
+5 # Et tre som vokser, lagrer karbon, men gir det tilbake når det råtner # Et tre lagrer karbonet for alltid`,
+  K: `2 # Følg et karbonatom gjennom skogen. # Karbondioksid i lufta|Glukose i et bjørkeblad|En larve spiser bladet|En kjøttmeis spiser larven|Meisen puster ut karbondioksid # Atomet er tilbake der det startet.
+3 # Følg et nitrogenatom. # Nitrogengass i lufta|Bakterier på røttene til kløver gjør den om|Kløveren lager protein|Ei ku spiser kløveren|Gjødsla brytes ned i jorda # Andre bakterier kan til slutt sende det tilbake til lufta.
+4 # Slik kan for mye gjødsel skade en fjord. # Regnet vasker nitrogen ut i elva|Algene i fjorden vokser kraftig|Algene dør og synker|Nedbrytere bruker opp oksygenet|Dyrene på bunnen dør eller flykter # Næring som er nyttig på jordet, blir forurensning i fjorden.`,
+  Y: `2 # I fotosyntesen blir [karbondioksid|oksygen|glukose] og vann til [glukose|karbondioksid|nitrogen] og oksygen. # I celleåndingen går det motsatt vei.
+3 # [Energien|Karbonet|Nitrogenet] må fylles på utenfra, mens [stoffene|lyset|varmen] går i kretsløp. # Derfor kan flaska være lukket, men ikke stå i mørket.
+4 # Blir det mer karbondioksid i lufta, løses [mer|mindre] i havet. Da blir vannet [surere|søtere|varmere], og pH-verdien [synker|øker]. # Det gjør det vanskeligere for dyr med kalkskall.`,
+  S: [
+    { n: [1, 4], sp: "Tar prosessen karbondioksid **ut av** lufta eller sender den det **opp i** lufta?", k: ["Ut av lufta", "Opp i lufta"], t: `0 # et bjørkeblad i sola
+0 # tang som vokser i fjæra
+0 # en skog som blir større
+0 # havvann som løser opp gass
+1 # du som løper
+1 # et bål av ved
+1 # blader som råtner i jorda
+1 # en bensinbil som kjører
+1 # ei potet i en mørk kjeller`, hint: "Er det fotosyntese, eller er det celleånding og forbrenning?" },
+    { n: [2, 5], sp: "Er dette en abiotisk eller en biotisk faktor?", k: ["Abiotisk", "Biotisk"], t: `0 # temperaturen i vannet
+0 # saltinnholdet i fjorden
+0 # lyset under trekronene
+0 # pH-verdien i jorda
+0 # vinden på snaufjellet
+1 # bakterier i jorda
+1 # konkurranse om reirplasser
+1 # rovdyr som jakter
+1 # sopp som lever sammen med røtter
+1 # en parasitt på laksen`, hint: "Lever det, eller gjør det ikke det?" },
+    { n: [3, 5], sp: "Gjelder dette karbon, nitrogen eller energi?", k: ["Karbon", "Nitrogen", "Energi"], t: `0 # bindes i glukose i fotosyntesen
+0 # ligger lagret i kull og kalkstein
+0 # finnes i lufta som gassen CO₂
+1 # utgjør 78 % av lufta
+1 # må gjøres om av bakterier før planter kan bruke det
+1 # finnes i kunstgjødsel og urin
+2 # kommer inn som sollys
+2 # forlater økosystemet som varme
+2 # blir mindre for hvert ledd i næringskjeden`, hint: "Er det et stoff, og i så fall hvilket?" }
+  ],
+  I: [{ b: "karbonkretslop", n: [1, 5], sp: "Hvilken del av karbonkretsløpet er markert?", d: `1 # foto # fotosyntesen # tar karbondioksid ut av lufta og lagrer det i planter
+1 # ande # celleåndingen # sender karbondioksid ut når levende ting bruker energi
+2 # ned # nedbrytingen # frigjør karbon fra døde planter og dyr
+2 # brenn # forbrenningen # sender karbon ut på kort tid når noe brennes
+3 # hav # utvekslingen med havet # løser gass i vann og slipper den ut igjen
+3 # lag # dannelsen av kull, olje og gass # tar millioner av år
+3 # opp # uttaket av fossilt brensel # henter karbon opp fra berggrunnen` },
+    { b: "nitrogenkretslop", n: [2, 5], sp: "Hvilken del av nitrogenkretsløpet er markert?", d: `2 # luft # nitrogenet i lufta # er en gass som planter ikke kan bruke direkte
+3 # fiks # nitrogenfikseringen # utføres av bakterier, blant annet på røttene til kløver
+3 # ned # nedbrytingen # gjør rester og gjødsel om til ammonium i jorda
+4 # nitri # nitrifikasjonen # gjør ammonium om til nitrat
+2 # opp # opptaket i plantene # skjer gjennom røttene
+4 # deni # denitrifikasjonen # sender nitrogengass tilbake til lufta
+2 # dyr # dyrene # får nitrogen ved å spise planter` }],
+  Q: `1 # Hva må komme **inn** i en lukket flaske med planter for at de skal leve lenge? # lys # luft|vann|jord # Vann, karbondioksid og næring brukes om igjen. Energien må komme utenfra. # Hva brukes ikke om igjen?
+1 # Hvor får planten karbonet fra? # fra karbondioksid i lufta # fra jorda gjennom røttene|fra vannet i jorda|fra sollyset # Røttene tar opp vann og mineraler, bladene tar opp karbondioksid. # Hva heter gassen med karbon i?
+1 # Hva skjer med karbonet i et blad som råtner? # Det meste blir til karbondioksid # Det blir borte for alltid|Det blir til oksygen|Det blir til nitrogen # Atomene forsvinner aldri. De bytter bare plass. # Hva puster nedbryterne ut?
+2 # Et frø på 1 g blir til et tre på 500 kg. Hvor kommer mesteparten av massen fra? # karbondioksid og vann # jord og mineraler|gjødsel og sollys|oksygen og nitrogen # Tørrstoffet er mest laget av karbondioksid og vann. Bare noen få prosent er mineraler fra jorda. # Hva går inn i fotosyntesen?
+2 # Hvorfor dyrker noen bønder **kløver** på jordet? # Bakterier på røttene gir jorda nitrogen # Kløver bruker ikke vann|Kløver tar opp karbondioksid om natta|Kløver dreper alle insekter # Bakteriene lever i små knoller på røttene og får sukker tilbake. Begge har nytte av det. # Hvem kan bruke nitrogengassen?
+2 # Hvorfor er det flere harer enn gauper? # Bare en liten del av energien går videre # Gauper formerer seg aldri|Harer lever mye lenger|Gauper spiser gress når de er små # Haren bruker det meste selv. Omtrent en tidel når fram til neste ledd. # Hva skjer med energien på veien? # spyr
+2 # Hvor blir det av det menneskene slipper ut? # Omtrent halvparten blir værende i lufta # Alt blir værende i lufta til evig tid|Alt tas opp av planter innen et år|Alt synker ned i havet # Uten hav og skog ville det vært mye mer karbondioksid i lufta. # Hvor stort er det røde feltet? # sbudsjett
+3 # En plante settes i et helt mørkt rom i to døgn. Hva skjer med karbondioksidet i rommet? # Det øker litt # Det minker litt|Det er helt uendret|Det blir til oksygen # Uten lys er det ingen fotosyntese, men celleåndingen fortsetter. # Hvilken av de to reaksjonene trenger ikke lys?
+3 # Hvorfor er karbonet i olje annerledes for klimaet enn karbonet i ved? # Det har vært ute av omløp i millioner av år # Det er et annet grunnstoff|Det blir aldri til karbondioksid|Det er mye tyngre enn i ved # Veden tok opp karbonet for noen tiår siden. Oljen tilfører nytt til lufta. # Når ble det tatt ut av lufta?
+3 # Hvorfor dør fisk når det blir **for mye** næring i vannet? # Nedbryterne bruker opp oksygenet # Næringen er giftig for alle fisker|Algene spiser fisken|Vannet blir for varmt # Mange alger vokser, dør og blir brutt ned. Da går oksygenet tapt nederst. # Hva trenger bakteriene når de bryter ned alger?
+3 # I hvilken del av døgnet er det **minst** karbondioksid i et drivhus med planter? # sent på dagen # like før sola står opp|midt på natta|det er likt hele tida # Fotosyntesen tar opp mer enn celleåndingen gir fra seg så lenge det er lyst. # Når har plantene tatt opp mest? # skrukke
+4 # Naturen flytter 140 milliarder tonn karbon i året, og mennesker 11. Hvorfor betyr de 11 likevel mye? # De kommer i tillegg og hoper seg opp # De er farligere enn naturlig karbon|Naturen tar ikke opp gass fra fabrikker|De 140 er et regnestykke som er feil # Tenk på et badekar der like mye renner inn som ut. Et lite ekstra drypp fyller det likevel. # Hva skjer med noe som ikke går tilbake?
+4 # Havet tar opp en del av karbondioksidet vi slipper ut. Hva er en **ulempe** ved det? # Vannet blir surere # Havet blir høyere av gassen|Vannet blir saltere|Fiskene får for mye oksygen # Gassen danner karbonsyre. Da får dyr med kalkskall det vanskeligere. # Hva lager karbondioksid i brus?
+4 # En bonde bruker mer gjødsel enn plantene tar opp. Hva er den **mest sannsynlige** følgen? # Næring renner ut i elva # Plantene vokser dobbelt så mye|Nitrogenet blir til olje i jorda|Jorda blir tom for nitrogen # Plantene har en grense for hva de kan bruke. Resten vaskes ut eller blir til lystgass. # Hvor ender det plantene ikke bruker?
+4 # Hvorfor er det ofte **nitrogen** eller **fosfor** som begrenser algeveksten? # Det er lite av dem i forhold til det algene trenger # Alger trenger ikke lys|Alger lager stoffene selv|De er giftige i små mengder # Veksten stopper ved det som blir brukt opp først. # Hva hjelper det med mye lys hvis noe annet mangler?
+5 # Et land planter skog for å binde karbon. Hvorfor kan ikke det alene løse klimaproblemet? # Skogen blir full etter en tid, og karbonet kan slippe ut igjen # Trær tar bare opp karbon om natta|Trær slipper ut mer karbon enn de tar opp|Bare havet kan ta opp karbon # Skogen tar opp mest mens den vokser. Brann, hogst og råte sender det tilbake. Da må utslippene også ned. # Hva skjer når skogen er gammel?
+5 # I en lukket flaske med planter, bakterier og jord øker karbondioksidet i flere dager på rad. Hva er den beste forklaringen? # Celleåndingen er større enn fotosyntesen # Fotosyntesen er større enn celleåndingen|Karbondioksid blir til av ingenting|Flaska er for liten til å ha liv # Det kan være for lite lys, eller mye dødt materiale som råtner. # Hvilken reaksjon slipper ut gassen?
+5 # Kunstgjødsel gir mat til milliarder, men forurenser fjorder. Hva er den mest **presise** konklusjonen? # Mengden og måten det brukes på, betyr mye # Gjødsel bør forbys overalt|Gjødsel er ufarlig så lenge det er lovlig|Bare bønder har ansvar for fjorden # Det finnes flere løsninger: gjødsle når plantene trenger det, ha planter som dekker jorda, og rense avløp. Hvor mye det skal koste, er et valg. # Er det stoffet i seg selv som er problemet?`,
+  X: [
+    [1.7, 2, 5, (r, n) => { const k = r.av(KJEDER10), a = n < 4 ? 10 : r.av([8, 10, 12, 15, 20]), s = r.av([2000, 5000, 10000, 20000, 50000, 100000]), m = n < 4 ? r.hel(1, k.length - 1) : Math.min(k.length - 1, 2 + (r.sjanse(.4) ? 1 : 0)), l = [], v = [s]; for (let i = 0; i < m; i++) { const ny = +(v[i] * a / 100).toPrecision(8); l.push([`${tall(v[i])}${tx(" kJ")}\\cdot${tall(a / 100)}=${tall(ny)}${tx(" kJ")}`, `fra ${k[i]} til ${k[i + 1]}`]); v.push(ny); } return rt({ sp: `I næringskjeden **${k.join(" → ")}** går omtrent ${a} % av energien videre i hvert ledd. Det første leddet har ${tall(s)} kJ.\n\nHvor mye energi når fram til **${k[m]}**?`, svar: v[m], enhet: "kJ", tol: v[m] * .01, l, t: `Gang med ${tall(a / 100)} for hvert ledd.`, etter: "Resten av energien ble brukt til å leve eller ble ikke spist. Den ender som varme.", hint: `${a} % er det samme som ${tall(a / 100)}.` }); }],
+    [1, 3, 5, (r, n) => { const x = r.hel(2, 9), hva = r.av([["oksygenmolekyler", "karbondioksidmolekyler", 1, "O₂", "CO₂"], ["glukosemolekyler", "karbondioksidmolekyler", 6, "C₆H₁₂O₆", "CO₂"], ["glukosemolekyler", "oksygenmolekyler", 6, "C₆H₁₂O₆", "O₂"]]); if (hva[2] === 1) return rt({ sp: `Likningen for fotosyntesen er ${kjem("6 CO2 + 6 H2O -> C6H12O6 + 6 O2")}.\n\nHvor mange oksygenmolekyler lages når planten bruker **${6 * x}** karbondioksidmolekyler?`, svar: 6 * x, l: [`${tx("6 CO₂ gir 6 O₂")}`, `${6 * x}${tx(" CO₂ gir ")}${6 * x}${tx(" O₂")}`], t: "Tallene foran formlene viser forholdet.", hint: "Se på tallene foran CO₂ og O₂." }); return rt({ sp: `Likningen for fotosyntesen er ${kjem("6 CO2 + 6 H2O -> C6H12O6 + 6 O2")}.\n\nHvor mange ${hva[1]} må det til for **${x}** ${hva[0]}?`.replace("må det til for", hva[1] === "oksygenmolekyler" ? "lages sammen med" : "må det til for å lage"), svar: 6 * x, l: [`${x}\\cdot6=${6 * x}`], t: `For hvert glukosemolekyl er det 6 ${hva[1]}.`, hint: `Hva er tallet foran ${hva[4]}?` }); }],
+    [1, 1, 5, dataQ([
+      { n: [1, 5], hva: "En plante står i en lukket glassboks. Elevene måler oksygen i boksen gjennom et døgn. Lyset er på de første 12 timene.", x: ["Tid", "timer"], y: ["Oksygen", "%"], xs: [0, 6, 12, 18, 24], ys: [20.6, 21.8, 22.5, 21.5, 20.4], sl: .1, q: `1 # Når ble det mest oksygen i boksen? # etter omtrent 12 timer # etter 0 timer|etter 24 timer|det var likt hele tiden # Da hadde det vært mest lys i mange timer. # Finn den høyeste målingen.
+2 # Hvorfor stiger oksygennivået fra start? # Planten har fotosyntese i lyset # Planten har bare celleånding|Boksen har en lekkasje|Lyset lager oksygen av glass # I lyset lager planten mer oksygen enn den bruker. # Hva slipper planten ut når det er lyst?
+3 # Hvorfor synker det igjen etter 12 timer? # Uten lys blir oksygen bare brukt # Planten dør når lyset går|Oksygenet blir til vann i kulda|Målingene er tatt feil # Celleåndingen fortsetter hele tiden. Fotosyntesen krever lys. # Hva fortsetter når det er mørkt?
+4 # Hva ville skjedd om planten sto i **mørket hele tida**? # Oksygenet ville synket hele døgnet # Oksygenet ville steget hele døgnet|Det ville vært uendret|Det ville steget raskere # Uten lys er det bare celleånding igjen. # Hvilken prosess trenger ikke lys?
+5 # Hvordan kunne elevene vise at endringen skyldes **planten**, og ikke boksen? # ha en lik boks uten plante ved siden av # måle oftere i den samme boksen|bruke en større plante|bytte måler hver time # En kontroll viser hva som skjer uten planten. # Hva må være likt, og hva må være ulikt?` },
+      { n: [2, 5], hva: "Forskere måler oksygen på bunnen av en fjord gjennom et år med mye algevekst (tenkt eksempel).", x: ["Måned", ""], y: ["Oksygen", "mg/L"], xs: ["mars", "mai", "juli", "sept.", "nov."], ys: [9.8, 8.4, 5.2, 2.1, 6.3], sl: .2, vis: "tabell", q: `2 # Når hadde dyrene på bunnen det vanskeligst? # i september # i mars|i mai|i november # Da var det minst oksygen. # Finn den laveste målingen.
+3 # Hvorfor faller oksygenet etter at algene har vokst? # Nedbrytere bruker oksygen når algene dør # Algene slipper ut karbondioksid i mørket|Vannet fryser i juli|Fiskene bruker opp alt oksygenet # Algene synker, og bakterier bryter dem ned på bunnen. # Hva trenger bakteriene?
+4 # Mange bunndyr klarer seg dårlig under omtrent 3 mg/L. Hvilken måling er mest kritisk? # september # juli|november|mars # Bare september er under 3 mg/L. # Sammenlign hver måling med 3.
+5 # Hvilket tiltak virker best på **årsaken**? # mindre næring ut i elvene # pumpe luft ned i fjorden hver høst|sette ut flere fisker|stenge fjorden for båter # Luft hjelper mot følgen, men ikke mot årsaken. # Hvor kom algene fra?` }])]
+  ],
+  rask: `Hva fyller på energien i et økosystem? # sollyset # jorda|vannet|nedbryterne
+Gassen planter tar inn i lys? # karbondioksid # oksygen|nitrogen|metan
+Hvor mye nitrogen er det i lufta? # 78 % # 21 %|1 %|50 %
+Hvor stor del av energien går ofte videre i hvert ledd? # omtrent 10 % # omtrent 50 %|omtrent 90 %|omtrent 1 %`
 });
 }

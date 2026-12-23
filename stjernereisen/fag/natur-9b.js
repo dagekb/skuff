@@ -880,7 +880,7 @@ lag({
     { t: "**Regneeksempel.** Hvor lang er bølgen fra en bassgitar på 170 Hz? Lyden går med omtrent 340 m/s i luft. Svar: hele 2 meter! Lyse toner har mye kortere bølger.", f: FIG.l9eks() },
     { t: "**Lyd** er en langsbølge: Partiklene dyttes fram og tilbake, så noen steder blir det tett (fortetning) og andre steder glissent (fortynning). Derfor trenger lyd et stoff å gå i. I tomt rom er det helt stille. Trykk på delene.", f: F.bilde("lyd", { utforsk: true }) },
     { t: "**Tonehøyden** bestemmes av frekvensen, **lydstyrken** av amplituden. Prøv å endre én av gangen, og se på bølgen. Et ungt øre hører fra omtrent 20 til 20 000 Hz.", f: F.sim("tone") },
-    { t: "Lyd går ulikt fort i ulike stoffer, og raskest der partiklene sitter tett og stivt sammen. Et **ekko** er lyd som blir kastet tilbake. Hører du ekkoet etter 2 sekunder, har lyden gått 680 m, fram **og** tilbake. Veggen er altså 340 m unna.", f: side(FIG.l9fart(), FIG.l9eko()) },
+    { t: "Lyd går ulikt fort: omtrent 340 m/s i luft, 1500 m/s i vann og 5000 m/s i stål. Et **ekko** er lyd som blir kastet tilbake. Hører du ekkoet etter 2 sekunder, har lyden gått $340\\cdot 2=680$ m, men det er fram **og** tilbake. Fjellveggen er altså 340 m unna.", f: F.bilde("ekko", { utforsk: true }) },
     { t: "Lydstyrke måles i **desibel (dB)**. Skalaen er spesiell: 10 dB mer betyr **ti ganger** så mye energi i lyden. Over 85 dB kan lyd skade hvis du hører den lenge. For hver 3 dB ekstra halveres den trygge tiden.", f: FIG.l9db() },
     { t: "Trykk deg gjennom øret. I sneglehuset sitter tynne **hårceller** som gjør bevegelse om til nervesignaler. De vokser ikke ut igjen. Skrudd musikken ned? Bra. Piping i ørene etter en konsert er et varsel.\n\n**Vanlig misforståelse:** Høy tone er ikke det samme som sterk lyd. En mygg lager høy tone, men svak lyd.", f: F.bilde("ore", { utforsk: true }) }
   ],
@@ -999,5 +999,153 @@ Lyd under 20 Hz # infralyd # ultralyd|diskant|ekko
 100 m/s og 50 Hz gir # 2 m # 0,5 m|50 m|5000 m
 Lyd kan ikke gå i # tomt rom # vann|stål|luft
 5 svingninger på 1 s # 5 Hz # 0,2 Hz|1 Hz|50 Hz`
+});
+
+/* ============================== LYS OG DET ELEKTROMAGNETISKE SPEKTERET ============================== */
+Object.assign(FIG, {
+  y9em: () => F.bilde("emspekter", {}), y9emn: () => F.bilde("emspekter", { navn: true }), y9pri: () => F.bilde("prisme", {}), y9reg: () => F.bilde("regnbue", {}), y9oye: () => F.bilde("oye", {}), y9tot: () => F.bilde("totalrefleksjon", {}),
+  y9refl: () => F.sim("refleksjon", { v: 35 }, { avlesning: false, vis: [] }), y9bryt: () => F.sim("brytning", { v: 50, fra: "luft", til: "vann" }, { avlesning: false, vis: [] }), y9sam: () => F.sim("linse", { a: 30, f: 12, type: "samle" }, { avlesning: false, vis: [] }), y9spr: () => F.sim("linse", { a: 30, f: 12, type: "spre" }, { avlesning: false, vis: [] }),
+  y9tab: () => F.tabell([["Stråling", "Brukes til"], ["radiobølger", "radio, TV, mobil"], ["mikrobølger", "mikrobølgeovn, wifi, radar"], ["infrarødt", "varmekamera, fjernkontroll"], ["synlig lys", "å se"], ["ultrafiolett", "gir D-vitamin og solbrenthet"], ["røntgen", "bilder av skjelettet"], ["gamma", "behandling av kreft"]]),
+  y9regn: () => F.steg(["t=\\frac{s}{v}", "t=\\frac{150\\,000\\,000\\text{ km}}{300\\,000\\text{ km/s}}", "t=500\\text{ s}\\approx 8\\text{ min}"])
+});
+const speilQ = (r, n) => {
+  const v = r.hel(3, 15) * 5, fl = r.hel(1, 3);
+  if (n > 1 && fl === 1) return regn1(`Lyset treffer et speil slik at vinkelen mellom strålen og **speilflaten** er **${v}°**. Hvor stor er refleksjonsvinkelen?`, 90 - v, "°", `Innfallsvinkelen måles fra **innfallsloddet**, som står vinkelrett på speilet: $90-${v}=${90 - v}$. Refleksjonsvinkelen er like stor: ${90 - v}°.`, { hint: "Vinklene måles fra loddet, ikke fra speilet. Loddet står 90° på speilet." });
+  if (n > 1 && fl === 2) return regn1(`Innfallsvinkelen mot et speil er **${v}°**. Hvor stor er vinkelen **mellom** strålen inn og strålen ut?`, 2 * v, "°", `Refleksjonsvinkelen er også ${v}°. Til sammen $${v}+${v}=${2 * v}$°.`, { hint: "Legg sammen innfallsvinkelen og refleksjonsvinkelen." });
+  return regn1(`Lyset treffer et speil med innfallsvinkelen **${v}°**. Hvor stor er refleksjonsvinkelen?`, v, "°", `Innfallsvinkel og refleksjonsvinkel er alltid like store: ${v}°.`, { hint: "Hva sier refleksjonsloven?" });
+};
+const lysregn = (r, n) => { const v = r.hel(1, n < 3 ? 2 : 4), M = [["månen", 384000, 1.28], ["en satellitt i 36 000 km høyde", 36000, .12], ["sola når den er 150 millioner km unna", 150e6, 500], ["Mars når den er 78 millioner km unna", 78e6, 260], ["Jupiter når den er 600 millioner km unna", 600e6, 2000], ["Venus når den er 45 millioner km unna", 45e6, 150]];
+  if (v === 1) { const t = r.av([2, 3, 4, 5, 10, 20, 60, 100]); return regn1(`Lyset går med 300 000 km/s. Hvor langt kommer det på **${t} sekunder**?`, 300000 * t, "km", `$s=v\\cdot t=300\\,000\\cdot ${t}=${tall(300000 * t)}$ km.`, { hint: "Strekning er fart ganger tid." }); }
+  if (v === 2) { const m = r.av(M.filter(x => n > 2 || x[2] >= 1)); return regn1(`Hvor mange sekunder bruker lyset til ${m[0]}?${m[0] === "månen" ? " Avstanden er 384 000 km." : ""} Lysfarten er 300 000 km/s.`, m[2], "s", `$t=\\frac{s}{v}=\\frac{${tall(m[1])}}{300\\,000}=${tall(m[2])}$ s.${m[2] > 100 ? ` Det er litt over ${Math.floor(m[2] / 60)} minutter.` : ""}`, { tol: rund(m[2] * .02, 3), hint: "Tid er strekning delt på fart." }); }
+  if (v === 3) { const f = r.av([100, 200, 300, 600, 900, 1500, 2400, 3000, 5000]), l = 300 / f; return regn1(`Radiobølger har farten 300 000 000 m/s. Et signal har frekvensen **${tall(f)} MHz** (millioner hertz). Hvor lange er bølgene?`, rund(l, 4), "m", `$\\lambda=\\frac{v}{f}=\\frac{300\\text{ millioner}}{${tall(f)}\\text{ millioner}}=${tall(rund(l, 4))}$ m.`, { tol: rund(l * .02, 5), hint: "Millionene kan strykes: del 300 på antall megahertz." }); }
+  const l = r.av([1, 2, 3, 4, 5, 6, 10, 12, 15, 20]); return regn1(`Radiobølger går med 300 000 000 m/s og har bølgelengden **${l} m**. Hvor stor er frekvensen i megahertz (MHz)?`, 300 / l, "MHz", `$f=\\frac{v}{\\lambda}=\\frac{300\\,000\\,000}{${l}}=${tall(300 / l * 1e6)}$ Hz, altså ${tall(300 / l)} MHz.`, { hint: "Del farten på bølgelengden. Én megahertz er en million hertz." }); };
+const fargSim = (r, n) => {
+  const F9 = { gult: [100, 100, 0], magenta: [100, 0, 100], cyan: [0, 100, 100], hvitt: [100, 100, 100], rødt: [100, 0, 0], svart: [0, 0, 0] }, ov = { rod: "eple", gronn: "blad", bla: "ball" }, v = n > 2 ? r.hel(1, 3) : r.hel(1, 2);
+  if (v < 3) { const c = r.av(n < 3 ? ["gult", "hvitt", "magenta", "cyan"] : ["gult", "magenta", "cyan"]), m = F9[c], g = x => x ? [90, 100] : [0, 5], s = r.av([[100, 0, 0], [0, 100, 0], [0, 0, 100]].filter(z => String(z) !== String(m))); return { type: "sim", sp: `Still inn lampene så det blir **${c}** lys i midten.`, sim: "farger", start: { r: s[0], g: s[1], b: s[2] }, avlesning: false, maal: { rod: g(m[0]), gronn: g(m[1]), bla: g(m[2]) }, riktige: { r: m[0], g: m[1], b: m[2] }, losning: `${{ gult: "Rødt og grønt lys gir gult.", magenta: "Rødt og blått lys gir magenta.", cyan: "Grønt og blått lys gir cyan.", hvitt: "Alle tre til sammen gir hvitt lys." }[c]} Slik lager en skjerm alle fargene.`, hint: "Skru på én lampe til, og se hva som skjer der de møtes." }; }
+  const T = r.av([["eple", "rødt", "gront", "Et rødt eple kaster bare tilbake rødt lys. I grønt lys er det nesten ikke noe rødt å kaste tilbake."], ["blad", "grønt", "rodt", "Et grønt blad kaster bare tilbake grønt lys. Rødt lys blir slukt."], ["ball", "blått", "rodt", "Den blå ballen kaster bare tilbake blått lys. Rødt lys blir slukt."]]); return { type: "sim", sp: `Hvilket lys må lampen sende ut for at **${{ eple: "det røde eplet", blad: "det grønne bladet", ball: "den blå ballen" }[T[0]]}** skal se nesten svart ut?`, sim: "fargesyn", start: { ting: T[0], lys: "hvitt" }, vis: ["lys"], avlesning: false, maal: { rodt: [0, 0], gront: [0, 0], blatt: [0, 0] }, riktige: { ting: T[0], lys: T[2] }, losning: `${T[3]} Da ser tingen svart ut.`, hint: "Tingen må ikke få noe av den fargen den kaster tilbake." };
+};
+const brytQ = (r, n) => {
+  const p = r.av([["luft", "vann", 1], ["luft", "glass", 1], ["vann", "luft", -1], ["glass", "luft", -1], ["luft", "diamant", 1], ["vann", "glass", 1], ["glass", "vann", -1]].slice(0, n < 3 ? 5 : 7)), v = r.hel(4, 7) * 5, g = SIM.brytning.verdi({ v: p[2] < 0 ? 30 : v, fra: p[0], til: p[1] }), a = p[2] < 0 ? 30 : v;
+  if (n > 2 && r.sjanse(.4)) { const f = r.av(["vann", "glass", "diamant"]), x = SIM.brytning.verdi({ v: 10, fra: f, til: "luft" }), gr = Math.ceil(x.grense); return { type: "sim", sp: `Lyset går fra **${f}** til **luft**. Finn den **minste** innfallsvinkelen (i hele grader) som gir totalrefleksjon.`, sim: "brytning", start: { v: 5, fra: f, til: "luft" }, vis: ["v"], avlesning: false, maal: { reflektert: [99.9, 100] }, riktige: { v: gr, fra: f, til: "luft" }, losning: `Ved omtrent ${gr}° slipper det ikke lenger noe lys ut. Alt blir speilt tilbake. Det brukes i optiske fibre.`, hint: "Øk vinkelen litt om gangen til strålen ut i lufta forsvinner." }; }
+  return { type: "valg", sp: `Lyset går fra **${p[0]}** til **${p[1]}** med innfallsvinkelen **${a}°**. Hva er riktig om brytningsvinkelen?`, svar: `Den er ${p[2] > 0 ? "mindre" : "større"} enn ${a}°`, feil: [`Den er ${p[2] > 0 ? "større" : "mindre"} enn ${a}°`, `Den er akkurat ${a}°`, "Den er alltid 90°"], losning: { t: `${p[2] > 0 ? "Lyset går saktere i " + p[1] + " og brytes **mot** loddet" : "Lyset går fortere i " + p[1] + " og brytes **fra** loddet"}. Vinkelen blir omtrent ${tall(rund(g.brytning, 0))}°.`, f: F.sim("brytning", { v: a, fra: p[0], til: p[1] }, { vis: [] }) }, hint: "Går lyset fortere eller saktere i det nye stoffet?" };
+};
+lag({
+  id: "nf9-lys", kap: "Bølger og signaler", navn: "Lys, farger og usynlig stråling", ikon: "🌈", om: "Hvorfor sugerøret ser knekt ut, hvordan øyet virker, og alt lyset vi ikke kan se.",
+  forklar: () => [
+    { t: "Når du ser på sola (aldri rett mot den!), ser du den slik den var for litt over 8 minutter siden. Lyset går med **300 000 kilometer i sekundet**, fortere enn alt annet, men sola er langt unna.", f: FIG.y9regn() },
+    { t: "Lys er **elektromagnetiske bølger**. De trenger ikke noe stoff å gå i. Det vi ser, er bare en bitteliten del av et stort **spekter**. Jo kortere bølger, jo mer energi. Trykk på delene fra venstre mot høyre.", f: F.bilde("emspekter", { utforsk: true }) },
+    { t: "De ulike delene bruker vi til helt ulike ting. **UV**, **røntgen** og **gamma** har så mye energi at de kan skade celler. Derfor trenger du solkrem, klær og skygge når UV-strålingen er sterk.", f: FIG.y9tab() },
+    { t: "**Refleksjon:** Et speil kaster lyset tilbake med samme vinkel. Vinklene måles fra **innfallsloddet**, som står rett opp fra flaten. Et papir er ujevnt og sprer lyset i alle retninger. Prøv begge.", f: F.sim("refleksjon") },
+    { t: "**Brytning:** Når lyset går på skrå inn i et stoff der det går saktere, bøyer det av mot loddet. Derfor ser et sugerør i et glass vann knekt ut. Bytt til fra vann til luft, og øk vinkelen: Plutselig slipper ikke lyset ut. Det heter **totalrefleksjon**.", f: F.sim("brytning") },
+    { t: "Hvitt lys er alle fargene blandet. I et **prisme** brytes fiolett mer enn rødt, så fargene skilles. Det samme skjer i vanndråper når du ser en **regnbue**. Trykk på delene.", f: F.bilde("regnbue", { utforsk: true }) },
+    { t: "En ting har den fargen den **kaster tilbake**. Resten av lyset blir slukt. Hva skjer med det røde eplet når lampen er grønn? Prøv.", f: F.sim("fargesyn") },
+    { t: "**Øyet:** Lyset brytes i hornhinnen og linsen, og treffer netthinnen. Der sitter **staver** (ser i svakt lys) og **tapper** (ser rødt, grønt og blått). Bildet på netthinnen er opp ned, men hjernen snur det. Trykk på delene.", f: F.bilde("oye", { utforsk: true }) },
+    { t: "En **samlelinse** samler strålene i et **brennpunkt**. Er du **nærsynt**, havner bildet foran netthinnen, og du trenger en spredelinse. Er du **langsynt**, trenger du en samlelinse. Flytt lyset nærmere og lenger unna.", f: F.sim("linse") },
+    { t: "**Vanlig misforståelse:** «Stråling er alltid farlig.» Nei. Lyset fra en lampe, varmen fra en ovn og radiobølger er også stråling. Det som betyr noe, er hvor mye energi strålingen har, og hvor mye du får av den." }
+  ],
+  Q: `1 # Hvor fort går lyset? # omtrent 300 000 km/s # omtrent 340 m/s|omtrent 300 km/t|omtrent 3000 km/s # Ingenting går fortere enn lyset i tomt rom.
+1 # Hva skjer når lys blir **reflektert**? # Det kastes tilbake # Det blir slukt|Det skifter til lyd|Det stopper i lufta # Et speil reflekterer nesten alt lyset.
+1 # Hva er hvitt lys? # alle fargene blandet # lys uten farger|den lyseste gulfargen|lys med veldig lang bølge # Et prisme kan skille fargene fra hverandre. #  # y9pri
+1 # Hvorfor ser et rødt eple rødt ut i hvitt lys? # Det kaster tilbake rødt og sluker resten # Det lager sitt eget røde lys|Det sluker rødt og kaster tilbake resten|Øyet maler det rødt # Vi ser det lyset som når øyet vårt.
+1 # Hvilken stråling kan gjøre deg solbrent? # ultrafiolett # radiobølger|infrarødt|rødt lys # UV har mer energi enn synlig lys og kan skade hudcellene.
+1 # Hva heter åpningen i øyet som slipper inn lyset? # pupillen # netthinnen|synsnerven|linsen # Den blir stor i mørket og liten i sterkt lys.
+1 # Hvilken stråling brukes til bilder av skjelettet? # røntgen # mikrobølger|infrarødt|radiobølger # Røntgen går gjennom mykt vev, men stoppes mer av beina.
+2 # Hvilken stråling har **mest** energi? # gammastråling # radiobølger|synlig lys|infrarødt # Kortest bølgelengde gir mest energi. #  # y9em
+2 # Hvor er bølgelengden lengst? # i radiobølger # i røntgen|i ultrafiolett|i synlig lys # Radiobølger kan være fra millimeter til flere kilometer lange. #  # y9em
+2 # Hvorfor ser et sugerør i vann knekt ut? # Lyset bryter når det går fra vann til luft # Vannet bøyer sugerøret|Glasset gjør sugerøret mykt|Øyet blinker når vi ser på vann # Lyset skifter retning, og hjernen tror det kom rett fram.
+2 # Hvilken farge brytes **mest** i et prisme? # fiolett # rødt|gult|grønt # Fiolett har kortest bølgelengde av fargene og bøyer mest av.
+2 # Hvor i øyet blir lyset om til nervesignaler? # på netthinnen # i linsen|i pupillen|i hornhinnen # Staver og tapper sender signaler til synsnerven.
+2 # Hva slags stråling registrerer et varmekamera? # infrarød # ultrafiolett|gamma|røntgen # Alle varme ting sender ut infrarød stråling, også mennesker.
+2 # Hvilke tre farger lyser i en skjerm? # rødt, grønt og blått # rødt, gult og blått|gult, cyan og magenta|svart, hvitt og grått # Med tre slags lyspunkter kan skjermen lage nesten alle farger.
+2 # Hvorfor kan du se et papir fra alle kanter, men et speilbilde bare fra noen? # Papiret er ujevnt og sprer lyset # Papiret lager sitt eget lys|Speilet sluker lyset|Papiret er hvitt og speilet svart # Spredt refleksjon sender lys i alle retninger.
+3 # Rødt og grønt lys blandes. Hvilken farge blir det? # gult # brunt|lilla|blått # Med **lys** legges fargene sammen. Med **maling** er det annerledes, for maling sluker farger.
+3 # Hvordan ser et rødt eple ut i bare **grønt** lys? # nesten svart # grønt|gult|knallrødt # Eplet kaster bare tilbake rødt, og det finnes ikke rødt i lyset.
+3 # Hva må til for **totalrefleksjon**? # Lyset går fra et tett stoff mot et tynnere, med stor nok vinkel # Lyset går fra luft til vann, med liten vinkel|Flaten er malt svart|Lyset treffer rett på # Da slipper det ikke ut, men speiles tilbake inni stoffet. #  # y9tot
+3 # Hvilken linse er dette? # samlelinse # spredelinse|vindusglass|speil # Den er tykkest på midten og samler strålene. # Går strålene mot hverandre etter linsen? # y9sam
+3 # Hvilken linse trenger en som er **nærsynt**? # spredelinse # samlelinse|ingen linse|prisme # Bildet havner foran netthinnen. Spredelinsen flytter det bakover.
+3 # Hvorfor er himmelen blå? # Lufta sprer blått lys mer enn rødt # Lufta er malt blå av havet|Verdensrommet er blått|Sola sender bare ut blått lys om dagen # Når sola står lavt, må lyset gjennom mye luft. Da er mest av det blå spredt bort, og vi ser rødt.
+3 # Hvorfor ser vi en stjerne slik den var for mange år siden? # Lyset har brukt lang tid på veien hit # Stjernen er gammel|Kikkerten viser gamle bilder|Lyset går saktere når det er mørkt # En stjerne 100 lysår unna ser vi slik den var for 100 år siden.
+3 # Hva er et **lysår**? # hvor langt lyset går på et år # hvor lenge lyset lever|hvor lenge et år varer på sola|hvor sterkt en stjerne lyser # Det er en avstand, omtrent 9 500 milliarder kilometer.
+4 # Radiobølger og røntgen er samme type bølger. Hva er forskjellen? # bølgelengden, og dermed energien # farten i tomt rom|at bare radiobølger er bølger|at bare røntgen trenger luft # Alle elektromagnetiske bølger går like fort i tomt rom.
+4 # Hvorfor går de som tar røntgenbilder, ut av rommet? # De ville fått mye stråling til sammen i jobben # Strålingen blir svakere når de er der|Pasienten skal slappe av|Lyset er så sterkt at de blir blendet # Ett bilde gir liten stråledose. Mange bilder hver dag ville blitt mye.
+4 # Hva skjer i øyet når du flytter blikket fra et fjell til en bok? # Linsen blir rundere # Netthinnen flytter seg framover|Pupillen forsvinner|Synsnerven blir kortere # En rundere linse bryter lyset mer. Med alderen blir linsen stivere, og mange trenger lesebriller.
+4 # Hvorfor ser alle farger grå ut i svakt lys? # Tappene trenger mye lys, og stavene ser ikke farger # Fargene forsvinner fra tingene om natten|Pupillen stenger ute fargene|Mørke er en grå farge # Stavene er følsomme, men skiller ikke farger.
+4 # Mikrobølger varmer maten. Hvordan? # De får vannmolekylene til å bevege seg mer # De brenner maten utenfra som en grill|De gjør maten radioaktiv|De sender elektroner inn i maten # Energien blir til varme. Maten blir ikke radioaktiv.
+5 # Radiosignaler til Mars bruker mellom omtrent 3 og 22 minutter. Hva betyr det for en robot der? # Den må kunne ta noen valg selv # Den kan styres med en vanlig spillkontroll|Den må slå av om natten|Den kan ikke sende bilder # Når signalet kommer fram, kan roboten alt ha kjørt inn i steinen.
+5 # En dykker ser opp mot overflaten. Rundt en lys sirkel er vannflaten som et speil. Hvorfor? # Utenfor sirkelen blir lyset totalreflektert # Vannet er kaldere i kantene|Sola lyser bare i midten|Dykkermasken lager sirkelen # Med innfallsvinkel over omtrent 49° slipper ikke lys gjennom fra vann til luft.
+5 # En lampe sender ut rødt og blått lys mot en gul banan (som kaster tilbake rødt og grønt). Hvilken farge ser vi? # rødt # gult|lilla|blått # Av det bananen kan kaste tilbake, finnes bare rødt i lyset.
+5 # Hvorfor er UV-C fra sola ikke et problem ved bakken, selv om det er den farligste typen UV? # Ozonlaget stopper den # Skyene stopper den hver dag|Den går for sakte til å nå fram|Huden kjenner den ikke # Ozonlaget tar også mye av UV-B. UV-A og resten av UV-B når ned til oss.`,
+  P: `1 # Lys kan gå gjennom tomt rom # Lys trenger luft for å komme fram
+1 # Vi ser ting fordi lys fra dem når øyet # Vi ser ting fordi øyet sender ut stråler
+2 # Radiobølger er en type elektromagnetisk stråling # Radiobølger er lydbølger som går langt
+2 # Månen lyser fordi den kaster tilbake sollys # Månen lager sitt eget lys
+3 # Rødt, grønt og blått lys til sammen gir hvitt # Alle lysfarger blandet gir svart
+3 # Et lysår er en avstand # Et lysår er en tid
+4 # Alle elektromagnetiske bølger går like fort i tomt rom # Gammastråler går mye fortere enn radiobølger i tomt rom
+4 # Synlig lys er bare en liten del av spekteret # Det vi ser, er nesten hele spekteret
+5 # UV-stråling kan skade selv om det er overskyet # Skyer stopper all UV-stråling`,
+  B: `1 # refleksjon # lys kastes tilbake fra en flate
+1 # brytning # lys skifter retning når det går inn i et nytt stoff
+1 # prisme # glassbit som skiller fargene i hvitt lys
+2 # spekter # alle bølgelengdene lagt etter hverandre
+2 # innfallslodd # linje som står vinkelrett på flaten
+2 # netthinne # laget bakerst i øyet som fanger opp lyset
+3 # totalrefleksjon # alt lyset speiles tilbake inni stoffet
+3 # brennpunkt # stedet der en samlelinse samler parallelle stråler
+3 # staver # sanseceller som virker i svakt lys
+3 # tapper # sanseceller som ser farger
+4 # infrarødt # usynlig stråling med litt lengre bølger enn rødt lys
+4 # ultrafiolett # usynlig stråling med litt kortere bølger enn fiolett lys`,
+  K: `2 # Sorter fra lengst til kortest bølgelengde. # radiobølger|infrarødt|synlig lys|ultrafiolett|røntgen # Energien øker samme vei.
+2 # Følg lyset inn i øyet. # hornhinnen|pupillen|linsen|netthinnen|synsnerven # På netthinnen blir lyset til nervesignaler.
+3 # Sorter fargene fra lengst til kortest bølgelengde. # rødt|gult|grønt|blått|fiolett # Samme rekkefølge som i regnbuen, utenfra og inn.
+4 # Sorter etter hvor lang tid lyset bruker til oss, kortest først. # månen|sola|Neptun|en annen stjerne # Litt over 1 sekund, 8 minutter, rundt 4 timer og flere år.`,
+  Y: `1 # Innfallsvinkelen er [like stor som|større enn|mindre enn] refleksjonsvinkelen. Begge måles fra [loddet|speilflaten]. # Refleksjonsloven.
+2 # Når lys går fra luft til vann, går det [saktere|fortere] og brytes [mot|fra] loddet. # Motsatt vei blir det omvendt.
+2 # Kort bølgelengde gir [mye|lite] energi. Derfor er [røntgen|radiobølger|rødt lys] mer skadelig enn synlig lys. # Energien øker mot høyre i spekteret.
+3 # Rødt og blått lys gir [magenta|grønt|gult]. Rødt og grønt lys gir [gult|brunt|cyan]. # Slik virker skjermer.
+4 # En nærsynt person ser godt på [kort|lang] avstand og trenger en [spredelinse|samlelinse]. # Bildet må flyttes bakover til netthinnen.
+5 # Lyset inni en optisk fiber slipper ikke ut på grunn av [totalrefleksjon|brytning|fargesyn]. Det krever at innfallsvinkelen er [større|mindre] enn grensevinkelen. # Slik kan et signal gå mange kilometer.`,
+  S: [
+    { n: [1, 3], sp: "Sender tingen ut eget lys, eller kaster den tilbake lys?", k: ["Lager eget lys", "Kaster tilbake lys"], hint: "Ville du sett den i et helt mørkt rom?", t: `0 # sola
+0 # stearinlys
+0 # mobilskjerm som er på
+0 # lyn
+0 # ildflue
+1 # månen
+1 # et speil
+1 # en hvit vegg
+1 # refleksvest
+1 # snø` },
+    { n: [2, 5], sp: "Har strålingen mer eller mindre energi enn synlig lys?", k: ["Mindre energi", "Mer energi"], hint: "Kortere bølger har mer energi.", t: `0 # radiobølger
+0 # mikrobølger
+0 # infrarød stråling
+0 # signalet fra wifi
+0 # strålingen fra en varm ovn
+1 # ultrafiolett
+1 # røntgenstråler
+1 # gammastråler
+1 # strålingen som gjør deg solbrent
+1 # strålingen som viser et beinbrudd` }
+  ],
+  I: [{ b: "oye", n: [1, 5], sp: "Hva heter delen av øyet?", d: `1 # pupill # pupillen # slipper lyset inn
+1 # iris # regnbuehinnen # gir øyet farge og styrer hvor stor åpningen er
+2 # linse # linsen # endrer form så bildet blir skarpt
+2 # hornhinne # hornhinnen # er den klare flaten som bryter lyset først
+2 # netthinne # netthinnen # gjør lyset om til nervesignaler
+2 # nerve # synsnerven # sender signalene til hjernen
+4 # gulflekk # den gule flekken # gir det skarpeste synet
+4 # glass # glasslegemet # er den klare geleen som fyller øyet` },
+  { b: "emspekter", n: [2, 5], sp: "Hvilken type stråling er merket?", d: `2 # radio # radiobølger # har lengst bølgelengde
+2 # synlig # synlig lys # er den delen øyet kan se
+2 # gamma # gammastråling # har mest energi
+3 # infra # infrarød stråling # brukes i fjernkontroller og varmekameraer
+3 # uv # ultrafiolett stråling # gir solbrenthet
+3 # rontgen # røntgenstråling # brukes til å ta bilder av skjelettet
+3 # mikro # mikrobølger # brukes i ovner, radar og wifi` },
+  { b: "regnbue", n: [2, 4], sp: "Hva skjer der spørsmålstegnet står?", d: `2 # brytning # brytningen # skjer når lyset går inn i dråpen og skifter retning
+2 # refleks # speilingen # skjer på baksiden av dråpen
+3 # ut # delingen i farger # er tydelig når lyset forlater dråpen` }],
+  X: [[2.2, 1, 5, speilQ], [3.6, 1, 5, lysregn], [2, 1, 5, fargSim], [2, 1, 5, brytQ]], V: { I: 2.4 }
 });
 }

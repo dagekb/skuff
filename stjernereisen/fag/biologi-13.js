@@ -14,7 +14,7 @@ const W = String.raw, rader = s => (s || "").split("\n").map(l => l.trim()).filt
 const stor = s => /^[a-zæøå][A-Z]/.test(s) ? s : s[0].toUpperCase() + s.slice(1), pkt = s => /[.!?»]$/.test(s) ? s : s + ".";
 const HINT = { valg: "Stryk først de svarene du er sikker på er feil.", flervalg: "Vurder hver påstand for seg. Se etter ord som «alle», «bare» og «aldri».", rekke: "Finn det som må komme aller først. Hva bygger på noe annet?", par: "Ta det du er sikrest på først.", sorter: "Hva kjennetegner hver gruppe? Prøv hver ting mot det.", fyll: "Les hele setningen med hvert av alternativene.", merk: "Les alt før du trykker.", tekst: "Begrepet er forklart i innledningen til temaet.", trykk: "Tenk på formen og plassen til delen.", tall: "Skriv opp hva du vet, og hva du skal finne." };
 const enQ = (r, x, fig = {}) => { const [, sp, svar, feil, los, hint, fg] = x, hvis = {}, f = del(feil).map(y => { const [a, b] = y.split("~").map(z => z.trim()); if (b) hvis[a] = b; return a; }), rett = del(svar), fl = rett.length > 1; return { type: fl ? "flervalg" : "valg", sp, ...(fl ? { riktige: rett, feil: f } : { svar, feil: r.trekk(f, 3) }), hvis, hint: hint || HINT[fl ? "flervalg" : "valg"], losning: los, ...(fg ? { fig: fig[fg]() } : {}) }; };
-const delnavn = (b, k) => BILDER[b].deler[k][0].replace(/-\n/g, "").replace(/\n/g, " ");
+const delnavn = (b, k) => { const s = BILDER[b].deler[k][0]; return b === "reindrift" ? s.replace("\n", " (") + ")" : s.replace(/-\n/g, "").replace(/\n/g, " "); };
 const bio = o => {
   const Q = rader(o.Q), P = rader(o.P), B = rader(o.B), R = rader(o.R), A = rader(o.A), Y = rader(o.Y), M = rader(o.M), D = o.D || [], S = (o.S || []).map(s => ({ ...s, t: rader(s.t).map(([k, t, h]) => [t, +k, h]) })), RA = rader(o.rask);
   const paa = (l, n) => l.filter(x => x[0].includes(n)), nar = (l, n) => l.filter(x => [...x[0]].some(g => Math.abs(g - n) < 2)), med = (l, n) => l.filter(x => x.g.includes(n));
@@ -731,7 +731,7 @@ bio({
   ],
   fig: { ms: () => F.tabell([["Generasjon", "Tungt", "Middels", "Lett"], ["0", "100 %", "0 %", "0 %"], ["1", "0 %", "100 %", "0 %"], ["2", "0 %", "50 %", "50 %"]]) },
   D: [
-    { g: "123", b: "dnabit", u: { nukleotid: ["fosfat", "sukker", "base"] }, k: { fosfat: "Binder sukkermolekylene sammen i ryggraden", sukker: "Deoksyribose, med fem karbonatomer", base: "Den delen av byggesteinen som bærer informasjonen", hbind: "Svake bindinger som holder de to trådene sammen", nukleotid: "Hele byggesteinen med alle de tre delene" } },
+    { g: "123", b: "dnabit", u: { nukleotid: ["fosfat", "sukker", "base"], hbind: ["base"] }, k: { fosfat: "Binder sukkermolekylene sammen i ryggraden", sukker: "Deoksyribose, med fem karbonatomer", base: "Den delen av byggesteinen som bærer informasjonen", hbind: "Svake bindinger som holder de to trådene sammen", nukleotid: "Hele byggesteinen med alle de tre delene" } },
     { g: "345", b: "replikasjon", k: { helikase: "Åpner dobbelspiralen", polymerase: "Setter på nye nukleotider i 3′-enden", lede: "Den nye tråden som lages i ett stykke", fragment: "En kort bit av den tråden som må lages baklengs", primer: "En liten bit RNA som viser hvor byggingen skal starte", ligase: "Limer de korte bitene sammen" } },
     { g: "12", b: "kromosom", u: { histon: ["kromatin"] }, k: { sentromer: "Stedet der de to like halvdelene henger sammen", telomer: "Enden av kromosomet, som beskytter det", histon: "Proteiner som DNA-et er surret rundt", gen: "En strekning med oppskriften på for eksempel ett protein", kromatid: "Den ene av to like halvdeler etter kopieringen" } }
   ],
@@ -822,7 +822,7 @@ bio({
   ],
   D: [
     { g: "123", b: "translasjon", u: { antikodon: ["trna"], kodon: ["mrna"] }, k: { kjede: "Aminosyrer som er festet etter hverandre", stor: "Leser mRNA-et og setter sammen aminosyrene", trna: "Frakter riktig aminosyre til ribosomet", antikodon: "Tre baser på fraktemolekylet som passer til mRNA-et", kodon: "Tre baser på mRNA-et som betyr én aminosyre", mrna: "Kopien av oppskriften, som har reist ut av kjernen" } },
-    { g: "234", b: "transkripsjon", k: { polymerase: "Enzymet som åpner spiralen og bygger RNA", kodende: "DNA-tråden som har samme rekkefølge som mRNA-et, med T for U", templat: "DNA-tråden som blir lest", rna: "Den nye tråden som skal ut av kjernen" } },
+    { g: "234", b: "transkripsjon", u: { kodende: ["polymerase"], templat: ["polymerase"] }, k: { polymerase: "Enzymet som åpner spiralen og bygger RNA", kodende: "DNA-tråden som har samme rekkefølge som mRNA-et, med T for U", templat: "DNA-tråden som blir lest", rna: "Den nye tråden som skal ut av kjernen" } },
     { g: "345", b: "spleising", i: ["pre"], u: { ekson: ["pre", "lokke", "mrna"], intron: ["pre", "lokke"], hette: ["pre", "lokke"], hale: ["pre", "lokke"] }, k: { ekson: "Delene som blir med i det ferdige RNA-et", intron: "Delene som klippes bort", hette: "Merke i 5′-enden som beskytter og hjelper ribosomet", hale: "Rekke med A-er i 3′-enden", pre: "RNA-et slik det er rett etter transkripsjonen" } }
   ],
   Q: `
