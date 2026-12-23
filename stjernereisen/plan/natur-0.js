@@ -21,11 +21,11 @@ plan("natur", 0, {
   ikke: [
     ["Skjelettet, musklene og organene inni kroppen.", 1],
     ["Å bruke sansene til å undersøke og skrive ned det du finner.", 1],
-    ["Navnet på flere planter og dyr i Norge.", 2],
+    ["Navnet på flere planter og dyr i Norge.", 1],
+    ["Hvorfor ting flyter eller synker.", 2],
     ["Næringskjeder: hvem spiser hvem?", 3],
-    ["Månens faser og planetene.", 2],
-    ["Hvorfor ting flyter eller synker.", 4],
-    ["Hvordan vannet går i kretsløp i naturen.", 4]
+    ["Hvordan vannet går i kretsløp i naturen.", 3],
+    ["Hva alle planetene heter.", 5]
   ],
   uten: {},
   kap: [

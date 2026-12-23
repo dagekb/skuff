@@ -138,7 +138,7 @@ function T(s) {
 }
 // Lange formler deles foran =, ⇒ og +/− på ytterste nivå, så linjen kan brytes på en smal skjerm.
 function delFormel(s) {
-  if (s.length < 22 || /\\(left|right|quad)/.test(s)) return [s];
+  if (s.length < 22 || /\\(left|right|q?quad)/.test(s)) return [s];
   const ut = []; let d = 0, naa = "", lik = 0, strek = false; // strek: inne i |…|
   const brytt = () => { ut.push(naa); naa = ""; };
   const biter = s.match(/\\[A-Za-z]+|\\.|[^\\]/g) || [];
@@ -226,7 +226,7 @@ function texTre(s) {
       // Alt mellom \\left og \\right er én gruppe, så en potens etter parentesen gjelder hele, og parentesene blir like høye
       case "left": { const gj = () => { const y = tk[p++] || { v: "" }; return { t: "gj", v: y.v === "." ? "" : y.v || y.t }; }, l = [gj()]; while (p < tk.length && !(tk[p].t === "k" && tk[p].v === "right")) l.push(ledd()); if (p < tk.length) { p++; l.push(gj()); } return { t: "rad", l }; }
       case "right": { const y = tk[p++] || { v: "" }; return { t: "gj", v: y.v === "." ? "" : y.v || y.t }; }
-      case "quad": return { t: "rom", v: "1em" };
+      case "quad": return { t: "rom", v: "1em" }; case "qquad": return { t: "rom", v: "2em" };
       case ",": case ";": case " ": return { t: "rom", v: ".2em" };
       case "%": return { t: "o", v: "%" }; case "{": case "}": return { t: "o", v: x.v };
       case "int": return { t: "stor", v: "∫" }; case "sum": return { t: "stor", v: "∑" }; case "prod": return { t: "stor", v: "∏" };

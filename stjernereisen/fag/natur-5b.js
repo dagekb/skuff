@@ -12,6 +12,8 @@ const D = s => (s || "").split("|").map(x => x.trim()).filter(Boolean);
 const og = l => l.length < 2 ? l.join("") : l.slice(0, -1).join(", ") + " og " + l[l.length - 1];
 const stor1 = s => s[0].toUpperCase() + s.slice(1), liten1 = s => /^[A-ZÆØÅ][a-zæøå ]/.test(s) && !/^(Oslo|Tromsø|Merkur|Venus|Mars|Jupiter|Saturn|Uranus|Neptun|Norge|Tellus)(?![a-zæøå])/.test(s) ? s[0].toLowerCase() + s.slice(1) : s, pkt = s => /[.!?]$/.test(s) ? s : s + ".", sit = s => s[0] === "«" ? s : `«${s}»`;
 const FIG = {}, figur = f => { if (!f) return undefined; if (!FIG[f]) throw new Error("Ukjent figur: " + f); return FIG[f](); };
+// Merker figurer med tall fra oppdiktede forsøk, så ingen tror det er ekte målinger
+const tenkt = (...l) => { for (const k of l) { const f = FIG[k]; FIG[k] = () => `<div style="width:100%">${f()}<div style="text-align:center;font-size:.8rem;opacity:.75;margin-top:2px">Tenkte tall, laget for øving</div></div>`; } };
 const femte = o => ferdighet({ fag: "natur", trinn: 5, ...o });
 // Hvilke slags oppgaver hver grad gir: plan[n - 1] er bokstaver, og oftere bokstav betyr oftere trukket
 const blanding = (plan, G) => (n, r) => G[r.av(plan[n - 1].split(""))](n, r);
@@ -78,6 +80,7 @@ FIG.pl_helmont = () => F.tabell([["", "Start", "Etter 5 år"], ["Treet", "2 kg",
 FIG.pl_lys = () => F.soyler([["Mørkt", 0, "graa"], ["Svakt lys", 6, "gul"], ["Sterkt lys", 21, "oransje"]], { over: true, enhet: "bobler med oksygen på ett minutt" });
 FIG.pl_farge = () => F.tabell([["Tid i farget vann", "Farge i stilken"], ["1 time", "4 cm opp"], ["2 timer", "8 cm opp"], ["3 timer", "12 cm opp"]]);
 FIG.pl_vann = () => F.soyler([["Mange blader", 26, "gronn"], ["Få blader", 12, "gronn"], ["Ingen blader", 2, "graa"]], { over: true, enhet: "ml vann brukt på ett døgn" });
+tenkt("pl_lys", "pl_farge", "pl_vann");
 FIG.pl_foto = () => F.bilde("fotosyntese", { formel: false, alt: "Fotosyntesen i en plante" });
 const plK = kurvene(["Går inn i planten", "Lages i planten"], `
 0 # Vann fra jorda # Røttene suger det opp. # 1234
@@ -95,7 +98,7 @@ const PL = {
   v: (n, r) => { const s = r.hel(2, 9) * 10, i = r.hel(3, 9) * 10 + s; return { type: "tall", sp: `En potteplante får **${i} ml** vann. Etterpå har **${s} ml** rent ned i skåla under. Resten ble tatt opp av planten eller ble igjen i jorda. Hvor mye er det?`, svar: i - s, enhet: "ml", hint: "Trekk vannet i skåla fra det du ga.", losning: `${i} − ${s} = **${i - s} ml**.` }; },
   r: rekkene(`
 123 # Følg vannet gjennom planten. # Jorda|Rothårene|Stengelen|Bladnerven|Lufta # Hvor kommer vannet inn, og hvor slipper det ut? # Rothårene suger vannet opp, stengelen frakter det til bladene, og noe fordamper ut i lufta.
-345 # Følg energien fra sola til en potetball. # Sola lyser|Bladet fanger lyset|Bladet lager sukker|Sukkeret går ned i jorda|Poteten lagrer stivelse|Du spiser poteten # Hvor blir sukkeret laget? # Bladene lager sukkeret over jorda, og planten sender det ned og lagrer det i poteten.
+345 # Følg energien fra sola til en potetball. # Sola lyser|Bladet fanger lyset|Bladet lager sukker|Sukkeret fraktes nedover i planten|Poteten lagrer stivelse|Du spiser poteten # Hvor blir sukkeret laget? # Bladene lager sukkeret over jorda, og planten sender det ned og lagrer det i poteten.
 2345 # Sorter det som skjer når en hvit blomst blir blå av blått vann. # Blomsten settes i blått vann|Stilken suger opp vann|Det blå når kronbladene|Vannet fordamper, og fargen blir igjen # Hvor er fargen først? # Vannet stiger i stilken og fordamper fra kronbladene. Fargestoffet blir igjen der.
 `)
 };
@@ -191,6 +194,7 @@ hvitveis # Hvitveis # 3 # Den har blomster og lager frø.
 `).map(([id, navn, g, h]) => ({ id, navn, g: +g, h })), PGR = ["Moser", "Bregner", "Bartrær", "Blomsterplanter"], plf = (x, b = 78) => ({ f: F.plante(x.id, { b, alt: x.navn }), t: x.navn });
 FIG.bl_ett = () => F.tabell([["Eple i hagen", "Antall epler"], ["Humler kom til blomstene", "42"], ["Tett nett over blomstene", "3"]]);
 FIG.bl_fro = () => F.soyler([["Vått og varmt", 9, "gronn"], ["Vått og kaldt", 2, "bla"], ["Tørt og varmt", 0, "gul"], ["Vått, varmt og mørkt", 9, "graa"]], { over: true, enhet: "frø som spirte, av 10" });
+tenkt("bl_ett", "bl_fro");
 FIG.bl_nokkel = () => F.tabell([["Plante", "Røtter", "Frø", "Blomst"], ["A", "nei", "nei", "nei"], ["B", "ja", "nei", "nei"], ["C", "ja", "ja, i kongle", "nei"], ["D", "ja", "ja", "ja"]]);
 const blK = kurvene(["Vinden sprer frøet", "Dyr sprer frøet"], `
 0 # Løvetannfrø med fallskjerm # Det er lett og svever langt.
@@ -198,7 +202,7 @@ const blK = kurvene(["Vinden sprer frøet", "Dyr sprer frøet"], `
 0 # Bittesmå bjørkefrø med tynne kanter # De er så lette at vinden tar dem.
 0 # Geitramsfrø med lange, hvite hår # Hårene fanger vinden. # 2345
 1 # Røde rognebær # Fugler spiser bærene, og frøene kommer ut igjen.
-1 # Eikenøtter som skjæra eller ekornet gjemmer # Noen nøtter blir glemt og kan spire. # 2345
+1 # Eikenøtter som nøtteskrika eller ekornet gjemmer # Noen nøtter blir glemt og kan spire. # 2345
 1 # Borrer med små kroker # De setter seg fast i pels og klær.
 1 # Modne blåbær # Reven, bjørnen og fuglene bæsjer ut frøene et annet sted. # 345
 1 # Saftige markjordbær # De frister dyr til å spise dem, med frøene på.
@@ -211,7 +215,7 @@ const BL = {
 123 # Sorter fra blomst til ny plante. # Blomsten åpner seg|En humle kommer med pollen|Frøet blir til i fruktknuten|Frøet blir spredt|Frøet spirer i jorda # Hva må skje før det kan bli et frø? # Først blir blomsten pollinert, så blir det frø. Frøet spres og spirer til en ny plante.
 234 # Sorter det som skjer når en bønne spirer. # Bønna suger opp vann|Rota vokser ut og ned|Stengelen skyver seg opp|De grønne bladene åpner seg|Planten lager sin egen mat # Hva må planten feste seg med først? # Rota kommer først. Da får planten feste og vann. Så strekker den seg mot lyset.
 345 # Følg pollenet fra blomst til frø. # Pollen lages i støvknappen|Pollen fester seg i pelsen på humla|Humla flyr til en ny blomst|Pollen lander på arret|Pollenet vokser et rør ned til frøemnet|Det blir et frø # Hvor blir pollenet laget? # Å føre pollenet til arret heter pollinering. Når det når frøemnet og smelter sammen med eggcellen, skjer befruktningen.
-45 # Et eple: Sorter det som skjer. # Epleblomsten åpner seg|Blomsten blir pollinert|Kronbladene faller av|Fruktknuten sveller|Eplet er modent med frø inni # Eplet kommer etter blomsten. Hva må skje først? # Uten pollinering blir det ikke noe eple. Når frøene er på vei, trenger ikke blomsten kronbladene lenger.
+45 # Et kirsebær: Sorter det som skjer. # Kirsebærblomsten åpner seg|Blomsten blir pollinert|Kronbladene faller av|Fruktknuten sveller|Kirsebæret er modent med en stein inni # Kirsebæret kommer etter blomsten. Hva må skje først? # Uten pollinering blir det ikke noe kirsebær. Når frøet er på vei, trenger ikke blomsten kronbladene lenger. Frøet ligger inni steinen.
 `)
 };
 const poD = trykkene("pollinering", `
@@ -256,7 +260,7 @@ femte({
   forklar: () => [
     { t: "En bie summer rundt i hagen. Den er ute etter søt nektar. Men uten å vite det gjør bia en viktig jobb for blomstene. Trykk på delene, og finn ut hvordan blomsten er bygd.", f: F.bilde("blomst", { utforsk: true }) },
     { t: "**Pollenet** lages i støvknappene. Det fester seg i pelsen på bia og blir med til neste blomst. Der setter det seg på det klebrige **arret**. Nå er blomsten **pollinert**.", f: F.bilde("pollinering", { navn: ["bie", "stovknapp", "arr"] }) },
-    { t: "Pollenet vokser et tynt rør ned til **frøemnet**. Når de to cellene smelter sammen, begynner et **frø** å vokse. Fruktknuten rundt kan bli til en frukt, som et eple.", f: F.bilde("pollinering", { navn: ["pollenror", "froemne"], lys: ["pollenror", "froemne", "arr"] }) },
+    { t: "Pollenet vokser et tynt rør ned til **frøemnet**. Når de to cellene smelter sammen, begynner et **frø** å vokse. Fruktknuten rundt kan bli til en frukt, som et kirsebær.", f: F.bilde("pollinering", { navn: ["pollenror", "froemne"], lys: ["pollenror", "froemne", "arr"] }) },
     { t: "Et frø er en liten plante med matpakke. Det trenger **vann, luft og passe varme** for å spire. Lys og jord trenger det først når matpakken er tom.", f: F.bilde("fro", { navn: true }) },
     { t: "Frøene bør bort fra morplanten, for der er det skygge. Trykk på bildene, og se fire måter å reise på. Ikke bland med pollinering: Den kommer **før** det blir frø.", f: F.bilde("frospredning", { utforsk: true, navn: true }) },
     { t: "Ikke alle planter har blomster. **Moser** og **bregner** sprer seg med **sporer**, små støvkorn uten matpakke. **Bartrær** har frø i kongler. **Blomsterplanter** har frøene i en fruktknute.", f: kol(F.plante("bjornemose", { b: 80 }), F.plante("bregne", { b: 80 }), F.plante("gran", { b: 80 }), F.plante("blaklokke", { b: 80 })) },
@@ -289,6 +293,7 @@ const stiN = (N, r) => { const s = [r.av(N.niv[0])]; for (;;) { const v = spist(
 FIG.n_pil = () => F.naeringskjede(["gress", "hare", "rev"], {}); FIG.n_skog = () => nettF(NETT[0]); FIG.n_hav = () => nettF(NETT[1]); FIG.n_fjell = () => nettF(NETT[2]);
 FIG.n_lemen = () => F.graf({ x: [0, 8], y: [0, 50], steg: 1, stegY: 10, xnavn: "år", ynavn: "", h: 260, linje: [[[1, 5], [2, 20], [3, 45], [4, 8], [5, 4], [6, 22], [7, 42]], [[1, 2], [2, 4], [3, 14], [4, 20], [5, 5], [6, 4], [7, 13]]].flatMap((l, j) => l.slice(1).map(([x, y], i) => ({ x1: l[i][0], y1: l[i][1], x2: x, y2: y, farge: j ? "oransje" : "bla", b: 3.5, stiplet: !!j }))), punkt: [{ x: 3, y: 45, navn: "lemen", farge: "bla" }, { x: 4, y: 20, navn: "fjellrev", farge: "oransje" }] });
 FIG.n_bur = () => F.tabell([["Blader i", "Etter 1 måned", "Etter 6 måneder"], ["Fin netting", "95 % igjen", "70 % igjen"], ["Grov netting", "80 % igjen", "20 % igjen"]]);
+tenkt("n_lemen", "n_bur");
 const rolK = kurvene(["Produsent", "Planteeter", "Rovdyr", "Nedbryter"], `
 0 # Gress # Det lager sin egen mat med sollys. # 1234
 0 # Bjørk # Treet lager sin egen mat med sollys. # 1234
@@ -343,13 +348,13 @@ const nQ = lesQ(`
 34 # Lodda blir nesten borte i et par år. Hva skjer trolig med lunden i dette nettet? # Den må spise mer sild # Den dør med en gang ~ Den har også annen mat.|Den begynner å spise planteplankton ~ Lunden spiser fisk.|Den får mer mat enn før # Lunden spiser både lodde og sild. Når den ene blir borte, må den leve mer av den andre. # Har lunden mer enn én slags mat? # n_hav
 34 # Hvorfor finnes det flere harer enn gauper? # Det går mindre energi videre for hvert ledd # Harer er flinkere til å gjemme seg|Gauper liker ikke skog|Gauper spiser planter når de er sultne ~ Gaupa er et rovdyr. # Én gaupe trenger svært mange byttedyr. Bare en liten del av energien i gresset når helt fram til gaupa. # Hvor mange harer må en gaupe ha på ett år?
 34 # Hva skjer trolig med musene i skogen hvis alle uglene forsvinner? # De blir flere en stund # De blir færre med en gang ~ De har jo mistet en fiende.|De slutter å spise gress|De blir til rovdyr # Færre fiender gir flere mus. Etter en stund kan det bli så mange at de mangler mat, eller at reven får det bedre. # Er ugla en venn eller en fiende for musa? # n_skog
-4 # Grafen viser lemen (blå) og fjellrev (oransje, stiplet) i et fjellområde. Når er det flest fjellrev? # Året etter at det var flest lemen # Året før det var flest lemen|Samme år som det var færrest lemen ~ Det var færrest lemen i år 5.|Det er like mange hvert år # Flest lemen er det i år 3, og flest rev i år 4. Reven får mange unger når det er mye mat. # Finn den høyeste toppen på hver av linjene. # n_lemen
+4 # Grafen viser lemen (blå) og fjellrev (oransje, stiplet) i et fjellområde. Når er det flest fjellrev? # Året etter at det var flest lemen # Året før det var flest lemen|Da det var færrest lemen ~ Det var færrest lemen i år 5.|Det er like mange hvert år # Flest lemen er det i år 3, og flest rev i år 4. Reven får mange unger når det er mye mat. # Finn den høyeste toppen på hver av linjene. # n_lemen
 4 # Blader ble lagt i poser i jorda. Fin netting slipper bare inn sopp og bakterier. Grov netting slipper også inn meitemark. Hva viser tabellen? # Smådyrene gjør nedbrytingen raskere # Smådyrene gjør nedbrytingen saktere ~ Sammenlign hvor mye som er igjen etter 6 måneder.|Bare meitemark kan bryte ned blader ~ I den fine nettingen ble også noe borte.|Bladene blir ikke brutt ned i jord # Med meitemark var det 20 % igjen, uten var det 70 %. Marken biter opp løvet, så sopp og bakterier lettere får tak. # Sammenlign de to radene. # n_bur
 45 # En bonde sprøyter bort alle bladlus. Marihønene i åkeren spiser bare bladlus. Hva skjer trolig neste år hvis det kommer nye bladlus? # Det er få marihøner til å stoppe dem # Marihønene er flere enn før ~ De mistet jo maten sin.|Bladlusene spiser marihønene|Bladlusene blir til marihøner # Uten mat forsvinner marihønene. Da får de nye bladlusene være i fred og kan bli svært mange. # Hva skjer med et rovdyr når maten blir borte?
-45 # Hvilket dyr klarer seg best når én slags mat blir borte? # Et dyr som spiser mange slags mat # Et dyr som bare spiser én ting ~ Det mister alt på en gang.|Det største dyret i nettet|Det raskeste dyret i nettet # Reven spiser mus, harer, fugler, bær og åtsler. Blir det lite mus, finner den noe annet. # Tenk på reven.
-45 # En miljøgift løser seg ikke opp, men følger med maten. Hvem får mest i seg? # Rovdyret øverst i kjeden # Planten nederst i kjeden ~ Den tar bare opp litt.|Nedbryteren, for den er minst|Alle får akkurat like mye # Haren spiser mange planter, og rovdyret spiser mange harer. Giften samler seg opp for hvert ledd. # Hvem har spist flest ledd nedenfor seg?
-5 # Hva passer best med grafen? # Lemen styrer hvor mange fjellrev det blir # Fjellrev er mat for lemen ~ Det er motsatt.|Det blir alltid flere og flere av begge|Fjellreven trenger ikke lemen # Når lemenbestanden faller fra 45 til 8, faller reven året etter fra 20 til 5. Reven følger maten. # Hvem endrer seg først? # n_lemen
-5 # En elev tegner en kjede: sol → sopp → hare → gaupe. Hva er feil? # Soppen lager ikke mat av sollys # Gaupa spiser ikke hare ~ Det gjør den.|Sola har ikke noe med mat å gjøre ~ Nesten all energi i naturen kommer fra sola.|Haren er et rovdyr # Produsenten må være en plante eller alge. Sopp må leve av noe andre har laget. # Hvem skal stå rett etter sola?
+45 # Hvilket dyr klarer seg best når én slags mat blir borte? # Et dyr som spiser mange slags mat # Et dyr som spiser én ting ~ Det mister alt på en gang.|Det største dyret i nettet|Det raskeste dyret i nettet # Reven spiser mus, harer, fugler, bær og åtsler. Blir det lite mus, finner den noe annet. # Tenk på reven.
+45 # En miljøgift blir ikke brutt ned, men følger med maten. Hvem får mest i seg? # Rovdyret øverst i kjeden # Planten nederst i kjeden ~ Den tar bare opp litt.|Nedbryteren, for den er minst|Alle får akkurat like mye # Haren spiser mange planter, og rovdyret spiser mange harer. Giften samler seg opp for hvert ledd. # Hvem har spist flest ledd nedenfor seg?
+5 # Hva passer best med grafen? # Lemen styrer hvor mange fjellrev det blir # Fjellrev er mat for lemen ~ Det er motsatt.|Det blir bare flere av begge|Fjellreven trenger ikke lemen # Når lemenbestanden faller fra 45 til 8, faller reven året etter fra 20 til 5. Reven følger maten. # Hvem endrer seg først? # n_lemen
+5 # En elev tegner en kjede: sol → sopp → hare → gaupe. Hva er feil? # Soppen lager ikke mat av sollys # Gaupa spiser ikke hare ~ Det gjør den.|Sola gir ikke energi ~ Nesten all energi i naturen kommer fra sola.|Haren er et rovdyr # Produsenten må være en plante eller alge. Sopp må leve av noe andre har laget. # Hvem skal stå rett etter sola?
 `), nP = lesP(`
 12 # Pila går fra maten til den som spiser # Pila går fra den som spiser, til maten
 12 # Planter er produsenter # Rovdyr er produsenter
@@ -424,7 +429,7 @@ const dQ = lesQ(`
 12 # I hvilken retning ser vi at sola står opp? # I øst # I vest ~ Der går den ned.|I nord|Rett over oss # Jorda snurrer mot øst, så vi ser sola først der. # Er det øst eller vest som kommer først inn i lyset?
 12 # Det er midt på dagen i Norge. Hvordan er det midt på den andre siden av jorda? # Det er natt # Det er også midt på dagen ~ Sola kan bare lyse på den ene halvdelen om gangen.|Det er sommer der hver dag|Det er alltid natt der ~ Jorda snurrer, så de får dag når vi har natt. # Når vi vender mot sola, vender den andre siden bort. # Hvor mye av jorda kan sola lyse på samtidig? # d_glob
 23 # Det ser ut som sola flytter seg over himmelen. Hva skjer egentlig? # Jorda snurrer, og vi snurrer med # Sola går rundt jorda én gang i døgnet ~ Slik trodde mange før. Vi vet nå at det er jorda som snurrer.|Sola hopper fra sky til sky|Himmelen glir forbi, og jorda står stille # Det er som på en karusell: Trærne ser ut til å suse forbi, men det er du som går rundt. # Tenk på hvordan det er å sitte i en karusell.
-23 # Hvorfor merker vi ikke at jorda snurrer? # Alt rundt oss følger med i samme jevne fart # Jorda snurrer bare når vi sover|Jorda snurrer for sakte til å merkes ~ I Oslo går det i over 800 kilometer i timen!|Lufta står stille og holder oss fast ~ Lufta snurrer med jorda. # I et fly merker du heller ikke farten når det flyr jevnt. Du merker bare endringer. # Når merker du at en bil kjører?
+23 # Hvorfor merker vi ikke at jorda snurrer? # Alt rundt oss følger med # Jorda snurrer bare når vi sover|Jorda snurrer for sakte til å merkes ~ I Oslo går det i over 800 kilometer i timen!|Lufta står stille og holder oss fast ~ Lufta snurrer med jorda. # I et fly merker du heller ikke farten når det flyr jevnt. Du merker bare endringer. # Når merker du at en bil kjører?
 23 # Når er skyggen din kortest? # Når sola står høyest # Når sola går ned ~ Da er skyggen svært lang.|Når det er overskyet|Rett etter soloppgang ~ Da står sola lavt, og skyggen er lang. # Når sola står høyt, kommer lyset ovenfra, og det blir bare en kort skygge. # Tenk på en lommelykt som lyser ovenfra eller fra siden.
 23 # Er stjernene på himmelen om dagen også? # Ja, men himmelen er for lys til å se dem # Nei, de kommer fram om natta ~ De er der hele tiden.|Nei, de faller ned hver morgen|Ja, men de er slått av # Lyset fra sola gjør himmelen lyseblå og mye lysere enn stjernene. # Hva hindrer deg i å se en svak lampe ute i sola?
 34 # Når er skyggen kortest i tabellen, og hva betyr det? # Kl. 12, da står sola høyest # Kl. 8, da står sola lavest ~ Da er skyggen lengst.|Kl. 16, da er det varmest|Skyggen er like lang hele dagen # Skyggen er 1,7 meter kl. 12. Kort skygge betyr høy sol. # Finn det minste tallet. # d_skygge
@@ -540,7 +545,7 @@ const arQ = lesQ(`
 45 # Hvorfor har vi skuddår hvert fjerde år? # Jorda bruker 365 døgn og omtrent 6 timer rundt sola # Jorda snurrer saktere hvert fjerde år|Månen trenger en ekstra dag|Februar er for kort til å telle # 6 timer fire ganger blir 24 timer, altså ett ekstra døgn. Det legger vi til som 29. februar. # Hva blir 6 timer ganger 4?
 5 # En elev sier: «Det er varmest om sommeren fordi jorda er nærmest sola da.» Hvilket argument viser best at det er feil? # Australia har vinter når vi har sommer # Sola er gul både sommer og vinter|Det kan regne om sommeren også|Sommerferien varer i åtte uker # Var det avstanden, måtte hele jorda ha hatt sommer samtidig. Men nord og sør har motsatte årstider. # Hva ville avstanden bety for Australia?
 5 # Søylene viser dagslyset i Oslo den 21. i hver måned. Omtrent hvor mye er det den **5. mai**? # Mellom 15 og 17,5 timer # Under 12 timer ~ 5. mai er etter jevndøgn, så dagen er lengre enn 12 timer.|Nøyaktig 19 timer ~ Det er på det lengste, i juni.|Over 20 timer # 5. mai ligger mellom 21. april (15 timer) og 21. mai (17,5 timer). # Mellom hvilke to søyler ligger datoen? # a_lys
-5 # Du skal teste om skrått lys varmer dårligere. Du har to like, svarte papirbiter, to termometre og én sterk lampe. Hva må være likt? # Avstanden til lampen og tiden # Vinkelen på papirbitene ~ Det er den du undersøker. Den skal være forskjellig.|Bare fargen på bordet|Temperaturen til slutt ~ Det er den du måler. # Bare vinkelen skal være forskjellig. Avstand, tid, lampe og papir må være likt. # Hva er det eneste som skal være forskjellig?
+5 # Du skal teste om skrått lys varmer dårligere. Du har to like, svarte papirbiter, to termometre og én lampe. Hva må være likt? # Avstanden til lampen og tiden # Vinkelen på papirbitene ~ Det er den du undersøker. Den skal være forskjellig.|Bare fargen på bordet|Temperaturen til slutt ~ Det er den du måler. # Bare vinkelen skal være forskjellig. Avstand, tid, lampe og papir må være likt. # Hva er det eneste som skal være forskjellig?
 `), arP = lesP(`
 12 # Jorda går rundt sola på ett år # Jorda går rundt sola på ett døgn
 12 # Om sommeren står sola høyt på himmelen # Om sommeren står sola lavt på himmelen

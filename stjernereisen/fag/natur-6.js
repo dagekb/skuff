@@ -102,7 +102,7 @@ const undersokQ = (r, n) => {
 const MAALINGER = [
   ["Vann (°C)", [10, 25, 40, 55], "Tid (s)", [190, 120, 70, 35], 5, "Sukker løses fortere i varmt vann enn i kaldt.", "Sukker løses like fort i kaldt og varmt vann.", "Sukker (g)", 5, 5, "sukker"],
   ["Snor (cm)", [20, 40, 60, 80], "Tid på 10 svingninger (s)", [9, 13, 16, 18], 0, "En lang pendel svinger saktere enn en kort.", "Lengden på snora har ingenting å si for hvor fort pendelen svinger.", "Lodd (g)", 50, 50, "pendelen"],
-  ["Lodd (g)", [50, 100, 150, 200], "Tid på 10 svingninger (s)", [14.2, 14.1, 14.2, 14.1], 0, "Massen til loddet har nesten ingenting å si for svingetiden.", "Et tungt lodd svinger mye fortere enn et lett.", "Snor (cm)", 50, 10, "loddet"],
+  ["Lodd (g)", [50, 100, 150, 200], "Tid på 10 svingninger (s)", [14.2, 14.1, 14.2, 14.1], 0, "Massen til loddet har nesten ingenting å si for svingetiden.", "Et tungt lodd svinger mye fortere enn et lett.", "Utslag (°)", 10, 5, "loddet"],
   ["Rampe (cm)", [10, 20, 30, 40], "Rullelengde (cm)", [65, 130, 190, 245], 6, "Bilen ruller lenger når rampen er høyere.", "Bilen ruller like langt uansett hvor høy rampen er.", "Bil (g)", 80, 20, "bilen"],
   ["Skjerm (cm)", [20, 30, 40, 50], "Falltid (s)", [1.1, 1.5, 1.9, 2.4], 0, "En stor fallskjerm synker saktere enn en liten.", "En stor fallskjerm synker fortere enn en liten.", "Lodd (g)", 20, 10, "fallskjermen"],
   ["Lag med ull", [0, 1, 2, 3], "Etter 20 min (°C)", [41, 50, 55, 58], 1, "Flere lag med ull holder bedre på varmen.", "Antall lag med ull har ingenting å si for temperaturen.", "Vann (dl)", 2, 1, "koppen"],
@@ -302,13 +302,13 @@ lag({
 3 # Hvilken figur passer best til å vise hvor mange fugler av fire arter du så? # Et søylediagram # Et termometer|En lang tekst uten tall|Et kart over hele verden # Én søyle for hver art gjør det lett å sammenligne. # Hva viser antall i grupper?
 3 # To observasjoner: Det er sot i taket, og det lukter røyk. Hva er en rimelig slutning? # Noe har brent her # Taket er malt svart med vilje|Det er sot i taket~Det er en av observasjonene.|Huset har alltid luktet slik # Slutningen må passe med **begge** observasjonene. # Hva kan forklare begge deler på én gang?
 3 # Hva bør stå i rapporten under **feilkilder**? # Det som kan ha gjort målingene unøyaktige # Navnene på dem som gjorde feil|Det vi lærte om naturen|En unnskyldning for at hypotesen var gal # Da kan andre vurdere hvor sikre tallene er, og gjøre forsøket bedre. # Hva hjelper leseren å vite?
-4 # Fatima spør elever i kantina om de liker skolematen, og 95 % sier ja. Hva er feilkilden? # De som ikke liker maten, sitter kanskje ikke i kantina # Hun spurte for mange|Mat kan ikke undersøkes|Prosenter er alltid feil # Hun har bare spurt dem som er der. Da får hun ikke vite hva alle mener. # Hvem fikk hun **ikke** spurt?
+4 # Fatima spør elever i kantina om de liker skolematen, og 95 % sier ja. Hva er feilkilden? # De som ikke liker maten, sitter kanskje ikke i kantina # Elevene i kantina er for unge til å ha en mening om mat|Fatima burde heller ha smakt på maten selv først|Tallet 95 er for høyt til at det kan stemme # Hun har bare spurt dem som er der. Da får hun ikke vite hva alle mener. # Hvem fikk hun **ikke** spurt?
 4 # En termometer-app viser alltid 2 grader for mye. Du måler 20, 21 og 22 grader i tre rom. Hva kan du likevel stole på? # Forskjellen mellom rommene # Temperaturen i hvert rom|Gjennomsnittet av de tre|Ingenting av det # Når feilen er lik hver gang, er forskjellene riktige. Selve temperaturene er 18, 19 og 20. # Hva skjer med forskjellen når alle tallene er 2 for høye?
 4 # Elevene vet hvilken saft som er dyrest, og de sier at den smaker best. Hvordan kan de gjøre testen bedre? # Smake uten å vite hvilken saft som er hvilken # Smake bare på den dyre|La den som kjøpte saften, bestemme|Spørre hva reklamen sier # Det vi tror, kan påvirke det vi smaker. I en **blindtest** vet vi ikke hva vi får. # Hva om glassene bare var merket A og B?
 4 # Du telte 12 mark i én boks jord fra skolegården. Hva kan du si? # Det var 12 mark i den boksen # Det er 12 mark i hele skolegården|Alle bokser med jord har 12 mark|Skolegården har flere mark enn skogen # Du har bare undersøkt én boks. Du må ta flere prøver, også andre steder, for å si mer. # Hva har du egentlig sett?
 4 # Hvilken setning viser best **årsak og virkning**? # Isen smeltet fordi vannet ga den varme # Isen smeltet på en tirsdag|Isen var firkantet, og vannet var blått|Isen smeltet, og Jon hadde genser # «Fordi» forbinder årsaken (varme) med virkningen (isen smelter). # Hvilken setning forklarer hvorfor?
 4 # Hvordan kan dere gjøre feilen mindre når dere tar tiden på noe som bare tar ett sekund? # Måle ti på rad og dele på ti # Måle bare én gang, veldig fort|Runde av til nærmeste minutt|La den raskeste løperen ta tiden # Reaksjonstiden din gir en feil på noen tideler. Deler du den på ti, blir den mye mindre. # Slik målte vi pendelen.
-5 # Et TV-program sier: «Folk som spiser frokost, gjør det bedre på skolen. Altså blir du flinkere av frokost.» Hva er innvendingen? # Noe annet kan også være ulikt, for eksempel hvor mye de sover # Frokost er ikke mat|Tallene må være oppdiktet|Skole og mat kan aldri undersøkes # At to ting følges ad, beviser ikke at den ene er årsaken. Søvn, stress og hjemmeforhold kan også spille inn. # Hva mer kan være forskjellig mellom gruppene?
+5 # Et TV-program sier: «Folk som spiser frokost, gjør det bedre på skolen. Altså blir du flinkere av frokost.» Hva er innvendingen? # Noe annet kan også være ulikt, for eksempel hvor mye de sover # Frokost er alltid usunt, uansett hva man spiser til frokost|TV-programmer har aldri rett når de snakker om skole|Ingen kan måle hvor godt noen gjør det på skolen # At to ting følges ad, beviser ikke at den ene er årsaken. Søvn, stress og hjemmeforhold kan også spille inn. # Hva mer kan være forskjellig mellom gruppene?
 5 # To lag måler det samme. Lag A får 20, 21, 20 og 21. Lag B får 12, 29, 17 og 24. Hvilket lag er **mest sikkert** på tallet sitt? # Lag A, for målingene ligger tett # Lag B, for de fant både små og store tall|Like sikre, for gjennomsnittet er like stort~Snittet er 20,5 hos begge, men lag B har stor spredning.|Lag B, for de har det høyeste tallet # Begge får 20,5 i snitt. Når målingene spriker mye, vet vi mindre om hva som er riktig. # Hvor langt er det fra det laveste til det høyeste tallet hos hvert lag?
 5 # En forsker får betalt av en brusfabrikk, og finner at brus er sunt. Hva bør du gjøre? # Se etter andre undersøkelser av det samme # Tro på det, for hen er forsker|Si at alle forskere lyver|Kjøpe mer brus # Den som betaler, kan ha et ønske om svaret. Da er det ekstra viktig at andre, uavhengige forskere finner det samme. # Hvem tjener på dette resultatet?
 5 # Dere målte bredden av skolegården med skritt og fikk 80, 84 og 79. Hvilken måte å skrive resultatet på er mest **ærlig**? # Omtrent 81 skritt, med noen skritts usikkerhet # Nøyaktig 81,000 skritt|80 skritt, for det er et rundt tall|84 skritt, for det er best å ta med alt # Snittet er 81. Målingene spriker med noen skritt, og det bør leseren få vite. # Hvor nøyaktig er et skritt?
@@ -400,8 +400,8 @@ const hendQ = (r, n) => {
 /* Massen er den samme: lukket flaske, og åpent glass der gassen slipper ut */
 const masseQ = (r, n) => {
   const vann = r.hel(4, 18) * 25, tab = r.av([2, 3, 4, 5]), flaske = r.hel(4, 12) * 10, sum = vann + tab + flaske;
-  if (n < 4 || r.sjanse(.4)) return { type: "tall", sp: `En flaske med lokk veier ${flaske} g. Oppi er det ${vann} g vann. Elevene slipper en brusetablett på ${tab} g oppi og skrur på lokket. Det bobler. Hva viser vekta etterpå?`, svar: sum, enhet: "g", hvis: { [sum - tab]: "Tabletten er borte, men stoffene i den er fortsatt i flaska." }, losning: `Ingenting slipper ut når lokket er på. Tabletten er blitt til andre stoffer, men de veier like mye: $${flaske}+${vann}+${tab}=${sum}$ gram.`, hint: "Kan noe komme ut av flaska?" };
-  const gass = r.av([1, 2, 3]) / (r.sjanse(.5) ? 1 : 2), slutt = sum - gass; return { type: "tall", sp: `Et **åpent** glass med vann og en brusetablett veier ${sum} g før tabletten møter vannet. Når boblingen er over, viser vekta ${tall(slutt)} g. Hvor mange gram gass har sluppet ut i lufta?`, svar: rd(sum - slutt), enhet: "g", losning: `Massen forsvinner aldri. Det som mangler på vekta, er gassen som slapp ut: $${sum}-${tall(slutt)}=${tall(gass)}$ gram.`, hint: "Hvor er stoffene som ikke lenger er i glasset?" };
+  if (n < 4 || r.sjanse(.4)) return { type: "tall", sp: `En solid plastflaske med lokk veier ${flaske} g. Oppi er det ${vann} g vann. Læreren slipper en brusetablett på ${tab} g oppi og skrur på lokket. Det bobler. Hva viser vekta etterpå?`, svar: sum, enhet: "g", hvis: { [sum - tab]: "Tabletten er borte, men stoffene i den er fortsatt i flaska." }, losning: `Ingenting slipper ut når lokket er på. Tabletten er blitt til andre stoffer, men de veier like mye: $${flaske}+${vann}+${tab}=${sum}$ gram. Slike forsøk gjør vi bare sammen med læreren, for gassen presser på flaska.`, hint: "Kan noe komme ut av flaska?" };
+  const gass = r.av([.5, 1, 1.5, 2]), slutt = sum - gass; return { type: "tall", sp: `Et **åpent** glass med vann og to brusetabletter veier ${sum} g før tablettene møter vannet. Når boblingen er over, viser vekta ${tall(slutt)} g. Hvor mange gram gass har sluppet ut i lufta?`, svar: rd(sum - slutt), enhet: "g", losning: `Massen forsvinner aldri. Det som mangler på vekta, er gassen som slapp ut: $${sum}-${tall(slutt)}=${tall(gass)}$ gram.`, hint: "Hvor er stoffene som ikke lenger er i glasset?" };
 };
 /* Partikkelbokser før og etter */
 const BOKS = [[{ H2: 6, O2: 3 }, { H2O: 6 }, "hydrogen", "oksygen", "vann"], [{ C: 5, O2: 5 }, { CO2: 5 }, "karbon", "oksygen", "karbondioksid"], [{ CH4: 3, O2: 6 }, { CO2: 3, H2O: 6 }, "metan", "oksygen", "karbondioksid og vann"], [{ N2: 4, O2: 3 }, null, "nitrogen", "oksygen"], [{ He: 5, O2: 4 }, null, "helium", "oksygen"], [{ H2O: 5, CO2: 2 }, null, "vann", "karbondioksid"], [{ N2: 3, H2: 5 }, null, "nitrogen", "hydrogen"]];
@@ -503,7 +503,7 @@ lag({
   K: `1 # Slik gjør du forsøket med natron og eddik. # Sett et glass i vasken|Ha en skje natron i glasset|Hell på litt eddik|Se og hør på boblene|Skyll glasset med vann
 2 # Hva skjer når du tenner et stearinlys? # Fyrstikken gir varme|Stearinen ved veken smelter|Veken suger opp den flytende stearinen|Stearinen blir til gass|Gassen reagerer med oksygen og brenner
 3 # Slik ruster en sykkel som står ute. # Regn og luft kommer til en ripe i lakken|Jernet reagerer med vann og oksygen|Det blir et brunt belegg av rust|Rusten smuldrer opp|Nytt jern kommer fram og begynner å ruste
-4 # Undersøk om gass har masse. # Vei en lukket flaske med vann og en tablett som henger over|Rist så tabletten faller i vannet|Vent til boblingen er over|Vei den lukkede flaska igjen|Skru av lokket og vei en siste gang
+4 # Undersøk sammen med læreren om gass har masse. # Vei en lukket plastflaske med vann og en tablett som henger over|Rist så tabletten faller i vannet|Vent til boblingen er over|Vei den lukkede flaska igjen|Skru av lokket og vei en siste gang
 5 # Sorter fra den **tregeste** til den **raskeste** reaksjonen. # Et kobbertak blir grønt|En spiker ruster i saltvann|En brusetablett bobler i vann|En fyrstikk flammer opp`,
   Y: `1 # Når ved brenner, blir det laget [nye stoffer|mer ved|is]. Det er en [kjemisk reaksjon|faseovergang|måling].
 2 # Jern ruster når det får både [vann|sand|lys] og [oksygen|sukker|varme].
@@ -559,7 +559,7 @@ const formelQ = (r, n) => {
   const k = r.av(st); return { type: "tall", sp: `**${f}** er formelen for ${navn}. Hvor mange ${k}atomer (${TEGNET[k]}) er det i formelen?`, svar: a[k], enhet: "", losning: `${f}: ${alt}. ${regel}`, hint: regel };
 };
 /* pH */
-const PH = [["magesaft", 1], ["sitronsaft", 2], ["cola", 3], ["eddik", 3], ["tomat", 4], ["svart kaffe", 5], ["melk", 7], ["rent vann", 7], ["sjøvann", 8], ["natron i vann", 8], ["såpevann", 10], ["avløpsåpner", 14]];
+const PH = [["magesaft", 1], ["sitronsaft", 2], ["cola", 3], ["eddik", 3], ["tomat", 4], ["svart kaffe", 5], ["rent vann", 7], ["sjøvann", 8], ["natron i vann", 8], ["såpevann", 10], ["avløpsåpner", 14]];
 const phQ = (r, n) => {
   const slag = p => p < 7 ? "surt" : p > 7 ? "basisk" : "nøytralt", v = r.hel(1, 3);
   if (v === 1) { const x = r.av(PH.filter(y => y[0] !== "melk")); return { type: "valg", sp: `**${stor1(x[0])}** har pH omtrent ${x[1]}. Er det surt, nøytralt eller basisk?`, valg: ["surt", "nøytralt", "basisk"], svar: slag(x[1]), losning: `pH under 7 er surt, 7 er nøytralt, og over 7 er basisk. ${stor1(x[0])} har pH ${x[1]}, altså **${slag(x[1])}**.`, hint: "Hvor ligger tallet sammenlignet med 7?" }; }
@@ -596,12 +596,12 @@ lag({
 2 # Hva viser boksen? # En kjemisk forbindelse, for hvert molekyl har to slags atomer # Et grunnstoff, for alle molekylene er like~Alle er like, men hvert av dem har to slags atomer.|En blanding, for det er to farger|Tomt rom # Alle molekylene er like, og i hvert av dem henger hydrogen og oksygen sammen. Det er vann. # Henger de to fargene sammen? # vannboks
 2 # Hva viser boksen? # En blanding av to gasser # Én kjemisk forbindelse|Bare ett grunnstoff|Et fast stoff # Det er to slags molekyler som ikke henger sammen: nitrogen og oksygen. Det ligner på luft. # Er alle molekylene like? # luftboks
 2 # pH i rent vann er 7. Hva kaller vi det? # nøytralt # surt|basisk|giftig # Under 7 er surt, over 7 er basisk, og 7 er nøytralt. # Det ligger midt på skalaen.
-2 # Hvordan skiller du sand fra vann? # Hell det gjennom et filter # Bruk en magnet|Rør fortere|Frys sanden # Sandkornene er for store til å gå gjennom filteret. # Hva er forskjellig: størrelse, farge eller lukt?
+2 # Hvordan skiller du sand fra vann? # Hell det gjennom et filter # Bruk en sterk magnet|Tilsett litt mer salt|Frys alt sammen til is # Sandkornene er for store til å gå gjennom filteret. # Hva er forskjellig: størrelse, farge eller lukt?
 2 # Hvilken gass er det mest av i lufta? # nitrogen # oksygen~Oksygen er det omtrent 21 % av.|karbondioksid|helium # Omtrent 78 % av tørr luft er nitrogen, og omtrent 21 % er oksygen. # Det er ikke den vi trenger for å puste.
-2 # Hva er en **indikator**? # Et stoff som skifter farge etter pH # Et apparat som måler vekt|En regel for sikkerhet|Et grunnstoff # Rødkålsaft er en indikator du kan lage selv. # Den indikerer, altså viser, noe.
+2 # Hva er en **indikator**? # Et stoff som skifter farge etter pH # Et stoff som gjør alt surt|Et apparat som veier stoffer|En annen måte å skrive pH på # Rødkålsaft er en indikator du kan lage selv. # Den indikerer, altså viser, noe.
 3 # Hva betyr det lille totallet i **CO₂**? # Det er to oksygenatomer # Det er to karbonatomer~Tallet hører til bokstaven foran.|Stoffet er dobbelt så tungt|Det er to molekyler # Tallet hører til O, som står foran det. Karbon har ikke noe tall, så der er det ett atom. # Hvilken bokstav står rett foran tallet?
-3 # Oksygen i lufta og oksygen i vann: Hva er forskjellen? # I lufta er oksygenatomene bundet til hverandre, i vannet til hydrogen # Det er ulike slags atomer|I vann er det ikke oksygenatomer|I lufta er oksygenet flytende # O₂ er et grunnstoff. H₂O er en forbindelse med helt andre egenskaper. # Hvem henger oksygenatomene sammen med?
-3 # Hvorfor er saltvann en blanding og ikke en forbindelse? # Du kan skille dem ved å la vannet fordampe # Saltet er usynlig|Saltvann finnes i havet|Vann og salt er begge hvite # Saltet og vannet er ikke bundet sammen til ett nytt stoff. Mengden salt kan også variere. # Hva blir igjen når vannet er borte?
+3 # Oksygen i lufta og oksygen i vann: Hva er forskjellen? # I lufta er oksygenatomene bundet til hverandre, i vannet til hydrogen # Oksygenet i lufta er en gass, og i vannet er det blitt til små steiner|I lufta er det to slags oksygenatomer, i vannet er det bare ett slag # O₂ er et grunnstoff. H₂O er en forbindelse med helt andre egenskaper. # Hvem henger oksygenatomene sammen med?
+3 # Hvorfor er saltvann en blanding og ikke en forbindelse? # Du kan skille dem ved å la vannet fordampe # Fordi salt og vann ikke har noen atomer|Fordi saltvann bare finnes ute i havet|Fordi vannet blir til salt når det blir kaldt # Saltet og vannet er ikke bundet sammen til ett nytt stoff. Mengden salt kan også variere. # Hva blir igjen når vannet er borte?
 3 # Du har en blanding av jernspon og sand. Hva er den lureste måten å skille dem på? # Bruke en magnet # Koke blandingen|Helle den gjennom et filter~Både jern og sand blir liggende i filteret.|Riste hardt # Jern er magnetisk, og det er ikke sand. # Hvilken egenskap har jern som sand ikke har?
 3 # Rødkålsaften blir **rød** i en væske. Hva kan det være? # eddik # såpevann|vann|natron i vann # Rød farge viser at væska er sur. Eddik har pH rundt 3. # Hvilken av disse smaker surt?
 3 # Natron og sitronsyre er trygge i små mengder. Avløpsåpner er farlig. Hvorfor? # Avløpsåpner er så basisk at den etser # Alle basiske stoffer er farlige~Natron er også basisk.|Avløpsåpner er for sur|Avløpsåpner er flytende # Svært sterke baser og syrer kan ødelegge hud og øyne. pH 14 er lengst ute på skalaen. # Se hvor langt ute på pH-skalaen de er.
@@ -609,7 +609,7 @@ lag({
 4 # Både blyant (grafitt) og diamant består bare av karbonatomer. Hvorfor er de så ulike? # Atomene er satt sammen på ulike måter # Diamant har større atomer|Grafitt er en blanding|Diamant er kaldere # I grafitt ligger atomene i lag som glir av når du skriver. I diamant henger de fast i hverandre i alle retninger. # Hva kan være forskjellig når atomene er like?
 4 # Hva er minst surt av disse? # svart kaffe, pH 5 # cola, pH 3|sitronsaft, pH 2|magesaft, pH 1 # Jo nærmere 7, jo mindre surt. # Hvilket tall er nærmest 7?
 4 # Magen din har syre med pH rundt 1 til 2. Hva er den bra for? # Å bryte ned mat og drepe bakterier # Å gjøre maten søt|Å kjøle ned maten|Å lage blod # Slimhinnen i magesekken beskytter deg mot din egen syre. # Hva kan skumle bakterier i maten gjøre?
-4 # Hvordan får du rent salt av en blanding av salt og sand? # Røre i vann, filtrere, og la vannet fordampe # Filtrere, og så røre i vann|Bruke en magnet to ganger|Koke blandingen tørr med én gang # Saltet løses i vannet og går gjennom filteret, mens sanden blir igjen. Så fordamper vannet. # Hvilket av stoffene løser seg i vann?
+4 # Hvordan får du rent salt av en blanding av salt og sand? # Røre i vann, filtrere, og la vannet fordampe # Bruke en magnet til å trekke ut saltet|Fryse blandingen til is og dele den i to|Røre i vann og drikke opp det som flyter # Saltet løses i vannet og går gjennom filteret, mens sanden blir igjen. Så fordamper vannet. # Hvilket av stoffene løser seg i vann?
 4 # Hva kan skje hvis noen blander klor og et surt rengjøringsmiddel? # Det kan bli laget giftig gass # Det blir vanlig vann|Det blir dobbelt så rent|Ingenting, for begge er såper # Derfor står det på flaskene at de ikke skal blandes. Lukter det stikkende: gå ut i frisk luft, og si fra til en voksen. # Hvorfor finnes det advarsler på flaska?
 5 # Et stoff smelter ved nøyaktig samme temperatur hver gang. Et annet smelter litt etter litt over mange grader. Hva kan det bety? # Det første er trolig et rent stoff, det andre en blanding # Det første er et metall, det andre et ikke-metall|Det første er varmere enn det andre|Termometeret er ødelagt # Rene stoffer har bestemte smelte- og kokepunkter. Blandinger, som smør, smelter gradvis. # Tenk på is og på smør.
 5 # pH går fra 7 til 6 i en innsjø. Hvor mye surere er vannet blitt? # ti ganger så surt # litt under halvparten så surt|to ganger så surt|like surt # Hvert trinn på pH-skalaen betyr ti ganger så surt. Derfor kan små endringer skade fisken. # pH-skalaen er ikke som en linjal. Hvert steg er stort.
@@ -807,5 +807,173 @@ lag({
 1 # sjøstjerne` }],
   X: [[3, 1, 5, dyrgruppeQ], [2, 1, 5, utenforQ], [2, 4, 5, latinQ], [1.8, 2, 5, nokkelQ]],
   rask: (r, n) => { const k = r.av(DYRN[Math.max(1, n)]), alle = ["pattedyr", "fugl", "fisk", "krypdyr", "amfibium", "insekt"], g = di(k).gruppe; return { q: stor1(di(k).navn) + " er et/en …", svar: g, feil: r.trekk((alle.includes(g) ? alle : Object.keys(GRUPPE).filter(x => !alle.includes(x))).filter(x => x !== g), 3) }; }
+});
+
+/* ============================== FORSKERNE ============================== */
+/* grad # navn # land # år (det vi forteller om) # hva personen gjorde (uten navn) # mer om det */
+const FOLK = R(`1 # Mary Anning # England # 1823 # gravde fram et helt skjelett av en svaneøgle fra en strandklippe # Hun hadde nesten ikke gått på skole, men ble ekspert på fossiler. Mennene som kjøpte funnene, glemte ofte å nevne navnet hennes.
+1 # Marie Curie # Polen og Frankrike # 1898 # fant grunnstoffene polonium og radium # Hun var den første som fikk to nobelpriser, i 1903 og 1911.
+1 # Jane Goodall # England # 1960 # levde nær ville sjimpanser og så at de lager og bruker redskaper # Før det trodde mange at bare mennesker laget redskaper.
+1 # Galileo Galilei # Italia # 1610 # rettet teleskopet mot Jupiter og oppdaget fire måner # Månene gikk rundt Jupiter. Altså gikk ikke alt på himmelen rundt jorda.
+1 # Fridtjof Nansen # Norge # 1893 # lot skuta Fram fryse fast i isen for å undersøke Polhavet # Isen drev med havstrømmene, akkurat som han hadde regnet med. Turen varte til 1896.
+2 # Alexander Fleming # Skottland # 1928 # la merke til at en muggsopp drepte bakterier # Det ble starten på medisinen penicillin.
+2 # Charles Darwin # England # 1859 # skrev bok om hvordan artene har utviklet seg # Han samlet bevis i over tjue år før boka kom ut.
+2 # Isaac Newton # England # 1687 # forklarte at den samme kraften får epler til å falle og månen til å gå i bane # Kraften heter tyngdekraft, eller gravitasjon.
+2 # Wangari Maathai # Kenya # 1977 # var biolog og startet en bevegelse som har plantet millioner av trær # Hun fikk Nobels fredspris i 2004 som den første kvinnen fra Afrika.
+2 # Katherine Johnson # USA # 1962 # regnet ut og kontrollerte banene til romferder # Astronauten John Glenn ville ikke reise før hun hadde sjekket tallene.
+3 # Edward Jenner # England # 1796 # prøvde den første vaksinen, mot kopper # Koppene ble utryddet i 1980 på grunn av vaksiner.
+3 # Ignaz Semmelweis # Ungarn # 1847 # fant ut at leger som vasket hendene, reddet liv # Mange trodde ikke på ham, for ingen kjente til bakteriene ennå.
+3 # Gerhard Armauer Hansen # Norge # 1873 # fant bakterien som gir sykdommen lepra # Han arbeidet i Bergen. Før trodde mange at lepra var arvelig.
+3 # Kristine Bonnevie # Norge # 1912 # forsket på celler og arv og ble Norges første kvinnelige professor # Hun hjalp også studenter som hadde lite penger og mat.
+3 # May-Britt og Edvard Moser # Norge # 2005 # fant celler i hjernen som virker som et kart # De arbeidet i Trondheim og fikk nobelprisen i 2014 sammen med John O'Keefe.
+4 # Alfred Wegener # Tyskland # 1912 # foreslo at kontinentene har ligget samlet og flyttet på seg # Ideen ble først godtatt på 1960-tallet, da havbunnen var kartlagt.
+4 # Inge Lehmann # Danmark # 1936 # brukte jordskjelvbølger til å oppdage at jorda har en indre kjerne # Hun arbeidet med målinger fra hele verden.
+4 # Rosalind Franklin # England # 1952 # tok røntgenbilder som viste formen på DNA # Et av bildene ble vist til andre forskere uten at hun visste om det.
+4 # Tu Youyou # Kina # 1972 # laget malariamedisin etter å ha lest i gamle kinesiske oppskrifter # Hun fikk nobelprisen i 2015. Medisinen har reddet millioner av liv.
+4 # Ellen Gleditsch # Norge # 1929 # ble professor i kjemi og målte hvor fort radium brytes ned # Hun hadde arbeidet i laboratoriet til Marie Curie i Paris.
+5 # Ada Lovelace # England # 1843 # skrev en oppskrift som regnes som et av de første dataprogrammene # Maskinen hun skrev for, ble aldri bygd ferdig.
+5 # Barbara McClintock # USA # 1950 # fant ut at deler av arvestoffet i mais kan flytte seg # Få trodde henne. Nobelprisen kom først i 1983.
+5 # Katalin Karikó # Ungarn og USA # 2005 # fant ut hvordan mRNA kan brukes i vaksiner # Hun fikk nobelprisen i 2023 sammen med Drew Weissman.
+5 # Kristian Birkeland # Norge # 1896 # foreslo at nordlyset kommer av små partikler fra sola # Han laget kunstig nordlys rundt en kule i laboratoriet. Satellitter viste senere at han var inne på noe riktig.
+5 # Nikolaus Kopernikus # Polen # 1543 # skrev at jorda går rundt sola # Boka kom ut samme år som han døde.`).map(([n, navn, land, ar, gjorde, mer]) => ({ n: +n, navn, land, ar: +ar, gjorde, mer }));
+const folkFor = n => FOLK.filter(x => x.n <= n && x.n >= n - 2);
+const hvemQ = (r, n) => {
+  const l = r.trekk(folkFor(n), 4), x = l[0], los = `**${x.navn}** (${x.land}) ${x.gjorde}. ${x.mer}`, v = r.hel(1, 10), kort = F.tabell([["Navn", "Land", "År"], ...r.bland(l).map(p => [p.navn, p.land, `${p.ar}`])]);
+  if (v <= 5) return { type: "valg", sp: `Hvem var det som **${x.gjorde}**?`, fig: kort, svar: x.navn, feil: l.slice(1).map(p => p.navn), losning: los, hint: `Det skjedde i ${x.ar}. Se i tabellen.` };
+  if (v <= 8) return { type: "valg", sp: `Hva er **${x.navn}** kjent for?`, svar: stor1(x.gjorde), feil: l.slice(1).map(p => stor1(p.gjorde)), losning: los, hint: `Tenk på ${x.land} omtrent i ${x.ar}. Hva visste man da?` };
+  const p = l.slice(0, 3); return { type: "par", sp: "Hvem gjorde hva?", par: p.map(y => [y.navn, y.gjorde]), losning: p.map(y => `**${y.navn}:** ${y.gjorde}.`).join("\n"), hint: "Ta den du er sikrest på først." };
+};
+const KORTNAVN = { 1610: "Galilei ser Jupiters måner", 1687: "Newton om tyngdekraft", 1796: "Jenners vaksine", 1859: "Darwins bok", 1898: "Curie finner radium", 1928: "Fleming og penicillin", 1960: "Goodall og sjimpansene", 2005: "Mosers hjernekart" };
+const naarQ = (r, n) => {
+  const ALLE = Object.keys(KORTNAVN).map(Number), V = ALLE.filter(a => n > 2 || a > 1700); let l; do l = r.trekk(V, 3).sort((a, b) => a - b); while (l[1] - l[0] < 30 || l[2] - l[1] < 30);
+  const fig = F.tidslinje(l.map(a => [a, KORTNAVN[a]])), v = r.hel(1, n < 3 ? 2 : 3);
+  if (v === 1) { const [a, b] = r.av([[l[0], l[1]], [l[1], l[2]], [l[0], l[2]]]); return { type: "tall", sp: `Hvor mange år gikk det fra «${KORTNAVN[a]}» til «${KORTNAVN[b]}»?`, fig, svar: b - a, enhet: "år", losning: `$${b}-${a}=${b - a}$ år.`, hint: "Trekk det minste årstallet fra det største." }; }
+  if (v === 2) return { type: "rekke", sp: "Hva kom først? Legg oppdagelsene i rekkefølge fra **eldst til nyest**.", svar: l.map(a => `${KORTNAVN[a]} (${a})`), losning: `Rekkefølgen er ${og(l.map(String))}. Nye forskere bygger på det de gamle fant ut.`, hint: "Det minste årstallet er eldst." };
+  const a = r.av(l), h = Math.floor(a / 100) + 1; return { type: "tall", sp: `Se på tidslinjen. I hvilket **århundre** hører «${KORTNAVN[a]}» hjemme? Skriv bare tallet.`, fig, svar: h, hvis: { [h - 1]: "Årene fra 1 til 100 er det første århundret. Derfor blir tallet én høyere." }, losning: `${a} hører til det **${h}.** århundret, som begynner i ${(h - 1) * 100 + 1}.`, hint: "1905 er i det 20. århundret." };
+};
+/* Månene til Jupiter, slik en som ser i teleskopet, kan tegne dem */
+const MAANE = [[5.9, 1.77], [9.4, 3.55], [15, 7.15], [26.4, 16.7]];
+const jupQ = (r, n) => {
+  let f, net; do { f = MAANE.map(() => r.des(0, 6.28, 2)); net = [0, 1, 2].map(d => MAANE.map(([R0, T0], i) => ({ x: R0 * Math.sin(f[i] + 2 * Math.PI * d / T0), i }))); } while (net.some(l => { const s = l.map(p => p.x).sort((a, b) => a - b); return s.some((x, i) => i && x - s[i - 1] < 1.9) || s.some(x => Math.abs(x) > 1 && Math.abs(x) < 3.7); }));
+  const synes = net.map(l => l.filter(p => Math.abs(p.x) >= 3.7)), rd2 = x => rd(x), fig = F.svg(320, 150, synes.map((l, d) => `<rect x="58" y="${6 + d * 48}" width="256" height="40" rx="6" fill="#141a33"/>` + F.tx(28, 31 + d * 48, `natt ${d + 1}`, { s: 14, w: 700 }) + `<circle cx="186" cy="${26 + d * 48}" r="10" fill="#e2b482" stroke="#fff" stroke-width="1"/>` + l.map(p => `<circle cx="${rd2(186 + p.x * 4.5)}" cy="${26 + d * 48}" r="2.8" fill="#fff"/>`).join("")).join(""));
+  const d = r.hel(0, 2), vs = synes[d].filter(p => p.x < 0).length, borte = synes.findIndex(l => l.length < 4), inn = "Tegningen viser Jupiter (den store) og noen små lysprikker, sett i teleskop tre netter på rad.";
+  if (n < 3 || n < 4 && r.sjanse(.3)) return r.sjanse(.5) ? { type: "tall", sp: `${inn} Hvor mange prikker er til **venstre** for Jupiter natt ${d + 1}?`, fig, svar: vs, losning: `Natt ${d + 1} er det **${vs}** til venstre og ${synes[d].length - vs} til høyre. Galilei tegnet slik i 1610, natt etter natt.`, hint: "Finn riktig natt først." } : { type: "tall", sp: `${inn} Hvor mange prikker er det **til sammen** natt ${d + 1}?`, fig, svar: synes[d].length, losning: `Det er **${synes[d].length}**.${synes[d].length < 4 ? " En måne var gjemt foran eller bak Jupiter." : " Det er de fire største månene til Jupiter."}`, hint: "Tell på begge sidene av Jupiter." };
+  if (borte >= 0 && r.sjanse(.6)) return { type: "valg", sp: `${inn} Natt ${borte + 1} er det færre enn fire prikker. Hva er mest sannsynlig?`, fig, svar: "En måne var foran eller bak Jupiter", feil: ["En måne hadde falt ned på Jupiter", "Jupiter hadde fått en ny farge", "Galilei hadde mistet teleskopet sitt", "En av månene hadde sluttet å finnes"], losning: "Månene går i bane rundt Jupiter. Av og til er en av dem skjult bak planeten eller vanskelig å se foran den. Neste natt dukker den opp igjen.", hint: "Hva skjer når noe går rundt en stor kule?" };
+  return { type: "valg", sp: `${inn} Hvilken forklaring passer best med det du ser?`, fig, svar: "Prikkene er måner som går rundt Jupiter", feil: ["Prikkene er stjerner som står helt stille", "Prikkene er støv som sitter fast på linsen", "Prikkene er hull i den mørke himmelen", "Prikkene er planeter som er større enn Jupiter"], losning: "Prikkene bytter plass, men holder seg alltid nær Jupiter. Det passer med måner i bane. Slik fant Galilei ut at ikke alt går rundt jorda.", hint: "Hva er likt hver natt, og hva forandrer seg?" };
+};
+/* Eratosthenes: runden rundt en klode */
+const rundtQ = (r, n) => { const [del, km] = n < 4 ? [r.av([10, 20]), r.hel(2, 9) * 100] : [r.av([25, 40, 50]), r.hel(3, 9) * 100], jord = n > 2 && r.sjanse(.3); if (jord) return { type: "tall", sp: "For over 2200 år siden målte Eratosthenes skygger i Egypt. Han fant ut at avstanden mellom to byer var **en femtidel** av runden rundt jorda. Sett at avstanden var 800 km. Hvor lang ble hele runden?", svar: 40000, enhet: "km", losning: "$50·800=40\\,000$ km. Målt med satellitter er runden omtrent 40 000 km. Vi vet ikke nøyaktig hvor langt målet hans var i kilometer.", hint: "Hvor mange slike deler er det i hele runden?" }; return { type: "tall", sp: `På en tenkt planet er avstanden mellom to byer ${km} km. Skyggene viser at det er **1 av ${del}** like deler av hele runden rundt planeten. Hvor lang er runden?`, svar: del * km, enhet: "km", hvis: { [km + del]: "Her må du gange, ikke legge sammen." }, losning: `$${del}·${km}=${tall(del * km)}$ km. Slik regnet Eratosthenes ut størrelsen på jorda for over 2200 år siden, bare med skygger, skritt og hodet.`, hint: "Hvor mange slike deler trengs for å komme helt rundt?" }; };
+Object.assign(FIG, {
+  tele: () => F.bilde("teleskop", { navn: ["linseteleskop", "speilteleskop"] }), pang: () => F.pangea(200), kjerne: () => F.bilde("jordlag", { navn: ["indre", "ytre"] }), nlys: () => F.bilde("nordlys", {}),
+  turi: () => F.kilde("Reineierne har mange ord for snø. Ordene forteller om reinen finner mat under snøen, og om det er trygt å kjøre.", { slag: "nett", tittel: "Kunnskap om snø", hvem: "En fagtekst for skolen", tenkt: true }),
+  dagb: () => F.kilde("Natt 1: Tre små lys ved Jupiter. To til venstre, ett til høyre.\nNatt 2: Alle tre er til høyre!\nNatt 3: Overskyet. Så ingenting.", { slag: "dagbok", tittel: "Notater ved teleskopet", tenkt: true })
+});
+lag({
+  id: "nf6-forskere", kap: "Forskerne bak kunnskapen", navn: "Forskere og nye ideer", ikon: "👩🏽‍🔬", om: "Hvem fant det ut, og hvordan ble de sikre?",
+  forklar: () => [
+    { t: "Hvordan vet vi at jorda går rundt sola? Noen har undret seg, målt, tatt feil og prøvd igjen. **Kunnskapen har en historie**, og den er ikke ferdig." },
+    { t: "I 1610 rettet **Galileo Galilei** teleskopet mot Jupiter. Han så små lys som flyttet seg natt for natt. Det var måner! Da kunne ikke alt på himmelen gå rundt jorda, slik mange trodde.", f: FIG.tele() },
+    { t: "Noen ideer må vente lenge. I 1912 sa **Alfred Wegener** at kontinentene en gang hang sammen. Han kunne ikke forklare hva som flyttet dem, og få trodde på ham. Femti år senere ble havbunnen kartlagt, og da falt bitene på plass.", f: FIG.pang() },
+    { t: "Danske **Inge Lehmann** så på jordskjelvbølger fra hele verden. Noen kom fram der de ikke skulle være. I 1936 foreslo hun at jorda har en **indre kjerne**. Hun fant altså noe hun aldri kunne se.", f: FIG.kjerne() },
+    { t: "Forskere bygger ofte på **tradisjonell kunnskap**, det folk har lært av naturen gjennom mange generasjoner. **Tu Youyou** i Kina leste gamle oppskrifter og laget en medisin mot malaria. I 1910 ga den samiske forfatteren **Johan Turi** ut en bok på samisk om livet med reinen." },
+    { t: "**Inger Marie Gaup Eira** tok doktorgraden i 2012 om samisk kunnskap om snø. Reineiere har mange ord som forteller om snøen er god å beite i. Slik kunnskap brukes sammen med målinger når klimaet endrer seg." },
+    { t: "Før var det mange som **ikke fikk** være med. I Norge fikk kvinner lov til å studere på universitetet først på 1880-tallet. **Kristine Bonnevie** ble den første kvinnelige professoren i 1912. **Katherine Johnson** i USA begynte som regner i 1953, da svarte og hvite måtte sitte hver for seg på jobben. Senere hjalp hun til med å regne ut veien til månen." },
+    { t: "Hva har de til felles? De var nysgjerrige, noterte nøye, og lot andre kontrollere arbeidet.\n\n**Husk:** Kunnskap kan forandre seg når vi får nye bevis. Det er ikke en svakhet. Det er slik vitenskapen virker." }
+  ],
+  I: [{ b: "teleskop", n: [3, 5], sp: "Hva er delen med spørsmålstegnet?", d: `3 # linse # den store linsen # samler lyset i et linseteleskop
+3 # okular # okularet # er den lille linsen man ser gjennom
+4 # stort # det store speilet # samler lyset i et speilteleskop
+5 # lite # det lille speilet # sender lyset ut på siden av røret` }],
+  V: { I: .8 },
+  Q: `1 # Hva må en forsker være aller mest? # nysgjerrig # rik|gammel|berømt # Forskere kan være unge og gamle og komme fra hele verden. Alle begynner med å lure på noe. # Hva er starten på et forsøk?
+1 # Hva gjør forskere når de får **nye bevis** som ikke passer med det de trodde? # undersøker mer og endrer forklaringen hvis det trengs # gjemmer bevisene så ingen får se dem|sier at bevisene er feil uten å sjekke|slutter å forske og finner et nytt yrke # Slik blir kunnskapen bedre. # Hva er det ærligste å gjøre?
+1 # Hvorfor skriver forskere ned nøyaktig hva de har gjort? # så andre kan prøve det samme # så arket skal bli helt fullt|så ingen andre skal forstå det|så de slipper å gjøre det # Får andre det samme svaret, blir vi mye sikrere. # Hvem skal lese det?
+1 # Hva brukte Galilei da han oppdaget månene til Jupiter? # et teleskop # en satellitt|et mikroskop|en datamaskin # Teleskopet var nytt på den tiden. Nye redskaper gir ofte nye oppdagelser. # Hva bruker man for å se langt? # tele
+1 # Hvilke av disse er eksempler på forskerarbeid? # telle fugler på samme sted hvert år|måle temperaturen i havet|teste om en medisin virker # gjette uten å undersøke|kopiere svaret fra en venn # Forskere samler data på en planlagt måte. # Hvor samler noen data?
+1 # Kan barn finne ut noe nytt om naturen? # Ja, hvis de undersøker nøye og noterer # Nei, det er ikke lov før man er atten|Nei, alt er allerede oppdaget av voksne|Bare hvis de har et stort laboratorium # Mary Anning var et barn da hun og broren fant sitt første store fossil. # Hva trengs for å undersøke?
+2 # Hva er **tradisjonell kunnskap**? # det folk har lært av naturen gjennom generasjoner # det som står i den aller nyeste boka|gamle eventyr som aldri har vært sanne|det bare professorer på universitetet kan # Samiske reineiere, fiskere og bønder har mye slik kunnskap. Den er i bruk i dag. # Hvem lærte folk av før det fantes skoler?
+2 # Hva skrev Johan Turi om i boka fra 1910? # livet til reineierne # reisen til Sørpolen|stjernene og planetene|havbunnen utenfor Kina # Den regnes som den første boka på samisk som er skrevet av en same. Emilie Demant fra Danmark hjalp til med å gi den ut. # Han vokste opp i en familie som levde av rein.
+2 # Hvorfor er samiske ord for snø nyttige for forskere? # Ordene beskriver nøyaktig hvordan snøen er og hva den betyr for reinen # Ordene er lette å uttale for alle|Ordene gjør at snøen smelter saktere om våren|Ordene er helt nye og laget av en datamaskin # Inger Marie Gaup Eira tok doktorgraden om dette i 2012. # Hva forteller ordene om? # turi
+2 # Hva lærte **Jane Goodall** oss om sjimpanser? # De lager og bruker redskaper # De kan ikke lære av hverandre|De lever helt alene hele livet|De er en slags store fugler # Hun så dem stikke strå ned i termittuer for å fiske opp insekter. Det tok mange måneder med tålmodighet. # Hva gjorde de med et strå?
+2 # Hvorfor er det bra at mange forskere arbeider med det samme spørsmålet? # De kan kontrollere hverandre og finne feil # Da blir alle enige med en gang|Da slipper de å gjøre forsøk|Da vinner den som roper høyest # Når flere uavhengige grupper finner det samme, stoler vi mer på det. # Hva skjer hvis én tar feil?
+3 # Hvorfor trodde få på Wegener i 1912? # Han kunne ikke forklare hva som flyttet kontinentene # Kartene på den tiden manglet både Afrika og Amerika|Han hadde ikke lagt merke til at kystene passet sammen|Han var for ung til å få lov til å skrive bøker # Først da havbunnen ble kartlagt på 1950- og 1960-tallet, fant man forklaringen. # Hva manglet ideen hans? # pang
+3 # Hva var viktigst for at **Fleming** oppdaget penicillinet? # Han la merke til noe uventet og undersøkte det # Han kastet alt som så rart ut, med en gang|Han hadde bestemt svaret før han begynte|Han spurte naboene om hva de trodde # Muggsopp hadde kommet i skåla ved et uhell. Rundt den var bakteriene borte. Andre forskere gjorde stoffet til medisin. # Hva gjorde han da han så muggen?
+3 # Semmelweis viste at håndvask reddet liv, men mange leger trodde ikke på ham. Hvorfor? # Ingen visste ennå at bakterier gir sykdom # Såpe var ikke oppfunnet i 1847|Han hadde aldri arbeidet på et sykehus|Legene hadde ikke hender den gangen # Senere viste blant andre Louis Pasteur og Robert Koch at bakterier kan gi sykdom. Da ga håndvasken mening. # Hva manglet han for å forklare det?
+3 # Hvilke påstander om forskere stemmer? # Mange arbeider sammen i grupper|De kommer fra hele verden|De tar feil noen ganger # De vet alltid svaret før de begynner|De arbeider bare i laboratorier # Noen forsker ute på havet, i regnskogen eller på Svalbard. # Tenk på forskerne du har lest om.
+3 # Hvorfor ble færre kvinner kjent som forskere for 150 år siden? # De fikk ofte ikke lov til å studere # De syntes ikke naturen var spennende|De var ikke like flinke til å tenke|Det fantes ikke kvinner i Norge da # Mange som gjorde viktig arbeid, ble heller ikke nevnt. I dag er mange av forskerne i Norge kvinner. # Hva trengte man for å bli forsker?
+3 # I 2006 ble Pluto kalt **dvergplanet** i stedet for planet. Hva hadde skjedd? # Astronomene ble enige om nye regler for hva en planet er # Pluto hadde krympet til en liten stein på størrelse med et hus|Pluto hadde falt inn i sola og ble helt borte fra solsystemet|Noen hadde regnet feil, og Pluto har aldri vært der # Man hadde funnet flere kloder som ligner på Pluto. Pluto er den samme, men gruppen den hører til, er ny. # Hva forandret seg: Pluto eller reglene?
+4 # Hvordan kunne **Inge Lehmann** vite noe om jordas indre uten å grave dit? # Hun så hvordan jordskjelvbølger gikk gjennom jorda # Hun sendte en kikkert ned i et hull i Danmark|Hun spurte gruvearbeidere som hadde vært der nede|Hun veide jorda på en veldig stor vekt # Bølgene bøyer av når de treffer nye lag. Det dypeste hullet som er boret, er bare omtrent 12 km. # Hva går tvers gjennom jorda? # kjerne
+4 # Hva viser historien om **Tu Youyou** best? # Gammel kunnskap kan testes og bli til ny medisin # Gamle oppskrifter virker alltid og trenger ingen test|Man bør aldri lese bøker som er eldre enn ti år|Medisin må lages uten å bruke planter # Hun prøvde mange oppskrifter før hun lyktes. Så måtte medisinen testes nøye. # Hva gjorde hun med oppskriften?
+4 # Hva er det beste tegnet på at en ny påstand er til å stole på? # Flere uavhengige forskere har fått samme resultat # Den er delt av veldig mange på nettet|Den er skrevet med store bokstaver og utropstegn|En kjent skuespiller sier at det stemmer # Forskere sender også arbeidet til andre eksperter som leter etter feil før det blir trykt. # Hva gjør oss sikrere: mange som deler, eller mange som kontrollerer?
+4 # Hvorfor er det viktig å fortelle at **Rosalind Franklin** tok bildene av DNA? # Den som gjorde arbeidet, skal få æren for det # Da blir bildene skarpere enn de var før|Fordi DNA ble laget av henne i laboratoriet|Fordi ingen andre har sett DNA siden den gang # Da nobelprisen for DNA ble delt ut i 1962, var hun død, og bidraget hennes ble lite nevnt. # Hva er rettferdig?
+4 # Hva er en **observasjon** i dagboka? # To lys var til venstre for Jupiter # Lysene er nok måner|Jupiter er den fineste planeten|Neste natt blir alt klarere # En observasjon er det du faktisk ser eller måler. Resten er forklaringer, meninger eller gjetninger. # Hva kan alle se med egne øyne? # dagb
+4 # Hvordan kan reineieres kunnskap og satellitter brukes **sammen**? # Satellitten viser hvor det er is, og reineierne vet hva det betyr for reinen # Satellitten gjør at reineierne ikke trenger å kunne noe mer|Reineierne må velge bort den ene, for de kan aldri brukes sammen|Satellitten kan mate reinen når det er for mye is på bakken # To slags kunnskap kan utfylle hverandre. # Hva er hver av dem god på?
+5 # Forskere sier: «Vi er ganske sikre, men vi trenger flere målinger.» Hva betyr det? # De sier ærlig hvor sikre de er # De har gjettet og vet ingenting om saken|De har gitt opp og vil ikke undersøke mer|De prøver å lure dem som leser # Å si hvor sikker man er, er en styrke. Skråsikkerhet uten bevis er et faresignal. # Er det dumt å si at man er usikker?
+5 # «Forskerne tok feil før, så da kan vi ikke stole på dem nå.» Hva er det beste svaret? # Feilene ble funnet fordi forskerne kontrollerer hverandre # Det er riktig, så det er tryggest å bare gjette selv|Forskere har aldri tatt feil, det er bare noe folk sier|Da må vi heller tro på den som har flest følgere # Kunnskapen blir bedre når feil rettes. Det er derfor medisin og fly er tryggere i dag. # Hvem fant ut at det var feil?
+5 # Birkeland laget kunstig nordlys rundt en kule i en glasskasse. Hvordan kunne han få til det i et laboratorium? # Han brukte en modell av jorda # Han hentet litt ekte nordlys i en flaske|Han brukte et stort kart over Nordpolen|Han malte grønne striper på innsiden av glasset # Kulen var magnetisk som jorda. En modell gjør det mulig å prøve noe som er for stort til å ta med inn. # Hva skulle kulen ligne på? # nlys
+5 # Hva var den svake siden ved ideen til Kopernikus i 1543? # Han hadde få nye målinger som kunne overbevise andre # Han trodde at sola var mindre enn månen|Han hadde aldri sett på himmelen om natten|Han hadde kopiert den fra Galilei # Teleskopet ble ikke oppfunnet før omtrent 1608. Galileis observasjoner i 1610 og senere målinger gjorde ideen sterkere. # Hva var ikke oppfunnet ennå?
+5 # McClintock fikk nobelprisen over tretti år etter oppdagelsen. Hva kan vi lære av det? # Det kan ta lang tid før en riktig idé blir godtatt # En idé er feil hvis den ikke blir godtatt med en gang|Nobelprisen gis bare til dem som er over åtti år|Mais må vokse i tretti år før man kan forske på den # Hun fortsatte å undersøke selv om få trodde på henne. Senere fant andre det samme. # Hva skjedde med ideen til Wegener?
+5 # Hvilken setning viser best at kunnskap **utvikler seg**? # Nye målinger gjorde at kartet over jordas indre fikk et lag til # Jorda har alltid gått rundt sola|Mange liker å lese om forskere|Et teleskop har enten linser eller speil # I 1936 kom den indre kjernen med på kartet. Jorda var den samme, men kunnskapen vår ble større. # Hvor skjer det en forandring i det vi vet?`,
+  P: `1 # Forskere kan ta feil og rette det # Forskere tar aldri feil
+1 # Forskere kommer fra hele verden # Alle forskere kommer fra Europa
+2 # Tradisjonell kunnskap er i bruk i dag # Tradisjonell kunnskap er bare gamle eventyr
+2 # Mange oppdagelser er gjort av grupper # Alle oppdagelser er gjort av én person alene
+3 # Kunnskap kan endre seg når vi får nye bevis # Det som står i en gammel bok, kan aldri bli endret
+3 # Et uhell kan føre til en oppdagelse hvis noen undersøker det # Uhell i et forsøk er alltid bortkastet
+4 # Andre må kunne gjenta forsøket # Et forsøk teller bare hvis ingen andre får vite om det
+4 # En ny idé trenger bevis for å bli godtatt # En ny idé blir godtatt når en kjent person liker den
+5 # Forskere bør si hvor sikre de er # En forsker må alltid virke helt sikker
+5 # Wegener hadde rett i at kontinentene har flyttet seg # Kontinentene har alltid ligget der de ligger nå`,
+  B: `1 # forsker # person som undersøker noe nøye for å finne ny kunnskap
+1 # oppdagelse # noe man finner ut som ingen visste før
+2 # bevis # noe som viser at en forklaring stemmer
+2 # teleskop # kikkert som samler lys fra himmelen
+2 # tradisjonell kunnskap # det folk har lært gjennom mange generasjoner
+3 # observasjon # det du ser, hører eller måler
+3 # nobelpris # pris som blant annet gis for viktige oppdagelser
+3 # professor # den høyeste stillingen ved et universitet
+4 # teori # forklaring som er prøvd mange ganger og støttes av mange bevis
+4 # doktorgrad # stor forskeroppgave som andre forskere må godkjenne
+5 # fagfellevurdering # når andre eksperter leter etter feil før noe blir trykt`,
+  K: `2 # Slik ble Galilei sikker på at Jupiter har måner. # Han så små lys ved siden av Jupiter|Han tegnet hvor lysene var|Han så etter igjen neste natt|Lysene hadde byttet plass|Han forsto at de gikk rundt Jupiter
+3 # Slik ble ideen til Wegener godtatt. # Han så at kystene passet sammen|Mange var uenige med ham|Havbunnen ble kartlagt|Man fant ut at det dannes ny havbunn|Ideen ble godtatt
+4 # Fra gammel oppskrift til medisin. # Forskerne leste gamle oppskrifter mot feber|De valgte ut en plante|De trakk ut stoffet som virket|De testet om medisinen var trygg og virket|Medisinen ble tatt i bruk i mange land
+5 # Slik blir et forskningsresultat til. # Forskeren stiller et spørsmål|Gruppen samler data|De skriver en artikkel om det de fant|Andre eksperter leter etter feil i artikkelen|Den rettede artikkelen blir trykt`,
+  Y: `1 # Forskere stiller spørsmål og leter etter [bevis|premier|venner].
+2 # Kunnskap som går fra generasjon til generasjon, kalles [tradisjonell|hemmelig|ny] kunnskap.
+3 # Kontinentene hang en gang [sammen|på månen|i lufta], men få trodde på det før [havbunnen|månen|solsystemet] ble kartlagt.
+4 # Inge Lehmann brukte bølger fra [jordskjelv|radioen|havet] til å finne jordas indre [kjerne|hav|by].
+5 # Når andre får [samme|motsatt] resultat i sine forsøk, blir vi [mer|mindre] sikre på forklaringen.`,
+  S: [{ n: [1, 3], sp: "Hva trodde mange før, og hva vet vi nå?", k: ["Trodde mange før", "Vet vi nå"], antall: 5, t: `0 # Sola går rundt jorda
+0 # Fluelarver oppstår av seg selv i gammelt kjøtt
+0 # Kontinentene har alltid ligget stille
+0 # Bare mennesker lager redskaper
+1 # Jorda går rundt sola
+1 # Bakterier kan gjøre oss syke
+1 # Jorda har en indre kjerne
+1 # Jupiter har mange måner
+1 # Artene har utviklet seg over lang tid` }, { n: [3, 5], sp: "Er det en **observasjon** eller en **forklaring**?", k: ["Observasjon", "Forklaring"], antall: 6, t: `0 # Lyset ved Jupiter hadde flyttet seg neste natt
+0 # Det var ingen bakterier rundt muggen i skåla
+0 # Sjimpansen stakk et strå ned i termittua
+0 # Færre ble syke der legene vasket hendene
+0 # De samme fossilene finnes i Afrika og Sør-Amerika
+1 # Lysene er måner som går i bane rundt Jupiter
+1 # Muggsoppen lager et stoff som dreper bakterier
+1 # Kontinentene har en gang hengt sammen
+1 # Håndvasken fjernet bakterier som ga sykdom
+1 # Nordlyset kommer av partikler fra sola` }],
+  X: [[3, 1, 5, hvemQ], [1.6, 1, 5, naarQ], [1.6, 1, 5, jupQ], [1, 2, 5, rundtQ]],
+  rask: `Fant månene til Jupiter # Galilei # Darwin|Fleming|Nansen
+Fant radium # Curie # Goodall|Anning|Lovelace
+Oppdaget penicillin # Fleming # Newton|Wegener|Galilei
+Bok om artenes utvikling # Darwin # Newton|Nansen|Hansen
+Reiste med skuta Fram # Nansen # Darwin|Fleming|Newton
+Flyttende kontinenter # Wegener # Curie|Galilei|Jenner
+Studerte sjimpanser # Goodall # Curie|Lehmann|Bonnevie
+Jordas indre kjerne # Lehmann # Anning|Goodall|Franklin
+Første vaksine # Jenner # Wegener|Newton|Nansen
+Malariamedisin # Tu Youyou # Lovelace|Anning|Lehmann
+Plantet trær i Kenya # Maathai # Curie|Franklin|Bonnevie
+Fossiler på stranda # Anning # Johnson|Lovelace|Maathai`
 });
 }

@@ -1171,7 +1171,7 @@
     navn: "Overkrysning", b: 390, h: 300, bunn: "lab",
     deler: {
       mor: ["kromosom fra mor", [32, 122], [6, 22, "start"], "Har de samme genene som kromosomet fra far, men kan ha andre utgaver av dem."],
-      far: ["kromosom fra far", [101, 176], [6, 288, "start"], "Det like kromosomet, som mannen har fått sitt sett av fra faren sin."],
+      far: ["kromosom fra far", [101, 176], [6, 288, "start"], "Det tilsvarende kromosomet, som mannen arvet fra faren sin. Det har de samme genene, men kan ha andre utgaver av dem."],
       kryss: ["her bytter\nde plass", [193, 200], [193, 272, "middle"], "Kromatidene ligger tett, brekker på samme sted og blir limt sammen på kryss."],
       allel: ["allel", [356, 92], [384, 22, "end"], "En utgave av et gen. A og a er to alleler av det samme genet."],
       ny: ["nye blandinger", [305, 192], [384, 288, "end"], "To av de fire kromatidene er nå en blanding av mor og far. Derfor blir søsken ulike."]

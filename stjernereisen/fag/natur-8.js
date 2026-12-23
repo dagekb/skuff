@@ -45,7 +45,7 @@ const sorter = (l, n, r) => {
 };
 // Oppgaver til en tegning: trykk på delen, delen med spørsmålstegn, eller tallene på tegningen
 const bildeQ = (l, n, r) => {
-  const B = r.av(l.filter(x => n >= (x.n ? x.n[0] : 1) && n <= (x.n ? x.n[1] : 5))), L = B.l || (B.l = R(B.d).map(([g, k, navn, om]) => ({ n: +g, k, navn, om }))), mulig = L.filter(d => d.n <= n), nye = mulig.filter(d => d.n >= n - 1), d = r.av(nye.length > 1 ? nye : mulig), andre = r.trekk(L.filter(y => y !== d && y.n <= n + 1), 3), blant = L.map(y => y.k), o = B.o || {}, los = [{ t: `**${stor1(d.navn)}:** ${pkt(d.om)}`, f: F.bilde(B.b, { ...o, navn: [d.k], lys: [d.k] }) }];
+  const B = r.av(l.filter(x => n >= (x.n ? x.n[0] : 1) && n <= (x.n ? x.n[1] : 5))), L = B.l || (B.l = R(B.d).map(([g, k, navn, om]) => ({ n: +g, k, navn, om }))), mulig = L.filter(d => d.n <= n), nye = mulig.filter(d => d.n >= n - 1), d = r.av(nye.length > 1 ? nye : mulig), andre = r.trekk(L.filter(y => y !== d && y.n <= n + 1), 3), blant = L.map(y => y.k), o = B.o || {}, los = [{ t: `**${stor1(d.navn)}** ${pkt(d.om)}`, f: F.bilde(B.b, { ...o, navn: [d.k], lys: [d.k] }) }];
   const slag = velg(r, [[n < 4 ? 3 : 0, "navn"], [n < 5 ? 3 : 1, "spor"], [n > 1 && L.length > 3 ? 2 : 0, "tall"], [n > 1 ? 3 : 0, "ledd"], [n > 2 ? 2.5 : 0, "gjor"]].filter(x => x[0]));
   if (slag === "navn") return { type: "trykk", sp: `Hvor er **${d.navn}**? Trykk på tegningen.`, bilde: B.b, svar: d.k, blant, o, losning: los };
   if (slag === "spor") return { type: "valg", sp: B.sp || "Hva heter delen med spørsmålstegnet?", fig: F.bilde(B.b, { ...o, spor: d.k }), svar: d.navn, feil: andre.map(y => y.navn), losning: los };
@@ -240,22 +240,22 @@ const snittQ = (r, n) => {
 /* Omgjøring av enheter: [fra, til, hvor mange «til» i én «fra», grad] */
 const ENH = [["m", "cm", 100, 1], ["cm", "mm", 10, 1], ["kg", "g", 1000, 1], ["L", "mL", 1000, 1], ["km", "m", 1000, 1], ["min", "s", 60, 1], ["L", "dL", 10, 2], ["h", "min", 60, 2], ["kJ", "J", 1000, 2], ["m", "mm", 1000, 2], ["mL", "cm³", 1, 2], ["L", "dm³", 1, 3], ["g", "mg", 1000, 3], ["mm", "µm", 1000, 3], ["m³", "L", 1000, 4], ["dm³", "cm³", 1000, 4], ["µm", "nm", 1000, 4], ["h", "s", 3600, 5]];
 const enhQ = (r, n) => {
-  const [a, b, f] = r.av(ENH.filter(x => x[3] <= n + (n === 1 ? 0 : 0) && x[3] >= n - 2)), ned = f === 1 ? r.sjanse(.5) : n > 1 && r.sjanse(.5), k = f === 60 || f === 3600 ? r.av(ned ? [2, 3, 5] : [2, 3, 1.5, .5]) : r.av(n < 2 ? [2, 3, 5, 7, 12] : [.25, .4, 1.2, 2.5, 3.5, .75, 8, 15, .06]), x = ned ? runde(k * f, 4) : k, y = ned ? k : runde(k * f, 4), [p, q] = ned ? [b, a] : [a, b];
+  const [a, b, f] = r.av(ENH.filter(x => x[3] <= n && x[3] >= n - 2)), ned = f === 1 ? r.sjanse(.5) : n > 1 && r.sjanse(.5), k = f === 60 || f === 3600 ? r.av(ned ? [2, 3, 5] : [2, 3, 1.5, .5]) : r.av(n < 2 ? [2, 3, 5, 7, 12] : [.25, .4, 1.2, 2.5, 3.5, .75, 8, 15, .06]), x = ned ? runde(k * f, 4) : k, y = ned ? k : runde(k * f, 4), [p, q] = ned ? [b, a] : [a, b];
   return { type: "tall", sp: `Gjør om: **${tall(x)} ${p}** = ? ${q}`, svar: y, enhet: q, losning: `1 ${a} = ${tall(f)} ${b}. ${f === 1 ? "De to enhetene er like store." : ned ? `Du går til en større enhet, så tallet blir mindre: ${tall(x)} : ${tall(f)}` : `Du går til en mindre enhet, så tallet blir større: ${tall(x)} · ${tall(f)}`}${f === 1 ? "" : ` = **${tall(y)} ${q}**`}`, hint: `Hvor mange ${b} er det i 1 ${a}? Skal tallet bli større eller mindre?` };
 };
 /* Målepunkter på en rett linje, med litt spredning */
-const LINJER = [["tid (min)", "temperatur (°C)", 20, [6, 8, 9, 11], "temperaturen", "minutt", "°C"], ["lodd (N)", "forlengelse (cm)", 0, [2, 3, 4, 5], "forlengelsen", "newton", "cm"], ["volum (cm³)", "masse (g)", 0, [2, 3, 8, 9], "massen", "kubikkcentimeter", "g"], ["tid (s)", "strekning (m)", 0, [2, 3, 4, 6], "strekningen", "sekund", "m"]];
+const LINJER = [["tid (min)", "temperatur (°C)", 20, [6, 8, 9, 11], "temperaturen", "hvert minutt", "°C"], ["lodd (N)", "forlengelse (cm)", 0, [2, 3, 4, 5], "forlengelsen", "hver newton", "cm"], ["volum (cm³)", "masse (g)", 0, [2, 3, 8, 9], "massen", "hver kubikkcentimeter", "g"], ["tid (s)", "strekning (m)", 0, [2, 3, 4, 6], "strekningen", "hvert sekund", "m"]];
 const grafQ = (r, n) => {
   const [xn, yn, b, av, hva, per, e] = r.av(LINJER), a = r.av(av), steg = r.av([1, 2]), stoy = [0, 1, -1, 1, 0].map(k => k * a * steg * .09), p = [1, 2, 3, 4, 5].map((i, j) => [i * steg, runde(a * i * steg + b + stoy[j], 1)]), fig = F.forsoksgraf({ punkter: p, feil: runde(a * steg * .22, 2), xn, yn }), i = r.hel(1, 4), x1 = p[4][0], s = r.hel(1, n < 4 ? 2 : 3);
-  if (s === 1) return { type: "valg", sp: "Hva forteller grafen?", fig, svar: `${stor1(hva)} øker jevnt`, feil: [`${stor1(hva)} er den samme hele tiden`, `${stor1(hva)} øker fortere og fortere`, `${stor1(hva)} blir mindre`], losning: `Punktene ligger nær en rett linje som går oppover. Da øker ${hva} omtrent like mye for hver ${per}.`, hint: "Ligger punktene langs en rett linje eller en kurve? Går den opp eller ned?" };
-  if (s === 2) return { type: "valg", sp: `Omtrent hvor mye øker ${hva} for hver ${per === "minutt" || per === "sekund" ? "hvert " + per : per}?`.replace("for hver hvert", "for hvert"), fig, svar: `${tall(a)} ${e}`, feil: [...new Set([a * 2, a + 10, runde(a / 2, 1), a * 5])].filter(x => x !== a).slice(0, 3).map(x => `${tall(x)} ${e}`), losning: `Les av linja to steder. Fra ${tall(steg)} til ${tall(x1)} øker den med omtrent ${tall(a * (x1 - steg))} ${e}. Delt på ${tall(x1 - steg)} blir det **${tall(a)} ${e}**.`, hint: "Velg to punkter på linja. Hvor mye stiger den, og hvor langt gikk du bortover?" };
+  if (s === 1) return { type: "valg", sp: "Hva forteller grafen?", fig, svar: `${stor1(hva)} øker jevnt`, feil: [`${stor1(hva)} er den samme hele tiden`, `${stor1(hva)} øker fortere og fortere`, `${stor1(hva)} blir mindre`], losning: `Punktene ligger nær en rett linje som går oppover. Da øker ${hva} omtrent like mye for ${per}.`, hint: "Ligger punktene langs en rett linje eller en kurve? Går den opp eller ned?" };
+  if (s === 2) return { type: "valg", sp: `Omtrent hvor mye øker ${hva} for ${per}?`, fig, svar: `${tall(a)} ${e}`, feil: [...new Set([a * 2, a + 10, runde(a / 2, 1), a * 5])].filter(x => x !== a).slice(0, 3).map(x => `${tall(x)} ${e}`), losning: `Les av linja to steder. Fra ${tall(steg)} til ${tall(x1)} øker den med omtrent ${tall(a * (x1 - steg))} ${e}. Delt på ${tall(x1 - steg)} blir det **${tall(a)} ${e}**.`, hint: "Velg to punkter på linja. Hvor mye stiger den, og hvor langt gikk du bortover?" };
   return { type: "valg", sp: "Hvorfor er linja tegnet **mellom** punktene, og ikke fra punkt til punkt?", fig, svar: "Målingene har litt usikkerhet", feil: ["Det er feil målt i alle punktene", "Linja skal gå gjennom så få punkter som mulig", "Det er penere med en rett strek enn med knekk"], losning: "Hver måling kan ligge litt for høyt eller litt for lavt. Den rette linja viser den sammenhengen som passer best med alle punktene sett under ett.", hint: "Hva betyr de loddrette strekene på punktene?" };
 };
 /* Én måling skiller seg ut */
 const utenforQ = (r, n) => { const x = maaltSerie(r, 5), i = r.hel(0, 4), feilmaalt = runde(x.l[i] + (r.sjanse(.5) ? 1 : -1) * x.steg * r.hel(14, 19), x.d), l = x.l.map((t, j) => j === i ? feilmaalt : t); if (new Set(l).size < 4 || feilmaalt <= 0) return utenforQ(r, n); const v = [...new Set(l.map(t => tall(t)))]; return { type: "valg", sp: `Du har målt ${x.hva} fem ganger:\n\n**${l.map(t => tall(t)).join(" · ")}** (${x.enhet})\n\nHvilken måling bør du sjekke på nytt?`, valg: v, svar: tall(feilmaalt), losning: `**${tall(feilmaalt)} ${x.enhet}** ligger langt fra de andre. Kanskje leste du feil, eller startet klokka for sent. Mål på nytt, og skriv i rapporten hva du gjorde. Du kan ikke bare stryke den uten å si det.`, hint: "Fire av tallene ligger nær hverandre." }; };
 Object.assign(FIG, {
   blink: () => F.bilde("usikkerhet", { navn: true }),
-  serie: () => F.usikkerhet({ data: [2.31, 2.35, 2.29, 2.33], enhet: "s", navn: "svingetid (s)" }),
+  serie: () => F.usikkerhet({ data: [2.31, 2.35, 2.29, 2.33], enhet: "s", navn: "svingetid" }),
   linjefig: () => F.forsoksgraf({ punkter: [[1, 2.2], [2, 3.9], [3, 6.1], [4, 7.9], [5, 10.1]], feil: .4, xn: "lodd (N)", yn: "forlengelse (cm)" }),
   strikk: () => F.tabell([["Lodd (N)", "Forlengelse (cm)"], ["1", "2,1"], ["2", "3,9"], ["3", "6,0"], ["4", "12,4"], ["5", "10,1"]]),
   veksttab: () => F.tabell([["Vei til skolen", "Antall elever"], ["går", "11"], ["sykler", "8"], ["buss", "6"], ["bil", "3"]])
@@ -263,7 +263,7 @@ Object.assign(FIG, {
 lag({
   id: "nf8-data", kap: "Arbeide som en forsker", navn: "Målinger, grafer og rapport", ikon: "📈", om: "Mål nøyaktig, regn med usikkerhet og vis fram det du fant.",
   forklar: () => [
-    { t: "Be fire personer ta tida på det samme løpet. Da får du fire litt ulike tider. Ingen av dem har gjort noe galt. **Alle målinger har litt usikkerhet**, fordi øyet, hånda og utstyret aldri er helt perfekte. En god forsker skjuler det ikke, men sier hvor stor den er.", f: F.usikkerhet({ data: [2.31, 2.35, 2.29, 2.33], enhet: "s", navn: "svingetid (s)" }) },
+    { t: "Be fire personer ta tida på det samme løpet. Da får du fire litt ulike tider. Ingen av dem har gjort noe galt. **Alle målinger har litt usikkerhet**, fordi øyet, hånda og utstyret aldri er helt perfekte. En god forsker skjuler det ikke, men sier hvor stor den er.", f: F.usikkerhet({ data: [2.31, 2.35, 2.29, 2.33], enhet: "s", navn: "svingetid" }) },
     { t: "Alle tall fra naturen må ha en **enhet**. «Snora er 80» sier ingenting. Er det cm eller mm? Forskere over hele verden bruker de samme enhetene, **SI-systemet**: meter, kilogram og sekund. Små bokstaver foran gjør enheten større eller mindre:", f: F.tabell([["Forstavelse", "Betyr", "Eksempel"], ["kilo (k)", "1000", "1 kg = 1000 g"], ["centi (c)", "en hundredel", "1 cm = 0,01 m"], ["milli (m)", "en tusendel", "1 mL = 0,001 L"], ["mikro (µ)", "en milliondel", "1000 µm = 1 mm"]]) },
     { t: "Slik leser du av en målesylinder: Sett den på et flatt bord, og bøy deg ned så øyet er **like høyt som væska**. Overflaten buer. Buen heter **menisk**, og du leser av ved bunnen. Trykk og finn de tre øynene. Hvem leser riktig?", f: F.bilde("avlesing", { utforsk: true }) },
     { t: "Mål **flere ganger** og regn ut **gjennomsnittet**. Da jevnes små, tilfeldige feil ut. Eksempel: 2,31 + 2,35 + 2,29 + 2,33 = 9,28, og 9,28 : 4 = 2,32 s.\n\nEt enkelt mål på **usikkerheten** er halvparten av forskjellen mellom største og minste måling: (2,35 − 2,29) : 2 = 0,03 s. Svaret skrives 2,32 ± 0,03 s." },
@@ -291,7 +291,7 @@ lag({
 3 # Sett delene av rapporten i vanlig rekkefølge. # Hensikt og hypotese|Utstyr og framgangsmåte|Resultater|Drøfting og feilkilder|Konklusjon # Leseren må først vite hva du lurte på, så hva du gjorde, og så hva du fant.
 4 # Du skal lage en graf av målingene. # Finne største og minste verdi i tabellen|Velge en skala som gir plass til alle verdiene|Skrive navn og enhet på aksene|Sette av punktene fra tabellen|Tegne linja som passer best med alle punktene # Skalaen må velges før punktene kan settes av.
 5 # Sorter fra **kortest** til **lengst** tid. # 90 s|2 min|0,1 h|500 s|0,2 h # I sekunder: 90, 120, 360, 500 og 720.`,
-  Y: `1 # Du leser av volumet ved [bunnen|toppen|midten] av menisken, med øyet [i samme høyde som|over|under] væska. # Ser du skrått ovenfra, leser du for høyt.
+  Y: `1 # Du leser av volumet ved [bunnen|toppen|midten] av menisken, med øyet [i samme høyde som|over|under] væska. # Ser du på skrå, blir tallet feil.
 2 # 1 mL er like mye som 1 [cm³|dm³|m³], og 1 L er like mye som 1 [dm³|cm³|m³]. # En terning på 1 cm i hver retning rommer 1 mL.
 3 # En vekt som viser 3 g når den er tom, gir en [systematisk|tilfeldig] feil. Den blir [ikke borte|borte] om du måler mange ganger. # Alle målingene blir 3 g for store.
 4 # Målinger som ligger tett sammen, er [presise|nøyaktige]. Ligger de rundt riktig verdi, er de også [nøyaktige|presise]. # Tenk på blinken: tett sammen, og midt i.
@@ -323,12 +323,12 @@ lag({
 1 # Vekta viser 5 g før du har lagt noe på den. # Alle tallene blir 5 g for store.
 1 # Du måler fra enden av linjalen, men nullen står 3 mm inn. # Alle lengdene blir like mye feil.
 1 # Termometeret viser alltid 2 grader for lite. # Samme feil hver gang.
-1 # Du ser alltid skrått ovenfra på målesylinderen. # Alle volumene blir for store.`, hint: "Slår feilen ut samme vei hver gang?" }],
+1 # Du ser alltid skrått ned på målesylinderen fra samme vinkel. # Alle volumene blir feil samme vei.`, hint: "Slår feilen ut samme vei hver gang?" }],
   I: [{ b: "avlesing", n: [1, 2], d: `1 # skala # skalaen # viser hvor mange milliliter hver strek står for
 1 # menisk # menisken # er den buede overflaten på væska
 1 # riktig # det riktige øyet # er i samme høyde som væska
-2 # hoyt # øyet som er for høyt oppe # ser skrått ned og leser av et for stort tall
-2 # lavt # øyet som er for langt nede # ser skrått opp og leser av et for lite tall` }, { b: "usikkerhet", n: [3, 5], sp: "Hva passer til blinken med spørsmålstegnet?", d: `3 # begge # målingene som er nøyaktige og presise # ligger tett sammen rundt midten
+2 # hoyt # øyet som er for høyt oppe # ser skrått ned på væska, så tallet blir feil
+2 # lavt # øyet som er for langt nede # ser skrått opp på væska, så tallet blir feil` }, { b: "usikkerhet", n: [3, 5], sp: "Hva passer til blinken med spørsmålstegnet?", d: `3 # begge # målingene som er nøyaktige og presise # ligger tett sammen rundt midten
 3 # pres # målingene som er presise, men ikke nøyaktige # ligger tett sammen, men et stykke fra midten
 3 # noy # målingene som er nøyaktige, men ikke presise # er spredt, men gjennomsnittet treffer midten
 3 # ingen # målingene som verken er nøyaktige eller presise # er spredt og bommer på midten` }],
@@ -367,6 +367,596 @@ Måler masse # vekt # linjal|klokke|termometer
 Måler volum # målesylinder # vekt|linjal|klokke
 Lik feil hver gang # systematisk # tilfeldig|presis|nøyaktig
 Tett sammen # presist # nøyaktig|tilfeldig|usikkert`
+});
+
+/* ============================== RISIKO OG SIKKERHET ============================== */
+/* Faremerkene: nøkkel # navn # betyr # slik gjør du # eksempel */
+const FAREM = R(`brannfarlig # brannfarlig # tar lett fyr # hold den unna flammer, gnister og varme plater # rødsprit
+etsende # etsende # skader hud, øyne og metaller # bruk vernebriller og hansker, og unngå all kontakt med huden # avløpsåpner
+giftig # akutt giftig # kan være livsfarlig å svelge, puste inn eller få på huden # skal ikke brukes av elever, bare av folk med opplæring # noen midler mot skadedyr
+miljofare # miljøfare # skader livet i vann og natur # må aldri helles i vasken # noen malingsrester
+gass # gass under trykk # kan eksplodere hvis beholderen blir varm # hold den unna sola og varmeovner # gassflasker
+eksplosjonsfarlig # eksplosjonsfarlig # kan eksplodere av slag, gnister eller varme # skal bare brukes av folk med opplæring # fyrverkeri
+oksiderende # oksiderende # får andre stoffer til å brenne kraftigere # hold det langt unna alt som kan brenne # noen midler til svømmebasseng
+helsefare # helsefare # kan irritere hud, øyne og luftveier # unngå sprut, luft ut og vask hendene # noen vaskemidler
+kronisk # kronisk helsefare # kan gi varige skader, som kreft eller allergi # unngå all innånding og kontakt over tid # noen lim og løsemidler`).map(([k, navn, betyr, gjor, eks]) => ({ k, navn, betyr, gjor, eks }));
+const fareQ = (r, n) => {
+  const x = r.av(FAREM), andre = r.trekk(FAREM.filter(y => y !== x), 3), bilde = (k, b = 130) => F.fare(k, { b, alt: "Et faremerke" }), los = [{ t: `Merket betyr **${x.navn}**: Stoffet ${x.betyr}. Du bør: ${x.gjor}.`, f: F.fare(x.k, { b: 110 }) }], v = r.hel(1, n < 3 ? 3 : 4);
+  if (v === 1) return { type: "valg", sp: "Hva betyr faremerket?", fig: bilde(x.k), svar: stor1(x.navn), feil: andre.map(y => stor1(y.navn)), losning: los, hint: "Se på tegningen inni ruta. Hva forestiller den?" };
+  if (v === 2) { const [svar, ...feil] = [x, ...andre].map(y => ({ f: bilde(y.k, 96) })); return { type: "valg", sp: `Hvilket merke betyr **${x.navn}**?`, svar, feil, losning: los, hint: "Tegningen i merket viser hva som kan skje." }; }
+  if (v === 3) return { type: "valg", sp: "Et stoff har dette merket. Hva forteller det?", fig: bilde(x.k), svar: `Stoffet ${x.betyr}`, feil: andre.map(y => `Stoffet ${y.betyr}`), losning: los, hint: "Hva er tegnet inni ruta?" };
+  return { type: "valg", sp: "Du skal arbeide i et rom der det står et stoff med dette merket. Hva er riktig?", fig: bilde(x.k), svar: stor1(x.gjor), feil: r.trekk(andre.filter(y => !(x.k === "etsende" && y.k === "helsefare") && !(x.k === "helsefare" && (y.k === "etsende" || y.k === "kronisk")) && !(x.k === "kronisk" && (y.k === "helsefare" || y.k === "etsende")) && !(["giftig", "eksplosjonsfarlig"].includes(x.k) && ["giftig", "eksplosjonsfarlig"].includes(y.k))), 2).map(y => stor1(y.gjor)).concat(["Lukte forsiktig på stoffet for å kjenne det igjen"]).slice(0, 3), losning: los, hint: "Hva er den største faren med stoffet?" };
+};
+/* Utstyr: nøkkel # ubestemt form # brukes til */
+const UTST = R(`begerglass # begerglass # å blande, varme og helle
+erlenmeyerkolbe # erlenmeyerkolbe # å riste en løsning uten å søle
+malesylinder # målesylinder # å måle volumet av en væske
+reagensror # reagensrør # forsøk med små mengder
+trakt # trakt # å helle over i en smal åpning og å filtrere
+bunsenbrenner # gassbrenner # å varme opp med åpen flamme
+morter # morter # å knuse og male faste stoffer
+digel # digel # å varme opp stoffer til svært høy temperatur
+petriskal # petriskål # å dyrke mikroorganismer og se på små prøver
+sprutflaske # sprutflaske # å tilsette litt rent vann om gangen
+digeltang # digeltang # å holde fast i ting som er varme
+stativ # stativ # å holde utstyr fast i riktig høyde
+draapeteller # dråpeteller # å tilsette noen få dråper`).map(([k, navn, til]) => ({ k, navn, til }));
+const utstQ = (r, n) => {
+  const x = r.av(UTST), andre = r.trekk(UTST.filter(y => y !== x), 3), b = k => F.utstyr(k, { alt: "Et utstyr på laben", b: 130, anim: false }), los = [{ t: `Dette er **${x.navn}**. Det brukes til ${x.til}.`, f: b(x.k) }], v = r.hel(1, 3);
+  if (v === 1) return { type: "valg", sp: "Hva heter utstyret?", fig: b(x.k), svar: x.navn, feil: andre.map(y => y.navn), losning: los, hint: "Se på formen. Hva kan den passe til?" };
+  if (v === 2) return { type: "valg", sp: "Hva brukes utstyret til?", fig: b(x.k), svar: stor1(x.til), feil: andre.map(y => stor1(y.til)), losning: los, hint: "Tenk på formen: åpen eller smal, stor eller liten?" };
+  return { type: "valg", sp: `Hvilket utstyr passer best til **${x.til}**?`, svar: x.navn, feil: andre.map(y => y.navn), losning: los, hint: "Se for deg hver av dem. Hvilken er laget for akkurat dette?" };
+};
+/* Risikotall: sannsynlighet (1–5) ganger konsekvens (1–5) */
+const HEND = ["å søle vann på gulvet", "å knuse et reagensrør", "å brenne seg på et varmt glass", "å få sprut i øyet", "at hår tar fyr", "å få litt salt på fingrene", "å snuble i en ledning", "at en ballong sprekker", "å klemme en finger i en skuff", "at et begerglass velter"];
+const SANN = ["", "svært lite sannsynlig", "lite sannsynlig", "mulig", "sannsynlig", "svært sannsynlig"], KONS = ["", "ubetydelig", "liten", "merkbar", "alvorlig", "svært alvorlig"];
+const risikoQ = (r, n) => {
+  if (n < 4 && r.sjanse(.5) || n < 3) { const a = r.av(HEND), s = r.hel(1, 5), k = r.hel(1, 5); return { type: "tall", sp: `En gruppe vurderer faren for ${a}.\n\nSannsynlighet: **${s}** (${SANN[s]})\nKonsekvens: **${k}** (${KONS[k]})\n\nHva blir **risikotallet**?`, svar: s * k, losning: `Risikotall = sannsynlighet · konsekvens = ${s} · ${k} = **${s * k}**`, hint: "Gang de to tallene med hverandre.", hvis: s + k !== s * k ? { [String(s + k)]: "Du la sammen. Risikotallet er sannsynlighet ganget med konsekvens." } : {} }; }
+  for (;;) { const h = r.trekk(HEND, 3).map(t => ({ t, s: r.hel(1, 5), k: r.hel(1, 5) })), p = h.map(x => x.s * x.k), m = Math.max(...p), x = h[p.indexOf(m)]; if (p.filter(y => y === m).length > 1 || h.some(y => y !== x && y.s > x.s && y.k > x.k)) continue;
+    return { type: "valg", sp: "En gruppe har satt tall fra 1 til 5 på sannsynlighet og konsekvens. Hvilken fare har **høyest risiko**?", fig: F.tabell([["Fare", "Sannsynlighet", "Konsekvens"], ...h.map(y => [y.t.replace(/^(å|at) /, ""), String(y.s), String(y.k)])]), valg: h.map(y => stor1(y.t.replace(/^(å|at) /, ""))), svar: stor1(x.t.replace(/^(å|at) /, "")), losning: `Regn ut risikotallene: ${h.map((y, i) => `${y.t.replace(/^(å|at) /, "")}: ${y.s} · ${y.k} = ${p[i]}`).join(", ")}. Høyest er **${m}**.`, hint: "Gang sannsynlighet og konsekvens for hver rad." }; }
+};
+lag({
+  id: "nf8-risiko", kap: "Arbeide som en forsker", navn: "Risiko og sikkerhet", ikon: "🥽", om: "Tenk ut hva som kan gå galt, før det går galt.",
+  forklar: () => [
+    { t: "Er det farlig å koke vann? Du gjør det hele tiden når du lager pasta. Men heller du kokende vann over hånda, blir det alvorlig. Derfor spør vi alltid om to ting: Hvor **sannsynlig** er det at noe skjer? Og hvor **alvorlig** blir det? Svarene til sammen kaller vi **risiko**." },
+    { t: "Før et forsøk lager du en **risikovurdering**. Den svarer på tre spørsmål. Mange skoler setter også tall fra 1 til 5 på sannsynlighet og konsekvens, og ganger dem. Et høyt risikotall betyr at noe må endres før dere begynner.", f: F.flyt(["Hva kan gå galt?", "Hva gjør vi for å hindre det?", "Hva gjør vi hvis det skjer likevel?"]) },
+    { t: "Her er et eksempel. Legg merke til at tiltakene gjør **sannsynligheten** mindre (stå stille, varm rolig) eller **konsekvensen** mindre (briller på).", f: F.tabell([["Fare", "S", "K", "S · K", "Tiltak"], ["sprut i øyet", "2", "5", "10", "vernebriller"], ["varmt glass", "3", "3", "9", "digeltang, vent"], ["vannsøl", "4", "1", "4", "tørk opp"]]) },
+    { t: "Verneutstyr er bare til hjelp når du har det på. Sprut kan like gjerne treffe den som «bare skulle se på». Trykk og les hva hver ting beskytter mot.", f: F.bilde("verneutstyr", { utforsk: true }) },
+    { t: "Flasker med farlige stoffer har **faremerker**. De er like i hele Europa: et tegn i svart på hvit bunn med rød ramme. Trykk på alle ni. Hvilke av dem finnes hjemme hos deg?", f: F.bilde("faremerker", { utforsk: true }) },
+    { t: "Lær deg navnet på utstyret, så dere forstår hverandre når det haster. Trykk på tingene. Legg merke til at **målesylinderen** måler nøyaktig, mens strekene på et **begerglass** bare er omtrentlige.", f: F.bilde("glassutstyr", { utforsk: true }) },
+    { t: "En brann trenger tre ting: noe som **brenner**, **oksygen** og **varme**. Fjerner du én av dem, slokner den. Lokk eller brannteppe stenger ute oksygenet. Bruk **aldri vann på brennende olje**: Vannet blir til damp på et øyeblikk og sprer den brennende oljen.", f: F.bilde("branntrekant", { utforsk: true }) },
+    { t: "Hvis noe skjer: **Si fra med en gang**, også når det er litt flaut.\n• Sprut i øyet: skyll med rennende, lunkent vann i minst 15 minutter.\n• Brannskade: kjøl med lunkent vann i 20 minutter.\n• Knust glass: ikke bruk hendene. Kost opp.\n• Brenner det: kom deg ut, og ring **110**. Ambulanse: **113**. Giftinformasjonen: **22 59 13 00**." },
+    { t: "Rydd til slutt. Noe kan i vasken, men stoffer med miljømerket skal i **egne avfallsbeholdere**, for renseanlegget klarer ikke å ta alt.\n\n**Husk:** Finn farene først. Ha briller på hele tiden. Spis og drikk aldri på laben. Spør når du lurer." }
+  ],
+  V: { Q: 4, I: 1.6 }, X: [[2, 1, 5, fareQ], [1.4, 1, 5, utstQ], [1, 1, 5, risikoQ]],
+  B: `1 # risiko # hvor sannsynlig og hvor alvorlig noe er, sett under ett
+1 # tiltak # noe vi gjør for at det skal bli tryggere
+1 # faremerke # et tegn på flaska som viser hva som er farlig med stoffet
+2 # konsekvens # det som skjer hvis det går galt
+2 # sannsynlighet # hvor lett det er at noe skjer
+2 # risikovurdering # en plan der du finner farer og tiltak før forsøket
+3 # avtrekk # et skap som suger bort damp og gass
+3 # etsende # lager sår på hud og kan ødelegge metall
+4 # konsentrert # inneholder mye av stoffet og lite vann
+4 # fortynnet # er blandet ut med mye vann`,
+  K: `1 # Hva gjør du før, under og etter et forsøk? # Lese gjennom hele oppskriften|Finne farene og tiltakene|Ta på vernebriller|Gjøre forsøket|Rydde og vaske hendene # Farene må finnes før du begynner.
+2 # Du har fått sprut i øyet. Hva skjer i riktig rekkefølge? # Rope på læreren|Skylle øyet med lunkent, rennende vann|Fortsette å skylle i minst 15 minutter|Få hjelp av lege hvis det svir etterpå # Skylling haster mest. Ikke stopp selv om det føles bedre etter ett minutt.
+3 # Det brenner i et rom på skolen, og brannen er for stor til å slokke. # Varsle alle som er i nærheten|Gå ut og lukke døra etter deg|Ringe 110 fra et trygt sted|Møte brannvesenet og fortelle hvor det brenner # Lukket dør bremser brannen. Ring når du er trygg.
+4 # Slik lager gruppa en risikovurdering. # Lese hva forsøket går ut på|Skrive ned alt som kan gå galt|Vurdere sannsynlighet og konsekvens for hver fare|Bestemme tiltak for de største farene|Få planen godkjent av læreren|Begynne på forsøket # Tiltakene kan ikke bestemmes før dere vet hvilke farer som er størst.`,
+  Y: `1 # Vernebriller skal være på [hele tiden|bare mens du heller|når du selv synes det trengs], også når [andre|ingen] gjør forsøk. # Sprut kan komme fra nabogruppa.
+2 # Et merke med en flamme betyr [brannfarlig|etsende|miljøfare]. Et merke med et dødt tre og en fisk betyr [miljøfare|brannfarlig|akutt giftig]. # Se på tegningen inni ruta.
+3 # Når du setter opp håret, blir [sannsynligheten|konsekvensen] for at det tar fyr, mindre. Når du bruker vernebriller, blir [konsekvensen|sannsynligheten] av sprut mindre. # Brillene hindrer ikke spruten, men øyet blir ikke skadet.
+4 # Et lokk på en brennende kjele fjerner [oksygenet|varmen|brenselet]. Å skru av plata fjerner etter hvert [varmen|oksygenet|brenselet]. # Tenk på de tre sidene i branntrekanten.`,
+  P: `1 # Du skal aldri smake på noe på laben. # Du kan smake på stoffet hvis det ser ut som sukker.
+1 # Vernebriller skal være på selv om du bare ser på. # Bare den som heller, trenger vernebriller.
+1 # Uhell skal alltid meldes til læreren. # Små uhell bør du skjule, så ingen blir sinte.
+2 # Kokende vann kan være farligere enn mange kjemikalier. # Vann er alltid ufarlig, uansett temperatur.
+2 # Vann på brennende olje gjør brannen mye verre. # Vann slokker alle slags branner.
+3 # Du kan gjøre risikoen mindre uten å stoppe forsøket. # Et forsøk med risiko kan aldri gjennomføres på skolen.
+3 # Et klart og fargeløst stoff kan være farlig. # Hvis væska er gjennomsiktig, er den vann.
+4 # Rester av kjemikalier skal i den beholderen læreren sier. # Alle kjemikalier kan helles i vasken når du skyller godt nok.
+4 # Varmt og kaldt glass ser helt likt ut. # Du kan se på glasset om det er varmt nok til å brenne deg.`,
+  S: [{ n: [1, 4], sp: "Hva er en fare, og hva er et tiltak?", k: ["Fare", "Tiltak"], t: `0 # Kokende vann kan skvette. # Noe som kan gå galt.
+0 # Glasset kan sprekke når det blir varmt. # Noe som kan gå galt.
+0 # Noen kan snuble i ledningen til kokeplata. # Noe som kan gå galt.
+0 # Langt hår kan komme bort i flammen. # Noe som kan gå galt.
+0 # Dampen fra rødsprit kan ta fyr. # Noe som kan gå galt.
+0 # Saltløsningen kan svi i et sår. # Noe som kan gå galt.
+1 # Sette hårstrikk i langt hår # Noe vi gjør for å hindre uhell.
+1 # Bruke digeltang når glasset er varmt # Noe vi gjør for å hindre brannskader.
+1 # Legge sekkene langs veggen # Da kan ingen snuble i dem.
+1 # Ha brannteppe klart ved benken # Da blir et uhell mindre alvorlig.
+1 # Slå på avtrekket # Da puster ingen inn dampen.
+1 # Tørke opp vannsøl med en gang # Da er det ingen som sklir.`, hint: "Er det noe som kan gå galt, eller noe dere gjør?" },
+  { n: [3, 5], sp: "Hva gjør tiltaket mindre?", k: ["Sannsynligheten", "Konsekvensen"], t: `0 # Setningen «Ikke løp på laben» henger på døra. # Færre snubler.
+0 # Kabelen er teipet fast til gulvet. # Færre snubler.
+0 # Begerglasset står midt på benken og ikke ved kanten. # Det velter eller faller sjeldnere.
+0 # Bare én elev om gangen henter varmt vann. # Færre dulter borti hverandre.
+0 # Håret er satt opp før brenneren blir tent. # Hår kommer sjeldnere i flammen.
+1 # Vernebriller er på når løsningen blir rørt. # Spruten kan komme, men øyet er beskyttet.
+1 # Brannteppet henger rett ved benken. # En brann blir slokket før den blir stor.
+1 # Dere bruker 10 mL i stedet for 500 mL. # Skjer det noe, er det mye mindre som skvetter.
+1 # Øyeskylleflaska står klar. # Skaden blir mindre fordi du kan skylle med en gang.
+1 # Labfrakken er kneppet igjen. # Søl treffer frakken og ikke huden.`, hint: "Skjer uhellet sjeldnere, eller blir det mindre alvorlig når det først skjer?" }],
+  I: [{ b: "verneutstyr", n: [1, 3], d: `1 # briller # vernebrillene # beskytter øynene mot sprut
+1 # hansker # hanskene # beskytter hendene mot stoffer som etser
+1 # frakk # labfrakken # beskytter klærne og huden på kroppen
+2 # lufting # avtrekket # suger bort damp og gass
+2 # haar # håret som er satt opp # kan ikke henge ned i flammen` }, { b: "brannslukking", n: [2, 5], d: `2 # varsler # røykvarsleren # piper når det er røyk, så du våkner i tide
+2 # apparat # slokkeapparatet # har en splint du må dra ut før bruk
+2 # teppe # brannteppet # kveler små branner, også i klær
+3 # lokk # lokket # stenger oksygenet ute fra brennende olje i en kjele
+3 # slange # brannslangen # kjøler ned det som brenner, med mye vann
+4 # ring # nødnummeret # kobler deg til brannvesenet` }, { b: "branntrekant", n: [2, 5], d: `2 # varme # varmen # må være høy nok til at stoffet tar fyr
+2 # oksygen # oksygenet # kommer fra lufta og stenges ute med et lokk
+2 # brensel # det brennbare stoffet # kan være ved, papir eller gass
+3 # flamme # brannen # slokner når én av de tre sidene mangler` }],
+  Q: `1 # Hva er det første du gjør når du får søl på hånda? # Skylle med mye vann # Tørke det av på buksa|Vente og se om det svir|Lukte på det for å finne ut hva det er # Vann fortynner stoffet og tar det med seg. Si fra til læreren samtidig. # Hva tar stoffet raskest bort fra huden?
+1 # Hvorfor skal langt hår være satt opp på laben? # Det kan komme bort i flammen # Det kan falle ned i målingene og gjøre dem tyngre|Det ser mer ryddig ut|Da hører du bedre hva læreren sier # Hår tar svært lett fyr. # Hva er farlig med en åpen flamme?
+1 # Hva betyr «risiko»? # Hvor sannsynlig og hvor alvorlig noe er # At noe helt sikkert kommer til å gå galt|At et forsøk er forbudt på skolen|At utstyret er ødelagt # Noe kan være alvorlig, men nesten umulig. Da er risikoen likevel liten. # Risiko består av to ting.
+1 # Hvordan lukter du på noe når læreren sier at det er lov? # Vifter litt lukt mot nesa med hånda # Holder flaska helt inntil nesa|Tar en dråpe på fingeren først|Trekker pusten dypt inn over åpningen # Da får du bare litt i deg om gangen. # Hvordan får du bare litt lukt?
+1 # Hvem ringer du når det brenner? # 110 # 112~112 er politiet.|113~113 er ambulansen.|116 111~Det er Alarmtelefonen for barn og unge. # 110 er brannvesenet, 112 politiet og 113 ambulansen. # Det er det laveste av nødnumrene.
+2 # En kjele med olje brenner på komfyren. Hva gjør du? # Legger på et lokk og skrur av plata # Heller vann i kjelen~Vannet fordamper på et øyeblikk og sprer brennende olje.|Bærer kjelen ut på trappa~Da kan du søle brennende olje på deg selv.|Blåser hardt på flammene # Lokket stenger ute oksygenet. # Hvilken side av branntrekanten kan du lettest fjerne?
+2 # Hvorfor står det «ikke spis på laben»? # Mat kan få med seg stoffer fra benken # Mat blir kald i det store rommet|Smulene tetter vasken|Eleven blir ukonsentrert av å tygge # Hendene og benken kan ha usynlige rester. Vask hendene før du spiser. # Hva kan havne på maten?
+2 # Hva er riktig rekkefølge når du leser et faremerke? # Lese merket, så åpne flaska # Åpne flaska, så lese merket|Lukte først, så lese|Røre, så lese merket # Du må vite hva du har med å gjøre før du åpner. # Når trenger du kunnskapen?
+2 # Sannsynligheten for søl er 4, og konsekvensen er 1. For sprut i øyet er tallene 2 og 5. Hva bør dere bruke mest tid på å hindre? # Sprut i øyet # Søl, for det skjer oftest~4 · 1 = 4, men 2 · 5 = 10.|Begge like mye|Ingen av dem # Risikotallene er 4 og 10. Det som er alvorlig, må få mest oppmerksomhet selv om det skjer sjeldnere. # Regn ut S · K for begge.
+2 # Et reagensrør er knust på gulvet. Hva gjør du? # Koster det opp med feiebrett # Plukker opp bitene med fingrene|Sparker bitene under benken|Skyller dem ned i vasken # Glassbiter er skarpe og nesten usynlige. Bruk kost, og kast dem der læreren sier. # Hva hindrer at noen skjærer seg?
+3 # En gruppe skal varme vann til 90 °C. Hva er det beste tiltaket mot brannskader? # La begeret stå til det er avkjølt # Bruke papir rundt begeret når det løftes|Helle fort, så ingen rekker å brenne seg|Stå nær, så man ser om det koker # Når vannet får kjøle seg, er faren borte. Må det flyttes varmt, brukes digeltang. # Kan du fjerne selve faren?
+3 # Hvorfor er det tryggere å bruke 10 mL enn 100 mL av et etsende stoff? # Mindre mengde gir mindre skade ved uhell # Stoffet er ikke etsende i små mengder~Stoffet er like etsende, men det er mindre av det.|Det går raskere å måle opp|Små mengder kan ikke søles # Dette er et tiltak som gjør konsekvensen mindre. # Hva skjer hvis det velter?
+3 # Hva er problemet med å helle et ukjent stoff i en brusflaske? # Noen kan tro at det er drikke # Flaska kan pantes med stoffet i|Stoffet blir til brus|Plasten gjør stoffet surt # Slik har barn blitt alvorlig skadet. Stoffer skal stå i originalflaska med merking. # Hva ville du trodd hvis du så flaska?
+3 # Et stoff har merkene «brannfarlig» og «helsefare». Hva passer best? # Ingen flammer, og god lufting # Varme det litt, så det lukter mindre|Bruke det rett ved gassbrenneren|Helle resten i papirkurven # Dampen kan både ta fyr og irritere luftveiene. # Ta ett merke om gangen.
+3 # Hvorfor må du vite hvor nærmeste brannteppe er **før** forsøket? # Når det brenner, har du ikke tid til å lete # Læreren gir plusspoeng|Teppet må varmes opp på forhånd|Da slipper du å bruke vernebriller # Tiltak må være klare på forhånd for å virke. # Hvor lang tid har du når noe tar fyr?
+4 # To grupper har samme risikotall på 10. Gruppe 1: S = 5, K = 2. Gruppe 2: S = 2, K = 5. Hva er forskjellen? # Gruppe 2 har sjeldnere, men verre uhell # Det er ingen forskjell, for tallet er likt~Tallet er likt, men uhellene er svært ulike.|Gruppe 1 har de farligste uhellene|Gruppe 2 har regnet feil # Et risikotall gjemmer hva slags fare det er. Se alltid på begge tallene. # Hva betyr S, og hva betyr K?
+4 # En elev sier: «Vi har gjort det hundre ganger uten uhell, så vi trenger ikke briller.» Hva er den beste innvendingen? # Ett uhell kan ødelegge synet # Hundre ganger er et partall|Brillene er dyre og må brukes|Uhell skjer alltid på forsøk nummer 101 # Lav sannsynlighet er ikke det samme som null. Når konsekvensen er alvorlig og varig, må tiltaket være på plass likevel. # Hva er konsekvensen?
+4 # Hvorfor er «vær forsiktig» et dårlig tiltak i en risikovurdering? # Det sier ikke hva du faktisk skal gjøre # Det er for strengt for elever|Det kan ikke skrives i en tabell|Det gjelder bare voksne # Et godt tiltak er konkret: «Begeret står i ro til termometeret viser under 40 °C.» # Hva ville du gjort annerledes etter å ha lest det?
+4 # Et varmt og et kaldt reagensrør ligger på benken. Hvordan kan du trygt sjekke om glasset er varmt? # Holde håndbaken i nærheten uten å ta på # Ta raskt på det med fingertuppen|Se etter om det er rødt|Dryppe kaldt vann på det~Da kan glasset sprekke. # Varmt glass ser helt likt ut som kaldt. Håndbaken merker varmen på avstand. # Kan du kjenne varme uten å berøre?
+5 # En gruppe vil gjøre et forsøk de har sett på nettet. Læreren kjenner det ikke. Hva bør skje? # Læreren vurderer farene før noen begynner # De gjør det med halv mengde for å være sikre|De filmer det, så andre kan se hva som skjer|De gjør det ute, der ingenting kan gå galt # Videoer viser ofte ikke farene, og noen er falske. Ingen forsøk uten risikovurdering. # Hvem har ansvaret for sikkerheten?
+5 # Hvorfor er det farlig å blande ulike vaskemidler hjemme? # De kan reagere og lage giftig gass # De mister lukten av såpe|De blir for dyre i bruk|De blir til vanlig vann # Klorholdige midler kan gi giftige gasser sammen med andre midler. Les etiketten, og bland aldri. # Hva kan skje når to stoffer møtes?
+5 # En rapport har tiltaket «elevene er 14 år». Hvorfor er det ikke et tiltak? # Alderen gjør ikke forsøket tryggere # Elever på 14 år kan ikke gjøre forsøk|Alderen er hemmelig|Tiltak må alltid koste penger # Et tiltak må endre noe: utstyr, mengde, plassering eller måten det gjøres på. # Hva blir annerledes?
+5 # Et tiltak gjør S fra 4 til 2, et annet gjør K fra 5 til 3. Fra start er S = 4 og K = 5. Hvilket gir lavest risikotall? # Å gjøre S mindre # Å gjøre K mindre~4 · 3 = 12, men 2 · 5 = 10.|De gir like lavt tall|Ingen av dem endrer tallet # Fra start er tallet 20. Med S = 2 blir det 10. Med K = 3 blir det 12. Best er å gjøre begge deler: 6. # Regn ut S · K i begge tilfellene.`,
+  rask: `Brann, ring # 110 # 112|113|911
+Ambulanse, ring # 113 # 110|112|116
+Politi, ring # 112 # 110|113|117
+Måler volum # målesylinder # begerglass|trakt|digel
+Knuser stoffer # morter # kolbe|trakt|stativ
+Beskytter øynene # vernebriller # frakk|hansker|avtrekk
+Flamme i merket # brannfarlig # etsende|miljøfare|giftig
+Hodeskalle i merket # akutt giftig # etsende|brannfarlig|miljøfare
+Dødt tre og fisk # miljøfare # akutt giftig|etsende|brannfarlig
+Suger bort gass # avtrekk # brannteppe|trakt|stativ`
+});
+
+/* ============================== MASSETETTHET ============================== */
+/* Stoff # g/cm³ # bestemt form */
+const TETT = R(`kork # 0.2 # korken
+granved # 0.45 # granveden
+is # 0.92 # isen
+stearin # 0.9 # stearinen
+vann # 1 # vannet
+glass # 2.5 # glasset
+aluminium # 2.7 # aluminiumet
+jern # 7.9 # jernet
+kobber # 9 # kobberet
+sølv # 10.5 # sølvet
+bly # 11.3 # blyet
+gull # 19.3 # gullet`).map(([s, t, b]) => ({ s, t: +t, b }));
+const rhoL = (m, V, rho) => `$\\rho = \\frac{m}{V} = \\frac{${tall(m)}\\text{ g}}{${tall(V)}\\text{ cm³}}$ = **${tall(rho)} g/cm³**`;
+const tettQ = (r, n) => {
+  const v = n === 1 ? 1 : n === 2 ? r.hel(1, 2) : r.hel(1, n < 5 ? 5 : 6);
+  if (v === 1) { const rho = r.av(n < 3 ? [2, 3, 4, 5, 8, 10] : [.5, .8, 1.2, 2.5, 2.7, 7.9]), V = r.av(n < 3 ? [2, 3, 4, 5, 6, 10, 20] : [10, 20, 30, 40, 50, 200]), m = runde(rho * V, 1); return { type: "tall", sp: `En ting har massen **${tall(m)} g** og volumet **${tall(V)} cm³**. Hva er massetettheten?`, svar: rho, enhet: "g/cm³", losning: rhoL(m, V, rho), hint: "Massetetthet er masse delt på volum: hvor mange gram er det i hver kubikkcentimeter?", hvis: { [tall(runde(m * V, 1))]: "Du ganget. Massetetthet er masse **delt på** volum." } }; }
+  if (v === 2) { const x = r.av(TETT.filter(x => x.t >= 1 && (n > 2 || x.t % 1 === 0 || x.t === 2.5))), V = r.av([2, 4, 6, 10, 20, 30, 100]), m = runde(x.t * V, 1); return { type: "tall", sp: `${stor1(x.s)} har massetettheten **${tall(x.t)} g/cm³**. Hva er massen til **${V} cm³** ${x.s}?`, svar: m, enhet: "g", losning: `$m = \\rho \\cdot V$ = ${tall(x.t)} g/cm³ · ${V} cm³ = **${tall(m)} g**`, hint: `Én kubikkcentimeter veier ${tall(x.t)} g. Hva veier ${V} av dem?` }; }
+  if (v === 3) { const x = r.av(TETT.filter(x => x.t > 1)), V = r.av([2, 5, 10, 20, 40]), m = runde(x.t * V, 1); return { type: "tall", sp: `En klump ${x.s} har massen **${tall(m)} g**. Massetettheten er **${tall(x.t)} g/cm³**. Hvor stort er volumet?`, svar: V, enhet: "cm³", losning: `$V = \\frac{m}{\\rho} = \\frac{${tall(m)}\\text{ g}}{${tall(x.t)}\\text{ g/cm³}}$ = **${V} cm³**`, hint: "Formelen $\\rho = \\frac{m}{V}$ kan snus til $V = \\frac{m}{\\rho}$." }; }
+  if (v === 4) { const f = r.hel(30, 50), d = r.hel(8, 30); return { type: "tall", sp: "Målesylinderen til venstre viser vannet **før** steinen ble senket ned. Til høyre er steinen under vann. Hvor stort er volumet av steinen?", fig: rad([[F.avles({ maks: 100, v: f, tall: 10, del: 1 }), "før"], [F.avles({ maks: 100, v: f + d, tall: 10, del: 1 }), "etter"]], 130), svar: d, enhet: "cm³", losning: `Steinen skyver unna like mye vann som sitt eget volum: ${f + d} mL − ${f} mL = ${d} mL = **${d} cm³**`, hint: "Hvor mye steg vannet? 1 mL er det samme som 1 cm³." }; }
+  if (v === 5) { const x = r.av(TETT.filter(x => x.t > 2)), V = r.av([5, 10, 15, 20]), m = runde(x.t * V, 1), f = r.av([30, 40, 50]), andre = r.trekk(TETT.filter(y => y !== x && y.t > 2), 3); return { type: "valg", sp: `En metallbit eller glassbit veier **${tall(m)} g**. I målesylinderen stiger vannet fra ${f} mL til ${f + V} mL. Hvilket stoff er den laget av?`, fig: F.tabell([["Stoff", "g/cm³"], ...r.bland([x, ...andre]).sort((a, b) => a.t - b.t).map(y => [y.s, tall(y.t)])]), svar: x.s, feil: andre.map(y => y.s), losning: `Volumet er ${f + V} − ${f} = ${V} cm³.\n${rhoL(m, V, x.t)}. Det er **${x.s}**.`, hint: "Finn volumet først. Så deler du massen på volumet." }; }
+  const x = r.av(TETT.filter(x => x.t !== 1)), k = x.t * 1000; return { type: "tall", sp: `Massetettheten til ${x.s} er **${tall(x.t)} g/cm³**. Hvor mye er det i **kg/m³**?`, svar: runde(k, 0), enhet: "kg/m³", losning: `1 m³ er 1 000 000 cm³, og 1 kg er 1000 g. Derfor er 1 g/cm³ det samme som 1000 kg/m³.\n${tall(x.t)} · 1000 = **${tall(runde(k, 0))} kg/m³**`, hint: "Vann har 1 g/cm³. En kubikkmeter vann veier ett tonn, altså 1000 kg." };
+};
+/* Flyter eller synker? */
+const VAESKE = [["ferskvann", 1], ["sjøvann", 1.03], ["matolje", .92], ["honning", 1.42], ["rødsprit", .81]];
+const flytQ = (r, n) => {
+  const [v, t] = r.av(VAESKE), rho = r.av([.2, .45, .7, .86, .9, .95, 1.01, 1.1, 1.3, 1.5, 2.5, 2.7, 7.9].filter(x => Math.abs(x - t) > .015)), fl = rho < t;
+  if (r.sjanse(.5) || n < 3) return { type: "valg", sp: `En kloss har massetettheten **${tall(rho)} g/cm³**. Den legges i **${v}** (${tall(t)} g/cm³). Hva skjer?`, valg: ["Den flyter", "Den synker"], svar: fl ? "Den flyter" : "Den synker", losning: `${tall(rho)} er **${fl ? "mindre" : "større"}** enn ${tall(t)}. En ting ${fl ? "flyter når den har mindre" : "synker når den har større"} massetetthet enn væska.`, hint: "Sammenlign de to tallene. Den tyngste for størrelsen havner nederst." };
+  const pros = r.av([20, 30, 40, 60, 70, 80, 90]); return { type: "sim", sp: `Klossen skal flyte i **ferskvann** med **${pros} %** av seg selv under vann. Still inn massetettheten.`, sim: "oppdrift", start: { rho: pros > 50 ? 200 : 1500, V: r.hel(2, 6), vaeske: "vann" }, vis: ["rho", "V"], maal: { under: [pros - 1, pros + 1], flyter: 1 }, riktige: { rho: pros * 10 }, losning: `Massetettheten må være **${pros * 10} kg/m³**. Det er ${pros} % av vannets 1000 kg/m³, og da ligger ${pros} % av klossen under vann. Volumet har ingen betydning.`, hint: "Vann har 1000 kg/m³. Hva skjer når klossen har halvparten av det?" };
+};
+Object.assign(FIG, {
+  lag: () => F.bilde("tetthet", { navn: true }),
+  sirup: () => F.tabell([["Væske", "g/cm³"], ["rødsprit", "0,81"], ["matolje", "0,92"], ["ferskvann", "1,00"], ["sjøvann", "1,03"], ["honning", "1,42"]]),
+  klosser: () => F.tabell([["Kloss", "Masse", "Volum"], ["A", "60 g", "100 cm³"], ["B", "60 g", "50 cm³"], ["C", "120 g", "200 cm³"], ["D", "90 g", "30 cm³"]]),
+  mvgraf: () => F.graf({ x: [0, 50], y: [0, 150], steg: 10, stegY: 50, xnavn: "V (cm³)", ynavn: "m (g)", f: [{ f: x => 2.7 * x, farge: "bla", fra: 0, til: 50, navn: "A" }, { f: x => .9 * x, farge: "rod", fra: 0, til: 50, navn: "B" }] })
+});
+lag({
+  id: "nf8-tetthet", kap: "Stoffene rundt oss", navn: "Massetetthet", ikon: "⚖️", om: "Hvorfor flyter et skip av stål når en spiker synker?",
+  forklar: () => [
+    { t: "Hva veier mest: ett kilo bly eller ett kilo fjær? De veier like mye, for et kilo er et kilo. Men blyklumpen får plass i hånda, og fjærene fyller en hel sekk. Bly har mye masse på liten plass. Det kaller vi høy **massetetthet**." },
+    { t: "Massetetthet sier **hvor mye masse det er i hver enhet av volumet**. Vi regner den ut ved å dele massen på volumet. Tegnet er den greske bokstaven $\\rho$ (uttales «ro»).\n\n$\\rho = \\frac{m}{V}$\n\nEnheten er gram per kubikkcentimeter, g/cm³. Her ser du noen tall:", f: F.tabell([["Stoff", "g/cm³"], ["kork", "0,2"], ["is", "0,92"], ["vann", "1"], ["aluminium", "2,7"], ["jern", "7,9"], ["gull", "19,3"]]) },
+    { t: "Eksempel: En kloss veier 54 g og er 20 cm³.\n\n$\\rho = \\frac{54\\text{ g}}{20\\text{ cm³}}$ = 2,7 g/cm³\n\nTabellen forteller at det kan være aluminium. Massetettheten er et **kjennetegn** på stoffet. En liten bit og en stor bit aluminium har samme massetetthet, for både masse og volum blir større." },
+    { t: "En kloss kan du måle med linjal. Men hva er volumet av en kronglete stein? Senk den ned i vann! Vannet stiger like mye som steinen tar plass. Her steg det fra 40 til 58 mL. Volumet er 18 mL = 18 cm³.", f: rad([[F.avles({ maks: 100, v: 40, tall: 10, del: 1 }), "før"], [F.avles({ maks: 100, v: 58, tall: 10, del: 1 }), "med steinen"]], 130) },
+    { t: "Væsker som ikke blander seg, legger seg i lag etter massetetthet. Trykk på lagene og tingene, og se på tallene. Hvorfor stopper drua midt i glasset?", f: F.bilde("tetthet", { utforsk: true }) },
+    { t: "Regelen er enkel: En ting **flyter** når den har mindre massetetthet enn væska, og **synker** når den har større.\n\nPrøv selv: Vann har 1000 kg/m³, som er det samme som 1 g/cm³. Still klossen på 500. Hvor mye er under vann? Gjør så klossen **større**, og se om det endrer noe.", f: F.sim("oppdrift", { rho: 800, V: 3, vaeske: "vann" }) },
+    { t: "La du merke til det? Volumet har ingen betydning for om klossen flyter. **Store og tunge ting synker ikke fordi de er tunge.** En trestokk på 200 kg flyter, og en spiker på 5 g synker. Det er forholdet mellom masse og volum som avgjør." },
+    { t: "Hvordan kan da et skip av stål flyte? Skipet er ikke massivt. Det er fullt av luft. Massen til hele skipet delt på volumet av hele skroget blir mindre enn 1 g/cm³. Får det hull og fylles med vann, øker massetettheten, og det synker." },
+    { t: "Vann er et merkelig stoff: Isen har **lavere** massetetthet enn vannet. Derfor flyter isen, og fisken kan leve under den hele vinteren. Nesten alle andre stoffer er tettest når de er faste.\n\n**Husk:** $\\rho = \\frac{m}{V}$. Mindre enn væska flyter, større synker." }
+  ],
+  V: { Q: 3.4, S: .8 }, X: [[3, 1, 5, tettQ], [1.6, 1, 5, flytQ]],
+  B: `1 # masse # hvor mye stoff det er i en ting, målt i gram eller kilogram
+1 # volum # hvor mye plass en ting tar
+1 # massetetthet # hvor mye masse det er i hver kubikkcentimeter
+2 # å flyte # skjer når tingen har mindre massetetthet enn væska
+2 # å synke # skjer når tingen har større massetetthet enn væska
+3 # oppdrift # krafta fra væska som skyver en ting oppover
+3 # å fortrenge # å skyve unna, slik en stein gjør med vann`,
+  K: `1 # Sorter fra **lavest** til **høyest** massetetthet. # kork|is|vann|aluminium|gull # Kork flyter høyt på vannet, is flyter så vidt, og metallene synker.
+2 # Væskene helles forsiktig i samme glass. Sorter fra **øverst** til **nederst**. # rødsprit (0,81)|matolje (0,92)|vann (1,00)|honning (1,42) # Den med lavest massetetthet havner øverst.
+2 # Hvordan finner du massetettheten til en stein? # Vei steinen|Fyll vann i en målesylinder og les av|Senk steinen ned i vannet|Les av på nytt og finn hvor mye vannet steg|Del massen på volumet # Vei steinen mens den er tørr.
+3 # Klossene er like store. Sorter fra **lettest** til **tyngst**. # granved|is|glass|jern|bly # Når volumet er likt, veier den mest som har høyest massetetthet.
+4 # Klumpene veier like mye. Sorter fra **minst** til **størst** volum. # gull|sølv|jern|aluminium|kork # Høy massetetthet betyr at massen får plass på et lite volum.`,
+  Y: `1 # Massetetthet er [masse|volum] delt på [volum|masse]. # $\\rho = \\frac{m}{V}$
+2 # En ting flyter når den har [mindre|større] massetetthet enn væska. Den synker når den har [større|mindre]. # Sammenlign alltid med væska.
+3 # Halvparten av en jernkloss har [halv|samme|dobbel] masse og [samme|halv|dobbel] massetetthet som hele klossen. # Både masse og volum blir halvert, så forholdet er det samme.
+4 # Når vann fryser, blir volumet [større|mindre] og massen [den samme|større|mindre]. Da blir massetettheten [mindre|større]. # Derfor flyter is, og derfor kan rør sprekke om vinteren.
+5 # I saltvann ligger du [høyere|lavere] enn i ferskvann, fordi saltvann har [større|mindre] massetetthet. # I Dødehavet, som er svært salt, kan man ligge og flyte uten å svømme.`,
+  P: `1 # To biter av samme stoff har samme massetetthet. # En stor bit jern har høyere massetetthet enn en liten.
+1 # Is flyter på vann. # Is synker i vann fordi den er fast.
+2 # En tung ting kan flyte. # Alle tunge ting synker.
+2 # 1 cm³ gull veier mer enn 1 cm³ jern. # Et kilo gull veier mer enn et kilo jern.
+3 # Et skip av stål flyter fordi hele skipet med lufta har lav massetetthet. # Et skip av stål flyter fordi stål er lettere enn vann.
+3 # En ting kan flyte i saltvann og synke i ferskvann. # Hvis noe synker i ferskvann, synker det i alle væsker.
+4 # 1 g/cm³ er det samme som 1000 kg/m³. # 1 g/cm³ er det samme som 1 kg/m³.
+4 # Varm luft har lavere massetetthet enn kald luft. # Luft har ingen masse, og derfor ingen massetetthet.
+5 # Dykker en ubåt, tar den inn vann så massen øker. # En ubåt dykker ved å gjøre seg mindre.`,
+  S: [{ n: [1, 3], sp: "Flyter eller synker tingen i vann?", k: ["Flyter", "Synker"], t: `0 # kork (0,2 g/cm³) # Mindre enn 1.
+0 # isbit (0,92 g/cm³) # Så vidt mindre enn 1.
+0 # granved (0,45 g/cm³) # Mindre enn 1.
+0 # stearinlys (0,9 g/cm³) # Mindre enn 1.
+0 # isopor (0,03 g/cm³) # Mye mindre enn 1.
+1 # glasskule (2,5 g/cm³) # Større enn 1.
+1 # nøkkel av jern (7,9 g/cm³) # Mye større enn 1.
+1 # aluminiumsbit (2,7 g/cm³) # Større enn 1.
+1 # druer (1,1 g/cm³) # Litt større enn 1.
+1 # gullring (19,3 g/cm³) # Mye større enn 1.`, hint: "Vann har 1 g/cm³." },
+  { n: [3, 5], sp: "Hva skjer med massetettheten til tingen?", k: ["Blir større", "Er den samme", "Blir mindre"], t: `0 # Du klemmer en svamp sammen. # Samme masse på mindre plass.
+0 # En båt fylles med vann. # Mer masse i det samme volumet.
+0 # Lufta i en sykkelpumpe presses sammen. # Samme masse, mindre volum.
+0 # Varm luft blir avkjølt til samme trykk. # Lufta trekker seg sammen.
+1 # Du deler en ost i to like biter. # Både masse og volum blir halvert.
+1 # Du smelter to gullringer til én stor. # Det er samme stoff.
+1 # Du heller halve vannet ut av et glass. # Vannet som er igjen, er det samme stoffet.
+2 # Vannet fryser til is. # Volumet øker, massen er den samme.
+2 # Lufta i en varmluftsballong varmes opp. # Lufta utvider seg, og noe går ut.
+2 # Brøddeigen hever. # Gassbobler gjør den større uten at massen øker.`, hint: "Tenk på massen og volumet hver for seg." }],
+  I: [{ b: "tetthet", n: [1, 4], d: `1 # rodsprit # rødspriten # er øverst fordi den har lavest massetetthet av væskene
+1 # honning # honningen # er nederst fordi den har høyest massetetthet av væskene
+2 # olje # oljen # legger seg oppå vannet, men under rødspriten
+2 # vann # vannet # ligger rett under oljen og har 1 g/cm³
+2 # kork # korken # flyter helt øverst med 0,2 g/cm³
+3 # drue # drua # synker i vannet, men flyter på honningen
+3 # mutter # mutteren av stål # synker gjennom alle lagene
+4 # isbit # plastklossen # har 0,95 g/cm³ og stopper mellom oljen og vannet` }],
+  Q: `1 # Hvorfor synker en liten spiker mens en stor trestokk flyter? # Jern har høyere massetetthet enn vann # Spikeren er tyngre enn stokken~Stokken veier mye mer enn spikeren.|Vann liker ikke metall|Trestokken er større, og store ting flyter # Det er ikke vekta alene, men massen i forhold til volumet som avgjør. # Sammenlign like store biter av jern og tre.
+1 # Hvilke to ting må du måle for å finne massetettheten? # masse og volum # lengde og tid|masse og temperatur|volum og farge # Massetetthet er masse delt på volum. # Se på enheten: gram per kubikkcentimeter.
+1 # Hvilken enhet hører til massetetthet? # g/cm³ # cm³|g|cm/s # Den sier hvor mange gram det er i hver kubikkcentimeter. # Enheten må ha både masse og volum.
+1 # To like store klosser veier 20 g og 80 g. Hvilken har høyest massetetthet? # Den på 80 g # Den på 20 g|De har lik massetetthet|Det kan man ikke vite # Når volumet er likt, har den tyngste høyest massetetthet. # De tar like stor plass. Hvem har mest masse på den plassen?
+2 # Hvilke to klosser kan være laget av samme stoff? # A og C # A og B~De veier like mye, men B er mye mindre.|B og D|C og D # A: 60 : 100 = 0,6. C: 120 : 200 = 0,6. De andre er 1,2 og 3. # Regn ut massetettheten til alle fire. # klosser
+2 # Hvilken kloss har høyest massetetthet? # D # A|B|C~C er tyngst, men den er også størst. # D: 90 g : 30 cm³ = 3 g/cm³. De andre er 0,6, 1,2 og 0,6. # Del massen på volumet for hver kloss. # klosser
+2 # Et egg synker i ferskvann, men flyter i svært salt vann. Hva har endret seg? # massetettheten til vannet # massetettheten til egget|massen til egget|volumet av egget # Saltet gjør vannet tettere, og til slutt er det tettere enn egget. # Hva ble det tilsatt noe i?
+2 # Hva slags væske er øverst hvis du heller sammen vann og matolje? # matolje, for den har lavest massetetthet # vann, for det er mest av det|matolje, for den er tykkest|vann, for det har lavest massetetthet # Olje har 0,92 g/cm³ og vann 1,00 g/cm³. # Hvilken har det minste tallet?
+3 # En elev sier: «Olje er tykkere enn vann, så olje må synke.» Hva er feil? # Tykk og tett er ikke det samme # Olje er tynnere enn vann|Olje synker i vann etter en stund|Olje og vann har lik massetetthet # Hvor lett noe renner, sier ikke noe om massetettheten. Olje renner tregt, men har bare 0,92 g/cm³. # Hva flyter på en suppe?
+3 # Linja A i grafen viser et stoff med 27 g i 10 cm³. Hvilket stoff kan det være? # aluminium (2,7 g/cm³) # is (0,92 g/cm³)|jern (7,9 g/cm³)|gull (19,3 g/cm³) # 27 g : 10 cm³ = 2,7 g/cm³. # Del massen på volumet i ett av punktene på linja. # mvgraf
+3 # Hva forteller det at linja A er brattere enn linja B? # A har høyest massetetthet # A har størst volum|B er tyngst når volumet er likt|A er varmere enn B # For det samme volumet har A mer masse. Brattere linje betyr høyere massetetthet. # Les av massen til A og B ved 40 cm³. # mvgraf
+3 # Skipet flyter helt til det får et hull. Hvorfor synker det da? # Vann erstatter lufta, så massetettheten øker # Skroget blir tyngre fordi stålet trekker vann|Hullet gjør at oppdrifta trekker nedover|Vannet rundt skipet blir lettere # Når lufta i skroget byttes ut med vann, øker massen mens volumet er det samme. # Hva var inne i skroget før?
+3 # Hvorfor er det bra for livet i en innsjø at is har lavere massetetthet enn vann? # Isen flyter, og fisken kan leve under # Isen synker og varmer bunnen|Isen gir fisken mat|Isen gjør vannet saltere # Hvis is sank, kunne innsjøen fryse helt til fra bunnen. # Hvor ligger isen om vinteren?
+4 # En ring veier 38,6 g og har volumet 4 cm³. Er den av rent gull (19,3 g/cm³)? # Nei, den har bare 9,65 g/cm³ # Ja, for 38,6 er to ganger 19,3~Da måtte volumet vært 2 cm³.|Ja, for den er tung|Nei, den veier for mye # 38,6 g : 4 cm³ = 9,65 g/cm³. Rent gull med dette volumet ville veid 77,2 g. # Regn ut massetettheten.
+4 # Et rom er 50 m³. Luft har omtrent 1,2 kg/m³. Omtrent hvor mye veier lufta i rommet? # 60 kg # 0 kg, luft veier ikke noe~Luft har masse. Det merker du når det blåser.|1,2 kg|600 kg # m = ρ · V = 1,2 · 50 = 60 kg. Det er like mye som et menneske! # Gang massetettheten med volumet.
+4 # Hvor stor del av et isfjell er under vann når isen har 0,92 g/cm³ og vi regner sjøvannet som 1,02 g/cm³? # omtrent 90 % # omtrent 10 %~Det er den delen du ser.|omtrent 50 %|omtrent 25 % # 0,92 : 1,02 ≈ 0,90. Derfor er isfjell så farlige for skip. # Klossen med 500 kg/m³ lå halvveis nede. Hva med en som nesten er like tett som vannet?
+4 # Du måler massen til en stein etter at den har vært i målesylinderen. Hva kan gå galt? # Vann på steinen gjør massen for stor # Steinen er blitt mindre i vannet|Volumet blir null|Vekta viser milliliter # Vei den tørr først. Ellers blir massetettheten for høy. # Hva følger med steinen opp?
+5 # En krone skal være av gull. Arkimedes senket den i vann. Hva ville avsløre at noe av gullet var byttet ut med like mange gram sølv? # Den skyver unna mer vann enn like mye gull # Den skyver unna mindre vann enn like mye gull|Den flyter på vannet|Den løser seg i vannet # Sølv har lavere massetetthet. Like mange gram sølv tar større plass, så vannet stiger mer. # Hva tar størst plass: 100 g gull eller 100 g sølv?
+5 # En ballong med helium stiger. Hva må være sant? # Ballong og helium har til sammen lavere massetetthet enn lufta # Helium har ingen masse|Ballongen veier mer enn lufta rundt|Tyngdekrafta virker ikke på helium # Det er det samme som en kork i vann, bare at «væska» er luft. # Sammenlign med noe som flyter i vann.
+5 # En kloss flyter med 60 % under vann. Så legges den i matolje (0,92 g/cm³). Hva skjer? # Den ligger dypere enn i vann # Den ligger høyere enn i vann|Den ligger akkurat likt|Den synker til bunnen~Klossen har 0,6 g/cm³, og oljen har 0,92. # Olje er mindre tett, så klossen må skyve unna mer for å bli båret: 0,6 : 0,92 ≈ 65 %. # Hvilken væske bærer best?
+5 # To biter jern er sveiset sammen med et hulrom fullt av luft inni. Målingen gir 6,5 g/cm³. Hva forteller det? # Gjennomsnittet for hele biten # Jernet er blitt et annet stoff|Luft har 6,5 g/cm³|Målingen må være feil, for jern har 7,9 # Massen er nesten bare jern, men volumet er større på grunn av hulrommet. # Hva er med i volumet, men veier nesten ingenting?`,
+  rask: (r, n) => { const rho = r.av([2, 3, 4, 5, 8]), V = r.av([2, 3, 5, 10]); return { q: `${rho * V} g og ${V} cm³ = ? g/cm³`, svar: String(rho), feil: [...new Set([rho * V * V, V + rho, rho + 1, rho * 10, rho - 1])].filter(x => x !== rho).slice(0, 3).map(String) }; }
+});
+
+/* ============================== RENE STOFFER OG BLANDINGER ============================== */
+const SKILLE = R(`sand og vann # filtrering # sandkornene er for store til å gå gjennom filteret
+salt og vann, når du vil ha saltet # inndamping # vannet fordamper, og saltet blir igjen
+salt og vann, når du vil ha rent vann # destillasjon # vannet fordamper og blir til væske igjen i kjøleren
+jernspon og sand # magnet # jern er magnetisk, men sand er det ikke
+fargestoffene i en sort tusj # kromatografi # fargestoffene følger væska ulikt langt oppover papiret
+matolje og vann # skilletrakt # væskene blander seg ikke, og den tetteste tappes ut nederst
+kaffegrut og kaffe # filtrering # gruten er for grov til å gå gjennom filteret
+alkohol og vann # destillasjon # alkohol koker ved 78 °C og vann ved 100 °C
+fargestoffene i grønne blader # kromatografi # fargestoffene fester seg ulikt til papiret
+råolje, som har mange stoffer med ulikt kokepunkt # destillasjon # stoffene koker over ved ulike temperaturer
+spiker og sagflis # magnet # spikeren er av jern og er magnetisk
+sukker og vann, når du vil ha sukkeret # inndamping # vannet fordamper, og sukkeret blir igjen`).map(([hva, m, h]) => ({ hva, m, h }));
+const METODER = ["filtrering", "inndamping", "destillasjon", "magnet", "kromatografi", "skilletrakt"];
+const skilleQ = (r, n) => {
+  const x = r.av(SKILLE), v = r.hel(1, n < 3 ? 1 : 3), feil = r.trekk(METODER.filter(m => m !== x.m && !(x.m === "inndamping" && m === "destillasjon")), 3);
+  if (v < 3) return { type: "valg", sp: `Hvilken metode passer best til å skille **${x.hva}**?`, svar: stor1(x.m), feil: feil.map(stor1), losning: `**${stor1(x.m)}:** ${x.h}.`, hint: "Hvilken egenskap skiller stoffene fra hverandre: størrelse, kokepunkt, magnetisme eller noe annet?" };
+  const andre = r.trekk(SKILLE.filter(y => y.m !== x.m && y.h !== x.h), 3); return { type: "valg", sp: `Hvorfor virker **${x.m}** når du skal skille ${x.hva}?`, svar: stor1(x.h), feil: [...new Set(andre.map(y => stor1(y.h)))], losning: `**${stor1(x.m)}:** ${x.h}. Alle metodene bruker en egenskap som er ulik for stoffene.`, hint: "Hvilken egenskap er det metoden bruker?" };
+};
+/* Partikkelbokser: hva slags stoff er det? */
+const BOKSER = [["grunnstoff", { O2: 6 }, "Alle partiklene er like, og hver har bare én slags atomer."], ["grunnstoff", { He: 9 }, "Bare én slags atomer, som svever hver for seg."], ["grunnstoff", { N2: 6 }, "Alle er like, med to atomer av samme slag."], ["grunnstoff", { H2: 7 }, "Alle er like, med to atomer av samme slag."], ["forbindelse", { H2O: 6 }, "Alle molekylene er like, men hvert av dem har to slags atomer."], ["forbindelse", { CO2: 6 }, "Alle molekylene er like, men hvert av dem har to slags atomer."], ["forbindelse", { NH3: 6 }, "Alle molekylene er like, men hvert av dem har to slags atomer."], ["forbindelse", { CH4: 5 }, "Alle molekylene er like, men hvert av dem har to slags atomer."], ["blanding", { N2: 5, O2: 2 }, "Det er to slags molekyler om hverandre, som ikke henger sammen."], ["blanding", { He: 4, Ne: 4 }, "Det er to slags atomer om hverandre, som ikke henger sammen."], ["blanding", { H2O: 4, CO2: 3 }, "Det er to slags molekyler om hverandre."], ["blanding", { O2: 4, CO2: 3 }, "Det er to slags molekyler om hverandre."], ["blanding", { H2: 4, O2: 3 }, "Det er to slags molekyler om hverandre. De har ikke reagert med hverandre."]];
+const BOKSNAVN = { grunnstoff: "Et rent grunnstoff", forbindelse: "En ren kjemisk forbindelse", blanding: "En blanding" };
+const boksQ = (r, n) => {
+  const [slag, inn, hv] = r.av(BOKSER), b = (x, w) => F.partikkelboks(x, { b: w, fro: r.hel(1, 40) });
+  if (n < 4 || r.sjanse(.5)) return { type: "valg", sp: "Boksen viser partikler, sterkt forstørret. Hver farge er én slags atom. Hva er det i boksen?", fig: b(inn, 190), valg: Object.values(BOKSNAVN), svar: BOKSNAVN[slag], losning: `${hv} Derfor er det **${liten1(BOKSNAVN[slag])}**.`, hint: "Er alle partiklene like? Har hver partikkel én eller flere farger?" };
+  const rest = ["grunnstoff", "forbindelse", "blanding"].filter(x => x !== slag), [svar, ...feil] = [inn, ...r.trekk(BOKSER.filter(x => x[0] === rest[0]), 1).map(x => x[1]), ...r.trekk(BOKSER.filter(x => x[0] === rest[1]), 2).map(x => x[1])].map(x => ({ f: b(x, 130) }));
+  return { type: "valg", sp: `Hvilken boks viser **${liten1(BOKSNAVN[slag])}**?`, svar, feil, losning: hv, hint: "En blanding har partikler av ulike slag. I en kjemisk forbindelse er alle partiklene like, men de har flere slags atomer." };
+};
+const konsQ = (r, n) => {
+  const [st, vs] = r.av([["salt", "vann"], ["sukker", "vann"], ["sukker", "saft"]]), V = r.av(n < 4 ? [2, 3, 4, 5] : [.5, .2, .25, 1.5, 2.5]), c = r.av([10, 20, 30, 40, 50, 60, 80, 100, 120]), m = runde(c * V, 1), v = n < 4 ? r.hel(1, 2) : r.hel(1, 3);
+  if (v === 1) return { type: "tall", sp: `Du løser **${tall(m)} g ${st}** i vann, så du får **${tall(V)} L** løsning. Hva er konsentrasjonen?`, svar: c, enhet: "g/L", losning: `$c = \\frac{m}{V} = \\frac{${tall(m)}\\text{ g}}{${tall(V)}\\text{ L}}$ = **${c} g/L**`, hint: "Hvor mange gram er det i hver liter?" };
+  if (v === 2) return { type: "tall", sp: `En løsning har **${c} g ${st} per liter**. Hvor mye ${st} er det i **${tall(V)} L**?`, svar: m, enhet: "g", losning: `${c} g/L · ${tall(V)} L = **${tall(m)} g**`, hint: "Hvor mye er det i én liter? Gang med antall liter." };
+  return { type: "tall", sp: `Havvann har omtrent **35 g salt per liter**. Hvor mye salt blir igjen når **${tall(V * 4)} L** havvann er dampet inn?`, svar: runde(35 * V * 4, 1), enhet: "g", losning: `35 g/L · ${tall(V * 4)} L = **${tall(runde(35 * V * 4, 1))} g**. Bare vannet fordamper, så alt saltet blir igjen.`, hint: "Saltet fordamper ikke. Gang konsentrasjonen med volumet." };
+};
+Object.assign(FIG, {
+  kromspor: () => F.bilde("kromatografi", { spor: "start" }),
+  smelt: () => F.graf({ x: [0, 12], y: [0, 120], steg: 2, stegY: 20, xnavn: "tid (min)", ynavn: "°C", f: [{ f: x => x < 6 ? 20 + x * 80 / 6 : 100, farge: "bla", fra: 0, til: 12, navn: "A" }, { f: x => x < 6 ? 20 + x * 81 / 6 : 101 + (x - 6) * .9, farge: "rod", fra: 0, til: 12 }] }),
+  loselig: () => F.tabell([["Temperatur", "Salt i 100 g vann", "Sukker i 100 g vann"], ["0 °C", "36 g", "179 g"], ["20 °C", "36 g", "204 g"], ["60 °C", "37 g", "287 g"], ["80 °C", "38 g", "362 g"]])
+});
+lag({
+  id: "nf8-blandinger", kap: "Stoffene rundt oss", navn: "Rene stoffer og blandinger", ikon: "🧂", om: "Hva er bundet sammen, og hva ligger bare om hverandre?",
+  forklar: () => [
+    { t: "På melkekartongen kan det stå at melka er «ren». For en kjemiker er melk alt annet enn ren! Den inneholder vann, fett, sukker og proteiner om hverandre. Et **rent stoff** består av bare én slags partikler hele veien. Melk er en **blanding**." },
+    { t: "Det finnes to slags rene stoffer. Et **grunnstoff** har bare én slags atomer. En **kjemisk forbindelse** har flere slags atomer som er bundet sammen i et fast forhold. Vann er H₂O: alltid to hydrogenatomer og ett oksygenatom. Trykk på de tre delene og sammenlign.", f: F.bilde("rentstoff", { utforsk: true }) },
+    { t: "En vanlig misforståelse: «Vann er en blanding av hydrogen og oksygen.» Nei! I boksen til venstre er de to gassene blandet. Den blandingen kan eksplodere. Til høyre har de **reagert** og blitt til vann, et helt nytt stoff med helt andre egenskaper.", f: rad([[F.partikkelboks({ H2: 6, O2: 3 }, { b: 150, fro: 3 }), "blanding"], [F.partikkelboks({ H2O: 6 }, { b: 150, fro: 5 }), "forbindelse"]], 150) },
+    { t: "Blandinger kan se svært ulike ut. En **homogen** blanding er lik overalt, og du ser ikke delene. Saft og vann er et eksempel. I en **heterogen** blanding kan du se delene eller lagene, som i olje og vann.", f: F.bilde("blanding", { utforsk: true }) },
+    { t: "Hvor blir saltet av når det løses i vann? Det forsvinner ikke. Partiklene i saltet skilles fra hverandre og fordeler seg mellom vannmolekylene. Derfor smaker vannet salt overalt, og derfor veier løsningen like mye som vannet og saltet til sammen. Vannet er **løsemiddelet**.", f: F.bilde("losning", { utforsk: true }) },
+    { t: "**Konsentrasjonen** sier hvor mye stoff det er løst i hver liter:\n\n$c = \\frac{m}{V}$\n\nHavvann har omtrent 35 g salt per liter. Når vannet ikke klarer å løse mer, er løsningen **mettet**. Heller du mer salt oppi, blir det liggende på bunnen." },
+    { t: "I en blanding er stoffene ikke bundet til hverandre. Derfor kan de skilles med enkle metoder. Trikset er alltid det samme: **Finn en egenskap som er ulik.** Er kornene store? Filtrer. Er det ene magnetisk? Bruk magnet.", f: F.bilde("filtrering", { utforsk: true }) },
+    { t: "Vil du ha **vannet** fra saltvann, nytter det ikke å filtrere. De løste partiklene er for små. Da bruker vi **destillasjon**: Vannet koker, dampen går gjennom en kjøler og blir til væske igjen. Følg veien fra kolben til begeret.", f: F.bilde("destillasjon", { utforsk: true }) },
+    { t: "Er sort tusj virkelig sort? Med **kromatografi** ser du at den ofte er en blanding av flere farger. Dette kan du prøve hjemme med et kaffefilter, en vannløselig tusj og litt vann.\n\n**Husk:** Rent stoff: én slags partikler. Blanding: flere slags, som kan skilles.", f: F.bilde("kromatografi", { utforsk: true }) }
+  ],
+  V: { Q: 3.4, I: 1.4 }, X: [[1.8, 1, 5, skilleQ], [1.6, 1, 5, boksQ], [1, 2, 5, konsQ]],
+  B: `1 # grunnstoff # et stoff med bare én slags atomer
+1 # kjemisk forbindelse # ulike atomer som er bundet sammen i et fast forhold
+1 # blanding # flere stoffer om hverandre som ikke er bundet sammen
+2 # homogen # lik overalt, så du ikke ser delene
+2 # heterogen # har deler eller lag som du kan se
+2 # løsemiddel # stoffet det er mest av, og som løser det andre
+3 # mettet # har løst så mye stoff som det går an
+3 # konsentrasjon # hvor mye stoff som er løst i hver liter
+3 # filtrat # væska som har gått gjennom filteret
+4 # destillat # væska som er kokt over og blitt til væske igjen`,
+  K: `1 # Du skal skille sand og vann. # Brette filterpapiret og legge det i trakten|Helle blandingen forsiktig i|La vannet renne gjennom|Løfte ut papiret med sanden på # Papiret må ligge der før du heller.
+2 # Hva skjer med vannet i en destillasjon? # Vannet koker i kolben|Dampen stiger opp og går inn i kjøleren|Dampen blir kald og blir til væske|Dråpene renner ned i begeret # Fordampe, kondensere og samle opp.
+3 # Du har en blanding av sand, salt og jernspon. Du vil ha alle tre hver for seg. # Dra ut jernsponene med en magnet|Hell vann på resten og rør, så saltet løser seg|Filtrer, så sanden blir igjen i papiret|Damp inn vannet, så saltet kommer fram # Magneten først, mens alt er tørt.
+3 # Sorter fra **lavest** til **høyest** konsentrasjon. # 10 g salt i 2 L|10 g salt i 1 L|30 g salt i 2 L|40 g salt i 1 L # I g/L: 5, 10, 15 og 40.
+4 # Sorter fra **lavest** til **høyest** konsentrasjon. # 5 g i 1 L|5 g i 0,5 L|30 g i 1,5 L|20 g i 0,5 L # I g/L: 5, 10, 20 og 40.
+5 # Slik kan et anlegg lage drikkevann av havvann ved å koke det. # Havvannet blir silt for tang og sand|Vannet blir varmet til det koker|Dampen blir ledet bort og kjølt ned|Det rene vannet blir samlet i en tank|Litt mineraler blir tilsatt, så det smaker bedre # Saltet blir igjen der vannet koker.`,
+  Y: `1 # Luft er en [blanding|forbindelse] av [flere gasser|bare oksygen]. # Mest nitrogen, så oksygen, og litt av mange andre.
+2 # Når salt løses i vann, blir massen til løsningen [lik summen av|mindre enn summen av|større enn summen av] vannet og saltet. # Ingenting blir borte.
+3 # I kromatografi kommer stoffene som løser seg [godt|dårlig] i væska, og fester seg [dårlig|godt] til papiret, lengst. # De som fester seg godt, blir hengende igjen.
+4 # Et rent stoff [koker ved én bestemt temperatur|koker ved mange temperaturer]. En blanding kan begynne å koke ved én temperatur, og temperaturen [stiger videre|står stille|synker til null] mens den koker. # Slik kan en kjemiker sjekke om stoffet er rent.
+5 # Når saltvann destilleres, blir konsentrasjonen av salt i kolben [høyere|lavere] etter hvert, fordi [vannet|saltet] forsvinner derfra. # Samme mengde salt i stadig mindre vann.`,
+  P: `1 # Vann er en kjemisk forbindelse. # Vann er en blanding av hydrogen og oksygen.
+1 # Salt som er løst i vann, finnes fortsatt. # Når salt løses i vann, forsvinner det.
+2 # Stoffene i en blanding kan ha ulike mengdeforhold. # I alle blandinger er det like mye av hvert stoff.
+2 # Et filter kan ikke fjerne salt som er løst i vannet. # Med et tett nok kaffefilter får du ferskvann av sjøvann.
+3 # Destillasjon bruker at stoffer har ulikt kokepunkt. # Destillasjon bruker at stoffer har ulik farge.
+3 # Gull på 14 karat er en blanding av gull og andre metaller. # Alt som er av metall, er et grunnstoff.
+4 # I en kjemisk forbindelse er forholdet mellom atomene alltid det samme. # I vann kan det være litt mer eller litt mindre oksygen.
+4 # En homogen blanding kan være i gassform. # Bare væsker kan være homogene blandinger.
+5 # Uttrykket «naturlig» sier ikke om et stoff er rent i kjemien. # «Rent» i en reklame betyr det samme som «rent stoff» i kjemien.`,
+  S: [{ n: [1, 3], sp: "Rent stoff eller blanding?", k: ["Rent stoff", "Blanding"], t: `0 # helium # Et grunnstoff.
+0 # destillert vann # Bare H₂O.
+0 # kobber # Et grunnstoff.
+0 # oksygen # Et grunnstoff.
+0 # karbondioksid # En kjemisk forbindelse.
+0 # sukker # En kjemisk forbindelse.
+1 # havvann # Vann, salt og mye annet.
+1 # luft # Nitrogen, oksygen og andre gasser.
+1 # melk # Vann, fett, sukker og proteiner.
+1 # brus # Vann, sukker, smak og karbondioksid.
+1 # jord # Sand, leire, planterester og vann.
+1 # stål # Jern med litt karbon og ofte andre metaller.`, hint: "Består det av bare én slags partikler?" },
+  { n: [2, 4], sp: "Grunnstoff, forbindelse eller blanding?", k: ["Grunnstoff", "Forbindelse", "Blanding"], t: `0 # gull (Au) # Bare gullatomer.
+0 # nitrogen (N₂) # Bare nitrogenatomer, to og to.
+0 # jern (Fe) # Bare jernatomer.
+0 # karbon (C) # Bare karbonatomer.
+1 # vann (H₂O) # To slags atomer bundet sammen.
+1 # karbondioksid (CO₂) # To slags atomer bundet sammen.
+1 # bordsalt (NaCl) # Natrium og klor bundet sammen.
+1 # metan (CH₄) # Karbon og hydrogen bundet sammen.
+2 # appelsinjuice # Vann, sukker, syrer og fruktkjøtt.
+2 # saltvann # Salt løst i vann.
+2 # messing # Kobber og sink blandet sammen.
+2 # suppe # Mange stoffer om hverandre.`, hint: "Se på formelen: Er det én slags bokstav eller flere? Har det ingen formel, er det gjerne en blanding." },
+  { n: [2, 5], sp: "Homogen eller heterogen blanding?", k: ["Homogen", "Heterogen"], t: `0 # sukker løst i vann # Du kan ikke se sukkeret.
+0 # ren, tørr luft # Gassene er helt blandet.
+0 # eddik # Eddiksyre løst i vann.
+0 # messing # Metallene er jevnt fordelt.
+1 # grønnsakssuppe # Du ser bitene.
+1 # olje og vann # Du ser to lag.
+1 # granitt # Du ser korn i ulike farger.
+1 # müsli # Du kan plukke ut bitene.
+1 # sand i vann # Sanden synker til bunns.`, hint: "Kan du se delene hver for seg?" }],
+  I: [{ b: "filtrering", n: [1, 3], d: `1 # filterpapir # filterpapiret # har bittesmå hull som bare vannet kommer gjennom
+1 # trakt # trakten # holder papiret og leder væska ned
+2 # filtrat # filtratet # er væska som har gått gjennom papiret
+2 # rest # resten # er det faste stoffet som ligger igjen i papiret
+2 # glasstav # glasstaven # leder væska, så det ikke spruter` }, { b: "destillasjon", n: [2, 5], d: `2 # kolbe # rundkolben # er der blandingen koker
+2 # termometer # termometeret # viser hvor varm dampen er
+3 # kjoler # kjøleren # gjør dampen til væske igjen
+3 # destillat # destillatet # er den rene væska som er samlet opp
+4 # inn # stedet der kjølevannet går inn # er nederst, så hele kjøleren blir fylt
+4 # ut # stedet der kjølevannet går ut # er øverst, der vannet er blitt varmere` }, { b: "kromatografi", n: [2, 5], d: `2 # start # startstreken # er tegnet med blyant, som ikke løser seg
+2 # farger # fargestoffene # har skilt lag på vei oppover papiret
+3 # front # væskefronten # viser hvor langt væska har kommet
+3 # vaske # løpevæska # trekker opp i papiret og tar med seg stoffene` }, { b: "inndamping", n: [2, 4], d: `2 # salt # saltkrystallene # blir igjen når vannet er borte
+2 # vanndamp # vanndampen # går ut i lufta
+2 # losning # saltvannet # blir saltere og saltere mens det varmes` }],
+  Q: `1 # Hva er forskjellen på et rent stoff og en blanding? # Et rent stoff har bare én slags partikler # Et rent stoff er alltid hvitt|En blanding er alltid flytende|En blanding er alltid farlig # Rene stoffer kan være både grunnstoffer og forbindelser, men alle partiklene er like. # Tenk på partiklene.
+1 # Du rører salt i vann til du ikke ser det lenger. Hva har skjedd? # Saltet har løst seg # Saltet har fordampet|Saltet har blitt til vann|Saltet har smeltet~Smelting er å bli flytende av varme. Salt smelter først ved omtrent 800 °C. # Partiklene fra saltet har fordelt seg i vannet. # Smaker vannet salt?
+1 # Hva er løsemiddelet når du lager saft av sukker, smak og vann? # vannet # sukkeret|smaken|glasset # Det er vannet som løser de andre stoffene. # Hva er det mest av?
+1 # Hvilken av disse er et grunnstoff? # oksygen # vann|luft|salt # Oksygen har bare oksygenatomer. Vann og salt er forbindelser, og luft er en blanding. # Hvem har bare én slags atomer?
+2 # Du rører og rører, men litt av saltet blir liggende på bunnen. Hva kalles løsningen? # mettet # tynn|heterogen|destillert # Vannet klarer ikke å løse mer salt. # Det er «fullt».
+2 # 20 g salt løses i 200 g vann. Hva veier løsningen? # 220 g # 200 g~Saltet blir ikke borte når det løses.|180 g|210 g # Alle partiklene er der fortsatt: 200 g + 20 g = 220 g. # Hvor har det blitt av saltet?
+2 # Hvorfor tegner vi startstreken i kromatografi med **blyant**? # Blyant løser seg ikke i væska # Blyant er lettere å se|Blyant trekker fargene oppover|Blyant er billigere enn tusj # En strek av tusj ville løst seg og blandet seg med prøven. # Hva ville skjedd med en strek av tusj? # kromspor
+2 # Hvordan kan du få rent **vann** fra saltvann? # destillere # filtrere~Saltet er løst og går rett gjennom filteret.|bruke magnet|vente til saltet synker # Vannet fordamper, og dampen blir samlet og kjølt til væske. # Hvilket av stoffene koker først?
+2 # Hva er forskjellen på inndamping og destillasjon? # Ved destillasjon tar vi vare på dampen # Inndamping gir rent vann i et beger|Destillasjon virker bare på faste stoffer|De er det samme # Ved inndamping forsvinner vannet ut i lufta, og bare det faste stoffet blir igjen. # Hva skjer med dampen i de to metodene?
+3 # Tabellen viser hvor mye som kan løses. Hva stemmer? # Sukker løser seg mye bedre i varmt vann # Salt løser seg mye bedre i varmt vann~Salt øker bare fra 36 g til 38 g.|Salt løser seg bedre enn sukker|Sukker løser seg dårligere når vannet blir varmt # Sukker øker fra 179 g til 362 g. Salt er nesten likt hele tiden. # Sammenlign øverste og nederste rad i hver kolonne. # loselig
+3 # Du har 100 g vann ved 20 °C og heller i 50 g salt. Hvor mye salt blir liggende på bunnen? # 14 g # 36 g~Det er det som løser seg.|50 g|0 g # Bare 36 g kan løses. 50 g − 36 g = 14 g. # Finn hvor mye som kan løses, og trekk fra. # loselig
+3 # Sort tusj ble til blått, gult og rødt på papiret. Hva viser det? # Tusjen var en blanding # Tusjen var et grunnstoff|Papiret var farget fra før|Vannet laget de nye fargene # Fargestoffene fantes i tusjen hele tiden. Papiret og vannet bare skilte dem. # Var fargene der fra før?
+3 # Hvorfor kan vi ikke dele vann i hydrogen og oksygen med et filter? # Atomene er kjemisk bundet til hverandre # Hullene i filteret er for små til vann|Filteret suger opp oksygenet|Vannet er for kaldt # Et filter skiller bare partikler som ligger om hverandre. Her må selve bindingene brytes i en kjemisk reaksjon. # Er vann en blanding eller en forbindelse?
+3 # Hvorfor går kjølevannet inn **nederst** i kjøleren? # Da blir hele kjøleren full av vann # Da renner destillatet raskere|Da blir dampen varmere|Da kommer vannet inn i kolben # Går det inn øverst, renner det bare rett gjennom, og det blir luftlommer. # Hva skjer om du fyller en flaske nedenfra?
+4 # To væsker varmes opp. A koker ved 100 °C, og temperaturen står stille. Den røde stiger videre mens den koker. Hva er den røde? # en blanding # et rent stoff|en gass|et grunnstoff # Et rent stoff har ett fast kokepunkt. Når vannet i saltvann koker bort, blir løsningen saltere, og kokepunktet stiger. # Hva kjennetegner kokepunktet til et rent stoff? # smelt
+4 # Et drikkeglass inneholder 0,25 L brus med 100 g sukker per liter. Hvor mye sukker er det i glasset? # 25 g # 100 g|400 g~Du delte. Konsentrasjonen ganges med volumet.|40 g # 100 g/L · 0,25 L = 25 g. Det er omtrent åtte sukkerbiter. # Hvor stor del av en liter er 0,25 L?
+4 # Hvorfor er det lurt å filtrere før inndamping når du vil ha rent salt fra skittent saltvann? # Ellers blir sanden liggende sammen med saltet # Saltet fester seg i filteret|Vannet koker ikke når det er sand i|Da slipper du å varme vannet # Inndamping fjerner bare det som fordamper. Alt fast blir igjen. # Hva blir igjen i skåla?
+4 # Bilen har fått en liten oljeflekk i en vannpytt. Hva slags blanding er det, og hvorfor? # heterogen, fordi olja ligger i et eget lag # homogen, fordi begge er væsker|homogen, fordi olja er tynn|heterogen, fordi vann er et grunnstoff # Fargene du ser, kommer fra det tynne laget med olje på toppen. # Kan du se delene?
+5 # Noen har endret et tall på en kvittering med en sort tusj som ser helt lik ut. Hvordan kan det avsløres? # Med kromatografi på begge tusjene # Ved å filtrere papiret|Med en magnet|Ved å måle temperaturen på arket # To tusjer kan se like ut, men gi ulike mønstre av farger. # Hvilken metode skiller fargestoffer?
+5 # Et stoff varmes opp til det blir igjen svart karbon, og det kommer vanndamp. Hva forteller det om stoffet? # Det var en kjemisk forbindelse, ikke et grunnstoff # Det var et grunnstoff|Det inneholdt gull|Det var is # Et grunnstoff kan ikke deles i andre stoffer. Sukker oppfører seg slik. # Kan et grunnstoff bli til to andre stoffer?
+5 # Vannet i en elv er grumsete, men drikkes når det er filtrert. Hvorfor kan det likevel være farlig? # Løste stoffer og små bakterier kan gå gjennom filteret # Filteret gjør vannet surt|Vannet er blitt til en ny forbindelse|Alt som er klart, er rent # Klart betyr ikke rent. Derfor blir drikkevann også desinfisert og testet. # Hva kan være for smått til å synes?
+5 # Bensin og diesel lages av råolje i høye tårn. Hvorfor havner stoffene i ulik høyde? # De blir til væske ved ulik temperatur # De har ulik farge|De tyngste blir trukket opp av magneter|De har ulik smak og lukt # Tårnet er varmest nederst. Hvert stoff kondenserer der temperaturen passer med kokepunktet. # Hvilken egenskap bruker destillasjon?`,
+  rask: `Vann er # en forbindelse # et grunnstoff|en blanding|et metall
+Luft er # en blanding # et grunnstoff|en forbindelse|en løsning i vann
+Gull er # et grunnstoff # en forbindelse|en blanding|en gass
+Skiller sand og vann # filtrering # kromatografi|magnet|destillasjon
+Skiller farger # kromatografi # filtrering|magnet|inndamping
+Skiller jern og sand # magnet # destillasjon|skilletrakt|kromatografi
+Lik overalt # homogen # heterogen|mettet|fast
+Kan ikke løse mer # mettet # tynn|homogen|ren
+Salt i havvann # 35 g/L # 3,5 g/L|350 g/L|1 g/L
+Stoffet som løser # løsemiddel # filtrat|rest|krystall`
+});
+
+/* ============================== ATOMER ============================== */
+const GST = F.grunnstoffer.slice(0, 20), skallT = s => F.atom.skall(s), nT = s => F.atom.neytroner(s);
+const ISO = R(`C # karbon # 6 # 14
+C # karbon # 6 # 13
+Cl # klor # 17 # 37
+Cl # klor # 17 # 35
+U # uran # 92 # 235
+U # uran # 92 # 238
+K # kalium # 19 # 40
+O # oksygen # 8 # 18
+Fe # jern # 26 # 56
+Au # gull # 79 # 197
+I # jod # 53 # 127
+Pb # bly # 82 # 208
+N # nitrogen # 7 # 15
+H # hydrogen # 1 # 3`).map(([s, navn, z, a]) => ({ s, navn, z: +z, a: +a }));
+const atomQ = (r, n) => {
+  const g = r.av(GST.slice(n < 3 ? 2 : 0, n < 3 ? 12 : 20)), p = g.z, ny = nT(g.sym), sk = skallT(g.sym), v = n === 1 ? r.hel(1, 2) : n === 2 ? r.hel(1, 5) : n === 3 ? r.hel(3, 7) : r.hel(4, 9), fig = F.atom(g.sym, { midt: "skjul", b: 200, alt: "Et atom med elektroner i skall. Kjernen er skjult." });
+  if (v === 1) return { type: "tall", sp: "Atomet er **nøytralt**. Tell elektronene. Hvor mange **protoner** er det i kjernen?", fig, svar: p, losning: `Atomet har ${p} elektroner (${sk.join(" + ")}). Et nøytralt atom har like mange protoner, altså **${p}**. Da er det ${g.navn}.`, hint: "Pluss og minus må gå opp i opp." };
+  if (v === 2) { const a = r.hel(2, 8), b = r.hel(2, 9), pr = r.sjanse(.5); return { type: "tall", sp: `Tegningen viser en atomkjerne. De røde kulene med + er protoner, og de grå er nøytroner. ${pr ? "Hva er **atomnummeret**?" : "Hva er **massetallet**?"}`, fig: F.kjerne(a, b), svar: pr ? a : a + b, losning: pr ? `Atomnummeret er antall protoner: **${a}**.` : `Massetallet er protoner og nøytroner til sammen: ${a} + ${b} = **${a + b}**.`, hint: pr ? "Atomnummeret er antall protoner." : "Massetallet er alle partiklene i kjernen." }; }
+  if (v === 3) return { type: "tall", sp: `Et atom av **${g.navn}** har **${p} protoner** og **${ny} nøytroner**. Hva er massetallet?`, svar: p + ny, losning: `Massetall = protoner + nøytroner = ${p} + ${ny} = **${p + ny}**`, hint: "Elektronene er så lette at de ikke er med i massetallet." };
+  if (v === 4) { const x = r.sjanse(.6) ? r.av(ISO) : { navn: g.navn, z: p, a: p + ny }; return { type: "tall", sp: `**${stor1(x.navn)}-${x.a}** har atomnummer **${x.z}** og massetall **${x.a}**. Hvor mange nøytroner er det i kjernen?`, svar: x.a - x.z, losning: `Nøytroner = massetall − atomnummer = ${x.a} − ${x.z} = **${x.a - x.z}**`, hint: "Trekk protonene fra alle partiklene i kjernen." }; }
+  if (v === 5) return { type: "tall", sp: `${stor1(g.navn)} har atomnummer **${p}**. Hvor mange elektroner har et nøytralt atom av ${g.navn} i det **ytterste** skallet?`, svar: sk[sk.length - 1], losning: [{ t: `Det innerste skallet har plass til 2 og det neste til 8. ${p} elektroner fordeles slik: ${sk.join(", ")}. Ytterst er det **${sk[sk.length - 1]}**.`, f: F.atom(g.sym, { b: 190 }) }], hint: "Fyll innenfra: først 2, så 8, så 8." };
+  if (v === 6) { const andre = r.trekk(GST.filter(x => x !== g && Math.abs(x.z - p) < 5), 3); return { type: "valg", sp: `Et atom har **${p} protoner, ${ny} nøytroner og ${p} elektroner**. Hvilket grunnstoff er det?`, svar: g.navn, feil: andre.map(x => x.navn), fig: F.periodesystem({ utsnitt: "start" }), losning: `Antall protoner er atomnummeret. Grunnstoff nummer ${p} er **${g.navn}** (${g.sym}).`, hint: "Tell deg fram i periodesystemet fra hydrogen, som er nummer 1. Radene leses fra venstre." }; }
+  if (v === 7) { const e = p + r.av(p > 2 ? [-2, -1, 1] : [1]), q = p - e; return { type: "valg", sp: `En partikkel har **${p} protoner** og **${e} elektroner**. Hvilken ladning har den til sammen?`, valg: ["2+", "1+", "0", "1−", "2−"], svar: q > 0 ? `${q}+` : `${-q}−`, losning: `${p} plussladninger og ${e} minusladninger. Det er ${Math.abs(q)} ${q > 0 ? "pluss" : "minus"} til overs, så ladningen er **${q > 0 ? `${q}+` : `${-q}−`}**. Et slikt ladet atom heter **ion**.`, hint: "Protonene er positive og elektronene negative. Hva er det mest av?" }; }
+  if (v === 8) { const x = r.av(ISO), d = r.av([-2, -1, 1, 2].filter(k => x.a + k > x.z)); return { type: "valg", sp: `Hvilket atom er en **isotop** av ${x.navn}-${x.a} (${x.z} protoner og ${x.a - x.z} nøytroner)?`, svar: `${x.z} protoner og ${x.a - x.z + d} nøytroner`, feil: [`${x.z + 1} protoner og ${x.a - x.z} nøytroner`, `${x.z + 1} protoner og ${x.a - x.z - 1 < 0 ? x.a - x.z + 2 : x.a - x.z - 1} nøytroner`, `${x.z + 2} protoner og ${x.a - x.z + d} nøytroner`], losning: `Isotoper av samme grunnstoff har **like mange protoner** og ulikt antall nøytroner. Endres antall protoner, er det blitt et annet grunnstoff.`, hint: "Hva må være likt for at det fortsatt skal være samme grunnstoff?" }; }
+  const a = r.av(GST.slice(2, 18)), [svar, ...feil] = [a, ...r.trekk(GST.slice(2, 18).filter(x => x !== a && skallT(x.sym).at(-1) !== skallT(a.sym).at(-1)), 3)].map(x => ({ f: F.atom(x.sym, { midt: "tall", b: 140, alt: "Et atom med protoner og nøytroner i kjernen og elektroner i skall." }) })); return { type: "valg", sp: `Hvilket atom har **${skallT(a.sym).at(-1)} elektron${skallT(a.sym).at(-1) === 1 ? "" : "er"} i det ytterste skallet**?`, svar, feil, losning: `Det er ${a.navn}, med elektronene fordelt ${skallT(a.sym).join(", ")}.`, hint: "Tell bare elektronene på den ytterste ringen." };
+};
+Object.assign(FIG, {
+  na: () => F.atom("Na", { midt: "tall" }), modell4: () => F.bilde("modeller"),
+  tab3: () => F.tabell([["Atom", "Protoner", "Nøytroner", "Elektroner"], ["A", "6", "6", "6"], ["B", "6", "8", "6"], ["C", "7", "7", "7"], ["D", "8", "8", "10"]])
+});
+lag({
+  id: "nf8-atomer", kap: "Stoffene rundt oss", navn: "Atomet", ikon: "⚛️", om: "Se inn i det minste, og forstå hvorfor vi tegner det slik.",
+  forklar: () => [
+    { t: "Tenk deg at du deler et stykke aluminiumsfolie i to, og så i to igjen. Etter omtrent 26 delinger på langs er biten bare ett **atom** bred. Atomer er det alt er bygd av: du, lufta og stjernene. De er så små at det er plass til rundt fem millioner av dem på rekke over punktumet på slutten av denne setningen." },
+    { t: "Atomet har tre slags partikler:\n• **Protoner** (+) i kjernen\n• **Nøytroner** (uten ladning) i kjernen\n• **Elektroner** (−) rundt kjernen\n\nTrykk på delene og les.", f: F.bilde("atomdeler", { utforsk: true }) },
+    { t: "Tegningen lyver litt, for ellers fikk den ikke plass. Er atomet så stort som en fotballstadion, er kjernen som en ert på midtbanen. Resten er nesten tomt. Likevel har kjernen omtrent hele massen, for et proton veier nesten 2000 ganger så mye som et elektron." },
+    { t: "**Antall protoner bestemmer hvilket grunnstoff det er.** Det kalles **atomnummeret**. Seks protoner er alltid karbon. Sju er alltid nitrogen.\n\n**Massetallet** er protoner og nøytroner til sammen. Se på natrium: 23 − 11 = 12 nøytroner.", f: F.bilde("atomnotasjon", { utforsk: true }) },
+    { t: "Et vanlig atom er **nøytralt**: like mange minus som pluss. Natrium har 11 protoner og derfor 11 elektroner. Elektronene er ordnet i **skall**. Det innerste har plass til 2, og det neste til 8. Da blir det ett igjen til det tredje: 2, 8, 1.", f: F.atom("Na", { midt: "tall" }) },
+    { t: "Atomer av samme grunnstoff kan ha **ulikt antall nøytroner**. De kalles **isotoper**. Trykk på de tre isotopene av hydrogen. Alle har ett proton. Hva er forskjellig?", f: F.bilde("isotoper", { utforsk: true }) },
+    { t: "Ingen har sett inn i et atom med vanlig lys. Hvordan vet vi dette? Forskere har laget **modeller**, testet dem og byttet dem ut når de ikke passet. I 1911 forklarte Rutherford et merkelig forsøk: Små, positive partikler ble skutt mot tynt gull. Nesten alle gikk rett gjennom, men noen få spratt tilbake! Da måtte det finnes en liten, hard, positiv kjerne.", f: F.bilde("modeller", { utforsk: true }) },
+    { t: "En vanlig misforståelse er at elektronene går i baner som planeter rundt sola. Tegningen med ringer er **skallmodellen** fra 1913. Den er enkel og nyttig, og derfor bruker vi den. I dag vet vi at elektronene ikke følger faste baner. Vi kan bare si hvor det er *mest sannsynlig* å finne dem. Det viser elektronskyen." },
+    { t: "En god modell er ikke en kopi av virkeligheten. Den er et **verktøy** som forklarer noe, og alle modeller har grenser.\n\n**Husk:** Atomnummer = protoner. Massetall = protoner + nøytroner. Nøytralt atom: like mange elektroner som protoner." }
+  ],
+  V: { Q: 3.4, I: 1.5 }, X: [[4.2, 1, 5, atomQ]],
+  B: `1 # proton # positiv partikkel i kjernen
+1 # nøytron # partikkel i kjernen uten ladning
+1 # elektron # negativ partikkel utenfor kjernen
+1 # atomkjerne # midten av atomet, med nesten hele massen
+2 # atomnummer # antall protoner i kjernen
+2 # massetall # antall protoner og nøytroner til sammen
+2 # elektronskall # området rundt kjernen der elektronene er
+3 # isotoper # atomer med like mange protoner, men ulikt antall nøytroner
+3 # ion # et atom som har fått en ladning
+3 # modell # en forenklet framstilling som forklarer noe
+4 # elektronsky # området der det er mest sannsynlig å finne elektronene`,
+  K: `1 # Sorter fra **minst** til **størst**. # elektron|proton|atomkjernen i gull|et gullatom|et gullkorn # Kjernen er bygd av protoner og nøytroner, og atomet er mye større enn kjernen.
+2 # Sorter fra **lavest** til **høyest** atomnummer. # hydrogen (1 proton)|karbon (6 protoner)|natrium (11 protoner)|jern (26 protoner)|gull (79 protoner) # Atomnummeret er antall protoner.
+3 # Sett atommodellene i rekkefølge, fra **eldst** til **nyest**. # massiv kule (Dalton)|rosinbolle (Thomson)|liten kjerne i midten (Rutherford)|elektroner i skall (Bohr)|elektronsky # Hver ny modell forklarte noe den forrige ikke klarte.
+4 # Slik gikk det til da Rutherford endret atommodellen. # Forskerne trodde atomet var en jevn, positiv masse|De skjøt små, positive partikler mot tynt gull|Noen få partikler spratt tilbake|Rutherford skjønte at noe lite og positivt sto imot|Modellen med en kjerne i midten ble laget # Et resultat som ikke passet, førte til en bedre modell.
+5 # Sorter etter **antall nøytroner**, fra færrest til flest. # hydrogen-1 (1 proton)|karbon-12 (6 protoner)|karbon-14 (6 protoner)|natrium-23 (11 protoner)|jern-56 (26 protoner) # Massetall minus protoner: 0, 6, 8, 12 og 30.`,
+  Y: `1 # I kjernen er det [protoner og nøytroner|bare elektroner|protoner og elektroner]. Rundt kjernen er det [elektroner|protoner|nøytroner]. # Kjernen er positiv fordi protonene er det.
+2 # Et proton har ladningen [pluss|minus|null], et elektron har [minus|pluss|null], og et nøytron har [ingen ladning|pluss|minus]. # Navnet nøytron ligner på nøytral.
+3 # Fjerner du et proton fra en karbonkjerne, blir det [et annet grunnstoff|en isotop av karbon]. Fjerner du et nøytron, blir det [en isotop av karbon|et annet grunnstoff]. # Protonene bestemmer grunnstoffet.
+4 # I Rutherfords forsøk gikk de fleste partiklene [rett gjennom|tilbake|i ring], fordi atomet er [nesten tomt|helt massivt]. Noen få spratt tilbake, fordi kjernen er [liten og positiv|stor og negativ]. # To pluss frastøter hverandre.
+5 # Karbon-14 har [8|6|14] nøytroner og [6|8|14] protoner. Karbon-12 har [like mange|flere|færre] protoner. # 14 − 6 = 8. Alle karbonatomer har 6 protoner.`,
+  P: `1 # Alle atomer med 6 protoner er karbon. # Atomer med 6 protoner kan være hvilket som helst grunnstoff.
+1 # Et nøytralt atom har like mange protoner som elektroner. # Et nøytralt atom har bare nøytroner.
+2 # Kjernen har nesten hele massen til atomet. # Elektronene har det meste av massen til atomet.
+2 # Atomet er for det meste tomt rom. # Atomet er helt fullt av partikler som ligger tett.
+3 # Elektronene følger ikke faste baner slik planetene gjør. # Elektronene går i runde baner akkurat som på tegningen.
+3 # Isotoper av samme grunnstoff har ulik masse. # Isotoper av samme grunnstoff har ulikt antall protoner.
+4 # En modell kan være nyttig selv om den er forenklet. # En modell er verdiløs hvis den ikke er helt riktig.
+4 # Et atom har ikke de samme egenskapene som stoffet. Et gullatom er ikke gult og blankt. # Et gullatom er en bitte liten, gul og blank kule.
+5 # Atommodellen kan bli forandret hvis nye forsøk krever det. # Atommodellen er ferdig og kan ikke endres mer.`,
+  S: [{ n: [1, 3], sp: "Hvilken partikkel er det?", k: ["Proton", "Nøytron", "Elektron"], t: `0 # har ladningen pluss # Protoner er positive.
+0 # antallet er atomnummeret # Protonene bestemmer nummeret.
+0 # bestemmer hvilket grunnstoff det er # Seks protoner er alltid karbon.
+1 # er nøytral # Navnet sier det.
+1 # antallet er ulikt i to isotoper # Isotoper har ulikt antall nøytroner.
+1 # mangler helt i vanlig hydrogen # Hydrogen-1 har bare ett proton i kjernen.
+2 # har ladningen minus # Elektroner er negative.
+2 # er utenfor kjernen # De er i skallene.
+2 # er lettest av de tre # Nesten 2000 ganger lettere enn et proton.
+2 # er med når atomer binder seg til hverandre # Elektronene ytterst møter naboatomet.`, hint: "Tenk på ladningen, plassen og massen." },
+  { n: [3, 5], sp: "Hvilken atommodell passer beskrivelsen til?", k: ["Dalton", "Thomson", "Rutherford", "Bohr"], t: `0 # Atomet er en massiv kule som ikke kan deles. # Den eldste av de fire, ca. 1803.
+0 # Ingen elektroner er tegnet inn. # Elektronet var ikke oppdaget.
+1 # Elektronene ligger spredt i en positiv masse. # Rosinbollen fra 1904.
+1 # Modellen kom etter at elektronet ble oppdaget i 1897. # Thomson oppdaget elektronet.
+2 # Nesten all massen er i en liten kjerne. # Kjernemodellen fra 1911.
+2 # Modellen forklarte hvorfor partikler spratt tilbake fra gullfolien. # Forsøket med gullfolien.
+3 # Elektronene er i bestemte skall. # Skallmodellen fra 1913.
+3 # Modellen vi tegner når vi teller elektroner i ringer. # Skallmodellen er enkel og nyttig.`, hint: "Kule, rosinbolle, kjerne eller skall?" }],
+  I: [{ b: "atomdeler", n: [1, 2], d: `1 # kjerne # kjernen # har nesten hele massen til atomet
+1 # proton # protonet # har positiv ladning
+1 # noytron # nøytronet # er i kjernen og har ingen ladning
+1 # elektron # elektronet # er negativt og nesten uten masse
+2 # skall # elektronskallet # er området der elektronene holder til` }, { b: "atomnotasjon", n: [2, 4], d: `2 # massetall # massetallet # er protoner og nøytroner til sammen
+2 # atomnummer # atomnummeret # er antall protoner
+2 # symbol # atomsymbolet # er en kort skrivemåte som er lik i hele verden
+2 # kjernen # kjernen # er bygd av 11 protoner og 12 nøytroner` }, { b: "modeller", n: [3, 5], o: {}, d: `3 # dalton # kulemodellen # viser atomet som en massiv kule
+3 # thomson # rosinbollemodellen # har elektroner spredt i en positiv masse
+3 # rutherford # kjernemodellen # kom etter forsøket med gullfolien
+3 # bohr # skallmodellen # plasserer elektronene i ringer utenfor kjernen
+4 # sky # elektronskyen # viser hvor det er mest sannsynlig at elektronene er` }, { b: "isotoper", n: [3, 5], d: `3 # h1 # hydrogen-1 # har ingen nøytroner
+3 # h2 # hydrogen-2 # har ett nøytron
+3 # h3 # hydrogen-3 # har to nøytroner` }],
+  Q: `1 # Hva bestemmer hvilket grunnstoff et atom er? # antall protoner # antall nøytroner~Det bestemmer hvilken isotop det er.|størrelsen på atomet|antall skall # Alle atomer med 11 protoner er natrium, uansett antall nøytroner. # Hva er atomnummeret?
+1 # Hvor er nesten hele massen til atomet? # i kjernen # i elektronene|jevnt fordelt|i det ytterste skallet # Protoner og nøytroner er nesten 2000 ganger tyngre enn elektroner. # Hvor er de tunge partiklene?
+1 # Hvorfor er et vanlig atom **nøytralt**? # Det har like mange pluss som minus # Det har bare nøytroner|Det har ingen ladde partikler|Det har flere elektroner enn protoner # Ladningene til protonene og elektronene opphever hverandre. # Hva skjer når du legger sammen +6 og −6?
+1 # Se på atomet på tegningen. Hvor mange elektronskall er i bruk? # 3 # 1|2|11 # Elektronene er fordelt på tre ringer: 2, 8 og 1. # Tell ringene. # na
+2 # Hva er massetallet til et atom med 8 protoner, 8 nøytroner og 8 elektroner? # 16 # 24~Elektronene er ikke med i massetallet.|8|64 # 8 + 8 = 16. Elektronene er så lette at de ikke telles med. # Hvilke partikler er i kjernen?
+2 # Hvilke to atomer i tabellen er isotoper av samme grunnstoff? # A og B # B og C|C og D|A og C # A og B har begge 6 protoner, men 6 og 8 nøytroner. # Hvilke har like mange protoner? # tab3
+2 # Hvilken partikkel i tabellen er **ikke** nøytral? # D # A|B|C # D har 8 protoner og 10 elektroner. Den har ladningen 2− og er et ion. # Sammenlign protoner og elektroner i hver rad. # tab3
+2 # Hvorfor er det gale proporsjoner på nesten alle tegninger av atomer? # Kjernen ville vært for liten til å synes # Elektronene er større enn kjernen|Atomene er firkantede|Kjernen vokser når vi tegner den # Er atomet så stort som en stadion, er kjernen som en ert. # Hvor stor ville kjernen vært i riktig målestokk?
+3 # Hva viste forsøket med gullfolien? # Atomet har en liten, positiv kjerne # Gull er et tungt metall|Atomet er en massiv kule~Da ville ingen partikler gått rett gjennom.|Elektronene ligger i kjernen # De fleste partiklene gikk rett gjennom, men noen få spratt tilbake fra noe lite og positivt. # Hva kan få en positiv partikkel til å snu?
+3 # Hvorfor bruker vi fortsatt skallmodellen når vi vet at elektronene ikke går i ringer? # Den er enkel og forklarer mye # Ingen har laget en nyere modell|Den er helt riktig for små atomer|Det er forbudt å tegne elektronskyen # Med skallmodellen kan vi forutsi hvordan atomer binder seg. Da er den et nyttig verktøy. # Hva er en modell til?
+3 # Et klogt spørsmål: Kan du se et atom i et vanlig lysmikroskop? # Nei, atomer er mye mindre enn bølgelengden til lys # Ja, hvis atomet er av gull|Ja, med det største objektivet|Nei, for atomer er gjennomsiktige som glass # Lyset klarer ikke å vise noe som er så mye mindre enn lysbølgene. Andre metoder kan lage bilder av atomer. # Hvor stort er et atom?
+3 # Et klor-atom har 17 elektroner. Hvordan er de fordelt på skallene? # 2, 8, 7 # 8, 8, 1|2, 7, 8|1, 8, 8 # Fyll innenfra: først 2, så 8, så resten. 2 + 8 + 7 = 17. # Hvor mange er det plass til innerst?
+4 # Hvorfor var ikke rosinbollemodellen god nok etter 1911? # Den kunne ikke forklare at partikler spratt tilbake # Den hadde ingen elektroner|Den var for vanskelig å tegne|Rosiner var blitt dyrere # En jevnt fordelt, positiv masse ville ikke stoppet de raske partiklene. # Hvilket resultat passet ikke?
+4 # Karbon har atommassen 12,01 u i periodesystemet. Hvorfor er det ikke nøyaktig 12? # Tallet er et gjennomsnitt av isotopene # Vekta var ikke nullstilt|Karbon har 12,01 protoner|Elektronene veier 0,01 u hver # Nesten alt karbon er karbon-12, men litt er karbon-13. Gjennomsnittet blir derfor litt over 12. # Finnes det flere slags karbonatomer?
+4 # Klor har isotopene klor-35 og klor-37. Atommassen er 35,45 u. Hva forteller det? # Det finnes mest klor-35 # Det finnes mest klor-37|Det finnes like mye av hver~Da ville gjennomsnittet vært 36.|Klor har 35,45 protoner # Gjennomsnittet ligger nærmest 35, så den letteste er vanligst (omtrent tre av fire). # Hvilket tall er gjennomsnittet nærmest?
+4 # Hva er likheten mellom kart og atommodeller? # Begge er forenklinger som viser det vi trenger # Begge er nøyaktige kopier av virkeligheten|Begge er like store som virkeligheten|Begge er laget av én person # Et veikart viser ikke hvert tre, og en atommodell viser ikke alt om atomet. # Hva er utelatt på et kart?
+5 # Du finner en kjerne med 7 protoner og 7 nøytroner. Et nøytron blir så til et proton (og et elektron flyr ut). Hva har du nå? # oksygen med 8 protoner # nitrogen med 6 nøytroner~Antall protoner er endret, så det er ikke nitrogen lenger.|karbon med 6 protoner|et hydrogenatom # 7 + 1 = 8 protoner, og nummer 8 er oksygen. Slikt skjer i radioaktive stoffer. # Hvor mange protoner er det nå?
+5 # Hva ville skjedd i gullfolieforsøket hvis atomet var en massiv kule slik Dalton trodde? # Nesten ingen partikler ville gått gjennom # Alle partiklene ville gått rett gjennom|Folien ville blitt til sølv|Partiklene ville fått flere elektroner # En massiv kule har ikke tomrom. Resultatet viste det motsatte. # Hva skjer når du kaster en ball i en vegg?
+5 # To forskere har hver sin modell av noe ingen har sett. Hvordan avgjør de hvilken som er best? # Se hvilken som passer best med forsøkene # Velge den som er penest tegnet|Stemme over det i klassen|Velge den som er eldst # Modellene må forutsi noe som kan måles. Den som stemmer best, vinner fram til noe bedre kommer. # Hvordan testes en hypotese?`,
+  rask: `Ladningen til et proton # pluss # minus|null|to minus
+Ladningen til et elektron # minus # pluss|null|to pluss
+Ladningen til et nøytron # null # pluss|minus|to pluss
+Antall protoner heter # atomnummer # massetall|ladning|isotop
+Protoner + nøytroner # massetall # atomnummer|skall|ladning
+Plass i innerste skall # 2 # 8|1|18
+Plass i neste skall # 8 # 2|6|10
+Karbon har nummer 6. Protoner? # 6 # 12|3|14
+23 − 11 nøytroner i natrium # 12 # 11|23|34
+Like mange protoner, ulik masse # isotoper # ioner|molekyler|modeller`
 });
 
 }

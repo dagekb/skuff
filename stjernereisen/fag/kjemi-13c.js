@@ -9,7 +9,7 @@
    Figur i en liste: et navn i FIG, eller b:bilde, b:bilde?del (spørsmålstegn), s:molekyl (strekformel), f:molekyl (alle atomene), m:molekyl (modell). «>» foran: bare i løsningen */
 const R = String.raw, kj = s => s.replace(/~([^~]+)~/g, (_, x) => kjem(x));
 const rader = s => kj(s).trim().split("\n").map(l => l.split("#").map(x => x.trim())), D = s => (s || "").split("|").map(x => x.trim()).filter(Boolean);
-const og = l => l.length < 2 ? l.join("") : l.slice(0, -1).join(", ") + " og " + l[l.length - 1], stor = s => /^pH/.test(s) ? s : s[0].toUpperCase() + s.slice(1), punktum = s => /[.!?»]$/.test(s) ? s : s + ".";
+const og = l => l.length < 2 ? l.join("") : l.slice(0, -1).join(", ") + " og " + l[l.length - 1], stor = s => /^(pH|[α-ωµ])/.test(s) ? s : s[0].toUpperCase() + s.slice(1), punktum = s => /[.!?»]$/.test(s) ? s : s + ".";
 const FIG = {}, figur = f => { if (!f) return undefined; if (FIG[f]) return FIG[f](); const [, k, id, d] = /^([bsfm]):([^?]+)(?:\?(.*))?$/.exec(f) || []; if (!k) throw new Error("ukjent figur: " + f); return k === "b" ? F.bilde(id, d ? { spor: d } : {}) : k === "m" ? F.molekyl(id) : F.strek(id, { type: k === "f" ? "full" : "strek" }); };
 // Tall med n gjeldende siffer: 0,0250 eller 1,8 · 10⁻⁵. gf er det samme som formel
 const hev = n => [...String(n)].map(c => ({ "-": "⁻", 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸", 9: "⁹" }[c])).join(""), rs = (x, n = 3) => +(+x).toPrecision(n), eks = x => x ? Math.floor(Math.log10(Math.abs(x)) + 1e-9) : 0;
@@ -560,20 +560,20 @@ kvartett # signal delt i fire av tre hydrogenatomer på nabokarbonet`,
 /* ============================== PROTEINER ============================== */
 FIG.zwitter = () => F.svg(372, 218, [["sur løsning", "+1", kjem("H3N^+") + "–CHR–COOH", "rod", 40], ["ved pI", "0", kjem("H3N^+") + "–CHR–" + kjem("COO^-"), "gronn", 110], ["basisk løsning", "−1", kjem("H2N") + "–CHR–" + kjem("COO^-"), "bla", 180]].map(([a, q, f, c, y]) => `<rect x="4" y="${y - 31}" width="364" height="60" rx="12" fill="${fv(c)}" fill-opacity=".14" stroke="${fv(c)}" stroke-width="1.8"/>` + F.tx(16, y - 11, a, { s: 13, a: "start" }) + F.tx(16, y + 16, f, { s: 18, a: "start" }) + `<circle cx="335" cy="${y - 1}" r="19" fill="${fv(c)}" fill-opacity=".3" stroke="${fv(c)}" stroke-width="2"/>` + F.tx(335, y + 5, q, { s: 17 })).join(""), { alt: "En aminosyre har ladning pluss én i sur løsning, null ved det isoelektriske punktet og minus én i basisk løsning", maks: 480 });
 const kjede = (d, f) => `<path d="${d}" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/><path d="${d}" fill="none" stroke="${f}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`;
-FIG.denat = () => F.svg(372, 190, kjede("M30 120C22 60 70 30 92 58S66 112 96 118S146 92 128 60S84 40 100 84S150 140 112 146S58 140 62 100", "#2f74d6") + ["M84 66L110 78", "M80 108L104 98", "M118 116L128 96"].map(d => `<path d="${d}" stroke="${fv("rod")}" stroke-width="3" stroke-dasharray="3 4"/>`).join("") + F.linje(164, 90, 214, 90, { b: 3, pil: true, f: "lilla" }) + F.tx(189, 64, "varme", { s: 13 }) + F.tx(189, 80, "eller pH", { s: 13 }) + kjede("M230 128C246 86 254 150 270 118S286 58 300 90S312 150 328 110S346 60 358 84", "#2f74d6") + F.tx(88, 178, "foldet, virker", { s: 14 }) + F.tx(296, 178, "utfoldet, virker ikke", { s: 14 }), { alt: "Et foldet protein mister formen sin når det varmes eller pH endres mye", maks: 480 });
+FIG.denat = () => F.svg(372, 190, kjede("M34 32H118a17 17 0 0 1 0 34H52a17 17 0 0 0 0 34H118a17 17 0 0 1 0 34H34", "#2f74d6") + [[62, 49], [86, 49], [110, 49], [62, 83], [86, 83], [110, 83], [62, 117], [86, 117], [110, 117]].map(([x, y]) => `<path d="M${x} ${y - 11}V${y + 11}" stroke="${fv("rod")}" stroke-width="3.2" stroke-dasharray="3 4"/>`).join("") + F.linje(160, 90, 212, 90, { b: 3, pil: true, f: "lilla" }) + F.tx(186, 62, "varme", { s: 13 }) + F.tx(186, 79, "eller pH", { s: 13 }) + kjede("M230 128C246 86 254 150 270 118S286 58 300 90S312 150 328 110S346 60 358 84", "#2f74d6") + F.tx(84, 170, "foldet, virker", { s: 14 }) + F.tx(292, 170, "utfoldet, virker ikke", { s: 14 }), { alt: "Et foldet protein mister formen sin når det varmes eller pH endres mye", maks: 480 });
 const elf = (ladn) => F.svg(372, 130, `<rect x="44" y="34" width="284" height="52" rx="8" fill="${fv("bla")}" fill-opacity=".1" stroke="${fv("bla")}" stroke-width="1.8"/>` + `<circle cx="22" cy="60" r="15" fill="${fv("rod")}"/><circle cx="350" cy="60" r="15" fill="#33415f"/>` + F.tx(22, 66, "+", { s: 20, f: "#fff" }) + F.tx(350, 66, "−", { s: 20, f: "#fff" }) + `<path d="M186 34V86" stroke="#8a8fa3" stroke-width="2" stroke-dasharray="4 4"/>` + F.tx(186, 108, "prøven settes på her", { s: 13 }) + (ladn === undefined ? "" : `<circle cx="${186 + (ladn < 0 ? -78 : ladn > 0 ? 78 : 0)}" cy="60" r="12" fill="${fv("lilla")}"/>` + (ladn ? F.linje(186 + (ladn < 0 ? -16 : 16), 60, 186 + (ladn < 0 ? -58 : 58), 60, { b: 3, pil: true, f: "lilla" }) : "")), { alt: "Gel mellom en positiv og en negativ pol" + (ladn === undefined ? "" : ladn < 0 ? ". Stoffet går mot den positive polen" : ladn > 0 ? ". Stoffet går mot den negative polen" : ". Stoffet står stille"), maks: 480 });
 FIG.elf = () => elf();
-const PI_ = rader(R`glysin # 6.0
-alanin # 6.0
-valin # 6.0
-serin # 5.7
-cystein # 5.1
-histidin # 7.6
-lysin # 9.7
-arginin # 10.8
-asparaginsyre # 2.8
-glutaminsyre # 3.2`).map(([a, b]) => [a, +b]);
-const ladO = (n, r) => { const [a, p] = r.av(PI_), k = r.hel(0, 3), pH = k === 0 ? p : r.av([1, 2, 4, 5, 7, 8, 9, 11, 12, 13].filter(x => Math.abs(x - p) > .8)), L = pH === p ? 0 : pH < p ? 1 : -1, tP = tall(pH, 1);
+const PI_ = rader(R`glysin # 6.0 # 1 2 11 12 13
+alanin # 6.0 # 1 2 11 12 13
+valin # 6.0 # 1 2 11 12 13
+serin # 5.7 # 1 2 11 12
+cystein # 5.1 # 1 10 11 12
+histidin # 7.6 # 2 3 4 5 11 12
+lysin # 9.7 # 2 4 5 7 8 12 13
+arginin # 10.8 # 2 4 7 8 13
+asparaginsyre # 2.8 # 1 5 6 7 8
+glutaminsyre # 3.2 # 1 6 7 8`).map(([a, b, c]) => [a, +b, c.split(" ").map(Number)]);
+const ladO = (n, r) => { const [a, p, ulik] = r.av(PI_), k = r.hel(0, 3), pH = k === 0 ? p : r.av(ulik), L = pH === p ? 0 : pH < p ? 1 : -1, tP = tall(pH, 1);
   if (n >= 2 && r.sjanse(.5)) return { type: "valg", sp: `${stor(a)} har isoelektrisk punkt ${tall(p, 1)}. Hvor beveger den seg i en elektroforese ved pH ${tP}?`, fig: elf(), valg: ["mot den positive polen", "mot den negative polen", "den står stille"], svar: L > 0 ? "mot den negative polen" : L < 0 ? "mot den positive polen" : "den står stille", hint: "Finn først ladningen. Er pH over eller under pI?", losning: { t: L ? `pH ${tP} er ${L > 0 ? "lavere" : "høyere"} enn pI, så den er mest **${L > 0 ? "positiv" : "negativ"}** og går mot motsatt ladning.` : "Ved pI er ladningen til sammen null, så den **står stille**.", f: elf(L) } };
   return { type: "valg", sp: `${stor(a)} har isoelektrisk punkt ${tall(p, 1)}. Hvilken ladning har den mest av ved pH ${tP}?`, valg: ["positiv", "null til sammen", "negativ"], svar: L > 0 ? "positiv" : L < 0 ? "negativ" : "null til sammen", hint: "I sur løsning tar aminosyren opp protoner. I basisk gir den fra seg protoner.", losning: { t: L ? `pH ${tP} er ${L > 0 ? "**under** pI: det er mange protoner, og aminosyren tar opp noen. Da blir den **positiv**" : "**over** pI: aminosyren gir fra seg protoner. Da blir den **negativ**"}.` : "pH er lik pI, og da er det like mye pluss som minus.", f: FIG.zwitter() } }; };
 const AS = rader(R`glysin # Gly # 75.07
@@ -600,7 +600,7 @@ const bindO = (n, r) => { const [a, b, s, f] = r.av(BINDP); return { type: "valg
 lag({
   id: "kj2-proteiner", navn: "Aminosyrer og proteiner", ikon: "🥚", om: "Hvordan aminosyrer blir til proteiner, og hva som ødelegger formen.",
   forklar: () => [
-    { t: "Stek et egg, og det blennende gjennomsiktige blir hvitt og fast. Du har ikke tilført noe annet enn varme. Proteinene har mistet **formen** sin. For å skjønne hvordan det går til, må vi se hva de er bygget av.", f: FIG.denat() },
+    { t: "Stek et egg, og det gjennomsiktige rundt plommen blir hvitt og fast. Du har ikke tilført noe annet enn varme. Proteinene har mistet **formen** sin. For å skjønne hvordan det går til, må vi se hva de er bygget av.", f: FIG.denat() },
     { t: "Byggeklossene er **aminosyrer**. Alle har en aminogruppe, en karboksylgruppe og en **sidegruppe** (R). Kroppen bruker 20 ulike, og det er bare sidegruppen som skiller dem.", f: molRad("glysin", "alanin", "serin") },
     { t: "Aminosyren er både syre og base. Protonet hopper fra COOH til NH₂, så den får pluss og minus på hver sin ende. Det kalles et **zwitterion**. pH bestemmer ladningen. Ved **isoelektrisk punkt** (pI) er den null til sammen.", f: FIG.zwitter() },
     { t: "Aminosyrer kobles ved **kondensasjon**: karboksylgruppen til den ene og aminogruppen til den neste mister vann, og det dannes en **peptidbinding**. Når vi fordøyer mat, går det motsatt vei: **hydrolyse**. Trykk på delene.", f: F.bilde("peptidbinding", { utforsk: true }) },
@@ -620,8 +620,8 @@ disulfidbinding # binding mellom svovelatomene i to cystein`,
   Q: R`1 # Hvilke to grupper har alle aminosyrer? # aminogruppe og karboksylgruppe # hydroksylgruppe og fosfatgruppe | aldehydgruppe og aminogruppe | karboksylgruppe og estergruppe # Navnet sier det: *amino* og *syre*. # Se på ordet aminosyre. # b:peptidbinding
 1 # Hva spaltes av når to aminosyrer kobles sammen? # vann # oksygen | karbondioksid | ammoniakk # Det er en kondensasjon. # Hva pleier å gå av i en kondensasjon? # b:peptidbinding
 1 # Hva skiller de 20 aminosyrene fra hverandre? # sidegruppen # aminogruppen | karboksylgruppen | antall peptidbindinger # Resten av molekylet er likt. # Hva er R i den generelle formelen?
-1 # Hva skjer med et protein når det denatureres? # Det mister formen sin # Kjeden deles i aminosyrer | Rekkefølgen av aminosyrer endres | Det får en ekstra kjede # Peptidbindingene er hele, men de svake bindingene ryker. # Tenk på et stekt egg. # denat
-2 # Hva holder α-heliksen sammen? # hydrogenbindinger mellom peptidbindingene # disulfidbindinger mellom cystein | ionebindinger mellom sidegruppene | peptidbindinger på tvers av spiralen # N–H i én peptidbinding binder seg til C=O lenger ned i kjeden. # Hvilken svak binding er mellom N–H og O=C? # b:proteinstruktur?sekundar
+1 # Hva skjer med et protein når det denatureres? # Det mister formen sin # Kjeden deles i aminosyrer | Rekkefølgen av aminosyrer endres | Det får en ekstra kjede # Peptidbindingene er hele, men de svake bindingene ryker. # Tenk på et stekt egg. # >denat
+2 # Hva holder α-heliksen sammen? # hydrogenbindinger mellom peptidbindingene # disulfidbindinger mellom cystein | ionebindinger mellom sidegruppene | peptidbindinger på tvers av spiralen # N–H i én peptidbinding binder seg til C=O lenger ned i kjeden. # Hvilken svak binding er mellom N–H og O=C? # b:proteinstruktur
 2 # Hvor finner vi helst upolare sidegrupper i et protein i vann? # inni proteinet # utenpå proteinet | bare i endene av kjeden | i vannet rundt # De skyr vannet og samler seg i midten. # Hvor er det minst vann?
 2 # Hva er forskjellen på hydrolyse og denaturering av et protein? # Hydrolyse bryter peptidbindingene # Denaturering bryter peptidbindingene | Hydrolyse bryter bare hydrogenbindinger | Det er to ord for det samme # Denaturering ødelegger formen, og hydrolyse ødelegger kjeden. # Hva blir igjen etterpå?
 2 # Hvorfor har glysin høyere smeltepunkt (over 230 °C) enn andre stoffer på samme størrelse? # Det består av ioner i fast form # Det har svært mange elektroner | Det har en lang karbonkjede | Det har en dobbeltbinding # Zwitterionene sitter i et gitter med pluss mot minus, nesten som et salt. # Hvilken ladning har endene?
@@ -685,7 +685,7 @@ oljesyre # 18 # 1 # 13
 linolsyre # 18 # 2 # -5
 α-linolensyre # 18 # 3 # -11
 laurinsyre # 12 # 0 # 44`).map(([s, c, d, t]) => ({ s, c: +c, d: +d, t: +t }));
-const fettO = (n, r) => { if (r.sjanse(.5)) { const l = r.trekk(FS, 3), d = l.reduce((a, x) => a + x.d, 0); return { type: "tall", sp: `Et fettmolekyl har tre fettsyrer:\n\n${l.map(x => `${stor(x.s)}: ${x.d === 0 ? "ingen dobbeltbindinger" : x.d + " dobbeltbinding" + (x.d > 1 ? "er" : "")}`).join("\n")}\n\nHvor mange ${kjem("H2")}-molekyler trengs for å gjøre fettet helt mettet?`, svar: d, hint: "Ett hydrogenmolekyl adderes til hver dobbeltbinding.", losning: { t: `${l.map(x => x.d).join(" + ")} = **${d}**. Hver dobbeltbinding tar opp ett ${kjem("H2")} i en addisjon.`, f: F.bilde("fett") } }; }
+const fettO = (n, r) => { if (r.sjanse(.5)) { let l; do { l = r.trekk(FS, 3); } while (!l.some(x => x.d)); const d = l.reduce((a, x) => a + x.d, 0); return { type: "tall", sp: `Et fettmolekyl har tre fettsyrer:\n\n${l.map(x => `${stor(x.s)}: ${x.d === 0 ? "ingen dobbeltbindinger" : x.d + " dobbeltbinding" + (x.d > 1 ? "er" : "")}`).join("\n")}\n\nHvor mange ${kjem("H2")}-molekyler trengs for å gjøre fettet helt mettet?`, svar: d, hint: "Ett hydrogenmolekyl adderes til hver dobbeltbinding.", losning: { t: `${l.map(x => x.d).join(" + ")} = **${d}**. Hver dobbeltbinding tar opp ett ${kjem("H2")} i en addisjon.`, f: F.bilde("fett") } }; }
   let l; do { l = r.trekk(FS, 3).sort((a, b) => a.t - b.t); } while (new Set(l.map(x => x.t)).size < 3); return { type: "rekke", sp: `Sett fettsyrene etter smeltepunkt, **lavest først**.\n\n${l.slice().sort((a, b) => a.s < b.s ? -1 : 1).map(x => `${stor(x.s)}: ${x.c} C, ${x.d === 0 ? "ingen C=C" : x.d + " C=C (cis)"}`).join("\n")}`, svar: l.map(x => x.s), hint: "Knekk i kjeden gir dårlig pakking. Lengre kjede gir sterkere krefter.", losning: { t: `${l.map(x => `${stor(x.s)}: ${heltall(x.t)} °C`).join("\n")}\n\nHver cis-dobbeltbinding gir en knekk, så molekylene pakker seg dårligere.`, f: F.bilde("fett") } }; };
 lag({
   id: "kj2-karbohydrat", navn: "Karbohydrater og fett", ikon: "🍞", om: "Hvorfor brød gir energi, trær står rett opp og olje er flytende.",
@@ -746,5 +746,341 @@ triglyserid # ester av glyserol og tre fettsyrer`,
 5 # α- og β-glukose går over i hverandre i vann # α- og β-glukose kan aldri gå over i hverandre`,
   P: [["karbohydrat", "stivelse alfa enhet cellulose beta snudd"], ["fett", "glyserol ester mettet umettet dobbel"]], vP: 1.6, vekt: 5,
   E: [[1, 5, 2.2, polyO], [1, 5, 1.8, fettO]]
+});
+
+/* ============================== DNA ============================== */
+const KOMP = { A: "T", T: "A", G: "C", C: "G" }, sekv = (r, n) => Array.from({ length: n }, () => r.av([..."ATGC"])).join(""), tel = (s, b) => [...s].filter(x => b.includes(x)).length;
+const dnaO = (n, r) => { const k = r.av([[0, 1], [0, 1, 1], [1, 2, 3], [1, 2, 3, 3], [2, 3, 4, 4]][n - 1]), s = sekv(r, r.hel(6, n < 3 ? 7 : 9)), gc = tel(s, "GC"), at = s.length - gc;
+  if (k === 0) { const fl = () => { const t = [...s].map(x => KOMP[x]); const i = r.hel(0, t.length - 1); t[i] = r.av([..."ATGC"].filter(x => x !== t[i])); return t.join(""); }, sv = [...s].map(x => KOMP[x]).join(""), f = new Set(); while (f.size < 2) f.add(fl()); if (s !== sv) f.add(s); return { type: "valg", sp: "Hvilken rekkefølge har basene i den nederste tråden, lest fra venstre?", fig: F.dna(s, { skjul: true }), svar: sv, feil: [...f].filter(x => x !== sv).slice(0, 3), hint: "A mot T, og G mot C.", losning: { t: `A binder seg til T og G til C, så svaret er **${sv}**.`, f: F.dna(s) } }; }
+  if (k === 1) return { type: "tall", sp: "Hvor mange hydrogenbindinger holder de to trådene sammen her?", fig: F.dna(s, { skjul: n > 2 }), svar: 2 * at + 3 * gc, hint: "A–T har to, og G–C har tre.", hvis: { [String(2 * s.length)]: "G–C har tre hydrogenbindinger, ikke to.", [String(3 * s.length)]: "A–T har bare to hydrogenbindinger." }, losning: { t: `${at} par med A og T: ${at} · 2 = ${2 * at}. ${gc} par med G og C: ${gc} · 3 = ${3 * gc}. Til sammen **${2 * at + 3 * gc}**.`, f: F.dna(s) } };
+  if (k === 2) { const g = r.hel(15, 34), b = r.av(["T", "A", "C"]), o = r.sjanse(.5), a = o ? 50 - g : g, gitt = o ? "G" : b === "C" ? "G" : b === "T" ? "A" : "T", sv = o ? 50 - g : g, spb = o ? "A" : b; return { type: "tall", sp: `I et dobbelttrådet DNA er **${g} %** av basene ${gitt}. Hvor mange prosent er ${spb}?`, svar: sv, enhet: "%", hint: o ? "Først finner du C. Så må A og T dele resten likt." : "Hvem er partneren i baseparet?", hvis: o ? { [String(g)]: "Det er partneren til G. A må du regne ut av det som er igjen.", [String(100 - 2 * g)]: "Det er A og T til sammen." } : {}, losning: { t: o ? `C er også ${g} %, så G og C er ${2 * g} % til sammen. Resten, ${100 - 2 * g} %, deles likt på A og T: **${a} %**.` : `${spb} og ${gitt} er alltid par, så det er like mye av dem: **${g} %**.`, f: F.bilde("dnakjemi") } }; }
+  if (k === 3) { const l = sekv(r, r.hel(12, 16)), g = tel(l, "GC"), a = l.length - g, T0 = 2 * a + 4 * g; return { type: "tall", sp: `For korte biter kan vi anslå smeltetemperaturen slik: $T = 2 \\cdot (A + T) + 4 \\cdot (G + C)$, i °C.\n\nHva blir den for **${l.match(/.{1,4}/g).join(" ")}**?`, svar: T0, enhet: "°C", hint: "Tell G og C først. Resten er A og T.", losning: `A og T: ${a} stykker. G og C: ${g} stykker.\n2 · ${a} + 4 · ${g} = **${T0} °C**. Hver G og C teller mest, for de har tre hydrogenbindinger.` }; }
+  const N = r.hel(2, 9) * 10 ** r.hel(3, 5), L = N * .34, e = L >= 1e6 ? "mm" : L >= 1000 ? "µm" : "nm", dv = { nm: 1, "µm": 1000, mm: 1e6 }[e]; return reg(`Avstanden mellom to basepar i DNA er 0,34 nm. Hvor langt er et DNA-molekyl med ${gd(N, 1).replace(/^\d+$/, x => tall(+x, 0))} basepar?`, L / dv, 2, e, [[`l = ${gf(N, 2)} \\cdot 0,34\\text{ nm} = ${gf(L, 2)}\\text{ nm}`], ...(dv > 1 ? [[`= ${gf(L / dv, 2)}\\text{ ${e}}`]] : [])], { hel: true, tol: L / dv * .02, hint: "Gang antallet med avstanden. Pass på enheten.", kt: "dnal" }); };
+const tmO = (n, r) => { const [a, b, c, d, f] = r.av([["A: 60 % G og C", "B: 40 % G og C", "A", "Flere G–C-par", "gir flere hydrogenbindinger og bedre stabling av basene"], ["A: 200 basepar", "B: 20 basepar", "A", "Flere basepar", "gir flere bindinger som må brytes"], ["A: i rent vann", "B: i saltløsning", "B", "Na⁺ fra saltet", "demper frastøtingen mellom de negative fosfatgruppene"], ["A: med to baser som ikke passer", "B: uten feil", "B", "Uten feil passer alle basene", "og alle hydrogenbindingene er på plass"], ["A: ved pH 7", "B: ved pH 12", "A", "Ved pH 12 mister noen baser protoner,", "og da brytes hydrogenbindingene"]]); return { type: "valg", sp: `To DNA-biter er ellers helt like.\n\n${a}\n${b}\n\nHvilken smelter ved høyest temperatur?`, valg: ["A", "B", "ingen forskjell"], svar: c, hint: "Hva holder trådene sammen, og hva skyver dem fra hverandre?", losning: `**${c}**. ${d} ${f}.` }; };
+lag({
+  id: "kj2-dna", navn: "DNA som molekyl", ikon: "🧬", om: "Hva som holder DNA sammen, og hvordan strukturen ble funnet.",
+  forklar: () => [
+    { t: "I hver av cellene dine ligger rundt to meter DNA, pakket inn i noe som er mye mindre enn et støvkorn. Det må tåle å bli lagret hele livet og likevel kunne åpnes på et øyeblikk. Hvordan får kjemien til begge deler?", f: F.bilde("dna") },
+    { t: "Byggeklossene er **nukleotider**: et sukker (deoksyribose), en fosfatgruppe og en base. Sukker og fosfat danner ryggraden, koblet med sterke **ekte bindinger**. Fosfatgruppene er negative, så hele DNA er negativt ladet.", f: F.flyt(["fosfat (negativ)", "sukker (deoksyribose)", "base (A, T, G eller C)"], { farger: ["gul", "oransje", "bla"] }) },
+    { t: "Basene passer sammen to og to: **A med T** og **G med C**. De holdes sammen av **hydrogenbindinger**, to i A–T og tre i G–C. Trykk på delene, og tell dem.", f: F.bilde("dnakjemi", { utforsk: true }) },
+    { t: "Fordi parene er faste, er det alltid like mye A som T, og like mye G som C. Er 20 % G, er 20 % C, og A og T er 30 % hver.", f: F.dna("ATGCCGTA") },
+    { t: "Hydrogenbindinger er svake hver for seg. Derfor kan trådene åpnes ved **kopiering**, uten at ryggraden går i stykker. Hver gamle tråd er oppskriften på en ny. Trykk på enzymene.", f: F.bilde("replikasjon", { utforsk: true }) },
+    { t: "Ytre faktorer påvirker formen. **Varme** skiller trådene (de «smelter»), og mye G–C gir høyere smeltetemperatur. **Salt** stabiliserer, for positive ioner demper frastøtingen mellom fosfatgruppene. Svært høy **pH** river protoner av basene, og trådene slipper.", f: F.tabell([["Faktor", "Trådene holder"], ["mer G–C", "bedre"], ["mer salt", "bedre"], ["høyere temperatur", "dårligere"], ["svært høy pH", "dårligere"]]) },
+    { t: "Strukturen ble funnet i **1953** av James Watson og Francis Crick. De bygde modeller av papp og metall, og brukte Erwin Chargaffs tall for basene og røntgenbilder fra Rosalind Franklin og Raymond Gosling. Franklin fikk lite av æren mens hun levde.", f: F.flyt(["Chargaff: like mye A og T", "Franklin og Gosling: røntgenbilder", "Watson og Crick: modell", "Wilkins, Watson og Crick: Nobelpris 1962"], { farger: ["bla", "gronn", "oransje", "lilla"] }) },
+    { t: "Husk: **sterke** bindinger i ryggraden holder på rekkefølgen, og **svake** hydrogenbindinger mellom basene gjør at trådene kan åpnes. A–T har to, G–C har tre." }
+  ],
+  B: R`nukleotid # sukker, fosfat og base, byggeklossen i DNA
+komplementære baser # baser som passer sammen, A med T og G med C
+ryggrad # sukker og fosfat som er koblet sammen i en lang kjede
+smeltetemperatur # temperaturen der halvparten av DNA-et har delt seg i enkelttråder
+PCR # metode for å kopiere en DNA-bit mange ganger med varme og enzym
+replikasjon # kopiering av DNA før cellen deler seg
+Chargaffs regel # det er like mye A som T, og like mye G som C`,
+  Q: R`1 # Hva holder de to trådene i DNA sammen? # hydrogenbindinger mellom basene # peptidbindinger mellom basene | esterbindinger mellom basene | metallbindinger i ryggraden # De er svake hver for seg, men svært mange. # Hva slags binding er lett å åpne og lukke? # b:dnakjemi
+1 # Hvilken base passer sammen med guanin? # cytosin # adenin | tymin | uracil # G og C danner tre hydrogenbindinger. # Hvilket par har tre bindinger?
+1 # Hvilken ladning har DNA ved pH 7? # negativ # positiv | null | den veksler langs kjeden # Hver fosfatgruppe har gitt fra seg et proton. # Hva slags gruppe er det i ryggraden?
+1 # Hvilket sukker er det i DNA? # deoksyribose # glukose | ribose | sukrose # Ribose finnes i RNA. # Hva står D-en i DNA for?
+2 # Hvor er de sterkeste bindingene i DNA? # i ryggraden av sukker og fosfat # mellom A og T | mellom G og C | mellom to DNA-molekyler # Det er ekte bindinger, så rekkefølgen er trygg selv om trådene skilles. # Hvilke bindinger tåler kokende vann?
+2 # Hvorfor er det like mye A som T i DNA? # De er alltid i par # De har like stor masse | De lages av samme enzym | De har like mange atomer # Hver A i den ene tråden har en T rett overfor. # Hvem står overfor hvem?
+2 # Hvor går DNA i en gelelektroforese? # mot den positive polen # mot den negative polen | det står stille | mot den kaldeste enden # DNA er negativt på grunn av fosfatgruppene. # Hvilken ladning har fosfatgruppene?
+2 # Hvilken metode ga bildene som avslørte at DNA er en spiral? # røntgendiffraksjon # massespektrometri | gasskromatografi | vanlig lysmikroskop # Røntgenstråler spres i et mønster som avhenger av hvordan atomene ligger. # Hva slags stråling har kort nok bølgelengde?
+3 # Hvorfor smelter DNA med mye G–C ved høyere temperatur? # Det er flere hydrogenbindinger og bedre stabling # G og C er tyngre enn A og T | G og C er bundet med ekte bindinger | G og C løser seg ikke i vann # Det må mer energi til for å skille trådene. # Hvor mange bindinger har hvert par?
+3 # Hvorfor gjør salt DNA mer stabilt? # Positive ioner demper frastøtingen # Salt lager nye baser | Salt gjør vannet kaldere | Salt fjerner fosfatgruppene # To negative ryggrader skyver hverandre fra seg. Na⁺ legger seg imellom. # Hva gjør like ladninger med hverandre?
+3 # Hvorfor er det viktig at bindingene mellom basene er svake? # Trådene må kunne åpnes og kopieres # DNA må kunne brytes ned til sukker | Basene må kunne bytte plass | Ryggraden må kunne bøyes # Enzymet helikase åpner spiralen uten å skade rekkefølgen. # Hva må skje før cellen deler seg? # b:replikasjon
+3 # Hvorfor er en base med to ringer alltid i par med en med én ring? # Da blir bredden den samme overalt # Da blir ladningen null | Da får alle par tre bindinger | Da blir ryggraden sterkere # A og G har to ringer, og C og T har én. Jevn bredde stemte med røntgenbildene. # Hva ville skjedd med to store baser? # b:dnakjemi
+4 # Prøver av DNA kokes ved PCR. Hvorfor må enzymet komme fra en bakterie i varme kilder? # Vanlige enzymer ville blitt denaturert # Vanlige enzymer finner ikke DNA | Bakterien lager mer DNA | Vanlige enzymer er for store # Taq-polymerase tåler rundt 95 °C, der trådene skilles. # Hva skjer med et vanlig protein ved 95 °C?
+4 # Hva var viktigst for at strukturen til DNA ble funnet? # at resultater fra flere fagfelt ble satt sammen # at én person gjorde alle forsøkene | at DNA ble sett direkte i mikroskop | at rekkefølgen av basene var kjent # Kjemiske målinger, røntgenbilder og modellbygging pekte mot samme svar. # Hvem bidro med hva?
+4 # Franklins røntgenbilde ble vist til Watson uten at hun visste det. Hvorfor diskuteres dette ennå? # Forskere skal få ære for dataene sine # Bildet var feil og måtte trekkes tilbake | Røntgenbilder var forbudt i 1953 | Watson og Crick brukte aldri bildet # Det handler om forskningsetikk: samarbeid krever åpenhet om hvem som har gjort hva. # Hva forventer du når andre bruker arbeidet ditt?
+4 # Linus Pauling foreslo i 1953 en modell med tre tråder og fosfat i midten. Hvorfor kunne den ikke stemme? # Negative fosfatgrupper frastøter hverandre # Det finnes bare to baser i DNA | Tre tråder ville hatt for liten masse | Fosfat finnes ikke i DNA # Ladningene ville skjøvet kjernen fra hverandre. Modeller må passe med det vi alt vet. # Hvilken ladning har fosfat?
+5 # Et virus har 25 % A, 33 % T, 24 % G og 18 % C. Hva kan du slutte? # Arvestoffet er en enkel tråd # Arvestoffet er dobbelttrådet | Arvestoffet er RNA | Målingen er av et protein # Chargaffs regel gjelder bare når alle basene har en partner. Slik er det i viruset φX174. # Er det like mye A og T?
+5 # Du skal feste en kort DNA-bit med mange A og T. Den faller av ved 55 °C. Hva kan du gjøre? # senke temperaturen eller øke saltet # øke temperaturen | øke pH til 12 | gjøre biten kortere # Begge deler gjør at trådene holder bedre sammen. # Hva stabiliserer spiralen?
+5 # DNA fra en mammut er i korte biter. Hva har mest sannsynlig skjedd? # ryggraden er sakte blitt hydrolysert # basene har fordampet i kulda | A og T er blitt til G og C | hydrogenbindingene er blitt for sterke # Vann bryter ryggraden svært langsomt. Kulde sinker det, og derfor er permafrost en god kilde. # Hvilken reaksjon bruker vann?`,
+  T: [{ sp: "Er bindingen sterk (kovalent) eller en hydrogenbinding?", sort: "Hva slags binding er det?", kurver: ["Kovalent binding", "Hydrogenbinding"], hva: ["kovalente bindinger", "hydrogenbindinger"], til: 4, enkel: true, hint: "Er bindingen inne i én tråd eller mellom to tråder?", ting: R`0 # mellom sukker og fosfat i DNA # Den er en del av ryggraden # 1
+0 # mellom sukker og base # Basen sitter fast på sukkeret # 1
+0 # mellom to aminosyrer i en kjede # Det er en peptidbinding # 1
+0 # mellom to glukoseenheter i stivelse # Det er en glykosidbinding # 1
+0 # mellom svovelatomene i to cystein # Det er en disulfidbinding # 1
+1 # mellom A og T # To hydrogenbindinger # 1
+1 # mellom G og C # Tre hydrogenbindinger # 1
+1 # mellom svingene i en α-heliks # N–H mot O=C # 1
+1 # mellom celluloseskjedene i et tre # OH-grupper på nabokjeder # 1` }],
+  K: R`2 # Hva skjer når DNA kopieres? # spiralen åpnes | hver tråd blir mal | nye baser settes på | to like DNA-molekyler er ferdige # Trådene må fra hverandre først.
+3 # Sett trinnene i én runde PCR i rekkefølge. # varm til 95 °C så trådene skilles | kjøl ned så primerne fester seg | varm til 72 °C så enzymet bygger nye tråder | start neste runde # Først må trådene fra hverandre.
+4 # Sett hendelsene i DNA-historien i rekkefølge. # Miescher finner et nytt stoff i cellekjernen (1869) | Avery viser at DNA er arvestoffet (1944) | Franklin og Gosling tar røntgenbilde 51 (1952) | Watson og Crick bygger modellen (1953) # Først må vi vite at stoffet finnes.`,
+  S: R`1 # A danner par med T # A danner par med G
+1 # G–C har tre hydrogenbindinger # G–C har to hydrogenbindinger
+2 # DNA er negativt ladet # DNA er positivt ladet
+3 # Salt gjør dobbeltspiralen mer stabil # Salt får trådene til å skilles
+4 # Rekkefølgen er hel selv om trådene smelter # Rekkefølgen blir ødelagt når trådene smelter
+5 # Chargaffs regel gjelder for dobbelttrådet DNA # Chargaffs regel gjelder også for enkelttrådet DNA`,
+  P: [["dnakjemi", "adenin tymin guanin cytosin to tre ryggrad"], ["replikasjon", "helikase polymerase gammel primer ligase spiral"]], vP: 1.6, vekt: 5,
+  E: [[1, 5, 3, dnaO], [3, 5, 1.2, tmO]]
+});
+
+/* ============================== METALLER ============================== */
+const FAR = 96500;
+FIG.alen = () => F.svg(372, 190, (() => { const b = (y, w, f, t, v, i) => F.tx(8, y - 8, t, { s: 14, a: "start" }) + A.inn(`<rect x="8" y="${y}" width="${w}" height="36" rx="7" fill="${fv(f)}" stroke="#2c2a45" stroke-width="1.6"/>`, .2 + i * .4) + F.tx(8 + w + 10, y + 24, v, { s: 17, a: "start" }); return b(34, 280, "oransje", "nytt aluminium av oksid", "100 %", 0) + b(120, 14, "gronn", "aluminium av skrap", "ca. 5 %", 1) + F.tx(8, 180, "energi per kilo", { s: 13, a: "start" }); })(), { alt: "Gjenvunnet aluminium trenger omtrent fem prosent av energien som nytt aluminium krever", maks: 480 });
+const metO = (n, r) => { const k = n < 3 ? r.av([0, 3]) : r.hel(0, 4);
+  if (k === 0) { const g = r.des(.4, 3, 1), t = r.hel(2, 40) * 10; return reg(`En malm inneholder ${tall(g, 1)} % kobber. Hvor mye kobber er det i ${t} tonn malm?`, t * g / 100, 2, "tonn", [[`${t}\\text{ tonn} \\cdot ${tall(g / 100, 4)} = ${gf(t * g / 100, 2)}\\text{ tonn}`]], { hel: true, hint: "Gjør om prosenten til desimaltall.", t: "Nesten hele malmen blir til avfall som må tas vare på:", kt: "gehalt" }); }
+  if (k === 1) { const I = r.hel(15, 45) * 10, h = r.av([1, 6, 12, 24]), t = h * 3600, x = I * 1000 * t / FAR / 3 * 26.98 / 1000; return reg(`En elektrolysecelle for aluminium går med ${I} kA i ${h === 1 ? "én time" : h + " timer"}. Hvor mye aluminium blir det?\n\n{lilla:${kjem("Al^3+ + 3 e^- -> Al")}}\n\n*F* = 96 500 C/mol og *M*(Al) = 26,98 g/mol`, x, 3, "kg", [[`Q = I \\cdot t = ${gf(I * 1000, 3)}\\text{ A} \\cdot ${gf(t, 3)}\\text{ s} = ${gf(I * 1000 * t, 4)}\\text{ C}`], [`n(e^-) = \\frac{${gf(I * 1000 * t, 4)}}{96\\,500} = ${gf(I * 1000 * t / FAR, 4)}\\text{ mol}`], [`n(\\text{Al}) = \\frac{${gf(I * 1000 * t / FAR, 4)}}{3} = ${gf(I * 1000 * t / FAR / 3, 4)}\\text{ mol}`], [`m = ${gf(I * 1000 * t / FAR / 3, 4)} \\cdot 26,98 = ${gf(x * 1000, 3)}\\text{ g} = ${gf(x, 3)}\\text{ kg}`]], { hel: true, tol: x * .006, hint: "Ladning, elektroner, aluminium, masse. Hvert atom trenger tre elektroner.", feil: [[x * 3, "Hvert aluminiumatom trenger tre elektroner."], [x * 1000, "Det er svaret i gram."]], fig: F.bilde("aluminium"), kt: "alq" }); }
+  if (k === 2) { const m = r.hel(2, 20) * 50, p = r.hel(11, 18) * 5, x = m * p / 100 * 2 * 55.85 / 159.69; return reg(`${m} kg jernmalm inneholder ${p} % ${kjem("Fe2O3")}. Hvor mye jern kan vi få?\n\n{lilla:${kjem("Fe2O3 + 3 CO -> 2 Fe + 3 CO2")}}\n\n*M*: ${kjem("Fe2O3")} 159,69 g/mol, Fe 55,85 g/mol`, x, 3, "kg", [[`m(${ktx("Fe2O3")}) = ${m} \\cdot ${tall(p / 100, 2)} = ${gf(m * p / 100, 4)}\\text{ kg}`], [`\\text{andel jern} = \\frac{2 \\cdot 55,85}{159,69} = 0,6995`], [`m(\\text{Fe}) = ${gf(m * p / 100, 4)} \\cdot 0,6995 = ${gf(x, 3)}\\text{ kg}`]], { hel: true, tol: x * .006, hint: "Finn først massen av rent jernoksid. Hvor stor del av den er jern?", feil: [[m * p / 100, "Det er massen av jernoksidet. Trekk ut jernet."], [x / 2, "Hver formelenhet har to jernatomer."]], fig: F.bilde("jern"), kt: "fem" }); }
+  if (k === 3) { const m = r.hel(2, 40) * 50, x = m * 15 * .95; return reg(`Å lage nytt aluminium av aluminiumoksid krever omtrent 15 kWh per kg. Gjenvinning krever bare 5 % av det. Hvor mye energi sparer vi på å gjenvinne ${tall(m, 0)} kg?`, x, 2, "kWh", [[`\\text{nytt: } ${tall(m, 0)} \\cdot 15 = ${tall(m * 15, 0)}\\text{ kWh}`], [`\\text{gjenvunnet: } ${tall(m * 15, 0)} \\cdot 0,05 = ${tall(m * .75, 1)}\\text{ kWh}`], [`${tall(m * 15, 0)} - ${tall(m * .75, 1)} = ${tall(x, 1)} \\approx ${gf(x, 2)}\\text{ kWh}`]], { hel: true, tol: x * .035, hint: "Sparer vi 5 % eller 95 %?", feil: [[m * .75, "Det er energien gjenvinningen bruker. Hvor mye sparer vi?"]], t: "Elektronene må tilføres på nytt i elektrolysen, men i gjenvinningen skal metallet bare smeltes.", kt: "alen" }); }
+  const m = r.des(1, 9, 1), x = m * 1e3 * 3 * 44.01 / (4 * 26.98) / 1e3; return reg(`Hvor mye ${kjem("CO2")} dannes ved anodene når det lages ${tall(m, 1)} tonn aluminium?\n\n{lilla:${kjem("2 Al2O3 + 3 C -> 4 Al + 3 CO2")}}\n\n*M*: Al 26,98 g/mol, ${kjem("CO2")} 44,01 g/mol`, x, 2, "tonn", [[`\\frac{m(${ktx("CO2")})}{m(\\text{Al})} = \\frac{3 \\cdot 44,01}{4 \\cdot 26,98} = 1,223`], [`m(${ktx("CO2")}) = ${tall(m, 1)}\\text{ tonn} \\cdot 1,223 = ${gf(x, 2)}\\text{ tonn}`]], { hel: true, tol: x * .03, hint: "Fire mol Al hører sammen med tre mol CO₂.", t: "I tillegg kommer utslipp fra strømmen, hvis den ikke er fornybar.", kt: "alco" }); };
+lag({
+  id: "kj2-metaller", navn: "Metaller fra malm til gjenbruk", ikon: "🏭", om: "Hvordan metaller lages, brukes om igjen, brytes ned og tas vare på.",
+  forklar: () => [
+    { t: "En brusboks av aluminium kan være ny brusboks igjen etter et par måneder. På 1850-tallet var aluminium dyrere enn gull. Metallet er det samme. Det som har endret seg, er **kjemien** vi bruker for å få det ut.", f: F.flyt(["malm i fjellet", "rent oksid", "metall", "ting vi bruker", "samle inn og smelte om"], { farger: ["oransje", "gul", "bla", "gronn", "lilla"] }) },
+    { t: "De fleste metaller finnes som **positive ioner** i oksider og sulfider. Å lage metall er altså å gi ionene elektroner tilbake: en **reduksjon**. Hvor vanskelig det er, ser du i spenningsrekka.", f: F.spenningsrekka({ bare: ["Na", "Al", "Zn", "Fe", "Cu", "Au"], tall: true }) },
+    { t: "**Jernoksid** er lett nok å redusere til at karbon kan gjøre jobben. I masovnen lager koks karbonmonoksid, som tar oksygenet fra malmen. Prosessen gir mye CO₂. Derfor prøves hydrogen i stedet. Trykk på delene.", f: F.bilde("jern", { utforsk: true }) },
+    { t: "**Aluminium** holder så godt på oksygenet at vi må bruke strøm. Oksidet løses i smeltet kryolitt, og Al³⁺ får elektroner ved katoden. Norge har mange aluminiumverk, fordi vannkraft har gitt god tilgang på strøm. Trykk på delene.", f: F.bilde("aluminium", { utforsk: true }) },
+    { t: "**Sink, nikkel og kobber** renses også med elektrolyse, blant annet i Odda og Kristiansand. Malmen har ofte mer jern og svovel enn metall. Restene inneholder tungmetaller og må **deponeres** trygt. I Odda har avfallet gått til haller inne i fjellet siden 1986.", f: F.tabell([["Metall", "Vanlig metode"], ["jern", "reduksjon med karbon"], ["aluminium", "elektrolyse av smelte"], ["sink, nikkel", "elektrolyse av løsning"], ["kobber", "smelting, så elektrolyse"], ["gull", "finnes rent, skilles ut"]]) },
+    { t: "**Gjenvinning** slår alt annet. Skrapet er allerede metall, så vi slipper reduksjonen. Å smelte om aluminium krever bare rundt **5 %** av energien. Utfordringen er legeringer og blandede materialer: de må sorteres godt for at kvaliteten skal holde.", f: FIG.alen() },
+    { t: "Metaller **brytes ned** ved korrosjon. Jern ruster til porøst oksid som flasser av. Aluminium og titan danner et tett oksidlag som beskytter. Maling, sink og offeranoder gir lengre levetid, og det er også grønn kjemi.", f: F.bilde("korrosjonsvern", { utforsk: true }) },
+    { t: "Husk: metall fra malm er **reduksjon**. Uedle metaller krever elektrolyse. Gjenvinning sparer energi, malm og avfall. Det grønneste metallet er det som varer lenge og brukes om igjen." }
+  ],
+  B: R`malm # bergart med så mye metall at det lønner seg å ta det ut
+reduksjon av malm # metallionene får elektroner og blir til metall
+masovn # ovn der jernmalm reduseres med karbonmonoksid
+slagg # smeltet avfall som flyter på metallet
+legering # blanding av et metall med andre grunnstoffer
+deponering # å lagre avfall trygt på et bestemt sted
+passivering # et tett oksidlag beskytter metallet mot videre korrosjon
+galvanisering # å dekke stål med sink for å hindre rust`,
+  Q: R`1 # Hva skjer med metallionene når vi lager metall av malm? # De får elektroner # De mister elektroner | De mister protoner | De får nøytroner # Det er en reduksjon. # Hva skal til for at et positivt ion blir nøytralt?
+1 # Hvilken metode brukes for å lage aluminium? # elektrolyse av smeltet oksid i kryolitt # reduksjon med koks i masovn | destillasjon av bauksitt | gjæring av aluminiumsalter # Karbon er ikke sterkt nok reduksjonsmiddel ved vanlige ovnstemperaturer. # Al er et svært uedelt metall. # b:aluminium
+1 # Hva reduserer jernoksidet i masovnen? # karbonmonoksid # oksygen | nitrogen | kalkstein # CO tar oksygenet og blir til CO₂. # Hvilken gass dannes av koks? # b:jern
+1 # Omtrent hvor mye av energien trengs når aluminium gjenvinnes? # 5 % # 50 % | 95 % | 150 % # Vi slipper å redusere ionene, og må bare smelte metallet. # Det er mye å spare.
+2 # Hvorfor brukes kryolitt i aluminiumproduksjonen? # Den løser oksidet, så badet kan være mindre varmt # Den er malmen som inneholder aluminium | Den binder CO₂ fra anodene | Den gir elektroner til aluminium # Aluminiumoksid smelter først ved over 2000 °C, men i kryolitt holder det med rundt 960 °C. # Hvorfor ikke bare smelte oksidet? # b:aluminium
+2 # Hvorfor må anodene i et aluminiumverk byttes? # Karbonet reagerer til CO₂ # De blir dekket av aluminium | De ruster | De løses i vannet # Oksygenet som dannes ved anoden, brenner karbonet. # Hva skjer med karbon og oksygen når det er varmt? # b:aluminium
+2 # Hva er slagget fra masovnen? # kalk og sand som er smeltet sammen # rust fra ovnen | jern med for mye karbon | koks som ikke har brent # Slagget flyter på jernet og brukes blant annet i sement. # Hva trengs kalken til? # b:jern
+2 # Hvorfor finnes gull som rent metall i naturen? # Det gir ikke lett fra seg elektroner # Det er for tungt til å reagere | Det finnes bare der det ikke er luft | Det er dekket av et tykt oksid # Gull er et edelt metall. # Hvor er gull i spenningsrekka?
+3 # Hvorfor er aluminium motstandsdyktig mot korrosjon selv om det er uedelt? # Et tett oksidlag beskytter det # Det reagerer ikke med oksygen | Det er et halvmetall | Det gir ikke fra seg elektroner # Laget er svært tynt og dannes igjen med en gang det får en ripe. # Hva dannes på overflaten?
+3 # Hvorfor lages ikke aluminium av en vandig løsning av aluminiumsalt? # Vann reduseres lettere enn Al³⁺ # Aluminium løser seg i vann | Vann leder ikke strøm | Al³⁺ fordamper # Ved katoden ville vi fått hydrogengass i stedet. # Hva konkurrerer om elektronene ved katoden?
+3 # Avfall fra sinkproduksjon legges i haller inne i fjellet. Hva er hovedgrunnen? # Tungmetaller må ikke komme ut i fjorden # Avfallet må holdes kaldt for ikke å brenne | Avfallet blir til sink etter noen år | Det er forbudt å frakte det # Kadmium, bly og sink er giftige for livet i fjorden. Fjellhaller stenger avfallet ute fra vann og vær. # Hva kan løses ut av regn og sjø?
+3 # Hvorfor må metallskrap sorteres før det smeltes? # Andre metaller endrer egenskapene til legeringen # Ulike metaller kan ikke smelte i samme ovn | Skrapet må ha samme farge | Rene metaller ruster ikke # Litt kobber i stål gjør det for eksempel sprøtt når det valses varmt. # Hva er en legering?
+4 # Stål lages med hydrogen i stedet for koks. Hva blir biproduktet? # vann # karbondioksid | karbonmonoksid | metan # ~Fe2O3 + 3 H2 -> 2 Fe + 3 H2O~. Hvor grønt det er, avhenger av hvordan hydrogenet er laget. # Hva får vi når hydrogen tar oksygenet?
+4 # Et land har mye kullkraft. Hva er best for klimaet når det trenger aluminium? # gjenvinne skrap # lage nytt med egen strøm | bruke mer kryolitt | bytte anodene oftere # Elektrolysen krever svært mye strøm. Skrap trenger bare rundt en tjuedel av energien. # Hvilken vei bruker minst strøm?
+4 # Malm med stadig lavere innhold av kobber tas i bruk. Hva blir følgen? # mer avfall og energi per kilo kobber # renere kobber uten elektrolyse | mindre bruk av vann | høyere ladning på kobberionene # Er det 0,5 % kobber, må 200 kg malm knuses for ett kilo. # Regn ut hvor mye stein som må til.
+4 # Hva er en ulempe ved å legge gruveavfall på bunnen av en fjord? # Partikler og metaller kan skade livet på bunnen # Avfallet flyter opp igjen med en gang | Vannet i fjorden blir til is | Avfallet reagerer til nytt metall # Fordelen er at lite oksygen gir mindre syredannelse enn på land. Derfor er fagfolk uenige om hva som er best. # Hva skjer med det som lever der?
+5 # Sulfidmalm fra en gammel gruve ligger i dagen. Bekken nedenfor blir sur og rødbrun. Hva har skjedd? # Sulfid er oksidert til svovelsyre og jern(III) # Karbondioksid har løst seg i bekken | Jern har redusert vannet til hydrogen | Kalkstein har løst seg opp # Oksygen og vann oksiderer pyritt, ~FeS2~. Jern(III) feller ut som rust. # Hva gjør oksygen med sulfid?
+5 # To brusbokser veier 13 g og 25 g. Den lette er av aluminium og den andre av stål. Hvilken faktor bør IKKE være med når miljøavtrykket sammenlignes? # fargen på etiketten # massen til boksen | andelen som gjenvinnes | energien per kilo metall # Vi må sammenligne hele livsløpet, men fargen betyr nesten ingenting. # Hva påvirker energi og avfall?
+5 # Et skip av stål har sinkblokker på skroget. Etter ett år er blokkene halvert. Hva bør rederiet gjøre? # bytte dem før de er borte # fjerne dem, for de virker ikke | male over sinken | bytte til kobberblokker # At sinken forsvinner, viser at den virker. Kobber ville fått stålet til å ruste raskere. # Hva er jobben til en offeranode? # b:korrosjonsvern`,
+  T: [{ sp: "Hvordan får vi tak i metallet?", kurver: ["Elektrolyse av smelte", "Reduksjon med karbon", "Finnes som rent metall"], hva: ["elektrolyse av smelte", "reduksjon med karbon", "funn som rent metall"], fra: 1, til: 4, enkel: true, hint: "Jo mer uedelt, jo vanskeligere er det å gi ionene elektroner.", ting: R`0 # aluminium # Det holder for godt på oksygenet # 1
+0 # natrium # Svært uedelt. Vann ville reagert # 1
+0 # kalsium # Svært uedelt # 1
+0 # litium # Svært uedelt # 1
+1 # jern # CO reduserer oksidet # 1
+1 # tinn # Karbon er sterkt nok # 1
+1 # bly # Karbon er sterkt nok # 1
+2 # gull # Edelt metall # 1
+2 # platina # Edelt metall # 1` }, { sp: "Hva gjør tiltaket mest med?", sort: "Hvilken del av livsløpet gjelder tiltaket?", kurver: ["Produksjon", "Levetid", "Gjenvinning"], hva: ["produksjon", "levetid", "gjenvinning"], fra: 3, enkel: true, hint: "Når i livet til metallet skjer det?", ting: R`0 # hydrogen i stedet for koks # Reduksjonen av malmen gir mindre CO₂ # 1
+0 # anoder som ikke lager CO₂ # Det gjelder elektrolysen # 1
+0 # bruke overskuddsvarme til fjernvarme # Varmen kommer fra smelteverket # 1
+1 # galvanisere spiker # Sinken hindrer rust # 1
+1 # male stålbroen # Vann og luft holdes borte # 1
+1 # offeranoder på en oljeplattform # Sinken eller aluminiumet ofres for stålet # 1
+2 # pant på bokser # Boksene kommer tilbake til smelting # 1
+2 # sortere skrap med røntgen # Legeringene kan smeltes hver for seg # 1
+2 # bygge telefoner som er lette å ta fra hverandre # Metallene kan plukkes ut # 1` }],
+  K: R`1 # Sett livsløpet til en aluminiumsboks i rekkefølge. # bauksitt hentes ut | rent aluminiumoksid lages | elektrolyse gir metall | boksen formes og brukes | boksen pantes og smeltes om # Begynn i bakken.
+3 # Hva skjer i masovnen, fra koks til jern? # koks brenner til CO₂ | CO₂ reagerer med koks til CO | CO tar oksygen fra malmen | flytende jern samles i bunnen # Hvor kommer CO fra?`,
+  S: R`1 # Å lage metall av malm er en reduksjon # Å lage metall av malm er en oksidasjon
+1 # Gjenvinning av aluminium sparer mye energi # Gjenvinning av aluminium krever mest energi
+2 # Aluminium lages med elektrolyse # Aluminium lages i masovn med koks
+3 # Et tett oksidlag kan beskytte metallet # Alle oksidlag flasser av som rust
+4 # Lavt metallinnhold i malmen gir mer avfall # Lavt metallinnhold i malmen gir mindre avfall
+5 # Sulfidavfall kan gi surt vann # Sulfidavfall gir alltid basisk vann`,
+  P: [["aluminium", "anode oksid elektrolytt gass al katode"], ["jern", "fylling gass reduksjon co luft slagg raajern"]], vP: 1.8, vekt: 5,
+  E: [[1, 5, 3, metO]]
+});
+
+/* ============================== PLAST ============================== */
+const PLA = rader(R`eten # polyeten (PE) # 28.05 # poser og flasker
+propen # polypropen (PP) # 42.08 # matbokser og tau
+kloreten # polyvinylklorid (PVC) # 62.50 # rør og golvbelegg
+fenyleten # polystyren (PS) # 104.15 # isopor
+tetrafluoreten # polytetrafluoreten (PTFE) # 100.02 # slippbelegg i panner
+metylmetakrylat # polymetylmetakrylat (PMMA) # 100.12 # pleksiglass`).map(([m, p, M, b]) => ({ m, p, M: +M, b }));
+const polfO = (n, r) => { const x = r.av(n < 2 ? PLA.slice(0, 4) : PLA), andre = PLA.filter(y => y !== x), mono = r.sjanse(.55); if (n < 3 || r.sjanse(.5)) return mono ? { type: "valg", sp: "Hvilken monomer er polymeren laget av?", fig: F.polymer(x.m, { skjul: "monomer", navn: false }), svar: x.m, feil: r.trekk(andre, 3).map(y => y.m), hint: "Sett dobbeltbindingen tilbake mellom de to karbonatomene i enheten.", losning: { t: `Når dobbeltbindingen settes tilbake, får vi **${x.m}**. Polymeren heter ${x.p} og brukes til ${x.b}.`, f: F.polymer(x.m) } } : { type: "valg", sp: `Hvilken plast får vi når ${x.m} polymeriserer?`, fig: F.polymer(x.m, { skjul: "polymer", navn: false }), svar: x.p, feil: r.trekk(andre, 3).map(y => y.p), hint: "Navnet på polymeren kommer ofte fra monomeren.", losning: { t: `**${stor(x.p)}**, som brukes til ${x.b}.`, f: F.polymer(x.m) } };
+  const N = r.hel(12, 98) * 100, M = N * x.M; return r.sjanse(.5) ? reg(`En kjede av ${x.p} har ${tall(N, 0)} enheter i snitt. Monomeren, ${x.m}, har *M* = ${tall(x.M, 2)} g/mol. Hva er den molare massen til kjeden?`, M, 3, "g/mol", [[`M = ${tall(N, 0)} \\cdot ${tall(x.M, 2)}\\text{ g/mol} = ${gf(M, 3)}\\text{ g/mol}`]], { hel: true, tol: M * .006, hint: "Ingen atomer spaltes av i en addisjonspolymerisasjon.", kt: "polm" }) : (() => { const Mr = rs(M, 3); return reg(`En kjede av ${x.p} har den molare massen ${gs(Mr, 3)} g/mol. Monomeren, ${x.m}, har *M* = ${tall(x.M, 2)} g/mol. Hvor mange monomerer er det i kjeden?`, Mr / x.M, 3, "monomerer", [[`n = \\frac{${gf(Mr, 3)}}{${tall(x.M, 2)}} = ${gf(Mr / x.M, 3)}`]], { hel: true, tol: Mr / x.M * .006, hint: "Del massen til kjeden på massen til én enhet.", kt: "poln" }); })(); };
+const TETT = rader(R`polyeten # 0.95
+polypropen # 0.90
+polystyren # 1.05
+PET # 1.38
+PVC # 1.38
+nylon # 1.14`).map(([p, d]) => [p, +d]);
+const VSK = [["vann", 1], ["mettet saltvann", 1.2], ["en blanding av etanol og vann", .92]];
+const tettO = (n, r) => { const [v, d] = r.av(n < 3 ? VSK.slice(0, 1) : VSK); let a, b; do { [a, b] = r.trekk(TETT, 2); } while ((a[1] < d) === (b[1] < d) || Math.abs(a[1] - d) < .015 || Math.abs(b[1] - d) < .015); const f = a[1] < d ? a : b, s = f === a ? b : a; return { type: "valg", sp: `Knust plast skilles i ${v} (${tall(d, 2)} g/cm³). Hva skjer med ${a[0]} (${tall(a[1], 2)} g/cm³) og ${b[0]} (${tall(b[1], 2)} g/cm³)?`, svar: `${f[0]} flyter, og ${s[0]} synker`, feil: [`${s[0]} flyter, og ${f[0]} synker`, "begge flyter", "begge synker"], hint: "Det som har lavere tetthet enn væsken, flyter.", losning: `${stor(f[0])} har lavere tetthet enn ${v} og **flyter**. ${stor(s[0])} har høyere og **synker**. Slik kan de skilles før smelting.` }; };
+const loopO = (n, r) => { const p = r.av([93, 80, 70, 60, 50, 35]), k = r.hel(2, n < 4 ? 3 : 5), x = (p / 100) ** k * 100; return reg(`Tenk deg at ${p} % av plasten blir samlet inn og til ny plast i hver runde. Hvor mye av de opprinnelige 100 kg er fortsatt i bruk etter ${["", "", "to", "tre", "fire", "fem"][k]} runder?`, x, 2, "kg", [[`100\\text{ kg} \\cdot ${tall(p / 100, 2)}^${k} = ${gf(x, 2)}\\text{ kg}`]], { hel: true, tol: Math.max(.6, x * .012), hint: "Hver runde beholder bare en del av det som var igjen.", feil: [[100 - k * (100 - p), "Tapet regnes av det som er igjen, ikke av de 100 kiloene."], [p, "Det er etter bare én runde."]], t: "Selv et lite tap blir stort etter mange runder. Derfor betyr innsamling så mye.", kt: "loop" }); };
+FIG.bio = () => F.tabell([["", "Nedbrytbar", "Ikke nedbrytbar"], ["Av planter", "PLA, PHA", "bio-PE"], ["Av olje", "PBAT", "PE, PP, PET"]]);
+FIG.kjeder = () => F.svg(372, 176, (() => { const l = (x, y, f) => `<path d="M${x} ${y}c16-14 26 12 42 0s26-12 42 0s26 12 42 0" fill="none" stroke="${fv(f)}" stroke-width="5" stroke-linecap="round"/>`, k = (x, y) => `<path d="M${x} ${y}V${y + 24}" stroke="${fv("rod")}" stroke-width="5" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="5" fill="${fv("rod")}"/><circle cx="${x}" cy="${y + 24}" r="5" fill="${fv("rod")}"/>`; return [30, 62, 94].map(y => l(22, y, "bla")).join("") + [30, 60, 90, 120].map(y => l(222, y, "oransje")).join("") + [[244, 33], [290, 31], [328, 33], [264, 62], [312, 62], [244, 93], [290, 91], [336, 93]].map(([x, y]) => k(x, y)).join("") + F.tx(86, 152, "termoplast", { s: 15 }) + F.tx(86, 170, "kjedene kan gli", { s: 13 }) + F.tx(286, 152, "herdeplast", { s: 15 }) + F.tx(286, 170, "låst med bindinger", { s: 13 }); })(), { alt: "I termoplast ligger kjedene løst ved siden av hverandre. I herdeplast er de bundet sammen på tvers", maks: 480 });
+lag({
+  id: "kj2-plast", navn: "Plast og grønn kjemi", ikon: "♻️", om: "Hvordan plast lages, gjenvinnes og brytes ned, og hva grønn kjemi går ut på.",
+  forklar: () => [
+    { t: "En plastpose veier noen få gram, tåler ti kilo og holder på vann. Den kan også ligge i naturen i mange tiår. De gode og de dårlige egenskapene har samme årsak: svært **lange kjeder** med sterke bindinger.", f: F.bilde("plast") },
+    { t: "I en **addisjonspolymer** åpner dobbeltbindingen i monomeren seg og binder seg til naboen. Ingen atomer blir til overs. PE, PP, PVC og PS lages slik. Trykk på delene.", f: F.bilde("polymeraddisjon", { utforsk: true }) },
+    { t: "I en **kondensasjonspolymer** har monomerene to reaktive grupper hver. For hver binding spaltes det av et lite molekyl, oftest vann. PET er en **polyester**, og nylon er et **polyamid**. Slike bindinger kan hydrolyseres, og da får vi monomerene tilbake.", f: F.bilde("kondensasjonspolymer", { utforsk: true }) },
+    { t: "I **termoplast** ligger kjedene løst ved siden av hverandre. Den kan smeltes og formes på nytt. I **herdeplast** er kjedene bundet sammen på tvers, så den forkulles i stedet for å smelte. Det avgjør hva som kan gjenvinnes.", f: FIG.kjeder() },
+    { t: "**Mekanisk gjenvinning** er å sortere, vaske og smelte. Kjedene blir litt kortere hver gang. **Kjemisk gjenvinning** deler plasten til monomerer og gir like god kvalitet som ny, men krever mer energi. Trykk på trinnene.", f: F.bilde("plastgjenvinning", { utforsk: true }) },
+    { t: "Pant virker: i 2025 ble rundt 93 % av pantbare flasker og bokser levert i Norge. For annen plastemballasje er det vanskeligere. Der ble bare rundt 35 % til ny plast, mens kravet var 47 %. Resten ble for det meste brent, og det gir varme og CO₂.", f: F.tabell([["Norge, 2025", "Andel"], ["pantede flasker og bokser", "93 %"], ["annen plastemballasje til ny plast", "35 %"]]) },
+    { t: "**Bioplast** er et ord med to betydninger. **Biobasert** sier hva den er laget *av*. **Nedbrytbar** sier hva som skjer *etterpå*. Mye nedbrytbar plast trenger dessuten varmen i et industrielt komposteringsanlegg og blir liggende i sjøen.", f: FIG.bio() },
+    { t: "**Grønn kjemi** er tolv prinsipper for å løse problemet før det oppstår: mindre avfall, bedre atomøkonomi, tryggere stoffer, mindre energi, fornybare råvarer, og stoffer som brytes ned. Trykk på rutene.", f: F.bilde("gronnkjemi", { utforsk: true }) },
+    { t: "Husk: **addisjon** gir PE og PVC, **kondensasjon** gir PET og nylon. Termoplast kan smeltes om. Biobasert er ikke det samme som nedbrytbar. Det beste er å bruke mindre, så om igjen, så gjenvinne." }
+  ],
+  B: R`monomer # det lille molekylet en polymer er bygget av
+addisjonspolymer # polymer der alle atomene i monomerene blir med
+kondensasjonspolymer # polymer der det spaltes av et lite molekyl for hver binding
+termoplast # plast som kan smeltes og formes på nytt
+herdeplast # plast med kryssbindinger, som ikke kan smeltes om
+mekanisk gjenvinning # plasten vaskes, smeltes og formes på nytt
+kjemisk gjenvinning # polymeren deles til mindre molekyler som kan brukes på nytt
+biobasert # laget av fornybare råvarer, for eksempel planter
+mikroplast # plastbiter som er mindre enn fem millimeter`,
+  Q: R`1 # Hva må en monomer ha for å gi en addisjonspolymer? # en dobbeltbinding # en ionebinding | en syregruppe | et metallatom # Dobbeltbindingen åpner seg og binder seg til neste monomer. # Hva er spesielt med eten? # b:polymeraddisjon
+1 # Hva spaltes av når nylon lages av en disyre og et diamin? # vann # oksygen | hydrogengass | karbondioksid # Derfor kalles det en kondensasjon. # Hva pleier å gå av i en kondensasjon? # b:kondensasjonspolymer
+1 # Hvilken plast er drikkeflasker med pant vanligvis laget av? # PET # PVC | PS | nylon # PET er sterk, klar og lett å gjenvinne. # Se etter kode 1 på flasken.
+1 # Hva betyr det at en plast er en termoplast? # Den kan smeltes og formes på nytt # Den tåler svært høy varme | Den holder godt på varmen | Den er laget av varmt vann # Kjedene er ikke bundet sammen, så de kan gli når de varmes. # Hva skjer når den varmes? # kjeder
+2 # Hvorfor kan ikke herdeplast smeltes om? # Kjedene er bundet sammen på tvers # Kjedene er for korte til å smelte | Den inneholder ikke karbon | Den er en ionisk forbindelse # Når den varmes nok til at bindingene ryker, blir den ødelagt. # Hva holder kjedene fast? # kjeder
+2 # Hvilken bindingstype er det mellom enhetene i PET? # esterbinding # amidbinding | peroksidbinding | ionebinding # PET er en polyester, laget av en disyre og en diol. # Hva får vi av en syre og en alkohol?
+2 # Hvorfor blir gjenvunnet plast ofte litt svakere? # Kjedene blir kortere for hver runde # Kjedene får flere dobbeltbindinger | Fargen gjør den sprø | Vannet i vasken løser den opp # Varme og oksygen bryter noen av kjedene når plasten smeltes. # Hva gjør varmen med kjedene? # b:plastgjenvinning
+2 # Hva er hovedideen i grønn kjemi? # å hindre at avfall og farlige stoffer oppstår # å bruke bare grønne fargestoffer | å slutte med all kjemisk industri | å rydde opp etter utslipp # Det er bedre og billigere enn å rydde opp etterpå. # Før eller etter? # b:gronnkjemi
+3 # Hva er forskjellen på biobasert og nedbrytbar plast? # Det ene gjelder råvaren, det andre hva som skjer etterpå # Biobasert plast er alltid nedbrytbar i sjøen | Nedbrytbar plast er alltid laget av planter | Det er to navn på samme egenskap # Bio-PE av sukkerrør brytes like langsomt ned som PE av olje. # Laget av eller blir til? # bio
+3 # Hvorfor må plasttyper sorteres før de smeltes? # Ulike typer blander seg dårlig # De reagerer eksplosivt med hverandre | Blandet plast kan ikke bli flytende | Fargene blir borte ellers # Litt PVC i PET ødelegger kvaliteten. De smelter også ved ulik temperatur. # Hva skjer med olje og vann? # b:plastgjenvinning
+3 # Hvorfor kan PET deles til monomerer med vann og varme, mens PE ikke kan det? # Esterbindingene kan hydrolyseres # PE har sterkere hydrogenbindinger | PET har mye kortere kjeder | PE inneholder ikke hydrogen # I PE er det bare C–C i kjeden, og de angripes ikke av vann. # Hvilken binding reagerer med vann?
+3 # Hvorfor er HDPE stivere enn LDPE, når begge er polyeten? # Kjedene er lite forgrenet og pakker seg tett # Kjedene inneholder klor | Kjedene er bundet sammen med esterbindinger | Kjedene er mye kortere # Tettere pakking gir sterkere van der Waals-krefter og høyere tetthet. # H står for høy tetthet.
+4 # Et firma kaller en pose «100 % bioplast». Hva bør du spørre om først? # hva den er laget av, og hvordan den brytes ned # om den er grønn eller gjennomsiktig | hvor mye posen koster i butikken | om den inneholder karbon # Ordet kan bety begge deler. Spør også hvilke forhold som kreves for at den skal brytes ned. # Hvilke to betydninger har ordet?
+4 # Hva er et argument MOT å erstatte all plastemballasje med glass? # Glass er tungt og gir mer utslipp i transport # Glass kan ikke gjenvinnes | Glass slipper ut mikroplast | Glass lages av råolje # Plast holder også maten fersk, så mindre kastes. Et argument *for* er at glass ikke gir mikroplast og kan brukes mange ganger. # Tenk på hele livsløpet.
+4 # To synteser gir samme stoff. A bruker vann som løsemiddel ved 25 °C med katalysator. B bruker et klorert løsemiddel ved 110 °C. Hvilke prinsipper følger A? # tryggere løsemiddel, mindre energi og katalyse # fornybar råvare, nedbrytbart produkt og få trinn | atomøkonomi, måling underveis og få trinn | bare prinsippet om mindre avfall # Vi vet ingenting om råvaren eller atomøkonomien ut fra dette. # Se bare på det som er oppgitt. # b:gronnkjemi
+4 # Hvorfor er mikroplast vanskelig å fjerne fra havet? # Bitene er små og spredt over store områder # Bitene løser seg opp til ioner | Bitene er tyngre enn metall | Bitene fordamper når de samles # Derfor er det viktigst å hindre at plasten havner der. # Hvordan ville du fanget dem?
+5 # En ny plast er nedbrytbar, men blandes den med PET, ødelegges gjenvinningen. Hva er den beste løsningen? # merke og samle den for seg # slutte å gjenvinne PET | blande den bare litt etter litt | brenne all PET # Nye materialer må passe inn i systemet for innsamling. Det er en del av å tenke hele livsløpet. # Hvordan unngår vi blandingen?
+5 # Forskere har laget et enzym som bryter ned PET. Hva må undersøkes før det brukes i stor skala? # om det virker raskt nok og med lite energi # om det kan gjøre PET til PVC | om enzymet er grønt av farge | om PET kan bli til metall # Tid, temperatur, kostnad og hva som skjer med monomerene, avgjør om det er bedre enn dagens metoder. # Hva gjør en metode god?
+5 # En kjede av polyeten har 2000 monomerer. Etter fem runder med gjenvinning er snittet 1400. Hva er den vanligste måten å bedre kvaliteten på? # blande inn noe ny plast # tilsette mer vaskemiddel | fryse plasten før den smeltes | tilsette litt PVC # Nye, lange kjeder gir styrke. Derfor er mye plast delvis gjenvunnet. # Hva mangler den gamle plasten?`,
+  T: [{ sp: "Er polymeren laget ved addisjon eller kondensasjon?", kurver: ["Addisjon", "Kondensasjon"], hva: ["addisjonspolymerer", "kondensasjonspolymerer"], til: 4, enkel: true, hint: "Har kjeden bare C–C, eller er det ester- eller amidbindinger i den?", ting: R`0 # polyeten (PE) # Monomeren eten har dobbeltbinding # 1
+0 # polypropen (PP) # Monomeren propen har dobbeltbinding # 1
+0 # polyvinylklorid (PVC) # Monomeren kloreten har dobbeltbinding # 1
+0 # polystyren (PS) # Monomeren fenyleten har dobbeltbinding # 1
+0 # teflon (PTFE) # Monomeren tetrafluoreten har dobbeltbinding # 1
+1 # nylon # Amidbindinger, vann spaltes av # 1
+1 # PET # Esterbindinger, vann spaltes av # 1
+1 # protein # Peptidbindinger, vann spaltes av # 1
+1 # stivelse # Glykosidbindinger, vann spaltes av # 1
+1 # polymelkesyre (PLA) # Esterbindinger, vann spaltes av # 1` }, { sp: "Hvilket prinsipp i grønn kjemi følger tiltaket?", kurver: ["Mindre energi", "Tryggere stoffer", "Fornybar råvare"], hva: ["mindre energi", "tryggere stoffer", "fornybar råvare"], fra: 2, enkel: true, hint: "Hva er det som blir bedre: energien, giftigheten eller råvaren?", ting: R`0 # en katalysator gjør at reaksjonen går ved 30 °C i stedet for 200 °C # Mindre oppvarming # 1
+0 # varmen fra én reaksjon varmer opp neste # Energien brukes to ganger # 1
+0 # enzymer brukes ved romtemperatur # Ingen oppvarming # 1
+1 # et klorert løsemiddel byttes med vann # Vann er ikke giftig # 1
+1 # maling uten løsemidler tas i bruk # Mindre damp å puste inn # 1
+1 # et mykgjøringsmiddel byttes med et mindre giftig # Produktet blir tryggere # 1
+2 # plast lages av sukkerrør # Planten vokser opp igjen # 1
+2 # etanol lages av halm # Halm er et avfall fra korn # 1
+2 # lim lages av tre # Trær vokser opp igjen # 1` }],
+  K: R`1 # Sett trinnene i mekanisk gjenvinning i rekkefølge. # samle inn | sortere | kverne | vaske | smelte og lage nye korn # Plasten må være ren før den smeltes.
+3 # Ranger tiltakene fra det som er best for miljøet, til det som er dårligst. # bruke mindre plast | bruke tingen om igjen | gjenvinne til ny plast | brenne og bruke varmen | legge på deponi # Det beste avfallet er det som aldri blir til.`,
+  S: R`1 # Termoplast kan smeltes om # Herdeplast kan smeltes om
+1 # Addisjonspolymerer lages av monomerer med dobbeltbinding # Addisjonspolymerer lages alltid av aminosyrer
+2 # PET er en polyester # PET er et polyamid
+3 # Biobasert plast er ikke alltid nedbrytbar # Biobasert plast er alltid nedbrytbar
+4 # Kjemisk gjenvinning kan gi like god plast som ny # Mekanisk gjenvinning gir alltid bedre plast enn ny
+5 # Ester- og amidbindinger kan hydrolyseres # C–C-kjeden i polyeten hydrolyseres lett av vann`,
+  P: [["polymeraddisjon", "monomer dobbel kjede enhet"], ["kondensasjonspolymer", "disyre diamin vann amid kjede"], ["plastgjenvinning", "samle sorter kvern vask smelt nytt kjemisk"], ["gronnkjemi", "avfall atom syntese produkt losemiddel energi raavare trinn kat nedbrytes maling sikkerhet"]], vP: 2, vekt: 5,
+  E: [[1, 5, 2.4, polfO], [1, 4, 1.3, tettO], [3, 5, 1.4, loopO]]
+});
+
+/* ============================== EGEN UNDERSØKELSE ============================== */
+// problemstilling # uavhengig # avhengig # kontrollert|kontrollert
+const UND = rader(R`Hvordan påvirker lagringstemperaturen mengden vitamin C i appelsinjuice? # temperaturen # mengden vitamin C # lagringstiden | juicemerket
+Hvordan påvirker pH hvor fort amylase bryter ned stivelse? # pH # tiden til jodfargen er borte # temperaturen | mengden enzym
+Hvordan påvirker koketiden mengden vitamin C i brokkoli? # koketiden # mengden vitamin C # massen til brokkolien | vannmengden
+Hvordan påvirker saltinnholdet i vannet hvor mye en spiker ruster? # saltinnholdet # masseøkningen til spikeren # tiden i vannet | typen spiker
+Hvordan påvirker temperaturen løseligheten av kaliumnitrat? # temperaturen # løst masse per 100 g vann # mengden vann | renheten til saltet
+Hvordan påvirker overskudd av alkohol utbyttet av en ester? # mengden alkohol # utbyttet av ester # koketiden | mengden katalysator
+Hvordan påvirker strømstyrken hvor mye kobber som avsettes i en elektrolyse? # strømstyrken # massen av kobber # tiden | konsentrasjonen av løsningen
+Hvordan påvirker løsemiddelet hvor langt et fargestoff går på en tynnsjiktplate? # løsemiddelet # $R_f$ # typen plate | størrelsen på flekken
+Hvordan påvirker trekketiden mengden koffein i kaffe? # trekketiden # mengden koffein # vanntemperaturen | mengden kaffe
+Hvordan påvirker kornstørrelsen hvor fort kalk reagerer med eddik? # kornstørrelsen # gassvolumet per minutt # massen av kalk | konsentrasjonen av eddik`).map(([p, u, a, k]) => ({ p, u, a, k: D(k) }));
+const varO = (n, r) => { const x = r.av(UND), k = r.hel(0, 2), sv = k === 0 ? x.u : k === 1 ? x.a : r.av(x.k), hv = ["den uavhengige variabelen", "den avhengige variabelen", "en variabel som må holdes lik"][k]; return { type: "valg", sp: `{lilla:${x.p}}\n\nHva er **${hv}** her?`, svar: sv, feil: k === 0 ? [x.a, ...x.k] : k === 1 ? [x.u, ...x.k] : [x.u, x.a, "resultatet av forsøket"], hint: "Uavhengig er det du endrer. Avhengig er det du måler. Resten må være likt.", losning: `Vi **endrer** ${x.u}, **måler** ${x.a} og holder blant annet ${x.k.join(" og ")} likt.` }; };
+const METV = rader(R`Hvor mye eddiksyre er det i ulike eddiktyper? # titrering med base # Syren reagerer med basen i kjent forhold.
+Hvilke fargestoffer er det i en blå drops? # tynnsjiktskromatografi # Stoffene skilles på platen og sammenlignes med kjente.
+Hvor mye koffein er det i energidrikk? # HPLC med standardkurve # Arealet under toppen gir konsentrasjonen.
+Hvor mye kobber er det i en blå løsning? # fotometri med standardkurve # Fargestyrken øker med konsentrasjonen.
+Hvilken metallkombinasjon gir høyest spenning? # måling med voltmeter i galvaniske celler # Cellespenningen måles direkte.
+Ble det en ester av syren og alkoholen? # IR-spektroskopi # O–H-båndet blir borte, og esterbåndene kommer.
+Hvor mye energi frigjøres når et salt løses? # måling av temperaturen i et kalorimeter # Temperaturendringen gir varmen.
+Hvor surt er regnvannet i nabolaget? # måling med pH-meter # Det gir pH direkte.
+Hvor rent er det faste stoffet vi har laget? # måling av smeltepunkt # Et smalt intervall på riktig sted tyder på rent stoff.`);
+const metvO = (n, r) => { const [p, m, f] = r.av(METV), andre = r.trekk(METV.filter(x => x[1] !== m && !(/fotometri|HPLC/.test(x[1]) && /fotometri|HPLC/.test(m)) && !(/titrering|pH/.test(x[1]) && /titrering|pH/.test(m))), 3).map(x => x[1]); return { type: "valg", sp: `Hvilken metode passer best til problemstillingen?\n\n{lilla:${p}}`, svar: m, feil: andre, hint: "Skal vi finne hva det er, hvor mye det er, eller måle en egenskap?", losning: `**${stor(m)}**. ${f}` }; };
+const avvO = (n, r) => { const [tekst, e, lo, hi, d] = r.av([["Kartongen sier at juicen har # mg vitamin C per 100 mL.", "mg", 20, 50, 0], ["Etiketten sier at eddiken har # g eddiksyre per 100 mL.", "g", 4, 8, 1], ["Boksen sier at energidrikken har # mg koffein per 100 mL.", "mg", 25, 38, 0], ["Saltvannet på flasken skal ha # g natriumklorid per liter.", "g", 8, 9.9, 1]]), pak = d ? r.des(lo, hi, 1) : r.hel(lo, hi), av = r.av([-1, 1]) * r.des(3, 18, 1), mal = rs(pak * (1 + av / 100), 3), x = (mal - pak) / pak * 100, P = tall(pak, d); return reg(`${tekst.replace("#", d && !(pak % 1) ? P + ",0" : P)} Gruppen måler ${gd(mal, 3)} ${e}. Hvor mange prosent avviker målingen? Svar uten fortegn.`, Math.abs(x), 2, "%", [[`\\frac{|${gd(mal, 3)} - ${P}|}{${P}} \\cdot 100\\,\\% = ${gf(Math.abs(x), 2)}\\,\\%`]], { hel: true, tol: Math.max(.12, Math.abs(x) * .03), hint: "Finn forskjellen, og del på verdien vi sammenligner med.", t: "Så må gruppen spørre: er avviket større enn usikkerheten i målingen?", kt: "avv" }); };
+// Fire punkter på en linje og ett som skiller seg ut
+const utO = (n, r) => { const a = r.hel(2, 6), b = r.hel(1, 5), i = r.hel(1, 4), x = [1, 2, 3, 4, 5, 6, 7], y = x.map((q, j) => a * q + b + (j === i ? r.av([-1, 1]) * a * 1.7 : r.av([-.1, 0, .1]) * a)).map(q => Math.round(q * 10) / 10), topp = Math.ceil((a * 8 + b) / 10) * 10, fig = F.graf({ x: [0, 8], y: [0, topp], steg: 1, stegY: topp > 30 ? 10 : 5, h: 220, tallvis: true, xnavn: "tid (min)", ynavn: "mL gass", punkt: x.map((q, j) => ({ x: q, y: y[j] })) }); return { type: "valg", sp: "Gassvolumet er målt hvert minutt. Hvilken måling bør kontrolleres på nytt?", fig, svar: `målingen etter ${x[i]} min`, feil: r.trekk(x.filter(q => q !== x[i]), 3).map(q => `målingen etter ${q} min`), hint: "Tenk deg en linje gjennom flest mulig punkter.", losning: `Punktet ved **${x[i]} min** ligger langt fra linjen de andre danner. Mål på nytt. Er det ikke mulig, skal målingen være med i rapporten, og dere skriver hvorfor dere tror den er feil.` }; };
+const FRI = [
+  { sp: "Velg en problemstilling fra hverdagen som kan undersøkes med kjemi, for eksempel om mat, vann eller metaller. Skriv en plan: problemstilling, hypotese, variabler, metode og hva som kan gi usikkerhet.", min: 60, sjekk: ["Problemstillingen kan besvares med målinger", "Hypotesen har en begrunnelse", "Uavhengig, avhengig og kontrollerte variabler er nevnt", "Metoden sier hva som måles", "Minst to feilkilder er nevnt"], eksempel: "Problemstilling: Hvordan påvirker koketiden mengden vitamin C i brokkoli? Jeg tror mengden synker med tiden, fordi vitamin C løser seg i vann og oksideres når det er varmt. Jeg endrer koketiden: 0, 2, 5 og 10 minutter. Jeg måler vitamin C i brokkolien ved titrering med jod. Mengden brokkoli, vannmengden og temperaturen er like hver gang. Jeg gjør tre paralleller for hver tid og regner ut gjennomsnittet. Usikkerhet: brokkolien kan være ulik fra før, og omslaget i titreringen kan være vanskelig å se. Noe vitamin C kan også forsvinne mens jeg moser prøven." },
+  { sp: "En gruppe fant 82 % utbytte av en ester, og en annen fikk 61 % med samme metode. Skriv en kort drøfting: Hva kan forklare forskjellen, og hvordan kan gruppene finne ut hva som er riktig forklaring?", min: 50, sjekk: ["Minst to mulige forklaringer", "Forklaringene er knyttet til kjemi, ikke bare «slurv»", "Forslag til hvordan de kan kontrollere", "Det er skilt mellom utbytte og renhet"], eksempel: "Forskjellen kan komme av at den ene gruppen stoppet før reaksjonen var i likevekt. Den kan også komme av tap da lagene ble skilt. En tredje mulighet er at gruppen med 82 % hadde vann eller etanol igjen i esteren, så massen ble for stor. Gruppene kan ta en gasskromatografi av begge produktene. Er det flere topper hos den første gruppen, var produktet urent, og det virkelige utbyttet er lavere. Er begge rene, bør de gjenta forsøket og bruke like lang koketid." },
+  { sp: "Noen foreslår å forby engangsplast helt. Drøft forslaget med kjemien du kan. Ta med minst ett argument for og ett mot, og si hva du ville undersøkt for å ta stilling.", min: 60, sjekk: ["Minst ett argument for", "Minst ett argument mot", "Kjemiske begreper er brukt, for eksempel polymer, nedbryting eller gjenvinning", "Du sier hvilke data som trengs"], eksempel: "Et argument for er at vanlig plast som polyeten har lange kjeder av C–C-bindinger, som brytes svært langsomt ned i naturen og blir til mikroplast. Et forbud ville gitt mindre plast på avveie. Et argument mot er at plast holder mat fersk og veier lite. Glass og papp kan gi mer utslipp i produksjon og transport. For å ta stilling ville jeg sammenlignet hele livsløpet: energi, råvarer og hvor mye som blir gjenvunnet. Jeg ville også sett på om nedbrytbar plast faktisk brytes ned i sjøen, eller bare i et varmt komposteringsanlegg." }
+];
+const friO = (n, r) => { const x = r.av(FRI); return { type: "fri", ...x, hint: "Skriv stikkord først: ett for hvert punkt i sjekklisten." }; };
+lag({
+  id: "kj2-undersokelse", navn: "Din egen undersøkelse", ikon: "🔎", om: "Stille et spørsmål, undersøke det, drøfte svaret og legge det fram.",
+  uprovd: true,
+  forklar: () => [
+    { t: "Er det egentlig mer koffein i kaffe som trekker lenge? Mister brokkoli vitaminene når den kokes? Slike spørsmål kan du svare på selv. Kunsten er å gjøre et **hverdagsspørsmål** om til noe som kan **måles**.", f: F.flyt(["noe du lurer på", "problemstilling", "plan", "data", "drøfting", "presentasjon"], { farger: ["gul", "oransje", "bla", "gronn", "lilla", "rosa"] }) },
+    { t: "En god **problemstilling** er avgrenset og kan besvares med målinger. «Er kaffe sunt?» er for vidt. «Hvordan påvirker trekketiden mengden koffein i kaffe?» sier både hva du endrer og hva du måler.", f: F.tabell([["For vidt", "Kan undersøkes"], ["Er kaffe sunt?", "Hvordan påvirker trekketiden mengden koffein?"], ["Er plast farlig?", "Hvor mye av en PLA-pose er brutt ned etter åtte uker i kompost?"]]) },
+    { t: "Hold styr på **variablene**. Den *uavhengige* endrer du, den *avhengige* måler du, og alt annet holder du likt. Endrer du to ting på en gang, vet du ikke hva som virket.", f: F.tabell([["Variabel", "Kaffeforsøket"], ["uavhengig (endres)", "trekketiden"], ["avhengig (måles)", "mengden koffein"], ["kontrollert (likt)", "temperatur, mengde kaffe og vann"]]) },
+    { t: "Velg **metode** etter spørsmålet: Skal du finne *hva* noe er, *hvor mye* det er, eller måle en egenskap? Gjør en risikovurdering før du begynner, og ta flere **paralleller**, så du ser hvor mye resultatene spriker.", f: F.tabell([["Spørsmål", "Metode"], ["Hva er det?", "kromatografi, IR, MS, NMR"], ["Hvor mye?", "titrering, fotometri, HPLC"], ["Hvor fort?", "måle gass, masse eller farge over tid"]]) },
+    { t: "Tegn data som **graf** og se etter mønsteret. Ligger ett punkt langt fra de andre, så kontroller det. Du skal aldri fjerne et punkt bare fordi det ikke passer med hypotesen.", f: F.graf({ x: [0, 7], y: [0, 30], steg: 1, stegY: 5, h: 220, tallvis: true, xnavn: "tid (min)", ynavn: "mL gass", f: [{ f: x => 4 * x + 1, farge: "bla", fra: 0, til: 6.6 }], punkt: [[1, 5], [2, 9.2], [3, 12.8], [4, 10], [5, 21.1], [6, 24.8]].map(([x, y]) => ({ x, y })) }) },
+    { t: "I **drøftingen** svarer du på tre ting: Hva viser dataene? Hvor sikre er de? Hvordan forklarer kjemien det? Skill mellom det du *har målt*, og det du *tror*. At to ting endrer seg samtidig, beviser ikke at den ene er årsaken.", f: F.flyt(["resultatet viser …", "usikkerheten er …", "det kan forklares med …", "neste gang ville jeg …"]) },
+    { t: "Når du **presenterer**, begynn med spørsmålet og svaret. Vis én god figur, med navn og enhet på aksene. Fortell også om det som gikk galt. Oppgi kildene, og si fra hvis du har brukt KI.", f: F.flyt(["spørsmål og svar", "slik gjorde vi det", "én god figur", "hva vi er usikre på", "kilder"], { farger: ["oransje", "bla", "gronn", "gul", "lilla"] }) },
+    { t: "Husk: **avgrens** spørsmålet, **endre én ting** om gangen, ta **paralleller**, og vær ærlig om usikkerheten. Et «nei» på hypotesen er også et resultat." }
+  ],
+  B: R`problemstilling # avgrenset spørsmål som undersøkelsen skal svare på
+hypotese # begrunnet antakelse om hva svaret blir
+uavhengig variabel # det du endrer med vilje i forsøket
+avhengig variabel # det du måler
+kontrollforsøk # forsøk uten det du undersøker, til å sammenligne med
+parallell # samme måling gjort på nytt under like forhold
+korrelasjon # to størrelser endrer seg sammen, uten at vi vet hvorfor
+feilkilde # noe som kan gjøre at resultatet blir galt`,
+  Q: R`1 # Hvilken problemstilling kan besvares med et forsøk? # Hvordan påvirker temperaturen løseligheten av salt? # Er kjemi viktig for samfunnet? | Hvorfor finnes salt? | Er salt det beste kryddert? # Den sier hva som endres, og hva som måles. # Kan du måle svaret?
+1 # Hva er en hypotese? # en begrunnet antakelse som kan testes # en konklusjon etter forsøket | et sikkert faktum fra en bok | en liste over utstyr # En god hypotese kan vise seg å være feil. # Kommer den før eller etter forsøket?
+1 # Hvorfor skal bare én variabel endres om gangen? # Da vet vi hva som ga endringen # Da går forsøket raskere | Da trengs det ingen målinger | Da blir usikkerheten null # Endres to ting, kan begge være årsaken. # Hva om du endrer både temperatur og pH?
+1 # Hva skal alltid stå på aksene i en graf? # størrelse og enhet # navnet på gruppen | tallet på forsøk | konklusjonen # Uten enhet kan ingen bruke tallene. # Hva må leseren vite?
+2 # Hva er et kontrollforsøk uten enzym godt for? # å vise at det er enzymet som virker # å få flere punkter i grafen | å gjøre enzymet mer aktivt | å spare tid på slutten # Skjer det samme uten enzym, er det noe annet som gir resultatet. # Hva sammenligner du med?
+2 # Hvorfor gjør vi flere paralleller? # for å se hvor mye målingene spriker # for å få det svaret vi ønsker | for å bruke opp stoffene | for å gjøre metoden enklere # Spredningen sier noe om usikkerheten. # Er ett tall nok til å stole på?
+2 # Hvilken kilde er best for smeltepunktet til et stoff? # en kjemisk tabell eller database # et tilfeldig innlegg på nett | reklamen til en produsent | en klassekamerat som gjetter # Tabeller er kontrollert av fagfolk. Sjekk gjerne to kilder. # Hvem har kontrollert tallet?
+2 # Når skal risikovurderingen gjøres? # før forsøket starter # etter at noe har gått galt | når rapporten skrives | bare når læreren er borte # Da kan du velge tryggere stoffer og mindre mengder. # Når har du nytte av den?
+3 # Resultatet passer ikke med hypotesen. Hva er riktig å gjøre? # rapportere det og drøfte hvorfor # endre tallene så de passer | la være å levere rapporten | skrive om hypotesen i smug # Uventede resultater er ofte de mest lærerike. # Hva er ærlig forskning?
+3 # Salget av is og antall solbrente øker samtidig. Hva kan vi si? # Det er korrelasjon, men ikke bevist årsak # Is gjør folk solbrente | Solbrente får lyst på is | Målingene må være gale # Sol og varme kan forklare begge. # Kan noe tredje ligge bak?
+3 # Hva er en systematisk feil? # en feil som slår ut samme vei hver gang # en feil som varierer tilfeldig | en feil som blir borte i snittet | en feil som bare skjer én gang # En vekt som viser 0,2 g for mye, gir feil i alle målingene. Flere paralleller hjelper ikke. # Hjelper det å måle flere ganger?
+3 # Hvorfor er «mennesklig svikt» en dårlig feilkilde i en rapport? # Det sier ikke hva som kan ha skjedd # Det er alltid usant | Det er for langt til rapporten | Mennesker gjør ikke feil i laben # Skriv konkret: «Noe av produktet ble igjen i skilletrakten.» # Kan leseren gjøre noe med det?
+4 # Gruppen fant 4,8 ± 0,3 g/100 mL eddiksyre. Pakningen sier 5,0. Hva er riktig konklusjon? # Resultatet stemmer innenfor usikkerheten # Pakningen er feil, for tallene er ulike | Målingen er feil, for den er for lav | Vi kan ikke si noe med usikkerhet # 5,0 ligger mellom 4,5 og 5,1. # Hvor ligger 5,0 i forhold til intervallet?
+4 # Du vil undersøke om en ny katalysator gir høyere utbytte. Etter 10 minutter er det mer produkt enn uten. Hva mangler? # en måling ved likevekt # en måling av fargen | flere typer reaktanter | et varmere bad # Katalysatoren gir større fart, men ikke mer produkt til slutt. # Når kan du sammenligne utbytte?
+4 # En kilde sier at et kosttilskudd «renser kroppen for kjemikalier». Hva er den beste innvendingen? # Påstanden sier ikke hvilke stoffer, eller hvordan # Kosttilskudd kan aldri inneholde stoffer | Alle kjemikalier er ufarlige | Kroppen inneholder ingen kjemikalier # Alt er kjemikalier, også vann. En påstand må være så klar at den kan testes. # Kan påstanden undersøkes?
+4 # Hvorfor skal metoden beskrives så nøyaktig? # Andre skal kunne gjenta forsøket # Rapporten skal bli lang nok | Læreren skal slippe å lese resten | Resultatet blir da riktig # Et resultat er mye sikrere når andre får det samme. # Hva kan andre gjøre med beskrivelsen?
+5 # To elever måler vitamin C i samme juice. En får 31, 32 og 31 mg, den andre 25, 36 og 32. Juicen har 35 mg. Hva stemmer? # Den første er presis, men har trolig en systematisk feil # Den andre er mest presis, for én måling er nær 35 | Den første har ingen feil, for tallene er like | Begge har samme usikkerhet, for snittet er likt # Målingene til den første ligger tett, men alle er for lave. # Skill mellom tett sammen og nær riktig.
+5 # Du finner at saltvann gir mer rust enn ferskvann. En medelev sier at det kan skyldes at saltvannet sto varmere. Hva er best å gjøre? # gjenta med samme temperatur i begge # ta bort målingene i saltvann | si at det ikke har noe å si | bytte ut spikeren med plast # Temperaturen var ikke kontrollert, så innvendingen er god. # Hvordan kan du teste innvendingen?
+5 # En graf viser at farten øker lineært fra 20 til 40 °C med et enzym. Hvorfor kan du ikke bruke linjen til å finne farten ved 80 °C? # Enzymet blir trolig denaturert # Termometeret slutter å virke | Linjen gjelder bare hele tall | Farten er alltid den samme over 40 °C # Vi kan ikke uten videre gå ut over området vi har målt i. # Hva skjer med proteiner når det blir varmt?`,
+  T: [{ sp: "Hvor i rapporten hører setningen hjemme?", kurver: ["Metode", "Resultat", "Drøfting"], hva: ["metode", "resultat", "drøfting"], til: 4, enkel: true, hint: "Hva gjorde vi, hva målte vi, og hva betyr det?", ting: R`0 # Vi veide 5,0 g brokkoli til hver prøve. # Det er noe vi gjorde # 1
+0 # Løsningen ble titrert tre ganger. # Det er noe vi gjorde # 1
+0 # Alle prøvene sto i vannbad på 40 °C. # Det er noe vi gjorde # 1
+1 # Gjennomsnittet var 38 mg per 100 g. # Det er et målt tall # 1
+1 # Smelteintervallet var 121 til 122 °C. # Det er et målt tall # 1
+1 # pH steg fra 4,8 til 8,7. # Det er en måling # 1
+2 # Nedgangen kan skyldes at vitaminet oksideres. # Det er en forklaring # 1
+2 # Omslaget var vanskelig å se, så verdien er usikker. # Det er en vurdering # 1
+2 # Neste gang ville vi brukt flere temperaturer. # Det er et forslag til forbedring # 1` }, { sp: "Er feilen systematisk eller tilfeldig?", kurver: ["Systematisk feil", "Tilfeldig feil"], hva: ["systematiske feil", "tilfeldige feil"], fra: 3, enkel: true, hint: "Slår den ut samme vei hver gang?", ting: R`0 # vekten er ikke nullstilt # Alle målingene blir like mye feil # 1
+0 # NaOH-løsningen er svakere enn det står på flasken # Alle titreringene påvirkes likt # 1
+0 # pH-meteret er feil kalibrert # Alle målingene forskyves # 1
+0 # stoffet er ikke tørt nok i noen av forsøkene # Massen blir alltid for stor # 1
+1 # avlesningen av byretten varierer litt # Noen ganger for høyt, andre ganger for lavt # 1
+1 # siste siffer på vekten hopper # Det varierer begge veier # 1
+1 # tiden stoppes litt for tidlig eller for sent # Det varierer begge veier # 1` }],
+  K: R`1 # Sett delene av en undersøkelse i rekkefølge. # problemstilling | hypotese | plan og risikovurdering | målinger | drøfting | konklusjon # Hva må du vite før du kan begynne å måle?
+3 # Hvordan går du fram når ett punkt ligger langt fra de andre? # kontroller notatene | gjenta målingen | vurder mulige årsaker | skriv i rapporten hva du gjorde # Aldri fjern et punkt uten å si fra.`,
+  S: R`1 # Den uavhengige variabelen er det vi endrer # Den uavhengige variabelen er det vi måler
+2 # Et kontrollforsøk er til sammenligning # Et kontrollforsøk er en ekstra test av utstyret
+3 # Korrelasjon beviser ikke årsak # Korrelasjon beviser årsak
+3 # Et negativt resultat er også et resultat # Et negativt resultat skal ikke rapporteres
+4 # Paralleller avslører tilfeldige feil # Paralleller fjerner systematiske feil
+5 # Presise målinger kan være gale # Presise målinger er alltid riktige`,
+  vekt: 5,
+  E: [[1, 5, 2.4, varO], [2, 5, 2, metvO], [3, 5, 1.4, avvO], [2, 5, 1.2, utO], [4, 5, .7, friO]]
 });
 }

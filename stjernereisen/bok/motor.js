@@ -22,13 +22,17 @@
      { visste: "…" }   { gjor: "…", navn }        fakta til side, og noe å gjøre på ordentlig (forsøk, samtale, lek)
      { tenk: "…", svar: "…" }                     et spørsmål midt i teksten. Svaret står i fasiten
      { les: "Tittel", tekst: "…", av: "…", f }    en tekst å lese
+     { snakk: "…" }                               noe å snakke om eller gjøre sammen med andre (muntlig)
+     { rad: [{ f, t }, { f, t }], t: "…" }        to til fire figurer ved siden av hverandre
+     { sim: "kast", o: { v: 15 }, tid: 1, t: "…" } en modell fra tegn/: står stille på papir (tid = sekunder fra start), kan stilles på i nettleseren
      { tab: [["Hode", …], …], t: "…" }            tabell med overskrift i første rad
      { linjer: 4 }                                linjer å skrive på
    ============================================================ */
 const BOKER = {};
 const bok = (id, m, kap) => { if (BOKER[id]) throw new Error("Boka finnes fra før: " + id); BOKER[id] = Object.assign({ id, kurs: "", sett: [], tegn: [], ord: {}, om: "", under: "" }, m, { kap }); };
 const bokStil = b => b.stil || (b.trinn <= 4 ? "lek" : b.trinn <= 7 ? "toff" : "ren");
-const bokKap = b => typeof b.kap === "function" ? (b.kap = b.kap()) : b.kap;
+// Kapitlene lages først når boka åpnes. Store bøker er delt: <id>b.js legger til flere med BOKER["<id>"].mer = [...(BOKER["<id>"].mer || []), () => [ … ]]
+const bokKap = b => typeof b.kap === "function" ? (b.kap = [b.kap, ...(b.mer || [])].flatMap(f => f())) : b.kap;
 const bokFarge = b => ({ norsk: "#c23f1c", lesing: "#c23f1c", matte: "#4c3fc4", engelsk: "#b0245f", samfunn: "#94620a", natur: "#25702d", krle: "#83492a", fysikk: "#1a5f9f", kjemi: "#7c2f9f", biologi: "#566b10" })[b.fag.length > 1 ? "norsk" : b.fag[0]];
 const bokFagnavn = b => b.fag.length > 1 ? "Norsk" : FAG[b.fag[0]].navn;
 const GRADNAVN = { lek: ["Start", "Øv", "Trygg", "Sterk", "Ekspert"], toff: ["Start", "Øve", "Trygg", "Sterk", "Ekspert"], ren: ["Start", "Øve", "Trygg", "Sterk", "Ekspert"] };
@@ -37,6 +41,7 @@ const GRADNAVN = { lek: ["Start", "Øv", "Trygg", "Sterk", "Ekspert"], toff: ["S
 function bokTekst(s) {
   return String(s).trim().split(/\n\s*\n/).map(a => {
     a = a.replace(/^[ \t]+/gm, ""); const l = a.split("\n");
+    if (/^\s*(\$\$[^$]+\$\$\s*)+$/.test(a)) return a.match(/\$\$[^$]+\$\$/g).map(x => `<div class="b-formel">${MT(x.slice(2, -2).trim(), true)}</div>`).join("");
     if (/^### /.test(l[0])) return `<h4>${T(l[0].slice(4))}</h4>` + (l.length > 1 ? bokTekst(l.slice(1).join("\n")) : "");
     const i = l.findIndex(x => /^(- |\d+\. )/.test(x));
     if (i >= 0 && l.slice(i).every(x => /^(- |\d+\. )/.test(x))) { const ol = /^\d/.test(l[i]), start = ol ? parseInt(l[i], 10) : 1; return (i ? `<p>${T(l.slice(0, i).join(" "))}</p>` : "") + `<${ol ? "ol" + (start > 1 ? ` start="${start}"` : "") : "ul"}>${l.slice(i).map(x => `<li>${T(x.replace(/^(- |\d+\. )/, ""))}</li>`).join("")}</${ol ? "ol" : "ul"}>`; }
@@ -52,15 +57,17 @@ const BLOKKER = {
   feil: x => boksB("b-feil", x.navn || "En vanlig feil", bokTekst(x.feil) + (x.rett ? `<div class="b-rett">${bokTekst(x.rett)}</div>` : "") + bokFigur(x.f)),
   visste: x => boksB("b-visste", x.navn || "Visste du?", bokFigur(x.f, "", "side") + bokTekst(x.visste)),
   gjor: x => boksB("b-gjor", x.navn || "Prøv selv", bokFigur(x.f, "", "side") + bokTekst(x.gjor)),
+  snakk: x => boksB("b-gjor", x.navn || "Snakk sammen", bokFigur(x.f, "", "side") + bokTekst(x.snakk)),
+  rad: x => `<figure class="b-rad" style="--n:${x.rad.length}"><div>${x.rad.map(y => `<div>${y.f || y}${y.t ? `<p>${T(y.t)}</p>` : ""}</div>`).join("")}</div>${x.t ? `<figcaption>${T(x.t)}</figcaption>` : ""}</figure>`,
+  sim: x => bokFigur(typeof document === "undefined" ? simTegn(x.sim, { ...SIM[x.sim].start, ...(x.o || {}) }, x.tid || 0) + (x.les === false ? "" : `<div class="b-simles">${simLes(x.sim, { ...SIM[x.sim].start, ...(x.o || {}) }, x.tid || 0)}</div>`) : F.sim(x.sim, x.o || {}, { stille: true, ...(x.valg || {}) }), x.t),
   tenk: (x, c) => { const n = c.nr(); c.svar(n, x.svar ? T(x.svar) : ""); return `<div class="b-tenk"><b class="b-nr">${n}</b><div>${bokTekst(x.tenk)}${bokFigur(x.f)}${x.linjer ? pLinjer(x.linjer) : ""}</div></div>`; },
   les: x => `<article class="b-les"><h4>${T(x.les)}</h4>${x.av ? `<p class="b-av">${T(x.av)}</p>` : ""}${bokFigur(x.f, x.t)}${x.dikt ? `<div class="b-dikt">${String(x.tekst).trim().split(/\n\s*\n/).map(v => `<p>${v.split("\n").map(l => T(l.trim())).join("<br>")}</p>`).join("")}</div>` : bokTekst(x.tekst)}</article>`,
   tab: x => `<figure class="b-tabf"><table class="b-tab">${x.tab.map((r, i) => `<tr>${r.map(c => i ? `<td>${T(c)}</td>` : `<th>${T(c)}</th>`).join("")}</tr>`).join("")}</table>${x.t ? `<figcaption>${T(x.t)}</figcaption>` : ""}</figure>`,
-  linjer: x => `<div class="b-linjer">${pLinjer(x.linjer)}</div>`,
-  html: x => x.html
+  linjer: x => `<div class="b-linjer">${pLinjer(x.linjer)}</div>`
 };
 function bokBlokk(x, c) {
   if (typeof x === "string") return bokTekst(x);
-  for (const k of ["regel", "eks", "feil", "visste", "gjor", "tenk", "les", "tab", "linjer", "html"]) if (x[k] !== undefined) return BLOKKER[k](x, c);
+  for (const k of Object.keys(BLOKKER)) if (x[k] !== undefined) return BLOKKER[k](x, c);
   if (x.f) return bokFigur(x.f, x.t, x.side ? "side" : x.stor ? "stor" : "");
   throw new Error("Ukjent blokk: " + JSON.stringify(x).slice(0, 80));
 }
@@ -78,7 +85,7 @@ function bokKapittel(b, i) {
       if (egne.length + auto.length) opg += `<div class="b-grad g${g}"><h5><span class="b-prikker" aria-hidden="true">${"<i></i>".repeat(g)}</span>${GRADNAVN[stil][g - 1]}</h5><ol class="b-opgl">${egne.concat(auto).join("")}</ol></div>`;
     }
     svar.push({ navn: `${i + 1}${bok} ${d.navn}`, l: denne });
-    return `<section class="b-del" id="${id}"><h3><span>${i + 1}${bok}</span> ${T(d.navn)}</h3>${inn}${opg ? `<div class="b-oppgaver"><h4 class="b-opgtittel">Oppgaver til ${i + 1}${bok}</h4>${opg}</div>` : ""}</section>`;
+    return `<section class="b-del" id="${id}"><h3><span>${i + 1}${bok}</span> ${T(d.navn)}</h3>${inn}${opg ? `<div class="b-oppgaver"><h4 class="b-opgtittel">Oppgaver til ${i + 1}${bok}</h4>${stil === "lek" ? `<p class="p-hint">Sett ring rundt svaret når det er flere å velge mellom.</p>` : ""}${opg}</div>` : ""}</section>`;
   }).join("");
   denne = [];
   const h = `<section class="b-kap" id="${b.id}-${i + 1}" style="page:kap${i + 1}"><header class="b-kaph"><p class="b-kapnr">Kapittel ${i + 1}</p><h2>${T(K.navn)}</h2>${K.f ? `<div class="b-kapf">${K.f}</div>` : ""}${K.laer && K.laer.length ? `<div class="b-laer"><h5>Dette skal du lære</h5><ul>${K.laer.map(x => `<li>${T(x)}</li>`).join("")}</ul></div>` : ""}</header>${(K.inn || []).map(x => bokBlokk(x, c)).join("")}${deler}${K.sam && K.sam.length ? `<section class="b-sam"><h3>Sammendrag</h3><ul>${K.sam.map(x => `<li>${T(x)}</li>`).join("")}</ul></section>` : ""}</section>`;
@@ -110,7 +117,7 @@ const FORSIDER = {
 };
 function bokForside(b) {
   const m = b.fag.length > 1 ? "norsk" : b.fag[0], r = tilfeldig(b.trinn * 97 + m.length * 13 + b.kurs.length), nr = /^(.*?)\s*(\d+|[12][PT]|[RS][12])$/.exec(b.navn), navn = nr ? nr[1] : b.navn;
-  return `<div class="b-forside ${bokStil(b)}"><svg class="b-monster" viewBox="0 0 210 297" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="currentColor">${FORSIDER[m](r)}</g></svg>${b.forside ? `<div class="b-forf">${b.forside()}</div>` : ""}<div class="b-tittel"><p>${escT(TRINN[b.trinn].navn)}</p><h1>${escT(navn)}${nr ? ` <span>${escT(nr[2])}</span>` : ""}</h1>${b.under ? `<p class="b-under">${T(b.under)}</p>` : ""}</div><p class="b-merke">Stjernereisen · skuff.no</p></div>`;
+  return `<div class="b-forside ${bokStil(b)}"><svg class="b-monster" viewBox="0 0 210 297" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="currentColor">${FORSIDER[m](r)}</g></svg>${b.forside ? `<div class="b-forf">${b.forside()}</div>` : ""}<div class="b-tittel"><p>${escT(TRINN[b.trinn].navn)}</p><h1 style="font-size:${rd(Math.min(17, 150 / Math.max(...navn.split(" ").map(x => x.length))))}cqw">${escT(navn)}${nr ? ` <span>${escT(nr[2])}</span>` : ""}</h1>${b.under ? `<p class="b-under">${T(b.under)}</p>` : ""}</div><p class="b-merke">Stjernereisen · skuff.no</p></div>`;
 }
 // Hele boka, slik den settes på papir
 function bokHele(b) {

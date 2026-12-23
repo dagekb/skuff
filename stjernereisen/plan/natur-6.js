@@ -34,7 +34,7 @@ plan("natur", 6, {
   kap: [
     { navn: "Forske og finne svar", om: "Gode hypoteser, rettferdige forsøk og feil som lurer deg.", tegn: ["fysikk", "stoff"], ferd: { "nf6-hypotese": "KM13833", "nf6-feilkilder": "KM13834 KM13833" } },
     { navn: "Stoffer som forandrer seg", om: "Bobler, rust, flammer og stoffene hjemme hos deg.", tegn: ["stoff"], ferd: { "nf6-reaksjoner": "KM13841", "nf6-kjemi": "KM13841" } },
-    { navn: "Alt som lever", om: "Livets slektstre, sopp og bakterier, og hvorfor vi trenger dem alle.", tegn: ["natur", "dyr", "celle"], ferd: { "nf6-systematikk": "KM13843", "nf6-sopp": "KM13843", "nf6-mangfold": "KM13853", "nf6-nordomraadene": "KM13844 KM13851" } },
+    { navn: "Alt som lever", om: "Livets slektstre, sopp og bakterier, og hvorfor vi trenger dem alle.", tegn: ["natur", "dyr", "celle", "jord"], ferd: { "nf6-systematikk": "KM13843", "nf6-sopp": "KM13843", "nf6-mangfold": "KM13853", "nf6-nordomraadene": "KM13844 KM13851" } },
     { navn: "Månen og jorda", om: "Fra månefaser til vulkaner, isbreer og fjorder.", tegn: ["rom", "jord"], ferd: { "nf6-mane": "KM13846", "nf6-jordliv": "KM13847", "nf6-geologi": "KM13848", "nf6-landskap": "KM13848" } },
     { navn: "Strøm og energi", om: "Kretser som virker, og energien du bruker hver dag.", tegn: ["bolger", "fysikk"], ferd: { "nf6-elektrisitet": "KM13842", "nf6-energibruk": "KM13842" } },
     { navn: "Programmer og roboter", om: "Få en maskin til å gjøre akkurat det du mener.", tegn: ["fysikk"], ferd: { "nf6-programmering": "KM13838" } },

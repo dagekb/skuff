@@ -492,4 +492,435 @@ lag({
   V: { Q: 3.6 },
   X: [[2.2, 1, 5, samvarQ], [2.4, 1, 5, argdelQ], [1.9, 1, 5, styrkeQ], [1.8, 2, 5, lureQ], [2.2, 1, 5, kildeQ], [1.8, 1, 5, dataQ(D7A)]]
 });
+
+/* ============================== MODELLER ============================== */
+/* Modeller: grad # modellen # det den viser godt # det den ikke viser # galt om «viser»|galt om «viser» */
+const MOD7 = R(`1 # en globus # hvor land og hav ligger på den runde jorda # hvor varmt det er inni jorda # hvor mange mennesker som bor i hvert land|hvordan været blir i morgen
+1 # et kart over byen # hvor gatene ligger i forhold til hverandre # hvor mange som går på gata akkurat nå # hvor høyt det støyer i gatene|hvordan husene ser ut inni
+1 # et plastskjelett i klasserommet # hvilken form knoklene har, og hvor de sitter # at ekte knokler er levende og kan vokse # hvordan blodet renner i kroppen|hvor sterk personen var
+2 # en modell av solsystemet i en skoeske # rekkefølgen på planetene # de riktige avstandene # hvor varmt det er på hver planet|hvor lang tid hver planet bruker rundt sola
+2 # et byggesett av et molekyl med kuler og pinner # hvilke atomer som er festet til hverandre # den virkelige størrelsen og fargen på atomene # hvor kaldt stoffet er|hvordan stoffet lukter
+2 # et næringsnett på et ark # hvem som spiser hvem # hvor mange dyr det er av hver art # hvor gamle dyrene blir|hvor raskt dyrene løper
+3 # tegningen av partikler som runde kuler # at partiklene ligger tett i et fast stoff # hvordan partiklene ser ut på ordentlig # hva stoffet koster|hvilken farge stoffet har
+3 # en liten bil i en vindtunnel # hvordan lufta strømmer rundt bilen # hvor god bilen er å sitte i # hvor mye bensin det er på tanken|hvor pen bilen blir
+3 # en vulkan av bakepulver og eddik # at gass kan presse stoff ut av en åpning # hvorfor en ekte vulkan får utbrudd # hvor varm ekte lava er|hvordan magma blir til dypt nede
+4 # et dataprogram som regner ut været i morgen # hva som sannsynligvis skjer de nærmeste dagene # nøyaktig hvilket minutt regnet starter hos deg # hva folk synes om været|hvordan været var for hundre år siden
+4 # et byggverk av papp i liten utgave # hvor kreftene samler seg når vi legger på vekt # hvordan regn og rust virker i mange år # hvem som skal bo i huset|hvor lang tid det tar å bygge
+4 # et diagram over vannets kretsløp # hvordan vannet flytter seg # hvor lenge hver vanndråpe er i havet # hvor mye det regner hos deg i dag|hva vannet i springen koster
+5 # en modell av hvordan en smitte sprer seg # hvordan antall syke kan øke og synke # hvem akkurat det er som blir syk # hvilke symptomer hver enkelt får|hvilken medisin som smaker best
+5 # en klimamodell # hvordan temperaturen kan endre seg over mange tiår # om det blir finvær på en bestemt dag i 2060 # hva politikerne kommer til å bestemme|hvilke klær folk går med da
+5 # kjernemodellen av atomet # at atomet har en liten kjerne med elektroner rundt # at elektronene er en sky, og ikke går i faste baner # hvor kaldt det er rundt atomet|hvilken lukt hvert atom har`).map(([n, m, ja, nei, galt]) => ({ n: +n, m, ja, nei, galt: D(galt) }));
+const modellQ = (r, n) => { const x = r.av(MOD7.filter(y => Math.abs(y.n - n) < 2)), viser = r.sjanse(.45), los = `${stor1(x.m)} viser ${x.ja}. Den viser *ikke* ${x.nei}. Alle modeller er forenklet.`; return viser ? { type: "valg", sp: `Tenk på **${x.m}**. Hva er den laget for å vise?`, svar: x.ja, feil: [x.nei, ...x.galt], losning: los, hint: "Hva kan du se eller finne ut ved å bruke modellen?" } : { type: "valg", sp: `Tenk på **${x.m}**. Hva er en **svakhet** ved modellen?`, svar: `Den viser ikke ${x.nei}`, feil: [`Den viser ${x.ja}`, "Den er laget av mennesker", "Den er ikke like stor som det virkelige"], hvis: { "Den er ikke like stor som det virkelige": "Det er ofte meningen! En modell kan være nyttig nettopp fordi den er mindre eller større.", "Den er laget av mennesker": "Alle modeller er laget av mennesker. Det gjør dem ikke dårlige." }, losning: los, hint: "Hva kan du **ikke** finne ut ved å bruke den?" }; };
+// Målestokk og forstørrelse
+const stokkQ = (r, n) => {
+  const v = r.des(0, 1, 2);
+  if (n < 3 || v < .4) { const m = r.av(n < 2 ? [[1000, 10], [10000, 100]] : [[1000, 10], [5000, 50], [10000, 100], [20000, 200], [50000, 500]]), cm = r.hel(2, 9); return { type: "tall", sp: `På kartet er **1 cm** det samme som **${tall(m[1])} m** ute i naturen. Stien er ${cm} cm på kartet.\n\nHvor lang er stien i virkeligheten?`, svar: cm * m[1], enhet: "m", losning: `$${cm}\\cdot${tall(m[1])}=${tall(cm * m[1])}$. Kartet er en modell i målestokken 1 : ${tall(m[0])}. Alt er ${tall(m[0])} ganger større ute.`, hint: "Hver centimeter på kartet er verdt like mange meter." }; }
+  if (v < .7) { const [hva, mm, f] = r.av([["en celle", .02, 1000], ["en bille", 8, 10], ["et valmuefrø", 1, 50], ["et øye på en flue", .5, 100], ["en maur", 5, 20], ["et sandkorn", .5, 40]]), s = +(mm * f).toFixed(2); return { type: "tall", sp: `En modell viser ${hva} **${tall(f)} ganger større** enn i virkeligheten. Modellen er ${tall(s)} mm lang.\n\nHvor lang er ${hva} på ordentlig?`, svar: mm, enhet: "mm", losning: `$${tall(s)}:${tall(f)}=${tall(mm)}$. Her er modellen **større** enn det den viser. Da er det lettere å se delene.`, hint: `Det virkelige er ${tall(f)} ganger mindre. Del på ${tall(f)}.` }; }
+  const [p, d, a] = r.av([["Merkur", 3.5, 42], ["Venus", 8.7, 78], ["jorda", 9.2, 107], ["Mars", 4.9, 164], ["Jupiter", 100, 559]]), q = [["Merkur", 3.5, 42], ["Venus", 8.7, 78], ["jorda", 9.2, 107], ["Mars", 4.9, 164], ["Jupiter", 100, 559]].filter(x => x[0] !== p); const y = r.av(q), [n1, n2] = a > y[2] ? [[p, a], y.slice(0, 3)] : [[y[0], y[2]], [p, d, a]]; const a1 = n1[1], a2 = n2[2];
+  return { type: "tall", sp: `Klassen lager en modell der sola er en ball på 1 meter. Alt er krympet like mye.\n\nHvor langt er det mellom banene til ${n1[0]} og ${n2[0]} i modellen?`, fig: F.tabell([["Himmellegeme", "Diameter", "Fra sola"], ["Merkur", "3,5 mm", "42 m"], ["Venus", "8,7 mm", "78 m"], ["jorda", "9,2 mm", "107 m"], ["Mars", "4,9 mm", "164 m"], ["Jupiter", "100 mm", "559 m"]]), svar: a1 - a2, enhet: "m", losning: `$${a1}-${a2}=${a1 - a2}$. Derfor viser nesten ingen bilder riktig størrelse og riktig avstand samtidig. Da hadde ikke planetene vært synlige på arket.`, hint: "Bruk tallene i kolonnen «Fra sola»." };
+};
+// Modellen sier, vi måler: hvor passer modellen, og hvor gjør den ikke det?
+const PROV7 = [
+  { n: [2, 5], hva: "En klasse laget en modell av hvordan suppa kjøles ned.", x: "Tid", ex: "min", y: "°C", xs: [0, 10, 20, 30, 40], mod: [70, 60, 50, 40, 30], ekte: [70, 58, 49, 43, 39], svikt: 4, hvorfor: "Modellen sier at temperaturen synker like mye hele tiden. I virkeligheten går det saktere og saktere når suppa nærmer seg romtemperaturen.", bedre: "La suppa kjøles saktere mot slutten", feil: ["La suppa kjøles mye fortere mot slutten", "Bytte ut suppa med en annen suppe", "Stryke målingene som ikke passer"] },
+  { n: [2, 5], hva: "En klasse laget en modell der bønneplanten vokser like mye hver uke.", x: "Uke", ex: "", y: "cm", xs: [1, 2, 3, 4, 5], mod: [4, 8, 12, 16, 20], ekte: [4, 9, 13, 16, 17], svikt: 4, hvorfor: "Planten kunne ikke vokse like fort for alltid. I uke 5 brukte den kreftene på blomster.", bedre: "La veksten gå saktere mot slutten", feil: ["Si at planten vokste feil i uke 5", "La planten vokse dobbelt så fort", "Måle planten i millimeter i stedet"] },
+  { n: [3, 5], hva: "En modell sier at en ball faller fortere og fortere, og den regner ikke med luft. En klasse slapp en strandball.", x: "Høyde", ex: "m", y: "s", xs: [1, 2, 4, 8], mod: [.45, .64, .9, 1.28], ekte: [.47, .7, 1.1, 1.9], svikt: 3, hvorfor: "Strandballen er stor og lett. Lufta bremser den mest når farten blir stor.", bedre: "Ta med luftmotstanden i modellen", feil: ["Ta med fargen på ballen i modellen", "Slippe ballen fra lavere høyder", "Runde av alle tidene til hele sekunder"] },
+  { n: [3, 5], hva: "Forskere laget en modell av hvor mange rådyr det blir i et område.", x: "År", ex: "", y: "rådyr", xs: [1, 2, 3, 4, 5], mod: [50, 65, 85, 110, 143], ekte: [50, 66, 83, 108, 71], svikt: 4, hvorfor: "Det fjerde året kom det en snørik vinter. Den var ikke med i modellen.", bedre: "Ta med snødybden om vinteren", feil: ["Ta bort det femte året fra tabellen", "La modellen vokse enda raskere", "Bruke elg i stedet for rådyr"] }
+];
+const provQ = (r, n) => { const x = r.av(PROV7.filter(y => n >= y.n[0])), xv = v => x.ex ? `${tall(v)} ${x.ex}` : `${x.x.toLowerCase()} ${tall(v)}`, fig = F.tabell([[x.ex ? `${x.x} (${x.ex})` : x.x, `Modellen (${x.y})`, `Målt (${x.y})`], ...x.xs.map((v, i) => [tall(v), tall(x.mod[i]), tall(x.ekte[i])])]); return n < 4 && r.sjanse(.6) || r.sjanse(.4) ? { type: "valg", sp: `${x.hva}\n\nHvor passer modellen **dårligst** med målingene?`, fig, svar: `ved ${xv(x.xs[x.svikt])}`, feil: x.xs.slice(0, -1).map(v => `ved ${xv(v)}`).slice(-3), losning: `Der er forskjellen størst: Modellen sa ${tall(x.mod[x.svikt])}, og målingen ble ${tall(x.ekte[x.svikt])}. ${x.hvorfor}`, hint: "Finn raden der de to tallene er lengst fra hverandre." } : { type: "valg", sp: `${x.hva}\n\nHvordan kan modellen bli **bedre**?`, fig, svar: x.bedre, feil: x.feil, losning: `${x.hvorfor} Når virkeligheten og modellen er uenige, er det modellen som må forandres.`, hint: "Hva skjer i virkeligheten, som modellen ikke tar med?" }; };
+// Værvarsel: hva prosenten betyr
+const regnQ = (r, n) => { const p = r.av([20, 30, 40, 60, 70, 80, 90]), d = r.av([10, 20, 30]), s = p * d / 100; return n < 4 || r.sjanse(.5) ? { type: "tall", sp: `Værmodellen sier **${p} % sjanse for regn**. Tenk deg ${d} dager med akkurat det varselet.\n\nOmtrent hvor mange av dem bør det regne på, hvis modellen er god?`, svar: s, enhet: "dager", losning: `${p} % av ${d} er ${tall(s)}. Kommer det regn på omtrent ${tall(s)} av ${d} slike dager, er modellen god, også når du ble våt på en dag med liten sjanse.`, hint: `${p} % betyr ${p} av 100.` } : { type: "valg", sp: `Værmodellen sa ${p} % sjanse for regn. ${p > 50 ? "Det kom ikke en dråpe" : "Det regnet hele dagen"}. Var modellen dårlig?`, svar: "Vi må se på mange slike dager for å vite det", feil: ["Ja, for den tok feil den ene dagen", "Nei, for modeller kan aldri ta feil", "Ja, for den burde ha sagt 0 % eller 100 %"], losning: `${p} % er ikke 0 og ikke 100. Vi tester modellen ved å samle mange dager med ${p} % og telle hvor ofte det regnet.`, hint: `Hvor mange av 10 slike dager bør det regne på?` }; };
+const populasjonQ = (r, n) => { const x = r.av([.4, .5, .6, .7]), K = r.av([150, 200, 250, 300, 350, 400]), i = r.sjanse(.5); return i ? { type: "sim", sp: `Harene i skogen flater ut på **${K} harer**. Velg modellen som tar med at maten tar slutt, og still bæreevnen (så mange det er mat til) riktig.`, sim: "populasjon", start: { type: "eks", r: x, K: K > 250 ? 100 : 500 }, vis: ["type", "K"], maal: { baereevne: K, slutt: [K * .85, K * 1.02] }, riktige: { type: "log", K }, losning: `Med bæreevne ${K} flater kurven ut på ${K} harer. Modellen «uten grense» passer bare i starten, når det er nok mat til alle.`, hint: "Se etter en kurve som flater ut." } : { type: "valg", sp: "Modellen «uten grense» sier at det blir flere og flere harer for alltid. Når kan den likevel være nyttig?", fig: F.sim("populasjon", { type: "eks", r: x, K }, { vis: ["r"] }), svar: "I starten, når det er få dyr og nok mat", feil: ["Om hundre år, når skogen er full", "Når det er mange rovdyr i skogen", "Aldri, for den er feil på slutten"], losning: "En modell kan passe godt i noen situasjoner og dårlig i andre. Den som bruker modellen, må vite **når** den gjelder.", hint: "Når merker ikke dyrene at maten kan ta slutt?" }; };
+Object.assign(FIG, {
+  slagmod: () => F.tabell([["Slags modell", "Eksempel"], ["gjenstand", "globus, plastskjelett"], ["tegning", "vannets kretsløp"], ["tall og formel", "fart = strekning : tid"], ["dataprogram", "værvarselet"], ["bilde i hodet", "partikler som små kuler"]]),
+  ring: () => F.flyt(["Lag en modell", "La modellen forutsi noe", "Mål i virkeligheten", "Passer det ikke? Gjør modellen bedre"], { farger: ["bla", "lilla", "gronn", "oransje"], ring: true }),
+  vaertab: () => F.tabell([["Dag", "Modellen sa", "Målt"], ["i morgen", "14 °C", "14 °C"], ["om 5 dager", "15 °C", "12 °C"], ["om 14 dager", "17 °C", "9 °C"]])
+});
+lag({
+  id: "nf7-modeller", kap: "Tenke som en forsker", navn: "Modeller", ikon: "🌐", om: "Hva de viser, hva de ikke viser, og hvordan de blir bedre.",
+  forklar: () => [
+    { t: "En globus er rund som jorda. Men den er ikke varm inni, det bor ingen på den, og Mount Everest er for lite til at du kan kjenne det. Globusen er en **modell**: en forenkling som viser noe viktig og hopper over resten." },
+    { t: "Modeller finnes i mange slag. Noen kan du ta på. Andre er tegninger, regnestykker eller dataprogrammer. Noen har du bare i hodet.", f: FIG.slagmod() },
+    { t: "Se på denne modellen av solsystemet. Den viser **størrelsene** riktig. Men da må avstandene være feil! Var jorda en ert på 9 mm, måtte sola ha stått over 100 meter unna.", f: F.bilde("storrelse", { navn: true }) },
+    { t: "Derfor spør vi alltid to ting: Hva viser modellen **godt**? Og hva viser den **ikke**? Et kart viser gatene, men ikke hvem som går der. En modell er ikke dårlig fordi den er enkel. Den er dårlig hvis den er feil om det du skal bruke den til." },
+    { t: "En modell kan **testes**. La den forutsi noe, og mål etterpå. Passer det ikke, er det modellen som må forandres, ikke virkeligheten. Slik går det rundt og rundt.", f: FIG.ring() },
+    { t: "Prøv to modeller av hvor mange harer det blir i en skog. Bytt mellom **uten grense** og **med bæreevne** (så mange dyr det er mat til). Hvilken ligner mest på virkeligheten etter lang tid?", f: F.sim("populasjon", { type: "eks", r: .5, K: 300 }) },
+    { t: "Atomet er et godt eksempel. Forskerne har byttet modell mange ganger, fordi nye forsøk viste noe de gamle modellene ikke kunne forklare. Trykk på modellene.", f: F.bilde("modeller", { utforsk: { dalton: ["Kulemodellen", "Atomet er en liten, hard kule. Den er fortsatt nyttig når vi tenker på faste stoffer, væsker og gasser."], thomson: ["Rosinbollen", "Elektronene ligger som rosiner i en bolle. Modellen kom fordi forskerne hadde oppdaget elektronet."], rutherford: ["Kjernemodellen", "Et forsøk viste at nesten hele massen er samlet i en bitteliten kjerne."], bohr: ["Skallmodellen", "Elektronene er ordnet i skall. Den bruker vi mye på skolen."], sky: ["Elektronskyen", "Elektronene er en sky rundt kjernen. Den passer best med målingene, men er vanskeligst å bruke."] } }) },
+    { t: "Værvarselet er en datamodell. Den regner ut hva lufta kommer til å gjøre. Små feil i starten vokser seg større for hver dag. Derfor er varselet for i morgen mye sikrere enn det for om to uker. Tabellen er et tenkt eksempel.\n\n**Husk:** alle modeller er forenklet. Spør hva de viser, hva de ikke viser, og om de er testet mot målinger.", f: FIG.vaertab() }
+  ],
+  Q: `1 # Hva er en **modell** i naturfag? # En forenkling som viser noe viktig # En nøyaktig kopi med alle detaljer på plass|Et forsøk som alltid gir det svaret vi vil ha|En regel som ingen har lov til å endre # En modell tar med det viktigste og hopper over resten.
+1 # Hvorfor lager vi modeller av ting som er veldig **små**? # Så vi kan se for oss det vi ikke kan se # Så tingene blir mye mindre enn de er|Så vi slipper å lære hva tingene heter|Så ingen får se hvordan de ser ut # Et atom er altfor lite til å se. En modell gjør det lettere å tenke på det. # Kan du se et atom med øynene?
+1 # Hvilken av disse er en modell? # Et plastskjelett i klasserommet # Et ekte tre ute i skogen|En levende gullfisk i en bolle|Regnet som faller på taket ditt # Plastskjelettet viser formen på knoklene, men det er ikke ekte. # Hvilken er laget for å ligne på noe annet?
+1 # Et plastskjelett viser formen på knoklene. Hva viser det **ikke**? # At knoklene er levende # Hvor knoklene sitter i kroppen|Hvor mange fingre vi har|At hodeskallen er rund # Ekte knokler har blod og celler, og de kan vokse og gro. # Hva er forskjellen på plast og en ekte knokkel?
+2 # Målingene passer ikke med modellen. Hva bør forandres? # Modellen # Målingene|Virkeligheten|Målingene og virkeligheten # Først sjekker du om målingene er gjort riktig. Er de det, må modellen bli bedre. # Hva kan vi bestemme over?
+2 # Hvorfor er varselet for i morgen sikrere enn det for om ti dager? # Små feil i starten vokser for hver dag # Været bestemmer seg først kvelden før|De som lager varselet, gjetter bare|Det er kaldere om ti dager enn i morgen # Lufta påvirkes av så mye at små unøyaktigheter blir store etter hvert.
+2 # Hva er det beste med en modell som er **enkel**? # Den er lettere å forstå og bruke # Den er alltid den riktigste|Den viser alle detaljene på en gang|Den kan aldri bli bedre # En enkel modell får fram det viktigste. Trenger du flere detaljer, velger du en annen. # Hvorfor er et trikkekart nyttigere enn et flyfoto når du skal med trikken?
+2 # Kan to ulike modeller av samme ting begge være nyttige? # Ja, de kan vise ulike sider # Nei, én av dem må være juks|Nei, det kan bare finnes én modell|Ja, men bare hvis de er like store # Et veikart og et værkart viser samme sted, men de brukes til ulike ting.
+3 # Hvorfor er vanlige bilder av solsystemet feil om **avstandene**? # Riktig avstand ville gjort planetene usynlig små # Ingen vet hvor langt unna planetene er|Planetene bytter plass hele tiden|Kunstnerne har glemt å måle # Var jorda 1 cm på arket, måtte sola vært mer enn 100 meter unna. # Tenk på hvor stort arket måtte vært.
+3 # Partikkelmodellen tegner partiklene som runde kuler. Er de det? # Nei, men modellen er likevel nyttig # Ja, alle partikler er små runde baller|Nei, så modellen bør aldri brukes|Ja, men bare når stoffet er flytende # Et vannmolekyl er ikke rundt. Men kuler er nok til å forklare hvorfor is er hard og vann renner.
+3 # Hva betyr det at en modell **forutsier** noe? # Den sier hva som bør skje, før vi måler # Den forklarer hva som skjedde i går|Den gjentar det vi nettopp har målt|Den gjetter helt uten noen regler # Når modellen forutsier riktig mange ganger, stoler vi mer på den.
+3 # Et trikkekart har rette streker og like langt mellom alle stoppene. Hva er det dårlig til? # Å finne ut hvor langt det er å gå # Å finne ut hvor du må bytte linje|Å telle hvor mange stopp det er|Å se hvilken rekkefølge stoppene har # Avstandene på et slikt kart er ikke riktige. Til å planlegge en tur med trikken er det supert.
+4 # Ingeniører tester en liten modell av en bro i vind. Hvorfor bygger de ikke bare den ekte med en gang? # Det er billigere og tryggere å finne feilene først # Den ekte broen vil aldri møte vind|En liten bro tåler alltid mer enn en stor|Modellen skal brukes av små biler etterpå # Modeller brukes når det virkelige er for dyrt, for farlig, for stort eller for sent å prøve seg fram med.
+4 # To værmodeller er helt uenige om lørdagen. Hva forteller det? # At været på lørdag er usikkert # At det kommer to slags vær samtidig|At begge modellene er ubrukelige|At været ikke følger naturlovene # Meteorologene kjører modellen mange ganger med små endringer. Blir svarene ulike, er varselet usikkert.
+4 # En modell passer godt med alt vi har målt til nå. Er den da bevist for alltid? # Nei, nye målinger kan vise at den må endres # Ja, for en modell kan ikke endres senere|Ja, hvis den er laget av mange forskere|Nei, for modeller er bare gjetting # Forskerne stoler mye på en slik modell, men de er åpne for noe nytt. Slik ble atommodellen bedre. # Tenk på modellene av atomet.
+4 # Du skal forklare en seksåring hvorfor det blir natt. Hva er den beste modellen? # En ball som snurrer foran en lampe # En liste med klokkeslett for solnedgang|En formel for hvor fort jorda snurrer|Et kart over nattbusser i byen # Velg modell etter hva den skal brukes til, og hvem som skal bruke den.
+5 # En smittemodell sa at 10 000 ville bli syke. Alle ble derfor mer forsiktige, og bare 2000 ble syke. Var modellen dårlig? # Nei, folk endret det modellen regnet med # Ja, for 10 000 og 2000 er ulike tall|Ja, for modeller skal alltid treffe helt|Nei, for det var egentlig 10 000 syke # Modellen svarte på «hva skjer hvis ingen gjør noe?». Advarselen gjorde at folk gjorde noe. # Gjorde folk det samme som modellen regnet med?
+5 # En modell er laget med data fra Norge. Hvorfor må vi være forsiktige med å bruke den i Sahara? # Forholdene er helt andre enn der den er testet # Modeller virker ikke utenfor Europa|Det er forbudt å bruke norske data i utlandet|Sahara er for stort til å ha noen modell # En modell gjelder for situasjoner som ligner dem den er laget og testet for.
+5 # Hvorfor kan vi ikke spå været på en bestemt dag om 30 år, men si noe om **klimaet** da? # Klima er gjennomsnittet over mange år # Klimaet er det samme som været i morgen|Været har ingen regler, men det har klimaet|Forskerne har allerede målt klimaet om 30 år # Det er som terninger: Du kan ikke vite neste kast, men du vet omtrent hvor mange seksere det blir på 600 kast. # Tenk på ett terningkast og på 600 kast.
+5 # Hva er den beste testen av en ny modell? # Å se om den treffer på målinger den ikke er laget av # Å se om den passer med målingene den er laget av|Å spørre den som laget den om den er god|Å se om den er finere tegnet enn den gamle # En modell passer nesten alltid med dataene den er laget av. Den ekte prøven er noe nytt.`,
+  P: `1 # En modell er en forenkling. # En modell viser alt akkurat som det er.
+1 # Et kart er en modell. # Bare ting du kan ta på, er modeller.
+2 # En modell kan være større enn det den viser. # En modell er alltid mindre enn det den viser.
+2 # Når modellen ikke passer med målingene, må den endres. # Når modellen ikke passer, må vi endre målingene.
+3 # Partikler er ikke egentlig fargede kuler. # Partikler er små, fargede kuler på ordentlig.
+3 # En modell kan være nyttig selv om den ikke er helt riktig. # En modell som ikke er helt riktig, er ubrukelig.
+3 # Gode modeller kan forutsi noe vi ikke har målt ennå. # Modeller kan bare vise det vi vet fra før.
+4 # 70 % sjanse for regn betyr at det ofte, men ikke alltid, regner. # 70 % sjanse for regn betyr at det regner helt sikkert.
+4 # Flere modeller av samme ting kan være nyttige. # Det kan bare finnes én modell av hver ting.
+5 # Alle modeller gjelder innenfor noen grenser. # En god modell gjelder alltid og overalt.`,
+  B: `1 # modell # en forenkling som viser noe viktig
+1 # globus # en rund modell av jorda
+2 # målestokk # hvor mye noe er krympet eller forstørret
+2 # forutsi # si hva som bør skje, før det skjer
+3 # simulering # et dataprogram som etterligner virkeligheten
+3 # begrensning # noe en modell ikke kan vise
+3 # forenkling # å ta med det viktige og hoppe over resten
+4 # usikkerhet # hvor mye svaret kan bomme
+4 # bæreevne # så mange dyr det er mat og plass til`,
+  K: `1 # Sorter etter størrelse i virkeligheten, fra minst til størst. # et atom|en celle|en maur|en globus # Modeller av små ting blir laget større. En globus er laget mye mindre enn jorda.
+2 # Slik blir en modell bedre. Sett stegene i rekkefølge. # Lag en enkel modell|La den forutsi noe|Mål i virkeligheten|Rett på det som ikke stemte # Test, lær og forbedre.
+3 # Atomet har fått mange modeller. Sorter fra eldst til nyest. # en hard kule|en bolle med rosiner|en liten kjerne med elektroner rundt|en sky av elektroner # Hver modell kom fordi nye forsøk viste noe den gamle ikke kunne forklare.
+4 # Slik lages et værvarsel. Hva kommer først? # Mål været mange steder|Mat tallene inn i en datamodell|La modellen regne framover|Sammenlign varselet med det som skjedde # Uten gode målinger i starten blir ikke modellen god.`,
+  Y: `1 # En modell er en [forenkling|kopi|gjetning] av virkeligheten. En globus er en modell av [jorda|månen|sola].
+2 # Når modellen og målingene er uenige, må vi endre [modellen|målingene|virkeligheten].
+3 # En modell som kan [forutsi|glemme|skjule] noe riktig før vi har målt det, stoler vi [mer|mindre] på.
+4 # Varselet for i morgen er [sikrere|mer usikkert] enn varselet for om to uker, for små feil [vokser|forsvinner] med tiden.
+5 # En modell gjelder innenfor noen [grenser|farger|bøker]. Den må testes på målinger den [ikke|bare] er laget av.`,
+  S: [
+    { n: [1, 5], sp: "Er dette en modell eller det virkelige?", k: ["Modell", "Virkelig"], hint: "Er tingen laget for å vise noe annet?", t: `0 # et kart over Norge
+0 # en dukke til førstehjelpskurs
+0 # tegningen av et atom
+0 # et dataprogram som viser en flom
+0 # et tog i miniatyr
+0 # en globus
+0 # et diagram over blodomløpet
+1 # et eple på treet
+1 # en foss i fjellet
+1 # månen på himmelen
+1 # hjertet i brystet ditt
+1 # en maur i skogen
+1 # snøen på bakken` },
+    { n: [2, 5], sp: "Er dette en grunn til å stole **mer** eller **mindre** på en modell?", k: ["Mer", "Mindre"], hint: "Er modellen prøvd mot virkeligheten?", t: `0 # Den har truffet riktig mange ganger
+0 # Den er testet på nye målinger
+0 # De som lagde den, forteller hva den ikke kan
+0 # Andre forskere får samme svar med sin modell
+0 # Den er laget med svært mange målinger
+1 # Ingen har sammenlignet den med målinger
+1 # Den brukes langt utenfor det den er laget for
+1 # De som lagde den, holder reglene hemmelig
+1 # Den bommet på tre av fire målinger
+1 # Den er laget med bare to målinger` }
+  ],
+  X: [[2.6, 1, 5, modellQ], [2.2, 1, 5, stokkQ], [1.8, 2, 5, provQ], [1.3, 2, 5, regnQ], [1.3, 3, 5, populasjonQ]]
+});
+
+/* ============================== SLIK BLIR KUNNSKAP TIL ============================== */
+/* Gamle ideer og nye funn: grad # den gamle ideen # funnet # det vi vet nå */
+const SKIFT = R(`1 # Sola går rundt jorda # I kikkerten så Galilei måner som gikk rundt Jupiter # Jorda og de andre planetene går rundt sola
+1 # Mus og maur blir til av skitt og gammelt brød # Lukkede glass med kokt suppe ble ikke fulle av liv # Alt levende kommer fra noe annet levende
+1 # Sykdommer kommer av vond lukt # I mikroskopet fant forskerne bakterier hos de syke # Mange sykdommer skyldes bakterier og virus
+2 # Kontinentene har alltid ligget stille # På havbunnen fant de fjellrygger der ny havbunn blir til # Kontinentene flytter seg noen centimeter i året
+2 # Alle dinosaurer var nakne øgler # I Kina ble det funnet fossiler med avtrykk av fjær # Mange dinosaurer hadde fjær, og fuglene er etterkommere
+2 # Planter er laget av jord # En pil i en potte ble 74 kg tyngre, men jorda var nesten like tung # Planter bygger seg opp av vann og karbondioksid
+3 # Atomet er en hard kule som ikke kan deles # Forsøk viste små, negative partikler inni atomene # Atomet har en kjerne og elektroner
+3 # Magesår kommer bare av stress # En bakterie ble funnet i magen til nesten alle som var syke # Mange magesår skyldes en bakterie og kan kureres
+3 # Melkeveien er hele universet # Edwin Hubble målte at stjernetåken Andromeda ligger langt utenfor # Det finnes svært mange galakser
+4 # Når ved brenner, slipper den ut et ildstoff # Nøyaktige vekter viste at metall blir tyngre når det brenner # Ved brenning går stoffet sammen med oksygen
+4 # Det indre av jorda er flytende tvers igjennom # Inge Lehmann studerte jordskjelvbølger som bøyde av på en uventet måte # Innerst er det en fast kjerne
+4 # Vi blir født med alle hjernecellene våre ferdig koblet # Bilder av hjernen viste at koblingene endrer seg når vi lærer # Hjernen kan formes hele livet
+5 # Gassene i spraybokser forsvinner uten å gjøre skade # Målinger over Antarktis viste et hull i ozonlaget # Gassene brøt ned ozonlaget, og de ble forbudt
+5 # Bare mennesker bruker redskaper # Jane Goodall så sjimpanser fiske termitter med gresstrå # Flere dyr lager og bruker enkle redskaper
+5 # Livet trenger sollys # Ubåter fant tette samfunn av dyr ved varme kilder på det mørke havdypet # Noe liv får energi fra stoffer i stedet for fra lys`).map(([n, gml, funn, naa]) => ({ n: +n, gml, funn, naa }));
+const skiftQ = (r, n) => { const l = SKIFT.filter(y => Math.abs(y.n - n) < 2), x = r.av(l), andre = r.trekk(l.filter(z => z !== x), 3), los = `**Før:** ${x.gml}. **Funnet:** ${x.funn}. **Nå:** ${x.naa}.`; return r.sjanse(.55) ? { type: "valg", sp: `Før trodde mange dette: **${x.gml}**.\n\nHva fikk forskerne til å skifte mening?`, svar: x.funn, feil: andre.map(z => z.funn), losning: los, hint: "Hvilket funn handler om det samme som den gamle ideen?" } : { type: "valg", sp: `Funnet: *${x.funn}.*\n\nHvilken gammel idé ble forkastet?`, svar: x.gml, feil: andre.map(z => z.gml), losning: los, hint: "Hvilken idé passer ikke lenger, når du vet dette?" }; };
+const skiftPar = (r, n) => { const l = r.trekk(SKIFT.filter(y => Math.abs(y.n - n) < 2), 3), k = r.sjanse(.5) ? ["gml", "naa", "Hva tror forskerne i dag? Finn den nye kunnskapen til hver gamle idé."] : ["funn", "naa", "Hvilken kunnskap førte funnet til?"]; return { type: "par", sp: k[2], par: l.map(x => [x[k[0]], x[k[1]]]), losning: l.map(x => `${x.gml} → ${x.naa}.`).join("\n") }; };
+/* Oppdagelser på tidslinja: år (minus = før vår tidsregning) # hva # grad */
+const AAR7 = R(`-240 # Eratosthenes regner ut omkretsen av jorda # 3
+1020 # Ibn al-Haytham viser at lys går inn i øyet # 4
+1543 # Kopernikus setter sola i midten # 1
+1610 # Galilei ser månene til Jupiter # 1
+1665 # Robert Hooke ser celler i kork # 1
+1687 # Isaac Newton beskriver tyngdekraften # 2
+1796 # Den første vaksinen blir prøvd # 1
+1859 # Charles Darwin gir ut boka om artenes opprinnelse # 1
+1869 # Dmitrij Mendelejev lager periodesystemet # 2
+1895 # Wilhelm Röntgen oppdager røntgenstrålene # 2
+1912 # Alfred Wegener foreslår at kontinentene flytter seg # 2
+1928 # Alexander Fleming finner penicillin # 1
+1936 # Inge Lehmann oppdager jordas indre kjerne # 4
+1953 # Formen på DNA blir kjent # 2
+1957 # Den første satellitten går i bane # 1
+1985 # Forskere oppdager hullet i ozonlaget # 3
+2012 # En ny genteknikk, CRISPR, blir beskrevet # 5
+2015 # Gravitasjonsbølger blir målt for første gang # 5`).map(([a, t, n]) => [+a, t, +n]);
+const aarN = a => a < 0 ? `ca. ${-a} før vår tidsregning` : String(a);
+const tidQ = (r, n) => { const l = AAR7.filter(x => x[2] <= n + 1), k = r.trekk(l, n < 3 ? 3 : 4).sort((a, b) => a[0] - b[0]), nok = k.every((x, i) => !i || x[0] - k[i - 1][0] > (n < 4 ? 40 : 12)); if (!nok) return tidQ(r, n); return n > 1 && r.sjanse(.35) ? (() => { const [a, b] = [k[0], k[k.length - 1]]; return a[0] < 0 ? tidQ(r, n) : { type: "tall", sp: `${a[1]} (${a[0]}). ${b[1]} (${b[0]}).\n\nHvor mange år gikk det mellom dem?`, svar: b[0] - a[0], enhet: "år", losning: `$${b[0]}-${a[0]}=${b[0] - a[0]}$. Ny kunnskap bygger på gammel, og det kan ta lang tid.`, hint: "Trekk det tidligste årstallet fra det seneste." }; })() : { type: "rekke", sp: "Sett oppdagelsene i rekkefølge, fra den **eldste** til den **nyeste**.", svar: k.map(x => x[1]), losning: k.map(x => `${aarN(x[0])}: ${x[1]}`).join("\n"), hint: "Tenk på hvilke hjelpemidler de måtte ha: bare øyne og staver, kikkert, mikroskop eller datamaskin?" }; };
+// Eratosthenes: omkretsen av en kule ut fra en vinkel
+const omkretsQ = (r, n) => { const [v, del] = r.av([[36, 10], [18, 20], [30, 12], [9, 40], [12, 30], [24, 15], [40, 9], [45, 8], [60, 6]]), km = r.av([200, 300, 500, 600, 800, 1000]); return n < 4 || r.sjanse(.4) ? { type: "tall", sp: `En hel runde er 360°. Skyggen viser at to byer ligger **${v}°** fra hverandre på kula.\n\nHvor mange slike biter trengs det for å komme helt rundt?`, svar: del, losning: `$360:${v}=${del}$. Eratosthenes fant 7,2°, og det er en femtidel av hele runden.`, hint: `Hvor mange ganger går ${v} opp i 360?` } : { type: "tall", sp: `På en annen planet bruker du metoden til Eratosthenes. To steder ligger ${v}° fra hverandre, og det er ${tall(km)} km mellom dem.\n\nHvor langt er det **rundt hele planeten**?`, svar: del * km, enhet: "km", losning: `$360:${v}=${del}$. Det trengs ${del} slike biter. $${del}\\cdot${tall(km)}=${tall(del * km)}$ km. På jorda blir det $50\\cdot800=40\\,000$ km.`, hint: `Finn først ut hvor mange ganger ${v}° går opp i 360°.` }; };
+const D7H = [
+  { n: [1, 5], hva: "Lege Ignaz Semmelweis i Wien telte hvor mange av 100 fødende kvinner som døde av barselfeber. I mai 1847 begynte legene å vaske hendene (tall fra boka hans, 1861).", x: ["År", ""], y: ["Døde av 100", ""], xs: ["1845", "1846", "1847", "1848"], ys: [6.9, 11.4, 5, 1.3], vis: "soyler", regn: false, q: `1 # I hvilket år døde det flest? # 1846 # 1845|1847|1848 # Den høyeste søylen er 1846, året før håndvasken begynte. # Finn den høyeste søylen.
+2 # Hva skjedde etter at legene begynte å vaske hendene? # Langt færre døde # Flere døde|Ingenting ble endret|Alle ble friske # I 1848 døde bare litt over én av hundre. # Sammenlign 1846 og 1848.
+3 # Hvorfor ville mange leger likevel ikke tro på Semmelweis? # Han kunne ikke forklare hvorfor det virket # Tallene hans viste at flere døde|De hadde allerede oppdaget bakteriene|Håndvask var forbudt i Wien # Bakterier som årsak til sykdom ble først vist flere tiår senere. Mange leger likte heller ikke å høre at de selv bar med seg smitten. # Visste noen om bakterier i 1847?
+4 # Hva ville gjort belegget hans enda sterkere? # Tall fra en avdeling uten håndvask samme år # Et bilde av hendene til legene på avdelingen|Tall fra bare den beste måneden i året|En lengre forklaring uten flere tall # Han hadde faktisk en slik avdeling å sammenligne med: Der jordmødrene jobbet, døde langt færre hele tiden. # Hva trenger et forsøk for å kunne sammenligne?
+5 # Hva kan vi lære av denne historien? # Gode målinger kan være riktige før noen kan forklare dem # Leger har alltid rett når mange av dem er enige|Man trenger aldri å forklare det man har funnet|Ny kunnskap blir godtatt med en gang # Vi trenger både data og forklaring. Når forklaringen kom, ble håndvask vanlig over hele verden.` },
+  { n: [2, 5], hva: "Så mange måner kjente forskerne til rundt Jupiter.", x: ["År", ""], y: ["Kjente måner", ""], xs: ["1610", "1900", "1980", "2025"], ys: [4, 5, 16, 97], vis: "tabell", regn: false, q: `2 # Hvorfor har tallet økt så mye? # Vi har fått bedre teleskoper og romsonder # Jupiter lager nye måner hvert år|Månene deler seg i to når de blir gamle|Det var overskyet i gamle dager # Månene var der hele tiden. Det er **kunnskapen** og utstyret som er nytt. # Var månene der i 1610 også?
+3 # Var Galilei en dårlig forsker siden han bare fant fire? # Nei, han fant det som var mulig med kikkerten sin # Ja, han burde ha telt en gang til|Ja, for de andre var lette å se|Nei, for det fantes bare fire da # Ny teknologi gir ny kunnskap. De fire han fant, er de største.
+4 # Hva er mest sannsynlig om 50 år? # At vi kjenner til enda flere måner # At vi kjenner til nøyaktig 97|At vi har glemt halvparten|At det bare er fire igjen # Kunnskapen vokser når utstyret blir bedre. Slik er det med mye i naturvitenskapen.
+5 # En bok fra 1990 sier at Jupiter har 16 måner. Hva er best å si om boka? # Den var riktig ut fra det de visste da # Den er full av løgn og bør brennes|Den er sannere enn det vi vet i dag|Den viser at forskere bare gjetter # Sjekk alltid **når** noe er skrevet. Kunnskap kan bli gammel uten at noen har gjort noe galt.` }
+];
+Object.assign(FIG, {
+  skygge: () => { const cx = 180, cy = 260, R0 = 200, p = (v, r = R0) => [cx + r * Math.sin(v * Math.PI / 180), cy - r * Math.cos(v * Math.PI / 180)], v2 = 20, [ax, ay] = p(0), [bx, by] = p(-v2), [bt, bu] = p(-v2, R0 + 40), [at, au] = p(0, R0 + 40);
+    return F.svg(360, 250, `<defs><clipPath id="nf7jk"><rect x="0" y="0" width="360" height="250"/></clipPath></defs><g clip-path="url(#nf7jk)"><circle cx="${cx}" cy="${cy}" r="${R0}" fill="${fv("bla")}" opacity=".25" stroke="var(--ink)" stroke-width="2"/></g>` + [40, 112, 180, 250, 320].map(x => F.linje(x, 4, x, 24, { f: "oransje", b: 3, pil: true })).join("") + F.linje(ax, ay, at, au, { b: 5, f: "graa" }) + F.linje(bx, by, bt, bu, { b: 5, f: "graa" }) + F.linje(ax, ay, cx, 245, { stiplet: true, b: 2 }) + F.linje(bx, by, p(-v2, 15)[0], p(-v2, 15)[1], { stiplet: true, b: 2 }) + F.linje(bx, by, bx - 26, by + 10, { b: 5, f: "ink" }) + F.tx(cx + 12, ay - 14, "Syene: ingen skygge", { s: 14, a: "start" }) + F.tx(4, 44, "Alexandria:", { s: 14, a: "start" }) + F.tx(4, 61, "skygge", { s: 14, a: "start" }) + F.tx(157, 128, "7,2°", { s: 14 }), { alt: "To staver på den runde jorda. Den ene har skygge, den andre ikke. Vinkelen mellom dem er 7,2 grader.", maks: 420 }); },
+  wegner: () => F.flyt(["1912: Wegener foreslår at kontinentene flytter seg", "Mange ler: Hvilken kraft kan flytte et helt land?", "Rundt 1950: Marie Tharp tegner havbunnen og finner en lang fjellrygg med en sprekk", "1960-årene: Målinger viser at ny havbunn blir til der", "I dag: GPS måler farten, noen centimeter i året"], { farger: ["bla", "rod", "lilla", "oransje", "gronn"] }),
+  tidsl: () => F.tidslinje([[1543, "Kopernikus: sola i midten", "oransje"], [1665, "Hooke ser celler", "gronn"], [1859, "Darwin om artene", "bla"], [1953, "formen på DNA", "lilla"]], { fra: 1500, til: 2030 }),
+  verden: () => F.tabell([["Hvem", "Hvor", "Hva"], ["Ibn al-Haytham", "Egypt", "viste ca. 1020 hvordan vi ser"], ["Inge Lehmann", "Danmark", "fant jordas indre kjerne"], ["Tu Youyou", "Kina", "fant malariamedisin med hjelp av en gammel oppskrift"], ["May-Britt og Edvard Moser", "Norge", "fant celler i hjernen som virker som et kart"]])
+});
+lag({
+  id: "nf7-historie", kap: "Tenke som en forsker", navn: "Slik blir kunnskap til", ikon: "📜", om: "Hvordan ideer blir testet, kranglet om og byttet ut.",
+  forklar: () => [
+    { t: "For 400 år siden lærte folk at sola gikk rundt jorda. Var de dumme? Nei! Det *ser* jo slik ut. Kunnskap blir til litt etter litt, når noen måler, tviler og prøver på nytt. Her får du se hvordan.", f: FIG.tidsl() },
+    { t: "Du trenger ikke alltid dyrt utstyr. For over 2200 år siden målte **Eratosthenes** hele jorda med en stav og en skygge. I byen Syene sto sola rett over hodet. I Alexandria, 800 km unna, ga staven en skygge. Vinkelen var 7,2°, en femtidel av en hel runde. Altså er jorda 50 · 800 = 40 000 km rundt! (Vinkelen er tegnet for stor, så du skal se den.)", f: FIG.skygge() },
+    { t: "Nytt **utstyr** åpner nye dører. Kikkerten viste måner rundt Jupiter. Mikroskopet viste celler og bakterier. I dag bruker vi romsonder og datamaskiner. Mange oppdagelser kom rett etter en ny oppfinnelse." },
+    { t: "Nye ideer blir ofte møtt med **tvil**. Det er bra, for ideer må tåle å bli sjekket. Men det kan ta lang tid. Se hva som skjedde med ideen om at kontinentene flytter seg.", f: FIG.wegner() },
+    { t: "Det var ikke nok at Wegener så at Afrika og Sør-Amerika passer sammen som et puslespill. Han hadde også like fossiler på hver side av havet. Men han manglet en **forklaring**. Først da den kom, ble ideen godtatt. Dra i glideren og se det han så for seg.", f: F.sim("pangea", { alder: 200, navn: "ja" }) },
+    { t: "Naturvitenskap er **samarbeid**. Forskere over hele verden bygger på hverandre, og de har gjort det i tusenvis av år. Noen fikk ikke æren de fortjente. Rosalind Franklin tok røntgenbildet som var avgjørende for å finne formen på DNA. Det var tre menn som fikk prisen.", f: FIG.verden() },
+    { t: "Hvordan vet vi at noe stemmer? Forskere **skriver ned** alt de gjør. Andre forskere **leser og kritiserer** før det blir trykt. Så **gjentar** noen forsøket. Først når mange får det samme, kaller vi det sikker kunnskap.", f: F.flyt(["Gjør forsøket", "Skriv ned metoden", "Andre leser og kritiserer", "Andre gjentar forsøket", "Vi stoler mer på svaret"], { farger: ["bla", "lilla", "oransje", "gronn", "turkis"] }) },
+    { t: "Betyr det at alt kan være feil i morgen? Nei. At jorda er rund og at stoffer er laget av atomer, er testet så mange ganger at vi er helt trygge på det. Det er oftest **detaljene** som blir bedre.\n\n**Husk:** kunnskap kommer fra observasjoner, nytt utstyr og samarbeid. Den blir testet og rettet på. Det er styrken til naturvitenskapen, ikke svakheten." }
+  ],
+  Q: `1 # Hvorfor trodde folk før at sola gikk rundt jorda? # Det ser slik ut når vi står her # De hadde sett det fra en romferge|Sola gikk rundt jorda den gangen|Ingen hadde lagt merke til sola # Sola ser ut til å gå over himmelen fordi jorda snurrer. # Hva ser du når du følger sola en hel dag?
+1 # Hva er riktig om forskere? # De bygger på det andre har funnet ut # De finner alltid ut alt helt alene|De er alltid enige om alt fra starten|De slutter når de får en idé # Forskere leser hverandres arbeid og går videre derfra.
+1 # Hva gjorde det mulig å oppdage **celler**? # Mikroskopet # Kikkerten|Kompasset|Dampmaskinen # Celler er for små til å se med bare øynene. Robert Hooke så dem i 1665. # Hvilket utstyr gjør små ting store?
+1 # Hva skjer ofte når noen kommer med en helt ny idé? # Andre tviler og vil se belegg # Alle tror på den med en gang|Den blir forbudt for alltid|Alle gamle bøker blir kastet # Tvil er en del av arbeidet. Gode ideer tåler å bli sjekket.
+2 # Hvilket belegg hadde Alfred Wegener for at kontinentene har flyttet seg? # Like fossiler på begge sider av havet # Et bilde tatt fra en satellitt i rommet|En film av Afrika i bevegelse|Et kart tegnet av dinosaurene # Dyr som ikke kunne svømme over et hav, fantes som fossiler både i Afrika og Sør-Amerika. # Hva kan ligge i steinen på begge sider av havet?
+2 # Hvorfor ble Wegener ikke trodd i 1912? # Han kunne ikke forklare hva som flyttet kontinentene # Han nektet å vise fram kartene sine|Han hadde ikke noe belegg for ideen|Kontinentene lå stille den gangen # Han hadde gode observasjoner, men manglet forklaringen. Den kom rundt 50 år senere.
+2 # Hvorfor er det viktig at andre **gjentar** et forsøk? # Da ser vi om resultatet stemmer for flere # Da får den første forskeren mindre å gjøre|Da kan alle få være med på bildet|Da slipper vi å skrive ned metoden # Ett resultat kan være flaks eller feil. Mange like resultater er til å stole på.
+2 # Hva viste Galilei da han så måner gå rundt Jupiter? # At ikke alt går rundt jorda # At Jupiter er større enn sola|At månen vår er laget av ost|At jorda er flat i midten # Mange mente at alt på himmelen gikk rundt jorda. De fire månene viste noe annet.
+3 # Eratosthenes målte skygger to steder på samme dag. Hvorfor måtte det være **samme** tid på dagen? # Skyggen endrer seg gjennom dagen # Sola er bare oppe midt på dagen|Skyggen er lik hele dagen|Byene hadde ulike klokker # Vil du sammenligne to steder, må alt annet være likt. Det er en variabel som må holdes fast. # Hva skjer med skyggen din fra morgen til middag?
+3 # Hva betyr det at andre forskere **kritiserer** en artikkel før den blir trykt? # De leter etter feil og svake punkter # De sier at forskeren er dum|De skriver artikkelen helt på nytt|De bestemmer hva svaret skal bli # Kritikk handler om arbeidet, ikke om personen. Den gjør artikkelen bedre.
+3 # Tu Youyou leste gamle kinesiske oppskrifter på jakt etter en malariamedisin. Hva gjorde hun så? # Hun testet stoffene i laboratoriet # Hun ga dem rett til alle pasientene|Hun skrev av oppskriften uten å prøve den|Hun forbød de gamle oppskriftene # Gammel kunnskap ga ideen, og testingen viste hva som virket. Medisinen har reddet millioner av liv.
+3 # Rosalind Franklin tok bildet som hjalp andre med å finne formen på DNA. Hvorfor snakker vi om henne i dag? # Arbeidet hennes var viktig, men fikk lite ære da # Hun var den første som så en celle i mikroskop|Hun fikk prisen helt alene for arbeidet sitt|Hun viste at DNA ikke finnes # Mange kvinner er blitt glemt i vitenskapens historie. Nå retter vi på det.
+4 # Fant Tu Youyou, Wegener og Galilei ut ting på samme måte? # Nei, men alle brukte belegg for ideene sine # Ja, alle brukte den samme kikkerten|Ja, alle fulgte én fast oppskrift|Nei, og bare én av dem brukte belegg # Det finnes ikke én oppskrift på forskning. Noen observerer, noen gjør forsøk, og noen bruker modeller. Felles er belegget.
+4 # «Forskerne har skiftet mening før, så vi kan ikke stole på dem nå.» Hva er det beste motargumentet? # De skifter mening fordi de får bedre belegg # Forskere har aldri skiftet mening om noe|Man skal stole på alle som har hvit frakk|De eldste ideene er alltid de riktigste # Å rette på feil gjør kunnskapen sikrere. Den som aldri endrer mening, kan heller aldri bli kvitt en feil.
+4 # Hvorfor fikk ideen om bakterier støtte først **etter** 1850? # Bedre mikroskoper og forsøk viste sammenhengen # Bakteriene ble til omkring 1850|Folk var aldri syke før den tiden|Det var forbudt å se i mikroskop # Bakterier har alltid gitt sykdom. Men noen måtte vise det med forsøk, slik Louis Pasteur og Robert Koch gjorde.
+4 # En forsker nekter å fortelle hvordan forsøket ble gjort. Hva er problemet? # Ingen kan sjekke om det stemmer # Ingen får vite hva forskeren heter|Da må forsøket være ulovlig|Da blir svaret automatisk feil # Åpenhet er en av de viktigste reglene i forskningen. Uten metoden er det bare en påstand.
+5 # I 1985 målte forskere at ozonlaget over Antarktis var blitt tynt. Maskinene til en satellitt hadde merket de lave tallene som mulige feil. Hva kan vi lære? # Uventede målinger bør undersøkes, ikke bare forkastes # Satellitter skal aldri brukes til å måle noe|Lave tall er alltid feil og bør slettes|Man skal bare stole på ett måleinstrument # Det uventede er noen ganger det viktigste. To år etter ble landene enige om å slutte med gassene, og ozonlaget er i ferd med å bli bedre.
+5 # Alexander Fleming fant penicillin fordi mugg hadde ødelagt et forsøk. Hvorfor var det ikke **bare** flaks? # Han la merke til det rare og undersøkte det # Han hadde planlagt muggen i mange år|Muggen fortalte ham hva den kunne brukes til|Det var han som fant opp muggen # Mange hadde sett mugg før. Fleming spurte: «Hvorfor er bakteriene borte rundt muggen?»
+5 # Hva er mest sannsynlig at forskere vil **endre** på de neste 50 årene? # Detaljer om hvordan hjernen virker # At jorda er omtrent rund|At stoffer er laget av atomer|At blodet går rundt i kroppen # Noe er testet så mange ganger at det er svært sikkert. På andre områder er det fortsatt mye å finne ut. # Hvilket område vet vi minst om i dag?
+5 # Før ble det sagt at dinosaurer var trege og nakne. Nå vet vi at mange hadde fjær. Dinosaurene er de samme. Hva er endret? # Hvilke fossiler vi har funnet, og hvordan vi ser på dem # Fossilene, som har fått fjær med årene|Reglene for hva som er lov å tegne|Ingenting, det er bare en mote # Naturen er den samme. Det er kunnskapen vår som vokser.`,
+  P: `1 # Kunnskap i naturfag kan bli bedre med nye målinger. # Det som står i en lærebok, kan aldri endres.
+1 # Nytt utstyr har ført til mange oppdagelser. # Oppdagelser kommer bare av å tenke lenge nok.
+2 # Forskere samarbeider og bygger på hverandre. # Hver forsker finner ut alt helt alene.
+2 # En god idé må ha belegg for å bli godtatt. # En god idé blir godtatt med en gang den blir sagt.
+3 # Kunnskap om naturen er kommet fra mange deler av verden. # Nesten all kunnskap om naturen kommer fra ett land.
+3 # Når flere får samme resultat, blir det sikrere. # Ett forsøk er alltid nok til å være helt sikker.
+4 # Forskere retter på feil, og det gjør kunnskapen sikrere. # At forskere retter på feil, viser at alt er gjetting.
+4 # Det finnes flere måter å forske på. # All forskning følger nøyaktig samme oppskrift.
+5 # Noe kunnskap er testet så mange ganger at den er svært sikker. # All kunnskap er like usikker.`,
+  B: `1 # oppdagelse # noe som fantes, men som ingen visste om
+1 # oppfinnelse # noe helt nytt som mennesker har laget
+2 # observasjon # noe vi har sett eller målt
+2 # belegg # det som støtter en påstand
+3 # kritikk # å lete etter feil for å gjøre arbeidet bedre
+3 # metode # måten noe er undersøkt på
+4 # forkaste # å slutte å bruke en idé som ikke stemmer
+4 # teori # en forklaring som er grundig testet mange ganger`,
+  Y: `1 # Mikroskopet gjorde det mulig å se [celler|planeter|kontinenter]. Kikkerten viste [måner|bakterier|atomer] rundt Jupiter.
+2 # Når andre får [samme|et annet|ikke noe] resultat, stoler vi mer på det. Derfor må forskere fortelle om [metoden|frisyren|alderen] sin.
+3 # Wegener hadde gode [observasjoner|bilder fra rommet], men han manglet en [forklaring|båt|idé]. Derfor tok det lang tid før ideen ble godtatt.
+4 # En [teori|gjetning|mening] i naturfag er en forklaring som er testet [mange ganger|aldri|av én person]. Det er ikke det samme som en [gjetning|måling|metode].`,
+  S: [
+    { n: [1, 4], sp: "Er dette en **oppdagelse** (det fantes fra før) eller en **oppfinnelse** (noen lagde det)?", k: ["Oppdagelse", "Oppfinnelse"], hint: "Fantes det i naturen før menneskene?", t: `0 # månene til Jupiter
+0 # bakterier
+0 # jordas indre kjerne
+0 # cellene i en plante
+0 # røntgenstrålene
+0 # at planter lager oksygen
+0 # tyngdekraften mellom sola og planetene
+1 # mikroskopet
+1 # kikkerten
+1 # batteriet
+1 # lyspæra
+1 # GPS-en i telefonen
+1 # vaskemaskinen
+1 # satellitten` },
+    { n: [2, 5], sp: "Gjør dette kunnskapen **sikrere** eller **mindre sikker**?", k: ["Sikrere", "Mindre sikker"], hint: "Kan andre sjekke det?", t: `0 # Flere grupper får samme resultat
+0 # Metoden er beskrevet nøye
+0 # Andre forskere har lett etter feil
+0 # Målingene er gjort med bedre utstyr
+0 # Forskerne forteller om det som gikk galt
+1 # Bare én har sett det, og bare én gang
+1 # Metoden er hemmelig
+1 # Målingene som ikke passet, er slettet
+1 # Den som betaler, bestemte svaret
+1 # Resultatet er aldri blitt sjekket av andre` }
+  ],
+  X: [[3, 1, 5, skiftQ], [1.2, 1, 5, skiftPar], [2.2, 1, 5, tidQ], [1.2, 3, 5, omkretsQ], [1.8, 1, 5, dataQ(D7H)]]
+});
+
+/* ============================== PARTIKKELMODELLEN I BRUK ============================== */
+/* Boks med partikler. slag: fast, vaske, gass. o: { avst: mellomrom i fast stoff, n: antall i gass, r, farge, blandet: annenhver farge, fart: streker som viser fart (0–2), tom: "luft" } */
+const GASSP = [[24, 26], [70, 48], [112, 22], [36, 78], [92, 92], [128, 66], [58, 108], [16, 110], [120, 112], [60, 16], [88, 66], [22, 52]], VASKEP = [[14, 113], [33, 116], [52, 112], [71, 116], [90, 113], [109, 116], [127, 112], [22, 96], [42, 97], [62, 95], [81, 98], [100, 95], [119, 96], [14, 80], [33, 79], [53, 78], [72, 80], [91, 78], [110, 79], [128, 79]];
+const pboks = (slag, { avst = 19, n = 9, r = 9, farge = "bla", blandet, fart = 0, b = 150, alt } = {}) => {
+  const p = slag === "fast" ? [0, 1, 2, 3].flatMap(y => [0, 1, 2, 3, 4].map(x => [70 + (x - 2) * avst, 126 - r - y * avst])) : slag === "vaske" ? VASKEP : GASSP.slice(0, n);
+  return F.svg(140, 130, `<rect x="2" y="2" width="136" height="126" rx="8" fill="#eef4fb" stroke="#6f97b4" stroke-width="2.4"/>` + p.map(([x, y], i) => (fart ? `<path d="M${x - r - 3} ${y - 3}h${-4 - fart * 4}M${x - r - 3} ${y + 3}h${-4 - fart * 4}" stroke="#a82a1e" stroke-width="1.8"/>` : "") + `<circle cx="${x}" cy="${y}" r="${r}" fill="${fv(blandet && i % 2 ? blandet : farge)}" stroke="#1d3557" stroke-width="1.6"/>`).join(""), { alt: alt || "Boks med partikler", maks: b });
+};
+/* Hverdagen forklart med partikler: grad # det som skjer # forklaringen # hvorfor de vanlige feilene er feil */
+const PFORK = R(`1 # Du kan presse sammen lufta i en sykkelpumpe. # Partiklene i gassen kommer nærmere hverandre # Det er mye tomrom mellom partiklene i en gass.
+1 # En isbit smelter på bordet. # Partiklene løsner fra de faste plassene sine # Partiklene er de samme. Det er bare måten de sitter på, som er endret.
+1 # Du kjenner lukta av appelsin i hele rommet. # Partikler fra appelsinen sprer seg i lufta # De farer rundt og blander seg med lufta helt av seg selv.
+1 # En stein beholder formen sin når du flytter den. # Partiklene holder hverandre på faste plasser # I et fast stoff rister partiklene, men de bytter ikke plass.
+2 # Saft sprer seg i et glass vann uten at du rører. # Partiklene beveger seg og blander seg # Partikler i en væske er aldri i ro. Dette heter **diffusjon**.
+2 # Te trekker mye raskere i varmt vann enn i kaldt. # Partiklene beveger seg raskere når det er varmt # Høyere temperatur betyr at partiklene har større fart.
+2 # Våte klær tørker på snora selv om det bare er 15 °C. # De raskeste partiklene slipper løs fra overflaten # Vannet trenger ikke koke for å fordampe.
+2 # En ballong blir mindre når du legger den i fryseren. # Partiklene beveger seg saktere og dytter mindre # Ingen partikler er borte. Tar du ballongen ut, blir den stor igjen.
+3 # Jernbaneskinner blir litt lengre på en varm dag. # Partiklene rister mer og trenger større plass # Partiklene vokser ikke. Det er avstanden mellom dem som øker. Dette heter **varmeutvidelse**.
+3 # Du fryser når du er våt og det blåser. # De raskeste partiklene drar og tar med seg energi # De som er igjen på huden, er de langsomste. Derfor blir huden kaldere.
+3 # En metallskje i varm suppe blir varm i skaftet også. # Partiklene dytter bort i naboene, bortover skjeen # Varme er bevegelse som går videre fra partikkel til partikkel. Det heter **varmeledning**.
+3 # Sykkeldekket blir hardt når du pumper. # Flere partikler treffer innsiden hvert sekund # **Trykket** kommer av alle de små støtene mot veggen.
+4 # En lukket flaske full av vann sprekker i fryseren. # Partiklene i is sitter i et mønster med mer tomrom # Vann er uvanlig: Isen tar cirka 9 % større plass enn vannet.
+4 # Én liter ris og én liter erter blir mindre enn to liter når du blander dem. # De små legger seg i mellomrommene mellom de store # Slik er det med partikler også: Vann og sprit blandet tar litt mindre plass enn hver for seg.
+4 # Varmt vann ligger ofte øverst i en innsjø om sommeren. # Partiklene er litt lengre fra hverandre, så vannet er lettere # Samme volum varmt vann har færre partikler og mindre masse.
+4 # Du skrur korken på en tom plastflaske høyt på fjellet. Nede ved havet er flaska klemt litt sammen. # Partiklene utenfor dytter hardere enn de innenfor # Det er flere luftpartikler per liter nede ved havet enn høyt oppe.
+5 # Et termometer med væske viser høyere tall i varmen. # Væsken trenger større plass og stiger i røret # Partiklene beveger seg raskere og dytter hverandre litt lenger fra hverandre.
+5 # Støvkorn i en solstråle hopper og danser uten at det blåser. # Usynlige luftpartikler støter borti støvet hele tiden # Slik ble folk overbevist om at partikler virkelig finnes. Det heter brownske bevegelser. Men også små luftstrømmer flytter støv.
+5 # Heliumballongen er slapp neste dag, selv om knuten er tett. # De bitte små partiklene siver ut gjennom gummien # Heliumpartikler er mye mindre enn de fleste andre partikler.
+5 # Du kan lukte forskjell på parfyme som er sprayet, og parfyme i lukket flaske. # Partiklene må komme helt inn i nesa for at du skal lukte # Er flaska tett, kommer det ingen partikler ut.`).map(([n, h, svar, mer]) => ({ n: +n, h, svar, mer }));
+const PFEIL = ["Partiklene blir større hver for seg", "Partiklene smelter og blir myke", "Partiklene blir borte og kommer tilbake", "Partiklene slutter helt å bevege seg", "Partiklene blir til et annet stoff", "Partiklene krymper og blir til støv", "Lufta mellom partiklene blir til vann"];
+const pforkQ = (r, n) => { const l = PFORK.filter(y => Math.abs(y.n - n) < 2), x = r.av(l); return r.sjanse(.7) ? { type: "valg", sp: `${x.h}\n\nHva forklarer det best?`, svar: x.svar, feil: r.trekk(PFEIL, 3), losning: `${pkt(x.svar)} ${x.mer}`, hint: "Partiklene selv forandrer seg ikke. Det er farten, plassen eller avstanden som gjør det." } : { type: "par", sp: "Hvilken forklaring hører til hvilken hendelse?", ...(t => ({ par: t.map(y => [y.h, y.svar]), losning: t.map(y => `${y.h} ${pkt(y.svar)}`).join("\n") }))(r.trekk(l, 3)), hint: "Se for deg partiklene i hver av hendelsene." }; };
+/* Smelte- og kokepunkt i hele grader */
+const SK = [["vann", 0, 100], ["jern", 1538, 2862], ["kvikksølv", -39, 357], ["oksygen", -219, -183], ["nitrogen", -210, -196], ["bly", 327, 1749], ["etanol (sprit)", -114, 78], ["svovel", 115, 445], ["klor", -101, -34], ["bordsalt", 801, 1465], ["tinn", 232, 2602], ["aluminium", 660, 2470]];
+const FASE3 = [["fast", "på faste plasser, og rister"], ["flytende", "tett sammen, men glir forbi hverandre"], ["gass", "langt fra hverandre, og farer rundt"]];
+const fasepQ = (r, n) => {
+  const [s, sm, ko] = r.av(SK.slice(0, n < 3 ? 5 : 12)), f = r.hel(0, 2), rund = v => Math.round(v / 5) * 5, T = [sm - r.av([20, 45, 80]), rund((sm + ko) / 2), ko + r.av([20, 45, 80])][f], t = Math.max(T, -270);
+  if (f === 0 && t >= sm || f === 1 && (t <= sm || t >= ko)) return fasepQ(r, n);
+  const los = `${stor1(s)} smelter ved ${tall(sm)} °C og koker ved ${tall(ko)} °C. ${tall(t)} °C er ${["lavere enn smeltepunktet", "mellom de to", "høyere enn kokepunktet"][f]}. Da er stoffet ${["fast", "flytende", "en gass"][f]}, og partiklene ligger ${FASE3[f][1].replace("ligger ", "")}.`;
+  if (n > 2 && r.sjanse(.4)) { const l = r.trekk(SK, 3), t2 = r.av([20, -50, 150, 500, 900]), ok = l.every(x => Math.abs(x[1] - t2) > 3 && Math.abs(x[2] - t2) > 3); if (ok) return { type: "sorter", sp: `Hvilken fase har stoffene ved **${tall(t2)} °C**?`, fig: F.tabell([["Stoff", "Smelter", "Koker"], ...l.map(x => [x[0], tall(x[1]) + " °C", tall(x[2]) + " °C"])]), kurver: ["Fast", "Flytende", "Gass"], ting: l.map(x => [x[0], t2 < x[1] ? 0 : t2 < x[2] ? 1 : 2]), losning: l.map(x => `${stor1(x[0])}: ${t2 < x[1] ? `kaldere enn smeltepunktet, fast` : t2 < x[2] ? "mellom de to, flytende" : "varmere enn kokepunktet, gass"}.`).join("\n"), hint: "Kaldere enn smeltepunktet: fast. Varmere enn kokepunktet: gass." }; }
+  return { type: "valg", sp: `**${stor1(s)}** smelter ved ${tall(sm)} °C og koker ved ${tall(ko)} °C.\n\nHvordan er partiklene ved **${tall(t)} °C**?`, svar: stor1(FASE3[f][1]), feil: [...FASE3.filter((_, i) => i !== f).map(x => stor1(x[1])), "Helt stille og uten mellomrom"], losning: los, hint: "Finn først ut om det er kaldere enn smeltepunktet, eller varmere enn kokepunktet." };
+};
+/* Rent stoff eller blanding, sett tett på */
+const BOKSER = [["grunn", { O2: 7 }, "ett grunnstoff"], ["grunn", { N2: 7 }, "ett grunnstoff"], ["grunn", { He: 9 }, "ett grunnstoff"], ["grunn", { H2: 8 }, "ett grunnstoff"], ["forb", { H2O: 7 }, "én kjemisk forbindelse"], ["forb", { CO2: 6 }, "én kjemisk forbindelse"], ["bland", { O2: 3, N2: 5 }, "en blanding"], ["bland", { H2O: 4, CO2: 3 }, "en blanding"], ["bland", { He: 4, O2: 4 }, "en blanding"], ["bland", { H2O: 4, O2: 3 }, "en blanding"], ["bland", { N2: 4, CO2: 3 }, "en blanding"]];
+const boksQ = (r, n) => { const x = r.av(BOKSER), fro = r.hel(1, 9), V = { grunn: "Ett grunnstoff: Alle atomene er like", forb: "Én kjemisk forbindelse: Like molekyler av ulike atomer", bland: "En blanding: Flere slags molekyler eller atomer" };
+  if (n > 2 && r.sjanse(.45)) { const v = r.av(["bland", "forb", "grunn"]), rik = r.av(BOKSER.filter(b => b[0] === v)), gal = r.trekk(BOKSER.filter(b => b[0] !== v), 2), i = r.hel(0, 2), l = [...gal]; l.splice(i, 0, rik); return { type: "valg", sp: `Hvilken boks viser ${{ grunn: "et rent **grunnstoff**", forb: "en ren **kjemisk forbindelse**", bland: "en **blanding**" }[v]}?`, fig: rad(l.map((b, j) => [F.partikkelboks(b[1], { fro: fro + j, r: 14, alt: "Boks " + "ABC"[j] }), "Boks " + "ABC"[j]]), 108), valg: ["Boks A", "Boks B", "Boks C"], svar: "Boks " + "ABC"[i], losning: `Boks ${"ABC"[i]} viser ${rik[2]}. ${V[v]}.`, hint: "Se først om alle partiklene er like. Se så om hver partikkel er bygd av ulike atomer." }; }
+  return { type: "valg", sp: "Her er stoffet sett svært tett på. Hva viser boksen?", fig: F.partikkelboks(x[1], { fro, r: 14 }), valg: Object.values(V), svar: V[x[0]], losning: `Boksen viser ${x[2]}. I et rent stoff er alle partiklene like. I en blanding er det flere slags.`, hint: "Er alle partiklene like? Er hver partikkel laget av like eller ulike kuler?" }; };
+const psimQ = (r, n) => { const v = r.des(0, 1, 2); if (v < .5) { const f = r.hel(0, 2), t = [[-60, -5], [5, 95], [105, 200]][f], ord = [["sitter på faste plasser og rister", "is"], ["glir forbi hverandre, men holder seg tett", "vann"], ["farer rundt langt fra hverandre", "vanndamp"]][f], st = r.av([-100, 60, 180].filter(q => q < t[0] || q > t[1])); return { type: "sim", sp: `Still temperaturen slik at vannpartiklene **${ord[0]}**.`, sim: "partikkelsim", start: { t: st }, maal: { temperatur: t }, riktige: { t: r.av([[-40], [40], [140]][f]) }, losning: `Da er det ${ord[1]}. Vann fryser ved 0 °C og koker ved 100 °C.`, hint: `Hvilken fase er det når partiklene ${ord[0]}?` }; }
+  const s = r.sjanse(.5); return { type: "sim", sp: s ? "Varm opp isen til det er **både is og vann** i begeret samtidig." : "Varm opp til vannet **koker**, så det er både vann og damp samtidig.", sim: "oppvarming", start: { q: s ? 0 : 20 }, maal: { del: s ? 2 : 4 }, riktige: { q: s ? 20 : 73 }, losning: s ? "Mens isen smelter, står temperaturen på 0 °C. Varmen går til å løsne partiklene fra de faste plassene." : "Mens vannet koker, står temperaturen på 100 °C. Varmen går til å skille partiklene helt fra hverandre.", hint: "Se på grafen. Der den er flat, skifter stoffet fase." }; };
+const D7P = [
+  { n: [1, 5], ut: true, hva: "En klasse dryppet konditorfarge i vann og målte tiden før hele glasset var farget.", x: ["Vannet", "°C"], y: ["Tid", "min"], xs: [5, 20, 40, 60, 80], ys: [42, 26, 14, 8, 5], sl: .6, vis: "linje", q: `1 # Hva skjer når vannet er varmere? # Fargen sprer seg raskere # Fargen sprer seg saktere|Fargen forsvinner helt|Det skjer ingenting nytt # Tiden blir kortere og kortere jo varmere vannet er.
+2 # Hva er forklaringen? # Vannpartiklene beveger seg raskere når det er varmt # Fargen er lettere i varmt vann og flyter opp|Partiklene blir større når det er varmt|Kaldt vann har ingen partikler # Raske partikler støter mer og blander fargen fortere.
+3 # Omtrent hvor lang tid vil det ta ved 30 °C? # rundt 20 minutter # rundt 5 minutter|rundt 40 minutter|rundt 60 minutter # 30 °C ligger mellom 20 og 40 °C. Da ligger tiden mellom 26 og 14 minutter. # Mellom hvilke to målinger ligger 30 °C?
+4 # Hva må de holde likt i alle glassene for at målingene skal være rettferdige? # Vannmengden og antall dråper farge # Temperaturen på vannet og tiden|Hvem som ser på glasset hele tiden|Hvor mange glass de har på bordet # Temperaturen er det de endrer, og tiden er det de måler. Resten holdes likt.
+5 # Noen sier: «I vann på 0 °C ville fargen aldri spre seg.» Stemmer det? # Nei, partiklene beveger seg også når det er kaldt # Ja, for ved 0 °C stopper alle partikler opp|Ja, for fargen fryser fast på bunnen|Nei, for kaldt vann blander seg aller raskest # Partiklene beveger seg ved alle temperaturer vi møter. Det går bare saktere. # Er partiklene i ro når det er kaldt?` },
+  { n: [2, 5], hva: "Like mye luft ble stengt inne i en sprøyte. Klassen leste av volumet ved ulike temperaturer.", x: ["Temperatur", "°C"], y: ["Volum", "mL"], xs: [0, 20, 40, 60, 80], ys: [46.6, 50, 53.4, 56.8, 60.2], sl: .2, vis: "linje", q: `2 # Hva skjer med lufta når den varmes opp? # Den tar større plass # Den tar mindre plass|Den blir til vann|Det kommer mer luft inn # Volumet øker, men sprøyta er stengt. Det er like mange partikler hele tiden.
+3 # Hvorfor øker volumet? # Partiklene får større fart og dytter stempelet ut # Hver partikkel vokser når den blir varm|Det blir flere partikler inni sprøyta|Stempelet blir lettere av varmen # Partiklene støter hardere og oftere mot stempelet.
+4 # Massen av lufta ble målt ved 0 °C og ved 80 °C. Hva viste målingene? # Samme masse, for ingen partikler kom inn eller ut # Større masse ved 80 °C, for volumet var større|Mindre masse ved 80 °C, for varm luft er borte|Ingenting, for luft har ikke masse # Massen avhenger av hvor mange partikler det er, ikke av hvor stor plass de tar.
+5 # Varm luft tar større plass, men har samme masse. Hva kan det forklare? # Hvorfor en varmluftsballong stiger # Hvorfor stein synker i vann|Hvorfor magneter trekker på jern|Hvorfor månen har faser # Varm luft er **tynnere**: Hver liter veier mindre enn en liter kald luft rundt.` },
+  { n: [3, 5], hva: "Ingeniører målte hvor mye lengre en stålbro på 1000 meter blir i varmen, sammenlignet med 0 °C.", x: ["Temperatur", "°C"], y: ["Lengre", "cm"], xs: [0, 10, 20, 30], ys: [0, 12, 24, 36], vis: "tabell", q: `3 # Hva sier tabellen? # Hver tiende grad gjør broen 12 cm lengre # Broen blir 12 cm lang når det er varmt|Broen krymper når det blir varmere|Broen er like lang hele året # Mønsteret er jevnt: 12 cm for hver 10 °C.
+4 # Hvor mye lengre er broen ved 25 °C enn ved 0 °C? # 30 cm # 25 cm|24 cm|36 cm # Det er 1,2 cm for hver grad. $25\\cdot1{,}2=30$. # Finn ut hvor mye lengre broen blir for hver grad.
+5 # Broer har små åpninger mellom delene i veien. Hva hadde skjedd uten dem? # Broen kunne ha bøyd seg og sprukket en varm dag # Broen hadde blitt tyngre for hver sommer|Bilene hadde glidd fortere om vinteren|Partiklene hadde lekket ut gjennom stålet # Når partiklene rister mer og trenger plass, må stålet ha et sted å utvide seg.` }
+];
+Object.assign(FIG, {
+  tre: () => rad([[pboks("fast"), "fast"], [pboks("vaske"), "væske"], [pboks("gass"), "gass"]], 105),
+  skinne: () => rad([[pboks("fast", { avst: 19, r: 9 }), "kald"], [pboks("fast", { avst: 23, r: 9, fart: 1 }), "varm: større avstand, like store partikler"]], 150),
+  trykk: () => rad([[pboks("gass", { n: 5 }), "få partikler: lavt trykk"], [pboks("gass", { n: 12 }), "mange partikler: høyt trykk"]], 150),
+  isvann: () => F.tabell([["Vann", "Is"], ["1 liter", "1,09 liter"], ["partiklene ligger tett", "partiklene sitter i et mønster med tomrom"], ["1 kg", "1 kg"]]),
+  rent: () => rad([[F.partikkelboks({ O2: 6 }, { r: 14 }), "grunnstoff"], [F.partikkelboks({ H2O: 6 }, { r: 14 }), "forbindelse"], [F.partikkelboks({ O2: 3, N2: 4 }, { r: 14 }), "blanding"]], 108)
+});
+lag({
+  id: "nf7-partikkelmodell", kap: "Stoffer og partikler", navn: "Partikkelmodellen i bruk", ikon: "🫧", om: "Forklar hverdagen med de minste bitene som finnes i alt.",
+  forklar: () => [
+    { t: "Hvorfor blir en ballong liten i fryseren og stor igjen på kjøkkenet? Hvorfor fryser du når du er våt? Svaret er det samme på begge: **partiklene**. Du kjenner allerede de tre fasene. Nå skal du bruke modellen til å forklare nesten hva som helst.", f: FIG.tre() },
+    { t: "Den viktigste regelen: **Høyere temperatur = partiklene beveger seg raskere.** Dra i glideren. Selv i is på minus 50 °C rister de. De er aldri helt i ro.", f: F.sim("partikkelsim", { t: -50 }) },
+    { t: "Når partiklene rister mer, trenger de større plass. Derfor blir en lang stålbro lengre på en varm dag. Pass på en vanlig feil: Partiklene **vokser ikke**. Det er **avstanden** mellom dem som øker.", f: FIG.skinne() },
+    { t: "Partikler i en gass farer rundt og treffer veggene. Alle de små støtene kaller vi **trykk**. Pumper du inn flere partikler, blir det flere støt, og dekket blir hardt. Blir det varmere, blir støtene hardere.", f: FIG.trykk() },
+    { t: "Partikler blander seg helt av seg selv, fordi de er i bevegelse. Det heter **diffusjon**. Prøv ved 0 °C og ved 80 °C. Hva skjer raskest?", f: F.sim("diffusjon", { temp: 0, stor: "sma" }) },
+    { t: "Hvorfor kjøler svette? I en væske har partiklene **ulik** fart. De raskeste klarer å slippe løs fra overflaten. Da er de langsomste igjen, og huden blir kaldere. Å fordampe tar altså energi fra det som er igjen." },
+    { t: "Vann er spesielt. I is sitter partiklene i et mønster med mye tomrom. Derfor **utvider** vannet seg når det fryser, og isen flyter. De fleste andre stoffer gjør det motsatte.", f: FIG.isvann() },
+    { t: "Partiklene viser også forskjellen på **rene stoffer** og **blandinger**. Er alle partiklene like, er stoffet rent. Er det flere slags, er det en blanding. Lufta du puster i, er en blanding.", f: FIG.rent() },
+    { t: "Hva viser modellen ikke? Partiklene har ikke farge, og de er ikke runde kuler. Mellom dem er det **ingenting**, ikke luft. Luft er jo selv partikler! Én partikkel er heller ikke våt, myk eller varm. Slikt er egenskaper hos mange partikler sammen.\n\n**Husk:** varmere = raskere og litt lengre avstand. Partiklene selv er de samme hele tiden." }
+  ],
+  Q: `1 # Hva betyr det at noe blir **varmere**, sett med partikler? # Partiklene beveger seg raskere # Partiklene blir flere|Partiklene blir større~Partiklene er like store. Det er farten som øker.|Partiklene får en ny farge # Temperatur handler om hvor fort partiklene beveger seg.
+1 # Hva er det **mellom** partiklene i en gass? # Ingenting # Luft~Luft er selv laget av partikler. Mellom dem er det tomt.|Vann|Støv # Det er tomrom mellom partiklene. Derfor kan en gass presses sammen. # Luft er også laget av partikler.
+1 # I hvilken fase er partiklene lengst fra hverandre? # gass # fast stoff|væske|Det er likt i alle # I en gass farer partiklene rundt med mye tomrom mellom seg.
+1 # Hva er det samme for is, vann og vanndamp? # Partiklene # Formen|Temperaturen|Hvor stor plass de tar # Alle tre er bygd av de samme vannpartiklene. # Hva er isen laget av?
+1 # Hvor sitter partiklene på faste plasser? # I en stein # I melk|I lufta|I vanndamp # Steinen er et fast stoff. Partiklene rister, men bytter ikke plass. # Hvilken av dem er et fast stoff?
+2 # Hva er **diffusjon**? # At partikler sprer seg og blander seg av seg selv # At partikler blir borte når vi ikke ser på dem|At et stoff blir til et helt nytt stoff|At partikler fester seg i bunnen # Partiklene er alltid i bevegelse. Derfor blander de seg uten at vi rører.
+2 # Hva skjer med partiklene i en ballong når du legger den i fryseren? # De beveger seg saktere # De fryser fast i gummien|De blir halvparten så mange|De blir mye mindre # Lavere fart gir svakere støt mot gummien, og ballongen krymper.
+2 # Hvorfor er det nesten umulig å presse sammen vann? # Partiklene ligger allerede tett # Partiklene er laget av stål|Vann har ingen partikler|Partiklene står helt stille # I en gass er det mye tomrom. I en væske er det nesten ikke noe.
+2 # Hva er **trykket** fra en gass? # Alle støtene partiklene gir mot veggen # Hvor mye gassen lukter i rommet|Hvor varm hver partikkel er å ta på|Hvor mye plass det er i flaska # Mange og harde støt gir høyt trykk.
+3 # Hva er riktig om partiklene i en varm bit jern? # De er like store som før, men rister mer # De er større enn i en kald bit jern|De har begynt å smelte hver for seg|De er blitt røde og varme å ta på # Partiklene forandrer seg ikke. Farten og avstanden gjør det.
+3 # Hvorfor er dører av tre trangere om sommeren, mens en jernport kan bli trangere en varm dag? # Tre tar opp fuktighet, og jernet utvider seg av varmen # Begge to får flere partikler av sola|Dørene er tyngre om sommeren|Partiklene i dem krymper når det er varmt # Her er det to ulike årsaker. I treet kommer det vannpartikler inn. I jernet øker avstanden mellom partiklene.
+3 # Du åpner en flaske parfyme i et hjørne. Når kjennes lukta i motsatt hjørne raskest? # Når rommet er varmt # Når rommet er kaldt|Når det er mørkt i rommet|Det går like fort uansett # Raskere partikler sprer seg fortere. # Hva gjør temperaturen med farten til partiklene?
+3 # Hvorfor blir ikke havet kokende varmt når du heller en gryte kokende vann i det? # Energien blir delt på svært mange partikler # Havet har ingen partikler som kan bli varme|Kokende vann blir til salt i havet|Varme partikler synker til bunnen # De raske partiklene støter borti de andre og deler farten sin med så mange at vi ikke merker noe.
+3 # Hvorfor flyter is på vann? # Isen har mer tomrom mellom partiklene # Ispartikler er lettere enn vannpartikler|Isen er full av luftbobler, ellers sank den|Kalde ting flyter alltid på varme ting # Partiklene er like tunge. Men i isen er det litt færre av dem per liter.
+4 # Du veier en lukket flaske med is. Isen smelter. Hva viser vekta nå? # Det samme som før # Mer, for vann er tyngre enn is|Mindre, for isen er borte|Null, for alt er smeltet # Like mange partikler gir lik masse. Det er bare plassen de tar, som endrer seg litt. # Har det kommet partikler inn eller ut?
+4 # Hvorfor lager vi mellomrom mellom delene i lange broer? # Stålet trenger mer plass når det er varmt # Vannet skal kunne renne rett gjennom|Partiklene skal få frisk luft|Broen skal bli lettere å rydde for snø # Varmen gjør at partiklene rister mer og trenger større avstand.
+4 # Tre glass har like mye vann og sukker. A er 5 °C, B er 40 °C, C er 80 °C. I hvilket glass løser sukkeret seg raskest? # C # A|B|Like raskt i alle # Varme partikler støter hardere og oftere mot sukkeret. # I hvilket glass har partiklene størst fart?
+4 # En væske fordamper fra huden, og huden blir kald. Hvor er energien blitt av? # De raske partiklene tok den med seg # Den ble til nye partikler i huden|Den ble borte for alltid|Den ble til frost på innsiden av kroppen # Energi blir ikke borte. Den flyttet med partiklene ut i lufta.
+5 # Du pumper luft i ballen inne og tar den med ut i kulda. Den blir slapp. Er det hull i den? # Ikke nødvendigvis, partiklene dytter svakere i kulda # Ja, en ball kan bare bli slapp av et hull|Ja, for kalde partikler lager hull i gummien|Nei, for kulda har fjernet partiklene # Ta den inn i varmen igjen. Blir den hard, var det bare temperaturen. # Hvordan kan du teste det?
+5 # Hvorfor sier vi at **én** vannpartikkel ikke er våt? # Å være våt handler om mange partikler sammen # Vannpartikler er alltid frosne inni|Én partikkel er for varm til å være våt|Fordi vannpartikler er laget av luft # Egenskaper som våt, hard, myk og varm hører til stoffet, ikke til hver enkelt partikkel.
+5 # Hva er den **største** svakheten ved å tegne vannpartikler som blå kuler? # Tegningen gir dem en form og farge de ikke har # Kulene er for få til å fylle hele boksen|Kuler kan ikke tegnes ved siden av hverandre|Partiklene er egentlig grønne og firkantede # Modellen er likevel nyttig, så lenge vi husker hva som er forenklet.
+5 # Månen har nesten ingen luft. Hvordan er trykket der? # Svært lavt, for nesten ingen partikler støter mot noe # Svært høyt, for det er veldig kaldt der|Akkurat som på jorda|Høyt om dagen og lavt om natta, som flo og fjære # Trykk krever støt. Uten partikler, ingen støt.`,
+  P: `1 # Partiklene beveger seg alltid, også i is. # Partiklene i is står helt stille.
+1 # Partiklene er like store i varmt og kaldt vann. # Partiklene blir større når vannet blir varmt.
+2 # Mellom partiklene i en gass er det tomt. # Mellom partiklene i en gass er det luft.
+2 # Når noe fordamper, finnes partiklene fortsatt. # Når noe fordamper, blir partiklene borte for alltid.
+3 # Varmeutvidelse betyr at avstanden mellom partiklene øker. # Varmeutvidelse betyr at hver partikkel vokser.
+3 # Vann utvider seg når det fryser. # Alle stoffer krymper når de fryser, også vann.
+3 # Massen er den samme når is smelter i et lukket glass. # Vannet veier mer enn isen det kom fra.
+4 # Å fordampe tar energi fra det som er igjen. # Å fordampe gjør det som er igjen, varmere.
+4 # Trykk er støt fra partikler mot en vegg. # Trykk er hvor tung hver partikkel er.
+5 # Én partikkel er verken hard, våt eller varm. # Partiklene i is er harde, og partiklene i vann er våte.`,
+  B: `1 # partikkel # en av de bittesmå bitene som stoffer er bygd av
+1 # fast stoff # partiklene sitter på faste plasser
+1 # væske # partiklene glir forbi hverandre
+1 # gass # partiklene farer rundt langt fra hverandre
+2 # diffusjon # at partikler sprer seg av seg selv
+2 # trykk # støtene fra partiklene mot en flate
+2 # tomrom # et sted uten noen partikler
+3 # varmeutvidelse # at noe tar større plass når det blir varmere
+3 # varmeledning # at bevegelse går videre fra partikkel til partikkel
+3 # rent stoff # et stoff der alle partiklene er like
+4 # blanding # flere slags partikler om hverandre
+4 # kokepunkt # temperaturen der en væske koker`,
+  K: `1 # Sorter fra **minst** til **mest** bevegelse hos partiklene. # is på −20 °C|vann på 10 °C|vann på 80 °C|vanndamp på 120 °C # Jo høyere temperatur, desto raskere beveger partiklene seg.
+2 # Du heller saft i et glass vann uten å røre. Hva skjer? # Safta ligger på bunnen|Partiklene støter borti hverandre|Fargen sprer seg oppover|Hele glasset har lik farge # Det tar tid, men partiklene ordner det selv.
+3 # Du er våt etter badet. Forklar hvorfor du fryser. # Vannpartiklene på huden har ulik fart|De raskeste slipper løs|De langsomste blir igjen|Vannet på huden blir kaldere|Huden mister varme til vannet # Å fordampe tar energi.
+4 # En ballong tas fra varm stue til kald fryser. Hva skjer? # Lufta inni blir kaldere|Partiklene får lavere fart|Støtene mot gummien blir svakere|Ballongen krymper # Alle partiklene er fortsatt inni.`,
+  Y: `1 # Når is smelter, [løsner|vokser|forsvinner] partiklene fra de faste plassene. Partiklene er [de samme|helt nye|mye større].
+2 # Når det blir varmere, beveger partiklene seg [raskere|saktere]. Da sprer lukt seg [fortere|saktere] i rommet.
+3 # En stålbro blir [lengre|kortere] om sommeren, fordi [avstanden mellom partiklene|størrelsen på partiklene|antallet partikler] øker.
+4 # Når svetten fordamper, forsvinner de [raskeste|langsomste] partiklene først. Det som er igjen, blir [kaldere|varmere].
+5 # Presser du sammen en gass, blir partiklene [like mange|flere|færre], men de støter [oftere|sjeldnere] mot veggen. Da øker [trykket|massen].`,
+  S: [
+    { n: [1, 4], sp: "Hvilken fase passer beskrivelsen til?", k: ["Fast stoff", "Væske", "Gass"], hint: "Tenk på hvor tett partiklene er, og om de kan bytte plass.", t: `0 # Partiklene rister på faste plasser
+0 # Stoffet beholder formen sin
+0 # en spiker av jern
+1 # Partiklene glir forbi hverandre
+1 # Stoffet tar form etter glasset, men fyller det ikke
+1 # olivenolje ved 20 °C
+2 # Partiklene farer rundt i hele rommet
+2 # Stoffet kan lett presses sammen
+2 # lufta i en ballong
+2 # Det er mye tomrom mellom partiklene` },
+    { n: [2, 5], sp: "Gassen i en **lukket metallboks** blir varmere. Hva øker, og hva er uendret?", k: ["Øker", "Er uendret"], hint: "Boksen er lukket og stiv. Hva kan endre seg da?", t: `0 # farten til partiklene
+0 # trykket mot veggene
+0 # hvor hardt partiklene støter
+0 # hvor ofte partiklene treffer veggen
+0 # temperaturen på gassen
+1 # antall partikler # Ingen kommer inn eller ut.
+1 # størrelsen på hver partikkel
+1 # massen av gassen # Like mange partikler gir samme masse.
+1 # hva slags stoff det er` }
+  ],
+  X: [[3, 1, 5, pforkQ], [1.8, 1, 5, fasepQ], [1.6, 2, 5, boksQ], [1.6, 1, 4, psimQ], [2.2, 1, 5, dataQ(D7P)]],
+  rask: r => { const [s, sm, ko] = r.av(SK), f = r.hel(0, 2), t = [Math.max(sm - 30, -270), Math.round((sm + ko) / 2), ko + 40][f]; return { q: `${stor1(s)} smelter ved ${tall(sm)} °C og koker ved ${tall(ko)} °C. Fase ved ${tall(t)} °C?`, svar: ["fast", "flytende", "gass"][f], feil: ["fast", "flytende", "gass"].filter((_, i) => i !== f) }; }
+});
 }

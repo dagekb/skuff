@@ -1193,7 +1193,7 @@ bilde("refleks", {
 bilde("aksjonspotensial", {
   navn: "Et nervesignal: aksjonspotensialet", b: 400, h: 290, bunn: "lab",
   deler: {
-    hvile: ["hvile", [76, 198], [90, 168, "middle"], "Innsiden er omtrent 70 millivolt mer negativ enn utsiden. Natrium-kalium-pumpen holder det slik."],
+    hvile: ["hvile", [76, 198], [90, 168, "middle"], "Innsiden er omtrent 70 millivolt mer negativ enn utsiden, mest fordi kaliumioner lekker ut. Natrium-kalium-pumpen holder forskjellen i konsentrasjon ved like."],
     terskel: ["terskel", [122, 175], [140, 122, "end"], "Kommer spenningen hit, omtrent −55 mV, går signalet av seg selv. Ellers skjer det ingenting."],
     opp: ["natrium inn", [156, 96], [140, 54, "end"], "Natriumkanalene åpner seg, og positive natriumioner strømmer inn i cellen."],
     ned: ["kalium ut", [205, 130], [240, 68, "start"], "Natriumkanalene stenger, kaliumkanalene åpner seg, og positive kaliumioner strømmer ut."],

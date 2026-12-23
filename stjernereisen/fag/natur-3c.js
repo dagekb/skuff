@@ -251,7 +251,7 @@ ferdighet({
     { t: "Slik ser musklene ut **bakfra**. Den største er den du sitter på. Kjenn også den tykke **senen** over hælen. Sener fester muskler til knokler.", f: F.bilde("musklerbak", { utforsk: BAK }) },
     { t: "En muskel kan bare **trekke**, ikke dytte. Derfor arbeider de ofte to og to. **Biceps** bøyer armen, og **triceps** strekker den. **Prøv selv!**", f: F.sim("arm") },
     { t: "Noen muskler styrer du selv, som armen. Andre går av seg selv, som **hjertet**. Tenk om du måtte huske å slå med hjertet hele natta!", f: kort([["👋", "styrer selv"], ["❤️", "av seg selv"]]) },
-    { t: "Når du løper, trenger musklene mer **oksygen**. Da slår hjertet fortere. **Dra i glideren** og se på pulsen.", f: F.sim("puls", { i: 0, a: 8 }, { vis: ["i"] }) },
+    { t: "Når du løper, trenger musklene mer **oksygen**. Da slår hjertet fortere. **Dra i glideren** og se på pulsen. Tallet ved hjertet er slag i minuttet.", f: F.sim("puls", { i: 0, a: 8 }, { vis: ["i"], avlesning: false }) },
     { t: "Prøv selv: Tell pulsen på halsen eller håndleddet i **30 sekunder**. Hopp tjue ganger, og tell igjen. Hva skjedde?", f: kort([["🧍", "tell"], "→", ["🤸", "hopp"], "→", ["🧍", "tell"]]) },
     { t: "**Husk:** Muskler **trekker** i knoklene. De arbeider ofte **to og to**, og de blir **sterkere** når du bruker dem.", f: F.bilde("muskler", { maks: 240, lys: ["biceps"], alt: "Musklene i kroppen. Biceps lyser" }) }
   ],
