@@ -68,7 +68,7 @@ const ordtall10 = s => (s.replace(/[*_]/g, "").match(/[A-Za-zÆØÅæøåéèê�
 const setninger10 = s => s.replace(/\[\d\]/g, "").replace(/\s+/g, " ").match(/[^.!?]+[.!?]+[»]?/g).map(x => x.trim()).filter(x => ordtall10(x));
 const rytme10 = (tekst, navn, f = NES10) => { const L = setninger10(tekst).map(ordtall10), h = 20, m = Math.max(...L), k = Math.min(12, 470 / m); return ark10(640, 34 + L.length * (h + 6), t10(2, 20, navn, { s: 19, a: "start", v: 700 }) + L.map((n, i) => r10(48, 32 + i * (h + 6), n * k, h, f, 3) + t10(40, 48 + i * (h + 6), n, { s: 17, a: "end", v: 600 })).join(""), `${navn}. Antall ord i hver setning: ${L.join(", ")}.`, 560); };
 /* ---------- Setningen som ble igjen ---------- */
-const IGJEN10 = [["I august kjente vi ikke hverandre, og det var ikke noens feil.", 1320, "Iben"], ["Så kom Hodan. Ho sette seg.", 95, "Halvard"], ["Fire meter linoleum kan være bredere enn en fjord.", 268, "Iben"], ["Kommunen slo sammen to skoler og glemte bordene.", 342, "Iben"], ["Vi åt der vi sat, og vi sat der vi høyrde til.", 187, "Halvard"], ["Det var bare et bord. Det var vi som satte oss.", 41, "Iben og Halvard"], ["En i 9B tok på seg skylden og fikk 214 likerklikk.", 455, "en maskin, og så Iben"], ["(Et brunt bord på scenen.)", 14, "fjorten lysbilder"], ["Vi har bytt, for då må vi tenkje før vi seier noko.", 233, "Iben"], ["Vi treng ikkje seie at vi alltid kjem til å hugse kvarandre. Det gjer vi ikkje.", 402, "Halvard"], ["Set deg. Ta med mat.", 371, "Halvard og Iben"]];
+const IGJEN10 = [["I august kjente vi ikke hverandre, og det var ikke noens feil.", 1320, "Iben"], ["Så kom Hodan. Ho sette seg.", 95, "Halvard"], ["Fire meter linoleum kan være bredere enn en fjord.", 268, "Iben"], ["Kommunen slo sammen to skoler og glemte bordene.", 342, "Iben"], ["Vi åt der vi sat, og vi sat der vi høyrde til.", 187, "Halvard"], ["Det var bare et bord. Det var vi som satte oss.", 41, "Iben og Halvard"], ["En i 9B tok på seg skylden og fikk 214 likerklikk.", 455, "en maskin, og så Iben"], ["(Et brunt bord på scenen.)", 14, "fjorten lysbilder"], ["Vi har bytt, for då må vi tenkje før vi seier noko.", 233, "Iben"], ["Vi treng ikkje seie at vi alltid kjem til å hugse kvarandre. Det gjer vi ikkje.", 402, "Halvard"], ["Sett deg. Ta med mat.", 327, "Halvard og Iben"]];
 const igjen10 = nr => { const [s, n, hvem] = IGJEN10[nr - 1]; const bredder = [96, 88, 93, 71, 94, 90, 60]; const linjer = Array.from({ length: Math.max(2, Math.min(7, Math.round(n / 60))) }, (_, i) => `<div style="height:.5em;width:${bredder[i]}%;background:#bdb7a7;border-radius:3px;margin:.5em 0"></div>`).join("");
   return boks10(`<div style="display:flex;justify-content:space-between;gap:10px;font-size:.86em;font-weight:600;border-bottom:1px solid ${KANT10};padding-bottom:5px"><span>Utkast ${nr}, av ${escT(hvem)}</span><span>${nr === 8 ? n + " lysbilder" : n + " ord"}</span></div><div style="position:relative;padding:.1em 0"><div>${linjer}</div><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%"><path d="M2 94L97 8" stroke="${ROD10}" stroke-width="3" vector-effect="non-scaling-stroke" fill="none"/></svg></div><p style="margin:.5em 0 0;font-size:1.22em;font-weight:600;line-height:1.35">${escT(s)}</p>`, { b: 470, bg: "#fffefa", alt: `Utkast ${nr} er strøket. Igjen står: ${s}`, ekstra: "box-shadow:2px 3px 0 rgba(60,45,20,.12)" }); };
 // Talen så langt, til sammendraget
@@ -144,7 +144,7 @@ Noen begreper ligger så nær hverandre at de blir tatt for det samme. Forskjell
       { tab: [["Par", "Forskjellen", "I «Første dag»"], ["motiv og tema", "det du kan se, og det teksten handler om", "to grupper bord / å høre til, eller ikke"], ["symbol og metafor", "en ting i handlingen, og et bilde i språket", "gulvet / lampene «lå nede i det og fløt»"], ["forfatter og forteller", "den som skrev, og den som sier *jeg*", "Iben kan ha diktet opp hele samtalen"], ["tema og budskap", "hva det handler om, og hva teksten vil at du skal mene om det", "fellesskap / kanskje: noen må gå først"]] },
       { feil: "Gulvet er en metafor for avstanden mellom skolene.", rett: "Gulvet er et symbol på avstanden mellom skolene.\n\nGulvet finnes i fortellingen. Man kan gå på det. En metafor finnes bare i språket: Lampene ligger ikke virkelig og flyter noe sted." },
       `Bommer du på et slikt par, er ikke det en katastrofe. Den som skriver «gulvet kan stå for avstanden mellom dem», uten noe fagord, viser mer enn den som skriver «her brukes symbolikk» og går videre.`,
-      { eks: "Hvordan ville du svart på spørsmålet: *Hvordan viser teksten at jeg-personen er utenfor?*", f: null, los: ["**Finn stedet først.** «Hvorfor det ikke var ment for meg.» Der er det nesten sagt rett ut. Let også etter noe mindre tydelig: «Jeg har ikke vært der.»", "**Sett navn på grepet, hvis det har et navn.** Svaret «Jeg har ikke vært der» handler om noen få meter gulv. Det er *undertekst*: Hun sier noe om gulvet og mener noe om dem.", "**Si hva det gjør.** Svaret er litt morsomt, for hun snakker om andre siden av rommet som om det var et fremmed land. Så blir det mindre morsomt.", "**Hvorfor her?** Setningen står midt i teksten, rett før hun hører noen le. Først er avstanden en spøk, og så er den vond.", "**Skriv det ut:** «Da jeg-personen sier \"Jeg har ikke vært der\", snakker hun om gulvet, men underteksten er at de andre er fremmede. Det høres ut som en spøk, helt til latteren fra det andre bordet viser at hun gjerne skulle ha visst hva de lo av.»"] },
+      { eks: "Hvordan ville du svart på spørsmålet: *Hvordan viser teksten at jeg-personen er utenfor?*", f: null, los: ["**Finn stedet først.** «Hvorfor det ikke var ment for meg.» Der er det nesten sagt rett ut. Let også etter noe mindre tydelig: «Jeg har ikke vært der.»", "**Sett navn på grepet, hvis det har et navn.** Svaret «Jeg har ikke vært der» handler om noen få meter gulv. Det er *undertekst*: Hun sier noe om gulvet og mener noe om dem.", "**Si hva det gjør.** Svaret er litt morsomt, for hun snakker om andre siden av rommet som om det var et fremmed land. Så blir det mindre morsomt.", "**Hvorfor her?** Setningen står midt i teksten, rett før hun hører noen le. Først er avstanden en spøk, og så er den vond.", "**Skriv det ut:** «Da jeg-personen sier ‘Jeg har ikke vært der’, snakker hun om gulvet, men underteksten er at de andre er fremmede. Det høres ut som en spøk, helt til latteren fra det andre bordet viser at hun gjerne skulle ha visst hva de lo av.»"] },
       `### Når begrepet er i veien
 
 Et fagbegrep skal gjøre teksten kortere og klarere. Gjør det ikke det, lar du det ligge. «Forfatteren benytter seg av virkemidlet kontrast ved hjelp av kontraster» inneholder tre fine ord og ingen opplysning. En god prøve er å stryke fagordet og se hva som forsvinner. Forsvinner ingenting, var det pynt.`,
@@ -153,7 +153,7 @@ Et fagbegrep skal gjøre teksten kortere og klarere. Gjør det ikke det, lar du 
     ], oppg: [
       { grad: 1, sp: "Hvilket begrep fra tabellen passer?\na) Den som sier *jeg* i en novelle\nb) Det en person mener uten å si det\nc) Et tidlig hint om noe som kommer senere\nd) Den delen av argumentasjonen som vekker følelser", svar: "a) Forteller. b) Undertekst. c) Frampek. d) Patos." },
       { grad: 2, sp: "Symbol eller metafor?\na) I en roman henger det en nøkkel på veggen gjennom hele boka. Ingen bruker den.\nb) «Stemmen hans var en rusten hengsel.»\nc) I en film slukker lyset i vinduet i det øyeblikket gutten gir opp.", svar: "a) Symbol: Nøkkelen finnes i handlingen. b) Metafor: Hengselen finnes bare i språket. c) Symbol: Lyset slukker virkelig i filmen, men det betyr også noe mer." },
-      { grad: 3, sp: "Skriv om dette svaret med alle fire leddene: «I \"Første dag\" bruker forfatteren et bilde om lampene. Det gjør teksten spennende.»", svar: "For eksempel: «Fortelleren skriver at taklampene \"lå nede i\" gulvet \"og fløt\" (eksempel). Metaforen (begrep) gjør det blanke gulvet til vann, og da virker det farligere å krysse (virkning). Det passer i en tekst der ingen tør å gå over til de andre (hvorfor her).»" },
+      { grad: 3, sp: "Skriv om dette svaret med alle fire leddene: «I ‘Første dag’ bruker forfatteren et bilde om lampene. Det gjør teksten spennende.»", svar: "For eksempel: «Fortelleren skriver at taklampene ‘lå nede i’ gulvet ‘og fløt’ (eksempel). Metaforen (begrep) gjør det blanke gulvet til vann, og da virker det farligere å krysse (virkning). Det passer i en tekst der ingen tør å gå over til de andre (hvorfor her).»" },
       { grad: 4, sp: "Finn to steder i «Første dag» som viser at de to gruppene er like, og ikke forskjellige. Bruk minst ett fagbegrep når du forklarer hva stedene gjør med teksten.", svar: "For eksempel: «De lette etter noe de kjente igjen» gjelder også dem som har satt seg ved de hvite bordene. Og alle spiser den samme slags matpakka hver for seg. Man kan kalle det *ironi* (leseren ser likheten, men fortelleren gjør det ikke helt) eller peke på *synsvinkelen*: Vi ser bare fra den ene siden, så likheten må vi oppdage selv." },
       { grad: 5, sp: "Skriv en tekst på høyst 150 ord om et rom med to grupper i. Legg inn ett symbol, én metafor og én replikk med undertekst. Skriv deretter tre linjer der du forklarer grepene dine med fire ledd. Hva var vanskeligst: å lage grepet eller å forklare det?", svar: "Et godt svar har et symbol som *også* er en vanlig ting i rommet (en dør, en lysbryter, en ledig stol). Metaforen er ny, og replikken kan forstås bokstavelig. Forklaringen sier hva grepet har med tema å gjøre. Mange synes det er vanskeligst å forklare. Da er det ofte et tegn på at grepet var tilfeldig." }
     ], antall: 1 },
@@ -286,7 +286,7 @@ Da får du en tekst som henger sammen, og ikke en liste med tre overskrifter.
 
 > «Hodan bruker etos, patos og logos. Etos er at hun sier navnet sitt. Patos er at det trekker. Logos er at det er seks bord.»
 
-> «Hodan snakker til en rektor som nettopp har beklaget seg, og hun gjør noe uventet: Hun sier at hun tror på ham. Dermed kan han ikke forsvare seg, og problemet blir større. Når ingen har bestemt noe, er det heller ingen som kan ombestemme seg.»
+> «Hodan snakker til en rektor som nettopp har beklaget seg, og hun gjør noe uventet: Hun sier at hun tror på alle hun har spurt. Dermed kan ingen forsvare seg, og problemet blir større. Når ingen har bestemt noe, er det heller ingen som kan ombestemme seg.»
 
 Det første svaret er riktig. Ingenting i det er feil. Men det kunne vært skrevet om hvilken som helst tale, og leseren vet ikke noe nytt etterpå. Det andre bruker ikke et eneste fagbegrep i åpningen, og har likevel allerede sagt noe om situasjonen, grepet og virkningen. Fagbegrepene kan komme i neste avsnitt, når det er noe å feste dem til.
 
@@ -304,9 +304,9 @@ Hodan snakker nynorsk, og du svarer kanskje på bokmål. Da skriver du din egen 
   sam: ["Et fagbegrep er en forkortelse. Begrep, eksempel, virkning, og så: hvorfor her?", "Begynn i situasjonen: hvem, til hvem, hvorfor nå?", "Kairos er det rette øyeblikket. En unnskyldning blir dyrere for hver dag.", "Se etter det som mangler. Finnes det noen som handler i setningen?", "Sideordne det som er like viktig, og underordne bakgrunnen. Få verbet tidlig.", "Skriv for øret: én hovedsak per setning, og en kort etter en lang."],
   samf: saaLangt10(1) };
 
-const forside10 = () => { const B = [[118, 96], [350, 96], [582, 96], [118, 268], [350, 268], [582, 268], [118, 440], [350, 440], [582, 440], [118, 612], [350, 612], [582, 612]]; const krakk = (x, y) => c10(x, y + 3, 15, "rgba(20,40,34,.22)") + c10(x, y, 15, "#e9ede9", `stroke="#a9b5ae" stroke-width="2"`);
+const forside10 = () => { const B = [[118, 96], [350, 96], [582, 96], [118, 268], [350, 268], [582, 268], [118, 440], [350, 440], [582, 440], [118, 612], [350, 612]]; const krakk = (x, y) => c10(x, y + 3, 15, "rgba(20,40,34,.22)") + c10(x, y, 15, "#e9ede9", `stroke="#a9b5ae" stroke-width="2"`);
   const bord = ([x, y], brun) => [-52, 0, 52].map(d => krakk(x + d, y - 50) + krakk(x + d, y + 50)).join("") + r10(x - 88, y - 26, 176, 62, "rgba(20,40,34,.25)", 9) + r10(x - 88, y - 32, 176, 62, brun ? BRUN10 : "#fbfcfa", 9) + (brun ? [-18, -4, 11, 22].map((d, i) => p10(`M${x - 80} ${y + d - 1}Q${x - 30 + i * 12} ${y + d - 5} ${x + 20} ${y + d}T${x + 80} ${y + d - 2}`, "none", BRUNM10, 1.6)).join("") + `<g transform="translate(${x - 14} ${y - 3}) rotate(-9)">` + r10(-25, -17, 50, 34, "#f3ead6", 2) + p10("M-25 -17L-13 -6M25 -17L13 -6M-25 17L-13 6M25 17L13 6", "none", "#c9b994", 2) + r10(-13, -9, 26, 18, "#d9a861", 2) + "</g>" : "");
-  return ark10(700, 700, r10(0, 0, 700, 700, "#5f8a7b") + Array.from({ length: 26 }, (_, i) => p10(`M0 ${14 + i * 27}H700`, "none", "#6b9586", 1)).join("") + p10("M430 0L700 0L700 200L170 700L0 700L0 398Z", "#fff", "", 0, `opacity=".09"`) + B.map((b, i) => bord(b, i === 7)).join(""), "En kantine sett ovenfra. Elleve hvite bord og ett brunt står på et grønt gulv. På det brune ligger en matpakke.", 640); };
+  return ark10(700, 700, r10(0, 0, 700, 700, "#5f8a7b") + Array.from({ length: 26 }, (_, i) => p10(`M0 ${14 + i * 27}H700`, "none", "#6b9586", 1)).join("") + p10("M430 0L700 0L700 200L170 700L0 700L0 398Z", "#fff", "", 0, `opacity=".09"`) + B.map((b, i) => bord(b, i === 7)).join(""), "En kantine sett ovenfra. Ti hvite bord og ett brunt står på et grønt gulv. På det brune ligger en matpakke.", 640); };
 
 bok("norsk-10", { navn: "Norsk 10", under: "Fire minutter", fag: ["lesing", "skriving"], trinn: 10, sett: ["norsk-10"], tegn: [],
   om: "To skoler er slått sammen til én. Den ene hadde hvite bord, den andre brune, og ingen kjenner hverandre. I juni skal Iben og Halvard holde avslutningstalen sammen. De har fire minutter og helt ulike meninger om hvor mange ord det er plass til.\n\nLæreren gir dem én regel: Les tusen år med tekster, skriv et utkast i stilen til hver av dem, og stryk alt unntatt én setning. Det blir en saga om matpakker, et romantisk dikt om linoleum og en tale skrevet av en maskin. Underveis lærer du å tolke, å argumentere redelig, å avsløre det som ikke er sant, og å skrive en hel tekst på nynorsk. Og én fredag står det et bord på feil plass.\n\nTil slutt skal noen reise seg og si noe. Det gjelder deg også.",
@@ -321,7 +321,74 @@ Dette er den siste av tre bøker fram mot målene etter 10. trinn. Den forklarer
 
 Oppgavene har fem grader, fra Start til Ekspert. Hvert kapittel slutter med «Test deg selv». Fasiten står bakerst. Står det «for eksempel» der, finnes det flere gode svar, og da er det begrunnelsen din som teller.`,
   ord: {
-    "kairos": "Det rette øyeblikket for å si noe."
+    "algoritme": "En oppskrift som en datamaskin følger, for eksempel for å velge hva du får se.",
+    "allegori": "En fortelling der nesten alt kan leses som et bilde på noe annet.",
+    "anafor": "At flere setninger eller ledd etter hverandre begynner likt. Samme sak som gjentakelse i begynnelsen.",
+    "apokope": "At den siste vokalen i et ord faller bort i en dialekt: *å vær* for *å være*.",
+    "belegg": "Grunnen eller beviset som skal støtte en påstand.",
+    "besjeling": "At en ting eller noe i naturen får menneskelige følelser eller egenskaper.",
+    "bokstavrim": "At flere trykksterke ord begynner med samme lyd.",
+    "desinformasjon": "Usann informasjon som noen sprer med vilje for å påvirke andre.",
+    "disposisjon": "En plan for hva hvert avsnitt i en tekst skal handle om.",
+    "drøfte": "Å se en sak fra flere sider og veie dem mot hverandre.",
+    "Eddadikt": "Norrøne dikt om guder og helter, uten kjent forfatter.",
+    "epoke": "En periode der mange forfattere er opptatt av noe av det samme.",
+    "essay": "En tekst der en person undersøker noe ved å tenke fritt rundt det, uten å måtte komme fram til ett svar.",
+    "etos": "Den tilliten mottakeren har til den som snakker eller skriver.",
+    "falske venner": "Ord som ser like ut på to språk, men betyr noe forskjellig.",
+    "forankre": "Å bruke tekst til å peke ut hvilken av bildets mange betydninger som gjelder.",
+    "fornorsking": "Politikken der staten ville få samer og kvener til å bytte ut språket og kulturen sin med det norske.",
+    "frampek": "Et hint om noe som skal skje senere i en fortelling.",
+    "frie vers": "Dikt uten fast rim, rytme eller linjelengde.",
+    "hjemmel": "Regelen eller tanken som forklarer hvorfor belegget støtter påstanden.",
+    "infinitiv": "Verbformen med *å* foran: *å lese*.",
+    "ironi": "Å si noe annet enn det man mener, slik at mottakeren likevel forstår.",
+    "kairos": "Det rette øyeblikket for å si noe.",
+    "kasus": "Bøying som viser hvilken oppgave et ord har i setningen. Norrønt hadde fire.",
+    "kodeveksling": "Å bytte mellom to språk eller varianter i samme samtale eller tekst.",
+    "konteksten": "Det som er rundt en tekst: tid, sted, avsender, mottaker og anledning.",
+    "kontrast": "To motsetninger som er satt opp mot hverandre.",
+    "kåseri": "En lett og ofte morsom tekst om noe hverdagslig.",
+    "lagmann": "I norrøn tid: en mann som kunne loven og la den fram på tinget.",
+    "landsmål": "Navnet på nynorsk fram til 1929.",
+    "leddsetning": "En setning som er en del av en større setning og ikke kan stå alene.",
+    "logos": "Den delen av argumentasjonen som bygger på fornuft, fakta og grunner.",
+    "medianen": "Det midterste tallet når alle er stilt opp etter størrelse.",
+    "metafor": "Et språklig bilde der noe blir kalt noe annet, uten *som*.",
+    "modernisme": "En retning i litteraturen på 1900-tallet som brøt med faste former for å uttrykke en ny tid.",
+    "motiv": "Det konkrete en tekst eller et bilde viser.",
+    "multietnolekt": "En måte å snakke norsk på som har vokst fram blant ungdom i miljøer med mange språk.",
+    "målmerker": "Trekk i talen som viser hvor noen kommer fra.",
+    "naturalisme": "En retning sist på 1800-tallet som viste hvordan arv og miljø styrer mennesket, gjerne det mørke.",
+    "normliste": "En liste over hvilke valgfrie former du har bestemt deg for å bruke.",
+    "norrønt": "Språket i Norge og på Island i vikingtid og middelalder.",
+    "nyromantikk": "En retning rundt 1890 som vendte seg mot sinnet, drømmen og det gåtefulle.",
+    "omkved": "Linjer som kommer igjen i hvert vers i en folkevise.",
+    "parodi": "En etterligning som overdriver for å gjøre narr.",
+    "pastisj": "En etterligning av en stil, gjort for å ligne og ikke for å gjøre narr.",
+    "patos": "Den delen av argumentasjonen som vekker følelser.",
+    "plagiat": "Å levere noe andre har laget, som om det var ditt eget.",
+    "primærkilde": "Kilden der opplysningen står for første gang, for eksempel selve undersøkelsen eller diktet.",
+    "realisme": "En retning fra 1870-årene som ville vise virkeligheten slik den er og sette problemer under debatt.",
+    "retorikk": "Læren om å overbevise med ord, bilder og handling.",
+    "riksmål": "Navnet på bokmål fram til 1929.",
+    "romantikken": "En retning fra slutten av 1700-tallet som satte følelser, natur og fantasi høyt.",
+    "sakprosa": "Tekster som handler om virkeligheten, for eksempel artikler, brev og lover.",
+    "sammensatt tekst": "En tekst som bruker flere uttrykk samtidig, for eksempel skrift, bilde og lyd.",
+    "satire": "Kritikk med latter: noe blir gjort latterlig for å avsløre det.",
+    "sekundærkilde": "En kilde som gjengir eller tolker det noen andre har funnet eller skrevet.",
+    "sidelesing": "Å sjekke en nettside ved å se hva andre kilder sier om den.",
+    "sidemål": "Den av de to skriftlige målformene du ikke har som hovedmål.",
+    "skaldekvad": "Norrøne dikt laget av navngitte diktere, ofte for en konge og med innviklede bilder.",
+    "symbol": "En ting i handlingen som også står for noe annet.",
+    "synsvinkel": "Hvem vi ser det som skjer, sammen med.",
+    "tankefeil": "Feil i måten vi trekker slutninger på, som alle gjør uten å merke det.",
+    "tema": "Det en tekst egentlig handler om.",
+    "tilsvar": "Et innlegg som svarer på et annet innlegg.",
+    "undertekst": "Det personene mener, men ikke sier.",
+    "universell utforming": "Å lage noe slik at flest mulig kan bruke det.",
+    "utsnitt": "Hvor mye av motivet et bilde viser.",
+    "valgfrie former": "Ulike skrivemåter av samme ord som alle er riktige."
   } }, () => [kapittel1]);
 BOKER["norsk-10"].v = v10;
 }

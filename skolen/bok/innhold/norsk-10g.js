@@ -9,7 +9,7 @@ const foto10 = (helt, { vb = "", alt = "", maks = 0, ramme = 8 } = {}) => { cons
     mobel(556, 280, true, 1.12) + mobel(680, 280, false, 1.12) + mobel(802, 280, true, 1.12) + p10("M90 262Q180 256 270 264M380 300Q440 294 500 302", "none", "#fff", 3, `opacity=".45"`);
   return `<svg viewBox="${vb || `0 0 ${B} 340`}" role="img" aria-label="${alt ? alt : helt ? "Hele fotografiet av kantina: bordene ved vinduene til venstre, bordene ved døra til høyre." : "Beskåret fotografi av kantina: et brunt bord blant hvite ved vinduene. Det ligger en rød matboks på bordet. En klokke på veggen viser tjue over to."}" style="width:100%;max-width:${maks || (helt ? 700 : 520)}px;height:auto;display:block;margin:0 auto;border:${ramme}px solid #fff;box-shadow:0 1px 7px rgba(0,0,0,.3);overflow:hidden;box-sizing:border-box">${inni}</svg>`; };
 BOKER["norsk-10"].v.foto10 = foto10;
-const post = () => boks10(`<div style="display:flex;gap:10px;align-items:center;margin-bottom:8px"><span style="width:34px;height:34px;border-radius:50%;background:${GRO10};color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700">M</span><span><b>mathias_9b</b><br><small>tirsdag 2. februar kl. 20.14</small></span></div>${foto10(false)}<p style="margin:.7em 0 .3em">Nå må jeg bare si det. Det var jeg som flyttet bordet. Klokka sju om morgenen 18. september, før noen andre var der. Jeg var så lei av hvite og brune bord. Jeg ville vise at vi er ÉN skole. Del hvis du er enig!</p><p style="margin:0;font-weight:700">214 likerklikk · 61 delinger · 38 kommentarer</p>`, { b: 560, bg: "#fff" });
+const post = () => boks10(`<div style="display:flex;gap:10px;align-items:center;margin-bottom:8px"><span style="width:34px;height:34px;border-radius:50%;background:${GRO10};color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700">M</span><span><b>mathias_9b</b><br><small>tirsdag 2. februar kl. 20.14</small></span></div>${foto10(false, { maks: 400 })}<p style="margin:.7em 0 .3em">Nå må jeg bare si det. Det var jeg som flyttet bordet. Klokka sju om morgenen 18. september, før noen andre var der. Jeg var så lei av hvite og brune bord. Jeg ville vise at vi er ÉN skole. Del hvis du er enig!</p><p style="margin:0;font-weight:700">214 likerklikk · 61 delinger · 38 kommentarer</p>`, { b: 460, bg: "#fff" });
 const KI = `Kjære medelever, lærere og foresatte! I dag står vi ved et veiskille. [1] Vår reise har ikke bare handlet om å finne et bord, men om å finne hverandre. [2] Som Henrik Wergeland så vakkert uttrykte det: «Et fellesskap bygges ikke av bord og vegger, men av hjerter som våger å møtes.» [3]
 
 Hver og én av de 62 elevene på trinnet har sin unike historie. [4] Sammen har vi vist at ulikhet er en styrke. La oss ta med oss verdier som mot, mangfold og samhold når vi nå tar steget inn i framtiden. [5]`;
@@ -20,15 +20,16 @@ const sirkel = () => { const L = [["Du stopper", "ved et innlegg", 320, 40, NES1
 
 BOKER["norsk-10"].mer = [...(BOKER["norsk-10"].mer || []), () => [
 { navn: "Hvem sier det?", f: aapner10(7), laer: ["å avsløre et falskt innlegg uten å bli lurt av at det er fint", "å bruke kilder redelig, også når en maskin har hjulpet til", "å se hva tall viser, og hva de ikke viser", "å kjenne igjen flere tankefeil, og å forstå hvorfor akkurat du får se dem"],
-  inn: [`Tirsdag 2. februar tilsto noen.`,
-    { f: post(), t: "Bildet er beskåret. Høyre kant går tvers gjennom et bord." },
-    `Onsdag sto det i ukebrevet fra rektor: *Vi er stolte av Mathias.* Torsdag klappet de for ham i kantina. Den eneste som ikke klappet, var Jostein, men han hadde begge hendene rundt en bøtte.
+  inn: [`Tirsdag 2. februar tilsto noen. Det sto på nettet, det var bilde til, og det var kommet 38 kommentarer før Iben hadde pusset tennene.
+
+Onsdag sto det i ukebrevet fra rektor: *Vi er stolte av Mathias.* Torsdag klappet de for ham i kantina. Den eneste som ikke klappet, var Jostein, men han hadde begge hendene rundt en bøtte.
 
 «Så fint at vi endelig vet det», sa Iben.
 
 «Ja», sa Hodan, og hørtes ut som en som teller.
 
-Halvard hadde zoomet inn på bildet. «K-klokka», sa han.`],
+Halvard hadde zoomet inn på bildet. «K-klokka», sa han.`,
+    { f: post(), t: "Bildet er beskåret. Høyre kant går tvers gjennom et bord." }],
   del: [
     { navn: "Klokka på veggen", ferd: ["l10-falske-nyheter"], km: "KM14190 KM14199", inn: [
       `Se på innlegget en gang til før du leser videre. Hva stemmer ikke?
@@ -141,7 +142,7 @@ Er det sant? Ja. Er det imponerende? Det kommer an på hva du spør om.
 
 **3. Sammenlignet med hva?** Seks bord er flere enn ett. Men det er elleve bord i kantina. **Antallet** er seks, og **andelen** er seks av elleve, altså litt over halvparten.
 
-**4. Hvem har talt, og når?** Tellingene er fra seks torsdager. Hvordan er det på en tirsdag?`,
+**4. Hvem har talt, og når?** Tellingene er fra fem torsdager. Hvordan er det på en tirsdag?`,
       { rad: [{ f: soyler(0, 11, NES10, "Aksen går til 11"), t: "Alle bordene i kantina er med." }, { f: soyler(0, 6, ROD10, "Aksen går til 6"), t: "Toppen er der søylen slutter." }] },
       `Diagrammene over viser de samme fem tallene. Det venstre lar deg se hvor mye som gjenstår. Det høyre ser ut som om jobben er gjort. Aksen er et *valg*, og den som lager diagrammet, har tatt det for deg. Det er enda verre når aksen ikke begynner på null.
 
@@ -194,7 +195,7 @@ Du finner feilen lettest med spørsmålet i høyre spalte. Det er mye bedre enn 
 Tenk på dem som steiner i skoen. De kan sitte i dine egne argumenter også, og der er de vanskeligst å kjenne. Halvard oppdaget det da han leste gjennom sitt eget innlegg om skolebussen: *Alle på Botn er enige i at bussen går for tidlig.* Han hadde spurt tre.
 
 En siste ting må ikke bli borte. At argumentet er dårlig, betyr ikke at påstanden er gal. Kanskje *er* det bare bra folk i 9B. Fetteren er bare ikke nok til å vise det.`,
-      { f: merk10(`Vi må forby matpakker med brunost. [1] I fjor fikk en gutt vondt i magen etter å ha spist brunost, [2] og tillater vi det, blir det snart geitost, og så går alle hjem med magevondt. [3] Alle jeg har snakket med, er enige. [4] Den som er for brunost, bryr seg ikke om barn. [5]`, ["Påstanden er tydelig. Det er alt godt vi kan si.", "Forhastet slutning og falsk årsak. Én gutt, og «etter» er ikke «av».", "Skråplan.", "Flertallet har rett. Hvor mange har hen snakket med?", "Personangrep og falskt valg."], { tittel: "Fem feil på fire setninger" }), t: "Det er mulig å være for et forbud og likevel synes at dette er pinlig." },
+      { f: merk10(`Vi må forby matpakker med brunost. [1] I fjor fikk en gutt vondt i magen etter å ha spist brunost, [2] og tillater vi det, blir det snart geitost, og så går alle hjem med magevondt. [3] Alle jeg har snakket med, er enige. [4] Den som er for brunost, bryr seg ikke om barn. [5]`, ["Påstanden er tydelig. Det er alt godt vi kan si.", "Forhastet slutning og falsk årsak. Én gutt, og «etter» er ikke «av».", "Skråplan.", "Flertallet har rett. Hvor mange har hen snakket med?", "Personangrep og falskt valg."], { tittel: "Seks feil på fire setninger" }), t: "Det er mulig å være for et forbud og likevel synes at dette er pinlig." },
       { eks: "Et innlegg sier: «Siden skolen fikk skjermfrie friminutt, har karakterene i norsk gått opp. Skjermfrie friminutt virker.» Hva kan du svare?", f: null, los: ["**Finn formen:** Først skjedde A, så skjedde B, altså kom B av A.", "**Falsk årsak?** Kanskje. Vi vet ikke ennå.", "**Hva annet skjedde?** Ny lærer? Et annet årskull? En annen type prøver?", "**Hva ville overbevist oss?** At det samme skjedde på flere skoler, og ikke på skoler uten endringen.", "**Svar:** «Det kan godt henge sammen, og det ville vært fint. Var det noe annet nytt det året? Har noen sett på skoler som ikke gjorde det?» Du har ikke avvist påstanden. Du har spurt etter det som mangler."] },
       { feil: "Argumentet ditt er en stråmann, så du tar feil.", rett: "Jeg sa ikke at alle skal sitte sammen. Jeg sa at bordene kan stå blandet. Hva synes du om det?\n\nÅ sette navn på feilen vinner ingen over. Si hva du *mente*, og still spørsmålet på nytt." },
       { regel: "- Seks til å kjenne igjen: **flertall, skråplan, falsk årsak, forhastet slutning, ring, «hva med»**.\n- Still **spørsmålet** i stedet for å rope navnet.\n- Let i dine egne argumenter først.\n- Et dårlig argument beviser ikke at påstanden er gal.", navn: "Husk" }

@@ -248,7 +248,7 @@ I 2016 vedtok kommunen også det kvenske navnet, *Kaivuono*. I dag er navnet på
 
 Et veiskilt skal si hvor du er. Trengs det tre navn til det? De fleste som bor der, finner fram uten skilt i det hele tatt. Skiltet gjør altså noe mer enn å vise vei. Det sier *hvem som har vært her*, og *hvem som blir regnet med*. Derfor kunne noen bli så glade for det, og derfor kunne andre bli så sinte.
 
-Du har møtt dette før. I kapittel 2 satte folk opp runesteiner. I kapittel 6 skrev Isak Saba en sang med *vi* i. I dette kapitlet krysset en forelder ut *jenta* i en lesebok. Det er ulike tekster, men de gjør det samme arbeidet.
+Du har møtt dette før. I kapittel 2 manglet navnet til Olea Crøger på forsiden av en bok. I kapittel 6 skrev Isak Saba en sang med *vi* i. I dette kapitlet krysset en forelder ut *jenta* i en lesebok. Det er ulike tekster, men de gjør det samme arbeidet.
 
 > «Et språk som bare finnes hjemme, er hemmelig. Et språk som står på skiltet, er vanlig.» (Hodan)
 

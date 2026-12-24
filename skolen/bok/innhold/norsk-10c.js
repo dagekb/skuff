@@ -192,7 +192,7 @@ Når du leser en tekst som sier «vi», kan du derfor alltid spørre: Hvem er me
       { grad: 5, sp: "Skriv den samme hendelsen to ganger, 100 ord hver gang: først i sagastil (kapittel 2) og så i romantisk stil. Skriv til slutt hvilken av dem som fortalte *mest*, og hvilken som fortalte *riktigst*.", svar: "Sagaversjonen har navn, sted, replikk og ingen følelser. Den romantiske har natur som føler med, utrop og lengsel. Mange oppdager at den romantiske bruker flest ord på følelsen, mens den i sagaen er tydeligst. Andre mener det motsatte. Begrunnelsen må vise til setninger i dine egne tekster." }
     ] },
     { navn: "Test deg selv", km: "KM14197 KM14193 KM14194", inn: [
-      `**Per Sivle** (1857–1904) vokste opp på Stalheim ved Voss. Han mistet moren sin mens han var så liten at han neppe kunne huske henne. Dette diktet sto i avisa *Fedraheimen* 24. november 1877, da han var tjue år. Det er på landsmål, og avisa trykte det med små bokstaver i substantivene og med *å* i stedet for *aa*. Da var de fleste andre avisene i landet på dansk.`,
+      `**Per Sivle** (1857–1904) vokste for det meste opp på Stalheim ved Voss. Han mistet moren sin mens han var så liten at han neppe kunne huske henne. Dette diktet sto i avisa *Fedraheimen* 24. november 1877, da han var tjue år. Det er på landsmål, og avisa trykte det med små bokstaver i substantivene og med *å* i stedet for *aa*. Da var de fleste andre avisene i landet på dansk.`,
       { les: "Dan fyrste songen", av: "Per Sivle, 1877", dikt: true, tekst: SONGEN },
       `*Atmed* er ved siden av, *vék* er myke, *stogga* er å stanse, *sullad* er sang lavt, *synte* er viste, *endå tidt* er ennå ofte, *trøytnar* er blir trett, og *heilar* er leger. (*Veilar* er vanskeligere. Det handler om alt som svikter eller er skrøpelig.)
 
@@ -202,7 +202,7 @@ Diktet er blitt en sang som mange kan utenat, og det er en liten felle. Det man 
 
 Den første halvdelen handler om **da**: vogga, gråten, stua. Den andre handler om **nå**: Han er voksen og sliten. Ordet *veg* binder dem sammen. I den første halvdelen er veien noe sangen viste ham. I den andre ser han den fremdeles, og det står noen der.
 
-Et dikt som *Vaaren* har lange linjer og ingen strofer. Dette er kortere og fastere. Rimene kommer annenhver linje, og rytmen er nesten som den man vugger etter. Formen er altså ikke bare en ramme rundt sangen. Den *er* en slags sang.`,
+Linjene i *Vaaren* er lange og bølger av gårde. Disse er kortere og fastere. Rimene kommer annenhver linje, og rytmen er nesten som den man vugger etter. Formen er altså ikke bare en ramme rundt sangen. Den *er* en slags sang.`,
       { f: setn10([["vogga", "da: et barn gråter", NES10], ["veg", "binder sammen", GRO10], ["strid", "nå: en voksen er sliten", BOTN10], ["grav", "nå vet vi hvor hun er", GRA10]]), t: "Fire ord som viser hvordan diktet er bygd." },
       `### Da og nå
 
