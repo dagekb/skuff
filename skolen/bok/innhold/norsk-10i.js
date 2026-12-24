@@ -5,7 +5,7 @@ const hjemme = () => { const R = [["norsk", 52, NES10], ["polsk", 5, BOTN10], ["
 const papir = (b, tekst, bg, ekstra = "") => boks10(`<b style="float:right;margin:0 0 4px 12px;font-size:1.25em">${b}</b>${avsn10(tekst)}`, { b: 330, bg, ekstra: `font-size:.95em;box-shadow:2px 3px 0 rgba(60,45,20,.14);${ekstra}` });
 const strok = (gml, ny) => `<span style="text-decoration:line-through;text-decoration-color:${ROD10};text-decoration-thickness:2px">${gml}</span> <i style="color:#1d3f8f">${ny}</i>`;
 const skilt = () => ark10(420, 270, p10("M126 150V262M294 150V262", "none", "#8b9296", 12) + r10(22, 14, 376, 158, "#123f7a", 12, 'stroke="#fff" stroke-width="7"') + r10(17, 9, 386, 168, "none", 15, `stroke="#5c6670" stroke-width="2"`) + t10(210, 62, "Gáivuotna", { s: 36, v: 700, f: "#fff" }) + t10(210, 107, "Kåfjord", { s: 36, v: 700, f: "#fff" }) + t10(210, 152, "Kaivuono", { s: 36, v: 700, f: "#fff" }), "Tegning av et veiskilt med tre navn under hverandre: Gáivuotna, Kåfjord og Kaivuono.", 380);
-const dagen = () => { const D = [["07.00", "«Subax wanaagsan, ayeeyo»", "bestemor", GRO10], ["08.20", "«Hei! Fekk du sove?»", "Halvard", BOTN10], ["10.00", "«Romanen handler om …»", "elever fra Nes", NES10], ["13.10", "«HVA? Det er jo sykt!»", "Vilde, med hendene", "#0e7c86"], ["16.00", "«gg, go next»", "laget på nett", GRA10], ["20.30", "«Ayeeyo, eg er sliten, waan daalay»", "bestemor", GRO10]]; return ark10(640, 30 + D.length * 44, p10(`M92 20V${8 + D.length * 44}`, "none", "var(--ink)", 2) + D.map(([kl, s, hvem, f], i) => { const y = 34 + i * 44; return t10(78, y + 6, kl, { s: 17, a: "end", v: 700 }) + c10(92, y, 9, f) + t10(114, y + 6, s, { s: 18, a: "start", v: 500 }) + t10(634, y + 6, hvem, { s: 17, a: "end", v: 700 }); }).join(""), "Hodans dag: " + D.map(d => d.slice(0, 3).join(" ")).join(". ") + ".", 620); };
+const dagen = () => { const D = [["07.00", "«Subax wanaagsan, ayeeyo»", "bestemor", GRO10], ["08.20", "«Hei! Fekk du sove?»", "Halvard", BOTN10], ["10.00", "«Romanen handler om …»", "elever fra Nes", NES10], ["13.10", "«HVA? Det er jo sykt!»", "Vilde, med hendene", "#0e7c86"], ["16.00", "«gg, go next»", "laget på nett", GRA10], ["20.30", "«Eg er heilt ferdig, ayeeyo. Habeen wanaagsan!»", "bestemor", GRO10]]; return ark10(640, 30 + D.length * 44, p10(`M92 20V${8 + D.length * 44}`, "none", "var(--ink)", 2) + D.map(([kl, s, hvem, f], i) => { const y = 34 + i * 44; return t10(78, y + 6, kl, { s: 17, a: "end", v: 700 }) + c10(92, y, 9, f) + t10(114, y + 6, s, { s: 18, a: "start", v: 500 }) + t10(634, y + 6, hvem, { s: 17, a: "end", v: 700 }); }).join(""), "Hodans dag: " + D.map(d => d.slice(0, 3).join(" ")).join(". ") + ".", 620); };
 const LYSET = `Når noen ringer på hos oss, blinker det i taket. Når jeg vil ha tak i mamma, tramper jeg i gulvet. Hun kjenner det i føttene. Roper jeg, er det bare hunden som kommer.
 
 Folk spør om det er stille hjemme hos meg. Det er det aldri. Pappa slår med skapdører, for han vet ikke at de låter. Når vi er uenige, ser det ut som om vi dirigerer hvert vårt orkester.
@@ -48,7 +48,7 @@ BOKER["norsk-10"].mer = [...(BOKER["norsk-10"].mer || []), () => [
 
 «Nei», sa Vilde. «Når hen er ferdig med den, er den på ett.»
 
-Halvard så opp. Det hadde han ikke tenkt på. Hele skoleåret hadde de kranglet om *ikke* og *ikkje*, og på tegnspråk er det den samme bevegelsen.`,
+Halvard så opp. Det hadde han ikke tenkt på. Siden august hadde de kranglet om *ikke* og *ikkje*, og på tegnspråk er det den samme bevegelsen.`,
     `Hun gikk rundt i kantina med et ark og spurte alle 58: *Hvilke språk bruker du hjemme?* Mange svarte mer enn ett.`,
     { f: hjemme(), t: "58 elever, 67 svar." }],
   del: [
@@ -68,7 +68,7 @@ Halvard så opp. Det hadde han ikke tenkt på. Hele skoleåret hadde de kranglet
 
 **Hvilke ord som er lov.** Etter reformene i 1917 og 1938 fikk bokmål mange former fra dialektene: *jenta, boka, golvet, kasta*. Noen ble obligatoriske i skolebøkene.
 
-Da får vi: B er eldst, fra midten av 1800-tallet. A og D er fra tida mellom 1907 og 1917. C er fra omkring 1950.
+Da får vi: B er eldst, fra midten av 1800-tallet. A er fra tida mellom 1907 og 1917, og D er fra omtrent samme tid eller litt før. C er fra omkring 1950.
 
 ### Hva sporene forteller
 
@@ -80,12 +80,12 @@ Resultatet av striden har du møtt i kapittel 5: alle de valgfrie formene. De er
 
 ### Frihet for noen
 
-Det er en skyggeside i historien, og den hører med. Mens Stortinget i 1885 bestemte at bygdefolk skulle få skrive på sitt eget språk, var samiske og kvenske barn på vei til å miste sitt. Staten hadde begynt å bruke skolen til **fornorsking** fra 1851. I 1898 kom en instruks som sa at samisk og kvensk ikke skulle brukes mer enn det som var «uomgjængelig fornødent», altså strengt nødvendig. Den ble først opphevet med skoleloven i 1959.
+Det er en skyggeside i historien, og den hører med. Mens Stortinget i 1885 bestemte at bygdefolk skulle få skrive på sitt eget språk, var samiske og kvenske barn på vei til å miste sitt. Staten hadde begynt å bruke skolen til **fornorsking** fra 1851. I 1898 kom en instruks som sa at samisk og kvensk ikke skulle brukes mer enn det som var «uomgjengelig fornødent» (her med dagens skrivemåte), altså strengt nødvendig. Den ble først opphevet med skoleloven i 1959.
 
 De samme politikerne kunne altså mene at barn lærer best på sitt eget mål, og at det ikke gjaldt alle barn.`,
       { eks: "Tidfest denne setningen: «Pigen laa syg, og hendes Moder gik efter Lægen.» Vis hvordan du tenker.", f: null, los: ["**Store forbokstaver:** *Moder, Lægen*. Den er trolig fra 1800-tallet.", "**Myke konsonanter:** *Pigen, syg*. På riksmål etter 1907 ville det stått *piken* og *syk*.", "**Aa:** *laa*. Før 1917.", "**Ordformer:** *Moder* og ikke *mor*, *gik* og ikke *gikk*.", "**Svar:** «Teksten er dansk eller norsk fra 1800-tallet. Substantivene har stor bokstav, og konsonantene er myke. Uten flere opplysninger kan jeg ikke si om den er skrevet i Norge eller i Danmark.» Det siste er viktig. Språket viser *tid*, men her ikke *sted*."] },
       { feil: "Teksten er gammel, for den har rare ord.", rett: "Teksten er trolig fra før 1907, for den har *Bog* og *Mad* med myke konsonanter og store forbokstaver i substantivene.\n\nPek på *trekket*, gi et *eksempel*, og si hva det *viser*." },
-      { visste: "Det eldste vi kan lese på et språk som er forgjengeren til vårt, er runer. På et gullhorn fra Danmark, laget omkring år 400, sto det: *ek hlewagastiz holtijaz horna tawido*. Det betyr omtrent «jeg, Lægjest, sønn av Holte, laget hornet». Første ord er *ek*. Halvard sier det fortsatt nesten likt." },
+      { visste: "Det eldste vi kan lese på et språk som er forgjengeren til vårt, er runer. På et gullhorn fra Danmark, laget omkring år 400, sto det: *ek hlewagastiz holtijaz horna tawido*. Det betyr omtrent «jeg, Lægjest, Holtes sønn, laget hornet». Første ord er *ek*. Halvard sier det fortsatt nesten likt." },
       { regel: "Fire spor når du skal tidfeste norsk tekst:\n- **Stor forbokstav** i substantiv?\n- **Myk eller hard** konsonant (*Bog/bok*)?\n- **Aa eller å?**\n- **Hvilke former** er brukt (*Pigen, piken, jenta*)?\n\nSkriv *trolig* og *omkring*. Noen skriver gammeldags hele livet.", navn: "Husk" }
     ], oppg: [
       { grad: 1, sp: "Skriv papir B på dagens bokmål eller nynorsk.", svar: "For eksempel: «Skolen ble holdt 14. november. Av 19 barn møtte 11. De andre var hindret av snøfall. Elevene har lest i bibelhistorien til side 42.» Nynorsk: «Skulen vart halden 14. november. Av 19 born møtte 11. Dei andre var hindra av snøfall. Elevane har lese i bibelsoga til side 42.»" },
@@ -114,7 +114,7 @@ Den første er lettest å endre. Den siste tar lengst tid.
 
 **Språkloven** begynte å gjelde i 2022. Den sier blant annet at bokmål og nynorsk er likeverdige, og at det offentlige har et særlig ansvar for nynorsk fordi det er minst brukt. Samiske språk er **urfolksspråk** og likeverdige med norsk. **Kvensk, romani** og **romanes** er nasjonale minoritetsspråk. **Norsk tegnspråk** er det nasjonale tegnspråket. Svensker og dansker kan bruke sitt eget språk når de skriver til en norsk kommune.
 
-Somali, polsk og ukrainsk står ikke i loven. De har kommet hit med folk som har flyttet, og de har flere brukere i Norge enn kvensk. Hvorfor er det da kvensk som har vernet? Fordi kvenene har vært her i flere hundre år, fordi staten prøvde å få språket bort, og fordi det ikke er noe annet land som tar vare på det.
+Somali, polsk og ukrainsk står ikke i loven. De har kommet hit med folk som har flyttet, og de har trolig langt flere brukere i Norge enn kvensk. Hvorfor er det da kvensk som har vernet? Fordi kvenene har vært her i flere hundre år, fordi staten prøvde å få språket bort, og fordi det ikke er noe annet land som tar vare på det.
 
 ### Tallene
 
@@ -147,8 +147,8 @@ Vilde skrev denne til norsktimen. Hun er **hørende**, men begge foreldrene er d
     ], antall: 1 },
     { navn: "Æ, eg, e, i og je", ferd: ["s10-spraak"], km: "KM14195 KM14196 KM14199", inn: [
       `Hodan bruker flere språk på en dag enn noen annen på trinnet, bortsett fra Vilde, som bruker dem samtidig.`,
-      { f: dagen(), t: nn("Ein vanleg dag. Ayeeyo er bestemor på somali. «Waan daalay» betyr «eg er sliten».") },
-      `Se på linja klokka 20.30. Der står to språk i den samme setningen. Det heter **kodeveksling**, og det er noe flerspråklige gjør med vilje, for nærhet, for presisjon eller for moro. Det er *ikke* et tegn på at man mangler ord. Hodan sier det to ganger fordi hun er dobbelt så sliten.
+      { f: dagen(), t: nn("Ein vanleg dag. Ayeeyo er bestemor på somali. Subax wanaagsan er god morgon, og habeen wanaagsan er god natt.") },
+      `Se på linja klokka 20.30. Der står to språk i den samme replikken. Det heter **kodeveksling**, og det er noe flerspråklige gjør med vilje, for nærhet, for presisjon eller for moro. Det er *ikke* et tegn på at man mangler ord. Hodan er sliten på nynorsk og høflig på somali.
 
 ### Vi varierer etter tre ting
 
@@ -229,7 +229,7 @@ Oversetter du en tekst, oppdager du hva som er vanskelig å flytte. Ta *människ
     ], oppg: [
       { grad: 1, sp: "Svensk eller dansk? Hvilket trekk viser det?\na) «Själen ryser»\nb) «Hvorfor holder Toget her»\nc) «till vad pris som helst»", svar: "a) Svensk: *ä*. b) Dansk: *Hvorfor* og stor forbokstav i *Toget* (eldre dansk). c) Svensk: *till* og *vad*." },
       { grad: 2, sp: "Oversett første strofe av «Paa Memphis Station» til norsk. Hva gjorde du med «danaidiske Drømme»?", svar: "For eksempel: «Halvt våken og halvt i blund, / slått av en klam virkelighet, men ennå borte / i en indre tåke av endeløse drømmer / står jeg og hakker tenner / på Memphis stasjon, Tennessee. / Det regner.» *Danaidiske* kan beholdes, byttes ut med «endeløse» eller «bunnløse», eller forklares i en note. Alle valg mister noe." },
-      { grad: 3, sp: "Gjør rede for tre språklige trekk ved utdraget fra *Doktor Glas*. Skriv 60–100 ord.", svar: "For eksempel: Svensk bruker *ä* og *ö* der norsk har æ og ø (*älskad, för*). Preteritum partisipp ender på *-ad* der bokmål har *-et* (*beundrad – beundret*). Bestemt flertall av *människa* er *människorna*. Noen ord er ulike: *känsla* er følelse. Hvert trekk må ha et eksempel fra teksten." },
+      { grad: 3, sp: "Gjør rede for tre språklige trekk ved utdraget fra *Doktor Glas*. Skriv 60–100 ord.", svar: "For eksempel: Svensk bruker *ä* og *ö* der norsk har æ og ø (*älskad, för*). Perfektum partisipp ender på *-ad* der bokmål har *-et* (*beundrad – beundret*). Bestemt flertall av *människa* er *människorna*. Noen ord er ulike: *känsla* er følelse. Hvert trekk må ha et eksempel fra teksten." },
       { grad: 4, sp: "Sammenlign «Paa Memphis Station» med «Vierge moderne» eller utkast 6. Hva gjør dem til moderne dikt? Skriv 150–180 ord, og siter på originalspråket.", svar: "Mulige likheter: frie vers, et *jeg* uten fast plass, byen eller et hverdagslig rom som scene, og korte linjer som bryter. Forskjeller: Jensen har ett sted og en situasjon som gir mening bokstavelig. Södergran har ingen. Utkast 6 har nesten ikke noe *jeg*. Et godt svar forklarer hva brudd i formen gjør med leseren." },
       { grad: 5, sp: "Finn en svensk eller dansk sangtekst, novelle eller et dikt fra de siste tjue årene. Lag en oversettelse av 6–10 linjer til norsk, og skriv 200 ord om de tre vanskeligste valgene du tok. Oppgi kilden.", svar: "Et godt svar viser *hvorfor* valget var vanskelig: rim, rytme, dobbel betydning, slang eller et ord norsk mangler. Det viser gjerne en løsning du forkastet. Skal oversettelsen brukes offentlig, må du spørre om lov, for nyere tekster er vernet av opphavsrett." }
     ], antall: 1 },
@@ -251,6 +251,14 @@ Et veiskilt skal si hvor du er. Trengs det tre navn til det? De fleste som bor d
 Du har møtt dette før. I kapittel 2 satte folk opp runesteiner. I kapittel 6 skrev Isak Saba en sang med *vi* i. I dette kapitlet krysset en forelder ut *jenta* i en lesebok. Det er ulike tekster, men de gjør det samme arbeidet.
 
 > «Et språk som bare finnes hjemme, er hemmelig. Et språk som står på skiltet, er vanlig.» (Hodan)
+
+### Et råd fra 1200-tallet
+
+Omkring 1250 ble det skrevet en bok i Norge der en far gir sønnen sin gode råd om alt fra handel til bordskikk. Den heter **Kongespeilet**. Faren sier at den som vil bli vis, bør lære mange språk, og så legger han til noe:
+
+> *Ef þú vilt fullkominn vera í fróðleik, þá nem þú allar tungur, en týn þó eigi at heldr þinni tungu.*
+
+På norsk blir det omtrent slik: «Vil du bli fullkommen i kunnskap, så lær deg alle språk, men mist likevel ikke ditt eget.» Linjen er hogd inn på gravsteinen til den danske språkforskeren Rasmus Rask, og det var verken første eller siste gang noen satte et språk på en stein for å si at det skulle vare.
 
 ### Når du skal skrive om det
 
