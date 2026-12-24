@@ -56,7 +56,7 @@ Et lag som ligger under et annet, er vanligvis eldst. Det gir *rekkefølgen*, ik
 
 ### Jordas tid
 
-Den eldste jorda vi kan regne oss til, er 4600 millioner år. Det tallet kommer fra meteoritter, for jorda selv har smeltet om sine første steiner. Tegner vi historien som en papirremse på 4,6 meter, er én millimeter én million år.`,
+Jorda er omtrent 4600 millioner år gammel. Tallet kommer fra meteoritter, for jorda selv har smeltet om sine første steiner. Tegner vi historien som en papirremse på 4,6 meter, er én millimeter én million år.`,
     { f: F.bilde("geotid", { navn: true, anim: false }), t: "Geologisk tid. Nesten hele remsa er livet encellet." },
     { tab: [["På remsa", "Hendelse"], ["4,6 m", "jorda blir til"], ["ca. 3,8 m", "de eldste mulige spor av liv"], ["54 cm", "dyr med skall blir vanlige"], ["43 cm", "Norge og Grønland kolliderer"], ["6,6 cm", "de store dinosaurene dør ut"], ["0,3 mm", "vår egen art har levd"], ["0,00006 mm", "Surtsey"]], t: "Målt fra enden der vi er." },
     `Den siste raden er tynnere enn et hårstrå, omtrent tusen ganger tynnere. Likevel er det på den øya vi kan se prosessene som laget resten av remsa. James Hutton, en skotsk bonde og lege, sa det slik på 1700-tallet: Det som skjer nå, er nøkkelen til det som har skjedd. Han så bekker grave, og skjønte at en dal kunne være laget av en bekk med nok tid.`
@@ -161,7 +161,7 @@ Hvis rommet vokser, var alt tettere før. Følger vi filmen bakover, var alt vi 
 En god teori forklarer det vi har sett, og sier fra om noe ingen har sett ennå.
 
 1. **Galaksene** fjerner seg, og de fjerneste fortest.
-2. **Grunnstoffene:** Regner man på et varmt, tett univers de første minuttene, skal det bli omtrent tre deler hydrogen til én del helium. Det er det vi finner i den eldste gassen.
+2. **Grunnstoffene:** Regner man på et varmt, tett univers de første minuttene, skal det bli omtrent tre kilo hydrogen for hvert kilo helium. Det er det vi finner i den eldste gassen.
 3. **Ettergløden:** Teorien sa at varmen fra begynnelsen skulle finnes ennå, strukket til mikrobølger. I 1965 fant to forskere ved et telefonselskap et svakt sus i en antenne. Det kom fra alle kanter, dag og natt. De mistenkte duene som bodde i antennen, og vasket den. Suset ble der. Det var strålingen, 2,7 grader over det absolutte nullpunktet.`,
     { f: F.bilde("bakgrunn", { navn: true, anim: false }), t: "Hele himmelen i mikrobølger. Fargene viser forskjeller på noen hundretusendels grader." },
     { feil: "«Big bang var en eksplosjon et sted i et tomt rom.»", rett: "Rommet selv begynte å utvide seg, overalt på en gang. Det finnes ikke et sted du kan peke på. Teorien sier heller ikke noe om *hvorfor* det skjedde, eller hva som eventuelt var før." },
@@ -177,7 +177,7 @@ Hvor fort utvider rommet seg *i dag*? Det kan måles på to måter. Den ene bruk
 
 I over 400 år har astronomi vært å samle lys. I 2026 gikk Nobelprisen i fysikk til Francis Halzen for noe annet. Dypt i isen på Sydpolen henger over 5000 lysmålere i en kubikkilometer med is. De venter på **nøytrinoer**, partikler som går tvers gjennom jorda nesten uten å treffe noe. En sjelden gang gjør de det.`,
     { f: isdetektor(), t: "IceCube. Glimtet når de ulike målerne på litt ulik tid. Slik kan retningen regnes ut." },
-    `Prisen gikk til én person. Arbeidet er gjort av flere hundre fra mange land gjennom tretti år, også av dem som boret hullene med varmt vann. Da ideen ble lagt fram, var det mange som tvilte på at isen var klar nok. De tok dels rett: Øverst er den full av bobler, og de måtte dypere enn planlagt. Slik ser et stort gjennombrudd som regel ut på nært hold: lange lister med navn, en feil som måtte rettes, og mye venting.`
+    `Prisen gikk til én person. Arbeidet er gjort av flere hundre fra mange land gjennom tretti år, også av dem som boret hullene med varmt vann. Da ideen ble lagt fram, var det mange som tvilte på at isen var klar nok. De hadde delvis rett: Øverst er den full av bobler, og de måtte dypere enn planlagt. Slik ser et stort gjennombrudd som regel ut på nært hold: lange lister med navn, en feil som måtte rettes, og mye venting.`
   ], oppg: [
     { grad: 1, sp: "Hvor gammelt er universet, og hvor gammel er jorda?", svar: "Universet er omtrent 13,8 milliarder år, og jorda omtrent 4,6 milliarder år." },
     { grad: 2, sp: "En galakse er 300 millioner lysår unna. Hvor fort fjerner den seg?", svar: "21,5 km/s · 300 = 6450 km/s" },

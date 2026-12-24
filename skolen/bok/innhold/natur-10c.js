@@ -24,7 +24,7 @@ BOKER["natur-10"].mer = [...(BOKER["natur-10"].mer || []), () => [
 { navn: "Energi", f: lavakjoling(),
   laer: ["forklare forskjellen på hvor mye energi det er, og hvor nyttig den er", "sammenligne måter å flytte og lagre energi på", "regne med effekt, stillingsenergi og bevegelsesenergi, og vurdere om svaret er rimelig", "drøfte hva energivalg gjør med klima og natur, lokalt og globalt"],
   inn: [
-    `Natt til 23. januar 1973 åpnet bakken seg bak de siste husene på Heimaey. Naboøya til Surtsey har Islands viktigste fiskehavn. Uka etter siget lavaen mot innløpet. Ble det stengt, var byen ferdig, selv om resten av husene sto.
+    `Natt til 23. januar 1973 åpnet bakken seg bak de siste husene på Heimaey. Naboøya til Surtsey har Islands viktigste fiskehavn. I ukene etter seig lavaen mot innløpet. Ble det stengt, var byen ferdig, selv om resten av husene sto.
 
 Noen hadde lagt merke til at lava som møter sjø, stivner. Hva om sjøen kom til lavaen?`,
     `De begynte med brannslanger. Det hørtes håpløst ut. Til slutt hadde de 43 pumper og over 30 kilometer rør, og i april spylte de opptil en kubikkmeter sjøvann på lavaen hvert sekund. Den stivnet i fronten, ble en demning for seg selv og la seg til ro. Havna ble reddet. Den ble til og med bedre, for lavaen skjermer mot bølgene.

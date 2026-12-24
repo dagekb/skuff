@@ -57,7 +57,7 @@ På veien kan en bit bli snudd. Mottakeren må merke det. Den enkleste måten er
 
 ### Hvem lytter?
 
-Radiobølger går i alle retninger, og hvem som helst med en mottaker kan fange dem. Derfor blir meldinger **kryptert** med en nøkkel. Julius Cæsar flyttet hver bokstav noen plasser. Med norsk alfabet finnes det 28 slike nøkler, og en tålmodig motstander prøver alle på en kvarter. En vanlig nøkkel i dag har 128 bit: $2^{128}\\approx3,4\\cdot10^{38}$ muligheter. Å prøve alle er ikke vanskelig. Det er bare ikke tid.`,
+Radiobølger går i alle retninger, og hvem som helst med en mottaker kan fange dem. Derfor blir meldinger **kryptert** med en nøkkel. Julius Cæsar flyttet hver bokstav noen plasser. Med norsk alfabet finnes det 28 slike nøkler, og en tålmodig motstander prøver alle på et kvarter. En vanlig nøkkel i dag har 128 bit: $2^{128}\\approx3,4\\cdot10^{38}$ muligheter. Å prøve alle er ikke vanskelig. Det er bare ikke tid.`,
     { tab: [["Teknologi", "Når", "Data", "Strøm"], ["Blåtann", "ca. 10 m", "middels", "lite"], ["trådløst nett", "ca. 50 m", "mye", "mye"], ["LoRa", "flere km", "svært lite", "svært lite"], ["mobilnett", "der det er dekning", "mye", "mye"], ["satellitt", "overalt med fri himmel", "lite til mye", "middels til mye"]], t: "Rekkevidde, data og strøm. Du får sjelden det beste av alle tre." },
     `En temperatur er to byte. Åtte målinger hvert tiende minutt blir $8\\cdot2\\cdot144=2304$ byte i døgnet. Et bilde fra et webkamera kan være 200 000 byte. Ett eneste bilde er altså like mye som 87 døgn med vær. Ikke rart at kameraet er det første som slås av når strømmen er knapp.`
   ], oppg: [
