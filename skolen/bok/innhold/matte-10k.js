@@ -80,7 +80,7 @@ del10.push(() => [
       O(5, D`**Lyset i fjorden.** I en klar fjord blir lyset 20 % svakere for hver meter nedover. Ved overflaten er det 100 %.
 
         a) Skriv en funksjon $L(x)$ for lyset på $x$ meters dybde. b) Hvor mye er igjen på 5 meter? c) På hvilken dybde er lyset halvert? d) Planter i havet trenger omtrent 1 % av lyset for å leve. Hvor dypt kan de vokse? e) I en annen fjord er det 1 % igjen på 10 meter. Hvor mange prosent svakere blir lyset per meter der? f) Hvorfor passer ikke en lineær modell?`, D`a) $L(x)=100\cdot 0,8^x$ b) ca. 33 % c) ca. 3,1 m d) ca. 21 m e) $v^{10}=0,01$ gir $v\approx 0,631$, altså ca. 37 % f) Den ville gitt null lys på 5 m og så negativt lys. Hver meter tar en andel av det som er igjen, ikke like mye.`, { bred: 1 }),
-      O(5, D`**Klasseturen.** En klasse med 24 elever trenger 30 000 kr til en tur om seks måneder. Lag en plan som viser hvordan de kan få det til. Den skal ha minst to inntekter, et budsjett per måned, tre antakelser og et svar på hva som skjer hvis den største inntekten blir 25 % lavere.`, D`Åpen oppgave. En god plan har tall det går an å kontrollere, for eksempel 24 elever à 250 kr, kaffesalg på fire kvelder og en dugnad. Se løsningen i 10G for ett forslag.`, { bred: 1 })
+      O(5, D`**Klasseturen.** En klasse med 24 elever trenger 30 000 kr til en tur om seks måneder. Lag en plan som viser hvordan de kan få det til. Den skal ha minst to inntekter, et budsjett per måned, tre antakelser og et svar på hva som skjer hvis den største inntekten blir 25 % lavere.`, D`Åpen oppgave. En god plan har tall det går an å kontrollere, for eksempel 24 elever à 200 kr, kaffesalg på sju kvelder og en dugnad. Se løsningen i 10G for ett forslag.`, { bred: 1 })
     ] }
 ]);
 }

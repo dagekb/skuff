@@ -197,7 +197,7 @@ BOKER["engelsk-10"].mer = [...(BOKER["engelsk-10"].mer || []), () => {
         W(5, "Write the first version of a dramatic moment in ten short sentences of the same kind. Then write a second version (100–130 words) with one very long sentence, one sentence of three words or fewer, one *It was … that* and one sentence that turns round.", "All the way up the hill I had been telling myself that the noise behind me was only the wind, that the wind sometimes sounded like steps, and that steps, if they really were steps, probably belonged to somebody's father. Then I stopped. It didn't. It was the breathing that made me run. Never have I moved so fast in rubber boots. Past the shop, past the church and through somebody's washing I ran, and when I got home, I slammed the door and leaned against it with my whole weight. Something scratched. I looked out through the letter box, and there, with my left mitten in its mouth and an expression of great patience, sat the neighbour's dog. I had dropped it by the bus stop.")
       ] },
 
-      { navn: "A comma is free", ferd: ["e10-tegn"], km: "KM13375 KM13376", antall: [1, 1, 1, 1, 0], inn: [
+      { navn: "A comma is free", ferd: ["e10-tegn"], km: "KM13375 KM13376", antall: [1, 1, 1, 1, 1], inn: [
         "On the workbench, Ørjan has a book where he writes down things customers have asked him to engrave. Some of them he has talked them out of.",
         Les("Punctuation in stone", "From Ørjan's black book", `
           *World's Best Dad's.* A cup, 2014. I said there was one apostrophe too many. The customer said that they were free. I said that wasn't the point.

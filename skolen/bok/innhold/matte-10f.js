@@ -215,7 +215,7 @@ BOKER["matte-10"].mer = [...(BOKER["matte-10"].mer || []), () => [
       O(1, D`Et serielån på 60 000 kr betales ned på 6 år med ett avdrag i året. Renta er 4 %. Hvor mye betaler du det første og det siste året?`, D`Avdrag 10 000. Første: $10\,000+2400=12\,400$ kr. Siste: $10\,000+400=10\,400$ kr`),
       O(2, D`Lag hele tabellen for serielånet på 60 000 kr. Hvor mye renter blir det til sammen?`, D`Rentene er 2400, 2000, 1600, 1200, 800 og 400: 8400 kr.`, { bred: 1 }),
       O(2, D`Et annuitetslån på 200 000 kr har terminbeløp 25 901 kr i året i 10 år ved 5 % rente. Hva er avdraget det første året, og hva koster lånet til sammen?`, D`$25\,901-10\,000=15\,901$ kr. $259\,010-200\,000=59\,010$ kr`),
-      O(3, D`Et par tjener 540 000 og 610 000 kr i året og har 300 000 kr i studielån til sammen. De har spart 450 000 kr. Hvor dyr bolig kan de høyst kjøpe etter de to hovedreglene?`, D`Gjeld: $5\cdot 1\,150\,000-300\,000=5\,450\,000$. Med 10 % egenkapital: $450\,000:0,10=4\,500\,000$ kr. Den laveste grensen gjelder: 4 500 000 kr.`),
+      O(3, D`Et par tjener 540 000 og 610 000 kr i året og har 300 000 kr i studielån til sammen. De har spart 450 000 kr. Hvor dyr bolig kan de høyst kjøpe etter de to hovedreglene?`, D`Boliglånet kan være høyst $5\cdot 1\,150\,000-300\,000=5\,450\,000$ kr. Med sparepengene er det nok til en bolig på 5 900 000 kr. Men 10 % egenkapital gir høyst $450\,000:0,10=4\,500\,000$ kr. Den laveste grensen gjelder: 4 500 000 kr.`),
       O(3, D`Et boliglån er på 3 millioner. Hvor mange kroner mer i renter i året gir det at renta stiger med 0,25 prosentpoeng? Omtrent hvor mye er det i måneden?`, D`$3\,000\,000\cdot 0,0025=7500$ kr, altså 625 kr i måneden (før gjelden synker).`),
       O(4, D`For et serielån er lånet $G$, tiden $n$ år og renta $r$ (som desimaltall). Rentene blir $Gr\cdot \frac{n+1}{2}$ til sammen. Kontroller med lånet på 40 000 kr, og forklar formelen.`, D`$40\,000\cdot 0,05\cdot 2,5=5000$. Rentene faller jevnt fra $Gr$ til $\frac{Gr}{n}$. Gjennomsnittet er halvparten av summen av de to, og det ganges med $n$.`),
       O(4, D`Sett opp et regneark for annuitetslånet på 40 000 kr. Prøv med terminbeløpene 11 000, 11 500 og 11 280. Hvordan ser du hvilket som er riktig?`, D`Restgjelden etter år 4 skal være null. Med 11 000 er det ca. 1209 kr igjen, og med 11 500 er det betalt ca. 946 kr for mye.`),
@@ -223,7 +223,7 @@ BOKER["matte-10"].mer = [...(BOKER["matte-10"].mer || []), () => [
     ] },
 /* ---------------------------------------------------------------- 6F */
   { navn: "Budsjett", ferd: ["m10-budsjett"], antall: [1, 1, 1, 0, 1], inn: [
-      D`Amira har fått plass på en skole så langt unna at hun må flytte på hybel. Skoleåret 2026/27 er *borteboerstipendet* 7015 kroner i måneden (Lånekassen). Foreldrene kan hjelpe med 2500 kroner, og hun regner med å tjene 3000 i måneden på en helgejobb. Holder det?
+      D`Vi hopper et halvt år fram, til høsten 2026. Amira har begynt på en skole så langt unna at hun bor på hybel. Dette skoleåret er *borteboerstipendet* 7015 kroner i måneden (Lånekassen). Foreldrene hjelper med 2500 kroner, og hun regnet med å tjene 3000 i måneden på en helgejobb. Holdt det?
 
       Et **budsjett** er en plan for pengene. Et **regnskap** viser hva som virkelig skjedde. Forskjellen mellom dem heter **avvik**.`,
       { f: `<div style="font-size:.78em">${ark([["Per måned", "Budsjett", "Sept.", "Avvik"], ["Stipend", "7015", "7015", "=C2-B2"], ["Hjelp", "2500", "2500", "=C3-B3"], ["Jobb", "3000", "3420", "=C4-B4"], ["Husleie", "-5200", "-5200", "=C5-B5"], ["Mat", "-4120", "-4585", "=C6-B6"], ["Klær m.m.", "-1660", "-890", "=C7-B7"], ["Mobil", "-300", "-300", "=C8-B8"], ["Reiser", "-850", "-1240", "=C9-B9"], ["Fritid", "-900", "-1105", "=C10-B10"], ["Igjen", "=SUM(B2:B10)", "=SUM(C2:C10)", "=C11-B11"]], ["B11", "C11"])}</div>`, t: "Utgiftene er skrevet med minus. Da er summen det som er igjen. Klær m.m. er klær og personlig pleie, og husleia er med strøm." },
@@ -271,7 +271,7 @@ BOKER["matte-10"].mer = [...(BOKER["matte-10"].mer || []), () => [
       { tab: [["Post", "Hvor finner vi tallet?", "Hvor sikkert?"], ["Månedskort", "nettsiden til busselskapet", "sikkert"], ["Pris på moped", "ti annonser, median", "varierer mye"], ["Hva mopeden selges for", "annonser for tre år eldre", "usikkert"], ["Drivstoff", "forbruk · avstand · pris", "ganske sikkert"], ["Reparasjoner", "spørre to som har moped", "usikkert"]], t: "Planen til Khalid og Jesper." },
       D`### 3. Samle og regn
       De brukte 190 skoledager og 14 km per dag, altså 2660 km i året. Utgifter som varer i flere år, delte de på antall år. (Prisene er oppdiktet. Finn dine egne der du bor.)`,
-      { eks: D`Mopeden koster 16 000 kroner og kan selges for 8000 etter tre år. Førerkortet koster 8000. Den bruker 0,022 liter per km, og bensinen koster 22 kroner literen. Hva blir dette per år?`, los: [
+      { eks: D`Medianen av annonsene var 16 000 kroner, litt mer enn Khalid hadde trodd. Etter tre år kan mopeden selges for 8000. Førerkortet koster 8000. Den bruker 0,022 liter per km, og bensinen koster 22 kroner literen. Hva blir dette per år?`, los: [
         D`Verditap: $\frac{16\,000-8000}{3}\approx 2667$ kroner. Førerkort: $\frac{8000}{3}\approx 2667$ kroner.`,
         D`Drivstoff: $2660\cdot 0,022\cdot 22\approx 1287$ kroner.`,
         D`Det er *verditapet* de regner med, ikke hele prisen. De får jo noe igjen når de selger.`] },
@@ -297,7 +297,7 @@ BOKER["matte-10"].mer = [...(BOKER["matte-10"].mer || []), () => [
     ] },
 /* ---------------------------------------------------------------- 6H */
   { navn: "Test deg selv", inn: [
-      D`Ved slutten av mars var overskuddet til Runde to 8350 kroner. Malene hadde begynt å regne på noe annet også. «Hvor mange timer har vi brukt?» spurte hun. Ingen svarte. Fra da av hang det et ark på døra der alle skrev opp timene sine.
+      D`Ved slutten av mars var overskuddet til Runde to 8350 kroner. Malene hadde begynt å regne på noe annet også. «Hvor mange timer har vi brukt?» spurte hun. Ingen svarte. Arket der alle skrev opp timene sine, hadde hengt på døra siden september, men ingen hadde lagt dem sammen.
 
       Et overskudd forteller bare hva som er igjen av *pengene*. Det sier ikke hva det har kostet av tid. Det samme gjelder for mange valg i dette kapitlet: Den billige varen langt unna, matpakken, den lange veien til sparemålet. Når du svarer på en oppgave om økonomi, er det lov, og ofte klokt, å nevne det som ikke står i selve regnestykket. Da viser du at du har tenkt på mennesker og ikke bare på tall.
 

@@ -141,7 +141,7 @@ BOKER["engelsk-10"].mer = [...(BOKER["engelsk-10"].mer || []), () => {
           My advice is simple. If a word ends in *-tion*, *-ment* or *-ness*, there is usually a verb or an adjective hiding inside it. Let it out. *His dedication* means that he was dedicated. *The preservation of the boats* means that somebody preserved them, and if you say it like that, you have to say who. That's the whole trick. Nouns let you off the hook. Verbs want a name.
 
           I don't say this to be difficult. I charge by the letter, so I'm giving away money here.
-        `, "suit = dress; committee = komité; recognition = anerkjennelse; dedication = innsats, det å gi alt; contribution = bidrag; preservation = bevaring; let somebody off the hook = la noen slippe unna; charge = ta betalt"),
+        `, "suit = dress; committee = komité; recognition = anerkjennelse; dedication = innsats, det å gi alt; contribution = bidrag; preservation = bevaring; let somebody off the hook = la noen slippe unna; charge = ta betalt", { bred: true }),
         "He is right about English too. A word is rarely alone. It has a family, and the members do different jobs in the sentence.",
         { f: familie([["succeed", "success", "successful", "successfully"], ["decide", "decision", "decisive", "decisively"], ["recognise", "recognition", "recognisable", "recognisably"], ["produce", "production", "productive", "productively"], ["—", "pride", "proud", "proudly"]].map(o => o.map(w => w === "—" ? "(be proud)" : w))), t: "Five families. The ending tells you which job the word does." },
         "### Look at the gap, not at the word\n\nWhen you have to choose the right form, look at what stands around the gap.\n\n- After *a, the, my, her, this*: often a **noun**. *Her decision was final.*\n- In front of a noun: an **adjective**. *a decisive moment*\n- After *be, seem, look, feel*: an **adjective**. *He seems proud.*\n- Telling us *how* something is done: an **adverb**. *She answered proudly.*",
@@ -188,7 +188,7 @@ BOKER["engelsk-10"].mer = [...(BOKER["engelsk-10"].mer || []), () => {
 
           “Do you have *any* expressions,” asked Philippa, “without animals?”
 
-          Then it was Sahra's turn. She said it in Somali first, slowly, because she thought it deserved it: *Aqoon la'aan waa iftiin la'aan.* “To be without knowledge is to be without light.”
+          Then it was Sahra's turn. She said it in Somali first, slowly, because she thought it deserved it: *Aqoon la'aani waa iftiin la'aan.* “To be without knowledge is to be without light.”
 
           It was quiet for a moment.
 

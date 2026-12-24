@@ -538,10 +538,17 @@ bil("vind", {
 });
 /* ---------- Jorda: indre, plater, vulkaner og jordskjelv ---------- */
 const KONTF = { na: ["#f2a65a", "Nord-Amerika"], gl: ["#f2a65a", ""], sa: ["#8cc665", "Sør-Amerika"], af: ["#f4d35e", "Afrika"], mg: ["#f4d35e", ""], eu: ["#d98fb8", "Europa og Asia"], ind: ["#e8705a", "India"], au: ["#b39ddb", "Australia"], an: ["#e6eef5", "Antarktis"] };
+// Navnene holdes innenfor kartet, og Antarktis og Australia skyves fra hverandre når de ligger inntil hverandre
+const navnPaaKart = (B, x, y) => {
+  const N = B.filter(([k]) => KONTF[k][1]).map(([k, b]) => { const w = KONTF[k][1].length * 3.9; return { k, w, x: Math.max(w + 6, Math.min(2 * x - w - 6, b.m[0])), y: Math.max(y * .25, Math.min(y * 2 - 8, b.m[1] + 4)) }; });
+  const an = N.find(n => n.k === "an"), au = N.find(n => n.k === "au"), tett = an.w + au.w + 4 - (au.x - an.x);
+  if (Math.abs(an.y - au.y) < 15 && tett > 0) { au.x += tett * .6; an.x -= tett * .4; }
+  return N.map(n => skrift(n.x, n.y, KONTF[n.k][1], { s: 13 })).join("");
+};
 const verdenskart = (h, t, { s = 70, x = 190, y = 95, midt = 12, navn = true, natt = false } = {}) => {
   const id = h.id(), ov = `<path d="${tett(oval2(x, y, s))}"/>`; h.defs.push(`<clipPath id="${id}">${ov}</clipPath>`); const o = { s, x, y, midt }, B = Object.keys(KONTF).map(k => [k, kontbane(k, t, o)]);
   let g = ""; for (let l = -150; l <= 180; l += 30) g += L(rek(13, i => { const e = EE(l - 6, -90 + i * 15); return [x + e[0] * s, y + e[1] * s]; }), false); for (let b = -60; b <= 60; b += 30) { const e = EE(180, b); g += `M${p(x - e[0] * s, y + e[1] * s)}H${r1(x + e[0] * s)}`; }
-  return `<g clip-path="url(#${id})">` + rekt(x - 2.8 * s, y - 1.4 * s, 5.6 * s, 2.8 * s, h.lin(["#7cc3e8", "#4b9ed3", "#3a86bf"])) + strek(g, "#fff", .7, `opacity=".28"`) + B.map(([k, b]) => sti(b.d, h.bland(KONTF[k][0], "#2c5f80", .55), h.bland(KONTF[k][0], "#2c5f80", .55), 1, `transform="translate(1.4 2)" opacity=".5"`)).join("") + B.map(([k, b]) => sti(b.d, KONTF[k][0], h.mork(KONTF[k][0], .32), .9)).join("") + "</g>" + `<path d="${tett(oval2(x, y, s))}" fill="none" stroke="#2b5f86" stroke-width="2"/>` + (navn ? B.filter(([k]) => KONTF[k][1]).map(([k, b]) => { const n = KONTF[k][1], w = n.length * 3.9; return skrift(Math.max(w + 6, Math.min(2 * x - w - 6, b.m[0])), Math.min(y * 2 - 8, b.m[1] + 4), n, { s: 13 }); }).join("") : "");
+  return `<g clip-path="url(#${id})">` + rekt(x - 2.8 * s, y - 1.4 * s, 5.6 * s, 2.8 * s, h.lin(["#7cc3e8", "#4b9ed3", "#3a86bf"])) + strek(g, "#fff", .7, `opacity=".28"`) + B.map(([k, b]) => sti(b.d, h.bland(KONTF[k][0], "#2c5f80", .55), h.bland(KONTF[k][0], "#2c5f80", .55), 1, `transform="translate(1.4 2)" opacity=".5"`)).join("") + B.map(([k, b]) => sti(b.d, KONTF[k][0], h.mork(KONTF[k][0], .32), .9)).join("") + "</g>" + `<path d="${tett(oval2(x, y, s))}" fill="none" stroke="#2b5f86" stroke-width="2"/>` + (navn ? navnPaaKart(B, x, y) : "");
 };
 mod("pangea", {
   navn: "Kontinentene over tid", b: 380, h: 236, bunn: "",

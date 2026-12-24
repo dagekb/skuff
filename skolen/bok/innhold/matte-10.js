@@ -336,7 +336,7 @@ bok("matte-10", { navn: "Matte 10", under: "Lønner det seg?", fag: ["matte"], t
     ] },
 /* ---------------------------------------------------------------- 1C */
   { navn: "Hoderegning med kvadratsetningene", ferd: ["m10-hoderegning"], antall: [1, 1, 1, 1, 1], inn: [
-      D`Malene skulle bestille 48 pakker med bremseklosser. Hver kostet 52 kroner. Før Jesper hadde funnet telefonen, sa hun: «Fire kroner under 2500.» Hvordan visste hun det?
+      D`En nettbutikk tilbød 48 pakker med bremseklosser til 52 kroner per pakke. Før Jesper hadde funnet telefonen, sa Malene: «Fire kroner under 2500. Det har vi ikke råd til.» Hvordan visste hun det?
 
       48 og 52 ligger like langt fra 50. Et rektangel på 48 x 52 kan lages av et kvadrat på 50 x 50 der en rute på 2 x 2 er klippet av hjørnet:`,
       { f: KONJ(["50", "2²", "50", "2", "48"], { b: 24 }), t: "Den gule stripa er 48 lang og 2 bred, og den passer akkurat i enden. Ruta på 2 x 2 blir til overs. (Ikke i riktige forhold.)" },

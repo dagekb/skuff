@@ -129,7 +129,7 @@ BOKER["matte-10"].mer = [...(BOKER["matte-10"].mer || []), () => [
     ], oppg: [
       O(1, D`Målingene er gjort for $x$ fra 5 til 40. Er dette interpolasjon eller ekstrapolasjon? a) $x=22$ b) $x=60$ c) $x=0$`, D`a) interpolasjon b) og c) ekstrapolasjon`),
       O(1, D`Et stearinlys følger $h(x)=20-1,5x$ cm. For hvilke $x$ gjelder modellen?`, D`$0\le x\le 13,3$ timer. Etterpå blir høyden negativ.`),
-      O(2, D`En baby på 3 måneder veier dobbelt så mye som ved fødselen. Bruk $3,5\cdot 2^{x:3}$ kg for $x$ måneder. Hva veier barnet etter 2 år? Hva er feil?`, D`$3,5\cdot 2^8=896$ kg. Veksten er rask i starten og blir langsommere. Modellen gjelder bare de første månedene.`),
+      O(2, D`Mange babyer har doblet fødselsvekten etter omtrent 4 måneder. Bruk modellen $3,5\cdot 2^{x:4}$ kg etter $x$ måneder. Hva veier barnet etter 2 år? Hva er feil?`, D`$3,5\cdot 2^6=224$ kg. Veksten er rask i starten og blir langsommere. Modellen gjelder bare de første månedene.`),
       O(2, D`En modell ga 240 besøkende, og det kom 300. Hvor mange prosent bommet den med?`, D`$\frac{60}{300}=20$ % for lavt`),
       O(3, D`To modeller for tallene $x=1$, 2, 3 og $y=4$, 9, 13: A er $y=5x-1$, og B er $y=4x+1$. Finn avvikene for hvert punkt og summen av størrelsene. Hvilken er best?`, D`A: 4, 9, 14: avvik 0, 0, 1. Sum 1. B: 5, 9, 13: avvik 1, 0, 0. Sum 1. Like gode her. Du trenger en ny måling for å velge.`),
       O(3, D`En nettavis skriver: «Fortsetter det slik, er skogen borte om 12 år.» Hvilke to spørsmål vil du stille?`, D`For eksempel: Hvor mange år bygger tallene på? Er det regnet med samme antall trær hvert år eller samme prosent? Vokser det opp ny skog?`),
@@ -142,7 +142,7 @@ BOKER["matte-10"].mer = [...(BOKER["matte-10"].mer || []), () => [
       D`De måtte også tenke på slutten. Bygget skulle være tomt tirsdag 30. juni. Hyller, dekk, skrap, benker og verktøy måtte ut, og faren til Khalid kunne låne en varebil. Hvor mange turer ble det? Ingen hadde lyst til å finne det ut den siste kvelden.
 
       Her finnes det ingen formel i boka å slå opp. De måtte lage den selv, og det begynner med å bestemme hva som er viktig nok til å være med. Fargen på hyllene betyr ingenting. Størrelsen på bilen betyr mye.`,
-      { eks: D`Lasterommet er 2,4 m langt, 1,2 m bredt og 0,8 m høyt. De regnet med omtrent 28 m³ som skulle bort. Gjenbruksstasjonen ligger 6 km unna. Lag en modell for hvor lang tid det tar.`, los: [
+      { eks: D`Lasterommet er 2,4 m langt, 1,2 m bredt og 0,8 m høyt. De regnet med omtrent 28 m³ som skulle bort. Gjenbruksstasjonen ligger 3 km unna. Lag en modell for hvor lang tid det tar.`, los: [
         D`*Forstå:* Vi trenger antall turer og tiden per tur.`,
         D`*Anta:* Lasten fyller bare 70 % av rommet, for ingenting passer nøyaktig. En tur tar 25 minutter: 10 til kjøring og 15 til å laste og tømme.`,
         D`*Regn:* $2,4\cdot 1,2\cdot 0,8\approx 2,3$ m³, og $2,3\cdot 0,70\approx 1,6$ m³ per tur. $28:1,6=17,5$, altså 18 turer. $18\cdot 25=450$ minutter, eller 7,5 timer.`,
