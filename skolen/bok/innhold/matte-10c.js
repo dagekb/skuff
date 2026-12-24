@@ -43,14 +43,14 @@ BOKER["matte-10"].mer = [...(BOKER["matte-10"].mer || []), () => [
       { feil: D`Linja går gjennom $(1,30)$ og $(4,90)$. $a=\frac{4-1}{90-30}=0,05$.`, rett: D`Brøken er snudd. Endringen i $y$ skal stå øverst: $\frac{90-30}{4-1}=20$. Er $y$ kroner og $x$ timer, sier enheten det: kroner *per* time er kroner delt på timer.` },
       { tenk: D`I en tabell er $x$: 0, 2, 5, 9 og $y$: 4, 10, 19, 31. Er sammenhengen lineær? Forskjellene i $y$ er 6, 9 og 12.`, svar: D`Ja. $x$ øker ikke like mye hver gang, så du må dele: $\frac{6}{2}=\frac{9}{3}=\frac{12}{4}=3$. Endringen per enhet er 3 hele veien.` }
     ], oppg: [
-      O(1, D`Finn stigningstallet til linja gjennom a) $(1,2)$ og $(4,11)$ b) $(0,8)$ og $(2,2)$ c) $(-2,5)$ og $(6,5)$`, D`a) 3 b) $-3$ c) 0, linja er vannrett`),
+      O(1, D`Finn stigningstallet til linja gjennom de to punktene: a) $(1,2)$ og $(4,11)$ b) $(0,8)$ og $(2,2)$ c) $(-2,5)$ og $(6,5)$`, D`a) 3 b) $-3$ c) 0, linja er vannrett`),
       O(1, D`Hva er endringen per enhet, med riktig enhet? a) 12 L maling dekker 96 m². b) En plante vokser fra 14 cm til 26 cm på 8 uker.`, D`a) 8 m² per liter b) 1,5 cm per uke`),
       O(2, D`Kassa til Runde to hadde 8180 kr ved slutten av oktober og 10 640 kr ved slutten av november. I januar og februar gikk den fra 7940 kr til 7700 kr. Finn endringen per måned i hver periode.`, D`2460 kr per måned i november. $\frac{7700-7940}{2}=-120$ kr per måned i januar og februar.`),
       O(2, D`Et skilt langs veien sier 8 % stigning. Hvor mange meter opp kommer du på 250 meter bortover? Hva er stigningstallet?`, D`20 m. Stigningstallet er 0,08.`),
       O(3, D`Finn feilen: «Tanken hadde 50 L etter 2 minutter og 20 L etter 8 minutter. $\frac{50-20}{8-2}=5$, så den øker med 5 L per minutt.»`, D`Punktene er tatt i ulik rekkefølge over og under. $\frac{20-50}{8-2}=-5$: Den *minker* med 5 L per minutt.`),
       O(3, D`Punktene $(1,3)$, $\;(4,9)$ og $(k,21)$ ligger på samme linje. Finn $k$.`, D`Stigningstallet er 2. Fra 9 til 21 er 12 opp, altså 6 bort: $k=10$.`),
       O(4, D`Tabellen viser hvor langt en syklist har kommet: 0 min: 0 km, 10 min: 4 km, 25 min: 8,5 km, 40 min: 14,5 km. Finn farten i hver del i km per minutt. I hvilken del gikk det fortest, og hva var gjennomsnittet for hele turen i km/t?`, D`0,4, $\;0,3$ og 0,4 km per minutt. Like fort i første og siste del. $\frac{14,5}{40}\cdot 60=21,75$ km/t.`),
-      O(5, D`Bruk stigningstall til å vise at $A(0,0)$, $\;B(6,2)$ og $C(9,3)$ ligger på linje. Flytt så $C$ til $(9,3,\!1)$. Hvordan kan du se at punktene *nesten* ligger på linje?`.replace("3,\\!1", "3{,}1"), D`$\frac{2}{6}=\frac{1}{3}$ og $\frac{3}{9}=\frac{1}{3}$. Med 3,1 i stedet for 3 blir det $\frac{3,1}{9}\approx 0,344$ mot $0,333$. Tallene er nesten, men ikke helt, like.`)
+      O(5, D`Bruk stigningstall til å vise at $A(0,0)$, $\;B(6,2)$ og $C(9,3)$ ligger på linje. Flytt så $C$ rett opp til høyden 3,1. Hvordan kan du se at punktene *nesten* ligger på linje?`, D`$\frac{2}{6}=\frac{1}{3}$ og $\frac{3}{9}=\frac{1}{3}$. Med 3,1 i stedet for 3 blir det $\frac{3,1}{9}\approx 0,344$ mot $0,333$. Tallene er nesten, men ikke helt, like.`)
     ] },
 /* ---------------------------------------------------------------- 3B */
   { navn: "Lineære funksjoner", ferd: ["m10-lineare"], antall: [1, 1, 1, 1, 1], inn: [
@@ -76,9 +76,9 @@ BOKER["matte-10"].mer = [...(BOKER["matte-10"].mer || []), () => [
       D`Slike spørsmål har nesten alltid samme form: Det ene koster mye å begynne med og lite underveis, det andre omvendt. Da er ikke spørsmålet «Hva er billigst?», men «Hva er billigst *for meg*, som skal bruke det så mye?».`,
       { feil: D`En taxi koster 95 kr i start og 16 kr per km. $f(x)=95x+16$.`, rett: D`Det som gjentas for hver kilometer, skal stå foran $x$: $f(x)=16x+95$. Prøv med 0 km. Da skal du betale 95 kroner.` }
     ], oppg: [
-      O(1, D`$f(x)=4x-3$. Finn a) $f(0)$ b) $f(5)$ c) $f(-2)$ d) den $x$ som gir $f(x)=21$`, D`a) $-3$ b) 17 c) $-11$ d) 6`),
+      O(1, D`$f(x)=4x-3$. Finn: a) $f(0)$ b) $f(5)$ c) $f(-2)$ d) den $x$ som gir $f(x)=21$`, D`a) $-3$ b) 17 c) $-11$ d) 6`),
       O(1, D`Skriv funksjonen: a) Et kort har 500 kr, og hver tur trekker 38 kr. b) Et tre er 1,2 m høyt og vokser 0,4 m i året.`, D`a) $f(x)=500-38x$ b) $h(x)=0,4x+1,2$`),
-      O(2, D`Finn funksjonen til linja gjennom a) $(0,4)$ og $(3,19)$ b) $(1,8)$ og $(5,0)$.`, D`a) $5x+4$ b) $-2x+10$`),
+      O(2, D`Finn funksjonen til linja gjennom punktene: a) $(0,4)$ og $(3,19)$ b) $(1,8)$ og $(5,0)$`, D`a) $5x+4$ b) $-2x+10$`),
       O(2, D`I en tabell er $x$: 2, 4, 6, 8 og $y$: 11, 17, 23, 29. Finn funksjonen, og regn ut $y$ når $x=50$.`, D`$a=3$ og $b=5$: $f(x)=3x+5$, og $f(50)=155$.`),
       O(3, D`Verktøyet til 3600 kr skal tjenes inn med reparasjoner. Regn med at hver jobb varer 1,5 time i snitt. Hvor mange jobber trengs?`, D`Hver jobb gir $100+150\cdot 1,5=325$ kr. $3600:325\approx 11,1$, så 12 jobber.`),
       O(3, D`Et stearinlys er 22 cm. Etter 3 timer er det 16,6 cm. Finn funksjonen for høyden, og si hvilke $x$ den gjelder for.`, D`$a=-1,8$: $h(x)=22-1,8x$. Fra 0 til $22:1,8\approx 12,2$ timer.`),
@@ -106,7 +106,7 @@ BOKER["matte-10"].mer = [...(BOKER["matte-10"].mer || []), () => [
         - Er $a>0$, åpner den seg oppover og har et **bunnpunkt**.
         - Er $a<0$, åpner den seg nedover og har et **toppunkt**.
         - $c$ er der grafen krysser $y$-aksen.`, navn: "Parabelen" },
-      { rad: [{ f: graf({ x: [-4, 4], y: [-1, 8], b: 210, h: 200, steg: 1, vis: 2, stegY: 1, visY: 2, f: [{ f: x => x * x, navn: "x²", navnX: 2.5, ved: -1 }, { f: x => .4 * x * x, navn: "0,4x²", navnX: -2.6, ved: 1 }], maks: 230 }), t: D`Jo større $a$ er, desto smalere blir den.` }, { f: graf({ x: [-4, 4], y: [-5, 5], b: 210, h: 200, steg: 1, vis: 2, stegY: 1, visY: 2, f: [{ f: x => 4 - x * x, navn: "4 − x²", navnX: 1.6, ved: 1 }, { f: x => x * x - 4, navn: "x² − 4", navnX: -2.75, ved: 1, dx: 4 }], maks: 230 }), t: D`Negativ $a$ snur den på hodet.` }] },
+      { rad: [{ f: graf({ x: [-4, 4], y: [-1, 8], b: 210, h: 200, steg: 1, vis: 2, stegY: 1, visY: 2, f: [{ f: x => x * x, navn: "x²", navnX: 2.5, ved: -1 }, { f: x => .4 * x * x, navn: "0,4x²", navnX: -2.6, ved: 1 }], maks: 230 }), t: D`Jo større $a$ er, desto smalere blir den.` }, { f: graf({ x: [-4, 4], y: [-5, 5], b: 210, h: 200, steg: 1, vis: 2, stegY: 1, visY: 2, f: [{ f: x => 4 - x * x, navn: "4 − x²", navnX: 1.6, ved: 1 }, { f: x => x * x - 4, navn: "x² − 4", navnX: 1.2, ved: -1 }], maks: 230 }), t: D`Negativ $a$ snur den på hodet.` }] },
       { eks: D`Finn topp- eller bunnpunktet: a) $I(x)=15x-x^2$ b) $f(x)=x^2-6x+5$`, los: [
         D`a) $a=-1$ og $b=15$: $x=-\frac{15}{2\cdot (-1)}=7,5$. $I(7,5)=7,5\cdot 7,5=56,25$. $a$ er negativ, så det er et toppunkt.`,
         D`Den prisen som gir mest inntekt i modellen, er 750 kroner. Da blir inntekten 5625 kroner.`,

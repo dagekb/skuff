@@ -44,8 +44,8 @@ BOKER["norsk-9"].mer = [...(BOKER["norsk-9"].mer || []), () => [{ navn: "Forhør
   inn: [`Den tredje torsdagen var pultene flyttet til veggen. På gulvet sto det én stol. Ett kapittel i *Seks ord* er skrevet som et skuespill, og Peder forklarer hvorfor med én setning: «Jeg husker det som noe andre holdt på med.»
 
 Tre uker før forhøret hadde brevet fra Edvard kommet. Da Hanna leste det, forsto hun at hun skulle ha reist. Edvard klaget til Telegrafverket, og en inspektør tok skipet ut til øya. Samir er inspektøren. Tiril er Alma. Birk er Peder. Sunniva leser Hanna, for i romanen snakker Hanna nynorsk dialekt, og det er det ingen andre som får til uten å fnise.`,
-    { f: manus9(ROM3, { b: 600, slutt: 15 }) },
-    { f: manus9(ROM3, { b: 600, start: 15 }), t: "«Seks ord», kapitlet «Forhøret»." },
+    { f: manus9(ROM3, { b: 600, slutt: 9 }) },
+    { f: manus9(ROM3, { b: 600, start: 9 }), t: "«Seks ord», kapitlet «Forhøret»." },
     `Da Tiril reiste seg, var det stille i ti sekunder. «Han spør om kommaet», sa Linh. «Og hun svarer på noe annet.»
 
 «Hun svarte ikke», sa Ylva.
@@ -217,6 +217,7 @@ Til slutt spør du hva scenen sier om noe større. Pass på å ikke gjøre den t
 Spørsmålet var: *Hva er ironisk i den siste replikken?*`,
       { rad: [{ f: boks9(`<b>Middels</b><p style="margin:.4em 0 0">Læreren er ironisk når hun sier «Der ser vi», for hun mener egentlig at Adrian er dum. Dette er også dramatisk ironi, for det er drama.</p>`), t: "Bruker fagordene, men blander dem." }, { f: boks9(`<b>Bedre</b><p style="margin:.4em 0 0">Læreren mener «Der ser vi» helt alvorlig: Hun synes hun har fått bevist at Adrian er stille. Vi som ser på, vet at han prøvde to ganger. Det er dramatisk ironi, fordi replikken betyr mer for publikum enn for henne.</p>`), t: "Sier hvem som vet hva." }], t: "Forskjellen: I det andre svaret er det tydelig hvem som mener hva." },
       { feil: "«Dramatisk ironi» betyr at noe er både dramatisk og ironisk.", rett: "Dramatisk ironi er at publikum (eller leseren) vet noe som personen ikke vet.\n\nPersonen er ikke ironisk selv. Det er *situasjonen* som er det." },
+      { eks: "Hva ligger under replikken «Han har det fint.»?", los: ["**Ordene sier:** Alt er i orden.", "**Hvem svarer?** Far. Læreren har sagt at de skal snakke om Adrian, og far svarer for ham med en gang.", "**Hva kan far ville?** Få en kort samtale, eller slippe å høre noe vondt. Teksten avgjør det ikke.", "**Hva sa han ikke?** For eksempel: «Hvordan har du det, Adrian?»", "**I én setning:** «Allerede i den første replikken snakker far på Adrians vegne, og dermed er samtalen om Adrian i gang uten ham.»"] },
       `Får du en slik oppgave på en prøve, så skriv i presens og vis til replikkene: *Når far sier «så læreren får snakke ferdig», viser han hvem han synes er viktigst.* Da ser leseren både hva du mener, og hvor du har det fra.
 
 ### Prøv den på gulvet

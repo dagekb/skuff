@@ -32,7 +32,7 @@ BOKER["samfunn-10"].mer = [...(BOKER["samfunn-10"].mer || []), () => [
     `### Hundre dager i Rwanda
     Året før hadde det skjedd i et annet land. I Rwanda i Afrika bodde hutuer og tutsier i de samme landsbyene, snakket samme språk og giftet seg med hverandre. Under kolonitiden delte belgierne ut identitetskort som slo fast hva hver enkelt var. Gruppene ble satt opp mot hverandre, og i 1990 brøt det ut borgerkrig.
 
-    6. april 1994 ble flyet til presidenten skutt ned. Ytterliggående hutuer satte i gang et drap de hadde forberedt. På rundt hundre dager ble mellom 800 000 og én million mennesker drept. De fleste var tutsier. Mange hutuer som ikke ville være med, ble også drept. En radiostasjon hadde i månedsvis omtalt tutsier som skadedyr, og nå leste den opp navn.
+    6. april 1994 ble flyet til presidenten skutt ned. Ytterliggående hutuer satte i gang drap de hadde forberedt. På rundt hundre dager ble mellom 800 000 og én million mennesker drept. De fleste var tutsier. Mange hutuer som ikke ville være med, ble også drept. En radiostasjon hadde i månedsvis omtalt tutsier som skadedyr, og nå leste den opp navn.
 
     Noen skjulte naboene sine under senger og i låver. De risikerte livet for det.`,
     { regel: "**Folkemord** er handlinger som blir gjort *med vilje* for å ødelegge en nasjonal, etnisk, rasemessig eller religiøs gruppe, helt eller delvis. Ordet handler altså om hensikten, og ikke først og fremst om antallet. Derfor er det så vanskelig å bevise. Den som vil ødelegge en gruppe, skriver det sjelden ned.", navn: "Hva ordet krever" },

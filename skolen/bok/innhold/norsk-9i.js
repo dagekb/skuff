@@ -201,8 +201,9 @@ Legg også merke til hvordan han avslutter. Han forklarer ikke hva Gudrun følte
 
 Intervjuet er skrevet på nynorsk. Slik så Noah etter feil før han leverte:`,
       { tab: [["Runde", "Dette så han etter", "Eksempel"], ["Småord", "pronomen og spørreord", nn("*eg, ho, kva, kvifor*")], ["Verb", "fortid og passiv", nn("*høyrde, visste, blir lagt*")], ["Substantiv", "eier og flertall", nn("*mannen til ei venninne, koppar*")], ["Til slutt", "Høres det ut som Gudrun?", nn("*Det er ikkje lett å vite kva som er kva.*")]] },
-      `Den siste runden er den viktigste. Når du skriver ned det noen sier, skal det være riktig, men det skal også være *deres*.
-
+      `Den siste runden er den viktigste. Når du skriver ned det noen sier, skal det være riktig, men det skal også være *deres*.`,
+      { eks: "Skriv på nynorsk: «Hun ble ofte spurt om det, men svaret hennes ble aldri skrevet ned.»", los: ["**Småordene:** *hun* blir " + nn("*ho*") + ", og *hennes* blir " + nn("*hennar*") + ".", "**Passiv i fortid:** *ble* blir " + nn("*vart* eller *blei*") + ". Velg én.", "**Samsvar:** " + nn("*Ho vart spurd*, men *svaret vart skrive*") + ". Partisippet retter seg etter subjektet.", "**Ferdig:** " + nn("«Ho vart ofte spurd om det, men svaret hennar vart aldri skrive ned.»"), "**Les høyt.** Er det noe du ikke ville ha sagt? Se på det en gang til."] },
+      `
 ### Snakk om teksten som om du mener det
 
 Får du en nynorsktekst på en prøve, blir du sjelden spurt om nynorsk. Du blir spurt om hva teksten sier, og hvordan den gjør det. Les den altså som en helt vanlig tekst først, uten å lete etter feil. Svarer du på bokmål, siterer du likevel på nynorsk, for et sitat skal være ordrett: Gudrun sier at det vanskeligste var ${nn("«å vere stille etterpå»")}.

@@ -180,7 +180,7 @@ bok("matte-10", { navn: "Matte 10", under: "Lønner det seg?", fag: ["matte"], t
     D`Regnskapet til Runde to går gjennom hele boka. Det gjør spørsmålet også, for det gjelder mer enn penger. I matematikken har du ofte flere veier til samme svar, og da er det verdt å spørre hvilken som lønner seg. Vi begynner med bokstavregningen, for den skal du bruke i alle kapitlene.`],
   del: [
 /* ---------------------------------------------------------------- 1A */
-  { navn: "Gange ut og faktorisere", ferd: ["m10-regneregler"], antall: [1, 1, 1, 1, 1], inn: [
+  { navn: "Gange ut og faktorisere", ferd: ["m10-regneregler"], antall: [1, 1, 0, 1, 1], inn: [
       D`Et rektangel er $x+5$ langt og $x+3$ bredt. Du kan regne ut arealet på to måter: gange sidene, eller legge sammen fire biter.`,
       { f: felt([3.6, 2], [3.6, 1.2], ["x²", "5x", "3x", "15"], { navnB: ["x", "5"], navnH: ["x", "3"], k: 34, maks: 240, alt: "Rektangel med sidene x pluss 5 og x pluss 3, delt i fire felter: x i andre, 5x, 3x og 15" }), t: D`$(x+5)(x+3)=x^2+3x+5x+15=x^2+8x+15$` },
       D`Å gå fra produktet til summen heter å **gange ut**. Hvert ledd i den ene parentesen møter hvert ledd i den andre, og derfor blir det fire biter. Å gå motsatt vei, fra summen til produktet, heter å **faktorisere**.

@@ -229,7 +229,7 @@ Valget av subjunksjon er altså også et valg av mening. Her er to versjoner av 
     ], oppg: [
       { grad: 1, sp: "Helsetning (H) eller leddsetning (L)?\na) linja røk før frokost\nb) hvis linja ryker igjen\nc) som lå på bordet\nd) hun talte alltid høyt", svar: "a) H b) L c) L d) H" },
       { grad: 2, sp: "Finn leddsetningen, og si om den er nominal, relativ eller adverbial.\na) Peder visste hva som sto der.\nb) Konvolutten som Hanna fikk, var åpen.\nc) Hvis hun hadde spurt, ville hun fått svar.", svar: "a) *hva som sto der*, nominal. b) *som Hanna fikk*, relativ. c) *Hvis hun hadde spurt*, adverbial." },
-      { grad: 3, sp: "Sett *ikke* inn på riktig sted i begge setningene:\na) Alma svarte.\nb) Rieber ble sint fordi Alma svarte.\nHvilken av dem har fått leddsetning, og hvor ser du det?", svar: "a) Alma svarte ikke. b) Rieber ble sint fordi Alma ikke svarte. I b) står *ikke* foran verbet, så «fordi Alma ikke svarte» er en leddsetning." },
+      { grad: 3, sp: "Hvilken av setningene har en leddsetning? Sett *ikke* inn på riktig sted i begge, og bruk det til å begrunne svaret:\na) Alma svarte.\nb) Rieber ble sint fordi Alma svarte.", svar: "a) Alma svarte ikke. b) Rieber ble sint fordi Alma ikke svarte. I b) står *ikke* foran verbet, så «fordi Alma ikke svarte» er en leddsetning." },
       { grad: 4, sp: "Bruk disse to opplysningene: «Hanna gråt. Peder fikk kaffe.» Skriv tre setninger der du kopler dem med *mens*, *selv om* og *før*. Forklar hvordan inntrykket av Hanna endrer seg.", svar: "For eksempel: «Hanna gråt mens Peder fikk kaffe.» (To ting skjer samtidig, og det virker ensomt.) «Selv om Hanna gråt, fikk Peder kaffe.» (Hun er omsorgsfull.) «Hanna gråt før Peder fikk kaffe.» (Bare rekkefølgen. Hun har tatt seg sammen.)" },
       { grad: 5, sp: "Skriv åpningen til Sunniva, forsvareren, på fem–sju setninger. Bruk minst én leddsetning av hvert slag og minst én svært kort setning. Strek under leddsetningene, og skriv hva hver av dem gjør for saken hennes.", svar: "For eksempel: «Alma Voll var nitten år *da dette skjedde*. Hun satt på vakt alene *selv om stasjonen skulle ha vært stengt*. Ingen har sagt *at de så henne sette kommaet*. Aktor sier *at hun hadde en grunn*. Det har mange. Et motiv er ikke et bevis.» Adverbial, adverbial, nominal, nominal. En relativ kan være: «Den *som hadde vakt*, får skylden.» Et godt svar viser hvordan leddsetningen løfter fram noe eller demper noe." }
     ], antall: 1 },
@@ -333,6 +333,7 @@ Lag en side bakerst i boka di med to spalter: *Det står* og *Jeg tror*. Den få
 Det siste rådet virker rart til du har prøvd det. Den som leter etter alt på en gang, finner stort sett det hen alt visste at hen pleier å gjøre feil.
 
 Blir du sittende fast, hopper du videre. Oppgavene står i vanskelighetsrekkefølge, men det som er vanskelig for andre, er ikke sikkert vanskelig for deg.`,
+      { eks: "Del opp denne setningen i det som står, og det du tror: «Hun åpnet før jeg hadde banket ferdig.»", los: ["**Det står:** Hanna åpnet mens Peder fortsatt banket.", "**Jeg tror:** Hun var våken, og hun hadde hørt at noen kom.", "**Kan det bety noe annet?** Kanskje ventet hun på noe. Da er det en ny linje i høyre spalte.", "**Hva står det ikke?** Hva hun holdt på med, og når dette var.", "**Hvor står det?** I første utdrag, side 7. Noter siden med en gang, så slipper du å lete senere."] },
       { snakk: "Hvem har mest å tape på at kommaet kom dit? Hvem har mest å vinne? Gå sammen to og to, bruk bare det som står i utdraget, og bli enige om tre spørsmål dere ville ha stilt hvis dere kunne kalle inn vitner." }
     ], oppg: [
       { grad: 1, sp: "Finn og rett de tre kommafeilene i meldingen til Yusuf.", svar: "1) «Fordi jeg var hjemme**,** hadde jeg god tid.» 2) «Da jeg leste det en gang til**,** skrev jeg ned alt …» Begge gangene står leddsetningen først. 3) «I begynnelsen av neste uke skal Ylva si …» Ikke komma." },
@@ -356,7 +357,59 @@ Lesing og skriving går om hverandre. Som regel leser du først en tekst, så se
 
 Oppgavene har fem grader, fra Start til Ekspert. Du skriver svarene i en egen bok eller på maskin. Hvert kapittel slutter med «Test deg selv», der oppgavene er blandet. Fasiten står bakerst. Står det «for eksempel» der, finnes det flere gode svar, og da er det begrunnelsen din som teller.`,
   ord: {
-    "aktor": "Den som fører saken mot tiltalte i en straffesak."
+    "adapsjon": "Når innholdet i en tekst flyttes til et nytt medium, for eksempel fra bok til film.",
+    "adverbial": "Setningsledd som forteller når, hvor, hvordan eller hvorfor noe skjer.",
+    "aktor": "Den som fører saken mot tiltalte i en straffesak.",
+    "alibi": "Bevis for at en person var et annet sted da noe skjedde.",
+    "avveiing": "Den delen av en drøfting der sidene settes opp mot hverandre, og du sier hva svaret kommer an på.",
+    "budskap": "Det en tekst vil at leseren skal tenke eller gjøre.",
+    "drøfte": "Å undersøke et spørsmål fra flere sider før man konkluderer.",
+    "essay": "Personlig sakprosa som undrer seg over et emne. Det trenger ikke ende med et svar.",
+    "etos": "Tilliten til den som snakker eller skriver.",
+    "fagspråk": "Språk med ord som har en nøyaktig betydning i et fag.",
+    "forsvarer": "Den som hjelper tiltalte i en straffesak og taler deres sak.",
+    "frampek": "Et lite hint tidlig i en tekst om noe som blir viktig senere.",
+    "haiku": "Kort dikt fra Japan med 5, 7 og 5 stavelser.",
+    "helsetning": "Setning som kan stå alene.",
+    "indisium": "Noe som peker mot at en påstand er sann, uten å bevise det alene. Flertall: indisier.",
+    "ingress": "Den korte innledningen under tittelen i en artikkel. Den sier det viktigste.",
+    "ironi": "Å si noe annet enn man mener, slik at den andre skal forstå det.",
+    "jamstillingsvedtaket": "Vedtaket i Stortinget i 1885 om å likestille de to norske skriftspråkene.",
+    "kontrast": "To ting som er svært ulike, satt ved siden av hverandre.",
+    "kronikk": "Lang artikkel i avis der en som kan noe om emnet, forklarer og drøfter det under fullt navn.",
+    "kvensk": "Språket til kvenene, en nasjonal minoritet i Norge. Det er i slekt med finsk.",
+    "kåseri": "Kort, personlig og lett tekst, ofte med ironi og noe alvorlig under.",
+    "leddsetning": "Setning som er en del av en annen setning, og som ikke kan stå alene.",
+    "leder": "Artikkel der avisa selv mener noe.",
+    "limerick": "Tullevers på fem linjer med rimmønsteret aabba.",
+    "logos": "Den delen av argumentasjonen som bygger på fornuft: fakta, tall og grunner.",
+    "meddommer": "Vanlig borger som dømmer sammen med dommeren i en rettssak.",
+    "monolog": "Tekst der bare én person snakker eller tenker.",
+    "motiv": "I en tekst: det konkrete du kan se for deg. I en rettssak: grunnen til at noen kan ha gjort noe.",
+    "norrønt": "Språket i Norge og på Island i vikingtida og middelalderen.",
+    "opphavsrett": "Retten den som har laget noe, har til å bestemme over det.",
+    "parafrase": "Å gjengi innholdet i en tekst med egne ord. Kilden må være med.",
+    "parodi": "Etterlikning som overdriver for å gjøre narr.",
+    "passiv": "Setning der det som blir gjort noe med, står først. Den som gjør det, kan være utelatt.",
+    "pastisj": "Tekst som hermer en stil med respekt.",
+    "patos": "Følelsene en tekst vekker hos mottakeren.",
+    "plagiat": "Å bruke andres ord eller tanker som om de var ens egne.",
+    "problemstilling": "Det åpne spørsmålet en tekst skal svare på.",
+    "prosedyre": "Den siste talen til aktor eller forsvarer i en rettssak.",
+    "protokoll": "Skriftlig referat av det som blir sagt og bestemt i et møte eller en rettssak.",
+    "retorikk": "Kunsten å overbevise.",
+    "riksmål": "Navnet på det ene norske skriftspråket før 1929. Etterpå heter det bokmål.",
+    "sakprosa": "Tekster som handler om virkeligheten, for eksempel artikler, brev og anmeldelser.",
+    "samsvar": "At ord må ha former som passer sammen, for eksempel i kjønn og tall.",
+    "sceneanvisning": "Det som står i en dramatekst om hva personene gjør, og hvordan scenen ser ut.",
+    "sjanger": "Teksttype med trekk som leseren kjenner igjen, for eksempel novelle eller nyhet.",
+    "storyboard": "Tegnet plan for en film, rute for rute.",
+    "symbol": "En ting i en tekst som også betyr noe mer enn seg selv.",
+    "synsvinkel": "Hvem vi ser handlingen gjennom.",
+    "taushetsplikt": "Plikten til ikke å fortelle videre det man får vite i jobben sin.",
+    "tema": "Det en tekst egentlig handler om.",
+    "tiltale": "Dokumentet som sier hva en person er anklaget for.",
+    "undertekst": "Det en tekst eller en person mener uten å si det."
   } }, () => [kapittel1]);
 BOKER["norsk-9"].v = v9;
 }

@@ -67,7 +67,7 @@ BOKER["samfunn-10"].mer = [...(BOKER["samfunn-10"].mer || []), () => [
 
     **Makt** er å få noe til å skje som ellers ikke ville ha skjedd, eller å hindre at det skjer. Den som bare ser etter hvem som rekker opp hånda, finner den minste delen av den.`,
     { f: treslag(), t: "Tre slags makt. De nederste er størst og vanskeligst å få øye på." },
-    `Den øverste makten er lett å se: vedtak, dommer, avstemninger. Den midterste er å sette **dagsorden**, altså å bestemme hva som blir en sak. Den nederste er å forme det folk tar for gitt, så ingen kommer på å spørre. Fram til 1970-årene lurte få på hvorfor alle sjefene var menn. Det var ikke et vedtak. Det var bare slik.
+    `Den øverste makten er lett å se: vedtak, dommer, avstemninger. Den midterste er å sette **dagsorden**, altså å bestemme hva som blir en sak. Den nederste er å forme det folk tar for gitt, så ingen kommer på å spørre. Fram til 1970-årene lurte få på hvorfor nesten alle sjefer var menn. Det var ikke et vedtak. Det var bare slik.
 
     ### Hvem har makt i Norge?`,
     { tab: [["Aktør", "Makten kommer fra", "Slik begrunner de den"], ["Storting og regjering", "Velgerne", "«Folket har valgt oss»"], ["Domstolene", "Loven og Grunnloven", "«Reglene gjelder for alle»"], ["Direktorater og fagfolk", "Kunnskap", "«Vi vet hva som virker»"], ["Organisasjoner", "Medlemmer", "«Vi taler for mange»"], ["Bedrifter", "Penger og arbeidsplasser", "«Vi skaper verdiene»"], ["Mediene", "Oppmerksomhet", "«Folk har rett til å vite»"], ["Plattformene", "Data og algoritmer", "«Vi gir folk det de vil ha»"]], t: "Sju slags aktører. Alle begrunnelsene er delvis sanne. Det er derfor de virker." },
@@ -162,7 +162,7 @@ BOKER["samfunn-10"].mer = [...(BOKER["samfunn-10"].mer || []), () => [
     `### Hva er lov å si?
     I Grunnloven § 100 står det: «Frimodige ytringer om statsstyret og hvilken som helst annen gjenstand er tillatt for enhver.» **Ytringsfriheten** verner også det som er dumt, sårende og feil. Uten den kunne ingen si fra når de som bestemmer, tar feil.
 
-    Men den har grenser. Trusler er straffbart. Det er også **hatefulle ytringer** offentlig om noen på grunn av hudfarge, religion, funksjonsnedsettelse, kjønnsuttrykk eller hvem de er glad i. Å dele andres private bilder er også forbudt.
+    Men den har grenser. Det er straffbart å true noen, og å komme med **hatefulle ytringer** offentlig om noen på grunn av hudfarge, religion, funksjonsnedsettelse, kjønnsuttrykk eller hvem de er glad i. Å dele andres private bilder er heller ikke lov.
 
     Mellom det du *har lov til*, og det du *bør*, er det et stort rom. Det er der de fleste av oss oppholder oss. Den som blir hetset ut av debatten, har også mistet noe av ytringsfriheten sin, uten at noen brøt loven.`,
     { feil: "«Du er sikkert betalt av kommunen. Folk som deg burde holde kjeft om ting dere ikke har greie på.»", rett: "«Jeg er uenig. Du skriver at badeplassen er dyr i drift, men tallene gjelder begge plassene til sammen. Hva koster den ene?»" },

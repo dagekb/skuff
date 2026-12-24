@@ -64,7 +64,7 @@ return [
     { grad: 2, sp: "Er dette et spørsmål om *lov*, *klokt* eller *morsomt*? a) «Kan politiet stanse forestillingen?» b) «Hva tenker lillesøsteren til Harpreet når hun ser den?» c) «Er poenget tydelig nok?»", svar: "a) Lov. b) Klokt. c) Morsomt." },
     { grad: 3, sp: "Hvorfor kan man si at vitsen om imamen og GPS-en sikter *innover* eller er vennlig, mens den om sjåføren ikke er det? Bruk ordet *stereotypi*.", svar: "Vitsen om GPS-en tar utgangspunkt i noe mange muslimer faktisk gjør og selv kan le av: å finne retningen for bønnen. Vitsen om sjåføren bygger på en stereotypi, altså et fast og forenklet bilde, om at folk med turban er farlige. Den har ingenting med det sikher gjør." },
     { grad: 4, sp: "«Hvis vi må tenke på hvem som blir såret, blir ingenting morsomt.» Finn det beste i påstanden, og svar på det.", svar: "Det beste i den: Humor trenger å kunne gå over streken, og hvis alle hadde vetorett, ble det bare vitser om været igjen. Svar: Å *tenke på* det er ikke det samme som å la være. Fire av fem vitser i sketsjen klarte seg fint. Den femte falt fordi poenget var feil, ikke bare fordi noen ble lei seg. Å vite hva man gjør, gjør som regel humoren skarpere." },
-    { grad: 5, sp: "Skriv en ny replikk til sjåføren som er morsom, og som Harpreet kunne ha skrevet selv. Forklar i to setninger hvilken vei den sikter.", svar: "For eksempel: «Slapp av. Jeg har kjørt i Elvesund i tjue år. Har dere klart dere gjennom rundkjøringen ved Kiwi, er dere alt halvveis til himmelen.» Den sikter mot rundkjøringen, altså mot kommunen, som har makt og tåler det. Turbanen er der bare fordi han har den på seg, slik presten har snipp." }
+    { grad: 5, sp: "Skriv en ny replikk til sjåføren som er morsom, og som Harpreet kunne ha skrevet selv. Forklar i to setninger hvilken vei den sikter.", svar: "For eksempel: «Slapp av. Jeg har kjørt i Elvesund i tjue år. Har dere klart dere gjennom rundkjøringen ved bensinstasjonen, er dere alt halvveis til himmelen.» Den sikter mot rundkjøringen, altså mot kommunen, som har makt og tåler det. Turbanen er der bare fordi han har den på seg, slik presten har snipp." }
   ] },
 
   { navn: "Tolv tegninger", km: "KM14622 KM14620 KM14623", inn: [
@@ -157,6 +157,7 @@ return [
     ALLE: Er den i rute?
 
     SJÅFØREN: Nei.` },
+    `Sjåføren er blitt den morsomste i sketsjen, og det er han som eier vitsen. I den gamle versjonen lo publikum av *turbanen*. I den nye ler de av rutetabellen, og litt av seg selv, for det er de som spør om turbanen er varm. Ingenting er blitt snillere mot religionene. Misjonæren selger fortsatt, og presten har fortsatt noen som betaler for seg. Men nå må den som ler, kunne *noe* om dem for å forstå vitsen.`,
     { les: "Protokoll, sak 6", av: "Ført av Birger Solli, torsdag 28. januar", tekst: `**Til stede:** Alle tolv.
 
     **Råd til rektor:** Sketsjen bør spilles med ny side fire. Ingen av de andre vitsene trenger å endres. Panelet understreker at dette er et råd, og at det var elevene som spurte.

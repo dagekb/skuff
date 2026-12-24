@@ -18,7 +18,7 @@ En bok tar omtrent en time å skrive og en halv time å kontrollere, og flere ka
 4. `node skolen/bok/lag-pdf.js <mappe> <bok-id> --ferdig` lager den endelige PDF-en, forsiden og sidetallet.
 5. `bash skolen/bok/legg-ut-pdf.sh <mappe> <bok-id>` legger PDF-en på grenen `boker` (eieren har sagt ja til at bøkene legges ut når de er kontrollert).
 6. `node skolen/bok/lag-liste.js --publiser`, `node skolen/lag-indeks.js`, og `lag-liste.js --publiser` en gang til. Prøv med `node skolen/bok/prov-side.js http://localhost:<port>` før publisering og `… https://skuff.no` etterpå.
-7. `node skolen/bok/se-over.js http://localhost:<port> <bok-id> …` finner tabeller som kuttes på papir, overskrifter som stikker ut på mobil og tekst som forsvinner i mørkt tema.
+7. `node skolen/bok/se-over.js http://localhost:<port> <bok-id> …` finner tabeller som kuttes på papir, overskrifter som stikker ut på mobil tekst som forsvinner i mørkt tema, og tekster i en figur som ligger oppå hverandre.
 
 Er motoren (`motor.js`, `papir.js`, `bok.css`) eller en oppgave i `fag/` endret, må PDF-ene lages på nytt, ellers er boka på siden og PDF-en ulike.
 

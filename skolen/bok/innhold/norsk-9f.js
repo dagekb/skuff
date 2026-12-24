@@ -213,9 +213,10 @@ Et bilde kan altså stille et spørsmål helt uten ord. Noah hadde valgt det for
 
 *Flere elever* er en kilde uten ansikt. Noen ganger må den være det, for eksempel når noen kan få problemer av å si noe. Da skal journalisten vite hvem det er, og leseren skal få vite *hvorfor* navnet ikke står der. I saken til Noah er det ingen slik grunn. Han hadde spurt to, og de sto i kø i kantina. Han burde ha skrevet hvor mange han spurte, og helst navnene deres.
 
-Det samme gjelder når du svarer på en oppgave. «Mange mener at …» er sjelden et argument. Hvem er de, og hvor står det? Klarer du ikke å svare på det, bør setningen skrives om til noe du kan stå for selv.
-
-### Skriv svaret slik
+Det samme gjelder når du svarer på en oppgave. «Mange mener at …» er sjelden et argument. Hvem er de, og hvor står det? Klarer du ikke å svare på det, bør setningen skrives om til noe du kan stå for selv.`,
+      { eks: "Journalisten har skrevet: «Hele skolen er opptatt av rettssaken.» Hva gjør redaktøren?", los: ["**Hva må være sant?** At alle på skolen er opptatt av den.", "**Hva vet journalisten?** Han har snakket med sju elever i to klasser.", "**Hva kan han skrive?** «Sju elever 9B Nytt har snakket med, følger rettssaken.»", "**Er det fortsatt en sak?** Kanskje ikke. Da må han spørre flere eller finne en annen vinkel.", "**Tittel til slutt:** Den skal passe til saken slik den er blitt, ikke til den han hadde håpet på."] },
+      { feil: "Mange er misfornøyde med den nye timeplanen.", rett: "37 av 112 elever på 9. trinn har skrevet under på et opprop mot den nye timeplanen.\n\n*Mange* kan være tre eller tre hundre. Med tallet kan leseren avgjøre selv." },
+      `### Skriv svaret slik
 
 Begynn med det teksten gjør bra, og gå så til det som kan bli bedre. Vis til stedet: *I tredje avsnitt under ingressen …* Foreslå en endring i stedet for bare å klage. En redaktør som bare finner feil, får til slutt ingen journalister.
 

@@ -125,7 +125,7 @@ BOKER["samfunn-10"].mer = [...(BOKER["samfunn-10"].mer || []), () => [
     `### Når loven brytes
     I Norge kan du straffes fra du er 15 år. Det kalles å være **strafferettslig ansvarlig**. Men målet for unge er sjelden fengsel. Politiet, skolen og barnevernet prøver først med samtaler, avtaler og **konfliktråd**, der partene møtes. Ved alvorlige saker finnes ungdomsstraff, med en plan som må følges.`,
     { tab: [["Handling", "Kort sikt", "Lang sikt"], ["Dele et nakenbilde av en i klassen", "Politisak, og en som ikke tør å gå på skolen", "Dom som stenger for noen jobber. Den det gjelder, kan slite i mange år"], ["Slå noen på en fest", "Skade, anmeldelse, erstatning", "Rulleblad, og frykt hos dem som så det"], ["Kjøre elsparkesykkel i fylla", "Bot, eller et brukket kragebein", "Mindre tillit fra dem hjemme, og en skade som blir med videre"], ["Se det skje og si fra", "Ubehagelig i en uke", "Noen husker det resten av livet"]], t: "Følger på kort og lang sikt. Den nederste raden er også en handling." },
-    `**Taushetsplikt** betyr at helsesykepleier, lege og lærere ikke kan fortelle videre det du sier i fortrolighet. Er du eller noen andre i fare, må de likevel si fra til dem som kan hjelpe. De skal da fortelle deg det.
+    `**Taushetsplikt** betyr at helsesykepleier, lege og lærere ikke kan fortelle videre det du sier i fortrolighet. Er du eller noen andre i fare, må de likevel si fra til dem som kan hjelpe. Er du under 16 år, kan også foreldrene ha rett til å få vite noe. Du kan alltid begynne med å spørre: «Hva må du si videre?»
 
     ### Til kapselen
     Hva gjorde dere hele dagen? Nå har du tre ting som svarer.`,

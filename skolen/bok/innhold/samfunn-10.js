@@ -176,7 +176,7 @@ bok("samfunn-10", {
     - Om hver ting må du kunne svare på to spørsmål: *Hva forteller den? Hva skjuler den?*
     - Den som åpner, er femten år i 2076 og har aldri møtt 2026. Boka kaller personen **Mottakeren**. Foran hvert kapittel stiller Mottakeren ett spørsmål. Det er ikke alltid høflig.`,
     { f: K.brev(["Jeg er femten år. Jeg har fått en nøkkel", "og en adresse, og på lokket står det 2026.", "Jeg kjenner én som gikk i tiende da.", "Jeg har spurt hvordan det var. Svaret var:", "«Det var komplisert.»", "Det er derfor jeg spør dere."]) },
-    { visste: "Mottakeren er funnet på. Alt annet er ekte: tingene, menneskene, tallene og sitatene. Noen få kilder i oppgavene er laget for øving, og da står det over dem. Flere av krigene og sakene i boka pågikk da den ble skrevet. Der står datoen, for du leser dette senere.", navn: "Hva er sant?" },
+    { visste: "Mottakeren er funnet på. Tingene, hendelsene, tallene og sitatene er ekte. Noen eksempler og kilder er laget for øving, og da får du vite det. Flere av krigene og sakene i boka pågikk da den ble skrevet. Der står datoen, for du leser dette senere.", navn: "Hva er sant?" },
     `### Andre har prøvd før
     I 1938 senket et amerikansk elektrisitetsselskap en kapsel femten meter ned i jorda i New York. Den skal åpnes i år 6939. Inni ligger blant annet en fyllepenn, bokstavklosser, 75 prøver av stoffer, metaller og plast, og mikrofilm med over ti millioner ord. For at noen skal huske at den finnes, sendte selskapet en bok om den til tusenvis av biblioteker, museer og klostre. Albert Einstein la ved en hilsen. Han håpet at ettertiden ville lese den «med en følelse av stolt og berettiget overlegenhet».
 
@@ -229,7 +229,7 @@ bok("samfunn-10", {
     Kappløpet skapte mer enn våpen. Rakettene som kunne frakte en bombe, kunne også frakte en satellitt, og fra 1957 gjorde de det. Forløperen til internett ble betalt av USAs forsvarsdepartement. Det samme ble GPS. Når telefonen din finner veien til kampen på lørdag, bruker den et system som ble bygd for militæret.
 
     ### Og nå?
-    Den kalde krigen tok slutt i 1991. Våpnene ble færre, men de ble ikke borte. I januar 2026 fantes det 12 187 atomvåpen, og Russland og USA hadde over 80 prosent av dem som kan brukes. 5. februar 2026 gikk den siste avtalen som begrenset de to landene, ut. Det er første gang siden 1972 at det ikke finnes noen slik grense.`,
+    Den kalde krigen tok slutt i 1991. Våpnene ble færre, men de ble ikke borte. I januar 2026 fantes det 12 187 atomvåpen, og Russland og USA hadde over 80 prosent av dem som kan brukes. 5. februar 2026 gikk den siste avtalen som begrenset de to landene, ut. Ifølge FNs generalsekretær er det første gang på over et halvt århundre at det ikke finnes noen bindende grense.`,
     { tenk: "I 1983 meldte et sovjetisk varslingssystem at fem amerikanske raketter var på vei. Vakthavende offiser, Stanislav Petrov, meldte falsk alarm. Han hadde rett: Systemet hadde tatt feil av sollys på skyene. Hva kan en maskin ikke vite, som han visste?", svar: "Han visste at et angrep med bare fem raketter ga liten mening. Den som angriper først, ville ha sendt hundrevis. Systemet målte bare lys, mens han vurderte om meldingen var rimelig. Historien brukes i dag i diskusjonen om hvor mye maskiner skal få bestemme i krig." }
   ], oppg: [
     { grad: 1, sp: "Skriv USA, Sovjetunionen eller begge: a) hadde ett lovlig parti b) hadde atomvåpen i 1950 c) var med i NATO d) ga noe i avtalen om Cuba", svar: "a) Sovjetunionen. b) Begge. c) USA. d) Begge." },
@@ -292,7 +292,7 @@ bok("samfunn-10", {
     `### Elevene i Soweto
     21. mars 1960 møtte rundt 5000 mennesker opp ved politistasjonen i Sharpeville uten passbøker. De ba om å bli arrestert. Politiet skjøt. Myndighetene sa at 69 ble drept. Nyere forskning har funnet minst 91.
 
-    16. juni 1976 gikk rundt 20 000 skoleelever ut i gatene i Soweto. Staten hadde bestemt at de skulle ha undervisning på afrikaans, språket til dem som styrte. Politiet skjøt mot elevene. Minst 176 mennesker ble drept, og opprøret spredte seg til hele landet. Mange av dem som gikk der, var på din alder.
+    16. juni 1976 gikk rundt 20 000 skoleelever ut i gatene i Soweto. Staten hadde bestemt at de skulle ha flere av fagene på afrikaans, språket til dem som styrte. Politiet skjøt mot elevene. Minst 176 mennesker ble drept, og opprøret spredte seg til hele landet. Mange av dem som gikk der, var på din alder.
 
     Det tok atten år til. I 1986 ble passlovene opphevet. I 1990 slapp Nelson Mandela ut etter over 27 år i fengsel, og i april 1994 kunne alle stemme for første gang. Mandela ble president.`,
     `### Hvorfor tok det slutt?
@@ -365,7 +365,7 @@ bok("samfunn-10", {
     { grad: 5, sp: "Hvorfor husker vi én person på en buss, når 50 000 gikk? Drøft hva vi vinner og taper på å fortelle historie med helter.", svar: "Vi vinner: En person er lett å huske, vekker følelser og viser at valg betyr noe. Vi taper: Arbeidet bak blir usynlig, og folk kan tro at de må vente på en helt. Det kan også skjule hvem som ble valgt bort, som Colvin og Robinson. Et sterkt svar foreslår en måte å fortelle på som har plass til begge deler." }
   ] },
   /* ---------- 1E ---------- */
-  { navn: "Rådene i postkassa", ferd: ["sf10-etter1990"], km: "KM14699", antall: [1, 1, 1, 1, 1], inn: [
+  { navn: "Rådene i postkassa", ferd: ["sf10-etter1990"], km: "KM14699", antall: [1, 1, 1, 0, 1], inn: [
     { f: K.ting(5), t: "Ting 5: brosjyren om egenberedskap.", side: true },
     `Høsten 2024 fikk alle husstander i Norge en brosjyre fra Direktoratet for samfunnssikkerhet og beredskap. Den anbefalte flest mulig å klare seg selv i en uke: vann, mat, varme, medisiner, en radio med batteri. Rådet er det samme i 2026.
 
@@ -389,9 +389,7 @@ bok("samfunn-10", {
     Boka kan ikke fortelle deg hvordan krigene under endte. Den kan fortelle hvordan det sto da den ble skrevet.`,
     { tab: [["Hvor", "Bakgrunn", "Per 23. desember 2026"], ["Ukraina", "Russisk angrep i 2014 og full invasjon i 2022", "Ingen fredsavtale. Samtaler pågår. 15.–16. desember byttet partene rundt 1000 fanger hver"], ["Gaza og Israel", "Lang konflikt om land. Hamas' angrep 7. oktober 2023, deretter israelsk krig i Gaza", "Våpenhvile fra oktober 2025, brutt mange ganger. Store ødeleggelser"], ["Sudan", "Maktkamp mellom hæren og en milits fra april 2023", "Krig. 13,6 millioner var fordrevet i januar 2026"], ["Iran", "Strid om atomprogrammet. Angrep fra USA og Israel i februar 2026", "Har vekslet mellom våpenhvile og nye angrep"]], t: "Fire av konfliktene i 2025 og 2026. Det finnes mange flere, blant annet i DR Kongo og Myanmar, og de er sjelden på forsiden." },
     `### Hvordan vet vi det?
-    I en krig lyver begge parter, og noen ganger tar begge feil. Israel sier at Hamas, den væpnede gruppen som styrte Gaza, drepte rundt 1200 mennesker 7. oktober 2023, de fleste sivile, og tok 251 som gisler. Helsemyndighetene i Gaza sier at rundt 74 800 palestinere er drept siden da. De hører til styret der og skiller ikke mellom sivile og stridende. Likevel bruker FN tallene, fordi de har stemt godt overens med FNs egne tellinger i tidligere kriger. Slik må du ofte arbeide: Si hvem som har talt, hva de har telt, og om noen andre har kontrollert det.
-
-    Satellittbilder, mobilvideoer og lister over navn gjør det vanskeligere å skjule en krig enn før. Det har også blitt enklere å lage falske bilder av den.`,
+    I en krig lyver begge parter, og noen ganger tar begge feil. Israel sier at Hamas, den væpnede gruppen som styrte Gaza, drepte rundt 1200 mennesker 7. oktober 2023, de fleste sivile, og tok 251 som gisler. Helsemyndighetene i Gaza sier at rundt 74 800 palestinere er drept siden da. De hører til styret der og skiller ikke mellom sivile og stridende. Likevel bruker FN tallene, fordi de har stemt godt overens med FNs egne tellinger i tidligere kriger. Slik må du ofte arbeide: Si hvem som har talt, hva de har telt, og om noen andre har kontrollert det.`,
     { snakk: "Nyheter om krig kan legge seg i magen, også når krigen er langt unna. Det er ingen svakhet. Det hjelper å se nyhetene til faste tider, slå av varsler om kvelden og snakke med en voksen om det du har sett. Mange i Norge har familie i landene det gjelder. Tenk på det før du spøker om en krig eller krever at noen skal svare for den. Alarmtelefonen for barn og unge, 116 111, er åpen hele døgnet." },
     `### Til kapselen
     Mottakeren spurte hva dere gjorde først da den verste krigen var over. Ett svar er: vi laget våpen til den neste. Et annet er: vi laget FN og menneskerettighetene. Begge er sanne. Du skal velge hva Mottakeren får se.`,

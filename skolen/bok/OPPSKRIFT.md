@@ -13,7 +13,7 @@ bok("matte-5", { navn: "Matte 5", under: "Kort, lokkende undertittel", fag: ["ma
   ord: { teller: "Tallet over brøkstreken. Det sier hvor mange deler vi har.", … } }, () => [
   { navn: "Brøk", laer: ["…"], inn: ["En åpning som vekker nysgjerrighet"], del: [
     { navn: "Hva er en brøk?", ferd: ["m5-brok-del"], km: "KM13266", inn: [ "Tekst …", { f: F.brok(3, 4), t: "…" }, { eks: "…", los: ["…"] }, … ], oppg: [ { grad: 3, sp: "…", svar: "…" } ] }
-  ], sam: ["…"], samf: "<svg …>" }   // samf: valgfri figur i sammendraget, når det ellers blir stående alene på en tom side
+  ], sam: ["…"], samf: "<svg …>" }   // samf: valgfri figur i sammendraget (over punktene), når det ellers blir stående alene på en tom side. Én SVG blir høyst 88 mm høy; flere figurer legges i en <div style="display:grid;gap:1em;width:100%">
 ]);
 ```
 `sett` er de samme målsettene som i planen (`plan/<fag>-<trinn>.js`). Har trinnet ingen egne mål (planen sier `mot`), settes målsettet det arbeides mot.

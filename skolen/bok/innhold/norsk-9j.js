@@ -179,7 +179,15 @@ Nå er det Ylva. Hun hadde ti stikkord på et kort og så nesten ikke på det:`,
 - Lær den første og den siste setningen utenat.
 - Ta en pause *før* det viktigste. Den kjennes lang for deg og kort for alle andre.
 - Se på folk. Velg tre stykker på ulike steder i rommet.
-- Mister du tråden, så si det siste du husker, én gang til. De fleste tror det var meningen.`,
+- Mister du tråden, så si det siste du husker, én gang til. De fleste tror det var meningen.
+
+### Når du er den som hører på
+
+En tale varer bare mens den blir holdt. Du kan ikke bla tilbake. Da Ylva og Sunniva talte, satt meddommerne med et ark delt i tre: *Det hun sier, Det hun bygger på, Det jeg vil spørre om*. Det er lettere å lytte når hånda har noe å gjøre.
+
+Prøv det neste gang noen holder et innlegg, også når det er læreren. Skriv høyst tre ord i hver rute. Når talen er ferdig, har du et bedre utgangspunkt for å svare enn den som bare satt og ventet på å få si sitt.
+
+Etterpå kan du bruke arket til å gi en god **tilbakemelding**. Si først hva du hørte: «Du mente at to døgn er lang tid.» Si så hva som virket, og hvorfor. Til slutt stiller du ett spørsmål. Den som får et spørsmål, har noe å arbeide videre med. Den som får «bra jobba», har bare fått fri.`,
       { eks: "Analyser grepet: «Retten har hørt at Alma var ung. Det var Hanna også. Retten har hørt at Alma var ensom. Det ble Hanna også.»", los: ["**Grepet:** gjentakelse av samme setningsmønster, med en kontrast inni.", "**Eksempelet:** «Det var Hanna også» … «Det ble Hanna også».", "**Hva er forskjellen?** Bare ett ord: *var* er byttet med *ble*.", "**Virkningen:** Forsvarets beste argumenter blir snudd til å gjelde offeret. Og det lille byttet sier hvem som gjorde Hanna ensom, uten at Ylva trenger å si det.", "**I én setning:** «Ylva gjentar forsvarets argumenter, men lar et bytte fra *var* til *ble* plassere skylden.»"] },
       { feil: "Taleren bruker retoriske spørsmål, gjentakelse, tretall og kontrast.", rett: "Taleren gjentar «Vi vet at» fire ganger. Det gjør at spørsmålet etterpå bare kan få ett svar.\n\nDen første er en handleliste. Den andre forklarer." },
       { regel: "**Situasjon, grep, eksempel, virkning.** Velg heller to grep og forklar dem godt enn seks som bare blir nevnt. Spør hele tida: Hva gjør dette med dem som sitter og hører på?", navn: "Analyse av en tale" }
@@ -207,6 +215,15 @@ Argumenter mot: Hun hadde lovet å tie. Hun var redd. Det er verre å gjøre noe
 Konklusjon: Det er både for og imot. [3]`, ["Tre gode poenger, men ingen av dem er forklart.", "Her er tre til. De møter aldri de tre første.", "Dette visste vi før vi begynte."], { tittel: "Første forsøk" }) },
       `Det som mangler, er **avveiingen**. Sidene må få snakke med hverandre: Når Hanna sier *dette*, hva svarer Alma?`,
       { f: vekt10(), t: "Det er spørsmålene under vekta som får drøftingen til å bevege seg." },
+      `### Ordene som bærer
+
+Noen få ord gjør mye av jobben i en drøfting. De står ofte først i avsnittet:
+
+- **Snu:** *likevel, derimot, på den andre siden, men*
+- **Føre videre:** *samtidig, dessuten, det samme gjelder*
+- **Veie:** *avhenger av, i hvor stor grad, viktigst er, veier tyngst når*
+
+Se etter dem i det fjerde forsøket til Yusuf.`,
       { f: merk9(`**Er det like ille å tie som å gjøre noe galt?**
 
 Resultatet kan bli det samme. Hanna mistet reisen, og for henne spiller det kanskje ingen rolle om noen satte et komma eller lot være å nevne det. [1]
@@ -219,14 +236,6 @@ Jeg mener at det som regel er verre å gjøre noe galt enn å tie om det. Men fo
       `### Drøft med et eksempel, ikke i løse lufta
 
 Legg merke til at Yusuf holder fast i Hanna og Alma hele veien. Store ord som *ansvar* og *rettferdighet* blir fort tåke. Et eksempel tvinger deg til å være bestemt: Hvor lenge tidde hun? Hva kunne hun ha sagt? Bytt gjerne eksempel underveis. Holder tanken også når det gjelder en klassekamerat, eller når det gjelder noen du ikke liker? Hvis ikke, har du funnet et nytt avsnitt.
-
-### Ordene som bærer
-
-Se på ordene i begynnelsen av avsnittene. Det er de som gjør dette til en drøfting:
-
-- **Snu:** *likevel, derimot, på den andre siden, men*
-- **Føre videre:** *samtidig, dessuten, det samme gjelder*
-- **Veie:** *avhenger av, i hvor stor grad, viktigst er, veier tyngst når*
 
 ### Kronikk
 
@@ -267,14 +276,6 @@ Legg også merke til hvordan hun går fra det lille til det store. Først kommer
 Får du spørsmål om en meningstekst, vil de som regel vite fire ting. Du har øvd på alle sammen i dette kapitlet:`,
       { tab: [["De spør om", "Du ser etter"], ["Hva mener skribenten?", "påstanden, gjerne mot slutten (10A)"], ["Hvordan virker språket?", "to grep med virkning (10B, 10C)"], ["Hvordan er den bygd?", "ramme, vending, avveiing (10D)"], ["Hva mener du selv?", "et svar til det beste argumentet (10A)"]] },
       `Det siste punktet er det mange hopper over. Du blir ikke bedømt etter om du er enig, men etter om du svarer på det teksten faktisk sier.
-
-### En ting til om å lytte
-
-En tale varer bare mens den blir holdt. Du kan ikke bla tilbake. Da Ylva og Sunniva talte, satt meddommerne med et ark delt i tre: *Det hun sier, Det hun bygger på, Det jeg vil spørre om*. Det er lettere å lytte når hånda har noe å gjøre.
-
-Prøv det neste gang noen holder et innlegg, også når det er læreren. Skriv høyst tre ord i hver rute. Når talen er ferdig, har du et bedre utgangspunkt for å svare enn den som bare satt og ventet på å få si sitt.
-
-Etterpå kan du bruke arket til å gi en god **tilbakemelding**. Si først hva du hørte: «Du mente at to dager er lang tid.» Si så hva som virket, og hvorfor. Til slutt stiller du ett spørsmål. Den som får et spørsmål, har noe å arbeide videre med. Den som får «bra jobba», har bare fått fri.
 
 Nå er det bare én rettsdag igjen. Finn fram notatene dine, og se på spalten «Jeg tror». Er det noe der som burde ha stått i «Det står», eller omvendt?`
     ], oppg: [
