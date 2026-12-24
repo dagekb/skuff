@@ -17,7 +17,7 @@ BOKER["matte-10"].mer = [...(BOKER["matte-10"].mer || []), () => [
     Det var et godt spørsmål uten noe sted å slå opp svaret. Ingen har telt alle ubrukte sykler i Hauksund. Likevel går det an å finne ut omtrent hvor mange det må være, på fem minutter og uten å reise seg fra stolen. Du må bare være ærlig om hva du *gjetter*.`],
   del: [
 /* ---------------------------------------------------------------- 7A */
-  { navn: "Overslag", ferd: ["m10-overslag"], antall: [1, 1, 0, 0, 0], inn: [
+  { navn: "Overslag", ferd: ["m10-overslag"], antall: [1, 1, 0, 1, 1], inn: [
       D`Et **overslag** er en rask utregning med runde tall. Du bruker det når nøyaktige tall mangler, når du ikke trenger dem, og når du vil kontrollere et svar.
 
       ### Når tallene mangler

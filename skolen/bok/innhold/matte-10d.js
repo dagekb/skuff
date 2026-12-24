@@ -59,7 +59,7 @@ BOKER["matte-10"].mer = [...(BOKER["matte-10"].mer || []), () => [
       O(5, D`Finn et eksempel i reklame, i en nettavis eller på en pakke der prosent er brukt. Hva er 100 % i eksempelet? Står det der, eller må du gjette?`, D`Åpen oppgave. «50 % mer i pakken» regnes av den vanlige pakken. «Opptil 70 %» sier ingenting om hvor mange varer det gjelder.`)
     ] },
 /* ---------------------------------------------------------------- 4B */
-  { navn: "Eksponentialfunksjoner", ferd: ["m10-eksponentiell"], antall: [1, 1, 1, 1, 0], inn: [
+  { navn: "Eksponentialfunksjoner", ferd: ["m10-eksponentiell"], antall: [1, 1, 0, 1, 0], inn: [
       D`Sykkelen til 6000 kroner mister 20 % av verdien hvert år. Verdien etter $x$ år er
 
       $$V(x)=6000\cdot 0,8^x$$

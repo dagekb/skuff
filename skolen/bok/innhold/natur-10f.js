@@ -13,6 +13,9 @@ const wilson = () => { const pan = (x, y, n, t, i) => G(x, y, 1, R(0, 0, 306, 15
   return fig(640, 322, pan(2, 2, 1, "sprekk", man_ + P("M132 126L153 104L174 126Z", man, 0) + P("M1 80H132L146 104H160L174 80H305V122H168L153 112L138 122H1Z", land, 2.2) + pil(130, 58, 80, 58, S, 3) + pil(176, 58, 226, 58, S, 3)) + pan(328, 2, 2, "hav åpner seg", man_ + P("M96 88H210V116H96Z", hav, 0) + P("M1 80H92L104 116L104 122H1Z", land, 2.2) + P("M305 80H214L202 116L202 122H305Z", land, 2.2) + P("M104 116L146 112L153 104L160 112L202 116V122H104Z", "#5a5661", 2) + pil(120, 58, 70, 58, S, 3) + pil(186, 58, 236, 58, S, 3)) + pan(2, 166, 3, "hav lukkes", man_ + P("M118 88H192V116H118Z", hav, 0) + P("M1 80H112L124 116L124 122H1Z", land, 2.2) + P("M305 80H206L196 66L186 82L180 122H305Z", land, 2.2) + strek("M124 119L176 119L214 146", "#5a5661", 7) + pil(66, 58, 116, 58, S, 3) + pil(272, 58, 224, 58, S, 3)) + pan(328, 166, 4, "fjellkjede", man_ + P("M1 84H96L116 62L128 72L146 40L158 56L172 44L190 74L204 66L216 84H305V122L200 124L153 140L106 124L1 122Z", land, 2.2) + strek("M112 84C130 70 140 104 158 84C172 68 184 100 200 86M108 102C130 92 146 118 164 102C178 92 190 112 204 104", "#8a6f45", 2) + pil(40, 58, 84, 58, S, 3) + pil(266, 58, 222, 58, S, 3)), "Fire snitt. 1: et kontinent sprekker. 2: et hav åpner seg med en rygg i midten. 3: havbunnen synker ned under den ene siden. 4: kontinentene møtes i en foldet fjellkjede", 620); };
 const spor = () => fig(640, 290, `<rect width="640" height="290" rx="6" fill="#cfe0ea"/>` + P("M0 58H640V284Q640 290 634 290H6Q0 290 0 284Z", "#a9917a", 0) + ["#d9cbb0", "#c9b897", "#dccfb6", "#bfae90"].map((f, i) => P(`M0 ${60 + i * 34}C200 ${54 + i * 38} 260 ${50 + i * 36} 320 ${50 + i * 36}C380 ${50 + i * 36} 440 ${54 + i * 38} 640 ${60 + i * 34}V290H0Z`, f, 1.6)).join("") + P("M60 262C150 246 206 192 250 172H390C434 192 490 246 580 262Z", "#8a6f45", 2.4) + P("M304 262L310 172H330L336 262Z", LAVA, 2) + P("M0 262H640V284Q640 290 634 290H6Q0 290 0 284Z", "#6d6258", 2.2)
   + TX(320, 40, "hav", { s: 18 }) + TX(60, 85, "leire og skjell", { s: 17.5, a: "start" }) + TX(210, 244, "tuff", { s: 18, f: "#fff" }) + strek("M330 210L470 214", "#fff", 1.6) + TX(476, 220, "gangen", { s: 17.5, f: S, a: "start" }) + TX(320, 283, "gammel havbunn", { s: 16.5, f: "#fff" }) + strek("M250 172H390", ROD, 4) + TX(320, 145, "avslitt flate", { s: 17, f: "#8c2b1c" }) + strek("M320 151V170", "#8c2b1c", 1.8), "Snitt gjennom havbunnen. En avkuttet kjegle av tuff med en loddrett gang ligger begravd under fire lag leire", 600);
+/* ---------- Sammendraget: hvilken klokke rekker hvor langt? ---------- */
+const klokker = () => { const X = aar => 150 + Math.log10(aar) * 46, l = [["skrevne kilder", 1, 5000, "#e9e2c8"], ["karbon-14", 300, 5e4, "#cfe3c0"], ["kalium-40", 1e5, 4.6e9, "#f6cfa6"], ["uran til bly", 1e6, 4.6e9, "#dcd2ec"]];
+  return fig(640, 236, [[63, "Surtsey"], [4.6e9, "jorda"]].map(([a, t]) => strek(`M${X(a)} 26V178`, S, 1.8, 'stroke-dasharray="5 5"') + TX(X(a), 18, t, { s: 17 })).join("") + l.map(([t, a, b, f], i) => TX(138, 53 + i * 36, t, { s: 17, a: "end" }) + R(X(a), 34 + i * 36, X(b) - X(a), 27, f, 5, 2)).join("") + strek("M150 182H624", S, 2.4) + [[1, "1 år"], [1e3, "1000 år"], [1e6, "1 mill. år"], [1e9, "1 mrd. år"]].map(([a, t]) => strek(`M${X(a)} 182v8`, S, 2) + TX(X(a), 208, t, { s: 16.5, v: 500 })).join("") + TX(387, 232, "hvert merke er tusen ganger så lang tid", { s: 16.5, v: 500 }), "Hvor langt ulike klokker rekker, omtrent. Skrevne kilder rekker noen tusen år tilbake, karbon-14 til omtrent 50 000 år, og kalium-40 og uran fra omtrent en million år til jordas alder. Surtsey er 63 år og passer bare til de skrevne kildene", 600); };
 Object.assign(BOKER["natur-10"].v, { grindavik, rykk, ruter, wilson, spor });
 /* --- universet --- */
 const payne = () => { const l = [["hydrogen", 73.8, "#7fa9d4"], ["helium", 24.9, "#eeb43a"], ["alt annet", 1.3, "#c4402f"]]; let x = 6; return fig(620, 118, l.map(([n, v, f], i) => { const b = Math.max(8, v / 100 * 600), u = R(x, 30, b, 52, f, 0, 2) + (i < 2 ? TX(x + b / 2, 62, `${n} ${i ? 25 : 74} %`, { s: 18.5 }) : strek(`M${x + b / 2} 84v14`, S, 1.6) + TX(612, 112, "alt annet: litt over 1 %", { s: 17, a: "end" })); x += b; return u; }).join("") + TX(6, 20, "massen til sola (det ytre laget)", { s: 17, a: "start" }), "Stolpe: 74 prosent hydrogen, 25 prosent helium og litt over 1 prosent av alt annet", 580); };
@@ -34,7 +37,7 @@ Under føttene deres gikk skorpa i stykker. I løpet av noen timer fylte magma e
 
 Rundt 110 kilometer lenger sørøst ligger Surtsey, laget av de samme kreftene. Utbruddene varte noen år. Bevegelsen bak dem har vart i 55 millioner. Dette kapitlet handler om å tenke i så lang tid, først i stein og så i lys.`
   ], del: [
-  { navn: "Klokker i stein", ferd: ["nf10-platetektonikk"], antall: [1, 1, 2, 1, 1], inn: [
+  { navn: "Klokker i stein", ferd: ["nf10-platetektonikk"], antall: [1, 1, 2, 1, 0], inn: [
     `Du vet fra før at platene beveger seg noen centimeter i året, og hvordan vi vet det: striper i havbunnen, fossiler på hver sin side av havet, GPS. Nå skal teorien brukes. Første spørsmål er hvordan to centimeter i året kan rive i stykker en by på én kveld.
 
 ### Jevnt og trutt, og så smell
@@ -59,7 +62,7 @@ Et lag som ligger under et annet, er vanligvis eldst. Det gir *rekkefølgen*, ik
 Jorda er omtrent 4600 millioner år gammel. Tallet kommer fra meteoritter, for jorda selv har smeltet om sine første steiner. Tegner vi historien som en papirremse på 4,6 meter, er én millimeter én million år.`,
     { f: F.bilde("geotid", { navn: true, anim: false }), t: "Geologisk tid. Nesten hele remsa er livet encellet." },
     { tab: [["På remsa", "Hendelse"], ["4,6 m", "jorda blir til"], ["ca. 3,8 m", "de eldste mulige spor av liv"], ["54 cm", "dyr med skall blir vanlige"], ["43 cm", "Norge og Grønland kolliderer"], ["6,6 cm", "de store dinosaurene dør ut"], ["0,3 mm", "vår egen art har levd"], ["0,00006 mm", "Surtsey"]], t: "Målt fra enden der vi er." },
-    `Den siste raden er tynnere enn et hårstrå, omtrent tusen ganger tynnere. Likevel er det på den øya vi kan se prosessene som laget resten av remsa. James Hutton, en skotsk bonde og lege, sa det slik på 1700-tallet: Det som skjer nå, er nøkkelen til det som har skjedd. Han så bekker grave, og skjønte at en dal kunne være laget av en bekk med nok tid.`
+    `Den siste raden er tynnere enn et hårstrå, omtrent tusen ganger tynnere. Likevel er det på den øya vi kan se prosessene som laget resten av remsa. James Hutton, en skotsk bonde og lege, kom på tanken på 1700-tallet, og senere fikk den en kort form: Det som skjer nå, er nøkkelen til det som har skjedd. Hutton så bekker grave, og skjønte at en dal kunne være laget av en bekk med nok tid.`
   ], oppg: [
     { grad: 1, sp: "Gir det rekkefølge eller antall år?\na) Et lag med fossiler ligger over et lag med aske.\nb) I asken er halvparten av et radioaktivt stoff igjen.\nc) En gang med lava skjærer gjennom begge lagene.", svar: "a) rekkefølge\nb) antall år, når halveringstiden er kjent\nc) rekkefølge (gangen må være yngst)" },
     { grad: 2, sp: "Bruk remsa der 1 mm er 1 million år. Hvor langt fra enden ligger\na) havet mellom Norge og Grønland, som begynte å åpne seg for 55 millioner år siden?\nb) Colosseum, som er knapt 2000 år gammelt?", svar: "a) 55 mm = 5,5 cm\nb) 2000 år = 0,002 millioner år, altså 0,002 mm. Det er to tusendels millimeter." },
@@ -101,9 +104,9 @@ Mellom de to siste ble det avsatt tykke lag av slam med døde alger i et grunt h
   ] }
 ,
   { navn: "Å lese lys", ferd: ["nf10-universet"], antall: [1, 1, 2, 1, 1], inn: [
-    `Tidlig om morgenen 18. november 2026 var romsonden Voyager 1 nøyaktig ett **lysdøgn** unna oss: 26 milliarder kilometer. Den ble skutt opp i 1977 og er det fjerneste et menneske har laget. Spør du den om noe, tar det ett døgn før den hører deg, og ett til før du får svar.
+    `Om formiddagen 18. november 2026 var romsonden Voyager 1 nøyaktig ett **lysdøgn** unna oss: 26 milliarder kilometer. Den ble skutt opp i 1977 og er det fjerneste et menneske har laget. Spør du den om noe, tar det ett døgn før den hører deg, og ett til før du får svar.
 
-Til den nærmeste stjernen etter sola er det 4,2 lys*år*. Voyager ville brukt over 70 000 år. Ingen har vært ved en stjerne, og ingen kommer til å dra. Alt vi vet om dem, har vi fått av lyset som kommer hit av seg selv. Det forteller tre ting.
+Til den nærmeste stjernen etter sola er det 4,2 lys*år*. Voyager ville brukt over 70 000 år. Ingen har vært ved en annen stjerne, og med dagens teknikk kan ingen dra dit. Alt vi vet om dem, har vi fått av lyset som kommer hit av seg selv. Det forteller tre ting.
 
 ### 1. Lyset er gammelt
 
@@ -111,7 +114,7 @@ Et **lysår** er en avstand: så langt lyset går på ett år, omtrent 9,5 billi
     { f: F.bilde("avstander", { navn: true, anim: false }), t: "Hvor lenge lyset har vært på vei." },
     `### 2. Lyset har fingeravtrykk
 
-Sender du sollys gjennom et prisme, får du en regnbue med hundrevis av tynne, mørke streker. Hvert grunnstoff tar opp lys med helt bestemte farger, fordi elektronene bare kan ha bestemte energier. Strekene er stoffets signatur, den samme her som i en galakse.`,
+Sender du sollys gjennom et prisme, får du en regnbue med hundrevis av tynne, mørke streker. Hvert grunnstoff tar opp lys med helt bestemte farger, fordi elektronene bare kan ha bestemte energier. Det heter **absorpsjon**. Strekene er stoffets signatur, den samme her som i en galakse.`,
     { f: F.spekter(["H", "He", "?H"], { type: "absorpsjon", navn: true }), t: "Lys som har gått gjennom hydrogen, gjennom helium og gjennom en ukjent stjernegass. Sammenlign strekene." },
     `I 1925 leverte Cecilia Payne doktoravhandlingen sin i USA. Hun var 25 år. Alle trodde at stjernene var laget av omtrent det samme som jorda, siden spekteret til sola er fullt av streker fra jern. Payne regnet på hvordan temperaturen påvirker strekene, og kom til noe annet: Stjernene er nesten bare hydrogen og helium.`,
     { f: payne(), t: "Jern lager mange streker, men det er svært lite av det." },
@@ -191,7 +194,7 @@ I over 400 år har astronomi vært å samle lys. I 2026 gikk Nobelprisen i fysik
 
 De fikk sju år. I januar 2022 eksploderte vulkanen under øya, og nesten alt var borte på en dag.
 
-Det var likevel nok til å måle hvor fort bølgene spiste, og hvilke deler som holdt stand. Fra Surtsey vet vi det over seksti år. Sammen er de to øyene en målestokk for noe ingen har sett på nært hold: strender på en annen planet. Hutton sa at det som skjer nå, er nøkkelen til det som har skjedd. Han kunne ha lagt til: også andre steder.
+Det var likevel nok til å måle hvor fort bølgene spiste, og hvilke deler som holdt stand. Fra Surtsey vet vi det over seksti år. Sammen er de to øyene en målestokk for noe ingen har sett på nært hold: strender på en annen planet. For Hutton var det som skjer nå, nøkkelen til det som har skjedd. Han kunne ha lagt til: også andre steder.
 
 Hva blir igjen av Surtsey selv? Bølgene høvler av alt over havflaten. Men roten av tuff er hard, og over den vil det legge seg slam.`,
     { f: spor(), t: "Surtsey slik en geolog kan finne den om noen millioner år. Under det nye slammet ligger en avskåret kjegle." },
@@ -217,7 +220,7 @@ Den nest vanligste er å si at teorien er «bevist». Skriv heller at den er *st
     "Lys forteller hva stjerner er laget av, hvor varme de er, hvor fort de fjerner seg, og hvor langt tilbake i tid vi ser.",
     "Galaksene, helium og strålingen fra hele himmelen støtter big bang for 13,8 milliarder år siden. Hva mørk materie og mørk energi er, vet ingen."
   ],
-  samf: flytkort([["13,8 mrd.\nbig bang", "#e4e0f2"], ["4,6 mrd.\njorda", "#dbe8f5"], ["430 mill.\nfjellkjeden", "#fdf0c8"], ["55 mill.\nAtlanteren", "#cfe6f2"], ["63 år\nSurtsey", "#f3d3c8"]], { alt: "Fem kort: big bang 13,8 milliarder år, jorda 4,6 milliarder, fjellkjeden 430 millioner, Atlanteren 55 millioner, Surtsey 63 år", h: 76, s: 17 })
+  samf: `<div style="display:grid;gap:1em;width:100%;max-height:none">${flytkort([["13,8 mrd.\nbig bang", "#e4e0f2"], ["4,6 mrd.\njorda", "#dbe8f5"], ["430 mill.\nfjellkjeden", "#fdf0c8"], ["55 mill.\nAtlanteren", "#cfe6f2"], ["63 år\nSurtsey", "#f3d3c8"]], { alt: "Fem kort: big bang 13,8 milliarder år, jorda 4,6 milliarder, fjellkjeden 430 millioner, Atlanteren 55 millioner, Surtsey 63 år", h: 76, s: 17 })}${klokker()}</div>`
 }
 ]];
 }

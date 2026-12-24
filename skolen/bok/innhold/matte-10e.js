@@ -103,13 +103,13 @@ BOKER["matte-10"].mer = [...(BOKER["matte-10"].mer || []), () => [
       O(5, D`Lag fire korte situasjoner fra samme sted, for eksempel et svømmebasseng eller en bursdag, der hver av de fire funksjonstypene passer. La noen andre sortere dem.`, D`Et eksempel fra et basseng: Vannet stiger 4 cm i timen (lineær). Høyden til en som stuper (andregrad). Klormengden synker 10 % i døgnet (eksponentiell). Prisen per person når banen leies for 600 kr (brøk).`)
     ] },
 /* ---------------------------------------------------------------- 5C */
-  { navn: "Les og beskriv en graf", ferd: ["m10-egenskaper"], antall: [1, 1, 1, 1, 1], inn: [
+  { navn: "Les og beskriv en graf", ferd: ["m10-egenskaper"], antall: [1, 1, 0, 0, 0], inn: [
       D`Jesper ville utvide. Han hadde funnet sykkellykter på et engrossalg: 600 kroner i frakt, og 20 kroner per lykt. Selger de få, kan de ta mye for hver. Skal de bli kvitt mange, må de ned i pris. Etter litt spørring på skolen kom han til at prisen må være $100-2x$ kroner for å få solgt $x$ lykter. Da er
 
       $$I(x)=x(100-2x)\quad \text{og}\quad K(x)=20x+600$$
 
       inntekten og kostnaden. I et graftegneprogram kan begge tegnes på noen sekunder. Det tar lengre tid å vite hva du skal se etter.`,
-      { f: graf({ x: [0, 50], y: [0, 1700], b: 450, h: 300, steg: 5, stegY: 200, vis: 2, xnavn: "lykter", ynavn: "kr", f: [{ f: x => x * (100 - 2 * x), navn: "I", navnX: 41, ved: 1 }, { f: x => 20 * x + 600, navn: "K", navnX: 45, ved: 1 }], punkt: [{ x: 10, y: 800, farge: "rod" }, { x: 30, y: 1200, farge: "rod" }] }, M => tx(M.X(10) - 8, M.Y(800) - 9, "A", { f: "rod", a: "end" }) + tx(M.X(30) + 4, M.Y(1200) - 12, "B", { f: "rod", a: "start" })), t: "Inntekten I er en parabel, og kostnaden K er en rett linje." },
+      { f: graf({ x: [0, 50], y: [0, 1700], b: 450, h: 270, steg: 5, stegY: 200, vis: 2, xnavn: "lykter", ynavn: "kr", f: [{ f: x => x * (100 - 2 * x), navn: "I", navnX: 41, ved: 1 }, { f: x => 20 * x + 600, navn: "K", navnX: 45, ved: 1 }], punkt: [{ x: 10, y: 800, farge: "rod" }, { x: 30, y: 1200, farge: "rod" }] }, M => tx(M.X(10) - 8, M.Y(800) - 9, "A", { f: "rod", a: "end" }) + tx(M.X(30) + 4, M.Y(1200) - 12, "B", { f: "rod", a: "start" })), t: "Inntekten I er en parabel, og kostnaden K er en rett linje." },
       { tab: [["Du ser", "Det betyr"], [D`Skjæring: $A(10,800)$ og $B(30,1200)$`, "Med 10 eller 30 lykter går det akkurat i null."], ["I ligger over K mellom A og B", "Bare fra 11 til 29 lykter gir overskudd."], [D`Toppunktet til I: $(25,1250)$`, "Størst inntekt får de med 25 lykter."], [D`Nullpunktene til I: 0 og 50`, "Ved 50 lykter er prisen null."]] },
       D`Hva gir størst *overskudd*? Det er $I(x)-K(x)=-2x^2+80x-600$, en ny parabel med toppunkt for $x=20$. Da er overskuddet 200 kroner. For to hundre kroner skulle de kjøpe inn, reklamere for og selge tjue lykter, og bommet de på salget, ble det minus. De lot det være.
 
@@ -119,7 +119,7 @@ BOKER["matte-10"].mer = [...(BOKER["matte-10"].mer || []), () => [
       - Grafen **stiger** når den går oppover fra venstre mot høyre, og **synker** når den går nedover. Vi svarer med $x$-verdier: «$I$ stiger når $x$ er mellom 0 og 25.»
       - **Skjæringspunkt:** der to grafer har samme verdi.
       - $f(0)$ er der grafen krysser $y$-aksen.`,
-      { eks: D`Bruk grafen til $f(x)=x^2-4x-5$. a) Finn nullpunktene, bunnpunktet og $f(0)$. b) Når synker grafen? c) Når er $f(x)=7$? d) Når er $f(x)$ negativ?`, f: graf({ x: [-3, 7], y: [-10, 10], b: 380, h: 300, steg: 1, stegY: 2, visY: 1, f: [{ f: x => x * x - 4 * x - 5, navn: "f", navnX: 5.9, ved: 1 }, { f: x => 7, navn: "y = 7", navnX: 1.5, ved: 1 }], punkt: [{ x: -1, y: 0, farge: "rod" }, { x: 5, y: 0, farge: "rod" }, { x: 2, y: -9, farge: "rod" }, { x: -2, y: 7, farge: "gronn" }, { x: 6, y: 7, farge: "gronn" }] }), los: [
+      { eks: D`Bruk grafen til $f(x)=x^2-4x-5$. a) Finn nullpunktene, bunnpunktet og $f(0)$. b) Når synker grafen? c) Når er $f(x)=7$? d) Når er $f(x)$ negativ?`, f: graf({ x: [-3, 7], y: [-10, 10], b: 380, h: 260, steg: 1, stegY: 2, visY: 1, f: [{ f: x => x * x - 4 * x - 5, navn: "f", navnX: 5.9, ved: 1 }, { f: x => 7, navn: "y = 7", navnX: 1.5, ved: 1 }], punkt: [{ x: -1, y: 0, farge: "rod" }, { x: 5, y: 0, farge: "rod" }, { x: 2, y: -9, farge: "rod" }, { x: -2, y: 7, farge: "gronn" }, { x: 6, y: 7, farge: "gronn" }] }), los: [
         D`a) Nullpunktene er $-1$ og 5, bunnpunktet er $(2,-9)$, og $f(0)=-5$.`,
         D`b) Når $x<2$. (Vi svarer ikke med $y$.)`,
         D`c) Tegn linja $y=7$. Den møter grafen for $x=-2$ og $x=6$.`,
@@ -150,16 +150,16 @@ BOKER["matte-10"].mer = [...(BOKER["matte-10"].mer || []), () => [
   { navn: "Test deg selv", inn: [
       D`Februar ga 80 kroner i underskudd. Kassa var på 7700 kroner, omtrent som ved jul. Malene tegnet overskuddet hittil som en graf, og den var så flat at Amira kalte den for «vintersøvnen».
 
-      «Er det en lineær funksjon?» spurte Jesper. Det var et godt spørsmål. Oktober, november og desember steg, januar og februar sank litt. Ingen av de fire typene passer på hele året. Det er helt vanlig. Funksjonene i dette kapitlet er rene typer. Virkeligheten er satt sammen, og ofte må du dele den opp og velge én funksjon for hver del.`,
-      { f: kurve([["", [[1, -6410], [2, 980], [3, 3440], [4, 4740], [5, 4580], [6, 4500]], "bla"]], { x: [0, 6], y: [-8000, 6000], steg: 1, stegY: 2000, b: 420, h: 240, prikk: true }), t: "Overskuddet hittil i kroner ved slutten av måned 1 (september) til 6 (februar)." },
-      { eks: D`Oddveig ga dem en nøtt. En jobb tar $x$ dager, og du får hele lønnen på én gang når den er ferdig. Du velger avtalen på forhånd. A: 100 kroner per dag. B: $10x^2$ kroner. C: én krone som dobles for hver dag. D: 3600 kroner delt på antall dager. Hvilken avtale er best når jobben er kort, og hvilken når den er lang?`, f: graf({ x: [0, 12], y: [0, 1600], b: 420, h: 290, steg: 1, vis: 2, stegY: 200, xnavn: "dager", ynavn: "kr", f: [{ f: x => 100 * x, navn: "A", navnX: 11.6, ved: -1 }, { f: x => 10 * x * x, navn: "B", navnX: 11.4, ved: 1 }, { f: x => 2 ** x, navn: "C", navnX: 8.6, ved: -1 }, { f: x => 3600 / x, fra: 2.25, til: 12, navn: "D", navnX: 3.2, ved: 1 }] }), los: [
+      «Er det en lineær funksjon?» spurte Jesper. Det var et godt spørsmål. Oktober, november og desember steg, januar og februar sank litt. Ingen av de fire typene passer på hele året. Det er helt vanlig. Ofte må du dele opp og velge én funksjon for hver del.`,
+      { f: kurve([["", [[1, -6410], [2, 980], [3, 3440], [4, 4740], [5, 4580], [6, 4500]], "bla"]], { x: [0, 6], y: [-8000, 8000], steg: 1, stegY: 4000, b: 420, h: 128, prikk: true }), t: "Overskuddet hittil i kroner ved slutten av måned 1 (september) til 6 (februar)." },
+      { eks: D`Oddveig ga dem en nøtt. En jobb tar $x$ dager, og du får hele lønnen på én gang når den er ferdig. Du velger avtalen på forhånd. A: 100 kroner per dag. B: $10x^2$ kroner. C: én krone som dobles for hver dag. D: 3600 kroner delt på antall dager. Hvilken avtale er best når jobben er kort, og hvilken når den er lang?`, f: graf({ x: [0, 12], y: [0, 1600], b: 420, h: 220, steg: 1, vis: 2, stegY: 200, visY: 2, xnavn: "dager", ynavn: "kr", f: [{ f: x => 100 * x, navn: "A", navnX: 11.6, ved: -1 }, { f: x => 10 * x * x, navn: "B", navnX: 11.4, ved: 1 }, { f: x => 2 ** x, navn: "C", navnX: 8.6, ved: -1 }, { f: x => 3600 / x, fra: 2.25, til: 12, navn: "D", navnX: 3.2, ved: 1 }] }), los: [
         D`Uttrykkene er $100x$ (lineær), $10x^2$ (andregrad), $2^x$ (eksponentiell) og $\frac{3600}{x}$ (brøk).`,
         D`D er best når jobben er kort. A og D er like når $100x=\frac{3600}{x}$, altså $x^2=36$ og $x=6$.`,
         D`Fra 6 til 9 dager er A best. Etter 9 dager gir A 900, B 810 og C 512 kroner.`,
         D`Etter 10 dager gir A og B 1000 og C 1024 kroner. Derfra vinner C, og etter 12 dager er det 4096 mot 1440 for B. Avtale B er aldri den beste.`] },
       D`Nøtta har samme form som mange valg i virkeligheten. Ingen av avtalene er best «generelt». Du må først vite, eller anslå, hvor lenge avtalen skal vare. Så sammenlikner du for akkurat den verdien av $x$, og litt til hver side for sikkerhets skyld.
 
-      Legg merke til hvem som vant på kort og lang sikt. En eksponentiell vekst kan ligge sist lenge og likevel gå forbi alle de andre. Det gjelder uansett hvor bratt den lineære funksjonen er, og uansett hvor stort tallet foran $x^2$ er. Det tar bare lengre tid.
+      Legg merke til hvem som vant på kort og lang sikt. En eksponentiell vekst kan ligge sist lenge og likevel gå forbi alle de andre. Det gjelder uansett hvor bratt den lineære funksjonen er, og uansett hvor stort tallet foran $x^2$ er. Det tar bare lengre tid. Hadde A gitt 1000 kroner per dag, ville C ha vunnet først fra 14 dager.
 
       Dette bør du kunne før du går videre:
       - finne asymptotene til en brøkfunksjon og si hvorfor de er der
@@ -172,9 +172,9 @@ BOKER["matte-10"].mer = [...(BOKER["matte-10"].mer || []), () => [
       O(2, D`En klasse leier buss for 7200 kr. Skriv prisen per elev som en funksjon. Hvor mye går prisen ned når det blir 25 i stedet for 24? Og når det blir 13 i stedet for 12?`, D`$\frac{7200}{x}$. Fra 300 til 288: 12 kr. Fra 600 til 553,85: ca. 46 kr.`),
       O(2, D`Hvilken funksjonstype har ikke noe nullpunkt? a) $2x+6$ b) $x^2-9$ c) $4\cdot 0,5^x$ d) $\frac{3}{x}$`, D`c og d. $4\cdot 0,5^x$ er alltid positiv, og $\frac{3}{x}$ blir aldri null.`),
       O(3, D`Tabellen viser $x=0$, 1, 2, 3 og $y=40$, 30, 22,5, 16,875. Hvilken type, og hva er $f(4)$?`, D`Eksponentiell med vekstfaktor 0,75. $f(4)\approx 12,66$`),
-      O(3, D`To billettyper til en skihall: 120 kr per gang, eller medlemskap til 900 kr og 60 kr per gang. Skriv prisen *per gang* for hver av dem. Når er medlemskapet billigst?`, D`120 og $\frac{900}{x}+60$. $\frac{900}{x}=60$ gir $x=15$. Fra 16 ganger.`),
-      O(4, D`$f(x)=x^2$ og $g(x)=x+6$. Finn skjæringspunktene ved regning, og kontroller grafisk. For hvilke $x$ er $g(x)$ størst?`, D`$x^2-x-6=0$ gir $x=3$ og $x=-2$: $(3,9)$ og $(-2,4)$. $g$ er størst når $-2<x<3$.`),
-      O(4, D`Et rektangel har areal 36 cm². Skriv omkretsen som en funksjon av den ene siden $x$. Regn ut for 2, 3, 4, 6, 9 og 12. Når er den minst?`, D`$O(x)=2x+\frac{72}{x}$: 40, 30, 26, 24, 26 og 30 cm. Minst for $x=6$, altså et kvadrat. (Den er en sum av to typer.)`),
+      O(3, D`En skihall tar 120 kr per gang, eller 900 kr for medlemskap og så 60 kr per gang. Skriv prisen *per gang* for begge. Når er medlemskapet billigst?`, D`120 og $\frac{900}{x}+60$. $\frac{900}{x}=60$ gir $x=15$. Fra 16 ganger.`),
+      O(4, D`Hvor skjærer $f(x)=x^2$ og $g(x)=x+6$ hverandre? Regn ut, og kontroller grafisk. Når er $g(x)$ størst?`, D`$x^2-x-6=0$ gir $x=3$ og $x=-2$: $(3,9)$ og $(-2,4)$. $g$ er størst når $-2<x<3$.`),
+      O(4, D`Et rektangel har areal 36 cm². Skriv omkretsen som funksjon av siden $x$. Regn ut for 2, 3, 4, 6, 9 og 12. Når er den minst?`, D`$O(x)=2x+\frac{72}{x}$: 40, 30, 26, 24, 26 og 30 cm. Minst for $x=6$, altså et kvadrat. (Den er en sum av to typer.)`),
       O(5, D`Hittil i måned 1 til 6 var overskuddet $-6410$, 980, 3440, 4740, 4580 og 4500 kr. Beskriv grafen med ordene stiger, synker, nullpunkt og toppunkt. Hva tror du skjer til våren, og hvorfor?`, D`Den stiger til måned 4, der den har et toppunkt, og synker litt etterpå. Den går gjennom null mellom måned 1 og 2. Flere vil trolig ha hjelp med sykkelen når snøen går. Det er en gjetning ut fra årstiden, ikke fra grafen.`)
     ] }
   ],
@@ -183,7 +183,7 @@ BOKER["matte-10"].mer = [...(BOKER["matte-10"].mer || []), () => [
     D`Andregrad: $ax^2+bx+c$. Grafen er en parabel som snur én gang.`,
     D`Eksponentiell: $a\cdot b^x$. Endrer seg like mange prosent hver gang, og snur aldri.`,
     D`Brøk: $\frac{k}{x-p}+q$. Asymptotene er $x=p$ og $y=q$. I $\frac{k}{x}$ er $x\cdot y$ alltid det samme.`,
-    D`I et digitalt verktøy: Regn ut et par verdier først, velg aksene, skriv ned hva du gjorde, og svar med en setning.`],
-  samf: `<div style="display:flex;flex-wrap:wrap;gap:.6em 1.2em;align-items:center;justify-content:center;width:100%">${[["ax + b", [{ f: x => .7 * x + 1 }]], ["ax² + bx + c", [{ f: x => .5 * (x - 3) * (x - 3) + 1 }]], ["a · bˣ", [{ f: x => .6 * 1.5 ** x }]], ["k / x", [{ f: x => 5 / x, fra: .8, til: 6 }]]].map(([t, f]) => `<div style="width:12em;max-width:46%">${graf({ x: [0, 6], y: [0, 6.6], b: 190, h: 170, steg: 1, vis: 9, f, maks: 200 }, M => tx(M.X(3.2), M.Y(5.7), t, { s: 18, f: "bla" }))}</div>`).join("")}</div>` }
+    D`Digitalt: Regn ut et par verdier, velg akser, skriv ned hva du gjorde, og svar med en setning.`],
+  samf: `<div style="display:flex;flex-wrap:wrap;gap:.6em .5em;align-items:center;justify-content:center;width:100%">${[["ax + b", [{ f: x => .7 * x + 1 }]], ["ax² + bx + c", [{ f: x => .5 * (x - 3) * (x - 3) + 1 }]], ["a · bˣ", [{ f: x => .6 * 1.5 ** x }]], ["k / x", [{ f: x => 5 / x, fra: .8, til: 6 }]]].map(([t, f]) => `<div style="width:9.2em;max-width:46%">${graf({ x: [0, 6], y: [0, 6.6], b: 190, h: 170, steg: 1, vis: 9, f, maks: 200 }, M => tx(M.X(3.2), M.Y(5.7), t, { s: 18, f: "bla" }))}</div>`).join("")}</div>` }
 ]];
 }

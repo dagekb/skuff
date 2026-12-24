@@ -28,7 +28,7 @@ BOKER["matte-10"].mer = [...(BOKER["matte-10"].mer || []), () => [
     Fire venner, fire ulike spørsmål, og alle handlet om det samme: Lønner det seg? I dette kapitlet får du verktøyene til å svare. Satser og priser endrer seg hvert år, og derfor står det årstall ved dem. Regnemåtene varer lenger. I hvert avsnitt står det hvor du finner de nye tallene.`],
   del: [
 /* ---------------------------------------------------------------- 6A */
-  { navn: "Kjøpe og selge", ferd: ["m10-handel"], antall: [1, 1, 1, 1, 1], inn: [
+  { navn: "Kjøpe og selge", ferd: ["m10-handel"], antall: [1, 0, 1, 1, 1], inn: [
       D`Runde to selger en voksensykkel for 900 kroner. Hvor mye av det er fortjeneste? Sykkelen kostet 50 kroner å kjøpe inn, delene kostet 220, og Khalid brukte 3 timer på den. Da er det $900-50-220=630$ kroner igjen til tre timers arbeid, eller 210 kroner i timen. Men strøm, plakater og verktøy er ikke trukket fra. De kostnadene hører ikke til én bestemt sykkel. De må deles på alle.
 
       Kostnader som øker for hver vare, kaller vi **variable**. De som kommer uansett, kaller vi **faste**. Det du sitter igjen med når alle kostnadene er trukket fra, er **overskuddet**.
@@ -105,7 +105,7 @@ BOKER["matte-10"].mer = [...(BOKER["matte-10"].mer || []), () => [
       O(5, D`Tenk deg to land. I det ene betaler alle 25 % av hele lønnen. I det andre betaler du ingenting av de første 200 000 kr og 40 % av resten. For hvilken lønn er skatten lik? Hvem tjener på hvilket system?`, D`$0,25x=0,4(x-200\,000)$ gir $x\approx 533\,000$ kr. De som tjener mindre, betaler mindre i det andre landet. De som tjener mer, betaler mindre i det første.`)
     ] },
 /* ---------------------------------------------------------------- 6C */
-  { navn: "Sparing og risiko", ferd: ["m10-sparing"], antall: [1, 1, 1, 0, 1], inn: [
+  { navn: "Sparing og risiko", ferd: ["m10-sparing"], antall: [1, 1, 0, 0, 1], inn: [
       D`Khalid vil kjøpe en brukt moped til 14 000 kroner og kan legge av 900 kroner i måneden. Uten renter tar det $14\,000:900\approx 15,6$, altså 16 måneder. Hva betyr rentene?
 
       Renta på vanlige bankinnskudd var i gjennomsnitt 3,19 % per år i oktober 2026, ifølge SSB. Det er omtrent $\frac{3,19}{12}\approx 0,266$ % i måneden. Et regneark kan følge kontoen:`,
@@ -144,7 +144,7 @@ BOKER["matte-10"].mer = [...(BOKER["matte-10"].mer || []), () => [
       O(5, D`Søsken A sparer 6000 kr i året fra 20 til 30 år (ti innskudd) og lar pengene stå til 60. Søsken B sparer 6000 kr i året fra 30 til 60 år (tretti innskudd). Begge får 5 %. Hvem har mest ved 60? Bruk regneark, og skriv ned hva du antok om når på året innskuddene kommer.`, D`Med innskudd ved starten av året: A har ca. 79 200 kr ved 30 og $79\,200\cdot 1,05^{30}\approx 342\,000$ ved 60. B har ca. 419 000 kr. B har mest, men har satt inn tre ganger så mye.`)
     ] },
 /* ---------------------------------------------------------------- 6D */
-  { navn: "Kreditt og gjeld", ferd: ["m10-kreditt"], antall: [1, 1, 1, 1, 1], inn: [
+  { navn: "Kreditt og gjeld", ferd: ["m10-kreditt"], antall: [1, 1, 1, 1, 0], inn: [
       D`Broren til Jesper er 19 år. Etter flyttingen til egen leilighet skylder han 15 000 kroner på et kredittkort. Hver måned får han en regning med et **minstebeløp** på 300 kroner. Han betaler det, og gjelden er der fortsatt.
 
       Et kredittkort er et lån. Betaler du *hele* regningen ved forfall, koster det vanligvis ingenting. Lar du noe stå, løper det rente av hele beløpet. Snittrenta på kredittkortgjeld med renter var 22,7 % per år i 3. kvartal 2026, ifølge SSB. Vi regner med 1,7 % per måned, som er litt under det.`,
@@ -225,8 +225,8 @@ BOKER["matte-10"].mer = [...(BOKER["matte-10"].mer || []), () => [
   { navn: "Budsjett", ferd: ["m10-budsjett"], antall: [1, 1, 1, 0, 1], inn: [
       D`Vi hopper et halvt år fram, til høsten 2026. Amira har begynt på en skole så langt unna at hun bor på hybel. Dette skoleåret er *borteboerstipendet* 7015 kroner i måneden (Lånekassen). Foreldrene hjelper med 2500 kroner, og hun regnet med å tjene 3000 i måneden på en helgejobb. Holdt det?
 
-      Et **budsjett** er en plan for pengene. Et **regnskap** viser hva som virkelig skjedde. Forskjellen mellom dem heter **avvik**.`,
-      { f: `<div style="font-size:.78em">${ark([["Per måned", "Budsjett", "Sept.", "Avvik"], ["Stipend", "7015", "7015", "=C2-B2"], ["Hjelp", "2500", "2500", "=C3-B3"], ["Jobb", "3000", "3420", "=C4-B4"], ["Husleie", "-5200", "-5200", "=C5-B5"], ["Mat", "-4120", "-4585", "=C6-B6"], ["Klær m.m.", "-1660", "-890", "=C7-B7"], ["Mobil", "-300", "-300", "=C8-B8"], ["Reiser", "-850", "-1240", "=C9-B9"], ["Fritid", "-900", "-1105", "=C10-B10"], ["Igjen", "=SUM(B2:B10)", "=SUM(C2:C10)", "=C11-B11"]], ["B11", "C11"])}</div>`, t: "Utgiftene er skrevet med minus. Da er summen det som er igjen. Klær m.m. er klær og personlig pleie, og husleia er med strøm." },
+      Et **budsjett** er en plan for pengene. Et **regnskap** viser hva som skjedde. Forskjellen heter **avvik**.`,
+      { f: `<div style="font-size:.78em;width:fit-content;max-width:100%;margin:auto">${ark([["Per måned", "Budsjett", "Sept.", "Avvik"], ["Stipend", "7015", "7015", "=C2-B2"], ["Hjelp", "2500", "2500", "=C3-B3"], ["Jobb", "3000", "3420", "=C4-B4"], ["Husleie", "-5200", "-5200", "=C5-B5"], ["Mat", "-4120", "-4585", "=C6-B6"], ["Klær m.m.", "-1660", "-890", "=C7-B7"], ["Mobil", "-300", "-300", "=C8-B8"], ["Reiser", "-850", "-1240", "=C9-B9"], ["Fritid", "-900", "-1105", "=C10-B10"], ["Igjen", "=SUM(B2:B10)", "=SUM(C2:C10)", "=C11-B11"]], ["B11", "C11"])}</div>`, t: "Utgiftene har minus foran. «Klær m.m.» er med pleie, og husleia er med strøm." },
       D`Hvor kommer tallene fra? Stipendet er bestemt, og husleia står i kontrakten. Beløpene til mat, klær og pleie har hun fra *referansebudsjettet* til forskningsinstituttet SIFO (tall fra mai 2026 for en jente på 15–17 år). Det viser hva et nøkternt, vanlig forbruk koster. Resten har hun anslått selv.`,
       { eks: D`Les av arket: a) Hva blir B11, C11 og D11? b) Hva forteller avvikene?`, los: [
         D`a) Inntekter i budsjettet: $7015+2500+3000=12\,515$. Utgifter: 13 030. B11 blir $-515$.`,
@@ -261,10 +261,10 @@ BOKER["matte-10"].mer = [...(BOKER["matte-10"].mer || []), () => [
     ] },
 /* ---------------------------------------------------------------- 6G */
   { navn: "Undersøk et økonomisk spørsmål", inn: [
-      D`Khalid og Jesper var uenige. Khalid ville ha moped til videregående. Jesper mente at det var bortkastede penger. I stedet for å krangle gjorde de det til en undersøkelse. Slik kan ditt eget arbeid også se ut, fra spørsmål til presentasjon.
+      D`Khalid og Jesper var uenige. Khalid ville ha moped til videregående. Jesper mente at det var bortkastede penger. De gjorde uenigheten om til en undersøkelse.
 
       ### 1. Still et spørsmål som kan besvares med tall
-      «Er moped dyrt?» er for vagt. Dyrt sammenliknet med hva? De endte med: *Hva koster det per år å komme seg til skolen med buss, sykkel og moped når det er 7 km hver vei?* Et godt spørsmål har noe å sammenlikne, en avgrensning og en enhet.
+      «Er moped dyrt?» er for vagt. De endte med: *Hva koster buss, sykkel og moped til skolen per år når det er 7 km hver vei?* Et godt spørsmål har noe å sammenlikne, en avgrensning og en enhet.
 
       ### 2. Planlegg
       Skriv ned hva som skal være med, hva du må anta, og hvor tallene skal komme fra. Del arbeidet.`,
@@ -276,13 +276,13 @@ BOKER["matte-10"].mer = [...(BOKER["matte-10"].mer || []), () => [
         D`Drivstoff: $2660\cdot 0,022\cdot 22\approx 1287$ kroner.`,
         D`Det er *verditapet* de regner med, ikke hele prisen. De får jo noe igjen når de selger.`] },
       { tab: [["Per år", "Buss", "Sykkel", "Moped"], ["Kort eller kjøp", "6000", "600", "2667"], ["Førerkort", "", "", "2667"], ["Forsikring", "", "", "2400"], ["Drivstoff", "", "", "1287"], ["Service, utstyr", "", "900", "1500"], ["**Sum**", "**6000**", "**1500**", "**10 521**"]], t: "Bussen: 10 måneder · 600 kr. Sykkelen: 2400 kr brukt, delt på 4 år." },
-      { f: stolper([["buss", 6000, "bla", "6000"], ["sykkel", 1500, "gronn", "1500"], ["moped", 10521, "oransje", "10 521"]], { b: 360, h: 200, topp: 12000 }), t: "Kostnad per år i kroner." },
+      { f: stolper([["buss", 6000, "bla", "6000"], ["sykkel", 1500, "gronn", "1500"], ["moped", 10521, "oransje", "10 521"]], { b: 360, h: 150, topp: 12000 }), t: "Kostnad per år i kroner." },
       D`### 4. Undersøk hva som skjer når du endrer noe
       Et resultat er mer verdt når du vet hvor følsomt det er. Hva om mopeden ikke kan selges for mer enn 3000 kroner? Da blir den $\frac{5000}{3}\approx 1667$ kroner dyrere per år. Hva om bussen bare trengs om vinteren, i fem måneder, og sykkelen brukes resten? Da er det $3000+1500=4500$ kroner. Uansett hvordan de endret tallene, kom sykkelen billigst ut og mopeden dyrest. Et slikt resultat kan du stole mer på enn et som snur med det samme.
 
       ### 5. Presenter
       Svar på spørsmålet *først*. Vis så hvordan du kom fram til det, og hva du er usikker på. Her er to måter å avslutte på:`,
-      { rad: [{ f: `<div class="b-sit" style="max-width:15em;text-align:left">${T("«Vi fant ut at moped er dyrest og sykkel er billigst. Det var gøy å jobbe med oppgaven. Vi brukte internett og Excel.»")}</div>`, t: "Et middels svar: Konklusjonen er riktig, men uten tall, kilder og forbehold." }, { f: `<div class="b-sit" style="max-width:19em;text-align:left">${T("«Med 7 km til skolen koster moped omtrent 10 500 kroner i året, buss 6000 og sykkel 1500. Rekkefølgen er den samme selv om vi endrer prisene en del. Det mest usikre er hva mopeden kan selges for. Vi har ikke regnet med verdien av tid: Med moped sparer du kanskje 20 minutter hver dag.»")}</div>`, t: "Et bedre svar: tall, sammenlikning, usikkerhet og noe som mangler." }], t: "Forskjellen er ikke regningen, men hva leseren får vite." },
+      { f: `<div style="max-width:34em;margin:auto">${BOKER["matte-10"].hj.boble("Et middels svar", "«Vi fant ut at moped er dyrest og sykkel er billigst. Det var gøy å jobbe med oppgaven. Vi brukte internett og Excel.»", "oransje")}${BOKER["matte-10"].hj.boble("Et bedre svar", "«Med 7 km til skolen koster moped omtrent 10 500 kroner i året, buss 6000 og sykkel 1500. Rekkefølgen er den samme selv om vi endrer prisene en del. Det mest usikre er hva mopeden kan selges for. Vi har ikke regnet med verdien av tid: Med moped sparer du kanskje 20 minutter hver dag.»", "gronn")}</div>`, t: "Konklusjonen er den samme. Det andre svaret har tall, sammenlikning, usikkerhet og noe som mangler." },
       D`Tallene bestemmer ikke valget. Khalid kan mene at friheten er verdt 4500 kroner i året mer enn bussen. Det er ikke feil. Men nå vet han hva den koster.`,
       { regel: D`Spørsmål → plan → tall → regning → «hva om» → svar. Oppgi alltid kildene, årstallet, antakelsene og hva du *ikke* tok med.`, navn: "En økonomisk undersøkelse" }
     ], oppg: [
@@ -344,6 +344,6 @@ BOKER["matte-10"].mer = [...(BOKER["matte-10"].mer || []), () => [
     D`Lån: Rentene regnes av restgjelden. Betaler du bare litt mer enn rentene, blir lånet svært dyrt.`,
     D`Et budsjett er en plan, og et regnskap viser hva som skjedde. Avviket forteller hva du bør endre.`,
     D`En undersøkelse trenger et spørsmål med tall, en plan, kilder og et ærlig svar om det som er usikkert.`],
-  samf: svg(560, 150, [["Brutto", "det du tjener", "bla"], ["Netto", "etter skatt", "gronn"], ["Faste utgifter", "husleie, mobil", "gul"], ["Variable", "mat, klær, fritid", "oransje"], ["Buffer", "og sparing", "turkis"]].map(([a, b, f], i) => R(6 + i * 112, 30, 98, 74, f, { o: .4 }) + tx(55 + i * 112, 62, a, { s: i === 2 ? 13.5 : 17 }) + tx(55 + i * 112, 84, b, { s: 11.5, v: 500 }) + (i < 4 ? L(105 + i * 112, 67, 116 + i * 112, 67, { b: 2.4 }) : "")).join("") + tx(280, 132, "Pengene går gjennom hånda di i denne rekkefølgen. Du kan sette bufferen først.", { s: 14, v: 500 }), "Fem ruter: brutto, netto, faste utgifter, variable utgifter, buffer og sparing", 600) }
+  samf: `<div style="width:100%"><div style="display:flex;flex-wrap:wrap;gap:.35em;font-size:.92em;align-items:center;justify-content:center;width:100%">${[["Brutto", "det du tjener", "bla"], ["Netto", "etter skatt", "gronn"], ["Faste utgifter", "husleie, mobil", "gul"], ["Variable utgifter", "mat, klær, fritid", "oransje"], ["Buffer", "og sparing", "turkis"]].map(([a, b, f]) => `<div style="padding:.5em .55em;border-radius:5px;text-align:center;line-height:1.35;background:color-mix(in srgb,${FARGE[f]} 26%,transparent)"><b>${a}</b><br>${b}</div>`).join("<b>→</b>")}</div><p style="text-align:center;margin:.6em 0 0">Pengene går gjennom hånda di i denne rekkefølgen. Du kan sette bufferen først.</p></div>` }
 ]];
 }

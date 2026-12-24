@@ -11,19 +11,23 @@ del10.push(() => [
 
       **Prosenten.** a) 10 % er 26, så 30 % er 78 og 5 % er 13. Til sammen 91. b) 15 % av 480 er $48+24=72$, og $480-72=408$. Med vekstfaktor: $480\cdot 0,85$.
 
+      **Diagrammet.** a) $\frac{60}{150}=\frac{40}{100}$, altså 40 %. b) $3\cdot 15=45$. c) $\frac{30}{150}=\frac{1}{5}$, ikke en tredel. d) $60+30=90$, og halvparten av 150 er 75.
+
+      **Akvariet.** Regn i desimeter, for 1 dm³ er 1 liter. a) $5\cdot 3\cdot 4=60$. b) Vannet er 35 cm høyt: $5\cdot 3\cdot 3,5=52,5$. c) Steinen tar like stor plass som vannet den løfter: $50\cdot 30\cdot 2=3000$ cm³.
+
       **Likningene.** a) $4x-2x=5+7$ gir $2x=12$ og $x=6$. b) Gang alle ledd med 6: $2x+6=3x$, så $x=6$. c) To tall med sum 6 og produkt 5 er 1 og 5: $(x-1)(x-5)=0$.
 
       **Uttrykket.** $(x^2+6x+9)-(x^2-9)=6x+18=6(x+3)$. En raskere vei er å sette $(x+3)$ utenfor med en gang: $(x+3)((x+3)-(x-3))=(x+3)\cdot 6$.
 
       **Linja.** Grafen krysser $y$-aksen i 6. Fra (0, 6) til (3, 0) går den 3 bort og 6 ned, så stigningstallet er $-2$. Nullpunktet er der grafen krysser $x$-aksen: $x=3$.
 
+      **Fire tabeller.** A dobles, så forholdet er fast. I B er $x\cdot y=12$ hele veien. I C er tallene kvadrattall, og differansene 3, 5, 7 øker jevnt. I D øker det med 3 hver gang, og $x=0$ ville gitt 2.
+
       **Likningssettet.** Fra den andre: $y=3x-7$. Sett inn: $x+2(3x-7)=7$, altså $7x=21$ og $x=3$. Da er $y=2$. Prøve: $3+4=7$ og $9-2=7$.
 
       **Kulene.** Det motsatte av minst én rød er to blå: $\frac{3}{5}\cdot \frac{2}{4}=\frac{3}{10}$. Svaret er $1-\frac{3}{10}=\frac{7}{10}$.
 
       **Programmet.** $p$ blir 400, 200 og 100. Da er ikke $p>100$ lenger, og løkka stopper. $n$ er 3.
-
-      **Fire tabeller.** A dobles, så forholdet er fast. I B er $x\cdot y=12$ hele veien. I C er tallene kvadrattall, og differansene 3, 5, 7 øker jevnt. I D øker det med 3 hver gang, og $x=0$ ville gitt 2.
 
       **Diagonalen.** Pytagoras: $s^2+s^2=8^2$, altså $2s^2=64$. Arealet *er* $s^2$, så du er ferdig med $s^2=32$.
 
@@ -36,7 +40,7 @@ del10.push(() => [
       **Skissen.** Nullpunktene er 1 og 5 fra oppgaven om likninger. Symmetrilinja er midt imellom, $x=3$, og $f(3)=9-18+5=-4$. Grafen er under $x$-aksen mellom nullpunktene.`,
       { f: graf({ x: [-1, 7], y: [-5, 5.6], b: 260, h: 250, steg: 1, vis: 2, f: [{ f: x => x * x - 6 * x + 5 }], punkt: [{ x: 1, y: 0, farge: "rod" }, { x: 5, y: 0, farge: "rod" }, { x: 3, y: -4, farge: "gronn" }], maks: 300 }, M => stiplet(`M${n1(M.X(3))} ${n1(M.Y(-5))}V${n1(M.Y(5.6))}`)), t: "Skissen trenger bare de tre punktene, symmetrilinja og riktig form." },
       D`### Del 2`,
-      { eks: D`**Kajakken**`, f: graf({ x: [0, 8], y: [0, 800], b: 400, h: 260, steg: 1, vis: 1, stegY: 100, xnavn: "timer", ynavn: "kr", f: [{ f: t => 250 + 60 * t, navn: "A", navnX: 7.5, ved: -1 }, { f: t => 110 * t, navn: "B", navnX: 6.6, ved: 1 }, { f: t => 480, navn: "C", navnX: 1, ved: 1 }] }), los: [
+      { eks: D`**Kajakken**`, f: graf({ x: [0, 8], y: [0, 800], b: 400, h: 225, steg: 1, vis: 1, stegY: 100, xnavn: "timer", ynavn: "kr", f: [{ f: t => 250 + 60 * t, navn: "A", navnX: 7.5, ved: -1 }, { f: t => 110 * t, navn: "B", navnX: 6.6, ved: 1 }, { f: t => 480, navn: "C", navnX: 1, ved: 1 }] }), los: [
         D`a) $A(t)=250+60t$, $B(t)=110t$ og $C(t)=480$.`,
         D`b) $250+60t=110t$ gir $50t=250$ og $t=5$. Prisen er $110\cdot 5=550$ kroner.`,
         D`c) $A(4)=490$, $B(4)=440$ og $C(4)=480$ kroner.`,
@@ -48,14 +52,20 @@ del10.push(() => [
         D`c) $5\cdot 14\,244=71\,220$. Serielånet koster 70 800. Forskjellen er 420 kroner.`,
         D`d) Det første året er rentene 3600 i begge lånene. Avdraget er $14\,244-3600=10\,644$ kroner.`,
         D`e) Serielånet har lavest rentekostnad. Annuitetslånet krever 14 244 i stedet for 15 600 det første året. Det kan være avgjørende hvis du har lite penger nå.`] },
-      { eks: D`**Vannstrålen**`, f: graf({ x: [0, 8], y: [0, 4], b: 400, h: 220, steg: 1, vis: 1, stegY: 1, xnavn: "m", ynavn: "m", f: [{ f: x => -.25 * x * x + 1.5 * x + 1, fra: 0, til: 6.606 }], linje: [{ x1: 5, y1: 0, x2: 5, y2: 2, farge: "rod" }], punkt: [{ x: 3, y: 3.25, farge: "gronn" }] }), los: [
+      { eks: D`**Søvnen**`, f: `<div style="display:flex;flex-wrap:wrap;gap:.4em 1.6em;justify-content:center">${[["10A", [0, 1, 2, 3, 2, 1, 0], "bla"], ["10B", [2, 0, 1, 3, 1, 0, 2], "oransje"]].map(([n, l, f]) => svg(240, 150, l.map((v, i) => R(14 + i * 31, 116 - v * 26, 24, v * 26, f, { o: .5 }) + tx(26 + i * 31, 136, i + 5, { s: 15, v: 500 })).join("") + L(8, 116, 232, 116) + tx(26, 24, n, { s: 17, a: "start" }), n + ": antall elever for hvert timetall fra 5 til 11", 260)).join("")}</div>`, los: [
+        D`a) Summen er 72 i begge klassene, og $72:9=8$. Det femte tallet er 8 i begge.`,
+        D`b) 10A: $10-6=4$. 10B: $11-5=6$.`,
+        D`c) To stolpediagrammer med samme akser viser at 10A er samlet rundt 8, mens 10B er mer spredt.`,
+        D`d) Gjennomsnittet blir $\frac{72+4}{10}=7,6$. Nå er det ti tall, og begge de to midterste er 8. Medianen er altså 8. Den endrer seg mindre når ett tall er langt unna de andre.`,
+        D`e) Klassene sov like mye *i gjennomsnitt*. Men i 10B sov to elever bare fem timer og to sov elleve. Det sier verken gjennomsnittet eller medianen noe om. Ni elever og én natt er dessuten for lite til å si noe sikkert om klassene.`] },
+      { eks: D`**Vannstrålen**`, f: graf({ x: [0, 8], y: [0, 4], b: 400, h: 185, steg: 1, vis: 1, stegY: 1, xnavn: "m", ynavn: "m", f: [{ f: x => -.25 * x * x + 1.5 * x + 1, fra: 0, til: 6.606 }], linje: [{ x1: 5, y1: 0, x2: 5, y2: 2, farge: "rod" }], punkt: [{ x: 3, y: 3.25, farge: "gronn" }] }), los: [
         D`a) $h(0)=1$ meter.`,
         D`b) Symmetrilinja: $x=\frac{-1,5}{2\cdot (-0,25)}=3$. $h(3)=-2,25+4,5+1=3,25$. Toppunktet er (3, 3,25).`,
         D`c) $-0,25x^2+1,5x+1=0$ gir $x\approx -0,6$ og $x\approx 6,6$. Bare den positive har mening: ca. 6,6 meter.`,
         D`d) $h(5)=-6,25+7,5+1=2,25$ meter. Strålen går 25 cm over gjerdet.`,
         D`e) $\frac{3,25-1}{3}=0,75$. I gjennomsnitt øker høyden med 0,75 m for hver meter. Den stiger bratt først og flater ut mot toppen.`,
         D`f) For $x$ fra 0 til ca. 6,6. Etterpå er vannet på bakken. Vind og dråper som sprer seg, er ikke med i modellen.`] },
-      { eks: D`**Kassa**`, f: graf({ x: [0, 8], y: [0, 100], b: 400, h: 250, steg: 1, vis: 1, stegY: 20, xnavn: "dm", ynavn: "dm²", f: [{ f: x => x * x + 128 / x, fra: 1.2, til: 8 }], punkt: [{ x: 4, y: 48, farge: "gronn" }] }), los: [
+      { eks: D`**Kassa**`, f: graf({ x: [0, 8], y: [0, 100], b: 400, h: 200, steg: 1, vis: 1, stegY: 20, xnavn: "dm", ynavn: "dm²", f: [{ f: x => x * x + 128 / x, fra: 1.2, til: 8 }], punkt: [{ x: 4, y: 48, farge: "gronn" }] }), los: [
         D`a) 32 liter er 32 dm³. Bunn ganger høyde: $x^2\cdot h=32$, så $h=\frac{32}{x^2}$.`,
         D`b) Bunnen er $x^2$. Hver side er $x\cdot h=\frac{32}{x}$, og det er fire av dem: $S(x)=x^2+\frac{128}{x}$.`,
         D`c) 68, 51,7, 48, 50,6 og 57,3 dm².`,
@@ -88,7 +98,7 @@ del10.push(() => [
 /* ---------------------------------------------------------------- 10H */
   { navn: "Lønte det seg?", inn: [
       D`Lørdag 13. juni solgte de de tre siste syklene, til nedsatt pris. Onsdag 17. juni var det generalforsamling. De satt på omvendte dekk i et rom uten hyller. Malene la fram regnskapet.`,
-      { f: ark([["Inntekter", ""], ["Solgte sykler", "24 100"], ["Reparasjoner", "18 600"], ["Sum", "=B2+B3"], ["Utgifter", ""], ["Sykler", "2000"], ["Verktøy", "3600"], ["Strøm", "4000"], ["Deler", "7620"], ["Plakater, gebyr", "520"], ["Sum", "=SUM(B6:B10)"], ["Overskudd", "=B4-B11"]], ["B4", "B11", "B12"]), t: "Regnskapet for Runde to, fra september 2025 til juni 2026." },
+      { f: `<div style="font-size:.88em;width:fit-content;max-width:100%;margin:auto">${ark([["Inntekter", ""], ["Solgte sykler", "24 100"], ["Reparasjoner", "18 600"], ["Sum", "=B2+B3"], ["Utgifter", ""], ["Sykler", "2000"], ["Verktøy", "3600"], ["Strøm", "4000"], ["Deler", "7620"], ["Plakater, gebyr", "520"], ["Sum", "=SUM(B6:B10)"], ["Overskudd", "=B4-B11"]], ["B4", "B11", "B12"])}</div>`, t: "Regnskapet for Runde to, fra september 2025 til juni 2026." },
       { eks: D`Regn ut B4, B11 og B12. I kassa lå det 28 160 kroner. Stemmer det?`, los: [
         D`B4 blir 42 700, og B11 blir 17 740. Overskuddet i B12 er $42\,700-17\,740=24\,960$ kroner.`,
         D`Ved starten kjøpte 32 personer andeler for 100 kroner, altså 3200. Lånet fra FAU ble betalt tilbake i desember.`,
@@ -109,7 +119,7 @@ del10.push(() => [
       Hvis målet var mest mulig penger per time, lønte det seg *ikke*. Fire sommerjobber hadde gitt mer. Det er et ærlig svar, og det er riktig. Men det er svaret på *ett* spørsmål. Andre tall finnes også: 35 sykler som skulle vært kastet, triller igjen. 60 mennesker fikk noe reparert. Nummer 17 kom hjem til den som eide den. Fire personer kan skifte et kjede, føre et regnskap og si til en voksen kunde at prisen er feil. Hvor mye det er verdt, står ikke i noen celle.
 
       Matematikken kan ikke fortelle deg hva du skal bry deg om. Den kan fortelle deg *hva det koster*, og det er mye bedre å vite enn å gjette.`,
-      { f: kurve([["", [[1, -6410], [2, 980], [3, 3440], [4, 4740], [5, 4580], [6, 4500], [7, 8350], [8, 15970], [9, 22000], [10, 24960]], "bla"]], { x: [0, 10], y: [-10000, 25000], steg: 1, stegY: 5000, b: 440, h: 250, prikk: true }), t: "Overskuddet hittil, måned for måned. Etter én måned så det dårlig ut. Etter seks sto det stille." },
+      { f: kurve([["", [[1, -6410], [2, 980], [3, 3440], [4, 4740], [5, 4580], [6, 4500], [7, 8350], [8, 15970], [9, 22000], [10, 24960]], "bla"]], { x: [0, 10], y: [-10000, 25000], steg: 1, stegY: 5000, b: 440, h: 185, prikk: true }), t: "Overskuddet hittil. Etter én måned så det dårlig ut. Etter seks sto det stille." },
       D`### Fire forslag
       Hva skulle de gjøre med pengene? Først fikk alle de 32 som hadde kjøpt andel, 100 kroner tilbake og 30 kroner i utbytte. Da var det igjen $28\,160-32\cdot 130=24\,000$. Det kom fire forslag: dele alt likt, gi alt til neste års tiendeklasse, dele etter antall reparasjoner eller kjøpe en stor grill til skolen. De stemte. Halvparten ble delt mellom dem, 3000 kroner på hver. Den andre halvparten gikk til en ny elevbedrift som kan begynne uten å låne. Navnet var allerede bestemt.
 

@@ -87,7 +87,7 @@ BOKER["matte-10"].mer = [...(BOKER["matte-10"].mer || []), () => [
       O(5, D`Lag et kort program med én tankefeil. Skriv hva det *skal* gjøre, og la en annen finne feilen uten å kjøre det.`, D`Åpen oppgave. Gode steder å gjemme en feil: grensen i *range*, > i stedet for >=, en variabel som ikke blir satt til null, eller en linje med feil innrykk.`)
     ] },
 /* ---------------------------------------------------------------- 8C */
-  { navn: "Utforsk tall", ferd: ["m10-utforsk"], inn: [
+  { navn: "Utforsk tall", ferd: ["m10-utforsk"], antall: [1, 1, 0, 1, 0], inn: [
       D`Et program kan prøve tusen tall mens du blunker. Derfor er det et godt verktøy når du vil *oppdage* noe. Arbeidet går i fem steg:
       1. Regn ut noen tilfeller for hånd.
       2. Skriv et program som gir de samme svarene.
@@ -123,11 +123,11 @@ BOKER["matte-10"].mer = [...(BOKER["matte-10"].mer || []), () => [
     ] },
 /* ---------------------------------------------------------------- 8D */
   { navn: "La maskinen lete", inn: [
-      D`Du kan løse mange oppgaver uten å kjenne en metode, hvis du har en maskin som prøver. Det kalles gjerne *å prøve alle muligheter*. Runde to hadde solgt sykler for 22 300 kroner på de seks første salgsdagene. Barnesyklene kostet 400 og voksensyklene 900. Kan du finne ut hvor mange det var av hver, bare fra summen?`,
+      D`Mange oppgaver kan løses ved at en maskin prøver seg fram. Det kalles *å prøve alle muligheter*. Runde to hadde solgt sykler for 22 300 kroner på de seks første salgsdagene. Barnesyklene kostet 400 og voksensyklene 900. Kan du finne ut hvor mange det var av hver, bare fra summen?`,
       { eks: D`Skriv et program som finner alle mulighetene.`, f: kode(["for b in range(0, 56):", "    for v in range(0, 25):", "        if 400 * b + 900 * v == 22300:", "            print(b, v, b + v)"], { ut: ["4 23 27", "13 19 32", "22 15 37", "31 11 42", "40 7 47", "49 3 52"] }), los: [
-        D`Er alle barnesykler, kan det høyst være $22\,300:400\approx 55,8$, altså 55. Er alle voksensykler, høyst 24. Derfor slutter løkkene der.`,
+        D`Det er høyst 55 barnesykler ($22\,300:400\approx 55,8$) og høyst 24 voksensykler. Der slutter løkkene.`,
         D`Programmet prøver $56\cdot 25=1400$ kombinasjoner. Seks av dem passer.`,
-        D`Summen alene er altså *ikke* nok. Vet du at det var 32 sykler til sammen, er det bare 13 barnesykler og 19 voksensykler som passer. Da har du to opplysninger om to ukjente, akkurat som i et likningssett.`] },
+        D`Summen alene er altså *ikke* nok. Vet du at det var 32 sykler til sammen, passer bare 13 barnesykler og 19 voksensykler. Da har du to opplysninger, som i et likningssett.`] },
       D`Likningssettet er raskere for hånd og gir også svar som ikke er hele tall. Programmet er best når det finnes *flere* svar, eller når det er tilleggskrav som er vanskelige å skrive som likninger.
 
       ### Pass på hvor maskinen leter
@@ -191,6 +191,6 @@ BOKER["matte-10"].mer = [...(BOKER["matte-10"].mer || []), () => [
     D`Tankefeil gir galt svar uten varsel. Gjør et overslag, og test på grensene.`,
     D`Ett moteksempel feller en påstand. Tusen eksempler beviser den ikke.`,
     D`Et program finner det beste av det du ba det prøve. Skriv ned hvor det lette.`],
-  samf: svg(560, 150, [["Prøv", "for hånd", "bla"], ["Program", "mange tall", "gul"], ["Hypotese", "et mønster", "oransje"], ["Bevis", "gjelder alltid", "gronn"]].map(([a, b, f], i) => { const x = 8 + i * 118 + (i === 3 ? 70 : 0), y = i === 3 ? 10 : 45; return R(x, y, 104, 58, f, { o: .4, r: 8 }) + tx(x + 52, y + 26, a, { s: 17 }) + tx(x + 52, y + 46, b, { s: 13.5, v: 500 }); }).join("") + R(432, 82, 124, 58, "rod", { o: .3, r: 8 }) + tx(494, 108, "Moteksempel", { s: 17 }) + tx(494, 128, "påstanden er feil", { s: 13.5, v: 500 }) + L(114, 74, 124, 74, { b: 3 }) + L(232, 74, 242, 74, { b: 3 }) + L(350, 68, 426, 44, { b: 3, pil: true }) + L(350, 80, 426, 106, { b: 3, pil: true }), "Prøv, program, hypotese, og så enten bevis eller moteksempel", 600) }
+  samf: svg(400, 178, [["Prøv", "for hånd", "bla", 4, 8, 108], ["Program", "mange tall", "gul", 146, 8, 108], ["Hypotese", "et mønster", "oransje", 288, 8, 108], ["Bevis", "gjelder alltid", "gronn", 78, 112, 146], ["Moteksempel", "påstanden er feil", "rod", 250, 112, 146]].map(([a, b, f, x, y, w]) => R(x, y, w, 58, f, { o: f === "rod" ? .3 : .4, r: 8 }) + tx(x + w / 2, y + 26, a, { s: 17 }) + tx(x + w / 2, y + 46, b, { s: 15, v: 500 })).join("") + L(116, 37, 142, 37, { b: 3, pil: true }) + L(258, 37, 284, 37, { b: 3, pil: true }) + L(296, 70, 196, 108, { b: 3, pil: true }) + L(334, 70, 326, 108, { b: 3, pil: true }), "Prøv, program, hypotese, og så enten bevis eller moteksempel", 420) }
 ]];
 }

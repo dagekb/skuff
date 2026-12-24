@@ -108,6 +108,11 @@ const artsruter = () => { const rad = (y, t, f) => TX(0, y, t, { s: 18, a: "star
 const planteark = (x, y, s, f = "#6fae4f") => G(x, y, s, seri(7, i => { const v = -72 + i * 24; return G(0, 0, 1, E(0, -20, 6.5, 13, f, 1.4, "#3a6b2b"), v); }) + C(0, 0, 5, "#fff", 1.4, "#3a6b2b"));
 const overlapp = (rader, fra, til, steg, xn, alt) => { const X = v => 50 + (v - fra) / (til - fra) * 520, H = rader.length * 74; let u = ""; rader.forEach(([n, d, f], i) => { const m = d.reduce((a, b) => a + b, 0) / d.length, s = (Math.max(...d) - Math.min(...d)) / 2, y = 34 + i * 74; u += R(X(m - s), y - 20, X(m + s) - X(m - s), 40, f, 5, 0, S, 'opacity=".45"') + strek(`M${rd(X(m))} ${y - 24}v48`, f, 4) + d.map((v, j) => C(X(v), y + (d.indexOf(v) !== j ? 12 : 0), 6, "#fff", 2.2)).join("") + TX(14, y + 7, n, { s: 21 }); }); u += strek(`M50 ${H}H570`, S, 2.2); for (let v = fra; v <= til; v += steg) u += strek(`M${rd(X(v))} ${H}v7`, S, 1.8) + TX(X(v), H + 26, tall(v), { s: 16, v: 500 }); return fig(600, H + 50, u + TX(570, H + 46, xn, { s: 16, a: "end" }), alt, 560); };
 const rovdyr = () => { let h = 40, g = 9; const a = [[0, 40]], b = [[0, 9]]; for (let i = 1; i <= 4000; i++) { const dt = .01, dh = .6 * h - .04 * h * g, dg = .012 * h * g - .6 * g; h += dh * dt; g += dg * dt; h += 0; if (i % 50 === 0) { a.push([i * dt, h]); b.push([i * dt, g]); } } return diagram({ x: [0, 40, 10], y: [0, 100, 20], xn: "år", yn: "antall dyr", b: 500, h: 280, L: 46, serier: [{ p: a, f: BLA, punkt: false, navn: "harer", sted: [3.6, 90] }, { p: b, f: ORANSJE, punkt: false, navn: "gauper", sted: [14.2, 30] }], alt: "To bølgende kurver. Toppene for harene kommer først, og toppene for gaupene kommer litt etter" }); };
+/* ---------- Sammendraget: forsøket, usikkerheten og modellen i tre små bilder ---------- */
+const trebilder = () => { const rute = (i, navn, under, inni) => G(i * 218, 0, 1, R(0, 0, 204, 196, "#fff", 8, 2) + TX(102, 27, navn, { s: 18 }) + inni + TX(102, 184, under, { s: 16.5, v: 500 }));
+  const kopp = (x, f, t) => P(`M${x} 52L${x + 7} 128H${x + 55}L${x + 62} 52`, "none", 2.4) + P(`M${x + 2} 74L${x + 7} 128H${x + 55}L${x + 60} 74Z`, f, 1.6) + seri(5, k => E(x + 15 + k * 8, 120 - (k % 2) * 7, 4.5, 3, "#c99a5b", 1.2)) + TX(x + 31, 152, t, { s: 16.5 });
+  const felt = (y, a, b, m, f) => R(a, y, b - a, 26, f, 4, 2) + strek(`M${m} ${y - 4}v34`, S, 3);
+  return fig(640, 196, rute(0, "endre én ting", "alt annet er likt", kopp(26, "#bcdcec", "salt") + kopp(116, "#eef6fa", "ferskt")) + rute(1, "usikkerhet", "ingen sikker forskjell", R(84, 44, 44, 104, "#fbe3d6", 0, 0) + felt(54, 40, 128, 84, "#9fc0de") + felt(104, 84, 174, 129, "#f3c39c") + TX(24, 73, "A", { s: 17 }) + TX(24, 123, "B", { s: 17 })) + rute(2, "vekst", "ingen vekst går evig", strek("M24 50V150H188", S, 2.2) + strek("M24 142L176 98", BLA, 3) + strek("M24 144C92 140 138 124 164 50", ROD, 3) + TX(68, 106, "+ like mye", { s: 16.5, f: BLA }) + TX(88, 62, "ganger like mye", { s: 16.5, f: ROD })), "Tre små bilder. To kopper med frø der bare saltet er forskjellig. To måleområder som overlapper. En rett linje som øker like mye hver gang, og en kurve som blir brattere og brattere", 600); };
 const ORD = {
   "absorpsjon": "At et stoff tar opp stråling, for eksempel lys eller varme.",
   "aktiveringsenergi": "Energien som må til for å få en reaksjon i gang.",
@@ -207,7 +212,7 @@ Den nye øya ga dem sjansen. Den kunne også bli ødelagt med det samme. En enes
 Vil *du* dit, må du søke. Det skal du gjøre i denne boka, med ett punkt i hvert kapittel. Først trenger du et spørsmål. Det er vanskeligere enn det høres ut.`
   ],
   del: [
-  { navn: "Spørsmål naturen kan svare på", ferd: ["nf10-forsok"], antall: [1, 1, 2, 1, 1], inn: [
+  { navn: "Spørsmål naturen kan svare på", ferd: ["nf10-forsok"], antall: [1, 1, 1, 1, 1], inn: [
     `Sommeren 1969 fant botanikeren Ágúst Bjarnason en plante ingen hadde ventet. Mellom to lavasteiner sto det en tomatplante, omtrent 15 centimeter høy.
 
 Fugler hadde ikke brakt den dit, og ikke havet. Forklaringen lå i klumpen planten vokste i. En av dem som var på øya, hadde ikke rukket fram til toalettet, og tomatfrø tåler turen gjennom en tarm. Planten ble fjernet. Folk flest fikk ikke høre historien før rundt 2014, 45 år senere.`,
@@ -242,7 +247,7 @@ Før du begynner, gjør du en **risikovurdering**. Risiko er to ting sammen: hvo
     `Tiltakene har en rekkefølge. **Fjern faren** hvis du kan: Ikke gå under klippene. **Gjør den mindre** hvis du ikke kan fjerne den: Land bare i stille vær, og ha mat til flere dager. **Verneutstyr** kommer sist, for det hjelper først når noe alt har gått galt.
 
 På skolelaben er det likt. Kan du bruke eddik i stedet for saltsyre, trenger du ikke diskutere hvor gode vernebrillene er.`,
-    { regel: "- **Etsende stoff på huden eller i øyet:** Skyll med lunkent vann i minst 30 minutter. Fortsett mens noen ringer.\n- **Brannskade:** Avkjøl med lunkent vann i 20 minutter.\n- **Svelget noe:** Ring Giftinformasjonen, 22 59 13 00, hele døgnet.\n- **Livsfare:** Ring 113.", navn: "Hvis uhellet er ute" },
+    { regel: "- **Etsende stoff på huden eller i øyet:** Skyll med lunkent vann i minst 30 minutter. Fortsett mens noen ringer.\n- **Brannskade:** Avkjøl med lunkent vann i 20 minutter.\n- **Svelget noe:** Ring Giftinformasjonen, 22 59 13 00, hele døgnet. Er det et knappcellebatteri, ring 113 med en gang.\n- **Livsfare:** Ring 113.", navn: "Hvis uhellet er ute" },
     { f: saale(), side: true, t: "Den største faren på Surtsey er ikke for deg. Den er for øya." },
     `Forskerne på Surtsey må vurdere en risiko til. I en tillatelse fra 2021 står det at alle klær og alt utstyr skal renses grundig for jord, frø og levende organismer, og at en oppsynsperson kan nekte deg å reise hvis det ikke er gjort. Borrelås, lommer og støvelsåler er de verste.
 
@@ -278,7 +283,7 @@ Spredningen i målingene dine sier noe om hvor sikker du kan være. Den enkle m�
 
 Rundt 1986 begynte store måker å hekke på lavaen sør på Surtsey. Se hva som skjedde med plantene:`,
     { f: artsgraf(), t: "Hvor mange arter av karplanter som er funnet på Surtsey til sammen. Tallene er lest av figurer i Magnússon m.fl. (2014) og oppdatert med senere telling." },
-    `Fra 1978 til 1986 kom det ikke en eneste ny art. Så kom måkene, og kurven skjøt i været. Det er en **sammenheng**, eller en *korrelasjon* på forskerspråk. Er det også en **årsak**?
+    `Fra 1978 til 1986 ble det ikke funnet en eneste ny art. Så kom måkene, og kurven skjøt i været. Det er en **sammenheng**, eller en *korrelasjon* på forskerspråk. Er det også en **årsak**?
 
 Når to ting følger hverandre, finnes det fire muligheter: A gir B, B gir A, noe tredje gir begge, eller det er tilfeldig. Prøv dem her.
 
@@ -307,7 +312,7 @@ Tenk deg at noen bare teller planter inne i måkekolonien og skriver: «Surtsey 
     { grad: 5, sp: "Lag to diagrammer av de samme tallene: ett som får utslippet i en kommune til å se ut til å stupe, og ett som er ærlig. Tallene er 82, 81, 81 og 80 tusen tonn fra 2021 til 2024. Skriv to setninger om hva du gjorde.", svar: "Det første diagrammet kan ha en akse fra 79 til 82,5 tusen tonn. Da ser nedgangen dramatisk ut. Det andre har en akse fra 0, og da ser du at nedgangen er liten: 2 av 82, altså omtrent 2,4 %.\nGode setninger sier at begge diagrammene viser riktige tall, men at den avkortede aksen får en liten forskjell til å se stor ut." }
   ] },
 
-  { navn: "Når modellen bommer", ferd: ["nf10-modellbruk"], antall: [1, 1, 2, 1, 1], inn: [
+  { navn: "Når modellen bommer", ferd: ["nf10-modellbruk"], antall: [1, 0, 2, 1, 1], inn: [
     `I 1975 kunne du ha tatt fram en linjal og regnet ut når Surtsey ville være borte. Øya hadde vært 2,7 km² i 1967 og var nå 2,0. Den mistet nesten 9 hektar i året. Fortsatte det slik, ville den siste biten forsvinne i 1998.
 
 I 1998 var Surtsey 1,47 km² stor.`,
@@ -340,7 +345,7 @@ Modellen viser hva som *følger* av et valg. Hvilket valg som er riktig, kan den
 
 ### Hvor mange arter er det plass til?
 
-Samme år som utbruddet på Surtsey sluttet, i 1967, kom to amerikanske biologer med en enkel modell for livet på øyer. Når det er få arter på en øy, er nesten alle som kommer, nye. Når det er mange arter, er det flere som kan dø ut. Et sted møtes de to linjene.`,
+I 1963, samme år som Surtsey steg opp av havet, la to biologer i USA fram en enkel modell for livet på øyer. Når det er få arter på en øy, er nesten alle som kommer, nye. Når det er mange arter, er det flere som kan dø ut. Et sted møtes de to linjene.`,
     { f: likevekt(), t: "Øymodellen. Tallene på aksene er laget for boka, det er *formen* som teller. På en mindre øy ligger den røde linjen brattere." },
     `Modellen forutsier at en øy får et ganske stabilt *antall* arter, men at det stadig skiftes ut *hvilke*. Og en liten øy får færre arter enn en stor.
 
@@ -434,7 +439,7 @@ Merk også hva som *ikke* står der, for det teller minst like mye som resten. D
     "En modell er nyttig der den er prøvd. Lineær vekst legger til like mye, eksponentiell vekst ganger med samme tall, og ingen vekst går evig.",
     "Forskere kontrollerer hverandre med fagfellevurdering og ved å gjenta. Én studie er et spørsmål. Mange metoder med samme svar er kunnskap."
   ],
-  samf: flytkort([["spørsmål", "#dbe8f5"], ["måling", "#fdf0c8"], ["forklaring", "#e2ecd5"], ["kontroll", "#fbe3d6"]], { alt: "Fire kort med piler: spørsmål, måling, forklaring, kontroll", h: 62 })
+  samf: `<div style="display:grid;gap:1em;width:100%;max-height:none">${flytkort([["spørsmål", "#dbe8f5"], ["måling", "#fdf0c8"], ["forklaring", "#e2ecd5"], ["kontroll", "#fbe3d6"]], { alt: "Fire kort med piler: spørsmål, måling, forklaring, kontroll", h: 62 })}${trebilder()}</div>`
 }
 ]);
 }

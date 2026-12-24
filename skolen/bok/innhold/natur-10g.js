@@ -32,8 +32,8 @@ Fra København ble det sendt to unge leger. Den ene var Peter Ludvig Panum, 25 �
 
 Bygdene lå så langt fra hverandre at han kunne følge smitten som et spor i snø. Ble én syk, var det stille i omtrent fjorten dager. Så kom resten. Tegningen øverst viser mønsteret. Slik fant han ut hvor lang tid det tar fra smitte til utslett. Og han fant noe til, som du får senere i kapitlet. Det er grunnen til at øyer igjen er midtpunktet: På en øy ser du hvem som kommer i land.`
   ], del: [
-  { navn: "To systemer og en inntrenger", ferd: ["nf10-signaler"], antall: [1, 1, 1, 1, 1], inn: [
-    `Turen til Surtsey går med båt eller helikopter. Har du vært sjøsyk, vet du hvor lite som skal til for at kroppens signaler går i vranglås: Øynene sier at rommet står stille, og balanseorganet sier at det gynger. En vanlig medisin mot det er et plaster bak øret. Hvordan kan et plaster på *huden* stoppe kvalme i *magen*?
+  { navn: "To systemer og en inntrenger", ferd: ["nf10-signaler"], antall: [1, 1, 1, 1, 0], inn: [
+    `Turen til Surtsey går med båt eller helikopter. Har du vært sjøsyk, vet du hvor lite som skal til for at kroppens signaler går i vranglås: Øynene sier at rommet står stille, og balanseorganet sier at det gynger. En av medisinene mot det er et plaster bak øret. Hvordan kan et plaster på *huden* stoppe kvalme i *magen*?
 
 Du kjenner de to signalsystemene fra niende. Her er de side om side.`,
     { tab: [["", "Nerver", "Hormoner"], ["Signal", "elektrisk og kjemisk", "kjemisk"], ["Vei", "langs nerveceller", "med blodet"], ["Tid", "brøkdeler av et sekund", "sekunder til timer"], ["Varer", "kort", "lenge"], ["Treffer", "ett bestemt sted", "alle celler med rett mottaker"]] },
@@ -73,7 +73,7 @@ Hjernen måler hele tiden hvor mye hormon som finnes i blodet, og retter opp. De
     { grad: 4, sp: "En på laget sier: «Jeg tar bare testosteron i åtte uker. Det er naturlig, kroppen lager det jo selv.» Hva er riktig, hva er galt, og hva ville du sagt som venn?", svar: "Riktig: Testosteron er et hormon kroppen lager.\nGalt: Dosene er mange ganger høyere enn de naturlige. Hjernen svarer med å stoppe produksjonen, så etterpå mangler det. Det kan også gi hissighet, kviser, skader på hjerte og lever og nedstemthet. Det som selges, er ofte ikke det som står på pakken. «Naturlig» sier ikke noe om hva som er trygt.\nSom venn: spørre hvorfor uten å bli sint, si at du er bekymret, og nevne at RUSinfo svarer på spørsmål om doping uten å spørre om navn, og at helsesykepleier har taushetsplikt." },
     { grad: 5, sp: "Bruk figuren over bly. Noen sier: «Fallet kan like gjerne komme av at barna spiste sunnere.» Hvilke opplysninger ville du hentet inn for å avgjøre det?", svar: "Tidspunktet: Falt blyet i takt med salget av blybensin, år for år?\nSted: Falt det mest der det var mest trafikk? Var det lavere fra før på landet?\nAndre land: Falt det på et annet tidspunkt i land som forbød blybensin senere? Hvis ja, taler det sterkt for bensinen.\nMekanisme: Er blyet i blodet av samme slags (samme isotoper) som det i bensinen?\nKosthold: Endret det seg i det hele tatt på den tiden, og nok til å forklare et fall på 95 prosent?\nNår flere uavhengige opplysninger peker samme vei, er en felles årsak usannsynlig. Bly i maling og hermetikk ble også redusert, så noe av fallet kommer derfra." }
   ] },
-  { navn: "Tre ganger hva?", ferd: ["nf10-helsevalg"], antall: [1, 1, 1, 1, 1], inn: [
+  { navn: "Tre ganger hva?", ferd: ["nf10-helsevalg"], antall: [1, 1, 1, 0, 0], inn: [
     `I niende lærte du hvordan prevensjonsmidlene virker, hva samtykke er, og hvor du kan spørre. Dette delkapitlet handler om det som møter deg etterpå: tall, påstander og meninger om kropp og sex, de fleste av dem på en telefon klokka elleve om kvelden.
 
 ### Sorter først
@@ -125,7 +125,7 @@ Omtrent én av seks opplever en eller annen gang at det tar lang tid å få barn
     { grad: 5, sp: "Drøft: Bør alle gravide få tilbud om tidlig ultralyd, slik det er nå? Bruk fakta, lov og verdi hver for seg, og avslutt med det beste argumentet mot ditt eget syn.", svar: "Fakta: Den gir sikrere termin, oppdager tvillinger og kan finne alvorlig sykdom tidlig, slik at behandling kan planlegges. Den finner ikke alt, og noen ganger gir den usikre svar.\nLov: Den er et tilbud, ikke et krav. Den gravide bestemmer selv.\nVerdi: Noen setter retten til kunnskap høyest. Andre er redde for at et tilbud til alle blir oppfattet som et råd, og at mennesker med for eksempel Downs syndrom får høre at de er uønsket.\nEksempel på standpunkt: Behold tilbudet, men gi god og nøytral informasjon, også fra familier som lever med diagnosen.\nBeste motargument: Selv nøytral informasjon virker sammen med resten av samfunnet. Er det dårlig støtte til familier med syke barn, er ikke valget fritt." }
   ] }
 ,
-  { navn: "Et forsvar som husker", ferd: ["nf10-immunforsvar"], antall: [1, 1, 2, 1, 1], inn: [
+  { navn: "Et forsvar som husker", ferd: ["nf10-immunforsvar"], antall: [0, 0, 2, 1, 1], inn: [
     `Panum la merke til én ting til. På Færøyene bodde det 98 gamle mennesker som hadde hatt meslinger forrige gang sykdommen var der, i 1781. Ingen av dem ble syke. Ikke én. De som var like gamle, men hadde sluppet unna den gangen, ble syke som alle andre.
 
 Kroppene deres hadde husket noe i 65 år. Hvordan husker en kropp?
@@ -210,15 +210,15 @@ Hvor mange én syk person smitter når ingen er immune, kalles **R**. For influe
 
 **Meslinger** tok 770 000 liv i 2000 og 72 000 i 2025 (WHO). De fleste var barn under fem år, på steder der vaksinen ikke nådde fram. I Norge ble det meldt 18 tilfeller i 2019, 10 i 2024 og 4 i 2025.
 
-I Norge tilbys barn vaksine mot 12 sykdommer, gratis og frivillig. I 2025 hadde 96 prosent av toåringene fått meslingvaksinen (FHI). At det er frivillig og nesten alle likevel sier ja, er i seg selv en opplysning om tillit.`,
-    { tab: [["Av en million barn", "Med meslinger", "Med vaksinen"], ["feberkramper", "mange", "omtrent 500"], ["alvorlig hjerne\u00adbetennelse", "omtrent 1000", "så sjelden at det er vanskelig å måle"], ["dør (rikt land)", "1000 til 3000", "ingen kjent økning"]], t: "Omtrentlige tall. Feberkramper er skremmende, men gir ikke varig skade." },
+I Norge ble barn tilbudt vaksine mot 12 sykdommer i 2025, gratis og frivillig. Samme år hadde 96 prosent av toåringene fått meslingvaksinen (FHI). At det er frivillig og nesten alle likevel sier ja, er i seg selv en opplysning om tillit.`,
+    { tab: [["Av en million barn", "Med meslinger", "Med vaksinen"], ["feberkramper", "mange", "noen hundre"], ["alvorlig hjerne\u00adbetennelse", "omtrent 1000", "så sjelden at det er vanskelig å måle"], ["dør (rikt land)", "1000 til 3000", "ingen kjent økning"]], t: "Omtrentlige tall. Feberkramper er skremmende, men gir ikke varig skade." },
     `### Bivirkninger og en løgn
 
 Vaksiner har bivirkninger. Sår arm, litt feber og en slapp dag er vanlig. Alvorlige allergiske reaksjoner er svært sjeldne, og kommer nesten alltid med en gang. Derfor sitter du og venter i tjue minutter, og derfor har helsesykepleieren adrenalin i skapet. Alle kan melde en mistanke, og meldingene blir undersøkt.
 
 I 1998 sto det i et kjent tidsskrift at meslingvaksinen kunne gi autisme. Undersøkelsen gjaldt 12 barn. Senere viste det seg at opplysningene om barna var forandret, og at legen hadde fått betalt av advokater som ville saksøke vaksineprodusenter. Artikkelen ble trukket tilbake i 2010, og legen mistet retten til å arbeide som lege. I Danmark er 657 461 barn fulgt i mange år. De vaksinerte hadde ikke mer autisme enn de andre.
 
-Hvorfor lever påstanden videre? Autisme oppdages ofte ved ett til to års alder, og det er da vaksinen gis. To ting som skjer samtidig, ser ut som årsak og virkning. En forelder som har opplevd det, lyver ikke. Men tidspunktet alene kan ikke avgjøre det. Bare en sammenligning med dem som *ikke* fikk vaksinen, kan det.`,
+Hvorfor lever påstanden videre? Tegn på autisme blir ofte lagt merke til ved ett til to års alder, og det er da vaksinen gis. To ting som skjer samtidig, ser ut som årsak og virkning. En forelder som har opplevd det, lyver ikke. Men tidspunktet alene kan ikke avgjøre det. Bare en sammenligning med dem som *ikke* fikk vaksinen, kan det.`,
     { feil: "«Nesten alle som ble syke i utbruddet, var vaksinert, så vaksinen virker ikke.»", rett: "Hvis nesten alle er vaksinert, vil mange av de syke være det også. Du må sammenligne *andelen* som ble syke i hver gruppe." },
     { eks: "I en skole med 500 elever er 475 vaksinert mot meslinger. Etter et utbrudd er 24 vaksinerte og 23 uvaksinerte syke. Virker vaksinen?", los: ["Det er omtrent like mange syke i de to gruppene. Det ser dårlig ut.", "**Vaksinerte:** $\\frac{24}{475}\\approx0,05=5$ prosent ble syke.", "**Uvaksinerte:** $\\frac{23}{25}=0,92=92$ prosent ble syke.", "**Konklusjon:** Risikoen er omtrent 18 ganger så stor uten vaksine.", "**Vaksinens effekt:** $1-\\frac{5}{92}\\approx0,95$. Den hindret 95 prosent av tilfellene. (Tallene er laget for boka, men effekten er omtrent det én dose gir.)"] },
     `Er du redd for sprøyter, er du ikke alene. Si fra på forhånd. Det finnes triks: ligge i stedet for å sitte, spenne musklene i beina hvis du pleier å besvime, se bort, ha med noen.`
@@ -230,7 +230,7 @@ Hvorfor lever påstanden videre? Autisme oppdages ofte ved ett til to års alder
     { grad: 5, sp: "Bør meslingvaksinen være påbudt for å få gå i barnehage, slik den er i noen land? Drøft. Skill mellom fakta og verdier, og bruk at 96 prosent i Norge tar den frivillig.", svar: "Fakta: 95 prosent er omtrent grensen. Norge ligger litt over i snitt, men noen steder kan ligge under. Land som har innført krav, har ofte fått høyere dekning. Barn under ett år i barnehagen kan ikke være vaksinert og er mest utsatt.\nVerdier for: Barn har rett til beskyttelse, og friheten til én stopper der den skader en annen.\nVerdier mot: Retten til å bestemme over egen kropp og egne barn. Tillit er grunnen til at så mange sier ja, og tvang kan svekke den. Barnet blir straffet for foreldrenes valg.\nMulig standpunkt: Ikke påbud så lenge dekningen er over 95 prosent, men aktiv kontakt med dem som har utsatt. Et beste motargument er at det er for sent å innføre når et utbrudd alt er i gang." }
   ] },
   { navn: "Test deg selv", km: "KM13872 KM13873 KM13874", inn: [
-    `På Surtsey er det ingen lege. Værer det til, kommer verken båt eller helikopter. En forstuet ankel er en slitsom kveld, men blodforgiftning er noe helt annet. Derfor handler et punkt i enhver god søknad om kropp.
+    `På Surtsey er det ingen lege. Slår været om, kommer verken båt eller helikopter. En forstuet ankel er en slitsom kveld, men blodforgiftning er noe helt annet. Derfor handler et punkt i enhver god søknad om kropp.
 
 Se for deg turen, og hva hver del av dette kapitlet har å si om den.`,
     { f: flytkort([["sår på\nskarp lava", "#f3d3c8"], ["jord i\nsåret", "#e8d9c0"], ["stivkrampe-\nbakterie?", "#e3eed3"], ["hukommelse\nfra vaksine", "#dbe8f5"]], { alt: "Fire kort med piler: sår på skarp lava, jord i såret, stivkrampebakterie, hukommelse fra vaksine", h: 78, s: 17.5 }), t: "Stivkrampe smitter ikke mellom mennesker. Her finnes det ingen flokkimmunitet." },

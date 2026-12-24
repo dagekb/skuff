@@ -197,7 +197,7 @@ BOKER["matte-10"].mer = [...(BOKER["matte-10"].mer || []), () => [
     ] },
 /* ---------------------------------------------------------------- 9F */
   { navn: "Test deg selv", inn: [
-      D`Den siste lørdagen i mai var hyllene ute, og gulvet kom til syne for første gang på mange år. Det var malt striper der det en gang hadde stått biler. «Gå et skritt tilbake, så ser du at det er en trekant», sa Khalid. Han hadde rett. Stripene møttes to og to, og hjørnene var fortsatt skarpe. Tomt var rommet mye større enn noen av dem husket fra september.
+      D`Den siste lørdagen i mai var hyllene ute, og gulvet kom til syne for første gang på mange år. Det var malt striper der det en gang hadde stått biler. «Gå et skritt tilbake, så ser du at det er en trekant», sa Khalid. Han hadde rett. Stripene møttes to og to, og alle de tre hjørnene var fortsatt skarpe. Tomt var rommet mye større enn noen av dem husket fra september.
 
       Å se figuren er ofte det vanskeligste i en geometrioppgave. Regningen tar et halvt minutt. Bruk derfor tid på en god hjelpetegning, og skriv på alt du vet. Still så spørsmålet: *Hvor er den rette vinkelen?* Finner du ingen, kan du kanskje lage en ved å tegne en høyde eller gå bortover og oppover langs rutene.
 
@@ -234,6 +234,6 @@ BOKER["matte-10"].mer = [...(BOKER["matte-10"].mer || []), () => [
     D`Et geometrisk sted er alle punktene som oppfyller et krav. Flere krav møtes der stedene krysser hverandre.`,
     D`Gang langs grenen, og legg sammen grener. Minst én er $1-P(\text{ingen})$.`,
     D`Vet du noe fra før, blir nevneren mindre. Velg riktig rad i krysstabellen.`],
-  samf: svg(560, 170, [["kateter", "a² + b² = c²", P("M20 100h80v-60z", "bla", { o: .3 })], ["kasse", "l² + b² + h² = d²", P("M14 100v-40h66v40zM14 60l24-18h66l-24 18M80 100l24-18v-40", "gul", { o: .3 }) + L(14, 100, 104, 42, { f: "rod", b: 3 })], ["midtnormal", "PA = PB", L(12, 74, 108, 74) + L(60, 22, 60, 108, { f: "bla", b: 3 }) + L(12, 74, 60, 34, { f: "oransje", stiplet: true }) + L(108, 74, 60, 34, { f: "oransje", stiplet: true })], ["valgtre", "gang, legg sammen", L(14, 70, 58, 44) + L(14, 70, 58, 96) + L(58, 44, 104, 30) + L(58, 44, 104, 56) + L(58, 96, 104, 84) + L(58, 96, 104, 110)]].map(([a, b, f], i) => `<g transform="translate(${10 + i * 138} 0)">${f}${tx(60, 136, a, { s: 16 })}${tx(60, 157, b, { s: 13.5, v: 500 })}</g>`).join(""), "Fire bilder: rettvinklet trekant, kasse med diagonal, midtnormal og valgtre", 600) }
+  samf: `<div style="display:flex;flex-wrap:wrap;gap:.4em .5em;justify-content:center;width:100%">${[["kateter", "a² + b² = c²", P("M20 92h80v-60z", "bla", { o: .3 })], ["kasse", "l² + b² + h² = d²", P("M14 92v-40h66v40zM14 52l24-18h66l-24 18M80 92l24-18v-40", "gul", { o: .3 }) + L(14, 92, 104, 34, { f: "rod", b: 3 })], ["midtnormal", "PA = PB", L(12, 66, 108, 66) + L(60, 14, 60, 100, { f: "bla", b: 3 }) + L(12, 66, 60, 26, { f: "oransje", stiplet: true }) + L(108, 66, 60, 26, { f: "oransje", stiplet: true })], ["valgtre", "gang, legg sammen", L(14, 62, 58, 36) + L(14, 62, 58, 88) + L(58, 36, 104, 22) + L(58, 36, 104, 48) + L(58, 88, 104, 76) + L(58, 88, 104, 102)]].map(([a, b, f]) => `<div style="width:9.8em;max-width:46%">${svg(150, 152, `<g transform="translate(15 0)">${f}</g>` + tx(75, 124, a, { s: 16 }) + tx(75, 145, b, { s: 15, v: 500 }), a + ": " + b, 190)}</div>`).join("")}</div>` }
 ]];
 }

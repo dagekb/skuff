@@ -26,6 +26,8 @@ del10.push(() => [
     ], oppg: [
       O(1, D`**Rekkefølgen.** Regn ut: a) $3-2\cdot (4-9)$ b) $\frac{2}{3}+\frac{1}{4}$ c) $3^{-1}\cdot 3^3$`, D`a) 13 b) $\frac{11}{12}$ c) 9`),
       O(1, D`**Prosenten.** a) Finn 35 % av 260. b) En jakke til 480 kr settes ned med 15 %. Hva koster den nå?`, D`a) 91 b) 408 kr`),
+      O(1, D`**Diagrammet.** 150 elever har svart på hvordan de kommer til skolen. Er påstandene sanne eller usanne? a) 40 % går. b) Tre ganger så mange tar buss som blir kjørt. c) En tredel sykler. d) Mer enn halvparten går eller sykler.`, D`a) sann b) sann c) usann (en femdel) d) sann`, { f: stolper([["går", 60, "gronn", "60"], ["sykler", 30, "gul", "30"], ["buss", 45, "bla", "45"], ["kjøres", 15, "oransje", "15"]], { b: 250, h: 170, topp: 65 }) }),
+      O(2, D`**Akvariet.** Et akvarium er 50 cm langt, 30 cm bredt og 40 cm høyt. a) Hvor mange liter rommer det? b) Vannet står 5 cm fra kanten. Hvor mange liter er det i akvariet? c) En stein blir lagt på bunnen, og vannet stiger 2 cm. Hvor stort volum har steinen?`, D`a) 60 liter b) 52,5 liter c) 3000 cm³ (3 dm³)`),
       O(2, D`**Likningene.** Løs: a) $4x-7=2x+5$ b) $\frac{x}{3}+1=\frac{x}{2}$ c) $x^2-6x+5=0$`, D`a) 6 b) 6 c) 1 og 5`),
       O(2, D`**Uttrykket.** Skriv $(x+3)^2-(x+3)(x-3)$ så enkelt du kan, og faktoriser svaret.`, D`$6x+18=6(x+3)$`),
       O(2, D`**Linja.** a) Finn funksjonsuttrykket til grafen. b) Hva er endringen per enhet, og hva betyr den? c) Hva er nullpunktet?`, D`a) $y=-2x+6$ b) $-2$: $y$ minker med 2 når $x$ øker med 1 c) 3`, { f: graf({ x: [-1, 5], y: [-3, 7], b: 230, h: 270, steg: 1, f: [{ f: x => -2 * x + 6 }], maks: 260 }) }),
@@ -41,7 +43,9 @@ del10.push(() => [
     ] },
 /* ---------------------------------------------------------------- 10F */
   { navn: "Øvingssett, del 2", inn: [
-      D`I del 2 kan du bruke hjelpemidler, for eksempel graftegner, regneark og kalkulator. Oppgavene er lengre, og de har flere spørsmål som henger sammen. Mange tror at verktøyet gjør jobben. Det gjør *regningen*. Du må fortsatt velge funksjon, velge område, tolke det du ser, og skrive det ned.
+      D`I del 2 kan du bruke hjelpemidler, for eksempel graftegner, regneark og kalkulator. Oppgavene er lengre, og de har flere spørsmål som henger sammen. Her er det flere spørsmål enn på en vanlig eksamen, så du har noe å velge i. Vil du øve med klokka, tar du fem av de åtte oppgavene på tre timer.
+
+      Mange tror at verktøyet gjør jobben. Det gjør *regningen*. Du må fortsatt velge funksjon, velge område, tolke det du ser, og skrive det ned.
 
       ### Slik viser du arbeid du har gjort digitalt
       En sensor ser ikke skjermen din mens du arbeider. Det som skal vurderes, må derfor stå i svaret:
@@ -68,6 +72,13 @@ del10.push(() => [
       O(2, D`**Lånet.** Du låner 60 000 kr til 6 % rente og skal betale ned på 5 år med én innbetaling i året.
 
         a) Sett opp en tabell for et serielån. b) Hva blir rentene til sammen? c) Som annuitetslån er terminbeløpet 14 244 kr. Hvor mye dyrere er det? d) Hvor stort er avdraget det første året i annuitetslånet? e) Gi én grunn til å velge hver av dem.`, D`a) Avdrag 12 000. Renter 3600, 2880, 2160, 1440 og 720 b) 10 800 kr c) $71\,220-70\,800=420$ kr d) $14\,244-3600=10\,644$ kr e) Serielånet er billigst. Annuitetslånet har lavere innbetaling de første årene.`, { bred: 1 }),
+      O(3, D`**Søvnen.** Ni elever i 10A og ni i 10B har skrevet opp hvor mange timer de sov natt til mandag.
+
+        10A: 6, 7, 7, 8, 8, 8, 9, 9, 10
+
+        10B: 5, 5, 7, 8, 8, 8, 9, 11, 11
+
+        a) Finn gjennomsnittet og medianen i hver klasse. b) Finn variasjonsbredden. c) Lag et diagram som viser forskjellen på klassene. d) En tiende elev i 10A har sovet 4 timer. Hva skjer med gjennomsnittet og medianen? e) En elev skriver: «Klassene sover like mye.» Hva er riktig i påstanden, og hva mangler?`, D`a) 8 og 8 timer i begge klassene b) 4 og 6 timer c) for eksempel to stolpediagrammer med samme akser d) Gjennomsnittet synker til 7,6. Medianen er fortsatt 8. e) Sentralmålene er like, men spredningen er større i 10B.`, { bred: 1 }),
       O(3, D`**Vannstrålen.** En stråle fra en hageslange følger $h(x)=-0,25x^2+1,5x+1$, der $x$ er meter bortover og $h(x)$ er høyden i meter.
 
         a) Hvor høyt holdes slangen? b) Finn det høyeste punktet. c) Hvor langt når strålen? d) Et gjerde på 2 m står 5 m unna. Går strålen over? e) Finn endringen per enhet fra $x=0$ til $x=3$, og forklar hva den sier. f) Hvor gjelder modellen?`, D`a) 1 m b) (3, 3,25) c) ca. 6,6 m d) Ja, $h(5)=2,25$ m, altså 25 cm over e) 0,75: I snitt stiger strålen 0,75 m per meter. f) Fra 0 til ca. 6,6 m, når det ikke blåser`, { bred: 1 }),

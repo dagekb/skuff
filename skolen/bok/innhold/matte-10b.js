@@ -178,6 +178,6 @@ BOKER["matte-10"].mer = [...(BOKER["matte-10"].mer || []), () => [
     D`Innsetting: Bytt ut den ene ukjente med et uttrykk. Husk parentes.`,
     D`Addisjon: Gang likningene slik at en av de ukjente forsvinner når du legger dem sammen.`,
     D`Skriv hva $x$ og $y$ står for, lag én likning av hver opplysning, og spør til slutt om svaret er mulig.`],
-  samf: graf({ x: [0, 10], y: [0, 10], b: 360, h: 300, steg: 1, vis: 2, f: [{ f: x => 9 - x, navn: "x + y = 9", navnX: 7, ved: 1 }, { f: x => (6600 - 400 * x) / 900, navn: "400x + 900y = 6600", navnX: 6.9, ved: -1, dy: 26, dx: -34 }], punkt: [{ x: 3, y: 6, farge: "rod" }], maks: 400 }, M => tx(M.X(3) + 8, M.Y(6) - 10, "(3, 6) passer i begge", { f: "rod", a: "start" })) }
+  samf: graf({ x: [0, 10], y: [0, 10], b: 400, h: 220, steg: 1, vis: 2, f: [{ f: x => 9 - x, navn: "x + y = 9", navnX: 1.6, ved: 1 }, { f: x => (6600 - 400 * x) / 900, navn: "400x + 900y = 6600", navnX: 7.4, ved: 1 }], punkt: [{ x: 3, y: 6, farge: "rod" }], maks: 400 }, M => tx(M.X(3) + 8, M.Y(6) - 10, "(3, 6) passer i begge", { f: "rod", a: "start" })) }
 ]];
 }

@@ -36,7 +36,7 @@ Forskerne tok ut steinprøver, knuste dem under sterile forhold og lette etter a
 Dette kapitlet handler om hva de fant ut, og om verktøyet de brukte: DNA. Det leser vi, vi endrer det, og vi mister det for godt når en art dør ut. Til slutt må noen bestemme hva vi har lov til.`
   ],
   del: [
-  { navn: "Tre slags liv", ferd: ["nf10-celletyper"], antall: [1, 1, 2, 1, 1], inn: [
+  { navn: "Tre slags liv", ferd: ["nf10-celletyper"], antall: [1, 1, 2, 0, 0], inn: [
     `I åttende lærte du om bakterieceller, dyreceller, planteceller og soppceller. Det er riktig, men det skjuler hvor skjevt livet er fordelt. En ku og en gulrot er nær slekt sammenlignet med to bakterier.
 
 **Prokaryote** celler har ingen kjerne. **Eukaryote** celler har kjerne og er delt i rom med hver sin oppgave. Lenge trodde alle at det var det hele. Så begynte amerikaneren Carl Woese å sammenligne arvestoff i stedet for utseende. I 1977 viste han at noe som så ut som bakterier i mikroskopet, var like forskjellig fra dem som vi er. Mange mente at han tok feil. Det gikk nesten tjue år før det var vanlig å regne arkene som en egen gren.`,
@@ -79,7 +79,7 @@ Et virus er arvestoff i en kappe av proteiner. Det har ingen membran som holder 
     { grad: 5, sp: "«Mennesket er mer utviklet enn en bakterie.» Drøft setningen med det du vet om livets tre.", svar: "Bakteriene som lever i dag, har en like lang historie som vi har: omtrent fire milliarder år siden felles opphav. De har hatt langt flere generasjoner. De er ikke forfedrene våre, men slektninger.\nVi er mer *sammensatt*: flere slags celler, større arvestoff, organer. Men evolusjonen har ingen retning mot det sammensatte. Bakterier lever på steder der vi ville dødd på et sekund.\nSetningen blander «sammensatt» med «bedre» eller «kommet lenger». Et mer presist utsagn er at vi er spesialisert på andre ting." }
   ] },
 
-  { navn: "Fra bokstaver til kropp", ferd: ["nf10-gener"], antall: [1, 1, 2, 1, 1], inn: [
+  { navn: "Fra bokstaver til kropp", ferd: ["nf10-gener"], antall: [1, 1, 2, 0, 1], inn: [
     `DNA er en lang tråd med fire slags bokstaver, baser: A, T, G og C. A står alltid overfor T, og G overfor C. Derfor kan hver av de to trådene brukes som mal for den andre når cellen skal dele seg. Det har du lært. Nå kommer det som mangler: Hvordan blir bokstaver til en kropp?
 
 ### Oversettelsen
@@ -126,7 +126,7 @@ De fleste egenskaper er ikke slik. Høyde påvirkes av tusenvis av gener og av m
     { grad: 5, sp: "I Norge er det forbudt å bruke gentester på folk for å velge hvem som får forsikring eller jobb. Et selskap sier: «Vi vil bare ha riktig pris på risikoen.» Forklar først hva en slik test kan og ikke kan si, og drøft så forbudet.", svar: "Hva den kan si: For noen få sykdommer med ett gen sier testen mye. For de vanlige sykdommene er det tusenvis av gener og mye miljø, så testen gir bare litt høyere eller lavere sannsynlighet.\nFor forbudet: Ingen har valgt genene sine. Folk kan la være å teste seg av frykt, også når testen kunne hjulpet dem. Testen sier også noe om søsken og barn, som ikke er spurt.\nMot: Den som vet at hen har høy risiko, kan kjøpe stor forsikring, og da betaler alle de andre mer. Forsikring bruker alt alder og sykdom.\nEt godt svar holder de to delene fra hverandre: Hvor god testen er, er fakta. Hva som er rettferdig, er verdier." }
   ] }
 ,
-  { navn: "Lese, klippe, lime", ferd: ["nf10-genteknologi"], antall: [1, 1, 1, 1, 1], inn: [
+  { navn: "Lese, klippe, lime", ferd: ["nf10-genteknologi"], antall: [1, 1, 1, 0, 1], inn: [
     `Å lese DNA er én ting. Å skrive i det er noe annet. Det begynte med en gris.
 
 Fram til 1980-tallet kom insulinet til folk med diabetes fra bukspyttkjertelen til griser og kuer. Det virket, men det var ikke helt likt menneskets, og det trengtes mange dyr for hver pasient. I dag lages det i tanker, av bakterier og gjær.
@@ -134,14 +134,14 @@ Fram til 1980-tallet kom insulinet til folk med diabetes fra bukspyttkjertelen t
 ### Genspleising
 
 En bakterie har små ekstra ringer med DNA, **plasmider**. De kan tas ut og settes inn igjen. Med et **enzym** som klipper DNA på bestemte steder, kan forskerne åpne ringen og lime inn genet for menneskets insulin. Bakterien leser oppskriften som om den var dens egen. Den kan ikke se forskjell, for ordboka er den samme.`,
-    { f: F.bilde("plasmid", { navn: true, anim: false }), t: "Genspleising: et gen flyttes fra én art til en annen." },
+    { f: F.bilde("plasmid", { navn: true, anim: false, maks: 325 }), t: "Genspleising: et gen flyttes fra én art til en annen." },
     `### Saksa som bakteriene fant opp
 
 Bakterier får også virus. Noen av dem har et forsvar: De lagrer små biter av virusets DNA som et slags etterlysningsbilde. Kommer viruset igjen, bruker bakterien bildet til å finne det og klippe det i stykker. Systemet heter **CRISPR**.
 
 I 2012 viste Emmanuelle Charpentier, Jennifer Doudna og kollegene deres at saksa kan få *hvilket som helst* bilde. Gir du den et stykke RNA med 20 bokstaver, leter den opp akkurat det stedet i arvestoffet og kutter. Åtte år senere fikk de to Nobelprisen i kjemi.`,
     { f: F.bilde("crispr", { navn: true, anim: false }), t: "RNA-et er adressen. Proteinet Cas9 er saksa, og PAM er tre bokstaver den må finne ved siden av for å få klippe. Etter kuttet kan genet bli slått av, eller en ny bit kan settes inn." },
-    `Legg merke til hva som ikke skjedde. Ingen lette etter et verktøy til å endre gener. Folk studerte hvordan bakterier i yoghurt og i saltvann beskytter seg. Grunnforskning gir ofte svar på spørsmål ingen hadde stilt.
+    `Legg merke til hva som ikke skjedde. Ingen lette etter et verktøy til å endre gener. Folk studerte hvordan mikrober i yoghurt og i saltsjøer beskytter seg. Grunnforskning gir ofte svar på spørsmål ingen hadde stilt.
 
 ### Hvor langt er vi kommet?
 
@@ -164,7 +164,7 @@ Mennesker har endret arvestoffet til planter og dyr i ti tusen år ved å velge 
     { grad: 5, sp: "Foreldre som bærer en alvorlig arvelig sykdom, kan i dag i noen tilfeller få undersøkt befruktede egg og sette inn et som ikke har sykdommen. Noen sier at det ikke er noen forskjell på det og å rette genet i egget. Andre sier at forskjellen er avgjørende. Skriv det sterkeste argumentet for hver side.", svar: "Ingen viktig forskjell: Målet er det samme, et barn uten sykdommen. Resultatet kan være akkurat likt, bokstav for bokstav. Å rette kan til og med være bedre, for da trenger man ikke velge bort noen egg.\nAvgjørende forskjell: Å velge er å bruke det som finnes. Å rette er å skrive noe nytt i arvestoffet til alle etterkommere, med risiko for feil ingen oppdager på lenge. Har vi først lov til å rette sykdom, blir det vanskelig å si hvor grensen mot ønskede egenskaper går.\nBegge er gode argumenter. Uenigheten handler om hvor mye risiko som er akseptabelt, og om grenser kan holdes." }
   ] },
 
-  { navn: "Hvordan arter blir til, og blir borte", ferd: ["nf10-mangfold"], antall: [1, 1, 2, 1, 1], inn: [
+  { navn: "Hvordan arter blir til, og blir borte", ferd: ["nf10-mangfold"], antall: [1, 1, 2, 1, 0], inn: [
     `En øy er naturens eget laboratorium. Det var på øyer både Darwin og Wallace fikk ideene sine, og det var finker på en øy forskere målte nebbene på i førti år og så utvalget skje. Du kjenner den historien fra niende. Nå spør vi: Hvordan blir én art til to?`,
     { f: F.bilde("artsdanning", { navn: true, anim: false }), t: "Én bestand blir delt. Hver del får sine egne mutasjoner, og ulike forhold gir ulikt utvalg." },
     { regel: "1. **Skille:** Bestanden blir delt, for eksempel av hav, fjell eller en isbre.\n2. **Variasjon:** Hver del får sine egne mutasjoner.\n3. **Utvalg:** Ulike forhold gjør at ulike varianter lykkes. I små grupper spiller også flaks en rolle.\n4. **Tid:** Etter mange generasjoner er forskjellene så store at de ikke får fruktbart avkom hvis de møtes igjen. Da er det to arter.", navn: "Artsdanning i fire steg" },
@@ -191,7 +191,7 @@ Hvordan vet vi hvem som er i slekt? Vi sammenligner. Hval har luftrør, melk og 
 **Genetisk mangfold** er forskjellene *innen* en art. **Artsmangfold** er hvor mange arter det er. **Økosystemmangfold** er hvor mange slags natur: myr, tareskog, fjellhei. Til sammen kalles de **biologisk mangfold**. Mister du det siste, mister du de to andre på kjøpet.
 
 I den norske rødlista fra 2021 ble 23 405 arter vurdert. 2752 av dem er truet. Den vanligste grunnen er **arealendringer**: Vi bygger, dyrker, drenerer og hogger. Det påvirker omtrent ni av ti truede arter. Etter det kommer forurensning, klimaendringer, for mye fangst og fremmede arter.`,
-    { eks: "Hvor stor del av artene er truet? Hvorfor er det svaret både for høyt og for lavt?", los: ["$\\frac{2752}{23\\,405}\\approx0,12=12$ %. Omtrent hver åttende.", "**For lavt:** Det finnes trolig over 40 000 arter i Norge. De fleste er små og dårlig undersøkt. Noen kan være borte før de er funnet.", "**For høyt:** Vi vurderer gjerne arter vi har mistanke om, og noen er sjeldne her bare fordi de er på kanten av leveområdet sitt.", "**Konklusjon:** Tallet gjelder de artene som er vurdert. Det skal alltid stå sammen med årstallet og med «av de vurderte»."] },
+    { eks: "Hvor stor del av artene er truet? Hvorfor er det svaret både for høyt og for lavt?", los: ["$\\frac{2752}{23\\,405}\\approx0,12=12$ %. Omtrent hver åttende.", "**For lavt:** I 2020 var det funnet nesten 47 000 arter i Norge, og forskerne regnet med at det finnes over 70 000. De fleste er små og dårlig undersøkt. Noen kan være borte før de er funnet.", "**For høyt:** Vi vurderer gjerne arter vi har mistanke om, og noen er sjeldne her bare fordi de er på kanten av leveområdet sitt.", "**Konklusjon:** Tallet gjelder de artene som er vurdert. Det skal alltid stå sammen med årstallet og med «av de vurderte»."] },
     `### Hva mangfoldet er godt for
 
 Insekter bestøver. Skog demper flom. Bakterier renser vannet. Mange medisiner har begynt som et stoff i en plante eller en sopp. Dette er *nytteverdi*. Mange mener at artene i tillegg har **egenverdi**: at en orkidé i en myr har rett til å være der, også hvis den ikke er nyttig for noen. Det første kan måles. Det andre er et standpunkt, og det er like mye verdt i en diskusjon så lenge du sier hva det er.`,
@@ -204,7 +204,7 @@ Insekter bestøver. Skog demper flom. Bakterier renser vannet. Mange medisiner h
     { grad: 5, sp: "Forskerne trodde strandarven på Surtsey hadde lite genetisk variasjon. Den hadde mye. Lag en liknende undersøkelse for en annen art på øya: Skriv en hypotese, si hva du ville sammenlignet med, og hvilke funn som ville fått deg til å forkaste den.", svar: "Eksempel: Måker flyr fram og tilbake, så hypotesen kan være at måkene på Surtsey *ikke* er genetisk forskjellige fra dem på Heimaey.\nSammenlign DNA fra fjær (som alt ligger på bakken, så ingen fugler blir forstyrret) fra Surtsey, Heimaey og et sted lenger unna.\nHypotesen forkastes hvis forskjellen mellom Surtsey og Heimaey er like stor som forskjellen til det fjerne stedet.\nFor en art som ikke flyr, som en edderkopp eller en snegl, er det rimelig å vente mindre variasjon enn hos strandarven, fordi den kommer sjeldnere." }
   ] }
 ,
-  { navn: "Når alle svar koster noe", ferd: ["nf10-dilemma"], antall: [1, 1, 1, 1, 1], inn: [
+  { navn: "Når alle svar koster noe", ferd: ["nf10-dilemma"], antall: [1, 1, 1, 0, 0], inn: [
     `Kommunen på Heimaey har flere ganger bedt om at turister skal få gå i land på Surtsey. Byen lever av fisk, og fisken kan svikte. Naboøya er verdensberømt. De eier den på en måte, for det var de som så den bli født. Men de får ikke vise den fram.
 
 Forskerne sier nei. Én tomat var nok til å forstyrre regnskapet.
@@ -253,7 +253,7 @@ Kabler og batterier trenger kobber og kobolt. Slike metaller finnes i mineraler 
     { grad: 5, sp: "«Hvis ikke Norge henter mineralene fra havbunnen, gjør noen andre det, og de tar mindre hensyn.» Undersøk argumentet. Hva må være sant for at det skal holde? Hvilke andre saker kan det brukes i, og hva sier det om hvor sterkt det er?", svar: "Det må være sant at andre faktisk vil hente *disse* eller tilsvarende mineraler, at de tar mindre hensyn, at Norge er bedre i praksis og ikke bare på papiret, og at vår utvinning fører til at de andre henter mindre. Hvis begge henter, blir det bare mer.\nArgumentet kan brukes om nesten alt: olje, våpen, hogst. Et argument som kan forsvare hva som helst, sier lite om den enkelte saken. Det betyr ikke at det alltid er feil, men det må støttes av fakta om akkurat dette markedet.\nEt motsatt argument er at den som går foran med å vente, gjør det lettere å få til en felles avtale." }
   ] },
 
-  { navn: "Kunnskap som bor i et sted", ferd: ["nf10-tradisjonell"], antall: [1, 1, 1, 1, 1], inn: [
+  { navn: "Kunnskap som bor i et sted", ferd: ["nf10-tradisjonell"], antall: [1, 1, 1, 1, 0], inn: [
     `Surtsey er vernet *mot* mennesker. Det er mulig fordi ingen har bodd der. Nesten all annen natur i Norden har vært brukt av folk i tusenvis av år, og folk har lagt merke til ting. I Sápmi, området samene har levd i fra gammelt av, heter slik overført kunnskap **árbediehtu**.
 
 Du har lest om den før: de åtte årstidene, snøordene, møtet mellom fiskere og havforskere. Nå er spørsmålet hva den kan brukes til når noen skal *bestemme*.
