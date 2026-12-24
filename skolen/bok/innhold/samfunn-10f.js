@@ -23,7 +23,7 @@ BOKER["samfunn-10"].mer = [...(BOKER["samfunn-10"].mer || []), () => [
   ],
   del: [
   /* ---------- 6A ---------- */
-  { navn: "Sytten svar fra tiende", ferd: ["sf10-statistikk"], km: "KM14698", antall: [1, 1, 1, 1, 1], inn: [
+  { navn: "Sytten svar fra tiende", ferd: ["sf10-statistikk"], km: "KM14698", antall: [1, 1, 1, 0, 0], inn: [
     { f: K.ting(21), t: "Ting 21: et utfylt spørreskjema.", side: true },
     `Tenk deg at klassen vil legge ved en undersøkelse: *Hvordan har vi det på skolen vår i 2026?* Skjemaet ble sendt til 140 elever. 61 svarte. I tiende svarte 17 av 58, for det var tentamen den uka.
 
@@ -56,7 +56,7 @@ BOKER["samfunn-10"].mer = [...(BOKER["samfunn-10"].mer || []), () => [
     { grad: 5, sp: "Bruk intervjuet ditt fra 1976. Velg ett utsagn, finn tall eller en annen kilde om det samme, og skriv 150 ord om hva som stemmer, hva som ikke stemmer, og hva utsagnet forteller uansett.", svar: "Et godt svar gjengir utsagnet ordrett, sier hvem som sa det og når, viser til en kilde med år, og skiller mellom faktafeil og følelse. Statistisk sentralbyrå har tall fra 1976 om blant annet folketall, priser og arbeid. Finner du ingen kilde, skal det stå." }
   ] },
   /* ---------- 6B ---------- */
-  { navn: "Stemmen på plata", ferd: ["sf10-kilder"], km: "KM14701 KM14700", antall: [1, 1, 1, 1, 1], inn: [
+  { navn: "Stemmen på plata", ferd: ["sf10-kilder"], km: "KM14701 KM14700", antall: [1, 1, 1, 1, 0], inn: [
     { f: K.ting(22), t: "Ting 22: en kopi av gullplata fra 1977.", side: true },
     `I 1977 sendte USA to romsonder ut av solsystemet. Om bord på hver av dem ligger en gullbelagt plate med lyder og bilder fra jorda, i tilfelle noen finner den. Det er verdens ensomste tidskapsel. Om rundt 40 000 år passerer den ene i nærheten av en annen stjerne.
 
@@ -90,7 +90,7 @@ BOKER["samfunn-10"].mer = [...(BOKER["samfunn-10"].mer || []), () => [
     { grad: 5, sp: "Velg et delkapittel i denne boka. Skriv ti linjer til det fra en som mangler. Si hvilken kilde du ville ha brukt for å skrive det ærlig.", svar: "Det kan for eksempel være en som bodde øst for Berlinmuren og trivdes, en som jobbet i renholdet under pandemien, eller en gruvearbeider i Kongo. Kilden kan være intervjuer, brev, rapporter fra organisasjoner eller lokalaviser. Et godt svar sier også hva du *ikke* kan vite, og finner ikke på fakta som ser ekte ut." }
   ] },
   /* ---------- 6C ---------- */
-  { navn: "Kortet med to spalter", ferd: ["sf10-drofte"], km: "KM14698 KM14712", antall: [1, 1, 1, 1, 1], inn: [
+  { navn: "Kortet med to spalter", ferd: ["sf10-drofte"], km: "KM14698 KM14712", antall: [1, 1, 1, 1, 0], inn: [
     { f: K.ting(23), t: "Ting 23: et stikkordkort.", side: true },
     `Et lite kort, brettet på midten. Til venstre står *for*, til høyre *mot*. Det rare med kortet er at den som skrev det, hadde en mening hele tiden. Likevel er høyre spalte lengst.
 

@@ -24,7 +24,7 @@ BOKER["samfunn-10"].mer = [...(BOKER["samfunn-10"].mer || []), () => [
   /* ---------- 2A ---------- */
   { navn: "Elleve kronblader", km: "KM14705", inn: [
     { f: K.ting(6), t: "Ting 6: Srebrenica-blomsten.", side: true },
-    `Den er heklet for hånd. Elleve hvite kronblader står for 11. juli 1995. Den grønne midten står for håp. Kvinner i byen Gračanica i Bosnia begynte å lage dem rundt 2010, og siden har de laget over 100 000. Blomsten er ikke til salgs. Du kan bare få den.
+    `Den er heklet for hånd. Elleve hvite kronblader står for 11. juli 1995. Den grønne midten står for håp. Kvinner i byen Gračanica i Bosnia begynte å lage dem rundt 2010. Bare 1. juli 2011 ble rundt 15 000 delt ut i fire byer. Blomsten er ikke til salgs. Du kan bare få den.
 
     Srebrenica er en liten by i det østlige Bosnia. Da Jugoslavia gikk i oppløsning i 1990-årene, ble det krig. Bosnisk-serbiske styrker ville ha området for seg selv og jaget bort bosnjakene, som for det meste er muslimer. I 1993 erklærte FN byen for en «sikker sone». Titusener flyktet dit.
 
@@ -41,7 +41,7 @@ BOKER["samfunn-10"].mer = [...(BOKER["samfunn-10"].mer || []), () => [
 
     11. januar 1994, nesten tre måneder før, sendte FN-generalen i Rwanda en melding til hovedkvarteret i New York. En kilde hadde fortalt om skjulte våpenlagre og om planer om å drepe tutsier. Generalen ba om lov til å ta våpnene. Han fikk nei. Forskere er fortsatt uenige om hvor pålitelig kilden var, men lagrene fantes.
 
-    Da drapene begynte, ble FN-styrken mindre. 21. april vedtok **Sikkerhetsrådet** å redusere den fra 2165 til 270 soldater. Flere stater hadde tapt soldater i Somalia året før og ville ikke tape flere. I møtene unngikk diplomatene ordet *folkemord*, for ordet ville ha krevd at de gjorde noe.`,
+    Da drapene begynte, ble FN-styrken mindre. 21. april vedtok **Sikkerhetsrådet** å redusere den fra rundt 2500 til 270 soldater. Flere stater hadde tapt soldater i Somalia året før og ville ikke tape flere. I møtene unngikk diplomatene ordet *folkemord*, for ordet ville ha krevd at de gjorde noe.`,
     { eks: "Kunne folkemordet i Rwanda ha vært stanset? Bruk metoden for *hva om* fra 1A.", los: ["*Hva om generalen hadde fått ja i januar?* Lagrene kunne ha blitt tømt, og de som planla, ville ha visst at noen så dem. Men våpnene kunne skaffes på nytt.", "*Hva om styrken hadde blitt økt i april?* Der FN-soldater sto vakt, overlevde mange. Flere soldater kunne ha vernet flere steder. Dette er den sterkeste muligheten.", "*Hva om radioen hadde blitt stoppet?* Den fortalte folk hvem de skulle hate, og hvor de var. Uten den hadde drapene gått tregere.", "*Hva taler mot?* Mange av drapene skjedde de første ukene og i landsbyer langt fra hovedstaden.", "*Konklusjon:* Trolig kunne ikke alt ha vært hindret, men svært mange liv kunne ha vært reddet. Det som manglet, var ikke kunnskap. Det var vilje."] },
     `### Etterpå
     Overlevende måtte bo videre side om side med dem som hadde drept. Hvordan lever et land med det? Tre svar er prøvd:
@@ -50,13 +50,14 @@ BOKER["samfunn-10"].mer = [...(BOKER["samfunn-10"].mer || []), () => [
     - **Folkedomstoler.** I Rwanda satt over hundre tusen mennesker i fengsel og ventet på sak. Fra 2005 til 2012 møttes derfor landsbyene ute på gresset i det som kalles *gacaca*. Der ble folk hørt, og noen fikk vite hvor familien lå. Mange synes det hjalp. Andre mener at rettssikkerheten var for dårlig.
     - **Navn.** I Srebrenica er nesten 7000 av de drepte identifisert, de fleste ved hjelp av DNA. Det er grunnen til at det går an å si tallet høyt. Hver 11. juli blir det holdt begravelse for dem som er funnet det siste året.
 
-    Likevel finnes det folk som sier at det aldri skjedde. **Benektelse** er ofte det siste leddet i et folkemord. Den gjør vondt for de overlevende og gjør det lettere å gjøre det igjen.`,
+    Likevel finnes det folk som sier at det aldri skjedde. Slik er det også med holocaust, enda nazistenes egne papirer, fotografier og tusener av vitner viser hva som ble gjort. **Benektelse** er ofte det siste leddet i et folkemord. Den gjør vondt for de overlevende og gjør det lettere å gjøre det igjen.`,
     `### Ordet brukes nå
     19. november 2026 slo Den internasjonale domstolen i Haag fast at Myanmar begikk folkemord mot rohingyaene i 2017. Minst 10 000 mennesker fra den muslimske minoriteten ble drept, og flere hundre tusen flyktet til Bangladesh. Saken var reist av Gambia, et lite land i Vest-Afrika som ikke selv var rammet. Det var første gang domstolen fant at en stat hadde *begått* folkemord. Ni dommere var for og seks imot.
 
-    To andre saker er ikke avgjort. Sør-Afrika har klaget Israel inn for folkemord i Gaza. Israel avviser det og sier at landet forsvarer seg mot Hamas. Dommen ligger flere år fram i tid. I Darfur i Sudan sa FNs granskere i februar 2026 at drapene i byen El Fasher bar kjennetegn på folkemord.
+    To andre saker har ingen domstol avgjort per desember 2026. Den ene gjelder Gaza. Sør-Afrika har klaget Israel inn for folkemord, og dommen ligger flere år fram i tid. En granskingskommisjon under FN mente i september 2025 at det *er* folkemord. Israel avviser det og sier at landet forsvarer seg mot Hamas. Den samme kommisjonen har sagt at Hamas begikk krigsforbrytelser 7. oktober 2023. Den andre saken gjelder Darfur i Sudan. Der mente FNs granskere i juli 2026 at drapene i byen El Fasher var folkemord. Men granskere er ikke dommere.
 
-    Du vil høre folk bruke ordet om mye. Et nyttig spørsmål er: *Hvem har slått det fast, og etter hvilke regler?* At noe ikke er avgjort som folkemord, betyr ikke at det er greit. Det kan likevel være krigsforbrytelser.`,
+    Du vil høre folk bruke ordet om mye. Et nyttig spørsmål er: *Hvem har slått det fast, og etter hvilke regler?* At noe ikke er folkemord, betyr ikke at det er greit. Det finnes flere ord for det verste mennesker gjør mot hverandre:`,
+    { tab: [["Forbrytelsen", "Hva som kjennetegner den"], ["**Krigsforbrytelse**", "Alvorlig brudd på reglene i krig: å angripe sivile med vilje, ta gisler eller drepe fanger"], ["**Forbrytelse mot menneskeheten**", "Drap, tortur eller annen grov urett som del av et stort eller planlagt angrep på sivile. Kan skje i fredstid"], ["**Folkemord**", "Handlinger som skal ødelegge en gruppe, helt eller delvis"]], t: "Samme handling kan være mer enn én av dem. Den internasjonale domstolen i Haag avgjør saker mellom stater. Den internasjonale straffedomstolen, også i Haag, dømmer enkeltpersoner." },
     { tenk: "Gambia ligger over ti tusen kilometer fra Myanmar. Hvorfor kan et land reise en slik sak når det ikke selv er rammet?", svar: "Folkemordkonvensjonen er en avtale mellom alle landene som har skrevet under. Når ett av dem bryter den, bryter det løftet til alle de andre. Tanken er at vern mot folkemord er hele verdens sak, og ikke bare en sak for dem som rammes." }
   ], oppg: [
     { grad: 1, sp: "Hva betyr de elleve kronbladene, og hva betyr den grønne midten?", svar: "Kronbladene står for datoen 11. juli 1995, og den grønne midten står for håp." },
@@ -66,7 +67,7 @@ BOKER["samfunn-10"].mer = [...(BOKER["samfunn-10"].mer || []), () => [
     { grad: 5, sp: "Hvilken av de tre måtene (internasjonal domstol, folkedomstol, navn) mener du betyr mest for et samfunn etter et folkemord? Drøft, og ta med hvem hver av dem er til for.", svar: "Domstolen er til for loven og framtidens ledere, folkedomstolen for naboene som skal leve sammen, og navnene for familiene. Et godt svar velger og begrunner, og viser at de ikke kan erstatte hverandre. En innsigelse kan være at rettferd og fred noen ganger trekker hver sin vei." }
   ] },
   /* ---------- 2B ---------- */
-  { navn: "En rose varer ikke", ferd: ["sf10-terror"], km: "KM14705", antall: [0, 0, 1, 1, 1], inn: [
+  { navn: "En rose varer ikke", ferd: ["sf10-terror"], km: "KM14705", antall: [0, 0, 1, 1, 0], inn: [
     { f: K.ting(7), t: "Ting 7: en rose fra juli 2011.", side: true },
     `Mandag 25. juli 2011 gikk så mange mennesker ut i Oslos gater at toget måtte avlyses. Det var ikke plass til å gå. Opptil 200 000 sto stille og løftet en rose.
 
@@ -93,7 +94,7 @@ BOKER["samfunn-10"].mer = [...(BOKER["samfunn-10"].mer || []), () => [
 
     I verden ser det annerledes ut enn nyhetene våre får det til å virke.`,
     { f: K.liggende([["Pakistan", 1139], ["Burkina Faso", 846], ["Nigeria", 750], ["DR Kongo", 467], ["Alle vestlige land", 57, "oransje"]]), t: "Drepte i terrorangrep i 2025. I hele verden var det 5582. Kilde: Global Terrorism Index 2026. De fleste ofrene bor i land med krig eller svak stat, og svært mange av dem er muslimer." },
-    { eks: "Terror er årsak til følger, men hvilke? Sorter følgene av 22. juli etter hvem de gjaldt.", los: ["*For den enkelte:* 77 familier mistet noen. Hundrevis overlevde med skader, søvnproblemer og sorg. Flere studier har vist at mange fortsatt trengte hjelp mange år senere.", "*For samfunnet:* Betongsperrer, vakter og nye lover mot å forberede terror. Det nye regjeringskvartalet åpnet i april 2026, og minnestedet 22. juli samme år, femten år etter.", "*For folkestyret:* Flere unge meldte seg inn i partiene høsten 2011. Samtidig forteller mange politikere om hat og trusler.", "*Det som er vanskelig å måle:* tillit. Den ble undersøkt etterpå og økte først. Terroren skulle splitte og oppnådde i første omgang det motsatte.", "*Hva må du passe på?* Ikke alt som skjedde *etter* 22. juli, skjedde *på grunn av* 22. juli."] },
+    { eks: "Terror er årsak til følger, men hvilke? Sorter følgene av 22. juli etter hvem de gjaldt.", los: ["*For den enkelte:* 77 familier mistet noen. Hundrevis overlevde med skader, søvnproblemer og sorg. Flere studier har vist at mange fortsatt trengte hjelp mange år senere.", "*For samfunnet:* Betongsperrer, vakter og nye lover mot å forberede terror. Det nye regjeringskvartalet åpnet i april 2026, og minnestedet i juli samme år, femten år etter.", "*For folkestyret:* Flere unge meldte seg inn i partiene høsten 2011. Samtidig forteller mange politikere om hat og trusler.", "*Det som er vanskelig å måle:* tillit. Den ble undersøkt etterpå og økte først. Terroren skulle splitte og oppnådde i første omgang det motsatte.", "*Hva må du passe på?* Ikke alt som skjedde *etter* 22. juli, skjedde *på grunn av* 22. juli."] },
     `### Et sted å huske
     Hvor skal minnet være, og hvordan skal det se ut? En kunstner foreslo å skjære en åpen kløft i odden rett overfor Utøya, som et sår i landskapet. Naboene, som selv hadde kjørt ut i båter og reddet ungdommer, sa at de ikke orket å se det hver dag. Staten ga opp planen i 2017. I dag står det 77 søyler av bronse på kaia på fastlandet.
 
@@ -141,7 +142,7 @@ BOKER["samfunn-10"].mer = [...(BOKER["samfunn-10"].mer || []), () => [
     { grad: 5, sp: "«Vi må lære av historien for at det ikke skal skje igjen.» Hva konkret har du lært av Rwanda, Srebrenica og 22. juli som kan brukes til å forebygge? Skriv tre punkter, og vurder hvilket som er vanskeligst å følge.", svar: "For eksempel: 1) Hold øye med språket, for radioen kom før drapene. 2) Gi ikke løfter om vern du ikke kan holde. 3) Snakk om politikken i volden og ikke bare om sorgen. Det første er kanskje vanskeligst, fordi det krever at man sier fra tidlig, mens det ennå kan kalles overdrivelse." }
   ] },
   /* ---------- 2D ---------- */
-  { navn: "Trommen som kom hjem", ferd: ["sf10-urfolk"], km: "KM14703 KM14706", antall: [1, 1, 1, 1, 1], inn: [
+  { navn: "Trommen som kom hjem", ferd: ["sf10-urfolk"], km: "KM14703 KM14706", antall: [1, 1, 1, 0, 0], inn: [
     { f: K.ting(9), t: "Ting 9: en samisk tromme. Tegningen er forenklet og viser ikke merkene på skinnet.", side: true },
     `Denne kan ikke ligge i boksen. Den har ligget lenge nok på lager.
 
@@ -178,7 +179,7 @@ BOKER["samfunn-10"].mer = [...(BOKER["samfunn-10"].mer || []), () => [
     { grad: 5, sp: "«Dagens nordmenn har ikke fornorsket noen. Hvorfor skal de betale?» Drøft påstanden på 150–200 ord.", svar: "For påstanden taler at skyld er personlig, og at mange i Norge har kommet hit senere eller selv har samisk slekt. Mot taler at staten er den samme, og at den fortsatt eier jord og styrer skoler som ble formet av politikken. Et godt svar skiller mellom *skyld* (den som gjorde det) og *ansvar* (den som kan rette det opp). Det kan også peke på at minoritetene betaler skatt som alle andre." }
   ] },
   /* ---------- 2E ---------- */
-  { navn: "To bokstaver på laderen", ferd: ["sf10-samarbeid"], km: "KM14703", antall: [1, 1, 1, 1, 1], inn: [
+  { navn: "To bokstaver på laderen", ferd: ["sf10-samarbeid"], km: "KM14703", antall: [1, 1, 1, 1, 0], inn: [
     { f: K.ting(10), t: "Ting 10: en lader med CE-merke.", side: true },
     `Se på undersiden av laderen din. Der står det to bokstaver: CE. De er ikke et merke for god kvalitet. De betyr at den som laget laderen, lover at den følger reglene i **EØS**, blant annet for sikkerhet.
 

@@ -29,13 +29,29 @@ const DEUNGE = `I dag sto jeg i avisa. Ikke navnet mitt. Det sto «de unge».
 
 De unge leser ikke lenger. De unge sover for lite. De unge er mer ensomme enn før, og de unge er mye skikkeligere enn foreldrene var, og det er visst også et problem. Alt dette hadde jeg gjort før frokost.
 
-Jeg leste saken på bussen. Ved siden av meg satt Tiril og pugget replikker. Foran oss sov en fra 10A med åpen munn, for han hadde vært på fjøset til halv elleve. En jente jeg ikke kjenner, broderte. Hun hadde navnet på et band på den ene ermet og var i gang med det andre.
+Jeg leste saken på bussen. Ved siden av meg satt Tiril og pugget replikker. Foran oss sov en fra 10A med åpen munn, for han hadde vært på fjøset til halv elleve. En jente jeg ikke kjenner, broderte. Hun hadde navnet på et band på det ene ermet og var i gang med det andre.
 
 Så gikk en mann av, og han snudde seg i døra og sa til sjåføren: «Tenk, det var så stille i dag. Ungdommen nå til dags sitter bare og ser ned.»
 
 Hun med broderiet så opp. «Hva var det han sa?» spurte hun.
 
 «Han skrev om oss», sa jeg.`;
+const SAMTALE = [
+  ["", "Et klasserom etter skoletid. Tre stoler er for små. LÆREREN har en perm. FAR har fortsatt jakka på. ADRIAN, 15 år, sitter mellom dem."],
+  ["LÆREREN", "Så hyggelig at dere kunne komme. Da skal vi snakke litt om hvordan Adrian har det."],
+  ["FAR", "Han har det fint."],
+  ["LÆREREN", "Ja, det inntrykket har jeg også. (blar) Han er en rolig gutt."],
+  ["FAR", "Det har han alltid vært."],
+  ["", "Adrian åpner munnen. Læreren finner arket."],
+  ["LÆREREN", "Han kunne kanskje delta litt mer muntlig."],
+  ["FAR", "Ja, det sier vi hjemme også. Vi får ikke et ord ut av ham."],
+  ["ADRIAN", "Jeg …"],
+  ["FAR", "Bare vent litt nå, Adrian, så læreren får snakke ferdig."],
+  ["LÆREREN", "Er det noe du selv vil si, Adrian?"],
+  ["", "Begge ser på ham. Det er første gang. Klokka på veggen tikker."],
+  ["ADRIAN", "Nei."],
+  ["LÆREREN", "(skriver) Der ser vi."]
+];
 // Tre stillinger rundt samme replikk
 const mann9 = (x, arm, hode, navn) => `<g transform="translate(${x} 0)">${c9(0, 54 + hode, 21, "#c99a6b", `stroke="${SV9}" stroke-width="2.4"`)}${p9("M-30 172V112Q-30 84 0 84T30 112V172Z", BLA9, SV9, 2.4)}${arm}${t9(0, 204, navn, { s: 18 })}</g>`;
 const tonefall = () => ark9(640, 214, mann9(110, p9("M28 104Q62 96 74 66", "none", BLA9, 15), -4, "lettet") + mann9(320, p9("M-28 108Q0 140 30 116", "none", "#1f4a6d", 15) + p9("M28 108Q0 146 -30 120", "none", "#1f4a6d", 15), 0, "sint") + mann9(530, p9("M28 112L40 168", "none", "#1f4a6d", 15) + p9("M-28 112L-40 168", "none", "#1f4a6d", 15), 9, "redd"), "Tre personer sier det samme. Den første løfter en arm, den andre har armene i kors, den tredje lar armene henge og ser ned.", 520);
@@ -43,7 +59,7 @@ const tonefall = () => ark9(640, 214, mann9(110, p9("M28 104Q62 96 74 66", "none
 BOKER["norsk-9"].mer = [...(BOKER["norsk-9"].mer || []), () => [{ navn: "Forhøret", f: aapner9(3), laer: ["å lese det som skjer mellom replikkene i en dramatekst", "å skrive en scene der personene ikke sier alt de mener", "å kjenne igjen ironi, over- og underdrivelse og dramatisk ironi", "å undersøke hvordan tekster fra ulike tider framstiller det å være ung"],
   inn: [`Den tredje torsdagen var pultene flyttet til veggen. På gulvet sto det én stol. Ett kapittel i *Seks ord* er skrevet som et skuespill, og Peder forklarer hvorfor med én setning: «Jeg husker det som noe andre holdt på med.»
 
-Tre uker før forhøret hadde brevet fra Edvard kommet. Da Hanna leste det, forsto hun at hun skulle ha reist. Edvard klaget til Telegrafverket, og en inspektør tok skipet ut til øya. Samir er inspektøren. Tiril er Alma. Birk er Peder. Sunniva leser Hanna, for i romanen snakker Hanna nynorsk dialekt, og det er det ingen andre som får til uten å fnise.`,
+Elleve dager før forhøret hadde brevet fra Edvard kommet. Da Hanna leste det, forsto hun at hun skulle ha reist. Edvard klaget til Telegrafverket, og en inspektør tok skipet ut til øya. Samir er inspektøren. Tiril er Alma. Birk er Peder. Sunniva leser Hanna, for i romanen snakker Hanna nynorsk dialekt, og det er det ingen andre som får til uten å fnise.`,
     { f: manus9(ROM3, { b: 600, slutt: 9 }) },
     { f: manus9(ROM3, { b: 600, start: 9 }), t: "«Seks ord», kapitlet «Forhøret»." },
     `Da Tiril reiste seg, var det stille i ti sekunder. «Han spør om kommaet», sa Linh. «Og hun svarer på noe annet.»
@@ -164,7 +180,7 @@ Peder som telegrafbud er altså ikke et sjokk for leserne på øya. Han kan vær
       { visste: "Ordet *tenåring* er ungt på norsk. Det er laget etter mønster av det engelske {en:teenager}, der *teen* er slutten på tallene fra 13 til 19. På norsk slutter de samme tallene på *-ten*, så det passet bra. Før det sa man for eksempel *halvvoksen*, *ungdom* eller *konfirmant*." },
       `### «De unge»
 
-Linh skrev denne teksten etter en busstur i februar. Den handler om hvordan unge blir skrevet om nå.`,
+Linh skrev denne teksten etter en busstur i januar. Den handler om hvordan unge blir skrevet om nå.`,
       { les: "De unge", av: "Linh, 9B", tekst: DEUNGE },
       `Avisa i teksten har kanskje helt rette tall. Problemet er hva som skjer med tallene på veien. «41 prosent av jentene i 10. trinn svarte at …» blir til «jentene sliter», og det blir til «de unge i dag». En **generalisering** gjør noen til alle. Mannen på bussen gjør det samme på egen hånd: Han så ett blikk ned og sluttet at de ikke gjorde noe.
 
@@ -181,29 +197,15 @@ Den store undersøkelsen om ungdom i Norge heter *Ungdata*. Det kommer en ny nas
       { snakk: "Skriv ned tre ting voksne ofte sier om «de unge». Hvilke av dem stemmer på deg? Hvilke stemmer på en voksen du kjenner?" }
     ], oppg: [
       { grad: 1, sp: "Hvem er fortelleren: en ung, en voksen som husker, eller en voksen som ser utenfra?\na) «Rapporten viser at 15-åringer sover kortere på hverdager enn i helger.»\nb) «I dag byttet hun plass, og jeg later som jeg leser.»\nc) «Det var først mange år senere jeg forsto hvorfor hun gråt.»", svar: "a) En voksen som ser utenfra. b) En ung. c) En voksen som husker." },
-      { grad: 2, sp: "Skriv utdraget fra *Gift* om til moderne bokmål. Del gjerne den lange setningen i flere.", svar: "For eksempel: «Mot sedvane hadde han lest litt i dag, den lange Tolleiv. Det var byer i Belgia. Han hadde lest over to ganger hjemme og én gang på skolen. Men stillheten hver gang adjunkten sa «flere byer», de usikre minnene om disse belgiske byene etter Brussel, og det uvante i å svare: Alt dette lukket munnen på ham. Han visste sikkert i hvert fall én by til. Han satt og sa navnet inni seg, men han torde ikke å åpne munnen. Kanskje var det helt galt likevel, og så ville alle le, som vanlig. Det var best å tie.»" },
+      { grad: 2, sp: "Skriv utdraget fra *Gift* om til moderne bokmål. Del gjerne den lange setningen i flere.", svar: "For eksempel: «Mot sedvane hadde han lest litt i dag, den lange Tolleiv. Det var byer i Belgia. Han hadde lest over to ganger hjemme og én gang på skolen. Men stillheten hver gang adjunkten sa «flere byer», de usikre minnene om disse belgiske byene når Brussel var nevnt, og det uvante i å svare: Alt dette lukket munnen på ham. Han visste sikkert i hvert fall én by til. Han satt og sa navnet inni seg, men han torde ikke å åpne munnen. Kanskje var det helt galt likevel, og så ville alle le, som vanlig. Det var best å tie.»" },
       { grad: 3, sp: "Hvordan framstilles de unge i Linhs tekst, og hvordan framstilles de av mannen i døra? Finn to detaljer fra bussen som svarer på det han sier.", svar: "Linh viser enkeltmennesker med hver sin grunn: Tiril pugger replikker, en fra 10A sover fordi han har jobbet på fjøset, og en broderer. Mannen ser en gruppe som «bare ser ned». Broderiet er morsomt fordi hun faktisk så ned: Hun laget noe." },
       { grad: 4, sp: "Sammenlign Tolleiv og Peder. Begge tier på et sted der de blir spurt av en voksen. Hva er likt i situasjonen, hva er ulikt, og hva gjør forfatterne for at vi skal forstå dem? 150–200 ord.", svar: "Likt: En voksen med makt spør, andre hører på, og gutten svarer ikke. Ulikt: Tolleiv vet et svar som han ikke tør å si. Hos Peder får vi vite at han svarte på noe annet, men ikke hvorfor. Kielland lar oss høre tankene til Tolleiv. I forhøret finnes det ingen tanker, bare støvler. En god besvarelse viser til begge tekstene og bruker ord som *framstiller* og *synsvinkel*." },
       { grad: 5, sp: "Intervju en som er minst femti år eldre enn deg, om én helt vanlig dag da hen var femten. Skriv så en tekst på 300 ord om den dagen, sett innenfra, uten å pynte på den. Slutt med et kort avsnitt i eget navn: Hva i historien tror du er blitt til etterpå, i minnet?", svar: "Et godt svar har konkrete ting (hva hen spiste, hva som luktet, hva det kostet), en tydelig synsvinkel og et sluttavsnitt som ikke avslører noen, men tenker over hva minner gjør. Spør om lov før du viser teksten til andre." }
     ], antall: [1, 1, 0, 1, 1] },
     { navn: "Test deg selv", km: "KM14193 KM14192 KM14198", inn: [
       `Samir var lei av å spille inspektør og skrev sin egen scene. Den tar halvannet minutt å spille. Les den først stille. Les den så høyt med to andre. Den tredje, han som scenen handler om, har nesten ingen replikker, og det er den vanskeligste rollen.`,
-      { f: manus9([
-        ["", "Et klasserom etter skoletid. Tre stoler er for små. LÆREREN har en perm. FAR har fortsatt jakka på. ADRIAN, 15 år, sitter mellom dem."],
-        ["LÆREREN", "Så hyggelig at dere kunne komme. Da skal vi snakke litt om hvordan Adrian har det."],
-        ["FAR", "Han har det fint."],
-        ["LÆREREN", "Ja, det inntrykket har jeg også. (blar) Han er en rolig gutt."],
-        ["FAR", "Det har han alltid vært."],
-        ["", "Adrian åpner munnen. Læreren finner arket."],
-        ["LÆREREN", "Han kunne kanskje delta litt mer muntlig."],
-        ["FAR", "Ja, det sier vi hjemme også. Vi får ikke et ord ut av ham."],
-        ["ADRIAN", "Jeg …"],
-        ["FAR", "Bare vent litt nå, Adrian, så læreren får snakke ferdig."],
-        ["LÆREREN", "Er det noe du selv vil si, Adrian?"],
-        ["", "Begge ser på ham. Det er første gang. Klokka på veggen tikker."],
-        ["ADRIAN", "Nei."],
-        ["LÆREREN", "(skriver) Der ser vi."]
-      ], { b: 600 }), t: "«Utviklingssamtale». Scene av Samir, 9B." },
+      { f: manus9(SAMTALE, { b: 600, slutt: 10 }) },
+      { f: manus9(SAMTALE, { b: 600, start: 10 }), t: "«Utviklingssamtale». Scene av Samir, 9B." },
       `### Slik kan du svare på en dramatekst
 
 Begynn med det enkle: Hvem er til stede, hvor er de, og hva vil hver av dem? Læreren vil ha en hyggelig samtale. Far vil være enig med læreren. Hva vil Adrian? Det får vi ikke vite, og det er nettopp det scenen handler om, fra første til siste replikk.
@@ -217,7 +219,6 @@ Til slutt spør du hva scenen sier om noe større. Pass på å ikke gjøre den t
 Spørsmålet var: *Hva er ironisk i den siste replikken?*`,
       { rad: [{ f: boks9(`<b>Middels</b><p style="margin:.4em 0 0">Læreren er ironisk når hun sier «Der ser vi», for hun mener egentlig at Adrian er dum. Dette er også dramatisk ironi, for det er drama.</p>`), t: "Bruker fagordene, men blander dem." }, { f: boks9(`<b>Bedre</b><p style="margin:.4em 0 0">Læreren mener «Der ser vi» helt alvorlig: Hun synes hun har fått bevist at Adrian er stille. Vi som ser på, vet at han prøvde to ganger. Det er dramatisk ironi, fordi replikken betyr mer for publikum enn for henne.</p>`), t: "Sier hvem som vet hva." }], t: "Forskjellen: I det andre svaret er det tydelig hvem som mener hva." },
       { feil: "«Dramatisk ironi» betyr at noe er både dramatisk og ironisk.", rett: "Dramatisk ironi er at publikum (eller leseren) vet noe som personen ikke vet.\n\nPersonen er ikke ironisk selv. Det er *situasjonen* som er det." },
-      { eks: "Hva ligger under replikken «Han har det fint.»?", los: ["**Ordene sier:** Alt er i orden.", "**Hvem svarer?** Far. Læreren har sagt at de skal snakke om Adrian, og far svarer for ham med en gang.", "**Hva kan far ville?** Få en kort samtale, eller slippe å høre noe vondt. Teksten avgjør det ikke.", "**Hva sa han ikke?** For eksempel: «Hvordan har du det, Adrian?»", "**I én setning:** «Allerede i den første replikken snakker far på Adrians vegne, og dermed er samtalen om Adrian i gang uten ham.»"] },
       `Får du en slik oppgave på en prøve, så skriv i presens og vis til replikkene: *Når far sier «så læreren får snakke ferdig», viser han hvem han synes er viktigst.* Da ser leseren både hva du mener, og hvor du har det fra.
 
 ### Prøv den på gulvet

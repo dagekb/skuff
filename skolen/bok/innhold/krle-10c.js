@@ -46,7 +46,7 @@ return [
     I 1990 var Norge det første landet som godtok **ILO-konvensjon nr. 169**, en avtale mellom land om rettighetene til urfolk. Sameloven sier i dag at staten, fylkene og kommunene har **plikt til å konsultere** samene i saker som kan få betydning for dem direkte. For kommunene kom plikten i 2021. Å konsultere er mer enn å sende et skjema. Begge parter skal snakke sammen for å prøve å bli *enige*, før noe er bestemt. Men blir de ikke enige, er det fortsatt den andre parten som avgjør.
 
     I Kråkvåg eide soknet huset. På Bassevárri eier kommunen fjellet, men det var folk der før det fantes noen kommune.`,
-    { f: kort([["Høring", ["«Her er planen.", "Har du merknader?»", "Frist på seks uker", "Den som vil, svarer"], FA.graa], ["Konsultasjon", ["«Hva må vi vite før", "vi lager en plan?»", "Møter til man er enige", "eller har prøvd ordentlig"], FA.fjord], ["Samtykke", ["«Er det greit?»", "Et nei betyr nei", "Det sterkeste kravet,", "og det mest omstridte"], FA.natt]], { alt: "Tre måter å spørre på. Høring: Her er planen, har du merknader? Konsultasjon: Hva må vi vite før vi lager en plan? Møter til man er enige eller har prøvd ordentlig. Samtykke: Er det greit? Et nei betyr nei. Det sterkeste kravet, og det mest omstridte." }), t: "Tre måter å spørre på" },
+    { f: kort([["Høring", ["«Her er planen.", "Har du merknader?»", "Frist på seks uker", "Den som vil, svarer"], FA.graa], ["Konsultasjon", ["«Hva må vi vite før", "vi lager en plan?»", "Møter til man er enige", "eller har prøvd nok"], FA.fjord], ["Samtykke", ["«Er det greit?»", "Et nei betyr nei", "Det sterkeste kravet,", "og det mest omstridte"], FA.natt]], { alt: "Tre måter å spørre på. Høring: Her er planen, har du merknader? Konsultasjon: Hva må vi vite før vi lager en plan? Møter til man er enige eller har prøvd ordentlig. Samtykke: Er det greit? Et nei betyr nei. Det sterkeste kravet, og det mest omstridte." }), t: "Tre måter å spørre på" },
     `### Et fjell på den andre siden av jorda
     På Hawaii ligger **Mauna Kea**, 4207 meter over havet. Luften er så klar at astronomer regner det for et av verdens beste steder å se på stjerner fra. For mange *kanaka maoli*, urfolket på Hawaii, er toppen hellig, et sted der himmel og jord møtes. Det står alt flere teleskoper der. I 2019 satte flere hundre mennesker seg på veien for å stanse et nytt, med et speil på 30 meter. De eldste satt fremst, på campingstoler.
 
@@ -182,29 +182,27 @@ return [
 
     **Mindretallet** mener at fjorten arbeidsplasser også er noe å ta vare på.` },
     { f: stemmer([["Ja", 4], ["Nei", 7]]), t: "Resultatet i sak 3" },
-    { les: "Til vara", av: "Skrevet for hånd nederst på protokollen", tekst: `Blank igjen. Jeg har sett på håndskriften, men det er jo ingen.
-
-    B.S.` },
+    { les: "Til vara", av: "Skrevet for hånd nederst på protokollen", tekst: `Blank igjen. Jeg har sett på håndskriften, men det er jo ingen. B.S.` },
     `### Øv til samtalen: når du snakker om andre
     Når du snakker om en gruppe du ikke hører til, er det lett å si for mye. Når du snakker om en gruppe du *selv* hører til, kan andre vente at du svarer for alle. Begge deler løses på samme måte: Si hvem du snakker om, og hvor du har det fra.
 
     > «Mange samer i dag er kristne. Noen henter fram eldre tradisjoner, og andre er ikke religiøse. Dette vet jeg fra læreboka. Det finnes nok forskjeller innenfor Sápmi som jeg ikke har lest om.»
 
-    Den siste setningen er ikke et tegn på at du kan for lite. Den viser at du vet hvor grensen går for det du kan, og det er noe av det en god samtalepartner legger merke til først. Den gir deg også en vei videre: Får du et spørsmål om det du ikke har lest, har du alt sagt det høyt, og kan heller si hvor du ville ha lett.`,
+    Den siste setningen er ikke et tegn på at du kan for lite. Den viser at du vet hvor grensen går for det du kan, og det er noe av det en god samtalepartner legger merke til først. Får du et spørsmål om det du ikke har lest, kan du si hvor du ville ha lett.`,
     { gjor: "Skriv **Sak 3, etter**. Ville du ha svart annerledes hvis det sto en offerstein på toppen? Hvis navnet hadde vært glemt? Skriv hva det sier om hva du la vekt på.", navn: "Din stemme, etter" }
   ], oppg: [
     { grad: 1, sp: "Hva var de læstadianske samlingene viktige for, i tillegg til troen, i årene med fornorsking?", svar: "Språket. Der ble det talt og bedt på samisk og finsk da skolen og ofte også kirken brukte norsk." },
     { grad: 3, sp: "Finn minst fire feil eller dårlige ordvalg i brosjyren, og forklar hva som er galt.", svar: "For eksempel: *Urørt* og *der tiden har stått stille* gjør folk som bruker fjellet, usynlige. *Levde* og *naturfolk* setter samene i fortiden og er en stereotypi. *Trodde på alt mulig* er nedlatende og sier ingenting. *Ingen har noe forhold til fjellet lenger* er ikke sant. Tromme av plast og kostymer gjør identitet og religion til pynt. Et brev om at byggingen starter, er ikke konsultasjon. At det ikke er registrert noe, betyr ikke at stedet ikke er hellig for noen." },
     { grad: 2, sp: "Hvilken gruppe hører opplysningen til? a) Svanviken b) «Donau» c) Stanset på grensen i 1934 d) Rug i asken på Finnskogen e) 16. mars", svar: "a) Romanifolket/tatere. b) Jøder. c) Rom. d) Skogfinner. e) Kvener/norskfinner." },
-    { grad: 4, sp: "Sammenlign Bassevárri og Kråkvåg kirke på ett punkt: Hvem bør bestemme over et hellig sted når få bruker det til bønn? Bruk ordene *både* og *derimot*.", svar: "For eksempel: «Både kirken og fjellet betyr noe for folk som ikke ber der. Kirken er derimot bygd og eid av et sokn som fortsatt finnes, og soknet kan selv bestemme å gi den fra seg. Fjellet er eid av kommunen, og de som det er hellig for, har ikke noe papir på det. Derfor trenger de en rett til å bli spurt, mens soknet alt sitter med svaret.»" },
-    { grad: 5, sp: "Forbered et svar på to minutter: «Hvorfor henger religion, språk og rettigheter sammen for samer og andre urfolk?» Bruk ett eksempel fra Norge og ett fra et annet land.", svar: "Et godt svar viser sammenhengen: Når troen ble forbudt eller kalt hedensk, forsvant også ord, sanger og steder. Når språket forsvant fra skolen, ble det vanskeligere å føre fortellingene videre. Og uten rettigheter til land kan man ikke verne stedene. Eksempler: fornorskingen, Rástigáisá eller Fosen i Norge, og Mauna Kea på Hawaii, internatskolene i Canada eller Uluru i Australia." }
+    { grad: 4, sp: "Sammenlign Bassevárri og Kråkvåg kirke på ett punkt: Hvem bør bestemme over et hellig sted når få ber der? Bruk ordene *både* og *derimot*.", svar: "For eksempel: «Både kirken og fjellet betyr noe for folk som ikke ber der. Kirken er derimot bygd og eid av et sokn som fortsatt finnes, og soknet kan selv bestemme å gi den fra seg. Fjellet er eid av kommunen, og de som det er hellig for, har ikke noe papir på det. Derfor trenger de en rett til å bli spurt, mens soknet alt sitter med svaret.»" },
+    { grad: 5, sp: "Forbered et svar på to minutter: «Hvorfor henger religion, språk og rettigheter sammen for urfolk?» Bruk ett eksempel fra Norge og ett fra et annet land.", svar: "Et godt svar viser sammenhengen: Når troen ble forbudt eller kalt hedensk, forsvant også ord, sanger og steder. Når språket forsvant fra skolen, ble det vanskeligere å føre fortellingene videre. Og uten rettigheter til land kan man ikke verne stedene. Eksempler: fornorskingen, Rástigáisá eller Fosen i Norge, og Mauna Kea på Hawaii, internatskolene i Canada eller Uluru i Australia." }
   ] }
   ], sam: [
-    "Et sted kan være hellig **uten spor** som kan registreres. Spør hvem det er hellig for, hva de ber om, og hva det koster hver part.",
-    "Staten, fylkene og kommunene har **plikt til å konsultere** samer i saker som angår dem direkte. ILO-konvensjon 169 er fra 1989, og Norge godtok den først, i 1990.",
+    "Et sted kan være hellig **uten spor** som kan registreres. Spør hvem det er hellig for, og hva de ber om.",
+    "Staten, fylkene og kommunene har **plikt til å konsultere** samer i saker som angår dem direkte.",
     "**Læstadianismen** er en luthersk vekkelse fra 1840-årene. Den berget samisk og finsk språk mange steder, men så ofte på joik som synd.",
     "**Kautokeino-opprøret** i 1852 hadde både religiøse, sosiale og politiske årsaker.",
-    "**Nasjonale minoriteter**: jøder, kvener/norskfinner, rom, romanifolket/tatere og skogfinner. Kirke og stat har begått overgrep mot flere av dem.",
+    "**Nasjonale minoriteter**: jøder, kvener/norskfinner, rom, romanifolket/tatere og skogfinner.",
     "**Assimilering** presser folk til å bli like. **Integrering** lar dem delta og beholde sitt eget.",
     "En **god unnskyldning** sier hva og hvem, lytter og fører til noe. **Forsoning** krever at sannheten kommer først."
   ] }

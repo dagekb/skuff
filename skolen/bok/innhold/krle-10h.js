@@ -1,13 +1,14 @@
 /* KRLE 10, kapittel 8: eksistensielle spørsmål i et mangfoldig og globalt samfunn (KM14619, KM14624). Uværsnatten og alt som blir fortalt der, er diktet opp.
    Kilder: Misjna Joma 8,9; Kushner (1981); Camus: Myten om Sisyfos (1942); Hickman m.fl. i Lancet Planetary Health (2021); Ungdata 2025 (NOVA, OsloMet). */
 {
-BOKER["krle-10"].mer = [...(BOKER["krle-10"].mer || []), () => { const v = BOKER["krle-10"].v(), { FA, S, INK, SVAK, P, L, C, E, R, G, TX, TL, fig, pil, lys, mork, sak, stolper, kort, TEGN } = v;
+BOKER["krle-10"].mer = [...(BOKER["krle-10"].mer || []), () => { const v = BOKER["krle-10"].v(), { FA, S, INK, SVAK, P, L, C, E, R, G, TX, TL, fig, pil, klipp, lys, mork, sak, stolper, kort, TEGN } = v;
 // Tretten mennesker rundt ett lys
-const uvaer = () => { const hode = (x, y, k, f, t) => G(x, y, k, P("M-24 40Q-26 10 0 8T24 40Z", t, 0) + C(0, -8, 14, f)); const bak = [92, 158, 224, 416, 482, 548].map((x, i) => hode(x, 128 + (i % 2) * 4, 1, i % 2 ? "#7a5b45" : "#8a6a50", ["#39485a", "#4a3d4c", "#3d4f4a"][i % 3])).join(""), foran = [60, 136, 212, 288, 364, 440, 516].map((x, i) => hode(x + 16, 208 + (i % 2) * 3, 1.25, "#1c2632", "#1c2632")).join(""); return fig(640, 252, R(4, 4, 632, 244, "#2a3644", 10) + R(262, 18, 116, 74, "#141d27", 3, 5, "#6d7c8b") + L("M320 18V92", "#6d7c8b", 4) + L("M274 26l10 18M296 22l10 20M280 54l10 18M304 58l10 18M334 26l10 18M356 24l10 20M340 58l10 18M362 54l8 16", "#7f97a8", 2.4) + E(320, 158, 190, 80, "#f3cf78", 0, S, `opacity=".16"`) + E(320, 156, 110, 54, "#f3cf78", 0, S, `opacity=".22"`) + bak + E(320, 176, 262, 24, "#6b4a2f") + E(320, 172, 262, 24, "#8a6040") + R(313, 134, 14, 36, "#f4ecd2", 2) + P("M320 104Q331 120 320 133Q309 120 320 104Z", FA.gul, 0) + P("M320 114Q325 122 320 130Q315 122 320 114Z", "#fff6d8", 0) + foran, { maks: 580, alt: "Et mørkt rom med regn mot vinduet. Tretten mennesker sitter rundt et bord med ett tent stearinlys. Man ser bare hodene og skuldrene deres." }); };
+const morgen = () => { const m = (x, k, h, t) => G(x, 212, k, P("M-34 34Q-38 -34 0 -38T34 34Z", t) + C(0, -58, 20, h)); return fig(640, 236, klipp(`<rect x="4" y="4" width="632" height="228" rx="10"/>`, R(4, 4, 632, 228, "#4a5563", 10) + klipp(`<rect x="150" y="20" width="340" height="142"/>`, R(150, 20, 340, 90, "#f2c9a0") + R(150, 20, 340, 40, "#c9d3da") + E(400, 104, 150, 34, "#f7dfae") + C(400, 104, 17, "#fff3cf") + P("M150 104L196 74L230 92L272 58L316 104Z", "#73808d") + R(150, 104, 340, 60, "#7f9fb0") + L("M372 116H428M382 126H418M366 138H436", "#f7dfae", 3)) + R(150, 20, 340, 142, "none", 2, 7, "#d9d2c0") + L("M320 20V162", "#d9d2c0", 5) + R(136, 160, 368, 12, "#d9d2c0", 2) + R(172, 128, 13, 32, "#f4ecd2", 2) + P("M178.500 104Q187 116 178.500 127Q170 116 178.500 104Z", FA.gul) + m(286, 1, "#1c2632", "#1c2632") + m(352, .94, "#1c2632", "#1c2632")), { maks: 520, alt: "To mennesker står med ryggen til og ser ut av et vindu mot sjøen. Sola er på vei opp, og i vinduskarmen brenner det fortsatt et stearinlys." }); };
+const uvaer = () => { const hode = (x, y, k, f, t) => G(x, y, k, P("M-24 40Q-26 10 0 8T24 40Z", t, 0) + C(0, -8, 14, f)); const bak = [92, 158, 224, 416, 482, 548].map((x, i) => hode(x, 128 + (i % 2) * 4, 1, i % 2 ? "#7a5b45" : "#8a6a50", ["#39485a", "#4a3d4c", "#3d4f4a"][i % 3])).join(""), foran = [60, 136, 212, 288, 364, 440, 516].map((x, i) => hode(x + 16, 208 + (i % 2) * 3, 1.25, "#1c2632", "#1c2632")).join(""); return fig(640, 252, klipp(`<rect x="4" y="4" width="632" height="244" rx="10"/>`, R(4, 4, 632, 244, "#2a3644", 10) + R(262, 18, 116, 74, "#141d27", 3, 5, "#6d7c8b") + L("M320 18V92", "#6d7c8b", 4) + L("M274 26l10 18M296 22l10 20M280 54l10 18M304 58l10 18M334 26l10 18M356 24l10 20M340 58l10 18M362 54l8 16", "#7f97a8", 2.4) + E(320, 158, 190, 80, "#f3cf78", 0, S, `opacity=".16"`) + E(320, 156, 110, 54, "#f3cf78", 0, S, `opacity=".22"`) + bak + E(320, 176, 262, 24, "#6b4a2f") + E(320, 172, 262, 24, "#8a6040") + R(313, 134, 14, 36, "#f4ecd2", 2) + P("M320 104Q331 120 320 133Q309 120 320 104Z", FA.gul, 0) + P("M320 114Q325 122 320 130Q315 122 320 114Z", "#fff6d8", 0) + foran), { maks: 580, alt: "Et mørkt rom med regn mot vinduet. Tretten mennesker sitter rundt et bord med ett tent stearinlys. Man ser bare hodene og skuldrene deres." }); };
 // Krysspress: fem forventninger mot én person
 const press = () => { const b = (x, y, l, f) => R(x - 92, y - 31, 184, 62, "#fffefa", 9, 2.4, f) + TL(x, y - 5, l, { s: 17, v: 600, f: S, lh: 22 }); return fig(640, 288, C(320, 146, 42, FA.gul, 3, S) + TL(320, 142, ["Oskar,", "17"], { s: 18, v: 800, f: S, lh: 22 }) + b(102, 42, ["Bà: Tenn røkelse", "for forfedrene"], FA.rod) + b(538, 42, ["Laget: Seriefinale", "samme kveld"], FA.fjord) + b(102, 246, ["Mamma: Du", "bestemmer selv"], FA.natt) + b(538, 246, ["Mobilen: Alle", "andre er på fest"], FA.lilla) + pil(178, 80, 276, 122, FA.rod, 3.4) + pil(462, 80, 364, 122, FA.fjord, 3.4) + pil(178, 210, 276, 172, FA.natt, 3.4) + pil(462, 210, 364, 172, FA.lilla, 3.4), { maks: 560, alt: "Oskar, 17, i midten. Fire piler peker mot ham. Bà: Tenn røkelse for forfedrene. Laget: Seriefinale samme kveld. Mamma: Du bestemmer selv. Mobilen: Alle andre er på fest." }); };
 // Sisyfos
-const sisyfos = () => fig(640, 232, P("M10 222L70 196L330 60Q352 50 372 62L468 150L560 196L630 222Z", "#9aa79b", 3, S) + L("M150 154q20 -4 30 -18M420 116q8 14 22 18M240 116q14 -2 22 -12", mork("#9aa79b", .7), 3) + C(268, 62, 33, "#c9c4b8", 3, S) + L("M250 50q10 -10 22 -8M280 82q10 -6 12 -16", "#8b867a", 2.6) + G(196, 142, 1, C(12, -58, 12, FA.hud, 2.4, S) + P("M-10 0L-6 -14Q-14 -34 4 -46L20 -40Q18 -22 8 -12L14 -4", FA.rod, 2.6, S) + L("M14 -40L40 -54M12 -34L42 -44", FA.hud, 7) + L("M-6 -12L-18 6L-30 16M8 -12L8 -2L-2 4", S, 6)) + L("M392 60Q470 96 566 176", FA.rod, 3.2, `stroke-dasharray="9 9"`) + pil(560, 171, 574, 183, FA.rod, 3.2) + TX(486, 60, "… og så ruller den ned igjen", { s: 18, v: 600 }), { maks: 560, alt: "En mann skyver en stor stein opp mot toppen av et fjell. En stiplet pil på den andre siden viser at steinen ruller ned igjen." });
+const sisyfos = () => fig(640, 232, P("M10 222L70 196L330 60Q352 50 372 62L468 150L560 196L630 222Z", "#9aa79b", 3, S) + L("M150 154q20 -4 30 -18M420 116q8 14 22 18M240 116q14 -2 22 -12", mork("#9aa79b", .7), 3) + C(268, 62, 33, "#c9c4b8", 3, S) + L("M250 50q10 -10 22 -8M280 82q10 -6 12 -16", "#8b867a", 2.6) + G(196, 142, 1, C(12, -58, 12, FA.hud, 2.4, S) + P("M-10 0L-6 -14Q-14 -34 4 -46L20 -40Q18 -22 8 -12L14 -4", FA.rod, 2.6, S) + L("M14 -40L40 -54M12 -34L42 -44", FA.hud, 7) + L("M-6 -12L-18 6L-30 16M8 -12L8 -2L-2 4", S, 6)) + L("M392 60Q470 96 566 176", FA.rod, 3.2, `stroke-dasharray="9 9"`) + pil(560, 171, 574, 183, FA.rod, 3.2) + TX(506, 36, "… og så ruller den ned igjen", { s: 18, v: 600 }), { maks: 560, alt: "En mann skyver en stor stein opp mot toppen av et fjell. En stiplet pil på den andre siden viser at steinen ruller ned igjen." });
 return [
 /* ============================== 8 ============================== */
 { navn: "Møtet som ikke ble noe av", f: sak(8, "Navn på den nye rundkjøringen", [], TEGN.vindu(), { over: "SAK 8 UTGÅR" }),
@@ -153,11 +154,12 @@ return [
   ] },
 
   { navn: "Test deg selv", inn: [
-    `Mot morgenen løyet det. Johannes gikk til vinduet, som han hadde gjort hver time. Han hadde tent lyset på nytt hver gang det blåste ut. Til slutt sa han, uten å snu seg: «Den natten «Havdis» gikk ned, var det ingen som tente noe her. Vi visste jo ikke at det gjaldt.»
+    `Mot morgenen løyet det. Johannes gikk til vinduet, som han hadde gjort hver time. Han hadde tent lyset på nytt hver gang det blåste ut. Til slutt sa han, uten å snu seg: «Den natten båten gikk ned, var det ingen som tente noe her. Vi visste jo ikke at det gjaldt.»
 
-    Grace stilte seg ved siden av ham. Hun sang noe lavt på *luo*, og Mahnaz nynnet med på en annen melodi. Det passet ikke helt sammen, men ingen bad dem slutte.
+    Grace stilte seg ved siden av ham. Hun sang noe lavt på *luo*, og Mahnaz nynnet med på en annen melodi. Det passet ikke helt sammen, men ingen ba dem slutte.
 
     Slik så arket ut som Birger fant på bordet etterpå. Lappene var ikke undertegnet.`,
+    { f: morgen(), t: "Kulturhuset, fredag 19. mars, klokka 06.10" },
     { les: "Funnet på bordet", av: "Fredag 19. mars, klokka 06.40", tekst: `**1.** Kan man savne noen man aldri har møtt?
 
     **2.** Er det feil å være glad når andre har det vondt?
@@ -185,9 +187,9 @@ return [
     Sensor kan spørre om store ting, men ikke om *dine* hemmeligheter. Trekk et skritt tilbake med en av disse:
 
     > «**Mange unge** i dag opplever krysspress, for eksempel når …»
-    >
+
     > «**En buddhist** kan si at …, mens **en humanist** kan si at …»
-    >
+
     > «**Jeg synes spørsmålet er vanskelig fordi** …» (Det er et ordentlig svar, hvis du har med *fordi*.)
 
     Og får du et spørsmål du ikke vet svaret på, kan du tenke høyt. En pause på fem sekunder kjennes lang ut bare for den som har den.`,

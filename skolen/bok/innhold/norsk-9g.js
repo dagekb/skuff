@@ -8,7 +8,7 @@ Tak for jeres brev. Vi har læst sagen højt i klassen, og vi er uenige. Malthe 
 
 Jeg synes, at han er for hurtig. Hvorfor skulle hun ødelægge det for Hanna? De drak jo kaffe sammen hver uge. Jeg tror, hun var bange. Hvis hun sagde det til inspektøren, kunne hun miste sit arbejde.
 
-I frokosten spurgte vi vores lærer, hvad han ville gøre. Han sagde, at han heldigvis er lærer og ikke dommer. Så grinede vi alle sammen.
+I frokostpausen spurgte vi vores lærer, hvad han ville gøre. Han sagde, at han heldigvis er lærer og ikke dommer. Så grinede vi alle sammen.
 
 Vi har et spørgsmål til jer: Hvem har egentlig spurgt Peder?`);
 const SV1 = sv(`Hej 9B!
@@ -33,10 +33,10 @@ Var jag feg? Kanske. Men jag teg inte för att jag var rädd för mamma. Jag teg
 
 På kvällen la jag mina egna hundra kronor i hallen. Det löste ingenting. Men jag förstår Alma lite bättre nu.`);
 const boksk = (x, y, b, h, f, a, u) => r9(x, y, b, h, `color-mix(in srgb,${f} 16%,var(--kort))`, 7, `stroke="${f}" stroke-width="2.4"`) + t9(x + b / 2, y + (u ? 25 : h / 2 + 7), a, { s: 20, v: 700 }) + (u ? u.split("|").map((l, i) => t9(x + b / 2, y + 47 + i * 21, l, { s: 17, v: 500 })).join("") : "");
-const familier = () => ark9(640, 372, boksk(120, 8, 190, 40, OKR9, "norrønt") + p9("M170 48V84M262 48V84", "none", GRA9, 2.5) + boksk(6, 86, 214, 84, BLA9, "skandinavisk", "norsk, svensk|dansk") + boksk(230, 86, 176, 84, GRO9, "øynordisk", "islandsk|færøysk") + boksk(440, 8, 194, 40, OKR9, "uralsk", "")
+const familier = () => ark9(640, 372, boksk(120, 8, 190, 40, OKR9, "urnordisk") + p9("M170 48V84M262 48V84", "none", GRA9, 2.5) + boksk(6, 86, 214, 84, BLA9, "skandinavisk", "norsk, svensk|dansk") + boksk(230, 86, 176, 84, GRO9, "øynordisk", "islandsk|færøysk") + boksk(440, 8, 194, 40, OKR9, "uralsk", "")
   + p9("M480 48V84M594 48V84", "none", GRA9, 2.5) + boksk(420, 86, 104, 84, LIL9, "samiske", "ti språk") + boksk(532, 86, 102, 84, ROD9, "finsk", "kvensk")
   + r9(6, 198, 400, 166, "none", 8, `stroke="${GRA9}" stroke-width="2" stroke-dasharray="6 6"`) + t9(206, 226, "Felles ord fra gammelt av", { s: 18, v: 700 }) + [["bok", "bog", "bok", "bók"], ["å skrive", "at skrive", "att skriva", "að skrifa"], ["hus", "hus", "hus", "hús"]].map((r, i) => r.map((o, k) => t9(60 + k * 97, 288 + i * 30, o, { s: 18, v: 500 })).join("")).join("") + ["norsk", "dansk", "svensk", "islandsk"].map((o, k) => t9(60 + k * 97, 256, o, { s: 17, f: GRA9 })).join("")
-  + r9(420, 198, 214, 166, "none", 8, `stroke="${GRA9}" stroke-width="2" stroke-dasharray="6 6"`) + t9(527, 226, "Andre røtter", { s: 18, v: 700 }) + [["bok", "girji"], ["språk", "giella"], ["takk", "giitu"]].map((r, i) => r.map((o, k) => t9(474 + k * 106, 288 + i * 30, o, { s: 18, v: 500 })).join("")).join("") + ["norsk", "nordsamisk"].map((o, k) => t9(470 + k * 108, 256, o, { s: 17, f: GRA9 })).join(""), "To språkfamilier. Norrønt ble til skandinavisk (norsk, svensk, dansk) og øynordisk (islandsk, færøysk). Den uralske familien har blant annet ti samiske språk, finsk og kvensk. Bok heter bog på dansk, bok på svensk, bók på islandsk og girji på nordsamisk.", 620);
+  + r9(420, 198, 214, 166, "none", 8, `stroke="${GRA9}" stroke-width="2" stroke-dasharray="6 6"`) + t9(527, 226, "Andre røtter", { s: 18, v: 700 }) + [["bok", "girji"], ["språk", "giella"], ["takk", "giitu"]].map((r, i) => r.map((o, k) => t9(474 + k * 106, 288 + i * 30, o, { s: 18, v: 500 })).join("")).join("") + ["norsk", "nordsamisk"].map((o, k) => t9(470 + k * 108, 256, o, { s: 17, f: GRA9 })).join(""), "To språkfamilier. Urnordisk ble til skandinavisk (norsk, svensk, dansk) og øynordisk (islandsk, færøysk). Den uralske familien har blant annet ti samiske språk, finsk og kvensk. Bok heter bog på dansk, bok på svensk, bók på islandsk og girji på nordsamisk.", 620);
 const spalter = (l, fot) => `<div style="display:flex;flex-wrap:wrap;gap:10px;max-width:700px;margin:0 auto;text-align:left">${l.map(([h, t, f]) => `<div style="flex:1 1 200px;background:${ARK9};color:${SV9};border-top:4px solid ${f};padding:9px 12px 4px;line-height:1.5;font-size:.96em"><b style="display:block;margin-bottom:.3em">${h}</b>${avsn9(t)}</div>`).join("")}</div>`;
 const morgen = () => spalter([["Norsk", "Morgenen etter sto hun i vinduet og så skipet gå. Jeg spurte om hun var lei seg. Hun lo litt og sa at hun ikke visste det ennå. Så ville hun vite om jeg hadde spist frokost. Ute var det så stille at vi hørte måkene gå på taket.", ROD9],
   ["Dansk", da("Morgenen efter stod hun ved vinduet og så skibet sejle. Jeg spurgte, om hun var ked af det. Hun lo lidt og sagde, at det vidste hun ikke endnu. Så ville hun vide, om jeg havde spist morgenmad. Udenfor var der så stille, at vi kunne høre mågerne gå på taget."), GRO9],
@@ -58,7 +58,7 @@ Her er et lite stykke fra *Seks ord*, fra morgenen etter telegrammet. Les den no
 
 ### To familier
 
-Språkene i Norden kommer fra to ulike familier. Norrønt ble til norsk, svensk, dansk, islandsk og færøysk. Samiske språk, finsk og kvensk hører til den **uralske** språkfamilien og har helt andre røtter.`,
+Språkene i Norden kommer fra to ulike familier. **Urnordisk**, som folk snakket før vikingtida, ble til norsk, svensk, dansk, islandsk og færøysk. Norrønt er navnet på den grenen som ble brukt i Norge og på Island. Samiske språk, finsk og kvensk hører til den **uralske** språkfamilien og har helt andre røtter.`,
       { f: familier(), t: "Naboer på kartet er ikke alltid i slekt. Finsk ligner mer på samisk enn på svensk." },
       `### Øyene og nord
 
@@ -78,10 +78,10 @@ Islendinger lager ofte nye ord i stedet for å låne. En datamaskin heter ${"*t�
       { regel: "- Skandinavisk: norsk, svensk og dansk. Vi kan forstå hverandre.\n- Øynordisk: islandsk og færøysk. I slekt, men må læres.\n- Uralsk: samiske språk, finsk og kvensk. En annen familie.", navn: "Oversikt" },
       { snakk: "Har dere hørt noen nordmenn bytte til engelsk når de snakker med en danske eller en svenske? Hvorfor gjør vi det, og hva mister vi på det?" }
     ], oppg: [
-      { grad: 1, sp: "Sett språkene i to grupper etter språkfamilie: *færøysk, kvensk, dansk, nordsamisk, svensk, finsk, islandsk, norsk*.", svar: "Norrønt opphav: færøysk, dansk, svensk, islandsk, norsk. Uralsk: kvensk, nordsamisk, finsk." },
+      { grad: 1, sp: "Sett språkene i to grupper etter språkfamilie: *færøysk, kvensk, dansk, nordsamisk, svensk, finsk, islandsk, norsk*.", svar: "Nordisk (fra urnordisk): færøysk, dansk, svensk, islandsk, norsk. Uralsk: kvensk, nordsamisk, finsk." },
       { grad: 2, sp: "Bruk stykket på tre språk. Skriv det danske og det svenske ordet for:\na) vinduet\nb) spurte\nc) frokost\nd) taket", svar: "a) vinduet, fönstret b) spurgte, frågade c) morgenmad, frukost d) taget, taket" },
       { grad: 3, sp: "*Hun lo litt* heter nesten det samme på dansk, men noe helt annet på svensk. Finn to andre steder i stykket der ett av språkene skiller seg ut.", svar: "For eksempel: *vinduet* er likt på norsk og dansk, men *fönstret* på svensk. *Frokost* og *frukost* er like, men dansk har *morgenmad*. *Lei seg* er *ked af det* på dansk og *ledsen* på svensk." },
-      { grad: 4, sp: "Forklar med fire til seks setninger hvorfor en nordmann lett kan lese svensk, men ikke islandsk, selv om alle tre språkene kommer fra norrønt.", svar: "Et godt svar sier at norsk, svensk og dansk har endret seg på samme måte og hatt mye kontakt: Bøyningen er blitt enklere, og alle har lånt mange av de samme ordene, blant annet fra tysk. Island lå for seg selv, beholdt kasus og laget nye ord av gamle. Derfor er avstanden blitt stor." },
+      { grad: 4, sp: "Forklar med fire til seks setninger hvorfor en nordmann lett kan lese svensk, men ikke islandsk, selv om alle tre språkene kommer fra urnordisk.", svar: "Et godt svar sier at norsk, svensk og dansk har endret seg på samme måte og hatt mye kontakt: Bøyningen er blitt enklere, og alle har lånt mange av de samme ordene, blant annet fra tysk. Island lå for seg selv, beholdt kasus og laget nye ord av gamle. Derfor er avstanden blitt stor." },
       { grad: 5, sp: "Velg et språk i Norden som du ikke kan. Finn ut hvor mange som snakker det, hvor det brukes, og hvilken status det har. Skriv en fagtekst på 200–250 ord med minst to kilder. Ta med ett ord du likte, og forklar det.", svar: "Et godt svar har tall med årstall og kilde, skiller mellom hva loven sier, og hvordan språket brukes, og har en egen formulering av ordet. Kontroller tall i to kilder: De er ofte ulike, og da bør du si det." }
     ] },
     { navn: "Dansk", km: "KM14200", inn: [
@@ -99,7 +99,7 @@ Dansk skrift ligner så mye på bokmål at det er lett å tro at man bare leser 
 
 En **falsk venn** er et ord som ser ut som et du kan, men betyr noe annet. De ukjente ordene stopper du ved. De falske vennene går du rett forbi, og derfor er de farligere.`,
       { tab: [["Dansk", "Betyr", "Ikke"], [da("Vi spiser frokost klokken tolv."), "Vi spiser lunsj …", "morgenmat"], [da("Så grinede vi."), "Så lo vi.", "gråt"], [da("Det må du ikke."), "Det har du ikke lov til.", "slipper"], [da("Hun er meget rar."), "Hun er veldig snill.", "merkelig"], [da("Er du rask igen?"), "Er du frisk igjen?", "fort"], [da("Hvor er mit tøj?"), "Hvor er klærne mine?", "stoff"]] },
-      `Les brevet en gang til med tabellen ved siden av. *I frokosten* er i lunsjpausen. Malthe sier ikke at man slipper å være stille, men at man *ikke har lov til* å tie når en annen betaler for det. Det er en ganske sterk påstand, og den som leser fort, får den til å bety nesten det motsatte.
+      `Les brevet en gang til med tabellen ved siden av. *Frokostpausen* er lunsjpausen. Malthe sier ikke at man slipper å være stille, men at man *ikke har lov til* å tie når en annen betaler for det. Det er en ganske sterk påstand, og den som leser fort, får den til å bety nesten det motsatte.
 
 ### Et rykte fra 1852
 
@@ -117,7 +117,7 @@ H.C. Andersen skrev eventyret *Det er ganske vist!* om en høne som mister en fj
       { grad: 2, sp: "Hva betyr setningene?\na) «Min mormor er meget rar.»\nb) «Du må ikke spise frokost her.»\nc) «Hun grinede, da hun så mit tøj.»", svar: "a) Mormoren min er veldig snill. b) Du har ikke lov til å spise lunsj her. c) Hun lo da hun så klærne mine." },
       { grad: 3, sp: "Hva er Frida uenig med Malthe i, og hvilken begrunnelse har hun? Svar med to til fire setninger på norsk.", svar: "Frida synes at Malthe er for rask til å dømme. Hun tror at Alma var redd: Hvis hun sa det til inspektøren, kunne hun miste arbeidet. Dessuten skjønner hun ikke hvorfor Alma skulle ødelegge for en hun drakk kaffe med hver uke." },
       { grad: 4, sp: "Hvordan passer *Det er ganske vist!* til avisnotisen om Alma (kapittel 6)? Skriv 120–150 ord. Bruk ett sitat fra eventyret og marker det riktig.", svar: "Et godt svar viser at begge handler om noe lite som blir stort når det gjenfortelles: Notisen sier at en kvinne «skal ha» mistet en stilling, og alle leser det som at Alma gjorde det. Sitatet er ordrett, for eksempel «en lille Fjeder kan nok blive til fem Høns». Svaret kan også si hva som er ulikt: Her var det virkelig satt et komma." },
-      { grad: 5, sp: "Skriv et svar til Frida på norsk, 150–200 ord. Skriv slik at en dansk niendeklassing forstår: Unngå ord som er falske venner, og velg det ordet som ligner mest på dansk når du har to å velge mellom. Forklar etterpå tre av valgene dine.", svar: "Et godt svar unngår for eksempel *frokost* (skriv *morgenmat* eller *om morgenen*), *rar* og *må ikke*. Det velger *begynne* foran *starte* bare hvis det ligner mer, *spørre* foran *lure på*, og korte setninger. Svaret går inn på spørsmålet om Peder uten å gjette vilt." }
+      { grad: 5, sp: "Skriv et svar til Frida på norsk, 150–200 ord. Skriv slik at en dansk niendeklassing forstår: Unngå ord som er falske venner, og velg det ordet som ligner mest på dansk når du har to å velge mellom. Forklar etterpå tre av valgene dine.", svar: "Et godt svar unngår for eksempel *frokost* (skriv *morgenmat* eller *om morgenen*), *rar* og *må ikke*. Det velger ord som er nesten like på dansk, for eksempel *spørre* (*spørge*) foran *lure på*, og det har korte setninger. Svaret går inn på spørsmålet om Peder uten å gjette vilt." }
     ] },
     { navn: "Svensk", km: "KM14200 KM14193", inn: [
       `Fra Växjö kom det to ark. Det ene var skrevet av Elin. Det andre kommer vi til på slutten av kapitlet.`,
@@ -216,7 +216,7 @@ Legg merke til hva Ravdna gjør med ordet. Hun forklarer det først, viser det i
 
 ### Hvem forteller?
 
-I lang tid var det helst prester, forskere og reisende som skrev om samer. De så utenfra. Tidlig på 1900-tallet begynte samer å gi ut tekster selv. **Elsa Laula Renberg** skrev i 1904 et kampskrift på svensk med tittelen *Inför lif eller död?* (Foran liv eller død?). **Johan Turi** skrev den første boka på samisk som en same hadde skrevet, i 1910. Å fortelle selv er å bestemme hva som er viktig, og hva som ikke trenger å bli forklart.
+I lang tid var det helst prester, forskere og reisende som skrev om samer. De så utenfra. Tidlig på 1900-tallet begynte samer å gi ut tekster selv. **Elsa Laula Renberg** skrev i 1904 et kampskrift på svensk med tittelen *Inför lif eller död?* (Foran liv eller død?). **Johan Turi** ga i 1910 ut en bok på samisk om samenes liv, den første av sitt slag. Å fortelle selv er å bestemme hva som er viktig, og hva som ikke trenger å bli forklart.
 
 I dag skriver samiske forfattere romaner, dikt, barnebøker og teater om alt det andre forfattere skriver om. Noen skriver på samisk, noen på norsk, og noen på begge deler.`,
       { eks: "Hva mener Ravdna med siste linje: «Hun måtte bruke kaffekopper»?", los: ["**Hva står det?** Forfatteren av romanen kunne ikke samisk. Hun brukte kaffekopper.", "**Hva handler teksten om før dette?** Et ord for akkurat to som norsk mangler.", "**Hva viser kaffekoppene i romanen?** At Alma og Hanna hadde noe som bare var deres.", "**Sett sammen:** Når språket ikke har et ord for det, må forfatteren vise det med ting og handlinger.", "**Tolkning:** «Ravdna mener at romanen forsøker å si *moai* på norsk. Kaffekoppene gjør jobben som ett samisk ord kunne ha gjort.»"] },

@@ -147,7 +147,7 @@ Og kanskje er begge deler sant. En person i en god roman er sjelden bare én tin
       { tab: [["Synsvinkel", "Slik høres det ut", "Leseren får vite"], ["førsteperson (jeg)", "*Jeg* så henne lese det tre ganger.", "det én person så og tenkte"], ["tredjeperson, én person", "*Hun* leste det tre ganger. Det kunne ikke stemme.", "det samme, men fortelleren står litt utenfor"], ["allvitende", "Hun leste det tre ganger. I København satt Edvard og ante ingenting.", "alt, også det ingen av personene vet"]] },
       `### To utgaver av det samme jeg
 
-I *Seks ord* er det noe mer. Peder som *opplever*, er tolv år. Peder som *forteller*, er over sytti. Den ene står i døra med for store støvler. Den andre vet hvordan det gikk. Det heter det **opplevende** og det **fortellende** jeg.
+I *Seks ord* er det noe mer. Peder som *opplever*, er tolv år. Peder som *forteller*, er over sytti. Den ene går baklengs i vinden. Den andre vet hvordan det gikk. Det heter det **opplevende** og det **fortellende** jeg.
 
 > Jeg så henne lese det tre ganger. Så satte hun seg.
 
@@ -169,7 +169,7 @@ Ylva og Samir fikk i oppgave å skrive øyeblikket da konvolutten skifter hender
 
 ### Tid: framover og bakover
 
-Du har alt møtt **frampeket**, det lille varselet. Det motsatte heter **tilbakeblikk**: Fortellingen stopper, og vi får vite noe fra før. «Det var vinteren før, da det kom telegram til gamle Marit Nøst» er et tilbakeblikk. Det er der fordi leseren trenger å vite *hvorfor* Ylva mistenker Alma.
+Du har alt møtt **frampeket**, det lille varselet. Det motsatte heter **tilbakeblikk**: Fortellingen stopper, og vi får vite noe fra før. «Det var vinteren før, da det kom telegram til gamle Marit Nøst» er et tilbakeblikk. Det er der fordi leseren trenger å vite at Alma har gjort noe slikt før.
 
 Begge kan ødelegges av å bli forklart. «Lite visste hun at dette ville bli den verste dagen i livet hennes» er et frampek med blinkende lys. «Hun lot nøkkelen stå i døra. Hun skulle jo bare være borte en time» gjør samme jobben uten å rope.
 
@@ -189,7 +189,7 @@ Hun gikk inn i lyset.`, ["Nå *ser* vi at hun er nervøs.", "Frampek og tilbakeb
       { grad: 5, sp: "Skriv kvelden 13. november gjennom en ny person: inspektøren, moren til Peder, en nabo ved naustene eller den som sendte telegrammet i København. 250–300 ord. Du må ikke finne opp noe som strider mot det som står i utdragene, og du skal ikke avgjøre hvem som satte kommaet. Bruk ett frampek og ett tilbakeblikk.", svar: "Sjekk først fakta: linja nede til om kvelden, telegram 21.40, Peder ut 22.05, sterk vind, Hanna i kjøkkenvinduet. Et godt svar bruker det personen kan vite, og ikke mer: En nabo kan se en gutt gå baklengs, men ikke hva som står i konvolutten. Frampeket skal være så lite at leseren ikke er sikker på at det er et." }
     ], antall: [1, 1, 1, 0, 1] },
     { navn: "Test deg selv", km: "KM14193 KM14187 KM14194", inn: [
-      `Tiril skrev en kort novelle til kapittelprøven. Den er på omtrent 250 ord. Les den to ganger: først i vanlig fart, så med blyant.`,
+      `Tiril skrev en kort novelle til kapittelprøven. Den er på omtrent 200 ord. Les den to ganger: først i vanlig fart, så med blyant.`,
       { les: "Benken", av: "Tiril, 9B", tekst: BENKEN },
       `### Før du svarer
 
@@ -199,7 +199,7 @@ Når du skal skrive om en novelle, er det fristende å begynne å skrive med en 
 
 Vis hvor du ser det. Korte sitater er best, gjerne bare noen få ord midt i din egen setning: *Arnesen slutter å se på strekene som hærverk når han oppdager at de står «ytterst til venstre», der én får plass.* Et sitat på fem linjer gjør at det er novellen som svarer, ikke du.
 
-Skriv om teksten i presens: *Arnesen setter seg*, ikke *Arnesen satte seg*. Slik gjør man når man skriver om litteratur, for i boka skjer det på nytt hver gang noen leser. Forfatteren derimot hører hjemme i sin egen tid: *Tiril skrev* novellen i februar, men *Arnesen setter seg* hver gang.
+Skriv om teksten i presens: *Arnesen setter seg*, ikke *Arnesen satte seg*. Slik gjør man når man skriver om litteratur, for i boka skjer det på nytt hver gang noen leser. Forfatteren derimot hører hjemme i sin egen tid: *Tiril skrev* novellen i januar, men *Arnesen setter seg* hver gang.
 
 ### Middels eller godt?
 
@@ -208,7 +208,7 @@ Spørsmålet var: *Hvorfor legger Arnesen slipeklossen i lomma?*`,
       { feil: "Forfatteren har brukt symbol, frampek og undertekst for å gjøre teksten mer spennende.", rett: "Strekene blir et tegn på at gutten var der, og de er det eneste han «sier» før november.\n\nEt virkemiddel er ikke et svar. Si hva det gjør akkurat her." }
     ], oppg: [
       { grad: 1, sp: "Hvilken synsvinkel har «Benken»? Finn en setning som viser det.", svar: "Tredjeperson, én person: Vi følger Arnesen og får vite hva han tenker: «I september tenkte han på kniven.» Vi får aldri vite hva gutten tenker." },
-      { grad: 2, sp: "«Resten av benken var aldri full.» Hva får Arnesen vite, og hva får leseren vite?", svar: "At den som sitter ytterst til venstre, sitter alene. Det står ikke rett ut, men det ytterste stedet er valgt for å gi plass til andre som ikke kommer." },
+      { grad: 2, sp: "«Resten av benken var aldri full.» Hva får Arnesen vite, og hva får leseren vite?", svar: "Begge får vite at den som lager strekene, sitter alene. Arnesen oppdager det når han begynner å se etter. Leseren kan i tillegg tenke over hvorfor plassen er valgt: Den som setter seg ytterst, gjør plass til andre som ikke kommer." },
       { grad: 3, sp: "Gjør rede for tema og budskap i «Benken» med to–tre setninger. Bruk minst ett sitat.", svar: "For eksempel: Temaet er ensomhet og det å bli sett. Arnesen ser først bare «kniven», men oppdager etter hvert et menneske. Budskapet kan være at det skal lite til for å vise noen at du har lagt merke til dem." },
       { grad: 4, sp: "Sammenlign slutten i «Den femte kroken» og i «Benken». Hva er likt i det personene gjør, og hva er ulikt i det leseren får vite?", svar: "Likt: En handling sier det personene ikke sier. Barnet blir og ber om kaffe, og Arnesen lar strekene stå. Begge ødelegger ikke et merke: Nøkkelformen og strekene er spor etter noen. Ulikt: I «Den femte kroken» vet vi hva som er skjedd i familien. I «Benken» får vi aldri vite hvorfor gutten sitter alene. Den slutten er mer åpen." },
       { grad: 5, sp: "Skriv en novelle på 300–500 ord der en ting (ikke en nøkkel og ikke en benk) er med minst tre ganger og betyr noe annet til slutt enn i begynnelsen. Bruk én synsvinkel. Skriv etterpå fem setninger om hva du strøk, og hvorfor.", svar: "Vurder med listen fra kapitlet: Holder synsvinkelen? Er tingen gjentatt uten å bli forklart? Har slutten en handling i stedet for en forklaring? Det siste du bør stryke, er nesten alltid den siste setningen." }

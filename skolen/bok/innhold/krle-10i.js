@@ -6,7 +6,7 @@ BOKER["krle-10"].mer = [...(BOKER["krle-10"].mer || []), () => { const v = BOKER
 // Veien fra kvarts til tak
 const vei = () => { const l = [["Kvarts", "#cfd6da"], ["Silisium", "#8d9299"], ["Poly-|silisium", "#5b626b"], ["Skive", "#3c4c63"], ["Celle", FA.natt], ["Panel", FA.fjord]]; return fig(640, 176, l.map(([t, f], i) => { const x = 56 + i * 105.6, li = t.split("|"); return (i < 5 ? pil(x + 40, 62, x + 66, 62, FA.graa, 3.6) : "") + R(x - 38, 28, 76, 68, i === 2 ? "#5b626b" : f, 8, 2.4, S) + (i === 2 ? TX(x, 76, "?", { s: 40, v: 800, f: "#fff" }) : i === 0 ? P(`M${x - 18} 80L${x - 8} 44L${x + 6} 40L${x + 20} 80Z`, "#fff", 2.2, S) : i === 1 ? P(`M${x - 22} 78L${x - 12} 50H${x + 14}L${x + 22} 78Z`, "#c9ced3", 2.2, S) : i === 3 ? C(x, 62, 22, "#8da1bd", 2.2, "#fff") : L(`M${x - 24} 46H${x + 24}M${x - 24} 62H${x + 24}M${x - 24} 78H${x + 24}M${x - 12} 38V86M${x + 12} 38V86`, "#cfe0ea", 2.2)) + TL(x, 118, li, { s: 17.5, v: 700, lh: 21 }); }).join("") + TX(320, 166, "Ved spørsmålstegnet blandes råstoff fra mange fabrikker.", { s: 17.5, v: 500, f: SVAK }), { maks: 620, alt: "Seks ledd: kvarts, silisium, polysilisium, skive, celle, panel. Ved polysilisium står det et spørsmålstegn, for der blandes råstoff fra mange fabrikker." }); };
 // Avstemningen i FN
-const fn48 = () => { const rute = (i, f) => { const x = 14 + (i % 24) * 25.6, y = 12 + Math.floor(i / 24) * 30; return R(x, y, 19, 22, f, 3, 1.8, S); }; return fig(640, 134, Array.from({ length: 58 }, (_, i) => rute(i, i < 48 ? FA.fjord : i < 56 ? FA.gul : "#fffefa")).join("") + [["48 for", FA.fjord, 60], ["0 mot", null, 216], ["8 lot være å stemme", FA.gul, 330], ["2 var ikke der", "#fffefa", 524]].map(([t, f, x]) => (f ? R(x - 32, 107, 15, 17, f, 3, 1.8, S) : "") + TX(x - 10, 122, t, { a: "start", s: 17.5, v: 600 })).join(""), { maks: 620, alt: "58 ruter, én for hvert land som var med i FN. 48 stemte for, ingen mot, 8 lot være å stemme, og 2 var ikke til stede." }); };
+const fn48 = () => { const rute = (i, f) => { const x = 14 + (i % 24) * 25.6, y = 12 + Math.floor(i / 24) * 30; return R(x, y, 19, 22, f, 3, 1.8, S); }; return fig(640, 134, Array.from({ length: 58 }, (_, i) => rute(i, i < 48 ? FA.fjord : i < 56 ? FA.gul : "#fffefa")).join("") + [["48 for", FA.fjord, 46], ["0 mot", null, 158], ["8 lot være å stemme", FA.gul, 268], ["2 var ikke der", "#fffefa", 502]].map(([t, f, x]) => (f ? R(x - 32, 107, 15, 17, f, 3, 1.8, S) : "") + TX(x - 10, 122, t, { a: "start", s: 17.5, v: 600 })).join(""), { maks: 620, alt: "58 ruter, én for hvert land som var med i FN. 48 stemte for, ingen mot, 8 lot være å stemme, og 2 var ikke til stede." }); };
 // Elven: hjelpe nede, eller gå opp og se
 const elv = () => { const m = (x, y, f, a = "") => G(x, y, 1, C(0, -46, 9, FA.hud, 2.2, S) + P("M-9 0V-28Q-9 -36 0 -36T9 -28V0Z", f, 2.2, S) + a); return fig(640, 236, R(4, 4, 632, 228, "#dfe6cf", 10) + P("M4 96Q120 70 210 104T420 128T636 176V226Q520 214 410 178T200 154T4 146Z", "#6fa3b8", 2.6, "#456f81") + L("M40 112q14 -6 28 0M150 116q14 -6 28 0M300 146q14 -6 28 0M470 178q14 -6 28 0", "#cfe6ee", 3) + G(286, 134, 1, C(0, 0, 9, FA.hud, 2.2, S) + L("M-8 10L-16 -4M8 10L16 -4", FA.hud, 4.5)) + G(430, 160, 1, C(0, 0, 9, "#8a5f42", 2.2, S) + L("M-8 10L-16 -4M8 10L16 -4", "#8a5f42", 4.5)) + m(560, 170, FA.rod, L("M-8 -26L-34 -10", FA.hud, 5)) + m(604, 178, FA.natt) + m(70, 84, FA.gul, L("M8 -28L24 -36", FA.hud, 5)) + P("M128 78V46H198V82Z", "#b98a5c", 2.4, S) + L("M128 46L163 24L198 46", S, 3) + TX(20, 214, "Hvem er det som dytter?", { a: "start", s: 18, v: 700, f: S }) + TX(616, 100, "Få dem opp!", { a: "end", s: 18, v: 700, f: S }), { maks: 580, alt: "En elv. Nederst til høyre drar to mennesker andre opp av vannet. Øverst til venstre går en person oppover langs elven mot et hus. Der står det: Hvem er det som dytter?" }); };
 return [
@@ -28,16 +28,15 @@ return [
 
     Møtet er torsdag 29. april. Du trenger ikke møte. Ta med genser hvis du gjør det, for varmen i kulturhuset er også på budsjettet.` },
     `Panelene kan lage omtrent like mye strøm som sju eneboliger bruker. Det er bra for klimaet. Men en del av verdens råstoff til solceller kommer fra et sted der det finnes sterke grunner til å tro at mennesker blir tvunget til å arbeide.`,
-    { f: vei(), t: "Veien fra stein til panel" },
     { gjor: "Skriv **Sak 9, før**. Ranger tre ting fra viktigst til minst viktig: klimaet, arbeiderne og barna i Elvesund. Var det lett?", navn: "Din stemme, før" }
   ],
   del: [
   { navn: "Hvor sikre må vi være?", km: "KM14621 KM14625", inn: [
     `Máret Olsen er byggingeniør og hadde lest alt. «Jeg får tak i alle papirer på skruene», sa hun. «Men ikke på det viktigste.»
 
-    **Polysilisium** er renset silisium, stoffet de fleste solceller er laget av. Forskere ved Sheffield Hallam-universitetet i England regnet ut at omtrent 35 prosent av verdens polysilisium i 2022 kom fra regionen **Xinjiang** vest i Kina. Der bor blant andre **uigurene**, et folk der de fleste er muslimer.
-
-    I august 2022 kom FNs høykommissær for menneskerettigheter med en rapport om Xinjiang. Den sier at det er skjedd alvorlige brudd på menneskerettighetene, blant annet at svært mange er blitt sperret inne uten vanlig rettssak, og at det er tegn til tvang i arbeidsordningene. Rapporten sier at det kan være forbrytelser mot menneskeheten. Kinas myndigheter avviser det. De sier at det dreier seg om yrkesopplæring og kamp mot terror. Uavhengige journalister og forskere får ikke undersøke fritt.
+    **Polysilisium** er renset silisium, stoffet de fleste solceller er laget av. Forskere ved Sheffield Hallam-universitetet i England regnet ut at omtrent 35 prosent av verdens polysilisium i 2022 kom fra regionen **Xinjiang** vest i Kina. Der bor blant andre **uigurene**, et folk der de fleste er muslimer.`,
+    { f: vei(), t: "Veien fra stein til panel" },
+    `I august 2022 kom FNs høykommissær for menneskerettigheter med en rapport om Xinjiang. Den sier at det er skjedd alvorlige brudd på menneskerettighetene, blant annet at svært mange er blitt sperret inne uten vanlig rettssak, og at det er tegn til tvang i arbeidsordningene. Rapporten sier at det kan være forbrytelser mot menneskeheten. Kinas myndigheter avviser det. De sier at det dreier seg om yrkesopplæring og kamp mot terror. Uavhengige journalister og forskere får ikke undersøke fritt.
 
     ### Å handle uten å være sikker
     Her er det nyttig å skille mellom fire ting:
@@ -124,7 +123,7 @@ return [
   { navn: "Test deg selv", inn: [
     `Møtet varte i tre timer. Terje stemte for de billige i den første runden og skiftet mening i den andre. «Jeg er rørlegger», sa han. «Hadde noen solgt meg rør de ikke visste hva var laget av, hadde jeg aldri skrudd dem inn i huset til folk.»
 
-    Johannes stemte for å vente. Han hadde aldri sett et panel overleve en vinter, og han ville gjerne gjøre det én gang før han betalte for det.
+    Johannes stemte for å vente. Han hadde aldri sett et panel overleve en vinter, og han ville gjerne se det én gang før han betalte for det.
 
     Birger telte stemmene. Så ble han stående med den siste lappen litt lenger enn de andre. Den hadde alltid vært blank. Denne gangen sto det ett ord på den, skrevet med blyant: *Nesten.*
 
@@ -151,10 +150,10 @@ return [
     Et tall gjør en presentasjon sterkere, men bare hvis du kan svare på tre spørsmål: *Hvem har telt? Når? Og hva er det egentlig de har telt?*
 
     > **Svakt:** «Mesteparten av solcellene lages av slaver i Kina.»
-    >
+
     > **Sterkt:** «Forskere ved Sheffield Hallam-universitetet regnet ut at omtrent 35 prosent av råstoffet til solceller kom fra Xinjiang i 2022. Det betyr ikke at alt er laget med tvang, men FN har beskrevet alvorlige brudd i regionen. Derfor mener jeg at den som kjøper, bør kreve papirer.»
 
-    Det første er kortere, og det er feil. Det andre tåler et oppfølgingsspørsmål.`,
+    Det første er kortere, og det er feil. Det andre tåler et oppfølgingsspørsmål, og det sier samtidig hva tallet *ikke* viser.`,
     { gjor: "Skriv **Sak 9, etter**. Er rangeringen din den samme? Skriv også hvem i saken som *ikke* ble hørt.", navn: "Din stemme, etter" }
   ], oppg: [
     { grad: 1, sp: "Når ble Verdenserklæringen om menneskerettighetene vedtatt, og hva er forskjellen på en *erklæring* og en *konvensjon*?", svar: "10. desember 1948. En erklæring er et felles løfte. En konvensjon er en avtale som landene må følge når de har godtatt den." },
@@ -164,12 +163,11 @@ return [
     { grad: 5, sp: "«Vi kan ikke redde verden med et skoletak.» Skriv et svar på 120–160 ord. Bruk Iris Marion Young, ett tall med kilde og ett perspektiv fra en religion.", svar: "Et godt svar er enig i det som er sant, nemlig at ett tak betyr lite, og viser hva som likevel følger. For eksempel: «Nei. Men Iris Marion Young skriver at ansvaret er større når vi kan få til noe *sammen*. Omtrent 35 prosent av råstoffet til solceller kom fra Xinjiang i 2022, ifølge Sheffield Hallam-universitetet. Selgerne begynner å skaffe papirer den dagen mange nok spør, og vi er én av dem som spør. Rabbi Tarfon sa at du ikke er pålagt å fullføre arbeidet, men at du heller ikke er fri til å la det ligge. Et tak er ikke hele arbeidet. Det er 400 kvadratmeter av det. Og hver eneste elev som går her de neste tretti årene, kan se opp og få vite hvorfor det tok ett år ekstra.»" }
   ] }
   ], sam: [
-    "Skill mellom det vi **vet**, det vi har **god grunn til å tro**, og det vi **ikke vet**. Hvor mye bevis du trenger, avhenger av hva som skjer hvis du tar feil.",
-    "**Iris Marion Young**: Den som er en del av et system, har ansvar *forover*, også uten å være skyldig.",
-    "**Verdenserklæringen om menneskerettighetene** ble vedtatt 10. desember 1948. Folk med ulike livssyn ble enige om rettighetene, men ikke om begrunnelsen.",
-    "En **erklæring** er et løfte. En **konvensjon** er bindende for land som godtar den.",
+    "Skill mellom det vi **vet**, det vi har **god grunn til å tro**, og det vi **ikke vet**.",
+    "**Iris Marion Young**: Den som er del av et system, har ansvar *forover*, også uten skyld.",
+    "**Verdenserklæringen om menneskerettighetene** ble vedtatt 10. desember 1948. En **erklæring** er et løfte, en **konvensjon** er bindende.",
     "Noen rettigheter er **absolutte**, som forbudet mot tortur. Andre må **veies** når de kolliderer.",
-    "Det er forskjell på å hjelpe den som er rammet, og å endre det som rammer. Religionene har tradisjoner for begge.",
+    "Det er forskjell på å hjelpe den som er rammet, og å endre det som rammer.",
     "**Bærekraft** er rettferdighet i tid. **Hans Jonas** ville at vi skulle tenke på dem som ikke er født."
   ] }
 ]; }];

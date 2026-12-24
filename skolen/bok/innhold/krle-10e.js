@@ -153,7 +153,7 @@ return [
     **6.** «Jeg lurer på hva jentene i sjuende klasse tenker når gardinene trekkes for.»` },
     `Kari Falch ga dem en enkel prøve. Et **argument** har to deler: en påstand og en grunn. Kan du sette *fordi* mellom dem, og blir grunnen stående når du bytter ut hvem det handler om? Da er det et argument. Kommentar 1 har ingen grunn. Den sier bare hvem som ikke er ønsket.
 
-    «Nummer 3 har en grunn», sa Terje. «Det er omtrent det jeg selv sa i september.»
+    «Nummer 3 har en grunn», sa Terje. «Det er omtrent det jeg selv sa for en time siden.»
 
     «Ja», sa Kari. «Og hva synes du om den nå, når det er en annen som sier den?»
 
@@ -168,25 +168,29 @@ return [
     I dette emnet er det lett å bli forsiktig på feil måte, så man ikke sier noe. Vær heller nøyaktig. Bruk tre slags setninger, og hold dem fra hverandre:
 
     > «Den katolske kirke **lærer** at ekteskapet er for mann og kvinne.» (lære)
-    >
+
     > «**Mange** katolikker er uenige i det.» (mennesker)
-    >
+
     > «**Jeg** mener at …, **fordi** …» (deg selv, hvis du vil)
 
     Regn alltid med at det sitter noen i rommet som dette handler om. Det betyr ikke at du må la være å si noe. Det betyr at du skal kunne si det til *dem*.`,
+    { eks: "Sensor spør: «Hva mener religionene om likestilling?» Svar med de tre slagene setninger.", los: [
+      "**Gjør spørsmålet mindre:** «Religionene mener ikke én ting. Kan jeg ta kristendom og islam, og hvem som kan lede bønnen?»",
+      "**Lære:** «Den katolske kirke vier bare menn til prester. De fleste muslimske lærde mener at en mann skal lede bønnen når menn og kvinner ber sammen.»",
+      "**Mennesker:** «Den norske kirke har hatt kvinnelige prester siden 1961. I New York ledet amina wadud en felles fredagsbønn i 2005. Noen gledet seg, og mange var uenige.»",
+      "**Deg selv, hvis du vil:** «Jeg legger merke til at begge sider viser til den samme boka, i begge religionene.»"] },
     { gjor: "Skriv **Sak 5, etter**. Fant du en ramme du hadde feil? Skriv hva saken *egentlig* handler om, etter ditt syn, i én setning.", navn: "Din stemme, etter" }
   ], oppg: [
-    { grad: 3, sp: "Hvilke av de seks kommentarene er argumenter, og hvilke er ikke? Forklar kort.", svar: "2 er en erfaring som støtter timen, og kan bygges ut til et argument. 4 er et argument om at det koster lite. 6 er et argument i form av et spørsmål: hva barn lærer. 3 ligner et argument, men sammenligner to ulike ting uten å begrunne det. 5 bygger på at bare det som står ordrett i en hellig tekst, kan være viktig for troende, og det stemmer ikke. 1 er ikke et argument, men en avvisning, og den treffer heller ikke: Omtrent halvparten av dem som skrev under, er ikke muslimer, og mange er født i Elvesund." },
+    { grad: 3, sp: "Hvilke av de seks kommentarene er argumenter, og hvilke er ikke? Forklar kort.", svar: "2 er en erfaring som støtter timen, og kan bygges ut til et argument. 4 er et argument om at det koster lite. 6 er et argument i form av et spørsmål: hva barn lærer. 3 ligner et argument, men sammenligner to ulike ting uten å begrunne det. 5 bygger på at bare det som står ordrett i en hellig tekst, kan være viktig for troende, og det stemmer ikke. 1 er ikke et argument, men en avvisning, og den treffer heller ikke: Omtrent halvparten av dem som skrev under, er ikke muslimer, og hjemme er Elvesund for dem alle." },
     { grad: 1, sp: "Hva er forskjellen på *kjønnsidentitet* og *seksuell orientering*?", svar: "Kjønnsidentitet handler om hvilket kjønn man er. Seksuell orientering handler om hvem man blir tiltrukket av." },
     { grad: 2, sp: "Nevn én religiøs skikkelse som har argumentert for at kvinner kan lede, og én som har argumentert mot. Hva bygde de på?", svar: "For eksempel Regina Jonas, som bygde på jødiske lovtekster, og pave Johannes Paul 2., som bygde på at Jesus valgte menn til apostler, og på kirkens tradisjon." },
     { grad: 4, sp: "Lag et eksempel på en sak der forskjellsbehandling *stopper* i den andre porten, og forklar hvorfor.", svar: "For eksempel: Et treningssenter nekter kvinner med hijab å bruke tredemølla av hensyn til sikkerheten. Formålet, sikkerhet, er saklig. Men det finnes en mildere måte: en hijab laget for sport. Regelen er derfor ikke nødvendig." },
     { grad: 5, sp: "«I religionene er kjønn viktigere enn mennesket.» Drøft påstanden. Bruk eksempler fra to religioner og ett livssyn, og vis uenighet innenfor minst ett av dem.", svar: "Et godt svar viser at noen religiøse regler skiller etter kjønn, for eksempel hvem som kan være katolsk prest eller hvor man sitter i en ortodoks synagoge. Det viser også at de samme religionene lærer at alle er skapt av Gud og har samme verd, og at Regina Jonas og amina wadud brukte nettopp det. Humanismen legger vekt på enkeltmennesket, men også der har det vært få kvinner blant lederne i lange perioder. En mulig konklusjon er at det ikke er religionen, men hvem som får tolke den, som avgjør." }
   ] }
   ], sam: [
-    "**Formell likhet** er like regler. **Reell likhet** er like muligheter. Forskjellsbehandling kan være lovlig hvis den er **saklig**, **nødvendig** og **rimelig**.",
-    "En **ramme** er det vi tror en sak handler om. Spør om den er riktig.",
+    "**Formell likhet** er like regler. **Reell likhet** er like muligheter.",
     "Troende legger ulik vekt på **teksten**, **tradisjonen** og **erfaringen**. Derfor går uenighet om kjønn ofte *innenfor* religionene.",
-    "Regina Jonas, amina wadud og Dhammananda argumenterte for kvinnelige ledere med egne kilder. Den katolske kirke mener at den ikke kan vie kvinner til prester.",
+    "Regina Jonas, amina wadud og Dhammananda argumenterte for kvinnelige ledere med egne kilder.",
     "**Kjønnsidentitet**, **seksuell orientering** og **kjønnsroller** er tre ulike ting.",
     "Skill mellom **lære**, **liv** og **lov**. Trosfriheten gir rett til å mene, men aldri til å tvinge.",
     "Et **arrangert** ekteskap kan man si nei til. Et **tvangsekteskap** kan man ikke. Hjelp: **116 111**, hele døgnet."

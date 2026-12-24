@@ -29,7 +29,7 @@ Hanna Lind hadde en plass som ventet i København og en bror som sto på kaia hv
 Hvem som satte kommaet, må dere avgjøre. Der er det tvil, og det sier jeg heller enn å late som. Men på det andre punktet er det ingen tvil om hva som skjedde. Det er bare spørsmål om hva vi skal kalle det.
 
 Den som lyver, tar noe fra deg. Den som tier, lar deg miste det selv. Jeg vet ikke hva som er verst. Jeg vet hva som er lettest å tilgi seg selv for.`;
-const SUNN = nn(`Ærede rett.
+const SUNN = nn(`Kjære meddommarar.
 
 Aktor har talt dagar. Eg vil heller sjå på eit menneske.
 
@@ -108,7 +108,7 @@ Den som bare kjenner sin egen side av en sak, kjenner den dårlig. Prøv å si m
 - **Patos** er følelsene du vekker.
 
 Nå skal du bruke dem selv. Her er åpningen Sunniva skrev den første kvelden, omsatt til bokmål av Ravdna, som syntes at flere burde få glede av den:`,
-      { f: merk9(`Er det slik vi vil ha det? Skal vi virkelig dømme en uskyldig, ung, ensom, forlatt og modig kvinne? [1] Har vi ikke noe hjerte? Aldri i verden! [2] Alma var verdens mest nøyaktige menneske og den beste venninna noen kunne ha. [3] Mørket lå som et teppe av sorg over øya. [4]`, ["Fem adjektiver. Etter det tredje hører ingen etter.", "To spørsmål til og et utrop. Alt er skrudd helt opp fra første setning.", "Overdrivelse som er lett å ta: Den beste venninna sa ikke fra.", "Pent, men det finnes ikke i boka."], { tittel: "Første kveld" }) },
+      { f: merk9(`Er det slik vi vil ha det? Skal vi virkelig dømme en uskyldig, ung, ensom, forlatt og modig kvinne? [1] Har vi ikke noe hjerte? Aldri i verden! [2] Alma var verdens mest nøyaktige menneske og den beste venninna noen kunne ha. [3] Mørket lå som et teppe av sorg over øya. [4]`, ["Fem adjektiver. Etter det tredje hører ingen etter.", "Tre spørsmål og et utrop. Alt er skrudd helt opp fra første setning.", "Overdrivelse som er lett å ta: Den beste venninna sa ikke fra.", "Pent, men det finnes ikke i boka."], { tittel: "Første kveld" }) },
       `Ravdna leste den to ganger og sa: «Jeg fikk lyst til å dømme henne, og det er meg som er på din side.»
 
 ### Verktøyene
@@ -277,7 +277,7 @@ Får du spørsmål om en meningstekst, vil de som regel vite fire ting. Du har �
       { tab: [["De spør om", "Du ser etter"], ["Hva mener skribenten?", "påstanden, gjerne mot slutten (10A)"], ["Hvordan virker språket?", "to grep med virkning (10B, 10C)"], ["Hvordan er den bygd?", "ramme, vending, avveiing (10D)"], ["Hva mener du selv?", "et svar til det beste argumentet (10A)"]] },
       `Det siste punktet er det mange hopper over. Du blir ikke bedømt etter om du er enig, men etter om du svarer på det teksten faktisk sier.
 
-Nå er det bare én rettsdag igjen. Finn fram notatene dine, og se på spalten «Jeg tror». Er det noe der som burde ha stått i «Det står», eller omvendt?`
+Nå er det bare én rettsdag igjen, og ingen får legge fram noe nytt. Det du har, er det du selv har skrevet ned underveis. Finn fram notatene dine, og se på spalten «Jeg tror». Er det noe der som burde ha stått i «Det står», eller omvendt?`
     ], oppg: [
       { grad: 1, sp: "Svar kort:\na) Hvor mange i klassen skrev Alma på lappen?\nb) Hva har Tiril skrevet bak navnet?\nc) Hvilket ord har hun sagt elleve ganger?", svar: "a) 22 av 26 b) «side 7» c) «Ingenting»" },
       { grad: 2, sp: "Finn setningen der Tiril tydeligst sier hva hun mener vi bør gjøre.", svar: "«Kanskje holder det å huske hvor mye vi har lest når vi mener det.»" },

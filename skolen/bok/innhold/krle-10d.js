@@ -5,7 +5,7 @@ BOKER["krle-10"].mer = [...(BOKER["krle-10"].mer || []), () => { const v = BOKER
 // Kaia med tre lykter
 const lykter = () => fig(640, 250, klipp(R(4, 4, 632, 242, "#000", 10), R(0, 0, 640, 250, "#1d3047") + C(520, 58, 24, "#f1e6c4") + P("M0 126L70 92L128 120L210 70L300 122L388 88L470 124L560 96L640 124V150H0Z", "#142336") + R(0, 146, 640, 104, "#22405a") + [160, 172, 188].map((y, i) => L(`M${20 + i * 30} ${y}h90M${240 + i * 40} ${y + 5}h120M${470 - i * 30} ${y - 2}h100`, "#35607f", 2.4)).join("") + R(0, 200, 640, 50, "#6d5138") + L("M0 218H640M0 236H640", "#4b3625", 2.4) + [200, 320, 440].map(x => E(x, 196, 44, 15, "#f2c65a", 0, "none", `opacity=".28"`) + R(x - 14, 162, 28, 38, "#f6d678", 3, 2.6, "#1a1a1a") + L(`M${x - 18} 162h36M${x - 18} 200h36M${x} 162v38`, "#1a1a1a", 3) + P(`M${x - 12} 160L${x} 148L${x + 12} 160Z`, "#1a1a1a") + C(x, 142, 6, "none", 2.6, "#1a1a1a")).join("")), { maks: 600, alt: "Tre tente lykter på en kai om kvelden. Fjell, måne og svart vann bak." });
 // Livssynsåpent og livssynsnøytralt
-const rom = () => { const hus = (x, t, u, inn) => R(x, 44, 300, 170, "#f7f2e6", 6, 2.6, S) + TX(x + 150, 30, t, { s: 20, v: 800, f: FA.rod }) + inn + TX(x + 150, 240, u, { s: 17.5, v: 600 }); const st = [["kors", 60], ["maane", 120], ["stjerne", 180], ["menneske", 240]]; const tegn = (n, x) => n === "kors" ? L(`M${x} 92v56M${x - 16} 110h32`, FA.natt, 5) : n === "maane" ? P(`M${x + 12} 96a24 24 0 1 0 0 48a19 19 0 1 1 0 -48Z`, FA.gronn) : n === "stjerne" ? L(`M${x} 94l21 37h-42ZM${x} 146l21 -37h-42Z`, FA.gul, 4) : C(x, 102, 10, FA.lilla) + L(`M${x} 114v20M${x - 16} 108l16 12l16 -12M${x} 134l-12 16M${x} 134l12 16`, FA.lilla, 5); return fig(640, 256, hus(6, "Livssynsåpent", "Alle får vise hva de bærer på", st.map(([n, x]) => C(6 + x, 120, 28, "#fff", 2, "#cbbf9f") + tegn(n, 6 + x)).join("") + R(26, 176, 260, 10, "#b98f5e", 3)) + hus(334, "Livssynsnøytralt", "Ingen viser det, rommet er likt for alle", st.map(([, x]) => C(334 + x, 120, 28, "#fff", 2, "#cbbf9f")).join("") + R(354, 176, 260, 10, "#b98f5e", 3)), { maks: 600, alt: "To rom. I det livssynsåpne rommet står fire tegn synlig ved siden av hverandre: kors, halvmåne, davidsstjerne og et menneske. I det livssynsnøytrale rommet er de samme fire plassene tomme." }); };
+const rom = () => { const hus = (x, t, u, inn) => R(x, 44, 300, 170, "#f7f2e6", 6, 2.6, S) + TX(x + 150, 30, t, { s: 20, v: 800, f: FA.rod }) + inn + TX(x + 150, 240, u, { s: 17.5, v: 600 }); const st = [["kors", 60], ["maane", 120], ["stjerne", 180], ["menneske", 240]]; const tegn = (n, x) => n === "kors" ? L(`M${x} 92v56M${x - 16} 110h32`, FA.natt, 5) : n === "maane" ? P(`M${x + 12} 100A24 24 0 1 0 ${x + 12} 140A21 21 0 1 1 ${x + 12} 100Z`, FA.gronn) : n === "stjerne" ? L(`M${x} 94l21 37h-42ZM${x} 146l21 -37h-42Z`, FA.gul, 4) : C(x, 102, 10, FA.lilla) + L(`M${x} 114v20M${x - 16} 108l16 12l16 -12M${x} 134l-12 16M${x} 134l12 16`, FA.lilla, 5); return fig(640, 256, hus(6, "Livssynsåpent", "Alle får vise hva de bærer på", st.map(([n, x]) => C(6 + x, 120, 28, "#fff", 2, "#cbbf9f") + tegn(n, 6 + x)).join("") + R(26, 176, 260, 10, "#b98f5e", 3)) + hus(334, "Livssynsnøytralt", "Ingen viser det, rommet er likt for alle", st.map(([, x]) => C(334 + x, 120, 28, "#fff", 2, "#cbbf9f")).join("") + R(354, 176, 260, 10, "#b98f5e", 3)), { maks: 600, alt: "To rom. I det livssynsåpne rommet står fire tegn synlig ved siden av hverandre: kors, halvmåne, davidsstjerne og et menneske. I det livssynsnøytrale rommet er de samme fire plassene tomme." }); };
 // Innholdet i en pilegrimssekk
 const sekk = () => { const m = (x, y, t, a = "start") => TX(x, y, t, { a, s: 17.5, v: 700 }); return fig(640, 250, R(222, 30, 196, 206, FA.fjord, 34, 3, S) + P("M270 32Q270 4 320 4T370 32", "none", 6, S) + R(222, 74, 196, 14, mork(FA.fjord, .2), 0, 2.4, S) + R(248, 146, 144, 76, lys(FA.fjord, .2), 10, 2.6, S) + L("M248 170H392", S, 2.4) + R(312, 80, 16, 28, FA.gul, 3, 2.2, S) + G(100, 66, 1, R(-34, -26, 68, 52, "#f6efdc", 3, 2.4, S) + C(-12, -6, 9, FA.rod, 2) + C(12, 8, 9, FA.natt, 2) + L("M6 -12h18M-22 16h16", S, 2)) + m(100, 118, "Pass med stempler", "middle") + G(100, 180, 1, P("M-28 8Q-30 -16 -4 -18T28 2Q26 18 2 18T-28 8Z", FA.graa, 2.6, S) + L("M-12 -6q10 -6 20 0", "#fff", 2.4)) + m(100, 224, "En stein hjemmefra", "middle") + G(540, 62, 1, R(-26, -30, 52, 60, FA.natt, 3, 2.4, S) + L("M0 -18v30M-10 -8h20", FA.gul, 4)) + m(540, 118, "Bestemors salmebok", "middle") + G(540, 178, 1, R(-34, -12, 68, 24, "#efc7a4", 12, 2.4, S) + R(-12, -12, 24, 24, "#e2ae85", 0, 1.6, S) + [[-5, -4], [5, -4], [-5, 5], [5, 5]].map(([x, y]) => C(x, y, 1.6, S)).join("")) + m(540, 224, "Gnagsårplaster", "middle") + pil(144, 66, 214, 84, FA.graa, 3) + pil(140, 180, 214, 168, FA.graa, 3) + pil(500, 66, 426, 84, FA.graa, 3) + pil(496, 178, 426, 168, FA.graa, 3), { maks: 580, alt: "En ryggsekk og fire ting: et pilegrimspass med stempler, en stein hjemmefra, bestemors salmebok og gnagsårplaster." }); };
 return [
@@ -23,9 +23,7 @@ return [
 
     Panelet skal gi et råd. Vi møtes torsdag 26. november. Saken etter det, sak 5, flytter jeg fram til 10. desember, for den 17. er vi alle et annet sted.
 
-    Du trenger ikke møte. På kaia er alle velkommen.
-
-    B.S.` },
+    Du trenger ikke møte. På kaia er alle velkommen. B.S.` },
     `Moren til Aksel skrev at han var konfirmert humanistisk, og at han ville ha ledd hvis noen ba for ham. Kona til Tomasz ba om en messe. Moren til Yusuf bor i Bergen. Hun skrev bare én linje, og broren hans oversatte: «Han er ikke funnet. Havet er graven hans. Vi vil stå der han er.»`,
     { f: lykter(), t: "Kaia i Elvesund. Tegnet etter et bilde i Elvesund Blad." },
     { gjor: "Skriv **Sak 4, før**. Skriv også hvem du tenkte mest på da du bestemte deg.", navn: "Din stemme, før" }
@@ -205,7 +203,7 @@ return [
     `### Øv til samtalen: når temaet er tungt
     Du kan få et spørsmål om døden, sorg eller noe annet som ligger nær. Du trenger ikke fortelle om deg selv. En setning som setter en grense, er helt i orden, og den er ikke et minus: «Jeg vil heller bruke et eksempel fra boka enn fra mitt eget liv.»
 
-    Velg ord som ville tålt at noen i rommet har mistet noen. Si *døde* i stedet for *gikk bort* hvis du vil være tydelig, og *mange tror* i stedet for *han er*. Vær like nøyaktig som ellers. Folk som sørger, fortjener presisjon.`,
+    Velg ord som ville tålt at noen i rommet har mistet noen. Si *døde* i stedet for *gikk bort* hvis du vil være tydelig, og *mange tror* i stedet for *han er*. Folk som sørger, fortjener presisjon.`,
     { gjor: "Skriv **Sak 4, etter**. Har du noen gang vært med på en markering som var god? Skriv ned én ting som gjorde den god. Du trenger ikke vise det til noen.", navn: "Din stemme, etter" }
   ], oppg: [
     { grad: 1, sp: "Hvilke tre begrunnelser for etikk bruker livssynshumanister ofte?", svar: "Fornuften, medfølelsen og erfaringen." },
@@ -216,12 +214,12 @@ return [
     { grad: 5, sp: "Du skal svare på dette i en samtale: «Klarer et samfunn seg uten religion når noe virkelig vondt skjer?» Skriv tre stikkord, og hold svaret på to minutter. Ta med ett religiøst og ett ikke-religiøst eksempel.", svar: "Stikkord kan være: rosetoget, Nesodden, begge deler. Et godt svar viser at mennesker uten religion også lager ritualer og finner trøst, for eksempel med roser eller en humanistisk gravferd. Det viser også at religionene har språk, steder og erfaring som mange griper til, også folk som ellers ikke tror. Det kan ende med at samfunnet klarer seg best når ingen av delene må gjemmes. En annen konklusjon er like god hvis eksemplene bærer den." }
   ] }
   ], sam: [
-    "Et **ritual** samler folk, sier det høyt, gir kroppen noe å gjøre og setter en grense. For mange troende gjør det også noe for den døde.",
-    "**Spontane minnesteder** og markeringer som rosetoget i 2011 viser at ritualer oppstår også uten trossamfunn.",
+    "Et **ritual** samler folk, sier det høyt, gir kroppen noe å gjøre og setter en grense.",
+    "**Spontane minnesteder** og rosetoget i 2011 viser at ritualer også oppstår uten trossamfunn.",
     "Platon spurte: **Er det gode godt fordi Gud vil det, eller vil Gud det fordi det er godt?** Humanister begrunner etikk med fornuft, medfølelse og erfaring.",
-    "Det finnes flere **ikke-religiøse livssyn**: livssynshumanisme, materialisme, eksistensialisme og marxisme. *Ateist* sier bare noe om gud.",
-    "**Folkereligiøsitet** er det folk gjør i hverdagen. **Individualisert** religion er satt sammen av den enkelte. Praksiser som yoga kan løsnes fra roten sin.",
-    "**Livssynsåpent** betyr at alle får vise det, **livssynsnøytralt** at ingen gjør det. Begge er standpunkter med styrker og svakheter.",
+    "Det finnes flere **ikke-religiøse livssyn**: livssynshumanisme, materialisme, eksistensialisme og marxisme.",
+    "**Folkereligiøsitet** er det folk gjør i hverdagen. **Individualisert** religion er satt sammen av den enkelte.",
+    "**Livssynsåpent** betyr at alle får vise det, **livssynsnøytralt** at ingen gjør det.",
     "**Tros- og livssynsfrihet** verner både den som tror, den som skifter tro, og den som ikke tror."
   ] }
 ]; }];

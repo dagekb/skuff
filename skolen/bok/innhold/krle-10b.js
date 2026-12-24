@@ -228,15 +228,18 @@ return [
 
     **Kronen** kjøpes ikke. Leverandøren har fått beskjed og tok det pent.` },
     { f: stemmer([["Som foreslått", 2], ["Annet innhold", 7], ["Nei", 2]]), t: "Resultatet i sak 2" },
-    { les: "Til vara", av: "Skrevet for hånd nederst på protokollen", tekst: `Før noen spør: Én lapp var blank. Det er lov.
-
-    B.S.` },
+    { les: "Til vara", av: "Skrevet for hånd nederst på protokollen", tekst: `Før noen spør: Én lapp var blank. Det er lov. B.S.` },
     `### Øv til samtalen: når noen spør «hvorfor?»
     «Hvorfor ble Norge kristent?» er et kort spørsmål med et langt svar. Den som begynner på det første årstallet, blir gjerne sittende fast i 1030. Begynn heller med å si *hvor mange* årsaker du vil snakke om. Da vet både du og den som hører på, hvor dere er.
 
     > «Jeg vil trekke fram tre årsaker. Den første lå der lenge: kontakt med kristne land. Den andre er makt: Kongene hadde nytte av én lov og én kirke. Den tredje er tvang. Den viktigste mener jeg er den første, for den ville ha virket også uten Olav.»
 
     Legg merke til den siste setningen. Å ramse opp årsaker er å *gjøre rede*. Å si hvilken som var viktigst, og hvorfor, er å *drøfte*. Mange stanser rett før det, og da er halve jobben gjort.`,
+    { eks: "Var reformasjonen i 1537 mest tro eller mest makt? Gå fra å ramse opp til å drøfte.", los: [
+      "**Ramse opp:** Kongen hadde vunnet en borgerkrig og trengte penger. Kirken eide mye jord. Luthers tanker hadde spredt seg.",
+      "**Sortere:** De to første årsakene handler om makt, den siste om tro.",
+      "**Veie:** I Norge var det få som hadde bedt om endringen. Derfor veier makten tyngst *her*. I Tyskland veide troen mer.",
+      "**Ta et forbehold:** Kongen var selv overbevist lutheraner. På hans tid var tro og styring av landet nesten samme sak."] },
     { gjor: "Skriv **Sak 2, etter**. Hva ville du ha feiret, markert eller latt være? Bruk minst ett av spørsmålene fra modellen når du begrunner.", navn: "Din stemme, etter" }
   ], oppg: [
     { grad: 2, sp: "Finn fire faktafeil i talen fra balkongen, og rett dem.", svar: "For eksempel: 1) Norge ble ikke kristent på én dag. Det var en prosess over omtrent to hundre år. 2) Det var kristne på begge sider på Stiklestad. 3) Folket krevde ikke reformasjonen i 1537. Den kom som en ordre fra kongen. 4) Det var ikke plass til alle: Religiøse møter uten prestens tillatelse var ulovlige fra 1741 til 1842, og jøder fikk ikke komme til landet før 1851. Troen har heller ikke vært den samme, og i nord levde den samiske religionen videre." },
@@ -248,10 +251,10 @@ return [
   ], sam: [
     "Til en **historisk endring** spør du etter årsaker, aktører, følger og det som *ikke* endret seg.",
     "**Kristningen** av Norge tok omtrent to hundre år. Moster ca. 1024 og Stiklestad 1030 er merkepunkter. Slaget handlet mest om makt.",
-    "Endringer kan komme **ovenfra** (reformasjonen 1537), **nedenfra** (Hauge), **utenfra** (innvandring) og **innenfra** (ny tolkning, kvinnelige prester 1961), ofte flere på en gang.",
+    "Endringer kan komme **ovenfra** (reformasjonen 1537), **nedenfra** (Hauge), **utenfra** (innvandring) og **innenfra** (kvinnelige prester 1961).",
     "Religion kan **drive**, **bremse** og **rettferdiggjøre**. Bibelen ble brukt både for og mot slaveriet.",
-    "**Misjon** og **kolonialisme** er ikke det samme, men reiste ofte sammen. Misjonsskolene fikk følger ingen hadde ment.",
-    "På 1900-tallet spilte religion en rolle i borgerrettskampen i USA, i Iran i 1979 og i Polen fram mot 1989. I *Nostra aetate* (1965) avviste Den katolske kirke at det jødiske folket kan få skylden for Jesu død.",
+    "**Misjon** og **kolonialisme** er ikke det samme, men reiste ofte sammen.",
+    "På 1900-tallet spilte religion en rolle i borgerrettskampen i USA, i Iran i 1979 og i Polen fram mot 1989.",
     "Skriv «en av flere årsaker til», «samtidig» og «for noen», ikke «førte til» og «alle»."
   ] }
 ]; }];

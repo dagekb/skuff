@@ -252,7 +252,7 @@ Har du ikke skrevet din egen tekst ennå, så gjør det først. Det er bare denn
 
 ### Gå tilbake
 
-Dette er sporene klassen fant på tavla før det ringte. Finn stedene selv før du leser den siste spalten.`,
+Dette er sporene klassen rakk å skrive på tavla før det ringte. Finn stedene selv før du leser den siste spalten.`,
       { tab: [["Sted", "Det står", "Så da?"], ["Kapittel 1", "Peder gikk fem over ti. Veien tok ti minutter.", "Klokka slo elleve da han banket på (bevis D)."], ["Kapittel 1", "«ble det satt et komma»", "Av hvem? Fortelleren var der."], ["Kapittel 2", "Han leste Marits telegram på veien.", "Det hadde han gjort før."], ["Kapittel 3", "«Det er ikke lov å lese andres telegrammer.»", "Det var ikke det Rieber spurte om."], ["Kapittel 5", "Kommaet var lyst, nesten som en flekk.", "Almas blekk var mørkt (bevis B)."], ["Kapittel 5", "Han sa at hun slapp å reise.", "Hun hadde ikke fått konvolutten ennå."], ["Kapittel 6", "fotografiet av Peder", "Se bak øret."]] },
       `Morsestrimlene øverst i kapitlene var det Ingunn som lagde. Hun var den eneste i rommet som hadde lest hele boka.`,
       { tenk: "Tolk strimlene i kapittel 1 til 11 i rekkefølge, hvis du ikke alt har gjort det. Hva står det, og hvilket brev er det snakk om?", svar: "LES BREVET EN GANG TIL OG SE PÅ KLOKKA OG BLEKKET. Det er brevet fra Hanna i kapittel 5 (bevis D). Der slår klokka elleve når Peder banker på, og kommaet er så lyst at hun først tror det er en flekk." },
@@ -325,7 +325,7 @@ Det siste var kravet den første dagen. Det er fortsatt det beste spørsmålet i
 
 Finn fram arket med «Det står» og «Jeg tror». Les det fra toppen. Hvor tidlig hadde du noe som viste seg å være viktig? Hvor lenge trodde du noe som ikke sto der?
 
-De fleste i 9B hadde notert klokkeslettet i januar. Fem over ti, ti minutter, elleve. Tallene sto pent under hverandre i 19 av 26 bøker. Ingen hadde lagt dem sammen. Vi ser det vi leter etter, og alle lette etter Alma.
+De fleste i 9B hadde notert alle tidene. Fem over ti og ti minutter i januar, elleve i februar. Tallene sto pent under hverandre i 19 av 26 bøker. Ingen hadde lagt dem sammen. Vi ser det vi leter etter, og alle lette etter Alma.
 
 Det betyr ikke at du skal mistenke alle. Det betyr at du bør lese en gang til før du er sikker, og at det ikke er noen skam å skrive «side 7» bak det du mente.
 

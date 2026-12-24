@@ -39,8 +39,8 @@ const PANEL = [["Johannes Pedersen", "67, fisker"], ["Mahnaz Rahimi", "44, farma
 const panelet = () => fig(640, 372, PANEL.map(([n, j], i) => { const x = 6 + (i % 3) * 212, y = 6 + Math.floor(i / 3) * 92; return P(`M${x} ${y + 80}L${x + 8} ${y}H${x + 196}L${x + 204} ${y + 80}Z`, FA.papir, 1.8, "#b9ad90") + C(x + 25, y + 17, 12.5, FA.natt) + TX(x + 25, y + 23, String(i + 1), { s: 17, v: 800, f: "#fff" }) + TX(x + 102, y + 50, n, { s: n.length > 16 ? 18 : 19, v: 800, f: S }) + TX(x + 102, y + 72, j, { s: 17, v: 500, f: "#4d5862" }); }).join(""), { maks: 620, alt: "Tolv navneskilt. " + PANEL.map((p, i) => `${i + 1}: ${p[0]}, ${p[1]}`).join(". ") + "." });
 
 /* Sakspapiret som åpner hvert kapittel: saksnummer, spørsmål, forslag med ruter, og en liten tegning */
-const sak = (n, t, valg, tegn, o = {}) => { const li = brytt(t, 27); let u = R(4, 4, 632, 0, FA.papir), y = 92 + li.length * 31 + 8, v = ""; for (const x of valg) { const b = brytt(x, 37); v += R(28, y, 20, 20, "#fff", 3, 2, FA.natt) + TL(60, y + 16.5, b, { a: "start", s: 18.5, v: 500, f: S, lh: 23 }); y += 12 + b.length * 23; } const h = Math.max(y + 14, 262);
-  u = R(4, 4, 632, h - 8, FA.papir, 4, 2, "#c9bfa6") + R(4, 4, 632, 38, FA.natt, 4) + TX(28, 29.5, "ELVESUND KOMMUNE · FOLKEPANELET", { a: "start", s: 16.5, v: 700, f: "#fff", ls: 1 }) + TX(28, 72, o.over || "SAK " + n, { a: "start", s: 18, v: 800, f: FA.rod, ls: 2 }) + TL(28, 102, li, { a: "start", s: 25, v: 800, f: S, lh: 31 }) + v + klipp(`<rect x="430" y="62" width="184" height="${h - 90}" rx="6"/>`, R(430, 62, 184, h - 90, FA.himmel) + G(522, h - 28, 1, tegn)) + R(430, 62, 184, h - 90, "none", 6, 2, "#8c9aa5") + G(372, 66, 1, R(-46, -17, 92, 34, "none", 4, 3, FA.rod) + TX(0, 7.5, "VARA", { s: 21, v: 800, f: FA.rod, ls: 3 }), -7);
+const sak = (n, t, valg, tegn, o = {}) => { const li = brytt(t, 24); let u = R(4, 4, 632, 0, FA.papir), y = 92 + li.length * 31 + 8, v = ""; for (const x of valg) { const b = brytt(x, 37); v += R(28, y, 20, 20, "#fff", 3, 2, FA.natt) + TL(60, y + 16.5, b, { a: "start", s: 18.5, v: 500, f: S, lh: 23 }); y += 12 + b.length * 23; } const h = Math.max(y + 14, 262);
+  u = R(4, 4, 632, h - 8, FA.papir, 4, 2, "#c9bfa6") + R(4, 4, 632, 38, FA.natt, 4) + TX(28, 29.5, "ELVESUND KOMMUNE · FOLKEPANELET", { a: "start", s: 16.5, v: 700, f: "#fff", ls: 1 }) + TX(28, 72, o.over || "SAK " + n, { a: "start", s: 18, v: 800, f: FA.rod, ls: 2 }) + TL(28, 102, li, { a: "start", s: 25, v: 800, f: S, lh: 31 }) + v + klipp(`<rect x="430" y="62" width="184" height="${h - 90}" rx="6"/>`, R(430, 62, 184, h - 90, FA.himmel) + G(522, h - 28, 1, tegn)) + R(430, 62, 184, h - 90, "none", 6, 2, "#8c9aa5") + G(374, 63, .84, R(-46, -17, 92, 34, "none", 4, 3, FA.rod) + TX(0, 7.5, "VARA", { s: 21, v: 800, f: FA.rod, ls: 3 }), -7);
   return fig(640, h, u, { maks: 640, alt: `Sakspapir. ${o.over || "Sak " + n}: ${t} ${valg.length ? "Forslag: " + valg.join(". ") + "." : ""} Arket er stemplet «vara».` }); };
 /* Stemmesedlene lagt i bunker */
 const stemmer = (l, o = {}) => { const h = 58, H = l.length * h + 16; return fig(640, H, l.map(([n, x], i) => { const y = 10 + i * h; return R(4, y, 632, h - 8, i % 2 ? "#eef1f0" : FA.papir, 5, 1.4, "#cfd3cf") + TX(20, y + 31, n, { a: "start", s: 18.5, v: 700, f: S }) + Array.from({ length: x }, (_, k) => G(296 + k * 31, y + 25, 1, R(-11, -15, 22, 30, "#fffefa", 2, 1.6, FA.natt) + L("M-6 -7H6M-6 -1H6M-6 5H2", "#a8b3bd", 1.8), (k * 37) % 13 - 6)).join("") + TX(612, y + 33, String(x), { a: "end", s: 24, v: 800, f: FA.rod }); }).join(""), { maks: o.maks || 620, alt: "Stemmesedler i bunker: " + l.map(r => `${r[0]} ${r[1]}`).join(", ") + "." }); };
@@ -71,7 +71,95 @@ const TEGN = {
 return { FA, S, INK, SVAK, SERIF, P, L, C, E, R, G, TX, TL, rd, mork, lys, klipp, fig, brytt, pil, bord, panelet, PANEL, PERM, STOL, sak, stemmer, stolper, tidslinje, kort, notat, TEGN, KIRKE, FJELL, VANN };
 }
 /*ORD*/
-const ORD = {};
+const ORD = {
+  "absolutte rettigheter": "Rettigheter som ikke kan veies mot noe annet, som retten til å slippe tortur.",
+  "agape": "Kristent ord for kjærlighet som gir uten å kreve noe tilbake.",
+  "agnostiker": "En som mener at vi ikke vet, eller ikke kan vite, om det finnes en gud.",
+  "allusjon": "En skjult henvisning til noe leseren forventes å kjenne, for eksempel en bibelfortelling.",
+  "apokalypse": "Fortelling om verdens ende. Ordet betyr egentlig «avsløring».",
+  "arrangert ekteskap": "Ekteskap der familien foreslår en partner, og der begge kan si nei.",
+  "assimilering": "At en gruppe blir presset til å gi opp språk og kultur og bli lik flertallet.",
+  "ateist": "En som ikke tror at det finnes noen gud.",
+  "bakenforliggende årsak": "En årsak som har virket lenge før noe skjer.",
+  "beskrivende": "Som sier hvordan noe er. Det motsatte av normativ.",
+  "blasfemi": "Å håne eller krenke det som er hellig for noen. Har ikke vært forbudt i Norge siden 2015.",
+  "bærekraft": "Å dekke behovene våre uten å ødelegge for dem som kommer etter.",
+  "deepfake": "Bilde, lyd eller film laget med kunstig intelligens for å se ekte ut.",
+  "diakoni": "Kirkens arbeid med å hjelpe mennesker som trenger det.",
+  "dialog": "Samtale der målet er å forstå hverandre, og ikke å vinne.",
+  "det ondes problem": "Spørsmålet om hvordan det kan finnes så mye vondt hvis Gud er god og allmektig.",
+  "dogme": "En læresetning som regnes som grunnleggende i en religion.",
+  "eksistensielle spørsmål": "Spørsmål om det å være menneske, som mening, frihet, skyld og død.",
+  "ekstremisme": "Holdning som godtar vold eller tvang for å nå et mål.",
+  "engasjert buddhisme": "Å bruke buddhismens tanker til å arbeide for fred og rettferdighet i samfunnet.",
+  "erklæring": "Et felles løfte mellom land. Ikke bindende slik en konvensjon er.",
+  "folkereligiøsitet": "Troen og skikkene slik folk lever dem til daglig, også når de ikke følger den offisielle læren.",
+  "formell likhet": "At den samme regelen gjelder for alle.",
+  "fornorsking": "Statens politikk for at samer, kvener og andre skulle gi opp språket og kulturen sin.",
+  "forsoning": "Arbeidet med å leve sammen igjen etter en urett. Krever mer enn en unnskyldning.",
+  "fri vilje": "Tanken om at vi kunne ha valgt noe annet enn det vi gjorde.",
+  "fundamentalisme": "Å holde fast ved noe man mener er grunnleggende sannheter som ikke kan tolkes på nytt.",
+  "funksjonell definisjon": "Sier hva religion gjør for mennesker, og ikke hva den går ut på.",
+  "hellig": "Skilt ut fra det vanlige og behandlet etter egne regler.",
+  "identitet": "Det som gjør at du er deg, både for deg selv og for andre.",
+  "individualisert": "Om religion: at den enkelte setter sammen sin egen tro og sine egne skikker.",
+  "inhabil": "For nær en sak til å være med på å avgjøre den.",
+  "innenfra": "Sett fra noen som selv hører til.",
+  "integrering": "At en gruppe blir med i samfunnet og kan beholde sitt eget.",
+  "kjønnsidentitet": "Opplevelsen av hvilket kjønn man er.",
+  "kjønnsroller": "Forventningene til hvordan kvinner og menn skal være.",
+  "kolonialisme": "At et land tar makten over et annet område og folkene der.",
+  "kommunikasjonsetikk": "Spørsmålet om hva vi skylder hverandre når vi snakker, skriver, deler og tier.",
+  "kontrafaktisk spørsmål": "Et spørsmål om hva som ville ha skjedd hvis noe hadde vært annerledes.",
+  "konvensjon": "Avtale mellom land. Er bindende for dem som har godtatt den.",
+  "konventikkelplakaten": "Lov fra 1741 som forbød religiøse møter uten prestens tillatelse. Opphevet i 1842.",
+  "konvertere": "Å gå over til en annen religion.",
+  "krysspress": "Å bli dratt mellom ulike forventninger, for eksempel hjemme og blant venner.",
+  "kulturkristen": "En som ikke nødvendigvis tror, men som kjenner seg hjemme i kristen kultur.",
+  "lashon hara": "«Ond tunge». Jødisk uttrykk for å snakke nedsettende om noen, også når det er sant.",
+  "livssynshumanisme": "Livssyn uten gud, bygget på menneskeverd, fornuft og medfølelse.",
+  "livssynsnøytral": "Uten tegn fra noen religion eller noe livssyn.",
+  "livssynsåpen": "Der alle kan bruke sine egne symboler og skikker.",
+  "læstadianisme": "Kristen vekkelse i Nord-Norge, Sverige og Finland fra 1840-årene, særlig blant samer og kvener.",
+  "materialisme": "Synet på at alt som finnes, består av materie.",
+  "messiasfigur": "Person i en fortelling som ligner på en frelser og ofrer seg for andre.",
+  "misjon": "Arbeid for å spre en religion.",
+  "mystikk": "Å søke en direkte opplevelse av det guddommelige.",
+  "nasjonale minoriteter": "Grupper med lang tilknytning til landet og særlig vern. I Norge: jøder, kvener/norskfinner, rom, romanifolket/tatere og skogfinner.",
+  "nedkjølingseffekt": "At folk lar være å si noe lovlig fordi de har sett at det koster for mye.",
+  "negativ sosial kontroll": "Press, overvåking eller trusler som skal få noen til å leve slik familien eller gruppen vil.",
+  "normativ": "Som sier hvordan noe bør være. Det motsatte av beskrivende.",
+  "ortodoksi": "Vekt på rett tro.",
+  "ortopraksi": "Vekt på rett handling.",
+  "premiss": "Noe et argument bygger på og tar for gitt.",
+  "profan": "Hverdagslig. Det motsatte av hellig.",
+  "reell likhet": "At alle har samme mulighet i praksis, også når det krever ulik behandling.",
+  "reformasjonen": "Bruddet med paven på 1500-tallet. I Norge ble den innført av kongen i 1537.",
+  "resonnement": "En rekke tanker der hvert ledd bygger på det forrige.",
+  "satire": "Humor som vil avsløre eller kritisere noe.",
+  "sekularisering": "At religion mister innflytelse over tid.",
+  "sekularisme": "Synet på at staten ikke skal favorisere noen religion.",
+  "sieidi": "Samisk ord for en stein eller et sted der folk har ofret.",
+  "skam": "Følelsen av at det er noe galt med hvem du er. Skyld handler om hva du har gjort.",
+  "skråplan": "Tankefeil: å påstå at ett lite skritt vil føre til en katastrofe, uten å vise hvorfor.",
+  "spontant minnested": "Lys, blomster og hilsener som folk legger ned selv etter en ulykke eller et angrep.",
+  "stråmann": "Tankefeil: å svare på noe den andre ikke har sagt.",
+  "substansiell definisjon": "Sier hva religion er, for eksempel tro på guder eller noe overnaturlig.",
+  "synkretisme": "At elementer fra ulike religioner blandes til noe nytt.",
+  "tendens": "At en kilde trekker i en bestemt retning, for eksempel fordi avsenderen vil oppnå noe.",
+  "teshuva": "Jødisk ord for å vende om: angre, be den man har såret om tilgivelse, og endre seg.",
+  "toleransens paradoks": "Karl Poppers tanke om at et samfunn som tåler absolutt alt, kan miste toleransen.",
+  "tvangsekteskap": "Ekteskap der minst én ikke har samtykket fritt. Forbudt i Norge.",
+  "uenighetsfellesskap": "Mennesker med ulike meninger som må løse noe sammen.",
+  "urfolk": "Folk som bodde i et område før staten fikk dagens grenser, og som har egen kultur og egne rettigheter.",
+  "utenfra": "Sett fra noen som ikke hører til, for eksempel en forsker.",
+  "utløsende årsak": "Hendelsen som får noe til å skje akkurat da.",
+  "validering": "Å bekrefte følelsen til en person med demens uten å si noe som ikke er sant.",
+  "vararepresentant": "En som er klar til å møte hvis en av de faste ikke kan.",
+  "varsle": "Å si fra om noe kritikkverdig, for eksempel på en arbeidsplass.",
+  "zakat": "Pliktig gave til dem som trenger det. En av de fem søylene i islam.",
+  "økumenikk": "Arbeid for at de kristne kirkene skal komme nærmere hverandre."
+};
 bok("krle-10", { navn: "KRLE 10", under: "Vara", fag: ["krle"], trinn: 10, sett: ["krle-10"], tegn: ["tro"], v: V, forside: () => V().bord({ maks: 640 }),
   om: `Elvesund kommune har trukket lodd om tolv plasser i et folkepanel. Du ble nummer tretten. Det heter vara, og betyr at du skal kunne alt og gjøre ingenting.
 
@@ -82,7 +170,7 @@ På veien får du det du trenger fra faget: begrepene, historien, urfolk og livs
 *Du trenger ikke møte. Skriver sekretæren.*`,
   bruk: `Boka følger elleve møter gjennom skoleåret 2026–27. Hvert kapittel begynner med et brev og en sak. Du stemmer før du har lest kapitlet, og en gang til når du er ferdig. Skriv datoen ved begge stemmene. Det er lov å skifte mening, og det er lov å la være.
 
-- **Dette er diktet opp:** Elvesund kommune, folkepanelet, Kråkvåg kirke, fjellet Bassevárri, båten «Havdis», roboten Embla, kontoen «Elvesund usensurert» og alle som sitter i panelet eller snakker med det.
+- **Dette er diktet opp:** Elvesund kommune og alle som bor der, folkepanelet, Kråkvåg kirke, fjellet Bassevárri og selskapet Varden Opplevelser, båten «Havdis» og de tre om bord, sketsjen «Bussen til paradis», roboten Embla, tilbudene på solceller og kontoen «Elvesund usensurert».
 - **Dette er ekte:** religionene og livssynene, historien, lovene, filosofene, forbildene og tallene med kilde og årstall. Tall og lover endrer seg. Boka ble ferdig i desember 2026, så sjekk om det har skjedd noe siden.
 - **Alle snakker bare for seg selv.** Når Harpreet Singh forteller hva han mener, vet du noe om Harpreet Singh. Andre sikher kan mene noe annet.
 - **Du trenger ikke si hva du tror.** Ingen oppgaver krever det. Spør en oppgave hva *du* mener, bestemmer du selv hvor mye du vil ta med.
@@ -95,7 +183,7 @@ const M = "#fffefa";
 // Den samme bygningen tre ganger, med nytt tegn over døra
 const lane = () => fig(640, 250, [["1743", "Kirke", "for franske flyktninger", "kristendom"], ["1897", "Synagoge", "for østeuropeiske jøder", "jodedom"], ["1976", "Moské", "for bangladeshiske familier", "islam"]].map(([aar, n, hv, s], i) => { const x = 107 + i * 213; return R(x - 92, 60, 184, 118, "#b98a6a", 0, 2.4, "#5c3b28") + P(`M${x - 98} 62L${x} 24L${x + 98} 62Z`, "#a2714f", 2.4, "#5c3b28") + [-70, -36, 14, 48].map(d => R(x + d, 76, 22, 34, "#dfe9ea", 0, 2, "#5c3b28")).join("") + R(x - 13, 128, 26, 50, "#4d5f3c", 0, 2, "#5c3b28") + [-70, -40, 24, 50].map(d => R(x + d, 126, 20, 32, "#dfe9ea", 0, 2, "#5c3b28")).join("") + C(x, 48, 10, "#f6ecd2", 1.8, "#5c3b28") + L(`M${x} 48l5 5`, "#5c3b28", 1.8) + TX(x, 204, aar, { s: 21, v: 800, f: FA.rod }) + TX(x, 226, n, { s: 18.5, v: 800 }) + TX(x, 246, hv, { s: 16.5, v: 500, f: SVAK }) + (i < 2 ? pil(x + 96, 150, x + 118, 150, FA.rod, 4) : ""); }).join(""), { maks: 620, alt: "Den samme mursteinsbygningen tegnet tre ganger. 1743: kirke for franske flyktninger. 1897: synagoge for østeuropeiske jøder. 1976: moské for bangladeshiske familier. Soluret i gavlen er det samme hele tiden." });
 // To spørsmål som ikke er det samme: tro og stat
-const rutenett = () => { const f = (x, y, n, t, fa) => R(x, y, 222, 104, lys(fa, .78), 6, 2, fa) + TX(x + 111, y + 32, n, { s: 19, v: 800, f: S }) + TL(x + 111, y + 58, t, { s: 17, v: 500, f: S, lh: 22 }); return fig(640, 300, TX(306, 22, "Tror på en gud", { s: 18.5, v: 800 }) + TX(536, 22, "Tror ikke på en gud", { s: 18.5, v: 800 }) + TL(92, 74, ["Staten skal", "ikke favorisere", "noen tro"], { s: 18, v: 700, lh: 23 }) + TL(92, 190, ["Staten bør", "støtte én", "religion"], { s: 18, v: 700, lh: 23 }) + f(194, 36, "Harpreet", ["Ber hver morgen. Vil at", "staten holder seg unna."], FA.fjord) + f(424, 36, "Terje", ["Ateist. Vil det samme", "som Harpreet."], FA.natt) + f(194, 152, "Johannes", ["Kristen. Vil at staten", "tar vare på kirken."], FA.rod) + f(424, 152, "Wenche", ["Tror ikke, men mener", "kirken er kulturen vår."], FA.gul) + L("M194 276H646", SVAK, 0) + TX(420, 288, "Sekularist handler om radene. Ateist handler om spaltene.", { s: 17, v: 600, f: SVAK }), { maks: 620, alt: "Rutenett med to spørsmål. Harpreet tror på Gud og vil ha en nøytral stat. Terje er ateist og vil ha en nøytral stat. Johannes er kristen og vil at staten tar vare på kirken. Wenche tror ikke, men mener at kirken er kulturen vår. Sekularist handler om radene, ateist om spaltene." }); };
+const rutenett = () => { const f = (x, y, n, t, fa) => R(x, y, 222, 104, lys(fa, .78), 6, 2, fa) + TX(x + 111, y + 32, n, { s: 19, v: 800, f: S }) + TL(x + 111, y + 58, t, { s: 17, v: 500, f: S, lh: 22 }); return fig(640, 300, TX(306, 22, "Tror på en gud", { s: 18.5, v: 800 }) + TX(536, 22, "Tror ikke på en gud", { s: 18.5, v: 800 }) + TL(92, 74, ["Staten skal", "ikke favorisere", "noen tro"], { s: 18, v: 700, lh: 23 }) + TL(92, 190, ["Staten bør", "støtte én", "religion"], { s: 18, v: 700, lh: 23 }) + f(194, 36, "Harpreet", ["Ber hver morgen. Vil at", "staten holder seg unna."], FA.fjord) + f(424, 36, "Terje", ["Ateist. Vil det samme", "som Harpreet."], FA.natt) + f(194, 152, "Johannes", ["Kristen. Vil at staten", "tar vare på kirken."], FA.rod) + f(424, 152, "Wenche", ["Tror ikke, men mener", "kirken er kulturen vår."], FA.gul) + L("M194 276H646", SVAK, 0) + TX(420, 288, "Sekularist: øverste rad. Ateist: høyre spalte.", { s: 17, v: 600, f: SVAK }), { maks: 620, alt: "Rutenett med to spørsmål. Harpreet tror på Gud og vil ha en nøytral stat. Terje er ateist og vil ha en nøytral stat. Johannes er kristen og vil at staten tar vare på kirken. Wenche tror ikke, men mener at kirken er kulturen vår. Sekularist handler om radene, ateist om spaltene." }); };
 // Hvor kristne bor: 1910, 2010, 2020
 const flytt = () => { const b = (y, aar, l) => { let x = 82, u = TX(66, y + 28, aar, { a: "end", s: 19, v: 800 }); for (const [n, a, f] of l) { const w = a * 5.4; u += R(x, y, w, 42, f, 0, 1.4, "#fff") + TX(x + w / 2, y + 27, a + " %", { s: 18, v: 800, f: "#fff" }); x += w; } return u; }; const t = [["Europa", FA.natt], ["Afrika sør for Sahara", FA.rod], ["Resten av verden", FA.graa]]; return fig(640, 206, t.map(([n, f], i) => R([82, 186, 412][i], 6, 18, 18, f, 3) + TX([106, 210, 436][i], 21, n, { a: "start", s: 17.5, v: 600 })).join("") + b(38, "1910", [["", 66, FA.natt], ["", 1, FA.rod], ["", 33, FA.graa]].filter(a => a[1] > 2)) + b(94, "2010", [["", 26, FA.natt], ["", 24, FA.rod], ["", 50, FA.graa]]) + b(150, "2020", [["", 22, FA.natt], ["", 31, FA.rod], ["", 47, FA.graa]]), { maks: 620, alt: "Hvor verdens kristne bodde. 1910: 66 prosent i Europa. 2010: 26 prosent i Europa og 24 prosent i Afrika sør for Sahara. 2020: 22 prosent i Europa og 31 prosent i Afrika sør for Sahara." }); };
 return [

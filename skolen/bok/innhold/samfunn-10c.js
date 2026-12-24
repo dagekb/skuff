@@ -25,7 +25,7 @@ BOKER["samfunn-10"].mer = [...(BOKER["samfunn-10"].mer || []), () => [
   ],
   del: [
   /* ---------- 3A ---------- */
-  { navn: "En papirlapp i en boks", ferd: ["sf10-valg"], km: "KM14716 KM14712", antall: [1, 1, 1, 1, 1], inn: [
+  { navn: "En papirlapp i en boks", ferd: ["sf10-valg"], km: "KM14716 KM14712", antall: [1, 1, 1, 0, 0], inn: [
     { f: K.ting(11), t: "Ting 11: en stemmeseddel.", side: true },
     `Den veier noen få gram. Du bretter den, får et stempel og slipper den i en boks. Ingen får vite hva du valgte, og ingen kan kreve å få vite det. Etterpå kan det hende at en regjering må gå.
 
@@ -59,7 +59,7 @@ BOKER["samfunn-10"].mer = [...(BOKER["samfunn-10"].mer || []), () => [
     { grad: 5, sp: "Bør stemmerettsalderen ved stortingsvalg være 16 år? Skriv en drøfting på 200 ord. Ta med argumentene på begge sider i sin beste form, og bruk ett tall fra delkapitlet.", svar: "For: Saker som klima og statsgjeld gjelder unge lengst, befolkningen blir eldre, og ungdom kan mye om det de er opptatt av. Mot: Stemmerett bør følge andre plikter og rettigheter ved 18, og mange på 16 føler seg ikke klare. Tallet kan være at det fra 2032 er flere over 65 enn under 20, eller at 76 prosent av de yngste stemte i 2025. En god drøfting ender med et standpunkt og sier hva som kunne ha endret det." }
   ] },
   /* ---------- 3B ---------- */
-  { navn: "Den som lager sakslista", ferd: ["sf10-makt"], km: "KM14712", antall: [1, 1, 1, 1, 1], inn: [
+  { navn: "Den som lager sakslista", ferd: ["sf10-makt"], km: "KM14712", antall: [1, 1, 1, 1, 0], inn: [
     { f: K.ting(12), t: "Ting 12: en saksliste.", side: true },
     `Se for deg årsmøtet i et idrettslag. Sak 1 er nytt kunstgress, og den tar en time og førti minutter. Sak 9 er garderoben til jentene, der dusjen har vært kald i to år. Klokka er ti på ti. «Den tar vi neste gang», sier lederen.
 
@@ -117,7 +117,7 @@ BOKER["samfunn-10"].mer = [...(BOKER["samfunn-10"].mer || []), () => [
 
     Så kom kritikken. Myndighetene hadde visst i årevis at en pandemi var den mest sannsynlige krisen. «Likevel var de ikke forberedt», skrev kommisjonen. Det var riktig å stenge 12. mars, men beslutningen var dårlig utredet, og ingen hadde skrevet ned om den fulgte Grunnloven. Barn og unge bar en stor del av byrden, enda de var minst utsatt for sykdommen.
 
-    459 mennesker døde av covid-19 i Norge i 2020, og 979 i 2021. I hele verden er over sju millioner dødsfall meldt inn til Verdens helseorganisasjon. Det virkelige tallet er mye høyere.`,
+    I Norge ble 459 dødsfall knyttet til covid-19 i 2020, og 979 i 2021. I hele verden er over sju millioner dødsfall meldt inn til Verdens helseorganisasjon. Det virkelige tallet er mye høyere.`,
     { eks: "Var det riktig å holde skolene stengt våren 2020? Bruk de fire kravene, og husk hva de visste *da*.", los: ["*Lov:* Smittevernloven gir adgang til å stenge skoler.", "*Nødvendig:* 12. mars visste ingen hvor mye barn smittet. Sykehusene i Italia var overfylt. Å stenge var å være på den sikre siden. Noen uker senere tydet mer på at barn smittet lite, og de yngste fikk komme tilbake fra slutten av april.", "*Tid:* Stengningen varte i seks til åtte uker for de fleste. Senere stenginger rammet særlig ungdom og de store byene.", "*Kontroll:* Vedtaket ble gjort raskt og lite skriftlig, så det var vanskelig å etterprøve.", "*For hvem var det verst?* Barn med det vanskelig hjemme mistet et trygt sted. Det var ikke synlig i smittetallene.", "*Konklusjon:* Man kan mene at den første stengningen var forsvarlig, og samtidig at skolene burde ha åpnet før eller blitt skjermet mer senere. Å dømme med det vi vet i dag, er lett. Det er ikke det samme som å forstå valget."] },
     `### Lov, regel og norm
     På noen uker lærte fem millioner mennesker nye regler. Noen var **lover** med straff. Den som brøt karantenen, kunne få 20 000 kroner i bot. Andre var råd uten straff, som å holde en meter avstand. Og noen ble **normer** ingen hadde vedtatt: Det ble uhøflig å håndhilse.
@@ -133,7 +133,7 @@ BOKER["samfunn-10"].mer = [...(BOKER["samfunn-10"].mer || []), () => [
     { grad: 5, sp: "Hvem hadde *makt* i Norge våren 2020? Bruk minst fire aktører fra tabellen i 3B, og begrunn hvem du mener hadde mer enn vanlig, og hvem som hadde mindre.", svar: "Mer: regjeringen, fagfolkene i helsedirektoratet og folkehelseinstituttet, og dem som styrte sykehusene. Mindre: Stortinget de første dagene, domstolene, små bedrifter og folk flest, særlig barn. Mediene fikk stor oppmerksomhet, men hadde problemer med å stille kritiske spørsmål i starten. Et godt svar viser at makten flyttet seg tilbake, og hvorfor." }
   ] },
   /* ---------- 3D ---------- */
-  { navn: "212 kommentarer", ferd: ["sf10-debatt"], km: "KM14713", antall: [1, 1, 1, 1, 1], inn: [
+  { navn: "212 kommentarer", ferd: ["sf10-debatt"], km: "KM14713", antall: [1, 1, 1, 1, 0], inn: [
     { f: K.ting(14), t: "Ting 14: et bilde av en kommentartråd.", side: true },
     `Kommunen har foreslått å legge ned en badeplass. Under saken på nettet står det 212 kommentarer. «Folk er rasende», skriver avisen neste dag.
 
@@ -157,7 +157,7 @@ BOKER["samfunn-10"].mer = [...(BOKER["samfunn-10"].mer || []), () => [
 
     Det har en bakside som er lett å overse. Når alle vet at bilder kan være falske, kan den som er tatt på fersk gjerning, si at *det ekte* bildet er laget av KI. Forskere kaller det løgnerens gevinst.
 
-    Fra august 2026 krever EU at innhold laget med KI, skal merkes. Norge har planlagt en egen lov, men den er ikke vedtatt. Merking hjelper mot dem som følger reglene.`,
+    Siden august 2026 krever EU at deepfakes skal merkes. Norge har planlagt en egen lov, men per desember 2026 er den ikke vedtatt. Merking hjelper mot dem som følger reglene.`,
     { eks: "I november 2024 vant en nesten ukjent kandidat første runde av presidentvalget i Romania etter en stor kampanje på TikTok. 6. desember opphevet landets forfatningsdomstol valget. Var det riktig?", los: ["*Hva skjedde:* Etterretningen mente at tusenvis av kontoer var styrt samlet, trolig med hjelp fra Russland. Valget ble holdt på nytt i mai 2025, og kandidaten fikk ikke stille.", "*For å oppheve:* Et valg der velgerne er blitt lurt i det skjulte, er ikke fritt. Å la det stå ville ha belønnet jukset.", "*Mot å oppheve:* Folk hadde stemt selv, i ekte bokser. Når dommere kan stryke et valg på grunn av noe på nettet, hvem hindrer at det blir gjort neste gang noen ikke liker resultatet?", "*Hva trenger vi å vite?* Hvor sterke bevisene var, og om de ble vist fram. Mange kritiserte at det gikk raskt.", "*Konklusjon:* Begge sider forsvarte demokratiet, slik de så det. Den som vil verne et valg, må gjøre jobben *før* folk stemmer."] },
     `### Hva er lov å si?
     I Grunnloven § 100 står det: «Frimodige ytringer om statsstyret og hvilken som helst annen gjenstand er tillatt for enhver.» **Ytringsfriheten** verner også det som er dumt, sårende og feil. Uten den kunne ingen si fra når de som bestemmer, tar feil.
@@ -166,6 +166,7 @@ BOKER["samfunn-10"].mer = [...(BOKER["samfunn-10"].mer || []), () => [
 
     Mellom det du *har lov til*, og det du *bør*, er det et stort rom. Det er der de fleste av oss oppholder oss. Den som blir hetset ut av debatten, har også mistet noe av ytringsfriheten sin, uten at noen brøt loven.`,
     { feil: "«Du er sikkert betalt av kommunen. Folk som deg burde holde kjeft om ting dere ikke har greie på.»", rett: "«Jeg er uenig. Du skriver at badeplassen er dyr i drift, men tallene gjelder begge plassene til sammen. Hva koster den ene?»" },
+    `Pass på **stråmannen**. Det er å gjøre meningen til den andre dummere enn den er, og så angripe den: «Så du synes det er greit at barn drukner?» Det er lett å vinne over noe ingen har sagt. Den som leser, merker det.`,
     { regel: "Slik svarer du så noen kan ha nytte av det:\n- Gjenta det beste de sa.\n- Svar på **saken**, ikke på hvem de er.\n- Kom med noe nytt: et tall, et eksempel, et spørsmål.\n- Si hva som kunne få deg til å skifte mening.\n- La det siste ordet være deres, hvis du merker at du skriver for å vinne.\n\nHusk de 9000 som leser. Det er dem du skriver til.", navn: "Å svare" },
     `### Til kapselen
     Hvem bestemte, og hva gjorde dere når de tok feil? Se på de fire tingene. Hvilken viser det best?`,

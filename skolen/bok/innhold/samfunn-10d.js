@@ -39,12 +39,12 @@ BOKER["samfunn-10"].mer = [...(BOKER["samfunn-10"].mer || []), () => [
     { f: K.linje([["1896", ["Svensk forsker", "regner på det"]], ["1958", ["Målingene", "starter"]], ["1977", ["Oljeselskap får vite", "det av egne forskere"]], ["1988", ["FN oppretter", "klimapanelet"]], ["1997", ["Kyotoavtalen"]], ["2015", ["Parisavtalen"]]], { alt: "Tidslinje: 1896 svensk forsker regner på det, 1958 målingene starter, 1977 oljeselskap får vite det av egne forskere, 1988 FN oppretter klimapanelet, 1997 Kyotoavtalen, 2015 Parisavtalen." }), t: "Kunnskapen kom steg for steg. Avstanden mellom merkene er ikke i riktig målestokk." },
     `Fra 1977 varslet forskere i det amerikanske oljeselskapet Exxon sin egen ledelse. I 2023 gikk andre forskere gjennom de gamle papirene. Mellom 63 og 83 prosent av spådommene fra 1977 til 2003 hadde stemt. Utad sa selskapet i mange år at saken var usikker.
 
-    Parisavtalen fra 2015 sier at oppvarmingen skal holdes godt under 2 grader, helst 1,5. 2024 var 1,55 grader varmere enn slutten av 1800-tallet og det varmeste året som er målt. Både 2023, 2024 og 2025 var varmere enn alle år før dem. Ett år over 1,5 bryter ikke avtalen, for den gjelder snittet over mange år. Men det viser hvor vi er.
+    Parisavtalen fra 2015 sier at oppvarmingen skal holdes godt under 2 grader, helst 1,5. 2024 var 1,55 grader varmere enn slutten av 1800-tallet. De tre varmeste årene som er målt, er 2023, 2024 og 2025, og 2024 var varmest. Ett år over 1,5 bryter ikke avtalen, for den gjelder snittet over mange år. Men det viser hvor vi er.
 
     ### Teknologien som skapte det, og den som kan rette på det
     Kull, olje og gass ga oss varme hus, mat året rundt og sykehus. Det er derfor det er vanskelig å slutte. Ny teknologi kan endre det regnestykket. I 1976 kostet solceller rundt 100 dollar for hver watt de kunne gi. I 2025 kostet de 12 cent, over 800 ganger mindre.
 
-    I Norge var nesten 95 prosent av de nye personbilene i 2025 elbiler. Det skjedde fordi batteriene ble bedre, og fordi politikerne gjorde bilene billigere og ladingen enklere. Teknologi endrer samfunnet når den møter en regel, en pris eller en vane.`,
+    I Norge var nesten 96 prosent av de nye personbilene i 2025 elbiler. Det skjedde fordi batteriene ble bedre, og fordi politikerne gjorde bilene billigere og ladingen enklere. Teknologi endrer samfunnet når den møter en regel, en pris eller en vane.`,
     { tab: [["Virkemiddel", "Slik virker det", "Innvending"], ["**CO₂-avgift**", "Det koster å slippe ut", "Rammer dem med dårlig råd hardest hvis de ikke får noe igjen"], ["**Klimakvoter**", "Bedrifter må ha en kvote for hvert tonn. Det blir færre for hvert år", "Bedrifter kan flytte til land uten kvoter"], ["Forbud og krav", "Alle må følge samme regel", "Mindre frihet til å finne egne løsninger"], ["Støtte", "Det grønne valget blir billigere", "Alle betaler over skatten. Noen ville ha gjort det uansett"]], t: "Fire måter å få ned utslippene på. De fleste land bruker litt av hver." },
     `Å få ned utslippene heter **utslippskutt**. Å gjøre seg klar for det som alt er i gang, heter **klimatilpasning**: større rør for regnvannet, hus lenger unna elva. Norge er blitt 1,4 grader varmere siden 1901 og har fått 21 prosent mer nedbør. Vi trenger begge deler.
 
@@ -69,7 +69,7 @@ BOKER["samfunn-10"].mer = [...(BOKER["samfunn-10"].mer || []), () => [
     { grad: 5, sp: "Velg to av de fire måtene å fordele kuttene på. Hvilke land ville ha støttet hver av dem? Lag et kompromiss som begge grupper kunne ha skrevet under på, og finn det svake punktet i det.", svar: "For eksempel *skyld* (støttet av India og Malawi) og *dagens utslipp* (støttet av USA og land i Europa). Kompromiss: Alle kutter, men rike land kutter raskest og betaler for ny teknologi i fattige land. Svakt punkt: Ingen kan tvinge noen til å betale, og Kina kan regnes både som rikt og som fattig. Parisavtalen er bygd omtrent slik, og har akkurat den svakheten." }
   ] },
   /* ---------- 4B ---------- */
-  { navn: "Telefonen i skuffa", ferd: ["sf10-baerekraft"], km: "KM14708", antall: [1, 1, 1, 1, 1], inn: [
+  { navn: "Telefonen i skuffa", ferd: ["sf10-baerekraft"], km: "KM14708", antall: [1, 1, 1, 0, 0], inn: [
     { f: K.ting(16), t: "Ting 16: en gammel mobil.", side: true },
     `Du vet hvilken skuff det er. Der ligger to ladere som ikke passer til noe, et batteri ingen vet om virker, og den forrige telefonen din. Ifølge en undersøkelse fra september 2026 har 3,4 millioner nordmenn elektronikk hjemme som de ikke bruker. Undersøkelsen var bestilt av en butikk som selger nye telefoner og tar imot de gamle. Det gjør den ikke gal, men det er verdt å vite.
 
@@ -83,7 +83,7 @@ BOKER["samfunn-10"].mer = [...(BOKER["samfunn-10"].mer || []), () => [
     Det vanlige er å ta ut, lage, bruke og kaste. I en **sirkulær økonomi** holder vi tingene i bruk så lenge som mulig.`,
     { f: F.flyt(["Bruk det du har", "Reparer det", "Gi det til noen andre", "Bruk delene", "Smelt om resten"]), t: "Rekkefølgen har noe å si. Å smelte om kommer sist, for da går det meste av arbeidet tapt." },
     `### Når godt står mot godt
-    I Repparfjord i Finnmark ligger det kobber i fjellet. Kobber trengs i elbiler, vindturbiner og kabler. Staten har gitt lov til å bygge gruve og legge avfallet på bunnen av fjorden, og planen har vært å starte i 2027. Det har vært aksjoner, bøter og debatter på Stortinget, og saken er ikke over når dette skrives.`,
+    I Repparfjord i Finnmark ligger det kobber i fjellet. Kobber trengs i elbiler, vindturbiner og kabler. Staten har gitt lov til å bygge gruve og legge avfallet på bunnen av fjorden, men i desember 2026 var gruva ikke i drift. Det har vært aksjoner, bøter og debatter på Stortinget. I juni 2026 sa Høyesterett at en lignende tillatelse i Førdefjorden var ugyldig. Hva det betyr for Repparfjord, er ikke avklart.`,
     { tab: [["", "For gruva", "Mot gruva"], ["Miljø", "Kobber må til for å kutte utslipp. Bedre å ta det ut her enn i land med svakere regler", "Fjorden er vernet for laksen. Forskere har rådet fra å legge avfallet der"], ["Mennesker", "Folk kan bli boende når det finnes arbeid", "Reinen kalver i området. Sametinget sier nei"], ["Økonomi", "Arbeidsplasser, skatt og metall Europa trenger", "Gruva varer i noen tiår. Fisket og reindriften kunne ha vart lenger"]], t: "En **målkonflikt**: To gode mål går ut over hverandre. Merk at det er miljøargumenter på begge sider." },
     `Slike saker kan ikke løses med å spørre hvem som er snill. De løses, om de løses, ved å veie: Hva er verst å miste? Hva kan rettes opp igjen? Hvem har fått si noe?
 
@@ -102,7 +102,7 @@ BOKER["samfunn-10"].mer = [...(BOKER["samfunn-10"].mer || []), () => [
     { grad: 5, sp: "«Det er produsentene og politikerne som må ordne dette, ikke jeg.» Drøft påstanden. Bruk regnestykket om mobilen, og ta med hva én person *kan* få til.", svar: "For: 13 kilo i året betyr lite alene, og ingen kjøper kan kontrollere en gruve i Kongo. Lover om reparasjon, avgifter og krav til selskaper virker på alle samtidig. Mot: Politikere gjør det velgerne vil ha, og selskaper lager det folk kjøper. Én person kan stemme, si fra, reparere, og få klassen eller kommunen med. En konklusjon kan være at ansvaret er delt, men at makten ikke er likt fordelt." }
   ] },
   /* ---------- 4C ---------- */
-  { navn: "Nåla med to tagger", ferd: ["sf10-levekar"], km: "KM14704", antall: [1, 1, 1, 1, 1], inn: [
+  { navn: "Nåla med to tagger", ferd: ["sf10-levekar"], km: "KM14704", antall: [1, 1, 1, 1, 0], inn: [
     { f: K.ting(17), t: "Ting 17: en vaksinenål med to tagger.", side: true },
     `Den ligner en gaffel for dukker. Mellom taggene ble det hengende en dråpe vaksine, akkurat nok til én person. Femten raske stikk, og så neste. Nåla ble laget i 1965, kunne kokes og brukes om igjen, og en landsbyboer kunne lære seg den på en formiddag.
 
@@ -125,7 +125,7 @@ BOKER["samfunn-10"].mer = [...(BOKER["samfunn-10"].mer || []), () => [
     `### Alderen til et land
     **Demografi** er læren om befolkningen: hvor mange, hvor gamle og hvor.`,
     { f: aldre(), t: "Hvor stor del av folket som er barn, i arbeidsfør alder og eldre, i 2025. Kilde: Verdensbanken." },
-    `I Niger er nesten halvparten under 15 år, og hver kvinne får i snitt rundt seks barn. Landet trenger skoler nå og arbeid om ti år. I Sør-Korea er bare én av ti under 15, og kvinner får i snitt 0,75 barn. Der stenger de skoler og bygger sykehjem. Begge land har et problem, men de har ikke det samme.
+    `I Niger er nesten halvparten under 15 år, og hver kvinne får i snitt rundt seks barn. Landet trenger skoler nå og arbeid om ti år. I Sør-Korea er bare én av ti under 15, og kvinner fikk i snitt 0,8 barn i 2025. Der stenger de skoler og bygger sykehjem. Begge land har et problem, men de har ikke det samme.
 
     I verden er fruktbarheten nesten halvert siden 1976. FN regner med at folketallet når toppen, rundt 10,3 milliarder, i 2080-årene. Mottakeren kan komme til å oppleve det.
 

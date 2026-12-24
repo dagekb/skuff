@@ -71,7 +71,7 @@ const NATO55 = "NO DK IS GB FR IT BE NL LU PT GR TR".split(" "), WARSZ = "PL CZ 
 const jernteppe = () => F.kart("europa", { d: -1, farg: { ...Object.fromEntries(NATO55.map(k => [k, "bla"])), ...Object.fromEntries(WARSZ.map(k => [k, "rod"])), DE: "graa" }, linje: [{ p: [[53.95, 10.95], [53.2, 11], [52.9, 11.6], [52.4, 11], [51.6, 10.6], [50.9, 10], [50.35, 11.3], [50.3, 12.1], [49.3, 12.8], [48.7, 13.9], [48.9, 15.5], [48.7, 16.9], [47.9, 17.1], [46.9, 16.2]], farge: "ink", pil: false }], tekst: [["NATO", 47, 2.5, "ink"], ["Warszawapakten", 53.7, 29, "ink"], ["Tyskland", 51.9, 8.6, "ink"]], utsnitt: [36, -11, 70, 44], alt: "Kart over Europa i 1955 med dagens grenser. NATO-landene i vest er blå, og landene i Warszawapakten i øst er røde. En svart strek, jernteppet, går gjennom Tyskland og sørover langs grensen til Østerrike.", maks: 620 });
 const FRI = { for: "ET LR EG ZA LY SD MA TN GH GN".split(" "), aar: "CM TG ML SN MG CD SO BJ NE BF CI TD CF CG GA NG MR".split(" "), etter: "SL TZ RW BI DZ UG KE MW ZM GM BW LS MU GQ SZ GW MZ CV KM ST AO DJ SC ZW NA ER SS".split(" ") };
 const afrikafri = () => { const f = {}; FRI.for.forEach(k => f[k] = "gul"); FRI.aar.forEach(k => f[k] = "rod"); FRI.etter.filter(k => !"MU CV SC ST".split(" ").includes(k)).forEach(k => f[k] = "bla"); return F.kart("afrika", { d: -1, farg: f, tekst: [["Algerie", 28.5, 2.5, "ink", 13], ["Nigeria", 9.3, 8, "ink", 13], ["DR Kongo", -3, 23, "ink", 13], ["Sør-Afrika", -30.5, 23.5, "ink", 13], ["Egypt", 26.5, 29.5, "ink", 13]], alt: "Kart over Afrika. Ti land er gule, blant annet Egypt, Etiopia, Ghana og Sør-Afrika. Sytten land er røde, blant annet Nigeria, DR Kongo og Somalia. Resten er blå, blant annet Algerie, Kenya og Angola.", maks: 460 }); };
-const KONFLIKT = [[1946, 11], [1951, 14], [1956, 17], [1961, 20], [1966, 27], [1971, 29], [1976, 31], [1981, 41], [1986, 43], [1991, 53], [1996, 41], [2001, 38], [2006, 33], [2011, 37], [2016, 54], [2021, 54], [2025, 65]];
+const KONFLIKT = [[1946, 17], [1951, 14], [1956, 17], [1961, 21], [1966, 28], [1971, 29], [1976, 32], [1981, 42], [1986, 44], [1991, 53], [1996, 41], [2001, 38], [2006, 33], [2011, 37], [2016, 54], [2021, 54], [2025, 65]];
 
 const ORDLISTA = {
   "aktør": "person, gruppe eller stat som gjør noe og kunne ha valgt annerledes",
@@ -96,6 +96,7 @@ const ORDLISTA = {
   "fagforening": "organisasjon der ansatte går sammen om lønn og arbeidsforhold",
   "feriepenger": "penger du tjener opp når du jobber, og får utbetalt året etter",
   "folkemord": "handlinger gjort for å ødelegge en folkegruppe, helt eller delvis",
+  "forbrytelse mot menneskeheten": "drap, tortur eller annen grov urett som del av et stort eller planlagt angrep på sivile",
   "frikort": "skattekort for den som tjener lite og ikke skal betale skatt",
   "fullmaktslov": "lov som lar regjeringen lage regler Stortinget ellers måtte ha vedtatt",
   "GDPR": "personvernreglene fra EU, som også gjelder i Norge",
@@ -110,6 +111,7 @@ const ORDLISTA = {
   "klimatilpasning": "å gjøre samfunnet klart for endringene i klimaet",
   "koalisjon": "at flere partier samarbeider om å styre",
   "konsultere": "å snakke med dem en sak gjelder, og prøve å bli enige, før noe blir bestemt",
+  "krigsforbrytelse": "alvorlig brudd på reglene som gjelder i krig, for eksempel å angripe sivile med vilje",
   "kvalitativ metode": "metode som går i dybden på få, for eksempel et intervju",
   "kvantitativ metode": "metode som gir tall om mange, for eksempel et spørreskjema",
   "kjøpekraft": "hvor mye du kan kjøpe for lønnen din",
@@ -137,6 +139,7 @@ const ORDLISTA = {
   "sirkulær økonomi": "å holde ting og materialer i bruk så lenge som mulig",
   "sperregrense": "hvor stor del av stemmene et parti må ha for å få utjevningsmandater. I Norge er den 4 prosent",
   "stedfortrederkrig": "krig der stormakter støtter hver sin side i stedet for å kjempe mot hverandre selv",
+  "stråmann": "å gjøre meningen til den andre dummere enn den er, så den blir lett å angripe",
   "struktur": "rammene folk handler innenfor, som økonomi, lover og geografi",
   "styringsrente": "renten Norges Bank setter for å påvirke priser og lån",
   "supermakt": "stat med så stor makt at den påvirker hele verden",
@@ -189,7 +192,7 @@ bok("samfunn-10", {
   ],
   del: [
   /* ---------- 1A ---------- */
-  { navn: "Telefonen som ikke fantes", ferd: ["sf10-kald"], km: "KM14699 KM14702", antall: [1, 1, 1, 1, 1], inn: [
+  { navn: "Telefonen som ikke fantes", ferd: ["sf10-kald"], km: "KM14699 KM14702", antall: [1, 1, 1, 0, 0], inn: [
     { f: K.ting(1), t: "Ting 1: en fjernskriver.", side: true },
     `På film står den på et skrivebord i Det hvite hus: en knallrød telefon uten tall. Presidenten løfter røret, og i Moskva svarer noen.
 
@@ -218,7 +221,7 @@ bok("samfunn-10", {
     28. oktober ga Sovjetunionens leder Nikita Khrusjtsjov seg. Rakettene skulle hjem, og USA lovet å ikke angripe Cuba. Én ting ble holdt hemmelig: USA skulle fjerne sine egne raketter fra Tyrkia. Khrusjtsjov så ut som en taper. I virkeligheten hadde begge gitt noe.
 
     Ti måneder senere var fjernskriveren på plass.`,
-    { eks: "Kunne Cubakrisen ha endt med atomkrig? Endre én forutsetning om gangen og vurder.", los: ["*Hva om én mann hadde sagt ja?* 27. oktober lå en sovjetisk ubåt med en atomtorpedo under amerikanske skip som slapp varselladninger. Tre offiserer måtte være enige for å skyte. Vasilij Arkhipov sa nei. Hadde han sagt ja, ville det første atomvåpenet ha vært brukt.", "*Hva om avtalen ikke hadde vært hemmelig?* Kennedy fryktet å se svak ut. Uten den hemmelige delen kunne forhandlingene ha stoppet.", "*Hva taler mot?* Begge ledere prøvde å finne en vei ut. Det er ikke sikkert at ett skudd hadde ført til full krig. En av mannskapet på ubåten har dessuten fortalt om en roligere situasjon enn den kjente historien.", "*Konklusjon:* Ledernes vilje til å gi noe hindret krigen, men den var ikke nok alene. Det trengtes også at noen langt nede i rekkene sa nei, og litt flaks."] },
+    { eks: "Kunne Cubakrisen ha endt med atomkrig? Endre én forutsetning om gangen og vurder.", los: ["*Hva om én mann hadde sagt ja?* 27. oktober lå en sovjetisk ubåt med en atomtorpedo under amerikanske skip som slapp varselladninger. Tre offiserer måtte være enige for å skyte. Vasilij Arkhipov sa nei. Hadde han sagt ja, ville det første atomvåpenet ha vært brukt.", "*Hva om avtalen ikke hadde vært hemmelig?* Kennedy fryktet å se svak ut. Uten den hemmelige delen kunne forhandlingene ha stoppet.", "*Hva taler mot?* Begge ledere prøvde å finne en vei ut. Det er ikke sikkert at ett skudd hadde ført til full krig. Arkhipov selv tonet ned dramatikken da han fortalte om det i 1997.", "*Konklusjon:* Ledernes vilje til å gi noe hindret krigen, men den var ikke nok alene. Det trengtes også at noen langt nede i rekkene sa nei, og litt flaks."] },
     { regel: "Et spørsmål som begynner med *hva om*, er en undersøkelse, ikke en lek. Endre bare **én** ting. Den må ha vært mulig den gangen. Si hva som da sannsynligvis hadde skjedd, og ta med noe som taler imot deg. Slik finner du ut hvilke årsaker som virkelig betydde noe.", navn: "Slik bruker du «hva om»" },
     `### Kald for hvem?
     Krigen var kald mellom de to supermaktene. I Korea, Vietnam, Angola og Afghanistan var den ikke kald i det hele tatt. Der støttet de hver sin side med våpen, penger eller soldater. En slik krig kalles en **stedfortrederkrig**, og millioner av mennesker døde i dem.
@@ -260,7 +263,7 @@ bok("samfunn-10", {
 
     - **Pengene tok slutt.** DDR og flere andre land i øst hadde stor gjeld, slitte fabrikker og tomme hyller.
     - **Moskva slapp taket.** Mikhail Gorbatsjov ledet Sovjetunionen fra 1985. Han ville ha mer åpenhet og sendte ikke stridsvogner for å redde regjeringene i Øst-Europa. Det hadde Sovjetunionen gjort i Ungarn i 1956 og i Tsjekkoslovakia i 1968.
-    - **Folk organiserte seg.** I Polen startet arbeidere fagforeningen Solidaritet i 1980. Den ble forbudt året etter, men levde videre. I Leipzig gikk folk i demonstrasjon hver mandag fra september 1989.
+    - **Folk organiserte seg.** I Polen startet arbeidere fagforeningen Solidaritet i 1980. Den ble stanset da det ble unntakstilstand året etter, men levde videre i skjul. I Leipzig gikk folk i demonstrasjon hver mandag fra september 1989.
     - **En annen dør sto åpen.** Ungarn åpnet grensen mot Østerrike i september 1989. Da kunne østtyskere dra rundt muren.`,
     { f: K.linje([["4. juni", ["Valg i Polen.", "Skudd i Beijing"]], ["11. september", ["Ungarn åpner", "grensen"]], ["9. oktober", ["70 000 går", "i Leipzig"]], ["9. november", ["Muren", "åpnes"]]]), t: "Fem måneder i 1989." },
     `### Kvelden da ingen skjøt
@@ -282,7 +285,7 @@ bok("samfunn-10", {
     { grad: 5, sp: "Harald Jäger brøt en ordre uten å ha fått en ny. En annen vakt kunne ha skutt og sagt at han fulgte reglene. Når er det riktig å la være å lyde? Lag en regel på én eller to setninger, og prøv den på Jäger, på Arkhipov i 1A og på en soldat som ikke liker maten.", svar: "En god regel skiller mellom det som er ubehagelig, og det som skader mennesker. For eksempel: «Du skal nekte når ordren vil ta liv eller krenke grunnleggende rettigheter, og når det ikke finnes tid til å spørre noen.» Den gir Jäger og Arkhipov rett og soldaten med maten galt. Svaret bør nevne en svakhet, for eksempel at folk kan ta feil av hva som er farlig." }
   ] },
   /* ---------- 1C ---------- */
-  { navn: "Passboka", ferd: ["sf10-avkolonisering"], km: "KM14714 KM14704", antall: [1, 1, 1, 1, 1], inn: [
+  { navn: "Passboka", ferd: ["sf10-avkolonisering"], km: "KM14714 KM14704", antall: [1, 1, 1, 1, 0], inn: [
     { f: K.ting(3), t: "Ting 3: passboka fra Sør-Afrika.", side: true },
     `Den ligner et pass, men den var ikke laget for å reise med. Den var laget for å stoppe folk.
 
@@ -325,7 +328,7 @@ bok("samfunn-10", {
     { grad: 5, sp: "Tenk deg at Radcliffe hadde fått to år i stedet for fem uker. Hva kunne ha blitt annerledes, og hva ville trolig ha vært likt? Bruk ordene *struktur* og *aktør* fra 1B.", svar: "Mer tid kunne ha gitt bedre kart, samtaler med folk der grensen skulle gå, og beskjed i god tid, slik at politi og hjelp var på plass. Radcliffe er aktør. Men frykten mellom gruppene, britenes hastverk og ønsket om to stater var struktur, og det hadde han ikke makt over. Et godt svar sier at volden kunne ha blitt mindre, men at delingen likevel ville ha revet mange fra hjemmet." }
   ] },
   /* ---------- 1D ---------- */
-  { navn: "52 500 flygeblader", ferd: ["sf10-kamp"], km: "KM14714 KM14707 KM14703", antall: [1, 1, 1, 1, 1], inn: [
+  { navn: "52 500 flygeblader", ferd: ["sf10-kamp"], km: "KM14714 KM14707 KM14703", antall: [1, 1, 1, 1, 0], inn: [
     { f: K.ting(4), t: "Ting 4: et flygeblad. «Ikke ta bussen», sto det.", side: true },
     `Du har kanskje hørt den slik: En sliten syerske ville ikke reise seg på bussen, og da forandret Amerika seg. Rosa Parks var ikke spesielt sliten, og hun var ikke den første. Hun var heller ikke alene.
 
@@ -365,7 +368,7 @@ bok("samfunn-10", {
     { grad: 5, sp: "Hvorfor husker vi én person på en buss, når 50 000 gikk? Drøft hva vi vinner og taper på å fortelle historie med helter.", svar: "Vi vinner: En person er lett å huske, vekker følelser og viser at valg betyr noe. Vi taper: Arbeidet bak blir usynlig, og folk kan tro at de må vente på en helt. Det kan også skjule hvem som ble valgt bort, som Colvin og Robinson. Et sterkt svar foreslår en måte å fortelle på som har plass til begge deler." }
   ] },
   /* ---------- 1E ---------- */
-  { navn: "Rådene i postkassa", ferd: ["sf10-etter1990"], km: "KM14699", antall: [1, 1, 1, 0, 1], inn: [
+  { navn: "Rådene i postkassa", ferd: ["sf10-etter1990"], km: "KM14699", antall: [1, 1, 1, 0, 0], inn: [
     { f: K.ting(5), t: "Ting 5: brosjyren om egenberedskap.", side: true },
     `Høsten 2024 fikk alle husstander i Norge en brosjyre fra Direktoratet for samfunnssikkerhet og beredskap. Den anbefalte flest mulig å klare seg selv i en uke: vann, mat, varme, medisiner, en radio med batteri. Rådet er det samme i 2026.
 
@@ -387,15 +390,15 @@ bok("samfunn-10", {
     { eks: "Hvorfor angrep Russland Ukraina i 2022? Bruk fire lag, og skill mellom forklaring og unnskyldning.", los: ["*Langsiktig:* Ukraina ble selvstendig i 1991. Mange der ville nærme seg EU og NATO. Den russiske ledelsen så dette som en trussel og har skrevet at russere og ukrainere er ett folk.", "*Utløsende:* Russland samlet over hundre tusen soldater ved grensen og krevde løfter om at NATO ikke skulle utvides. Kravet ble avvist.", "*Valg:* Ingen angrep Russland. President Vladimir Putin ga ordren. Ukrainas ledelse valgte å bli og gjøre motstand, og mange land valgte å sende våpen.", "*Det som forlenger:* Begge har mistet så mange at det er vanskelig å gi seg. De er uenige om landområder og om hvem som skal garantere freden.", "*Forklaring eller unnskyldning?* At Russland følte seg truet, forklarer noe. Det gjør ikke angrepet lovlig. FN-pakten forbyr å angripe et annet land, og hvert land velger selv sine allierte. 141 land fordømte angrepet i FN i mars 2022, 5 stemte imot, og 35 lot være å stemme."] },
     `### Desember 2026
     Boka kan ikke fortelle deg hvordan krigene under endte. Den kan fortelle hvordan det sto da den ble skrevet.`,
-    { tab: [["Hvor", "Bakgrunn", "Per 23. desember 2026"], ["Ukraina", "Russisk angrep i 2014 og full invasjon i 2022", "Ingen fredsavtale. Samtaler pågår. 15.–16. desember byttet partene rundt 1000 fanger hver"], ["Gaza og Israel", "Lang konflikt om land. Hamas' angrep 7. oktober 2023, deretter israelsk krig i Gaza", "Våpenhvile fra oktober 2025, brutt mange ganger. Store ødeleggelser"], ["Sudan", "Maktkamp mellom hæren og en milits fra april 2023", "Krig. 13,6 millioner var fordrevet i januar 2026"], ["Iran", "Strid om atomprogrammet. Angrep fra USA og Israel i februar 2026", "Har vekslet mellom våpenhvile og nye angrep"]], t: "Fire av konfliktene i 2025 og 2026. Det finnes mange flere, blant annet i DR Kongo og Myanmar, og de er sjelden på forsiden." },
+    { tab: [["Hvor", "Bakgrunn", "Per 23. desember 2026"], ["Ukraina", "Russisk angrep i 2014 og full invasjon i 2022", "Ingen fredsavtale. Samtalene har stått i stampe. 15.–16. desember byttet partene rundt 1000 fanger hver"], ["Gaza og Israel", "Lang konflikt om land. Hamas' angrep 7. oktober 2023, deretter israelsk krig i Gaza", "Våpenhvile fra oktober 2025, brutt mange ganger. Store ødeleggelser"], ["Sudan", "Maktkamp mellom hæren og en milits fra april 2023", "Krig. 13,6 millioner var fordrevet i januar 2026"], ["Iran", "Strid om atomprogrammet. Angrep fra USA og Israel i februar 2026", "En våpenhvile fra april brøt sammen i juli. Nye angrep i desember, og ingen avtale"]], t: "Fire av konfliktene i 2025 og 2026. Det finnes mange flere, blant annet i DR Kongo og Myanmar, og de er sjelden på forsiden." },
     `### Hvordan vet vi det?
-    I en krig lyver begge parter, og noen ganger tar begge feil. Israel sier at Hamas, den væpnede gruppen som styrte Gaza, drepte rundt 1200 mennesker 7. oktober 2023, de fleste sivile, og tok 251 som gisler. Helsemyndighetene i Gaza sier at rundt 74 800 palestinere er drept siden da. De hører til styret der og skiller ikke mellom sivile og stridende. Likevel bruker FN tallene, fordi de har stemt godt overens med FNs egne tellinger i tidligere kriger. Slik må du ofte arbeide: Si hvem som har talt, hva de har telt, og om noen andre har kontrollert det.`,
+    I en krig lyver begge parter, og noen ganger tar begge feil. Israel sier at Hamas, den væpnede gruppen som styrte Gaza, drepte rundt 1200 mennesker 7. oktober 2023, de fleste sivile, og tok 251 som gisler. Helsemyndighetene i Gaza sa i desember 2026 at rundt 74 900 palestinere var drept siden da. De hører til styret der og skiller ikke mellom sivile og stridende. Likevel bruker FN tallene, fordi de har stemt godt overens med FNs egne tellinger i tidligere kriger. Slik må du ofte arbeide: Si hvem som har talt, hva de har telt, og om noen andre har kontrollert det.`,
     { snakk: "Nyheter om krig kan legge seg i magen, også når krigen er langt unna. Det er ingen svakhet. Det hjelper å se nyhetene til faste tider, slå av varsler om kvelden og snakke med en voksen om det du har sett. Mange i Norge har familie i landene det gjelder. Tenk på det før du spøker om en krig eller krever at noen skal svare for den. Alarmtelefonen for barn og unge, 116 111, er åpen hele døgnet." },
     `### Til kapselen
     Mottakeren spurte hva dere gjorde først da den verste krigen var over. Ett svar er: vi laget våpen til den neste. Et annet er: vi laget FN og menneskerettighetene. Begge er sanne. Du skal velge hva Mottakeren får se.`,
     { tab: [["Ting", "Forteller", "Skjuler"], ["1A Fjernskriver", "At fiender trengte å snakke sammen", "Krigene i Korea og Vietnam"], ["1B Lappen", "At små feil kan få store følger", "Alle som hadde protestert lenge før"], ["1C Passboka", "Hvordan urett kan være sirlig ordnet", "Navnene på dem som nektet å bære den"], ["1D Flygebladet", "At endring krever arbeid om natten", "At 381 dager er veldig lenge"], ["1E Brosjyren", "Hva Norge fryktet i 2024", "At det var fred her da den kom"]], t: "Velg høyst tre av de fem. Skriv én setning om hvorfor, og én om hva som mangler." }
   ], oppg: [
-    { grad: 1, sp: "Les grafen. Omtrent når var det færrest konflikter? Når økte tallet raskest? Hva er forskjellen på *flere konflikter* og *flere døde*?", svar: "Færrest var det i 1946, med 11. Fra rundt 2011 til 2016 økte det raskt, og det gjorde det også fra 1986 til 1991. Mange små konflikter kan ha færre døde enn én stor krig, så tallene må ses hver for seg." },
+    { grad: 1, sp: "Les grafen. Omtrent når var det færrest konflikter? Når økte tallet raskest? Hva er forskjellen på *flere konflikter* og *flere døde*?", svar: "Færrest var det tidlig i 1950-årene, med 14 i 1951. Fra rundt 2011 til 2016 økte det raskt, og det gjorde det også fra 1986 til 1991. Mange små konflikter kan ha færre døde enn én stor krig, så tallene må ses hver for seg." },
     { grad: 2, sp: "Forklar forskjellen på å *forklare* og å *unnskylde* et angrep. Bruk ett eksempel fra delkapitlet.", svar: "Å forklare er å vise hvorfor noe skjedde. Å unnskylde er å si at det var greit. For eksempel: USA angrep Afghanistan fordi al-Qaida holdt til der, og Russland angrep Ukraina blant annet fordi ledelsen følte seg truet av NATO. Ingen av forklaringene avgjør alene om angrepet var riktig eller lovlig." },
     { grad: 3, sp: "Velg én av de fire konfliktene i tabellen. Finn ut hvordan det står i dag, og skriv tre setninger: hva som har hendt siden 23. desember 2026, hvem som sier det, og hvor sikkert det er.", svar: "Et godt svar har en dato, minst to kilder som ikke bygger på hverandre, og skiller mellom det partene påstår og det andre har kontrollert. «Kildene er uenige» er et godt svar når det er sant." },
     { grad: 4, sp: "Bruk de fire lagene på krigen i Syria. Hvor i historien mener du det lettest kunne ha gått annerledes?", svar: "Langsiktig: et styre uten frie valg og stor arbeidsløshet. Utløsende: protestene våren 2011 og myndighetenes vold. Valg: Assad kunne ha forhandlet, og andre land kunne ha latt være å sende våpen. Forlenger: Mange stater støttet hver sin part. Et godt svar peker på ett punkt og begrunner det, for eksempel de første ukene, før begge sider hadde mange døde å hevne." },

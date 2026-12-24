@@ -26,7 +26,7 @@ return [
 
     **3.** (Bilde av Mahnaz Rahimi som river ned et norsk flagg.) «Dette er hun som bestemmer over badet ditt.»
 
-    **4.** «Kilde i panelet: Én av de tolv har ikke tort å stemme én eneste gang. På ni måneder! Hvem er FEIGINGEN?»` },
+    **4.** «Jeg har lest alle protokollene. Tolv møter opp, og elleve stemmer. Hver gang, i ni måneder! Hvem er FEIGINGEN?»` },
     `Bildet i innlegg 3 var falskt. Det var laget med kunstig intelligens. Mahnaz har aldri hatt en slik jakke. «Og jeg river ikke ned flagg», sa hun. «Jeg har *sydd* tre av dem.»`,
     { gjor: "Skriv **Sak 10, før**. Ranger de fire innleggene fra best til verst. Skriv én grunn til hver.", navn: "Din stemme, før" }
   ],
@@ -92,7 +92,7 @@ return [
     Vil du si noe til oss, er døren åpen den siste torsdagen i måneden. Du trenger ikke si at det er deg.
 
     **Tolv navn**` },
-    `Legg merke til fire ting ved svaret. Det gir motparten *rett* der hun har rett, og det kommer først. Det sier hva som er galt, uten å si noe om hva slags menneske hun er. Det er kort. Og det har navn under.
+    `Legg merke til fire ting ved svaret. Det gir motparten *rett* der det er grunn til det, og det kommer først. Det sier hva som er galt, uten å si noe om hva slags menneske som står bak. Det er kort. Og det har navn under.
 
     ### Hva du kan gjøre
     Du trenger ikke skrive noe offentlig for å være en som gjør noe. Det viktigste er ofte det minste: en melding til den det gjelder. *Så det. Det var stygt gjort. Vil du at jeg skal si noe?*
@@ -130,6 +130,11 @@ return [
     Den norske forskeren **Lars Laird Iversen** har gitt oss et nyttig ord. Et **uenighetsfellesskap** er en gruppe mennesker med ulike meninger som er kastet ut i en felles prosess for å løse noe. Det som binder dem sammen, er ikke felles verdier. Det er at de har et problem ingen av dem kommer unna. En skoleklasse er det. Et borettslag er det. En menneskehet med ett klima er det.
 
     Tros- og livssynssamfunnene i Norge har gjort det til en vane. Siden 1996 har kristne, muslimer, jøder, buddhister, humanister og flere møttes i **Samarbeidsrådet for tros- og livssynssamfunn**. De er uenige om Gud, men de er blitt enige om mye annet, som skolefag, gravplasser og lover.
+
+    ### Dialog og debatt
+    I en **debatt** prøver du å overbevise dem som hører på. I en **dialog** prøver du å forstå den du snakker med. Begge trengs. Et valg uten debatt er ikke et valg, og et naboskap uten dialog blir fort kaldt. Problemet oppstår når den ene tror at dere har en dialog, og den andre er midt i en debatt. Si gjerne høyt hvilken det er: «Jeg prøver ikke å vinne nå. Jeg prøver å skjønne.»
+
+    Å forstå noen er ikke det samme som å være enig. Det er heller ikke et løfte om å bli det.
 
     ### Må vi tåle alt?
     Filosofen **Karl Popper** forlot Østerrike i 1937, året før nazistene overtok landet. I 1945 skrev han om **toleransens paradoks**: Et samfunn som tåler *absolutt alt*, også dem som vil ødelegge det med vold, kan ende med at toleransen forsvinner. Det betyr ikke at vi skal forby alt vi er mot. Popper mente at vi skal møte meninger med argumenter så lenge det går. Men vi må ha rett til å si stopp når noen svarer med neven.
@@ -183,9 +188,9 @@ return [
     I en muntlig samtale kan sensor si imot deg med vilje. Det er ikke fordi du har svart galt. Det er for å se om tanken din bærer. Da hjelper det å ha noen setninger klare:
 
     > «Det er et godt poeng. **Det beste i det er** at …»
-    >
+
     > «**Jeg tror vi er uenige om** hva som er viktigst, ikke om hva som er sant.»
-    >
+
     > «Når jeg tenker meg om, vil jeg **justere** det jeg sa: …»
 
     Den siste er den modigste. Å skifte mening fordi grunnen er god, er noe av det beste du kan vise.`,
