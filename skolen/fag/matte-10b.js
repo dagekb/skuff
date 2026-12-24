@@ -1,6 +1,6 @@
 /* Stjernereisen: matte, 10. trinn, andre del. Første del er matte-10.js. Formatet står i OPPSKRIFT.md, og planen i plan/matte-10.js. */
 {
-const NAVN = ["Amina", "Mei", "Sofie", "Yusuf", "Ingrid", "Tariq", "Nora", "Leila", "Mikkel", "Aisha", "Oskar", "Priya", "Henrik", "Zofia", "Kofi", "Maja", "Sander", "Hodan", "Ailo", "Thea", "Rafael", "Linh", "Emre", "Selma", "Iben", "Noor", "Adrian", "Matteo"];
+const NAVN = ["Amina", "Mei", "Sofie", "Yusuf", "Ingrid", "Tariq", "Nora", "Leila", "Mikkel", "Aisha", "Oskar", "Priya", "Henrik", "Zofia", "Kofi", "Maja", "Sander", "Hodan", "Ailo", "Thea", "Rafael", "Linh", "Emre", "Signe", "Iben", "Noor", "Adrian", "Matteo"];
 const fr = (a, b) => `\\frac{${a}}{${b}}`, M = s => `$${s}$`, U = n => n < 0 ? `(${tall(n)})` : tall(n);
 const av = (x, d = 0) => { const k = 10 ** d; return Math.round(x * k + 1e-7) / k; };
 // Summen av ledd: pol([2, "x"], [-3]) -> "2x-3". Virker både som formel og som fasit.
