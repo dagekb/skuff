@@ -52,7 +52,7 @@ return [
     ### Da det gjaldt som mest
     Etter terrorangrepet 22. juli 2011 fylte folk gatene med roser. I Oslo var det over hundre tusen, og toget kunne ikke gå noe sted, for gatene var fulle. Det var ingen gudstjeneste og heller ikke noe møte. Det var folk som holdt en blomst opp i luften.
 
-    En uke senere, 29. juli, ble **Bano Rashid** gravlagt i Nesodden. Hun var 18 år, født i Kurdistan og aktiv i ungdomspolitikken. Familien ba om at det skulle skje fra kirken. Presten **Anne Marie Tronvik** og imamen **Senaid Kobilica** gikk side om side foran kisten ut av kirken og bort til den muslimske delen av gravplassen. Begge ba. Ingen av dem lot som om de var enige om alt.`,
+    En uke senere, 29. juli, ble **Bano Rashid** gravlagt på Nesodden. Hun var 18 år, født i Kurdistan og aktiv i ungdomspolitikken. Familien ba om at det skulle skje fra kirken. Presten **Anne Marie Tronvik** og imamen **Senaid Kobilica** gikk side om side foran kisten ut av kirken og bort til den muslimske delen av gravplassen. Begge ba. Ingen av dem lot som om de var enige om alt.`,
     { regel: "Spør om tre ting når du beskriver et ritual: **Hva gjør de? Hva betyr det for dem? Hva fører det til?** Det første kan du se, det andre må du spørre om, og det tredje må du undersøke.", navn: "Tre spørsmål til et ritual" }
   ], oppg: [
     { grad: 1, sp: "Hva er et *spontant minnested*?", svar: "Et sted der folk på eget initiativ setter lys, blomster og andre ting etter en ulykke eller et dødsfall, uten at noen har bestemt eller leder det." },
@@ -154,7 +154,7 @@ return [
     { f: rom(), t: "To måter å gjøre et rom felles på" },
     `Et **livssynsnøytralt** rom viser ingenting. Tanken er at religion hører hjemme i det private, og at staten behandler folk likt ved å holde alle symboler ute. Frankrike har gått lengst i den retningen, med en lov fra 1905 og et eget ord for det: *laïcité*. I franske offentlige skoler har det siden 2004 vært forbudt å bære tydelige religiøse symboler.
 
-    Et **livssynsåpent** rom slipper alle til. Tanken er at mennesker ikke kan legge fra seg det de er, i garderoben. Et utvalg som var satt ned av regjeringen, brukte ordet i 2013 og la det til grunn for politikken på feltet i Norge. *Kilde: NOU 2013: 1.* Den norske modellen er at staten *støtter* mange, i stedet for å støtte ingen.
+    Et **livssynsåpent** rom slipper alle til. Tanken er at mennesker ikke kan legge fra seg det de er, i garderoben. Et utvalg som var satt ned av regjeringen, brukte ordet i 2013 og foreslo at det skulle ligge til grunn for politikken i Norge. *Kilde: NOU 2013: 1.* Den norske modellen er at staten *støtter* mange, i stedet for å støtte ingen.
 
     Begge har svakheter. Det nøytrale rommet blir lett formet etter dem som ikke savner noe. Det åpne blir lett formet etter dem som er flest og roper høyest. Og i begge må noen bestemme hva som teller som religiøst. Er en krans religiøs? Er en salme alle kan, en salme eller en sang?`,
     { tab: [["Spørsmål", "Nøytralt svar", "Åpent svar"], ["Kan en ansatt på NAV ha hijab?", "Nei, og heller ikke kors", "Ja, begge deler"], ["Kan skolen gå i kirken før jul?", "Nei", "Ja, med et likeverdig tilbud"], ["Hva står i seremonirommet?", "Stoler", "Et skap der alle har noe"], ["Hvem taler på kaia?", "Ordføreren", "Tre familier, hver på sin måte"]], t: "Fire saker, to modeller. De fleste land blander." },
