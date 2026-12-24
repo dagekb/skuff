@@ -133,20 +133,20 @@ BOKER["samfunn-10"].mer = [...(BOKER["samfunn-10"].mer || []), () => [
     Det du gjør nå, gjør museer, arkiver, avisredaksjoner og lærebokforfattere hver dag. De har mer enn de har plass til. Det som blir med, blir til «det som skjedde». Resten blir borte, som regel uten at noen bestemte det.
 
     Derfor er listen over det du *valgte bort*, nesten like verdifull som tingene. Legg den ved. Da kan Mottakeren se hva du så, og ikke bare hva du viste fram.`,
-    { f: K.brett({ dus: Array.from({ length: 24 }, (_, i) => i + 1).filter(n => !VALGT.includes(n)), alt: "Alle de 24 rutene. Ti er valgt og står klart: 1B lappen, 1D flygebladene, 2A blomsten, 2D trommen, 3C klistremerket, 4A flasken med luft, 4C nåla, 5A lønnsslippen, 6A spørreskjemaet og 6D den tomme ruta. De andre er dempet." }), t: "Slik valgte én gruppe. Trommen ble med som tegning, for den ekte hører hjemme i Karasjok. Finn det de har glemt." },
     `### Bilen i Tulsa
     Det kan gå galt også med dem som prøver hardt. I juni 1957 gravde byen Tulsa i USA ned en helt ny bil i et betongrom under bakken. Den skulle vises fram femti år senere. I tilfelle bensin ikke fantes lenger, la de ved bensin. De ba også innbyggerne gjette hvor mange som ville bo i byen i 2007.
 
     I juni 2007 løftet de lokket, og folk kom fra andre land for å se. Det sto over en meter vann i rommet, og bilen var en rustklump. Vinneren av konkurransen hadde bommet med bare noen tusen. Han hadde vært død siden 1979.
 
     Men i en tett stålbeholder ved siden av lå det et flagg og brev fra 1957, like hele som da de ble lagt ned. Folk hadde kommet for å se bilen. Det var brevene som overlevde.`,
+    { f: K.brett({ dus: Array.from({ length: 24 }, (_, i) => i + 1).filter(n => !VALGT.includes(n)), alt: "Alle de 24 rutene. Ti er valgt og står klart: 1B lappen, 1D flygebladene, 2A blomsten, 2D trommen, 3C klistremerket, 4A flasken med luft, 4C nåla, 5A lønnsslippen, 6A spørreskjemaet og 6D den tomme ruta. De andre er dempet." }), t: "Slik valgte én gruppe. Trommen ble med som tegning, for den ekte hører hjemme i Karasjok. Finn det de har glemt." },
     `### Slik gjør du det
     1. Hent fram det du valgte i hvert kapittel, og se på de tre tingene i dette. Stryk til du har ni.
     2. Se etter hull: Er det noe som gir håp? Noe som gir dårlig samvittighet? Noe fra andre steder enn Norge? Noen som mangler?
     3. Fyll rute 24 med noe fra ditt eget liv. Det skal ikke være viktig. Det skal være *vanlig*.
     4. Skriv en lapp til hver ting: hva den forteller, og hva den skjuler. To setninger.
     5. Skriv brevet som skal ligge øverst.`,
-    { f: F.kilde("Hei.\n\nVi har valgt ti ting. Ni av dem står i læreboka vår. Den tiende er listen over hva vi hadde i matboksene onsdag, for det kommer aldri du til å finne et annet sted.\n\nVi visste om klimaet. Vi visste om krigene. Noen av oss gjorde noe med det, og de fleste av oss gjorde lekser. Vi lo mer enn det ser ut som her.\n\nVi har sikkert tatt feil av hva som er viktig. Skriv gjerne tilbake.\n\nPS: Dusjen i garderoben er fortsatt kald.", { slag: "brev", tittel: "Til deg som åpner", hvem: "Klasse 10B", naar: "18. desember 2026", tenkt: true }), t: "Oppdiktet brev, laget for øving. Legg merke til hva det innrømmer." },
+    { f: F.kilde("Hei.\n\nVi har valgt ti ting. Ni av dem står i læreboka vår. Den tiende er listen over hva vi hadde i matboksene onsdag, for det kommer du aldri til å finne noe annet sted.\n\nVi visste om klimaet. Vi visste om krigene. Noen av oss gjorde noe med det, og de fleste av oss gjorde lekser. Vi lo mer enn det ser ut som her.\n\nVi har sikkert tatt feil av hva som er viktig. Skriv gjerne tilbake.\n\nPS: Dusjen i garderoben er fortsatt kald.", { slag: "brev", tittel: "Til deg som åpner", hvem: "Klasse 10B", naar: "18. desember 2026", tenkt: true }), t: "Oppdiktet brev, laget for øving. Legg merke til hva det innrømmer." },
     { tenk: "Hva er det ærligste i brevet, og hva er det lureste?", svar: "Det ærligste er kanskje at de fleste gjorde lekser. Det lureste er matboksene: Det er det ingen andre har skrevet ned. Og det siste om dusjen gjør at man tror på resten." },
     `### Det du kan nå
     Du begynte med en telefon som ikke fantes. Siden har du vært innom murer, busser, domstoler, stemmesedler, kommentarfelt og en skuff med gamle mobiler. Du kan forklare hvorfor noe skjedde, uten å si at det *måtte* skje. Du kan se på et tall og spørre hvem som svarte. Du kan si imot deg selv.

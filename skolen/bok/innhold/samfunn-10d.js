@@ -102,7 +102,7 @@ BOKER["samfunn-10"].mer = [...(BOKER["samfunn-10"].mer || []), () => [
     { grad: 5, sp: "«Det er produsentene og politikerne som må ordne dette, ikke jeg.» Drøft påstanden. Bruk regnestykket om mobilen, og ta med hva én person *kan* få til.", svar: "For: 13 kilo i året betyr lite alene, og ingen kjøper kan kontrollere en gruve i Kongo. Lover om reparasjon, avgifter og krav til selskaper virker på alle samtidig. Mot: Politikere gjør det velgerne vil ha, og selskaper lager det folk kjøper. Én person kan stemme, si fra, reparere, og få klassen eller kommunen med. En konklusjon kan være at ansvaret er delt, men at makten ikke er likt fordelt." }
   ] },
   /* ---------- 4C ---------- */
-  { navn: "Nåla med to tagger", ferd: ["sf10-levekar"], km: "KM14704", antall: [1, 1, 1, 1, 0], inn: [
+  { navn: "Nåla med to tagger", ferd: ["sf10-levekar"], km: "KM14704", antall: [1, 0, 0, 1, 0], inn: [
     { f: K.ting(17), t: "Ting 17: en vaksinenål med to tagger.", side: true },
     `Den ligner en gaffel for dukker. Mellom taggene ble det hengende en dråpe vaksine, akkurat nok til én person. Femten raske stikk, og så neste. Nåla ble laget i 1965, kunne kokes og brukes om igjen, og en landsbyboer kunne lære seg den på en formiddag.
 
@@ -112,11 +112,11 @@ BOKER["samfunn-10"].mer = [...(BOKER["samfunn-10"].mer || []), () => [
 
     Mottakeren vet neppe hva kopper er. Det er hele poenget med tingen.`,
     `### Det stille mirakelet
-    Overskriftene handler om det som går galt på én dag. Det som blir bedre over femti år, har ingen dag å stå på.`,
-    { f: dode(), t: "**Barnedødelighet**: hvor mange av 1000 barn som dør før de fyller fem. Hva skjedde i Rwanda i 1994? Du leste om det i kapittel 2. Kilde: FN og Verdensbanken." },
-    `I 1990 døde 94 av 1000 barn i verden før de fylte fem. I 2024 var det 37. Det er fortsatt 4,9 millioner barn på ett år, og framgangen har gått saktere de siste ti årene. *Mye bedre* og *langt fra godt nok* er begge riktige.
+    Overskriftene handler om det som går galt på én dag. Det som blir bedre over femti år, har ingen dag å stå på.
 
-    ### Hvorfor er det så ulikt?
+    I 1990 døde 94 av 1000 barn i verden før de fylte fem. I 2024 var det 37. Det er fortsatt 4,9 millioner barn på ett år, og framgangen har gått saktere de siste ti årene. *Mye bedre* og *langt fra godt nok* er begge riktige.`,
+    { f: dode(), t: "**Barnedødelighet**: hvor mange av 1000 barn som dør før de fyller fem. Hva skjedde i Rwanda i 1994? Du leste om det i kapittel 2. Kilde: FN og Verdensbanken." },
+    `### Hvorfor er det så ulikt?
     **Levekår** er hvordan folk har det: helse, utdanning, inntekt, bolig og trygghet. FN slår sammen levealder, utdanning og inntekt i indeksen **HDI**, fra 0 til 1. I rapporten fra 2026, som bruker tall fra 2025, lå Island øverst med 0,975 og Norge på andreplass med 0,973. Sør-Sudan lå sist med 0,410.
 
     Årsakene kan deles i tre: *politiske*, *geografiske* og *historiske*. Se på to land som begge var svært fattige i 1980:`,

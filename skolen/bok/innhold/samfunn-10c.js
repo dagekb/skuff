@@ -133,7 +133,7 @@ BOKER["samfunn-10"].mer = [...(BOKER["samfunn-10"].mer || []), () => [
     { grad: 5, sp: "Hvem hadde *makt* i Norge våren 2020? Bruk minst fire aktører fra tabellen i 3B, og begrunn hvem du mener hadde mer enn vanlig, og hvem som hadde mindre.", svar: "Mer: regjeringen, fagfolkene i helsedirektoratet og folkehelseinstituttet, og dem som styrte sykehusene. Mindre: Stortinget de første dagene, domstolene, små bedrifter og folk flest, særlig barn. Mediene fikk stor oppmerksomhet, men hadde problemer med å stille kritiske spørsmål i starten. Et godt svar viser at makten flyttet seg tilbake, og hvorfor." }
   ] },
   /* ---------- 3D ---------- */
-  { navn: "212 kommentarer", ferd: ["sf10-debatt"], km: "KM14713", antall: [1, 1, 1, 1, 0], inn: [
+  { navn: "212 kommentarer", ferd: ["sf10-debatt"], km: "KM14713", antall: [0, 0, 0, 1, 0], inn: [
     { f: K.ting(14), t: "Ting 14: et bilde av en kommentartråd.", side: true },
     `Kommunen har foreslått å legge ned en badeplass. Under saken på nettet står det 212 kommentarer. «Folk er rasende», skriver avisen neste dag.
 

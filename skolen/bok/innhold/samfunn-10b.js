@@ -179,7 +179,7 @@ BOKER["samfunn-10"].mer = [...(BOKER["samfunn-10"].mer || []), () => [
     { grad: 5, sp: "«Dagens nordmenn har ikke fornorsket noen. Hvorfor skal de betale?» Drøft påstanden på 150–200 ord.", svar: "For påstanden taler at skyld er personlig, og at mange i Norge har kommet hit senere eller selv har samisk slekt. Mot taler at staten er den samme, og at den fortsatt eier jord og styrer skoler som ble formet av politikken. Et godt svar skiller mellom *skyld* (den som gjorde det) og *ansvar* (den som kan rette det opp). Det kan også peke på at minoritetene betaler skatt som alle andre." }
   ] },
   /* ---------- 2E ---------- */
-  { navn: "To bokstaver på laderen", ferd: ["sf10-samarbeid"], km: "KM14703", antall: [1, 1, 1, 1, 0], inn: [
+  { navn: "To bokstaver på laderen", ferd: ["sf10-samarbeid"], km: "KM14703", antall: [1, 0, 1, 0, 0], inn: [
     { f: K.ting(10), t: "Ting 10: en lader med CE-merke.", side: true },
     `Se på undersiden av laderen din. Der står det to bokstaver: CE. De er ikke et merke for god kvalitet. De betyr at den som laget laderen, lover at den følger reglene i **EØS**, blant annet for sikkerhet.
 
