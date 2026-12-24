@@ -56,7 +56,7 @@ BOKER["engelsk-10"].mer = [...(BOKER["engelsk-10"].mer || []), () => {
       Spm(["Why does Saleh ask whether Live's name is a warning?", "“Live” is also an English word. It is pronounced like “five” and means that something is happening right now, as in live music. The badge can be read as “live interpreter” or even as something electric: a live wire can kill you."], ["What is strange about Live's experience of English?", "She has only been asked questions by people who already knew the answer, such as teachers. That isn't how questions normally work."], ["“Other than who?” What is Idris criticising?", "The stone names two men and counts the rest. “Others” only makes sense if you think of the two officers as the important ones."], ["Draft 1 has nineteen words. Which facts are missing?", "For example: which year it was, what the ship was called, where the sailors came from, and what their names were."])
     ],
     del: [
-      { navn: "The state of the world", ferd: ["e10-globalt"], km: "KM13372 KM13373", antall: [1, 1, 1, 1, 1], inn: [
+      { navn: "The state of the world", ferd: ["e10-globalt"], km: "KM13372 KM13373", antall: [1, 1, 1, 0, 0], inn: [
         "Idris writes for his school magazine. This is the piece that made Geir invite him.",
         Les("The people who bring your shoes", "By Idris Hassan, for a school magazine in Cardiff", `
           Look at your feet. Unless you made your shoes yourself, they have probably been to sea. More than 80 per cent of the goods that are traded between countries travel by ship, measured by volume (UNCTAD, 2025). Your phone, your bananas and the chair you're sitting on have seen more of the world than you have.
@@ -92,7 +92,7 @@ BOKER["engelsk-10"].mer = [...(BOKER["engelsk-10"].mer || []), () => {
         W(5, "“Everybody points at somebody else.” Choose another global problem where this is true. Explain it in 100–130 words. Who points at whom, and why does it go on?", "Every year, rich countries send ships full of used electronics to countries where it is cheap to take them apart. The people who burn the cables to get at the copper breathe in the smoke. The shop says that the customer threw the phone away. The customer says that the shop stopped repairing it. The recycling company says that it only sold the waste, and the government says that it was legal. Everybody is telling the truth, and that is why it goes on. As long as the responsibility is divided into small enough pieces, nobody feels the weight of it. I believe the producers should carry most of it, since they are the only ones who decide how long a phone lasts.")
       ] },
 
-      { navn: "What exactly are you asking?", ferd: ["e10-eksamen"], km: "KM13372 KM13374", antall: [1, 1, 1, 1, 1], inn: [
+      { navn: "What exactly are you asking?", ferd: ["e10-eksamen"], km: "KM13372 KM13374", antall: [1, 1, 1, 0, 0], inn: [
         "On Monday afternoon, a man of eighty-four came into the hall with something wrapped in a tea towel. His name was Anton Berntsen, and it was his mother's notebook. Berit had been fourteen when the ship went down. Live translated it out loud, straight from the page, and Idris typed.",
         Les("Berit's notebook", "Translated at sight by Live Nygård", `
           **14 November 1916.** Snow. In the night we heard the ship's whistle, and then we did not hear it. We went out with lanterns.
@@ -125,7 +125,7 @@ BOKER["engelsk-10"].mer = [...(BOKER["engelsk-10"].mer || []), () => {
         W(5, "Write three tasks about Berit's notebook for a classmate: one with *explain*, one with *compare* and one with *discuss*. Then answer your own *discuss* task in about 120 words.", "Discuss whether a private notebook is a good source. · On the one hand, Berit was there. She saw the men and held the lantern, and she had no reason to make herself look good, since nobody was meant to read it. On the other hand, she was only fourteen, and she can only tell us what she understood. She doesn't explain everything, either. Somebody shows them where to dig, but we aren't told why there. We are also reading a translation, which means that one more person stands between us and the page. My conclusion is that the notebook is an excellent source for what the night felt like, but that we need other sources before we use it to judge anybody.")
       ] },
 
-      { navn: "Nouns are heavy", ferd: ["e10-ordfamilier"], km: "KM13389 KM13374", antall: [1, 1, 1, 1, 1], inn: [
+      { navn: "Nouns are heavy", ferd: ["e10-ordfamilier"], km: "KM13389 KM13374", antall: [1, 1, 1, 1, 0], inn: [
         "Ørjan has a sheet of paper on the door of his workshop. It used to be only in Norwegian. Live has translated it for the guests.",
         Les("Before you order a stone", "By Ørjan, who has to cut every letter", `
           People come to me with long words. I understand why. Somebody has died, and a long word feels like a good suit. But I have been doing this for twenty-six years, and I have noticed something. The longer the words get, the further away the person is.
@@ -213,7 +213,7 @@ BOKER["engelsk-10"].mer = [...(BOKER["engelsk-10"].mer || []), () => {
         W(5, "Choose a Norwegian idiom, and write a short text (80–120 words) where somebody uses it word for word in English and is misunderstood. Let the misunderstanding have a consequence.", "“Just jump in it,” my father told the plumber, who was from Leeds. He meant that he should begin. The plumber looked at the hole in our kitchen floor. It was about a metre deep, and there was water in it. “Are you sure?” he said. “Yes, yes,” said my father. “We Norwegians always jump in it.” The plumber took off his watch. He was a polite man, and he was in a foreign country. When the ambulance had left, my father explained it all once more, this time without jumping. The plumber sent us a card from the hospital. It said *Break a leg!* My father thought that was a strange thing to write.")
       ] },
 
-      { navn: "The same meeting, twice", ferd: ["e10-nyanser"], km: "KM13382 KM13377", antall: [1, 1, 1, 1, 1], inn: [
+      { navn: "The same meeting, twice", ferd: ["e10-nyanser"], km: "KM13382 KM13377", antall: [0, 0, 1, 1, 1], inn: [
         "Two people went home on Monday evening and wrote about the meeting. They had sat in the same room. Read both before you decide what happened there.",
         Les("Report A", "From a local blog on Ternvær", `
           At last, a historic meeting in our little hall! Determined young people from Wales and Somaliland asked the questions nobody has dared to ask for a century. Idris Hassan, 16, spoke up bravely about the eleven sailors the company forgot. A representative of the company admitted that it had never written down their names on the stone. Our own Anton Berntsen generously shared his mother's private notebook, and a gifted young interpreter brought it to life. You could have heard a pin drop.

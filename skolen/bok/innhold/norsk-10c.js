@@ -75,7 +75,7 @@ Så langt var de enige. Det var omtrent det eneste.
 
 ### To som ikke kunne fordra hverandre
 
-**Henrik Wergeland** (1808–1845) og **Johan Sebastian Welhaven** (1807–1873) var studenter i Christiania samtidig og kranglet i avisene fra 1830 av. Studentene delte seg i to leire. Det ble sagt at de stridende brukte spaserstokker også. Wergelands søster Camilla gikk imens og var forelsket i Welhaven, og kunne ikke si det til noen. Du har alt møtt henne. Det var hun som siden het Collett.
+**Henrik Wergeland** (1808–1845) og **Johan Sebastian Welhaven** (1807–1873) var studenter i Christiania samtidig og kranglet i avisene fra 1830 av. Studentene delte seg i to leire, og i 1838 endte det med slagsmål i teateret. Wergelands søster Camilla gikk imens og var forelsket i Welhaven, og kunne ikke si det til noen. Du har alt møtt henne. Det var hun som siden het Collett.
 
 Krangelen handlet blant annet om hva et dikt skal være. Her er Wergeland i 1841. Avisa *Morgenbladet* hadde skrevet at han var i dårlig humør. Han svarte med et dikt:`,
       { les: "Fra Mig Selv", av: "Henrik Wergeland, 1841", dikt: true, tekst: MIG },
@@ -192,7 +192,7 @@ Når du leser en tekst som sier «vi», kan du derfor alltid spørre: Hvem er me
       { grad: 5, sp: "Skriv den samme hendelsen to ganger, 100 ord hver gang: først i sagastil (kapittel 2) og så i romantisk stil. Skriv til slutt hvilken av dem som fortalte *mest*, og hvilken som fortalte *riktigst*.", svar: "Sagaversjonen har navn, sted, replikk og ingen følelser. Den romantiske har natur som føler med, utrop og lengsel. Mange oppdager at den romantiske bruker flest ord på følelsen, mens den i sagaen er tydeligst. Andre mener det motsatte. Begrunnelsen må vise til setninger i dine egne tekster." }
     ] },
     { navn: "Test deg selv", km: "KM14197 KM14193 KM14194", inn: [
-      `**Per Sivle** (1857–1904) var fra Hordaland. Han mistet moren sin mens han var så liten at han neppe kunne huske henne. Dette diktet sto i avisa *Fedraheimen* 24. november 1877, da han var tjue år. Det er på landsmål, og avisa trykte det med små bokstaver i substantivene og med *å* i stedet for *aa*. Da var de fleste andre avisene i landet på dansk.`,
+      `**Per Sivle** (1857–1904) vokste opp på Stalheim ved Voss. Han mistet moren sin mens han var så liten at han neppe kunne huske henne. Dette diktet sto i avisa *Fedraheimen* 24. november 1877, da han var tjue år. Det er på landsmål, og avisa trykte det med små bokstaver i substantivene og med *å* i stedet for *aa*. Da var de fleste andre avisene i landet på dansk.`,
       { les: "Dan fyrste songen", av: "Per Sivle, 1877", dikt: true, tekst: SONGEN },
       `*Atmed* er ved siden av, *vék* er myke, *stogga* er å stanse, *sullad* er sang lavt, *synte* er viste, *endå tidt* er ennå ofte, *trøytnar* er blir trett, og *heilar* er leger. (*Veilar* er vanskeligere. Det handler om alt som svikter eller er skrøpelig.)
 
@@ -202,11 +202,11 @@ Diktet er blitt en sang som mange kan utenat, og det er en liten felle. Det man 
 
 Den første halvdelen handler om **da**: vogga, gråten, stua. Den andre handler om **nå**: Han er voksen og sliten. Ordet *veg* binder dem sammen. I den første halvdelen er veien noe sangen viste ham. I den andre ser han den fremdeles, og det står noen der.
 
-Et dikt som *Vaaren* har lange linjer og ingen strofer. Dette er kortere og fastere. Rimene kommer annenhver linje, og rytmen er nesten som den man vugger etter. Formen er altså ikke bare en ramme rundt sangen. Den *er* en slags sang.
+Et dikt som *Vaaren* har lange linjer og ingen strofer. Dette er kortere og fastere. Rimene kommer annenhver linje, og rytmen er nesten som den man vugger etter. Formen er altså ikke bare en ramme rundt sangen. Den *er* en slags sang.`,
+      { f: setn10([["vogga", "da: et barn gråter", NES10], ["veg", "binder sammen", GRO10], ["strid", "nå: en voksen er sliten", BOTN10], ["grav", "nå vet vi hvor hun er", GRA10]]), t: "Fire ord som viser hvordan diktet er bygd." },
+      `### Da og nå
 
-### Da og nå
-
-I 1877 døde mange mødre unge, og et dikt om å miste mor traff svært mange hjem. I dag er det færre som opplever det så tidlig, men de fleste kan huske en stemme som gjorde dem rolige. Skriver du om hvordan diktet virker i dag, så si hva som *har* endret seg, og hva som ikke har det.
+I 1877 døde mange mødre unge, og et dikt om å miste mor traff svært mange hjem. I dag er det færre som opplever det så tidlig, men de fleste kan huske en stemme som gjorde dem rolige. Skriver du om hvordan diktet virker i dag, så si hva som *har* endret seg, og hva som ikke har det. Da får du brukt tida til noe.
 
 ### To åpninger
 

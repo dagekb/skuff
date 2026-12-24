@@ -83,7 +83,7 @@ BOKER["engelsk-10"].mer = [...(BOKER["engelsk-10"].mer || []), () => {
         W(5, "Tell a story from your own family, or an invented one, in 120–150 words. Use at least seven different verb forms. Underline them afterwards and check why each one is there.", "My grandmother **has** never **learned** to swim, although she **lives** ten metres from the sea. In 1974 she **was walking** on the quay with a cake when she **slipped**. The cake **had taken** her all morning. She **went** under, she **came** up again, and a man in a boat **shouted**: “Let go!” She **didn't let** go. When he finally **pulled** her out, she **was** still **holding** the plate over her head. They **have been** married for fifty-two years. He **has been telling** that story for just as long, and every time, the cake **gets** bigger. Next summer they**'re going to have** a party on the same quay. She**'ll be wearing** a life jacket. He **says** that he**'ll bring** the boat."),
       ] },
 
-      { navn: "If only", ferd: ["e10-wish"], km: "KM13375 KM13389", antall: [1, 1, 1, 1, 1], inn: [
+      { navn: "If only", ferd: ["e10-wish"], km: "KM13375 KM13389", antall: [1, 1, 1, 1, 0], inn: [
         "Geir likes exercises where people write on cards. This one was called “If only”. Everybody had to finish the sentence and pin the card to the board. Hodan translated the ones from the village.",
         Les("If only", "Cards from a pinboard, Tuesday 10 August", `
           “I wish I had asked my mother more questions while she could still answer.” *Anton*
@@ -122,7 +122,7 @@ BOKER["engelsk-10"].mer = [...(BOKER["engelsk-10"].mer || []), () => {
         W(5, "Write a short text called “The other version” (120–150 words). Choose a turning point in history or in your own life, and tell what might have happened if one small thing had been different. Use the third conditional and at least one mixed sentence.", "If my mother hadn't been late for the bus in 1998, she would have sat down next to somebody else. She would have read her book, got off at the station and gone to her exam. She might have passed it. She could have become a vet, as she had planned, and she would probably be standing in a barn right now with her arm inside a cow. Instead, she ran. She got on by the back door, out of breath, and fell over a tuba. If the tuba player hadn't laughed, she wouldn't have been so angry. If she hadn't been so angry, she wouldn't have remembered his face. I play the tuba now. It isn't an instrument anybody chooses. But if the bus had been on time, there would be nobody here to complain about it.")
       ] },
 
-      { navn: "Remember to switch off", ferd: ["e10-gerund"], km: "KM13375 KM13376", antall: [1, 1, 1, 1, 1], inn: [
+      { navn: "Remember to switch off", ferd: ["e10-gerund"], km: "KM13375 KM13376", antall: [1, 1, 1, 1, 0], inn: [
         "Nobody has ever taken down a notice in the village hall. They just put up new ones next to them. While the others were having lunch, Live translated the wall.",
         Les("Notices on the wall", "The village hall on Ternvær, 1958–2024", `
           **1958** Dancing with skis on is not allowed.
@@ -167,7 +167,7 @@ BOKER["engelsk-10"].mer = [...(BOKER["engelsk-10"].mer || []), () => {
         W(5, "Write the notices from a place you know: a changing room, a lift, a shared kitchen. The notices should tell a story, although nobody tells it directly. Use at least five verbs from this section, and get *to* and *-ing* right.", "**Monday** Please remember to wash your cup. · **Tuesday** Please stop leaving your cup in the sink. · **Wednesday** I don't remember leaving any cup in the sink. *K.* · **Thursday** Has anybody tried asking K. what his cup looks like? · **Friday** It's blue. I regret telling you this. *K.* · **Monday** We regret to inform you that there has been an accident with a blue cup. · **Tuesday** I look forward to finding out who did it. *K.* · **Wednesday** Thank you for buying a new cup, whoever you are. I promise to wash it. *K.*")
       ] },
 
-      { navn: "Sentences with style", ferd: ["e10-setninger"], km: "KM13389 KM13375", antall: [1, 1, 1, 1, 1], inn: [
+      { navn: "Sentences with style", ferd: ["e10-setninger"], km: "KM13389 KM13375", antall: [1, 1, 1, 1, 0], inn: [
         "Idris showed Live something he had written for his school magazine. He had two versions, and he wanted to know which was better. She didn't have to think about it.",
         Les("The night of the thirteenth, twice", "By Idris Hassan", `
           **First version.** It was November. It was night. It was snowing. The ship was going north. It was carrying coal. The men in the engine room were working. The other men were sleeping. The captain couldn't see anything. The ship hit the rocks. There was a loud noise. The water came in. The lights went out. Many men died. It was very sad.
@@ -197,7 +197,7 @@ BOKER["engelsk-10"].mer = [...(BOKER["engelsk-10"].mer || []), () => {
         W(5, "Write the first version of a dramatic moment in ten short sentences of the same kind. Then write a second version (100–130 words) with one very long sentence, one sentence of three words or fewer, one *It was … that* and one sentence that turns round.", "All the way up the hill I had been telling myself that the noise behind me was only the wind, that the wind sometimes sounded like steps, and that steps, if they really were steps, probably belonged to somebody's father. Then I stopped. It didn't. It was the breathing that made me run. Never have I moved so fast in rubber boots. Past the shop, past the church and through somebody's washing I ran, and when I got home, I slammed the door and leaned against it with my whole weight. Something scratched. I looked out through the letter box, and there, with my left mitten in its mouth and an expression of great patience, sat the neighbour's dog. I had dropped it by the bus stop.")
       ] },
 
-      { navn: "A comma is free", ferd: ["e10-tegn"], km: "KM13375 KM13376", antall: [1, 1, 1, 1, 1], inn: [
+      { navn: "A comma is free", ferd: ["e10-tegn"], km: "KM13375 KM13376", antall: [1, 1, 1, 1, 0], inn: [
         "On the workbench, Ørjan has a book where he writes down things customers have asked him to engrave. Some of them he has talked them out of.",
         Les("Punctuation in stone", "From Ørjan's black book", `
           *World's Best Dad's.* A cup, 2014. I said there was one apostrophe too many. The customer said that they were free. I said that wasn't the point.

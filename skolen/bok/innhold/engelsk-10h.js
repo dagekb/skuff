@@ -108,7 +108,7 @@ BOKER["engelsk-10"].mer = [...(BOKER["engelsk-10"].mer || []), () => {
       ] },
 
       { navn: "A mock exam", ferd: [], km: "KM13378 KM13379 KM13382", inn: [
-        "Now try it. The five exercises at the end of this section are the parts of an exam, and the texts you need are here. Set aside three hours, or do one part at a time. Put your phone in another room. You can use a dictionary if your teacher says that you may do so in the exam.\n\nThe theme is **repair**.",
+        "Now try it. The five exercises at the end of this section are the parts of an exam, and the texts you need are here. Set aside three hours, or do one part at a time. Put your phone in another room. You may use a dictionary and your own notes on paper, as in the exam, but no translation program.\n\nThe theme is **repair**.",
         Les("Text A: The Repair Café", "Reportage from a school magazine", `
           On the first Saturday of every month, the library in Millbridge smells of toast. It isn't the café. It's Mr Adeyemi, who is seventy-one, and who tests every toaster twice before he lets it go home.
 

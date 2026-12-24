@@ -1,6 +1,6 @@
 /* Engelsk 10, kapittel 6: Whose English? */
 BOKER["engelsk-10"].mer = [...(BOKER["engelsk-10"].mer || []), () => {
-  const { FAG, NATT, GRAA, LYSGRAA, GULL, GRAN, HAV, BLAA, RUST, LILLA, HVIT, BLEKK, BUNN, r, tx, s, c, el, p, g, pil, fig, lys, mork, brekk, bredde, linjer, SERIF, scene, utkast, hefte, kjede, felt, spalter, soyler, tidslinje, setning, skala, Les, Del, Spm, ark, merket, epost, samtale, hoyt, O, W, Par, Sorter, Rekke, Feil, Regel, Note, Gjor, To, Eks, ut } = BOKER["engelsk-10"].verktoy();
+  const { FAG, NATT, GRAA, LYSGRAA, GULL, GRAN, HAV, BLAA, RUST, LILLA, HVIT, BLEKK, BUNN, r, tx, s, c, el, p, g, pil, fig, lys, mork, brekk, bredde, linjer, SERIF, scene, utkast, hefte, kjede, felt, spalter, soyler, tidslinje, setning, skala, Les, Del, Spm, ark, merket, epost, samtale, sluttside, O, W, Par, Sorter, Rekke, Feil, Regel, Note, Gjor, To, Eks, ut } = BOKER["engelsk-10"].verktoy();
   // Skipene som tok språket med seg
   const skip = () => { const L = [51.5, 0], til = (la, lo, f) => ({ p: [L, [la, lo]], farge: f, pil: true }); return F.kart("verden", { d: -1, navn: false, elver: false, punkt: [["1607", 37.2, -76.8, "bla", "v"], ["1600", 22.6, 88.4, "rod", "h"], ["", -33.9, 151.2, "gronn", "v"], ["", -35.3, 174.1, "lilla", "v"], ["1806", -33.9, 18.4, "gul", "v"], ["1861", 6.5, 3.4, "oransje", "v"], ["London", 51.5, 0, "", "h"]], tekst: [["1788", -23, 134, null, 10], ["1840", -47, 160, null, 10]], linje: [til(37.2, -76.8, "bla"), til(22.6, 88.4, "rod"), til(-33.9, 151.2, "gronn"), til(-33.9, 18.4, "gul"), til(6.5, 3.4, "oransje")], alt: "Verdenskart med piler fra London: Virginia i Nord-Amerika 1607, India fra 1600, Kapp det gode håp 1806, Lagos 1861, Sydney 1788 og New Zealand 1840." }); };
   // De som lærte engelsk først, og de som lærte det etterpå: 20 personer
@@ -41,7 +41,7 @@ BOKER["engelsk-10"].mer = [...(BOKER["engelsk-10"].mer || []), () => {
       Spm("**Now it's your turn.** Read Berit's last page aloud, slowly, three times, with Norwegian sounds. Get somebody to listen with their eyes closed.", ["What do you hear? Write down where you think there should be a space.", "Keep your answer until you get to the end of the chapter. You can check it in *In the hall: The others*."], ["Which other source in this book could help you?", "The crew list in chapter 5."], ["“I don't know what this is.” Compare the sentence with what Live said on Monday. What has she learned?", "On Monday she said that it was just a list of sounds, because she felt that she ought to have an answer. Now she knows that it's honest, and useful, to say that she doesn't know. It leaves the question open so that somebody else can answer it."])
     ],
     del: [
-      { navn: "A very large language", ferd: ["e10-verdensspraak"], km: "KM13384 KM13376", antall: [1, 1, 1, 1, 1], inn: [
+      { navn: "A very large language", ferd: ["e10-verdensspraak"], km: "KM13384 KM13376", antall: [1, 1, 0, 0, 0], inn: [
         "Five people had come to Ternvær from four countries. They had grown up with Somali, Arabic, Welsh, Norwegian and English around them, and they were quarrelling in English. How did that happen?",
         Les("A short history of a very large language", "Non-fiction", `
           In the year 1600, English was a medium-sized language on a rainy island. Between five and seven million people spoke it, and hardly any of them lived anywhere else.
@@ -78,7 +78,7 @@ BOKER["engelsk-10"].mer = [...(BOKER["engelsk-10"].mer || []), () => {
         W(5, "Write an article (200–250 words) with the title “Should Norwegian universities write in Norwegian?” Use at least one number from this section with its source, present both sides, and end with a thesis of your own.", "**Two languages, please** · When I asked my uncle what his doctoral thesis was about, he answered in Norwegian until he came to the important part. Then he changed to English. He wasn't showing off. He simply didn't have the words. · He isn't alone. In 2025, 94 per cent of all doctoral theses in Norway were written in English (Statistics Norway). There are good reasons for that. Research is a conversation with the whole world, and nobody in Seoul reads Norwegian. If you have found out something that can save lives, you should say it in the language most doctors understand. · On the other hand, somebody pays for that research, and most of them live here. They will meet it in a hospital, in a classroom or in a new law. If the words don't exist in Norwegian, nurses, teachers and patients have to make do with half an explanation. Besides, a language that can't talk about new things becomes a language for old ones. · I don't believe that we have to choose. Every thesis could end with ten pages in Norwegian that my neighbour can read. It would cost a week's work, and it would force the writers to find out whether they had really understood it themselves. A small language doesn't die because people learn a big one. It dies when they stop using it for anything that matters.")
       ] },
 
-      { navn: "Rights with a history", ferd: ["e10-urfolk"], km: "KM13385 KM13387", antall: [1, 1, 1, 1, 1], inn: [
+      { navn: "Rights with a history", ferd: ["e10-urfolk"], km: "KM13385 KM13387", antall: [1, 1, 1, 0, 1], inn: [
         "**Indigenous peoples** are peoples who lived in an area before the state that now rules it was made, and who still have their own culture, language or way of life. There are Indigenous peoples in every part of the world where English has gone ashore. In Engelsk 7, 8 and 9 you read about schools, languages and treaties. This time it's about the **law**.",
         Les("The river that became a person", "Factual text", `
           The Whanganui is one of the longest rivers in New Zealand. The people who live along it, the Whanganui iwi, have a saying that is so well known that Parliament has written it into a law: *Ko au te Awa, ko te Awa ko au*. “I am the River, and the River is me.”
@@ -116,7 +116,7 @@ BOKER["engelsk-10"].mer = [...(BOKER["engelsk-10"].mer || []), () => {
         W(5, "Choose *one* Indigenous people in an English-speaking country. Find two reliable sources, and make sure that at least one of them was written by somebody who belongs to that people. Write a factual text (200–250 words) in the present tense about a *right* they have won or are working for. List your sources.", "There's no single right answer. A good text says **who** (the name of the people and where they live), **what** (which right it is about), **how** (court, law, demonstration, agreement) and **what now**. It has numbers with a year and at least one quote from somebody who belongs to the people. Check it afterwards: Is the present tense used about people who are alive? Does it say *some* or *many* instead of *they all*? Could one of them have read it without shaking their head?")
       ] },
 
-      { navn: "More than one box", ferd: ["e10-mangfold"], km: "KM13387 KM13384", antall: [1, 1, 1, 1, 1], inn: [
+      { navn: "More than one box", ferd: ["e10-mangfold"], km: "KM13387 KM13384", antall: [1, 1, 0, 0, 0], inn: [
         "The badge that the council had made for Idris said *Idris Hassan, Cardiff*. On Thursday he had written an essay on the back of it. It didn't fit, so he had continued on the ferry timetable.",
         Les("Which is it?", "by Idris Hassan", `
           There's a mountain in Wales called Cadair Idris. It means *the chair of Idris*, and Idris was a giant. There is also a prophet called Idris in the Qur'an. So people ask me about my name: “Is it Welsh or Arabic? Which is it?”
@@ -278,7 +278,7 @@ BOKER["engelsk-10"].mer = [...(BOKER["engelsk-10"].mer || []), () => {
       "**Indigenous rights:** treaty, land rights, court decision, consent. Name the people and use the present tense.",
       "**Identity** is a list, not a fraction. *Some* and *many*, never *all* and *always*.",
       "**The interpreter's rules:** say *I*, don't make it prettier, leave the silence in, and when you're wrong, say it aloud."
-    ], samf: hoyt(["Give two reasons why English became a world language.", "What is domain loss? Give an example from your own life.", "What did the Whanganui law decide?", "Why should you be careful with the word “discovered”?", "Finish the sentence: I'm all … when …", "Read the eleven names on the plaque aloud, slowly."])
+    ], samf: sluttside(["Give two reasons why English became a world language.", "What is domain loss? Give an example from your own life.", "What did the Whanganui law decide?", "Why should you be careful with the word “discovered”?", "Finish the sentence: I'm all … when …", "Read the eleven names on the plaque aloud, slowly."])
   }]);
 
   function melodiFig() {

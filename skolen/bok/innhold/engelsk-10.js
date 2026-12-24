@@ -118,7 +118,7 @@ const verktoy = () => {
   const Les = (tittel, av, tekst, ord, { f = "", bred, dikt } = {}) => { const t = dikt ? tekst.trim().split(/\n\s*\n/).map(v => v.split("\n").map(l => `{en:${l.trim()}}`).join("\n")).join("\n\n") : avsn(tekst), l = t.split("\n\n"), hT = l.reduce((n, a) => n + Math.ceil(a.length / 52) + .45, 0) * 1.65, hO = ord ? ord.split(";").reduce((n, a) => n + .2 + Math.ceil(a.length / 25), 1.4) * 1.12 + 1.4 : 0; return { les: `{en:${tittel}}`, av: av && e(av), f: f + (ord ? ordhjelp(ord, { bred: bred === undefined ? hO > hT * .8 : bred }) : "") || undefined, tekst: t, ...(dikt ? { dikt: true } : {}) }; };
   // En del av fortellingen, med dag, sted og utkast øverst
   const Del = (tittel, dag, merke, tekst, ord, x = {}) => Les(tittel, "", tekst, ord, { ...x, f: `<p style="margin:0 0 .8em;${HODE};font-size:.86em;font-weight:650;color:var(--fs);display:flex;flex-wrap:wrap;gap:0 1.4em;border-bottom:1.4px solid var(--strek);padding-bottom:.35em"><span>${T(`{en:${dag}}`)}</span><span style="margin-left:auto">${T(`{en:${merke}}`)}</span></p>` + (x.f || "") });
-  const Spm = (...l) => ({ tenk: (l[0] && typeof l[0] === "string" ? l.shift() : "Check your understanding.") + l.map(([q], i) => `\n\n${"abcdefgh"[i]}) ${q}`).join(""), svar: l.map(([, a], i) => `${"abcdefgh"[i]}) ${a}`).join(" ") });
+  const Spm = (...l) => ({ tenk: (l[0] && typeof l[0] === "string" ? l.shift() : "Check your understanding.") + l.map(([q], i) => `\n\n${l.length > 1 ? "abcdefgh"[i] + ") " : ""}${q}`).join(""), svar: l.map(([, a], i) => (l.length > 1 ? "abcdefgh"[i] + ") " : "") + a).join(" ") });
   const epost = ({ fra, til, emne, dato, tekst }) => boks(`<div style="border-bottom:1.4px solid ${GRAA};margin:0 0 .6em;padding:0 0 .4em;font-size:.86em;${HODE}">${[["From", fra], ["To", til], ["Date", dato], ["Subject", emne]].filter(x => x[1]).map(([a, b]) => `<p style="margin:0;line-height:1.45"><span style="display:inline-block;min-width:4.6em;color:#566074">${a}:</span><b>${T(en(b))}</b></p>`).join("")}</div>${tekst.trim().split(/\n\s*\n/).map(a => `<p style="margin:0 0 .55em">${a.trim().split("\n").map(q => T(en(q.trim()))).join("<br>")}</p>`).join("")}`, { bunn: "#f7f9fa", kant: "#8a979e" });
   // Oppslagsark: liste med linjer. Array gir to eller tre spalter, "-" en strek
   const ark = (tittel, l, { f = NATT, bunn = "#fffdf6", under = "", min = 5 } = {}) => `<div style="border:1.6px solid ${f};border-radius:.25em;background:${bunn};color:${BLEKK};break-inside:avoid;overflow:hidden"><p style="margin:0;background:${f};color:#fff;padding:.35em 1em;${HODE};font-weight:800;font-size:1.02em">${T(en(tittel))}</p><div style="padding:.6em 1em .75em">${under ? `<p style="margin:0 0 .4em;font-size:.88em">${T(en(under))}</p>` : ""}${l.map(t => t === "-" ? `<hr style="border:0;border-top:1.4px dashed ${f};margin:.45em 0">` : Array.isArray(t) ? `<div style="padding:.16em 0;display:flex;gap:1em;align-items:baseline;border-bottom:1px solid #1d243322"><b style="flex:none;width:${min}em;${HODE};font-size:.94em">${T(en(t[0]))}</b><span style="flex:1">${T(en(t[1]))}</span>${t[2] ? `<span style="flex:none;font-size:.86em">${T(en(t[2]))}</span>` : ""}</div>` : `<p style="margin:.18em 0">${T(en(t))}</p>`).join("")}</div></div>`;
@@ -421,7 +421,7 @@ rhyme = rim /raim/
 rhythm = rytme /RIDH-øm/
 rude = uhøflig
 scenery = kulisser, landskap /SII-nø-ri/
-Secretary = sekretær
+secretary = sekretær
 self-government = selvstyre
 separate = skille, atskilt
 settle = slå seg ned

@@ -61,7 +61,7 @@ BOKER["engelsk-10"].mer = [...(BOKER["engelsk-10"].mer || []), () => {
         W(5, "Write a voicemail (80–110 words) from somebody who says that everything is fine, although it isn't. Hide the truth in at least three small signals. Then read it to a partner, and see how many of them they find.", "Hi Mum, it's only me. The camp's really nice. I was supposed to share a cabin with Ida, but it turns out that she wanted to be with the others, so I've got a whole room to myself. It's great, actually. You can hear the sea. The food's fine. I'm not that hungry, but it's fine. Tomorrow we're doing canoes in pairs. I don't mind watching. Anyway, I just wanted to ask if you know when the bus home leaves. Not that I'm counting. It's Friday, isn't it? Three days. That's nothing. Say hello to the dog. Is he sleeping on my bed? He can, if he wants to."),
       ] },
 
-      { navn: "Stress, rhythm and tone", ferd: ["e10-uttale"], km: "KM13388", antall: [1, 1, 1, 1, 1], inn: [
+      { navn: "Stress, rhythm and tone", ferd: ["e10-uttale"], km: "KM13388", antall: [0, 1, 0, 0, 0], inn: [
         "During the coffee break, Hodan closed the window of the booth and gave Live a sentence. It had six words.",
         Les("One sentence, six meanings", "", `
           “Say this,” said Hodan. “*I didn't say she took it.*”
@@ -118,7 +118,7 @@ BOKER["engelsk-10"].mer = [...(BOKER["engelsk-10"].mer || []), () => {
         W(5, "Write a dialogue of eight to ten lines where the misunderstanding is caused by *stress*, not by the words. Mark the stressed words in capital letters, and act it out.", "“Did YOU eat the last bun?” · “No.” · “So who did?” · “I didn't say anybody ate it.” · “You said YOU didn't.” · “You asked if I did.” · “So it's gone.” · “I didn't say it was GONE.” · “Where is it, then?” · “In the dog. But I didn't EAT it. I SAT on it, and after that he was the only one who wanted it.”")
       ] },
 
-      { navn: "Debate and discuss", ferd: ["e10-diskusjon"], km: "KM13373 KM13372", antall: [1, 1, 1, 1, 1], inn: [
+      { navn: "Debate and discuss", ferd: ["e10-diskusjon"], km: "KM13373 KM13372", antall: [0, 1, 0, 1, 0], inn: [
         "After the break, Geir wrote one question on the board. The booth was full of moose and silence. Then it all began at once.",
         Les("Should the plaque say sorry?", "From the recording, Wednesday 11 August", `
           **Geir:** One minute each. I have a football whistle, and I'm not afraid to use it.
@@ -146,7 +146,7 @@ BOKER["engelsk-10"].mer = [...(BOKER["engelsk-10"].mer || []), () => {
           **Geir:** *(whistle)* Let me see if I can sum up. We agree that something is missing on the old stone. We disagree about whether we need an apology, and about whether we know enough to make one. And we've used all the coffee. Is that fair?
 
           **Sahra:** Almost. We don't disagree about the coffee.
-        `, "fair point = godt poeng; found = grunnlegge, stifte; advert = reklame; proud = stolt; apology = unnskyldning; whistle = fløyte; sum up = oppsummere; up to a point = til en viss grad"),
+        `, "fair point = godt poeng; found = grunnlegge, stifte; advert = reklame; proud = stolt; apology = unnskyldning; whistle = fløyte; sum up = oppsummere; up to a point = til en viss grad; be sorried at = Salehs eget ord: bli møtt med «sorry»"),
         Spm(["Sahra and Philippa both use a comparison. What are they, and which one do you find stronger?", "Sahra: You say sorry if you step on somebody's foot. Philippa: A foot is something you have done yourself. For example: Sahra's is stronger in the end, because she answers the objection: A company that is proud of its history must own all of it."], ["What question does the woman in the third row ask, and why does it matter to Live?", "How do we know that it's true? All they have is one line in the notebook, and Live is the only one who has read it."], ["What makes Geir a good chair? Find two things.", "For example: He gives everybody the same time, he picks up a question and passes it on, and he sums up what they agree and disagree about."]),
         "A discussion isn't a fight. The aim is that everybody knows a little more afterwards than they did before. In the text, the best lines don't begin with *No*. They pick up what the other person has just said, and *then* they turn.",
         { f: kjede([["1 Take it", "“That's a fair point.”", GRAN], ["2 Turn", "“But …”", GULL], ["3 Give", "a reason or an example", BLAA], ["4 Pass it on", "“What do you think?”", FAG]], { h: 160 }), t: "Four steps. If you leave out the first, people stop listening. If you leave out the last, they never get in." },

@@ -51,7 +51,7 @@ BOKER["engelsk-10"].mer = [...(BOKER["engelsk-10"].mer || []), () => {
       Spm(["What does Sahra mean by “They've lost the way back”?", "A Somali name tells you who somebody's father and grandfather were. If it's written down wrong, the family can't be found again."], ["Saleh says that his father talked about Said “as if he'd left his umbrella”. What does the comparison tell us about Saleh's family?", "For example: They made it sound small and a little funny because it hurt. They didn't know how to talk about it."], ["Count the *we*s in Draft 4 and compare it with Draft 3. What has changed?", "There are two (“We don't know them all, and we should”). Draft 3 had none. Now somebody takes responsibility, and the men are called *men*, not *crew members*."])
     ],
     del: [
-      { navn: "Between the lines", ferd: ["e10-skjonn"], km: "KM13378 KM13377", antall: [1, 1, 1, 1, 1], inn: [
+      { navn: "Between the lines", ferd: ["e10-skjonn"], km: "KM13378 KM13377", antall: [1, 1, 1, 0, 0], inn: [
         "This story is told by somebody who says that she's honest. Read it once for the pleasure of it. Then read it again, and look for the places where you believe the *things* in the story more than you believe *her*.",
         Les("Lost Property", "A short story", `
           The first thing you should know about me is that I'm honest. You have to be, in Lost Property. People come in here and tell you that they've lost a phone, and you could easily say no, sorry, and have a phone. I've never done that. I want that to be clear, because of the glove.
@@ -129,7 +129,7 @@ BOKER["engelsk-10"].mer = [...(BOKER["engelsk-10"].mer || []), () => {
         W(5, "Write a short scene (150–180 words) with an unreliable narrator. The narrator claims that something isn't important, and the reader understands that it is. Never say it directly.", "I only went past the shop because it was on the way. It isn't on the way to school, but it was that day. She was behind the till. I needed a pen. I've got eleven pens now, because they break so easily, or they might. “Another one?” she said. “It's for my brother,” I said. I'm an only child, but she doesn't know that. She does know my name, though. She read it on my jacket in September and has said it four times. I'm not keeping a list. Yesterday there was a boy behind the till instead. He was perfectly nice. I asked him, just out of politeness, whether they had a lot of people working there. He said that she'd moved to Bergen. “Oh,” I said. “I've never really noticed her.” He asked if I still wanted the pen. I said no. Then I said yes. It's a good pen. I haven't taken the plastic off."),
       ] },
 
-      { navn: "Words with a pulse", ferd: ["e10-dikt"], km: "KM13386 KM13378", antall: [0, 1, 1, 0, 1], inn: [
+      { navn: "Words with a pulse", ferd: ["e10-dikt"], km: "KM13386 KM13378", antall: [0, 0, 1, 0, 1], inn: [
         "Sahra writes poems and never tells anybody. Live found this one on the back of the tablecloth.",
         Les("How to say my name", "by Sahra Jama", `
           Not *Sara*. Nearly everybody says *Sara*.
@@ -202,7 +202,7 @@ BOKER["engelsk-10"].mer = [...(BOKER["engelsk-10"].mer || []), () => {
         W(5, "Write a poem of ten to sixteen lines, called “How to …” It should look like instructions and turn out to be about something else. Let the turn come in the last lines.", "**How to fold a map**\nFind the lines. They are older than you.\nSomebody folded it first,\nand the paper remembers.\n\nDon't push.\nIf it says no, turn it round.\nThere is always one corner\nthat wants to go the other way.\n\nMy grandfather could do it\nin the wind, with one hand,\nand hold the wheel with the other,\nand still say: Look, a heron.\n\nYou'll find that it never gets\nas small as it was."),
       ] },
 
-      { navn: "Who wants what from me?", ferd: ["e10-artikler"], km: "KM13379 KM13381", antall: [1, 0, 1, 1, 0], inn: [
+      { navn: "Who wants what from me?", ferd: ["e10-artikler"], km: "KM13379 KM13381", antall: [1, 0, 0, 1, 0], inn: [
         "On the ferry there was a free magazine. Hodan had torn out a page and put it up in the booth, next to the moose.",
         Les("Never learn another language", "From “Horizons”, summer 2027", `
           Remember French homework? Remember the shame of asking for *poison* when you wanted *fish*? Those days are over.

@@ -234,7 +234,7 @@ Bruk de fire spørsmålene fra forrige del. **Hva skjer?** Det er fort gjort. **
 
 ### Pass på tida
 
-Teksten er over 700 år gammel, og den kommer fra et samfunn der ære var viktigere enn mye annet, og der menn kunne slå uten å bli straffet for det. Hallgjerd kunne ikke gå til politiet. Det fantes ikke noe politi. Hun kunne bli, hun kunne dra hjem til slekta si, eller hun kunne huske.
+Teksten er over 700 år gammel, og den kommer fra et samfunn der ære var viktigere enn mye annet, og der menn kunne slå uten å bli straffet for det. Hallgjerd kunne ikke gå til politiet. Det fantes ikke noe politi. Hun kunne bli, hun kunne dra hjem til slekta si, eller hun kunne vente og huske.
 
 Du trenger ikke late som du er fra 1200-tallet når du leser. Men du bør skille mellom to spørsmål: *Hvordan kan dette ha blitt forstått da?* og *Hvordan forstår jeg det nå?* Et godt svar har plass til begge, og blander dem ikke.
 
