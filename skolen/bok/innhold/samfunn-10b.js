@@ -24,7 +24,7 @@ BOKER["samfunn-10"].mer = [...(BOKER["samfunn-10"].mer || []), () => [
   /* ---------- 2A ---------- */
   { navn: "Elleve kronblader", km: "KM14705", inn: [
     { f: K.ting(6), t: "Ting 6: Srebrenica-blomsten.", side: true },
-    `Den er heklet for hånd. Elleve hvite kronblader står for 11. juli 1995. Den grønne midten står for håp. Kvinner i byen Gračanica i Bosnia begynte å lage dem rundt 2010. Bare 1. juli 2011 ble rundt 15 000 delt ut i fire byer. Blomsten er ikke til salgs. Du kan bare få den.
+    `Den er heklet for hånd. Elleve hvite kronblader står for 11. juli 1995. Den grønne midten står for håp. Kvinner i byen Gračanica i Bosnia begynte å lage dem i 2011. Bare 1. juli 2011 ble rundt 15 000 delt ut i fire byer. Blomsten er ikke til salgs. Du kan bare få den.
 
     Srebrenica er en liten by i det østlige Bosnia. Da Jugoslavia gikk i oppløsning i 1990-årene, ble det krig. Bosnisk-serbiske styrker ville ha området for seg selv og jaget bort bosnjakene, som for det meste er muslimer. I 1993 erklærte FN byen for en «sikker sone». Titusener flyktet dit.
 

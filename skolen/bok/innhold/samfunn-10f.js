@@ -90,7 +90,7 @@ BOKER["samfunn-10"].mer = [...(BOKER["samfunn-10"].mer || []), () => [
     { grad: 5, sp: "Velg et delkapittel i denne boka. Skriv ti linjer til det fra en som mangler. Si hvilken kilde du ville ha brukt for å skrive det ærlig.", svar: "Det kan for eksempel være en som bodde øst for Berlinmuren og trivdes, en som jobbet i renholdet under pandemien, eller en gruvearbeider i Kongo. Kilden kan være intervjuer, brev, rapporter fra organisasjoner eller lokalaviser. Et godt svar sier også hva du *ikke* kan vite, og finner ikke på fakta som ser ekte ut." }
   ] },
   /* ---------- 6C ---------- */
-  { navn: "Kortet med to spalter", ferd: ["sf10-drofte"], km: "KM14698 KM14712", antall: [1, 1, 1, 1, 0], inn: [
+  { navn: "Kortet med to spalter", ferd: ["sf10-drofte"], km: "KM14698 KM14712", antall: [0, 1, 1, 1, 0], inn: [
     { f: K.ting(23), t: "Ting 23: et stikkordkort.", side: true },
     `Et lite kort, brettet på midten. Til venstre står *for*, til høyre *mot*. Det rare med kortet er at den som skrev det, hadde en mening hele tiden. Likevel er høyre spalte lengst.
 
@@ -139,13 +139,13 @@ BOKER["samfunn-10"].mer = [...(BOKER["samfunn-10"].mer || []), () => [
     I juni 2007 løftet de lokket, og folk kom fra andre land for å se. Det sto over en meter vann i rommet, og bilen var en rustklump. Vinneren av konkurransen hadde bommet med bare noen tusen. Han hadde vært død siden 1979.
 
     Men i en tett stålbeholder ved siden av lå det et flagg og brev fra 1957, like hele som da de ble lagt ned. Folk hadde kommet for å se bilen. Det var brevene som overlevde.`,
-    { f: K.brett({ dus: Array.from({ length: 24 }, (_, i) => i + 1).filter(n => !VALGT.includes(n)), alt: "Alle de 24 rutene. Ti er valgt og står klart: 1B lappen, 1D flygebladene, 2A blomsten, 2D trommen, 3C klistremerket, 4A flasken med luft, 4C nåla, 5A lønnsslippen, 6A spørreskjemaet og 6D den tomme ruta. De andre er dempet." }), t: "Slik valgte én gruppe. Trommen ble med som tegning, for den ekte hører hjemme i Karasjok. Finn det de har glemt." },
     `### Slik gjør du det
     1. Hent fram det du valgte i hvert kapittel, og se på de tre tingene i dette. Stryk til du har ni.
     2. Se etter hull: Er det noe som gir håp? Noe som gir dårlig samvittighet? Noe fra andre steder enn Norge? Noen som mangler?
     3. Fyll rute 24 med noe fra ditt eget liv. Det skal ikke være viktig. Det skal være *vanlig*.
     4. Skriv en lapp til hver ting: hva den forteller, og hva den skjuler. To setninger.
     5. Skriv brevet som skal ligge øverst.`,
+    { f: K.brett({ dus: Array.from({ length: 24 }, (_, i) => i + 1).filter(n => !VALGT.includes(n)), alt: "Alle de 24 rutene. Ti er valgt og står klart: 1B lappen, 1D flygebladene, 2A blomsten, 2D trommen, 3C klistremerket, 4A flasken med luft, 4C nåla, 5A lønnsslippen, 6A spørreskjemaet og 6D den tomme ruta. De andre er dempet." }), t: "Slik valgte én gruppe. Trommen ble med som tegning, for den ekte hører hjemme i Karasjok. Finn det de har glemt." },
     { f: F.kilde("Hei.\n\nVi har valgt ti ting. Ni av dem står i læreboka vår. Den tiende er listen over hva vi hadde i matboksene onsdag, for det kommer du aldri til å finne noe annet sted.\n\nVi visste om klimaet. Vi visste om krigene. Noen av oss gjorde noe med det, og de fleste av oss gjorde lekser. Vi lo mer enn det ser ut som her.\n\nVi har sikkert tatt feil av hva som er viktig. Skriv gjerne tilbake.\n\nPS: Dusjen i garderoben er fortsatt kald.", { slag: "brev", tittel: "Til deg som åpner", hvem: "Klasse 10B", naar: "18. desember 2026", tenkt: true }), t: "Oppdiktet brev, laget for øving. Legg merke til hva det innrømmer." },
     { tenk: "Hva er det ærligste i brevet, og hva er det lureste?", svar: "Det ærligste er kanskje at de fleste gjorde lekser. Det lureste er matboksene: Det er det ingen andre har skrevet ned. Og det siste om dusjen gjør at man tror på resten." },
     `### Det du kan nå

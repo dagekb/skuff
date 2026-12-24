@@ -136,7 +136,7 @@ BOKER["matte-10"].mer = [...(BOKER["matte-10"].mer || []), () => [
       D`Programmet prøvde bare hele hundrelapper. Toppen ligger midt mellom 7 og 8, og der så det aldri etter. Det nevnte heller ikke at 8 er like bra som 7. Et program finner det beste av det du ba det prøve, ikke det beste som finnes. Skriv derfor alltid ned *hvor* det lette og med hvor store steg.
 
       ### Halver og halver
-      Hvordan løser du $x^3+x=20$? Du har ingen formel for den. Men $2^3+2=10$ er for lite, og $3^3+3=30$ er for mye. Løsningen ligger mellom 2 og 3. Prøv midt imellom, og behold den halvdelen der løsningen må være. Gjenta. Det kalles **halveringsmetoden**.`,
+      Hvordan løser du $x^3+x=20$? Du har ingen formel for den. Men $2^3+2=10$ er for lite, og $3^3+3=30$ er for mye. Løsningen ligger mellom 2 og 3. Prøv midt imellom, og behold den halvdelen der løsningen må være. Gjenta. Det kalles **halveringsmetoden** eller halveringssøk.`,
       { eks: D`Finn løsningen med tre desimaler.`, f: kode(["lav = 2", "hoy = 3", "while hoy - lav > 0.0001:", "    midt = (lav + hoy) / 2", "    if midt ** 3 + midt < 20:", "        lav = midt", "    else:", "        hoy = midt", "print(round(lav, 3), round(hoy, 3))"], { ut: ["2.592 2.592"] }), los: [
         D`Første runde: 2,5 gir $15,625+2,5=18,125$. Det er for lite, så løsningen er mellom 2,5 og 3.`,
         D`Avstanden halveres hver runde. Etter 10 runder er den mindre enn en tusendel: $(\frac{1}{2})^{10}=\frac{1}{1024}$.`,
@@ -162,7 +162,7 @@ BOKER["matte-10"].mer = [...(BOKER["matte-10"].mer || []), () => [
         D`*Feilen:* 1.30 betyr «én time og tretti minutter» for den som skrev, men 1,3 timer for Python. Det er 1 time og 18 minutter. En time har 60 minutter, ikke 100.`,
         D`*Rettingen:* Skill timer og minutter. Hele timer er *int(t)*. Minuttene er *round((t - int(t)) * 100)*. De må deles på 60 før de legges til.`] },
       { f: kode(["timer = [1.30, 0.45, 2.15]", "total = 0", "for t in timer:", "    hele = int(t)", "    minutter = round((t - hele) * 100)", "    total = total + hele + minutter / 60", "print(total)"], { ut: ["4.5"] }), t: "Nå stemmer det: 4,5 timer er 4 timer og 30 minutter." },
-      D`Dette er en typisk tankefeil. Koden var riktig skrevet, og regningen var riktig. Det var *betydningen* av tallene som var feil. Hadde Jesper matet inn hele arket med en gang, ville han sett et tall som så fint ut, og ingen ville ha protestert. Timene deres hadde blitt for få, og de hadde aldri fått vite det. Fordi han begynte med tre linjer han kunne regne ut i hodet, fant han feilen på et minutt. Små prøver er ikke bortkastet tid. De er den raskeste måten å bli trygg på.
+      D`Dette er en typisk tankefeil. Koden var riktig skrevet, og regningen var riktig. Det var *betydningen* av tallene som var feil. Hadde Jesper matet inn hele arket med en gang, ville han sett et tall som så fint ut, og ingen ville ha protestert. Timene deres hadde blitt for få, og de hadde aldri fått vite det. Fordi han begynte med tre linjer han kunne regne ut i hodet, fant han feilen på et minutt. Slike små prøver er aldri bortkastet tid i arbeid med kode. De er den raskeste måten å bli trygg på.
 
       ### Når du skal svare på en oppgave med kode
       Du får kanskje spørsmålet *«Hva skriver programmet?»*, *«Forklar hva programmet gjør»* eller *«Finn feilen»*. Det er tre ulike oppgaver:`,
