@@ -43,5 +43,5 @@ På ungdomstrinnet: tomme reklamerammer på en nattbuss (norsk-8), en veverihall
 
 ## Må ses på igjen
 - `samfunn-7`, 5B og en oppgave i 7C: aldersgrensen på sosiale medier var bare et lovforslag da boka ble skrevet (18. desember 2026). Rett teksten når Stortinget har stemt.
-- **Eksamen på 10. trinn** (siste kapittel i bøkene for 10. trinn): reglene er slik de var i desember 2026. Se etter hver høst om Udir har endret dem.
+- **Eksamen på 10. trinn** (siste kapittel i bøkene for 10. trinn): reglene er slik de var i desember 2026 (blant annet sikker nettleser fra våren 2027, med bare de nettsidene som er lenket i oppgaven, og hjelpemidler på papir). Se etter hver høst på udir.no om noe er endret.
 - **Tall som blir gamle:** renter, skatt, stipend og SIFO-tall i `matte-9` og `matte-10`, klima, utslipp og laksefiske i `natur-9` og `natur-10`, og folketall, kriger og valg i `samfunn-9` og `samfunn-10`. De står med år.
