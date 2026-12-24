@@ -42,7 +42,7 @@ return [
     I Norge er det forbudt å diskriminere på grunn av kjønn, religion og livssyn, blant annet. Men **forskjellsbehandling** er ikke alltid diskriminering. Loven stiller tre krav, og alle må være oppfylt:`,
     { f: porter(), t: "Tre spørsmål etter likestillings- og diskrimineringsloven § 9, forenklet" },
     { eks: "Prøv kvinnetimen i de tre portene.", los: ["**Saklig?** Formålet er at flere skal kunne svømme. Norge har mange innbyggere som ikke kan, og svømming redder liv. Formålet er godt.", "**Nødvendig?** Her blir det vanskeligere. Kunne vanntette forheng, badedrakt som dekker, eller egne garderober vært nok? For noen, ja. For andre er det blikkene det handler om.", "**Rimelig?** Menn mister halvannen av 58 timer. Det er lite. Men hva med dem som bare kan bade på onsdager?", "**Svar:** «Det kan trolig være lovlig hvis timen er kort, grunnene er gode og kommunen har undersøkt andre løsninger. Jeg kjenner ikke til at spørsmålet er avgjort i Norge, så jeg er forsiktig med å være sikker.»"] },
-    `En kommune i Danmark prøvde noe slikt i 2003, med ett prøveår. Også der ble det klaget. Uenigheten går altså ikke bare mellom religioner. Den går mellom to gode ting: *et felles rom* og *plass til alle i det*.
+    `I Danmark har noen svømmehaller hatt egne timer for kvinner. Også der ble det strid. Uenigheten går altså ikke bare mellom religioner. Den går mellom to gode ting: *et felles rom* og *plass til alle i det*.
 
     ### Hvem er saken om?
     Terje Krogh sa at han var imot at islam skulle bestemme på badet. Grace Otieno spurte om hun skulle lese opp navnene på dem i pinsemenigheten som hadde skrevet under.

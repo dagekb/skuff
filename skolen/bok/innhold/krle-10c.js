@@ -38,7 +38,7 @@ return [
     ### Papirene spør etter ting
     Loven beskytter samiske **kulturminner**. Spor etter mennesker fra 1917 eller tidligere, som graver, boplasser og offerplasser, er fredet automatisk. På Bassevárri har arkeologene ikke funnet noe. Varden Opplevelser skriver derfor: «Det er ikke registrert hellige steder i området.»`,
     { tenk: "Setningen til selskapet er sann. Hvorfor kan den likevel villede?", svar: "«Ikke registrert» betyr at det ikke er *funnet* spor. Det kan være fordi ingen har lett, fordi det aldri var spor der, eller fordi fjellet selv var det hellige. Folk kan ha latt være å fortelle om det. Setningen svarer på om det er kulturminner der, ikke på om stedet er hellig for noen." },
-    `Det er et ekte problem og ikke et som bare finnes i Elvesund. Fjellet **Rástigáisá** i Finnmark er kjent som et hellig fjell. Et selskap har i mange år ønsket å bygge et stort vindkraftverk i området. I utredningene står det at det ikke er funnet offersteiner eller andre spor. Samerådet, som er en organisasjon for samer i flere land, mener at fjellet er hellig likevel. Tidlig i 2026 sa Norges vassdrags- og energidirektorat nei til vindkraftverket. I september samme år opphevet departementet vedtaket og sendte saken tilbake. Den var ikke avgjort da boka ble skrevet.
+    `Det er et ekte problem og ikke et som bare finnes i Elvesund. Fjellet **Rástigáisá** i Finnmark er kjent som et hellig fjell. Et selskap har i mange år ønsket å bygge et stort vindkraftverk i området. I utredningene står det at det ikke er funnet offersteiner eller andre spor. Samerådet, som er en organisasjon for samer i flere land, mener at fjellet er hellig likevel. Tidlig i 2026 sa Norges vassdrags- og energidirektorat nei til vindkraftverket. I september samme år opphevet departementet vedtaket og sendte saken tilbake. Per desember 2026 var den ikke avgjort.
 
     ### Retten til å bli spurt
     Hva kan loven gjøre når det ikke finnes noe å frede? Den kan si hvem som skal spørres.
@@ -50,7 +50,7 @@ return [
     `### Et fjell på den andre siden av jorda
     På Hawaii ligger **Mauna Kea**, 4207 meter over havet. Luften er så klar at astronomer regner det for et av verdens beste steder å se på stjerner fra. For mange *kanaka maoli*, urfolket på Hawaii, er toppen hellig, et sted der himmel og jord møtes. Det står alt flere teleskoper der. I 2019 satte flere hundre mennesker seg på veien for å stanse et nytt, med et speil på 30 meter. De eldste satt fremst, på campingstoler.
 
-    Her er det som gjør saken interessant: Noen av astronomene var enige med dem. Noen fra urfolket ville ha teleskopet, blant annet på grunn av arbeidsplassene. Og mange av dem som satt på veien, sa at de ikke var imot vitenskap. De var imot at andre bestemte. Ved slutten av 2026 var det ennå ikke bygd.`,
+    Her er det som gjør saken interessant: Noen av astronomene var enige med dem. Noen fra urfolket ville ha teleskopet, blant annet på grunn av arbeidsplassene. Og mange av dem som satt på veien, sa at de ikke var imot vitenskap. De var imot at andre bestemte. Per desember 2026 var det ennå ikke bygd.`,
     { feil: "«Samene mener at fjellet er hellig.»", rett: "Hvem av dem? Noen samer vil ha arbeidsplassene. Noen er mot rampa på grunn av reinen, noen på grunn av det hellige og noen på grunn av utsikten. Skriv «mange samer i området» eller «Sametinget mener», og vis at det er uenighet. Du ville ikke skrevet at «nordmenn mener at hytter er fint»." },
     { regel: "Tre spørsmål når noe er hellig for andre: **Hvem** er det hellig for, i dag? **Hva** ber de om: å bli spurt, at noe ikke gjøres, eller å bestemme selv? **Hva koster det** hver av partene å gi seg?", navn: "Spør før du svarer" }
   ], oppg: [
@@ -74,7 +74,7 @@ return [
     `### Kautokeino, 8. november 1852
     Noen av de vakte i Kautokeino gikk lenger enn Læstadius selv. De avbrøt gudstjenester og krevde at alle skulle omvende seg. 22 av dem ble dømt til harde straffer. Presten, lensmannen og handelsmannen holdt sammen mot dem, og handelsmannen solgte brennevinet.
 
-    Den 8. november 1852 gikk en gruppe på rundt 35 voksne og en del barn til angrep. Handelsmannen og lensmannen ble drept, og presten ble pisket. Andre samer stanset opprøret. To av lederne, **Aslak Hætta** og **Mons Somby**, ble halshugget i 1854. Hodene deres ble sendt til universitetet for å bli forsket på.
+    Den 8. november 1852 gikk en gruppe på rundt 35 voksne og 22 barn til angrep. Handelsmannen og lensmannen ble drept, og presten ble pisket. Andre samer stanset opprøret. To av lederne, **Aslak Hætta** og **Mons Somby**, ble halshugget i 1854. Hodene deres ble sendt til universitetet for å bli forsket på.
 
     Var det et religiøst opprør? Et sosialt? Et opprør mot norsk styre? Historikerne har vært uenige i over hundre år. Prøv verktøyet fra forrige kapittel: Troen ga dem mot og språk. Brennevinet og fattigdommen ga dem grunn. De harde dommene var den utløsende årsaken.
 
@@ -102,12 +102,12 @@ return [
     `### Skipet het «Donau»
     I 1942 bodde det omtrent 2100 jøder i Norge. Den 26. november samme år seilte skipet «Donau» fra Oslo med 529 av dem. Det var norske politifolk som hadde hentet de fleste. I alt ble 773 deportert, og færre enn førti overlevde. *Kilde: HL-senteret.* Mange nordmenn hjalp jøder over grensen til Sverige. Noen anga dem.
 
-    Kirkens ledere sendte et protestbrev til Quisling i november 1942, og senere ble det lest opp i kirkene. Brevet kom før skipet dro, men etter at mennene var arrestert og jødene hadde mistet alt de eide.
+    Kirkens ledere sendte et protestbrev til Quisling i november 1942, og i ukene etter ble det lest opp i mange kirker. Brevet kom før skipet dro, men etter at mennene var arrestert og jødene hadde mistet alt de eide.
 
     I dag er de jødiske menighetene i Oslo og Trondheim små. Synagogen i Oslo ble skutt på i 2006, og det må fortsatt være vakthold der. «Jeg går i en kirke uten å tenke på døra», sa Wenche Lund. «Det hadde jeg aldri tenkt på.»
 
     ### Stoppet på grensen
-    **Rom** har levd i Norge siden 1800-tallet. I 1927 fikk Norge en lov som sa at «sigøynere» skulle nektes adgang. I 1934 ville en gruppe på 68 mennesker hjem. De fleste var født her, og familiene hadde norske pass. De ble stanset på grensen til Danmark fordi Norge ikke ville ha dem. Under krigen ble 66 norske rom sendt til tyske leirer. Fire overlevde. De som prøvde å komme hjem etterpå, ble først avvist en gang til. *Kilde: Store norske leksikon.*
+    **Rom** har levd i Norge siden 1800-tallet. I 1927 fikk Norge en lov som sa at «sigøynere» skulle nektes adgang. I 1934 ville en gruppe på 68 mennesker hjem. De fleste var født her, og foreldrene hadde norske pass. De ble stanset på grensen til Danmark fordi Norge ikke ville ha dem. Under krigen ble 66 norske rom sendt til tyske leirer. Fire overlevde. De som prøvde å komme hjem etterpå, ble først avvist en gang til. *Kilde: Store norske leksikon.*
 
     ### Det som skulle være godt
     Historien om **romanifolket**, som også kalles taterne, er vanskelig på en annen måte. Der var det en kristen organisasjon som gjorde det.
@@ -144,7 +144,7 @@ return [
     { f: ledd(), t: "En unnskyldning kan stoppe på hvert trinn. De fleste gjør det mellom to og tre." },
     { eks: "Sammenlign to unnskyldninger etter en krangel, og bruk det på en stat.", los: ["**A:** «Beklager hvis noen ble støtt.»", "**B:** «Jeg sa at du lukter fisk, foran alle. Det var slemt gjort. Jeg har sagt det til de andre også.»", "**Forskjellen:** A sier ikke hva som ble gjort, hvem som gjorde det, eller om det skjedde. *Hvis* flytter problemet over på den som ble lei seg. B har alle leddene unntatt å lytte, og kan ennå få svar.", "**En stat:** «Det ble begått feil» er A med slips på. «Staten tok språket fra barna deres i skoler vi bygde og betalte» er B."] },
     `### Når ordene møter et fjell
-    På **Fosen** i Trøndelag ble det bygd vindkraft på vinterbeitet til reinen. I oktober 2021 sa en enstemmig Høyesterett at tillatelsen var ugyldig. Den krenket samenes rett til å utøve kulturen sin, etter FNs konvensjon om sivile og politiske rettigheter. Vindmøllene gikk videre. Etter 500 dager satte unge samer og miljøvernere seg ned i et departement i Oslo. Høsten 2023 og våren 2024 ble partene enige om en ordning, der møllene blir stående og reindriften får nytt beite og penger.
+    På **Fosen** i Trøndelag ble det bygd vindkraft på vinterbeitet til reinen. I oktober 2021 sa en enstemmig Høyesterett at tillatelsen var ugyldig. Den krenket samenes rett til å utøve kulturen sin, etter FNs konvensjon om sivile og politiske rettigheter. Vindmøllene gikk videre. Etter 500 dager satte unge samer og miljøvernere seg ned i et departement i Oslo. I desember 2023 og mars 2024 ble partene enige om en ordning: Møllene blir stående, og reindriften skal få nytt vinterbeite og penger.
 
     Noen mener det viser at rettsstaten virker, bare sent. Andre mener det viser at en unnskyldning er lett å gi så lenge den ikke koster strøm.`,
     { tenk: "Kommisjonens rapport heter «Sannhet og forsoning». Hvorfor tror du *sannhet* står først?", svar: "For eksempel: Man kan ikke forsones om noe man ikke er enige om har hendt. Den som ble rammet, trenger ofte først og fremst å bli trodd. Kommer forsoningen først, kan det kjennes som et krav om å slutte å snakke om det." },

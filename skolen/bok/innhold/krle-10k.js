@@ -67,7 +67,7 @@ return [
     Nesten alle kilder peker i en retning. Det kalles **tendens**. En misjonær som skrev hjem i 1890, ville gjerne vise at arbeidet trengtes. En moské vil gjerne vise det beste ved islam. En avis vil gjerne bli lest. Tendens gjør ikke en kilde ubrukelig. Den forteller deg hva du må sjekke et annet sted. Misjonærens brev er en dårlig kilde til hva folk på stedet trodde, men en svært god kilde til hva *misjonæren* tenkte.
 
     ### Når kilden er en maskin
-    Harpreet ville ha et vers fra Koranen om uenighet, og spurte en KI. Han fikk «sure 9, vers 214», pent formulert. Så slo han opp. Sure 9 har 129 vers.
+    Harpreet ville ha et vers fra Koranen om uenighet, og spurte en KI. Han fikk «sure 9, vers 214», pent formulert. Så slo han opp. Sure 9 har 129 vers i de fleste utgaver, og aldri 214.
 
     KI er god til å foreslå søkeord og forklare vanskelige ord. Men den lager tekst som *ligner* på et svar, og kan finne på både sitater og bøker. Den har dessuten ingen **avsender** du kan spørre om hvorfor. Regelen er enkel: Alt du vil *si*, må du ha funnet et sted til.`,
     { regel: "**Jeg har brukt** … **fordi** … **En svakhet ved kilden er** … **Derfor sammenlignet jeg den med** …", navn: "Én setning om kilden din" },
@@ -120,7 +120,7 @@ return [
     `Muntlig eksamen er en samtale med noen som vil finne ut hva du kan. Det er alt. Den er uvant fordi de fleste ikke snakker om religion og etikk med to voksne som skriver ned det de sier.
 
     ### Slik er reglene
-    Dette gjelder i 2026. Skolen lager oppgavene selv, så spør læreren din om det som er spesielt hos dere.
+    Dette gjelder per desember 2026. Skolen lager oppgavene selv, så spør læreren din om det som er spesielt hos dere.
 
     - Du får vite hvilket fag du er trukket ut i, **minst 48 timer** før den første eksamenen i faget begynner.
     - Du får tema eller problemstilling **24 timer** før. Forberedelsen er opplæring. Du har altså lov til å spørre læreren.
@@ -222,7 +222,7 @@ return [
     { grad: 3, sp: "Velg en sak i notatboka der du synes at én av de to sidene er for svakt formulert. Skriv den bedre.", svar: "For eksempel sak 3, det beste for: «Uten arbeid flytter de unge, også de som skulle ha holdt navnet på fjellet i live.» Et godt svar gjør argumentet sterkere uten å gjøre narr av det, og bruker noe fra saken." },
     { grad: 4, sp: "Hvilken gammel skole i kapittel 10 minner regelen «Man blåser ikke før man har sett begge» om? Finn én likhet og én forskjell.", svar: "Hillels skole. Likhet: Man skal kunne si motpartens syn før man sier sitt eget. Forskjell: Hillels elever kom fram til et svar i tide og lærte det bort. Den som venter til alt er perfekt, risikerer at andre bestemmer imens." },
     { grad: 4, sp: "Må den som får stemme, også *stemme*? Drøft. Bruk pliktetikk og ett argument fra konsekvensetikk.", svar: "Et godt svar kan si at det finnes en plikt til å ta del, for hvis alle lot være, fantes det ikke noe panel. Men det finnes også en plikt til å være ærlig, og den som ikke vet, lyver kanskje ved å krysse av. Konsekvensene peker begge veier: En blank stemme kan gjøre at det dårligste forslaget vinner, men en gjetning kan gjøre det samme. Man kan lande på at det er greit å stemme blankt av og til, men at man da skylder de andre en forklaring." },
-    { grad: 5, sp: "Bør folkepanelet bli fast? Skriv en drøfting på 250–300 ord. Bruk to saker fra boka, ett av begrepene *uenighetsfellesskap*, *premiss* eller *flertallets tyranni*, og avslutt med hva som kunne ha fått deg til å mene det motsatte.", svar: "Et godt svar begynner med en tydelig påstand. For et fast panel kan man si at folk som er trukket ut, får god tid og ikke trenger å tenke på neste valg, og at panelet i sak 5 la til en løsning ingen hadde foreslått, nemlig en skjermet kveld for alle. Mot kan man si at ingen har valgt de tolv, at politikerne kan gjemme seg bak dem, og at 310 000 kroner er mye penger. Et skjult premiss er at loddtrekning gir et tverrsnitt av kommunen. Flertallets tyranni passer hvis panelet stemmer over noe som gjelder et lite mindretall, som i sak 3. Avslutningen kan for eksempel være: «Hadde vedtakene vært bindende, ville jeg ha svart nei.»" }
+    { grad: 5, sp: "Bør folkepanelet bli fast? Skriv en drøfting på 250–300 ord. Bruk to saker fra boka, ett av begrepene *uenighetsfellesskap*, *premiss* eller *flertallets tyranni* (at et flertall overkjører et mindretall), og avslutt med hva som kunne ha fått deg til å mene det motsatte.", svar: "Et godt svar begynner med en tydelig påstand. For et fast panel kan man si at folk som er trukket ut, får god tid og ikke trenger å tenke på neste valg, og at panelet i sak 5 la til en løsning ingen hadde foreslått, nemlig en skjermet kveld for alle. Mot kan man si at ingen har valgt de tolv, at politikerne kan gjemme seg bak dem, og at 310 000 kroner er mye penger. Et skjult premiss er at loddtrekning gir et tverrsnitt av kommunen. Flertallets tyranni passer hvis panelet stemmer over noe som gjelder et lite mindretall, som i sak 3. Avslutningen kan for eksempel være: «Hadde vedtakene vært bindende, ville jeg ha svart nei.»" }
   ] }
   ], sam: [
     "Les problemstillingen ord for ord, og velg to eller tre punkter. Du har **24 timer** på å forberede deg og **inntil 30 minutter** til samtalen.",

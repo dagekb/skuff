@@ -60,7 +60,7 @@ return [
     - «Du savner henne. Fortell om Åse.» Det er sant, og det er ikke hele sannheten.
 
     Mange som arbeider med demens, velger det tredje. De svarer på *følelsen* og ikke på spørsmålet. Det kalles gjerne **validering**. Det krever tid, og et menneske.`,
-    { visste: "Rundt 101 000 mennesker i Norge hadde demens i 2020, ifølge Nasjonalt senter for aldring og helse. Tallet er ventet å bli mer enn dobbelt så stort fram mot 2050. Mange av dere som leser dette, kommer til å stå foran det samme spørsmålet som pleieren." },
+    { visste: "Rundt 115 000 mennesker i Norge levde med demens i 2025, ifølge Folkehelseinstituttet. Tallet er ventet å bli nesten dobbelt så stort fram mot 2050. Mange av dere som leser dette, kommer til å stå foran det samme spørsmålet som pleieren." },
     `### Tre grenser for sannheten
     De fleste etikere mener at det er forskjell på
 
@@ -128,7 +128,7 @@ return [
 
     **Guru Nanak** lærte at den samme Gud bor i alle. Drivkraften er **likeverd**. Derfor spiser alle det samme på samme gulv i gurdwaraen, og de som serverer, tjener Gud ved å gjøre det.`,
     { tab: [["Skikkelse", "Hvorfor stoppe?", "Idéen i ett ord"], ["Jesus", "Du kan være en neste for hvem som helst", "Agape"], ["Muhammed", "Gud vil spørre deg om det", "Ansvar"], ["Buddha", "Den andre lider, slik du kan lide", "Karuna"], ["Guru Nanak", "Gud er i den andre", "Likeverd"], ["Nansen", "Det er rett, og det lønner seg for alle", "Humanitet"]], t: "Samme handling, ulike grunner" },
-    `Den siste, **Fridtjof Nansen**, var ikke religiøs. Etter første verdenskrig ledet han arbeidet for hundretusener av krigsfanger og flyktninger, og han fikk Nobels fredspris i 1922. Han er ofte gjengitt på at nestekjærlighet er *realpolitikk*: Hjelper vi ikke, kommer sulten og hatet til oss også. Det er en begrunnelse som ser på følgene, og den trenger ingen Gud.
+    `Den siste, **Fridtjof Nansen**, var ikke religiøs. Etter første verdenskrig ledet han arbeidet for hundretusener av krigsfanger og flyktninger, og han fikk Nobels fredspris i 1922. I en artikkel fra årsskiftet 1921–22 skrev han at nestekjærlighet er *realpolitikk*: Hjelper vi ikke, kommer sulten og hatet til oss også. Det er en begrunnelse som ser på følgene, og den trenger ingen Gud.
 
     ### Hva er god hjelp?
     Den jødiske filosofen og legen **Maimonides** levde på 1100-tallet, de siste årene i Kairo. Han skrev om *tsedaka*, å gi til den som trenger det. Det er en plikt i jødedommen. Men ikke all hjelp er like god, mente han, og satte den opp i åtte trinn.`,

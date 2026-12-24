@@ -78,7 +78,7 @@ return [
     ### Et halvt år
     I de første månedene var det mest demonstrasjoner og brev i Danmark. Ambassadører fra elleve land med mange muslimer ba om et møte med statsministeren og fikk nei. Danske imamer reiste til Midtøsten med en mappe for å få støtte. I januar 2006 trykte det norske kristne bladet *Magazinet* tegningene. I februar gikk folk til angrep på de danske og norske ambassadene i Damaskus og satte dem i brann. Danske varer ble boikottet. Mange mennesker mistet livet i opptøyer, de fleste av dem muslimer i land langt fra Danmark. Noen år senere prøvde en mann med øks å drepe tegneren av den mest kjente tegningen.
 
-    Samtidig møttes kristne og muslimske ledere i Norge. Redaktøren i Magazinet sa at han var lei seg for at tegningene hadde såret muslimer. Lederen for Islamsk Råd tok imot det og sa at redaktøren og familien hans nå var under hans beskyttelse. De håndhilste foran kameraene. Noen mente at det var klokt. Andre mente at det var å bøye seg for trusler.`,
+    Samtidig møttes kristne og muslimske ledere i Norge. Redaktøren i Magazinet sa at han var lei seg for at tegningene hadde såret muslimer. Lederen for Islamsk Råd tok imot det og sa at redaktøren nå hadde beskyttelse fra det muslimske miljøet. De håndhilste foran kameraene. Noen mente at det var klokt. Andre mente at det var å bøye seg for trusler.`,
     { tab: [["Hvem", "Kunne si"], ["Redaktøren", "En fri presse må kunne trykke det noen vil forby."], ["En krenket muslim", "Dere gjorde det helligste jeg har, til en bombe."], ["En muslim som er for", "Troen min tåler en tegning. Vold gjør meg mer flau."], ["En tegner", "Nå tør jeg ikke lenger, og det er det som er farlig."], ["En myndighet i et annet land", "Bruk sinnet, så glemmer folk det vi ikke får til."]], t: "Fem syn på samme sak. Det finnes flere." },
     { tenk: "Den siste raden er annerledes enn de andre. Hvordan kan en regjering ha *nytte* av at folk er sinte på Danmark?", svar: "Den kan vise seg som forsvarer av troen og samle folk om seg. Da snakker færre om arbeidsløshet, korrupsjon eller valg. Det betyr ikke at sinnet var falskt, men noen gjorde det større med vilje." },
     `### Var det satire oppover eller nedover?
@@ -116,7 +116,7 @@ return [
     `### Hvem får være helt vanlig?
     I 2021 undersøkte forskere 200 populære filmer. I 181 av dem var det ingen muslimske figurer som sa noe. Av 8965 figurer med replikk var 144 muslimer, under to av hundre. I virkeligheten er omtrent hver fjerde person på jorda muslim. *Kilde: USC Annenberg Inclusion Initiative.*`,
     { f: stolper([["Muslimer i verden", 26, FA.fjord, "ca. 26 %"], ["Muslimer med replikk", 1.6, FA.rod, "1,6 %"]], { venstre: 232, hoyre: 110, topptall: 30, topp: "Andel av verdens folk og av figurer i 200 filmer" }), t: "Virkeligheten og lerretet" },
-    `**Riz-testen** fra 2018 er laget av britiske forskere etter en tale av skuespilleren Riz Ahmed. Den spør om en muslimsk figur
+    `**Riz-testen** fra 2018 er laget i Storbritannia av Shaf Choudry og Sadia Habib, etter en tale av skuespilleren Riz Ahmed. Den spør om en muslimsk figur
 
     - snakker om, utfører eller rammes av terror
     - er sint uten grunn

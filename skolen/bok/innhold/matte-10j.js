@@ -4,11 +4,11 @@
 const { D, K, n1, tx, L, R, C, P, svg, inni, maal, graf, geo, linje, intervall, felt, stang, maskin, stiplet, ROM, rom, prikker, tregren, venn, akse, kurve, kode, ark, tabell, stolper, STRIPER, KONJ, sykkel, tannhjul, O, abc, svar } = BOKER["matte-10"].hj;
 BOKER["matte-10"].hj.boble = (hvem, tekst, f = "bla", h = false) => `<div style="border-left:4px solid ${FARGE[f]};padding:.35em .8em;margin:.5em 0 .5em ${h ? "2.2em" : "0"};background:color-mix(in srgb,${FARGE[f]} 7%,transparent);text-align:left"><b style="font-size:.86em">${hvem}</b><br>${T(tekst)}</div>`;
 const { boble } = BOKER["matte-10"].hj;
-const DEL10 = BOKER["matte-10"].hj.del10 = [];   // delkapitlene i kapittel 10. matte-10k.js og matte-10l.js legger til resten
+const DEL10 = BOKER["matte-10"].hj.del10 = [];   // delkapitlene i kapittel 10. matte-10k.js (øvingssettet) og matte-10l.js (løsninger og avslutning) legger til resten
 DEL10.push(() => [
 /* ---------------------------------------------------------------- 10A */
   { navn: "Uten hjelpemidler", ferd: ["m10-eks-uten"], antall: [1, 1, 1, 1, 1], inn: [
-      D`Oppgaver uten hjelpemidler er laget slik at tallene går opp når du velger en god vei. Blir regningen stygg, er det som regel et tegn på at du bør se etter en annen. Det er ikke fart som teller mest, men å *se* på oppgaven før du begynner.`,
+      D`Oppgaver uten hjelpemidler er laget slik at tallene går opp når du velger en god vei. Blir regningen stygg, er det som regel et tegn på at du bør se etter en annen. Det er ikke fart som teller mest, men å *se* på oppgaven før du begynner. Bruk gjerne et halvt minutt på det. Det halve minuttet får du som regel igjen med god margin senere.`,
       { eks: D`Regn ut uten kalkulator: a) $18\cdot \frac{25}{15}$ b) $98\cdot 102$ c) 35 % av 240 d) $\frac{x^2-9}{2x+6}$ når $x=17$`, los: [
         D`a) *Forkort før du ganger:* $\frac{25}{15}=\frac{5}{3}$, og $18:3=6$. Svaret er $6\cdot 5=30$.`,
         D`b) *Kvadratsetning:* $(100-2)(100+2)=10\,000-4=9996$.`,
@@ -47,10 +47,11 @@ DEL10.push(() => [
       D`Den første har glemt de 5 GB som er inkludert, og sier ikke *når* B er best. Den andre forteller hva $x$ er, viser likningen og svarer med en setning som kan brukes. Legg merke til at det ikke er lengden som gjør den bedre. Det er at du kan følge tanken, og at svaret passer til spørsmålet.
 
       ### Når du står fast
+      Ingen ser hele løsningen med en gang. Prøv en av disse:
       - Tegn, eller lag en tabell med to–tre verdier.
       - Løs en *enklere* utgave først: én slange, hele tall, halvparten så mange.
       - Skriv opp alt du *kan* finne, også om du ikke vet hva det skal brukes til.
-      - Anta et svar på a) hvis du trenger det i b). Skriv at du har antatt det.`,
+      - Anta et svar på a) hvis du trenger det i b). Skriv at du har antatt det, så kan du fortsatt vise at du får til resten.`,
       { regel: D`1. *Forstå:* Hva skal du finne? Hvilken enhet får svaret?
         2. *Planlegg:* Hva må du vite først? Gå baklengs.
         3. *Regn:* ett steg om gangen, med enheter.
@@ -98,7 +99,7 @@ DEL10.push(() => [
         D`b) *Andregradslikning:* $x(20-x)=91$, altså $x^2-20x+91=0$. To tall med sum 20 og produkt 91 er 7 og 13.`,
         D`c) *Vekstfaktor:* $1,25\cdot v=1$ gir $v=0,8$. Den må ned 20 %.`] },
       D`### Bruk tiden riktig
-      Les først gjennom alt. Ta det du kan, og sett et merke ved resten. Ett spørsmål sist i en oppgave er ikke alltid vanskeligere enn det første, og du kan ofte svare på c) selv om du ikke fikk til b). Har du stått fast i fem minutter, går du videre. Hjernen fortsetter å arbeide med oppgaven mens du gjør noe annet, og mange ser løsningen når de kommer tilbake.
+      Les først gjennom alt. Ta det du kan, og sett et merke ved resten. Ett spørsmål sist i en oppgave er ikke alltid vanskeligere enn det første, og du kan ofte svare på c) selv om du ikke fikk til b). Har du stått fast i fem minutter, går du videre. Mange ser løsningen når de kommer tilbake til den med friske øyne.
 
       Skriv *noe* på alle oppgavene: en figur, en formel, et overslag. Du kan få uttelling for en riktig tanke uten at svaret er riktig, men ikke for et tomt ark.`,
       { regel: D`1. Les alt.
@@ -115,4 +116,26 @@ DEL10.push(() => [
       O(5, D`Skriv en prøve på fem oppgaver fra fem ulike kapitler i boka. Lag fasit, og bytt med noen. Hvilken var vanskeligst å lage?`, D`Åpen oppgave. Pass på at det ikke går an å se temaet av rekkefølgen.`)
     ] }
 ]);
+BOKER["matte-10"].mer = [...(BOKER["matte-10"].mer || []), () => [
+{ navn: "Klar for eksamen", laer: [
+    "Regne sikkert uten hjelpemidler",
+    "Planlegge oppgaver i flere steg",
+    "Forklare og samtale om matematikk",
+    "Kjenne igjen hva en oppgave handler om",
+    "Arbeide deg gjennom et helt oppgavesett"],
+  inn: [D`I juni var det stille i Hauksund. Tiendeklassingene leste til eksamen, og på døra til verkstedet hang det en lapp: «Åpent lørdag 13. juni. Siste dag. Alt skal ut.»
+
+    Dette kapitlet er til øving. Det inneholder lite nytt stoff. Du får prøve oppgaver uten hjelpemidler, oppgaver i flere steg og en faglig samtale. Så kommer et helt øvingssett med løsninger. Til slutt får du vite hva regnskapet til Runde to viste, og hva som sto i kassaboka til Oddveig.
+
+    Du trenger ikke være klar for alt på én gang. Velg det du er mest usikker på, og bla tilbake til kapitlet det står i.`],
+  del: DEL10.flatMap(f => f()),
+  sam: [
+    D`Se på hele oppgaven før du regner. Velg en vei der tallene blir enkle.`,
+    D`Planlegg baklengs: Hva må du vite for å finne svaret?`,
+    D`Skriv ett steg per linje, og svar på det du ble spurt om, med enhet.`,
+    D`Når du forklarer: Koble til matematikken, forutsi, kontroller med tall og svar i situasjonen.`,
+    D`Med hjelpemidler må du skrive hva du gjorde: funksjonen, området og det du leste av.`,
+    D`«Lønner det seg?» har ikke ett svar. Si hva du har regnet med, og hva du har utelatt.`],
+  samf: kurve([["", [[1, -6410], [2, 980], [3, 3440], [4, 4740], [5, 4580], [6, 4500], [7, 8350], [8, 15970], [9, 22000], [10, 24960]], "bla"]], { x: [0, 10], y: [-10000, 25000], steg: 1, stegY: 5000, b: 460, h: 260, prikk: true }) + `<p style="text-align:center;font-size:.9em;margin:.2em 0 0">Overskuddet til Runde to hittil, i kroner, fra september (1) til juni (10).</p>` }
+]];
 }

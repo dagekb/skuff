@@ -36,7 +36,7 @@ return [
 
     **Polysilisium** er renset silisium, stoffet de fleste solceller er laget av. Forskere ved Sheffield Hallam-universitetet i England regnet ut at omtrent 35 prosent av verdens polysilisium i 2022 kom fra regionen **Xinjiang** vest i Kina. Der bor blant andre **uigurene**, et folk der de fleste er muslimer.`,
     { f: vei(), t: "Veien fra stein til panel" },
-    `I august 2022 kom FNs høykommissær for menneskerettigheter med en rapport om Xinjiang. Den sier at det er skjedd alvorlige brudd på menneskerettighetene, blant annet at svært mange er blitt sperret inne uten vanlig rettssak, og at det er tegn til tvang i arbeidsordningene. Rapporten sier at det kan være forbrytelser mot menneskeheten. Kinas myndigheter avviser det. De sier at det dreier seg om yrkesopplæring og kamp mot terror. Uavhengige journalister og forskere får ikke undersøke fritt.
+    `I august 2022 kom FNs høykommissær for menneskerettigheter med en rapport om Xinjiang. Den sier at det er skjedd alvorlige brudd på menneskerettighetene, blant annet at svært mange er blitt sperret inne uten vanlig rettssak, og at det er tegn til tvang i arbeidsordningene. Innesperringen kan være forbrytelser mot menneskeheten, står det. Kinas myndigheter avviser det. De sier at det dreier seg om yrkesopplæring og kamp mot terror. Uavhengige journalister og forskere får ikke undersøke fritt.
 
     ### Å handle uten å være sikker
     Her er det nyttig å skille mellom fire ting:
@@ -53,7 +53,7 @@ return [
 
     Hun mente at ansvaret er større jo mer **makt** du har, jo mer du **tjener** på det, og jo mer du kan få til **sammen med andre**. En elev som kjøper en mobil, har lite makt. En kommune som kjøper et tak, har mer. Alle kommunene i Norge til sammen kan få en selger til å skaffe papirer på en måned.
 
-    Fra desember 2027 blir det forbudt å selge varer laget med tvangsarbeid i EU. En slik lov kom ikke av seg selv. Noen begynte å spørre.`,
+    EU har vedtatt at det fra 14. desember 2027 blir forbudt å selge varer laget med tvangsarbeid. En slik lov kom ikke av seg selv. Noen begynte å spørre.`,
     { regel: "Når du er usikker på følgene av et valg, spør: **Hva er det verste som kan skje hvis jeg tar feil den ene veien? Og den andre? Hvem betaler for feilen?** Er det alltid de samme som betaler, er det et tegn.", navn: "Å velge i tvil" },
     { eks: "Vurder tilbud A med tre av tenkemåtene.", los: ["**Plikt:** Kant sier at ingen skal brukes *bare* som et middel. En som er tvunget til å arbeide, er det klareste eksempelet som finnes. Er risikoen stor, bør vi la være.", "**Følger:** Panelene gir ren strøm et år tidligere, og 700 000 kroner til barn her. Mot det står et bidrag til å holde tvangen i gang. Bidraget er lite, men summen av alle slike kjøp er stor.", "**Nærhet:** Barna med aktivitetskort har vi møtt. Arbeideren i Xinjiang har vi ikke. Det gjør det lettere å glemme ham, men det gjør ham ikke mindre virkelig.", "**Svar:** «To av tre peker mot nei. Den tredje viser hvorfor det likevel kommer til å føles galt.»"] }
   ], oppg: [
@@ -61,7 +61,7 @@ return [
     { grad: 2, sp: "Vet vi det, er det god grunn til å tro det, eller vet vi det ikke? a) Akkurat disse panelene er laget med tvang. b) FNs høykommissær har beskrevet alvorlige brudd. c) Noen i Xinjiang arbeider mot sin vilje.", svar: "a) Vet ikke. b) Vet. c) God grunn til å tro." },
     { grad: 3, sp: "Forklar forskjellen på ansvar *bakover* og ansvar *forover* med et eksempel fra din egen hverdag.", svar: "For eksempel: Noen har kastet søppel i skolegården. Ansvar bakover er å finne ut hvem som gjorde det. Ansvar forover er å spørre hva vi som er her, kan gjøre for at det blir rent og holder seg slik. Jeg kan ha det siste uten å ha det første." },
     { grad: 4, sp: "«Hvis skolen lar være å kjøpe, kjøper bare noen andre.» Er det et godt argument? Vurder det.", svar: "Det er riktig at ett kjøp betyr lite for fabrikken. Men argumentet kan brukes om nesten alt galt, og hvis alle bruker det, endrer ingenting seg. Kant ville ha sagt at vi ikke kan ville at alle tenkte slik. Med Youngs tanke kan man svare at poenget er å gjøre det sammen: Når mange kommuner stiller samme krav, finnes det til slutt ingen «andre» som kjøper." },
-    { grad: 5, sp: "Skriv en e-post fra elevrådet til selgeren av tilbud A, på høyst 100 ord. Den skal være høflig, stille to presise spørsmål og gi selgeren en grunn til å svare.", svar: "For eksempel: «Hei. Takk for et godt tilbud, og for at dere sa ærlig at dere ikke kjenner hele leveransekjeden. Vi vil gjerne ha paneler på taket vårt. Før kommunen bestemmer seg, lurer vi på to ting: Hvilken fabrikk har laget polysilisiumet i panelene? Og finnes det en uavhengig kontroll dere kan sende oss? Vi er 212 elever. Seks andre skoler i fylket skal bytte tak de neste årene, og vi har lovet å dele svaret med dem. Hilsen elevrådet ved Elvesund skole.» Den siste setningen er grunnen til å svare." }
+    { grad: 5, sp: "Skriv en e-post fra elevrådet til selgeren av tilbud A, på høyst 100 ord. Den skal være høflig, stille to presise spørsmål og gi selgeren en grunn til å svare.", svar: "For eksempel: «Hei. Takk for et godt tilbud, og for at dere sa ærlig at dere ikke kjenner hele leveransekjeden. Vi vil gjerne ha paneler på taket vårt. Før kommunen bestemmer seg, lurer vi på to ting: Hvilken fabrikk har laget polysilisiumet i panelene? Og finnes det en uavhengig kontroll dere kan sende oss? Vi er 236 elever. Seks andre skoler i fylket skal bytte tak de neste årene, og vi har lovet å dele svaret med dem. Hilsen elevrådet ved Elvesund skole.» Den siste setningen er grunnen til å svare." }
   ] },
 
   { navn: "Enige, så lenge ingen spør hvorfor", ferd: ["kr10-menneskerett"], antall: [1, 1, 1, 2, 1], km: "KM14621 KM14615 KM14625", inn: [
@@ -94,14 +94,14 @@ return [
     `Wenche Lund hadde ikke sagt mye. «Jeg står i butikken», sa hun. «Jeg ser hvem som legger tilbake osten.» Hun ville ikke røre aktivitetskortene.
 
     I 9. trinn leste du at nesten hvert tiende barn i Norge vokser opp i en familie med *vedvarende lav inntekt*. De har som regel mat. Det de mister, er det andre tar for gitt: turen, treningsavgiften, bursdagen. Du leste også om forskjellen på en *gave* og en *rettighet*. Her går vi ett skritt videre. Selv om vi er enige om at noen trenger hjelp, er det to ganske ulike måter å hjelpe på.`,
-    { f: elv(), t: "Et gammelt bilde: Før eller siden må noen gå oppover elven og se hvorfor folk faller uti. Det blir ofte sagt at det er fra Desmond Tutu, men ingen har funnet kilden." },
+    { f: elv(), t: "Et bilde som mange har brukt: Før eller siden må noen gå oppover elven og se hvorfor folk faller uti." },
     `**Å hjelpe den som er rammet** er å hente folk opp av elven. Det er suppekjøkken, innsamling, nødhjelp og aktivitetskort. Det haster, og det virker i dag. Samaritanen gjorde det.
 
     **Å endre det som rammer** er å gå oppover langs elven. Det er lover, lønninger, skoler, handelsavtaler og streiker. Det tar tid, og ingen takker deg den dagen det lykkes, for da skjer det jo ingenting.
 
     De store religionene har begge deler. I Bibelen roper profeten **Amos** til dem som ofrer fromt i tempelet, men lar de fattige bli tråkket på: Rett og rettferd skal strømme som en bekk (Amos 5). I islam er *zakat* hjelp til den som trenger det, men Koranen forbyr også *riba*, som mange forstår som å ta renter av den som er i nød. Det er en regel om systemet. Buddhistmunken **Thich Nhat Hanh** kalte det *engasjert buddhisme* da han under krigen i Vietnam gikk ut av klosteret for å bygge opp landsbyer, og også krevde fred. Han ble nektet å komme hjem i mange år.
 
-    Biskopen **Hélder Câmara** i Brasil skal ha sagt det slik: Når jeg gir de fattige mat, kaller de meg en helgen. Når jeg spør hvorfor de er fattige, kaller de meg kommunist.`,
+    Biskopen **Hélder Câmara** i Brasil skal ha sagt det omtrent slik: Når jeg gir de fattige mat, kaller de meg en helgen. Når jeg spør hvorfor de er fattige, kaller de meg kommunist.`,
     { tenk: "Hvorfor er det tryggere å dele ut mat enn å spørre *hvorfor* noen mangler den?", svar: "Fordi maten ikke krever at noen andre endrer seg. Spørsmålet om hvorfor kan peke på noen: en arbeidsgiver, en eier, en regel som noen tjener på, eller på oss selv. Da får man motstand. Det betyr ikke at den som spør, alltid har rett i svaret sitt. Folk er på ordentlig uenige om hva som gjør noen fattige, og hva som hjelper." },
     `### Bærekraft er rettferdighet i tid
     Grunnloven § 112 sier at alle har rett til et miljø som sikrer helsen, og at naturen skal brukes slik at også *etterslekten* har den. Etterslekten er de som ikke er født. De kan ikke møte i panelet.

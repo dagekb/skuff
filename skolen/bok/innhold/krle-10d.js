@@ -97,7 +97,7 @@ return [
     - **Eksistensialisme:** Livet har ingen ferdig mening. Vi må gi det en, og vi kan ikke skylde på noen.
     - **Marxisme:** Historien drives av kampen om hvem som eier og hvem som arbeider. Religionen, skrev **Karl Marx**, er «folkets opium»: Den lindrer smerten og får folk til å finne seg i den. Der marxister har hatt all makt, har religiøse ofte blitt forfulgt.
 
-    Mange passer ikke i noen av rutene. Det er lov. **Mary Wollstonecraft** (1759–1797) kjempet for at kvinner skulle få bruke fornuften sin. Hun var kristen, og humanister regner henne likevel som en av sine viktigste forløpere.
+    Mange passer ikke i noen av rutene. Det er lov. **Mary Wollstonecraft** (1759–1797) kjempet for at kvinner skulle få bruke fornuften sin. Hun trodde på Gud, og humanister regner henne likevel som en av sine viktigste forløpere.
 
     ### Døden uten himmel
     Hva sier et livssyn uten gud på en kai i desember? Humanister flest tror ikke at de møter den døde igjen. Trøsten må da finnes her: Han *har* levd, og det kan ingen gjøre ugjort. Noe av ham finnes i dem som lærte noe av ham. Moren til Aksel sa det slik i Elvesund Blad: «Han lærte fjorten barn å drible. De dribler fortsatt.»
@@ -131,7 +131,7 @@ return [
 
     **Noen løsner en praksis fra roten.** *Yoga* har røtter i indiske religioner, og *mindfulness* bygger på buddhistisk meditasjon. I dag brukes de på treningssentre og sykehus, ofte uten et ord om opphavet. Noen hinduer og buddhister er glade for det. Andre synes at noe er tatt uten takk.
 
-    **Noen går en gammel vei på nytt.** I 2025 ble det registrert rundt 20 000 overnattinger på de to største pilegrimsledene til Trondheim, over ti prosent flere enn året før. *Kilde: Nasjonalt pilegrimssenter.* Noen går for å be. Noen går fordi de har mistet noen. Noen går for å slå broren sin. Mange finner ut underveis at grunnen var en annen enn den de startet med.`,
+    **Noen går en gammel vei på nytt.** I 2025 kom det 13 prosent flere pilegrimer fram til Trondheim enn året før. *Kilde: Nasjonalt pilegrimssenter.* Noen går for å be. Noen går fordi de har mistet noen. Noen går for å slå broren sin. Mange finner ut underveis at grunnen var en annen enn den de startet med.`,
     { f: sekk(), t: "Det som lå i sekken til en pilegrim på vei til Trondheim. Hva er religion her? Det kan du ikke se." },
     { eks: "En venn sier: «Jeg er ikke religiøs, jeg er åndelig.» Hva kan det bety, og hvordan spør du videre?", los: ["**Hva ordet ofte betyr:** *Åndelig* brukes av folk som er opptatt av noe større enn hverdagen, men som ikke hører til i et trossamfunn.", "**Hva det ikke sier:** Om de tror på Gud, på energi, på naturen eller på noe de ikke har ord for.", "**Dårlig spørsmål:** «Så du tror på krystaller?» Det gjetter og ler samtidig.", "**Gode spørsmål:** «Hva gjør du da?» og «Hva betyr det for deg?» Det første gir noe konkret, det andre lar vennen forklare selv."] },
     `### Tre ting å passe på
