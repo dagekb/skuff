@@ -199,7 +199,7 @@ return [
 
     Du får de samme papirene som de andre. Jeg foreslår at du stemmer i skriveboka di før hvert møte, og en gang til når du har lest ferdig. Ingen samler inn svarene.
 
-    Første møte er torsdag 27. august klokka 18.00 på kommunehuset. Du trenger ikke møte.` },
+    Første møte er torsdag 27. august klokka 18.00. Du trenger ikke møte.` },
     { f: v.panelet(), t: "De tolv faste. Hva de tror på, står ikke på skiltene. «Det spurte ingen om», skriver Birger." },
     `Kråkvåg er en bygd ytterst i kommunen. Det bor 61 mennesker der. Kirken er fra 1888 og har plass til 180. Den siste søndagen i mai satt det fire i benkene, medregnet organisten.
 
@@ -250,7 +250,7 @@ return [
     { grad: 5, sp: "Kan et sted være hellig for en som ikke tror på noen gud? Skriv et avsnitt der du bruker ordene *hellig*, *profan* og ett eksempel du selv velger, for eksempel en krigsgrav, en fotballstadion eller et barnerom som står urørt.", svar: "For eksempel: «Ja, hvis hellig betyr skilt ut med egne regler. På en krigsgrav løper man ikke og hører ikke på musikk, også om man ikke tror på noe liv etter døden. Stedet er ikke profant som parkeringsplassen utenfor. Den som er religiøs, kan svare at det mangler noe viktig, nemlig Gud, og at vi heller bør kalle det *verdig*. Da er vi uenige om ordet, men kanskje ikke om hvordan man skal oppføre seg der.»" }
   ] },
 
-  { navn: "Ord som blir blandet", ferd: ["kr10-begreper"], antall: [2, 2, 1, 1, 2], inn: [
+  { navn: "Ord som blir blandet", ferd: ["kr10-begreper"], antall: [2, 2, 0, 1, 2], inn: [
     `«Vi bor i et ateistisk land», sa Terje. «La klubben få henge i taket.»
 
     «Da må jeg være en ateist med turban», sa Harpreet Singh.
@@ -295,7 +295,7 @@ return [
     { grad: 4, sp: "«Norge er mindre religiøst enn før.» Finn ett tegn som støtter påstanden, og ett som gjør den mer usikker. Hvilke av de tre nivåene, samfunn, organisasjon og enkeltmennesker, handler hvert tegn om?", svar: "For eksempel: Andelen medlemmer i Den norske kirke gikk fra 85 prosent i 1994 til 61 i 2025 (enkeltmennesker), og kirken ble skilt fra staten i 2017 (samfunn). Men andre tros- og livssynssamfunn vokser, og mange som ikke er medlemmer noe sted, kan ha en tro. Da ser det mer ut som at religionen endrer form." }
   ] },
 
-  { navn: "Sammenlign på samme punkt", ferd: ["kr10-sammenligne"], antall: [2, 1, 1, 1, 2], km: "KM14612 KM14616", inn: [
+  { navn: "Sammenlign på samme punkt", ferd: ["kr10-sammenligne"], antall: [2, 0, 1, 1, 2], km: "KM14612 KM14616", inn: [
     `Panelet ville vite om ett rom kunne brukes av alle. Kari Falch, som er lærer, ba dem lage en liste over hva hver gruppe trenger. Etter ti minutter så den slik ut:`,
     { f: notat(["Kristne: alter, orgel, salmer om sommeren.", "Muslimer: Ber fem ganger om dagen.", "Humanister: ikke gud.", "Sikher: turban??"]), t: "Første forsøk. Harpreet har skrevet spørsmålstegnene på siste linje." },
     `Det er ingen sammenligning. Det er fire ting som står under hverandre. Den ene sier noe om møbler, den andre om tid, den tredje om tro og den fjerde om klær. Skal du sammenligne, må du velge **ett punkt** og spørre alle om det samme.

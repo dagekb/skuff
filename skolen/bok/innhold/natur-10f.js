@@ -69,7 +69,8 @@ Den eldste jorda vi kan regne oss til, er 4600 millioner år. Det tallet kommer 
   ] },
   { navn: "Norge på reise", antall: [0, 0, 0, 0, 0], inn: [
     `Øverst på Mount Everest ligger det kalkstein med rester av dyr som levde i havet. Forklaringen er ikke at havet har stått høyt. Det er at havbunnen har reist.`,
-    { rad: [{ f: F.pangea(200, { navn: true }), t: "200 millioner år siden" }, { f: F.pangea(0, { navn: true }), t: "i dag" }], t: "På veien har India krysset et helt hav. Da det traff Asia for omtrent 50 millioner år siden, ble havbunnen imellom presset opp til Himalaya. Fjellkjeden vokser fremdeles." },
+    { f: F.pangea(200, { navn: true, maks: 440 }), t: "For 200 millioner år siden." },
+    { f: F.pangea(0, { navn: true, maks: 440 }), t: "I dag. På veien har India krysset et helt hav. Da det traff Asia for omtrent 50 millioner år siden, ble havbunnen imellom presset opp til Himalaya. Fjellkjeden vokser fremdeles." },
     `Kontinenter driver fra hverandre, og de kommer sammen igjen. Hav åpner seg og lukkes. Kanadieren John Tuzo Wilson la merke til at dette går i ring. En runde tar flere hundre millioner år.`,
     { f: wilson(), t: "**Wilson-syklusen.** Etter steg 4 kan kontinentet sprekke på nytt, ofte nær den gamle sømmen." },
     { tab: [["Steg", "Sted i dag"], ["1 sprekk", "Øst-Afrika, der en dal på flere tusen kilometer åpner seg"], ["2 ungt hav", "Rødehavet"], ["2 voksent hav", "Atlanterhavet"], ["3 hav som lukkes", "Stillehavet, med vulkaner rundt nesten hele"], ["4 fjellkjede", "Himalaya"]] },

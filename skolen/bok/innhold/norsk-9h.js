@@ -131,7 +131,7 @@ Birk skrev dette avsnittet til den skriftlige delen av saken. Følg tallene:`,
 
 Vik, Kåre (2011). Etterord. I R. Skogvoll, *Seks ord* (s. 165–171). Kystforlaget. [2]
 
-Øverby, Harald (u.å.). Telegrafi. *Store norske leksikon*. Hentet [dato] fra snl.no/telegrafi [3]`.replace("[dato]", "9. mars"), ["Bok: forfatter, år, tittel, forlag.", "Del av en bok: Hvem skrev delen, og hvor står den?", "Nettartikkel: tittel, nettsted, dato du leste den (skriv året også) og adresse. Nettsider endrer seg."], { tittel: "Kilder" }), t: "Det finnes flere måter å sette opp en kildeliste på. Bruk den skolen din bruker, og bruk den samme hele veien." },
+Øverby, Harald (u.å.). Telegrafi. *Store norske leksikon*. Hentet [dato] fra snl.no/telegrafi [3]`.replace("[dato]", "9. mars 2028"), ["Bok: forfatter, år, tittel, forlag.", "Del av en bok: Hvem skrev delen, og hvor står den?", "Nettartikkel: tittel, nettsted, dato du leste den (skriv året også) og adresse. Nettsider endrer seg."], { tittel: "Kilder" }), t: "Det finnes flere måter å sette opp en kildeliste på. Bruk den skolen din bruker, og bruk den samme hele veien." },
       `Leksikonartikkelen finnes på ordentlig. Boka og etterordet finnes bare her.
 
 ### Plagiat
@@ -203,7 +203,7 @@ Det meddeles herved at Deres tjeneste ved Graavær station ophører fra nytaar.
 
 Under forhøret er det blit klarlagt at det er foretat en ændring i et telegram. Nogen forklaring er ikke git.
 
-Det forutsættes at arbeidet utføres som før, indtil ny telegrafist er ansat.`, { sted: "Kristiania, 11. desember 1911", hils: "Ærbødigst\nJ. Rieber, inspektør", b: 600 })) },
+Det forutsættes at arbeidet utføres som før, indtil ny telegrafist er ansat.`, { sted: "Kristiania, 11. december 1911", hils: "Ærbødigst\nJ. Rieber, inspektør", b: 600 })) },
       `Les det med alt du har lært i kapitlet: Hvem snakker, hva vil teksten, hva sier den, og hva lar den være å si?
 
 ### Et svar som begynner å ligne noe

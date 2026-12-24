@@ -218,7 +218,7 @@ The number of visitors has doubled since last year.
 Had it been cheaper, I would have bought two.`);
 const LAR = GR(gruppebank(`Main idea | What is this talk about? ; What does the speaker want us to think? ; Why was this recorded? ; What title would fit? || Lytt etter helheten. Du trenger ikke å forstå hvert ord.
 Detail | What time does it start? ; How much does it cost? ; Which platform is it? ; Who called? || Lytt etter ett bestemt tall, navn eller sted.
-Attitude | How does she feel about the plan? ; Is he being serious? ; Does the speaker agree? ; Is she annoyed or amused? || Lytt etter tonefall, pauser og ordvalg.`), { sorter: ["", "<What do you have to listen for? Sort the questions.>"], hvilke: ["", "<Which questions are about '#'?>"] }, "Trenger du ett ord, hele samtalen eller stemningen?");
+Attitude | How does she feel about the plan? ; Is he being serious? ; Does the speaker agree? ; Is she annoyed or amused? || Lytt etter tonefall, pauser og ordvalg.`), { sorter: ["", "<What do you have to listen for? Sort the questions.>"], hvilke: ["", "<Which questions are about “#”?>"] }, "Trenger du ett ord, hele samtalen eller stemningen?");
 ferd({ id: "e10-lytt", kap: "Snakke og lytte", navn: "Listening for meaning", ikon: "Lis", om: "Budskap, holdning, ironi og det som ikke sies rett ut.",
   forklar: () => [
     { t: "Det finnes tre måter å lytte på. Les oppgaven først, så vet du hvilken du trenger.", f: bokser([["Main idea", "Hva handler det om? Hør etter gjentakelser.", "bla"], ["Detail", "Ett tall, navn eller sted. La resten gå forbi.", "gronn"], ["Attitude", "Hva mener de? Hør etter tonen.", "lilla"]]) },
@@ -250,9 +250,9 @@ const TR = {
   par: k => (r, n) => { const v = r.trekk(vindu(TRYKK, n, 9), k); return PA("<Match each sentence with what the stress tells you.>", v.map(x => [x.stort, x.b]), v.map(x => ({ t: `<${x.stort}> → <${x.b}>` })), { ...EN, hint: "Det motsatte av ordet med store bokstaver gir deg svaret." }); }
 };
 const SVAK = GR(gruppebank(`Usually stressed | houses ; quickly ; never ; Monday ; beautiful ; travel ; seven ; mountain || Innholdsord: substantiv, hovedverb, adjektiv, adverb og tall.
-Usually weak | of ; the ; can ; was ; to ; and ; for ; at || Småord uttales kort og svakt: <of> blir nesten «əv», <can> blir «kən».`), { sorter: ["", "<Stressed or weak in a normal sentence? Sort.>"], hvilke: ["", "<Which words are '#' in a normal sentence?>"] }, "Hvilke ord ville du tatt med i et telegram?");
+Usually weak | of ; the ; can ; was ; to ; and ; for ; at || Småord uttales kort og svakt: <of> blir nesten «əv», <can> blir «kən».`), { sorter: ["", "<Stressed or weak in a normal sentence? Sort.>"], hvilke: ["", "<Which words are “#” in a normal sentence?>"] }, "Hvilke ord ville du tatt med i et telegram?");
 const INTO = GR(gruppebank(`Voice goes up | Are you ready? ; Do you like fish? ; Is it raining? ; Did she call? ; Can I come in? ; Really? || Ja/nei-spørsmål går som regel opp på slutten.
-Voice goes down | Where do you live? ; I live in Cardiff. ; What's your name? ; Close the door. ; Why did you do that? ; We're done. || Påstander, ordrer og spørsmål med <wh->ord går som regel ned.`), { sorter: ["", "<Does the voice normally go up or down at the end? Sort.>"], hvilke: ["", "<In which sentences would you expect this: '#' at the end?>"] }, "Kan du svare ja eller nei? Da går stemmen som regel opp.");
+Voice goes down | Where do you live? ; I live in Cardiff. ; What's your name? ; Close the door. ; Why did you do that? ; We're done. || Påstander, ordrer og spørsmål med <wh->ord går som regel ned.`), { sorter: ["", "<Does the voice normally go up or down at the end? Sort.>"], hvilke: ["", "<In which sentences would you expect this: “#” at the end?>"] }, "Kan du svare ja eller nei? Da går stemmen som regel opp.");
 const TRYO = L(`photograph PHO-to-graph pho-TO-graph pho-to-GRAPH
 photographer pho-TO-gra-pher PHO-to-gra-pher pho-to-GRA-pher
 photographic pho-to-GRA-phic PHO-to-gra-phic pho-TO-gra-phic
@@ -347,7 +347,7 @@ Both: Sorry!
 const SAMG10 = GR(gruppebank(`Agree | I couldn't agree more. ; You've got a point there. ; Exactly! ; That's just how I see it. || Støtter.
 Partly agree | I agree up to a point. ; That may be true, but … ; I see what you mean, although … ; Yes, to some extent. || Ja, men.
 Disagree politely | I see it differently. ; I'm afraid I can't agree. ; I'm not convinced. ; I'd have to disagree there. || Høflig uenighet.
-Ask for more | Could you give an example? ; What makes you say that? ; How do you mean? ; Could you explain that a bit more? || Holder samtalen i gang.`), { sorter: ["", "<What is the speaker doing? Sort.>"], hvilke: ["", "<Which phrases belong to '#'?>"] }, "Er det ja, ja-men, nei eller et spørsmål?");
+Ask for more | Could you give an example? ; What makes you say that? ; How do you mean? ; Could you explain that a bit more? || Holder samtalen i gang.`), { sorter: ["", "<What is the speaker doing? Sort.>"], hvilke: ["", "<Which phrases belong to “#”?>"] }, "Er det ja, ja-men, nei eller et spørsmål?");
 const HEDGE = ombank(`Homework is useless. | Homework doesn't always seem to help. | Homework is totally useless. | Homework useless seems. || <Doesn't always seem to> gir rom for unntak.
 You're wrong. | I'm not sure I agree with you. | You're so wrong. | I'm not sure you agree with me. || Snakk om ditt eget syn i stedet for å felle dom over den andre.
 Teenagers are lazy. | Some teenagers may seem lazy. | Teenagers are always lazy. | All teenagers may be lazy. || <Some> og <may seem> gjør påstanden riktigere og høfligere.
@@ -602,7 +602,7 @@ const TOLK = spm(`? What is the difference between plot and theme? | The plot is
 F Which questions help you to find the theme? | How does the main character change? ; What does the title suggest? ; What is repeated? | How many pages are there? ; Is the font easy to read? || =Change, title and repetition often point to the theme.
 F Which of these are signs of an unreliable narrator? | The story keeps changing. ; Other characters react as if something is wrong. ; The narrator says "trust me" a lot. | The text is in the past tense. ; The narrator has a name. || =Look for gaps between what is said and what we understand.
 R Put the parts of a classic plot in order. | Introduction / Rising action / Climax / Falling action / Resolution || =The climax is the most exciting point, where the conflict is decided.
-M Tap the sentence that is foreshadowing. | We packed the car and sang all the way. / "The ice looks thick enough," said Leo, and nobody answered. / Mum had made sandwiches. | 1 || =The silence hints that something will go wrong with the ice.
+M Tap the sentence that is foreshadowing. | We packed the car and sang all the way. / "The ice looks thick enough," said Ben, and nobody answered. / Mum had made sandwiches. | 1 || =The silence hints that something will go wrong with the ice.
 G Complete the analysis. | The narrator is [unreliable|unrelated|unrealistic], since he [leaves out|leaves off|lives out] important facts. This [creates|does|makes to] tension, because the reader has to [read between|look over|write under] the lines. || <Unreliable> = upålitelig, <leave out> = utelate, <read between the lines> = lese mellom linjene.
 G Complete the analysis. | The story is [set|sat|placed on] in a small village. The wall [symbolises|sympathises|summarises] fear. When it falls, the main character [realises|reminds|recognises] that she has been wrong. || <Be set in> = foregå i, <symbolise> = symbolisere, <realise> = innse.`);
 lesing({ id: "e10-skjonn", kap: "Lese", navn: "Interpreting stories", ikon: "Lit", om: "Tema, symbol, forteller og det som står mellom linjene.",
@@ -789,25 +789,25 @@ will tell me who Ada is.
 ? What does it tell us that "forgive Ada" stands between thread and stamps? | Big things are hidden in the middle of everyday life. | Ada sold thread and stamps in a shop near the tram. | Grandmother was forgetful. | Forgiving is as easy as shopping. || =The contrast makes the line stand out.
 ? What might "I've put a stamp on this" mean? | The poem itself is a letter to Ada. | The speaker collects stamps. | The drawer is for sale. | The speaker is moving. || =The speaker is trying to finish the grandmother's list, including the difficult point.
 ? The poem has no rhymes. What does it have instead? | concrete things, pauses and a surprising detail | a chorus that is repeated after each verse | exact numbers only | nothing || =Free verse builds on images, line breaks and rhythm.`);
-const VIR = PAR(parbank(`alliteration = several words begin with the same sound: 'wild and windy' || Bokstavrim.
-rhyme = words end with the same sound: 'light' and 'night' || Rim.
+const VIR = PAR(parbank(`alliteration = several words begin with the same sound: “wild and windy” || Bokstavrim.
+rhyme = words end with the same sound: “light” and “night” || Rim.
 repetition = saying the same word several times in a row to give it weight || Gjentakelse.
 metaphor = something is described as if it were something else || Metafor.
 rhetorical question = a question that doesn't need an answer || Retorisk spørsmål.
 contrast = opposites are placed next to each other || Kontrast.
-rule of three = three words or phrases in a row: 'faster, higher, stronger' || Tretrinnsregelen.
+rule of three = three words or phrases in a row: “faster, higher, stronger” || Tretrinnsregelen.
 stanza = a group of lines in a poem || Strofe.
 refrain = the part of a song or a poem that returns after every verse || Omkved eller refreng.
 close-up = the camera shows a face or an object from very near || Nærbilde.
 flashback = a scene from an earlier time || Tilbakeblikk.
 voice-over = we hear a voice, but can't see the person speaking || Fortellerstemme.
-onomatopoeia = a word that sounds like what it means: 'buzz' || Lydord.
+onomatopoeia = a word that sounds like what it means: “buzz” || Lydord.
 free verse = poetry without fixed rhyme or rhythm || Frie vers.
 low angle = the camera looks up at a person, who seems powerful || Froskeperspektiv.`), { par: ["", "<Match each device with its meaning.>"], a: ["", "<What is this called?>"], b: ["", "<What does this term mean?>"] }, "Handler det om lyd, bilde, oppbygning eller kamera?");
 const VIRS = GR(gruppebank(`Alliteration | Peter picked purple plums. ; the wild, wet wind ; bigger, better, bolder ; a dark and dreary day || Flere ord begynner med samme lyd.
 Simile | light as a feather ; eyes like stars ; as stubborn as a goat ; sleep like a log || <Like> eller <as>.
 Rhetorical question | Who doesn't want to be free? ; Is this really who we are? ; How long must we wait? ; What could possibly go wrong? || Taleren venter ikke på svar.
-Metaphor | Hope is a small candle. ; The city is a jungle. ; Her words were a warm blanket. ; My memory is a sieve. || Noe **er** noe annet.`), { sorter: ["", "<Which device is it? Sort.>"], hvilke: ["", "<Which are examples of '#'?>"] }, "Les høyt. Hører du like lyder, eller ser du et bilde?");
+Metaphor | Hope is a small candle. ; The city is a jungle. ; Her words were a warm blanket. ; My memory is a sieve. || Noe **er** noe annet.`), { sorter: ["", "<Which device is it? Sort.>"], hvilke: ["", "<Which are examples of “#”?>"] }, "Les høyt. Hører du like lyder, eller ser du et bilde?");
 lesing({ id: "e10-dikt", kap: "Lese", navn: "Poems, songs, film and speeches", ikon: "Art", om: "Dikt fra 1794 til i dag, en filmscene, en sangtekst og en tale.",
   forklar: () => [
     { t: "Les et dikt minst **tre ganger**: først for lyden, så for meningen, og til slutt for det som skurrer eller overrasker." },
@@ -964,7 +964,7 @@ rhetorical question = a question asked for effect || Retorisk spørsmål.
 source = where the information comes from || Kilde.`), { par: ["", "<Match each term with its meaning.>"], a: ["", "<What is this called?>"], b: ["", "<What does this term mean?>"] }, "Tenk på en debatt eller en reklame du har sett.");
 const ARGG = GR(gruppebank(`Appeals to facts | According to a study from 2023, … ; The numbers have doubled since 2010. ; Tests show that the bridge is unsafe. ; Two out of three pupils agree. || Kalles ofte <logos>.
 Appeals to feelings | Imagine your own child in that water. ; Every night, he cries himself to sleep. ; Are you going to just stand there? ; Think of the animals! || Kalles ofte <pathos>.
-Appeals to trust | As a doctor with 20 years' experience, … ; I grew up here, and I know this river. ; I have taught children all my life. ; As a former police officer, I can tell you … || Kalles ofte <ethos>.`), { sorter: ["", "<How does the writer try to convince you? Sort.>"], hvilke: ["", "<Which sentences are examples of '#'?>"] }, "Tall, følelser eller tillit til den som snakker?");
+Appeals to trust | As a doctor with 20 years' experience, … ; I grew up here, and I know this river. ; I have taught children all my life. ; As a former police officer, I can tell you … || Kalles ofte <ethos>.`), { sorter: ["", "<How does the writer try to convince you? Sort.>"], hvilke: ["", "<Which sentences are examples of “#”?>"] }, "Tall, følelser eller tillit til den som snakker?");
 lesing({ id: "e10-artikler", kap: "Lese", navn: "Arguments and hidden agendas", ikon: "Arg", om: "Vurder argumenter, tall og hensikten bak en tekst.",
   forklar: () => [
     { t: "En avsender kan overbevise deg på tre måter. Gode tekster bruker alle, men passer på at **fakta** bærer.", f: bokser([["Logos", "Fakta og logikk: <The numbers have doubled.>", "bla"], ["Pathos", "Følelser: <Imagine your own child …>", "rod"], ["Ethos", "Tillit: <As a doctor, I …>", "gronn"]]) },
@@ -1004,9 +1004,9 @@ const PARA10 = ombank(`"Bees are responsible for about a third of the food we ea
 "Most of the plastic in the sea is too small to see." (Ito, 2021) | Ito (2021) explains that the majority of sea plastic is invisible to the naked eye. | Most plastic in the sea is too small to be seen. | Ito (2021) says that there is only a little plastic in the sea. || =<Most> → <the majority>, <too small to see> → <invisible to the naked eye>.
 "She never called herself an artist." (Moss, 2017) | Moss (2017) notes that she didn't describe herself as an artist. | She never called herself artist. | Moss (2017) says that nobody else ever thought of her as an artist. || =Be careful with who does what. The last one has changed the subject.
 "Winters are getting shorter in the north." (Lund, 2023) | Lund (2023) observes that the cold season in northern areas doesn't last as long as before. | The winters are getting shorter and shorter in the north. | Lund (2023) says that winters are shorter in the north than in the south. || =The last version compares north and south, and that isn't what the source says.`);
-const PARV10 = (r, n) => { const x = r.av(vindu(PARA10, n, 6)); return V(`<Which is the best and most honest way of using this source without quoting it?>\n\n<${x.fra.replace(/"/g, "'")}>`, x.svar, x.feil, [{ t: `<${x.svar}>` }, { t: fork(x.regel) }], { ...EN, hint: "Tre krav: kilden er nevnt, ordene er dine egne, og meningen er den samme." }); };
+const PARV10 = (r, n) => { const x = r.av(vindu(PARA10, n, 6)); return V(`<Which is the best and most honest way of using this source without quoting it?>\n\n<${x.fra.replace(/"([^"]*)"/g, "“$1”")}>`, x.svar, x.feil, [{ t: `<${x.svar}>` }, { t: fork(x.regel) }], { ...EN, hint: "Tre krav: kilden er nevnt, ordene er dine egne, og meningen er den samme." }); };
 const KILT = GR(gruppebank(`Primary source | a diary from 1915 ; an interview with a witness ; a photo from the event ; a letter from a soldier ; a law text ; a recorded speech || Laget av noen som var der, eller selve materialet.
-Secondary source | a history textbook ; a biography ; a documentary made later ; an encyclopaedia article ; a review of a book ; a news article that sums up a report || Laget av noen som bruker andre kilder.`), { sorter: ["", "<Primary or secondary source? Sort.>"], hvilke: ["", "<Which are examples of a '#'?>"] }, "Var den som laget det, selv til stede?");
+Secondary source | a history textbook ; a biography ; a documentary made later ; an encyclopaedia article ; a review of a book ; a news article that sums up a report || Laget av noen som bruker andre kilder.`), { sorter: ["", "<Primary or secondary source? Sort.>"], hvilke: ["", "<Which are examples of a “#”?>"] }, "Var den som laget det, selv til stede?");
 ferd({ id: "e10-kilder", kap: "Skrive", navn: "Using sources in a text", ikon: "Ref", om: "Sitere, skrive med egne ord, oppgi kilder og vurdere dem.",
   forklar: () => [
     { t: "Du kan bruke en kilde på tre måter. **Alle** må ha kildehenvisning.", f: tab([["Måte", "Slik gjør du"], ["<quote>", "Nøyaktig de samme ordene i anførselstegn"], ["<paraphrase>", "Samme innhold med egne ord"], ["<summary>", "Bare hovedpoenget, mye kortere"]]) },
@@ -1069,7 +1069,7 @@ const BIND = GR(gruppebank(`Add a point | furthermore ; in addition ; moreover ;
 Show contrast | however ; on the other hand ; nevertheless ; although ; in contrast ; yet || Noe motsatt eller overraskende.
 Show a result | therefore ; as a result ; consequently ; thus ; for this reason ; so || Følger av det du nettopp sa.
 Give an example | for instance ; such as ; for example ; to illustrate this ; in particular ; a case in point is || Gjør det konkret.
-Conclude | to sum up ; in conclusion ; all in all ; on the whole ; to conclude ; in short || Runder av.`), { sorter: ["", "<What do the linking words do? Sort.>"], hvilke: ["", "<Which linking words can you use for this: '#'?>"] }, "Kommer det noe mer, noe motsatt, en følge eller en avslutning?");
+Conclude | to sum up ; in conclusion ; all in all ; on the whole ; to conclude ; in short || Runder av.`), { sorter: ["", "<What do the linking words do? Sort.>"], hvilke: ["", "<Which linking words can you use for this: “#”?>"] }, "Kommer det noe mer, noe motsatt, en følge eller en avslutning?");
 const TESE = ombank(`mobile phones at school | Schools should ban phones in class, because they disturb learning and make breaks lonelier. | This essay is about mobile phones at school, and I will write about both good and bad sides. | Do you have a mobile phone? || =A thesis statement takes a position **and** gives the main reasons.
 volunteering | Every pupil should do voluntary work, since it builds both skills and friendships. | Volunteering is when you work without pay. | In this essay I will first write about volunteering, and then I will write a conclusion. || =The first can be discussed and disagreed with. The second is a definition.
 zoos | Although zoos can protect rare species, most of them exist mainly to entertain us. | There are many zoos in the world, and some of them have lions, elephants and polar bears. | Zoos: good or bad? || =<Although> lets you show both sides and still take a stand.
@@ -1139,7 +1139,7 @@ const REV = spm(`? Which revision improves this most? "The man was angry. He wen
 ? Which revision makes the text more formal? "Kids get super stressed by tests." | Tests can cause considerable stress among children. | Kids get really, really stressed by tests. | Tests are super stressing for kids. | Stress! That's what tests give kids. || =<Children, cause, considerable> – and <can> makes the claim more careful.
 ? Which revision makes the text more personal? "It is considered pleasant to swim." | I love the moment when the cold water closes over my head. | Swimming is considered very pleasant. | One finds swimming pleasant. | It is said that swimming is pleasant. || =An <I> and a concrete moment.
 ? Feedback: "Vary your sentence openings." Which version follows the advice? | At first, I was scared. Then the lights went on. Slowly, I opened my eyes. | I was scared. I saw the lights go on. I opened my eyes. | I was very scared, and I saw the lights, and then I slowly opened my eyes. || =Three different openings instead of <I … I … I …>.
-? Feedback: "Who is 'they'?" What should you do? | replace the pronoun with a clear noun | write 'they' in capitals so it is easy to see | delete the sentence | add more pronouns || =A pronoun must point clearly to something that has been mentioned.
+? Feedback: "Who is ‘they’?" What should you do? | replace the pronoun with a clear noun | write “they” in capitals so it is easy to see | delete the sentence | add more pronouns || =A pronoun must point clearly to something that has been mentioned.
 ? What is the difference between revising and proofreading? | Revising is about content, proofreading is about language errors. | They are the same. | Proofreading comes first. | Revising is done by the teacher, and proofreading by the student. || =Revise first. There's no point in correcting a sentence that you may delete.
 ? What is a good way to find your own mistakes? | read the text aloud, slowly | read it quickly on your phone | count the words | look only at the title || =Your ear notices what your eye skips.
 F Which tools can help you, and still leave you in charge? | a dictionary with example sentences ; a spell checker whose suggestions you judge ; a friend who asks questions | a program that writes the whole text ; copying a text you like || =The words and choices must still be your own.
@@ -1164,7 +1164,7 @@ Write a short story that begins with this sentence: <The key fitted, although it
 Write a speech for your last day at school. | 130 | I speak directly to the audience ; I mix humour with something serious ; I have used repetition or the rule of three ; I have an ending that people will remember | Dear teachers, parents and fellow survivors, ten years ago we came in through that door with bags that were bigger than we were. We couldn't read. We couldn't tie our shoes. One of us, and I won't mention names, Henrik, believed that the head teacher lived in the cupboard. Since then we've learned a few things. We've learned that Pythagoras was right, that Mr Lunde can hear chewing gum through a wall, and that friendship is harder than maths. We've had good days, bad days and days with fish for lunch. Some of us have lost someone. Some of us have found someone. And here we are. In August, we'll go to different schools, and people will ask where we come from. I hope we say it proudly. We come from here. We come from the last row, the broken window and the good bench. Thank you for carrying our bags until we could carry them ourselves.`);
 const STR10 = PAR(parbank(`Vary your sentence length. = Mix short and long sentences. || Rytme.
 Show, don't tell. = Use actions and details instead of naming the feeling. || Vis, ikke fortell.
-Be specific. = Write 'an old blue Volvo' instead of 'a car'. || Vær konkret.
+Be specific. = Write “an old blue Volvo” instead of “a car”. || Vær konkret.
 Kill your darlings. = Delete good sentences that don't help the text. || Stryk det som ikke hører hjemme, selv om du er glad i det.
 Mind your audience. = Choose words that suit the reader. || Tenk på mottakeren.
 Get to the point. = Don't write a long introduction before the main idea. || Kom til saken.
@@ -1200,7 +1200,7 @@ R Put the events in the history of English in order. | Angles and Saxons come to
 G Complete the text. | English is used in Norwegian [business|busyness|busy], research and gaming. Some people [fear|afraid|scare] that Norwegian will lose [ground|floor|earth]. Others [point out|point at to|show out] that Norwegians have [borrowed|lent|loaned out] words for a thousand years without losing their language. || <Lose ground> = miste terreng, <borrow> = låne av noen.`);
 const VSG = GR(gruppebank(`English is the first language of most people | Ireland ; Australia ; New Zealand ; the USA ; the United Kingdom ; Canada || Majoriteten vokser opp med engelsk.
 English is official, but most people have another first language | India ; Nigeria ; Kenya ; Uganda ; Ghana ; the Philippines || Engelsk brukes i skole, styring og mellom folkegrupper.
-English is a foreign language | Norway ; Japan ; Brazil ; Italy ; Vietnam ; Poland ; Denmark || Man lærer det på skolen og bruker det internasjonalt.`), { sorter: ["", "<What role does English have in these countries? Sort.>"], hvilke: ["", "<Which countries belong to this group: '#'?>"] }, "Var landet en britisk eller amerikansk koloni? Hva snakker folk hjemme?");
+English is a foreign language | Norway ; Japan ; Brazil ; Italy ; Vietnam ; Poland ; Denmark || Man lærer det på skolen og bruker det internasjonalt.`), { sorter: ["", "<What role does English have in these countries? Sort.>"], hvilke: ["", "<Which countries belong to this group: “#”?>"] }, "Var landet en britisk eller amerikansk koloni? Hva snakker folk hjemme?");
 const VSO = PAR(parbank(`dugnad = voluntary work done together by a community || Finnes ikke som ett ord på engelsk.
 døgn = a period of 24 hours, day and night || Engelsk må bruke flere ord.
 pålegg = whatever you put on a slice of bread || Et kjent eksempel på et ord uten makker.

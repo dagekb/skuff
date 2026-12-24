@@ -71,7 +71,7 @@ DEL10.push(() => [
       I juni ble Jesper trukket ut. Temaet hans var *å velge mellom to tilbud*. Han brukte prisene fra våren: Runde to tok $100+150t$ kroner for $t$ timer, og verkstedet i Vika tok $400+90t$.`,
       { f: graf({ x: [0, 10], y: [0, 1600], b: 420, h: 270, steg: 1, vis: 2, stegY: 200, xnavn: "timer", ynavn: "kr", f: [{ f: x => 100 + 150 * x, navn: "Runde to", navnX: 7.2, ved: 1 }, { f: x => 400 + 90 * x, navn: "Vika", navnX: 8.6, ved: -1 }], punkt: [{ x: 5, y: 850, farge: "rod" }] }), t: "Grafene krysser i (5, 850)." },
       D`Han hadde forberedt grafen og likningen. Så kom det et spørsmål han ikke hadde tenkt på. Her er to måter å svare på:`,
-      { f: `<div style="max-width:35em;margin:auto">${boble("Sensor", "«Hva skjer hvis verkstedet i Vika setter opp timeprisen til 110 kroner?»", "graa")}${boble("Svar 1", "«Da blir det dyrere hos dem.»", "oransje", true)}${boble("Svar 2", D`«Timeprisen er stigningstallet, så linja deres blir brattere. Den begynner fortsatt i 400. Da må krysningspunktet flytte seg mot høyre. Jeg kan regne det ut: $100+150t=400+110t$ gir $40t=300$, altså 7,5 timer. Vi er billigst for flere jobber enn før.»`, "gronn", true)}${boble("Sensor", "«Kan det skje at de aldri er billigst?»", "graa")}${boble("Svar 2, videre", "«Ja, hvis timeprisen deres er 150 eller mer. Da er linjene parallelle, eller så går avstanden bare oppover. De har jo høyest fast pris også.»", "gronn", true)}</div>`, t: "Det første svaret er riktig. Det andre viser hva eleven kan." },
+      { f: `<div style="max-width:35em;margin:auto">${boble("Sensor", "«Hva skjer hvis verkstedet i Vika setter opp timeprisen til 110 kroner?»", "graa")}${boble("Svar 1", "«Da blir det dyrere hos dem.»", "oransje", true)}${boble("Svar 2", D`«Timeprisen er stigningstallet, så linja deres blir brattere. Den begynner fortsatt i 400. Da må krysningspunktet flytte seg mot høyre. Jeg kan regne det ut: $100+150t=400+110t$ gir $40t=300$, altså 7,5 timer. Vi er billigst for flere jobber enn før.»`, "gronn", true)}${boble("Sensor", "«Kan det skje at de aldri er billigst?»", "graa")}${boble("Svar 2, videre", "«Ja, hvis timeprisen deres er 150 eller mer. Da er linjene parallelle, eller så blir avstanden bare større. De har jo høyest fast pris også.»", "gronn", true)}</div>`, t: "Det første svaret er riktig. Det andre viser hva eleven kan." },
       D`Hva gjør det andre svaret bedre? Eleven *kobler* spørsmålet til matematikken (stigningstallet), *forutser* hva som skjer, *kontrollerer* det med regning og *svarer* i den virkelige situasjonen. Det er de samme tingene du kan gjøre med nesten alle spørsmål som begynner med «hva hvis».`,
       { tab: [["Middels", "Bedre"], ["Sier hva du gjorde", "Sier også hvorfor du valgte det"], ["Én metode", "To metoder, og når hver av dem passer"], ["Viser grafen", "Forklarer hva et punkt på grafen betyr"], ["Svaret er riktig", "Svaret er riktig, og du vet når det ikke gjelder"]], t: "Hva som skiller et middels og et godt svar." },
       { eks: D`Du blir spurt: «Hva betyr tallet 400 i uttrykket $400+90t$?» Bygg svaret i tre steg.`, los: [
@@ -99,14 +99,14 @@ DEL10.push(() => [
         D`b) *Andregradslikning:* $x(20-x)=91$, altså $x^2-20x+91=0$. To tall med sum 20 og produkt 91 er 7 og 13.`,
         D`c) *Vekstfaktor:* $1,25\cdot v=1$ gir $v=0,8$. Den må ned 20 %.`] },
       D`### Bruk tiden riktig
-      Les først gjennom alt. Ta det du kan, og sett et merke ved resten. Ett spørsmål sist i en oppgave er ikke alltid vanskeligere enn det første, og du kan ofte svare på c) selv om du ikke fikk til b). Har du stått fast i fem minutter, går du videre. Mange ser løsningen når de kommer tilbake til den med friske øyne.
+      Les først gjennom alt. Ta det du kan, og sett et merke ved resten. Det siste spørsmålet i en oppgave er ikke alltid vanskeligere enn det første, og du kan ofte svare på c) selv om du ikke fikk til b). Har du stått fast i fem minutter, går du videre. Mange ser løsningen når de kommer tilbake til den med friske øyne.
 
       Skriv *noe* på alle oppgavene: en figur, en formel, et overslag. Du kan få uttelling for en riktig tanke uten at svaret er riktig, men ikke for et tomt ark.`,
       { regel: D`1. Les alt.
         2. Ta det sikre først.
         3. Gå tilbake til resten.
         4. Bruk den siste tiden til å kontrollere enheter, fortegn og at du har svart på alle spørsmålene.`, navn: "Når du arbeider med et helt oppgavesett" },
-      D`Ingen klarer alt. En prøve er laget for å vise forskjeller, og derfor er det med noen oppgaver som få får til. Det betyr ikke at du har gjort noe galt.`
+      D`Ingen klarer alt. En prøve er laget for å vise forskjeller, og derfor har den noen oppgaver som få får til. Det betyr ikke at du har gjort noe galt.`
     ], oppg: [
       O(1, D`Finn bare typen: a) Et beløp dobles på 18 år. b) 48 liter fordeles på $x$ flasker. c) En ball følger $h(x)=-x^2+4x$. d) Tre is og to brus koster 155 kr.`, D`a) eksponentiell b) brøk (omvendt proporsjonal) c) andregrad d) likning med to ukjente. Du trenger én opplysning til.`),
       O(2, D`Summen av tre hele tall på rad er 96. Finn dem.`, D`$3n+3=96$ gir 31, 32 og 33.`),

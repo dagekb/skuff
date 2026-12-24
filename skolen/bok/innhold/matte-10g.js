@@ -34,7 +34,7 @@ BOKER["matte-10"].mer = [...(BOKER["matte-10"].mer || []), () => [
 
       ### Hvor mye kan det være feil?
       Lag to overslag til, ett lavt og ett høyt. Med 1800 husholdninger og 0,5 sykkel blir det 900. Med 2100 husholdninger og 2,5 sykler blir det 5250. Vi kan ganske trygt si *mellom 900 og 5000, og mest trolig rundt 3000*. Et svar med en slik ramme rundt seg er mer til å stole på enn et nøyaktig tall uten.`,
-      { f: linje(0, 6000, { steg: 1000, merk: [[900, "lavt", "oransje"], [3000, "beste overslag", "rod"], [5250, "høyt", "oransje"]] }), t: "Et overslag er ofte et område, ikke ett tall." },
+      { f: linje(0, 6000, { steg: 1000, alt: "Tallinje med et lavt overslag på 900, det beste på 3000 og et høyt på 5250", merk: [[900, "oransje", "lavt"], [3000, "rod", "beste overslag"], [5250, "oransje", "høyt"]] }), t: "Et overslag er ofte et område, ikke ett tall." },
       D`### Når du skal kontrollere
       Regn med ett eller to sifre før du slår inn tallene. $38,6\cdot 214$ er omtrent $40\cdot 200=8000$. Viser kalkulatoren 826,04, har du satt et komma feil. Runder du det ene tallet *opp* og det andre *ned* når du ganger, blir feilen som regel liten. Når du deler, bør du runde begge samme vei: $\frac{5870}{31}\approx \frac{6000}{30}=200$.
 
@@ -47,7 +47,7 @@ BOKER["matte-10"].mer = [...(BOKER["matte-10"].mer || []), () => [
         5. Rund av svaret, og si hvor sikkert det er.`, navn: "Når lønner det seg å gjette? Når gjettingen er ærlig." }
     ], oppg: [
       O(1, D`Gjør et overslag i hodet: a) $19,8\cdot 5,1$ b) $\frac{4120}{79}$ c) $0,48\cdot 612$ d) 21 % av 7950`, D`a) ca. 100 b) ca. 50 c) ca. 300 d) ca. 1600`),
-      O(2, D`Kalkulatoren viser 14 763 for $48,7\cdot 303,1$ og 1,94 for $\frac{970,2}{50,1}$. Hvilket av svarene er feil?`, D`$50\cdot 300=15\,000$, så det første er rimelig. $1000:50=20$, så det andre har feil komma: 19,4.`),
+      O(2, D`Kalkulatoren viser 14 761 for $48,7\cdot 303,1$ og 1,94 for $\frac{970,2}{50,1}$. Hvilket av svarene er feil?`, D`$50\cdot 300=15\,000$, så det første er rimelig. $1000:50=20$, så det andre har feil komma: 19,4.`),
       O(2, D`Omtrent hvor mange liter vann bruker en person til dusjing på et år? Skriv ned antakelsene dine.`, D`For eksempel 8 L per minutt, 7 minutter og 300 dusjer: rundt 17 000 L.`),
       O(3, D`Hvor mange sider leser en klasse med 25 elever på skolen i løpet av et år? Lag et lavt, et middels og et høyt overslag.`, D`For eksempel 5, 10 og 20 sider per dag i 190 dager: ca. 24 000, 48 000 og 95 000 sider.`),
       O(3, D`Rommet der syklene sto, er 9 m x 12 m. En sykkel er 1,8 m lang og 0,6 m bred. Hvor mange får plass hvis du må kunne gå mellom dem? Hvorfor er ikke $108:1,08=100$ svaret?`, D`Omtrent 40 til 60. Regnestykket krever at syklene fyller gulvet helt uten ganger. Med en 1 m bred gang for hver rad går omtrent halvparten av plassen bort.`),

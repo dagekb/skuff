@@ -59,6 +59,9 @@ const grind = () => ark9(640, 300, r9(0, 0, 640, 300, "#1c2740", 8) + c9(534, 58
   + [[424, 262], [448, 270], [470, 256], [496, 264], [524, 252], [552, 258], [580, 246]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="8" ry="3.4" fill="#1d2a28" transform="rotate(-14 ${x} ${y})"/>`).join(""), "Natt. Et hus med lys i vinduet og åpen dør. Hagegrinda står på gløtt, og fotspor går bort fra den og ut av bildet.", 540);
 const lapper = () => { const L = (x, y, r, f, l) => `<g transform="translate(${x} ${y}) rotate(${r})">` + r9(-46, -18, 92, 36, f, 2, `stroke="#8a8371" stroke-width="1.4"`) + (l ? p9(l, "none", "#4a4a58", 2.4) : "") + `</g>`; const krus = "M-30 2Q-22 -9 -14 2T2 2T18 1T30 -2"; return ark9(640, 256, [[160, BLA9, "frifinnes"], [480, ROD9, "dømmes"]].map(([x, f, t], k) => Array.from({ length: 12 }, (_, i) => L(x - 54 + (i % 2) * 108 + ((i * 7 + k * 3) % 5) * 3 - 6, 40 + Math.floor(i / 2) * 27, ((i * 5 + k * 4) % 9) - 4, i % 3 ? "#fbf7ea" : "#f3ecd6", krus)).join("") + t9(x, 224, "12", { s: 30, v: 700, f }) + t9(x, 248, t, { s: 19, v: 600 })).join("") + L(320, 112, -5, "#fffdf6", "") + t9(320, 158, "Din", { s: 20, v: 700 }), "To hauger med tolv lapper hver, frifinnes og dømmes. Mellom dem ligger en tom lapp som er din.", 540); };
 
+const isfjell = () => ark9(640, 330, r9(0, 104, 640, 226, `color-mix(in srgb,${BLA9} 22%,var(--kort))`, 6) + p9("M236 104L286 34L322 58L352 18L408 104Z", "#eef3f7", "#7f95a8", 2.5) + p9("M190 104H452L500 190L436 300L330 322L214 286L146 186Z", `color-mix(in srgb,${BLA9} 46%,var(--kort))`, BLA9, 2.5) + p9("M0 104H640", "none", BLA9, 3)
+  + t9(20, 40, "Motivet", { s: 22, a: "start", v: 700 }) + t9(20, 68, "det du kan se", { s: 18, a: "start", v: 500 }) + t9(620, 40, "ei grind om natta", { s: 18, a: "end", v: 500 }) + t9(320, 172, "Temaet", { s: 22, v: 700 }) + t9(320, 202, "det du må tolke", { s: 18, v: 500 }) + t9(320, 246, "å miste noen", { s: 18, v: 500 }) + t9(320, 272, "før du har skjønt det", { s: 18, v: 500 }), "Et isfjell. Over vannet er motivet, det du kan se: ei grind om natta. Under vannet er temaet, det du må tolke: å miste noen før du har skjønt det.", 520);
+const runder = () => ark9(640, 236, [["1  Innhold", "Svarer teksten på oppgaven?", 628, GRO9], ["2  Oppbygning", "Bygger avsnittene på hverandre?", 556, BLA9], ["3  Setninger", "Er de klare, og ulike nok?", 484, OKR9], ["4  Rettskriving", "Stemmer hvert ord?", 412, ROD9]].map(([a, b, w, f], i) => r9(6, 4 + i * 58, w, 50, `color-mix(in srgb,${f} 16%,var(--kort))`, 6, `stroke="${f}" stroke-width="2.4"`) + t9(24, 36 + i * 58, a, { s: 20, a: "start", v: 700 }) + t9(200, 36 + i * 58, b, { s: 18, a: "start", v: 500 })).join(""), "Fire runder når du retter, fra stort til smått: innhold, oppbygning, setninger og rettskriving.", 520);
 BOKER["norsk-9"].mer = [...(BOKER["norsk-9"].mer || []), () => [{ navn: "Dommen", f: aapner9(11), laer: ["å tolke dikt fra ulike tider ved å gå fra motiv til tema", "å leke med sjangrer og bryte dem med vilje", "å skrive en lengre tekst fra bestilling til ferdig utgave", "å begrunne en avgjørelse"],
   inn: [`Den siste torsdagen lå det en liten haug på kateteret: 26 binders. Ingunn hadde tatt dem av selv før timen.
 
@@ -102,7 +105,7 @@ og nu er hun borte.` },
 
 ### To par briller
 
-Et gammelt dikt må leses to ganger på en annen måte også: Hva betydde det **da**, og hva sier det **nå**? I 1871 kunne en som reiste, bli borte for godt. Det gikk ingen telefon. I dag kan du følge gjesten på et kart mens hen går hjem. Likevel er det mange som vet hvordan det er å stå igjen ved grinda og komme på hva man skulle ha sagt.
+Et gammelt dikt må leses to ganger på en annen måte også: Hva betydde det **da**, og hva sier det **nå**? I 1871 kunne en som reiste, bli borte for godt. Telefonen var ikke oppfunnet. I dag kan du følge gjesten på et kart mens hen går hjem. Likevel er det mange som vet hvordan det er å stå igjen ved grinda og komme på hva man skulle ha sagt.
 
 Slik er det også med dette. **Arne Garborg** ga ut *Haugtussa* i 1895. Veslemøy venter på Jon, som har lovet å komme på søndag. Diktet heter «Vond Dag», og dette er den første strofen. *Trufast* er «trofast», *attunder* er «inn under», og *eismal* er «alene»:`,
       { les: "Fra «Vond Dag»", av: "Arne Garborg, Haugtussa, 1895", dikt: true, tekst: nn(`Ho reknar Dag og Stund og seine Kveld
@@ -153,7 +156,7 @@ En **haiku** kommer fra Japan. Den har tre linjer med 5, 7 og 5 stavelser, og de
 
 > Linja er nede.
 > En måke skriver i snø
-> og får ingen svar.
+> og får ikke svar.
 
 En **limerick** er et tullevers på fem linjer. Rimmønsteret er **aabba**: Linje 1, 2 og 5 rimer, og de to korte i midten rimer på hverandre. Noah leverte denne fem minutter før fristen:
 
@@ -178,7 +181,7 @@ Prøv også omvendt vei. Ta et alvorlig emne, og velg den minst alvorlige formen
       { feil: "Det var en gang en værmelding som var en haiku om en detektiv, og så var alt en drøm.", rett: "Etterlyst: Én sommerferie. Sist sett i juni. Kan ha skiftet farge.\n\nÉn form (etterlysning) og ett innhold (sommerferien) er nok." },
       { regel: "- Velg en form leseren kjenner igjen etter én setning.\n- Hold på alle reglene i formen, unntatt én.\n- Bruk ordene som hører til: *garanti, ventes, etterlyst*.\n- Stopp før det blir forklart.", navn: "Å bryte en avtale" }
     ], oppg: [
-      { grad: 1, sp: "Tell stavelsene i haikuen til Ravdna. Stemmer det?", svar: "Lin-ja er ne-de (5). En må-ke skri-ver i snø (7). og får ing-en svar (5). Ja, det stemmer." },
+      { grad: 1, sp: "Tell stavelsene i haikuen til Ravdna. Stemmer det?", svar: "Lin-ja er ne-de (5). En må-ke skri-ver i snø (7). og får ik-ke svar (5). Ja, det stemmer." },
       { grad: 2, sp: "Hvilken form har disse lånt?\na) «Prepp: 5 minutter. Tilsett én dårlig nyhet. Rør til alle har fått litt.»\nb) «Terningkast 2. Lang ventetid, svak slutt og for mange foreldre.» (om et foreldremøte)\nc) «Tid: 08.30. Til stede: tre. Fravær: lysten.»", svar: "a) Matoppskrift b) Anmeldelse c) Møtereferat" },
       { grad: 3, sp: "Skriv en haiku og en limerick om det samme emnet. Hva slags stemning får du i hver av dem, og hvorfor?", svar: "Kontroller 5–7–5 og aabba. Haikuen blir gjerne stille og åpen, fordi den er kort og bare viser. Limericken blir lett og litt frekk, fordi rytmen hopper og rimet på slutten lager en poengtert avslutning." },
       { grad: 4, sp: "Lag en sjangerblanding på 100–150 ord om noe alvorlig. Skriv etterpå tre setninger om hvilken regel i formen du brøt, og hva bruddet gjør med leseren.", svar: "Et godt svar er lett å kjenne igjen som sin form fra første linje. Det alvorlige kommer inn gjennom ett tydelig brudd. Kommentaren forklarer virkningen, for eksempel at det nøytrale språket får følelsen til å virke større fordi ingen nevner den." },
@@ -329,6 +332,10 @@ De fleste i 9B hadde notert alle tidene. Fem over ti og ti minutter i januar, el
 
 Det betyr ikke at du skal mistenke alle. Det betyr at du bør lese en gang til før du er sikker, og at det ikke er noen skam å skrive «side 7» bak det du mente.
 
+### Åpen kveld
+
+Om kvelden sto det en plakat med et altfor stort komma utenfor kantina. Klassen leste de siste sidene høyt, og alle som kom, fikk en tom lapp. Linh lot være å telle dem. «De får ta lappen med hjem», sa hun. «Det er slik med de vanskelige sakene.»
+
 ### Post fra Växjö og Odense
 
 Vennskapsklassene hadde også fått de siste sidene. Mandagen etter kom det svar.`,
@@ -372,5 +379,5 @@ Oppgavene under henter noe fra hele boka. Kapitlet står foran. Får du ikke til
       { grad: 5, sp: "Siste oppgave: Skriv en tekst i en sjanger du ikke har prøvd i år. Den skal være til en bestemt person, og du skal gi den til hen. Legg ved en lapp der du skriver hva du strøk.", svar: "Her er det bare to krav: at teksten holder det sjangeren lover (eller bryter det med vilje), og at mottakeren faktisk får den. Lappen viser at du har tatt valg. Det er det en forfatter gjør." }
     ] }
   ],
-  sam: ["Motivet kan du ta bilde av. Temaet må du sette ord på.", "Gamle dikt leses to ganger: hva betydde det da, og hva sier det nå?", "En sjanger er en avtale. Hold på alle reglene unntatt én når du vil bryte den.", "Rett i rekkefølge: innhold, oppbygning, setninger, rettskriving.", "En dom begynner med avgjørelsen og tar med det som taler imot.", "Det beste spørsmålet er fortsatt: Hvor står det?"] }]];
+  sam: ["Motivet kan du ta bilde av. Temaet må du sette ord på.", "Gamle dikt leses to ganger: hva betydde det da, og hva sier det nå?", "En sjanger er en avtale. Hold på alle reglene unntatt én når du vil bryte den.", "Rett i rekkefølge: innhold, oppbygning, setninger, rettskriving.", "En dom begynner med avgjørelsen og tar med det som taler imot.", "Det beste spørsmålet er fortsatt: Hvor står det?"], samf: `<div style="display:grid;gap:1em;width:100%">${isfjell()}${runder()}</div>` }]];
 }

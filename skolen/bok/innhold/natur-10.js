@@ -107,8 +107,76 @@ const trapp = () => { const l = [["én studie", "et spennende spørsmål", "#fbe
 const artsruter = () => { const rad = (y, t, f) => TX(0, y, t, { s: 18, a: "start" }) + seri(78, i => R(2 + (i % 26) * 24.4, y + 12 + Math.floor(i / 26) * 24, 21, 20, f(i), 3, 1.4)); return fig(640, 236, rad(16, "Frøet har en form som passer til en lang reise", i => i < 19 ? "#e9a93a" : i < 32 ? "#f6dfae" : "#f4f1ea") + rad(140, "Frø av arten er funnet i møkk eller gulp fra vannfugler", i => i < 62 ? "#6fae4f" : "#f4f1ea"), "To rutenett med 78 ruter hver, én for hver planteart. I det øverste er 19 ruter mørkt farget og 13 lyst farget. I det nederste er 62 ruter farget", 620); };
 const planteark = (x, y, s, f = "#6fae4f") => G(x, y, s, seri(7, i => { const v = -72 + i * 24; return G(0, 0, 1, E(0, -20, 6.5, 13, f, 1.4, "#3a6b2b"), v); }) + C(0, 0, 5, "#fff", 1.4, "#3a6b2b"));
 const overlapp = (rader, fra, til, steg, xn, alt) => { const X = v => 50 + (v - fra) / (til - fra) * 520, H = rader.length * 74; let u = ""; rader.forEach(([n, d, f], i) => { const m = d.reduce((a, b) => a + b, 0) / d.length, s = (Math.max(...d) - Math.min(...d)) / 2, y = 34 + i * 74; u += R(X(m - s), y - 20, X(m + s) - X(m - s), 40, f, 5, 0, S, 'opacity=".45"') + strek(`M${rd(X(m))} ${y - 24}v48`, f, 4) + d.map((v, j) => C(X(v), y + (d.indexOf(v) !== j ? 12 : 0), 6, "#fff", 2.2)).join("") + TX(14, y + 7, n, { s: 21 }); }); u += strek(`M50 ${H}H570`, S, 2.2); for (let v = fra; v <= til; v += steg) u += strek(`M${rd(X(v))} ${H}v7`, S, 1.8) + TX(X(v), H + 26, tall(v), { s: 16, v: 500 }); return fig(600, H + 50, u + TX(570, H + 46, xn, { s: 16, a: "end" }), alt, 560); };
-const rovdyr = () => { let h = 40, g = 9; const a = [[0, 40]], b = [[0, 9]]; for (let i = 1; i <= 4000; i++) { const dt = .01, dh = .6 * h - .04 * h * g, dg = .012 * h * g - .6 * g; h += dh * dt; g += dg * dt; h += 0; if (i % 50 === 0) { a.push([i * dt, h]); b.push([i * dt, g]); } } return diagram({ x: [0, 40, 10], y: [0, 100, 20], xn: "år", yn: "antall dyr", b: 500, h: 280, L: 46, serier: [{ p: a, f: BLA, punkt: false, navn: "harer", sted: [3.6, 90] }, { p: b, f: ORANSJE, punkt: false, navn: "gauper", sted: [16.4, 29] }], alt: "To bølgende kurver. Toppene for harene kommer først, og toppene for gaupene kommer litt etter" }); };
-const ORD = [["hypotese", "et mulig svar med en begrunnelse, som kan vise seg å være galt"]];
+const rovdyr = () => { let h = 40, g = 9; const a = [[0, 40]], b = [[0, 9]]; for (let i = 1; i <= 4000; i++) { const dt = .01, dh = .6 * h - .04 * h * g, dg = .012 * h * g - .6 * g; h += dh * dt; g += dg * dt; h += 0; if (i % 50 === 0) { a.push([i * dt, h]); b.push([i * dt, g]); } } return diagram({ x: [0, 40, 10], y: [0, 100, 20], xn: "år", yn: "antall dyr", b: 500, h: 280, L: 46, serier: [{ p: a, f: BLA, punkt: false, navn: "harer", sted: [3.6, 90] }, { p: b, f: ORANSJE, punkt: false, navn: "gauper", sted: [14.2, 30] }], alt: "To bølgende kurver. Toppene for harene kommer først, og toppene for gaupene kommer litt etter" }); };
+const ORD = {
+  "absorpsjon": "At et stoff tar opp stråling, for eksempel lys eller varme.",
+  "aktiveringsenergi": "Energien som må til for å få en reaksjon i gang.",
+  "albedo": "Hvor stor del av sollyset en flate kaster tilbake.",
+  "allmenning": "Noe alle kan bruke, men ingen eier alene, som havet eller lufta.",
+  "aminosyre": "Byggestein i proteiner. Det finnes tjue slag i kroppen.",
+  "analog": "Et signal som kan ha alle verdier, ikke bare bestemte trinn.",
+  "antibiotika": "Medisin som dreper bakterier eller stopper veksten deres. Virker ikke på virus.",
+  "antigen": "Den delen av en inntrenger som immunforsvaret kjenner igjen.",
+  "antistoff": "Protein som passer til ett bestemt antigen og fester seg til det.",
+  "atomnummer": "Antall protoner i kjernen. Bestemmer hvilket grunnstoff det er.",
+  "betennelse": "Kroppens raske svar på en skade: rødt, varmt, hovent og vondt.",
+  "biologisk mangfold": "Variasjonen i gener, arter og økosystemer.",
+  "blindprøve": "En prøve uten det du leter etter. Den viser hva du ville målt uansett.",
+  "bæreevne": "Hvor mange individer et område kan gi mat og plass til over tid.",
+  "CRISPR": "Metode for å klippe i arvestoffet på et bestemt sted.",
+  "drivhuseffekt": "At gasser i lufta tar opp varmestråling fra jorda og sender noe av den tilbake.",
+  "effekt": "Energi i sekundet. Måles i watt.",
+  "eksoterm": "En reaksjon som gir fra seg varme.",
+  "eksponentiell vekst": "Vekst der noe øker med en fast prosent i hvert tidsrom.",
+  "elektromagnetiske bølger": "Bølger som går med lysfarten: radio, varmestråling, lys, røntgen og flere.",
+  "endosymbiose": "At én celle lever inne i en annen. Slik ble mitokondriene til.",
+  "endoterm": "En reaksjon som tar opp varme fra omgivelsene.",
+  "energikvalitet": "Hvor stor del av energien som kan gjøre et arbeid.",
+  "enzym": "Protein som får en bestemt reaksjon i cellen til å gå fortere.",
+  "eukaryot": "Celle med kjerne, som i dyr, planter og sopp.",
+  "eutrofiering": "At vann får for mye næring, så algene vokser og oksygenet på bunnen blir brukt opp.",
+  "flaskehals": "Når en bestand har vært svært liten og derfor har mistet genetisk variasjon.",
+  "flokkimmunitet": "At så mange er immune at smitten dør ut og også beskytter dem som ikke er det.",
+  "fossil": "Spor eller rester av liv fra svært lang tid tilbake.",
+  "fotosyntese": "At planter, alger og noen bakterier lager sukker av karbondioksid og vann med energi fra lys.",
+  "fusjon": "At lette atomkjerner smelter sammen. Slik får stjernene energi.",
+  "gen": "En del av arvestoffet med oppskriften på noe cellen kan lage.",
+  "gyldighetsområde": "Det en modell er prøvd på, og der vi kan stole på den.",
+  "halveringstid": "Tiden det tar før halvparten av et stoff er igjen.",
+  "hukommelsescelle": "Hvit blodcelle som husker en inntrenger i mange år.",
+  "hypotese": "Et mulig svar med en begrunnelse, som kan vise seg å være galt.",
+  "immunforsvar": "Alt i kroppen som stopper, finner og husker inntrengere.",
+  "isotoper": "Atomer av samme grunnstoff med ulikt antall nøytroner.",
+  "karbonkretsløp": "Karbonets vei mellom luft, liv, hav, jord og stein.",
+  "kodon": "Tre baser etter hverandre i arvestoffet. De står for én aminosyre.",
+  "kontrollbit": "Ekstra bit som gjør at mottakeren kan merke en feil.",
+  "korrelasjon": "At to ting endrer seg i takt. Det betyr ikke at den ene er årsaken til den andre.",
+  "kryptering": "Å gjøre en melding uleselig for alle som ikke har nøkkelen.",
+  "lysår": "Avstanden lyset går på ett år, omtrent 9,5 billioner kilometer.",
+  "maskinlæring": "At et program stiller inn seg selv etter mange eksempler.",
+  "massetall": "Antall protoner og nøytroner i kjernen til sammen.",
+  "metan": "Drivhusgass med ett karbonatom og fire hydrogenatomer. Virker sterkt, men forsvinner raskere enn karbondioksid.",
+  "mitokondrie": "Del av cellen der mesteparten av celleåndingen skjer.",
+  "mutasjon": "En endring i arvestoffet.",
+  "naturlig utvalg": "At de som passer best til omgivelsene, får flest avkom som vokser opp.",
+  "nitrogenfiksering": "Å gjøre nitrogen fra lufta om til stoffer plantene kan bruke.",
+  "nøytrino": "Svært liten partikkel som nesten aldri støter bort i noe.",
+  "plasmid": "Liten ring av arvestoff i en bakterie.",
+  "platetektonikk": "Teorien om at jordskorpa er delt i plater som beveger seg.",
+  "prokaryot": "Celle uten kjerne, som en bakterie.",
+  "reproduserbar": "At andre kan gjøre undersøkelsen på nytt og få det samme.",
+  "resistens": "At en bakterie tåler et middel som før tok livet av den.",
+  "risikovurdering": "Å tenke gjennom hva som kan gå galt, og hva du gjør for å unngå det.",
+  "sensor": "Del som gjør noe i naturen om til et elektrisk signal. Også den som vurderer deg på eksamen.",
+  "spekter": "Lyset delt opp etter bølgelengde.",
+  "stamcelle": "Celle som kan bli til flere andre slags celler.",
+  "tilbakekobling": "Når virkningen av noe påvirker årsaken, og gjør den sterkere eller svakere.",
+  "tuff": "Bergart av vulkansk aske som er blitt hard.",
+  "usikkerhet": "Hvor mye en måling kan bomme, ofte skrevet med ±.",
+  "vaksine": "Noe som lærer immunforsvaret å kjenne igjen en sykdom uten at du får den.",
+  "varmepumpe": "Maskin som flytter varme fra et kaldt sted til et varmere.",
+  "virkningsgrad": "Hvor stor del av energien som blir til det du ville ha."
+};
 const V = { S, BLA, ROD, GRONN, GUL, GRA, ORANSJE, IS, ISBLA, DYP, KULL, LILLA, BRUN, TUFF, LAVA, HAV, SAND, LYSGRONN, P, C, E, R, G, TX, strek, pil, fig, inn, seri, terning, flytkort, diagram, soylediagram, fellesaarsak, islandskart, oykart, askesky, bat, blande, OY67, OY19, AREAL, ARTER, LEVENDE, STRAND, aar, planteark, ISLAND };
 
 bok("natur-10", {
@@ -132,7 +200,7 @@ Det var ikke noe skip. Det var havbunnen.
 
 På Surtsey fantes det ingenting. Ikke et strå, ikke en bille, ikke jord å vokse i. Biologer visste godt hva som lever på gamle øyer. Men hvordan kommer livet *dit*? I hvilken rekkefølge? Det hadde nesten ingen kunnet se fra begynnelsen.
 
-Den nye øya ga dem sjansen. Den kunne også bli ødelagt med det samme. En eneste gjest med gress i støvlene, og man ville aldri mer få vite hva naturen hadde gjort på egen hånd. Derfor ble Surtsey fredet i 1965, mens det fortsatt rant lava. I 2008 kom øya på verdensarvlista til UNESCO.`,
+Den nye øya ga dem sjansen. Den kunne også bli ødelagt med det samme. En eneste gjest med gress i støvlene, og man ville aldri mer få vite hva naturen hadde gjort på egen hånd. Derfor ble Surtsey fredet i 1965, mens utbruddet fortsatt var i gang. I 2008 kom øya på verdensarvlista til UNESCO.`,
     { regel: "- Du kan ikke gå i land uten skriftlig tillatelse.\n- Du kan ikke ta med dyr, planter, frø eller jord dit.\n- Du kan ikke forstyrre noe eller ta med deg noe uten at det står i tillatelsen.\n- Alt avfall skal være med tilbake.", navn: "Reglene på Surtsey" },
     `Hver sommer får en liten gruppe forskere være der noen dager. Resten av året er det måker, seler og en værstasjon.
 
@@ -142,7 +210,7 @@ Vil *du* dit, må du søke. Det skal du gjøre i denne boka, med ett punkt i hve
   { navn: "Spørsmål naturen kan svare på", ferd: ["nf10-forsok"], antall: [1, 1, 2, 1, 1], inn: [
     `Sommeren 1969 fant botanikeren Ágúst Bjarnason en plante ingen hadde ventet. Mellom to lavasteiner sto det en tomatplante, omtrent 15 centimeter høy.
 
-Fugler hadde ikke brakt den dit, og ikke havet. Forklaringen lå i klumpen planten vokste i. En av menneskene på øya hadde ikke rukket fram til toalettet, og tomatfrø tåler turen gjennom en tarm. Planten ble fjernet. Folk flest fikk ikke høre historien før rundt 2014, 45 år senere.`,
+Fugler hadde ikke brakt den dit, og ikke havet. Forklaringen lå i klumpen planten vokste i. En av dem som var på øya, hadde ikke rukket fram til toalettet, og tomatfrø tåler turen gjennom en tarm. Planten ble fjernet. Folk flest fikk ikke høre historien før rundt 2014, 45 år senere.`,
     { f: tomat(), side: true, t: "Tomatplanten fra 1969. Tegningen er laget etter beskrivelsen." },
     `Episoden er mer enn morsom. Surtsey er på en måte et stort forsøk der naturen får holde på uten hjelp. Da må ingen dytte borti. Det gjelder alle forsøk: Du må vite hva som virker inn på resultatet, og du må holde deg selv utenfor.
 
@@ -210,7 +278,7 @@ Spredningen i målingene dine sier noe om hvor sikker du kan være. Den enkle m�
 
 Rundt 1986 begynte store måker å hekke på lavaen sør på Surtsey. Se hva som skjedde med plantene:`,
     { f: artsgraf(), t: "Hvor mange arter av karplanter som er funnet på Surtsey til sammen. Tallene er lest av figurer i Magnússon m.fl. (2014) og oppdatert med senere telling." },
-    `Fra 1978 til 1986 kom det ikke en eneste ny art. Så kom måkene, og kurven skjøt i været. Det er en **sammenheng**. Er det også en **årsak**?
+    `Fra 1978 til 1986 kom det ikke en eneste ny art. Så kom måkene, og kurven skjøt i været. Det er en **sammenheng**, eller en *korrelasjon* på forskerspråk. Er det også en **årsak**?
 
 Når to ting følger hverandre, finnes det fire muligheter: A gir B, B gir A, noe tredje gir begge, eller det er tilfeldig. Prøv dem her.
 
@@ -266,7 +334,7 @@ Eksponentiell modell går også nedover. **Halveringstid** er tiden det tar før
 
 Hva skjer når to ting påvirker hverandre? Flere harer gir mer mat til gaupene. Flere gauper gir færre harer. Færre harer gir sultne gauper, og da kan harene ta seg opp. Slik **tilbakekobling** får systemer til å svinge.`,
     { rad: [{ f: rovdyr(), t: "Rovdyr og byttedyr: Gaupene når toppen litt etter harene." }, { f: smitte(), t: "Smitte: I B møter folk færre andre enn i A." }] },
-    `Smittemodellen til høyre deler alle i tre grupper: de som kan bli smittet, de som er syke, og de som er friske igjen. I A er det nok smittsomme møter til at toppen blir høy. Blir det omtrent halvparten så mange møter, som i B, blir toppen lavere og kommer senere. Da får sykehusene tid.
+    `Smittemodellen deler alle i tre grupper: de som kan bli smittet, de som er syke, og de som er friske igjen. I A er det nok smittsomme møter til at toppen blir høy. Blir det omtrent halvparten så mange møter, som i B, blir toppen lavere og kommer senere. Da får sykehusene tid.
 
 Modellen viser hva som *følger* av et valg. Hvilket valg som er riktig, kan den ikke si. Den vet ingenting om hva det koster å være alene.
 
@@ -307,7 +375,7 @@ Er det et nederlag for dem som mente havet i 1970? Nei. De hadde seks arter å s
 
 Artikkelen fra 2025 ble sendt til tidsskriftet *Ecology Letters* 10. juni. Den ble godtatt 29. september. Hva skjedde i de 111 dagene?`,
     { f: fagfelle(), t: "**Fagfellevurdering:** Andre forskere på samme felt leser artikkelen før den blir publisert. Ofte får ikke forfatterne vite hvem de er." },
-    `Fagfeller spør om det du lærte i forrige del. Er utvalget godt? Finnes det en annen forklaring? Følger konklusjonen av tallene? Forfatterne må svare på alt, rette det som er feil, og sende inn på nytt. Den rettede utgaven av denne artikkelen kom 17. september.
+    `Fagfeller spør om det du lærte i forrige del. Er utvalget godt? Finnes det en annen forklaring? Følger konklusjonen av tallene? Forfatterne må svare på alt, rette det som er feil, og sende inn på nytt. Den rettede utgaven av denne artikkelen kom 17. september. Metoden må dessuten være beskrevet så nøye at andre kan gjøre det samme og få det samme. Da er resultatet **reproduserbart**.
 
 Vurderingen er ingen garanti. Fagfeller får ikke prøve forsøkene selv, og de overser ting. Den er et filter, og det viktigste filteret kommer *etterpå*, når andre forsøker å få det samme svaret.`,
     { f: trapp(), t: "Hvor mye du kan bygge på et resultat, avhenger av hvor på trappa det står." },

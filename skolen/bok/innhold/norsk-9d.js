@@ -27,6 +27,7 @@ const elver = () => ark9(640, 520, tre9(320, 6, 400, 56, "norrønt", "talt og sk
 
 const grenser = () => { const X = a => 40 + (a - 1860) * 3.4, rad = (y, t, a, l, f) => r9(40, y, X(a) - 40, 34, `color-mix(in srgb,${f} 26%,var(--kort))`, 4, `stroke="${f}" stroke-width="2"`) + t9(46, y - 8, t, { s: 19, a: "start" }) + t9(X(a) + 10, y + 24, l, { s: 20, a: "start", v: 700 }); return ark9(640, 250, rad(28, "stor bokstav i substantiv", 1895, "sist på 1800-tallet", LIL9) + rad(102, "b, d, g der vi har p, t, k", 1907, "1907", BLA9) + rad(176, "aa der vi har å", 1917, "1917", GRO9) + p9("M40 226H620", "none", GRA9, 2.5) + [1860, 1900, 1950, 2000].map(a => p9(`M${X(a)} 220V232`, "none", GRA9, 2.5) + t9(X(a), 248, a, { s: 17 })).join(""), "Tidslinje fra 1860 til i dag med tre striper. Stor bokstav i substantiv varer til sist på 1800-tallet, b, d, g for p, t, k til 1907 og aa for å til 1917.", 540); };
 
+const nokler = () => ark9(640, 176, [["Bog", "bok", "liten bokstav, k for g"], ["gik", "gikk", "dobbel konsonant"], ["efter", "etter", "tt for ft"], ["paa", "på", "å for aa"]].map(([a, b, h], i) => { const x = 8 + (i % 2) * 320, y = 6 + Math.floor(i / 2) * 88; return r9(x, y, 304, 76, `color-mix(in srgb,${OKR9} 14%,var(--kort))`, 7, `stroke="${OKR9}" stroke-width="2.2"`) + t9(x + 74, y + 33, a, { s: 24, v: 700, f: GRA9 }) + p9(`M${x + 132} ${y + 26}h36m-10 -9l11 9l-11 9`, "none", OKR9, 2.8) + t9(x + 230, y + 33, b, { s: 24, v: 700 }) + t9(x + 152, y + 62, h, { s: 18, v: 500 }); }).join(""), "Fire nøkler til en gammel tekst: Bog blir bok, gik blir gikk, efter blir etter og paa blir på.", 540);
 BOKER["norsk-9"].mer = [...(BOKER["norsk-9"].mer || []), () => [{ navn: "Brevet fra København", f: aapner9(4), laer: ["å lese en tekst fra før rettskrivingen ble norsk", "å forklare hvorfor vi har både bokmål og nynorsk", "å høre hva en dialekt forteller om sted og tid", "å tenke over holdninger til språk, også dine egne"],
   inn: [`Den fjerde torsdagen la Ylva fram brevet som kom for sent. Det var det lange brevet Edvard skrev samme kveld som telegrammet. Det brukte ti dager. Peder fikk lese det seksti år senere, og det er gjengitt i romanen fra side 58.`,
     { f: bevis9("C", "Edvards brev", brev9(BREV1, { sted: "Kjøbenhavn, 13. november 1911", hils: "Din bror\nEdvard", b: 600 })) },
@@ -40,8 +41,8 @@ Samir hadde stoppet på et annet sted. «Hvorfor skriver han *dig* og *paa*?» s
       `Edvard er fra Gråvær, og han skriver norsk. I 1911 så vanlig norsk slik ut. Skriftspråket het **riksmål**, og det var på vei bort fra dansk, men det var ikke kommet lenger. Fire år før hadde rettskrivingen fått den første store norske reformen, og den neste kom i 1917. Brevet ligger midt mellom.
 
 En gammel tekst ser vanskeligere ut enn den er. Som regel trenger du bare fire nøkler:`,
-      { tab: [["Det står", "Vi skriver", "Nøkkel"], ["paa, gaar, baat, naustene", "på, går, båt, naustene", "*aa* er *å*. Bokstaven å kom inn i rettskrivingen i 1917."], ["dig, mig, nu, hvad", "deg, meg, nå, hva", "Småordene var fortsatt danske."], ["kjender, en anden, længer", "kjenner, en annen, lenger", "*nd* er ofte *nn*, og *æ* er ofte *e*."], ["mit, set, netop", "mitt, sett, nettopp", "Mangler det en konsonant? Prøv å doble den."]], t: "Fire nøkler til en tekst fra omkring 1911." },
-      `Er teksten eldre enn 1907, trenger du to til. Da finner du *b, d* og *g* der vi har *p, t* og *k*: *Tab, Mad, Bog*. Går du tilbake til Ibsens tid, har substantivene som regel stor forbokstav også.
+      { tab: [["Det står", "Vi skriver", "Nøkkel"], ["paa, gaar, baat, faa", "på, går, båt, få", "*aa* er *å*. Bokstaven å kom inn i rettskrivingen i 1917."], ["dig, mig, nu, hvad", "deg, meg, nå, hva", "Småordene var fortsatt danske."], ["kjender, en anden, længer", "kjenner, en annen, lenger", "*nd* er ofte *nn*, og *æ* er ofte *e*."], ["mit, set, netop", "mitt, sett, nettopp", "Mangler det en konsonant? Prøv å doble den."]], t: "Fire nøkler til en tekst fra omkring 1911." },
+      `Er teksten eldre enn 1907, trenger du to til. Da finner du *b, d* og *g* der vi har *p, t* og *k*: *Tab, Mad, Bog*. I mange tekster fra 1800-tallet har substantivene stor forbokstav også, slik du så hos Kielland i kapittel 3.
 
 ### Les høyt
 
@@ -110,7 +111,7 @@ Knudsen fikk gjennom sine forslag langsommere, men mange av dem bruker du hver d
       { grad: 3, sp: "Finn fem ord i strofen av Aasen som er annerledes i dagens nynorsk. Slå dem opp, og skriv hvordan de skrives nå.", svar: "For eksempel: Millom – mellom, heve – har, fenget – fått, Tufterna – tuftene, gravet – grave, uppaa – oppå, deim – dei. Sjekk formene i Nynorskordboka." },
       { grad: 4, sp: "Noah vil ha overskriften «Danskene tok språket vårt». Skriv et kort svar til ham der du forklarer hva som er galt, og foreslår en bedre overskrift. Bruk minst tre fakta.", svar: "Et godt svar skiller mellom tale og skrift. Fakta kan være: Folk fortsatte å snakke dialekt, mange skriveføre døde i svartedauden, kongen og kirken brukte dansk, og ingen forbød norsk tale. Overskrift: «Slik ble pennen dansk» eller «Vi snakket norsk og skrev dansk»." },
       { grad: 5, sp: "«Norge bør fortsatt ha to norske skriftspråk.» Skriv 250–300 ord der du bruker språkhistorien som begrunnelse, uansett hva du mener. Du skal ha med ett argument mot ditt eget syn og svare på det.", svar: "Et godt svar bruker historien til noe: For eksempel at nynorsk gir folk et skriftspråk nær talen, eller at to skriftspråk koster tid og penger. Det skiller mellom lov og praksis, og motargumentet er et som motstanderne faktisk bruker." }
-    ], antall: [1, 1, 0, 1, 1] },
+    ], antall: [1, 1, 0, 0, 1] },
     { navn: "Hva dialekten røper", ferd: ["l9-dialekter"], km: "KM14196 KM14195", inn: [
       `Ylva prøvde seg som Hanna en gang, på dialekt. Det varte i to replikker. «Du har tre landsdeler i den setningen», sa Ravdna.
 
@@ -125,7 +126,7 @@ Noen trekk hører du bare når noen snakker:
 - **Tonegangen.** Si *sola* på dialekten din. Begynner ordet lavt og stiger, hører du til på Østlandet eller i Trøndelag. Begynner det høyt og faller, hører du til på Vestlandet eller i Nord-Norge.
 - **Tykk l** i ord som *sol* og *gård* er vanlig på Østlandet og i Trøndelag, men uvanlig på Vestlandet.
 - **Skarre-r** uttales bak i halsen. Den er vanlig på Sørlandet og Sørvestlandet, der den kom omkring 1800, og den sprer seg fortsatt.
-- **Bløte konsonanter** finner du langs kysten i sør: *gade, kage, skib*. Ligner det dansk? Ja, men det er en egen norsk utvikling i talen.
+- **Bløte konsonanter** finner du langs kysten i sør: *gade, kage, skib*. Ligner det dansk? Ja, men det kommer fra talen, ikke fra det danske skriftspråket.
 
 ### Språk som endrer seg
 
@@ -141,7 +142,7 @@ En talemåte kan også følge **alder**, **miljø** eller **språkbakgrunn**. I 
 
 I Norge står dialektene sterkt. Du kan bruke din egen på TV, i Stortinget og på universitetet, og det finnes ingen offisiell norsk uttale. I mange andre land er det ikke slik. Likevel er det forskjell på hva som er *lov*, og hva folk *tør*.`,
       { eks: "Hvor kommer personen fra? «Æ sku ha ringt dæ, men æ hadd itj tid. Ka du gjord i helga?» Forklar hvordan du kommer fram til det.", los: ["**Finn småordene:** *æ* (jeg), *dæ* (deg), *itj* (ikke), *ka* (hva).", "**Æ alene** passer både i Trøndelag og Nord-Norge.", "**Itj avgjør.** Det peker mot Trøndelag.", "**Se etter flere tegn:** *hadd* og *gjord* har mistet siste vokal. Det finnes både i Trøndelag og flere steder i Nord-Norge, så det støtter svaret, men beviser det ikke alene.", "**Svar:** Trolig Trøndelag. Skriv *trolig*, for en skrevet setning er alltid forenklet."] },
-      { feil: "Hun snakker feil, for det heter ikke *hu*.", rett: "Hun snakker dialekt. *Hu* er vanlig mange steder i talen. I bokmål *skriver* vi *hun* eller *ho*.\n\nRett og galt i språk gjelder skriftspråket. Talemålet har regler også, men dem lærte hun hjemme før hun begynte på skolen." },
+      { feil: "Hun snakker feil, for det heter ikke *hu*.", rett: "Hun snakker dialekt. *Hu* er vanlig mange steder i talen. I bokmål *skriver* vi *hun*.\n\nRett og galt i språk gjelder skriftspråket. Talemålet har regler også, men dem lærte hun hjemme før hun begynte på skolen." },
       { regel: "- Se etter **flere tegn på en gang**, særlig i småordene.\n- En dialekt er ikke riktigere enn en annen.\n- Språk endrer seg med sted, tid, alder og miljø.\n- Hører du deg selv mene noe om en talemåte, så spør: Hva er det egentlig jeg mener noe om?", navn: "Husk" },
       { snakk: "Har du endret måten du snakker på for å passe inn et sted? Hva endret du, og hva fikk deg til å gjøre det? Du bestemmer selv hvor mye du vil si." }
     ], oppg: [
@@ -180,7 +181,7 @@ På neste figur ser du tre grenser du kan bruke:`,
 
 - **Stil er ikke tid.** Side C har ingen store bokstaver og nesten ingen tegn. Det kunne også vært en som skrev fort i 1950. Men telefonen avgjør.
 - **Dialekt er ikke tid.** *Ho sa det* kan være skrevet når som helst.
-- **Grammatikk er et godt spor.** Kortformer som *gikk* og *trodde* forteller at talespråket har fått slippe til i skriften.
+- **Grammatikk er et godt spor.** Korte former som *sa*, *ga* og *mor* forteller at talespråket har fått slippe til i skriften.
 
 Skriv konklusjonen med riktig styrke. «Side B er skrevet etter 1917» kan du begrunne. «Side B er skrevet i 1953» er en gjetning, og da må du si at det er det.
 
@@ -195,5 +196,5 @@ Legg til slutt sidene ved siden av hverandre, og se hva som *ikke* har forandret
       { grad: 5, sp: "Skriv en side D, datert 2075, fra det samme kjøkkenet. Finn på to nye ord og én ny skrivemåte, og la dem virke helt vanlige for den som skriver. Forklar etterpå hvorfor akkurat de endringene er rimelige, ut fra hvordan språk har endret seg før.", svar: "Et godt svar bruker mønstre fra historien: Ord blir kortere, lånord får norsk skrivemåte, noe som regnes som slurv i dag, blir regel. Teksten forklarer ikke de nye ordene, men lar leseren forstå dem av sammenhengen." }
     ] }
   ],
-  sam: ["I en gammel tekst er *aa* å, *æ* ofte e, og *b, d, g* kan være p, t, k. Les den høyt.", "Skriftspråket i Norge ble dansk, men folk snakket som før. Slik fikk vi dialekter og et skriftspråk som ikke passet til dem.", "Aasen bygde på dialektene. Knudsen fornorsket dansken. I 1885 ble de to skriftspråkene likestilt, og i 1929 fikk de navnene nynorsk og bokmål.", "En dialekt kjenner du igjen på flere tegn samtidig, særlig i småordene.", "Holdninger til språk handler mest om hva vi tror om folkene som snakker det.", "Bevis C viser at kommaet ikke kom fra Edvard. Mer viser det ikke."] }]];
+  sam: ["I en gammel tekst er *aa* å, *æ* ofte e, og *b, d, g* kan være p, t, k. Les den høyt.", "Skriftspråket i Norge ble dansk, men folk snakket som før. Slik fikk vi dialekter og et skriftspråk som ikke passet til dem.", "Aasen bygde på dialektene. Knudsen fornorsket dansken. I 1885 ble de to skriftspråkene likestilt, og i 1929 fikk de navnene nynorsk og bokmål.", "En dialekt kjenner du igjen på flere tegn samtidig, særlig i småordene.", "Holdninger til språk handler mest om hva vi tror om folkene som snakker det.", "Bevis C viser at kommaet ikke kom fra Edvard. Mer viser det ikke."], samf: nokler() }]];
 }

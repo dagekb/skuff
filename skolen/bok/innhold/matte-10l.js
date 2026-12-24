@@ -17,13 +17,13 @@ del10.push(() => [
 
       **Linja.** Grafen krysser $y$-aksen i 6. Fra (0, 6) til (3, 0) går den 3 bort og 6 ned, så stigningstallet er $-2$. Nullpunktet er der grafen krysser $x$-aksen: $x=3$.
 
-      **Fire tabeller.** A dobles, så forholdet er fast. I B er $x\cdot y=12$ hele veien. I C er tallene kvadrattall, og differansene 3, 5, 7 øker jevnt. I D øker det med 3 hver gang, og $x=0$ ville gitt 2.
-
       **Likningssettet.** Fra den andre: $y=3x-7$. Sett inn: $x+2(3x-7)=7$, altså $7x=21$ og $x=3$. Da er $y=2$. Prøve: $3+4=7$ og $9-2=7$.
 
       **Kulene.** Det motsatte av minst én rød er to blå: $\frac{3}{5}\cdot \frac{2}{4}=\frac{3}{10}$. Svaret er $1-\frac{3}{10}=\frac{7}{10}$.
 
       **Programmet.** $p$ blir 400, 200 og 100. Da er ikke $p>100$ lenger, og løkka stopper. $n$ er 3.
+
+      **Fire tabeller.** A dobles, så forholdet er fast. I B er $x\cdot y=12$ hele veien. I C er tallene kvadrattall, og differansene 3, 5, 7 øker jevnt. I D øker det med 3 hver gang, og $x=0$ ville gitt 2.
 
       **Diagonalen.** Pytagoras: $s^2+s^2=8^2$, altså $2s^2=64$. Arealet *er* $s^2$, så du er ferdig med $s^2=32$.
 
@@ -34,7 +34,7 @@ del10.push(() => [
       **Kvadratene.** a) $n^2+2n+1-n^2=2n+1$. Et partall pluss 1 er et oddetall. b) $n=50$ gir 101. c) $2n+1=87$ gir $n=43$. Alle oddetall kan skrives slik.
 
       **Skissen.** Nullpunktene er 1 og 5 fra oppgaven om likninger. Symmetrilinja er midt imellom, $x=3$, og $f(3)=9-18+5=-4$. Grafen er under $x$-aksen mellom nullpunktene.`,
-      { f: graf({ x: [-1, 7], y: [-5, 7], b: 260, h: 270, steg: 1, vis: 2, f: [{ f: x => x * x - 6 * x + 5 }], punkt: [{ x: 1, y: 0, farge: "rod" }, { x: 5, y: 0, farge: "rod" }, { x: 3, y: -4, farge: "gronn" }], maks: 300 }, M => stiplet(`M${n1(M.X(3))} ${n1(M.Y(-5))}V${n1(M.Y(7))}`)), t: "Skissen trenger bare de tre punktene, symmetrilinja og riktig form." },
+      { f: graf({ x: [-1, 7], y: [-5, 5.6], b: 260, h: 250, steg: 1, vis: 2, f: [{ f: x => x * x - 6 * x + 5 }], punkt: [{ x: 1, y: 0, farge: "rod" }, { x: 5, y: 0, farge: "rod" }, { x: 3, y: -4, farge: "gronn" }], maks: 300 }, M => stiplet(`M${n1(M.X(3))} ${n1(M.Y(-5))}V${n1(M.Y(5.6))}`)), t: "Skissen trenger bare de tre punktene, symmetrilinja og riktig form." },
       D`### Del 2`,
       { eks: D`**Kajakken**`, f: graf({ x: [0, 8], y: [0, 800], b: 400, h: 260, steg: 1, vis: 1, stegY: 100, xnavn: "timer", ynavn: "kr", f: [{ f: t => 250 + 60 * t, navn: "A", navnX: 7.5, ved: -1 }, { f: t => 110 * t, navn: "B", navnX: 6.6, ved: 1 }, { f: t => 480, navn: "C", navnX: 1, ved: 1 }] }), los: [
         D`a) $A(t)=250+60t$, $B(t)=110t$ og $C(t)=480$.`,
@@ -113,7 +113,7 @@ del10.push(() => [
       D`### Fire forslag
       Hva skulle de gjøre med pengene? Først fikk alle de 32 som hadde kjøpt andel, 100 kroner tilbake og 30 kroner i utbytte. Da var det igjen $28\,160-32\cdot 130=24\,000$. Det kom fire forslag: dele alt likt, gi alt til neste års tiendeklasse, dele etter antall reparasjoner eller kjøpe en stor grill til skolen. De stemte. Halvparten ble delt mellom dem, 3000 kroner på hver. Den andre halvparten gikk til en ny elevbedrift som kan begynne uten å låne. Navnet var allerede bestemt.
 
-      Tirsdag 30. juni låste de døra for siste gang. Rommet var tomt. Amira hadde skrevet én linje med blyant på veggen der hyllene hadde stått. I juli ble den revet sammen med resten. Men alle fire visste hva det sto. Det var spørsmålet de hadde begynt med.`,
+      Tirsdag 30. juni låste de døra for siste gang. Rommet var tomt. Amira hadde skrevet én linje med blyant på veggen der hyllene hadde stått. I juli ble veggen revet sammen med resten. Men alle fire visste hva det sto. Det var spørsmålet de hadde begynt med.`,
       { regel: D`1. Hva mener du med *lønner seg*? Penger, tid eller noe annet?
         2. Sammenliknet med hva?
         3. Hvor lenge? Hvor mange ganger?

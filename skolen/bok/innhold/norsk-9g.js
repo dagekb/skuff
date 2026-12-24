@@ -1,10 +1,11 @@
 /* Norsk 9, kapittel 7: Naboer (l9-nabosprak, l9-samisk, KM14200). De danske og svenske brevene er skrevet for boka og kontrollert ord for ord i Retskrivningsordbogen (dsn.dk) og SAOL/SO (svenska.se).
-   Eldre tekster: H.C. Andersen «Det er ganske vist!» (1852, ordlyden fra Det Kgl. Bibliotek) og Karin Boye «Ja visst gör det ont» (1935). */
+   Eldre tekster: H.C. Andersen «Det er ganske vist!» (1852, ordlyden fra Det Kgl. Bibliotek) og Karin Boye «Ja visst gör det ont» (1935).
+   Kvensk «Minun nimi oon …»: samme setningstype som «Tomin kissan nimi oon Matti» i Eira Söderholm, Kvensk grammatikk (Cappelen Damm Akademisk 2017). */
 {
 const { sv, da, nn, r9, c9, p9, t9, ark9, aapner9, merk9, boks9, avsn9, brev9, ROD9, BLA9, GRO9, OKR9, GRA9, LIL9, SV9, ARK9 } = BOKER["norsk-9"].v;
 const DA1 = da(`Kære 9B!
 
-Tak for jeres brev. Vi har læst sagen højt i klassen, og vi er uenige. Malthe synes, at Alma er skyldig. Hun var den eneste voksne, der vidste, at noget var forkert, og hun sagde ingenting. «Man må ikke tie stille, når en anden betaler for det», siger han.
+Tak for jeres brev. Vi har læst sagen højt i klassen, og vi er uenige. Malthe synes, at Alma er skyldig. Hun var den eneste voksne, der vidste, at noget var forkert, og hun sagde ingenting. ”Man må ikke tie stille, når en anden betaler for det”, siger han.
 
 Jeg synes, at han er for hurtig. Hvorfor skulle hun ødelægge det for Hanna? De drak jo kaffe sammen hver uge. Jeg tror, hun var bange. Hvis hun sagde det til inspektøren, kunne hun miste sit arbejde.
 
@@ -20,7 +21,7 @@ Den andra punkten är svårare. Hugo tycker att hon var feg. Jag tycker att det 
 Det som gör mig mest ledsen är kaffekoppen. Hanna och Alma hade druckit kaffe ihop i två år, och så lät hon den stå. De hade säkert haft väldigt roligt på onsdagarna.
 
 Nu undrar vi en sak: Hur gick det för Alma sedan? Vi har letat i alla utdrag som ni har skickat.`);
-const FJER = da(`I vores skolegård gik der et rygte om, at en pige i 8.a var blevet smidt ud af skolen. En time senere var det to piger, og efter frokost var det hele klassen. Jeg gik hen og spurgte pigen selv. Hun sad på en bænk og spiste et æble. «Jeg skal bare til tandlægen», sagde hun.
+const FJER = da(`I vores skolegård gik der et rygte om, at en pige i 8.a var blevet smidt ud af skolen. En time senere var det to piger, og efter frokost var det hele klassen. Jeg gik hen og spurgte pigen selv. Hun sad på en bænk og spiste et æble. ”Jeg skal bare til tandlægen”, sagde hun.
 
 Sådan er det også med Alma, tror jeg nu. Nogen så et komma og råbte op. Så stod det i avisen, og så var det sandt.
 
@@ -103,9 +104,9 @@ En **falsk venn** er et ord som ser ut som et du kan, men betyr noe annet. De uk
 
 ### Et rykte fra 1852
 
-H.C. Andersen skrev eventyret *Det er ganske vist!* om en høne som mister en fjær. Språket er 170 år gammelt og har stor forbokstav i substantivene. Slik begynner det for hønen:`,
+H.C. Andersen skrev eventyret *Det er ganske vist!* om en høne som mister en fjær. Språket er over 170 år gammelt og har stor forbokstav i substantivene. Slik begynner det for høna:`,
       { les: "Fra «Det er ganske vist!»", av: "H.C. Andersen, 1852", tekst: "… idet hun kom til Hjals, pillede hun sig med Næbet, og saa faldt der en lille Fjeder af hende. ”Der gik den!” sagde hun, ”jo mere jeg piller mig, desdeiligere bliver jeg nok!”" },
-      `En annen høne hører det og forteller det videre. En ugle hører henne. Så hører duene uglen. For hver gang blir det litt verre, og til slutt har fem høner plukket av seg alle fjærene og hakket hverandre i hjel. Da når historien fram til hønen den begynte med, og hun kjenner den ikke igjen. Eventyret slutter slik:`,
+      `En annen høne hører det og forteller det videre. En ugle hører henne. Så hører duene ugla. For hver gang blir det litt verre, og til slutt har fem høner plukket av seg alle fjærene og hakket hverandre i hjel. Da når historien fram til høna den begynte med, og hun kjenner den ikke igjen. Eventyret slutter slik:`,
       { les: "Slutten", av: "H.C. Andersen, 1852", tekst: "Og det kom i Avisen og det blev trykt og det er ganske vist: en lille Fjeder kan nok blive til fem Høns!" },
       `*Til Hjals* betyr opp på pinnen for å sove, og *ganske vist* betyr helt sikkert. Tittelen er altså ironisk: Det er det stikk motsatte av sikkert. Ryktet i kommentarfeltet er det samme ryktet, bare med flere høner.`,
       { eks: "Gjør rede for innholdet i det første avsnittet i Fridas brev, med egne ord på norsk.", los: ["**Hvem sier hva?** Frida skriver, men hun gjengir Malthe.", "**Hovedpåstanden:** Alma er skyldig.", "**Begrunnelsen:** Hun var den eneste voksne som visste at noe var galt, og hun sa ingenting.", "**Pass på sitatet:** *Man må ikke tie stille* = man har ikke lov til å tie.", "**Skriv:** «Klassen er uenig. Malthe mener at Alma er skyldig, fordi hun som eneste voksen visste om feilen uten å si fra. Etter hans syn har man ikke lov til å tie når det går ut over andre.»"] },
@@ -184,11 +185,11 @@ I en oppgave om svensk eller dansk skal du som regel gjøre to ting: gjengi **in
       { grad: 3, sp: "Beskriv tre språklige trekk ved den *svenske* versjonen av stykket i 7A. Bruk minst tre av de fire skuffene, og ta med eksempler.", svar: "For eksempel: Ord: *ledsen* (lei seg), *tyst* (stille), *fönstret* (vinduet). Skrivemåte: *ä* og *ö* i *därpå, ätit, fönstret, hörde*. Bøyning: fortid på *-ade* i *frågade, skrattade*; flertall *måsarna*. Lyd: *och* blir «å», *det* blir «de»." },
       { grad: 4, sp: "Lytt til et innslag på svensk eller dansk (to til tre minutter) og skriv 150–200 ord: først hva det handler om, så tre språklige trekk du la merke til, med eksempler.", svar: "Et godt svar skiller innhold og språk i hvert sitt avsnitt, oppgir hvor innslaget er fra, og er ærlig om hva som var uklart («Jeg er usikker på om hun sa …»). Trekkene har navn og eksempel." },
       { grad: 5, sp: "Bør norske, svenske og danske elever snakke engelsk med hverandre når det er lettest? Drøft på 250–300 ord. Bruk tallene fra 2021 og minst ett eksempel fra kapitlet.", svar: "Et godt svar viser begge sider: Engelsk er raskt og likt for alle, men da mister vi muligheten til å bruke vårt eget språk og til å lese hverandres tekster. Tallene viser at dansk er vanskeligst for de fleste, og det kan brukes begge veier. Det bør skilles mellom å lese og å snakke." }
-    ], antall: [1, 0, 0, 1, 1] },
+    ], antall: [1, 0, 0, 1, 0] },
     { navn: "«Vi» på samisk", ferd: ["l9-samisk"], km: "KM14193 KM14196", inn: [
       `Ravdna hadde vært stille gjennom hele den skandinaviske timen. «Jeg har også et naboland», sa hun til slutt. «Det ligger bare inni dette.»
 
-**Samene** er et urfolk, og de har levd i nordområdene siden lenge før grensene mellom Norge, Sverige, Finland og Russland ble trukket. Samisk er ikke ett språk. Det er vanlig å regne med ti samiske språk, og noen av dem er i dag nesten borte. I Norge er **nordsamisk**, **lulesamisk** og **sørsamisk** mest brukt. Den som bare kan nordsamisk, forstår ikke uten videre sørsamisk. De er i slekt, men avstanden er stor.
+**Samene** er et urfolk, og de har levd i nordområdene siden lenge før grensene mellom Norge, Sverige, Finland og Russland ble trukket. Samisk er ikke ett språk. Det er vanlig å regne med ti samiske språk, men i noen av dem er det ingen eller nesten ingen talere igjen. I Norge er **nordsamisk**, **lulesamisk** og **sørsamisk** mest brukt. Den som bare kan nordsamisk, forstår ikke uten videre sørsamisk. De er i slekt, men avstanden er stor.
 
 ### Joiken har ikke «om»
 

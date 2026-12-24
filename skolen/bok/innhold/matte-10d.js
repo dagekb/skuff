@@ -146,7 +146,7 @@ BOKER["matte-10"].mer = [...(BOKER["matte-10"].mer || []), () => [
   { navn: "Test deg selv", inn: [
       D`Den 31. desember gjorde de opp status. Lånet fra FAU var betalt tilbake, og det var 7940 kroner igjen på kontoen. Inntektene hittil var 14 900 og utgiftene 10 160. Det ga et overskudd på 4740 kroner.
 
-      Jesper satte overskuddet hittil inn i en tabell og ble ivrig: 980 kroner i oktober, 3440 i november. «Det er tre og en halv ganger så mye! Fortsetter det slik, har vi over tolv tusen til jul og millioner til sommeren.» Så kom tallet for desember.`,
+      Noen uker før hadde Jesper satt overskuddet hittil inn i en tabell og blitt ivrig: 980 kroner i oktober, 3440 i november. «Det er tre og en halv ganger så mye! Fortsetter det slik, har vi over tolv tusen til jul og millioner til sommeren.» Så kom tallene for desember og januar.`,
       { tab: [["Ved slutten av", "Hittil", "Delt på forrige"], ["oktober", "980 kr", ""], ["november", "3440 kr", "3,51"], ["desember", "4740 kr", "1,38"], ["januar", "4580 kr", "0,97"]], t: "Vekstfaktoren er ikke den samme. Da er veksten ikke eksponentiell." },
       D`Han hadde gjort to vanlige feil. Den ene var å lage en regel av *ett* forhold. Den andre var å regne prosent av et lite tall. 980 kroner var nesten ingenting, og da blir nesten alt en enorm økning. Når du leser at noe har økt med flere hundre prosent, bør du derfor spørre hva det begynte på.
 

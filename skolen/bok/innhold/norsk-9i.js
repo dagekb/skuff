@@ -18,7 +18,7 @@ Jeg la til tre ord i et telegram en gang, og dem betalte jeg for. Mer end det ha
 
 Det andet du vil vite, kan jeg ikke svare paa uten at svare for en til. Du faar heller være sint. Det er du god til.
 
-Jeg sitter i en butik og teller knapper. Kom hit naar du har lært at ta billeder. Jeg skal sitte helt stille.`;
+Jeg sitter i en butik og tæller knapper. Kom hit naar du har lært at ta billeder. Jeg skal sitte helt stille.`;
 const STEG = nn(`Det er elleve steg frå kjøkkenbordet til døra. Eg har talt dei. Eg tel alt, det er blitt ein uvane.
 
 Ho har lagt papiret framfor meg og spør om det ikkje er rart. Jau, seier eg. Det er det einaste sanne eg får til.
@@ -38,6 +38,10 @@ I 1919 opna ho sitt eige atelier. Der vart det teke bilete av nesten alle i byde
 const kort2 = (l, h = 60) => { const n = Math.ceil(l.length / 2); return ark9(640, n * (h + 10) + 4, l.map(([a, b, f], i) => { const x = i % 2 ? 326 : 4, y = 4 + Math.floor(i / 2) * (h + 10); return r9(x, y, 310, h, `color-mix(in srgb,${f} 14%,var(--kort))`, 6, `stroke="${f}" stroke-width="2"`) + t9(x + 155, y + 25, a, { s: 17, v: 500, f: "var(--ink)" }) + t9(x + 155, y + 49, b, { s: 19, v: 700, f }); }).join(""), l.map(x => x[0] + ": " + x[1]).join(". "), 600); };
 const eie = () => ark9(640, 208, [["Bokmål", "min bok", "vårt hus", "hennes bil", GRA9], ["Nynorsk", "boka mi", "huset vårt", "bilen hennar", GRO9]].map((r, i) => t9(96, 50 + i * 106, r[0], { s: 20, a: "end" }) + r.slice(1, 4).map((o, k) => r9(112 + k * 176, 12 + i * 106, 168, 60, `color-mix(in srgb,${r[4]} 15%,var(--kort))`, 6, `stroke="${r[4]}" stroke-width="2.2"`) + t9(196 + k * 176, 49 + i * 106, o, { s: 21, v: 700 })).join("")).join("") + [0, 1, 2].map(k => p9(`M${196 + k * 176} 76V106M${188 + k * 176} 98L${196 + k * 176} 108L${204 + k * 176} 98`, "none", GRO9, 3)).join(""), "Min bok blir boka mi. Vårt hus blir huset vårt. Hennes bil blir bilen hennar.", 580);
 
+const passiv9 = () => { const b = (x, y, w, s, f) => r9(x, y, w, 46, `color-mix(in srgb,${f} 16%,var(--kort))`, 6, `stroke="${f}" stroke-width="2.4"`) + t9(x + w / 2, y + 30, s, { s: 20 }), h = (y, s, u) => t9(8, y + 22, s, { s: 20, a: "start", v: 700 }) + t9(8, y + 44, u, { s: 17, a: "start", v: 500 });
+  return ark9(640, 262, h(6, "Aktiv", "hvem først") + b(150, 6, 120, "Hanna", BLA9) + b(278, 6, 80, "les", GRA9) + b(366, 6, 120, "brevet", OKR9)
+    + h(110, "Passiv", "hva først") + b(150, 110, 120, "Brevet", OKR9) + b(278, 110, 130, "blir lese", GRA9) + b(416, 110, 140, "av Hanna", BLA9) + p9("M426 55C426 88 210 76 210 106", "none", OKR9, 2.8) + p9("M210 55C210 88 486 76 486 106", "none", BLA9, 2.8, `stroke-dasharray="7 6"`)
+    + h(206, "Hjelpeverb", "+ -ast") + b(150, 206, 120, "Brevet", OKR9) + b(278, 206, 80, "må", GRA9) + b(366, 206, 120, "lesast", GRA9), "Aktiv: Hanna les brevet. Passiv: Brevet blir lese av Hanna. Med hjelpeverb og endelsen -ast: Brevet må lesast.", 540); };
 BOKER["norsk-9"].mer = [...(BOKER["norsk-9"].mer || []), () => [{ navn: "Ord for Alma", f: aapner9(9), laer: ["å bruke passiv, eiendomsord og tidsuttrykk på nynorsk", "å finne og rette bokmål som har sneket seg inn i en nynorsktekst", "å skrive monolog, debattinnlegg og andre sjangrer på nynorsk", "å velge ord som er nøyaktige, ikke bare riktige"],
   inn: [`Sunniva hadde spart to brev til slutt. De lå i det nest siste kapitlet av romanen, og hun hadde håpet at Ylva ikke hadde kommet så langt. Det hadde Ylva.`,
     { f: bevis9("K", "Hanna til Alma (side 140)", brev9(HA, { sted: "Trondhjem, 2. mars 1913", hils: "Hanna", b: 610 })) },
@@ -166,7 +170,7 @@ Fire timar held ikkje. Eg vil gjerne ha fleire torsdagar.`), [nn("Eit tal, og ei
 ### Ver litt modig
 
 Den vanlegaste feilen er å berre bruke trygge ord. Då blir alt *bra, fint* og *viktig*. Slå opp eitt nytt ord til kvar tekst. *Løyndom* er betre enn *hemmelegheit*, synest eg, og *å tvile* seier meir enn *å vere usikker*.`),
-      { eks: nn("Skriv om til god nynorsk: «Det er en kjensgjerning at mange ungdommer har en opplevelse av å ikke bli hørt.»"), los: nn("**Kva er meininga?** Mange unge kjenner at ingen høyrer på dei.|**Stryk det som ikkje trengst:** *Det er en kjensgjerning at* kan bort.|**Byt tungt substantiv mot verb:** *har en opplevelse av* blir *kjenner* eller *opplever*.|**Ver aktiv:** Kven høyrer ikkje? *Ingen høyrer på dei.*|**Ferdig:** «Mange unge kjenner at ingen høyrer på dei.»").split("|") },
+      { eks: nn("Skriv om til god nynorsk: «Det er en kjensgjerning at mange ungdommer har en opplevelse av å ikke bli hørt.»"), los: nn("**Kva er meininga?** Mange unge kjenner at ingen høyrer på dei.|**Stryk det som ikkje trengst:** *Det er en kjensgjerning at* kan strykast.|**Byt tungt substantiv mot verb:** *har en opplevelse av* blir *kjenner* eller *opplever*.|**Ver aktiv:** Kven høyrer ikkje? *Ingen høyrer på dei.*|**Ferdig:** «Mange unge kjenner at ingen høyrer på dei.»").split("|") },
       { feil: nn("Eg skriv på bokmål først, og så byter eg ut orda."), rett: nn("Eg skriv på nynorsk med ein gong, lagar strek der eg manglar eit ord, og slår opp til slutt.\n\nByter du berre ut orda, står setningane att på bokmål.") },
       { regel: nn("1. Vel sjanger og mottakar.\n2. Skriv heile teksten på nynorsk utan å stoppe.\n3. Slå opp der du sette strek.\n4. Ta dei tre rundane: småord, verb, substantiv.\n5. Bruk eitt ord du ikkje har brukt før."), navn: nn("Slik skriv du") }
     ], oppg: [
@@ -229,5 +233,5 @@ Den har også unntak. En lærer som har grunn til å tro at et barn har det alvo
       { grad: 5, sp: "Intervju en person på minst 60 år om et arbeid som ikke finnes lenger, eller som har endret seg mye. Skriv intervjuet på nynorsk, 250–300 ord. Velg fire svar, og legg til tre små bilder som viser noe personen ikke sier.", svar: "Et godt svar har en ingress som svarer på hvem, hva og når, og sitater som høres ut som personen. De små bildene er observert og ikke pyntet på. Personen har fått lese teksten før den blir delt." }
     ] }
   ],
-  sam: ["Passiv på nynorsk er *blir* eller *vert* + partisipp. Etter hjelpeverb: *-ast*.", "Eiendomsordet kommer etter: " + nn("*boka mi, huset vårt*") + ".", "Rett i tre runder: småord, verb, substantiv. Les så høyt.", "Tillatte former er ikke feil. Velg én og hold deg til den.", "Skriv på nynorsk fra starten. Slå opp til slutt.", "En monolog kan la noe være usagt. Et innlegg må våge å si det.", "Bevis L: Alma skriver at hun aldri har lagt til mer enn tre ord, og at hun ikke kan svare uten å svare for en til."] }]];
+  sam: ["Passiv på nynorsk er *blir* eller *vert* + partisipp. Etter hjelpeverb: *-ast*.", "Eiendomsordet kommer etter: " + nn("*boka mi, huset vårt*") + ".", "Rett i tre runder: småord, verb, substantiv. Les så høyt.", "Tillatte former er ikke feil. Velg én og hold deg til den.", "Skriv på nynorsk fra starten. Slå opp til slutt.", "En monolog kan la noe være usagt. Et innlegg må våge å si det.", "Bevis L: Alma skriver at hun aldri har lagt til mer enn tre ord, og at hun ikke kan svare uten å svare for en til."], samf: passiv9() }]];
 }

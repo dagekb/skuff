@@ -18,7 +18,7 @@ del10.push(() => [
         D`*For lite:* «4 og $-2$.» Svaret er riktig, men ingen kan se hvordan du fant det. Er ett av tallene feil, har du ingenting å vise til.`,
         D`*Passe:* «To tall med sum 2 og produkt $-8$: 4 og $-2$. $(x-4)(x+2)=0$ gir $x=4$ eller $x=-2$. Prøve: $16-8-8=0$ og $4+4-8=0$.»`,
         D`*For mye:* en hel side om hva en andregradslikning er. Skriv det som trengs for å følge deg, og ikke mer.`] },
-      { f: stang([{ navn: "5 timer", d: [[15, "les"], [90, "del 1", "bla"], [15, "sjekk", "gul"], [20, "mat"], [135, "del 2", "gronn"], [25, "sjekk", "gul"]] }], { b: 520, h: 40, alt: "En mulig fordeling av fem timer" }), t: "Et forslag til hvordan 300 minutter kan brukes. Finn ut hva som passer for deg." },
+      { f: svg(530, 88, [[0, 15, "les", "graa"], [15, 90, "del 1", "bla"], [105, 15, "sjekk", "gul"], [120, 20, "mat", "graa"], [140, 135, "del 2", "gronn"], [275, 25, "sjekk", "gul"]].map(([a, n, t, f]) => R(10 + a * 1.7, 26, n * 1.7, 36, f, { o: f === "graa" ? .12 : .4 }) + tx(10 + (a + n / 2) * 1.7, 50, n, { s: 14.5, v: 500 }) + tx(10 + (a + n / 2) * 1.7, t === "mat" ? 80 : 17, t, { s: 15 })).join(""), "En mulig fordeling av fem timer: lese 15 minutter, del 1 90, sjekk 15, mat 20, del 2 135 og sjekk 25"), t: "Et forslag til hvordan 300 minutter kan brukes. Finn ut hva som passer for deg." },
       D`Oppgavene er sortert etter hvor krevende de er. På en ekte prøve står de i en annen rekkefølge, og der må du selv finne ut hvilke som er lette for deg.
 
       ### Hvis du ikke får til en oppgave
@@ -54,7 +54,7 @@ del10.push(() => [
         D`Den første har funnet det riktige punktet, men svarer ikke på spørsmålet. Er 8 prisen eller overskuddet?`,
         D`Den andre skriver hva som er gjort, svarer med ord og kontrollerer på en annen måte. Den legger til noe nyttig: hvor det går galt.`] },
       { tab: [["Regneark", "Skriv i svaret"], ["hva cellene inneholder", "B2 er lånet, C2 er renta"], ["formelen du kopierte", "=B2*0,06"], ["hvor du fant svaret", "summen i C8"]], t: "Vis minst én rad med formler, ikke bare tallene." },
-      { regel: D`Skriv inn, områd, gjør, les av, svar med ord. Prøv alltid å kontrollere ett tall for hånd.`, navn: "Digitalt svar i fem ledd" },
+      { regel: D`Skriv inn, velg område, gjør, les av, svar med ord. Prøv alltid å kontrollere ett tall for hånd.`, navn: "Digitalt svar i fem ledd" },
       D`Kontrollen er det mange hopper over. Den trenger ikke være lang. Sett ett tall inn i formelen for hånd, og se om det passer med tabellen eller grafen. Gjør det ikke det, er det nesten alltid en parentes, et fortegn eller et komma som er skrevet feil inn. Da er det godt å oppdage det *før* du har brukt tallet i fire spørsmål til.
 
       ### Når du får et tall med mange desimaler

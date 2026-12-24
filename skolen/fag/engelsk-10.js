@@ -321,7 +321,7 @@ The dish was so salty that it was [inedible|edible|unedible]. | neg | (edible) =
 const kFamG = GR(gruppebank(`Noun | freedom ; honesty ; arrival ; weakness ; movement ; childhood ; importance ; belief ; death || Endelser: <-dom, -ty, -al, -ness, -ment, -hood, -ance>.
 Verb | widen ; realise ; simplify ; believe ; enable ; weaken ; modernise ; prove ; clarify || Endelser: <-en, -ise, -ify>.
 Adjective | famous ; reliable ; homeless ; active ; dangerous ; wealthy ; global ; harmless ; creative || Endelser: <-ous, -able, -less, -ive, -y, -al>.
-Adverb | recently ; hardly ; luckily ; honestly ; completely ; probably ; gradually ; seriously ; twice || Som regel <-ly>, men ikke alltid.`), { sorter: ["", "<Which word class? Sort.>"], hvilke: ["", "<Which words belong to the class '#'?>"] }, "Se på endelsen, og prøv ordet i en setning.");
+Adverb | recently ; hardly ; luckily ; honestly ; completely ; probably ; gradually ; seriously ; twice || Som regel <-ly>, men ikke alltid.`), { sorter: ["", "<Which word class? Sort.>"], hvilke: ["", "<Which words belong to the class “#”?>"] }, "Se på endelsen, og prøv ordet i en setning.");
 const kFamN = PAR(parbank(`legal = illegal
 responsible = irresponsible
 patient = impatient
@@ -406,7 +406,7 @@ Ana: How's the café?
 Du: …
 = Good! I'm still learning the ropes. | Good! I'm burning my bridges. | Good! It fell on deaf ears. || <Learn the ropes> = lære hvordan jobben gjøres.
 @ You are choosing between two schools.
-Leo: So, have you decided?
+Tom: So, have you decided?
 Du: …
 = Not yet. It's still up in the air. | Not yet. It's from scratch. | Not yet. It's a chain with a weak link. || <Up in the air> = ikke avgjort.
 @ Your brother complains that he lost a match because he never trains.
@@ -430,7 +430,7 @@ Iris: Is he sad about leaving the house?
 Du: …
 = A bit, but every cloud has a silver lining: now he lives next to his best friend. | A bit, but he can't have his cake and eat it. | A bit, but he lost track of time. || Noe godt kommer ut av noe trist.
 @ A classmate asks how many people live in Wales.
-Omar: Do you know?
+Adam: Do you know?
 Du: …
 = Off the top of my head, about three million. | From scratch, about three million. | By heart of hand, about three million. || <Off the top of my head> = uten å ha sjekket.`);
 ferd({ id: "e10-idiomer", kap: "Ord og nyanser", navn: "Idioms and proverbs", ikon: "…", om: "Faste uttrykk og ordtak som gjør språket levende.", rask: B.rask(kIdiS),
@@ -442,7 +442,7 @@ ferd({ id: "e10-idiomer", kap: "Ord og nyanser", navn: "Idioms and proverbs", ik
   ], oppgave: grader([[kIdi.par(4), kIdi.b, kOrd.par(4), B.fyll(kIdiS)], [kIdi.par(4), B.fyll(kIdiS), kOrd.par(5), kIdi.a, replikk(kIdiT)], [kIdi.par(5), B.velg(kIdiS), kOrd.b, replikk(kIdiT), kIdi.b], [kIdi.par(5), B.fylle(kIdiS, 3), kOrd.a, replikk(kIdiT), kIdi.a], [B.fylle(kIdiS, 4), kIdi.par(6), kOrd.par(6), B.finn(kIdiS), replikk(kIdiT)]]) });
 
 const kLad = GR(gruppebank(`Positive | thrifty ; curious ; determined ; youthful ; relaxed ; confident ; unique ; cosy ; aroma ; generous || Gir et godt inntrykk.
-Negative | stingy ; nosy ; stubborn ; childish ; lazy ; arrogant ; weird ; cramped ; stench ; wasteful || Kan beskrive nesten det samme, men dømmer.`), { sorter: ["", "<Positive or negative feeling? Sort.>"], hvilke: ["", "<Which words sound '#'?>"] }, "Ville du blitt glad om noen brukte ordet om deg?");
+Negative | stingy ; nosy ; stubborn ; childish ; lazy ; arrogant ; weird ; cramped ; stench ; wasteful || Kan beskrive nesten det samme, men dømmer.`), { sorter: ["", "<Positive or negative feeling? Sort.>"], hvilke: ["", "<Which words sound “#”?>"] }, "Ville du blitt glad om noen brukte ordet om deg?");
 const kLadP = PAR(parbank(`determined = stubborn || Den som ikke gir seg, er bestemt eller sta.
 curious = nosy || Nysgjerrig på en fin måte, eller en som blander seg inn.
 youthful = childish || Ungdommelig eller barnslig.
@@ -525,7 +525,7 @@ It's the third time you [have asked|ask|had asked] me that. | pp | (ask) = 've a
 const gTidG = GR(gruppebank(`Past simple | yesterday ; in 2012 ; two weeks ago ; last summer ; when I was six ; in the 1800s || Tidspunktet er ferdig.
 Present perfect | since Monday ; so far ; already ; yet ; ever ; up to now || Det har med **nå** å gjøre.
 Present continuous | at the moment ; right now ; Look! ; as we speak || Det skjer akkurat nå.
-Present simple | every day ; usually ; on Mondays ; twice a week ; never on Sundays || Vaner og rutiner.`), { sorter: ["", "<Which tense do these time expressions normally go with? Sort.>"], hvilke: ["", "<Which time expressions normally go with the '#'?>"] }, "Er tidspunktet over, eller når det fram til nå?");
+Present simple | every day ; usually ; on Mondays ; twice a week ; never on Sundays || Vaner og rutiner.`), { sorter: ["", "<Which tense do these time expressions normally go with? Sort.>"], hvilke: ["", "<Which time expressions normally go with the “#”?>"] }, "Er tidspunktet over, eller når det fram til nå?");
 const gTidT = spm(`G Complete the story. | It was almost midnight, and it [was snowing|snowed|has snowed]. I [had lost|have lost|lose] my gloves, and my fingers were freezing. Suddenly I [heard|was hearing|have heard] a voice behind me. "[Have you seen|Did you saw|Have you saw] a small dog?" it asked. || Bakgrunn: <was snowing>. Skjedde før: <had lost>. Handling: <heard>. Spørsmål som gjelder nå: <have you seen>.
 G Complete the email. | I [have been learning|learn|am learn] Spanish for two years now. Last summer I [spent|have spent|spend] three weeks in Granada. At the moment I [am reading|read|have read] my first novel in Spanish. When I [finish|will finish|finished] it, I'll lend it to you. || <For two years now>: har holdt på. <Last summer>: ferdig. <At the moment>: akkurat nå. Etter <when>: presens.
 G Complete the news report. | The police [have arrested|had arrested|arrest] two people after a break-in at the museum. The thieves [broke in|have broken in|break in] at three o'clock this morning while the guard [was making|is making|has made] coffee. Nobody [was hurt|has hurt|hurts]. || Nyheten først i <present perfect>, så detaljene i vanlig fortid.
@@ -535,7 +535,7 @@ G Complete the biography. | Mary Anning [was|has been|is] born in 1799. She [fou
 ? "He's been painting" and "He's painted the door". Which one tells you that the door is finished? | "He's painted the door." | "He's been painting." | both of them | neither of them || Uten <-ing> er resultatet i fokus. Med <-ing> er det selve aktiviteten.
 ? "I'm seeing Tom tonight." What does the tense show? | an arrangement that has been made | a habit | a general truth | something in the past || <Present continuous> brukes om avtaler.
 R Put the events in the order they happened: "When Ida got to the station, she realised that she had left her ticket on the table after breakfast." | Ida ate breakfast. / Ida left the ticket on the table. / Ida got to the station. / Ida realised her mistake. || <Had left> skjedde før <got> og <realised>.
-R Put the events in the order they happened: "Before he became a chef, Omar had studied law, which he started after a year in the army." | Omar was in the army. / Omar started to study law. / Omar became a chef. || <Had studied> kom før <became>, og hæren kom før studiene.
+R Put the events in the order they happened: "Before he became a chef, Adam had studied law, which he started after a year in the army." | Adam was in the army. / Adam started to study law. / Adam became a chef. || <Had studied> kom før <became>, og hæren kom før studiene.
 F Which sentences are about the future? | The train leaves at 6.15 tomorrow. ; We're meeting Eva on Friday. ; I'll help you. | I've met her before. ; She used to dance. || Engelsk har mange måter å snakke om framtiden på, også presens.`);
 ferd({ id: "e10-tider", kap: "Grammatikk", navn: "All the tenses together", ikon: "t", om: "Velg mellom alle verbtidene i setninger og hele tekster.", rask: B.rask(gTid),
   forklar: () => [
@@ -576,7 +576,7 @@ We got lost because we had no map. | If we had had a map, we wouldn't have got l
 He was tired, so he fell asleep. | If he hadn't been tired, he wouldn't have fallen asleep. | If he wasn't tired, he wouldn't fall asleep. | If he hadn't been tired, he didn't fall asleep. || Snu begge delene til det motsatte.
 I ate too much, and now I feel ill. | If I hadn't eaten so much, I wouldn't feel ill now. = If I hadn't eaten so much, I wouldn't feel ill. / If I hadn't eaten too much, I wouldn't feel ill now. / If I hadn't eaten too much, I wouldn't feel ill. / I wish I hadn't eaten so much. / If only I hadn't eaten so much. | If I didn't eat so much, I wouldn't have felt ill now. | If I wouldn't have eaten so much, I won't feel ill now. || Blandet: årsak i fortid, resultat nå.
 You never help me! | I wish you would help me. = I wish you helped me. / I wish you would help me more. / If only you would help me. | I wish you will help me. | I wish you have helped me. || <Wish> + <would> når du vil at noen skal endre seg.`);
-const gWisQ = OM(gWisO, { velg: ["", "<Which sentence says the same in a different way?>"], bygg: ["", "<Rewrite it with 'wish' or 'if'.>"], skriv: ["", "<Rewrite the sentence. Begin with 'I wish' or 'If'.>"] }, "Ett steg tilbake i tid: <is> → <were>, <did> → <had done>.");
+const gWisQ = OM(gWisO, { velg: ["", "<Which sentence says the same in a different way?>"], bygg: ["", "<Rewrite it with “wish” or “if”.>"], skriv: ["", "<Rewrite the sentence. Begin with “I wish” or “If”.>"] }, "Ett steg tilbake i tid: <is> → <were>, <did> → <had done>.");
 const gWisP = PAR(parbank(`I wish I lived in Rome. = I don't live in Rome. || Ønske om nå.
 I wish I had lived in Rome. = I never lived in Rome. || Ønske om fortiden.
 If I had time, I would help. = I don't have time now. || Tenkt nå.
@@ -621,7 +621,7 @@ I'll never forget [seeing|to see|see] the northern lights for the first time. | 
 She denied [breaking|to break|break] the vase. | ing | (break) = having broken / that she had broken / that she broke`, {
   ing: "Etter verb som <enjoy, finish, mind, avoid, keep, consider, deny> kommer <-ing>.", to: "Etter verb som <decide, want, hope, promise, refuse, manage, afford> kommer <to> + grunnform.", prep: "Etter en **preposisjon** (<at, without, of, forward to>) kommer alltid <-ing>.", subj: "Når en handling er subjekt, bruker du <-ing>: <Swimming is …>.", bare: "Etter <make> og <let> + person kommer grunnformen uten <to>.", uttr: "Faste uttrykk med <-ing>: <it's no use, it's worth, can't help>.", rem: "<Remember/forget to do> = huske/glemme å gjøre noe. <Remember/forget doing> = minnes/glemme noe du **har** gjort.", stop: "<Stop doing> = slutte med noe. <Stop to do> = stoppe **for å** gjøre noe annet." }, "Se på ordet rett foran hullet. Er det en preposisjon? Hvilket verb er det?");
 const gGerG = GR(gruppebank(`+ to do | decide ; hope ; promise ; refuse ; manage ; plan ; offer ; agree ; want ; learn || <She decided to go.>
-+ doing | enjoy ; avoid ; finish ; suggest ; keep ; deny ; mind ; imagine ; practise ; give up || <She enjoys going.>`), { sorter: ["", "<What comes after these verbs? Sort.>"], hvilke: ["", "<Which verbs are followed by '#'?>"] }, "Prøv verbet i en setning: <I … to go> eller <I … going>?");
++ doing | enjoy ; avoid ; finish ; suggest ; keep ; deny ; mind ; imagine ; practise ; give up || <She enjoys going.>`), { sorter: ["", "<What comes after these verbs? Sort.>"], hvilke: ["", "<Which verbs are followed by “#”?>"] }, "Prøv verbet i en setning: <I … to go> eller <I … going>?");
 const gGerP = PAR(parbank(`I stopped to eat. = I took a break because I was hungry. || <Stop to> = stoppe for å.
 I stopped eating. = I put down my fork. || <Stop -ing> = slutte med.
 I remembered to call her. = I didn't forget the phone call. || Huske å gjøre.
@@ -706,8 +706,8 @@ when the bell rang everyone left >> When the bell rang, everyone left. || Komma 
 on monday ill start my french course >> On Monday, I'll start my French course. / On Monday I'll start my French course. || Dager, språk og <I> har stor bokstav. Kommaet etter et kort tidsuttrykk er valgfritt.
 lets eat grandma >> Let's eat, Grandma! / Let's eat, Grandma. || Komma foran den du snakker til. Uten komma blir bestemor middag!
 yes i think so said tom >> "Yes, I think so," said Tom. || Komma etter <yes>, og komma innenfor anførselstegnet før <said>.
-the childrens books are on the shelf >> The children's books are on the shelf. || <Children> er flertall uten s, så det blir apostrof + s.`).map(x => { const [q, y] = x.split(" >> "), [a, h] = y.split(" || "); return { q, a: a.split(" / ").flatMap(z => z.includes('"') ? [z, z.replace(/"/g, "'")] : [z]), h }; });
-const gTegnS = r0 => (r, n) => { const x = r.av(vindu(gTegn, n, 8, .6)); return TG(x.q, x.a, [{ t: `<${x.a[0].replace(/"/g, "'")}>` }, { t: x.h }], { hint: "Les høyt. Hvor tar du pause, og hvilke ord skal ha stor bokstav?" }); };
+the childrens books are on the shelf >> The children's books are on the shelf. || <Children> er flertall uten s, så det blir apostrof + s.`).map(x => { const [q, y] = x.split(" >> "), [a, h] = y.split(" || "); return { q, a: a.split(" / ").flatMap(z => z.includes('"') ? [z, z.replace(/"([^"]*)"/g, "“$1”")] : [z]), h }; });
+const gTegnS = r0 => (r, n) => { const x = r.av(vindu(gTegn, n, 8, .6)); return TG(x.q, x.a, [{ t: `<${x.a[0].replace(/"([^"]*)"/g, "“$1”")}>` }, { t: x.h }], { hint: "Les høyt. Hvor tar du pause, og hvilke ord skal ha stor bokstav?" }); };
 const gKom = ombank(`komma eller semikolon | It was raining; we stayed inside. = It was raining, so we stayed inside. | It was raining, we stayed inside. | It was raining: and we stayed inside. || To hele setninger kan ikke skilles med bare et komma.
 kolon | I have two hobbies: chess and climbing. | I have two hobbies; chess and climbing. | I have: two hobbies chess and climbing. || Kolon før en liste som forklarer.
 relativsetning med ekstra opplysning | My mum, who is a pilot, travels a lot. | My mum who is a pilot, travels a lot. | My mum, who is a pilot travels a lot. || To komma, ett på hver side. Du har bare én mor, så <who is a pilot> er ekstra.
@@ -722,12 +722,12 @@ bisetning sist | Say hello if you see her. | Say hello, if you see, her. | Say, 
 bindestrek i sammensatt adjektiv | She has a ten-year-old son. | She has a ten years old son. | She has a ten-years-old son. || Foran substantivet: bindestreker og entall, <ten-year-old>.
 tiår | She was born in the 1990s. | She was born in the 1990's. | She was born in the 1990s'. || Ingen apostrof i tiår.
 tittel | Have you read "The Last Lamp"? | Have you read "the last lamp"? | Have you read The "last Lamp"? || Viktige ord i titler har stor bokstav.`);
-const gKomQ = { velg: (r, n) => { const x = r.av(vindu(gKom, n, 9)); return V("<Which sentence has the correct punctuation?>", x.svar, x.feil, [{ t: `<${x.svar.replace(/"/g, "'")}>` }, { t: x.regel }], { ...EN, hint: `Det handler om: ${x.fra}.` }); }, flere: (r, n) => { const v = r.trekk(vindu(gKom, n, 9), 4), k = r.hel(2, 2); return FV("<Which sentences have the correct punctuation?>", v.slice(0, k).map(x => x.svar), v.slice(k).map(x => r.av(x.feil)), v.slice(k).map(x => ({ t: `Riktig: <${x.svar.replace(/"/g, "'")}> ${x.regel}` })), { ...EN, hint: "Se på ett tegn om gangen: komma, apostrof, kolon." }); } };
+const gKomQ = { velg: (r, n) => { const x = r.av(vindu(gKom, n, 9)); return V("<Which sentence has the correct punctuation?>", x.svar, x.feil, [{ t: `<${x.svar.replace(/"([^"]*)"/g, "“$1”")}>` }, { t: x.regel }], { ...EN, hint: `Det handler om: ${x.fra}.` }); }, flere: (r, n) => { const v = r.trekk(vindu(gKom, n, 9), 4), k = r.hel(2, 2); return FV("<Which sentences have the correct punctuation?>", v.slice(0, k).map(x => x.svar), v.slice(k).map(x => r.av(x.feil)), v.slice(k).map(x => ({ t: `Riktig: <${x.svar.replace(/"([^"]*)"/g, "“$1”")}> ${x.regel}` })), { ...EN, hint: "Se på ett tegn om gangen: komma, apostrof, kolon." }); } };
 const gTegnR = PAR(parbank(`comma = a short pause, or marks extra information || Komma.
 semicolon = joins two complete sentences that belong together || Semikolon.
 colon = introduces a list or an explanation || Kolon.
 apostrophe = shows that something belongs to somebody, or that letters are missing || Apostrof.
-hyphen = joins words together, as in 'well-known' || Bindestrek.
+hyphen = joins words together, as in “well-known” || Bindestrek.
 dash = marks a sudden break or adds something at the end || Tankestrek.
 quotation marks = show exactly what somebody has said || Anførselstegn.
 brackets = hold extra information that you could leave out || Parenteser.

@@ -22,7 +22,7 @@ return [
 
     **Tilbud A** koster 1,9 millioner. Panelene kan stå på taket i august. Selgeren vet ikke hvor råstoffet kommer fra, og sier det ærlig.
 
-    **Tilbud B** koster 2,6 millioner. Hvert ledd er dokumentert. De kan levere neste sommer.
+    **Tilbud B** koster 2,6 millioner, levert neste sommer. Alt er sporbart.
 
     Forskjellen er 700 000 kroner. Det er tilfeldigvis nøyaktig det kommunen bruker på aktivitetskortene, som betaler for trening, korps og kino for barn i familier som har lite. Budsjettet er brukt opp. Noen må finne pengene.
 

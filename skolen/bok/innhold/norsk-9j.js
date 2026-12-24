@@ -139,7 +139,7 @@ En vanlig oppbygging er å åpne med etos (hvorfor bør dere høre på meg?), le
       { grad: 3, sp: "Sammenlign de to utgavene til Sunniva. Finn to ting hun har tatt bort, og to hun har lagt til. Hvorfor er den siste sterkere?", svar: "Borte er for eksempel adjektivene (*uskyldig, forlatt, modig*), de fleste spørsmålene og det oppdiktede sorgteppet. Lagt til er konkrete steder i romanen og en innrømmelse om Hanna. Den siste er sterkere fordi leseren får fakta og kjenner følelsen selv, og fordi hun virker ærlig." },
       { grad: 4, sp: "Skriv en appell på 100–120 ord for noe på skolen din. Bruk nøyaktig to retoriske grep. Skriv under hvilke, og hvorfor du valgte dem.", svar: "Et godt svar har en påstand, minst ett konkret faktum og et tydelig ønske til slutt. Grepene er valgt fordi de passer: gjentakelse når noe skjer ofte, kontrast når to ting skal veies. Begrunnelsen sier hva grepet skal gjøre med dem som lytter." },
       { grad: 5, sp: "Hvor går grensa mellom å overbevise og å manipulere? Skriv 200–250 ord. Bruk ett eksempel der noen skjuler noe for tilhørerne, og ett der noen bruker følelser ærlig.", svar: "Et godt svar kan legge grensa ved om mottakeren ville følt seg lurt etterpå, om viktige opplysninger er utelatt, eller om følelsen passer til fakta. Både Ylva og Sunniva bruker patos, men de sier samtidig hva de ikke vet. Reklame og kampanjer kan gi eksempler på det motsatte." }
-    ], antall: [1, 1, 0, 1, 1] },
+    ], antall: [1, 1, 0, 0, 1] },
     { navn: "Å analysere en tale", ferd: ["l9-tale"], km: "KM14192 KM14186", inn: [
       `En tale blir til i en **situasjon**. Før du leter etter grep, må du vite hvem som taler, til hvem, hvor og hvorfor. Den første talen er helt ekte.
 

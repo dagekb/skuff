@@ -10,7 +10,9 @@ const kaia = () => fig(640, 306, R(0, 168, 640, 138, "#a9c9d6", 0) + L("M0 168q1
 // Tretti minutter
 const halvtime = () => { const x0 = 14, b = 612 / 30; return fig(640, 196, R(x0, 46, 5 * b, 54, FA.gul, 4, 1.8, "#8a6420") + R(x0 + 5 * b, 46, 13 * b, 54, FA.fjord, 4, 1.8, mork(FA.fjord, .6)) + R(x0 + 18 * b, 46, 12 * b, 54, FA.natt, 4, 1.8, "#14293b") + TX(x0 + 2.5 * b, 80, "Start", { s: 19, v: 800, f: S }) + TX(x0 + 11.5 * b, 80, "Samtale om temaet", { s: 19, v: 800, f: "#fff" }) + TX(x0 + 24 * b, 80, "Resten av faget", { s: 19, v: 800, f: "#fff" }) + [[0, "0", "start"], [5, "ca. 5", "middle"], [18, "ca. 18", "middle"], [30, "30 min", "end"]].map(([m, t, a]) => TX(x0 + m * b, 32, t, { s: 17.5, v: 700, a })).join("") + TL(x0, 126, ["En kort presentasjon,", "hvis du vil det"], { a: "start", s: 17.5, v: 500, lh: 23 }) + TL(x0 + 230, 126, ["«Hva mener du med?»", "«Hvorfor?» «Er alle enige?»"], { a: "start", s: 17.5, v: 500, lh: 23 }) + TL(626, 174, ["Her får du vise mer enn temaet."], { a: "end", s: 17.5, v: 500 }), { maks: 620, alt: "Et eksempel på hvordan inntil tretti minutter kan bli brukt: en kort start, samtale om temaet og spørsmål fra resten av faget." }); };
 // Stemmeseddelen
-const seddel = () => fig(640, 244, R(120, 8, 400, 226, "#fffefa", 4, 2.2, "#b9ad90") + R(120, 8, 400, 36, FA.natt, 4) + TX(320, 32, "STEMMESEDDEL · SAK 11", { s: 17.5, v: 800, f: "#fff", ls: 1 }) + TX(320, 80, "Bør folkepanelet bli fast?", { s: 22, v: 800, f: S }) + [["Ja", 118], ["Nei", 166]].map(([t, y]) => R(220, y - 22, 30, 30, "#fff", 3, 2.6, FA.natt) + TX(270, y, t, { a: "start", s: 21, v: 700, f: S })).join("") + TX(320, 216, "Plass 13", { s: 18, v: 600, f: "#6b6455" }) + G(556, 60, 1, L("M0 0L-26 118", FA.rod, 11) + L("M0 0L-26 118", mork(FA.rod, .7), 2) + P("M-31 117L-29 138L-20 119Z", "#e8d3a4", 1.6) + P("M-30 131L-29 138L-26 132Z", S)), { maks: 520, alt: "En stemmeseddel til sak 11 med to tomme ruter, Ja og Nei. Nederst står det plass 13. Ved siden av ligger en blyant." });
+const seddel = () => fig(480, 176, R(6, 6, 400, 164, "#fffefa", 4, 2.2, "#b9ad90") + R(6, 6, 400, 36, FA.natt, 4) + TX(206, 30, "STEMMESEDDEL · SAK 11", { s: 17.5, v: 800, f: "#fff", ls: 1 }) + TX(206, 74, "Bør folkepanelet bli fast?", { s: 22, v: 800, f: S }) + [["Ja", 112], ["Nei", 222]].map(([t, x]) => R(x, 92, 30, 30, "#fff", 3, 2.6, FA.natt) + TX(x + 42, 114, t, { a: "start", s: 21, v: 700, f: S })).join("") + TX(206, 154, "Plass 13", { s: 18, v: 600, f: "#6b6455" }) + G(452, 22, 1, L("M0 0L-24 108", FA.rod, 11) + L("M0 0L-24 108", mork(FA.rod, .7), 2) + P("M-29 107L-27 128L-18 109Z", "#e8d3a4", 1.6) + P("M-28 121L-27 128L-24 122Z", S)), { maks: 360, alt: "En stemmeseddel til sak 11 med to tomme ruter, Ja og Nei. Nederst står det plass 13. Ved siden av ligger en blyant." });
+// Oppsummering: fem ledd med hvert sitt bindeord
+const ledd = () => { const l = [["Påstand", "«Jeg mener at …»", FA.natt], ["Begrunnelse", "«… fordi …»", FA.fjord], ["Eksempel", "«Det så vi da …»", FA.gul], ["Motargument", "«På den andre siden …»", FA.rod], ["Avveining", "«Likevel …»", FA.lilla]]; return fig(640, 262, l.map(([n, t, f], i) => { const x = 6 + i * 34, y = 4 + i * 52; return R(x, y, 490, 44, lys(f, .82), 6, 2, f) + C(x + 26, y + 22, 14, f) + TX(x + 26, y + 28, String(i + 1), { s: 17, v: 800, f: i === 2 ? "#26303a" : "#fff" }) + TX(x + 54, y + 28.5, n, { a: "start", s: 18.5, v: 800, f: S }) + TX(x + 206, y + 28.5, t, { a: "start", s: 18, v: 500, f: S }); }).join(""), { maks: 620, alt: "Fem ledd i et resonnement, som trinn. 1, påstand: «Jeg mener at …» 2, begrunnelse: «… fordi …» 3, eksempel: «Det så vi da …» 4, motargument: «På den andre siden …» 5, avveining: «Likevel …»" }); };
 return [
 /* ============================== 11 ============================== */
 { navn: "Du må møte", f: sak(11, "Bør folkepanelet i Elvesund bli fast?", ["Ja", "Nei"], TEGN.stol()),
@@ -24,17 +26,13 @@ return [
 
     Du trenger ikke møte.` },
     `Så gikk det nesten en uke. Onsdag kveld kom det et brev til. Det var ikke langt.`,
-    { les: "Beskjed, onsdag 9. juni klokka 18.00", av: "Fra Birger Solli. Til plass 13", tekst: `Hei.
-
-    Én av de tolv kommer ikke i morgen. Det er ikke farlig, og vedkommende er i godt humør.
+    { les: "Beskjed, onsdag 9. juni klokka 18.00", av: "Fra Birger Solli. Til plass 13", tekst: `Hei. Én av de tolv kommer ikke i morgen. Det er ikke farlig, og vedkommende er i godt humør.
 
     **Du må møte.**
 
     Spørsmålet er: ***Må vi være enige om hva som er sant, for å bli enige om hva som er rett?***
 
-    Du har et døgn. Du har de samme papirene som de andre. Det har du hatt hele tiden.
-
-    B.S.` },
+    Du har et døgn. Du har de samme papirene som de andre. Det har du hatt hele tiden. B.S.` },
     { gjor: "Skriv **Sak 11, før**. Skriv også det første svaret du kommer på til spørsmålet fra Birger, med én setning. Ta vare på den.", navn: "Din stemme, før" }
   ],
   del: [
@@ -116,7 +114,7 @@ return [
     { grad: 5, sp: "Gjør påstanden mindre, så den tåler mer: a) «Religion skaper krig.» b) «Uten Gud finnes det ingen moral.» c) «Alle religioner sier egentlig det samme.» Forklar hva du endret.", svar: "For eksempel: a) «Religion kan gjøre en konflikt sterkere når den brukes til å skille oss fra dem, men det er sjelden den eneste årsaken.» b) «For mange troende er Gud grunnen til at noe er rett. Andre begrunner moral med fornuft og medfølelse.» c) «Mange religioner har en form for den gylne regel, men de er uenige om hva et menneske er, og hva som skjer etter døden.» Det som er endret, er *hvem* og *hvor mye* det gjelder, og at andre årsaker eller syn får plass." }
   ] },
 
-  { navn: "Tretti minutter", ferd: ["kr10-muntlig"], antall: [1, 1, 1, 1, 1], km: "KM14612 KM14614 KM14616", inn: [
+  { navn: "Tretti minutter", ferd: ["kr10-muntlig"], antall: [1, 0, 1, 1, 1], km: "KM14612 KM14614 KM14616", inn: [
     `Muntlig eksamen er en samtale med noen som vil finne ut hva du kan. Det er alt. Den er uvant fordi de fleste ikke snakker om religion og etikk med to voksne som skriver ned det de sier.
 
     ### Slik er reglene
@@ -171,7 +169,7 @@ return [
   ] },
 
   { navn: "Test deg selv", inn: [
-    `Kommunehuset, torsdag 10. juni, ti på seks. Stolen din står ikke ved veggen lenger. Den står ved bordet, mellom Oskar og Kari.
+    `Rådhuset, torsdag 10. juni, ti på seks. Stolen din står ikke ved veggen lenger. Den står ved bordet, mellom Oskar og Kari.
 
     «Sverre Hauan har brukket ankelen», sier Birger. «Han gikk ut for å se på den nye rundkjøringen. Det var ingen biler. Det var fortauskanten.»
 
@@ -189,13 +187,13 @@ return [
     S.H.
 
     PS. De skriver på nettet at jeg er feig. Jeg er blitt kalt verre ting av folk med pølse i hånda.` },
-    { tab: [["Sak", "Det beste for", "Det beste mot"], ["1 Kirken", "Et rom som står tomt, er ikke til trøst for noen.", "Det betyr noe for folk som aldri går dit, at det er der."], ["2 Jubileet", "Vi bør vite hvor vi kommer fra.", "Den som feirer, slutter ofte å spørre."], ["3 Rampa", "Fjorten jobber er fjorten familier.", "Et sted kan ikke si nei selv."], ["4 Markeringen", "I kirken vet folk hva de skal gjøre.", "På kaia trenger ingen late som."], ["5 Badet", "Åpent for alle hjelper ikke den som aldri kommer.", "Det vi deler, gjør oss til en by."]], t: "Fra notatboka, side 1" },
-    { tab: [["Sak", "Det beste for", "Det beste mot"], ["6 Sketsjen", "En vits som tåler dagen etter, er bedre.", "Ingen lærer å ta ansvar av å bli rettet på."], ["7 Embla", "Hun sover. Det gjorde hun ikke før.", "Trøst som er bygget på en løgn, må passes på hver natt."], ["9 Taket", "Vi vet nok til å spørre.", "Den som venter på rene hender, får ikke gjort så mye."], ["10 Kontoen", "Noen må si at det ikke var sant.", "Et svar er også ved på bålet."]], t: "Fra notatboka, side 2. Sak 8 har fått en egen side, der det bare står: *Hvilken kamp?*" },
+    { tab: [["Sak", "Det beste for", "Det beste mot"], ["1\u00a0Kirken", "Et rom som står tomt, er ikke til trøst for noen.", "Det betyr noe for folk som aldri går dit, at det er der."], ["2\u00a0Jubileet", "Vi bør vite hvor vi kommer fra.", "Den som feirer, slutter ofte å spørre."], ["3\u00a0Rampa", "Fjorten jobber er fjorten familier.", "Et sted kan ikke si nei selv."], ["4\u00a0Kaia", "I kirken vet folk hva de skal gjøre.", "På kaia trenger ingen late som."], ["5\u00a0Badet", "Åpent for alle hjelper ikke den som aldri kommer.", "Det vi deler, gjør oss til en by."]], t: "Fra notatboka, side 1" },
+    { tab: [["Sak", "Det beste for", "Det beste mot"], ["6\u00a0Sketsjen", "En vits som tåler dagen etter, er bedre.", "Ingen lærer å ta ansvar av å bli rettet på."], ["7\u00a0Embla", "Hun sover. Det gjorde hun ikke før.", "Trøst bygget på en løgn må passes på hver natt."], ["9\u00a0Taket", "Vi vet nok til å spørre.", "Den som venter på rene hender, får lite gjort."], ["10\u00a0Kontoen", "Noen må si at det ikke var sant.", "Et svar er også ved på bålet."]], t: "Side 2. Sak 8 har en egen side, der det bare står: *Hvilken kamp?*" },
     `Klokka slår seks. Birger trekker tre lapper som skal svare på spørsmålet. Den første er nummer 4. Den andre er nummer 9. Den tredje er nummer 7.
 
     Alle ser på deg.`,
     { gjor: "Svar på spørsmålet, høyt, i fire eller fem minutter: **Må vi være enige om hva som er sant, for å bli enige om hva som er rett?** Bruk minst to saker fra boka, én kilde du kan si noe om, og ett motargument. Be så en annen om å stille tre spørsmål. Du kan bruke notatboka.", navn: "Din tur" },
-    `Etterpå deles stemmesedlene ut. Terje Krogh sitter lenge med sin. Det var han som sa at det var feigt.
+    `Stemmesedlene deles ut. Terje Krogh sitter lenge med sin. Det var han som kalte det feigt.
 
     «Den er blank», sier Birger når han teller.
 
@@ -230,8 +228,8 @@ return [
     "Spør alltid om kilden *passer til spørsmålet*. KI kan foreslå, men alt du vil si, må du ha funnet et sted til.",
     "Et **resonnement** er en rekke: påstand, begrunnelse, eksempel, motargument og avveining.",
     "Et **premiss** er det argumentet tar for gitt. Gjør påstanden mindre, så den tåler mer.",
-    "Et godt muntlig svar bruker ett eksempel til mer, viser variasjon og tåler et motargument.",
+    "Et godt muntlig svar får mye ut av ett eksempel, viser variasjon og tåler et motargument.",
     "Det er lov å si «Det vet jeg ikke, men jeg vet at …»."
-  ] }
+  ], samf: ledd() }
 ]; }];
 }

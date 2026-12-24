@@ -219,7 +219,7 @@ BOKER["matte-10"].mer = [...(BOKER["matte-10"].mer || []), () => [
   { navn: "Test deg selv", inn: [
       D`Amira viste kurven til de andre. «750 kroner gir mest», sa hun. «Vi setter ned prisen.»
 
-      Jesper så på den lenge. «Mest på *én* dag», sa han til slutt. «Men vi har bare tjue voksensykler igjen, ikke uendelig mange. Selger vi alle for 900, får vi 18 000. Selger vi dem for 750, får vi 15 000. Spørsmålet er om vi rekker det før juni.»
+      Jesper så på den lenge. «Mest på *én* dag», sa han til slutt. «Men vi har bare femten voksensykler igjen, ikke uendelig mange. Selger vi alle for 900, får vi 13 500. Selger vi dem for 750, får vi 11 250. Spørsmålet er om vi rekker det før juni.»
 
       Begge hadde rett. Funksjonen til Amira svarte riktig på spørsmålet hun stilte: *Hvilken pris gir mest per salgsdag?* Det var bare ikke det spørsmålet de trengte svar på. De bestemte seg for å holde prisen på 900 kroner til våren, og heller sette den ned den siste dagen.`,
       { f: PRIS(M => L(M.X(7.5), M.Y(0), M.X(7.5), M.Y(56.25), { f: "rod", stiplet: true }) + L(M.X(9), M.Y(0), M.X(9), M.Y(54), { f: "gronn", stiplet: true }) + C(M.X(9), M.Y(54), 5, "gronn", { k: "gronn" }) + C(M.X(7.5), M.Y(56.25), 5, "rod", { k: "rod" }) + tx(M.X(7.2), M.Y(60), "750 kr", { f: "rod" }) + tx(M.X(9.5), M.Y(56), "900 kr", { f: "gronn", a: "start" }), { h: 260 }), t: "Forskjellen på en salgsdag er 225 kroner." },

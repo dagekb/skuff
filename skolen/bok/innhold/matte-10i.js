@@ -93,7 +93,7 @@ BOKER["matte-10"].mer = [...(BOKER["matte-10"].mer || []), () => [
       O(3, D`Tegn en rettvinklet trekant med en vinkel på 25°. Mål, og finn begge forholdene. Sammenlikn med en annen som har tegnet en større trekant.`, D`Motstående : hosliggende $\approx 0,47$ og motstående : hypotenus $\approx 0,42$. Alle skal få omtrent det samme.`),
       O(3, D`Høyden i en likesidet trekant er 9 cm. Finn siden og arealet.`, D`$9:0,866\approx 10,4$ cm. Arealet er ca. $\frac{10,4\cdot 9}{2}\approx 46,8$ cm².`),
       O(4, D`Hvorfor kan motstående : hypotenus aldri bli større enn 1, mens motstående : hosliggende kan bli så stort du vil?`, D`Hypotenusen er alltid den lengste siden. Den hosliggende kateten kan derimot bli så kort du vil når vinkelen nærmer seg 90°.`),
-      O(4, D`Gjør om til hele tall og sammenlikn: en rampe som stiger 1 : 15, en vei med 8 % stigning og en trapp med trinn på 17 cm opp og 28 cm inn.`, D`Ca. 6,7 %, 8 % og ca. 60,7 %. Trappa har omtrent 31° stigning.`),
+      O(4, D`Gjør om til prosent og sammenlikn: en rampe som stiger 1 : 15, en vei med 8 % stigning og en trapp med trinn på 17 cm opp og 28 cm inn.`, D`Ca. 6,7 %, 8 % og ca. 60,7 %. Trappa har omtrent 31° stigning.`),
       O(5, D`Du ser toppen av et fjell i 30° over vannrett. Går du 1000 m rett mot fjellet på flat mark, er vinkelen 45°. Hvor høyt er fjellet over deg?`, D`Er høyden $h$, er avstanden til slutt $h$ og i starten $h+1000$. $\frac{h}{h+1000}=0,577$ gir $0,423h=577$, så $h\approx 1360$ m.`)
     ] },
 /* ---------------------------------------------------------------- 9C */
@@ -102,7 +102,7 @@ BOKER["matte-10"].mer = [...(BOKER["matte-10"].mer || []), () => [
       { f: KART({ y: [-1, 8], h: 270 }, M => L(M.X(0), M.Y(0), M.X(1), M.Y(0), { f: "gronn", b: 3 }) + L(M.X(1), M.Y(0), M.X(1), M.Y(7), { f: "gronn", b: 3, stiplet: true }) + L(M.X(0), M.Y(0), M.X(1), M.Y(7), { f: "bla", b: 3 }) + tx(M.X(1) + 8, M.Y(3.4), "7", { s: 16, f: "gronn", a: "start" })), t: "Fra A til C: 1 bort og 7 opp. Linja er hypotenusen." },
       D`Hvor langt er det i luftlinje fra skolen til kaia? Gå først bortover, så oppover. Det gir en rettvinklet trekant, og resten er Pytagoras: $d^2=1^2+7^2=50$, så $d\approx 7,07$ ruter, altså omtrent 710 meter.
 
-      For to punkter $(x_1,y_1)$ og $(x_2,y_2)$ er katetene $x_2-x_1$ og $y_2-y_1$. Det spiller ingen rolle hvilket punkt du begynner med. Bytter du om, får differansen motsatt fortegn, men kvadratet er det samme. Luftlinja er den korteste veien som finnes. Til fots måtte de følge gatene, og da ble det nærmere én kilometer. Slik er det nesten alltid: Avstanden i koordinatsystemet er en *nedre grense* for hvor langt det er å gå.
+      For to punkter $(x_1,y_1)$ og $(x_2,y_2)$ er katetene $x_2-x_1$ og $y_2-y_1$. Det spiller ingen rolle hvilket punkt du begynner med. Bytter du om, får differansen motsatt fortegn, men kvadratet er det samme. Luftlinja er den korteste veien som finnes. Til fots må du følge gatene, og da blir det nærmere én kilometer. Slik er det nesten alltid: Avstanden i koordinatsystemet er en *nedre grense* for hvor langt det er å gå.
 
       ### Midt imellom
       Fra $x_1$ til $x_2$ er det $x_2-x_1$. Midtpunktet ligger halvveis:

@@ -61,7 +61,7 @@ return [
     { grad: 5, sp: "Bør et urfolk kunne si nei til bygging på et sted som er hellig for dem, også når det ikke finnes spor der? Drøft med minst to argumenter på hver side, og foreslå en regel som kunne vært brukt i flere saker.", svar: "For eksempel: For: Spor mangler ofte fordi steder ble ødelagt eller holdt hemmelig. Å måtte bevise det for dem som ødela det, er urimelig. Mot: Andre trenger å vite hva som gjelder, og hvem som helst kunne si at noe er hellig. Bygda trenger arbeid. En mulig regel: Et nei fra dem som kan vise at stedet betyr noe gjennom navn, fortellinger eller bruk, må respekteres hvis det finnes et annet sted å bygge. Finnes det ikke, må saken avgjøres av noen som ikke tjener på den. Den må også prøves mot andre: Ville regelen vært riktig for en kristen eller muslimsk gravplass?" }
   ] },
 
-  { navn: "Vekkelsen som snakket språket", ferd: ["kr10-urfolk"], antall: [2, 1, 1, 1, 2], km: "KM14614 KM14623", inn: [
+  { navn: "Vekkelsen som snakket språket", ferd: ["kr10-urfolk"], antall: [2, 1, 1, 1, 1], km: "KM14614 KM14623", inn: [
     `Johannes er **læstadianer**. Det sa han på det tredje møtet, da noen spurte hvorfor han aldri tok seg en øl med de andre etterpå. Han sa det omtrent som om han fortalte at han brukte størrelse 44 i sko.
 
     Den kristne bevegelsen han hører til, begynte med en prest som var interessert i planter.

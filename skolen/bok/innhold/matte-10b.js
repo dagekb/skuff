@@ -165,7 +165,7 @@ BOKER["matte-10"].mer = [...(BOKER["matte-10"].mer || []), () => [
       O(1, D`Løs: a) $y=x+2$ og $3x+y=14$ b) $2x+5y=16$ og $-2x+y=-4$`, D`a) $x=3$, $\;y=5$ b) $x=3$, $\;y=2$`),
       O(1, D`Er $(2,-1)$ en løsning på $3x+2y=4$ og $x-y=1$?`, D`Nei. $6-2=4$ stemmer, men $2-(-1)=3$.`),
       O(2, D`En penn og to viskelær koster 34 kr. To penner og ett viskelær koster 47 kr. Finn prisene.`, D`Pennen koster 20 kr og viskelæret 7 kr.`),
-      O(3, D`Den siste salgsdagen var alt satt ned: 300 kr for barnesykler og 750 kr for voksensykler. Tre sykler ble solgt for 1800 kr. Hvilke?`, D`1 barnesykkel og 2 voksensykler.`),
+      O(3, D`På den siste salgsdagen var alt satt ned: 300 kr for barnesykler og 750 kr for voksensykler. Tre sykler ble solgt for 1800 kr. Hvilke?`, D`1 barnesykkel og 2 voksensykler.`),
       O(3, D`Løs $4x-3y=10$ og $6x+5y=-4$.`, D`$x=1$ og $y=-2$`),
       O(4, D`Et rektangel har omkrets 46 cm. Gjør du det 3 cm kortere og 2 cm bredere, blir det et kvadrat. Finn arealet.`, D`$l+b=23$ og $l-3=b+2$ gir $l=14$ og $b=9$. Arealet er 126 cm².`),
       O(4, D`Amira og Khalid starter samtidig fra hver sin ende av en 21 km lang vei. Hun sykler i 20 km/t og han i 15 km/t. Når og hvor møtes de? Løs som to linjer: avstanden fra Amiras start etter $t$ timer.`, D`$s=20t$ og $s=21-15t$ gir $t=0,6$ time (36 minutter) og $s=12$ km fra der Amira startet.`),

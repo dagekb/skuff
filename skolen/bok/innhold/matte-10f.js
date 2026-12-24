@@ -152,7 +152,7 @@ BOKER["matte-10"].mer = [...(BOKER["matte-10"].mer || []), () => [
         D`Renter: $15\,000\cdot 0,017=255$ kroner, uansett hvor mye han betaler.`,
         D`**Avdraget** er resten, altså det gjelden synker med: 45, 245 eller 1245 kroner.`,
         D`Betaler han 300 kroner, går 85 % av pengene til renter.`] },
-      { f: kurve([["300 kr", GJELD(300), "rod"], ["500 kr", GJELD(500), "oransje"], ["1500 kr", GJELD(1500), "gronn"]], { x: [0, 24], y: [0, 16000], steg: 3, stegY: 4000, b: 440, h: 270 }), t: "Gjelden måned for måned når han betaler 300, 500 eller 1500 kroner." },
+      { f: inni(kurve([["300 kr", GJELD(300), "rod"], ["500 kr", GJELD(500), "oransje"], ["", GJELD(1500), "gronn"]], { x: [0, 24], y: [0, 16000], steg: 3, stegY: 4000, b: 440, h: 270 }), tx(154, 142, "1500 kr", { s: 15, f: "gronn", a: "start" })), t: "Gjelden måned for måned når han betaler 300, 500 eller 1500 kroner." },
       { tab: [["Betaler per måned", "Tid", "Til sammen", "Lånet koster"], ["300 kr", "113 måneder", "33 763 kr", "18 763 kr"], ["500 kr", "43 måneder", "21 160 kr", "6160 kr"], ["1000 kr", "18 måneder", "17 465 kr", "2465 kr"], ["1500 kr", "12 måneder", "16 581 kr", "1581 kr"]], t: "15 000 kroner med 1,7 % rente per måned, når kortet ikke brukes til noe nytt." },
       D`Med 300 kroner i måneden tar det over ni år, og han betaler mer enn det dobbelte av det han lånte. Minstebeløpet er altså lavt av en grunn: Den som låner bort pengene, tjener mest når det går sakte. Broren satte opp en plan med 1500 kroner i måneden og klippet kortet i to.
 
@@ -228,7 +228,7 @@ BOKER["matte-10"].mer = [...(BOKER["matte-10"].mer || []), () => [
       Et **budsjett** er en plan for pengene. Et **regnskap** viser hva som virkelig skjedde. Forskjellen mellom dem heter **avvik**.`,
       { f: `<div style="font-size:.78em">${ark([["Per måned", "Budsjett", "Sept.", "Avvik"], ["Stipend", "7015", "7015", "=C2-B2"], ["Hjelp", "2500", "2500", "=C3-B3"], ["Jobb", "3000", "3420", "=C4-B4"], ["Husleie", "-5200", "-5200", "=C5-B5"], ["Mat", "-4120", "-4585", "=C6-B6"], ["Klær m.m.", "-1660", "-890", "=C7-B7"], ["Mobil", "-300", "-300", "=C8-B8"], ["Reiser", "-850", "-1240", "=C9-B9"], ["Fritid", "-900", "-1105", "=C10-B10"], ["Igjen", "=SUM(B2:B10)", "=SUM(C2:C10)", "=C11-B11"]], ["B11", "C11"])}</div>`, t: "Utgiftene er skrevet med minus. Da er summen det som er igjen. Klær m.m. er klær og personlig pleie, og husleia er med strøm." },
       D`Hvor kommer tallene fra? Stipendet er bestemt, og husleia står i kontrakten. Beløpene til mat, klær og pleie har hun fra *referansebudsjettet* til forskningsinstituttet SIFO (tall fra mai 2026 for en jente på 15–17 år). Det viser hva et nøkternt, vanlig forbruk koster. Resten har hun anslått selv.`,
-      { eks: D`a) Hva blir B11, C11 og D11? b) Hva forteller avvikene?`, los: [
+      { eks: D`Les av arket: a) Hva blir B11, C11 og D11? b) Hva forteller avvikene?`, los: [
         D`a) Inntekter i budsjettet: $7015+2500+3000=12\,515$. Utgifter: 13 030. B11 blir $-515$.`,
         D`September: $12\,935-13\,320=-385$. D11 er $-385-(-515)=130$. Det gikk 130 kroner bedre enn planlagt.`,
         D`b) Hun tjente 420 mer og brukte 770 mindre på klær. Men mat, reiser og fritid ble til sammen $465+390+205=1060$ kroner dyrere. Klær må hun kjøpe en annen måned.`] },
@@ -344,6 +344,6 @@ BOKER["matte-10"].mer = [...(BOKER["matte-10"].mer || []), () => [
     D`Lån: Rentene regnes av restgjelden. Betaler du bare litt mer enn rentene, blir lånet svært dyrt.`,
     D`Et budsjett er en plan, og et regnskap viser hva som skjedde. Avviket forteller hva du bør endre.`,
     D`En undersøkelse trenger et spørsmål med tall, en plan, kilder og et ærlig svar om det som er usikkert.`],
-  samf: svg(560, 150, [["Brutto", "det du tjener", "bla"], ["Netto", "etter skatt", "gronn"], ["Faste utgifter", "bolig, abonnement", "gul"], ["Variable", "mat, klær, fritid", "oransje"], ["Buffer", "og sparing", "turkis"]].map(([a, b, f], i) => R(6 + i * 112, 30, 98, 74, f, { o: .4 }) + tx(55 + i * 112, 62, a, { s: i === 2 ? 13.5 : 17 }) + tx(55 + i * 112, 84, b, { s: 11.5, v: 500 }) + (i < 4 ? L(105 + i * 112, 67, 116 + i * 112, 67, { b: 2.4 }) : "")).join("") + tx(280, 132, "Pengene går gjennom hånda di i denne rekkefølgen. Du kan sette bufferen først.", { s: 14, v: 500 }), "Fem ruter: brutto, netto, faste utgifter, variable utgifter, buffer og sparing", 600) }
+  samf: svg(560, 150, [["Brutto", "det du tjener", "bla"], ["Netto", "etter skatt", "gronn"], ["Faste utgifter", "husleie, mobil", "gul"], ["Variable", "mat, klær, fritid", "oransje"], ["Buffer", "og sparing", "turkis"]].map(([a, b, f], i) => R(6 + i * 112, 30, 98, 74, f, { o: .4 }) + tx(55 + i * 112, 62, a, { s: i === 2 ? 13.5 : 17 }) + tx(55 + i * 112, 84, b, { s: 11.5, v: 500 }) + (i < 4 ? L(105 + i * 112, 67, 116 + i * 112, 67, { b: 2.4 }) : "")).join("") + tx(280, 132, "Pengene går gjennom hånda di i denne rekkefølgen. Du kan sette bufferen først.", { s: 14, v: 500 }), "Fem ruter: brutto, netto, faste utgifter, variable utgifter, buffer og sparing", 600) }
 ]];
 }

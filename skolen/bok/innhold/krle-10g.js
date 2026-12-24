@@ -1,5 +1,5 @@
 /* KRLE 10, kapittel 7: etiske ideer og filosofi brukt på en samtalerobot (KM14625, KM14626). Sykehjemmet, beboeren og roboten Embla er diktet opp.
-   Kilder: demenskartet.no (2020), Kants artikkel om løgn (1797), Maimonides: Lover om gaver til de fattige 10,7–14, Singer (1972), Nobelprize.org.
+   Kilder: Folkehelseinstituttet (2025), Kants artikkel om løgn (1797), Maimonides: Lover om gaver til de fattige 10,7–14, Singer (1972), Nobelprize.org.
    Muhammed er omtalt, ikke tegnet. */
 {
 BOKER["krle-10"].mer = [...(BOKER["krle-10"].mer || []), () => { const v = BOKER["krle-10"].v(), { FA, S, INK, SVAK, P, L, C, E, R, G, TX, TL, fig, pil, lys, mork, sak, stemmer, kort, TEGN } = v;
@@ -9,6 +9,8 @@ const rom9 = () => fig(640, 250, R(4, 4, 632, 242, "#33465a", 10) + P("M4 186H63
 const kjede = () => { const l = [["Selskapet", "lager stemmen", "som sier ja"], ["Kommunen", "kjøper den,", "sparer penger"], ["Nattevakten", "slår den på", "klokka 22"], ["Embla", "sier: «Ja,", "jeg er her»"]]; return fig(640, 128, l.map(([t, a, b], i) => { const x = 4 + i * 162; return R(x, 8, 140, 104, i === 3 ? "#dcefec" : "#fffefa", 8, 2.4, i === 3 ? FA.fjord : FA.natt) + TX(x + 70, 38, t, { s: 18.5, v: 800, f: S }) + TL(x + 70, 68, [a, b], { s: 17, v: 500, f: S, lh: 23 }) + (i < 3 ? pil(x + 142, 60, x + 160, 60, FA.rod, 3.4) : ""); }).join(""), { maks: 620, alt: "Fire ruter med piler mellom. Selskapet lager stemmen som sier ja. Kommunen kjøper den og sparer penger. Nattevakten slår den på klokka 22. Embla sier: «Ja, jeg er her»." }); };
 // Maimonides' åtte trinn
 const stige = () => { const l = ["Gi motvillig", "Gi for lite, men vennlig", "Gi når noen spør", "Gi før noen spør", "Mottakeren vet hvem du er, ikke omvendt", "Du vet hvem som får, ikke omvendt", "Ingen av dere vet hvem den andre er", "Hjelp så den andre ikke trenger mer hjelp"]; const h = 37; return fig(640, l.length * h + 14, l.map((t, i) => { const y = 6 + (l.length - 1 - i) * h, x = 6 + i * 25; return R(x, y, 628 - i * 25, h - 5, i === 7 ? lys(FA.gul, .45) : lys(FA.natt, .9 - i * .06), 4, 1.8, FA.natt) + TX(x + 20, y + 23, String(i + 1), { s: 18.5, v: 800, f: S }) + TX(x + 42, y + 23, t, { a: "start", s: 18, v: 500, f: S }); }).join(""), { maks: 600, alt: "Trapp med åtte trinn. " + l.map((t, i) => `${i + 1}: ${t}`).join(". ") + "." }); };
+// Oppsummering: fire tenkemåter rundt nattbordet
+const fire = () => { const b = (x, y, n, sp, o, f) => R(x, y, 286, 126, lys(f, .86), 9, 2.2, f) + TX(x + 14, y + 28, n, { a: "start", s: 18.5, v: 800, f: S }) + TL(x + 14, y + 54, sp, { a: "start", s: 17, v: 600, f: S, lh: 22 }) + TL(x + 14, y + 100, o, { a: "start", s: 17, v: 400, f: S, k: 1, lh: 20 }); return fig(640, 284, L("M320 20V264", FA.graa, 2, `stroke-dasharray="2 9"`) + b(4, 6, "Plikt (Kant)", ["Kan jeg ville at alle gjør", "det samme?"], ["Overser kanskje: følgene"], FA.natt) + b(350, 6, "Følger (Mill)", ["Hva gir mest lykke for flest,", "over tid?"], ["Overser kanskje: de få"], FA.fjord) + b(4, 152, "Dyd (Aristoteles)", ["Hva slags menneske blir jeg", "av dette?"], ["Overser kanskje: hva nå?"], FA.gul) + b(350, 152, "Nærhet (Løgstrup)", ["Hva holder jeg av den", "andres liv i hånden?"], ["Overser kanskje: de langt borte"], FA.rod) + C(320, 142, 45, "#fffefa", 2.4, FA.graa) + R(293, 115, 54, 54, "#f4f6f7", 13, 2.6) + R(301, 124, 38, 25, FA.natt, 7) + C(312, 136, 3.8, "#8fe0d8") + C(328, 136, 3.8, "#8fe0d8") + L("M310 159H330", FA.graa, 3.4), { maks: 640, alt: "Roboten Embla i midten, med fire tenkemåter rundt. Plikt, Kant: Kan jeg ville at alle gjør det samme? Overser kanskje følgene. Følger, Mill: Hva gir mest lykke for flest, over tid? Overser kanskje de få. Dyd, Aristoteles: Hva slags menneske blir jeg av dette? Overser kanskje hva jeg skal gjøre nå. Nærhet, Løgstrup: Hva holder jeg av den andres liv i hånden? Overser kanskje dem som er langt borte." }); };
 return [
 /* ============================== 7 ============================== */
 { navn: "Stemmen på rom 9", f: sak(7, "Skal Elvesund sykehjem fortsette med samtaleroboten Embla?", ["Ja", "Ja, hvis den sier hva den er", "Nei"], TEGN.robot()),
@@ -20,7 +22,7 @@ return [
 
     På rom 9 bor Borghild Eide. Hun er 91 år og har demens. Om natten spør hun etter søsteren sin, Åse. Åse døde i 2009. Før Embla kom, gråt Borghild de fleste netter. Nå snakker de sammen til hun sovner.
 
-    Embla har aldri sagt at den er Åse. Den har heller aldri sagt at den *ikke* er det.
+    Embla har aldri sagt at den er Åse. Heller ikke at den *ikke* er det.
 
     Datteren til Borghild vil at boksen skal bli. Sønnen vil at den skal ut. Begge har skrevet til panelet. Begge brevene er kjærlige, og de er to sider hver.
 
@@ -195,6 +197,6 @@ return [
     "Sammenlign etiske skikkelser på ett felles punkt. **Agape**, **karuna**, **zakat** og **likeverd** fører ofte til samme handling med ulik begrunnelse.",
     "**Maimonides** ordnet hjelp i åtte trinn. Øverst er hjelpen som gjør at den andre klarer seg selv.",
     "Hold **idéen** og **personen** fra hverandre."
-  ] }
+  ], samf: fire() }
 ]; }];
 }

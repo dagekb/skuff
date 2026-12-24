@@ -13,7 +13,7 @@ BOKER["matte-10"].mer = [...(BOKER["matte-10"].mer || []), () => [
 
     «Dette kan maskinen gjøre», sa Amira. Hun hadde lært Python på skolen. Et program gjør ikke feil av å være trøtt. Det gjør nøyaktig det du har skrevet, og det kan være et problem i seg selv: Har du skrevet noe annet enn det du mente, får du et galt svar på et millisekund.
 
-    I dette kapitlet handler det mest om å *lese* kode. De fleste kommer til å bruke programmer andre har laget, av mennesker eller av kunstig intelligens. Da er det nyttig å kunne se om de gjør det de skal.`],
+    I dette kapitlet handler det mest om å *lese* kode. De fleste kommer til å bruke programmer andre har laget, enten det er mennesker eller kunstig intelligens. Da er det nyttig å kunne se om de gjør det de skal.`],
   del: [
 /* ---------------------------------------------------------------- 8A */
   { navn: "Les koden", ferd: ["m10-kode"], antall: [1, 1, 1, 1, 0], inn: [
@@ -45,7 +45,7 @@ BOKER["matte-10"].mer = [...(BOKER["matte-10"].mer || []), () => [
       O(3, D`Følg programmet med en tabell. Hvor mange linjer skriver det?`, D`Tre linjer: 40, 20 og 10. Når $x$ er 5, er ikke $x>5$ sant, og løkka stopper.`, { f: kode(["x = 40", "while x > 5:", "    print(x)", "    x = x // 2"], { feil: true }) }),
       O(3, D`I eksempelet la programmet sammen prisene for tre jobber. Hva må endres hvis det skal finne *gjennomsnittet*?`, D`Siste linje: *print(total / 3)*. Bedre: lagre lista i en variabel *l* og bruk *len(l)*, så virker det for alle lengder.`),
       O(4, D`Hva skriver programmet for *n = 5*? Skriv en formel for svaret med $n$.`, D`15. Summen av tallene fra 1 til $n$: $\frac{n(n+1)}{2}$`, { f: kode(["n = 5", "k = 0", "for i in range(1, n + 1):", "    for j in range(i):", "        k = k + 1", "print(k)"], { feil: true }) }),
-      O(5, D`Skriv en Python-funksjon *trinnskatt(lonn)* for 2027 som gir 0 opp til 235 150, 1,7 % av det som er over opp til 331 050, og i tillegg 4,0 % av det som er over 331 050. (Se bort fra høyere trinn.) Hva gir den for 480 000?`, D`Med *if lonn <= 235150: return 0*, *elif lonn <= 331050: return (lonn - 235150) * 0.017* og *else: return 95900 * 0.017 + (lonn - 331050) * 0.04*. Svaret er 7588,30.`)
+      O(5, D`Skriv en Python-funksjon *trinnskatt(lonn)* for 2027 som gir 0 opp til 235 150, 1,7 % av det som er over opp til 331 050, og i tillegg 4,0 % av det som er over 331 050. (Se bort fra høyere trinn.) Hva gir den for 480 000?`, D`Med *if lonn <= 235150: return 0*, *elif lonn <= 331050: return (lonn - 235150) \* 0.017* og *else: return 95900 \* 0.017 + (lonn - 331050) \* 0.04*. Svaret er 7588,30.`)
     ] },
 /* ---------------------------------------------------------------- 8B */
   { navn: "Forklar og finn feilen", ferd: ["m10-python"], antall: [1, 1, 1, 1, 1], inn: [
@@ -81,7 +81,7 @@ BOKER["matte-10"].mer = [...(BOKER["matte-10"].mer || []), () => [
       O(1, D`Skrivefeil, kjørefeil eller tankefeil? a) Du deler på antallet i en tom liste. b) Du har glemt kolon etter *while x > 0*. c) Du har skrevet 0.25 i stedet for 1.25 når prisen skal øke med 25 %.`, D`a) kjørefeil b) skrivefeil c) tankefeil`),
       O(2, D`Forklar med én setning hva programmet gjør. Hva skriver det?`, D`Det teller hvor mange av salgsdagene som ga 4000 kr eller mer. Det skriver 3.`, { f: kode(["salg = [6600, 1700, 1200, 3500, 5300, 4000]", "a = 0", "for s in salg:", "    if s >= 4000:", "        a = a + 1", "print(a)"], { feil: true }) }),
       O(3, D`Programmet skal legge sammen tallene fra 1 til 10. Det skriver 45. Hva er feil?`, D`*range(1, 10)* stopper på 9. Det skal stå *range(1, 11)*, og svaret er 55.`, { f: kode(["s = 0", "for i in range(1, 10):", "    s = s + i", "print(s)"], { feil: true }) }),
-      O(3, D`Programmet skal sette ned prisen med 20 % og så legge på 25 % avgift. Hva skriver det? Hvilken feil er det?`, D`420.0. Avgiften er regnet av prisen *før* avslaget. Linje 3 skal være *avgift = ny * 0.25*, og svaret blir 400.0.`, { f: kode(["pris = 400", "ny = pris * 0.8", "avgift = pris * 0.25", "print(ny + avgift)"], { feil: true }) }),
+      O(3, D`Programmet skal sette ned prisen med 20 % og så legge på 25 % avgift. Hva skriver det? Hvilken feil er det?`, D`420.0. Avgiften er regnet av prisen *før* avslaget. Linje 3 skal være *avgift = ny \* 0.25*, og svaret blir 400.0.`, { f: kode(["pris = 400", "ny = pris * 0.8", "avgift = pris * 0.25", "print(ny + avgift)"], { feil: true }) }),
       O(4, D`Løkka stopper aldri. Hvorfor? Rett den på to måter.`, D`$x$ blir 10, 7, 4, 1, $-2$ … og er aldri nøyaktig 0. Bruk *while x > 0*, eller la steget være 1, 2, 5 eller 10.`, { f: kode(["x = 10", "while x != 0:", "    print(x)", "    x = x - 3"], { feil: "uendelig" }) }),
       O(4, D`En elev skal finne ut om et tall er primtall. Prøv programmet med 7, 9 og 1. Når svarer det feil?`, D`7: True. 9: False. 1: True, men 1 er ikke et primtall. Legg til *if n < 2: return False*.`, { f: kode(["def primtall(n):", "    for d in range(2, n):", "        if n % d == 0:", "            return False", "    return True"], { feil: true }) }),
       O(5, D`Lag et kort program med én tankefeil. Skriv hva det *skal* gjøre, og la en annen finne feilen uten å kjøre det.`, D`Åpen oppgave. Gode steder å gjemme en feil: grensen i *range*, > i stedet for >=, en variabel som ikke blir satt til null, eller en linje med feil innrykk.`)
@@ -97,7 +97,7 @@ BOKER["matte-10"].mer = [...(BOKER["matte-10"].mer || []), () => [
       { eks: D`Regn ut $n^3-n$ for noen hele tall. Er det noe de har felles?`, f: kode(["for n in range(2, 9):", "    print(n ** 3 - n, end=\" \")"], { ut: ["6 24 60 120 210 336 504"] }), los: [
         D`*For hånd:* $2^3-2=6$ og $3^3-3=24$. Programmet stemmer med det.`,
         D`*Mønster:* Alle er i 6-gangen. Hypotese: $n^3-n$ er delelig med 6 for alle hele tall $n$.`,
-        D`*Prøv flere:* Et program kan sjekke at *(n ** 3 - n) % 6* er 0 for alle tall til 1000. Det gjør det.`,
+        D`*Prøv flere:* Et program kan sjekke at *(n \*\* 3 - n) % 6* er 0 for alle tall til 1000. Det gjør det.`,
         D`*Bevis:* $n^3-n=n(n^2-1)=(n-1)\cdot n\cdot (n+1)$ etter konjugatsetningen. Det er tre hele tall på rad. Minst ett av dem er partall, og ett er i 3-gangen. Da er produktet delelig med både 2 og 3, altså med 6.`] },
       D`Hvorfor trengte vi steg 5? Programmet hadde jo prøvd tusen tall. Se på dette, som Amira viste de andre i en pause.`,
       { eks: D`Er $n^2-n+41$ alltid et primtall?`, f: kode(["def primtall(n):", "    if n < 2:", "        return False", "    for d in range(2, n):", "        if n % d == 0:", "            return False", "    return True", "", "n = 1", "while primtall(n ** 2 - n + 41):", "    n = n + 1", "print(n, n ** 2 - n + 41)"], { ut: ["41 1681"] }), los: [
@@ -115,7 +115,7 @@ BOKER["matte-10"].mer = [...(BOKER["matte-10"].mer || []), () => [
     ], oppg: [
       O(1, D`Finn et moteksempel til påstanden: «Alle oddetall større enn 1 er primtall.»`, D`$9=3\cdot 3$. Også 15, 21 og 25 passer.`),
       O(2, D`Programmet skriver 1, 9, 36, 100 og 225. Skriv en hypotese. Hva blir det neste?`, D`Alle er kvadrattall: $1^2$, $3^2$, $6^2$, $10^2$, $15^2$. Det neste er $21^2=441$. (Tallene er summer av kubikktall.)`, { f: kode(["s = 0", "for n in range(1, 6):", "    s = s + n ** 3", "    print(s)"], { feil: true }) }),
-      O(3, D`Hvilke siste sifre kan et kvadrattall ha? Undersøk for hånd eller med *n ** 2 % 10*. Kan 4 238 647 være et kvadrattall?`, D`0, 1, 4, 5, 6 og 9. Nei, for det slutter på 7.`),
+      O(3, D`Hvilke siste sifre kan et kvadrattall ha? Undersøk for hånd eller med *n \*\* 2 % 10*. Kan 4 238 647 være et kvadrattall?`, D`0, 1, 4, 5, 6 og 9. Nei, for det slutter på 7.`),
       O(3, D`Forklar hvorfor det er nok å prøve $n$ fra 0 til 9 når du vil vite hvilke siste sifre $n^2$ kan ha.`, D`Siste siffer i $n^2$ avhenger bare av siste siffer i $n$: $(10a+b)^2=100a^2+20ab+b^2$, og de to første leddene slutter på 0. Da er dette også et *bevis*.`),
       O(4, D`Påstand: $2^n-1$ er et primtall når $n$ er et primtall. Prøv $n=2$, 3, 5, 7 og 11. (Hint: $23\cdot 89$)`, D`3, 7, 31 og 127 er primtall, men $2^{11}-1=2047=23\cdot 89$. Påstanden er falsk.`),
       O(4, D`Ta et kvadrat av et oddetall, og trekk fra 1. Undersøk om svaret alltid er delelig med 8. Bevis det.`, D`$(2k+1)^2-1=4k^2+4k=4k(k+1)$. Ett av tallene $k$ og $k+1$ er partall, så $k(k+1)$ er delelig med 2 og hele uttrykket med 8.`),
@@ -147,20 +147,20 @@ BOKER["matte-10"].mer = [...(BOKER["matte-10"].mer || []), () => [
       Skriver du *print(0.1 + 0.2)*, svarer Python 0.30000000000000004. Maskinen lagrer tall i totallssystemet, og der har 0,1 uendelig mange sifre, slik $\frac{1}{3}$ har hos oss. Feilen er ufattelig liten, men den gjør at *0.1 + 0.2 == 0.3* er *False*. Bruk derfor ikke == på desimaltall. Regner du med penger, kan du regne i hele øre.`,
       { regel: D`Å prøve alt lønner seg når det er få nok muligheter, når svaret er hele tall, eller når du ikke kjenner noen metode. Kontroller med et svar du kan regne ut selv, og skriv hvor programmet lette.`, navn: "Når lønner det seg å prøve alt?" }
     ], oppg: [
-      O(1, D`Hva skriver programmet? Hvilken likning løser det?`, D`4 og 9, på hver sin linje. Likningen er $x^2-13x+36=0$.`, { f: kode(["for x in range(-20, 21):", "    if x ** 2 - 13 * x + 36 == 0:", "        print(x)"], { feil: true }) }),
+      O(1, D`Hva skriver programmet? Hvilken likning løser det?`, D`4 og 9, på hver sin linje. Likningen er $x^2-13x+36=0$.`, { f: kode(["for x in range(-20, 21):", "    y = x ** 2 - 13 * x + 36", "    if y == 0:", "        print(x)"], { feil: true }) }),
       O(2, D`Et program prøver alle hele tall fra $-20$ til 20 i likningen $2x^2-7x+3=0$. Det finner bare $x=3$. Hvorfor?`, D`Den andre løsningen er $x=\frac{1}{2}$, og den er ikke et helt tall.`),
       O(3, D`Et rektangel har omkrets 50 cm og areal 144 cm². Beskriv hvordan et program kan finne sidene. Finn dem.`, D`Prøv $a$ fra 1 til 24, sett $b=25-a$ og sjekk om $a\cdot b=144$. Sidene er 9 cm og 16 cm.`),
       O(3, D`Du har 5-kroner, 10-kroner og 20-kroner. Hvor mange måter kan du betale nøyaktig 40 kr på? Skriv dem opp på en ordnet måte, eller lag et program.`, D`9 måter. Med to 20-kroner: 1. Med én: 0, 1 eller 2 tiere, altså 3. Med ingen: 0 til 4 tiere, altså 5.`),
       O(4, D`Løs $x^3=50$ med halveringsmetoden for hånd. Begynn mellom 3 og 4, og gjør fire runder.`, D`3,5 gir 42,9 (for lite). 3,75 gir 52,7. 3,625 gir 47,6. 3,6875 gir 50,1. Løsningen er mellom 3,625 og 3,6875 ($\sqrt[3]{50}\approx 3,684$).`),
-      O(5, D`Kredittkortgjelden er 15 000 kr, månedsrenta 1,75 % og avdraget 500 kr i måneden, rentene medregnet. Skriv et program som teller månedene til gjelden er borte. Endre så beløpet til 1000 kr.`, D`*while gjeld > 0: gjeld = gjeld * 1.0175 - 500* med teller gir 43 måneder. Med 1000 kr blir det 18 måneder. Dobbelt så mye i måneden gir mindre enn halve tiden, for mer går til avdrag.`)
+      O(5, D`Kredittkortgjelden er 15 000 kr, månedsrenta 1,75 % og avdraget 500 kr i måneden, rentene medregnet. Skriv et program som teller månedene til gjelden er borte. Endre så beløpet til 1000 kr.`, D`*while gjeld > 0: gjeld = gjeld \* 1.0175 - 500* med teller gir 43 måneder. Med 1000 kr blir det 18 måneder. Dobbelt så mye i måneden gir mindre enn halve tiden, for mer går til avdrag.`)
     ] },
 /* ---------------------------------------------------------------- 8E */
   { navn: "Test deg selv", inn: [
-      D`Arket med timer hadde hengt på døra siden mars. Folk skrev 1.30 når de hadde jobbet én time og tretti minutter. I slutten av mai skrev Jesper et program som la sammen alt. Han prøvde det først på tre linjer.`,
+      D`Arket med timer hadde hengt på døra siden september. Folk skrev 1.30 når de hadde jobbet én time og tretti minutter. I slutten av mai skrev Jesper et program som la sammen alt. Han prøvde det først på tre linjer.`,
       { eks: D`Programmet virker, men er svaret riktig?`, f: kode(["timer = [1.30, 0.45, 2.15]", "total = 0", "for t in timer:", "    total = total + t", "print(total)"], { ut: ["3.9"] }), los: [
         D`*Overslag:* 1 t 30 min, 45 min og 2 t 15 min er til sammen 4 t 30 min. Programmet sier 3,9.`,
         D`*Feilen:* 1.30 betyr «én time og tretti minutter» for den som skrev, men 1,3 timer for Python. Det er 1 time og 18 minutter. En time har 60 minutter, ikke 100.`,
-        D`*Rettingen:* Skill timer og minutter. Hele timer er *int(t)*. Minuttene er *round((t - int(t)) * 100)*. De må deles på 60 før de legges til.`] },
+        D`*Rettingen:* Skill timer og minutter. Hele timer er *int(t)*. Minuttene er *round((t - int(t)) \* 100)*. De må deles på 60 før de legges til.`] },
       { f: kode(["timer = [1.30, 0.45, 2.15]", "total = 0", "for t in timer:", "    hele = int(t)", "    minutter = round((t - hele) * 100)", "    total = total + hele + minutter / 60", "print(total)"], { ut: ["4.5"] }), t: "Nå stemmer det: 4,5 timer er 4 timer og 30 minutter." },
       D`Dette er en typisk tankefeil. Koden var riktig skrevet, og regningen var riktig. Det var *betydningen* av tallene som var feil. Hadde Jesper matet inn hele arket med en gang, ville han sett et tall som så fint ut, og ingen ville ha protestert. Timene deres hadde blitt for få, og de hadde aldri fått vite det. Fordi han begynte med tre linjer han kunne regne ut i hodet, fant han feilen på et minutt. Slike små prøver er aldri bortkastet tid i arbeid med kode. De er den raskeste måten å bli trygg på.
 
@@ -178,10 +178,10 @@ BOKER["matte-10"].mer = [...(BOKER["matte-10"].mer || []), () => [
     ], oppg: [
       O(1, D`Hva skriver programmet?`, D`3 9 27 81`, { f: kode(["x = 3", "for i in range(4):", "    print(x, end=\" \")", "    x = x * 3"], { feil: true }) }),
       O(2, D`Sett linjene i riktig rekkefølge, slik at programmet finner hvor mange år det tar før 5000 kr har blitt til 6000 kr med 4 % rente. Hva må stå med innrykk?`, D`Startverdiene (2 og 4), så *while* (1), så 3 og 5 i valgfri rekkefølge, og til slutt 6. Linje 3 og 5 skal ha innrykk. Programmet skriver 5.`, { f: kode(["while p < 6000:", "p = 5000", "aar = aar + 1", "aar = 0", "p = p * 1.04", "print(aar)"], { feil: "stokket" }) }),
-      O(3, D`Forklar hva funksjonen gjør, og hva den gir for 48 og 36.`, D`Den finner det største tallet som går opp i begge (største felles faktor), ved å prøve nedover fra det minste. Svaret er 12.`, { f: kode(["def f(a, b):", "    d = min(a, b)", "    while a % d != 0 or b % d != 0:", "        d = d - 1", "    return d"], { feil: true }) }),
+      O(3, D`Forklar hva funksjonen gjør, og hva den gir for 48 og 36.`, D`Den finner det største tallet som går opp i begge (største felles faktor), ved å prøve nedover fra det minste. Svaret er 12.`, { bred: true, f: kode(["def f(a, b):", "    d = min(a, b)", "    while a % d != 0 or b % d != 0:", "        d = d - 1", "    return d"], { feil: true }) }),
       O(3, D`Er $n^2+n+1$ alltid et primtall? Prøv $n=1$, 2, 3 og 4.`, D`3, 7 og 13 er primtall, men $n=4$ gir $21=3\cdot 7$. Påstanden er falsk.`),
-      O(4, D`Vis for hånd at $n^2+n$ alltid er et partall, og beskriv et program som tester det for tallene 1 til 1000. Hva gir beviset som testen ikke gir?`, D`$n^2+n=n(n+1)$, og ett av to tall på rad er partall. Testen sjekker *(n ** 2 + n) % 2 == 0*. Beviset gjelder også for alle tall over 1000.`),
-      O(5, D`Skriv en funksjon *pris(minutter)* for Runde to som regner 100 kr pluss 150 kr per time, men tar imot tiden i minutter og runder opp til nærmeste påbegynte halvtime. Hvilke fire verdier vil du teste med?`, D`For eksempel: *halve = -(-minutter // 30)* og *return 100 + 75 * halve*. Test med 1 (175), 30 (175), 31 (250) og 60 (250) minutter.`)
+      O(4, D`Vis for hånd at $n^2+n$ alltid er et partall, og beskriv et program som tester det for tallene 1 til 1000. Hva gir beviset som testen ikke gir?`, D`$n^2+n=n(n+1)$, og ett av to tall på rad er partall. Testen sjekker *(n \*\* 2 + n) % 2 == 0*. Beviset gjelder også for alle tall over 1000.`),
+      O(5, D`Skriv en funksjon *pris(minutter)* for Runde to som regner 100 kr pluss 150 kr per time, men tar imot tiden i minutter og runder opp til nærmeste påbegynte halvtime. Hvilke fire verdier vil du teste med?`, D`For eksempel: *halve = (minutter + 29) // 30* og *return 100 + 75 \* halve*. Test med 1 (175), 30 (175), 31 (250) og 60 (250) minutter.`)
     ] }
   ],
   sam: [
