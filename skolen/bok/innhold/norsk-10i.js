@@ -144,7 +144,7 @@ Vilde skrev denne til norsktimen. Hun er **hørende**, men begge foreldrene er d
       { grad: 3, sp: "Forklar hvorfor kvensk står i språkloven mens polsk ikke gjør det, selv om langt flere snakker polsk i Norge.", svar: "Kvensk har lang historie i landet, og staten førte en politikk som skulle fjerne det. Det finnes heller ikke noe annet land som har ansvar for språket. Polsk er hovedspråket i Polen og er ikke truet. Loven måler altså ikke antall brukere, men tilknytning og behov for vern. (Man kan godt mene at også andre språk burde ha rettigheter.)" },
       { grad: 4, sp: "Sammenlign Vildes tekst med utkast 5 av Halvard (kapittel 5). Hvordan forteller de to om å høre til i et språk? Skriv 150 ord.", svar: "Et godt svar begynner med et felles spørsmål. Begge viser språket gjennom små, fysiske ting: lyset og gulvet hos Vilde, bordene og maten hos Halvard. Halvard skriver om et *vi* som ble synlig først da det var truet. Vilde står mellom to grupper og ser begge utenfra. Bruk ett kort sitat fra hver." },
       { grad: 5, sp: "Skriv en fagartikkel på 250–300 ord med tittelen «Likestilt, men ikke likt». Velg ett språk eller én målform. Bruk minst to kilder, og ha med lov, tall og holdninger.", svar: "Et godt svar har en innledning med en tydelig problemstilling, årstall på tallene og en kildeliste. Det skiller mellom hva loven *sier*, og hva som *skjer*. Avslutningen svarer på problemstillingen. Mulige kilder: lovdata.no (språkloven), Statistisk sentralbyrå, Språkrådet, Sametinget og Store norske leksikon." }
-    ], antall: 1 },
+    ], antall: [0, 1, 1, 1, 0] },
     { navn: "Æ, eg, e, i og je", ferd: ["s10-spraak"], km: "KM14195 KM14196 KM14199", inn: [
       `Hodan bruker flere språk på en dag enn noen annen på trinnet, bortsett fra Vilde, som bruker dem samtidig.`,
       { f: dagen(), t: nn("Ein vanleg dag. Ayeeyo er bestemor på somali. Subax wanaagsan er god morgon, og habeen wanaagsan er god natt.") },
@@ -191,7 +191,7 @@ Du kan ikke slå av holdningene dine. Du kan oppdage dem. Skriv om *hvordan det 
       { grad: 3, sp: "Hvorfor kan ikke en tolk oversette ord for ord til norsk tegnspråk? Nevn to forskjeller på språkene.", svar: "For eksempel: Tegnspråket bruker rommet til å vise hvem som gjør hva, mens norsk bruker ordstilling og pronomen. Ansiktet og munnen er en del av grammatikken. Flere ting kan sies samtidig, og derfor blir rekkefølgen en annen." },
       { grad: 4, sp: "Hør på et intervju med en som snakker en annen dialekt enn deg (minst to minutter). Skriv en redegjørelse på 120–150 ord med minst fire målmerker. Du kan ikke bruke ordene *fin, stygg, rar* og *bred*.", svar: "Et godt svar nevner hvert målmerke med eksempel, sier hvor dialekten trolig hører til, og tar et forbehold om det du er usikker på. Kilden er oppgitt med program, dato og hvem som snakker." },
       { grad: 5, sp: "«Alle burde snakke mer likt, så forstår vi hverandre bedre.» Drøft påstanden på 250 ord. Bruk minst to av disse begrepene: status, dialekt, kodeveksling, flerspråklig, holdning.", svar: "Et godt svar tar argumentet på alvor: Det kan være slitsomt ikke å bli forstått, for eksempel når man er ny i språket. Så undersøker det hvem som i praksis måtte ha byttet, og viser til at nordmenn flest forstår hverandres dialekter godt. En mulig konklusjon er at vi kan *justere* oss når noen strever, uten at noen gir opp sitt eget." }
-    ], antall: 1 },
+    ], antall: [1, 0, 1, 1, 1] },
     { navn: "Det regner i Memphis", ferd: ["l10-nabosprak"], km: "KM14200 KM14193 KM14197", inn: [
       `På 8. og 9. trinn lærte du å kjenne igjen svensk og dansk. Nå skal du bruke dem til det de er til for: å lese noe du ellers måtte ha fått i oversettelse. Her er en svensk lege. Han sitter alene ved skrivebordet i Stockholm en sommerkveld og fører dagbok:`,
       { les: "Fra Doktor Glas", av: "Hjalmar Söderberg, 1905", tekst: sv(`Man vill bli älskad, i brist därpå beundrad, i brist därpå fruktad, i brist därpå avskydd och föraktad. Man vill ingiva människorna någon slags känsla. Själen ryser för tomrummet och vill kontakt till vad pris som helst.`) },
@@ -242,7 +242,7 @@ Oversetter du en tekst, oppdager du hva som er vanskelig å flytte. Ta *människ
 
 I 1994 ble det offisielle navnet på kommunen *Gáivuotna-Kåfjord*, og det samiske navnet kom øverst på skiltet. Mange var glade for det. Mange var rasende. Skiltene ble malt over og ødelagt, og det ble skutt på dem. Uenigheten gikk tvers gjennom familier, for området hadde vært gjennom nesten hundre år med hard fornorsking. Noen var vokst opp med at det samiske var noe man ikke snakket om. Andre visste ikke at bestemora var samisk før skiltet kom opp.
 
-I 2016 vedtok kommunen også det kvenske navnet, *Kaivuono*. I dag er navnet på tre språk. Hver sommer holder kommunen festivalen *Riddu Riđđu*, som begynte med at noen unge i 1991 spurte hvorfor det samiske var så bortgjemt.
+I 2016 vedtok kommunen også det kvenske navnet, *Kaivuono*. I dag er navnet på tre språk. Hver sommer er det festival i kommunen, *Riddu Riđđu*, som begynte med at noen unge i 1991 spurte hvorfor det samiske var så bortgjemt.
 
 ### Hva gjør et skilt?
 
@@ -254,11 +254,11 @@ Du har møtt dette før. I kapittel 2 manglet navnet til Olea Crøger på forsid
 
 ### Et råd fra 1200-tallet
 
-Omkring 1250 ble det skrevet en bok i Norge der en far gir sønnen sin gode råd om alt fra handel til bordskikk. Den heter **Kongespeilet**. Faren sier at den som vil bli vis, bør lære mange språk, og så legger han til noe:
+Omkring 1250 ble det skrevet en bok i Norge der en far gir sønnen sin gode råd om alt fra handel til bordskikk. Den heter **Kongespeilet**. Faren sier at den som vil bli vis, bør lære mange språk, og han nevner latin og fransk spesielt. Så legger han til noe. Slik lyder rådet i en kort form:
 
 > *Ef þú vilt fullkominn vera í fróðleik, þá nem þú allar tungur, en týn þó eigi at heldr þinni tungu.*
 
-På norsk blir det omtrent slik: «Vil du bli fullkommen i kunnskap, så lær deg alle språk, men mist likevel ikke ditt eget.» Linjen er hogd inn på gravsteinen til den danske språkforskeren Rasmus Rask, og det var verken første eller siste gang noen satte et språk på en stein for å si at det skulle vare.
+På norsk blir det omtrent slik: «Vil du bli fullkommen i kunnskap, så lær deg alle språk, men mist likevel ikke ditt eget.» Denne korte formen er hogd inn på gravsteinen til den danske språkforskeren Rasmus Rask, og det var verken første eller siste gang noen satte et språk på en stein for å si at det skulle vare.
 
 ### Når du skal skrive om det
 
@@ -269,11 +269,12 @@ Og husk på det vanskeligste: å forklare hvorfor noen handlet som de gjorde, ut
       { grad: 1, sp: "Hvilke tre språk står på skiltet, og hvilken status har hvert av dem i språkloven?", svar: "Nordsamisk er et urfolksspråk og likeverdig med norsk. Norsk er det nasjonale hovedspråket. Kvensk er et nasjonalt minoritetsspråk." },
       { grad: 2, sp: "Hvorfor tror du *rekkefølgen* på navnene var viktig for folk?", svar: "Det som står øverst, leses først og virker viktigst. For noen var det en oppreisning at det samiske navnet kom først. For andre kjentes det som om de selv ble flyttet nedover. Det er det samme som skjer med bilder og overskrifter i kapittel 8: Plassering er en påstand." },
       { grad: 3, sp: "Forklar hva teksten mener med at skiltet «gjør noe mer enn å vise vei». Bruk ordene *status* og *holdning*.", svar: "Skiltet viser at språket har plass i det offentlige, og det hever statusen. Reaksjonene viste hvilke holdninger folk hadde, både til språket og til sin egen historie. Når et språk er synlig for alle, blir det vanskeligere å late som det ikke finnes." },
+      { grad: 3, sp: "Et skilt med bare ett språk sier også noe. Skriv to setninger fra en som aldri har tenkt over det, og to fra en som savner språket sitt der.", svar: "For eksempel: «Det står jo hvor vi er. Hva mer skal det stå?» «Bestemor hadde et annet navn på fjorden. Hun sier det høyt hver gang vi kjører forbi.» Den første ser ikke at noen har valgt. Den andre ser hva som er valgt bort. Begge kan snakke sant om det de selv har opplevd." },
       { grad: 4, sp: "Finn et skilt, et kart eller en meny der valget av språk forteller noe mer enn innholdet. Skriv 150 ord: Hvilke språk er med, hvilke mangler, og hvem er teksten til for?", svar: "Et godt svar beskriver først, og tolker etterpå. Mulige funn: Engelsk øverst på en kafé i en by med få turister, bokmål alene på et kontor i en nynorskkommune, eller polsk og litauisk på en byggeplass. Tenk også på dem som *ikke* er med." },
       { grad: 5, sp: "Skriv en tekst på 250–300 ord med tittelen «Hvem er vi når vi skriver?». Bruk minst tre tekster fra denne boka, fra tre ulike århundrer.", svar: "Mulige tekster: Håvamål, folkeviser eller Kongespeilet (middelalderen), Wergeland, Vinje og Aasens samtid (1800-tallet), Isak Saba, papir C og Vildes «Lyset» (1900- og 2000-tallet). Et godt svar har én rød tråd, for eksempel hvem som blir regnet med i et *vi*, og siterer kort fra hver." }
     ] }
   ],
   sam: ["Språket i en tekst røper alderen: store forbokstaver, myke konsonanter, *aa* og ordformer.", "Status kommer av lov, antall, steder og holdninger.", "Spør: Hvem må bytte?", "Dialekter beskrives med målmerker, ikke med *fin* og *stygg*.", "Kodeveksling er en ferdighet.", "Les svensk og dansk høyt, og oversett meningen, ikke ordene."],
-  samf: saaLangt10(9) }
+  samf: BOKER["norsk-10"].v.under10(saaLangt10(9), BOKER["norsk-10"].v.kjede10("Fire ting som gir et språk status", [["Lov", "har du rett|til å bruke det?", NES10], ["Antall", "hvor mange|bruker det?", GRO10], ["Steder", "hvor møter|du det?", BOTN10], ["Holdninger", "hva tenker folk|når de hører det?", ROD10]], false), BOKER["norsk-10"].v.kjede10("Fire skuffer når du beskriver språk", [["Ord", "", GRA10], ["Skrivemåte", "", GRA10], ["Bøyning", "", GRA10], ["Lyd", "", GRA10]], false)) }
 ]];
 }

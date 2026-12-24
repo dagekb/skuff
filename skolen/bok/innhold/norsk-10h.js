@@ -80,7 +80,7 @@ I dag kan et bilde vise noe som ikke har skjedd. En maskin kan lage et fotografi
     ], oppg: [
       { grad: 1, sp: "Forankrer, utvider eller motsier teksten bildet?\na) Bilde av regnvær: «Endelig sommer!»\nb) Bilde av en bro: «Broa åpnet i 1934.»\nc) Bilde av en sykkel: «Den sto der i elleve år etterpå.»", svar: "a) Motsier. b) Forankrer (teksten sier hva vi ser). c) Utvider." },
       { grad: 2, sp: "Se på det hele fotografiet. Skriv ned minst fem ting som ikke var med i utsnittet i kapittel 7.", svar: "For eksempel døra, dørhåndtaket, flere bord, flere stoler og blanke striper på gulvet. Skriv ned alt du ser, også det du ikke vet om betyr noe. Ta vare på lista." },
-      { grad: 3, sp: "Skriv tre bildetekster til det hele fotografiet: én som forankrer, én som utvider og én som motsier.", svar: "Forankrer: «Kantina på Nesbotn, fredag 18. september.» Utvider: «Fire timer tidligere hadde to elever spist lunsj sammen her for første gang.» Motsier: «Skolens livligste rom.»" },
+      { grad: 3, sp: "Skriv tre bildetekster til det hele fotografiet: én som forankrer, én som utvider og én som motsier.", svar: "Forankrer: «Kantina på Nesbotn, fredag 18. september.» Utvider: «Tidligere samme dag hadde to elever spist lunsj sammen her for første gang.» Motsier: «Skolens livligste rom.»" },
       { grad: 4, sp: "Velg en reklameplakat, et bokomslag eller en filmplakat. Analyser den på 150 ord med de fem spørsmålene. Bruk minst fire fagord.", svar: "Et godt svar knytter hvert trekk til en virkning og sier hvem mottakeren er. Det nevner noe som er utelatt: Reklamen for en bil viser sjelden kø, og reiseselskapet viser sjelden flyplassen." },
       { grad: 5, sp: "Finn to medier som har skrevet om den samme saken med ulike bilder (eller ulike utsnitt). Sammenlign på 200–250 ord. Hva ville skjedd om de hadde byttet bilder?", svar: "Et godt svar begynner med et spørsmål til begge, for eksempel: Hvem er helten? Det sammenligner utsnitt, vinkel og bildetekst, oppgir kilde med dato for begge og prøver byttet i tankene. Hvis overskriften plutselig virker urimelig med det andre bildet, har du vist at det var bildet som argumenterte." }
     ], antall: 1 },
@@ -142,7 +142,7 @@ Det siste handler om mer enn pynt. **Universell utforming** er å lage ting slik
       { grad: 3, sp: "Du har tall for antallet blandede bord i sju måneder. Når passer et linjediagram, når passer et søylediagram, og når passer det best med én setning?", svar: "Linjediagrammet viser utviklingen over tid. Søylediagrammet gjør det lett å sammenligne to måneder. Én setning passer når du bare trenger ett poeng, for eksempel i en tale: «I august var det ingen. Nå er det sju.»" },
       { grad: 4, sp: "Lag lysbilde nummer tre på nytt, eller begrunn at det skal bort. Lever en skisse og en begrunnelse på 80–100 ord.", svar: "En god løsning har ett bilde eller én kort linje og mye luft. Begrunnelsen handler om mottakerne i salen, nevner minst to av layoutreglene og sier hva som ble valgt bort. Velger du å stryke det, må du forklare hva talen gjør i stedet." },
       { grad: 5, sp: "Lag en plakat, en kort film eller en lydfil som får elever til å gjøre én bestemt ting (for eksempel å skyve inn stolen). Skriv en begrunnelse på 200 ord med mottaker, valg, virkning og det du valgte bort. Prøv den på tre personer, og fortell hva som skjedde.", svar: "Et godt svar ber om *én* ting, og den kan gjøres med en gang. Begrunnelsen bruker fagord (blikkfang, kontrast, utsnitt, appellform). Den siste delen er ærlig: Det er mer verdt å fortelle at to av tre misforsto, og hva du endret, enn å si at alle likte den." }
-    ], antall: 1 },
+    ], antall: [0, 1, 1, 1, 0] },
     { navn: "Fire ruter og et ekko", km: "KM14189 KM14187 KM14199", inn: [
       `Halvard tegner når han ikke orker å snakke. Dette lå igjen på pulten hans:`,
       { f: ruter(), t: "Uten tittel. Uten ord." },
@@ -215,6 +215,6 @@ Den siste setningen er en analyse. Den første var en opptelling. Forskjellen p�
     ] }
   ],
   sam: ["Hva? Hvordan? Virkning? Hensikt? Og hva er utenfor bildet?", "Ordene forankrer, utvider eller motsier det vi ser.", "Bilder kan vise nesten alt, unntatt *ikke*, *hvis* og *derfor*.", "Begrunn valgene med mottakeren.", "I en tegneserie skjer det viktigste ofte mellom rutene.", "Still oppfølgingsspørsmål. Hør etter svaret."],
-  samf: saaLangt10(8) }
+  samf: BOKER["norsk-10"].v.under10(saaLangt10(8), BOKER["norsk-10"].v.kjede10("Fem spørsmål til et bilde", [["Hva?", "det du|ser", GRA10], ["Hvordan?", "utsnitt, farge,|vinkel", NES10], ["Virkning?", "hva det gjør|med deg", GRO10], ["Hensikt?", "hva avsenderen|vil", BOTN10], ["Utenfor?", "det som|mangler", ROD10]])) }
 ]];
 }

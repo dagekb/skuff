@@ -292,7 +292,7 @@ Eg har [noko|noe|nokre] å fortelje.|n|noe
 Vi trenar [kvar|hver|kvart] tysdag.|k|hver
 Dei møtest [kvart|hvert|kvar] år.|k|hvert
 Eg vil ha ei [anna|annen|annan] bok.|a|annen
-[Desse|Disse|Dette] skoa er mine.|d|disse
+[Desse|Disse|Dette] skoa er nye.|d|disse
 Ho har ein [liten|lite|lita] hund.|l|liten
 Vi kjøpte ei [lita|liten|lite] hytte.|l|lita
 Han har [eige|eget|eigen] rom.|g|eget

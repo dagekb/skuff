@@ -78,8 +78,8 @@ De var trukket ut til skriftlig eksamen i norsk. Hovedmål på onsdag, sidemål 
 Den fikk de torsdag kveld, da Iben hadde glemt jakka si i kantina.`],
   del: [
     { navn: "Fire tekster og en knagg", ferd: ["l10-eksamen"], km: "KM14201 KM14193 KM14200", inn: [
-      `Blir du trukket ut i norsk, skriver du i to dager: hovedmål den ene og sidemål den andre, fem timer hver dag. Slik var oppgavene bygd opp våren 2025. Formen kan bli endret, så se på udir.no og hør med læreren din hva som gjelder for deg.`,
-      { tab: [["Del", "Hva du gjør"], ["**Oppgave 1** (a, b, c)", "korte svar knyttet til et teksthefte: finne hovedinnholdet, forklare, underbygge, sammenligne"], ["**Oppgave 2**", "velge én av to: en skjønnlitterær tekst eller en reflekterende tekst"], ["**Oppgave 3**", "bruke tekster fra heftet, forklare og reflektere med fagord"]] },
+      `Blir du trukket ut i norsk, skriver du i to dager: hovedmål den ene og sidemål den andre, fem timer hver dag. Siden våren 2025 har hver dag hatt tre oppgaver. Formen kan bli endret, så se på udir.no og hør med læreren din hva som gjelder for deg.`,
+      { tab: [["Del", "Hva du gjør"], ["**Oppgave 1** (a, b, c)", "korte svar knyttet til et teksthefte: finne hovedinnholdet, forklare, underbygge, sammenligne"], ["**Oppgave 2**", "velge én av to: en skjønnlitterær tekst eller en sakpreget tekst, for eksempel en artikkel eller en reflekterende tekst"], ["**Oppgave 3**", "skrive en lengre tekst ut fra heftet: tolke, sammenligne, forklare og reflektere med fagord"]] },
       `Et **teksthefte** er en samling tekster om det samme emnet: dikt, sakprosa, figurer og fortellinger. Her er et lite hefte om *det vi lar være å gjøre*. Les oppgavene først:
 
 > **1a** Hva er hovedinnholdet i tekst 2? Svar med to–tre setninger.
@@ -114,7 +114,7 @@ På oppgave 1 er korte svar gode svar. Tre setninger som treffer, er bedre enn e
       { grad: 1, sp: "Hvilken tekst i heftet passer best som støtte til hver av disse setningene?\na) «Det kan ta lang tid før man angrer på noe man lot være.»\nb) «Folk finner fine grunner til ikke å hjelpe.»\nc) «Det verste er aldri å ha begynt.»", svar: "a) Tekst 2 og 3 (tekst 4 passer også). b) Tekst 4. c) Tekst 1." },
       { grad: 2, sp: "Forklar hva setningen «Ingenting hendte» betyr i tekst 4. Svar med tre–fire setninger.", svar: "For eksempel: «Bokstavelig er det sant: Det var ingen krangel og ingen ulykke. Men det er nettopp at ingenting hendte, som plager fortelleren. Hen kunne ha hjulpet og lot være. Setningen er ironisk, for resten av teksten viser at noe *har* hendt med fortelleren.»" },
       { grad: 3, sp: "Hvordan viser tekst 1 og tekst 4 det samme temaet med ulike virkemidler? Skriv 120–150 ord.", svar: "Begge handler om det som ikke ble gjort. Diktet er kort og gjelder alle. Det bruker metaforer fra jordbruket (*usådd åker, ufødd vår*), rim og en påstand: «Verst er». Novellen handler om én trapp og ett minutt. Der er appelsinene symbolet, og fortelleren sier aldri at hen angrer. Vi må forstå det av skålen hos tante." },
-      { grad: 4, sp: "Tekst 2 er skrevet på nynorsk. Skriv en ny tekst til heftet på 150–200 ord på nynorsk, i en annen sjanger (for eksempel dikt, leserbrev eller dagboknotat). Den skal belyse emnet på en måte de andre ikke gjør.", svar: "Et godt svar tilfører noe: kanskje en som *gjorde* noe og ikke angrer, eller en som er glad for at hen lot være. Bruk de tre rundene fra kapittel 10 når du retter: sj/skj og verb, småord, så endelser." },
+      { grad: 4, sp: "Tekst 2 er skrevet på nynorsk. Skriv en ny tekst til heftet på 150–200 ord på nynorsk, i en annen sjanger (for eksempel dikt, leserbrev eller dagboknotat). Den skal belyse emnet på en måte de andre ikke gjør.", svar: "Et godt svar tilfører noe: kanskje en som *gjorde* noe og ikke angrer, eller en som er glad for at hen lot være. Bruk de tre rundene fra kapittel 10 når du retter: verb, substantiv, småord." },
       { grad: 5, sp: "Lag et eget teksthefte om et emne du velger, med fire tekster fra denne boka eller andre steder. Minst én skal være fra før 1950, og minst én skal være en figur. Skriv tre oppgaver til (1a, 1b, 1c) og en fasit. Bytt med en annen.", svar: "Gode emner er smale nok til at tekstene kan snakke sammen: *å høre til, å bli trodd, å bytte språk, å vente*. Oppgavene bør ha hvert sitt verb. Kan alle tre besvares med én tekst, er det ikke et hefte." }
     ], antall: 1 },
     { navn: "Samme oppgave, to svar", ferd: ["s10-eksamen"], km: "KM14188 KM14194 KM14191 KM14189", inn: [
@@ -128,7 +128,7 @@ To elever svarte. Begge er forkortet, og begge er til å stole på når det gjel
 
 **1** *Mange grunner, i dagens samfunn, mye press*: Åpningen kunne stått i en tekst om nesten hva som helst.
 
-**2** Først gjenfortelles novellen, og så kommer en moral. Men sier teksten at det er viktig å hjelpe? Den sier noe mer interessant: at den som lot være, trodde han var hensynsfull.
+**2** Først gjenfortelles novellen, og så kommer en moral. Men sier teksten at det er viktig å hjelpe? Den sier noe mer interessant: at den som lot være, trodde hen var hensynsfull.
 
 **3** Tallet er riktig, men det handler om å angre på noe man *gjorde*. Oppgaven spør om å la være.
 
@@ -152,9 +152,9 @@ Sett en strek i disposisjonen når et avsnitt er ferdig. Blir tida knapp, er det
 
 **Skjønnlitterær oppgave?** Ikke bruk hele livet til en person. Velg ti minutter av det. Ofte skal du også bruke bestemte virkemidler, som *frampek* eller *symbol*. Da bør de gjøre en jobb i teksten, slik kapittel 1 viste.
 
-**På sidemålsdagen** gjelder det samme, og to ting til. Skriv enkle setninger du er trygg på, og ikke oversett deg fast i en vanskelig. Sett av tid til tre runder på slutten: verb, småord, endelser.
+**På sidemålsdagen** gjelder det samme, og to ting til. Skriv enkle setninger du er trygg på, og ikke oversett deg fast i en vanskelig. Sett av tid til tre runder på slutten: verb, substantiv, småord.
 
-**Hjelpemidler:** Ordbøker er vanligvis tillatt. Skolen gir deg listen. Det er ikke lov å bruke kunstig intelligens til å lage innhold, oversettelsesprogram eller å ha kontakt med andre. Bruker du kilder, skal de oppgis.`,
+**Hjelpemidler:** Fra våren 2027 skriver du i en **sikker nettleser**. Der kommer du bare inn på nettsidene som er lenket i oppgaven, og det er vanligvis ordbøker og et leksikon. Resten av maskinen er stengt. Stavekontroll finnes, og alt på papir er lov: ordbøker, bøker og dine egne notater. Derfor bør normlista og feillista di ligge på et ark. Det er ikke lov å la kunstig intelligens lage innhold, å bruke oversettelsesprogram eller å ha kontakt med andre. Bruker du kilder, skal de oppgis. Spør læreren hva som gjelder på skolen din, for reglene kan bli endret.`,
       { eks: "Lag en disposisjon til Svar B, slik den kan ha sett ut etter ti minutter.", f: null, los: ["**Tanken:** *Avstanden er kort, men kjennes lang.*", "**Avsnitt 1:** Appelsinen mot skoen. Avstand null.", "**Avsnitt 2:** Hvorfor? «en fin tanke». Høflig, ikke slem.", "**Avsnitt 3:** Hva koster det? Blå og røde kort. Usådd åker.", "**Avsnitt 4:** Ikke modigere. Kortere vei. Tilbake til skoen.", "**Se etter:** Begynner og slutter teksten samme sted, og er noe annerledes når vi kommer tilbake? Ja."] },
       { feil: "Jeg har valgt oppgave 3, og jeg skal nå skrive om tekst 2 og tekst 4.", rett: "Sju appelsiner ruller ned en trapp, og den første stopper mot skoen til fortelleren.\n\nSensoren vet hvilken oppgave det er. Bruk den første setningen på noe annet." },
       { regel: "- **Hva er verbet?** Svar på det.\n- **Én tanke** gjennom hele teksten.\n- Siter kort, og si hva sitatet betyr.\n- La tekstene **forklare hverandre**.\n- Avslutt med noe du ikke visste da du begynte.\n- Sett av tid til å lese over.", navn: "Husk" }
@@ -164,11 +164,11 @@ Sett en strek i disposisjonen når et avsnitt er ferdig. Blir tida knapp, er det
       { grad: 3, sp: "Bearbeid avsnitt 3 i Svar A slik at tallet blir brukt riktig, og slik at det blir koplet til tekst 1 eller 4.", svar: "For eksempel: «I tekst 2 angrer 58 prosent mest på noe de har gjort de siste dagene. Når de tenker på hele livet, er det nesten like mange som angrer på det de lot være. Derfor er det kanskje ikke så rart at fortelleren i tekst 4 går rett forbi. Hen vet ikke ennå hva det kommer til å koste.»" },
       { grad: 4, sp: "Skriv ditt eget svar på oppgaven, 300–400 ord. Bruk ti minutter på disposisjonen og ti minutter på å lese over. Sett så numre på de fire stedene der *du* gjør det tabellen viser (åpning, tekst, kopling, slutt).", svar: "Et godt svar har én tanke som utvikler seg, minst to tekster som er brukt til noe, korte sitater med henvisning og en slutt som ikke bare gjentar. Finner du ikke alle fire stedene, vet du hva du skal arbeide med." },
       { grad: 5, sp: "Skjønnlitterær oppgave på **sidemålet** ditt: Skriv en kort novelle, 350–450 ord, om noen som lar være. Bruk frampek og et symbol. Fortelleren skal ikke si at hen angrer. Skriv 80 ord om virkemidlene etterpå.", svar: "Et godt svar holder seg til kort tid og ett sted. Symbolet er en ting som finnes i handlingen og kommer igjen, og det betyr noe annet siste gang. Frampeket oppdager man helst først ved andre gangs lesing. Bruk fire av de ti siste minuttene på verbene." }
-    ], antall: 1 },
+    ], antall: [0, 1, 0, 1, 1] },
     { navn: "Samtalen", km: "KM14190 KM14196 KM14195", inn: [
       `Hodan ble trukket ut i norsk muntlig òg. Hun syntes det var helt greit. «Eg har snakka norsk i mange år», sa hun.
 
-**Muntlig eksamen** lages av skolene, og derfor er den litt forskjellig fra sted til sted. Dette er felles:`,
+**Muntlig eksamen** lages lokalt, og derfor er den litt forskjellig fra sted til sted. Det gjelder også om du kan komme opp i samme fag både skriftlig og muntlig. Læreren din vet hvordan det er hos dere. Dette er felles:`,
       { f: hylle(), t: "De tre stegene." },
       `Du kan ofte begynne med noe du har forberedt, men eksamenen er en **samtale**. Læreren din leder samtalen, og en sensor fra en annen skole er med og kan også spørre. Notatene dine blir ikke vurdert. Det er det du viser mens dere snakker, som teller, og samtalen kan gå til andre deler av faget enn det du forberedte.
 
@@ -260,7 +260,7 @@ Nå er det din tur. Du har elleve setninger fra elleve kapitler. De færreste ko
 
 **4. Skriv imellom.** Bare det som trengs for å komme fra den ene lappen til den neste.
 
-**5. Regn på tida.** Les ett avsnitt høyt med klokke. De fleste ligger mellom 100 og 130 ord i minuttet. Fire minutter er 240 sekunder:`,
+**5. Regn på tida.** Les ett avsnitt høyt med klokke. Mange leser mellom 100 og 130 ord i minuttet når de holder tale, men det er et anslag. Mål ditt eget tempo. Fire minutter er 240 sekunder:`,
       { f: tidslinje([["åpning", 25, NES10], ["slik var det", 50, GRO10], ["det som skjedde", 65, GRO10], ["det jeg forsto", 60, BOTN10], ["slutt", 40, ROD10]], 240, " s", "En linje på 240 sekunder: åpning 25, slik var det 50, det som skjedde 65, det jeg forsto 60, slutt 40."), t: "Ett forslag til hvordan fire minutter kan deles." },
       `**6. Les for én.** Spør: *Hvor falt du av? Hva husker du?* Stryk ovenfra og ned.
 

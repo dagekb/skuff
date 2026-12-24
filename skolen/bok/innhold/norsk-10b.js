@@ -51,7 +51,7 @@ Di tok den Horpa aa slo mot golv
 der sto up ei Jomfru baat Fager aa bold`;
 // Fire utgaver av den samme hendelsen, slik den gikk fra munn til munn
 const rykter = () => chat10([["Fredag kl. 12.40", "Hodan satte seg ved et brunt bord som sto feil."], ["Fredag kl. 15.10", "Noen fra Botn har flyttet et bord bort til Nes for å markere seg."], ["Lørdag", "Det var tre stykker. De bar det inn om natta."], ["Mandag", "Hodan sto oppå bordet og holdt tale. Tre ganger ba de henne gå, og tredje gangen lo hun."]], 480);
-const saga2tid = () => { const T0 = [["ca. 900", "Mange av diktene i Håvamål blir til"], ["ca. 1000", "Slaget ved Svolder"], ["ca. 1230", "Snorre skriver kongesagaene"], ["ca. 1270", "Håndskriftet med eddadiktene"], ["ca. 1280", "Njåls saga"], ["ca. 1350", "Svartedauden. Norrønt går mot slutten"]]; return ark10(640, 250, p10("M96 18V236", "none", "var(--ink)", 2.5) + T0.map(([a, h], i) => { const y = 24 + i * 41; return c10(96, y, 6, i === 1 ? BOTN10 : NES10) + t10(80, y + 6, a, { s: 17, a: "end", v: 700 }) + t10(116, y + 6, h, { s: 18, a: "start", v: 500 }); }).join(""), "Tidslinje. " + T0.map(x => x.join(": ")).join(". ") + ".", 600); };
+const saga2tid = () => { const T0 = [["900-tallet?", "De eldste versene i Håvamål"], ["ca. 1000", "Slaget ved Svolder"], ["ca. 1230", "Snorre skriver kongesagaene"], ["ca. 1270", "Håndskriftet med eddadiktene"], ["ca. 1280", "Njåls saga"], ["ca. 1350", "Svartedauden. Norrønt går mot slutten"]]; return ark10(640, 250, p10("M96 18V236", "none", "var(--ink)", 2.5) + T0.map(([a, h], i) => { const y = 24 + i * 41; return c10(96, y, 6, i === 1 ? BOTN10 : NES10) + t10(80, y + 6, a, { s: 17, a: "end", v: 700 }) + t10(116, y + 6, h, { s: 18, a: "start", v: 500 }); }).join(""), "Tidslinje. " + T0.map(x => x.join(": ")).join(". ") + ".", 600); };
 
 BOKER["norsk-10"].mer = [...(BOKER["norsk-10"].mer || []), () => [
 { navn: "Kort mål", f: aapner10(2), laer: ["å lese et norrønt vers og kjenne igjen ordene i det", "å forklare hva som kjennetegner sagastil, og å skrive slik", "å si hvordan muntlige tekster forandrer seg, og hvorfor", "å analysere en gammel vise: Hva gjør formen med innholdet?"],
@@ -89,13 +89,13 @@ Ingen blir redde i denne scenen. Ingen blir sinte. Fortelleren mener ingenting. 
 «Ikkje ditt heller», sa Hodan. «Skal du stå, så stå.» [4]
 
 Då sette Iben seg. Dei åt. Meir vart ikkje sagt om den saka den dagen. [5]`), ["Personen presenteres med navn og hvor hun kommer fra. I sagaene står slekta også.", "Fortelleren dømmer ikke selv. Han viser til hva *folk sa*.", "Underdrivelse. Vi forstår at det var pinlig.", "Replikken er kort og hard, og den avgjør saken.", "Ingen forklaring og ingen moral. Handlingen stopper bare."], { tittel: "Fem trekk" }) },
-      `En **underdrivelse** sier mindre enn det som er sant, og derfor virker den sterkere. «Det kunne ha gått bedre», sier folk her til lands når båten har sunket. Det er ingen tilfeldighet. Vi har lest de samme bøkene i 800 år.
+      `En **underdrivelse** sier mindre enn det som er sant, og derfor virker den sterkere. «Det kunne ha gått bedre», sier folk her til lands når båten har sunket. Det er kanskje ingen tilfeldighet. Den måten å fortelle på har vært i bruk her i minst 800 år.
 
 ### Å lese norrønt
 
 Norrønt ser vanskelig ut, men mye av det kan du alt. To bokstaver trenger forklaring: **þ** uttales som *th* i engelsk *thing*, og **ð** som *th* i *this*. En strek over vokalen betyr at den er lang. Her er vers 19 fra Håvamål. Det handler om å drikke med måte, og om å være kort.`,
       { rad: [{ f: boks10(`<p style="margin:0">Haldi-t maðr á keri,<br>drekki þó at hófi mjöð,<br><b>mæli þarft eða þegi</b>,<br>ókynnis þess<br>vár þik engi maðr,<br>at þú gangir snemma at sofa.</p>`, { b: 320, ekstra: `font-family:${SERIF10};` }), t: "Norrønt" }, { f: boks10(`<p style="margin:0">Spar ikkje mjøden,<br>men med måte du drikk;<br><b>seg det som tarvst eller teg!</b><br>Ikkje nokon<br>neise deg kann<br>for du tidleg vil kvile um kveld.</p>`, { b: 320, ekstra: `font-family:${SERIF10};` }), t: "Nynorsk ved Ivar Mortensson-Egnund, 1928" }] },
-      { f: setn10([["mæli", "tal / si", NES10], ["þarft", "det som trengs", GRO10], ["eða", "eller", GRA10], ["þegi", "ti (stille)", BOTN10]]), t: "Fire ord om taler. *Þarft* er i slekt med *tarv*, det en trenger. *Þegi* er i slekt med *tie*." },
+      { f: setn10([["mæli", "bør si", NES10], ["þarft", "det som trengs", GRO10], ["eða", "eller", GRA10], ["þegi", "bør tie", BOTN10]]), t: "Fire ord om taler. *Þarft* er i slekt med *tarv*, det en trenger. *Þegi* er i slekt med *tie*." },
       `Halvard skrev de fire ordene på innsiden av permen sin. Iben syntes det var urettferdig at en gud skulle ta parti.
 
 Ordene i setningen står i en bestemt form. *Maðr* er «mann» når han gjør noe, *mann* når noe blir gjort med ham. Slike former heter **kasus**, og de fortalte leseren hvem som gjorde hva, uansett hvor i setningen ordet sto. Islandsk har dem ennå. Vi har bare rester igjen, for eksempel *jeg* og *meg*, og uttrykk som *til bords* og *til sjøs*.`,
@@ -113,7 +113,7 @@ Utkastet var kortere enn alle andre de kom til å skrive, og Iben syntes det var
       { grad: 3, sp: "Skriv om til sagastil: «Jeg ble helt utrolig nervøs da læreren sa navnet mitt, og jeg skjønte med en gang at jeg hadde glemt hele presentasjonen hjemme på kjøkkenbordet.»", svar: "For eksempel: «Læreren ropte opp Jonas. Han reiste seg. ‘Hvor er arkene dine?’ sa hun. ‘De ligger der de ligger’, sa Jonas. Det var en stund stille.» Et godt svar viser nervøsiteten gjennom noe Jonas gjør eller sier, og nevner ikke følelsen." },
       { grad: 4, sp: "Sammenlign råda i Håvamål med noe folk sier om å snakke og å tie i dag. Bruk vers 19 og dette fra vers 29: «Ei radmælt tunge / som låkt er tøymd / ofte seg ugodt gjel.» (*Radmælt* er snakkesalig, *tøymd* er styrt med tømmer.) Hva er likt, og hva ville du ikke skrevet i dag?", svar: "Likt: Rådet om å tenke før man snakker finnes i ordtak («tale er sølv, taushet er gull») og i råd om sosiale medier. Bildet av tunga som en hest uten tømmer er lett å forstå. Annerledes: I dag er vi mer opptatt av at folk skal *tørre* å si noe. Et samfunn der alle tier, er bra for dem som har makt. Godt svar bruker ord fra versene." },
       { grad: 5, sp: "Skriv en scene i sagastil på 120–180 ord der noe stort blir avgjort i én replikk om en liten ting, slik Einar gjør med buen. Skriv så hva replikken betyr bokstavelig, hva den betyr egentlig, og hvordan leseren skal skjønne det.", svar: "Et godt svar har en ting som er konkret og liten (en nøkkel, en ball, en telefon uten strøm), og en situasjon som gjør den viktig. Leseren må ha fått vite hva som står på spill *før* replikken. Må du forklare replikken i teksten, er den ikke klar til å stå alene." }
-    ], antall: 1 },
+    ], antall: [1, 0, 1, 1, 1] },
     { navn: "Den som fortalte det sist", km: "KM14197 KM14193", inn: [
       `Fredag klokka 12.40 satte Hodan seg ved et bord. Mandag morgen hadde hun stått oppå det.`,
       { f: rykter(), t: "Den samme hendelsen etter tre døgn på tur mellom folk." },
@@ -212,7 +212,7 @@ Du kunne ha skrevet om omkvedet, om den nøkterne fortelleren, om tretallet som 
     ], antall: 1 },
     { navn: "Test deg selv", km: "KM14193 KM14197 KM14194", inn: [
       `Denne scenen er fra *Njåls saga*, som ble skrevet på Island rundt 1280. Gunnar på Lidarende er kringsatt av fiender. Han forsvarer seg med pil og bue inne i huset, og så lenge han kan skyte, tør ingen gå inn. Da hogger en av dem over buestrengen hans. Gunnar snur seg til kona si, Hallgjerd, som er kjent for det lange håret sitt. Mange år tidligere slo han henne på kinnet mens gjestene så på.`,
-      { les: "Fra Njåls saga", av: "ukjent forfatter, ca. 1280. Oversatt til denne boka", tekst: `Han sa til Hallgjerd: «Gi meg to lokker av håret ditt, og tvinn dem sammen til en buestreng for meg, du og mor.»
+      { les: "Fra Njåls saga", av: "ukjent forfatter, ca. 1280. Egen oversettelse til denne boka", tekst: `Han sa til Hallgjerd: «Gi meg to lokker av håret ditt, og tvinn dem sammen til en buestreng for meg, du og mor.»
 
 «Er det noe som står på spill for deg?» sier hun.
 
@@ -234,11 +234,11 @@ Bruk de fire spørsmålene fra forrige del. **Hva skjer?** Det er fort gjort. **
 
 ### Pass på tida
 
-Teksten er over 700 år gammel, og den kommer fra et samfunn der ære var viktigere enn mye annet, og der menn kunne slå uten å bli straffet for det. Hallgjerd kunne ikke gå til politiet. Det fantes ikke noe politi. Hun kunne bli, hun kunne dra hjem til slekta si, eller hun kunne vente og huske.
+Teksten er over 700 år gammel, og den kommer fra et samfunn der ære var viktigere enn mye annet, og der en mann ofte kunne slå uten at noen grep inn. Hallgjerd kunne ikke gå til politiet. Det fantes ikke noe politi. Hun kunne bli, hun kunne dra hjem til slekta si, eller hun kunne vente og huske.
 
 Du trenger ikke late som du er fra 1200-tallet når du leser. Men du bør skille mellom to spørsmål: *Hvordan kan dette ha blitt forstått da?* og *Hvordan forstår jeg det nå?* Et godt svar har plass til begge, og blander dem ikke.
 
-I dag er det forbudt å slå noen man bor sammen med, og ingen skal måtte veie et slag mot noe som helst. Kjenner du til noe slikt i virkeligheten, er det hjelp å få hos Alarmtelefonen for barn og unge på 116 111.`
+I dag er det forbudt å slå andre, også dem man bor sammen med, og ingen skal måtte veie et slag mot noe som helst. Kjenner du til noe slikt i virkeligheten, er det hjelp å få hos Alarmtelefonen for barn og unge på 116 111.`
     ], oppg: [
       { grad: 1, sp: "Finn tre trekk fra sagastilen i utdraget.", svar: "For eksempel: Alt blir vist gjennom det man kan høre (replikker). Replikkene er korte og harde. Fortelleren sier ikke hva noen føler. Det blir sagt mindre enn det som står på spill: «Hver har sitt å bli husket for.» Det er en underdrivelse." },
       { grad: 2, sp: "Forklar med egne ord hva Gunnar mener når han sier «Hver har sitt å bli husket for».", svar: "Han sier at hun kommer til å bli husket for at hun nektet, slik han selv vil bli husket for noe annet. Det er en anklage pakket inn i høflighet. Ordtakspreget gjør at det høres ut som en sannhet, ikke som sinne." },
@@ -248,6 +248,6 @@ I dag er det forbudt å slå noen man bor sammen med, og ingen skal måtte veie 
     ] }
   ],
   sam: ["Sagastil: Skriv bare det en kunne sett og hørt, og si heller for lite.", "*Mæli þarft eða þegi:* Si det som trengs, eller ti.", "Folkediktning har ingen forfatter og mange varianter. Ingen av dem er den riktige.", "Omkved, tretall og kontrast hjelper minnet. Taler bruker de samme grepene.", "Analyse sier hvordan teksten gjør det, ikke bare hva som skjer.", "Begynn ved det du stusser på."],
-  samf: saaLangt10(2) }
+  samf: BOKER["norsk-10"].v.under10(saaLangt10(2), BOKER["norsk-10"].v.kjede10("Fra første lesing til analyse", [["Hva skjer?", "to–tre|setninger", GRA10], ["Hva er rart?", "det du|stusser på", ROD10], ["Hvordan?", "grep og|oppbygning", NES10], ["Hva gjør det?", "med det teksten|handler om", GRO10]])) }
 ]];
 }

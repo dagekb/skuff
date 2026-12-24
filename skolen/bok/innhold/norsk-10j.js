@@ -75,7 +75,7 @@ Her er en av setningene til Iben, trinn for trinn:`,
       { f: firesteg(), t: "Fire trinn. Hvert trinn retter bare sitt eget." },
       `### Trinn 1: småordene
 
-De er få, og de kommer hele tida. Lærer du de tjue vanligste, er du ferdig med omtrent halvparten av rettingen. *Jeg, ikke, hva, noe, fra, de, dere, hun, mye, også* blir ${nn("*eg, ikkje, kva, noko, frå, dei, de, ho, mykje, òg*")}. Legg merke til den luren: *dere* heter **de**, og *de* heter **dei**. Blander du dem, bytter du ut folk i setningen.
+De er få, og de kommer hele tida. Lærer du de tjue vanligste, er en stor del av rettingen gjort. *Jeg, ikke, hva, noe, fra, de, dere, hun, mye, også* blir ${nn("*eg, ikkje, kva, noko, frå, dei, de, ho, mykje, òg*")}. Legg merke til den luren: *dere* heter **de**, og *de* heter **dei**. Blander du dem, bytter du ut folk i setningen.
 
 ### Trinn 2: verbene
 
@@ -188,7 +188,7 @@ Feilene er ikke tilfeldig fordelt. De fleste har tre–fire som kommer igjen og 
       { grad: 3, sp: "Rett i tre runder: «" + nn("Vi har lest to bøker i haust. Begge handler om unge som flytter. Forfatterne kommer fra byer på Østlandet, og de skriver om noen som ikkje kjenner naboene sine.") + "»", svar: nn("«Vi har lese to bøker i haust. Begge handlar om unge som flyttar. Forfattarane kjem frå byar på Austlandet, og dei skriv om nokon som ikkje kjenner naboane sine.»") + " Verb: *lese, handlar, flyttar, kjem, skriv*. Substantiv: *forfattarane, byar, naboane* (*bøker* er likt). Småord: *frå, dei, nokon*." },
       { grad: 4, sp: "Gå gjennom de tre siste nynorsktekstene du har skrevet. Lag en feilliste med antall, og skriv 80 ord om hvilke tre feil som gir deg mest igjen for å lære bort til deg selv.", svar: "Et godt svar teller, i stedet for å gjette. De tre vanligste feilene hos mange er sterke verb i presens, flertall av hankjønnsord (*-ar, -ane*) og *noko/nokon/nokre*. Regn ut hvor stor del av feilene de tre står for." },
       { grad: 5, sp: "Lag en korrekturøvelse for en annen: 100 ord på nynorsk med tolv feil, fire av hver type, og en feil stavekontrollen ikke tar. Lag fasit med forklaring på hver feil.", svar: "En god øvelse har feil folk faktisk gjør, og ikke tilfeldige skrivefeil. Fasiten sier *hvorfor*: «*skriver → skriv*, for sterke verb har ingen endelse i presens». Prøv den på noen. Finner de en trettende feil, var den din." }
-    ], antall: 1 },
+    ], antall: [0, 1, 1, 0, 1] },
     { navn: "Vent litt", ferd: ["s10-nynorsk-skriv"], km: "KM14191 KM14188 KM14187", inn: [
       nn(`Resten av kapittelet er på nynorsk. Det kjem ikkje til å gjere vondt.
 
@@ -202,7 +202,7 @@ Eit **essay** prøver ut ein tanke. Det treng ikkje bevise noko, men det må kom
       { f: byggVent(), t: nn("Oppbygginga av «Vent litt».") },
       nn(`Han byrjar med det folk trur, og seier at det er feil. Så deler han menneska i tre, og det er eit gammalt og godt grep: Den som les, byrjar straks å lure på kva slag som er hans eller hennar. Bollen, skorne og fisken er små, konkrete ting, og dei kjem att til slutt. Då treng han ikkje oppsummere.
 
-Han lånar òg ein tanke, frå Johan Turi, og seier kven han har han frå. Turi skreiv på samisk i 1910. Lånet er kort, og Halvard brukar det til å kome vidare, ikkje til å pynte.
+Han lånar òg ein tanke, frå Johan Turi, og seier kven han har han frå. Turi skreiv på samisk, og boka hans kom i 1910. Lånet er kort, og Halvard brukar det til å kome vidare, ikkje til å pynte.
 
 ### Ein annan sjanger, ei anna stemme
 
@@ -262,12 +262,13 @@ Skriv heile setningar når du svarer. På sidemålet er det lett å sleppe unna 
     ], oppg: [
       { grad: 1, sp: nn("Kva skjer i novella? Skriv to eller tre setningar på nynorsk, utan å tolke."), svar: nn("Til dømes: «Ein skulebuss stoppar kvar morgon ved ein nedlagd skule, sjølv om ingen skal av. Etter ei tid står det stolar i busskuret. Sjåføren får ny rutetabell, men han stoppar likevel.»") },
       { grad: 2, sp: nn("Rett teksten i tre rundar: «Sjåføren stopper bussen. Elevene ser ut av vinduene, men ingen sier noe. Noen har satt to stoler i busskuret.»"), svar: nn("«Sjåføren stoppar bussen. Elevane ser ut av vindauga, men ingen seier noko. Nokon har sett to stolar i busskuret.» Verb: *stoppar, seier, sett*. Substantiv: *elevane, vindauga, stolar*. Småord: *noko, nokon* (vi veit ikkje kven).") },
+      { grad: 2, sp: nn("Finn seks sterke verb i fortid i novella. Skriv infinitiv og forma etter *har* til kvart av dei."), svar: nn("Til dømes: *gjekk* (gå, gått), *kom* (kome, kome), *hang* (henge, hange), *såg* (sjå, sett), *skreiv* (skrive, skrive), *strauk* (stryke, stroke), *stod* (stå, stått), *fekk* (få, fått), *las* (lese, lese).") },
       { grad: 3, sp: nn("Kvifor brettar sjåføren saman rutetabellen og legg han i brystlomma? Svar med 60–100 ord på nynorsk, og bruk eitt sitat."), svar: nn("Til dømes: Han har fått ein regel som seier at han ikkje skal stoppe meir. Tidlegare gøymde han seg bak regelen: «Rutetabellen er ikkje endra.» No er han endra, og då må han velje sjølv. Han kastar han ikkje. Han legg han nær hjartet, men i ei lomme der ingen ser han. Det viser at stoppen aldri handla om tabellen. Andre tolkingar er moglege når dei byggjer på teksten.") },
       { grad: 4, sp: nn("Skriv novella vidare, eller skriv ho frå synsvinkelen til den som set ut stolane. 200–250 ord på nynorsk, i fortid, med minst ti sterke verb. Ikkje fortel kva nokon *føler*."), svar: nn("Eit godt svar held på den knappe stilen og let ting og handlingar gjere arbeidet. Sterke verb som passar: *bar, drog, gjekk, kom, sat, stod, såg, visste* (uregelrett), *fann, heldt, let, tok*. Det treng ikkje bli avslørt kvifor personen gjer det.") },
       { grad: 5, sp: nn("Skriv ein samanhengande tekst på 300–350 ord på nynorsk: «Å halde fast ved noko». Bruk «Rutetabellen» og minst éin tekst til frå boka. Vel sjanger sjølv, og skriv ei setning øvst om kva du har valt og kvifor."), svar: nn("Eit godt svar kan samanlikne sjåføren med til dømes Halvard i «Vi åt der vi sat» eller Åsne i lesarbrevet «Vanleg norsk». Det bør drøfte når det er klokt å halde fast, og når det er på tide å sleppe. Sluttkontroll: tre rundar og éi norm.") }
     ] }
   ],
   sam: ["Fire trinn: småord, verb, substantiv, klang.", "Ledig nynorsk har verb, folk som gjør noe, og få genitiver på *-s*.", "Passiv på *-ast* må ha et hjelpeverb foran seg.", "Korrektur i tre runder, og din egen feilliste først.", "Normliste før du skriver. Skriv om når du er usikker.", "Vis med konkrete ting og handlinger, på begge målformer."],
-  samf: saaLangt10(10) }
+  samf: BOKER["norsk-10"].v.under10(saaLangt10(10), BOKER["norsk-10"].v.under10(BOKER["norsk-10"].v.kjede10("Når du skriver om til nynorsk", [["Småord", "eg, ikkje,|noko", GRA10], ["Verb", "skriv,|har skrive", ROD10], ["Substantiv", "elevar,|elevane", NES10], ["Klang", "les høyt", GRO10]]), BOKER["norsk-10"].v.kjede10("Når du retter", [["1. Verb", "", ROD10], ["2. Substantiv", "", NES10], ["3. Småord", "", GRA10]]))) }
 ]];
 }

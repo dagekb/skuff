@@ -128,7 +128,7 @@ Iben strøk alt maskinen hadde skrevet. Så skrev hun én setning selv, om noe s
       { grad: 3, sp: "Finn tre setninger i utkast 7 som kunne ha stått i en tale på hvilken som helst skole. Skriv om én av dem slik at den bare passer på Nesbotn (eller på din skole).", svar: "For eksempel: «Hver og én har sin unike historie» → «Hodan har sittet ved det samme bordet i sju år, og det har et navn på undersida.» Prøven er om en annen skole kunne lånt setningen." },
       { grad: 4, sp: "Skriv et avsnitt på 120–150 ord om et emne du kan noe om. Bruk ett sitat, én opplysning med egne ord og én kilde som er uenig med deg. Alle tre skal ha henvisning og stå i en kildeliste.", svar: "Kontroller at sitatet er ordrett og kort, at opplysningen er skrevet om og ikke bare pyntet på, og at kilden som er uenig, blir tatt på alvor. Lista skal ha like mange punkter som du har brukt, og ingen flere." },
       { grad: 5, sp: "Bør det være lov å bruke en språkmodell når man skriver en tale? Skriv en drøftende tekst på 250 ord. Skill mellom å få *ideer*, *rettskriving* og *innhold*, og fortell til slutt hvordan du selv har arbeidet med teksten.", svar: "Et godt svar skiller mellom oppgaver der resultatet er poenget (et referat, en oversettelse av en meny) og oppgaver der det er *du* som er poenget. Det kan nevne at den som strever med å formulere seg, kan ha hjelp av et utkast, og at alle taler blir like hvis alle gjør det. Avslutningen er konkret og ærlig." }
-    ], antall: 1 },
+    ], antall: [1, 1, 0, 1, 1] },
     { navn: "500 prosent mer vennskap", ferd: ["l10-tall"], km: "KM14190 KM14201", inn: [
       `På foreldremøtet viste rektor et lysbilde. Antallet **blandede bord** i kantina hadde økt med 500 prosent siden oktober. Folk nikket. Noen klappet.
 
@@ -165,7 +165,7 @@ Vilde spurte fem elever hvor mange fra den andre skolen de hadde blitt kjent med
 
 ### Samtidig er ikke det samme som derfor
 
-I september var det 14 grader ute og ingen blandede bord. I februar var det seks minusgrader og seks blandede bord. Jo kaldere det blir, desto flere blir venner?
+I august var det 18 grader ute og ingen blandede bord. I februar var det seks minusgrader og seks blandede bord. Jo kaldere det blir, desto flere blir venner?
 
 Når to ting endrer seg samtidig, kalles det en **sammenheng** (korrelasjon). At den ene *forårsaker* den andre, er en helt annen påstand. Her er forklaringen trolig en tredje ting, nemlig at tida gikk.`,
       { eks: "Vurder overskriften: «Skoler med brune bord har 20 prosent bedre trivsel».", f: null, los: ["**Av hva?** 20 prosent bedre enn hva? Hvordan måler man trivsel?", "**Hvem har talt?** Hvor mange skoler er med? Er det tre, kan én av dem dra opp hele tallet.", "**Hvem har betalt?** Er det en som selger brune bord, bør det stå.", "**Samtidig eller derfor?** Skoler med gamle, brune bord er kanskje små skoler. Da kan det være størrelsen som betyr noe.", "**Dom:** Tallet kan være riktig regnet og likevel ikke si noe om bord."] },
@@ -175,7 +175,7 @@ Når to ting endrer seg samtidig, kalles det en **sammenheng** (korrelasjon). At
     ], oppg: [
       { grad: 1, sp: "Antall eller andel?\na) 33 elever satt ved et blandet bord.\nb) Mer enn halvparten satt ved et blandet bord.\nc) To av fem svarte ja.", svar: "a) Antall. b) Andel. c) Andel." },
       { grad: 2, sp: "Regn ut gjennomsnitt og median av tallene 1, 1, 2, 2 og 14. Hvilket av dem beskriver gruppa best?", svar: "Gjennomsnittet er 20 : 5 = 4. Medianen er 2. Medianen beskriver gruppa best, for fire av fem ligger på 1 eller 2, og ingen er i nærheten av 4." },
-      { grad: 3, sp: "I mars ble det sju blandede bord. Skriv to sanne overskrifter: én som får det til å høres stort ut, og én som får det til å høres lite ut.", svar: "Stort: «Sju ganger så mange blandede bord som i oktober.» Lite: «Fire av elleve bord er fortsatt helt delt.» Begge bygger på de samme tallene." },
+      { grad: 3, sp: "Torsdag 4. mars var det sju blandede bord. Skriv to sanne overskrifter: én som får det til å høres stort ut, og én som får det til å høres lite ut.", svar: "Stort: «Sju ganger så mange blandede bord som i oktober.» Lite: «Fire av elleve bord er fortsatt helt delt.» Begge bygger på de samme tallene." },
       { grad: 4, sp: "Finn et diagram i en avis eller på nett. Svar på de fire spørsmålene, se på aksen, og skriv 100 ord om hva diagrammet viser, og hva det ikke viser.", svar: "Et godt svar sier hvor aksen begynner og slutter, hvem som har samlet tallene, og hva som er telt. Det nevner minst én ting leseren kan komme til å tro uten at diagrammet viser det." },
       { grad: 5, sp: "Gjennomfør en liten undersøkelse i klassen (minst ti svar). Skriv to avsnitt om resultatet: ett for en reklame og ett for en faktaartikkel. Begge skal være sanne. Forklar til slutt hva du valgte å utelate i reklamen.", svar: "Et godt svar viser tallene i en liten tabell, slik at leseren kan kontrollere begge tekstene. Reklamen velger det mest gunstige tallet (prosent av noe lite, gjennomsnitt i stedet for median). Artikkelen oppgir antall spurte, spørsmålet slik det ble stilt, og hva vi *ikke* kan si noe om." }
     ], antall: 1 },
@@ -205,9 +205,9 @@ En siste ting må ikke bli borte. At argumentet er dårlig, betyr ikke at påsta
       { grad: 3, sp: "Finn et argument i reklame som bygger på at mange gjør noe. Når er det et rimelig argument, og når er det en tankefeil?", svar: "Det er rimelig når mange har *prøvd* noe og kan vurdere det, for eksempel at 10 000 kunder har gitt en sykkelhjelm god karakter. Det er en tankefeil når antallet ikke sier noe om saken: «Norges mest solgte sjampo» kan være mest solgt fordi den er billig." },
       { grad: 4, sp: "Skriv et innlegg på 80 ord for noe helt urimelig (for eksempel at trapper bør avskaffes). Legg inn fire av de ni tankefeilene. Bytt med en annen, og finn dem.", svar: "Et godt innlegg får feilene til å virke naturlige, slik at leseren må lete. Fasiten din skal ha navnet på hver feil og hvor den står. Er du og leseren uenige om navnet, kan begge ha rett. Mange argumenter har to feil samtidig." },
       { grad: 5, sp: "Ta et standpunkt du er sikker på, og skriv det beste argumentet ditt. Gå gjennom det med spørsmålene i tabellen. Skriv 120–150 ord om hvilken svakhet du fant, og hvordan du ville ha rettet den.", svar: "De fleste finner en forhastet slutning (egne erfaringer) eller en falsk årsak. Rettelsen er som regel å gjøre påstanden litt mindre («ofte» i stedet for «alltid») eller å finne bedre belegg. Standpunktet kan fortsatt være det samme, og da er det sterkere." }
-    ], antall: 1 },
+    ], antall: [1, 1, 0, 1, 1] },
     { navn: "Strømmen din", ferd: ["l10-medier"], km: "KM14199 KM14190", inn: [
-      `Iben og Hodan la telefonene ved siden av hverandre på bordet. Begge åpnet den samme tjenesten samtidig. Iben fikk innlegget til Mathias, en video om talere og reklame for hodetelefoner. Hodan fikk et klipp på somali om brødbaking, en påstand om at skolen hennes skulle legges ned (det var gammelt), og reklame for hijab. Ingen av dem hadde bedt om noe av det.
+      `Iben og Hodan la telefonene ved siden av hverandre på bordet. Begge åpnet den samme tjenesten samtidig. Iben fikk innlegget til Mathias, en video om talere og reklame for hodetelefoner. Hodan fikk et klipp på somali om brødbaking, en påstand om at skolen hennes skulle legges ned (det var gammelt), og reklame for bakeformer. Ingen av dem hadde bedt om noe av det.
 
 ### Noen har valgt for deg
 
@@ -234,7 +234,7 @@ Digitale medier endrer også hvordan vi skriver, og det skjer raskere enn noen o
 
 **Tegn får ny betydning.** For farmor avslutter punktum en setning. For Iben er setningen alt slutt når meldingen er sendt, og da betyr et punktum noe *ekstra*. Ingen av dem tar feil. De har lært å skrive i hver sin tid.
 
-**Tale blir skrift.** Mange skriver dialekt i meldinger, både de som har bokmål og de som har nynorsk som hovedmål. Det er første gang i historien at så mange skriver slik de snakker, hver dag.
+**Tale blir skrift.** Mange skriver dialekt i meldinger, både de som har bokmål og de som har nynorsk som hovedmål. Trolig har aldri så mange skrevet slik de snakker, og det hver eneste dag.
 
 **Ord reiser fort.** Et uttrykk kan komme fra et spill, et klipp eller en låt, bli brukt av alle i tre måneder og så være flaut. Noen blir igjen. *Å blokkere* betydde noe annet for foreldrene dine.
 
@@ -299,6 +299,6 @@ Et siste råd gjelder deg selv. Kommer du til å dele noe som viser seg å være
     ] }
   ],
   sam: ["Stopp, se, gå ut, finn kilden. Si hva du vet, og ikke mer.", "Det hyggelige slipper lettere gjennom enn det som gjør oss sinte.", "En kilde er noe leseren kan gå til og kontrollere. En språkmodell er ikke det.", "Spør et tall: Av hva? Hva er telt? Mot hva? Hvem har talt?", "Samtidig betyr ikke derfor.", "En strøm er redigert, men uten redaktør."],
-  samf: saaLangt10(7) }
+  samf: BOKER["norsk-10"].v.under10(saaLangt10(7), BOKER["norsk-10"].v.kjede10("Når du lurer på om noe er sant", [["Stopp", "hva får det|deg til å føle?", ROD10], ["Se", "passer bilde,|tid og sted?", BOTN10], ["Gå ut", "hva sier|andre?", NES10], ["Finn kilden", "hvem kan|vite det?", GRO10], ["Si fra", "det du vet,|og ikke mer", LIL10]]), BOKER["norsk-10"].v.kjede10("Fire spørsmål til et tall", [["Av hva?", "er grunntallet|stort eller lite?", GRA10], ["Hva er telt?", "hvordan er|det definert?", GRA10], ["Mot hva?", "antall eller|andel?", GRA10], ["Hvem?", "hvem har talt,|og når?", GRA10]], false)) }
 ]];
 }

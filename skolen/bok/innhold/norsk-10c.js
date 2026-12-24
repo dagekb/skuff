@@ -75,7 +75,7 @@ Så langt var de enige. Det var omtrent det eneste.
 
 ### To som ikke kunne fordra hverandre
 
-**Henrik Wergeland** (1808–1845) og **Johan Sebastian Welhaven** (1807–1873) var studenter i Christiania samtidig og kranglet i avisene fra 1830 av. Studentene delte seg i to leire, og i 1838 endte det med slagsmål i teateret. Wergelands søster Camilla gikk imens og var forelsket i Welhaven, og kunne ikke si det til noen. Du har alt møtt henne. Det var hun som siden het Collett.
+**Henrik Wergeland** (1808–1845) og **Johan Sebastian Welhaven** (1807–1873) var studenter i Christiania samtidig og kranglet i avisene fra 1830 av. Studentene delte seg i to leire, og i 1838 endte det med slagsmål i teateret. Midt mellom dem sto Camilla, søsteren til Wergeland. Hun var forelsket i Welhaven og kunne ikke si det til noen. Du har alt møtt henne. Det var hun som siden het Collett.
 
 Krangelen handlet blant annet om hva et dikt skal være. Her er Wergeland i 1841. Avisa *Morgenbladet* hadde skrevet at han var i dårlig humør. Han svarte med et dikt:`,
       { les: "Fra Mig Selv", av: "Henrik Wergeland, 1841", dikt: true, tekst: MIG },
@@ -85,7 +85,7 @@ Krangelen handlet blant annet om hva et dikt skal være. Her er Wergeland i 1841
 
 ### Hva formen røper`,
       { f: formfigur(), t: "Hver stripe er en linje. Lengden viser hvor mange tegn det er i den." },
-      `Se på formen før du leser etter meningen. Wergeland har verken rim eller fast rytme. Linjene er så lange som tanken er, og bildene kommer hulter til bulter: blad, katt, hund, brønn. Det var svært uvanlig i 1841. Diktet er skrevet på **frie vers**, femti år før det ble vanlig her i landet.
+      `Se på formen før du leser etter meningen. Wergeland har verken rim eller fast rytme. Linjene er så lange som tanken er, og bildene kommer hulter til bulter: blad, katt, hund, brønn. Det var svært uvanlig i 1841. Diktet er skrevet på **frie vers**, lenge før det ble vanlig her i landet.
 
 Welhaven bygger strofer på fire linjer, nesten like lange, med rim i annenhver. I andre strofe forklarer han hvorfor. Språket er en «streng Bygning», og det er *av* den strengheten tanken stiger fri. For ham er ikke formen et bur. Den er stigen.`,
       { tab: [["", "Wergeland", "Welhaven"], ["**Formen**", "frie vers, lange linjer", "faste strofer og rim"], ["**Bildene**", "mange, nære og litt rare: en katt", "få og luftige: en tanke som stiger"], ["**Dikteren**", "står midt i det og roper", "tar et skritt tilbake og former"], ["**Meningen**", "blir til mens han skriver", "finnes under ordene og må lokkes fram"]] },
@@ -93,9 +93,9 @@ Welhaven bygger strofer på fire linjer, nesten like lange, med rim i annenhver.
 
 ### Diktet i sin tid, og i din
 
-Et dikt møter to slags lesere. Den første leste det i avisa i 1841 og visste hvem *Morgenbladet* var. Den andre er deg. Begge lesningene er gyldige, men de er ikke like, og en god tolkning holder dem fra hverandre:
+Et dikt møter to slags lesere. Den første leste det i 1841 og visste hvem *Morgenbladet* var. Den andre er deg. Begge lesningene er gyldige, men de er ikke like, og en god tolkning holder dem fra hverandre:
 
-- **Den gang:** «Mig Selv» var et svar i en feide. Når Wergeland sier at hatet hans blir borte fra en fugl, vet leserne nøyaktig hvem han har hatet.
+- **Den gang:** «Mig Selv» var et svar i en feide. Da Wergeland skrev at hatet hans ble borte, kunne mange av leserne gjette hvem han hadde hatet.
 - **Nå:** Feiden er glemt. Det som er igjen, er en mann som får skjellsord på trykk og klapper katten sin. Det trenger ingen fotnote.`,
       { eks: "Forklar bildet i linja «I min Hunds Øje sænker jeg mine Sorger som i en dyb Brønd», og si hva som er typisk for romantikken ved det.", f: null, los: ["**Hva er bildet?** En simile, for ordet *som* er med: Øyet til hunden er som en brønn.", "**Hva har de to til felles?** Begge er mørke, blanke og dype. Det man slipper ned i en brønn, blir borte og høres ikke mer.", "**Hva gjør det med oss?** Hunden spør ikke. Den tar imot. Sorgen blir borte fordi noen *ser* på ham uten å mene noe.", "**Romantisk?** Ja, fordi naturen (her: et dyr) trøster og forstår mer enn menneskene. Men bildet er også uhøytidelig. Mange romantikere hadde valgt en ørn.", "**Skriv det:** «Når Wergeland senker sorgene i hundens øye ‘som i en dyb Brønd’, gjør han dyret til et sted der sorg kan bli borte. At naturen kan trøste, er en vanlig tanke i romantikken, men han henter den ned fra fjellet og setter den foran peisen.»"] },
       { feil: "Diktet er skrevet i 1841, så det er fast rim og høytidelig språk.", rett: "Diktet er fra 1841, og likevel har det verken rim eller fast rytme.\n\nEn epoke er et mønster, ikke en regel. Se først på diktet og så på årstallet. Det som bryter med mønsteret, er ofte det beste du kan skrive om." },
@@ -142,7 +142,7 @@ Man kunne si at diktet bare er lykkelig, siden nesten alle linjene er fulle av v
 
 ### Tida som hører med
 
-Iben kuttet fødselsåret til Vinje, og det var riktig. Men én opplysning om tida *hjelper* tolkningen: Diktet er på landsmål. Da det ble skrevet, var det nesten ingen som brukte det skriftspråket, og mange mente at det passet til vitser og ikke til store tanker. Vinje svarte med å skrive et av de vakreste diktene i landet på det. Tar du med bakgrunn, så still den samme prøven som ellers: *Ja vel, og hva så?*`,
+Iben kuttet fødselsåret til Vinje, og det var riktig. Men én opplysning om tida *hjelper* tolkningen: Diktet er på landsmål. Da det ble skrevet, var det nesten ingen som brukte det skriftspråket, og mange mente at det passet til vitser og ikke til store tanker. Vinje svarte med å skrive et dikt på det som mange fortsatt regner blant de vakreste i landet. Tar du med bakgrunn, så still den samme prøven som ellers: *Ja vel, og hva så?*`,
       { eks: "Her er et avsnitt fra et av Ibens første utkast. Hvor stopper det, og hva mangler?\n\n«I linje fire skriver Vinje ‘Fossen i Aa at fyssa og brjota’. Her er det bokstavrim på f. Bokstavrim er når to eller flere trykksterke ord begynner på samme lyd. Det er et virkemiddel som forfattere bruker for å skape stemning.»", f: null, los: ["**Beviset er bra.** Sitatet er kort og riktig, og bokstavrimet er der: *Fossen – fyssa*.", "**Så kommer en definisjon.** Den hører hjemme i en ordliste. Leseren vet hva bokstavrim er.", "**«Skape stemning» er et tomt svar.** Hvilken stemning? Hvordan?", "**Les linja høyt.** F og s bruser. Vi hører vann som presser seg fram.", "**Ny utgave:** «I ‘Fossen i Aa at fyssa og brjota’ lager lydene f og s et brus som ligner det linja forteller om. Etter en vinter med is er det første vi hører, vann.»"] },
       { feil: "Jeg syns at diktet er veldig fint, og det kan tolkes på mange måter.", rett: "Diktet kan leses som en takk, men også som en avskjed.\n\n«Mange måter» er et løfte om noe du ikke har skrevet. Nevn to måter og si hvilken du mener er best." },
       { regel: "Slik skriver du en tolkning:\n- Åpne med en **påstand** som noen kunne vært uenig i.\n- Ett avsnitt, én tanke: påstand, **bevis**, **forklaring**.\n- Korte sitater. Gå gjerne helt ned på ett ord.\n- Ta med det sterkeste **motbeviset**, og svar på det.\n- Bakgrunn bare når den svarer på *Ja vel, og hva så?*", navn: "Husk" },
@@ -175,7 +175,7 @@ Men se hva som hender midt i spøken: *Fire meter er du bred, og dog synes du me
 
 Romantikerne i Norge hadde det travelt med å finne ut hva som var norsk. Landet hadde fått egen grunnlov i 1814, men skrev dansk og var i union med Sverige. Da begynte dikterne, malerne og samlerne å lete: i dalene, i eventyrene, i folkevisene og i språket. Mye av det vi kaller norsk i dag, ble valgt ut da. Det var et stort arbeid, og vi har mye å takke dem for.
 
-Men å velge ut er også å velge bort. I bildene av Norge fra 1840-åra finner du gården, fjorden og bunaden. Du finner sjelden husmannen som måtte flytte, og enda sjeldnere samene, kvenene og romanifolket, som bodde i det samme landet. Fra 1851 brukte staten skolen til å få samiske barn til å bytte språk. Mens noen samlet på de norske ordene for å redde dem, ble andre ord altså motarbeidet. Begge deler ble gjort i samme navn.
+Men å velge ut er også å velge bort. I bildene av Norge fra 1840-åra finner du gården, fjorden og folkedrakten. Du finner sjelden husmannen som måtte flytte, og enda sjeldnere samene, kvenene og romanifolket, som bodde i det samme landet. Fra 1851 brukte staten skolen til å få samiske barn til å bytte språk. Mens noen samlet på de norske ordene for å redde dem, ble andre ord altså motarbeidet. Begge deler ble gjort i samme navn.
 
 Når du leser en tekst som sier «vi», kan du derfor alltid spørre: Hvem er med, og hvem er utenfor bildet?`,
       { f: merk10(`**Vi** er et folk av fjell og hav. [1] I våre årer bruser fossens sang, [2] og den som har hørt den i sin barndom, glemmer den aldri. [3]`, ["Hvem blir regnet med? Hva med dem som vokste opp på flatlandet, eller i en annen verdensdel?", "Naturen er blitt en del av kroppen. Da kan ingen lære seg å høre til. Man må være født til det.", "En sannhet uten bevis. Den virker fordi den er vakker."], { tittel: "Åpning på en 17. mai-tale" }), t: "Vakkert språk kan stenge folk ute uten at noen merker det." },

@@ -57,7 +57,7 @@ Når en nynorsktekst kjennes tung, bør du først finne ut hvilken av de to det 
 ### Ordet inni ordet
 
 Bokmål har lånt mange ord for tanker og følelser fra tysk, gjennom dansk: *hemmelighet, bevisst, erfaring, ensomhet*. Nynorsk har ofte ord som er bygd av noe du kjenner fra før. Tar du dem fra hverandre, forklarer de seg selv:`,
-      { f: delt([["løyndom", "løynt = gjemt", "hemmelighet"], ["einsemd", "ein = én, alene", "ensomhet"], ["medviten", "vite", "bevisst, som vet hva man gjør"], ["røynsle", "røyne = prøve, kjenne på", "erfaring"], ["framlegg", "leggje fram", "forslag"], ["vørdnad", "verd", "respekt"]]), t: "Ordet i ramma er det du kan se etter." },
+      { f: delt([["løyndom", "løynt = gjemt", "hemmelighet"], ["einsemd", "ein = én, alene", "ensomhet"], ["medviten", "vite", "bevisst, som vet hva man gjør"], ["røynsle", "røyne = prøve, kjenne på", "erfaring"], ["framlegg", "leggje fram", "forslag"], ["vørdnad", "vørde = sette høyt", "respekt"]]), t: "Ordet i ramma er det du kan se etter." },
       `Lær deg gjerne tre av dem så godt at du bruker dem. *Røynsle* er vanskelig å oversette helt. En erfaring kan være hva som helst, men ei røynsle har kostet noe.
 
 ### Når nynorsken er gammel
@@ -83,12 +83,12 @@ Romanen handler om en mann som blir knust av sin egen strenge tro. Det vet ikke 
     { navn: "Natta skulen brann", ferd: ["s10-nynorsk-sterke"], km: "KM14191 KM14194", inn: [
       `Halvard spurte bestemoren sin hvor de brune bordene kom fra. Hun fortalte det over telefonen mens hun steikte fisk, og han skrev det ned slik hun sa det.`,
       { les: nn("Natta skulen brann"), av: nn("fortalt til Halvard av bestemora hans"), tekst: BRANN },
-      `Tell verbene i fortid. Nesten alle er **sterke**: *brann, reiv, skreik, fraus, rakk, stod, bar, fall, song, gjekk, fann, batt, sat, åt, skreiv, skar, drakk*. Sterke verb har ingen endelse i preteritum. De bytter vokal i stedet, og på nynorsk er det flere av dem enn på bokmål.
+      `Tell verbene i fortid. Nesten alle er **sterke**, for eksempel *brann, reiv, skreik, fraus, rakk, stod, bar, fall, song, gjekk, fann, batt, sat, åt, skreiv, skar, drakk*. Sterke verb har ingen endelse i preteritum. De bytter vokal i stedet, og på nynorsk er det flere av dem enn på bokmål.
 
 På niende trinn lærte du de uregelrette ordene ett for ett. Nå skal du slippe det. De aller fleste sterke verb går etter **mønstre**, og kan du ett verb i mønsteret, kan du resten.`,
       { f: monstre(), t: "Fem mønstre. Si dem høyt på rad, som et vers." },
-      { tab: [["Mønster", nn("Fleire verb som går slik")], ["**i – ei – i**", nn("skrive, gripe, skrike, rive, drive, stige, skine, svike")], ["**y – au – o**", nn("fryse, flyte, krype, nyte, skyte, stryke")], ["**i – a – u**", nn("binde, springe, vinne, drikke, brenne (brann), syngje (song)")], ["**e – a – o**", nn("skjere, stele")], ["**e/i – a – e**", nn("ete (åt), sitje (sat), liggje (låg), sjå (såg)")]], t: "Noen er litt på siden av mønsteret. De står med formen sin i parentes." },
-      `Noen få verb går i en sjette gruppe: ${nn("*dra – drog – drege, slå – slo – slege, stå – stod – stått, fare – fór – fare*")}. Dem må du lære for seg.
+      { tab: [["Mønster", nn("Fleire verb som går slik")], ["**i – ei – i**", nn("skrive, gripe, skrike, rive, drive, stige, skine, svike")], ["**y – au – o**", nn("fryse, flyte, krype, nyte, skyte, stryke")], ["**i – a – u**", nn("binde, springe, vinne, drikke, brenne (brann), syngje (song)")], ["**e – a – o**", nn("skjere, stele")], ["**e/i – a – e**", nn("ete (åt), sitje (sat), liggje (låg), drepe (drap)")]], t: "Noen er litt på siden av mønsteret. De står med formen sin i parentes." },
+      `Noen få verb går i en sjette gruppe: ${nn("*dra – drog – drege, slå – slo – slege, fare – fór – fare*")}. Andre går helt sin egen vei: ${nn("*sjå – såg – sett, stå – stod – stått, gå – gjekk – gått, få – fekk – fått*")}. Dem må du lære for seg.
 
 ### Presens er kort
 
@@ -100,13 +100,13 @@ Den vanligste feilen er ikke fortida. Det er nåtida. På bokmål ender nesten a
 
 ### Etter «har» og etter «er»
 
-Etter *har* ender sterke verb på **-e**: ${nn("*har skrive, har brote, har funne, har bore*")}. Etter *er, blir* og *vart* er ordet blitt en slags beskrivelse, og da retter det seg etter substantivet, slik du lærte i fjor: ${nn("*Døra var riven opp. Bordet var bore ut. Alle bøkene var brende.*")}
+Etter *har* ender de sterke verbene i mønstrene på **-e**: ${nn("*har skrive, har brote, har funne, har bore*")}. De helt korte har *-tt*: ${nn("*har gått, fått, stått, sett*")}. Etter *er, blir* og *vart* er ordet blitt en slags beskrivelse, og da retter det seg etter substantivet, slik du lærte i fjor: ${nn("*Døra var riven opp. Bordet var bore ut. Alle bøkene var brende.*")}
 
 Se på det siste. *Brende*? Det finnes to verb: **Noe brenner** (sterkt: *huset brann, har brunne*), og **noen brenner noe** (svakt: *dei brende bøkene, har brent*). Slik er det med flere par, og det er ganske praktisk. Det ene forteller hva som skjedde, og det andre hvem som gjorde det:`,
       { tab: [["Det skjer av seg selv (sterkt)", "Noen gjør det (svakt)"], [nn("Skulen brenn, brann, har brunne."), nn("Dei brenner, brende, har brent papira.")], [nn("Isen sprekk, sprakk, har sprokke."), nn("Ho sprekkjer, sprekte, har sprekt ballongen.")], [nn("Koppen søkk, sokk, har sokke."), nn("Dei søkkjer, søkkte, har søkkt båten.")]] },
       { eks: `Sett hele setningen i preteritum og så i perfektum (med *har*): ${nn("«Han skriv brevet, bind det saman og ber det ut.»")}`, f: null, los: ["**Finn mønsteret for hvert verb.** *Skrive* går som *bite*. *Binde* går som *finne*, men får *batt*. *Bere* står i figuren.", nn("**Preteritum:** «Han skreiv brevet, batt det saman og bar det ut.»"), nn("**Perfektum:** «Han har skrive brevet, bunde det saman og bore det ut.»"), "**Kontroll:** Alle tre slutter på *-e* etter *har*. Det er ingen *-et*. Skriver du *skrevet* eller *båret*, er du tilbake på bokmål."] },
       { feil: "Ho skriver at isen har brotet, og at ho sprang heim.", rett: nn("Ho skriv at isen har brote, og at ho sprang heim.") + "\n\nPresens uten *-er*, og *-e* uten *-t* etter *har*. *Sprang* er riktig." },
-      { regel: "1. Finn et verb du kan, som ligner. Bruk mønsteret.\n2. **Presens:** kort, uten *-er*.\n3. **Preteritum:** ny vokal, ingen endelse.\n4. **Etter har:** alltid *-e*.\n5. **Etter er, blir, vart:** bøy etter substantivet.\n6. Er du i tvil: ordbokene.no viser alle formene.", navn: "Slik bøyer du sterke verb" },
+      { regel: "1. Finn et verb du kan, som ligner. Bruk mønsteret.\n2. **Presens:** kort, uten *-er*.\n3. **Preteritum:** ny vokal, ingen endelse.\n4. **Etter har:** *-e* (men *gått, fått, stått* og *sett*).\n5. **Etter er, blir, vart:** bøy etter substantivet.\n6. Er du i tvil: ordbokene.no viser alle formene.", navn: "Slik bøyer du sterke verb" },
       { gjor: "Lag en regle av mønstrene med verb fra din egen dag, og lær den bort til noen. For eksempel: " + nn("*Eg bit – beit – har bite* i brødskiva, *eg bryt – braut – har brote* ei avtale …") }
     ], oppg: [
       { grad: 1, sp: `Sett inn preteritum:\na) ${nn("Vi ___ (drikke) kakao.")}\nb) ${nn("Dei ___ (krype) under gjerdet.")}\nc) ${nn("Ho ___ (stige) av bussen.")}\nd) ${nn("Eg ___ (stele) ei peparkake.")}`, svar: nn("a) drakk b) kraup c) steig d) stal") },
@@ -174,8 +174,8 @@ Bokmål har det samme. Iben kan velge mellom *boka* og *boken* og mellom *fram* 
       { tab: [["Velg én av disse", "Kommentar"], [nn("skule / skole"), "*skule* er vanligst i nynorsk"], [nn("vi / me"), "følg gjerne det du sier selv"], [nn("å lese / å lesa"), "gjelder *alle* verb i teksten"], [nn("vart / blei"), "fortid av *bli*"], [nn("setje / sette, tenkje / tenke"), "med eller uten *j*, i alle slike verb"], [nn("sommar / sumar"), "*sommar* er mye vanligere"]], t: "Ingen av dem er riktigere enn den andre. Noen er bare vanligere." },
       `### To elever, to normer
 
-Se på den samme setningen skrevet av Halvard og av Åsne. Begge er helt riktige:`,
-      { rad: [{ f: boks10(avsn10(nn("Eg vil **setje** meg ved det **første** bordet. **Vi** treng ikkje **spørje** nokon.")), { bg: "#fffdf4" }), t: "Halvard: *e* i infinitiv, *vi*" }, { f: boks10(avsn10(nn("Eg vil **setja** meg ved det **fyrste** bordet. **Me** treng ikkje **spørja** nokon.")), { bg: "#fffdf4" }), t: "Åsne: *a* i infinitiv, *me*" }] },
+Se på den samme setningen skrevet av Halvard og av Sjur. Begge er helt riktige:`,
+      { rad: [{ f: boks10(avsn10(nn("Eg vil **setje** meg ved det **første** bordet. **Vi** treng ikkje **spørje** nokon.")), { bg: "#fffdf4" }), t: "Halvard: *e* i infinitiv, *vi*" }, { f: boks10(avsn10(nn("Eg vil **setja** meg ved det **fyrste** bordet. **Me** treng ikkje **spørja** nokon.")), { bg: "#fffdf4" }), t: "Sjur: *a* i infinitiv, *me*" }] },
       `Men dette er *ikke* riktig, enda hvert eneste ord finnes i ordboka:
 
 > ${nn("Eg vil setje meg ved det fyrste bordet. Me treng ikkje spørja nokon, for vi har jo ein plass.")}
@@ -194,7 +194,7 @@ En **normliste** er en lapp med valgene dine. Den tar to minutter og sparer deg 
       { f: normliste("Normlista til Iben, desember", [nn("infinitiv: **-e** (å lese, å kome)"), nn("**vi**, ikkje *me*"), nn("**skule, sommar, først**"), nn("**vart**, ikkje *blei*"), nn("med **j**: setje, tenkje, spørje, byggje"), nn("*hugse*, for *å huske* er å gynge!!")]), t: "Seks linjer, tapet fast på innsiden av permen." },
       `### Valgfritt betyr ikke fritt fram
 
-At noe er valgfritt, betyr at ordboka har *flere* svar, ikke at den har *alle*. ${nn("*Ikkje, eg, noko, kva*")} og ${nn("*frå*")} har ingen valgfrie søsken på nynorsk. *Melk* finnes ikke i Nynorskordboka, men ${nn("*mjølk*")} gjør det. *Huske* finnes, men da sitter du i en huske.
+At noe er valgfritt, betyr at ordboka har *flere* svar, ikke at den har *alle*. ${nn("*Ikkje, eg, noko, kva*")} og ${nn("*frå*")} har ingen valgfrie søsken på nynorsk. *Melk* finnes ikke i Nynorskordboka, men ${nn("*mjølk*")} gjør det. *Huske* finnes også, men da sitter du som regel i en huske.
 
 På ordbokene.no kan du søke i begge ordbøkene samtidig. Står ordet i begge, må du likevel se etter om det *betyr* det samme.`,
       { eks: `Teksten skal ha e-infinitiv, *vi* og *vart*. Rett den:\n\n${nn("«Me byrja å gå klokka åtte. Det blei seint før vi kom fram, og då måtte me venta på å få koma inn. Eg blei glad då eg endeleg fekk setja meg.»")}`, f: null, los: [`**Pronomenet:** To ganger *me* og én gang *vi*. Alt blir ${nn("*vi*")}.`, `**Infinitivene:** ${nn("*venta → vente, koma → kome, setja → setje*")}. *Gå* og *få* er korte og like uansett.`, `**Fortid av bli:** ${nn("*blei → vart*")} begge stedene.`, nn("**Ferdig:** «Vi byrja å gå klokka åtte. Det vart seint før vi kom fram, og då måtte vi vente på å få kome inn. Eg vart glad då eg endeleg fekk setje meg.»"), "**Pass på «byrja»:** Det er preteritum av *byrje*, ikke infinitiv, og skal stå."] },
@@ -208,7 +208,7 @@ På ordbokene.no kan du søke i begge ordbøkene samtidig. Står ordet i begge, 
       { grad: 3, sp: "Lag din egen normliste på seks linjer, og skriv én linje om hvorfor du valgte hvert av dem.", svar: "Et godt svar bruker egen tale som begrunnelse der det går, og har med valg som virkelig kommer til å dukke opp. Alle formene må stå i Nynorskordboka." },
       { grad: 4, sp: "Finn en nynorsktekst i en avis på nettet. Lag normlista skribenten må ha brukt. Finner du steder der hen har blandet?", svar: "Se etter infinitiv (*-e* eller *-a*), *vi/me*, *vart/blei*, *skule/skole* og verb med *j*. Aviser har ofte sin egen norm, så de er som regel konsekvente. Finner du en blanding, kan det være et sitat fra en person som snakker slik. Det er ikke en feil." },
       { grad: 5, sp: "«Valgfrie former gjør nynorsk vanskeligere å lære, og derfor bør de bort.» Drøft påstanden på nynorsk, 180–200 ord. Bruk normlista di.", svar: "For: Færre former er enklere for dem som lærer nynorsk som sidemål, og ordboka blir tynnere. Mot: Valgfriheten lar folk fra Vestlandet, Østlandet og Trøndelag kjenne seg igjen, og ingen er nødt til å bruke mer enn ett sett. En god drøfting kan spørre hvem språket er til for, og om det er valgene eller for lite øving som er vanskelig. Teksten skal følge én norm hele veien." }
-    ], antall: 1 },
+    ], antall: [0, 1, 1, 1, 1] },
     { navn: "Test deg selv", km: "KM14193 KM14191 KM14194", inn: [
       `Åsne hadde fått et brev i posten. Det kom fra en som hadde lest reglene på kantineveggen og ville vite hvorfor de ikke sto på «vanlig norsk». Hun svarte i *Fjordnytt*:`,
       { les: nn("Vanleg norsk"), av: nn("Åsne Tveit, norsklærar ved Nesbotn"), tekst: nn(`Ein forelder spør kvifor eit oppslag i kantina ikkje er skrive på «vanleg norsk». Eg har tenkt på spørsmålet i ei veke, og eg trur det er eit godt spørsmål, for det er ikkje så lett å svare på.
@@ -240,6 +240,6 @@ Her er en liten prøve på hvor du står. Dekk til høyre side av tabellen, og f
     ] }
   ],
   sam: ["Er det ordene eller tankene som er vanskelige? De krever hver sin måte å lese på.", "Se etter ordet inni ordet: *løyndom, einsemd, medviten*.", "Fem mønstre: *bite–beit, bryte–braut, finne–fann, bere–bar, lese–las*.", "Kort presens, og *-e* etter *har*.", "Spør *ein, ei eller eit?* før du velger småord.", "Lag en normliste, og hold på den."],
-  samf: saaLangt10(5) }
+  samf: BOKER["norsk-10"].v.under10(saaLangt10(5), monstre()) }
 ]];
 }

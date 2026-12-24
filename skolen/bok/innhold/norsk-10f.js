@@ -117,7 +117,7 @@ jávri seabbá jávrri lahka.`), { bg: "#fffdf4" }), t: "Nordsamisk" }, { f: bok
 trer Sameland stille fram.
 Vidde brer seg bak vidde,
 innsjø ligger nær innsjø.`), { bg: "#fffdf4" }), t: "Omtrentlig oversettelse, laget for denne boka" }] },
-      `*Dávggát* er et samisk stjernebilde, og det finnes ikke noe norsk navn som dekker det helt. Oversetteren må altså velge: beholde ordet, eller bytte det ut med Karlsvogna og miste noe på veien. Legg også merke til lyden. I linje tre begynner tre av ordene på *du-* og ett på *l-*. **Bokstavrimet** er det første som går tapt når et dikt bytter språk.
+      `*Dávggát* er det nordsamiske navnet på et stjernebilde vi kaller Karlsvogna. Men i samisk fortelling er det ikke en vogn. Det er buen til jegeren Fávdna. Oversetteren må altså velge: beholde ordet, eller skrive *Karlsvogna* og miste buen på veien. Legg også merke til lyden. I linje tre begynner tre av ordene på *du-* og ett på *l-*. **Bokstavrimet** er det første som går tapt når et dikt bytter språk.
 
 Diktet ligner på de nasjonalromantiske sangene fra førtiårene, med stolte fjell og et folk som hører til der. Forskjellen er hvem som skriver. Samme år ble Saba valgt inn på Stortinget som den første samen, og han kjempet mot fornorskingen i skolen. I 1986 vedtok en felles samisk konferanse at teksten skulle være nasjonalsang.
 
@@ -154,8 +154,8 @@ Etter krigen var det mange som spurte om det gikk an å bruke de gamle, vakre or
 
 ### Hvem har ordet nå?
 
-De siste tiårene er litteraturen blitt fortalt av flere. **Nils-Aslak Valkeapää** fikk Nordisk råds litteraturpris i 1991 for et diktverk på nordsamisk, med joik og fotografier. **Maria Navarro Skaranger** skrev *Alle utlendinger har lukka gardiner* (2014) med språket til en fjortenåring fra Groruddalen. **Zeshan Shakar** ga ut *Tante Ulrikkes vei* i 2017, om to gutter fra den samme dalen, der den ene skriver pertentlig norsk og den andre snakker inn på bånd. **Jon Fosse** fikk Nobelprisen i 2023 for tekster på nynorsk der det nesten ikke skjer noe, og der stillheten er halve handlingen.`,
-      { eks: "Hvordan kan du bruke tida i en tolkning av «Vierge moderne», uten å skrive et avsnitt om modernismens historie?", f: null, los: ["**Begynn i diktet:** «Jag är ingen kvinna. Jag är ett neutrum.» Det er en underlig ting å si på vers.", "**Hva visste leserne i 1916?** Kvinner hadde nettopp fått stemmerett i Finland (1906) og Norge (1913). De fleste dikt om kvinner var skrevet av menn, og da var kvinnen vakker, stille og sett utenfra.", "**Hva gjør diktet med det?** Det nekter. I stedet for å være noe man ser på, blir *jeg* en rekke handlinger: beslutning, steg, sprang.", "**Hva leser vi nå?** Vi kan tenke på hvor ofte vi blir bedt om å krysse av for hva vi er.", "**Skriv én setning:** «I en tid da kvinner i dikt oftest ble beskrevet av andre, bruker Södergran linje etter linje på å gjøre seg umulig å beskrive.»"] },
+De siste tiårene er litteraturen blitt fortalt av flere. **Nils-Aslak Valkeapää** fikk Nordisk råds litteraturpris i 1991 for et diktverk på nordsamisk, med joik og fotografier. **Maria Navarro Skaranger** skrev *Alle utlendinger har lukka gardiner* (2015) med språket til en fjortenåring fra Groruddalen. **Zeshan Shakar** ga ut *Tante Ulrikkes vei* i 2017, om to gutter fra den samme dalen, der den ene skriver pertentlig norsk og den andre snakker inn på bånd. **Jon Fosse** fikk Nobelprisen i 2023 for tekster på nynorsk der det nesten ikke skjer noe, og der stillheten er halve handlingen.`,
+      { eks: "Hvordan kan du bruke tida i en tolkning av «Vierge moderne», uten å skrive et avsnitt om modernismens historie?", f: null, los: ["**Begynn i diktet:** «Jag är ingen kvinna. Jag är ett neutrum.» Det er en underlig ting å si på vers.", "**Hva visste leserne i 1916?** Kvinner hadde fått stemmerett i Finland (1906) og Norge (1913), men ikke i Sverige. De fleste dikt om kvinner var skrevet av menn, og da var kvinnen vakker, stille og sett utenfra.", "**Hva gjør diktet med det?** Det nekter. I stedet for å være noe man ser på, blir *jeg* en rekke handlinger: beslutning, steg, sprang.", "**Hva leser vi nå?** Vi kan tenke på hvor ofte vi blir bedt om å krysse av for hva vi er.", "**Skriv én setning:** «I en tid da kvinner i dikt oftest ble beskrevet av andre, bruker Södergran linje etter linje på å gjøre seg umulig å beskrive.»"] },
       { feil: "Hamsun var nazist, så Sult er en nazistisk roman.", rett: "Hamsun støttet nazistene, og *Sult* er en roman fra 1890 om en mann som sulter.\n\nVurder verket og livet hver for seg, og nevn begge når du skriver om forfatteren. Finner du ideer i en tekst som peker mot det han senere støttet, må du vise det med sitater." },
       { regel: "Fire steg fra 1890 til i dag:\n- **Innover** (1890-årene): Hva foregår i et sinn?\n- **I stykker** (fra 1910-årene): Hvordan si noe når de gamle formene ikke passer?\n- **I kamp** (1930- og 40-årene): Hva må sies nå?\n- **Mange stemmer** (etter 1970): Hvem har fått ordet, og hvem hadde det før?", navn: "Husk" },
       { tenk: "I utkast 6 står «(noen sto)» i parentes. Hva gjør parentesen?", svar: "Den gjør at det høres ut som en liten opplysning, noe vi nesten kunne hoppet over. Men leseren vet kanskje at det var en som sto, og at det kjentes stort for henne. Parentesen kan vise hvordan det er å være den ingen legger merke til." }
@@ -246,9 +246,9 @@ Fjern kjettingene, men la vinden være. [4]`, ["En definisjon som later som den 
       { grad: 3, sp: "Skriv åpningen (40–60 ord) på et essay og på et kåseri om *nøkler*.", svar: "Essay: et bestemt minne eller en observasjon og et spørsmål som gjør emnet større, for eksempel hva det betyr å få sin første nøkkel. Kåseri: en bastant påstand om nøkler, en overdrivelse og et *jeg* som kommer dårlig ut av det." },
       { grad: 4, sp: "Undersøk «Om et skilt». Hva er det egentlig Iben mener om sammenslåingen? Vis til to steder, og forklar hvordan hun sier det uten å si det.", svar: "Hun mener trolig at skolen bruker for mye krefter på symboler og for lite på det som skjer mellom folk. «De to roligste dagene vi har hatt» kom da ingen kunne lese skiltet, altså da ingen visste hvem de var. Slutten vil fjerne det som binder, men beholde bevegelsen. Hun bruker ironi: Hun later som skiltet er problemet." },
       { grad: 5, sp: "Velg ett emne og skriv 120 ord i hver av de tre sjangrene. Skriv til slutt fem linjer om hva du fikk sagt i den ene som ikke gikk an å si i de andre.", svar: "Et godt svar har tre tydelig ulike stemmer. I refleksjonen kan du komme fram til at artikkelen var best til å gi kunnskap, essayet til å vise tvil og kåseriet til å si noe kritisk uten å virke sur. Artikkelen må ha minst én kilde." }
-    ], antall: 1 },
+    ], antall: [0, 1, 1, 1, 1] },
     { navn: "Test deg selv", km: "KM14197 KM14193 KM14198", inn: [
-      `**Tor Jonsson** (1916–1951) vokste opp på en liten husmannsplass i Lom i Gudbrandsdalen. Han skrev om å være fattig, om å stå utenfor i sin egen bygd, og om hva ord kan gjøre med det. Han skrev på nynorsk. Dette diktet sto i en samling som kom i 1951:`,
+      `**Tor Jonsson** (1916–1951) vokste opp på en liten husmannsplass i Lom i Gudbrandsdalen. Han skrev om å være fattig, om å stå utenfor i sin egen bygd, og om hva ord kan gjøre med det. Han skrev på nynorsk. Dette diktet er fra 1951, det året han døde:`,
       { les: nn("Å dikte"), av: "Tor Jonsson, 1951", dikt: true, tekst: nn(`Å dikte er å vera
 det vesle som ein vart
 og sleppe kvite fuglar ut
@@ -275,7 +275,7 @@ Når du skal plassere diktet i tid, finner du trekk som trekker i hver sin retni
 
 ### Når du sammenligner med noe nytt
 
-Mange som skriver sangtekster i dag, forteller det samme som Tor Jonsson: at de ble noe annet da de fikk skrive det ned. Vil du sammenligne diktet med en tekst fra i dag, så velg ett spørsmål først. *Hva får et menneske til å slippe noe ut?* er et godt et. Det kan stilles til en rapper, til Bildit og til en som slettet et bilde.
+Vil du sammenligne diktet med en sangtekst fra i dag, så velg ett spørsmål først: *Hva får et menneske til å slippe noe ut?* Det spørsmålet kan stilles både til en rapper, til Bildit og til en som slettet et bilde.
 
 ### Hva mangler i dette svaret?
 
@@ -283,7 +283,7 @@ Mange som skriver sangtekster i dag, forteller det samme som Tor Jonsson: at de 
 
 Alt her er riktig, og likevel vet vi ikke mer enn vi gjorde. Svaret stopper hver gang det begynner å bli interessant. *Hva* er fuglene en metafor for? Hva gjør det at de går ut i den ene strofen og inn i den andre? Hva får diktet oss til å tenke? Still spørsmålet fra kapittel 3 etter hver setning, så skriver svaret seg nesten selv: *Ja vel, og hva så?*`
     ], oppg: [
-      { grad: 1, sp: "Hvilke to ting likner strofene på hverandre i?", svar: "For eksempel: Begge begynner med «Å … er å vera». Begge har fugler. Begge har et ord for størrelse (*vesle, store*)." },
+      { grad: 1, sp: "Finn to ting som er like i de to strofene.", svar: "For eksempel: Begge begynner med «Å … er å vera». Begge har fugler. Begge har et ord for størrelse (*vesle, store*)." },
       { grad: 2, sp: "Hva kan de hvite fuglene være et bilde på? Gi to forslag, og bevis for hvert.", svar: "Dikt eller ord: Overskriften er «Å dikte», og fuglene blir sluppet ut når man dikter. Håp eller lengsel: De er hvite mot nattesvart, og de kan fly dit dikteren ikke kommer." },
       { grad: 3, sp: "Forklar forskjellen på *vart* og *er* i diktet. Hvorfor er det viktig?", svar: "*Vart* er fortid: det lille man ble, kanskje mindre enn man hadde håpet. *Er* er nåtid: noe stort som finnes i alle mens de lever. Diktet sier altså at man kan ha blitt lite i andres øyne og likevel *være* noe stort. For en som vokste opp fattig, kan det ha betydd mye." },
       { grad: 4, sp: "Sammenlign synet på *jeg-et* i «Å dikte» og i «Vierge moderne». Skriv 150 ord, og begynn med et spørsmål.", svar: "Spørsmålet kan være: Hvor stort er et menneske? Tor Jonsson skriver *ein*, altså om alle, og lar mennesket være både lite og stort. Södergran skriver *jag* og er mange ting på en gang. Han er stille og står, hun springer. Begge mener at mennesket er mer enn det andre ser. Et godt svar bruker *mens, derimot* og *begge* og siterer fra begge tekstene." },
@@ -291,6 +291,6 @@ Alt her er riktig, og likevel vet vi ikke mer enn vi gjorde. Svaret stopper hver
     ] }
   ],
   sam: ["1890: innover. 1916: i stykker. 1936: i kamp. I dag: mange stemmer.", "Vurder verket og livet hver for seg, og nevn begge.", "En sammenligning begynner med ett spørsmål til begge tekstene.", "Konteksten forklarer hvorfor tekstene er ulike.", "Artikkelen forklarer, essayet undrer seg, kåseriet overdriver.", "Linjeskift er også et språk."],
-  samf: saaLangt10(6) }
+  samf: BOKER["norsk-10"].v.under10(saaLangt10(6), BOKER["norsk-10"].v.kjede10("Når du sammenligner to tekster", [["Ett spørsmål", "", GRA10], ["Likhet", "", NES10], ["Forskjell", "", BOTN10], ["Hvorfor?", "", ROD10]])) }
 ]];
 }
