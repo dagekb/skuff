@@ -24,13 +24,13 @@ Faren het Absalon Pederssøn Beyer. Moren het Anne Pedersdotter. Han skrev selv.
 Der har du renessansen i Bergen på fem linjer: en kristen moralpreken, skrevet av en som kan sine klassikere, om en by han helt tydelig er glad i.`,
       `### Tre perioder på tre hundre år
 
-Fra 1536 til 1814 var Danmark og Norge ett rike med felles skriftspråk. Forfattere født i Norge skrev for lesere i begge land, og de fleste bøkene ble trykt i København. Tida kalles gjerne *fellestida*. Eldre bøker sier *dansketida*.`,
+Fra 1536 til 1814 ble Danmark og Norge styrt sammen fra København, og de hadde felles skriftspråk. Forfattere født i Norge skrev for lesere i begge land, og de fleste bøkene ble trykt i København. Tida kalles gjerne *fellestida*. Eldre bøker sier *dansketida*.`,
       { f: tid12(1530, 1820, [[1567, "Om Norgis Rige|Absalon Pederssøn", BLA12, 1, 40], [1632, "Norriges Bescriffuelse|Peder Claussøn Friis", BLA12, 0, -10], [1678, "Siælens Sang-Offer|D. Engelbretsdatter", ROD12, 1, -6], [1739, "Nordlands Trompet|Petter Dass", ROD12, 0, -48], [1748, "Epistler|Ludvig Holberg", OKER12, 1, 20], [1772, "Komedien|til Wessel", OKER12, 0, 22]], { alt: "Tidslinje over verk fra fellestida: Om Norgis Rige 1567, Norriges Bescriffuelse 1632, Siælens Sang-Offer 1678, Nordlands Trompet 1739, Epistler 1748 og Kierlighed uden Strømper av Wessel 1772.", h: 190 }), t: "Blått er renessanse, rødt er barokk, gult er opplysningstid. *Nordlands Trompet* ble trykt lenge etter at Petter Dass døde i 1707." },
       `**Renessansen og humanismen** (1500-tallet) betyr gjenfødelse, og det som skulle fødes på nytt, var antikken. Humanistene studerte latinske og greske forfattere, samlet gamle håndskrifter og ble nysgjerrige på sitt eget lands historie. I Bergen og Oslo oversatte lærde menn kongesagaer som få lenger kunne lese. Absalon skrev *Om Norgis Rige* i 1567 og sørget over et land som en gang hadde vært stort. Peder Claussøn Friis beskrev norsk natur og oversatte Snorre. I skolen ble det spilt teater. *«Agerede her Jon Scholemester Comoediam Phormionem»*, noterer Absalon 12. mars 1567. Det var en komedie av romeren Terents, og den var om lag 1700 år gammel.
 
 **Barokken** (1600-tallet) er stor i ordene. Alt på jorda er forgjengelig: Skjønnhet, rikdom og helse kan være borte i morgen, og bare Gud varer. Diktene viser det gjennom kontraster, oppramsinger og kraftige bilder. De viktigste norske navnene er Dorothe Engelbretsdatter i Bergen og Petter Dass på Helgeland.
 
-**Opplysningstida** (1700-tallet) stiller to spørsmål til alt mulig: Er det fornuftig? Er det nyttig? Autoriteter må forklare seg. Man bekjemper dumhet, snobberi og overtro med kunnskap, og gjerne med latter. Ludvig Holberg fra Bergen er det store navnet, og du møter ham i neste kapittel. I 1772 gjorde trondheimeren Johan Herman Wessel narr av tidas høytidelige tragedier i *Kierlighed uden Strømper*, der helten ikke kan gifte seg fordi han mangler strømper.`,
+**Opplysningstida** (1700-tallet) stiller to spørsmål til alt mulig: Er det fornuftig? Er det nyttig? Autoriteter må forklare seg. Man bekjemper dumhet, snobberi og overtro med kunnskap, og gjerne med latter. Ludvig Holberg fra Bergen er det store navnet, og du møter ham i neste kapittel, med komedier, romanen om Niels Klim og korte tekster om alt mulig. Noen av de korte tekstene står i *Moralske Tanker* fra 1744. I 1772 gjorde Johan Herman Wessel fra Vestby narr av tidas høytidelige tragedier i *Kierlighed uden Strømper*, der helten ikke kan gifte seg fordi han mangler strømper.`,
       { tab: [["", "Renessanse", "Barokk", "Opplysningstid"], ["**Spør**", "Hva kan vi lære av de gamle?", "Hvordan blir jeg frelst?", "Er det fornuftig og nyttig?"], ["**Skriver**", "historie, topografi, skoleteater", "salmer, leilighetsdikt", "komedier, essay, avhandlinger"], ["**Tone**", "lærd, med latin", "voldsom, full av kontraster", "klar, ironisk"], ["**Hvem kan skrive?**", "prester og lærere", "det samme, og noen få kvinner", "flere, særlig i byene"]] },
       { regel: `En periode er et **mønster forskere har laget etterpå**. Bruk den til å stille spørsmål til teksten, ikke til å svare for den.
 
@@ -127,7 +127,7 @@ Eldre tekster kan virke fremmede fordi *verdiene* er andre, ikke bare ordene. Le
 
 Å våkne neste dag var ikke selvsagt. Salmen er et daglig oppgjør, i tilfelle det ikke blir en dag til.
 
-Tidas gang er alvorlig, men ikke meningsløs. *Evigheden forestaar*.`), { b: 300 }) }, { f: boks12(`<p style="margin:0 0 .4em;font-weight:700;color:${OKER12}">Nå</p>` + avsn12(`Vi slår på lyset. Det mørke er skjøvet ut av de fleste huskveldene.
+Tidas gang er alvorlig, men ikke meningsløs. *Evigheden forestaar*.`), { b: 300 }) }, { f: boks12(`<p style="margin:0 0 .4em;font-weight:700;color:${OKER12}">Nå</p>` + avsn12(`Vi slår på lyset. Mørket er blitt noe vi kan velge bort.
 
 Vi teller fortsatt: skritt, timer søvn, uleste meldinger. Kontrollen er flyttet fra Gud til en telefon.
 
@@ -305,7 +305,7 @@ Skriv stikkord i to kolonner. Der kolonnene er ulike, har du begynnelsen på en 
 ### Fra en sammenligning
 
 Slik kan et avsnitt i en fagartikkel om de to tekstene se ut. Legg merke til at hvert sitat brukes til *ett* poeng.`,
-      { les: "Fra et svar", av: "Mønstersvar laget for boka", tekst: `Både Dorothe Engelbretsdatter og Henrik Tufteland klager over tyveri, men i begge tekstene er det slurven som får det siste ordet. Dorothe skriver at trykkeren er styrt av «Profiten», og at Guds ord derfor «trykkes […] hen i blinde». Adverbet *i blinde* peker mot det som kommer: Trykkeren trenger «to briller» for å lese korrektur. Fornærmelsen er morsom, men den bygger på et alvorlig poeng. En salme med feil kan føre folk vill.
+      { les: "Fra et svar", av: "Mønstersvar laget for boka", tekst: `Både Dorothe Engelbretsdatter og Henrik Tufteland klager over tyveri, men i begge tekstene er det slurven som får det siste ordet. Dorothe skriver at trykkeren er styrt av «Profiten», og at Guds ord derfor «trykkes […] hen i blinde». Uttrykket *i blinde* peker mot det som kommer: Trykkeren trenger «to briller» for å lese korrektur. Fornærmelsen er morsom, men den bygger på et alvorlig poeng. En salme med feil kan føre folk vill.
 
 Tufteland truer ikke og bruker ingen skjellsord. Likevel er oppbygningen den samme. Først kommer tallene, og så kommer det som gjør vondt: «Du har altså ikke bare tatt den. Du har ikke hørt den.» Setningen bytter ut *tatt* med *hørt*, og dermed flyttes saken fra penger til respekt.
 

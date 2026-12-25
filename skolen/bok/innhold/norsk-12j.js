@@ -16,7 +16,7 @@ I dette kapitlet får du vite hvorfor du har både et hovedmål og et sidemål.`
     { navn: "Tre veier ut", ferd: ["l12-sprakdebatt"], km: "KM14223", inn: [
       `Fram til omkring 1500 hadde Norge et eget skriftspråk. I dansketida overtok dansk, først hos embetsmenn og i kirken, så overalt der noe ble skrevet (kapittel 4 og 5). Folk snakket fortsatt norsk, i hundrevis av varianter. De skrev bare noe annet.
 
-I 1814 ble landet skilt fra Danmark. Grunnlova fra november samme år sier at lover skal skrives *«i det Norske Sprog»*. Hva var det? I praksis den dansken man allerede skrev. Men navnet var satt, og nå måtte noen finne ut hva det skulle bety.`,
+I 1814 ble landet skilt fra Danmark. Grunnloven fra november samme år sier at lover skal skrives *«i det Norske Sprog»*. Hva var det? I praksis den dansken man allerede skrev. Men navnet var satt, og nå måtte noen finne ut hva det skulle bety.`,
       { f: veier12, t: "Tre svar fra 1830- til 1850-årene. To av dem har blitt til skriftspråk du leser hver dag." },
       `### Wergeland blander, Munch freser
 
@@ -43,7 +43,12 @@ Tenk deg at en mann i 1850 skulle skrive at han ikke visste hva gutten het.
 - **I Aasens retning:** *Eg veit inkje, kvat Guten heiter.*
 
 Den første setningen ville han forstått uten problemer, for han hadde lest slik hele livet. Den andre lignet mer på det han sa hvis han bodde i en by og hadde gått på skole. Den tredje lignet mer på det han sa hvis han bodde på landet, og det gjorde de aller fleste i Norge. Likevel var det nettopp de fleste som ville få størst problemer med å godta den. De hadde lært at *skrift* så ut som dansk, og at deres egen tale ikke hørte hjemme på papir. Språkstriden handlet derfor om mer enn endelser. Den handlet om hvem som skulle slippe å oversette seg selv.`,
-      { feil: `«Knudsen ville ha dansk, mens Aasen ville ha norsk.»`, rett: `Begge ville bort fra dansk. De var uenige om hvor det norske var å finne, og om hvor fort det kunne gå.` }
+      { feil: `«Knudsen ville ha dansk, mens Aasen ville ha norsk.»`, rett: `Begge ville bort fra dansk. De var uenige om hvor det norske var å finne, og om hvor fort det kunne gå.` },
+      `### Fra forslag til vedtak
+
+I noen år var dette en diskusjon mellom folk med penn. Så ble den til lov. Her er årstallene du trenger for å holde orden på de tre leirene:`,
+      { tab: [["År", "Hva som skjedde"], ["1814", "Norge får egen grunnlov og skilles fra Danmark."], ["1832", "Munch går til angrep på Wergelands norske ord."], ["1848", "Aasen gir ut grammatikken over dialektene. Ordboka kommer to år etter."], ["1850", "Knudsen vil la skriften følge den dannede dagligtalen."], ["1853", "Aasen viser fram landsmålet i *Prøver af Landsmaalet i Norge*."], ["1885", "Stortinget likestiller landsmålet med det dansk-norske skriftspråket."], ["1892", "Skolene kan velge hovedmål."], ["1907", "Riksmålet får harde konsonanter: *kake* og ikke *kage*."]] },
+      `Legg merke til avstanden mellom 1853 og 1892. Det tok nesten førti år fra landsmålet ble vist fram, til en skole kunne velge det. Knudsen døde i 1895 og fikk aldri se *kake* i en rettskrivning. Aasen døde året etter. Da var språket hans vedtatt av Stortinget, men de færreste bøndene han hadde skrevet det for, brukte det når de skrev brev.`
     ], oppg: [
       { grad: 2, sp: `Hva mener Knudsen med *«en dobbelt Udtale»*? Gi to eksempler fra teksten og forklar dem.`, svar: `Samme ord kunne sies på to måter: slik det var skrevet på dansk (tabe, bruge), og slik folk flest sa det (tape, bruke). Dansk hadde b, d, g der norsk hadde p, t, k etter vokal.` },
       { grad: 3, sp: `Både Knudsen og Aasen var husmannssønner. Hvordan kan det ha påvirket dem, og hvorfor bør du være forsiktig med å si at det *forklarer* valgene deres?`, svar: `Begge hadde selv måttet lære et skriftspråk som lå langt fra talen hjemme, og kan ha sett hvor urettferdig det var. Men de trakk helt ulike slutninger av samme bakgrunn. Da kan bakgrunnen ikke være hele forklaringen.` },
@@ -195,7 +200,7 @@ Fem spørsmål bakover, og du er i middelalderen. En slik kjede av *hvorfor* er 
 - hva språklova sier om bokmål, nynorsk og samiske språk
 - forskjellen på talemål, dialekt, skriftspråk og målform
 
-De siste fire ordene blir ofte brukt om hverandre. *Talemål* og *dialekt* er det du sier. *Skriftspråk* er et system for skrift, og *målform* er bokmål eller nynorsk. Ingen snakker altså bokmål, strengt tatt. Noen snakker dialekter som ligner mye på det.`,
+De siste fire ordene blir ofte brukt om hverandre. *Talemål* og *dialekt* er det du sier. *Skriftspråk* er et system for skrift, og *målform* er bokmål eller nynorsk. Strengt tatt er det altså ingen som snakker bokmål.`,
       { gjor: `Se på språket i din egen gamle tekst. Finn tre former som ikke ville blitt skrevet slik i dag. Er de danske, eldre norske, dialekt eller bare skrivefeil? Prøv å tidfeste teksten med tabellen i 10C, og sjekk om det stemmer med datoen.`, navn: "Din egen tekst: hva røper skrivemåten?" }
     ], oppg: [
       { grad: 1, sp: `Når bruker folk sin egen uttale ifølge tekst A, og når legger de den bort?`, svar: `De bruker den hjemme, på jobb og med vanlige folk. De legger den bort når de leser høyt, holder foredrag eller er i finere selskap enn vanlig.` },
@@ -206,6 +211,6 @@ De siste fire ordene blir ofte brukt om hverandre. *Talemål* og *dialekt* er de
     ] }
   ],
   sam: ["I 1814 hadde Norge mange dialekter, men ikke noe eget skriftspråk.", "Knudsen ville fornorske dansken gradvis. Det førte til riksmål og bokmål.", "Aasen bygde landsmålet på dialektene. Det ble nynorsk.", "I 1885 ble de to språkene jamstilt. Forsøket på å lage samnorsk ble oppgitt i 2002.", "En historisk fagartikkel går fra startpunkt og problem til løsninger, vendepunkt og drøfting."],
-  samf: tid12(1808, 2026, [[1814, "1814|Grunnlov,|dansk skrift", GRA12, 1, 22], [1848, "1848|Aasens|grammatikk", BLA12, -1, 0], [1885, "1885|Jamstilling", LIL12, 1, 0], [1907, "1907|kake,|ikke kage", OKER12, -1, 0], [1938, "1938|Mot|samnorsk", LIL12, 1, 0], [1953, "1953|Foreldre-|aksjonen", GRA12, -1, 0], [2002, "2002|Samnorsk|oppgis", LIL12, 1, -10], [2022, "2022|Språklova", BLA12, -1, -30]], { alt: "Tidslinje over språkhistorien fra 1814 til 2022.", h: 230 })
+  samf: tid12(1808, 2026, [[1814, "1814|Grunnlov,|dansk skrift", GRA12, 1, 22], [1848, "1848|Aasens|grammatikk", BLA12, -1, 0], [1885, "1885|Jamstilling", LIL12, 1, 0], [1907, "1907|kake,|ikke kage", OKER12, -1, 0], [1938, "1938|Mot|samnorsk", LIL12, 1, 0], [1953, "1953|Foreldre-|aksjonen", GRA12, -1, 0], [2002, "2002|Samnorsk|oppgis", LIL12, 1, -10], [2022, "2022|Språklova", BLA12, -1, -30]], { alt: "Tidslinje over språkhistorien fra 1814 til 2022.", h: 186, m: 98 })
 }]]);
 }

@@ -53,7 +53,7 @@ BOKER["matte-r1"].mer = [...(BOKER["matte-r1"].mer || []), () => [
       { grad: 5, sp: D`Vis at midtpunktene på sidene i en *hvilken som helst* firkant er hjørner i et parallellogram. La posisjonsvektorene til hjørnene være $\vec{a}$, $\vec{b}$, $\vec{c}$ og $\vec{d}$.`, svar: D`Midtpunktene har posisjonsvektorene $\frac{1}{2}(\vec{a}+\vec{b})$, $\frac{1}{2}(\vec{b}+\vec{c})$, $\frac{1}{2}(\vec{c}+\vec{d})$ og $\frac{1}{2}(\vec{d}+\vec{a})$. Fra første til andre: $\frac{1}{2}(\vec{c}-\vec{a})$. Fra fjerde til tredje: $\frac{1}{2}(\vec{c}-\vec{a})$. To motstående sider er like vektorer, altså et parallellogram.` }
     ] },
 /* ---------------------------------------------------------------- 11B */
-  { navn: "Regler vi kan stole på", km: "KM3112 KM3111", inn: [
+  { navn: "Regler vi kan stole på", km: "KM3112", inn: [
       D`Kan man regne med piler som om de var tall? Noe går bra, annet gir ikke mening. Du kan ikke dele på en vektor, og det finnes ikke noe som er «større enn» for vektorer. Men addisjon og multiplikasjon med tall følger reglene du kjenner. Det er ikke noe vi kan ta for gitt. Det må bevises.`,
       { regel: D`For alle vektorer $\vec{a}$, $\vec{b}$, $\vec{c}$ og alle tall $s$, $t$:
 
@@ -203,7 +203,7 @@ BOKER["matte-r1"].mer = [...(BOKER["matte-r1"].mer || []), () => [
       { grad: 5, sp: D`I trekanten $ABC$ ligger $D$ på $BC$ med $BD:DC=2:1$, og $E$ er midten av $AC$. $AD$ og $BE$ møtes i $F$. Finn hvor stor del av $AD$ som er $AF$. Bruk at en vektor bare kan skrives med $\vec{a}$ og $\vec{b}$ på én måte.`, svar: D`$\vec{AD}=\frac{1}{3}\vec{a}+\frac{2}{3}\vec{b}$. $\vec{AF}=s\vec{AD}$, og $\vec{AF}=\vec{a}+t\left(\frac{1}{2}\vec{b}-\vec{a}\right)$. Like tall foran: $\frac{s}{3}=1-t$ og $\frac{2s}{3}=\frac{t}{2}$. Det gir $t=\frac{4s}{3}$ og $s=\frac{3}{5}$. $AF$ er $\frac{3}{5}$ av $AD$.` }
     ] },
 /* ---------------------------------------------------------------- 11E */
-  { navn: "Test deg selv", km: "KM3112 KM3111", inn: [
+  { navn: "Test deg selv", km: "KM3112", inn: [
       D`En vektoroppgave er sjelden vanskelig å *regne*. Det vanskelige er å oversette spørsmålet. Derfor lønner det seg å kjenne igjen ordene.`,
       { tab: [["I teksten", "Med vektorer"], ["avstand, fart, hvor stor", D`$|\vec{v}|$`], ["på linje, parallell, samme retning", D`$\vec{b}=t\vec{a}$`], ["rett vinkel, normalt på, kortest vei", D`$\vec{a}\cdot\vec{b}=0$`], ["vinkelen mellom", D`$\cos(\alpha)=\frac{\vec{a}\cdot\vec{b}}{|\vec{a}|\cdot|\vec{b}|}$`], ["areal", D`$\frac{1}{2}|x_1y_2-x_2y_1|$`], ["finn punktet", D`posisjonsvektoren $\vec{OP}$`]], t: "Fra ord til vektor" },
       D`Skal du finne et *punkt*, er rådet alltid det samme: Start i origo, gå til et punkt du kjenner, og fortsett langs en vektor du kjenner. $\vec{OP}=\vec{OA}+\vec{AP}$. Koordinatene til punktet er de samme som koordinatene til posisjonsvektoren.

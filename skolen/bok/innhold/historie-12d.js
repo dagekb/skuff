@@ -85,7 +85,7 @@ BOKER["historie-12"].mer = [...(BOKER["historie-12"].mer || []), () => [
     `### Leia
     På 800-tallet var det ikke noe Norge å samle. Det var høvdinger, gårder og **ting**, der bygdene ble enige om lov og dommer. Det bygdene hadde felles, var veien utenfor. Langs kysten gikk leia som ga landet navn, Norðvegr. Tran, tørrfisk, hvalrosstann og skinn gikk sørover, og den som satt ved de trangeste sundene, kunne kreve betaling for trygg ferd.
 
-    Avaldsnes på Karmøy lå slik. Harald Hårfagre hadde trolig sitt sterkeste støttepunkt her. Han vant slaget i **Hafrsfjord** mot en flåte østfra, og riket hans omfattet Sør-Vestlandet. Resten av landet hadde andre herrer. Året **872** stammer fra islendingen Are Frode, som regnet seg bakover på 1100-tallet. Andre har regnet seg til 880-årene eller rundt 900. Det var også på 1100-tallet at Harald ble rikssamleren.`,
+    Avaldsnes på Karmøy lå slik. Harald Hårfagre hadde trolig sitt sterkeste støttepunkt her. Han vant slaget i **Hafrsfjord** mot en flåte østfra, og riket hans omfattet Sør-Vestlandet. Resten av landet hadde andre herrer. Året **872** bygger på islendingen Are Frode, som regnet seg bakover på 1100-tallet. Andre har regnet seg til 880-årene eller rundt 900. Det var også på 1100-tallet at Harald ble rikssamleren.`,
     `### To veier inn i kirken
     Kristendommen kom **nedenfra**. Folk møtte den på reiser, i handelen, i ekteskap og gjennom treller som ble hentet fra kristne land. På Veøya i Romsdalsfjorden ligger det kirkegårder fra 900-tallet, eldre enn begge Olavene. På Kuløy lenger nord sier en runestein at «tolv vintrer hadde kristendommen vært i Norge». Vi vet ikke hvilket år man telte fra, men det er første gang noen her i landet skrev navnet Norge på noe vi har igjen.
 
@@ -131,7 +131,7 @@ BOKER["historie-12"].mer = [...(BOKER["historie-12"].mer || []), () => [
     De bygde også videre. **Al-Khwarizmi** skrev en regnebok for folk som skulle dele arv, handle og måle jord. Et ord i tittelen, *al-jabr*, ble til algebra. Navnet hans ble til algoritme. Tallene han brukte, kom fra India. **Ibn Sina** (død 1037) skrev en lærebok i medisin som europeiske studenter leste i hundrevis av år.`,
     { f: kjede(), t: "Aristoteles nådde Paris gjennom Bagdad og Toledo. Underveis fikk teksten kommentarer, rettelser og nye naboer på bokhylla." },
     `Historikere kaller perioden **islams gullalder**. Som andre periodenavn tar det parti. For de lærde var den gull. For slavene fra Øst-Afrika, som gravde salt ut av sumpene ved Basra og gjorde et stort opprør fra 869 til 883, var den noe annet.`,
-    { visste: "Ifølge tradisjonen ble moskeen og lærestedet al-Qarawiyyin i Fez grunnlagt i 859 av en kvinne, Fatima al-Fihri, for arven etter faren. Den eldste fortellingen om det er skrevet over 450 år senere, og noen historikere tviler på den. Mange nettsider nevner ikke tvilen. Det er samme avstand som mellom Christian 4.s barndom og i dag." , navn: "En grunnlegger på sviktende grunn" },
+    { visste: "Ifølge tradisjonen ble moskeen og lærestedet al-Qarawiyyin i Fez grunnlagt i 859 av en kvinne, Fatima al-Fihri, for arven etter faren. Den eldste fortellingen om det er skrevet over 450 år senere, og noen historikere tviler på den. Mange nettsider nevner ikke tvilen. Det er lenger enn fra Christian 4. ble født og til i dag." , navn: "En grunnlegger på sviktende grunn" },
     `### Al-Andalus
     Fra 711 lå det meste av Spania under muslimsk styre. **Córdoba** hadde på 900-tallet kanskje flere innbyggere enn noen annen by i Vest-Europa. Muslimer, kristne og jøder bodde i samme gater og lærte av hverandre. De var ikke likestilt. Noen herskere ga jøder høye stillinger, andre drev dem ut. Å kalle det et paradis av toleranse er like galt som å kalle det en evig krig. Etter hvert erobret kristne konger området, og i Toledo oversatte muslimer, jøder og kristne sammen arabiske bøker til latin.`,
     `### Korstogene
@@ -172,7 +172,7 @@ BOKER["historie-12"].mer = [...(BOKER["historie-12"].mer || []), () => [
     `### Hva eksemplet lærer oss
     Naturen kan ikke fortelle hvorfor noe skjedde, men den er vanskelig å lure på *når*. Solen fulgte sin bane, uansett hvem som falt på Stiklestad. På samme måte forsvinner karbon 14 fra en vandrestav i samme fart, uansett om eieren var hedning eller kristen. Når en fortelling og en naturvitenskapelig datering ikke stemmer overens, er det sjelden dateringen som må gi seg. Men fortellingen blir ikke verdiløs av den grunn. Den slutter å være en kilde til 1030, og blir en kilde til 1040, til Sigvats sorg og til hvordan en helgen blir til.
 
-    Husk dette til kapittel 8. Der skal en god og kjent fortelling møte en rekke målinger fra Lendbreen.`,
+    Husk dette til kapittel 8. Der skal fortellinger og målinger møtes igjen.`,
     `### Nye steder å gå til
     Hundreårene etter Ivar ga folk nye grunner til å reise. Sankt Olavs grav i Nidaros trakk pilegrimer fra hele Nord-Europa, og hovedveien dit fra sør gikk gjennom Gudbrandsdalen og over Dovre. Kongene grunnla byer, og byene ville ha mat, smør og skinn. Kirkene ville ha tiende, og kongen ville ha folk til ting og leidang.
 

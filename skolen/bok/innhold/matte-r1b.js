@@ -160,7 +160,7 @@ BOKER["matte-r1"].mer = [...(BOKER["matte-r1"].mer || []), () => [
 
       Det siste spørsmålet er verdt mest. Kompetansemålet ber deg gi eksempler på anvendelser av diskontinuerlige funksjoner. Et godt eksempel har tre ting: Du sier hva variabelen er, du viser spranget med to ensidige grenseverdier, og du forklarer hvorfor det ikke kunne vært annerledes. «Porto» alene er et stikkord, ikke et eksempel.
 
-      Et råd om halveringsmetoden til slutt: Skriv resultatene i en tabell med venstre ende, høyre ende, midten og fortegnet i midten, også når du regner for hånd. Da er det lett å se at intervallet alltid har ulike fortegn i endene. Er de like, har du tatt feil halvdel en gang tidligere. Svaret oppgir du med så mange desimaler som *begge* endene er enige om når de rundes av, og ikke flere. Står det 1,3750 og 1,3789 i endene, er 1,4 et trygt svar og 1,38 ennå bare en gjetning.`
+      Et råd om halveringsmetoden til slutt: Skriv resultatene i en tabell med venstre ende, høyre ende, midten og fortegnet i midten, også når du regner for hånd. Da er det lett å se at intervallet alltid har ulike fortegn i endene. Er de like, har du tatt feil halvdel en gang tidligere. Svaret oppgir du med så mange desimaler som *begge* endene er enige om når de rundes av, og ikke flere. Står det 1,375 og 1,391 i endene, er 1,4 et trygt svar og 1,38 ennå bare en gjetning.`
     ], oppg: [
       { grad: 1, sp: UTEN + D`$f(x)=\cases{2x+1 & x<3\\10-x & x\geq 3}$ Er $f$ kontinuerlig i $x=3$?`, svar: D`Ja. Fra venstre $2\cdot 3+1=7$, fra høyre $10-3=7$ og $f(3)=7$.` },
       { grad: 2, sp: UTEN + D`Bestem $k$ slik at $f(x)=\cases{x^2+k & x\leq 2\\3x-5 & x>2}$ blir kontinuerlig.`, svar: D`$4+k=1$ gir $k=-3$.` },

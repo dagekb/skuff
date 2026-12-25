@@ -96,7 +96,7 @@ BOKER["historie-12"].mer = [...(BOKER["historie-12"].mer || []), () => [
     `### Loven på steinen
     Rundt 1750 f.Kr. lot kong Hammurabi av Babylon hogge 282 lover inn i en stein på over to meter. Øverst står kongen foran solguden og får tegnene på makt. Den som ikke kunne lese, og det var nesten alle, kunne likevel se hvor loven kom fra.`,
     { rad: [{ f: stele(), t: "Hammurabis stein, forenklet. Originalen står i Louvre." }] },
-    { les: "Fra Hammurabis lover", tekst: "§ 196. Hvis en fri mann ødelegger øyet på en annen fri mann, skal de ødelegge hans øye.\n\n§ 198. Hvis han ødelegger øyet på en mann av lavere stand eller brekker beinet hans, skal han betale en mine sølv.\n\n§ 199. Hvis han ødelegger øyet på en annens slave eller brekker beinet hans, skal han betale halve slavens verdi.", av: "Babylon, rundt 1750 f.Kr. Oversatt for boka etter eldre engelsk oversettelse. En mine er omtrent et halvt kilo" },
+    { les: "Fra Hammurabis lover", tekst: "§ 196. Hvis en fri mann ødelegger øyet på en annen fri mann, skal de ødelegge hans øye.\n\n§ 198. Hvis han ødelegger øyet på en mann av lavere stand eller brekker et bein i kroppen på ham, skal han betale en mine sølv.\n\n§ 199. Hvis han ødelegger øyet på en annens slave eller brekker et bein i kroppen på ham, skal han betale halve slavens verdi.", av: "Babylon, rundt 1750 f.Kr. Oversatt for boka etter eldre engelsk oversettelse. En mine er omtrent et halvt kilo" },
     `Mange husker «øye for øye» og tror at loven var lik for alle. Les en gang til. Straffen avhenger av hvem du skadet. Og for slaven går erstatningen til eieren.
 
     Loven er en normativ kilde. Vi har tusenvis av dommer fra Babylon, og de viser nesten aldri til steinen. Kanskje var den mindre en lovbok enn et monument over en rettferdig konge. Uansett viser den hva Hammurabi ville huskes for.`,
@@ -107,7 +107,7 @@ BOKER["historie-12"].mer = [...(BOKER["historie-12"].mer || []), () => [
 
     Fjorten hundre år senere, rundt 1157 f.Kr., uteble lønnen til håndverkerne som lagde kongegravene. En skriver noterte at arbeidslaget gikk forbi kontrollposten og ropte: «Vi er sultne!» Så satte de seg ned bak et tempel. Det er den eldste streiken vi har kilder til.`,
     `### Stemmer som nesten ble borte
-    **Enheduanna** var datter av kong Sargon og øversteprestinne i byen Ur på 2300-tallet f.Kr. Hun skrev hymner og er den første forfatteren i verden vi kjenner ved navn. Navnet hennes står også på segl fra hennes egen levetid.
+    **Enheduanna** var datter av kong Sargon og øversteprestinne i byen Ur rundt 2300 f.Kr. Hun regnes som den første forfatteren i verden vi kjenner ved navn. Navnet hennes står på segl fra hennes egen levetid. Men hymnene finnes bare i avskrifter som er flere hundre år yngre, og derfor er forskerne uenige om hvor mye hun skrev selv.
 
     Kina har **orakelbeinene**. Kongene i Shang-dynastiet lot spørsmål risse inn i bein og skilpaddeskall, varmet dem til de sprakk, og tydet sprekkene. Et av spørsmålene, fra rundt 1200 f.Kr., gjelder dronning Fu Hao, som skulle føde. Kongen leste i sprekkene at det kunne gå bra. Etterpå skrev noen svaret under: Det gikk ikke bra. Det ble ei jente. To setninger forteller mer om Shang-samfunnet enn mange graver. Fu Hao selv ledet hærer i krig, og graven hennes ble funnet urørt i 1976.`,
     `### Byene uten konge
@@ -162,7 +162,7 @@ BOKER["historie-12"].mer = [...(BOKER["historie-12"].mer || []), () => [
     `Lenge kunne ingen forklare det. Så begynte andre slags kilder å svare.
 
     - **Isen på Grønland** har et lag med svovel fra et stort vulkanutbrudd i 536 og et til i 540.
-    - **Årringer** over store deler av den nordlige halvkulen er uvanlig smale i årene etter. Somrene ble to–tre grader kaldere.
+    - **Årringer** over store deler av den nordlige halvkulen er uvanlig smale i årene etter. Somrene ble omtrent to grader kaldere.
     - **Arkeologien** viser at mange gårder på Jæren, på Lista og i indre Agder ble forlatt på denne tiden. Jernverk og fangstanlegg på Østlandet ble stående.
     - **Myten** om fimbulvinteren forteller at tre vintrer skal komme på rad uten sommer imellom før verden går under. Den er skrevet ned på 1200-tallet, sju hundre år etter.`,
     `Isen og årringene har en stor fordel: De kan telles år for år. Med gårdene er det verre. De er stort sett datert med karbon 14, og da kan svaret bli «mellom 480 og 580». En gård som ble forlatt i 510, og en som ble forlatt i 550, ser like ut. Bare den ene av dem kan ha noe med vulkanen å gjøre. Derfor leter arkeologer etter tømmer med bevart ytterved i jernverk, brønner og hauger. Finner de det, kan de sette årstall på når folk i bygda sluttet å hogge og bygge.`,

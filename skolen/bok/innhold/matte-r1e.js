@@ -61,7 +61,7 @@ BOKER["matte-r1"].mer = [...(BOKER["matte-r1"].mer || []), () => [
     ] },
 /* ---------------------------------------------------------------- 5B */
   { navn: "En funksjon inni en annen", ferd: ["m12-kjerneregelen"], antall: [1, 2, 1, 1, 2], inn: [
-      D`En drone stiger rett opp med 3 meter i sekundet. Temperaturen synker med 0,0065 grader for hver meter. Hvor fort synker temperaturen rundt drona? Du gjør det sikkert i hodet: Hvert sekund er 3 meter, og hver meter er 0,0065 grader, så det blir $3\cdot 0,0065=0,0195$ grader i sekundet. To vekstfarter etter hverandre skal *ganges*. Det er hele kjerneregelen.
+      D`En drone stiger rett opp med 3 meter i sekundet. Temperaturen synker med 0,0065 grader for hver meter. Hvor fort synker temperaturen rundt dronen? Du gjør det sikkert i hodet: Hvert sekund er 3 meter, og hver meter er 0,0065 grader, så det blir $3\cdot 0,0065=0,0195$ grader i sekundet. To vekstfarter etter hverandre skal *ganges*. Det er hele kjerneregelen.
 
       Slike kjeder finnes i mange funksjoner. Når du regner ut $(3x+1)^4$, gjør du først $3x+1$ og opphøyer etterpå. Det som regnes ut først, ligger innerst og kalles **kjernen**, $u=3x+1$. Funksjonen er sammensatt av to maskiner. Den første tar inn $x$ og gir ut $u$. Den andre tar inn $u$ og gir ut $y$. Setter du inn $x=1$, blir $u=4$ og $y=256$.`,
       { f: maskiner(["x", "u", "y"], [["u = 3x + 1", "3 ganger så fort", "oransje"], ["y = u⁴", "4u³ ganger så fort", "bla"]]), t: D`Øker $x$ litt, øker $u$ tre ganger så mye, og $y$ endrer seg $4u^3$ ganger så mye som $u$.` },
@@ -90,7 +90,7 @@ BOKER["matte-r1"].mer = [...(BOKER["matte-r1"].mer || []), () => [
 
       Men hva om $k=0$ for noen $h$ på veien? Det kan skje, for eksempel når kjernen er konstant, og da har vi delt på null. Hullet kan tettes slik vi tettet hull i kapittel 2: Når $k=0$, bestemmer vi at den første brøken skal ha verdien $g'(u)$. Da er den kontinuerlig i $k=0$, og likningen over stemmer også der, for begge sider er null. Resten av beviset er uendret.
 
-      Kjerneregelen er også grunnen til at enheter alltid går opp. I dronaeksemplet er det ytre i grader per meter og kjernen i meter per sekund. Ganger vi dem, forkortes meterne, og svaret kommer i grader per sekund. Bruk enhetene som kontroll når du setter opp en slik kjede selv.`,
+      Kjerneregelen er også grunnen til at enheter alltid går opp. I droneeksemplet er det ytre i grader per meter og kjernen i meter per sekund. Ganger vi dem, forkortes meterne, og svaret kommer i grader per sekund. Bruk enhetene som kontroll når du setter opp en slik kjede selv.`,
       { eks: D`En ballong blåses opp med 100 cm³ luft i sekundet. Hvor fort vokser radien når den er 10 cm?`, navn: "Når alt henger sammen med tida", los: [
         D`$V=\frac{4}{3}\pi r^3$, der $r$ endrer seg med tida. $r$ er altså en kjerne.`,
         D`Deriver med hensyn på tida: $V'(t)=4\pi r^2\cdot r'(t)$.`,

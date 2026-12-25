@@ -82,7 +82,18 @@ Skal du avgjøre om en tekst er romantisk, leter du derfor etter flere spor på 
         `**Påstand:** Naturen er besjelet i diktet.`,
         `**Detalj:** Bjørkene ved elvene har «nævnt mig alle mine Savn».`,
         `**Kontekst:** Romantikerne mente at naturen kunne si noe om menneskets indre.`,
-        `**Svar:** «I "Bergens Stift" er naturen mer enn omgivelser. Bjørkene har "nævnt" savnene til jeg-et, som om de kjente dem først. Slik gjør Welhaven landskapet til et sted der man får vite noe om seg selv, og det er en tydelig romantisk tanke.»`] }
+        `**Svar:** «I "Bergens Stift" er naturen mer enn omgivelser. Bjørkene har "nævnt" savnene til jeg-et, som om de kjente dem først. Slik gjør Welhaven landskapet til et sted der man får vite noe om seg selv, og det er en tydelig romantisk tanke.»`] },
+      `### Ni verk på rad
+
+På tretti år rakk norsk litteratur å krangle, samle, reise og bli voksen. Disse titlene bør du kunne plassere:`,
+      { tab: [["År", "Verk", "Kort sagt"], ["1830", "Henrik Wergeland: *Skabelsen, Mennesket og Messias*", "menneskehetens historie på vers, over sju hundre sider"], ["1834", "Johan Sebastian Welhaven: *Norges Dæmring*", "sonetter som skjeller ut norsk selvgodhet"], ["1840", "Henrik Wergeland: *Jan van Huysums Blomsterstykke*", "diktning inspirert av et gammelt nederlandsk maleri"], ["1841", "Asbjørnsen og Moe: *Norske Folkeeventyr*", "første hefte av samlingen"], ["1842", "Henrik Wergeland: *Jøden*", "dikt mot forbudet i Grunnloven (kapittel 8)"], ["1853", "Magnus Brostrup Landstad: *Norske Folkeviser*", "ballader fra Telemark (kapittel 3)"], ["1854", "Camilla Collett: *Amtmandens Døttre*", "roman om ekteskap og tvang, første del"], ["1857", "Bjørnstjerne Bjørnson: *Synnøve Solbakken*", "bondefortelling om to unge fra hver sin gård"], ["1861", "Aasmund Olavsson Vinje: *Ferdaminni*", "reiseskildring på landsmål fra sommeren 1860"]], t: "De siste tre peker framover mot neste periode. Det er lurere å kunne rekkefølgen enn hvert enkelt årstall." },
+      `### Så skulle det handle om virkeligheten
+
+Omkring 1870 begynte mange lesere å bli lei av skyer som lengtet. Den danske kritikeren Georg Brandes hevdet i 1871 at en levende litteratur setter problemer under debatt. Retningen heter *realisme*, og i Norge regner vi den gjerne fra 1870-årene til omkring 1890. Folk i bøkene skulle snakke som folk, og en stue skulle se ut som en stue. I *Et dukkehjem* (1879) lot Henrik Ibsen et pent, borgerlig ekteskap sprekke på scenen, uten et eneste fjell i nærheten.
+
+Realismen hører til neste skoleår. Du trenger den likevel nå, for det er lettere å se hva romantikken er når du vet hva som avløste den. Spør du hva en bonde gjør i teksten, svarer perioden ofte selv: Hos opplysningsmannen skal han lære noe. Hos romantikeren bærer han på noe ekte. Hos realisten har han gjeld.
+
+Grensene er uskarpe. Camilla Collett ga ut *Amtmandens Døttre* midt i 1850-årene, mens huldra ennå var på moten. Romanen spør hvem som bestemmer over hvem en kvinne skal gifte seg med, og den blir ofte kalt et forvarsel om realismen. Du får lese et stykke av den i slutten av kapitlet.`
     ], oppg: [
       { grad: 2, sp: `Finn tre verb i utdraget fra «Bergens Stift» der noe i naturen gjør noe menneskelig.`, svar: `Vinden går «med et Suk», bjørkene «skjælve» og har «nævnt» savnene, og tonen fra trosten vil «kvæge og forsone» (trøste og forsone).` },
       { grad: 3, sp: `I strofen til Wergeland fra 1830 bruker Welhaven ordet *Fornuften*. Hvorfor er det overraskende hos en romantiker, og hva forteller det om ham?`, svar: `Romantikerne satte ellers følelse og fantasi høyt. Welhaven mener likevel at diktningen må styres, og at følelse uten form blir kaos. Han er altså en romantiker som beholder noe av opplysningstidas krav til orden. Det viser at perioden rommet ulike syn.` },
@@ -97,7 +108,7 @@ Skal du avgjøre om en tekst er romantisk, leter du derfor etter flere spor på 
 Den tidlige romantikken lette etter det guddommelige i naturen og det uendelige i mennesket. Vi kaller den gjerne *universalromantikk*. *Nasjonalromantikken* lette etter noe mer bestemt: det som gjorde ett folk forskjellig fra et annet. Den tyske filosofen Johann Gottfried von Herder hadde lansert tanken om en *Volksgeist*, en *folkeånd*, som skulle ligge i språket, visene og skikkene til vanlige folk.
 
 I Norge falt tanken i god jord. Landet hadde fått grunnlov i 1814, men skrev dansk, leste danske bøker og gikk i teater hos danske skuespillere. Hva var egentlig norsk? Svaret ble: det som var igjen fra før dansketida. Og det mente man å finne langt fra byene, hos bønder i fjelldaler og ved fjorder.`,
-      { tab: [["Hvem", "Samlet eller skapte"], ["Peter Christen Asbjørnsen og Jørgen Moe", "eventyr og sagn, fra 1841"], ["Magnus Brostrup Landstad og Olea Crøger", "folkeviser fra Telemark, trykt i 1853"], ["Ludvig Mathias Lindeman", "folkemelodier"], ["Ivar Aasen", "ord og grammatikk fra dialektene (kapittel 10)"], ["Ole Bull", "slåtter på konsertscenen, og et norsk teater i Bergen i 1850"]] },
+      { tab: [["Hvem", "Samlet eller skapte"], ["Peter Christen Asbjørnsen og Jørgen Moe", "eventyr og sagn, fra 1841"], ["Magnus Brostrup Landstad og Olea Crøger", "folkeviser fra Telemark, trykt i 1853"], ["Ludvig Mathias Lindeman", "folkemelodier"], ["Bjørnstjerne Bjørnson", "bondefortellinger, som *Synnøve Solbakken* (1857), og teksten til «Ja, vi elsker»"], ["Ivar Aasen", "ord og grammatikk fra dialektene, blant annet *Ordbog over det norske Folkesprog* fra 1850 (kapittel 10)"], ["Ole Bull", "slåtter på konsertscenen, og et norsk teater i Bergen i 1850"]] },
       `### Et bilde som sang
 
 I mars 1849 holdt kunstnere i Christiania tre festkvelder i teateret. Høydepunktet var et *tablå*, et levende bilde: Skuespillere sto stille i en båt foran et malt landskap, slik som på maleriet, mens et kor sang en tekst Andreas Munch hadde skrevet til bildet. Til sammen kom 2400 mennesker.`,
@@ -137,7 +148,7 @@ Det er for enkelt å si. Folk giftet seg virkelig i Hardanger, og noen av dem ha
 
 ### Fire grupper
 
-**Jødene** var forbudt etter Grunnloven til 1851. Da Tidemand og Gude malte brudebåten, kunne en jøde ikke lovlig bosette seg i Norge.
+**Jødene** var utestengt fra landet etter Grunnloven fram til 1851. Da Tidemand og Gude malte brudebåten, kunne jøder flest ikke lovlig bosette seg i Norge.
 
 **Samene** hadde levd her i uminnelige tider. Likevel framstilte flere av de ledende historikerne dem som et folk utenfor den norske historien. Fra 1851 brukte staten skolen til å bytte ut samisk med norsk, og pengene kom fra det som ble kalt *Finnefondet*. I 1863 sa politikeren Johan Sverdrup at den *eneste* redningen for samene var å bli *absorbert* av den norske nasjonen. Sverdrup er ellers mest kjent for kampen for at folkets valgte skulle bestemme mer enn kongen.
 
@@ -310,12 +321,12 @@ En dame fra Ohio tok meg i hånda i går. Oldemora hennes reiste herfra i 1882, 
 Jeg visste ikke hva jeg skulle svare. Hun hadde jo nettopp sagt det.` },
       `### En hel sammenligning
 
-Dette er skrevet av en elev på vg2. Tallene viser til kommentarene.`,
+Slik kunne en elev på VG2 ha skrevet det. Tallene viser til kommentarene.`,
       { f: merk12(`Både Andreas Munchs dikt «Brudefærden» (1849) og fortellingen «Sesong» viser fram en norsk fjord for folk som ikke bor der. [1] Men mens diktet vil at vi skal beundre bildet, lar fortellingen oss se dem som holder det oppe. [2]
 
 *Synsvinkelen* er den tydeligste forskjellen. Munch ser alt på avstand. Hos ham «hjemglider et Brudefølge», og vi får aldri vite hva noen i båten tenker. I «Sesong» er fortelleren en av figurene i bildet. Hun vet at sølja er fra Kina, og at utsikten er «programmet». [3] Der diktet er et maleri, er fortellingen altså baksiden av lerretet.
 
-Også *stemningen* skiller dem. Diktet er høytidelig, med «Helligdagsskrud» og «Klokkeklang». Fortellingen er tørr og kort: «Han kan tre slåtter. Den ene er egentlig polsk.» Likevel er den ikke bare ironisk. Damen fra Ohio gråter på ordentlig, og fortelleren ler ikke av henne. [4]
+Også *stemningen* skiller dem. Diktet er høytidelig, med «Helligdagsskrud» og kirkeklokker. Fortellingen er tørr og kort: «Han kan tre slåtter. Den ene er egentlig polsk.» Likevel er den ikke bare ironisk. Damen fra Ohio gråter på ordentlig, og fortelleren ler ikke av henne. [4]
 
 Forskjellene henger sammen med tida. I 1849 trengte et ungt land et bilde å samles om. I dag er bildet blitt en vare, og noen har sommerjobb i det. [5] Det er fristende å si at «Sesong» avslører «Brudefærden». Jeg mener heller at den svarer på et spørsmål diktet ikke stiller, nemlig hva folk levde av.`, ["Felles grunn først, og begge tekstene i første setning.", "Hovedpoenget. *Men mens* viser forskjellen.", "Ett punkt, to tekster, sitat fra begge.", "Forbehold: Eleven ser at teksten ikke bare er ironisk.", "Fra observasjon til betydning."], { tittel: "Fjorden og kaia" }) },
       `### Hvordan eleven kom dit

@@ -18,7 +18,7 @@ const trappefig = () => { const b = 640, trinn = [["LC", "livskraftig"], ["NT", 
 BOKER["biologi-1"].mer = [...(BOKER["biologi-1"].mer || []), () => [
 
 /* ==================== 9 ØKOLOGI OG FORVALTNING ==================== */
-{ navn: "Økologi og forvaltning", f: trappefig(),
+{ navn: "Økologi og forvaltning", f: F.bilde("fjell", { navn: true }),
   laer: ["undersøke abiotiske og biotiske faktorer i et økosystem", "forklare hvordan energi og stoffer går gjennom et økosystem", "gjøre rede for hva som truer det biologiske mangfoldet i Norge", "bruke naturmangfoldloven og føre-var-prinsippet på en sak", "drøfte en interessekonflikt der flere syn kommer fram i beste form"],
   inn: [
     `Et **økosystem** er alt det levende i et område, sammen med de ikke-levende forholdene rundt. Grensene settes av den som undersøker. En pytt kan være et økosystem, og det kan Nordsjøen.

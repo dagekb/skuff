@@ -85,7 +85,7 @@ BOKER["matte-r1"].mer = [...(BOKER["matte-r1"].mer || []), () => [
       { grad: 4, sp: UTEN + D`Skisser grafen til $f(x)=xe^{-x}$ uten kalkulator. Finn nullpunkt, ekstremalpunkt, vendepunkt og hva som skjer når $x\to\infty$. Bruk at $e\approx 2,7$.`, svar: D`Nullpunkt $x=0$. $f'(x)=(1-x)e^{-x}$: toppunkt $\left(1, \frac{1}{e}\right)\approx(1;\ 0,37)$. $f''(x)=(x-2)e^{-x}$: vendepunkt $\left(2, \frac{2}{e^2}\right)\approx(2;\ 0,27)$. $f(x)\to 0$ når $x\to\infty$, og $f(x)\to-\infty$ når $x\to-\infty$.` }
     ] },
 /* ---------------------------------------------------------------- 13C */
-  { navn: "Øvingssett, del 1", km: "KM3110 KM3111 KM3117", inn: [
+  { navn: "Øvingssett, del 1", km: "KM3098 KM3110 KM3111 KM3112 KM3116 KM3117 KM3118 KM3119", inn: [
       D`Settet er laget for denne boka. Et ekte sett kan ha andre oppgavetyper og en annen fordeling av poengene. Bruk bare skrivesaker og linjal, og sett av tre timer. Del 1 har 42 poeng. Alle svar skal ha utregning eller begrunnelse. Gi eksakte svar.
 
       Bruk de første fem minuttene på å lese gjennom alt. Sett en liten ring rundt de oppgavene du vet at du får til, og begynn med dem. Skriv på hvert ark hvilken oppgave det hører til, og la det være plass til å føye til noe senere. Bli ferdig med en deloppgave før du går videre, men gi deg selv en grense: Har du ikke skrevet noe nytt på fem minutter, er det på tide å bytte oppgave.`,
@@ -130,7 +130,7 @@ BOKER["matte-r1"].mer = [...(BOKER["matte-r1"].mer || []), () => [
       Bestem $a$ og $b$ slik at $f$ blir både kontinuerlig og deriverbar i $x=1$.
 
       ### Oppgave 6 (7 poeng)
-      Funksjonen $f$ er gitt ved $f(x)=x^3-6x^2+9x$.
+      Funksjonen $f$ er gitt ved $f(x)=-x^3+3x^2$.
 
       **a)** Finn nullpunktene.
 
@@ -140,7 +140,7 @@ BOKER["matte-r1"].mer = [...(BOKER["matte-r1"].mer || []), () => [
 
       **d)** Skisser grafen.
 
-      **e)** Hva er den største og den minste verdien til $f$ når $0\leq x\leq 5$?
+      **e)** Hva er den største og den minste verdien til $f$ når $-2\leq x\leq 3$?
 
       ### Oppgave 7 (3 poeng)
       Funksjonen $f$ er gitt ved $f(x)=x^3+2x-1$.
@@ -161,7 +161,7 @@ BOKER["matte-r1"].mer = [...(BOKER["matte-r1"].mer || []), () => [
       ### Oppgave 9 (4 poeng)
       **a)** Bruk definisjonen av den deriverte til å vise at $f(x)=\frac{1}{x}$ har $f'(x)=-\frac{1}{x^2}$.
 
-      **b)** Vis at $\ln(x)\leq x-1$ for alle $x>0$.
+      **b)** Vis at $x\ln(x)\geq x-1$ for alle $x>0$.
 
       ### Oppgave 10 (2 poeng)
       Hva skriver programmet, og hva er det programmet prøver å finne?`,
@@ -192,7 +192,7 @@ BOKER["matte-r1"].mer = [...(BOKER["matte-r1"].mer || []), () => [
       { grad: 4, sp: UTEN + D`Ekstra: $|\vec{a}|=2$, $|\vec{b}|=3$ og $|\vec{a}+\vec{b}|=\sqrt{19}$. Bestem vinkelen mellom $\vec{a}$ og $\vec{b}$.`, svar: D`$19=4+2\vec{a}\cdot\vec{b}+9$ gir $\vec{a}\cdot\vec{b}=3$. $\cos(\alpha)=\frac{3}{6}=\frac{1}{2}$, altså 60°.` }
     ] },
 /* ---------------------------------------------------------------- 13D */
-  { navn: "Øvingssett, del 2", km: "KM3109 KM3118 KM3115", inn: [
+  { navn: "Øvingssett, del 2", km: "KM3109 KM3111 KM3115", inn: [
       D`Nå kan du bruke egne notater på papir, trykte hjelpemidler og en enkel vitenskapelig kalkulator. Du har to timer. Del 2 har 24 poeng. Les hele settet først. Oppgavene er uavhengige av hverandre, så du kan begynne med den du liker best. Regn omtrent fem minutter per poeng.
 
       Skriv opp uttrykket du taster inn, og ikke bare svaret. Da kan den som retter, se hva du har gjort, og du kan selv finne en tastefeil. Rund av først i det siste svaret, og oppgi enhet når størrelsen har en. Trenger du en graf for å se hva som skjer, så lag en rask skisse med tre–fire regnede punkter. Den behøver ikke være pen for å være nyttig.`,
@@ -251,9 +251,9 @@ BOKER["matte-r1"].mer = [...(BOKER["matte-r1"].mer || []), () => [
       { grad: 5, sp: MED + D`Ekstra: Finn det punktet på grafen til $y=e^x$ som ligger nærmest linja $y=x$. Hvor stor er avstanden?`, svar: D`Avstanden fra $(x, e^x)$ til linja er $\frac{e^x-x}{\sqrt{2}}$. $e^x-1=0$ gir $x=0$: punktet $(0, 1)$, avstand $\frac{1}{\sqrt{2}}\approx 0,71$. Tangenten der er parallell med linja.` }
     ] },
 /* ---------------------------------------------------------------- 13E */
-  { navn: "Løsninger til del 1", km: "KM3110 KM3111 KM3117", inn: [
+  { navn: "Løsninger til del 1", km: "KM3098 KM3110 KM3111 KM3112 KM3116 KM3117 KM3118 KM3119", inn: [
       D`Rett ditt eget svar før du leser løsningen. Gi poeng for det som *står* på arket, ikke for det du tenkte. En annen vei til målet er like god når hvert steg holder.`,
-      { tab: [["Oppgave", "Svar"], ["1", D`$6x^2+\frac{4}{x^2}$, $\ xe^{3x}(2+3x)$, $\ \frac{1-2\ln(x)}{x^3}$`], ["2", D`$\frac{6}{5}$, $\ \frac{3}{2}$, $\ \frac{1}{4}$`], ["3", D`$x=\ln(2)$ eller $x=\ln(3)$; $\ x=3$`], ["4", "2"], ["5", D`$a=\frac{3}{2}$, $b=\frac{1}{2}$`], ["6", D`0 og 3; topp $(1, 4)$, bunn $(3, 0)$; $(2, 2)$, $y=-3x+8$; 20 og 0`], ["7", D`$\frac{1}{5}$`], ["8", D`45°, 5, $D=(3, 2)$`], ["10", "1.375 1.5"], ["11", D`$-1$ og 2; $\frac{1}{2}$; riktig`], ["12", D`$t=2$ i $(-4, 4)$; $t=1$`]], t: "Kort fasit. Oppgave 9 er bevis." },
+      { tab: [["Oppgave", "Svar"], ["1", D`$6x^2+\frac{4}{x^2}$, $\ xe^{3x}(2+3x)$, $\ \frac{1-2\ln(x)}{x^3}$`], ["2", D`$\frac{6}{5}$, $\ \frac{3}{2}$, $\ \frac{1}{4}$`], ["3", D`$x=\ln(2)$ eller $x=\ln(3)$; $\ x=3$`], ["4", "2"], ["5", D`$a=\frac{3}{2}$, $b=\frac{1}{2}$`], ["6", D`0 og 3; bunn $(0, 0)$, topp $(2, 4)$; $(1, 2)$, $y=3x-1$; 20 og 0`], ["7", D`$\frac{1}{5}$`], ["8", D`45°, 5, $D=(3, 2)$`], ["10", "1.375 1.5"], ["11", D`$-1$ og 2; $\frac{1}{2}$; riktig`], ["12", D`$t=2$ i $(-4, 4)$; $t=1$`]], t: "Kort fasit. Oppgave 9 er bevis." },
       { eks: D`Derivasjon og grenser`, navn: "Oppgave 1 og 2", los: [
         D`$\frac{4}{x}=4x^{-1}$, så $f'(x)=6x^2+4x^{-2}=6x^2+\frac{4}{x^2}$.`,
         D`Produktregelen, og kjerneregelen på $e^{3x}$: $g'(x)=2xe^{3x}+x^2\cdot 3e^{3x}=xe^{3x}(2+3x)$.`,
@@ -266,12 +266,13 @@ BOKER["matte-r1"].mer = [...(BOKER["matte-r1"].mer || []), () => [
         D`$\ln(x(x+2))=\ln(15)$ gir $x^2+2x-15=0$, så $x=3$ eller $x=-5$. $\ln(-5)$ finnes ikke. Bare $x=3$ er en løsning.`,
         D`$\ln(8)+\ln(e^2)-\ln(2^3)=\ln(e^2)=2$.`] },
       { feil: D`Å svare $x=3$ og $x=-5$ i 3b.`, rett: D`Sett alltid prøve i logaritmelikninger. Overgangen fra to logaritmer til én kan gi falske løsninger, for $x(x+2)$ kan være positiv selv om begge faktorene er negative.` },
-      { eks: D`Delt funksjon og drøfting`, navn: "Oppgave 5 og 6", f: graf({ x: [-1, 5], y: [-5, 21], stegY: 5, b: 380, h: 280, f: [{ f: x => x ** 3 - 6 * x * x + 9 * x, fra: -.5, til: 5, farge: "bla", navn: "f", navnX: 4.6, ved: 1 }, { f: x => 8 - 3 * x, fra: .2, til: 3.9, farge: "rod", stiplet: true }], punkt: [{ x: 1, y: 4, farge: "gronn" }, { x: 3, y: 0, farge: "gronn" }, { x: 2, y: 2, farge: "oransje" }, { x: 5, y: 20, farge: "gronn" }] }), los: [
+      { eks: D`Delt funksjon og drøfting`, navn: "Oppgave 5 og 6", f: graf({ x: [-3, 4], y: [-5, 21], stegY: 5, b: 380, h: 280, f: [{ f: x => -(x ** 3) + 3 * x * x, fra: -2, til: 3.4, farge: "bla", navn: "f", navnX: -1.6, ved: 1 }, { f: x => 3 * x - 1, fra: -1.2, til: 3.6, farge: "rod", stiplet: true }], punkt: [{ x: 0, y: 0, farge: "gronn" }, { x: 2, y: 4, farge: "gronn" }, { x: 1, y: 2, farge: "oransje" }, { x: -2, y: 20, farge: "gronn" }] }), los: [
         D`Kontinuerlig: $a+b=2\cdot 1+\ln(1)=2$. Deriverbar: $2a\cdot 1=2+\frac{1}{1}=3$. Altså $a=\frac{3}{2}$ og $b=\frac{1}{2}$.`,
-        D`**6a:** $x(x^2-6x+9)=x(x-3)^2=0$ gir $x=0$ og $x=3$.`,
-        D`**6b:** $f'(x)=3x^2-12x+9=3(x-1)(x-3)$. Fortegnet går $+$, $-$, $+$. Toppunkt $(1, 4)$ og bunnpunkt $(3, 0)$.`,
-        D`**6c:** $f''(x)=6x-12$ skifter fortegn i $x=2$. Vendepunktet er $(2, 2)$. $f'(2)=-3$, så $y=2-3(x-2)=-3x+8$.`,
-        D`**6e:** Sammenlign $f(0)=0$, $f(1)=4$, $f(3)=0$ og $f(5)=20$. Størst er 20, minst er 0. Toppunktet er *ikke* den største verdien.`] },
+        D`**6a:** $-x^3+3x^2=-x^2(x-3)=0$ gir $x=0$ og $x=3$.`,
+        D`**6b:** $f'(x)=-3x^2+6x=-3x(x-2)$. Fortegnet går $-$, $+$, $-$. Bunnpunkt $(0, 0)$ og toppunkt $(2, 4)$.`,
+        D`**6c:** $f''(x)=-6x+6$ skifter fortegn i $x=1$. Vendepunktet er $(1, 2)$. $f'(1)=3$, så $y=2+3(x-1)=3x-1$.`,
+        D`**6d:** Merk av nullpunktene, bunnen, toppen og vendepunktet, og trekk en jevn kurve gjennom dem.`,
+        D`**6e:** Sammenlign $f(-2)=20$, $f(0)=0$, $f(2)=4$ og $f(3)=0$. Størst er 20, minst er 0. Toppunktet er *ikke* den største verdien.`] },
       { eks: D`Omvendt funksjon og vektorer`, navn: "Oppgave 7 og 8", los: [
         D`**7a:** $f'(x)=3x^2+2>0$ for alle $x$. $f$ er voksende, altså injektiv, og har en omvendt.`,
         D`**7b:** $f(1)=2$ og $f'(1)=5$. Derfor er $\left(f^{-1}\right)'(2)=\frac{1}{5}$.`,
@@ -282,7 +283,7 @@ BOKER["matte-r1"].mer = [...(BOKER["matte-r1"].mer || []), () => [
         D`**a:** Telleren først: $\frac{1}{x+h}-\frac{1}{x}=\frac{x-(x+h)}{x(x+h)}=\frac{-h}{x(x+h)}$.
 
           Del på $h$: $\frac{f(x+h)-f(x)}{h}=\frac{-1}{x(x+h)}$. Når $h\to 0$, går dette mot $-\frac{1}{x^2}$.`,
-        D`**b:** La $g(x)=x-1-\ln(x)$. $g'(x)=1-\frac{1}{x}=\frac{x-1}{x}$ er negativ for $0<x<1$ og positiv for $x>1$.`,
+        D`**b:** La $g(x)=x\ln(x)-x+1$. Produktregelen gir $g'(x)=\ln(x)+x\cdot\frac{1}{x}-1=\ln(x)$, som er negativ for $0<x<1$ og positiv for $x>1$.`,
         D`Altså har $g$ sin minste verdi i $x=1$, og $g(1)=0$. Da er $g(x)\geq 0$ for alle $x>0$, og det er påstanden.`] },
       { eks: D`Program, graf og bevegelse`, navn: "Oppgave 10, 11 og 12", los: [
         D`**10:** $m=1,5$: $f(m)=0,25>0$, så $b=1,5$. $m=1,25$: $f(m)<0$, så $a=1,25$. $m=1,375$: $f(m)=1,890625-2<0$, så $a=1,375$. Det skriver 1.375 1.5 og nærmer seg $\sqrt{2}$ ved halvering.`,
@@ -301,11 +302,11 @@ BOKER["matte-r1"].mer = [...(BOKER["matte-r1"].mer || []), () => [
 
       Vent en uke eller to før du tar settet på nytt. Får du til en oppgave du nettopp har sett løsningen på, viser det bare at du husker løsningen.`
     ], oppg: [
-      { grad: 2, sp: D`Velg to av dine egne feil fra del 1. Skriv for hver av dem hvilken bunke den hører til, og hvilken kontroll som ville avslørt den.`, svar: D`Svarene er ulike. Eksempel: «Feil fortegn i $y=-3x+8$. Slurv. Innsetting av $(2, 2)$ ville avslørt det på fem sekunder.»` },
+      { grad: 2, sp: D`Velg to av dine egne feil fra del 1. Skriv for hver av dem hvilken bunke den hører til, og hvilken kontroll som ville avslørt den.`, svar: D`Svarene er ulike. Eksempel: «Feil fortegn i $y=3x-1$. Slurv. Innsetting av $(1, 2)$ ville avslørt det på fem sekunder.»` },
       { grad: 4, sp: D`Lag en ny versjon av oppgave 5 der $f$ er $ax^2+b$ for $x<2$ og en funksjon du velger selv for $x\geq 2$. Kan du velge funksjonen slik at det *ikke* finnes noen løsning?`, svar: D`Er $g$ funksjonen til høyre, må $4a+b=g(2)$ og $4a=g'(2)$. Det har alltid nøyaktig én løsning når $g$ er deriverbar (fra høyre) i 2. Uten løsning blir det bare hvis $g$ mangler derivert der, for eksempel $g(x)=\sqrt{x-2}$.` }
     ] },
 /* ---------------------------------------------------------------- 13F */
-  { navn: "Løsninger til del 2", km: "KM3109 KM3118 KM3115", inn: [
+  { navn: "Løsninger til del 2", km: "KM3109 KM3111 KM3115", inn: [
       D`I del 2 teller forklaringen mer enn i del 1, for kalkulatoren kan ikke gjøre den for deg. Løsningene her er skrevet slik en god besvarelse kunne sett ut, med litt flere mellomregninger enn du trenger.`,
       { eks: D`Varmepumpene`, navn: "Oppgave 1", los: [
         D`**a:** $N(0)=\frac{2400}{12}=200$. Når $t\to\infty$, går $e^{-0,35t}$ mot 0 og $N$ mot 2400.`,
@@ -371,7 +372,7 @@ BOKER["matte-r1"].mer = [...(BOKER["matte-r1"].mer || []), () => [
       ### Svaret
       I åpningen av boka spurte vi hva en modell egentlig kan si om framtida. Nå har du sett seks modeller av den samme breen: fire polynomer, en eksponentialfunksjon og en logistisk. Alle ble derivert riktig. Alle regnestykkene holdt. Likevel bommet alle, for *hvis*-delen holdt ikke.
 
-      Her er svaret: **En modell sier ikke hva som vil skje. Den sier hva som følger av det du antar.** Det høres kanskje mindre ut enn man håpet på. Men det er mer enn det ser ut til. En modell kan sammenligne framtider. Den kan si hva som må til for at noe skal skje, og hva som må til for å unngå det. Den kan fortelle hvilken antakelse som betyr mest, og dermed hva det er viktigst å måle. Ingen andre verktøy kan det.
+      Her er svaret: **En modell sier ikke hva som vil skje. Den sier hva som følger av det du antar.** Det høres kanskje mindre ut enn man håpet på. Men det er mer enn det ser ut til. En modell kan sammenligne framtider. Den kan si hva som må til for at noe skal skje, og hva som må til for å unngå det. Den kan fortelle hvilken antakelse som betyr mest, og dermed hva det er viktigst å måle.
 
       I 2025 regnet en gruppe forskere på hele Jostedalsbreen. Fram til 2100 kan den miste mellom 12 og 74 prosent av volumet. Spennet er stort, men ikke fordi noen har regnet slurvete. En del av det kommer av at klimamodellene er ulike. Resten kommer av at forskerne har latt én størrelse stå åpen: hvor mye klimagass vi slipper ut. Den kan ingen derivere seg fram til.`,
       { f: F.svg(560, 190, (() => { const X = v => 60 + v * 4.7, B = (y, a, b, f, t) => `<rect x="${n1(X(a))}" y="${y}" width="${n1(X(b) - X(a))}" height="26" rx="5" fill="${FARGE[f]}" fill-opacity=".5" stroke="${FARGE[f]}" stroke-width="2"/>` + F.tx(X(0) + 4, y - 7, t, { s: 17, a: "start" }) + F.tx(X(a) - 6, y + 19, a + " %", { s: 17, a: "end" }) + F.tx(X(b) + 6, y + 19, b + " %", { s: 17, a: "start" }); return B(34, 12, 74, "bla", "middels utslipp (RCP4.5)") + B(98, 53, 74, "rod", "høye utslipp (RCP8.5)") + F.linje(X(0), 144, X(102), 144, { b: 2 }) + [0, 25, 50, 75, 100].map(v => F.linje(X(v), 140, X(v), 149, { b: 2 }) + F.tx(X(v), 168, v + " %", { s: 16 })).join(""); })(), { alt: "Beregnet tap av is fra Jostedalsbreen fram til 2100: 12 til 74 prosent ved middels utslipp og 53 til 74 prosent ved høye utslipp", maks: 620 }), t: "Hvor mye av volumet Jostedalsbreen kan miste fram til 2100. Resultatene fra én klimamodell som forskerne mente var urealistisk, er ikke med. Kilde: Åkesson mfl., The Cryosphere, 2025." },

@@ -179,13 +179,13 @@ I dag kan ein innvende at eit menneske ikkje er eit bær. Den som alltid gjev se
 Aasmund Olavsson Vinje: «Tyteberet». I *Skrifter i Utval*, 1897.`) },
       nn(`### Sjå på språket i svaret
 
-Skribenten bruker sterke verb rett (*veks, bed, snur, kjem*) og skriv *han* om skogen. Setningane er korte der poenget kjem: *I tredje strofe snur det.* Det finst berre éin passiv, *bli plukka*, og der er han rett, for det er bæret som er viktig. Svaret er òg ein liten fagartikkel med tese, belegg og avrunding, slik du lærte i kapittel 7.`),
+Skribenten bruker sterke verb rett (*veks, bed, gjev, kjem*) og skriv *han* om skogen. Setningane er korte der poenget kjem: *I tredje strofe snur det.* Det finst berre éin passiv, *bli plukka*, og der er han rett, for det er bæret som er viktig. Svaret er òg ein liten fagartikkel med tese, belegg og avrunding, slik du lærte i kapittel 7.`),
       { f: merket12([["*Kva gjer eit menneske vakse?*", "spørsmål", GRA12], ["*Det å mognast er å gje seg bort, men biletet … gjer svaret meir urovekkjande.*", "tese", ROD12], ["*Ordet blod er sant om eit raudt bær og skremmande om ein person.*", "analyse", BLA12], ["*Etter mi tolking peikar biletet mot eit ideal i samtida.*", "tolking", GRO12], ["*Den som alltid gjev seg bort, har til slutt ingenting att.*", "drøfting", LIL12]]), t: "Fem setningar frå svaret og kva dei gjer." }
     ], oppg: [
       { grad: 2, sp: `Kva skjer mellom strofe 2 og strofe 3 i «Tyteberet»? Svar på nynorsk med to setningar.`, svar: `For eksempel: *Tonen skiftar frå mild til alvorleg. Bæret inviterer først guten til seg, og så bed det om å bli knust.*` },
       { grad: 3, sp: `Skriv første strofe av «Tyteberet» om til moderne nynorsk. Du treng ikkje halde på rima.`, svar: `For eksempel: *Tytebæret på tua / voks ut av ei lita von. / Skogen med si grøne huve / fostrar mang ein raudleitt son.*` },
       { grad: 4, sp: `Skribenten meiner at diktet er «meir urovekkjande enn det ser ut til». Skriv eit avsnitt på nynorsk der du forsvarer det motsette synet: at diktet er trøystande.`, svar: `Eit godt avsnitt kan vise til at bæret *vil* bli plukka, at det «lyser», og at bøna er noko guten òg skal få kjenne. Da er det å gje seg bort ikkje eit tap, men ei meining. Belegg kan vere «Von» i opninga og «gleda» i slutten.` },
-      { grad: 5, sp: `Skriv ein kort fagartikkel på nynorsk (400 ord) der du samanliknar «Tyteberet» med eit anna dikt i boka. Vel eitt samanlikningspunkt, og gå fram punkt for punkt.`, svar: `Gode val er «Til min Gyldenlak» eller andre dikt av Wergeland der naturen talar, eller diktet «Til våren» i kapittel 9. Samanlikningspunktet kan vere kven som talar, korleis naturen blir brukt, eller synet på døden. Tesen bør seie kva samanlikninga viser, og ikkje berre at dikta er like og ulike.` }
+      { grad: 5, sp: `Skriv ein kort fagartikkel på nynorsk (400 ord) der du samanliknar «Tyteberet» med eit anna dikt i boka. Vel eitt samanlikningspunkt, og gå fram punkt for punkt.`, svar: `Gode val er «Til Foraaret» av Wergeland og «Til våren», begge i kapittel 9, eller aftensalmen i kapittel 5. Samanlikningspunktet kan vere kven som talar, korleis naturen blir brukt, eller synet på døden. Tesen bør seie kva samanlikninga viser, og ikkje berre at dikta er like og ulike.` }
     ] },
     { navn: "Test deg selv: ei vise og ei melding", ferd: [], km: "KM14219 KM14221", inn: [
       `Den første teksten er tre strofer fra visa «Livet» i *Symra*. Den andre er skrevet for boka.`,
@@ -233,7 +233,7 @@ Du bør også nevne at formen har med bruken å gjøre. En vise skal synges av m
 
 Skriver du svaret på nynorsk, går du over fem ting før du leverer:
 
-- **Sterke verb:** ingen *-r* i presens (*visa syng*, *treet står*)
+- **Sterke verb:** ingen *-r* i presens (*visa syng*, *lauvet fell*)
 - **Pronomen:** *ho* om visa, *det* om diktet og treet, *han* om stubben
 - **Samsvar:** *visa er skriven*, *diktet er skrive*, *strofene er skrivne*
 - **Flertall:** *bilete, bileta* og *strofer, strofene*
@@ -245,7 +245,7 @@ Bruk ikke mer enn fem minutter på denne kontrollen, og gjør den til slutt. Men
     ], oppg: [
       { grad: 1, sp: `Finn tre sterke verb i presens i tekst B.`, svar: `For eksempel *kjem, skriv, stryk, ser, står, går, finn, tek, stikk* og *veit*. (*Veit* har egen bøying, men heller ikke det får -r.)` },
       { grad: 2, sp: `Hva betyr replikken *Gi det litt tid*? Gi to tolkninger og belegg for hver.`, svar: `Bokstavelig: Treet har mistet bladene, men de kommer igjen, slik det grønne skuddet på stubben viser. Overført: Hun trenger tid før alt er som før mellom dem, eller før hun har det bra. Belegg er de tre ukene uten melding. Teksten åpner for begge.` },
-      { grad: 3, sp: `Rett teksten: *Visa er skrevet i 1863. Aasen skriver at livet kommer tilbake etter døden, og jeg synes det er en fin tanke. Den er lett å synge.* Skriv på nynorsk.`, svar: `*Visa er skriven i 1863. Aasen skriv at livet kjem tilbake etter døden, og eg synest det er ein fin tanke. Ho er lett å syngje.* (*Syng* og *å synge* er også mulig skrivemåte.) «Ho» viser til visa.` },
+      { grad: 3, sp: `Rett teksten: *Visa er skrevet i 1863. Aasen skriver at livet kommer tilbake etter døden, og jeg synes det er en fin tanke. Den er lett å synge.* Skriv på nynorsk.`, svar: `*Visa er skriven i 1863. Aasen skriv at livet kjem tilbake etter døden, og eg synest det er ein fin tanke. Ho er lett å syngje.* (*Å synge* er også en mulig skrivemåte.) «Ho» viser til visa.` },
       { grad: 4, sp: `Tolk tittelen *Utan lyd*. Skriv 120–150 ord på nynorsk.`, svar: `Tittelen kan vise til stilla i tre veker, til bileta som ikkje seier noko, og til at det grøne skotet veks utan at nokon høyrer det. Han kan òg vise til mobilen. Eit godt svar viser til minst to av desse og seier kva dei har til felles: Det viktige skjer utan at nokon seier det høgt.` },
       { grad: 5, sp: `Skriv en fagartikkel på nynorsk eller bokmål (500–600 ord) der du sammenligner tekst A og tekst B. Ta med minst ett språklig trekk fra 1863 og forklar det.`, svar: `En god artikkel har en tese om trøst eller håp, bruker punktene bilde, stemme og mottaker, og siterer fra begge tekstene. Språktrekket kan være dativ på *-om*, stor forbokstav i substantiv (*Hausten, Lauvet*) eller former som *koma* og *faa*. Forklaringen bør si hva trekket viser om tida, for eksempel at stor bokstav var vanlig i dansk og norsk skrift da.` }
     ] }

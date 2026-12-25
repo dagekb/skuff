@@ -15,7 +15,7 @@ const styrke12 = (() => {
 })();
 
 (BOKER["norsk-12"].mer = [...(BOKER["norsk-12"].mer || []), () => [{ navn: "Bakeren", f: lag12(7), laer: ["å bygge opp en fagartikkel med tydelige avsnitt og saklig tone", "å gjøre rede for noe og drøfte noe, og å vite hvilken av delene du driver med", "å skrive en litterær tolkning med tese og belegg", "å binde setninger og avsnitt sammen", "å si akkurat så mye som du kan vise"],
-  inn: [`Noen blir straffet for det en annen har gjort. På norsk sier vi da at man *retter baker for smed*. Uttrykket kommer fra et dikt på vers. Det sto i et ukeblad i København i 1784, skrevet av en mann som var syk og hadde lite penger.
+  inn: [`Noen blir straffet for det en annen har gjort. På norsk sier vi da at man *retter baker for smed*. Uttrykket kommer fra et dikt. Det sto i et ukeblad i København i 1784, skrevet av en mann som var syk og hadde lite penger.
 
 I dette kapitlet skal du lese diktet, se to elever skrive fagartikkel om det og finne ut hvorfor den ene artikkelen er bedre. Så skal du skrive din egen.`,
     { f: funn12(7, "Smeden og Bageren", [["Skrevet", "1784"], ["Av", "Johan Herman Wessel (1742–1785) fra Vestby"], ["Sjanger", "komisk fortelling på vers"], ["Trykt i", "Wessels eget ukeblad, *Votre Serviteur Otiosis* (omtrent: Deres tjener, dere som har tid til overs)"], ["Veien hit", "Ukebladet gikk dårlig, men diktet ble folkelesning. Uttrykket lever også hos folk som aldri har hørt om Wessel."]]) }],

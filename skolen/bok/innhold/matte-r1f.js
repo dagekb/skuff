@@ -69,7 +69,7 @@ BOKER["matte-r1"].mer = [...(BOKER["matte-r1"].mer || []), () => [
         D`$f''$ er negativ for $x<2$ og positiv for $x>2$. Fortegnet skifter, så det er et vendepunkt i $x=2$.`,
         D`$f(2)=8-24+18+1=3$. Vendepunktet er $(2, 3)$.`,
         D`Stigningstallet der er $f'(2)=12-24+9=-3$. Vendetangenten er $y=3-3(x-2)=-3x+9$.`,
-        D`Legg merke til at toppunktet $(1, 5)$ og bunnpunktet $(3, 1)$ ligger symmetrisk om vendepunktet. Slik er det for alle tredjegradsfunksjoner.`] },
+        D`Legg merke til at toppunktet $(1, 5)$ og bunnpunktet $(3, 1)$ ligger symmetrisk om vendepunktet. Slik er det for alle tredjegradsfunksjoner med topp- og bunnpunkt.`] },
       D`### Raskest akkurat der
       I vendepunktet er $f'$ enten størst eller minst i nærheten. Det gjør vendepunktet viktig i praksis: Det er der noe endrer seg *raskest*. Når en epidemi er på sitt verste, målt i nye smittede per dag, er det et vendepunkt på kurven over det *samlede* antallet smittede. Når sola varmer opp en hytte raskest, har temperaturkurven et vendepunkt. Og når avisene skriver at «smitten har nådd toppen», mener de sjelden at antallet som har vært syke, slutter å vokse. De mener at $f''$ har skiftet fortegn.
 
@@ -93,7 +93,8 @@ BOKER["matte-r1"].mer = [...(BOKER["matte-r1"].mer || []), () => [
       D`Tenk deg at du bare ser speedometeret i en bil, ikke veien. Kan du finne ut hvor bilen har kjørt? Et stykke på vei, ja. Du kan se når den sto stille, når den kjørte fortest, og hvor *langt* den har kommet siden start. Men du kan ikke vite hvor den startet. Slik er det også med $f'$ og $f$. Grafen til $f'$ forteller hele historien om formen til $f$, bortsett fra høyden den ligger i.`,
       { tab: [["Grafen til $f'$ …", "… betyr for $f$"], ["ligger over $x$-aksen", "stiger"], ["ligger under $x$-aksen", "synker"], ["krysser aksen ovenfra og ned", "toppunkt"], ["krysser aksen nedenfra og opp", "bunnpunkt"], ["berører aksen uten å krysse", "terrassepunkt"], ["har en topp eller en bunn", "vendepunkt"]], t: D`Oversettelse fra $f'$ til $f$` },
       D`Den samme tabellen virker ett hakk ned: Bytt ut $f'$ med $f''$ og $f$ med $f'$. Er $f$ et polynom, går graden ned med én for hver gang vi deriverer. En tredjegradsfunksjon får en parabel som derivert, og parabelen får en rett linje.`,
-      { eks: D`Figuren viser grafen til den *deriverte*, $f'$. Hvor stiger $f$? Hvor har $f$ topp-, bunn- og vendepunkt? Tegn en mulig graf til $f$ når $f(0)=1$.`, navn: "Fra f′ til f", f: graf({ x: [-2, 5], y: [-3, 5], h: 250, ynavn: "f′", f: [{ f: x => -(x + 1) * (x - 3), farge: "oransje" }], punkt: [{ x: -1, y: 0, farge: "rod" }, { x: 3, y: 0, farge: "rod" }, { x: 1, y: 4, farge: "gronn" }] }), los: [
+      { f: graf({ x: [-2, 5], y: [-3, 5], h: 250, ynavn: "f′", f: [{ f: x => -(x + 1) * (x - 3), farge: "oransje" }], punkt: [{ x: -1, y: 0, farge: "rod" }, { x: 3, y: 0, farge: "rod" }, { x: 1, y: 4, farge: "gronn" }] }), t: D`Grafen til den deriverte, $f'$` },
+      { eks: D`Figuren over viser grafen til den *deriverte*, $f'$. Hvor stiger $f$? Hvor har $f$ topp-, bunn- og vendepunkt? Tegn en mulig graf til $f$ når $f(0)=1$.`, navn: "Fra f′ til f", los: [
         D`$f'$ er over aksen mellom $-1$ og 3. Der stiger $f$. Ellers synker den.`,
         D`I $x=-1$ krysser $f'$ nedenfra og opp: bunnpunkt på $f$. I $x=3$ krysser den ovenfra og ned: toppunkt på $f$.`,
         D`$f'$ har sitt toppunkt for $x=1$. Der er $f$ brattest, og der har $f$ et vendepunkt. Stigningstallet er 4.`,
@@ -150,7 +151,7 @@ BOKER["matte-r1"].mer = [...(BOKER["matte-r1"].mer || []), () => [
       { grad: 1, sp: D`Finn likningen for tangenten til $f(x)=x^3$ i $x=1$.`, svar: D`$f(1)=1$ og $f'(1)=3$. $y=3x-2$.` },
       { grad: 2, sp: D`Finn tangenten til $f(x)=\ln(x)$ i $x=e$. Hva er spesielt med den?`, svar: D`$f(e)=1$ og $f'(e)=\frac{1}{e}$. $y=1+\frac{1}{e}(x-e)=\frac{x}{e}$. Den går gjennom origo.` },
       { grad: 4, sp: D`Bruk lineær tilnærming til å anslå $e^{0,03}$ og $\frac{1}{1,02}$ uten hjelpemidler. Er anslagene for store eller for små? Begrunn med krumningen.`, svar: D`$e^{0,03}\approx 1+0,03=1,03$. $\frac{1}{1+h}\approx 1-h$ gir $0,98$. Begge grafene krummer oppover, så tangenten ligger under grafen, og begge anslagene er litt for små. (Eksakt: 1,0305 og 0,9804.)` },
-      { grad: 5, sp: D`Vis at tangenten til $f(x)=\frac{1}{x}$ i $x=a$ (med $a>0$) danner en trekant med koordinataksene, og at arealet er det samme for alle $a$.`, svar: D`$y=\frac{1}{a}-\frac{1}{a^2}(x-a)=\frac{2}{a}-\frac{x}{a^2}$. Den skjærer $y$-aksen i $\frac{2}{a}$ og $x$-aksen i $2a$. Arealet er $\frac{1}{2}\cdot 2a\cdot\frac{2}{a}=2$.` }
+      { grad: 5, sp: D`Vis at tangenten til $f(x)=x^2$ i $x=a$ (med $a\neq 0$) skjærer $x$-aksen i $\frac{a}{2}$. Hvor skjærer tangenten til $x^n$ aksen? Forklar hvordan du kan bruke dette til å tegne en tangent med linjal.`, svar: D`$y=a^2+2a(x-a)=0$ gir $x=a-\frac{a}{2}=\frac{a}{2}$. For $x^n$: $a^n+na^{n-1}(x-a)=0$ gir $x=a-\frac{a}{n}$. Legg linjalen gjennom punktet på grafen og punktet på $x$-aksen. Du trenger ikke regne ut stigningstallet.` }
     ] },
 /* ---------------------------------------------------------------- 6E */
   { navn: "Best mulig", ferd: ["m12-optimering"], antall: [1, 2, 1, 1, 1], inn: [

@@ -179,8 +179,8 @@ bok("matte-r1", { navn: "Matte R1", under: "Realfagsmatematikk for VG2", fag: ["
     "delt forskrift": D`Når en funksjon har ulike uttrykk for ulike deler av definisjonsmengden.`,
     derivert: D`Den momentane vekstfarten til en funksjon, definert som grenseverdien av $\frac{f(x+h)-f(x)}{h}$ når $h$ går mot null.`,
     deriverbar: D`En funksjon er deriverbar i et punkt når grenseverdien som definerer den deriverte, finnes der.`,
-    "dobbeltderivert": D`Den deriverte av den deriverte, $f''$. Den sier hvordan stigningstallet endrer seg.`,
-    ekstrapolere: "Å bruke en modell utenfor området der vi har målinger.",
+    andrederivert: D`Den deriverte av den deriverte, $f''$. Den sier hvordan stigningstallet endrer seg.`,
+    ekstrapolasjon: "Å bruke en modell utenfor området der vi har målinger.",
     ekstremalpunkt: "Fellesnavn på toppunkter og bunnpunkter.",
     "ekvivalens": D`$P\Leftrightarrow Q$ betyr at $P$ og $Q$ alltid er sanne samtidig: $P$ hvis og bare hvis $Q$.`,
     "eulertallet": D`$e\approx 2,71828$. Grenseverdien av $\left(1+\frac{1}{n}\right)^n$ når $n\to\infty$, og grunntallet i den naturlige logaritmen.`,
@@ -190,15 +190,15 @@ bok("matte-r1", { navn: "Matte R1", under: "Realfagsmatematikk for VG2", fag: ["
     grenseverdi: D`Tallet $f(x)$ kommer vilkårlig nær når $x$ nærmer seg et bestemt tall eller går mot uendelig.`,
     halveringstid: "Tida det tar før en størrelse som minker eksponentielt, er halvert.",
     "implikasjon": D`$P\Rightarrow Q$ betyr: Hvis $P$ er sann, må $Q$ være sann.`,
-    "injektiv": "En funksjon er injektiv (en-til-en) når to ulike x-verdier aldri gir samme y-verdi.",
-    interpolere: "Å bruke en modell mellom to målinger.",
+    "injektiv": "En funksjon er injektiv (en-entydig) når to ulike x-verdier aldri gir samme y-verdi.",
+    interpolasjon: "Å bruke en modell mellom to målinger.",
     kjerne: D`Den indre funksjonen i en sammensatt funksjon. I $(x^2+1)^5$ er kjernen $x^2+1$.`,
     konjugert: D`Uttrykket med motsatt fortegn mellom leddene. Den konjugerte til $\sqrt{x}-3$ er $\sqrt{x}+3$.`,
     kontinuerlig: D`En funksjon er kontinuerlig i $a$ når $\lim_{x\to a}f(x)=f(a)$. Grafen har ikke hull eller sprang der.`,
-    kontraposisjon: D`$P\Rightarrow Q$ er det samme som at «ikke $Q$» medfører «ikke $P$».`,
+    "kontrapositiv påstand": D`«Hvis ikke $Q$, så ikke $P$». Den er sann akkurat når $P\Rightarrow Q$ er sann.`,
     logistisk: "Vekst som først er nesten eksponentiell og så bremser fordi det finnes en øvre grense.",
     massebalanse: "Forskjellen mellom snøen en bre får om vinteren og det den mister om sommeren, målt i meter vann.",
-    monoton: "Voksende hele veien eller synkende hele veien.",
+    monoton: "Voksende hele veien eller avtakende hele veien.",
     moteksempel: "Ett eksempel som viser at en påstand ikke alltid er sann.",
     "naturlig logaritme": D`$\ln(a)$ er tallet vi må opphøye $e$ i for å få $a$.`,
     normal: "En linje som står vinkelrett på en tangent, i punktet der tangenten berører grafen.",
@@ -213,7 +213,7 @@ bok("matte-r1", { navn: "Matte R1", under: "Realfagsmatematikk for VG2", fag: ["
     retningsvektor: "En vektor som er parallell med en linje.",
     sekant: "En rett linje gjennom to punkter på en graf.",
     skalar: "Et vanlig tall, til forskjell fra en vektor.",
-    skalarprodukt: D`$\vec{a}\cdot\vec{b}=x_1x_2+y_1y_2$. Et tall som også er lik $|\vec{a}|\cdot|\vec{b}|\cdot\cos(v)$.`,
+    skalarprodukt: D`$\vec{a}\cdot\vec{b}=x_1x_2+y_1y_2$. Et tall som også er lik $|\vec{a}|\cdot|\vec{b}|\cdot\cos(\alpha)$, der $\alpha$ er vinkelen mellom dem.`,
     sprang: "Et sted der grafen hopper fra en verdi til en annen.",
     tangent: "Linja gjennom et punkt på grafen med samme stigningstall som grafen har der.",
     terrassepunkt: "Et punkt der tangenten er vannrett, men der grafen verken har topp eller bunn.",
@@ -236,8 +236,8 @@ bok("matte-r1", { navn: "Matte R1", under: "Realfagsmatematikk for VG2", fag: ["
     { f: serie(), t: "Tilbaketrekningen til Nigardsbreen siden 1900. Hvert punkt er en måling. Mellom 1966 og 1972 ble det ikke målt. Kilde: NVE, glacier.nve.no." },
     D`Se på grafen en stund før du leser videre. Den er nesten flat, så stuper breen bakover, og så ser den ut til å stoppe. Hvor fort gikk det på det verste? Kommer den til å stå stille? Og kunne noen i 1950 ha regnet ut hvor fronten ville stå i 1988?
 
-    ### Slik bruker du boka
-    Måleserien stopper ikke i 1988. Den fortsetter til i dag. Men denne boka later som om vi står i 1988, og resten av tallene ligger i to «konvolutter» som vi åpner senere: den første i kapittel 9 og den andre i det siste kapitlet. Du kan selvsagt slå opp resten med en gang. Da mister du sjansen til å gjøre det en forsker må: lage en modell *før* hun vet svaret. Det store spørsmålet gjennom boka er nemlig dette: **Hva kan en modell egentlig si om framtida?**
+    ### To konvolutter
+    Måleserien stopper ikke i 1988. Den fortsetter til i dag. Men denne boka later som om vi står i 1988, og resten av tallene ligger i to konvolutter som vi åpner senere: den første i kapittel 9 og den andre i det siste kapitlet. Du kan selvsagt slå opp resten med en gang. Da mister du sjansen til å gjøre det en forsker må: lage en modell *før* hun vet svaret. Det store spørsmålet gjennom boka er nemlig dette: **Hva kan en modell egentlig si om framtida?**
 
     Alt som står om Nigardsbreen, er ekte, og kilden står ved tallene. Personene, bedriftene og målingene i de andre oppgavene er oppdiktet når det ikke står noen kilde.
 
@@ -324,7 +324,7 @@ bok("matte-r1", { navn: "Matte R1", under: "Realfagsmatematikk for VG2", fag: ["
       ### Med digitalt verktøy
       I CAS-delen av GeoGebra skriver du uttrykket og tallet $x$ skal gå mot, med komma mellom. Tegnene for uendelig finner du i tastaturet i programmet.`,
       { f: cas([["Grenseverdi((sqrt(x + 9) - 3)/x, 0)", D`$\frac{1}{6}$`], ["Grenseverdi(1/(x - 1) - 2/(x^2 - 1), 1)", D`$\frac{1}{2}$`]]), t: "Linje for linje: det du skriver, og det du får" },
-      D`Det er en fin kontroll. Men programmet sier ikke *hvorfor*, og på eksamen våren 2027 har du bare papir. Regn derfor for hånd først, og bruk verktøyet til å sjekke.`,
+      D`Det er en fin kontroll. Men programmet sier ikke *hvorfor*, og på den skriftlige eksamenen våren 2027 er datamaskin ikke lov. Regn derfor for hånd først, og bruk verktøyet til å sjekke.`,
       { tab: [["Metode", "Styrke", "Svakhet"], ["For hånd", "Eksakt, og du ser hvorfor", "Krever at uttrykket kan skrives om"], ["Graf eller tabell", "Virker for alt, også målinger", "Bare en gjetning"], ["CAS", "Raskt og eksakt", "Ingen forklaring, og lett å skrive inn feil"]], t: "Tre måter å finne en grenseverdi på" }
     ], oppg: [
       { grad: 2, sp: abc("Finn grenseverdiene ved å sette inn.", D`$\lim_{x\to -1}(3x^2-x)$`, D`$\lim_{x\to 4}\frac{x-1}{x+2}$`), svar: svar(D`$3+1=4$`, D`$\frac{3}{6}=\frac{1}{2}$`) },

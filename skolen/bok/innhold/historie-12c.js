@@ -22,7 +22,7 @@ BOKER["historie-12"].mer = [...(BOKER["historie-12"].mer || []), () => [
 
     Trugen er fra 200-tallet og er blant de eldste sikre sporene av transport over eggen. Noen hadde altså en hest, last som var verdt bryet, og nok erfaring til å vite at en hest synker i råtten snø. Det er mye å lese ut av en ring av kvister.
 
-    På samme tid var Romerriket verdens nest største stat. Norge var aldri en del av det. Men tunikaen fra isen ligner klær som romerne beskrev, og i norske graver fra denne tiden ligger glass og bronse fra provinsene. Dette kapitlet begynner i en by ved Middelhavet og kommer hjem igjen, via en innsjø på Jylland full av våpen.`
+    På samme tid var Romerriket en av de største statene i verden. Norge var aldri en del av det. Men tunikaen fra isen ligner klær som romerne beskrev, og i norske graver fra denne tiden ligger glass og bronse fra provinsene. Dette kapitlet begynner i en by ved Middelhavet og kommer hjem igjen, via en innsjø på Jylland full av våpen.`
   ],
   del: [
   /* ---------- 3A ---------- */
@@ -107,7 +107,7 @@ BOKER["historie-12"].mer = [...(BOKER["historie-12"].mer || []), () => [
     `### Fra bystat til verdensrike
     I 509 f.Kr., etter romernes egen fortelling, jaget de kongen og ble en **republikk**. To **konsuler** styrte ett år om gangen, slik at ingen skulle få for mye makt. **Senatet**, forsamlingen av rike og erfarne menn, ga råd som det var lurt å følge.
 
-    Så vant de for mange kriger. Etter kampene mot Kartago var Roma herre over hele Middelhavet. Krigene fylte Italia med slaver, og rike menn kjøpte opp jorda til bønder som hadde vært borte i felten i årevis. Hærførerne begynte å betale soldatene selv. En soldat som får lønn og jord av generalen, er lojal mot generalen. Republikken gikk ikke under fordi noen avskaffet den. Den ble tømt.`,
+    Så vant de for mange kriger. Etter kampene mot Kartago var ingen ved Middelhavet sterkere enn Roma. Krigene fylte Italia med slaver, og rike menn kjøpte opp jorda til bønder som hadde vært borte i felten i årevis. Hærførerne begynte å betale soldatene selv. En soldat som får lønn og jord av generalen, er lojal mot generalen. Republikken gikk ikke under fordi noen avskaffet den. Den ble tømt.`,
     { f: romakart(), t: "Landene med farge lå helt eller delvis i riket rundt år 117. Grensene på kartet er dagens, og grensene den gangen var ofte brede soner." },
     `### Enehersker med gamle ord
     Julius Cæsar ble drept i 44 f.Kr. fordi det så ut som han ville bli konge. Arvingen hans, **Augustus**, lærte av det. Fra 27 f.Kr. hadde han all reell makt, men han beholdt senatet, valgene og titlene og kalte seg «den fremste borger». Å få makt til å framstå som rettmessig kalles å **legitimere** den. Augustus gjorde det ved å late som om ingenting var endret.`,
@@ -121,7 +121,7 @@ BOKER["historie-12"].mer = [...(BOKER["historie-12"].mer || []), () => [
 
     Under alt dette lå arbeidet til slavene, kanskje rundt hver tiende innbygger. De satte sjelden navnet sitt på noe.`,
     { les: "En bursdagsinvitasjon", tekst: "Den 11. september, søster, når jeg feirer fødselsdagen min, ber jeg deg inderlig om å komme til oss. Er du her, blir dagen enda gladere for meg.\n\n(…)\n\nJeg venter deg, søster. Lev vel, søster, min kjæreste sjel.", av: "Claudia Severa til Sulpicia Lepidina, Vindolanda i Nord-England, rundt år 100. Oversatt for boka" },
-    `Brevet er skrevet med blekk på en tynn trebit og ble funnet i en våt avfallshaug ved en romersk grensefestning. Severa var gift med en offiser. De siste linjene er skrevet med en annen og mer ustø hånd enn resten, trolig hennes egen. Det er blant de eldste tekstene på latin vi kjenner som en kvinne har skrevet selv. «Søster» var et kjærlig ord mellom venninner. Den samme haugen har gitt oss et brev om sokker og to par underbukser. Historien om et imperium ligger av og til i søppelet, som i passet på Lendbreen.`,
+    `Brevet er skrevet med blekk på en tynn trebit og ble funnet i en våt avfallshaug ved en romersk grensefestning. Severa var gift med en offiser. De siste linjene er skrevet med en annen og mer ustø hånd enn resten, trolig hennes egen. Det er blant de eldste tekstene på latin vi kjenner som en kvinne har skrevet selv. «Søster» var et kjærlig ord mellom venninner. Fra den samme festningen kommer også et brev om sokker og to par underbukser. Historien om et imperium ligger av og til i søppelet, som i passet på Lendbreen.`,
     `### Plinius skriver til keiseren
     Rundt år 112 satt Plinius den yngre som guvernør ved Svartehavet og var usikker på en sak. Folk ble anmeldt for å være kristne. Han hadde aldri vært med på slike rettssaker. Hva skulle straffes, navnet eller en handling?`,
     { les: "Plinius til keiser Trajan", tekst: "Jeg spurte dem om de var kristne. Når de innrømmet det, spurte jeg en gang til og en tredje gang, og truet med straff. De som holdt fast, lot jeg føre bort.\n\n(…) De forsikret at hele skylden deres, eller feilen, var at de pleide å møtes på en bestemt dag før det ble lyst, og synge en sang til Kristus som til en gud.", av: "Plinius den yngre, brev X, 96, rundt år 112. Oversatt for boka fra latin og sammenlignet med eldre engelsk oversettelse" },
@@ -156,7 +156,7 @@ BOKER["historie-12"].mer = [...(BOKER["historie-12"].mer || []), () => [
 
     Sverdklingene var romerske, og soldatene hadde nesten 200 romerske sølvmynter. Arkeologen Dagfinn Skre har anslått hæren til rundt tusen mann på omtrent femti skip. Skal det stemme at de kom fra Vestlandet og Sørlandet, må noen der ha kunnet bygge, bemanne og fø en flåte på 200-tallet.`,
     `### Sporene peker sørover
-    I 2025 la andre forskere fram målinger av strontium i tennene fra fire av hestene. Stoffet kommer fra berggrunnen der dyret vokste opp, og verdiene varierer fra sted til sted. De passet med Danmark, Skåne eller Nord-Tyskland. Ingen av dem pekte klart mot Norge. Var det en hær fra Norge, hadde den i så fall hester fra et annet sted.
+    Andre forskere har målt strontium i tennene fra hestene som ble ofret sammen med våpnene. Fire av dem er undersøkt. Stoffet kommer fra berggrunnen der dyret vokste opp, og verdiene varierer fra sted til sted. De passet med Danmark, Skåne eller Nord-Tyskland. Ingen av dem pekte klart mot Norge. Var det en hær fra Norge, hadde den i så fall hester fra et annet sted.
 
     Det er også funnet rundt femti slike våpenofre i Skandinavia, og ingen av dem ligger i Norge. Menneskebein fra de falne ved Illerup er ikke funnet, så de kan ikke testes.`,
     { tab: [["Spor", "Taler for Norge", "Men"], ["Kammer av rein og elg", "Dyrene levde i nord", "Kammer og gevir kan kjøpes"], ["Ildstål", "124 av 129 av norsk type", "Fem er av andre typer"], ["Hestetenner", "Nei", "Bare fire hester, og hester kan kjøpes"], ["Ingen offermyrer i Norge", "Nei", "Skikken kan ha vært en annen"]], t: "Hvert spor har et «men». Det er vekten av alle sammen som teller." },

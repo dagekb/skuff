@@ -25,7 +25,7 @@ BOKER["matte-r1"].mer = [...(BOKER["matte-r1"].mer || []), () => [
         - Den **omvendte**: $B\Rightarrow A$. Den kan være sann eller gal, uavhengig av den første.
         - Den **kontrapositive**: ikke $B\Rightarrow$ ikke $A$. Den er sann akkurat når $A\Rightarrow B$ er sann.
 
-        Er både $A\Rightarrow B$ og $B\Rightarrow A$ sanne, skriver vi $A\Leftrightarrow B$.`, navn: "Implikasjon" },
+        Er både $A\Rightarrow B$ og $B\Rightarrow A$ sanne, skriver vi $A\Leftrightarrow B$. Det kalles en **ekvivalens**.`, navn: "Implikasjon" },
       D`Prøv det på setningen fra kapittel 3: *Er $f$ deriverbar i $a$, så er $f$ kontinuerlig i $a$.* Den omvendte er gal, og $|x|$ i $x=0$ er moteksemplet. Den kontrapositive er sann: *Er $f$ ikke kontinuerlig i $a$, så er $f$ ikke deriverbar i $a$.* Det er den vi bruker når vi ser et sprang og straks vet at det ikke finnes noen tangent der.`,
       { f: mengder(), t: D`Alt som er innenfor den grønne ringen, er også innenfor den blå. Det omvendte gjelder ikke.` },
       { feil: D`$f'(a)=0\Leftrightarrow f$ har et topp- eller bunnpunkt i $a$.`, rett: D`Pila gjelder ingen av veiene uten videre. $x^3$ har $f'(0)=0$ uten topp eller bunn. $|x|$ har bunnpunkt i 0, men $f'(0)$ finnes ikke. En riktig setning er: *Er $f$ deriverbar i $a$ og har et lokalt topp- eller bunnpunkt der, inne i et intervall, så er $f'(a)=0$.*` },

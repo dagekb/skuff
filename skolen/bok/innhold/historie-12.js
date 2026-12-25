@@ -322,7 +322,7 @@ bok("historie-12", {
   /* ---------- Test deg selv ---------- */
   { navn: "Test deg selv: Et brev om broer", ferd: [], km: "KM880 KM888 KM882", inn: [
     `Det finnes ett brev. Rundt år 1400 skrev noen i Lom ned hvem som hadde plikt til å holde veiene over fjellet i stand. Pergamentet ligger i dag i Riksarkivet. Det har ingen dato, seglet er borte, og noen ord kan ikke lenger leses. Her er to av punktene:`,
-    { les: "Veiplikten i Lom", tekst: "Dette er den rette veiplikten i Lom. (…) De skal holde veien i Billingsdalen i stand nordover til midt på fjellet, holde tre broer oppe og føre døde menn derfra så langt de kan bære. Tre menn vitnet om dette: Bård Ljotsson, Tore Bårdsson og Tore Stein.\n\nFra Andru og nordover til Vik er mennene skyldige å gjøre veien farbar til midt på fjellet mot Fjordane, og å føre lik ned fra midten av fjellet når det er noen der.", av: "Udatert, rundt 1400. Trykt i Diplomatarium Norvegicum, bind V, nr. 403. Oversatt for boka" },
+    { les: "Veiplikten i Lom", tekst: "Dette er den rette veiplikten i Lom. (…) De skal holde veien i Billingsdalen i stand nordover til midt på fjellet, holde tre broer oppe og føre døde menn derfra, hvis det hender. Tre menn vitnet om dette: Bård Ljotsson, Tore Bårdsson og Tore Stein.\n\nFra Andru og nordover til Vik er mennene skyldige å gjøre veien farbar til midt på fjellet mot Fjordane, og å føre lik ned fra midten av fjellet hvis det er noen der.", av: "Udatert, rundt 1400. Trykt i Diplomatarium Norvegicum, bind V, nr. 403. Oversatt for boka" },
     `Det er en tørr liste. Nettopp derfor er den god. Ingen prøver å imponere noen, og ingen forteller en historie. La oss gå gjennom den slik en historiker ville ha gjort.`,
     `### Hva slags kilde er det?
     Brevet er normativt. Det sier hva bøndene *skulle* gjøre, ikke hva de gjorde. Kanskje ble det skrevet nettopp fordi noen hadde sluttet å holde broene ved like. Folk skriver sjelden ned plikter som alle er enige om.
@@ -331,7 +331,7 @@ bok("historie-12", {
 
     Som levning viser det mer. Tre navngitte menn vitnet. I et samfunn der få kunne lese, lå loven i hukommelsen til gamle menn, og brevet er øyeblikket da hukommelsen blir til skrift.`,
     `### Setningen man ikke glemmer
-    Bøndene skulle føre døde ned fra fjellet. Det står der like nøkternt som broene, og det forutsetter at det hendte. Brevet forklarer hvem som skulle bære: Lom tar ansvar fra midten av fjellet og ned. Kanskje gjaldt det samme på den andre siden. Ingen skriver en slik regel for én ulykke.
+    Bøndene skulle føre døde ned fra fjellet. «Hvis det hender», står det, like nøkternt som om broene. Brevet forklarer hvem som skulle bære: Lom tar ansvar fra midten av fjellet og ned. Kanskje gjaldt det samme på den andre siden. Ingen skriver en slik regel for én ulykke.
 
     Men pass på. Brevet sier ikke hvor mange som døde, og heller ikke av hva. «Mange omkom i fjellet på 1400-tallet» er en slutning brevet ikke bærer. «Dødsfall i fjellet var vanlige nok til at det trengtes en regel» holder.`,
     `### Det som ikke står der
