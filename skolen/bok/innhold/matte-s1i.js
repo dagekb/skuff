@@ -22,7 +22,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
 
     «Det står det ikke noe om.»
 
-    Hun tar kvitteringen fra ham og leser en gang til. Han har rett. Avtalen sier hva som skal skje i det ene tilfellet. Om det andre sier den ingenting. Hun har gått og trodd at den sa mer enn den gjør i et halvt år.
+    Hun tar kvitteringen fra ham og leser en gang til. Han har rett. Avtalen sier hva som skal skje i det ene tilfellet. Om det andre sier den ingenting. I et halvt år har hun gått og trodd at den sa mer enn den gjør.
 
     De fleste krangler om regler handler om noe slikt. Noen har lest «hvis» som «bare hvis», eller «alle» som «de fleste jeg kjenner». Matematikken har et språk der det ikke går an. Det er ikke særlig poetisk, men det har en stor fordel: To mennesker som er uenige, kan finne ut hvem som har rett.`
   ],

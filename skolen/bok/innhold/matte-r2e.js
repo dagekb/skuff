@@ -69,7 +69,7 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
       { grad: 3, sp: UTEN + D`Området under $f(x)=e^{-\frac{x}{2}}$ fra $x=0$ til $x=b$ dreies om $x$-aksen. Finn volumet uttrykt med $b$. Hva skjer når $b\to\infty$?`, svar: D`$\pi\int_0^b e^{-x}\,dx=\pi(1-e^{-b})$, som går mot $\pi$. Legemet er uendelig langt, men volumet er endelig.` },
       { grad: 3, sp: D`En pyramide har kvadratisk grunnflate med side 6 og høyde 10. Finn volumet ved å integrere tverrsnittet fra spissen og ned.`, svar: D`I avstanden $x$ fra spissen er siden $\frac{6}{10}x$, så $A(x)=0,36x^2$. $V=\int_0^{10}0,36x^2\,dx=0,12\cdot 1000=120$.` },
       { grad: 4, sp: abc(D`En perle lages av ei kule med radius 5 mm ved å bore et sylinderformet hull med radius 3 mm midt gjennom.`, D`Vis at hullet går fra $x=-4$ til $x=4$.`, "Finn volumet av det som er igjen."), svar: svar(D`Kula har radius 3 der $25-x^2=9$, altså $x=\pm 4$.`, D`Ringen har areal $\pi(25-x^2-9)=\pi(16-x^2)$. $V=\pi\int_{-4}^{4}(16-x^2)\,dx=\frac{256\pi}{3}\approx 268$ mm³.`) },
-      { grad: 5, sp: D`Gjenta forrige oppgave for ei kule med radius $R$ og et hull med radius $\sqrt{R^2-h^2}$, slik at hullet får lengden $2h$. Hva er overraskende med svaret?`, svar: D`I ringen er den ytre radien i andre $R^2-x^2$ og den indre $R^2-h^2$, så arealet er $\pi(h^2-x^2)$, og $V=\pi\int_{-h}^{h}(h^2-x^2)\,dx=\frac{4}{3}\pi h^3$. Volumet avhenger bare av lengden på hullet, ikke av $R$. En perle og en bordtennisball med like lange hull har like mye materiale igjen.` }
+      { grad: 5, sp: D`Gjenta forrige oppgave for ei kule med radius $R$ og et hull med radius $\sqrt{R^2-h^2}$, slik at hullet får lengden $2h$. Hva er overraskende med svaret?`, svar: D`I ringen er den ytre radien i andre $R^2-x^2$ og den indre $R^2-h^2$, så arealet er $\pi(h^2-x^2)$, og $V=\pi\int_{-h}^{h}(h^2-x^2)\,dx=\frac{4}{3}\pi h^3$. Volumet avhenger bare av lengden på hullet, ikke av $R$. Ei perle og ei massiv kule så stor som jorda har like mye igjen når hullene er like lange.` }
     ] },
 /* ---------------------------------------------------------------- 5B */
   { navn: "Hvor lang er en bue?", ferd: ["m13-buelengde"], antall: [1, 1, 1, 0, 1], inn: [
@@ -137,7 +137,7 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
 
       **Derivert og funksjon byttet om.** I buelengden står $f'$ under rottegnet. I volumet står $f$.
 
-      En rask kontroll avslører de fleste feil: Legg legemet i en sylinder som er akkurat stor nok. Volumet må være mindre enn sylinderens, og er det en kjegle inni legemet, må det være større enn kjeglas. For buelengder er den rette linja mellom endepunktene alltid en nedre grense.
+      En rask kontroll avslører de fleste feil: Legg legemet i en sylinder som er akkurat stor nok. Volumet må være mindre enn sylinderens, og er det en kjegle inni legemet, må det være større enn kjeglas. For buelengder er den rette linja mellom endepunktene alltid en nedre grense, siden ingen veg er kortere enn den.
 
       ### Kan du bevisene?
       Kjegle, kule og kuleoverflate er tre korte utledninger som viser at du behersker metoden, og de er fine å ha klare til en muntlig prøve. Øv også på å begrunne *formlene* selv: Hvorfor er volumet integralet av tverrsnittet? Hva er det som blir tilnærmet i en skive, og hvorfor forsvinner feilen når skivene blir tynnere? Hvorfor er det nok å vite at tverrsnittet er kontinuerlig?

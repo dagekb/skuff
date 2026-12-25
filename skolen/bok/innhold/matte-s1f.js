@@ -47,7 +47,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
         D`$P'(x)=-3x^2+18x-15=-3(x-1)(x-5)$, som er null for $x=1$ og $x=5$.`,
         D`Største og minste verdi må ligge i et av disse eller i et endepunkt. Sammenlign alle fire: $P(0)=0$, $P(1)=-7$, $P(5)=25$, $P(8)=-56$.`,
         D`500 krus er best, med 25 000 kr. 800 krus er verst, med et tap på 56 000 kr. Der er det ikke noe bunnpunkt med vannrett tangent. Det er bare enden på intervallet, og det går rett ned mot den.`] },
-      { f: graf({ x: [0, 8.6], y: [-60, 40], steg: 1, stegY: 20, h: 280, xnavn: "hundre krus", ynavn: "tusen kr", f: [{ f: x => -(x ** 3) + 9 * x * x - 15 * x, fra: 0, til: 8, farge: "bla", navn: "P", navnX: 3.4, ved: 1 }], punkt: [{ x: 0, y: 0, farge: "graa" }, { x: 1, y: -7, farge: "rod" }, { x: 5, y: 25, farge: "gronn" }, { x: 8, y: -56, farge: "rod" }] }), t: "Fire kandidater. Den største verdien er i toppunktet, den minste i et endepunkt." },
+      { f: graf({ x: [0, 10.8], y: [-60, 40], steg: 1, stegY: 20, h: 280, xnavn: "hundre krus", ynavn: "tusen kr", f: [{ f: x => -(x ** 3) + 9 * x * x - 15 * x, fra: 0, til: 8, farge: "bla", navn: "P", navnX: 3.4, ved: 1 }], punkt: [{ x: 0, y: 0, farge: "graa" }, { x: 1, y: -7, farge: "rod" }, { x: 5, y: 25, farge: "gronn" }, { x: 8, y: -56, farge: "rod" }] }), t: "Fire kandidater. Den største verdien er i toppunktet, den minste i et endepunkt." },
       { tenk: "Hvorfor var kontoen lavest rundt uke 9 når besøket hadde økt hver eneste uke siden åpningen?", svar: D`Kontoen synker så lenge ukene går med underskudd, og det gjorde de til besøket passerte omtrent 286 spilletimer i uka ($70\cdot 286\approx 20\,000$). Bunnen på kontoen kommer når ukesresultatet skifter fortegn. Resultatet er den deriverte av kontoen.` }
     ], oppg: [
       { grad: 1, sp: "Les av topp- og bunnpunktet, og si hvor funksjonen vokser.", f: graf({ x: [-4, 4], y: [-6, 6], steg: 1, stegY: 2, b: 320, h: 230, f: [{ f: x => (x ** 3 - 12 * x) / 4, farge: "bla" }] }), svar: D`Toppunkt $(-2, 4)$, bunnpunkt $(2, -4)$. Den vokser når $x<-2$ og når $x>2$.` },
@@ -63,7 +63,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
       D`I en epidemi følger alle med på ett tall: hvor mange som er syke. Men de som planlegger, ser etter noe annet. De vil vite når økningen *begynner å avta*. Da vet de at toppen kommer, lenge før den er der.
 
       I kapittel 4 så vi på en influensasesong med $I(t)=60t^2-4t^3$ syke etter $t$ uker. Økningen per uke er $I'(t)=120t-12t^2$. Når er *den* størst? Vi deriverer en gang til: $I''(t)=120-24t$, som er null når $t=5$. Fram til uke 5 går det stadig fortere. Etter uke 5 blir det fortsatt flere syke, men økningen er mindre for hver uke. Toppen kommer først i uke 10.`,
-      { f: under({ x: [0, 15], steg: 5, b: 420, merk: [5, 10], xnavn: "uker", fs: [{ f: t => 60 * t * t - 4 * t ** 3, navn: "I(t)", y: [-350, 2200], stegY: 1000, h: 150, farge: "bla", punkt: [{ x: 5, navn: "vendepunkt", dx: 10, dy: 14 }, { x: 10, navn: "topp", dx: 10, dy: -4 }] }, { f: t => 120 * t - 12 * t * t, navn: "I'(t)", y: [-900, 400], stegY: 300, h: 130, farge: "oransje", nx: .4, punkt: [{ x: 5 }, { x: 10 }] }] }), t: "Antall syke og økningen per uke. Økningen er størst i uke 5. I uke 10 er den null, og da er flest syke." },
+      { f: under({ x: [0, 17.6], steg: 5, b: 420, merk: [5, 10], xnavn: "uker", fs: [{ f: t => 60 * t * t - 4 * t ** 3, fra: 0, til: 15, navn: "I(t)", y: [-350, 2200], stegY: 1000, h: 150, farge: "bla", punkt: [{ x: 5, navn: "vendepunkt", dx: 10, dy: 14 }, { x: 10, navn: "topp", dx: 10, dy: -4 }] }, { f: t => 120 * t - 12 * t * t, fra: 0, til: 15, navn: "I'(t)", y: [-900, 400], stegY: 300, h: 130, farge: "oransje", nx: .4, punkt: [{ x: 5 }, { x: 10 }] }] }), t: "Antall syke og økningen per uke. Økningen er størst i uke 5. I uke 10 er den null, og da er flest syke." },
       { regel: D`- $f''(x)>0$: Stigningen øker. Grafen **krummer oppover**, som en skål.
         - $f''(x)<0$: Stigningen minker. Grafen **krummer nedover**, som en hatt.
         - Skifter $f''$ fortegn i $a$, og er $f$ kontinuerlig der, har grafen et **vendepunkt** i $(a, f(a))$. Tangenten i vendepunktet heter **vendetangenten**.`, navn: "Krumning" },
@@ -71,7 +71,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
       { eks: D`Finn vendepunktet til $I(t)=60t^2-4t^3$, og finn vendetangenten.`, navn: "Den bratteste uka", los: [
         D`$I''(t)=120-24t$ er positiv for $t<5$ og negativ for $t>5$. Fortegnet skifter, og $I(5)=1000$. Vendepunktet er $(5, 1000)$.`,
         D`Stigningstallet er $I'(5)=600-300=300$.`,
-        D`Vendetangenten: $y-1000=300(t-5)$, altså $y=300t-500$. Ingen annen tangent til denne grafen er brattere. Fagfolk bruker den som et varsel om hvor ille det *kunne* blitt hvis farten ikke hadde avtatt.`] },
+        D`Vendetangenten: $y-1000=300(t-5)$, altså $y=300t-500$. Ingen annen tangent til denne grafen stiger brattere. Fagfolk bruker den som et varsel om hvor ille det *kunne* blitt hvis farten ikke hadde avtatt.`] },
       { feil: D`$f''(a)=0$ gir alltid et vendepunkt.`, rett: D`For $f(x)=x^4$ er $f''(x)=12x^2$, og $f''(0)=0$. Men $f''$ er positiv på begge sider, og grafen er en skål hele veien. Det må være et fortegnsskifte, akkurat som for toppunkter.` },
       D`### En snarvei til topp og bunn
       Har du alt funnet en $a$ med $f'(a)=0$, kan den andrederiverte avgjøre hva slags punkt det er. Krummer grafen nedover der, må det vannrette stedet være en topp. Krummer den oppover, er det en bunn.`,
@@ -169,7 +169,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
       $$F(n)=n(600-30n)=600n-30n^2$$
 
       $F'(n)=600-60n$ er null når $n=10$, og fortegnet skifter fra pluss til minus. $F(10)=3\,000$ kr. De har altså truffet på det beste antallet uten å vite det. Elleve bord gir 2 970 kr: Det ellevte bordet tjener penger, men det tar litt mer fra de ti andre.`,
-      { f: graf({ x: [0, 21], y: [0, 3600], steg: 2, stegY: 600, h: 250, xnavn: "bord", ynavn: "kr", f: [{ f: n => n * (600 - 30 * n), fra: 0, til: 20, farge: "bla", stiplet: true }], punkt: Array.from({ length: 21 }, (_, n) => ({ x: n, y: n * (600 - 30 * n), farge: n === 10 ? "gronn" : "bla" })) }), t: "Kveldsinntekten for hvert mulig antall bord. Bare hele tall har mening, men den stiplede kurven hjelper oss å finne toppen." },
+      { f: graf({ x: [0, 23.6], y: [0, 3600], steg: 2, stegY: 600, h: 250, xnavn: "bord", ynavn: "kr", f: [{ f: n => n * (600 - 30 * n), fra: 0, til: 20, farge: "bla", stiplet: true }], punkt: Array.from({ length: 21 }, (_, n) => ({ x: n, y: n * (600 - 30 * n), farge: n === 10 ? "gronn" : "bla" })) }), t: "Kveldsinntekten for hvert mulig antall bord. Bare hele tall har mening, men den stiplede kurven hjelper oss å finne toppen." },
       { regel: D`1. **Velg variabel.** Hva kan du bestemme selv? Kall det $x$. Tegn figur hvis det går an.
         2. **Skriv det du vil gjøre størst eller minst, som en funksjon.** Er det to ukjente, bruk en opplysning til å bli kvitt den ene.
         3. **Hvilke verdier er mulige?** Noter definisjonsmengden.

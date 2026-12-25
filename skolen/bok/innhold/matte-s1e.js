@@ -18,7 +18,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
 
     «Bruk definisjonen», sier Ylva. Han prøver. Etter ti minutter har han $\frac{0,8^{t+h}-0,8^t}{h}$ og en kald kopp kaffe.
 
-    Definisjonen virker alltid, men den er langsom. Derfor bruker vi den én siste gang på hver *type* funksjon, skriver ned hva som kom ut, og stoler på det siden. Seks regler dekker alt du møter i S1. I slutten av kapitlet deriverer du servietten på én linje.`
+    Definisjonen virker alltid, men den er langsom. Derfor bruker vi den én siste gang på hver *type* funksjon, skriver ned hva som kom ut, og stoler på det siden. Sju regler dekker alt du møter i S1. Halvveis i kapitlet deriverer du servietten på én linje.`
   ],
   del: [
 /* ---------------------------------------------------------------- 5A */

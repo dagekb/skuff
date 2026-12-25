@@ -412,6 +412,7 @@ bok("norsk-13", { navn: "Norsk VG3", under: "Døra", fag: ["lesing", "skriving"]
     "resepsjon": "måten et verk blir mottatt på",
     "retrospeksjon": "tilbakeblikk i en fortelling",
     "retrospektiv teknikk": "når det avgjørende har hendt før handlingen begynner og avsløres underveis",
+    "revitalisering": "arbeid for å få et truet språk i bruk igjen",
     "ringkomposisjon": "når en tekst slutter slik den begynte",
     "sammenligningspunkt": "sted der to tekster møtes og kan holdes opp mot hverandre",
     "samsvar": "at et ord bøyes i kjønn og tall etter det ordet det hører til",

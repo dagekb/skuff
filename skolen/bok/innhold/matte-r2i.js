@@ -108,7 +108,7 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
         D`Akselerasjonen har lengden $\frac{2s}{100\,000}$ (kjerneregelen). Den vokser jevnt fra null, akkurat som vi ville. Ved $s=100$ er den $\frac{1}{500}$, det samme som i en sirkel med radius 500 meter.`,
         D`Posisjonen er integralet av farten, men ingen av de to har en antiderivert vi kan skrive opp. Vi bruker midtpunktmetoden.`,
         D`Programmet gir $(99,90; 3,33)$. Etter 100 meter har vegen flyttet seg 3,3 meter til siden.`] },
-      { f: kode(["from math import cos, sin", "", "x = 0", "y = 0", "ds = 1", "for i in range(100):", "    s = (i + 0.5)*ds", "    x = x + cos(s**2/100000)*ds", "    y = y + sin(s**2/100000)*ds", "print(round(x, 2), round(y, 2))"], { ut: ["99.9 3.33"] }), t: "Kurven kalles en klotoide. Den finnes i nesten alle veger du har kjørt på." },
+      { f: kode(["from math import cos, sin", "", "x = 0", "y = 0", "ds = 1", "for i in range(100):", "    s = (i + 0.5)*ds", "    x = x + cos(s**2/100000)*ds", "    y = y + sin(s**2/100000)*ds", "print(round(x, 2), round(y, 2))"], { ut: ["99.9 3.33"] }), t: "Kurven kalles en klotoide. Vegingeniører bruker den mellom rette strekninger og svinger." },
       D`### Kast
       Når vi kjenner kreftene, kjenner vi akselerasjonen, og alt annet følger ved integrasjon. For et kast uten luftmotstand er $\vec{a}=[0, 0, -g]$ med $g=9,81$ meter per sekund i andre.`,
       { eks: D`En brannslange sikter fra $(0, 0, 1,5)$ med startfart $[12; 5; 14,7]$ (meter og sekunder). Hvor treffer vannet bakken, og hvor høyt når det?`, navn: "Vann i en bue", los: [

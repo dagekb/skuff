@@ -33,7 +33,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
 
         $$n_1\cdot n_2\cdot n_3\cdot\ldots$$
 
-        kombinasjoner. Antallet muligheter i hvert valg kan avhenge av hva du *har* valgt, så lenge *antallet* er det samme uansett.
+        kombinasjoner. *Hvilke* muligheter du har i et valg, kan avhenge av hva du har valgt før, så lenge *antallet* er det samme uansett.
 
         Skal du ha *enten* det ene *eller* det andre, og de ikke kan skje samtidig, legger du sammen i stedet.`, navn: "Multiplikasjonsprinsippet" },
       { eks: "Kasim skal lage spørsmål til quizen. Hver quiz skal ha enten 3 musikkspørsmål fra ulike tiår (fire å velge mellom i hvert), eller 2 filmspørsmål (det første blant 10, det andre blant 6). Hvor mange ulike quizer kan han lage?", navn: "Og eller eller", los: [
@@ -78,7 +78,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
       { f: F.svg(460, 84, [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]].map((o, i) => o.map((q, j) => `<rect x="${14 + i * 76 + j * 17}" y="${[8, 20, 14][q]}" width="16" height="${[54, 42, 48][q]}" fill="${FARGE[["bla", "oransje", "gronn"][q]]}" fill-opacity=".6" stroke="${FARGE.ink}" stroke-width="1.6"/>`).join("") + `<path d="M${8 + i * 76} 62h64" stroke="${FARGE.ink}" stroke-width="2.4"/>` + F.tx(40 + i * 76, 80, o.map(q => "ABC"[q]).join(""), { s: 14, v: 600 })).join(""), { alt: "Seks rekkefølger av tre bøker", maks: 520 }), t: "Tre bøker kan stå i hylla på $3!=3\\cdot 2\\cdot 1=6$ måter" },
       D`Hvorfor er $0!=1$ og ikke 0? Fordi det finnes nøyaktig én måte å stille opp ingenting på: Du gjør ingenting. Formlene passer også bare hvis det er slik. Skal *alle* $n$ velges, sier formelen $\frac{n!}{0!}$, og det skal bli $n!$.
 
-      Fakultet vokser fortere enn noe annet i denne boka. $5!=120$. $10!=3\,628\,800$. Kasims 300 spill kan settes i hylla på $300!$ måter, et tall med 615 sifre. Ingen har noen gang satt dem slik de står akkurat nå, og ingen kommer til å gjøre det igjen ved en tilfeldighet.`,
+      Fakultet vokser fortere enn noe annet i denne boka. $5!=120$. $10!=3\,628\,800$. Kasims 300 spill kan settes i hylla på $300!$ måter, et tall med 615 sifre. Rekkefølgen de står i akkurat nå, har ingen satt dem i før, og ingen kommer til å gjøre det igjen ved en tilfeldighet.`,
       { eks: "Åtte lag spiller en turnering. På hvor mange måter kan første-, andre- og tredjeplassen fordeles?", navn: "Pallen", los: [
         { t: "Rekkefølgen betyr noe, og et lag kan ikke få to plasser. Fyll plassene:", f: plasser([[8, "første"], [7, "andre"], [6, "tredje"]], { etter: "= 336" }) },
         D`Med formelen: $\frac{8!}{5!}=8\cdot 7\cdot 6=336$. De fem siste faktorene i $8!$ forkortes mot $5!$.`] },
@@ -172,7 +172,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
         D`$P(\text{alle ulike})=\frac{365}{365}\cdot\frac{364}{365}\cdot\ldots\cdot\frac{323}{365}\approx 0,076$`,
         D`$P(\text{minst to like})\approx 1-0,076=0,924$. Det er over 92 prosent.`] },
       { f: graf({ x: [0, 63], y: [0, 1.1], steg: 10, stegY: .25, h: 250, xnavn: "personer", ynavn: "P", f: [], punkt: [] }, M => Array.from({ length: 60 }, (_, i) => `<circle cx="${n1(M.X(i + 1))}" cy="${n1(M.Y(bursdag(i + 1)))}" r="3.2" fill="${FARGE[i === 22 || i === 42 ? "rod" : "bla"]}"/>`).join("") + tx(M.X(25), M.Y(.5) + 5, "23 personer: 0,507", { s: 14.5, f: "rod", a: "start" }) + tx(M.X(45), M.Y(.86), "43: 0,924", { s: 14.5, f: "rod", a: "start" })), t: "Sannsynligheten for at minst to har samme bursdag. Allerede ved 23 er den over en halv." },
-      D`Hvorfor bommer vi så mye? Fordi vi tenker på *vår egen* bursdag. Det relevante er antall *par*, og 43 personer danner $\binom{43}{2}=903$ par. Hvert av dem har en liten sjanse, men de er mange. Den samme feilen gjør at folk ser meningen i tilfeldigheter: Med mange nok muligheter er det overraskende at *noe* overraskende ikke skjer.
+      D`Hvorfor bommer vi så mye? Fordi vi tenker på *vår egen* bursdag. Det relevante er antall *par*, og 43 personer danner $\binom{43}{2}=903$ par. Hvert av dem har en liten sjanse, men de er mange. Den samme feilen gjør at folk ser en mening i tilfeldigheter: Med mange nok muligheter ville det vært rart om *ingenting* rart skjedde.
 
       ### Lotto, slik det er
       I Lotto trekkes 7 av 34 tall. Antallet mulige rekker er $\binom{34}{7}=5\,379\,616$. Én rekke har altså sannsynligheten $\frac{1}{5\,379\,616}$ for sju rette. Tenk deg at noen velger et tilfeldig *sekund* i løpet av de neste 62 døgnene, og at du skal gjette hvilket. Det er omtrent like lett. Spiller du ti rekker hver uke, går det i snitt over 10 000 år mellom hver gang.

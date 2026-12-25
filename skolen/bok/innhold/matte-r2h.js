@@ -22,7 +22,7 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
   { navn: "Tre koordinater og et nytt produkt", ferd: ["m13-romvektorer", "m13-vektorprodukt"], antall: [2, 1, 1, 2, 1], inn: [
       D`Vi setter en tredje akse vinkelrett på de to andre. Aksene skal danne et *høyrehåndssystem*: Pek med tommelen på høyre hånd langs $x$, pekefingeren langs $y$, og bøy langfingeren. Den peker langs $z$. Et punkt har tre koordinater, og en vektor $\vec{a}=[a_1, a_2, a_3]$ forteller hvor langt vi skal gå i hver retning.`,
       { f: rom({ x: [0, 3], y: [0, 4], z: [0, 3], k: 44, p: { P: [2, 3, 2, { hj: true, navn: "P(2, 3, 2)" }] }, v: [[[0, 0, 0], [2, 3, 2], "p", { midt: .6 }]] }), t: D`Punktet $P=(2, 3, 2)$ og vektoren $\vec{p}=\vec{OP}$. De stiplede linjene viser vegen langs aksene. I alle figurene peker $x$-aksen skrått ut mot deg.` },
-      D`Å legge sammen, trekke fra og gange med et tall gjøres koordinat for koordinat, som før. Lengden følger av Pytagoras brukt to ganger: Diagonalen i bunnen er $\sqrt{a_1^2+a_2^2}$, og sammen med høyden $a_3$ danner den en ny rettvinklet trekant.`,
+      D`Å legge sammen, trekke fra og gange med et tall gjøres koordinat for koordinat, som før. Lengden følger av Pytagoras brukt to ganger: Diagonalen i bunnen er $\sqrt{a_1^2+a_2^2}$, og sammen med høyden $a_3$ danner den en ny rettvinklet trekant. Hypotenusen i den er **romdiagonalen** i den boksen de tre koordinatene bestemmer.`,
       { regel: D`For $\vec{a}=[a_1, a_2, a_3]$ og $\vec{b}=[b_1, b_2, b_3]$ er
 
         $$|\vec{a}|=\sqrt{a_1^2+a_2^2+a_3^2}$$
@@ -96,7 +96,7 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
         $$\cases{x=x_0+at\\y=y_0+bt\\z=z_0+ct}$$
 
         Hver verdi av $t$ gir ett punkt på linja, og alle punktene kommer med.`, navn: "Linje i rommet" },
-      D`Samme linje har mange framstillinger. Du kan starte i et annet punkt eller bruke en annen parallell vektor. Derfor kan du ikke avgjøre om to linjer er like ved bare å sammenlikne tallene. Sjekk først om retningsvektorene er parallelle, og så om et punkt på den ene ligger på den andre.
+      D`Samme linje har mange framstillinger. Du kan starte i et annet punkt eller bruke en annen parallell vektor. Derfor kan du ikke avgjøre om to linjer er like ved bare å sammenligne tallene. Sjekk først om retningsvektorene er parallelle, og så om et punkt på den ene ligger på den andre.
 
       Parameteren kan gjerne være tid. Da er $\vec{r}$ farten, og punktet flytter seg $|\vec{r}|$ lengdeenheter for hver tidsenhet. Men linja som *mengde av punkter* er den samme enten noen går den fort, sakte eller baklengs. Det skillet blir viktig når to linjer møtes.
 

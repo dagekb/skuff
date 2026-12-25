@@ -43,7 +43,7 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
         D`Kvadratsummen beviste vi i kapittel 2: $\frac{1}{n^3}\cdot\frac{n(n+1)(2n+1)}{6}=\frac{(n+1)(2n+1)}{6n^2}$.`,
         D`Vi deler teller og nevner på $n^2$: $\frac{\left(1+\frac{1}{n}\right)\left(2+\frac{1}{n}\right)}{6}$. Når $n\to\infty$, går dette mot $\frac{1\cdot 2}{6}=\frac{1}{3}$.`,
         D`$\int_0^1 x^2\,dx=\frac{1}{3}$, nøyaktig.`] },
-      D`Parabelen deler altså enhetskvadratet i forholdet 1 til 2. Arkimedes visste det i praksis alt for over 2200 år siden, med en geometrisk rekke i stedet for en grenseverdi. Men se hvor mye arbeid det var! Vi trengte en egen sumformel for akkurat denne funksjonen. Om to delkapitler finner vi en snarvei som gjør det samme på én linje.
+      D`Parabelen deler altså enhetskvadratet i forholdet 1 til 2. Arkimedes visste det i praksis alt for over 2200 år siden, med en geometrisk rekke i stedet for en grenseverdi. Men se hvor mye arbeid det var! Vi trengte en egen sumformel for akkurat denne funksjonen. Om to delkapitler finner vi en snarveg som gjør det samme på én linje.
 
       ### Når grafen ligger under aksen
       Definisjonen sier ikke «areal». Den sier sum av $f(x_i)\cdot\Delta x$, og der $f$ er negativ, blir leddene negative. Integralet er derfor arealet *over* aksen minus arealet *under*. Slik fikk vi dybden til tunnelen til å stemme.`,
@@ -71,7 +71,7 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
       D`Nå skifter vi tema, tilsynelatende. Gitt en funksjon $f$: Finnes det en funksjon som har $f$ som *derivert*? For $f(x)=2x$ er $F(x)=x^2$ et svar. Men $x^2+5$ og $x^2-100$ duger like godt, for konstanten forsvinner når vi deriverer.`,
       { regel: D`$F$ er en **antiderivert** til $f$ på et intervall når $F'(x)=f(x)$ for alle $x$ i intervallet.
 
-        Er $F$ én antiderivert, er alle de andre på formen $F(x)+C$, der $C$ er en konstant. Vi skriver
+        Er $F$ én antiderivert, er alle de andre på formen $F(x)+C$, der $C$ er en konstant, **integrasjonskonstanten**. Vi skriver
 
         $$\int f(x)\,dx=F(x)+C$$
 

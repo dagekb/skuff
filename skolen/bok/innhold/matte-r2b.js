@@ -23,7 +23,7 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
   ],
   del: [
 /* ---------------------------------------------------------------- 2A */
-  { navn: "Tre veier til visshet", ferd: ["m13-bevis"], antall: [1, 2, 1, 1, 2], inn: [
+  { navn: "Tre veger til visshet", ferd: ["m13-bevis"], antall: [1, 2, 1, 1, 2], inn: [
       D`Det enkleste beviset starter i det vi vet, og går rett fram til det vi vil vise. Det kalles et **direkte bevis**. For å si noe om *alle* oddetall skriver vi et vilkårlig oddetall som $2k+1$, der $k$ er et helt tall. Da gjelder regningen for alle på en gang.`,
       { eks: D`Vis at når $n$ er et oddetall, er $n^2-1$ delelig med 8.`, navn: "Direkte bevis", los: [
         D`$n$ er et oddetall, så $n=2k+1$ for et helt tall $k$.`,
@@ -40,7 +40,7 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
         D`Det er lett: $n=2k+1$ gir $n^2=4k^2+4k+1=2(2k^2+2k)+1$, som er et oddetall.`,
         D`Dermed er også den opprinnelige påstanden bevist.`] },
       D`### Motsigelsesbevis
-      Den tredje veien er å anta at påstanden er *gal* og følge antakelsen til den kolliderer med noe vi vet. Da må antakelsen forkastes. Metoden passer når påstanden sier at noe *ikke* finnes, for da gir antakelsen oss plutselig noe konkret å regne på.`,
+      Den tredje vegen er å anta at påstanden er *gal* og følge antakelsen til den kolliderer med noe vi vet. Da må antakelsen forkastes. Metoden passer når påstanden sier at noe *ikke* finnes, for da gir antakelsen oss plutselig noe konkret å regne på.`,
       { eks: D`Vis at $\sqrt{2}$ ikke kan skrives som en brøk.`, navn: "Motsigelsesbevis", los: [
         D`Anta det motsatte: $\sqrt{2}=\frac{a}{b}$, der $a$ og $b$ er hele tall og brøken er forkortet så langt det går.`,
         D`Da er $a^2=2b^2$, så $a^2$ er et partall. Etter forrige eksempel er $a$ et partall, $a=2c$.`,
@@ -121,7 +121,7 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
       { grad: 3, sp: D`En følge er gitt ved $a_1=1$ og $a_{n+1}=2a_n+1$. Vis med induksjon at $a_n=2^n-1$.`, svar: D`$n=1$: $2^1-1=1=a_1$. Anta $a_k=2^k-1$. Da er $a_{k+1}=2(2^k-1)+1=2^{k+1}-1$, som er formelen for $k+1$.` },
       { grad: 4, sp: D`Vis med induksjon at $1^3+2^3+\ldots+n^3=\frac{n^2(n+1)^2}{4}$. Hvilken kjent sum er roten av høyre side?`, svar: D`$n=1$: $1=\frac{1\cdot 4}{4}$. Anta formelen for $k$. Vi legger til $(k+1)^3$ og får $\frac{(k+1)^2}{4}$ ganget med $k^2+4(k+1)=(k+2)^2$, som er formelen for $k+1$. Roten er $\frac{n(n+1)}{2}=1+2+\ldots+n$. Summen av kuber er altså kvadratet av trekanttallet.` },
       { grad: 4, sp: D`**Påstand:** $1+2+\ldots+n=\frac{n^2+n+2}{2}$. **«Bevis»:** Anta formelen for $k$. Da er $\frac{k^2+k+2}{2}+(k+1)=\frac{k^2+3k+4}{2}=\frac{(k+1)^2+(k+1)+2}{2}$. Altså gjelder den for alle $n$. Kontroller utregningen, og finn feilen.`, svar: D`Utregningen er riktig: $(k+1)^2+(k+1)+2=k^2+3k+4$. Men grunnlaget mangler, og det svikter: For $n=1$ gir formelen 2, ikke 1. Formelen er 1 for stor for alle $n$. Trinnet kan ikke oppdage det, fordi feilen følger med uendret.` },
-      { grad: 5, sp: D`En følge er gitt ved $a_1=1$ og $a_{n+1}=\sqrt{2+a_n}$. Vis med induksjon at $a_n<2$ for alle $n$. Hva må likevekten være?`, svar: D`$a_1=1<2$. Anta $a_k<2$. Da er $a_{k+1}=\sqrt{2+a_k}<\sqrt{2+2}=2$, fordi rotfunksjonen er voksende. Altså er $a_n<2$ for alle $n$. Likevekten oppfyller $x=\sqrt{2+x}$, altså $x^2-x-2=0$ med $x\geq 0$, som gir $x=2$. Følgen nærmer seg 2 uten å nå fram.` }
+      { grad: 5, sp: D`En følge er gitt ved $a_1=1$ og $a_{n+1}=\sqrt{2+a_n}$. Vis med induksjon at $a_n<2$ for alle $n$. Hva må likevekten være?`, svar: D`$a_1=1<2$. Anta $a_k<2$. Da er $a_{k+1}=\sqrt{2+a_k}$ mindre enn $\sqrt{2+2}=2$, fordi rotfunksjonen er voksende. Altså er $a_n<2$ for alle $n$. Likevekten oppfyller $x=\sqrt{2+x}$, altså $x^2-x-2=0$ med $x\geq 0$, som gir $x=2$. Følgen nærmer seg 2 uten å nå fram.` }
     ] },
 /* ---------------------------------------------------------------- 2C */
   { navn: "Fra gjetning til bevis", ferd: ["m13-bevis-selv"], antall: [1, 1, 1, 1, 1], inn: [
@@ -145,7 +145,7 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
 
       ### Bevis med vektorer
       I geometrien er det ofte vektorer som gir de korteste bevisene. Ideen er å velge noen få vektorer og uttrykke alt annet med dem.`,
-      { eks: D`$AB$ er diameteren i en sirkel, og $C$ er et annet punkt på sirkelen. Vis at $\angle ACB=90°$.`, navn: "Tales' setning", f: geo({ p: { S: [0, 0], A: [-5, 0], B: [5, 0], C: [2.2, 4.49] }, l: [["AB", ""], ["AC", "", { f: "bla" }], ["BC", "", { f: "bla" }], ["SC", "", { f: "rod", pil: true }], ["SB", "", { f: "gronn", pil: true }]], n: { S: ["S", 0, 18], C: ["C", 8, -10] }, v: [["ACB", "90"]], hoy: 220, b: 330, kant: 40, ekstra: (X, Y) => `<circle cx="${n1(X(0))}" cy="${n1(Y(0))}" r="${n1(X(5) - X(0))}" fill="none" stroke="${FARGE.ink}" stroke-width="2"/>` + vnavn(X(.55), Y(2.6), "a", "rod") + vnavn(X(2.5), Y(-.75), "b", "gronn"), alt: "Trekant ABC i en halvsirkel" }).replace(/viewBox="0 0 330 [\d.]+"/, 'viewBox="0 0 330 330"'), los: [
+      { eks: D`$AB$ er diameteren i en sirkel, og $C$ er et annet punkt på sirkelen. Vis at $\angle ACB=90°$.`, navn: "Thales' setning", f: geo({ p: { S: [0, 0], A: [-5, 0], B: [5, 0], C: [2.2, 4.49] }, l: [["AB", ""], ["AC", "", { f: "bla" }], ["BC", "", { f: "bla" }], ["SC", "", { f: "rod", pil: true }], ["SB", "", { f: "gronn", pil: true }]], n: { S: ["S", 0, 18], C: ["C", 8, -10] }, v: [["ACB", "90"]], hoy: 220, b: 330, kant: 40, ekstra: (X, Y) => `<circle cx="${n1(X(0))}" cy="${n1(Y(0))}" r="${n1(X(5) - X(0))}" fill="none" stroke="${FARGE.ink}" stroke-width="2"/>` + vnavn(X(.55), Y(2.6), "a", "rod") + vnavn(X(2.5), Y(-.75), "b", "gronn"), alt: "Trekant ABC i en halvsirkel" }).replace(/viewBox="0 0 330 [\d.]+"/, 'viewBox="0 12 330 274"'), los: [
         D`La $\vec{a}=\vec{SC}$ og $\vec{b}=\vec{SB}$, der $S$ er sentrum. Begge er radier, så $|\vec{a}|=|\vec{b}|$. Vektoren fra $S$ til $A$ er $-\vec{b}$.`,
         D`$\vec{AC}=\vec{a}-(-\vec{b})=\vec{a}+\vec{b}$ og $\vec{BC}=\vec{a}-\vec{b}$.`,
         D`$\vec{AC}\cdot\vec{BC}=(\vec{a}+\vec{b})\cdot(\vec{a}-\vec{b})=|\vec{a}|^2-|\vec{b}|^2=0$`,
@@ -153,7 +153,7 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
       D`Her er den bærende ideen at de to radiene er like lange. Alt annet er konjugatsetningen.
 
       ### Gjetninger som ingen har bevist
-      Noen påstander er enkle å forstå og umulige å bevise, i hvert fall til nå. **Goldbachs formodning** fra 1742 sier at alle partall større enn 2 er summen av to primtall: $10=3+7$, $28=5+23$. Den er kontrollert for alle partall opp til $4\cdot 10^{18}$, og ingen har funnet et moteksempel. Men etter fire trillioner eksempler er den fortsatt en gjetning.`,
+      Noen påstander er enkle å forstå og umulige å bevise, i hvert fall til nå. **Goldbachs formodning** fra 1742 sier at alle partall større enn 2 er summen av to primtall: $10=3+7$, $28=5+23$. Den er kontrollert for alle partall opp til $4\cdot 10^{18}$, og ingen har funnet et moteksempel. Men etter to trillioner eksempler er den fortsatt en gjetning.`,
       { f: kode(["def primtall(n):", "    if n < 2:", "        return False", "    d = 2", "    while d*d <= n:", "        if n % d == 0:", "            return False", "        d = d + 1", "    return True", "", "def goldbach(n):", "    for p in range(2, n//2 + 1):", "        if primtall(p) and primtall(n - p):", "            return p, n - p", "", "for n in [10, 28, 98, 1000]:", "    print(n, goldbach(n))"], { ut: ["10 (3, 7)", "28 (5, 23)", "98 (19, 79)", "1000 (3, 997)"] }), t: "Programmet kan finne et moteksempel, hvis det finnes et. Det kan aldri bevise at det ikke finnes." },
       { feil: D`To partall er $2k$ og $2k$. Summen er $4k$, så summen av to partall er alltid delelig med 4.`, rett: D`Med samme bokstav har du bare vist det for to *like* partall. To vilkårlige partall er $2k$ og $2m$, og summen er $2(k+m)$. Den er delelig med 2, men ikke alltid med 4. Moteksempel: $2+4=6$.` },
       { tenk: D`Hvor mange områder gir sju punkter på sirkelen, når rekka er $1, 2, 4, 8, 16, 31$? Formelen er $1+\frac{n(n-1)}{2}+\frac{n(n-1)(n-2)(n-3)}{24}$.`, svar: D`$1+21+35=57$. Grunnen til formelen: Hver korde legger til ett område, og hvert skjæringspunkt legger til ett til. Det finnes én korde for hvert *par* av punkter og ett skjæringspunkt for hver gruppe på *fire*.` }

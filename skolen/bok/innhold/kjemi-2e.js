@@ -5,7 +5,7 @@ const lg = Math.log10;
 const tarn = () => { const r = terning(3); return fig(640, 330, R(0, 0, 640, 330, "#eef1f3", 6, 0) + seri(3, t => { const x = 60 + t * 118; return `<g>` + R(x, 26, 88, 236, "#c9c6c2", 2, 2.4) + seri(6, i => strek(`M${x + 2} ${60 + i * 33}h84` + (i % 2 ? `M${x + 30} ${60 + i * 33}v33` : `M${x + 60} ${60 + i * 33}v33`), "#a29e99", 1.3)) + R(x + 14, 40, 60, 210, ["#e0a35e", "#ecc797", "#f6e6cd"][t], 0, 1.6) + seri(44, () => { const a = x + 20 + r() * 48, b = 62 + r() * 180; return P(`M${a} ${b}l${4 + r() * 6} ${-3 - r() * 4}l${3 + r() * 4} ${5 + r() * 4}l${-6 - r() * 4} ${3 + r() * 3}Z`, "#f4f2ef", 1, "#8f8b86"); }) + seri(5, i => strek(`M${x + 22 + i * 11} 44v11`, BLA, 2.4)) + `</g>`; })
   + strek("M20 236H60M148 60H178M266 236H296M384 60H410", "#b5712e", 9) + pil(14, 236, 58, 236, "#7a3d10", 3.4) + TX(8, 196, "brun\ngass", { s: 18, a: "start", f: "#7a3d10", halo: "" }) + strek("M104 262V292H470", "#6f93ab", 8) + strek("M222 262V292M340 262V292", "#6f93ab", 8) + pil(420, 292, 484, 292, BLA, 3.4)
   + P("M488 210H626V312H488Z", "#c9c6c2", 2.4) + R(500, 222, 114, 80, "#d6e6ee", 0, 1.8) + P("M502 300Q506 268 530 274T568 262T612 300Z", "#d9cfb8", 2) + seri(16, i => C(516 + (i * 29) % 90, 230 + (i * 17) % 40, 3 + i % 3, "#fff", 1.3)) + TX(557, 196, "kalkstein i syre", { s: 18 }) + TX(222, 18, "vann drypper ned, gassen går motsatt vei", { s: 18 }) + TX(424, 326, "salpetersyre", { s: 18, f: BLA }), "Tre tårn av granitt fylt med kvartsbiter. Brun gass går gjennom dem etter tur og blir lysere, mens vann drypper ned. Syren renner ut nederst til et kar med kalkstein, der det bruser", 640); };
-const prot = () => { const b = (x, sterk, t) => R(x, 30, 290, 170, "#eaf3f8", 8, 2.4) + TX(x + 145, 20, t, { s: 19 }) + seri(12, i => { const X = x + 36 + (i % 4) * 72, Y = 62 + Math.floor(i / 4) * 52; return sterk || i === 6 ? C(X - 17, Y, 13, "#a9cfe0", 2) + TX(X - 17, Y + 6, "A⁻", { s: 15, f: MORK }) + R(X - 1, Y - 13, 41, 27, "#f0a59a", 12, 2) + TX(X + 19.5, Y + 5.5, "H₃O⁺", { s: 14.5, f: MORK }) : C(X - 6, Y, 14, "#a9cfe0", 2) + C(X + 11, Y - 8, 8.5, "#fff", 2) + TX(X - 6, Y + 6, "A", { s: 15, f: MORK }) + TX(X + 11, Y - 3.4, "H", { s: 12, f: MORK }); }); return fig(640, 206, b(4, 1, "sterk syre") + b(342, 0, "svak syre"), "To bokser med tolv syremolekyler. I den sterke syren er alle delt i A minus og oksonium. I den svake er bare ett av tolv delt", 640); };
+const prot = () => { const b = (x, sterk, t) => R(x, 30, 290, 178, "#eaf3f8", 8, 2.4) + TX(x + 145, 20, t, { s: 19 }) + seri(12, i => { const X = x + 46 + (i % 3) * 97, Y = 56 + Math.floor(i / 3) * 42; return sterk || i === 7 ? C(X - 17, Y, 13, "#a9cfe0", 2) + TX(X - 17, Y + 6, "A⁻", { s: 15, f: MORK }) + R(X - 1, Y - 13, 41, 27, "#f0a59a", 12, 2) + TX(X + 19.5, Y + 5.5, "H₃O⁺", { s: 14.5, f: MORK }) : C(X - 6, Y, 14, "#a9cfe0", 2) + C(X + 11, Y - 8, 8.5, "#fff", 2) + TX(X - 6, Y + 6, "A", { s: 15, f: MORK }) + TX(X + 11, Y - 3.4, "H", { s: 12, f: MORK }); }); return fig(640, 214, b(4, 1, "sterk syre") + b(342, 0, "svak syre"), "To bokser med tolv syremolekyler. I den sterke syren er alle delt i A minus og oksonium. I den svake er bare ett av tolv delt", 640); };
 BOKER["kjemi-2"].mer = [...(BOKER["kjemi-2"].mer || []), () => [
 /* ==================== 5 DEN SURE DELEN ==================== */
 { navn: "Den sure delen", f: tarn(),
@@ -44,7 +44,7 @@ En syre er sterk når den har det *godt uten protonet*. Ta etansyre og bytt ett 
 
 ### Den andre halvdelen av paret
 
-Når syren har gitt fra seg protonet, er resten en base. Er syren svak, er basen litt villig til å ta det tilbake. De to konstantene henger sammen gjennom vannets ioneprodukt:
+Når syren har gitt fra seg protonet, er resten en base. De to er et **korresponderende par**, slik du lærte i Kjemi 1. Er syren svak, er basen litt villig til å ta det tilbake. De to konstantene henger sammen gjennom vannets ioneprodukt:
 
 $$K_a \\cdot K_b = K_w = 1{,}0 \\cdot 10^{-14}$$
 
@@ -61,7 +61,7 @@ Det forklarer hvorfor **salter** kan være sure eller basiske. Del saltet i ione
   ] },
   { navn: "Løsninger som ikke lar seg rokke", ferd: ["kj2-buffer"], km: "KM6213", antall: [1, 1, 1, 1, 1], inn: [
     `Drypp en dråpe saltsyre i et glass rent vann, og pH faller med flere enheter. Drypp den i melk, og nesten ingenting skjer. Melk, jord, sjøvann og blod har noe vann ikke har: et lager av både syre og base som venter på arbeid. Slike løsninger heter **buffere**.`,
-    { f: F.bilde("buffer", { navn: true, anim: false }), t: "En buffer inneholder mye av en svak syre og mye av basen dens." },
+    { f: F.bilde("buffer", { navn: true, anim: false }), t: "En buffer inneholder mye av en svak syre og mye av den korresponderende basen." },
     `Kommer det H₃O⁺ utenfra, tar basen imot. Kommer det OH⁻, gir syren fra seg protoner. Begge deler ender med litt mer av den ene og litt mindre av den andre, og ikke med fri H₃O⁺ eller OH⁻.
 
 Er den svake syren og basen *hver for seg* nok? Nei. Bare etansyre tåler OH⁻, men nesten ikke mer syre. Det må være brukbare mengder av begge.
@@ -191,7 +191,7 @@ Femte linje: 63 kg salpetersyre møtte 50 kg kalk. Nitrogenet vårt er nå nitra
     "Svak syre: $[\\text{H}_3\\text{O}^+] = \\sqrt{K_a \\cdot c}$ når svaret er under 5 % av c. Ellers andregradslikning.",
     "Lav pKₐ betyr sterk syre. $K_a \\cdot K_b = 1{,}0 \\cdot 10^{-14}$.",
     "NH₄⁺ gjør løsningen sur, CO₃²⁻ og CH₃COO⁻ gjør den basisk. Na⁺, Ca²⁺, Cl⁻ og NO₃⁻ gjør ingenting.",
-    "**Buffer:** mye av en svak syre og basen dens. $\\text{pH} = \\text{p}K_a + \\lg \\dfrac{[\\text{base}]}{[\\text{syre}]}$, virker i pKₐ ± 1.",
+    "**Buffer:** mye av en svak syre og den korresponderende basen. $\\text{pH} = \\text{p}K_a + \\lg \\dfrac{[\\text{base}]}{[\\text{syre}]}$, virker i pKₐ ± 1.",
     "La alt reagere først. Bruk likningen etterpå.",
     "Titrerkurve: Halvveis er pH = pKₐ. Brattest er ekvivalenspunktet, over 7 for svak syre og under 7 for svak base.",
     "Indikatoren skal skifte farge der kurven er bratt."

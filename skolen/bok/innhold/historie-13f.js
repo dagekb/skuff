@@ -73,7 +73,7 @@ BOKER["historie-13"].mer = [...(BOKER["historie-13"].mer || []), () => [
     { f: ramme(330, bilen(false), ["Sverdtyven i Léopoldville", "Robert Lebeck, 29. juni 1960", "Archiv Robert Lebeck, Berlin"], "Skisse: En åpen, svart bil. I den står kong Baudouin i hvit uniform og hilser. Foran bilen løper en mann i dress med et sverd hevet i hånden. Til høyre står soldater med hjelm."), t: "Skisse. Fotografen hadde ett sekund." },
     `Dagen før Kongo skulle bli fritt, kjørte Belgias unge konge gjennom Léopoldville, byen som i dag heter Kinshasa. Bilen var åpen. Kong Baudouin sto oppreist i hvit uniform og hilste på en æresvakt. Da løp en mann fram, grep sverdet som lå i bilen, og svingte det over hodet.
 
-    De to mennene i bilen snur ryggen til. Kongen har ikke merket det ennå. Fotografen **Robert Lebeck** sto på riktig sted, og bildet hans ble trykt over hele verden. En europeisk konge i hvitt. En afrikaner med makten i hånden. Bedre kunne ikke avkoloniseringen vært tegnet.
+    De to som står i bilen, snur ryggen til. Kongen har ikke merket det ennå. Fotografen **Robert Lebeck** sto på riktig sted, og bildet hans ble trykt over hele verden. En europeisk konge i hvitt. En afrikaner med makten i hånden. Bedre kunne ikke avkoloniseringen vært tegnet.
 
     Mannen het **Ambroise Boimbo**. Han hadde vært soldat. Politiet tok ham etter noen meter, og sverdet kom tilbake til kongen. Senere arbeidet han som elektriker. Få avisene som trykte bildet, spurte hva han hadde ment.
 

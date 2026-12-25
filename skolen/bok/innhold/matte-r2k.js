@@ -363,8 +363,8 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
 
       En annen måte å øve på er å lage oppgaver selv. Ta en av oppgavene over, bytt tallene, og løs den. Da oppdager du fort hvilke tall som gjør oppgaven pen, og hvilke som gjør den umulig, og det gir en forståelse av oppgaven som du ikke får av å løse den.`
     ], oppg: [
-      { grad: 3, sp: MED + D`I oppgave 1 betaler Hedda 6000 i måneden. Omtrent hvor mye mindre betaler hun i renter enn med 120 beløp?`, svar: D`Hun betaler omtrent $6000\cdot 79,4\approx 476\,600$ til sammen, altså renter for omtrent 76 600 kroner. Det er omtrent 42 000 kroner mindre.` },
-      { grad: 5, sp: UTEN + D`I oppgave 4: Vis at hvis det fiskes $h$ ørret i året, finnes det en likevekt bare når $h\leq 80$. Finn likevektene uttrykt ved $h$, og forklar hvilken av dem som er stabil.`, svar: D`$0,0005N(800-N)=h$ gir $N^2-800N+2000h=0$ og $N=400\pm\sqrt{160\,000-2000h}$. Roten finnes når $h\leq 80$. Den største er stabil: Litt over den er $N'<0$, litt under er $N'>0$, så bestanden trekkes tilbake. Ved den minste er det omvendt.` }
+      { grad: 3, sp: MED + D`I oppgave 1 betaler Hedda 6000 i måneden. Omtrent hvor mye mindre betaler hun i renter enn med 120 beløp?`, svar: D`Hun betaler omtrent $6000\cdot 79,44\approx 476\,600$ til sammen, altså renter for omtrent 76 600 kroner. Det er omtrent 42 000 kroner mindre.` },
+      { grad: 5, sp: UTEN + D`I oppgave 4: Vis at hvis det fiskes $h$ ørret i året, finnes det en likevekt bare når $h\leq 80$. Finn likevektene uttrykt ved $h$, og forklar hvilken av dem som er stabil.`, svar: D`$0,0005N(800-N)=h$ gir $N^2-800N+2000h=0$ og $N=400\pm 20\sqrt{400-5h}$. Roten finnes når $h\leq 80$. Den største er stabil: Litt over den er $N'<0$, litt under er $N'>0$, så bestanden trekkes tilbake. Ved den minste er det omvendt.` }
     ] },
 /* ---------------------------------------------------------------- 11G */
   { navn: "Hvordan vet de at de møtes?", ferd: [], km: "KM3106 KM3105 KM3102 KM3103", inn: [

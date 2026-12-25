@@ -1,6 +1,6 @@
 /* Biologi 1, kapittel 8: Sykdom og forsvar.
    Ekte: flokkimmunitetsterskelen 1 - 1/R0 (regnet ut med skript: R0 1,3 -> 23 %, 2 -> 50 %, 5 -> 80 %, 7 -> 86 %, 12 -> 92 %, 18 -> 94 %; sesonginfluensa oppgis oftest med R0 1,3-2),
-   vCJS: 178 tilfeller i Storbritannia 1995-2023, siste i 2016, aldri påvist i Norge; sporadisk CJS 0,5-2 per million per år, 4-11 meldt i Norge årlig (FHI),
+   vCJS: 178 dodsfall i Storbritannia, forste 1995 og siste 2016 (NCJDRSU, feb. 2025), aldri påvist i Norge; sporadisk CJS 0,5-2 per million per år, 4-11 meldt i Norge årlig (FHI),
    skrantesjuke er ikke dokumentert overført til menneske, og VKM har vurdert risikoen som svært lav (2017 og senere),
    barnevaksinasjonsprogrammet verner mot 12 sykdommer (FHI 2026), NORM/NORM-VET 2025 og WHO. */
 {
@@ -386,7 +386,7 @@ Det eneste som står igjen, er å hindre at smitten kommer dit den ikke er. Det 
 
 Dette er spørsmålet alle stiller, og det fortjener et ærlig svar.
 
-Det finnes ett kjent tilfelle av at en prionsykdom har gått fra dyr til menneske. I Storbritannia førte kugalskap (BSE) hos storfe til **variant Creutzfeldt-Jakobs sykdom** hos mennesker, i hovedsak gjennom kjøttprodukter med nervevev i. Fra 1995 til 2023 er 178 tilfeller diagnostisert i Storbritannia, det siste i 2016. Sykdommen er aldri påvist i Norge.
+Det finnes ett kjent tilfelle av at en prionsykdom har gått fra dyr til menneske. I Storbritannia førte kugalskap (BSE) hos storfe til **variant Creutzfeldt-Jakobs sykdom** hos mennesker, i hovedsak gjennom kjøttprodukter med nervevev i. Til sammen har 178 mennesker dødd av sykdommen i Storbritannia, det første i 1995 og det siste i 2016 (tall fra februar 2025). Sykdommen er aldri påvist i Norge.
 
 Det er denne historien som ligger under alt det som har skjedd i Nordfjella. Den viste at en artsgrense kan krysses.
 

@@ -87,9 +87,9 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
 
       **a)** $f(x)=x^4-8x+\frac{3}{x}$
 
-      **b)** $g(x)=x\cdot e^{-2x}$
+      **b)** $g(x)=x^3\cdot e^{2x}$
 
-      **c)** $h(x)=\ln(x^2+1)$
+      **c)** $h(x)=\ln(3x^2+2)$
 
       ### Oppgave 2 (3 poeng)
       Regn ut.
@@ -105,12 +105,12 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
 
       **a)** $5\cdot 3^x=405$
 
-      **b)** $\lg(x)+\lg(x+3)=1$
+      **b)** $\lg(x)+\lg(x-9)=1$
 
-      **c)** $4^x-10\cdot 2^x+16=0$
+      **c)** $9^x-12\cdot 3^x+27=0$
 
       ### Oppgave 4 (3 poeng)
-      **a)** Bestem $\lim_{x\to 3}\,\frac{x^2-4x+3}{x^2-9}$.
+      **a)** Bestem $\lim_{x\to 3}\,\frac{x^2-x-6}{x^2-9}$.
 
       **b)** Kostnaden ved å lage $x$ enheter er $K(x)=80x+20\,000$ kr. Bestem $\lim_{x\to\infty}\,\frac{K(x)}{x}$, og tolk svaret.
 
@@ -124,23 +124,23 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
       **b)** Avgjør om $f$ er deriverbar i $x=2$ for denne verdien av $a$.
 
       ### Oppgave 6 (6 poeng)
-      Funksjonen $f$ er gitt ved $f(x)=x^3-6x^2+9x$.
+      Funksjonen $f$ er gitt ved $f(x)=x^3-9x^2+15x+25$.
 
-      **a)** Bestem nullpunktene.
+      **a)** Vis at $f(x)=(x+1)(x-5)^2$, og bestem nullpunktene.
 
       **b)** Bestem topp- og bunnpunktet.
 
       **c)** Bestem vendepunktet og likningen for tangenten der.
 
-      **d)** Skisser grafen, og bestem den største verdien $f$ har når $x\in[0, 5]$.
+      **d)** Skisser grafen, og bestem den største verdien $f$ har når $x\in[-1, 8]$.
 
       ### Oppgave 7 (2 poeng)
-      Bruk definisjonen av den deriverte til å vise at $f(x)=x^2-3x$ har $f'(x)=2x-3$.
+      Bruk definisjonen av den deriverte til å vise at $f(x)=2x^2+x$ har $f'(x)=4x+1$.
 
       ### Oppgave 8 (4 poeng)
-      En vare selges til prisen $p$ kr. Da selges det $x=120-2p$ enheter. Kostnaden er $K(x)=20x+400$ kr.
+      En vare selges til prisen $p$ kr. Da selges det $x=90-p$ enheter. Kostnaden er $K(x)=30x+500$ kr.
 
-      **a)** Vis at overskuddet er $O(p)=-2p^2+160p-2800$.
+      **a)** Vis at overskuddet er $O(p)=-p^2+120p-3200$.
 
       **b)** Bestem prisen som gir størst overskudd, og hvor stort det er.
 
@@ -251,7 +251,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
       ### Etterpå
       Skriv ned hvor sikker du er på hver oppgave, fra 1 til 5, *før* du ser på løsningene. Var du sikker på noe som var galt, er det den feilen du lærer mest av. Var du usikker på noe som var riktig, vet du nå mer enn du trodde.`
     ], oppg: [
-      { grad: 3, sp: MED + D`Ekstra: En vare selges i $x(p)=5000\cdot e^{-0,02p}$ eksemplarer når prisen er $p$ kr. Hvilken pris gir størst inntekt?`, svar: D`$I'(p)=5000e^{-0,02p}(1-0,02p)=0$ gir $p=50$. $I'$ går fra pluss til minus, så det er et toppunkt.` },
+      { grad: 3, sp: MED + D`Ekstra: En vare selges i $x(p)=4000\cdot e^{-0,04p}$ eksemplarer når prisen er $p$ kr. Hvert eksemplar koster 10 kr å lage. Hvilken pris gir størst overskudd?`, svar: D`$O(p)=4000(p-10)e^{-0,04p}$ gir $O'(p)$ $=4000e^{-0,04p}$ $\cdot\left(1-0,04(p-10)\right)$. $O'(p)=0$ gir $p=35$ kr. $O'$ går fra pluss til minus, så det er et toppunkt.` },
       { grad: 4, sp: MED + "Ekstra: En quiz har 8 spørsmål med tre alternativer. Hva er sannsynligheten for minst seks riktige ved gjetting?", svar: D`$\binom{8}{6}\frac{2^2}{3^8}+\binom{8}{7}\frac{2}{3^8}+\frac{1}{3^8}=\frac{112+16+1}{6561}\approx 0,020$` }
     ] },
 /* ---------------------------------------------------------------- 14E */
@@ -259,33 +259,33 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
       D`Rett ditt eget svar før du leser løsningen. Gi poeng for det som *står* på arket, ikke for det du tenkte. En annen vei til målet er like god når hvert steg holder.
 
       Har du riktig svar, men mangler begrunnelsen, bør du trekke litt. Har du feil svar på grunn av en regnefeil tidlig, men riktig metode hele veien, bør du gi mesteparten. Slik tenker de fleste som retter. Bruk en annen farge når du retter, og skriv ned *hva slags* feil det var: slurv, glemt regel eller misforstått oppgave. De tre krever ulik medisin.`,
-      { tab: [["Oppgave", "Svar"], ["1", D`$4x^3-8-\frac{3}{x^2}$; $\,(1-2x)e^{-2x}$; $\,\frac{2x}{x^2+1}$`], ["2", "3; 1; 2"], ["3", D`$x=4$; $\,x=2$; $\,x=1$ eller $x=3$`], ["4", D`$\frac{1}{3}$; 80 kr`], ["5", D`$a=3$; nei`], ["6", D`0 og 3; topp $(1, 4)$, bunn $(3, 0)$; $(2, 2)$ og $y=-3x+8$; 20`], ["8", "40 kr, 400 kr"], ["9", D`84; $\frac{10}{21}$; 504`], ["10", D`0,35; $\frac{4}{7}$; ikke uavhengige`], ["11", D`$-2$ kr; 70 kr`], ["12", D`$10\cdot\left(\frac{1}{6}\right)^2\left(\frac{5}{6}\right)^3$`], ["13", "galt; galt; riktig"]], t: "Fasit til del 1" },
+      { tab: [["Oppgave", "Svar"], ["1", D`$4x^3-8-\frac{3}{x^2}$; $\,(2x^3+3x^2)e^{2x}$; $\,\frac{6x}{3x^2+2}$`], ["2", "3; 1; 2"], ["3", D`$x=4$; $\,x=10$; $\,x=1$ eller $x=2$`], ["4", D`$\frac{5}{6}$; 80 kr`], ["5", D`$a=3$; nei`], ["6", D`$-1$ og 5; topp $(1, 32)$, bunn $(5, 0)$; $(3, 16)$ og $y=-12x+52$; 81`], ["8", "60 kr, 400 kr"], ["9", D`84; $\frac{10}{21}$; 504`], ["10", D`0,35; $\frac{4}{7}$; ikke uavhengige`], ["11", D`$-2$ kr; 70 kr`], ["12", D`$10\cdot\left(\frac{1}{6}\right)^2\left(\frac{5}{6}\right)^3$`], ["13", "galt; galt; riktig"]], t: "Fasit til del 1" },
       { eks: "Derivasjon og regning", navn: "Oppgave 1 og 2", los: [
         D`**1a** $\frac{3}{x}=3x^{-1}$, så $f'(x)=4x^3-8-3x^{-2}=4x^3-8-\frac{3}{x^2}$.`,
-        D`**1b** Produktregelen, med kjerneregelen på $e^{-2x}$: $g'(x)=1\cdot e^{-2x}+x\cdot(-2)e^{-2x}=(1-2x)e^{-2x}$.`,
-        D`**1c** Kjerneregelen med $u=x^2+1$: $h'(x)=\frac{1}{u}\cdot 2x=\frac{2x}{x^2+1}$.`,
+        D`**1b** Produktregelen, med kjerneregelen på $e^{2x}$: $g'(x)=3x^2\cdot e^{2x}+x^3\cdot 2e^{2x}=(2x^3+3x^2)e^{2x}$.`,
+        D`**1c** Kjerneregelen med $u=3x^2+2$: $h'(x)=\frac{1}{u}\cdot 6x=\frac{6x}{3x^2+2}$.`,
         D`**2a** $\lg(50\cdot 20)=\lg(1000)=3$. **2b** $8^{\frac{2}{3}}=2^2=4$, så $\frac{4\cdot\frac{1}{2}}{2}=1$. **2c** $3-2\cdot\frac{1}{2}=2$.`] },
       { eks: "Likninger", navn: "Oppgave 3", los: [
         D`**a** $3^x=81=3^4$, så $x=4$.`,
-        D`**b** $\lg(x(x+3))=1$ gir $x^2+3x=10$, og $x=2$ eller $x=-5$. Logaritmene krever $x>0$, så $x=2$. Kontroll: $\lg(2)+\lg(5)=\lg(10)=1$.`,
-        D`**c** Sett $u=2^x$. Da er $4^x=u^2$: $u^2-10u+16=0$ gir $u=2$ eller $u=8$. $2^x=2$ gir $x=1$, og $2^x=8$ gir $x=3$.`] },
+        D`**b** $\lg(x(x-9))=1$ gir $x^2-9x-10=0$, og $x=10$ eller $x=-1$. Logaritmene krever $x>9$, så $x=10$. Kontroll: $\lg(10)+\lg(1)=1+0=1$.`,
+        D`**c** Sett $u=3^x$. Da er $9^x=u^2$: $u^2-12u+27=0$ gir $u=3$ eller $u=9$. $3^x=3$ gir $x=1$, og $3^x=9$ gir $x=2$.`] },
       { eks: "Grenser og kontinuitet", navn: "Oppgave 4 og 5", los: [
-        D`**4a** Innsetting gir $\frac{0}{0}$. $\frac{(x-1)(x-3)}{(x+3)(x-3)}=\frac{x-1}{x+3}\to\frac{2}{6}=\frac{1}{3}$ når $x\to 3$.`,
+        D`**4a** Innsetting gir $\frac{0}{0}$. $\frac{(x+2)(x-3)}{(x+3)(x-3)}=\frac{x+2}{x+3}\to\frac{5}{6}$ når $x\to 3$.`,
         D`**4b** $\frac{80x+20\,000}{x}=80+\frac{20\,000}{x}\to 80$. Når produksjonen blir svært stor, er kostnaden per enhet nesten bare de variable 80 kr. De faste kostnadene er fordelt på så mange at de knapt merkes.`,
         D`**5a** Fra venstre: $2^2+1=5$. Fra høyre, og i punktet: $2a-1$. Likhet gir $a=3$.`,
         D`**5b** For $x<2$ er $f'(x)=2x$, som går mot 4. For $x>2$ er $f'(x)=3$. Stigningene er ulike, så grafen har en knekk, og $f$ er ikke deriverbar i 2.`] },
-      { eks: D`$f(x)=x^3-6x^2+9x$`, navn: "Oppgave 6", los: [
-        D`**a** $f(x)=x(x^2-6x+9)=x(x-3)^2$. Nullpunktene er 0 og 3.`,
-        { t: D`**b** $f'(x)=3x^2-12x+9=3(x-1)(x-3)$.`, f: fortegn([1, 3], [["3", [1, 1, 1], ["", ""]], ["x − 1", [-1, 1, 1], ["0", ""]], ["x − 3", [-1, -1, 1], ["", "0"]], ["f'(x)", [1, -1, 1], ["0", "0"]]], { b: 420 }) },
-        D`Toppunkt $(1, f(1))=(1, 4)$ og bunnpunkt $(3, f(3))=(3, 0)$.`,
-        D`**c** $f''(x)=6x-12$ skifter fortegn i $x=2$, så vendepunktet er $(2, 2)$. $f'(2)=12-24+9=-3$. Tangenten: $y=2-3(x-2)=-3x+8$.`,
-        D`**d** Største verdi kan ligge i et toppunkt eller i et endepunkt. $f(0)=0$, $f(1)=4$ og $f(5)=5\cdot 4=20$. Den største verdien er 20.`] },
-      { f: graf({ x: [-1, 6], y: [-6, 23], steg: 1, stegY: 5, b: 420, h: 280, f: [{ f: x => x ** 3 - 6 * x * x + 9 * x, fra: 0, til: 5, farge: "bla", navn: "f", navnX: 4.6, ved: 1, dx: -14 }, { f: x => -3 * x + 8, fra: .2, til: 4.2, farge: "rod", stiplet: true }], punkt: [{ x: 1, y: 4, farge: "gronn" }, { x: 3, y: 0, farge: "gronn" }, { x: 2, y: 2, farge: "rod" }, { x: 5, y: 20, farge: "oransje" }] }), t: "Skissen i oppgave 6: topp, bunn (grønne), vendepunkt med tangent (rød) og høyeste verdi i endepunktet (oransje)" },
+      { eks: D`$f(x)=x^3-9x^2+15x+25$`, navn: "Oppgave 6", los: [
+        D`**a** $(x+1)(x-5)^2=(x+1)(x^2-10x+25)$ $=x^3-10x^2+25x+x^2-10x+25$ $=x^3-9x^2+15x+25$. Nullpunktene er $-1$ og 5.`,
+        { t: D`**b** $f'(x)=3x^2-18x+15=3(x-1)(x-5)$.`, f: fortegn([1, 5], [["3", [1, 1, 1], ["", ""]], ["x − 1", [-1, 1, 1], ["0", ""]], ["x − 5", [-1, -1, 1], ["", "0"]], ["f'(x)", [1, -1, 1], ["0", "0"]]], { b: 420 }) },
+        D`Toppunkt $(1, f(1))=(1, 32)$ og bunnpunkt $(5, f(5))=(5, 0)$.`,
+        D`**c** $f''(x)=6x-18$ skifter fortegn i $x=3$, og $f(3)=4\cdot 4=16$. Vendepunktet er $(3, 16)$. $f'(3)=27-54+15=-12$. Tangenten: $y=16-12(x-3)=-12x+52$.`,
+        D`**d** Største verdi kan ligge i et toppunkt eller i et endepunkt. $f(-1)=0$, $f(1)=32$ og $f(8)=9\cdot 9=81$. Den største verdien er 81.`] },
+      { f: graf({ x: [-2, 9.4], y: [-16, 92], steg: 1, stegY: 40, b: 420, h: 280, f: [{ f: x => (x + 1) * (x - 5) ** 2, fra: -1, til: 8, farge: "bla", navn: "f", navnX: 7.4, ved: 1, dx: -14 }, { f: x => -12 * x + 52, fra: .6, til: 5.2, farge: "rod", stiplet: true }], punkt: [{ x: 1, y: 32, farge: "gronn" }, { x: 5, y: 0, farge: "gronn" }, { x: 3, y: 16, farge: "rod" }, { x: 8, y: 81, farge: "oransje" }] }), t: "Skissen i oppgave 6: topp, bunn (grønne), vendepunkt med tangent (rød) og høyeste verdi i endepunktet (oransje)" },
       { eks: "Definisjonen og økonomien", navn: "Oppgave 7 og 8", los: [
-        D`**7** $f(x+h)-f(x)=(x+h)^2-3(x+h)-x^2+3x=2xh+h^2-3h$. Delt på $h$ blir det $2x+h-3$, som går mot $2x-3$ når $h\to 0$.`,
-        D`**8a** $O=p\cdot x-K=p(120-2p)-20(120-2p)-400=120p-2p^2-2400+40p-400=-2p^2+160p-2800$.`,
-        D`**8b** $O'(p)=-4p+160=0$ gir $p=40$, og $O''(p)=-4<0$, så det er et toppunkt. $O(40)=-3200+6400-2800=400$ kr.`,
-        D`**8c** $x=120-2p$ gir $p=60-\frac{x}{2}$. Da er $I(x)=60x-\frac{x^2}{2}$ og $I'(x)=60-x$. Med $p=40$ er $x=40$ og $I'(40)=20$. Grensekostnaden er $K'(x)=20$ for alle $x$. De er like.`] },
+        D`**7** $f(x+h)-f(x)=2(x+h)^2+(x+h)-2x^2-x$ $=4xh+2h^2+h$. Delt på $h$ blir det $4x+2h+1$, som går mot $4x+1$ når $h\to 0$.`,
+        D`**8a** $O=p\cdot x-K=p(90-p)-30(90-p)-500$ $=90p-p^2-2700+30p-500=-p^2+120p-3200$.`,
+        D`**8b** $O'(p)=-2p+120=0$ gir $p=60$, og $O''(p)=-2<0$, så det er et toppunkt. $O(60)=-3600+7200-3200=400$ kr.`,
+        D`**8c** $x=90-p$ gir $p=90-x$. Da er $I(x)=90x-x^2$ og $I'(x)=90-2x$. Med $p=60$ er $x=30$ og $I'(30)=30$. Grensekostnaden er $K'(x)=30$ for alle $x$. De er like.`] },
       { eks: "Telling og sannsynlighet", navn: "Oppgave 9 til 12", los: [
         D`**9a** $\binom{9}{3}=\frac{9\cdot 8\cdot 7}{6}=84$. **9b** $\frac{\binom{5}{2}\binom{4}{1}}{84}=\frac{40}{84}=\frac{10}{21}$. **9c** $9\cdot 8\cdot 7=504$.`,
         D`**10a** $0,4\cdot 0,5+0,6\cdot 0,25=0,20+0,15=0,35$.`,
@@ -299,8 +299,8 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
       D`### Hva betyr poengene?
       Settet er ikke prøvd ut på mange elever, så ingen kan si hvilken karakter en poengsum svarer til. Bruk det heller slik: Lag tre bunker av oppgavene. Den første er de du fikk til uten å nøle. Den andre er de du nesten fikk til. Den tredje er de du ikke forsto. Den *midterste* er den du bør bruke tid på, for der er det kortest vei til noe nytt. Finn delkapitlet i boka, gjør de røde boksene med vanlige feil en gang til, og løs to oppgaver av samme type før du går videre.`
     ], oppg: [
-      { grad: 2, sp: UTEN + D`En elev løste oppgaven «Løs $\lg(x)+\lg(x+3)=1$» slik: «$x+x+3=10$, $x=3,5$». Hvilken regel er brukt feil?`, svar: D`Summen av logaritmer er logaritmen til *produktet*: $\lg(x(x+3))$, ikke $\lg(x+x+3)$. Prøven avslører feilen: $\lg(3,5)+\lg(6,5)=\lg(22,75)\neq 1$.` },
-      { grad: 3, sp: UTEN + D`En elev fant at $f(x)=x^3-6x^2+9x$ har størst verdi 4 på $[0, 5]$. Hva ble glemt? For hvilke $b>0$ er 4 den største verdien på $[0, b]$?`, svar: D`Endepunktet: $f(5)=20$. $f(x)=4$ gir $(x-1)^2(x-4)=0$, så $f(4)=4$. Den største verdien er 4 når $1\leq b\leq 4$.` }
+      { grad: 2, sp: UTEN + D`En elev løste oppgaven «Løs $\lg(x)+\lg(x-9)=1$» slik: «$x+x-9=10$, $x=9,5$». Hvilken regel er brukt feil?`, svar: D`Summen av logaritmer er logaritmen til *produktet*: $\lg(x(x-9))$, ikke $\lg(x+x-9)$. Prøven avslører feilen: $\lg(9,5)+\lg(0,5)=\lg(4,75)\neq 1$.` },
+      { grad: 3, sp: UTEN + D`En elev fant at $f(x)=x^3-9x^2+15x+25$ har størst verdi 32 når $0\leq x\leq 8$. Hva ble glemt? For hvilke $b>0$ er 32 den største verdien når $0\leq x\leq b$?`, svar: D`Endepunktet: $f(8)=81$. $f(x)=32$ gir $x^3-9x^2+15x-7=(x-1)^2(x-7)=0$, så $f(7)=32$. Den største verdien er 32 når $1\leq b\leq 7$.` }
     ] },
 /* ---------------------------------------------------------------- 14F */
   { navn: "Løsninger til del 2", km: "KM3122 KM3133 KM3136 KM3139 KM3140", inn: [
@@ -319,10 +319,11 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
         D`**a** La $X$ være antall som møter. $X$ er omtrent binomisk med $n=32$ og $p=0,92$. $P(X>30)=P(X=31)+P(X=32)=32\cdot 0,92^{31}\cdot 0,08+0,92^{32}\approx 0,193+0,069=0,262$.`,
         D`**b** Gjestene er neppe uavhengige. De kommer i følge, og blir én syk, avlyser gjerne hele bordet. Da blir det oftere enten fullt eller mange tomme. Et følge på fire som alle møter, trekker i samme retning. Sannsynligheten for at *alle* 32 møter, er trolig større enn 0,069.`,
         D`**c** Uten tilbakelegging, så antallet er hypergeometrisk. $P(\text{ingen})=\frac{\binom{27}{6}}{\binom{32}{6}}=\frac{27\cdot 26\cdot 25\cdot 24\cdot 23\cdot 22}{32\cdot 31\cdot 30\cdot 29\cdot 28\cdot 27}\approx 0,327$. Minst én: $1-0,327=0,673$.`] },
-      { eks: "Bussturen", navn: "Oppgave 4", f: graf({ x: [0, 34], y: [0, 9500], steg: 5, stegY: 2000, b: 420, h: 250, xnavn: "x", ynavn: "kr", f: [{ f: x => -5 * x * x + 190 * x + 6200, fra: 0, til: 32, farge: "bla", navn: "O", navnX: 30, ved: 1 }], punkt: [{ x: 19, y: 8005, farge: "gronn", navn: "19", dy: -10 }, { x: 14, y: 7880, farge: "oransje", navn: "14", dx: -8, dy: -10 }], linje: [{ x1: 20, y1: 0, x2: 20, y2: 9000, farge: "graa", stiplet: true }] }), los: [
+      { eks: "Bussturen", navn: "Oppgave 4", los: [
         D`**a** Det er $30+x$ deltakere, og hver betaler $400-5x$ kr. $O(x)=(30+x)(400-5x)-60(30+x)-4000=(30+x)(340-5x)-4000$. Ganget ut: $10\,200-150x+340x-5x^2-4000=-5x^2+190x+6200$.`,
         D`**b** $O'(x)=-10x+190=0$ gir $x=19$, og $O''(x)=-10<0$. 49 deltakere er innenfor bussens 50 plasser. Prisen blir $400-95=305$ kr og overskuddet $O(19)=8\,005$ kr.`,
         D`**c** Nå er $0\leq x\leq 14$. Der er $O'(x)=190-10x\geq 50>0$, så $O$ vokser hele veien. Da er endepunktet best: 44 deltakere. Overskuddet blir $O(14)=7\,880$ kr, bare 125 kr mindre.`] },
+      { f: graf({ x: [0, 34], y: [0, 9500], steg: 5, stegY: 2000, b: 420, h: 250, xnavn: "x", ynavn: "kr", f: [{ f: x => -5 * x * x + 190 * x + 6200, fra: 0, til: 32, farge: "bla", navn: "O", navnX: 30, ved: 1 }], punkt: [{ x: 19, y: 8005, farge: "gronn", navn: "19", dy: -10 }, { x: 14, y: 7880, farge: "oransje", navn: "14", dx: -8, dy: -10 }], linje: [{ x1: 20, y1: 0, x2: 20, y2: 8000, farge: "graa", stiplet: true }] }), t: "Overskuddet når $x$ er antall deltakere ut over 30. Den stiplede linja er der den første bussen er full. Med den minste må de stoppe ved den oransje prikken." },
       { eks: "Rektorens påstand", navn: "Oppgave 5", los: [
         D`**a** Tenk på 1000 oppgaver. 20 inneholder fusk, og 19 av dem blir funnet. 980 er ærlige, og $0,04\cdot 980\approx 39$ av dem gir utslag. Av 58 utslag er bare 19 riktige: $\frac{19}{19+39,2}\approx 0,33$.`,
         D`Rektoren har byttet om $P(\text{utslag}\mid\text{fusk})=0,95$ og $P(\text{fusk}\mid\text{utslag})=0,33$. To av tre som blir mistenkt, er uskyldige. Et utslag kan være en grunn til å se nærmere på en oppgave, men ikke til å konkludere.`,
@@ -354,7 +355,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
       { eks: "Hva sitter de igjen med hvis de legger ned?", navn: "Det første arket", los: [
         D`Gjelda: $200\,000\cdot 1,005^{15}\approx 215\,537$ kr.`,
         D`$96\,550+120\,000-215\,537=1\,013$ kr.`,
-        D`Ingen gjeld og et tusen kroner, 506,50 til hver. Men de 300 000 kr de la inn selv, er borte.`] },
+        D`Ingen gjeld og omtrent tusen kroner, 506,50 til hver. Men de 300 000 kr de la inn selv, er borte.`] },
       D`På det andre arket står det hva som kan skje hvis de fortsetter i ett år til: gode, vanlige og dårlige kvartaler, som i kapittel 13. I juli brukte han 100 000 kr som startbeløp. Nå må han regne om.`,
       { eks: "Hvert kvartal endrer kontoen seg med +43 000 kr (0,4), +8 000 kr (0,3) eller −57 000 kr (0,3). De starter med 96 550 kr. Finn den eksakte sannsynligheten for at kontoen går tom innen fire kvartaler.", navn: "Det andre arket", los: [
         D`Vi skriver $g$, $v$ og $d$ for gode, vanlige og dårlige kvartaler, og leter etter alle rekkefølgene som ender under null. To dårlige på rad i starten er nok: $96\,550-114\,000<0$. Sannsynlighet $0,3^2=0,09$.`,

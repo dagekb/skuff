@@ -86,7 +86,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
       { eks: D`Finn løsningen av $S(t)=60$ mellom 4 og 5 ved å halvere intervallet gang på gang.`, navn: "Halveringsmetoden", los: [
         D`Midten er 4,5, og $S(4,5)\approx 61,1$. Det er over 60, så kurven krysser senere. Nytt intervall: 4,5 til 5.`,
         D`Midten er 4,75, og $S(4,75)\approx 60,2$. Fortsatt over. Nytt intervall: 4,75 til 5.`,
-        D`Midten er 4,875, og $S(4,875)\approx 59,7$. Under! Nytt intervall: 4,75 til 4,875.`,
+        D`Midten er 4,875, og $S(4,875)\approx 59,7$. Det er under 60. Nytt intervall: 4,75 til 4,875.`,
         D`Hver runde halverer usikkerheten. Etter ti runder er intervallet kortere enn 0,001. Svaret er $t\approx 4,80$, altså mot slutten av den femte uka.`] },
       { f: kode(["def S(t):", "    return 21.6 + 2.4*t + 78.4*0.8**t", "", "a = 4", "b = 5", "while b - a > 0.001:", "    m = (a + b)/2", "    if S(m) > 60:   # senere", "        a = m", "    else:           # tidligere", "        b = m", "print(round(a, 3), round(b, 3))"], { ut: ["4.795 4.796"] }), t: "Halveringsmetoden som program. Løkka går til intervallet er kortere enn 0,001." },
       { tenk: "Den ekte kontoen gikk fra 63 400 kr etter uke 4 til 59 220 kr etter uke 5. Kan vi bruke skjæringssetningen og si at det på et tidspunkt sto nøyaktig 60 000 kr der?", svar: "Nei. Den ekte kontoen er ikke kontinuerlig. Den hopper hver gang noen betaler, og når husleia trekkes. Den kan ha gått rett fra 61 200 til 56 200. Setningen gjelder modellen, ikke kontoen." }

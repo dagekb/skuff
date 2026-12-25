@@ -11,7 +11,7 @@ BOKER["kjemi-2"].mer = [...(BOKER["kjemi-2"].mer || []), () => [
 { navn: "Hjelpere", f: hylle(),
   laer: ["forklare hvordan en katalysator gir en ny vei med lavere aktiveringsenergi", "skille homogen og heterogen katalyse, og følge en reaksjon på en overflate", "gjøre rede for hva katalysatorer betyr i industrien, i bilen og i lufta", "forklare hvordan enzymer virker, og hvorfor de tåler så lite", "undersøke et enzym og vurdere målingene"],
   inn: [
-    `Kjemikeren Alwin Mittasch fikk en enkel og uoverkommelig oppgave: Finn et stoff som får nitrogen og hydrogen til å reagere fort nok til at det lønner seg. Ingen teori kunne si hvilket. Gruppen hans hos BASF bygde små ovner og prøvde alt de hadde. Fram til 1910 rakk de omtrent 2500 blandinger og 6500 forsøk.
+    `Kjemikeren Alwin Mittasch fikk en enkel og uoverkommelig oppgave: Finn et stoff som får nitrogen og hydrogen til å reagere fort nok til at det lønner seg. Ingen teori kunne si hvilket. Gruppen hans hos BASF bygde små ovner og prøvde alt de hadde. På få år rakk de omtrent 2500 blandinger og 6500 forsøk.
 
 I november 1909 ga et stykke magnetitt, jernmalm fra Sverige, uventet mye ammoniakk. Rent jern var dårlig. Malmen inneholdt små mengder av noe annet, og jakten gikk videre på *hva*. Svaret ble jern med litt aluminiumoksid, kalium og kalsium. I hovedsak brukes den samme blandingen ennå.
 
