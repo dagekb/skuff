@@ -83,7 +83,7 @@ I den andre står subjektet og verbalet ved siden av hverandre, og verbalet er b
 
     { navn: "Banke eller slynge", ferd: ["s11-leddsetninger", "l11-stil"], km: "KM14232 KM14233", inn: [
       `Det samme øyeblikket på Coop, fortalt tre ganger:`,
-      { rad: [{ f: boks11(avsn11(V1), { b: 260 }), t: "1" }, { f: boks11(avsn11(V2), { b: 260 }), t: "2" }, { f: boks11(avsn11(V3), { b: 260 }), t: "3" }] },
+      { rad: [{ f: boks11(avsn11(V1), { b: 260 }), t: "1" }, { f: boks11(avsn11(V2.replace("melkekartongene", "melke\u00adkartongene")), { b: 260 }), t: "2" }, { f: boks11(avsn11(V3), { b: 260 }), t: "3" }] },
       `I den første banker setningene som støvler i en trapp. I den andre må du holde pusten til det siste ordet, akkurat som køen. I den tredje er det nesten ikke setninger igjen, bare ting. Hendelsen er den samme. Det er **setningsbygningen** som gjør jobben.
 
 ### Helsetning og leddsetning
@@ -134,7 +134,7 @@ Det samme gjelder leddsetninger inni leddsetninger. Én er greit. To går an. Ve
 
 Passiv er ikke feil. *Naboen ble operert i går* er helt naturlig, for det er naboen vi er opptatt av. Men i tekster der noen har ansvar, bør du alltid prøve å sette inn den som mangler:`,
       { tab: [["Passiv", "Hvem?", "Aktiv"], ["Det er besluttet å utsette saken.", "?", "Formannskapet utsatte saken."], ["Det ble ytret bekymring.", "?", "Tre foreldre var bekymret."], ["Taket vil bli utbedret.", "Og når?", "Kommunen skifter taket før jul."]], t: "Når du setter inn hvem, merker du ofte at noe annet mangler også." },
-      { eks: "Beskriv setningsbygningen i dette utdraget og hva den gjør: «Vi hadde bodd der i ni år. Vi hadde malt kjøkkenet to ganger. Vi hadde krittstreker på dørkarmen, og så kom det et brev der det sto at tilbudet ble avviklet.»", los: ["*Se på mønsteret:* tre helsetninger som begynner likt (paratakse og anafor), og så en lengre.", "*Finn skiftet:* Det kommer midt i den siste setningen, ved «og så».", "*Se på formen etter skiftet:* «tilbudet ble avviklet» er passiv, og ordene er tørre.", "*Si hva det gjør:* «Gjentakelsen av ‘Vi hadde’ bygger opp et hjem, bit for bit. Så rives det i en bisetning uten avsender. Kontrasten mellom ‘krittstreker’ og ‘avviklet’ gjør at vi merker hvor lite brevet vet om dem det gjelder.»"] },
+      { eks: "Beskriv setningsbygningen i dette utdraget og hva den gjør: «Vi hadde bodd der i ni år. Vi hadde malt kjøkkenet to ganger. Vi hadde krittstreker på dørkarmen, og så kom det et brev der det sto at tilbudet ble avviklet.»", los: ["*Se på mønsteret:* tre helsetninger som begynner likt (paratakse og anafor), og så en lengre.", "*Finn skiftet:* Det kommer midt i den siste setningen, ved «og så».", "*Se på formen etter skiftet:* «tilbudet ble avviklet» er passiv, og ordene er tørre.", "*Si hva det gjør:* «Gjentakelsen av ‘Vi hadde’ bygger opp et hjem, bit for bit. Så rives det i en leddsetning uten avsender. Kontrasten mellom ‘krittstreker’ og ‘avviklet’ gjør at vi merker hvor lite brevet vet om dem det gjelder.»"] },
       { regel: "Paratakse banker, hypotakse binder, fragmenter glimter, og passiv skjuler. Si alltid hvor skiftet kommer, og hva som skjer i teksten akkurat der.", navn: "Setningsbygning i en analyse" },
       { gjor: "Skriv om en liten hendelse på 60–80 ord, for eksempel at noen glemmer noe på en buss. Skriv den tre ganger: bare med paratakse, som én eneste setning, og bare med fragmenter. Velg den som passer best, og skriv én setning om hvorfor.", navn: "Til mappa" }
     ], oppg: [
@@ -159,7 +159,7 @@ Du forstår den, for du gjetter på sammenhengene. Men du kan ikke være sikker.
 **Referanser** er ord som viser til noe som alt er nevnt. *Biblioteket – det – bygningen – den* er en kjede på fire ledd om samme hus. Kjeden kan bestå av pronomen (*det, den*), synonymer eller overbegreper (*bygningen*) og bestemt form (*biblioteket* når det først er nevnt).
 
 Kjeden ryker når det er tvil om hva pronomenet viser til:`,
-      { feil: "Henry ringte til Odd fordi han var skuffet.", rett: "Henry var skuffet, og derfor ringte han til Odd.  \n(Eller: Henry ringte til Odd, for Odd var skuffet.)" },
+      { feil: "Henry ringte til Odd fordi han var skuffet.", rett: "Henry var skuffet, og derfor ringte han til Odd.\n\n(Eller: Henry ringte til Odd, for Odd var skuffet.)" },
       `Gå gjennom hver *den*, *det*, *han*, *hun* og *dette* i teksten din og spør: *Kan det bety noe annet?* Kan det det, må du gjenta substantivet. Det er bedre å gjenta et ord enn å la leseren gjette.
 
 Et nyttig unntak: Fra en tekst til den neste kan du *bytte* ord med vilje. En ordfører som i første setning er «ordføreren», i neste «Pettersen» og i tredje «kommunens øverste politiker», blir tre litt forskjellige personer. Pass på når andre gjør det. Synonymene er aldri helt like, og valget kan være et virkemiddel.
@@ -168,7 +168,7 @@ Et nyttig unntak: Fra en tekst til den neste kan du *bytte* ord med vilje. En or
 
 To setninger som står ved siden av hverandre, har alltid et forhold til hverandre i leserens hode. Skriver du ikke hvilket, velger leseren selv.`,
       { tab: [["Forhold", "Bindeord"], ["Tillegg", "dessuten, i tillegg, også, ikke minst"], ["Motsetning", "men, likevel, derimot, på den andre siden"], ["Årsak og følge", "derfor, fordi, for, dermed, følgelig"], ["Innrømmelse", "riktignok, selv om, enda"], ["Tid", "først, deretter, samtidig, senere"], ["Eksempel", "for eksempel, blant annet, som"], ["Presisering", "det vil si, altså, med andre ord"]], t: "Velg etter forholdet, ikke etter hva du har brukt lite." },
-      `*Riktignok* er verdt å bli kjent med. Ordet sier: Nå gir jeg deg rett i noe, men vent. Det må alltid følges av et *men*. «Riktignok er det dyrt, men det er billigere enn å gjøre ingenting.» Bruker du *riktignok … men*, har du drøftet i én setning.
+      `*Riktignok* er verdt å bli kjent med. Ordet sier: Nå gir jeg deg rett i noe, men vent. Leseren venter på et *men*, så det må komme. «Riktignok er det dyrt, men det er billigere enn å gjøre ingenting.» Bruker du *riktignok … men*, har du drøftet i én setning.
 
 Pass også på *derfor* og *dermed*. De påstår at det ene *fører til* det andre. Skriver du «Antall lånere falt. Derfor ble biblioteket flyttet», må det være sant. I kapittel 3 lærte du navnet på feilen: falsk årsak.
 
@@ -219,7 +219,7 @@ Etter en innskutt leddsetning skal det *alltid* være komma. Men skal det også 
 ### Punktum, semikolon og limte setninger
 
 To helsetninger kan ikke limes sammen med bare et komma:`,
-      { feil: "Novellen er kort, den er vanskelig å tolke.", rett: "Novellen er kort, men den er vanskelig å tolke.  \nNovellen er kort. Den er vanskelig å tolke.  \nNovellen er kort; den er vanskelig å tolke." },
+      { feil: "Novellen er kort, den er vanskelig å tolke.", rett: "Novellen er kort, men den er vanskelig å tolke.\n\nNovellen er kort. Den er vanskelig å tolke.\n\nNovellen er kort; den er vanskelig å tolke." },
       `Alle tre rettingene er riktige, men de sier ikke det samme. *Men* gjør det til en motsetning. Punktumet lar deg tenke selv. **Semikolonet** sier at setningene hører tett sammen, uten å si hvordan. Bruk det sjelden, og bare mellom to helsetninger.
 
 Det motsatte problemet er en setning som ikke er ferdig: *Særlig når læreren ikke hører etter.* I en novelle er det et setningsfragment, brukt med vilje. I en fagartikkel er det en leddsetning som har mistet helsetningen sin. Forskjellen er om leseren tror at du gjorde det med vilje.
@@ -259,7 +259,7 @@ I det siste eksempelet kommer utsagnet etter et **kolon**. Da får sitatet stor 
 
 ### Når du er i tvil
 
-Noen ganger finnes det to riktige former: *jenta* og *jenten*, *fram* og *frem*, *kastet* og *kasta*. Da er det ingen feil å velge den ene, men det er en feil å blande dem i samme tekst. Bestem deg tidlig, og hold deg til det. På ordbøkene.no ser du alle formene som er tillatt på bokmål og nynorsk.
+Noen ganger finnes det to riktige former: *jenta* og *jenten*, *fram* og *frem*, *kastet* og *kasta*. Da kan du fritt velge den ene, men du bør ikke blande dem i samme tekst. Bestem deg tidlig, og hold deg til det. På ordbøkene.no ser du alle formene som er tillatt på bokmål og nynorsk.
 
 Selam hadde en lapp på skjermen der hun skrev opp valgene sine: *fram, jenta, kastet, selv, bein*. Lappen til Magnhild var tretti år gammel og gjaldt nynorsk: *vere, skule, byrje, vart*. De rettet aldri hverandres lapper. Når en leser skrev *boken* og *kasta* i samme innlegg, lot de det stå. Et leserinnlegg er avsenderens tekst, og der er det bare feil som rettes, ikke valg. I dine egne tekster er det omvendt: Der er det du som velger, og læreren ser om du holder deg til det du har valgt.`,
       { regel: "Komma etter leddsetning som står først eller er skutt inn, mellom helsetninger med og, eller, for, og alltid foran men. Komma *foran* «som» bare når setningen er et tillegg du kan stryke.", navn: "Kommaet på fire linjer" },
@@ -313,7 +313,7 @@ Magnhild leste det høyt og la det i skuffen med *Rettast*. «Kven gjorde det? O
 Selam fant tre ting. Det er passiv, så ingen har gjort noe. «Beklagelig inkurie» er et vanskelig ord for en feil. Og siste setning gir skylda til dem som leste det som sto der. Hun skrev en ny:`,
       { f: boks11(avsn11(`**Vi tok feil**
 
-Forrige fredag skrev vi at folk i Brødvika er imot skiltet. Det riktige er at noen av dem er det, og at andre er for. Feilen er vår: Vi satte inn et komma som ikke skulle være der, og det endret meningen. Innlegget fra bygdelaget var riktig da vi fikk det. Vi beklager til Odd Brødvik og til alle som plutselig hadde fått en mening.`).replace(/\*\*(.+?)\*\*/, "<b>$1</b>"), { b: 560 }), t: "Trykt øverst på side 14 fredag 14. november. Ikke nederst." },
+Forrige fredag skrev vi at folk i Brødvika er imot skiltet. Det riktige er at noen av dem er det, og at andre er for. Feilen er vår: Vi satte inn et komma som ikke skulle være der, og det endret meningen. Innlegget fra bygdelaget var riktig da vi fikk det. Vi beklager overfor Odd Brødvik og alle andre som plutselig hadde fått en mening.`).replace(/\*\*(.+?)\*\*/, "<b>$1</b>"), { b: 560 }), t: "Trykt øverst på side 14 fredag 14. november. Ikke nederst." },
       `Se på hva hun gjør. Overskriften er en helsetning med subjekt. Den første setningen gjentar feilen, slik at også den som ikke leste forrige avis, forstår hva det gjelder. Den andre sier hva som er riktig, og bruker *noen* og *andre* så ingen blir plassert der de ikke vil stå. Så kommer årsaken, uten fagord. Til slutt blir den som hadde rett hele tida, nevnt med navn. En god rettelse gir fra seg litt verdighet og får tillit igjen. Den er kort, og den kommer på samme sted og like synlig som feilen sto.
 
 «Kan vi skrive det siste?» spurte Selam.

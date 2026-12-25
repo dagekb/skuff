@@ -1,16 +1,16 @@
 # Fortsette på lærebøkene
 
-Planen er 92 bøker: én per fag og trinn fra førskolen til VG3 (alle id-ene står i `OPPSKRIFT.md`). Eieren vil ha dem «nok utfylt til å dekke alt som skal læres», til å lese på siden og laste ned som PDF, og med én samlet norskbok per trinn. 23. desember 2026 ble det bestemt å gjøre ferdig førskolen, 1. og 2. trinn og bøkene som alt var begynt på. Samme kveld ba eieren om alle bøkene til 6. og 7. trinn. Senere samme kveld ba eieren om bøkene for ungdomsskolen (8.–10. trinn). Videregående venter til eieren ber om det.
+Planen er 92 bøker: én per fag og trinn fra førskolen til VG3 (alle id-ene står i `OPPSKRIFT.md`). Eieren vil ha dem «nok utfylt til å dekke alt som skal læres», til å lese på siden og laste ned som PDF, og med én samlet norskbok per trinn. 23. desember 2026 ble det bestemt å gjøre ferdig førskolen, 1. og 2. trinn og bøkene som alt var begynt på. Samme kveld ba eieren om alle bøkene til 6. og 7. trinn. Senere samme kveld ba eieren om bøkene for ungdomsskolen (8.–10. trinn), og 25. desember om «alle bøkene for 1. klasse», som ble tolket som VG1. VG2 og VG3 venter til eieren ber om dem.
 
 ## Status
 Bøkene som er ferdige og ligger ute, står i `pdf.json`. Resten av planen (92 id-er i `OPPSKRIFT.md`) mangler:
-- **Ferdig (66):** alle fagene fra førskolen til og med 10. trinn, altså hele grunnskolen. `matte-1t` er den første boka på videregående, laget som forbilde for stilen der.
-- **Mangler på videregående (26):** alt unntatt `matte-1t`. Ikke begynn før eieren ber om det.
+- **Ferdig (73):** alle fagene fra førskolen til og med VG1. På VG1 er det norsk, matte 1T og 1P, engelsk, geografi, samfunnskunnskap og naturfag i to utgaver (studieforberedende og yrkesfag).
+- **Mangler (19):** alle bøkene på VG2 og VG3. Ikke begynn før eieren ber om det.
 
 En bok tar omtrent en time å skrive og en halv time å kontrollere, og flere kan lages samtidig.
 
 ## Slik lages en bok
-1. Én skriver boka i `innhold/<bok-id>.js` (og `…b.js`, `…c.js`) etter `OPPSKRIFT.md`, planen i `plan/`, målene i `plan/maal.js` og forklaringene i `fag/`. Se på en ferdig bok som forbilde: `norsk-1` (de yngste), `samfunn-6` (mellomtrinnet), `samfunn-9` eller `matte-10` (ungdomsskolen) eller `matte-1t` (videregående).
+1. Én skriver boka i `innhold/<bok-id>.js` (og `…b.js`, `…c.js`) etter `OPPSKRIFT.md`, planen i `plan/`, målene i `plan/maal.js` og forklaringene i `fag/`. Se på en ferdig bok som forbilde: `norsk-1` (de yngste), `samfunn-6` (mellomtrinnet), `samfunn-9` eller `matte-10` (ungdomsskolen), eller `matte-1t`, `samfunnskunnskap` eller `geografi` (videregående).
 2. En annen kontrollerer alt: slår opp fakta, regner over oppgaver og fasit, sjekker at målene er dekket, leser språket og ser på alle sidene. Dette har funnet feil i hver eneste bok, så det må ikke hoppes over.
 3. `node skolen/bok/test.js <bok-id>` uten feil. Tynne sider: `node skolen/bok/lag-pdf.js <mappe med full sti> <bok-id>` og `python3 -I skolen/bok/luft.py <mappe>/<bok-id>.pdf .45`.
    `lag-pdf.js` sier fra om «For bredt» når noe er bredere enn arket. Da krymper hele boka, så det må rettes.
@@ -32,6 +32,8 @@ Er motoren (`motor.js`, `papir.js`, `bok.css`) eller en oppgave i `fag/` endret,
 - Automatiske oppgaver som er for lette på grad 4 og 5, eller nesten like. Slå dem av med `antall` i boka, og rett dem i `fag/` hvis de er dårlige der også.
 - Navn, lover og tall som er skrevet etter hukommelsen. Kontrollen har rettet slike i nesten hver bok i samfunnsfag, naturfag og KRLE.
 - Oppgavene i `fag/` bruker av og til navnene på figurene i småskolebøkene (Selma, Leo, Mira, Omar og Una). Bytt dem fra og med 5. trinn.
+- Regneark og brede tabeller ved siden av hverandre (`.b-rad`): på mobil blir de kuttet. Sett dem under hverandre.
+- Lange titler på forsiden og i bokhylla: se på begge på 390 og 320 punkter bredde. En tittel på to linjer gir mindre plass til undertittelen.
 - Nakne påstander om tro. Skriv «mange kristne tror». Profeter i islam avbildes aldri.
 
 ## Innhold som er med med vilje
@@ -39,9 +41,12 @@ Læreplanen krever tekster om kropp, grenser og overgrep, vold, folkemord og for
 
 ## Rammer som er brukt
 Hver bok for de yngste har sin egen rammefortelling med en gåte. Finn alltid en ny. Fra 4. trinn: radiostasjon på havna (norsk-4), forbyttede kofferter i Edinburgh (engelsk-4), gammelt hus på brygga og ti brev (krle-4), øya Sennif på et gammelt kart (samfunn-5), base på en steinvidde (natur-5), ballong til stratosfæren (matte-5), innesnødd på fjellhytta Stormbu (norsk-5), et filmteam i Skjellvika (engelsk-5), gamle skilt på et museum (natur-6), minigolfbane med ti hull (matte-6), en byhage (krle-6), et gjestehus i Irland (engelsk-6), et rollehefte fra 1952 (norsk-6), skoleavisa Ospeløvet (norsk-7), tårnuret i Ullersund (matte-7), tunnelen Skorva (natur-7), en nedlagt stasjon i Grenfoss (samfunn-7), fem ungdommer som lager et dataspill på nettet (engelsk-7) og en klasse på pilegrimsleden mot Nidaros (krle-7).
-På ungdomstrinnet: tomme reklamerammer på en nattbuss (norsk-8), en veverihall i 40 uker (matte-8), et kassettbånd i Glasgow (engelsk-8), et veggmaleri fra 1957 (samfunn-8), et vrak på 38 meter (natur-8), stillerommet på et sykehus (krle-8), en rettssak om et telegram (norsk-9), en seilregatta i 1959 (matte-9), toget fra Toronto til Vancouver (engelsk-9), én gate fra 1905 til 2026 (samfunn-9), en skitur over Grønland (natur-9), et skap med lånte ting (krle-9), en tale på fire minutter (norsk-10), en nedlagt bensinstasjon (matte-10), en minneplate på 25 ord (engelsk-10), en tidskapsel (samfunn-10), vulkanøya Surtsey (natur-10) og et folkepanel (krle-10). Ikke røp løsningen på gåtene i omtaler eller på forsider.
+På ungdomstrinnet: tomme reklamerammer på en nattbuss (norsk-8), en veverihall i 40 uker (matte-8), et kassettbånd i Glasgow (engelsk-8), et veggmaleri fra 1957 (samfunn-8), et vrak på 38 meter (natur-8), stillerommet på et sykehus (krle-8), en rettssak om et telegram (norsk-9), en seilregatta i 1959 (matte-9), toget fra Toronto til Vancouver (engelsk-9), én gate fra 1905 til 2026 (samfunn-9), en skitur over Grønland (natur-9), et skap med lånte ting (krle-9), en tale på fire minutter (norsk-10), en nedlagt bensinstasjon (matte-10), en minneplate på 25 ord (engelsk-10), en tidskapsel (samfunn-10), vulkanøya Surtsey (natur-10) og et folkepanel (krle-10).
+På VG1 er rammen nærmere virkeligheten: en debattredaksjon og et skilt på tre språk (norsk-11), en rapport om en ferje (matte-1p), en ordbokredaksjon i Leeds (engelsk-11), den sekstiende breddegraden rundt jorda (geografi, der alt er ekte), fem elever som deler hus og skriver husregler (samfunnskunnskap), en forskningsby der man ikke får sende radiosignaler (natur-sf) og en låve som skal bli festival (natur-yf). Ikke røp løsningen på gåtene i omtaler eller på forsider.
 
 ## Må ses på igjen
 - `samfunn-7`, 5B og en oppgave i 7C: aldersgrensen på sosiale medier var bare et lovforslag da boka ble skrevet (18. desember 2026). Rett teksten når Stortinget har stemt.
 - **Eksamen på 10. trinn** (siste kapittel i bøkene for 10. trinn): reglene er slik de var i desember 2026 (blant annet sikker nettleser fra våren 2027, med bare de nettsidene som er lenket i oppgaven, og hjelpemidler på papir). Se etter hver høst på udir.no om noe er endret.
 - **Tall som blir gamle:** renter, skatt, stipend og SIFO-tall i `matte-9` og `matte-10`, klima, utslipp og laksefiske i `natur-9` og `natur-10`, og folketall, kriger og valg i `samfunn-9` og `samfunn-10`. De står med år.
+- **Vurdering og eksamen på VG1** (siste kapittel i hver VG1-bok): slik Udir hadde det i desember 2026. Fra våren 2027 kan ikke datamaskin brukes på noen del av matematikkeksamen (`matte-1t`, `matte-1p`), og engelsk skal bruke sikker nettleser (`engelsk-11`). Norsk har ikke standpunkt eller eksamen på VG1.
+- **Satser, priser og lover på VG1:** strømstøtte, Norgespris, minstelønn, skatt og frikort 2026 (`matte-1p`), stipend, purregebyr, Engebø-saken og aldersgrensen på sosiale medier (`samfunnskunnskap`), energi, gruver og folketall (`geografi`), bioteknologi, PFAS og genredigert mat (`natur-sf`), grenseverdier og regler på arbeidsplassen (`natur-yf`) og språklov og skilt (`norsk-11`).

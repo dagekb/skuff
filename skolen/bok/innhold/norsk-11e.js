@@ -135,7 +135,7 @@ Infinitiv kan ende på *-e* eller *-a*: *å skrive* eller *å skriva*. Velg én 
       { feil: "Ho skriver til kommunen og finner ikkje fram.", rett: "Ho skriv til kommunen og finn ikkje fram." },
       `### Del 3: Pronomen
 
-*Eg, du, han, ho, det, vi, de, dei.* To ting må du være på vakt for.
+*Eg, du, han, ho, det, vi* (eller *me*), *de, dei.* To ting må du være på vakt for.
 
 **De og dei.** På bokmål betyr *de* flere andre. På nynorsk betyr *de* det samme som bokmål *dere*. «Kjem de?» er altså et spørsmål til deg og vennene dine. «Kjem *dei*?» handler om noen andre.
 
@@ -155,13 +155,13 @@ Ord på *-leg* og *-ig* får **ikke** *-t* i intetkjønn: *eit vanleg ord, eit v
       { gjor: "Skriv 80 ord på nynorsk om det du gjorde i går. Strek under alle verbene, og sett A, E eller S over dem. Slå opp dem du er usikker på i Nynorskordboka på ordbøkene.no. Skriv de tre du bommet på, på din egen liste fra forrige kapittel.", navn: "Verbjakt" }
     ], oppg: [
       { grad: 2, sp: "Rett de fem feilene: *Ho kommer frå Straumneset og bor i eit lite hus. Huset har ho kjøpt sjølv, og ho likar den godt. Naboane seier at ho finner alltid noko å gjere.*", svar: "*Ho **kjem** frå Straumneset og **bur** i eit lite hus. Huset har ho kjøpt sjølv, og ho likar **det** godt. Naboane seier at ho **alltid finn** noko å gjere.* Den siste setningen har to feil: *finne* er et sterkt verb, og i en leddsetning står *alltid* foran det bøyde verbet." },
-      { grad: 4, sp: "En venn skriver: «*Søknadar* er feil. Det skal hete *søknader*.» Hvordan finner du ut hvem som har rett? Hva svarer du?", svar: "Slå opp *søknad* i Nynorskordboka. Der står begge flertallsformene, *søknader* og *søknadar*, så ingen av dem er feil. Du kan svare at vennen gjerne kan velge *søknader*, men ikke rette andre. Det som er en feil, er å blande dem i samme tekst." },
+      { grad: 4, sp: "En venn skriver: «*Søknadar* er feil. Det skal hete *søknader*.» Hvordan finner du ut hvem som har rett? Hva svarer du?", svar: "Slå opp *søknad* i Nynorskordboka. Der står begge flertallsformene, *søknader* og *søknadar*, så ingen av dem er feil. Du kan svare at vennen gjerne kan velge *søknader*, men ikke rette andre. Det du bør unngå, er å blande dem i samme tekst." },
       { grad: 5, sp: "Forklar for en som har lært norsk bokmål i to år, hvorfor det heter *eg skriv*, men *eg kastar*. Bruk begrepene sterkt og svakt verb, og gi en metode som virker på nye ord.", svar: "Verb kan danne fortid på to måter. Svake verb får en endelse (*kasta, høyrde*), sterke verb skifter vokal og får ingen endelse (*skreiv*). På nynorsk speiler presens denne forskjellen: Svake verb har endelse (*kastar, høyrer*), sterke har ikke (*skriv*). Metoden: Finn fortidsformen. Har den en ny vokal og ingen endelse, skal presens også stå uten. Er du usikker på fortidsformen, må du slå opp, for det finnes ingen regel som sier hvilke verb som er sterke." }
     ], antall: [2, 2, 2, 2, 2] },
 
     { navn: "Fra oversatt til skrevet", ferd: ["s11-nynorsk-tekst"], km: "KM14233 KM14232", inn: [
       `Selam begynte med det hun kunne. Hun skrev lederen på bokmål først, og så byttet hun ut ordene ett for ett. Klokka elleve om kvelden så avsnittet slik ut:`,
-      { f: merk11(`Mange lesarar har i løpet av høsten [1]uttrykket ei [2]forventning om at [3]avisens side 14 skal skrivast på bokmål. Det [4]må tas i betraktning at nynorsk er eit skriftspråk [5]som har likeverdig status, og ein eventuell [6]forandring av praksis vil kunne [7]oppfattes som ei nedprioritering.`, ["«Uttrykket ei forventning»: Verbet har gjemt seg i et substantiv. Hvem forventer?", "*Forventning* finnes på nynorsk, så ordet er ikke feil. Men kan du si det enklere?", "Genitiv med *-s* på alt. Prøv *side 14 i avisa*.", "Passiv etter hjelpeverb får *-ast*: *må takast*. Og hvem skal ta det i betraktning?", "Fire ord for *er likeverdig*.", "*Forandring* er lov og hunkjønn. Da heter det *ei eventuell forandring*.", "*Oppfattast*."], { tittel: "Selams første utkast, med notater hun skrev selv dagen etter" }), t: "Ordene er byttet ut. Bokmålet står igjen under." },
+      { f: merk11(`Mange lesarar har i løpet av hausten [1]uttrykket ei [2]forventning om at [3]avisens side 14 skal skrivast på bokmål. Det [4]må tas i betraktning at nynorsk er eit skriftspråk [5]som har likeverdig status, og ein eventuell [6]forandring av praksis vil kunne [7]oppfattes som ei nedprioritering.`, ["«Uttrykket ei forventning»: Verbet har gjemt seg i et substantiv. Hvem forventer?", "*Forventning* finnes på nynorsk, så ordet er ikke feil. Men kan du si det enklere?", "Genitiv med *-s* på alt. Prøv *side 14 i avisa*.", "Passiv etter hjelpeverb får *-ast*: *må takast*. Og hvem skal ta det i betraktning?", "Fire ord for *er likeverdig*.", "*Forandring* er lov og hunkjønn. Da heter det *ei eventuell forandring*.", "*Oppfattast*."], { tittel: "Selams første utkast, med notater hun skrev selv dagen etter" }), t: "Ordene er byttet ut. Bokmålet står igjen under." },
       `Dette er nynorsk på papiret. Nesten hvert ord finnes i ordboka. Likevel hører alle som bruker nynorsk til vanlig, at det er noe galt. Teksten er **omsatt**, ikke skrevet.
 
 ### Småordene først
@@ -177,7 +177,7 @@ De ordene du bruker mest, er de minste, og det er der bokmålet lekker inn. Kan 
 **3. Eie uten -s.** *Avisens leser* blir *lesaren til avisa* eller *avislesaren*. *Selams bord* blir *bordet til Selam*. Genitiv med *-s* finnes på nynorsk også, særlig ved navn og i faste uttrykk, men brukt overalt høres det ut som bokmål. Eiendomsordet står helst bak: *boka mi*, ikke *mi bok*.
 
 **4. Passiv med blir eller vert.** *Saken behandles i mai* kan bli *Saka blir behandla i mai* eller *Kommunen behandlar saka i mai*. Bare etter hjelpeverb bruker du *-ast*: *Saka må behandlast i mai.* Og husk *-ast* og *-est* i ord som *finnast, lykkast, møtast*: *det finst mange svar, dei møttest på torget.*`,
-      { feil: "Beslutningen ble tatt på et møte, og Emres begeistring var stor.  \n→ Beslutninga blei tatt på eit møte, og Emres begeistring var stor.", rett: "Dei bestemte det på eit møte, og Emre var glad." },
+      { feil: "Beslutningen ble tatt på et møte, og Emres begeistring var stor.\n\n→ Beslutninga blei tatt på eit møte, og Emres begeistring var stor.", rett: "Dei bestemte det på eit møte, og Emre var glad." },
       `### Utkast to
 
 Dagen etter gjorde Selam noe annet. Hun lukket bokmålsteksten og skrev ned hva hun egentlig ville si, som om hun forklarte det til læreren hun hadde hatt i nynorsk. Første setning tok tjue minutter. Resten tok en time.
@@ -201,7 +201,7 @@ Har du nynorsk som hovedmål, går den samme fella den andre veien. Da er det *�
       { grad: 2, sp: "Skriv på nynorsk: a) *Hvem har tatt nøkkelen? Den lå på bordet.* b) *Det finnes ingen enkle svar.* c) *Hun sier at de ikke kommer.*", svar: "a) *Kven har teke* (eller *tatt*) *nøkkelen? Han låg på bordet.* b) *Det finst ingen enkle svar.* c) *Ho seier at dei ikkje kjem.*" },
       { grad: 3, sp: "Gjør om til god nynorsk med færre substantiv: *Skolens gjennomføring av undersøkelsen førte til en økning i elevenes interesse for medvirkning.*", svar: "For eksempel: *Då skulen spurde elevane, fekk fleire av dei lyst til å vere med og bestemme.* Et annet forslag: *Etter at skulen gjennomførte undersøkinga, vart fleire elevar interesserte i å bestemme meir.* Begge har fått verb i stedet for *gjennomføring, økning, interesse* og *medvirkning*." },
       { grad: 4, sp: "Selam skriver i notatene at *forventning* «ikke er feil». Hvorfor er det viktig å skille mellom det som er *feil*, og det som er *tungt*?", svar: "Det som er feil, bryter med rettskrivingen og kan slås opp. Det som er tungt, er et spørsmål om stil, og der kan gode skribenter være uenige. Blander du dem, kommer du til å rette på folk uten grunnlag, og du kan gjøre noen usikre på et språk de bruker riktig. Når du vurderer din egen tekst, trenger du begge deler: først det som må rettes, så det som kan bli bedre." },
-      { grad: 5, sp: "Skriv en tekst på 120–150 ord på nynorsk der du forklarer noe du kan godt, for en som aldri har gjort det. Legg ved en liste over tre valg du gjorde for at det ikke skulle bli omsatt bokmål.", svar: "Vurder teksten slik: Er alle sterke verb uten endelse i presens? Har tingene fått *han, ho* eller *det*? Er det verb i stedet for tunge substantiv? Eksempler på valg: «Eg skreiv *då eg var ferdig* i staden for *ved avslutninga*.» «Eg brukte *du* så eg slapp passiv.» «Eg flytta *mi* bak: *hjelmen min*.»" }
+      { grad: 5, sp: "Skriv en tekst på 120–150 ord på nynorsk der du forklarer noe du kan godt, for en som aldri har gjort det. Legg ved en liste over tre valg du gjorde for at det ikke skulle bli omsatt bokmål.", svar: "Vurder teksten slik: Er alle sterke verb uten endelse i presens? Har tingene fått *han, ho* eller *det*? Er det verb i stedet for tunge substantiv? Eksempler på valg: «Eg skreiv *då eg var ferdig* i staden for *ved avslutninga*.» «Eg brukte *du* så eg slapp passiv.» «Eg flytta *min* bak: *hjelmen min*.»" }
     ], antall: [1, 2, 1, 2, 1] },
 
     { navn: "Det som ikke blir sagt", ferd: ["l11-nynorsk-tekst"], km: "KM14229", inn: [
@@ -221,7 +221,7 @@ Se på **detaljene** som får stå uten forklaring:
 - Faren går fem steg fram og fem tilbake. Han lager kaffe som ingen skal drikke, og til slutt spør han om de vil ha.
 - Når kontakten blir dratt ut, «vart det så stilt at vi begge såg opp». Fryseboksen har brummet så lenge de har levd. Stillheten er det nærmeste teksten kommer et dødsfall.
 
-Og bollen, som er *kald*, *brenner*. Det er et paradoks som er bokstavelig sant, for iskalde ting svir. Men det er vel også sant på en annen måte.`,
+Og posen, som er *kald*, *brenner*. Det er et paradoks som er bokstavelig sant, for iskalde ting svir. Men det er vel også sant på en annen måte.`,
       { f: boks11(avsn11("«Skal eg kaste?» spurde Andreas. Han sa det heilt vanleg.") + `<div style="border-top:2px dashed ${BLA11};margin:12px 0 8px;padding-top:8px;color:${BLA11};font-size:.92em"><b>Under:</b> Vet du hva dette er? Vil du ha det? Jeg skal ikke si noe om at du ikke kom.</div>`, { b: 520 }), t: "Teksten over streken, og én mulig undertekst under. Flere er mulige." },
       `### Dikt med vendepunkt`,
       { les: "Hugs", av: "dikt på nynorsk", tekst: HUGS, dikt: true },

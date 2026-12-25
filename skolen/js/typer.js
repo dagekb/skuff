@@ -80,7 +80,7 @@ const heltEngelsk = t => { t = String(t || "").trim(); if (!t.startsWith("{en:")
 const HJ = (o, nb, en) => typeof document !== "undefined" && document.documentElement.dataset.stil === "ren" && heltEngelsk(o.sp) ? en : nb;
 // Ber oppgaven om et fast antall desimaler, vises alle i svaret («1,70», ikke «1,7»)
 const desI = o => { const m = /(?:rund(?: \S+)? av til|svar(?: i \S+)? med)\s+\**(én|to|tre|fire) desimal(?:er)?(?! om nødvendig)/i.exec(o.sp || ""), d = m && { én: 1, to: 2, tre: 3, fire: 4 }[m[1].toLowerCase()]; return d && typeof o.svar === "number" && Math.abs(+o.svar.toFixed(d) - o.svar) < 1e-9 ? d : 0; };
-const medEnhet = (v, e, sif, des) => { const t = des && !sif ? tall(v, des) : medSifre(v, sif); return e ? (!des && /^kr/.test(e) && Math.abs(v * 10 - Math.round(v * 10)) < 1e-9 && !Number.isInteger(v) ? tall(v) + "0" : t) + (/^[°.,;:!?]/.test(e) ? "" : "\u00a0") + T(e) : t; };
+const medEnhet = (v, e, sif, des) => { const t = des && !sif ? tall(v, des) : medSifre(v, sif); return e ? (!des && /^kr/.test(e) && Math.abs(v * 10 - Math.round(v * 10)) < 1e-9 && !Number.isInteger(v) ? tall(v) + "0" : t) + (/^(°(?!C)|[.,;:!?])/.test(e) ? "" : "\u00a0") + T(e) : t; };
 // «Svar med tre gjeldende siffer»: fasiten viser nullene til slutt («0,300 m/s»), når svaret selv er oppgitt med så få siffer
 const medSifre = (v, n) => { if (!n || !v || +v.toPrecision(n) !== v) return tall(v); const d = n - 1 - Math.floor(Math.log10(Math.abs(v)) + 1e-9); return d > 0 ? tall(v, d) : tall(v); };
 const sifreI = o => o.sif || { to: 2, tre: 3, fire: 4 }[(/\b(to|tre|fire) gjeldende siffer/i.exec(o.sp || "") || [])[1]] || 0;

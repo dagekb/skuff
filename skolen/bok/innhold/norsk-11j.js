@@ -101,7 +101,7 @@ En god sammenligning har tre ledd. Du nevner **trekket**, viser det med **eksemp
 
 Mange tenker seg at barn som vokser opp med to språk, får halvparten av hvert. Slik er det ikke. Et barn som har tigrinja hjemme og norsk på skolen, har gjerne ordene for mat, slekt og følelser på det ene språket og ordene for brøk og fotosyntese på det andre. Til sammen er det flere ord, ikke færre. Selam kan fortsatt ikke si *fotosyntese* på tigrinja, og hun vet ikke noe norsk ord for den lyden moren lager når noen har kommet for sent.
 
-Den som kan flere språk, vet dessuten noe den som bare kan ett, må få fortalt: At det finnes flere måter å si alt på. Hun har sammenlignet hele livet. Det er derfor målet for VG1 ber deg gjøre det samme, enten du har ett språk eller fire.
+Den som kan flere språk, vet dessuten noe den som bare kan ett, må få fortalt: at det finnes flere måter å si alt på. Hun har sammenlignet hele livet. Det er derfor målet for VG1 ber deg gjøre det samme, enten du har ett språk eller fire.
 
 En **aksent** er heller ingen feil. Den er lydene fra et annet språk, og den blir ofte værende lenge etter at alle endelsene sitter. Du har sannsynligvis en selv når du snakker engelsk, og det går helt fint.
 
@@ -131,7 +131,7 @@ Det er det samme ordet. For omkring to tusen år siden hadde folk som snakket ur
 Et ord som er kommet inn fra et annet språk, heter **importord** eller **lånord**. Som regel kommer det sammen med en ting eller en tanke vi ikke hadde fra før, eller fordi noen vi ser opp til, bruker det. Norsk har lånt i alle retninger: *kirke* og *prest* kom med kristendommen, *betale*, *bruke* og *begynne* med handelen med tyskerne i middelalderen, *sjåfør* og *paraply* fra fransk. Prøv å snakke i ett minutt uten lånord. Du kommer ikke forbi *begynne*.
 
 Hva skjer med ordet når det er kommet fram? Det finnes fire mulige skjebner:`,
-      { tab: [["Hva skjer?", "Eksempel", "Hva vi vinner og taper"], ["Det blir som det er", "*podkast*, *freelance*, *bacon*", "Alle kjenner det igjen, men skrivemåten følger ikke norske mønstre."], ["**Norvagisering**: Det får norsk skrivemåte", "*bureau* → *byrå*, *chauffeur* → *sjåfør*", "Lett å skrive. Virker rart de første årene."], ["**Avløserord**: Det får et norsk ord i stedet", "*hashtag* → *emneknagg*", "Lett å forstå. Men folk må ville bruke det."], ["**Oversettelseslån**: Hver del blir oversatt", "*samvittighet*, etter latin *conscientia*", "Ingen merker at det er lånt."]], t: "Ordet *podkast* har alt fått litt norsk drakt. På engelsk er det *podcast*." },
+      { tab: [["Hva skjer?", "Eksempel", "Hva vi vinner og taper"], ["Det blir som det er", "*bacon*, *layout*, *quiz*", "Alle kjenner det igjen, men skrivemåten følger ikke norske mønstre."], ["**Norvagisering**: Det får norsk skrivemåte", "*bureau* → *byrå*, *chauffeur* → *sjåfør*", "Lett å skrive. Virker rart de første årene."], ["**Avløserord**: Det får et norsk ord i stedet", "*hashtag* → *emneknagg*", "Lett å forstå. Men folk må ville bruke det."], ["**Oversettelseslån**: Hver del blir oversatt", "*samvittighet*, etter latin *conscientia*", "Ingen merker at det er lånt."]], t: "Noen ord er på vei nedover i tabellen: *Quiz* kan også skrives *kviss*, og *podcast* er blitt *podkast*." },
       `Vi har også sendt ord fra oss. *Fjord*, *ski* og *slalåm* brukes i mange språk, og *krill* kommer fra norsk.
 
 ### To språk på én gang
@@ -170,14 +170,14 @@ Les brevet Nymo mente at *alle skjønner*. Finn ut hva Mette og kjæresten gjord
       `De gråt ikke. *At grine* er å le. Mannen var heller ikke rar. *Rar* betyr snill eller hyggelig på dansk. Nymo hadde lest brevet på førti sekunder og trodde det handlet om to som kom gråtende til en underlig gammel mann.
 
 Ord som ser like ut, men betyr noe annet, heter **falske venner**. De er farligere enn ukjente ord, for et ukjent ord slår du opp:`,
-      { tab: [["Dansk", "Svensk"], ["*rar*: snill, hyggelig", "*rolig*: morsom"], ["*grine*: le", "*glass*: iskrem"], ["*kun*: bare", "*by*: landsby, bygd"], ["*frokost*: lunsj", "*semester*: ferie"], ["*sødt*: søtt, koselig", "*affär*: butikk"]], t: "*Frokost* på dansk spiser du midt på dagen. Om morgenen spiser du *morgenmad*." },
+      { tab: [["Dansk", "Svensk"], ["*rar*: snill, hyggelig", "*rolig*: morsom"], ["*grine*: le", "*glass*: iskrem"], ["*flink*: snill, vennlig", "*by*: landsby, bygd"], ["*frokost*: lunsj", "*semester*: ferie"], ["*rask*: frisk, ikke syk", "*affär*: butikk"]], t: "*Frokost* på dansk spiser du midt på dagen. Om morgenen spiser du *morgenmad*." },
       `### Lydene bytter plass etter en regel
 
 Ukjente ord kan du ofte regne ut. Dansk har gjerne *b, d, g* der norsk har *p, t, k*: *gribe* – gripe, *bide* – bite, *bage* – bake. Svensk skriver *ä* og *ö*, og har *ll* der vi har *ld* i enkelte ord: *kväll* er kveld. Les høyt når du står fast. Øret kjenner ofte igjen ordet før øyet gjør det. Bøyningen har egne endelser: *flickor*, *pojkar*, *vi skrattade*.
 
 Så er det tallene. Mannen i Brødvika var *halvfems*:`,
       { f: snes10(), t: "Danske tiere fra 50 til 90 er bygd av *snes*, altså tjue. *Halvtreds* er «halvveis til det tredje sneset», på samme måte som *halvannen* er én og en halv." },
-      `*Halvfems* er altså nitti. Og 94 sier de baklengs: *fireoghalvfems*. En dansk kasserer sier dette uten å blunke, og du kan alltids svare med å se på kvitteringen. Mellom 1957 og 2008 sto det faktisk *femti* på danske femtikronesedler, men folk sa *halvtreds* likevel, og til slutt ga nasjonalbanken seg. Det er en god påminnelse til alle som vil bestemme hvordan andre skal snakke: Folk er ikke så lette å rette på.
+      `*Halvfems* er altså nitti. Og 94 sier de baklengs: *fireoghalvfems*. En dansk kasserer sier dette uten å blunke, og du kan alltids svare med å se på kvitteringen. Fra 1957 til 2009 sto det faktisk *femti* på danske femtikronesedler, men folk sa *halvtreds* likevel, og til slutt ga nasjonalbanken seg. Det er en god påminnelse til alle som vil bestemme hvordan andre skal snakke: Folk er ikke så lette å rette på.
 
 ### Et opprop på originalspråket
 

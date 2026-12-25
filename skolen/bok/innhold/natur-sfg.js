@@ -237,7 +237,7 @@ Det er en alvorlig beskjed, for variasjon er råstoffet i evolusjon. En bestand 
 ### Forsvinne
 
 Hvor fort en art kan tilpasse seg, avhenger av hvor fort den får unger.`,
-    { tab: [["Art", "Tid per generasjon", "Generasjoner på 50 år"], ["bakterie", "20 min (på det raskeste)", "over en million"], ["bananflue", "2 uker", "1300"], ["mus", "3 måneder", "200"], ["hvitkinngås", "rundt 8 år", "6"], ["isbjørn", "rundt 11 år", "4 til 5"], ["furu", "rundt 30 år", "2"]] },
+    { tab: [["Art", "Tid per generasjon", "Generasjoner på 50 år"], ["bakterie", "20 min (på det raskeste)", "over en million"], ["bananflue", "2 uker", "1300"], ["mus", "3 måneder", "200"], ["ringgås", "rundt 10 år", "5"], ["isbjørn", "rundt 11 år", "4 til 5"], ["furu", "rundt 30 år", "2"]] },
     `Klimaet endrer seg nå på tiår, ikke på årtusener. For bakterier er det god tid. For isbjørner er det fire eller fem forsøk.
 
 **Biologisk mangfold** er variasjonen av gener, arter og økosystemer, alle tre nivåene. Klima er ikke den eneste trusselen mot det, og i Norge ikke den største. Den er *endret bruk av areal*: veier, hytter, hogst og oppdyrking, som påvirker rundt ni av ti truede arter i den norske rødlista fra 2021. Men truslene forsterker hverandre. En art som må flytte, trenger et sted å flytte *gjennom*.

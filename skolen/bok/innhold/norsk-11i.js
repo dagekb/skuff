@@ -138,7 +138,7 @@ Se hva som skjer med samme øyeblikk når fortelleren blir byttet ut:`,
 
 Novellen åpner slik: «Stigen hadde begynt å gli, og mannen på den hadde ikke merket det.» Vi får ikke vite hvem mannen er, hvor vi er, eller hvilken dag det er. Vi blir satt rett inn i noe som alt er i gang. Det heter **in medias res**, som er latin for «midt i tingene».
 
-Så stanser handlingen, og vi får et **tilbakeblikk**: mannen ved kjøkkenbordet, faren som nikket, jenta som *burde si noe*. Det er bare noen få linjer, men uten dem ville votten vært en rar innfall. Med dem blir den et svar. Den gangen tidde hun fordi hun ikke torde snakke. Nå tier hun igjen, og da er det noe annet.
+Så stanser handlingen, og vi får et **tilbakeblikk**: mannen ved kjøkkenbordet, faren som nikket, jenta som *burde si noe*. Det er bare noen få linjer, men uten dem ville votten vært et rart innfall. Med dem blir den et svar. Den gangen tidde hun fordi hun ikke torde snakke. Nå tier hun igjen, og da er det noe annet.
 
 Et **frempek** er det motsatte: et hint om noe som kommer. Den første setningen er et lite frempek. Når en stige begynner å gli i første linje, venter vi på et fall. Det kommer ikke, i hvert fall ikke det vi trodde.
 
