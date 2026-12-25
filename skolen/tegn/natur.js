@@ -1189,7 +1189,7 @@ const planteark = h => { const C = {}; return (id, x, y, k = 1, speil = false, o
       stress1: ["for kaldt", [122, 208], [94, 158], "Ørreten lever, men vokser lite og er sløv."],
       stress2: ["for varmt", [256, 192], [306, 118], "Varmt vann har mindre oksygen. Ørreten blir stresset og kan ikke spise nok."],
       grense: ["tålegrense", [326, 226], [342, 176], "Blir det varmere enn dette lenge, dør ørreten. Andre arter har andre grenser."],
-      faktor: ["abiotisk faktor", [218, 273], [122, 300], "Noe i miljøet som ikke er levende, som temperatur, lys, vann, salt eller surhet. Alle arter har en grense for hva de tåler."]
+      faktor: ["abiotisk faktor", [218, 273], [122, 300], "Noe i miljøet som ikke er levende, som temperatur, lys, vann, salt eller surhet. Alle arter har en grense for hva de tåler.", [198, 276]]
     },
     tegn: h => { const D = dyreark(h), X = 48, Y = 40, b = 330, hh = 200, x = t => X + t / 30 * b, F_ = t => t < 0 || t > 25 ? 0 : t < 14 ? .16 + .84 * Math.exp(-(((t - 14) / 5.6) ** 2)) - (t < 4 ? (4 - t) * .035 : 0) : Math.exp(-(((t - 14) / 5.4) ** 2)) * (1 - Math.max(0, t - 20) / 5), y = t => Y + hh - F_(t) * (hh - 22), W = Array.from({ length: 51 }, (_, i) => i / 2), bane = (a, c) => { const q = W.filter(t => t >= a && t <= c); return `M${p(x(a), Y + hh)}L` + q.map(t => p(x(t), y(t))).join("L") + `L${p(x(c), Y + hh)}Z`; };
       const sone = (a, c, f) => `<rect x="${n1(x(a))}" y="${Y}" width="${n1(x(c) - x(a))}" height="${hh}" fill="${f}" opacity=".5"/>`;

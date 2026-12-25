@@ -120,17 +120,17 @@ Her er $[S]$ konsentrasjonen av substratet, og $K_m$ er den konsentrasjonen som 
     { grad: 5, sp: "Noor finner at katalase fra potet er raskest ved 35 grader. Mathias sier: «Da må poteten helst vokse ved 35 grader.» Potet trives best rundt 15–20 grader. Drøft hvorfor et enzym kan ha sitt optimum et annet sted enn planten, og hva målingen på 30 sekunder ikke fanger opp.", svar: "Optimum for ett enzym over 30 sekunder er ikke det samme som optimum for hele planten over en sesong.\nPlanten har tusenvis av enzymer med ulike optimum, og noen tåler mindre. Celleåndingen øker mye med varmen, så planten taper mer sukker. Den mister også mer vann og må lukke spalteåpningene.\nMålingen er kort. Ved 35 grader kan enzymet begynne å ødelegges sakte. Hadde de målt etter én time, kunne toppen ligget lavere. «Optimum» avhenger altså av hvor lenge man måler.\nEt godt svar foreslår å prøve det: La potetbitene stå ved 25, 30 og 35 grader i en time før målingen." }
   ] },
   { navn: "Celleåndingen", ferd: ["bi2-celleaanding"], antall: [2, 1, 1, 1, 1], inn: [
-    `Kroppen din lager omtrent sin egen vekt i ATP hver dag. Likevel har du bare 50–100 gram om gangen. Hvert molekyl lades og utlades altså hundrevis av ganger i døgnet. Hos laksen i fossen går det enda fortere.
+    `Kroppen din lager omtrent sin egen vekt i ATP hver dag, men har bare 50–100 gram om gangen. Hvert molekyl lades altså hundrevis av ganger i døgnet, og oftere hos laksen i fossen.
 
 Ladingen skjer i **celleåndingen**. Med glukose som drivstoff ser hele regnestykket slik ut:
 
 $$C_6H_{12}O_6 + 6\\,O_2 \\rightarrow 6\\,CO_2 + 6\\,H_2O$$
 
-Det er den samme likningen som når sukker brenner i et bål. Forskjellen er farten. Bålet slipper alt løs på en gang som varme. Cellen tar energien ut i mange små trinn, og fanger en del av den.
+Et bål som brenner sukker, har den samme likningen, men slipper alt løs på en gang som varme. Cellen tar energien ut i mange små trinn og fanger en del av den.
 
 ### Elektroner på flyttefot
 
-Elektronene i glukose har mye energi. Når de til slutt ender hos oksygenet, har de lite. Forskjellen er det vi lever av. Elektronene fraktes av to koenzymer: **NAD⁺** blir til **NADH** når det tar imot elektroner, og **FAD** blir til **FADH₂**. Tenk på dem som drosjer, fulle på vei bort fra sukkeret og tomme på vei tilbake.`,
+Elektronene i glukose har mye energi. Når de ender hos oksygenet, har de lite. Forskjellen lever vi av. Elektronene fraktes av to koenzymer: **NAD⁺** blir til **NADH** når det tar imot elektroner, og **FAD** blir til **FADH₂**. De er som drosjer, fulle bort fra sukkeret og tomme tilbake.`,
     { f: F.bilde("celleaanding", { navn: true, anim: false }), t: "Hele celleåndingen. Glykolysen skjer utenfor mitokondriet, resten inne i det." },
     `### 1. Glykolysen
 
@@ -149,9 +149,9 @@ Acetyl-CoA (2 C) settes sammen med et stoff med fire karbonatomer. Det blir seks
 
 I den indre membranen står en rekke proteiner, **elektrontransportkjeden**. NADH og FADH₂ leverer elektronene der, og de går fra protein til protein mot stadig lavere energi. Energien brukes til å pumpe hydrogenioner, H⁺, ut i mellomrommet. Der blir det trangt om dem, omtrent som vann bak en demning.
 
-Den eneste veien tilbake går gjennom **ATP-syntase**, et protein som dreier rundt som en turbin når ionene strømmer gjennom, og setter fosfat på ADP. Å bruke en slik demning av ioner til å lage ATP kalles **kjemiosmose**. Helt til slutt tar oksygenet imot elektronene og blir til vann.`,
+Den viktigste veien tilbake går gjennom **ATP-syntase**, et protein som dreier rundt som en turbin når ionene strømmer gjennom, og setter fosfat på ADP. Å bruke en slik demning av ioner til å lage ATP kalles **kjemiosmose**. Helt til slutt tar oksygenet imot elektronene og blir til vann.`,
     { f: kjedefig(), t: "Den indre membranen. Kompleksene pumper H⁺ opp, og ATP-syntase slipper dem ned igjen. (FADH₂ leverer til et eget kompleks og gir litt mindre.)" },
-    { regel: "Regn omtrent 2,5 ATP per NADH og 1,5 ATP per FADH₂.\n\n$$10 \\cdot 2{,}5 + 2 \\cdot 1{,}5 = 28$$\n\nSammen med de 4 fra før blir det **30–32 ATP per glukose**. Tallene er anslag, for litt av ionene lekker, og noe går til transport. Eldre bøker skriver ofte 36 eller 38.", navn: "ATP-regnskapet" },
+    { regel: "Regn omtrent 2,5 ATP per NADH og 1,5 ATP per FADH₂.\n\n$$10 \\cdot 2{,}5 + 2 \\cdot 1{,}5 = 28$$\n\nSammen med de 4 fra før blir det **30–32 ATP per glukose**. Tallene er anslag. De to NADH fra glykolysen må levere elektronene sine gjennom den indre membranen og gir ofte bare 1,5 hver. Litt av ionene lekker også. Eldre bøker skriver gjerne 36 eller 38.", navn: "ATP-regnskapet" },
     `### Hvordan vet vi at det er en demning?
 
 Da den britiske biokjemikeren Peter Mitchell foreslo dette i 1961, var det få som trodde på ham. Alle lette etter et energirikt *stoff* mellom elektronene og ATP. Mitchell sa at det ikke fantes noe slikt stoff, bare en forskjell i konsentrasjon.
@@ -210,7 +210,7 @@ Hvordan finner man ut hva CO₂ blir til *først*, når alt skjer på sekunder? 
 
 ### Rubisko bommer
 
-Rubisko er tregt og gjør av og til feil. Da fester det oksygen i stedet for CO₂, og planten må bruke energi på å rydde opp. Det heter **fotorespirasjon**, og det er verst når det er varmt og tørt. **C₄-planter** som mais samler opp CO₂ i egne celler og leverer den tett inntil rubisko. **CAM-planter** som kaktus åpner spalteåpningene om natten, lagrer CO₂ og bruker den når det blir lyst. Begge sparer vann, og begge betaler med litt ekstra ATP.`,
+Rubisko er tregt og tar ofte feil. Omtrent hver fjerde gang ved 25 grader fester det oksygen i stedet for CO₂, og planten må bruke energi på å rydde opp. Det heter **fotorespirasjon**, og det er verst når det er varmt og tørt. **C₄-planter** som mais samler opp CO₂ i egne celler og leverer den tett inntil rubisko. **CAM-planter** som kaktus åpner spalteåpningene om natten, lagrer CO₂ og bruker den når det blir lyst. Begge sparer vann, og begge betaler med litt ekstra ATP.`,
     { feil: "Mange kaller Calvinsyklusen en «mørkereaksjon» og tror den går om natten.", rett: "Den bruker ikke lys *direkte*, men den bruker ATP og NADPH, og de tar slutt kort tid etter at lyset blir borte. Hos de fleste planter går den om dagen." },
     { f: speilfig(), t: "De to prosessene er nesten speilbilder. Demningen av H⁺ er felles." }
   ], oppg: [
@@ -227,7 +227,7 @@ Rubisko er tregt og gjør av og til feil. Da fester det oksygen i stedet for CO�
 
 Mål hvor mye CO₂ et blad tar opp når det får stadig mer lys. Først stiger kurven, for lyset er flaskehalsen. Så flater den ut. Bladet er **lysmettet**. Nå er det noe annet som begrenser, ofte CO₂ eller temperatur, og skal farten opp, må det økes.`,
     { f: lyskurver(), t: "Regnet ut for to tenkte blad. Skyggebladet er best til venstre, solbladet til høyre." },
-    `Kurvene starter *under* null. I mørket har bladet bare celleånding og slipper ut CO₂. Der kurven krysser null, er fotosyntesen og celleåndingen like store. Det er **lyskompensasjonspunktet**. Står planten lenge under det, sulter den.
+    `Kurvene starter *under* null. I mørket har bladet bare celleånding og slipper ut CO₂. Der kurven krysser null, er fotosyntesen og celleåndingen like store. Det er **kompensasjonspunktet** for lys. Står planten lenge under det, sulter den.
 
 Skyggeplanter som gjøkesyre har tynne blader og lav celleånding. De går med overskudd i lite lys, men blir fort mettet. Solplanter bruker mer på å holde seg i gang, men kan utnytte sterkt lys.`,
     { regel: "Det vi måler utenfor bladet i lys, er **netto** fotosyntese. Bladet bruker litt selv samtidig.\n\n**brutto = netto + celleånding**\n\nCelleåndingen måles i mørket. Husk at den går hele døgnet, mens fotosyntesen bare går når det er lyst.", navn: "Brutto og netto" },
@@ -239,7 +239,7 @@ Skyggeplanter som gjøkesyre har tynne blader og lav celleånding. De går med o
 **Vann** virker på en omvei. Når det er tørt, lukker planten **spalteåpningene** for å spare vann. Da kommer det heller ikke inn CO₂. Fotosyntesen bremses lenge før det mangler vann til å spalte.
 
 **Temperatur** virker på enzymene. Lysreaksjonene merker den lite, mens Calvinsyklusen og celleåndingen er styrt av enzymer. Celleåndingen øker mer enn fotosyntesen når det blir varmt, så overskuddet blir mindre på hete dager.`,
-    { gjor: "**Tell bobler.** Legg en kvist vasspest opp ned i et glass vann med en halv teskje natron i, som gir CO₂. Sett en lampe 10, 20, 30 og 40 cm fra glasset. Vent to minutter hver gang, og tell bobler fra snittflaten i ett minutt.\n\nLyset faller omtrent med kvadratet av avstanden: Dobbel avstand gir en firedel av lyset. Tegn bobler mot $\\frac{1}{\\text{avstand}^2}$. Bruk LED-lampe, eller sett et glass vann mellom lampen og planten, ellers endrer du temperaturen også. Vasspest er en fremmed art som har gjort stor skade i norske vann: Kast den i restavfallet, aldri i naturen.", navn: "Forsøk" },
+    { gjor: "**Tell bobler.** Legg en frisk kvist av en vannplante, for eksempel hornblad fra akvariebutikken, opp ned i et glass vann med en halv teskje natron i, som gir CO₂. Sett en lampe 10, 20, 30 og 40 cm fra glasset. Vent to minutter hver gang, og tell bobler fra snittflaten i ett minutt.\n\nLyset faller omtrent med kvadratet av avstanden: Dobbel avstand gir en firedel av lyset. Tegn bobler mot $\\frac{1}{\\text{avstand}^2}$. Bruk LED-lampe, eller sett et glass vann mellom lampen og planten, ellers endrer du temperaturen også. Eldre oppskrifter bruker vasspest. Det er en fremmed art som har gjort stor skade i norske vann, og den er forbudt å selge og sette ut. Kast alltid akvarieplanter i restavfallet, aldri i naturen.", navn: "Forsøk" },
     `### Celleåndingen har også flaskehalser
 
 Celleåndingen øker med temperatur, aktivitet og vekst. Den kan måles i et **respirometer**: Man lar for eksempel spirende frø stå i et lukket rør, fanger opp CO₂-en og ser hvor mye gassen minker. Minskingen er oksygenet frøene har brukt.
@@ -248,24 +248,26 @@ For fisk i en varm elv kommer to ting samtidig. Stoffskiftet øker med temperatu
     { f: oksygenvann(), t: "Hvor mye oksygen ferskvann kan holde på når det er i likevekt med lufta." },
     `Fra 10 til 20 grader faller oksygenet fra 11,3 til 9,1 mg per liter, nesten en femdel. Samtidig kan behovet omtrent dobles. Det er derfor laks samler seg i kalde kulper i varme somrer, og det er en av grunnene til at trær langs elvebredden betyr noe.
 
-Men laksen har et triks. Forskere lot laks svømme før og etter fire uker uten mat. Vekten gikk ned med 7,3 % ved 9 °C og 8,3 % ved 18 °C. Etter fasten brukte fisken i snitt 24 % *mindre* oksygen ved 9 °C enn før, og den svømte like fort. Den hadde skrudd ned forbruket.`,
+Men laksen har et triks. Forskere lot laks svømme før og etter fire uker uten mat. Vekten gikk ned med 7,3 % ved 9 °C og 8,3 % ved 18 °C. Når den svømte sakte, brukte den etterpå 24 % *mindre* oksygen enn før ved 9 °C og 16 % mindre ved 18 °C. Toppfarten var den samme. Fisken hadde skrudd ned forbruket, men ikke mistet evnen til å svømme fort.`,
     { tenk: "Et drivhus har nok lys, nok vann og 20 grader. Eieren dobler lyset, og ingenting skjer. Hva bør hen prøve, og hvordan kan hen være sikker på at det var det som virket?", svar: "Trolig er CO₂ flaskehalsen. Hen bør øke CO₂ i en del av drivhuset og la resten stå som kontroll, med likt lys, vann og temperatur. Øker veksten bare der CO₂ er økt, er det svaret. Endres flere ting samtidig, vet hen ikke hva som virket." },
     { feil: "«Planter har fotosyntese om dagen og celleånding om natten.»", rett: "Planter har celleånding *hele* døgnet, i alle levende celler, også i røttene. Om dagen er fotosyntesen større, så det ser ut som om bare den foregår." }
   ], oppg: [
     { grad: 1, sp: "Hva er trolig den begrensende faktoren for fotosyntesen?\na) en blåveis i skogen i juli, under tette trær\nb) en potetplante på et vannet jorde midt på dagen i juni\nc) en potetplante på et uttørket jorde midt på dagen\nd) gress på plenen en solskinnsdag i mars, 2 °C", svar: "a) lys\nb) CO₂\nc) CO₂, fordi spalteåpningene er lukket av tørken\nd) temperatur" },
     { grad: 2, sp: "Les av figuren med solblad og skyggeblad. Hva er netto opptak for hvert av dem ved lysstyrke 0 og omtrent ved 400? Ved hvilken lysstyrke krysser kurvene hverandre?", svar: "Ved 0: solbladet −3, skyggebladet −0,5.\nVed 400: solbladet omtrent 14, skyggebladet omtrent 7.\nKurvene krysser rundt 110." },
     { grad: 3, sp: "En plante har brutto fotosyntese på 12 mg sukker i timen i 10 timer. Celleåndingen er 2 mg i timen hele døgnet. Hvor stort er overskuddet per døgn? Hvor mange timer med lys må planten minst ha for ikke å gå i minus?", svar: "$12 \\cdot 10 - 2 \\cdot 24 = 120 - 48 = 72$ mg.\nMinst: $12t = 48$ gir $t = 4$ timer." },
-    { grad: 4, sp: "Mathias måler bobler fra vasspest ved 10, 20 og 40 cm og får 32, 8 og 2 bobler i minuttet. Passer det med at lyset er begrensende faktor i hele området? Regn. Noor får 32, 26 og 8. Hva tyder det på?", svar: "Lyset er proporsjonalt med $\\frac{1}{d^2}$. Fra 10 til 20 cm blir lyset en firedel, og fra 20 til 40 en firedel igjen. Mathias: 32 → 8 → 2 er en firedel hver gang, så fotosyntesen følger lyset. Lyset er begrensende.\nNoor: Fra 10 til 20 cm faller tallet bare til 26. Der er planten nær lysmetning, så noe annet, trolig CO₂, begrenser nærmest lampen. Fra 20 til 40 cm faller det til under en tredel, så der er lyset blitt den viktigste flaskehalsen." },
+    { grad: 4, sp: "Mathias måler bobler fra hornblad ved 10, 20 og 40 cm og får 32, 8 og 2 bobler i minuttet. Passer det med at lyset er begrensende faktor i hele området? Regn. Noor får 32, 26 og 8. Hva tyder det på?", svar: "Lyset er proporsjonalt med $\\frac{1}{d^2}$. Fra 10 til 20 cm blir lyset en firedel, og fra 20 til 40 en firedel igjen. Mathias: 32 → 8 → 2 er en firedel hver gang, så fotosyntesen følger lyset. Lyset er begrensende.\nNoor: Fra 10 til 20 cm faller tallet bare til 26. Der er planten nær lysmetning, så noe annet, trolig CO₂, begrenser nærmest lampen. Fra 20 til 40 cm faller det til under en tredel, så der er lyset blitt den viktigste flaskehalsen." },
     { grad: 5, sp: "Sommeren blir to grader varmere, og CO₂ i lufta øker. Drøft hvordan det kan påvirke overskuddet hos en potetplante på Jæren og en laksunge i en liten bekk uten trær langs bredden. Skill mellom det du er ganske sikker på, og det som er usikkert.", svar: "Potetplanten: Mer CO₂ kan gi mer fotosyntese når lys og vann er til stede (ganske sikkert). Varmen øker celleåndingen, også om natten, og fordampingen. Blir det tørrere, lukkes spalteåpningene, og gevinsten forsvinner. På kjølige Jæren kan to grader likevel være en fordel. Summen er usikker og avhenger av nedbøren.\nLaksungen: Stoffskiftet øker, og vannet holder på mindre oksygen (sikkert). Er det nok mat og vannet fortsatt under omtrent 16–18 grader, kan den vokse fortere. Blir det varmere enn det, spiser den dårligere og går med underskudd. Uten trær varmes bekken mer. CO₂ i lufta betyr lite for den direkte.\nEt godt svar sier at den samme endringen kan være bra eller dårlig etter hva som er flaskehalsen fra før." }
   ] },
 
   { navn: "Test deg selv", km: "KM6285", inn: [
-    `Her er oppgavene blandet. Mange av dem kan løses med det samme spørsmålet: Hvor er elektronene, og hvor er karbonet?`,
+    `Her er oppgavene blandet. Spør deg selv i alle: Hvor er elektronene, og hvor er karbonet?
+
+Møter du et ukjent stoff eller en graf du ikke har sett før, så begynn med å plassere det i cellen: cytosol, matriks, indre membran, tylakoid eller stroma. Da vet du hvilke stoffer som er i nærheten, og hva som stopper først når noe blir borte.`,
+    { eks: "Et tett glass med en vannplante og en snegl står i vinduet i mange uker. Begge lever. Så settes glasset i et mørkt skap. Hva skjer, og i hvilken rekkefølge?", navn: "Slik tenker du når flere prosesser henger sammen", los: ["**Hva holder balansen i lyset?** Planten lager sukker og O₂. Sneglen og planten bruker det og gir CO₂ tilbake.", "**Hva stopper først i mørket?** Lysreaksjonene, med det samme. Så Calvinsyklusen, når ATP og NADPH er brukt opp.", "**Hva fortsetter?** Celleåndingen hos begge. O₂ synker, CO₂ stiger.", "**Hvem får det verst først?** Begge trenger O₂. Sneglen har høyere stoffskifte per gram, men planten er størst, og bakterier som bryter ned døde blader, bruker også oksygen.", "**Svar:** Oksygenet tar slutt før sukkeret. Glasset dør av kvelning, ikke av sult."] },
     { tab: [["", "Fotosyntese", "Celleånding"], ["Energien kommer fra", "lys", "elektroner i maten"], ["Elektronene kommer fra", "vann", "glukose, fett"], ["Bæreren", "NADPH", "NADH, FADH₂"], ["H⁺ samles", "inne i tylakoiden", "i mellomrommet"], ["Siste mottaker", "NADP⁺", "O₂"], ["Karbonet går", "fra CO₂ til sukker", "fra sukker til CO₂"]], t: "Likt og ulikt. Dekk til den ene kolonnen og prøv å huske den." },
-    { eks: "Et tett glass med vasspest og en snegl står i vinduet i mange uker. Begge lever. Så settes glasset i et mørkt skap. Hva skjer, og i hvilken rekkefølge?", navn: "Slik tenker du når flere prosesser henger sammen", los: ["**Hva holder balansen i lyset?** Planten lager sukker og O₂. Sneglen og planten bruker det og gir CO₂ tilbake.", "**Hva stopper først i mørket?** Lysreaksjonene, med det samme. Så Calvinsyklusen, når ATP og NADPH er brukt opp.", "**Hva fortsetter?** Celleåndingen hos begge. O₂ synker, CO₂ stiger.", "**Hvem får det verst først?** Begge trenger O₂. Sneglen har høyere stoffskifte per gram, men planten er størst, og bakterier som bryter ned døde blader, bruker også oksygen.", "**Svar:** Oksygenet tar slutt før sukkeret. Glasset dør av kvelning, ikke av sult."] },
     `### Skriv kjeden
 
-På prøver taper mange poeng fordi de hopper over ledd. «Cyanid er giftig fordi det stopper celleåndingen» er sant, men forklarer ingenting. Skriv hele kjeden, og bruk *derfor* og *fordi* mellom leddene:
+På prøver taper mange poeng fordi de hopper over ledd. «Cyanid er giftig fordi det stopper celleåndingen» er sant, men forklarer ingenting. Skriv hele kjeden, med *derfor* og *fordi*:
 
 - Cyanid fester seg til det siste komplekset i transportkjeden.
 - Derfor kan ikke elektronene gå videre til oksygen.
@@ -278,11 +280,11 @@ Det er seks korte setninger, og hvert ledd følger av det forrige. Mangler ett, 
 
 ### Regnskapet for en laks
 
-Hvor lenge varer en nistepakke på 6 kilo? Vi kan regne et overslag. Si at laksen har 10 % fett og 20 % protein. Tallene varierer, men dette er vanlig for laks som nettopp er kommet fra havet. Fett gir omtrent 37 kJ per gram og protein omtrent 17.
+Hvor lenge varer en nistepakke på 6 kilo? Si at laksen har 10 % fett og 20 % protein, som er vanlig når den kommer fra havet. Fett gir omtrent 37 kJ per gram og protein omtrent 17.
 
 $$600 \\text{ g} \\cdot 37 + 1200 \\text{ g} \\cdot 17 = 42\\,600 \\text{ kJ}$$
 
-Bruker den 51 %, er det nesten 22 000 kJ på vandring, slåssing og rogn. Det er like mye som det et menneske får i seg på omtrent to dager. Laksen lever av det i et halvt år, og svømmer mot strømmen mens den gjør det.
+Bruker den 51 %, er det nesten 22 000 kJ på vandring, slåssing og rogn. Det er like mye som det et menneske får i seg på omtrent to dager. Laksen lever av det i et halvt år.
 
 Hvordan er det mulig? Den holder samme temperatur som vannet, og trenger ikke bruke energi på å holde varmen. Og den skrur ned stoffskiftet når maten er borte.
 
@@ -290,8 +292,8 @@ Hvordan er det mulig? Den holder samme temperatur som vannet, og trenger ikke br
 
 En laks som har gytt og kommet seg ut igjen, har et **gytemerke** i skjellet: et ujevnt bånd der kanten ble tært bort, og nye ringer utenfor. Slik vet forskerne hvem som har gytt før. Knut Dahl regnet ut at bare omtrent én av tusen laks rakk å gyte tre ganger.
 
-I Tana er det annerledes. Der har forskere lest skjell fra laks som har gytt opptil fem ganger, og de har funnet 120 ulike livsløp når man teller år i elva, år i havet og antall gytinger. Samme art, samme hav, 120 måter å leve på.`,
-    { tab: [["En art", "En stamme", "Et sted"], ["All laks har de samme enzymene og de samme mitokondriene.", "Tanalaksen har 120 ulike livsløp. Mange elver har bare noen få.", "En elv med strie fosser og lang vei krever en annen nistepakke enn en kort elv."]], t: "Tre svar, etter kapittel 2." },
+I Tana har forskere lest skjell fra laks som har gytt opptil fem ganger. De fant 120 ulike livsløp da de telte år i elva, år i havet og antall gytinger. Samme art, 120 måter å leve på.`,
+    { tab: [["En art", "En stamme", "Et sted"], ["All laks har de samme enzymene og de samme mitokondriene.", "Tanalaksen har 120 ulike livsløp, andre bare noen få.", "En lang og stri elv krever en større nistepakke enn en kort."]], t: "Tre svar, etter kapittel 2." },
     `Hvorfor blir én laks i havet i ett år og en annen i fire? Begge har de samme enzymene. Forskjellen må ligge i oppskriftene, og de er neste kapittel.`
   ], oppg: [
     { grad: 1, sp: "Hvor blir det av disse atomene?\na) karbonet i sukkeret du spiser\nb) oksygenet du puster inn\nc) oksygenet i vannet planten tar opp", svar: "a) Det blir til CO₂ som du puster ut (hvis sukkeret forbrennes).\nb) Det blir til vann i mitokondriene.\nc) Det slippes ut som O₂." },

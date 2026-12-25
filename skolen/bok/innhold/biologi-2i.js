@@ -154,7 +154,7 @@ Naturvitenskapen kan si hva hvert tonn gjør. Den kan ikke si hvem som bør ta r
     `78 prosent av lufta er nitrogen. Hver plante står altså i et hav av det, og likevel er mangel på nitrogen noe av det vanligste en plante kan lide av. Grunnen er at atomene i N₂ er bundet sammen med en trippelbinding som nesten ingen kan bryte.
 
 Nesten alt nitrogen i kroppen din har vært innom en bakterie eller en fabrikk.`,
-    { f: nkrets(), t: "Nitrogenets kretsløp. Bakterier gjør alt unntatt opptaket i planter og dyr." },
+    { f: nkrets(), t: "Nitrogenets kretsløp. Mikroorganismer står for alt i jorda. Planter og dyr tar bare opp det de trenger." },
     `- **Fiksering:** Noen bakterier og arkeer har enzymet nitrogenase og lager ammonium av N₂. De lever fritt eller i **rotknoller** på erter, kløver og or. Planten betaler med sukker.
 - **Nedbryting** (ammonifikasjon): Døde rester og urin blir til ammonium.
 - **Nitrifikasjon:** Bakterier *spiser* ammonium og lager nitrat, NO₃⁻. Det krever oksygen.

@@ -24,7 +24,7 @@ Ingen laks har bestemt seg for å bli mindre. Ingen har lært det av foreldrene.
 I dette kapitlet skal du lære å *regne* på det. Da må du slutte å se på én familie om gangen og se på hele elva.`
   ],
   del: [
-  { navn: "Et felles genlager", ferd: ["bi2-hardyweinberg"], antall: [2, 1, 1, 1, 1], inn: [
+  { navn: "Et felles genlager", ferd: ["bi2-hardyweinberg"], antall: [2, 1, 1, 1, 0], inn: [
     `Mange tror at dominante alleler blir vanligere og vanligere til de tar over. En britisk statistiker lurte på nettopp det i 1908: Hvis korte fingre er dominant, hvorfor har ikke tre av fire korte fingre?
 
 Biologen Reginald Punnett tok spørsmålet med til en venn han spilte cricket med, matematikeren G.H. Hardy. Hardy løste det på noen linjer og skrev nesten unnskyldende i tidsskriftet *Science* at han hadde trodd biologer kjente dette enkle poenget fra før. Legen Wilhelm Weinberg i Stuttgart hadde kommet fram til det samme noen måneder tidligere.
@@ -83,7 +83,7 @@ Slik er det med alleler også. Hvilke av dem som havner i de eggene som overleve
 
 ### Prøv selv
 
-Programmet under lar en bestand på $N$ individer leve i mange generasjoner. Hvert år trekkes $2N$ alleler fra genlageret. Ingen genotype er bedre enn en annen.`,
+Programmet under lar en bestand på $N$ individer leve i mange generasjoner. For hver generasjon trekkes $2N$ alleler fra genlageret. Ingen genotype er bedre enn en annen.`,
     { f: F.kode(["import random", "random.seed(6)", "", "def drift(N, p, generasjoner):", "    kurve = [p]", "    for g in range(generasjoner):", "        antall = 0", "        for i in range(2 * N):", "            if random.random() < p:", "                antall = antall + 1", "        p = antall / (2 * N)", "        kurve.append(p)", "    return kurve", "", "for N in [10, 100, 1000]:", "    for forsok in range(5):", "        k = drift(N, 0.5, 40)", "        print(N, k[10], k[40])"], { ut: ["10 0.4 0.85", "10 0.65 0.0", "10 0.95 1.0", "…"] }), t: "Linjen som begynner med «if random.random()», er hele biologien: Hvert allel i neste generasjon er A med sannsynlighet $p$. Tallet i «seed» gjør at du får de samme tilfeldige tallene hver gang." },
     { f: driftfig(0) },
     { f: driftfig(1) },
@@ -129,7 +129,7 @@ Da skjer **naturlig utvalg**, også kalt seleksjon, helt av seg selv. Ingen fugl
 
 **Fitness** er hvor mange levedyktige avkom et individ bidrar med, sammenlignet med de andre. Den sterkeste i skogen har fitness null hvis den ikke får unger. Og fitness gjelder *der og da*. Noen år senere kom det svært mye regn på Daphne. Da var det de små frøene det ble mye av, og utvalget snudde.`,
     { f: utvalgfig(), t: "Tre retninger utvalget kan ta. Den vannrette aksen er en egenskap, for eksempel størrelse." },
-    `**Rettet** utvalg flytter hele fordelingen, slik tørken gjorde. **Stabiliserende** utvalg gjør at midten klarer seg best. Fødselsvekt er et eksempel. **Splittende** utvalg favoriserer begge ytterkantene. Hanner av laks er nær det siste: Noen blir store og slåss om hunnene. Andre blir kjønnsmodne som små parr i elva og sniker seg til å befrukte egg. De middels store hannene gjør det dårligst av begge deler.
+    `**Rettet** utvalg flytter hele fordelingen, slik tørken gjorde. **Stabiliserende** utvalg gjør at midten klarer seg best. Fødselsvekt er et eksempel. **Splittende** utvalg favoriserer begge ytterkantene. Hanner av laks er nær det siste: Noen blir store og slåss om hunnene. Andre blir kjønnsmodne som små parr i elva og sniker seg til å befrukte egg. De middels store hannene gjør det dårligst av begge deler. (*Rettet seleksjon* betyr det samme som rettet utvalg.)
 
 **Seksuelt utvalg** gjelder egenskaper som gir flere partnere, som kroken på kjeven til en laksehann. **Kunstig utvalg** er når mennesker velger foreldrene. Slik er oppdrettslaksen blitt til. Siden 1970-tallet har avlen valgt de som vokser raskest.`,
     { eks: "E-allelet har frekvensen 0,7 i en elv og L 0,3. Et år overlever 60 % av EE fram til gyting, 80 % av EL og 100 % av LL (målt mot den beste). Hva er frekvensen av L blant dem som gyter?", navn: "Regn ut ett år med utvalg", los: ["**Før:** EE $0{,}49$, EL $0{,}42$, LL $0{,}09$.", "**Gang med overlevelsen:** EE $0{,}49 \\cdot 0{,}6 = 0{,}294$. EL $0{,}42 \\cdot 0{,}8 = 0{,}336$. LL $0{,}09 \\cdot 1 = 0{,}09$.", "**Sum:** $0{,}294 + 0{,}336 + 0{,}09 = 0{,}72$. Så stor del er igjen.", "**L blant de gjenlevende:** hele LL og halve EL: $\\frac{0{,}09 + 0{,}168}{0{,}72} \\approx 0{,}358$.", "**Svar:** Fra 0,30 til 0,36 på én generasjon. Fortsetter det likt, er L over 0,60 etter fem generasjoner."] },
@@ -180,6 +180,12 @@ Likevel regnes den som *samme art*. Den kan få avkom med sjølaks, og det vet v
 
 **Før** befruktning: ulik tid, ulikt sted, ulik sang eller duft, eller kjønnsceller som ikke kjenner hverandre igjen. **Etter:** Fosteret dør, eller avkommet er svakt eller sterilt, som muldyret.
 
+### Én blir mange
+
+Kommer en art til et sted med mange ledige nisjer, kan den bli til flere arter på kort tid. Det heter **adaptiv radiasjon**. Finkene på Galápagos stammer fra én art som kom dit for rundt to millioner år siden. Nå er de rundt sytten, med hvert sitt nebb.
+
+To arter kan også forme *hverandre*, som en parasitt og verten den lever på. Det heter **koevolusjon**. Blir den ene litt bedre, får den andre et nytt press på seg.
+
 ### Når kromosomene dobles
 
 Hos planter kan en ny art oppstå nesten på én dag. Hvis alle kromosomene dobles, heter det **polyploidi**. Planten kan da ikke lenger få fruktbare avkom med dem den kom fra. Brødhvete er blitt til slik, i to omganger. Hos dyr er det sjeldent. Men forfaren til alle laksefisker fikk hele arvestoffet doblet for rundt 80–100 millioner år siden, og sporene ligger i genene deres ennå.`,
@@ -222,7 +228,7 @@ Blodtyper endrer seg også gradvis, men i *andre retninger*. Det samme gjelder e
 
 Mennesket har levd i Afrika i omtrent 300 000 år. De fleste som bor utenfor, stammer fra grupper som dro ut for rundt 60 000 år siden. Det er kort tid. Og folk har flyttet, handlet og fått barn med hverandre hele veien. Genflyten har aldri stoppet lenge nok.
 
-Afrika har den største genetiske variasjonen av alle verdensdeler. «Svart» er derfor den gruppen som gir minst mening biologisk, selv om den for mange er den mest selvsagte.`,
+Afrika har den største genetiske variasjonen av alle verdensdeler. To mennesker fra hver sin kant av Afrika kan være mer ulike i arvestoffet enn en fra Norge og en fra Japan. Å samle alle med mørk hud i én gruppe gir derfor liten mening biologisk, selv om inndelingen virker selvsagt for mange.`,
     { eks: "To grupper er like store. Et allel har frekvensen 0,6 i den ene og 0,5 i den andre. Hvor stor del av variasjonen ligger *mellom* dem? Sammenlign med to grupper der den er 0,9 og 0,2.", navn: "Regn ut hvor ulike to grupper er", los: ["**Mål variasjon** med andelen heterozygote, $2pq$.", "**Inne i gruppene:** $2 \\cdot 0{,}6 \\cdot 0{,}4 = 0{,}48$ og $2 \\cdot 0{,}5 \\cdot 0{,}5 = 0{,}50$. Snitt 0,49.", "**Slått sammen:** $p = 0{,}55$ gir $2 \\cdot 0{,}55 \\cdot 0{,}45 = 0{,}495$.", "**Mellom:** $\\frac{0{,}495 - 0{,}49}{0{,}495} \\approx 0{,}01 = 1\\,\\%$. Gruppene er nesten like.", "**Den andre:** Inne i: 0,18 og 0,32, snitt 0,25. Slått sammen: 0,495. Mellom: $\\frac{0{,}245}{0{,}495} \\approx 49\\,\\%$.", "**Til sammenligning:** Mellom småblank og sjølaks i Namsen er tallet 24 %. Mellom mennesker fra ulike verdensdeler er det 3–5 % med lignende målinger."] },
     `### Hva er sant, og hva er ikke?
 
@@ -246,7 +252,7 @@ Leger spør av og til hvor familien din kommer fra. Det kan være nyttig, for no
   { navn: "Test deg selv", km: "KM6286", inn: [
     `I evolusjon er det lett å fortelle en god historie og vanskelig å vise at den er sann. Derfor er det tallene som teller i dette kapitlet.`,
     { tab: [["Du ser …", "Spør …"], ["andel *individer* med recessiv egenskap", "er det $q^2$? Ta kvadratroten"], ["færre heterozygoter enn ventet", "to stammer blandet? innavl?"], ["samme endring i mange bestander", "utvalg"], ["ulik endring i små bestander", "drift"], ["to bestander blir likere", "genflyt"], ["to grupper møtes, men parer seg ikke", "artsdanning"]], t: "Fra spor til spørsmål." },
-    { eks: "Et arkiv har skjell fra 150 laks i en elv i 1980: 24 EE, 72 EL, 54 LL. Fra 2010 finnes 150 til: 44 EE, 74 EL, 32 LL. Har genlageret endret seg, og kan det være drift?", navn: "Fra to konvoluttbunker til et svar", los: ["**L i 1980:** $\\frac{2 \\cdot 54 + 72}{300} = 0{,}60$. **L i 2010:** $\\frac{2 \\cdot 32 + 74}{300} = 0{,}46$.", "**Tell alleler:** 1980: 180 L og 120 E. 2010: 138 L og 162 E. Til sammen 318 L og 282 E av 600.", "**Forventet hvis ingenting er endret:** 159 L og 141 E begge årene.", "**Test:** $\\chi^2 = \\frac{21^2}{159} \\cdot 2 + \\frac{21^2}{141} \\cdot 2 \\approx 11{,}8$. Over 3,84 (1 frihetsgrad).", "**Tolk:** Endringen er ikke bare flaks i hvilke *skjell* vi trakk. Men den kan være drift i *elva*.", "**Simuler:** Tretti år er omtrent fem laksegenerasjoner. Med $N = 200$ og start på 0,6 ble endringen så stor i under 1 % av 4000 kjøringer. Med $N = 50$ skjedde det i 22 %.", "**Svar:** Genlageret har endret seg. I en stor bestand er drift en dårlig forklaring. I en svært liten er den god nok. Vi må vite hvor mange som gyter."] },
+    { eks: "Et arkiv har skjell fra 150 laks i en elv i 1980: 24 EE, 72 EL, 54 LL. Fra 2010 finnes 150 til: 44 EE, 74 EL, 32 LL. Har genlageret endret seg, og kan det være drift?", navn: "Fra to konvoluttbunker til et svar", los: ["**L i 1980:** $\\frac{2 \\cdot 54 + 72}{300} = 0{,}60$. **L i 2010:** $\\frac{2 \\cdot 32 + 74}{300} = 0{,}46$.", "**Tell alleler:** 1980: 180 L og 120 E. 2010: 138 L og 162 E. Til sammen 318 L og 282 E av 600.", "**Forventet hvis ingenting er endret:** 159 L og 141 E begge årene.", "**Test:** $\\chi^2 = \\frac{21^2}{159} \\cdot 2 + \\frac{21^2}{141} \\cdot 2 \\approx 11{,}8$. Over 3,84 (1 frihetsgrad).", "**Tolk:** Endringen er ikke bare flaks i hvilke *skjell* vi trakk. Men den kan være drift i *elva*.", "**Simuler:** Tretti år er omtrent fem laksegenerasjoner. Med $N = 200$ og start på 0,6 ble endringen så stor i omtrent 1 % av 4000 kjøringer. Med $N = 50$ skjedde det i 22 %.", "**Svar:** Genlageret har endret seg. I en stor bestand er drift en dårlig forklaring. I en svært liten er den god nok. Vi må vite hvor mange som gyter."] },
     `### Fire forklaringer, i rekkefølge
 
 Når en oppgave spør *hvorfor* en bestand har endret seg, gå gjennom de fire kreftene og skriv hva som taler for og mot hver av dem: mutasjon (nesten alltid for sakte alene), drift (hvor stor er bestanden?), genflyt (kommer det noen utenfra?) og utvalg (hvem får flest avkom, og hvorfor?). Da viser du at du ikke har grepet den første forklaringen som passet.

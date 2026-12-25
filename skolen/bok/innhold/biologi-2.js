@@ -18,7 +18,7 @@ const fig = (b, h, inni, alt, maks) => F.svg(b + 8, h + 8, `<g transform="transl
 const inn = (svg, x, y, b, h, ekstra = "") => svg.replace(/^<svg [^>]*?viewBox="([^"]*)"[^>]*>/, (_, v) => `<svg x="${rd(x)}" y="${rd(y)}" width="${rd(b)}" height="${rd(h)}" viewBox="${v}" ${ekstra}>`);
 const seri = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join("");
 const terning = fro => { let k = fro; return () => (k = (k * 16807) % 2147483647) / 2147483647; };
-const flytkort = (l, o = {}) => { const n = l.length, b = o.b || 640 / n - 22, h = o.h || 84, H = h + 8, sk = o.s || rd(Math.min(18, (b - 14) / (.475 * Math.max(...l.flatMap(x => x[0].split("\n").map(t => t.length)))))); return fig(n * (b + 26) - 26, H, l.map(([t, f], i) => R(i * (b + 26), 4, b, h, f, 8, 2) + TX(i * (b + 26) + b / 2, 4 + h / 2 + 6 - (t.split("\n").length - 1) * 11, t, { s: sk }) + (i ? pil(i * (b + 26) - 24, 4 + h / 2, i * (b + 26) - 3, 4 + h / 2, S, 2.8) : "")).join(""), o.alt || l.map(x => x[0].replace(/\n/g, " ")).join(", så "), o.maks || 600); };
+const flytkort = (l, o = {}) => { const n = l.length, b = o.b || 640 / n - 22, h = o.h || 84, H = h + 8, sk = o.s || rd(Math.min(18, (b - 14) / (.54 * Math.max(...l.flatMap(x => x[0].split("\n").map(t => t.length)))))); return fig(n * (b + 26) - 26, H, l.map(([t, f], i) => R(i * (b + 26), 4, b, h, f, 8, 2) + TX(i * (b + 26) + b / 2, 4 + h / 2 + 6 - (t.split("\n").length - 1) * 11, t, { s: sk }) + (i ? pil(i * (b + 26) - 24, 4 + h / 2, i * (b + 26) - 3, 4 + h / 2, S, 2.8) : "")).join(""), o.alt || l.map(x => x[0].replace(/\n/g, " ")).join(", så "), o.maks || 600); };
 const blande = (a, b, t) => "#" + [0, 2, 4].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - t) + parseInt(b.slice(i, i + 2), 16) * t).toString(16).padStart(2, "0")).join("");
 const lapper = (l, alt) => fig(640, l.length * 58 + 4, l.map(([a, b, f], i) => R(2, 4 + i * 58, 176, 50, f, 7, 2) + TX(90, 35 + i * 58, a, { s: 19, f: MORK }) + TX(194, b.includes("\n") ? 24 + i * 58 : 35 + i * 58, b, { s: 18, a: "start", v: 500 })).join(""), alt, 620);
 /* Diagram: { x: [fra, til, steg], y: […], xn, yn, serier: [{ p, f, navn, sted, punkt, linje, glatt, stiplet, feil }], b, h, soner: [[x0, x1, farge, navn]], xt } */
@@ -123,11 +123,16 @@ const ORD = {
   "enzym": "Protein som får en bestemt kjemisk reaksjon til å gå raskere uten å bli brukt opp.",
   "epigenetikk": "Kjemiske merker som endrer hvordan gener brukes, uten at rekkefølgen på basene endres.",
   "eutrofiering": "At vann får for mye næring, så alger blomstrer og oksygenet blir brukt opp.",
-  "evolusjon": "At arveanleggene i en bestand endrer seg over generasjoner.",
+  "evolusjon": "At allelfrekvensene i en bestand endrer seg over generasjoner.",
   "fagfellevurdering": "At andre forskere leser en artikkel kritisk før den blir publisert.",
   "fangst–gjenfangst": "Metode som anslår antall ved å merke dyr og fange på nytt.",
   "feilvandrer": "Laks som gyter i en annen elv enn den den vokste opp i. De fleste finner tilbake til sin egen.",
   "fenotype": "Egenskapene som synes eller kan måles.",
+  "koevolusjon": "At to arter former utviklingen til hverandre.",
+  "adaptiv radiasjon": "At én art gir opphav til flere på kort tid, i ulike nisjer.",
+  "gyldighet": "Om du måler det du faktisk lurer på. Kalles også validitet.",
+  "pålitelighet": "Om du får omtrent samme svar når målingen gjentas. Kalles også reliabilitet.",
+  "systematisk feil": "En feil som trekker alle målingene samme vei.",
   "fitness": "Hvor mange levedyktige avkom et individ bidrar med, sammenlignet med de andre.",
   "flaskehals": "At en bestand en tid er svært liten og mister variasjon.",
   "forvaltning": "Å bestemme hvordan naturen skal brukes og tas vare på.",
@@ -195,7 +200,6 @@ const ORD = {
   "ligase": "Enzymet som limer sammen biter av DNA.",
   "livsstrategi": "Hvordan en art fordeler kreftene på egen vekst og på avkom.",
   "logistisk vekst": "Vekst som bremses når bestanden nærmer seg bæreevnen.",
-  "lyskompensasjonspunkt": "Lysstyrken der fotosyntesen og celleåndingen er like store.",
   "lysreaksjonene": "Den delen av fotosyntesen der lys gir ATP og NADPH, og vann spaltes til oksygen.",
   "lystgass": "Gassen N₂O. Varmer rundt 270 ganger så mye som CO₂ per kilo.",
   "metaanalyse": "En studie som regner sammen resultatene fra mange tidligere studier.",
@@ -302,7 +306,7 @@ I denne boka stiller vi konvoluttene ett spørsmål i hvert kapittel. Noen av sv
 På konvolutten er det felt for elv, dato, lengde, vekt og kjønn. Det er ikke noe felt for hva en laks *er*. Er den en **art**, som det finnes hundretusener av? En **stamme**, som bare finnes i én elv? Eller hører elva selv med, så laksen er et **sted** like mye som et dyr? Det høres kanskje ut som ordkløveri. Men svaret avgjør hva som er borte når en elv blir tom, og om det kan erstattes.`
   ],
   del: [
-  { navn: "Fra undring til forsøk", ferd: ["bi2-problemstilling"], antall: [2, 1, 1, 1, 1], inn: [
+  { navn: "Fra undring til forsøk", ferd: ["bi2-problemstilling"], antall: [2, 1, 1, 1, 0], inn: [
     { f: stengtkart(), side: true, t: "Sju av de 33 elvene (rødt). Tana har vært stengt siden 2021." },
     `Hvorfor kommer det færre laks tilbake fra havet? Spørsmålet er viktig, og det er umulig å svare på. Det er for vidt.
 
@@ -355,7 +359,7 @@ Snittet er 48 cm før og 42 cm etter. Det holder ikke som svar, for gruppene ove
 
 $$s = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n - 1}}$$
 
-Vi deler på $n - 1$ fordi et lite utvalg sjelden får med de mest ekstreme verdiene. Uten den lille rettelsen ville spredningen blitt anslått for liten.`,
+Vi deler på $n - 1$ fordi avvikene måles fra utvalgets *eget* snitt. Det ligger alltid litt nærmere målingene enn det sanne snittet gjør. Uten den lille rettelsen ville spredningen blitt anslått for liten.`,
     { eks: "Regn ut standardavviket for den første gruppen: 44, 46, 47, 48, 48, 49, 50, 52 cm.", navn: "Standardavvik for hånd", los: ["**Snitt:** $\\frac{384}{8} = 48$.", "**Avvik fra snittet:** −4, −2, −1, 0, 0, 1, 2, 4. Summen skal bli null. Den er en gratis kontroll.", "**Kvadrer og legg sammen:** $16 + 4 + 1 + 0 + 0 + 1 + 4 + 16 = 42$.", "**Del på $n - 1$:** $\\frac{42}{7} = 6$.", "**Kvadratroten:** $s = \\sqrt{6} \\approx 2{,}4$ cm. Den andre gruppen gir på samme måte $s = \\sqrt{\\frac{82}{7}} \\approx 3{,}4$ cm."] },
     `Er målingene **normalfordelte**, altså formet som en klokke rundt snittet, ligger omtrent 68 % innenfor ett standardavvik og 95 % innenfor to. Med 48 ± 2,4 cm ventet vi altså at 95 % av fiskene fra den første perioden var mellom 43 og 53 cm.
 
@@ -365,7 +369,7 @@ Standardavviket sier hvor ulike *fiskene* er. Det blir ikke mindre av å måle f
 
 $$SE = \\frac{s}{\\sqrt{n}}$$
 
-For den første gruppen er den $\\frac{2{,}45}{\\sqrt{8}} \\approx 0{,}87$ cm. Det sanne snittet ligger med omtrent 95 % sikkerhet innenfor to standardfeil, altså 48,0 ± 1,7 cm. Skal du halvere usikkerheten, må du måle fire ganger så mange, for det er kvadratroten av $n$ som teller.`,
+For den første gruppen er den $\\frac{2{,}45}{\\sqrt{8}} \\approx 0{,}87$ cm. Det sanne snittet ligger med omtrent 95 % sikkerhet innenfor to standardfeil, altså 48,0 ± 1,7 cm. (To er en tommelfingerregel som passer best for større utvalg. Med bare åtte fisk er spennet egentlig litt bredere.) Skal du halvere usikkerheten, må du måle fire ganger så mange, for det er kvadratroten av $n$ som teller.`,
     { f: sdsefig(), t: "De samme tallene med to slags feilfelt. Figurteksten må si hvilket du har brukt." },
     { feil: "Mange velger det korteste feilfeltet fordi det ser best ut.", rett: "Standardavviket viser hvor ulike individene er. Standardfeilen viser hvor sikkert snittet er. Begge er riktige, men de svarer på hvert sitt spørsmål. Uten forklaring er feilfeltet verdiløst." },
     `### Kan det være flaks?
@@ -408,9 +412,9 @@ Dette er ikke et bevis. Men det er en kjede der hvert ledd kunne ha brutt sammen
 
 Et **utvalg** er dem du faktisk måler. Alt du sier om resten av bestanden, bygger på at utvalget ligner den. Skjellene er samlet av folk som fisket. Fisker de med grove garn, tar de mest stor laks. Fiskes det bare i juli, mangler laksen som kom i mai. Sender noen bare inn skjell fra fisk de er stolte av, er de små borte.
 
-Det beste er et **tilfeldig utvalg**, der alle har like stor sjanse for å komme med. Går det ikke, må du kjenne skjevheten og si hvilken vei den trekker. Er skjevheten den *samme* hele tiden, kan du likevel sammenligne år med år.
-
-### Å lese en forskningsartikkel
+Det beste er et **tilfeldig utvalg**, der alle har like stor sjanse for å komme med. Går det ikke, må du kjenne skjevheten og si hvilken vei den trekker. Er skjevheten den *samme* hele tiden, kan du likevel sammenligne år med år.`,
+    { regel: "**Tilfeldige feil** går litt opp og litt ned: Linjalen legges ikke likt hver gang. Flere målinger hjelper.\n\n**Systematiske feil** går samme vei hver gang: Vekten viser alltid 2 gram for mye. Flere målinger hjelper *ikke*.\n\nEn måling er **pålitelig** (*reliabel*) når du får omtrent det samme om igjen. Den er **gyldig** (*valid*) når den måler det du faktisk lurer på. Den kan være pålitelig uten å være gyldig.", navn: "To slags feil og to krav" },
+    `### Å lese en forskningsartikkel
 
 Du trenger ikke å forstå alt. Les i denne rekkefølgen:
 
@@ -454,7 +458,7 @@ Skjellesing er eldre enn oppdrett, DNA-analyser og datamaskiner. I årene 1907�
 
 Dahl telte ringer. Han fant at laksungene er to til fem år når de går ut, «sørpå yngre, nordpå eldre». Etter én vinter i havet veide laksen fra Vestlandet omtrent 2 kg, etter to vintre 5 kg og etter tre 10 kg. Og laksen i ulike elver var «meget forskjellig både av form og av størrelse».
 
-Han fortalte også om merkeforsøk. I Norge var 6708 laks blitt merket og sluppet. 221 ble fanget igjen, og nesten alle ble funnet i den elva de var merket i.
+Han fortalte også om et eldre merkeforsøk. I 1890-årene lot fiskeriinspektør Landmark merke 6708 gytelaks i norske elver. 221 ble fanget igjen. Noen ble tatt i sjøen. De som ble tatt i en elv, hadde nesten alle gått tilbake til den de var merket i.
 
 Så: Hva er en laks? Vi lar de tre svarene stå ved siden av hverandre, og fyller på etter hvert kapittel.`,
     { tab: [["En art", "En stamme", "Et sted"], ["All laks fra Sør- og Midt-Norge fikk dårligere vekst samtidig. De deler hav og skjebne.", "Laksen er lenger i elva i nord enn i sør, og ulik fra elv til elv.", "Merket laks blir nesten alltid funnet igjen i sin egen elv."]], t: "Tre svar, etter kapittel 1." },
@@ -465,7 +469,7 @@ Før vi kan svare på det, må vi vite hva som holder en laks i live. Neste kapi
     { grad: 1, sp: "Se på de tre skjellene over. Hvor mange vintre har hver av laksene vært i elva og i havet? Hvilken av dem var trolig størst da den ble fanget?", svar: "A: to vintre i elva og én i havet. B: fire i elva og to i havet. C: tre i elva og tre i havet.\nC var trolig størst, for det er i havet laksen vokser mest. Hvor stor den ble, avhenger også av hvor fort den vokste." },
     { grad: 1, sp: "Skriv nullhypotesen til denne hypotesen: «Karse som får musikk, vokser fortere enn karse som ikke får det.»", svar: "Karse som får musikk, vokser like fort som karse som ikke får det. (Musikk har ingen virkning på veksten.)" },
     { grad: 2, sp: "En gruppe måler 25 blader og får s = 10 mm. Hva er standardfeilen? Hva blir den omtrent hvis de måler 100 blader med samme spredning?", svar: "$\\frac{10}{\\sqrt{25}} = 2$ mm. Med 100 blader: $\\frac{10}{\\sqrt{100}} = 1$ mm. Fire ganger så mange målinger gir halv standardfeil." },
-    { grad: 3, sp: "I Knut Dahls merkeforsøk ble 221 av 6708 laks fanget igjen. Hvor mange prosent er det? Nesten alle ble funnet i elva der de var merket. Kan vi være sikre på at de andre 6487 også dro hjem?", svar: "$\\frac{221}{6708} \\approx 3{,}3\\,\\%$.\nNei. De andre ble ikke funnet. De kan ha dødd, mistet merket, blitt fanget uten at noen meldte fra, eller dratt til en annen elv der det var få fiskere. Fiskes det mest i elver der det alt er merket laks, finner man også flest der. Resultatet støtter at laksen vender hjem, men det beviser det ikke alene." },
+    { grad: 3, sp: "I merkeforsøket fra 1890-årene ble 221 av 6708 laks fanget igjen. Hvor mange prosent er det? Av dem som ble tatt i en elv, var nesten alle tilbake i elva der de var merket. Kan vi være sikre på at de andre 6487 også dro hjem?", svar: "$\\frac{221}{6708} \\approx 3{,}3\\,\\%$.\nNei. De andre ble ikke funnet. De kan ha dødd, mistet merket, blitt fanget uten at noen meldte fra, eller dratt til en annen elv der det var få fiskere. Fiskes det mest i elver der det alt er merket laks, finner man også flest der. Resultatet støtter at laksen vender hjem, men det beviser det ikke alene." },
     { grad: 4, sp: "En kaffeprodusent betaler en studie som viser at de som drikker kaffe, lever lenger. 400 000 mennesker er med, og p < 0,001. Skriv tre kritiske spørsmål, og si for hvert hva som ville gjort deg tryggere.", svar: "Eksempel:\n1. Er det årsak? De som er syke, slutter ofte å drikke kaffe. Tryggere hvis de syke er holdt utenfor, og folk er fulgt over tid.\n2. Hvor stor er forskjellen? Med 400 000 deltakere blir selv en bitteliten forskjell signifikant. Tryggere hvis tallet er oppgitt i år eller prosent.\n3. Hvem betalte? Det gjør ikke resultatet galt, men uvelkomne funn kan ha blitt liggende i skuffen. Tryggere hvis studien var meldt inn på forhånd og andre uten bånd til bransjen har funnet det samme." },
     { grad: 5, sp: "«Nå teller rett og slett hver laks», sa direktøren da elvene ble stengt. Direktoratet stengte uten høring og før de var sikre på hvorfor det kom lite laks. Drøft om det var riktig å stenge da, ut fra det man visste 21. juni 2024. Hva taler for, hva taler imot, og hva slags kunnskap ville ha endret svaret ditt?", svar: "For: Fangstene var langt under halvparten av det vanlige i mange elver, selv om forholdene for fiske var gode. Laks som drepes i juni, kan ikke gyte i oktober, og det kan ikke gjøres om. Å vente til vanlig vurdering i juli kunne vært for sent.\nImot: Laksen kunne være forsinket og ikke borte. Stengingen rammer folk som lever av fisket eller har betalt for det, og den fjerner ikke årsaken hvis den ligger i havet. Uten høring fikk de berørte ikke sagt sitt.\nKunnskap som ville endret svaret: tellinger fra kameraer i elvene, om laksen kom sent i naboland, og hvor nær elvene var målet for gytefisk.\nEt godt svar skiller mellom det som var *kjent* da, og det man vet etterpå, og sier hvilken verdi som veier tyngst." }
   ] }

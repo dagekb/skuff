@@ -4,7 +4,7 @@ Planen er 92 bøker: én per fag og trinn fra førskolen til VG3 (alle id-ene st
 
 ## Status
 Bøkene som er ferdige og ligger ute, står i `pdf.json`:
-- **Ferdig (91):** alle fagene på alle trinn fra førskolen til og med VG3, unntatt `biologi-2`, som er skrevet og kontrolleres. En bok som ikke står i `pdf.json`, er ikke ferdig kontrollert, også når teksten ligger i `innhold/`.
+- **Ferdig (92 av 92):** alle fagene på alle trinn fra førskolen til og med VG3, 25. desember 2026. En bok som ikke står i `pdf.json`, er ikke ferdig kontrollert, også når teksten ligger i `innhold/`.
 
 En bok tar omtrent en time å skrive og en halv time å kontrollere, og flere kan lages samtidig.
 
@@ -59,6 +59,6 @@ På VG1 er rammen nærmere virkeligheten: en debattredaksjon og et skilt på tre
   - `norsk-12`: nynorskandel, antall runeinnskrifter og rettskriving.
   - `engelsk-12`: aldersgrenser på sosiale medier i Storbritannia, Norge og Australia. `engelsk-13`: Overhuset og stemmerett, Commonwealth, tall fra SIPRI og IMF, og folketellinger for irsk og maori.
   - `historie-12`: valg- og kirketall. `historie-13`: tallene for Ukraina og Gaza (desember 2026). `religion`: høytidsdatoer for 2027, tall fra SSB, trossamfunnsloven og høyesterettsdommen fra 2026.
-  - `natur-pb`: eksoplaneter, Hubble-tallet, PFAS, NGT, U-864, ozonhull og 2G. `biologi-1`: skrantesjuke, vernetall, rødliste, villreinnorm, reindrift og tall fra FHI.
+  - `natur-pb`: eksoplaneter, Hubble-tallet, PFAS, NGT, U-864, ozonhull og 2G. `biologi-1`: skrantesjuke, vernetall, rødliste, villreinnorm, reindrift og tall fra FHI. `biologi-2`: villakstall, stengte elver og Tana, luseregler og trafikklys, triploid og steril laks, friluftsloven, genteknologiloven og EUs regler, rovdyr- og hjortetall og Global Carbon Budget.
   - `fysikk-1`: CO₂ og temperatur for 2025, LKAB, ITER og NIF, strømtall. `fysikk-2`: oppskytinger på Andøya, EISCAT 3D, Einstein-teleskopet, HL-LHC, ITER og nobelpriser.
   - `kjemi-1`: tallene fra Folldal, priser og grenseverdi for NO₂. `kjemi-2`: kraftproduksjon, pant, Yara og Hydro, EUs batterikrav og GWP.

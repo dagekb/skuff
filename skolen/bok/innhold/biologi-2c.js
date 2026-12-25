@@ -72,11 +72,11 @@ Siden polymerasen bare bygger i én retning, går det greit på den ene siden. D
   ] },
 
   { navn: "Fra gen til protein", ferd: ["bi2-proteinsyntese"], antall: [2, 1, 1, 1, 1], inn: [
-    `Et **gen** er et stykke DNA som koder for et protein eller et RNA som gjør en jobb. DNA-et forlater aldri kjernen. Cellen lager i stedet en avskrift, og avskriften går ut til ribosomene, der proteinet bygges. Først **transkripsjon** (avskrift), så **translasjon** (oversettelse).
+    `Et **gen** er DNA som koder for et protein eller et RNA med en jobb. Hos oss blir DNA-et i kjernen. En avskrift (**transkripsjon**) går til ribosomene, der den oversettes til protein (**translasjon**).
 
 ### Transkripsjon
 
-**RNA-polymerase** fester seg ved starten av genet og åpner spiralen. Den leser den ene tråden, **templattråden**, og bygger et RNA som passer til. RNA skiller seg fra DNA på tre måter: Sukkeret er ribose, det er oftest bare én tråd, og det har **U** i stedet for T.`,
+**RNA-polymerase** fester seg ved starten av genet og åpner spiralen. Den leser **templattråden** og bygger et RNA som passer til. RNA har ribose som sukker, er oftest bare én tråd og har **U** i stedet for T.`,
     { f: F.bilde("transkripsjon", { navn: true, anim: false }), t: "mRNA bygges mot templattråden. Det blir likt den kodende tråden, med U for T." },
     { eks: "Den kodende tråden i et (svært kort) gen er 5′-ATG TCA GAC TGG AAA TAA-3′. Skriv templattråden og mRNA.", navn: "Fra DNA til mRNA", los: ["**Templattråden** passer til den kodende: 3′-TAC AGT CTG ACC TTT ATT-5′.", "**mRNA** passer til templattråden, med U for T: 5′-AUG UCA GAC UGG AAA UAA-3′.", "**Kontroll:** mRNA er likt den kodende tråden når du bytter T med U. Det er en rask måte å sjekke seg selv på.", "**Se etter hvilken tråd du får oppgitt.** Det er den vanligste feilen på prøver."] },
     `### Spleising
@@ -106,7 +106,7 @@ I 1961 knekte Marshall Nirenberg og Heinrich Matthaei den første bokstaven. De 
     { grad: 1, sp: "Hva er antikodonet til hvert kodon, og hvilken aminosyre får vi?\na) AUG\nb) GCU\nc) UUC", svar: "a) UAC, Met\nb) CGA, Ala\nc) AAG, Phe\n(Antikodonene er skrevet 3′ til 5′, så de står rett under kodonet.)" },
     { grad: 2, sp: "Templattråden er 3′-TAC CGA AAG GTT ACT-5′. Skriv mRNA og aminosyrekjeden.", svar: "mRNA: 5′-AUG GCU UUC CAA UGA-3′.\nMet–Ala–Phe–Gln, så stopp." },
     { grad: 3, sp: "Hvor mange ulike mRNA kan gi kjeden Met–Trp–Lys–stopp? Hvor mange kan gi Met–Leu–Ser–stopp?", svar: "Met: 1, Trp: 1, Lys: 2, stopp: 3. $1 \\cdot 1 \\cdot 2 \\cdot 3 = 6$.\nMet: 1, Leu: 6, Ser: 6, stopp: 3. $1 \\cdot 6 \\cdot 6 \\cdot 3 = 108$." },
-    { grad: 4, sp: "Nirenberg-gruppen lager et RNA der U og C kommer annenhver gang: UCUCUCUCU… Kjeden som dannes, veksler mellom to aminosyrer. Hvilke? Forklar hvorfor dette støtter at koden leses tre og tre. Hva ville skjedd hvis den ble lest to og to?", svar: "Tre og tre gir UCU CUC UCU CUC …, altså Ser og Leu annenhver gang.\nTo og to ville gitt UC UC UC …, og det er bare ett kodeord. Da ville kjeden hatt én slags aminosyre. Et oddetall gir to vekslende kodeord, et partall gir ett. Forsøket viser altså at lengden er et oddetall, og sammen med andre forsøk peker det mot tre." },
+    { grad: 4, sp: "Etter Nirenbergs forsøk lagde Har Gobind Khorana et RNA der U og C kommer annenhver gang: UCUCUCUCU… Kjeden som ble dannet, veksler mellom to aminosyrer. Hvilke? Forklar hvorfor dette støtter at koden leses tre og tre. Hva ville skjedd hvis den ble lest to og to?", svar: "Tre og tre gir UCU CUC UCU CUC …, altså Ser og Leu annenhver gang.\nTo og to ville gitt UC UC UC …, og det er bare ett kodeord. Da ville kjeden hatt én slags aminosyre. Et oddetall gir to vekslende kodeord, et partall gir ett. Forsøket viser altså at lengden er et oddetall, og sammen med andre forsøk peker det mot tre." },
     { grad: 5, sp: "Et gen har tre eksoner på 90, 60 og 120 baser. Ekson 2 kan enten tas med eller hoppes over. I et annet gen er ekson 2 på 61 baser. Drøft hva alternativ spleising gjør med proteinet i de to tilfellene, og hvorfor slik spleising kan være en fordel for organismen.", svar: "60 kan deles på 3. Hoppes ekson 2 over, mangler proteinet 20 aminosyrer, men resten er likt. Det kan gi et protein som mangler én del, for eksempel festet til membranen, og som derfor gjør en litt annen jobb.\n61 kan ikke deles på 3. Hoppes det over, forskyves leserammen i ekson 3. Alt etterpå blir annerledes, og ofte kommer det et stoppkodon tidlig. Slikt mRNA blir gjerne brutt ned.\nFordelen er at ett gen kan gi ulike proteiner i ulike celler eller til ulike tider, uten at DNA-et må bli lengre. Ulempen er at det må styres nøye, for feil i spleisingen kan gi sykdom." }
   ] },
   { navn: "Når teksten endres", ferd: ["bi2-mutasjoner"], antall: [2, 1, 1, 1, 1], inn: [
@@ -226,7 +226,7 @@ Metoden er enkel å forstå og krevende å gjøre. Du leser DNA-et til mange fis
 
 De ventet hundrevis av steder med litt virkning hver, slik det er med høyde hos mennesker. I stedet pekte alt på ett sted, på kromosom 25. Der ligger et gen med det lite minneverdige navnet *vgll3*. Det alene forklarte 39 prosent av forskjellene i hvor gammel laksen er når den gyter.
 
-Hva gjør proteinet? Det er ikke en muskel eller et hormon. Det er med på å styre hvilke andre gener som slås på, blant annet i fettvev og i kjønnsorganer. Altså en bryter for brytere. Det samme genet er funnet hos mennesker, i nærheten av varianter som henger sammen med når vi kommer i puberteten.
+Hva gjør proteinet? Det er verken et muskelprotein eller et hormon. Det er med på å styre hvilke andre gener som slås på, blant annet i fettvev og i kjønnsorganer. Altså en bryter for brytere. Det samme genet er funnet hos mennesker, i nærheten av varianter som henger sammen med når vi kommer i puberteten.
 
 Laks som kommer tidlig hjem, har oftest aminosyren Met på plass nummer 54 i proteinet. De som blir lenge ute, har Thr. Ørret og røye har også Thr. Forskerne vet ennå ikke sikkert om det er akkurat dette byttet som virker, eller noe rett ved siden av. Men se i kodontabellen: Fra Thr (ACG) til Met (AUG) er det én eneste bokstav.
 

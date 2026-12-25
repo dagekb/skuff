@@ -15,7 +15,7 @@ BOKER["biologi-2"].mer = [...(BOKER["biologi-2"].mer || []), () => [
   inn: [
     `En regnværsnatt ryker en not i en merd. Fisken forsvinner ut i fjorden. Noen uker senere får fiskerne i elva innenfor stor, blank laks med slitte finner. Ingen oppdretter har meldt om rømming.
 
-Fiskerne sender inn skjell. Forskerne tar prøver i merdene i nærheten, leser 18 steder i DNA-et på hver fisk og sammenligner. I 2015 kunne de slik si at rømt laks i Oselva ved Molde i hovedsak kom fra én bestemt stamme hos ett selskap, og at de andre anleggene som var undersøkt, neppe var kilden. I andre saker peker ikke prøvene på noen. Da får ingen skylden.
+Fiskerne sender inn skjell. Forskerne tar prøver i merdene i nærheten, leser et knippe steder i DNA-et på hver fisk og sammenligner. I 2015 holdt 16 steder til å si at det meste av den rømte laksen i Oselva ved Molde var av samme stamme som fisken i to av anleggene. De fem andre som var undersøkt, var ikke hovedkilden. I andre saker peker ikke prøvene på noen. Da får ingen skylden.
 
 Å lese arvestoff er blitt hverdag. Å endre det er mulig. I dette kapitlet lærer du hvordan begge deler gjøres, og så kommer det vanskeligste: hva vi *bør* gjøre.`
   ],
@@ -34,7 +34,7 @@ I 1983 fant Kary Mullis en måte å kopiere ett bestemt stykke DNA på i et lite
 Så begynner det på nytt. Vanlig polymerase ville blitt ødelagt ved 95 grader. Den som brukes, kommer fra en bakterie som lever i varme kilder.`,
     { f: F.bilde("pcr", { navn: true, anim: false }), t: "Tre temperaturer, om og om igjen. Mengden dobles for hver runde." },
     `Det er *primerne* som bestemmer hva som blir kopiert. Du må altså kjenne litt av rekkefølgen på begge sider. Uten primere som passer, skjer det ingenting. Det er derfor PCR også kan brukes som en test: Lag primere som bare passer til én art. Kommer det kopier, var arten der.`,
-    { eks: "Et skjell gir 12 hele kopier av genet du leter etter. Hvor mange har du etter 25 runder hvis alt dobles? Hvor mange blir det hvis hver runde bare øker mengden 1,9 ganger?", navn: "Hvor mye blir det?", los: ["**Dobling:** $12 \\cdot 2^{25} = 12 \\cdot 33\\,554\\,432 \\approx 4{,}0 \\cdot 10^8$.", "**Litt dårligere:** $12 \\cdot 1{,}9^{25} \\approx 1{,}1 \\cdot 10^8$.", "**Sammenlign:** Fem prosent dårligere i hver runde gir nesten en firedel så mye til slutt. Små forskjeller vokser når de gjentas.", "**Derfor:** Skal du bruke PCR til å måle *hvor mye* DNA det var fra starten, må du ha med prøver med kjent mengde i samme kjøring."] },
+    { eks: "Et skjell gir 12 hele kopier av genet du leter etter. Hvor mange har du etter 25 runder hvis alt dobles? Hvor mange blir det hvis hver runde bare øker mengden 1,9 ganger?", navn: "Hvor mye blir det?", los: ["**Dobling:** $12 \\cdot 2^{25} = 12 \\cdot 33\\,554\\,432 \\approx 4{,}0 \\cdot 10^8$.", "**Litt dårligere:** $12 \\cdot 1{,}9^{25} \\approx 1{,}1 \\cdot 10^8$.", "**Sammenlign:** Fem prosent dårligere i hver runde gir litt over en firedel så mye til slutt. Små forskjeller vokser når de gjentas.", "**Derfor:** Skal du bruke PCR til å måle *hvor mye* DNA det var fra starten, må du ha med prøver med kjent mengde i samme kjøring."] },
     `I gamle skjell er DNA-et brutt opp i korte biter. Forskerne velger derfor primere som ligger tett, så stykket er kort. Da er sjansen størst for at det finnes i ett stykke. I en stor test av tørkede skjell, noen av dem 35 år gamle, virket avlesningen på over 97 prosent av stedene.
 
 ### Gel: sortere etter lengde
@@ -49,7 +49,7 @@ Stemmer ett sted, betyr det lite. Stemmer 15–20 uavhengige steder, er det i pr
 
 ### Sekvensering: lese bokstavene
 
-I 1977 fant Frederick Sanger en måte å lese rekkefølgen på. Han kopierte en tråd med noen få spesielle nukleotider blandet inn. De har hver sin farge og stopper kopieringen. Resultatet blir biter i alle lengder, og fargen på enden forteller hvilken base som sto der. Sorteres bitene etter lengde, kan rekkefølgen leses rett av.`,
+I 1977 fant Frederick Sanger en måte å lese rekkefølgen på. Han kopierte en tråd med noen få spesielle nukleotider blandet inn. De stopper kopieringen, og i dag har hver av de fire basene sin egen farge. Resultatet blir biter i alle lengder, og fargen på enden forteller hvilken base som sto der. Sorteres bitene etter lengde, kan rekkefølgen leses rett av.`,
     { f: kromatogram(), t: "Samme sted hos tre fisk. Fisk 2 har arvet C fra den ene og T fra den andre." },
     `Det første menneskegenomet tok over ti år. I dag leser maskiner millioner av korte biter samtidig, og et genom kan være ferdig på omtrent et døgn. En datamaskin legger bitene på plass ved å se hvor de overlapper.
 
@@ -100,7 +100,7 @@ Resten gjør cellen selv. Den limer endene sammen, ofte med en base for mye elle
 
 **Medisin.** I november 2023 godkjente britiske myndigheter den første medisinen som bygger på CRISPR, mot sigdcellesykdom og en arvelig blodsykdom til. Stamceller tas ut av pasientens beinmarg, endres og gis tilbake. Bare blodcellene er endret, så det går *ikke* i arv. Behandlingen er tung og svært dyr. Å behandle sykdom ved å endre gener heter **genterapi**.
 
-**Planter.** I mars 2026 fikk Norge sitt første feltforsøk med en genmodifisert plante på de 33 årene genteknologiloven har vart. Det var en potet med gener som gjør den motstandsdyktig mot tørråte, sykdommen bønder sprøyter mest mot.
+**Planter.** I mars 2026 gav Miljødirektoratet lov til det første feltforsøket med en genmodifisert plante på de 33 årene genteknologiloven har vart. Det gjelder en potet med gener som gjør den motstandsdyktig mot tørråte, sykdommen bønder sprøyter mest mot.
 
 **Dyr.** En laks med et veksthormon-gen fra kongelaks ble i 2015 det første genmodifiserte dyret som ble godkjent som mat i USA. Selskapet la ned fiskeoppdrettet i desember 2024.`,
     { tab: [["Metode", "Hva endres?", "Nytt DNA utenfra?"], ["Vanlig avl", "tusenvis av gener blandes, vi velger foreldre", "nei"], ["Mutasjonsavl med stråling", "tilfeldige steder, så velger vi", "nei"], ["Genredigering (CRISPR)", "ett valgt sted, av eller rettet", "ofte nei"], ["Genspleising", "ett gen settes inn", "ja. Fra en annen art: **transgen**"]], t: "Fire måter å endre arvestoffet til en art på." },
@@ -147,7 +147,7 @@ Et **faktum** kan undersøkes: «Fisken får ingen avkom.» En **verdi** sier hv
     `Kravet om nytte og bærekraft er strengere enn i EU. Høsten 2025 ble det tatt bort for forsøk, men ikke for salg. I juni 2026 delte Bioteknologirådet seg: 10 av 15 medlemmer ville ta bort det norske tillegget helt, 5 ville beholde det.
 
 **Bioteknologiloven** gjelder medisinsk bruk på mennesker. Den skal sikre at bioteknologi brukes «til beste for mennesker i et samfunn der det er plass til alle».`,
-    { tab: [["Hvor", "Regel"], ["Bioteknologiloven § 6-2", "Genterapi «kan bare benyttes for behandling av sykdom eller for å hindre at sykdom oppstår»."], ["Bioteknologiloven § 6-2", "Endringer «som går i arv i kjønnsceller er forbudt»."], ["Bioteknologiloven § 5-8", "«Det er forbudt å spørre om genetiske undersøkelser […] har vært utført.» Det gjelder for eksempel arbeidsgiver og forsikring."], ["Bioteknologiloven § 5-7 a", "Gentester av barn under 16 år er forbudt uten rekvisisjon fra lege."], ["Genteknologiloven § 11 a", "«Det er forbudt å klone virveldyr og krepsdyr.»"]], t: "Noen av reglene. Lover endres: Slå opp på lovdata.no før du bruker dem." },
+    { tab: [["Hvor", "Regel"], ["Bioteknologiloven §\u00a06-\u20602", "Genterapi «kan bare benyttes for behandling av sykdom eller for å hindre at sykdom oppstår»."], ["Bioteknologiloven §\u00a06-\u20602", "Endringer «som går i arv i kjønnsceller er forbudt»."], ["Bioteknologiloven §\u00a05-\u20608", "«Det er forbudt å spørre om genetiske undersøkelser […] har vært utført.» Det gjelder for eksempel arbeidsgiver og forsikring."], ["Bioteknologiloven §\u00a05-\u20607\u00a0a", "Gentester av barn under 16 år er forbudt uten rekvisisjon fra lege."], ["Genteknologiloven § 11 a", "«Det er forbudt å klone virveldyr og krepsdyr.»"]], t: "Noen av reglene. Lover endres: Slå opp på lovdata.no før du bruker dem." },
     `**EU** vedtok i juni 2026 egne regler for noen genredigerte *planter*. De som bare har endringer som også kunne oppstått ved vanlig avl, skal i hovedsak behandles som vanlige planter fra sommeren 2028. Dyr er ikke med. Ved utgangen av 2026 var det ikke avgjort om reglene skal gjelde i Norge.
 
 ### Saken: den sterile laksen
