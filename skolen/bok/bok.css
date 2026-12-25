@@ -71,7 +71,7 @@
 .p-valg.mbilde{grid-template-columns:repeat(auto-fill,minmax(10em,1fr))}
 .p-rekke.liste li,.p-rekke.rad li{align-items:center}
 .p-tab{border-collapse:collapse;margin:.3em 0;width:100%}.p-tab td{vertical-align:middle;padding:.3em .5em .3em 0;width:44%}.p-tab .p-mell{width:12%}.p-tab b{color:var(--fs);font-family:var(--bhode);margin-right:.3em}
-.p-kurv{table-layout:fixed;width:calc(100% - 2px)}.p-kurv th{font-family:var(--bhode);font-size:.92em;border:1.3px solid var(--strek);background:var(--fl);padding:.35em .5em;text-align:left}.p-kurv td{border:1.3px solid var(--strek);height:2.5em;width:auto}
+.p-kurv{table-layout:fixed;width:calc(100% - 2px)}.p-kurv th{font-family:var(--bhode);font-size:.92em;border:1.3px solid var(--strek);background:var(--fl);padding:.35em .5em;text-align:left}.p-kurv td{border:1.3px solid var(--strek);height:2.5em;width:auto}.p-kurv.under td{height:2.1em}.p-kurv.under th{width:46%;hyphens:auto}
 .p-bank{display:flex;flex-wrap:wrap;gap:.4em}.p-bank>span{border:1.3px solid var(--strek);border-radius:4px;padding:.05em .55em}
 .p-fyll{line-height:2.05}.p-fyll small{color:var(--svak)}.p-merk{line-height:1.8}
 .p-rett{border-left:none;font-style:italic}.p-sjekk{list-style:none;padding:0!important;font-size:.9em}.mono{font-family:ui-monospace,"DejaVu Sans Mono",monospace;font-size:.88em}

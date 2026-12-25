@@ -79,7 +79,7 @@ const under = ({ x, steg = 1, b = 360, fs, merk = [], xnavn = "x", alt = "Grafen
     s += F.linje(ml, Y(y0), b - 3, Y(y0), { b: 1.8, pil: true }); if (x[0] <= 0 && x[1] >= 0) s += F.linje(X(0), o + h, X(0), o, { b: 1.8 });
     let P = "", inne = false; const A = g.fra ?? x[0], B = g.til ?? x[1]; for (let j = 0; j <= 240; j++) { const v = A + (B - A) * j / 240, w = g.f(v), ok = isFinite(w) && w >= c - (d - c) * .02 && w <= d + (d - c) * .02; if (ok) P += (inne ? "L" : "M") + n1(X(v)) + " " + n1(Y(w)); inne = ok; }
     s += `<path d="${P}" fill="none" stroke="${FARGE[f]}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>`; t += tx(b - 6, Y(y0) - 7, xnavn, { s: 13.5, a: "end" }) + tx(g.nx ? X(g.nx) : ml + 8, g.ny !== undefined ? Y(g.ny) : o + 14, g.navn, { s: 16.5, f, a: "start" });
-    (g.punkt || []).forEach(q => { const w = g.f(q.x); s += `<circle cx="${n1(X(q.x))}" cy="${n1(Y(w))}" r="5" fill="${q.hul ? "var(--kort)" : FARGE[q.farge || "rod"]}" stroke="${q.hul ? FARGE[q.farge || "rod"] : "#1d1a2f"}" stroke-width="1.8"/>`; if (q.navn) t += tx(X(q.x) + (q.dx ?? 9), Y(w) + (q.dy ?? -8), q.navn, { s: 13.5, f: "rod", a: (q.dx ?? 9) < -3 ? "end" : (q.dx ?? 9) > 3 ? "start" : "middle" }); });
+    (g.punkt || []).forEach(q => { const w = q.y ?? g.f(q.x); s += `<circle cx="${n1(X(q.x))}" cy="${n1(Y(w))}" r="5" fill="${q.hul ? "var(--kort)" : FARGE[q.farge || "rod"]}" stroke="${q.hul ? FARGE[q.farge || "rod"] : "#1d1a2f"}" stroke-width="1.8"/>`; if (q.navn) t += tx(X(q.x) + (q.dx ?? 9), Y(w) + (q.dy ?? -8), q.navn, { s: 13.5, f: "rod", a: (q.dx ?? 9) < -3 ? "end" : (q.dx ?? 9) > 3 ? "start" : "middle" }); });
     o += h + 12;
   });
   return F.svg(b, hele, s + t, { alt, maks: b * 1.2 });

@@ -4,7 +4,7 @@ const { D, tx, n1, abc, svar, kode, cas, graf, areal, pigraf, enhet, S, C, UTEN,
 const PI = Math.PI, dg = v => v * PI / 180;
 // Vannstanden i Bodø 28. september 2026, time for time (Kartverkets tidevannsberegning, cm over middelvann, UTC+1)
 const BODO = [125.1, 136.4, 112.2, 59.7, -6.1, -68.4, -113.1, -131.8, -121.1, -82.2, -22.4, 44.7, 101.1, 129.9, 122.3, 82.0, 22.4, -38.9, -86.6, -110.9, -107.1, -74.8, -19.7, 45.6, 103.3];
-const bodo = (f = [], o = {}) => graf({ x: [0, 25], y: [-160, 160], steg: 4, stegY: 50, b: 430, h: 270, xnavn: "timer", ynavn: "cm", f, punkt: BODO.map((y, x) => ({ x, y, farge: "bla" })), ...o });
+const bodo = (f = [], o = {}) => graf({ x: [0, 25], y: [-160, 160], steg: 6, stegY: 50, b: 430, h: 270, xnavn: "timer", ynavn: "cm", f, punkt: BODO.map((y, x) => ({ x, y, farge: "bla" })), ...o });
 // Punkt på enhetssirkelen med merkelapp utenfor
 const pkt = (X, Y, v, t, f = "bla", r = 1.2) => tx(X(r * Math.cos(dg(v))), Y(r * Math.sin(dg(v))) + 5, t, { s: 15, f });
 // Beviset for sin(x)/x: trekant, sektor og trekant oppå hverandre
@@ -18,9 +18,9 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
     "Derivere og integrere trigonometriske funksjoner, og vise hvor reglene kommer fra",
     "Skrive en svingning på formen $A\\sin(kx+\\varphi)+d$ og lage modeller av virkelige data"],
   inn: [
-    D`Mandag 28. september 2026 steg sjøen i Bodø til omtrent 136 centimeter over middelvann, sank til 132 under, steg igjen, sank igjen og var på vei opp da døgnet var over. Ingen ble overrasket. Kartverket hadde regnet det ut på forhånd, og de kan gi deg tallene for 2050 også.`,
+    D`Mandag 28. september 2026 steg sjøen i Bodø til omtrent 136 centimeter over middelvann, sank til 132 under, steg igjen, sank igjen og var på vei opp da døgnet var over. Ingen ble overrasket. Kartverket hadde regnet det ut lenge på forhånd, og de kan gjøre det samme for årene som kommer.`,
     { f: bodo(), t: D`Tidevannet i Bodø 28. september 2026, regnet ut time for time. Kilde: Kartverket.` },
-    D`Polynomer og eksponentialfunksjoner stikker før eller siden av mot uendelig. De kan ikke beskrive noe som kommer tilbake. Til det trengs funksjoner som er bygd på en sirkel, for på en sirkel kommer man alltid tilbake til start. Dette er det lengste kapitlet i boka, og det bruker nesten alt som har stått før: bevis, grenseverdier, integraler og numerikk.`
+    D`Verken polynomer eller eksponentialfunksjoner kan beskrive noe som gjentar seg i det uendelige. Til det trengs funksjoner som er bygd på en sirkel, for på en sirkel kommer man alltid tilbake til start. Dette er det lengste kapitlet i boka, og det bruker nesten alt som har stått før: bevis, grenseverdier, integraler og numerikk.`
   ],
   del: [
 /* ---------------------------------------------------------------- 7A */
@@ -42,7 +42,7 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
         D`Ingen integraler, ingen røtter. Integralet i kapittel 5 må gi det samme, og det gjør det.`] },
       D`### Enhetssirkelen
       Når radien er 1, er vinkelen og buelengden samme tall. Går vi en bue med lengde $x$ mot klokka fra $(1, 0)$, havner vi i punktet $(\cos(x), \sin(x))$. Det er *definisjonen* av sinus og cosinus, og den virker for alle reelle tall. Negative tall går med klokka, og store tall går flere runder. Derfor er $\sin(x+2\pi)=\sin(x)$ for alle $x$.`,
-      { f: enhet({ hel: true, s: 380, pk: [{ v: 60, bue: 40, t: "π/3" }, { v: 120, farge: "gronn" }, { v: 240, farge: "oransje" }, { v: 300, farge: "rod" }], ekstra: (X, Y) => F.linje(X(-.5), Y(.866), X(.5), Y(.866), { b: 1.6, f: "graa", stiplet: true }) + F.linje(X(-.5), Y(-.866), X(.5), Y(-.866), { b: 1.6, f: "graa", stiplet: true }) + F.linje(X(.5), Y(.866), X(.5), Y(-.866), { b: 1.6, f: "graa", stiplet: true }) + F.linje(X(-.5), Y(.866), X(-.5), Y(-.866), { b: 1.6, f: "graa", stiplet: true }) + tx(X(.5) + 30, Y(.866) - 8, "½, ½√3", { s: 15, f: "bla" }) + pkt(X, Y, 123, "2π/3", "gronn", 1.13) + pkt(X, Y, 237, "4π/3", "oransje", 1.13) + pkt(X, Y, 303, "5π/3", "rod", 1.13) }), t: D`Fire vinkler med samme avstand til aksene. Bare fortegnene skiller dem.` },
+      { f: enhet({ hel: true, s: 380, pk: [{ v: 60, bue: 40, t: "π/3" }, { v: 120, farge: "gronn" }, { v: 240, farge: "oransje" }, { v: 300, farge: "rod" }], ekstra: (X, Y) => F.linje(X(-.5), Y(.866), X(.5), Y(.866), { b: 1.6, f: "graa", stiplet: true }) + F.linje(X(-.5), Y(-.866), X(.5), Y(-.866), { b: 1.6, f: "graa", stiplet: true }) + F.linje(X(.5), Y(.866), X(.5), Y(-.866), { b: 1.6, f: "graa", stiplet: true }) + F.linje(X(-.5), Y(.866), X(-.5), Y(-.866), { b: 1.6, f: "graa", stiplet: true }) + tx(X(.5) + 30, Y(.866) - 8, "(½, ½√3)", { s: 15, f: "bla" }) + pkt(X, Y, 123, "2π/3", "gronn", 1.13) + pkt(X, Y, 237, "4π/3", "oransje", 1.13) + pkt(X, Y, 303, "5π/3", "rod", 1.13) }), t: D`Fire vinkler med samme avstand til aksene. Bare fortegnene skiller dem.` },
       D`Noen vinkler har eksakte verdier. De for $\frac{\pi}{4}$ kommer fra et halvt kvadrat, og de for $\frac{\pi}{6}$ og $\frac{\pi}{3}$ fra en halv likesidet trekant. Der er den korte kateten halvparten av hypotenusen, og Pytagoras gir den andre: $\sqrt{1-\frac{1}{4}}=\frac{\sqrt{3}}{2}$.`,
       { tab: [[D`$x$`, D`$\frac{\pi}{6}$`, D`$\frac{\pi}{4}$`, D`$\frac{\pi}{3}$`], [D`$\sin(x)$`, D`$\frac{1}{2}$`, D`$\frac{\sqrt{2}}{2}$`, D`$\frac{\sqrt{3}}{2}$`], [D`$\cos(x)$`, D`$\frac{\sqrt{3}}{2}$`, D`$\frac{\sqrt{2}}{2}$`, D`$\frac{1}{2}$`], [D`$\tan(x)$`, D`$\frac{1}{\sqrt{3}}$`, "1", D`$\sqrt{3}$`]], t: "Disse må sitte. Resten av sirkelen følger av symmetri." },
       { eks: D`En retning er målt $0,01°$ feil. Hvor mye til siden havner du etter 5 kilometer?`, navn: "En liten vinkel over en lang avstand", los: [
@@ -252,7 +252,7 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
       ### En modell av tidevannet, for hånd
       Nå tar vi tallene fra Bodø. Største verdi er 136, minste er $-132$ centimeter. Da er likevektslinja $d=\frac{136-132}{2}=2$ og amplituden $A=\frac{136+132}{2}=134$.
 
-      Perioden er tida fra topp til topp, omtrent fra klokka 1 til litt etter 13. Tidevannet lages mest av månen, og fra en høyvann til den neste går det i gjennomsnitt 12 timer og 25 minutter. Vi bruker 12,4 timer, og da er $k=\frac{2\pi}{12,4}\approx 0,507$.
+      Perioden er tida fra topp til topp, omtrent fra klokka 1 til litt etter 13. Tidevannet lages mest av månen, og fra ett høyvann til det neste går det i gjennomsnitt 12 timer og 25 minutter. Vi bruker 12,4 timer, og da er $k=\frac{2\pi}{12,4}\approx 0,507$.
 
       Grafen krysser likevektslinja på vei opp mellom klokka 10, da vannet sto på $-22$, og 11, da det sto på 45. En rett linje mellom punktene gir omtrent 10,4. Modellen er
 
@@ -264,13 +264,13 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
         D`Tida er $\frac{1,501}{0,507}\approx 2,96$ timer, altså knapt tre timer.`,
         D`$f'(t)=134\cdot 0,507\cdot\cos(u)$ er størst når cosinus er 1: omtrent 68 centimeter i timen, akkurat i det grafen krysser likevektslinja.`] },
       D`### Hvor god er den?
-      Se på figuren igjen. Om morgenen ligger punktene tett på kurven. Om kvelden bommer modellen med opptil 31 centimeter, for det andre lavvannet er 21 centimeter høyere enn det første. En sinusfunksjon kan ikke ha to ulike bunner.
+      Se på figuren igjen. Fra klokka 7 til 13 ligger punktene tett på kurven. Om kvelden bommer modellen med opptil 31 centimeter, for det andre lavvannet er 21 centimeter høyere enn det første. En sinusfunksjon kan ikke ha to ulike bunner.
 
       Et program med sinusregresjon prøver alle fire tallene på en gang og finner den kurven som passer best med alle målingene.`,
       { f: cas([["RegSin(liste1)", "129,56 sin(0,5122 x + 1,0819) + 2,58"]]), t: "Sinusregresjon på 27 timeverdier, fra midnatt og 26 timer framover." },
       D`Største avvik er nå 15 centimeter. Bedre, men perioden er blitt $\frac{2\pi}{0,5122}\approx 12,27$ timer. Forskjellen fra 12,42 ser ubetydelig ut. Den er det i et døgn. Men etter 30 dager er forskjellen i kjernen $(0,5122-0,5059)\cdot 720\approx 4,5$ radianer. Modellen lover da fjære når det er flo. Den er tilpasset ett døgn, og den vet ingenting om resten av måneden.
 
-      Grunnen er at tidevannet er en *sum* av mange svingninger med forskjellige perioder, noen fra månen og noen fra sola. Perioder som er ulike, smelter ikke sammen til én sinuskurve slik som i beviset over. Kartverket regner med mange slike ledd, og det er derfor de kan regne ut 2050. En modell med ett ledd er en god forklaring og en dårlig tabell.`,
+      Grunnen er at tidevannet er en *sum* av mange svingninger med forskjellige perioder, noen fra månen og noen fra sola. Perioder som er ulike, smelter ikke sammen til én sinuskurve slik som i beviset over. Kartverket regner med mange slike ledd, og det er derfor de kan regne ut vannstanden årevis fram i tid. En modell med ett ledd er en god forklaring og en dårlig tabell.`,
       { eks: D`Den 21. juni 2026 var dagen i Stavanger 18,49 timer lang, og 21. desember 6,19 timer. Den 21. mars var den 12,28. Lag en modell for daglengden $t$ døgn ut i året, og prøv den. (Kilde: timeanddate.com.)`, navn: "Lengden på dagen", los: [
         D`$d=\frac{18,49+6,19}{2}=12,34$ og $A=\frac{18,49-6,19}{2}=6,15$. Perioden er 365 døgn.`,
         D`21. mars er dag 80, og da er daglengden nesten på likevektslinja og på vei opp. $f(t)=6,15\sin\left(\frac{2\pi}{365}(t-80)\right)+12,34$.`,
@@ -322,7 +322,7 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
 
       **Feil kvadrant.** $\tan^{-1}$ kjenner ikke fortegnet til $a$ og $b$ hver for seg. Tegn punktet $(a, b)$.
 
-      **Fortegn i derivasjon.** Cosinus får minus når den deriveres, sinus når den integreres. Er du usikker, se på grafene: Cosinus synker fra $x=0$, så den deriverte *må* være negativ der.
+      **Fortegn i derivasjon.** Cosinus får minus når den deriveres, sinus når den integreres. Er du usikker, se på grafene: Cosinus synker fra $x=0$, så den deriverte *må* være negativ der. For sinus er det omvendt: Den stiger fra $x=0$, og $\cos(0)=1$ er positiv. To sekunder med en skisse er bedre enn en huskeregel du kan snu feil veg.
 
       Noen av formlene står i formelarket til eksamen. Hvilke, ser du i eksamensveiledningen fra Utdanningsdirektoratet. Formelen er likevel til liten hjelp hvis du ikke kjenner igjen situasjonen den passer til.`
     ], oppg: [

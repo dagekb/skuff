@@ -89,7 +89,7 @@ b) $E' = \frac{1240}{0,0231}\text{ eV} = 53,7$ keV. Elektronet får 6,3 keV.
 c) Endringen er høyst $2 \cdot 2,43 = 4,9$ pm. For lys på 500 nm er det en hundretusendel, altfor lite til å synes.` }
   ] },
   { navn: "Lyset som slår løs", ferd: ["fy2-fotoelektrisk"], km: "KM5121 KM5117", antall: [1, 1, 1, 1, 1], inn: [
-    r`Lys kan slå elektroner løs fra et metall. Det er fotoelektrisk effekt, og på slutten av 1800-tallet var den en irriterende liten gåte. Fire ting var kjent, og alle var feil etter bølgeteorien:
+    r`Lys kan slå elektroner løs fra et metall. Det er fotoelektrisk effekt, og på slutten av 1800-tallet var den en irriterende liten gåte. Fire ting ble målt, og alle stred mot bølgeteorien:
 
 - Svakt ultrafiolett lys virker. Sterkt rødt lys gjør det ikke, uansett hvor sterkt.
 - Sterkere lys gir *flere* elektroner, men ikke raskere.
@@ -257,7 +257,7 @@ Sammenfiltring kan likevel ikke brukes til å sende beskjeder fortere enn lyset.
 ### 3. Tunnelering
 
 Triller du en ball mot en bakke uten nok fart, ruller den tilbake. Bølgefunksjonen til et elektron stopper derimot ikke brått ved en vegg. Den avtar raskt inne i veggen. Er veggen tynn, er det litt igjen på den andre siden, og da er det en viss sjanse for å finne elektronet *der*.`,
-    { f: tunnelF(), t: "Beregnet form på bølgefunksjonen. Hver tidels nanometer vegg gjør sjansen omtrent ni ganger mindre." },
+    { f: tunnelF(), t: "Skisse, ikke i riktig mål. Hver tidels nanometer vegg gjør sjansen omtrent ni ganger mindre." },
     r`Sannsynligheten avtar omtrent eksponentielt med tykkelsen, $P \approx e^{-2KL}$, der $K$ øker med massen og med hvor mye energi som mangler. Lette partikler og tynne vegger er alt.
 
 Her er svaret på gåten fra kapittel 4. Protonene i sola mangler energi til å komme nær nok hverandre til å smelte sammen. De tunnelerer det siste stykket. For hvert enkelt støt er sjansen forsvinnende liten, men sola har mange protoner og god tid. Uten tunnelering ville den vært mørk.
@@ -348,7 +348,7 @@ Kompetansemålet ber deg om to ting: å si hva som *skiller* kvanteobjekter fra 
       r`**b)** $\frac{4,19}{5000} = 0,08\,\%$.`,
       r`**c)** Fotonet har $\frac{1240}{557,7}\text{ eV} = 2,22\text{ eV}$. Igjen er det $4,19\text{ eV} - 2,22\text{ eV} = 1,97\text{ eV}$, altså det nivået som gir rødt lys.`,
       r`**Rimelig?** Bølgelengden er mindre enn atomet, så elektronet «ser» detaljer i det. Restenergien går oftest tapt i et støt, siden lufta er tett der det grønne lages.`] },
-    { f: F.bilde("foton", { navn: true }), t: "Hvor mye energi har fotonene i eV? Anslå bølgelengdene og regn." },
+    { f: F.bilde("foton", { navn: true }), t: "Regn ut bølgelengden til hvert av de fire fotonene ut fra energien. (690, 540, 410 og 250 nm.)" },
     r`### To svar på samme spørsmål
 
 *«Forklar hvorfor elektronet i et hydrogenatom ikke faller inn i kjernen.»*`,

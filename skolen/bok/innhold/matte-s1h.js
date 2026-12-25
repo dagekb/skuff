@@ -10,7 +10,7 @@ const REL = SERV.map((s, i) => s / KPI[i] * 100), RM = x => -.0225 * x * x + 1.5
 const lin = (M, l, f, w = 2.4) => l.slice(1).map((q, i) => F.linje(M.X(l[i][0]), M.Y(l[i][1]), M.X(q[0]), M.Y(q[1]), { f, b: w })).join("") + l.map(q => `<circle cx="${n1(M.X(q[0]))}" cy="${n1(M.Y(q[1]))}" r="3.4" fill="${FARGE[f]}"/>`).join("");
 const aar = (M, fra, til, st, y0) => { let s = ""; for (let a = fra; a <= til; a += st) s += F.linje(M.X(a - fra), M.Y(y0) - 4, M.X(a - fra), M.Y(y0) + 4, { b: 2 }) + tx(M.X(a - fra), M.Y(y0) + 19, String(a), { s: 14.5 }); return s; };
 // Linjediagram med årstall på x-aksen: x er år etter startåret, og y-aksen kan starte et annet sted enn i 0
-const aars = ({ start, slutt, st = 4, y, stegY, serier = [], b = 400, h = 260, ynavn, f = [], punkt = [], xnavn = "" }, ekstra) => graf({ x: [0, (slutt - start) * 1.06], y, steg: st, stegY, b, h, tallvis: false, xnavn, ynavn, f, punkt }, M => { let s = ""; for (let v = Math.ceil(y[0] / stegY) * stegY; v < y[1] - 1e-9; v += stegY) if (v !== 0 || y[0] < 0) s += F.tx(M.X(0) - 7, M.Y(v) + 5, tall(Math.round(v * 100) / 100), { s: 14, a: "end" }); return s + serier.map(q => lin(M, q.d.map((v, i) => [i, v]), q.f)).join("") + aar(M, start, slutt, st, Math.max(0, y[0])) + (ekstra ? ekstra(M) : ""); });
+const aars = ({ start, slutt, st = 4, y, stegY, serier = [], b = 400, h = 260, ynavn, f = [], punkt = [], xnavn = "" }, ekstra) => graf({ x: [0, (slutt - start) * 1.06], y, steg: st, stegY, b, h, tallvis: false, xnavn, ynavn, f, punkt }, M => { let s = ""; for (let v = Math.ceil(y[0] / stegY) * stegY; v < y[1] - 1e-9; v += stegY) if (v !== 0 || y[0] < 0) s += F.tx(M.X(0) - 7, M.Y(v) + 5, tall(Math.round(v * 100) / 100), { s: 14, a: "end" }); return s + serier.map(q => lin(M, q.d.map((v, i) => [i, v]), q.f)).join("") + aar(M, start, slutt, st, Math.max(0, y[0])) + (ekstra ? ekstra(M) : ""); }).replace(/viewBox="0 0 ([\d.]+) ([\d.]+)"/, (_, w, H) => `viewBox="0 0 ${w} ${+H + 10}"`);
 BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
 /* ================================================================ 8 */
 { navn: "Modeller og tall fra samfunnet", laer: [
@@ -93,7 +93,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
     ] },
 /* ---------------------------------------------------------------- 8C */
   { navn: "Når det dobler seg", ferd: ["m12-eksponentiell-vekst"], antall: [1, 1, 1, 0, 0], inn: [
-      D`I 1800 bodde det 881 499 mennesker i Norge. I 1900 var det 2 217 971. Hvor lang tid tok det før folketallet ble doblet? Og hva skjedde videre?
+      D`Ifølge SSB bodde det 881 499 mennesker i Norge i 1800. I 1900 var det 2 217 971. Hvor lang tid tok det før folketallet ble doblet? Og hva skjedde videre?
 
       Når det ikke kommer eller drar mange, avhenger antall nyfødte av hvor mange som finnes fra før. Dobbelt så mange folk får omtrent dobbelt så mange barn. Da er vekstfarten *proporsjonal med mengden*, og vi får eksponentiell vekst.`,
       { regel: D`En eksponentiell modell kan skrives på to måter:
@@ -106,7 +106,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
       { eks: "Lag en eksponentiell modell for folketallet i Norge ut fra tallene for 1800 og 1900. Finn fordoblingstiden. Hva sier modellen om 1850 og 2025?", navn: "Hundre år fram og litt til", los: [
         D`$a^{100}=\frac{2\,217\,971}{881\,499}\approx 2,516$ gir $a=2,516^{\frac{1}{100}}\approx 1,00927$. Folketallet økte med 0,93 prosent i året i snitt.`,
         D`Fordoblingstid: $\frac{\ln(2)}{\ln(1,00927)}\approx 75$ år.`,
-        D`1850: $881\,499\cdot 1,00927^{50}\approx 1\,398\,000$. Folketellingen sa 1 384 149. Avviket er bare 1 prosent, og 1850 var ikke med i utregningen. (Derfor passer det godt som kontroll.)`,
+        D`1850: $881\,499\cdot 1,00927^{50}\approx 1\,398\,000$. SSB oppgir 1 384 149. Avviket er bare 1 prosent, og 1850 var ikke med i utregningen. (Derfor passer det godt som kontroll.)`,
         D`2025: $881\,499\cdot 1,00927^{225}\approx 7,03$ millioner. Det virkelige tallet er 5,59 millioner. Veksten avtok på 1900-tallet, da familiene ble mindre.`] },
       { f: aars({ start: 1750, slutt: 2025, st: 50, y: [0, 7.6], stegY: 1, h: 270, ynavn: "millioner", f: [{ f: x => .881499 * 1.00927 ** (x - 50), fra: 0, til: 276, farge: "oransje", stiplet: true, navn: "modellen", navnX: 226, ved: 1 }], punkt: [[1750, 641980], [1769, 739180], [1800, 881499], [1825, 1035345], [1850, 1384149], [1875, 1796752], [1900, 2217971], [1925, 2738298], [1950, 3249954], [1975, 3997525], [2000, 4478497], [2025, 5594340]].map(([a, v]) => ({ x: a - 1750, y: v / 1e6, farge: a === 1800 || a === 1900 ? "oransje" : "bla" })) }), t: "Folketallet i Norge 1750–2025 (SSB, tabell 05803) og modellen som er laget av tallene for 1800 og 1900" },
       { eks: D`Prisene i et land stiger med 4 prosent i året. Hvor lang tid går det før pengene er verdt halvparten? Hva om prisveksten er 2 prosent?`, navn: "Pengene som krymper", los: [

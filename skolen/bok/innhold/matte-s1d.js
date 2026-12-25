@@ -62,7 +62,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
       Dette er en grenseverdi av samme slag som i kapittel 2: $\frac{0}{0}$ ved innsetting, og så en felles faktor $h$ som kan forkortes.`,
       { regel: D`Den **deriverte** av $f$ i $x$ er
 
-        $$f'(x)=\lim_{h\to 0}\frac{f(x+h)-f(x)}{h}$$
+        $$f'(x)=\lim_{h\to 0}\,\frac{f(x+h)-f(x)}{h}$$
 
         når grenseverdien finnes. Da er $f$ **deriverbar** i $x$.`, navn: "Definisjonen av den deriverte" },
       D`Les den som en setning: *endringen i $f$ delt på endringen i $x$, når endringen i $x$ krymper mot null*. Du vil også se skrivemåtene $\frac{\Delta y}{\Delta x}$ for snittet og $\frac{dy}{dx}$ for den deriverte. Den siste er fra Leibniz på 1600-tallet, og økonomer bruker den fortsatt mye.
@@ -79,7 +79,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
       { eks: D`Et trykkeri tar 1 000 kr for å sette opp maskinen. Fordelt på $x$ plakater er det $f(x)=\frac{1000}{x}$ kr per plakat. Finn $f'(x)$ fra definisjonen, og tolk $f'(50)$.`, navn: "En brøk", los: [
         D`$f(x+h)-f(x)=\frac{1000}{x+h}-\frac{1000}{x}=\frac{1000x-1000(x+h)}{x(x+h)}=\frac{-1000h}{x(x+h)}$`,
         D`Å dele på $h$ er å stryke $h$ i telleren: $\frac{-1000}{x(x+h)}$.`,
-        D`$f'(x)=\lim_{h\to 0}\frac{-1000}{x(x+h)}=-\frac{1000}{x^2}$`,
+        D`$f'(x)=\lim_{h\to 0}\,\frac{-1000}{x(x+h)}=-\frac{1000}{x^2}$`,
         D`$f'(50)=-0,4$. Når du bestiller 50, synker oppsettkostnaden per plakat med omtrent 40 øre for hver plakat til. Kontroll: $f(51)-f(50)\approx -0,39$.`] },
       { feil: D`$(x+h)^2=x^2+h^2$`, rett: D`$(x+h)^2=x^2+2xh+h^2$. Uten leddet $2xh$ får du at den deriverte av $x^2$ er 0, altså at $x^2$ ikke endrer seg. Setter du $h=0$ *før* du har forkortet, får du $\frac{0}{0}$, og hele poenget er borte.` },
       { eks: D`La $f(x)=ax+b$ være en rett linje. Finn $f'(x)$. Hva sier svaret om faste kostnader?`, navn: "Den kjedeligste funksjonen", los: [
@@ -94,14 +94,14 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
       { grad: 2, sp: UTEN + D`Finn $f'(x)$ fra definisjonen når $f(x)=3x^2-5x$. Hva er $f'(2)$?`, svar: D`$f(x+h)-f(x)=6xh+3h^2-5h$. Delt på $h$: $6x+3h-5\to 6x-5$. $f'(2)=7$.` },
       { grad: 3, sp: UTEN + D`Finn $f'(x)$ fra definisjonen når $f(x)=x^3$.`, svar: D`$(x+h)^3=x^3+3x^2h+3xh^2+h^3$. Differansen delt på $h$ er $3x^2+3xh+h^2\to 3x^2$.` },
       { grad: 3, sp: UTEN + D`En elev finner den deriverte av $f(x)=x^2+7$ og skriver: «$\frac{(x+h)^2+7-x^2+7}{h}=\frac{2xh+h^2+14}{h}$. Når $h\to 0$, blir dette uendelig stort.» Finn feilen, og rett den.`, svar: D`Parentesen mangler: $f(x+h)-f(x)=(x+h)^2+7-(x^2+7)$. Da faller 7 bort, og svaret blir $2x+h\to 2x$. Kontrollen er at alle ledd uten $h$ skal forsvinne.` },
-      { grad: 4, sp: UTEN + D`Finn $f'(x)$ fra definisjonen når $f(x)=\sqrt{x+1}$ og $x>-1$. Tips: Bruk den konjugerte.`, svar: D`$\frac{\sqrt{x+h+1}-\sqrt{x+1}}{h}=\frac{h}{h\left(\sqrt{x+h+1}+\sqrt{x+1}\right)}\to\frac{1}{2\sqrt{x+1}}$` },
+      { grad: 4, sp: UTEN + D`Finn $f'(x)$ fra definisjonen når $f(x)=\sqrt{x+1}$ og $x>-1$. Tips: Bruk den konjugerte.`, svar: D`Sett $s=\sqrt{x+h+1}$ og $r=\sqrt{x+1}$. Da er $s^2-r^2=h$, så $\frac{s-r}{h}=\frac{h}{h(s+r)}=\frac{1}{s+r}$. Når $h\to 0$, går $s\to r$, og $f'(x)=\frac{1}{2\sqrt{x+1}}$.` },
       { grad: 5, sp: UTEN + D`Uttrykket $\frac{f(a+h)-f(a-h)}{2h}$ kalles den *symmetriske* differansen. Regn den ut for $f(x)=x^2$ og for $f(x)=x^3$. Sammenlign med $\frac{f(a+h)-f(a)}{h}$. Hvilken er nærmest $f'(a)$ når $h$ er liten?`, svar: D`$x^2$: $\frac{4ah}{2h}=2a$, helt nøyaktig. $x^3$: $\frac{6a^2h+2h^3}{2h}=3a^2+h^2$. Den vanlige gir $2a+h$ og $3a^2+3ah+h^2$. Den symmetriske er mye nærmere, for $h^2$ er mye mindre enn $h$ når $h$ er liten.` }
     ] },
 /* ---------------------------------------------------------------- 4C */
   { navn: "Når tangenten mangler", ferd: ["m12-deriverbar"], antall: [0, 1, 1, 0, 0], inn: [
       D`I forrige kapittel så vi at trygdeavgiften $A(x)$ er kontinuerlig. Men hva er $A'(99\,650)$, akkurat i grensen? Den deriverte er hvor mye avgiften øker per krone du tjener ekstra. Under grensen er det 0. Like over er det 0,25. Vi bruker definisjonen fra hver side:
 
-      $$\lim_{h\to 0^-}\frac{0-0}{h}=0\qquad\lim_{h\to 0^+}\frac{0,25h-0}{h}=0,25$$
+      $$\lim_{h\to 0^-}\,\frac{0-0}{h}=0\qquad\lim_{h\to 0^+}\,\frac{0,25h-0}{h}=0,25$$
 
       De to er uenige, så grenseverdien finnes ikke. $A$ er *ikke deriverbar* i 99 650. På grafen ser vi det som en **knekk**. I en knekk er det ikke mulig å peke på én bestemt tangent.`,
       { rad: [
@@ -146,7 +146,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
 /* ---------------------------------------------------------------- 4D */
   { navn: "Test deg selv", km: "KM3141", inn: [
       D`Du har nå fire måter å tenke på den deriverte på. De er samme tall, men de svarer på hvert sitt spørsmål, og en god elev bytter mellom dem uten å bli bedt om det.`,
-      { tab: [["Blikk", D`$f'(a)$ er`, "Brukes når"], ["Regning", D`$\lim_{h\to 0}\frac{f(a+h)-f(a)}{h}$`, "du skal bevise eller begrunne"], ["Graf", D`stigningstallet til tangenten i $x=a$`, "du skal lese av eller tegne"], ["Virkelighet", "vekstfarten akkurat da, med enhet", "du skal tolke"], ["Anslag", D`omtrent endringen i $f$ når $x$ øker med 1`, "du skal gi et raskt svar"]], t: "Fire blikk på det samme tallet" },
+      { tab: [["Blikk", D`$f'(a)$ er`, "Brukes når"], ["Regning", D`$\lim_{h\to 0}\,\frac{f(a+h)-f(a)}{h}$`, "du skal bevise eller begrunne"], ["Graf", D`stigningstallet til tangenten i $x=a$`, "du skal lese av eller tegne"], ["Virkelighet", "vekstfarten akkurat da, med enhet", "du skal tolke"], ["Anslag", D`omtrent endringen i $f$ når $x$ øker med 1`, "du skal gi et raskt svar"]], t: "Fire blikk på det samme tallet" },
       D`Det siste blikket er det økonomer bruker mest. Er $K'(200)=35$, koster det omtrent 35 kr å lage enhet nummer 201. Det er bare omtrent riktig, for den deriverte gjelder akkurat i 200, og ikke hele veien til 201. Er grafen nesten rett på et så kort stykke, spiller det liten rolle. Skal du derimot anslå hva 100 enheter til vil koste, holder ikke tangenten lenger, og du må tilbake til selve funksjonen.`,
       { eks: D`Kontoen til kafeen følger omtrent modellen $S(t)$ med $S(6)=56,6$ og $S'(6)=-2,2$ (tusen kr, $t$ i uker). Gi et anslag for $S(7)$. Modellen gir egentlig 54,8. Hvorfor bommet anslaget, og hvilken vei?`, navn: "Hvor langt rekker en tangent?", los: [
         D`Anslag: $56,6-2,2=54,4$.`,
@@ -173,7 +173,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
   ],
   sam: [
     D`Gjennomsnittlig vekstfart: $\frac{f(b)-f(a)}{b-a}$, stigningstallet til sekanten.`,
-    D`Den deriverte: $f'(x)=\lim_{h\to 0}\frac{f(x+h)-f(x)}{h}$, stigningstallet til tangenten og den momentane vekstfarten.`,
+    D`Den deriverte: $f'(x)=\lim_{h\to 0}\,\frac{f(x+h)-f(x)}{h}$, stigningstallet til tangenten og den momentane vekstfarten.`,
     D`Fortegnet til $f'$ sier hvilken vei, og tallverdien sier hvor fort. Ta alltid med enheten.`,
     D`At veksten avtar, betyr at $f'$ blir mindre. $f$ vokser så lenge $f'$ er positiv.`,
     D`$f$ er ikke deriverbar ved et sprang, en knekk eller en loddrett tangent. Deriverbar $\Rightarrow$ kontinuerlig, men ikke omvendt.`,
