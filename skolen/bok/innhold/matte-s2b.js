@@ -28,7 +28,7 @@ BOKER["matte-s2"].mer = [...(BOKER["matte-s2"].mer || []), () => kap([
   ],
   del: [
 /* ---------------------------------------------------------------- 2A */
-  { navn: "Hva er penger verdt når de kommer senere?", ferd: ["m13-naverdi"], antall: [1, 2, 2, 1, 1], inn: [
+  { navn: "Hva er penger verdt når de kommer senere?", ferd: ["m13-naverdi"], antall: [1, 1, 0, 1, 1], inn: [
       D`En samler vil kjøpe kafeens eneste førsteutgave av et gammelt handelsspill. Han byr 25 000 kroner i dag eller 26 000 om nøyaktig ett år. Kasim vil ha 26 000, for det er mer. Ylva spør hva de ville hatt om ett år hvis de tok 25 000 nå. Med pengene i banken til 3,19 prosent rente blir det $25\,000\cdot 1,0319\approx 25\,798$ kroner. Da er det omtrent 200 kroner bedre å vente. Men kafeen har også et gammelt lån med omtrent 6 prosent rente. Betaler de ned på det, sparer de $25\,000\cdot 0,06=1500$ kroner. Da er det best å få pengene nå.
 
       Beløp på ulike tidspunkter kan ikke sammenlignes direkte. De må flyttes til *samme tidspunkt* først. Framover i tid ganger vi med vekstfaktoren $1+r$ én gang per år. Bakover *deler* vi på den.`,
@@ -132,7 +132,7 @@ BOKER["matte-s2"].mer = [...(BOKER["matte-s2"].mer || []), () => kap([
       { grad: 5, sp: D`Vis at avdragene i et annuitetslån danner en geometrisk følge, og finn kvotienten.`, svar: D`La gjelden før termin $m$ være $G_m$ og avdraget $a_m=T-rG_m$. Da er $G_{m+1}=G_m-a_m$, og $a_{m+1}=T-r(G_m-a_m)=a_m+r\,a_m=(1+r)a_m$. Kvotienten er $1+r$.` }
     ] },
 /* ---------------------------------------------------------------- 2C */
-  { navn: "Måned for måned", ferd: ["m13-nedbetaling"], antall: [1, 2, 3, 0, 1], inn: [
+  { navn: "Måned for måned", ferd: ["m13-nedbetaling"], antall: [0, 2, 0, 0, 1], inn: [
       D`Formelen for terminbeløpet er elegant, men den krever at ingenting forandrer seg. I virkeligheten endrer banken renten, noen betaler ekstra i mars, og en fryser går i stykker. Da er det tryggere å regne slik banken selv gjør: én termin om gangen.
 
       Oppskriften har tre linjer. Rentene er renten ganger restgjelden. Avdraget er terminbeløpet minus rentene. Den nye restgjelden er den gamle minus avdraget. Kaller vi restgjelden etter $n$ terminer $G_n$, kan alt samles i én rekursiv formel:`,

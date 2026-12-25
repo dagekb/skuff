@@ -18,7 +18,7 @@ BOKER["matte-s2"].mer = [...(BOKER["matte-s2"].mer || []), () => kap([
     Ylva tegnet en graf over hvor mange som kom *per dag*. Den falt, og den falt pent. Men det var ikke farten Kasim spurte om. Han spurte om *summen*. Veien fra en fart til en samlet mengde heter integrasjon, og den er kjernen i dette kapitlet. Du får bruk for den til samlet kostnad i kapittel 4 og til sannsynligheter i kapittel 8 og 9.`],
   del: [
 /* ---------------------------------------------------------------- 3A */
-  { navn: "En sum av smale rektangler", ferd: ["m13-rektangelsum"], antall: [1, 2, 2, 1, 1], inn: [
+  { navn: "En sum av smale rektangler", ferd: ["m13-rektangelsum"], antall: [1, 2, 2, 0, 1], inn: [
       D`En glatt modell for påmeldingene er $f(t)=14\cdot e^{-0,1t}$, der $t$ er antall dager siden arket ble lagt ut og $f(t)$ er påmeldinger per dag. Vi vil vite hvor mange som skriver seg på i løpet av de 30 første dagene.
 
       Var farten konstant, hadde det vært enkelt. 14 per dag i 30 dager er $14\cdot 30=420$, arealet av et rektangel med bredde 30 og høyde 14. Nå synker farten hele tiden. Men i løpet av *fem* dager synker den ikke så mye. Vi deler de 30 dagene i seks biter, later som om farten er konstant i hver bit, og legger sammen seks rektangler.`,
@@ -150,6 +150,11 @@ BOKER["matte-s2"].mer = [...(BOKER["matte-s2"].mer || []), () => kap([
       Er du vant til å tenke på $\ln x$ som «det tallet $e$ må opphøyes i», er dette uventet. Men del 1 av teoremet sier at den deriverte av høyresiden er $\frac{1}{x}$, og for $x=1$ er begge sidene null. Da må de være like. I kapittel 9 møter du en annen funksjon av samme slag. Den er arealet under klokkekurven, den heter $\Phi$, og for å finne verdiene må du summere smale striper eller slå opp i en tabell der noen har gjort det for deg.
 
       Det er nyttig å skille mellom tre ting som ligner hverandre på papiret. $\int_a^b f(x)\,dx$ er et *tall*. $\int_a^x f(t)\,dt$ er *én* funksjon av den øvre grensen. $\int f(x)\,dx$ er *alle* de antideriverte på en gang. Fundamentalteoremet er grunnen til at vi tillater oss å bruke samme tegn om alle tre.`,
+      D`### Gjennomsnittet av en funksjon
+      Hva er *gjennomsnittlig* antall påmeldinger per dag de første ti dagene? Det samlede antallet er $\int_0^{10}14e^{-0,1t}\,dt=140\left(1-e^{-1}\right)\approx 88,5$. Fordelt på ti dager blir det 8,85 per dag. Et rektangel med høyde 8,85 og bredde 10 har samme areal som området under kurven.`,
+      { regel: D`Gjennomsnittet av en kontinuerlig funksjon $f$ i intervallet fra $a$ til $b$ er
+
+        $$\frac{1}{b-a}\int_a^b f(x)\,dx$$`, navn: "Gjennomsnittsverdien" },
       D`### Å lese $A$ ut av $f$
       Del 1 gir også en måte å *se* på. Når $f$ er positiv, vokser $A$. Når $f$ er negativ, synker $A$. Der $f$ skifter fra pluss til minus, har $A$ et toppunkt. Og der $f$ selv er høyest, vokser $A$ raskest: Der har $A$ et vendepunkt.`,
       { f: under({ x: [0, 6.4], steg: 1, b: 380, merk: [2, 4], xnavn: "x", fs: [{ f: x => -(x * x) / 2 + 2 * x, navn: "f", y: [-3, 2.6], stegY: 1, h: 126, farge: "bla", til: 5.7, nx: .35, ny: 1.7 }, { f: x => -(x ** 3) / 6 + x * x, navn: "A", y: [0, 6], stegY: 2, h: 126, farge: "oransje", til: 5.9, nx: 1, ny: 2.6, punkt: [{ x: 4 }, { x: 2, farge: "gronn" }] }], alt: "En funksjon og arealfunksjonen under hverandre" }), t: D`$f(x)=2x-\frac{1}{2}x^2$ og $A(x)=\int_0^x f(t)\,dt$. $A$ har vendepunkt der $f$ er størst, og toppunkt der $f$ blir null.` },
@@ -172,9 +177,9 @@ BOKER["matte-s2"].mer = [...(BOKER["matte-s2"].mer || []), () => kap([
       { grad: 5, sp: D`For hvilke verdier av $k>0$ er $\int_0^k e^{-x}\,dx>0,99$? Hva skjer med integralet når $k\to\infty$, og hva sier det om et område som er uendelig langt?`, svar: D`$1-e^{-k}>0,99$ gir $k>\ln 100\approx 4,61$. Integralet går mot 1. Området er uendelig langt, men har endelig areal, akkurat som en uendelig rekke kan ha endelig sum.` }
     ] },
 /* ---------------------------------------------------------------- 3D */
-  { navn: "Areal mellom grafer", ferd: ["m13-areal"], antall: [1, 2, 2, 1, 1], inn: [
+  { navn: "Areal mellom grafer", ferd: ["m13-areal"], antall: [0, 2, 2, 1, 1], inn: [
       D`Hvor mye skiller to grafer seg fra hverandre, ikke i ett punkt, men samlet? Tegn en smal, loddrett stripe mellom dem. Den går fra den nederste grafen til den øverste, så høyden er differansen. Legg sammen alle stripene, og du har arealet.`,
-      { regel: D`Er $f(x)\geq g(x)$ for alle $x$ mellom $a$ og $b$, er arealet mellom grafene
+      { regel: D`La $f$ og $g$ være kontinuerlige. Er $f(x)\geq g(x)$ for alle $x$ mellom $a$ og $b$, er arealet mellom grafene
 
         $$\int_a^b\left(f(x)-g(x)\right)dx$$
 
@@ -214,7 +219,7 @@ BOKER["matte-s2"].mer = [...(BOKER["matte-s2"].mer || []), () => kap([
       { grad: 5, sp: D`Linja $y=k$ deler området mellom $y=x^2$ og $y=4$ i to deler med like store arealer. Finn $k$.`, svar: D`Arealet mellom $y=x^2$ og $y=k$ er $\frac{4}{3}k\sqrt k$. For $k=4$ er det $\frac{32}{3}$. Halvparten gir $\frac{4}{3}k^{3/2}=\frac{16}{3}$, så $k^{3/2}=4$ og $k=4^{2/3}\approx 2,52$.` }
     ] },
 /* ---------------------------------------------------------------- 3E */
-  { navn: "Fra fart til samlet endring", ferd: ["m13-samlet"], antall: [1, 2, 2, 1, 1], inn: [
+  { navn: "Fra fart til samlet endring", ferd: ["m13-samlet"], antall: [0, 2, 2, 1, 1], inn: [
       D`Leser du fundamentalteoremet andre veien, handler det ikke om areal i det hele tatt:
 
       $$\int_a^b F'(t)\,dt=F(b)-F(a)$$
@@ -238,11 +243,7 @@ BOKER["matte-s2"].mer = [...(BOKER["matte-s2"].mer || []), () => kap([
         D`$N(3)=20\,000+\int_0^3(50t-150)\,dt=20\,000+\left[25t^2-150t\right]_0^3=20\,000-225=19\,775$`,
         D`$N(8)=20\,000+(1600-1200)=20\,400$. Mellom år 3 og år 6 tar de igjen det tapte, og deretter vokser byen forbi utgangspunktet.`] },
       { f: areal({ x: [0, 8.9], y: [-180, 280], steg: 1, stegY: 100, b: 400, h: 230, xnavn: "t", ynavn: "", f: [{ f: t => 50 * t - 150, fra: 0, til: 8.4 }], flate: { f: t => 50 * t - 150, a: 0, b: 8, farge: "gronn", todelt: true } }, M => tx(M.X(.95), M.Y(-58), "−225", { s: 16, f: "rod" }) + tx(M.X(6.6), M.Y(66), "+625", { s: 16, f: "gronn" })), t: "Netto innflytting per år. Rødt areal er tapte innbyggere, grønt er nye. Til sammen blir det 400." },
-      D`### Gjennomsnittet av en funksjon
-      Hva er *gjennomsnittlig* antall påmeldinger per dag de første ti dagene? Det samlede antallet er $\int_0^{10}14e^{-0,1t}\,dt=140\left(1-e^{-1}\right)\approx 88,5$. Fordelt på ti dager blir det 8,85 per dag. Et rektangel med høyde 8,85 og bredde 10 har samme areal som området under kurven.`,
-      { regel: D`Gjennomsnittet av $f$ i intervallet fra $a$ til $b$ er
-
-        $$\frac{1}{b-a}\int_a^b f(x)\,dx$$`, navn: "Gjennomsnittsverdien" },
+      D`Tilbake til arket ved kassa. Kasim spurte i oktober hvor mange det ble til slutt, og nå kan vi svare.`,
       { eks: D`Hvor mange skriver seg på arket til slutt, hvis modellen $f(t)=14e^{-0,1t}$ gjelder for alltid? Når er halvparten kommet?`, navn: "Svaret til Kasim", los: [
         D`Til og med dag $x$ er det $A(x)=140\left(1-e^{-0,1x}\right)$.`,
         D`Når $x$ vokser, går $e^{-0,1x}$ mot null, og $A(x)$ går mot **140**.`,

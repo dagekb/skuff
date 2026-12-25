@@ -92,7 +92,6 @@ BOKER["historie-13"].mer = [...(BOKER["historie-13"].mer || []), () => [
     Et halvt år senere var Lumumba drept. Kobberprovinsen Katanga hadde brutt ut med belgisk støtte, hæren hadde gjort opprør, og Lumumba hadde bedt både FN og Sovjetunionen om hjelp. Da ble han sett på som en fare i den kalde krigen. Kongolesiske motstandere skjøt ham, og belgiere var til stede. I 2002 beklaget den belgiske regjeringen sin del av ansvaret. I 2022 fikk familien en levning av ham til å begrave: en tann.
 
     Norge var også der. Fra 1960 til 1964 tjenestegjorde 1173 norske soldater i FN-styrken i Kongo, mange av dem som flygere og mekanikere. FNs generalsekretær, svensken **Dag Hammarskjöld**, var på vei til samtaler om våpenhvile da flyet hans styrtet natt til 18. september 1961. Alle om bord døde, og årsaken er aldri slått fast. For de norske soldatene var Kongo et fredsoppdrag. Lumumba og tilhengerne hans mente at FN gjorde for lite mot utbryterne i Katanga. I dag står han på sokkel i Kinshasa. Samme år og samme by, men to ulike fortellinger om hva som sto på spill.`,
-    { f: afrika60(), side: true, t: "De 17 landene som ble selvstendige i 1960." },
     `### Hvorfor akkurat da?
     I 1945 levde flere hundre millioner i kolonier. Tretti år senere var nesten alle frie. Tre ting virket sammen.
 
@@ -102,6 +101,7 @@ BOKER["historie-13"].mer = [...(BOKER["historie-13"].mer || []), () => [
     { f: V.soyler([["1945", 51, "graa"], ["1955", 76, "graa"], ["1965", 117, "oransje"], ["1975", 144, "oransje"], ["2011", 193, "bla"]], { tittel: "Medlemsland i FN", alt: "Søylediagram over medlemsland i FN: 51 i 1945, 76 i 1955, 117 i 1965, 144 i 1975 og 193 i 2011.", h: 250 }), t: "Kilde: FN. Ingen nye medlemmer etter Sør-Sudan i 2011." },
     `### Tre veier til flagget`,
     { tab: [["Land", "Vei", "Pris"], ["**India og Pakistan**, 1947", "Massebevegelse med ikkevold, så hastig deling", "Mellom 12 og 20 millioner på flukt. Hundretusener drept, kanskje langt flere"], ["**Ghana**, 1957", "Streik, valg og forhandlinger", "Få liv. Ettpartistat fra 1964"], ["**Algerie**, 1962", "Åtte års krig mot Frankrike", "Flere hundre tusen drepte, tortur, en million som flyttet til Frankrike"]], t: "Der det bodde mange europeere, som i Algerie, Kenya og Sør-Afrika, ble kampen ofte lengst og hardest." },
+    { f: afrika60(), side: true, t: "De 17 landene som ble selvstendige i 1960." },
     `Det samme gjaldt i Portugals kolonier. De ble ikke fri før det portugisiske diktaturet falt i 1974. I **Sør-Afrika** hadde det hvite mindretallet makten. **Apartheid** delte folk etter hudfarge fra 1948, og først i 1994 kunne alle stemme. Den norske staten ga penger til frigjøringsbevegelser i det sørlige Afrika fra tidlig i 1970-årene, og det var uvanlig for et NATO-land. Også norske skip fraktet lenge olje til apartheidstyret.
 
     ### Hva var i esken?

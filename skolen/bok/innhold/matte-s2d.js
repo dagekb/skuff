@@ -20,7 +20,7 @@ BOKER["matte-s2"].mer = [...(BOKER["matte-s2"].mer || []), () => kap([
     Trykkeriet hadde gitt dem to opplysninger. Oppstarten koster 64 000 kroner. Deretter koster eske nummer $x$ omtrent $0,2x+90$ kroner. Selv hadde de spurt gjestene i to uker: «Hva ville du betalt?» Svarene lå på en graf som falt nokså jevnt, og ved 590 kroner sluttet folk å svare og begynte å le. Det holder til å finne et svar. Om det holder til å finne det *riktige*, er et annet spørsmål, og vi kommer til det også.`],
   del: [
 /* ---------------------------------------------------------------- 4A */
-  { navn: "Hva koster én til?", ferd: ["m13-grensekostnad"], antall: [1, 2, 2, 1, 1], inn: [
+  { navn: "Hva koster én til?", ferd: ["m13-grensekostnad"], antall: [0, 2, 1, 1, 1], inn: [
       D`Den samlede kostnaden for $x$ esker fant vi i kapittel 3 ved å integrere: $K(x)=0,1x^2+90x+64\,000$. For 500 esker blir det 134 000 kroner. Men det kan bety tre ulike ting å spørre hva en eske koster.
 
       - Hva kostet *alle*? $K(500)=134\,000$ kroner.
@@ -45,7 +45,7 @@ BOKER["matte-s2"].mer = [...(BOKER["matte-s2"].mer || []), () => kap([
       $$E(x)=\frac{0,1x^2+90x+64\,000}{x}=0,1x+90+\frac{64\,000}{x}$$
 
       Lager de få, må hver eske bære en stor del av de 64 000. Lager de svært mange, blir hver ny eske dyr. Et sted mellom er snittet lavest. $E'(x)=0,1-\frac{64\,000}{x^2}=0$ gir $x^2=640\,000$ og $x=800$. Da er $E(800)=80+90+80=250$ kroner. Og $K'(800)=0,2\cdot 800+90=250$. At de to er like, er ikke tilfeldig.`,
-      { regel: D`Enhetskostnaden er lavest der den er lik grensekostnaden: $E(x)=K'(x)$.`, navn: "Bunnpunktet" },
+      { regel: D`La $K$ være deriverbar for $x>0$. Har enhetskostnaden en laveste verdi inne i intervallet vi ser på, er den lik grensekostnaden der: $E(x)=K'(x)$.`, navn: "Bunnpunktet" },
       D`**Bevis.** Kvotientregelen gir
 
       $$E'(x)=\frac{K'(x)\cdot x-K(x)}{x^2}=\frac{K'(x)-E(x)}{x}$$
@@ -64,7 +64,7 @@ BOKER["matte-s2"].mer = [...(BOKER["matte-s2"].mer || []), () => kap([
       { grad: 5, sp: D`En leder sier: «Snittkostnaden vår er 80 kroner, så vi taper på alle bestillinger under 80.» Når har lederen rett, og når ikke? Lag et regneeksempel, og ta med hva som skjer på lang sikt.`, svar: D`På kort sikt er det grensekostnaden som avgjør. Er den 50, tjener de 20 på en ekstra bestilling til 70. Men selges *alt* under snittkostnaden, dekkes aldri de faste kostnadene, og på lang sikt må prisen i snitt minst være lik enhetskostnaden. Billige ekstrasalg kan dessuten ødelegge prisen for resten.` }
     ] },
 /* ---------------------------------------------------------------- 4B */
-  { navn: "Hvor mange, og til hvilken pris?", ferd: ["m13-overskudd"], antall: [1, 2, 2, 1, 1], inn: [
+  { navn: "Hvor mange, og til hvilken pris?", ferd: ["m13-overskudd"], antall: [1, 0, 2, 1, 1], inn: [
       D`Skal du selge flere, må du som regel ta mindre betalt. Svarene fra gjestene passer med at det kan selges $x$ esker når prisen er $p(x)=590-0,4x$ kroner uten merverdiavgift. **Inntekten** er pris ganger antall:
 
       $$I(x)=x\cdot(590-0,4x)=590x-0,4x^2$$
@@ -72,7 +72,7 @@ BOKER["matte-s2"].mer = [...(BOKER["matte-s2"].mer || []), () => kap([
       **Overskuddet** er inntekt minus kostnad, $O(x)=I(x)-K(x)$.
 
       Tenk deg at du står ved 300 esker og vurderer én til. **Grenseinntekten** er $I'(300)=590-0,8\cdot 300=350$ kroner, og grensekostnaden er $K'(300)=150$. Da er det 200 kroner å tjene, så du lager den. Ved 600 esker er $I'(600)=110$ og $K'(600)=210$. Den 601. esken *koster* deg 100 kroner. Du har altså laget for mange. Et sted mellom er de to like.`,
-      { regel: D`Er overskuddet størst for en verdi $x$ inne i intervallet, må
+      { regel: D`La $I$ og $K$ være deriverbare. Er overskuddet størst for en verdi $x$ inne i intervallet, må
 
         $$I'(x)=K'(x)$$
 
@@ -102,20 +102,20 @@ BOKER["matte-s2"].mer = [...(BOKER["matte-s2"].mer || []), () => kap([
       { grad: 1, sp: UTEN + D`$I(x)=80x-x^2$ og $K(x)=20x+500$. Finn det antallet som gir størst overskudd, og regn ut overskuddet.`, svar: D`$80-2x=20$ gir $x=30$. $O(30)=(2400-900)-(600+500)=400$` },
       { grad: 2, sp: UTEN + D`Prisen på en vare er $p(x)=120-0,2x$ når det selges $x$ enheter. Finn grenseinntekten når $x=200$, og forklar hvorfor den er lavere enn prisen.`, svar: D`$I(x)=120x-0,2x^2$, så $I'(200)=40$, mens prisen er 80. For å selge én til må prisen ned for *alle* enhetene.` },
       { grad: 3, sp: D`Trykkeriet setter opp oppstartskostnaden med 10 000 kroner. Hvordan påvirker det antallet som gir størst overskudd, prisen og overskuddet? Når bør Ylva og Kasim la være å trykke spillet?`, svar: D`$O'(x)$ er uendret, så antallet (500) og prisen (390) er de samme. Overskuddet blir 10 000 lavere. Blir oppstarten mer enn $64\,000+61\,000=125\,000$, er største overskudd negativt.` },
-      { grad: 4, sp: MED + abc(D`En nettbutikk selger $x$ plakater per uke til prisen $p(x)=300e^{-0,01x}$ kroner. Hver plakat koster 40 kroner å lage.`, D`Vis at $I'(x)=300(1-0,01x)e^{-0,01x}$.`, D`Hvor mange plakater gir størst inntekt, og hva er prisen da?`, D`Prøv deg fram til det hele antallet som gir størst overskudd.`), svar: svar(D`Produktregelen: $300e^{-0,01x}+300x\cdot(-0,01)e^{-0,01x}$, og sett $300e^{-0,01x}$ utenfor.`, D`$x=100$ og $p(100)=300e^{-1}\approx 110$ kr`, D`$I'(x)=40$ gir $x\approx 69$. $O(69)\approx 7623$ kr per uke, og både 68 og 70 gir litt mindre.`) },
+      { grad: 4, sp: MED + abc(D`En nettbutikk selger $x$ plakater per uke til prisen $p(x)=300e^{-0,01x}$ kroner. Hver plakat koster 50 kroner å lage.`, D`Vis at $I'(x)=300(1-0,01x)e^{-0,01x}$.`, D`Hvor mange plakater gir størst inntekt, og hva er prisen da?`, D`Prøv deg fram til det hele antallet som gir størst overskudd.`), svar: svar(D`Produktregelen: $300e^{-0,01x}+300x\cdot(-0,01)e^{-0,01x}$, og sett $300e^{-0,01x}$ utenfor.`, D`$x=100$ og $p(100)=300e^{-1}\approx 110$ kr`, D`$I'(x)=50$ gir $x\approx 67$. $O(67)\approx 6935$ kr per uke, og nabotallene gir litt mindre.`) },
       { grad: 5, sp: D`Etterspørselen er $p(x)=a-bx$ og kostnaden $K(x)=cx+d$, med positive tall og $a>c$. Vis at den beste prisen er midt mellom $a$ og $c$. Hva sier det om hvor mye av en avgift på $t$ kroner per enhet som havner på kunden?`, svar: D`$a-2bx=c$ gir $x=\frac{a-c}{2b}$ og $p=a-\frac{a-c}{2}=\frac{a+c}{2}$. Med avgift blir $c$ til $c+t$, og prisen øker med $\frac{t}{2}$. I denne modellen deler kunden og bedriften avgiften likt per enhet.` }
     ] },
 /* ---------------------------------------------------------------- 4C */
-  { navn: "Fra neste eske til alle eskene", ferd: ["m13-samlet-kostnad"], antall: [1, 2, 2, 1, 1], inn: [
+  { navn: "Fra neste eske til alle eskene", ferd: ["m13-samlet-kostnad"], antall: [1, 2, 1, 1, 1], inn: [
       D`Trykkeriet ringte: Tilbudet gjaldt også 550 esker, hvis de ville. Hva koster de femti ekstra? Grensekostnaden ved 500 er 190 kroner, så et raskt svar er $50\cdot 190=9500$. Men grensekostnaden vokser underveis. Eske nummer 550 koster nesten 200. Vi må legge sammen femti ulike tall, eller la integralet gjøre det:
 
       $$\int_{500}^{550}(0,2x+90)\,dx=\left[0,1x^2+90x\right]_{500}^{550}=9750$$`,
-      { regel: D`Når antallet øker fra $a$ til $b$, er
+      { regel: D`Er $K'$ og $I'$ kontinuerlige, og antallet øker fra $a$ til $b$, er
 
         $$\int_a^b K'(x)\,dx=K(b)-K(a)$$
 
         økningen i kostnad, og $\int_a^b\left(I'(x)-K'(x)\right)dx$ er endringen i overskudd. Faste kostnader er ikke med i noen av dem.`, navn: "Samlet kostnad som integral" },
-      D`Regelen er fundamentalteoremet, og enhetene viser hvorfor det stemmer: Kroner *per eske* ganger *esker* er kroner. Egentlig er kostnaden en sum over hele esker, og integralet er tilnærmingen. Her er den til og med nøyaktig, for $K$ er definert også mellom de hele tallene, og $K(550)-K(500)$ bryr seg ikke om veien dit.`,
+      D`Regelen er fundamentalteoremet, og enhetene viser hvorfor det stemmer: Kroner *per eske* ganger *esker* er kroner. Egentlig er kostnaden en sum over hele esker, og integralet er tilnærmingen. Her er den til og med nøyaktig, for $K$ er definert også mellom de hele tallene, og $K(550)-K(500)$ bryr seg ikke om veien dit. Ylva takket nei. De femti ekstra ville kostet 9750 kroner og presset prisen ned for alle de andre.`,
       { f: areal({ x: [0, 840], y: [0, 640], steg: 200, stegY: 100, h: 270, b: 410, xnavn: "x", ynavn: "kr", f: [{ f: x => 590 - .8 * x, fra: 0, til: 720, farge: "gronn", navn: "I′", navnX: 120, ved: 1 }, { f: x => .2 * x + 90, fra: 0, til: 800, farge: "oransje", navn: "K′", navnX: 740, ved: 1 }], flate: [{ f: x => 590 - .8 * x, g: x => .2 * x + 90, a: 0, b: 500, farge: "bla", o: .25 }, { f: x => .2 * x + 90, g: x => 590 - .8 * x, a: 500, b: 700, farge: "rod", o: .3 }], punkt: [{ x: 500, y: 190, farge: "rod" }] }, M => tx(M.X(150), M.Y(290), "125 000", { s: 17, f: "bla" })), t: "Det blå arealet er alt de tjener på eskene før oppstarten er betalt. Lager de flere enn 500, spiser det røde arealet av det blå." },
       { eks: "Finn overskuddet for spillet ved hjelp av arealet i figuren.", navn: "Overskuddet som areal", los: [
         D`$\int_0^{500}\left(I'(x)-K'(x)\right)dx=\int_0^{500}(500-x)\,dx=\left[500x-\frac{x^2}{2}\right]_0^{500}=125\,000$`,
@@ -159,7 +159,7 @@ BOKER["matte-s2"].mer = [...(BOKER["matte-s2"].mer || []), () => kap([
       ### Kontroll på et halvt minutt
       Sett inn et tall litt under og litt over svaret ditt i $O(x)$. Er begge lavere, har du et toppunkt. Sjekk så at prisen du får, er en pris noen kunne satt. Og se på enheten: $K'$ er kroner per enhet og $K$ er kroner, så de to kan aldri legges sammen.
 
-      Er $x$ antall varer, må svaret til slutt være et helt tall. Gir utregningen 68,8 plakater, prøver du både 68 og 69 i $O(x)$ og velger det beste. Avrunding er vanligvis nok, men bare fordi et toppunkt er flatt.
+      Er $x$ antall varer, må svaret til slutt være et helt tall. Gir utregningen 68,8 plakater, prøver du både 68 og 69 i $O(x)$ og velger det beste. Avrunding til nærmeste hele tall er vanligvis godt nok, men bare fordi et toppunkt er flatt. Vil du være sikker, tar det ikke lang tid å regne ut begge.
 
       Til slutt: Svar på spørsmålet. «$x=140$» er ikke en anbefaling. «Hun bør lage 140 kopper i måneden og ta 180 kroner for hver, og da tjener hun 1200 kroner mer enn i dag» er det.`
     ], oppg: [

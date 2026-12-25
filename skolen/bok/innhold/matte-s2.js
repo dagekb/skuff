@@ -220,7 +220,7 @@ bok("matte-s2", { navn: "Matte S2", under: "Penger, tilfeldigheter og bevis", fa
 
     Kafeen heter **Siste brikke**. Ylva og Kasim åpnet den for nøyaktig ett år siden i en nedlagt skobutikk: 300 brettspill i hyllene, 45 kroner timen, kaffe ved siden av. Det første året holdt på å bli det siste. På kontoen står det 96 550 kroner, og til banken skylder de 215 537. Ylva fører regnskapet og vil vite det verste først. Kasim kan reglene til alle de 300 spillene og tror på folk og på neste måned.
 
-    Klokka to kom tirsdagsgjengen. Det er ti stykker, litt flere når det regner, og de sitter gratis på tirsdager mens skolene er åpne. De satte seg rundt lokket og fortsatte der de slapp i forrige uke. «Hva er reglene?» sa Ylva. Hun fikk fire svar. En halv time senere hadde hun skrevet dem ned på en kassarull:`,
+    Klokka to kom tirsdagsgjengen. Det er ti stykker, litt flere når det regner, og de sitter gratis hver tirsdag utenom sommerferien. De satte seg rundt lokket og fortsatte der de slapp i forrige uke. «Hva er reglene?» sa Ylva. Hun fikk fire svar. En halv time senere hadde hun skrevet dem ned på en kassarull:`,
     { regel: D`Legg 36 løse brikker i en eske. Kast terningen etter tur.
 
       - **Blank:** Legg én brikke tilbake i eska.
@@ -236,7 +236,7 @@ bok("matte-s2", { navn: "Matte S2", under: "Penger, tilfeldigheter og bevis", fa
   ],
   del: [
 /* ---------------------------------------------------------------- 1A */
-  { navn: "Samme tillegg hver gang", ferd: ["m13-aritmetiske"], antall: [1, 2, 2, 1, 1], inn: [
+  { navn: "Samme tillegg hver gang", ferd: ["m13-aritmetiske"], antall: [1, 2, 2, 0, 1], inn: [
       D`Kasim setter en syltekrukke bak disken. På den skriver han «Spillet». Den første måneden legger han 500 kroner i den, og hver måned etterpå 75 kroner mer enn måneden før: 500, 575, 650, 725 og så videre. Ylva lurer på to ting. Hvor mye skal han legge i den tolvte måneden? Og hvor mye er det i krukka da?
 
       Tall i en bestemt rekkefølge kalles en **følge**. Hvert tall er et **ledd**, og vi skriver $a_1, a_2, a_3, \ldots$ der den lille indeksen sier hvilket nummer leddet har. Kasims følge er **aritmetisk**: Forskjellen mellom et ledd og det forrige er alltid den samme. Den kalles **differansen** $d$, og her er $d=75$.
@@ -266,11 +266,11 @@ bok("matte-s2", { navn: "Matte S2", under: "Penger, tilfeldigheter og bevis", fa
         D`Vi går tre steg tilbake fra ledd 4: $a_1=31-3\cdot 7=10$.`,
         D`$a_{20}=10+19\cdot 7=143$`,
         D`$S_{20}=\frac{20\cdot(10+143)}{2}=1530$`] },
-      { eks: "En sal har 18 seter på den første raden og to flere på hver rad bakover. Hvor mange rader må være åpne for at 500 personer skal få plass?", navn: "Hvor mange rader?", los: [
+      { eks: "En nettside for brettspill får 18 nye medlemmer den første uka, og så to flere hver uke enn uka før. Når passerer medlemstallet 500?", navn: "Hvor mange uker?", los: [
         D`Her er $n$ den ukjente: $a_1=18$, $d=2$ og $a_n=18+(n-1)\cdot 2=2n+16$.`,
         D`$S_n=\frac{n(18+2n+16)}{2}=\frac{n(2n+34)}{2}=n^2+17n$`,
         D`Vi løser $n^2+17n=500$ med abc-formelen: $n=\frac{-17\pm\sqrt{289+2000}}{2}$. Den positive løsningen er $n\approx 15,4$.`,
-        D`Med 15 rader er det $225+255=480$ seter, og med 16 rader $256+272=528$. De må åpne **16 rader**. Kontrollen er verdt et halvt minutt, for avrundingen skal alltid gå oppover her.`] },
+        D`Etter 15 uker er det $225+255=480$ medlemmer, og etter 16 uker $256+272=528$. De passerer 500 i løpet av **uke 16**. Kontrollen er verdt et halvt minutt, for her skal avrundingen gå oppover, også når desimalen er liten.`] },
       D`En følge kan også være beskrevet **rekursivt**: Du får det første leddet og en regel for å komme til det neste. Kasims følge er $a_1=500$ og $a_{n+1}=a_n+75$. Den regelen er lett å følge, men du må gjennom alle leddene for å nå fram til det hundrede. Formelen $a_n=500+75(n-1)=75n+425$ er **eksplisitt**. Den hopper rett dit du vil. Legg merke til at $a_n$ er en lineær funksjon av $n$ med stigningstallet $d$. En aritmetisk følge er en rett linje der bare de hele tallene er med.`,
       { feil: D`$a_{12}=500+12\cdot 75$`, rett: D`$a_{12}=500+11\cdot 75$. Det første leddet har allerede fått startverdien, så det skal legges til $n-1$ ganger. Sjekk alltid formelen med $n=1$.` }
     ], oppg: [
@@ -376,7 +376,7 @@ bok("matte-s2", { navn: "Matte S2", under: "Penger, tilfeldigheter og bevis", fa
       { grad: 1, sp: abc("Skriv ut leddene, og regn ut summen.", D`$\sum_{i=1}^{4}i^2$`, D`$\sum_{i=2}^{5}(10-i)$`, D`$\sum_{i=1}^{6}4$`), svar: svar(D`$1+4+9+16=30$`, D`$8+7+6+5=26$`, D`$6\cdot 4=24$`) },
       { grad: 2, sp: abc("Skriv med summetegn.", D`$7+14+21+\ldots+140$`, D`$1+\frac{1}{3}+\frac{1}{9}+\ldots+\frac{1}{729}$`), svar: svar(D`$\sum_{i=1}^{20}7i$`, D`$\sum_{i=0}^{6}\frac{1}{3^i}$ (eller fra 1 til 7 med $3^{i-1}$)`) },
       { grad: 3, sp: D`I en serie spilles det 120 kamper når alle møter alle én gang. Hvor mange lag er det?`, svar: D`$\frac{n(n+1)}{2}=120$ gir $n^2+n-240=0$ og $n=15$. Det er 16 lag.` },
-      { grad: 4, sp: D`Vis at $\frac{1}{i(i+1)}=\frac{1}{i}-\frac{1}{i+1}$, og bruk det til å regne ut $\sum_{i=1}^{99}\frac{1}{i(i+1)}$ uten hjelpemidler.`, svar: D`Fellesnevner gir $\frac{(i+1)-i}{i(i+1)}=\frac{1}{i(i+1)}$. Summen er $1-\frac{1}{100}=0,99$.` },
+      { grad: 4, sp: D`Vis at $\sum_{i=1}^{n}\ln\frac{i+1}{i}=\ln(n+1)$. Leddene går mot null når $i$ vokser. Hva forteller dette eksemplet om påstanden «når leddene går mot null, har rekken en sum»?`, svar: D`$\ln\frac{i+1}{i}=\ln(i+1)-\ln i$, så rekken er en teleskoprekke, og summen er $\ln(n+1)-\ln 1$. Den vokser over alle grenser når $n\to\infty$. Påstanden er gal.` },
       { grad: 5, sp: D`Vis at $\sum_{i=1}^{n}(2i-1)=n^2$ på to måter: med en formel og med en figur. Forklar hva hvert ledd er i figuren.`, svar: D`Formel: Første ledd er 1, siste er $2n-1$, så summen er $\frac{n\cdot 2n}{2}=n^2$. Figur: Et kvadrat med side $n-1$ blir til et kvadrat med side $n$ når du legger på en vinkel med $2n-1$ ruter. Hvert oddetall er én slik vinkel.` }
     ] },
 /* ---------------------------------------------------------------- 1D */
@@ -504,7 +504,7 @@ bok("matte-s2", { navn: "Matte S2", under: "Penger, tilfeldigheter og bevis", fa
       { grad: 1, sp: UTEN + D`En følge starter $7, 10, 13, \ldots$ og en annen starter $7, 14, 28, \ldots$ Finn ledd nummer 8 i begge.`, svar: D`$7+7\cdot 3=28$ og $7\cdot 2^7=896$` },
       { grad: 2, sp: UTEN + D`Regn ut $\sum_{i=1}^{30}(2i+1)$.`, svar: D`Første ledd 3, siste 61: $\frac{30\cdot 64}{2}=960$` },
       { grad: 2, sp: UTEN + D`Finn summen av rekken $18+12+8+\ldots$`, svar: D`$k=\frac{2}{3}$, så $S=\frac{18}{1-\frac{2}{3}}=54$.` },
-      { grad: 3, sp: UTEN + D`I en aritmetisk rekke er $S_n=3n^2+2n$. Finn $a_1$, $a_2$ og $d$.`, svar: D`$a_1=S_1=5$. $S_2=16$, så $a_2=11$ og $d=6$.` },
+      { grad: 3, sp: UTEN + D`I en aritmetisk rekke er $a_1=3$ og $S_{10}=255$. Finn $d$.`, svar: D`$\frac{10(3+a_{10})}{2}=255$ gir $a_{10}=48$. Da er $9d=45$ og $d=5$.` },
       { grad: 3, sp: MED + "En tekstilfabrikk brukte 40 000 kubikkmeter vann i fjor. Fra og med i år skal forbruket ned 6 prosent per år. Hvor mye vann bruker den i alt de neste ti årene, i år medregnet?", svar: D`Første ledd er $40\,000\cdot 0,94=37\,600$. $S_{10}=37\,600\cdot\frac{1-0,94^{10}}{0,06}\approx 289\,146$ m³.` },
       { grad: 4, sp: MED + abc(D`En innsjø får tilført 24 kg av et stoff hvert år. I løpet av et år forsvinner 15 prosent av det som ligger der. Ved start er det 50 kg.`, D`Forklar at $a_{n+1}=0,85a_n+24$.`, "Hva nærmer mengden seg?", "Når er det mer enn 150 kg?"), svar: svar(D`85 prosent blir igjen, og så kommer det 24 kg til.`, D`$L=\frac{24}{0,15}=160$ kg`, D`$160-110\cdot 0,85^n=150$ gir $0,85^n=\frac{1}{11}$ og $n\approx 14,8$, altså etter 15 år.`) },
       { grad: 4, sp: "En elev skal finne summen av $4+8+12+\\ldots+400$ og skriver $400\\cdot\\frac{4+400}{2}$. Finn feilen, og regn riktig.", svar: D`Eleven har brukt det siste leddet som antall ledd. Antallet er $\frac{400}{4}=100$, så summen er $100\cdot\frac{404}{2}=20\,200$.` },
