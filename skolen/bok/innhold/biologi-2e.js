@@ -69,7 +69,7 @@ Den beste krysningen å telle på er AaBb × aabb. Forelderen aabb bidrar bare m
 
 $$\\text{rekombinasjonsfrekvens}$$
 
-$$= \\frac{\\text{antall rekombinanter}}{\\text{alle avkom}} \\cdot 100 \\%$$
+$$= \\frac{\\text{antall rekombinanter}}{\\text{alle avkom}} \\cdot 100\\,\\%$$
 
 Én prosent kalles 1 **centimorgan** (cM), etter Thomas Hunt Morgan, som fant koblede gener hos bananfluer.`,
     { eks: "En plante AaBb har AB fra den ene forelderen og ab fra den andre. Den krysses med aabb. Avkommet er 415 AaBb, 405 aabb, 92 Aabb og 88 aaBb. Er genene koblet, og hvor langt er det mellom dem?", navn: "Fra telling til avstand", los: ["**Uten kobling** ville det vært 250 av hver.", "**Her** er det to store grupper og to små. Genene er koblet.", "**De store** er like foreldrene (AB og ab). **De små** er rekombinanter: $92 + 88 = 180$.", "**Frekvens:** $\\frac{180}{1000} = 0{,}18 = 18\\,\\%$.", "**Svar:** Omtrent 18 cM."] },

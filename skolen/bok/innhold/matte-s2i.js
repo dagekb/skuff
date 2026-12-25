@@ -20,10 +20,10 @@ BOKER["matte-s2"].mer = [...(BOKER["matte-s2"].mer || []), () => kap([
     Hun hentet kjøkkenvekten i stedet. Trykkeriet hadde skrevet at en ferdig pakket eske skal veie 1240 gram, med et standardavvik på 6. Ylva veide alle 500. Det tok hele kvelden. Snittet ble 1240,2 gram og standardavviket 6,1.
 
     Hun tegnet tallene opp på baksiden av fraktseddelen, og der sto den. Den samme formen som dukker opp når du måler høyden til rekrutter, blodtrykk, lengden på skruer og feilene i astronomiske målinger. En klokke.`,
-    { f: histo(VEKT, { x0: 1221.5, w: 2, steg: 10, xnavn: "gram", f: x => 1000 * phi((x - 1240) / 6) / 6, h: 230, b: 420 }), t: "Vekten av 500 esker (oppdiktet), i klasser på to gram. Kurven er normalfordelingen med forventningsverdi 1240 og standardavvik 6." }],
+    { f: histo(VEKT, { x0: 1221.5, w: 2, steg: 10, xnavn: "gram", ny: 54, f: x => 1000 * phi((x - 1240) / 6) / 6, h: 230, b: 420 }), t: "Vekten av 500 esker (oppdiktet), i klasser på to gram. Kurven er normalfordelingen med forventningsverdi 1240 og standardavvik 6." }],
   del: [
 /* ---------------------------------------------------------------- 9A */
-  { navn: "Klokka og tabellen", ferd: ["m13-normalfordeling"], antall: [1, 1, 1, 1, 1], inn: [
+  { navn: "Klokka og tabellen", ferd: ["m13-normalfordeling"], antall: [1, 0, 0, 1, 1], inn: [
       D`Kurven i figuren har en formel, og den er ikke pen:`,
       { regel: D`$X$ er **normalfordelt** med forventningsverdi $\mu$ og standardavvik $\sigma>0$ når tettheten er
 
@@ -45,9 +45,9 @@ BOKER["matte-s2"].mer = [...(BOKER["matte-s2"].mer || []), () => kap([
         **standardnormalfordelt**, altså normalfordelt med forventningsverdi 0 og standardavvik 1. Derfor er
 
         $$P(X\leq x)=P\left(Z\leq\frac{x-\mu}{\sigma}\right)$$`, navn: "Standardisering" },
-      D`At $Z$ har forventningsverdi 0 og standardavvik 1, følger av reglene for $aX+b$ i kapittel 7: Først trekker vi fra $\mu$, og så deler vi på $\sigma$. En eske på 1250 gram har $z=\frac{1250-1240}{6}\approx 1,67$. Den ligger 1,67 standardavvik over midten.
+      D`At $Z$ har forventningsverdi 0 og standardavvik 1, følger av reglene for $aX+b$ i kapittel 7: Først trekker vi fra $\mu$, og så deler vi på $\sigma$. En eske på 1250 gram har $z=\frac{1250-1240}{6}\approx 1,67$. Tallet kalles **z-verdien**: Esken ligger 1,67 standardavvik over midten.
 
-      Tabellen på neste side gir $P(Z\leq z)$, arealet til *venstre* for $z$. Den funksjonen kalles ofte $\Phi(z)$ (stor fi). Rad for heltallet og første desimal, kolonne for den andre desimalen: For $z=1,67$ går du til raden 1,6 og kolonnen 0,07 og finner 0,9525.`,
+      Tabellen etter neste eksempel gir $P(Z\leq z)$, arealet til *venstre* for $z$. Den funksjonen kalles ofte $\Phi(z)$ (stor fi). Rad for heltallet og første desimal, kolonne for den andre desimalen: For $z=1,67$ går du til raden 1,6 og kolonnen 0,07 og finner 0,9525.`,
       { regel: D`- Til venstre: $P(X\leq x)$ leses rett av tabellen.
         - Til høyre: $P(X>x)=1-P(X\leq x)$.
         - Mellom: $P(a\leq X\leq b)=P(X\leq b)-P(X\leq a)$.
@@ -110,7 +110,7 @@ BOKER["matte-s2"].mer = [...(BOKER["matte-s2"].mer || []), () => kap([
 /* ---------------------------------------------------------------- 9C */
   { navn: "Hvorfor klokka er overalt", ferd: ["m13-sentralgrense"], antall: [1, 1, 1, 0, 1], inn: [
       D`Dørklokka i kafeen ringer med tilfeldige mellomrom, i snitt hvert femte minutt. Ventetiden er ikke normalfordelt i det hele tatt: Korte pauser er vanligst, og kurven faller hele veien. Men ta *gjennomsnittet* av fem ventetider. Eller av tretti. Her er tjue tusen simulerte gjennomsnitt i hver figur.`,
-      { rad: [{ f: histo(E1, { x0: 0, w: 1, steg: 5, xnavn: "min", h: 190, b: 300 }), t: "Én ventetid" }, { f: histo(E5, { x0: 0, w: 1, steg: 5, xnavn: "min", h: 190, b: 300 }), t: "Gjennomsnittet av 5" }] },
+      { rad: [{ f: histo(E1, { x0: 0, w: 1, steg: 5, xnavn: "min", ny: 54, h: 190, b: 300 }), t: "Én ventetid" }, { f: histo(E5, { x0: 0, w: 1, steg: 5, xnavn: "min", ny: 54, h: 190, b: 300 }), t: "Gjennomsnittet av 5" }] },
       { f: histo(E30, { x0: 0, w: .5, steg: 1, xnavn: "min", f: nf(5, 5 / Math.sqrt(30)), h: 210, b: 410 }), t: D`Gjennomsnittet av 30 ventetider. Kurven er normalfordelingen med $\mu=5$ og standardavvik $\frac{5}{\sqrt{30}}\approx 0,91$.` },
       { regel: D`La $X_1,X_2,\ldots,X_n$ være **uavhengige** med **samme fordeling**, med forventningsverdi $\mu$ og (endelig) standardavvik $\sigma$. Når $n$ er stor, er
 

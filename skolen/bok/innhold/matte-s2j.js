@@ -75,7 +75,7 @@ BOKER["matte-s2"].mer = [...(BOKER["matte-s2"].mer || []), () => kap([
       { grad: 5, sp: MED + D`Ylva vurderer å senke signifikansnivået til 1 % i testen av den nye terningen (300 kast, $H_1$: $p<\frac{1}{3}$). Hvor få treff må det da være for å forkaste? Hva blir styrken hvis $p=0,25$? Hva har hun vunnet, og hva har det kostet?`, svar: D`$k+0,5\leq 100-2,33\cdot 8,16$ gir $k\leq 80,5$, altså 80. Styrken: $P\left(Z\leq\frac{80,5-75}{7,5}\right)=P(Z\leq 0,73)=0,77$. Færre falske alarmer, men sannsynligheten for å overse en så skjev terning går opp fra 6 til 23 prosent. Flere kast ville hjulpet på begge.` }
     ] },
 /* ---------------------------------------------------------------- 10B */
-  { navn: "Er snittet blitt et annet?", ferd: ["m13-snitt-test"], antall: [1, 1, 1, 1, 1], inn: [
+  { navn: "Er snittet blitt et annet?", ferd: ["m13-snitt-test"], antall: [1, 0, 1, 1, 1], inn: [
       D`Mange påstander handler om et gjennomsnitt: Posene veier for lite, somrene er blitt varmere, bussen bruker lengre tid enn det står. Oppskriften er den samme, men testobservatoren er $\overline{X}$, og den har standardavviket $\frac{\sigma}{\sqrt n}$.`,
       { regel: D`Du har $n$ **uavhengige** målinger, og $H_0$ sier at $\mu=\mu_0$. Regn ut
 
@@ -205,7 +205,7 @@ BOKER["matte-s2"].mer = [...(BOKER["matte-s2"].mer || []), () => kap([
         D`$z=\frac{33,1-32}{0,6}\approx 1,83$, og p-verdien er $1-0,9664=0,034$. Vi forkaster $H_0$.`,
         D`Intervallet er $33,1\pm 1,96\cdot 0,6$, fra 31,9 til 34,3 minutter.`,
         "Målingene tyder på at turen tar lengre tid, trolig rundt ett minutt. Råd: Legg til ett minutt i rutetabellen, og mål igjen om en måned. Testen sier ikke at rundkjøringen er *årsaken*. Det kan være årstiden, veiarbeid eller flere passasjerer."] },
-      { f: klokke({ mu: 32, sigma: .6, del: [[33.1, null, "oransje"]], merk: [[30.8, "30,8"], [32, "32"], [33.1, "33,1"]], xnavn: "min", b: 410, h: 180, tekst: [[33.65, .16, "0,034"]] }), t: "p-verdien for busslinja." },
+      { f: klokke({ mu: 32, sigma: .6, del: [[33.1, null, "oransje"]], merk: [[30.8, "30,8"], [32, "32"], [33.1, "33,1"]], xnavn: "min", b: 410, h: 180, tekst: [[33.5, .3, "0,034"]] }), t: "p-verdien for busslinja." },
       D`Legg merke til at 32 så vidt er *inne* i konfidensintervallet, selv om vi forkastet $H_0$. Det er ingen selvmotsigelse. Intervallet hører sammen med den tosidige testen, der p-verdien ville vært 0,067.
 
       ### Setninger du kan låne

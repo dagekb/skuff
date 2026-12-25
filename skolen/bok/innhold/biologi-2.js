@@ -126,7 +126,7 @@ const ORD = {
   "evolusjon": "At arveanleggene i en bestand endrer seg over generasjoner.",
   "fagfellevurdering": "At andre forskere leser en artikkel kritisk før den blir publisert.",
   "fangst–gjenfangst": "Metode som anslår antall ved å merke dyr og fange på nytt.",
-  "feilvandrer": "Laks som gyter i en annen elv enn den den vokste opp i. Noen få prosent hvert år.",
+  "feilvandrer": "Laks som gyter i en annen elv enn den den vokste opp i. De fleste finner tilbake til sin egen.",
   "fenotype": "Egenskapene som synes eller kan måles.",
   "fitness": "Hvor mange levedyktige avkom et individ bidrar med, sammenlignet med de andre.",
   "flaskehals": "At en bestand en tid er svært liten og mister variasjon.",

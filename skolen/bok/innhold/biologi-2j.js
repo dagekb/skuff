@@ -1,4 +1,4 @@
-/* Biologi 2, kapittel 10. Eksamen og det siste spørsmålet. Eksamensform og hjelpemidler: udir.no, eksamensveiledningen i Biologi 2 for våren 2027. Villaksen i 2025 og 2026: Vitenskapelig råd for lakseforvaltning, rapport nr. 22 (2026), og Miljødirektoratet juni til august 2026. Tovdalselva: DN-utredning 2003-5 «Laksen er tilbake i kalkede Sørlandselver» (Reetableringsprosjektet 1997–2002), Miljødirektoratet M-1566 (2019) og fangststatistikk fra Statistisk sentralbyrå, tabell 08991. Sitatet fra Nicolai Wergeland (1811) er gjengitt i DN-utredning 2003-5. Skjellarkivet i Tana: NINA og Teno Atlantic Salmon Scale Archive (Aalto mfl.). Tegnesakene kommer fra biologi-2.js. */
+/* Biologi 2, kapittel 10. Eksamen og det siste spørsmålet. Eksamensform og hjelpemidler: udir.no, eksamensordningen og hjelpemiddelreglene for våren 2027. Villaksen i 2025 og 2026: Vitenskapelig råd for lakseforvaltning, rapport nr. 22 (2026), og Miljødirektoratet juni til august 2026. Tovdalselva: DN-utredning 2003-5 «Laksen er tilbake i kalkede Sørlandselver» (Reetableringsprosjektet 1997–2002), Miljødirektoratet M-1566 (2019) og fangststatistikk fra Statistisk sentralbyrå, tabell 08991. Sitatet fra Nicolai Wergeland (1811) er gjengitt i DN-utredning 2003-5. Skjellarkivet i Tana: Teno River Atlantic Salmon Scale Archive, Naturressursinstituttet i Finland (Luke), omtalt i prosjektet Everyday Experiments ved Aalto-universitetet. Tegnesakene kommer fra biologi-2.js. */
 {
 const { S, BLA, ROD, GRONN, GUL, GRA, ORANSJE, LILLA, BRUN, MORK, HVIT, HAV, JORD, SERIF, P, C, E, R, G, TX, strek, pil, fig, inn, seri, terning, flytkort, blande, lapper, diagram, soyler, skjell, skjellfig, konvolutt, KFELT, stengtkart } = BOKER["biologi-2"].v;
 /* ---------- Kapittel 10 ---------- */
@@ -30,7 +30,7 @@ const tovfig = () => diagram({ x: [1993, 2025, 4], y: [0, 3200, 800], xt: v => S
   alt: "Fangsten i Tovdalselva var nær null fra 1993 til 1999. Etter at kalkingen startet i 1996, steg den til over tusen kilo fra 2005 og nådde 2937 kilo i 2011. De siste årene svinger den mye, og i 2025 var den 350 kilo" });
 /* 10E: de tre svarene, fylt ut */
 const svarfig = () => { const sp = (x, t, f, l) => R(x, 6, 204, 236, f, 9, 2.2) + TX(x + 102, 38, t, { s: 21, f: MORK }) + strek(`M${x + 16} 52H${x + 188}`, S, 1.8) + l.map((u, i) => TX(x + 102, 82 + i * 52, u, { s: 17, v: 500, f: MORK })).join("");
-  return fig(640, 250, sp(6, "En art", "#cfe3ef", ["én art i hele\nNord-Atlanteren", "samme krav\noveralt", "truet som art"]) + sp(218, "En stamme", "#cfe6d2", ["hver elv har sin", "gener for alder,\nstørrelse og tid", "kan ikke lages\npå nytt"]) + sp(430, "Et sted", "#f3e3c8", ["elva velger hvem\nsom lykkes", "atomene kommer\nfra hav og bekk", "laget av folk\nog av vann"]), "Tre kolonner: En art, En stamme og Et sted, med tre linjer under hver", 640); };
+  return fig(640, 250, sp(6, "En art", "#cfe3ef", ["én art i hele\nNord-Atlanteren", "samme krav\noveralt", "kan flyttes\nog settes ut"]) + sp(218, "En stamme", "#cfe6d2", ["hver elv har sin", "gener for alder,\nstørrelse og tid", "kan ikke lages\npå nytt"]) + sp(430, "Et sted", "#f3e3c8", ["elva velger hvem\nsom lykkes", "atomene kommer\nfra hav og bekk", "laget av folk\nog av vann"]), "Tre kolonner: En art, En stamme og Et sted, med tre linjer under hver", 640); };
 BOKER["biologi-2"].mer = [...(BOKER["biologi-2"].mer || []), () => [
 /* ==================== 10 EKSAMEN OG DET SISTE SPØRSMÅLET ==================== */
 { navn: "Eksamen og det siste spørsmålet", f: eksark(),
@@ -52,9 +52,9 @@ Reglene under gjelder for den skriftlige eksamen våren 2027. De kan bli endret,
       ["Hjelpemidler", "skrivesaker og linjal", "egne notater på papir, trykte hjelpemidler og enkel kalkulator"],
       ["Datamaskin", "nei", "nei"],
       ["Måler mest", "om du kan faget utenat", "om du kan bruke faget på noe du ikke har sett før"]], t: "Eksamen våren 2027 er på papir i begge delene. Kalkulatoren må være en enkel vitenskapelig kalkulator, ikke en grafisk eller programmerbar en." },
-    `Begge delene leveres samme dag. Del 1 samles inn før du får hjelpemidlene til del 2, og da får du ikke se på den igjen.
+    `Begge delene er samme dag, og de har hver sin tid. Hjelpemidlene i del 2 er ikke tillatt i del 1. Eksamensveiledningen for faget sier hvordan dagen er lagt opp, og om det følger med formelark eller vedlegg i settet. Les den i god tid.
 
-At eksamen er uten datamaskin, betyr ikke at programmering og digitale verktøy er ute av faget. De er en del av kompetansemålene og teller i standpunktkarakteren, og du kan bli bedt om å lese eller forklare en kort kode på papir.
+At eksamen er uten datamaskin, betyr ikke at regneark, simuleringer og enkel programmering er ute av faget. Du møter dem i undervisningen gjennom året, og det du viser der, teller i standpunktkarakteren. Du bør derfor kunne forklare hva en modell eller et kort program gjør, og hva det forutsetter, også når du ikke kan kjøre det.
 
 ### Hva som må sitte uten hjelpemidler
 
@@ -64,7 +64,7 @@ Del 1 er to timer der du ikke kan slå opp noe. Det er ikke mange ting som må s
 - hvor i cellen de fire trinnene i celleåndingen skjer, og hva som kommer ut av hvert trinn
 - hva lysreaksjonene og Calvinsyklusen gir fra seg, og hva de krever
 - veien fra DNA til mRNA til protein, og hvilken vei du leser en kodontabell
-- krysningsskjema, de tre arvegangene i en slektstavle og hvordan du regner enkel sannsynlighet
+- krysningsskjema, de fire arvegangene i en slektstavle og hvordan du regner enkel sannsynlighet
 - Hardy–Weinberg-likningene, og hva de forutsetter
 - de fire kreftene som endrer genlageret: utvalg, drift, genflyt og mutasjon
 - energistrøm med rundt ti prosent videre per ledd, og trinnene i nitrogenkretsløpet
@@ -98,7 +98,7 @@ Lag notatene selv. Et ark du har skrevet av fra noen andre, er omtrent like nytt
       "**Ordet drøft er ikke besvart.** Det finnes forhold som trekker andre veien: Lengre vekstsesong og mer mat kan gi raskere vekst og tidligere smoltifisering, særlig i kalde elver langt nord. Det er ett poeng.",
       "**Konklusjonen mangler.** En drøfting skal ende i en begrunnet konklusjon, gjerne med et forbehold: verst i små, grunne elver om sommeren, der vannet alt er nær grensen.",
       "**Poeng: 1 av 4.** Svaret er ikke galt. Det er for kort, og det svarer bare på det første ordet i oppgaven."] },
-    `### Fem ting som gir tapte poeng hvert år
+    `### Fem vanlige feller
 
 1. Enheten mangler, eller svaret står uten utregning.
 2. Figuren er nevnt, men ingen tall fra den er brukt.
@@ -110,7 +110,7 @@ Lag notatene selv. Et ark du har skrevet av fra noen andre, er omtrent like nytt
     { grad: 2, sp: "Et sett har 60 poeng og tre timer. En oppgave gir 3 poeng. Omtrent hvor lang tid bør du bruke på den, og hvorfor er det lurt å regne slik?", svar: "180 minutter delt på 60 poeng er 3 minutter per poeng, altså omtrent 9 minutter på oppgaven. Regnestykket gjør at tiden fordeles etter hva oppgavene er verdt, i stedet for etter hva du synes er morsomt. Da unngår du at den siste oppgaven blir stående blank." },
     { grad: 3, sp: "Forklar forskjellen på «gjør greie for», «vurder» og «drøft», og gi et kort eksempel på hva hvert av dem krever i et svar om genmodifisert mat.", svar: "Gjør greie for: fortell hva det er, uten å ta stilling. Eksempel: hva genmodifisering er, og hvordan et gen settes inn.\nVurder: ta stilling med en begrunnelse. Eksempel: «Risikoen ved denne planten er liten, fordi endringen bare slår av et gen planten alt har.»\nDrøft: sett fram minst to syn i sin beste form, og konkluder. Eksempel: hensynet til avling og mindre sprøyting mot hensynet til spredning og til at bonden blir avhengig av én leverandør, og så en konklusjon med forbehold." },
     { grad: 4, sp: "En elev har laget notater til del 2 på 40 sider: hele boka i kortform. Vurder notatene, og foreslå hva de bør inneholde i stedet.", svar: "40 sider er for mye. Hjelpemidler som det tar tid å lete i, koster mer tid enn de sparer, og tiden er tre minutter per poeng.\nBedre: 2–4 sider med det du ikke kan utenat. Formler (Hardy–Weinberg, kjikvadrat, fangst og gjenfangst, logistisk vekst), kodontabell, kjikvadrattabell med kritiske verdier, og én side med egne figurer: celleånding, fotosyntese, nitrogenkretsløpet.\nDet du kan utenat, trenger ikke stå der. Det du ikke forstår, hjelper det ikke at står der. Og notatene bør være skrevet av deg selv, fordi det å lage dem er den egentlige nytten." },
-    { grad: 5, sp: "«Eksamen uten datamaskin måler ikke det faget faktisk handler om i dag.» Drøft påstanden, og bruk eksempler fra Biologi 2.", svar: "For påstanden: Mye av dagens biologi er databehandling. Sekvensering gir filer på milliarder av baser, bestandsmodeller kjøres som simuleringer, og artsdata hentes fra åpne databaser. Et sett på papir kan ikke prøve om du får et program til å virke, og kompetansemålene nevner digitale verktøy.\nMot påstanden: Det en datamaskin gjør raskt, er regningen. Det som avgjør om svaret er riktig, er om du har valgt riktig modell, vet hva den forutsetter og kan lese resultatet kritisk. Det kan prøves på papir, og uten maskin er det lettere å se om kandidaten selv kan faget. Oppgaver kan dessuten vise kode og be om en forklaring.\nMidt imellom: Standpunktkarakteren dekker det eksamen ikke kan dekke. Eksamen er en stikkprøve av én dag, ikke hele faget.\nKonklusjon (eksempel): Påstanden har et poeng om det praktiske, men skyter over mål. Eksamen prøver om du forstår modellene, og standpunkt prøver resten. Et sett med utskrevet kode og tolking av ekte data er likevel et rimelig krav." }
+    { grad: 5, sp: "«Eksamen uten datamaskin måler ikke det faget faktisk handler om i dag.» Drøft påstanden, og bruk eksempler fra Biologi 2.", svar: "For påstanden: Mye av dagens biologi er databehandling. Sekvensering gir filer på milliarder av baser, bestandsmodeller kjøres som simuleringer, og artsdata hentes fra åpne databaser. Et sett på papir kan ikke prøve om du får et program til å virke, eller om du klarer å hente ut og rydde i et ekte datasett.\nMot påstanden: Det en datamaskin gjør raskt, er regningen. Det som avgjør om svaret er riktig, er om du har valgt riktig modell, vet hva den forutsetter og kan lese resultatet kritisk. Det kan prøves på papir, og uten maskin er det lettere å se om kandidaten selv kan faget. Oppgaver kan dessuten vise kode og be om en forklaring.\nMidt imellom: Standpunktkarakteren dekker det eksamen ikke kan dekke. Eksamen er en stikkprøve av én dag, ikke hele faget.\nKonklusjon (eksempel): Påstanden har et poeng om det praktiske, men skyter over mål. Eksamen prøver om du forstår modellene, og standpunkt prøver resten. Et sett med utskrevet kode og tolking av ekte data er likevel et rimelig krav." }
   ] },
   { navn: "Øvingssett, del 1", ferd: [], km: "KM6287 KM6285 KM6284 KM6283 KM6288 KM6286", antall: 0, inn: [
     `**Del 1: to timer. Hjelpemidler: skrivesaker og linjal.** Settet er på 40 poeng og er laget for denne boka. Ta tiden, legg bort boka, og skriv på papir. Løsningene står etter settet.
@@ -162,7 +162,7 @@ Velg ett svar på hver av de ti punktene. Hvert riktig svar gir ett poeng.
 ### Oppgave 2 (6 poeng)
 
 Et enzym er målt to ganger med økende mengde substrat. Forsøk B er det samme enzymet med et stoff tilsatt.`,
-    { f: enzymkurve(), t: "Fart mot substratmengde i de to forsøkene." },
+    { f: enzymkurve(), t: "Fart mot substratmengde i de to forsøkene. Den stiplete linjen viser verdien begge kurvene nærmer seg." },
     `**a)** Les av Vmaks og $K_m$ for forsøk A. Forklar kort hvordan du finner $K_m$. *(2 p)*
 
 **b)** Hva slags hemmer er tilsatt i forsøk B? Begrunn med begge tallene fra kurven. *(2 p)*
@@ -292,7 +292,7 @@ Et sett som dette er mest verdt noe andre gangen du går gjennom det. Første ru
     { grad: 1, sp: "I oppgave 1 g) var 9 % homozygote for et recessivt allel. Hvor stor andel er homozygote for det vanlige allelet?", svar: "$q = \\sqrt{0{,}09} = 0{,}3$ og $p = 0{,}7$, så $p^2 = 0{,}49$. Altså 49 %. Kontroll: 0,49 + 0,42 + 0,09 = 1,00." },
     { grad: 2, sp: "Lag et femte svaralternativ til oppgave 1 c) som er en vanlig feil, og forklar hvorfor noen velger det.", svar: "Eksempel: «E Sitronsyresyklusen, fordi det er der karbonet blir til CO₂.» Mange velger den fordi syklusen virker som hovedsaken: Det er der glukosen endelig er helt oppbrukt. Men syklusen gir bare noen få ATP direkte. Det den gir mest av, er NADH og FADH₂, og disse leverer elektronene til kjeden, der det meste av ATP-et lages." },
     { grad: 3, sp: "I oppgave 3 e) ble én base borte. Forklar hvorfor det nesten alltid er verre enn å bytte ut én base, og nevn ett unntak.", svar: "Et bytte endrer høyst ett kodon, og på grunn av at koden er degenerert, endrer det ofte ikke engang aminosyren. Når en base blir borte, forskyves leserammen, og alle kodonene etter stedet blir lest feil. Proteinet blir galt fra mutasjonen og ut, og ofte kommer det et stoppkodon for tidlig.\nUnntak: Hvis tre baser (eller et antall som er delelig med tre) blir borte, holder leserammen seg. Da mangler bare én eller noen få aminosyrer, og proteinet kan fortsatt virke. Et bytte kan på sin side være verre enn en forskyvning hvis det lager et stoppkodon helt i starten, slik som i oppgave 3 d)." },
-    { grad: 4, sp: "Oppgave 4 b) sier at autosomal recessiv arv ikke kan utelukkes. Hvilke opplysninger ville ha avgjort saken, og hvorfor?", svar: "Tre ting ville avgjort det:\n1. En kvinne med egenskapen. Ved X-bundet recessiv arv må hun da ha en far med egenskapen, og alle sønnene hennes får den. Finnes en rammet kvinne med frisk far, er arvegangen autosomal.\n2. En rammet mann som får en sønn med en frisk kvinne som ikke er i slekt. Ved X-bundet arv kan en far aldri gi egenskapen videre til en sønn, for sønnen får Y fra faren.\n3. Flere generasjoner eller flere familier med samme egenskap. Med bare to rammede gutter kan kjønnsfordelingen være tilfeldig: Sannsynligheten for at to barn med en autosomal egenskap begge er gutter, er 1/4.\nI praksis ville man også sett på om genet er kjent og kartlagt til X-kromosomet." },
+    { grad: 4, sp: "Oppgave 4 b) sier at autosomal recessiv arv ikke kan utelukkes. Hvilke opplysninger ville ha avgjort saken, og hvorfor?", svar: "Tre ting ville avgjort det:\n1. En kvinne med egenskapen. Ved X-bundet recessiv arv må hun da ha en far med egenskapen, og alle sønnene hennes får den. Finnes en rammet kvinne med frisk far, er arvegangen autosomal.\n2. En rammet mann som får en rammet sønn med en frisk kvinne som ikke er i slekt. Ved X-bundet arv kan en far aldri gi egenskapen videre til en sønn, for sønnen får Y fra faren og X fra moren. En rammet far og en rammet sønn peker derfor mot autosomal arv.\n3. Flere generasjoner eller flere familier med samme egenskap. Med bare to rammede gutter kan kjønnsfordelingen være tilfeldig: Sannsynligheten for at to barn med en autosomal egenskap begge er gutter, er 1/4.\nI praksis ville man også sett på om genet er kjent og kartlagt til X-kromosomet." },
     { grad: 5, sp: "Et øvingssett som dette har bare oppgaver fra denne boka. Vurder hvor godt det måler kompetansen i Biologi 2, og foreslå to oppgavetyper som mangler.", svar: "Det settet måler godt: om du kan begrepene, lese en kurve, regne enkle genetikkoppgaver og sette prosesser i riktig rekkefølge. Det er mye av faget.\nDet måler dårlig: om du kan planlegge en undersøkelse selv, behandle rådata med usikkerhet, lese en tekst du ikke har sett før, og ta stilling i en sak der faget ikke gir ett svar.\nTo oppgavetyper som mangler:\n1. En oppgave med et utdrag fra en ekte artikkel eller rapport, der du skal finne hva som er påstand, hva som er data, og hva som mangler for å trekke konklusjonen.\n2. En oppgave der du skal planlegge et forsøk: hva som skal måles, hva som er kontroll, hvor mange gjentak og hva som kan gå galt.\nBegge finnes på ekte eksamen, oftest i del 2, fordi de krever tid og hjelpemidler. En svakhet til: Et sett laget av den som skrev læreboka, bruker de samme ordene som boka. En ekte eksamen gjør ikke det, og det er nettopp derfor du bør øve på oppgaver fra flere kilder." }
   ] },
   { navn: "Øvingssett, del 2", ferd: [], km: "KM6291 KM6285 KM6283 KM6286 KM6290 KM6302 KM6303", antall: 0, inn: [
@@ -382,7 +382,7 @@ Velg **enten** A **eller** B. Begge gir like mange poeng.
 
 **b)** Kompensasjonspunktet er der brutto fotosyntese akkurat dekker celleåndingen, altså der kurven krysser null. *(1 p)* Kurven går fra −2,0 ved 0 til +3,0 ved 100, altså 5,0 enheter på 100. Null nås ved $\\frac{2{,}0}{5{,}0} \\cdot 100 \\approx 40$ µmol per m² per sekund. *(1 p)*
 
-**c)** CO₂ begrenser. *(1 p)* Begrunnelse: Opp til 200 ligger de to kurvene oppå hverandre, for der er det lyset som mangler, og mer CO₂ hjelper ikke. Ved 1200 ligger kurven med dobbel CO₂ på 31 mot 21, altså nesten 50 % høyere. Når ekstra CO₂ gir mer, er det CO₂ som er flaskehalsen. *(1 p)*
+**c)** CO₂ begrenser. *(1 p)* Begrunnelse: Opp til 200 ligger de to kurvene praktisk talt oppå hverandre, for der er det lyset som mangler, og mer CO₂ hjelper ikke. Ved 1200 ligger kurven med dobbel CO₂ på 31 mot 21, altså nesten 50 % høyere. Når ekstra CO₂ gir mer, er det CO₂ som er flaskehalsen. *(1 p)*
 
 **d)** Gjennomsnittet er $\\frac{15{,}0 + 13{,}6 + 16{,}4}{3} = 15{,}0$ mg per time. *(1 p)*
 
@@ -412,7 +412,9 @@ $$\\text{SE} = \\frac{s}{\\sqrt{n}} = \\frac{1{,}4}{\\sqrt{3}} = 0{,}81 \\text{ 
 
 $$\\chi^2 = \\frac{162^2 + 138^2 + 142^2 + 158^2}{250}$$
 
-$$= 105{,}0 + 76{,}2 + 80{,}7 + 99{,}9 = 361{,}7$$
+$$= 104{,}98 + 76{,}18 + 80{,}66 + 99{,}86$$
+
+$$= 361{,}7$$
 
 *(2 p)* 361,7 er mye større enn 7,81, så vi forkaster at genene fordeles uavhengig. De ligger på samme kromosom, 20 cM fra hverandre. *(1 p)*
 
@@ -430,7 +432,7 @@ $$= 105{,}0 + 76{,}2 + 80{,}7 + 99{,}9 = 361{,}7$$
 
 $$\\chi^2 = \\frac{11{,}8^2}{168{,}2} + \\frac{23{,}6^2}{243{,}6} + \\frac{11{,}8^2}{88{,}2}$$
 
-$$= 0{,}83 + 2{,}29 + 1{,}58 = 4{,}69$$
+$$= 0{,}828 + 2{,}286 + 1{,}579 = 4{,}69$$
 
 4,69 er større enn 3,84, så avviket er større enn tilfeldighetene alene forklarer. Vi forkaster Hardy–Weinberg. Avviket går mot **for få heterozygote**: 220 mot 243,6 ventet, altså 0,44 mot 0,49 i frekvens. Legg merke til at 4,69 ikke er langt over grensen: Med en litt mindre prøve ville det samme mønsteret ikke vært signifikant.
 
@@ -485,7 +487,7 @@ Her finnes ingen fasit, men det finnes krav til svaret. Et svar til topps har me
     { eks: "En elev svarte dette på oppgave 8 c): «χ² = 4,69 > 3,84. Bestanden er ikke i Hardy–Weinberg-likevekt. Det betyr at det foregår naturlig utvalg på dette genet.» Hvor mange av de fire poengene?", navn: "Konklusjonen som gikk ett skritt for langt", los: [
       "**Regningen er riktig** og sammenlikningen med den kritiske verdien er riktig. Det er tre poeng.",
       "**Første del av konklusjonen er riktig:** Avviket er større enn tilfeldigheter alene forklarer.",
-      "**Andre del er ikke riktig.** Testen sier at *minst én* av forutsetningene for Hardy–Weinberg svikter. Forutsetningene er fire: ingen utvalg, ingen drift, ingen genflyt og tilfeldig paring. Utvalg er bare én av dem, og her er ikke-tilfeldig paring eller blanding av to bestander langt mer nærliggende, siden avviket er et underskudd på heterozygote.",
+      "**Andre del er ikke riktig.** Testen sier at *minst én* av forutsetningene for Hardy–Weinberg svikter. Forutsetningene er fem: stor bestand, tilfeldig paring, ingen mutasjon, ingen inn- eller utvandring og ingen forskjell i antall avkom mellom genotypene. Utvalg er bare én av dem, og her er ikke-tilfeldig paring eller blanding av to bestander langt mer nærliggende, siden avviket er et underskudd på heterozygote.",
       "**Svaret sier heller ikke hvilken vei avviket går**, som oppgaven ber om.",
       "**Poeng: 3 av 4.** En test forkaster en modell. Den peker ikke ut hvilken av forutsetningene som sviktet."] },
     `### Etter settet
@@ -507,7 +509,7 @@ Legg sammen poengene fra begge delene: 100 til sammen. Men tallet er ikke det vi
   { navn: "Muntlig-praktisk eksamen", ferd: [], km: "KM6291 KM6284 KM6302", antall: 0, inn: [
     `Blir Biologi 2 trukket ut, kan eksamen også være **muntlig-praktisk**. Den lages og sensureres lokalt, og den har en forberedelsesdel. Hvor lang forberedelsestiden er, hvilke hjelpemidler du har i den, og hvordan selve dagen er lagt opp, bestemmes av skolen. Spør læreren din i god tid, og tro ikke på det noen sier at de gjorde på en annen skole i fjor.
 
-Biologi 1 har bare denne formen, og hvis du leste boka for det faget, kjenner du oppbyggingen. Her ser vi derfor bare på det som er nytt i Biologi 2: Temaene er tyngre, den praktiske delen er oftere et datamateriale i stedet for et forsøk, og samtalen går raskere over i drøfting.`,
+Biologi 1 har bare denne formen, og hvis du leste boka for det faget, kjenner du oppbyggingen. Her ser vi derfor bare på det som er nytt i Biologi 2: Temaene er tyngre, og flere av dem egner seg for et datamateriale i stedet for et forsøk. Drøfting teller mye, for ordet står i mange av kompetansemålene.`,
     { f: flytkort([["tema\nutdeles", "#e8eef3"], ["forberedelse", "#cfe3ef"], ["praktisk\ndel", "#cfe6d2"], ["samtale", "#f3e3c8"], ["vurdering", "#efe0e0"]], { alt: "Tema utdeles, forberedelse, praktisk del, samtale, vurdering" }), t: "Rekkefølgen er som regel denne. Hvor mye tid hvert ledd får, bestemmes lokalt." },
     `### Et tema som kan komme
 
@@ -527,11 +529,11 @@ Tre råd som gjelder særlig i Biologi 2.
 
 Sensor spør: «Du sier at DNA viser hvilken elv ungen kommer fra. Hvordan kan det ha seg?»`,
     { les: "Et middels svar", tekst: "Fordi hver elv har sin egen laksestamme. De har levd adskilt lenge, og da blir de genetisk forskjellige. Når vi tar en DNA-prøve av ungen og sammenlikner med prøver fra de tre elvene, ser vi hvilken den likner mest på. Det er slik de gjør det når de skal finne ut hvor rømt oppdrettslaks har blitt av.", },
-    { les: "Et godt svar", tekst: "Laksen går tilbake til elva den ble født i, og gyter der. Det gjør at elvene nesten er lukkede bestander: Bare noen få prosent kommer feil hvert år. Over mange generasjoner gir drift og ulikt utvalg forskjeller i allelfrekvensene, og de forskjellene kan måles. Vi ser ikke på ett gen, men på mange steder i arvestoffet samtidig, for hvert enkelt sted gir et altfor usikkert svar. Så regner vi ut hvilken av de tre bestandene prøven mest sannsynlig kommer fra. To ting må være på plass for at det skal virke: Elvene må faktisk være forskjellige nok, og vi må ha gode referanseprøver fra alle elvene det kan være snakk om. Mangler referansen fra den rette elva, får vi likevel et svar, og det blir feil.", },
+    { les: "Et godt svar", tekst: "Laksen går tilbake til elva den ble født i, og gyter der. Det gjør elvene til nesten lukkede bestander. I Knut Dahls merkeforsøk ble 221 av 6708 merkede laks fanget igjen, og nesten alle sto i elva de var merket i. Over mange generasjoner gir drift og ulikt utvalg forskjeller i allelfrekvensene, og de forskjellene kan måles. Vi ser ikke på ett gen, men på mange steder i arvestoffet samtidig, for hvert enkelt sted gir et altfor usikkert svar. Så regner vi ut hvilken av de tre bestandene prøven mest sannsynlig kommer fra. To ting må være på plass for at det skal virke: Elvene må faktisk være forskjellige nok, og vi må ha gode referanseprøver fra alle elvene det kan være snakk om. Mangler referansen fra den rette elva, får vi likevel et svar, og det blir feil.", },
     `Alt i det første svaret er riktig. Forskjellen mellom de to er likevel ikke mengden ord. Det gode svaret har fire ting det middels svaret mangler:
 
 1. **Årsaken bak årsaken.** Hvorfor er elvene forskjellige? Fordi laksen vender tilbake, og fordi drift og utvalg da får virke hver for seg.
-2. **Et tall.** «Bare noen få prosent kommer feil» gjør påstanden etterprøvbar.
+2. **Et tall.** Gjenfangstene i Dahls merkeforsøk gjør påstanden etterprøvbar, og eleven vet hva tallet er et tall på.
 3. **Metoden, med en begrunnelse.** Mange steder i arvestoffet, fordi ett sted er for usikkert.
 4. **Grensen for metoden.** Mangler referansen, blir svaret galt uten å se galt ut.
 
@@ -555,10 +557,10 @@ Forbered deg på overgangene, ikke bare på temaet. Og si fra når du går fra f
       "**En god avslutning** er å si hva som ville gjort svaret sikrere: flere referanseelver og flere markører."] }
   ], oppg: [
     { grad: 1, sp: "Hva er forskjellen på at en eksamen er lokalt gitt og sentralt gitt?", svar: "Lokalt gitt betyr at skolen eller fylket lager oppgaven og vurderer besvarelsen. Sentralt gitt betyr at oppgaven er den samme for hele landet og blir sensurert av eksterne sensorer. Muntlig-praktisk eksamen er lokalt gitt, skriftlig eksamen er sentralt gitt." },
-    { grad: 2, sp: "Nevn to ting det gode svaret i teksten hadde, som det middels svaret manglet, og forklar hvorfor de teller.", svar: "To av disse: et tall («noen få prosent feilvandrere»), som gjør påstanden etterprøvbar; årsaken bak årsaken (at laksen vender tilbake til elva, slik at bestandene blir nesten lukkede); begrunnelsen for metoden (mange steder i arvestoffet fordi ett er for usikkert); og grensen for metoden (feil svar hvis referanseelva mangler).\nDe teller fordi vurderingen i faget ikke bare er om du kan hva noe er, men om du kan forklare hvorfor, vise hvordan vi vet det, og si hva vi ikke vet." },
+    { grad: 2, sp: "Nevn to ting det gode svaret i teksten hadde, som det middels svaret manglet, og forklar hvorfor de teller.", svar: "To av disse: et tall (gjenfangstene i Dahls merkeforsøk), som gjør påstanden etterprøvbar; årsaken bak årsaken (at laksen vender tilbake til elva, slik at bestandene blir nesten lukkede); begrunnelsen for metoden (mange steder i arvestoffet fordi ett er for usikkert); og grensen for metoden (feil svar hvis referanseelva mangler).\nDe teller fordi vurderingen i faget ikke bare er om du kan hva noe er, men om du kan forklare hvorfor, vise hvordan vi vet det, og si hva vi ikke vet." },
     { grad: 3, sp: "Du får temaet «Enzymer og temperatur», med et forsøk der katalase fra potet måles ved fire temperaturer. Lag en disposisjon på fem punkter til presentasjonen.", svar: "1. Hva et enzym gjør: senker aktiveringsenergien, blir ikke brukt opp, virker på ett substrat på grunn av formen på det aktive setet.\n2. Hva som skjer når temperaturen stiger: molekylene beveger seg raskere, flere treff per sekund, farten øker. Q₁₀ på omtrent 2 i det området.\n3. Hva som skjer over en grense: de svake bindingene som holder formen, ryker, det aktive setet mister formen, og enzymet denatureres. Kurven faller brått, ikke jevnt.\n4. Forsøket: hva jeg målte, hvordan, hvor mange gjentak, hva kontrollen var, og hvilke feilkilder som er størst (temperaturen i røret, mengden potet, hvor fersk den er).\n5. Hva resultatet betyr, og hva det ikke viser: toppen jeg fant, er toppen for denne målemetoden i dette tidsrommet, ikke nødvendigvis for enzymet i cellen." },
     { grad: 4, sp: "En elev har pugget ti tall til eksamen, men blander dem når sensor spør. Vurder hva som gikk galt, og foreslå en bedre måte å bruke tall på.", svar: "Det som gikk galt: Tallene er pugget hver for seg, uten noe å henge dem på. Et tall uten sammenheng er like vanskelig å huske som et tilfeldig telefonnummer, og under press blandes de.\nBedre: Knytt hvert tall til én påstand du uansett vil si, og til en størrelsesorden du kan resonnere deg fram til. «Omtrent 10 % av energien går videre per ledd» husker du fordi du vet hvorfor: Mye går til varme og til celleånding. Da kan du også si «omtrent» og «i størrelsesorden», som er mer presist enn et falskt eksakt tall.\nTo eller tre tall du kan stå for, er mer verdt enn ti du nesten husker. Og hvis du er usikker, si det: «Jeg husker ikke tallet nøyaktig, men det er rundt 40 prosent, og poenget er at det er langt under halvparten.»" },
-    { grad: 5, sp: "En muntlig-praktisk eksamen varer under en time og prøver et toårig fagløp. Drøft hva den måler godt og dårlig, og foreslå ett grep som ville gjort vurderingen sikrere.", svar: "Måler godt: om du forstår mekanismer, kan bruke faget på noe du ikke har sett før, kan si hvordan vi vet noe, og kan skille fag fra mening. Samtaleformen avslører raskt om kunnskapen er din egen, for sensor kan spørre videre på et hvilket som helst punkt.\nMåler dårlig: bredden. Trekker du et tema du kan godt, ser du bedre ut enn du er, og omvendt. Den måler også dårlig det som tar tid: å planlegge og gjennomføre en undersøkelse over uker, og å skrive en god rapport. Dagsformen og nerver teller mer enn de burde, og lokal sensur gir mindre likhet mellom skoler enn sentral.\nEtt grep: at eleven tar med en kort, selvvalgt mappe fra året, for eksempel én feltundersøkelse og én rapport, som samtalen tar utgangspunkt i. Da prøves også det langvarige arbeidet, og sensor får et grunnlag utenfor de førti minuttene. Innvendingen er at sensor ikke kan vite hvem som har skrevet mappen, og derfor må samtalen uansett avgjøre: Det du ikke kan forklare, teller ikke.\nAlternativ: to sensorer i stedet for én. Det koster mer, men gjør karakteren mindre avhengig av én persons skjønn." }
+    { grad: 5, sp: "En muntlig-praktisk eksamen er kort, og den prøver ett tema av mange i et helt årskurs. Drøft hva en slik eksamen måler godt og dårlig, og foreslå ett grep som ville gjort vurderingen sikrere.", svar: "Måler godt: om du forstår mekanismer, kan bruke faget på noe du ikke har sett før, kan si hvordan vi vet noe, og kan skille fag fra mening. Samtaleformen avslører raskt om kunnskapen er din egen, for sensor kan spørre videre på et hvilket som helst punkt.\nMåler dårlig: bredden. Trekker du et tema du kan godt, ser du bedre ut enn du er, og omvendt. Den måler også dårlig det som tar tid: å planlegge og gjennomføre en undersøkelse over uker, og å skrive en god rapport. Dagsformen og nerver teller mer enn de burde, og lokal sensur gir mindre likhet mellom skoler enn sentral.\nEtt grep: at eleven tar med en kort, selvvalgt mappe fra året, for eksempel én feltundersøkelse og én rapport, som samtalen tar utgangspunkt i. Da prøves også det langvarige arbeidet, og sensor får et grunnlag utenfor selve samtalen. Innvendingen er at sensor ikke kan vite hvem som har skrevet mappen, og derfor må samtalen uansett avgjøre: Det du ikke kan forklare, teller ikke.\nAlternativ: to sensorer i stedet for én. Det koster mer, men gjør karakteren mindre avhengig av én persons skjønn." }
   ] },
   { navn: "Hva er en laks?", ferd: [], km: "KM6286 KM6290 KM6303 KM6291", antall: 0, inn: [
     `Spørsmålet har stått i margen i ni kapitler. Nå skal det besvares, og svaret kommer fra en elv vi ennå ikke har vært i.
@@ -577,37 +579,37 @@ I kapittel 1 sto det to spørsmål som boka ikke svarte på: Skal vi redde arten
 
 Det finnes et sted der begge spørsmålene er blitt prøvd i virkeligheten. Ikke som tankeeksperiment, men over hundre år, med regnskap.
 
-### Ei elv som ble tom
+### En elv som ble tom
 
 Tovdalselva renner ut i Topdalsfjorden ved Kristiansand. Da den offisielle laksestatistikken startet i 1876, var gjennomsnittlig årsfangst de ti første årene 9560 kg. Rekorden ble satt i 1883 med 17 422 kg, og i årene 1880 til 1883 var Tovdalselva nummer tre blant lakseelvene i landet, både i vekt og i verdi.
 
-Rett ved renner Otra ut i det samme fjordsystemet, og de to elvemunningene ligger bare noen kilometer fra hverandre. Likevel skrev Nicolai Wergeland, faren til Henrik Wergeland, i 1811:`,
+Rett ved renner Otra ut i det samme fjordsystemet. Inne i Kristiansandsfjorden møter laksen strømmen fra Otra, og der er fjorden bare halvannen kilometer bred: Fisken må velge om den skal gå opp i Otra eller videre inn i Topdalsfjorden. Likevel skrev Nicolai Wergeland, faren til Henrik Wergeland, i 1811:`,
     { les: "Om laksen i Topdalsfjorden, 1811", tekst: "En Topdals-Lax søger aldrig og findes aldrig i Torridals-Elven, og en Torridals-Lax kommer aldrig i Topdals- eller nogen anden Elv.", av: "Nicolai Wergeland, gjengitt i DN-utredning 2003-5" },
-    `Torridalselva er det gamle navnet på Otra. Fiskerne i fjorden kunne se forskjell: Otralaksen var bred og stutt, Tovdalslaksen slankere. To stammer, to former, to elver, noen kilometer fra hverandre. Det er den samme observasjonen Knut Dahl gjorde da han skrev at laksen i ulike elver er «meget forskjellig både av form og av størrelse», og som hele kapittel 1 handlet om.
+    `Torridalselva er det gamle navnet på Otra. Fiskerne i fjorden kunne se forskjell: Otralaksen var bred og stutt, Tovdalslaksen slankere. To stammer, to former, to elver som munner ut i det samme fjordsystemet. Det er den samme observasjonen Knut Dahl gjorde da han skrev at laksen i ulike elver er «meget forskjellig både av form og av størrelse», og som hele kapittel 1 handlet om.
 
 Så kom den sure nedbøren. Svovel fra Europa gjorde vannet surt, og surt vann løser giftige former av aluminium ut av bakken. Aluminiumet legger seg på gjellene, og smolten tåler det dårligst av alle livsstadiene. Fangstene i Tovdalselva falt: 4088 kg i snitt i tiåret fra 1916, og bare 317 kg i tiåret fra 1956.
 
 Det ble forsøkt å avhjelpe det med fisk. Eieren av Boen bruk fortalte i et avisintervju i 1933 at det i løpet av tjue år var satt ut «hele 20 millioner lakseyngel i elva», men at det i stedet for en lakserik elv «er gått fort den andre veien». Klekkeriet ble drevet videre til omkring 1960. Omkring 1970 var laksebestanden i Tovdalselva tapt.
 
-Legg merke til hva som ikke virket. Tjue millioner yngel i en elv der vannet var giftig, ga ingenting. Det var ikke laks det manglet på. Det var elva.
+Legg merke til hva som ikke virket. Tjue millioner yngel i en elv der vannet var giftig, gav ingenting. Det var ikke laks det manglet på. Det var elva.
 
-### Og ei elv som ble reparert
+### Og en elv som ble reparert
 
 Fra 1996 ble Tovdalsvassdraget kalket. Kalken hever pH, og når pH stiger, blir aluminiumet bundet i former som ikke skader gjellene. Stedet ble gjort levelig igjen, et doseringsanlegg om gangen.
 
-Året etter, i 1997, ble det for første gang funnet lakseunger i elva som var blitt til der, av fisk som hadde gytt der. Senere ble det lagt ut rogn av Storelva-stammen fra nabovassdraget: 18 000 korn i 2000, 240 000 i 2001 og 249 000 i 2002. Fangstene fulgte etter.`,
+Året etter, i 1997, ble det for første gang funnet lakseunger i elva som var blitt til der, av fisk som hadde gytt der. Samme år ble det satt ut énsomrig settefisk i de øvre delene, men bare det ene året. Senere ble det lagt ut rogn av Storelva-stammen fra Holt i Aust-Agder, en av de nærmeste naturlige laksestammene som var igjen: 18 000 korn i 2000, 240 000 i 2001 og 249 000 i 2002. Fangstene fulgte etter.`,
     { f: tovfig(), t: "Rapportert fangst i Tovdalselva, avlivet og gjenutsatt fisk lagt sammen. Tall fra Statistisk sentralbyrå." },
     `Fra null i 1994 til nesten tre tonn i 2011. Elva fikk laks igjen. Spørsmålet fra kapittel 1 ser ut til å ha fått svaret ja.
 
 Det er her skjellene kommer inn.
 
-### Konvoluttene fra 1910
+### Skjellene fra 1910
 
-I samlingene lå det skjell av voksen laks fra Tovdalselva fra 1910, og skjell fra 1955 og 1956. Tørre skjell i papir, i over nitti år. Fra dem lot det seg gjøre å hente ut DNA, og i Reetableringsprosjektet ble arvestoffet sammenliknet med arvestoffet i lakseungene fra 1997.`,
-    { f: fstfig(), t: "Genetisk forskjell mellom skjellprøver fra Tovdalselva, målt med mikrosatellitter. Tall fra DN-utredning 2003-5." },
+I samlingene lå det skjell av voksen laks fra Tovdalselva fra 1910, og skjell fra 1955 og 1956. Tørre skjell, tatt vare på i over nitti år. Fra dem lot det seg gjøre å hente ut DNA, og i Reetableringsprosjektet ble arvestoffet sammenliknet med arvestoffet i lakseungene fra 1997.`,
+    { f: fstfig(), t: "Genetisk forskjell mellom skjellprøver fra Tovdalselva, målt med mikrosatellitter. Tallene er lest av figur 5.1 i DN-utredning 2003-5 og er omtrentlige." },
     `Skjellene fra 1910 og fra 1955–56 var nesten like: Stammen var den samme gjennom et halvt århundre med stadig surere vann. Ungene fra 1997 var noe helt annet. Konklusjonen i rapporten er kort:`,
     { les: "Konklusjonen i rapporten", tekst: "Dette indikerer at det nå er etablert en ny laksestamme i Tovdalselva, som er arvemessig forskjellig fra den gamle Tovdalslaksen.", av: "DN-utredning 2003-5" },
-    `Laksen som svømmer i Tovdalselva i dag, stammer fra feilvandrere fra andre elver og fra rogn som ble båret dit i bøtter. Den er ikke en gjenoppstått Tovdalslaks. Den er en ny stamme, i ferd med å bli formet av den samme elva som formet den forrige.
+    `Laksen som svømmer i Tovdalselva i dag, stammer fra fisk som vandret inn fra andre elver, og fra rogn av Storelva-stammen som ble gravd ned i grusen eller lagt ut i kasser på elvebunnen. Den er ikke en gjenoppstått Tovdalslaks. Den er en ny stamme, i ferd med å bli formet av den samme elva som formet den forrige.
 
 **Tre forbehold**, for dette er én undersøkelse. Prøven fra 1997 er lakseunger, og de kan ha hatt få foreldre. Få foreldre gir av seg selv et utslag i allelfrekvensene, slik kapittel 6 viste, og da ser forskjellen større ut enn den er. Mikrosatellitter er dessuten noen få steder i arvestoffet, ikke hele genomet. Og det finnes ikke tilsvarende gamle skjell fra alle elvene i landsdelen, så vi vet ikke om det samme skjedde overalt. Konklusjonen er sannsynlig, ikke bevist.
 
@@ -618,17 +620,17 @@ Da er spørsmålet fra kapittel 1 besvart, og svaret er tredelt. Det kommer an p
       ["arten", "Ja. Salmo salar lever i elva igjen, gyter og produserer smolt."],
       ["stedet", "Ja, så lenge kalken kommer. Stanser kalkingen for tidlig, forsvinner laksen igjen."],
       ["stammen", "Nei. Den laksen som var der i 1910 og i 1955, finnes ikke i elva lenger."]], t: "Tre spørsmål, tre svar, samme elv." },
-    `Det er dette som gjør diskusjonen i kapittel 8 så vanskelig. De som snakker om arten, har rett: Laksen som art er ikke i ferd med å dø ut, og den kan flyttes og settes ut. De som snakker om stedet, har rett: En elv kan repareres, og da kommer laksen tilbake av seg selv hvis den får en sjanse. Og de som snakker om stammen, har også rett: Den som går tapt, kommer ikke igjen. Ikke med tjue millioner yngel, ikke med rogn fra nabovassdraget, ikke med penger.
+    `Det er dette som gjør diskusjonen i kapittel 8 så vanskelig. De som snakker om arten, har rett: Laksen som art er ikke i ferd med å dø ut, og den kan flyttes og settes ut. De som snakker om stedet, har rett: En elv kan repareres, og da kommer laksen tilbake av seg selv hvis den får en sjanse. Og de som snakker om stammen, har også rett: Den som går tapt, kommer ikke igjen. Ikke med tjue millioner yngel, ikke med rogn fra en annen elv, ikke med penger.
 
 En stamme er ikke bare en liste med allelfrekvenser. Det er hundre generasjoner av utvalg i akkurat den elva: når smolten skal gå ut, hvor stor den skal være, hvor mange vintre den skal ta i havet, hvor mye kraft den trenger for å komme opp akkurat den fossen. Det er informasjon som er samlet opp av elva selv, og den finnes ikke lagret noe annet sted.
 
 ### Jo, ett sted
 
-Den gamle Tovdalslaksen finnes fortsatt. Den ligger i en konvolutt.
+Den gamle Tovdalslaksen finnes fortsatt. Den ligger i et arkiv.
 
-Det er det eneste stedet den finnes: noen tørre skjell i papir, samlet inn av folk som bare ville vite hvor gammel fisken var. De visste ikke at de arkiverte en stamme som skulle forsvinne.
+Så vidt vi vet er det det eneste stedet den finnes: noen tørre skjell fra 1910 og 1955–56, samlet inn i en tid da skjell ble lest for å finne alderen på fisken. De som la dem i arkivet, visste ikke at de arkiverte en stamme som skulle forsvinne.
 
-Slike arkiver finnes flere steder. Ved Tana ligger det over 150 000 skjellprøver samlet inn siden 1972, de fleste av fiskerne selv: lokale fiskere, mange av dem samiske, og tilreisende som fikk opplæring i å ta prøven riktig. Hver konvolutt har felter for elv, dato, lengde, vekt, kjønn og redskap. Siden 2021 har de ikke fisket i Tana. De som bygde arkivet, er de samme som nå står på land.
+Slike arkiver finnes flere steder. Skjellarkivet fra Tana rommer rundt 150 000 prøver samlet inn siden 1972, og de er samlet inn frivillig av fiskerne selv: lokale samiske fiskere som lever av elva, og tilreisende, alle med opplæring i å ta prøven riktig. Prøvene leses på forskningsstasjonen, og ringene har i tiår vært grunnlag for reglene i elva. Siden 2021 har det ikke vært åpnet for laksefiske i Tana. De som bygde arkivet, er de samme som nå står på land.
 
 Du har sett konvolutten gjennom hele boka.`,
     { f: konvolutt(KFELT), t: "Alt som står på konvolutten, kan måles. Det er fortsatt ikke noe felt for hva en laks er." },

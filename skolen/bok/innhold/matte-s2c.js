@@ -57,7 +57,7 @@ BOKER["matte-s2"].mer = [...(BOKER["matte-s2"].mer || []), () => kap([
       D`Trykkeriet svarte på hva en ekstra eske koster: «Når dere alt har bestilt $x$ esker, koster den neste omtrent $0,2x+90$ kroner.» Jo flere, desto dyrere, for da må de sette inn kveldsskift. Det er altså *endringen* i kostnaden de oppgir, ikke kostnaden selv. Kaller vi samlet kostnad $K(x)$, vet vi at $K'(x)=0,2x+90$. Hva er $K(x)$?
 
       Vi må finne en funksjon som *blir* $0,2x+90$ når den deriveres. Prøv $0,1x^2+90x$. Det virker. Men $0,1x^2+90x+5000$ virker like bra, for konstanter forsvinner når vi deriverer.`,
-      { regel: D`$F$ er en **antiderivert** til $f$ når $F'(x)=f(x)$. Alle de antideriverte på et intervall er like, bortsett fra en konstant. Vi skriver
+      { regel: D`$F$ er en **antiderivert** til $f$ når $F'(x)=f(x)$ for alle $x$ der $f$ er definert. Alle de antideriverte på et intervall er like, bortsett fra en konstant. Vi skriver
 
         $$\int f(x)\,dx=F(x)+C$$
 
@@ -65,7 +65,7 @@ BOKER["matte-s2"].mer = [...(BOKER["matte-s2"].mer || []), () => kap([
       D`At det ikke finnes *andre* muligheter, følger av at en funksjon med derivert lik null må være konstant. Har $F$ og $G$ samme derivert, er $(F-G)'=0$, og da er $F-G$ et tall.
 
       Konstanten $C$ er ikke pynt. For trykkeriet er den det som må betales *før* den første esken: $K(0)=C$. Den er 64 000 kroner. Grensekostnaden kan aldri fortelle deg hva de faste kostnadene er. Det må du vite fra et annet sted, og derfor trenger du ett punkt på grafen for å bestemme $C$.`,
-      { f: graf({ x: [0, 850], y: [0, 260], steg: 200, stegY: 50, h: 240, b: 400, xnavn: "esker", ynavn: "1000 kr", f: [{ f: x => (.1 * x * x + 90 * x) / 1000, farge: "graa", stiplet: true }, { f: x => (.1 * x * x + 90 * x) / 1000 + 32, farge: "graa", stiplet: true }, { f: x => (.1 * x * x + 90 * x) / 1000 + 64, farge: "bla" }, { f: x => (.1 * x * x + 90 * x) / 1000 + 96, farge: "graa", stiplet: true }], punkt: [{ x: 0, y: 64, farge: "rod" }] }, M => tx(M.X(20), M.Y(64) - 34, "K(0) = 64", { s: 15.5, f: "rod", a: "start" })), t: D`Alle kurvene har den samme deriverte, $0,2x+90$. De er forskjøvet loddrett. Punktet $(0, 64)$ avgjør hvilken som er kostnaden.` },
+      { f: graf({ x: [0, 850], y: [0, 260], steg: 200, stegY: 50, h: 240, b: 400, xnavn: "esker", ynavn: "1000 kr", f: [{ f: x => (.1 * x * x + 90 * x) / 1000, farge: "graa", stiplet: true }, { f: x => (.1 * x * x + 90 * x) / 1000 + 32, farge: "graa", stiplet: true }, { f: x => (.1 * x * x + 90 * x) / 1000 + 64, farge: "bla" }, { f: x => (.1 * x * x + 90 * x) / 1000 + 96, farge: "graa", stiplet: true }], punkt: [{ x: 0, y: 64, farge: "rod" }] }, M => tx(M.X(15), M.Y(124), "K(0) = 64", { s: 15.5, f: "rod", a: "start" })), t: D`Alle kurvene har den samme deriverte, $0,2x+90$. De er forskjøvet loddrett. Punktet $(0, 64)$ avgjør hvilken som er kostnaden.` },
       { regel: D`$$\int x^r\,dx=\frac{x^{r+1}}{r+1}+C\qquad (r\neq -1)$$
 
         $$\int\frac{1}{x}\,dx=\ln|x|+C$$
@@ -134,11 +134,17 @@ BOKER["matte-s2"].mer = [...(BOKER["matte-s2"].mer || []), () => kap([
         D`$\left[3\ln x\right]_1^{e^2}=3\cdot 2-3\cdot 0=6$`,
         D`$\left[2e^{\frac{x}{2}}\right]_0^{\ln 4}=2e^{\ln 2}-2=4-2=2$, siden $\frac{\ln 4}{2}=\ln 2$.`,
         D`Skriv alltid parentes rundt $F(a)$. Hele uttrykket skal trekkes fra, også leddene med minus.`] },
-      { regel: D`$$\int_a^b f(x)\,dx+\int_b^c f(x)\,dx=\int_a^c f(x)\,dx$$
+      { regel: D`Når $f$ og $g$ er kontinuerlige i hele intervallet, er
+
+        $$\int_a^b f(x)\,dx+\int_b^c f(x)\,dx$$
+
+        $$=\int_a^c f(x)\,dx$$
 
         $$\int_b^a f(x)\,dx=-\int_a^b f(x)\,dx$$
 
-        $$\int_a^b\left(p\cdot f(x)+q\cdot g(x)\right)dx=p\int_a^b f(x)\,dx+q\int_a^b g(x)\,dx$$`, navn: "Regneregler for bestemte integraler" },
+        $$\int_a^b\left(p\cdot f(x)+q\cdot g(x)\right)dx$$
+
+        $$=p\int_a^b f(x)\,dx+q\int_a^b g(x)\,dx$$`, navn: "Regneregler for bestemte integraler" },
       { eks: D`Vi vet at $\int_0^5 f(x)\,dx=12$ og $\int_3^5 f(x)\,dx=4$. Finn $\int_0^3\left(2f(x)-1\right)dx$.`, navn: "Regne uten å kjenne funksjonen", los: [
         D`$\int_0^3 f(x)\,dx=12-4=8$`,
         D`$\int_0^3\left(2f(x)-1\right)dx=2\cdot 8-3=13$. Integralet av tallet 1 fra 0 til 3 er bredden, 3.`] },
@@ -199,7 +205,7 @@ BOKER["matte-s2"].mer = [...(BOKER["matte-s2"].mer || []), () => kap([
       D`### Hvor ulikt er ulikt?
       Still opp alle i landet etter inntekt, lavest først. La $L(x)$ være andelen av all inntekt som går til de fattigste $x$ av befolkningen. Hadde alle like mye, ville halvparten av folket hatt halvparten av inntekten, og $L(x)=x$. I virkeligheten ligger grafen under. Den kalles **Lorenzkurven**, og arealet mellom den og linja $y=x$ måler ulikheten.
 
-      Kurven starter alltid i $(0,0)$ og slutter i $(1,1)$, for ingen har ingenting, og alle til sammen har alt. Den krummer oppover, siden hver ny person har minst like mye som den forrige. Trekanten under linja har areal $\frac{1}{2}$. **Gini-koeffisienten** er hvor stor del av trekanten arealet mellom dem utgjør. Det er det samme som å gange arealet med 2:
+      Kurven starter alltid i $(0,0)$ og slutter i $(1,1)$, for null prosent av folket har null prosent av inntekten, og alle til sammen har alt. Den krummer oppover, siden hver ny person har minst like mye som den forrige. Trekanten under linja har areal $\frac{1}{2}$. **Gini-koeffisienten** er hvor stor del av trekanten arealet mellom dem utgjør. Det er det samme som å gange arealet med 2:
 
       $$G=2\int_0^1\left(x-L(x)\right)dx$$
 
@@ -248,7 +254,7 @@ BOKER["matte-s2"].mer = [...(BOKER["matte-s2"].mer || []), () => kap([
         D`Til og med dag $x$ er det $A(x)=140\left(1-e^{-0,1x}\right)$.`,
         D`Når $x$ vokser, går $e^{-0,1x}$ mot null, og $A(x)$ går mot **140**.`,
         D`Halvparten er 70: $1-e^{-0,1x}=0,5$ gir $x=\frac{\ln 2}{0,1}\approx 6,9$ dager.`,
-        D`Halvparten kom altså den første uken, og de fleste av dem kjenner Kasim. «Et ark ved kassa måler ikke hvor mange som vil kjøpe», sa Ylva. «Det måler hvor mange som er her.» Hun har rett. Integralet er regnet riktig, men modellen svarer på et annet spørsmål.`] },
+        D`Halvparten kom altså den første uka, og de fleste av dem kjenner Kasim. «Et ark ved kassa måler ikke hvor mange som vil kjøpe», sa Ylva. «Det måler hvor mange som er her.» Hun har rett. Integralet er regnet riktig, men modellen svarer på et annet spørsmål.`] },
       { feil: "«Farten er 200 personer per år ved start og 300 om fem år. Da har det kommet 100 personer.»", rett: "100 er endringen i *farten*. Antall personer er integralet av farten: Med jevn økning er det $\\frac{200+300}{2}\\cdot 5=1250$. Spør alltid om du har fått oppgitt en mengde eller en endringsfart." }
     ], oppg: [
       { grad: 1, sp: abc("Hva slags størrelse får du når du integrerer?", "Vannføring i liter per minutt over en time", "Marginalskatt i kroner per tjente krone over et intervall av inntekter", "Vekst i centimeter per år over en barndom"), svar: svar("Liter vann", "Kroner i skatt på den delen av inntekten", "Centimeter, altså hvor mye barnet har vokst") },

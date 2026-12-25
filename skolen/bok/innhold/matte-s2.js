@@ -119,19 +119,19 @@ const klokke = ({ mu = 0, sigma = 1, del = [], merk, tekst = [], b = 420, h = 19
   const X = z => 14 + (z + fra) / (fra + til) * (b - 34), topp = Math.max(1, ...flere.map(q => sigma / q[1])), Y = v => h - 34 - v / phi(0) / topp * (h - 56), Z = x => (x - mu) / sigma, N = 160; let s = "";
   const kurve = (a, c, m, g) => { let p = ""; for (let i = 0; i <= N; i++) { const z = a + (c - a) * i / N, x = mu + z * sigma; p += (i ? "L" : "M") + n1(X(z)) + " " + n1(Y(phi((x - m) / g) * sigma / g)); } return p; };
   del.forEach(([p, q, f = "oransje"]) => { const a = p === null ? -fra : Math.max(-fra, Z(p)), c = q === null ? til : Math.min(til, Z(q)); s += `<path d="${kurve(a, c, mu, sigma)}L${n1(X(c))} ${n1(Y(0))}L${n1(X(a))} ${n1(Y(0))}z" fill="${FARGE[f]}" fill-opacity=".4"/>`; [p, q].forEach(v => { if (v !== null) s += F.linje(X(Z(v)), Y(0), X(Z(v)), Y(phi(Z(v))), { b: 1.6 }); }); });
-  s += `<path d="${kurve(-fra, til, mu, sigma)}" fill="none" stroke="${FARGE.bla}" stroke-width="3"/>` + flere.map(([m, g, f = "oransje"]) => `<path d="${kurve(-fra, til, m, g)}" fill="none" stroke="${FARGE[f]}" stroke-width="3" stroke-dasharray="7 5"/>`).join("") + F.linje(6, Y(0), b - 4, Y(0), { b: 2, pil: true }) + tx(b - 8, Y(0) - 8, xnavn, { s: 15, a: "end" });
+  s += `<path d="${kurve(-fra, til, mu, sigma)}" fill="none" stroke="${FARGE.bla}" stroke-width="3"/>` + flere.map(([m, g, f = "oransje"]) => `<path d="${kurve(-fra, til, m, g)}" fill="none" stroke="${FARGE[f]}" stroke-width="3" stroke-dasharray="7 5"/>`).join("") + F.linje(6, Y(0), b - 4, Y(0), { b: 2, pil: true }) + tx(b - 8, Y(0) - 18, xnavn, { s: 15, a: "end" });
   (merk || [-2, -1, 0, 1, 2].map(k => [mu + k * sigma, tall(Math.round((mu + k * sigma) * 1000) / 1000)])).forEach(([x, t]) => { s += F.linje(X(Z(x)), Y(0) - 4, X(Z(x)), Y(0) + 5, { b: 1.8 }) + F.tx(X(Z(x)), Y(0) + 22, t, { s: 15, v: 600 }); });
   tekst.forEach(([x, v, t, f]) => { s += tx(X(Z(x)), Y(v * phi(0)), t, { s: 16, f: f || "ink" }); });
   return F.svg(b, h, s, { alt, maks: maks || b * 1.15 });
 };
 // Histogram: l er høydene i klasser med bredde w fra x0. f er en kurve i samme måleenhet, merk(x midt) farger en klasse, tall under aksen for hver steg
-const histo = (l, { x0 = 0, w = 1, f, steg, b = 420, h = 200, xnavn = "x", merk = () => false, topp, linje = [], alt = "Histogram", des = 0, maks, farge = "bla", l2 } = {}) => {
+const histo = (l, { x0 = 0, w = 1, f, steg, b = 420, h = 200, xnavn = "x", merk = () => false, topp, linje = [], alt = "Histogram", des = 0, maks, farge = "bla", l2, ny = 40 } = {}) => {
   const n = l.length, x1 = x0 + n * w, X = x => 12 + (x - x0) / (x1 - x0) * (b - 40), M = topp || Math.max(...l, ...(l2 || [0]), ...(f ? Array.from({ length: 101 }, (_, i) => f(x0 + (x1 - x0) * i / 100)) : [0])), Y = v => h - 32 - v / M * (h - 50); let s = "";
   l.forEach((v, i) => { s += `<rect x="${n1(X(x0 + i * w))}" y="${n1(Y(v))}" width="${n1(X(x0 + w) - X(x0))}" height="${n1(h - 32 - Y(v))}" fill="${FARGE[merk(x0 + (i + .5) * w) ? "oransje" : farge]}" fill-opacity=".5" stroke="${FARGE.ink}" stroke-width="${n > 40 ? .5 : 1}"/>`; });
   if (l2) { let p = `M${n1(X(x0))} ${n1(Y(0))}`; l2.forEach((v, i) => { p += `L${n1(X(x0 + i * w))} ${n1(Y(v))}L${n1(X(x0 + (i + 1) * w))} ${n1(Y(v))}`; }); s += `<path d="${p}L${n1(X(x1))} ${n1(Y(0))}" fill="none" stroke="${FARGE.oransje}" stroke-width="2.6"/>`; }
   if (f) { let p = ""; for (let i = 0; i <= 200; i++) { const x = x0 + (x1 - x0) * i / 200; p += (i ? "L" : "M") + n1(X(x)) + " " + n1(Y(f(x))); } s += `<path d="${p}" fill="none" stroke="${FARGE.oransje}" stroke-width="3"/>`; }
   linje.forEach(([x, t, dx = 6]) => { s += `<path d="M${n1(X(x))} 8V${h - 32}" stroke="${FARGE.rod}" stroke-width="2" stroke-dasharray="6 4"/>` + tx(X(x) + dx, 20, t, { s: 15, f: "rod", a: dx < 0 ? "end" : "start" }); });
-  s += F.linje(4, h - 32, b - 4, h - 32, { b: 2, pil: true }) + tx(b - 6, h - 40, xnavn, { s: 15, a: "end" }); const st = steg || w; for (let x = Math.ceil(x0 / st - 1e-9) * st; x <= x1 + 1e-9; x += st) s += F.linje(X(x), h - 36, X(x), h - 27, { b: 1.6 }) + F.tx(X(x), h - 11, tall(Math.round(x * 1000) / 1000), { s: 14, v: 600 });
+  s += F.linje(4, h - 32, b - 4, h - 32, { b: 2, pil: true }) + tx(b - 6, h - ny, xnavn, { s: 15, a: "end" }); const st = steg || w; for (let x = Math.ceil(x0 / st - 1e-9) * st; x <= x1 + 1e-9; x += st) s += F.linje(X(x), h - 36, X(x), h - 27, { b: 1.6 }) + F.tx(X(x), h - 11, tall(Math.round(x * 1000) / 1000), { s: 14, v: 600 });
   return F.svg(b, h, s, { alt, maks: maks || b * 1.15 });
 };
 // Betalinger på en tidslinje: l = [[tid, tekst, beløp (pluss opp, minus ned), farge]]. bue: true tegner piler tilbake til tid 0, tekst0 er teksten der
@@ -223,7 +223,7 @@ bok("matte-s2", { navn: "Matte S2", under: "Penger, tilfeldigheter og bevis", fa
     Klokka to kom tirsdagsgjengen. Det er ti stykker, litt flere når det regner, og de sitter gratis hver tirsdag utenom sommerferien. De satte seg rundt lokket og fortsatte der de slapp i forrige uke. «Hva er reglene?» sa Ylva. Hun fikk fire svar. En halv time senere hadde hun skrevet dem ned på en kassarull:`,
     { regel: D`Legg 36 løse brikker i en eske. Kast terningen etter tur.
 
-      - **Blank:** Legg én brikke tilbake i eska.
+      - **Blank:** Legg én brikke tilbake i esken.
       - **To, tre, fire eller fem:** Ta én brikke, og sett den på brettet.
       - **Sekser:** Ta tre.
 
@@ -293,7 +293,7 @@ bok("matte-s2", { navn: "Matte S2", under: "Penger, tilfeldigheter og bevis", fa
 
       $$S_n=a_1+a_1k+a_1k^2+\ldots+a_1k^{n-1}$$
 
-      $$k\cdot S_n=a_1k+a_1k^2+\ldots+a_1k^{n-1}+a_1k^n$$
+      $$k\cdot S_n=a_1k+a_1k^2+\ldots+a_1k^n$$
 
       Trekk den øverste fra den nederste. Alt som står i begge, forsvinner. Igjen står bare det siste leddet nede og det første oppe: $k\cdot S_n-S_n=a_1k^n-a_1$. Sett $S_n$ utenfor en parentes, og del.`,
       { regel: D`Summen av de $n$ første leddene i en geometrisk følge er
@@ -410,7 +410,7 @@ bok("matte-s2", { navn: "Matte S2", under: "Penger, tilfeldigheter og bevis", fa
         D`$S(x)=4$ gir $1-2x=\frac{1}{4}$ og $x=\frac{3}{8}$. Det ligger i konvergensområdet, så svaret er godkjent.`,
         D`$S(x)=\frac{1}{3}$ gir $1-2x=3$ og $x=-1$. Det ligger *utenfor*. Da er rekken $1-2+4-8+\ldots$ som ikke har noen sum. Likningen har ingen løsning.`] },
       { f: graf({ x: [-1.4, 1], y: [-2, 6.4], steg: .5, stegY: 1, h: 240, b: 380, f: [{ f: x => 1 / (1 - 2 * x), fra: -.5, til: .42, farge: "bla", navn: "S(x)", navnX: .28, ved: 1, dx: -6 }, { f: x => 1 / (1 - 2 * x), fra: -1.4, til: -.5, stiplet: true, farge: "graa" }], punkt: [{ x: .375, y: 4, farge: "rod" }, { x: -.5, y: .5, hul: true, farge: "bla" }, { x: -1, y: 1 / 3, farge: "graa", hul: true }] }, M => `<path d="M${n1(M.X(.5))} ${n1(M.Y(-2))}V${n1(M.Y(6.4))}M${n1(M.X(-.5))} ${n1(M.Y(-2))}V${n1(M.Y(6.4))}" fill="none" stroke="${FARGE.rod}" stroke-width="1.6" stroke-dasharray="5 5"/>`), t: D`Summen finnes bare mellom de røde linjene. Den grå stiplede delen er grafen til $\frac{1}{1-2x}$, men der er den ikke summen av rekken.` },
-      { eks: "Kasim tror de selger 60 esker den første uken, og at salget så faller med 12 prosent hver uke. Hvor mange esker selger de til sammen hvis spillet er til salgs for alltid? Når er 400 av dem solgt?", navn: "Et opplag på 500", los: [
+      { eks: "Kasim tror de selger 60 esker den første uka, og at salget så faller med 12 prosent hver uke. Hvor mange esker selger de til sammen hvis spillet er til salgs for alltid? Når er 400 av dem solgt?", navn: "Et opplag på 500", los: [
         D`$a_1=60$ og $k=0,88$. Rekken konvergerer: $S=\frac{60}{1-0,88}=\frac{60}{0,12}=500$ esker.`,
         D`Etter $n$ uker er det solgt $S_n=500\cdot(1-0,88^n)$. Vi setter $S_n=400$ og får $0,88^n=0,2$.`,
         D`$n=\frac{\ln 0,2}{\ln 0,88}\approx 12,6$. De 400 første går på 13 uker. De siste hundre tar resten av evigheten.`,

@@ -14,7 +14,7 @@ BOKER["matte-s2"].mer = [...(BOKER["matte-s2"].mer || []), () => kap([
 
     Det finnes ingen formel for det. Hvert kast er enkelt, men spillet slutter når esken er tom, og esken kan aldri bli fullere enn 36. Da holder ikke reglene fra forrige kapittel.
 
-    «Vi har jo spilt», sa Kasim. Han fant fram permen fra høsten. Tolv tirsdager, fra 15. september til 8. desember, hadde gjengen testet spillet, ti ganger hver kveld. Noen hadde skrevet opp antall kast hver gang. 120 tall med blå penn.
+    «Vi har jo spilt», sa Kasim. Han fant fram permen fra høsten. Tolv tirsdager, fra 15. september til 1. desember, hadde gjengen testet spillet, ti ganger hver kveld. Noen hadde skrevet opp antall kast hver gang. 120 tall med blå penn.
 
     «Og vi har en datamaskin», sa Ylva. «Den kan spille ti tusen ganger mens du lager kaffe.»`],
   del: [
@@ -82,7 +82,7 @@ BOKER["matte-s2"].mer = [...(BOKER["matte-s2"].mer || []), () => kap([
       D`### Stemmer det med virkeligheten?
       En simulering svarer på hva som skjer *i modellen*. For å vite om modellen er god, må vi sammenligne med spill noen faktisk har spilt. Her er permen fra høsten ved siden av det datamaskinen venter for 120 spill:`,
       { tab: [["Antall kast", "Gjengen", "Simulert"], ["under 25", "5", "3,1"], ["25–29", "16", "14,7"], ["30–34", "34", "36,2"], ["35–39", "29", "30,2"], ["40–44", "20", "22,4"], ["45–49", "7", "8,4"], ["50 eller mer", "9", "4,9"], ["Gjennomsnitt", "36,3", "36,3"], ["Standardavvik", "7,9", "6,9"]], t: "120 testspill (oppdiktet) og forventet antall per 120 i simuleringen." },
-      { f: histo([5, 16, 34, 29, 20, 7, 5, 4], { x0: 20, w: 5, steg: 5, xnavn: "kast", l2: [3.1, 14.7, 36.2, 30.2, 22.4, 8.4, 3.6, 1.3], h: 220, b: 410, topp: 40 }), t: "Søyler: gjengens spill. Oransje strek: simuleringen. Den siste søylen er 55 kast eller mer." },
+      { f: histo([5, 16, 34, 29, 20, 7, 5, 4], { x0: 20, w: 5, steg: 5, xnavn: "kast", l2: [3.1, 14.7, 36.2, 30.2, 22.4, 8.4, 3.6, 1.3], h: 220, b: 410, topp: 40, ny: 62 }), t: "Søyler: gjengens spill. Oransje strek: simuleringen. Den siste søylen er 55 kast eller mer." },
       D`«Likt på desimalen», sa Kasim. Han skrev «ca. 36 kast» på en gul lapp og satte den på skjermen. Så ringte han læreren.
 
       ### Hva simuleringen *ikke* vet
@@ -119,7 +119,7 @@ BOKER["matte-s2"].mer = [...(BOKER["matte-s2"].mer || []), () => kap([
         D`$P(X<1)=\frac{3}{32}\left[2x^2-\frac{x^3}{3}\right]_0^1=\frac{3}{32}\cdot\frac{5}{3}=\frac{5}{32}\approx 0,16$.`,
         D`Grafen er symmetrisk om $x=2$, så $\mu=2$. Med integral: $\frac{3}{32}\int_0^4(4x^2-x^3)\,dx=\frac{3}{32}\cdot\left(\frac{256}{3}-64\right)=2$.`,
         D`$\frac{3}{32}\int_0^4(4x^3-x^4)\,dx=\frac{3}{32}\cdot 51,2=4,8$, så $Var(X)=4,8-4=0,8$ og $\sigma\approx 0,89$ minutter.`] },
-      { f: areal({ x: [0, 4.6], y: [0, .46], steg: 1, stegY: .1, h: 220, b: 400, xnavn: "minutter", ynavn: "", f: [{ f: T4, fra: 0, til: 4 }], flate: { f: T4, g: () => 0, a: 0, b: 1, farge: "oransje", o: .45 } }, M => tx(M.X(.72), M.Y(.05), "0,16", { s: 15.5 })), t: "Hele arealet er 1. Den fargede delen er sannsynligheten for å bruke under ett minutt." },
+      { f: areal({ x: [0, 4.9], y: [0, .46], steg: 1, stegY: .1, h: 220, b: 400, xnavn: "min", ynavn: "", f: [{ f: T4, fra: 0, til: 4 }], flate: { f: T4, g: () => 0, a: 0, b: 1, farge: "oransje", o: .45 } }, M => tx(M.X(.72), M.Y(.05), "0,16", { s: 15.5 })), t: "Hele arealet er 1. Den fargede delen er sannsynligheten for å bruke under ett minutt." },
       D`### Tid mellom hendelser
       Dørklokka i kafeen ringer i snitt hvert femte minutt på en stille formiddag, og gjestene kommer uavhengig av hverandre. Tiden $X$ til neste ring har da tettheten $f(x)=0,2e^{-0,2x}$ for $x\geq 0$. Arealet fra 0 til $b$ er $1-e^{-0,2b}$, og det nærmer seg 1 når $b\to\infty$, slik det skal.
 
@@ -133,14 +133,14 @@ BOKER["matte-s2"].mer = [...(BOKER["matte-s2"].mer || []), () => kap([
     ], oppg: [
       { grad: 1, sp: UTEN + D`$f(x)=2x$ for $0\leq x\leq 1$ og 0 ellers. Vis at $f$ er en tetthetsfunksjon, og finn $P(X<0,5)$.`, svar: D`$2x\geq 0$ og $\left[x^2\right]_0^1=1$. $P(X<0,5)=0,25$.` },
       { grad: 2, sp: UTEN + D`Finn $k$ slik at $f(x)=kx^2$ for $0\leq x\leq 3$ blir en tetthetsfunksjon. Finn $P(1\leq X\leq 2)$.`, svar: D`$\left[\frac{kx^3}{3}\right]_0^3=9k=1$ gir $k=\frac{1}{9}$. $P=\left[\frac{x^3}{27}\right]_1^2=\frac{7}{27}$.` },
-      { grad: 3, sp: UTEN + D`Finn forventningsverdien og variansen for tettheten $f(x)=2x$ for $0\leq x\leq 1$.`, svar: D`$\mu=\int_0^12x^2\,dx=\frac{2}{3}$. $\int_0^12x^3\,dx=\frac{1}{2}$, så $Var(X)=\frac{1}{2}-\frac{4}{9}=\frac{1}{18}$.` },
+      { grad: 3, sp: UTEN + D`Finn forventningsverdien og variansen for tettheten $f(x)=2x$ for $0\leq x\leq 1$.`, svar: D`$\mu=\int_0^1 2x^2\,dx=\frac{2}{3}$. $\int_0^1 2x^3\,dx=\frac{1}{2}$, så $Var(X)=\frac{1}{2}-\frac{4}{9}=\frac{1}{18}$.` },
       { grad: 4, sp: UTEN + D`**Medianen** $m$ er tallet der $P(X\leq m)=0,5$. Finn medianen for ventetiden med tetthet $0,2e^{-0,2x}$, uttrykt med $\ln 2$. Er den større eller mindre enn forventningsverdien, som er 5?`, svar: D`$1-e^{-0,2m}=0,5$ gir $m=5\ln 2$, omtrent 3,5 minutter. Den er mindre: De få lange ventetidene trekker snittet opp uten å flytte medianen.` },
       { grad: 5, sp: UTEN + D`Vis ved derivasjon at $F(x)=-(x+5)e^{-0,2x}$ er en antiderivert til $0,2xe^{-0,2x}$. Bruk det til å vise at forventningsverdien til ventetiden er 5. (Du kan bruke at $b\,e^{-0,2b}\to 0$ når $b\to\infty$.)`, svar: D`Produktregelen: $F'(x)=-e^{-0,2x}+0,2(x+5)e^{-0,2x}$, som er lik $0,2xe^{-0,2x}$. $\int_0^b0,2xe^{-0,2x}\,dx=F(b)-F(0)$, der $F(0)=-5$ og $F(b)\to 0$. Grensen er 5.` }
     ] },
 /* ---------------------------------------------------------------- 8D */
   { navn: "Test deg selv", km: "KM3124 KM3126", inn: [
       D`Når du skal velge fordeling, still spørsmålene i rekkefølge. Det første nei-et sier hvor du skal.`,
-      { tab: [["Spørsmål", "Hvis nei"], ["Teller du noe (0, 1, 2 …)?", "Kontinuerlig: tetthet og integral"], ["Er antall forsøk bestemt på forhånd?", "Verken binomisk eller hypergeometrisk"], ["Er sannsynligheten lik hver gang?", "Trekkes det uten tilbakelegging, er det hypergeometrisk"], ["Er forsøkene uavhengige?", "Simuler, eller tenk en gang til"]], t: "Fire ja betyr binomisk fordeling." },
+      { tab: [["Spørsmål", "Hvis nei"], ["Teller du noe (0, 1, 2 …)?", "Kontinuerlig: tetthet og integral"], ["Er antall forsøk bestemt på forhånd?", "Verken binomisk eller hypergeometrisk"], ["Er forsøkene uavhengige?", "Trekkes det uten tilbakelegging, er det hypergeometrisk. Ellers: simuler"], ["Er sannsynligheten den samme i alle forsøkene?", "Simuler, eller del opp i grupper"]], t: "Fire ja betyr binomisk fordeling." },
       { eks: "Kasim vil gi bort en gratis kaffe til den første gjesten hver dag som gjetter riktig hvilken av de tre kortstokkene som mangler et kort. Alle gjetter tilfeldig, og høyst fem får prøve. Finn sannsynligheten for at det blir kaffe, både med regning og med en simulering du beskriver.", navn: "To veier til samme svar", los: [
         D`Kaffe deles ut hvis *minst én* av fem gjetter rett. Var forsøkene uavhengige, ville det blitt $1-\left(\frac{2}{3}\right)^5\approx 0,868$.`,
         "Men er de uavhengige? Hører den andre gjesten hva den første gjettet, og at det var galt, er det bare to kortstokker igjen. Den tredje kan da ikke bomme. Alt avhenger av om gjettingen er åpen eller hemmelig.",
@@ -163,7 +163,7 @@ BOKER["matte-s2"].mer = [...(BOKER["matte-s2"].mer || []), () => kap([
       { grad: 3, sp: MED + "I et lotteri med 20 lodd er det fem gevinster. Du kjøper fire lodd. Finn sannsynligheten for minst én gevinst.", svar: D`$1-\frac{\binom{15}{4}}{\binom{20}{4}}=1-\frac{1365}{4845}\approx 0,718$` },
       { grad: 4, sp: UTEN + D`Ventetiden på en telefon har tettheten $f(x)=ke^{-kx}$ for $x\geq 0$. Vis at $P(X>a)=e^{-ka}$. Vis så at $P(X>a+b\mid X>a)=P(X>b)$, og forklar med ord hva det betyr for en som har ventet lenge.`, svar: D`$\int_0^ake^{-kx}\,dx=1-e^{-ka}$, så $P(X>a)=e^{-ka}$. Den betingede sannsynligheten er $\frac{e^{-k(a+b)}}{e^{-ka}}=e^{-kb}$. Køen husker ikke at du har ventet: Det er like langt igjen i snitt som da du ringte.` },
       { grad: 4, sp: MED + "En skole med 400 elever har 40 som er venstrehendte. En gruppe på 20 trekkes tilfeldig. Bruk binomisk tilnærming til å finne sannsynligheten for ingen venstrehendte. Er tilnærmingen rimelig? Hvilken vei bommer den?", svar: D`$0,9^{20}\approx 0,122$. Utvalget er en tjuedel av skolen, så den er rimelig. Den riktige er litt mindre (0,115), for hver høyrehendt som trekkes, gjør venstrehendte litt mer sannsynlig neste gang.` },
-      { grad: 5, sp: D`Et program trekker et tall $u$ med «random()» og regner ut $x=\sqrt u$. Vis at $P(X\leq x)=x^2$ for $0\leq x\leq 1$, og finn tettheten til $X$. Hvilken tetthet i 8C er det? Hvordan kan du simulere ventetiden med $P(X\leq x)=1-e^{-0,2x}$?`, svar: D`$\sqrt u\leq x$ betyr $u\leq x^2$, og sannsynligheten for det er $x^2$. Tettheten er den deriverte, $2x$, som i oppgave 1 i 8C. For ventetiden: Løs $u=1-e^{-0,2x}$, som gir $x=-5\ln(1-u)$. Regn det ut for hver $u$ fra «random()».` }
+      { grad: 5, sp: D`Et program trekker et tall $u$ med «random()» og regner ut $x=\sqrt u$. Vis at $P(X\leq x)=x^2$ for $0\leq x\leq 1$, og finn tettheten til $X$. Hvilken tetthet i 8C er det? Hvordan kan du simulere ventetiden med $P(X\leq x)=1-e^{-0,2x}$?`, svar: D`$\sqrt u\leq x$ betyr $u\leq x^2$, og sannsynligheten for det er $x^2$. Tettheten er den deriverte, $2x$, som i den første oppgaven i «Oppgaver til 8C». For ventetiden: Løs $u=1-e^{-0,2x}$, som gir $x=-5\ln(1-u)$. Regn det ut for hver $u$ fra «random()».` }
     ] }
   ],
   sam: [

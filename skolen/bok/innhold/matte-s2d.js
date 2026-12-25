@@ -34,7 +34,7 @@ BOKER["matte-s2"].mer = [...(BOKER["matte-s2"].mer || []), () => kap([
 
         **Enhetskostnaden** er $E(x)=\frac{K(x)}{x}$, det hver enhet koster i snitt.`, navn: "Grensekostnad og enhetskostnad" },
       D`Hvorfor kan vi bruke den deriverte? $K'(x)$ er grenseverdien av $\frac{K(x+h)-K(x)}{h}$. Setter vi $h=1$ i stedet for å la $h$ gå mot null, får vi akkurat $K(x+1)-K(x)$. Når det lages mange enheter, er én enhet et lite steg, og feilen er liten. Her er $K'(500)=0,2\cdot 500+90=190$, mens den nøyaktige forskjellen er 190,10. Ti øre er ikke verdt å krangle om.`,
-      { f: graf({ x: [0, 1080], y: [0, 290], steg: 200, stegY: 50, h: 250, b: 410, xnavn: "x", ynavn: "1000 kr", f: [{ f: x => K(x) / 1000, farge: "bla", navn: "K(x)", navnX: 900, ved: 1 }, { f: x => (134000 + 190 * (x - 500)) / 1000, fra: 150, til: 950, farge: "rod", stiplet: true }, { f: x => .268 * x, fra: 0, til: 900, farge: "graa", stiplet: true }], punkt: [{ x: 500, y: 134, farge: "rod" }] }, M => tx(M.X(900), M.Y(196), "stigning 190", { s: 15.5, f: "rod" }) + tx(M.X(190), M.Y(33), "stigning 268", { s: 15.5, f: "graa", a: "start" })), t: "Tangenten viser grensekostnaden. Linja fra origo viser enhetskostnaden. Begge går gjennom det samme punktet, men de har ulik stigning." },
+      { f: graf({ x: [0, 1080], y: [0, 290], steg: 200, stegY: 50, h: 250, b: 410, xnavn: "x", ynavn: "1000 kr", f: [{ f: x => K(x) / 1000, farge: "bla", navn: "K(x)", navnX: 960, ved: 1 }, { f: x => (134000 + 190 * (x - 500)) / 1000, fra: 150, til: 950, farge: "rod", stiplet: true }, { f: x => .268 * x, fra: 0, til: 900, farge: "graa", stiplet: true }], punkt: [{ x: 500, y: 134, farge: "rod" }] }, M => tx(M.X(735), M.Y(140), "stigning 190", { s: 15.5, f: "rod", a: "start" }) + tx(M.X(225), M.Y(23), "stigning 268", { s: 15.5, f: "graa", a: "start" })), t: "Tangenten viser grensekostnaden. Linja fra origo viser enhetskostnaden. Begge går gjennom det samme punktet, men de har ulik stigning." },
       { eks: "En bedrift lager såper. Kostnaden for $x$ såper per dag er $K(x)=0,01x^3-0,6x^2+20x+200$ kroner. Finn grensekostnaden når det lages 30 såper. Når er den lavest, og hva forteller det?", navn: "Først billigere, så dyrere", los: [
         D`$K'(x)=0,03x^2-1,2x+20$, og $K'(30)=27-36+20=11$. Såpe nummer 31 koster omtrent 11 kroner.`,
         D`$K''(x)=0,06x-1,2=0$ gir $x=20$. Den andrederiverte går fra negativ til positiv, så grensekostnaden har et minimum der: $K'(20)=12-24+20=8$ kroner.`,
@@ -42,7 +42,9 @@ BOKER["matte-s2"].mer = [...(BOKER["matte-s2"].mer || []), () => kap([
       D`### Når er enhetskostnaden lavest?
       Kasim vil ha den billigste esken. For spillet er
 
-      $$E(x)=\frac{0,1x^2+90x+64\,000}{x}=0,1x+90+\frac{64\,000}{x}$$
+      $$E(x)=\frac{0,1x^2+90x+64\,000}{x}$$
+
+      $$E(x)=0,1x+90+\frac{64\,000}{x}$$
 
       Lager de få, må hver eske bære en stor del av de 64 000. Lager de svært mange, blir hver ny eske dyr. Et sted mellom er snittet lavest. $E'(x)=0,1-\frac{64\,000}{x^2}=0$ gir $x^2=640\,000$ og $x=800$. Da er $E(800)=80+90+80=250$ kroner. Og $K'(800)=0,2\cdot 800+90=250$. At de to er like, er ikke tilfeldig.`,
       { regel: D`La $K$ være deriverbar for $x>0$. Har enhetskostnaden en laveste verdi inne i intervallet vi ser på, er den lik grensekostnaden der: $E(x)=K'(x)$.`, navn: "Bunnpunktet" },
@@ -78,18 +80,18 @@ BOKER["matte-s2"].mer = [...(BOKER["matte-s2"].mer || []), () => kap([
 
         Det følger av $O'(x)=I'(x)-K'(x)=0$. Kontroller at det er et toppunkt: $O'$ må skifte fra pluss til minus, for eksempel fordi $O''(x)<0$.`, navn: "Størst overskudd" },
       { eks: "Hvor mange esker bør Ylva og Kasim bestille, hva bør prisen være, og hva blir overskuddet?", navn: "Bestillingen", los: [
-        D`$O(x)=590x-0,4x^2-\left(0,1x^2+90x+64\,000\right)=-0,5x^2+500x-64\,000$`,
+        D`$O(x)=I(x)-K(x)$ $=590x-0,4x^2-0,1x^2-90x-64\,000$ $=-0,5x^2+500x-64\,000$`,
         D`$O'(x)=-x+500=0$ gir $x=500$. Siden $O''(x)=-1<0$, er det et toppunkt.`,
         D`Prisen er $p(500)=590-200=390$ kroner. Overskuddet er $O(500)=-125\,000+250\,000-64\,000=61\,000$ kroner.`,
         D`Butikkprisen må ha med 25 prosent merverdiavgift, og blir $390\cdot 1,25=487,50$ kroner.`] },
-      { f: graf({ x: [0, 1080], y: [-90, 240], steg: 200, stegY: 50, h: 270, b: 410, xnavn: "x", ynavn: "1000 kr", f: [{ f: x => x * p(x) / 1000, farge: "gronn", navn: "I", navnX: 640, ved: 1 }, { f: x => K(x) / 1000, farge: "oransje", navn: "K", navnX: 990, ved: 1 }, { f: x => (x * p(x) - K(x)) / 1000, farge: "bla", navn: "O", navnX: 690, ved: 1 }], punkt: [{ x: 500, y: 61, farge: "bla" }, { x: 150.7, y: 0, farge: "graa", hul: true }, { x: 849.3, y: 0, farge: "graa", hul: true }, { x: 500, y: 195, farge: "gronn" }, { x: 500, y: 134, farge: "oransje" }] }), t: D`Overskuddet er avstanden fra $K$ opp til $I$. Den er størst der grafene er like bratte. Mellom 151 og 849 esker går de i pluss.` },
+      { f: graf({ x: [0, 1080], y: [-90, 240], steg: 200, stegY: 50, h: 270, b: 410, xnavn: "x", ynavn: "1000 kr", f: [{ f: x => x * p(x) / 1000, farge: "gronn", navn: "I", navnX: 640, ved: 1 }, { f: x => K(x) / 1000, farge: "oransje", navn: "K", navnX: 935, ved: -1 }, { f: x => (x * p(x) - K(x)) / 1000, farge: "bla", navn: "O", navnX: 690, ved: 1 }], punkt: [{ x: 500, y: 61, farge: "bla" }, { x: 150.7, y: 0, farge: "graa", hul: true }, { x: 849.3, y: 0, farge: "graa", hul: true }, { x: 500, y: 195, farge: "gronn" }, { x: 500, y: 134, farge: "oransje" }] }), t: D`Overskuddet er avstanden fra $K$ opp til $I$. Den er størst der grafene er like bratte. Mellom 151 og 849 esker går de i pluss.` },
       D`Legg merke til tre forskjellige «beste» på samme graf. *Inntekten* er størst når $590-0,8x=0$, altså ved 737,5 esker. *Enhetskostnaden* er lavest ved 800. *Overskuddet* er størst ved 500. Kasims tusen ville gitt $O(1000)=-64\,000$. De ville tapt nøyaktig det de betalte for å stille inn maskinene.
 
       Kasim så lenge på grafen. «Femhundre er det samme tallet jeg kom fram til i høst», sa han. Det stemmer, i kapittel 1, men av en helt annen grunn. Ylva vil ikke kalle det en bekreftelse. To gjetninger som er enige, er fortsatt gjetninger.`,
       { eks: D`Såpebedriften fra 4A selger til en butikkjede som betaler fast pris, 35 kroner per såpe, uansett antall. Hvor mange bør de lage om dagen?`, navn: "Når prisen er gitt", los: [
         D`Da er $I(x)=35x$ og grenseinntekten $I'(x)=35$, den samme for alle såpene.`,
         D`$K'(x)=35$ gir $0,03x^2-1,2x-15=0$, altså $x^2-40x-500=0$ og $x=50$ (eller $x=-10$, som ikke passer).`,
-        D`$O(50)=1750-(1250-1500+1000+200)=1750-950=800$ kroner per dag.`,
+        D`$K(50)=1250-1500+1000+200=950$ og $O(50)=1750-950=800$ kroner per dag.`,
         D`$O''(50)=-K''(50)=-(3-1,2)=-1,8<0$, så det er et maksimum. For en bedrift med fast pris er regelen enkel: Lag flere så lenge neste enhet koster mindre enn prisen.`] },
       D`### Hva modellen ikke sier
       Overskuddet på 61 000 kroner forutsetter at *alle* eskene blir solgt til 390 kroner. Med prognosen fra kapittel 1 er 400 solgt etter tretten uker, og de siste kan bli stående. Selger de bare 400, er inntekten 156 000 og overskuddet 22 000. De går i null ved $\frac{134\,000}{390}\approx 344$ solgte.
@@ -142,7 +144,7 @@ BOKER["matte-s2"].mer = [...(BOKER["matte-s2"].mer || []), () => kap([
       { grad: 1, sp: UTEN + D`$K'(x)=4x+10$. Hvor mye øker kostnaden når produksjonen går fra 10 til 20 enheter?`, svar: D`$\left[2x^2+10x\right]_{10}^{20}=1000-300=700$ kr` },
       { grad: 2, sp: UTEN + D`$K'(x)=0,6x+15$ og de faste kostnadene er 2500 kroner. Finn $K(x)$ og $K(100)$.`, svar: D`$K(x)=0,3x^2+15x+2500$, og $K(100)=3000+1500+2500=7000$ kr.` },
       { grad: 3, sp: MED + D`Arbeiderne i en fabrikk blir raskere med øvelse. Enhet nummer $x$ koster omtrent $50+30e^{-0,02x}$ kroner. Hva koster de 100 første enhetene? Hva ville de kostet uten læring?`, svar: D`$\int_0^{100}(50+30e^{-0,02x})\,dx=5000+1500(1-e^{-2})\approx 6297$ kr. Uten læring: $100\cdot 80=8000$ kr.` },
-      { grad: 4, sp: UTEN + D`I et marked er etterspørselen $p(x)=100-0,5x$, og prisen settes til 60 kroner. Finn antall solgte og konsumentoverskuddet. Hva skjer med konsumentoverskuddet hvis prisen halveres?`, svar: D`$x=80$, og $\int_0^{80}(40-0,5x)\,dx=1600$ kr. Med pris 30 selges det 140, og overskuddet blir $\frac{140\cdot 70}{2}=4900$ kr. Det tredobles.` },
+      { grad: 4, sp: UTEN + D`I et marked er etterspørselen $p(x)=100-0,5x$, og prisen settes til 60 kroner. Finn antall solgte og konsumentoverskuddet. Hva skjer med konsumentoverskuddet hvis prisen halveres?`, svar: D`$x=80$, og $\int_0^{80}(40-0,5x)\,dx=1600$ kr. Med pris 30 selges det 140, og overskuddet blir $\frac{140\cdot 70}{2}=4900$ kr, omtrent tre ganger så mye.` },
       { grad: 5, sp: D`Vis at når $I'$ er avtakende og $K'$ er voksende, finnes det høyst én verdi der overskuddet er størst. Hvorfor kan det likevel være riktig å produsere null?`, svar: D`$O'=I'-K'$ er da avtakende og kan skifte fortegn høyst én gang, fra pluss til minus. Er de faste kostnadene større enn arealet mellom kurvene, er overskuddet negativt også i toppunktet. Kan de faste kostnadene unngås, er null best.` }
     ] },
 /* ---------------------------------------------------------------- 4D */
@@ -183,6 +185,6 @@ BOKER["matte-s2"].mer = [...(BOKER["matte-s2"].mer || []), () => kap([
     D`Billigst per enhet, størst inntekt og størst overskudd er tre ulike spørsmål.`,
     D`$\int_a^b K'(x)\,dx=K(b)-K(a)$ er *økningen* i kostnad. Faste kostnader må legges til.`,
     "Si hva modellen ikke tar med, og hvilken vei det trekker svaret."],
-  samf: graf({ x: [0, 840], y: [0, 640], steg: 200, stegY: 100, h: 230, b: 410, xnavn: "x", ynavn: "kr", f: [{ f: x => 590 - .8 * x, fra: 0, til: 720, farge: "gronn", navn: "I′", navnX: 120, ved: 1 }, { f: x => .2 * x + 90, fra: 0, til: 800, farge: "oransje", navn: "K′", navnX: 740, ved: 1 }], punkt: [{ x: 500, y: 190, farge: "rod" }] }, M => tx(M.X(500), M.Y(190) - 16, "lag flere  |  lag færre", { s: 15.5 })) }
+  samf: graf({ x: [0, 840], y: [0, 640], steg: 200, stegY: 100, h: 230, b: 410, xnavn: "x", ynavn: "kr", f: [{ f: x => 590 - .8 * x, fra: 0, til: 720, farge: "gronn", navn: "I′", navnX: 120, ved: 1 }, { f: x => .2 * x + 90, fra: 0, til: 800, farge: "oransje", navn: "K′", navnX: 740, ved: 1 }], punkt: [{ x: 500, y: 190, farge: "rod" }] }, M => `<path d="M${n1(M.X(500))} ${n1(M.Y(205))}V${n1(M.Y(420))}" fill="none" stroke="${FARGE.graa}" stroke-width="1.5" stroke-dasharray="4 4"/>` + tx(M.X(488), M.Y(370), "lag flere", { s: 15.5, a: "end" }) + tx(M.X(512), M.Y(370), "lag færre", { s: 15.5, a: "start" })) }
 ])];
 }

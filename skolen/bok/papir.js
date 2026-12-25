@@ -83,7 +83,8 @@ function papir(o, r = tilfeldig(1), trinn = 8) {
   }
   const f = PAPIR[o.type]; let sp = papirSp(o); if (!f || !sp) return null; if (o.type === "merk" && !o.biter) sp = sp.replace(/ (Sett ring rundt det|Finn (det|den|dem))\.(?=\s|$)/, ""); o = { ...o }; for (const k of ["valg", "feil", "riktige"]) if (Array.isArray(o[k])) o[k] = o[k].map(pBit); if (o.svar && o.type !== "merk") o.svar = Array.isArray(o.svar) ? o.svar.map(pBit) : pBit(o.svar); if (o.par) o.par = o.par.map(p => p.map(pBit)); if (o.ting) o.ting = o.ting.map(([x, ...y]) => [pBit(x), ...y]);
   const x = f({ trinn, ...o }, r, trinn); if (!x) return null;
-  const h = `<div class="p-sp">${T(sp)}</div>${o.fig ? `<div class="p-fig">${o.fig}</div>` : ""}${x[0]}`;
+  const kodeInn = f => String(f).replace(/(<pre [^>]*?font:600 )14\.5px([^>]*>)([\s\S]*?)(?=<\/pre>)/g, (m, a, b, k) => { const n = Math.max(...k.replace(/<[^>]*>/g, "").replace(/&\w+;/g, "x").split("\n").map(l => l.length)); return a + (n > 28 ? Math.floor(4060 / n) / 10 : 14.5) + "px" + b + k; });   // kode med lange linjer får mindre skrift, så den holder seg i spalten
+  const h = `<div class="p-sp">${T(sp)}</div>${o.fig ? `<div class="p-fig">${kodeInn(o.fig)}</div>` : ""}${x[0]}`;
   if (/undefined|NaN(?!O)|\[object/.test(h.replace(/<[^>]*>/g, "") + x[1].replace(/<[^>]*>/g, ""))) throw new Error("undefined eller NaN i oppgaven: " + sp.slice(0, 60));
   return { type: o.type, sp, h, svar: x[1], fig: o.fig ? String(o.fig).replace(/id="[^"]*"|url\([^)]*\)/g, "") : "" };
 }

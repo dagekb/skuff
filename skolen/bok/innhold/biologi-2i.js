@@ -13,7 +13,7 @@ const isofig = () => fig(640, 268, R(70, 40, 540, 170, "#f6f9fb", 0, 1.2) + E(17
 const oppover = () => { const tre = (x, y, s) => G(x, y, s, P("M0 0v-16", "none", 4, "#6b4f35") + P("M0 -12l-13 0 13 -22 13 22Z", "#4e7f52", 1.6, "#3b6340") + P("M0 -28l-11 0 11 -20 11 20Z", "#4e7f52", 1.6, "#3b6340"));
   return fig(640, 258, P("M0 168L640 66L640 252L0 252Z", JORD, 0) + R(0, 150, 164, 102, HAV, 0, 0) + strek("M150 172L640 94", "#6ba3c9", 13) + strek("M150 172L640 94", "#9ec9e2", 7)
     + tre(300, 150, 1) + tre(470, 122, 1.1) + tre(556, 108, .9) + tre(214, 164, .85)
-    + G(330, 124, 1, inn(F.dyr("laks", { b: 120, tett: true, skygge: false }), -60, -26, 120, 52), -9)
+    + G(330, 124, 1, `<g transform="scale(-1 1)">${inn(F.dyr("laks", { b: 120, tett: true, skygge: false }), -60, -26, 120, 52)}</g>`, -9)
     + pil(200, 92, 580, 50, BLA, 3) + TX(330, 30, "laksen bærer havet oppover: nitrogen og fosfor i kroppen", { s: 18, f: BLA })
     + pil(610, 214, 240, 240, BRUN, 3) + TX(420, 202, "vannet fører stoffene ned igjen", { s: 18, f: BRUN })
     + TX(76, 140, "havet", { s: 19, f: MORK }) + TX(610, 128, "elva", { s: 19, a: "end", f: MORK }),

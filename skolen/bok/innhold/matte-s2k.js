@@ -48,17 +48,17 @@ BOKER["matte-s2"].mer = [...(BOKER["matte-s2"].mer || []), () => kap([
 /* ---------------------------------------------------------------- 11B */
   { navn: "Uten datamaskin", km: "KM3127 KM3126 KM3123", inn: [
       D`I faget bruker du digitale verktøy til datasett og simulering, og de teller i standpunktkarakteren. På den skriftlige eksamenen har du dem ikke. Da må du kjenne igjen hva som lar seg gjøre for hånd, og ha en plan for resten.`,
-      { tab: [["Emne", "Må sitte uten hjelpemidler"], ["Rekker", D`$a_n$ og $S_n$, konvergens, å lese $\sum$ og løkker`], ["Integral", "antiderivert av potenser, 1/x og e^(kx), bestemt integral, areal med fortegn"], ["Økonomi", "grensekostnad og grenseinntekt, fra K′ til K, best x"], ["Vekst", D`eksponentiell og logistisk: startverdi, bæreevne, $k$, raskest vekst`], ["Fordelinger", D`$E(X)$, $Var(X)$, summer, konstanten i en tetthet`], ["Normalfordeling", "standardisere, bruke en utdelt tabell begge veier"], ["Tester", "sette opp hypoteser, tolke en p-verdi, type I og II"]], t: "Lag en strek ved det du kan forklare for en annen." },
+      { tab: [["Emne", "Må sitte uten hjelpemidler"], ["Rekker", D`$a_n$ og $S_n$, konvergens, å lese $\sum$ og løkker`], ["Integral", D`antiderivert av potenser, $\frac{1}{x}$ og $e^{kx}$, bestemt integral, areal med fortegn`], ["Økonomi", D`grensekostnad og grenseinntekt, fra $K'$ til $K$, det beste antallet`], ["Vekst", D`eksponentiell og logistisk: startverdi, bæreevne, $k$, raskest vekst`], ["Fordelinger", D`$E(X)$, $Var(X)$, summer, konstanten i en tetthet`], ["Normalfordeling", "standardisere, bruke en utdelt tabell begge veier"], ["Tester", "sette opp hypoteser, tolke en p-verdi, type I og II"]], t: "Lag en strek ved det du kan forklare for en annen." },
       D`### Tall det er greit å huske
       68, 95 og 99,7 prosent for ett, to og tre standardavvik. 1,645 for ensidig 5 %, 1,96 for tosidig 5 % og 2,576 for tosidig 1 %. $\ln 2\approx 0,69$, $\ln 3\approx 1,10$ og $e\approx 2,72$. Penger som vokser med $p$ prosent, dobles på omtrent $\frac{70}{p}$ år.
 
       ### En modell uten regresjon
       I del 2 kan du bli bedt om å finne en modell fra noen få tall. Uten datamaskin bruker du like mange punkter som modellen har ukjente.`,
-      { eks: D`Et vannverk har plass til 500 husstander. Ved starten var 20 koblet til, og etter 5 år var det 100. Finn en logistisk modell på formen $N(t)=\frac{B}{1+ae^{-kt}}$.`, navn: "To punkter og et tak", los: [
-        D`Taket er kjent: $B=500$.`,
-        D`$N(0)=\frac{500}{1+a}=20$ gir $1+a=25$ og $a=24$.`,
-        D`$N(5)=\frac{500}{1+24e^{-5k}}=100$ gir $24e^{-5k}=4$, så $e^{-5k}=\frac{1}{6}$ og $k=\frac{\ln 6}{5}\approx 0,358$.`,
-        D`Kontroll: $24\cdot e^{-0,358\cdot 5}\approx 24\cdot 0,167=4,0$, og $\frac{500}{5}=100$. Det stemmer.`,
+      { eks: D`Strømmen går i et kjølelager. Lufta ute holder 22 °C. Inne er det 4 °C når strømmen går, og 10 °C etter fem timer. Finn en modell på formen $f(t)=22-ae^{-kt}$ for temperaturen etter $t$ timer. Når er det 16 °C inne?`, navn: "To punkter og et tak", los: [
+        D`Taket er kjent: Når $t\to\infty$, går $f(t)$ mot 22, temperaturen ute.`,
+        D`$f(0)=22-a=4$ gir $a=18$.`,
+        D`$f(5)=22-18e^{-5k}=10$ gir $18e^{-5k}=12$, så $e^{-5k}=\frac{2}{3}$ og $k=\frac{\ln 1,5}{5}\approx 0,0811$.`,
+        D`$f(t)=16$ gir $e^{-kt}=\frac{1}{3}$ og $t=\frac{\ln 3}{0,0811}\approx 13,5$ timer. Kontroll: De første seks gradene tok fem timer. De neste seks bør ta lengre tid, og det gjør de.`,
         "To punkter gir en kurve som går nøyaktig gjennom begge, men sier ikke noe om hvor god modellen er. Har du et tredje punkt, bruk det til å kontrollere med."] },
       { regel: D`- Rekker: Regn ut de to første leddene for seg.
         - Integral: Deriver svaret ditt.
@@ -171,7 +171,7 @@ BOKER["matte-s2"].mer = [...(BOKER["matte-s2"].mer || []), () => kap([
       { tab: [[D`$z$`, "0,5", "1,0", "1,5", "2,0"], [D`$P(Z\leq z)$`, "0,6915", "0,8413", "0,9332", "0,9772"]] },
       D`**a)** Bestem $P(46\leq X\leq 58)$.
 
-      **b)** Bestem tallet $c$ slik at $P(X>c)=0,0668$.
+      **b)** Bestem tallet $c$ slik at $P(X>c)=0,3085$.
 
       ### Oppgave 12 (3 poeng)
       Avgjør om påstandene er riktige eller gale. Begrunn.
@@ -258,9 +258,9 @@ BOKER["matte-s2"].mer = [...(BOKER["matte-s2"].mer || []), () => kap([
 /* ---------------------------------------------------------------- 11E */
   { navn: "Løsninger til del 1", km: A, inn: [
       D`Rett med en annen farge. Gi poeng for det som står på arket, og ikke for det du tenkte. En annen metode er like god når hvert steg holder.`,
-      { tab: [["Oppgave", "Svar"], ["1", D`$2x^3-2x^2+\ln|x|+C$; $\,8$; $\,6$`], ["2", D`$a_n=4n-1$; nr. 50; $\,820$`], ["3", D`$0<x<2$; –; nei; ja`], ["4", D`–; omtrent 14 700 kr`], ["5", D`187.5; $\,200$`], ["6", D`$x^2+10x+300$ og $130x-2x^2$; $\,20$ enheter, 900 kr; $\,-75$ kr`], ["7", D`topp $x=1$, bunn $x=3$; $\,\frac{1}{3}x^3-2x^2+3x+2$; like store`], ["8", D`200 og 1200; $\,t=\frac{5\ln 5}{2}$; $\,600$, 120 per måned`], ["9", D`–; 96 og 12; omtrent 0,16`], ["10", D`–; $\frac{11}{16}$; $\frac{3}{4}$`], ["11", D`0,8185; $\,56$`], ["12", "galt; galt; riktig"]], t: "Fasit til del 1. En strek betyr «vis at»." },
+      { tab: [["Oppgave", "Svar"], ["1", D`$2x^3-2x^2+\ln|x|+C$; $\,8$; $\,6$`], ["2", D`$a_n=4n-1$; nr. 50; $\,820$`], ["3", D`$0<x<2$; –; nei; ja`], ["4", D`–; omtrent 14 700 kr`], ["5", D`187.5; $\,200$`], ["6", D`$x^2+10x+300$ og $130x-2x^2$; $\,20$ enheter, 900 kr; $\,-75$ kr`], ["7", D`topp $x=1$, bunn $x=3$; $\,\frac{1}{3}x^3-2x^2+3x+2$; like store`], ["8", D`200 og 1200; $\,t=\frac{5\ln 5}{2}$; $\,600$, 120 per måned`], ["9", D`–; 96 og 12; omtrent 0,16`], ["10", D`–; $\frac{11}{16}$; $\frac{3}{4}$`], ["11", D`0,8185; $\,52$`], ["12", "galt; galt; riktig"]], t: "Fasit til del 1. En strek betyr «vis at»." },
       { eks: "Integraler og følger", navn: "Oppgave 1 og 2", los: [
-        D`**1a** $2x^3-2x^2+\ln|x|+C$. **1b** $\left[e^{2x}\right]_0^{\ln 3}=e^{2\ln 3}-1=9-1=8$. **1c** $\int_1^43x^{-\frac{1}{2}}\,dx=\left[6\sqrt x\right]_1^4=12-6=6$.`,
+        D`**1a** $2x^3-2x^2+\ln|x|+C$. **1b** $\left[e^{2x}\right]_0^{\ln 3}=e^{2\ln 3}-1=9-1=8$. **1c** $\int_1^4 3x^{-\frac{1}{2}}\,dx=\left[6\sqrt x\right]_1^4=12-6=6$.`,
         D`**2a** Fra ledd 3 til ledd 7 er det fire steg: $4d=16$, så $d=4$ og $a_1=11-8=3$. $a_n=3+4(n-1)=4n-1$.`,
         D`**2b** $4n-1=199$ gir $n=50$. **2c** $a_{20}=79$ og $S_{20}=20\cdot\frac{3+79}{2}=820$.`] },
       { eks: "Rekken med x", navn: "Oppgave 3", los: [
@@ -290,7 +290,7 @@ BOKER["matte-s2"].mer = [...(BOKER["matte-s2"].mer || []), () => kap([
         D`**10a** $\int_0^2(4-x^2)\,dx=8-\frac{8}{3}=\frac{16}{3}$. Arealet skal være 1, så $k=\frac{3}{16}$. Da er også $f(x)\geq 0$ i intervallet.`,
         D`**10b** $\frac{3}{16}\left[4x-\frac{x^3}{3}\right]_0^1=\frac{3}{16}\cdot\frac{11}{3}=\frac{11}{16}$.`,
         D`**10c** $\frac{3}{16}\int_0^2(4x-x^3)\,dx=\frac{3}{16}(8-4)=\frac{3}{4}$.`,
-        D`**11a** $z=-1$ og $z=2$: $0,9772-(1-0,8413)=0,8185$. **11b** Arealet til venstre er 0,9332, så $z=1,5$ og $c=50+1,5\cdot 4=56$.`] },
+        D`**11a** $z=-1$ og $z=2$: $0,9772-(1-0,8413)=0,8185$. **11b** Arealet til venstre er 0,6915, så $z=0,5$ og $c=50+0,5\cdot 4=52$.`] },
       { eks: "Tre påstander", navn: "Oppgave 12", los: [
         D`**a** Galt. En stor p-verdi betyr at resultatet er vanlig når $H_0$ er sann. Det kan være like vanlig når $H_0$ er litt gal.`,
         D`**b** Galt. I rekken $1+\frac{1}{2}+\frac{1}{3}+\ldots$ går leddene mot null, men summen vokser over alle grenser.`,
@@ -406,7 +406,7 @@ BOKER["matte-s2"].mer = [...(BOKER["matte-s2"].mer || []), () => kap([
 
       «Vi merket den», sier jenta som la terningen på servietten.
 
-      Ingen har noe å svare på det. Ti mennesker har spilt et spill i fire måneder. De hadde ingen p-verdi. De hadde bare lagt merke til noe, og blitt ved til noen gikk og så etter.
+      Ingen har noe å svare på det. Ti mennesker har spilt et spill i over et halvt år. De hadde ingen p-verdi. De hadde bare lagt merke til noe, og blitt ved til noen gikk og så etter.
 
       Ylva blar opp på en ny side. En ny terning koster 11 kroner når den må lages etter mål, og 500 blir 5500. En lapp til hvert lokk koster 2, til sammen 1000. Overskuddet er 61 000 hvis alt blir solgt, lånet koster 10 132, og da er det 44 368 kroner igjen. De går i null når de har solgt 387 esker, og ikke 344.
 
@@ -430,7 +430,7 @@ BOKER["matte-s2"].mer = [...(BOKER["matte-s2"].mer || []), () => kap([
         D`Årlig: $44\cdot 400=17\,600$ kr. Årsrenten er $1,005^{12}-1\approx 0,06168$.`,
         D`En evig rekke av like betalinger har nåverdien $\frac{17\,600}{0,06168}\approx 285\,000$ kr.`,
         D`Det er over seks ganger så mye som de tjener på spillet hvis hver eneste eske blir solgt.`] },
-      D`Ylva ser på tallet. Hun snur arket. Så skriver hun «Tirsdager, for alltid» på linjen for beløp, og skriver under.
+      D`Ylva ser på tallet. Hun snur arket. Så skriver hun «Tirsdager, for alltid» på linja for beløp, og skriver under.
 
       ### Hvor sikker må du være?
       Det var spørsmålet boka begynte med. En bank, en fabrikk og en forsker svarer ulikt, og nå vet du hvorfor. Hvor sikker du må være, avhenger av hva det koster å ta feil, og av hvilken feil det er. Det tallet står ikke i noen tabell.

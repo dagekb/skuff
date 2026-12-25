@@ -36,7 +36,7 @@ BOKER["matte-s2"].mer = [...(BOKER["matte-s2"].mer || []), () => kap([
       { rad: [{ f: areal({ x: [-2.6, 2.6], y: [0, .46], steg: 1, stegY: 1, b: 330, h: 210, xnavn: "x", ynavn: "", f: [{ f: phi }], sum: { f: phi, a: -1, b: 1, n: 4, type: "m" } }), t: "Midtpunkter, fire striper: 0,6878. Litt for mye." }, { f: areal({ x: [-2.6, 2.6], y: [0, .46], steg: 1, stegY: 1, b: 330, h: 210, xnavn: "x", ynavn: "", f: [{ f: phi }], sum: { f: phi, a: -1, b: 1, n: 4, type: "t", farge: "gronn" } }), t: "Trapeser, fire striper: 0,6725. Litt for lite. Det ekte tallet er 0,6827." }] },
       { regel: D`La $f$ være kontinuerlig fra $a$ til $b$. Del intervallet i $n$ like deler med bredde $\Delta x=\frac{b-a}{n}$ og delepunkter $x_0,x_1,\ldots,x_n$. Trapesmetoden gir
 
-        $$\Delta x\cdot\left(\frac{f(x_0)}{2}+f(x_1)+\ldots+f(x_{n-1})+\frac{f(x_n)}{2}\right)$$
+        $$\Delta x\cdot\left(\frac{f(x_0)}{2}+f(x_1)+\ldots+\frac{f(x_n)}{2}\right)$$
 
         Høydene inne i intervallet hører til to trapeser og teller helt. De to i endene hører til ett og teller halvt.`, navn: "Trapesmetoden" },
       { eks: D`Finn en tilnærmingsverdi for $\int_0^2\sqrt{1+x^3}\,dx$ med trapesmetoden og fire deler.`, navn: "For hånd", los: [
@@ -125,9 +125,11 @@ BOKER["matte-s2"].mer = [...(BOKER["matte-s2"].mer || []), () => kap([
       Feilene i eksemplet er 0,29, så 0,026, så 0,00025 og så 0,00000002. Omtrent dobbelt så mange riktige desimaler for hvert steg, når vi først er i nærheten. Halvering trenger mer enn tre steg for hver ny desimal. Prisen er at Newton krever den deriverte, og at metoden ikke gir noe intervall svaret sikkert ligger i.
 
       ### Den effektive renten
-      Nå kan vi hjelpe Ylva. Vekstfaktoren per måned er et nullpunkt for
+      Nå kan vi hjelpe Ylva. Den **effektive renten** er renten per år når både renters rente og gebyrer er regnet med. Vekstfaktoren per måned er et nullpunkt for
 
-      $$f(x)=98\,500x^{25}-103\,026,33x^{24}+4526,33$$
+      $$f(x)=98\,500x^{25}$$
+
+      $$-103\,026,33x^{24}+4526,33$$
 
       Hun gjetter på 2 prosent i måneden, som er altfor mye, og lar programmet gå seks runder.`,
       { f: kode(["L, T = 98500, 4526.33", "", "def f(x):", "    return L*x**25 - (L+T)*x**24 + T", "", "def d(x):", "    return 25*L*x**24 - 24*(L+T)*x**23", "", "x = 1.02", "for i in range(6):", "    x = x - f(x)/d(x)", "    print(i + 1, round(x, 6))", "print(round(x**12, 4))"], { ut: ["1 1.013278", "2 1.009703", "3 1.008276", "4 1.007997", "5 1.007986", "6 1.007986", "1.1002"] }), t: "Månedsrenten er 0,7986 prosent, og den effektive årsrenten er 10,0 prosent." },

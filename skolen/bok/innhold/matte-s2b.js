@@ -49,7 +49,7 @@ BOKER["matte-s2"].mer = [...(BOKER["matte-s2"].mer || []), () => kap([
         D`Trekker vi fra prisen, får vi $67\,398-60\,000=7398$ kroner. Investeringen har **positiv nåverdi**, så den lønner seg.`,
         D`Uten rente ser det bedre ut: $5\cdot 16\,000-60\,000=20\,000$. Forskjellen er det pengene ellers kunne gjort på fem år.`] },
       { f: tidslinje([[0, "−60 000", -60, "rod"], [1, "16 000", 16], [2, "16 000", 16], [3, "16 000", 16], [4, "16 000", 16], [5, "16 000", 16]], { til: 5, topp: 62, h: 210 }), t: D`Tegn alltid en tidslinje. Verdiene i dag av de fem grønne er 15 094, 14 240, 13 434, 12 673 og 11 956 kroner.` },
-      { f: graf({ x: [0, 16], y: [-8, 22], steg: 2, stegY: 5, h: 220, b: 400, xnavn: "rente i %", ynavn: "", f: [{ f: x => (x < .01 ? 80 : 16 * (1 - (1 + x / 100) ** -5) / (x / 100)) - 60, farge: "bla" }], punkt: [{ x: 6, y: 7.4, farge: "oransje" }, { x: 10.42, y: 0, farge: "rod" }] }, M => tx(M.X(6.4), M.Y(9.3), "7,4", { s: 15.5, f: "oransje", a: "start" }) + tx(M.X(10.7), M.Y(2), "10,4 %", { s: 15.5, f: "rod", a: "start" })), t: "Nåverdien av oppvaskmaskinen i tusen kroner. Er renten over 10,4 prosent, lønner den seg ikke." },
+      { f: graf({ x: [0, 16], y: [-8, 22], steg: 5, stegY: 5, h: 220, b: 400, xnavn: "rente i %", ynavn: "", f: [{ f: x => (x < .01 ? 80 : 16 * (1 - (1 + x / 100) ** -5) / (x / 100)) - 60, farge: "bla" }], punkt: [{ x: 6, y: 7.4, farge: "oransje" }, { x: 10.42, y: 0, farge: "rod" }] }, M => tx(M.X(6.4), M.Y(9.3), "7,4", { s: 15.5, f: "oransje", a: "start" }) + tx(M.X(10.7), M.Y(2), "10,4 %", { s: 15.5, f: "rod", a: "start" })), t: "Nåverdien av oppvaskmaskinen i tusen kroner. Er renten over 10,4 prosent, lønner den seg ikke." },
       D`Nullpunktet, 10,4 prosent, kalles **internrenten** til investeringen. Den lar seg ikke finne med vanlig algebra. I kapittel 5 lærer du to metoder som klarer det.
 
       ### Sparing
@@ -99,7 +99,9 @@ BOKER["matte-s2"].mer = [...(BOKER["matte-s2"].mer || []), () => kap([
 
       Første ledd er $\frac{T}{1+r}$ og kvotienten $\frac{1}{1+r}$. Vi setter inn i sumformelen og forkorter:
 
-      $$L=\frac{T}{1+r}\cdot\frac{1-(1+r)^{-n}}{1-\frac{1}{1+r}}=T\cdot\frac{1-(1+r)^{-n}}{r}$$
+      $$L=\frac{T}{1+r}\cdot\frac{1-(1+r)^{-n}}{1-\frac{1}{1+r}}$$
+
+      $$L=T\cdot\frac{1-(1+r)^{-n}}{r}$$
 
       Den siste overgangen virker fordi $(1+r)\left(1-\frac{1}{1+r}\right)=1+r-1=r$. Nå er det bare å løse for $T$.`,
       { regel: D`Et **annuitetslån** på $L$ kroner med rente $r$ per termin og $n$ terminer har terminbeløpet
@@ -117,7 +119,7 @@ BOKER["matte-s2"].mer = [...(BOKER["matte-s2"].mer || []), () => kap([
         D`Renten er nominell, så per måned er $r=\frac{0,0539}{12}\approx 0,0044917$. Antall terminer er $n=360$.`,
         D`$T=\frac{2\,400\,000\cdot r}{1-(1+r)^{-360}}\approx 13\,462$ kr`,
         D`Den første måneden er rentene 10 780 kroner og avdraget bare 2682. Til sammen betaler de omtrent 4,85 millioner, mer enn dobbelt så mye som de lånte.`,
-        D`Med 6,39 prosent blir terminbeløpet 14 996 kroner. Ett prosentpoeng koster **1535 kroner** i måneden. Det er derfor nyheten om en rentebeslutning får egen sending.`] },
+        D`Med 6,39 prosent blir terminbeløpet 14 996 kroner. Ett prosentpoeng koster omtrent **1500 kroner** i måneden. Det er derfor nyheten om en rentebeslutning får egen sending.`] },
       D`Rentene på et boliglån gir lavere skatt, og kronene om 30 år er sannsynligvis mindre verdt enn i dag. Regnestykket over tar ikke med noe av det. Det svarer bare på hvor mange kroner som skifter eier.`,
       { eks: "Du klarer å betale 5000 kroner i måneden i 25 år. Hvor mye kan du låne når renten er 0,45 prosent per måned?", navn: "Baklengs: Hvor mye kan jeg låne?", los: [
         D`Lånet er nåverdien av terminbeløpene: $L=T\cdot\frac{1-(1+r)^{-n}}{r}$ med $n=25\cdot 12=300$.`,
@@ -191,9 +193,9 @@ BOKER["matte-s2"].mer = [...(BOKER["matte-s2"].mer || []), () => kap([
       D`### Er svaret rimelig?
       Tre kontroller tar til sammen et halvt minutt. **Uten rente:** Hva hadde svaret vært med $r=0$? Lån på 100 000 over 24 måneder gir minst 4167 kroner i måneden, så 4486 er rimelig, mens 3900 er umulig. **Halvparten:** Rentene på et lån er omtrent renten per termin ganger antall terminer ganger *halve* lånet. **Retning:** En nåverdi er mindre enn summen av betalingene, og en sluttverdi er større.
 
-      Lange lån er unntaket for den andre kontrollen. Over 30 år betales det så lite ned i starten at rentene blir mer enn halvparten av det grove anslaget. For boliglånet i 2B gir anslaget $\frac{1}{2}\cdot 30\cdot 0,0539\cdot 2,4\approx 1,94$ millioner. Det er nøyaktig rentene på *serielånet* (1,95), mens annuitetslånet koster 2,45.
+      Lange lån er unntaket for den andre kontrollen. Over 30 år betales det så lite ned i starten at rentene blir klart større enn anslaget. For boliglånet i 2B gir anslaget $\frac{1}{2}\cdot 30\cdot 0,0539\cdot 2,4\approx 1,94$ millioner. Det er omtrent rentene på *serielånet* (1,95), mens annuitetslånet koster 2,45.
 
-      På eksamen kan du få spørsmålet uten kalkulator også. Da er det *oppsettet* som gir poeng. Skriv opp rekken med første ledd, kvotient og antall ledd, og si hva summen betyr i situasjonen.
+      På eksamen kan du få spørsmålet uten kalkulator også. Da er det *oppsettet* som gir poeng. Skriv opp rekken med første ledd, kvotient og antall ledd, og si hva summen betyr i situasjonen. Til slutt skriver du svaret som en hel setning med enhet og tidspunkt.
 
       Vær nøye med ordene også. *Renten* er en prosent, *rentene* er kroner, *avdraget* er det gjelden minker med, og *terminbeløpet* er summen av de to siste. Blander du dem i en tekstoppgave, blir regnestykket fort riktig for et helt annet spørsmål enn det som ble stilt.`
     ], oppg: [
@@ -203,7 +205,7 @@ BOKER["matte-s2"].mer = [...(BOKER["matte-s2"].mer || []), () => kap([
       { grad: 3, sp: MED + "Du vil ha 100 000 kroner rett etter det siste av 48 månedlige innskudd. Renten er 0,25 prosent per måned. Hvor mye må du sette inn hver gang?", svar: D`$K=\frac{100\,000\cdot 0,0025}{1,0025^{48}-1}\approx 1963$ kr` },
       { grad: 3, sp: D`En by får en gave som skal gi 50 000 kroner til et musikkorps hvert år for alltid, første gang om ett år. Hvor stor må gaven være med 4 prosent rente? Hva om renten faller til 3 prosent rett etterpå?`, svar: D`$\frac{50\,000}{0,04}=1\,250\,000$ kr. Med 3 prosent gir det beløpet bare 37 500 kr i året. Skulle korpset fått 50 000, måtte gaven vært på 1 666 667 kr.` },
       { grad: 4, sp: "To banker tilbyr det samme lånet. Bank A sier at restgjelden er nøyaktig halvert når halve tiden er gått. Bank B sier at terminbeløpet er like stort hele tiden. Hvilken lånetype har hver av dem, og hva er restgjelden hos bank B halvveis: over, under eller lik halvparten?", svar: "A har serielån, for der er avdragene like store. B har annuitetslån. Der er avdragene minst i starten, så restgjelden er over halvparten halvveis." },
-      { grad: 4, sp: D`Et program for et lån har linjen «while g > 0:» og betaling 500 kroner i måneden. Lånet er på 60 000 kroner med 1 prosent rente per måned. Hva skjer når programmet kjøres? Hva er den minste hele betalingen som gjør at det stopper?`, svar: D`Rentene er 600 kr den første måneden, mer enn betalingen, så gjelden vokser, og løkka går for alltid. Betalingen må være mer enn 600 kr, altså minst 601. Da tar det til gjengjeld over 50 år.` },
+      { grad: 4, sp: D`Et program for et lån har linja «while g > 0:» og betaling 500 kroner i måneden. Lånet er på 60 000 kroner med 1 prosent rente per måned. Hva skjer når programmet kjøres? Hva er den minste hele betalingen som gjør at det stopper?`, svar: D`Rentene er 600 kr den første måneden, mer enn betalingen, så gjelden vokser, og løkka går for alltid. Betalingen må være mer enn 600 kr, altså minst 601. Da tar det til gjengjeld over 50 år.` },
       { grad: 5, sp: D`Et annuitetslån på $L$ kroner har rente $r$ per termin og $n$ terminer. Hva nærmer terminbeløpet seg når $n$ blir svært stor? Hva når $r$ går mot null? Forklar begge svarene uten formler.`, svar: D`Når $n\to\infty$, går $(1+r)^{-n}$ mot 0, og $T\to rL$: Du betaler bare rentene, og lånet varer evig. Når $r\to 0$, går $T\to\frac{L}{n}$: Uten renter deler du lånet i like store deler.` }
     ] }
   ],

@@ -39,12 +39,12 @@ BOKER["matte-s2"].mer = [...(BOKER["matte-s2"].mer || []), () => kap([
         "Summen av avvikene er null. Slik blir det alltid med en lineær regresjon, så det sier ingenting om hvor god den er.",
         "Mønsteret sier derimot mye: pluss, minus, minus, minus, pluss. Modellen er for lav i begge ender og for høy i midten. Tallene krummer, og linja gjør det ikke.",
         D`Forholdene er 1,25, 1,27, 1,26 og 1,25. De er nesten like, så en **eksponentiell** modell er bedre. Den blir omtrent $9,5\cdot 1,26^x$.`] },
-      { rad: [{ f: graf({ x: [0, 5.9], y: [0, 34], steg: 1, stegY: 10, h: 230, b: 320, xnavn: "x", ynavn: "", f: [{ f: x => 4.5 * x + 6.5, farge: "oransje" }], punkt: [12, 15, 19, 24, 30].map((y, i) => ({ x: i + 1, y, farge: "bla" })) }), t: "På øyemål ser linja ganske bra ut." }, { f: graf({ x: [0, 5.9], y: [-1.6, 1.6], steg: 1, stegY: 1, h: 230, b: 320, xnavn: "x", ynavn: "avvik", f: [], punkt: [1, -.5, -1, -.5, 1].map((y, i) => ({ x: i + 1, y, farge: "rod" })) }, M => [1, -.5, -1, -.5, 1].map((y, i) => `<path d="M${n1(M.X(i + 1))} ${n1(M.Y(0))}V${n1(M.Y(y))}" fill="none" stroke="${FARGE.rod}" stroke-width="2"/>`).join("")), t: "Avvikene alene viser en bue. Et mønster i avvikene betyr at modellen har gal form." }] },
+      { rad: [{ f: graf({ x: [0, 5.9], y: [0, 34], steg: 1, stegY: 10, h: 230, b: 320, xnavn: "x", ynavn: "", f: [{ f: x => 4.5 * x + 6.5, farge: "oransje" }], punkt: [12, 15, 19, 24, 30].map((y, i) => ({ x: i + 1, y, farge: "bla" })) }), t: "På øyemål ser linja ganske bra ut." }, { f: graf({ x: [0, 5.9], y: [-1.6, 1.6], steg: 10, stegY: 1, h: 230, b: 320, xnavn: "x", ynavn: "avvik", f: [], punkt: [1, -.5, -1, -.5, 1].map((y, i) => ({ x: i + 1, y, farge: "rod" })) }, M => [1, -.5, -1, -.5, 1].map((y, i) => `<path d="M${n1(M.X(i + 1))} ${n1(M.Y(0))}V${n1(M.Y(y))}" fill="none" stroke="${FARGE.rod}" stroke-width="2"/>` + tx(M.X(i + 1), M.Y(0) + (y < 0 ? -7 : 17), i + 1, { s: 12.5 })).join("")), t: "Avvikene alene viser en bue. Et mønster i avvikene betyr at modellen har gal form." }] },
       { regel: D`En god modell har små avvik *uten mønster*, gir mulige verdier i hele **gyldighetsområdet**, og bygger på en grunn til at tallene skulle oppføre seg slik.`, navn: "Tre krav til en modell" },
       D`Du kan alltid få avvikene mindre ved å ta en mer innviklet funksjon. Gjennom fem punkter går det for eksempel et polynom av fjerde grad som treffer alle nøyaktig. Det beskriver ikke virkeligheten bedre. Det har bare lært seg tallene utenat, og mellom og utenfor punktene kan det svinge vilt. Velg den enkleste modellen som gjør jobben.
 
       ### Innenfor og utenfor
-      Å bruke en modell mellom målingene kalles interpolasjon. Det går som regel bra. Å bruke den utenfor kalles ekstrapolasjon, og der bør du bli mer forsiktig for hvert skritt. En modell som passer for uke 2 til 5, sier litt om uke 6 og nesten ingenting om uke 50.`,
+      Å bruke en modell mellom målingene kalles interpolasjon. Det går som regel bra. Å bruke den utenfor kalles ekstrapolasjon, og der bør du bli mer forsiktig for hvert skritt. En modell som passer for uke 2 til 5, sier litt om uke 6 og nesten ingenting om uke 50. Verdiene der du har grunn til å stole på modellen, er gyldighetsområdet. Skriv det alltid opp sammen med formelen.`,
       { feil: "«Avvikene er små, så modellen er god til å spå med.»", rett: "Små avvik sier at modellen passer med det som *har* skjedd. Den lineære, den eksponentielle og den logistiske modellen kan ligge nesten oppå hverandre i begynnelsen og være helt uenige senere." },
       { tenk: "En lineær modell for høyden til et barn mellom 4 og 10 år har små avvik uten mønster. Hva gir den når barnet er 30? Hvilket av de tre kravene er brutt, og for hvilke aldre?", svar: "Med rundt seks centimeter i året gir den en voksen på omtrent to og en halv meter. Det er kravet om mulige verdier i hele gyldighetsområdet. Modellen er fin fra 4 til 10 år, og kanskje litt til, men veksten stopper i slutten av tenårene, og det vet ikke linja." }
     ], oppg: [
@@ -72,12 +72,14 @@ BOKER["matte-s2"].mer = [...(BOKER["matte-s2"].mer || []), () => kap([
         Tiden er den samme uansett hvor vi starter.`, navn: "Doblingstid og halveringstid" },
       { eks: "Hvor lang er halveringstiden for andelen dagligrøykere? Når når modellen 5 prosent?", navn: "Halveringstiden", los: [
         D`$\frac{\ln 0,5}{\ln 0,941}\approx 11,4$. Andelen halveres på litt over **elleve år**.`,
-        D`Kontroll mot tabellen: 25 prosent i 2005 og halvparten, 12 prosent, i 2016. Det stemmer med tallet fra SSB, som også var 12 prosent i 2016.`,
+        D`Kontroll mot tabellen: Fra 25 prosent i 2005 skulle andelen være omtrent 12,5 i 2016. Det stemmer med tallet fra SSB, som er 12 prosent for 2016.`,
         D`$32,2\cdot 0,941^t=5$ gir $t=\frac{\ln\frac{5}{32,2}}{\ln 0,941}\approx 30,6$. Det er i løpet av 2030, *hvis* nedgangen fortsetter i samme takt.`] },
       D`### Med $e$ som grunntall
       Alle eksponentialfunksjoner kan skrives med $e$, for $b^t=e^{t\ln b}$. Her er $\ln 0,941\approx -0,061$, så $f(t)=32,2e^{-0,061t}$. Fordelen kommer når vi deriverer:
 
-      $$f'(t)=-0,061\cdot 32,2e^{-0,061t}=-0,061\cdot f(t)$$
+      $$f'(t)=-0,061\cdot 32,2e^{-0,061t}$$
+
+      $$f'(t)=-0,061\cdot f(t)$$
 
       **Vekstfarten er proporsjonal med størrelsen selv.** Det er selve kjennetegnet på eksponentiell vekst. En befolkning får flere barn jo flere foreldre det er. En gjeld får mer renter jo større den er. Og når det er færre røykere igjen, er det færre som kan slutte.
 
@@ -109,11 +111,13 @@ BOKER["matte-s2"].mer = [...(BOKER["matte-s2"].mer || []), () => kap([
         - $B$ er **bæreevnen**, den øvre grensen: $N(t)\to B$ når $t\to\infty$.
         - Startverdien er $N(0)=\frac{B}{1+a}$.
         - Er $a>1$, er veksten raskest ved $t=\frac{\ln a}{k}$. Da er $N=\frac{B}{2}$, og vekstfarten er $\frac{kB}{4}$.`, navn: "Den logistiske modellen" },
-      { f: graf({ x: [0, 42], y: [0, 7600], steg: 10, stegY: 2000, h: 260, b: 420, xnavn: "dag", ynavn: "", f: [{ f: film, farge: "bla" }, { f: t => 131 * Math.exp(.26 * t), fra: 0, til: 15.5, farge: "rod", stiplet: true }, { f: () => 6400, farge: "graa", stiplet: true }], punkt: [[5, 440], [10, 1380], [15, 3190], [20, 4980], [30, 6230], [40, 6360]].map(([x, y]) => ({ x, y, farge: "bla" })) }, M => tx(M.X(3), M.Y(6400) - 7, "bæreevnen B = 6400", { s: 15.5, a: "start", f: "graa" }) + tx(M.X(16.5), M.Y(3200) + 5, "raskest vekst her", { s: 15.5, a: "start" })), t: "Den første uka er det nesten umulig å se forskjell på logistisk (blå) og eksponentiell (rød) vekst." },
+      { f: graf({ x: [0, 42], y: [0, 7600], steg: 10, stegY: 2000, h: 260, b: 420, xnavn: "dag", ynavn: "", f: [{ f: film, farge: "bla" }, { f: t => 131 * Math.exp(.26 * t), fra: 0, til: 15.5, farge: "rod", stiplet: true }, { f: () => 6400, farge: "graa", stiplet: true }], punkt: [[5, 440], [10, 1380], [15, 3190], [20, 4980], [30, 6230], [40, 6360]].map(([x, y]) => ({ x, y, farge: "bla" })) }, M => tx(M.X(18), M.Y(6400) - 11, "bæreevnen B = 6400", { s: 15.5, a: "start", f: "graa" }) + tx(M.X(16.5), M.Y(3200) + 5, "raskest vekst her", { s: 15.5, a: "start" })), t: "Den første uka er det nesten umulig å se forskjell på logistisk (blå) og eksponentiell (rød) vekst." },
       D`### Hvorfor akkurat halvveis?
       Den vanlige veien er å derivere to ganger. Det finnes en kortere. Skriv $u=ae^{-kt}$, så $N=\frac{B}{1+u}$ og $u'=-ku$. Kjerneregelen gir
 
-      $$N'(t)=\frac{-B}{(1+u)^2}\cdot(-ku)=k\cdot\frac{B}{1+u}\cdot\frac{u}{1+u}$$
+      $$N'(t)=\frac{-B}{(1+u)^2}\cdot(-ku)$$
+
+      $$N'(t)=k\cdot\frac{B}{1+u}\cdot\frac{u}{1+u}$$
 
       Den andre brøken er $N$, og den siste er $1-\frac{N}{B}$, for $1-\frac{1}{1+u}=\frac{u}{1+u}$. Altså:
 
@@ -160,7 +164,7 @@ BOKER["matte-s2"].mer = [...(BOKER["matte-s2"].mer || []), () => kap([
 
       Tallet 12,1 er heller ikke en måling av hvor mange jorda har plass til, selv om ordet *bæreevne* kan høres slik ut. Det er bare det tallet som får denne formelen til å passe best.`,
       { regel: D`1. Oppgi kilde, år og hva som er målt.
-        2. Velg en nullpunktsvariabel, for eksempel år etter 1960.
+        2. Velg hva $t=0$ skal bety, for eksempel året 1960.
         3. Se på forskjeller og forhold før du velger type.
         4. Tilpass modellen, og se på avvikene.
         5. Si hvor modellen gjelder, og hva den *ikke* kan svare på.`, navn: "Fem steg med et datasett" },
