@@ -109,7 +109,11 @@ BOKER["matte-s2"].mer = [...(BOKER["matte-s2"].mer || []), () => kap([
   { navn: "Fra neste eske til alle eskene", ferd: ["m13-samlet-kostnad"], antall: [1, 2, 1, 1, 1], inn: [
       D`Trykkeriet ringte: Tilbudet gjaldt også 550 esker, hvis de ville. Hva koster de femti ekstra? Grensekostnaden ved 500 er 190 kroner, så et raskt svar er $50\cdot 190=9500$. Men grensekostnaden vokser underveis. Eske nummer 550 koster nesten 200. Vi må legge sammen femti ulike tall, eller la integralet gjøre det:
 
-      $$\int_{500}^{550}(0,2x+90)\,dx=\left[0,1x^2+90x\right]_{500}^{550}=9750$$`,
+      $$\int_{500}^{550}(0,2x+90)\,dx$$
+
+      $$=\left[0,1x^2+90x\right]_{500}^{550}$$
+
+      Svaret blir $79\,750-70\,000=9750$ kroner.`,
       { regel: D`Er $K'$ og $I'$ kontinuerlige, og antallet øker fra $a$ til $b$, er
 
         $$\int_a^b K'(x)\,dx=K(b)-K(a)$$
@@ -150,7 +154,7 @@ BOKER["matte-s2"].mer = [...(BOKER["matte-s2"].mer || []), () => kap([
         D`$250-x=0,5x+40$ gir $x=140$.`,
         D`Prisen blir $p(140)=180$ kroner, og $O(140)=25\,200-14\,100=11\,100$ kroner. I dag har hun $O(100)=20\,000-10\,100=9900$.`,
         D`Enhetskostnaden er lavest ved $x=\sqrt{\frac{3600}{0,25}}=120$. Det beste antallet ligger altså *over* det billigste. For spillet i 4B var det omvendt. Det finnes ingen regel om hvilken av de to som kommer først.`] },
-      { f: graf({ x: [0, 290], y: [-5, 34], steg: 50, stegY: 10, h: 230, b: 400, xnavn: "x", ynavn: "1000 kr", f: [{ f: x => (250 * x - .5 * x * x) / 1000, farge: "gronn", navn: "I", navnX: 215, ved: 1 }, { f: x => (.25 * x * x + 40 * x + 3600) / 1000, farge: "oransje", navn: "K", navnX: 262, ved: 1 }, { f: x => (-.75 * x * x + 210 * x - 3600) / 1000, farge: "bla", navn: "O", navnX: 60, ved: 1 }], punkt: [{ x: 140, y: 11.1, farge: "bla" }] }), t: "Inntekt, kostnad og overskudd for keramikeren." },
+      { f: graf({ x: [0, 290], y: [-5, 34], steg: 50, stegY: 10, h: 230, b: 400, xnavn: "x", ynavn: "1000 kr", f: [{ f: x => (250 * x - .5 * x * x) / 1000, farge: "gronn", navn: "I", navnX: 215, ved: 1 }, { f: x => (.25 * x * x + 40 * x + 3600) / 1000, farge: "oransje", navn: "K", navnX: 262, ved: -1 }, { f: x => (-.75 * x * x + 210 * x - 3600) / 1000, farge: "bla", navn: "O", navnX: 60, ved: 1 }], punkt: [{ x: 140, y: 11.1, farge: "bla" }] }), t: "Inntekt, kostnad og overskudd for keramikeren." },
       D`### Å vurdere en modell
       Får du spørsmål om gyldighet, holder det ikke å skrive at «modellen er forenklet». Det er alle modeller. Pek på *ett* bestemt sted der den svikter, og si *hvilken vei* svaret da blir feil. For keramikeren kan du skrive: «Modellen antar at hun kan lage 140 kopper til samme type kostnad som 100. Må hun kjøpe en ny ovn, hopper kostnaden, og da kan 100 være best likevel.» Det er et svar som viser at du forstår både matematikken og kopper.
 

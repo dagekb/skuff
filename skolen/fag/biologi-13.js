@@ -410,7 +410,7 @@ Hva vil gjøre resultatet mer pålitelig? # Tre gjentak ved hver temperatur # St
 
 /* ---------- 3. Energi i cellen ---------- */
 // Regnskapet per glukosemolekyl: trinn, sted, CO2, ATP direkte, NADH, FADH2
-const TRINN = [["Glykolysen", "cytosol", 0, 2, 2, 0], ["Pyruvat til acetyl-CoA", "matriks", 2, 0, 2, 0], ["Krebssyklusen", "matriks", 4, 2, 6, 2]];
+const TRINN = [["Glykolysen", "cytosol", 0, 2, 2, 0], ["Pyruvat → acetyl-CoA", "matriks", 2, 0, 2, 0], ["Krebssyklusen", "matriks", 4, 2, 6, 2]];
 const andeTabell = () => F.tabell([["Trinn", "CO₂", "ATP", "NADH", "FADH₂"], ...TRINN.map(([n, , ...x]) => [n, ...x.map(String)]), ["**Sum**", "**6**", "**4**", "**10**", "**2**"]]);
 bio({
   id: "celleaanding", navn: "Celleåndingen", ikon: "🔋", om: "Følg et glukosemolekyl helt til CO₂, vann og ATP.", tema: "om celleåndingen",

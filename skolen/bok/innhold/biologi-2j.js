@@ -386,7 +386,9 @@ Velg **enten** A **eller** B. Begge gir like mange poeng.
 
 **d)** Gjennomsnittet er $\\frac{15{,}0 + 13{,}6 + 16{,}4}{3} = 15{,}0$ mg per time. *(1 p)*
 
-$$s = \\sqrt{\\frac{0{,}0^2 + 1{,}4^2 + 1{,}4^2}{2}} = \\sqrt{1{,}96} = 1{,}4 \\text{ mg per time}$$
+$$s = \\sqrt{\\frac{0{,}0^2 + 1{,}4^2 + 1{,}4^2}{2}}$$
+
+$$= \\sqrt{1{,}96} = 1{,}4 \\text{ mg per time}$$
 
 *(1 p)*
 
@@ -408,7 +410,9 @@ $$\\text{SE} = \\frac{s}{\\sqrt{n}} = \\frac{1{,}4}{\\sqrt{3}} = 0{,}81 \\text{ 
 
 **d)** Uten kobling ville de fire gruppene vært like store, altså 250 av hver. *(1 p)*
 
-$$\\chi^2 = \\frac{162^2 + 138^2 + 142^2 + 158^2}{250} = 105{,}0 + 76{,}2 + 80{,}7 + 99{,}9 = 361{,}7$$
+$$\\chi^2 = \\frac{162^2 + 138^2 + 142^2 + 158^2}{250}$$
+
+$$= 105{,}0 + 76{,}2 + 80{,}7 + 99{,}9 = 361{,}7$$
 
 *(2 p)* 361,7 er mye større enn 7,81, så vi forkaster at genene fordeles uavhengig. De ligger på samme kromosom, 20 cM fra hverandre. *(1 p)*
 
@@ -424,7 +428,9 @@ $$\\chi^2 = \\frac{162^2 + 138^2 + 142^2 + 158^2}{250} = 105{,}0 + 76{,}2 + 80{,
 
 **c)** *(4 p: ett for oppsettet, to for regningen, ett for konklusjonen)*
 
-$$\\chi^2 = \\frac{11{,}8^2}{168{,}2} + \\frac{23{,}6^2}{243{,}6} + \\frac{11{,}8^2}{88{,}2} = 0{,}83 + 2{,}29 + 1{,}58 = 4{,}69$$
+$$\\chi^2 = \\frac{11{,}8^2}{168{,}2} + \\frac{23{,}6^2}{243{,}6} + \\frac{11{,}8^2}{88{,}2}$$
+
+$$= 0{,}83 + 2{,}29 + 1{,}58 = 4{,}69$$
 
 4,69 er større enn 3,84, så avviket er større enn tilfeldighetene alene forklarer. Vi forkaster Hardy–Weinberg. Avviket går mot **for få heterozygote**: 220 mot 243,6 ventet, altså 0,44 mot 0,49 i frekvens. Legg merke til at 4,69 ikke er langt over grensen: Med en litt mindre prøve ville det samme mønsteret ikke vært signifikant.
 

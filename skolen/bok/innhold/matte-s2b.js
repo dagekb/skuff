@@ -22,7 +22,7 @@ BOKER["matte-s2"].mer = [...(BOKER["matte-s2"].mer || []), () => kap([
 
     «Det har vi», sa Kasim. På kontoen sto det omtrent 96 000 kroner.
 
-    «Vi har det i dag», sa Ylva. I fjor vinter gikk kontoen helt ned til bunnen, og etterpå skrev de en avtale på baksiden av en kvittering. Den henger på kjøleskapet: «Kommer kontoen under 57 000 kr, setter vi oss ned samme kveld.» 64 000 fra 96 000 er 32 000. De ville måttet sette seg ned før maskinene var stilt inn.
+    «Vi har det i dag», sa Ylva. I fjor vinter var den nede i 43 500. I sommer skrev de en ny avtale om det, og den henger bak disken: «Kommer kontoen under 57 000 kr, setter vi oss ned samme kveld.» 64 000 fra 96 000 er 32 000. De ville måttet sette seg ned før maskinene var stilt inn.
 
     Så hun ringte banken. Kunderådgiveren var hyggelig og ville vite tre ting: hvor mye, hvor lenge og hvorfor et brettspill. Ylva hadde svar på de to første.`,
   ],

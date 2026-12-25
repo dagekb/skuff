@@ -242,7 +242,7 @@ BOKER["matte-s2"].mer = [...(BOKER["matte-s2"].mer || []), () => kap([
         D`$N'(t)=0$ når $t=3$, og fortegnet skifter fra minus til pluss. Folketallet er lavest **om tre år**.`,
         D`$N(3)=20\,000+\int_0^3(50t-150)\,dt=20\,000+\left[25t^2-150t\right]_0^3=20\,000-225=19\,775$`,
         D`$N(8)=20\,000+(1600-1200)=20\,400$. Mellom år 3 og år 6 tar de igjen det tapte, og deretter vokser byen forbi utgangspunktet.`] },
-      { f: areal({ x: [0, 8.9], y: [-180, 280], steg: 1, stegY: 100, b: 400, h: 230, xnavn: "t", ynavn: "", f: [{ f: t => 50 * t - 150, fra: 0, til: 8.4 }], flate: { f: t => 50 * t - 150, a: 0, b: 8, farge: "gronn", todelt: true } }, M => tx(M.X(.95), M.Y(-58), "−225", { s: 16, f: "rod" }) + tx(M.X(6.6), M.Y(66), "+625", { s: 16, f: "gronn" })), t: "Netto innflytting per år. Rødt areal er tapte innbyggere, grønt er nye. Til sammen blir det 400." },
+      { f: areal({ x: [0, 8.9], y: [-180, 280], steg: 1, stegY: 100, b: 400, h: 230, xnavn: "t", ynavn: "", f: [{ f: t => 50 * t - 150, fra: 0, til: 8.4 }], flate: { f: t => 50 * t - 150, a: 0, b: 8, farge: "gronn", todelt: true } }, M => tx(M.X(1.5), M.Y(-172), "−225", { s: 16, f: "rod" }) + tx(M.X(6.6), M.Y(66), "+625", { s: 16, f: "gronn" })), t: "Netto innflytting per år. Rødt areal er tapte innbyggere, grønt er nye. Til sammen blir det 400." },
       D`Tilbake til arket ved kassa. Kasim spurte i oktober hvor mange det ble til slutt, og nå kan vi svare.`,
       { eks: D`Hvor mange skriver seg på arket til slutt, hvis modellen $f(t)=14e^{-0,1t}$ gjelder for alltid? Når er halvparten kommet?`, navn: "Svaret til Kasim", los: [
         D`Til og med dag $x$ er det $A(x)=140\left(1-e^{-0,1x}\right)$.`,
