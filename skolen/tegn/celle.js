@@ -649,7 +649,7 @@
       co2: ["karbondioksid", [200, 48], [120, 20, "end"], "3 molekyler fra lufta. De kommer inn gjennom spalteåpningene i bladet."],
       rubisko: ["enzymet rubisko", [200, 88], [384, 20, "end"], "Det vanligste proteinet på jorda. Det fester karbondioksid til RuBP."],
       pga: ["6 molekyler med\n3 karbon (PGA)", [312, 168], [384, 104, "end"], "Karbondioksid og RuBP blir til seks små molekyler."],
-      energi: ["ATP og NADPH", [322, 263], [384, 281, "end"], "Energien og elektronene kommer fra lysreaksjonen."],
+      energi: ["ATP og NADPH", [322, 263], [384, 281, "end"], "Energien og elektronene kommer fra lysreaksjonen.", [366, 224]],
       g3p: ["6 molekyler G3P", [232, 296], [256, 372, "middle"], "Et lite, energirikt sukker med tre karbonatomer."],
       sukker: ["ett G3P går ut\nog blir sukker", [112, 336], [6, 356, "start"], "To slike gir ett glukosemolekyl. Planten lager også cellulose, stivelse og fett av det."],
       rubp: ["3 molekyler med\n5 karbon (RuBP)", [86, 170], [6, 104, "start"], "Startstoffet blir laget på nytt av de fem andre G3P-molekylene. Det koster ATP."]
@@ -813,10 +813,10 @@
     deler: {
       fosfat: ["fosfat", [133, 64], [122, 26, "middle"], "Binder sukkermolekylene sammen i en lang rygg."],
       sukker: ["sukker\n(deoksyribose)", [166, 60], [212, 22, "middle"], "Et sukker med fem karbonatomer. I RNA er det ribose i stedet."],
-      base: ["base", [232, 96], [312, 26, "middle"], "Det finnes fire baser: A, T, G og C. Rekkefølgen er oppskriften."],
+      base: ["base", [232, 96], [312, 26, "middle"], "Det finnes fire baser: A, T, G og C. Rekkefølgen er oppskriften.", [209, 97]],
       hbind: ["hydrogenbindinger", [113, 135], [98, 290, "middle"], "Svake bindinger som holder de to trådene sammen. To mellom A og T, tre mellom G og C."],
       nukleotid: ["nukleotid", [312, 226], [312, 290, "middle"], "Byggesteinen i DNA: ett fosfat, ett sukker og én base."],
-      ende: ["3′-ende", [54, 206], [6, 264, "start"], "Trådene ligger hver sin vei. Den ene går fra 5′ til 3′, den andre fra 3′ til 5′."]
+      ende: ["3′-ende", [54, 206], [6, 264, "start"], "Trådene ligger hver sin vei. Den ene går fra 5′ til 3′, den andre fra 3′ til 5′.", [38, 206]]
     },
     tegn: h => {
       const S = "ATGC", D = 66, x0 = 100, y0 = 60, y1 = 204, k = 1.5; let s = "", r1 = "", r2 = "", su = "", fo = "", hb = "";
@@ -928,9 +928,9 @@
   bilde("translasjon", {
     navn: "Translasjon: RNA blir til protein", b: 390, h: 372, bunn: "varm",
     deler: {
-      kjede: ["proteinkjede", [100, 100], [30, 62, "start"], "Aminosyrene festes til hverandre én etter én. Kjeden folder seg til et ferdig protein."],
+      kjede: ["proteinkjede", [100, 100], [30, 62, "start"], "Aminosyrene festes til hverandre én etter én. Kjeden folder seg til et ferdig protein.", [78, 90]],
       stor: ["ribosom", [116, 178], [6, 160, "start"], "Leser mRNA-et tre baser om gangen og setter sammen aminosyrene."],
-      amino: ["aminosyre", [350, 86], [384, 36, "end"], "Byggesteinene i proteiner. Det finnes 20 vanlige."],
+      amino: ["aminosyre", [350, 86], [384, 36, "end"], "Byggesteinene i proteiner. Det finnes 20 vanlige.", [371, 73]],
       trna: ["tRNA", [342, 140], [310, 120, "end"], "Frakter riktig aminosyre til ribosomet."],
       antikodon: ["antikodon", [226, 252], [384, 246, "end"], "De tre basene på tRNA-et som passer til kodonet."],
       kodon: ["kodon", [206, 303], [262, 358, "middle"], "Tre baser etter hverandre på mRNA-et. Ett kodon betyr én aminosyre."],
