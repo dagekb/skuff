@@ -121,6 +121,12 @@ jobs:
           k=$(curl -s -o rom.json -w '%{http_code}' --max-time 30 "$ADRESSE/spillrom.php")
           grep -q '"tjeneste":"spillrom"' rom.json && [ "$k" = "200" ] || { echo "::error::spillrom.php svarer ikke som ventet (HTTP $k)."; head -c 400 rom.json; exit 1; }
           echo "Rommene til spillene svarer (HTTP $k)"
+          k=$(curl -s -o sjakk.json -w '%{http_code}' --max-time 30 "$ADRESSE/sjakkrom.php")
+          grep -q '"tjeneste":"sjakkrom"' sjakk.json && [ "$k" = "200" ] || { echo "::error::sjakkrom.php svarer ikke som ventet (HTTP $k)."; head -c 400 sjakk.json; exit 1; }
+          echo "Rommene til sjakken svarer (HTTP $k)"
+          k=$(curl -s -o mine.json -w '%{http_code}' --max-time 30 "$ADRESSE/minerom.php")
+          grep -q '"tjeneste":"minerom"' mine.json && [ "$k" = "200" ] || { echo "::error::minerom.php svarer ikke som ventet (HTTP $k)."; head -c 400 mine.json; exit 1; }
+          echo "Rommene til Minesveiper svarer (HTTP $k)"
           for sti in _config.php app/lib.php; do
             k=$(curl -s -o svar.txt -w '%{http_code}' --max-time 30 "$ADRESSE/$sti")
             if grep -q 'db_pass\|declare(strict_types' svar.txt; then echo "::error::$sti kan leses utenfra!"; exit 1; fi
