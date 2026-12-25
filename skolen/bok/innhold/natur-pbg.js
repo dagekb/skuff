@@ -187,7 +187,7 @@ Livet fant opp øyne minst førti ganger. Å fly ble funnet opp fire ganger. Det
 
 Andre ting skjedde bare én gang, så vidt vi vet. Alle celler i planter og dyr stammer fra én hendelse der en celle tok opp en bakterie uten å fordøye den. Bakterien ble til **mitokondriet**, kraftverket i cellene dine.`,
     { f: F.bilde("endosymbiose", { navn: true }), t: "To celler ble til én, for omtrent to milliarder år siden." },
-    `Hvem var verten? Et av de beste sporene kom fra Norskehavet. I 2008 fant forskere fra Universitetet i Bergen et felt med varme kilder på over to tusen meters dyp og kalte det Lokeslottet. I slam derfra lå det DNA fra en ukjent gruppe encellede organismer, og de viste seg å være de nærmeste slektningene vi har funnet til alle celler med kjerne. De heter nå Asgard-arkene.
+    `Hvem var verten? Et av de beste sporene kom fra Norskehavet. I 2008 fant forskere fra Universitetet i Bergen et felt med varme kilder på over to tusen meters dyp og kalte det Lokeslottet. I slam fra havbunnen noen mil derfra lå det DNA fra en ukjent gruppe encellede organismer. Gruppa ble kalt opp etter funnstedet, og den hører til **Asgard-arkene**, de nærmeste slektningene vi har funnet til alle celler med kjerne.
 
 Livet var encellet i omtrent tre milliarder år. Kanskje er *det* flaskehalsen: ikke å oppstå, men å bli stort nok til å lure på noe.
 

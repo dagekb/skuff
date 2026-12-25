@@ -33,7 +33,7 @@ BOKER["natur-pb"].mer = [...(BOKER["natur-pb"].mer || []), () => [
 { navn: "Bioteknologi", f: F.gel({ spor: [[1000, 750, 500, 300, 150], [500], [300], [500, 300]], navn: ["stige", "storfe", "hest", "prøven"], stige: 0, merk: [3] }),
   laer: ["forklare hva PCR, gelelektroforese, genspleising og CRISPR gjør", "gi eksempler på bioteknologi i arbeidslivet", "si hva som skiller endringer i kroppsceller fra endringer som går i arv", "skille fakta, verdier og regler i en diskusjon", "drøfte et etisk spørsmål med flere syn og en begrunnet konklusjon"],
   inn: [
-    `Vinteren 2013 fant noen hestekjøtt i en frossen lasagne. Det begynte i Irland, der en test viste at en burger merket med storfe inneholdt 29 prosent hest. Noen uker senere kom turen til Norge: I en lasagne som sto i butikkene her, var over 60 prosent av kjøttet hest.
+    `Vinteren 2013 fant noen hestekjøtt i en frossen lasagne. Det begynte i Irland, der en test viste 29 prosent hest i DNA-prøven fra en burger merket med storfe. Noen uker senere kom turen til Norge: I en lasagne som sto i butikkene her, var over 60 prosent av kjøttet hest.
 
 Ingen hadde smakt forskjell. Ingen hadde blitt syke. Det var heller ikke farlig å spise. Men ingen hadde fått vite det, og ingen av dem som solgte lasagnen, visste det selv. Det var en test av arvestoffet som avgjorde saken, og den kunne gjøres på et par timer.
 
@@ -126,7 +126,7 @@ Et **gendrev** er en genetisk endring som sørger for å bli arvet av nesten all
     { f: drev(), t: "De tre første generasjonene ser det nesten ut til å stå stille. En mygg rekker mange generasjoner på ett år." },
     `I forsøk i bur døde hele bestander av malariamygg ut etter sju til elleve generasjoner, og i større bur med mer naturlige forhold tok det mellom 245 og 311 døgn. Det er gjort i lukkede rom.
 
-**Ingen gendrevmygg er sluppet ut noe sted i verden.** Det er verdt å merke seg, fordi det ofte står noe annet. I august 2025 slapp et prosjekt i Burkina Faso ut 16 000 genmodifiserte hannmygg som *ikke* hadde gendrev, i et forsøk på veien. Dager etter stanset myndighetene all virksomheten til prosjektet, og senere avsluttet de den. De viste til risiko, til liten nytte og til at landet selv må bestemme over slik forskning. Prosjektet håper på forsøk i naturen rundt 2030.
+**Ingen gendrevmygg er sluppet ut noe sted i verden.** Det er verdt å merke seg, fordi det ofte står noe annet. I august 2025 slapp et prosjekt i Burkina Faso ut 16 000 genmodifiserte hannmygg som *ikke* hadde gendrev, i et forsøk på veien. En uke etter ba myndighetene prosjektet stanse all virksomhet, og noen dager senere ble den avsluttet og alle prøver krevd destruert. Myndighetene har ikke gitt noen utfyllende begrunnelse offentlig. Kritikerne hadde pekt på risiko og på at landet selv må bestemme over slik forskning. Det er ikke satt noen dato for et forsøk med gendrev i naturen noe sted.
 
 ### Planter og dyr
 
@@ -197,7 +197,7 @@ Den andre har du alt lest om, i kapittel 4. I oktober 2017 ble det sendt en meld
 
 Legg de to ved siden av hverandre.`,
     { tab: [["Spørsmål", "Gendrevmygg", "Melding til en annen stjerne"], ["Hvem bestemmer?", "landets myndigheter", "den som har en antenne"], ["Finnes det regler?", "ja, lov og internasjonal avtale", "nei, bare anbefalinger"], ["Kan det angres?", "nei", "nei"], ["Hvem bærer risikoen?", "nabolandene og de som kommer etter", "alle, hvis noen svarer"]], t: "Den venstre kolonnen er den samme i begge tilfeller. Det er bare den ene saken som har et apparat rundt seg." },
-    `Fagfolk har forsøkt. I 2015 undertegnet en gruppe forskere en erklæring om at ingen bør sende kraftige meldinger ut i rommet før det har vært en bred, internasjonal samtale om det. Andre var uenige og mente at vi har lekket radiosignaler i hundre år alt, og at taushet er sin egen risiko. I juni 2026 vedtok en internasjonal fagforening nye retningslinjer for hva som skal skje hvis noen faktisk oppdager et signal: ikke kunngjøre noe før uavhengige har bekreftet funnet, og ikke svare før det har vært en konsultasjon gjennom FN.
+    `Fagfolk har forsøkt. I 2015 undertegnet en gruppe forskere en erklæring om at ingen bør sende kraftige meldinger ut i rommet før det har vært en bred, internasjonal samtale om det. Andre var uenige og mente at vi har lekket radiosignaler i hundre år alt, og at taushet er sin egen risiko. I juni 2026 vedtok et internasjonalt akademi for romfart nye retningslinjer for hva som skal skje hvis noen faktisk oppdager et signal: ikke kunngjøre noe før uavhengige har bekreftet funnet, og ikke svare før det har vært en konsultasjon gjennom FN.
 
 Ingen av delene er en lov. Ingen kan straffes. Antenna i Tromsø sendte uansett.
 

@@ -1,12 +1,14 @@
 /* Lærebok: Matematikk R1, kapittel 7 (modeller og datasett). Se matte-r1.js for hodet og figurhjelperne.
    Tallene om Nigardsbreen er fra NVE: måleserien (Klimaprodukter bre), massebalansen etter høyde og vannføringen i 2025 (NVE Rapport 41/2026, tabell 3-1 og 3-2).
+   Arealene i beltene er fra NVE Rapport 27/2022, tabell 3-1. Arealkolonnen i rapportene for 2022–2025 har summen 47,07 km², men NVE sin egen sum er 44,945, og NVE sine
+   gjennomsnitt stemmer bare med arealene fra 27/2022 (sum 44,94, samme kart fra 2020).
    CO₂: NOAA Global Monitoring Laboratory, årsmidler fra Mauna Loa. Alt er regnet over med skript. */
 {
 const { BRE, serie, vnavn, rute, under, sekanter, tabell, D, rad, S, C, n1, tx, inni, graf, geo, trek, enhet, fortegn, intervall, felt, divisjon, kode, cas, stolper, POT, abc, svar, UTEN, MED } = BOKER["matte-r1"].hj;
 const pol = (...k) => t => k.reduce((s, a) => s * t + a, 0), xp = t => 65.5 * 1.056 ** t;
 const LIN = pol(37.4, -580), AND = pol(.35457, 4.6529, -36.83), TRE = pol(-.0091995, 1.61004, -42.078, 367.07), FIRE = pol(-4.31481e-4, .0675189, -2.80882, 48.364, -99.263);
 // massebalansen 2025 etter høyde: [midt i beltet i km, areal i km², balanse i m vannekvivalenter]
-const MB = [[1.928, .310, 1.28], [1.85, 4.056, 1.20], [1.75, 9.194, 1.08], [1.65, 12.738, .78], [1.55, 8.938, .25], [1.45, 5.921, -.43], [1.35, 2.082, -1.35], [1.25, .787, -2.53], [1.15, .390, -3.75], [1.05, .580, -4.93], [.95, .456, -6.05], [.85, .471, -7.05], [.75, .321, -7.98], [.65, .405, -8.80], [.55, .261, -9.58], [.445, .157, -10.43]];
+const MB = [[1.928, .30, 1.28], [1.85, 4.64, 1.20], [1.75, 9.02, 1.08], [1.65, 12.67, .78], [1.55, 7.78, .25], [1.45, 5.18, -.43], [1.35, 1.99, -1.35], [1.25, .74, -2.53], [1.15, .35, -3.75], [1.05, .44, -4.93], [.95, .43, -6.05], [.85, .47, -7.05], [.75, .24, -7.98], [.65, .33, -8.80], [.55, .25, -9.58], [.445, .11, -10.43]];
 const bz = pol(-6.27, 19.92, -9.63, -9.39);
 BOKER["matte-r1"].mer = [...(BOKER["matte-r1"].mer || []), () => [
 /* ================================================================ 7 */
@@ -57,7 +59,7 @@ BOKER["matte-r1"].mer = [...(BOKER["matte-r1"].mer || []), () => [
 /* ---------------------------------------------------------------- 7B */
   { navn: "Hvilken modell passer?", ferd: ["m12-regresjon"], antall: [1, 1, 1, 1, 1], inn: [
       D`Regresjon er å la et digitalt verktøy finne den funksjonen av en bestemt *type* som ligger nærmest punktene. Typen må du velge selv, og det er det viktigste valget du gjør. Når $x$ øker med like store steg, avslører $y$-verdiene ofte svaret.`,
-      { tab: [["Når $x$ øker like mye …", "Modell", "GeoGebra"], [D`øker $y$ like *mye*`, "lineær", "RegLin"], ["øker økningen like mye", "andregrad", "RegPoly"], [D`ganges $y$ med det samme`, "eksponentiell", "RegEksp"], ["flater veksten ut mot et tak", "logistisk", "RegLogistisk"], [D`(når $x$ *dobles*, ganges $y$ med det samme)`, "potens", "RegPot"]], t: "Kjenn igjen mønsteret" },
+      { tab: [["Når $x$ øker like mye …", "Modell", "GeoGebra"], [D`øker $y$ like *mye*`, "lineær", "RegLin"], ["øker økningen like mye", "andregrad", "RegPoly"], [D`ganges $y$ med det samme`, "eksponentiell", "RegEksp"], ["flater veksten ut mot et tak", "logistisk", "RegLogist"], [D`(når $x$ *dobles*, ganges $y$ med det samme)`, "potens", "RegPot"]], t: "Kjenn igjen mønsteret" },
       { eks: D`Tabellen viser middelavstanden $r$ fra sola (i enheter av jordas avstand) og omløpstida $T$ (i år) for planetene som var kjent på 1600-tallet. Finn en modell.`, navn: "En modell som holdt", los: [
         { t: D`Merkur, Venus, jorda, Mars, Jupiter og Saturn:`, f: tabell([["$r$", "0,387", "0,723", "1", "1,524", "5,203", "9,54"], ["$T$", "0,241", "0,615", "1", "1,881", "11,86", "29,5"]]) },
         D`$r=0$ må gi $T=0$, og grafen krummer svakt oppover. Vi prøver en potensfunksjon. RegPot gir $T=1,00\cdot r^{1,50}$, og modellen treffer alle seks punktene nesten nøyaktig.`,
@@ -112,7 +114,7 @@ BOKER["matte-r1"].mer = [...(BOKER["matte-r1"].mer || []), () => [
         D`$N'=k\cdot N=-0,1155\cdot 80\approx -9,2$ mg per time.`,
         D`Etter to halveringstider er en firedel igjen, ikke null. Etter ti er det under en tusendel.`] },
       D`### Løftet fra kapittel 4
-      Vi skrur klokka tilbake til 1950. Nigardsbreen har trukket seg raskere og raskere tilbake i førti år, og punktene fra 1910 til 1950 passer med $R(t)=65,5\cdot 1,056^t$. Fordoblingstiden er $\frac{\ln(2)}{\ln(1,056)}\approx 12,7$ år. Hvor er fronten i 1988?`,
+      Vi skrur klokka tilbake til 1950. Nigardsbreen har trukket seg tilbake i femti år, og de siste tjue årene har det gått raskere og raskere. En eksponentiell modell for årene fra 1910 til 1950 er $R(t)=65,5\cdot 1,056^t$. Fordoblingstiden er $\frac{\ln(2)}{\ln(1,056)}\approx 12,7$ år. Hvor er fronten i 1988?`,
       { f: graf({ x: [0, 90], y: [0, 8000], steg: 10, stegY: 1000, h: 290, xnavn: "t (år etter 1900)", ynavn: "R (m)", f: [{ f: xp, fra: 0, til: 50, farge: "rod" }, { f: xp, fra: 50, til: 88, farge: "rod", stiplet: true }] }, M => Object.keys(BRE).filter(a => +a <= 1988).map(a => `<circle cx="${n1(M.X(a - 1900))}" cy="${n1(M.Y(BRE[a]))}" r="2.8" fill="${FARGE[+a <= 1950 ? "bla" : "gronn"]}"/>`).join("") + tx(M.X(66), M.Y(4700), "modellen", { s: 16, f: "rod", a: "end" }) + tx(M.X(78), M.Y(1350), "målt etter 1950", { s: 15.5, f: "gronn" })), t: D`Blå punkter var kjent i 1950. Den stiplede delen er framskrivingen.` },
       D`Modellen gir $R(88)\approx 7900$ meter. Målingen viser 2651. Vi bommer med over fem kilometer, og fortsetter vi til år 2000, har modellen fjernet 15 km av en bre som er omtrent 9 km lang. Allerede i 1960 så modellen helt fin ut: 1722 mot målt 1705. Tolv år senere var feilen på over 800 meter.
 
@@ -159,9 +161,9 @@ BOKER["matte-r1"].mer = [...(BOKER["matte-r1"].mer || []), () => [
 
       **Spørsmålet.** Om vinteren samler det seg snø på Nigardsbreen, og om sommeren smelter snø og is. *Massebalansen* er forskjellen, regnet om til meter vann. Er den positiv, vokser breen. Jeg vil finne ut hvordan massebalansen avhenger av høyden over havet, og hva som ville skjedd med breen hvis det ble omtrent én grad varmere.
 
-      **Dataene.** NVE deler breen i belter på 100 høydemeter og oppgir areal og massebalanse for hvert belte. Jeg bruker tallene for 2025. For hvert belte har jeg brukt høyden midt i beltet, i kilometer.`,
-      { tab: [["Høyde $z$ (km)", "Areal (km²)", "Balanse (m)"], ...MB.map(r => [String(r[0]).replace(".", ","), r[1].toFixed(3).replace(".", ","), n1(r[2]) * 1 === r[2] ? r[2].toFixed(2).replace(".", ",").replace("-", "−") : r[2].toFixed(2).replace(".", ",").replace("-", "−")])], t: "Nigardsbreen 2025. Kilde: NVE Rapport 41/2026, tabell 3-1." },
-      D`**Rydding.** Jeg la sammen arealene og fikk 47,07 km². NVE oppgir at hele breen er 44,945 km². Jeg fant ikke ut hvorfor tallene er ulike. Kanskje kommer de fra kart fra forskjellige år. Jeg bruker arealene i tabellen, men vet at gjennomsnitt jeg regner ut, kan avvike litt fra NVE sine.
+      **Dataene.** NVE deler breen i belter på 100 høydemeter og oppgir areal og massebalanse for hvert belte. Jeg bruker balansen i 2025. For hvert belte har jeg brukt høyden midt i beltet, i kilometer.`,
+      { tab: [["Høyde $z$ (km)", "Areal (km²)", "Balanse (m)"], ...MB.map(r => [String(r[0]).replace(".", ","), r[1].toFixed(2).replace(".", ","), r[2].toFixed(2).replace(".", ",").replace("-", "−")])], t: "Nigardsbreen 2025. Kilde: NVE. Balansen er fra Rapport 41/2026, arealene fra Rapport 27/2022." },
+      D`**Rydding.** Jeg la sammen arealene i NVE-rapporten for 2025 og fikk 47,07 km². Nederst i den samme tabellen står det at hele breen er 44,945 km². Så stor forskjell kan ikke komme av avrunding. I rapporten for 2021 står det andre arealer for de samme beltene, og kartet de bygger på, er det samme, fra 2020. De har summen 44,94. Med dem får jeg også nesten nøyaktig de gjennomsnittene NVE oppgir for 2025. Derfor bruker jeg arealene fra 2021-rapporten. Hvor de andre arealene kommer fra, vet jeg ikke.
 
       **Modellen.** Punktene krummer først oppover og så nedover, og derfor prøvde jeg en tredjegradsfunksjon. RegPoly ga
 
@@ -175,15 +177,15 @@ BOKER["matte-r1"].mer = [...(BOKER["matte-r1"].mer || []), () => [
 
       $b(z)=0$ gir $z\approx 1,52$. Over 1520 moh. vinner snøen, under vinner smeltingen. NVE oppgir 1510 moh.
 
-      **Hele breen.** Jeg ganget balansen i hvert belte med arealet, la sammen og delte på hele arealet. Modellen gir $-0,03$ m, og tallene i tabellen gir $-0,01$ m. NVE oppgir $+0,06$ m. Forskjellen kan komme av arealene, men alle tre tallene sier det samme: Breen var nesten i balanse i 2025.
+      **Hele breen.** Jeg ganget balansen i hvert belte med arealet, la sammen og delte på hele arealet. Modellen gir $0,06$ m, og tallene i tabellen gir $0,07$ m. NVE oppgir $0,06$ m. Breen var altså nesten i balanse i 2025. Med arealene jeg fant først, ville svaret blitt $-0,01$ m, med feil fortegn.
 
       **Én grad varmere.** Temperaturen synker med omtrent 0,65 °C for hver 100 meter oppover. Blir det én grad varmere, får hvert sted omtrent det klimaet som var 150 meter lenger nede. Den nye balansen i høyden $z$ blir da $b(z-0,15)$. Jeg brukte et program til å regne ut gjennomsnittet.`,
-      { f: kode(["z = [1.928, 1.85, 1.75, 1.65, 1.55, 1.45,", "     1.35, 1.25, 1.15, 1.05, 0.95, 0.85,", "     0.75, 0.65, 0.55, 0.445]", "A = [0.310, 4.056, 9.194, 12.738, 8.938,", "     5.921, 2.082, 0.787, 0.390, 0.580,", "     0.456, 0.471, 0.321, 0.405, 0.261,", "     0.157]", "", "def b(z):", "    return -6.27*z**3 + 19.92*z**2 - 9.63*z - 9.39", "", "for opp in [0, 0.05, 0.10, 0.15]:", "    s = 0", "    for i in range(16):", "        s = s + A[i]*b(z[i] - opp)", "    print(opp, round(s/sum(A), 2))"], { ut: ["0 -0.03", "0.05 -0.32", "0.1 -0.66", "0.15 -1.04"] }), t: "Gjennomsnittlig massebalanse når klimaet flyttes oppover" },
-      D`**Svaret.** Med én grad varmere klima ville breen i gjennomsnitt tapt omtrent én meter is (regnet som vann) hvert år. Det er nesten 50 millioner kubikkmeter vann i året. Det avgjørende er ikke brearmen nede i dalen, selv om smeltingen er størst der. 75 % av arealet ligger over 1500 moh., og det er der en liten endring får mest å si for summen.
+      { f: kode(["z = [1.928, 1.85, 1.75, 1.65, 1.55, 1.45,", "     1.35, 1.25, 1.15, 1.05, 0.95, 0.85,", "     0.75, 0.65, 0.55, 0.445]", "A = [0.30, 4.64, 9.02, 12.67, 7.78, 5.18,", "     1.99, 0.74, 0.35, 0.44, 0.43, 0.47,", "     0.24, 0.33, 0.25, 0.11]", "", "def b(z):", "    return -6.27*z**3 + 19.92*z**2 - 9.63*z - 9.39", "", "for opp in [0, 0.05, 0.10, 0.15]:", "    s = 0", "    for i in range(16):", "        s = s + A[i]*b(z[i] - opp)", "    print(opp, round(s/sum(A), 2))"], { ut: ["0 0.06", "0.05 -0.23", "0.1 -0.56", "0.15 -0.93"] }), t: "Gjennomsnittlig massebalanse når klimaet flyttes oppover" },
+      D`**Svaret.** Med én grad varmere klima ville breen i gjennomsnitt tapt omtrent 0,9 meter vann hvert år. Det er rundt 42 millioner kubikkmeter i året. Det avgjørende er ikke brearmen nede i dalen, selv om smeltingen er størst der. 77 % av arealet ligger over 1500 moh., og omtrent to tredeler av endringen kommer derfra.
 
       **Hvor sikkert er dette?** Tallene er fra ett enkelt år. NVE målte smeltingen på omtrent ti steder og trakk en kurve gjennom dem, så de 16 radene er ikke 16 uavhengige målinger. Jeg har antatt at også snøfallet flytter seg oppover, og at breen beholder formen. I virkeligheten vil den bli tynnere og kortere, og da mister den de laveste delene, der tapet er størst. Svaret mitt er derfor hva som skjer den første tida, ikke hva som skjer om hundre år.
 
-      **Kilder.** NVE Rapport 41/2026, *Glaciological investigations in Norway 2025*, tabell 3-1 og avsnitt 3.1. Hentet 25. desember 2026.
+      **Kilder.** NVE Rapport 41/2026, *Glaciological investigations in Norway 2025*, tabell 3-1 og avsnitt 3.1. NVE Rapport 27/2022, *Glaciological investigations in Norway 2021*, tabell 3-1. Hentet 25. desember 2026.
 
       Slik slutter arbeidet. Før du bruker det som forbilde, bør du gjøre som en god sensor: velge ut et par av påstandene og regne etter.`,
       { eks: D`Kontroller for hånd at $b'(z)$ er størst for $z\approx 1,06$, og at $b(z)=0$ for $z\approx 1,52$.`, navn: "Regn etter", los: [
@@ -205,12 +207,12 @@ BOKER["matte-r1"].mer = [...(BOKER["matte-r1"].mer || []), () => [
       *«Grafen viser at det smelter mest nederst. R² ble 0,999, så modellen er riktig. Den deriverte er størst i 1,06. Hvis klimaet blir varmere, vil breen smelte bort.»*
 
       Regningen er like riktig som Tuvas. Likevel er dette et klart svakere arbeid. Tabellen viser hva som skiller dem.`,
-      { tab: [["Middels", "Godt"], ["Finner riktig modell med verktøy", "Begrunner valget og ser på avvikene"], [D`Regner ut at $b'$ er størst i 1,06`, "Forklarer hva det betyr, med enhet"], ["«Modellen er riktig»", "Sier hvor modellen feiler, og viser det"], ["Bruker tallene som de er", "Oppdager at arealene ikke stemmer"], ["«Breen vil smelte bort»", "Sier hva som følger av hvilke antakelser"]], t: "Samme data, samme verktøy" },
+      { tab: [["Middels", "Godt"], ["Finner riktig modell med verktøy", "Begrunner valget og ser på avvikene"], [D`Regner ut at $b'$ er størst i 1,06`, "Forklarer hva det betyr, med enhet"], ["«Modellen er riktig»", "Sier hvor modellen feiler, og viser det"], ["Bruker tallene som de er", "Oppdager at arealene ikke stemmer, og leter etter bedre tall"], ["«Breen vil smelte bort»", "Sier hva som følger av hvilke antakelser"]], t: "Samme data, samme verktøy" },
       { eks: D`Løft setningen «Den deriverte er størst i 1,06» fra middels til god.`, navn: "Fra tall til tolkning", los: [
         D`Hva måler $b'(z)$? Hvor mye massebalansen endrer seg når vi går oppover.`,
         D`Hvilken enhet? Meter vann per kilometer høyde. $b'(1,06)\approx 11,5$.`,
         D`Hva er 1,06? 1060 meter over havet, et stykke nede i brearmen.`,
-        D`Hva betyr det for spørsmålet? Der gir en liten endring i klimaet størst utslag *per kvadratmeter*. Men bare noen få prosent av breen ligger der.`,
+        D`Hva betyr det for spørsmålet? Der gir en liten endring i klimaet størst utslag *per kvadratmeter*. Men bare rundt to prosent av breen ligger der.`,
         D`Ny setning: «Rundt 1060 moh. øker massebalansen raskest med høyden, omtrent 1,15 m for hver 100 meter. Der er breen mest følsom, men siden arealet er lite, betyr området lite for breen som helhet.»`] },
       D`### Hva kunne vært enda bedre?
       Også Tuva har noe å gå på. Hun bruker ett år, og det kan ha vært spesielt. Hun hopper over hvorfor kurven flater ut øverst. Hun kunne prøvd en modell med færre konstanter, eller delt opp i vinter og sommer. Og tallet 0,65 °C per 100 meter står uten kilde. Slike innvendinger er ikke en katastrofe. Et arbeid som peker på sine egne svakheter, er mer troverdig enn et som later som de ikke finnes.
@@ -230,7 +232,7 @@ BOKER["matte-r1"].mer = [...(BOKER["matte-r1"].mer || []), () => [
   { navn: "Test deg selv", km: "KM3109 KM3113 KM3114", inn: [
       D`Du får sjelden beskjed om hvilken modell du skal bruke. Da må du selv spørre: Hva vokser, og hva får det til å vokse? Tabellen er en sjekkliste for enhver modell, din egen eller andres.`,
       { tab: [["Spør", "Se etter"], ["Hva bygger den på?", "Hvor mange målinger, fra når, hvem målte"], ["Hvorfor denne typen?", "En forklaring, ikke bare et høyt R²"], ["Passer formen?", "Avvik uten mønster"], ["Hva sier den i ytterkantene?", "Negative lengder, uendelige bestander"], ["Hva brukes den til?", "Mellom målingene eller langt utenfor"], ["Hva er utelatt?", "Alt som kan endre seg senere"]], t: "Seks spørsmål til en modell" },
-      D`Skillet mellom å bruke en modell *innenfor* og *utenfor* målingene har egne navn: **interpolasjon** og **ekstrapolasjon**. Mellom to målinger av breen, for eksempel i 1969, er det trygt å bruke en god modell. Breen kan ikke ha gjort store sprell uten at det synes i målingene før og etter. Etter 1988 finnes det ingen slike holdepunkter, og da er det bare antakelsen om at alt fortsetter som før, som bærer svaret.`,
+      D`Skillet mellom å bruke en modell *innenfor* og *utenfor* målingene har egne navn: **interpolasjon** og **ekstrapolasjon**. Mellom to målinger av breen, for eksempel i 1969, er det ganske trygt å bruke en god modell. Breen kan neppe ha gjort store sprell uten at det synes i målingene før og etter. Etter 1988 finnes det ingen slike holdepunkter, og da er det bare antakelsen om at alt fortsetter som før, som bærer svaret.`,
       { f: F.svg(560, 150, (() => { const X = a => 30 + (a - 1890) * 4.1; return `<rect x="${X(1900)}" y="50" width="${X(1988) - X(1900)}" height="44" fill="${FARGE.gronn}" fill-opacity=".25"/><rect x="${X(1988)}" y="50" width="${X(2016) - X(1988)}" height="44" fill="${FARGE.rod}" fill-opacity=".22"/>` + F.linje(20, 94, 548, 94, { b: 2, pil: true }) + [1900, 1988].map(a => F.linje(X(a), 88, X(a), 101, { b: 2.4 }) + F.tx(X(a), 121, String(a), { s: 17 })).join("") + Object.keys(BRE).filter(a => +a <= 1988).map(a => `<circle cx="${n1(X(+a))}" cy="94" r="2.4" fill="${FARGE.bla}"/>`).join("") + F.tx(X(1944), 36, "interpolasjon", { s: 19, f: "gronn" }) + F.tx(X(2003), 36, "ekstrapolasjon", { s: 19, f: "rod" }) + F.tx(X(1944), 78, "mellom målingene", { s: 16.5, v: 600 }) + F.tx(X(2002), 78, "utenfor", { s: 16.5, v: 600 }); })(), { alt: "Tidslinje der området mellom målingene er grønt og området etter er rødt", maks: 600 }), t: "Målingene av Nigardsbreen (blå punkter). Der det ikke finnes noen, må modellen klare seg alene." },
       { eks: D`En kommune har målt vannforbruket i en tørkesommer: 410, 450, 495 og 545 m³ per time i uke 1 til 4. Anlegget klarer 700. Når blir det for lite, og hvor sikkert er svaret?`, navn: "Tørkesommeren", los: [
         D`Forholdene er $\frac{450}{410}=1,098$, $\frac{495}{450}=1,100$ og $\frac{545}{495}=1,101$. Nesten konstante, så vi prøver $V(t)=410\cdot 1,10^{t-1}$.`,

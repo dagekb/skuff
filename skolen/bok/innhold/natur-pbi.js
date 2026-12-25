@@ -83,7 +83,7 @@ Miljøgiftene er stort sett **fettløselige**. De blir ikke med urinen, men lagr
 
 Vind og havstrømmer frakter stoffene nordover. I kulda brytes de ned enda saktere, og øverst i næringskjeden i Arktis sitter isbjørnen og spiser fet sel.`,
     { f: isbjorn(), t: "PCB i isbjørn på Svalbard, der nivået i 1991 er satt til 100. Kurven er regnet ut av den målte nedgangen på 5,6 prosent i året, som svarer til en halvering hvert tolvte år." },
-    `Legg merke til to ting. Forbudet virker. Og det er 45 år siden forbudet kom, mens det fortsatt er PCB igjen.
+    `Legg merke til to ting. Forbudet virker. Og det er 46 år siden forbudet kom, mens det fortsatt er PCB igjen.
 
 ### Farlig er ikke det samme som risiko
 
@@ -134,7 +134,7 @@ Et renseanlegg fjerner søppel, sand og slam, og bakterier bryter ned det organi
 
 ### Opprydding: et eksempel
 
-Utenfor Fedje i Vestland ligger vraket av en tysk ubåt fra andre verdenskrig på rundt 150 meters dyp. Den hadde med seg om lag 67 tonn kvikksølv i stålflasker i kjølen, trolig på vei til Japan. Over 840 kilo er hentet opp. Resten ligger der.`,
+Utenfor Fedje i Vestland ligger vraket av en tysk ubåt fra andre verdenskrig på rundt 150 meters dyp. Den hadde med seg om lag 67 tonn kvikksølv i flasker i kjølen, trolig på vei til Japan. Over 840 kilo er hentet opp. Resten ligger der.`,
     { tab: [["Mulighet", "Fordel", "Ulempe"], ["la det ligge og overvåke", "billig, ingen risiko nå", "problemet står igjen til noen andre"], ["dekke til vraket og bunnen", "stenger giften inne, varig hvis den holder", "må vedlikeholdes og følges med på"], ["heve lasten", "fjerner giften for godt", "dyrt, og det kan virvle opp slam. Det ligger også ammunisjon i vraket"]], t: "Saken har vært utredet i over tjue år. I september 2026 anbefalte Kystverket tildekking. Da dette ble skrevet, var det ikke avgjort." },
     `Dette er den vanlige situasjonen ved gammel forurensning: Alle valgene har en pris, ingen av dem er perfekte, og å vente er også et valg.
 
@@ -171,7 +171,7 @@ I mai 1985 kom målingene. Tre britiske forskere hadde holdt øye med ozonen ove
 Det underlige er at satellittene hadde sett det samme hele tiden. Men programmet som behandlet tallene, var satt opp til å merke så lave verdier som sannsynlige feil, for ingen hadde trodd at de kunne være ekte. Dataene lå lagret. Da noen gikk tilbake til dem med en ny forventning, lå hullet der.`,
     { f: F.bilde("ozonlag", { navn: true }), t: "Ozonlaget ligger i stratosfæren og stopper det meste av den farligste ultrafiolette strålingen." },
     { tab: [["År", "Hva som skjedde"], ["1928", "freon blir funnet opp, og den er trygg å puste inn"], ["1974", "to kjemikere regner ut at den ødelegger ozon"], ["1985", "målinger fra Antarktis viser et hull"], ["1987", "Montrealprotokollen blir vedtatt, i september"], ["1989", "avtalen trer i kraft"], ["i dag", "alle land i verden er med, og laget er i bedring"]], t: "Fra hypotese til bindende avtale tok det tretten år. Fra målingen tok det to." },
-    `Hvordan går det nå? Ozonlaget er i bedring, og hullet over Antarktis ventes å være tilbake på 1980-nivå i 2060-årene. Men det går ikke rett fram. Hullet i 2026 ble uvanlig stort i areal, det tredje største siden målingene begynte i 1979, fordi vinden rundt Sydpolen var sterk og kald den vinteren. Det lukket seg 5. desember. Ett år sier lite. Trenden sier mye.
+    `Hvordan går det nå? Ozonlaget er i bedring, og hullet over Antarktis ventes å være tilbake på 1980-nivå i 2060-årene. Men det går ikke rett fram. Hullet i 2026 ble uvanlig stort i areal, det tredje største i måleserien til Copernicus, som går tilbake til 1979. Andre måleserier rangerer det lavere, fordi de måler arealet på litt ulike måter. Årsaken var at vinden rundt Sydpolen var sterk og kald den vinteren. Det lukket seg 5. desember. Ett år sier lite. Trenden sier mye.
 
 ### Det siste leddet
 
@@ -179,14 +179,14 @@ Nå har du alt du trenger.
 
 $L$ er hvor lenge en sivilisasjon holder på med å sende. Dette kapitlet er det eneste stedet i boka der vi har noe å gå på, for vi har sett oss selv gjøre begge deler.
 
-Vi har laget et stoff som kunne ha ødelagt beskyttelsen mot stråling for alt liv på land, oppdaget det, og fjernet det. Det tok tretten år. Og vi har forbudt PCB, og sitter 45 år senere med 15 prosent igjen i isbjørnen, fordi det som er sluppet ut, ikke kan hentes inn.
+Vi har laget et stoff som kunne ha ødelagt beskyttelsen mot stråling for alt liv på land, oppdaget det, og fjernet det. Det tok tretten år. Og vi har forbudt PCB, og sitter mer enn førti år senere med 15 prosent igjen i isbjørnen, fordi det som er sluppet ut, ikke kan hentes inn.
 
 Begge deler er målt. Men hvor lenge *vi* kommer til å holde på, og hvor lenge noen andre ville ha gjort det, er **gjettet**. Det finnes ingen målinger av en sivilisasjons levetid. Vi har aldri sett en slutte, og vi har bare sett én begynne.`,
     { f: likning(9), t: "Alle leddene er på plass. Tre av dem er målt, ett er anslått, og tre er gjettet. Det siste er det eneste vi selv kan gjøre noe med." },
     { gjor: "Sett inn dine egne tall i alle sju leddene og regn ut $N$.\n\nFor $L$: Radioen er 131 år gammel. Velg et tall du kan forsvare, og skriv én setning om hvorfor.\n\nSammenlign med det du fikk i kapittel 7. Hvor mye endret svaret seg bare av det siste tallet? Ta vare på regnestykket. Du får bruk for det i neste kapittel.", navn: "Din egen likning" }
   ], oppg: [
     { grad: 2, sp: "Forklar kort: miljøgift, eksponering, halveringstid, biomagnifisering.", svar: "Miljøgift: et stoff som er giftig i små mengder, brytes sakte ned og hoper seg opp i organismer.\nEksponering: hvor mye du faktisk kommer i kontakt med eller får i deg.\nHalveringstid: tida det tar før halvparten er borte.\nBiomagnifisering: at konsentrasjonen øker for hvert ledd i næringskjeden." },
-    { grad: 3, sp: "Hvorfor virket Montrealprotokollen så raskt, mens PCB fortsatt finnes i isbjørn 45 år etter forbudet?", svar: "Freon ble brukt i produkter som ble skiftet ut i løpet av noen år, og det fantes erstatninger. Når utslippet stanser, slutter det å komme nytt, og mengden i lufta faller av seg selv.\nPCB er fettløselig og hoper seg opp. Det som alt lå i bygg, i havbunnen og i dyrene, ble ikke borte av et forbud, og det sirkulerer videre i næringskjeden. Forskjellen er ikke hvor strengt forbudet var, men hvor stoffet befinner seg." },
+    { grad: 3, sp: "Hvorfor virket Montrealprotokollen så raskt, mens PCB fortsatt finnes i isbjørn mer enn førti år etter forbudet?", svar: "Freon ble brukt i produkter som ble skiftet ut i løpet av noen år, og det fantes erstatninger. Når utslippet stanser, slutter det å komme nytt, og mengden i lufta faller av seg selv.\nPCB er fettløselig og hoper seg opp. Det som alt lå i bygg, i havbunnen og i dyrene, ble ikke borte av et forbud, og det sirkulerer videre i næringskjeden. Forskjellen er ikke hvor strengt forbudet var, men hvor stoffet befinner seg." },
     { grad: 4, sp: "Satellittene hadde dataene om ozonhullet før noen oppdaget det, men programmet merket de laveste verdiene som sannsynlige feil. Hva kan vi lære av det, og hvordan ville du laget et måleprogram som unngår den fellen?", svar: "At en forventning kan skjule en oppdagelse. Grensen var satt av hva noen trodde var mulig, og det er en modell, ikke en måling.\nEt bedre opplegg: Ta vare på rådataene, også dem som merkes som mistenkelige, og la dem kunne hentes fram. Skill mellom «sannsynlig feil» og «slettet». Sjekk de merkede verdiene med jevne mellomrom, særlig hvis de kommer samme sted og samme tid på året. Og mål med to uavhengige metoder, som her, der bakkemålinger fanget det satellitten overså." },
     { grad: 5, sp: "Noen sier at ozonsaken viser at store miljøproblemer kan løses, og at vi derfor ikke trenger å bekymre oss for de andre. Hvor langt rekker sammenligningen? Nevn minst to måter klimasaken er ulik på.", svar: "Så langt rekker den: Et globalt problem ble oppdaget av grunnforskning, bekreftet med målinger og løst med en bindende avtale som alle land sluttet seg til. Det viser at det er mulig.\nForskjeller: Freon ble laget av noen få bedrifter og brukt i noen få produkter, og det fantes erstatninger som virket nesten like godt. Fossilt brensel er hele grunnlaget for transport, industri og oppvarming i alle land. Mengdene er helt andre. Skaden fra freon var dessuten lett å forklare og å se for seg, og den rammet alle likt. Og freon forsvinner av seg selv i løpet av tiår, mens CO₂ blir i systemet i hundrevis av år.\nKonklusjonen bør derfor være: Ozonsaken viser at det går an, ikke at det blir lett. Den viser også hva som skal til: målinger over lang tid, en forklaring folk kan forstå, og et alternativ som faktisk finnes." }
   ] }

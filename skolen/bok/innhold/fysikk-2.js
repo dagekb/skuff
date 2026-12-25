@@ -570,7 +570,7 @@ Et program gir alltid et tall. Om tallet er riktig, må du finne ut selv. Tre pr
 
 ### To nesten like metoder
 
-Rekkefølgen på linjene i løkka er ikke likegyldig. I programmet over finner vi først ny fart og bruker den *nye* farten til å flytte ballen. Det heter **Euler–Cromer**. Bruker vi den *gamle* farten til å flytte ballen, og endrer farten etterpå, heter det **Eulers metode**.`,
+Rekkefølgen på linjene i løkka er ikke likegyldig. I programmet over finner vi først ny fart og bruker den *nye* farten til å flytte ballen. Slik gjorde vi det i Fysikk 1 også, og der kalte vi det rett og slett Eulers metode. Skal vi være nøyaktige, heter denne utgaven **Euler–Cromer**. Bruker vi den *gamle* farten til å flytte ballen, er det den opprinnelige **Eulers metode**. I denne boka må vi skille dem fra hverandre.`,
     { tab: [["$\\Delta t$ (s)", "Euler", "Euler–Cromer"], ["0,1", "41,4 m", "38,4 m"], ["0,01", "40,0 m", "39,6 m"], ["0,001", "39,9 m", "39,8 m"]], t: "Rekkevidden med de to metodene. De bommer hver sin vei og møtes når steget blir lite." },
     r`Feilen blir omtrent ti ganger mindre når steget blir ti ganger mindre, for begge. Til et spark er de like gode. I kapittel 3 skal de to metodene få i oppgave å holde en satellitt i bane, og da viser det seg at den ene lyver om energien.
 
