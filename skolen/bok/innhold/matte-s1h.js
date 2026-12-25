@@ -29,7 +29,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
   del: [
 /* ---------------------------------------------------------------- 8A */
   { navn: "Hva sier tallene?", ferd: ["m12-datasett"], antall: [0, 1, 1, 1, 0], inn: [
-      D`«Det fødes stadig færre barn i Norge.» Stemmer det? SSB har svaret for hvert eneste år. Her er antall fødte fra 2009 til 2025, i tusen:`,
+      D`«Det fødes stadig færre barn i Norge.» Stemmer det? SSB har svaret for hvert eneste år. Her er antall fødte fra 2009 til 2025, i tusen. Målinger av det samme år for år kalles en **tidsserie**:`,
       { f: aars({ start: 2009, slutt: 2025, st: 4, y: [0, 70], stegY: 10, ynavn: "tusen", serier: [{ d: FODT.map(v => v / 1000), f: "bla" }] }), t: "Levendefødte i Norge 2009–2025. Kilde: SSB, tabell 05803." },
       D`Tallet gikk fra 61 807 i 2009 til 51 480 i 2022, og opp igjen til 55 401 i 2025. Var påstanden riktig? Den var det lenge. De siste årene har pilen pekt den andre veien. Et «stadig» holder sjelden så lenge som den som sier det, tror.`,
       { regel: D`1. **Still et spørsmål** som tallene kan svare på.

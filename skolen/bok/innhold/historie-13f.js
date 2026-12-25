@@ -49,12 +49,20 @@ BOKER["historie-13"].mer = [...(BOKER["historie-13"].mer || []), () => [
     `### Kald for hvem?
     I Europa ble det aldri krig mellom blokkene. I Korea døde tre til fire millioner mennesker fra 1950 til 1953, og i Vietnam, Laos og Kambodsja over to og en halv million. Dette kalles **stedfortrederkriger**, men ordet er litt for enkelt. Vietnameserne kjempet først og fremst for sitt eget land, og de hadde begynt lenge før den kalde krigen.`,
     { f: V.kurver([{ n: "USA", p: [[1950, .3], [1955, 2.4], [1960, 18.6], [1965, 31.1], [1970, 26], [1975, 27.5], [1980, 24.1], [1986, 23.3], [1990, 21.4], [2000, 10.6], [2010, 5.1], [2025, 3.7]], f: "bla", ved: [1962, 35] }, { n: "Sovjet/Russland", p: [[1950, 0], [1955, .2], [1960, 1.6], [1965, 6.1], [1970, 11.7], [1975, 19.2], [1980, 30.7], [1986, 40.2], [1990, 33], [2000, 12.2], [2010, 5.2], [2025, 4.3]], f: "rod", ved: [1992, 38] }], { x: [1948, 2027], xt: [1950, 1970, 1990, [2020, "2020"]], y1: 45, yt: [10, 20, 30, 40], enhet: "", tittel: "Kjernevåpen, i tusen", alt: "Linjediagram over antall kjernevåpen i tusen. USA steg til 31 i 1965 og hadde 3,7 i 2025. Sovjetunionen steg til 40 i 1986, og Russland hadde 4,3 i 2025.", h: 320, prikk: false }), t: "Kilde: Federation of American Scientists via Our World in Data." },
+    `### Én mur, to navn
+    Berlin var delt, og byen lå midt i Øst-Tyskland. Der kunne folk stemme med føttene. De første tretten dagene av august 1961 dro over 47 000 mennesker fra øst til vest, og halvparten var under 25 år. 15. juni hadde lederen i øst, Walter Ulbricht, sagt på en pressekonferanse: «Ingen har til hensikt å bygge en mur.» 13. august rullet soldatene hans ut piggtråd. Snart sto muren der.
+
+    I øst ble den kalt «den antifascistiske beskyttelsesvollen». I vest kalte borgermesteren Willy Brandt den «skammens mur». Navnene sier hvem man mente den skulle stanse. Soldatene gir svaret, for de hadde ordre om å skyte på folk som ville *ut*. Forskere i Potsdam regner med at minst 136 mennesker mistet livet ved muren.
+
+    ### En ubåt på dypet`,
     `Da **Cubakrisen** var på det verste, 27. oktober 1962, lå den sovjetiske ubåten B-59 dypt i havet utenfor øya. Den hadde ikke hatt kontakt med Moskva på flere dager. Amerikanske skip slapp øvingsbomber for å tvinge den opp. Kapteinen trodde at krigen var i gang, og ville gjøre klar en atomtorpedo. Etter vitnemål fra dem som var om bord, måtte tre offiserer være enige. To var det. Den tredje, **Vasilij Arkhipov**, sa nei.
 
     Verden fikk vite det først førti år senere. Fortellingen hviler på få vitner, og detaljene er omstridt. At det var så nært, tviler få på.
 
     ### Norge på kanten
     Norge delte grense med Sovjetunionen og ble med i NATO i 1949. Regjeringen lovet samtidig at landet ikke skulle ha fremmede baser i fredstid. Senere ble det sagt nei til atomvåpen på norsk jord. **Avskrekking og beroligelse** på en gang: Vi har venner, men vi truer ikke.
+
+    Balansen var vanskelig. 1. mai 1960 skjøt Sovjetunionen ned et amerikansk spionfly av typen **U-2**. Piloten hadde startet i Pakistan og skulle ha landet i Bodø. Norge hadde sagt ja til amerikanske flyginger fra Bodø, men bare over internasjonalt farvann. Regjeringen sa at den ikke kjente til denne. Sett fra Moskva så løftet om å ikke true tynt ut.
 
     Frykten virket også innover. Politiets overvåkingstjeneste førte lister over kommunister og andre på venstresiden. Folk kunne miste en jobb uten å få vite hvorfor. Det ble avvist som rykter til **Lund-kommisjonen** i 1996 slo fast at det hadde foregått ulovlig politisk overvåking i Norge. Vern om demokratiet hadde altså gått ut over demokratisk deltakelse.
 
@@ -82,7 +90,9 @@ BOKER["historie-13"].mer = [...(BOKER["historie-13"].mer || []), () => [
 
     Den nye statsministeren, **Patrice Lumumba**, sto ikke på programmet. Han gikk opp likevel. Friheten var ingen gave, sa han. Den var vunnet i en daglig kamp, med tårer, ild og blod. Han talte om tvangsarbeid, om lønn som ikke rakk til mat, og om å bli tiltalt som et barn. Talen gikk direkte på radio. I Belgia ble den kalt en fornærmelse.
 
-    Et halvt år senere var Lumumba drept. Kobberprovinsen Katanga hadde brutt ut med belgisk støtte, hæren hadde gjort opprør, og Lumumba hadde bedt både FN og Sovjetunionen om hjelp. Da ble han sett på som en fare i den kalde krigen. Kongolesiske motstandere skjøt ham, og belgiere var til stede. I 2002 beklaget den belgiske regjeringen sin del av ansvaret. I 2022 fikk familien en levning av ham til å begrave: en tann.`,
+    Et halvt år senere var Lumumba drept. Kobberprovinsen Katanga hadde brutt ut med belgisk støtte, hæren hadde gjort opprør, og Lumumba hadde bedt både FN og Sovjetunionen om hjelp. Da ble han sett på som en fare i den kalde krigen. Kongolesiske motstandere skjøt ham, og belgiere var til stede. I 2002 beklaget den belgiske regjeringen sin del av ansvaret. I 2022 fikk familien en levning av ham til å begrave: en tann.
+
+    Norge var også der. Fra 1960 til 1964 tjenestegjorde 1173 norske soldater i FN-styrken i Kongo, mange av dem som flygere og mekanikere. FNs generalsekretær, svensken **Dag Hammarskjöld**, var på vei til samtaler om våpenhvile da flyet hans styrtet natt til 18. september 1961. Alle om bord døde, og årsaken er aldri slått fast. For de norske soldatene var Kongo et fredsoppdrag. Lumumba og tilhengerne hans mente at FN gjorde for lite mot utbryterne i Katanga. I dag står han på sokkel i Kinshasa. Samme år og samme by, men to ulike fortellinger om hva som sto på spill.`,
     { rad: [{ f: afrika60(), t: "De 17 landene som ble selvstendige i 1960." }, { f: V.soyler([["1945", 51, "graa"], ["1955", 76, "graa"], ["1965", 117, "oransje"], ["1975", 144, "oransje"], ["2011", 193, "bla"]], { tittel: "Medlemsland i FN", alt: "Søylediagram over medlemsland i FN: 51 i 1945, 76 i 1955, 117 i 1965, 144 i 1975 og 193 i 2011.", h: 420, s: 24 }), t: "Kilde: FN. Ingen nye medlemmer etter Sør-Sudan i 2011." }] },
     `### Hvorfor akkurat da?
     I 1945 levde flere hundre millioner i kolonier. Tretti år senere var nesten alle frie. Tre ting virket sammen.

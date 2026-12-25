@@ -80,7 +80,9 @@ BOKER["historie-13"].mer = [...(BOKER["historie-13"].mer || []), () => [
 
     Fra 1934 til 1977 ble minst 2000 mennesker i Norge sterilisert uten at de selv hadde valgt det fritt. Mange av dem hadde en utviklingshemning eller en psykisk sykdom. **Romanifolket/taterne** var særlig utsatt og mistet også barn til fosterhjem og barnehjem. På arbeidskolonien Svanviken var 40 prosent av kvinnene som bodde der mellom 1949 og 1970, sterilisert. Et statlig utvalg gikk gjennom politikken i 2015. Det beskrev den som et forsøk på å få en hel folkegruppe til å slutte å leve som seg selv.
 
-    Dette skjedde ikke i mangel på velferd, men i dens navn.`,
+    Dette skjedde ikke i mangel på velferd, men i dens navn.
+
+    Langsomt snudde synet. I 1991 fikk Norge en reform for mennesker med **utviklingshemning**. De skulle ikke lenger bo på store institusjoner, men ha egne hjem i kommunen de kom fra. Emma Hjorths hjem i Bærum, grunnlagt i 1898, ble lagt ned i 1996 og er museum i dag. Tenk over hva et slikt museum må velge: Skal det fortelle om dem som bygde det, om de ansatte eller om dem som bodde der? Og hvem har etterlatt seg flest kilder?`,
     { eks: "Drøft: Har velferdsstaten gjort folk mer frie?", los: ["*Definer:* Frihet kan bety å slippe tvang, og det kan bety å ha reelle valg.", "*For:* Trygd, skole og barnehage ga valg til dem som før var avhengige av ektemann, arbeidsgiver eller naboer. Øinæs mistet stemmen for en tredel av en skoleregning. Etter 1967 er støtte noe man har krav på.", "*Mot:* Staten fikk makt til å definere et godt liv. Romanifolket og folk på institusjoner fikk mindre frihet, ikke mer. Høy skatt begrenser også valgene til den som betaler.", "*Vei:* Overgrepene rammet grupper som ikke var med og bestemte. De ble stanset da de fikk talerør, rettigheter og innsyn.", "*Dom:* For flertallet økte friheten kraftig. Hvor fri man ble, avhang av om man fikk være med på å bestemme hva hjelpen skulle være."] },
     { snakk: "Spør en som gikk på skole før 1990: Hva spiste dere, hvem var hjemme når dere kom fra skolen, og hvem passet på dem som var syke? Sammenlign svarene. Hva har staten overtatt, og hva gjør familien fortsatt?" }
   ], oppg: [
@@ -100,6 +102,11 @@ BOKER["historie-13"].mer = [...(BOKER["historie-13"].mer || []), () => [
     Hva mangler på bildet? Fossen, for det første. Og de som var *for*. Mange i kommunen på den andre siden av fjellet ville ha kraftverket og inntektene, og derfra kom det også trusler mot aksjonistene. Den største fraværende er likevel strømmen. Leserne så trolig bildet i avisen under en lampe.
 
     Kraftverket ble bygd. I dag slippes det vann i fossen fra 20. juni til 20. august, når turistene kommer. Resten av året kan den være nesten borte. Men i 1973 vedtok Stortinget den første **verneplanen** for vassdrag, og nå er rundt en firedel av landet vernet mot slik utbygging. Tapte aksjonen, eller vant den?
+
+    ### Natur uten folk
+    Også vernet har en historie. Verdens første nasjonalpark, **Yellowstone** i USA, ble opprettet i 1872. Folk hadde brukt området i minst 11 000 år. I årene som fulgte, ble urfolkene i praksis stengt ute. Slik kan natur bli «urørt»: Menneskene tas ut av den.
+
+    Norge fikk sin første nasjonalpark i **Rondane** i 1962. Året etter kom **Børgefjell**, på grensen mellom Trøndelag og Nordland. Samer hadde brukt beitene der i århundrer, og det går fortsatt tamrein i parken. Et landskap kan altså se tomt ut fordi de som har levd av det, har satt få spor. Når du ser et naturbilde uten folk, kan du stille det samme spørsmålet som til de andre bildene i boka: Hvem mangler? Det gjelder også turistbrosjyrer, postkort og bakgrunnsbildet på telefonen din.
 
     ### Havet som gikk tomt
     I kapittel 3 så du hvordan staten tok kontroll over fossene med konsesjon og **hjemfall**. Havet hadde ingen eier. Det gikk ut over silda.`,

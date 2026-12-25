@@ -24,7 +24,7 @@ BOKER["fysikk-2"].mer = [...(BOKER["fysikk-2"].mer || []), () => [
   inn: [
     r`I 1910 dro Carl Størmer til Bossekop i Alta med kameraer og en telefonlinje. Han ville vite hvor høyt nordlyset er. Da måtte to personer fotografere det samme lyset i det samme øyeblikket, noen kilometer fra hverandre. Ingen kunne gjort det alene.
 
-I dag står det tre felter med antenner i tre land som skal gjøre det samme. De heter EISCAT 3D. Spørsmålet er det samme som i 1910. Telefonen er blitt bedre.
+I dag står det tre felter med antenner på hver sin side av to landegrenser og gjør det samme. De heter EISCAT 3D. Spørsmålet er det samme som i 1910. Telefonen er blitt bedre.
 
 Åtte kapitler har handlet om det andre har funnet ut. Dette handler om hvordan man gjør det: først når tusen mennesker gjør det sammen, og så når du gjør det.`
   ],
@@ -32,7 +32,7 @@ I dag står det tre felter med antenner i tre land som skal gjøre det samme. De
   { navn: "Når tusen forskere har rett", ferd: ["fy2-forskning"], km: "KM5115", antall: [1, 1, 1, 1, 1], inn: [
     r`Hvorfor skrives noen fysikkartikler av over tusen personer? Av og til fordi det er dyrt. Oftere fordi naturen krever det.
 
-**EISCAT 3D** sender radiobølger opp i nordlyset fra Skibotn i Troms og lytter etter ekkoet fra elektronene der oppe. Ekkoet har litt forskjøvet frekvens, og det gir farten. Men bare den delen av farten som peker mot antennen. Skal du ha hele fartsvektoren, trenger du tre retninger. Derfor står det også antenner i Kaiseniemi i Sverige og Karesuvanto i Finland. Det er vektorregningen fra kapittel 1, med over 200 antenneenheter ute på noen jorder. I desember 2026 er anlegget ikke i full drift.
+**EISCAT 3D** sender radiobølger opp i nordlyset fra Skibotn i Troms og lytter etter ekkoet fra elektronene der oppe. Ekkoet har litt forskjøvet frekvens, og det gir farten. Men bare den delen av farten som peker mot antennen! Skal du ha hele fartsvektoren, trenger du tre retninger. Derfor står det også antenner i Kaiseniemi i Sverige og Karesuvanto i Finland. Det er vektorregningen fra kapittel 1, med over 200 antenneenheter ute på noen jorder. I desember 2026 er anlegget ikke i full drift.
 
 Fra Andøya kommer raketter til det samme lyset. 11. mars 2026 skjøt Universitetet i Oslo opp en forskningsrakett som gikk rett inn i starten på et nordlysutbrudd, 304 kilometer opp. Radaren ser et stort område lenge. Raketten ser ett sted i noen minutter, men veldig nøye. De trenger hverandre.`,
     { tab: [["Hvem", "Hva trengs", "Resultat"], ["LHC ved CERN", "27 km magnetring", "Higgs-bosonet, 2012"], ["LIGO og Virgo", "detektorer langt fra hverandre", "gravitasjons\u00adbølger, 2015"], ["Event Horizon Telescope", "et teleskop på størrelse med jorda", "bilde av et sort hull, 2019"], ["IceCube", "en kubikk\u00adkilometer is", "nøytrinoer fra fjerne galakser"], ["ALPHA ved CERN", "fanget antihydrogen", "antistoff faller ned, 2023"]], t: "Fem samarbeid og hva de fant." },
@@ -159,7 +159,7 @@ b) Masseforholdet er $\frac{19,8}{9,8} = 2,02$. Modell 1 gir fartsforholdet 2,02
 Det siste spørsmålet er halve kompetansemålet. «Det er bra å samarbeide» er ikke et svar. «Med to detektorer visste man bare at kilden lå et sted på en ring på himmelen, og den tredje gjorde ringen til en flekk» er et svar.`,
     { snakk: r`*«Presenter et resultat i fysikk fra de siste tjue årene, og vurder hva internasjonalt samarbeid hadde å si.»* Snakk i to minutter før du leser videre.` },
     { les: "Middels svar", tekst: r`I 2017 oppdaget LIGO at to nøytronstjerner kolliderte. Det var en veldig viktig oppdagelse. LIGO er en stor detektor i USA som måler gravitasjonsbølger, som Einstein forutsa. Mange land samarbeidet, og det er bra fordi man da får mer penger og flere kan hjelpe til. Oppdagelsen viser at Einstein hadde rett.` },
-    { les: "Godt svar", tekst: r`Den 17. august 2017 smeltet to nøytronstjerner sammen, 130 millioner lysår unna. Vi merket det som en strekning av rommet på mindre enn en tusendel av en protonbredde, i to detektorer i USA. En tredje i Italia merket nesten ingenting, og også det sa noe om retningen. 1,7 sekunder etter så en satellitt et glimt av gammastråling.
+    { les: "Godt svar", tekst: r`17. august 2017 smeltet to nøytronstjerner sammen, 130 millioner lysår unna. Vi merket det som en strekning av rommet på mindre enn en tusendel av en protonbredde, i to detektorer i USA. En tredje i Italia merket nesten ingenting, og også det sa noe om retningen. 1,7 sekunder etter så en satellitt et glimt av gammastråling.
 
 Sammenligningen mellom detektorene fortalte omtrent hvor på himmelen det var. Rundt sytti teleskoper lette, og etter omtrent elleve timer fant et av dem et nytt lyspunkt i en galakse der. Fargen på lyset viste at det ble laget tunge grunnstoffer, trolig også gull.
 

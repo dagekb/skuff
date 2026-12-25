@@ -263,7 +263,7 @@ Nordlyset slår løs ioner fra lufta, og noen av dem forsvinner ut i rommet. Et 
 ### Oppgave 3. Et forsøk med to kuler (10 poeng)
 
 To like metallkuler med radius 1,0 cm har fått samme ladning. Kraften mellom dem blir målt med en følsom vekt for ulike avstander $r$ mellom sentrene.`,
-    { tab: [["$r$ (cm)", "$F$ (mN)"], ["4,0", "4,04"], ["5,0", "2,78"], ["6,0", "1,92"], ["8,0", "1,11"], ["10,0", "0,69"]], t: "Målingene er laget for boka." },
+    { tab: [["$r$ (cm)", "$F$ (mN)"], ["4,0", "4,04"], ["5,0", "2,78"], ["6,0", "1,92"], ["8,0", "1,11"], ["10,0", "0,69"]] },
     r`**a)** Hva må du tegne langs aksene for å få en rett linje hvis Coulombs lov gjelder? Lag en tabell med tallene, og tegn grafen på papir.
 
 **b)** Bruk grafen til å finne ladningen på kulene.
@@ -423,7 +423,7 @@ Elektronene flytter seg litt, slik at kjernene i skoen og kjernene i sanden får
       r`**a)** $p = \frac{mg}{A} = \frac{70 \cdot 9,81}{0,040}\text{ Pa} = 17\text{ kPa}$.`,
       r`**b)** Antall atomer i ett lag: $\frac{0,040}{(0,25 \cdot 10^{-9})^2} = 6,4 \cdot 10^{17}$. Hvert atom bærer $\frac{687}{6,4 \cdot 10^{17}}\text{ N} = 1,1 \cdot 10^{-15}\text{ N}$.`,
       r`**c)** $F = \frac{k_ee^2}{r^2} = \frac{8,99 \cdot 10^9 \cdot (1,60 \cdot 10^{-19})^2}{(5,3 \cdot 10^{-11})^2}\text{ N} = 8,2 \cdot 10^{-8}\text{ N}$, nesten 80 millioner ganger mer.`,
-      r`**Rimelig?** Atomet merker deg knapt. (Sandkorn berører hverandre bare i noen få punkter, så der er kreftene mye større. Det er fortsatt god plass.) En meter tykk bergplate blir et par titusendels millimeter tynnere når du går på den. Det er *den* lille sammenpressingen som gir normalkraften.`] },
+      r`**Rimelig?** Atomet merker deg knapt. (Sandkorn berører hverandre bare i noen få punkter, så der er kreftene mye større. Det er fortsatt god plass.) En meter tykk bergplate blir et par titusendels millimeter tynnere når du går på den. Det er *den* lille sammenpressingen som er normalkraften.`] },
     r`### Hele veien ned
 
 Under sanden er det fjell, og fjellet må også holdes oppe. Slik fortsetter det i 6370 kilometer. I jordas sentrum er trykket omtrent $3,6 \cdot 10^{11}$ Pa. Regn ut hvor mye energi per volum det koster å stenge inne elektronet i et atom, 13,6 eV i en kule med radius 0,1 nm, og du får omtrent $5 \cdot 10^{11}$ Pa. De to tallene er i samme størrelse. Det er ikke tilfeldig. En planet er en ball av atomer som så vidt klarer å holde seg selv oppe uten å bli knust.

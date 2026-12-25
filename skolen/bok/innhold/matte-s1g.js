@@ -26,7 +26,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
       $$K(x)=0,1x^2+40x+3000$$
 
       Glassene selges for 120 kr, så inntekten er $I(x)=120x$. Det som blir igjen, er overskuddet.`,
-      { regel: D`- **Kostnaden** $K(x)$ er alt det koster å lage $x$ enheter. $K(0)$ er de **faste kostnadene**.
+      { regel: D`- **Kostnaden** $K(x)$ ved å lage $x$ enheter er **faste kostnader**, $K(0)$, pluss **variable kostnader**.
         - **Inntekten** $I(x)$ er alt som kommer inn når $x$ enheter blir solgt.
         - **Overskuddet** er $O(x)=I(x)-K(x)$. Er det negativt, er det et underskudd.
         - Et **dekningspunkt** er en $x$ der $O(x)=0$, altså $I(x)=K(x)$.`, navn: "Tre funksjoner" },

@@ -27,7 +27,7 @@ BOKER["fysikk-2"].mer = [...(BOKER["fysikk-2"].mer || []), () => [
   inn: [
     r`FramSat-1 bruker 95,8 minutter på en runde, 6936 kilometer fra jordas sentrum. Farten ligger nesten fast på 7,58 km/s, døgnet rundt. Det høres ut som en kjedelig bevegelse. Ingen gass, ingen brems, ingen forandring.
 
-Men en satellitt som gikk rett fram, ville passert månens bane etter fjorten timer. Denne svinger. Den svinger hele tida, like mye hvert sekund, og etter 48 minutter går den i motsatt retning.
+Men en satellitt som gikk rett fram, ville vært ute av solsystemet for lengst. Den svinger. Den svinger hele tida, like mye hvert sekund, og etter 48 minutter går den den motsatte veien av det den gjorde.
 
 I kapittel 1 så vi at en sving er en akselerasjon. Da må det være en kraft. Nøyaktig hvor stor er den, og hvilken vei peker den? Når vi kan svare på det for en satellitt, kan vi svare for en bil i en sving, en vaskemaskin og ei vogn som er opp ned. Det er samme formel.`
   ],

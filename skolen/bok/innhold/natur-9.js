@@ -253,7 +253,7 @@ I denne boka får du loggen i samme rekkefølge som Grete. Hvert kapittel ender 
 
 Hvorfor måle fem ganger? Fordi to målinger nesten aldri blir helt like. Termometeret kommer litt lenger inn den ene gangen, hun venter litt kortere den andre. Slike **tilfeldige feil** går begge veier, og da hjelper det å ta **gjennomsnittet**. **Spredningen** forteller hvor mye målingene spriker, og dermed hvor sikker hun kan være.`,
     { f: F.usikkerhet({ data: [-16.4, -15.9, -16.2, -16.6, -15.9], enhet: "°C" }), t: "De fem målingene på en tallinje. Det fargede feltet viser gjennomsnittet med usikkerheten til hver side." },
-    { eks: "Regn ut snøtemperaturen med usikkerhet. Bruk (største − minste) : 2.", los: ["Gjennomsnittet: $\\frac{-16,4-15,9-16,2-16,6-15,9}{5}=\\frac{-81,0}{5}=-16,2$ °C.", "Den høyeste målingen er −15,9 °C, og den laveste er −16,6 °C. Forskjellen er 0,7 grader.", "Usikkerheten er $0,7:2=0,35$, som rundes opp til 0,4 grader.", "Svaret skrives **−16,2 ± 0,4 °C**. Temperaturen ligger trolig et sted mellom −16,6 °C og −15,8 °C."] },
+    { eks: "Regn ut snøtemperaturen med usikkerhet. Bruk (største − minste) : 2.", los: ["Gjennomsnittet: $\\frac{-16,4-15,9-16,2-16,6-15,9}{5}$ $=\\frac{-81,0}{5}=-16,2$ °C.", "Den høyeste målingen er −15,9 °C, og den laveste er −16,6 °C. Forskjellen er 0,7 grader.", "Usikkerheten er $0,7:2=0,35$, som rundes opp til 0,4 grader.", "Svaret skrives **−16,2 ± 0,4 °C**. Temperaturen ligger trolig et sted mellom −16,6 °C og −15,8 °C."] },
     `### Fra tabell til graf
 
 En tabell viser hva som skjedde hver dag. En graf viser hva som *holder på* å skje. Grete setter ett punkt for hver dag, og da ser hun det med en gang: Punktene stiger.`,

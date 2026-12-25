@@ -28,7 +28,7 @@ BOKER["fysikk-2"].mer = [...(BOKER["fysikk-2"].mer || []), () => [
 
 Det er ikke noe galt med klokkene. De har rett, alle tre. Det er tida som ikke er den samme.
 
-Tidligere i boka har vi tatt noen ting for gitt uten å si fra. Tida går likt for alle. En meter er en meter. Massen er alltid bevart. Gravitasjonen er en kraft. I 1905 satt Albert Einstein på patentkontoret i Bern og viste at de tre første er feil. Ti år senere tok han den siste. Svaret vårt fra kapittel 3, «ingenting holder den oppe, den faller», overlever. Men det får en helt ny mening.`
+Tidligere i boka har vi tatt noen ting for gitt uten å si fra. Tida går likt for alle. En meter er en meter. Massen er massen. Gravitasjonen er en kraft. I 1905 satt Albert Einstein på patentkontoret i Bern og viste at de to første er feil. Ti år senere tok han den siste. Svaret vårt fra kapittel 3, «ingenting holder den oppe, den faller», overlever. Men det får en helt ny mening.`
   ],
   del: [
   { navn: "Når tida strekker seg", ferd: ["fy2-tid"], km: "KM5122", antall: [1, 1, 1, 1, 1], inn: [
@@ -81,7 +81,7 @@ Den ene tvillingen reiser til en stjerne og tilbake med $0,8c$. Den andre blir h
     { grad: 3, sp: r`I 1971 tok Hafele og Keating med seg atomklokker på rutefly rundt jorda. Regn på et fly som går 250 m/s i 10 timer. Hvor mye går klokka etter på grunn av farten? (Bruk at $\gamma - 1 \approx \frac{v^2}{2c^2}$ når $v$ er liten.) Hvorfor går det ikke an å bruke kalkulatoren rett på formelen for $\gamma$?`, svar: r`$\gamma - 1 = \frac{250^2}{2 \cdot (3,00 \cdot 10^8)^2} = 3,5 \cdot 10^{-13}$. På 36 000 s blir det $1,3 \cdot 10^{-8}$ s = 13 ns.
 $\frac{v^2}{c^2} = 7 \cdot 10^{-13}$. Mange kalkulatorer runder $1 - 7 \cdot 10^{-13}$ slik at svaret blir unøyaktig eller nøyaktig 1.` },
     { grad: 4, sp: r`Hvor fort må et romskip gå for at mannskapet skal rekke fram til en stjerne 100 lysår unna på 40 år av sitt eget liv? Hvor lang tid går det på jorda?`, svar: r`$\frac{100}{v} = \gamma \cdot 40$ (med $v$ i $c$ og tid i år). $\frac{100}{40} = 2,5 = \gamma v = \frac{v}{\sqrt{1 - v^2}}$. Da er $v^2 = \frac{6,25}{7,25}$ og $v = 0,928c$. På jorda går det $\frac{100}{0,928} = 108$ år.` },
-    { grad: 5, sp: r`En stang som er 10 m lang i ro, bæres med $0,87c$ gjennom en låve som er 5,0 m lang og har dører i begge ender. Fra låven er stanga 5,0 m og får akkurat plass, så bonden lukker begge dørene samtidig og åpner dem igjen. Men for den som bærer stanga, er det låven som er kort: 2,5 m. Hvordan kan begge ha rett?`, svar: r`Nøkkelordet er «samtidig». For bonden lukkes dørene samtidig. For bæreren gjør de ikke det: Den fremste døra lukkes og åpnes *først*, før fronten av stanga når den, og den bakerste lukkes senere, når den bakerste enden er inne. Stanga er aldri helt inne i låven for bæreren. Begge er enige om det som faktisk skjer: Stanga treffer ingen dør.` }
+    { grad: 5, sp: r`En stang som er 10 m lang i ro, bæres med $0,87c$ gjennom en låve som er 5,0 m lang og har dører i begge ender. Fra låven er stanga 5,0 m og får akkurat plass, så bonden lukker begge dørene samtidig og åpner dem igjen. Men for den som bærer stanga, er det låven som er kort: 2,5 m! Hvordan kan begge ha rett?`, svar: r`Nøkkelordet er «samtidig». For bonden lukkes dørene samtidig. For bæreren gjør de ikke det: Den fremste døra lukkes og åpnes *først*, før fronten av stanga når den, og den bakerste lukkes senere, når den bakerste enden er inne. Stanga er aldri helt inne i låven for bæreren. Begge er enige om det som faktisk skjer: Stanga treffer ingen dør.` }
   ] },
   { navn: "Masse er energi", ferd: ["fy2-energimasse"], km: "KM5122", antall: [1, 1, 1, 1, 1], inn: [
     r`Når tid og lengde må endres, må energi også det. Einstein så dette noen måneder senere samme år og skrev en artikkel på tre sider. Konklusjonen er den mest kjente formelen som finnes, og den sier mer enn folk flest tror.`,
@@ -118,7 +118,7 @@ I all energiomforming endrer massen seg. Når bensin brenner, veier eksosen en t
       r`**Massen som mangler:** $2,01410 + 3,01605 - 4,00260 - 1,00866 = 0,01889$, altså 0,01889 u.`,
       r`**Energien:** $E = mc^2 = 0,01889 \cdot 1,66 \cdot 10^{-27} \cdot (3,00 \cdot 10^8)^2\text{ J} = 2,82 \cdot 10^{-12}\text{ J} = 17,6\text{ MeV}$.`,
       r`**Rimelig?** Å brenne et karbonatom gir omtrent 4 eV. Her får vi fire millioner ganger mer fra noe som er lettere. Bare 0,4 % av massen ble brukt.`] },
-    r`Sola gjør noe lignende med vanlig hydrogen. Den sender ut $3,8 \cdot 10^{26}$ W, og det svarer til $\frac{3,8 \cdot 10^{26}}{c^2} = 4,2 \cdot 10^9$ kg hvert sekund. Sola blir over fire millioner tonn lettere *i sekundet*. Den har holdt på i 4,6 milliarder år og har mistet mindre enn en tusendel.
+    r`Sola gjør noe lignende med vanlig hydrogen. Den sender ut $3,8 \cdot 10^{26}$ W, og det svarer til $\frac{3,8 \cdot 10^{26}}{c^2} = 4,3 \cdot 10^9$ kg hvert sekund. Sola blir over fire millioner tonn lettere *i sekundet*. Den har holdt på i 4,6 milliarder år og har mistet mindre enn en tusendel.
 
 ### Alt eller ingenting
 
@@ -129,7 +129,7 @@ Den eneste måten å hente ut *all* hvileenergien på er å la en partikkel møt
   ], oppg: [
     { grad: 2, sp: r`Et proton har hvileenergien 938 MeV. Finn total energi og kinetisk energi når $\gamma = 1,40$. Hvor fort går det?`, svar: r`$E = 1,40 \cdot 938 = 1313$ MeV. $E_k = 0,40 \cdot 938 = 375$ MeV. $v = c\sqrt{1 - \frac{1}{1,40^2}} = 0,70c$.` },
     { grad: 3, sp: r`I kapittel 4 ga formelen $v = \sqrt{\frac{2eU}{m}}$ farten $0,48c$ for elektroner over 60 kV. Finn den riktige farten. Hvor mange prosent feil var svaret?`, svar: r`$\gamma = 1 + \frac{60}{511} = 1,117$. $v = c\sqrt{1 - \frac{1}{1,117^2}} = 0,446c$. Svaret i kapittel 4 var $\frac{0,484}{0,446} - 1 = 9\,\%$ for høyt.` },
-    { grad: 4, sp: r`Tenk deg et kraftverk som leverer 600 MW døgnet rundt i et helt år. (Ingen norske kraftverk lager så mye.) Hvor stor masse svarer den energien til? En gravitasjonsbølge målt i 2015 kom fra to sorte hull som mistet tre solmasser på under et sekund. Hvor mange slike kraftverk-år er det? (Solmassen er $1,99 \cdot 10^{30}$ kg.)`, svar: r`$E = 600 \cdot 10^6 \cdot 3,16 \cdot 10^7 = 1,9 \cdot 10^{16}$ J. $m = \frac{E}{c^2} = 0,21$ kg.
+    { grad: 4, sp: r`Et helt vanlig norsk kraftverk leverer 600 MW døgnet rundt i et år. Hvor stor masse svarer den energien til? En gravitasjonsbølge målt i 2015 kom fra to sorte hull som mistet tre solmasser på under et sekund. Hvor mange slike kraftverk-år er det? (Solmassen er $1,99 \cdot 10^{30}$ kg.)`, svar: r`$E = 600 \cdot 10^6 \cdot 3,16 \cdot 10^7 = 1,9 \cdot 10^{16}$ J. $m = \frac{E}{c^2} = 0,21$ kg.
 Tre solmasser er $5,97 \cdot 10^{30}$ kg, så det er $2,8 \cdot 10^{31}$ kraftverk-år.` },
     { grad: 5, sp: r`Bevegelsesmengden til en partikkel er $p = \gamma mv$. a) Vis at $E^2 = (pc)^2 + (mc^2)^2$. b) Hva sier formelen om et foton, som har masse null? c) Bruk b) og bevaring av bevegelsesmengde til å forklare hvorfor et elektron og et positron i ro ikke kan bli til *ett* foton.`, svar: r`a) $E^2 - (pc)^2$ $= \gamma^2m^2c^4 - \gamma^2m^2v^2c^2$ $= \gamma^2m^2c^4\left(1 - \frac{v^2}{c^2}\right)$ $= m^2c^4$.
 b) $E = pc$. Et foton har bevegelsesmengde selv om det ikke har masse.
@@ -154,7 +154,7 @@ Hvis fritt fall og ingenting er det samme, hvorfor ikke ta det på alvor? Da er 
     { f: eplefallF(), t: "To beskrivelser av det samme. En akselerasjonsmåler gir den til høyre rett: På eplet viser den null, på stranda 9,81 m/s² oppover." },
     r`Men rett fram i hva? FramSat-1 kommer jo tilbake til samme sted halvannen time senere. Svaret er at **romtida er krum**. Romtid er rommet og tida sett under ett, fire retninger i alt. Masse og energi krummer den, og alt som faller fritt, følger den retteste veien som finnes. To fly som starter ved ekvator og flyr rett nordover, kommer nærmere og nærmere hverandre. Ingen kraft drar i dem. Det er flaten som er krum.
 
-Den **generelle relativitetsteorien** fra 1915 kan oppsummeres i to setninger, etter fysikeren John Wheeler: Masse forteller romtida hvordan den skal krumme. Romtida forteller massen hvordan den skal bevege seg.`,
+Den **generelle relativitetsteorien** fra 1915 kan oppsummeres i to setninger: Masse forteller romtida hvordan den skal krumme. Romtida forteller massen hvordan den skal bevege seg.`,
     { f: F.bilde("romtid", { navn: true }), t: "Et bilde av krum romtid i to retninger i stedet for fire. Alt følger krumningen, også lys." },
     r`Hva med Newton? Han får rett så lenge gravitasjonen er svak og farten lav. Alt vi regnet ut i kapittel 3, gjelder fortsatt. Men Einstein har noen svar som Newton ikke har, og de kan måles:
 
@@ -180,7 +180,7 @@ I en satellitt virker to ting mot hverandre. Høyden gjør at klokka går for fo
     { f: klokkeHoyde(), t: "Lave satellitter går etter, høye går foran. Ved 3200 km høyde går det opp i opp." },
     r`I 2014 havnet to europeiske Galileo-satellitter ved en feil i avlange baner. Forskerne så en mulighet: Klokkene om bord kom nå vekselvis nærmere og lenger fra jorda, to ganger i døgnet, i flere år. I 2018 kunne de vise at klokkene følger Einsteins formel med en nøyaktighet på noen hundretusendeler, fem ganger bedre enn noe forsøk før. En mislykket oppskyting ble til et av de beste forsøkene på gravitasjon som er gjort.`,
     { f: chirpF(), t: "Beregnet signal fra to sorte hull som smelter sammen, i samme størrelse som det første som ble målt, i september 2015. Svingningene varer i to tideler av et sekund." },
-    r`Målingen i 2015 er kanskje den mest utrolige som er gjort. Hver arm i detektorene er 4 km lang, og de endret lengde med omtrent en tusendel av bredden til et proton. De to sorte hullene var på 35,6 og 30,6 solmasser. Etterpå var det ett på 63,1. De tre som manglet, var blitt til bølger.`,
+    r`Målingen i 2015 er kanskje den mest utrolige som er gjort. Hver arm i detektorene er 4 km lang, og de endret lengde med mindre enn en tusendel av bredden til et proton. De to sorte hullene var på 36 og 31 solmasser. Etterpå var det ett på 63. De tre som manglet, var blitt til bølger.`,
     { feil: r`Mange tror at et sort hull suger til seg alt rundt seg.`, rett: r`På avstand er gravitasjonen den samme som fra en stjerne med samme masse. Ble sola byttet ut med et sort hull på én solmasse, ville jorda gått videre i samme bane. Det ville bare blitt mørkt.` }
   ], oppg: [
     { grad: 2, sp: r`To nøyaktige klokker står i et hus, den ene 10 m over den andre. Hvor mye går den øverste foran på et år ($3,16 \cdot 10^7$ s)? Hvilken nøyaktighet må klokkene ha for at du skal merke det på ett døgn?`, svar: r`$\frac{gh}{c^2} = \frac{9,81 \cdot 10}{9,0 \cdot 10^{16}} = 1,1 \cdot 10^{-15}$. På et år 34 ns. For å merke det må klokkene ikke gå mer feil enn omtrent $10^{-15}$, under 0,1 ns i døgnet. De beste atomklokkene klarer langt bedre.` },
@@ -200,7 +200,7 @@ b) Forskjellen i start kan være noen sekunder, kanskje flere, men det er fortsa
 - Er farten under en tidel av lysfarten, er $\gamma$ under 1,005. Regn klassisk.
 - $\gamma = 2$ betyr at den kinetiske energien er like stor som hvileenergien.
 - Klokka som er med på reisen, viser alltid minst.`,
-    { f: F.bilde("tvilling", { navn: true }), t: "Fire år yngre etter ti år. Målt hjemmefra er stjerna 4,0 lysår unna. For den som reiste, var det 2,4 lysår hver vei." },
+    { f: F.bilde("tvilling", { navn: true }), t: "Fire år yngre etter ti år. Finn avstanden, både for den som ble hjemme, og for den som reiste." },
     { eks: r`Klokka i FramSat-1 går 23 µs etter i døgnet. Vis det, når baneradien er $6,936 \cdot 10^6$ m.`, navn: "Klokka i studentsatellitten", los: [
       r`**Farten:** $v^2 = \frac{GM}{r}$, så $\frac{v^2}{2c^2} = \frac{GM}{2rc^2} = \frac{3,98 \cdot 10^{14}}{2 \cdot 6,936 \cdot 10^6 \cdot 9,0 \cdot 10^{16}} = 3,19 \cdot 10^{-10}$.`,
       r`**Høyden:** $\frac{GM}{c^2}\left(\frac{1}{R} - \frac{1}{r}\right)$ $= 4,42 \cdot 10^{-3} \cdot 1,28 \cdot 10^{-8} = 5,7 \cdot 10^{-11}$.`,

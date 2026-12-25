@@ -58,7 +58,7 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
       { grad: 5, sp: D`CO₂-nivået på Mauna Loa var 316,91 i 1960, 338,76 i 1980, 369,71 i 2000 og 414,21 i 2020. Undersøk om veksten er lineær, eksponentiell eller noe annet. Hva kan du si om verdien *minus* 280, som omtrent var nivået før industrialiseringen?`, svar: D`Økningen på 20 år er 21,9, 31,0 og 44,5, så den er ikke lineær. Forholdet mellom verdiene er 1,069, 1,091 og 1,120, så den er ikke eksponentiell heller. Minus 280 får vi 36,9, 58,8, 89,7 og 134,2 med forhold 1,59, 1,53 og 1,50. Det er nesten fast, så *tillegget* har vokst nær eksponentielt, med litt over 2 % i året.` }
     ] },
 /* ---------------------------------------------------------------- 10B */
-  { navn: "Vekst med fast prosent", ferd: ["m13-eksponentiell"], antall: [1, 1, 1, 1, 1], inn: [
+  { navn: "Vekst med fast prosent", ferd: ["m13-eksponentiell"], antall: [1, 1, 1, 1, 0], inn: [
       D`Solceller sto for 256 terawattimer av verdens strøm i 2015. I 2025 var det 2779. (Kilder: Ember og Our World in Data. En terawattime er en milliard kilowattimer.) Deler vi hvert år på det forrige, får vi 1,28, 1,36, 1,29, 1,21, 1,22, 1,24, 1,26, 1,25, 1,29 og 1,30. Tallene hopper litt, men de holder seg rundt 1,27. Omtrent like mange *prosent* hvert år betyr eksponentiell vekst.`,
       { f: graf({ x: [-1, 11], y: [0, 3000], steg: 1, stegY: 500, b: 420, h: 280, xnavn: "t", ynavn: "TWh", f: [{ f: t => 256 * Math.exp(.2385 * t), farge: "rod", fra: 0, til: 10.2 }], punkt: pk(SOL) }), t: D`Strøm fra sola i verden, $t$ år etter 2015, og modellen $N(t)=256e^{0,2385t}$.` },
       { regel: D`En eksponentiell modell kan skrives $N(t)=N_0\cdot b^t$ eller $N(t)=N_0\cdot e^{kt}$, der $k=\ln(b)$.
