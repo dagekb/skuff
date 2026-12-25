@@ -24,8 +24,9 @@ if (er_post()) {
         else {
             $ny = password_hash($p, PASSWORD_DEFAULT);
             q('UPDATE ol_brukere SET pass_hash = ? WHERE id = ?', [$ny, $b['id']]);
-            $_SESSION['pm'] = passordmerke($ny); // denne økten fortsetter, de andre logges ut
+            $husket = isset(enhet_kontoer()[(int)$b['id']]);
             q('DELETE FROM ol_nokler WHERE bruker_id = ?', [$b['id']]);
+            logg_inn((int)$b['id'], $husket); // denne enheten fortsetter, de andre logges ut
             flash('Passordet er endret.');
         }
     } elseif ($gjor === 'slett') {

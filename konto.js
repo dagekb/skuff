@@ -8,6 +8,7 @@
    2. Spillene lagres på brukeren: alt i localStorage som passer med SPILL. Lærespillene for barn har sin egen
       fletting (barn/synk.js). Bytter man bruker på en enhet, legges den forriges spill til side.
    3. Resultatene fra ferdige spill huskes på brukeren: window.KONTO?.resultat("sjakk", "Vant …", {…}).
+   4. Flere kontoer kan være pålogget på samme enhet, og KONTO.velger() bytter mellom dem. Under 18 år: se «skjult» i svaret fra tjenesten.
    Besøk, tid og trykk registreres IKKE. Alt her er til for at folk skal finne igjen det de gjorde sist.
    ============================================================ */
 window.KONTO = (() => {
@@ -26,18 +27,27 @@ window.KONTO = (() => {
   // Rydder etter den første utgaven, som førte logg.
   ["skuff-enhet-id", "skuff-konto-sett", "skuff-logg-ko"].forEach(k => sett(k));
 
+  const som = () => meg.id ? "&som=" + meg.id : ""; // hvem siden tror den lagrer for. Tjenesten sier nei hvis noen har byttet i en annen fane.
   async function kall(gjor, data) {
-    let r; try { r = await fetch(API + "?gjor=" + gjor, { credentials: "include", cache: "no-store", ...(data ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) } : {}) }); } catch (e) { throw Error("Fikk ikke kontakt. Sjekk nettet og prøv igjen."); }
-    const d = await r.json().catch(() => null); if (!d || !d.ok) throw Error(d && d.feil || "Noe gikk galt. Prøv igjen."); return d;
+    let r; try { r = await fetch(API + "?gjor=" + gjor + (data ? som() : ""), { credentials: "include", cache: "no-store", ...(data ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) } : {}) }); } catch (e) { throw Error("Fikk ikke kontakt. Sjekk nettet og prøv igjen."); }
+    const d = await r.json().catch(() => null); if (!d || !d.ok) throw Object.assign(Error(d && d.feil || "Noe gikk galt. Prøv igjen."), { passord: !!(d && d.passord) }); return d;
   }
 
   /* ---------- hvem er dette? ---------- */
-  const KO = "skuff-resultat-ko"; let meg = lesJ("skuff-konto", {}), ko = lesJ(KO, []);
+  const KO = "skuff-resultat-ko"; let meg = lesJ("skuff-konto", {}), runde = 0;
+  // Resultater som ikke er sendt ennå, ligger per bruker, så de aldri havner hos den neste.
+  function hentKo(id) { let m = lesJ(KO, {}); if (Array.isArray(m)) m = {}; const u = id && m[id] || []; delete m[id]; sett(KO, Object.keys(m).length ? JSON.stringify(m) : null); return u; }
+  function gjemKo() { if (!meg.id) return; const alt = ko; hentKo(meg.id); if (alt.length) sett(KO, JSON.stringify({ ...lesJ(KO, {}), [meg.id]: alt })); }
+  let ko = hentKo(meg.id);
   function husk(d) {
-    if ((d.innlogget ? d.id : 0) !== (meg.id || 0)) ko = []; // det den forrige gjorde, skal ikke stå på den nye
-    meg = { id: d.innlogget ? d.id : 0, navn: d.navn || "", status: d.status || "", admin: !!d.admin, eier: !!d.eier, omraader: d.omraader || [], pin: d.pin !== undefined ? d.pin : meg.pin };
-    sett("skuff-konto", JSON.stringify(meg)); if (meg.id) byttBruker(meg.id); document.dispatchEvent(new Event("konto"));
+    const id = d.innlogget ? d.id : 0; if (id !== (meg.id || 0)) { gjemKo(); ko = hentKo(id); if (meg.under18) sett("skuff_pin"); try { ["skuff-spill-lastet", "skuff-synk-lastet"].forEach(k => sessionStorage.removeItem(k)); } catch (e) { } } // etter en på under 18 må pinkoden tastes på nytt
+    meg = { id, navn: d.navn || "", status: d.status || "", admin: !!d.admin, eier: !!d.eier, omraader: d.omraader || [], mangler: !!d.mangler, under18: !!d.under18, skjult: d.skjult || [], kontoer: d.kontoer || [], pin: d.pin !== undefined ? d.pin : meg.pin };
+    sett("skuff-konto", JSON.stringify(meg)); if (id) byttBruker(id); document.dispatchEvent(new Event("konto"));
   }
+  // Har noen byttet konto i en annen fane, starter denne på nytt. Det siden har i minnet, hører til den forrige og skal ikke lagres.
+  // Ikke på Trading: der kan det gå ekte handel, og ingenting av det lagres på kontoen.
+  function paaNytt() { try { Storage.prototype.setItem = () => { }; } catch (e) { } location.reload(); }
+  function sjekkByttet() { const d = lesJ("skuff-konto"); if (PAA && d && OMR !== "trading" && (d.id || 0) !== (meg.id || 0)) paaNytt(); }
   // Slapp vi inn på feil grunnlag, eller har tilgangen endret seg, lastes siden på nytt. Høyst fire ganger på 15 sekunder, så det aldri går i ring.
   function vurder() {
     if (!MUR) return false; const ny = MUR.avgjor(), inne = s => s === "ok" || s === "egen"; if (inne(ny) === inne(MUR.svar)) { if (ny !== MUR.svar && !inne(ny)) { MUR.svar = ny; visMur(); } return false; }
@@ -51,48 +61,88 @@ window.KONTO = (() => {
 .ko .ko-kn.lys{background:none;color:var(--pm-fg,var(--fg));border-color:var(--pm-dempet,var(--muted))}.ko .ko-lenker{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin-top:10px}
 .ko .ko-l{min-height:44px;padding:0 4px;display:inline-flex;align-items:center;border:0;background:none;color:var(--pm-fg,var(--fg));font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .ko .ko-feil{margin:0;min-height:0;color:var(--pm-feil,var(--feil));font-weight:600}.ko .ko-feil:empty{display:none}.ko .ko-to{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ko .ko-to>*{min-width:0}.ko .ko-t{margin:0 0 14px;color:var(--pm-fg,var(--fg));text-align:center}
-.ko .ko-liten{margin:14px 0 0;font-size:14px;color:var(--pm-dempet,var(--muted));text-align:center}.ko :focus-visible{outline:3px solid var(--pm-aksent,var(--accent));outline-offset:2px}`;
+.ko .ko-liten{margin:14px 0 0;font-size:14px;color:var(--pm-dempet,var(--muted));text-align:center}.ko :focus-visible{outline:3px solid var(--pm-aksent,var(--accent));outline-offset:2px}
+.ko input[type=date]{-webkit-appearance:none;appearance:none;display:block;text-align:left}.ko input::-webkit-date-and-time-value{text-align:left}
+.ko-kontoer{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}.ko-kontoer form{margin:10px 0 6px}
+.ko .ko-konto{width:100%;min-height:56px;display:flex;align-items:center;gap:12px;padding:8px 14px 8px 10px;border:1px solid var(--pm-linje,var(--line));border-radius:12px;background:var(--pm-kort,var(--card));color:var(--pm-fg,var(--fg));font:inherit;text-align:left;cursor:pointer}
+.ko .ko-konto:hover{border-color:var(--pm-dempet,var(--muted))}.ko .ko-konto[aria-current]{border-color:var(--pm-aksent,var(--accent));box-shadow:inset 0 0 0 1px var(--pm-aksent,var(--accent));cursor:default}
+.ko-konto i{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--pm-linje,var(--line));font-style:normal;font-weight:700}.ko-konto b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ko-konto small{flex:none;font-size:14px;color:var(--pm-dempet,var(--muted))}
+.ko-ark{box-sizing:border-box;width:min(400px,calc(100% - 32px));max-height:calc(100dvh - 48px);overflow-y:auto;margin:auto;padding:20px;border:1px solid var(--pm-linje,var(--line));border-radius:16px;background:var(--pm-bg,var(--bg));color:var(--pm-fg,var(--fg));box-shadow:0 12px 40px rgba(0,0,0,.25);animation:none;transform:none;font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left}.ko-ark::backdrop{backdrop-filter:none;background:rgba(20,15,10,.55)}
+.ko-ark h2{margin:0;padding:0;font:700 20px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:-.01em;text-transform:none;color:inherit}.ko-ark header{display:flex;justify-content:space-between;align-items:center;margin:0 0 12px;padding:0}.ko-ark .ko-kontoer,.ko-ark li{margin:0;padding:0}.ko-ark .ko-lukk{width:44px;height:44px;margin:-6px -8px -6px 0;border:0;border-radius:50%;background:none;color:inherit;font-size:24px;line-height:1;cursor:pointer}`;
   let harStil = false; const stil = () => { if (harStil) return; harStil = true; const s = el("style"); s.textContent = STIL; document.head.append(s); };
   const knapp = (tekst, klasse, gjor) => { const b = el("button", klasse, tekst); b.type = "button"; b.onclick = gjor; return b; };
   function skjema(sted, ferdig, mer = []) { // tegner «Logg inn» i sted, og bytter til «Lag konto» og tilbake
     stil(); let ny = false; const felt = (navn, tekst, type, auto) => { const l = el("label", "", tekst), i = el("input"); i.name = navn; i.type = type; i.autocomplete = auto; i.required = true; i.maxLength = 190; if (type === "text" && navn === "epost") { i.autocapitalize = "none"; i.spellcheck = false; i.inputMode = "email"; } l.append(i); return l; };
     const tegn = fokus => {
       const f = el("form"), feil = el("p", "ko-feil"), kn = el("button", "ko-kn", ny ? "Lag konto" : "Logg inn"); feil.setAttribute("role", "alert");
-      if (ny) { const to = el("div", "ko-to"); to.append(felt("fornavn", "Fornavn", "text", "given-name"), felt("etternavn", "Etternavn", "text", "family-name")); f.append(to, felt("epost", "E-post", "email", "email"), felt("passord", "Passord, minst 8 tegn", "password", "new-password")); f.passord.minLength = 8; }
+      if (ny) { const to = el("div", "ko-to"); to.append(felt("fornavn", "Fornavn", "text", "given-name"), felt("etternavn", "Etternavn", "text", "family-name")); f.append(to, felt("epost", "E-post", "email", "email"), datofelt(), felt("passord", "Passord, minst 8 tegn", "password", "new-password")); f.passord.minLength = 8; }
       else f.append(felt("epost", "E-post eller brukernavn", "text", "username"), felt("passord", "Passord", "password", "current-password"));
-      f.append(feil, kn); f.onsubmit = async e => { e.preventDefault(); feil.textContent = ""; kn.disabled = true; kn.textContent = "Et øyeblikk …"; try { const d = await kall(ny ? "ny" : "inn", Object.fromEntries(new FormData(f))); husk(d); ferdig(d); } catch (x) { feil.textContent = x.message; kn.disabled = false; kn.textContent = ny ? "Lag konto" : "Logg inn"; } };
+      f.append(feil, kn); f.onsubmit = async e => { e.preventDefault(); feil.textContent = ""; kn.disabled = true; kn.textContent = "Et øyeblikk …"; try { await lever(); const d = await kall(ny ? "ny" : "inn", Object.fromEntries(new FormData(f))); runde++; husk(d); ferdig(d); } catch (x) { feil.textContent = x.message; kn.disabled = false; kn.textContent = ny ? "Lag konto" : "Logg inn"; } };
       const l = el("div", "ko-lenker"); l.append(knapp(ny ? "Jeg har en konto" : "Lag konto", "ko-l", () => { ny = !ny; tegn(true); })); if (!ny) { const g = el("a", "ko-l", "Glemt passord?"); g.href = ROT + "/glemtpassord/?til=konto"; l.append(g); } for (const m of mer) l.append(m());
       sted.classList.add("ko"); sted.replaceChildren(f, l, el("p", "ko-liten", "Kontoen gjelder hele skuff.no og ønskelisten, og husker spillene dine til neste gang.")); if (fokus) f.querySelector("input").focus();
     }; tegn(false);
   }
 
+  /* ---------- fødselsdatoen ---------- */
+  function datofelt() { const l = el("label", "", "Fødselsdato"), i = el("input"); i.name = "fodt"; i.type = "date"; i.autocomplete = "bday"; i.required = true; i.min = new Date().getFullYear() - 119 + "-01-01"; i.max = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10); l.append(i); return l; }
+  function fodtskjema(ferdig) {
+    stil(); const f = el("form"), feil = el("p", "ko-feil"), kn = el("button", "ko-kn", "Lagre"); feil.setAttribute("role", "alert"); f.append(datofelt(), feil, kn);
+    f.onsubmit = async e => { e.preventDefault(); feil.textContent = ""; kn.disabled = true; try { const d = await kall("fodt", { fodt: f.fodt.value }); husk(d); ferdig(d); } catch (x) { feil.textContent = x.message; kn.disabled = false; } }; return f;
+  }
+
+  /* ---------- flere kontoer på samme enhet ---------- */
+  const lever = () => Promise.all([sendSpill(true), tomKo(true)]).catch(() => { }); // det siste til den som er inne, før noen andre tar over
+  async function bytt(id, passord) { await lever(); const d = await kall("bytt", passord ? { id, passord } : { id }); runde++; husk(d); paaNytt(); }
+  function kontoliste(sted, mer = []) { // hvem som er pålogget her. mer: flere lenker under listen
+    stil(); const ul = el("ul", "ko-kontoer"), feil = el("p", "ko-feil"), l = el("div", "ko-lenker"); feil.setAttribute("role", "alert");
+    const rad = (k, naa) => {
+      const li = el("li"), b = knapp("", "ko-konto", null); b.append(el("i", "", (k.navn || "?").trim()[0].toUpperCase()), el("b", "", k.navn), el("small", "", naa ? "I bruk nå" : k.laast ? "Passord" : "")); b.firstChild.setAttribute("aria-hidden", "true"); li.append(b); if (naa) { b.setAttribute("aria-current", "true"); return li; }
+      const spor = () => { // en voksen konto, åpnet fra en på under 18
+        if (li.children[1]) return li.children[1].remove(); ul.querySelectorAll("form").forEach(x => x.remove()); const f = el("form"), lb = el("label", "", "Passordet til " + k.navn), i = el("input"), fe = el("p", "ko-feil"), kn = el("button", "ko-kn", "Bytt til " + k.navn); i.type = "password"; i.name = "passord"; i.autocomplete = "current-password"; i.required = true; fe.setAttribute("role", "alert"); lb.append(i); f.append(lb, fe, kn);
+        f.onsubmit = async e => { e.preventDefault(); fe.textContent = ""; kn.disabled = true; try { await bytt(k.id, i.value); } catch (x) { fe.textContent = x.message; kn.disabled = false; i.select(); } }; li.append(f); i.focus();
+      };
+      b.onclick = async () => { feil.textContent = ""; if (k.laast) return spor(); b.disabled = true; b.lastChild.textContent = "Bytter …"; try { await bytt(k.id); } catch (x) { b.disabled = false; b.lastChild.textContent = ""; if (x.passord) spor(); else feil.textContent = x.message; } }; return li;
+    };
+    if (meg.id) ul.append(rad(meg, true)); ul.append(...(meg.kontoer || []).map(k => rad(k)));
+    l.append(knapp(meg.id ? "Legg til konto" : "Bruk en annen konto", "ko-l", () => { skjema(sted, paaNytt, [() => knapp("Avbryt", "ko-l", () => kontoliste(sted, mer))]); sted.querySelector("input").focus(); })); for (const m of mer) l.append(m());
+    sted.classList.add("ko"); sted.replaceChildren(ul, feil, l);
+  }
+  function velger() { // åpnes fra navnet på forsiden og kontosiden, og fra låsen
+    stil(); const d = el("dialog", "ko-ark"), h = el("header"), lukk = knapp("×", "ko-lukk", () => d.close()), inni = el("div"), ut = alle => async () => { try { if (await loggUt(alle)) paaNytt(); } catch (e) { inni.querySelector(".ko-feil").textContent = e.message; } }; lukk.setAttribute("aria-label", "Lukk"); d.setAttribute("aria-label", "Bytt konto"); h.append(el("h2", "", "Bytt konto"), lukk);
+    kontoliste(inni, [...(OMR === "konto" || MUR && MUR.boks ? [] : [() => { const a = el("a", "ko-l", "Min konto"); a.href = "/konto/"; return a; }]), () => knapp("Logg ut", "ko-l", ut(false)), ...((meg.kontoer || []).length ? [() => knapp("Logg ut alle", "ko-l", ut(true))] : [])]);
+    d.append(h, inni); d.onclick = e => { if (e.target === d) d.close(); }; d.onclose = () => d.remove(); (document.getElementById("pinmur") || document.body).append(d); d.showModal();
+  }
+
   /* ---------- muren (pinmur.js lager den, her fylles den) ---------- */
-  async function loggUt() {
-    await Promise.all([sendSpill(true), tomKo(true)]).catch(() => { }); if (["livsplan_sky", "matplan_sky", "penger_sky"].some(k => (lesJ(k, {}) || {}).ulagret) && !confirm("Noen endringer i Livsplanleggeren er ikke lagret ennå, og blir borte. Logge ut likevel?")) return false;
-    await kall("ut", {}); ["livsplan_v1", "livsplan_sky", "livsplan_vaer", "matplan_v1", "matplan_sky", "penger_v1", "penger_sky", "lpl_merke", "lpl_monster", "lpl_laast", "lpl_laas_feil", "lpl_varsling", "lpl_inn"].forEach(k => sett(k)); husk({ innlogget: false }); return true;
+  async function loggUt(alle) {
+    await lever(); if (["livsplan_sky", "matplan_sky", "penger_sky"].some(k => (lesJ(k, {}) || {}).ulagret) && !confirm("Noen endringer i Livsplanleggeren er ikke lagret ennå, og blir borte. Logge ut likevel?")) return false;
+    const d = await kall("ut", alle ? { alle: true } : {}); runde++; ["livsplan_v1", "livsplan_sky", "livsplan_vaer", "matplan_v1", "matplan_sky", "penger_v1", "penger_sky", "lpl_merke", "lpl_monster", "lpl_laast", "lpl_laas_feil", "lpl_varsling", "lpl_inn"].forEach(k => sett(k)); husk({ innlogget: false, kontoer: d.kontoer }); return true;
   }
   function visMur() {
-    if (!MUR || !MUR.boks) return; stil(); const b = MUR.boks, s = MUR.svar, p = MUR.pin && meg.pin !== false, pinl = () => knapp("Bruk pinkode", "ko-l", () => MUR.visPin()), byttk = () => knapp("Bytt konto", "ko-l", async () => { if (await loggUt().catch(() => false)) location.reload(); });
+    if (!MUR || !MUR.boks) return; stil(); const b = MUR.boks, s = MUR.svar, p = MUR.pin && meg.pin !== false, pinl = () => knapp("Bruk pinkode", "ko-l", () => MUR.visPin()), byttk = () => knapp("Bytt konto", "ko-l", velger), hjem = () => { const f = el("a", "ko-l", "Til forsiden"); f.href = "/"; return f; };
     MUR.visKonto(); b.className = "pm-konto ko";
-    if (s === "inn") return skjema(b, () => { if (!vurder()) { MUR.svar = MUR.avgjor(); visMur(); } }, p ? [pinl] : []);
+    if (s === "inn") return (meg.kontoer || []).length ? kontoliste(b, p ? [pinl] : []) : skjema(b, paaNytt, p ? [pinl] : []);
     const t = el("p", "ko-t"), l = el("div", "ko-lenker"), kn = [];
-    if (s === "nekt") { t.textContent = `Hei, ${meg.navn}! Du har ikke tilgang til ${NAVN[OMR] || "denne siden"}.`; const be = knapp("Be om tilgang", "ko-kn", async () => { be.disabled = true; try { await kall("be", { omraade: OMR }); be.textContent = "Eieren har fått beskjed"; } catch (e) { be.disabled = false; be.textContent = e.message; } }); kn.push(be); const f = el("a", "ko-l", "Til forsiden"); f.href = "/"; l.append(f); }
+    if (s === "fodt") { t.textContent = `Hei, ${meg.navn}! Når er du født?`; const f = fodtskjema(paaNytt); f.insertBefore(el("p", "ko-liten", "Noen sider er bare for dem over 18 år. Du kan ikke endre datoen selv etterpå."), f.lastChild); l.append(byttk()); return b.replaceChildren(t, f, l); }
+    if (s === "ung") { t.textContent = `${NAVN[OMR] || "Denne siden"} er bare for dem over 18 år.`; l.append(hjem(), byttk()); return b.replaceChildren(t, l); }
+    if (s === "nekt") { t.textContent = `Hei, ${meg.navn}! Du har ikke tilgang til ${NAVN[OMR] || "denne siden"}.`; const be = knapp("Be om tilgang", "ko-kn", async () => { be.disabled = true; try { await kall("be", { omraade: OMR }); be.textContent = "Eieren har fått beskjed"; } catch (e) { be.disabled = false; be.textContent = e.message; } }); kn.push(be); l.append(hjem()); }
     else if (s === "sperret") t.textContent = "Kontoen din er stengt for skuff.no. Snakk med eieren hvis det er feil.";
     else { t.textContent = meg.eier ? `Hei, ${meg.navn}! Bekreft at adressen er din, så får du adminrettigheter.` : `Hei, ${meg.navn}! Eieren må slippe deg inn først. Vi har sagt fra.`; if (meg.eier) kn.push(knapp("Gå til kontoen min", "ko-kn", () => { location.href = "/konto/"; })); else { if (meg.status === "ny") kall("be", {}).catch(() => { }); kn.push(knapp("Sjekk igjen", "ko-kn", () => location.reload())); } if (p) l.append(pinl()); }
     l.append(byttk()); b.replaceChildren(t, ...kn, l);
   }
 
   /* ---------- resultatene ---------- */
-  let sender = false; if (!Array.isArray(ko)) ko = []; sett(KO);
+  let sender = false;
   // Det som skal sendes, ligger i minnet. Uten nett legges det i nettleseren til neste gang. Tas ut av køen før det sendes, så ingenting kommer to ganger.
   async function tomKo(slutt) {
-    if (!PAA || !meg.id || !ko.length || sender && !slutt) return; if (slutt && navigator.onLine === false) return void sett(KO, JSON.stringify(ko)); sender = true; const del = ko.splice(0, 40), naa = Date.now(), hvem = meg.id; let bra = false;
-    try { const r = await fetch(API + "?gjor=resultat", { method: "POST", credentials: "include", keepalive: !!slutt, headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ resultater: del.map(({ t, ...h }) => ({ ...h, alder: Math.max(0, Math.round((naa - t) / 1000)) })) }) }); bra = r.ok || r.status === 400; } catch (e) { }
-    sender = false; if (!bra && hvem === meg.id) { ko = [...del, ...ko].slice(-300); if (slutt) sett(KO, JSON.stringify(ko)); }
+    if (!PAA || !meg.id || !ko.length || sender && !slutt) return; if (slutt && navigator.onLine === false) return void gjemKo(); sender = true; const del = ko.splice(0, 40), naa = Date.now(), hvem = meg.id; let bra = false;
+    try { const r = await fetch(API + "?gjor=resultat" + som(), { method: "POST", credentials: "include", keepalive: !!slutt, headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ resultater: del.map(({ t, ...h }) => ({ ...h, alder: Math.max(0, Math.round((naa - t) / 1000)) })) }) }); bra = r.ok || r.status === 400; } catch (e) { }
+    sender = false; if (bra && hvem === meg.id && hent(KO)) gjemKo(); if (!bra && hvem === meg.id) { ko = [...del, ...ko].slice(-300); if (slutt) gjemKo(); }
   }
   // id: gjør at et parti som allerede er meldt, ikke meldes igjen når siden lastes på nytt
   function resultat(spill, tekst, data, id) {
-    if (!PAA || !meg.id) return; if (id) { const k = sum(spill + "|" + id); let sett_ = lesJ("skuff-resultat-sett", []); if (!Array.isArray(sett_)) sett_ = []; if (sett_.includes(k)) return; sett("skuff-resultat-sett", JSON.stringify([...sett_, k].slice(-40))); }
+    if (!PAA || !meg.id) return; if (id) { const k = sum(meg.id + "|" + spill + "|" + id); let sett_ = lesJ("skuff-resultat-sett", []); if (!Array.isArray(sett_)) sett_ = []; if (sett_.includes(k)) return; sett("skuff-resultat-sett", JSON.stringify([...sett_, k].slice(-40))); }
     ko.push({ tekst: String(tekst || "").slice(0, 200), side: location.pathname, t: Date.now(), data: { spill, ...data } }); setTimeout(tomKo, 300);
   }
 
@@ -109,11 +159,11 @@ window.KONTO = (() => {
     let byttet = false; if (!PAA) return; const GR = [[META, spillnokler, 0], ["skuff-synk", () => BARN, 0], ["livsplan_sky", () => ["livsplan_v1", "livsplan_vaer", "lpl_merke", "lpl_monster", "lpl_laast", "lpl_laas_feil"], 1], ["matplan_sky", () => ["matplan_v1"], 1], ["penger_sky", () => ["penger_v1"], 1]];
     for (const [m, nokler, privat] of GR) {
       const gml = lesJ(m, {}), eier = +gml.bruker || 0; const gjemt = "skuff-gjemt-" + id + "-" + m, tilbake = () => { const mine = lesJ(gjemt); if (!mine) return; Object.entries(mine).forEach(([k, v]) => hent(k) === null && sett(k, v)); sett(gjemt); byttet = true; };
-      if (!eier) tilbake(); if (!eier || eier === id) continue; const alle = [m, ...nokler()].filter(k => hent(k) !== null), pakke = {}; let ta = privat && !gml.ulagret ? [] : alle;
+      if (!eier) tilbake(); if (!eier || eier === id) continue; const alle = [m, ...nokler()].filter(k => hent(k) !== null), pakke = {}; let ta = privat && !gml.ulagret ? alle.filter(k => /^lpl_(monster|laast|laas_feil)$/.test(k)) : alle; // skjermlåsen finnes bare her, planene ligger på brukeren
       if (m === META) { meta = lesMeta(); ta = alle.filter(k => k !== m && endret(k)); if (ta.length) pakke[m] = JSON.stringify({ bruker: eier, versjon: -1 }); } // resten ligger alt på brukeren, og hentes derfra
       for (const k of ta) if (k !== m || !pakke[m]) pakke[k] = hent(k); if (ta.length && !sett("skuff-gjemt-" + eier + "-" + m, JSON.stringify(pakke))) continue; byttet = true; alle.forEach(k => sett(k)); tilbake();
     }
-    if (byttet) { meta = lesMeta(); if (MUR && (MUR.svar === "ok" || MUR.svar === "egen")) location.reload(); }
+    if (byttet) { meta = lesMeta(); if (MUR && (MUR.svar === "ok" || MUR.svar === "egen")) paaNytt(); }
   }
   // Begge er endret siden sist. Rekorder og rom slås sammen, ellers vinner det som er her nå.
   function flett(k, her, der) {
@@ -128,7 +178,7 @@ window.KONTO = (() => {
     try {
       const fra = sendSpill.sist && sendSpill.sist.versjon === meta.versjon ? sendSpill.sist : await hentSpill(), deler = { ...fra.deler }, naa = Date.now(), ut = {}, skriv = {};
       for (const k of nye) { let t = hent(k); if (deler[k] && deler[k].tid !== meta.tid[k]) { const f = flett(k, t, deler[k].data); if (f !== t) { t = f; skriv[k] = f; } } deler[k] = { tid: naa, data: t }; ut[k] = t; }
-      const body = JSON.stringify({ versjon: fra.versjon, data: { v: 1, deler } }), r = await fetch(LAGER + "&gjor=lagre", { method: "POST", credentials: "include", cache: "no-store", headers: { "Content-Type": "application/json" }, body, keepalive: document.visibilityState === "hidden" && body.length < 60000 }), d = await r.json().catch(() => ({}));
+      const body = JSON.stringify({ versjon: fra.versjon, data: { v: 1, deler } }), r = await fetch(LAGER + "&gjor=lagre" + som(), { method: "POST", credentials: "include", cache: "no-store", headers: { "Content-Type": "application/json" }, body, keepalive: document.visibilityState === "hidden" && body.length < 60000 }), d = await r.json().catch(() => ({}));
       if (r.status === 409 && !igjen) { sendSpill.sist = null; meta.versjon = -1; return await sendSpill(true, true); } if (!r.ok || !d.ok) { sistSendt = Date.now() + 3e5; return; }
       for (const k in ut) { if (skriv[k] && !rort) sett(k, skriv[k]); meta.sum[k] = sum(skriv[k] && rort ? hent(k) || "" : ut[k]); meta.tid[k] = naa; } meta.versjon = d.versjon; meta.ufullt = Object.keys(deler).some(k => SPILL.test(k) && deler[k].tid !== meta.tid[k]); sendSpill.sist = { versjon: d.versjon, deler }; skrivMeta(); document.dispatchEvent(new Event("konto-lagret"));
     } catch (e) { } finally { spillopptatt = false; }
@@ -145,16 +195,18 @@ window.KONTO = (() => {
 
   /* ---------- forsiden viser bare det man har tilgang til ---------- */
   function forside() {
-    document.querySelectorAll("[data-konto-navn]").forEach(e => { e.textContent = meg.id ? meg.navn || "Konto" : "Logg inn"; }); if (OMR !== "" || !meg.id || meg.status !== "aktiv" || meg.admin || meg.omraader.includes("alt") || !MUR) return;
-    document.querySelectorAll('main li a[href^="/"]').forEach(a => { const o = MUR.omraadeFor(a.getAttribute("href")); a.parentElement.hidden = !!o && o !== "konto" && !meg.omraader.includes(o); });
+    document.querySelectorAll("[data-konto-navn]").forEach(e => { e.textContent = meg.id ? meg.navn || "Konto" : "Logg inn"; const a = e.closest("a"); if (a) { a.toggleAttribute("data-inne", !!meg.id); a.onclick = meg.id && PAA ? v => { v.preventDefault(); velger(); } : null; meg.id ? a.setAttribute("aria-haspopup", "dialog") : a.removeAttribute("aria-haspopup"); } });
+    if (OMR !== "" || !meg.id || !MUR) return; const alt = meg.status !== "aktiv" || meg.admin || meg.omraader.includes("alt"), skjult = meg.skjult || [];
+    document.querySelectorAll('main li a[href^="/"]').forEach(a => { const o = MUR.omraadeFor(a.getAttribute("href")); a.parentElement.hidden = !!o && o !== "konto" && (skjult.includes(o) || !alt && !meg.omraader.includes(o)); });
   }
   async function start() {
     if (MUR && PAA) MUR.vedVis = visMur; const klar = () => { forside(); if (PAA && MUR && MUR.boks) visMur(); }; if (document.readyState === "loading") addEventListener("DOMContentLoaded", klar); else klar(); if (!PAA) return;
     for (const h of ["pointerdown", "keydown"]) addEventListener(h, () => { rort = true; }, { once: true, capture: true });
-    const ut = () => { tomKo(true); sendSpill(true); }; document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") ut(); }); addEventListener("pagehide", () => tomKo(true)); addEventListener("online", () => tomKo());
+    const ut = () => { tomKo(true); sendSpill(true); }; document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") ut(); else sjekkByttet(); }); addEventListener("pagehide", () => tomKo(true)); addEventListener("online", () => tomKo());
+    addEventListener("storage", e => { if (e.key === "skuff-konto" || e.key === null) sjekkByttet(); }); addEventListener("pageshow", e => { if (e.persisted) sjekkByttet(); });
     setInterval(() => { if (document.visibilityState === "visible") { sendSpill(); tomKo(); } }, 5000);
-    try { const d = await kall("hvem"); husk(d); if (vurder()) return; forside(); if (meg.id && (!MUR || /^(ok|egen)$/.test(MUR.svar))) hentNytt(d.spill); tomKo(); } catch (e) { }
+    try { const r = runde, for_ = JSON.stringify(meg.kontoer || []), d = await kall("hvem"); if (r !== runde) return; husk(d); if (vurder()) return; forside(); if (MUR && MUR.boks && MUR.svar === "inn" && for_ !== JSON.stringify(meg.kontoer) && !MUR.boks.contains(document.activeElement)) visMur(); if (meg.id && (!MUR || /^(ok|egen)$/.test(MUR.svar))) hentNytt(d.spill); tomKo(); } catch (e) { }
   }
   start();
-  return { API, NAVN, kall, skjema, loggUt, hvem: () => meg, husk, el, knapp, lagreNaa: () => sendSpill(true), resultat };
+  return { API, NAVN, kall, skjema, kontoliste, velger, datofelt, fodtskjema, paaNytt, loggUt, hvem: () => meg, husk, el, knapp, lagreNaa: () => sendSpill(true), resultat };
 })();

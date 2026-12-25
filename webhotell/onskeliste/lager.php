@@ -89,7 +89,7 @@ function sk_lagre(string $app): never {
     sk_cors(true);
     if (!str_starts_with((string)($_SERVER['CONTENT_TYPE'] ?? ''), 'application/json')) sk_json(['ok' => false, 'feil' => 'Feil format.'], 415);
     $b = bruker();
-    if (!$b) sk_json(['ok' => false, 'innlogget' => false, 'feil' => 'Du er ikke logget inn.'], 401);
+    if (!$b || feil_konto($b)) sk_json(['ok' => false, 'innlogget' => false, 'feil' => 'Du er ikke logget inn.'], 401);
     $inn = json_decode((string)file_get_contents('php://input', false, null, 0, SK_MAKS_BYTE + 1000), false, 64);
     if (!is_object($inn) || !is_object($inn->data ?? null)) sk_json(['ok' => false, 'feil' => 'Dataene mangler.'], 400);
     $data = json_encode($inn->data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);

@@ -133,7 +133,7 @@ const SYNK = (() => {
       if (sistePakke && kanon(p.deler) === kanon(sistePakke.deler)) { sett("ok"); return; }
       const body = JSON.stringify({ versjon: meta.versjon || 0, data: p });
       // keepalive: sendingen fullføres selv om siden lukkes (nettleserne tillater det opp til 64 kB).
-      const r = await fetch(API + "&gjor=lagre", {
+      const r = await fetch(API + "&gjor=lagre&som=" + meta.bruker, {
         method: "POST", credentials: "include", cache: "no-store", headers: { "Content-Type": "application/json" },
         body, keepalive: document.visibilityState === "hidden" && body.length < 60000
       });

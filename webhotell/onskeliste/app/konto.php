@@ -3,7 +3,7 @@
 // Brukerne er de samme som på ønskelisten (ol_brukere). Dette er bare funksjonene; adressene ligger i brukerkonto.php i roten.
 //
 // Tabeller: ko_tilgang (status, rolle og områder per bruker), ko_resultater (ferdige spill, vises for brukeren selv), ko_kopi (sikkerhetskopier av sk_lager).
-// Innstillingen ko_pin ligger i ol_meta (1 = pinkoden slipper inn uten konto).
+// Fødselsdatoen er ol_brukere.fodt. I ol_meta: ko_pin (1 = pinkoden slipper inn uten konto) og ko_18 (områdene som skjules for dem under 18).
 // Besøk, tid og trykk skal IKKE registreres. Eieren mente «huske det folk gjør til neste gang», ikke overvåking (avklart 25. desember 2026).
 declare(strict_types=1);
 defined('OL') or exit;
@@ -19,7 +19,7 @@ const KO_EIER = 'df334679fb3104e36f9d6415e1cc6200162cc5b0b9a9e6089a2cc5d8ca6fa56
 function ko_versjon(): int { try { return (int)verdi('SELECT v FROM ol_meta WHERE k = "ko_skjema"'); } catch (PDOException $e) { return 0; /* ønskelistens tabeller finnes ikke ennå */ } }
 function ko_tabeller(): void {
     static $klar = false;
-    if ($klar || ko_versjon() >= 2) { $klar = true; return; }
+    if ($klar || ko_versjon() >= 3) { $klar = true; return; }
     sjekk_skjema();
     verdi('SELECT GET_LOCK("ko_skjema", 10)');
     try {
@@ -39,6 +39,10 @@ function ko_tabeller(): void {
             if ($gml === 1) q('INSERT INTO ko_resultater (bruker_id, tid, side, tekst, data) SELECT bruker_id, tid, side, tekst, data FROM ko_logg WHERE type = "resultat" AND bruker_id IS NOT NULL ORDER BY id');
             foreach (["DROP TABLE IF EXISTS ko_logg, ko_enheter", "DELETE FROM ol_meta WHERE k = 'ko_behold'", "REPLACE INTO ol_meta (k, v) VALUES ('ko_skjema', '2')"] as $s) db()->exec($s);
         }
+        if ($gml < 3) { // fødselsdatoen
+            if (!verdi('SELECT 1 FROM information_schema.columns WHERE table_schema = DATABASE() AND table_name = "ol_brukere" AND column_name = "fodt"')) db()->exec('ALTER TABLE ol_brukere ADD COLUMN fodt DATE NULL');
+            q('REPLACE INTO ol_meta (k, v) VALUES ("ko_skjema", "3")');
+        }
         $klar = true;
     } finally { verdi('SELECT RELEASE_LOCK("ko_skjema")'); }
 }
@@ -53,11 +57,30 @@ function ko_sti(mixed $v): string { $s = is_string($v) ? strtok($v, '?#') : ''; 
 function ko_eier(string $epost): bool { return hash_equals((string)(cfg('eier_hash') ?: KO_EIER), hash('sha256', 'skuff-eier|' . mb_strtolower(trim($epost)))); }
 function ko_tilgang(int $id): array {
     ko_tabeller();
-    $r = rad('SELECT * FROM ko_tilgang WHERE bruker_id = ?', [$id]);
-    $o = $r ? json_decode((string)$r['omraader'], true) : [];
-    return ['status' => $r ? (string)$r['status'] : 'ny', 'admin' => $r && $r['rolle'] === 'admin' && $r['status'] === 'aktiv',
-        'omraader' => is_array($o) ? array_values(array_filter($o, 'is_string')) : [], 'bedt' => $r ? (int)$r['bedt'] : 0];
+    $r = rad('SELECT b.fodt, t.status, t.rolle, t.omraader, t.bedt FROM ol_brukere b LEFT JOIN ko_tilgang t ON t.bruker_id = b.id WHERE b.id = ?', [$id]) ?: [];
+    $o = json_decode((string)($r['omraader'] ?? ''), true);
+    return ['status' => (string)($r['status'] ?? 'ny'), 'omraader' => is_array($o) ? array_values(array_filter($o, 'is_string')) : [], 'bedt' => (int)($r['bedt'] ?? 0)] + ko_alder($r);
 }
+// ---------- Alder ----------
+
+// En ekte dato fra «åååå-mm-dd», ikke fram i tid og ikke for lenge siden.
+function ko_dato(mixed $v): ?string {
+    if (!is_string($v) || !preg_match('/^(\d{4})-(\d\d)-(\d\d)$/', $v, $m) || !checkdate((int)$m[2], (int)$m[3], (int)$m[1])) return null;
+    $idag = new DateTimeImmutable('today', new DateTimeZone('Europe/Oslo'));
+    return $v <= $idag->format('Y-m-d') && $v >= $idag->modify('-120 years')->format('Y-m-d') ? $v : null;
+}
+// Fra en rad med fodt, rolle og status. Admin regnes alltid som voksen. Mangler datoen, er man verken voksen eller under 18.
+function ko_alder(array $r): array {
+    $fodt = $r['fodt'] ?? null; $admin = ($r['rolle'] ?? '') === 'admin' && ($r['status'] ?? '') === 'aktiv';
+    $alder = $fodt ? (new DateTimeImmutable((string)$fodt, new DateTimeZone('Europe/Oslo')))->diff(new DateTimeImmutable('today', new DateTimeZone('Europe/Oslo')))->y : null;
+    return ['admin' => $admin, 'fodt' => $fodt, 'alder' => $alder, 'voksen' => $admin || ($alder ?? 0) >= 18, 'under18' => !$admin && $alder !== null && $alder < 18];
+}
+// Områdene som skjules for dem under 18, uansett hva de ellers har tilgang til. Eieren velger, men Spill 18+ er alltid med.
+function ko_skjult(): array {
+    $v = verdi('SELECT v FROM ol_meta WHERE k = "ko_18"');
+    return array_values(array_intersect(KO_OMRAADER, array_merge(['voksenspill'], is_string($v) ? explode(',', $v) : ['trading'])));
+}
+
 // Kalles når passordet er valgt fra en lenke i e-posten. Da vet vi at den som sitter der, har postkassen.
 function ko_eier_bekreftet(int $id): bool {
     $epost = (string)verdi('SELECT epost FROM ol_brukere WHERE id = ?', [$id]);
@@ -102,9 +125,11 @@ function ko_ny_bruker(array $inn): array {
     if ($f === '' || $l === '') return [400, 'Skriv inn både fornavn og etternavn.', null];
     if (!filter_var($epost, FILTER_VALIDATE_EMAIL)) return [400, 'E-postadressen ser ikke riktig ut.', null];
     if (strlen($p) < 8) return [400, 'Passordet må ha minst 8 tegn.', null];
+    $fodt = ko_dato($inn['fodt'] ?? null); // Livsplanleggerens eget skjema spør ikke. Da spør låsen på skuff.no etterpå.
+    if (isset($inn['fodt']) && !$fodt) return [400, 'Fødselsdatoen ser ikke riktig ut.', null];
     if (!bremse('nybruker|' . ip_hash(), 5, 3600)) return [429, 'For mange nye brukere herfra nå. Prøv igjen om en stund.', null];
     if (verdi('SELECT 1 FROM ol_brukere WHERE epost = ?', [$epost])) return [400, 'Det finnes allerede en bruker med denne e-postadressen. Logg inn i stedet.', null];
-    q('INSERT INTO ol_brukere (fornavn, etternavn, epost, pass_hash, nyhetsbrev) VALUES (?, ?, ?, ?, 0)', [$f, $l, $epost, password_hash($p, PASSWORD_DEFAULT)]);
+    q('INSERT INTO ol_brukere (fornavn, etternavn, epost, pass_hash, nyhetsbrev, fodt) VALUES (?, ?, ?, ?, 0, ?)', [$f, $l, $epost, password_hash($p, PASSWORD_DEFAULT), $fodt]);
     $id = (int)db()->lastInsertId();
     logg_inn($id, true);
     return [200, '', rad('SELECT * FROM ol_brukere WHERE id = ?', [$id])];

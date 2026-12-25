@@ -122,7 +122,7 @@ const SKY = (() => {
     sett("lagrer");
     let r, d;
     try {
-      r = await fetch(API + "&gjor=lagre", {
+      r = await fetch(API + "&gjor=lagre&som=" + meta.bruker, {
         method: "POST", credentials: "include", cache: "no-store",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ versjon: meta.versjon || 0, data: state })
@@ -178,7 +178,7 @@ const SKY = (() => {
       const body = JSON.stringify({ versjon: meta.versjon || 0, data: state });
       if (body.length > 60000) return;   // nettleseren slipper ikke større forespørsler gjennom når siden lukkes
       try {
-        fetch(API + "&gjor=lagre", { method: "POST", credentials: "include", keepalive: true,
+        fetch(API + "&gjor=lagre&som=" + meta.bruker, { method: "POST", credentials: "include", keepalive: true,
           headers: { "Content-Type": "application/json" }, body });
         // Svaret kommer aldri fram. Regn med at det gikk, ellers tror neste besøk at planen er endret et annet sted.
         meta.versjon = (meta.versjon || 0) + 1;

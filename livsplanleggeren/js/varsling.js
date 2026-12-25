@@ -67,7 +67,7 @@ const VARSLING = (() => {
   /* ---------- Tjenesten ---------- */
 
   async function kall(gjor, data) {
-    const r = await fetch(API + "?gjor=" + gjor, data === undefined ? { credentials: "include", cache: "no-store" }
+    const r = await fetch(API + "?gjor=" + gjor + (data !== undefined && C.bruker ? "&som=" + C.bruker : ""), data === undefined ? { credentials: "include", cache: "no-store" }
       : { method: "POST", credentials: "include", cache: "no-store", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
     let d = null;
     try { d = await r.json(); } catch (e) {}
@@ -314,7 +314,7 @@ const VARSLING = (() => {
       if (!liv) mp = state;
       const body = JSON.stringify(liv ? helePlanen() : middagsdel());
       if (new Blob([body]).size > 60000) return;     // nettleseren slipper ikke større forespørsler gjennom når siden lukkes
-      fetch(API + "?gjor=" + (liv ? "feed" : "middager"), { method: "POST", credentials: "include", keepalive: true, headers: { "Content-Type": "application/json" }, body }).catch(() => {});
+      fetch(API + "?gjor=" + (liv ? "feed" : "middager") + (C.bruker ? "&som=" + C.bruker : ""), { method: "POST", credentials: "include", keepalive: true, headers: { "Content-Type": "application/json" }, body }).catch(() => {});
     } catch (e) {}
   }
 

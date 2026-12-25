@@ -12,6 +12,7 @@ $side['tittel'] = 'Personvern og informasjonskapsler';
 <li><strong>Nissevenn:</strong> navn og eventuelle e-postadresser arrangøren legger inn, og hvem som skal gi til hvem.</li>
 <li><strong>Tilbakemeldinger og rapporter:</strong> det du skriver i skjemaet.</li>
 <li><strong>Spillene og sidene på skuff.no:</strong> kontoen gjelder også der. Vi lagrer spillene, rekordene, resultatene, listene og innstillingene dine, så alt er der neste gang du kommer, også på en annen enhet. Den som driver skuff.no, bestemmer hvem som får tilgang.</li>
+<li><strong>Fødselsdatoen din</strong>, hvis du bruker skuff.no: noen sider vises ikke for dem under 18 år. Den vises bare for deg og den som driver skuff.no.</li>
 </ul>
 <p>Navnet ditt vises på listene du deler. Kjøp og meldinger vises bare for andre givere, ikke for den som eier listen (med mindre eieren selv åpner takkelisten). Vi selger ikke opplysninger, viser ikke reklame og bruker ingen sporing.</p>
 
@@ -23,6 +24,7 @@ $side['tittel'] = 'Personvern og informasjonskapsler';
 <ul>
 <li><code>onskeliste</code> – holder deg pålogget mens du bruker siden.</li>
 <li><code>ol_husk</code> – «Husk meg»: holder deg pålogget på ønskelisten og sidene på skuff.no (spillene, Livsplanleggeren og resten) i 90 dager etter at du sist var innom.</li>
+<li><code>ol_kontoer</code> – de andre kontoene som er pålogget på samme enhet, så man kan bytte mellom dem. De varer også i 90 dager etter siste bruk.</li>
 <li><code>ol_gjest</code> – husker navnet du registrerer kjøp med når du ikke har bruker, så du kan angre egne kjøp.</li>
 <li><code>ol_tema</code> – husker om du har valgt lys eller mørk modus.</li>
 </ul>

@@ -166,7 +166,7 @@ function kv_bruker(): array {
     start_okt();
     $b = bruker();
     session_write_close();   // siden kan hente og sende samtidig uten å vente på seg selv
-    if (!$b) kv_json(['ok' => false, 'innlogget' => false, 'feil' => 'Du er ikke logget inn.'], 401);
+    if (!$b || feil_konto($b)) kv_json(['ok' => false, 'innlogget' => false, 'feil' => 'Du er ikke logget inn.'], 401);
     return $b;
 }
 function kv_rad(int $bruker, bool $lag = false): ?array {
