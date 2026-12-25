@@ -27,7 +27,7 @@ BOKER["historie-12"].mer = [...(BOKER["historie-12"].mer || []), () => [
   f: funn([["hestesko", 180, 205, 1.6, 12], ["mokk", 372, 236, 1.2, 0]], { navn: "Hestesko", t: ["Jern, med en bit av hoven", "Datert: 1000- til 1200-tallet"], x: 344, y: 20 }, "En hestesko av jern og en haug med gammel hestemøkk smelter fram ved iskanten. Funnlappen sier: hestesko, jern med en bit av hoven, datert til 1000- til 1200-tallet."),
   laer: ["Forklare hvordan Asia, Afrika og Europa hang sammen gjennom handel før 1500", "Vurdere hvem som hadde makten i en handel, og hvem som tok risikoen", "Forklare hvordan Hansaen og Bergen bandt Nord-Norge til Europa", "Forklare hvordan pesten kom, hvor mange som døde, og hvorfor tallene er usikre", "Skille mellom kortsiktige og langsiktige virkninger av pesten", "Vurdere et sagn som kilde"],
   inn: [
-    `Hestemøkk er en undervurdert kilde. Ved Lendbreen ligger det tusenvis av biter av den. Den lar seg datere, den forteller hva hesten hadde spist, og ingen har noen gang forfalsket den.
+    `Hestemøkk er en undervurdert kilde. Ved Lendbreen ligger det store mengder av den. Den lar seg datere, den forteller hva hesten hadde spist, og ingen har noen gang forfalsket den.
 
     Det ligger også hestesko der, en av dem med et stykke av hoven på. Og i 2019 fant arkeologene et nesten helt skjelett av en kløvhest. Noen måtte lesse av den, fordele børa på de andre dyrene og gå videre.
 
@@ -41,7 +41,7 @@ BOKER["historie-12"].mer = [...(BOKER["historie-12"].mer || []), () => [
     { eks: "Hvor mye falt gullprisen, etter al-Umaris tall? Og hvorfor falt den?", los: ["*Fallet:* 25 − 22 = 3 dirhemer per mithqal.", "*I prosent:* $\\frac{3}{25}=0{,}12$, altså 12 prosent. Siden prisen lå «over 25» og endte på «22 eller mindre», var fallet minst så stort.", "*Hvorfor:* Mengden gull i byen økte plutselig, mens mengden varer var den samme. Da blir gull mindre verdt i forhold til sølv og varer.", "*Kildekritikk:* Al-Umari kom til byen etterpå og bygger på det folk fortalte. Historikere som har sett på vekselkurser fra tiden, tviler på at virkningen varte i tolv år."] },
     `Hvor kom gullet fra? Sør for Sahara lå det gullfelt, og midt i ørkenen lå det saltgruver. Folk i varmt klima må ha salt, og de hadde det ikke. Folk nord for ørkenen ville ha gull. Mali lå mellom dem og tok avgift av begge. **Timbuktu** ble en by for handel og lærdom, der bøker var blant de varene som lønte seg best. På de samme karavaneveiene ble også mennesker solgt som slaver nordover. De er nevnt i regnskapene som antall.`,
     `### Silkeveien fantes ikke
-    Ikke med det navnet. Det fant en tysk geograf på i 1877. Folk som gikk der, visste bare at de skulle til neste by. En ball silke kunne skifte eier ti ganger, og hver av dem skulle ha fortjeneste. Derfor ble varen dyr, og derfor visste kjøperen lite om hvor den kom fra.
+    Ikke med det navnet. Det gjorde en tysk geograf kjent i 1877. Folk som gikk der, visste bare at de skulle til neste by. En ball silke kunne skifte eier ti ganger, og hver av dem skulle ha fortjeneste. Derfor ble varen dyr, og derfor visste kjøperen lite om hvor den kom fra.
 
     På 1200- og 1300-tallet styrte **mongolene** det meste av strekningen. De hadde erobret den med store ødeleggelser, men etterpå var veien tryggere enn før. Papir, krutt, trykkekunst, buddhisme og islam fulgte med varene. Ideer har den fordelen at selgeren sitter igjen med dem etter salget.`,
     { f: nett(), t: "Fire av nettene rundt år 1300, sterkt forenklet. Oransje: Silkeveien. Blått: Indiahavet. Rødt: Sahara. Grønt: Hansaens farvann. Få reiste gjennom et helt nett, men varene gjorde det." },
@@ -50,7 +50,7 @@ BOKER["historie-12"].mer = [...(BOKER["historie-12"].mer || []), () => [
 
     Mellom 1405 og 1433 sendte Kina sju store flåter hit under admiralen **Zheng He**. De kom til Afrika med silke og dro hjem blant annet med en giraff. Så stanset keiseren reisene. De var dyre, og Kina hadde det meste fra før. Spør man hvorfor Europa la under seg verdenshavene, må man altså også spørre hvorfor Kina lot være.`,
     `### Hansaen
-    Rundt Østersjøen og Nordsjøen gikk handelen i mindre kostbare ting: rug, øl, sild, salt, voks og ull. Fra 1200-tallet samarbeidet tyske byer med **Lübeck** i spissen om å få særrettigheter i utlandet. Det ble **Hansaen**, et forbund uten konge, uten hær og nesten uten papirer på at det fantes.
+    Rundt Østersjøen og Nordsjøen gikk handelen i mindre kostbare ting: rug, øl, sild, salt, voks og ull. Fra 1200-tallet samarbeidet tyske byer med **Lübeck** i spissen om å få særrettigheter i utlandet. Det ble **Hansaen**, et forbund uten konge, uten fast hær og uten noe papir som sa når det ble stiftet.
 
     Skipet deres var **koggen**. Den var klumpete, høy og rommelig, og den kunne bygges av folk som ikke var kunstnere. Høyden gjorde den også vanskelig å borde.`,
     { f: skip(), t: "Koggen er tegnet etter et vrak fra 1380 funnet i Bremen, knarren etter et norskbygd vrak fra rundt 1030 funnet ved Skuldelev i Danmark." },
@@ -77,10 +77,10 @@ BOKER["historie-12"].mer = [...(BOKER["historie-12"].mer || []), () => [
   ] },
   /* ---------- 5B ---------- */
   { navn: "En kogge på Vågen", ferd: ["sf12-svartedauden"], km: "KM882 KM881 KM880", antall: [1, 1, 1, 0, 1], inn: [
-    { les: "Året 1349", tekst: "På den tiden seilte en kogge fra England med mange folk om bord og la inn på Vågen i Bergen. Litt av lasten ble losset. Så døde alle på skipet. Da varene kom opp i byen, begynte byfolket å dø.", av: "Presten Einar Hafliðason på Island, årbok for 1349. Gjengitt på bokmål for boka" },
+    { les: "Året 1349", tekst: "På den tiden seilte en kogge fra England med mange folk om bord og la inn på Vågen i Bergen. Litt av lasten ble losset. Så døde alle på skipet. Da varene kom opp i byen, begynte byfolket å dø.", av: "Presten Einar Hafliðason på Island, årbok for 1349. Gjengitt på bokmål for boka etter norsk oversettelse" },
     `Einar skrev fra Island, dit pesten ikke kom den gangen. Han hadde vært i Norge noen år før og kjente folk der. Videre forteller han at bare en tredel eller en firedel av folket i landet levde etterpå, og at det var fjorten mennesker igjen i London. Det siste er helt sikkert galt. Hva gjør det med det første? Slike tall er ikke telling. De er det nærmeste en rystet mann kom ordet *ufattelig*.`,
     `### Veien fra fjellene
-    Ved innsjøen Issyk-Kul i dagens Kirgisistan ligger det en kristen kirkegård. Uvanlig mange av gravsteinene er fra 1338 og 1339, og på noen av dem står det at den døde ble tatt av pest. I 2022 fant forskere DNA fra bakterien **Yersinia pestis** i tennene til mennesker begravd der. Varianten ligger like før forgreiningen som førte til svartedauden. Trolig begynte det altså i dette området, midt på Silkeveien.`,
+    Ved innsjøen Issyk-Kul i dagens Kirgisistan ligger det en kristen kirkegård. Uvanlig mange av gravsteinene er fra 1338 og 1339, og på noen av dem står det at den døde ble tatt av pest. I 2022 fant forskere DNA fra bakterien **Yersinia pestis** i tennene til mennesker begravd der. Varianten ligger like før forgreiningen som førte til svartedauden. Trolig begynte det altså i dette området, midt på Silkeveien. Til Norge kom pesten i 1349. Noen historikere mener at Oslo ble rammet alt i 1348, men kildene til det er svært usikre.`,
     { f: pestkart(), t: "Pesten fulgte handelen. Den stiplede strekningen er usikker. Den kom til Moskva sist, etter å ha gått rundt hele Europa." },
     `Bakterien lever i gnagere og smitter med lopper. Kommer den til lungene, kan den også smitte med hoste. Av dem som fikk **byllepest**, døde omtrent halvparten. Av **lungepest** døde nesten alle.
 
@@ -91,7 +91,7 @@ BOKER["historie-12"].mer = [...(BOKER["historie-12"].mer || []), () => [
     1. **Gårder.** Norge hadde enkeltgårder, ikke landsbyer, og de kan telles. Rundt 1500 var litt over 60 prosent av gårdene fra før 1350 ute av bruk.
     2. **Landskyld.** Leien for jord sank til omtrent en firedel. Når varen er jord og prisen stuper, er det få som spør etter den.
     3. **Skattelister og graver** gir punkter å feste anslagene i.`,
-    `Det viktige er at landet fortsatt var halvtomt 150 år etter. Hadde pesten kommet én gang, ville landet vært fullt av folk igjen etter noen generasjoner. Men den kom tilbake, igjen og igjen, og tok særlig barn og unge som ikke hadde vært smittet før. Den siste store runden i Norge var i 1654.`,
+    `Det viktige er at landet fortsatt var halvtomt 150 år etter. Hadde pesten kommet én gang, ville landet vært fullt av folk igjen etter noen generasjoner. Men den kom tilbake, igjen og igjen. Vi kjenner mer enn tjue utbrudd i Norge etter svartedauden. Det siste var i 1654.`,
     { f: folket(), t: "Anslag. Avstanden mellom kurvene viser hvor usikre vi er om tiden før 1665. Vi kjenner ikke formen på fallet mellom 1350 og 1500." },
     { eks: "Folketallet i Norge var kanskje 200 000 rundt 1500 og rundt 440 000 i 1665. Hvor mange prosent vokste det i året i snitt?", los: ["*Hele veksten:* 440 : 200 = 2,2. Folketallet ble 2,2 ganger så stort på 165 år.", "*Per år:* Vekstfaktoren er tallet som ganget med seg selv 165 ganger gir 2,2, altså $\\sqrt[165]{2{,}2}\\approx 1{,}0048$.", "*Svar:* Omtrent 0,5 prosent i året.", "*Hva betyr det?* Så langsomt gikk det når det gikk *godt*. Med 0,5 prosent vekst tar det rundt 140 år å doble folketallet. Et tap på 60 prosent er ikke noe et samfunn henter inn på en mannsalder."] },
     `### Hvem fikk det bedre?
@@ -102,7 +102,7 @@ BOKER["historie-12"].mer = [...(BOKER["historie-12"].mer || []), () => [
     `### Syndebukker
     I februar 1349 lå det ingen pestsyke i Strasbourg. Pesten var ikke kommet dit ennå. Likevel ble byens jødiske menighet fengslet, anklaget for å ha forgiftet brønner og brent. Antallet er usikkert, fra flere hundre til to tusen. Gjelden folk hadde til dem, ble strøket, og verdiene deres ble delt ut. Det samme skjedde i mange andre byer.
 
-    Beskyldningen var falsk, og det var mulig å vite det da også. Pave Klemens 6. påpekte i 1348 at jøder døde av pesten som alle andre, og at den også herjet der det ikke bodde jøder. Kritisk tenkning manglet altså ikke. Den manglet makt. En kronikør i byen mente selv at det var pengene som drepte dem.`,
+    Beskyldningen var falsk, og det var mulig å vite det da også. Pave Klemens 6. påpekte i 1348 at jøder døde av pesten som alle andre, og at den også herjet der det ikke bodde jøder. Kritisk tenkning manglet altså ikke. Den manglet makt. En kronikør i byen skrev noen tiår senere at det var pengene som drepte dem.`,
     { feil: "«Norge mistet selvstendigheten på grunn av svartedauden.»", rett: "Alle landene rundt mistet omtrent like stor del av folket, også Danmark og Sverige. At Norge ble den svake parten i unionene fra 1380 og 1397, handlet også om arv i kongefamiliene, en liten adel og sterke naboer. Pesten gjorde landet fattigere. Den bestemte ikke hvem som skulle styre det." },
     `### Hvem mangler?
     Vi har Einars årbok, kongens brev og kirkens regnskap. Vi har ikke ett brev fra en norsk bonde om hva som skjedde. Vi vet nesten ingenting om hvorvidt pesten nådde de samiske siidaene i innlandet. Barna som døde, står ikke i noen liste.`,
@@ -125,7 +125,7 @@ BOKER["historie-12"].mer = [...(BOKER["historie-12"].mer || []), () => [
     Dalen var trolig virkelig folketom en tid. Den dukker ikke opp i kildene etter 1350 før på slutten av 1500-tallet. Og slekten fantes. Sagnet har altså rett i to ting: Folk ble borte, og en familie hadde et uvanlig navn.
 
     ### Hva taler mot?
-    Fra pesten til den første omtalen av slekten går det 346 år, og sagnet selv ble først skrevet ned i 1715. Det er omtrent like langt som fra 1680 til i dag. Tenk etter hva *din* familie forteller om 1680. De fleste familier kan si noe om besteforeldrene til besteforeldrene, og så blir det stille.
+    Fra pesten til den første omtalen av slekten går det 346 år. Det er like langt som fra 1680 til i dag. Sagnet selv ble først skrevet ned i 1715. Tenk etter hva *din* familie forteller om 1680. De fleste familier kan si noe om besteforeldrene til besteforeldrene, og så blir det stille.
 
     Samme historie, om ett barn som overlever alene, fortelles også fra andre bygder i Sogn og ellers i Norden. Folkeminneforskere kaller det et **vandresagn**. Når en fortelling dukker opp mange steder med nytt navn hver gang, er det fortellingen som har reist, ikke jenta. Kanskje fantes navnet først, og så fikk det en forklaring.`,
     `### Hvordan blir en dal tom?

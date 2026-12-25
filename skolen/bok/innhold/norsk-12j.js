@@ -193,24 +193,24 @@ Fem spørsmål bakover, og du er i middelalderen. En slik kjede av *hvorfor* er 
 
 ### Fagstoffet du bør ha på plass
 
-- hvorfor Norge manglet eget skriftspråk i 1814
+- hvorfor Norge manglet et eget skriftspråk da landet fikk grunnlov i 1814
 - grunnlaget og metoden til Knudsen og til Aasen, uten å blande dem
-- hva jamstillingsvedtaket i 1885 gikk ut på
+- hva jamstillingsvedtaket i 1885 gikk ut på, og hva det ikke endret med en gang
 - hva reformene i 1907, 1917 og 1938 ville, og hvorfor samnorsk ble oppgitt
-- hva språklova sier om bokmål, nynorsk og samiske språk
-- forskjellen på talemål, dialekt, skriftspråk og målform
+- hva språklova sier om bokmål, nynorsk, samiske språk og kvensk, og når den trådte i kraft
+- forskjellen på talemål, dialekt, skriftspråk og målform, med ett eksempel på hver
 
-De siste fire ordene blir ofte brukt om hverandre. *Talemål* og *dialekt* er det du sier. *Skriftspråk* er et system for skrift, og *målform* er bokmål eller nynorsk. Strengt tatt er det altså ingen som snakker bokmål.`,
-      { gjor: `Se på språket i din egen gamle tekst. Finn tre former som ikke ville blitt skrevet slik i dag. Er de danske, eldre norske, dialekt eller bare skrivefeil? Prøv å tidfeste teksten med tabellen i 10C, og sjekk om det stemmer med datoen.`, navn: "Din egen tekst: hva røper skrivemåten?" }
+De siste fire ordene blir ofte brukt om hverandre. *Talemål* og *dialekt* er det du sier. *Skriftspråk* er et system, og *målform* er bokmål eller nynorsk. Ingen snakker altså bokmål.`,
+      { gjor: `Finn tre former i din gamle tekst som ikke ville blitt skrevet slik i dag. Er de danske, eldre norske, dialekt eller skrivefeil? Prøv å tidfeste teksten med tabellen i 10C.`, navn: "Din egen tekst: hva røper skrivemåten?" }
     ], oppg: [
       { grad: 1, sp: `Når bruker folk sin egen uttale ifølge tekst A, og når legger de den bort?`, svar: `De bruker den hjemme, på jobb og med vanlige folk. De legger den bort når de leser høyt, holder foredrag eller er i finere selskap enn vanlig.` },
       { grad: 2, sp: `Hva røper fortelleren for den gamle mannen i tekst B, og hvorfor er det et viktig punkt?`, svar: `Stemmen ble blidere da han nevnte hjemstedet. Han hører ikke dialekten, men gleden. Punktet viser at fortelleren savner å snakke som seg selv.` },
-      { grad: 3, sp: `Rett denne setningen fra et elevsvar, og forklar hva som er galt: «Knudsen fant opp bokmål i 1850, og Aasen fant opp nynorsk ved å blande alle dialektene likt.»`, svar: `Knudsen fant ikke opp bokmål: Han argumenterte for en gradvis fornorsking av dansk, og navnet bokmål kom i 1929. Aasen blandet ikke dialektene likt. Han sammenlignet dem og valgte former som kunne forklare de andre, ofte nær norrønt. Bedre: «Knudsens linje la grunnlaget for bokmål, og Aasen bygde landsmålet, som seinere ble nynorsk, på en sammenligning av dialektene.»` },
+      { grad: 3, sp: `Rett denne elevsetningen, og forklar feilene: «Knudsen fant opp bokmål i 1850, og Aasen fant opp nynorsk ved å blande alle dialektene likt.»`, svar: `Knudsen fant ikke opp bokmål: Han argumenterte for en gradvis fornorsking av dansk, og navnet bokmål kom i 1929. Aasen blandet ikke dialektene likt. Han sammenlignet dem og valgte former som kunne forklare de andre, ofte nær norrønt. Bedre: «Knudsens linje la grunnlaget for bokmål, og Aasen bygde landsmålet, som seinere ble nynorsk, på en sammenligning av dialektene.»` },
       { grad: 4, sp: `Skriv en kort sammenligning (200 ord) av tekst A og B. Bruk temaet skam, og forklar en forskjell med språkhistorien.`, svar: `Felles: Folk skifter språk etter hvem som hører på. Forskjell i form: Knudsen skriver om «de Norske» under ett, mens fortellingen viser ett menneske. Forskjell i tid: I 1850 fantes det ikke noe skriftspråk som lignet på talen, så skriften trakk talen mot dansk. I dag finnes det to norske skriftspråk, og presset kommer fra forestillinger om hva kunder tåler. En god avslutning peker på sjefen, som selv snakker samme dialekt.` },
       { grad: 5, sp: `Skriv en artikkel eller et kåseri på 400 ord med tittelen *Mine to stemmer*. Ta med minst ett poeng fra språkhistorien.`, svar: `Teksten kan handle om dialekt og bokmål, om hjemmespråk og skolespråk, eller om hvordan du skriver til ulike folk. Språkhistorien bør gjøre en jobb, for eksempel ved å vise at noen har skammet seg før deg, eller at formen du bruker, en gang var ulovlig i skolen. Tonen kan gjerne være lett, men én passasje bør være presis nok til å stå i en fagartikkel.` }
     ] }
   ],
-  sam: ["I 1814 hadde Norge mange dialekter, men ikke noe eget skriftspråk.", "Knudsen ville fornorske dansken gradvis. Det førte til riksmål og bokmål.", "Aasen bygde landsmålet på dialektene. Det ble nynorsk.", "I 1885 ble de to språkene jamstilt. Forsøket på å lage samnorsk ble oppgitt i 2002.", "En historisk fagartikkel går fra startpunkt og problem til løsninger, vendepunkt og drøfting."],
+  sam: ["I 1814 hadde Norge mange dialekter, men ikke noe eget skriftspråk.", "Knudsen ville fornorske dansken gradvis. Det førte til riksmål og bokmål.", "Aasen bygde landsmålet på dialektene. Det ble nynorsk.", "I 1885 ble de to språkene jamstilt. Forsøket på å lage samnorsk ble oppgitt i 2002.", "En historisk fagartikkel går fra problem til løsninger, vendepunkt og drøfting."],
   samf: tid12(1808, 2026, [[1814, "1814|Grunnlov,|dansk skrift", GRA12, 1, 22], [1848, "1848|Aasens|grammatikk", BLA12, -1, 0], [1885, "1885|Jamstilling", LIL12, 1, 0], [1907, "1907|kake,|ikke kage", OKER12, -1, 0], [1938, "1938|Mot|samnorsk", LIL12, 1, 0], [1953, "1953|Foreldre-|aksjonen", GRA12, -1, 0], [2002, "2002|Samnorsk|oppgis", LIL12, 1, -10], [2022, "2022|Språklova", BLA12, -1, -30]], { alt: "Tidslinje over språkhistorien fra 1814 til 2022.", h: 186, m: 98 })
 }]]);
 }

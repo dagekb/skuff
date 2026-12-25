@@ -10,7 +10,7 @@ const hjernevev = () => { const b = 640, rute = (x, t, hull) => { let u = R(x, 4
     for (let i = 0; i < 52; i++) u += C(x + 16 + rnd() * 198, 60 + rnd() * 152, 4.2, "#c7b19a", 0);
     for (let i = 0; i < hull; i++) u += C(x + 30 + rnd() * 170, 72 + rnd() * 128, 9 + rnd() * 9, "#ffffff", 1.6, "#b9a68f");
     return u; };
-  return fig(b, 256, rute(50, "friskt hjernevev", 0) + rute(360, "etter lang tids sykdom", 16) + TX(320, 248, "Hullene er tomrom der nerveceller har gått tapt.", { s: 17 }),
+  return fig(b, 256, rute(50, "friskt hjernevev", 0) + rute(360, "etter lang tids sykdom", 16) + TX(320, 248, "Hullene er små blærer i nervecellene og i vevet mellom dem.", { s: 17 }),
     "To ruter med hjernevev: den ene jevn, den andre med mange små hull", 620); };
 const sovnpunkt = () => diagram({ x: [5, 9.5, 1], y: [180, 220, 10], xn: "søvn natta før (timer)", yn: "reaksjonstid (ms)", b: 540, h: 300, L: 60,
   serier: [{ p: [[5.5, 217], [6, 209], [7, 193], [7.5, 202], [8, 191], [8.5, 187], [9, 193]], f: LILLA, linje: false }],
@@ -26,7 +26,7 @@ BOKER["biologi-1"].mer = [...(BOKER["biologi-1"].mer || []), () => [
 Dette kapitlet handler om styringen, og om hva som skjer når den svikter.
 
 Det er også her sykdommen i Nordfjella hører hjemme. Prionsykdom er en nervesykdom. Det som til slutt tar livet av dyret, er at nerveceller dør.`,
-    { f: hjernevev(), t: "Hjernevev med og uten langvarig prionsykdom. Hullene er derfor sykdommen kalles spongiform, av latin for svamp." },
+    { f: hjernevev(), t: "Hjernevev med og uten langvarig prionsykdom. Hullene er grunnen til at sykdommen kalles spongiform, av latin for svamp." },
     `Navnet på gruppen sykdommer sier det: *transmissible spongiforme encefalopatier*. Overførbare svampaktige hjernesykdommer. Vi tar hele veien dit i kapittel 8. Først må vi vite hva en nervecelle er, og hvorfor det betyr noe at den forsvinner.`
   ],
   del: [
@@ -109,7 +109,7 @@ Dette er grunnen til at insulin må settes med sprøyte eller penn: Det er et pr
 **Hypofysen** er på størrelse med en ert og styrer mange andre kjertler. Selv styres den av **hypothalamus**, som ligger rett over.
 
 For stoffskiftet er kjeden slik:`,
-    { rad: ["hypothalamus: TRH", "hypofysen: TSH", "skjoldbruskkjertelen: tyroksin"], t: "Tyroksin bremser de to første trinnene. Det er negativ tilbakekobling." },
+    { f: flytkort([["hypothalamus\nTRH", "#dbe8f5"], ["hypofysen\nTSH", "#e4dcef"], ["skjoldbrusk-\nkjertelen\ntyroksin", "#f6dccb"]], { h: 96, alt: "Hypothalamus sender TRH til hypofysen, som sender TSH til skjoldbruskkjertelen, som lager tyroksin" }), t: "Tyroksin bremser de to første trinnene. Det er negativ tilbakekobling." },
     `Når tyroksinnivået stiger, bremser det produksjonen av TRH og TSH. Når det synker, slipper bremsen. Nivået holder seg dermed jevnt uten at noen styrer det utenfra.
 
 Skjoldbruskkjertelen trenger **jod** for å lage tyroksin. Med for lite jod lages det for lite tyroksin, bremsen uteblir, TSH stiger, og kjertelen vokser. Det er **struma**. I innlandet i Norge var dette vanlig før jod kom inn i kosten gjennom fôr til kyr og jodert salt.
@@ -165,7 +165,7 @@ Alle reguleringssystemer har de samme delene:
 3. En **effektor** gjør noe.
 
 Når svaret virker **mot** endringen, kalles det **negativ tilbakekobling**. Det er det samme prinsippet som i en termostat, og det samme som holdt tyroksinnivået jevnt i forrige delkapittel.`,
-    { rad: ["noe endrer seg", "sensoren merker det", "styringssenteret sammenligner", "effektoren virker mot endringen"], t: "Negativ tilbakekobling. Resultatet er at nivået svinger litt rundt en verdi." },
+    { f: flytkort([["noe\nendrer seg", "#f1e3d3"], ["sensoren\nmerker det", "#dbe8f5"], ["senteret\nsammenligner", "#e4dcef"], ["effektoren\nvirker mot", "#dcead4"]], { h: 92, alt: "Fire ledd: endring, sensor, styringssenter og effektor" }), t: "Negativ tilbakekobling. Resultatet er at nivået svinger litt rundt en verdi." },
     `### Temperatur`,
     { f: F.bilde("temperatur", { navn: true }), t: "Kroppen både lager og kvitter seg med varme." },
     `**Hypothalamus** er styringssenteret. Sensorer i huden og i hypothalamus selv måler.
@@ -271,9 +271,9 @@ $$t = \\sqrt{\\frac{2 \\cdot 0{,}18}{9{,}81}} = \\sqrt{0{,}0367} = 0{,}192 \\tex
 
 Altså 192 millisekunder.
 
-**Egne tall fra en uke:**`,
+**Tall fra en uke (konstruerte eksempeltall):**`,
     { tab: [["Søvn (t)", "Fall (cm)", "Tid (ms)"], ["5,5", "23,0", "217"], ["6,0", "21,4", "209"], ["7,0", "18,2", "193"], ["7,5", "20,1", "202"], ["8,0", "17,9", "191"], ["8,5", "17,2", "187"], ["9,0", "18,3", "193"]], t: "Hver tid er gjennomsnittet av fem forsøk, regnet om fra fallengden." },
-    { f: sovnpunkt(), t: "De samme sju målingene som punkter. Sammenhengen er tydelig, men ikke perfekt." },
+    { f: sovnpunkt(), t: "De samme sju eksempelmålingene som punkter. Sammenhengen er tydelig, men ikke perfekt." },
     `**Hva tallene viser**
 
 Netter med under 7 timers søvn ga i gjennomsnitt 213 ms. Netter med 8 timer eller mer ga 190 ms. Forskjellen er 23 ms, altså omkring 12 %.

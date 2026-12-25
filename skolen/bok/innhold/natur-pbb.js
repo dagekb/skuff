@@ -23,7 +23,7 @@ BOKER["natur-pb"].mer = [...(BOKER["natur-pb"].mer || []), () => [
   inn: [
     `Her er arket fra Ohio en gang til, tegnet som en kurve. Svakt, sterkere, sterkest, svakere, borte. Det tok 72 sekunder.
 
-Det første du kunne tenke, er at noen skrudde opp og så ned igjen. Det har ingen forutsetning for å stemme så godt. Punktene ligger på den kurven man får når noe som sender helt *jevnt*, glir forbi en antenne som står stille. Formen kommer altså fra teleskopet. Den er signaturen til en bølge som går gjennom en åpning.
+Det første du kunne tenke, er at noen skrudde opp og så ned igjen. Det er lite trolig, for formen passer nøyaktig med noe annet. Punktene ligger på den kurven man får når noe som sender helt *jevnt*, glir forbi en antenne som står stille. Formen kommer altså fra teleskopet. Den er signaturen til en bølge som går gjennom en åpning.
 
 Dette kapitlet handler om hvorfor. På veien trenger vi støyen på en arbeidsplass, et ultralydbilde, en fiberkabel og en stjerne som vipper. Til slutt kan vi sette det første tallet inn i Drakes likning, og det er et av de få som er **målt**.`
   ],
@@ -46,7 +46,7 @@ I en **tverrbølge** svinger det på tvers av retningen bølgen går, som i slan
     { f: F.bilde("langs", { navn: true }), t: "Samme fart og bølgelengde, to måter å svinge på." },
     `**Mekaniske** bølger trenger et stoff å gå i: vann, luft, stein, stål. **Elektromagnetiske** bølger trenger ingenting. Derfor kan vi se sola, og derfor er det radio vi leter med og ikke lyd.
 
-Et jordskjelv sender ut begge slagene. P-bølgene er langsbølger og kommer først. S-bølgene er tverrbølger og kan ikke gå gjennom væske. De mangler på den andre siden av jorda, og slik fant forskerne ut at jordas ytre kjerne er **flytende**. Det trikset virker andre steder også. Romsonden InSight stod på Mars fra 2018 til 2022 og kjente over 1300 skjelv. Bølgene fortalte at også Mars har en flytende kjerne. Ingen har sett den.
+Et jordskjelv sender ut begge slagene. P-bølgene er langsbølger og kommer først. S-bølgene er tverrbølger og kan ikke gå gjennom væske. De mangler på den andre siden av jorda, og slik fant forskerne ut at jordas ytre kjerne er **flytende**. Det trikset virker andre steder også. Romsonden InSight stod på Mars fra 2018 til 2022 og kjente over 1300 skjelv. Bølgene fortalte at også Mars har en flytende kjerne. Ingen har sett den. I 2025 mente et forskerlag å se ekko fra en fast innerkjerne i de samme dataene. Det er et forslag, ikke en avklart sak, og andre vil regne på det på nytt.
 
 ### Fire ting en bølge kan gjøre`,
     { tab: [["Navn", "Hva som skjer", "Der du møter det"], ["Refleksjon", "den kastes tilbake", "speil, ekko, parabolantenne"], ["Brytning", "den skifter retning når farten endres", "briller, et sugerør i vann"], ["Diffraksjon", "den brer seg ut bak en åpning eller kant", "du hører folk rundt hjørnet"], ["Interferens", "to bølger legges sammen", "støydempende hodetelefoner"]], t: "Diffraksjon heter også bøyning." },
@@ -64,7 +64,7 @@ To bølger på samme sted legges sammen. Topp mot topp gir en sterkere bølge. T
     { regel: "Fra to kilder som svinger i takt, avgjør **veiforskjellen** hva som skjer der du står:\n\n- 0, 1, 2 … hele bølgelengder: topp møter topp, og bølgen blir **sterkere**.\n- $\\frac{1}{2}$, $1\\frac{1}{2}$, $2\\frac{1}{2}$ …: topp møter bunn, og det blir **nesten stille**.", navn: "Veiforskjell" },
     { visste: "Hullene i døra på en mikrobølgeovn er en millimeter eller to. Bølgene er 12 centimeter. For dem er gitteret like tett som en plate. Lyset, som har bølger på en tusendel av en millimeter, går rett gjennom. Derfor kan du se pizzaen.", navn: "Hull som er tette" }
   ], oppg: [
-    { grad: 1, sp: "En dønning har 12 meter fra topp til topp, og det kommer en topp hvert 4. sekund.\na) Hva er perioden og bølgelengden?\nb) Hvor fort går bølgen?", svar: "a) $T=4$ s og $\\lambda=12$ m.\nb) $f=\\frac{1}{4}=0{,}25$ Hz, og $v=12\\cdot 0{,}25=3$ m/s. Du kan også tenke 12 meter på 4 sekunder." },
+    { grad: 1, sp: "En dønning har 25 meter fra topp til topp, og det kommer en topp hvert 4. sekund.\na) Hva er perioden og bølgelengden?\nb) Hvor fort går bølgen?", svar: "a) $T=4$ s og $\\lambda=25$ m.\nb) $f=\\frac{1}{4}=0{,}25$ Hz, og $v=25\\cdot 0{,}25=6{,}25$ m/s. Du kan også tenke 25 meter på 4 sekunder." },
     { grad: 2, sp: "Wifi bruker både 2,4 GHz og 5 GHz.\na) Regn ut bølgelengdene.\nb) Hvilken av dem bøyer seg best rundt et hjørne?", svar: "a) $\\frac{3\\cdot 10^8}{2{,}4\\cdot 10^9}=0{,}125$ m og $\\frac{3\\cdot 10^8}{5\\cdot 10^9}=0{,}06$ m, altså 12,5 cm og 6 cm.\nb) 2,4 GHz. Lange bølger bøyer seg mest." },
     { grad: 3, sp: "To høyttalere spiller den samme tonen på 170 Hz i takt. Bruk 340 m/s som lydfart.\na) Hvor lang er bølgen?\nb) Du står 5 meter fra den ene og 6 meter fra den andre. Hva hører du?\nc) Du flytter deg så du står 5 meter fra den ene og 7 fra den andre. Hva skjer?", svar: "a) $\\frac{340}{170}=2$ m.\nb) Veiforskjellen er 1 m, en halv bølgelengde. Topp møter bunn, og det er nesten stille.\nc) Veiforskjellen er 2 m, en hel bølgelengde. Tonen blir sterk." },
     { grad: 4, sp: "En parabolantenne for satellitt-TV er 60 cm bred og tar imot på 12 GHz.\na) Hvor lang er bølgen?\nb) Hvor bred er kjeglen, i grader? Bruk regelen $\\frac{\\lambda}{D}$ og 57,3 grader per radian.\nc) Montøren sikter 5 grader feil. Hva skjer?", svar: "a) $\\frac{3\\cdot 10^8}{12\\cdot 10^9}=0{,}025$ m, altså 2,5 cm.\nb) $\\frac{0{,}025}{0{,}60}\\approx 0{,}042$ radianer, og $0{,}042\\cdot 57{,}3\\approx 2{,}4$ grader.\nc) Satellitten havner utenfor kjeglen, og bildet blir borte. Derfor må parabolen sitte helt fast." },
@@ -72,18 +72,18 @@ To bølger på samme sted legges sammen. Topp mot topp gir en sterkere bølge. T
   ] },
 
   { navn: "Lyd, og hvem den når", ferd: ["nfp-lyd"], antall: [1, 2, 1, 1, 1], inn: [
-    `18. februar 2021 landet Perseverance på Mars med to mikrofoner. For første gang kunne vi høre en annen planet. Det låter som et vindkast i en telefon, og så grus under hjulene. Lufta er omtrent hundre ganger tynnere enn vår, og alt høres svakt ut.
+    `18. februar 2021 landet Perseverance på Mars med to mikrofoner. For første gang kunne vi høre Mars. Det låter som et vindkast i en telefon, og så grus under hjulene. Lufta er så tynn at trykket er under en hundredel av vårt, og alt høres svakt ut.
 
 Forskerne brukte opptakene til å måle lydfarten, og fant to. Dype toner går 240 meter i sekundet, lyse går 250. Et orkester på Mars ville låte verre jo lenger bak du satt.`,
     { f: F.bilde("lyd", { navn: true }), t: "Lufta skjelver fram og tilbake. Det er skjelvingen som reiser, ikke lufta." },
     `Lyd er en **langsbølge** og trenger et stoff. **Tonehøyden** er frekvensen: Høy frekvens gir lys tone. **Lydstyrken** kommer av utslaget. Unge ører hører fra omtrent 20 til 20 000 Hz. Den øvre grensen synker med alderen, og mister du hørselen av støy, er det gjerne rundt 4000 Hz det begynner. Der ligger mange av konsonantene.`,
-    { tab: [["Stoff", "Lydfart (m/s)"], ["luft på Mars", "ca. 240"], ["luft, 0 °C", "331"], ["luft, 20 °C", "343"], ["vann", "ca. 1500"], ["stål", "ca. 5000"]], t: "Lyden går fortest der partiklene er tettest bundet til hverandre." },
+    { tab: [["Stoff", "Lydfart (m/s)"], ["luft på Mars", "ca. 240"], ["luft, 0 °C", "331"], ["luft, 20 °C", "343"], ["vann", "ca. 1500"], ["stål", "ca. 5900"]], t: "Lyden går fortest der partiklene er tettest bundet til hverandre." },
     `### Desibel lurer nesten alle
 
 Lydstyrke måles i **desibel** (dB). Skalaen legger ikke til. Den ganger.`,
     { regel: "- **10 dB mer** er ti ganger så mye energi. Øret opplever det som omtrent dobbelt så høyt.\n- **20 dB mer** er hundre ganger så mye.\n- **3 dB mer** er omtrent dobbelt så mye energi. Du merker det knapt.", navn: "Tre tall å huske" },
     { f: F.bilde("desibel", { navn: true }), t: "Fra stille rom til smertegrensen." },
-    { feil: "To slipemaskiner på 88 dB gir 176 dB.", rett: "To like lydkilder gir dobbelt så mye energi. Det er 3 dB mer: 91 dB. 176 dB ville vært verre enn å stå ved siden av en rakett." },
+    { feil: "To slipemaskiner på 88 dB gir 176 dB.", rett: "To like lydkilder gir dobbelt så mye energi. Det er 3 dB mer: 91 dB. 176 dB er på nivå med en stor rakett som letter, og langt over det et øre tåler." },
     `Nederst i det indre øret sitter hårceller som gjør skjelvingen om til nervesignaler. De tåler ikke alt, og de vokser ikke ut igjen. Det som betyr noe, er styrke *ganger* tid. Tåler du 85 dB i åtte timer, tåler du 88 i fire. Det er den samme energien på halve tida.`,
     { f: varighet(), t: "Hver tredje desibel halverer tida. 100 dB er vanlig for en vinkelsliper, og en god del konserter." },
     { eks: "En tømrer bruker vinkelsliper på 100 dB i en time. Hørselvernet demper 20 dB, men hun tar det av i 15 minutter fordi hun skal høre telefonen. Er dagen trygg?", navn: "Eksempel: et kvarter uten", los: ["**Med vern:** $100-20=80$ dB i 45 minutter. Det er langt innenfor.", "**Uten vern:** 100 dB i 15 minutter. Det bruker opp hele dagen alene.", "**Svar:** Hun har brukt opp det øret tåler på et kvarter, og alt annet hun hører den dagen, kommer på toppen. Vern som er på tre firedeler av tida, er ikke tre firedels vern. Det er nesten ingenting."] },
@@ -102,7 +102,7 @@ En ambulanse kjører forbi, og tonen faller. Bilen kjører etter sine egne lydb�
     { sim: "doppler", o: { u: 30, f: 800 }, t: "Foran bilen er bølgene presset sammen. Bak er de strukket. Sjåføren hører den samme tonen hele tida." },
     `Dopplereffekten måler farten på blodet i et ultralydbilde, og farten på bilen din langs riksveien. Den gjelder for alle bølger, også lys. Det var slik Hewish i 1967 så at pulsene fra LGM-1 kom litt tettere når jorda var på vei mot kilden. Hadde senderen stått på en planet, ville det vært et mønster til, fra *dens* bane. Det lette han etter, og fant det ikke.
 
-Tjuefire år senere fant noen andre det. I 1992 kunne to astronomer vise at pulsene fra en annen pulsar kom litt for tidlig og litt for sent, i et fast mønster. Der var det ingen som sendte. Men der var det planeter, de første vi har funnet utenfor vårt eget solsystem.
+Et kvart århundre senere fant noen andre det. I 1992 kunne to astronomer vise at pulsene fra en annen pulsar kom litt for tidlig og litt for sent, i et fast mønster. Der var det ingen som sendte. Men der var det planeter, de første vi har funnet utenfor vårt eget solsystem.
 
 ### Resonans
 
@@ -154,8 +154,8 @@ Er vi sikre på at lys er bølger? Send det gjennom to smale spalter. Små kuler
 
 En planet går ikke rundt en stjerne som står stille. De går begge rundt et felles tyngdepunkt, som to som holder hverandre i hendene og snurrer. Stjernen er tyngst og flytter seg minst. Men den flytter seg, og da gjør dopplereffekten resten: Lyset blir en anelse tettere når stjernen kommer mot oss, og en anelse lengre når den går fra oss.`,
     { f: vippe(), t: "Prinsippet, svært overdrevet." },
-    { f: fartskurve(), t: "Farten til 51 Pegasi, regnet ut fra det de målte: 56 m/s hver vei, og en runde på 4,23 døgn." },
-    `56 meter i sekundet er som et hurtigtog. Bølgelengden på grønt lys endrer seg da med 0,000 09 nanometer. Det var det de målte, i 1995. Planeten er halvparten så tung som Jupiter og bruker drøyt fire døgn rundt stjernen. Ingen modell hadde plass til en slik planet så nær. Modellen måtte endres.
+    { f: fartskurve(), t: "Farten til 51 Pegasi: omtrent 56 m/s hver vei, og en runde på 4,23 døgn." },
+    `56 meter i sekundet er som et hurtigtog. Bølgelengden på grønt lys endrer seg da med 0,000 1 nanometer. Noe slikt var det Mayor og Queloz målte i 1995, den gang som 59 meter i sekundet. Planeten er halvparten så tung som Jupiter og bruker drøyt fire døgn rundt stjernen. Ingen modell hadde plass til en slik planet så nær. Modellen måtte endres.
 
 ### Stjernen som blunket
 
@@ -187,7 +187,7 @@ Kapitlet har hatt vann, lyd, lys og radio om hverandre. Det er med vilje. På ek
     `### Bølger på jobb
 
 En muntlig eksamen blir lettere når du har ett eksempel du kan skikkelig. Her er noen å velge mellom.`,
-    { tab: [["Yrke", "Bølgen", "Hva den gjør"], ["sveiser", "ultralyd", "ekko fra en sprekk inne i sveisen kommer tidligere enn ekkoet fra baksiden"], ["rørlegger", "lyd", "lekkasjen høres best rett over hullet, og tida mellom to mikrofoner viser hvor"], ["elektriker", "infrarødt lys", "et varmekamera ser en dårlig kobling før den brenner"], ["kokk", "mikrobølger", "får vannet i maten til å vibrere"], ["helsefagarbeider", "infrarødt lys", "øretermometeret leser varmestråling fra trommehinna"], ["fisker", "lyd i vann", "ekkoet viser dybden og stimen over bunnen"]], t: "Kan du forklare hva som svinger, hvor fort det går, og hva som blir målt, har du et godt eksempel." },
+    { tab: [["Yrke", "Bølgen", "Hva den gjør"], ["sveiser", "ultralyd", "ekko fra en sprekk inne i sveisen kommer tidligere enn ekkoet fra baksiden"], ["rørlegger", "lyd", "lekkasjen høres best rett over hullet, og tida mellom to mikrofoner viser hvor"], ["elektriker", "infrarødt lys", "et varmekamera ser en dårlig kobling før den brenner"], ["kokk", "mikrobølger", "får vannmolekylene i maten til å vri seg fram og tilbake"], ["helsefagarbeider", "infrarødt lys", "øretermometeret leser varmestråling fra trommehinna"], ["fisker", "lyd i vann", "ekkoet viser dybden og stimen over bunnen"]], t: "Kan du forklare hva som svinger, hvor fort det går, og hva som blir målt, har du et godt eksempel." },
     `Sprekken i sveisen er et godt sted å øve. Lyden går 5900 m/s i stål. Er platen 20 millimeter tykk, kommer ekkoet fra baksiden etter $\\frac{2\\cdot 0{,}020}{5900}$ sekunder, altså 6,8 mikrosekunder. Kommer det et ekko etter 3,4, er det noe midt i platen som ikke skal være der. Ingen har åpnet noe, og ingen har sett det.
 
 Det er den samme tankegangen som med planeten rundt 51 Pegasi. Vi ser aldri tingen. Vi ser hva den gjør med en bølge.
@@ -200,7 +200,7 @@ Det vi har nå: En kilde som sto stille på himmelen, sendte i minst 72 sekunder
     { grad: 2, sp: "Et ekkolodd sender en puls, og ekkoet kommer etter 0,40 sekunder. Lyden går 1500 m/s i sjøen. Hvor dypt er det?", svar: "$\\frac{1500\\cdot 0{,}40}{2}=300$ m." },
     { grad: 3, sp: "En fjernsynskanal sender på 500 MHz, og et DAB-radionett sender på 200 MHz.\na) Regn ut bølgelengdene.\nb) Hvilken av dem kommer lettest fram i en trang dal?", svar: "a) $\\frac{3\\cdot 10^8}{5\\cdot 10^8}=0{,}60$ m og $\\frac{3\\cdot 10^8}{2\\cdot 10^8}=1{,}5$ m.\nb) DAB på 200 MHz. Lengre bølger bøyer seg mer rundt åsene." },
     { grad: 3, sp: "Forklar en kollega hvorfor hørselvern må være på *hele* tida i støyen, uten å bruke ordet desibel.", svar: "Eksempel: «Øret samler opp støy som et glass under en kran. Vernet gjør at det bare drypper. Tar du det av i et kvarter, fosser det, og glasset er fullt lenge før dagen er over. Hårcellene som ryker, vokser ikke ut igjen.»" },
-    { grad: 4, sp: "En stjerne har linjer i spekteret ved 656,0 nm når den er i ro. Du måler 656,2 nm.\na) Er stjernen på vei mot oss eller fra oss?\nb) Forskyvningen delt på bølgelengden er farten delt på lysfarten. Regn ut farten.\nc) Hvordan ser du forskjell på en stjerne som bare flytter seg, og en som har en planet?", svar: "a) Fra oss. Bølgene er blitt lengre.\nb) $\\frac{0{,}2}{656{,}0}\\approx 0{,}000305$, og $0{,}000305\\cdot 300\\,000\\approx 91$ km/s.\nc) Mål mange ganger. Farten til en stjerne alene er den samme hver gang. Har den en planet, svinger farten jevnt opp og ned." },
+    { grad: 4, sp: "En stjerne har linjer i spekteret ved 656,3 nm når den er i ro. Du måler 656,5 nm.\na) Er stjernen på vei mot oss eller fra oss?\nb) Forskyvningen delt på bølgelengden er farten delt på lysfarten. Regn ut farten.\nc) Hvordan ser du forskjell på en stjerne som bare flytter seg, og en som har en planet?", svar: "a) Fra oss. Bølgene er blitt lengre.\nb) $\\frac{0{,}2}{656{,}3}\\approx 0{,}000305$, og $0{,}000305\\cdot 300\\,000\\approx 91$ km/s.\nc) Mål mange ganger. Farten til en stjerne alene er den samme hver gang. Har den en planet, svinger farten jevnt opp og ned." },
     { grad: 5, sp: "Du har 60 sekunder på å overbevise en skeptisk venn om at det finnes planeter ingen har sett. Lag en framføring med én observasjon, én forklaring, ett tall og ett ærlig forbehold.", svar: "Eksempel: «Stjernen 51 Pegasi beveger seg mot oss og fra oss i en fast takt på 4,23 døgn. Det kan vi måle på fargen i lyset, på samme måte som du hører om en ambulanse kommer eller går. Farten er 56 meter i sekundet hver vei. Den enkleste forklaringen er at noe tungt går rundt den og drar. Vi har ikke sett planeten, og vi vet ikke hvordan det ser ut der. Men andre har målt det samme, og for tusenvis av stjerner ser vi også at lyset blunker i takt.»" }
   ] }
   ],

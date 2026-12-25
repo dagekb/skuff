@@ -96,7 +96,7 @@ Det forklarer også formen på kurven. I en vanlig reaksjon er farten størst i 
 De fleste reaksjoner kan gå begge veier. Produktene støter også sammen, og er støtet hardt nok, blir de til reaktanter igjen. Vi skriver det med dobbeltpil, ⇌. Når de to retningene går **like fort**, endrer ikke konsentrasjonene seg lenger. Da har vi **kjemisk likevekt**.`,
     { f: farter(), t: "I starten er det bare reaktanter, så farten mot høyre er størst. Så møtes de." },
     { f: kons(), t: "Samme reaksjon, sett på mengdene. De er konstante til slutt, men de er ikke like." },
-    `Disse to grafene er lette å forveksle, og det er verdt et halvt minutt å se forskjellen. Ved likevekt er **fartene** like. **Konsentrasjonene** er bare uforandret. Noen likevekter har nesten bare produkter, andre nesten bare reaktanter. I flasken med eddik er 99 av 100 syremolekyler hele til enhver tid.
+    `Disse to grafene er lette å forveksle, og det er verdt et halvt minutt å se forskjellen. Ved likevekt er **fartene** like. **Konsentrasjonene** er bare uforandret. Noen likevekter har nesten bare produkter, andre nesten bare reaktanter. I flasken med eddik er mer enn 99 av 100 syremolekyler hele til enhver tid.
 
 Vi kaller likevekten **dynamisk**, fordi begge reaksjonene fortsatt går. Det kan vises: Bytter du ut noen av atomene på den ene siden med en radioaktiv variant, finner du dem igjen på begge sider etter en stund, selv om ingen mengder har endret seg.
 

@@ -367,7 +367,7 @@ Det er derfor spørsmålet «kan elgen bli syk av det samme?» ikke er et spørs
     { grad: 5, sp: "Velg et dyr du kjenner til, og beskriv hvordan det løser fire oppgaver: oksygen, transport, avfall og temperatur. Pek på minst én sammenheng mellom bygningen og miljøet det lever i.", svar: "Eksempel, torsk: Oksygen hentes fra vann med gjeller og motstrøm. Transporten går i et lukket kretsløp med et tokammerhjerte, der blodet går gjennom gjellene og videre ut i kroppen med lavt trykk. Avfall skilles i stor grad ut som ammoniakk rett over gjellene, fordi det alltid er vann til å fortynne det. Temperaturen følger sjøen, så fisken er vekselvarm, og den sparer dermed mye energi.\nSammenheng med miljøet: Alle fire løsningene forutsetter vann rundt kroppen hele tiden. På land faller gjellene sammen, ammoniakk kan ikke fortynnes, og vekten blir for stor for et skjelett som er bygd for å være i vann.\nEt annet dyr, for eksempel reinen, gir en annen, like god besvarelse så lenge de fire punktene er med og minst én sammenheng med miljøet er forklart." }
   ] },
 
-  { navn: "Test deg selv", km: "KM6292", inn: [
+  { navn: "Test deg selv", inn: [
     `Oppgavene er blandet. Et godt førstespørsmål: Hvilket **system** er dette, og hvilken **oppgave** løser organet? Og så: Hva i bygningen gjør at det klarer oppgaven?`,
     { tab: [["Ser du …", "tenk på …"], ["stor overflate", "opptak eller utveksling"], ["tynn vegg", "noe skal gjennom"], ["tykk vegg", "trykk"], ["to strømmer mot hverandre", "motstrøm"], ["mange mitokondrier", "aktiv transport"]] },
     `### Et dyr som ser friskt ut

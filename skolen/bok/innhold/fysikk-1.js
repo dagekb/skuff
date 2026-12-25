@@ -188,7 +188,7 @@ const ORD = {
   "svart legeme": "noe som tar opp all stråling som treffer det. Hva det sender ut, avhenger bare av temperaturen",
   "termisk likevekt": "at to ting har samme temperatur, så ingen av dem gir varme til den andre",
   "tilbakekopling": "at en endring setter i gang noe som forsterker eller demper den",
-  "tyngdeakselerasjon": "akselerasjonen i fritt fall. Rundt 9,81 m/s² i Norge ved havnivå",
+  "tyngdeakselerasjon": "akselerasjonen i fritt fall. Rundt 9,82 m/s² i Norge ved havnivå. Vi regner med 9,81",
   "uelastisk støt": "støt der noe av bevegelsesenergien blir til indre energi",
   "usikkerhet": "hvor langt unna den målte verdien den riktige kan ligge",
   "varme": "energi som går fra noe varmt til noe kaldere",
@@ -322,8 +322,8 @@ g = 9.72`), t: "Lineær regresjon i Python. To stjerner betyr opphøying, og des
     { eks: "Bruk stigningstallet 4,06 s²/m til å finne tyngdeakselerasjonen $g$. Prøv deg med linjalen: Den bratteste linja som ennå passer med målingene, har stigningstallet 4,16 s²/m, og den slakeste 4,01 s²/m. Finn også usikkerheten.", navn: "Fra stigningstall til tyngdeakselerasjon", los: [
       "**Symboler først:** $a = \\frac{4\\pi^2}{g}$ gir $g = \\frac{4\\pi^2}{a}$.",
       "**Tall med enhet:** $g = \\frac{4\\pi^2}{4{,}06\\text{ s}^2\\text{/m}} = 9{,}72\\text{ m/s}^2$. Enheten stemmer: 1 delt på s²/m er m/s².",
-      "**Usikkerheten i stigningstallet:** $\\frac{4{,}16 - 4{,}01}{2} = 0{,}075\\text{ s}^2\\text{/m}$, som er 1,8 %.",
-      "$4\\pi^2$ er nøyaktig, så $g$ får den samme relative usikkerheten: $0{,}018 \\cdot 9{,}72 = 0{,}18$.",
+      "**Usikkerheten i stigningstallet:** $\\frac{4{,}16 - 4{,}01}{2} = 0{,}075\\text{ s}^2\\text{/m}$, som er 1,85 %.",
+      "$4\\pi^2$ er nøyaktig, så $g$ får den samme relative usikkerheten: $0{,}0185 \\cdot 9{,}72 = 0{,}18$.",
       "**Svar:** $g = (9{,}7 \\pm 0{,}2)\\text{ m/s}^2$.",
       "**Rimelig?** I Norge er $g$ omtrent 9,82 m/s². Det ligger innenfor 9,5 til 9,9. Målingen er enig med tabellen."] },
     `### Hva linja forteller
@@ -367,7 +367,7 @@ Mange modeller i fysikk sier hvordan to størrelser henger sammen. Fire typer de
       "Trekker vi fra 50,2 kN, står vi igjen med den delen som avhenger av farten: 3,3, 11,8, 25,4 og 44,1 kN. Når farten dobles fra 10 til 20 m/s, blir denne delen $\\frac{44{,}1}{11{,}8} = 3{,}7$ ganger så stor. Det er nesten fire, altså nesten kvadratisk.",
       { t: "**Svar:** Modellen har tre ledd: $F = A + Bv + Cv^2$. Det første er rullemotstand i hjul og lagre, og det er like stort uansett fart. Det siste er luftmotstand. Det midterste er lite.", f: rullegraf() },
       "**Rimelig?** Et lastet tog veier like mye som før når det kjører fortere, men lufta merker forskjellen."] },
-    `Tallene i modellen for det lastede toget er $A = 50{,}2$ kN, $B = 0{,}149$ kN per m/s og $C = 0{,}103$ kN per (m/s)². De er funnet ved å tilpasse modellen til målinger, ikke ved å tenke. Slike kaller vi **empiriske** modeller. En modell som er utledet av grunnleggende lover, som $T = 2\\pi\\sqrt{\\frac{L}{g}}$, kaller vi **teoretisk**. Begge må prøves mot virkeligheten.
+    `Avrundet er tallene i modellen for det lastede toget $A = 50{,}2$ kN, $B = 0{,}149$ kN per m/s og $C = 0{,}103$ kN per (m/s)². De er funnet ved å tilpasse modellen til målinger, ikke ved å tenke. Slike kaller vi **empiriske** modeller. En modell som er utledet av grunnleggende lover, som $T = 2\\pi\\sqrt{\\frac{L}{g}}$, kaller vi **teoretisk**. Begge må prøves mot virkeligheten.
 
 ### Hvor langt rekker den?
 

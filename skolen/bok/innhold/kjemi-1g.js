@@ -91,7 +91,7 @@ Det er egentlig loven om energibevaring. Var det mulig å gå én vei opp og en 
 Kalk er den vanligste måten å rense surt gruvevann på, og den har en fin rundtur bak seg. Kalkstein brennes til brent kalk, som blandes med vann og blir til lesket kalk. Lar du den ligge i lufta, tar den opp CO₂ og blir til kalkstein igjen.`,
     { f: ring(), t: "Tre reaksjoner, og du er tilbake der du startet. Summen må bli null." },
     { eks: "Bruk to av reaksjonene i figuren til å finne ΔH for den tredje: CaO + H₂O → Ca(OH)₂.", los: ["Vi kan: (1) CaCO₃ → CaO + CO₂, +179,2 kJ, og (2) Ca(OH)₂ + CO₂ → CaCO₃ + H₂O, −114,7 kJ.", "Snu (1): CaO + CO₂ → CaCO₃, −179,2 kJ", "Snu (2): CaCO₃ + H₂O → Ca(OH)₂ + CO₂, +114,7 kJ", "Legg sammen. CO₂ og CaCO₃ strykes: CaO + H₂O → Ca(OH)₂", "$\\Delta H = -179{,}2 + 114{,}7 = -64{,}5$ kJ"] },
-    `Det er en kraftig reaksjon. Ett kilo brent kalk gir 1150 kJ, nok til å få tre liter kaldt vann opp mot kokepunktet. Derfor er brent kalk merket som etsende, og derfor velger mange anlegg den leskede.
+    `Det er en kraftig reaksjon. Ett kilo brent kalk gir 1150 kJ, nok til å få tre liter kaldt vann opp mot kokepunktet. Begge typene kalk er merket som etsende, men bare den brente kan få vann til å koke og sprute. Derfor velger mange anlegg den leskede.
 
 ### Dannelsesentalpi
 
@@ -146,7 +146,7 @@ Med dannelsesentalpier kan vi sammenligne brensler uten å tenne på dem. Men sp
 ### Er tallet rimelig?
 
 Et svar på −1,4 kJ/mol for noe som brenner, er feil, uansett hvor pent det er regnet ut. Det hjelper å ha noen størrelser i bakhodet.`,
-    { tab: [["Det som skjer med ett mol", "Omtrent, kJ"], ["is smelter", "6"], ["en hydrogenbinding brytes", "10–40"], ["vann fordamper", "44"], ["syre og base nøytraliserer hverandre", "56"], ["en enkeltbinding brytes", "150–460"], ["metan brenner", "890"], ["uran spaltes i en reaktor", "20 000 000 000"]], t: "Ved 25 °C. Den siste er ikke kjemi, og det synes." },
+    { tab: [["Det som skjer med ett mol", "Omtrent, kJ"], ["is smelter", "6"], ["en hydrogenbinding brytes", "10–40"], ["vann fordamper", "44"], ["syre og base nøytraliserer hverandre", "56"], ["en enkeltbinding brytes", "150–570"], ["metan brenner", "890"], ["uran spaltes i en reaktor", "20 000 000 000"]], t: "Ved 25 °C. Den siste er ikke kjemi, og det synes." },
     `Er svaret ditt tusen ganger for stort eller for lite, har du trolig glemt å gå fra joule til kilojoule. Er det riktig størrelse, men galt fortegn, har du byttet om på vannet og reaksjonen. Det tar fem sekunder å sjekke, og det redder poeng.
 
 ### Fire feller

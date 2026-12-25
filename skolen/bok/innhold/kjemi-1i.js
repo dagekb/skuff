@@ -23,7 +23,7 @@ BOKER["kjemi-1"].mer = [...(BOKER["kjemi-1"].mer || []), () => [
   inn: [
     `Alle glassene over inneholder det samme fargestoffet, kokt ut av et kålhode til 25 kroner. Det eneste som er ulikt, er hvor mange protoner som svever rundt i vannet. Fargestoffet har plasser der protoner kan feste seg, og fargen avhenger av hvor mange av plassene som er opptatt.
 
-Et **proton**, H⁺, er et hydrogenatom som har mistet elektronet sitt. Det er en bar atomkjerne, titusen ganger mindre enn alle andre ioner, og den slår seg aldri til ro alene. Syrer og baser handler om hvem som har det, og hvem som får det.
+Et **proton**, H⁺, er et hydrogenatom som har mistet elektronet sitt. Det er en bar atomkjerne, titusener av ganger mindre enn alle andre ioner, og den slår seg aldri til ro alene. Syrer og baser handler om hvem som har det, og hvem som får det.
 
 I februar står det 2,3 på pH-meteret til Oda. På tavla står fortsatt spørsmål nummer fem.`
   ],
@@ -73,7 +73,7 @@ Jern(II), med bare to i ladning, er en mye svakere syre. Så lenge jernet er Fe�
     { grad: 2, sp: "Vis med to likninger at HCO₃⁻ er en amfolytt.", svar: "Som base: HCO₃⁻ + H₃O⁺ → H₂CO₃ + H₂O. Som syre: HCO₃⁻ + OH⁻ → CO₃²⁻ + H₂O." },
     { grad: 2, sp: "Beskriv løsningen med to ord: sterk eller svak, konsentrert eller fortynnet.\na) 12 mol/L HCl\nb) 0,001 mol/L HNO₃\nc) 24 prosent eddik (4 mol/L etansyre)", svar: "a) Sterk og konsentrert. b) Sterk og fortynnet. c) Svak og ganske konsentrert. Den etser likevel, for svak er ikke det samme som ufarlig." },
     { grad: 3, sp: "Skriv protolysen når det løses i vann, og si om løsningen blir sur, basisk eller nøytral.\na) NH₄Cl\nb) CH₃COONa\nc) NaCl", svar: "a) NH₄⁺ + H₂O ⇌ NH₃ + H₃O⁺, sur. b) CH₃COO⁻ + H₂O ⇌ CH₃COOH + OH⁻, basisk. c) Ingen protolyse av betydning, nøytral." },
-    { grad: 3, sp: "Vannet i flaska har 7,41 mmol/L Al³⁺ i tillegg til jern.\na) Skriv likningen når Al³⁺ feller ut som Al(OH)₃ i vann.\nb) Hvor mange mmol H⁺ per liter gir det til sammen hvis alt feller ut?\nc) Hvorfor har det ikke skjedd i flaska?", svar: "a) Al³⁺ + 3 H₂O ⇌ Al(OH)₃ + 3 H⁺. b) 22,2 mmol/L. c) Likevekten ligger langt mot venstre ved så lav pH. Aluminium feller først ut når pH er over ca. 4,5, altså når noe annet tar opp H⁺." },
+    { grad: 3, sp: "Vannet i flaska har 7,41 mmol/L Al³⁺ i tillegg til jern.\na) Skriv likningen når Al³⁺ feller ut som Al(OH)₃ i vann.\nb) Hvor mange mmol H⁺ per liter gir det til sammen hvis alt feller ut?\nc) Hvorfor har det ikke skjedd i flaska?", svar: "a) Al³⁺ + 3 H₂O ⇌ Al(OH)₃ + 3 H⁺. b) 22,2 mmol/L. c) Likevekten ligger langt mot venstre ved så lav pH. Aluminium begynner først å felle ut når pH er over ca. 3,5, og det meste er ute ved 4,5. Det skjer altså når noe annet tar opp H⁺." },
     { grad: 4, sp: "Oda leser i en gammel lærebok: «Syrer er stoffer som inneholder hydrogen og smaker surt.»\na) Finn et stoff som inneholder hydrogen uten å være en syre i vann.\nb) Finn noe som gjør vann surt uten å inneholde hydrogen.\nc) Hva forklarer Brønsteds definisjon som den gamle ikke gjør? Har den noen svakhet?", svar: "a) Metan, eller sukker. b) Fe³⁺ eller Al³⁺, og CO₂. c) At det trengs en base, at vann kan være begge deler, og at ammoniakk er en base uten OH. Svakhet: Den dekker bare reaksjoner der det flyttes et proton. Det finnes syre-base-lignende reaksjoner uten, og andre definisjoner som tar dem med. Metallionene må forklares med vannet rundt." },
     { grad: 5, sp: "Lag en forklaring på spørsmål fem til resten av skolen. Det skal være én plakat med høyst 60 ord og én figur.\na) Skriv teksten.\nb) Hva har du utelatt, og hvorfor er det forsvarlig?\nc) Hvilken misforståelse er mest sannsynlig, og hvordan forebygger du den?", svar: "a) Egen tekst. Kjernen er: løst jern, bakterier og luft, rust faller ut, og vannmolekylene som ble brukt, slapp fra seg syre. b) For eksempel HSO₄⁻, elektronene og de andre metallene. De endrer ikke hovedsaken. c) At rust er surt, eller at bakteriene lager syre av ingenting. En pil fra vannmolekylet til H⁺ hjelper." }
   ] },
@@ -120,9 +120,9 @@ En **indikator** er selv en svak syre, der syren og den korresponderende basen h
 
 ### En regnefeil i Gorbekken
 
-Husker du forsøket fra 2018, der gruvevann ble blandet med vann fra Gorbekken? Oda vil sjekke det med det hun har lært. Bekken har i snitt rundt 0,7 mmol/L HCO₃⁻, og hvert av dem tar ett H₃O⁺. I en liter fra flaska er det 3,2 mmol H₃O⁺. Da trengs det 3,2 : 0,7 = 4,5 liter bekkevann, og så er syren borte.
+Husker du forsøket fra 2018, der gruvevann ble blandet med vann fra Gorbekken? Oda vil sjekke det med det hun har lært. Bekken har i snitt rundt 0,7 mmol/L HCO₃⁻, og hvert av dem tar ett H₃O⁺. I en liter fra flaska er det 3,2 mmol H₃O⁺. Da trengs det 3,2 : 0,7 = 4,6 liter bekkevann, og så er syren borte.
 
-I virkeligheten blandet de én del gruvevann med tretti deler bekk, nesten sju ganger så mye som Oda kom fram til. pH ble bare 3 til 3,5.
+I virkeligheten blandet de én del gruvevann med tretti deler bekk, mer enn seks ganger så mye som Oda kom fram til. pH ble bare 3 til 3,5.
 
 «Regnestykket er riktig», sier Yonas.
 

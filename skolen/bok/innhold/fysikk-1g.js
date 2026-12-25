@@ -78,9 +78,9 @@ $$R = \\frac{U}{I} \\qquad \\text{eller} \\qquad U = R \\cdot I$$
 
 Enheten er ohm: $1\\text{ Ω} = 1\\text{ V/A}$. Er $R$ den samme uansett spenning, følger komponenten **Ohms lov**. Det gjør metaller så lenge temperaturen er konstant. Mye annet gjør det ikke, og Ohms lov er derfor mer en beskrivelse av noen stoffer enn en naturlov.
 
-### To lover som alltid gjelder
+### To lover som gjelder i alle kretsene
 
-De to neste er derimot rene bevaringslover, funnet i 1845 av Gustav Kirchhoff, en student på 21 år:
+De to neste er derimot bevaringslover, funnet i 1845 av Gustav Kirchhoff, en student på 21 år:
 
 - **Kirchhoffs første lov:** I et knutepunkt er strømmen inn lik strømmen ut. (Ladning er bevart.)
 - **Kirchhoffs andre lov:** Går du en runde i kretsen, er spenningen du får i kilden, lik summen av spenningene du mister underveis. (Energi er bevart.)
@@ -124,9 +124,9 @@ Følger en komponent Ohms lov? Det kan bare en måling avgjøre.`,
 
 $$R = \\frac{1}{4{,}61 \\cdot 10^{-3}\\text{ A/V}} = 217\\text{ Ω}$$
 
-Med 2 % usikkerhet i instrumentene er det $217 \\pm 4\\text{ Ω}$. Merkingen sier 220 Ω ± 5 %, altså 209–231, så de to er enige. Legg merke til at *vår* måling er den mest nøyaktige av dem.
+Med 2 % samlet usikkerhet i instrumentene er det $217 \\pm 4\\text{ Ω}$. Merkingen sier 220 Ω ± 5 %, altså 209–231, så de to er enige. Legg merke til at *vår* måling har den minste usikkerheten.
 
-Lyspæra er annerledes. Ved 1 V er $\\frac{U}{I} = 27\\text{ Ω}$, ved 6 V er det 60 Ω. Tråden er blitt flere tusen grader varm, atomene rister mer, og elektronene støter oftere. Den følger ikke Ohms lov, men *definisjonen* $R = \\frac{U}{I}$ gjelder like fullt. Man må bare si ved hvilken spenning.`,
+Lyspæra er annerledes. Ved 1 V er $\\frac{U}{I} = 27\\text{ Ω}$, ved 6 V er det 60 Ω. Tråden er blitt over to tusen grader varm, atomene rister mer, og elektronene støter oftere. Den følger ikke Ohms lov, men *definisjonen* $R = \\frac{U}{I}$ gjelder like fullt. Man må bare si ved hvilken spenning.`,
     { f: uigraf(), t: "Måleserie laget for boka. For motstanden er strømmen 4,6, 9,2, 13,9, 18,4, 23,1 og 27,6 mA." },
     { visste: "At resistansen i metall øker med temperaturen, er selve prinsippet i mange elektriske termometre. Et tynt platinaspor på 100 Ω ved 0 °C øker med omtrent 0,39 Ω for hver grad. Man måler strøm og leser av temperatur.", navn: "Tråden som termometer" }
   ], oppg: [
@@ -171,10 +171,10 @@ En ledning har også resistans, og energien som går tapt i den, blir til varme.
       "**Tap:** $RI^2 = 1{,}0 \\cdot 720^2\\text{ W} = 0{,}52\\text{ MW}$. Det er 4,8 % av effekten.",
       "**Strøm ved 3,0 kV:** 3600 A.",
       "**Tap:** $1{,}0 \\cdot 3600^2\\text{ W} = 13\\text{ MW}$. Det er *mer* enn hele effekten som ble sendt.",
-      "**Hva betyr det?** At det er umulig. Hele spenningen ville blitt brukt opp i ledningen, og toget ville stått stille. Der man bruker 3 kV, må matestasjonene stå mye tettere, og ledningene må være tykkere.",
+      "**Hva betyr det?** At det er umulig. Bare i ledningen måtte spenningen falt $1{,}0 \\cdot 3600 = 3600\\text{ V}$, mer enn det som finnes. Så mye effekt kan ikke komme fram. Der man bruker 3 kV, må matestasjonene stå mye tettere, og ledningene må være tykkere.",
       "**Rimelig?** Ja. En femdel av spenningen gir fem ganger så mye strøm og 25 ganger så stort tap. $25 \\cdot 4{,}8\\,\\% = 120\\,\\%$."] },
     { f: tapstolper(), t: "Fem ganger så høy spenning gir 25 ganger så lite tap. Strømmen i de lange linjene over fjellet har opptil 420 kV." },
-    `Hvorfor ikke 420 kV over togene også? Fordi høy spenning krever avstand. Ledningen måtte henge mange meter over taket, og det er det ikke plass til i en tunnel. 15 kV er et kompromiss. Slik er det nesten alltid i teknologi: Fysikken sier hva som er best, og virkeligheten sier hva det er plass til.`,
+    `Hvorfor ikke 420 kV over togene også? Fordi høy spenning krever avstand. Ledningen måtte henge flere meter over taket, og det er det ikke plass til i en tunnel. 15 kV er et kompromiss. Slik er det nesten alltid i teknologi: Fysikken sier hva som er best, og virkeligheten sier hva det er plass til.`,
     { feil: "Å regne tapet med $\\frac{U^2}{R}$ og sette inn 15 000 V.", rett: "15 000 V ligger over *toget*, ikke over ledningen. Over ledningen er det bare $RI = 720$ V. Bruk $RI^2$, for strømmen er den samme i begge." }
   ], oppg: [
     { grad: 2, sp: "En varmeovn på 230 V trekker 4,35 A.\na) Finn effekten og resistansen.\nb) Hva koster det å ha den på i ett døgn når strømmen koster 1,50 kr per kWh?", svar: "a) $P = 1000$ W, $R = \\frac{230}{4{,}35} = 53$ Ω\nb) $1{,}0 \\cdot 24 \\cdot 1{,}50 = 36$ kr" },
@@ -198,7 +198,7 @@ En ledning har også resistans, og energien som går tapt i den, blir til varme.
     { eks: "Et lastet malmtog ruller ned fra Riksgränsen i 48 km/h og bremser med 336 kN elektrisk. Samtidig skal et tomt tog opp i samme fart og trenger 273 kN ved hjulene. Virkningsgraden mellom hjul og ledning er 0,889 begge veier. Kan det ene drive det andre?", navn: "To tog under samme ledning", f: totog(), los: [
       "**Farten:** $\\frac{48}{3{,}6}\\text{ m/s} = 13{,}3\\text{ m/s}$.",
       "**Fra det lastede:** $P = Fv = 336 \\cdot 13{,}3\\text{ kW} = 4{,}48\\text{ MW}$ ved hjulene, og $4{,}48 \\cdot 0{,}889 = 3{,}98\\text{ MW}$ til ledningen. Strømmen er $\\frac{3{,}98 \\cdot 10^6}{15\\,000}\\text{ A} = 265\\text{ A}$.",
-      "**Til det tomme:** $273 \\cdot 13{,}3\\text{ kW} = 3{,}64\\text{ MW}$ ved hjulene, og $\\frac{3{,}64}{0{,}889} = 4{,}10\\text{ MW}$ fra ledningen: 273 A.",
+      "**Til det tomme:** $273 \\cdot 13{,}3\\text{ kW} = 3{,}64\\text{ MW}$ ved hjulene, og $\\frac{3{,}64}{0{,}889} = 4{,}09\\text{ MW}$ fra ledningen: 273 A.",
       "**Tapet på veien,** hvis det er 1,0 Ω mellom dem: $1{,}0 \\cdot 265^2\\text{ W} = 70\\text{ kW}$, under 2 %.",
       "**Svar:** Nesten. Det lastede toget dekker 95 % av det det tomme trenger. Resten, 0,2 MW, må komme fra nettet.",
       "**Rimelig?** Det lastede er 4,5 ganger så tungt og kunne gitt mye mer, men det meste av bremsingen i dette eksempelet skjer med klosser. Og alt forutsetter at de to er i bakken *samtidig*. Er det ingen som kan bruke strømmen, må den sendes videre ut på nettet."] },

@@ -89,7 +89,7 @@ $$E_{\\text{ut}} = 0{,}45 \\cdot E_p - 0{,}44\\text{ J}$$
 
 Den kan leses slik: Når loddet gir 1 J mer, kommer det 0,45 J mer ut. Men linja går *ikke* gjennom origo. Den treffer null ved 0,98 J. Så mye går med til å overvinne den faste friksjonen i motor og gir, uansett last. Resten av tapet øker med lasten, for det er strøm som varmer opp viklingene i motoren, slik du så i 7C.
 
-Nå kan modellen prøves på noe som ikke er målt. Et lodd på 0,10 kg gir $0{,}10 \\cdot 9{,}81 \\cdot 1{,}00\\text{ J} = 0{,}98\\text{ J}$, og skulle altså så vidt ikke klare å drive motoren. Gruppa hengte det på, og det ble hengende. Det er den mest overbevisende delen av hele forsøket, for linja var tegnet *før* de prøvde.
+Nå kan modellen prøves på noe som ikke er målt. Et lodd på 0,10 kg gir $0{,}10 \\cdot 9{,}81 \\cdot 1{,}00\\text{ J} = 0{,}98\\text{ J}$, og er altså akkurat på grensen til ikke å klare å drive motoren. Gruppa hengte det på, og det ble hengende. Det er den mest overbevisende delen av hele forsøket, for linja var tegnet *før* de prøvde.
 
 ### Avvik og feilkilder
 
@@ -205,7 +205,7 @@ Hjelper ingenting, så legg oppgaven bort og gå videre. Skriv en linje om hvor 
 *Naturen er lik overalt.* Lovene vi fant med lodd og fjær, gjelder for toget, for sola og for en kollisjon 130 millioner lysår unna.`
   ], oppg: [
     { grad: 2, sp: "Hvilken idé fra tabellen løser hver av disse?\na) To skøyteløpere dytter hverandre fra hverandre.\nb) En fallskjermhopper når jevn fart.\nc) En isbit smelter i saft.\nd) En lampe lyser svakere når en til kobles i serie.", svar: "a) Bevegelsesmengden er bevart.\nb) $\\Sigma F = 0$, eller inn lik ut.\nc) Energien er bevart: avgitt varme er lik mottatt.\nd) Ladning og energi i kretsen." },
-    { grad: 3, sp: "En heis på 1200 kg løftes 30 m på 20 s med jevn fart. Motoren tar 28 A ved 690 V.\na) Hvor stor er virkningsgraden?\nb) Heisen har en motvekt på 900 kg. Hvor mye energi sparer den per tur opp?", svar: "a) Ut: $\\frac{1200 \\cdot 9{,}81 \\cdot 30}{20} = 17{,}7$ kW\nInn: $690 \\cdot 28 = 19{,}3$ kW\n$\\eta = 0{,}91$\nb) Motvekten gir $900 \\cdot 9{,}81 \\cdot 30 = 265$ kJ, tre firedeler av løftet." },
+    { grad: 3, sp: "En heis på 1200 kg løftes 30 m på 20 s med jevn fart. Motoren tar 28 A ved 690 V.\na) Hvor stor er virkningsgraden?\nb) Så får heisen en motvekt på 900 kg. Hvor mye energi sparer den per tur opp?", svar: "a) Ut: $\\frac{1200 \\cdot 9{,}81 \\cdot 30}{20} = 17{,}7$ kW\nInn: $690 \\cdot 28 = 19{,}3$ kW\n$\\eta = 0{,}91$\nb) Motvekten gir $900 \\cdot 9{,}81 \\cdot 30 = 265$ kJ, tre firedeler av løftet." },
     { grad: 4, sp: "En satellitt er en svart kule. Den går rundt jorda, der sola gir 1361 W/m².\na) Hvilken temperatur får den i sola?\nb) Etter to timer i skygge er den kaldere. Hvilken størrelse avgjør hvor *fort* den kjølner?\nc) Hvorfor pakkes satellitter i blank folie?", svar: "a) $\\frac{1361}{4} = \\sigma T^4$ gir $278$ K, altså 5 °C (uten stråling fra jorda).\nb) Varmekapasiteten $cm$ sammenlignet med overflaten. En stor, tung satellitt kjølner sakte.\nc) Folien tar opp lite sollys og stråler lite ut. Da svinger temperaturen mindre." },
     { grad: 4, sp: "Skriv et program (eller en plan for et program) som følger en stein på 2,0 kg ned gjennom lufta med tidssteg. Hvilke størrelser må oppdateres i hvert steg, og hva er annerledes enn i kapittel 5 når den kommer fra 100 km høyde?", svar: "Oppdater fart, sted og tid: $a = \\frac{\\Sigma F}{m}$, $v + a\\Delta t$, $s + v\\Delta t$.\nNytt: Luftas tetthet endrer seg med høyden, så $k$ i $kv^2$ må regnes ut på nytt i hvert steg. Massen minker når stein fordamper. Farten er så stor at steglengden må være liten når lufta blir tett." },
     { grad: 5, sp: "«Uten friksjon ville verden vært bedre.» Drøft påstanden med eksempler fra minst fire kapitler. Skill mellom tilfeller der friksjonen er et tap, og der den er en forutsetning.", svar: "Tap: varme i lagre og bremser (4, 6), lavere virkningsgrad (6).\nForutsetning: Hjul og føtter trenger friksjon for å få fart (3). Uten den kunne lokomotivet verken trekke eller bremse, og ingen haug ville ligget i ro.\nLuftmotstand gjør fallskjerm og regndråper mulige (5). Friksjon gir også varme vi vil ha: fyrstikker, slipestein (8).\nEt godt svar konkluderer med at det kommer an på *hvor*: lite i lageret, mye mot skinnen." }
@@ -219,7 +219,7 @@ Vi går baklengs. For hvert sted spør vi det samme: Ble jernet *laget* her, ell
 
 Hovednivået i gruva ligger 1365 meter under toppen av malmen, slik den stakk opp av fjellet før gruvedriften begynte. Det gir oss en overraskelse før vi har begynt. Malmen må heises opp, og heisene går på strøm. Den skal mer enn én kilometer opp. Bare for én kilometer og lasten i ett tog trengs minst $6489 \\cdot 10^3 \\cdot 9{,}81 \\cdot 1000\\text{ J}$, som er 17 700 kWh. Fra grensa og ned til Narvik ga lasten og toget fra seg 10 800 kWh. *Høyden* som lager strøm på vei til havet, er altså kjøpt og betalt i gruva. Energien er bevart, også når regnestykket begynner et annet sted enn vi trodde.
 
-Men jernet? Malmen er rundt 1,9 milliarder år gammel og henger sammen med vulkaner. Geologene er ikke enige om hvor mye som kom rett fra smeltet stein, og hvor mye som ble fraktet av varmt vann. Uansett ble jernet bare *samlet* her. Det var i jorda fra før. For å lage ett grunnstoff av andre må kjernene smelte sammen, og så varmt er det ikke noe sted inne i planeten.
+Men jernet? Malmen er rundt 1,9 milliarder år gammel og henger sammen med vulkaner. Geologene er ikke enige om hvor mye som kom rett fra smeltet stein, og hvor mye som ble fraktet av varmt vann. Uansett ble jernet bare *samlet* her. Det var i jorda fra før. For å lage jern av lettere grunnstoffer må kjerner smelte sammen, og så varmt er det ikke noe sted inne i planeten.
 
 ### Sola
 
@@ -229,7 +229,7 @@ Men sola har ikke laget det. I sentrum er det 15,7 millioner kelvin, akkurat nok
 
 ### En tung stjerne
 
-Nå står vi ved toppen på kurven i 10C. I en stjerne som er mer enn åtte ganger så tung som sola, går fusjonen videre, trinn for trinn: karbon, neon, oksygen, silisium. Hvert trinn gir mindre energi enn det forrige og går fortere. Ved jern og nikkel er det stopp.`,
+Nå står vi ved toppen på kurven i 10C. I en stjerne som er mer enn åtte ganger så tung som sola, går fusjonen videre, trinn for trinn: karbon, neon, oksygen, silisium. Hvert av dem gir mye mindre energi enn hydrogenet ga, og det går fortere og fortere. Ved jern og nikkel er det stopp.`,
     { f: F.bilde("fusjonstjerne", { navn: true }), t: "En tung stjerne rett før slutten. Lagene er ikke i riktig målestokk: De innerste er mye mindre." },
     `Det er svaret på *hvorfor det er så mye* av det. Jern er endestasjonen. Kjernene er så fast bundet som de kan bli, og derfor hoper de seg opp der.
 
@@ -237,7 +237,7 @@ Likevel er vi ikke i mål. Når kjernen i stjernen faller sammen, blir jernet i 
 
 ### En død stjerne
 
-Halvparten av jernet, kanskje litt mer, kommer fra et annet sted, og det er mer uventet. En hvit dverg er en utbrent stjerne, på størrelse med jorda. Går den i bane rundt en annen stjerne, kan den stjele gass fra den, eller de to kan støte sammen. Blir det nok, starter fusjonen igjen, i hele dvergen på en gang. Det finnes ingen ytre lag som kan ta imot, og på sekunder er hele stjernen borte. Astronomene kaller det en **supernova av type Ia**. En eneste slik eksplosjon sender ut jern tilsvarende rundt 0,6 solmasser. Det er nok til 270 tusen milliarder milliarder malmtog.`,
+Halvparten av jernet, kanskje litt mer, kommer fra et annet sted, og det er mer uventet. En hvit dverg er en utbrent stjerne, på størrelse med jorda. Går den i bane rundt en annen stjerne, kan den stjele gass fra den, eller de to kan støte sammen. Blir det nok, starter fusjonen igjen. Sola demper seg selv ved å utvide seg når den blir varmere (10C). Det gjør ikke en hvit dverg, for den er så tett at trykket nesten ikke følger temperaturen. Fusjonen løper løpsk, og på sekunder er hele stjernen borte. Astronomene kaller det en **supernova av type Ia**. En eneste slik eksplosjon sender ut jern tilsvarende rundt 0,6 solmasser. Det er nok til 270 tusen milliarder milliarder malmtog.`,
     { f: F.bilde("nukleosyntese", { navn: true }), t: "Der den siste ruten i tabellen fra 10D hører hjemme: eksploderende hvite dverger, og eksplosjonene til de tunge stjernene." },
     `### Det var ikke jern
 

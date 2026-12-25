@@ -36,7 +36,7 @@ BOKER["kjemi-1"].mer = [...(BOKER["kjemi-1"].mer || []), () => [
 
 «Blåstein», sier Birk. Bestefaren hans hadde det i fjøset. «Kobbervitriol», sier Oda, som har lest det på en gammel krukke. «Kobbersulfat», sier Yonas. «Kobber(II)sulfat med fem krystallvann», sier Reidun. Alle har rett. Bare det siste svaret er nok til å veie opp riktig mengde.
 
-Et navn i kjemien skal gjøre én jobb: Den som hører det, skal kunne skrive formelen, og omvendt. I 1787 ga fire franske kjemikere, blant dem Antoine Lavoisier, ut et forslag til hvordan. Før det het stoffene ting som «vitriololje» og «spansk grønt». I dag er det den internasjonale kjemiunionen IUPAC som holder reglene ved like. Den ble stiftet i 1919, og den gir seg ikke.`
+Et navn i kjemien skal gjøre én jobb: Den som hører det, skal kunne skrive formelen, og omvendt. I 1787 ga fire franske kjemikere, blant dem Antoine Lavoisier, ut et forslag til hvordan. Før det het stoffene ting som «vitriololje» og «spanskgrønt». I dag er det den internasjonale kjemiunionen IUPAC som holder reglene ved like. Den ble stiftet i 1919, og den gir seg ikke.`
   ],
   del: [
   { navn: "Fra formel til navn", ferd: ["kj1-sprak"], km: "KM6209", antall: [1, 1, 1, 1, 1], inn: [
@@ -130,8 +130,8 @@ Alkener har dobbeltbinding og endelsen -en: but-2-en har den mellom karbon 2 og 
 ### Samme formel, ulikt stoff
 
 **Isomerer** har samme molekylformel, men er bygd ulikt. Etanol og metoksymetan er begge C₂H₆O.`,
-    { rad: [{ f: F.strek("etanol", { type: "full" }), t: "Etanol, koker ved 78 °C" }, { f: F.strek("metoksymetan", { type: "full" }), t: "Metoksymetan, koker ved −24 °C" }] },
-    `Det skiller 102 grader. Forklaringen har du fra kapittel 2: Etanol har hydrogen på oksygen og kan lage hydrogenbindinger. Metoksymetan har ikke det. Molekylformelen alene ville aldri fortalt deg om du hadde en væske eller en gass i flasken.
+    { rad: [{ f: F.strek("etanol", { type: "full" }), t: "Etanol, koker ved 78 °C" }, { f: F.strek("metoksymetan", { type: "full" }), t: "Metoksymetan, koker ved −25 °C" }] },
+    `Det skiller 103 grader. Forklaringen har du fra kapittel 2: Etanol har hydrogen på oksygen og kan lage hydrogenbindinger. Metoksymetan har ikke det. Molekylformelen alene ville aldri fortalt deg om du hadde en væske eller en gass i flasken.
 
 ### Navn som henger igjen
 

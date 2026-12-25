@@ -72,7 +72,7 @@ $$M = 5{,}67 \\cdot 10^{-8} \\cdot 5780^4\\text{ W/m}^2 = 6{,}33 \\cdot 10^7\\te
 
 $$P = 6{,}33 \\cdot 10^7 \\cdot 4\\pi \\cdot (6{,}96 \\cdot 10^8)^2\\text{ W} = 3{,}85 \\cdot 10^{26}\\text{ W}$$
 
-Det stemmer med det satellittene finner når de måler sollyset her hos oss, $3{,}83 \\cdot 10^{26}$ W. To helt ulike veier, og samme svar innenfor en prosent. Slikt er med på å gjøre en fysiker trygg. Legg også merke til hvor lite det sier om størrelsen på det som lyser. En liten, varm ting kan sende ut like mye som en stor og lunken.`,
+Det stemmer med det satellittene finner når de måler sollyset her hos oss, $3{,}83 \\cdot 10^{26}$ W. To helt ulike veier, og samme svar innenfor en prosent. Slikt er med på å gjøre en fysiker trygg. Legg også merke til at effekten kommer an på både temperaturen og størrelsen. En liten, varm ting kan sende ut like mye som en stor og lunken.`,
     { feil: "Å sette inn 250 i stedet for 523 i Stefan–Boltzmanns lov.", rett: "Du får $\\left(\\frac{250}{523}\\right)^4 = 0{,}05$, altså 20 ganger for lite. Blir svaret rart, sjekk kelvin først og fjerde potens etterpå." },
     { tenk: "Du mister 500 W per kvadratmeter hud i stråling. Hvorfor fryser du ikke i hjel på noen minutter?", svar: "Fordi veggene, møblene og andre mennesker også stråler. Vegger på 20 °C sender deg 418 W/m². Det du merker, er forskjellen, rundt 80 W/m², og klærne gjør den mindre." }
   ], oppg: [
@@ -193,7 +193,7 @@ Vær ærlig om hva denne modellen er: Vi *valgte* $e$ slik at svaret ble 288. Mo
 
 Et molekyl kan ta opp infrarød stråling bare hvis strålingen får ladningene i det til å svinge i takt. Vanndamp, CO₂, metan (CH₄) og lystgass (N₂O) er slike. Nitrogen og oksygen, som er 99 % av tørr luft, har to like atomer og merker ingenting. Sollyset er mest synlig, og går stort sett rett gjennom alle sammen.`,
     { f: F.bilde("energibudsjett", { navn: true }), t: "Regnskapet i W/m². Bakken får 160 fra sola og 342 fra lufta. Den sender ut 398 som stråling og 104 som fordamping og oppvarmet luft." },
-    `Kontroller regnskapet to steder. Øverst: $340 - 100 = 240$ inn, og 240 ut. Ved bakken: $160 + 342 = 502$ inn, og $398 + 104 = 502$ ut. Bakken får altså *mer* fra lufta enn fra sola, døgnet rundt. Det er derfor en overskyet vinternatt er mildere enn en klar.
+    `Kontroller regnskapet to steder. Øverst: $340 - 100 = 240$ inn, og 240 ut. Ved bakken: $160 + 342 = 502$ inn, og $398 + 104 = 502$ ut. I snitt får bakken altså *mer* fra lufta enn fra sola, og strålingen fra lufta kommer også om natta. Det er derfor en overskyet vinternatt er mildere enn en klar.
 
 ### Hvor kommer strålingen ut?
 
@@ -221,7 +221,7 @@ Uten andre endringer ville en dobling bare gitt vel én grad. Resten kommer av *
       "**Pådriv:** $\\Delta F = 5{,}35 \\cdot \\ln\\frac{427}{280}\\text{ W/m}^2 = 2{,}26\\text{ W/m}^2$",
       "**Temperatur:** $\\Delta T = 0{,}76 \\cdot 2{,}26\\text{ K} = 1{,}7\\text{ K}$",
       "**Målt:** De ti årene 2011–2020 var 1,1 grader varmere enn 1850–1900 (IPCC). Året 2025 var 1,4 grader over (Verdens meteorologiorganisasjon).",
-      "**Hvorfor ikke likt?** Regningen gir temperaturen *til slutt*. Havet er tregt å varme, og foreløpig samler det seg opp omtrent 0,8 W/m², nesten alt der. Dessuten er det flere ting med: Metan og andre gasser trekker opp, og partikler fra forbrenning reflekterer sollys og trekker ned. IPCC regner det samlede pådrivet i 2019 til 2,7 W/m².",
+      "**Hvorfor ikke likt?** Regningen gir temperaturen *til slutt*. Havet er tregt å varme, og det samlet seg opp omtrent 0,8 W/m² i snitt fra 2006 til 2018, nesten alt der. Dessuten er det flere ting med: Metan og andre gasser trekker opp, og partikler fra forbrenning reflekterer sollys og trekker ned. IPCC regner det samlede pådrivet i 2019 til 2,7 W/m².",
       "**Rimelig?** Ja. En formel med én logaritme treffer målingene innenfor noen tideler, og vi vet hva som mangler."] },
     { f: co2graf(), t: "Årssnitt fra Mauna Loa på Hawaii (NOAA). Målingene begynte i 1958. Merk at aksen begynner på 300." },
     { f: tempgraf(), t: "Globalt årssnitt (NASA). De små hoppene er mest naturlige svingninger i havet. Retningen er noe annet." },
@@ -289,7 +289,7 @@ En påstand som kan prøves, er ikke det samme som et **verdispørsmål**:
 - **Albedo på feil side.** $A$ er det som går *tilbake*. Det som tas opp, er $1 - A$.
 - **Bare den ene veien.** En ting i et rom både sender og mottar. Netto er differansen av to fjerdepotenser, *ikke* $\\sigma(T_1 - T_2)^4$.
 - **Drivhuseffekt og klimaendring.** Den første er naturlig og holder jorda beboelig. Den andre er at vi forsterker den.`,
-    { eks: "Et hjul på 160 °C avgir omtrent 9,3 kW når det ruller i luft på 5 °C. Overflaten er rundt 1,6 m², og emissiviteten for rustent stål er 0,9.\n\na) Hvor stor del av varmen går som stråling?\n\nb) Hvor varmt ville hjulet blitt hvis det ikke var luft, og bremsen ga 14,9 kW?", navn: "Et hjul uten luft", los: [
+    { eks: "Et hjul på 160 °C avgir omtrent 9,3 kW når det ruller i luft på 5 °C. Regn med at overflaten er 1,6 m² (vårt anslag), og at emissiviteten for rustent stål er 0,9.\n\na) Hvor stor del av varmen går som stråling?\n\nb) Hvor varmt ville hjulet blitt hvis det ikke var luft, og bremsen ga 14,9 kW?", navn: "Et hjul uten luft", los: [
       "**Kelvin:** 433 K og 278 K.",
       "**a)** $P = 0{,}9 \\cdot 5{,}67 \\cdot 10^{-8} \\cdot (433^4 - 278^4) \\cdot 1{,}6\\text{ W} = 2{,}4\\text{ kW}$. Det er en firedel av 9,3 kW. Lufta tar resten.",
       "**b)** Uten luft må alt ut som stråling. I balanse, uten noe som stråler tilbake: $14\\,900 = 0{,}9 \\cdot 5{,}67 \\cdot 10^{-8} \\cdot 1{,}6 \\cdot T^4$.",

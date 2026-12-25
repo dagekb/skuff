@@ -2,7 +2,7 @@
 {
 const { S, BLA, ROD, GRONN, GUL, GRA, ORANSJE, LILLA, MORK, VANN, LYSGUL, LYSBLA, LYSGRONN, LYSROD, LYSLILLA, LYSGRA, P, C, E, R, G, TX, strek, pil, fig, inn, seri, flytkort, diagram, ion, trippel, sym, tonne, fraktbrev, lysbue, pk } = BOKER["kjemi-2"].v;
 const trapp = () => { const l = [["−3", "NH₃", "NH₄⁺", "#cfe0f3"], ["0", "N₂", "", "#e4e8ec"], ["+1", "N₂O", "", "#fdf0c8"], ["+2", "NO", "", "#fbe3bd"], ["+3", "NO₂⁻", "", "#f8d2ad"], ["+4", "NO₂", "", "#efb79a"], ["+5", "NO₃⁻", "HNO₃", "#e59a83"]], b = 86;
-  return fig(640, 330, l.map(([o, a, c, f], i) => { const x = 8 + i * (b + 3), h = 62 + (i ? (i + 2) : 0) * 23, y = 292 - h; return R(x, y, b, h, f, 3, 2) + TX(x + b / 2, 318, o, { s: 20, v: 700 }) + TX(x + b / 2, y + 28, a, { s: 20 }) + (c ? TX(x + b / 2, y + 51, c, { s: 18, v: 500 }) : ""); }).join("") + pil(52, 104, 52, 214, BLA, 3.4) + TX(12, 60, "tar opp elektroner:\nreduksjon", { s: 18, a: "start", f: BLA }) + pil(236, 132, 470, 66, ROD, 3.4) + TX(530, 34, "avgir elektroner: oksidasjon", { s: 18, a: "end", f: ROD }), "En trapp med nitrogenforbindelser etter oksidasjonstall: ammoniakk −3, nitrogen 0, lystgass +1, nitrogenmonoksid +2, nitritt +3, nitrogendioksid +4 og nitrat +5. Oppover er oksidasjon, nedover er reduksjon", 640); };
+  return fig(640, 330, l.map(([o, a, c, f], i) => { const x = 8 + i * (b + 3), h = 62 + (i ? (i + 2) : 0) * 23, y = 292 - h; return R(x, y, b, h, f, 3, 2) + TX(x + b / 2, 318, o, { s: 20, v: 700 }) + TX(x + b / 2, y + 28, a, { s: 20 }) + (c ? TX(x + b / 2, y + 51, c, { s: 18, v: 500 }) : ""); }).join("") + pil(52, 104, 52, 214, BLA, 3.4) + TX(12, 60, "tar opp elektroner:\nreduksjon", { s: 18, a: "start", f: BLA }) + pil(200, 120, 440, 50, ROD, 3.4) + TX(530, 34, "avgir elektroner: oksidasjon", { s: 18, a: "end", f: ROD }), "En trapp med nitrogenforbindelser etter oksidasjonstall: ammoniakk −3, nitrogen 0, lystgass +1, nitrogenmonoksid +2, nitritt +3, nitrogendioksid +4 og nitrat +5. Oppover er oksidasjon, nedover er reduksjon", 640); };
 const kraftverk = () => fig(640, 300, R(0, 0, 640, 300, "#cfdde8", 6, 0) + P("M0 300V120L90 50L180 96L300 10L470 0H640V300Z", "#8fa3a4", 0) + P("M300 10L470 0H640V120L520 150L420 120Z", "#7c9193", 0) + seri(7, i => strek(`M${336 + i * 27} ${20 + i * 1.5}L${200 + i * 42} 176`, "#4b5563", 7) + strek(`M${336 + i * 27} ${20 + i * 1.5}L${200 + i * 42} 176`, "#8b96a0", 3)) + P("M0 252Q160 236 330 246T640 250V300H0Z", "#6d7f63", 0)
   + R(120, 176, 400, 84, "#e8dcc6", 0, 2.4) + R(110, 162, 420, 16, "#b9a98c", 0, 2.4) + R(270, 140, 100, 120, "#efe5d2", 0, 2.4) + R(262, 128, 116, 14, "#b9a98c", 0, 2.4) + seri(8, i => { const x = 132 + i * 35 + (i > 3 ? 110 : 0); return R(x, 190, 22, 56, "#5d7386", 2, 1.8) + strek(`M${x + 11} 190v56M${x} 210h22M${x} 228h22`, "#e8dcc6", 1.4); }) + R(306, 206, 28, 54, "#6b4a2c", 2, 2) + R(284, 156, 24, 34, "#5d7386", 2, 1.8) + R(332, 156, 24, 34, "#5d7386", 2, 1.8) + P("M120 262C200 280 300 268 380 290H640V300H0V270Z", "#7fb0c9", 0), "En kraftstasjon i stein ved foten av et fjell. Sju tykke rør går bratt ned fjellsiden bak den", 640);
 BOKER["kjemi-2"].mer = [...(BOKER["kjemi-2"].mer || []), () => [
@@ -28,7 +28,7 @@ Når sink løses i en kobberløsning, ser vi det på ladningene: Zn blir Zn²⁺
 5. Oksygen: −2 (−1 i peroksider)
 
 Summen av alle oksidasjonstallene er lik ladningen på partikkelen.`, navn: "Oksidasjonstall" },
-    `Nitrogen er grunnstoffet med flest trinn å gå på. Alle trinnene er i bruk, i lufta, i jorda eller i fabrikken.`,
+    `Nitrogen har uvanlig mange trinn å gå på. Alle er i bruk, i lufta, i jorda eller i fabrikken.`,
     { f: trapp(), t: "Oksidasjonstallet til nitrogen. Høyden viser hvor mange elektroner atomet har gitt fra seg." },
     `På Rjukan gikk nitrogenet **opp** trappa: fra 0 i lufta til +2 i lysbuen, videre til +4 når gassen ble kjølt, og til +5 i syretårnene. Med Haber–Bosch går det **ned**, fra 0 til −3 i ammoniakk. Gjødsel kan lages fra begge ender.
 
@@ -65,7 +65,7 @@ I organisk kjemi er det mindre vanlig å sette tall på alt, men regnskapet virk
     { grad: 5, sp: "I naturen går nitrogenet rundt i trappa hele tiden.\na) Tegn en runde fra N₂ til plantenæring, videre til et dyr og tilbake til N₂. Skriv oksidasjonstall ved hvert stopp.\nb) Bakterier i våt jord uten oksygen bruker nitrat som oksidasjonsmiddel. Hva får de ut av det, og hvor ender nitrogenet?", svar: "a) For eksempel: N₂ (0) → NH₃/NH₄⁺ (−3) → NO₃⁻ (+5) → protein i plante og dyr (−3) → NH₄⁺ (−3) → NO₃⁻ (+5) → N₂ (0). b) De oksiderer organisk stoff og får energi av det, slik vi gjør med oksygen. Nitratet tar imot elektronene. Det meste ender som N₂, og en liten del som N₂O." }
   ] },
   { navn: "Halve likninger", ferd: ["kj2-halvreaksjoner"], km: "KM6214 KM6221", antall: [1, 1, 1, 1, 1], inn: [
-    `Kobber og salpetersyre gir en blå løsning og en brun gass. Å balansere likningen ved å prøve seg fram kan ta en ettermiddag. Det finnes en bedre måte, og den bygger på én tanke: Å balansere redoks er å holde regnskap med elektroner.
+    `Kobber og salpetersyre gir en blå løsning og en brun gass. Å balansere likningen ved å prøve seg fram kan ta en ettermiddag. Det finnes en raskere og sikrere måte, og den bygger på én tanke: Å balansere redoks er å holde regnskap med elektroner.
 
 Elektronene er lettest å telle når vi deler reaksjonen i to **halvreaksjoner**, én for hver part. Hver av dem balanseres for seg, i en bestemt rekkefølge.`,
     { regel: `1. **Stoffet:** Like mange av atomet som endrer oksidasjonstall.
@@ -77,7 +77,7 @@ Elektronene er lettest å telle når vi deler reaksjonen i to **halvreaksjoner**
 I basisk løsning legger du til slutt like mange OH⁻ til på begge sider som det er H⁺. H⁺ og OH⁻ blir til H₂O.`, navn: "Balansere redoks" },
     `I halvreaksjoner skriver vi H⁺ for å få plass. I vann er det egentlig H₃O⁺.
 
-Hvert steg har en grunn. Reaksjonen skjer i vann, så vannmolekyler og H⁺ finnes det nok av, og de kan brukes fritt til å få O og H til å gå opp. Elektronene kommer til sist, fordi de er det eneste som bare endrer ladningen.`,
+Hvert steg har en grunn. Reaksjonen skjer i vann, så vannmolekyler og H⁺ finnes det nok av, og de kan brukes fritt til å få O og H til å gå opp. Elektronene kommer til sist, fordi de er det eneste som bare endrer ladningen. Til slutt kan du kontrollere med oksidasjonstall: Endringen skal være like stor som antallet elektroner.`,
     { eks: "Saltsyre biter ikke på kobber. Det gjør fortynnet salpetersyre, fordi *nitrationet* tar elektronene. Nitrat blir til NO. Balanser likningen.", navn: "Kobber i salpetersyre", los: ["**Oksidasjon:** Kobber går fra 0 til +2.\n\n$$\\text{Cu → Cu²⁺ + 2 e⁻}$$", "**Reduksjon:** Nitrogen går fra +5 til +2. Det mangler to O til høyre, så der settes 2 H₂O. Da trengs 4 H⁺ til venstre.\n\n$$\\text{NO₃⁻ + 4 H⁺ → NO + 2 H₂O}$$", "**Ladning:** Til venstre −1 + 4 = +3. Til høyre 0. Det må tre elektroner inn til venstre.\n\n$$\\text{NO₃⁻ + 4 H⁺ + 3 e⁻ → NO + 2 H₂O}$$", "**Like mange elektroner:** Gang kobber med 3 og nitrat med 2, så er det seks på hver side.\n\n$$\\text{3 Cu + 2 NO₃⁻ + 8 H⁺}$$ $$\\text{→ 3 Cu²⁺ + 2 NO + 4 H₂O}$$", "**Kontroll:** Ladning til venstre −2 + 8 = +6, og til høyre 3 · 2 = +6. O: 6 og 2 + 4 = 6. Det stemmer."] },
     `### Titrering der fargen teller elektroner
 
@@ -288,7 +288,7 @@ Slike oppgaver er lange fordi de har opplysninger du skal bruke på ulike tidspu
 
 Nikkelet var der for å forstyrre? Ikke bare. Ni²⁺ har E° = −0,26 V og Cu²⁺ +0,34 V. Kobber tar elektronene først, så nikkelet blir igjen i løsningen. Når kobberet begynner å ta slutt, kan nikkel felles sammen med det. Derfor er det klokt å stoppe i tide. Skriv det, så viser du at du har forstått hvorfor oppgaven ba om halvparten.
 
-Vei til slutt om svaret er rimelig. Tre ampere er en mobillader for full fart. At den kan flytte to gram kobber på en drøy halvtime, høres riktig ut. Hadde du fått to sekunder eller to år, ville det vært en enhet som var feil, og da er minutter og sekunder det første stedet å lete.`
+Vei til slutt om svaret er rimelig. Tre ampere er en mobillader for full fart. At den kan flytte to gram kobber på en drøy halvtime, høres riktig ut. Hadde du fått to sekunder eller to år, ville det vært en enhet som var feil, og da er minutter og sekunder det første stedet å lete. Det andre er tierpotensene.`
   ], oppg: [
     { grad: 1, sp: "Sett oksidasjonstall på svovel i H₂S, S₈, SO₂ og SO₄²⁻.", svar: "−2, 0, +4 og +6." },
     { grad: 2, sp: "En celle har E° = 0,46 V med kobber og sølv. Skriv cellereaksjonen. Hvilken plate blir lettere?", svar: "Cu + 2 Ag⁺ → Cu²⁺ + 2 Ag. Kobberplaten blir lettere." },

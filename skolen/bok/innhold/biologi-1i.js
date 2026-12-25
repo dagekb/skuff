@@ -79,8 +79,8 @@ For å si noe om et økosystem må både det levende og det ikke-levende måles.
 4. Mål abiotiske faktorer samme sted: temperatur i lufta og 5 cm ned i jorda, lys, jordfuktighet og pH. Mål til samme tid på dagen.
 5. Sett tallene i en tabell, og se om forskjellene i arter følger forskjellene i de abiotiske faktorene.
 
-**Eksempel på resultat**`,
-    { tab: [["", "Sørside", "Nordside"], ["jordtemperatur", "14,2 °C", "9,8 °C"], ["pH", "5,4", "4,6"], ["arter per rute", "11", "6"], ["mose, dekning", "15 %", "62 %"]], t: "Egne målinger, gjennomsnitt av ti ruter hvert sted." },
+**Eksempel på resultat** (tallene under er laget som eksempel, ikke målt)`,
+    { tab: [["", "Sørside", "Nordside"], ["jordtemperatur", "14,2 °C", "9,8 °C"], ["pH", "5,4", "4,6"], ["arter per rute", "11", "6"], ["mose, dekning", "15 %", "62 %"]], t: "Konstruerte eksempeltall: gjennomsnitt av ti ruter hvert sted." },
     `**Tolkning:** Nordsiden er kaldere, surere og fuktigere, og der dominerer mosene. Sørsiden har flere arter.
 
 **Hva dette ikke viser:** Det er ikke vist at temperaturen er årsaken. Flere faktorer varierer samtidig, nøyaktig som i kapittel 1. Det som er vist, er at artssammensetningen henger sammen med et sett abiotiske forhold som følger hverandre.`,

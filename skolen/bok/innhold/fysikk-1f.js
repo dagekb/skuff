@@ -103,7 +103,7 @@ Nå kan vi gå tilbake til toget i bakken. Det har to bremser, og de gjør helt 
       "**Rimelig?** Ja. Begge delene er samme feil sett fra to sider: Hver gang klossene brukes, går energi av høy kvalitet over til lunken luft. Den som trekker litt for lenge før en bakke, må bremse det bort igjen etterpå."] },
     `Fører 2 var god, men ikke perfekt. Les av figuren hvor mye som *fortsatt* ble varme i klossene mellom Riksgränsen og Narvik.`,
     { f: sankeytog(), t: "Tur 2 fra Riksgränsen til Narvik, i kWh. Energien til ledningen er lest av en graf i rapporten og er omtrentlig. Resten er regnet ut." },
-    `Kunne alt vært strøm? Nei. I bakken trengs rundt 1000 kN for å holde farten, og den elektriske bremsen klarer høyst 750. Men i snitt brukte fører 2 bare 336. Det er med andre ord mer å hente, og svaret ligger ikke i bedre maskiner, men i hvordan de brukes.
+    `Kunne alt vært strøm? Nei. I bakken må bremsene i snitt holde igjen med over 900 kN, og den elektriske bremsen klarer høyst 750. Men i snitt brukte fører 2 bare 336. Det er med andre ord mer å hente, og svaret ligger ikke i bedre maskiner, men i hvordan de brukes.
 
 ### Bruk kvaliteten der den trengs
 
@@ -146,7 +146,7 @@ Fysikken kan si hva som er mulig, og hvor mye. Hva vi *bør* gjøre, handler ogs
       "**Ned:** Motstanden bremser gratis. Resten går tilbake: $(4{,}14 - 1{,}39) \\cdot 0{,}80 = 2{,}20\\text{ kWh}$ inn i batteriet.",
       "**Turen:** $6{,}28 - 2{,}20 = 4{,}08\\text{ kWh}$.",
       "**Hva kostet fjellet?** 20 km på flat vei ville krevd $\\frac{2 \\cdot 1{,}39}{0{,}88} = 3{,}16\\text{ kWh}$. Fjellet kostet altså 0,9 kWh, ikke 4.",
-      "**Rimelig?** Ja. En bil uten elektrisk brems hadde brukt 6,3 kWh pluss det den trengte ned. Forskjellen er energien som ville vært varme i bremseskivene."] },
+      "**Rimelig?** Ja. En bil uten elektrisk brems hadde brukt 6,3 kWh, for ned trenger den ingenting. Forskjellen er energien som ville vært varme i bremseskivene."] },
     `Legg merke til at motstanden *hjelper* på vei ned, akkurat som for toget. Og at virkningsgraden brukes to ganger på den samme energien: først på vei ut av batteriet, så på vei inn. Stillingsenergien har gått rundt med $0{,}88 \\cdot 0{,}80 = 0{,}70$. Det samme gjelder et kraftverk som pumper vann opp i magasinet når strømmen er billig, og slipper det ned igjen når den er dyr. Rundt en firedel går tapt på rundturen. Det kan likevel lønne seg, både for eieren og for dem som trenger strøm en vindstille kveld.
 
 ### Vanlige feller

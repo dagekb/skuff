@@ -43,7 +43,7 @@ BOKER["kjemi-1"].mer = [...(BOKER["kjemi-1"].mer || []), () => [
 
 «Kobber», sier Oda. Hun har lest etiketten på undersiden.
 
-Tråden er grunnstoffet kobber. Steinen er **kobberkis**, CuFeS₂, det mineralet de gikk etter i Folldal. I begeret er det kobbersulfat løst i vann. Kjernen i kobberatomene er nøyaktig den samme i alle tre. Likevel er tråden rød og seig, steinen gyllen og sprø, og væsken blå og giftig for fisk.
+Tråden er grunnstoffet kobber. Steinen er **kobberkis**, CuFeS₂, det mineralet de gikk etter i Folldal. I begeret er det kobbersulfat løst i vann. Kjernen i kobberatomene er nøyaktig den samme i alle tre. Likevel er tråden rød og seig, steinen gyllen og sprø, og væsken blå.
 
 Egenskapene følger altså ikke grunnstoffet. De følger **bindingen**: hva kobberet sitter fast i, og hvordan. Dette kapitlet handler om akkurat det. Når du er ferdig, skal du kunne se på en formel og si omtrent hva stoffet tåler.`
   ],
@@ -150,7 +150,7 @@ Til muntlig er det nyttig å ha en ferdig setning: «Denne modellen viser …, m
 
 ### Polare molekyler
 
-Klor trekker sterkere på elektronene enn hydrogen. I HCl ligger det felles paret derfor nærmest klor. Klorenden blir litt negativ (δ−) og hydrogenenden litt positiv (δ+). Leddet δ, delta, betyr «litt»: Det er en brøkdel av en hel ladning. Et slikt par av pluss og minus kalles en **dipol**, og molekylet er **polart**.
+Klor trekker sterkere på elektronene enn hydrogen. I HCl ligger det felles paret derfor nærmest klor. Klorenden blir litt negativ (δ−) og hydrogenenden litt positiv (δ+). Tegnet δ, delta, betyr «litt»: Det er en brøkdel av en hel ladning. Et slikt par av pluss og minus kalles en **dipol**, og molekylet er **polart**.
 
 Et molekyl kan ha flere polare bindinger. Da er det summen som teller, og summen avhenger av formen.`,
     { f: dipoler(), t: "Pilen peker mot det atomet som trekker mest. Streken på tvers er den positive enden, som et plusstegn." },
@@ -200,7 +200,7 @@ Kobberionet i vann skrives derfor ofte $[\\text{Cu(H}_2\\text{O)}_6]^{2+}$. Det 
     { grad: 5, sp: "Kokepunktene for tre isomerer med formelen C₅H₁₂ er 36 °C (pentan), 28 °C (2-metylbutan) og 10 °C (2,2-dimetylpropan). De har samme antall elektroner.\na) Tegn dem.\nb) Forklar rekkefølgen.\nc) Forutsi hvor heksan, C₆H₁₄, omtrent ligger, og si hvor sikker du er.", svar: "a) En rett kjede på fem, en kjede på fire med en sidegruppe, og ett karbon med fire rundt. b) Londonkreftene øker med kontaktflaten. Den rette kjeden kan ligge inntil naboen langs hele lengden, mens den siste er nesten kuleformet. c) Høyere enn pentan, siden den er lengre og har flere elektroner. Fra butan (0 °C) til pentan (36 °C) er det 36 grader, så rundt 65 til 72 °C er et rimelig anslag. (Målt: 69 °C.)" }
   ] },
   { navn: "Fra binding til egenskap", ferd: ["kj1-egenskaper"], km: "KM6231", antall: [1, 1, 1, 1, 1], inn: [
-    `Stearin smelter i hånda om du er tålmodig. Salt tåler 800 grader. Diamant risper i alt. Med bindingene på plass kan du forklare alt dette med to spørsmål: **Hvilke partikler består stoffet av?** Og **hva må løsne når det skjer noe?**
+    `Stearin blir myk i hånda om du er tålmodig. Salt tåler 800 grader. Diamant risper i alt. Med bindingene på plass kan du forklare alt dette med to spørsmål: **Hvilke partikler består stoffet av?** Og **hva må løsne når det skjer noe?**
 
 ### Fire typer fast stoff`,
     { tab: [["Type", "Partikler", "Holdes sammen av", "Eksempler"], ["ionegitter", "ioner", "motsatt ladning", "NaCl, MgO, gips"], ["metallgitter", "metallioner og frie elektroner", "elektronsjøen", "Cu, Fe, messing"], ["molekylgitter", "molekyler", "svake krefter mellom dem", "is, jod, stearin"], ["atomgitter", "atomer", "kovalente bindinger overalt", "diamant, kvarts"]] },
@@ -227,7 +227,7 @@ Slår du på en saltkrystall, sprekker den. Bøyer du en kobbertråd, bøyer den
 
 For molekyler av samme slag øker kokepunktet med størrelsen: Flere elektroner gir sterkere londonkrefter. Følg linjene fra periode 3 til 5 i figuren. Alle fire stiger. Så ser du på periode 2.`,
     { f: hydrider(), t: "Kokepunkt for forbindelsene med hydrogen i fire grupper. Tre stoffer bryter mønsteret, og de har H på N, O eller F." },
-    `Trekker du linjen for gruppe 16 videre fra H₂Te og H₂S, skulle vann kokt et sted rundt −80 °C. Hydrogenbindingene flytter kokepunktet 180 grader opp. Vann lager flere av dem enn ammoniakk og HF, for hvert molekyl har to hydrogenatomer og to ledige par og kan være med på fire.
+    `Trekker du linjen for gruppe 16 videre fra H₂Se og H₂S, skulle vann kokt et sted rundt −80 °C. Hydrogenbindingene flytter kokepunktet 180 grader opp. Vann lager flere av dem enn ammoniakk og HF, for hvert molekyl har to hydrogenatomer og to ledige par og kan være med på fire.
 
 ### Karbon på to måter
 
@@ -238,8 +238,8 @@ Det tydeligste eksempelet på at bindingen er viktigere enn grunnstoffet, er ren
 ### Kobber tre ganger
 
 Tilbake til benken til Reidun. Nå kan vi forklare den.`,
-    { tab: [["", "Tråden", "Steinen", "Begeret"], ["stoff", "Cu(s)", "CuFeS₂(s)", "Cu²⁺(aq)"], ["binding", "metallbinding", "mest kovalent, i et gitter", "ion med vann rundt"], ["slår du på det", "bøyer seg", "sprekker", "spruter"], ["i vann", "løses ikke", "løses nesten ikke", "er allerede løst"], ["for fisk", "nesten uten virkning", "nesten uten virkning", "giftig"]] },
-    `Den nest siste raden er hele historien om Folldal i kortform. Så lenge kobberet, sinken og jernet satt i **sulfider**, metall bundet til svovel, kunne regnet renne over dem uten at det skjedde stort. Slik hadde de ligget i fjellet i hundrevis av millioner år. Når steinen blir knust og luft og vann slipper til, blir svovelet til **sulfat**, SO₄²⁻. Sulfatene av jern, kobber, sink og aluminium er salter som løser seg lett. Metallene er de samme. De har byttet binding.`,
+    { tab: [["", "Tråden", "Steinen", "Begeret"], ["stoff", "Cu(s)", "CuFeS₂(s)", "Cu²⁺(aq)"], ["binding", "metallbinding", "mest kovalent, i et gitter", "ion med vann rundt"], ["slår du på det", "bøyer seg", "sprekker", "spruter"], ["i vann", "løses ikke", "løses nesten ikke", "er allerede løst"]] },
+    `Den siste raden er hele historien om Folldal i kortform. Kobberet, sinken og jernet satt i **sulfider**, metall bundet til svovel, inne i tett fjell der det nesten ikke kom til luft. Slik lå de i hundrevis av millioner år uten at det skjedde stort. Når steinen blir knust og luft og vann slipper til, blir svovelet til **sulfat**, SO₄²⁻. Sulfatene av jern, kobber, sink og aluminium er salter som løser seg lett. Metallene er de samme. De har byttet binding.`,
     { eks: "Et hvitt, fast stoff smelter ved 772 °C. Det er sprøtt, leder ikke strøm når det er fast, men leder når det er løst i vann. Hvilken type stoff er det?", los: ["Høyt smeltepunkt: ikke et molekylgitter.", "Leder ikke i fast form: ikke et metall.", "Løses i vann: ikke et atomgitter.", "Leder i løsning og er sprøtt: **ionegitter**.", "Alle opplysningene peker samme vei. (Det er kalsiumklorid, CaCl₂.)"] },
     `### Etiketten så langt`,
     { f: etikett(2), t: "Partiklene i flaska er ioner, og hvert av dem har vann rundt seg." }
@@ -256,7 +256,7 @@ Tilbake til benken til Reidun. Nå kan vi forklare den.`,
   { navn: "Test deg selv", ferd: [], km: "KM6231 KM6234", antall: 0, inn: [
 `Nesten alle spørsmål om binding kan løses med de to spørsmålene fra 2D: Hvilke partikler består stoffet av, og hva må løsne? Vansken er å se at det er *det* det blir spurt om. Begynn alltid med å si hva slags stoff du har foran deg. Er det feil, blir resten også feil, uansett hvor godt du regner.`,
     { tab: [["Står det …", "så spør …"], ["smelter, koker, fordamper", "Hvilke krefter *mellom* partiklene slipper taket?"], ["løser seg, blander seg", "Hva er stoffet, og hva er løsemiddelet?"], ["leder strøm", "Finnes det ladninger, og kan de flytte seg?"], ["form, vinkel, polart", "Hvordan ser lewisstrukturen ut? Tegn den først"], ["formelen til et salt", "Hvordan blir ladningene null til sammen?"]] },
-    { eks: "Butan (C₄H₁₀), aceton (CH₃COCH₃) og etanol (C₂H₅OH) koker ved 0, 56 og 78 °C. Butan løser seg nesten ikke i vann, de to andre blander seg med vann i alle forhold. Forklar.", navn: "Tre væsker og ett glass vann", los: ["**Molekylstoffer alle tre.** Da handler både koking og blanding om krefter mellom molekyler.", "**Størrelse:** Butan og aceton har nesten samme masse, 58 u. Londonkreftene er omtrent like. Etanol er lettest med 46 u og har de svakeste.", "**Butan:** ΔEN mellom C og H er 0,35. Upolart. Bare londonkrefter, og ingenting å tilby vannet.", "**Aceton:** Dobbeltbindingen C=O har ΔEN 0,89, og ingenting i molekylet opphever den. Polart. Dipolkrefter gir 56 grader mer enn butan.", "**Etanol:** H bundet til O gir hydrogenbindinger. De slår de andre to, selv om molekylet er minst.", "**Og i vann?** Aceton har ingen H på oksygenet og kan ikke lage hydrogenbindinger med seg selv. Men det har ledige par som *vannet* kan binde seg til, og det holder."] },
+    { eks: "Butan (C₄H₁₀), aceton (CH₃COCH₃) og etanol (C₂H₅OH) koker ved 0, 56 og 78 °C. Butan løser seg nesten ikke i vann, de to andre blander seg med vann i alle forhold. Forklar.", navn: "Tre stoffer og ett glass vann", los: ["**Molekylstoffer alle tre.** Da handler både koking og blanding om krefter mellom molekyler.", "**Størrelse:** Butan og aceton har nesten samme masse, 58 u. Londonkreftene er omtrent like. Etanol er lettest med 46 u og har de svakeste.", "**Butan:** ΔEN mellom C og H er 0,35. Upolart. Bare londonkrefter, og ingenting å tilby vannet.", "**Aceton:** Dobbeltbindingen C=O har ΔEN 0,89, og ingenting i molekylet opphever den. Polart. Dipolkrefter gir 56 grader mer enn butan.", "**Etanol:** H bundet til O gir hydrogenbindinger. De slår de andre to, selv om molekylet er minst.", "**Og i vann?** Aceton har ingen H på oksygenet og kan ikke lage hydrogenbindinger med seg selv. Men det har ledige par som *vannet* kan binde seg til, og det holder."] },
     `Den siste linjen er den de fleste glemmer. Hydrogenbinding trenger en giver og en mottaker, og de kan høre til hvert sitt stoff.
 
 ### To svar på samme spørsmål
@@ -285,7 +285,7 @@ Yonas skriver under sitt eget forslag fra forrige gang: «Alle metallene i flask
     { grad: 2, sp: "Skriv formelen og type binding:\na) jern(III)oksid\nb) fosfortriklorid\nc) messing, en blanding av kobber og sink.", svar: "a) Fe₂O₃, ionebinding med en del kovalent karakter (ΔEN 1,61). b) PCl₃, polar kovalent (ΔEN 0,97). c) Ingen fast formel, metallbinding." },
     { grad: 3, sp: "Tegn lewisstrukturen til formaldehyd, CH₂O, der karbon er i midten. Hvilken form har molekylet, og er det polart?", svar: "12 valenselektroner: to C–H, en dobbeltbinding C=O og to ledige par på oksygen. Tre elektrongrupper: trigonal plan. Polart, for oksygen trekker mer enn hydrogen." },
     { grad: 3, sp: "Ammoniakk løser seg svært godt i vann, metan nesten ikke. Molekylene er omtrent like store. Forklar.", svar: "Ammoniakk er polart og kan både gi og ta imot hydrogenbindinger med vann. Metan er upolart og har bare londonkrefter. Vannet holder heller sammen med seg selv." },
-    { grad: 4, sp: "Magnesiumsulfat er epsomsalt, som finnes i mange fjellbekker.\na) Skriv formelen.\nb) Hvilke bindinger er det i stoffet? Det er to slag.\nc) Hvilken form har sulfationet?\nd) Hva skjer når det løses i vann, og hva må ikke brytes?", svar: "a) MgSO₄. b) Ionebindinger mellom Mg²⁺ og SO₄²⁻, og polare kovalente bindinger mellom S og O inne i ionet. c) Tetraedrisk. d) Ionene blir hydratisert og skilles. Bindingene inne i sulfationet holder." },
+    { grad: 4, sp: "Magnesiumsulfat finnes løst i mange bekker. Med sju krystallvann heter det epsomsalt.\na) Skriv formelen.\nb) Hvilke bindinger er det i stoffet? Det er to slag.\nc) Hvilken form har sulfationet?\nd) Hva skjer når det løses i vann, og hva må ikke brytes?", svar: "a) MgSO₄ (epsomsalt er MgSO₄·7H₂O). b) Ionebindinger mellom Mg²⁺ og SO₄²⁻, og polare kovalente bindinger mellom S og O inne i ionet. c) Tetraedrisk. d) Ionene blir hydratisert og skilles. Bindingene inne i sulfationet holder." },
     { grad: 5, sp: "En elev får spørsmålet «Hvorfor er vann flytende ved romtemperatur?» og svarer: «Fordi det har sterke bindinger.» Gi tilbakemelding, og skriv svaret du ville gitt.", svar: "Svaret sier ikke hvilke bindinger, og de sterke bindingene inne i molekylet har ikke noe med saken å gjøre. Bedre: Vannmolekyler er polare fordi de er vinklet og oksygen trekker mest på elektronene. De lager hydrogenbindinger med hverandre, opptil fire hver. De kreftene er mye sterkere enn mellom andre molekyler av samme størrelse, så det trengs 100 °C før de slipper taket." }
   ] }
   ],

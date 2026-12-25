@@ -5,16 +5,18 @@
    barnevaksinasjonsprogrammet verner mot 12 sykdommer (FHI 2026), NORM/NORM-VET 2025 og WHO. */
 {
 const { S, BLA, ROD, GRONN, GUL, GRA, ORANSJE, LILLA, BRUN, MORK, HVIT, HAV, JORD, P, C, E, R, G, TX, strek, pil, fig, inn, seri, terning, flytkort, blande, lapper, diagram, soyler, bokser } = BOKER["biologi-1"].v;
-const flokkfig = () => { const b = 640, rute = (x0, t, andel, fro0) => { let u = TX(x0 + 140, 30, t, { s: 18 }), fro = fro0;
+const flokkfig = () => { const b = 640, rute = (x0, t, imm, fro0) => { let u = TX(x0 + 140, 30, t, { s: 18 }), fro = fro0;
     const rnd = () => (fro = (fro * 1103515245 + 12345) % 2147483648) / 2147483648;
-    const syk = []; for (let i = 0; i < 48; i++) { const kx = x0 + 20 + (i % 8) * 36, ky = 54 + Math.floor(i / 8) * 34, im = rnd() < andel;
+    const nr = [...Array(40).keys()]; for (let i = 39; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [nr[i], nr[j]] = [nr[j], nr[i]]; }
+    const er = new Set(nr.slice(0, imm)), syk = [];
+    for (let i = 0; i < 40; i++) { const kx = x0 + 38 + (i % 8) * 36, ky = 54 + Math.floor(i / 8) * 34, im = er.has(i);
       u += C(kx, ky, 11, im ? "#cfe3c3" : "#ffffff", 2, im ? "#5f8f34" : "#8a93a3"); if (!im) syk.push([kx, ky]); }
     return { u, syk }; };
-  const a = rute(10, "40 % immune", .4, 11), c = rute(330, "95 % immune", .95, 5);
+  const a = rute(10, "16 av 40 immune (40 %)", 16, 11), c = rute(330, "38 av 40 immune (95 %)", 38, 5);
   let u = a.u + c.u;
-  u += a.syk.slice(0, 14).map(([x, y]) => C(x, y, 5, "#d1603a", 0)).join("") + (c.syk[0] ? C(c.syk[0][0], c.syk[0][1], 5, "#d1603a", 0) : "");
-  u += TX(160, 260, "smitten finner nye verter", { s: 17 }) + TX(480, 260, "smitten stopper opp", { s: 17 });
-  return fig(b, 276, u, "To grupper på 48 personer: i den ene er under halvparten immune og mange blir smittet, i den andre er nesten alle immune og smitten stopper", 620); };
+  u += a.syk.slice(0, 12).map(([x, y]) => C(x, y, 5, "#d1603a", 0)).join("") + (c.syk[0] ? C(c.syk[0][0], c.syk[0][1], 5, "#d1603a", 0) : "");
+  u += TX(160, 250, "smitten finner nye verter", { s: 17 }) + TX(480, 250, "smitten stopper opp", { s: 17 });
+  return fig(b, 266, u, "To grupper på 40 personer: i den ene er under halvparten immune og mange blir smittet, i den andre er nesten alle immune og smitten stopper", 620); };
 const rkurve = () => diagram({ x: [0, 6, 1], y: [0, 70, 10], xn: "smitterunde", yn: "nye smittede", b: 540, h: 300, L: 56,
   serier: [{ p: Array.from({ length: 7 }, (_, i) => [i, Math.pow(2, i)]), f: ROD, navn: "R = 2", sted: [4.1, 32], a: "end" },
            { p: Array.from({ length: 7 }, (_, i) => [i, Math.pow(1.2, i)]), f: BLA, navn: "R = 1,2", sted: [5.3, 11], a: "end" },
@@ -155,7 +157,7 @@ Her ligger den vanskeligste delen av Nordfjella-saken. Et beite der smittede dyr
 
 Vil du dyrke bakterier på skolen, gjelder noen regler, og de er ikke formaliteter.
 
-Arbeidet skal skje på skolen, sammen med en lærer, og skålene skal holdes lukket med tape og aldri åpnes etterpå. Dyrk bare fra ufarlige kilder, som en dørhåndtak eller en finger, og dyrk ved romtemperatur, ikke ved kroppstemperatur. Kast skålene slik læreren sier, uten å åpne dem.
+Arbeidet skal skje på skolen, sammen med en lærer, og læreren bestemmer hva som skal dyrkes og hvordan. Skålene tapes igjen og åpnes aldri etterpå. Dyrk ved romtemperatur, ikke ved kroppstemperatur, og kast skålene slik læreren sier, uten å åpne dem.
 
 Grunnen er enkel: Du vet ikke hva som vokser. En skål med en blanding av ukjente bakterier er ikke farlig å se på, men den skal ikke åpnes, og den skal ikke dyrkes under forhold som favoriserer det som trives i en kropp.`,
     { feil: "Rent og sterilt er det samme.", rett: "Rent betyr at det meste av smuss og mikrober er fjernet. Sterilt betyr at alt er drept, også sporer, og det krever som regel damp under trykk ved høy temperatur. Et kjøkken kan bli rent, men blir aldri sterilt." },
@@ -388,7 +390,7 @@ Det finnes ett kjent tilfelle av at en prionsykdom har gått fra dyr til mennesk
 
 Det er denne historien som ligger under alt det som har skjedd i Nordfjella. Den viste at en artsgrense kan krysses.
 
-For skrantesjuke er svaret så langt annerledes: Det er ikke dokumentert at sykdommen har smittet til mennesker, verken fra levende dyr eller fra kjøtt. Vitenskapskomiteen for mat og miljø har vurdert spørsmålet flere ganger, første gang i 2017, og har hver gang konkludert med at risikoen er svært lav.
+For skrantesjuke er svaret så langt annerledes: Det er ikke dokumentert at sykdommen har smittet til mennesker, verken fra levende dyr eller fra kjøtt. Vitenskapskomiteen for mat og miljø har vurdert spørsmålet flere ganger, blant annet i 2017 og 2021, og har hver gang konkludert med at risikoen er svært lav.
 
 Likevel er rådet klart: Kjøtt fra dyr som har testet positivt, skal ikke spises, og jegere blir bedt om å vente på prøvesvaret før kjøttet brukes.
 
@@ -404,7 +406,7 @@ Kugalskap spredte seg gjennom fôr. Storfe fikk kjøttbeinmel som inneholdt rest
 
 Skrantesjuke spres mellom dyr som lever fritt, gjennom spytt, urin, avføring og et beite ingen kontrollerer. Det er ikke noe ledd å forby.
 
-På den andre siden: Storfe og mennesker spiser ikke hverandres mat, mens kontakten mellom hjortedyr og mennesker i hovedsak går gjennom kjøtt som testes. Og prionet hos rein er ikke det samme prionet som hos storfe.
+På den andre siden er det forskjeller som trekker motsatt vei. Smitten til mennesker fra storfe gikk gjennom kjøttprodukter der nervevev kunne følge med, i en tid uten testing. I Norge testes felte hjortedyr, og kjøtt fra dyr som har testet positivt, skal ikke spises. Prionet hos hjortedyr er dessuten ikke det samme som prionet hos storfe, og hvor lett et prion krysser en artsgrense, avhenger av hvor likt vertens eget protein er.
 
 Den ærlige konklusjonen er at de to sykdommene ligner nok til at ingen kan vifte bort spørsmålet, og er ulike nok til at svaret for den ene ikke er svaret for den andre.
 
@@ -421,7 +423,7 @@ At den samme sykdommen kan oppstå spontant, arves og smitte, er uvanlig, og det
     { grad: 2, sp: "Hvorfor finnes det ingen vaksine mot prionsykdommer?", svar: "En vaksine virker ved at immunforsvaret lærer å kjenne igjen noe fremmed. Prionet er kroppens eget protein, bare brettet feil, og har samme aminosyrerekke som det normale. Det er derfor ikke noe fremmed antigen å lage hukommelse mot." },
     { grad: 3, sp: "Sammenlign hvordan en bakterieinfeksjon, en virusinfeksjon og en prionsykdom bekjempes eller ikke bekjempes av kroppen.", svar: "Bakterieinfeksjon: ytre sperrer stopper det meste, fagocytter spiser bakterier, antistoffer merker og nøytraliserer dem, og giftstoffer kan nøytraliseres. Antibiotika kan hjelpe.\nVirusinfeksjon: antistoffer fanger frie virus mellom celler, og T-drepeceller dreper infiserte celler innenfra. Hukommelse gir beskyttelse ved neste møte. Antivirale midler finnes mot noen virus.\nPrionsykdom: ingen av delene virker. Forsvaret oppfatter ikke prionet som fremmed, det finnes ingen celle å drepe og ingen formering å stoppe. Kroppen har ingen forsvarslinje mot det, og det finnes ingen behandling." },
     { grad: 4, sp: "Forklar hvorfor rådet om ikke å spise kjøtt fra dyr som har testet positivt, er fornuftig selv om risikoen vurderes som svært lav.", svar: "Vurderingen «svært lav risiko» betyr ikke «ingen risiko». Den bygger på at det ikke er dokumentert smitte til mennesker, men dokumentasjonen dekker få år, og prionsykdommer har svært lang inkubasjonstid. Fravær av påviste tilfeller er derfor et svakere bevis enn det ser ut som.\nI tillegg finnes det ett kjent eksempel på at en prionsykdom krysset artsgrensen, nemlig kugalskap.\nAvveiningen er usymmetrisk: Kostnaden ved å la være å spise kjøttet fra et positivt dyr er liten, mens konsekvensen hvis man tar feil, er en dødelig sykdom uten behandling.\nDet er dette som er føre-var-resonnementet: Når usikkerheten er stor og konsekvensen alvorlig, lar man usikkerheten telle i den forsiktige retningen." },
-    { grad: 5, sp: "Et nytt smittestoff dukker opp hos et dyr i Norge. Hvilke spørsmål må besvares, og i hvilken rekkefølge, for å vite hvor alvorlig det er? Bruk minst fem av begrepene fra dette kapitlet.", svar: "Eksempel på rekkefølge:\n1. Hva er det? Virus, bakterie, sopp, parasitt eller prion. Det avgjør alt videre, blant annet om antibiotika eller vaksine er aktuelt.\n2. Hvordan smitter det? Direkte kontakt, luft, mat, vann, vektorer eller miljø. Smittevei bestemmer hvilke tiltak som kan virke.\n3. Hvor stort er R₀? Under 1 dør utbruddet ut av seg selv, over 1 vokser det.\n4. Hvor lang er inkubasjonstiden, og skiller dyret ut smitte før det blir sykt? Et smittestoff som skilles ut i symptomfri fase, er mye vanskeligere å stoppe.\n5. Hvilke arter kan det smitte? Reseptorer og proteinlikhet avgjør artsgrensen, og en zoonose er mer alvorlig.\n6. Overlever det i miljøet? Sporer og prioner gjør det, og da må tiltakene vare lenger.\n7. Finnes det behandling eller vaksine? Hvis ikke, står bare forebygging igjen.\nSvarene på 4, 6 og 7 var de verste tenkelige i Nordfjella-saken, og det forklarer hvorfor tiltakene ble så inngripende." }
+    { grad: 5, sp: "Et nytt smittestoff dukker opp hos et dyr i Norge. Hvilke spørsmål må besvares, og i hvilken rekkefølge, for å vite hvor alvorlig det er? Bruk minst fem av begrepene fra dette kapitlet.", svar: "Eksempel på rekkefølge:\n1. Hva er det? Virus, bakterie, sopp, parasitt eller prion. Det avgjør alt videre, blant annet om antibiotika eller vaksine er aktuelt.\n2. Hvordan smitter det? Direkte kontakt, luft, mat, vann, vektorer eller miljø. Smittevei bestemmer hvilke tiltak som kan virke.\n3. Hvor stort er R₀? Under 1 dør utbruddet ut av seg selv, over 1 vokser det.\n4. Hvor lang er inkubasjonstiden, og skiller dyret ut smitte før det blir sykt? Et smittestoff som skilles ut i symptomfri fase, er mye vanskeligere å stoppe.\n5. Hvilke arter kan det smitte? Reseptorer og proteinlikhet avgjør artsgrensen, og en zoonose er mer alvorlig.\n6. Overlever det i miljøet? Sporer og prioner gjør det, og da må tiltakene vare lenger.\n7. Finnes det behandling eller vaksine? Hvis ikke, står bare forebygging igjen.\nFor skrantesjuke er svarene på 4, 6 og 7 ugunstige: lang inkubasjonstid med utskilling av smitte, smittestoff som blir liggende i miljøet, og verken behandling eller vaksine." }
   ] }
   ],
   samf: flytkort([["smittestoff", "#fdf0c8"], ["smittevei", "#dbe8f5"], ["mottakelig vert", "#f6dccb"], ["tiltak", "#dcead4"]], { h: 70, alt: "Smittestoff, smittevei, mottakelig vert og tiltak" }),

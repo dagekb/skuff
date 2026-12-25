@@ -38,7 +38,7 @@ Slik er det med nesten alt som beveger seg i virkeligheten. Løsningen er overra
 
 Vi velger et **tidssteg** $\\Delta t$ og later som akselerasjonen er konstant så lenge steget varer. Da er alt vi trenger, definisjonene fra kapittel 2:`,
     { regel: "Gjenta disse fire linjene:\n\n1. Regn ut kreftene *nå*, og akselerasjonen: $a = \\frac{\\Sigma F}{m}$\n2. Ny fart: $v_{\\text{ny}} = v + a \\cdot \\Delta t$\n3. Ny posisjon: $s_{\\text{ny}} = s + v_{\\text{ny}} \\cdot \\Delta t$\n4. Ny tid: $t_{\\text{ny}} = t + \\Delta t$", navn: "Eulers metode" },
-    `Metoden er oppkalt etter Leonhard Euler, som beskrev den på 1700-tallet. En **numerisk** metode gir et svar i tall, ikke en formel. Svaret er alltid litt feil, men du kan gjøre feilen så liten du vil.
+    `Metoden er oppkalt etter Leonhard Euler, som beskrev den på 1700-tallet. (I noen bøker brukes den *gamle* farten i linje 3. Da blir tallene litt andre, men forskjellen forsvinner når steget er lite.) En **numerisk** metode gir et svar i tall, ikke en formel. Svaret er alltid litt feil, men du kan gjøre feilen så liten du vil.
 
 ### For hånd først
 
