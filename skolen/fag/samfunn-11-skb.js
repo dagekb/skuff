@@ -491,7 +491,7 @@ Rådføre seg med # konsultere # fornorske|erstatte|avvise`
 FIG.trapp = () => F.svg(340, 210, [["Fordommer og vitser", "gul"], ["Utestenging", "oransje"], ["Diskriminering", "rosa"], ["Vold", "rod"]].map(([t, f], i) => A.inn(`<rect x="${10 + i * 40}" y="${160 - i * 42}" width="${320 - i * 40}" height="38" rx="6" fill="${FARGE[f]}" fill-opacity=".28" stroke="${FARGE[f]}" stroke-width="2"/>` + F.tx(330 - (320 - i * 40) / 2, 185 - i * 42, t, { s: 15 }), .2 + i * .4)).join(""));
 FIG.par185 = () => F.kilde("Med bot eller fengsel inntil 3 år straffes den som forsettlig eller grovt uaktsomt offentlig setter frem en diskriminerende eller hatefull ytring.", { slag: "lov", tittel: "Straffeloven § 185", hvem: "utdrag" });
 FIG.trad = () => F.chat([["Bruker 1", "Skattene er altfor høye. Regjeringen burde gå av!"], ["Bruker 2", "Enig, dette er den verste politikken på 20 år."], ["Bruker 3", "Det er sånne som deg som burde få juling. Jeg vet hvor du bor."]]);
-FIG.gr100 = () => F.kilde("Ytringsfrihet skal finne sted. […] Frimodige ytringer om statsstyret og hvilken som helst annen gjenstand er tillatt for enhver.", { slag: "lov", tittel: "Grunnloven § 100", hvem: "utdrag" });
+FIG.gr100 = () => F.kilde("Ytringsfrihet bør finne sted. […] Frimodige ytringer om statsstyret og hvilken som helst annen gjenstand er tillatt for enhver.", { slag: "lov", tittel: "Grunnloven § 100", hvem: "utdrag" });
 samf({
   id: "sf11s-ytring", navn: "Ytringsfrihet, rasisme og hat", ikon: "📢", om: "Hvor grensene for ytringsfriheten går, og hvordan rasisme og hatprat kan forebygges.",
   forklar: () => [
