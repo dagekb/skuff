@@ -1,4 +1,4 @@
-/* Matematikk S2, kapittel 10: Hypotesetesting. Ekte data: fødte 2024 og 2025 (SSB tabell 04231), nedbør Bergen – Florida 2006–2025 (Meteorologisk institutt, stasjon 50540, døgntall via NOAA GHCN-Daily), julitemperatur Oslo – Blindern (MET info 7/2021–7/2026, 2024 regnet ut fra NOAA), Wolfs terningkast (E.T. Jaynes etter Czuber 1908), ASA 2016 (doi 10.1080/00031305.2016.1154108). 300 kast med den nye terningen er simulert med random.Random(280), rettferdig terning (oppdiktet i fortellingen). */
+/* Matematikk S2, kapittel 10: Hypotesetesting. Ekte data: fødte 2024 og 2025 (SSB tabell 04231), nedbør Bergen – Florida 2006–2025 (Meteorologisk institutt, stasjon 50540, døgntall via NOAA GHCN-Daily), julitemperatur Oslo – Blindern (MET info 7/2021–7/2026, 2024 fra stasjonssiden på yr.no). NOAA fører nedbørdøgnet på dagen det begynner, MET på dagen det slutter (kontrollert mot 14.9.2005 og 26.9.2018), Wolfs terningkast (E.T. Jaynes etter Czuber 1908), ASA 2016 (doi 10.1080/00031305.2016.1154108). 300 kast med den nye terningen er simulert med random.Random(280), rettferdig terning (oppdiktet i fortellingen). */
 {
 const { D, kap, n1, tx, inni, graf, kode, abc, svar, UTEN, MED, phi, Phi, klokke, stolper, fordeling } = BOKER["matte-s2"].hj;
 BOKER["matte-s2"].mer = [...(BOKER["matte-s2"].mer || []), () => kap([
@@ -93,7 +93,7 @@ BOKER["matte-s2"].mer = [...(BOKER["matte-s2"].mer || []), () => kap([
 
       ### Et virkelig datasett: juli på Blindern
       Er julidagene i Oslo blitt varmere enn normalen? Meteorologisk institutt bruker gjennomsnittet for 1991–2020 som normal. For Blindern er den 17,7 grader i juli. I de 30 årene svingte julisnittet med et standardavvik på omtrent 1,7 grader.`,
-      { tab: [["År", "Juli (°C)", "Mot normalen"], ["2021", "19,9", "+2,2"], ["2022", "17,5", "−0,2"], ["2023", "16,3", "−1,4"], ["2024", "16,9", "−0,8"], ["2025", "20,7", "+3,0"], ["2026", "18,5", "+0,8"]], t: "Gjennomsnittstemperatur i juli, Oslo – Blindern. Kilde: Meteorologisk institutt, MET info 7/2021–7/2026. 2024 er regnet ut fra døgntallene hos NOAA." },
+      { tab: [["År", "Juli (°C)", "Mot normalen"], ["2021", "19,9", "+2,2"], ["2022", "17,5", "−0,2"], ["2023", "16,3", "−1,4"], ["2024", "16,9", "−0,8"], ["2025", "20,7", "+3,0"], ["2026", "18,5", "+0,8"]], t: "Gjennomsnittstemperatur i juli, Oslo – Blindern. Kilde: Meteorologisk institutt (MET info og yr.no)." },
       { eks: "Test om forventet julitemperatur er høyere enn normalen, med signifikansnivå 5 %. Hva har testen forutsatt?", navn: "Seks julimåneder", los: [
         D`$H_0$: $\mu=17,7$. $H_1$: $\mu>17,7$. Retningen er gitt av det vi vet om klimaet fra før.`,
         D`$\bar{x}=\frac{109,8}{6}=18,3$. Med bare seks tall må vi regne med at julisnittene er omtrent normalfordelte og uavhengige fra år til år. Vi bruker $\sigma=1,7$ fra normalperioden.`,
@@ -178,7 +178,7 @@ BOKER["matte-s2"].mer = [...(BOKER["matte-s2"].mer || []), () => kap([
 
       - *Uavhengighet.* Vær henger sammen fra dag til dag. Men det er sju dager mellom to søndager, og da er sammenhengen svak. Hadde vi brukt alle dagene i helgen, ville vi overdrevet hvor mye vi vet.
       - *Tallet 0,5437* er selv et anslag. Tar vi med usikkerheten i det, blir $z$ litt mindre (1,35), og konklusjonen er den samme.
-      - *Hva er en søndag?* Nedbøren måles om morgenen for døgnet før. Noe av regnet som er ført på søndag, kan ha falt på lørdag. Det må sjekkes hos kilden.
+      - *Hva er en søndag?* Nedbøren måles klokka 7 om morgenen (klokka 8 når det er sommertid). I databasen vi har brukt, er den ført på dagen før, så «søndag» varer fra søndag morgen til mandag morgen. Meteorologisk institutt fører det samme regnet på dagen det blir målt. Henter du tallene der og glemmer å flytte datoen, tester du i virkeligheten lørdager.
       - *Forskjellen* er 2,2 prosentpoeng, omtrent én ekstra regnsøndag i året. Selv om den skulle være ekte, er det ikke det folk mener med «alltid».
 
       **6. Svaret.** Det regner på 57 prosent av søndagene i Bergen og 54 prosent av de andre dagene. En så liten forskjell kan godt være tilfeldig. Det regner ikke alltid på søndager. Det regner nesten alltid, og noen av dagene er søndager.

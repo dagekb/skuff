@@ -54,7 +54,7 @@ BOKER["matte-s2"].mer = [...(BOKER["matte-s2"].mer || []), () => kap([
 
       ### En modell uten regresjon
       I del 2 kan du bli bedt om å finne en modell fra noen få tall. Uten datamaskin bruker du like mange punkter som modellen har ukjente.`,
-      { eks: D`Strømmen går i et kjølelager. Lufta ute holder 22 °C. Inne er det 4 °C når strømmen går, og 10 °C etter fem timer. Finn en modell på formen $f(t)=22-ae^{-kt}$ for temperaturen etter $t$ timer. Når er det 16 °C inne?`, navn: "To punkter og et tak", los: [
+      { eks: D`Strømmen blir borte i et kjølelager. Lufta ute holder 22 °C. Inne er det 4 °C når strømbruddet begynner, og 10 °C fem timer senere. Finn en modell på formen $f(t)=22-ae^{-kt}$ for temperaturen etter $t$ timer. Når er det 16 °C inne?`, navn: "To punkter og et tak", los: [
         D`Taket er kjent: Når $t\to\infty$, går $f(t)$ mot 22, temperaturen ute.`,
         D`$f(0)=22-a=4$ gir $a=18$.`,
         D`$f(5)=22-18e^{-5k}=10$ gir $18e^{-5k}=12$, så $e^{-5k}=\frac{2}{3}$ og $k=\frac{\ln 1,5}{5}\approx 0,0811$.`,

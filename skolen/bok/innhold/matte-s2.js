@@ -157,7 +157,7 @@ bok("matte-s2", { navn: "Matte S2", under: "Penger, tilfeldigheter og bevis", fa
 
   **Hva er oppdiktet?** Kafeen Siste brikke, Ylva, Kasim, tirsdagsgjengen, spillet «Ikke rydd bort» og alle tallene om dem er oppdiktet. Det gjelder også andre personer og bedrifter uten kilde. Står det en kilde ved tallene, er de ekte. Dataene fra spillkveldene er laget med en datamaskin, slik at de oppfører seg som ekte målinger.
 
-  Fortellingen går gjennom hele boka og har et spørsmål som ikke blir besvart før i siste kapittel. Du kan bruke kapitlene hver for seg, men begynn med kapittel 1 før kapittel 2, og med kapittel 7, 8 og 9 før kapittel 10. Du trenger ikke å ha lest læreboka for S1.
+  Fortellingen går gjennom hele boka og har et spørsmål som ikke blir besvart før i siste kapittel. Du kan bruke kapitlene hver for seg, men begynn med kapittel 1 før kapittel 2, med kapittel 3 før kapittel 4 og 8, og med kapittel 7, 8 og 9 før kapittel 10. Du trenger ikke å ha lest læreboka for S1.
 
   Svarene står i fasiten bakerst. Kommer du til et annet svar, er det som regel ett steg i forklaringen som mangler: Gå tilbake og finn det. På skuff.no/skolen finner du flere oppgaver til hvert delkapittel.`,
   ord: {
@@ -245,7 +245,7 @@ bok("matte-s2", { navn: "Matte S2", under: "Penger, tilfeldigheter og bevis", fa
       { regel: D`En følge er **aritmetisk** når $a_{n+1}-a_n=d$ for alle $n$. Da er ledd nummer $n$
 
         $$a_n=a_1+(n-1)\cdot d$$`, navn: "Aritmetisk følge" },
-      D`Slår du sammen leddene, får du en **rekke**: $500+575+650+\ldots+1325$. En følge er altså en liste, og en rekke er et regnestykke. Summen av de $n$ første leddene kaller vi $S_n$.
+      D`Legger du sammen leddene, får du en **rekke**: $500+575+650+\ldots+1325$. En følge er altså en liste, og en rekke er et regnestykke. Summen av de $n$ første leddene kaller vi $S_n$.
 
       Tolv tall kan du legge sammen med en kalkulator. Med hundre ledd blir det kjedelig, og med $n$ ledd er det umulig. Trikset er å se på rekken to ganger. Skriv den én gang forlengs og én gang baklengs, og legg sammen loddrett. Første par er $a_1+a_n$. I det neste paret har det øverste tallet vokst med $d$ og det nederste minket med $d$, så summen er den samme. Slik fortsetter det: Alle de $n$ parene er like store.`,
       { f: (() => { const l = Array.from({ length: 12 }, (_, i) => 500 + 75 * i), b = 420, w = 32; return F.svg(b, 200, l.map((v, i) => { const x = 18 + i * w, H = v / 1825 * 150; return `<rect x="${x}" y="${n1(168 - H)}" width="${w - 4}" height="${n1(H)}" fill="${FARGE.bla}" fill-opacity=".45" stroke="${FARGE.ink}" stroke-width="1.2"/><rect x="${x}" y="${n1(18)}" width="${w - 4}" height="${n1(150 - H)}" fill="${FARGE.oransje}" fill-opacity=".35" stroke="${FARGE.ink}" stroke-width="1.2"/>` + F.tx(x + 14, 187, String(i + 1), { s: 14, v: 600 }); }).join("") + F.linje(8, 168, 412, 168, { b: 2 }), { alt: "To like rekker stablet oppå hverandre, den ene snudd", maks: 480 }); })(), t: D`Blå søyler: Det Kasim legger i krukka hver måned. Oransje: de samme beløpene baklengs. Hvert par er $500+1325=1825$ kroner høyt.` },
@@ -475,7 +475,7 @@ bok("matte-s2", { navn: "Matte S2", under: "Penger, tilfeldigheter og bevis", fa
 
       Spør deg også hva slags størrelse variabelen *er*. I programmet om fondet er «f» det som står igjen etter årets uttak, ikke før. Bytter du om på avkastning og uttak, varer fondet et annet antall år, og ingen feilmelding forteller deg det.`
     ], oppg: [
-      { grad: 2, sp: D`En følge er gitt ved $a_1=4$ og $a_{n+1}=3a_n-2$. Finn $a_4$. Hvor mange ganger må en løkke gå for å komme fra $a_1$ til $a_{20}$?`, svar: D`$a_2=10$, $a_3=28$ og $a_4=82$. Løkka må gå 19 ganger.` },
+      { grad: 2, sp: D`En følge er gitt ved $a_1=4$ og $a_{n+1}=2a_n+3$. Finn $a_4$. Hvor mange ganger må en løkke gå for å komme fra $a_1$ til $a_{20}$?`, svar: D`$a_2=11$, $a_3=25$ og $a_4=53$. Løkka må gå 19 ganger.` },
       { grad: 3, sp: "Hva skriver programmet ut? Forklar med ord hva det regner ut.", f: kode(["s = 0", "for i in range(1, 6):", "    s = s + 2 * i", "print(s)"]), svar: D`Det skriver ut 30. Løkka går for $i=1$ til 5, og programmet regner ut $\sum_{i=1}^{5}2i=2+4+6+8+10$.` },
       { grad: 3, sp: abc("Et bibliotek har 12 000 bøker. Hvert år kasseres 8 prosent av bøkene, og det kjøpes inn 1200 nye.", D`Sett opp en rekursiv formel, og finn antallet etter to år.`, "Hva nærmer antallet seg?", "Hvor mange bøker må de kjøpe inn hvert år for at samlingen skal holde seg på 12 000?"), svar: svar(D`$a_{n+1}=0,92a_n+1200$. $a_1=12\,240$ og $a_2\approx 12\,461$.`, D`$L=\frac{1200}{0,08}=15\,000$`, D`$0,08\cdot 12\,000=960$ bøker`) },
       { grad: 4, sp: "En strømmetjeneste mister 4 prosent av abonnentene hver måned. Markedssjefen lover minst 50 000 abonnenter «i overskuelig framtid». Hvor mange nye må de ha per måned for at det skal være mulig på lang sikt? De har 30 000 i dag og får 2100 nye per måned. Når passerer de 45 000?", svar: D`$\frac{c}{0,04}\geq 50\,000$ gir $c\geq 2000$. Med 2100 er $L=52\,500$ og $a_n=52\,500-22\,500\cdot 0,96^n$. $a_n=45\,000$ gir $0,96^n=\frac{1}{3}$ og $n\approx 26,9$, altså etter 27 måneder.` },

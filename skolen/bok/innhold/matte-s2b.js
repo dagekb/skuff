@@ -22,7 +22,7 @@ BOKER["matte-s2"].mer = [...(BOKER["matte-s2"].mer || []), () => kap([
 
     «Det har vi», sa Kasim. På kontoen sto det omtrent 96 000 kroner.
 
-    «Vi har det i dag», sa Ylva. I fjor vinter var den nede i 43 500. I sommer skrev de en ny avtale om det, og den henger bak disken: «Kommer kontoen under 57 000 kr, setter vi oss ned samme kveld.» 64 000 fra 96 000 er 32 000. De ville måttet sette seg ned før maskinene var stilt inn.
+    «Vi har det i dag», sa Ylva. Sist vinter var den nede i 43 500. I sommer skrev de en ny avtale om det, og den henger bak disken: «Kommer kontoen under 57 000 kr, setter vi oss ned samme kveld.» 64 000 fra 96 000 er 32 000. De ville måttet sette seg ned før maskinene var stilt inn.
 
     Så hun ringte banken. Kunderådgiveren var hyggelig og ville vite tre ting: hvor mye, hvor lenge og hvorfor et brettspill. Ylva hadde svar på de to første.`,
   ],
@@ -40,7 +40,7 @@ BOKER["matte-s2"].mer = [...(BOKER["matte-s2"].mer || []), () => kap([
       D`Nåverdien er det du måtte ha satt inn i dag for å ha $B$ om $t$ år. Med 3,19 prosent er 26 000 kroner om ett år verdt $\frac{26\,000}{1,0319}\approx 25\,196$ i dag. Med 6 prosent er det verdt 24 528. Beløpet er det samme, men nåverdien er ulik, for renten sier hva *du* ellers kunne brukt pengene til. Den kalles derfor ofte **kalkulasjonsrenten**. Valget av den er en vurdering, ikke en utregning.
 
       Hvilke renter finnes det? Slik så noen av dem ut høsten 2026:`,
-      { tab: [["Rente i oktober 2026", "Per år"], ["Sparekonto uten binding, husholdninger", "2,90 %"], ["Alle innskudd fra husholdninger", "3,19 %"], ["Boligsparing for ungdom (BSU)", "5,61 %"], ["Nye boliglån med flytende rente", "5,39 %"], ["Nye nedbetalingslån til bedrifter", "6,50 %"]], t: "Gjennomsnittlige renter. Kilde: Statistisk sentralbyrå, tabell 11018, 10748 og 10729. Styringsrenten til Norges Bank var 4,5 prosent i desember 2026." },
+      { tab: [["Rente i oktober 2026", "Per år"], ["Innskudd uten binding, husholdninger", "2,90 %"], ["Alle innskudd fra husholdninger", "3,19 %"], ["Boligsparing for ungdom (BSU)", "5,61 %"], ["Nye boliglån med flytende rente", "5,39 %"], ["Nye nedbetalingslån til bedrifter", "6,50 %"]], t: "Gjennomsnittlige renter. Kilde: Statistisk sentralbyrå, tabell 11018, 10748 og 10729. Styringsrenten til Norges Bank var 4,5 prosent i desember 2026." },
       D`### Mange betalinger
       Skal du sammenligne en utgift i dag med flere innbetalinger senere, regner du ut nåverdien av hver betaling og legger dem sammen. Er betalingene like store, blir det en geometrisk rekke.`,
       { eks: "En ny oppvaskmaskin til kafeen koster 60 000 kroner. Den sparer 16 000 kroner i året i fem år, og vi regner som om sparingen kommer ved slutten av hvert år. Lønner den seg når kalkulasjonsrenten er 6 prosent?", navn: "Oppvaskmaskinen", los: [
@@ -63,7 +63,7 @@ BOKER["matte-s2"].mer = [...(BOKER["matte-s2"].mer || []), () => kap([
         D`Rett etter det femte: $27\,500\cdot\frac{1,0561^5-1}{0,0561}\approx 153\,818$ kr.`,
         D`Ett år senere har alt vokst med 5,61 prosent: $153\,818\cdot 1,0561\approx 162\,447$ kr.`,
         D`Selv satte du inn 137 500 kroner. Med den vanlige innskuddsrenten på 3,19 prosent ville det stått 146 557 etter det femte.`,
-        D`Den som betaler nok skatt, får i tillegg 10 prosent av innskuddet i lavere skatt, 2750 kroner i året. Det gir på en måte 10 prosent avkastning den første dagen. (Regler for 2026 fra Skatteetaten. Til sammen kan du sette inn 300 000 kroner.)`] },
+        D`Den som betaler nok skatt og ikke eier bolig, får i tillegg 10 prosent av innskuddet i lavere skatt, 2750 kroner i året. Det gir på en måte 10 prosent avkastning den første dagen. (Regler for 2026 fra Skatteetaten. Til sammen kan du sette inn 300 000 kroner.)`] },
       { feil: D`«Renten er 3 prosent i året, altså $\frac{3}{12}=0,25$ prosent i måneden.»`, rett: D`Det kommer an på hva banken mener. Er 3 prosent den *effektive* renten, er månedsfaktoren $1,03^{1/12}\approx 1,00247$. Er den *nominell*, legges $0,25$ prosent til hver måned, og etter ett år har du $1,0025^{12}\approx 1,0304$. Lån oppgis med nominell rente, men banken skal også opplyse om den effektive.` },
       D`### Betalinger for alltid
       Hva må du ha i dag for å dele ut et stipend på 10 000 kroner hvert år, for alltid? Med 4 prosent rente er svaret en uendelig rekke med første ledd $\frac{10\,000}{1,04}$ og kvotient $\frac{1}{1,04}$, og summen blir $\frac{10\,000}{0,04}=250\,000$ kroner. Det går an å se det uten rekker: 4 prosent av 250 000 er 10 000. Deler du bare ut rentene, varer fondet evig. De 20 første årene står for 135 903 av de 250 000. Resten av evigheten er verdt mindre enn det.
@@ -80,7 +80,7 @@ BOKER["matte-s2"].mer = [...(BOKER["matte-s2"].mer || []), () => kap([
   { navn: "Annuitetslån og serielån", ferd: ["m13-laan"], antall: [1, 2, 2, 1, 1], inn: [
       D`Banken sa ja til 100 000 kroner over to år, med 0,6 prosent rente per måned. Ylva spurte hva det ble i måneden. «Det kommer an på hvordan dere vil ha det», sa rådgiveren.
 
-      Hver betaling på et lån kalles et **terminbeløp** og består av to deler. **Rentene** er prisen for å låne og regnes av det du skylder akkurat da, **restgjelden**. **Avdraget** er resten, og bare avdraget gjør lånet mindre. Etter den første måneden er rentene $0,006\cdot 100\,000=600$ kroner uansett lånetype. Forskjellen ligger i avdraget.
+      Hver betaling på et lån kalles et **terminbeløp** og består av to deler. **Rentene** er prisen for å låne og regnes av det du skylder akkurat da, **restgjelden** (også kalt restlånet). **Avdraget** er resten, og bare avdraget gjør lånet mindre. Etter den første måneden er rentene $0,006\cdot 100\,000=600$ kroner uansett lånetype. Forskjellen ligger i avdraget.
 
       - I et **serielån** er *avdraget* likt hver gang. Da faller rentene like mye hver gang, og terminbeløpet blir mindre og mindre.
       - I et **annuitetslån** er *terminbeløpet* likt hver gang. Da er avdraget lite i starten og stort til slutt.`,
@@ -173,7 +173,7 @@ BOKER["matte-s2"].mer = [...(BOKER["matte-s2"].mer || []), () => kap([
       { grad: 2, sp: MED + D`En gjeld på 12 000 kroner har 1,5 prosent rente per måned, og det betales 1000 kroner hver måned. Sett opp den rekursive formelen, og finn restgjelden etter tre måneder.`, svar: D`$G_{n+1}=1,015\,G_n-1000$ gir 11 180,00, så 10 347,70 og så 9502,92 kr (avrundet til øre).` },
       { grad: 3, bred: true, sp: "Programmet skal skrive ut restgjelden etter hvert år, men det skriver ut hver måned. Hvor er feilen, og hvordan retter du den?", f: kode(["g = 12000", "for aar in range(1, 4):", "    for m in range(12):", "        g = round(g * 1.015 - 300, 2)", "        print(aar, g)"]), svar: "Linje 5 står inne i den innerste løkka. Rykk den ut fire mellomrom, så den bare kjøres når de tolv månedene er ferdige." },
       { grad: 4, sp: D`Hvor lang tid tar det å betale ned 12 000 kroner med 1,5 prosent rente per måned og 1000 kroner i måneden? Løs oppgaven med logaritmer, og forklar hva desimalene betyr.`, svar: D`$1-1,015^{-n}=\frac{12\,000\cdot 0,015}{1000}=0,18$ gir $n=-\frac{\ln 0,82}{\ln 1,015}\approx 13,3$. Det blir 13 hele betalinger og en siste på omtrent 331 kr. 0,3 er ikke nøyaktig hvor stor del den siste er, for den får renter også.` },
-      { grad: 5, sp: abc("Et lån har restgjelden $G_n$ med $G_{n+1}=(1+r)G_n-T$.", D`Vis at $G_n=\frac{T}{r}+\left(L-\frac{T}{r}\right)(1+r)^n$.`, D`Hva må $T$ være for at $G_n=0$? Sammenlign med formelen for terminbeløpet.`, D`Hva skjer når $T<rL$?`), svar: svar(D`Likevekten er $\frac{T}{r}$, og avstanden $G_n-\frac{T}{r}$ ganges med $1+r$ hver gang (1E).`, D`$\left(\frac{T}{r}-L\right)(1+r)^n=\frac{T}{r}$ gir $T=\frac{Lr}{1-(1+r)^{-n}}$, den samme formelen.`, D`Da er $L>\frac{T}{r}$, parentesen er positiv, og gjelden vokser eksponentielt.`) }
+      { grad: 5, sp: abc("Et lån på $L$ kroner har restgjelden $G_n$ etter $n$ terminer, der $G_0=L$ og $G_{n+1}=(1+r)G_n-T$.", D`Vis at $G_n=\frac{T}{r}+\left(L-\frac{T}{r}\right)(1+r)^n$.`, D`Hva må $T$ være for at $G_n=0$? Sammenlign med formelen for terminbeløpet.`, D`Hva skjer når $T<rL$?`), svar: svar(D`Likevekten er $\frac{T}{r}$, og avstanden $G_n-\frac{T}{r}$ ganges med $1+r$ hver gang (1E).`, D`$\left(\frac{T}{r}-L\right)(1+r)^n=\frac{T}{r}$ gir $T=\frac{Lr}{1-(1+r)^{-n}}$, den samme formelen.`, D`Da er $L>\frac{T}{r}$, parentesen er positiv, og gjelden vokser eksponentielt.`) }
     ] },
 /* ---------------------------------------------------------------- 2D */
   { navn: "Test deg selv", km: "KM3131 KM3130", inn: [
@@ -189,7 +189,7 @@ BOKER["matte-s2"].mer = [...(BOKER["matte-s2"].mer || []), () => kap([
         D`Det er en vanlig annuitet, bare flyttet én termin nærmere i dag. Derfor ganger vi med 1,005: $1,005\cdot 2000\cdot\frac{1-1,005^{-12}}{0,005}$.`,
         D`Det blir omtrent 23 354 kroner. Å betale 23 000 i dag er **354 kroner billigere**.`,
         D`Med formelen fra 2B uten justering får du 23 238. Konklusjonen er den samme her, men forskjellen er akkurat én måneds rente. Med andre tall kunne svaret snudd.`] },
-      { tab: [["Spørsmålet", "Formelen"], ["Ett beløp tilbake til i dag", D`$\frac{B}{(1+r)^t}$`], ["Mange innskudd, rett etter det siste", D`$K\cdot\frac{(1+r)^n-1}{r}$`], ["Lånet, når terminbeløpet er kjent", D`$T\cdot\frac{1-(1+r)^{-n}}{r}$`], ["Terminbeløpet, når lånet er kjent", D`$\frac{L\cdot r}{1-(1+r)^{-n}}$`], ["Betaling for alltid", D`$\frac{B}{r}$`]], t: "De fem uttrykkene er alle summer av geometriske rekker. Klarer du å utlede ett av dem, klarer du alle." },
+      { tab: [["Spørsmålet", "Formelen"], ["Ett beløp tilbake til i dag", D`$\frac{B}{(1+r)^t}$`], ["Mange innskudd, rett etter det siste", D`$K\cdot\frac{(1+r)^n-1}{r}$`], ["Lånet, når terminbeløpet er kjent", D`$T\cdot\frac{1-(1+r)^{-n}}{r}$`], ["Terminbeløpet, når lånet er kjent", D`$\frac{L\cdot r}{1-(1+r)^{-n}}$`], ["Betaling for alltid", D`$\frac{B}{r}$`]], t: "De fire nederste kommer alle fra summen av en geometrisk rekke, og den er bygd av det øverste. Klarer du å utlede ett av dem, klarer du alle." },
       D`### Er svaret rimelig?
       Tre kontroller tar til sammen et halvt minutt. **Uten rente:** Hva hadde svaret vært med $r=0$? Lån på 100 000 over 24 måneder gir minst 4167 kroner i måneden, så 4486 er rimelig, mens 3900 er umulig. **Halvparten:** Rentene på et lån er omtrent renten per termin ganger antall terminer ganger *halve* lånet. **Retning:** En nåverdi er mindre enn summen av betalingene, og en sluttverdi er større.
 
@@ -215,6 +215,6 @@ BOKER["matte-s2"].mer = [...(BOKER["matte-s2"].mer || []), () => kap([
     D`Et annuitetslån er summen av nåverdiene til terminbeløpene: $T=\frac{L\cdot r}{1-(1+r)^{-n}}$. Et serielån har like avdrag og litt lavere renter til sammen.`,
     D`Restgjelden følger $G_{n+1}=(1+r)G_n-T$. Renter først, så betaling. Den siste terminen tar opp avrundingene.`,
     "Rente, antall og beløp må gjelde den samme terminen."],
-  samf: tidslinje([[1, "T", 1], [2, "T", 1], [3, "T", 1], [4, "T", 1], [5, "T", 1]], { til: 5, bue: true, topp: 1.5, navn: "", h: 180, tekst0: "L" }) }
+  samf: tidslinje([[1, "T", 1], [2, "T", 1], [3, "T", 1], [4, "T", 1], [5, "T", 1]], { til: 5, bue: true, topp: 1, navn: "", h: 108, tekst0: "L" }) }
 ])];
 }

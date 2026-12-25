@@ -657,7 +657,7 @@ Lykke til på eksamen.`
     "Bruk tall fra figuren i svaret, skriv enheter, og vis utregningen.",
     "På muntlig-praktisk eksamen skiller grensene for en metode et godt svar fra et middels.",
     "En test forkaster en modell. Den sier ikke hvilken av forutsetningene som sviktet.",
-    "Villaksen: innsiget i 2025 var om lag 456 000 fisk, 59 % under nivået på 1980-tallet. Tallene endres hvert år.",
+    "Villaksen: innsiget i 2025 var om lag 456 000 fisk, og snittet for 2021–2025 ligger 59 % under nivået på 1980-tallet. Tallene endres hvert år.",
     "Tovdalselva mistet laksen omkring 1970 på grunn av sur nedbør, og fikk den tilbake etter kalking fra 1996.",
     "Skjell fra 1910 og 1955–56 viser at dagens laks i elva er en ny stamme, ikke den gamle.",
     "Arten kan reddes, og stedet kan repareres. En stamme som er tapt, kommer ikke tilbake."

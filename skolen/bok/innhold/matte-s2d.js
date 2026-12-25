@@ -11,7 +11,7 @@ BOKER["matte-s2"].mer = [...(BOKER["matte-s2"].mer || []), () => kap([
     "Regne ut samlet kostnad og endring i overskudd som integraler",
     "Si hva en økonomisk modell ikke tar med"],
   inn: [
-    D`Torsdag 14. januar 2027 skrev Ylva og Kasim under på lånet. Pengene kom på konto samme dag, og nå gjenstår det ene spørsmålet ingen hadde stilt høyt: *hvor mange* esker?
+    D`Torsdag 14. januar 2027 skrev Ylva og Kasim under på lånet. Pengene kom på konto samme dag, og nå gjensto bare det spørsmålet ingen hadde stilt høyt: *hvor mange* esker?
 
     «Tusen», sa Kasim. «Da blir de billigere.»
 
@@ -63,7 +63,7 @@ BOKER["matte-s2"].mer = [...(BOKER["matte-s2"].mer || []), () => kap([
       { grad: 2, sp: UTEN + D`Finn det antallet som gir lavest enhetskostnad for funksjonen i oppgaven over. Hva er enhetskostnaden da?`, svar: D`$E(x)=0,5x+20+\frac{800}{x}$. $E'(x)=0,5-\frac{800}{x^2}=0$ gir $x=40$, og $E(40)=20+20+20=60$ kr. Den er lik $K'(40)$.` },
       { grad: 3, sp: D`En bedrift har $K(100)=52\,000$ og $K'(100)=340$. Omtrent hva koster det å lage 103 enheter? Er enhetskostnaden på vei opp eller ned?`, svar: D`Omtrent $52\,000+3\cdot 340=53\,020$ kr. Enhetskostnaden er 520, som er mer enn grensekostnaden, så den er på vei ned.` },
       { grad: 4, sp: D`Vis at når $K(x)=ax^2+bx+c$ med positive $a$ og $c$, er enhetskostnaden lavest for $x=\sqrt{\frac{c}{a}}$, og at den da er $b+2\sqrt{ac}$.`, svar: D`$E(x)=ax+b+\frac{c}{x}$ og $E'(x)=a-\frac{c}{x^2}=0$ gir $x=\sqrt{\frac{c}{a}}$. Da er $ax=\frac{c}{x}=\sqrt{ac}$, så $E=b+2\sqrt{ac}$. $E''(x)=\frac{2c}{x^3}>0$, så det er et minimum.` },
-      { grad: 5, sp: D`En leder sier: «Snittkostnaden vår er 80 kroner, så vi taper på alle bestillinger under 80.» Når har lederen rett, og når ikke? Lag et regneeksempel, og ta med hva som skjer på lang sikt.`, svar: D`På kort sikt er det grensekostnaden som avgjør. Er den 50, tjener de 20 på en ekstra bestilling til 70. Men selges *alt* under snittkostnaden, dekkes aldri de faste kostnadene, og på lang sikt må prisen i snitt minst være lik enhetskostnaden. Billige ekstrasalg kan dessuten ødelegge prisen for resten.` }
+      { grad: 5, sp: D`En leder sier: «Snittkostnaden vår er 80 kroner, så vi taper på alle bestillinger under 80.» Når har lederen rett, og når ikke? Lag et regneeksempel, og ta med hva som skjer på lang sikt.`, svar: D`På kort sikt er det grensekostnaden som avgjør. Er den 50, tjener de 20 på en ekstra bestilling til 70. Men på lang sikt må prisen i snitt minst være lik enhetskostnaden, ellers dekkes ikke de faste kostnadene. Billige ekstrasalg kan også ødelegge prisen for resten.` }
     ] },
 /* ---------------------------------------------------------------- 4B */
   { navn: "Hvor mange, og til hvilken pris?", ferd: ["m13-overskudd"], antall: [1, 0, 2, 1, 1], inn: [
