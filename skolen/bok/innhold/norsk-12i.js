@@ -82,7 +82,7 @@ Skal du avgjøre om en tekst er romantisk, leter du derfor etter flere spor på 
         `**Påstand:** Naturen er besjelet i diktet.`,
         `**Detalj:** Bjørkene ved elvene har «nævnt mig alle mine Savn».`,
         `**Kontekst:** Romantikerne mente at naturen kunne si noe om menneskets indre.`,
-        `**Svar:** «I "Bergens Stift" er naturen mer enn omgivelser. Bjørkene har "nævnt" savnene til jeg-et, som om de kjente dem først. Slik gjør Welhaven landskapet til et sted der man får vite noe om seg selv, og det er en tydelig romantisk tanke.»`] },
+        `**Svar:** «I ‘Bergens Stift’ er naturen mer enn omgivelser. Bjørkene har ‘nævnt’ savnene til jeg-et, som om de kjente dem først. Slik gjør Welhaven landskapet til et sted der man får vite noe om seg selv, og det er en tydelig romantisk tanke.»`] },
       `### Ni verk på rad
 
 På tretti år rakk norsk litteratur å krangle, samle, reise og bli voksen. Disse titlene bør du kunne plassere:`,
@@ -159,7 +159,7 @@ Det er for enkelt å si. Folk giftet seg virkelig i Hardanger, og noen av dem ha
 Legg merke til hvordan vi vet dette. Om bruden i Hardanger finnes det malerier og sanger. Om de andre finnes det lister, lover og rapporter. De er skrevet *om* dem, sjelden *av* dem.`,
       `### Den andre skissen
 
-I 1852, fire år etter brudeferden, tegnet Adolph Tidemand et følge av reisende inne i en bondestue. Skissen heter *Fantefølge i bondestue*. Kunstneren så dem altså. De ble bare ikke det bildet folk ville ha på veggen.
+I 1852, fire år etter brudeferden, tegnet Adolph Tidemand et følge av reisende inne i en bondestue. Skissen heter *Fantefølge i en bondestue*. Kunstneren så dem altså. De ble bare ikke det bildet folk ville ha på veggen.
 
 Noe lignende gjelder dem som arbeidet med å samle. Den som slår opp *Norske Folkeviser*, finner navnet M.B. Landstad på tittelbladet. En stor del av visene og melodiene kom fra Olea Crøger (1801–1855). Hun underviste i sang i Kviteseid og oppsøkte dem som kunne visene. Den som skrev ned, fikk sjelden æren, og den som sang, enda sjeldnere.`,
       `### Når er det verdt å nevne?
@@ -170,7 +170,7 @@ Du kan ikke kritisere enhver tekst for alt den ikke handler om. Et maleri av et 
 - Hva visste kunstneren? Tidemand kjente til de reisende. Han hadde tegnet dem.
 - Hva ble bildet brukt til seinere?
 
-I en fagartikkel kan det bli slik: «Munch kaller Hardanger "vort herlige Hjem". Ordet "vort" gjelder dem som kunne kjenne seg igjen i båten. For en samisk leser i 1849, hvis språk snart skulle bort fra skolen, var hjemmet et annet sted.» Legg merke til at setningene ikke skjeller ut Munch. De viser hva ordet hans gjør.`,
+I en fagartikkel kan det bli slik: «Munch kaller Hardanger ‘vort herlige Hjem’. Ordet ‘vort’ gjelder dem som kunne kjenne seg igjen i båten. For en samisk leser i 1849, hvis språk snart skulle bort fra skolen, var hjemmet et annet sted.» Legg merke til at setningene ikke skjeller ut Munch. De viser hva ordet hans gjør.`,
       `### Samme verktøy, andre hender
 
 Nasjonalromantikken var en måte å si «vi er et folk» på, og den kunne lånes. I 1906 skrev læreren Isak Saba (1875–1921) et dikt i den samiske avisa *Saǥai Muittalægje*. Samme år ble han valgt inn på Stortinget som den første samen. Diktet er i dag samenes nasjonalsang.`,
@@ -182,7 +182,7 @@ jávri seabbá jávrri lahka.
 allanaddet almmi vuostái.`, `Langt mot nord, under Karlsvogna,
 skimtes Sameland stille.
 Vidde brer seg bak vidde,
-sjø ligger tett ved sjø.
+innsjø ligger tett ved innsjø.
 Tinder, rygger og koller
 løfter seg opp mot himmelen.`, ["Isak Saba, 1906 (dagens skrivemåte)", "Oversatt for boka"], { bredde: 620 }), t: "Begynnelsen på «Sámi soga lávlla»." },
       `Fjell, vann, himmel og et folk som hører til der. Oppskriften er den samme som hos Munch. Forskjellen er at Munch skrev i hovedstaden, for et publikum som alt hadde egen grunnlov og eget storting, mens Saba skrev i en liten avis, på et språk skolen prøvde å få bort. Like dikt kan være helt ulike handlinger.`,
@@ -190,8 +190,8 @@ løfter seg opp mot himmelen.`, ["Isak Saba, 1906 (dagens skrivemåte)", "Oversa
     ], oppg: [
       { grad: 2, sp: `Hva slags kilder har vi til livet hos dem som var *innenfor* og *utenfor* bildet? Forklar hvorfor forskjellen er viktig.`, svar: `Innenfor: malerier, dikt, eventyr og viser som skulle gi stolthet. Utenfor: lister, lover og rapporter som skulle kontrollere. Forskjellen er viktig fordi kildene er laget med ulike formål. Den som bare leser rapportene, møter mennesker som problemer.` },
       { grad: 3, sp: `Hvorfor er ordet *absorbert* i Sverdrups uttalelse fra 1863 verdt å stoppe ved?`, svar: `Å absorbere er å suge opp slik at noe forsvinner som eget stoff. Ordet får det til å høres ut som en naturlig prosess, og han kaller det til og med en «redning». Det dekker over at noen skulle miste språket sitt. Det er altså en eufemisme.` },
-      { grad: 4, sp: `Sammenlign begynnelsen på «Sámi soga lávlla» med begynnelsen på «Brudefærden». Skriv 200 ord. Få med én likhet, én forskjell i språket og én forskjell i situasjonen.`, svar: `Likhet: Begge åpner med et stort landskap og lar naturen være bevis på at folket hører til der. Forskjell i språk: Munch pynter («tindrende Sommerluft», «Helligdagsskrud») og har mennesker i festklær, mens Saba bruker korte linjer med gjentakelse (vidde bak vidde, sjø ved sjø), og landet virker øde og stort. Situasjon: Munch skriver til en festkveld for hovedstadens publikum. Saba skriver på et språk som er under press, og diktet er en form for motstand.` },
-      { grad: 5, sp: `Skriv en museumstekst på 150 ord til Tidemands skisse *Fantefølge i bondestue* (1852). Forklar et ord som er nedsettende i dag, uten å skjule at det ble brukt. Legg ved tre setninger om valgene dine.`, svar: `Teksten bør si hva bildet viser, hvem romanifolket er, og hva som skjedde i samtida (listen fra 1845, Sundts bøker). Tittelen må stå, for den er Tidemands, men teksten kan forklare at «fant» var et skjellsord, og bruke romanifolket/taterne eller de reisende ellers. Unngå å gjøre menneskene på bildet til symboler. Kommentaren bør begrunne ordvalget og hva du utelot.` }
+      { grad: 4, sp: `Sammenlign begynnelsen på «Sámi soga lávlla» med begynnelsen på «Brudefærden». Skriv 200 ord. Få med én likhet, én forskjell i språket og én forskjell i situasjonen.`, svar: `Likhet: Begge åpner med et stort landskap og lar naturen være bevis på at folket hører til der. Forskjell i språk: Munch pynter («tindrende Sommerluft», «Helligdagsskrud») og har mennesker i festklær, mens Saba bruker korte linjer med gjentakelse (vidde bak vidde, innsjø ved innsjø), og landet virker øde og stort. Situasjon: Munch skriver til en festkveld for hovedstadens publikum. Saba skriver på et språk som er under press, og diktet er en form for motstand.` },
+      { grad: 5, sp: `Skriv en museumstekst på 150 ord til Tidemands skisse *Fantefølge i en bondestue* (1852). Forklar et ord som er nedsettende i dag, uten å skjule at det ble brukt. Legg ved tre setninger om valgene dine.`, svar: `Teksten bør si hva bildet viser, hvem romanifolket er, og hva som skjedde i samtida (listen fra 1845, Sundts bøker). Tittelen må stå, for den er Tidemands, men teksten kan forklare at «fant» var et skjellsord, og bruke romanifolket/taterne eller de reisende ellers. Unngå å gjøre menneskene på bildet til symboler. Kommentaren bør begrunne ordvalget og hva du utelot.` }
     ] },
     { navn: "Dukken i grotten", ferd: [], km: "KM14216 KM14217", inn: [
       `Henrik Wergeland hadde en søster, Camilla. Hun ble forelsket i Welhaven, brorens argeste motstander. Det ble ikke noe av. Hun giftet seg med en annen, ble enke tidlig og ga i 1854 og 1855 ut romanen *Amtmandens Døttre*. Navnet hennes sto ikke på boka. Mange visste det snart likevel.
@@ -258,7 +258,7 @@ Vi stod i skjorteermane
 og visste ikkje om vi skulle seie takk.
 
 Bjørka hadde alt bestemt seg.
-Humla kravla rundt på plattinga
+Humla kravla rundt på plattingen
 og leitte etter noko som ikkje var der.
 
 Eg veit at eg har elska deg.
@@ -363,9 +363,9 @@ Finner du ingen av disse i et avsnitt, har du trolig skrevet om én tekst om gan
         `**Spør:** Og hva så? Hva gjør rimet?`,
         `**Diktet:** Rimene får alt til å passe sammen, som i et bilde der ingenting stikker ut.`,
         `**Fortellingen:** Korte setninger som bryter av. Pause der leseren venter en forklaring.`,
-        `**Svar:** «Rimene hos Munch lukker bildet: Alt henger sammen, og ingenting mangler. De avbrutte setningene i "Sesong" gjør det motsatte og viser at noe ikke går opp.»`] }
+        `**Svar:** «Rimene hos Munch lukker bildet: Alt henger sammen, og ingenting mangler. De avbrutte setningene i ‘Sesong’ gjør det motsatte og viser at noe ikke går opp.»`] }
     ], oppg: [
-      { grad: 2, sp: `Skriv om til én setning med *mens* eller *derimot*: «Munch skriver om et bryllup. "Sesong" handler om en jobb.»`, svar: `For eksempel: «Mens Munch lar fjorden være rammen om et bryllup, er den i "Sesong" en arbeidsplass.»` },
+      { grad: 2, sp: `Skriv om til én setning med *mens* eller *derimot*: «Munch skriver om et bryllup. ‘Sesong’ handler om en jobb.»`, svar: `For eksempel: «Mens Munch lar fjorden være rammen om et bryllup, er den i ‘Sesong’ en arbeidsplass.»` },
       { grad: 3, sp: `Hva er det damen fra Ohio har sagt uten å høre det selv?`, svar: `At oldemoren reiste fordi «her var det ingenting å leve av». Hun svarer altså på sitt eget spørsmål. Utsikten hun gråter over, kunne ikke mette noen.` },
       { grad: 4, sp: `Eleven skriver at bildet er blitt *en vare*. Skriv et avsnitt på 100–150 ord som er uenig, men saklig.`, svar: `Eksempel: Bildet ble laget for salg allerede i 1848. Christiania Kunstforening kjøpte det og loddet det ut til medlemmene, og de tre kveldene i teateret solgte billetter. Å tjene penger på fjorden er altså ikke noe nytt. Det som har endret seg, er kanskje hvem som jobber i bildet, og hvor mange som får se det. Man kan også mene at turister som gråter på kaia, får noe som ikke kan kjøpes.` },
       { grad: 5, sp: `Skriv en egen sammenligning på 400 ord av to tekster i denne boka som ikke er sammenlignet før. Velg to eller tre punkter, og la hvert avsnitt handle om begge tekstene.`, svar: `Forslag til par: brevet fra Tore Fager og oppropet fra lærlingene (å be om noe), aftensalmen i kapittel 5 og «Til Foraaret» (to bønner), dagboka i kapittel 5 og «Sesong» (hvem ser og hvem blir sett). Kontroller at du har en felles grunn, at hvert punkt gjelder begge, og at slutten sier hva sammenligningen viste.` }
@@ -376,7 +376,7 @@ Finner du ingen av disse i et avsnitt, har du trolig skrevet om én tekst om gan
       `*Identificerede* betyr at hun gjorde dem til samme person. *Skintilværelse* er et liv på liksom, og *uden Skye* er uten å være sjenert.`,
       { les: "Tekst B: Profilen", av: "Skrive for boka", tekst: nn(`Syster mi har 4100 følgjarar. Eg er ein av dei.
 
-På kjøkkenet et ho havregraut rett frå kjelen og seier ikkje eit ord før klokka ti. I telefonen min står ho på ein svaberg med vind i håret og skriv at ho elskar livet. Eg har trykt hjarte på det. Eg trykkjer hjarte på alt.
+På kjøkkenet et ho havregraut rett frå kjelen og seier ikkje eit ord før klokka ti. I telefonen min står ho på eit svaberg med vind i håret og skriv at ho elskar livet. Eg har trykt hjarte på det. Eg trykkjer hjarte på alt.
 
 I haust flytta ho til Trondheim. No veit eg kva ho har på seg, kva ho et, og kva ho meiner om ein film. Eg veit ikkje kvifor ho gret da ho ringde til mor.
 

@@ -21,7 +21,7 @@ Det samme kan sies om norsk. Språket vårt er satt sammen av ord fra hedenske f
   del: [
     { navn: "Den samme byen, åtte hundre år", ferd: ["l12-sprakhistorie"], km: "KM14220 KM14223", inn: [
       `Her er seks setninger fra samme by. Les dem høyt i rekkefølge.`,
-      { tab: [["Når", "Setning", "Fra"], ["ca. 1200", "*Gyda sagir at þú gakk heim.*", "runepinne på Bryggen"], ["1276", "*en konur allar fare til með … byttum oc vatzsaam*", "Bylova, om brann"], ["1520", "*Thet bekennis wij effter skriffne menn … med thetta wore opne breff*", "brev fra lagmannen"], ["1571", "*Same dag lerde min dotter sin abcbog vd*", "Absalon Pederssøns dagbok"], ["1737", "*den Irregularitet, som findes saa vel udi Sprog som Leve-Maader*", "Holberg om Bergen"], ["i dag", "*Eg åt et eple, men bare itt.*", "bergensk talemål"]], t: "Setningen fra 1276 betyr «og alle kvinner skal komme til med bøtter og vannkar»." },
+      { tab: [["Når", "Setning", "Fra"], ["ca. 1200", "*Gyða segir at þú gakk heim.*", "runepinne på Bryggen"], ["1276", "*en konur allar fare til með … byttum oc vatzsaam*", "Bylova, om brann"], ["1520", "*Thet bekennis wij effter skriffne menn … med thetta wore opne breff*", "brev fra lagmannen"], ["1571", "*Same dag lerde min dotter sin abcbog vd*", "Absalon Pederssøns dagbok"], ["1737", "*den Irregularitet, som findes saa vel udi Sprog som Leve-Maader*", "Holberg om Bergen"], ["i dag", "*Eg åt et eple, men bare itt.*", "bergensk talemål"]], t: "Setningen fra 1276 betyr «og alle kvinner skal komme til med bøtter og vannkar»." },
       `Noe skjer mellom andre og fjerde linje. I 1276 står det *konur allar* med endelser. I 1571 kunne setningen nesten stått i en slurvete melding: *Same dag lerde min dotter*. Den er mer enn 450 år gammel og lett å lese. Den er riktignok ikke helt norsk, for Absalon skrev dansk, men han lot norske former slippe inn: *Same dag* og *dotter*.`,
       `### Språkperiodene`,
       { f: tid12(200, 2030, [[200, "urnordisk|200–700", GRA12, 1, 60], [700, "norrønt|700–1350", BRUN12, 0, 60], [1350, "mellomnorsk|1350–1536", BLA12, 1, 0], [1536, "moderne|norsk", GRO12, 0, 60]], { alt: "Tidslinje over språkperiodene: urnordisk fra omtrent 200, norrønt fra omtrent 700, mellomnorsk fra omtrent 1350 og moderne norsk fra omtrent 1536.", h: 190 }), t: "Årstallene er runde. Ingen la seg på urnordisk og våknet på norrønt." },
@@ -29,7 +29,7 @@ Det samme kan sies om norsk. Språket vårt er satt sammen av ord fra hedenske f
 
 **Norrønt** (ca. 700–1350) har du møtt på pinnene og i sagaene. Runealfabetet ble kortet ned til 16 tegn. Med kristendommen kom det latinske alfabetet, og da kunne man skrive lange tekster på skinn.
 
-**Mellomnorsk** (ca. 1350–1536) er tiden da endelsene ble ryddet bort. *Þú* ble *du*, *þak* ble *tak*, og kasus forsvant bit for bit. Det gikk like fort i svensk og dansk. På Island og Færøyene gikk det mye seinere.
+**Mellomnorsk** (ca. 1350–1536) er tida da endelsene ble ryddet bort. *Þú* ble *du*, *þak* ble *tak*, og kasus forsvant bit for bit. Dansk og svensk gikk samme vei, dansk først. Islandsk har beholdt alle fire kasus til i dag.
 
 **Moderne norsk** regnes fra omtrent 1536. Da snakket folk norske dialekter, men skriftspråket var dansk.`,
       { f: tre12, t: "De nordiske språkene. Den stiplede linja er grunnen til at norsk ligner mer på dansk i skrift enn treet skulle tilsi." },
@@ -78,7 +78,7 @@ I norrønt viste endelsen hvem som gjorde hva. Derfor betyr disse to setningene 
       { f: setn12([["Mann", "akkusativ", ROD12], ["sér", "ser", GRA12], ["úlfr.", "nominativ", BLA12]], 24), t: "Fortsatt «En ulv ser en mann». *Úlfr* har *-r* og er subjekt uansett hvor det står." },
       `Prøv det samme på moderne norsk, og mannen får et helt annet problem. *En mann ser en ulv* er ikke det samme som *En ulv ser en mann*. Da endelsene ble borte, måtte noe annet ta over jobben. Det ble plassen i setningen, og små ord som *til*, *med* og *av*. Norsk ble et språk der rekkefølgen betyr mer.
 
-Er endringen da et tap? Skaldene mistet et verktøy, for nå kunne de ikke lenger strø ordene fritt utover i strofen. Til gjengjeld slapp barna å lære åtte former av ordet *hest*. Språk blir sjelden bedre eller dårligere av å endre seg. Det de mister ett sted, bygger de opp et annet.`,
+Er endringen da et tap? Skaldene mistet et verktøy, for nå kunne de ikke lenger strø ordene fritt utover i strofen. Til gjengjeld slapp barna å lære sju ulike former av ordet *hest*. Språk blir sjelden bedre eller dårligere av å endre seg. Det de mister ett sted, bygger de opp et annet.`,
       `### Rester du bruker hver dag
 
 Kasus er ikke helt borte. Du har fossiler i setningene dine:`,

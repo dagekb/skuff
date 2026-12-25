@@ -122,7 +122,7 @@ En tekst regner alltid med at leseren vet noe. Før vaksinen fantes *innpodning*
 Det er ofte i slike hull den viktigste informasjonen ligger. Når noe *ikke* blir sagt i en gammel tekst, er det enten fordi det var selvsagt, eller fordi det var farlig. Begge deler er interessant for den som leser i dag.`,
       `### Ord som pynter på virkeligheten
 
-Et pent ord for noe stygt heter en *eufemisme*. Den finnes i all sakprosa der noen har noe å skjule, og den er lettest å se når noen andre har brukt den. Kolonimaktene *pasifiserte* folk. Fra 1850-årene satte Stortinget av penger til å gjøre samer og kvener norskspråklige. I budsjettet het det *udbredelse af kjendskab* til norsk. I dag blir folk *frigjort* fra stillingene sine, og busser får *tilpasset frekvens*.
+Et pent ord for noe stygt heter en *eufemisme*. Den finnes i all sakprosa der noen har noe å skjule, og den er lettest å se når noen andre har brukt den. Kolonimaktene *pasifiserte* folk. Fra 1851 satte Stortinget av penger til å gjøre samer, og seinere kvener, norskspråklige. I 1921 fikk posten et mildere navn: *Særbidrag til folkeskolene i Finmark landdistrikter*. I dag blir folk *frigjort* fra stillingene sine, og busser får *tilpasset frekvens*.
 
 Prøven er enkel: Bytt ut ordet med det som konkret skjer. Blir avsenderen flau, var det en eufemisme.`,
       { eks: `Analyser åpningen til Fasting i tre setninger. Knytt ett virkemiddel til situasjonen.`, los: [

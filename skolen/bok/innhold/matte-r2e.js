@@ -72,7 +72,7 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
       { grad: 5, sp: D`Gjenta forrige oppgave for ei kule med radius $R$ og et hull med radius $\sqrt{R^2-h^2}$, slik at hullet får lengden $2h$. Hva er overraskende med svaret?`, svar: D`I ringen er den ytre radien i andre $R^2-x^2$ og den indre $R^2-h^2$, så arealet er $\pi(h^2-x^2)$, og $V=\pi\int_{-h}^{h}(h^2-x^2)\,dx=\frac{4}{3}\pi h^3$. Volumet avhenger bare av lengden på hullet, ikke av $R$. En perle og en bordtennisball med like lange hull har like mye materiale igjen.` }
     ] },
 /* ---------------------------------------------------------------- 5B */
-  { navn: "Hvor lang er en bue?", ferd: ["m13-buelengde"], antall: [1, 1, 1, 1, 1], inn: [
+  { navn: "Hvor lang er en bue?", ferd: ["m13-buelengde"], antall: [1, 1, 1, 0, 1], inn: [
       D`Mellom Randaberg og Bokn er vegen brattere enn på kartet. Kartet viser avstanden *bortover*. Vegen går også ned og opp, og den er derfor litt lenger. Hvor mye?
 
       Vi deler vegen i små biter. En bit som går $\Delta x$ bortover og $\Delta y$ oppover, er nesten rett, og Pytagoras gir lengden:

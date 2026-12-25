@@ -115,7 +115,7 @@ Vil du trene øret, er det best å lese. Ti minutter nynorsk om dagen, i en avis
 
 ### Substantivene i ett blikk`,
       { tab: [["Kjønn", "Én", "Flere", "Alle"], ["Hankjønn", "ein gut, guten", "gutar", "gutane"], ["Hunkjønn", "ei bok, boka", "bøker", "bøkene"], ["Hunkjønn på -ing", "ei meining, meininga", "meiningar", "meiningane"], ["Intetkjønn", "eit brev, brevet", "brev", "breva"]], t: "Hovedregelen er -ar og -ane i hankjønn, og -er og -ene i hunkjønn." },
-      `Det finnes unntak, for eksempel *ein ven, vener* og *ei elv, elver* eller *elvar*. Da hjelper ordboka. Bruker du ei form på *-ane* i alle hankjønnsord, treffer du likevel langt oftere enn du bommer.
+      `Det finnes unntak, for eksempel *ein ven, vener* og *ei elv, elver* eller *elvar*. Da hjelper ordboka. Bruker du *-ane* i alle hankjønnsord, treffer du likevel langt oftere enn du bommer.
 
 ### Når setningen må snus
 
@@ -207,7 +207,7 @@ av Rotom til deim, som rotna.`) },
 
 Eg stirer på det. Det er ein heilt vanleg stubbe, grå og flat, og bak han står det ei søppelkasse. Eg skriv «Fint?», og stryk det. Eg skriv «Kvar er du», og stryk det òg.
 
-Så ser eg det. Nedst på stubben, på sida der det er skugge, stikk det ut noko grønt. Det er ikkje større enn ein negl.
+Så ser eg det. Nedst på stubben, på sida der det er skugge, stikk det ut noko grønt. Det er ikkje større enn ein nagl.
 
 Eg veit ikkje kva eg skal svare på slikt. Eg går ut og finn det næraste treet eg kan sjå. Det står ved busshaldeplassen og har mista alle blada. Eg tek eit bilete av det og sender det til ho.
 
@@ -221,7 +221,7 @@ Tekst A er skrevet i en fast form. Hver strofe har fire linjer med rim, og de to
 
 Visa trøster ved å si at livet følger en regel. Etter vinter kommer vår. Legg merke til hvor sikker stemmen er: *altid*. Ingen i visa er syk eller navngitt, og ingen spør om noe. Trøsten gjelder alle.
 
-Tekst B har samme bilde, men ingen regel. Vi får vite at en venn eller kjæreste har vært stille i tre uker. Vi får ikke vite hvorfor. Jeg-personen vet ikke hva hun skal svare, stryker to meldinger og går ut og leter etter et tre. Trøsten ligger i handlingen og i replikken til slutt, som både kan handle om treet og om noe helt annet.
+Tekst B har samme bilde, men ingen regel. Vi får vite at en venn eller kjæreste har vært stille i tre uker. Vi får ikke vite hvorfor. Jeg-personen vet ikke hva svaret skal være, stryker to meldinger og går ut og leter etter et tre. Trøsten ligger i handlingen og i replikken til slutt, som både kan handle om treet og om noe helt annet.
 
 ### Hvordan sammenligne dem?
 

@@ -827,7 +827,7 @@ Thus conscience does make cowards of us all.
 `, 4);
 /* ---------- Dikt i sin tid ---------- (alle diktene er falt i det fri; ordlyden er sjekket mot Project Gutenberg og andre utgaver) */
 const DTERM = eksbank({ enjambment: "a sentence runs on into the next line without a pause", caesura: "a strong pause in the middle of a line", alliteration: "several words close together begin with the same sound", personification: "something that is not human acts or feels like a human being", metaphor: "one thing is described as another, without 'like' or 'as'", oxymoron: "two words that contradict each other are put together", allusion: "an indirect reference to another text, a myth or an event" }, `
-only the stuttering rifles' rapid rattle | alliteration | r–r–r imitates the sound of the guns
+The rusty railings rattled in the rain. | alliteration | r–r–r lets us hear the rattling
 He kindly stopped for me. (about Death) | personification | Death behaves like a polite gentleman
 mind-forged manacles | metaphor | thoughts that keep people prisoners are called chains
 She put the photograph back in the / drawer and said nothing. | enjambment | "the drawer" is split between two lines

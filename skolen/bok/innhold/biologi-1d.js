@@ -20,7 +20,7 @@ const g0fig = () => { const b = 640, cx = 196, cy = 120, r = 74; let u = "";
   u += bue(-Math.PI / 2, -Math.PI / 2 + t * .45, "#dbe8f5") + bue(-Math.PI / 2 + t * .45, -Math.PI / 2 + t * .75, "#dcead4") + bue(-Math.PI / 2 + t * .75, -Math.PI / 2 + t * .92, "#fdf0c8") + bue(-Math.PI / 2 + t * .92, -Math.PI / 2 + t * .999, "#f6dccb");
   u += TX(cx + 112, cy - 36, "G1 vekst", { s: 17, a: "start" }) + TX(cx + 100, cy + 76, "S: DNA kopieres", { s: 17, a: "start" }) + TX(cx - 104, cy + 70, "G2", { s: 17, a: "end" }) + TX(cx - 100, cy - 40, "M: deling", { s: 17, a: "end" });
   u += C(cx, cy, r, "#f7f9fb", 2, "#c9d1d9") + TX(cx, cy - 4, "cellesyklus", { s: 18 }) + TX(cx, cy + 22, "omtrent 24 timer", { s: 16, f: "#5a6275" });
-  u += pil(392, 120, 436, 120, S, 2.6) + R(448, 70, 180, 100, "#eef3f8", 8, 2) + TX(538, 104, "G0", { s: 22 }) + TX(538, 132, "ut av syklusen", { s: 17 }) + TX(538, 156, "nerve- og muskelceller", { s: 16, f: "#5a6275" });
+  u += pil(392, 120, 436, 120, S, 2.6) + R(448, 70, 180, 100, "#eef3f8", 8, 2) + TX(538, 104, "G0", { s: 22 }) + TX(538, 132, "ut av syklusen", { s: 17 }) + TX(538, 155, "nerve- og muskelceller", { s: 14, f: "#5a6275" });
   return fig(b, 220, u, "En ring delt i fasene G1, S, G2 og M, med en pil ut til en boks som heter G0, der nerveceller og muskelceller står", 620); };
 const prnpflokk = () => { const b = 640, n = 40, r = 13; let u = ""; const F = [["#dbe8f5", 26], ["#f3c969", 11], ["#e08a5a", 3]];
   let k = 0; for (let i = 0; i < n; i++) { const x = 60 + (i % 10) * 58, y = 50 + Math.floor(i / 10) * 46; let f = F[0][0], s = 0; if (i % 10 === 3 || i % 10 === 7 || i === 15 || i === 24 || i === 31 || i === 38) f = F[1][0]; if (i === 9 || i === 22 || i === 34) f = F[2][0]; u += C(x, y, r, f, 1.6, S); }
@@ -127,7 +127,7 @@ Til sammen betyr dette at to kalver med samme foreldre praktisk talt aldri er li
 
 Her er grunnen til at dette hører hjemme i en bok om en syk flokk.
 
-Genet for prionproteinet, PRNP, finnes i flere utgaver hos villrein. Utgavene skiller seg i noen få aminosyrer. Etter uttaket i Nordfjella ble det gjort en studie av dette, og den fant at noen utgaver var overrepresentert blant de smittede dyrene.`,
+Genet for prionproteinet, PRNP, finnes i flere utgaver hos villrein. Utgavene skiller seg i noen få aminosyrer. Hos villrein i Nordfjella er det gjort en studie av dette, og den fant at noen utgaver var overrepresentert blant de smittede dyrene.`,
     { f: prnpflokk(), t: "En flokk er ikke like dyr. Fargene er ulike utgaver av det samme genet." },
     `Ingen av utgavene gir immunitet. Dyr med den sjeldne utgaven kan også bli syke, men i gjennomsnitt kan det ta lengre tid.
 

@@ -86,7 +86,7 @@ c) *með tveim ___* (med to hester, dativ flertall)`, svar: `a) hest. b) hestar.
       { grad: 5, sp: `*«Islendingesagaene er like upålitelige som romaner, og derfor uten verdi for den som vil vite noe om vikingtida.»* Skriv et svar på 120–180 ord. Bruk minst to av begrepene *samtid*, *avskrift*, *muntlig*, *kristen* og *sjanger*.`, svar: `Et godt svar går midt imellom. Sagaene er skrevet to–tre hundre år etter hendelsene, av kristne forfattere, og replikker og scener er formet av noen som kunne sjangeren. De kan derfor ikke brukes som referat. Men de bygger også på muntlig overlevering, på skaldevers som kan være eldre enn prosaen, og på god kjennskap til steder, slekter og lover. Dessuten er de sikre kilder til noe annet: hva folk på 1200-tallet mente om fortida. Påstanden blander sammen to spørsmål, om sagaen er en kilde til vikingtida, og om den er en kilde i det hele tatt.` }
     ], antall: [1, 1, 1, 1, 1] },
     { navn: "Nidstanga på Herdla", ferd: ["l12-norron-les"], km: "KM14215", inn: [
-      `Herdla er en flat øy nordvest for Bergen. I Egils saga har Egil nettopp drept en mann der ute i en strid om arv, og kong Eirik og dronning Gunnhild har gjort ham fredløs. Han er på vei hjem til Island. Skipet er lastet, og vinden er god. Men han går i land én gang til:`,
+      `Herdla er en flat øy nordvest for Bergen. I Egils saga har Egil nettopp drept flere menn der ute etter en strid om arv, og en av dem var kongens sønn. Kong Eirik og dronning Gunnhild har gjort ham fredløs, og nå skal han hjem til Island. Skipet er lastet, og vinden er god. Men han går i land én gang til:`,
       { les: "Fra Egils saga, kapittel 57", av: "Skrevet på Island på 1200-tallet. Oversatt for boka", tekst: `Da de var klare til å seile, gikk Egil opp på øya. Han tok en hasselstang i hånda og gikk ut på en bergknaus som vendte inn mot land. Så tok han et hestehode og satte det opp på stanga.
 
 Deretter talte han fram en formel og sa: «Her setter jeg opp en nidstang, og jeg vender dette nidet mot kong Eirik og dronning Gunnhild.» Han snudde hestehodet inn mot land. «Jeg vender dette nidet mot landvettene som bor i dette landet, så de alle farer vill, og ingen av dem finner hjem før de har drevet kong Eirik og Gunnhild ut av landet.»
@@ -296,8 +296,8 @@ er betre enn utsikt
 når husleiga
 forfell den femtande.
 
-Batteriet dør,
-abonnementet dør,
+Batteriet døyr,
+abonnementet døyr,
 sjølv døyr du ein gong.
 Bileta blir liggande
 hos nokon

@@ -16,7 +16,7 @@ const kort12 = (t, L, f) => boks12(`<p style="margin:0 0 .3em;font-weight:700;co
 
 Komedien *Erasmus Montanus* ble skrevet omkring 1723 og trykt i 1731. Forfatteren var født i Bergen i 1684 og kom aldri tilbake til Norge etter 1706.`,
     { f: funn12(6, "Erasmus Montanus eller Rasmus Berg", [["Skrevet", "omkring 1723"], ["Av", "Ludvig Holberg (1684–1754), professor i København"], ["Sjanger", "komedie i fem akter"], ["Språk", "dansk, med latin som våpen"], ["Veien hit", "Trykt i 1731, men først spilt i 1747. Mange like eksemplarer kom ut på en gang, og stykket er trykt på nytt utallige ganger siden."]]) },
-    `Kapitlet handler om hva latter kan brukes til. Det handler også om deg, for halve norskfaget er muntlig. Du skal lære å diskutere uten å bli en Montanus, og å holde en presentasjon som folk orker å høre på.`],
+    `Kapitlet handler om hva latter kan brukes til. Det handler også om deg, for en stor del av norskfaget er muntlig. Du skal lære å diskutere uten å bli en Montanus, og å holde en presentasjon som folk orker å høre på.`],
   del: [
     { navn: "Morlille blir til stein", ferd: ["l12-holberg"], km: "KM14216", inn: [
       `Rasmus er hjemme. Foreldrene, Jeppe og Nille, har spart i årevis for å holde ham i studier. Nå vil han vise hva de har fått for pengene.`,
@@ -47,7 +47,7 @@ Og se en gang til på replikken *«undtagen man kaster den»*. Den ulærde bonde
 
 Holberg skrev over tretti komedier, de fleste på noen få år i 1720-årene. Da åpnet det et teater i København der man spilte på dansk, og plutselig var det bruk for stykker folk kunne forstå. Mange av dem er *karakterkomedier*: Hovedpersonen har én feil, og den er forstørret til vi ler.`,
       { tab: [["Komedie", "Hovedperson", "Feilen"], ["*Den politiske Kandestøber*", "Herman, håndverker", "tror han kan styre byen"], ["*Jean de France*", "Hans Frandsen", "vil være fransk i hver setning"], ["*Den Stundesløse*", "Vielgeschrey", "har det travelt uten å gjøre noe"], ["*Jeppe paa Bierget*", "Jeppe, bonde", "drikker, og blir grusom når han får makt"], ["*Erasmus Montanus*", "Rasmus, student", "vil ha rett mer enn han vil ha venner"]] },
-      `Typene står stille. De lærer sjelden noe av seg selv, og derfor må handlingen lære dem det. Ofte brukes *forkledning og forveksling*: I *Den politiske Kandestøber* kommer to menn forkledd fra rådhuset og hilser håndverkeren som borgermester. I *Jeppe* våkner bonden i baronens seng. *Språkkomikk* finnes i nesten alle stykkene. Per Degn i landsbyen skal oversette Rasmus sitt latinske brev for foreldrene. Han kan ikke latin, så han oversetter likevel.`,
+      `Typene står stille. De lærer sjelden noe av seg selv, og derfor må handlingen lære dem det. Ofte brukes *forkledning og forveksling*: I *Den politiske Kandestøber* kommer to menn forkledd fra rådhuset og hilser håndverkeren som borgermester. I *Jeppe* våkner bonden i baronens seng. *Språkkomikk* finnes i nesten alle stykkene. Per Degn i landsbyen skal forklare faren latinen i et brev fra Rasmus. Han kan ikke latin, så han forklarer likevel.`,
       `### Hvem har rett?
 
 Lettest hadde det vært hvis landsbyen var dum og studenten klok, eller omvendt. Holberg gjør det vanskeligere. Montanus har rett om jorda. Men han har rett på en måte som gjør at ingen vil høre på ham. Landsbyen tar feil, men den er vennlig, i alle fall til noen utfordrer den. Da vil både degnen, fogden og svigerfaren ha ham bort, og fogden argumenterer med at han må tro *«mine egne Øyne»*.

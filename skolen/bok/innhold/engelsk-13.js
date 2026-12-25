@@ -276,6 +276,7 @@ hegemony = when one country or group is so dominant that others take it for gran
 hindsight = seeing the past in the light of what came later
 hold at bay = keep at a distance
 hung parliament = a parliament where no party has more than half the seats
+iambic pentameter = a line of ten syllables with the weight on every second one /aɪˌæmbɪk penˈtæmɪtə/
 impeachment = a formal accusation against a president or another high official
 implication = what follows from a finding
 imply = say something indirectly

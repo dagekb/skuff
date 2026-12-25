@@ -32,7 +32,7 @@ Knud Knudsen (1812–1895) var husmannssønn og lærer. Han la merke til at skol
 
 ### Aasen: Spør bonden
 
-Ivar Aasen (1813–1896) var også husmannssønn. Han gikk lenger tilbake. Det norske skriftspråket hadde riktignok forsvunnet, men *språket* levde i dialektene. Den som ville finne det, måtte reise og lytte.`,
+Ivar Aasen (1813–1896) vokste opp på en liten gård på Sunnmøre og var foreldreløs da han var tretten. Han ville lenger tilbake enn Knudsen. Det norske skriftspråket hadde riktignok forsvunnet, men *språket* levde i dialektene. Den som ville finne det, måtte reise og lytte.`,
       { tab: [["", "Knudsen", "Aasen"], ["**Grunnlag**", "talen til utdannede i byene", "dialektene på landsbygda"], ["**Tempo**", "gradvis", "alt på en gang"], ["**Målestokk**", "det vi sier i dag", "det som passer alle dialekter, ofte nær norrønt"], ["**Ble til**", "riksmål, seinere bokmål", "landsmål, seinere nynorsk"]] },
       `### Samme setning, tre veier
 
@@ -51,7 +51,7 @@ I noen år var dette en diskusjon mellom folk med penn. Så ble den til lov. Her
       `Legg merke til avstanden mellom 1853 og 1892. Det tok nesten førti år fra landsmålet ble vist fram, til en skole kunne velge det. Knudsen døde i 1895 og fikk aldri se *kake* i en rettskrivning. Aasen døde året etter. Da var språket hans vedtatt av Stortinget, men de færreste bøndene han hadde skrevet det for, brukte det når de skrev brev.`
     ], oppg: [
       { grad: 2, sp: `Hva mener Knudsen med *«en dobbelt Udtale»*? Gi to eksempler fra teksten og forklar dem.`, svar: `Samme ord kunne sies på to måter: slik det var skrevet på dansk (tabe, bruge), og slik folk flest sa det (tape, bruke). Dansk hadde b, d, g der norsk hadde p, t, k etter vokal.` },
-      { grad: 3, sp: `Både Knudsen og Aasen var husmannssønner. Hvordan kan det ha påvirket dem, og hvorfor bør du være forsiktig med å si at det *forklarer* valgene deres?`, svar: `Begge hadde selv måttet lære et skriftspråk som lå langt fra talen hjemme, og kan ha sett hvor urettferdig det var. Men de trakk helt ulike slutninger av samme bakgrunn. Da kan bakgrunnen ikke være hele forklaringen.` },
+      { grad: 3, sp: `Både Knudsen og Aasen kom fra små kår på landet. Hvordan kan det ha påvirket dem, og hvorfor bør du være forsiktig med å si at det *forklarer* valgene deres?`, svar: `Begge hadde selv måttet lære et skriftspråk som lå langt fra talen hjemme, og kan ha sett hvor urettferdig det var. Men de trakk helt ulike slutninger av en ganske lik bakgrunn. Da kan bakgrunnen ikke være hele forklaringen.` },
       { grad: 5, sp: `Drøft på 250–300 ord: *Hvem hadde rett, Knudsen eller Aasen?* Du skal ikke bare velge side, men også si hva «rett» betyr i en slik sak.`, svar: `«Rett» kan bety språkvitenskapelig riktig, mest rettferdig eller mest gjennomførbart. Knudsen fikk rett i at gradvise endringer var lettere å få gjennomført: Rundt 90 prosent skriver bokmål i dag. Aasen kan sies å ha hatt rett i at et norsk skriftspråk kunne bygges på dialektene, og at det ga flere anerkjennelse for sitt eget språk. Et godt svar velger et kriterium og holder seg til det.` }
     ], antall: [1, 1, 1, 1, 1] },
     { navn: "Mannen som lyttet", ferd: [], km: "KM14223 KM14220", inn: [

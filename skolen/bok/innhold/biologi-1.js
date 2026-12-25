@@ -102,7 +102,7 @@ const ORD = {
   "DNA": "Molekylet som bærer arveinformasjonen, bygd av to tråder med basene A, T, G og C.",
   "diffusjon": "Spredning av et stoff fra høy til lav konsentrasjon, drevet av tilfeldig bevegelse.",
   "diploid": "Celle med kromosomene i par, ett fra hver forelder. Hos mennesket 46 kromosomer.",
-  "dobbel blind": "Forsøk der verken deltakeren eller den som måler, vet hvem som får behandling.",
+  "dobbeltblindt forsøk": "Forsøk der verken deltakeren eller den som måler, vet hvem som får behandling.",
   "egenverdi": "At naturen har verdi i seg selv, ikke bare som nytte for mennesker. Et standpunkt, ikke et måleresultat.",
   "enzym": "Protein som setter opp farten på en bestemt kjemisk reaksjon uten å bli brukt opp.",
   "eukaryot": "Organisme med celler som har cellekjerne og organeller. Dyr, planter, sopp og protister.",
@@ -114,7 +114,7 @@ const ORD = {
   "gen": "Et avsnitt av DNA-et som koder for et protein eller et RNA-molekyl.",
   "haploid": "Celle med bare ett kromosom av hvert par, som en kjønnscelle.",
   "homeostase": "At kroppen holder indre forhold som temperatur, pH og blodsukker innenfor et smalt område.",
-  "homologe organer": "Organer med samme opprinnelse hos ulike arter, selv om de brukes til ulike ting.",
+  "homolog": "Om trekk med samme opprinnelse hos ulike arter, selv om de brukes til ulike ting. Motsatt: analog.",
   "hormon": "Signalstoff som skilles ut i blodet og virker på celler med riktig reseptor.",
   "hypotese": "En påstand som kan vise seg å være feil, og som undersøkelsen skal prøve.",
   "immunforsvar": "Kroppens forsvar mot smittestoffer, med en medfødt og en ervervet del.",
@@ -201,7 +201,7 @@ Denne boka handler om det som kom etterpå. Alt om simla og flokken har skjedd. 
   ],
   del: [
   { navn: "Et spørsmål naturen kan svare på", ferd: ["bi1-undersokelse"], antall: [2, 1, 1, 1, 1], inn: [
-    `På obduksjonsbordet finner veterinærene mye. Muskler i bakparten har revnet og blødd. Lungene er våte og betente. Hun er mager.
+    `På obduksjonsbordet finner veterinærene mye. Muskler i bakparten har revnet og blødd. Lungene er våte og betente. Hun er i dårlig hold, med lite fett på kroppen, men ikke avmagret.
 
 Hva døde hun av? «Vi vet ikke» er en god begynnelse. Den gale begynnelsen er å velge den første forklaringen som passer.
 

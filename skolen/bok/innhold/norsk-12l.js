@@ -80,7 +80,7 @@ Forskjellen ligger i verbet. I en *aktiv* setning er den som handler, subjekt. I
 
 Passiv har fått et dårligere rykte enn den fortjener. Den er nyttig i tre tilfeller:
 
-- **Vi vet ikke hvem som handlet:** *Pinnen ble kastet en gang på 1200-tallet.*
+- **Vi vet ikke hvem som handlet:** *Pinnen ble kastet en gang i middelalderen.*
 - **Det er uviktig hvem som handlet:** *Diktet ble trykt i 1784.*
 - **Det vi skriver om, er den som ble utsatt for noe:** *Anne Pedersdotter ble dømt til døden i 1590.* Her skal hun stå først, for avsnittet handler om henne.
 
@@ -118,7 +118,7 @@ Den første holder blikket på de arresterte. Den andre peker på dem som gjorde
       { grad: 4, sp: `Skriv en unnskyldning fra en skole som har mistet elevarbeider, først slik at ingen har skyld, så slik at skolen tar ansvar. Forklar tre språklige forskjeller.`, svar: `Uten skyld: «Det har dessverre oppstått en situasjon der enkelte arbeider er gått tapt.» Med ansvar: «Vi har mistet arbeidene deres. Vi ryddet et skap uten å spørre faglærerne.» Forskjeller: passiv eller upersonlig *det* mot *vi*, substantiv (*en situasjon*) mot verb (*mistet, ryddet*), og vage ord (*enkelte, dessverre*) mot konkrete.` }
     ], antall: [1, 1, 1, 1, 1] },
     { navn: "Tegn som styrer", ferd: ["s12-tegn"], km: "KM14221", inn: [
-      `Runepinnene fra Bryggen har kolon mellom ordene. Skinnbøkene har punktum på rare steder. Tegnsetting er laget for øyet, og reglene har endret seg like mye som stavemåten. Her er setningen til Knudsen fra 10E med tegnene uthevet:
+      `På Gyda-pinnen står det kolon mellom flere av ordene. Skinnbøkene har punktum på rare steder. Tegnsetting er laget for øyet, og reglene har endret seg like mye som stavemåten. Her er setningen til Knudsen fra 10E med tegnene uthevet:
 
 > De Norske skammer sig derfor ofte ved sin Udtale**;** man bruger den gjerne hjemme i sit Hus, under sine Forretninger og i Samtale med jevne Folk**;** derimod opgiver Mange den, naar Sproget skal være mere omhyggeligt **[…]**.
 
@@ -126,7 +126,7 @@ To semikolon på tre linjer. I dag ville de fleste satt punktum. Men semikolonet
       { f: tegn12 },
       `### Kolon: Nå kommer det
 
-Kolon ser framover. Etter det kommer en forklaring, en liste eller et sitat: *Pinnen har én svakhet som kilde: Vi vet ikke hvem som skrev den.* Kommer det en helsetning etter kolon, skal den ha stor forbokstav på bokmål. Kommer det en liste eller et enkelt ord, bruker du liten: *Tre ting er borte: navnet, stedet og grunnen.*
+Kolon ser framover. Etter det kommer en forklaring, en liste eller et sitat: *Pinnen har én svakhet som kilde: Vi vet ikke hvem som skrev den.* Kommer det en helsetning etter kolon, skal den ha stor forbokstav. Kommer det en liste eller et enkelt ord, bruker du liten: *Tre ting er borte: navnet, stedet og grunnen.*
 
 ### Semikolon: To som hører sammen
 

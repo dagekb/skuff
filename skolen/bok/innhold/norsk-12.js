@@ -127,7 +127,7 @@ Gjennom boka skriver du korte tekster til den: først et funnkort, så litt kont
       { f: pinne12("gya:sæhir:atþu:kakhæim", ["g", "y", "a", ":", "s", "æ", "h", "i", "r", ":", "a", "t", "þ", "u", ":", "k", "a", "k", "h", "æ", "i", "m"], { alt: "En kvist med innskriften gya : sæhir : at þu : kak hæim i runer. Under hver rune står bokstaven." }), t: "Gyda-pinnen. Runene er tegnet etter forskernes lesing, ikke skåret av etter originalen.", stor: true },
       `På kvisten står det *Gyða segir at þú gakk heim*. Slik blir det med vanlig norrøn rettskriving. Ord for ord betyr det «Gyda sier at du gå hjem», med ordren i den formen Gyda ville brukt om hun sto der selv: *gå hjem!*
 
-Risteren skrev *gya* for *Gyða* og *sæhir* for *segir*. Runene hadde ingen rettskriving. Man skrev omtrent det man hørte.`,
+Risteren skrev *gya* for *Gyða* og *sæhir* for *segir*. Runene hadde ingen rettskriving. Man skrev omtrent det man hørte. Kvisten har runer på en side til, men dem har ingen klart å tyde sikkert.`,
       { f: funn12(1, "Kvist fra Bryggen (N B149)", [["Skrevet", "kan være fra rundt 1200"], ["Av", "ukjent. Kanskje Gyda, kanskje noen andre"], ["Til", "ukjent, et «du»"], ["Språk", "norrønt, med runer"], ["Veien hit", "Den lå i bakken på Bryggen til den ble gravd fram etter brannen i 1955."]]), t: "Det første funnkortet." },
       `### Hva vet vi egentlig?
 
@@ -196,7 +196,7 @@ Hva er detalj, og hva er kontekst i det som står igjen?`, svar: `Stryk «Middel
     ], antall: [1, 1, 1, 1, 1] },
     { navn: "Tore mangler øl", ferd: ["s12-retorisk-situasjon"], km: "KM14222 KM14215", inn: [
       `Gyda-pinnen er for kort til at vi kan si stort om situasjonen. Hundre år senere skrev en mann et langt brev på en firkantet pinne, med runer på alle fire sidene. Han het Tore og ble kalt Fager, det vil si *den vakre*. Brevet gikk til kompanjongen hans, Havgrim.`,
-      { f: vers12(`Hafgrími, félag sínum, sendir Þórir Fagr kveðju Guðs ok sína, sannan félagskap ok vináttu.
+      { f: vers12(`Hafgrími, félaga sínum, sendir Þórir Fagr kveðju Guðs ok sína, sannan félagskap ok vináttu.
 
 Mart skortir mik, félagi! Ekki er mungátit, eingi fiskarnir. Vil ek at þú vitir, en eigi kref þú.
 
@@ -319,7 +319,7 @@ På det stedet der navnet hennes sto, har noen spikket vekk runene. Navnet er tr
 Her er begynnelsen på et svar, skrevet for boka:`,
       { f: merk12(`Brevet på vokstavla er farlig. [1] Det ber mottakeren forlate opprørerne, og det sier at han skal *skjære et brev* til en kvinne i et kloster. [2] Rådet forutsetter at hun kan få lest runer, enten av seg selv eller av noen hun stoler på. [3]
 
-Det er lett å tenke at en nonne levde utenfor politikken. [4] Her er hun den som skal gi råd om et forlik i en borgerkrig. Olav Hettusvein var trolig opprørernes konge, og søsteren hans hadde derfor grunn til å følge med. [5]`, ["Påstand først, kort og klar.", "To detaljer fra teksten. Den ene er sitert i oversettelse.", "En slutning som sier fra hva den bygger på.", "En vanlig forestilling som teksten utfordrer.", "Kontekst som forklarer hvorfor akkurat hun blir spurt. «Trolig» står der det trengs, én gang."], { tittel: "Utdrag av et svar" }), t: "Svaret er 80 ord langt og bruker to opplysninger om samfunnet. Begge forklarer noe." },
+Det er lett å tenke at en nonne levde utenfor politikken. [4] Her er hun den som skal gi råd om et forlik i en borgerkrig. Olav Hettusvein var trolig opprørernes konge, og søsteren hans hadde derfor grunn til å følge med. [5]`, ["Påstand først, kort og klar.", "To detaljer fra teksten. Den ene er sitert i oversettelse.", "En slutning som sier fra hva den bygger på.", "En vanlig forestilling som teksten utfordrer.", "Kontekst som forklarer hvorfor akkurat hun blir spurt. «Trolig» står der det trengs, én gang."], { tittel: "Utdrag av et svar" }), t: "Svaret er drøyt 80 ord langt og bruker to opplysninger om samfunnet. Begge forklarer noe." },
       { les: "Hvem kunne lese en pinne?", av: "Kort fagtekst, skrevet for boka", tekst: `Vi har ingen tall for hvor mange som kunne lese i Bergen på 1200-tallet. Ingen telte. Det vi har, er spor, og de peker i litt ulike retninger.
 
 Det første sporet er mengden. Over 650 runeinnskrifter fra én by tyder på at runer var noe folk brukte, og ikke noe de beundret på avstand. Det andre sporet er kvaliteten. Mange pinner har feil, glemte runer og rekker av tegn som ikke gir mening. Noen av dem kan være skriveøvelser. Den som øver, har tenkt å bruke det til noe.

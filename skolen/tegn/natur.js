@@ -805,7 +805,7 @@ const planteark = h => { const C = {}; return (id, x, y, k = 1, speil = false, o
         m(5, h.d("rot", rot("M340 176Q344 208 340 238T342 288", 4.6) + rot("M341 198Q322 208 312 226T300 250M341 206Q360 214 370 234T384 256M341 230Q326 240 322 262M341 238Q356 248 360 270M320 216Q310 216 302 222M364 224Q374 222 382 230", 2.8)) + h.d("kimstengel", stk("M340 180Q337 140 340 100T340 60", 6)) + h.d("froblad", sett(339, 134, fb(0, 0, -70), 0, .72) + sett(341, 134, fb(0, 0, 70), 0, .72)) + h.d("lovblad", roer(h, "M340 98Q328 92 322 84M340 98Q352 92 358 84", "#8fbf58", 2.6) + lb(323, 87, .98, false, -62) + lb(357, 87, .98, false, 62) + roer(h, "M340 66Q334 58 328 54M340 66Q346 58 352 54", "#8fbf58", 2.2) + lb(330, 57, .76, false, -40) + lb(350, 57, .76, false, 40) + lb(340, 62, .5))); }
   });
   nbilde("bladsnitt", {
-    navn: "Bladet fra innsiden", b: 400, h: 330, bunn: "himmel",
+    navn: "Bladet fra innsiden", b: 400, h: 350, bunn: "himmel",
     deler: {
       kutikula: ["vokslag", [312, 62], [330, 32], "Et tynt, vanntett lag som hindrer at bladet tørker ut. Heter kutikula."],
       overhud: ["overhud", [30, 79], [34, 32], "Klare celler som beskytter bladet og slipper lyset gjennom."],
@@ -813,7 +813,7 @@ const planteark = h => { const C = {}; return (id, x, y, k = 1, speil = false, o
       gronnkorn: ["grønnkorn", [86, 118], [118, 306], "Kloroplaster. De inneholder klorofyll og lager sukker av vann, karbondioksid og lys."],
       svampvev: ["svampvev", [36, 196], [6, 304, "start"], "Celler med mye luft mellom, så gassene kan bevege seg fritt."],
       ledning: ["ledningsstreng", [298, 190], [394, 306, "end"], "Bladnerven. Rørene fører vann inn i bladet og sukker ut."],
-      spalte: ["spalteåpning", [176, 264], [168, 322], "Åpning på undersiden. Her går karbondioksid inn, og oksygen og vanndamp ut."],
+      spalte: ["spalteåpning", [176, 264], [176, 342], "Åpning på undersiden. Her går karbondioksid inn, og oksygen og vanndamp ut."],
       lukkecelle: ["lukkecelle", [199, 262], [248, 304], "To slike celler åpner og lukker spalteåpningen."]
     },
     tegn: h => { const gk = (x, y, v = 0) => `<g transform="translate(${tett(p(x, y))})${v ? `rotate(${v})` : ""}">` + `<use href="#${G0}"/></g>`; let G0 = h.id(); h.defs.push(`<g id="${G0}">${elli(0, 0, 5.4, 3.5, h.rad(["#8fd35a", "#3f9a35", "#24702a"]), "#1c5520", .9)}${strek("M-3-.8H3M-3 .9H3", "#1f6426", .7)}</g>`);
@@ -826,7 +826,7 @@ const planteark = h => { const C = {}; return (id, x, y, k = 1, speil = false, o
       return h.pynt(sti("M8 66Q200 58 392 66V258Q200 266 8 258Z", "#f3fadf")) + h.d("overhud", hud(68, 25) + hud(248, 22, true)) + h.d("kutikula", sti("M6 68Q100 58 200 62T394 66V60Q300 54 200 55T6 61Z", h.lin(["#fff8d6", "#ecd98a"]), "#b09a3c", 1.1)) + h.d("palisade", pal) + h.d("gronnkorn", palgk + svg) + h.d("svampvev", svc) + h.d("gronnkorn", svg) +
         h.d("ledning", elli(298, 196, 33, 29, h.lin(["#eaf6cf", "#cfe6a5"]), vegg, 1.7) + [[284, 184, 8.5], [300, 180, 9.5], [314, 187, 7.5], [291, 197, 6], [307, 196, 6.5]].map(([x, y, r]) => sirk(x, y, r, "#dceeff", "#2d6ea8", 2.6)).join("") + [[284, 210, 5.4], [295, 213, 6], [306, 210, 5.4], [315, 205, 4.4]].map(([x, y, r]) => sirk(x, y, r, "#ffe6c2", "#c2701c", 1.8)).join("")) +
         h.d("lukkecelle", [-1, 1].map(s => sti(`M${p(176 + s * 6, 250)}Q${p(176 + s * 34, 240, 176 + s * 38, 256)}Q${p(176 + s * 34, 276, 176 + s * 8, 272)}Q${p(176 + s * 15, 262, 176 + s * 6, 250)}Z`, midt, vegg, 1.9) + gk(176 + s * 22, 254, s * 20) + gk(176 + s * 27, 263, -s * 30) + gk(176 + s * 19, 266, s * 10)).join("")) + h.d("spalte", sti("M171 250Q161 262 169 273H183Q191 262 181 250Z", "#f7fbe8", "#e8a41c", 1.8, 'stroke-dasharray="3 3"')) +
-        h.pynt(h.anim ? mol("M120 326Q172 300 175 262T210 232", "#5a6578", "CO₂", 6, 0) + mol("M160 214Q178 240 176 262T236 326", "#2f7fd0", "O₂", 6, 3) : pil([[150, 306], [166, 294], [174, 268]], "#5a6578", 3.4) + pil([[180, 268], [186, 290], [204, 306]], "#2f7fd0", 3.4)); }
+        h.pynt(h.anim ? mol("M161 319Q173 300 175 262T210 232", "#5a6578", "CO₂", 6, 0) + mol("M160 214Q178 240 176 262T198 319", "#2f7fd0", "O₂", 6, 3) : pil([[158, 316], [168, 297], [174, 268]], "#5a6578", 3.4) + pil([[180, 268], [185, 294], [198, 314]], "#2f7fd0", 3.4)); }
   });
   // Molekyler med formel, til fotosyntesen
   const molek = (h, t, f, r = 13) => sirk(0, 0, r, h.rad([h.lys(f, .4), f, h.mork(f, .2)]), h.mork(f, .4), 1.3) + `<text y="${n1(r * .38)}" text-anchor="middle" font-size="${n1(r * .98)}" font-weight="700" fill="#ffffff" stroke="none">${t}</text>`;

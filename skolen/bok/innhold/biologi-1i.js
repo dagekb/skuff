@@ -153,7 +153,7 @@ Det siste er verdt å merke seg i denne sammenhengen. Fjellet er det økosysteme
 
 ### Verktøykassen`,
     { tab: [["Verktøy", "Eksempel"], ["vern", "nasjonalpark, naturreservat"], ["regler", "kvoter, hogstregler, ferdselsforbud"], ["skjøtsel", "slått, fjerning av fremmede arter"], ["restaurering", "å fylle igjen grøfter i myr"]] },
-    `Omkring 17,8 % av fastlandsarealet i Norge er vernet (2025). Men vernet er skjevt fordelt: Omtrent 35 % av fjellet over 900 meter er vernet, mot 5,6 % av skogen. Det er lettest å verne det ingen vil bruke.
+    `Omkring 17,8 % av fastlandsarealet i Norge er vernet (2025). Men vernet er skjevt fordelt: Omtrent 35 % av fjellet over 900 meter er vernet, mot 5,6 % av skogen. Skjevheten henger sammen med hva som er i bruk: Mye av den produktive skogen er i aktiv drift, mens store høyfjellsområder har færre konkurrerende interesser.
 
 I **Naturavtalen** fra 2022 har landene satt seg som mål å ta vare på 30 % av land og hav innen 2030.
 
@@ -193,7 +193,7 @@ Hovedårsaken er den samme nesten overalt: leveområdene, og særlig trekkveiene
 
 ### En interessekonflikt
 
-Et fjellområde med villrein. Kommunen vil regulere 60 nye hyttetomter i utkanten.
+Saken under er tenkt, men satt sammen av trekk som går igjen i virkelige saker: Et fjellområde med villrein, der kommunen vil regulere 60 nye hyttetomter i utkanten.
 
 Her er partene, i beste form. Legg merke til at ingen av dem er dumme eller onde.
 
@@ -269,7 +269,7 @@ Vi har nå alle delene.
 Det som gjenstår, er hva som faktisk ble gjort, og hvordan det gikk. Det står i kapittel 10.
 
 ### Den siste tavla`,
-    { tab: [["Vet", "Vet ikke", "Må velge"], ["Smitten er i bestanden.", "Hvor mange dyr er smittet?", "Skal det gjøres noe stort, eller lite?"], ["Prionet overlever i miljøet.", "Hvor lenge?", "Hvor lenge skal området stå tomt?"], ["Loven krever føre var.", "Hva er «mulig vesentlig skade» her?", "Hvem skal bestemme?"]], t: "Tavla slik den så ut da avgjørelsen skulle tas." },
+    { tab: [["Vet", "Vet ikke", "Må velge"], ["Smitten er i bestanden.", "Hvor mange dyr er smittet?", "Skal det gjøres noe stort, eller lite?"], ["Prionet overlever i miljøet.", "Hvor lenge?", "Hvor lenge må et tiltak vare?"], ["Loven krever føre var.", "Hva er «mulig vesentlig skade» her?", "Hvem skal bestemme?"]], t: "Tavla slik den så ut da avgjørelsen skulle tas." },
     `Hver kolonne er forskjellig. Den første er fakta, og den kan kontrolleres. Den andre er usikkerhet, og den kan beskrives. Den tredje er valg, og den kan begrunnes, men ikke bevises.
 
 Å kunne skille mellom de tre er kanskje det mest nyttige du tar med deg fra dette faget.`

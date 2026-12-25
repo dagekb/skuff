@@ -216,9 +216,9 @@ Merk at fortelleren bruker nordnorske ord i sin egen stemme og ikke bare i repli
 
 Merk også hvor mye som får plass i én bisetning: «som skriverfuldmakta var far for». Det står midt mellom et kjærlig ord om jenta og et barns tanke om svaner. Den som leser fort, oppdager ikke at det var en av de mektige på stedet som ble far til barnet hennes, og at de to bor alene i en gamme.
 
-I det andre utdraget forteller Brita presten en løgn, og fortelleren gjengir den uten å blunke: grønnrutet vest og rødt halsbind. Vi vet hvem faren er. Presten gikk «ikke hårdere inn på henne». Det kan være vennlighet, og det kan være at han ikke ville vite det.`,
+I det andre utdraget forteller Brita presten en løgn, og fortelleren gjengir den uten å blunke: grønnrutet vest og rødt halsbind. Vi vet hvem faren er. Presten gikk «ikke hårdere inn på henne». Det kan være vennlighet, og det kan være at han ikke ville vite det. Svaret ville ha gjort noe vanskelig for ham også, for skriverfullmektigen er en mann han møter til middag.`,
       { f: kjede13("Hvem vet hvem faren er?", [["Brita", "vet det og|har lovet å tie", BLA13], ["Han selv", "betalte fem|kroner", OKER13], ["Presten", "spør ikke|mer", GRA13], ["Leseren", "får det i en|bisetning", GRO13]], false), t: "Fortelleren deler ut kunnskap i små porsjoner." },
-      `Kjenner du igjen noe fra kapittel 1? Farens navn blir holdt utenfor, slik en annen forfatter ville ha satt det under debatt med store ord. Normann gjør det lavt. Fem kroner og et silketørkle er en pris, og leseren regner selv ut hva som er kjøpt.
+      `Kjenner du igjen noe fra kapittel 1? Farens navn blir holdt utenfor, slik en annen forfatter ville ha satt det under debatt med store ord. Normann gjør det lavt, i en setning du nesten overser. Fem kroner og et silketørkle er en pris, og leseren regner selv ut hva som er kjøpt.
 
 Vil du sammenligne begynnelsen med Kiellands, kan du spørre det samme av begge: Hvem ser vi, hvem ser vi dem sammen med, og hva nevnes så vidt?` ],
       oppg: [

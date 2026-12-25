@@ -1173,8 +1173,8 @@
       mor: ["kromosom fra mor", [32, 122], [6, 22, "start"], "Har de samme genene som kromosomet fra far, men kan ha andre utgaver av dem."],
       far: ["kromosom fra far", [101, 176], [6, 288, "start"], "Det tilsvarende kromosomet, som mannen arvet fra faren sin. Det har de samme genene, men kan ha andre utgaver av dem."],
       kryss: ["her bytter\nde plass", [193, 200], [193, 272, "middle"], "Kromatidene ligger tett, brekker på samme sted og blir limt sammen på kryss."],
-      allel: ["allel", [356, 92], [384, 22, "end"], "En utgave av et gen. A og a er to alleler av det samme genet."],
-      ny: ["nye blandinger", [305, 192], [384, 288, "end"], "To av de fire kromatidene er nå en blanding av mor og far. Derfor blir søsken ulike."]
+      allel: ["allel", [356, 92], [384, 22, "end"], "En utgave av et gen. A og a er to alleler av det samme genet.", [372, 74]],
+      ny: ["nye blandinger", [305, 192], [384, 288, "end"], "To av de fire kromatidene er nå en blanding av mor og far. Derfor blir søsken ulike.", [320, 186]]
     },
     tegn: h => {
       const m = K.mor, f = K.far, B = 17, sis = (x, f1, V = {}) => kt(h, x - 9, 142, 0, 72, 84, -5, f1, { b: B, ...(V.v || {}) }) + kt(h, x + 9, 142, 0, 72, 84, 5, f1, { b: B, ...(V.h || {}) }), bok = (x, y, t) => `<circle cx="${x}" cy="${y}" r="9.5" fill="#fff" stroke="#1d1a2f" stroke-width="1.3"/>` + tekst(x, y + 5, t, { s: 14 }), p = "#5b5a96";
