@@ -578,7 +578,8 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - Eieren bestemte samme dag at førskolen, 1. og 2. trinn og bøkene som alt var begynt på, gjøres ferdig nå. Samme kveld ba eieren om alle bøkene til 6. og 7. trinn, så
   hele barneskolen er med. Senere samme kveld ba eieren om
   ungdomsskolen (8.–10. trinn), som også er ferdig. Hele grunnskolen er dermed med. 25. desember ba eieren om
-  «alle bøkene for 1. klasse», altså VG1 (norsk, matte 1T og 1P, engelsk, geografi, samfunnskunnskap og naturfag for studieforberedende og yrkesfag). VG2 og VG3 venter til eieren ber om det.
+  «alle bøkene for 1. klasse», altså VG1 (norsk, matte 1T og 1P, engelsk, geografi, samfunnskunnskap og naturfag for studieforberedende og yrkesfag), og senere
+  samme dag om «resten av bøkene til videregående»: VG2 og VG3. De legges ut etter hvert som de er kontrollert.
   `bok/FORTSETT.md` har status, fremgangsmåten med forfatter og kontrollør, vanlige feil og verktøyene `luft.py` (halvtomme sider), `prov-side.js` (bokhylla på mobil og iPad)
   og `se-over.js` (kuttede tabeller på papir, brede overskrifter på mobil og uleselig tekst i mørkt tema).
 - Portalen viser lenken «Lærebok» bare for bøkene i `liste.js`: kjør `lag-indeks.js` etter `lag-liste.js` (`--uten-bok` lager indeksen uten lenkene).

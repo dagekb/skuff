@@ -1,11 +1,11 @@
 # Fortsette på lærebøkene
 
-Planen er 92 bøker: én per fag og trinn fra førskolen til VG3 (alle id-ene står i `OPPSKRIFT.md`). Eieren vil ha dem «nok utfylt til å dekke alt som skal læres», til å lese på siden og laste ned som PDF, og med én samlet norskbok per trinn. 23. desember 2026 ble det bestemt å gjøre ferdig førskolen, 1. og 2. trinn og bøkene som alt var begynt på. Samme kveld ba eieren om alle bøkene til 6. og 7. trinn. Senere samme kveld ba eieren om bøkene for ungdomsskolen (8.–10. trinn), og 25. desember om «alle bøkene for 1. klasse», som ble tolket som VG1. VG2 og VG3 venter til eieren ber om dem.
+Planen er 92 bøker: én per fag og trinn fra førskolen til VG3 (alle id-ene står i `OPPSKRIFT.md`). Eieren vil ha dem «nok utfylt til å dekke alt som skal læres», til å lese på siden og laste ned som PDF, og med én samlet norskbok per trinn. 23. desember 2026 ble det bestemt å gjøre ferdig førskolen, 1. og 2. trinn og bøkene som alt var begynt på. Samme kveld ba eieren om alle bøkene til 6. og 7. trinn. Senere samme kveld ba eieren om bøkene for ungdomsskolen (8.–10. trinn), og 25. desember om «alle bøkene for 1. klasse», som ble tolket som VG1. Senere samme dag kom «Ta resten av bøkene til videregående»: ni bøker på VG2 og ti på VG3.
 
 ## Status
 Bøkene som er ferdige og ligger ute, står i `pdf.json`. Resten av planen (92 id-er i `OPPSKRIFT.md`) mangler:
 - **Ferdig (73):** alle fagene fra førskolen til og med VG1. På VG1 er det norsk, matte 1T og 1P, engelsk, geografi, samfunnskunnskap og naturfag i to utgaver (studieforberedende og yrkesfag).
-- **Mangler (19):** alle bøkene på VG2 og VG3. Ikke begynn før eieren ber om det.
+- **Skrives nå (19):** alle bøkene på VG2 og VG3. En bok som ikke står i `pdf.json`, er ikke ferdig kontrollert, også når teksten ligger i `innhold/`.
 
 En bok tar omtrent en time å skrive og en halv time å kontrollere, og flere kan lages samtidig.
 
