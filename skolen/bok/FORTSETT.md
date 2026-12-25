@@ -3,9 +3,8 @@
 Planen er 92 bøker: én per fag og trinn fra førskolen til VG3 (alle id-ene står i `OPPSKRIFT.md`). Eieren vil ha dem «nok utfylt til å dekke alt som skal læres», til å lese på siden og laste ned som PDF, og med én samlet norskbok per trinn. 23. desember 2026 ble det bestemt å gjøre ferdig førskolen, 1. og 2. trinn og bøkene som alt var begynt på. Samme kveld ba eieren om alle bøkene til 6. og 7. trinn. Senere samme kveld ba eieren om bøkene for ungdomsskolen (8.–10. trinn), og 25. desember om «alle bøkene for 1. klasse», som ble tolket som VG1. Senere samme dag kom «Ta resten av bøkene til videregående»: ni bøker på VG2 og ti på VG3.
 
 ## Status
-Bøkene som er ferdige og ligger ute, står i `pdf.json`. Resten av planen (92 id-er i `OPPSKRIFT.md`) mangler:
-- **Ferdig (87):** alle fagene fra førskolen til og med VG2, og på VG3 engelsk, naturfag påbygging, religion og etikk, fysikk 2 og kjemi 2.
-- **Kontrolleres eller skrives nå (5):** resten av VG3: norsk, matte R2 og S2, historie og biologi 2. En bok som ikke står i `pdf.json`, er ikke ferdig kontrollert, også når teksten ligger i `innhold/`.
+Bøkene som er ferdige og ligger ute, står i `pdf.json`:
+- **Ferdig (91):** alle fagene på alle trinn fra førskolen til og med VG3, unntatt `biologi-2`, som er skrevet og kontrolleres. En bok som ikke står i `pdf.json`, er ikke ferdig kontrollert, også når teksten ligger i `innhold/`.
 
 En bok tar omtrent en time å skrive og en halv time å kontrollere, og flere kan lages samtidig.
 
@@ -56,7 +55,7 @@ På VG1 er rammen nærmere virkeligheten: en debattredaksjon og et skilt på tre
 - **Satser, priser og lover på VG1:** strømstøtte, Norgespris, minstelønn, skatt og frikort 2026 (`matte-1p`), stipend, purregebyr, Engebø-saken og aldersgrensen på sosiale medier (`samfunnskunnskap`), energi, gruver og folketall (`geografi`), bioteknologi, PFAS og genredigert mat (`natur-sf`), grenseverdier og regler på arbeidsplassen (`natur-yf`) og språklov og skilt (`norsk-11`).
 - **Eksamen på VG2 og VG3:** reglene er slik Udir hadde dem i desember 2026. Fra våren 2027 er datamaskin ikke lov på noen del av eksamen i matematikk, fysikk 2, kjemi 2 og biologi 2, og norsk og engelsk skal bruke sikker nettleser.
 - **Lover, satser og tall på VG2 og VG3** (de står med år eller dato i bøkene):
-  - `matte-2p`: inkassolov, skatt og KPI. `matte-s1`: trygdeavgift, SSB-tall, sperregrense, Lotto-regler og Hjelpelinjens nummer. `matte-r1`: målingene av Nigardsbreen. `matte-r2`: Rogfast (dybde, gjennomslag, åpning, kostnad), elbilandel, strøm og CO₂.
+  - `matte-2p`: inkassolov, skatt og KPI. `matte-s1`: trygdeavgift, SSB-tall, sperregrense, Lotto-regler og Hjelpelinjens nummer. `matte-r1`: målingene av Nigardsbreen. `matte-r2`: Rogfast (dybde, gjennomslag, åpning, kostnad), elbilandel, strøm og CO₂. `matte-s2`: rentene fra høsten 2026, BSU-regler, SSB-tall og FN-prognosen for folketallet.
   - `norsk-12`: nynorskandel, antall runeinnskrifter og rettskriving.
   - `engelsk-12`: aldersgrenser på sosiale medier i Storbritannia, Norge og Australia. `engelsk-13`: Overhuset og stemmerett, Commonwealth, tall fra SIPRI og IMF, og folketellinger for irsk og maori.
   - `historie-12`: valg- og kirketall. `historie-13`: tallene for Ukraina og Gaza (desember 2026). `religion`: høytidsdatoer for 2027, tall fra SSB, trossamfunnsloven og høyesterettsdommen fra 2026.
