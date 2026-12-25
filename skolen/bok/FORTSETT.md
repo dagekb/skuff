@@ -4,20 +4,22 @@ Planen er 92 bøker: én per fag og trinn fra førskolen til VG3 (alle id-ene st
 
 ## Status
 Bøkene som er ferdige og ligger ute, står i `pdf.json`. Resten av planen (92 id-er i `OPPSKRIFT.md`) mangler:
-- **Ferdig (73):** alle fagene fra førskolen til og med VG1. På VG1 er det norsk, matte 1T og 1P, engelsk, geografi, samfunnskunnskap og naturfag i to utgaver (studieforberedende og yrkesfag).
-- **Skrives nå (19):** alle bøkene på VG2 og VG3. En bok som ikke står i `pdf.json`, er ikke ferdig kontrollert, også når teksten ligger i `innhold/`.
+- **Ferdig (87):** alle fagene fra førskolen til og med VG2, og på VG3 engelsk, naturfag påbygging, religion og etikk, fysikk 2 og kjemi 2.
+- **Kontrolleres eller skrives nå (5):** resten av VG3: norsk, matte R2 og S2, historie og biologi 2. En bok som ikke står i `pdf.json`, er ikke ferdig kontrollert, også når teksten ligger i `innhold/`.
 
 En bok tar omtrent en time å skrive og en halv time å kontrollere, og flere kan lages samtidig.
 
 ## Slik lages en bok
-1. Én skriver boka i `innhold/<bok-id>.js` (og `…b.js`, `…c.js`) etter `OPPSKRIFT.md`, planen i `plan/`, målene i `plan/maal.js` og forklaringene i `fag/`. Se på en ferdig bok som forbilde: `norsk-1` (de yngste), `samfunn-6` (mellomtrinnet), `samfunn-9` eller `matte-10` (ungdomsskolen), eller `matte-1t`, `samfunnskunnskap` eller `geografi` (videregående).
+1. Én skriver boka i `innhold/<bok-id>.js` (og `…b.js`, `…c.js`) etter `OPPSKRIFT.md`, planen i `plan/`, målene i `plan/maal.js` og forklaringene i `fag/`. Se på en ferdig bok som forbilde: `norsk-1` (de yngste), `samfunn-6` (mellomtrinnet), `samfunn-9` eller `matte-10` (ungdomsskolen), `matte-1t`, `samfunnskunnskap` eller `geografi` (VG1), eller `matte-r1`, `kjemi-1`, `historie-12` eller `fysikk-2` (VG2 og VG3).
 2. En annen kontrollerer alt: slår opp fakta, regner over oppgaver og fasit, sjekker at målene er dekket, leser språket og ser på alle sidene. Dette har funnet feil i hver eneste bok, så det må ikke hoppes over.
 3. `node skolen/bok/test.js <bok-id>` uten feil. Tynne sider: `node skolen/bok/lag-pdf.js <mappe med full sti> <bok-id>` og `python3 -I skolen/bok/luft.py <mappe>/<bok-id>.pdf .45`.
    `lag-pdf.js` sier fra om «For bredt» når noe er bredere enn arket. Da krymper hele boka, så det må rettes.
 4. `node skolen/bok/lag-pdf.js <mappe> <bok-id> --ferdig` lager den endelige PDF-en, forsiden og sidetallet.
 5. `bash skolen/bok/legg-ut-pdf.sh <mappe> <bok-id>` legger PDF-en på grenen `boker` (eieren har sagt ja til at bøkene legges ut når de er kontrollert).
 6. `node skolen/bok/lag-liste.js --publiser`, `node skolen/lag-indeks.js`, og `lag-liste.js --publiser` en gang til. Prøv med `node skolen/bok/prov-side.js http://localhost:<port>` før publisering og `… https://skuff.no` etterpå.
-7. `node skolen/bok/se-over.js http://localhost:<port> <bok-id> …` finner tabeller som kuttes på papir, overskrifter som stikker ut på mobil, tekst som forsvinner i mørkt tema, og tekster i en figur som ligger oppå hverandre.
+7. `node skolen/bok/se-over.js http://localhost:<port> <bok-id> …` finner tabeller som kuttes på papir, overskrifter som stikker ut på mobil, tekst som forsvinner i mørkt tema, tekster i en figur som ligger oppå hverandre, og ruter i sorteringsoppgaver som er for trange til navnet.
+
+To bøker som deler ferdigheter (som `matte-r1` og `matte-s1`), får ulike automatiske oppgaver når den ene har `fro: 2` øverst i boka. `test.js` sier fra om felt motoren ikke kjenner, for eksempel `fig` i stedet for `f`.
 
 Er motoren (`motor.js`, `papir.js`, `bok.css`) eller en oppgave i `fag/` endret, må PDF-ene lages på nytt, ellers er boka på siden og PDF-en ulike.
 
@@ -34,6 +36,8 @@ Er motoren (`motor.js`, `papir.js`, `bok.css`) eller en oppgave i `fag/` endret,
 - Oppgavene i `fag/` bruker av og til navnene på figurene i småskolebøkene (Selma, Leo, Mira, Omar og Una). Bytt dem fra og med 5. trinn.
 - Regneark og brede tabeller ved siden av hverandre (`.b-rad`): på mobil blir de kuttet. Sett dem under hverandre.
 - Lange titler på forsiden og i bokhylla: se på begge på 390 og 320 punkter bredde. En tittel på to linjer gir mindre plass til undertittelen.
+- Forfattere som bygger boka med et eget skript: kjør det aldri etter at kontrollen har begynt, for det skriver over rettelsene. Det skjedde med `fysikk-2`, og bare lagringen i git reddet boka. Lagre alltid i git med en gang en bok er kontrollert.
+- Svært lange formler i fasiten kan gjøre hele PDF-en for bred. Bare `lag-pdf.js` ser det.
 - Nakne påstander om tro. Skriv «mange kristne tror». Profeter i islam avbildes aldri.
 
 ## Innhold som er med med vilje
@@ -42,7 +46,7 @@ Læreplanen krever tekster om kropp, grenser og overgrep, vold, folkemord og for
 ## Rammer som er brukt
 Hver bok for de yngste har sin egen rammefortelling med en gåte. Finn alltid en ny. Fra 4. trinn: radiostasjon på havna (norsk-4), forbyttede kofferter i Edinburgh (engelsk-4), gammelt hus på brygga og ti brev (krle-4), øya Sennif på et gammelt kart (samfunn-5), base på en steinvidde (natur-5), ballong til stratosfæren (matte-5), innesnødd på fjellhytta Stormbu (norsk-5), et filmteam i Skjellvika (engelsk-5), gamle skilt på et museum (natur-6), minigolfbane med ti hull (matte-6), en byhage (krle-6), et gjestehus i Irland (engelsk-6), et rollehefte fra 1952 (norsk-6), skoleavisa Ospeløvet (norsk-7), tårnuret i Ullersund (matte-7), tunnelen Skorva (natur-7), en nedlagt stasjon i Grenfoss (samfunn-7), fem ungdommer som lager et dataspill på nettet (engelsk-7) og en klasse på pilegrimsleden mot Nidaros (krle-7).
 På ungdomstrinnet: tomme reklamerammer på en nattbuss (norsk-8), en veverihall i 40 uker (matte-8), et kassettbånd i Glasgow (engelsk-8), et veggmaleri fra 1957 (samfunn-8), et vrak på 38 meter (natur-8), stillerommet på et sykehus (krle-8), en rettssak om et telegram (norsk-9), en seilregatta i 1959 (matte-9), toget fra Toronto til Vancouver (engelsk-9), én gate fra 1905 til 2026 (samfunn-9), en skitur over Grønland (natur-9), et skap med lånte ting (krle-9), en tale på fire minutter (norsk-10), en nedlagt bensinstasjon (matte-10), en minneplate på 25 ord (engelsk-10), en tidskapsel (samfunn-10), vulkanøya Surtsey (natur-10) og et folkepanel (krle-10).
-På VG1 er rammen nærmere virkeligheten: en debattredaksjon og et skilt på tre språk (norsk-11), en rapport om en ferje (matte-1p), en ordbokredaksjon i Leeds (engelsk-11), den sekstiende breddegraden rundt jorda (geografi, der alt er ekte), fem elever som deler hus og skriver husregler (samfunnskunnskap), en forskningsby der man ikke får sende radiosignaler (natur-sf) og en låve som skal bli festival (natur-yf). Ikke røp løsningen på gåtene i omtaler eller på forsider.
+På VG1 er rammen nærmere virkeligheten: en debattredaksjon og et skilt på tre språk (norsk-11), en rapport om en ferje (matte-1p), en ordbokredaksjon i Leeds (engelsk-11), den sekstiende breddegraden rundt jorda (geografi, der alt er ekte), fem elever som deler hus og skriver husregler (samfunnskunnskap), en forskningsby der man ikke får sende radiosignaler (natur-sf) og en låve som skal bli festival (natur-yf). På VG2 og VG3 er nesten alt ekte: skriftene i Bergen fra runepinnene til i dag (norsk-12), voksenlivets regnestykker (matte-2p), målingene av Nigardsbreen (matte-r1), en brettspillkafé (matte-s1, fortsetter i matte-s2), en undertekstredaksjon (engelsk-12), funnene i isen på Lendbreen (historie-12), malmtoget på Ofotbanen (fysikk-1), vannet fra Folldal gruver (kjemi-1), Hardangervidda (biologi-1), døra i litteraturen fra 1879 (norsk-13), tunnelen Rogfast (matte-r2), talene som aldri ble holdt (engelsk-13), det som er utenfor kjente bilder (historie-13), letingen etter liv i universet (natur-pb), et kalenderutvalg i en kommune (religion), rakettene på Andøya (fysikk-2), Rjukan og Notodden (kjemi-2) og villaksen (biologi-2). Ikke røp løsningen på gåtene i omtaler eller på forsider.
 
 ## Må ses på igjen
 - `samfunn-7`, 5B og en oppgave i 7C: aldersgrensen på sosiale medier var bare et lovforslag da boka ble skrevet (18. desember 2026). Rett teksten når Stortinget har stemt.
@@ -50,3 +54,12 @@ På VG1 er rammen nærmere virkeligheten: en debattredaksjon og et skilt på tre
 - **Tall som blir gamle:** renter, skatt, stipend og SIFO-tall i `matte-9` og `matte-10`, klima, utslipp og laksefiske i `natur-9` og `natur-10`, og folketall, kriger og valg i `samfunn-9` og `samfunn-10`. De står med år.
 - **Vurdering og eksamen på VG1** (siste kapittel i hver VG1-bok): slik Udir hadde det i desember 2026. Fra våren 2027 kan ikke datamaskin brukes på noen del av matematikkeksamen (`matte-1t`, `matte-1p`), og engelsk skal bruke sikker nettleser (`engelsk-11`). Norsk har ikke standpunkt eller eksamen på VG1.
 - **Satser, priser og lover på VG1:** strømstøtte, Norgespris, minstelønn, skatt og frikort 2026 (`matte-1p`), stipend, purregebyr, Engebø-saken og aldersgrensen på sosiale medier (`samfunnskunnskap`), energi, gruver og folketall (`geografi`), bioteknologi, PFAS og genredigert mat (`natur-sf`), grenseverdier og regler på arbeidsplassen (`natur-yf`) og språklov og skilt (`norsk-11`).
+- **Eksamen på VG2 og VG3:** reglene er slik Udir hadde dem i desember 2026. Fra våren 2027 er datamaskin ikke lov på noen del av eksamen i matematikk, fysikk 2, kjemi 2 og biologi 2, og norsk og engelsk skal bruke sikker nettleser.
+- **Lover, satser og tall på VG2 og VG3** (de står med år eller dato i bøkene):
+  - `matte-2p`: inkassolov, skatt og KPI. `matte-s1`: trygdeavgift, SSB-tall, sperregrense, Lotto-regler og Hjelpelinjens nummer. `matte-r1`: målingene av Nigardsbreen. `matte-r2`: Rogfast (dybde, gjennomslag, åpning, kostnad), elbilandel, strøm og CO₂.
+  - `norsk-12`: nynorskandel, antall runeinnskrifter og rettskriving.
+  - `engelsk-12`: aldersgrenser på sosiale medier i Storbritannia, Norge og Australia. `engelsk-13`: Overhuset og stemmerett, Commonwealth, tall fra SIPRI og IMF, og folketellinger for irsk og maori.
+  - `historie-12`: valg- og kirketall. `historie-13`: tallene for Ukraina og Gaza (desember 2026). `religion`: høytidsdatoer for 2027, tall fra SSB, trossamfunnsloven og høyesterettsdommen fra 2026.
+  - `natur-pb`: eksoplaneter, Hubble-tallet, PFAS, NGT, U-864, ozonhull og 2G. `biologi-1`: skrantesjuke, vernetall, rødliste, villreinnorm, reindrift og tall fra FHI.
+  - `fysikk-1`: CO₂ og temperatur for 2025, LKAB, ITER og NIF, strømtall. `fysikk-2`: oppskytinger på Andøya, EISCAT 3D, Einstein-teleskopet, HL-LHC, ITER og nobelpriser.
+  - `kjemi-1`: tallene fra Folldal, priser og grenseverdi for NO₂. `kjemi-2`: kraftproduksjon, pant, Yara og Hydro, EUs batterikrav og GWP.
