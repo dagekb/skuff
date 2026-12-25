@@ -79,7 +79,7 @@ BOKER["religion"].mer = [...(BOKER["religion"].mer || []), () => [
   /* ---------- 8B ---------- */
   { navn: "Kritikk på hjemmebane", ferd: ["re-innenfra"], km: "KM1910", antall: [1, 1, 1, 1, 0], inn: [
     `«Kan jeg få lese noe?» sier Astrid. Hun trenger ikke å slå opp.`,
-    { les: "En gud som er lei av fester", tekst: "Jeg hater og forakter festene deres. Jeg kan ikke tåle samlingene deres. Få bort fra meg bråket av sangene deres, jeg vil ikke høre på harpespillet. Men la retten strømme som vann og rettferden som en elv som aldri tørker ut!", av: "Profeten Amos 5,21–24. Gjengitt for boka", dikt: true },
+    { les: "En gud som er lei av fester", tekst: "Jeg hater og forakter festene deres. Jeg kan ikke tåle samlingene deres. … Få bort fra meg bråket av sangene deres, jeg vil ikke høre på harpespillet. Men la retten strømme som vann og rettferden som en elv som aldri tørker ut!", av: "Profeten Amos 5,21–24, forkortet. Gjengitt for boka", dikt: true },
     `«Dette står i Bibelen,» sier hun. «Det er Gud som sier det. Jeg synes han har et poeng om kalenderen deres.»
 
     Ragnhild ler høyt. Så blir hun alvorlig, for hun ser hva Astrid nettopp gjorde.

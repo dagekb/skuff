@@ -52,7 +52,7 @@ Hun skriver også ned hva som ville overraske henne. Skjellsand er ikke et rent 
 
 Kalk reagerer langsomt på slutten, og et endepunkt som kryper, er umulig å treffe. Oda velger derfor å gå baklengs. Hun har i mer syre enn nødvendig, lar alt reagere ferdig og titrerer det som er *igjen*. Det heter **tilbaketitrering**.`,
     { f: skjell(), t: "Skjellsand er knuste skall av kalsiumkarbonat, med litt sand og organisk stoff i." },
-    { gjor: `**På skolen med lærer.** Briller og frakk. HCl 0,200 mol/L og NaOH 0,200 mmol/g er svake, men skal ikke i øyet.
+    { gjor: `**På skolen med lærer.** Briller og frakk. HCl 0,200 mol/L og NaOH 0,200 mmol/g er ganske fortynnet, men skal ikke i øyet.
 
 1. Vei omtrent 0,300 g skjellsand nøyaktig i en kolbe.
 2. Tilsett 50,0 mL 0,200 mol/L HCl med pipette. Vent til det slutter å bruse.
@@ -92,7 +92,7 @@ Først er det Birk som er inne. Sensoren peker på kolben som bruser.`,
 
 **Sensor:** Er saltsyre en sterk syre?
 
-**Birk:** Ja, den er veldig sterk. Den etser.`, av: "Middels. Alt om reaksjonen er riktig. Men han svarer bare på det han blir spurt om, og stopper før partiklene. På det siste blander han sterk med etsende. Et enkelt «og med sterk mener vi at …» ville løftet svaret." },
+**Birk:** Ja, den er veldig sterk. Den etser.`, av: "Middels. Kjemien er riktig, men han svarer bare på det han blir spurt om, og stopper før partiklene. På det siste blander han sterk med etsende. «Med sterk mener vi …» ville løftet svaret." },
     { les: "Oda og sensoren", tekst: `**Sensor:** Hva er det som skjer her?
 
 **Oda:** Karbonationene i kalken tar opp to protoner hver og blir til vann og CO₂. Det er en syre-base-reaksjon, og karbonat er basen. Kalsium er bare med på laget.
@@ -113,8 +113,8 @@ Først er det Birk som er inne. Sensoren peker på kolben som bruser.`,
 
 **Oda:** *(tegner)* To dobbeltbindinger, og ingen ledige par på karbonet, så det er lineært. Hver binding er polar, men de peker hver sin vei og opphever hverandre. Hele molekylet er upolart. Derfor løser det seg ganske dårlig i vann, og derfor kunne jeg koke det bort. Jeg er litt usikker på hvor mye av det som blir til karbonsyre.
 
-**Sensor:** Det er de fleste av oss.`, av: "God. Hun går fra det hun ser, til partiklene, bruker begrepene presist, sier hva hun *ikke* har vist, og kobler sammen fire kapitler. Usikkerheten til slutt er en styrke: Den er avgrenset." },
-    { eks: "«Hva skjer hvis du slipper en bit magnesium i flaska?» Ingen har øvd på det. Bruk trinnene.", los: ["**Ser:** Det bruser, vannet blir varmere, og biten får et mørkt belegg.", "**Hvorfor:** Magnesium er et uedelt metall og gir lett fra seg elektroner. I vannet er det to som vil ha dem: H⁺ og Cu²⁺.", "**Partiklene:** To H⁺ får ett elektron hver og blir til H₂. Et Cu²⁺ får to og blir til et kobberatom på overflaten.", "**Symboler:** $$\\text{Mg} + 2\\,\\text{H}^+ \\rightarrow \\text{Mg}^{2+} + \\text{H}_2$$ $$\\text{Mg} + \\text{Cu}^{2+} \\rightarrow \\text{Mg}^{2+} + \\text{Cu}$$", "**Hvor sikkert:** Det mørke belegget kan også inneholde jern. Jeg måtte løst det opp og testet.", "**Hvor ellers:** Det er samme slags reaksjon som når jernskrap henter kobber ut av gruvevann, i kapittel 4."] },
+**Sensor:** Det er de fleste av oss.`, av: "God. Hun går fra det hun ser, til partiklene, sier hva hun *ikke* har vist, og kobler sammen fire kapitler. Usikkerheten til slutt er en styrke: Den er avgrenset." },
+    { eks: "«Hva skjer hvis du slipper en bit magnesium i flaska?» Ingen har øvd på det. Bruk trinnene.", los: ["**Ser:** Det bruser, vannet blir varmere, og biten får et mørkt belegg.", "**Hvorfor:** Magnesium er et uedelt metall og gir lett fra seg elektroner. I vannet er det to som vil ha dem: H⁺ og Cu²⁺.", "**Partiklene:** To H⁺ får ett elektron hver og blir til H₂. Et Cu²⁺ får to og blir til et kobberatom på overflaten.", "**Symboler:** $\\text{Mg} + 2\\,\\text{H}^+ \\rightarrow \\text{Mg}^{2+} + \\text{H}_2$ og $\\text{Mg} + \\text{Cu}^{2+} \\rightarrow \\text{Mg}^{2+} + \\text{Cu}$", "**Hvor sikkert:** Det mørke belegget kan også inneholde jern. Jeg måtte løst det opp og testet.", "**Hvor ellers:** Det er samme slags reaksjon som når jernskrap henter kobber ut av gruvevann, i kapittel 4."] },
     { tab: [["", "Middels", "God"], ["**Begreper**", "Kjenner ordene", "Bruker dem presist, og skiller mellom like ord"], ["**Tre nivåer**", "Sier hva som skjer", "Går mellom det vi ser, partiklene og symbolene"], ["**Data**", "Oppgir svaret", "Oppgir usikkerhet og hva den kommer av"], ["**Modeller**", "Bruker dem", "Sier hva de forenkler"], ["**Sammenheng**", "Ett tema om gangen", "Henter forklaringer fra andre kapitler"]], t: "En forenkling, laget for boka. Skolen din har sine egne kjennetegn." },
     `### Når du ikke vet
 

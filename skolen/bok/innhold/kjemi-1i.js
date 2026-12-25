@@ -61,7 +61,7 @@ Så til spørsmål fem. Jern i vann er ikke nakent. Hvert ion har seks vannmolek
     { f: jernsyre(), t: "Det er vannet rundt jernet som gir fra seg protonet, men det er ladningen på jernet som får det til å skje." },
     `Jern(III) er altså en syre, og det er ganske drøyt når man tenker på at det ikke er noe hydrogen i det. Det stopper ikke etter ett proton. Når tre av vannmolekylene har mistet hvert sitt, er ladningen borte, og Fe(OH)₃ faller ut som rust på bunnen:
 
-$$\\text{Fe}^{3+} + 3\\,\\text{H}_2\\text{O} \\text{⇌} \\text{Fe(OH)}_3\\text{(s)} + 3\\,\\text{H}^+$$
+$$\\text{Fe}^{3+} + 3\\,\\text{H}_2\\text{O} \\;\\text{⇌}\\; \\text{Fe(OH)}_3\\text{(s)} + 3\\,\\text{H}^+$$
 
 Jern(II), med bare to i ladning, er en mye svakere syre. Så lenge jernet er Fe²⁺, skjer det lite. Når bakteriene i flaska har gjort det om til Fe³⁺, begynner det.`,
     { f: regnskap(), t: "Birk hadde rett om det første steget. Reaksjonen var bare ikke ferdig." },
@@ -89,7 +89,7 @@ Klammene betyr «konsentrasjonen av, i mol/L». Minustegnet gjør at pH som rege
 
 Vann er en amfolytt, og noen ytterst få molekyler gir protonet til naboen:
 
-$$2\\,\\text{H}_2\\text{O} \\text{⇌} \\text{H}_3\\text{O}^+ + \\text{OH}^-$$
+$$2\\,\\text{H}_2\\text{O} \\;\\text{⇌}\\; \\text{H}_3\\text{O}^+ + \\text{OH}^-$$
 
 I rent vann ved 25 °C er begge konsentrasjonene $1{,}0 \\cdot 10^{-7}$ mol/L. Derfor er pH 7,00 nøytralt. Ganger du de to med hverandre, får du det samme tallet i *alle* vannløsninger ved den temperaturen:
 
@@ -152,7 +152,7 @@ Etter forrige delkapittel har du nok til å si hvorfor. Bekken nøytraliserte de
   { navn: "Test deg selv", ferd: [], km: "KM6228 KM6234 KM6236", antall: 0, inn: [
 `Syre-base-oppgaver ser ofte ut som regneoppgaver. De fleste feilene kommer likevel før regningen, i valget mellom fire ting som ligner: om stoffet er en syre eller en base, om det er sterkt eller svakt, om det er mye eller lite av det, og om noe annet er i glasset og reagerer med det.`,
     { tab: [["Ser du …", "tenk på …"], ["en pH, og du skal ha mol/L", "$10^{-\\text{pH}}$"], ["en sterk base", "[OH⁻] først, så pOH, og pH til slutt"], ["en svak syre", "Du kan ikke sette konsentrasjonen rett inn"], ["syre *og* base i samme glass", "mol av hver, trekk fra, del på hele volumet"], ["et salt i vann", "Kan et av ionene gi eller ta et H⁺?"], ["et metallion med 3+", "Vannet rundt det gir fra seg H⁺"]] },
-    { eks: "Fem glass har mistet etikettene. I hvert er det 0,10 mol/L av HCl, CH₃COOH, NaCl, Na₂CO₃ eller NaOH. pH-meteret viser 7,0, 11,6, 1,0, 13,0 og 2,9. Hvilket er hva?", navn: "Fem glass uten etikett", los: ["**Sorter først:** To er sure, ett er nøytralt og to er basiske.", "**De sure:** En sterk syre på 0,10 mol/L har pH 1,0. Det er HCl. Etansyre er svak, gir mindre H₃O⁺ og er 2,9.", "**Den nøytrale:** Verken Na⁺ eller Cl⁻ vil ha eller gi protoner. NaCl.", "**De basiske:** NaOH er sterk, pOH er 1,0 og pH 13,0. Karbonat er en svak base: $\\text{CO}_3^{2-} + \\text{H}_2\\text{O} \\text{⇌} \\text{HCO}_3^- + \\text{OH}^-$. Det gir 11,6.", "**Kontroll:** Drypp HCl i glasset med 11,6. Det skal bruse. Det gjør ikke NaOH.", "**Merk:** De to syrene trenger *like mye* NaOH. pH er ulik, men antallet protoner å hente er det samme."] },
+    { eks: "Fem glass har mistet etikettene. I hvert er det 0,10 mol/L av HCl, CH₃COOH, NaCl, Na₂CO₃ eller NaOH. pH-meteret viser 7,0, 11,6, 1,0, 13,0 og 2,9. Hvilket er hva?", navn: "Fem glass uten etikett", los: ["**Sorter først:** To er sure, ett er nøytralt og to er basiske.", "**De sure:** En sterk syre på 0,10 mol/L har pH 1,0. Det er HCl. Etansyre er svak, gir mindre H₃O⁺ og er 2,9.", "**Den nøytrale:** Verken Na⁺ eller Cl⁻ vil ha eller gi protoner. NaCl.", "**De basiske:** NaOH er sterk, pOH er 1,0 og pH 13,0. Karbonat er en svak base: $\\text{CO}_3^{2-} + \\text{H}_2\\text{O} \\;\\text{⇌}\\; \\text{HCO}_3^- + \\text{OH}^-$. Det gir 11,6.", "**Kontroll:** Drypp HCl i glasset med 11,6. Det skal bruse. Det gjør ikke NaOH.", "**Merk:** De to syrene trenger *like mye* NaOH. pH er ulik, men antallet protoner å hente er det samme."] },
     `Ingen utregning var lengre enn én linje. Det som løste oppgaven, var å vite hva hvert stoff gjør med vannet.
 
 ### To svar på samme spørsmål
@@ -166,7 +166,7 @@ Etter forrige delkapittel har du nok til å si hvorfor. Bekken nøytraliserte de
 
 - **Å oppgi pOH som pH.** Er basen din på 1,3, har du stoppet for tidlig.
 - **Å si at pH 2 er dobbelt så surt som pH 4.** Det er hundre ganger.
-- **Å bruke *sterk* om noe som er konsentrert.** Sterk handler om hvor stor del som har reagert.
+- **Å si «sterk» om noe som er konsentrert.** Sterk handler om hvor stor del som har reagert.
 - **Å glemme det nye volumet** når to løsninger er blandet.
 - **Å tro at alt som er surt, inneholder en syre på etiketten.** Fe³⁺, Al³⁺ og CO₂ gjør vann surt.
 

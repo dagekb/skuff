@@ -25,6 +25,7 @@ BOKER["matte-r1"].mer = [...(BOKER["matte-r1"].mer || []), () => [
           $e^{-0,1t}=\frac{1}{3}$ gir $t=10\ln(3)\approx 11,0$.
 
           Etter omtrent 11 minutter synker den med 2 grader i minuttet. Da er $T=20+60\cdot\frac{1}{3}=40$ grader. Det er rimelig, for i starten sank den med 6 grader i minuttet.»`] },
+      { f: graf({ x: [0, 40], y: [0, 90], steg: 10, stegY: 20, b: 390, h: 240, xnavn: "t", ynavn: "°C", f: [{ f: t => 20 + 60 * Math.exp(-.1 * t), farge: "bla", navn: "T", navnX: 27, ved: 1 }, { f: t => 40 - 2 * (t - 10 * Math.log(3)), fra: 0, til: 30, farge: "rod", stiplet: true }], punkt: [{ x: 10 * Math.log(3), y: 40, farge: "rod" }], linje: [{ x1: 0, y1: 20, x2: 40, y2: 20, farge: "graa", stiplet: true }] }), t: D`Tangenten i $t\approx 11$ har stigningstallet $-2$. En rask skisse som denne gjør svaret troverdig.` },
       D`Begge har regnet riktig. Svar A viser at eleven kan derivere og løse en likning, og det er bra. Svar B viser mer: hvilken regel som er brukt, hva fortegnet betyr, et eksakt svar, en avrunding med enhet og en kontroll. Det tok kanskje to minutter lenger. Legg også merke til hva som hadde skjedd med en liten feil. Hadde A skrevet $T'=6e^{-0,1t}$, ville likningen med $-2$ ikke hatt noen løsning, og ingen kunne sett hva eleven tenkte. I svar B hadde setningen om fortegnet avslørt feilen med en gang.
 
       Det samme gjelder når du skal ta stilling til en påstand.`,
@@ -85,7 +86,9 @@ BOKER["matte-r1"].mer = [...(BOKER["matte-r1"].mer || []), () => [
     ] },
 /* ---------------------------------------------------------------- 13C */
   { navn: "Øvingssett, del 1", km: "KM3110 KM3111 KM3117", inn: [
-      D`Settet er laget for denne boka. Et ekte sett kan ha andre oppgavetyper og en annen fordeling av poengene. Bruk bare skrivesaker og linjal, og sett av tre timer. Del 1 har 42 poeng. Alle svar skal ha utregning eller begrunnelse. Gi eksakte svar.`,
+      D`Settet er laget for denne boka. Et ekte sett kan ha andre oppgavetyper og en annen fordeling av poengene. Bruk bare skrivesaker og linjal, og sett av tre timer. Del 1 har 42 poeng. Alle svar skal ha utregning eller begrunnelse. Gi eksakte svar.
+
+      Bruk de første fem minuttene på å lese gjennom alt. Sett en liten ring rundt de oppgavene du vet at du får til, og begynn med dem. Skriv på hvert ark hvilken oppgave det hører til, og la det være plass til å føye til noe senere. Bli ferdig med en deloppgave før du går videre, men gi deg selv en grense: Har du ikke skrevet noe nytt på fem minutter, er det på tide å bytte oppgave.`,
       { eks: D`Hva betyr ordene i oppgavene?`, navn: "Les bestillingen", los: [
         D`**Finn** og **bestem:** Regn ut, og vis hvordan.`,
         D`**Vis at:** Svaret er gitt. Du skal vise hver overgang fram til det.`,
@@ -177,7 +180,12 @@ BOKER["matte-r1"].mer = [...(BOKER["matte-r1"].mer || []), () => [
 
       **a)** Når beveger punktet seg rett oppover, og hvor er det da?
 
-      **b)** Når står fartsvektoren vinkelrett på akselerasjonsvektoren? Hva vet du om banefarten akkurat da?`
+      **b)** Når står fartsvektoren vinkelrett på akselerasjonsvektoren? Hva vet du om banefarten akkurat da?
+
+      ### Før du leverer
+      Har du tid igjen, så bruk den på kontroller som går fort. Sett løsningene inn i likningene. Sjekk at tangenten går gjennom punktet. Se om skissen din passer med fortegnslinja. Regn ut ett punkt til på grafen. Les oppgavetekstene en gang til, og spør for hver: Har jeg svart på akkurat dette?
+
+      Ta så en pause på minst en halvtime før del 2. På en virkelig eksamen går du rett videre, men her er det læringen som teller, ikke utholdenheten.`
     ], oppg: [
       { grad: 2, sp: UTEN + D`Ekstra: Deriver $f(x)=\ln(x^2+4)$, og finn stigningstallet til tangenten i $x=2$.`, svar: D`$f'(x)=\frac{2x}{x^2+4}$ og $f'(2)=\frac{4}{8}=\frac{1}{2}$.` },
       { grad: 3, sp: UTEN + D`Ekstra: For hvilke verdier av $k$ har $f(x)=x^3+kx$ nøyaktig ett nullpunkt? Bruk derivasjon eller faktorisering.`, svar: D`$x(x^2+k)=0$. $x=0$ er alltid et nullpunkt. For $k\geq 0$ er det det eneste. For $k<0$ er det tre.` },
@@ -185,9 +193,9 @@ BOKER["matte-r1"].mer = [...(BOKER["matte-r1"].mer || []), () => [
     ] },
 /* ---------------------------------------------------------------- 13D */
   { navn: "Øvingssett, del 2", km: "KM3109 KM3118 KM3115", inn: [
-      D`Nå kan du bruke egne notater på papir, trykte hjelpemidler og en enkel vitenskapelig kalkulator. Du har to timer. Del 2 har 24 poeng. Les hele settet først. Oppgavene er uavhengige av hverandre, så du kan begynne med den du liker best.
+      D`Nå kan du bruke egne notater på papir, trykte hjelpemidler og en enkel vitenskapelig kalkulator. Du har to timer. Del 2 har 24 poeng. Les hele settet først. Oppgavene er uavhengige av hverandre, så du kan begynne med den du liker best. Regn omtrent fem minutter per poeng.
 
-      Skriv opp uttrykket du taster inn, og ikke bare svaret. Da kan den som retter, se hva du har gjort, og du kan selv finne en tastefeil.`,
+      Skriv opp uttrykket du taster inn, og ikke bare svaret. Da kan den som retter, se hva du har gjort, og du kan selv finne en tastefeil. Rund av først i det siste svaret, og oppgi enhet når størrelsen har en. Trenger du en graf for å se hva som skjer, så lag en rask skisse med tre–fire regnede punkter. Den behøver ikke være pen for å være nyttig.`,
       { eks: D`Kalkulatoren viser 0,0145 når du taster $\frac{1}{1+68}$. Hvorfor bør du skrive ned mer enn det?`, navn: "Vis hva du taster", los: [
         D`Skriv $\frac{1}{1+68}=\frac{1}{69}\approx 0,0145$. Da ser leseren hvor tallet kommer fra.`,
         D`Bruk brøken, ikke 0,0145, i neste utregning. $800\cdot\frac{1}{69}\approx 11,59$, mens $800\cdot 0,0145=11,6$. Her er forskjellen liten, men i en potens kan den bli stor.`] },
@@ -204,7 +212,7 @@ BOKER["matte-r1"].mer = [...(BOKER["matte-r1"].mer || []), () => [
 
       **c)** For modellen gjelder $N'=0,35\cdot N\cdot\left(1-\frac{N}{2400}\right)$. Bruk formelen til å vise at vekstfarten er størst når $N=1200$, og finn hvor stor den er.
 
-      **d)** Modellen $M(t)=200\cdot 1,4^t$ gir nesten de samme tallene som $N$ de to første årene. Forklar hvorfor den ikke kan brukes i 2030.
+      **d)** Modellen $M(t)=200\cdot 1,4^t$ ligger nær $N$ de to første årene. Forklar hvorfor den ikke kan brukes i 2030.
 
       ### Oppgave 2 (4 poeng)
       Et rektangel har ett hjørne i origo, to sider langs aksene og hjørnet $P$ på grafen til $f(x)=6e^{-0,5x}$, der $x>0$.`,
@@ -234,7 +242,10 @@ BOKER["matte-r1"].mer = [...(BOKER["matte-r1"].mer || []), () => [
       **c)** Dronene skal holde minst 50 meters avstand. I hvor mange sekunder brytes regelen?
 
       ### Oppgave 5 (4 poeng)
-      En tangent til grafen til $f(x)=\frac{1}{x}$, $x>0$, danner en trekant sammen med koordinataksene. Emil påstår: «Alle disse trekantene har samme areal.» Undersøk påstanden, og bevis eller motbevis den.`
+      En tangent til grafen til $f(x)=\frac{1}{x}$, $x>0$, danner en trekant sammen med koordinataksene. Emil påstår: «Alle disse trekantene har samme areal.» Undersøk påstanden, og bevis eller motbevis den.
+
+      ### Etterpå
+      Skriv ned hvilken oppgave du er mest usikker på, og hvor sikker du er på hver av de andre, på en skala fra 1 til 5. Gjør det *før* du ser på løsningene. Var du sikker på noe som var galt, er det den feilen du lærer mest av.`
     ], oppg: [
       { grad: 3, sp: MED + D`Ekstra: En modell for snødybden er $S(t)=80e^{-0,02t}$ cm, der $t$ er dager. Når minker dybden med 1 cm per dag?`, svar: D`$S'(t)=-1,6e^{-0,02t}=-1$ gir $t=50\ln(1,6)\approx 23,5$ dager.` },
       { grad: 5, sp: MED + D`Ekstra: Finn det punktet på grafen til $y=e^x$ som ligger nærmest linja $y=x$. Hvor stor er avstanden?`, svar: D`Avstanden fra $(x, e^x)$ til linja er $\frac{e^x-x}{\sqrt{2}}$. $e^x-1=0$ gir $x=0$: punktet $(0, 1)$, avstand $\frac{1}{\sqrt{2}}\approx 0,71$. Tangenten der er parallell med linja.` }
@@ -257,26 +268,28 @@ BOKER["matte-r1"].mer = [...(BOKER["matte-r1"].mer || []), () => [
       { feil: D`Å svare $x=3$ og $x=-5$ i 3b.`, rett: D`Sett alltid prøve i logaritmelikninger. Overgangen fra to logaritmer til én kan gi falske løsninger, for $x(x+2)$ kan være positiv selv om begge faktorene er negative.` },
       { eks: D`Delt funksjon og drøfting`, navn: "Oppgave 5 og 6", f: graf({ x: [-1, 5], y: [-5, 21], stegY: 5, b: 380, h: 280, f: [{ f: x => x ** 3 - 6 * x * x + 9 * x, fra: -.5, til: 5, farge: "bla", navn: "f", navnX: 4.6, ved: 1 }, { f: x => 8 - 3 * x, fra: .2, til: 3.9, farge: "rod", stiplet: true }], punkt: [{ x: 1, y: 4, farge: "gronn" }, { x: 3, y: 0, farge: "gronn" }, { x: 2, y: 2, farge: "oransje" }, { x: 5, y: 20, farge: "gronn" }] }), los: [
         D`Kontinuerlig: $a+b=2\cdot 1+\ln(1)=2$. Deriverbar: $2a\cdot 1=2+\frac{1}{1}=3$. Altså $a=\frac{3}{2}$ og $b=\frac{1}{2}$.`,
-        D`6a: $x(x^2-6x+9)=x(x-3)^2=0$ gir $x=0$ og $x=3$.`,
-        D`6b: $f'(x)=3x^2-12x+9=3(x-1)(x-3)$. Fortegnet går $+$, $-$, $+$. Toppunkt $(1, 4)$ og bunnpunkt $(3, 0)$.`,
-        D`6c: $f''(x)=6x-12$ skifter fortegn i $x=2$. Vendepunktet er $(2, 2)$. $f'(2)=-3$, så $y=2-3(x-2)=-3x+8$.`,
-        D`6e: Sammenlign $f(0)=0$, $f(1)=4$, $f(3)=0$ og $f(5)=20$. Størst er 20, minst er 0. Toppunktet er *ikke* den største verdien.`] },
+        D`**6a:** $x(x^2-6x+9)=x(x-3)^2=0$ gir $x=0$ og $x=3$.`,
+        D`**6b:** $f'(x)=3x^2-12x+9=3(x-1)(x-3)$. Fortegnet går $+$, $-$, $+$. Toppunkt $(1, 4)$ og bunnpunkt $(3, 0)$.`,
+        D`**6c:** $f''(x)=6x-12$ skifter fortegn i $x=2$. Vendepunktet er $(2, 2)$. $f'(2)=-3$, så $y=2-3(x-2)=-3x+8$.`,
+        D`**6e:** Sammenlign $f(0)=0$, $f(1)=4$, $f(3)=0$ og $f(5)=20$. Størst er 20, minst er 0. Toppunktet er *ikke* den største verdien.`] },
       { eks: D`Omvendt funksjon og vektorer`, navn: "Oppgave 7 og 8", los: [
-        D`7a: $f'(x)=3x^2+2>0$ for alle $x$. $f$ er voksende, altså injektiv, og har en omvendt.`,
-        D`7b: $f(1)=2$ og $f'(1)=5$. Derfor er $\left(f^{-1}\right)'(2)=\frac{1}{5}$.`,
-        D`8a: $\vec{AB}=[4, 2]$ og $\vec{AC}=[1, 3]$. $\cos(A)=\frac{4+6}{\sqrt{20}\cdot\sqrt{10}}=\frac{10}{\sqrt{200}}=\frac{1}{\sqrt{2}}$, så $A=45°$.`,
-        D`8b: $\frac{1}{2}|4\cdot 3-1\cdot 2|=5$.`,
-        D`8c: $D=(1+4t,\ 1+2t)$, $\vec{CD}=[4t-1,\ 2t-3]$. $4(4t-1)+2(2t-3)=20t-10=0$ gir $t=\frac{1}{2}$ og $D=(3, 2)$.`] },
+        D`**7a:** $f'(x)=3x^2+2>0$ for alle $x$. $f$ er voksende, altså injektiv, og har en omvendt.`,
+        D`**7b:** $f(1)=2$ og $f'(1)=5$. Derfor er $\left(f^{-1}\right)'(2)=\frac{1}{5}$.`,
+        D`**8a:** $\vec{AB}=[4, 2]$ og $\vec{AC}=[1, 3]$. $\cos(A)=\frac{4+6}{\sqrt{20}\cdot\sqrt{10}}=\frac{10}{\sqrt{200}}=\frac{1}{\sqrt{2}}$, så $A=45°$.`,
+        D`**8b:** $\frac{1}{2}|4\cdot 3-1\cdot 2|=5$.`,
+        D`**8c:** $D=(1+4t,\ 1+2t)$, $\vec{CD}=[4t-1,\ 2t-3]$. $4(4t-1)+2(2t-3)=20t-10=0$ gir $t=\frac{1}{2}$ og $D=(3, 2)$.`] },
       { eks: D`To bevis`, navn: "Oppgave 9", los: [
-        D`a: $\frac{f(x+h)-f(x)}{h}=\frac{1}{h}\left(\frac{1}{x+h}-\frac{1}{x}\right)=\frac{1}{h}\cdot\frac{x-(x+h)}{x(x+h)}=\frac{-1}{x(x+h)}$. Når $h\to 0$, går dette mot $-\frac{1}{x^2}$.`,
-        D`b: La $g(x)=x-1-\ln(x)$. $g'(x)=1-\frac{1}{x}=\frac{x-1}{x}$ er negativ for $0<x<1$ og positiv for $x>1$.`,
+        D`**a:** Telleren først: $\frac{1}{x+h}-\frac{1}{x}=\frac{x-(x+h)}{x(x+h)}=\frac{-h}{x(x+h)}$.
+
+          Del på $h$: $\frac{f(x+h)-f(x)}{h}=\frac{-1}{x(x+h)}$. Når $h\to 0$, går dette mot $-\frac{1}{x^2}$.`,
+        D`**b:** La $g(x)=x-1-\ln(x)$. $g'(x)=1-\frac{1}{x}=\frac{x-1}{x}$ er negativ for $0<x<1$ og positiv for $x>1$.`,
         D`Altså har $g$ sin minste verdi i $x=1$, og $g(1)=0$. Da er $g(x)\geq 0$ for alle $x>0$, og det er påstanden.`] },
       { eks: D`Program, graf og bevegelse`, navn: "Oppgave 10, 11 og 12", los: [
-        D`10: $m=1,5$: $f(m)=0,25>0$, så $b=1,5$. $m=1,25$: $f(m)<0$, så $a=1,25$. $m=1,375$: $f(m)=1,890625-2<0$, så $a=1,375$. Det skriver 1.375 1.5 og nærmer seg $\sqrt{2}$ ved halvering.`,
-        D`11a: $f'$ går fra pluss til minus i $x=-1$ (toppunkt) og fra minus til pluss i $x=2$ (bunnpunkt).`,
-        D`11b: $f'$ har bunnpunkt i $x=\frac{1}{2}$. Der er $f''=0$ med fortegnsskifte. 11c: $f'<0$ mellom 0 og 1, så $f$ er avtakende der. Påstanden er riktig.`,
-        D`12a: $\vec{v}=[2t-4,\ 2t]$. $2t-4=0$ gir $t=2$, og andrekoordinaten er $4>0$. Punktet er i $(-4, 4)$.`,
-        D`12b: $\vec{a}=[2, 2]$. $2(2t-4)+2\cdot 2t=8t-8=0$ gir $t=1$. Da er banefarten minst: $\vec{v}\cdot\vec{a}$ går fra negativ til positiv, så farten slutter å synke og begynner å øke.`] },
+        D`**10:** $m=1,5$: $f(m)=0,25>0$, så $b=1,5$. $m=1,25$: $f(m)<0$, så $a=1,25$. $m=1,375$: $f(m)=1,890625-2<0$, så $a=1,375$. Det skriver 1.375 1.5 og nærmer seg $\sqrt{2}$ ved halvering.`,
+        D`**11a:** $f'$ går fra pluss til minus i $x=-1$ (toppunkt) og fra minus til pluss i $x=2$ (bunnpunkt).`,
+        D`**11b:** $f'$ har bunnpunkt i $x=\frac{1}{2}$. Der er $f''=0$ med fortegnsskifte. **11c:** $f'<0$ mellom 0 og 1, så $f$ er avtakende der. Påstanden er riktig.`,
+        D`**12a:** $\vec{v}=[2t-4,\ 2t]$. $2t-4=0$ gir $t=2$, og andrekoordinaten er $4>0$. Punktet er i $(-4, 4)$.`,
+        D`**12b:** $\vec{a}=[2, 2]$. $2(2t-4)+2\cdot 2t=8t-8=0$ gir $t=1$. Da er banefarten minst: $\vec{v}\cdot\vec{a}$ går fra negativ til positiv, så farten slutter å synke og begynner å øke.`] },
       D`### Hva sier resultatet?
       Legg ikke for mye vekt på poengsummen. Det finnes ingen fast grense mellom karakterene her, og på en ekte eksamen vurderer sensorene helheten. Se heller på hvor poengene forsvant, og sorter dem i tre bunker.
 
@@ -295,30 +308,30 @@ BOKER["matte-r1"].mer = [...(BOKER["matte-r1"].mer || []), () => [
   { navn: "Løsninger til del 2", km: "KM3109 KM3118 KM3115", inn: [
       D`I del 2 teller forklaringen mer enn i del 1, for kalkulatoren kan ikke gjøre den for deg. Løsningene her er skrevet slik en god besvarelse kunne sett ut, med litt flere mellomregninger enn du trenger.`,
       { eks: D`Varmepumpene`, navn: "Oppgave 1", los: [
-        D`a: $N(0)=\frac{2400}{12}=200$. Når $t\to\infty$, går $e^{-0,35t}$ mot 0 og $N$ mot 2400.`,
-        D`b: $N=1200$ når nevneren er 2, altså $11e^{-0,35t}=1$. $t=\frac{\ln(11)}{0,35}\approx 6,85$. Det er i november 2026.`,
-        D`c: Se på $N'$ som en funksjon av $N$: $0,35N-\frac{0,35}{2400}N^2$. Det er en parabel som krummer nedover med nullpunkter i 0 og 2400. Toppunktet ligger midt mellom, i $N=1200$.`,
+        D`**a:** $N(0)=\frac{2400}{12}=200$. Når $t\to\infty$, går $e^{-0,35t}$ mot 0 og $N$ mot 2400.`,
+        D`**b:** $N=1200$ når nevneren er 2, altså $11e^{-0,35t}=1$. $t=\frac{\ln(11)}{0,35}\approx 6,85$. Det er i november 2026.`,
+        D`**c:** Se på $N'$ som en funksjon av $N$: $0,35N-\frac{0,35}{2400}N^2$. Det er en parabel som krummer nedover med nullpunkter i 0 og 2400. Toppunktet ligger midt mellom, i $N=1200$.`,
         D`Da er $N'=0,35\cdot 1200\cdot\frac{1}{2}=210$ boliger per år.`,
-        D`d: $M(10)=200\cdot 1,4^{10}\approx 5785$. Det er mer enn dobbelt så mange boliger som det finnes i kommunen. $M$ mangler en bremse, og den blir viktig når mange alt har varmepumpe.`] },
+        D`**d:** $M(10)=200\cdot 1,4^{10}\approx 5785$. Det er mer enn dobbelt så mange boliger som det finnes i kommunen. $M$ mangler en bremse, og den blir viktig når mange alt har varmepumpe.`] },
       D`Legg merke til at c) kan løses uten å derivere i det hele tatt. Du kan også derivere uttrykket med hensyn på $N$ og få $0,35-\frac{0,7}{2400}N=0$. Begge deler er fullgode svar.`,
       { eks: D`Rektanglet`, navn: "Oppgave 2", los: [
-        D`a: Bredden er $x$ og høyden er $f(x)=6e^{-0,5x}$. Arealet er $x\cdot 6e^{-0,5x}=6xe^{-0,5x}$.`,
-        D`b: $A'(x)=6e^{-0,5x}+6x\cdot(-0,5)e^{-0,5x}=6e^{-0,5x}(1-0,5x)$.`,
+        D`**a:** Bredden er $x$ og høyden er $f(x)=6e^{-0,5x}$. Arealet er $x\cdot 6e^{-0,5x}=6xe^{-0,5x}$.`,
+        D`**b:** $A'(x)=6e^{-0,5x}+6x\cdot(-0,5)e^{-0,5x}=6e^{-0,5x}(1-0,5x)$.`,
         D`$e^{-0,5x}$ er alltid positiv, så $A'$ skifter fortegn fra pluss til minus i $x=2$. Det største arealet er $A(2)=12e^{-1}\approx 4,41$.`,
-        D`c: $O(x)=2x+12e^{-0,5x}$, $O'(x)=2-6e^{-0,5x}=0$ gir $e^{-0,5x}=\frac{1}{3}$ og $x=2\ln(3)\approx 2,20$. $O'$ går fra minus til pluss, så dette er den minste verdien.`,
+        D`**c:** $O(x)=2x+12e^{-0,5x}$, $O'(x)=2-6e^{-0,5x}=0$ gir $e^{-0,5x}=\frac{1}{3}$ og $x=2\ln(3)\approx 2,20$. $O'$ går fra minus til pluss, så dette er den minste verdien.`,
         D`$O(2\ln(3))=4\ln(3)+4\approx 8,39$. Omkretsen er aldri mindre enn det, så et rektangel med omkrets under 6 finnes ikke.`] },
       { eks: D`Kaffen`, navn: "Oppgave 3", los: [
-        D`a: Forskjellene er 64, 43, 29 og 19,5. Kvotientene er $\frac{43}{64}\approx 0,672$, $\frac{29}{43}\approx 0,674$ og $\frac{19,5}{29}\approx 0,672$. De er nesten like, så forskjellen synker eksponentielt.`,
-        D`b: $C=85-21=64$. Bruk siste måling: $64e^{-30k}=19,5$ gir $k=-\frac{1}{30}\ln\left(\frac{19,5}{64}\right)\approx 0,0396$. $T(t)=21+64e^{-0,0396t}$.`,
+        D`**a:** Forskjellene er 64, 43, 29 og 19,5. Kvotientene er $\frac{43}{64}\approx 0,672$, $\frac{29}{43}\approx 0,674$ og $\frac{19,5}{29}\approx 0,672$. De er nesten like, så forskjellen synker eksponentielt.`,
+        D`**b:** $C=85-21=64$. Bruk siste måling: $64e^{-30k}=19,5$ gir $k=-\frac{1}{30}\ln\left(\frac{19,5}{64}\right)\approx 0,0396$. $T(t)=21+64e^{-0,0396t}$.`,
         D`Kontroll: $T(10)\approx 64,1$ og $T(20)\approx 50,0$.`,
-        D`c: $T'(t)=-2,53e^{-0,0396t}$, så $T'(10)\approx -1,71$ °C per minutt.`,
+        D`**c:** $T'(t)=-2,53e^{-0,0396t}$, så $T'(10)\approx -1,71$ °C per minutt.`,
         D`Fra tabellen: $\frac{50-85}{20}=-1,75$ °C per minutt. Tallene er nesten like. Det siste er et gjennomsnitt over 20 minutter, så en liten forskjell er ventet.`] },
       { eks: D`Dronene`, navn: "Oppgave 4", los: [
-        D`a: $6t=100-4s$ og $8t=3s$. Den andre gir $s=\frac{8}{3}t$. Innsatt: $6t+\frac{32}{3}t=100$, så $t=6$ og $s=16$. Banene krysser i $(36, 48)$.`,
+        D`**a:** $6t=100-4s$ og $8t=3s$. Den andre gir $s=\frac{8}{3}t$. Innsatt: $6t+\frac{32}{3}t=100$, så $t=6$ og $s=16$. Banene krysser i $(36, 48)$.`,
         D`Den første dronen er der etter 6 sekunder, den andre etter 16. De kolliderer ikke.`,
-        D`b: $\vec{d}(t)=\vec{b}-\vec{a}=[100-10t,\ -5t]$ og $|\vec{d}|^2=(100-10t)^2+25t^2=125t^2-2000t+10\,000$.`,
+        D`**b:** $\vec{d}(t)=\vec{b}-\vec{a}=[100-10t,\ -5t]$ og $|\vec{d}|^2=(100-10t)^2+25t^2=125t^2-2000t+10\,000$.`,
         D`Den deriverte $250t-2000$ er null for $t=8$ og går fra minus til pluss. $|\vec{d}(8)|=|[20, -40]|=\sqrt{2000}\approx 44,7$ meter.`,
-        D`c: $125t^2-2000t+10\,000<2500$ gir $t^2-16t+60<0$, altså $(t-6)(t-10)<0$. Regelen brytes i 4 sekunder, fra $t=6$ til $t=10$.`] },
+        D`**c:** $125t^2-2000t+10\,000<2500$ gir $t^2-16t+60<0$, altså $(t-6)(t-10)<0$. Regelen brytes i 4 sekunder, fra $t=6$ til $t=10$.`] },
       { eks: D`Emils påstand`, navn: "Oppgave 5", f: graf({ x: [0, 5], y: [0, 5], b: 330, h: 290, f: [{ f: x => 1 / x, fra: .2, til: 5, farge: "bla" }, { f: x => 4 - 4 * x, fra: 0, til: 1, farge: "rod" }, { f: x => 1 - x / 4, fra: 0, til: 4, farge: "gronn" }], punkt: [{ x: .5, y: 2, farge: "rod" }, { x: 2, y: .5, farge: "gronn" }] }), los: [
         D`Prøv først: I $x=1$ er tangenten $y=-x+2$, og arealet er $\frac{2\cdot 2}{2}=2$. I $x=2$ er den $y=-\frac{1}{4}x+1$, og arealet er $\frac{4\cdot 1}{2}=2$. Påstanden ser riktig ut.`,
         D`Bevis for et vilkårlig punkt $\left(a, \frac{1}{a}\right)$ med $a>0$. $f'(a)=-\frac{1}{a^2}$ gir tangenten $y=\frac{1}{a}-\frac{1}{a^2}(x-a)=-\frac{1}{a^2}x+\frac{2}{a}$.`,
@@ -339,11 +352,12 @@ BOKER["matte-r1"].mer = [...(BOKER["matte-r1"].mer || []), () => [
 /* ---------------------------------------------------------------- 13G */
   { navn: "Den andre konvolutten", km: "KM3109 KM3114", inn: [
       D`I 2003 lå fronten av Nigardsbreen 2373 meter innenfor stedet den lå i 1900, og breen hadde gått fram i femten år. Finn lappen du skrev i kapittel 9. Hva trodde du kom til å skje? Her er målingene fra 2004 til 2026.`,
-      { f: serie({ til: 2026, x: [1900, 2030], y: [0, 3500], h: 310, f: [{ f: a => LB(a - 1900), fra: 1900, til: 1988, farge: "graa" }, { f: a => LB(a - 1900), fra: 1988, til: 2027, farge: "graa", stiplet: true }] }, M => Object.keys(BRE).filter(a => +a > 2003).map(a => `<circle cx="${n1(M.X(+a))}" cy="${n1(M.Y(BRE[a]))}" r="4.2" fill="${FARGE.rod}" stroke="var(--kort)" stroke-width=".8"/>`).join("") + tx(M.X(1976), M.Y(3080), "modellen fra 1988", { s: 15, f: "graa" }) + tx(M.X(2016), M.Y(2320), "etter 2003", { s: 16, f: "rod" })), t: "Hele måleserien, 1900–2026. Kilde: NVE." },
+      { f: serie({ til: 2026, x: [1900, 2030], y: [0, 3500], h: 310, f: [{ f: a => LB(a - 1900), fra: 1900, til: 1988, farge: "graa" }, { f: a => LB(a - 1900), fra: 1988, til: 2027, farge: "graa", stiplet: true }] }, M => Object.keys(BRE).filter(a => +a > 2003).map(a => `<circle cx="${n1(M.X(+a))}" cy="${n1(M.Y(BRE[a]))}" r="4.2" fill="${FARGE.rod}" stroke="var(--kort)" stroke-width=".8"/>`).join("") + tx(M.X(1976), M.Y(3080), "modellen fra 1988", { s: 15, f: "graa" }) + tx(M.X(2012), M.Y(2080), "etter 2003", { s: 16, f: "rod" })), t: "Hele måleserien, 1900–2026. Kilde: NVE." },
       D`Breen snudde en gang til. På 23 år har fronten trukket seg 779 meter tilbake. I 2019 passerte den 2967 meter, taket i den logistiske modellen. I 2026 lå den 3152 meter innenfor stedet fra 1900. Det var aldri noe tak.
 
       Forklaringen ligger i regnskapet for snø og smelting, massebalansen, som NVE har målt siden 1962.`,
       { tab: [["Periode", "Snitt per år", "Fronten"], ["1962–1993", "+0,23 m", "trekker seg tilbake, så stopper den"], ["1988–2000", "+0,42 m", "går fram"], ["2001–2025", "−0,22 m", "trekker seg tilbake"]], t: "Massebalansen på Nigardsbreen i meter vann. Regnet ut fra NVEs årlige tall." },
+      D`Den første raden ser merkelig ut. Breen la på seg i snitt, og likevel trakk fronten seg tilbake i mange av disse årene. Grunnen er at det tar mange år før snø som faller øverst, merkes nede ved fronten. Rundt 1970 svarte fronten fortsatt på årene før 1962. Etter 2000 er regnskapet negativt, mest fordi mer is smelter om sommeren enn før.`,
       { eks: D`Fronten gikk fra 2373 m i 2003 til 3152 m i 2026. Hvor ligger den i 2040?`, navn: "To måter å spå på", los: [
         D`Farten i perioden er $\frac{3152-2373}{23}\approx 33,9$ meter per år.`,
         D`**Slik mange skriver:** «I 2040 er $R=3152+14\cdot 33,9\approx 3626$ m.»`,
@@ -377,7 +391,7 @@ BOKER["matte-r1"].mer = [...(BOKER["matte-r1"].mer || []), () => [
     D`Kontroller en derivert med symmetrisk differanse, en likning med innsetting og en påstand med et eksempel før du beviser den.`,
     D`En modell sier ikke hva som vil skje. Den sier hva som følger av det du antar.`
   ],
-  samf: F.svg(560, 130, (() => { const B = (x, b, t, f) => `<rect x="${x}" y="38" width="${b}" height="54" rx="8" fill="${FARGE[f]}" fill-opacity=".16" stroke="${FARGE[f]}" stroke-width="2.4"/>` + F.tx(x + b / 2, 72, t, { s: 19, f: f }); return B(14, 150, "hvis …", "oransje") + B(204, 152, "modellen", "bla") + B(396, 150, "så …", "gronn") + F.linje(166, 65, 200, 65, { b: 2.6, pil: true }) + F.linje(358, 65, 392, 65, { b: 2.6, pil: true }) + F.tx(89, 116, "må undersøkes", { s: 17 }) + F.tx(280, 116, "kan bevises", { s: 17 }) + F.tx(471, 116, "følger", { s: 17 }); })(), { alt: "Hvis-delen må undersøkes, modellen kan bevises, og så-delen følger", maks: 600 })
+  samf: F.svg(560, 130, (() => { const B = (x, b, t, f) => `<rect x="${x}" y="38" width="${b}" height="54" rx="8" fill="${FARGE[f]}" fill-opacity=".16" stroke="${FARGE[f]}" stroke-width="2.4"/>` + F.tx(x + b / 2, 72, t, { s: 19, f: f }); return B(14, 150, "hvis …", "oransje") + B(204, 152, "regning", "bla") + B(396, 150, "så …", "gronn") + F.linje(166, 65, 200, 65, { b: 2.6, pil: true }) + F.linje(358, 65, 392, 65, { b: 2.6, pil: true }) + F.tx(89, 116, "må undersøkes", { s: 17 }) + F.tx(280, 116, "kan bevises", { s: 17 }) + F.tx(471, 116, "følger", { s: 17 }); })(), { alt: "Hvis-delen må undersøkes, regningen kan bevises, og så-delen følger", maks: 600 })
 }
 ]];
 }

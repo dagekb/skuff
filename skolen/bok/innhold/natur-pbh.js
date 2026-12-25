@@ -11,7 +11,7 @@
 const { S, BLA, ROD, GRONN, GUL, GRA, ORANSJE, IS, ISBLA, LILLA, HVIT, MORK, NATT, BRUN, SAND, HAV, FARGER, P, C, E, R, G, TX, strek, pil, fig, seri, terning, flytkort, diagram, soylediagram, likning } = BOKER["natur-pb"].v;
 
 const arv = () => {
-  const rad = [[1, "den som behandles"], [2, "barna"], [4, "barnebarna"]], Y = [62, 134, 206];
+  const rad = [[1, "pasienten"], [2, "barna"], [4, "barnebarna"]], Y = [62, 134, 206];
   const panel = (cx, tittel, alle) => TX(cx, 26, tittel, { s: 18, v: 600 }) + rad.map(([n], r) => {
     const br = n === 1 ? 0 : n === 2 ? 44 : 34, start = cx - (n - 1) * br / 2;
     return (r ? seri(n, i => strek(`M${cx} ${Y[r - 1] + 17}L${start + i * br} ${Y[r] - 17}`, "#b9c0c8", 1.8)) : "")

@@ -124,8 +124,8 @@ pH 9,5 høres mye ut, for det er mer enn hundre ganger så basisk som nøytralt 
 Så lette jeg etter forskning. To forskere gikk gjennom over åtte tusen treff i 2016. Bare én studie var god nok, og den fant ingen sammenheng mellom surt kosthold og kreft. De skriver at det ikke er grunnlag for å anbefale slikt vann mot kreft.
 
 Her må jeg være nøyaktig: Det betyr ikke at det er *bevist* at det ikke virker. Det betyr at ingen har vist at det gjør det, og at kjemien tilsier at det ikke kan. Vannet er helt trygt å drikke. Det er det i springen også.»`, av: "Vurdering: høy måloppnåelse. Han oversetter påstanden til noe som kan regnes ut, bruker fire kilder til hver sin ting, og skiller mellom «ikke bevist» og «motbevist»." },
-    { les: "En annen gruppe, samme oppgave", tekst: `«Basisk vann er bare tull og svindel. pH i magen er 1,5, så det har ingenting å si hva man drikker. Det finnes ingen forskning som viser at det virker. Vi fant dette på flere nettsider, og alle var enige.»`, av: "Vurdering: middels. Kjemien er riktig, og konklusjonen er fornuftig. Men det mangler tall, «flere nettsider» kan ikke etterprøves, og «svindel» er en påstand om hensikt som de ikke har grunnlag for." },
-    `Legg merke til hva Yonas gjorde med den kilden han var mest *enig* med. Han fortalte hva den ikke kunne svare på. Det er den vanskeligste delen av kildekritikk, og det er den en sensor hører etter.
+    { les: "En annen gruppe, samme oppgave", tekst: `«Basisk vann er bare tull og svindel. pH i magen er 1,5, så det har ingenting å si hva man drikker. Det finnes ingen forskning som viser at det virker. Vi fant dette på flere nettsider, og alle var enige.»`, av: "Vurdering: middels. Det mangler tall, «flere nettsider» kan ikke etterprøves, og «svindel» er en påstand uten grunnlag." },
+    `Begge gruppene landet på samme svar, men bare den ene viste hvordan. Legg merke til hva Yonas gjorde med den kilden han var mest *enig* med. Han fortalte hva den ikke kunne svare på. Det er den vanskeligste delen av kildekritikk, og det er den en sensor hører etter.
 
 På tavla står fortsatt det første spørsmålet, om vannet som er godkjent for mennesker, men ikke for fisk. De har nå alle redskapene.`
   ], oppg: [
@@ -162,11 +162,13 @@ På tavla står fortsatt det første spørsmålet, om vannet som er godkjent for
 
 Det er mai, og arket er nesten fullt. Fire forslag er strøket, og tre står igjen: *Det er mer enn kobber*, *det er rust der maten skulle vært* og spørsmålet om hvor mye som er fritt.
 
-Yonas prøver de fem spørsmålene fra dette kapitlet på setningene på tavla. Hva påstås? Hvor mye? Er det mulig? De tre første går fint. Så kommer han til hvem som sier det, og hva de vil med det. Han slår opp forskriften en gang til og leser hva den heter.
+Yonas prøver de fem spørsmålene fra dette kapitlet på setningene på tavla. Hva påstås? Hvor mye? Er det mulig? Alle fire holder.
 
-«Den heter *drikkevanns*forskriften», sier han.
+«Vi har lett etter feilen i ni måneder», sier Oda. «Hva om det ikke er noen?»
 
-Det blir stille en stund. Så skriver Oda det siste spørsmålet nederst på arket: **Trygt for hvem?**`
+De vet at det finnes to grenser for det samme stoffet, og at den ene er 256 ganger strengere. Det har stått i boka siden i høst. Men ingen har spurt om det mest nærliggende. Oda skriver det nederst på arket: **Hva gjør en fisk med vannet, som vi ikke gjør?**
+
+Reidun leser det og sier ingenting. Hun ser ut som en som har ventet lenge.`
   ], oppg: [
     { grad: 1, sp: "Er påstanden et av de tolv prinsippene?\na) Bruk så lite energi som mulig.\nb) Bruk bare stoffer fra naturen.\nc) Lag produkter som brytes ned etter bruk.\nd) Få flest mulig atomer med i produktet.", svar: "a) Ja. b) Nei. Prinsippet handler om *fornybare* råstoffer, og naturlig er ikke det samme som trygt. c) Ja. d) Ja, det er atomøkonomi." },
     { grad: 2, sp: "En liter mineralvann har 800 mg CO₂ løst. Hvor mye gass er det ved 25 °C, og er det «naturlig» hvis det er pumpet inn på fabrikken?", svar: "0,800 : 44,01 = 0,0182 mol, og 0,0182 · 24,5 = 0,45 L. Molekylet er det samme uansett. Ordet sier noe om hvor det kommer fra, og ikke om egenskapene." },

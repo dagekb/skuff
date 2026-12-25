@@ -219,7 +219,9 @@ Svaret ligger inni skallene. Der er elektronene ordnet i **orbitaler**. En orbit
 Elektronene fordeler seg slik at atomet får lavest mulig energi. Det er **grunntilstanden**. Da må du vite hvilket underskall som ligger lavest, og her kommer overraskelsen: 4s fylles før 3d. Det er derfor kalium får et fjerde skall. De ti ledige plassene i 3d koster litt mer.`,
     { f: fylling(), t: "Rekkefølgen underskallene fylles i. Pilen gjennom 3p og 4s kommer før pilen gjennom 3d og 4p. Tegn den på kladdepapiret først, så slipper du å pugge." },
     { regel: `**1. Lavest energi først:** 1s, 2s, 2p, 3s, 3p, 4s, 3d, 4p.
+
 **2. To i hver orbital**, og de har motsatt spinn. Det tegnes som ↑↓. Dette kalles pauliprinsippet.
+
 **3. Én i hver først.** Når flere orbitaler har samme energi, får hver av dem ett elektron før noen får to. Dette er Hunds regel. Elektroner frastøter hverandre, og de sprer seg så lenge det finnes en ledig orbital.`, navn: "Tre regler", f: F.elektronkonfig("O", { stil: "boks" }) },
     `I figuren ser du oksygen. Fire elektroner skal inn i tre like 2p-orbitaler. Tre får hver sin, og det fjerde må dele. Da står to elektroner igjen alene. De kalles **uparede**. Stoffer med uparede elektroner blir trukket mot en magnet, og flytende oksygen gjør det så tydelig at du kan se det.
 
@@ -268,6 +270,7 @@ Et elektron ytterst blir trukket innover av kjernen og skjøvet utover av elektr
     { f: skjerming(), t: "Samme skall, ulikt drag. Anslaget er grovt. Mer nøyaktige beregninger gir omtrent 2+ for natrium og 6+ for klor, men forskjellen er like tydelig." },
     `To ting avgjør altså hvor fast det ytterste elektronet sitter: hvor stor effektiv kjerneladning det merker, og hvor langt unna det er. Nesten alt i denne delen følger av det.`,
     { regel: `**Bortover i en periode:** flere protoner, samme skall. Draget øker.
+
 **Nedover i en gruppe:** nytt skall lenger ute, bedre skjerming. Draget minker.`, navn: "To setninger som holder lenge" },
     `### Atomradius
 

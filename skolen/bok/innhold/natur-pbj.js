@@ -19,7 +19,9 @@ const kart = () => {
 const fordeling = () => soylediagram([["under 1", 0.8, "#b56a52"], ["1 til 10", 3.7, "#d8a15e"], ["10 til 100", 15.1, "#9fc48a"], ["100 til 1000", 40.7, "#7fa9d4"], ["over 1000", 39.7, "#5f87b5"]],
   { yn: "andel av kjøringene (%)", xn: "", b: 580, h: 280, maks: 560, alt: "Søyler: 0,8 prosent av kjøringene gir under 1, 3,7 prosent gir mellom 1 og 10, 15,1 prosent mellom 10 og 100, 40,7 prosent mellom 100 og 1000 og 39,7 prosent over 1000" });
 const nerl = () => fig(640, 172, R(6, 24, 352, 108, FARGER.b, 10, 2)
-  + TX(182, 64, "6 · 1 · 0,4 · f\u2097 · f\u1d62 · f\u1d84", { s: 23, v: 600 })
+  + TX(126, 64, "6 · 1 · 0,4 ·", { s: 23, v: 600 })
+  + seri(3, i => TX(200 + i * 56, 64, "f", { s: 23, v: 600 }) + TX(210 + i * 56, 70, ["l", "i", "c"][i], { s: 14, v: 600 })
+    + (i < 2 ? TX(228 + i * 56, 64, "·", { s: 23, v: 600 }) : ""))
   + TX(182, 104, "omtrent 1", { s: 21, v: 600, f: "#3c5a86" })
   + pil(372, 78, 430, 78, S, 3.4)
   + R(446, 24, 188, 108, FARGER.y, 10, 2) + TX(540, 96, "N = L", { s: 50, v: 700, serif: true }),

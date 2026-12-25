@@ -116,7 +116,7 @@ Hva skjer hvis du rusker i en likevekt? Den franske kjemikeren Henry Le Chatelie
 
 Med temperatur er det en nyttig vane å skrive varmen inn i likningen. For den brune gassen NO₂, som er kjent fra byluft, er det slik:
 
-$$\\text{N}_2\\text{O}_4\\text{(g)} + \\text{varme} \\text{⇌} 2\\,\\text{NO}_2\\text{(g)}$$
+$$\\text{N}_2\\text{O}_4\\text{(g)} + \\text{varme} \\;\\text{⇌}\\; 2\\,\\text{NO}_2\\text{(g)}$$
 
 Varmer du, blir det mer NO₂, og gassen blir mørkere. Kjøler du i isvann, blir den nesten fargeløs. Presser du den sammen i en sprøyte, blir den mørk et øyeblikk fordi alt er tettere, og så lysere igjen fordi to molekyler går sammen til ett og trenger mindre plass.`,
     { eks: "I et glass er det likevekt: Fe³⁺(aq) + SCN⁻(aq) ⇌ FeSCN²⁺(aq). Produktet er blodrødt, og reaktantene er nesten fargeløse. Forutsi fargen når du a) drypper i mer Fe³⁺, b) drypper i NaOH.", los: ["**a)** Mer av en reaktant: Likevekten forskyves mot høyre. Fargen blir **mørkere**.", "**b)** NaOH reagerer ikke med noe i likningen, men OH⁻ feller Fe³⁺ ut som Fe(OH)₃. Da blir det mindre Fe³⁺.", "Likevekten forskyves mot venstre for å lage mer. Fargen blir **lysere**, og det kommer brunt bunnfall.", "Let alltid etter indirekte virkninger. Det er de som gir uttelling på en eksamen."] },
@@ -124,7 +124,7 @@ Varmer du, blir det mer NO₂, og gassen blir mørkere. Kjøler du i isvann, bli
 
 I 2008 anslo en gruppe forskere at 48 prosent av verdens mennesker fikk maten sin takket være nitrogen fra fabrikker. Nitrogengass utgjør 78 prosent av lufta, men trippelbindingen gjør at nesten ingen organismer kan bruke den. I 1909 klarte Fritz Haber å få den til å reagere med hydrogen, og Carl Bosch gjorde det til industri:
 
-$$\\text{N}_2\\text{(g)} + 3\\,\\text{H}_2\\text{(g)} \\text{⇌} 2\\,\\text{NH}_3\\text{(g)}$$ $$\\Delta H = -92 \\text{ kJ}$$`,
+$$\\text{N}_2\\text{(g)} + 3\\,\\text{H}_2\\text{(g)} \\;\\text{⇌}\\; 2\\,\\text{NH}_3\\text{(g)}$$ $$\\Delta H = -92 \\text{ kJ}$$`,
     { f: haber(), t: "Hvor mye ammoniakk det kan bli. Lav temperatur og høyt trykk er best, på papiret." },
     `Reaksjonen er eksoterm, så kaldt er bra. Det går fra fire mol gass til to, så høyt trykk er bra. Etter dette skulle fabrikken vært kald. Men trippelbindingen i N₂ er en av de sterkeste som finnes, og ved romtemperatur skjer det ingenting i det hele tatt. Ingeniørene måtte velge mellom mye ammoniakk en gang i neste årtusen og litt ammoniakk nå.
 

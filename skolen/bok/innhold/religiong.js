@@ -110,7 +110,7 @@ BOKER["religion"].mer = [...(BOKER["religion"].mer || []), () => [
     Hva som er hellig, og hva som er pynt, avgjøres i møtet med den som ser. Et ikon på et museum er kunst for de fleste. Noen kysser glasset.
 
     ### Filmen som var forbudt
-    I januar 1980 forbød Statens filmkontroll *Life of Brian* på norske kinoer. Begrunnelsen var blasfemiparagrafen. I Sverige ble den markedsført som filmen som var så morsom at den var forbudt i Norge, og det gikk busser over grensen. Samme høst ble den sluppet fri. I dag bruker prester den i konfirmantundervisningen, fordi den handler om folk som ikke vil tenke selv. Hva som krenker, flytter på seg, omtrent som påsken.
+    I januar 1980 forbød Statens filmkontroll *Life of Brian* på norske kinoer. Begrunnelsen var blasfemiparagrafen. I Sverige ble den markedsført som filmen som var så morsom at den var forbudt i Norge, og det gikk busser over grensen. Samme høst ble den sluppet fri. I dag hender det at prester viser den til konfirmanter, fordi den handler om folk som ikke vil tenke selv. Hva som krenker, flytter på seg, omtrent som påsken.
 
     ### Hvem sitt er det?
     **Kulturell appropriasjon** er når en gruppe med mer makt bruker symbolene til en gruppe med mindre makt uten forståelse eller samtykke. Lisa har et nøkkelheng i lomma. Hun kjøpte det på en flyplass for å ha det som bevis. Det er en liten runebomme av plast, laget langt unna, med figurer som ikke betyr noe. Slike trommer ble folk straffet for å eie.

@@ -142,7 +142,7 @@ Runeforskeren Kristel Zilmer har pekt på en gjetning til som er lett å overse:
 - **Det du gjetter** må du merke som gjetning, eller stryke.`, navn: "Tre nivåer i tolkningen" },
       `### Fire slags kontekst
 
-*Kontekst* betyr sammenheng. En setning på fem ord har ikke stort med innhold i seg selv. Det vi legger rundt den, gjør at den begynner å si noe. Det finnes fire steder å hente kontekst fra:
+*Kontekst* betyr sammenheng. En setning på seks ord har ikke stort med innhold i seg selv. Det vi legger rundt den, gjør at den begynner å si noe. Det finnes fire steder å hente kontekst fra:
 
 - **Den som skrev:** livet, yrket, utdanningen, andre tekster fra samme hånd. For Gyda har vi ingenting her.
 - **Litteraturen og andre tekster:** Hvordan pleide slike tekster å se ut? Flere brev fra Bryggen begynner med en fast hilsen. Gyda-pinnen har det ikke. Den er rett på sak.
@@ -350,7 +350,7 @@ c) Hun skammet seg.`, svar: `a) Står der, eller så godt som: Han ber henne ten
 };
 
 bok("norsk-12", { navn: "Norsk VG2", under: "Lag på lag", fag: ["lesing", "skriving"], trinn: 12, sett: ["norsk-vg2"], tegn: [],
-  om: "Rundt år 1200 ristet noen fem ord på en kvist i Bergen: Gyda sier at du skal gå hjem. Vi vet ikke hvem Gyda var. Vi vet ikke om du gikk.\n\nHvem fikk skrive, og hvorfor kan vi lese det ennå? Boka følger tekster fra én by gjennom åtte hundre år, fra runepinner og skinnbøker til taler, romaner og to norske skriftspråk. Underveis lærer du å lese dem i original og å skrive fagartikler om dem.",
+  om: "Rundt år 1200 ristet noen seks ord på en kvist i Bergen: Gyda sier at du skal gå hjem. Vi vet ikke hvem Gyda var. Vi vet ikke om du gikk.\n\nHvem fikk skrive, og hvorfor kan vi lese det ennå? Boka følger tekster fra én by gjennom åtte hundre år, fra runepinner og skinnbøker til taler, romaner og to norske skriftspråk. Underveis lærer du å lese dem i original og å skrive fagartikler om dem.",
   forside: forside12,
   bruk: `**Boka følger ett spørsmål: hvem fikk skrive, og hvorfor kan vi lese det ennå?** Kapitlene henger sammen, men du kan slå opp i dem hver for seg.
 
@@ -364,17 +364,72 @@ bok("norsk-12", { navn: "Norsk VG2", under: "Lag på lag", fag: ["lesing", "skri
 
 **Oppgavene** er merket med fem grader. På de øverste finnes det ofte flere gode svar. Da viser fasiten et forslag og hva som gjør det godt.`,
   ord: {
+    "aktiv setning": "setning der den som handler, er subjekt",
+    "anførselstegn": "tegnene « og » rundt sitater og titler på korte verk",
     "avskrift": "tekst som er skrevet av for hånd etter en annen",
+    "avveining": "delen av en drøfting der argumentene veies mot hverandre",
+    "barokk": "periode på 1600-tallet med kraftige bilder, kontraster og tanker om at alt jordisk forgår",
+    "belegg": "sitat eller detalj fra teksten som støtter det du påstår",
+    "besjeling": "når dyr, ting eller natur får menneskelige følelser eller tanker",
+    "bokmål": "det ene av de to norske skriftspråkene. Vokste fram av dansk gjennom gradvis fornorsking",
+    "bokstavrim": "når trykktunge ord begynner på samme lyd",
+    "dativ": "kasus som i norrønt blant annet viste hvem noe ble gitt til. Finnes i noen dialekter",
+    "dialekt": "talemålet på et sted eller i et område",
+    "diftong": "to vokaler som uttales i samme stavelse, som i stein og høy",
+    "domenetap": "når et språk slutter å bli brukt på et område, for eksempel i forskning",
+    "drøfte": "veie minst to syn mot hverandre og komme fram til noe",
     "etos": "troverdigheten til avsenderen",
+    "eufemisme": "mildt ord som brukes i stedet for et ubehagelig",
+    "fagartikkel": "saklig tekst som svarer på et faglig spørsmål med forklaring, belegg og drøfting",
+    "fellestida": "tida da Danmark og Norge var ett rike med felles skriftspråk, 1536–1814",
+    "folkeeventyr": "oppdiktet fortelling som gikk fra munn til munn før den ble skrevet ned",
+    "folkevise": "gammel sang uten kjent forfatter, overlevert muntlig",
+    "forbehold": "ord som viser at du ikke er helt sikker",
+    "fornorsking": "politikk som skulle få samer og kvener til å bli norske. Brukes også om å gjøre dansk skrift mer norsk",
+    "genitiv": "kasus som viser hvem som eier noe",
+    "humanisme": "her: studiet av antikke tekster og språk i renessansen",
     "innskrift": "tekst som er ristet eller hugget i noe hardt",
+    "ironi": "når det som blir sagt, tydelig ikke er det som blir ment",
+    "jamstilling": "at bokmål og nynorsk har samme rettigheter",
     "kairos": "det rette øyeblikket å si noe på",
+    "kasus": "bøyning som viser hvilken oppgave ordet har i setningen",
+    "kenning": "omskriving med to ledd i norrøn diktning, der noe kalles noe annet",
+    "kolon": "tegnet : som varsler en forklaring, en liste eller et sitat",
+    "komedie": "skuespill som skal få folk til å le, og som ofte gjør narr av en svakhet",
     "kontekst": "sammenhengen rundt en tekst: den som skrev, andre tekster, samfunnet og leserens egen tid",
+    "landsmål": "navnet Aasen brukte på skriftspråket sitt. Heter nynorsk fra 1929",
     "logos": "argumenter og bevis som appellerer til fornuften",
+    "målform": "bokmål eller nynorsk",
+    "nasjonalromantikk": "retning på 1800-tallet som lette etter det særegne ved folket i natur, bygdeliv og folkediktning",
     "norrønt": "språket i Norge og på Island fra rundt 700 til 1350",
+    "nynorsk": "det ene av de to norske skriftspråkene. Bygger på dialektene",
+    "omkved": "linje som gjentas i hvert vers i en folkevise",
+    "opplysningstid": "periode på 1700-tallet som satte fornuft, kunnskap og nytte høyt",
+    "partisipp": "verbformen etter har og er, som i skrevet og kastet",
+    "passiv setning": "setning der den eller det som blir utsatt for noe, er subjekt",
     "patos": "det i en tekst som vekker følelser hos mottakeren",
+    "petisjon": "skriftlig krav som mange undertegner",
+    "renessanse": "periode på 1500-tallet da lærde vendte tilbake til antikken",
+    "replikk": "det en person sier i et skuespill eller en fortelling",
     "retorisk publikum": "de mottakerne som faktisk kan gjøre noe med problemet",
     "retorisk situasjon": "alt rundt en ytring som påvirker hva som kan sies og hvordan det blir forstått",
+    "riksmål": "navnet på det dansk-norske skriftspråket før 1929. Kalles bokmål etterpå",
+    "romantikk": "periode fra rundt 1800 som satte følelser, fantasi og natur høyt",
+    "runer": "skrifttegn med rette streker, laget for å ristes i tre, bein og stein",
+    "sagastil": "knapp og saklig fortellemåte der følelser vises gjennom handling og replikker",
+    "samnorsk": "det felles skriftspråket bokmål og nynorsk skulle smelte sammen til",
+    "samsvar": "at et ord får form etter ordet det hører til, som boka er skriven",
+    "semikolon": "tegnet ; mellom to helsetninger som hører tett sammen",
+    "sidemål": "den målformen du ikke har som hovedmål",
+    "skald": "dikter i norrøn tid",
+    "språknormering": "arbeidet med å bestemme hvordan ord skal skrives og bøyes",
+    "sterkt verb": "verb som får ny vokal i fortid og ingen endelse, som skrive og skrev",
+    "substantivsyke": "når verb gjøres om til substantiver så teksten blir tung",
+    "svakt verb": "verb som får en endelse i fortid, som kastet og bodde",
+    "temasetning": "setningen som sier hva avsnittet handler om",
+    "tese": "påstanden en artikkel eller tolkning skal vise",
     "tvingende omstendigheter": "forhold som begrenser eller hjelper avsenderen",
+    "underdrivelse": "å si mindre enn man mener. Vanlig i sagaer",
   } }, () => [kapittel1]);
 BOKER["norsk-12"].v = v12;
 }

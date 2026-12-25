@@ -34,11 +34,11 @@ BOKER["fysikk-1"].mer = [...(BOKER["fysikk-1"].mer || []), () => [
 
 På 39 kilometer skal det ned til havet. Da mister det like mye høyde som om det hadde falt rett ned, og noe må ta imot energien. Det er mer enn ti tusen kilowattimer på hver tur, og omtrent ti tog går hvert døgn.
 
-Med krefter og akselerasjon måtte vi fulgt toget gjennom hver sving og hver bakke. I dette kapitlet får du to regnskap som hopper over alt det. Det ene er for energi, det andre for bevegelsesmengde. De bryr seg bare om *før* og *etter*.`
+Med krefter og akselerasjon måtte vi fulgt toget gjennom hver sving og hver bakke. Her får du to regnskap som hopper over alt det. Det ene er for energi, det andre for bevegelsesmengde. De bryr seg bare om *før* og *etter*.`
   ],
   del: [
   { navn: "Arbeid og effekt", ferd: ["fy1-arbeid"], antall: [1, 1, 1, 1, 1], inn: [
-    `Hold ei bøtte med vann ut fra kroppen med strak arm. Etter et minutt skjelver du. Hvor mye arbeid har du gjort på bøtta? Null.
+    `Hold en bøtte med vann ut fra kroppen med strak arm. Etter et minutt skjelver du. Hvor mye arbeid har du gjort på bøtta? Null.
 
 Det høres urettferdig ut. Men bøtta er akkurat der den var, i samme høyde og med samme fart. Ingen energi er overført til den. Et bord kunne holdt den like lenge uten å bli sliten. Musklene dine bruker energi på å trekke seg sammen om og om igjen, og den ender som varme i *deg*.
 
@@ -63,7 +63,7 @@ Formelen $W = Fs$ krever at kraften er den samme hele veien. Er den ikke det, gj
     { f: buegraf(), t: "Arealet er en trekant: $W = \\frac{1}{2} \\cdot 0{,}60\\text{ m} \\cdot 180\\text{ N} = 54\\text{ J}$. Så mye energi ligger i den spente buen." },
     `### Effekt er hvor fort det går
 
-Bærer du ei kasse opp trappa på ett minutt eller på fem, er arbeidet det samme. Men det kjennes ikke likt ut. **Effekt** er arbeid per tid:
+Bærer du en kasse opp trappa på ett minutt eller på fem, er arbeidet det samme. Men det kjennes ikke likt ut. **Effekt** er arbeid per tid:
 
 $$P = \\frac{W}{t}$$
 
@@ -141,9 +141,9 @@ $$mgh = 8{,}312 \\cdot 10^{6} \\cdot 9{,}81 \\cdot 476\\text{ J} = 3{,}88 \\cdot
 Så store tall er lettere å lese i kilowattimer. Én kilowattime er 1000 W i 3600 s, altså 3,6 MJ. Da er det 10 781 kWh. Bevegelsesenergien i 50 km/h er til sammenligning 223 kWh. Det er 2 %.`,
     { f: energisoyler(), t: "Hele energien i toget fire steder på veien, når farten hele tida er 50 km/h. Søylene er like høye, for ingen energi blir borte." },
     `Uten noe som holdt igjen, ville all stillingsenergien blitt til fart, og toget ville kommet til Narvik i $\\sqrt{2 \\cdot 9{,}81 \\cdot 476}$ = 97 m/s, altså 350 km/h. Det skjer ikke, og figuren viser hvor energien blir av. Omtrent 760 kWh går til motstand i hjul og luft. Resten, rundt 10 000 kWh, må bremsene ta. Det er omtrent så mye strøm som en norsk husholdning bruker på åtte måneder.`,
-    `Gjelder dette også i klasserommet? Det kan dere måle. Trekk et lodd i ei snor ut til siden, slipp det, og sammenlign farten nederst med høyden det mistet.`,
+    `Gjelder dette også i klasserommet? Det kan dere måle. Trekk et lodd i en snor ut til siden, slipp det, og sammenlign farten nederst med høyden det mistet.`,
     { f: pendelrigg(), t: "Høyden $h$ måles loddrett til midten av loddet." },
-    { gjor: "**Utstyr:** en tung mutter eller et lodd i ei snor på 60–100 cm, linjal, og en lysport eller en mobil som filmer med 240 bilder i sekundet.\n\n**Slik gjør dere (skolen, eller hjemme med mobil):**\n\n1. Fest snora høyt. Mål høyden på loddet når det henger i ro.\n2. Trekk det ut med stram snor til det er 5,0 cm høyere. Slipp uten å dytte.\n3. Finn farten i bunnen. Lysport: bredden på loddet delt på tida det skygger. Mobil: hvor langt loddet flytter seg mellom noen få bilder rundt bunnen.\n4. Gjenta for 10, 15, 20, 25 og 30 cm, tre ganger for hver.\n5. Tegn $v^2$ mot $h$, og finn stigningstallet.\n\n**Risiko:** liten. Sørg for at ingen står i svingeplanet, og at festet tåler loddet.", navn: "Forsøk: Er energien bevart i en pendel?" },
+    { gjor: "**Utstyr:** en tung mutter eller et lodd i en snor på 60–100 cm, linjal, og en lysport eller en mobil som filmer med 240 bilder i sekundet.\n\n**Slik gjør dere (skolen, eller hjemme med mobil):**\n\n1. Fest snora høyt. Mål høyden på loddet når det henger i ro.\n2. Trekk det ut med stram snor til det er 5,0 cm høyere. Slipp uten å dytte.\n3. Finn farten i bunnen. Lysport: bredden på loddet delt på tida det skygger. Mobil: hvor langt loddet flytter seg mellom noen få bilder rundt bunnen.\n4. Gjenta for 10, 15, 20, 25 og 30 cm, tre ganger for hver.\n5. Tegn $v^2$ mot $h$, og finn stigningstallet.\n\n**Risiko:** liten. Sørg for at ingen står i svingeplanet, og at festet tåler loddet.", navn: "Forsøk: Er energien bevart i en pendel?" },
     { feil: "Å bruke $v^2 - v_0^2$ som $(v - v_0)^2$.", rett: "Øker en bil farten fra 20 til 30 m/s, er endringen i $v^2$ lik 900 − 400 = 500, ikke 10² = 100. De siste 10 m/s koster fem ganger så mye energi som du får med den gale formelen." },
     { f: vhgraf(), t: "Målinger laget for boka: $h$ i meter er 0,05, 0,10, 0,15, 0,20, 0,25 og 0,30, og farten i m/s er 0,96, 1,39, 1,67, 1,95, 2,16 og 2,38." },
     `Energibevaring sier at $v^2 = 2g \\cdot h$, så stigningstallet skal være $2g = 19{,}6$ m/s². Linja ga $18{,}8 \\pm 1{,}1$ m/s². Den riktige verdien ligger innenfor usikkerheten, så forsøket *støtter* modellen. Verdien er litt lav, og det er den veien luftmotstand og treghet i snora ville dratt den. Men med denne usikkerheten kan vi ikke påstå at vi har målt noe tap.`,

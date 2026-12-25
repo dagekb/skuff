@@ -58,7 +58,7 @@ const V = {
   // Perioder i flere rader over samme tidsakse: rader [[navn, [[fra, til, tekst, farge], …]], …]
   rader: (R, { fra, til, merker, alt, rh = 58, nb = 118, maks = 640 }) => { const X = v => nb + (v - fra) / (til - fra) * (634 - nb), H = R.length * rh + 40; return F.svg(640, H, merker.map(m => `<path d="M${rd(X(m))} 6V${H - 30}" stroke="var(--ink)" opacity=".25" stroke-width="1.4"/>` + F.tx(Math.min(612, Math.max(nb + 10, X(m))), H - 8, aar(m), { s: 17, v: 600 })).join("") + R.map(([n, P], i) => { const y = 8 + i * rh; return tl(4, y + (rh - 12) / 2, n, { s: 17, a: "start", v: 700 }) + P.map(([a, b, t, f]) => { const x1 = X(Math.max(fra, a)), x2 = X(Math.min(til, b)); return lys(re(x1, y, x2 - x1, rh - 12, LYS[f] || f, 3, 1.8) + tl((x1 + x2) / 2, y + (rh - 12) / 2, t, { s: 16.5, v: 600, l: 1.12 })); }).join(""); }).join(""), { alt, maks }); },
   // Kurver med navn: [{ n, p: [[x, y], …], f, ved: [x, y], a, stip }, …]
-  kurver: (S, { x: [x0, x1], xt, y1, yt, tittel = "", alt, h = 330, maks = 600, enhet = "", prikk = true } = {}) => { const X = v => 66 + (v - x0) / (x1 - x0) * 552, Y = v => h - 34 - v / y1 * (h - 76); return F.svg(640, h, F.tx(4, 20, tittel, { s: 17.5, a: "start", v: 600 }) + yt.map(v => `<path d="M66 ${rd(Y(v))}H620" stroke="var(--ink)" opacity=".2" stroke-width="1.2"/>` + F.tx(58, Y(v) + 6, tall(v) + enhet, { s: 17, a: "end", v: 600 })).join("") + xt.map(v => { const [t, n] = Array.isArray(v) ? v : [v, String(v)]; return F.tx(X(t), h - 10, n, { s: 17, v: 600 }); }).join("") + S.map(({ n, p, f, ved, a = "start", stip }) => `<path d="M${p.map(([x, y]) => rd(X(x)) + " " + rd(Y(y))).join("L")}" fill="none" stroke="${FARGE[f] || f}" stroke-width="4"${stip ? ' stroke-dasharray="10 7"' : ""}/>` + (prikk ? p.map(([x, y]) => `<circle cx="${rd(X(x))}" cy="${rd(Y(y))}" r="5" fill="${FARGE[f] || f}" stroke="var(--ink)" stroke-width="1.6"/>`).join("") : "") + (n ? tl(X(ved[0]), Y(ved[1]), n, { s: 17.5, a }) : "")).join(""), { alt, maks }); },
+  kurver: (S, { x: [x0, x1], xt, y1, yt, tittel = "", alt, h = 330, maks = 600, enhet = "", prikk = true } = {}) => { const X = v => 66 + (v - x0) / (x1 - x0) * 552, Y = v => h - 34 - v / y1 * (h - 76); return F.svg(640, h, F.tx(4, 20, tittel, { s: 17.5, a: "start", v: 600 }) + yt.map(v => `<path d="M66 ${rd(Y(v))}H620" stroke="var(--ink)" opacity=".2" stroke-width="1.2"/>` + F.tx(58, Y(v) + 6, tall(v) + enhet, { s: 17, a: "end", v: 600 })).join("") + xt.map(v => { const [t, n] = Array.isArray(v) ? v : [v, String(v)]; return F.tx(X(t), h - 10, n, { s: 17, v: 600 }); }).join("") + S.map(({ n, p, f, ved, a = "start", stip }) => `<path d="M${p.map(([x, y]) => rd(X(x)) + " " + rd(Y(y))).join("L")}" fill="none" stroke="${FARGE[f] || f}" stroke-width="4"${stip ? ' stroke-dasharray="10 7"' : ""}/>` + (prikk || p.length === 1 ? p.map(([x, y]) => `<circle cx="${rd(X(x))}" cy="${rd(Y(y))}" r="5" fill="${FARGE[f] || f}" stroke="var(--ink)" stroke-width="1.6"/>`).join("") : "") + (n ? tl(X(ved[0]), Y(ved[1]), n, { s: 17.5, a }) : "")).join(""), { alt, maks }); },
   // Årsaker som peker på en følge: venstre [[tekst], …], hoyre tekst
   aarsak: (L, m, { alt, f = "gul", maks = 600 } = {}) => { const h = Math.max(150, L.length * 66 + 6); return F.svg(640, h, L.map((t, i) => kasse(6, 6 + i * (h - 6) / L.length, 300, 54, t, { f: LYS[f], s: 17, v: 600 }) + pil(310, 33 + i * (h - 6) / L.length, 416, h / 2 + (i - (L.length - 1) / 2) * 16)).join("") + kasse(420, h / 2 - 48, 214, 96, m, { f: LYS.rod, s: 18 }), { alt: alt || L.map(t => [].concat(t).join(" ")).join(", ") + " fører til " + [].concat(m).join(" ") + ".", maks }); },
   sjekkliste: (tittel, L) => F.svg(640, 52 + L.length * 40, F.tx(14, 28, tittel, { s: 21, a: "start" }) + L.map((t, i) => `<rect x="14" y="${50 + i * 40}" width="26" height="26" rx="4" fill="#fff" stroke="${I}" stroke-width="2.4"/>` + F.tx(54, 70 + i * 40, t, { s: 18.5, a: "start", v: 500 })).join(""), { alt: tittel + ": " + L.join(". ") + ".", maks: 620 })
@@ -77,15 +77,94 @@ const ringer = () => { let x = 16; const X = RING.map(b => { const s = x; x += b
 // Spennet i anslagene over verdens folketall, millioner. [navn, lavt, høyt]
 const spenn = () => { const R = [["10 000 f.Kr.", 1, 10], ["5000 f.Kr.", 5, 20], ["År 1", 170, 400], ["1000", 254, 345], ["1500", 425, 540], ["1750", 629, 961]], X = v => 134 + v / 1000 * 380; return F.svg(640, 34 + R.length * 40 + 30, F.tx(4, 20, "Millioner mennesker, laveste og høyeste anslag", { s: 17.5, a: "start", v: 600 }) + [0, 250, 500, 750, 1000].map(v => `<path d="M${X(v)} 34V${40 + R.length * 40}" stroke="var(--ink)" opacity=".2" stroke-width="1.4"/>` + F.tx(X(v), 60 + R.length * 40, tall(v), { s: 17, v: 600 })).join("") + R.map(([n, a, b], i) => { const y = 42 + i * 40; return F.tx(122, y + 20, n, { s: 17.5, a: "end", v: 600 }) + `<rect x="${rd(X(a))}" y="${y + 2}" width="${rd(Math.max(5, X(b) - X(a)))}" height="24" fill="${FARGE.bla}" stroke="var(--ink)" stroke-width="2"/>` + F.tx(X(b) + 10, y + 20, `${a}–${b}`, { s: 17.5, a: "start" }); }).join(""), { alt: "Laveste og høyeste anslag over verdens folketall i millioner. 10 000 før Kristus: 1 til 10. 5000 før Kristus: 5 til 20. År 1: 170 til 400. År 1000: 254 til 345. År 1500: 425 til 540. År 1750: 629 til 961.", maks: 600 }); };
 // Samme tusenår, ulike inndelinger
-const inndeling = () => V.rader([[["Vest-", "Europa"], [[1, 476, "Antikken", "gul"], [476, 1500, "Middelalderen", "bla"], [1500, 1750, ["Tidlig", "ny tid"], "gronn"]]], [["Norge"], [[1, 800, "Jernalderen", "graa"], [800, 1050, ["Viking-", "tiden"], "rod"], [1050, 1537, "Middelalderen", "bla"], [1537, 1750, ["Dansk-", "tiden"], "gronn"]]], [["Kina,", "noen", "dynastier"], [[1, 220, "Han", "gul"], [618, 907, "Tang", "rod"], [960, 1279, "Song", "lilla"], [1368, 1644, "Ming", "gronn"]]], [["Den", "islamske", "verden"], [[750, 1258, ["Abbasidene", "i Bagdad"], "oransje"], [1299, 1750, "Osmanene", "gronn"]]]], { fra: 1, til: 1750, merker: [1, 500, 1000, 1500], rh: 66, alt: "Fire rader over samme tidsakse fra år 1 til 1750. Vest-Europa: antikken, middelalderen fra 476 og tidlig ny tid fra 1500. Norge: jernalderen, vikingtiden fra 800, middelalderen fra 1050 og dansketiden fra 1537. Kina: Han, Tang, Song og Ming. Den islamske verden: abbasidene i Bagdad fra 750 til 1258 og osmanene fra 1299." });
+const inndeling = () => V.rader([[["Vest-", "Europa"], [[1, 476, "Antikken", "gul"], [476, 1500, "Middelalderen", "bla"], [1500, 1750, ["Tidlig", "ny tid"], "gronn"]]], [["Norge"], [[1, 800, "Jernalderen", "graa"], [800, 1050, ["Viking-", "tiden"], "rod"], [1050, 1537, "Middelalderen", "bla"], [1537, 1750, ["Dansk-", "tiden"], "gronn"]]], [["Kina"], [[1, 220, "Han", "gul"], [618, 907, "Tang", "rod"], [960, 1279, "Song", "lilla"], [1368, 1644, "Ming", "gronn"]]], [["Den", "islamske", "verden"], [[750, 1258, ["Abbasidene", "i Bagdad"], "oransje"], [1299, 1750, "Osmanene", "gronn"]]]], { fra: 1, til: 1750, merker: [1, 500, 1000, 1500], rh: 66, alt: "Fire rader over samme tidsakse fra år 1 til 1750. Vest-Europa: antikken, middelalderen fra 476 og tidlig ny tid fra 1500. Norge: jernalderen, vikingtiden fra 800, middelalderen fra 1050 og dansketiden fra 1537. Kina: Han, Tang, Song og Ming. Den islamske verden: abbasidene i Bagdad fra 750 til 1258 og osmanene fra 1299." });
 const ORDLISTA = {
+  "aktør": "person eller gruppe som handler og tar valg",
+  "amtmann": "kongens øverste embetsmann i et distrikt under eneveldet",
+  "andrehåndskilde": "kilde som bygger på det andre har sett, sagt eller skrevet",
+  "arbeidsdeling": "at folk gjør ulike slags arbeid og bytter med hverandre",
+  "avlat": "brev fra kirken som skulle korte ned straffen for synd",
+  "av Guds nåde": "tanken om at en konge har makten sin fra Gud",
+  "bakenforliggende årsak": "årsak som har virket lenge før noe skjer",
+  "bannlysning": "at kirken støter noen ut av fellesskapet",
   "beretning": "en kilde brukt til å få vite om det den forteller om",
-  "levning": "en kilde brukt som spor av den situasjonen den ble til i"
+  "brudd": "stor endring som skiller en tid fra den neste",
+  "bystat": "by med land rundt som styrer seg selv som en stat",
+  "demografi": "læren om hvor mange mennesker det er, og hvorfor tallet endrer seg",
+  "dendrokronologi": "å datere tre ved å telle og sammenligne årringer",
+  "domestisering": "å gjøre ville planter og dyr tamme ved å velge ut hvem som får formere seg",
+  "drøfte": "å veie argumenter mot hverandre og komme fram til et begrunnet svar",
+  "enevelde": "styre der kongen har all makt alene",
+  "fangstgrav": "gravd felle for elg eller rein, ofte mange på rad",
+  "fogd": "embetsmann som blant annet krevde inn skatt for kongen",
+  "føydalisme": "navn historikere har gitt et system der land ble gitt bort mot troskap og soldater",
+  "førstehåndskilde": "kilde fra noen som selv var til stede",
+  "handlingsrom": "det en person kan velge innenfor rammene i sin tid",
+  "hansaen": "forbund av nordtyske handelsbyer i middelalderen",
+  "historiebruk": "all bruk av fortiden, fra forskning til reklame",
+  "humanist": "i renessansen: lærd som studerte gamle tekster på originalspråket",
+  "håndfestning": "avtale en ny konge måtte skrive under på før han fikk makten",
+  "kalif": "leder for muslimene etter Muhammed",
+  "karbon 14": "radioaktivt karbon som brukes til å datere noe som har levd",
+  "katekisme": "liten lærebok i det viktigste i kristendommen",
+  "kileskrift": "skrift trykt i våt leire, først brukt i Mesopotamia",
+  "kilde": "et spor fra fortiden som noen stiller et spørsmål til",
+  "kogge": "bredt handelsskip med ett seil, brukt av hansaen",
+  "kollektivt minne": "fortelling om fortiden som en gruppe deler",
+  "kontinuitet": "at noe fortsetter over lang tid",
+  "kreditt": "å få varer eller penger nå og betale senere",
+  "kriterium": "målestokk man bruker for å avgjøre noe",
+  "kronologi": "rekkefølgen ting skjedde i",
+  "kulturminne": "spor etter menneskers liv og arbeid i fortiden",
+  "landskyld": "leie en bonde betalte for jorda, ofte i varer",
+  "lappekodisillen": "tillegg til grenseavtalen fra 1751 som ga samer rett til å flytte over grensen",
+  "legitimere": "å begrunne makt slik at andre godtar den",
+  "leilending": "bonde som leide jorda han dyrket",
+  "len": "land eller inntekter gitt mot troskap og tjeneste",
+  "levning": "en kilde brukt som spor av den situasjonen den ble til i",
+  "livegen": "bonde som ikke kunne flytte eller gifte seg uten lov fra godseieren",
+  "mandat": "her: himmelens tillatelse til å styre, i det gamle Kina",
+  "merkantilisme": "tanken om at en stat blir rik av å selge mer enn den kjøper, og av å styre handelen",
+  "metoik": "innflytter i Athen, fri, men uten borgerrett",
+  "monopol": "enerett til å selge eller lage noe",
+  "noaide": "religiøs spesialist i samisk samfunn",
+  "normativ kilde": "kilde som sier hvordan noe skulle være, for eksempel en lov",
+  "ostrakisme": "avstemning i Athen som kunne sende en mann i eksil i ti år",
+  "polis": "gresk bystat",
+  "privilegium": "særrett for en person, en gruppe eller en by",
+  "problemstilling": "spørsmålet en undersøkelse skal svare på",
+  "redegjøre": "å fortelle og forklare uten å veie argumenter mot hverandre",
+  "reformasjon": "bruddet med pavekirken på 1500-tallet",
+  "renessanse": "fornyet interesse for antikken i Europa på 1300- til 1500-tallet",
+  "representativitet": "hvor typisk en kilde er for det den skal si noe om",
+  "riksråd": "råd av stormenn og biskoper som styrte sammen med kongen",
+  "romanisering": "at folk i Romerriket tok opp romersk språk og romerske vaner",
+  "sagn": "muntlig fortelling knyttet til et sted eller en person",
+  "sekularisering": "at religion får mindre å si i stat og samfunn",
+  "seter": "sted i fjellet der dyrene beitet og melka ble foredlet om sommeren",
+  "siida": "samisk fellesskap av familier som brukte et område sammen",
+  "skjærsild": "i katolsk tro: stedet der sjelen renses før himmelen",
+  "slavehandel": "kjøp og salg av mennesker som andre har gjort til eiendom",
+  "stand": "gruppe med egne rettigheter og plikter, for eksempel adel eller geistlige",
+  "stiavhengighet": "at et gammelt valg gjør det dyrt å velge noe annet senere",
+  "struktur": "ramme rundt valgene folk tar, for eksempel klima, lov eller økonomi",
+  "supplikk": "bønnskrift til kongen fra en undersått",
+  "teleologi": "å forklare historien som om den hadde et bestemt mål",
+  "tiende": "skatt til kirken på en tidel av avlingen",
+  "ting": "møte der frie menn dømte og avtalte lover",
+  "trell": "ufri person i norrøn tid",
+  "trolldomsprosess": "rettssak mot noen som var anklaget for magi",
+  "uavhengige kilder": "kilder som ikke har kunnskapen sin fra hverandre",
+  "utløsende årsak": "det som setter noe i gang når det først ligger til rette",
+  "utmark": "skog, fjell og vann utenfor åker og eng",
+  "varde": "steinhaug som viser vei",
+  "vasall": "mann som fikk len og lovet herren troskap"
 };
 bok("historie-12", {
   navn: "Historie",
   under: "Passet ingen husket",
   fag: ["samfunn"], trinn: 12, sett: ["samfunn-his2"], tegn: [],
+  bruk: "Boka har åtte kapitler. Hvert kapittel begynner med en ting som har smeltet fram fra isen ved Lendbreen, og følger den ut i verden. Hver del har forklaringer, kilder og gjennomgåtte eksempler, og slutter med oppgaver på fem nivåer: Start, Øve, Trygg, Sterk og Ekspert. Du trenger ikke gjøre alle. Kapitlene ender med «Test deg selv», en egen sak der du må bruke det du har lært.\n\n**Kapitlene følger tiden, men de kan leses hver for seg.** Ett spørsmål går gjennom hele boka, og svaret kommer først i kapittel 8. Vil du ha det med deg, bør du lese slutten av hvert kapittel, der tavla står.\n\nSkriv svarene i ditt eget dokument eller din egen bok. Fasiten står bakerst. På drøftingsoppgaver viser den hva et godt svar kan inneholde, ikke det eneste riktige. Kan du begrunne et annet svar med kilder, er det også godt. Etter fasiten kommer en ordliste og kompetansemålene.",
   om: "I august 2011 smeltet en isfonn mellom Skjåk og Lom mer enn før. Ut kom tøy, sko, hestesko, en stav med runer og hestemøkk i store mengder. Folk hadde gått over fjellet her i mange hundre år. Likevel var det ingen i bygda som kjente til veien.\n\nBoka følger tingene fra isen ut i verden: til de første åkrene, til Athen og Roma, til Bagdad og Mali, til pesten, slaveskipene, enevoldskongene og grensen gjennom Sápmi. Hele veien spør den om det samme. Hvordan kan vi vite noe om dette? Hvem mangler i kildene? Og hvorfor ble passet glemt?\n\nBoka dekker historie på VG2, fra de første menneskene til midten av 1700-tallet, og hvordan fortiden blir brukt og husket i dag. Den har oppgaver på fem nivåer med fasit, ekte kilder i ny oversettelse, drøftinger i full lengde og en mal for å undersøke et minne der du bor.",
   forside: () => omslag(),
   ord: ORDLISTA, v: V
@@ -212,7 +291,7 @@ bok("historie-12", {
     Navnet er altså en dom. Tusen år blir til noe som måtte passeres på vei fra det gamle til oss. De som levde da, brukte aldri ordet. I den «mørke» tiden kom universitetene, brillene, vannmøllene i stort antall og de gotiske katedralene.
 
     Vikingtiden er enda yngre. Ordet ble først vanlig på slutten av 1800-tallet, da Norge var i union med Sverige og mange så seg om etter en tid da landet hadde vært mektig.`,
-    { f: inndeling(), t: "Samme tidsrom, fire inndelinger. Bare den øverste har noen «middelalder» mellom to andre ting." },
+    { f: inndeling(), t: "Samme tidsrom, fire inndelinger. For Kina er bare noen av dynastiene med. Bare den øverste har noen «middelalder» mellom to andre ting." },
     `### Kriteriet bestemmer
     Bak hver inndeling ligger et **kriterium**, det man bruker for å skille. Bytter du kriterium, flytter strekene seg:
 

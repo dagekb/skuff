@@ -88,12 +88,12 @@ Hvis Birk har rett, trengs det 3,2 mmol OH⁻ per liter. Oda har regnet på etik
 ### Den samme målingen, to rapporter`,
     { les: "Birks diskusjon", tekst: `Vi fant ut at vannet trengte 65 mmol/L. Dette er mye mer enn det vi trodde. Hypotesen stemte derfor ikke. Forsøket gikk stort sett bra, og vi fikk tre nesten like resultater, så det er nøyaktig.
 
-Feilkilder kan være at vi leste av feil på vekta, at vi sølte, eller at utstyret ikke var helt rent. Hvis vi skulle gjort det igjen, ville vi vært mer nøye.`, av: "Middels. Resultatet er riktig, og han svarer på hypotesen. Men tre like tall betyr presist, og ikke nøyaktig. Feilkildene kunne stått i hvilken som helst rapport: Det står ikke hvilken vei de virker, eller hvor mye. Usikkerheten mangler." },
+Feilkilder kan være at vi leste av feil på vekta, at vi sølte, eller at utstyret ikke var helt rent. Hvis vi skulle gjort det igjen, ville vi vært mer nøye.`, av: "Middels. Han svarer på hypotesen, men tre like tall er presise, og ikke nødvendigvis nøyaktige. Feilkildene mangler retning og størrelse, og resultatet mangler usikkerhet." },
     { les: "Odas diskusjon", tekst: `Vannet trengte 65 ± 1 mmol OH⁻ per liter. Fra pH alene ventet vi 3, og fra metallinnholdet 63. Den første hypotesen kan avvises: Forskjellen er seksti ganger usikkerheten. Den andre passer bedre, men avviket på 2 mmol/L er litt mer enn måleusikkerheten kan forklare.
 
-Den største kilden til usikkerhet er konsentrasjonen i titrerløsningen (1 %), som vi ikke kontrollerte selv. NaOH tar opp CO₂ fra lufta. Var den svakere enn det stod, er det riktige svaret *lavere* enn 65, og avviket ville krympet. Vi foreslår å stille den mot et kjent stoff først.
+Den største kilden til usikkerhet er konsentrasjonen i titrerløsningen (1 %), som vi ikke kontrollerte selv. NaOH tar opp CO₂ fra lufta. Var den mer fortynnet enn det stod, er det riktige svaret *lavere* enn 65, og avviket ville krympet. Vi foreslår å stille den mot et kjent stoff først.
 
-Vi titrerte én flaske fra én dag. Resultatet gjelder den, og ikke bekken i sin alminnelighet.`, av: "God. Hun bruker usikkerheten til å skille mellom to hypoteser, finner den viktigste feilen og sier hvilken vei den virker. Til slutt sier hun hva tallet ikke kan brukes til. Den er ikke lengre enn den må være." },
+Vi titrerte én flaske fra én dag. Resultatet gjelder den, og ikke bekken i sin alminnelighet.`, av: "God. Hun bruker usikkerheten til å velge mellom to hypoteser, sier hvilken vei den største feilen virker, og hva tallet ikke kan brukes til. Den er ikke lengre enn den må være." },
     `Tallet er ikke bare en karakter i en rapport. Ganger vi 65 mmol/L med 130 800 kubikkmeter i året, trengs det 315 tonn lesket kalk om alt skal nøytraliseres. Hadde noen planlagt anlegget med pH-meteret, ville de bestilt 15.`
   ], oppg: [
     { grad: 1, sp: "Hvorfor skal byretten skylles med titrerløsningen, mens kolben bare trenger destillert vann?", svar: "Vann i byretten fortynner titrerløsningen, så konsentrasjonen blir feil. Vann i kolben endrer ikke hvor mange mol syre som er der." },
@@ -208,12 +208,12 @@ Spektroskopi svarer altså på to spørsmål. **Hvor** linjene ligger, sier hva 
 ### Hvilken vei går feilen?
 
 Det er lite verdt å si at noe «kan ha påvirket resultatet». Si hvilken vei.`,
-    { tab: [["Det som skjedde", "Svaret blir"], ["NaOH har stått åpent og er svakere enn etiketten sier", "for høyt"], ["Bunnfallet var ikke helt tørt", "for høyt"], ["Litt bunnfall gikk gjennom filteret", "for lavt"], ["Fingeravtrykk på glasset i fotometeret", "for høyt"], ["Kolben var våt da prøven ble tilsatt", "uendret"], ["Pipetten var våt av vann", "for lavt"]] },
+    { tab: [["Det som skjedde", "Svaret blir"], ["NaOH har stått åpent og tatt opp CO₂", "for høyt"], ["Bunnfallet var ikke helt tørt", "for høyt"], ["Litt bunnfall gikk gjennom filteret", "for lavt"], ["Fingeravtrykk på glasset i fotometeret", "for høyt"], ["Kolben var våt da prøven ble tilsatt", "uendret"], ["Pipetten var våt av vann", "for lavt"]] },
     `### To svar på samme spørsmål
 
 *«Dere fikk 0,98 mol/L, og på flasken står det 1,00. Hva gjorde dere galt?»*`,
     { les: "Middels svar", tekst: `Vi har nok lest av feil eller sølt litt. Neste gang skal vi være mer nøye.` },
-    { les: "Godt svar", tekst: `Kanskje ingenting. Avviket er 2 prosent. Titrerløsningen er oppgitt med 1 prosent usikkerhet, og pipetten og avlesningen gir omtrent 1 til. Da er 0,98 og 1,00 samme svar innenfor det vi kan måle. Var avviket like stort og samme vei hver gang, ville jeg sett etter noe systematisk: at titrerløsningen er sterkere enn det som står, eller at vi stopper for tidlig. Det kan prøves med en ny løsning. Søl tror jeg ikke på, for da ville parallellene sprikt.` },
+    { les: "Godt svar", tekst: `Kanskje ingenting. Avviket er 2 prosent. Titrerløsningen er oppgitt med 1 prosent usikkerhet, og pipetten og avlesningen gir omtrent 1 til. Da er 0,98 og 1,00 samme svar innenfor det vi kan måle. Var avviket like stort og samme vei hver gang, ville jeg sett etter noe systematisk: at titrerløsningen er mer konsentrert enn det som står, eller at vi stopper for tidlig. Det kan prøves med en ny løsning. Søl tror jeg ikke på, for da ville parallellene sprikt.` },
     `Den første innrømmer en feil som kanskje ikke finnes. Den andre regner først, og spør etterpå. Legg merke til at den også *avviser* en forklaring, og sier hvorfor.
 
 ### Fire feller
@@ -229,7 +229,7 @@ Oda har funnet noe i en fotnote. I rapportene står det hvor mye kobber det er i
 
 «Men i elva er det jo ikke atomer», sier hun. «Noe er Cu²⁺, noe sitter på rustkorn, og noe henger fast i humus. Maskinen ser ikke forskjell.»
 
-Yonas ser på streken han satte i august, under **(aq)**. Så skriver han et nytt spørsmål på arket: **Hvor mye av kobberet er løst og fritt?**
+Yonas ser på streken han satte i høst, under **(aq)**. Så skriver han et nytt spørsmål på arket: **Hvor mye av kobberet er løst og fritt?**
 
 Det er ikke en forklaring. Det er noe bedre, for nå vet de hva de skal lete etter.`
   ], oppg: [

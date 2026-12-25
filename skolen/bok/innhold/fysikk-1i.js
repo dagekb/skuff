@@ -112,7 +112,7 @@ Legg merke til at *hvit* og *blank* er to forskjellige ting. Hvit maling reflekt
 
 **Risiko:** Skarpe kanter på boksene. Bruk hansker når du pusser, og fil ned kanten.`, navn: "To bokser med vann" },
     { f: boksgraf(), t: "Slik kan målingene bli med 3,3 dL vann i hver boks. Etter en halv time skiller det 6,0 grader." },
-    `Stemmer det med teorien? I snitt er vannet rundt 50 °C og rommet 20 °C, og boksen har en overflate på 0,031 m². Den svarte skal stråle netto $0{,}9 \\cdot 5{,}67 \\cdot 10^{-8} \\cdot (323^4 - 293^4) \\cdot 0{,}031\\text{ W} = 5{,}6\\text{ W}$, og den blanke bare 0,3 W. Forskjellen er omtrent 5 W. Fra grafen: Den svarte boksen mistet $0{,}33 \\cdot 4180 \\cdot 6{,}0\\text{ J} = 8{,}3\\text{ kJ}$ mer på 1800 s, altså 4,6 W. Det er godt samsvar.
+    `Stemmer det med teorien? I snitt er vannet rundt 50 °C og rommet 20 °C, og boksen har en overflate på 0,031 m². Den svarte skal stråle netto $0{,}9 \\cdot \\sigma \\cdot (323^4 - 293^4) \\cdot 0{,}031\\text{ W}$, altså 5,6 W, og den blanke bare 0,3 W. Forskjellen er omtrent 5 W. Fra grafen: Den svarte boksen mistet $0{,}33 \\cdot 4180 \\cdot 6{,}0\\text{ J} = 8{,}3\\text{ kJ}$ mer på 1800 s, altså 4,6 W. Det er godt samsvar.
 
 Merk at *begge* boksene mister mye varme til lufta også. Forsøket virker fordi det tapet er omtrent likt i begge. Forskjellen er strålingen.
 
@@ -178,8 +178,8 @@ Det er **drivhuseffekten**. Ingen energi er blitt til. Like mye går inn og ut s
 Modellen svarer også på et spørsmål som ofte dukker opp: Kan det være sola? Blir $S$ én prosent større, øker $T$ bare med en firedel prosent, for vi tar fjerderoten. Det er 0,7 grader. Satellittene har målt sola siden slutten av 1970-tallet, og den svinger med omtrent en *tidels* prosent i takt med solflekkene, altså noen hundredels grader. Sola betyr alt for hvor varmt det er her. Den har betydd lite for det som har endret seg de siste femti årene.
 
 Vær ærlig om hva denne modellen er: Vi *valgte* $e$ slik at svaret ble 288. Modellen viser hvordan mekanismen virker. Den beviser ikke tallet, og den har samme temperatur overalt, ingen skyer og ingen vind.`,
-    { feil: "Å glemme firetallet og sette $(1 - A)S = \\sigma T^4$.", rett: "Da får du 360 K, og alt vann ville nesten kokt. Den ligningen gjelder et punkt der sola står rett over hodet *hele tiden*." },
-    { tenk: "Størrelsen på planeten forsvant fra ligningen. En golfball i samme bane som jorda, med samme albedo: Hvor varm blir den?", svar: "255 K i snitt, som jorda uten atmosfære. Både det den fanger og det den sender ut, er proporsjonalt med $R^2$." }
+    { feil: "Å glemme firetallet og sette $(1 - A)S = \\sigma T^4$.", rett: "Da får du 360 K, og alt vann ville nesten kokt. Den likningen gjelder et punkt der sola står rett over hodet *hele tida*." },
+    { tenk: "Størrelsen på planeten forsvant fra likningen. En golfball i samme bane som jorda, med samme albedo: Hvor varm blir den?", svar: "255 K i snitt, som jorda uten atmosfære. Både det den fanger og det den sender ut, er proporsjonalt med $R^2$." }
   ], oppg: [
     { grad: 2, sp: "Jupiter får 50,3 W/m² fra sola og har albedoen 0,34. Hva blir den effektive temperaturen?", svar: "$\\frac{0{,}66 \\cdot 50{,}3}{4} = 8{,}30$ W/m²\n$T = \\left(\\frac{8{,}30}{\\sigma}\\right)^{\\frac{1}{4}} = 110$ K" },
     { grad: 3, sp: "Den målte effektive temperaturen til Jupiter er 124 K, ikke de 110 K du fant.\na) Hvor mye stråler den ut per kvadratmeter?\nb) Hva kan forklare forskjellen?", svar: "a) $\\sigma \\cdot 124^4 = 13{,}4$ W/m²\nb) Den tar bare opp 8,3 W/m² fra sola. Resten må komme innenfra: Jupiter har fortsatt varme fra den gang den ble dannet, og trekker seg langsomt sammen." },
@@ -260,7 +260,7 @@ En påstand kan prøves i fire trinn: Hva påstås, helt nøyaktig? Er størrels
 
 Se også etter hvilke *år* som er med. Her er den samme måleserien to ganger:`,
     { f: kirsebaer(), t: "De samme NASA-målingene. Til venstre er 1998, et uvanlig varmt år, valgt som start." },
-    `Den som bare viser tiåret 1998–2008, har ikke løyet om ett eneste punkt. Å velge ut akkurat de årene som passer, kalles å **plukke kirsebær**. Lærdommen gjelder begge veier: Den som viser frem ett ekstremt varmt år som bevis, gjør den samme feilen.
+    `Den som bare viser tiåret 1998–2008, har ikke løyet om ett eneste punkt. Å velge ut akkurat de årene som passer, kalles å **plukke kirsebær**. Lærdommen gjelder begge veier: Den som viser fram ett ekstremt varmt år som bevis, gjør den samme feilen.
 
 En påstand som kan prøves, er ikke det samme som et **verdispørsmål**:
 
@@ -275,7 +275,7 @@ En påstand som kan prøves, er ikke det samme som et **verdispørsmål**:
     { grad: 2, sp: "Hvilke av disse kan prøves med fysikk, og hvilke er verdispørsmål?\na) En elbil bruker mindre energi per kilometer enn en bensinbil.\nb) Norge bør bygge kjernekraft.\nc) Kjernekraft har lave utslipp per kWh.\nd) Vi skylder barna våre et stabilt klima.", svar: "a) og c) kan prøves. b) og d) er verdispørsmål, men svaret på b) bør bygge på ting som kan prøves." },
     { grad: 3, sp: "En søyle viser 47 TWh ett år og 49 TWh neste. Aksen begynner på 46.\na) Hvor mange ganger så høy er den andre søylen på tegningen?\nb) Hvor stor er økningen i virkeligheten?\nc) Når er det greit å la en akse begynne et annet sted enn null?", svar: "a) 3 ganger\nb) $\\frac{2}{47} = 4{,}3$ %\nc) I en linjegraf der det er *endringen* man vil se, når aksen er tydelig merket. En søyle skal begynne på null, for der er det lengden som leses." },
     { grad: 4, sp: "«Norge slipper ut 0,1 % av verdens CO₂. Derfor har det ingenting å si hva vi gjør.» Skill mellom det som er fakta, det som er et resonnement, og det som er en verdi. Finn det beste argumentet for og det beste argumentet mot.", svar: "Fakta: Andelen kan sjekkes, og er omtrent riktig for utslipp *i* Norge. Olje og gass vi selger, telles der de brennes.\nResonnement: «Liten andel, altså ingen betydning.» Da kan alle små land og hver by si det samme.\nFor: Tiltak bør settes inn der de virker mest.\nMot: Summen består bare av små andeler, og teknologi og avtaler smitter.\nHvem som *bør* ta byrden, er en verdi." },
-    { grad: 5, sp: "Et transportselskap skriver: «Malmtoget lager mer strøm enn det bruker og er derfor klimapositivt.» Vurder påstanden med det du vet fra kapittel 4, 6 og 9. Skriv et svar på 8–10 setninger.", svar: "Et godt svar har med:\n- Nedover med full last kan toget gi mer til ledningen enn det tar. Energien kommer fra høyden til lasten.\n- Tur og retur må regnes sammen, og de tomme vognene skal opp igjen.\n- «Klimapositivt» betyr at utslippene totalt går ned. Da må man vite hva strømmen erstatter, og ha med bygging av tog, linje og gruve.\n- Et bedre utsagn: Toget bruker svært lite netto energi per tonn, og strømmen har lave utslipp.\n- Hva som skal måles, og hva som er reklame." }
+    { grad: 5, sp: "Et transportselskap skriver: «Malmtoget lager mer strøm enn det bruker og er derfor klimapositivt.» Vurder påstanden med det du vet fra kapittel 4, 6 og 9. Skriv et svar på 8–10 setninger.", svar: "Et godt svar har med:\nNedover med full last kan toget gi mer til ledningen enn det tar. Energien kommer fra høyden til lasten.\nTur og retur må regnes sammen, og de tomme vognene skal opp igjen.\n«Klimapositivt» betyr at utslippene totalt går ned. Da må man vite hva strømmen erstatter, og ha med bygging av tog, linje og gruve.\nEt bedre utsagn: Toget bruker svært lite netto energi per tonn, og strømmen har lave utslipp.\nHva som skal måles, og hva som er reklame." }
   ] },
   { navn: "Test deg selv", km: "KM5129 KM5130 KM5135 KM5136 KM5137", inn: [
     `Nesten alle oppgavene i dette kapitlet er den samme oppgaven: Hva kommer inn, hva går ut, og ved hvilken temperatur er de like?
@@ -289,7 +289,7 @@ En påstand som kan prøves, er ikke det samme som et **verdispørsmål**:
 - **Albedo på feil side.** $A$ er det som går *tilbake*. Det som tas opp, er $1 - A$.
 - **Bare den ene veien.** En ting i et rom både sender og mottar. Netto er differansen av to fjerdepotenser, *ikke* $\\sigma(T_1 - T_2)^4$.
 - **Drivhuseffekt og klimaendring.** Den første er naturlig og holder jorda beboelig. Den andre er at vi forsterker den.`,
-    { eks: "Et hjul på 160 °C avgir omtrent 9,3 kW når det ruller i luft på 5 °C. Overflaten er rundt 1,6 m², og emissiviteten for rustent stål er 0,9.\na) Hvor stor del av varmen går som stråling?\nb) Hvor varmt ville hjulet blitt hvis det ikke var luft, og bremsen ga 14,9 kW?", navn: "Et hjul uten luft", los: [
+    { eks: "Et hjul på 160 °C avgir omtrent 9,3 kW når det ruller i luft på 5 °C. Overflaten er rundt 1,6 m², og emissiviteten for rustent stål er 0,9.\n\na) Hvor stor del av varmen går som stråling?\n\nb) Hvor varmt ville hjulet blitt hvis det ikke var luft, og bremsen ga 14,9 kW?", navn: "Et hjul uten luft", los: [
       "**Kelvin:** 433 K og 278 K.",
       "**a)** $P = 0{,}9 \\cdot 5{,}67 \\cdot 10^{-8} \\cdot (433^4 - 278^4) \\cdot 1{,}6\\text{ W} = 2{,}4\\text{ kW}$. Det er en firedel av 9,3 kW. Lufta tar resten.",
       "**b)** Uten luft må alt ut som stråling. I balanse, uten noe som stråler tilbake: $14\\,900 = 0{,}9 \\cdot 5{,}67 \\cdot 10^{-8} \\cdot 1{,}6 \\cdot T^4$.",

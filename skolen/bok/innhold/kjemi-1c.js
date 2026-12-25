@@ -81,7 +81,7 @@ Syrer med flere hydrogenatomer kan miste dem ett for ett. Fra svovelsyre får vi
 
 Mange salter har vannmolekyler på faste plasser i gitteret. Det blå kobbersulfatet i skapet har fem for hvert kobberion. Formelen skrives med en prikk, og prikken betyr «sammen med», ikke gange: CuSO₄ · 5 H₂O.`,
     { f: hydrat(), t: "Varmer du de blå krystallene, driver du ut vannet. 36 prosent av massen forsvinner som damp." },
-    `Vannet teller med når du veier. Skal du ha ett mol kobberioner fra det blå saltet, må du veie av 249,7 g. Bruker du tallet for det hvite, 159,6 g, får du en løsning som er 36 prosent for svak. Det er den vanligste feilen på kjemirommet etter å glemme brillene.
+    `Vannet teller med når du veier. Skal du ha ett mol kobberioner fra det blå saltet, må du veie av 249,7 g. Bruker du tallet for det hvite, 159,6 g, får du en løsning som er 36 prosent for tynn. Det er den vanligste feilen på kjemirommet etter å glemme brillene.
 
 ### Navnene og sikkerheten
 
