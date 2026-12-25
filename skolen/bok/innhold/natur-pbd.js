@@ -33,7 +33,7 @@ Svarene ligger i dette kapitlet. Det handler om hvordan man får noe til å bety
 Den jevne bølgen heter **bærebølgen**. Alene forteller den at senderen er på, og ikke mer. For å si noe må du *endre* på den.`,
     { f: moduler(), t: "Den samme meldingen, 10110, på to måter. Det er endringene som er budskapet." },
     { regel: "1. Lyd, bilde eller tekst gjøres om til et **elektrisk signal**.\n2. Senderen lager en **bærebølge** med en bestemt frekvens og endrer den i takt med signalet. Det heter **modulasjon**.\n3. **Antennen** sender ut bølgen.\n4. Mottakeren plukker ut den riktige frekvensen og tar signalet ut av bølgen igjen. Det heter **demodulasjon**.", navn: "Slik virker alt trådløst" },
-    `Teknikerne sendte beskjeder ut, et døgn hver vei, og fant til slutt en innstilling som var blitt feil i datamaskinen fra 1970-årene. En notatbok fra en lignende feil 45 år tidligere hjalp dem. 8. desember kom det tekniske data igjen, og 19. desember de første målingene. Noen hadde skrevet logg.
+    `Teknikerne sendte beskjeder ut, et døgn hver vei. 8. desember kom de tekniske dataene tilbake, og 19. desember de første målingene fra instrumentene. Hva som hadde gått galt, var ikke sagt offentlig da dette ble skrevet. Da en lignende feil rammet sonden i 2024, måtte teknikerne lete fram dokumenter fra 1970-årene for å finne ut hvordan maskinen var bygd. Noen hadde skrevet logg.
 
 ### Antennen
 
@@ -54,7 +54,7 @@ Alle deler den samme lufta. Den som sender på riktig frekvens i riktig rom, bli
 
 ### Celler
 
-Mobilnettet er delt i **celler** med hver sin basestasjon. Telefonen snakker med den som passer best, og resten av veien går det meste i fiber. Kjører du, overtar neste celle uten at samtalen brytes. Fordi rekkevidden er begrenset, kan samme frekvens brukes om igjen litt lenger borte. Slik får fem millioner mennesker plass på noen få bånd.
+Mobilnettet er delt i **celler** med hver sin basestasjon. Telefonen snakker med den som passer best, og resten av veien går det meste i fiber. Kjører du, overtar neste celle uten at samtalen brytes. Fordi rekkevidden er begrenset, kan samme frekvens brukes om igjen litt lenger borte. Slik får over fem millioner mennesker plass på noen få bånd.
 
 Gammelt utstyr må flytte når båndene får nytt bruk. Telia har stengt 2G-nettet, og Telenor vil gjøre det ved utgangen av 2027. Jobber du med heiser, alarmer, porter eller målere, er det verdt å sjekke hva som ringer hjem på 2G. Heisen sier ikke fra selv.`,
     { f: F.bilde("mobilnett", { navn: true }), t: "Trådløst er bare trådløst det første og det siste stykket." },

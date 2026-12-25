@@ -388,7 +388,7 @@ Dette gir en praktisk følge som er verdt å tenke gjennom.
 
 Hvis du tester et tilfeldig felt dyr, er sjansen for at nettopp det er smittet, lik andelen smittede i bestanden. Hvis du tester et dyr som faktisk oppfører seg rart eller er avmagret, er sjansen mye større.
 
-I overvåkingen som er bygd opp i Norge, regnes et dyr med tegn på sykdom som 7–10 ganger så mye verdt som et dyr felt i vanlig jakt. Derfor ble jegere, reineiere og folk på tur bedt om å melde fra om dyr som så syke ut, og derfor står det i regelverket at slike dyr kan felles hele året.
+I overvåkingen som er bygd opp i Norge, regnes et dyr med tegn på sykdom som 7–10 ganger så mye verdt som et dyr felt i vanlig jakt. Derfor ble jegere, reineiere og folk på tur bedt om å melde fra om dyr som så syke ut, og derfor kan kommunen la slike dyr felles også utenom jakta, slik at de kan testes.
 
 Det er statistikk fra kapittel 1, satt sammen med fysiologi fra dette kapitlet: Når du ikke kan teste alle, må du vite hvor du skal lete.
 
@@ -408,14 +408,14 @@ Obduksjonen av den første simla ga tre typer funn, og det er nyttig å holde de
 
 **Det som var selve sykdommen:** vakuoler i hjernevevet og prionprotein påvist i hjerne og lymfeknuter.
 
-**Det som var følger av sykdommen:** avmagring, lite fett, dårlig koordinasjon.
+**Det som var følger av sykdommen:** dårligere kondisjon enn ventet for årstiden, og lite kroppsfett. Hun veide 43 kilo og var ikke drektig. Hun var ikke avmagret.
 
 **Det som skjedde helt til slutt:** revner i muskler, væske i lungene og lungebetennelse med fôrrester, altså følgene av å bli jaget og utmattet.
 
 Den tredelingen går igjen i all obduksjon, og den er grunnen til at man ikke kan lese en dødsårsak rett ut av det som ser verst ut.
 
 ### Tavla, sommeren 2017`,
-    { tab: [["Vet", "Vet ikke", "Må velge"], ["Et smittet dyr ser friskt ut i årevis.", "Hvor mange friske dyr bærer smitte nå?", "Skal dyr som ser syke ut, felles hele året?"], ["Syke dyr gir mest informasjon per prøve.", "Hvor lenge har de skilt ut smitte?", "Hvor mye av overvåkingen skal bygge på meldinger fra folk?"], ["Smitten går inn gjennom munnen og videre til lymfevev.", "Hvor mye smitte ligger i beite og jord?", "Skal flokken samles eller spres?"]], t: "Tavla sommeren 2017." },
+    { tab: [["Vet", "Vet ikke", "Må velge"], ["Et smittet dyr ser friskt ut i årevis.", "Hvor mange friske dyr bærer smitte nå?", "Skal dyr som ser syke ut, felles også utenom jakta?"], ["Syke dyr gir mest informasjon per prøve.", "Hvor lenge har de skilt ut smitte?", "Hvor mye av overvåkingen skal bygge på meldinger fra folk?"], ["Smitten går inn gjennom munnen og videre til lymfevev.", "Hvor mye smitte ligger i beite og jord?", "Skal flokken samles eller spres?"]], t: "Tavla sommeren 2017." },
     `Spørsmålet nederst til høyre er det eneste i hele boka som er stilt feil. Rein samler seg selv. Ingen bestemmer det.`
   ], oppg: [
     { grad: 1, sp: "Hvilket system hører organet til?\na) nefron\nb) alveole\nc) tarmtott\nd) kapillær", svar: "a) Urinveiene (nyrene).\nb) Pustesystemet.\nc) Fordøyelsessystemet.\nd) Sirkulasjonssystemet." },
