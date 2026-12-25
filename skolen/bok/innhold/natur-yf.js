@@ -398,7 +398,7 @@ Reglene for nye bygg står i byggteknisk forskrift (TEK17). For et lokale uten f
 3. **Det som kan endre svaret.** «Blir sidedøra blokkert av snø eller utstyr, er det bare 210 cm igjen.»
 
 Det siste punktet er det folk hopper over, og det er det mest nyttige. Det sier hva noen må passe på den kvelden det gjelder. I november kan det snø. Dermed vet de ti at noen må ha ansvar for å måke utenfor sidedøra. Regnestykket ga ikke bare et tall. Det ga en oppgave på vaktlista.`,
-    { eks: "Hva ville du skrevet på stauren hvis scenen sto foran en del av låveporten, så bare 120 cm var fri?", los: ["Ny bredde: $120+120=240$ cm.", "Med 1 cm per person blir det 240 personer. Det er 90 færre enn før.", "Er åpningen smalere enn 116 cm, teller den ikke i det hele tatt. Så bred må hver utgang være i et nytt lokale der mange samles.", "Vurdering: Å flytte scenen koster en halv dag. Å la den stå koster 90 plasser. Flytt scenen."], navn: "Når forutsetningen endrer seg" },
+    { eks: "Hva ville du skrevet på stauren hvis scenen sto foran en del av låveporten, så bare 120 cm var fri?", los: ["Ny bredde: $120+120=240$ cm, altså 240 personer. Det er 90 færre enn før.", "Mye smalere går ikke. I nye lokaler der mange samles, skal hver utgang være minst 116 cm.", "Vurdering: Å flytte scenen koster en halv dag. Å la den stå koster 90 plasser. Flytt scenen."], navn: "Når forutsetningen endrer seg" },
     `Samme framgangsmåte går igjen i hele boka. Et tall, en grunn, og noe som kan velte det. Når du skal legge fram noe for en kunde, en mester eller en sensor, er det de tre tingene de lytter etter.
 
 ### Hva oppgaven ber om

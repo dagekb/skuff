@@ -90,7 +90,7 @@ Eirin bruker stråling til noe helt annet: å finne ut *hvor*. En mottaker på o
   ] },
 
   { navn: "Kjerner som forandrer seg", ferd: ["nfs-ioniserende"], antall: [2, 2, 2, 1, 2], inn: [
-    `På breene rundt Kongsfjorden snør det hver vinter, og snøen blir til is lag for lag. Borer man seg ned gjennom en slik bre på Svalbard, finner man et sted et tynt lag som er *radioaktivt*. Det er fra 1963. Året før sprengte stormaktene de siste store atombombene i lufta, blant annet over Novaja Zemlja, og støvet falt med snøen. Over det ligger et svakere lag fra 1986, da reaktoren i Tsjornobyl eksploderte.
+    `På breene rundt Kongsfjorden snør det hver vinter, og snøen blir til is lag for lag. Borer man seg ned gjennom en slik bre på Svalbard, finner man et sted et tynt lag som er *radioaktivt*. Det er fra 1963. Året før hadde USA og Sovjetunionen sprengt de siste av de store atombombene sine i lufta, blant annet over Novaja Zemlja, og støvet falt med snøen. Over det ligger et svakere lag fra 1986, da reaktoren i Tsjornobyl (ofte skrevet Tsjernobyl) eksploderte.
 
 For forskerne er lagene gull verdt. De vet nøyaktig hvilket år isen er fra. Men hvorfor er laget fortsatt der etter over 60 år, og hvorfor blir det likevel svakere?`,
     { f: iskjerne(), t: "Forenklet etter en iskjerne fra Lomonosovfonna på Svalbard, der laget fra 1963 lå 18,5–19 meter nede." },

@@ -111,7 +111,7 @@ FIG.nedbryt8 = () => nedbryt(8, "døgn");
 lag({
   id: "nfs-ioniserende", kap: "Stråling", navn: "Radioaktivitet og halveringstid", ikon: "☢️", om: "Forklar alfa, beta og gamma, og regn med halveringstid.",
   forklar: () => [
-    { t: "I 1986 falt det regn over Norge med stoffer fra ulykken i Tsjernobyl. Fram til 2019 måtte over to millioner sauer spise rent fôr en periode før slakting. Stoffene finnes fortsatt i jord og sopp. Hvorfor blir de ikke borte? Svaret er **halveringstid**." },
+    { t: "I 1986 falt det regn over Norge med stoffer fra ulykken i Tsjornobyl (ofte skrevet Tsjernobyl). Fram til 2019 måtte over to millioner sauer spise rent fôr en periode før slakting. Stoffene finnes fortsatt i jord og sopp. Hvorfor blir de ikke borte? Svaret er **halveringstid**." },
     { t: "Noen atomkjerner har en ustabil blanding av protoner og nøytroner. Før eller siden forandrer de seg, og da sender de ut stråling. Slike stoffer er **radioaktive**. Trykk i kjernekartet: Bare de svarte kjernene er stabile.", f: F.bilde("kjernekart", { utforsk: true }) },
     { t: "Det finnes tre hovedtyper. Trykk på delene, og se hva som stopper hver av dem. **Alfa** stoppes av et ark, men gjør mest skade hvis kilden er **inni** kroppen. **Gamma** går langt, men gir mindre skade per centimeter.", f: F.bilde("radioaktiv", { utforsk: true }) },
     { t: "Hva skjer i kjernen? Ved **alfa** mister den 2 protoner og 2 nøytroner. Ved **beta** blir et nøytron til et proton, og et elektron sendes ut. Endres antall protoner, blir det et **nytt grunnstoff**. Ved gamma sender kjernen bare ut energi.", f: F.tabell([["Type", "Protoner", "Massetall"], ["alfa", "2 færre", "4 mindre"], ["beta", "1 mer", "uendret"], ["gamma", "uendret", "uendret"]]) },
@@ -285,7 +285,7 @@ lag({
 0 # kalium-40 i mat og kropp # Alle som spiser, har litt kalium-40 i seg.
 0 # uran i granitt
 1 # røntgen på sykehuset
-1 # cesium fra Tsjernobyl
+1 # cesium fra Tsjornobyl
 1 # stråling fra et kjernekraftverk
 1 # radioaktivt legemiddel` },
     { n: [2, 5], sp: "Hva slags beskyttelse er dette?", k: ["Kortere tid", "Større avstand", "Skjerming"], hint: "Endres klokka, plassen eller veggen?", t: `

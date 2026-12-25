@@ -37,7 +37,7 @@ Begge kan bytte bremser. Bare den ene får kunden tilbake.`,
   { navn: "Fra jobben til karakteren", inn: [
     `På yrkesfag har du naturfag i ett år, og du får **én standpunktkarakter**. Den sier hva du kan *når kurset er ferdig*, vist på flere måter: skriftlig, muntlig og praktisk. En dårlig prøve i oktober er ikke en dom. Kan du det i mai, kan du det.
 
-Noen elever trekkes i tillegg ut til eksamen. Den er **muntlig-praktisk med forberedelsesdel**. Skolen eller fylket lager og vurderer den lokalt, så detaljene er ulike. Hvor lang tid du får, og hvilke hjelpemidler som er lov, også kunstig intelligens, er det læreren din som vet. Spør tidlig, og skriv ned svaret. Går du opp som privatist, er det samme eksamensform.
+Noen elever trekkes i tillegg ut til eksamen. Den er **muntlig-praktisk med forberedelsesdel**. Skolen eller fylket lager og vurderer den lokalt, så detaljene er ulike. Hvor lang tid du får, og hvilke hjelpemidler som er lov, også kunstig intelligens, er det læreren din som vet. Spør tidlig, og skriv ned svaret. Går du opp som privatist, er eksamen også muntlig-praktisk, men fylket avgjør om du får forberedelsesdel. Slik var reglene i 2026. De kan endres, og det som gjelder nå, står på udir.no.
 
 ### Velg noe du har luktet på
 

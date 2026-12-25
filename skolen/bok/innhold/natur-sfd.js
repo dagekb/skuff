@@ -139,7 +139,7 @@ Hva med det som er tyngre enn jern? Det må lages der det er enormt mange løse 
 Gullet i en giftering er altså sannsynligvis laget i en slik kollisjon, før sola ble til.`,
     { f: F.bilde("nukleosyntese", { navn: true, anim: false }), t: "Hvor grunnstoffene i periodesystemet er laget." },
     { tab: [["Grunnstoff i kroppen", "Andel av massen", "Laget i"], ["oksygen", "65 %", "tunge stjerner"], ["karbon", "18 %", "stjerner av begge slag"], ["hydrogen", "10 %", "big bang"], ["nitrogen", "3 %", "mest stjerner som sola"], ["kalsium", "1,5 %", "supernovaer"], ["jern", "0,006 %", "supernovaer og hvite dverger som eksploderer"], ["jod", "0,00002 %", "mest nøytronstjerner som kolliderer"]], t: "Et menneske etter opprinnelse. Teller du *atomer* i stedet for masse, er over 60 % hydrogen." },
-    `Hydrogenet i deg er nesten like gammelt som universet. Protonene ble til i det første sekundet, og har siden vært med på det meste. Jern gjør at blodet kan frakte oksygen. Jod trengs i stoffskiftet. Uten eksploderende stjerner ville du manglet begge.
+    `Hydrogenet i deg er nesten like gammelt som universet. Protonene ble til i det første sekundet, og har siden vært med på det meste. Jern gjør at blodet kan frakte oksygen. Jod trengs i stoffskiftet. Uten stjerner som eksploderer og kolliderer, ville du manglet begge.
 
 ### Slik vet vi det
 

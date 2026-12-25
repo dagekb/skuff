@@ -191,7 +191,7 @@ Emil gir seg ikke helt. «Hva koster det egentlig, hvis vi betaler?»`,
 ### Det som blir igjen etter en fest
 
 Ellen har en ting til. Utenfor låven skal det stå leide toaletter.`,
-    { eks: "Norske renseanlegg regner med 12 gram nitrogen og 1,8 gram fosfor per person i døgnet. Det meste kommer fra kroppen. Hvor mye legger 250 gjester igjen på åtte timer, hvis det var jevnt fordelt over døgnet?", los: ["Åtte timer er en tredel av et døgn.", "Nitrogen: $12\\cdot250:3=1000$ gram, altså 1 kg.", "Fosfor: $1{,}8\\cdot250:3=150$ gram.", "Nitrogenet er nok til å gjødsle rundt 100 m² korn. I bekken er det nok til å gjøre den grønn."], navn: "Gjødsel fra gjestene" },
+    { eks: "Norske renseanlegg regner med 12 gram nitrogen per person i døgnet, det meste fra kroppen. Hvor mye legger 250 gjester igjen på åtte timer?", los: ["Åtte timer er en tredel av et døgn: $12\\cdot250:3=1000$ gram, altså 1 kg.", "Fosfor, 1,8 gram i døgnet, blir på samme måte 150 gram.", "Nitrogenet er nok til å gjødsle rundt 100 m² korn. I bekken er det nok til å gjøre den grønn."], navn: "Gjødsel fra gjestene" },
     `Samme atomer, to steder. I en tank som kjøres til renseanlegget, er de på vei tilbake i kretsløpet. Bak låven, der det er mørkt og køen er kort, er de forurensning. Derfor setter Ellen toalettene nær inngangen og med lys, og et av dem er stort nok til en rullestol.
 
 ### Blandede oppgaver`,
