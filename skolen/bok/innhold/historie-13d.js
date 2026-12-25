@@ -36,7 +36,7 @@ BOKER["historie-13"].mer = [...(BOKER["historie-13"].mer || []), () => [
   del: [
   /* ---------- 4A ---------- */
   { navn: "En konvolutt i arkivet", ferd: ["sf13-arbeider"], km: "KM904", antall: [1, 1, 1, 1, 1], inn: [
-    `4. desember 1916 gikk Karoline Emilie Larsen for å stemme ved kommunevalget i Kristiania. Hun var enke, hadde seks barn og arbeidet som vaskekone. Alle kvinner hadde hatt stemmerett ved kommunevalg siden 1910. Men i mantallet sto det at hennes stemmerett var *suspendert*. Hun hadde fått hjelp fra fattigkassa, og da mistet man stemmeretten.
+    `4. desember 1916 gikk Karoline Emilie Larsen for å stemme ved kommunevalget i Kristiania. Hun var enke, hadde seks barn og arbeidet som vaskekone. Alle kvinner hadde hatt stemmerett ved kommunevalg siden 1910. Men i manntallet sto det at hennes stemmerett var *suspendert*. Hun hadde fått hjelp fra fattigkassa, og da mistet man stemmeretten.
 
     Hun ville stemme likevel. Stemmeseddelen ble lagt i en konvolutt, og noen skrev utenpå at hun påsto at saken skulle være ordnet. Arbeiderpartiet klaget på vegne av henne og fem andre kvinner. Klagen gikk helt til Stortinget. Svaret var nei. Konvolutten ble lagt i arkivet, uåpnet.
 
