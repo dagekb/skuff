@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<script src="/pinmur.js?v=3" data-kode="spill"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Minesveiper</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f2dfab">
+<script src="/tema.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Saira+Stencil+One&display=swap">
+<link rel="stylesheet" href="stil.css?v=1">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="f0" viewBox="0 0 24 24"><path d="M7 3.500v17" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"/><path d="M8.500 3.500 20 8.500 8.500 13.500z" fill="currentColor"/></symbol>
+  <symbol id="f1" viewBox="0 0 24 24"><path d="M6 3.500v17" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"/><path d="M7.500 4H20l-3.500 4.700L20 13.500H7.500z" fill="currentColor"/></symbol>
+  <symbol id="mine" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/><circle cx="12" cy="12" r="6.500" fill="currentColor"/><circle cx="9.800" cy="9.600" r="1.700" fill="var(--glans,#fff)"/></symbol>
+  <symbol id="bombe" viewBox="0 0 24 24"><circle cx="10" cy="14.500" r="7.500" fill="currentColor"/><path d="m14.500 8.500 2-2M17 6.500c1-2.500 3-2 4.500-3.500" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/><circle cx="7.500" cy="12" r="1.600" fill="var(--glans,#fff)"/></symbol>
+</defs></svg>
+<header>
+  <a class="tilbake" href="/spill/">← Spill</a>
+  <h1>Minesveiper</h1>
+  <div class="faner" role="group" aria-label="Hvem vil du spille mot?">
+    <button id="fPc" aria-pressed="true">Mot datamaskinen</button>
+    <button id="fVenn" aria-pressed="false">Mot en venn</button>
+  </div>
+  <div class="verktoy">
+    <button class="ikon" id="hjelpKn" aria-label="Slik spiller du"><svg class="ik" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.500"/><path d="M9.200 9.300a2.900 2.900 0 1 1 4 2.700c-.8.4-1.200 1-1.200 1.900M12 17v.1"/></svg></button>
+    <button class="ikon" id="lydKn" aria-pressed="true" aria-label="Lyd"><svg class="ik" viewBox="0 0 24 24"><path d="M4 9.500v5h4l5 4.500V5L8 9.500z"/><path id="lydPa" d="M16.500 9a4.500 4.500 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/><path id="lydAv" d="m17 9.500 5 5m0-5-5 5" hidden/></svg></button>
+    <button class="ikon tema" type="button" data-temabryter hidden><svg class="ik maane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500z"/></svg><svg class="ik sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg></button>
+  </div>
+</header>
+<main id="hoved">
+  <section id="bordet" aria-label="Brettet">
+    <div id="tavle">
+      <div class="lag l0" id="lag0"><svg class="fl" aria-hidden="true"><use href="#f0"/></svg><div class="hvem"><b></b><small></small></div><svg class="bo" aria-hidden="true"><use href="#bombe"/></svg><strong>0</strong></div>
+      <div class="midt"><svg aria-hidden="true"><use href="#mine"/></svg><strong id="igjen">51</strong><small id="maal">først til 26</small></div>
+      <div class="lag l1" id="lag1"><strong>0</strong><svg class="bo" aria-hidden="true"><use href="#bombe"/></svg><div class="hvem"><b></b><small></small></div><svg class="fl" aria-hidden="true"><use href="#f1"/></svg></div>
+    </div>
+    <div id="ramme"><div id="brett" role="group" aria-label="Rutene. Bruk piltastene, og Enter for å åpne."></div></div>
+    <div id="rad">
+      <div id="hode"><p id="status" role="status">Din tur</p><p id="under"></p></div>
+      <button class="kn" id="bombeKn" aria-pressed="false"><svg aria-hidden="true"><use href="#bombe"/></svg><span>Bombe</span></button>
+    </div>
+  </section>
+  <aside id="ark">
+    <div id="lobby" class="blokk" hidden>
+      <div><label for="navn">Navnet ditt</label><input id="navn" maxlength="14" autocomplete="nickname" placeholder="Spiller"></div>
+      <hr>
+      <h2>Lag et rom</h2>
+      <div class="to">
+        <div><span class="lab" id="l1">Brett</span><div class="valg" id="romstr" role="group" aria-labelledby="l1"><button data-v="l">16 × 16</button><button data-v="s">10 × 10</button></div></div>
+        <div><span class="lab" id="l2">Hvem begynner?</span><div class="valg" id="romstart" role="group" aria-labelledby="l2"><button data-v="h">Jeg</button><button data-v="j">Den andre</button><button data-v="?">Tilfeldig</button></div></div>
+      </div>
+      <button class="kn hoved" id="lagRom">Lag rom og få en kode</button>
+      <hr>
+      <h2>Har du fått en kode?</h2>
+      <form id="kodeskjema"><label for="kode">Romkode, fem tall</label><div class="kodefelt"><input id="kode" inputmode="numeric" maxlength="7" autocomplete="off" placeholder="12345"><button class="kn hoved">Bli med</button></div></form>
+      <div id="tidligere" hidden><span class="lab">Fortsett i et rom du har vært i</span><div class="knapper" id="romliste"></div></div>
+    </div>
+    <p id="kontakt" role="status" hidden>Mistet kontakten. Prøver igjen …</p>
+    <p id="nettfeil" role="alert" hidden></p>
+    <div id="billett" hidden><span>Romkode</span><strong id="kodevis"></strong><button class="kn hoved" id="kopier">Del lenken</button><p>Send lenken, eller la den andre åpne skuff.no/spill/minesveiper, velge «Mot en venn» og skrive koden. Ingen trenger å logge inn.</p></div>
+    <div class="knapper" id="pcKn"><button class="kn" id="tips">Tips</button><button class="kn" id="giopp">Gi opp</button><button class="kn hoved" id="nytt">Nytt spill</button></div>
+    <div class="knapper" id="nettKn" hidden><button class="kn hoved" id="omkamp">Omkamp</button><button class="kn" id="giopp2">Gi opp</button><button class="kn" id="forlat">Forlat rommet</button></div>
+    <div id="oppsett" class="blokk">
+      <div><label for="nivaa">Motstander</label><select id="nivaa"></select></div>
+      <div class="to">
+        <div><span class="lab" id="l3">Brett</span><div class="valg" id="pcstr" role="group" aria-labelledby="l3"><button data-v="l">16 × 16</button><button data-v="s">10 × 10</button></div></div>
+        <div><span class="lab" id="l4">Hvem begynner?</span><div class="valg" id="pcstart" role="group" aria-labelledby="l4"><button data-v="h">Jeg</button><button data-v="j">Maskinen</button><button data-v="?">Tilfeldig</button></div></div>
+      </div>
+    </div>
+    <div id="loggen"><h2>Loggbok</h2><ol id="logg" tabindex="0" aria-label="Loggbok, nyeste øverst"></ol></div>
+  </aside>
+</main>
+<div id="lupe" aria-hidden="true" hidden></div>
+<dialog id="hjelp" aria-labelledby="hj">
+  <h2 id="hj">Slik spiller du</h2>
+  <p>Her skal du <b>finne</b> minene, ikke unngå dem. Dere leter på det samme brettet.</p>
+  <ul>
+    <li><b>Finner du en mine</b>, får du ett poeng og fortsetter.</li>
+    <li><b>Bommer du</b>, åpnes ruta, og turen går til den andre.</li>
+    <li><b>Tallet i en rute</b> sier hvor mange av de åtte rutene rundt som har en mine. Det ser dere begge, så en bom kan hjelpe motstanderen.</li>
+    <li><b>Bomben</b> åpner 5 × 5 ruter på en gang. Du har én, og kan bare bruke den når du ligger under.</li>
+    <li><b>Det er 51 miner</b> på det store brettet, og den som først har 26, vinner. På det lille er det 21, og først til 11.</li>
+  </ul>
+  <p>På mobil: hold fingeren på brettet, så får du en lupe. Skyv til riktig rute og slipp. Vil du angre, skyver du ut av brettet.</p>
+  <form method="dialog"><button class="kn hoved">Skjønner</button></form>
+</dialog>
+<script src="motor.js?v=1"></script>
+<script src="spill.js?v=1"></script>
+</body>
+</html>

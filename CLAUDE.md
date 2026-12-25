@@ -403,8 +403,8 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 
 
 ## Spill (skuff.no/spill/)
-- Spillportal for familien, alt på én mobil (Flagg, Mattestykker og Sjakk også på hver sin enhet). `spill/index.html` er portalen med kort til hvert spill.
-- Spillene: `imposter/`, `hva-er-jeg/`, `pantomime/`, `sannhet-eller-utfordring/`, `stopp-dans/`, `mest-sannsynlig/`,
+- Spillportal for familien, alt på én mobil (Flagg, Mattestykker, Sjakk og Minesveiper også på hver sin enhet). `spill/index.html` er portalen med kort til hvert spill.
+- Spillene: `sjakk/`, `minesveiper/`, `imposter/`, `hva-er-jeg/`, `pantomime/`, `sannhet-eller-utfordring/`, `stopp-dans/`, `mest-sannsynlig/`,
   `reaksjon/`, `skattejakt/`, `kjenner-du-meg/` (210 samtalekort for familien), `puslespill/`, `flagg/` og `matte/`.
   Legges et spill til, må det også inn i portalen.
 - Felles filer: `spill/felles.css` (farger, knapper, kort; hvert spill setter `--bg` og `--aksent`), `spill/felles.js`
@@ -484,6 +484,20 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   Rom der ingen ble med, slettes etter et døgn, andre 30 dager etter at de sist var i bruk, når noen lager et nytt.
 - localStorage `skuff-sjakk-v1` (valg og partiet mot datamaskinen) og `skuff-sjakk-rom` (rom man er med i), sessionStorage `skuff-sjakk-fane`. Ingen mynter.
 - `node spill/sjakk/test.js` prøver alt i ekte nettlesere mot tjenesten på port 8099, med `varsel_opphav` = `http://localhost:8098` i `_config.php`.
+
+### Minesveiper (skuff.no/spill/minesveiper/)
+- Eieren ba om det 25. desember 2026: «det minesveiper-spillet som var på msn før i gamle dager», mot datamaskinen og mot andre «på samme måte som sjakk». To spillere leter etter
+  minene på det samme brettet: funn gir poeng og ny tur, bom sender turen videre. 16 x 16 med 51 miner (først til 26) eller 10 x 10 med 21 (først til 11).
+  Bomben åpner 5 x 5 ruter, én gang per spiller, bare når man ligger under; finner den en mine, fortsetter man. Bombereglene er etter hukommelsen, ikke fra en kilde.
+- `motor.js` er reglene (`Stilling`) og datamaskinen. Den kjører i en egen tråd og virker i Node. Datamaskinen får bare det som er synlig (`synlig()`), aldri kartet. `analyser()` teller
+  nøyaktig hvor minene kan ligge, og «Mester» tar også hensyn til hva en bom røper. `spill.js` er siden, `stil.css` utseendet (sjøkart). Øk `?v=` i `index.html` og ved `new Worker` i `spill.js`.
+- Et trekk er «34» (åpne rute 34) eller «b34» (bombe). Kartet er ett tegn per rute: x er mine, 0–8 tallet, og . er noe vi ikke vet.
+- Rommene er `webhotell/onskeliste/minerom.php` (tabell `mi_rom`, skjemanummer `mi_skjema`). I motsetning til sjakken er det tjenesten som legger minene og avgjør trekkene. Den skal aldri
+  sende noe om skjulte ruter før partiet er over, ellers kan man lese fasiten i nettleseren. Reglene står både i PHP og i `motor.js`: endres de ett sted, må de endres begge.
+  Romkode, delt lenke, tilskuere, «samme navn får plassen tilbake» og sletting er som i Sjakk.
+- På mobil er rutene små: fingeren skyver med en lupe, ruta åpnes når man slipper, og man angrer ved å skyve ut av brettet.
+- localStorage `skuff-mine-v1` (valg og spillet mot datamaskinen) og `skuff-mine-rom`, sessionStorage `skuff-mine-fane`. Ingen mynter.
+- `node spill/minesveiper/test.js` prøver alt. `motor` virker uten noe mer, `tjeneste` spiller hele partier mot PHP-koden og sjekker at begge er enige, og resten er ekte nettlesere.
 
 ## Barnas side (skuff.no/barn/)
 - Barnets eget sted på iPaden (eieren ba om lærespill med belønning og mer struktur 22. desember 2026): Hjem, Min dag, Klokka, Netter og

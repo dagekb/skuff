@@ -1,0 +1,140 @@
+/* Minesveiper: et sjøkart. Skjulte ruter er vann, tallene er dybdetall, og rammen er gradestokken langs kanten av kartet. */
+:root{color-scheme:light;--bg:#f2dfab;--kyst:#e3c988;--blekk:#0f2f3a;--svak:#4d6166;--papir:#fffdf5;--strek:#d9cfae;--felt:#fff;
+--sjo:#3b9bb3;--sjol:#66bccf;--sjom:#2c8199;--bunn:#fbf8ec;--rute:#cfd8cd;--r0:#cf241d;--r1:#1c4fc4;--gul:#ffcf33;--fare:#b3190f;
+--t1:#1f5fd0;--t2:#1f7a3a;--t3:#c8281f;--t4:#2a2a8c;--t5:#8a2a12;--t6:#0c6f7b;--t7:#1b1b1b;--t8:#5f5f5f}
+@media(prefers-color-scheme:dark){:root:not([data-tema="lys"]){color-scheme:dark;--bg:#0a1c24;--kyst:#12303a;--blekk:#eaf3ef;--svak:#a4babb;--papir:#11303b;--strek:#28505d;--felt:#0a1c24;
+--sjo:#23708a;--sjol:#3a8da8;--sjom:#195469;--bunn:#0b232c;--rute:#1d4250;--r0:#d63a32;--r1:#3567e6;--fare:#ffa198;
+--t1:#7db4ff;--t2:#7fdc97;--t3:#ff8f86;--t4:#bdb9ff;--t5:#ffb27a;--t6:#6fe0e6;--t7:#f0f0f0;--t8:#b5c1c6}}
+:root[data-tema="mork"]{color-scheme:dark;--bg:#0a1c24;--kyst:#12303a;--blekk:#eaf3ef;--svak:#a4babb;--papir:#11303b;--strek:#28505d;--felt:#0a1c24;
+--sjo:#23708a;--sjol:#3a8da8;--sjom:#195469;--bunn:#0b232c;--rute:#1d4250;--r0:#d63a32;--r1:#3567e6;--fare:#ffa198;
+--t1:#7db4ff;--t2:#7fdc97;--t3:#ff8f86;--t4:#bdb9ff;--t5:#ffb27a;--t6:#6fe0e6;--t7:#f0f0f0;--t8:#b5c1c6}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;color:var(--blekk);background:var(--bg);font:500 17px/1.45 Barlow,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+/* høydekurver på land */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+radial-gradient(ellipse 60% 46% at 100% 100%,transparent 60%,var(--kyst) 60.200%,transparent 60.700%,transparent 72%,var(--kyst) 72.200%,transparent 72.700%,transparent 86%,var(--kyst) 86.200%,transparent 86.700%),
+radial-gradient(ellipse 52% 40% at 0 0,transparent 62%,var(--kyst) 62.200%,transparent 62.700%,transparent 76%,var(--kyst) 76.200%,transparent 76.700%,transparent 92%,var(--kyst) 92.200%,transparent 92.700%)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0;touch-action:manipulation}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid var(--gul);outline-offset:2px;box-shadow:0 0 0 2px var(--blekk)}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;max-width:1180px;margin:0 auto;padding:12px 16px 6px}
+.tilbake{color:var(--svak);text-decoration:none;font-weight:700;min-height:44px;display:flex;align-items:center;width:100%;margin-bottom:-14px}
+.tilbake:hover{color:var(--blekk)}
+h1{margin:0;font:400 38px/1 "Saira Stencil One",Barlow,sans-serif}
+h2{margin:0;font-size:19px;line-height:1.2;font-weight:700}
+.faner{display:flex;border:2px solid var(--blekk);border-radius:10px;overflow:hidden;background:var(--papir)}
+.faner button{min-height:44px;padding:0 16px;font-weight:700}
+.faner button[aria-pressed=true]{background:var(--blekk);color:var(--bg)}
+.faner button:focus-visible{outline-offset:-5px;box-shadow:none}
+.verktoy{margin-left:auto;display:flex}
+.ikon{width:44px;height:44px;display:grid;place-items:center;border-radius:10px}
+.ikon:hover{background:var(--kyst)}
+.ik{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.200;stroke-linecap:round;stroke-linejoin:round}
+.tema[aria-pressed="true"] .maane,.tema[aria-pressed="false"] .sol{display:none}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,350px);gap:clamp(18px,3vw,40px);max-width:1180px;margin:0 auto;padding:8px 16px 40px;align-items:start}
+#bordet{width:min(100%,max(300px,calc(100vh - 262px)));justify-self:end}
+
+/* poengtavla: den som er i tur, har fylt farge */
+#tavle{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;margin-bottom:10px}
+.lag{--f:var(--r0);display:flex;align-items:center;gap:8px;min-height:60px;padding:4px 10px;border:3px solid var(--f);border-radius:10px;background:var(--papir);transition:background .2s,color .2s}
+.lag.l1{--f:var(--r1);justify-content:flex-end;text-align:right}
+.lag .hvem{flex:1;line-height:1.150}
+.lag .hvem b{display:block;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lag .hvem small{display:block;font-size:14px;color:var(--svak);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lag strong{font:400 36px/1 "Saira Stencil One",Barlow,sans-serif;min-width:1.150em;text-align:center}
+.lag svg{flex:none;width:28px;height:28px;color:var(--f)}
+.lag .bo{width:20px;height:20px;color:var(--blekk);--glans:var(--papir)}
+.lag.brukt .bo{opacity:.18}
+.lag.tur{background:var(--f);color:#fff}.lag.tur svg,.lag.tur .hvem small{color:#fff}.lag.tur .bo{--glans:var(--f)}
+.midt{display:grid;grid-template-columns:auto auto;align-content:center;align-items:center;justify-content:center;column-gap:4px;line-height:1;text-align:center}
+.midt svg{width:20px;height:20px;--glans:var(--bg)}
+.midt strong{font:400 26px/1 "Saira Stencil One",Barlow,sans-serif}
+.midt small{grid-column:1/-1;font-size:14px;font-weight:600;color:var(--svak);margin-top:3px;white-space:nowrap}
+
+/* gradestokken: ett svart og ett hvitt felt per rute */
+#ramme{--n:16;--k:9px;--z:repeating-linear-gradient(90deg,var(--blekk) 0 calc(100%/var(--n)),var(--papir) 0 calc(200%/var(--n)));--zl:repeating-linear-gradient(180deg,var(--blekk) 0 calc(100%/var(--n)),var(--papir) 0 calc(200%/var(--n)));
+position:relative;padding:var(--k);border:2px solid var(--blekk);border-radius:3px;background:
+var(--z) var(--k) 0/calc(100% - 2*var(--k)) calc(var(--k) - 3px) no-repeat,var(--z) var(--k) 100%/calc(100% - 2*var(--k)) calc(var(--k) - 3px) no-repeat,
+var(--zl) 0 var(--k)/calc(var(--k) - 3px) calc(100% - 2*var(--k)) no-repeat,var(--zl) 100% var(--k)/calc(var(--k) - 3px) calc(100% - 2*var(--k)) no-repeat,var(--papir)}
+#brett{container-type:inline-size;position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));aspect-ratio:1;outline:2px solid var(--blekk);background:var(--rute);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#brett.kan{touch-action:none;cursor:crosshair}
+.r{display:grid;place-items:center;aspect-ratio:1;cursor:inherit;border-radius:0;font:700 calc(66cqw/var(--n))/1 Barlow,sans-serif;box-shadow:inset -1px -1px 0 var(--rute);background:var(--bunn);overflow:hidden}
+.r svg{width:80%;height:80%;pointer-events:none}
+.r.sk{background:var(--sjo);box-shadow:inset 0 calc(6cqw/var(--n)) 0 var(--sjol),inset -1px -1px 0 var(--sjom)}
+.r.t1{color:var(--t1)}.r.t2{color:var(--t2)}.r.t3{color:var(--t3)}.r.t4{color:var(--t4)}.r.t5{color:var(--t5)}.r.t6{color:var(--t6)}.r.t7{color:var(--t7)}.r.t8{color:var(--t8)}
+.r.m0{background:var(--r0);color:#fff}.r.m1{background:var(--r1);color:#fff}
+.r.glemt{color:var(--blekk);--glans:var(--sjo)}
+#brett.kan .r.sk.sikte,#lupe .sikte,.r.sk.omr,#lupe .omr{background:var(--gul);box-shadow:inset 0 0 0 2px var(--blekk)}
+.r.omr:not(.sk){background:color-mix(in srgb,var(--gul) 45%,var(--bunn))}.r.omr:is(.m0,.m1){background:color-mix(in srgb,var(--gul) 35%,var(--r0))}.r.m1.omr{background:color-mix(in srgb,var(--gul) 25%,var(--r1))}
+.r.venter{background:var(--sjol);animation:puls .7s infinite alternate}
+.r.siste{outline:3px solid var(--gul);outline-offset:-3px;z-index:1}
+.r.hint{background:var(--gul);animation:puls .6s 4 alternate}
+.r:focus-visible{outline:3px solid var(--gul);outline-offset:-3px;z-index:2;box-shadow:inset 0 0 0 5px var(--blekk)}
+.r.ny{animation:dukk .24s ease-out backwards}
+.r.fant{animation:fant .38s cubic-bezier(.3,1.600,.5,1) backwards;z-index:1}
+@keyframes dukk{from{background:var(--sjo);color:transparent;transform:scale(.8)}}
+@keyframes fant{from{transform:scale(.2);opacity:0}60%{transform:scale(1.300)}}
+@keyframes puls{to{filter:brightness(1.150)}}
+.smell{position:absolute;pointer-events:none;z-index:4;border-radius:50%;background:radial-gradient(circle,#fff 0 18%,var(--gul) 34%,#ff7a1a 56%,transparent 70%);animation:smell .55s ease-out forwards}
+@keyframes smell{from{transform:scale(.2);opacity:1}60%{opacity:.95}to{transform:scale(1.700);opacity:0}}
+#lupe{position:fixed;z-index:20;width:158px;height:158px;border:4px solid var(--blekk);border-radius:50%;overflow:hidden;pointer-events:none;background:var(--kyst);box-shadow:0 6px 0 rgba(0,0,0,.25);display:grid;grid-template-columns:repeat(5,30px);grid-auto-rows:30px;--n:1}
+#lupe .r{font-size:21px;box-shadow:inset -1px -1px 0 var(--rute);animation:none!important}#lupe .r.sk{box-shadow:inset 0 2px 0 var(--sjol),inset -1px -1px 0 var(--sjom)}#lupe .r.siste{outline:0}
+
+#rad{display:flex;align-items:center;gap:12px;margin-top:12px;min-height:56px}
+#hode{flex:1}
+main.lobby #rad{display:none}
+#status{margin:0;font-size:23px;line-height:1.150;font-weight:700}
+#under{margin:2px 0 0;line-height:1.300;color:var(--svak)}
+.kn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:8px 16px;border:2px solid var(--blekk);border-radius:10px;font-weight:700;line-height:1.150;background:var(--papir)}
+.kn:hover:not(:disabled){background:var(--kyst)}
+.kn:active:not(:disabled){transform:translateY(1px)}
+.kn.hoved{background:var(--blekk);color:var(--bg)}.kn.hoved:hover:not(:disabled){background:var(--blekk);opacity:.88}
+.kn:disabled{opacity:.45}
+.kn.sikker{background:var(--fare);border-color:var(--fare);color:var(--papir)}
+#bombeKn svg{width:24px;height:24px;--glans:var(--papir)}
+#bombeKn[aria-pressed=true]{background:var(--gul);color:#0f2f3a;border-color:#0f2f3a}#bombeKn[aria-pressed=true] svg{--glans:var(--gul)}
+#ark{display:grid;gap:18px;padding:20px 18px;border:2px solid var(--blekk);border-radius:12px;background:var(--papir)}
+.blokk{display:grid;gap:14px}
+.to{display:grid;gap:14px}
+label,.lab{display:block;margin-bottom:5px;font-size:15px;font-weight:600;color:var(--svak)}
+input,select{width:100%;min-height:46px;padding:8px 12px;border:2px solid var(--blekk);border-radius:10px;background:var(--felt);font-weight:600}
+input::placeholder{color:var(--svak);opacity:.7}
+hr{width:100%;margin:4px 0;border:0;border-top:2px solid var(--strek)}
+.valg{display:flex;border:2px solid var(--blekk);border-radius:10px;overflow:hidden}
+.valg button{flex:1 1 auto;min-height:44px;padding:4px 8px;font-weight:700;line-height:1.150}
+.valg button+button{border-left:2px solid var(--blekk)}
+.valg button[aria-pressed=true]{background:var(--blekk);color:var(--papir)}
+.valg button:focus-visible{outline-offset:-5px;box-shadow:none}
+.kodefelt{display:flex;gap:10px}
+#kode{flex:1;text-align:center;letter-spacing:.140em;font-size:22px;font-weight:700}
+.knapper{display:flex;flex-wrap:wrap;gap:8px}.knapper .kn{flex:1 1 auto}
+#kontakt{margin:0;padding:8px 12px;border-radius:8px;background:var(--gul);color:#0f2f3a;font-weight:700}
+#nettfeil{margin:0;color:var(--fare);font-weight:700}
+#billett{display:grid;gap:8px;justify-items:center;text-align:center;padding:16px;border-radius:10px;background:var(--sjo);background:color-mix(in srgb,var(--sjo) 24%,var(--papir))}
+#billett span{font-weight:600}#billett strong{font:400 54px/1 "Saira Stencil One",Barlow,sans-serif;letter-spacing:.040em}
+#billett p{margin:4px 0 0;font-size:16px;line-height:1.350}
+#loggen{display:grid;gap:8px}
+#logg{margin:0;padding:0;list-style:none;max-height:210px;overflow:auto;font-size:16px}
+#logg li{display:flex;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid var(--strek)}
+#logg svg{flex:none;width:20px;height:20px;color:var(--r0)}#logg .l1 svg{color:var(--r1)}
+#logg p{margin:0;color:var(--svak)}
+dialog{width:min(92vw,500px);max-height:88vh;padding:22px;border:3px solid var(--blekk);border-radius:12px;background:var(--papir);color:var(--blekk)}
+dialog::backdrop{background:rgba(5,25,33,.6)}
+dialog p{margin:10px 0}dialog ul{margin:10px 0;padding-left:20px}dialog li{margin:7px 0}
+dialog h2{font:400 26px/1.100 "Saira Stencil One",Barlow,sans-serif}
+@media(max-width:819px),(max-width:1000px) and (orientation:portrait){
+ main{grid-template-columns:minmax(0,1fr);gap:16px;padding-top:2px}
+ #bordet{justify-self:center;width:min(100%,max(300px,calc(100vh - 300px)))}
+ main.lobby #ark{order:-1}
+ #ark{width:100%;max-width:640px;justify-self:center}
+}
+@media(min-width:560px){dialog{padding:28px}}
+@media(max-width:480px){
+ h1{font-size:30px}.faner{order:3;width:100%}.faner button{flex:1;padding:0 6px}header{padding-inline:10px}main{padding-inline:8px}
+ #ramme{--k:6px;border-width:1px}#tavle{gap:6px;margin-bottom:8px}.lag strong{font-size:32px;grid-area:p}.lag .fl{display:none}.lag .hvem{display:contents}
+ .lag{display:grid;grid-template:"n n p" auto "bo sm p" auto/auto minmax(0,1fr) auto;align-content:center;gap:1px 6px;min-height:56px;padding:3px 8px;border-width:2px;line-height:1.150}.lag.l1{grid-template:"p n n" auto "p sm bo" auto/auto minmax(0,1fr) auto}
+ .lag .hvem b{grid-area:n;font-size:16px}.lag .hvem small{grid-area:sm}.lag .bo{grid-area:bo;width:18px;height:18px}#rad{padding-inline:4px;margin-top:10px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.smell{display:none}}
