@@ -185,9 +185,10 @@ Det er forskjellen på en god historie og en teori. Historien forklarer det du h
 
 I tillegg peker flere uavhengige spor samme vei: Hvaler har rester av hoftebein. Sjimpanser og mennesker har rundt 98,8 % likt DNA der det kan sammenlignes. Alt liv bruker nesten den samme kodontabellen. Og evolusjon kan måles mens den skjer, hos harer, finker og bakterier.
 
-### En art blir til to`,
+### En art blir til to
+
+Skilles en bestand i to, samler hver del opp sine egne mutasjoner og sitt eget utvalg. Møtes de igjen etter lang nok tid, kan de kanskje ikke få fruktbare unger sammen. Da er de to arter. Tilfeldigheter teller også: Etter bare fire harer er mye variasjon borte fra starten av. Slike rene lotterier heter **genetisk drift** og betyr mest i små bestander.`,
     { f: F.bilde("artsdanning", { navn: true, anim: false }), t: "Det som skal til, er tid hver for seg." },
-    `Skilles en bestand i to, samler hver del opp sine egne mutasjoner og sitt eget utvalg. Møtes de igjen etter lang nok tid, kan de kanskje ikke få fruktbare unger sammen. Da er de to arter. Tilfeldigheter teller også: Etter bare fire harer er mye variasjon borte fra starten av. Slike rene lotterier heter **genetisk drift** og betyr mest i små bestander.`,
     { feil: "«Harene ble grå fordi de trengte det.»", rett: "Behov lager ingen gener. Hadde ingen av de fire båret på allelet, ville harene vært hvite og lette å skyte til i dag, eller borte." },
     { feil: "«Den sterkeste overlever.»", rett: "Den som får flest unger som vokser opp, *der og da*. På Færøyene var det den kjedeligste fargen som vant." }
   ], oppg: [
@@ -200,7 +201,7 @@ I tillegg peker flere uavhengige spor samme vei: Hvaler har rester av hoftebein.
     { grad: 5, sp: "Grå er vikende, og hvit er dominant. På Færøyene forsvant hvit *helt*. Et skadelig vikende allel kan derimot overleve i tusenvis av år i en bestand. Forklar forskjellen, gjerne med krysningsskjema.", svar: "Et dominant allel synes alltid. Hver hvite hare viser fram allelet sitt og kan bli skutt, også Hh. Når den siste er borte, er allelet borte.\nEt vikende allel kan gjemme seg hos bærere som er friske. Får to bærere unger, er bare én av fire syk, og to av fire er nye bærere. Jo sjeldnere allelet er, desto større del av det ligger skjult, og utvalget når det ikke." },
     { grad: 5, sp: "En i klassen sier: «Evolusjon er *bare* en teori.» Skriv et svar på 80–120 ord som er vennlig, som forklarer hva ordet betyr i naturfag, og som bruker ett eksempel fra kapitlet. Ikke si at de er dumme.", svar: "Eksempel: «Jeg skjønner hvorfor det høres sånn ut, for til vanlig bruker vi *teori* om en gjetning. I naturfag er det nesten omvendt. Der er en hypotese et forslag, og en teori er en forklaring som har tålt mange forsøk på å felle den. Evolusjon sa for eksempel hvor gammelt berget måtte være for å finne et dyr mellom fisk og landdyr. Noen reiste dit og fant det. Den kan fortsatt bli bedre, slik den ble da man fant genene. Men det er ikke det samme som at alt er like sannsynlig. Tyngdekraften har også en teori, og den stoler du på hver gang du går i en trapp.»" }
   ] },
-  { navn: "Når stedet flytter seg", ferd: ["nfs-klima"], antall: [1, 1, 2, 2, 1], inn: [
+  { navn: "Når stedet flytter seg", ferd: ["nfs-klima"], antall: [1, 1, 2, 2, 0], inn: [
     `Harene fikk nytt klima fordi noen flyttet *dem*. Nå skjer det motsatte. Dyrene og plantene er der de alltid har vært, og klimaet flytter på seg under dem.
 
 Årsaken har du sett i kapittel 3 og 5: Vi slipper ut mer $\\text{CO}_2$ enn naturen rekker å ta opp, og varmen holdes igjen. Arktis varmes flere ganger så fort som resten av kloden, blant annet fordi hvit is som kaster lyset tilbake, blir til mørkt hav som tar det opp.

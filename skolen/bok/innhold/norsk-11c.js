@@ -36,7 +36,7 @@ Og hvis dere vil hjelpe: Det ligger en liste ved døra. Skriv navnet ditt på ve
 
 Så kan jeg en gang få vite hvordan filmen slutter.`;
 // Et argument som et hus: tak, vegger og grunnmur. En vegg uten grunnmur er tegnet med stiplet strek
-const hus11 = () => ark11(640, 372, p11("M320 14L604 128H36z", BLA11) + t11(320, 82, "Påstand", { s: 17, f: "#fff", v: 500 }) + t11(320, 108, "Ansett en samisklærer, ikke bare sett opp skilt", { s: 18, f: "#fff", v: 700 }) +
+const hus11 = () => ark11(640, 372, p11("M320 14L604 128H36z", BLA11) + t11(320, 82, "Påstand", { s: 17, f: "#fff", v: 500 }) + t11(320, 108, "Skilt og lærer, ikke bare skilt", { s: 18, f: "#fff", v: 700 }) +
   r11(66, 134, 242, 116, OKER11, 3) + t11(187, 160, "Begrunnelse 1", { s: 17, f: "#fff", v: 500 }) + ["Elever får ikke", "opplæringen de har", "rett til"].map((l, i) => t11(187, 186 + i * 23, l, { s: 18, f: "#fff", v: 700 })).join("") +
   r11(332, 134, 242, 116, OKER11, 3) + t11(453, 160, "Begrunnelse 2", { s: 17, f: "#fff", v: 500 }) + ["Skiltet kan bli noe", "de får i stedet", "for læreren"].map((l, i) => t11(453, 186 + i * 23, l, { s: 18, f: "#fff", v: 700 })).join("") +
   r11(66, 256, 242, 96, GRA11, 3) + t11(187, 282, "Belegg", { s: 17, f: "#fff", v: 500 }) + ["Sju har bedt om det.", "To står på liste."].map((l, i) => t11(187, 308 + i * 23, l, { s: 18, f: "#fff", v: 700 })).join("") +
@@ -74,12 +74,12 @@ Når to mennesker krangler lenge uten å komme noen vei, er det ofte hjemmelen d
       { tab: [["Påstand og belegg", "Dette gjelder bare hvis …"], ["Odd: Et navn er nok, for ambulansen må finne fram.", "… tre navn gjør skiltet vanskeligere å lese."], ["Henry: Navnet skal opp, for det er i bruk.", "… bruk gir et navn rett til å stå på et skilt."], ["En mor: Skiltet kan vente, for skoletaket lekker.", "… kommunen ikke kan gjøre begge deler."]], t: "Tre argumenter fra høsten, og den usagte tanken i hvert av dem." },
       `### En lærer skriver, 1917
 
-Elle Marit var ikke den første læreren som skrev om dette. Selam fant et av de skarpeste argumentene i en over hundre år gammel bok. Anders Larsen (1870–1949) var sjøsame fra Kvænangen, lærer i Finnmark og hadde vært redaktør for den samiske avisa *Sagai Muittalægje*. På denne tida skulle undervisningen foregå på norsk, også for barn som ikke forstod det. Larsen skrev en artikkel om saken i boka *Fornorskningen i Finmarken*.`,
+Elle Marit var ikke den første læreren som skrev om dette. Selam fant et av de skarpeste argumentene i en over hundre år gammel bok. Anders Larsen (1870–1949) var sjøsame fra Kvænangen, lærer i Finnmark og hadde vært redaktør for den samiske avisa *Sagai Muittalægje*. På denne tida skulle undervisningen foregå på norsk, også for barn som ikke forsto det. Larsen skrev en artikkel om saken i boka *Fornorskningen i Finmarken*.`,
       { les: "Fornorskningen i de nuværende skoler", av: "Anders Larsen, 1917. Utdrag med den opprinnelige skrivemåten", tekst: LARSEN },
       { visste: "I 1917 betydde *finn* same og *finsk* samisk i Finnmark. Det kan forvirre i dag, og ordet er nedsettende i mange sammenhenger. *Fornorskningen* skrives nå *fornorskingen*." },
       `Se på hva Larsen gjør, ett grep om gangen.
 
-**Han har flere slags belegg.** Tidligere i artikkelen regner han ut at omkring 66 prosent av de samiske barna i Finnmark ikke forstod annet enn samisk da de begynte på skolen. Så legger han sin egen erfaring ved siden av. Tallet viser at det gjelder mange. Erfaringen viser hvordan det er. Sammen er de sterkere enn hver for seg.
+**Han har flere slags belegg.** Tidligere i artikkelen regner han ut at omkring 66 prosent av de samiske barna i Finnmark ikke forsto annet enn samisk da de begynte på skolen. Så legger han sin egen erfaring ved siden av. Tallet viser at det gjelder mange. Erfaringen viser hvordan det er. Sammen er de sterkere enn hver for seg.
 
 **Han gir motstanderen det han skal ha.** Skoledirektør Thomassen var en av dem som drev fornorskingen hardest. Likevel begynner Larsen med å si hva han har fått til, og bruker ordet «fortjeneste». Først deretter kommer «Men». En leser som er på skoledirektørens side, har da ingen grunn til å slutte å lese.
 
@@ -220,7 +220,7 @@ Den som leser, kan gå tilbake. Den som hører, kan ikke det. Derfor må en appe
 ### Samme sak, tre mottakere
 
 Uka etter skulle Emre si det samme til fylkeskommunen. Da kunne han ikke bruke filmen.`,
-      { tab: [["Mottaker", "Hva de bryr seg om", "Åpning"], ["Elever", "Å slippe å gå midt i noe", "Hvor mange av dere har løpt fra en film før den var ferdig?"], ["Fylkes\u00adpolitikere", "Penger, og at tilbudet blir brukt", "Dere betaler i dag for en buss som går en time for tidlig."], ["Foreldre", "At ungene kommer trygt hjem", "Når bussen er gått, sitter seksten\u00adåringer på med hvem som helst."]], t: "Grunnen er den samme. Det første ordet i setningen er alltid mottakerens." },
+      { tab: [["Mottaker", "Hva de bryr seg om", "Åpning"], ["Elever", "Å slippe å gå midt i noe", "Hvor mange av dere har løpt fra en film før den var ferdig?"], ["Fylkes\u00adpolitikere", "Penger, og at tilbudet blir brukt", "Dere betaler i dag for en buss som går en time for tidlig."], ["Foreldre", "At ungene kommer trygt hjem", "Når bussen er gått, sitter seksten\u00adåringer på med hvem som helst."]], t: "Grunnen er den samme. Åpningen begynner der mottakeren er." },
       `### Stemme, blikk og ark
 
 Emre hadde et ark på størrelse med et spillkort. Der sto det sju ord: *film, 21.05, 31 km, fire, 22.35, lista, slutten*. Hele manuset lå hjemme. Leser du fra et fullt ark, ser du ned, og da forsvinner stemmen din i papiret. Har du bare stikkord, må du lage setningene mens du ser på folk, og de blir kortere av det.
@@ -235,7 +235,7 @@ Se på de tre åpningene en gang til. Emre lyver ikke for noen av dem. Alle tre 
     ], oppg: [
       { grad: 3, sp: "«Skiltet er stygt.» «Nei, det er viktig!» Hva er disse to uenige om? Er de i det hele tatt uenige?", svar: "De er ikke nødvendigvis uenige. Den ene uttaler seg om hvordan skiltet ser ut (smak), den andre om hva det betyr (verdi). Et skilt kan være stygt *og* viktig. De snakker forbi hverandre, og det beste ville vært et oppklarende spørsmål: «Mener du at det ikke bør stå der, eller at det burde sett annerledes ut?»" },
       { grad: 4, sp: "Emre sier «Skriv også om du bor rett rundt hjørnet. Særlig da.» Hvorfor sier han det? Hva gjør det med hans egen etos?", svar: "Han vil ha flest mulig navn, også fra dem som ikke har nytte av bussen selv. En støtte fra en som ikke tjener på saken, veier tyngre hos dem som skal bestemme. Samtidig viser han at han har tenkt på hvem som sitter i salen, og at han vet at han ber noen om en tjeneste. Det gjør ham tillitvekkende." },
-      { grad: 5, sp: "Skriv og hold en appell på ett til to minutter om saken i mappa di. Bestem først hvem som hører på, og hva de skal gjøre når du er ferdig. Be en tilhører svare på tre spørsmål: Hva ville jeg? Hvorfor? Hva kan du gjøre?", svar: "Kan tilhøreren svare på alle tre uten å lete, er appellen klar nok. Vanlige grunner til at det svikter: Ønsket kommer for seint eller er for vagt («vi må gjøre noe»), begrunnelsene er for mange, eller avslutningen innfører en ny sak. Fyll gjerne ut et skjema etterpå: etos, logos, patos, ønske, handling, og ett sted du snublet." }
+      { grad: 5, sp: "Skriv og hold en appell på ett til to minutter om saken i mappa di. Bestem først hvem som hører på, og hva de skal gjøre når du er ferdig. Be en tilhører svare på tre spørsmål: Hva ville jeg? Hvorfor? Hva kan du gjøre?", svar: "Kan tilhøreren svare på alle tre uten å lete, er appellen klar nok. Vanlige grunner til at det svikter: Ønsket kommer for sent eller er for vagt («vi må gjøre noe»), begrunnelsene er for mange, eller avslutningen innfører en ny sak. Fyll gjerne ut et skjema etterpå: etos, logos, patos, ønske, handling, og ett sted du snublet." }
     ], antall: [1, 1, 1, 1, 1] },
 
     { navn: "Test deg selv: fire innlegg", km: "KM14224 KM14226 KM14227", inn: [
@@ -256,7 +256,7 @@ Innlegget begynner med skiltet. Fra tredje setning handler det om samer som grup
 **4. Trine Lund, Straumneset**
 
 > «Ifølge loven koster hvert nye skilt kommunen 200 000 kroner. For de pengene kunne vi hatt varmt vann i svømmehallen.»`,
-      { tab: [["Spørsmål", "Hvorfor vi stiller det"], ["Hva påstås, og stemmer det?", "Avisa er ansvarlig for faktafeil også i leserinnlegg."], ["Rammer det noe som er *sagt*, eller noe noen *er*?", "Det skiller skarp kritikk fra hets."], ["Hvorfor vil avsenderen være anonym?", "Navn er regelen. Unntak må begrunnes."], ["Hva skjer med dem det handler om, hvis vi trykker det?", "Vær Varsom-plakaten ber om saklighet og omtanke."]], t: "Listen som hang over pulten til Magnhild." },
+      { tab: [["Spørsmål", "Hvorfor vi stiller det"], ["Hva påstås, og stemmer det?", "Avisa er ansvarlig for faktafeil også i leserinnlegg."], ["Rammer det noe som er *sagt*, eller noe noen *er*?", "Det skiller skarp kritikk fra hets."], ["Hvorfor vil avsenderen være anonym?", "Navn er regelen. Unntak må begrunnes."], ["Hva skjer med dem det handler om, hvis vi trykker det?", "Vær Varsom-plakaten ber om saklighet og omtanke."]], t: "Lista som hang over pulten til Magnhild." },
       `### Slik kan du tenke
 
 Når en oppgave ber deg vurdere flere tekster, er det lett å rangere dem etter hvor godt du liker dem. Gå heller gjennom de samme spørsmålene for alle fire, og skriv svarene i en tabell. Da oppdager du at det innlegget som irriterer deg mest, kan være det som tåler spørsmålene best, og at et hyggelig innlegg kan inneholde en feil.

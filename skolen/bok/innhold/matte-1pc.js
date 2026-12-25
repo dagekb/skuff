@@ -57,7 +57,7 @@ BOKER["matte-1p"].mer = [...(BOKER["matte-1p"].mer || []), () => [
       D`### Minstelønn og overtid
       Norge har ingen felles minstelønn. Men i noen bransjer er det bestemt i forskrift at ingen kan få mindre enn en bestemt sats. Slik er det for eksempel i serveringsbransjen, på gårder og i renhold.`,
       { tab: [["Overnatting og servering", "kr per time"], ["Under 17 år", "153,08"], ["17 år", "162,58"], ["18 år", "176,84"], ["Over 20 år, eller 18 med fire måneders erfaring", "215,29"]], t: "Laveste lovlige timelønn fra 6. november 2026. Kilde: Arbeidstilsynet. Satsene blir endret omtrent hvert år." },
-      D`Jobber du mer enn det loven regner som vanlig arbeidstid (ni timer i døgnet eller 40 timer i uka), er det **overtid**. Da skal du ha minst 40 % ekstra, og mange avtaler gir 50 % eller 100 %. Er du under 18 år, har du ikke lov til å jobbe overtid.`,
+      D`Jobber du mer enn det loven regner som vanlig arbeidstid (ni timer i døgnet eller 40 timer i uka), er det **overtid**. Da skal du ha minst 40 % ekstra, og mange avtaler gir 50 % eller 100 %. Er du under 18 år, er grensa åtte timer i døgnet, og du har ikke lov til å jobbe overtid.`,
       { eks: D`Leila er 19 år, har 210 kr timen og jobbet 44 timer ei uke. Avtalen hennes gir 40 % overtidstillegg etter 40 timer. Hva tjente hun?`, los: [
         D`Vanlig tid: $40\cdot 210=8\,400$ kr.`,
         D`Overtid: 40 % tillegg er vekstfaktor 1,40. $210\cdot 1,40=294$ kr timen, og $4\cdot 294=1\,176$ kr.`,
@@ -136,7 +136,7 @@ BOKER["matte-1p"].mer = [...(BOKER["matte-1p"].mer || []), () => [
       O(2, D`Du har 500 kr igjen etter en tur til London og vil veksle dem i pund med kursen 12,68. Hvor mange pund får du?`, D`$\frac{500}{12,68}\approx 39,4$ pund.`),
       O(3, D`En T-skjorte koster 25 dollar i en nettbutikk. Frakten er 12 dollar. Når varen kommer til Norge, legges det til 25 % moms av alt. Hva blir prisen i kroner med kursen 9,58?`, D`$(25+12)\cdot 9,58\cdot 1,25\approx 443$ kr.`),
       O(4, D`Hvor mange prosent billigere ble en ferie til Sverige, i norske kroner, fra 2025 til november 2026 hvis prisene i Sverige var de samme?`, D`$\frac{95,40}{105,88}\approx 0,901$, altså omtrent 9,9 % billigere.`),
-      O(5, D`Fra 2025 til november 2026 falt euroen 9,6 % målt i kroner. Hvor mange prosent *steg* krona målt i euro? Forklar hvorfor tallene er ulike.`, D`Én krone var verdt $\frac{1}{11,72}\approx 0,0853$ euro i 2025 og $\frac{1}{10,59}\approx 0,0944$ euro i november 2026. $\frac{0,0944}{0,0853}\approx 1,107$, altså 10,7 %. Prosentene regnes av hvert sitt tall. Vekstfaktorene er omvendte: $\frac{1}{0,904}\approx 1,107$.`)
+      O(5, D`Fra 2025 til november 2026 falt euroen 9,6 % målt i kroner. Hvor mange prosent *steg* krona målt i euro? Forklar hvorfor tallene er ulike.`, D`Én krone var verdt $\frac{1}{11,72}\approx 0,0853$ euro i 2025 og $\frac{1}{10,59}\approx 0,0944$ euro i november 2026. $\frac{0,0944}{0,0853}\approx 1,107$, altså 10,7 %. Prosentene regnes av hvert sitt tall. Vekstfaktorene er omvendte: $\frac{1}{0,9036}\approx 1,107$.`)
     ] },
 /* ---------------------------------------------------------------- 3E */
   { navn: "Hva det koster å låne", km: "KM328 KM324", inn: [

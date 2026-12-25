@@ -67,7 +67,7 @@ Subjektene er *det*, *saken* og *det*. Det finnes ingen mennesker i brevet. Når
 **Du kan rydde i din egen tekst.** Er en setning uklar, spør hva som er verbal og hva som er subjekt. Ligger det tjue ord mellom dem, er problemet funnet.
 
 > **Tungt:** Beslutningen som ble tatt av rådet etter en lang debatt der mange deltok, var overraskende.
->
+
 > **Lettere:** Etter en lang debatt med mange deltakere tok rådet en overraskende beslutning.
 
 I den andre står subjektet og verbalet ved siden av hverandre, og verbalet er blitt et ekte verb.
@@ -94,7 +94,7 @@ En **helsetning** kan stå alene. En **leddsetning** kan ikke, for den er et led
 
 **I fortellende helsetninger står det bøyde verbet på plass nummer to.** Dette kalles **V2-regelen**. Setter du noe foran, må subjektet flytte seg: *I går kom han*, ikke *I går han kom*. De færreste språk i verden har en slik regel, og derfor er den vanskelig for mange som lærer norsk.
 
-**I leddsetninger står *ikke*, *aldri* og *alltid* foran det bøyde verbet.** Det er den beste testen: *Hun kommer ikke* er en helsetning. *… fordi hun ikke kommer* er en leddsetning. I tale bryter mange den, særlig etter *at* og *fordi* («jeg sa at jeg vil ikke»), men i skriftspråket bør du følge den.
+I leddsetninger står *ikke* **foran** det bøyde verbet. Det samme gjelder *aldri* og *alltid*. Det er den beste testen: *Hun kommer ikke* er en helsetning. *… fordi hun ikke kommer* er en leddsetning. I tale bryter mange den, særlig etter *at* og *fordi* («jeg sa at jeg vil ikke»), men i skriftspråket bør du følge den.
 
 ### Tre måter å bygge på
 

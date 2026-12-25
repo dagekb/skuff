@@ -31,7 +31,7 @@ Hun hadde trodd at hun kom til å bli glad.
 «Nå kan du endelig høre det antennene er laget for», sier Tormod, og tar henne med ut. De store hvite skålene snur seg langsomt mot et punkt på himmelen der det ikke er noe å se. «Det der er elleve milliarder år gammelt», sier han. «Og det er helt stille der også. Det er vi som må høre godt etter.»`
   ],
   del: [
-  { navn: "Strukket lys", ferd: ["nfs-bigbang"], antall: [2, 1, 1, 2, 2], inn: [
+  { navn: "Strukket lys", ferd: ["nfs-bigbang"], antall: [2, 1, 1, 0, 2], inn: [
     `Det antennene i Ny-Ålesund peker mot, er **kvasarer**. En kvasar er midten av en fjern galakse, der et enormt sort hull sluker gass. Gassen blir så varm før den forsvinner at den lyser over hele universet, også med radiobølger. De er så langt unna at de ser ut til å stå helt stille. Derfor kan de brukes som faste punkter når man skal måle om *jorda* flytter seg. 303 av dem danner rutenettet alle verdens kart henger i.
 
 En av dem heter DA 193. Bølgene derfra har vært underveis i 11 milliarder år. Da de la i vei, var det over seks milliarder år til jorda ble til.

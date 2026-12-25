@@ -6,7 +6,7 @@
    Brevet fra Inger Mikalsen forklarer dette allerede i august, men det er på samisk, ingen i redaksjonen kan lese det, og hun får standardsvar nummer 7. Spor: ordet leaibi (kap. 1), oreskogen (flere steder), «det heter láibi» (kap. 7), Børselv/Bissojohka/Pyssyjoki
    (kap. 10), og busken ved skiltet, som er en or. Den blir ikke kommentert før i siste kapittel. Melskuta fra 1809 er et sagn som ikke stemmer (kap. 6).
 
-   Handlingen følger skoleåret 2025–2026 (ukedagene er regnet ut), men årstallet står ikke i boka: skiltet kom opp torsdag 14. august, Selam begynte mandag 18. august, avisa kommer ut på fredager. Folkemøte onsdag 17. september. Samenes nasjonaldag er en fredag.
+   Handlingen følger skoleåret 2025–2026 (ukedagene er regnet ut): skiltet kom opp torsdag 14. august, Selam begynte mandag 18. august, avisa kommer ut på fredager. Folkemøte onsdag 17. september. Samenes nasjonaldag er en fredag.
    Selam besøker Inger lørdag 6. juni, kommunestyret møtes onsdag 10. juni, og siste avis er fredag 19. juni. Inger er født 3. juni 1941 (84 år til hun fyller 85) og begynte på internatskole høsten 1948.
 
    Kommunen ligger utenfor forvaltningsområdet for samiske språk. Stadnamnlova § 11 og forskriften § 7 gjelder likevel: Navn på samisk og kvensk som er i bruk, skal brukes sammen med det norske, og det kommunen selv avgjør, er rekkefølgen og når.
@@ -71,8 +71,9 @@ const LOGG11 = [
   ["November", "Kommaet som gjaldt halve bygda", "Rettet"], ["Desember", "Leserbrevet om nynorsk", "Svart"],
   ["Januar", "Spørsmålet på førstesiden fra august", "Rettet"], ["Januar", "Innlegget fra en som ikke fantes", "Svart"],
   ["Februar", "Et svar som ble sendt i august", "Svart"], ["Mars", "Fagartikkelen til Ailin", "Trykt"], ["Mars", "Funnet til Emre i kommentarfeltet", "Trykt"],
-  ["April", "En novelle uten etternavn", "Trykt"], ["Mai", "Regelen om hvilke språk vi trykker", "Rettet"]];
-const LFARGE11 = { Trykt: GRO11, Rettet: ROD11, Svart: BLA11 };
+  ["April", "En novelle uten etternavn", "Trykt"], ["Mai", "Regelen om hvilke språk vi trykker", "Rettet"],
+  ["Juni", "Brevet fra Inger Mikalsen, kommet i august", "Trykt"], ["Juni", "Hva de tre navnene betyr", "Rettet"], ["Juni", "Et brev ingen andre på kontoret kunne lese", "Spurt"]];
+const LFARGE11 = { Trykt: GRO11, Rettet: ROD11, Svart: BLA11, Spurt: LIL11 };
 const logg11 = m => { const M = [...new Set(LOGG11.map(l => l[0]))].slice(0, m), L = LOGG11.filter(l => M.includes(l[0])); return boks11(`<b style="display:block;margin-bottom:.5em">Hva redaksjonen har gjort så langt</b>` + L.map(([a, b, c], i) => `<div style="display:flex;gap:10px;align-items:baseline;border-top:1px solid ${KANT11};padding:.28em 0"><span style="flex:0 0 5.4em;font-size:.84em;color:${GRA11}">${i && L[i - 1][0] === a ? "" : a}</span><span style="flex:1">${escT(b)}</span><b style="flex:0 0 3.9em;font-size:.84em;text-align:right;color:${LFARGE11[c]}">${c}</b></div>`).join(""), { b: 560, bg: "#fffefa" }); };
 const stempel11 = (t, f = LFARGE11[t]) => `<span style="display:inline-block;border:2px solid ${f};color:${f};border-radius:4px;padding:0 .5em;font-weight:700;font-size:.86em;transform:rotate(-2deg)">${t}</span>`;
 // Situasjonen rundt en ytring: ytringen i midten, delene rundt
@@ -105,7 +106,7 @@ const KVITELINJER = nn(`Eg har sett på skiltet i Brødvika. Det er godt skrudd 
 
 No ringjer folk til meg og spør kva eg meiner. Eg meiner at to tomme linjer er dei mest leste linjene i kommunen. Ingen har nokon gong ringt meg om den øvste.
 
-Eg har ein kjend som set tomme blomsterpotter på trappa kvar vår. Ho seier at det er for å minne seg sjølv på at ho skal så. Det har stått potter der i elleve år. Ein dag spurde eg om det ikkje var betre å ta dei inn.
+Eg har ein kjenning som set tomme blomsterpotter på trappa kvar vår. Ho seier at det er for å minne seg sjølv på at ho skal så. Det har stått potter der i elleve år. Ein dag spurde eg om det ikkje var betre å ta dei inn.
 
 «Nei», sa ho. «Då gløymer eg det jo.»`);
 const kapittel1 = { navn: "Spørsmålet", f: skilt11(1), laer: ["å beskrive situasjonen rundt en tekst, og bruke den i analysen", "å lese sakprosa kritisk, også det som ikke står der", "å lage en problemstilling som kan besvares", "å se hva et spørsmål tar for gitt"],
@@ -125,7 +126,7 @@ På pulten sto det tre papirskuffer av den gamle sorten. Noen hadde skrevet på 
 
 «Alt som kjem inn, skal i ei av dei», sa Magnhild. «Det finst inga fjerde.»`,
     { tab: [["Hvem", "Rolle", "Bør vites"], ["Selam Habte", "vikar, 19", "Skriver bokmål. Snakker tigrinja hjemme. Tolket for foreldrene sine fra hun var ni."], ["Magnhild Øvrebø", "debatt\u00adredaktør, 58", "Fra Vestlandet. Skriver nynorsk. Har styrt side 14 i 26 år."], ["Roald Nymo", "ansvarlig redaktør", "Har svar på det meste. Noen av dem stemmer."], ["Odd Brødvik", "leder i bygdelaget, 67", "Vil ha ett navn på skiltet."], ["Henry Mikkola", "pensjonert elektriker, 71", "Vil ha tre. Har ventet lenge."], ["Elle Marit Nilsen", "lærer, 34", "Er ikke sikker på hva hun vil."]] },
-    `Brødvika har 212 innbyggere og tre navn. *Brødvika* er det norske. På nordsamisk heter stedet *Leaibeluokta*, og på kvensk heter det *Leipälahti*. I flere hundre år har folk her brukt alle tre, ofte ved det samme kjøkkenbordet. Kommunen hadde bare ikke skrevet dem på noe skilt.
+    `Brødvika har 212 innbyggere og tre navn. *Brødvika* er det norske. På nordsamisk heter stedet *Leaibeluokta*, og på kvensk heter det *Leipälahti*. I mer enn hundre år har folk her brukt alle tre, ofte ved det samme kjøkkenbordet. Kommunen hadde bare ikke skrevet dem på noe skilt.
 
 Side 14 i avisa heter «Ordet fritt». Der kan hvem som helst få trykt en mening, så lenge den er saklig og ikke for lang. Fredag 22. august sto dette spørsmålet på førstesiden, og Selam hadde skrevet det selv:
 
@@ -337,7 +338,7 @@ Du er hjertelig velkommen til å skrive til oss igjen.`, { topp: "Oterstraum Avi
   samf: under11(logg11(1), kjede11("Fra tema til plan", [["Tema", "stort", GRA11], ["Avgrensning", "sted, tid,|gruppe", BLA11], ["Spørsmål", "åpent", OKER11], ["Plan", "to til fire|underspørsmål", GRO11]])) };
 
 const konv11 = (x, y, v, s = 1, f = "#fffdf6") => `<g transform="translate(${x} ${y}) rotate(${v}) scale(${s})">` + r11(-62, -40, 128, 84, "rgba(20,30,30,.22)", 3) + r11(-65, -43, 128, 84, f, 3, `stroke="#b9b09a" stroke-width="1.6"`) + p11("M-64 -42L-1 8L62 -42", "none", "#b9b09a", 2) + r11(34, 8, 20, 24, "#a63a2a", 1) + p11("M-50 20h46M-50 29h32", "none", "#8f8a7c", 2.4) + `</g>`;
-const forside11 = () => `<div style="--fh:62cqw;width:100%;display:flex;justify-content:center">` + ark11(700, 700, `<clipPath id="fk11"><rect width="700" height="700"/></clipPath><g clip-path="url(#fk11)">` + r11(0, 0, 700, 700, "#c9dbe0") + p11("M0 360L90 250L170 310L290 190L400 306L500 240L610 322L700 262V460H0z", "#8ba1ab") + p11("M250 231L290 190L326 228L306 236L290 224L272 240zM62 285L90 250L116 270L100 280L88 274zM474 256L500 240L522 253L500 262z", "#f6f9fa") + r11(0, 400, 700, 80, "#7b9dae") + p11("M0 456Q180 436 360 452T700 446V700H0z", "#8ca669") + p11("M0 610Q200 590 420 616T700 604V700H0z", "#7d975c") +
+const forside11 = () => `<div style="--fh:59cqw;width:100%;display:flex;justify-content:center">` + ark11(700, 700, `<clipPath id="fk11"><rect width="700" height="700"/></clipPath><g clip-path="url(#fk11)">` + r11(0, 0, 700, 700, "#c9dbe0") + p11("M0 360L90 250L170 310L290 190L400 306L500 240L610 322L700 262V460H0z", "#8ba1ab") + p11("M250 231L290 190L326 228L306 236L290 224L272 240zM62 285L90 250L116 270L100 280L88 274zM474 256L500 240L522 253L500 262z", "#f6f9fa") + r11(0, 400, 700, 80, "#7b9dae") + p11("M0 456Q180 436 360 452T700 446V700H0z", "#8ca669") + p11("M0 610Q200 590 420 616T700 604V700H0z", "#7d975c") +
   r11(128, 330, 15, 250, "#777d81") + r11(436, 330, 15, 250, "#777d81") + r11(70, 110, 440, 252, "#eceeed", 11, `stroke="#2a2d30" stroke-width="5"`) + t11(290, 190, "Brødvika", { s: 62, f: "#1f2224", v: 700 }) + r11(98, 218, 384, 54, "#fff", 2) + r11(98, 288, 384, 54, "#fff", 2) +
   `<g transform="translate(-92 134) scale(1.4)">${busk11(494, 330, 1, 0, 0, 1.06)}</g>` + konv11(150, 604, -8, 1.05) + konv11(248, 634, 5, 1.05, "#f4ecd8") + konv11(205, 588, 14, 1.05, "#fbf6e8") + konv11(330, 610, -13, 1.05) + konv11(292, 662, 9, 1.05, "#fbf6e8") + `</g>`, "Et skilt med navnet Brødvika og to tomme linjer under. Foran ligger en haug med brev, og ved siden av står en busk.", 640) + `</div>`;
 
@@ -391,7 +392,7 @@ Oppgavene har fem grader, fra Start til Ekspert. Hvert kapittel slutter med «Te
     "kven": "Etterkommer av finskspråklige som flyttet til Nord-Norge fra Nord-Finland og Nord-Sverige. Noen kaller seg heller norskfinner.",
     "kvensk": "Et eget språk i Nord-Norge siden 2005, i nær slekt med finsk.",
     "leddsetning": "En setning som er et ledd i en større setning og ikke kan stå alene.",
-    "likestilt": "At to ting har samme rett og samme verdi.",
+    "likestilt": "At to språk har samme rettigheter på bestemte områder. *Likeverdig* handler om verdi.",
     "logos": "Den delen av argumentasjonen som bygger på fornuft, fakta og grunner.",
     "modalitet": "Et uttrykksmiddel i en sammensatt tekst, for eksempel skrift, bilde, lyd eller tall.",
     "motiv": "Det konkrete en tekst eller et bilde viser.",
@@ -415,7 +416,6 @@ Oppgavene har fem grader, fra Start til Ekspert. Hvert kapittel slutter med «Te
     "tekstbinding": "Alt som gjør at setningene i en tekst henger sammen.",
     "temasetning": "Setningen som sier hva et avsnitt handler om.",
     "tilbakevisning": "Et svar som viser hvorfor en innvending ikke holder.",
-    "tilsvarsrett": "Retten til å svare når avisa har trykt et angrep på deg.",
     "tonelag": "To melodier som skiller ord med samme lyder: *bønder* og *bønner*.",
     "totall": "En bøyning for akkurat to, som i samiske språk: «vi to».",
     "undertekst": "Det personene mener, men ikke sier.",

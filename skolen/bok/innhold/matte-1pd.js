@@ -51,7 +51,7 @@ BOKER["matte-1p"].mer = [...(BOKER["matte-1p"].mer || []), () => [
       O(3, D`Tabellen viser $x$ og $y$: når $x$ er 2, 5 og 8, er $y$ 7, 17,5 og 28. Er størrelsene proporsjonale? Hva er $y$ når $x=11$?`, D`$\frac{7}{2}=\frac{17,5}{5}=\frac{28}{8}=3,5$. Ja. $y=3,5\cdot 11=38,5$.`),
       O(4, D`Avgjør om størrelsene er proporsjonale, og forklar: a) sida i et kvadrat og omkretsen b) sida i et kvadrat og arealet`, D`a) Ja. $O=4s$, og konstanten er 4. b) Nei. $A=s^2$. Dobles sida, blir arealet fire ganger så stort.`),
       O(4, D`En fjær blir 1,5 cm lengre for hver 100 gram du henger i den. Fjæra er 12 cm lang uten lodd. Er lengden av fjæra proporsjonal med vekta? Er *forlengelsen* det? Hvor lang er fjæra med 340 gram?`, D`Lengden er ikke proporsjonal, for den er 12 cm når vekta er null. Forlengelsen er proporsjonal, med $k=0,015$ cm per gram. $12+0,015\cdot 340=17,1$ cm.`),
-      O(5, D`Brage har målt at ti stabler med mynter er like høye som sju stabler til sammen. Det høres umulig ut. Finn en forklaring, og bruk den til å lage en oppgave om proporsjonalitet.`, D`For eksempel: Stablene har ulike mynter eller ulikt antall. Høyden er proporsjonal med antall mynter bare når myntene er like tykke. Oppgave: 20 like mynter er 34 mm høye. Hvor høye er 50? Svar: $\frac{34}{20}\cdot 50=85$ mm.`)
+      O(5, D`Brage har to stabler med ti mynter i hver, men den ene stabelen er høyere enn den andre. Er høyden på en stabel proporsjonal med antall mynter? Forklar, og lag en oppgave om proporsjonalitet med mynter.`, D`Ja, men bare når alle myntene er like tykke. Stablene til Brage har ulike mynter, og da er $k$ (tykkelsen) ulik. Oppgave: 20 like mynter er 34 mm høye. Hvor høye er 50? Svar: $\frac{34}{20}\cdot 50=85$ mm.`)
     ] },
 /* ---------------------------------------------------------------- 4B */
   { navn: "Blandinger, oppskrifter og kart", ferd: ["m11p-blanding"], antall: [1, 1, 1, 1, 0], inn: [
@@ -103,7 +103,7 @@ BOKER["matte-1p"].mer = [...(BOKER["matte-1p"].mer || []), () => [
       I rapporten sto det også at «hver passasjer koster fylket 674 kroner». Ylva syntes det var et underlig tall. Kostnaden per passasjer er 31 millioner delt på antall passasjerer. Da er de to omvendt proporsjonale, og hun kunne regne baklengs.`,
       { eks: D`Ferja koster 31,0 millioner kroner i året, og rapporten sier 674 kr per passasjer. Hvor mange passasjerer har de regnet med?`, navn: "Å avsløre et premiss", los: [
         D`$x\cdot 674=31\,000\,000$, så $x=\frac{31\,000\,000}{674}\approx 45\,994$. Det er omtrent 46 000.`,
-        D`Ylva så i tabellen fra kapittel 2. 46 000 var passasjertallet i **2021**, midt i pandemien.`,
+        D`Ylva slo opp i vedlegg 2, den samme tabellen som i kapittel 2. 46 000 var passasjertallet i **2021**, midt i pandemien.`,
         D`Med tallet for 2025: $\frac{31\,000\,000}{67\,000}\approx 463$ kr. Det er 31 % lavere.`] },
       D`Hun skrev en e-post til fylket samme kveld. Svaret kom etter fire dager. Berit Aune, som hadde skrevet rapporten, takket for at noen hadde lest side 9, og skrev at hun skulle se på det. Det var den første e-posten fra fylket som var undertegnet av et menneske.`,
       { tenk: D`Seks personer maler et hus på fire dager. Er tida omvendt proporsjonal med antall malere uansett hvor mange de er?`, svar: D`Nesten, så lenge de er få. Tolv kan kanskje klare det på to dager. Men hundre malere klarer det ikke på $\frac{24}{100}$ dag, for de får ikke plass på stillaset, og malingen må tørke. Modellen har et område der den gjelder.` }

@@ -194,7 +194,7 @@ BOKER["samfunnskunnskap"].mer = [...(BOKER["samfunnskunnskap"].mer || []), () =>
     `### Hvis en venn forteller deg noe
     Du trenger ikke være ekspert. Fire setninger rekker langt: *Takk for at du sa det til meg. Jeg tror på deg. Det er ikke din feil. Hva vil du at vi skal gjøre nå?* Unngå «hvorfor»-spørsmål. De høres ut som en bebreidelse, selv når du mener det motsatte.
 
-    Lov aldri å holde på en hemmelighet du ikke vet hva er. Er noen i fare for å bli utsatt for noe alvorlig, har alle, også du, plikt til å prøve å hindre det. Det heter **avvergingsplikt** (§ 196), og å si fra til politiet eller en trygg voksen er nok.`,
+    Lov aldri å holde på en hemmelighet du ikke vet hva er. Er noen i fare for å bli utsatt for noe alvorlig, har alle, også du, plikt til å prøve å hindre det. Det heter **avvergingsplikt** (§ 196). Det du skal gjøre, er å si fra: til politiet, eller med en gang til en trygg voksen som hjelper deg med det.`,
     `### To hensyn som begge er riktige
     Noen reagerer på at saker om overgrep ofte blir henlagt eller ender med frifinnelse. Det kan kjennes som om ingen tror på den som sa fra. Forklaringen er som regel en annen. I en straffesak skal staten bevise at noe skjedde, og ofte var det bare to til stede. **Uskyldspresumsjonen**, regelen om at man regnes som uskyldig til det motsatte er bevist, er der for at ingen skal dømmes for noe de ikke har gjort.
 

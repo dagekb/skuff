@@ -362,7 +362,7 @@ bok("matte-1p", { navn: "Matematikk 1P", under: "Ferja", fag: ["matte"], trinn: 
         D`b) Fra mega til kilo er også ett steg mot en mindre enhet: $2,4\cdot 1000=2\,400$ kWh.`] },
       { feil: D`Kilometer er større enn meter, så når jeg gjør 5 km om til meter, skal jeg dele.`, rett: D`Når enheten blir mindre, trenger du flere av dem. $5\text{ km}=5\,000\text{ m}$. Sjekk alltid: liten enhet, stort tall.` },
       D`På en kalkulator eller i et regneark kan du møte **3,1E7**. Det betyr $3,1\cdot 10^7$, og 5E-9 betyr $5\cdot 10^{-9}$. E-en er bare en kort måte å skrive «ganger ti opphøyd i» på. I ditt eget svar skriver du tierpotensen helt ut.`,
-      { eks: D`De tynneste lagene i en databrikke er omtrent 3 nm. Et hårstrå er 70 µm tykt. Hvor mange slike lag må til for å bli like tykt som håret?`, los: [
+      { eks: D`Noen av lagene i en databrikke er bare omtrent 3 nm tykke. Et hårstrå er 70 µm tykt. Hvor mange slike lag må til for å bli like tykt som håret?`, los: [
         D`$70\text{ µm}=70\cdot 10^{-6}\text{ m}=7\cdot 10^{-5}\text{ m}$ og $3\text{ nm}=3\cdot 10^{-9}\text{ m}$.`,
         D`$\frac{7\cdot 10^{-5}}{3\cdot 10^{-9}}=\frac{7}{3}\cdot 10^{-5-(-9)}\approx 2,3\cdot 10^4$. Det er rundt 23 000.`] },
       { visste: D`Engelsk *billion* er en milliard, altså $10^9$. Vår billion er $10^{12}$ og heter *trillion* på engelsk. Blandes de to ordene, blir tallet tusen ganger for stort eller for lite, og det hender også i aviser. Tierpotenser kan ikke misforstås.` },
@@ -412,7 +412,7 @@ bok("matte-1p", { navn: "Matematikk 1P", under: "Ferja", fag: ["matte"], trinn: 
       O(2, D`En kvadratisk tomt er 900 m². Hvor mange meter gjerde trengs rundt hele tomta?`, D`Sida er $\sqrt{900}=30$ m. Gjerdet blir $4\cdot 30=120$ m.`),
       O(3, D`Skriv så enkelt som mulig: a) $\sqrt{45}$ b) $\sqrt{8}\cdot\sqrt{2}$ c) $\sqrt{75}-\sqrt{12}$`, D`a) $3\sqrt{5}$ b) $\sqrt{16}=4$ c) $5\sqrt{3}-2\sqrt{3}=3\sqrt{3}$`),
       O(4, D`En rektangulær åker er dobbelt så lang som den er bred, og arealet er 5 000 m². Finn bredden og lengden.`, D`Bredde $b$ og lengde $2b$ gir $2b^2=5000$, så $b^2=2500$ og $b=50$. Åkeren er 50 m bred og 100 m lang.`),
-      O(5, D`Samira påstår at $\sqrt{a}$ alltid er mindre enn $a$. Finn alle de positive tallene der hun tar feil.`, D`For $a=1$ er de like. For tall mellom 0 og 1 er rota størst, for eksempel $\sqrt{0,25}=0,5$. Hun tar feil for alle tall fra 0 til og med 1.`)
+      O(5, D`Samira påstår at $\sqrt{a}$ alltid er mindre enn $a$. Finn alle de positive tallene der hun tar feil.`, D`For $a=1$ er de like. For tall mellom 0 og 1 er rota størst, for eksempel $\sqrt{0,25}=0,5$. Hun tar feil for alle positive tall til og med 1.`)
     ] },
 /* ---------------------------------------------------------------- 1E */
   { navn: "Røtter i formler", ferd: ["m11p-rotter"], antall: 1, inn: [
@@ -424,7 +424,7 @@ bok("matte-1p", { navn: "Matematikk 1P", under: "Ferja", fag: ["matte"], trinn: 
       { eks: D`Siktlinja $s$ er en tangent og står vinkelrett på radien. Bruk Pytagoras til å finne en formel for hvor langt du ser.`, navn: "Hvorfor formelen er slik", los: [
         D`Trekanten har katetene $s$ og $R$, og hypotenusen er $R+h$: $s^2+R^2=(R+h)^2=R^2+2Rh+h^2$.`,
         D`$R^2$ går bort: $s^2=2Rh+h^2$. Høyden $h$ er noen meter, mens $R$ er 6 371 000 m, så $h^2$ er bitte lite ved siden av $2Rh$. Vi stryker det: $s\approx\sqrt{2Rh}$.`,
-        D`Sett inn $R$: $s\approx\sqrt{12\,742\,000}\cdot\sqrt{h}\approx 3570\cdot\sqrt{h}$ meter. Lufta bøyer lyset litt, så vi ser litt lenger enn det. Det er vanlig å regne $s=3,6\cdot\sqrt{h}$, der $s$ er i kilometer og $h$ i meter.`] },
+        D`Sett inn $R$: $s\approx\sqrt{12\,742\,000}\cdot\sqrt{h}\approx 3570\cdot\sqrt{h}$ meter. Avrundet er det $s=3,6\cdot\sqrt{h}$, der $s$ er i kilometer og $h$ i meter. Lufta bøyer lyset litt, så i virkeligheten ser vi noen prosent lenger enn formelen sier.`] },
       { eks: D`Hvor langt ser Randi fra brua (11 m)? Og hvor langt ser Samira fra stranda, med øynene 1,7 m over sjøen?`, los: [
         D`Randi: $s=3,6\cdot\sqrt{11}\approx 3,6\cdot 3,32\approx 12$ km.`,
         D`Samira: $s=3,6\cdot\sqrt{1,7}\approx 3,6\cdot 1,30\approx 4,7$ km.`,

@@ -217,7 +217,7 @@ Det som ligger under ordene, heter **undertekst**. Du finner den når det noen *
 
 Se på **detaljene** som får stå uten forklaring:
 
-- Skriften til morfaren «lutar, som om han gjekk i motvind». Den ene **sammenligningen** i teksten forteller at han ble svakere, uten at noen sier syk.
+- Bokstavene til morfaren har begynt å «lute, som om dei gjekk i motvind». Den ene **sammenligningen** i teksten forteller at han ble svakere, uten at noen sier syk.
 - Faren går fem steg fram og fem tilbake. Han lager kaffe som ingen skal drikke, og til slutt spør han om de vil ha.
 - Når kontakten blir dratt ut, «vart det så stilt at vi begge såg opp». Fryseboksen har brummet så lenge de har levd. Stillheten er det nærmeste teksten kommer et dødsfall.
 
@@ -225,9 +225,9 @@ Og bollen, som er *kald*, *brenner*. Det er et paradoks som er bokstavelig sant,
       { f: boks11(avsn11("«Skal eg kaste?» spurde Andreas. Han sa det heilt vanleg.") + `<div style="border-top:2px dashed ${BLA11};margin:12px 0 8px;padding-top:8px;color:${BLA11};font-size:.92em"><b>Under:</b> Vet du hva dette er? Vil du ha det? Jeg skal ikke si noe om at du ikke kom.</div>`, { b: 520 }), t: "Teksten over streken, og én mulig undertekst under. Flere er mulige." },
       `### Dikt med vendepunkt`,
       { les: "Hugs", av: "dikt på nynorsk", tekst: HUGS, dikt: true },
-      `De første seks linjene er ei **oppramsing** som begynner likt (*anafor*). Formen er en huskeliste, og den går i samme fart som en travel morgen. Så kommer en blank linje. Den lager en pause, og så brytes mønsteret: *hugs at ho ikkje spurde*.
+      `De første seks linjene er en **oppramsing**, og fem av dem begynner likt (*anafor*). Formen er en huskeliste, og den går i samme fart som en travel morgen. Så kommer en blank linje. Den lager en pause, og så brytes mønsteret: *hugs at ho ikkje spurde*.
 
-Hva hender med det forrige verset når du har lest det siste? *Hugs å svare henne* så ut som noe som måtte gjøres. Nå viser det seg at det ikke finnes noe spørsmål å svare på. Diktets «eg» går kanskje og har et svar klart til en som aldri har spurt. Slike øyeblikk, der slutten endrer det du alt har lest, kaller vi et **vendepunkt**.
+Hva hender med linja før når du har lest den siste? *Hugs å svare henne* så ut som noe som måtte gjøres. Nå viser det seg at det ikke finnes noe spørsmål å svare på. Diktets «eg» går kanskje og har et svar klart til en som aldri har spurt. Slike øyeblikk, der slutten endrer det du alt har lest, kaller vi et **vendepunkt**.
 
 ### En scene
 
@@ -235,7 +235,7 @@ I et skuespill finnes det ingen forteller som kan si «han sa det heilt vanleg»
       { les: "Pause", av: "utdrag fra en scene på nynorsk", tekst: PAUSE },
       `Milos lærer nynorsk av en kollega, og de snakker om en klokke. Men følg ordene *ho går ikkje*. Hva er det som står stille? Først er det klokka. Så spør Hanna om han har hørt noe, og han later som han ikke forstår. Når han endelig svarer, svarer hun med klokka igjen: «Ho kjem til å gå i morgon.» Hun trøster ham med batterier.
 
-Det sterkeste i scenen er ikke en replikk. Det er en halv appelsin på en stol. Hanna ba ham sette seg i den første linjen. Hun ber ikke en gang til.`,
+Det sterkeste i scenen er ikke en replikk. Det er en halv appelsin på en stol. Hanna ba ham sette seg i den første linja. Hun ber ikke en gang til.`,
       { regel: "Se etter stedet der det som blir sagt, ikke passer med det som skjer. Der ligger underteksten. Bruk forsiktige ord når du skriver om den: kanskje, kan tyde på, det virker som.", navn: "Å lese det usagte" },
       { snakk: "Les «Pause» høyt i par, to ganger. Første gang som om Milos er sint, andre gang som om han er flau. Hvilke ord får nytt trykk? Hva gjør Hanna annerledes?" }
     ], oppg: [

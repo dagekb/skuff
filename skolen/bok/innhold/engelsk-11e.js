@@ -23,7 +23,7 @@ BOKER["engelsk-11"].mer = [...(BOKER["engelsk-11"].mer || []), () => {
       epost({ fra: "Winnie Sorensen", til: "You", emne: "Homework (sorry)", dato: "Monday 27 September 2027, 15.10", tekst: `
 Don't be offended. I know you can read. But a dictionary is only as good as the reading behind it, and most people read as if there were a fire.
 
-I'm sending you two very short stories and two very short poems. They're all more than a hundred years old, and every one of them has a window in it. In one of the stories, somebody is lying. I'm not telling you which.
+I'm sending you two very short stories and two very short poems. They're all more than a hundred years old, and there's a window in or behind every one of them. In one of the stories, somebody is lying. I'm not telling you which.
 
 Read them slowly. Then read them again. The second time is when the good stuff comes out.
 
@@ -171,7 +171,7 @@ Winnie` }),
         W(5, "Write a paragraph of about 120 words that answers this question: *What makes the ending of “The Story of an Hour” so strong?* Use the pattern from Answer 2.", "The ending is strong because the last line can be read in two opposite ways. According to the doctors, Louise dies “of the joy that kills”, and everybody in the house will remember her as a loving wife. The reader has been in the room upstairs, however, and has heard her whisper “free, free, free!”. The word *joy* is therefore true, but not in the way that the doctors think: she has lost it, not found it. Chopin doesn't explain this. She lets the men have the last word and trusts us to protest. As a result, the reader feels what Louise must have felt, namely that nobody asked her.")
       ] },
       { navn: "Two poems about somewhere else", ferd: ["e11-dikt"], km: "KM13414 KM13413 KM13421", antall: [1, 0, 1, 0, 1], inn: [
-        "Two men are walking down a street in a big city. Both of them come from an island. Both of them see something in a shop window, and stop.\n\nIn 1888, the Irishman W. B. Yeats was homesick in London when he saw a small fountain in a shop window and heard the sound of the water. About thirty years later, Claude McKay from Jamaica stood in front of a fruit shop in New York.",
+        "Two poets have moved to a big city. Both of them come from an island. Both of their poems begin with something in a shop window.\n\nIn 1888, the Irishman W. B. Yeats was homesick in London when he saw a small fountain in a shop window and heard the sound of the water. About thirty years later, Claude McKay from Jamaica wrote a poem in which somebody stops in front of a fruit shop in New York.",
         "### Read three times\n\n**First for the sound.** Read aloud. Don't stop at words you don't know. **Then for the pictures.** What do you see, hear, smell? **Then for the meaning.** Now you may use a dictionary. Most people do it the other way round, and then the poem feels like an exam.",
         Les("The Lake Isle of Innisfree", "W. B. Yeats, 1890", `
           I will arise and go now, and go to Innisfree,
@@ -293,7 +293,7 @@ Winnie` }),
         `, "memorial = something that helps us to remember the dead; soaking wet = very wet; loss = losing somebody or something; in passing = while walking by", { bred: true }),
         Spm(["What does the reviewer think that the chair means? What evidence does the review give?", "That it's a memorial to Desmond, who was lost at sea. The evidence: the plate is washed every day and never used, and Ivy touches the back of the chair as if it were a shoulder."], ["What doesn't fit the reviewer's interpretation? What does the reviewer do about it?", "The last scene with the wet boy, and Ivy's first smile. The reviewer doesn't change the interpretation, but says that the *film* has made a mistake."]),
         "A good interpretation has to cover the details that are easy, and also those that are awkward. If one scene doesn't fit, there are two possibilities. Either the artist has made a mistake, or the interpretation has. It's wise to try the second one first.",
-        { f: samtale([["Winnie", "I cried. I'm not ashamed."], ["Ikenna", "So it's a chair for dead people. That's … sad, but it's a definition."], ["Ngaire", "Is it? P. J. laughed. Twice. You don't laugh like that about a grave."], ["Bronagh", "Trainee, what did you make of the boy?"]]), t: "The team chat, Thursday 30 September, 22.40 in Leeds." },
+        { f: samtale([["Winnie", "I cried. I'm not ashamed."], ["Ikenna", "So it's a chair for dead people. That's … sad, but it's a definition."], ["Ngaire", "Is it? P. J. laughed. For a long time. You don't laugh like that about a grave."], ["Bronagh", "Trainee, what did you make of the boy?"]]), t: "The team chat, Thursday 30 September, 22.40 in Leeds." },
         "Meanwhile, Deepa has been playing.",
         epost({ fra: "Deepa Menon", til: "The Word Desk", emne: "Nine Benches: a report from a wet person", dato: "Friday 1 October 2027, 08.15", tekst: `
 I have now drowned four times.

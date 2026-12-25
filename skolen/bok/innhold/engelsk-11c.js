@@ -174,7 +174,7 @@ Winnie` }),
 
           **Winnie:** What do the slips say?
 
-          Everything in the 1978 edition was built on slips. They are still there, thousands of drawers of them, along the wall behind Bronagh's desk. Ikenna picked up the laptop and carried you across the room, so that for a moment you saw the ceiling, a dead plant and somebody's lunch. *Lea–Lei*. He pulled out the drawer and ran a finger along the top of the cards. *Leeward. Lefrum. Left.*
+          Everything in the 1978 edition was built on slips. They are still there, drawer after drawer of them, along the wall behind Bronagh's desk. Ikenna picked up the laptop and carried you across the room, so that for a moment you saw the ceiling, a dead plant and somebody's lunch. *Lea–Lei*. He pulled out the drawer and ran a finger along the top of the cards. *Leeward. Lefrum. Left.*
 
           Behind *leeward* there were nineteen slips. Behind *left* there were over four hundred.
 

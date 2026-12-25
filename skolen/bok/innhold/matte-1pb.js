@@ -204,8 +204,8 @@ BOKER["matte-1p"].mer = [...(BOKER["matte-1p"].mer || []), () => [
   { navn: "Hvor begynner grafen?", km: "KM324 KM325", inn: [
       D`Ylva fant alle tallene i vedlegg 2 i rapporten. Hun skrev dem på baksida av et ark, og Torjus tegnet grafen mens ferja la til kai.`,
       { tab: [["År", "Passasjerer"], ["2019", "61 000"], ["2020", "44 000"], ["2021", "46 000"], ["2022", "52 000"], ["2023", "63 000"], ["2024", "66 000"], ["2025", "67 000"]], t: "Passasjerer på ferja Lomvær–Ytterneset. Tallet for 2025 er fylkets prognose for hele året." },
-      { f: kurve([["", [[2019, 61], [2020, 44], [2021, 46], [2022, 52], [2023, 63], [2024, 66], [2025, 67]], "bla"]], { x: [2019, 2025], y: [0, 80], steg: 1, stegY: 20, b: 470, h: 230, enhet: "tusen passasjerer", navnVed: "" }), t: D`Fylket viste de tre første punktene. Grafen har fire til.` },
-      D`Pandemien ga et brått fall i 2020. Fra 1. juli 2022 ble det gratis å reise med ferja, og trafikken økte. (Ordningen er ekte: Staten betalte for gratis ferje på samband med under 100 000 passasjerer i året.) I 2025 var tallet høyere enn før pandemien, og det hadde vokst fire år på rad.`,
+      { f: kurve([["", [[2019, 61], [2020, 44], [2021, 46], [2022, 52], [2023, 63], [2024, 66], [2025, 67]], "bla"]], { x: [2019, 2025], y: [0, 80], steg: 1, stegY: 20, b: 470, h: 230, enhet: "tusen passasjerer", navnVed: "" }), t: D`Fylket brukte det første og det tredje punktet. Etter dem kommer fire til.` },
+      D`Pandemien ga et brått fall i 2020. Fra 1. juli 2022 ble det gratis å reise med ferja, og trafikken økte. (Ordningen er ekte: Staten betalte for gratis ferje på samband med under 100 000 passasjerer i året.) I 2025 var tallet høyere enn før pandemien, og det hadde vokst fem år på rad.`,
       { eks: D`Regn ut endringen i prosent a) fra 2019 til 2021 b) fra 2021 til 2025 c) fra 2019 til 2025.`, los: [
         D`a) $\frac{46\,000}{61\,000}\approx 0,754$: 24,6 % ned.`,
         D`b) $\frac{67\,000}{46\,000}\approx 1,457$: 45,7 % opp.`,
@@ -223,7 +223,7 @@ BOKER["matte-1p"].mer = [...(BOKER["matte-1p"].mer || []), () => [
         D`Lønna: $\frac{741\,300}{516\,000}\approx 1,437$, altså 43,7 % opp.`,
         D`Skulle lønna bare holdt følge med prisene, måtte den blitt $516\,000\cdot 1,377\approx 710\,500$ kr.`,
         D`Den ble omtrent 30 800 kr mer enn det. Ja, i gjennomsnitt kunne folk kjøpe litt mer i 2025 enn i 2015. $\frac{741\,300}{710\,500}\approx 1,043$, altså rundt 4,3 % mer. (Dette heter *reallønn*, og du møter det igjen i 2P.)`] },
-      { feil: D`Lønna økte 43,7 % og prisene 37,7 %. Da fikk folk 6 % mer å rutte med.`, rett: D`$43,7-37,7=6,0$ er prosentpoeng, og de to prosentene er regnet av hvert sitt tall. Del vekstfaktorene: $\frac{1,437}{1,377}\approx 1,043$.` },
+      { feil: D`Lønna økte 43,7 % og prisene 37,7 %. Da fikk folk 6 % mer å rutte med.`, rett: D`$43,7-37,7=6,0$ er prosentpoeng, og de to prosentene er regnet av hvert sitt tall. Del vekstfaktorene: $\frac{1,4366}{1,377}\approx 1,043$.` },
       { tenk: D`Fylket kunne ha svart at de sluttet i 2021 fordi det var det siste året med sikre tall da de begynte på rapporten. Hva synes du om det svaret?`, svar: D`Det kan være en god grunn, men da må det stå der. En leser som ikke får vite at tallet er fire år gammelt, blir lurt enten noen mente det eller ikke.` }
     ], oppg: [
       O(1, D`Les av grafen: Hvilke år hadde ferja flere passasjerer enn i 2019?`, D`2023, 2024 og 2025.`),
@@ -279,10 +279,10 @@ BOKER["matte-1p"].mer = [...(BOKER["matte-1p"].mer || []), () => [
   ],
   sam: [
     D`**De tre spørsmålene:** delen = det hele $\cdot$ prosenten. Kjenner du to, kan du finne den tredje.`,
-    D`**Vekstfaktor:** $1+\frac{p}{100}$ ved økning, $1-\frac{p}{100}$ ved nedgang. Gang for å gå framover, del for å gå bakover.`,
+    D`**Vekstfaktor:** $1+\frac{p}{100}$ ved økning, $1-\frac{p}{100}$ ved nedgang. Gang framover, del bakover.`,
     D`**Flere endringer:** Gang vekstfaktorene. Er endringen lik i $n$ perioder, blir det $v^n$.`,
     D`**Prosentpoeng** er forskjellen mellom to prosenttall. **Promille** er tusendeler: 1 % er 10 ‰.`,
-    D`**I nyhetene:** Prosent av hva? Prosent eller prosentpoeng? Fra når til når? Hvor mange er det?`],
+    D`**I nyhetene:** Prosent av hva? Prosent eller prosentpoeng? Fra når til når? Hvor mange?`],
   samf: svg(520, 172, R(8, 58, 104, 50, "bla", { o: .2 }) + F.tx(60, 89, "gammel", { s: 17 }) + L(116, 83, 196, 83, { pil: true, f: "gronn", b: 2.6 }) + tx(156, 72, "· 1,20", { s: 16, f: "gronn" }) + R(204, 58, 104, 50, "gul", { o: .3 }) + F.tx(256, 89, "etter én", { s: 17 }) + L(312, 83, 392, 83, { pil: true, f: "rod", b: 2.6 }) + tx(352, 72, "· 0,80", { s: 16, f: "rod" }) + R(400, 58, 112, 50, "bla", { o: .2 }) + F.tx(456, 89, "ny", { s: 17 }) + F.bue(60, 52, 456, 52, 40, { b: 2.2 }) + F.tx(258, 22, "· 0,96, altså 4 % ned", { s: 16.5 }) + F.tx(258, 144, "Framover: gang. Bakover: del.", { s: 16.5 }) + F.tx(258, 166, "Prosent av hva?", { s: 16.5, v: 500 }), "Fra gammel til ny verdi i to steg, med vekstfaktorene 1,20 og 0,80. Samlet vekstfaktor er 0,96", 560) }
 ]];
 }

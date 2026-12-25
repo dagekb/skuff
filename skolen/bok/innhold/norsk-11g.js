@@ -67,7 +67,7 @@ Magnhild ville ha et regnskap. Hvor mange innlegg var det kommet siden august? H
 «Skriv det ned», sa Magnhild. «Så får vi sjå.»`],
   del: [
     { navn: "Ni måter å si «én fisk» på", ferd: ["l11-samiske-sprak"], km: "KM14231", inn: [
-      `«Hva heter det på samisk?» er et spørsmål med en innebygd forutsetning. Det tar for gitt at samisk er *ett* språk. Samisk er en gruppe på omkring ti språk som er i bruk i dag, i et område som heter Sápmi og går over fire land: Norge, Sverige, Finland og Russland. Språkene er eldre enn grensene mellom landene. Derfor går grensene tvers gjennom språkene, og ikke mellom dem.
+      `«Hva heter det på samisk?» er et spørsmål med en innebygd forutsetning. Det tar for gitt at samisk er *ett* språk. Samisk er en gruppe på omkring ti språk som er i bruk i dag, i et område som heter Sápmi og går over fire land: Norge, Sverige, Finland og Russland. Samene bodde i området før statene og grensene ble til, og Grunnloven kaller dem **urfolk** (§ 108). Derfor går grensene tvers gjennom språkene, og ikke mellom dem.
 
 Naboer kan ofte forstå hverandre et stykke på vei. De som bor langt fra hverandre, kan det ikke. Tenk deg en rekke fra sørvest til nordøst:`,
       { f: band11(), t: "Omtrent hvor språkene hører hjemme langs en linje fra Røros til Kolahalvøya. De tre mørkeblå har egne regler i den norske sameloven. De to nederste skrives med kyrilliske bokstaver." },
@@ -183,7 +183,7 @@ Sett dem ved siden av hverandre, og se på verbene og hvem som eier dem.`,
 
 **Hva betyr det?** Teksten sier aldri «jeg elsker deg». Den sier hva kjærligheten får ham til å ville. Slik er den nær beslektet med det du har lest av lyrikk på norsk, og 350 år er ikke så lenge.
 
-### Fire språk senere
+### Nesten to hundre år senere
 
 På 1850-tallet skrev den amerikanske dikteren Henry Wadsworth Longfellow «My Lost Youth», om byen han vokste opp i. Etter hver strofe kommer to linjer som han kaller et vers av en «Lapland song»:
 
@@ -201,7 +201,7 @@ Det samme gjelder alt du leser i oversettelse. Du leser to forfattere samtidig, 
 
 En joik kan ha få ord eller ingen. Melodien, rytmen og stemmen skildrer en person, et dyr eller et sted. Man sier gjerne at man ikke joiker *om* noen, men joiker *noen*. Etter gammel skikk tilhører en personjoik den som blir joiket, ikke den som har laget den. Tenk på hvilken følge det får: Du kan ikke bare ta en slik tekst og bruke den som din egen.
 
-Eldre episke joiker kunne også bære budskap som bare samiske tilhørere forstod. For en misjonær som kunne litt samisk, var det en fortelling om noe annet. Å ikke forstå er altså noen ganger en del av meningen, og da er det ikke teksten det er noe galt med.
+Eldre episke joiker kunne også bære budskap som bare samiske tilhørere forsto. For en misjonær som kunne litt samisk, var det en fortelling om noe annet. Å ikke forstå er altså noen ganger en del av meningen, og da er det ikke teksten det er noe galt med.
 
 ### Å fortelle selv
 
@@ -227,15 +227,15 @@ Skriver du selv om noe du ikke har vokst opp med, gjelder det samme. Gjør menne
       { grad: 1, sp: "Hva er en personjoik, og hvem tilhører den etter gammel skikk?", svar: "En joik som skildrer en bestemt person med melodi, rytme og noen ganger noen få ord. Den tilhører den som blir joiket." },
       { grad: 2, sp: "Finn hyperbolen i teksten etter Sirma, og si hva den viser om jeg-et.", svar: "«Da hogg jeg ned hvert eneste tre som nylig har vokst opp her.» Overdrivelsen viser hvor sterkt han lengter, og kanskje også at han er litt rasende på alt som er i veien." },
       { grad: 3, sp: "Velg én av de fire setningene i tabellen over temaer. Skriv tre setninger til, slik at det blir begynnelsen på en scene. Temaet skal ikke nevnes.", svar: "For eksempel til den første: «Kofta hang innerst i skapet, bak dressen, og det var dressen vi snakket om. Den skulle renses før begravelsen. Mor tok den ut, og et øyeblikk hang det andre plagget der alene. Så lukket hun døra.» Vurder: Er skammen vist gjennom handlinger? Har du klart å la være å forklare?" },
-      { grad: 4, sp: "Oversetteren valgte {en:will}. Lag to andre engelske eller norske versjoner av linjen «guttens sinn er vindens sinn», og forklar hva hver av dem får fram og mister.", svar: "For eksempel «En gutt vil dit vinden vil» (får fram viljen og bevegelsen, mister at det handler om følelser) og {en:“A boy’s mood is the wind’s mood”} (får fram at sinnet skifter, mister kraften i å ville noe). Et godt svar viser at det ikke finnes én riktig løsning, og sier hva du selv ville prioritert." },
+      { grad: 4, sp: "Oversetteren valgte {en:will}. Lag to andre engelske eller norske versjoner av linja «guttens sinn er vindens sinn», og forklar hva hver av dem får fram og mister.", svar: "For eksempel «En gutt vil dit vinden vil» (får fram viljen og bevegelsen, mister at det handler om følelser) og {en:“A boy’s mood is the wind’s mood”} (får fram at sinnet skifter, mister kraften i å ville noe). Et godt svar viser at det ikke finnes én riktig løsning, og sier hva du selv ville prioritert." },
       { grad: 5, sp: "«Man kan ikke skrive noe klokt om en bok man bare har lest i oversettelse.» Drøft på 150–200 ord. Bruk minst ett eksempel fra kapitlet.", svar: "Påstanden har noe for seg: Klang, rytme og ordenes sidebetydninger er borte eller byttet ut, slik *miela* ble {en:will}. Skriver du at «rytmen maler vinden», kan det være oversetteren du roser. Mot det: Handling, bilder, synsvinkel og oppbygning følger med over. At jeg-et i teksten etter Sirma blir mindre og mindre, kan du se også på norsk. Uten oversettelser ville de fleste av oss dessuten vært stengt ute fra nesten all verdens litteratur. En rimelig konklusjon er at man kan skrive klokt om oversatte bøker når man vet hva man ikke kan uttale seg om, og sier det." }
     ], antall: [1, 1, 1, 1, 1] },
     { navn: "Test deg selv: regnskapet", km: "KM14231 KM14226 KM14224", inn: [
       `Tirsdag 3. februar var regnskapet ferdig. Selam hadde gått gjennom alt som var kommet til side 14 siden august, også det som ikke var trykt.`,
       { tab: [["Språk", "Innlegg", "Trykt"], ["Bokmål", "188", "121"], ["Nynorsk", "22", "19"], ["Engelsk", "3", "2, oversatt av redaksjonen"], ["Nordsamisk", "1", "0"], ["**Til sammen**", "**214**", "**142**"]], t: "Innlegg til «Ordet fritt» fra august til januar." },
-      `Magnhild gikk nedover arket med blyanten og stanset på den nest siste linjen.
+      `Magnhild gikk nedover arket med blyanten og stanset på den nest siste linja.
 
-«Éin», sa hun. «Kva gjorde vi med han?»
+«Eitt», sa hun. «Kva gjorde vi med det?»
 
 Selam visste det ikke. Hun måtte lete. Det lå i skuffen *Svarast*, under en bunke julehilsener, og oppå brevet lå en kopi av svaret. Standardsvar nummer 7. *Vi kan dessverre bare trykke innlegg på norsk.* Hun kjente igjen underskriften sin.
 

@@ -71,7 +71,7 @@ Alt liv leser nesten den samme kodontabellen. Setter du et gen fra et menneske i
 ### Endre: CRISPR
 
 Bakterier blir også syke av virus. Noen av dem tar vare på biter av DNA-et til virus de har overlevd, som et fotoalbum over kjente bråkmakere. Dukker et av dem opp igjen, lager bakterien en RNA-kopi av bildet og gir den til et protein som kutter. I 2012 viste Emmanuelle Charpentier og Jennifer Doudna at man kan bytte ut bildet. De fikk nobelprisen i 2020.`,
-    { f: F.bilde("crispr", { navn: true, anim: false }), t: "Guide-RNA finner stedet. Cas9 kutter. Resten gjør cellen selv." },
+    { f: F.bilde("crispr", { navn: true, anim: false }), t: "Guide-RNA finner stedet, og Cas9 kutter. PAM er et kort merke på tre baser som må stå rett ved siden av, ellers kutter den ikke. Resten gjør cellen selv." },
     `Etter kuttet prøver cellen å lappe seg sammen. Gjør den det slurvete, blir genet ødelagt og *slått av*. Får den med en mal, kan den skrive inn noe *nytt*.
 
 **Sigdcellesykdom** fra kapittel 7 var den første sykdommen som fikk en godkjent CRISPR-behandling, i Storbritannia i 2023 og i EU og Norge i 2024. Og her kommer det pene: De retter ikke feilen. Fostre har en egen variant av hemoglobin, som slås av etter fødselen. Legene tar ut stamceller fra beinmargen, ødelegger *bryteren* som slo den av, og setter cellene tilbake. Pasienten får blod som en nyfødt.

@@ -17,7 +17,7 @@ BOKER["natur-sf"].mer = [...(BOKER["natur-sf"].mer || []), () => [
 { navn: "Bølger og kommunikasjon", f: kalving(),
   laer: ["beskrive en bølge og regne med fart, frekvens og bølgelengde", "forklare hva som skjer når bølger møter hindringer og hverandre", "forklare hvordan lyd virker, og hva som skader hørselen", "forklare hvordan en radiobølge kan bære lyd, bilder og beskjeder", "vurdere hvilken frekvens som passer til hva"],
   inn: [
-    `En kveld i juli løsner et isfjell på størrelse med en boligblokk fra Kronebreen, 15 kilometer fra Ny-Ålesund. Først merker et måleinstrument i fjellet det. Så hører en mikrofon under vann det. Etter tre kvart minutt kommer et langt rumle gjennom lufta, og folk ser opp fra kveldskaffen. En snau halvtime senere legger det seg en lav dønning mot kaia.
+    `En kveld i juli løsner et isfjell på størrelse med en boligblokk fra Kronebreen, 15 kilometer fra Ny-Ålesund. Først merker et måleinstrument i fjellet det. Så hører en mikrofon under vann det. Etter tre kvart minutt kommer et langt rumle gjennom lufta, og folk ser opp fra kveldskaffen. Nesten en time senere legger det seg en lav dønning mot kaia.
 
 Den samme hendelsen har kommet fire ganger, med fire slags bølger. Ingen is, luft eller vann har reist 15 kilometer. Det er bare *beskjeden* som har gjort det.
 
@@ -36,7 +36,7 @@ Dette kapitlet handler om hvordan bølger bærer med seg energi og beskjeder. Ti
 
 I løpet av én periode flytter bølgen seg akkurat én bølgelengde. Fart er strekning delt på tid, altså $\\lambda$ delt på $T$. Det er hele grunnen til at denne likningen stemmer:`,
     { regel: "$$v = \\lambda \\cdot f$$\n\nFarten er bølgelengden ganger frekvensen. Bruk meter, hertz og meter per sekund.\n\n**Kilden** bestemmer frekvensen. **Stoffet** bølgen går gjennom, bestemmer farten. Bølgelengden må rette seg etter begge.", navn: "Bølgelikningen" },
-    { eks: "Dønningen fra breen er 60 meter fra topp til topp, og det kommer en ny topp hvert 6,2. sekund. Hvor lang tid bruker den på de 15 kilometerne til kaia?", los: ["Frekvensen: $f = \\frac{1}{T} = \\frac{1}{6{,}2\\,\\text{s}} \\approx 0{,}16\\,\\text{Hz}$.", "Farten: $v = \\lambda \\cdot f = 60 \\cdot 0{,}161 \\approx 9{,}7\\,\\text{m/s}$.", "Tiden: $t = \\frac{15\\,000\\,\\text{m}}{9{,}7\\,\\text{m/s}} \\approx 1550\\,\\text{s}$.", "Det er omtrent 26 minutter. Rekk å gå ned på kaia."] },
+    { eks: "Dønningen fra breen er 60 meter fra topp til topp, og det kommer en ny topp hvert 6,2. sekund. Hvor fort går toppene, og når er dønningen framme ved kaia, 15 kilometer unna?", los: ["Frekvensen: $f = \\frac{1}{T} = \\frac{1}{6{,}2\\,\\text{s}} \\approx 0{,}16\\,\\text{Hz}$.", "Farten: $v = \\lambda \\cdot f = 60 \\cdot 0{,}161 \\approx 9{,}7\\,\\text{m/s}$.", "En topp ville brukt $t = \\frac{15\\,000\\,\\text{m}}{9{,}7\\,\\text{m/s}} \\approx 1550\\,\\text{s}$, altså 26 minutter.", "Men på dypt vann er det en hake: Toppene løper gjennom dønningen og dør ut i fronten av den. Selve dønningen, og energien, går bare halvparten så fort. Den er framme etter omtrent 52 minutter. Du rekker å gå ned på kaia."] },
     `### To måter å svinge på
 
 I en **tverrbølge** svinger stoffet på tvers av veien bølgen går, som når du rister i et tau. I en **langsbølge** svinger det fram og tilbake *langs* veien, og bølgen er fortetninger som flytter seg. Lyd er langsbølger. Radiobølger og lys er tverrbølger, men der er det elektriske og magnetiske felt som svinger. Derfor trenger de ikke noe stoff, og derfor kan de komme fra en kvasar.`,
@@ -132,19 +132,19 @@ Så forstørrer hun det. En støykilde som sola ville sett ut som krusete vann. 
 
 En radiobølge som bare går og går, forteller at senderen er på. Det er alt. Skal den bære en beskjed, må noe ved den *endre seg* i takt med beskjeden. Det heter **modulasjon**, og bølgen som endres, heter **bærebølgen**.
 
-På gamle radiosendere var det enten styrken eller frekvensen som fulgte lyden. **AM** er amplitudemodulasjon: Høyden på bølgen endres. **FM** er frekvensmodulasjon: Bølgene ligger tettere og løsere.`,
-    { sim: "modulasjon", o: { type: "am", f: 2, a: 6 }, t: "AM: Signalet øverst styrer høyden på bærebølgen." },
-    { sim: "modulasjon", o: { type: "fm", f: 2, a: 6 }, t: "FM: Høyden er den samme hele tida. Tettheten følger signalet." },
-    `Fordelen med FM er at støy fra lyn og motorer mest endrer styrken. Mottakeren bryr seg bare om frekvensen, og støyen blir borte. Ulempen er at FM trenger bredere plass.
+På gamle radiosendere var det enten styrken eller frekvensen som fulgte lyden. **AM** er amplitudemodulasjon: Høyden på bølgen endres. **FM** er frekvensmodulasjon: Bølgene ligger tettere og løsere.
 
-### Fra lyd til tall
+Fordelen med FM er at støy fra lyn og motorer mest endrer styrken. Mottakeren bryr seg bare om frekvensen, og støyen blir borte. Ulempen er at FM trenger bredere plass.`,
+    { sim: "modulasjon", o: { type: "am", f: 2, a: 90 }, t: "AM: Signalet øverst styrer høyden på bærebølgen." },
+    { sim: "modulasjon", o: { type: "fm", f: 2, a: 100 }, t: "FM: Høyden er den samme hele tida. Tettheten følger signalet." },
+    `### Fra lyd til tall
 
 I dag sendes nesten alt **digitalt**, altså som tall skrevet med nuller og enere. En null eller en ener heter en **bit**. Med to biter kan du lage fire ulike verdier (00, 01, 10, 11), med åtte biter 256, og med $n$ biter $2^n$.
 
 For å gjøre en lyd om til tall måler telefonen lydtrykket i mikrofonen tusenvis av ganger i sekundet. Det heter **sampling**. Hver måling rundes av til nærmeste trinn og skrives som et tall.`,
     { sim: "digitalisering", o: { m: 12, b: 3 }, t: "12 målinger med 3 biter hver. Trappa følger kurven, men dårlig." },
     { sim: "digitalisering", o: { m: 32, b: 5 }, t: "32 målinger med 5 biter hver. Nå er det vanskelig å se forskjell." },
-    { eks: "Musikk på en CD måles 44 100 ganger i sekundet, med 16 biter per måling og to kanaler (stereo). Hvor mye plass tar en sang på 3 minutter?", los: ["Per sekund: $44\\,100 \\cdot 16 \\cdot 2 = 1\\,411\\,200$ bit.", "3 minutter er 180 sekunder: $1\\,411\\,200 \\cdot 180 \\approx 254$ millioner bit.", "Det går åtte biter på en *byte*: $254 : 8 \\approx 32$ megabyte.", "Strømmetjenester sender en femdel eller mindre. De fjerner det øret likevel ikke hører, og det heter komprimering."] },
+    { eks: "Musikk på en CD måles 44 100 ganger i sekundet, med 16 biter per måling og to kanaler (stereo). Hvor mye plass tar en sang på 3 minutter?", los: ["Per sekund: $44\\,100 \\cdot 16 \\cdot 2 = 1\\,411\\,200$ bit.", "3 minutter er 180 sekunder: $1\\,411\\,200 \\cdot 180 \\approx 254$ millioner bit.", "Det går åtte biter på en *byte*: $254 : 8 \\approx 32$ megabyte.", "Vanlig strømming sender en firedel eller mindre. De fjerner det øret likevel ikke hører, og det heter komprimering."] },
     `Tallet 44 100 er ikke tilfeldig. Skal en svingning kunne gjenskapes, må den måles minst to ganger per periode. Øret hører opp til 20 000 Hz, så det trengs over 40 000 målinger i sekundet.
 
 ### Tre måter å si 1 og 0 på
@@ -198,7 +198,7 @@ Eirin skriver i loggen: *7. juli, 15.20. Det er et spørsmål. «Er det noen der
     { grad: 1, sp: "Hva er forskjellen på en bærebølge og et signal? Bruk ordet *modulasjon* i svaret.", svar: "Signalet er det du vil si, for eksempel lyden. Bærebølgen er den jevne radiobølgen som skal frakte det. Modulasjon er å endre bærebølgen i takt med signalet." },
     { grad: 2, sp: "En værstasjon måler temperaturen hvert minutt og lagrer hver måling med 12 biter.\na) Hvor mange ulike verdier kan én måling ha?\nb) Hvor mange biter blir det på et døgn?\nc) Hvor lang tid tar det å sende dem med 250 000 bit i sekundet?", svar: "a) 2¹² = 4096\nb) 60 · 24 = 1440 målinger, 1440 · 12 = 17 280 bit\nc) 17 280 : 250 000 ≈ 0,07 sekunder. Derfor kan en liten sender sove nesten hele tida." },
     { grad: 3, sp: "Bruk kodetabellen under og les beskjeden. Den er skrevet med åtte biter per tegn.\n01010011  01010110  01000001  01010010", f: F.tabell([["Tegn", "Tall", "Biter"], ["A", "65", "01000001"], ["R", "82", "01010010"], ["S", "83", "01010011"], ["V", "86", "01010110"]]), svar: "SVAR" },
-    { grad: 4, sp: "Et enkelt kontrolltall lages slik: Legg sammen alle sifrene, og ta med det siste sifferet i summen til slutt. Meldingen 4719 sendes som 47191, siden 4 + 7 + 1 + 9 = 21.\na) Hvilken av disse har fått feil på veien: 30586 eller 62974?\nb) En annen melding har byttet om to siffer underveis. Finner kontrolltallet feilen?\nc) Foreslå en bedre regel.", svar: "a) 3 + 0 + 5 + 8 = 16, siste siffer 6: stemmer. 6 + 2 + 9 + 7 = 24, siste siffer 4: stemmer også. Ingen av dem viser feil.\nb) Nei. Summen er den samme uansett rekkefølge.\nc) La plassen telle: Gang første siffer med 1, andre med 2 og så videre før du legger sammen. Da endrer summen seg når to siffer bytter plass. Kontrollsifrene i fødselsnummer og kontonummer er laget etter den samme ideen." },
+    { grad: 4, sp: "Et enkelt kontrolltall lages slik: Legg sammen alle sifrene, og ta med det siste sifferet i summen til slutt. Meldingen 4719 sendes som 47191, siden 4 + 7 + 1 + 9 = 21.\na) Hvilken av disse har fått feil på veien: 30586 eller 62971?\nb) En annen melding har byttet om to siffer underveis. Finner kontrolltallet feilen?\nc) Foreslå en bedre regel.", svar: "a) 3 + 0 + 5 + 8 = 16, siste siffer 6: stemmer. 6 + 2 + 9 + 7 = 24, siste siffer 4. Der står det 1, så 62971 er feil.\nb) Nei. Summen er den samme uansett rekkefølge.\nc) La plassen telle: Gang første siffer med 1, andre med 2 og så videre før du legger sammen. Da endrer summen seg når to siffer bytter plass. Kontrollsifrene i fødselsnummer og kontonummer er laget etter den samme ideen." },
     { grad: 5, sp: "Du skal lage en måler som følger temperaturen i 40 snøskavler på et fjell. Den skal vare i to år på ett batteri, og nærmeste vei er 6 km unna. Velg frekvens (870 MHz eller 2,4 GHz), hvor ofte den skal måle og sende, og om den skal vente på svar. Begrunn, og si hva du ofrer.", svar: "Et godt svar kan være: 870 MHz, fordi den rekker lenger og går bedre gjennom snø. Måle hver time, men samle opp og sende én gang i døgnet, fordi det er sendingen som bruker strøm. Vente kort på et svar med et kontrolltall, så målingene kan sendes på nytt hvis de ikke kom fram.\nDet du ofrer: Du får dataene et døgn for sent, og det er plass til mindre data. Med 40 målere bør de sende på ulike tidspunkter, ellers roper de i munnen på hverandre.\n2,4 GHz kan forsvares hvis målerne sender til hverandre over korte avstander." }
   ] },
 

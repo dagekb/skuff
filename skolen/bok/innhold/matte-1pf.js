@@ -118,7 +118,7 @@ BOKER["matte-1p"].mer = [...(BOKER["matte-1p"].mer || []), () => [
       D`6,4 millioner er mindre enn de 11,2 fylket sparer. Regnestykket i brosjyren holdt altså ikke. Men tabellen viste noe annet også: 14 husholdninger, én av ti, tenkte på å flytte. Det hadde ingen satt en pris på. «Det er ikke alt som passer i en formel», sa Samira. Hun skrev det opp likevel.`,
       { tenk: D`Alle på et møte håndhilser på hverandre én gang. Er de tre, blir det tre håndtrykk. Er de fire, blir det seks. Finn en formel for $n$ personer.`, svar: D`Hver av de $n$ hilser på $n-1$ andre. Da har vi telt hvert håndtrykk to ganger. Antallet er $\frac{n(n-1)}{2}$. Prøve: $\frac{4\cdot 3}{2}=6$.` }
     ], oppg: [
-      O(1, D`Hvor mange fyrstikker trengs til 12 kvadrater på rad? Hvor mange kvadrater får du av 61 fyrstikker?`, D`$3\cdot 12+1=37$. $3n+1=61$ gir $n=20$.`),
+      O(1, D`Hvor mange fyrstikker trengs til 12 kvadrater på rad? Hvor mange kvadrater får du av 46 fyrstikker?`, D`$3\cdot 12+1=37$. $3n+1=46$ gir $n=15$.`),
       O(2, D`Fyrstikktrekanter legges på rad: 1 trekant er 3 fyrstikker, 2 er 5 og 3 er 7. Lag en formel, og prøv den på to tilfeller.`, D`$F=2n+1$. $n=1$ gir 3 og $n=3$ gir 7.`),
       O(3, D`En lastebil veier 7 200 kg. Hver pall med varer veier 650 kg. Lag en formel for totalvekta med $n$ paller. Hvor mange paller kan den ta når totalvekta høyst kan være 12 000 kg?`, D`$V=7\,200+650n$. $650n=4\,800$ gir $n\approx 7,4$. Den kan ta 7 paller.`),
       O(4, D`Et område skal fliselegges med et kvadratisk mønster: innerst $n\cdot n$ grå fliser, og rundt dem en ramme av hvite fliser som er én flis bred. Lag en formel for antall hvite fliser. Prøv den på $n=1$ og $n=2$.`, D`$4n+4$: $n$ fliser på hver av de fire sidene, og fire hjørner. $n=1$ gir 8 og $n=2$ gir 12.`),
@@ -128,8 +128,9 @@ BOKER["matte-1p"].mer = [...(BOKER["matte-1p"].mer || []), () => [
   { navn: "Regneark", ferd: ["m11p-regneark"], antall: [1, 1, 1, 1, 1], inn: [
       D`Et regneark er et rutenett der hver celle har et navn: bokstaven for kolonnen og tallet for raden. I hver celle kan det stå en tekst, et tall eller en **formel**. En formel begynner med likhetstegn og bruker navnene på andre celler. Endrer du et tall, regnes alt på nytt.
 
-      Behold ferja solgte vafler på kaia. Til venstre ser du det Brage skrev. Til høyre ser du det arket viste.`,
-      { rad: [{ f: ark([["Vare", "Stk", "Pris", "Sum"], ["Vaffel", "62", "25", "=B2\\*C2"], ["Kaffe", "85", "20", "=B3\\*C3"], ["Saft", "30", "10", "=B4\\*C4"], ["I alt", "", "", "=SUMMER(D2:D4)"]], ["D2", "D3", "D4", "D5"]), t: "Det som er skrevet inn" }, { f: ark([["Vare", "Stk", "Pris", "Sum"], ["Vaffel", "62", "25", "1550"], ["Kaffe", "85", "20", "1700"], ["Saft", "30", "10", "300"], ["I alt", "", "", "3550"]], ["D2", "D3", "D4", "D5"]), t: "Det som vises" }] },
+      Behold ferja solgte vafler på kaia. Øverst ser du det Brage skrev. Under ser du det arket viste.`,
+      { f: ark([["Vare", "Stk", "Pris", "Sum"], ["Vaffel", "62", "25", "=B2\\*C2"], ["Kaffe", "85", "20", "=B3\\*C3"], ["Saft", "30", "10", "=B4\\*C4"], ["I alt", "", "", "=SUMMER(D2:D4)"]], ["D2", "D3", "D4", "D5"]), t: "Det som er skrevet inn" },
+      { f: ark([["Vare", "Stk", "Pris", "Sum"], ["Vaffel", "62", "25", "1550"], ["Kaffe", "85", "20", "1700"], ["Saft", "30", "10", "300"], ["I alt", "", "", "3550"]], ["D2", "D3", "D4", "D5"]), t: "Det som vises" },
       D`Stjerne betyr gange, skråstrek betyr dele, og ^ betyr opphøyd i. Kolon betyr «til og med», så D2:D4 er cellene D2, D3 og D4.
 
       Brage skrev bare formelen i D2. Så **kopierte** han den nedover. Da følger radnumrene med: B2 blir B3, og C2 blir C3. Med fire tusen varer hadde det tatt like kort tid. Det er dette som er poenget med et regneark: Du tenker én gang, og arket gjentar. Oppdager du at prisen på kaffe var feil, retter du én celle, og både raden og summen nederst blir riktig med en gang. På et papir måtte du ha regnet alt på nytt.`,
@@ -150,7 +151,7 @@ BOKER["matte-1p"].mer = [...(BOKER["matte-1p"].mer || []), () => [
       O(2, D`Du har timer i B2 til B6 og timelønna i B1. Hva skriver du i C2 for å finne lønna for den første dagen, slik at formelen kan kopieres nedover?`, D`=B2\*B\$1`),
       O(3, D`Folketallet på et sted sto i B2 (2015) og C2 (2025). Skriv en formel for den prosentvise endringen. Hva viser den hvis B2 er 400 og C2 er 350?`, D`=(C2−B2)/B2 viser −0,125, som er −12,5 %.`),
       O(4, D`Lag et regneark på papir for sparing: Du setter inn 1 000 kr i starten av hvert år, og renta er 4 % i året. Skriv overskrifter og formler for de to første årene, og regn ut hva som står på kontoen etter tre år.`, D`Rente i B1 og innskudd i B2. År 1: =B\$2\*(1+B\$1). År 2: =(B4+B\$2)\*(1+B\$1), der B4 er beløpet året før. Beløpene er 1 040,00, 2 121,60 og 3 246,46 kr.`),
-      O(5, D`Hva gjør formelen =HVIS(B4+B4\*B\$1<B\$2;0;B4+B4\*B\$1−B\$2) i låneregnearket? Hvilket problem løser den?`, D`Skylder du mindre enn det du skal betale, viser den 0. Ellers viser den det som er igjen. Da slipper du negative tall i den siste måneden.`)
+      O(5, D`Hva gjør formelen =HVIS(B4+B4\*B\$1<B\$2; 0; B4+B4\*B\$1−B\$2) i låneregnearket? Hvilket problem løser den?`, D`Skylder du mindre enn det du skal betale, viser den 0. Ellers viser den det som er igjen. Da slipper du negative tall i den siste måneden.`)
     ] },
 /* ---------------------------------------------------------------- 6E */
   { navn: "Et regneark som tåler at noen spør", km: "KM372 KM329 KM325", inn: [
@@ -210,7 +211,7 @@ BOKER["matte-1p"].mer = [...(BOKER["matte-1p"].mer || []), () => [
     ], oppg: [
       O(1, "Hva skrives ut?", D`17. Først er x lik 5, så 12 og så 17.`, { f: kode(["x = 5", "x = x + 7", "x = x + 5", "print(x)"]) }),
       O(2, "Hva skrives ut? Hva heter tallene?", D`1, 4, 9, 16 og 25, ett på hver linje. Det er kvadrattallene.`, { f: kode(["for n in range(1, 6):", "    print(n**2)"]) }),
-      O(3, D`I Python betyr \*\* «opphøyd i». Forklar hva programmet finner ut, og hva du tror det skriver.`, D`Det finner hvor mange år det tar før 10 000 kr har blitt til mer enn 12 000 kr med 4 % rente i året. $10\,000\cdot 1,04^4\approx 11\,699$ og $10\,000\cdot 1,04^5\approx 12\,167$, så det skriver 5.`, { f: kode(["beløp = 10000", "år = 0", "while beløp < 12000:", "    beløp = beløp * 1.04", "    år = år + 1", "print(år)"]) }),
+      O(3, D`I Python betyr \*\* «opphøyd i». Forklar hva programmet finner ut, og hva du tror det skriver.`, D`Det finner hvor mange år det tar før 10 000 kr har blitt til minst 12 000 kr med 4 % rente i året. $10\,000\cdot 1,04^4\approx 11\,699$ og $10\,000\cdot 1,04^5\approx 12\,167$, så det skriver 5.`, { f: kode(["beløp = 10000", "år = 0", "while beløp < 12000:", "    beløp = beløp * 1.04", "    år = år + 1", "print(år)"]) }),
       O(4, "Programmet skulle legge sammen tallene fra 1 til 10. Hva skriver det ut, og hvordan retter du det?", D`Det skriver 45, for range(1, 10) stopper på 9. Skriv range(1, 11), så blir det 55.`, { f: kode(["s = 0", "for n in range(1, 10):", "    s = s + n", "print(s)"]) }),
       O(5, D`Programmet lager en tabell for prisen på en fest: 4 000 kr i leie og 120 kr per gjest. Hva skrives ut for $n=20$? Hva betyr det andre tallet på linja, og hvorfor blir det mindre når $n$ øker?`, D`20 320.0. Det andre tallet er prisen per gjest: $\frac{4\,000+120\cdot 20}{20}=320$ kr. Leia fordeles på flere når det kommer flere gjester.`, { f: kode(["for n in range(10, 60, 10):", "    kostnad = 4000 + 120 * n", "    print(n, kostnad / n)"]) })
     ] },
@@ -220,13 +221,13 @@ BOKER["matte-1p"].mer = [...(BOKER["matte-1p"].mer || []), () => [
 
       ### Hvor mange er de egentlig?
       Hvis 67 000 er antall reiser, hvor mange *mennesker* er det? Det har ingen telt. Samira foreslo at de skulle anslå det, og skrive ned hva de gikk ut fra. De 14 elevene hadde de sikre tall på. Resten var gjetninger, men ikke ville gjetninger: En pendler med 225 arbeidsdager reiser 450 ganger. De andre på øya drar kanskje over fjorden og hjem igjen førti ganger i året, altså nesten hver uke. De besøkende visste de minst om. Mange er på hytta eller hos familien et par ganger i året, og noen kommer bare én gang. Slik er det ofte: Den gruppa du vet minst om, er den som betyr mest for svaret. Da hjelper det lite å regne nøyaktig på resten.`,
-      { f: ark([["Hvem", "Antall", "Reiser per år", "I alt"], ["Elever", "14", "380", "=B2\\*C2"], ["Pendlere", "40", "450", "=B3\\*C3"], ["Andre på øya", "264", "80", "=B4\\*C4"], ["Innbyggere", "=SUMMER(B2:B4)", "", "=SUMMER(D2:D4)"], ["Besøkende", "=D6/C6", "3", "=67000−D5"]], ["B6"]), t: "Tallene for pendlere, andre på øya og reiser per besøkende er gjetninger." },
-      { eks: D`Regn ut de tomme cellene. Omtrent hvor mange mennesker bruker ferja i løpet av et år?`, navn: "Et anslag i et regneark", los: [
+      { f: ark([["Hvem", "Antall", "Reiser per år", "I alt"], ["Elever", "14", "380", "=B2\\*C2"], ["Pendlere", "40", "450", "=B3\\*C3"], ["Andre på øya", "264", "80", "=B4\\*C4"], ["Innbyggere", "=SUMMER(B2:B4)", "", "=SUMMER(D2:D4)"], ["Alle reiser", "", "", "67000"], ["Besøkende", "=D7/C7", "3", "=D6−D5"]], ["B7"]), t: "Tallene for pendlere, andre på øya og reiser per besøkende er gjetninger." },
+      { eks: D`Regn ut cellene med formler. Omtrent hvor mange mennesker bruker ferja i løpet av et år?`, navn: "Et anslag i et regneark", los: [
         D`D2: $14\cdot 380=5\,320$. D3: $40\cdot 450=18\,000$. D4: $264\cdot 80=21\,120$.`,
         D`B5 er 318, og det stemmer med folketallet. D5 er 44 440 reiser.`,
         D`Besøkende: $67\,000-44\,440=22\,560$ reiser. Med tre reiser hver er det $\frac{22\,560}{3}=7\,520$ mennesker.`,
         D`Til sammen $318+7\,520\approx 7\,800$ mennesker.`] },
-      D`Tallet i C6 avgjør nesten alt. Reiser hver besøkende seks ganger i året, blir det bare 4 100 mennesker. Reiser de fram og tilbake én gang, blir det 11 600. Et ærlig svar er derfor «et sted mellom 4 000 og 12 000». Det er et vidt område, men det ligger langt fra 67 000. Å skrive «omtrent 7 800» hadde sett sikrere ut enn det var.
+      D`Tallet i C7 avgjør nesten alt. Reiser hver besøkende seks ganger i året, blir det bare 4 100 mennesker. Reiser de fram og tilbake én gang, blir det 11 600. Et ærlig svar er derfor «et sted mellom 4 000 og 12 000». Det er et vidt område, men det ligger langt fra 67 000. Å skrive «omtrent 7 800» hadde sett sikrere ut enn det var.
 
       Brage spurte om de ikke bare kunne skrive «mange». Ylva sa at hun hadde prøvd det i norsk.
 

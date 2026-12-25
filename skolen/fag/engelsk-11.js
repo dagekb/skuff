@@ -501,7 +501,7 @@ I [accept|except] your apology. | accept = godta, except = unntatt
 The climb took our [breath|breathe] away. | breath = pust, breathe = puste
 The soldiers showed great [morale|moral]. | morale = stemning og kampvilje, moral = moralsk
 The library was completely [quiet|quite]. | quiet = stille, quite = ganske
-The hotel paid me a [compliment|complement]. | compliment = kompliment, complement = utfylle
+My teacher paid me a [compliment|complement]. | compliment = kompliment, complement = utfylle
 You should [insure|ensure] your house against fire. | insure = forsikre, ensure = sørge for
 The speech was meant to [elicit|illicit] a response. | elicit = framkalle, illicit = ulovlig`), v = r.trekk(vindu(T2, n), n < 3 ? 1 : 2); return FY("The spell checker accepts both words. Which one is right?", v.map(x => x[0]).join("\n"), v.map(x => `~${x[1].replace(/([a-z']+) =/gi, "<$1> =")}`), { hint: "The two words sound almost the same. What does the sentence mean?" }); }]
 ], `

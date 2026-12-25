@@ -67,10 +67,10 @@ Huskeordet TONE samler fire spørsmål du kan stille til enhver kilde:`,
 ### Finnes det noe annet?
 
 Selam ringte arkivet i Tromsø. Mannen der het Jostein og sa at han elsket slike spørsmål. Tre dager senere ringte han tilbake. Han hadde ikke funnet noe forlis. Det beviste ikke noe, sa han, for det finnes hull i arkivene fra den tida. Men han hadde sett etter noe annet også: når navnet *Brødvika* dukker opp.`,
-      { tab: [["År", "Kilde", "Hva står det?"], ["1865", "Folketellingen", "Leibelugt"], ["1886", "Matrikkelen, listen over gårder", "Brødvik"], ["1974", "Heftet til bygdelaget", "«Siden den dagen har stedet hett Brødvika»"]], t: "Hva stedet blir kalt i tre kilder. Folketellingen og matrikkelen er primærkilder til akkurat det." },
+      { tab: [["År", "Kilde", "Hva står det?"], ["1865", "Folketellingen", "Leibelugt"], ["1886", "Matrikkelen, lista over gårder", "Brødvik"], ["1974", "Heftet til bygdelaget", "«Siden den dagen har stedet hett Brødvika»"]], t: "Hva stedet blir kalt i tre kilder. Folketellingen og matrikkelen er primærkilder til akkurat det." },
       `Hvis stedet hadde hett Brødvika «siden den dagen» i 1809, skulle vi ventet å finne navnet i 1865. Der står det noe annet, og skriveren må ha skrevet omtrent det han hørte. Først 21 år senere kommer *Brødvik*. Skuta kan ha vært virkelig. Men den kan ikke være grunnen til navnet, med mindre folk ventet i over femti år med å ta det i bruk.
 
-«*Leib*», sa Nymo da han så listen. «Det er jo leiv. Det er brød likevel.» Det var alle enige om.
+«*Leib*», sa Nymo da han så lista. «Det er jo leiv. Det er brød likevel.» Det var alle enige om.
 
 Slik ser en god kildekritisk konklusjon ut. Den sier ikke «dette er løgn». Den sier hva vi vet, hva vi ikke vet, og hvor sikre vi kan være.`,
       { regel: "Følg påstanden bakover til du ikke kommer lenger. Se etter en uavhengig kilde. Skriv så hva du vet, hva du ikke vet, og hvor sikker du er.", navn: "Kildekritikk i tre trinn" },

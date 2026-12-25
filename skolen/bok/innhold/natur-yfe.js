@@ -91,7 +91,7 @@ Fagfolk bruker et varmekamera. Du kommer langt med mindre. Hold en tynn papirstr
     { grad: 5, sp: "En familie har skiftet til tette vinduer. Etterpå har de fått mugg i hjørnene på soverommet, og de sier at de nye vinduene er dårlige. Forklar hva som trolig har skjedd, og gi tre råd i riktig rekkefølge.", svar: "De gamle vinduene var utette. Trekken tok med seg fuktig luft ut. Nå er huset tettere, og fukten fra pust, dusj og klestørk blir inne. I hjørnene er veggen kaldest (kuldebro), så der blir dampen til vann, og muggen får det den trenger.\nVinduene er altså ikke dårlige. Det er luftingen som mangler.\n1. Få ut fukten: åpne ventilene, bruk vifte på badet, ikke tørk klær på soverommet.\n2. Vask bort muggen, og flytt møbler litt ut fra ytterveggen så lufta kommer til.\n3. Få noen til å se på kuldebroen eller etterisolere, hvis det fortsetter.\nBare å male over løser ingenting." }
   ] },
 
-  { navn: "Energien blir aldri borte", ferd: ["nfy-energibygg"], antall: [1, 2, 2, 1, 0], inn: [
+  { navn: "Energien blir aldri borte", ferd: ["nfy-energibygg"], antall: [2, 0, 3, 2, 0], inn: [
     `Vi sier at vi «bruker» energi, som om den tok slutt. Det gjør den ikke. **Energibevaring** er en naturlov uten kjente unntak: Energi kan ikke lages og ikke bli borte. Den kan bare gå over fra én form til en annen. Hver slik overgang heter en **energiovergang**.`,
     { f: flytkort([["elektrisk\nenergi", "#fdf0c8"], ["bevegelse\ni drillen", "#dbe8f5"], ["varme i\nborehullet", "#fbe3d6"], ["varme i\nlufta", "#e8e4dc"]], { h: 80, alt: "Fire kort med piler: elektrisk energi, bevegelse i drillen, varme i borehullet, varme i lufta" }), t: "Nesten alt ender som lunken luft." },
     `Hvis energien aldri forsvinner, hvorfor må vi da kjøpe ny? Fordi den blir *mindre brukbar*. Elektrisk energi kan bli til nesten hva som helst. Lunken luft kan ikke bli til stort annet enn trivsel. Regnskapet går opp, men verdien synker.
@@ -160,14 +160,14 @@ Byggteknisk forskrift krever minst **26 m³ frisk luft i timen per person**.`,
 
 ### Er 26 nok?
 
-Hun nøyer seg ikke med regelen. Hun kontrollerer.`,
+Hun nøyer seg ikke med regelen. Hun kontrollerer den, slik hun har lært å måle to ganger før hun kapper.`,
     { eks: "En person puster ut omtrent 18 liter CO₂ i timen. Hvor høyt blir nivået når hver får 26 m³ frisk luft med 430 ppm?", los: ["18 liter fordelt på 26 m³ (26 000 liter): $\\dfrac{18}{26\\,000}\\approx0{,}00069$, altså 690 milliontedeler.", "Lufta ute har 430 fra før: $430+690=1120$ ppm.", "Det er litt over anbefalingen på 1000. Danser folk, puster de mer, og tallet blir høyere.", "Konklusjon: 26 er et minimum, ikke et mål. Sanna foreslår å åpne låveporten på gløtt i pausen, og Ivar setter opp en CO₂-måler ved scenen."], navn: "Å kontrollere en regel" },
-    `En vifte kan stoppe uten at noen hører det når et band spiller. Stiger tallet mot 1500, skal vakta ved scenen vite hva hen gjør: Åpne portene, ta pause, finn Yusuf. Et tall uten en plan er bare pynt. Det gjelder også temperaturen i kjølerommet, trykket på kjelen og blodsukkeret på arket.
+    `En vifte kan stoppe uten at noen hører det når et band spiller. Stiger tallet mot 1500, skal vakta ved scenen vite hva hen gjør: Åpne portene, ta pause, finn Yusuf. Et tall uten en plan er bare pynt. Det gjelder alle målere på alle arbeidsplasser: temperaturen i kjølerommet og trykket på kjelen.
 
 ### Hvilket tiltak først?
 
 Slik kan et helt svar på en vurderingsoppgave se ut.`,
-    { eks: "Et sykehjem fra 1985 bruker for mye strøm. Vaktmesteren foreslår solceller på taket. Vurder forslaget.", navn: "Mønstersvar: rekkefølge", los: ["**Hva vet vi?** Omtrent 60 prosent av strømmen i norske boliger går til romvarme. Et sykehjem har i tillegg mye varmtvann og ventilasjon døgnet rundt.", "**Hva gjør solceller?** De gir mest strøm om sommeren, når behovet for varme er minst. De minsker ikke tapet.", "**Hva bør komme først?** Etterisolere loftet og tette rundt vinduene (trinn 1). Varmegjenvinner i ventilasjonen (trinn 2). Den er særlig lønnsom her, for viftene kan aldri slås av.", "**Folk:** Beboerne sitter mye stille og fryser lett. Å senke temperaturen er ikke et alternativ. Tiltak som fjerner trekk, gir både lavere regning og bedre hverdag.", "**Konklusjon:** Solceller er et godt tiltak, men som nummer tre eller fire i rekken."] },
+    { eks: "Et sykehjem fra 1985 bruker for mye strøm. Vaktmesteren foreslår solceller på taket. Vurder forslaget.", navn: "Mønstersvar: rekkefølge", los: ["**Hva vet vi?** Omtrent 60 prosent av strømmen i norske boliger går til romvarme. Et sykehjem har i tillegg mye varmtvann og ventilasjon døgnet rundt.", "**Hva gjør solceller?** De gir mest strøm om sommeren, når behovet for varme er minst.", "**Hva bør komme først?** Etterisolere loftet og tette rundt vinduene (trinn 1). Varmegjenvinner i ventilasjonen (trinn 2). Den er særlig lønnsom her, for viftene kan aldri slås av.", "**Folk:** Beboerne sitter mye stille og fryser lett. Å senke temperaturen er ikke et alternativ. Tiltak som fjerner trekk, gir både lavere regning og bedre hverdag.", "**Konklusjon:** Solceller er et godt tiltak, men som nummer tre eller fire. Skal taket likevel tekkes om, kan det lønne seg å gjøre begge deler samtidig."] },
     `Legg merke til at svaret ikke sier «nei». Det sier *når*.
 
 ### Blandede oppgaver`,

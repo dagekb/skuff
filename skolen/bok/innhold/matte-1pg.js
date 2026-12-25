@@ -111,7 +111,7 @@ BOKER["matte-1p"].mer = [...(BOKER["matte-1p"].mer || []), () => [
       { eks: D`Hva betaler en husholdning per kWh når markedsprisen er 30, 60 og 180 øre? Regn ut: a) med strømstøtte b) med Norgespris`, navn: "To ordninger for strøm", los: [
         D`a) 30 øre og 60 øre, for begge er under 79. For 180 øre: $79+0,1\cdot(180-79)=89,1$ øre.`,
         D`b) 45 øre i alle tilfellene.`,
-        D`Er markedsprisen under 45 øre i snitt, er strømstøtten best. Er den over, er Norgespris best. Du må velge *før* du vet prisen.`] },
+        D`I timer med markedspris under 45 øre er strømstøtten best. I timer over er Norgespris best. Hva som lønner seg for hele året, kommer an på alle timene til sammen, og du må velge *før* du vet prisene.`] },
       { feil: D`Avtalen med lavest pris per gang er alltid best.`, rett: D`Ikke hvis den har et fast beløp som du aldri rekker å tjene inn. Begynn med å anslå hvor mye *du* faktisk kommer til å bruke. Selgeren begynner gjerne med å anslå det for deg.` },
       { tenk: D`Hvem tar risikoen når strømprisen blir veldig høy, med hver av de to ordningene?`, svar: D`Med Norgespris tar staten hele risikoen, både opp og ned, for husholdningen betaler det samme. Med strømstøtte tar husholdningen risikoen opp til 79 øre, og staten tar det meste av den over det.` }
     ], oppg: [
@@ -141,7 +141,7 @@ BOKER["matte-1p"].mer = [...(BOKER["matte-1p"].mer || []), () => [
       { feil: D`Toppunktet er $(27,5,\ 2\,025)$, så den beste prisen er 2 025 kr.`, rett: D`Den første koordinaten er prisen, og den andre er overskuddet. Spørsmålet «hvilken pris?» besvares på $x$-aksen, og «hvor mye?» på $y$-aksen.` },
       D`### Med graftegner
       En **graftegner** som GeoGebra gjør det samme. I timene bruker du den på en datamaskin. Slik ser det ut når du skriver opp på papir hva du har gjort:`,
-      { f: gg([["O(x) = Funksjon(-4x^2 + 220x - 1000, 0, 55)", "tegner grafen for $x$ fra 0 til 55"], ["Nullpunkt(O)", "$(5, 0)$ og $(50, 0)$"], ["Ekstremalpunkt(O, 0, 55)", "$(27,5,\\ 2025)$"], ["y = 1400", "en vannrett linje"], ["Skjæring(O, y = 1400)", "$(15, 1400)$ og $(40, 1400)$"]]), t: "Til venstre det du skriver, og under det programmet svarer." },
+      { f: gg([["O(x) = Funksjon(-4x^2 + 220x - 1000, 0, 55)", "tegner grafen for $x$ fra 0 til 55"], ["Nullpunkt(O)", "$(5, 0)$ og $(50, 0)$"], ["Ekstremalpunkt(O, 0, 55)", "$(27,5,\\ 2025)$"], ["y = 1400", "en vannrett linje"], ["Skjæring(O, y = 1400)", "$(15, 1400)$ og $(40, 1400)$"]]), t: "Først det du skriver, og etter pila det programmet svarer." },
       D`Programmet gir tall, men ikke mening. Linje 5 må du selv oversette: Overskuddet er 1 400 kr når prisen er 15 kr eller 40 kr, og høyere når prisen ligger mellom.
 
       ### Hvor fort endrer det seg?

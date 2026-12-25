@@ -59,7 +59,7 @@ const felt8 = () => { const N = [14, 11, 9, 7, 5], F = [BLA11, ROD11, GRO11, OKE
 BOKER["norsk-11"].mer = [...(BOKER["norsk-11"].mer || []), () => [{ navn: "Fagartikkelen", f: skilt11(8), laer: ["å bygge avsnitt og en disposisjon som bærer", "å åpne konkret og avslutte med et svar", "å drøfte, ikke bare liste opp for og imot", "å skrive presist, og å se hva som skiller en middels artikkel fra en god"],
   inn: [`I mars hang det to plater under skiltet i Brødvika. Den nye hadde malte bokstaver, og så man nøye etter, var det blyantstreker under malingen, trukket med linjal. Det sto *Leipälahti*. Heller ikke denne gangen hadde noen sett noe.
 
-På Oterstraum videregående nærmet fristen seg. Hilde Bakken hadde bedt om en fagartikkel på mellom 400 og 700 ord og spurt om hun kunne sende noen av dem til avisa. Selam sa ja. Hun fikk 24 stykker på en minnepinne, og hun leste alle sammen på én kveld. Da forstod hun hvorfor Hilde alltid så litt trøtt ut.
+På Oterstraum videregående nærmet fristen seg. Hilde Bakken hadde bedt om en fagartikkel på mellom 400 og 700 ord og spurt om hun kunne sende noen av dem til avisa. Selam sa ja. Hun fikk 24 stykker på en minnepinne, og hun leste alle sammen på én kveld. Da forsto hun hvorfor Hilde alltid så litt trøtt ut.
 
 Dette kapitlet er bygd rundt to av dem. Den ene har Emre skrevet, den andre Ailin. De handler om samme skilt. Du får se dem hele, men først skal du se hvordan en slik tekst blir til, for ingen av dem så slik ut da de begynte.`],
   del: [
@@ -145,7 +145,7 @@ Avslutningen har én jobb hun ikke kan slippe unna: Den skal svare på problemst
 
 Etter svaret kan du **peke videre**: Hva følger av det du har funnet? Hva burde noen undersøke? Ailin gjør det i to setninger, og hun peker på noe som står igjen i saken, ikke på noe helt annet.
 
-Tre ting hører ikke hjemme her. Den ene er **nytt stoff**: Kommer du på et argument til, må det inn i hoveddelen eller ut. Den andre er **tomme ord**, av typen «alle må bli flinkere til å høre på hverandre». Den tredje er en **oppsummering** som gjentar hvert avsnitt i samme rekkefølge. På syv hundre ord har ikke leseren rukket å glemme noe.
+Tre ting hører ikke hjemme her. Den ene er **nytt stoff**: Kommer du på et argument til, må det inn i hoveddelen eller ut. Den andre er **tomme ord**, av typen «alle må bli flinkere til å høre på hverandre». Den tredje er en **oppsummering** som gjentar hvert avsnitt i samme rekkefølge. På sju hundre ord har ikke leseren rukket å glemme noe.
 
 ### Tittelen
 
@@ -219,7 +219,7 @@ Her er det som ble av listene til Ailin. Hun hadde åtte argumenter. Hun beholdt
       { les: "Grunnene som blir gitt", av: "Tredje del. Merknadene til dette stykket står i forrige delkapittel", tekst: rens8(AILIN[2]) },
       { f: merk11(AILIN[3], ["Et **eksempel fra et annet sted** gjør at hun kan si noe mer enn at Oterstraum er spesielt.", "**Resonnementet** kommer trinn for trinn, og slutningen kommer med *må derfor ha*.", "**Forbehold:** *kan være*. Hun har ingen kilde som viser at det ene førte til det andre.", "To syn i to jevnlange setninger. Ingen av dem blir gjort dumme.", "**Innvendingen mot henne selv**, og et svar på den."], { tittel: "Et skilt er mer enn et skilt" }), t: "Fjerde del." },
       { f: merk11(AILIN[4], ["**Svar på problemstillingen.** Det bygger på det hun har vist, og inneholder ikke noe nytt.", "**Peker videre**, på noe som ennå ikke er avgjort."], { tittel: "To måter å lese på" }), t: "Avslutningen." },
-      { f: boks11(`<b>Kilder</b>` + KILDER8.split("\n\n").map(x => `<p style="margin:.45em 0 0;padding-left:1.4em;text-indent:-1.4em">${x}</p>`).join(""), { b: 640, ekstra: "font-size:.9em" }), t: "Kildelista til Ailin. De fire første oppføringene som ikke er fra Oterstraum Avis, finnes også utenfor denne boka, og du kan slå dem opp." },
+      { f: boks11(`<b>Kilder</b>` + KILDER8.split("\n\n").map(x => `<p style="margin:.45em 0 0;padding-left:1.4em;text-indent:-1.4em">${x}</p>`).join(""), { b: 640, ekstra: "font-size:.9em" }), t: "Kildelista til Ailin. De fire oppføringene som ikke er fra Oterstraum Avis, finnes også utenfor denne boka, og du kan slå dem opp." },
       `### Hva er det som skiller dem?
 
 Det er ikke lengden, og det er ikke at den ene er flink. Begge har en god problemstilling. Begge har egne undersøkelser. Se på hva de gjør med det de har:`,
@@ -230,7 +230,7 @@ Det er språket som er lettest å gjøre noe med. Mange tror at fagspråk betyr 
 
 **1. Fyll beholderne.** *Bra, viktig, spesiell, ting, mange* er tomme esker. «Mange er sure» sier nesten ingenting. «31 av 87 kommentarer er imot, og 12 av dem viser til at skiltet blir vanskelig å lese» sier noe.
 
-**2. Bruk fagordet når det sparer deg for en omskrivning.** «Han later som om de andre har sagt noe dummere enn de har», er ti ord. *Stråmann* er ett. Forklar det første gang hvis leseren kan være i tvil.
+**2. Bruk fagordet når det sparer deg for en omskrivning.** «Han later som om de andre har sagt noe dummere enn de har» er tretten ord. *Stråmann* er ett. Forklar det første gang hvis leseren kan være i tvil.
 
 **3. Skriv verb, ikke papir.** «Det ble foretatt en gjennomgang av kommentarene» er ikke finere enn «jeg gikk gjennom kommentarene». Substantiver som slutter på *-ing* og *-else*, stjeler ofte verbet i setningen, slik du så i kapittel 4.
 
@@ -245,7 +245,7 @@ Hilde ga Emre én kommentar i stedet for tjue: «Du har funnet noe ingen andre v
       `Tallene har han fått ved å telle, og han har skrevet hvordan. Hvem som helst kan telle etter. Det er det fagspråk er til for.`,
       { regel: "Kan jeg telle det? Så skriv tallet.\n\nFinnes det et fagord? Så bruk det, og bruk det likt hver gang.\n\nHvem gjør hva? Så skriv verbet.\n\nHvor sikker er jeg? Så skriv akkurat så sikkert.", navn: "Fire spørsmål til hver setning" }
     ], oppg: [
-      { grad: 1, sp: "Gjør setningene presise: a) «Mange på skolen er slitne.» b) «Filmen er veldig spesiell.» Du kan finne på opplysningene.", svar: "For eksempel: a) «I en undersøkelse på vg1 svarte 61 av 104 elever at de sover mindre enn sju timer på hverdager.» b) «Filmen er tatt opp i ett strekk, uten et eneste klipp.»" },
+      { grad: 1, sp: "Gjør setningene presise: a) «Mange på skolen er slitne.» b) «Filmen er veldig spesiell.» Du kan finne på opplysningene.", svar: "For eksempel: a) «I en undersøkelse på VG1 svarte 61 av 104 elever at de sover mindre enn sju timer på hverdager.» b) «Filmen er tatt opp i ett strekk, uten et eneste klipp.»" },
       { grad: 2, sp: "Skriv om til fagspråk, men uten å gjøre det tungt: «Han som har skrevet innlegget, smører skikkelig tjukt på.»", svar: "For eksempel: «Skribenten overdriver gjennomgående.» eller «Innlegget er preget av hyperboler.»" },
       { grad: 3, sp: "Skriv om det tredje avsnittet i Emres artikkel (den om 87 kommentarer) slik at gruppa *tull* får et presist navn. Du må bestemme hva som ligger i den.", svar: "For eksempel: «Jeg har lest de 87 kommentarene som kom de tre første ukene, og delt dem i tre grupper: 24 argumenterer for navnene, 31 argumenterer imot, og 32 inneholder ikke noe argument. Den siste gruppa består av vitser, utrop og svar til andre deltakere.» Nå kan en annen leser gjøre samme sortering og se om hun får det samme." },
       { grad: 4, sp: "Finn ett sted i Ailins artikkel som kunne vært bedre. Begrunn med et av de fem punktene i tabellen, og foreslå en endring.", svar: "Flere steder er mulige. *Kilder:* Hun sammenligner med Bodø ut fra én rapport og kunne hatt med en kilde til. *Drøfting:* «Reaksjonene må derfor ha handlet om noe annet» er sterkt. Noen kan ha reagert på prisen eller på måten det ble vedtatt på. «Har trolig også handlet om noe annet» er tryggere. *Struktur:* Avsnittet om hva navnene betyr, er kort og avbryter litt. Det kunne stått i en fotnote. Det viktigste er at du viser hvor det står, og hva endringen gjør." },
@@ -287,7 +287,7 @@ Artikkelen til Ailin ble trykt fredag 13. mars, hele, med kildeliste og med setn
 
 Artikkelen til Emre ble ikke trykt. Det er ikke hyggelig å få vite, og Selam brukte litt tid på hvordan hun skulle si det. Hun kunne ha sendt et standardsvar. Hun hadde fått nok av dem.
 
-Hun hadde dessuten sett den ene linjen. Hun ringte ham, sa at hun ikke kunne trykke artikkelen, og hvorfor, og spurte så om hun kunne få se hvordan han hadde telt. Han ble stille litt. Så sendte han et regneark med 87 rader. Alt stemte. Uka etter sto det en liten sak på side 3, med navnet hans under: «Fem personer skrev mer enn halvparten». Den ble den mest leste på nettsidene den måneden. I kommentarfeltet skrev tolv personer at det ikke kunne stemme. Ni av kommentarene kom fra den samme.`,
+Hun hadde dessuten sett den ene linja. Hun ringte ham, sa at hun ikke kunne trykke artikkelen, og hvorfor, og spurte så om hun kunne få se hvordan han hadde telt. Han ble stille litt. Så sendte han et regneark med 87 rader. Alt stemte. Uka etter sto det en liten sak på side 3, med navnet hans under: «Fem personer skrev mer enn halvparten». Den ble den mest leste på nettsidene den måneden. I kommentarfeltet kom det tolv kommentarer om at dette ikke kunne stemme. Ni av dem var skrevet av den samme.`,
       { f: felt8(), t: "De 87 kommentarene, én rute for hver. Fargene viser de fem som skrev mest. De 41 lyse rutene er skrevet av 36 personer." },
       `Legg merke til hva som hendte med teksten til Emre. Den ble ikke bedre av at noen rettet kommaene. Den ble bedre av at noen fant det beste i den og sa det høyt. Det er en ting du kan gjøre for andre, og med litt øvelse for deg selv: Les ditt eget utkast som om en annen har skrevet det, og spør hva du ville ha ringt og spurt om.`
     ], oppg: [

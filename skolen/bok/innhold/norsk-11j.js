@@ -66,21 +66,21 @@ Selam leste det. Det tok tid, for hun hørte moren sin i det, enda det var skrev
     { navn: "Norsk sett utenfra", ferd: ["l11-andre-sprak", "s11-andresprak"], km: "KM14236", inn: [
       `Dette er brevet Nymo holdt opp mot lyset:`,
       { f: merk11(MAREK, ["**Verbets plass.** Når setningen begynner med tid, venter norsk på verbet: *har jeg bodd*.", "Samme mønster. Og *en kollega*: På polsk finnes ikke ordene *en* og *et*.", "**Hvem er enkel?** På polsk kan du ofte utelate pronomenet. Det gjør vi ikke.", "«I høst jeg kjøpte.» Tredje gang. Dette er ikke slurv, det er et **system**.", "*Nå er det mange …* Her er verbet på plass! Han er i ferd med å lære regelen."], { b: 380 }), t: "Et brev til debattsiden. Tallene peker på steder der norsk er annerledes enn polsk." },
-      `Du forsto alt. Det siste du leste, var dessuten den beste setningen avisa hadde fått om skiltet på hele våren. Likevel ville mange stoppet ved *jeg bor* i første linje og tenkt: Han kan ikke norsk.
+      `Du forsto alt. Det siste du leste, var dessuten den beste setningen avisa hadde fått om skiltet på hele våren. Likevel ville mange stoppet ved *jeg bor* i første linje og tenkt: Han kan ikke norsk ordentlig.
 
 Det er mer riktig å si det omvendt. Marek kan polsk så godt at han bruker det når han skriver norsk. Å ta med seg mønstre fra et språk til et annet heter **overføring**, og alle gjør det. Når en nordmann skriver {en:Yesterday was I at home}, er det norsk grammatikk med engelske ord. Ingen feil er så lærerike som de feilene folk gjør av en grunn, for de viser hvor to språk skiller lag.
 
 ### Regelen vi ikke visste vi hadde
 
 Du brukte V2-regelen lenge før du hørte navnet på den i kapittel 4: I en vanlig fortellende helsetning står det bøyde verbet som ledd nummer to. Se på hvor lite selvsagt det er:`,
-      { f: verb10(), t: "«I går kjøpte jeg brød» på fem språk. Norsk, tysk og de andre skandinaviske språkene har verbet på andreplass. På polsk er rekkefølgen friere, og endelsen -em forteller at det er *jeg* (en mann) som har kjøpt." },
-      `Engelsk hadde lignende ordstilling før, men har mistet det meste av den. Tyrkisk har verbet til slutt, og det har også tigrinja, språket Selam snakker hjemme, og somali. På arabisk begynner setningen gjerne *med* verbet. Hun som vokser opp med verbet til slutt, må altså vente med det viktigste til alt annet er sagt, og hun som vokser opp med norsk, kommer med det med en gang. Ingen av delene er mer logisk.
+      { f: verb10(), t: "«I går kjøpte jeg brød» på fem språk. Tysk og de skandinaviske språkene har verbet på andreplass. På polsk er rekkefølgen friere, og endelsen -em forteller at det er *jeg* (en mann) som har kjøpt." },
+      `Engelsk hadde lignende ordstilling før, men har mistet det meste av den. Tyrkisk har verbet til slutt, og det har også tigrinja, språket Selam snakker hjemme, og somali. På arabisk begynner setningen gjerne *med* verbet. Den som vokser opp med verbet til slutt, må altså vente med det viktigste til alt annet er sagt, og den som vokser opp med norsk, kommer med det med en gang. Ingen av delene er mer logisk.
 
 ### Å henge «den» bakpå
 
 På norsk sier vi *et språk* og *språket*. Bestemtheten sitter i halen. De nordiske språkene gjør det slik, men det er langt fra vanlig. **Bestemthet** kan vises på mange måter:`,
       { tab: [["Språk", "Ordet", "Slik vises det at ordet er bestemt"], ["norsk", "språk*et*", "endelse"], ["engelsk", "*the* language", "eget ord foran"], ["tigrinja", "*ʔɨtu* sɐbʔaj, «mannen»", "eget ord foran"], ["somali", "af → af*ka*", "endelse, som på norsk"], ["ukrainsk", "zirka", "vises ikke. Ordet betyr både «en stjerne» og «stjernen»."]], t: "Ordet for mannen på tigrinja er skrevet med lydskrift her. Til vanlig skrives språket med etiopisk skrift." },
-      `Norsk gjør det til og med dobbelt: ***den* store bil*en***. Svensk gjør det samme, men dansk nøyer seg med én: *den store bil*. Den som lærer norsk etter å ha snakket polsk eller ukrainsk, må begynne å legge merke til noe språket hennes aldri har spurt om. *Er dette en ting vi har snakket om før, eller er den ny?* Det tar gjerne flere år, og *kollega* uten *en* er blant det siste som forsvinner.
+      `Norsk gjør det til og med dobbelt: *den store bilen*, med *den* foran og *-en* bak. Svensk gjør det samme, men dansk nøyer seg med én: *den store bil*. Den som lærer norsk etter å ha snakket polsk eller ukrainsk, må begynne å legge merke til noe språket hennes aldri har spurt om. *Er dette en ting vi har snakket om før, eller er den ny?* Det tar gjerne flere år, og *kollega* uten *en* er blant det siste som forsvinner.
 
 ### Små ting med melodi
 
@@ -152,7 +152,7 @@ Kjenner du igjen ordstillingen? Den ligner på den til Marek, men grunnen er en 
       { feil: "Ungdommene i romanen snakker dårlig norsk fordi foreldrene deres er innvandrere.", rett: "Romanen bruker en multietnolektisk stil, med slanguttrykk fra flere språk og ordstilling som bryter med V2-regelen. Den viser at personene hører sammen, og skiller dem fra de voksne." },
       `### Er norsk i fare?
 
-Noen er bekymret for engelsk. Andre mener at språk alltid har forandret seg, og at vi har overlevd verre. Begge har rett i noe, og det kan hjelpe å skille mellom to ting. At norsk får *nye ord*, er vanlig. Det gjorde vi også da halve ordforrådet kom fra tysk. Noe annet er det når et språk mister *steder det blir brukt*: når ingen lenger skriver om fysikk på norsk, eller når ingen snakker kvensk på butikken. Det heter **domenetap**, og det var det som skjedde med samisk og kvensk i fornorskingstida, bare mye raskere og med vilje.
+Noen er bekymret for engelsk. Andre mener at språk alltid har forandret seg, og at vi har overlevd verre. Begge har rett i noe, og det kan hjelpe å skille mellom to ting. At norsk får *nye ord*, er vanlig. Det gjorde vi også da en stor del av ordforrådet kom fra tysk. Noe annet er det når et språk mister *steder det blir brukt*: når ingen lenger skriver om fysikk på norsk, eller når ingen snakker kvensk på butikken. Det heter **domenetap**, og det var det som skjedde med samisk og kvensk i fornorskingstida, bare mye raskere og med vilje.
 
 Selam la merke til én ting til før hun gikk hjem den dagen. Hun skrev de tre ordene under hverandre slik hun hadde lært i februar, *leipä*, *láibi*, *Leaibe-*, og så på bokstavene. De to første passet sammen. Den siste sto liksom litt utenfor. *Gamle navn er fulle av feil*, hadde Elle Marit sagt. Selam skrev «Hvorfor e?» på en lapp og la den i permen.`
     ], oppg: [
@@ -163,7 +163,7 @@ Selam la merke til én ting til før hun gikk hjem den dagen. Hun skrev de tre o
       { grad: 5, sp: "Drøft på 200–250 ord: *Bør norske bedrifter ha norske navn på jobbtitlene sine?* Bruk ordene *domenetap*, *avløserord* og *mottaker*.", svar: "For: Titler som {en:key account manager} sier lite til mange mottakere, og når arbeidslivet går over til engelsk, er det en begynnelse på domenetap. Gode avløserord finnes, for eksempel *kundeansvarlig*. Mot: Bedrifter med ansatte i flere land trenger felles titler, og noen engelske ord er mer presise i faget. Nyansering: Hvem er mottakeren? Internt kan engelsk fungere, men en stillingsannonse i en norsk avis bør kunne forstås av den som leser den. En mulig konklusjon er at norsk bør være det vanlige, og at engelsk må begrunnes. Vurder om du har vist *hvorfor* domenetap er et problem, og ikke bare nevnt ordet." }
     ], antall: [1, 1, 1, 1, 0] },
     { navn: "Nesten det samme", ferd: ["l11-nabosprak"], km: "KM14236", inn: [
-      `Norsk, svensk og dansk ligner så mye at vi kan lese hverandre uten å ha lært det. Det er en luksus. En roman, en lov eller en krangel på nett i et av nabolandene er åpen for deg også, gratis og uten oversetter. Få folk i verden har det slik med tre land på én gang. Skriftlig er dansk lettest for den som leser bokmål. Muntlig er svensk ofte lettere, for danskene sluker halve ordet.
+      `Norsk, svensk og dansk ligner så mye at vi kan lese hverandre uten å ha lært det. Det er en luksus. En roman, en lov eller en krangel på nett i et av nabolandene er åpen for deg også, helt gratis og uten oversetter. Få folk i verden har det slik med tre land på én gang. Skriftlig er dansk lettest for den som leser bokmål. Muntlig er svensk ofte lettere, for danskene sluker halve ordet.
 
 Les brevet Nymo mente at *alle skjønner*. Finn ut hva Mette og kjæresten gjorde da de kom til Brødvika, og hvordan mannen var:`,
       { f: brev11(METTE.split("\n\nVenlig")[0], { topp: "Fra Danmark", hils: "Venlig hilsen\nMette, Odense", b: 500 }), t: "Leserbrev fra Odense, skrevet på dansk." },
@@ -173,11 +173,11 @@ Ord som ser like ut, men betyr noe annet, heter **falske venner**. De er farlige
       { tab: [["Dansk", "Svensk"], ["*rar*: snill, hyggelig", "*rolig*: morsom"], ["*grine*: le", "*glass*: iskrem"], ["*kun*: bare", "*by*: landsby, bygd"], ["*frokost*: lunsj", "*semester*: ferie"], ["*sødt*: søtt, koselig", "*affär*: butikk"]], t: "*Frokost* på dansk spiser du midt på dagen. Om morgenen spiser du *morgenmad*." },
       `### Lydene bytter plass etter en regel
 
-Ukjente ord kan du ofte regne ut. Dansk har gjerne *b, d, g* der norsk har *p, t, k*: *gribe* – gripe, *bide* – bite, *bage* – bake. Svensk skriver *ä* og *ö*, og har ofte *ll* og *nn* der vi har *ld* og *nd* i enkelte ord: *kväll* er kveld. Bøyningen har egne endelser: *flickor*, *pojkar*, *vi skrattade*.
+Ukjente ord kan du ofte regne ut. Dansk har gjerne *b, d, g* der norsk har *p, t, k*: *gribe* – gripe, *bide* – bite, *bage* – bake. Svensk skriver *ä* og *ö*, og har *ll* der vi har *ld* i enkelte ord: *kväll* er kveld. Les høyt når du står fast. Øret kjenner ofte igjen ordet før øyet gjør det. Bøyningen har egne endelser: *flickor*, *pojkar*, *vi skrattade*.
 
 Så er det tallene. Mannen i Brødvika var *halvfems*:`,
       { f: snes10(), t: "Danske tiere fra 50 til 90 er bygd av *snes*, altså tjue. *Halvtreds* er «halvveis til det tredje sneset», på samme måte som *halvannen* er én og en halv." },
-      `*Halvfems* er altså nitti. Og 94 sier de baklengs: *fireoghalvfems*. En dansk kasserer sier dette uten å blunke, og du kan svare med å se på kvitteringen. Mellom 1957 og 2008 sto det faktisk *femti* på danske femtikronesedler, men folk sa *halvtreds* likevel, og til slutt ga nasjonalbanken seg. Det er en god påminnelse til alle som vil bestemme hvordan andre skal snakke: Folk er ikke så lette å rette på.
+      `*Halvfems* er altså nitti. Og 94 sier de baklengs: *fireoghalvfems*. En dansk kasserer sier dette uten å blunke, og du kan alltids svare med å se på kvitteringen. Mellom 1957 og 2008 sto det faktisk *femti* på danske femtikronesedler, men folk sa *halvtreds* likevel, og til slutt ga nasjonalbanken seg. Det er en god påminnelse til alle som vil bestemme hvordan andre skal snakke: Folk er ikke så lette å rette på.
 
 ### Et opprop på originalspråket
 
@@ -188,7 +188,7 @@ I kapittel 2 leste du slutten av et kampskrift av Elsa Laula (1877–1931), over
 Legg også merke til hva som *ikke* er gammelt. *Vårt folks framtid ligger i Edra händer* kan leses av enhver norsk tolvåring, 120 år etter og på et annet språk. Det sier noe om språkene, og noe om hvor tydelig hun skrev.`,
       { gjor: "Oversett det danske brevet til nynorsk eller det svenske avsnittet til moderne bokmål. Sammenlign med en annen som har gjort det samme. Hvor valgte dere ulikt? Skriv tre setninger om det vanskeligste valget.", navn: "Til mappa" }
     ], oppg: [
-      { grad: 1, sp: "Hva betyr setningene? a) *Han grinede hele vejen hjem.* b) *Festen var rolig.* (svensk) c) *Vi har kun tres kroner.*", svar: "a) Han lo hele veien hjem. b) Festen var morsom. c) Vi har bare seksti kroner." },
+      { grad: 1, sp: "Hva betyr setningene? a) *Vi spiste frokost klokken tolv.* (dansk) b) *Barnen åt glass i byn.* (svensk) c) *Vi har kun tres kroner.* (dansk)", svar: "a) Vi spiste lunsj klokka tolv. b) Barna spiste is i landsbyen. c) Vi har bare seksti kroner." },
       { grad: 2, sp: "Skriv tallene med siffer: *halvtreds, femogtres, otteoghalvfjerds, nioghalvfems*.", svar: "50, 65, 78, 99." },
       { grad: 3, sp: "Oversett de tre første setningene i utdraget fra Elsa Laula til moderne norsk. Behold kraften i dem. Sammenlign så med oversettelsen i kapittel 2: Hvor har du valgt annerledes?", svar: "For eksempel: «Når vi står én og én, kan vi lite eller ingenting utrette. Men vi har én interesse felles, og den må samles og bli en makt. Og innen kort tid skal vi ha en dyktig stab av egne landsmenn som med innsikt, orden og klokskap bringer saken videre fram.» *Landsmenn* kan diskuteres. *Folk av vårt eget* er også en god løsning." },
       { grad: 4, sp: "Svensk har forandret seg siden 1904. Finn tre trekk i utdraget som en svenske ville skrevet annerledes i dag, og si hva slags endring hvert av dem er: skrivemåte, bøying eller ordvalg.", svar: "For eksempel: *hafva* og *blifva* skrives i dag *ha* og *bli* (skrivemåte og form). *Vi stå, vi kunna, vi skola* er blitt *vi står, vi kan, vi ska* (bøying: Verbet har mistet flertallsformen, slik det også har gjort på norsk). *Eder* og *Edra* er i dag *er* og *era* (form), og *föga* er blitt sjelden (ordvalg). Endringene går i samme retning som på norsk: færre bøyningsformer." },

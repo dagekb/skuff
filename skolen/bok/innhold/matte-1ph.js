@@ -30,7 +30,7 @@ BOKER["matte-1p"].mer = [...(BOKER["matte-1p"].mer || []), () => [
       { eks: D`Stemmer det at kommunen sparer 190 000 kr? Er det en halv lærer?`, navn: "Kontroll av saken", los: [
         D`Effekten til alle lysene: $1\,240\cdot 0,07=86,8$ kW.`,
         D`De slukkes 5 timer hver natt: $86,8\cdot 5\cdot 365=158\,410$ kWh i året.`,
-        D`$158\,410\cdot 1,20\approx 190\,000$ kr. Det stemmer.`,
+        D`$158\,410\cdot 1,20\approx 190\,000$ kr. Det stemmer, når vi går ut fra at lysene ellers ville ha brent hver natt, også i juni.`,
         D`En lærer koster med pensjon og avgifter kanskje rundt 900 000 kr i året. 190 000 er omtrent en *femdel* av det, ikke en halv.`,
         D`Per innbygger er det $\frac{190\,000}{9\,400}\approx 20$ kr i året.`] },
       { f: stang([{ navn: "spart", d: [[190, "190 000", "gronn"]] }, { navn: "halv lærer", d: [[450, "450 000 kr", "oransje"]] }], { b: 440, hele: 470 }), t: "Sammenlikningen i avisa, tegnet i riktig størrelse." },
@@ -66,7 +66,7 @@ BOKER["matte-1p"].mer = [...(BOKER["matte-1p"].mer || []), () => [
       { f: svg(460, 178, C(110, 84, 74, "rod", { o: .3 }) + C(320, 84, 47.3, "bla", { o: .3 }) + F.tx(110, 90, "31,0 mill.", { s: 17 }) + F.tx(320, 90, "19,8 mill.", { s: 16 }) + F.tx(110, 174, "ferja", { s: 16 }) + F.tx(320, 174, "hurtigbåten", { s: 16 }), "To sirkler. Den store har 1,57 ganger så stor diameter som den lille og ser mye større ut", 480), t: "Diameteren er riktig. Inntrykket er galt." },
       { eks: D`Hvor mange ganger så dyr er ferja? Hvor mange ganger så stor er sirkelen?`, los: [
         D`Kostnaden: $\frac{31,0}{19,8}\approx 1,57$ ganger så stor.`,
-        D`Arealet av en sirkel avhenger av kvadratet av diameteren: $1,57^2\approx 2,45$ ganger så stort.`,
+        D`Arealet av en sirkel avhenger av kvadratet av diameteren: $\frac{31,0^2}{19,8^2}\approx 2,45$ ganger så stort.`,
         D`Øyet ser arealet. Leseren sitter igjen med inntrykket av at ferja er to og en halv gang så dyr.`] },
       D`Hver gang et diagram bruker sirkler, hus, mynter eller figurer i to størrelser, må du spørre om det er høyden eller arealet som følger tallet. Vanlige søyler er tryggere, for de er like brede. Da er arealet og høyden i samme forhold.
 
@@ -140,7 +140,7 @@ BOKER["matte-1p"].mer = [...(BOKER["matte-1p"].mer || []), () => [
 
       ### Byggesaken
       Naboen vil bygge garasje. Må han søke? Reglene for hele landet sier at en frittstående garasje kan bygges uten søknad når alt dette er oppfylt (2026):`,
-      { tab: [["Krav", "Grense"], ["Areal", "høyst 50 m²"], ["Høyde til toppen av taket", "høyst 4,0 m"], ["Høyde der vegg møter tak", "høyst 3,0 m"], ["Avstand til nabogrensa", "minst 1,0 m"], ["Avstand til andre bygg", "minst 1,0 m"]], t: "Byggesaksforskriften § 4-1, forenklet. Kommunens egne planer går foran." },
+      { tab: [["Krav", "Grense"], ["Areal", "høyst 50 m²"], ["Høyde til toppen av taket", "høyst 4,0 m"], ["Høyde der vegg møter tak", "høyst 3,0 m"], ["Etasjer", "én, uten kjeller"], ["Avstand til nabogrensa", "minst 1,0 m"], ["Avstand til andre bygg", "minst 1,0 m"]], t: "Byggesaksforskriften § 4-1, forenklet. Kommunens egne planer går foran." },
       { eks: D`Naboen tegner en garasje på 6,0 m · 8,0 m på en tomt på 700 m². Huset er 118 m². Kommuneplanen sier at høyst 25 % av tomta kan bebygges. Er det lov?`, navn: "To regler på en gang", los: [
         D`Garasjen: $6,0\cdot 8,0=48$ m². Det er under 50.`,
         D`Bebygd til sammen: $118+48=166$ m². $\frac{166}{700}\approx 23,7\,\%$. Det er under 25 %.`,
