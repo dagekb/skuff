@@ -20,7 +20,7 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
     "Derivere og integrere en modell, og tolke svarene med riktig enhet",
     "Gjøre et helt modelleringsarbeid, fra spørsmål til vurdering"],
   inn: [
-    D`Den 7. januar 2026 meldte Statnett at det aldri før var brukt så mye strøm i Norge på én gang. Det var kaldt i store deler av landet, og ovnene sto på. Noen må ha visst på forhånd at det kunne komme. Kraftverk og ledninger blir ikke bygd på en uke.
+    D`Mellom klokka 8 og 9 den 7. januar 2026 ble det brukt mer strøm i Norge enn i noen time før. Det var kaldt i store deler av landet, og ovnene sto på. (Kilde: Statnett.) Noen må ha visst på forhånd at det kunne komme. Kraftverk og ledninger blir ikke bygd på en uke.
 
     Å vite på forhånd er det modeller er til. I kapittel 7 lagde vi modeller av tidevannet og daglengden, der naturen følger en klokke. Her er det folk som står bak tallene, og folk er mindre punktlige. Datasettene i dette kapitlet er ekte. De er valgt fordi de viser fire ulike former, og fordi hver av dem lurer den som bare ser på hvor godt kurven passer.`,
     { tab: [["Slik endrer tallene seg", "Funksjon", "Eksempel her"], ["like *mye* hver gang", "lineær", D`CO₂ i lufta over noen få år`], ["like mange *prosent* hver gang", "eksponentiell", "strøm fra sola"], ["prosentvis først, så mot en grense", "logistisk", "andel elbiler"], ["opp og ned i fast rytme", "sinus eller cosinus", "strømforbruk gjennom året"]], t: "Velg formen ut fra hvordan tallene endrer seg, og hvorfor, ikke ut fra hvilken kurve som ser penest ut." }
@@ -112,7 +112,7 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
         D`Snu brøkene: $\frac{B-N}{N}=ae^{-kt}$, altså $\frac{B}{N}=1+ae^{-kt}$. Dermed er $N=\frac{B}{1+ae^{-kt}}$.`] },
       D`Beviset gir vekstfarten gratis. $N(B-N)$ er en andregradsfunksjon av $N$ med nullpunkter i 0 og $B$, så den er størst midt imellom, når $N=\frac{B}{2}$. Da er $N'=c\cdot\frac{B}{2}\cdot\frac{B}{2}=\frac{kB}{4}$. Vi slapp å derivere brøken to ganger.`,
       { eks: D`Regresjon med bæreevne 100 gir $N(t)=\frac{100}{1+29,6e^{-0,447t}}$ for elbilene. Når var veksten størst, og hvor stor var den? Hva gir modellen for 2025?`, navn: "Elbilene", los: [
-        D`$t=\frac{\ln(29,6)}{0,447}\approx 7,6$, altså et stykke ut i 2019 eller 2020.`,
+        D`$t=\frac{\ln(29,6)}{0,447}\approx 7,6$, altså mellom 2019 og 2020.`,
         D`Vekstfarten var da $\frac{0,447\cdot 100}{4}\approx 11,2$ prosentpoeng i året.`,
         D`2025: $N(13)=\frac{100}{1+29,6e^{-5,811}}\approx 91,9$ %.`,
         D`Det virkelige tallet ble 95,9 % (Norsk elbilforening). Modellen var fire prosentpoeng for forsiktig.`] },
@@ -125,7 +125,7 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
       { feil: D`I $N(t)=\frac{100}{1+29,6e^{-0,447t}}$ er startverdien 29,6.`, rett: D`Sett inn $t=0$: $N(0)=\frac{100}{1+29,6}\approx 3,3$. Tallet $a$ sier hvor mange ganger så mye som *mangler* i forhold til det som er der: $a=\frac{B-N(0)}{N(0)}$.` }
     ], oppg: [
       { grad: 1, sp: UTEN + D`$N(t)=\frac{600}{1+5e^{-0,2t}}$. Finn bæreevnen og startverdien.`, svar: D`600 og $\frac{600}{6}=100$.` },
-      { grad: 2, sp: UTEN + D`For modellen i forrige oppgave av samme type, $N(t)=\frac{600}{1+5e^{-0,2t}}$: Når er veksten størst, og hvor stor er den?`, svar: D`$t=\frac{\ln(5)}{0,2}=5\ln(5)$ og $\frac{0,2\cdot 600}{4}=30$ per tidsenhet.` },
+      { grad: 2, sp: UTEN + D`Når vokser $N(t)=\frac{600}{1+5e^{-0,2t}}$ raskest, og hvor stor er vekstfarten da?`, svar: D`$t=\frac{\ln(5)}{0,2}=5\ln(5)$ og $\frac{0,2\cdot 600}{4}=30$ per tidsenhet.` },
       { grad: 3, sp: MED + D`I ei bygd med 800 innbyggere kjenner 20 til et rykte når $t=0$ og 100 når $t=2$ dager. Lag en logistisk modell, og finn når halve bygda kjenner ryktet.`, svar: D`$B=800$ og $a=\frac{780}{20}=39$. $1+39e^{-2k}=8$ gir $k=\frac{1}{2}\ln\left(\frac{39}{7}\right)\approx 0,859$. Halvparten når $t=\frac{\ln(39)}{0,859}\approx 4,3$ dager.` },
       { grad: 4, sp: UTEN + D`Vis at grafen til en logistisk funksjon er symmetrisk om vendepunktet. Hint: La $t_0=\frac{\ln(a)}{k}$, og regn ut $N(t_0+s)+N(t_0-s)$.`, svar: D`$ae^{-k(t_0+s)}=e^{-ks}$, så $N(t_0+s)=\frac{B}{1+e^{-ks}}$ og $N(t_0-s)=\frac{B}{1+e^{ks}}=\frac{Be^{-ks}}{e^{-ks}+1}$. Summen er $B$. Verdiene ligger altså like langt over og under $\frac{B}{2}$.` },
       { grad: 5, sp: D`Kan strøm fra sola beskrives med en logistisk modell? Hvilket tak ville du valgt, og hvorfor er valget vanskelig? Hva slags opplysninger ville du lett etter?`, svar: D`Formen er rimelig, for veksten må avta. Taket er vanskelig fordi vi ennå er langt under det: Tallene passer nesten like godt med 10 000 som med 50 000 terawattimer. Dessuten kan verdens samlede strømbruk vokse, så taket flytter seg. Nyttige opplysninger: total strømbruk nå og framover, hvor mye som kan lagres til natta, og areal og pris.` }
@@ -135,13 +135,15 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
       D`Nå følger vi ett datasett hele vegen, slik du skal gjøre når læreren gir deg en modelleringsoppgave. Spørsmålet er: *Hvordan varierer strømforbruket i Norge gjennom året, og kan en modell laget av 2025 si noe om 2026?*
 
       ### 1. Skaff tall, og vær kritisk til dem
-      Statnett publiserer forbruket i Norge for hvert døgn. Vi har regnet ut gjennomsnittlig effekt for hver måned, målt i gigawatt. (En gigawatt er en million kilowatt.) For november 2025 manglet en del døgn i datasettet, så det gjennomsnittet bygger på 22 dager. Det skriver vi ned, for den som leser arbeidet, må få vite det.`,
+      Statnett publiserer forbruket i Norge for hvert døgn. Vi har regnet ut gjennomsnittlig effekt for hver måned, målt i gigawatt. (En gigawatt er en million kilowatt.) For november 2025 manglet en del døgn i datasettet, så det gjennomsnittet bygger på 22 dager. Det skriver vi ned, for den som leser arbeidet, må få vite det.
+
+      Et månedsgjennomsnitt er et valg. Døgntallene hopper opp og ned med ukedagene, for kontorer og fabrikker bruker mindre i helgene. Når vi tar gjennomsnittet over en måned, forsvinner det hoppet, og rytmen gjennom året kommer fram. Prisen er at alt som er kortere enn en måned, også forsvinner. Husk det til steg 7.`,
       { tab: [["Måned", "2025", "Modell", "2026", "Avvik 2026"], ...MND.map((m, i) => [m, t1(P25[i]), t1(strom(i + 1)), i < 11 ? t1(P26[i]) : "–", i < 11 ? t1(P26[i] - strom(i + 13)) : "–"])], t: "Gjennomsnittlig strømforbruk i gigawatt. Kilde for målingene: Statnett. Modellen er laget bare av tallene for 2025." },
       D`### 2. Velg type
       Tallene er høye om vinteren og lave om sommeren. Forklaringen er oppvarming og lys, og begge følger sola. Det gjentar seg hvert år. Vi velger cosinus, fordi kurven er på topp nær starten av året, og vi *låser* perioden til 12 måneder. La $t=1$ være januar 2025, $t=2$ februar og så videre.
 
       ### 3. Finn tallene
-      For hånd: Største verdi er 19,9 og minste er 12,0. Det gir $d\approx 15,95$ og $A\approx 3,9$. Regresjon bruker alle tolv og gir
+      For hånd: Største verdi er 19,9 og minste er 12,0. Det gir $d\approx 15,95$ og $A\approx 3,9$. Slik gjorde vi det i kapittel 7, og det bruker bare to av de tolv målingene. Er en av dem uvanlig, blir hele modellen skjev. Regresjon bruker alle tolv og gir
 
       $$E(t)=3,66\cos\left(\frac{\pi}{6}(t-1,05)\right)+15,60$$`,
       { f: graf({ x: [-1.5, 25], y: [8, 24], steg: 3, stegY: 4, b: 470, h: 280, xnavn: "t", ynavn: "GW", f: [{ f: strom, farge: "rod", fra: 1, til: 24 }], punkt: [...pk(P25, "bla", 1), ...pk(P26, "oransje", 13)], linje: [{ x1: 12.5, y1: 8, x2: 12.5, y2: 23.4, farge: "graa", stiplet: true }] }, M => tx(M.X(6.8), M.Y(22.6), "2025", { s: 16, f: "bla" }) + tx(M.X(19), M.Y(22.6), "2026", { s: 16, f: "oransje" })), t: D`Modellen er laget av de blå punktene og prøvd på de oransje.` },
@@ -163,8 +165,10 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
       ### 6. Prøv den på noe nytt
       Så kommer prøven. Fra mars til oktober 2026 treffer modellen innenfor 0,7 gigawatt. Den har aldri sett de tallene, så det er bra. Men i januar og februar bommer den med 2,4 og 2,6. Hva skjedde? Statnett meldte om rekordforbruk 7. januar og forklarte det med kulden, og ifølge NVE var det 6 til 9 grader kaldere enn normalt i hele landet i den andre uka av året. Modellen kjenner datoen og ikke været.
 
+      Et avvik på 2,5 gigawatt høres kanskje lite ut. Over en måned er det omtrent 1,8 terawattimer, og i januar betaler folk mer for strømmen enn ellers. I november 2026 er avviket 1,3. Tre av de elleve månedene har altså store positive avvik, og ingen har store negative. Da bør vi også spørre om forbruket er i ferd med å øke, slik at likevektslinja burde stige litt fra år til år. Ett år med data kan ikke svare på det heller.
+
       ### 7. Vurder, og si hva du ville gjort videre
-      Modellen er god til å beskrive et *vanlig* år. Den kan brukes til å anslå energien gjennom et år og hvor mye som må spares til vinteren. Den må ikke brukes til å avgjøre hvor kraftige ledninger som trengs, for det er de kalde dagene som bestemmer det, og dem glatter månedsgjennomsnittet ut. Neste skritt ville vært å ta med temperaturen som en egen variabel.`,
+      Modellen er god til å beskrive et *vanlig* år. Den kan brukes til å anslå energien gjennom et år og hvor mye som må spares til vinteren. Den må ikke brukes til å avgjøre hvor kraftige ledninger som trengs, for det er de kalde dagene som bestemmer det, og dem glatter månedsgjennomsnittet ut. Neste skritt ville vært å ta med temperaturen som en egen variabel, og flere år, så vi kan skille mellom et kaldt år og en varig endring.`,
       { eks: D`Hvorfor låste vi perioden til 12 måneder? Her er hva som skjer hvis regresjonen får velge den selv.`, navn: "Når modellen passer for godt", los: [
         D`Med tolv måneder og fire frie tall gir regresjonen perioden 14,2 måneder. Største avvik i 2025 er da 0,5 gigawatt, altså *mindre* enn før.`,
         D`Men i november 2026 gir den omtrent 13,3 gigawatt, og målingen var 18,7. Modellen har kommet i utakt med årstidene og tror at det er sommer.`,
@@ -173,9 +177,9 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
     ], oppg: [
       { grad: 1, sp: UTEN + D`Vannføringen i ei elv er $f(t)$ kubikkmeter per time, der $t$ er timer. Hvilke enheter har $f'(t)$ og $\int_0^{24}f(t)\,dt$, og hva betyr de?`, svar: D`$f'(t)$: kubikkmeter per time, per time, altså hvor fort vannføringen endrer seg. Integralet: kubikkmeter, alt vannet som rant forbi på et døgn.` },
       { grad: 2, sp: UTEN + D`Finn gjennomsnittsverdien av $f(x)=x^2$ på $[0, 3]$. For hvilken $x$ har funksjonen den verdien?`, svar: D`$\frac{1}{3}\int_0^3x^2\,dx=3$. $x=\sqrt{3}$.` },
-      { grad: 3, sp: D`Bruk tabellen til å anslå energien som ble brukt i juni, juli og august 2025, i terawattimer. Sammenlign med det modellen gir.`, svar: D`Målingene: $(12,8\cdot 30+12,0\cdot 31+12,9\cdot 31)\cdot 24\approx 27\,700$ gigawattimer, altså 27,7 terawattimer. Modellen: $(12,5\cdot 30+11,9\cdot 31+12,4\cdot 31)\cdot 24\approx 27\,100$. Den er omtrent 2 % for lav.` },
-      { grad: 4, sp: D`En ledning i strømnettet må tåle det høyeste forbruket. Forklar hvorfor gjennomsnittet for januar er et dårlig tall å bygge etter. Hva slags data ville du bedt om i stedet?`, svar: D`Gjennomsnittet jevner ut forskjellen mellom natt og morgen, hverdag og helg, og kalde og milde dager. Rekorden settes i en bestemt time, og da er forbruket mye høyere enn snittet. Man trenger timesverdier for mange år, gjerne sammen med temperaturen, og et anslag på hvor kaldt det kan bli.` },
-      { grad: 4, sp: abc(D`En elev modellerer 2025 med en parabel, $p(t)=0,226t^2-3,09t+23,3$, og får små avvik.`, D`Hva gir parabelen for januar 2026 ($t=13$) og for november 2026 ($t=23$)? Sammenlign med tabellen.`, D`Hvorfor er en parabel likevel nyttig hvis spørsmålet bare gjelder juli 2025?`), svar: svar(D`$p(13)\approx 21,3$, tilfeldigvis nær 21,6. $p(23)\approx 71,8$, og målingen var 18,7. Parabelen kommer aldri ned igjen.`, D`Nær bunnen er en cosinuskurve svært lik en parabel. Innenfor målingene er begge brukbare. Det er når vi går utenfor, at grunnen til å velge en form teller.`) },
+      { grad: 3, sp: D`Bruk tabellen til å anslå energien som ble brukt i juni, juli og august 2025, i terawattimer. Sammenlign med det modellen gir.`, svar: D`Gang hvert gjennomsnitt med antall timer i måneden (720, 744 og 744), og legg sammen. Målingene gir omtrent $27\,700$ gigawattimer, altså 27,7 terawattimer. Modellen gir $27\,100$. Den er omtrent 2 % for lav.` },
+      { grad: 4, sp: D`Strømnettet må tåle det høyeste forbruket. I rekordtimen 7. januar 2026 ble det brukt 25,3 gigawattimer. Bruk tabellen til å forklare hvorfor gjennomsnittet for januar er et dårlig tall å bygge etter. Hva slags data ville du bedt om i stedet?`, svar: D`I den timen var effekten 25,3 gigawatt, mens snittet for januar var 21,6. Det er 17 % mer. Gjennomsnittet jevner ut forskjellen mellom natt og morgen, hverdag og helg, og kalde og milde dager. Man trenger timesverdier for mange år, gjerne sammen med temperaturen, og et anslag på hvor kaldt det kan bli.` },
+      { grad: 4, sp: abc(D`En elev bruker regresjon med andregradsfunksjon på tallene for 2025 og får $p(t)=0,231t^2-3,22t+24,0$. Det største avviket er 1,2.`, D`Hva gir parabelen for januar 2026 ($t=13$) og for november 2026 ($t=23$)? Sammenlign med tabellen.`, D`Hvorfor er en parabel likevel nyttig hvis spørsmålet bare gjelder juli 2025?`), svar: svar(D`$p(13)\approx 21,2$, tilfeldigvis nær 21,6. $p(23)\approx 72,1$, og målingen var 18,7. Parabelen kommer aldri ned igjen.`, D`Nær bunnen er en cosinuskurve svært lik en parabel. Innenfor målingene er begge brukbare. Det er når vi går utenfor, at grunnen til å velge en form teller.`) },
       { grad: 5, sp: D`Finn et datasett om noe du bryr deg om, med minst åtte målinger. Gå gjennom de sju stegene i dette delkapitlet, og hold de to siste målingene utenfor regresjonen, så du har noe å prøve modellen på. Skriv en vurdering på en halv side.`, svar: D`Et godt svar har kilde og dato for tallene, begrunner formen ut fra situasjonen, viser residualene, bruker både den deriverte og integralet *der de betyr noe*, sammenligner med de to målingene som ble holdt utenfor, og sier hvor modellen ikke bør brukes.` }
     ] },
 /* ---------------------------------------------------------------- 10E */
@@ -194,6 +198,8 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
       - *Vendepunktet*, der $f''$ skifter fortegn: når endringen er raskest
       - *Integralet*: hvor mye det blir til sammen, når $f$ er en fart
 
+      Det tredje ordet forveksles ofte med det første. I avisene heter det at noe «når toppen» når de mener at det øker saktere enn før. En epidemi er ikke på det verste når antall nye smittede er størst per dag. Da er den *raskest*. Flest syke på én gang er det noen dager senere, og antall som har vært smittet, øker helt til slutten.
+
       Er $f$ selv en mengde, for eksempel et antall mennesker, har integralet sjelden noen mening. Da er det gjennomsnittet, $\frac{1}{b-a}\int_a^bf(t)\,dt$, som er interessant.
 
       ### Hva må gjøres for hånd?
@@ -209,7 +215,7 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
 
       **Størst verdi og størst vekst.** På toppen er veksten null.
 
-      **Tilpasning og sannhet.** Små avvik sier at kurven passer med det som *har* skjedd.`
+      **Tilpasning og sannhet.** Små avvik sier at kurven passer med det som *har* skjedd. Om den passer med det som *skal* skje, avhenger av om årsakene er de samme. Skriv derfor alltid én setning om hva som må holde seg uendret for at modellen skal gjelde videre. Finner du ikke på noe, har du ikke tenkt lenge nok.`
     ], oppg: [
       { grad: 2, sp: UTEN + D`En bestand følger $N(t)=\frac{900}{1+8e^{-0,5t}}$, der $t$ er år. Finn startverdien, og finn når bestanden er 600. Gi eksakt svar.`, svar: D`$N(0)=100$. $1+8e^{-0,5t}=1,5$ gir $e^{-0,5t}=\frac{1}{16}$ og $t=2\ln(16)=8\ln(2)$ år.` },
       { grad: 3, sp: UTEN + D`Temperaturen i et rom er $T(t)=20+4\sin\left(\frac{\pi}{12}t\right)$ grader, der $t$ er timer etter klokka 9. Finn gjennomsnittet fra klokka 9 til 21.`, svar: D`$20+\frac{1}{12}\int_0^{12}4\sin\left(\frac{\pi}{12}t\right)dt$. Integralet er $4\cdot\frac{12}{\pi}\cdot 2=\frac{96}{\pi}$. Gjennomsnittet er $20+\frac{8}{\pi}\approx 22,5$ grader.` },
