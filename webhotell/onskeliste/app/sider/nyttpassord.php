@@ -17,7 +17,6 @@ if (er_post()) {
         q('DELETE FROM ol_nokler WHERE bruker_id = ?', [$id]); // logger ut alle andre enheter
         $eier = ko_eier_bekreftet($id); // lenken kom fra e-posten, så adressen er bekreftet
         $til = $eier || ($_POST['til'] ?? '') === 'konto';
-        ko_logg('konto', 'Valgte nytt passord fra e-posten', $id);
         logg_inn($id, $til);
         if ($til) redirect('brukerkonto.php?gjor=tilbake');
         flash('Passordet er endret.');

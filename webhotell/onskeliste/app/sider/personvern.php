@@ -11,9 +11,9 @@ $side['tittel'] = 'Personvern og informasjonskapsler';
 <li><strong>Kjøp, reservasjoner og meldinger mellom givere:</strong> navnet du oppgir, hva du registrerer og når.</li>
 <li><strong>Nissevenn:</strong> navn og eventuelle e-postadresser arrangøren legger inn, og hvem som skal gi til hvem.</li>
 <li><strong>Tilbakemeldinger og rapporter:</strong> det du skriver i skjemaet.</li>
-<li><strong>Det som skjer på skuff.no:</strong> kontoen gjelder også der. Vi lagrer spillene og fremgangen din, og fører logg over innlogginger, hvilke sider som åpnes, hvor lenge, knappene du trykker på i spillene og lærebøkene, resultater og hva slags enhet du bruker (for eksempel «iPhone, Safari»). Den som driver skuff.no, bestemmer hvem som får tilgang, og kan se loggen. Besøk uten konto logges også, med en tilfeldig kode for enheten. Det du skriver, og hva som kjøpes fra ønskelistene, logges ikke.</li>
+<li><strong>Spillene og sidene på skuff.no:</strong> kontoen gjelder også der. Vi lagrer spillene, rekordene, resultatene, listene og innstillingene dine, så alt er der neste gang du kommer, også på en annen enhet. Den som driver skuff.no, bestemmer hvem som får tilgang.</li>
 </ul>
-<p>Navnet ditt vises på listene du deler. Kjøp og meldinger vises bare for andre givere, ikke for den som eier listen (med mindre eieren selv åpner takkelisten). Vi selger ikke opplysninger, viser ikke reklame og bruker ingen sporing fra andre selskaper.</p>
+<p>Navnet ditt vises på listene du deler. Kjøp og meldinger vises bare for andre givere, ikke for den som eier listen (med mindre eieren selv åpner takkelisten). Vi selger ikke opplysninger, viser ikke reklame og bruker ingen sporing.</p>
 
 <h2 class="mt">E-post</h2>
 <p>Vi sender bare e-post du har bedt om: innloggingslenke, nytt passord, beskjed når du får tilgang til skuff.no, lenker til nissevenn-trekninger, og morgenbrevet fra Livsplanleggeren hvis du har slått det på.</p>
@@ -28,4 +28,4 @@ $side['tittel'] = 'Personvern og informasjonskapsler';
 </ul>
 
 <h2 class="mt">Rettighetene dine</h2>
-<p>Under <a href="<?= e(url('konto/')) ?>">Kontoinnstillinger</a> kan du endre navn, e-post og passord, og slette brukeren din med alle listene, spillene og loggen. På <a href="https://skuff.no/konto/">skuff.no/konto</a> ser du alt som er logget om deg. Du kan be om innsyn eller retting ved å <a href="<?= e(url('feedback/')) ?>">sende oss en melding</a>, og du kan klage til Datatilsynet.</p>
+<p>Under <a href="<?= e(url('konto/')) ?>">Kontoinnstillinger</a> kan du endre navn, e-post og passord, og slette brukeren din med alle listene og spillene. Du kan be om innsyn eller retting ved å <a href="<?= e(url('feedback/')) ?>">sende oss en melding</a>, og du kan klage til Datatilsynet.</p>

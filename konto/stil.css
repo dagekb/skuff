@@ -64,27 +64,23 @@ label.felt input, label.felt select { width: 100%; font-size: 17px; font-weight:
 .brikke.aktiv { background: var(--god); color: var(--godf); } .brikke.venter { background: var(--vent); color: var(--ventf); } .brikke.sperret { background: var(--stengt); color: var(--stengtf); }
 fieldset { border: 0; margin: 14px 0; padding: 0; min-width: 0; }
 legend { font-weight: 700; padding: 0; margin-bottom: 8px; }
-.kryss { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 140px), 1fr)); gap: 0 12px; margin-top: 8px; }
-.kryss label, .bryter { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
+.kryss { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 152px), 1fr)); gap: 0 12px; margin-top: 8px; }
+.kryss label { font-size: 15px; }
+.kryss label, .bryter { display: flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; }
 input[type="checkbox"] { width: 22px; height: 22px; min-height: 0; margin: 0; flex: none; accent-color: var(--accent); }
 .bryter { font-weight: 700; }
 
-/* loggen */
+/* resultatene */
 .logg { list-style: none; margin: 0; padding: 0; }
 .logg li { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr); gap: 0 10px; padding: 9px 0; border-bottom: 1px solid var(--line); }
 .logg time { color: var(--muted); font-variant-numeric: tabular-nums; }
-.logg p { margin: 0; overflow-wrap: anywhere; }
-.logg small { display: block; overflow-wrap: anywhere; }
+.logg p { margin: 0; overflow-wrap: anywhere; font-weight: 700; }
 .logg .dag { display: block; padding: 20px 0 4px; font-weight: 700; }
 .logg .dag::first-letter { text-transform: uppercase; }
 .logg details summary { cursor: pointer; font-size: 15px; min-height: 32px; display: flex; align-items: center; }
-.logg details p { font-size: 15px; color: var(--muted); }
-.logg .t-feil p, .logg .t-avvist p { color: var(--feil); }
-.logg .t-resultat > div > p { font-weight: 700; }
+.logg details p { font-size: 15px; color: var(--muted); font-weight: 400; }
 .liste { margin: 0; padding: 0; list-style: none; }
 .liste li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 14px; padding: 8px 0; border-bottom: 1px solid var(--line); }
 .liste li:last-child { border: 0; }
 .steder { display: flex; flex-wrap: wrap; gap: 8px; }
-.filter { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
-@media (min-width: 640px) { .filter { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .kort .logg .dag:first-child { padding-top: 0; }

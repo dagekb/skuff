@@ -171,7 +171,6 @@ function logg_inn(int $id, bool $husk): void {
     $_SESSION['uid'] = $id;
     $_SESSION['pm'] = passordmerke((string)verdi('SELECT pass_hash FROM ol_brukere WHERE id = ?', [$id]));
     unset($_SESSION['csrf']);
-    ko_logg('inn', 'Logget inn', $id);
     q('UPDATE ol_brukere SET sist_inn = NOW() WHERE id = ?', [$id]);
     if ($husk) {
         $t = bin2hex(random_bytes(32));
@@ -180,7 +179,6 @@ function logg_inn(int $id, bool $husk): void {
     }
 }
 function logg_ut(): void {
-    if (!empty($_SESSION['uid'])) ko_logg('ut', 'Logget ut', (int)$_SESSION['uid']);
     if (!empty($_COOKIE['ol_husk'])) q('DELETE FROM ol_nokler WHERE type = "husk" AND hash = ?', [hash('sha256', (string)$_COOKIE['ol_husk'])]);
     sett_kake('ol_husk', '', -1);
     $_SESSION = [];

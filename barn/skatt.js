@@ -68,7 +68,6 @@ const SKATT = (() => {
     d.dager[iso(new Date())] = 1;
     skriv(d);
     flyMynt(antall);
-    if (window.KONTO) KONTO.resultat(k, `Fikk ${antall === 1 ? "1 mynt" : antall + " mynter"} i ${k}`, { hva: nokkel == null ? undefined : String(nokkel).slice(0, 80) });
     return antall;
   }
 

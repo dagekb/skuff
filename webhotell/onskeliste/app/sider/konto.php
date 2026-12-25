@@ -13,7 +13,7 @@ if (er_post()) {
         elseif (verdi('SELECT 1 FROM ol_brukere WHERE epost = ? AND id <> ?', [$ep, $b['id']])) flash('E-postadressen er i bruk av en annen bruker.', 'error');
         else { q('UPDATE ol_brukere SET fornavn = ?, etternavn = ?, epost = ? WHERE id = ?', [$f, $l, $ep, $b['id']]);
             // Lenker sendt til den gamle adressen beviser ikke at den nye er din (se ko_eier_bekreftet).
-            if ($ep !== mb_strtolower((string)$b['epost'])) { q('DELETE FROM ol_nokler WHERE bruker_id = ? AND type <> "husk"', [$b['id']]); ko_logg('konto', 'Byttet e-postadresse', (int)$b['id']); }
+            if ($ep !== mb_strtolower((string)$b['epost'])) q('DELETE FROM ol_nokler WHERE bruker_id = ? AND type <> "husk"', [$b['id']]);
             flash('Lagret.');
         }
     } elseif ($gjor === 'passord') {
@@ -25,7 +25,6 @@ if (er_post()) {
             $ny = password_hash($p, PASSWORD_DEFAULT);
             q('UPDATE ol_brukere SET pass_hash = ? WHERE id = ?', [$ny, $b['id']]);
             $_SESSION['pm'] = passordmerke($ny); // denne økten fortsetter, de andre logges ut
-            ko_logg('konto', 'Byttet passord', (int)$b['id']);
             q('DELETE FROM ol_nokler WHERE bruker_id = ?', [$b['id']]);
             flash('Passordet er endret.');
         }
@@ -43,7 +42,7 @@ if (er_post()) {
             foreach (['kv_feed', 'kv_brukere'] as $t) { try { q("DELETE FROM $t WHERE bruker_id = ?", [$b['id']]); } catch (PDOException $e) { /* tabellen finnes ikke ennå */ } }
             q('DELETE FROM ol_brukere WHERE id = ?', [$b['id']]);
             logg_ut();
-            ko_slett((int)$b['id']); // tilgangen, loggen og enhetene i den felles kontoen
+            ko_slett((int)$b['id']); // tilgangen, resultatene og kopiene i den felles kontoen
             flash('Brukeren din og alle listene er slettet.', 'info');
             redirect('');
         }
