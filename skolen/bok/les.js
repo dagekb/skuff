@@ -26,7 +26,7 @@ function visHylle() {
   vis(); document.getElementById("hs").addEventListener("input", e => { sok = e.target.value; vis(); });
 }
 function visBok(B) {
-  document.title = B.navn; H.innerHTML = `<div style="--f:${bokFarge(B)}"><div class="hbok">${forside(B)}<div><h1>${escT(B.navn)}</h1><p class="h-ing">${T(B.under)}</p></div><div class="om">${bokTekst(B.om)}<div class="hkn"><a class="hoved" href="#${B.id}-1">Les boka</a><a href="${pdf(B)}" download="${escT(B.navn)}.pdf">Last ned PDF${B.sider ? ` (${B.sider} sider, ${tall(Math.round(B.kb / 102.4) / 10)} MB)` : ""}</a></div></div></div>
+  document.title = B.navn; H.innerHTML = `<div style="--f:${bokFarge(B)}"><div class="hbok">${forside(B)}<div><h1>${escT(B.navn).replace("skunnskap", "s&shy;kunnskap")}</h1><p class="h-ing">${T(B.under)}</p></div><div class="om">${bokTekst(B.om)}<div class="hkn"><a class="hoved" href="#${B.id}-1">Les boka</a><a href="${pdf(B)}" download="${escT(B.navn)}.pdf">Last ned PDF${B.sider ? ` (${B.sider} sider, ${tall(Math.round(B.kb / 102.4) / 10)} MB)` : ""}</a></div></div></div>
 <div class="hinnh bok ${bokStil(B)}" style="--bs:17px">${bokInnhold({ ...B, kap: B.kap.map(([navn, d]) => ({ navn, del: d.map(n => ({ navn: n })) })), ord: B.harOrd ? { x: 1 } : {} })}</div></div>`;
 }
 const LESER = "p,li,h4,h5,figcaption,td,th";

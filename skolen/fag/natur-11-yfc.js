@@ -80,7 +80,7 @@ yf({
     { t: "Kroppen har et forsvar i flere lag. Først hud, slim og magesyre. Slipper noe inn, tar hvite blodceller over. I arbeid med syke, eldre og små barn er det viktig å vite at deres forsvar ofte er svakere.", f: F.bilde("forsvar", { utforsk: true }) },
     { t: "En **vaksine** lar immunforsvaret øve uten at du blir syk. Når den ekte mikroben kommer, går forsvaret fort i gang. Vaksiner gir også beskyttelse til andre, for færre kan smitte videre.", f: F.bilde("vaksine", { navn: true }) },
     { t: "**Antibiotika** virker på bakterier, ikke på virus. Derfor hjelper de ikke mot forkjølelse og influensa. Brukes de for ofte, overlever de bakteriene som tåler medisinen. Det heter **resistens**, og kan gjøre vanlige infeksjoner vanskelige å behandle.", f: F.bilde("resistens", { utforsk: true }) },
-    { t: "Hva kan du gjøre? Ha god håndhygiene, ta vaksinene du får tilbud om, bruk antibiotika bare når legen sier det, og ta dem slik legen har bestemt. I Norge er det lite resistens sammenlignet med mange land, men antallet tilfeller med MRSA var i 2025 det høyeste som er registrert (FHI)." }
+    { t: "Hva kan du gjøre? Ha god håndhygiene, ta vaksinene du får tilbud om, bruk antibiotika bare når legen sier det, og ta dem slik legen har bestemt. I Norge er det lite resistens sammenlignet med mange land, men i 2025 ble 3157 personer meldt med MRSA. Det er flere enn i noe annet år fra 2017 til 2025 (FHI)." }
   ],
   Q: `
 1 # Hva er **ikke** en levende celle? # Et virus # En bakterie|En gjærsopp|En hvit blodcelle # Et virus består av arvestoff i et skall. Det må inn i en celle for å formere seg.

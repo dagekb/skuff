@@ -155,7 +155,7 @@ Byggteknisk forskrift krever minst **26 m³ frisk luft i timen per person**.`,
 ### Folk er ovner
 
 240 gjester avgir til sammen 24 kilowatt. Blir det for varmt?`,
-    { eks: "Hvor mye varme trengs for å varme opp friskluften til én person fra 1 til 18 °C, og hvor mye av det gir personen selv?", los: ["Luft: $26\\cdot0{,}33\\cdot17\\approx146$ W.", "Personen gir 100 W. Da mangler $146-100=46$ W per gjest.", "Med vinterluft utenfra er det altså ikke for varmt. Det er for kaldt, og ovnene må stå på hele kvelden."], navn: "Varmen fra en gjest" },
+    { eks: "Hvor mye varme trengs for å varme opp friskluften til én person fra 1 til 18 °C, og hvor mye av det gir personen selv?", los: ["Luft: $26\\cdot0{,}33\\cdot17\\approx146$ W.", "Personen gir 100 W. Da mangler $146-100=46$ W per gjest.", "Regnestykket er litt snilt: En del av de 100 wattene går med til å fordampe fuktighet fra hud og pust, og den varmen går rett ut med lufta.", "Med vinterluft utenfra er det altså ikke for varmt. Det er for kaldt, og ovnene må stå på hele kvelden."], navn: "Varmen fra en gjest" },
     `Hver person puster og svetter også ut omtrent 50 gram vann i timen. For 240 personer blir det 12 liter i timen, over en full bøtte. Uten ventilasjon ville det ha rent nedover veggene, og Tirils nye isolasjon hadde vært våt før midnatt. Ventilasjonen fjerner altså tre ting på én gang: CO₂, fukt og lukten av 240 ullgensere.
 
 ### Er 26 nok?

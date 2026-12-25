@@ -240,7 +240,7 @@ Inger hadde lest brevet høyt for henne ute ved skiltet, først på samisk, hele
 
 «På ora, ja. På resten er vi *trolig*.»
 
-De la ut brevet på begge språk og tabellen med de tre gradene av sikkerhet. Det sto ingenting om hva kommunestyret burde gjøre.
+De la ut brevet på begge språk og tabellen over hvor sikre de var. Det sto ingenting om hva kommunestyret burde gjøre.
 
 Onsdag kveld var det flere på tilhørerbenken enn ved bordet. Ordfører Siv Pettersen leste opp Ingers oversettelse før saken. Et av medlemmene spurte om det betydde at Brødvika var en skrivefeil. «Da er det en som er hundre og førti år gammel», sa ordføreren. «Da er det et navn.» Så stemte de. Det tok fire minutter. Rekkefølgen ble *Leaibeluokta – Leipälahti – Brødvika*, slik navnene kom.
 
@@ -248,7 +248,7 @@ Onsdag kveld var det flere på tilhørerbenken enn ved bordet. Ordfører Siv Pet
 
 Torsdag 18. juni kom kommunen med lastebil, nytt skilt og motorsag.`,
       { f: nytt11(), t: "Det nye skiltet: tre navn med like store bokstaver." },
-      `Mannen med saga så på busken. «Den må bort», sa han. «Folk ser jo ikke skiltet.»
+      `Mannen med motorsaga så på busken. «Den må bort», sa han. «Folk ser jo ikke skiltet.»
 
 Inger Mikalsen satt på en kjøkkenstol som noen hadde båret ut til henne. «La den stå», sa hun. «Det er den det handler om.»
 
@@ -281,7 +281,7 @@ Du trenger ikke svare *ja* på alt. Et dikt har ingen kildeliste. Men hvert *nei
 ### Den ferdige teksten
 
 Slik sto teksten på side 14 fredag 19. juni. Bla tilbake og se hva som er igjen av utkastet:`,
-      { f: merk11(SISTE, ["**Én hendelse** i stedet for «veldig lærerikt». Den siste setningen sier ikke fra, den *viser*.", "**Tall og oppramsing**, men nå har oppramsingen en retning. Se på gjentakelsen av *vi spurte*.", "**Vendepunktet**, på én linje. Årsaken til alt står til slutt.", "**Innvendingen** i sin beste form, og et svar. Hun tar med sin egen del.", "**Sirkelkomposisjon og undertekst:** Hun er tilbake ved skuffene. Hva som mangler, må leseren finne ut."], { tittel: "En skuff til" }), t: "Fra 107 ord om *man* til 166 ord om ett brev. Magnhild hadde bedt om tre hundre." },
+      { f: merk11(SISTE, ["**Én hendelse** i stedet for «veldig lærerikt». Den siste setningen sier det ikke rett ut, men *viser* det.", "**Tall og oppramsing**, men nå har oppramsingen en retning. Se på gjentakelsen av *vi spurte*.", "**Vendepunktet**, på én linje. Årsaken til alt står til slutt.", "**Innvendingen** i sin beste form, og et svar. Hun tar med sin egen del.", "**Sirkelkomposisjon og undertekst:** Hun er tilbake ved skuffene. Hva som mangler, må leseren finne ut."], { tittel: "En skuff til" }), t: "Fra 107 ord om *man* til 166 ord om ett brev. Magnhild hadde bedt om tre hundre." },
       `### Avgjørelsen
 
 Det siste redaksjonen måtte bestemme, var hva som skulle stå øverst på siden. Der sto brevet til Inger Mikalsen, på nordsamisk, med hennes egen oversettelse. Under sto dette:`,

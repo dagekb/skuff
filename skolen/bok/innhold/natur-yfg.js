@@ -190,7 +190,7 @@ Linnea sender en prøve til et laboratorium. Svaret kommer etter fire dager.`,
     `De låner i stedet en tank på 1000 liter som er godkjent til drikkevann, og får den fylt fra kommunens nett. Tanken har stått tom i et år. Den må vaskes og desinfiseres først. Det gjør Linnea sammen med læreren, med hansker og briller, etter oppskriften på flasken: 50 mg klor per liter i et døgn, så tømme og skylle godt.`,
     { eks: "Hvor mye klorin på 5 prosent trengs til en full tank?", los: ["5 prosent er omtrent 50 000 mg per liter.", "$c_1\\cdot V_1=c_2\\cdot V_2$: $50\\,000\\cdot V_1=50\\cdot1000$.", "$V_1=1$ liter i 1000 liter vann. Folkehelseinstituttet oppgir litt over en liter i rådene sine for brønner. Tallet stemmer."], navn: "Klor i tanken" },
     `Etter et døgn tømmer de tanken. Litt blir alltid igjen i bunnen.`,
-    { eks: "Det står igjen 2 liter med 50 mg klor per liter. Hvor sterkt blir vannet når tanken fylles til 1000 liter?", los: ["$50\\cdot2=c_2\\cdot1000$.", "$c_2=0{,}1$ mg per liter.", "Det er mindre enn mange vannverk har i vannet de leverer. Men de skyller en gang ekstra likevel, for smakens skyld."], navn: "Resten i bunnen" },
+    { eks: "Det står igjen 2 liter med 50 mg klor per liter. Hvor sterkt blir vannet når tanken fylles til 1000 liter?", los: ["$50\\cdot2=c_2\\cdot1000$.", "$c_2=0{,}1$ mg per liter.", "Så lite klor er ikke farlig å drikke. Vannverk som bruker klor, har omtrent like mye igjen i vannet. De skyller en gang ekstra likevel, for smakens skyld."], navn: "Resten i bunnen" },
     `Mens de står der, kommer Emil med en flaske kalkfjerner. «Det er litt hvitt på bunnen der.»
 
 «Stopp», sier Linnea. «Det er klor i den tanken.»

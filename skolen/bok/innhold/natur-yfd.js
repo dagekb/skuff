@@ -1,5 +1,5 @@
 /* Naturfag VG1 yrkesfag, kapittel 4: materialer. Tråden: gulvet i låven.
-   Kilder: NS-EN 338 (konstruksjonsvirke C24: trykk langs fibrene 21, på tvers 2,5 N/mm²), Eurokode NS-EN 1991-1-1 (nyttelast 5 kN/m² der folk kan stå tett), portalens tall for sement (7–8 % av CO₂) og omsmeltet aluminium (5 % av energien),
+   Kilder: NS-EN 338 (konstruksjonsvirke C24: trykk langs fibrene 21, på tvers 2,5 N/mm²), Eurokode 1, EN 1991-1-1 (anbefalt nyttelast fra 5 kN/m² der folk kan stå tett, kategori C5; det norske tillegget er ikke lest, så teksten sier bare hva ingeniøren bruker), portalens tall for sement (7–8 % av CO₂) og omsmeltet aluminium (5 % av energien),
    Heidelberg Materials (Brevik åpnet 18.6.2025, 400 000 tonn i året, omtrent halvparten av utslippet), Miljødirektoratet 1.12.2026 (kreosotbehandlet tre kan ikke selges eller gis bort fra 16.12.2027), M29 (CCA-impregnert tre er farlig avfall).
    Gulvet: 5 kN/m² · 210 m² = 1050 kN, 75 kg · 9,81 = 736 N per person, 1427 personer. Høyet i 1987: 20 tonn på 300 m² = 67 kg per m². */
 {
@@ -150,7 +150,7 @@ Legg fillene i vann i en metallboks med tett lokk, og lever dem som farlig avfal
 
 Tilbake til gulvet. Tjue tonn høy er mye. Men tallet som teller, er ikke hvor mye som ligger der til sammen. Det er hvor mye som ligger på hver kvadratmeter.`,
     { eks: "Hva veide høyet per kvadratmeter, og hva veier et publikum som står tett, fire personer per kvadratmeter?", los: ["Høyet: $20\\,000$ kg fordelt på 300 m² er $20\\,000:300\\approx67$ kg per m².", "Publikum: $4\\cdot75=300$ kg per m².", "Et tett publikum er mer enn fire ganger så tungt som en låve full av høy.", "Høy hopper heller ikke i takt."], navn: "Tungt til sammen, eller tungt per rute" },
-    `Det siste er ingen spøk. Når mange lander samtidig, blir kraften i øyeblikket større enn vekta deres. Derfor bruker standardene for bygg en høy verdi der folk kan stå tett: 5 kN per kvadratmeter, som er 5000 newton, eller vekta av rundt 500 kg.
+    `Det siste er ingen spøk. Når mange lander samtidig, blir kraften i øyeblikket større enn vekta deres. Derfor regner byggingeniører med en høy verdi der folk kan stå tett. Her bruker de 5 kN per kvadratmeter, som er 5000 newton, eller vekta av rundt 500 kg.
 
 En byggingeniør har vært i låven og regnet. To bjelker var råtne i enden og er byttet, og fire nye stolper er satt under scenen. Med det tåler gulvet 5 kN per kvadratmeter.
 

@@ -1,6 +1,6 @@
 /* Naturfag VG1 yrkesfag, kapittel 9: gård, skog og hav. Tråden: jordet, og tønna av staurer (minimumsloven).
    Kilder: SSB (arealbruk 2026), KOSTRA/Landbruksdirektoratet (1793 dekar dyrka jord omdisponert i 2025, lavest siden 1967, mål under 2000), Norsk rødliste 2021 (arealendringer påvirker omtrent ni av ti truede arter),
-   gjødselbrukforskriften av 29.1.2025 (fosfor 3,5 kg per dekar i 2025–2026, 2,3 fra 2033), Miljødirektoratet 2025 (jordbruk omtrent 10 % av utslippene), regjeringen/statsforvalteren (Oslofjorden: avløp og jordbruk rundt 75 % av nitrogenet).
+   gjødselbrukforskriften av 29.1.2025 (fosfor 3,5 kg per dekar ut 2027, så 2,8 og 2,5, og 2,3 fra 2033; Rogaland har 2,7 og Troms og Finnmark egne tall), Miljødirektoratet 2025 (jordbruk omtrent 10 % av utslippene), regjeringen/statsforvalteren (Oslofjorden: avløp og jordbruk rundt 75 % av det mest tilgjengelige nitrogenet), NIBIO (avløp: 12 g nitrogen og 1,8 g fosfor per person og døgn).
    Jordet: 925 m² : 25 m² = 37 biler, 37 · 2,4 = 88,8 personer, og en tredel kommer med bil: 266. Større vifte: 7000 : 26 = 269. */
 {
 const { S, BLA, ROD, GRONN, GUL, GRA, ORANSJE, IS, KULL, TRE, TREM, LAAVE, JORD, LYSGRONN, HAVRE, P, C, E, R, G, TX, strek, pil, fig, inn, seri, terning, flytkort, diagram, soylediagram, boks, staurer } = BOKER["natur-yf"].v;
@@ -104,7 +104,7 @@ Fosfor har ingen snarvei gjennom lufta. Det løses sakte ut av berg, går gjenno
 
 ### Når det blir for mye på feil sted`,
     { f: flytkort([["næring\ni vannet", "#fdf0c8"], ["mye\nalger", "#d5e6b5"], ["algene dør\nog råtner", "#e3d3b5"], ["oksygenet\nbrukes opp", "#d9e0e8"], ["dyra på\nbunnen dør", "#fbe3d6"]], { h: 80, s: 16.5, alt: "Fem kort med piler: næring i vannet, mye alger, algene dør og råtner, oksygenet brukes opp, dyra på bunnen dør" }), t: "Overgjødsling, eller eutrofiering." },
-    `Dette har skjedd i Oslofjorden. Jordbruk og avløp står for rundt tre firedeler av nitrogenet som renner ut der. Torsken, tareskogen og ålegresset har gått tilbake. Både bønder, kommuner og hyttefolk har en del av løsningen, og alle peker litt på hverandre. Naturen bryr seg ikke om hvem som sendte det.
+    `Dette har skjedd i Oslofjorden. Jordbruk og avløp står for rundt tre firedeler av det nitrogenet algene lettest kan bruke (Miljødirektoratet, 2025). Torsken, tareskogen og ålegresset har gått tilbake. Både bønder, kommuner og hyttefolk har en del av løsningen, og alle peker litt på hverandre. Naturen bryr seg ikke om hvem som sendte det.
 
 Jordbruket står for omtrent en tidel av Norges utslipp av klimagasser. Det meste er metan fra vommen til kyr og sauer og lystgass fra gjødslet jord. Samtidig lager det mat av gras som vi ikke kan spise, holder landskapet åpent og kan lagre karbon i jorda. Begge deler er sant på en gang.`,
     { feil: "«Trær lager oksygen, så når et tre brenner, blir oksygenet borte.»", rett: "Når et tre brenner, bruker det like mye oksygen som det ga fra seg mens det vokste, og karbonet går tilbake til lufta. Atomene er de samme hele veien. Forskjellen ligger i *tida*: 80 år med vekst kan slippes ut på en time." }
@@ -134,7 +134,7 @@ Over hundre år før noen laget en app for det, fant kjemikere ut hvordan plante
     `Tre tall på sekken forteller hvor mange prosent det er av **N**, **P** og **K**. Resten er andre stoffer som følger med. Det er masseprosent, den samme som i kapittel 7.
 
 Nitrogen gir blader og protein. Fosfor gir røtter og energi. Kalium gir planter som tåler tørke og frost.`,
-    { eks: "En åker på 30 dekar trenger 11 kg nitrogen per dekar. Hvor mange sekker på 40 kg 22-3-10 trengs, og hvor mye fosfor følger med?", los: ["Gjødsel per dekar: $11:0{,}22=50$ kg.", "Hele åkeren: $50\\cdot30=1500$ kg. Sekker: $1500:40=37{,}5$, altså 38.", "Fosfor: $50\\cdot0{,}03=1{,}5$ kg per dekar.", "Grensen for fosfor er 3,5 kg per dekar i 2026 og 2,3 fra 2033. Her er vi under. Men har åkeren fått husdyrgjødsel også, må den regnes med."] },
+    { eks: "En åker på 30 dekar trenger 11 kg nitrogen per dekar. Hvor mange sekker på 40 kg 22-3-10 trengs, og hvor mye fosfor følger med?", los: ["Gjødsel per dekar: $11:0{,}22=50$ kg.", "Hele åkeren: $50\\cdot30=1500$ kg. Sekker: $1500:40=37{,}5$, altså 38.", "Fosfor: $50\\cdot0{,}03=1{,}5$ kg per dekar.", "Grensen for fosfor er 3,5 kg per dekar ut 2027 og 2,3 de fleste steder fra 2033. Her er vi under. Men har åkeren fått husdyrgjødsel også, må den regnes med."] },
     `### Det siste kiloet`,
     { f: avling(), t: "Avling av korn med ulik mengde nitrogen (eksempeltall)." },
     { eks: "Korn gir 4 kr per kilo. Nitrogen koster 20 kr per kilo. Lønner det seg å gå fra 5 til 10 kg? Fra 10 til 15? Fra 15 til 20?", los: ["5 → 10: $530-420=110$ kg korn mer $=440$ kr. Kostnad: $5\\cdot20=100$ kr. Ja, klart.", "10 → 15: 30 kg mer $=120$ kr mot 100 kr. Så vidt.", "15 → 20: 0 kg mer mot 100 kr. Nei. Og nå går hele nitrogenet et annet sted: til bekken eller til lufta som lystgass.", "Grensen for lommeboka og grensen for miljøet ligger nesten på samme sted. Slik er det ofte, men ikke alltid."] },
@@ -191,7 +191,7 @@ Emil gir seg ikke helt. «Hva koster det egentlig, hvis vi betaler?»`,
 ### Det som blir igjen etter en fest
 
 Ellen har en ting til. Utenfor låven skal det stå leide toaletter.`,
-    { eks: "Et voksent menneske skiller ut omtrent 4 kg nitrogen og 0,4 kg fosfor i året. Hvor mye legger 250 gjester igjen på åtte timer, hvis det var jevnt fordelt over døgnet?", los: ["Per person og time: $\\dfrac{4000}{365\\cdot24}\\approx0{,}46$ gram nitrogen.", "Alle: $0{,}46\\cdot250\\cdot8\\approx900$ gram, altså nesten 1 kg.", "Det er nok til å gjødsle rundt 100 m² korn. I bekken er det nok til å gjøre den grønn."], navn: "Gjødsel fra gjestene" },
+    { eks: "Norske renseanlegg regner med 12 gram nitrogen og 1,8 gram fosfor per person i døgnet. Det meste kommer fra kroppen. Hvor mye legger 250 gjester igjen på åtte timer, hvis det var jevnt fordelt over døgnet?", los: ["Åtte timer er en tredel av et døgn.", "Nitrogen: $12\\cdot250:3=1000$ gram, altså 1 kg.", "Fosfor: $1{,}8\\cdot250:3=150$ gram.", "Nitrogenet er nok til å gjødsle rundt 100 m² korn. I bekken er det nok til å gjøre den grønn."], navn: "Gjødsel fra gjestene" },
     `Samme atomer, to steder. I en tank som kjøres til renseanlegget, er de på vei tilbake i kretsløpet. Bak låven, der det er mørkt og køen er kort, er de forurensning. Derfor setter Ellen toalettene nær inngangen og med lys, og et av dem er stort nok til en rullestol.
 
 ### Blandede oppgaver`,

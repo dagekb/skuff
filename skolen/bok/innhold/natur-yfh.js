@@ -1,5 +1,5 @@
 /* Naturfag VG1 yrkesfag, kapittel 8: mikroorganismer. Tråden: kjølingen av suppa.
-   Kilder: FHI (311 varslede utbrudd i 2025, norovirus i 134; 48 timer etter oppkast og diaré; nye råd om hansker april 2026; MRSA 2024: 2952 personer, 15 % flere enn i 2023),
+   Kilder: FHI (311 varslede utbrudd i 2025, norovirus i 145, av dem 134 i helseinstitusjoner; 48 timer etter oppkast og diaré; nye råd om hansker april 2026; MRSA 2025: 3157 personer, 2940 i 2024),
    Mattilsynet (over 70 °C, varmholding over 60 °C, 60 til 10 °C på høyst to timer, kjøl 4 °C), Semmelweis 1847 (18,3 % døde i april, 1,2 % i juli), Pasteur 1857, Fleming 1928.
    Kjølingen: 3 omganger à 32 L = 96 L, 96 : 0,3 = 320. 32 L fra 60 til 10 °C på 2 timer: 6720 kJ : 7200 s = 0,93 kW. */
 {
@@ -61,7 +61,7 @@ En **vaksine** gir kroppen øvingen uten sykdommen. Den beskytter deg, og den be
 
 I 1928 kom Alexander Fleming tilbake fra ferie og fant muggsopp i en skål med bakterier. Rundt muggen var bakteriene døde. Det ble til penicillin. **Antibiotika** ødelegger noe bakterier har, og vi ikke har, som celleveggen. Virus har ingen cellevegg. Derfor hjelper ikke antibiotika mot forkjølelse, omgangssyke og influensa.`,
     { f: F.bilde("resistens", { navn: true, anim: false }), t: "Medisinen gjør ikke bakteriene sterkere. Den fjerner konkurrentene til dem som tålte den fra før." },
-    `Bakterier som tåler medisinen, er **resistente**. MRSA er gule stafylokokker som tåler mange av de vanlige typene. I 2024 fikk 2952 personer i Norge påvist MRSA, 15 prosent flere enn året før (FHI). Det er fortsatt lite sammenlignet med mange land. Slik holder vi det lavt: håndhygiene, antibiotika bare når det trengs, og hele kuren slik legen har sagt.`,
+    `Bakterier som tåler medisinen, er **resistente**. MRSA er gule stafylokokker som tåler mange av de vanlige typene. I 2025 ble 3157 personer i Norge meldt med MRSA, 7 prosent flere enn året før (FHI). Det er fortsatt lite sammenlignet med mange land. Slik holder vi det lavt: håndhygiene, antibiotika bare når det trengs, og hele kuren slik legen har sagt.`,
     `### Mikrober på jobben
 
 Ulike yrker møter ulike mikrober. Noen av dem kommer fra dyr eller jord, og noen bor i bygget.`,
@@ -109,7 +109,7 @@ I salongen er det samme tanke: rent håndkle til hver kunde, kammer og sakser re
 
 ### Når du er syk
 
-Norovirus er mesteren. Under hundre virus kan være nok til å bli smittet, og én oppkast inneholder millioner. I 2025 ble det varslet 311 utbrudd av smittsomme sykdommer i Norge, og norovirus sto bak 134 av dem (FHI).`,
+Norovirus er mesteren. Under hundre virus kan være nok til å bli smittet, og én oppkast inneholder millioner. I 2025 ble det varslet 311 utbrudd av smittsomme sykdommer i Norge, og norovirus sto bak nesten halvparten, 145 av dem (FHI).`,
     { regel: "Jobber du med **mat, syke eller små barn**, og har hatt oppkast eller diaré, skal du ikke på jobb før det har gått **48 timer** etter at du ble frisk. Du skiller ut virus selv om du føler deg fin.", navn: "48-timersregelen" },
     { eks: "Mathias skriver vaktliste. En av vaktene ble kvitt omgangssyken torsdag klokka 14. Når kan hen stå på kjøkkenet igjen?", los: ["48 timer er to hele døgn: lørdag klokka 14.", "Fredag er for tidlig, også når hen føler seg helt frisk, og også når det mangler folk.", "Mathias skriver nederst på lista: *Er du syk, ringer du meg. Ingen blir sure.* Det siste er det viktigste. En regel som folk skjuler seg for, stopper ingenting."] },
     { gjor: "Test håndvasken. Gni litt matolje blandet med kanel over hele hendene. Vask med kaldt vann uten såpe i fem sekunder, se etter, og fortsett: ti sekunder med såpe, så tjue sekunder til. Hvor sitter kanelen igjen til slutt? Be en annen gjøre det samme, og sammenlign. Hva i forsøket ligner på mikrober, og hva gjør det ikke?", navn: "Hvor glemmer du å vaske?" }
@@ -156,7 +156,7 @@ Allergener er ikke mikrober, men de hører hjemme i samme system. Serveringssted
 **Internkontroll** betyr at bedriften skriver ned hva som kan gå galt, hvordan det hindres, og hva dere gjør når det skjer likevel. Metoden for mat heter **HACCP**. De stedene der dere *må* ha kontroll, kalles kritiske styringspunkter.`,
     { tab: [["Steg", "Suppa til Hodan"], ["finn faren", "bakterier vokser mens den kjøles"], ["kritisk punkt", "nedkjølingen"], ["grense", "fra 60 til 10 °C på 2 timer"], ["mål", "termometer i midten hvert 30. minutt, skriv ned"], ["rett opp", "for tregt: mer is, mindre bokser. Over tida: kast"]] },
     `«Kast» står der med vilje. Skriver du ikke på forhånd hva du gjør når det går galt, kommer noen til å finne på noe klokka elleve om kvelden når de er slitne.`,
-    { eks: "Hodan måler suppa: 60 °C klokka 15.00, 31 °C klokka 15.45 og 18 °C klokka 16.30. Rekker hun det?", los: ["Hun har til klokka 17.00.", "Første 45 minutter: 29 grader. Neste 45: 13 grader. Det går saktere jo nærmere kjøletemperaturen den kommer.", "På de siste 30 minuttene trengs 8 grader. Følger det mønsteret, blir det kanskje 5 eller 6.", "Hun rekker det trolig *ikke* uten å gjøre noe. Hun flytter boksene fra hverandre, rører om og måler igjen klokka 16.45.", "Det er derfor vi måler underveis, og ikke bare til slutt."] }
+    { eks: "Hodan måler suppa: 60 °C klokka 15.00, 31 °C klokka 15.45 og 18 °C klokka 16.30. Rekker hun det?", los: ["Hun har til klokka 17.00.", "Første 45 minutter: 29 grader. Neste 45: 13 grader. Det går saktere jo nærmere kjøletemperaturen den kommer.", "På de siste 30 minuttene trengs 8 grader. Følger det mønsteret, blir det kanskje bare 4 eller 5.", "Hun rekker det trolig *ikke* uten å gjøre noe. Hun flytter boksene fra hverandre, rører om og måler igjen klokka 16.45.", "Det er derfor vi måler underveis, og ikke bare til slutt."] }
   ], oppg: [
     { grad: 1, sp: "Hvilken temperatur skal et kjøleskap ha?", svar: "4 °C eller kaldere." },
     { grad: 2, sp: "Det er 500 bakterier i en saus. De dobler seg hver halvtime. Hvor mange er det etter tre timer?", svar: "6 doblinger: 500 · 64 = 32 000." },
