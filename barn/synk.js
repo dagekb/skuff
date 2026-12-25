@@ -115,7 +115,9 @@ const SYNK = (() => {
       const d = await r.json();
       if (!d || !d.ok) { sett("feil"); return false; }
       if (!d.innlogget) { sett("ute"); return false; }
-      if (meta.bruker !== d.bruker) meta.bruker = d.bruker;
+      // Det som ligger her, hører til en annen bruker. /konto.js legger det til side og laster siden på nytt.
+      if (meta.bruker && meta.bruker !== d.bruker) { sett("ute"); return false; }
+      meta.bruker = d.bruker;
       meta.versjon = d.versjon; meta.navn = d.navn || "";
       sistePakke = d.data && obj(d.data) && obj(d.data.deler) ? d.data : null;
       skrivMeta();

@@ -139,11 +139,14 @@ function bruker(): ?array {
     if ($b !== false) return $b;
     $b = null;
     if (!empty($_SESSION['uid'])) $b = rad('SELECT * FROM ol_brukere WHERE id = ?', [$_SESSION['uid']]);
+    // Byttes passordet, logges alle andre økter ut også, ikke bare «husk meg».
+    if ($b && ($_SESSION['pm'] ??= passordmerke($b['pass_hash'])) !== passordmerke($b['pass_hash'])) $b = null;
     if (!$b && !empty($_COOKIE['ol_husk'])) {
         $t = rad('SELECT * FROM ol_nokler WHERE type = "husk" AND hash = ? AND utloper > NOW()', [hash('sha256', (string)$_COOKIE['ol_husk'])]);
         if ($t && ($b = rad('SELECT * FROM ol_brukere WHERE id = ?', [$t['bruker_id']]))) {
             session_regenerate_id(true);
             $_SESSION['uid'] = (int)$b['id'];
+            $_SESSION['pm'] = passordmerke($b['pass_hash']);
             // «Husk meg» fornyes hver gang den brukes, så man er innlogget så lenge man er innom minst hver 90. dag.
             q('UPDATE ol_nokler SET utloper = DATE_ADD(NOW(), INTERVAL 90 DAY) WHERE type = "husk" AND hash = ?', [hash('sha256', (string)$_COOKIE['ol_husk'])]);
             if (!headers_sent()) sett_kake('ol_husk', (string)$_COOKIE['ol_husk'], 90 * 86400);
@@ -154,6 +157,7 @@ function bruker(): ?array {
     if (!$b) unset($_SESSION['uid']);
     return $b;
 }
+function passordmerke(string $hash): string { return substr(hemmelig('pm|' . $hash), 0, 16); }
 function krev_innlogging(): array {
     $b = bruker();
     if (!$b) {
@@ -165,7 +169,9 @@ function krev_innlogging(): array {
 function logg_inn(int $id, bool $husk): void {
     session_regenerate_id(true);
     $_SESSION['uid'] = $id;
+    $_SESSION['pm'] = passordmerke((string)verdi('SELECT pass_hash FROM ol_brukere WHERE id = ?', [$id]));
     unset($_SESSION['csrf']);
+    ko_logg('inn', 'Logget inn', $id);
     q('UPDATE ol_brukere SET sist_inn = NOW() WHERE id = ?', [$id]);
     if ($husk) {
         $t = bin2hex(random_bytes(32));
@@ -174,6 +180,7 @@ function logg_inn(int $id, bool $husk): void {
     }
 }
 function logg_ut(): void {
+    if (!empty($_SESSION['uid'])) ko_logg('ut', 'Logget ut', (int)$_SESSION['uid']);
     if (!empty($_COOKIE['ol_husk'])) q('DELETE FROM ol_nokler WHERE type = "husk" AND hash = ?', [hash('sha256', (string)$_COOKIE['ol_husk'])]);
     sett_kake('ol_husk', '', -1);
     $_SESSION = [];
@@ -253,6 +260,8 @@ function valg(array $alt, mixed $valgt): string {
     foreach ($alt as $k => $v) $ut .= '<option value="' . e($k) . '"' . ((string)$k === (string)$valgt ? ' selected' : '') . '>' . e($v) . '</option>';
     return $ut;
 }
+
+require_once __DIR__ . '/konto.php';
 
 // ---------- Lister ----------
 

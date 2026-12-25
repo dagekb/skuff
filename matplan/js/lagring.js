@@ -64,6 +64,19 @@ const SKY = (() => {
     render();
   }
 
+  // En annen bruker har logget inn på denne enheten. Det som ligger her, er ikke deres: det som ikke er lagret i
+  // databasen, legges til side til den forrige logger inn igjen (samme sted som i /konto.js), og siden starter på nytt.
+  function annenBruker(id) {
+    if (lesMeta().bruker !== id) {
+      try {
+        if (meta.ulagret) localStorage.setItem("skuff-gjemt-" + meta.bruker + "-" + META, JSON.stringify({ [META]: JSON.stringify(meta), [LS_KEY]: JSON.stringify(state) }));
+        localStorage.removeItem(LS_KEY);
+      } catch (e) { return sett("feil"); }
+      meta = { bruker: id, versjon: 0, ulagret: false }; skrivMeta();
+    }
+    status = "henter"; location.reload();
+  }
+
   async function hent(forste) {
     let d;
     try {
@@ -76,7 +89,8 @@ const SKY = (() => {
     if (!d || !d.ok) { if (forste) sett("feil"); return; }
     if (!d.innlogget) { sett("ute"); return; }
     navn = d.navn || "";
-    if (meta.bruker !== d.bruker) meta = { bruker: d.bruker, versjon: 0, ulagret: true };
+    if (meta.bruker && meta.bruker !== d.bruker) return annenBruker(d.bruker);
+    if (!meta.bruker) meta = { bruker: d.bruker, versjon: 0, ulagret: true };
     if (d.data && d.versjon !== meta.versjon) {
       const mistet = meta.ulagret && meta.versjon > 0;
       ta(d.data);

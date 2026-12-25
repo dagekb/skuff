@@ -80,6 +80,7 @@ function ferdig() {
   // Mynter til skattkisten på Barnas side: første gang for hvert bilde og nivå, og høyst 30 om dagen
   let m = 0; const dag = iso(new Date()); if (forste && typeof SKATT !== "undefined") { m = Math.min(MYNT[n - 1], MYNT_DAG - (S.mynt[dag] || 0)); if (m > 0) { m = SKATT.gi(m, "puslespill", "pusle-" + (b.egen ? "eget-" + dag + "-" + n : nokkel)); S.mynt = Object.fromEntries(Object.entries(S.mynt).filter(([k]) => k >= iso(new Date(Date.now() - 6048e5)))); S.mynt[dag] = (S.mynt[dag] || 0) + m; } else m = 0; } lagreS();
   spiller(PIP.seier); setTimeout(() => { if (naa && naa.ferdig) konfetti(); }, 500);
+  if (window.KONTO) KONTO.resultat("puslespill", `Puslespill, ${b.egen ? "eget bilde" : b.navn}: ${p.c * p.r} brikker på ${klokka(p.sek)}`, { hjelp: p.hjelp || 0 });
   $("f-info").textContent = `${p.c * p.r} brikker på ${klokka(p.sek)}${p.hjelp ? `, med hjelp til ${flertall(p.hjelp, "brikke", "brikker")}` : ""}.`; $("f-mynt").hidden = !m; $("f-mynt").textContent = m ? `+ ${flertall(m, "mynt", "mynter")} til skattkisten` : "";
   const nn = n < 12 ? n + 1 : 0; $("f-neste").hidden = !nn; if (nn) { const g = nettFor(b, nn); $("f-neste").textContent = `Nivå ${nn}: ${g.c * g.r} brikker`; $("f-neste").onclick = () => { lukk($("d-ferdig")); valgt = b; fortsett(nn); }; }
   const denne = naa; setTimeout(() => { if (naa === denne) { aapne($("d-ferdig")); $("f-t").focus(); } }, rolig() ? 300 : 1700);

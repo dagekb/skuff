@@ -127,7 +127,12 @@ jobs:
           k=$(curl -s -o mine.json -w '%{http_code}' --max-time 30 "$ADRESSE/minerom.php")
           grep -q '"tjeneste":"minerom"' mine.json && [ "$k" = "200" ] || { echo "::error::minerom.php svarer ikke som ventet (HTTP $k)."; head -c 400 mine.json; exit 1; }
           echo "Rommene til Minesveiper svarer (HTTP $k)"
-          for sti in _config.php app/lib.php; do
+          k=$(curl -s -o konto.json -w '%{http_code}' --max-time 30 "$ADRESSE/brukerkonto.php?gjor=hvem")
+          grep -q '"innlogget":false' konto.json && [ "$k" = "200" ] || { echo "::error::brukerkonto.php svarer ikke som ventet (HTTP $k)."; head -c 400 konto.json; exit 1; }
+          k=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$ADRESSE/brukerkonto.php?gjor=brukere")
+          [ "$k" = "401" ] || { echo "::error::Brukerlisten er ikke stengt for andre (HTTP $k)."; exit 1; }
+          echo "Den felles kontoen svarer"
+          for sti in _config.php app/lib.php app/konto.php; do
             k=$(curl -s -o svar.txt -w '%{http_code}' --max-time 30 "$ADRESSE/$sti")
             if grep -q 'db_pass\|declare(strict_types' svar.txt; then echo "::error::$sti kan leses utenfra!"; exit 1; fi
             echo "$sti er ikke lesbar utenfra (HTTP $k)"

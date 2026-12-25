@@ -11,20 +11,21 @@ $side['tittel'] = 'Personvern og informasjonskapsler';
 <li><strong>Kjøp, reservasjoner og meldinger mellom givere:</strong> navnet du oppgir, hva du registrerer og når.</li>
 <li><strong>Nissevenn:</strong> navn og eventuelle e-postadresser arrangøren legger inn, og hvem som skal gi til hvem.</li>
 <li><strong>Tilbakemeldinger og rapporter:</strong> det du skriver i skjemaet.</li>
+<li><strong>Det som skjer på skuff.no:</strong> kontoen gjelder også der. Vi lagrer spillene og fremgangen din, og fører logg over innlogginger, hvilke sider som åpnes, hvor lenge, knappene du trykker på i spillene og lærebøkene, resultater og hva slags enhet du bruker (for eksempel «iPhone, Safari»). Den som driver skuff.no, bestemmer hvem som får tilgang, og kan se loggen. Besøk uten konto logges også, med en tilfeldig kode for enheten. Det du skriver, og hva som kjøpes fra ønskelistene, logges ikke.</li>
 </ul>
-<p>Navnet ditt vises på listene du deler. Kjøp og meldinger vises bare for andre givere, ikke for den som eier listen (med mindre eieren selv åpner takkelisten). Vi selger ikke opplysninger, viser ikke reklame og bruker ingen sporing.</p>
+<p>Navnet ditt vises på listene du deler. Kjøp og meldinger vises bare for andre givere, ikke for den som eier listen (med mindre eieren selv åpner takkelisten). Vi selger ikke opplysninger, viser ikke reklame og bruker ingen sporing fra andre selskaper.</p>
 
 <h2 class="mt">E-post</h2>
-<p>Vi sender bare e-post du har bedt om: innloggingslenke, nytt passord, lenker til nissevenn-trekninger, og morgenbrevet fra Livsplanleggeren hvis du har slått det på.</p>
+<p>Vi sender bare e-post du har bedt om: innloggingslenke, nytt passord, beskjed når du får tilgang til skuff.no, lenker til nissevenn-trekninger, og morgenbrevet fra Livsplanleggeren hvis du har slått det på.</p>
 
 <h2 class="mt">Informasjonskapsler</h2>
 <p>Siden bruker bare de informasjonskapslene som trengs for at den skal virke:</p>
 <ul>
 <li><code>onskeliste</code> – holder deg pålogget mens du bruker siden.</li>
-<li><code>ol_husk</code> – «Husk meg»: holder deg pålogget på ønskelisten og sidene på skuff.no (Livsplanleggeren, Matplan og Pengeplanleggeren) i 90 dager etter at du sist var innom.</li>
+<li><code>ol_husk</code> – «Husk meg»: holder deg pålogget på ønskelisten og sidene på skuff.no (spillene, Livsplanleggeren og resten) i 90 dager etter at du sist var innom.</li>
 <li><code>ol_gjest</code> – husker navnet du registrerer kjøp med når du ikke har bruker, så du kan angre egne kjøp.</li>
 <li><code>ol_tema</code> – husker om du har valgt lys eller mørk modus.</li>
 </ul>
 
 <h2 class="mt">Rettighetene dine</h2>
-<p>Under <a href="<?= e(url('konto/')) ?>">Kontoinnstillinger</a> kan du endre navn, e-post og passord, og slette brukeren din med alle listene. Du kan be om innsyn eller retting ved å <a href="<?= e(url('feedback/')) ?>">sende oss en melding</a>, og du kan klage til Datatilsynet.</p>
+<p>Under <a href="<?= e(url('konto/')) ?>">Kontoinnstillinger</a> kan du endre navn, e-post og passord, og slette brukeren din med alle listene, spillene og loggen. På <a href="https://skuff.no/konto/">skuff.no/konto</a> ser du alt som er logget om deg. Du kan be om innsyn eller retting ved å <a href="<?= e(url('feedback/')) ?>">sende oss en melding</a>, og du kan klage til Datatilsynet.</p>

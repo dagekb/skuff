@@ -102,7 +102,7 @@ const ROM = (() => {
       if (d.mitt != null && rom.talt !== r) { rom.talt = r; husk(); O.tell(d.spm[0], d.mitt === d.spm[2]); }
       if (ny && for_) { if (d.mitt === d.spm[2]) { PIP.riktig(); vibrer(40); } else PIP.pass(); O.si(d.mitt === d.spm[2] ? "Riktig! " + O.fasit(d.spm) : O.fasit(d.spm)); }
     }
-    if (d.fase === "slutt" && for_ && for_.fase !== "slutt") { PIP.seier(); if (rekke()[0].poeng === jeg().poeng && jeg().poeng) konfetti(); }
+    if (d.fase === "slutt" && for_ && for_.fase !== "slutt") { PIP.seier(); if (rekke()[0].poeng === jeg().poeng && jeg().poeng) konfetti(); if (window.KONTO) { const l = rekke(), m = l.find(s => s.id === d.meg); KONTO.resultat(O.spill, `${O.navn} i rom: nummer ${m.plass} av ${l.length}, ${m.poeng} poeng`, { spillere: l.map(s => s.navn + " " + s.poeng) }); } }
     tegn();
   }
 

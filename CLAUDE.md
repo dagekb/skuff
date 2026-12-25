@@ -125,9 +125,30 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   mottaker med det som er nytt. Samme tilbud varsles ikke to ganger. Adressene finnes bare i databasen på webhotellet:
   de skal aldri til GitHub, i logger eller i svar fra tjenesten. Lokal test: `epost_logg` og `varsel_opphav` i `_config.php`.
 
+## Konto (skuff.no/konto/)
+- Én konto for hele skuff.no og ønskelisten (eieren ba om «et felles system» 25. desember 2026). Eieren er admin og bestemmer hvem som får tilgang og
+  til hva, alt som skjer, logges, og spillene lagres på brukeren.
+- Tjenesten: `webhotell/onskeliste/brukerkonto.php` (adressene) og `app/konto.php` (funksjonene, også brukt av `lager.php`). Brukerne er `ol_brukere`.
+  Egne tabeller: `ko_tilgang` (status `venter`/`aktiv`/`sperret`, rolle, områder), `ko_logg`, `ko_enheter`, `ko_kopi` (kopi av `sk_lager`, høyst én om dagen,
+  de 14 siste). Innstillinger i `ol_meta`: `ko_pin`, `ko_behold`, `ko_skjema`. Alt admin kan gjøre, sjekkes på serveren.
+- Admin: rollen gis bare i `nyttpassord.php`, når passordet velges fra en lenke sendt til eierens adresse (`KO_EIER`, bare en hash, for repoet er åpent).
+  Å registrere adressen gir ingenting. Derfor slettes alle utestående lenker når noen bytter e-postadresse. Behold begge deler.
+- Klienten: `/konto.js`, lastet av `pinmur.js` på alle sidene (og direkte av `/konto/` og `slektstre/`). `window.KONTO`. Svaret fra tjenesten huskes som
+  `skuff-konto`, og `pinmur.js` avgjør ut fra det. Er tjenesten nede, gjelder det siste svaret. Øk `?v=` på `/konto.js` i `pinmur.js`, `konto/` og `slektstre/`.
+- Områdene (`KO_OMRAADER` i `app/konto.php` og `NAVN` i `konto.js`) er mappene, og `voksenspill` er `/spill/18-pluss/`. Ny side: legg mappen til begge steder,
+  ellers ser bare de med «Alt» den.
+- Spillene: alt i localStorage som passer med `SPILL` i `konto.js`, lagres i `lager.php?app=spill`. Nytt spill: legg nøkkelen til der. Trading, private planer og
+  tegningene i IndexedDB (Tegnebrettet, egne puslespillbilder) skal ikke med. Lærespillene for barn flettes fortsatt av `barn/synk.js` (app=barn).
+  Logger en annen inn på samme enhet, legges det som ikke er lagret, til side som `skuff-gjemt-<bruker>-<…>`. To brukeres ting skal aldri blandes.
+- Loggen: besøk, tid, trykk (bare innloggede), feil, innlogginger og resultater. Et spill sier fra selv når det er slutt:
+  `if (window.KONTO) KONTO.resultat("sjakk", "Sjakk mot …: Du vant!", { detaljer }, id)`, der `id` hindrer at samme parti meldes to ganger.
+  Aldri i loggen: det folk skriver, passord, IP-adresser, det etter `?` og `#` i adressen, og kjøp på ønskelistene. På `PRIVAT` i `konto.js` logges bare besøkene.
+- `node konto/test.js` prøver alt mot en tom lokal database (se toppen av filen). Lokalt er kontoen av til `skuff-konto-lokal` = `1` i localStorage.
+
 ## Pinkode-mur (hele skuff.no)
-- `/pinmur.js?v=3` lastes rett etter `<meta charset>` på ALLE html-sidene (ikke de rene videresendingene `livsplan/` og `imposter/`,
-  og ikke `slektstre/`, som har sin egen lås med to koder, se Slektstre).
+- Muren viser innlogging, og pinkoden ligger bak «Bruk pinkode». Eieren kan slå pinkoden av under Innstillinger på `/konto/`. Da må alle ha konto.
+- `/pinmur.js?v=4` lastes rett etter `<meta charset>` på ALLE html-sidene (ikke de rene videresendingene `livsplan/` og `imposter/`,
+  ikke `konto/`, og ikke `slektstre/`, som har sin egen lås med to koder, se Slektstre).
   Nye sider må også ha den. Uten riktig kode skjules alt i `<body>` (`html.pinmur`), og en tastatur-mur med fire sifre vises.
   Koden sjekkes med PBKDF2-SHA256 (200 000 runder, `SALT`/`HASH` i filen); riktig kode lagres som `skuff_pin` i localStorage,
   så hver enhet (og hver hjemskjerm-app) taster den én gang, og siden lastes på nytt. Fem feil gir 30 sekunders ventetid.
@@ -137,7 +158,8 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   `data-kode="spill"`. `/spill/18-pluss/` skal aldri ha det, for spillkoden er for barn og familie.
 - Selve pinkodene skal aldri stå i repoet. Ny kode: regn ut ny `HASH` med Node `crypto.pbkdf2Sync` og øk `?v=` på alle sidene.
   Behold `SALT`, ellers slutter de egne kodene i `EGNE` å virke til de også er regnet ut på nytt.
-- Eieren vet at muren bare stopper vanlige besøkende: filene ligger åpent på GitHub, og en firesifret kode kan knekkes.
+- Eieren vet at muren bare stopper vanlige besøkende: filene ligger åpent på GitHub, og en firesifret kode kan knekkes. Det gjelder også tilgangen per konto.
+  Det som er lagret på brukerne, er ekte beskyttet på serveren.
 
 ## Skjermlås (alle tre sidene)
 - `/livsplanleggeren/js/laas.js` lastes i `<head>` rett etter `/tema.js` på Livsplanleggeren, Matplan og Pengeplan (uten defer,
