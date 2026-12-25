@@ -619,11 +619,13 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   hele barneskolen er med. Senere samme kveld ba eieren om
   ungdomsskolen (8.–10. trinn), som også er ferdig. Hele grunnskolen er dermed med. 25. desember ba eieren om
   «alle bøkene for 1. klasse», altså VG1 (norsk, matte 1T og 1P, engelsk, geografi, samfunnskunnskap og naturfag for studieforberedende og yrkesfag), og senere
-  samme dag om «resten av bøkene til videregående»: VG2 og VG3. De legges ut etter hvert som de er kontrollert.
+  samme dag om «resten av bøkene til videregående»: VG2 og VG3. Dermed er alle de 92 bøkene ferdige, kontrollert og lagt ut.
   `bok/FORTSETT.md` har status, fremgangsmåten med forfatter og kontrollør, vanlige feil og verktøyene `luft.py` (halvtomme sider), `prov-side.js` (bokhylla på mobil og iPad)
   og `se-over.js` (kuttede tabeller på papir, brede overskrifter på mobil og uleselig tekst i mørkt tema).
 - Portalen viser lenken «Lærebok» bare for bøkene i `liste.js`: kjør `lag-indeks.js` etter `lag-liste.js` (`--uten-bok` lager indeksen uten lenkene).
   Tekstene på forsiden av portalen nevner selv fagene som finnes.
+- Bøker som deler ferdigheter (R1/S1 og R2/S2), får ulike automatiske oppgaver med `fro: 2` øverst i den ene boka.
+- Tall, lover og eksamensregler i bøkene blir gamle: listen «Må ses på igjen» i `bok/FORTSETT.md` ses over én gang i året.
 - Endres en oppgave i `fag/`, endres den også i boka. Da må PDF-en lages på nytt, ellers er boka på siden og PDF-en ulike.
 
 ## Tegnebrettet (skuff.no/tegnebrettet/)
