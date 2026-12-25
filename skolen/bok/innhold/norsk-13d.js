@@ -25,7 +25,7 @@ I de fleste land lærer folk seg et *standardtalemål* som de bruker på jobben,
 ### Målmerker
 
 Språkforskere sammenligner talemål ved hjelp av *målmerker*. Det er språktrekk som kan avgrenses på kartet. Du trenger ikke kunne alle, men disse bør du kjenne igjen når du hører dem.`,
-      { tab: [["Målmerke", "Hva er det?", "Eksempel"], ["Tonegang", "Om et ord som *boka* begynner lavt eller høyt", "se figuren"], ["Tjukk l", "Tungespissen slår mot ganen og fram", "sol, dal, gard, bord"], ["Skarre-r", "R-lyden lages bak i munnen", "Bergen, Stavanger, Kristiansand"], ["Palatalisering", "N, l, t eller d får en j-aktig klang", "mannj, ballj, nattj"], ["Retrofleks", "R smelter sammen med tannlyden etter", "barn, kart, ferdig"], ["Kløyvd infinitiv", "Noen infinitiver ender på *-a*, andre på *-e*", "å vera, men å skrive"], ["Apokope", "Den siste vokalen faller bort", "å kast, å skriv"], ["Bløte konsonanter", "P, t, k blir b, d, g etter lang vokal", "ei piba, å tabe, ei bog"]], t: "Åtte målmerker." },
+      { tab: [["Målmerke", "Hva er det?", "Eksempel"], ["Tonegang", "Om et ord som *boka* begynner lavt eller høyt", "se figuren"], ["Tjukk l", "Tungespissen slår mot ganen og fram", "sol, dal, gard, bord"], ["Skarre-r", "R-lyden lages bak i munnen", "Bergen, Stavanger, Kristiansand"], ["Palatalisering", "N, l, t eller d får en j-aktig klang", "mannj, ballj, nattj"], ["Retrofleks", "R smelter sammen med tannlyden etter", "barn, kart, kurs"], ["Kløyvd infinitiv", "Noen infinitiver ender på *-a*, andre på *-e*", "å vera, men å skrive"], ["Apokope", "Den siste vokalen faller bort", "å kast, å skriv"], ["Bløte konsonanter", "P, t, k blir b, d, g etter lang vokal", "ei piba, å tabe, ei bog"]], t: "Åtte målmerker." },
       { f: tone13, t: "To melodier for det samme ordet. Grensa mellom dem går ved Lillesand på Sørlandet." },
       `### Fire områder
 
@@ -35,6 +35,8 @@ De norske dialektene deles gjerne i fire hovedområder. Tonegangen og tjukk l sk
       `### Å høre etter som en fagperson
 
 Den som ikke er vant til det, hører *rare ord*. Den som kan faget, hører *systemet*. En trønder som sier *å kast* og *å skriv*, slurver ikke med endingene. Regelen er at den siste vokalen faller bort, og den blir fulgt like nøye som andre følger sin.
+
+Språkforskere har et navn på kartgrensa for et slikt trekk. Den kalles en *isogloss*. Tegner du mange isoglosser på det samme kartet, ser du at de sjelden følger kommunegrensene. De følger fjell, fjorder og gamle kirkesokn, altså steder der folk møttes eller ikke møttes.
 
 Det samme gjelder ordstilling og bøying. Noen på Vestlandet spør *Kva du heiter?*, og noen i Nord-Norge *Ka du heite?*. Verbet står på tredjeplass, og det er helt etter reglene i de dialektene.
 
@@ -68,7 +70,7 @@ Skarre-r er et godt eksempel på hvordan en uttale sprer seg. Forskere mener at 
 Sammenfallet av kj-lyden og sj-lyden er den endringen folk skriver flest leserbrev om. *Kjede* og *skjede*, *kjære* og *skjære*: For mange unge er det ingen forskjell. Bare rundt tjue ordpar i norsk skilles av de to lydene, og sammenhengen forteller nesten alltid hva som er ment. Språkviteren Helene Uri innrømmer at hun får frysninger av *fine skjoler* på NRK, men hun mener at det ikke er noe problem for kommunikasjonen (Klikk.no, 2025).
 
 Slike sammenfall har skjedd før. Norrønt hadde en egen lyd som ble skrevet *þ*, som i engelsk *think*. Vi mistet den, og ingen savner den. Den som sier at språket forfaller, må kunne si når det var ferdig.`,
-      { feil: `«Unge som sier *sjino*, er late og ødelegger språket.»`, rett: `«Sammenfallet er mest utbredt blant yngre. Kj-lyden er sjelden i verdens språk, den ligner på sj, og barn lærer den seint.» Du kan mislike endringen, men skill mellom *smak* og *forklaring*.` },
+      { feil: `«Unge som sier *sjino*, er late og ødelegger språket.»`, rett: `«Sammenfallet er mest utbredt blant yngre. Kj-lyden er forholdsvis uvanlig i verdens språk, den ligner på sj, og barn lærer den seint.» Du kan mislike endringen, men skill mellom *smak* og *forklaring*.` },
       `### Hvorfor akkurat nå?
 
 Forklaringene er av to slag. *Ytre* årsaker ligger i samfunnet: Folk pendler, flytter, går på videregående i nærmeste by og hører flere talemål enn før. *Indre* årsaker ligger i språket: Former som er sjeldne eller uregelmessige, er vanskeligst å lære for neste generasjon. Dativ er et eksempel på at begge virker sammen. Formene finnes ikke i skriftspråket og heller ikke i nabodialektene, så barna hører dem bare hjemme.
@@ -112,11 +114,11 @@ På veg ned sa eg at eg skulle ynskje eg hadde røysta hans. Han heldt døra for
 «Og eg», sa han, «skulle gjerne ha lånt trynet ditt.»`), av: "Skrevet for boka" },
       `### Tre spørsmål til en tekst om språk
 
-*Hvem blir hørt, og hvem blir sett?* I telefonen på veggen er Yonas innenfor med en gang, og hun fra Nordfjord må prøve tre ganger. På trappa er det omvendt. Stemmen og ansiktet får hver sin dom.
+*Hvem blir hørt, og hvem blir sett?* I telefonen på veggen er Yonas innenfor med en gang, og fortelleren må prøve tre ganger. På trappa er det omvendt. Stemmen og ansiktet får hver sin dom.
 
 *Hvem er det som plasserer hvem?* Dama gir en kompliment. Komplimenten forteller at hun ventet noe annet. Yonas svarer med etasjen. Han vet hva hun mener, og velger å misforstå.
 
-*Hvordan er språket i teksten?* Fortelleren skriver nynorsk, dama snakker bokmålsnær dialekt, og Yonas blir gjengitt på nynorsk selv om han snakker som folk i Oslo. Fortelleren har oversatt ham. Han som ikke blir regnet med av naboen, blir altså tatt med i fortellerens eget språk. Du kan mene at det er fint, og du kan mene at hun tar fra ham den stemmen teksten handler om. Begge deler er en tolkning.
+*Hvordan er språket i teksten?* Fortelleren skriver nynorsk, dama snakker bokmålsnær dialekt, og Yonas blir gjengitt på nynorsk selv om han snakker som folk i Oslo. Fortelleren har oversatt ham. Han som ikke blir regnet med av naboen, blir altså tatt med i fortellerens eget språk. Du kan mene at det er fint, og du kan mene at det tar fra ham den stemmen teksten handler om. Begge deler er en tolkning.
 
 ### Hva sier forskningen?
 
@@ -142,18 +144,20 @@ Med *kultur* mener vi her vanene, fortellingene og verdiene en gruppe deler. Spr
         { grad: 5, sp: `Tilbake til din egen dør. Skriv hva du ville hørt der dersom du sto med lukkede øyne en ettermiddag. Bruk 150–250 ord. Hvem snakker hvordan, og hvem ville du ha lukket opp for? Du kan skrive på det språket eller den dialekten du vil.`, svar: `Se etter om leseren kan høre forskjell på stemmene uten at du navngir dialekten. To–tre lydnære former er nok. Det mest interessante er ofte stedet der du merker din egen dom: Hvem har du plassert før de var ferdige med setningen?` }
       ], antall: [1, 1, 1, 1, 1] },
     { navn: "Test deg selv: Garden Braut", km: "KM14241 KM14237", inn: [
-      `Arne Garborgs roman *Bondestudentar* (1883) handler om Daniel, sønn av en fattig bonde på Vestlandet. Han vil bli prest. Først ser han opp til embetsmennene, som han senere skal prøve å ligne på. *Brækad* betyr *breket*, og å *knote* er å legge om på en måte som høres.`,
-      { les: "Daniel hører storfolk snakke", tekst: `Det var Karar, som hadde Magt. Og slik som dei talad. Det var som aa høyra Guds Ord sjølv. Det var ikkje dette tunge, seine Maalet, som Bønderne gjekk og brækad i, og som dei skjemdest yver sjølve, so dei knotad, naar dei skulde tala med betre Folk; nei, det var eit Englemaal, eit Høgtidsmaal, som Ein kunde kjenna seg reint uppbygd av aa høyra. – Og so var dei so lærde og kloke. Naar dei talad til ein, so galdt det berre um at vera gløgg til aa forstaa, og snøgg til aa samtykkja.`, av: "Arne Garborg: Bondestudentar (1883), etter utgaven på bokselskap.no" },
+      `Arne Garborgs roman *Bondestudentar* (1883) handler om Daniel, sønn av en fattig bonde på Vestlandet. Han vil bli prest. Først ser han opp til embetsmennene, som han senere skal prøve å ligne på. I tankene hans er de et helt tårn, fra lensmannen nederst til kongen på toppen. *Reidde Leir* betyr *laget leire*, *brækad* betyr *breket*, og å *knote* er å legge om på en måte som høres.`,
+      { les: "Daniel hører storfolk snakke", tekst: `Dei, som høyrde med i dette Taarnverkét, var store og megtige og fine og kloke; men dei, som ikkje fekk vera med der, var liksom Israels Born i Ægypten, daa dei gjekk og reidde Leir for Kong Farao. […] Det var Karar, som hadde Magt. Og slik som dei talad. Det var som aa høyra Guds Ord sjølv. Det var ikkje dette tunge, seine Maalet, som Bønderne gjekk og brækad i, og som dei skjemdest yver sjølve, so dei knotad, naar dei skulde tala med betre Folk; nei, det var eit Englemaal, eit Høgtidsmaal, som Ein kunde kjenna seg reint uppbygd av aa høyra. – Og so var dei so lærde og kloke. Naar dei talad til ein, so galdt det berre um at vera gløgg til aa forstaa, og snøgg til aa samtykkja.`, av: "Arne Garborg: Bondestudentar (1883), etter utgaven på bokselskap.no" },
       `Daniel kommer til byen og begynner på Latinskolen.`,
       { les: "Surbrød", tekst: `«Klassekammeratarne», som saag, at han var snild, gav seg strakst til aa gjera Narr av han, fordi han var Bondetamp, og fordi han talad Landsmaal. Og tilslutt gav dei seg til aa gjera Narr av Namnet hans.
 
 Han var innskreven i Bøkerne som «Daniel Olsen Sørbrød». Det sagde seg daa sjølv, at han snart vart heitande «Surbrød».`, av: "Bondestudentar, kapittel III" },
       `Senere går han på en skole i Kristiania der mange av studentene er bønder, og der noen er opptatt av det norske. De mener han må ha et ordentlig navn.`,
       { les: "Eit norskt Namn", tekst: `«Jau», svarad Daniel modigt, «Garden heiter Sørbr–brød». «Sørbrød, det var rart», sagde Haugum. «Segjer dei Sørbrød, Folk der burte?» – «N–ei», svarad Daniel uviss, «Folk segjer ikkje so; men det skrivst so.» «Kva segjer Folk daa?» spurde Haugum. «Folk –; dei segjer …» – «Folk segjer væl Sør-Braut», lagde Markus Olivarius myndigt inn; han kunde Landsmaal. «Ja», sagde Daniel; «dei segjer Sørbraut.» «Altso heiter Garden Sørbraut daa», dømde Haugum; «og det skulde ikkje vera godt nok?» – «Sørbraut?» spurde Daniel med store Augo. […] «Sør» og «Nord» er berre Tillegg; Braut er Namnet, og Braut, bør De heita.»`, av: "Bondestudentar, kapittel IV" },
-      { f: kjede13("Ett navn, fire dommer", [["Heime", "Sørbraut,|slik folk|sier det", GRO13], ["I bøkene", "Sørbrød,|slik det|skrives", GRA13], ["På skolen", "Surbrød,|et klengenavn", ROD13], ["Blant|studentene", "Braut,|norsk og|staselig", BLA13]]), t: "Navnet på garden skifter etter hvem som eier språket." },
-      `*Braut* betyr *vei*. *Brød* er skriverens forsøk på å gjøre navnet dansk. Skriveren kunne ikke dialekten og hørte feil, eller han syntes at det burde hete noe annet. Slik er mange norske stedsnavn blitt til.
+      { f: kjede13("Ett navn, fire dommer", [["Heime", "Sørbraut,|slik folk|sier det", GRO13], ["I bøkene", "Sørbrød,|slik det|skrives", GRA13], ["På skolen", "Surbrød,|et klengenavn", ROD13], ["Vennene", "Braut,|norsk og|staselig", BLA13]]), t: "Navnet på garden skifter etter hvem som eier språket." },
+      `*Braut* betyr *vei*. Hvordan ble det til *Brød*? Markus Olivarius gir danske futer skylda: De skrev ned navnene uten å kunne dialekten, og så ble det stående i papirene. Slike fordanskede skrivemåter finnes det mange av i gamle dokumenter. Merk også hvor alvorlig diskusjonen blir. Fire unge menn som aldri har sett garden, slår fast hva den heter.
 
-Romanen er satirisk, og ironien rammer flere enn embetsmennene. Daniel blir ikke fri da han får det norske navnet. Han får det av noen som vet bedre enn ham hva han heter, og han går med på det «dersom det gjekk an». Seinere i boka gjør han det han kan for å bli en av de fine.
+Romanen er satirisk, og ironien rammer flere enn embetsmennene. Daniel blir ikke fri da han får det norske navnet. Han får det av noen som vet bedre enn ham hva han heter, og han går med på det «dersom det gjekk an». Seinere i boka gjør han det han kan for å bli en av de fine, og det koster andre dyrt.
+
+Legg også merke til hvem som *forteller*. Garborg skriver hele romanen på landsmål. Fortelleren bruker altså det «tunge, seine Maalet» når han forklarer at Daniel skammer seg over det, og han viser i samme åndedrag at det kan brukes til ironi, latin og lange tankerekker. Formen svarer på det hovedpersonen tror. Det er vanskelig å få sagt på en annen måte.
 
 Svar på oppgavene uten å slå opp i resten av kapitlet. Se etterpå hva du måtte lete etter.` ],
       oppg: [

@@ -44,7 +44,7 @@ const tonne = (x, y, s, o = {}) => { const f = o.f || "#c79a5b", m = blande(f.sl
     + (o.apen ? E(0, -170, 46, 10, "#8a6a3c", 2.6, k) + E(0, -169, 38, 7, "#f3ead6", 0) : E(0, -170, 46, 9, blande(f.slice(1), "ffffff", .18), 2.6, k)) + (o.tekst === false ? "" : TX(0, -84, o.tekst || "NORGE-\nSALPETER", { s: 17, f: "#2a1c0c", v: 700 }))); };
 /* ---------- Fraktbrevet: én linje til for hvert kapittel ---------- */
 const LINJER = [["innhold", "kalsiumnitrat, 14 % ± 1 % nitrogen"], ["elektroner", "gitt fra seg: fem per nitrogenatom"], ["utbytte", "høyst 6 % NO i gassen"], ["temperatur", "3000 °C, ellers går det ikke"], ["syre", "63 kg salpetersyre møtte 50 kg kalk"], ["ved regn", "alt løser seg opp"], ["hjelp", "ingen katalysator, bare varme"], ["karbon", "ingen bindinger til karbon ennå"], ["mottaker", "65 % planter, 13 % jord,\n10 % vann, resten trolig luft"], ["næring", "høyst 88 kg protein, én person i fire år"], ["strøm", "850 kWh fra Rjukanfossen"], ["kontroll", "undersøkt av Julie og Ravn"]];
-const fraktbrev = n => { let y = 64; const u = LINJER.map(([a, b], i) => { const l = b.split("\n").length, h = i < n && l > 1 ? 60 : 38, Y = y; y += h; return TX(148, Y + 25, a, { s: 18, a: "end", v: 500, f: "#5d5a50" }) + strek(`M160 ${Y + h - 5}H544`, "#b9b3a2", 1.4, i < n ? "" : 'stroke-dasharray="2 6"') + (i < n ? TX(168, Y + 25, b, { s: 19, a: "start", f: i === n - 1 ? "#9a3412" : MORK }) : ""); }).join(""); return fig(560, y + 14, R(2, 2, 556, y + 10, "#fbf6e8", 4, 2.6) + R(9, 9, 542, y - 4, "none", 2, 1.2, "#8d8a80") + TX(280, 42, "FRAKTBREV · 1 TØNNE · RJUKAN 1928", { s: 20, f: MORK }) + strek("M22 55H538", MORK, 2) + u, "Fraktbrevet til tønna. " + LINJER.slice(0, n).map(([a, b]) => a + ": " + b.replace(/\n/g, " ")).join(". ") + (n < LINJER.length ? ". Resten av linjene er tomme" : ""), 520); };
+const fraktbrev = n => { let y = 64; const u = LINJER.map(([a, b], i) => { const l = b.split("\n").length, h = i < n && l > 1 ? 54 : 32, Y = y; y += h; return TX(148, Y + 22, a, { s: 18, a: "end", v: 500, f: "#5d5a50" }) + strek(`M160 ${Y + h - 3}H544`, "#b9b3a2", 1.4, i < n ? "" : 'stroke-dasharray="2 6"') + (i < n ? TX(168, Y + 22, b, { s: 19, a: "start", f: i === n - 1 ? "#9a3412" : MORK }) : ""); }).join(""); return fig(560, y + 14, R(2, 2, 556, y + 10, "#fbf6e8", 4, 2.6) + R(9, 9, 542, y - 4, "none", 2, 1.2, "#8d8a80") + TX(280, 42, "FRAKTBREV · 1 TØNNE · RJUKAN 1928", { s: 20, f: MORK }) + strek("M22 55H538", MORK, 2) + u, "Fraktbrevet til tønna. " + LINJER.slice(0, n).map(([a, b]) => a + ": " + b.replace(/\n/g, " ")).join(". ") + (n < LINJER.length ? ". Resten av linjene er tomme" : ""), 480); };
 /* ---------- Strukturformler: at = [[x, y, "CH₃", { a: "start", f }]], bd = [[fra, til, orden, { f, w }]] ---------- */
 const struk = (at, bd, o = {}) => { const s = o.s || 20, box = ([, , t, q = {}]) => { if (!t) return null; const n = [...String(t).replace(/[₀-₉⁺⁻⁰¹²³⁴-⁹]/g, "i")].reduce((u, c) => u + (c === "i" ? .4 : /[A-ZØ]/.test(c) ? .7 : .52), 0) * s, a = q.a || "middle"; return a === "start" ? [-.4 * s, n - .3 * s] : a === "end" ? [-n + .3 * s, .4 * s] : [-n / 2 - 1, n / 2 + 1]; }, kutt = (A, dx, dy) => { const b = box(A); if (!b) return 0; const h = .52 * s, tx = dx > 0 ? b[1] / dx : dx < 0 ? b[0] / dx : 1e9, ty = dy ? h / Math.abs(dy) : 1e9; return Math.min(tx, ty) + 2; };
   return bd.map(([i, j, n = 1, q = {}]) => { const A = at[i], B = at[j], L = Math.hypot(B[0] - A[0], B[1] - A[1]), dx = (B[0] - A[0]) / L, dy = (B[1] - A[1]) / L, a = kutt(A, dx, dy), b = L - kutt(B, -dx, -dy), lin = d => strek(`M${rd(A[0] + dx * a - dy * d)} ${rd(A[1] + dy * a + dx * d)}L${rd(A[0] + dx * b - dy * d)} ${rd(A[1] + dy * b + dx * d)}`, q.f || S, q.w || 2.5, q.stiplet ? 'stroke-dasharray="5 5"' : ""); if (q.kile) { const p = [A[0] + dx * a, A[1] + dy * a], r = [A[0] + dx * b, A[1] + dy * b]; return `<path d="M${rd(p[0])} ${rd(p[1])}L${rd(r[0] - dy * 5.5)} ${rd(r[1] + dx * 5.5)}L${rd(r[0] + dy * 5.5)} ${rd(r[1] - dx * 5.5)}Z" fill="${q.f || S}"/>`; } if (q.indre) { const d = 6.4 * q.indre, m = .14 * (b - a); return lin(0) + strek(`M${rd(A[0] + dx * (a + m) - dy * d)} ${rd(A[1] + dy * (a + m) + dx * d)}L${rd(A[0] + dx * (b - m) - dy * d)} ${rd(A[1] + dy * (b - m) + dx * d)}`, q.f || S, 2.5); } return n === 1 ? lin(0) : n === 2 ? lin(-3.4) + lin(3.4) : lin(-5.6) + lin(0) + lin(5.6); }).join("")
@@ -71,14 +71,83 @@ const forside = () => { const r = terning(7), id = "k2f"; let u = `<defs><linear
   u += tonne(168, 822, 1.55, { kant: "#241808" }) + tonne(850, 826, 1.35, { f: "#b98a4d", kant: "#241808", tekst: "NORGE-\nSALPETER" }) + tonne(312, 836, 1.1, { f: "#ad7f45", kant: "#241808", tekst: false });
   return F.svg(1000, 850, u + "</g>", { alt: "En dal om natten med en foss, en kraftstasjon med lys i vinduene og et fjell med snø. I midten en rund jernovn med en stor skive av ild mellom to kobberrør. Foran står tre tretønner merket Norgesalpeter" }); };
 const ORD = {
-  "atom": "Den minste delen av et grunnstoff."
+  "addisjon": "Reaksjon der et molekyl legger seg til en dobbeltbinding eller trippelbinding. Ingen atomer går ut.",
+  "addisjonspolymer": "Lang kjede av molekyler som har åpnet dobbeltbindingen sin og bundet seg til hverandre.",
+  "aktiveringsenergi": "Energien som minst må til for at partikler som støter sammen, skal reagere.",
+  "aktivt sete": "Lommen i et enzym der substratet fester seg og reaksjonen skjer.",
+  "aminosyre": "Molekyl med både en aminogruppe og en karboksylgruppe. Byggestein i proteiner.",
+  "anode": "Elektroden der oksidasjonen skjer.",
+  "atomøkonomi": "Hvor stor del av massen til reaktantene som havner i produktet du vil ha.",
+  "buffer": "Løsning med mye av både en svak syre og basen dens. pH endrer seg lite når det tilsettes litt syre eller base.",
+  "denaturering": "Når et protein mister formen sin, for eksempel ved varme eller feil pH. Kjeden er hel, men den virker ikke lenger.",
+  "E-faktor": "Masse avfall delt på masse produkt.",
+  "ekvivalenspunkt": "Punktet i en titrering der det er tilsatt akkurat så mye at alt har reagert.",
+  "elektrofil": "Partikkel med for lite elektroner. Den tar imot et elektronpar.",
+  "elektrolyse": "Redoksreaksjon som drives av en strømkilde.",
+  "eliminasjon": "Reaksjon der et lite molekyl går ut og det dannes en dobbeltbinding.",
+  "enantiomerer": "To molekyler som er speilbilder av hverandre og ikke kan legges oppå hverandre.",
+  "entalpi": "Mål på energien som avgis eller tas opp som varme ved konstant trykk. Symbolet er H.",
+  "entropi": "Mål på hvor mange måter energi og partikler kan fordele seg på. Symbolet er S.",
+  "enzym": "Stoff, nesten alltid et protein, som er katalysator i levende celler.",
+  "ester": "Stoff laget av en syre og en alkohol, med vann som biprodukt.",
+  "Faradays konstant": "Ladningen til ett mol elektroner, 96 500 C/mol.",
+  "fellesion": "Ion som er i løsningen fra før, og som også finnes i saltet. Det gjør saltet mindre løselig.",
+  "funksjonell enhet": "Jobben to produkter sammenlignes på, for eksempel å frakte 1000 liter brus.",
+  "funksjonell gruppe": "Den delen av et organisk molekyl som bestemmer hvordan det reagerer.",
+  "galvanisk celle": "To halvceller som er koblet sammen, slik at en redoksreaksjon gir strøm.",
+  "Gibbs-energi": "Størrelsen som avgjør om en reaksjon er spontan ved konstant trykk og temperatur. ΔG = ΔH − TΔS.",
+  "grønn kjemi": "Å planlegge stoffer og prosesser slik at avfall og fare ikke oppstår.",
+  "halvreaksjon": "Den ene halvdelen av en redoksreaksjon, skrevet med elektroner.",
+  "herdeplast": "Plast med kovalente bindinger på tvers av kjedene. Den kan ikke smeltes om.",
+  "hydrolyse": "Reaksjon der vann deler et molekyl.",
+  "hypotese": "Et begrunnet svar som kan vise seg å være galt.",
+  "indikator": "Stoff som skifter farge i et bestemt område, for eksempel når pH endres.",
+  "isoelektrisk punkt": "Den pH-en der en aminosyre eller et protein har like mange positive og negative ladninger.",
+  "karbokation": "Molekyl der et karbonatom har positiv ladning. Et kortlivet mellomprodukt.",
+  "katalysator": "Stoff som gir reaksjonen en vei med lavere aktiveringsenergi og ikke brukes opp.",
+  "katode": "Elektroden der reduksjonen skjer.",
+  "kiralt senter": "Karbonatom med fire ulike grupper.",
+  "kondensasjon": "Reaksjon der to molekyler settes sammen og et lite molekyl, ofte vann, går ut.",
+  "kondensasjonspolymer": "Kjede der hver nye binding har gitt fra seg et lite molekyl. Polyester og polyamid er eksempler.",
+  "korrosjon": "Metall som oksideres av omgivelsene. Rust er korrosjon av jern.",
+  "kromatografi": "Metode som skiller stoffer fordi de fester seg ulikt mens de fraktes av en væske eller gass.",
+  "Le Chateliers prinsipp": "Når et system i likevekt blir forstyrret, går reaksjonen i den retningen som motvirker forstyrrelsen.",
+  "likevektskonstant": "Tallet som forholdet mellom produkter og reaktanter ender på ved likevekt. Det endrer seg bare med temperaturen.",
+  "livsløpsvurdering": "Regnskap for hele livet til et produkt, fra råvare til avfall.",
+  "lystgass": "N₂O, en gass som varmer mye mer enn CO₂. Den dannes blant annet i jord og i salpetersyrefabrikker.",
+  "løselighetsprodukt": "Likevektskonstanten for et tungt løselig salt i vann. Symbolet er Ksp.",
+  "massespektrometri": "Metode som slår molekyler i biter og måler massen til bitene.",
+  "mikroplast": "Plastbiter som er mindre enn omtrent 5 mm.",
+  "molekylion": "Hele molekylet uten ett elektron. Det viser molekylmassen i et massespekter.",
+  "norgesalpeter": "Gjødsel av kalsiumnitrat med krystallvann, laget av luft, vann og kalkstein.",
+  "nukleofil": "Partikkel med et ledig elektronpar som den gir til et atom med for lite elektroner.",
+  "nukleotid": "Byggesteinen i DNA: en base, et sukker og en fosfatgruppe.",
+  "oksidasjon": "Å gi fra seg elektroner. Oksidasjonstallet øker.",
+  "oksidasjonstall": "Ladningen et atom ville hatt hvis alle bindinger var ioniske.",
+  "Ostwald-prosessen": "Framstilling av salpetersyre ved å oksidere ammoniakk over platina.",
+  "paralleller": "Like målinger som gjentas for å se hvor mye de spriker.",
+  "peptidbinding": "Bindingen mellom to aminosyrer i et protein.",
+  "protolysegrad": "Hvor stor del av en syre som har gitt fra seg protonet sitt.",
+  "reaksjonskvotient": "Det samme uttrykket som K, men med konsentrasjonene akkurat nå. Symbolet er Q.",
+  "reduksjon": "Å ta opp elektroner. Oksidasjonstallet synker.",
+  "standard reduksjonspotensial": "Mål på hvor lett et stoff tar opp elektroner, sammenlignet med hydrogen. Symbolet er E°.",
+  "substitusjon": "Reaksjon der ett atom eller en gruppe byttes ut med en annen.",
+  "substrat": "Stoffet et enzym virker på.",
+  "systematisk feil": "Feil som drar alle målingene i samme retning.",
+  "termoplast": "Plast der kjedene bare holdes sammen av svake krefter. Den kan smeltes om.",
+  "tilbaketitrering": "Å tilsette for mye av et stoff og titrere det som er til overs.",
+  "tilbakeløp": "Koking der dampen kjøles og renner ned igjen, så ingenting går tapt.",
+  "tilfeldig feil": "Feil som drar målingene hit og dit. Flere målinger gjør den mindre.",
+  "triglyserid": "Fett: tre fettsyrer bundet til glyserol.",
+  "tungtvann": "Vann der hydrogenet er deuterium.",
+  "zwitterion": "Molekyl med både en positiv og en negativ ladning."
 
 };
 const V = { S, BLA, ROD, GRONN, GUL, GRA, ORANSJE, KULL, LILLA, HAV, MORK, RUST, RUSTLYS, VANN, CUBLA, LYSGUL, LYSBLA, LYSGRONN, LYSROD, LYSLILLA, LYSGRA, P, C, E, R, G, TX, strek, pil, fig, inn, seri, seri2, terning, flytkort, diagram, soylediagram, blande, ion, vannmol, kappe, beger, trippel, sym, tonne, fraktbrev, struk, ringat, RINGB, bue, par, pk, lysbue, tall };
 bok("kjemi-2", {
   navn: "Kjemi 2", under: "Den siste tønna fra Rjukan", fag: ["kjemi"], trinn: 13, sett: ["kjemi-2"], tegn: ["kjemi", "stoff", "celle", "jord"], v: V, forside,
-  om: "/*OM*/",
-  bruk: "/*BRUK*/",
+  om: "I 1912 begynte 150 bøkkere å lage tønner på Rjukan. Seksten år senere hadde de laget nesten ti millioner. I hver av dem lå det hundre kilo gjødsel, laget av luft, vann og kalkstein, med hjelp av en foss.\n\nBoka følger den siste tønna. Hva var egentlig i den? Hvorfor måtte ovnene være så varme? Hva gjorde regnet med den, hva brukte plantene den til, og hvor ble det av nitrogenet? For hvert kapittel blir én linje til på fraktbrevet fylt ut.\n\nUnderveis lærer du hele Kjemi 2: redoks, likevekt, entropi, syrer og buffere, løselighet, katalysatorer, organiske reaksjoner, analyse, livets molekyler, metaller og plast. Til slutt skal du kunne svare på det vanskeligste spørsmålet i boka: Hva skal til for at et stoff som har mettet milliarder, kan lages uten å ødelegge klimaet?",
+  bruk: "Boka har tretten kapitler. De tolv første dekker læreplanen i Kjemi 2. Hver del begynner med forklaringer og eksempler og slutter med oppgaver på fem nivåer: Start, Øve, Trygg, Sterk og Ekspert. Du trenger ikke gjøre alle. Kapitlene ender med «Test deg selv», der du selv må finne ut hva oppgavene handler om. Det trettende kapitlet har et helt øvingssett til eksamen med løsninger, og et eksempel på muntlig-praktisk eksamen. Fasiten står bakerst, sammen med en ordliste.\n\n**Tre nivåer.** Kjemi foregår på tre steder samtidig: det du ser, partiklene du ikke ser, og symbolene på papiret. Når du sitter fast, har du som regel mistet ett av dem.\n\n**Tallene:** Tabellverdiene er de samme som i Kjemi 1-boka og i oppgavene på Skolen. Andre tabeller kan ha litt andre tall. Bruk én tabell om gangen. Tall som endrer seg, har årstall.\n\n**Hva som er ekte:** Rjukan, Notodden, tønnefabrikken, fabrikkene, forskerne og forsøkene deres. Det samme gjelder tallene for energi, utslipp og gjenvinning.\n\n**Hva som er funnet på:** Julie, Ravn og læreren deres, og målingene de gjør. Målingene er laget for boka, slik at de passer med de ekte tallene. Når du gjør forsøkene selv, får du dine egne. Den siste tønna har funnet veien til en åker et sted, men ingen vet hvor den havnet. Regnestykkene om den bygger på hva som sto på tønnene, og på forsøk gjort andre steder.\n\n**Forsøk:** Det som er merket «på skolen med lærer», skal bare gjøres der. Vernebriller er på fra du går inn til du går ut.\n\nDet store spørsmålet får du i kapittel 1. Skriv ned hva du tror på et ark, og rett på det for hvert kapittel.",
   ord: ORD
 }, () => [
 

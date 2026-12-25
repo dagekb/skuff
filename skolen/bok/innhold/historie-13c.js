@@ -182,7 +182,7 @@ BOKER["historie-13"].mer = [...(BOKER["historie-13"].mer || []), () => [
     Da bildet var ferdig, nektet han å betale. Maleren mente at andre mektige menn var misfornøyde med hvor stor plass Stanford hadde fått. I dag henger det i jernbanemuseet i Sacramento i California.`,
     { tab: [["", "Russell, 1869", "Hill, 1881"], ["**Hvor lang tid?**", "Noen sekunder", "Fire år"], ["**Hvem er med?**", "De som sto der", "De som betydde noe, også en død"], ["**Hva er borte?**", "De fleste av de kinesiske arbeiderne", "Flasker, støv og rot"], ["**Hvem ville ha det?**", "Union Pacific", "Stanford, helt til han så det"]], t: "Samme minutt, to bilder." },
     `### Guvernøren og arbeiderne
-    Bildene handler om samme minutt. For å forstå hvem som mangler i dem, må du ti år tilbake. I januar 1862 ble Stanford guvernør i California. I talen den dagen sa han dette.`,
+    Bildene handler om samme minutt. For å forstå hvem som mangler i dem, må du noen år tilbake. I januar 1862 ble Stanford guvernør i California, som var delstat i USA og hadde titusener av kinesiske innbyggere etter gullrushet. I talen den dagen sa han dette.`,
     { les: "Stanford tiltrer som guvernør", tekst: "For meg er det klart at vi med alle lovlige midler må motvirke at en lavere rase slår seg ned blant oss. Asia, med sine utallige millioner, sender bunnfallet av befolkningen sin til våre kyster.", av: "Leland Stanford, januar 1862. Utdrag, oversatt for boka" },
     `Tre år senere manglet jernbaneselskapet hans folk. De hvite arbeiderne dro til gruvene. Central Pacific prøvde med noen få kinesere, og så med tusenvis. Fire av fem på anlegget var snart kinesere. Prinsippene fra talen hadde møtt et budsjett.
 

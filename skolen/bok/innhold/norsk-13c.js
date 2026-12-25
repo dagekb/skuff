@@ -257,7 +257,7 @@ Før du svarer, kan du bruke de fem lagene fra tabellen. *Lyd:* Hvor er linjene 
 
 Et dikt som dette kan gjøre en leser usikker. Er mannen kjærlig, eller er han noe annet også? Ikke bestem deg for fort. Skriv begge lesningene ned og finn det sterkeste stedet for hver av dem. Ofte viser det seg at det samme stedet er det beste belegget for begge, og da er det der du bør begynne.
 
-Pass også på å skille mellom *jeget* i diktet og forfatteren. Obstfelder var ikke gift da samlingen kom ut. Vi vet ikke hva han tenkte om ekteskapet, og vi trenger ikke vite det. Diktet har laget en stemme, og det er den vi tolker.` ],
+Pass også på å skille mellom *jeget* i diktet og forfatteren. Obstfelder var ikke gift da samlingen kom ut. Vi vet ikke hva han tenkte om ekteskapet, og vi trenger ikke vite det. Diktet har laget en stemme, og det er den vi tolker. Skriv derfor «jeget eier» og ikke «Obstfelder eier». Det er mer enn en formell regel. Når du skiller mellom de to, får du lov til å spørre om diktet er enig med den som snakker i det.` ],
       oppg: [
         { grad: 1, sp: `Hvor mange personer er det i rommet, og hvem er våken?`, svar: `Tre: et barn i vogga, en kvinne i senga og jeget, som er mannen hennes. Bare han er våken.` },
         { grad: 2, sp: `Finn besjelingen i diktet. Hva gjør den med stemningen?`, svar: `«Gaslygten strækker hals og glor». Lykten får kropp og blikk. Det rolige rommet blir plutselig utsatt, som om noen titter inn.` },

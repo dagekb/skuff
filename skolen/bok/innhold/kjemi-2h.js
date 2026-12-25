@@ -219,7 +219,7 @@ De fleste faste stoffer løser seg bedre i varmt enn i kaldt løsemiddel. Løs r
 
 Bananesteren kommer ut av kolben sammen med etansyre og svovelsyre. Rist den med natronløsning i en skilletrakt. Syrene blir til ioner og går over i vannet, esteren blir igjen i sitt eget lag. Det dannes CO₂, så trykket må slippes ut ofte. Tapp av laget med vann, rist esteren med litt vannfritt magnesiumsulfat som binder resten av vannet, filtrer og destiller. Alt kjemikeren gjør her, bygger på det du kan om polaritet, syrer og salter.
 
-Flere små porsjoner tar ut mer enn én stor. Er et stoff fire ganger så løselig i den organiske væsken som i vann, blir 20 % igjen i vannet etter én runde med likt volum. Deler du det samme volumet på to runder, blir bare 11 % igjen. Regnestykket er en likevekt som stilles inn på nytt for hver runde, og oppgave tre til slutt lar deg vise det.
+Flere små porsjoner tar ut mer enn én stor. Er et stoff fire ganger så løselig i den organiske væsken som i vann, blir 20 % igjen i vannet etter én runde med likt volum. Deler du det samme volumet på to runder, blir bare 11 % igjen. Regnestykket er en likevekt som stilles inn på nytt for hver runde, og en av oppgavene til slutt lar deg vise det.
 
 ### Tre måter å bevise det på
 
@@ -227,7 +227,7 @@ Flere små porsjoner tar ut mer enn én stor. Er et stoff fire ganger så løsel
     { f: smelt(), t: "Smelteområdet til acetylsalisylsyren til Julie og Ravn før og etter rensing (eksempeltall)." },
     `**En prøve på det du slett ikke vil ha.** Salisylsyre har en OH-gruppe på benzenringen. Med litt jernklorid, FeCl₃, blir den dypt fiolett. Acetylsalisylsyre blir ikke det. Et snev av fiolett avslører at noe av reaktanten er igjen.
 
-**Titrering.** Den sier ikke bare *om* det er rent, men *hvor* rent.`,
+**Titrering.** Den setter tall på renheten.`,
     { eks: "0,500 g av det rensede produktet løses i kald etanol og titreres med 0,100 mol/L NaOH. Det går med 27,2 mL. Regn ut renheten. Hvilken urenhet kan metoden *ikke* oppdage?", navn: "98 prosent", los: ["**NaOH:** 0,100 mol/L · 27,2 mL = 2,72 mmol. Acetylsalisylsyre har ett surt proton, så det er 2,72 mmol av den.", "**Masse:** 2,72 mmol · 180,16 g/mol = 490 mg.", "**Renhet:** 490 : 500 = 98,0 %.", "**Svakheten:** Salisylsyre er også en syre og blir titrert sammen med resten. Den er til og med lettere, så hvert gram av den bruker *mer* NaOH. En prøve med mye salisylsyre kan derfor se ut som den er over 100 % ren. Vann og filterrester oppdages, men ikke syrer.", "**Derfor** brukes to metoder som svikter på ulike måter: titrering *og* jernklorid eller smeltepunkt."] },
     { feil: "Høyt utbytte betyr at syntesen var god.", rett: "Utbyttet må alltid oppgis sammen med renheten. 95 % utbytte av et produkt som er 80 % rent, er dårligere enn 78 % utbytte av noe som er 99 % rent. For et legemiddel kan den siste prosenten være det eneste som betyr noe." }
   ], oppg: [

@@ -190,8 +190,8 @@ Strømmen bestemmer *hvor mye* du får. Spenningen bestemmer *hva det koster*. E
 $$E = U \\cdot Q$$
 
 For å spalte vann trengs minst 1,23 V. Det er cellespenningen til hydrogen og oksygen, snudd. I praksis må det mer til, fordi gassene bruker litt ekstra på å dannes på overflatene, og fordi det er motstand i væsken. Cellene i dag bruker rundt 1,8–2,0 V.`,
-    { f: diagram({ x: [1, 2.4, .2], y: [0, 70, 10], xn: "cellespenning (V)", yn: "kWh per kg hydrogen", b: 600, h: 320, serier: [{ p: [[1.23, 32.7], [2.4, 63.8]], f: BLA, glatt: false }], ekstra: (X, Y) => strek(`M${X(1.23)} ${Y(0)}V${Y(32.7)}H${X(1)}M${X(1.9)} ${Y(0)}V${Y(50.5)}H${X(1)}`, GRA, 2, 'stroke-dasharray="6 6"') + C(X(1.23), Y(32.7), 7, GRONN, 2) + C(X(1.9), Y(50.5), 7, ORANSJE, 2) + TX(X(1.25), Y(23), "minst mulig: 1,23 V", { s: 18, a: "start", f: GRONN }) + TX(X(1.92), Y(41), "vanlig: 1,9 V", { s: 18, a: "start", f: ORANSJE }), alt: "Energibruken stiger rett med spenningen, fra 32,7 kilowattimer per kilo hydrogen ved 1,23 volt til 50,5 ved 1,9 volt" }), t: "Halvparten mer strøm enn teorien krever. Forskere kjemper om hver tidel av en volt." },
-    { eks: "Kontroller punktet ved 1,9 V: Hvor mange kWh går det til 1,00 kg hydrogen?", navn: "Kilowattimer per kilo", los: ["**Stoffmengde:** 1000 : 2,016 = 496 mol H₂.", "**Elektroner:** 2 · 496 = 992 mol. **Ladning:** $992 \\cdot 96\\,500 = 9{,}57 \\cdot 10^7$ C.", "**Energi:** $E = 1{,}9\\ \\text{V} \\cdot 9{,}57 \\cdot 10^7\\ \\text{C} = 1{,}82 \\cdot 10^8$ J.", "**I kilowattimer:** 1 kWh = 3,6 · 10⁶ J, så $1{,}82 \\cdot 10^8 : 3{,}6 \\cdot 10^6 = 51$ kWh.", "**For tønna:** 3,02 kg hydrogen krever da omtrent 150 kWh. Lysbuen brukte 850 kWh på det samme nitrogenet. Slik ble en ti år gammel fabrikk umoderne."] },
+    { f: diagram({ x: [1, 2.4, .2], y: [0, 70, 10], xn: "cellespenning (V)", yn: "kWh per kg hydrogen", b: 600, h: 320, serier: [{ p: [[1.23, 32.7], [2.4, 63.8]], f: BLA, glatt: false }], ekstra: (X, Y) => strek(`M${X(1.23)} ${Y(0)}V${Y(32.7)}H${X(1)}M${X(1.9)} ${Y(0)}V${Y(50.5)}H${X(1)}`, GRA, 2, 'stroke-dasharray="6 6"') + C(X(1.23), Y(32.7), 7, GRONN, 2) + C(X(1.9), Y(50.5), 7, ORANSJE, 2) + TX(X(1.25), Y(23), "minst mulig: 1,23 V", { s: 18, a: "start", f: GRONN }) + TX(X(1.92), Y(41), "vanlig: 1,9 V", { s: 18, a: "start", f: ORANSJE }), alt: "Energibruken stiger rett med spenningen, fra 32,7 kilowattimer per kilo hydrogen ved 1,23 volt til 50,5 ved 1,9 volt" }), t: "Halvparten mer energi enn teorien krever. Forskere kjemper om hver tidel av en volt." },
+    { eks: "Kontroller punktet ved 1,9 V: Hvor mange kWh går det til 1,00 kg hydrogen?", navn: "Kilowattimer per kilo", los: ["**Stoffmengde:** 1000 : 2,016 = 496 mol H₂.", "**Elektroner:** 2 · 496 = 992 mol. **Ladning:** $992 \\cdot 96\\,500 = 9{,}57 \\cdot 10^7$ C.", "**Energi:** $E = 1{,}9\\ \\text{V} \\cdot 9{,}57 \\cdot 10^7\\ \\text{C} = 1{,}82 \\cdot 10^8$ J.", "**I kilowattimer:** 1 kWh = 3,6 · 10⁶ J, så $1{,}82 \\cdot 10^8 : 3{,}6 \\cdot 10^6 = 51$ kWh.", "**For tønna:** 3,02 kg hydrogen krever da omtrent 150 kWh. Lysbuen brukte 850 kWh på det samme nitrogenet. Slik ble en fabrikk på under tjue år umoderne."] },
     `### Tungtvann
 
 Av 6400 hydrogenatomer i vann er ett **deuterium**, med et nøytron i kjernen. Deuterium slipper litt saktere ut som gass. Når vann blir elektrolysert lenge, blir det som er igjen, derfor stadig rikere på D₂O, **tungtvann**. Fra 1934 laget Hydro det på Vemork, og solgte det til forskere.
@@ -251,7 +251,7 @@ Fe²⁺ og OH⁻ møtes, blir oksidert videre og gir rust. Salt i vannet gjør d
     { grad: 3, sp: "En hydrogenbil har 5,6 kg H₂ på tanken. Brenselcellen gir 0,65 V. Hvor mange kWh strøm gir en full tank?", svar: "n(H₂) = 2778 mol, elektroner 5556 mol. Q = 5,36 · 10⁸ C. E = 0,65 · Q = 3,48 · 10⁸ J = 97 kWh." },
     { grad: 3, sp: "Et kobberrør skrus rett på et jernrør i en fuktig kjeller. Hvilket rør blir ødelagt, hvor, og hvorfor?", svar: "Jernrøret, like ved skjøten. Jern har lavere E° enn kobber og blir anode. Kobberet blir katode, og elektronene går rett over i skjøten." },
     { grad: 4, sp: "En produsent skriver: «Batteriet vårt har dobbelt så mange amperetimer som konkurrentens.» Hva må du vite før du kan si at det rommer dobbelt så mye energi? Lag et talleksempel der det ikke stemmer.", svar: "Spenningen. Energi er spenning ganger ladning. 4,0 Ah ved 1,5 V er 6,0 Wh, mens 2,0 Ah ved 3,7 V er 7,4 Wh. Det første har dobbelt så mange amperetimer, men mindre energi." },
-    { grad: 5, sp: "Planlegg et forsøk som viser om salt eller lufttilgang betyr mest for hvor fort en spiker ruster.\na) Hvor mange glass trenger du, og hva skal være i dem?\nb) Hvordan vil du måle «hvor fort»?\nc) Skriv en risikovurdering og én systematisk feilkilde.", svar: "a) Minst fire: med og uten salt, med og uten luft (kokt vann med et lag olje over). Gjerne tre av hver. b) Masse før og etter at rusten er fjernet, eller masse Fe²⁺/Fe³⁺ i løsningen målt med fotometer. Å se på fargen er for grovt. c) Lav risiko: knust glass og spisse spikre. Er det skåret bort rust med sterk syre, trengs briller og hansker. Systematisk: Oljen stenger ikke helt tett, så «uten luft» får litt luft, og forskjellen blir for liten." }
+    { grad: 5, sp: "Planlegg et forsøk som viser om salt eller lufttilgang betyr mest for hvor fort en spiker ruster.\na) Hvor mange glass trenger du, og hva skal være i dem?\nb) Hvordan vil du måle «hvor fort»?\nc) Skriv en risikovurdering og én systematisk feilkilde.", svar: "a) Minst fire: med og uten salt, med og uten luft (kokt vann med et lag olje over). Gjerne tre av hver. b) Masse før og etter at rusten er fjernet, eller masse Fe²⁺/Fe³⁺ i løsningen målt med fotometer. Å se på fargen er for grovt. c) Lav risiko: knust glass og spisse spikre. Brukes det syre til å fjerne rusten, trengs briller og hansker. Systematisk: Oljen stenger ikke helt tett, så «uten luft» får litt luft, og forskjellen blir for liten." }
   ] },
   { navn: "Test deg selv", ferd: [], km: "KM6214", antall: 0, inn: [
     `Oppgavene om elektroner ser forskjellige ut, men det er få slag. Finn ut hvilket du har foran deg før du regner.`,
@@ -269,11 +269,7 @@ Fe²⁺ og OH⁻ møtes, blir oksidert videre og gir rust. Salt i vannet gjør d
 - **Å gange E° med koeffisienten.** Masse og ladning ganges. Spenning ganges aldri.
 - **Å glemme z.** Al³⁺ trenger tre elektroner. Halvparten av alle feil i elektrolyse er her.
 - **Å regne med minutter.** Ampere er coulomb per *sekund*.
-- **Å tro at positiv E° betyr rask reaksjon.** Aluminium burde ha løst seg i regnvær. Hinnen stopper det.
-
-### Fraktbrevet
-
-Andre linje kan fylles ut: fem elektroner per nitrogenatom. Nå vet du også at det finnes to veier til gjødsel. Den ene går opp trappa gjennom ild. Den andre går ned trappa med hydrogen, og den ble brukt på Rjukan fra 1929. Hvordan det gikk med den, kommer vi tilbake til. Først må vi finne ut hvorfor ovnene måtte være så varme, og hvorfor det likevel kom så lite ut.`,
+- **Å tro at positiv E° betyr rask reaksjon.** Aluminium burde ha løst seg i regnvær. Hinnen stopper det.`,
 `### En oppgave, tatt sakte
 
 *«Halvparten av kobberet i en gammel mynt på 5,50 g skal hentes ut ved elektrolyse. Mynten er 75 % kobber og 25 % nikkel, og er løst i syre. Strømmen er 3,0 A. Hvor lang tid tar det?»*
@@ -288,7 +284,11 @@ Slike oppgaver er lange fordi de har opplysninger du skal bruke på ulike tidspu
 
 Nikkelet var der for å forstyrre? Ikke bare. Ni²⁺ har E° = −0,26 V og Cu²⁺ +0,34 V. Kobber tar elektronene først, så nikkelet blir igjen i løsningen. Når kobberet begynner å ta slutt, kan nikkel felles sammen med det. Derfor er det klokt å stoppe i tide. Skriv det, så viser du at du har forstått hvorfor oppgaven ba om halvparten.
 
-Vei til slutt om svaret er rimelig. Tre ampere er en mobillader for full fart. At den kan flytte to gram kobber på en drøy halvtime, høres riktig ut. Hadde du fått to sekunder eller to år, ville det vært en enhet som var feil, og da er minutter og sekunder det første stedet å lete. Det andre er tierpotensene.`
+Vei til slutt om svaret er rimelig. Tre ampere er en mobillader for full fart. At den kan flytte to gram kobber på en drøy halvtime, høres riktig ut. Hadde du fått to sekunder eller to år, ville det vært en enhet som var feil, og da er minutter og sekunder det første stedet å lete. Det andre er tierpotensene.
+
+### Fraktbrevet
+
+Andre linje kan fylles ut: fem elektroner per nitrogenatom. Nå vet du også at det finnes to veier til gjødsel. Den ene går opp trappa gjennom ild. Den andre går ned trappa med hydrogen, og den ble brukt på Rjukan fra 1929. Hvordan det gikk med den, kommer vi tilbake til. Først må vi finne ut hvorfor ovnene måtte være så varme, og hvorfor det likevel kom så lite ut.`
   ], oppg: [
     { grad: 1, sp: "Sett oksidasjonstall på svovel i H₂S, S₈, SO₂ og SO₄²⁻.", svar: "−2, 0, +4 og +6." },
     { grad: 2, sp: "En celle har E° = 0,46 V med kobber og sølv. Skriv cellereaksjonen. Hvilken plate blir lettere?", svar: "Cu + 2 Ag⁺ → Cu²⁺ + 2 Ag. Kobberplaten blir lettere." },

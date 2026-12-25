@@ -1,12 +1,17 @@
 /* Biologi 1, kapittel 10: Vurdering, eksamen og slutten på saken.
-   Ekte: uttaket i Nordfjella sone 1 startet 10. august 2017 og var ferdig 1. mai 2018; 2424 dyr ble testet og 19 var positive, 13 av dem bukker;
-   Hardangervidda: påvist 2020 og 2022, ingen funn siden, 507 dyr testet i 2026 uten funn; sone 2 nådde 99 % sannsynlighet for fravær etter jakta 2025;
-   arbeidsgruppe nedsatt 7. juni 2025, rapport levert 31. mars 2026; sperregjerder bygges, og målet er overføring av dyr senest vinteren 2027/2028.
+   Ekte: Mattilsynets tilråding 20.4.2017, departementets beslutning 8.5.2017, soneforskriften 12.6.2017 (Landbruks- og matdepartementet);
+   uttaket i Nordfjella sone 1 startet 10. august 2017 og var ferdig 1. mai 2018: 582 dyr felt av jegere og 1399 av det statlige laget (Mysterud m.fl.);
+   2424 dyr testet fra første funn og 19 positive, 13 av dem bukker (Veterinærinstituttet);
+   Hardangervidda: påvist 2020 og 2022, ingen funn siden, 507 dyr (uten kalv) testet per 6.10.2026; regjeringen sa nei til ekstraordinært uttak av voksne bukker 8.12.2022 («vente og se»: kronikk av A. Mysterud, 2026);
+   «mer sannsynlig at det finnes smittede dyr enn at bestanden er fri», forekomst under 0,3 % med 93–98 % sikkerhet (Veterinærinstituttet, november 2026);
+   sone 2: 99 % sikkert at færre enn fire dyr er smittet etter jakta 2025; jord fra salteplasser: 7 av 27 i sone 1 og 1 av 9 i sone 2 (prøver 2017–2020);
+   arbeidsgruppe sommeren 2025, rapport levert april 2026 (NVS Rapport 40/2026); overføringen utsatt til senest vinteren 2027/2028 (villrein.no 16.12.2026);
+   spørreundersøkelsen: Andersen m.fl. 2019, NINA Rapport 1653 (69 % enige i landet, 40 % i Nordfjellaregionen).
    Vurdering: Biologi 1 har én standpunktkarakter og kan trekkes ut til lokalt gitt muntlig-praktisk eksamen med forberedelsesdel (udir.no). */
 {
 const { S, BLA, ROD, GRONN, GUL, GRA, ORANSJE, LILLA, BRUN, MORK, HVIT, HAV, JORD, P, C, E, R, G, TX, strek, pil, fig, inn, seri, terning, flytkort, blande, lapper, diagram, soyler, bokser } = BOKER["biologi-1"].v;
 const sakstidslinje = () => { const bb = 640, y = 150, x0 = 56,
-  punkt = [["mars 2016", "første funn"], ["aug. 2017", "uttaket starter"], ["mai 2018", "sone 1 er tom"], ["høsten 2020", "funn på Hardangervidda"], ["2025", "sone 2: 99 %"], ["2026", "planen er klar"]];
+  punkt = [["mars 2016", "første funn"], ["aug. 2017", "uttaket starter"], ["mai 2018", "sone 1 er tom"], ["høsten 2020", "funn på Hardangervidda"], ["2022", "nytt funn der"], ["2026", "planen er klar"]];
   let u = strek(`M24 ${y}H616`, S, 2.6);
   punkt.forEach(([n, t], i) => { const x = x0 + i * 104, opp = i % 2 === 0, ty = opp ? y - 52 : y + 52;
     u += C(x, y, 7, "#f6dccb", 2.4, "#c97b3f") + strek(`M${x} ${opp ? y - 10 : y + 10}V${opp ? ty + 10 : ty - 10}`, "#b9c2cf", 1.8)
@@ -86,7 +91,7 @@ Reglene for standpunkt og eksamen står på **udir.no**.`,
   ] },
 
   { navn: "Muntlig-praktisk eksamen", antall: [2, 1, 1, 1, 1], inn: [
-    `Biologi 1 kan trekkes ut til eksamen. Eksamen i faget er **muntlig-praktisk** og **lokalt gitt**: Den lages og gjennomføres på skolen din, ikke sentralt. Den har en **forberedelsesdel**.
+    `Biologi 1 kan trekkes ut til eksamen. Eksamen i faget er **muntlig-praktisk** og **lokalt gitt**: Den blir laget og sensurert lokalt, ikke sentralt. Den har en **forberedelsesdel**.
 
 Blir faget trukket ut for deg, får du beskjed fra skolen. Resten av dette delkapitlet handler om hva du gjør da.
 
@@ -144,7 +149,7 @@ Dette er en oppgave du kan svare på nå. Neste delkapittel viser to måter å g
 Nøyaktige regler for eksamen står på **udir.no**, og skolen din gir deg de lokale rammene.`,
     { feil: "Jeg må kunne hele boka utenat før eksamen.", rett: "Du må kunne de store linjene og noen eksempler godt nok til å bruke dem. En elev som kan tre mekanismer skikkelig og kan koble dem til nye situasjoner, kommer lenger enn en som har pugget tjue lister." }
   ], oppg: [
-    { grad: 1, sp: "Hva betyr det at eksamen i Biologi 1 er muntlig-praktisk og lokalt gitt?", svar: "Muntlig-praktisk betyr at eksamen har en praktisk del i tillegg til samtalen, for eksempel et forsøk, mikroskopering eller tolking av et datamateriale. Lokalt gitt betyr at eksamen lages og gjennomføres på din egen skole, ikke sentralt." },
+    { grad: 1, sp: "Hva betyr det at eksamen i Biologi 1 er muntlig-praktisk og lokalt gitt?", svar: "Muntlig-praktisk betyr at eksamen har en praktisk del i tillegg til samtalen, for eksempel et forsøk, mikroskopering eller tolking av et datamateriale. Lokalt gitt betyr at eksamen blir laget og sensurert lokalt, ikke sentralt." },
     { grad: 2, sp: "Nevn tre ting du bør gjøre i forberedelsestiden, og begrunn hvert av dem.", svar: "1. Lage en disposisjon i stedet for et manus, fordi et manus låser deg og gjør det vanskelig å svare på oppfølgingsspørsmål.\n2. Lage figurene på forhånd, fordi en tegning viser struktur og gir deg noe å peke på.\n3. Forberede nabotemaene, fordi samtalen kan gå bredere enn temaet du fikk oppgitt." },
     { grad: 3, sp: "Du får spørsmålet «Hvorfor har store dyr lungeblærer, mens en meitemark klarer seg uten lunger?» Lag en disposisjon på fire punkter til svaret.", svar: "1. Prinsippet: Gassutveksling skjer ved diffusjon, som er rask over korte avstander og langsom over lange.\n2. Overflate mot volum: Når et dyr blir større, øker volumet raskere enn overflaten, og hudoverflaten blir for liten til å forsyne hele kroppen.\n3. Løsningen hos store dyr: Lungeblærene gir svært stor overflate inne i kroppen, med kort avstand til blodet og god gjennomstrømning.\n4. Meitemarken: Tynn, fuktig hud, lite volum i forhold til overflaten og lavt stoffskifte gjør at diffusjon gjennom huden holder. Prisen er at den må holde seg fuktig." },
     { grad: 4, sp: "En elev blir spurt om noe hen ikke kan. Sammenlign to svar faglig: (a) «Det kan jeg ikke.» (b) «Det er jeg usikker på, men siden X gjelder, ville jeg tro at …»", svar: "Svar (a) stopper samtalen og gir ingen informasjon om hva eleven kan.\nSvar (b) viser tre ting: at eleven vet hva hen ikke vet, at eleven kan prinsippet X, og at eleven kan bruke prinsippet på et nytt tilfelle. Det siste er nettopp det kompetansebegrepet beskriver.\nSvar (b) er også ærlig, fordi usikkerheten er oppgitt. Det er forskjellen mellom å resonnere og å gjette." },
@@ -158,9 +163,9 @@ Oppgaven: *Gjør rede for hvordan en smittsom sykdom kan spre seg i en dyrebesta
 
 ### Besvarelse A`,
     { les: "Første del", av: "besvarelse A", tekst: "Smittsomme sykdommer kan spres på flere måter. De kan spres ved direkte kontakt mellom dyr, gjennom luft, gjennom vann og mat, og gjennom miljøet. Noen sykdommer smitter også fra mor til avkom.\n\nEt eksempel er skrantesjuke hos hjortedyr. Skrantesjuke er forårsaket av et prion, som er et feilfoldet protein. Prionet får normale proteiner til å folde seg feil. Sykdommen rammer nervesystemet, og dyret blir magert og mister skyheten. Sykdommen er alltid dødelig." },
-    { les: "Andre del", av: "besvarelse A", tekst: "Prioner er svært motstandsdyktige og kan overleve lenge i jorda. Derfor er det vanskelig å bli kvitt smitten.\n\nDet finnes flere aktuelle tiltak. Man kan teste dyr som felles. Man kan fjerne salteplasser der dyr samles. Man kan ha gjerder slik at dyra ikke blandes. Man kan ta ut hele bestanden.\n\nJeg mener man bør ta ut bestanden når det er påvist smitte, fordi sykdommen er alvorlig og alltid dødelig. Det er trist for dyra, men det er nødvendig." },
+    { les: "Andre del", av: "besvarelse A", tekst: "Prioner er svært motstandsdyktige og kan holde seg lenge i jorda. Derfor er det vanskelig å bli kvitt smitten.\n\nDet finnes flere aktuelle tiltak. Man kan teste dyr som felles. Man kan fjerne salteplasser der dyr samles. Man kan ha gjerder slik at dyra ikke blandes. Man kan ta ut hele bestanden.\n\nJeg mener man bør ta ut bestanden når det er påvist smitte, fordi sykdommen er alvorlig og alltid dødelig. Det er trist for dyra, men det er nødvendig." },
     `### Besvarelse B`,
-    { les: "Første del", av: "besvarelse B", tekst: "Jeg tar utgangspunkt i skrantesjuke hos villrein, som ble påvist i Nordfjella i mars 2016.\n\nSmittestoffet er et prion: et protein kroppen har fra før, PrP, i en feilfoldet form. Den feilfoldede formen virker som en mal på normale proteiner, så antallet dobles og dobles. Det er derfor sykdommen bruker år på å utvikle seg, og det er derfor et smittet dyr ser friskt ut lenge. Et prion har verken arvestoff eller cellemembran. Det forklarer to ting: at det ikke finnes vaksine, og at det tåler både varme og desinfeksjon." },
+    { les: "Første del", av: "besvarelse B", tekst: "Jeg tar utgangspunkt i skrantesjuke hos villrein, som ble påvist i Nordfjella i mars 2016.\n\nSmittestoffet er et prion: et protein kroppen har fra før, PrP, i en feilfoldet form. Den feilfoldede formen virker som en mal på normale proteiner, så antallet dobles og dobles. Det er derfor sykdommen bruker år på å utvikle seg, og det er derfor et smittet dyr ser friskt ut lenge. Et prion er kroppens eget protein i en annen form, og det har verken arvestoff eller membran. Det forklarer to ting: at immunforsvaret nesten ikke reagerer, så det ikke finnes noen vaksine, og at smittestoffet tåler både varme og vanlig desinfeksjon." },
     { les: "Andre del", av: "besvarelse B", tekst: "Smitten går to veier. Dyr smitter hverandre direkte, og det skjer lettest der mange dyr samles, for eksempel på salteplasser. I tillegg skilles prioner ut i avføring, urin og spytt, og de blir liggende i jorda. Miljøsmitte betyr at et område kan smitte nye dyr lenge etter at de smittede er borte.\n\nSmittepresset øker med tettheten av dyr, og det øker over tid, fordi hvert smittet dyr skiller ut prioner i årevis før det dør." },
     { les: "Tredje del", av: "besvarelse B", tekst: "Tiltakene kan grupperes etter hva de virker på.\n\nMot direkte smitte: fjerne salteplasser, hindre at flokker blandes, gjerder.\n\nMot miljøsmitte: la området ligge tomt en periode. Hvor lenge det må være, er usikkert, for vi vet ikke nøyaktig hvor lenge prioner holder seg smittsomme i norsk jord.\n\nMot bestanden: ta ut hele delbestanden. Det fjerner kilden til ny utskilling av prioner, men ikke de prionene som alt ligger i miljøet. Det er også det eneste tiltaket som ikke kan gjøres om." },
     { les: "Fjerde del", av: "besvarelse B", tekst: "Spørsmålet er hva som er riktig når man ikke vet hvor mange dyr som er smittet.\n\nFor uttak taler at prevalensen var lav, at tidlig innsats har størst sjanse til å lykkes, og at alternativet er en sykdom som sprer seg til nabobestander og blir umulig å fjerne. Naturmangfoldloven § 9 sier at manglende kunnskap ikke kan brukes som grunn til å la være å handle når skaden kan bli ugjenkallelig.\n\nMot uttak taler at man avliver nesten to tusen dyr som ser friske ut, på et usikkert grunnlag, at kunnskapen om miljøsmitte er mangelfull, og at tiltaket ikke kan gjøres om hvis det viser seg å være unødvendig. Det rammer også lokalsamfunn og jaktkultur hardt.\n\nJeg mener uttak var forsvarlig i dette tilfellet, fordi bestanden var avgrenset og alternativet var varig etablering. Det er en vurdering, ikke et faglig resultat, og den bygger på at jeg vekter risikoen for varig spredning høyere enn kostnaden ved å ta feil." },
@@ -172,7 +177,7 @@ Begge besvarelsene har riktige opplysninger. A har ingen faktafeil.
 
 **Det A mangler:** Mekanismen. A sier at prionet får andre proteiner til å folde seg feil, men ikke hva det fører til, eller hvorfor det tar tid. A sier at prioner er motstandsdyktige, men kobler det ikke til hvorfor vaksine og desinfeksjon ikke hjelper. Tiltakene er en liste uten kobling til hva de virker på. Drøftingen er to setninger, og usikkerheten er ikke nevnt. Til slutt kommer en mening presentert som en følge av fakta.
 
-**Det B gjør:** Forklarer mekanismen og bruker den videre. Hvert tiltak kobles til hvilken del av smitteveien det virker på. Usikkerheten er nevnt der den er, ikke som en generell forbehold til slutt. Drøftingen har to sider, begge i sin beste form, og konklusjonen er merket som en vurdering med en begrunnelse som kan diskuteres.
+**Det B gjør:** Forklarer mekanismen og bruker den videre. Hvert tiltak kobles til hvilken del av smitteveien det virker på. Usikkerheten er nevnt der den er, ikke som et generelt forbehold til slutt. Drøftingen har to sider, begge i sin beste form, og konklusjonen er merket som en vurdering med en begrunnelse som kan diskuteres.
 
 **Hvordan A kan bli bedre:** Ikke ved å lære mer. A kan allerede nok. A må gjøre tre ting: forklare hvorfor i stedet for å liste opp hva, koble hvert tiltak til mekanismen, og skille tydelig mellom fakta, usikkerhet og eget standpunkt.
 
@@ -191,7 +196,7 @@ Dette er den vanligste avstanden mellom middels og godt i dette faget. Den handl
 
 ### Vedtaket
 
-Mattilsynet fastsatte en forskrift i juni 2017. Hele villreinbestanden i Nordfjella sone 1 skulle tas ut. Området skulle deretter ligge tomt i flere år før villrein kunne settes inn igjen.
+I april 2017 rådet Mattilsynet til å ta ut hele villreinbestanden i Nordfjella sone 1. I mai bestemte Landbruks- og matdepartementet at det skulle gjøres, og i juni kom forskriften. Området skulle deretter ligge tomt i minst fem år før villrein kunne settes inn igjen.
 
 Begrunnelsen var den vi har bygget opp gjennom boka: et smittestoff uten vaksine og uten behandling, miljøsmitte som gjør at et område forblir smittsomt, og en bestand som fortsatt så ut til å være i en tidlig fase med lav forekomst.
 
@@ -199,39 +204,45 @@ Begrunnelsen var den vi har bygget opp gjennom boka: et smittestoff uten vaksine
 
 Uttaket begynte **10. august 2017** og var ferdig **1. mai 2018**.
 
-Det foregikk i to trinn. Først ordinær jakt med sterkt økte kvoter og utvidet jakttid: planen regnet med at jakta skulle ta omkring halvparten av de nærmere 2000 dyra. Deretter overtok et statlig fellingslag, som arbeidet gjennom vinteren til sonen var tom.
+Det foregikk i to trinn. Først ordinær jakt med sterkt økte kvoter og utvidet jakttid. Planen var at jegerne skulle ta omkring halvparten av de nærmere 2000 dyra. De tok 582. Deretter overtok et statlig fellingslag, som arbeidet gjennom vinteren og felte 1399 dyr til.
 
-Alle dyr ble prøvetatt. **2424 dyr** fra sone 1 ble testet i perioden fra det første funnet til uttaket var ferdig. **19** av dem hadde skrantesjuke. 13 av de 19 var bukker.
+Regner man med dyrene som ble undersøkt etter det første funnet i 2016, ble **2424 dyr** fra sone 1 testet. **19** av dem hadde skrantesjuke. 13 av de 19 var bukker. Hos omtrent halvparten fantes prionene bare i lymfeknutene, så de var tidlig i forløpet.
 
 1. mai 2018 var sone 1 tom for villrein.
 
 ### Etterpå
 
-Området ble liggende brakk. Salteplassene ble sikret, og det ble satt opp sperregjerder for å hindre at tamrein og villrein fra naboområdene gikk inn. Fra gamle salteplasser ble det tatt jordprøver for å lete etter smitte i miljøet.
+Området ble liggende brakk. Salteplassene ble sikret, og det ble satt opp sperregjerder for å hindre at rein fra naboområdene gikk inn.
 
-I nabosonen, sone 2, fortsatte prøvetakingen. Etter jakta i 2025 var sannsynligheten for at sonen er fri for smitte, beregnet til **99 %**, med den forutsetningen at man ville oppdaget det hvis fire eller flere dyr var smittet. Legg merke til hvordan det tallet må leses: Det er ikke en garanti, og det hviler på en forutsetning som står i setningen.
+Fra gamle salteplasser ble det tatt jordprøver. Prøver fra 2017 til 2020 ga utslag for prioner på 7 av 27 salteplasser i sone 1, og på 1 av 9 i sone 2. I 2021 og 2024 ga ingen prøver utslag. Tallene kommer fra Veterinærinstituttet (2026) og er ikke publisert i et tidsskrift ennå.
+
+I nabosonen, sone 2, er det aldri funnet et sykt dyr. Etter jakta i 2025 regnet forskerne ut at det er **99 %** sannsynlig at færre enn fire dyr i sonen er smittet. Legg merke til hvordan tallet må leses: Det er ikke en garanti, og «færre enn fire» er ikke det samme som ingen.
 
 ### Men
 
-Høsten 2020 ble skrantesjuke påvist hos en villreinbukk felt under jakt på **Hardangervidda**, som grenser til Nordfjella. I 2022 ble det påvist hos ei simle samme sted. Siden har det ikke vært nye funn der. I 2026 var 507 dyr testet uten positive funn, og forekomsten er beregnet til under 0,3 %.
+Høsten 2020 ble skrantesjuke påvist hos en villreinbukk felt under jakt på **Hardangervidda**, som grenser til Nordfjella. I 2022 ble det påvist hos ei simle samme sted. Siden har det ikke vært nye funn der. Høsten 2026 var 507 nye dyr testet, alle negative. Forekomsten er beregnet til under 0,3 %.
 
-Hva det betyr, er ikke avgjort. Hardangervidda har langt flere dyr og et langt større areal enn Nordfjella sone 1. Da denne boka ble skrevet, var det ikke tatt noen overordnet avgjørelse om hvordan smitten der skal håndteres.
+Betyr det at smitten er borte? Veterinærinstituttet svarte i november 2026: Det er mer sannsynlig at det fortsatt finnes smittede dyr der, enn at bestanden er fri. Du kan regne på det selv. 0,3 % av en flokk på 4000 er 12 dyr, og de er vanskelige å finne.
+
+Hardangervidda er også et annet sted enn Nordfjella. Området er mye større, og det henger sammen med flere andre fjellområder. Mattilsynet og Miljødirektoratet foreslo at staten skulle felle voksne bukker der om vinteren. I desember 2022 sa regjeringen nei. Den viste til at dyrene ville bli stresset i en vanskelig tid, til synet lokalt og til at nytten var usikker. I stedet skulle vanlig, hard jakt holde smitten nede.
+
+Målet er det samme som før: å begrense sykdommen og om mulig utrydde den. Veien er en annen. En av forskerne som har fulgt saken lengst, kaller den «vente og se».
 
 ### Reetableringen
 
-I juni 2025 satte de to ansvarlige departementene ned en arbeidsgruppe som skulle vurdere hvordan villreinen kan settes inn igjen i sone 1. Rapporten ble levert i mars 2026.
+Våren 2025 bestemte regjeringen at villreinen skulle tilbake til sone 1. Samme sommer fikk en arbeidsgruppe i oppdrag å finne ut hvordan. Rapporten ble levert våren 2026.
 
-Planen er å flytte dyr fra sone 2, omkring hundre dyr i året over to til tre år, i flokker på mellom 50 og 250 dyr. Sperregjerdene skal på plass først, og dyrene skal følges med GPS-sendere og feltarbeid i årene etter.
+Planen er å flytte dyr fra sone 2, omkring hundre dyr i året over to til tre år. Den første flokken skal være på mellom 50 og 250 dyr. Sperregjerdene skal på plass først, og dyrene skal følges med GPS-sendere og feltarbeid i årene etter.
 
-Da denne boka ble skrevet, i desember 2026, var området fortsatt uten villrein. Arbeidet med gjerdene var i gang, og målet var å flytte de første dyrene senest vinteren 2027/2028.
+Da denne boka ble skrevet, i desember 2026, var området fortsatt uten villrein. Målet hadde vært å flytte de første dyrene denne vinteren, men gjerdene var ikke ferdige. Det nye målet er senest vinteren 2027/2028.
 
 Nordfjella sone 1 har da vært tom i nesten ti år.`,
     { f: sakstidslinje(), t: "Saken fra første funn til planen om å sette dyra tilbake." },
     `### Avstand og aksept
 
-I en spørreundersøkelse om uttaket (Andersen m.fl. 2019, NINA) kom det fram et mønster: Aksepten for beslutningen økte med avstanden fra Nordfjella. De som bodde nærmest, var mest skeptiske.
+I en spørreundersøkelse om uttaket (Andersen m.fl. 2019, NINA) kom det fram et mønster: Aksepten økte med avstanden fra Nordfjella. I landet som helhet var 69 % helt eller delvis enige i beslutningen. I Nordfjellaregionen var det 40 %.
 
-Det er verdt å tenke over. De som bor nærmest, er de som mister jakta, bruken og dyra de kjenner. De som bor lengst unna, bærer ingen av kostnadene, bare risikoen for at sykdommen sprer seg til deres eget område.
+Det er verdt å tenke over. De som bor nærmest, er de som mister jakta, bruken og dyra de kjenner. De som bor lengst unna, bærer lite av kostnaden. Noen av dem, for eksempel reineiere i andre deler av landet, har til gjengjeld mye å tape hvis sykdommen sprer seg.
 
 Hvem som bør bestemme i et slikt tilfelle, er ikke et biologisk spørsmål. Men hvem som bærer kostnaden, er verdt å vite når man leser hva folk mener.
 
@@ -251,17 +262,17 @@ Vi begynte med dette: **Hva er riktig å gjøre når man ikke vet nok?**
 
 Boka har ikke gitt deg et svar, fordi det ikke finnes ett. Men den har gitt deg noe annet, og det er det faget faktisk kan tilby.
 
-Du kan nå si hva et prion er, og hvorfor verken vaksiner, antibiotika eller immunforsvaret biter på det. Du kan forklare hvorfor et smittet dyr ser friskt ut i årevis. Du kan lese en prøve som er negativ, uten å tro at den betyr frisk. Du kan regne ut hva en lav prevalens betyr for hvor mange dyr som må testes. Du kan si hva vi ikke vet om prioner i jord. Og du kan gjøre rede for hva naturmangfoldloven krever når kunnskapen ikke strekker til.
+Du kan nå si hva et prion er, og hvorfor verken antibiotika eller immunforsvaret biter på det. Du kan forklare hvorfor et smittet dyr ser friskt ut i årevis. Du kan lese en prøve som er negativ, uten å tro at den betyr frisk. Du kan regne ut hva en lav prevalens betyr for hvor mange dyr som må testes. Du kan si hva vi ikke vet om prioner i jord. Og du kan gjøre rede for hva naturmangfoldloven krever når kunnskapen ikke strekker til.
 
 Det er ikke et svar. Det er et grunnlag for å ta stilling, og for å vite hva slags påstand du selv kommer med når du gjør det.
 
 Det er omtrent det en biolog har å gi.`
   ], oppg: [
     { grad: 1, sp: "Hvor mange dyr ble testet i Nordfjella sone 1 fra det første funnet til uttaket var ferdig, og hvor mange av dem hadde skrantesjuke?", svar: "2424 dyr ble testet, og 19 av dem hadde skrantesjuke. 13 av de 19 var bukker." },
-    { grad: 2, sp: "Regn ut hvor stor andel av de testede dyra som hadde skrantesjuke. Svar i prosent med to desimaler, og forklar hvorfor dette tallet ikke er det samme som andelen smittede dyr i bestanden.", svar: "19 / 2424 = 0,00784, altså 0,78 %.\nTallet er ikke det samme som andelen smittede i bestanden, fordi testen bare finner dyr som har kommet langt nok i sykdomsforløpet til at prionene er påvisbare. Dyr som nylig var smittet, ville testet negativt. Den reelle andelen smittede var derfor trolig høyere enn 0,78 %." },
+    { grad: 2, sp: "Regn ut hvor stor andel av de testede dyra som hadde skrantesjuke. Svar i prosent med to desimaler, og forklar hvorfor dette tallet ikke er det samme som andelen smittede dyr i bestanden.", svar: "19 / 2424 = 0,00784, altså 0,78 %.\nTallet er ikke det samme som andelen smittede i bestanden, fordi testen bare finner dyr som har kommet langt nok i sykdomsforløpet til at prionene er påvisbare. Dyr som nylig var smittet, ville testet negativt. Andelen er dessuten ulik hos bukker, simler og unge dyr, og de felte dyrene er ikke et tilfeldig utvalg. Den reelle andelen smittede var derfor trolig høyere enn 0,78 %." },
     { grad: 3, sp: "Forklar hvorfor det ikke sier så mye at det ikke er påvist skrantesjuke i sone 1 etter 2018.", svar: "Fordi det ikke har vært villrein der å teste. En påvisning krever et dyr å påvise sykdommen i. Fravær av funn i et tomt område er derfor nesten uten informasjonsverdi.\nDen virkelige prøven kommer når dyr settes inn igjen og testes over tid. Først da kan man si noe om smitten faktisk er borte, eller om den ligger igjen i miljøet." },
     { grad: 4, sp: "Hvorfor kan et vellykket forvaltningstiltak i ettertid se ut som en overreaksjon? Bruk Nordfjella som eksempel.", svar: "Fordi et tiltak som virker, fjerner nettopp det man fryktet. Resultatet er at ingenting skjer, og da mangler man sammenligningsgrunnlaget.\nI Nordfjella: Hvis uttaket fjernet smitten, vil det i ettertid se ut som om man avlivet en bestand som ikke var særlig smittet, siden bare 19 av 2424 testede dyr var positive. Det man ikke ser, er den spredningen som ikke skjedde.\nDet motsatte scenariet, altså at man lot være og sykdommen spredte seg, ville vært synlig for alle. Tiltak som virker, er usynlige, mens unnlatelser som går galt, er godt synlige. Det er en skjevhet man må kjenne til når man vurderer forvaltning i ettertid." },
-    { grad: 5, sp: "I en undersøkelse økte aksepten for uttaket med avstanden fra Nordfjella. Drøft mulige forklaringer, og vurder hva dette bør bety for hvordan slike beslutninger tas.", svar: "Mulige forklaringer:\n1. Kostnaden var ulikt fordelt. De som bodde nær, mistet jakt, inntekt, kultur og et fjell med dyr i. De som bodde langt unna, mistet ingenting. Det er rimelig at de som bærer kostnaden, vurderer den høyere.\n2. Kunnskapen var ulik. Lokalbefolkningen kjente bestanden, så dyra og visste hvor friske de virket. Avstand gjør det lettere å se bestanden som et tall.\n3. Tillit. Opplevelsen av å bli overkjørt av myndigheter langt unna påvirker vurderingen av selve tiltaket.\n4. Tap og vane. Å miste noe man har hatt hele livet, veier tyngre enn å miste en mulighet man aldri har brukt.\nHva det bør bety:\nFor det første at de som bærer kostnaden, må med tidlig og reelt, ikke bare informeres etter at vedtaket er fattet. Naturmangfoldloven § 8 sier dessuten at erfaringsbasert kunnskap skal vektlegges.\nFor det andre at kostnadene bør fordeles, for eksempel ved kompensasjon, slik at ikke et lite lokalsamfunn alene betaler for et fellesgode.\nFor det tredje, og dette er en innvending den andre veien: Aksept er ikke det samme som at tiltaket var riktig. Et tiltak kan være faglig velbegrunnet og likevel upopulært der det rammer. Oppslutning kan derfor ikke alene avgjøre slike saker, men hvordan den fordeler seg, sier noe om hvem som betaler." }
+    { grad: 5, sp: "I en undersøkelse fra 2019 var 69 % i landet enige i uttaket, mot 40 % i Nordfjellaregionen. Drøft mulige forklaringer, og vurder hva dette bør bety for hvordan slike beslutninger tas.", svar: "Mulige forklaringer:\n1. Kostnaden var ulikt fordelt. De som bodde nær, mistet jakt, inntekt, kultur og et fjell med dyr i. De fleste som bodde langt unna, merket lite. Det er rimelig at de som bærer kostnaden, vurderer den høyere.\n2. Kunnskapen var ulik. Lokalbefolkningen kjente bestanden, så dyra og visste hvor friske de virket. Avstand gjør det lettere å se bestanden som et tall.\n3. Tillit. Opplevelsen av å bli overkjørt av myndigheter langt unna påvirker vurderingen av selve tiltaket.\n4. Tap og vane. Å miste noe man har hatt hele livet, veier tyngre enn å miste en mulighet man aldri har brukt.\nHva det bør bety:\nFor det første at de som bærer kostnaden, må med tidlig og reelt, ikke bare informeres etter at vedtaket er fattet. Naturmangfoldloven § 8 sier dessuten at erfaringsbasert kunnskap skal vektlegges.\nFor det andre at kostnadene bør fordeles, for eksempel ved kompensasjon, slik at ikke et lite lokalsamfunn alene betaler for et fellesgode.\nFor det tredje, og dette er en innvending den andre veien: Aksept er ikke det samme som at tiltaket var riktig. Et tiltak kan være faglig velbegrunnet og likevel upopulært der det rammer. Oppslutning kan derfor ikke alene avgjøre slike saker, men hvordan den fordeler seg, sier noe om hvem som betaler." }
   ] }
 
   ],
@@ -274,8 +285,8 @@ Det er omtrent det en biolog har å gi.`
     "Reglene for bruk av KI bestemmes av skolen og læreren din. Du må kunne forklare alt du leverer.",
     "Skillet mellom middels og godt handler sjelden om mengde kunnskap, men om å forklare mekanismen, koble, og skille fakta fra vurdering.",
     "Uttaket i Nordfjella sone 1 varte fra 10. august 2017 til 1. mai 2018. 2424 dyr ble testet, og 19 hadde skrantesjuke.",
-    "Skrantesjuke ble påvist på Hardangervidda i 2020 og 2022. Ingen funn er gjort der siden.",
-    "Reetablering er planlagt: dyr fra sone 2 flyttes inn, og målet var de første dyrene senest vinteren 2027/2028.",
+    "Skrantesjuke ble påvist på Hardangervidda i 2020 og 2022. Ingen funn er gjort der siden, men smitten er trolig ikke borte (2026).",
+    "Reetablering er planlagt: Dyr fra sone 2 skal flyttes inn, de første senest vinteren 2027/2028 (målet i desember 2026).",
     "Om tiltaket var riktig, vet vi ennå ikke. Et tiltak som lykkes helt, ser i ettertid ut som en overreaksjon."
   ] }
 ]];

@@ -244,7 +244,7 @@ b) Fluksendringen induserer virvelstrømmer i jernet. Lakken mellom platene bryt
 c) Aluminium er ikke magnetisk og samler ikke feltet slik jern gjør, og det har liten resistans. Strømmen gir da lite varme.` },
     { grad: 4, sp: r`En bygd bruker 3,0 MW og ligger i enden av en 22 kV-linje. Tapet i linja er 6,0 %. a) Hvor stor er resistansen i linja? b) Bygda får et datasenter, og forbruket dobles. Hvor mange prosent tapes nå? c) Foreslå to måter å få tapet ned igjen på, og sammenlign virkningen.`, svar: r`a) $I = \frac{3,0 \cdot 10^6}{22\,000} = 136$ A. Tapet er 0,18 MW, så $R = \frac{0,18 \cdot 10^6}{136^2} = 9,7$ Ω.
 b) Dobbel strøm gir fire ganger så stort tap av dobbelt så mye: 12 %.
-c) Dobbelt så høy spenning gir en firedel av tapet (3 %). Dobbelt så tykk ledning gir halvparten (6 %). Høyere spenning hjelper mest, men krever nye transformatorer og isolatorer.` },
+c) Dobbelt så høy spenning gir en firedel av tapet (3 %). Dobbelt så stort tverrsnitt i ledningen gir halvparten (6 %). Høyere spenning hjelper mest, men krever nye transformatorer og isolatorer.` },
     { grad: 5, sp: r`I nettet varierer forbruket gjennom døgnet. En linje overfører enten 100 MW hele døgnet, eller 200 MW i tolv timer og 0 i de neste tolv. Vis at tapt energi er dobbelt så stor i det andre tilfellet. Hva forteller det om verdien av å lade elbilen om natta?`, svar: r`Tapet er $k P^2$ med samme $k = \frac{R}{U^2}$. Jevnt: $k \cdot 100^2 \cdot 24 = 240\,000k$. Ujevnt: $k \cdot 200^2 \cdot 12 = 480\,000k$, dobbelt så mye for samme energi.
 Å flytte forbruk fra topper til daler gjør tapet mindre, og linjene kan være tynnere, siden de må tåle det høyeste forbruket.` }
   ] },

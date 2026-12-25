@@ -94,7 +94,7 @@ $$\\text{pH} = 6{,}1 + \\lg \\dfrac{24}{1{,}2} = 7{,}4$$
 
 Tallene er i mmol/L. Kroppen klarer det likevel, fordi beholderen er åpen. Kommer det syre i blodet, blir HCO₃⁻ til CO₂, og den puster du ut. Lungene styrer syren, og nyrene styrer basen. Hyperventilerer du, forsvinner for mye CO₂, og pH stiger. Det er derfor det prikker i fingrene.
 
-Når du spurter, går det omvendt. Musklene lager CO₂ og syre raskere enn blodet kan frakte det bort, pH synker litt, og hjernen svarer med å la deg puste fortere. Du trenger ikke å tenke på det. Reaksjonen er målt, regulert og ferdig før du rekker å bli andpusten.
+Når du spurter, går det omvendt. Musklene lager CO₂ og syre raskere enn blodet kan frakte det bort, pH synker litt, og hjernen svarer med å la deg puste fortere. Du trenger ikke å tenke på det. At du blir andpusten, *er* reguleringen: Lungene lufter ut syren.
 
 ### Havet
 

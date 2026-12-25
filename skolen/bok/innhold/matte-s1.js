@@ -96,7 +96,7 @@ const tusen = (topp, gr, { merk = [], b = 440, alt = "Frekvenstre" } = {}) => {
   const boks = (x, y, w, t1, t2, f, m) => `<rect x="${n1(x - w / 2)}" y="${y}" width="${n1(w)}" height="44" rx="4" fill="${m ? FARGE.gul : f ? FARGE[f] : "var(--kort)"}" fill-opacity="${m ? .55 : f ? .16 : 1}" stroke="${FARGE[f || "ink"]}" stroke-width="2"/>` + F.tx(x, y + 19, t1, { s: 16.5, f: m ? "#1d1a2f" : "ink" }) + F.tx(x, y + 36, t2, { s: 13, v: 600, f: m ? "#1d1a2f" : "ink" });
   const X2 = [b * .27, b * .73], X3 = [b * .135, b * .385, b * .615, b * .865], far = ["oransje", "bla"]; let s = "";
   gr.forEach((g, i) => { s += F.linje(b / 2, 48, X2[i], 82, { b: 2, f: "graa" }); g[2].forEach((q, j) => { s += F.linje(X2[i], 126, X3[2 * i + j], 160, { b: 2, f: "graa" }); }); });
-  s += boks(b / 2, 4, 150, ...topp.split(" | ")); gr.forEach((g, i) => { s += boks(X2[i], 82, 140, g[1] === null ? "?" : tall(g[1]), g[0], far[i]); g[2].forEach((q, j) => { s += boks(X3[2 * i + j], 160, b * .235, tall(q[1]), q[0], far[i], merk.includes(2 * i + j)); }); });
+  s += boks(b / 2, 4, 150, ...topp.split(" | ")); gr.forEach((g, i) => { s += boks(X2[i], 82, 140, g[1] === null ? "?" : tall(g[1]), g[0], far[i]); g[2].forEach((q, j) => { s += boks(X3[2 * i + j], 160, b * .218, tall(q[1]), q[0], far[i], merk.includes(2 * i + j)); }); });
   return F.svg(b, 208, s, { alt, maks: b * 1.15 });
 };
 // Stolpediagram for en stokastisk variabel: fordeling([[0, .25], [1, .5], …], { merk: x => x <= 2 }). Høyden er sannsynligheten, og tallet står over

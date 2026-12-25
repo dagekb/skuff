@@ -18,7 +18,7 @@ const samfig7 = () => samfig([
   { t: "Fart", f: "#e7eff7", u: TX(16, 72, "γ = 1/√(1 − v²/c²)", { s: 20, a: "start", f: ROD }) + TX(16, 106, "t = γt_0", { s: 20, a: "start" }) + TX(130, 106, "L = L_0/γ", { s: 20, a: "start" }) + TX(16, 140, "egentida er kortest", { s: 18, a: "start", v: 500 }) },
   { t: "Energi", f: "#e7eff7", u: TX(16, 72, "E_0 = mc²", { s: 20, a: "start" }) + TX(16, 106, "E = γmc²", { s: 20, a: "start" }) + TX(16, 140, "E_k = (γ − 1)mc²", { s: 20, a: "start", f: ROD }) },
   { t: "Gravitasjon", f: "#fbf0d8", u: TX(16, 72, "fritt fall = rett fram", { s: 19, a: "start" }) + TX(16, 106, "i krum romtid", { s: 19, a: "start" }) + TX(16, 140, "klokker går saktere nede", { s: 18, a: "start", v: 500 }) },
-  { t: "Tall", f: "#fbf0d8", u: TX(16, 72, "høyde: Δt/t = gh/c²", { s: 19, a: "start" }) + TX(16, 106, "sort hull: r_s = 2GM/c²", { s: 19, a: "start" }) + TX(16, 140, "GPS: 45 − 7 = 38 µs/døgn", { s: 18, a: "start", f: ROD }) }
+  { t: "Tall", f: "#fbf0d8", u: TX(16, 72, "høyde: Δt/t = gh/c²", { s: 19, a: "start" }) + TX(16, 106, "sort hull: r_s = 2GM/c²", { s: 19, a: "start" }) + TX(16, 140, "GPS: 45,6 − 7,2 = 38 µs/døgn", { s: 18, a: "start", f: ROD }) }
 ], "Fire ruter: Lorentz-faktoren med tid og lengde, energi, gravitasjon som krum romtid, og tall for klokker og sorte hull");
 BOKER["fysikk-2"].mer = [...(BOKER["fysikk-2"].mer || []), () => [
 { navn: "Relativitet", f: aapning7(),
@@ -173,9 +173,9 @@ En klokke 1000 m oppe går 9,4 nanosekunder foran i døgnet. Lever du et helt li
 
 I en satellitt virker to ting mot hverandre. Høyden gjør at klokka går for fort. Farten gjør at den går for sakte.`,
     { eks: r`En GPS-satellitt går i en bane med radius $2,656 \cdot 10^7$ m med farten 3,87 km/s. Finn hvor mye klokka går feil på et døgn (86 400 s) på grunn av a) farten og b) høyden. c) Hvor stor feil i avstand ville det gitt etter ett døgn?`, navn: "GPS trenger Einstein", los: [
-      r`**a) Farten:** $\gamma - 1 \approx \frac{v^2}{2c^2} = \frac{3870^2}{2 \cdot 9,0 \cdot 10^{16}} = 8,3 \cdot 10^{-11}$. På et døgn blir det 7 µs *etter*.`,
-      r`**b) Høyden:** $g$ er ikke konstant så langt opp, så vi bruker forskjellen i potensiell energi per kilogram, delt på $c^2$: $\frac{GM}{c^2}\left(\frac{1}{R} - \frac{1}{r}\right) = \frac{3,98 \cdot 10^{14}}{9,0 \cdot 10^{16}}\left(\frac{1}{6,37 \cdot 10^6} - \frac{1}{2,656 \cdot 10^7}\right)$ $= 5,3 \cdot 10^{-10}$. På et døgn blir det 46 µs *foran*.`,
-      r`**c) Til sammen** 38 µs foran. Lyset går $3,00 \cdot 10^8 \cdot 38 \cdot 10^{-6}\text{ m} = 11\text{ km}$ på den tida.`,
+      r`**a) Farten:** $\gamma - 1 \approx \frac{v^2}{2c^2} = \frac{3870^2}{2 \cdot 9,0 \cdot 10^{16}} = 8,3 \cdot 10^{-11}$. På et døgn blir det 7,2 µs *etter*.`,
+      r`**b) Høyden:** $g$ er ikke konstant så langt opp, så vi bruker forskjellen i potensiell energi per kilogram, delt på $c^2$: $\frac{GM}{c^2}\left(\frac{1}{R} - \frac{1}{r}\right)$ $= \frac{3,98 \cdot 10^{14}}{9,0 \cdot 10^{16}}\left(\frac{1}{6,37 \cdot 10^6} - \frac{1}{2,656 \cdot 10^7}\right)$ $= 5,3 \cdot 10^{-10}$. På et døgn blir det 45,6 µs *foran*.`,
+      r`**c) Til sammen** $45,6 - 7,2 = 38$ µs foran. Lyset går $3,00 \cdot 10^8 \cdot 38 \cdot 10^{-6}\text{ m} = 11\text{ km}$ på den tida.`,
       r`**Rimelig?** Klokkene stilles derfor til å gå litt for sakte før oppskyting. Mobilen din bruker både den spesielle og den generelle relativitetsteorien hver gang du ser på kartet.`] },
     { f: klokkeHoyde(), t: "Lave satellitter går etter, høye går foran. Ved 3200 km høyde går det opp i opp." },
     r`I 2014 havnet to europeiske Galileo-satellitter ved en feil i avlange baner. Forskerne så en mulighet: Klokkene om bord kom nå vekselvis nærmere og lenger fra jorda, to ganger i døgnet, i flere år. I 2018 kunne de vise at klokkene følger Einsteins formel med en nøyaktighet på noen hundretusendeler, fem ganger bedre enn noe forsøk før. En mislykket oppskyting ble til et av de beste forsøkene på gravitasjon som er gjort.`,
@@ -203,7 +203,7 @@ b) Forskjellen i start kan være noen sekunder, kanskje flere, men det er fortsa
     { f: F.bilde("tvilling", { navn: true }), t: "Fire år yngre etter ti år. Finn avstanden, både for den som ble hjemme, og for den som reiste." },
     { eks: r`Klokka i FramSat-1 går 23 µs etter i døgnet. Vis det, når baneradien er $6,936 \cdot 10^6$ m.`, navn: "Klokka i studentsatellitten", los: [
       r`**Farten:** $v^2 = \frac{GM}{r}$, så $\frac{v^2}{2c^2} = \frac{GM}{2rc^2} = \frac{3,98 \cdot 10^{14}}{2 \cdot 6,936 \cdot 10^6 \cdot 9,0 \cdot 10^{16}} = 3,19 \cdot 10^{-10}$.`,
-      r`**Høyden:** $\frac{GM}{c^2}\left(\frac{1}{R} - \frac{1}{r}\right) = 4,42 \cdot 10^{-3} \cdot 1,28 \cdot 10^{-8} = 5,7 \cdot 10^{-11}$.`,
+      r`**Høyden:** $\frac{GM}{c^2}\left(\frac{1}{R} - \frac{1}{r}\right)$ $= 4,42 \cdot 10^{-3} \cdot 1,28 \cdot 10^{-8} = 5,7 \cdot 10^{-11}$.`,
       r`**Sum per døgn:** $(3,19 - 0,57) \cdot 10^{-10} \cdot 86\,400\text{ s} = 23\text{ µs}$ etter.`,
       r`**Rimelig?** Satellitten er lavt, så høyden betyr lite, men den går fort. Astronauter i romstasjonen eldes av samme grunn litt langsommere enn oss: omtrent 9 millisekunder på et år.`] },
     r`### To svar på samme spørsmål

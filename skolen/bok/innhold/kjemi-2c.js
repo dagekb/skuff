@@ -10,7 +10,7 @@ BOKER["kjemi-2"].mer = [...(BOKER["kjemi-2"].mer || []), () => [
 { navn: "Midt på veien", f: ovn(),
   laer: ["sette opp massevirkningsloven for en likevekt", "bruke Q til å forutsi hvilken vei en reaksjon går", "forklare hva som skjer når noen endrer konsentrasjon, trykk eller temperatur", "regne ut K, og regne ut hvor mye det blir av hvert stoff", "vurdere om en utregning gir et rimelig svar"],
   inn: [
-    `Ut av den hetteste ovnen i verden kom det nesten bare luft. Hydro brukte strøm nok til en by for å varme opp gassen, og når den kom ut igjen, var bare noen få prosent av molekylene blitt til NO. Resten var nitrogen og oksygen, slik de kom inn.
+    `Ut av en av de hetteste ovnene i verden kom det nesten bare luft. Hydro brukte strøm nok til en by for å varme opp gassen, og når den kom ut igjen, var bare noen få prosent av molekylene blitt til NO. Resten var nitrogen og oksygen, slik de kom inn.
 
 Ingeniørene var ikke dumme, og ovnene var ikke dårlige. Reaksjonen stoppet midt på veien av seg selv. Hvor den stopper, kan regnes ut, og regelen for det ble funnet av to nordmenn før noen av ingeniørene var født.`
   ],

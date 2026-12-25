@@ -43,7 +43,7 @@ der $k_e = 8,99 \cdot 10^9\text{ N·m}^2\text{/C}^2$. Regn med størrelsen av la
     r`Formelen er en kopi av gravitasjonsloven. Ladning har tatt plassen til masse, og $k_e$ plassen til $G$. Men se på konstantene: $G$ er $10^{-11}$ og $k_e$ er $10^{10}$. Det er 20 tierpotenser imellom.`,
     { eks: r`I et hydrogenatom er elektronet omtrent $5,3 \cdot 10^{-11}$ m fra protonet. Sammenlign den elektriske kraften med gravitasjonskraften mellom dem.`, navn: "Den største forskjellen i fysikken", los: [
       r`**Elektrisk:** $F_e = \frac{8,99 \cdot 10^9 \cdot (1,60 \cdot 10^{-19})^2}{(5,3 \cdot 10^{-11})^2}\text{ N} = 8,2 \cdot 10^{-8}\text{ N}$.`,
-      r`**Gravitasjon:** $F_g = \frac{6,67 \cdot 10^{-11} \cdot 9,11 \cdot 10^{-31} \cdot 1,67 \cdot 10^{-27}}{(5,3 \cdot 10^{-11})^2}\text{ N} = 3,6 \cdot 10^{-47}\text{ N}$.`,
+      r`**Gravitasjon:** $F_g =$ $\frac{6,67 \cdot 10^{-11} \cdot 9,11 \cdot 10^{-31} \cdot 1,67 \cdot 10^{-27}}{(5,3 \cdot 10^{-11})^2}$ N $= 3,6 \cdot 10^{-47}\text{ N}$.`,
       r`**Forholdet:** $\frac{F_e}{F_g} = 2,3 \cdot 10^{39}$. Avstanden forkortes, så tallet er det samme på alle avstander.`,
       r`**Hva betyr det?** Gravitasjonen spiller ingen rolle inne i atomer. Vi kan også alltid se bort fra tyngden når vi regner på frie elektroner i felt.`] },
     { tenk: r`Hvis elektriske krefter er $10^{39}$ ganger sterkere, hvorfor er det da gravitasjonen som styrer planeter og stjerner?`, svar: r`Ladning finnes i to slag og opphever seg selv. En planet har like mange protoner som elektroner, så den elektriske kraften på noe langt unna er null. Masse finnes bare i ett slag. Gravitasjonen er svak, men den legger seg sammen og kan ikke skjermes. Over store avstander er det bare den som er igjen. Helt inntil, der atomer er ved siden av hverandre, er det omvendt.` },
@@ -107,7 +107,7 @@ V/m er altså det samme som N/C.`,
 
 Joule er en upraktisk enhet for ett elektron. Vi bruker **elektronvolt**: energien et elektron får over én volt.
 
-$$1\text{ eV} = 1,60 \cdot 10^{-19}\text{ C} \cdot 1\text{ V} = 1,60 \cdot 10^{-19}\text{ J}$$
+$$1\text{ eV} = e \cdot 1\text{ V} = 1,60 \cdot 10^{-19}\text{ J}$$
 
 Da blir regningen kort: Et elektron som er akselerert over 5000 V, har 5000 eV, eller 5 keV. Ingen kalkulator trengs. Den trengs først når du vil vite farten.`,
     { regel: r`En ladning $q$ som starter i ro og går gjennom spenningen $U$, får den kinetiske energien
@@ -118,7 +118,7 @@ Energien avhenger ikke av massen, men farten gjør det. Formelen gjelder når fa
     { eks: r`Et elektron i nordlyset er akselerert over 5,0 kV noen tusen kilometer over bakken. Hvor fort går det? Hvor lang tid bruker det på de siste 1000 kilometerne?`, navn: "Fem kiloelektronvolt", los: [
       r`**Farten:** $v = \sqrt{\frac{2eU}{m}} = \sqrt{\frac{2 \cdot 1,60 \cdot 10^{-19} \cdot 5000}{9,11 \cdot 10^{-31}}}\text{ m/s} = 4,2 \cdot 10^7\text{ m/s}$.`,
       r`**Tida:** $t = \frac{1,0 \cdot 10^6}{4,2 \cdot 10^7}\text{ s} = 0,024\text{ s}$, hvis det går rett fram. (Det gjør det ikke. Se kapittel 5.)`,
-      r`**Rimelig?** Farten er 14 % av lysfarten. Da gir relativitetsteorien et svar som er 0,6 % lavere, så formelen er god nok her. Ved 100 keV ville den tatt grundig feil.`,
+      r`**Rimelig?** Farten er 14 % av lysfarten. Da gir relativitetsteorien et svar som er 0,7 % lavere, så formelen er god nok her. Ved 100 keV ville den tatt grundig feil.`,
       r`**Sammenlign:** FramSat-1 går 7,6 km/s. Elektronet er 5500 ganger så fort. Det har ikke fått farten av å falle.`] },
     { feil: r`Mange tror at et proton får mindre energi enn et elektron over samme spenning, siden det går så mye saktere.`, rett: r`Energien er $qU$, og ladningene er like store. Begge får 5 keV over 5 kV. Protonet er 1836 ganger så tungt, så farten blir $\sqrt{1836} = 43$ ganger lavere.` },
     r`### På tvers av feltet: et kast til

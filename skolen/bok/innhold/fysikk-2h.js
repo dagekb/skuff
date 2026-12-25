@@ -152,7 +152,7 @@ $$\lambda = \frac{h}{p} = \frac{h}{mv}$$
 
 Den siste likheten gjelder når farten er mye mindre enn lysfarten.`, navn: "De Broglies bølgelengde" },
     { eks: r`Finn bølgelengden til a) et elektron akselerert over 1000 V og b) en fotball på 0,43 kg i 25 m/s.`, navn: "Fra atom til fotball", los: [
-      r`**a)** $p = mv = \sqrt{2meU} = \sqrt{2 \cdot 9,11 \cdot 10^{-31} \cdot 1,60 \cdot 10^{-19} \cdot 1000}\text{ kg·m/s} = 1,71 \cdot 10^{-23}\text{ kg·m/s}$.`,
+      r`**a)** $p = mv = \sqrt{2meU} = \sqrt{2 \cdot 9,11 \cdot 10^{-31} \cdot 1,60 \cdot 10^{-19} \cdot 1000}$ kg·m/s $= 1,71 \cdot 10^{-23}\text{ kg·m/s}$.`,
       r`**Bølgelengden:** $\lambda = \frac{6,63 \cdot 10^{-34}}{1,71 \cdot 10^{-23}}\text{ m} = 3,9 \cdot 10^{-11}\text{ m}$. Det er mindre enn et atom.`,
       r`**b)** $\lambda = \frac{6,63 \cdot 10^{-34}}{0,43 \cdot 25}\text{ m} = 6,2 \cdot 10^{-35}\text{ m}$.`,
       r`**Rimelig?** Bølgeegenskaper viser seg når bølgelengden er omtrent like stor som det bølgen møter. For elektronet finnes det noe slikt: atomer i en krystall. For fotballen finnes det ingenting, ikke engang i prinsippet, som er så lite. Derfor er fotball et klassisk spill.`] },
@@ -344,7 +344,7 @@ Kompetansemålet ber deg om to ting: å si hva som *skiller* kvanteobjekter fra 
 ### Hvilken formel?`,
     { tab: [["Spørsmålet nevner", "Tenk"], ["foton, farge, bølgelengde", "$E = \\frac{hc}{\\lambda}$"], ["elektroner ut av metall", "$E_k = hf - W$"], ["bølgelengden til en partikkel", "$\\lambda = \\frac{h}{p}$"], ["innestengt, trangt, uskarp", "$\\Delta x \\cdot \\Delta p \\geq \\frac{h}{4\\pi}$"], ["reaksjon mellom partikler", "bevaringslovene"]], t: "Regn alltid ut $p$ i SI-enheter. Bare energi kan oppgis i eV." },
     { eks: r`Et elektron på 5,0 keV i nordlyset treffer et oksygenatom og løfter det til nivået 4,19 eV. a) Hvilken bølgelengde har elektronet før støtet? b) Hvor stor del av energien mister det? c) Atomet sender ut et grønt foton på 557,7 nm. Hvor mye energi har atomet igjen?`, navn: "Ett støt i nordlyset", los: [
-      r`**a)** $p = \sqrt{2meU} = \sqrt{2 \cdot 9,11 \cdot 10^{-31} \cdot 1,60 \cdot 10^{-19} \cdot 5000}\text{ kg·m/s} = 3,82 \cdot 10^{-23}\text{ kg·m/s}$, og $\lambda = \frac{h}{p} = 1,7 \cdot 10^{-11}\text{ m}$.`,
+      r`**a)** $p = \sqrt{2meU} = \sqrt{2 \cdot 9,11 \cdot 10^{-31} \cdot 1,60 \cdot 10^{-19} \cdot 5000}$ kg·m/s $= 3,82 \cdot 10^{-23}\text{ kg·m/s}$, og $\lambda = \frac{h}{p} = 1,7 \cdot 10^{-11}\text{ m}$.`,
       r`**b)** $\frac{4,19}{5000} = 0,08\,\%$.`,
       r`**c)** Fotonet har $\frac{1240}{557,7}\text{ eV} = 2,22\text{ eV}$. Igjen er det $4,19\text{ eV} - 2,22\text{ eV} = 1,97\text{ eV}$, altså det nivået som gir rødt lys.`,
       r`**Rimelig?** Bølgelengden er mindre enn atomet, så elektronet «ser» detaljer i det. Restenergien går oftest tapt i et støt, siden lufta er tett der det grønne lages.`] },

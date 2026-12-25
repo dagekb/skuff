@@ -1,7 +1,7 @@
 /* Biologi 1 (VG2): «Flokken i Nordfjella». Den røde tråden er skrantesjuken i Nordfjella, fra tirsdag 15. mars 2016 til 2026. ALT i tråden er ekte.
    Leseren får bare vite det som var kjent på det tidspunktet kapitlet er kommet til. At bestanden ble tatt ut, og alt som skjedde på Hardangervidda, kommer først i kapittel 10, og skal ikke røpes i ordlista, på baksiden, i kapittelnavn, i figurer eller i fasiten før det.
    ti 15.3.2016 simla faller om (Benestad m.fl. 2016: ca. 400 dyr, en pil var borte, 41,9 °C, 43 kg, 3–4 år) | ma 4.4.2016 svaret kunngjøres | 12.5 og 27.5.2016 to gamle elgkyr i Selbu, annen type
-   20.8, 6.9 og 10.9.2016 tre til fra jakta (to av dem kjent våren 2017 sammen med den første) | ti 28.3.2017 GPS-merket bukk avlivet | 29.3.2017 VKM | 20.4 Mattilsynet | ma 8.5.2017 departementet | 10.8.2017–1.5.2018 uttaket
+   20.8, 6.9 og 10.9.2016 tre til fra jakta (simla 10.9. først diagnostisert i april 2018, da lymfeknutene fra tidlig jakt ble analysert) | ti 28.3.2017 GPS-merket bukk avlivet | 29.3.2017 VKM | 20.4 Mattilsynet | ma 8.5.2017 departementet | 10.8.2017–1.5.2018 uttaket
    3.9.2020 Hardangervidda, bukk | sept. 2022 simle | 8.12.2022 ingen statlig uttak | 31.3.2026 rapport om ny flokk i sone 1 | 4.11.2026 Veterinærinstituttet: mer sannsynlig at det finnes smitte på Hardangervidda enn at bestanden er fri
    Kilder: Veterinærinstituttet og NINA (rapport 13/2018 og 1522, statusrapport 2026, rapport 50/2026 om samisk kunnskap om brunst), VKM 2017 og 2021, Miljødirektoratet (M-779, rødlista 2021 og fremmedartslista 2023 hos Artsdatabanken, naturindeks 2025), Mattilsynet, SNL, Landbruksdirektoratet,
    FHI (vaksinasjonsprogrammet og dekning 2025, Kreftregisteret 2025), NORM/NORM-VET 2025, WHO 2025, Lovdata (naturmangfoldloven), Stokkan m.fl. 2013, Steyaert 2018 og Arnberg 2022 (lynet på Hardangervidda).
@@ -293,9 +293,9 @@ Biologigruppa har vært på fjellet. De har målt hvor mye av bakken som er dekk
 
 Tenk deg at stien *ikke* betyr noe. Da er de tjue tallene bare tjue tall, og det er tilfeldig hvilke ti som havnet i gruppen «ved stien». Skriv tallene på kort, stokk dem, del ut to bunker på ti og regn ut forskjellen i snitt. Det finnes 184 756 måter å dele kortene på, og en datamaskin går gjennom alle på et øyeblikk:`,
     { f: stokkfig(), t: "Forskjellen mellom de to bunkene i alle mulige delinger. De røde søylene er så lave at de nesten ikke synes." },
-    `Bare 44 av de 184 756 delingene gir en forskjell på 25 eller mer. Det er 0,02 prosent. Enten har de hatt usedvanlig flaks, eller så er det faktisk mindre lav nær stien. Det siste er mye rimeligere.
+    `Bare 44 av de 184 756 delingene gir en forskjell på 25 prosentpoeng eller mer, i den ene eller den andre retningen. Det er 0,02 prosent. Enten har de hatt usedvanlig flaks, eller så er det faktisk mindre lav nær stien. Det siste er mye rimeligere.
 
-Dette tallet kalles **p-verdien**: sannsynligheten for å få en så stor forskjell hvis det egentlig ikke er noen. Er den under 5 prosent, sier man gjerne at forskjellen er **statistisk signifikant**. Grensen er en vane, ikke en naturlov. Et regneark gjør en lignende beregning, en t-test, med funksjonen =T.TEST. Du trenger ikke kunne den til bunns, men du skal kunne lese svaret.`,
+Dette tallet kalles **p-verdien**: sannsynligheten for å få en så stor forskjell, eller en enda større, hvis det i virkeligheten ikke er noen forskjell. Er den under 5 prosent, sier man gjerne at forskjellen er **statistisk signifikant**. Grensen er en vane, ikke en naturlov. Et regneark gjør en lignende beregning, en t-test, med funksjonen =T.TEST. Du trenger ikke kunne den til bunns, men du skal kunne lese svaret.`,
     { feil: "Signifikant betyr viktig, og ikke signifikant betyr at det ikke er noen forskjell.", rett: "Signifikant betyr at forskjellen neppe er tilfeldig. Den kan fortsatt være så liten at den ikke har noe å si. «Ikke signifikant» kan bety at det ikke er noen forskjell, eller at du har målt for få til å se den." },
     `### Hva det er verdt å lete uten å finne
 
@@ -373,7 +373,7 @@ I biologi må man ofte handle før alt er kjent. Etter hvert kapittel står det 
 
 Her møtes kapitlet og virkeligheten. Et laboratorium kan analysere noen tusen prøver. Villreinen lever i fjellet, og hvert hode veier atskillige kilo. Derfor ble jegerne en del av undersøkelsen: De fikk utstyr, merkelapper og beskjed om hva som skulle tas vare på og hvor det skulle leveres. En undersøkelse er ikke bedre enn innsamlingen, og innsamlingen var det folk i felt som gjorde.
 
-Og her er det statistikken fra forrige del bestemmer alt. Hvis omtrent ett av hundre dyr er sykt, trengs det nesten 300 prøver bare fra den ene flokken for å være rimelig sikker på å finne ett. Er andelen under én prosent, trengs det enda flere, og flokken i Nordfjella var på omtrent 2000 dyr til sammen. Det setter en grense for hvor sikker noen kan bli, uansett hvor flinke de er.
+Og her er det statistikken fra forrige del bestemmer alt. Hvis omtrent ett av hundre dyr er sykt, trengs det nesten 300 prøver bare fra den ene flokken for å være rimelig sikker på å finne ett. Er andelen under én prosent, trengs det enda flere, og flokken i Nordfjella ble regnet til omtrent 2000 dyr. Det setter en grense for hvor sikker noen kan bli, uansett hvor flinke de er.
 
 Et siste poeng, som kommer igjen i hele boka: Prøvene viste hvor man hadde lett. Ingen hadde testet villrein i Nordfjella før 2016. Det som ble funnet der, kunne like gjerne ha ligget der i årevis.`
   ], oppg: [
@@ -393,7 +393,7 @@ Et siste poeng, som kommer igjen i hele boka: Prøvene viste hvor man hadde lett
     "Feltarbeid viser hvordan det er der ute. Korrelasjon er ikke det samme som årsak.",
     "Gjennomsnittet trekkes av ekstreme verdier, medianen gjør det ikke. Standardavviket er den vanlige avstanden fra snittet: kvadrer avvikene, del på $n - 1$ og ta kvadratroten.",
     "Tilfeldige feil jevner seg ut med flere målinger. Systematiske feil må finnes og rettes.",
-    "p-verdien er sannsynligheten for å få en så stor forskjell hvis den egentlig ikke finnes. Under 5 % kalles gjerne signifikant.",
+    "p-verdien er sannsynligheten for å få en så stor forskjell, eller en enda større, hvis det i virkeligheten ikke er noen forskjell. Under 5 % kalles gjerne signifikant.",
     "«Ikke funnet» er ikke «finnes ikke». Sjansen for å oppdage noe er $1 - (1 - p)^n$.",
     "En god diskusjon har tall, andre forklaringer og feilkilder som sier hvilken vei de trekker."
   ] }

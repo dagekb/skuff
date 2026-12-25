@@ -15,7 +15,7 @@ BOKER["kjemi-2"].mer = [...(BOKER["kjemi-2"].mer || []), () => [
 { navn: "Når det regner", f: jorde(),
   laer: ["sette opp løselighetsproduktet for et salt", "regne mellom $K_{sp}$ og løselighet, begge veier", "bruke Q til å avgjøre om det blir bunnfall", "forklare og regne på fellesioneffekten", "forklare hvordan pH, temperatur og komplekser endrer løseligheten"],
   inn: [
-    `Tønna står på jordet. Bonden slår av lokket, og de grå klumpene strøs ut for hånd. Så regner det. Kalsiumnitrat er et av de mest løselige saltene som finnes. Det går over ett kilo i en liter vann, og hele tønna ville fått plass i et badekar.
+    `Tønna står på jordet. Bonden slår av lokket, og klumpene strøs ut for hånd. Så regner det. Kalsiumnitrat er et av de mest løselige saltene som finnes. Det går over ett kilo i en liter vann, og hele tønna ville fått plass i et badekar.
 
 Det er både poenget og problemet. Planten kan bare ta opp nitrat som er løst. Men det som løser seg så lett, følger også med vannet videre. Jorda er full av leirpartikler med negativ ladning. De holder på NH₄⁺, men støter bort NO₃⁻. Kommer det mer regn enn røttene rekker å drikke, er nitratet på vei til bekken.
 
@@ -143,7 +143,7 @@ Sølvjodid er så mye tyngre å løse at ammoniakk ikke er nok. Slik kan du skil
 
 Tønna har 1000 mol nitrat. Den norske grensen for drikkevann er 50 mg/L NO₃⁻. **Masse:** 1000 mol · 62,0 g/mol = 62 kg. **Volum:** 62 000 g : 0,050 g/L = 1 240 000 L, altså 1240 m³. Det er et halvt olympisk svømmebasseng. **Rimelig?** Ingen heller hele tønna i brønnen. Men lekker en tiendedel ut, trengs det fortsatt 124 m³ til å fortynne den. Derfor er det regler for hvor nær vann man får gjødsle, og når på året.
 
-Legg merke til at grensen kan skrives på to måter, og at de to tallene er svært ulike. 50 mg/L nitrat er det samme som omtrent 11 mg/L *nitrogen*, for bare 14 av 62 gram i et mol nitrat er nitrogen. Leser du en vannrapport, må du se etter om det står «NO₃⁻» eller «N» bak tallet. Forveksler du dem, bommer du med en faktor på over 4, altså mer enn fire ganger for mye eller for lite, og ingen kalkulator vil si fra.
+Legg merke til at grensen kan skrives på to måter, og at de to tallene er svært ulike. 50 mg/L nitrat er det samme som omtrent 11 mg/L *nitrogen*, for bare 14 av 62 gram i et mol nitrat er nitrogen. Leser du en vannrapport, må du se etter om det står «NO₃⁻» eller «N» bak tallet. Forveksler du dem, bommer du med en faktor på 4,4 den ene eller den andre veien, og ingen kalkulator vil si fra.
 
 ### Fraktbrevet
 
