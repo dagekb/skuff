@@ -199,7 +199,7 @@ Begrunnelsen var den vi har bygget opp gjennom boka: et smittestoff uten vaksine
 
 Uttaket begynte **10. august 2017** og var ferdig **1. mai 2018**.
 
-Det foregikk i to trinn. Først ordinær jakt med sterkt økte kvoter og utvidet jakttid, der jegere felte mesteparten av dyra. Deretter, fra november, et statlig fellingslag ledet av Statens naturoppsyn, som tok de siste dyra gjennom vinteren.
+Det foregikk i to trinn. Først ordinær jakt med sterkt økte kvoter og utvidet jakttid: planen regnet med at jakta skulle ta omkring halvparten av de nærmere 2000 dyra. Deretter overtok et statlig fellingslag, som arbeidet gjennom vinteren til sonen var tom.
 
 Alle dyr ble prøvetatt. **2424 dyr** fra sone 1 ble testet i perioden fra det første funnet til uttaket var ferdig. **19** av dem hadde skrantesjuke. 13 av de 19 var bukker.
 
@@ -207,7 +207,7 @@ Alle dyr ble prøvetatt. **2424 dyr** fra sone 1 ble testet i perioden fra det f
 
 ### Etterpå
 
-Området ble liggende brakk. Salteplasser ble fjernet, kadaver ble sanket inn, og det ble satt opp sperregjerder for å hindre at tamrein og villrein fra nabområdene gikk inn.
+Området ble liggende brakk. Salteplassene ble sikret, og det ble satt opp sperregjerder for å hindre at tamrein og villrein fra naboområdene gikk inn. Fra gamle salteplasser ble det tatt jordprøver for å lete etter smitte i miljøet.
 
 I nabosonen, sone 2, fortsatte prøvetakingen. Etter jakta i 2025 var sannsynligheten for at sonen er fri for smitte, beregnet til **99 %**, med den forutsetningen at man ville oppdaget det hvis fire eller flere dyr var smittet. Legg merke til hvordan det tallet må leses: Det er ikke en garanti, og det hviler på en forutsetning som står i setningen.
 
@@ -215,7 +215,7 @@ I nabosonen, sone 2, fortsatte prøvetakingen. Etter jakta i 2025 var sannsynlig
 
 Høsten 2020 ble skrantesjuke påvist hos en villreinbukk felt under jakt på **Hardangervidda**, som grenser til Nordfjella. I 2022 ble det påvist hos ei simle samme sted. Siden har det ikke vært nye funn der. I 2026 var 507 dyr testet uten positive funn, og forekomsten er beregnet til under 0,3 %.
 
-Hva det betyr, er ikke avgjort. Hardangervidda har langt flere dyr og et langt større areal enn Nordfjella sone 1, og de samme tiltakene er ikke mulige.
+Hva det betyr, er ikke avgjort. Hardangervidda har langt flere dyr og et langt større areal enn Nordfjella sone 1. Da denne boka ble skrevet, var det ikke tatt noen overordnet avgjørelse om hvordan smitten der skal håndteres.
 
 ### Reetableringen
 
@@ -225,14 +225,15 @@ Planen er å flytte dyr fra sone 2, omkring hundre dyr i året over to til tre �
 
 Da denne boka ble skrevet, i desember 2026, var området fortsatt uten villrein. Arbeidet med gjerdene var i gang, og målet var å flytte de første dyrene senest vinteren 2027/2028.
 
-Nordfjella sone 1 har da vært tom i over ti år.`,
+Nordfjella sone 1 har da vært tom i nesten ti år.`,
     { f: sakstidslinje(), t: "Saken fra første funn til planen om å sette dyra tilbake." },
-    { visste: "Avstand og aksept", navn: "En undersøkelse", f: null },
-    `I en spørreundersøkelse om uttaket fant forskerne et mønster: Aksepten for beslutningen økte med avstanden fra Nordfjella.
+    `### Avstand og aksept
 
-Det er verdt å tenke over. De som var mest uenige, var de som bodde nærmest, jaktet der og kjente dyra. De som var mest enige, var de som bare kjente saken fra nyhetene.
+I en spørreundersøkelse om uttaket (Andersen m.fl. 2019, NINA) kom det fram et mønster: Aksepten for beslutningen økte med avstanden fra Nordfjella. De som bodde nærmest, var mest skeptiske.
 
-Begge grupper leste de samme fagrapportene.
+Det er verdt å tenke over. De som bor nærmest, er de som mister jakta, bruken og dyra de kjenner. De som bor lengst unna, bærer ingen av kostnadene, bare risikoen for at sykdommen sprer seg til deres eget område.
+
+Hvem som bør bestemme i et slikt tilfelle, er ikke et biologisk spørsmål. Men hvem som bærer kostnaden, er verdt å vite når man leser hva folk mener.
 
 ### Fikk de rett?
 

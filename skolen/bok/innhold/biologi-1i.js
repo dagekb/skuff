@@ -183,7 +183,7 @@ I tillegg kommer **§ 11**, om at den som gjør et inngrep, skal dekke kostnaden
 
 ### Et mål på tilstand
 
-For villrein finnes det en egen **kvalitetsnorm**, fastsatt av regjeringen. Hvert villreinområde vurderes etter tre sett kriterier: bestandens tilstand, dyrenes vekt og kondisjon, og kvaliteten på leveområdet.
+For villrein finnes det en egen **kvalitetsnorm**, fastsatt av regjeringen. Hvert villreinområde vurderes etter tre delnormer: **bestandsforhold** (blant annet kalvetilgang og vekter), **lavbeite** og **leveområder og menneskelig påvirkning**. Hver delnorm har sine måleparametere med faste grenseverdier, og det er delnormen som skårer dårligst, som avgjør helhetsvurderingen av området.
 
 Resultatet blir grønt, gult eller rødt: god, middels eller dårlig kvalitet.
 
@@ -232,11 +232,11 @@ De tre spørsmålene kan ikke slås sammen. En biolog som sier «derfor bør det
     { tab: [["Ser du …", "tenk på …"], ["ni av ti truede arter", "arealendringer"], ["et lite inngrep i et stort område", "samlet belastning, § 10"], ["vi vet ikke nok", "§ 9, føre var"], ["ingen steder å flytte oppover", "fjellarter og klima"], ["arten er bare fåtallig", "ikke nødvendigvis i nedgang"]] },
     `### Naturens egenverdi
 
-Det er ett argument som ikke er nevnt ennå, og det står først i naturmangfoldloven. Formålsparagrafen sier at naturen skal tas vare på «ved bærekraftig bruk og vern», og at den har verdi «også i seg selv».
+Alt som er nevnt til nå, er nyttebegrunnelser: Vi trenger pollinering, vi trenger beite, vi trenger karbonlagring, vi trenger stoffene vi finner i naturen.
 
-Det siste er verdt å stanse ved. Alt annet i dette kapitlet har vært nyttebegrunnelser: Vi trenger pollinering, vi trenger beite, vi trenger karbonlagring, vi trenger medisinene som finnes i naturen.
+Loven er formulert på samme måte. Formålsparagrafen i naturmangfoldloven sier at naturen skal tas vare på «ved bærekraftig bruk og vern, også slik at den gir grunnlag for menneskenes virksomhet, kultur, helse og trivsel, nå og i fremtiden, også som grunnlag for samisk kultur».
 
-Egenverdi er en annen type påstand. Den sier at en art har verdi selv om den aldri blir til nytte for noen. Den kan ikke bevises med målinger, og den kan ikke motbevises heller. Den er et standpunkt, og den står i loven.
+Egenverdi er en annen type påstand. Den sier at en art har verdi selv om den aldri blir til nytte for noen. Den kan ikke bevises med målinger, og den kan ikke motbevises heller. Den er et standpunkt, ikke et forskningsresultat. Den står ikke i formålsparagrafen, men den er tatt inn i læreplanen i biologi, og den ligger under mye av det som sies i slike saker.
 
 Du trenger ikke være enig for å forstå den. Men hvis du skal argumentere i en slik sak, bør du vite forskjellen mellom et argument om nytte og et argument om verdi, og ikke blande dem sammen.
 
@@ -250,7 +250,7 @@ Det siste er den farlige delen. Et uttak som var bærekraftig i fjor, kan være 
 
 Derfor bygger kvoter på målinger av bestanden, ikke på hva som ble tatt i fjor.
 
-For villrein er regnestykket mer sammensatt enn antall dyr. Et område kan ha nok dyr og likevel ha dårlig kvalitet, fordi dyrene er for lette, fordi kalvetilgangen er lav, eller fordi trekkveiene er brutt. Derfor måler kvalitetsnormen tre ting, og ikke bare bestandsstørrelsen.
+For villrein er regnestykket mer sammensatt enn antall dyr. Et område kan ha nok dyr og likevel ha dårlig kvalitet, fordi kalvetilgangen er lav, fordi lavbeitene er nedslitte, eller fordi trekkveiene er brutt. Derfor måler kvalitetsnormen tre delnormer, og ikke bare bestandsstørrelsen.
 
 ### Tilbake til fjellet
 
@@ -275,7 +275,7 @@ Det som gjenstår, er hva som faktisk ble gjort, og hvordan det gikk. Det står 
 Å kunne skille mellom de tre er kanskje det mest nyttige du tar med deg fra dette faget.`
   ], oppg: [
     { grad: 1, sp: "Hva er forskjellen på biologisk mangfold på artsnivå og på gennivå?", svar: "På artsnivå er det antallet ulike arter og hvordan de er fordelt. På gennivå er det variasjonen mellom individene innen én art, altså hvor mange ulike varianter av genene som finnes i bestanden." },
-    { grad: 2, sp: "Et villreinområde har fått rød farge i kvalitetsnormen. Hva betyr det, og hva er den vanligste årsaken?", svar: "Rødt betyr dårlig kvalitet etter de tre settene med kriterier: bestandens tilstand, dyrenes vekt og kondisjon, og kvaliteten på leveområdet.\nDen vanligste årsaken er leveområdet, og særlig at trekkveiene er dårlige eller brutt av inngrep og ferdsel." },
+    { grad: 2, sp: "Et villreinområde har fått rød farge i kvalitetsnormen. Hva betyr det, og hva er den vanligste årsaken?", svar: "Rødt betyr dårlig kvalitet. Området er vurdert etter tre delnormer: bestandsforhold, lavbeite, og leveområder og menneskelig påvirkning, og den dårligste av dem avgjør.\nDen vanligste årsaken er leveområdene, og særlig at trekkveiene er dårlige eller brutt av inngrep og ferdsel." },
     { grad: 3, sp: "Forklar hvorfor en biolog kan si hva som vil skje hvis et tiltak gjennomføres, men ikke avgjøre om tiltaket bør gjennomføres.", svar: "Biologi kan beskrive virkninger: hvor mange dyr som berøres, hvor stor en unnvikelsessone blir, hvor lang tid et beite bruker på å komme tilbake. Dette kan undersøkes, måles og etterprøves.\nOm tiltaket bør gjennomføres, avhenger i tillegg av hvor mye man vektlegger arbeidsplasser, lokalsamfunn, friluftsliv, økonomi og naturens verdi i seg selv. Slike avveininger kan ikke måles, og de har ikke ett riktig svar.\nEn fagperson kan gi råd og si hva hen selv mener, men da bør det sies tydelig at det er en vurdering og ikke et faglig resultat. Blandes de to, svekkes tilliten til begge deler." },
     { grad: 4, sp: "Hvorfor er det vanskeligere å verne skog enn fjell i Norge, og hva betyr det for de truede artene?", svar: "Fjellet er i stor grad bratt, kaldt og uten økonomisk utnyttbare ressurser, så vern der møter lite motstand. Omtrent 35 prosent av fjellet over 900 meter er vernet.\nSkogen er en ressurs med stor verdi, og den er i hovedsak i privat eie. Vern koster derfor penger og møter sterke interesser. Bare omkring 5,6 prosent av skogen er vernet.\nDette er et problem fordi de truede artene ikke er jevnt fordelt. Arealendringer knyttet til skogbruk påvirker 1132 truede arter, altså 41 prosent av alle truede arter i Norge. Mange av dem er avhengige av gammel skog og død ved.\nDet samlede vernetallet på 17,8 prosent sier derfor lite alene. Det avgjørende er hva som vernes, ikke hvor mye." },
     { grad: 5, sp: "En kommune skal avgjøre en sak der kunnskapen er mangelfull og konsekvensene kan være alvorlige. Beskriv hvilke skritt de bør gå gjennom, med henvisning til naturmangfoldloven, og hva de bør skrive ned underveis.", svar: "Eksempel på framgangsmåte:\n1. Samle kunnskap (§ 8): Hva vet vi om artene, naturtypene og tilstanden i området? Her hører også erfaringsbasert kunnskap hjemme, blant annet fra lokale brukere og fra samisk bruk der det er aktuelt. Skriv ned hvilke kilder som er brukt.\n2. Beskriv usikkerheten: Hva vet vi ikke, og hvor stor betydning kan det ha? Dette er like viktig å skrive ned som det man vet.\n3. Vurder samlet belastning (§ 10): Hva finnes av inngrep i området fra før, og hva er summen?\n4. Vurder alvor og reverserbarhet (§ 9): Kan skaden bli vesentlig? Kan den bli alvorlig eller ugjenkallelig? Hvis ja, kan ikke manglende kunnskap brukes som grunn til å la være å handle.\n5. Vurder alternativer: Finnes en annen plassering, et mindre omfang eller avbøtende tiltak? Kostnadene ved dem ligger hos tiltakshaver (§ 11), og det skal brukes mest mulig miljøforsvarlige metoder (§ 12).\n6. Begrunn valget: Skriv hva som er fakta, hva som er usikkert, og hva som er en politisk prioritering. Da kan avgjørelsen etterprøves senere, også hvis det viser seg at noe av kunnskapsgrunnlaget var feil." }

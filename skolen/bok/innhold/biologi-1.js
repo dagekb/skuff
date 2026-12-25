@@ -103,7 +103,7 @@ const ORD = {
   "diffusjon": "Spredning av et stoff fra høy til lav konsentrasjon, drevet av tilfeldig bevegelse.",
   "diploid": "Celle med kromosomene i par, ett fra hver forelder. Hos mennesket 46 kromosomer.",
   "dobbel blind": "Forsøk der verken deltakeren eller den som måler, vet hvem som får behandling.",
-  "egenverdi": "At naturen har verdi i seg selv, ikke bare som nytte for mennesker. Står i naturmangfoldloven.",
+  "egenverdi": "At naturen har verdi i seg selv, ikke bare som nytte for mennesker. Et standpunkt, ikke et måleresultat.",
   "enzym": "Protein som setter opp farten på en bestemt kjemisk reaksjon uten å bli brukt opp.",
   "eukaryot": "Organisme med celler som har cellekjerne og organeller. Dyr, planter, sopp og protister.",
   "evolusjon": "Endring i arvelige egenskaper i en bestand over generasjoner.",

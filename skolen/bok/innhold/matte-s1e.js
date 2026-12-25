@@ -25,7 +25,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
   { navn: "Eksponenten ned foran", ferd: ["m12-potensregelen"], antall: [0, 1, 1, 1, 0], inn: [
       D`Du har allerede fire svar fra definisjonen. Sett dem under hverandre, og skriv funksjonene som potenser:`,
       { tab: [[D`$f(x)$`, "som potens", D`$f'(x)$ fra definisjonen`, "som potens"], [D`$x^2$`, D`$x^2$`, D`$2x$`, D`$2x^1$`], [D`$x^3$`, D`$x^3$`, D`$3x^2$`, D`$3x^2$`], [D`$\frac{1}{x}$`, D`$x^{-1}$`, D`$-\frac{1}{x^2}$`, D`$-1\cdot x^{-2}$`], [D`$\sqrt{x}$`, D`$x^{\frac{1}{2}}$`, D`$\frac{1}{2\sqrt{x}}$`, D`$\frac{1}{2}x^{-\frac{1}{2}}$`]], t: "Se på den siste spalten. Hva skjer med eksponenten?" },
-      D`Det samme mønsteret i alle fire: Eksponenten flyttes ned foran, og den nye eksponenten er én lavere.`,
+      D`Mønsteret er det samme i alle fire: Eksponenten flyttes ned foran, og den nye eksponenten er én lavere. Fire eksempler er ikke noe bevis, men de er en god grunn til å lete etter et.`,
       { regel: D`$$(x^r)'=r\cdot x^{r-1}$$
 
         for alle reelle tall $r$. (Når $r$ ikke er et helt tall, må $x>0$. Når $r$ er negativ, må $x\neq 0$.)
@@ -48,7 +48,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
         D`$24t-3t^2=36$ gir $t^2-8t+12=0$, altså $(t-2)(t-6)=0$. Etter 2 timer og etter 6 timer.`,
         D`$B(2)=48-8=40$ og $B(6)=432-216=216$. Det er 4 000 personer den første gangen og 21 600 den andre. Samme fart, men helt ulike situasjoner for den som selger pølser.`] },
       { feil: D`$\left(\frac{1}{x^2}\right)'=\frac{1}{2x}$`, rett: D`Skriv $\frac{1}{x^2}=x^{-2}$. Den deriverte er $-2x^{-3}=-\frac{2}{x^3}$. Eksponenten skal bli *lavere*, og $-2-1=-3$. Kontroll: Grafen synker for $x>0$, så svaret må være negativt der.` },
-      D`Se alltid etter en enklere skrivemåte før du deriverer. $\frac{x^2+3}{2}$ er $\frac{1}{2}x^2+\frac{3}{2}$, og den deriverte er bare $x$. $x^2(x-5)$ er $x^3-5x^2$. Da slipper du reglene for produkt og brøk, som er tyngre.
+      D`Se alltid etter en enklere skrivemåte før du deriverer. $\frac{x^2+3}{2}$ er $\frac{1}{2}x^2+\frac{3}{2}$, og den deriverte er bare $x$. $x^2(x-5)$ er $x^3-5x^2$. Da slipper du reglene for produkt og brøk, som er tyngre. Omskrivingen er ofte halve jobben: Når alle leddene står som et tall ganger en potens av $x$, er resten ren rutine. Skriv gjerne om tilbake til røtter og brøker til slutt, for det er lettere å sette inn tall i $\frac{3}{\sqrt{x}}$ enn i $3x^{-\frac{1}{2}}$.
 
       ### Den deriverte av den deriverte
       $B'(t)$ er selv en funksjon og kan deriveres. Resultatet heter den **andrederiverte**: $B''(t)=24-6t$. Den sier hvor fort *farten* endrer seg. $B''(2)=12>0$: Etter to timer kommer folk stadig fortere. $B''(6)=-12<0$: Etter seks timer kommer det fortsatt flere, men strømmen er i ferd med å tørke ut. «Prisveksten avtar» betyr altså at $P'(t)>0$ og $P''(t)<0$.`,
@@ -62,13 +62,13 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
       { grad: 5, sp: UTEN + D`Bruk definisjonen til å vise potensregelen for $r=-2$.`, svar: D`$\frac{1}{(x+h)^2}-\frac{1}{x^2}=\frac{x^2-(x+h)^2}{x^2(x+h)^2}=\frac{-2xh-h^2}{x^2(x+h)^2}$. Delt på $h$: $\frac{-2x-h}{x^2(x+h)^2}\to\frac{-2x}{x^4}=-2x^{-3}$` }
     ] },
 /* ---------------------------------------------------------------- 5B */
-  { navn: "Endringer i kjede", ferd: ["m12-kjerneregelen"], antall: [0, 1, 1, 1, 0], inn: [
+  { navn: "Endringer i kjede", ferd: ["m12-kjerneregelen"], antall: [0, 1, 1, 0, 0], inn: [
       D`Dieselprisen går opp med 1 krone. Da går fraktprisen for en kasse tomater opp med 30 øre. Og for hver krone frakten går opp, legger butikken på 20 øre per kurv. Hvor mye dyrere blir en kurv tomater når dieselen går opp 1 krone? $0,30\cdot 0,20=0,06$, altså 6 øre.
 
-      Når en endring går gjennom flere ledd, *ganges* virkningene. Det er hele kjerneregelen. Resten er skrivemåte.
+      Når en endring går gjennom flere ledd, *ganges* virkningene. Det er hele kjerneregelen. Resten er skrivemåte. Legg merke til at vi ikke trengte å vite hva tomatene koster, eller hva dieselen koster. Vi trengte bare å vite hvor mye hvert ledd *reagerer* på det forrige.
 
       Ta $f(x)=(3x+1)^4$. Skal du regne ut $f(2)$, gjør du det i to steg: Først $3\cdot 2+1=7$, så $7^4$. Det første steget kalles **kjernen**, og vi gir den navnet $u=3x+1$. Det andre er $f=u^4$. Øker $x$ med litt, øker $u$ med 3 ganger så mye. Og øker $u$ med litt, øker $u^4$ med $4u^3$ ganger så mye. Til sammen: $4u^3\cdot 3$.`,
-      { f: (() => { const b = 470, boks = (x, w, t, u, f) => `<rect x="${x}" y="34" width="${w}" height="50" rx="4" fill="${FARGE[f]}" fill-opacity=".16" stroke="${FARGE[f]}" stroke-width="2"/>` + F.tx(x + w / 2, 57, t, { s: 17 }) + F.tx(x + w / 2, 76, u, { s: 13, v: 600 }); return F.svg(b, 112, boks(8, 90, "x", "øker med 1 del", "graa") + boks(190, 100, "u = 3x + 1", "øker med 3 deler", "oransje") + boks(382, 80, "u⁴", "", "bla").replace(/<text[^>]*><\/text>/, "") + F.linje(102, 59, 184, 59, { b: 2.4, pil: true }) + F.linje(294, 59, 376, 59, { b: 2.4, pil: true }) + F.tx(143, 49, "ganger 3", { s: 14.5, f: "oransje" }) + F.tx(335, 49, "ganger 4u³", { s: 14.5, f: "bla" }) + F.tx(b / 2, 105, "til sammen: ganger 4u³ · 3", { s: 16 }), { alt: "En endring i x ganges først med 3 og så med 4u i tredje", maks: 520 }); })(), t: "Endringen går gjennom kjernen og ut på den andre siden." },
+      { f: (() => { const b = 470, boks = (x, w, t, u, f) => `<rect x="${x}" y="34" width="${w}" height="50" rx="4" fill="${FARGE[f]}" fill-opacity=".16" stroke="${FARGE[f]}" stroke-width="2"/>` + F.tx(x + w / 2, 57, t, { s: 17 }) + F.tx(x + w / 2, 76, u, { s: 13, v: 600 }); return F.svg(b, 112, boks(4, 112, "x", "øker med 1 del", "graa") + boks(200, 128, "u = 3x + 1", "øker med 3 deler", "oransje") + boks(418, 46, "u⁴", "", "bla").replace(/<text[^>]*><\/text>/, "") + F.linje(119, 59, 195, 59, { b: 2.4, pil: true }) + F.linje(331, 59, 413, 59, { b: 2.4, pil: true }) + F.tx(157, 49, "ganger 3", { s: 14.5, f: "oransje" }) + F.tx(372, 49, "ganger 4u³", { s: 14.5, f: "bla" }) + F.tx(b / 2, 105, "til sammen: ganger 4u³ · 3", { s: 16 }), { alt: "En endring i x ganges først med 3 og så med 4u i tredje", maks: 520 }); })(), t: "Endringen går gjennom kjernen og ut på den andre siden." },
       { regel: D`Er $f(x)=g(u)$ der $u$ er en funksjon av $x$, så er
 
         $$f'(x)=g'(u)\cdot u'$$
@@ -88,6 +88,8 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
       D`### Når skal du se etter en kjerne?
       Spør: Kunne jeg ha dekket til en bit av uttrykket med en finger, slik at resten ble en regel jeg kan fra før? I $\sqrt{4x+9}$ dekker du til $4x+9$ og ser $\sqrt{\cdot}$. Det du dekket til, er kjernen. Er det bare $x$ under fingeren, trenger du ikke regelen, for da er $u'=1$.
 
+      Noen ganger er det kjerner inni kjerner. I $\sqrt{(2x+1)^3+5}$ er det tre lag: roten ytterst, så tredjepotensen og innerst $2x+1$. Da går du ett lag inn om gangen og ganger med den deriverte av hvert lag, som når du pakker ut en gave i en gave i en gave. Ingen lag kan hoppes over, for hvert av dem endrer farten.
+
       Med litt øving skriver du ikke $u$ i det hele tatt. Du sier for deg selv «derivert av det ytre, med det indre urørt, ganger derivert av det indre».`,
       { tenk: D`Hvorfor er den deriverte av $(1-x)^6$ negativ når $x$ er litt mindre enn 1, selv om $6(1-x)^5$ er positiv?`, svar: D`Kjernen $1-x$ har den deriverte $-1$. $f'(x)=-6(1-x)^5$. Når $x$ øker, blir kjernen mindre, og da blir potensen mindre.` }
     ], oppg: [
@@ -104,7 +106,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
 
       $$\frac{a^{x+h}-a^x}{h}=a^x\cdot\frac{a^h-1}{h}$$
 
-      $x$ slapp ut av grenseverdien. Tilbake står en brøk som bare avhenger av grunntallet $a$. Kaller vi grenseverdien $k$, er altså $f'(x)=k\cdot a^x$: **En eksponentialfunksjon vokser med en fart som er proporsjonal med seg selv.** Dobbelt så stor, dobbelt så rask.`,
+      $x$ slapp ut av grenseverdien. Tilbake står en brøk som bare avhenger av grunntallet $a$. Kaller vi grenseverdien $k$, er altså $f'(x)=k\cdot a^x$: **En eksponentialfunksjon vokser med en fart som er proporsjonal med seg selv.** Dobbelt så stor, dobbelt så rask. Slik er det med renter, med et rykte i starten og med prisene i en økonomi der alle legger på en fast prosent: Det er det som finnes fra før, som lager det nye.`,
       { tab: [[D`Grunntall $a$`, D`$k$ (grensen til $\frac{a^h-1}{h}$)`], ["2", "0,6931"], ["2,5", "0,9163"], [D`$e\approx 2,7183$`, "1"], ["3", "1,0986"], ["10", "2,3026"]], t: "For ett bestemt grunntall er k nøyaktig 1." },
       D`Et sted mellom 2,5 og 3 er $k=1$. Tallet er $e$, det samme som dukket opp med rente hele tida i kapittel 1. Det er ikke rart: $k=1$ betyr nettopp «vokser med 100 prosent i året, regnet i hvert øyeblikk». Funksjonen $e^x$ er **sin egen deriverte**.`,
       { regel: D`- $(e^x)'=e^x$, og med kjerne: $(e^u)'=e^u\cdot u'$
@@ -143,7 +145,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
 
       Inntekten er pris ganger antall. Setter teateret prisen opp 1 krone, skjer to ting på én gang. De 600 som fortsatt kommer, betaler 1 krone mer: *pluss 600 kr*. Men tre personer blir borte, og de ville betalt 100 kr hver: *minus 300 kr*. Til sammen omtrent 300 kr mer. Ja, prisen bør opp.`,
       { f: prisrektangel(), t: "Inntekten er arealet. En høyere pris gir en ny stripe på toppen og tar bort en stripe på siden." },
-      D`Regnestykket vi nettopp gjorde, er *produktregelen*. Inntekten er $I(p)=p\cdot E(p)$, og endringen har ett ledd for hver faktor:`,
+      D`Den blå delen er inntekten som er den samme før og etter. Hjørnet der stripene møtes, altså den ekstra krona fra dem som *ikke* kom, finnes ikke. Med en liten prisendring er det hjørnet så lite at vi trygt kan se bort fra det. Regnestykket vi nettopp gjorde, er *produktregelen*. Inntekten er $I(p)=p\cdot E(p)$, og endringen har ett ledd for hver faktor:`,
       { regel: D`$$(u\cdot v)'=u'\cdot v+u\cdot v'$$
 
         Deriver én faktor om gangen, og la den andre stå. Legg sammen.`, navn: "Produktregelen" },
@@ -169,7 +171,9 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
         D`$A'(t)=e^{-t}-(t+2)e^{-t}=-(t+1)e^{-t}$`,
         D`For $t\geq 0$ er $t+1>0$ og $e^{-t}>0$, så $A'(t)<0$. Antallet nye synker fra første dag, selv om faktoren $t+2$ vokser. $e^{-t}$ synker fortere.`] },
       { feil: D`$(u\cdot v)'=u'\cdot v'$`, rett: D`Prøv med $x\cdot x=x^2$. Den gale regelen gir $1\cdot 1=1$, men svaret er $2x$. Ett moteksempel er nok til å avlive en regel, uansett hvor pen den ser ut.` },
-      D`Er den ene faktoren bare et tall, trenger du ikke produktregelen. $5e^x$ har den deriverte $5e^x$. Du *kan* bruke regelen ($0\cdot e^x+5\cdot e^x$), men det er å ta omveien rundt kvartalet.`,
+      D`Er den ene faktoren bare et tall, trenger du ikke produktregelen. $5e^x$ har den deriverte $5e^x$. Du *kan* bruke regelen ($0\cdot e^x+5\cdot e^x$), men det er å ta omveien rundt kvartalet.
+
+      Regelen er nyttig langt utenfor teateret. Hver gang noe er *antall ganger størrelse*, har endringen to årsaker: En stat får mer skatt både fordi flere er i jobb, og fordi lønningene stiger. En by bruker mer vann både fordi det bor flere der, og fordi hver bruker mer. Når noen sier at «økningen skyldes» det ene, kan du bruke produktregelen til å skille de to leddene og se hvor mye hvert av dem bidrar med.`,
       { tenk: D`Teateret har $E(p)=900-3p$. Ved hvilken pris er de to stripene like store, og hva betyr det for inntekten?`, svar: D`$900-3p=3p$ gir $p=150$. Da er $I'(p)=0$. En liten prisendring gir verken mer eller mindre, og inntekten er på toppen: $150\cdot 450=67\,500$ kr.` }
     ], oppg: [
       { grad: 1, sp: UTEN + abc("Deriver.", D`$f(x)=x\cdot e^x$`, D`$g(x)=x^2\cdot\ln(x)$`), svar: svar(D`$(x+1)e^x$`, D`$2x\ln(x)+x=x(2\ln(x)+1)$`) },
@@ -180,14 +184,14 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
       { grad: 5, sp: D`Anta at $f'(x)=f(x)$ for alle $x$. Deriver $g(x)=f(x)\cdot e^{-x}$. Hva kan du si om $f$?`, svar: D`$g'(x)=f'(x)e^{-x}-f(x)e^{-x}=0$. En funksjon som har den deriverte 0 overalt, er konstant, så $f(x)e^{-x}=C$ og $f(x)=C\cdot e^x$. Altså er $C\cdot e^x$ de *eneste* funksjonene som er sin egen deriverte.` }
     ] },
 /* ---------------------------------------------------------------- 5E */
-  { navn: "Per person", ferd: ["m12-brokregelen"], antall: [0, 1, 1, 1, 0], inn: [
+  { navn: "Per person", ferd: ["m12-brokregelen"], antall: [0, 1, 1, 0, 0], inn: [
       D`Et land lager varer og tjenester for 4 000 milliarder kroner i året, og verdien vokser med 120 milliarder i året. Det bor 5 millioner der, og det blir 100 000 flere hvert år. Blir folk rikere?
 
-      Tallet økonomer ser på, er *per innbygger*: $\frac{4000}{5}=800$ tusen kroner. Både teller og nevner vokser. Telleren trekker brøken opp, nevneren trekker den ned, og vi trenger en regel som veier dem mot hverandre. Den kan vi lage selv av regler vi har. Skriv $\frac{u}{v}=u\cdot v^{-1}$, og bruk produktregelen og kjerneregelen:
+      Tallet økonomer ser på, er *per innbygger*: $\frac{4000}{5}=800$ tusen kroner. Både teller og nevner vokser. Telleren trekker brøken opp, nevneren trekker den ned, og vi trenger en regel som veier dem mot hverandre. Den kan vi lage selv av regler vi har. Skriv $\frac{u}{v}=u\cdot v^{-1}$, og bruk produktregelen og kjerneregelen, der $v$ er kjernen i $v^{-1}$:
 
       $$u'\cdot v^{-1}+u\cdot(-v^{-2}\cdot v')=\frac{u'}{v}-\frac{u\cdot v'}{v^2}$$
 
-      Samle på felles nevner $v^2$, så står regelen der:`,
+      Samle på felles nevner $v^2$, så står regelen der. Merk minuset: En større teller gjør brøken større, men en større nevner gjør den mindre.`,
       { regel: D`$$\left(\frac{u}{v}\right)'=\frac{u'\cdot v-u\cdot v'}{v^2}\qquad(v\neq 0)$$
 
         Telleren deriveres først. Minustegnet gjør at rekkefølgen betyr noe.`, navn: "Brøkregelen" },
@@ -205,7 +209,9 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
       D`### Ikke bruk den når du kan slippe
       Brøkregelen er den regelen det er lettest å gjøre feil med. Spør først om den trengs:`,
       { tab: [["Uttrykk", "Skriv heller", "Derivert"], [D`$\frac{x^2+6}{2}$`, D`$\frac{1}{2}x^2+3$`, D`$x$`], [D`$\frac{5}{x^2}$`, D`$5x^{-2}$`, D`$-\frac{10}{x^3}$`], [D`$\frac{400\,000+10x}{x}$`, D`$400\,000x^{-1}+10$`, D`$-\frac{400\,000}{x^2}$`], [D`$\frac{\ln(x)}{x}$`, "(brøkregelen trengs)", D`$\frac{1-\ln(x)}{x^2}$`]], t: "Står x bare i telleren, eller bare som én faktor i nevneren, holder potensregelen." },
-      D`Den tredje raden er kostnaden per spilletime fra kapittel 2. $E'(10\,000)=-0,004$: Etter 10 000 spilletimer synker snittet med bare 0,4 øre for hver nye. Den gode nyheten kom tidlig.`,
+      D`Den tredje raden er kostnaden per spilletime fra kapittel 2. $E'(10\,000)=-0,004$: Etter 10 000 spilletimer synker snittet med bare 0,4 øre for hver nye. Den gode nyheten kom tidlig.
+
+      Tall «per person», «per time» og «per kilo» er brøker, og de er overalt i nyhetene, fordi de gjør det mulig å sammenligne. Men en brøk kan endre seg av to grunner, og den som leser, får sjelden vite hvilken. Når «utgiftene per elev» øker på en skole, kan det være fordi skolen har fått mer penger, eller fordi det er blitt færre elever. Brøkregelen er en god sjekkliste: Hva skjer med $u$, hva skjer med $v$, og hvem av dem vinner? Spør også om begge tallene gjelder samme år og samme gruppe. Ellers er brøken en sammenligning av epler og bananer.`,
       { tenk: D`Når er $\left(\frac{u}{v}\right)'=0$? Må du regne ut nevneren for å finne det?`, svar: D`Nei. En brøk er null når telleren er null og nevneren ikke er det. Du løser $u'v-uv'=0$.` }
     ], oppg: [
       { grad: 1, sp: UTEN + abc("Deriver.", D`$f(x)=\frac{x}{x+3}$`, D`$g(x)=\frac{2x+1}{x-1}$`), svar: svar(D`$\frac{3}{(x+3)^2}$`, D`$\frac{2(x-1)-(2x+1)}{(x-1)^2}=-\frac{3}{(x-1)^2}$`) },
@@ -219,7 +225,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
   { navn: "Test deg selv", ferd: ["m12-velg-regel"], antall: [0, 1, 1, 1, 0], inn: [
       D`Reglene er greie hver for seg. Det vanskelige er å se *hvilken* du trenger, og i hvilken rekkefølge. Det finnes et spørsmål som alltid svarer riktig: **Hvis jeg satte inn et tall for $x$ og regnet ut, hva ville være det aller siste jeg gjorde?**`,
       { tab: [["Det siste du gjør", "Regel", "Eksempel"], ["Legger sammen eller trekker fra", "Ledd for ledd", D`$x^2+e^{3x}$`], ["Ganger to uttrykk med x i", "Produktregelen", D`$x^2\cdot e^{3x}$`], ["Deler på et uttrykk med x i", "Brøkregelen", D`$\frac{e^{3x}}{x^2+1}$`], ["Opphøyer, tar rot, tar ln eller e opphøyd i", "Kjerneregelen", D`$(x^2+1)^5$, $\ln(x^2+1)$`]], t: "Spør om det siste. Det bestemmer den ytterste regelen." },
-      D`Så arbeider du deg innover. Den ytterste regelen ber deg derivere mindre biter, og for hver av dem stiller du spørsmålet på nytt.`,
+      D`Så arbeider du deg innover. Den ytterste regelen ber deg derivere mindre biter, og for hver av dem stiller du spørsmålet på nytt. Skriv gjerne regelen i margen før du begynner. Det tar tre sekunder og gjør at du ikke mister tråden når uttrykket blir langt.`,
       { eks: D`Deriver $f(x)=(x^2+1)\cdot e^{2x}$.`, navn: "To regler", los: [
         D`Setter jeg inn et tall, ganger jeg til slutt. Altså produktregelen, med $u=x^2+1$ og $v=e^{2x}$.`,
         D`$u'=2x$. For $v$ er det siste å opphøye $e$ i noe, altså kjerneregelen: $v'=2e^{2x}$.`,
@@ -241,7 +247,10 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
       - **To veier.** Kan uttrykket ganges ut eller forkortes, gjør det, og se om du får det samme.
       - **Med CAS.** Skriv funksjonen, og be om den deriverte. Ser svaret annerledes ut enn ditt, kan de likevel være like. Trekk dem fra hverandre, og se om det blir 0.`,
       { f: cas([["f(x) := x (12 - x)^2", D`$f(x):=x^3-24x^2+144x$`], ["f'(x) - (12 - x)(12 - 3x)", D`$0$`], ["Løs(f'(x) = 0)", D`$\{x=4,\; x=12\}$`]]), t: "CAS i GeoGebra. Når forskjellen er 0, er de to skrivemåtene samme funksjon." },
-      D`På eksamen i S1 deriverer du for hånd. Da er det farten og sikkerheten som teller, og begge deler kommer av øving. Ti små oppgaver om dagen i en uke er bedre enn sytti på én kveld.`
+      D`På eksamen i S1 deriverer du for hånd. Da er det farten og sikkerheten som teller, og begge deler kommer av øving. Ti små oppgaver om dagen i en uke er bedre enn sytti på én kveld, for hjernen fester det som må hentes fram igjen etter en pause.
+
+      ### Det du bør kunne utenat
+      De deriverte av $x^r$, $e^x$, $a^x$ og $\ln(x)$, og de tre reglene for kjerne, produkt og brøk. Det er sju linjer. Resten kan du lage selv. Glemmer du brøkregelen, skriver du $\frac{u}{v}$ som $u\cdot v^{-1}$. Glemmer du $a^x$, skriver du den som $e^{x\ln(a)}$. Å vite hvordan man finner tilbake til en regel, er en bedre forsikring enn å håpe at man husker den når det gjelder. Og en regel du har sett beviset for, sitter bedre enn en du bare har pugget.`
     ], oppg: [
       { grad: 1, sp: UTEN + abc("Deriver.", D`$x^5-3x^2$`, D`$e^{4x}$`, D`$\ln(x)+7$`), svar: svar(D`$5x^4-6x$`, D`$4e^{4x}$`, D`$\frac{1}{x}$`) },
       { grad: 2, sp: UTEN + abc("Si hvilken regel som er ytterst, og deriver.", D`$(x^2+3)^5$`, D`$x^2e^{-x}$`, D`$\frac{x}{x^2+1}$`), svar: svar(D`Kjerneregelen: $10x(x^2+3)^4$`, D`Produktregelen: $x(2-x)e^{-x}$`, D`Brøkregelen: $\frac{1-x^2}{(x^2+1)^2}$`) },

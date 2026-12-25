@@ -276,7 +276,7 @@ For det andre: Jakt og slakting måtte legges om i det berørte området. Hoder 
 
 For det tredje: Testing er en flaskehals. Hver prøve er en bit vev fra et bestemt sted i et dødt dyr, og hver analyse tar tid. Da bestemmer kapasiteten hvor mye man kan få vite, og hvor fort.
 
-Imens gikk flokken i Nordfjella sin vanlige vinter. Dyrene gravde seg ned til lav gjennom snøen, slik de har gjort i tolv tusen år, og de samlet seg der det var mat. Flokkatferd er en styrke mot rovdyr og vær. Mot en smitte som går gjennom spytt og avføring, er den det motsatte.
+Imens gikk flokken i Nordfjella sin vanlige vinter. Dyrene gravde seg ned til lav gjennom snøen, slik de har gjort i ti tusen år, og de samlet seg der det var mat. Flokkatferd er en styrke mot rovdyr og vær. Mot en smitte som går gjennom spytt og avføring, er den det motsatte.
 
 ### Tavla, vinteren 2016–17`,
     { tab: [["Vet", "Vet ikke", "Må velge"], ["Prionet er kroppens eget protein, brettet feil.", "Hvor lenge har smitten vært i Nordfjella?", "Skal salteplassene stenges?"], ["Det tåler varme, formalin og vanlig desinfeksjon.", "Hvor mye smitte ligger i bakken?", "Hva skal gjøres med kadaver som finnes?"], ["Lymfeknuter viser smitten før hjernen gjør det.", "Smitter det til elg, hjort og rådyr her?", "Skal flere dyr felles for å få testet nok?"]], t: "Tavla etter vinteren." },

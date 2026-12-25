@@ -57,7 +57,7 @@ const bygg13 = [
   () => r13(0, 0, 640, 250, "#3a4152") + p13(Array.from({ length: 9 }, (_, r) => `M0 ${r * 26 + 12}H640` + Array.from({ length: 11 }, (_, i) => `M${i * 60 + (r % 2) * 30} ${r * 26 + 12}v26`).join("")).join(""), "none", "#4b5367", 1.4) + p13("M206 232V104Q320 8 434 104V232z", "#565f73", "#262b38", 3) + p13("M226 232V112Q320 32 414 112V232z", "#2c4a40", "#16241f", 3) + p13("M320 52V232", "none", "#16241f", 3) + [[240, 0], [332, 1]].map(([x]) => r13(x, 116, 68, 50, "none", 2, `stroke="#4c7365" stroke-width="3"`) + r13(x, 178, 68, 44, "none", 2, `stroke="#4c7365" stroke-width="3"`)).join("") + p13("M240 102Q276 64 308 58V102zM332 58Q364 64 400 102H332z", "#f2c867", "#16241f", 2) + c13(310, 172, 5, "#d9b24c") + c13(330, 172, 5, "#d9b24c") +
     `<circle cx="112" cy="84" r="58" fill="#f6d27c" opacity=".2"/><circle cx="112" cy="84" r="34" fill="#f6d27c" opacity=".35"/>` + p13("M112 232V104", "none", "#15181f", 6) + p13("M96 62h32l-6 40h-20zM92 62h40l-20 -16z", "#f8dc8e", "#15181f", 3) + r13(510, 44, 74, 92, "#1c2130", 1, `stroke="#5c657a" stroke-width="5"`) + p13("M547 44v92M510 90h74", "none", "#5c657a", 3) + p13("M0 232Q160 222 320 230T640 226V250H0z", "#e9eef5") + snofnugg13(46),
   // 2 Huset ved bryggen, med krok
-  () => r13(0, 0, 640, 250, "#27303f") + r13(120, 0, 520, 236, "#c9a03c") + p13(Array.from({ length: 13 }, (_, i) => `M${160 + i * 40} 0V236`).join(""), "none", "#a17e29", 2) + r13(236, 22, 128, 214, "#8b5a2e", 0, `stroke="#5a371a" stroke-width="4"`) + p13("M268 22V236M300 22V236M332 22V236", "none", "#5a371a", 2) + r13(236, 54, 128, 14, "#6f4623") + r13(236, 186, 128, 14, "#6f4623") + r13(384, 100, 18, 40, "#5a371a", 2) + p13("M340 118L388 112Q398 110 394 122", "none", "#20242b", 6) + c13(340, 118, 6, "#20242b") + c13(393, 118, 8, "none", `stroke="#20242b" stroke-width="4"`) +
+  () => r13(0, 0, 640, 250, "#27303f") + r13(120, 0, 520, 236, "#868c8d") + p13(Array.from({ length: 13 }, (_, i) => `M${160 + i * 40} 0V236`).join(""), "none", "#6b7172", 2) + r13(236, 22, 128, 214, "#8b5a2e", 0, `stroke="#5a371a" stroke-width="4"`) + p13("M268 22V236M300 22V236M332 22V236", "none", "#5a371a", 2) + r13(236, 54, 128, 14, "#6f4623") + r13(236, 186, 128, 14, "#6f4623") + r13(384, 100, 18, 40, "#5a371a", 2) + p13("M340 118L388 112Q398 110 394 122", "none", "#20242b", 6) + c13(340, 118, 6, "#20242b") + c13(393, 118, 8, "none", `stroke="#20242b" stroke-width="4"`) +
     r13(466, 58, 104, 88, "#f3c25a", 1, `stroke="#f1ead8" stroke-width="7"`) + p13("M518 58v88M466 102h104", "none", "#f1ead8", 5) + p13("M466 146V118Q490 132 512 146zM570 146V112Q548 134 526 146zM466 58h34Q474 70 466 90z", "#eef4f8", "", 0, `opacity=".9"`) + p13("M0 170h120M0 186h120", "none", "#4d6176", 3) + p13("M22 170V60M22 74L78 156M22 74L4 120", "none", "#11161e", 3) + p13("M0 236Q200 220 380 232T640 224V250H0z", "#e9eef5") + p13("M236 236Q300 214 364 236z", "#f7fafc") + snofnugg13(50, "#fff", 240, 3),
   // 3 Det banker: innsida av en dør om natta
   () => r13(0, 0, 640, 250, "#31465e") + p13(Array.from({ length: 16 }, (_, i) => `M${i * 42 + 10} 0V214`).join(""), "none", "#3b526c", 2) + r13(0, 214, 640, 36, "#4d3a2b") + r13(214, 8, 176, 206, "#22303f") + blad13(226, 18, 152, 196, "#7a5236", "#3f2716", { to: true }) + r13(226, 209, 152, 6, "#ffd87a") + p13("M226 215H378L430 250H176z", "#ffd87a", "", 0, `opacity=".33"`) + klinke13(362, 122, 1.1, "#d9b24c", -1) + p13("M300 78q9 9 0 20M314 70q16 17 0 36M328 62q23 25 0 52", "none", "#ffe3a0", 4) +
@@ -105,8 +105,8 @@ const forside13 = () => { const b = 700, h = 640; let u = r13(0, 0, b, h, "#1f2a
 const scene13 = ark13(640, 392, r13(60, 66, 520, 250, "color-mix(in srgb,#c9a87a 26%,var(--kort))") + p13("M60 66H580V316M60 66V316", "none", "var(--ink)", 7) +
   [[128, 66, 1], [440, 66, 1]].map(([x, y]) => r13(x, y - 6, 78, 12, "var(--kort)") + p13(`M${x} ${y}L${x + 58} ${y - 48}`, "none", OKER13, 6) + p13(`M${x + 58} ${y - 48}Q${x + 80} ${y - 34} ${x + 78} ${y}`, "none", OKER13, 1.8, `stroke-dasharray="5 5"`)).join("") +
   r13(54, 142, 12, 66, "var(--kort)") + p13("M60 142L14 170", "none", GRA13, 5) + r13(574, 128, 12, 66, "var(--kort)") + p13("M580 128L626 156", "none", GRA13, 5) + p13("M60 240V296", "none", "#7fb0c9", 9) +
-  r13(268, 74, 104, 26, "#5a4634", 3) + c13(118, 270, 24, "#b98a55") + r13(500, 226, 66, 30, "#8a929a", 3) + r13(470, 270, 30, 30, "#9c3b2f", 6) + r13(526, 270, 30, 30, "#9c3b2f", 6) +
-  t13(167, 40, "Helmers arbeidsrom", { s: 18, f: OKER13, v: 700, a: "end" }) + t13(520, 30, "forstue, brevkasse,", { s: 18, f: OKER13, v: 700 }) + t13(560, 52, "trapp, port", { s: 18, f: OKER13, v: 700 }) + t13(320, 122, "piano", { s: 17, v: 500 }) + t13(152, 275, "bord", { s: 17, v: 500, a: "start" }) + t13(76, 304, "vindu", { s: 17, v: 500, a: "start" }) + t13(490, 246, "ovn", { s: 17, v: 500, a: "end" }) + t13(76, 180, "andre rom", { s: 17, v: 500, a: "start" }) + t13(562, 166, "andre rom", { s: 17, v: 500, a: "end" }) +
+  r13(268, 74, 104, 26, "#5a4634", 3) + c13(140, 276, 24, "#b98a55") + r13(500, 226, 66, 30, "#8a929a", 3) + r13(470, 270, 30, 30, "#9c3b2f", 6) + r13(526, 270, 30, 30, "#9c3b2f", 6) +
+  t13(136, 26, "Helmers", { s: 18, f: OKER13, v: 700, a: "end" }) + t13(136, 48, "arbeidsrom", { s: 18, f: OKER13, v: 700, a: "end" }) + r13(462, 28, 20, 16, "#c9a87a", 2) + t13(448, 42, "brevkasse", { s: 18, f: OKER13, v: 700, a: "end" }) + t13(526, 26, "forstua,", { s: 18, f: OKER13, v: 700, a: "start" }) + t13(526, 48, "trapp, port", { s: 18, f: OKER13, v: 700, a: "start" }) + t13(320, 122, "piano", { s: 17, v: 500 }) + t13(172, 282, "bord", { s: 17, v: 500, a: "start" }) + t13(76, 236, "vindu", { s: 17, v: 500, a: "start" }) + t13(490, 246, "ovn", { s: 17, v: 500, a: "end" }) + t13(76, 180, "andre rom", { s: 17, v: 500, a: "start" }) + t13(562, 166, "andre rom", { s: 17, v: 500, a: "end" }) +
   t13(320, 200, "Nora er her nesten", { s: 19, v: 700 }) + t13(320, 224, "hele stykket", { s: 19, v: 700 }) + p13("M60 326H580", "none", "var(--ink)", 2, `stroke-dasharray="4 7"`) + t13(320, 352, "den fjerde veggen", { s: 18, v: 600 }) + t13(320, 378, "publikum", { s: 18, v: 700, f: BLA13 }), "Stua i Et dukkehjem sett ovenfra. Bak til venstre er døra til Helmers arbeidsrom, bak til høyre døra til forstua med brevkassen. Det er også en dør på hver sidevegg. Publikum sitter foran, der den fjerde veggen mangler.", 600);
 // Ordbudsjettet for et kortsvar
 const budsjett13 = (() => { const D = [["Svar", 35, ROD13], ["Punkt 1", 85, BLA13], ["Punkt 2", 85, GRO13], ["Slutt", 45, OKER13]], k = 2.4; let x = 20; return ark13(640, 150, D.map(([n, v, f]) => { const w = v * k, u = r13(x, 30, w - 4, 58, f, 4) + t13(x + w / 2 - 2, 66, n, { s: 18, f: "#fff", v: 700 }) + t13(x + w / 2 - 2, 114, `${v} ord`, { s: 18 }); x += w; return u; }).join("") + t13(320, 142, "til sammen 250 ord", { s: 18, v: 700 }), "Et kortsvar på 250 ord fordelt på fire deler: svaret 35 ord, første punkt 85, andre punkt 85, avslutningen 45.", 580); })();
@@ -117,7 +117,8 @@ const LAAS13 = manus13([
   ["", "Han går med pakken ind i sit værelse og lukker døren efter sig."],
   ["NORA", "(med forvildede øjne, famler omkring, griber Helmers domino, slår den omkring sig og hvisker hurtigt, hæst og afbrudt) Aldrig se ham mere. Aldrig. Aldrig. Aldrig. […]"],
   ["", "Hun vil styrte ud igennem forstuen; i det samme river Helmer sin dør op og står der med et åbent brev i hånden."],
-  ["HELMER", "Nora!"], ["NORA", "(skriger højt) Ah –!"],
+  ["HELMER", "Nora!"], ["NORA", "(skriger højt) Ah –!"]]);
+const LAAS13B = manus13([
   ["HELMER", "Hvad er det? Ved du, hvad der står i dette brev?"],
   ["NORA", "Ja, jeg ved det. Lad mig gå! Lad mig komme ud!"],
   ["HELMER", "(holder hende tilbage) Hvor vil du hen?"], ["", "[…]"],
@@ -153,12 +154,7 @@ Finn én dør du har et forhold til. Det kan være døra til et klasserom, et ko
       `I november 1871 begynte den danske kritikeren Georg Brandes (1842–1927) en forelesningsrekke ved universitetet i København. Han mente at litteraturen i Norden hadde stivnet. Den drømte om fortida og handlet ikke om noe som angikk folk. En litteratur som lever, sa han, må *sette problemer under debatt*.
 
 Forfatterne tok ham på ordet. I de neste tjue årene kom det romaner og skuespill om ekteskap, penger, skole, sykdom, prester og klasse. Perioden heter *realismen*, og i Norden kalles den også *det moderne gjennombruddet*. I Norge regner vi den gjerne fra midten av 1850-årene, da Camilla Colletts *Amtmandens Døttre* kom, til rundt 1890.`,
-      { tab: [["Verk", "Forfatter", "Problemet"], ["Et dukkehjem (1879)", "Henrik Ibsen", "Hva er en gift kvinne som ikke er myndig?"], ["Garman & Worse (1880)", "Alexander L. Kielland", "Rike og fattige i samme kystby"], ["Gengangere (1881)", "Henrik Ibsen", "Løgner og sykdom som går i arv"], ["En folkefiende (1882)", "Henrik Ibsen", "Kan flertallet bestemme hva som er sant?"], ["Gift (1883)", "Alexander L. Kielland", "En skole som pugger i hjel"], ["Familien paa Gilje (1883)", "Jonas Lie", "Døtre som skal giftes bort fornuftig"], ["Bondestudentar (1883)", "Arne Garborg", "Hva klassereisen koster"], ["Vildanden (1884)", "Henrik Ibsen", "Tåler alle å høre sannheten?"], ["Constance Ring (1885)", "Amalie Skram", "Én seksualmoral for menn, en annen for kvinner"], ["Fra Kristiania-Bohêmen (1885)", "Hans Jæger", "Ekteskap, kristendom og ytringsfrihet"], ["Hellemyrsfolket (1887–1898)", "Amalie Skram", "En slekt i forfall, fortalt i fire romaner"]], t: "Elleve verk og det de satte under debatt." },
-      `Bjørnstjerne Bjørnson var med fra begynnelsen. *En fallit* (1875) handler om en forretningsmann som pynter på regnskapet. I 1903 ble han den første fra Norge som fikk Nobelprisen i litteratur.
-
-Prisen for å debattere kunne være høy. *Fra Kristiania-Bohêmen* ble beslaglagt med en gang den kom ut. Forfatteren ble dømt til fengsel og bot, og han mistet jobben som referent på Stortinget.
-
-### Slik kjenner du igjen en realistisk tekst
+      `### Slik kjenner du igjen en realistisk tekst
 
 - Handlingen er lagt til forfatterens egen tid.
 - Personene er vanlige mennesker som er formet av yrke, penger, familie og språk.
@@ -167,6 +163,10 @@ Prisen for å debattere kunne være høy. *Fra Kristiania-Bohêmen* ble beslagla
 - Detaljene er mange, konkrete og valgt med hensikt.
 
 Se på begynnelsen av *Et dukkehjem*. Nora kommer hjem med pakker, og et bybud bærer juletreet. «Femti øre», sier budet. «Der er en krone. Nej, behold det hele», svarer hun. På noen få sekunder har vi fått vite at det er jul, at handlingen foregår i samtida, at Nora har penger mellom hendene, og at hun er raus med dem. Ingen har forklart oss det.`,
+      { tab: [["Verk", "Forfatter", "Problemet"], ["Et dukkehjem (1879)", "Henrik Ibsen", "Hva er en gift kvinne som ikke er myndig?"], ["Garman & Worse (1880)", "Alexander L. Kielland", "Rike og fattige i samme kystby"], ["Gengangere (1881)", "Henrik Ibsen", "Løgner og sykdom som går i arv"], ["En folkefiende (1882)", "Henrik Ibsen", "Kan flertallet bestemme hva som er sant?"], ["Gift (1883)", "Alexander L. Kielland", "En skole som pugger i hjel"], ["Familien paa Gilje (1883)", "Jonas Lie", "Døtre som skal giftes bort fornuftig"], ["Bondestudentar (1883)", "Arne Garborg", "Hva klassereisen koster"], ["Vildanden (1884)", "Henrik Ibsen", "Tåler alle å høre sannheten?"], ["Constance Ring (1885)", "Amalie Skram", "Én seksualmoral for menn, en annen for kvinner"], ["Fra Kristiania-Bohêmen (1885)", "Hans Jæger", "Ekteskap, kristendom og ytringsfrihet"], ["Hellemyrsfolket (1887–1898)", "Amalie Skram", "En slekt i forfall, fortalt i fire romaner"]], t: "Elleve verk og det de satte under debatt." },
+      `Bjørnstjerne Bjørnson var med fra begynnelsen. *En fallit* (1875) handler om en forretningsmann som pynter på regnskapet. I 1903 ble han den første fra Norge som fikk Nobelprisen i litteratur.
+
+Prisen for å debattere kunne være høy. *Fra Kristiania-Bohêmen* ble beslaglagt med en gang den kom ut. Forfatteren ble dømt til fengsel og bot, og han mistet jobben som referent på Stortinget.`,
       { regel: `**Realisme er en skrivemåte.** Teksten ligner virkeligheten fordi forfatteren har valgt detaljer som får den til å gjøre det. Når du analyserer, skriver du om valgene.` },
       `### Naturalismen: arv og miljø
 
@@ -204,7 +204,9 @@ Ibsen begynner med rommet. Han bruker over hundre ord på stua før noen sier no
 *Retrospektiv teknikk* betyr at det avgjørende har hendt før stykket begynner. Lånet og den falske underskriften er mange år gamle. Handlingen består i at de blir avslørt.
 
 *Vendepunktet* er stedet der forholdet mellom personene snur. Finn det ved å spørre når noen slutter å gjøre det de har gjort til nå.`,
-      { f: LAAS13, t: "Fra tredje akt av Et dukkehjem (1879). Ordlyden følger Henrik Ibsens skrifter. En domino er en vid kappe til maskeball.", stor: true },
+      `Nå skal vi se fire minutter av tredje akt. Helmer har hentet brevet i kassen, men ikke lest det. Nora tror at hun må dø.`,
+      { f: LAAS13, t: "Fra tredje akt av Et dukkehjem (1879). En domino er en vid kappe til maskeball.", stor: true },
+      { f: LAAS13B, t: "Fortsettelsen. Ordlyden følger Henrik Ibsens skrifter.", stor: true },
       `Helmer låser døra med hendene mens munnen krever svar. Det er han som bestemmer om noen skal ut. Men se på den siste sceneanvisningen. Nora ser «ufravendt» på ham, altså uten å ta blikket vekk, og ansiktet stivner. Hun slutter å be. Fra nå av er det han som må forklare seg.`,
       { eks: `Fra det du ser, til det du mener`, los: ["*Observasjon:* Helmer låser forstuedøra mens han snakker. Nora har bedt om å få slippe ut to ganger.", "*Spørsmål:* Hvorfor viser Ibsen dette som en handling når Helmer kunne ha sagt «du blir her»?", "*Tolkning:* Låsen gjør et usynlig forhold synlig. Ekteskapet er et rom der den ene kan vri om nøkkelen.", "*Kontroll:* Stemmer det med resten? Ja: Den samme mannen har nøkkelen til brevkassen «altid»."] },
       `### Sluttscenen
@@ -243,9 +245,24 @@ Hvert avsnitt i hoveddelen bygger du av tre ledd:
 
 De samme tre leddene virker når oppgaven gjelder en reklame, et dikt eller et språktrekk. Er fortellingen i gang fra første setning, uten noen innledning, kan du skrive at den begynner *in medias res*, sitere åpningen og si hva det gjør med leseren. Et svar om *metaspråk*, altså språk om språk, trenger også et belegg.
 
-### Et budsjett`,
+### Les oppgaven som en bestilling
+
+En kortsvarsoppgave har nesten alltid tre deler: et verb, et faglig redskap og en sak. «Gjør rede for hvordan *scenerommet og replikkene* viser *maktforholdet*» ber deg om å forklare (verbet) ved hjelp av scenerom og replikker (redskapet) hvem som bestemmer (saken). Strek under de tre før du åpner vedlegget. De som bommer på kortsvaret, har ofte forstått teksten, men svart på noe annet enn det oppgaven spør om.
+
+Du kan for eksempel bli bedt om å
+
+- sammenligne form eller innhold i to korte tekster
+- gjøre rede for den retoriske situasjonen til en sakprosatekst, eller forklare hvordan appellformene er brukt
+- vise hvordan en person, naturen eller samfunnet er framstilt
+- beskrive særtrekk ved språket i en tekst
+- plassere en tekst i den tida den er skrevet i
+- reflektere over noe som gjelder språk, kultur og identitet
+
+Alt dette kommer i boka. Formen på svaret er den samme hver gang.`,
+      { tab: [["Åpning", "Vurdering"], ["Jeg har fått et utdrag fra et skuespill av Henrik Ibsen, som er en av Norges mest kjente forfattere.", "Sant, men uten svar. 18 ord brukt."], ["Ibsen bruker mange virkemidler i utdraget.", "Kan stå foran alle tekster som er skrevet."], ["Utdraget viser et ekteskap der den ene bestemmer hvem som får gå hvor.", "Svarer på oppgaven og lar leseren ane hvor resten går."]], t: "Tre måter å begynne på." },
+      `### Et budsjett`,
       { f: budsjett13, t: "Et kortsvar på 250 ord. Tallene er et forslag. Har du ett sterkt punkt, kan du bruke mer på det." },
-      `Legg svaret i den første eller andre setningen. Velg to punkter og la resten ligge. Fem virkemidler på 250 ord gir femti ord til hvert, og da rekker du bare å nevne dem.
+      `Legg svaret i den første eller andre setningen. Skriv så ett avsnitt om hvert punkt, og la det siste avsnittet være kort: Si hva punktene viser sammen, eller pek på noe som ikke passer helt inn. En oppsummering som gjentar åpningen, er bortkastet på så liten plass. Velg to punkter og la resten ligge. Fem virkemidler på 250 ord gir femti ord til hvert, og da rekker du bare å nevne dem.
 
 ### Den samme oppgaven, to svar
 
@@ -278,12 +295,40 @@ I den siste replikken begynner makten likevel å flytte seg. [5] Nora slutter å
       { les: "Morgenbladets anmelder", tekst: "Digteren maa stille Kravet i hele dets ubønhørlige Strenghed og Konsekvense uden Hensyn til – den jævne Hverdagslighed", av: "Usignert anmeldelse i Morgenbladet 10. desember 1879" },
       { les: "Fredrik Petersen", tekst: "Samfundet behøver den guddommelige Idealitet, behøver Troen paa det Godes og det Skjønnes Ide for at kunne bestaa.", av: "Aftenbladet, januar 1880. Petersen var teolog" },
       { les: "Gina Krog", tekst: "for os, som har ventet paa, at dette skulde siges, for os var det, da vi hørte [Bogens Ord om ‹det Vidunderlige›], som naar Festen begynder at ringes ind efter de mange Hverdage", av: "Aftenbladet 1880, undertegnet «G–g». Krog ble seinere en av lederne i kampen for stemmerett", f: kjede13("Tre målestokker", [["Kunsten", "Er det|konsekvent?", GRA13], ["Samfunnet", "Er det|oppbyggelig?", OKER13], ["Oss", "Er det|sant for oss?", GRO13]], false), t: "Tekstene er sitert etter innledningen til Et dukkehjem i Henrik Ibsens skrifter." },
-      `De tre leser den samme slutten og kommer til hvert sitt svar, fordi de måler med ulike ting. Å finne målestokken i en anmeldelse er ofte mer opplysende enn å finne ut om anmelderen likte stykket. Morgenbladet var en konservativ avis. At den forsvarte slutten, viser at man ikke uten videre kan slutte fra avisens politikk til anmelderens dom.` ],
+      `De tre leser den samme slutten og kommer til hvert sitt svar, fordi de måler med ulike ting. Å finne målestokken i en anmeldelse er ofte mer opplysende enn å finne ut om anmelderen likte stykket. Morgenbladet var en konservativ avis. At den forsvarte slutten, viser at man ikke uten videre kan slutte fra avisens politikk til anmelderens dom.
+
+Slike tekster kalles *resepsjon*: måten et verk er blitt mottatt på. I en tolkning er resepsjonen en kilde til tida, og den kan gi deg en motstander å diskutere med. Den er ikke bevis for hva teksten betyr. At mange ble sinte i 1880, viser først og fremst hva de tok for gitt.
+
+### Det vidunderlige
+
+Krog viser til «det vidunderlige». Ordet går igjen gjennom hele stykket, og leseren får vite hva Nora legger i det først til slutt. Da er brevet lest og brent, og Helmer har spurt hvordan han mistet kjærligheten hennes. Les replikkene langsomt, som et regnskap: Nora fører opp det hun ventet, og det hun fikk. Legg merke til hvem som nå har de lange replikkene, og hvem som får spørsmål. I låsescenen var det omvendt.`,
+      { les: "Fra tredje akt av «Et dukkehjem»", tekst: `**NORA:** Ja, det kan jeg godt. Det var iaften, da det vidunderlige ikke kom; for da så jeg, at du ikke var den mand, jeg havde tænkt mig.
+
+**HELMER:** Forklar dig nøjere; jeg begriber dig ikke.
+
+**NORA:** Jeg har ventet så tålmodigt nu i otte år; for, Herregud, jeg indså jo nok, at det vidunderlige kommer ikke sådan til hverdags. Så brød dette knusende ind over mig; og da var jeg så usvigelig viss på: nu kommer det vidunderlige. Da Krogstads brev lå derude, – aldrig faldt det mig med en tanke ind, at du kunde ville bøje dig under dette menneskes vilkår. Jeg var så usvigelig viss på, at du vilde sige til ham: gør sagen bekendt for hele verden. Og når det var sket –
+
+**HELMER:** Ja hvad så? Når jeg havde prisgivet min egen hustru til skam og skændsel –!
+
+**NORA:** Når det var sket, da tænkte jeg så usvigelig sikkert, at du vilde træde frem og tage alt på dig og sige: jeg er den skyldige.
+
+**HELMER:** Nora –!
+
+**NORA:** Du mener, at jeg aldrig vilde taget imod et sligt offer af dig? Nej, det forstår sig. Men hvad vilde mine forsikringer gælde ligeover for dine? – Det var det vidunderlige, som jeg gik og håbed på i rædsel. Og for at hindre det, var det, at jeg vilde ende mit liv.
+
+**HELMER:** Jeg skulde gladelig arbejde nætter og dage for dig, Nora, – bære sorg og savn for din skyld. Men der er ingen, som ofrer sin ære for den man elsker.
+
+**NORA:** Det har hundrede tusend kvinder gjort.
+
+**HELMER:** Å, du både tænker og du taler som et uforstandigt barn.
+
+**NORA:** Lad gå. Men du hverken tænker eller taler som den mand, jeg skal kunne slutte mig til.`, av: "Henrik Ibsen: Et dukkehjem (1879), etter Henrik Ibsens skrifter" } ],
       oppg: [
         { grad: 1, sp: `Hvem av de tre er for slutten, og hvem er imot?`, svar: `Morgenbladets anmelder og Gina Krog er for. Fredrik Petersen er imot.` },
         { grad: 2, sp: `Finn et bilde i teksten til Gina Krog og forklar det.`, svar: `Hun sammenligner replikken om det vidunderlige med klokker som ringer inn en høytid etter mange hverdager. Bildet sier at noe man lenge har ventet på, endelig begynner.` },
         { grad: 3, sp: `Hvilken av de tre bygger på et kunstsyn som realismen gjorde opprør mot? Begrunn med to ord fra teksten.`, svar: `Fredrik Petersen. Ordene «Idealitet» og «Skjønnes» viser at han vil at kunsten skal løfte leseren mot et ideal. Realismen ville vise det som er, også når det er stygt og uløst.` },
         { grad: 3, sp: `Krog skriver «for os» to ganger. Hvem er «os», og hva gjør gjentakelsen med avsenderen?`, svar: `«Os» er kvinnene som har ventet på at noen skulle si dette. Gjentakelsen gjør henne til talsperson for en gruppe. Hun låner styrke av de andre, og leseren må ta stilling til om hun eller han hører til.` },
+        { grad: 3, sp: `«Hvad vilde mine forsikringer gælde ligeover for dine?» Forklar hva Nora mener, og koble det til loven i 1879.`, svar: `Nora mener at ingen ville tro henne hvis hun sa sannheten og Helmer sa noe annet. Ordet til en mann veide tyngre. En gift kvinne var umyndig og kunne ikke ta økonomisk ansvar på egen hånd. Setningen viser at hun kjenner reglene for hvem som blir hørt, enda Helmer sier at hun ikke forstår samfunnet.` },
         { grad: 4, sp: `Skriv et kortsvar på 200–300 ord: Gjør rede for hvordan Petersen og Krog begrunner synet sitt på *Et dukkehjem*. Hva er de uenige om?`, svar: `Svaret bør komme raskt: De er uenige om hva litteraturen skal gjøre for samfunnet. Petersen begrunner med samfunnet som helhet: Det trenger troen på det gode og skjønne «for at kunne bestaa». Krog begrunner med en erfaring hos en gruppe. Vis hvordan ordvalget følger av dette: han har store, abstrakte ord med stor bokstav, hun har et bilde av kirkeklokker og hverdager. Et svært godt svar ser at begge låner språk fra religionen, men bruker det hver sin vei.` },
         { grad: 5, sp: `I dag spilles *Et dukkehjem* over hele verden. Skriv en anmeldelse på 150–200 ord av slutten, slik en leser i dag kunne skrevet den, og gjør målestokken din tydelig uten å si «min målestokk er».`, svar: `Anmeldelsen må ha en dom, en begrunnelse med minst én detalj fra teksten og et språk som avslører hva du verdsetter. Måler du med troverdighet, skriver du om hvor Nora skal sove den natta. Måler du med form, skriver du om lyden av en port vi aldri ser. La noen lese den og gjette målestokken. Klarer de det, har du lyktes.` }
       ] }
@@ -309,19 +354,33 @@ bok("norsk-13", { navn: "Norsk VG3", under: "Døra", fag: ["lesing", "skriving"]
 **Oppgavene** er merket med fem grader. På de øverste finnes det ofte flere gode svar. Da viser fasiten et forslag og hva som gjør det godt.`,
   ord: {
     "absurd teater": "drama fra 1950-årene der handling og språk går i ring",
+    "allvitende forteller": "forteller som kan være overalt og kjenne tankene til alle",
     "arv og miljø": "tanken om at mennesket formes av slekt og omgivelser. Sentral i naturalismen",
+    "besjeling": "når noe i naturen eller en ting får menneskelige trekk",
+    "denotasjon": "det et ord viser til",
     "dramatisk ironi": "når publikum vet mer enn en person på scenen",
     "episk teater": "teater som bryter innlevelsen så publikum skal tenke. Knyttet til Bertolt Brecht",
     "fjerde vegg": "den usynlige veggen mellom scenen og salen",
     "in medias res": "å begynne fortellingen midt i handlingen",
+    "konnotasjon": "det et ord vekker av følelser og tanker",
     "kortsvar": "sammenhengende svar på 200–300 ord på en avgrenset oppgave",
+    "ladd ord": "ord som bærer med seg en dom, positiv eller negativ",
     "metaspråk": "språk om språk",
+    "motiv": "det konkrete en tekst handler om: personer, steder, hendelser",
     "naturalisme": "retning i 1880-årene som viste mennesket styrt av arv, drifter og miljø",
+    "novellette": "liten novelle",
+    "observasjon": "noe som kan pekes på i en tekst",
     "parafrase": "gjenfortelling med egne ord",
     "realisme": "retning på 1800-tallet som satte problemer i samtida under debatt. Også en skrivemåte",
     "replikk": "det en person sier i et skuespill eller en fortelling",
+    "resepsjon": "måten et verk blir mottatt på",
+    "retrospeksjon": "tilbakeblikk i en fortelling",
     "retrospektiv teknikk": "når det avgjørende har hendt før handlingen begynner og avsløres underveis",
+    "ringkomposisjon": "når en tekst slutter slik den begynte",
     "sceneanvisning": "forfatterens beskrivelse av rom, bevegelser og lyder i et drama",
+    "synsvinkel": "hvem vi opplever handlingen sammen med",
+    "tema": "det en tekst sier noe om på et mer allment plan",
+    "tolkning": "begrunnet forslag til hva noe i en tekst kan bety",
     "umyndig": "uten rett til å inngå avtaler og råde over egne penger",
     "undertekst": "det en person mener uten å si det",
     "vendepunkt": "stedet i en handling der forholdet mellom personene snur",

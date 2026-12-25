@@ -267,7 +267,7 @@ Hvor mange som må være immune, kan regnes ut:
 $$\\text{terskel} = 1 - \\frac{1}{R_0}$$
 
 $R_0$ er hvor mange én smittet i gjennomsnitt smitter i en befolkning der ingen er immune.`,
-    { tab: [["Sykdom", "R₀", "Terskel"], ["influensa", "2", "50 %"], ["polio", "5–7", "80–86 %"], ["difteri", "6–7", "83–86 %"], ["meslinger", "12–18", "92–94 %"]] },
+    { tab: [["Sykdom", "R₀", "Terskel"], ["influensa", "2", "50 %"], ["polio", "5–7", "80–86 %"], ["difteri", "6–7", "83–86 %"], ["meslinger", "12–18", "92–94 %"]], t: "R₀ er anslag. Tallet varierer mellom befolkninger og situasjoner, og terskelen varierer med det." },
     `Dette er grunnen til at kravene er så ulike. Meslinger er blant de mest smittsomme sykdommene som finnes, og derfor må nesten alle være immune. Faller dekningen fra 95 til 90 %, er det nok til at utbrudd kan oppstå igjen.
 
 ### I Norge

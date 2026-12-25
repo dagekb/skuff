@@ -82,7 +82,7 @@ mRNA går ut til et **ribosom**. Der leses basene *tre og tre*. Hver treer heter
 
 I 1960 visste alle at det fantes en kode. Ingen kunne ett eneste ord av den. Marshall Nirenberg og Heinrich Matthaei hadde en enkel idé: Lag en melding med bare én bokstav, og se hva som kommer ut.
 
-De laget RNA av bare U og blandet det med innmaten fra knuste bakterier. Så delte de ut én merket aminosyre i hvert reagensrør, tjue rør i alt. Klokka tre natt til lørdag 27. mai 1961 satte Matthaei i gang det siste forsøket. Nitten rør ga ingenting. Det tjuende, med aminosyren fenylalanin, ga femhundre ganger så mye som kontrollen.
+De laget RNA av bare U og blandet det med innmaten fra knuste bakterier. Så delte de ut én merket aminosyre i hvert reagensrør, tjue rør i alt. Klokka tre natt til lørdag 27. mai 1961 satte Matthaei i gang det siste forsøket. Nitten rør ga ingenting. Det tjuende, med aminosyren fenylalanin, ga flere hundre ganger så mye som kontrollen.
 
 UUU betyr fenylalanin. Det var det første ordet, og fem år senere var alle 64 kjent.`,
     { f: F.bilde("kodontabell", { merk: ["UUU", "AUG"] }), t: "Hele ordlista. Ordet fra den natta er merket, og det er startordet AUG også." },

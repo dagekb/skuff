@@ -174,7 +174,7 @@ Er du for varm: Blodårene i huden utvider seg, slik at varme ledes ut. Svettekj
 
 Er du for kald: Blodårene i huden trekker seg sammen, slik at varmt blod holdes i kjernen. Musklene skjelver, og skjelving er muskelarbeid som ikke gjør annet enn å lage varme.
 
-Dette forklarer også to ting fra kapittel 5: hvorfor reinen kan ligge i tjue kuldegrader uten å øke stoffskiftet, og hvorfor den har problemer om sommeren. Pelsen er så god at den ikke kan kvitte seg med varme på vanlig vis. Rein svetter lite. De åpner munnen og puster raskt i stedet, og de søker opp mot snøfonner.
+Dette forklarer også to ting fra kapittel 5: hvorfor reinen kan ligge i sterk kulde uten at stoffskiftet må øke merkbart, og hvorfor den har problemer om sommeren. Pelsen er så god at den ikke kan kvitte seg med varme på vanlig vis. Rein svetter lite. De åpner munnen og puster raskt i stedet, og de søker opp mot snøfonner.
 
 ### Feber
 

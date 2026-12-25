@@ -344,7 +344,7 @@ Ikke les dette som en rangstige. En makrell svømmer hele livet uten å stoppe, 
 
 Reinen er bygd for kulde på flere måter samtidig: hule dekkhår som isolerer, tett underull, motstrømsveksling i beina, varmegjenvinning i nesa, og klauver som sprer vekten i snø og fungerer som spader når laven ligger under.
 
-Resultatet er at en rein kan ligge i tjue kuldegrader uten å øke stoffskiftet for å holde varmen. Til gjengjeld får den lett varmeproblemer om sommeren, og den søker opp mot snøfonner.
+Resultatet er at et voksent dyr med vinterpels kan ligge i sterk kulde uten at stoffskiftet må øke merkbart for å holde varmen. Til gjengjeld får den lett varmeproblemer om sommeren, og den søker opp mot snøfonner.
 
 ### Mat og kropp`,
     { f: F.bilde("dyretenner", { navn: true }), t: "Tenner formet av maten: kverne eller skjære." },
@@ -400,7 +400,7 @@ Rein er flokkdyr hele året, og om vinteren står de tett der det er mat å grav
 
 Alt dette er fornuftig atferd. Flokken gir varsling mot rovdyr, sporene gir lettere gange i dyp snø, og mineralene trengs. Men det er også atferd som flytter spytt, urin og avføring mellom individer.
 
-En sykdom som smitter gjennom munnen, i en flokk som lever slik, har gode kår. Det er ikke noe galt med dyrene. Det er en måte å leve på som har virket i tolv tusen år, og som nå virker mot dem.
+En sykdom som smitter gjennom munnen, i en flokk som lever slik, har gode kår. Det er ikke noe galt med dyrene. Det er en måte å leve på som har virket i ti tusen år, og som nå virker mot dem.
 
 ### Hva kroppen fortalte
 

@@ -154,7 +154,7 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
         D`$\frac{1}{x^2-1}=\frac{1}{2}\left(\frac{1}{x-1}-\frac{1}{x+1}\right)$`,
         D`$\frac{1}{2}\left[\ln(x-1)-\ln(x+1)\right]_2^3=\frac{1}{2}\left[\ln\left(\frac{x-1}{x+1}\right)\right]_2^3$. Begge uttrykkene er positive, så tallverditegnene kan sløyfes.`,
         D`$=\frac{1}{2}\left(\ln\left(\frac{1}{2}\right)-\ln\left(\frac{1}{3}\right)\right)=\frac{1}{2}\ln\left(\frac{3}{2}\right)\approx 0,20$`] },
-      D`Å samle logaritmene med $\ln(a)-\ln(b)=\ln\left(\frac{a}{b}\right)$ gjør nesten alltid slike svar penere og lettere å kontrollere. Se også på intervallet: Integranden er ikke definert i $\pm 1$, så grensene 0 og 3 ville vært ulovlige her, selv om formelen gir et tall.
+      D`Å samle logaritmene med $\ln(a)-\ln(b)=\ln\left(\frac{a}{b}\right)$ gjør nesten alltid slike svar penere og lettere å kontrollere. Se også på intervallet: Integranden er ikke definert i $\pm 1$, så grensene 0 og 3 ville vært ulovlige her, selv om formelen fint gir et tall da også.
 
       ### Et integral du får bruk for
       I kapittel 10 møter vi vekst som bremses av en øvre grense $B$. Da trenger vi $\int\frac{1}{y(B-y)}\,dy$. Oppsettet $1=a(B-y)+b\,y$ gir $a=\frac{1}{B}$ når $y=0$ og $b=\frac{1}{B}$ når $y=B$, så
