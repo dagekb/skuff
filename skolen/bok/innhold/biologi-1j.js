@@ -225,7 +225,7 @@ Planen er å flytte dyr fra sone 2, omkring hundre dyr i året over to til tre �
 
 Da denne boka ble skrevet, i desember 2026, var området fortsatt uten villrein. Arbeidet med gjerdene var i gang, og målet var å flytte de første dyrene senest vinteren 2027/2028.
 
-Nordfjella sone 1 har da vært tomt i over ti år.`,
+Nordfjella sone 1 har da vært tom i over ti år.`,
     { f: sakstidslinje(), t: "Saken fra første funn til planen om å sette dyra tilbake." },
     { visste: "Avstand og aksept", navn: "En undersøkelse", f: null },
     `I en spørreundersøkelse om uttaket fant forskerne et mønster: Aksepten for beslutningen økte med avstanden fra Nordfjella.

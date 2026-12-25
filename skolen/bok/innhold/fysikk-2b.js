@@ -197,7 +197,7 @@ $$S - mg\cos\alpha = \frac{mv^2}{r}$$
 
 Med $\alpha = 50°$ og $v = 0$ får du a) i eksempelet, og med $\alpha = 0$ får du b). Når én likning gir begge ytterpunktene, er det et godt tegn på at den er riktig. Slik kan du kontrollere mange uttrykk: Sett inn et tilfelle der du kjenner svaret, og se om det kommer ut.
 
-Legg også merke til at $S$ er størst nederst av *to* grunner. Farten er størst der, og hele tyngden peker rett bort fra sentrum. Skal du finne ut hvor en snor ryker eller et feste svikter, er det nederst du skal lete. Det gjelder både husker og klatretau.
+Legg også merke til at $S$ er størst nederst av *to* grunner. Farten er størst der, og hele tyngden peker rett bort fra sentrum. Skal du finne ut hvor en snor ryker eller et feste svikter, er det nederst du skal lete. Det gjelder husker, klatretau, lysekroner og alt annet som henger i noe og svinger fram og tilbake.
 
 ### To svar på samme spørsmål
 

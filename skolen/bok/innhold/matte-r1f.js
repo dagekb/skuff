@@ -25,7 +25,7 @@ BOKER["matte-r1"].mer = [...(BOKER["matte-r1"].mer || []), () => [
       Når en graf snur fra å stige til å synke, og ikke har noen knekk, må tangenten være vannrett akkurat der. Fortegnet til den deriverte forteller altså det meste. Vi trenger ikke å vite *hvor stor* den deriverte er for å finne formen på grafen, bare om den er over eller under null:`,
       { regel: D`- Er $f'(x)>0$ i et intervall, **stiger** $f$ der (er *voksende*).
         - Er $f'(x)<0$ i et intervall, **synker** $f$ der (er *avtakende*).
-        - Skifter $f'$ fra $+$ til $-$ i $x=a$, har $f$ et lokalt **toppunkt** der. Skifter $f'$ fra $-$ til $+$, er det et lokalt **bunnpunkt**.
+        - Er $f$ kontinuerlig i $x=a$, og skifter $f'$ fra $+$ til $-$ der, har $f$ et lokalt **toppunkt**. Skifter $f'$ fra $-$ til $+$, er det et lokalt **bunnpunkt**.
         - Er $f'(a)=0$ *uten* at fortegnet skifter, er det et **terrassepunkt**.`, navn: "Monotoni og ekstremalpunkter" },
       D`Den første linja virker selvsagt, men beviset krever en setning som ikke er med i R1 (middelverdisetningen). Vi godtar den. Å finne ut hvor en funksjon stiger og synker kalles å undersøke **monotonien**. Vi samler resultatet på en fortegnslinje, der hel strek er positivt og stiplet er negativt.`,
       { eks: D`Drøft monotonien til $f(x)=x^3-3x^2-9x+5$, og finn ekstremalpunktene.`, navn: "Med fortegnslinje", los: [
@@ -33,7 +33,7 @@ BOKER["matte-r1"].mer = [...(BOKER["matte-r1"].mer || []), () => [
         { t: D`Fortegnslinja har nullpunkter i $-1$ og 3:`, f: fortegn([-1, 3], [["x + 1", [-1, 1, 1], ["0"]], ["x − 3", [-1, -1, 1], ["", "0"]], ["f′(x)", [1, -1, 1], ["0", "0"]]]) },
         D`$f$ stiger for $x<-1$, synker for $-1<x<3$ og stiger for $x>3$.`,
         D`$y$-verdiene finner vi i $f$: $f(-1)=-1-3+9+5=10$ og $f(3)=27-27-27+5=-22$.`,
-        D`Toppunkt $(-1, 10)$ og bunnpunkt $(3, -22)$. Begge er bare lokale, for $f$ vokser over alle grenser når $x$ gjør det.`] },
+        D`Toppunkt $(-1, 10)$ og bunnpunkt $(3, -22)$. Begge er bare lokale, for $f(x)\to\infty$ når $x\to\infty$, og $f(x)\to-\infty$ når $x\to-\infty$.`] },
       { feil: D`$f'(x)=0$ gir $x=a$, så grafen har et topp- eller bunnpunkt der.`, rett: D`Ikke nødvendigvis. $f(x)=x^3$ har $f'(0)=0$, men $f'(x)=3x^2$ er positiv på begge sider. Grafen flater ut et øyeblikk og stiger videre. $f'(a)=0$ gir deg *kandidater*. Fortegnsskiftet avgjør.` },
       { rad: [
         { f: graf({ x: [-2, 2], y: [-3, 3], b: 230, h: 240, f: [{ f: x => x ** 3, farge: "bla" }], punkt: [{ x: 0, y: 0, farge: "rod" }] }), t: D`$x^3$: terrassepunkt, ingen topp eller bunn` },
@@ -81,7 +81,7 @@ BOKER["matte-r1"].mer = [...(BOKER["matte-r1"].mer || []), () => [
         D`Produktregelen: $f''(x)=-2e^{-x^2}+(-2x)(-2x)e^{-x^2}=(4x^2-2)e^{-x^2}$.`,
         D`$f''(x)=0$ gir $x^2=\frac{1}{2}$, så $x=\pm\frac{1}{\sqrt{2}}\approx\pm 0,71$. $4x^2-2$ skifter fortegn begge steder.`,
         D`$f\left(\pm\frac{1}{\sqrt{2}}\right)=e^{-\frac{1}{2}}\approx 0,61$. Kurven med formen til en klokke går fra å krumme oppover til å krumme nedover og tilbake igjen.`] },
-      { f: graf({ x: [-3, 3], y: [0, 1.5], stegY: .5, h: 210, f: [{ f: x => Math.exp(-x * x), farge: "bla" }], punkt: [{ x: -Math.SQRT1_2, y: Math.exp(-.5), farge: "rod" }, { x: Math.SQRT1_2, y: Math.exp(-.5), farge: "rod" }] }, M => tx(M.X(.85), M.Y(.68), "vendepunkt", { s: 15, f: "rod", a: "start" })), t: D`$f(x)=e^{-x^2}$. Kurver med denne formen beskriver høyden til mennesker, målefeil og mye annet.` }
+      { f: graf({ x: [-3, 3], y: [0, 1.5], stegY: .5, h: 210, f: [{ f: x => Math.exp(-x * x), farge: "bla" }], punkt: [{ x: -Math.SQRT1_2, y: Math.exp(-.5), farge: "rod" }, { x: Math.SQRT1_2, y: Math.exp(-.5), farge: "rod" }] }, M => tx(M.X(.85), M.Y(.68), "vendepunkt", { s: 15, f: "rod", a: "start" })), t: D`$f(x)=e^{-x^2}$. Kurver med denne formen beskriver hvordan høyder, målefeil og mye annet fordeler seg.` }
     ], oppg: [
       { grad: 1, sp: D`$f(x)=x^3-3x$. Finn $f''(x)$. Hvor krummer grafen oppover, og hvor krummer den nedover?`, svar: D`$f''(x)=6x$. Oppover for $x>0$, nedover for $x<0$. Vendepunkt i origo.` },
       { grad: 2, sp: D`Avgjør med $f''$ om $f(x)=x+\frac{4}{x}$ har topp- eller bunnpunkt for $x=2$ og $x=-2$.`, svar: D`$f'(x)=1-\frac{4}{x^2}$ er null begge steder. $f''(x)=\frac{8}{x^3}$. $f''(2)=1>0$: bunnpunkt $(2, 4)$. $f''(-2)=-1<0$: toppunkt $(-2, -4)$.` },
@@ -132,7 +132,7 @@ BOKER["matte-r1"].mer = [...(BOKER["matte-r1"].mer || []), () => [
         D`Normal: Stigningstallet er $-\frac{1}{5}$, så $y=4-\frac{1}{5}(x-4)=-\frac{1}{5}x+\frac{24}{5}$.`,
         D`Kontroll: Begge linjene går gjennom $(4, 4)$. $5\cdot 4-16=4$ og $-\frac{4}{5}+\frac{24}{5}=4$.`] },
       { feil: D`$f(x)=x^2-3x$ har $f'(x)=2x-3$. Tangenten i $x=4$ er $y=4+(2x-3)(x-4)$.`, rett: D`Det blir en andregradsfunksjon, og en tangent er en rett linje. Stigningstallet må være et *tall*. Sett $x=4$ inn i $f'(x)$ først: $f'(4)=5$.` },
-      D`Noen ganger er det tangeringspunktet som er ukjent. Oppgaven kan si at tangenten skal ha et bestemt stigningstall, at den skal være parallell med en linje, eller at den skal gå gjennom et punkt som *ikke* ligger på grafen. Da setter du navn på det du ikke vet, og lar oppgaven gi deg en likning. I GeoGebra kan du kontrollere med Tangent(P, f), som finner alle tangentene fra $P$ på én gang.`,
+      D`Noen ganger er det tangeringspunktet som er ukjent. Oppgaven kan si at tangenten skal ha et bestemt stigningstall, at den skal være parallell med en linje, eller at den skal gå gjennom et punkt som *ikke* ligger på grafen. Da setter du navn på det du ikke vet, og lar oppgaven gi deg en likning. Kontroller svaret i GeoGebra ved å tegne grafen og linjene du har funnet. Kommandoen Tangent(P, f) hjelper deg ikke her, for den gir bare tangenten til grafen der $x$ er den samme som i $P$.`,
       { eks: D`Fra punktet $P(1, -3)$ kan vi tegne to tangenter til parabelen $y=x^2$. Finn dem.`, navn: "Punktet ligger ikke på grafen", los: [
         D`Vi vet ikke hvor tangentene berører grafen, så vi kaller $x$-verdien der for $a$.`,
         D`Tangenten i $(a, a^2)$ er $y=a^2+2a(x-a)=2ax-a^2$.`,

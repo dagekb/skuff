@@ -82,9 +82,9 @@ BOKER["matte-r1"].mer = [...(BOKER["matte-r1"].mer || []), () => [
       **Numerisk:** Velg en liten $h$, og regn ut brøken med kalkulator eller datamaskin.`,
       { f: kode(["from math import sqrt", "", "for h in [1, 0.1, 0.01, -0.01, -0.1]:", "    brok = (sqrt(4 + h) - sqrt(4))/h", "    print(h, round(brok, 4))"], { ut: ["1 0.2361", "0.1 0.2485", "0.01 0.2498", "-0.01 0.2502", "-0.1 0.2516"] }), t: D`Med positive $h$ blir svaret litt for lite, med negative litt for stort.` },
       { tab: [["Metode", "Når den passer"], ["Geometrisk", "Du har bare en graf. Svaret er omtrentlig."], ["Algebraisk", "Du har et uttrykk og vil ha et eksakt svar."], ["Numerisk", "Du har måledata, eller et uttrykk som er vanskelig å derivere."]], t: "Tre metoder, tre bruksområder" },
-      D`Skrivemåten $f'(x)$ kommer fra Joseph-Louis Lagrange på 1700-tallet. Du vil også møte $\frac{dy}{dx}$, som Gottfried Wilhelm Leibniz innførte hundre år tidligere. Den minner om hvor den deriverte kommer fra: $\frac{\Delta y}{\Delta x}$, der endringene er blitt uendelig små. Fysikere skriver ofte $\frac{ds}{dt}$ for fart. Alle tre skrivemåtene betyr det samme, og på eksamen kan du møte alle.
+      D`Skrivemåten $f'(x)$ kommer fra Joseph-Louis Lagrange på 1700-tallet. Du vil også møte $\frac{dy}{dx}$, som Gottfried Wilhelm Leibniz innførte omtrent hundre år tidligere. Den minner om hvor den deriverte kommer fra: $\frac{\Delta y}{\Delta x}$, der endringene er blitt uendelig små. Fysikere skriver ofte $\frac{ds}{dt}$ for fart. Alle tre skrivemåtene betyr det samme, og på eksamen kan du møte alle.
 
-      Hvorfor bry seg med definisjonen når det finnes regler? Fordi reglene *kommer* fra den. I kapittel 5 skal vi bevise hver eneste derivasjonsregel, og hvert bevis starter med denne grenseverdien.`
+      Hvorfor bry seg med definisjonen når det finnes regler? Fordi reglene *kommer* fra den. I kapittel 5 skal vi bevise derivasjonsreglene, og alle bevisene bygger på denne grenseverdien.`
     ], oppg: [
       { grad: 2, sp: D`Finn $f'(x)$ fra definisjonen når $f(x)=5x^2+1$.`, svar: D`$f(x+h)-f(x)=10xh+5h^2$. Delt på $h$: $10x+5h\to 10x$.` },
       { grad: 3, sp: D`Bruk definisjonen til å finne $f'(3)$ når $f(x)=\frac{6}{x}$.`, svar: D`$\frac{6}{3+h}-2=\frac{6-2(3+h)}{3+h}=\frac{-2h}{3+h}$. Delt på $h$: $\frac{-2}{3+h}\to -\frac{2}{3}$.` },

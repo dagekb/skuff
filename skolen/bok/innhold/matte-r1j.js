@@ -61,7 +61,7 @@ BOKER["matte-r1"].mer = [...(BOKER["matte-r1"].mer || []), () => [
 /* ---------------------------------------------------------------- 10B */
   { navn: "Stigningen snudd på hodet", ferd: ["m12-omvendt-derivert"], antall: [1, 1, 1, 1, 1], inn: [
       D`I 1956 trakk breen seg tilbake 64 meter i året, ifølge modellen. Hvor lang tid brukte den på én meter? Det er lett: $\frac{1}{64}$ år, altså litt under seks døgn. Går du 64 meter på ett år, går du én meter på en sekstifiredel av et år. Du har nettopp derivert en omvendt funksjon. $R'(t)$ måles i meter per år. Den omvendte, $t(R)$, har vekstfarten målt i *år per meter*, og de to tallene er inverse. Akkurat slik er det med løpere også. Noen oppgir farten i kilometer per time, andre i minutter per kilometer, og stiger den ene, synker den andre.`,
-      { regel: D`Er $f(a)=b$ og $f'(a)\neq 0$, så er
+      { regel: D`La $f$ være deriverbar og ha en omvendt funksjon på et intervall. Er $f(a)=b$ og $f'(a)\neq 0$, så er
 
         $$\left(f^{-1}\right)'(b)=\frac{1}{f'(a)}$$
 
@@ -120,7 +120,7 @@ BOKER["matte-r1"].mer = [...(BOKER["matte-r1"].mer || []), () => [
       { f: kode(["def f(x):", "    return x**3 + x", "", "def omvendt(y):", "    a = -100", "    b = 100", "    while b - a > 0.000001:", "        m = (a + b)/2", "        if f(m) < y:", "            a = m", "        else:", "            b = m", "    return round((a + b)/2, 4)", "", "print(omvendt(10), omvendt(20), omvendt(-2))"], { ut: ["2.0 2.5917 -1.0"] }), t: D`Funksjonen omvendt(y) finner $f^{-1}(y)$ ved halvering. Den virker for alle voksende, kontinuerlige funksjoner når svaret ligger mellom $-100$ og 100.` },
       D`Programmet bygger på to ting du kjenner: Skjæringssetningen sier at løsningen ligger i det intervallet vi beholder, og monotonien sier at det bare er én. Uten monotonien kunne programmet funnet én løsning og latt som det var den eneste. Det er et godt eksempel på hvorfor vi beviser ting også når vi har en datamaskin: Beviset forteller når du kan stole på den.
 
-      I GeoGebra kan du skrive Inverter(f) i CAS for å finne forskriften når det går an. Men kontroller svaret mot definisjonsmengden, for programmet vet ikke hvilken del av grafen du mener når funksjonen må begrenses først. For grafen holder det å skrive Speil(f, y = x), og den virker også når det ikke finnes noen formel.`
+      I GeoGebra kan du skrive Invers(f) for å finne forskriften når det går an. Men kontroller svaret mot definisjonsmengden, for programmet vet ikke hvilken del av grafen du mener når funksjonen må begrenses først. For grafen holder det å skrive Speil(f, y = x), og den virker også når det ikke finnes noen formel.`
     ], oppg: [
       { grad: 1, sp: D`$f$ er voksende, har nullpunkt i $x=2$, går gjennom $(5, 9)$ og har den horisontale asymptoten $y=12$. Hva vet du om $f^{-1}$?`, svar: D`Den er voksende, skjærer $y$-aksen i $(0, 2)$, går gjennom $(9, 5)$ og har den vertikale asymptoten $x=12$.` },
       { grad: 3, sp: D`Vis at $f(x)=\frac{x+3}{x-1}$ er sin egen omvendte. For hvilke $a$ er $f(x)=\frac{x+a}{x-1}$ det?`, svar: D`$y(x-1)=x+a$ gir $x(y-1)=y+a$, så $x=\frac{y+a}{y-1}$. Samme forskrift for alle $a$. Bare $a=-1$ må utelates, for da er $f(x)=1$ konstant.` },
@@ -135,7 +135,7 @@ BOKER["matte-r1"].mer = [...(BOKER["matte-r1"].mer || []), () => [
         D`$z(700)=-\frac{1}{0,12}\ln(0,691)\approx 3,08$ km.`,
         D`Direkte: $z'(p)=-\frac{1}{0,12p}$, så $z'(700)\approx -0,0119$ km per hPa, altså omtrent 12 meter lavere for hver hPa trykket øker.`,
         D`Med regelen: $p'(z)=-0,12p=-84$ hPa per km, og $\frac{1}{-84}\approx -0,0119$. Samme svar.`,
-        D`Tolkning: Kommer det et lavtrykk på 10 hPa mens klatreren sover, viser klokka 120 meter for høyt om morgenen.`] },
+        D`Tolkning: Faller lufttrykket med 10 hPa mens klatreren sover, viser klokka 120 meter for høyt om morgenen.`] },
       { rad: [
         { f: graf({ x: [0, 9], y: [0, 1100], stegY: 200, b: 280, h: 230, xnavn: "z", ynavn: "p (hPa)", f: [{ f: z => 1013 * Math.exp(-.12 * z), farge: "bla" }], punkt: [{ x: 3.08, y: 700, farge: "rod" }] }), t: "Trykket som funksjon av høyden" }, { f: graf({ x: [300, 1100], y: [0, 10], steg: 200, stegY: 2, b: 280, h: 230, xnavn: "p", ynavn: "z (km)", f: [{ f: p => -Math.log(p / 1013) / .12, fra: 305, til: 1013, farge: "gronn" }], punkt: [{ x: 700, y: 3.08, farge: "rod" }] }), t: "Høyden som funksjon av trykket" }], t: "Klokka måler p og viser z." },
       D`Siste linje viser hvorfor det er verdt å derivere den omvendte. Klokka gjør ikke feil. Den bruker en riktig funksjon med feil forutsetning, nemlig at trykket ved havet er 1013 hPa. Derfor skal en klatrer stille inn klokka hver gang hun står et sted med kjent høyde. Du har sett mønsteret før: Breen fulgte også en riktig utregning, helt til forutsetningen sviktet.
@@ -152,7 +152,7 @@ BOKER["matte-r1"].mer = [...(BOKER["matte-r1"].mer || []), () => [
       { grad: 3, sp: UTEN + D`$f(x)=x^5+2x+1$. Forklar hvorfor $f^{-1}$ finnes, og finn $\left(f^{-1}\right)'(4)$.`, svar: D`$f'(x)=5x^4+2>0$. $f(1)=4$ og $f'(1)=7$, så svaret er $\frac{1}{7}$.` },
       { grad: 3, sp: MED + D`Massen til en kylling er $m(t)=40\cdot 1,09^t$ gram etter $t$ dager. Finn en funksjon som gir alderen når du kjenner massen, og bruk den på 250 g og 500 g. Hvorfor er forskjellen lik fordoblingstiden?`, svar: D`$t(m)=\frac{\ln(m/40)}{\ln(1,09)}$. $t(250)\approx 21,3$ og $t(500)\approx 29,3$ dager. Når massen dobles, øker telleren med $\ln(2)$. Forskjellen er derfor $\frac{\ln(2)}{\ln(1,09)}\approx 8,0$ dager, altså fordoblingstiden.` },
       { grad: 4, sp: UTEN + D`$f(x)=x+\frac{1}{x}$ for $x>0$. Vis at $f$ ikke har noen omvendt funksjon, men at den har det for $x\geq 1$. Finn forskriften.`, svar: D`$f(2)=f\left(\frac{1}{2}\right)=2,5$. $f'(x)=1-\frac{1}{x^2}>0$ for $x>1$. $x^2-yx+1=0$ gir $x=\frac{y\pm\sqrt{y^2-4}}{2}$. Produktet av røttene er 1, så den som er minst 1, har pluss: $f^{-1}(x)=\frac{x+\sqrt{x^2-4}}{2}$, $x\geq 2$.` },
-      { grad: 5, sp: UTEN + D`La $f$ være deriverbar og voksende med $f(0)=0$ og $f'(x)=1+(f(x))^2$. Vis at den omvendte $g$ har $g'(x)=\frac{1}{1+x^2}$. Hvor bratt er $g$ på det meste?`, svar: D`$g'(x)=\frac{1}{f'(g(x))}=\frac{1}{1+(f(g(x)))^2}=\frac{1}{1+x^2}$. Størst for $x=0$, der stigningstallet er 1.` }
+      { grad: 5, sp: UTEN + D`La $f$ være deriverbar på et intervall rundt 0, med $f(0)=0$ og $f'(x)=1+(f(x))^2$. Forklar at $f$ har en omvendt funksjon $g$. Vis at $g'(x)=\frac{1}{1+x^2}$. Hvor bratt er $g$ på det meste?`, svar: D`$f'(x)\geq 1>0$, så $f$ er voksende og har en omvendt. $g'(x)=\frac{1}{f'(g(x))}=\frac{1}{1+(f(g(x)))^2}=\frac{1}{1+x^2}$. Størst for $x=0$, der stigningstallet er 1.` }
     ] }
   ],
   sam: [

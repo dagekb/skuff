@@ -81,7 +81,7 @@ BOKER["matte-r1"].mer = [...(BOKER["matte-r1"].mer || []), () => [
       Egne notater er lov på del 2. Lag dem selv, og lag dem korte. Det meste av nytten ligger i arbeidet med å velge ut. To ark med regler, ett eksempel til hver metode og en huskeliste for hva et svar skal inneholde, er bedre enn en perm du må lete i.`
     ], oppg: [
       { grad: 1, sp: D`En del 1 har 42 poeng, og du vil ha 20 minutter til kontroll. Hvor mange minutter har du per poeng? Hva betyr det for en oppgave på 3 poeng?`, svar: D`$\frac{160}{42}\approx 3,8$ minutter per poeng, altså 11–12 minutter.` },
-      { grad: 2, sp: UTEN + D`Anslå $\ln(10)$ når du vet at $\ln(2)\approx 0,693$ og $\ln(5)\approx 1,609$. Anslå så $\ln(8)$ og $\ln(2,5)$.`, svar: D`$\ln(10)=\ln(2)+\ln(5)\approx 2,302$. $\ln(8)=3\ln(2)\approx 2,079$. $\ln(2,5)=\ln(5)-\ln(2)\approx 0,916$.` },
+      { grad: 2, sp: UTEN + D`Anslå $\ln(10)$ når du vet at $\ln(2)\approx 0,693$ og $\ln(5)\approx 1,609$. Anslå så $\ln(8)$ og $\ln(2,5)$.`, svar: D`$\ln(10)=\ln(2)+\ln(5)\approx 0,693+1,609=2,302$. $\ln(8)=3\ln(2)\approx 2,079$. $\ln(2,5)=\ln(5)-\ln(2)\approx 0,916$.` },
       { grad: 4, sp: UTEN + D`Skisser grafen til $f(x)=xe^{-x}$ uten kalkulator. Finn nullpunkt, ekstremalpunkt, vendepunkt og hva som skjer når $x\to\infty$. Bruk at $e\approx 2,7$.`, svar: D`Nullpunkt $x=0$. $f'(x)=(1-x)e^{-x}$: toppunkt $\left(1, \frac{1}{e}\right)\approx(1;\ 0,37)$. $f''(x)=(x-2)e^{-x}$: vendepunkt $\left(2, \frac{2}{e^2}\right)\approx(2;\ 0,27)$. $f(x)\to 0$ når $x\to\infty$, og $f(x)\to-\infty$ når $x\to-\infty$.` }
     ] },
 /* ---------------------------------------------------------------- 13C */
@@ -196,7 +196,7 @@ BOKER["matte-r1"].mer = [...(BOKER["matte-r1"].mer || []), () => [
       D`Nå kan du bruke egne notater på papir, trykte hjelpemidler og en enkel vitenskapelig kalkulator. Du har to timer. Del 2 har 24 poeng. Les hele settet først. Oppgavene er uavhengige av hverandre, så du kan begynne med den du liker best. Regn omtrent fem minutter per poeng.
 
       Skriv opp uttrykket du taster inn, og ikke bare svaret. Da kan den som retter, se hva du har gjort, og du kan selv finne en tastefeil. Rund av først i det siste svaret, og oppgi enhet når størrelsen har en. Trenger du en graf for å se hva som skjer, så lag en rask skisse med tre–fire regnede punkter. Den behøver ikke være pen for å være nyttig.`,
-      { eks: D`Kalkulatoren viser 0,0145 når du taster $\frac{1}{1+68}$. Hvorfor bør du skrive ned mer enn det?`, navn: "Vis hva du taster", los: [
+      { eks: D`Du taster $\frac{1}{1+68}$ og skriver bare 0,0145 på arket. Hvorfor bør du skrive ned mer enn det?`, navn: "Vis hva du taster", los: [
         D`Skriv $\frac{1}{1+68}=\frac{1}{69}\approx 0,0145$. Da ser leseren hvor tallet kommer fra.`,
         D`Bruk brøken, ikke 0,0145, i neste utregning. $800\cdot\frac{1}{69}\approx 11,59$, mens $800\cdot 0,0145=11,6$. Her er forskjellen liten, men i en potens kan den bli stor.`] },
       D`### Oppgave 1 (6 poeng)
@@ -208,7 +208,7 @@ BOKER["matte-r1"].mer = [...(BOKER["matte-r1"].mer || []), () => [
 
       **a)** Hvor mange boliger hadde varmepumpe da $t=0$? Hvilket tall nærmer modellen seg på lang sikt?
 
-      **b)** Når er halvparten av dette tallet nådd?
+      **b)** Når har antallet nådd halvparten av det modellen nærmer seg?
 
       **c)** For modellen gjelder $N'=0,35\cdot N\cdot\left(1-\frac{N}{2400}\right)$. Bruk formelen til å vise at vekstfarten er størst når $N=1200$, og finn hvor stor den er.
 
@@ -357,8 +357,8 @@ BOKER["matte-r1"].mer = [...(BOKER["matte-r1"].mer || []), () => [
       D`Breen snudde en gang til. På 23 år har fronten trukket seg 779 meter tilbake. I 2019 passerte den 2967 meter, taket i den logistiske modellen. I 2026 lå den 3152 meter innenfor stedet fra 1900. Det var aldri noe tak.
 
       Forklaringen ligger i regnskapet for snø og smelting, massebalansen, som NVE har målt siden 1962.`,
-      { tab: [["Periode", "Snitt per år", "Fronten"], ["1962–1993", "+0,23 m", "trekker seg tilbake, så stopper den"], ["1988–2000", "+0,42 m", "går fram"], ["2001–2025", "−0,22 m", "trekker seg tilbake"]], t: "Massebalansen på Nigardsbreen i meter vann. Regnet ut fra NVEs årlige tall." },
-      D`Den første raden ser merkelig ut. Breen la på seg i snitt, og likevel trakk fronten seg tilbake i mange av disse årene. Grunnen er at det tar mange år før snø som faller øverst, merkes nede ved fronten. Rundt 1970 svarte fronten fortsatt på årene før 1962. Etter 2000 er regnskapet negativt, mest fordi mer is smelter om sommeren enn før.`,
+      { tab: [["Periode", "Snitt per år", "Fronten"], ["1962–1988", "+0,07 m", "trekker seg tilbake, så stopper den"], ["1989–2000", "+0,57 m", "går fram"], ["2001–2025", "−0,22 m", "trekker seg tilbake fra 2003"]], t: "Massebalansen på Nigardsbreen i meter vann. Regnet ut fra NVEs årlige tall." },
+      D`Den første raden ser merkelig ut. Regnskapet gikk i pluss, og likevel trakk fronten seg over 800 meter tilbake. En viktig grunn er at det tar mange år før det som skjer øverst på breen, merkes nede ved fronten. Rundt 1970 svarte fronten fortsatt på årene før 1962. Etter 2000 er regnskapet negativt, mest fordi mer snø og is smelter om sommeren enn før.`,
       { eks: D`Fronten gikk fra 2373 m i 2003 til 3152 m i 2026. Hvor ligger den i 2040?`, navn: "To måter å spå på", los: [
         D`Farten i perioden er $\frac{3152-2373}{23}\approx 33,9$ meter per år.`,
         D`**Slik mange skriver:** «I 2040 er $R=3152+14\cdot 33,9\approx 3626$ m.»`,
@@ -374,7 +374,7 @@ BOKER["matte-r1"].mer = [...(BOKER["matte-r1"].mer || []), () => [
 
       Her er svaret: **En modell sier ikke hva som vil skje. Den sier hva som følger av det du antar.** Det høres kanskje mindre ut enn man håpet på. Men det er mer enn det ser ut til. En modell kan sammenligne framtider. Den kan si hva som må til for at noe skal skje, og hva som må til for å unngå det. Den kan fortelle hvilken antakelse som betyr mest, og dermed hva det er viktigst å måle.
 
-      I 2025 regnet en gruppe forskere på hele Jostedalsbreen. Fram til 2100 kan den miste mellom 12 og 74 prosent av volumet. Spennet er stort, men ikke fordi noen har regnet slurvete. En del av det kommer av at klimamodellene er ulike. Resten kommer av at forskerne har latt én størrelse stå åpen: hvor mye klimagass vi slipper ut. Den kan ingen derivere seg fram til.`,
+      I 2025 regnet en gruppe forskere på hele Jostedalsbreen. Fram til 2100 kan den miste mellom 12 og 74 prosent av volumet. Spennet er stort, men ikke fordi noen har regnet slurvete. Mye av det kommer av at klimamodellene er uenige, særlig om nedbøren. I tillegg har forskerne latt én størrelse stå åpen: hvor mye klimagass vi slipper ut. Den kan ingen derivere seg fram til.`,
       { f: F.svg(560, 190, (() => { const X = v => 60 + v * 4.7, B = (y, a, b, f, t) => `<rect x="${n1(X(a))}" y="${y}" width="${n1(X(b) - X(a))}" height="26" rx="5" fill="${FARGE[f]}" fill-opacity=".5" stroke="${FARGE[f]}" stroke-width="2"/>` + F.tx(X(0) + 4, y - 7, t, { s: 17, a: "start" }) + F.tx(X(a) - 6, y + 19, a + " %", { s: 17, a: "end" }) + F.tx(X(b) + 6, y + 19, b + " %", { s: 17, a: "start" }); return B(34, 12, 74, "bla", "middels utslipp (RCP4.5)") + B(98, 53, 74, "rod", "høye utslipp (RCP8.5)") + F.linje(X(0), 144, X(102), 144, { b: 2 }) + [0, 25, 50, 75, 100].map(v => F.linje(X(v), 140, X(v), 149, { b: 2 }) + F.tx(X(v), 168, v + " %", { s: 16 })).join(""); })(), { alt: "Beregnet tap av is fra Jostedalsbreen fram til 2100: 12 til 74 prosent ved middels utslipp og 53 til 74 prosent ved høye utslipp", maks: 620 }), t: "Hvor mye av volumet Jostedalsbreen kan miste fram til 2100. Resultatene fra én klimamodell som forskerne mente var urealistisk, er ikke med. Kilde: Åkesson mfl., The Cryosphere, 2025." },
       { gjor: D`Skriv en siste lapp, og legg den i en konvolutt du åpner i 2040. Skriv ned hvor du tror fronten ligger da, som et tall og et spenn. Skriv hvilken modell du har brukt, hvilke målinger den bygger på, og hva du antar. Skriv til slutt hva som ville fått deg til å skifte mening underveis.
 

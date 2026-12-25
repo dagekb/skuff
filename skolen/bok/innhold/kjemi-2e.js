@@ -24,7 +24,7 @@ Salpetersyre er en sterk syre. Alt i den er enkelt: Hvert molekyl gir fra seg pr
 
 $$\\text{HA} + \\text{H}_2\\text{O} \\,\\text{⇌}\\, \\text{A}^- + \\text{H}_3\\text{O}^+$$ $$K_a = \\dfrac{[\\text{A}^-] \\cdot [\\text{H}_3\\text{O}^+]}{[\\text{HA}]}$$
 
-Konstanten heter **syrekonstanten**. Den er en likevektskonstant som alle andre og endrer seg bare med temperaturen. Om du har mye eller lite syre, i eddik eller i sylteagurk, er den den samme. Tallene er små og tungvinte, så vi bruker ofte pKₐ = −lg Kₐ. Den virker som pH: **Lav pKₐ betyr sterk syre.**`,
+Konstanten heter **syrekonstanten**. Den er en likevektskonstant som alle andre og endrer seg bare med temperaturen. Om du har mye eller lite syre, i eddik eller i sylteagurk, er tallet likt. Tallene er små og tungvinte, så vi bruker ofte pKₐ = −lg Kₐ. Den virker som pH: **Lav pKₐ betyr sterk syre.**`,
     { tab: [["Syre", "Formel", "Kₐ", "pKₐ"], ["flussyre", "HF", "6,8 · 10⁻⁴", "3,17"], ["metansyre", "HCOOH", "1,8 · 10⁻⁴", "3,75"], ["etansyre", "CH₃COOH", "1,7 · 10⁻⁵", "4,76"], ["ammonium", "NH₄⁺", "5,6 · 10⁻¹⁰", "9,25"]], t: "Verdier ved 25 °C. Maursyre er et gammelt navn på metansyre." },
     `### pH i en svak syre
 

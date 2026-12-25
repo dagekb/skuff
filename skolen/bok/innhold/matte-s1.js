@@ -387,7 +387,7 @@ bok("matte-s1", { navn: "Matte S1", under: "Matematikk for samfunn og økonomi",
         D`Produktregelen baklengs: $\lg(x(x-3))=1$. Definisjonen: $x(x-3)=10^1=10$.`,
         D`$x^2-3x-10=0$ gir $x=5$ eller $x=-2$.`,
         D`$x=-2$ er ikke større enn 3, så den må forkastes. Løsningen er $x=5$. Kontroll: $\lg(5)+\lg(2)=\lg(10)=1$.`] },
-      { f: graf({ x: [-3, 9], y: [-3, 3], steg: 1, h: 235, f: [{ f: x => x > 3 ? Math.log10(x) + Math.log10(x - 3) : NaN, navn: "lg(x) + lg(x − 3)", navnX: 6.4, ved: 1, farge: "bla", dx: -6, dy: -6 }, { f: x => x * (x - 3) > 0 && x < 0 ? Math.log10(x * (x - 3)) : NaN, stiplet: true, farge: "oransje", navn: "lg(x(x − 3))", navnX: -1.4, ved: 1, dx: 60, dy: -8 }, { f: () => 1, stiplet: true, farge: "graa" }], punkt: [{ x: 5, y: 1, navn: "x = 5", dx: 20, dy: 20 }, { x: -2, y: 1, hul: true, farge: "oransje" }] }), t: D`Den blå kurven finnes bare for $x>3$. Uttrykket $\lg(x(x-3))$ finnes også for negative $x$ (stiplet), og det er der den falske løsningen $x=-2$ kommer fra.` },
+      { f: graf({ x: [-3, 9], y: [-3, 3], steg: 1, h: 235, f: [{ f: x => x > 3 ? Math.log10(x) + Math.log10(x - 3) : NaN, navn: "lg(x) + lg(x − 3)", navnX: 6.4, ved: 1, farge: "bla", dx: -6, dy: -6 }, { f: x => x * (x - 3) > 0 && x < 0 ? Math.log10(x * (x - 3)) : NaN, stiplet: true, farge: "oransje", navn: "lg(x(x − 3))", navnX: -1.4, ved: 1, dx: 8, dy: -14 }, { f: () => 1, stiplet: true, farge: "graa" }], punkt: [{ x: 5, y: 1, navn: "x = 5", dx: 20, dy: 20 }, { x: -2, y: 1, hul: true, farge: "oransje" }] }), t: D`Den blå kurven finnes bare for $x>3$. Uttrykket $\lg(x(x-3))$ finnes også for negative $x$ (stiplet), og det er der den falske løsningen $x=-2$ kommer fra.` },
       D`Hvorfor dukker det opp en falsk løsning når alle stegene så riktige ut? Fordi ett av stegene bare går én vei. Er $\lg(x)+\lg(x-3)=1$, så *må* $\lg(x(x-3))=1$. Men det motsatte er ikke sikkert: $x=-2$ gjør produktet $x(x-3)$ positivt, selv om begge faktorene er negative. Vi har fått med et tall som passer i den nye likningen, men ikke i den gamle. Det samme skjer når du opphøyer begge sider av en likning i andre: Fra $x=3$ får du $x^2=9$, og den har også løsningen $-3$. I kapittel 9 får du symboler for dette, $\Rightarrow$ og $\Leftrightarrow$. Foreløpig holder det å vite at **kontrollen er en del av løsningen**, ikke pynt.`,
       { eks: D`Løs likningen $2\ln(x)=\ln(x+6)$.`, navn: "Logaritme på begge sider", los: [
         D`Krav: $x>0$. (Da er $x+6$ også positiv.)`,
@@ -412,9 +412,9 @@ bok("matte-s1", { navn: "Matte S1", under: "Matematikk for samfunn og økonomi",
     ] },
 /* ---------------------------------------------------------------- 1F */
   { navn: "Skritt som ganger", ferd: ["m12-logaritmer-bruk"], antall: [0, 0, 1, 1, 1], inn: [
-      D`Ett bord i samtale lager omtrent 58 desibel midt i lokalet. Lørdag kveld er det sju bord. Blir det da $7\cdot 58=406$ desibel? Heldigvis ikke. En rakettoppskyting på nært hold er under 200. Desibel er en skala der hvert skritt betyr å *gange*, og slike skalaer har egne regneregler.
+      D`Ett bord i samtale lager omtrent 58 desibel midt i lokalet. Lørdag kveld er det sju bord. Blir det da $7\cdot 58=406$ desibel? Heldigvis ikke. Et jetfly som tar av like ved, er på rundt 140. Desibel er en skala der hvert skritt betyr å *gange*, og slike skalaer har egne regneregler.
 
-      Vi bruker dem når størrelsene spenner over så mange tierpotenser at vanlige tall blir ubrukelige. Den svakeste lyden et menneske hører, har intensiteten $I_0=10^{-12}$ watt per kvadratmeter. En lyd som gjør vondt, er over tusen milliarder ganger sterkere.`,
+      Vi bruker dem når størrelsene spenner over så mange tierpotenser at vanlige tall blir ubrukelige. Den svakeste lyden et menneske hører, har intensiteten $I_0=10^{-12}$ watt per kvadratmeter. En lyd som gjør vondt, er omkring tusen milliarder ganger sterkere.`,
       { regel: D`**Lydnivå** i desibel: $L=10\cdot\lg\left(\frac{I}{10^{-12}}\right)$
 
         **Surhet:** $\text{pH}=-\lg(c)$, der $c$ er konsentrasjonen av hydrogenioner i mol per liter

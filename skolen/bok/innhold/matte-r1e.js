@@ -16,15 +16,15 @@ BOKER["matte-r1"].mer = [...(BOKER["matte-r1"].mer || []), () => [
   inn: [
     D`Ingen snekker lager en ny hammer hver gang det skal slås inn en spiker. Hittil har du derivert med definisjonen, og det virker alltid, men det tar tid. I dette kapitlet lager vi verktøykassa. Vi bruker definisjonen *én* gang på hver type funksjon, og etterpå har vi en regel som kan brukes for alltid.
 
-    Du kommer til å bruke reglene hver eneste time resten av året. Derfor må de sitte. Men i R1 skal du også kunne svare på hvorfor de er sanne, og på eksamen kan du bli bedt om å bevise en av dem. Les bevisene med blyant i hånda. De er korte, og alle har samme oppskrift: Skriv opp brøken fra definisjonen, form den om, og la $h$ gå mot null.`],
+    Du kommer til å bruke reglene hver eneste time resten av året. Derfor må de sitte. Men i R1 skal du også kunne svare på hvorfor de er sanne, og på eksamen kan du bli bedt om å bevise en av dem. Les bevisene med blyant i hånda. De er korte, og de fleste har samme oppskrift: Skriv opp brøken fra definisjonen, form den om, og la $h$ gå mot null.`],
   del: [
 /* ---------------------------------------------------------------- 5A */
   { navn: "Potensregelen", ferd: ["m12-potensregelen"], antall: [1, 1, 2, 1, 2], inn: [
       { f: rektangel({ u: "x", v: "x", du: "h", dv: "h", a: "x²", c: "xh", d: "xh", e: "h²", w: 150, h: 150, dw: 34, dh: 34 }), t: D`Et kvadrat med side $x$ som vokser med $h$ på begge sidene` },
-      D`Når siden i et kvadrat øker fra $x$ til $x+h$, kommer det til to striper på $xh$ og en liten rute på $h^2$. Arealet endrer seg med $2xh+h^2$. Deler vi på $h$, får vi $2x+h$, og når $h$ går mot null, blir det $2x$. Den lille ruta forsvinner i grensen, for den er liten i *begge* retninger. Gjør du det samme med en kube, kommer det til tre plater på $x^2h$, og den deriverte av $x^3$ blir $3x^2$. Mønsteret kan vi bevise for alle hele eksponenter på én gang.`,
+      D`Når siden i et kvadrat øker fra $x$ til $x+h$, kommer det til to striper på $xh$ og en liten rute på $h^2$. Arealet endrer seg med $2xh+h^2$. Deler vi på $h$, får vi $2x+h$, og når $h$ går mot null, blir det $2x$. Den lille ruta forsvinner i grensen, for den er liten i *begge* retninger. Gjør du det samme med en kube, kommer det til tre plater på $x^2h$, og den deriverte av $x^3$ blir $3x^2$. Mønsteret kan vi bevise for alle positive hele eksponenter på én gang.`,
       { regel: D`$$(x^r)'=r\cdot x^{r-1}$$
 
-        gjelder for alle reelle tall $r$ (med $x>0$ når $r$ ikke er et helt tall). Dessuten er
+        gjelder for alle reelle tall $r$. Er $r$ ikke et helt tall, må $x>0$. Er $r$ negativ, må $x\neq 0$. Dessuten er
 
         - $(k\cdot f(x))'=k\cdot f'(x)$
         - $(f(x)+g(x))'=f'(x)+g'(x)$
@@ -136,7 +136,7 @@ BOKER["matte-r1"].mer = [...(BOKER["matte-r1"].mer || []), () => [
 
       $$(x^r)'=e^{r\ln(x)}\cdot\frac{r}{x}=x^r\cdot\frac{r}{x}=r\cdot x^{r-1}$$
 
-      Én linje, og den dekker røtter, brøker og $x^{\sqrt{2}}$.`,
+      Én linje, og den dekker røtter, brøker og $x^{\sqrt{2}}$. Er eksponenten et negativt helt tall, gjelder regelen også for $x<0$. Det får du ved å skrive $x^{-n}=\left(x^n\right)^{-1}$ og bruke kjerneregelen.`,
       { eks: D`Deriver $f(x)=3e^{-0,5x}$, $g(x)=\ln(x^2+1)$ og $h(x)=\ln(5x)$.`, navn: "Med kjerne", los: [
         D`$f$: Kjernen er $-0,5x$. $f'(x)=3e^{-0,5x}\cdot(-0,5)=-1,5e^{-0,5x}$. Eksponenten står urørt.`,
         D`$g$: Kjernen er $x^2+1$. $g'(x)=\frac{1}{x^2+1}\cdot 2x=\frac{2x}{x^2+1}$.`,
@@ -257,7 +257,7 @@ BOKER["matte-r1"].mer = [...(BOKER["matte-r1"].mer || []), () => [
       { f: kode(["from math import exp", "", "def f(x):", "    return x**2*exp(3*x)", "", "def df(x):", "    return x*(3*x + 2)*exp(3*x)", "", "h = 0.000001", "for x in [-1, 0.5, 1]:", "    brok = (f(x + h) - f(x))/h", "    print(x, round(df(x), 3), round(brok, 3))"], { ut: ["-1 0.05 0.05", "0.5 7.843 7.843", "1 100.428 100.428"] }), t: "Stemmer de to siste tallene på hver linje, er formelen nesten helt sikkert riktig." },
       D`**Med CAS.** Skriv inn funksjonen og be om den deriverte. Svaret kan se annerledes ut enn ditt. Da kan du be om faktorisert form, eller trekke det ene svaret fra det andre og se om det blir null.
 
-      **Med fornuften.** Synker grafen, skal den deriverte være negativ. Er funksjonen en lengde i meter og $x$ et tidspunkt i sekunder, skal den deriverte være i meter per sekund. Uten hjelpemidler er dette den eneste kontrollen du har, og den er bedre enn du tror.`,
+      **Med fornuften.** Synker grafen, skal den deriverte være negativ. Er funksjonen en lengde i meter og $x$ et tidspunkt i sekunder, skal den deriverte være i meter per sekund. Denne kontrollen krever ingen hjelpemidler, og den er bedre enn du tror.`,
       { f: cas([["Derivert(x^2*e^(3x))", D`$3x^2e^{3x}+2xe^{3x}$`], ["Faktoriser(3x^2*e^(3x) + 2x*e^(3x))", D`$x(3x+2)e^{3x}$`], ["Derivert(ln(sqrt(x)/(x + 1)))", D`$\frac{-x+1}{2x^2+2x}$`]]), t: "Derivert og Faktoriser i GeoGebra. Skrivemåten i svaret kan variere litt." },
       D`### Bevisene
       Kan du gjennomføre disse fem uten å se? Potensregelen for hele eksponenter, produktregelen, kvotientregelen fra de to andre, $(e^x)'=e^x$ og $(\ln(x))'=\frac{1}{x}$. Hver av dem har ett triks: faktorisering av $x^n-a^n$, å legge til og trekke fra $u(x)v(x+h)$, å skrive $v^{-1}$, å trekke $e^x$ utenfor, og å kalle logaritmen for $k$. Husker du trikset, kommer resten av seg selv. Husk også å si hvilke forutsetninger du bruker. I produktregelen er det kontinuiteten til $v$ som ofte blir glemt.
@@ -280,7 +280,7 @@ BOKER["matte-r1"].mer = [...(BOKER["matte-r1"].mer || []), () => [
       { grad: 4, sp: UTEN + D`Finn alle punktene på grafen til $f(x)=x\sqrt{6-x}$, $x<6$, der tangenten er vannrett.`, svar: D`$f'(x)=\sqrt{6-x}-\frac{x}{2\sqrt{6-x}}=\frac{12-3x}{2\sqrt{6-x}}$. $f'(x)=0$ for $x=4$. Punktet er $(4, 4\sqrt{2})$.` },
       { grad: 4, sp: UTEN + D`To elever har derivert $f(x)=\frac{1}{x^2+1}$. Den ene har $-\frac{2x}{(x^2+1)^2}$ med kvotientregelen, den andre $-(x^2+1)^{-2}\cdot 2x$ med kjerneregelen. Er begge riktige? Forklar hvordan du kunne ha oppdaget en fortegnsfeil uten å derivere på nytt.`, svar: D`Ja, det er samme uttrykk skrevet på to måter. Nevneren $x^2+1$ vokser når $x>0$, så $f$ synker der, og den deriverte må være negativ for positive $x$.` },
       { grad: 5, sp: UTEN + D`Deriver $f(x)=x^x$ for $x>0$. Hvorfor virker verken potensregelen eller regelen for $a^x$? Finn også hvor $f'(x)=0$.`, svar: D`Både grunntallet og eksponenten varierer. $x^x=e^{x\ln(x)}$. Kjernen har den deriverte $\ln(x)+1$, så $f'(x)=x^x(\ln(x)+1)$. $f'(x)=0$ for $\ln(x)=-1$, altså $x=\frac{1}{e}$.` },
-      { grad: 5, sp: UTEN + D`Den *logaritmisk deriverte* av $f$ er $\frac{f'(x)}{f(x)}$, og den er lik $(\ln(f(x)))'$ når $f(x)>0$. Vis at når $f=u\cdot v$, er $\frac{f'}{f}=\frac{u'}{u}+\frac{v'}{v}$. Bruk det til å forklare: Øker prisen med 3 % i året og salget med 2 % i året, øker inntekten med omtrent 5 % i året.`, svar: D`$\ln(uv)=\ln(u)+\ln(v)$. Deriver begge sider. $\frac{f'}{f}$ er veksten som andel av verdien. For inntekt = pris · salg legges andelene sammen: $0,03+0,02=0,05$. (Eksakt over et helt år: $1,03\cdot 1,02=1,0506$.)` }
+      { grad: 5, sp: UTEN + D`Den *logaritmisk deriverte* av $f$ er $\frac{f'(x)}{f(x)}$, og den er lik $(\ln(f(x)))'$ når $f(x)>0$. Vis at når $f=u\cdot v$ og både $u$ og $v$ er positive, er $\frac{f'}{f}=\frac{u'}{u}+\frac{v'}{v}$. Bruk det til å forklare: Øker prisen med 3 % i året og salget med 2 % i året, øker inntekten med omtrent 5 % i året.`, svar: D`$\ln(uv)=\ln(u)+\ln(v)$. Deriver begge sider. $\frac{f'}{f}$ er veksten som andel av verdien. For inntekt = pris · salg legges andelene sammen: $0,03+0,02=0,05$. (Eksakt over et helt år: $1,03\cdot 1,02=1,0506$.)` }
     ] }
   ],
   sam: [

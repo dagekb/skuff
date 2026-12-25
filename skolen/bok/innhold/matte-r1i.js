@@ -14,7 +14,7 @@ BOKER["matte-r1"].mer = [...(BOKER["matte-r1"].mer || []), () => [
     "Finne den deriverte numerisk, fra en formel eller fra målinger",
     "Velge steglengde, og vite når en datamaskin tar feil"],
   inn: [
-    D`Den eksponentielle modellen av breen sprakk fordi ingenting vokser uten grense. En hydd hybel, en øy full av kaniner, en by der alle til slutt har hørt ryktet: Før eller siden er det ikke plass til mer. Vi trenger en modell som vet det.
+    D`Den eksponentielle modellen av breen sprakk fordi ingenting vokser uten grense. En gjærdeig i en bolle, en øy full av kaniner, en by der alle til slutt har hørt ryktet: Før eller siden er det ikke plass til mer. Vi trenger en modell som vet det.
 
     I dette kapitlet får du den. Den er laget for vekst som starter som eksponentiell og ender mot et tak, og den passer forbløffende godt på solsikker, epidemier og nye teknologier. Vi bruker den på Nigardsbreen også. Og så åpner vi den første konvolutten.`],
   del: [
@@ -46,7 +46,7 @@ BOKER["matte-r1"].mer = [...(BOKER["matte-r1"].mer || []), () => [
       D`Faktoren $kN$ er den eksponentielle delen: Jo flere, desto fortere. Faktoren $1-\frac{N}{B}$ er bremsen. Den er nesten 1 i starten, en halv midtveis og nesten null ved taket. Den sier hvor stor del av plassen som er *ledig*. Et rykte trenger både noen som forteller og noen som ikke har hørt det. Er halvparten i hver gruppe, går det fortest. Setningen «mer gir mer» fra kapittel 5 har altså fått et tillegg: Mer gir mer, så lenge det er plass.
 
       Legg merke til at du kan regne ut vekstfarten uten å kjenne tida. Vet du hvor stor bestanden er akkurat nå, og kjenner du $k$ og $B$, holder det. Det er slik en fiskeforsker tenker: Hun vet ikke når bestanden «startet», og det spiller heller ingen rolle.`,
-      { eks: D`RegLogistisk på solsikkene gir $h(t)=\frac{261}{1+20,2e^{-0,0877t}}$. Når vokste de raskest, og hvor fort? Når var de 2 meter?`, navn: "Solsikkene", los: [
+      { eks: D`RegLogist på solsikkene gir $h(t)=\frac{261}{1+20,2e^{-0,0877t}}$. Når vokste de raskest, og hvor fort? Når var de 2 meter?`, navn: "Solsikkene", los: [
         D`$t=\frac{\ln(20,2)}{0,0877}\approx 34,3$ dager. Høyden er da halve taket, 130,5 cm.`,
         D`Vekstfarten er $\frac{0,0877\cdot 261}{4}\approx 5,7$ cm per dag.`,
         D`Kontroll: Fra dag 28 til dag 42 vokste de $\frac{169,5-98,1}{14}=5,1$ cm per dag i gjennomsnitt. Rimelig.`,
@@ -61,27 +61,27 @@ BOKER["matte-r1"].mer = [...(BOKER["matte-r1"].mer || []), () => [
 /* ---------------------------------------------------------------- 9B */
   { navn: "Den første konvolutten", km: "KM3109 KM3114", inn: [
       D`Vi står fortsatt i 1988. Siden midten av 1970-tallet har fronten av Nigardsbreen nesten stått stille. Serien ligner en S-kurve, og denne gangen har vi også en *grunn* til å vente et tak. Når fronten trekker seg tilbake, mister breen den laveste og varmeste delen sin. Dermed smelter det mindre. Til slutt er breen så kort at smeltingen er like stor som snøfallet, og da stopper tilbaketrekningen. En logistisk modell er altså ikke bare en kurve som passer. Den har en forklaring.`,
-      { eks: D`RegLogistisk på målingene 1900–1988 gir $R(t)=\frac{2967}{1+129,7e^{-0,0861t}}$. Når var tilbaketrekningen raskest, og hva sier modellen om framtida?`, navn: "Breen med tak", los: [
+      { eks: D`RegLogist på målingene 1900–1988 gir $R(t)=\frac{2967}{1+129,7e^{-0,0861t}}$. Når var tilbaketrekningen raskest, og hva sier modellen om framtida?`, navn: "Breen med tak", los: [
         D`Raskest for $t=\frac{\ln(129,7)}{0,0861}\approx 56,5$, altså i 1956. Farten er $\frac{0,0861\cdot 2967}{4}\approx 64$ meter i året. Målingene fra 1950 til 1960 gir 61.`,
         D`Taket er 2967 m. I 1988 gir modellen $R(88)\approx 2782$ m, mot målt 2651.`,
         D`Farten i 1988 er $k\cdot R\left(1-\frac{R}{B}\right)$. Med $R=2782$ er parentesen 0,0623, og farten blir omtrent 15 m i året. Den synker.`,
         D`I år 2000 er $R(100)\approx 2898$ m. Fronten skal altså krype omtrent 250 meter lenger inn enn målingen i 1988, og så legge seg til ro.`] },
       { rad: [
         { f: serie({ b: 280, h: 260, steg: 30, f: [{ f: a => LB(a - 1900), fra: 1900, til: 1990, farge: "rod" }], strl: 2.4 }), t: "Målinger og logistisk modell" },
-        { f: graf({ x: [1900, 1999], y: [0, 80], steg: 30, stegY: 20, b: 280, h: 260, xnavn: "år", ynavn: "m per år", f: [] }, M => PER.map(([a, b, v]) => `<rect x="${n1(M.X(a))}" y="${n1(M.Y(v))}" width="${n1(M.X(b) - M.X(a))}" height="${n1(M.Y(0) - M.Y(v))}" fill="${FARGE.bla}" fill-opacity=".3" stroke="${FARGE.bla}" stroke-width="1.4"/>`).join("") + `<path d="${Array.from({ length: 91 }, (q, i) => (i ? "L" : "M") + n1(M.X(1900 + i)) + " " + n1(M.Y(dLB(i)))).join("")}" fill="none" stroke="${FARGE.rod}" stroke-width="3"/>`), t: D`Målt vekstfart (søyler) og $R'(t)$` }], t: "Modellen treffer både størrelsen og farten godt. Kilde til målingene: NVE." },
-      D`Dette er den beste modellen vi har hatt. Den har tre konstanter, en forklaring, og den deriverte treffer målt vekstfart godt fra 1930 og utover. Hvis du skulle satset penger på framtida i 1988, ville du satset på denne.
+        { f: graf({ x: [1900, 1999], y: [0, 80], steg: 30, stegY: 20, b: 280, h: 260, xnavn: "år", ynavn: "m per år", f: [] }, M => PER.map(([a, b, v]) => `<rect x="${n1(M.X(a))}" y="${n1(M.Y(v))}" width="${n1(M.X(b) - M.X(a))}" height="${n1(M.Y(0) - M.Y(v))}" fill="${FARGE.bla}" fill-opacity=".3" stroke="${FARGE.bla}" stroke-width="1.4"/>`).join("") + `<path d="${Array.from({ length: 91 }, (q, i) => (i ? "L" : "M") + n1(M.X(1900 + i)) + " " + n1(M.Y(dLB(i)))).join("")}" fill="none" stroke="${FARGE.rod}" stroke-width="3"/>`), t: D`Målt vekstfart (søyler) og $R'(t)$` }], t: "Modellen treffer størrelsen godt og farten brukbart. Kilde til målingene: NVE." },
+      D`Dette er den beste modellen vi har hatt. Den har tre konstanter, en forklaring, og den deriverte ligger nær målt vekstfart fra 1930 til 1972. Etterpå er den for høy, men den er på vei ned. Hvis du skulle satset penger på framtida i 1988, ville du satset på denne.
 
       Ett varsel fantes riktignok i avvikene. Fra 1975 til 1988 går de jevnt nedover, fra godt over null til 130 meter under. Modellen ville videre, men breen ville ikke.
 
       ### Vi åpner konvolutten
       Her er målingene fra 1989 til 2003.`,
       { f: serie({ til: 2003, x: [1900, 2010], y: [0, 3500], h: 300, f: [{ f: a => LB(a - 1900), fra: 1900, til: 1988, farge: "graa" }, { f: a => LB(a - 1900), fra: 1988, til: 2004, farge: "graa", stiplet: true }] }, M => Object.keys(BRE).filter(a => +a > 1988 && +a <= 2003).map(a => `<circle cx="${n1(M.X(+a))}" cy="${n1(M.Y(BRE[a]))}" r="4.2" fill="${FARGE.rod}" stroke="var(--kort)" stroke-width=".8"/>`).join("") + tx(M.X(1994), M.Y(3080), "modellen", { s: 15.5, f: "graa" }) + tx(M.X(1996), M.Y(2080), "målt", { s: 16.5, f: "rod" })), t: "Røde punkter: målingene 1989–2003. Kilde: NVE." },
-      D`Breen snudde. Den stoppet ikke ved et tak. Den gikk *fram*, år etter år, 278 meter på femten år. I 2003 lå fronten der den hadde ligget en gang rundt 1970.`,
+      D`Breen snudde. Den stoppet ikke ved et tak. Den gikk *fram*, nesten hvert år, 278 meter på femten år. I 2003 lå fronten der den hadde ligget en gang rundt 1970.`,
       { tab: [["Modell", "År 2000", "Bom"], ["Grad 1", "3160 m", "768 m"], ["Grad 2", "3974 m", "1582 m"], ["Grad 3", "3060 m", "668 m"], ["Grad 4", "1020 m", "1372 m"], ["Logistisk", "2898 m", "506 m"], ["Målt", "2392 m", ""]], t: "Spådommene fra 1988 mot målingen i 2000" },
       D`Den logistiske modellen bommet minst, men ingen av dem traff. Og den hadde til og med feil *retning*: $R'(t)$ er positiv for alle $t$ i en logistisk modell, så den kan rett og slett ikke beskrive en bre som går fram. Den eneste som hadde riktig retning, var fjerdegradsmodellen, som vi lo av i kapittel 7. Den hadde rett av feil grunn og overdrev framgangen seks ganger. Å ha rett er altså ikke nok til å ha en god modell.
 
       ### Hva gikk galt denne gangen?
-      Ikke tilpasningen, og ikke formen. Den gale antakelsen lå gjemt i bokstaven $B$. Vi antok at taket var *fast*. Men taket er bestemt av balansen mellom snø og smelting, og den er bestemt av været. Fra 1989 kom det en rekke snørike vintre på Vestlandet. NVE målte et gjennomsnittlig overskudd på 0,42 m vann i året fra 1988 til 2000. Breen fikk mer mat, og den vokste.
+      Ikke tilpasningen, og ikke formen. Den gale antakelsen lå gjemt i bokstaven $B$. Vi antok at taket var *fast*. Men taket er bestemt av balansen mellom snø og smelting, og den er bestemt av været. Fra 1989 kom det en rekke snørike vintre på Vestlandet. NVE sine målinger viser et gjennomsnittlig overskudd på 0,57 m vann i året fra 1989 til 2000. Breen fikk mer mat, og den vokste.
 
       Modellen hadde en skjult *hvis*-del: Hvis klimaet fortsetter som i perioden målingene kommer fra, går fronten mot 2967 meter. Den setningen kan godt ha vært riktig. Det var været som ikke holdt seg til den.`,
       { tenk: D`Hent lappen du skrev i kapittel 7. Hva trodde du, og hva var begrunnelsen din? Var det begrunnelsen eller tallet som var feil? Skriv en ny lapp: Hva skjer med fronten *etter* 2003, og hva bygger du det på?`, svar: D`Det finnes ingen fasit her. Se etter om begrunnelsen din handlet om årsaker (snø, temperatur, terreng) eller bare om formen på kurven. Den andre konvolutten åpnes i siste kapittel.` }

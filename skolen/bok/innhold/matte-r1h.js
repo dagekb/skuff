@@ -11,7 +11,7 @@ BOKER["matte-r1"].mer = [...(BOKER["matte-r1"].mer || []), () => [
     "Bruke derivasjon til å bevise ulikheter og til å telle løsninger",
     "Finne feilen i et resonnement som ser riktig ut"],
   inn: [
-    D`I kapittel 7 sa vi at data aldri beviser noe. Åtti år med målinger var ikke nok til å vite hva breen ville gjøre det åttiførste. I matematikken er det annerledes. Beviset for produktregelen fra kapittel 5 gjelder i morgen også, og det gjelder for funksjoner som ingen har skrevet opp ennå.
+    D`I kapittel 7 sa vi at data aldri beviser noe. Nesten nitti år med målinger var ikke nok til å vite hva breen ville gjøre det neste. I matematikken er det annerledes. Beviset for produktregelen fra kapittel 5 gjelder i morgen også, og det gjelder for funksjoner som ingen har skrevet opp ennå.
 
     I 1T møtte du bevis om tall og trekanter. Nå har du langt sterkere verktøy: grenseverdier, kontinuitet og den deriverte. Med dem kan du bevise ting en kalkulator bare kan antyde. Du skal også lære å lese bevis med mistenksomhet, for det går an å skrive fem riktige linjer og én gal og ende med at $1=2$.`],
   del: [
@@ -109,9 +109,9 @@ BOKER["matte-r1"].mer = [...(BOKER["matte-r1"].mer || []), () => [
       { eks: D`I et forslag til bevis for kjerneregelen står det: $\frac{f(x+h)-f(x)}{h}=\frac{g(u+k)-g(u)}{k}\cdot\frac{k}{h}$, der $k=u(x+h)-u(x)$. «Når $h\to 0$, går også $k\to 0$, og vi får $g'(u)\cdot u'(x)$.» Hvilket hull har beviset?`, navn: "Et hull i et kjent bevis", los: [
         D`Vi deler på $k$. Er $k$ alltid ulik null når $h\neq 0$?`,
         D`Nei. Er for eksempel $u$ konstant i nærheten av $x$, er $k=0$ for alle små $h$. Da er brøken ikke definert.`,
-        D`Er $u$ slik at $k\neq 0$ for alle små $h\neq 0$, holder beviset. For funksjonene vi møter i R1, er enten det oppfylt, eller så er tilfellet lett å behandle for seg.`,
-        D`Et helt vanntett bevis finnes, men da må brøken skrives om slik at vi aldri deler på $k$. Et ærlig bevis sier fra om hva det forutsetter.`] },
-      D`Husk hvordan vi ordla oss i kapittel 5. Der sa vi nettopp at beviset forutsatte at $\Delta u\neq 0$. Det er ikke pinlig å la et hull stå, så lenge du peker på det. Det som er galt, er å late som det ikke er der.
+        D`Er $u$ slik at $k\neq 0$ for alle små $h\neq 0$, holder beviset som det står. Ellers har det et hull.`,
+        D`I kapittel 5 tettet vi hullet: Når $k=0$, får den første brøken verdien $g'(u)$. Da er den kontinuerlig i $k=0$, og likningen stemmer for alle $h\neq 0$.`] },
+      D`Klarer du ikke å tette et hull selv, så skriv hva du forutsetter: «Beviset gjelder når $k\neq 0$.» Det er ikke pinlig å la et hull stå, så lenge du peker på det. Det som er galt, er å late som det ikke er der.
 
       ### Slik skriver du et bevis andre kan lese
       Begynn med å si hva du forutsetter, og hva du skal vise. Skriv hele setninger mellom formlene: «Siden $f$ er deriverbar, …», «Altså er …». Gi en grunn for hvert steg som ikke er ren regning. Avslutt med å si at du er i mål. Mange setter en liten firkant, □, til slutt.
@@ -119,7 +119,7 @@ BOKER["matte-r1"].mer = [...(BOKER["matte-r1"].mer || []), () => [
       En god prøve er å lese beviset høyt for noen andre. Der du får lyst til å si «og så er det jo klart at», mangler det antakelig en linje.
 
       ### Hva har dette med breen å gjøre?
-      En utregning med en modell er også en slutning. *Hvis* veksten alltid er 5,6 % i året, *så* er breen borte før år 2000. Slutningen er vanntett. Likevel tok den feil, for *hvis*-delen var gal. Når noen sier at «matematikken viser» hva som vil skje, kan du spørre: Hva er det matematikken går ut fra?`,
+      En utregning med en modell er også en slutning. *Hvis* veksten alltid er 5,6 % i året, *så* er breen borte før år 2000. Slutningen er vanntett. Likevel ble konklusjonen gal, for *hvis*-delen var gal. Når noen sier at «matematikken viser» hva som vil skje, kan du spørre: Hva er det matematikken går ut fra?`,
       { snakk: D`Finn en påstand i dagens nyheter som har formen «hvis …, så …», også om ordene ikke står der. Hva er antakelsen, og hvor sikker er den?` }
     ], oppg: [
       { grad: 2, sp: D`Finn feilen: $x^2=x$. Del på $x$. Da er $x=1$, og det er den eneste løsningen.`, svar: D`Delingen på $x$ forutsetter $x\neq 0$. Løsningen $x=0$ ble borte. Riktig: $x(x-1)=0$, så $x=0$ eller $x=1$.` },

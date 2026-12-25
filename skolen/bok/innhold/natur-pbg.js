@@ -84,7 +84,7 @@ I kapittel 3 regnet vi ut hvor varmt det burde være på tre planeter, ut fra av
     { tab: [["Planet", "Trykk ved bakken", "CO₂", "Lufta gjør det"], ["Venus", "92 ganger jordas", "96 %", "507 grader varmere"], ["jorda", "1", "0,04 %, og vanndamp", "33 grader varmere"], ["Mars", "under en hundredel", "95 %", "nesten ikke varmere"]], t: "Det er ikke andelen som teller, men hvor mye det er til sammen." },
     { regel: "Bakken får energi fra sola som **synlig lys** og sender den ut igjen som **infrarød** stråling.\n\n**Klimagassene** slipper lyset inn, men tar opp det infrarøde. De sender en del tilbake mot bakken.\n\nDerfor er det rundt 15 °C på jorda i stedet for −18 °C. Det er **drivhuseffekten**.", navn: "Drivhuseffekten" },
     { f: F.bilde("drivhus", { navn: true }), t: "Lys inn, varme ut, og et opphold på veien." },
-    { sim: "stralingsbalanse", o: { A: .3, e: .78, S: 1361 }, t: "Regnskapet for jorda. Tar atmosfæren opp mer av varmestrålingen, må bakken bli varmere før like mye slipper ut som kommer inn." },
+    { sim: "stralingsbalanse", o: { A: .3, e: .78, S: 1361 }, t: "Regnskapet for jorda. Tar atmosfæren opp mer av varmestrålingen, må bakken bli varmere før like mye slipper ut som kommer inn. Modellen har bare ett luftlag og tar ikke med varm luft som stiger eller vann som fordamper, så tallene mellom bakken og lufta er lavere enn de målte." },
     `De viktigste klimagassene er **vanndamp**, **CO₂**, **metan** og **lystgass**. Nitrogen og oksygen, som er 99 prosent av lufta, er ikke klimagasser. Hvor mye vanndamp det er, styres av temperaturen. De andre styres nå mest av oss.
 
 ### Termostaten

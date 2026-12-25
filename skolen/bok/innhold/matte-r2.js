@@ -206,7 +206,22 @@ const rom = ({ x = [0, 5], y = [0, 5], z = [0, 5], k = 34, steg = 1, p = {}, v =
   Object.entries(p).forEach(([n, q]) => { const m = q[3] || {}, c = P(q); s += `<circle cx="${n1(c[0])}" cy="${n1(c[1])}" r="4.4" fill="${FARGE[m.f || "ink"]}"/>`; const dx = m.dx ?? 9, dy = m.dy ?? -7, nv = m.navn ?? n; if (nv && nv[0] !== "_") t += tx(c[0] + dx, c[1] + dy, nv, { s: 15.5, a: dx > 3 ? "start" : dx < -3 ? "end" : "middle", f: m.f || "ink" }); });
   return F.svg(W, H, f0 + s + t + (ekstra ? ekstra(P, k) : ""), { alt, maks: maks || Math.min(470, W * 1.2) });
 };
-const hj = { vnavn, rute, under, sekanter, tabell, D, rad, S, C, n1, tx, inni, bak, graf, areal, pigraf, piT, omdrei, rom, romP, kryss, pluss, lengde, geo, trek, enhet, fortegn, intervall, kode, cas, stolper, abc, svar, UTEN, MED };
+// Motoren deler ikke formler med \left … \right. Da settes det inn et mellomrom foran = og ≈ på ytterste nivå, så linja kan brytes i fasiten og på mobil. Utstilte formler ($$) røres ikke.
+const delEn = t => {
+  let d = 0, naa = ""; const ut = [];
+  for (const x of t.match(/\\[A-Za-z]+|\\.|[^\\]/g)) {
+    if (d === 0 && naa.trim().length > 7 && (x === "=" || x === "\\approx" || x === "\\leq")) { ut.push(naa.trim()); naa = ""; }
+    const etterLeft = /\\left$/.test(naa), etterRight = /\\right$/.test(naa);
+    if (x === "\\left" || x === "{" || (x === "(" && !etterLeft)) d++;
+    else if (x === "\\right" || x === "}" || (x === ")" && !etterRight)) d--;
+    naa += x;
+  }
+  ut.push(naa.trim());
+  return ut.map(x => "$" + x + "$").join(" ");
+};
+const delLinje = s => String(s).split("$$").map((del, i) => i % 2 ? del : del.replace(/\$([^$]+)\$/g, (m, t) => /\\left/.test(t) && t.length > 25 ? delEn(t) : m)).join("$$");
+const Dd = (...a) => delLinje(D(...a));
+const hj = { vnavn, rute, under, sekanter, tabell, D: Dd, delLinje, rad, S, C, n1, tx, inni, bak, graf, areal, pigraf, piT, omdrei, rom, romP, kryss, pluss, lengde, geo, trek, enhet, fortegn, intervall, kode, cas, stolper, abc, svar, UTEN, MED };
 bok("matte-r2", { navn: "Matte R2", under: "Realfagsmatematikk for VG3", fag: ["matte"], trinn: 13, kurs: "R2", sett: ["matte-R2"], hj,
   om: D`Hva blir summen av uendelig mange små tall? Hvor stort er et volum med krumme sider? Hvor nær kommer to linjer hverandre når de aldri møtes? Spørsmålene ligner lite på hverandre, men svarene bygger på den samme ideen: Del opp, legg sammen, og la bitene bli så små du vil.
 
@@ -277,7 +292,7 @@ bok("matte-r2", { navn: "Matte R2", under: "Realfagsmatematikk for VG3", fag: ["
     Ingen graver 26,7 kilometer fra én ende. Rogfast drives fra Randaberg i sør, fra Bokn i nord og fra Kvitsøy i midten, og fra Kvitsøy går det i begge retninger. Et sted under fjorden skal lagene møtes. Etter planen skjer det i 2028 på strekningen mellom Bokn og Kvitsøy og i 2029 mellom Kvitsøy og Randaberg.
 
     Tenk over hva det betyr. To lag har sprengt seg gjennom fjell i årevis. De ser ikke hverandre, og GPS virker ikke der nede. Likevel regner de med at den siste salven åpner et hull rett inn til de andre. Bommer de med noen meter, må tunnelen ha en sving som ingen har tegnet. **Hvordan vet de at de kommer til å møtes?**`,
-    { f: graf({ x: [0, 27], y: [-450, 100], steg: 5, stegY: 100, h: 250, b: 400, xnavn: "km", ynavn: "moh.", f: [{ f: x => { const P = [[0, 15], [6.8, -335], [14.2, -261], [16.5, -364], [19, -392], [21.2, -284], [25.5, 17]]; for (let i = 1; i < P.length; i++) if (x <= P[i][0]) return P[i - 1][1] + (P[i][1] - P[i - 1][1]) * (x - P[i - 1][0]) / (P[i][0] - P[i - 1][0]); return NaN; }, fra: 0, til: 25.5, farge: "bla" }] }, M => F.linje(M.X(1.2), M.Y(0), M.X(24.6), M.Y(0), { b: 5, f: "turkis" }) + tx(M.X(.4), M.Y(60), "Randaberg", { s: 14.5, a: "start" }) + tx(M.X(14.2), M.Y(28), "Kvitsøy", { s: 14.5 }) + tx(M.X(25.4), M.Y(60), "Bokn", { s: 14.5 }) + tx(M.X(13), M.Y(-110), "havet", { s: 14, f: "turkis", v: 600 })), t: "Tunnelen sett fra siden, forenklet etter en eldre plan i Statens vegvesens rapport 125 (2012). Planen er endret noe siden. Høydene er overdrevet omtrent tjue ganger: Den bratteste bakken i figuren er i virkeligheten slakere enn mange villaveier." },
+    { f: graf({ x: [0, 27], y: [-450, 100], steg: 5, stegY: 100, h: 250, b: 400, xnavn: "km", ynavn: "moh.", f: [{ f: x => { const P = [[0, 15], [6.8, -335], [14.2, -261], [16.4, -360], [18.8, -392], [21.8, -242], [25.5, 17]]; for (let i = 1; i < P.length; i++) if (x <= P[i][0]) return P[i - 1][1] + (P[i][1] - P[i - 1][1]) * (x - P[i - 1][0]) / (P[i][0] - P[i - 1][0]); return NaN; }, fra: 0, til: 25.5, farge: "bla" }] }, M => F.linje(M.X(1.2), M.Y(0), M.X(24.6), M.Y(0), { b: 5, f: "turkis" }) + tx(M.X(.4), M.Y(60), "Randaberg", { s: 14.5, a: "start" }) + tx(M.X(14.2), M.Y(28), "Kvitsøy", { s: 14.5 }) + tx(M.X(25.4), M.Y(60), "Bokn", { s: 14.5 }) + tx(M.X(13), M.Y(-110), "havet", { s: 14, f: "turkis", v: 600 })), t: "Tunnelen sett fra siden, forenklet etter en eldre plan i Statens vegvesens rapport 125 (2012). Planen er endret noe siden. Høydene er overdrevet omtrent tjue ganger: Den bratteste bakken i figuren er i virkeligheten slakere enn mange villaveier." },
     D`Det spørsmålet følger oss gjennom hele boka, og svaret kommer på de siste sidene. Det bygger på mer av R2 enn man skulle tro: summer med mange små ledd, integraler, vinkler målt i radianer og linjer i rommet. Hvert kapittel legger ut en brikke.
 
     Alt som står om Rogfast, er ekte, og tallene gjelder ved utgangen av 2026. De kommer fra Statens vegvesen, entreprenørene, Kartverket og fagpressen. Når vi forenkler, står det i teksten. Personene, bedriftene og målingene i de andre oppgavene er oppdiktet når det ikke står noen kilde.
@@ -544,7 +559,7 @@ bok("matte-r2", { navn: "Matte R2", under: "Realfagsmatematikk for VG3", fag: ["
       { grad: 3, sp: abc(D`En pasient får 200 mg av et legemiddel hver morgen. I løpet av et døgn bryter kroppen ned 40 % av det som er der.`, "Skriv en rekursjon for mengden like etter dose nummer $n$.", "Hva nærmer mengden seg etter lang tid?", "Sett opp mengden som en geometrisk rekke, og vis at du får samme svar."), svar: svar(D`$M_1=200$ og $M_{n+1}=0,6\cdot M_n+200$`, D`$x=0,6x+200$ gir $x=500$ mg.`, D`Like etter dose $n$ er det $200+200\cdot 0,6+\ldots+200\cdot 0,6^{n-1}$. $k=0,6$, og summen går mot $\frac{200}{0,4}=500$ mg.`) },
       { grad: 3, sp: D`Programmet under skal skrive ut $a_{10}$ for følgen $a_1=1$, $a_{n+1}=2a_n+1$. Det skriver 2047. Finn feilen.`, f: kode(["a = 1", "for i in range(10):", "    a = 2*a + 1", "print(a)"], { ut: ["2047"] }), svar: D`Programmet starter med $a_1$ og går ti steg, så det skriver ut $a_{11}$. Fra ledd 1 til ledd 10 er det ni steg: range(9). Riktig svar er $2^{10}-1=1023$.` },
       { grad: 4, sp: abc(MED + D`Et lån på 1 500 000 kroner har 6 % rente i året og betales ned med like store beløp på slutten av hvert år i 20 år.`, "Hvor stort er beløpet?", "Hvor mye av den første betalingen er renter?", "Hvor mye spares i renter til sammen hvis lånet betales ned på 15 år i stedet?"), svar: svar(D`$T=1\,500\,000\cdot\frac{1,06^{20}\cdot 0,06}{1,06^{20}-1}\approx 130\,777$ kroner`, D`$0,06\cdot 1\,500\,000=90\,000$ kroner`, D`Med 15 år er $T\approx 154\,444$. Samlet: $15\cdot 154\,444\approx 2\,316\,662$ mot $20\cdot 130\,777\approx 2\,615\,537$. Forskjellen er omtrent 299 000 kroner.`) },
-      { grad: 5, sp: D`Vis at avdragene i et annuitetslån er en geometrisk følge med kvotient $v$ (vekstfaktoren for renten). Avdraget det året er betalingen minus rentene.`, svar: D`La $L_n$ være restlånet etter $n$ betalinger. Avdraget nummer $n+1$ er $A_{n+1}=T-(v-1)L_n$, og $L_n=L_{n-1}-A_n$. Da er $A_{n+1}=T-(v-1)(L_{n-1}-A_n)=A_n+(v-1)A_n=v\cdot A_n$, fordi $T-(v-1)L_{n-1}=A_n$.` }
+      { grad: 5, sp: D`Vis at avdragene i et annuitetslån er en geometrisk følge med kvotient $v$ (vekstfaktoren for renten). Avdraget det året er betalingen minus rentene.`, svar: D`La $L_n$ være restlånet etter $n$ betalinger. Avdraget nummer $n+1$ er $A_{n+1}=T-(v-1)L_n$, der $L_n=L_{n-1}-A_n$. Setter vi inn, får vi leddet $T-(v-1)L_{n-1}$, som er $A_n$, pluss $(v-1)A_n$. Til sammen er det $v\cdot A_n$.` }
     ] },
 /* ---------------------------------------------------------------- 1F */
   { navn: "Test deg selv", ferd: [], km: "KM3106 KM3105", inn: [

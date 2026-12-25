@@ -6,12 +6,13 @@
    Menneskets syklus og fosterutvikling er standard fysiologi. Tegnesakene kommer fra biologi-1.js. */
 {
 const { S, BLA, ROD, GRONN, GUL, GRA, ORANSJE, LILLA, BRUN, MORK, HVIT, HAV, JORD, P, C, E, R, G, TX, strek, pil, fig, inn, seri, terning, flytkort, blande, lapper, diagram, soyler, bokser } = BOKER["biologi-1"].v;
-const lavsnitt = () => { const b = 640, x0 = 70, x1 = 570, y0 = 40; let u = R(x0, y0, x1 - x0, 150, "#f7f9fb", 8, 2);
-  for (let i = 0; i < 160; i++) { const x = x0 + 6 + Math.random() * (x1 - x0 - 12), y = y0 + 8 + Math.random() * 134; u += strek(`M${x.toFixed(1)} ${y.toFixed(1)}q6 -5 13 1`, "#b9a98f", 1.6); }
-  for (let i = 0; i < 46; i++) { const x = x0 + 14 + (i % 23) * 21.5, y = y0 + 48 + (i > 22 ? 14 : 0) + (i % 3) * 4; u += C(x, y, 5.4, "#7aa84a", 1, "#4f7a2a"); }
-  u += TX(x0 - 10, y0 + 20, "sopptråder", { s: 17, a: "end" }) + TX(x0 - 10, y0 + 62, "alger", { s: 17, a: "end" }) + TX(x1 + 10, y0 + 140, "feste", { s: 17, a: "start" })
+const lavsnitt = () => { const bb = 640, x0 = 130, x1 = 560, y0 = 40; let fro = 7, u = R(x0, y0, x1 - x0, 150, "#f7f9fb", 8, 2);
+  const rnd = () => (fro = (fro * 1103515245 + 12345) % 2147483648) / 2147483648;
+  for (let i = 0; i < 150; i++) { const x = x0 + 6 + rnd() * (x1 - x0 - 16), y = y0 + 8 + rnd() * 134; u += strek(`M${x.toFixed(1)} ${y.toFixed(1)}q6 -5 13 1`, "#b9a98f", 1.6); }
+  for (let i = 0; i < 40; i++) { const x = x0 + 14 + (i % 20) * 21.2, y = y0 + 48 + (i > 19 ? 14 : 0) + (i % 3) * 4; u += C(x, y, 5.4, "#7aa84a", 1, "#4f7a2a"); }
+  u += TX(x0 - 12, y0 + 20, "sopptråder", { s: 17, a: "end" }) + TX(x0 - 12, y0 + 62, "alger", { s: 17, a: "end" }) + TX(x1 + 12, y0 + 140, "feste", { s: 17, a: "start" })
     + TX(320, 214, "Soppen gir hus og vann. Algen gir sukker fra fotosyntesen.", { s: 17 });
-  return fig(b, 228, u, "Et snitt gjennom en lav: tette sopptråder med et lag grønne algeceller inni", 620); };
+  return fig(bb, 228, u, "Et snitt gjennom en lav: tette sopptråder med et lag grønne algeceller inni", 620); };
 const reinaret = () => { const b = 640, MND = ["jan", "feb", "mar", "apr", "mai", "jun", "jul", "aug", "sep", "okt", "nov", "des"], x0 = 56, w = (580 - x0) / 12;
   const felt = (a, n, f, t, y) => R(x0 + a * w, y, n * w, 34, f, 4, 1.6) + (t ? TX(x0 + (a + n / 2) * w, y + 23, t, { s: 16 }) : "");
   let u = MND.map((m, i) => TX(x0 + (i + .5) * w, 36, m, { s: 15, f: "#5a6275" }) + strek(`M${(x0 + i * w).toFixed(1)} 44V152`, "#d5dbe6", 1)).join("");
@@ -60,7 +61,7 @@ I **silrørene** (floem) fraktes sukker fra der det lages eller lagres, til der 
 Huskeregel: ved er vann, sil er sukker.
 
 ### Bladet`,
-    { f: F.bilde("bladsnitt", { navn: true }), t: "Et snitt gjennom et blad, med spalteåpninger på undersiden." },
+    { f: F.bilde("bladsnitt", { navn: ["kutikula", "overhud", "palisade", "svampvev", "ledning"] }), t: "Et snitt gjennom et blad. Nederst i midten ligger en spalteåpning mellom to lukkeceller, og det er der gassene går inn og ut." },
     `Bladet har to motstridende oppgaver: slippe inn CO₂ og holde på vannet. Løsningen er **spalteåpninger** som kan åpnes og lukkes.
 
 To **lukkeceller** omgir hver åpning. Når de fylles med vann, buler de og åpningen blir større. Når de mister vann, lukker den seg. I tørke lukkes åpningene, og da stopper også CO₂-tilførselen, slik at fotosyntesen bremser. Planten velger tørst framfor sult, eller omvendt.
