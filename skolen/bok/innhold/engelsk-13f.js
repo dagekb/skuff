@@ -104,7 +104,7 @@ BOKER["engelsk-13"].mer = [...(BOKER["engelsk-13"].mer || []), () => {
           Everybody I speak to agrees that enough is enough. A recent survey shows that four out of five want the money to be spent on something else. It is time for our politicians to show some courage.
 
           *The writer runs Ashby Fitness and Spa.*
-        `, "taxpayer = somebody who pays tax; collapse = fall suddenly; set foot in = go into", { bred: true }),
+        `, "", {}),
         { tab: [["What it says", "What a critical reader asks"], ["*nobody uses*, *collapsed*", "9,900 visits last year. *Collapsed* is 3 per cent."], ["*Mistakes have been made*", "By whom? The agent is missing."], ["*eleven million pounds*", "Per year, or over thirty years? Compared with what?"], ["*our elderly are waiting for hot dinners*", "Is it really either the pool *or* the dinners? This is a false choice."], ["*My own mother*", "One person proves nothing. How many over 80 use it?"]], t: "Taken apart (1)." },
         { tab: [["What it says", "What a critical reader asks"], ["*Everybody I speak to*", "Who do you speak to?"], ["*four out of five*", "How many were asked? By whom, and what was the question?"], ["*courage*", "A loaded word: anyone who disagrees is a coward."], ["*runs Ashby Fitness and Spa*", "He earns money if the pool closes. It doesn't prove that he's wrong, but we needed to know at the *start*."]], t: "Taken apart (2)." },
         "Be fair, too. He may be right! Perhaps the pool *is* too expensive. Critical reading hasn't refuted him. It has found out which questions he'd have to answer before we could know. And the pool's own defenders, with their picture of happy children and their graph that starts at zero? **Ask them the same questions.**",

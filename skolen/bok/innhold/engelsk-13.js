@@ -353,7 +353,6 @@ proclamation = an official public announcement
 prolong = make longer
 pulp = turn old paper into new
 quarantine = being kept apart so that a disease doesn't spread; in 1962 a word for a blockade
-quarto = a small, cheap book format in Shakespeare's time
 rapier = a thin, sharp sword /ˈreɪpiə/
 rational = able to think, based on reason
 realm = a kingdom /relm/

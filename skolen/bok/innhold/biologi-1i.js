@@ -61,6 +61,10 @@ Et nett med mange forbindelser tåler mer enn en kjede. Faller én art bort, kan
 
 Lav er en slik art i fjellet: Den er ikke mye å se til, men uten den er vinterbeitet borte.
 
+Endringer kan også gå nedover i nettet. Blir det færre rovdyr, kan planteeterne øke, og da kan beitet slites ned. Blir det flere rovdyr, kan planteeterne holde seg i bevegelse, og beitet får hvile. Slike virkninger som forplanter seg gjennom flere ledd, er godt beskrevet i noen økosystemer, men vanskelige å måle i andre: mange faktorer endrer seg samtidig, og det finnes sjelden et likt område å sammenligne med. Når du leser at «rovdyret styrer hele økosystemet», er det verdt å spørre hvor mange ledd som faktisk er målt, og over hvor lang tid.
+
+Menneskene er en del av nettet, ikke utenfor det. Jakt er et ledd på linje med rovdyr, og beitedyr vi holder, konkurrerer om de samme plantene som de ville. I Nordfjella deler villrein og tamrein i naboområdene både lav og areal. Derfor handler forvaltning sjelden om én art alene.
+
 ### Suksesjon`,
     { f: F.bilde("suksesjon", { navn: true }), t: "Et område som endrer seg over tid, fra pionerarter til et mer stabilt samfunn." },
     `Et område som er avdekket eller forstyrret, får en forutsigbar rekkefølge av arter. **Primærsuksesjon** starter på bar stein, for eksempel etter at en bre har trukket seg tilbake. Lav og moser kommer først og lager jord. **Sekundærsuksesjon** starter der det allerede finnes jord, for eksempel etter en brann.
