@@ -213,12 +213,12 @@ Er teksten lagt ved oppgaven, vet sensor hvordan den ser ut. Du skal likevel vis
 
 ### Et kortsvar
 
-Oppgaven var: *Gjør rede for hvordan tekst og bilde virker sammen i plakaten, og forklar hva formålet er.* Svaret er på omtrent 220 ord og skrevet for boka.`,
+Oppgaven var: *Gjør rede for hvordan tekst og bilde virker sammen i plakaten, og forklar hva formålet er.* Svaret er på omtrent 210 ord og skrevet for boka.`,
       { f: merk13(`Plakaten fra Oppgang B vil få oss til å ringe på hos en nabo vi kanskje ikke kjenner. Den gjør det ved å la både bildet og teksten slutte ett skritt for tidlig. [1]
 
-Bildet viser ei lukket dør i mørkegrått med fem aviser foran. Ingen mennesker er med. Haugen forteller at tida har gått, og døra at ingen har åpnet. Teksten «Naboen din har ikke hentet avisa siden tirsdag» forankrer bildet i tid og gjør det personlig med «din». Likevel sier den ikke at noe er galt. [2] Den uroen lager vi selv, og derfor virker den sterkere enn en advarsel.
+Bildet viser ei lukket dør i mørkegrått med fem aviser foran. Ingen mennesker er med. Haugen forteller at tida har gått, og døra at ingen har åpnet. Øverst står det med liten skrift, nesten som i et vaktmesterskriv: «Naboen din har ikke hentet avisa siden tirsdag.» Setningen forankrer bildet i tid og gjør det personlig med «din». Likevel sier den ikke at noe er galt. [2] Den uroen lager vi selv, og derfor virker den sterkere enn en advarsel.
 
-Det eneste som ikke er grått, er ringeklokka. Den lyser gult og er blikkfanget. Samme gulfarge går igjen i oppfordringen «Ring på.», så ord og bilde peker på den samme handlingen. [3] Fargekontrasten gir plakaten en vei ut: Det mørke er problemet, det gule er det du kan gjøre med det.
+Det eneste som ikke er grått, er ringeklokka. Den lyser gult og er blikkfanget. Samme gulfarge går igjen i oppfordringen «Ring på.», så ord og bilde peker på den samme handlingen. Det er en ordre, men punktumet gjør den rolig. [3] Fargekontrasten gir plakaten en vei ut: Det mørke er problemet, det gule er det du kan gjøre med det.
 
 Appellen er mest patos. Den spiller på dårlig samvittighet, og det kan slå begge veier. Noen vil føle seg anklaget. Men oppgaven vi får, er så liten at den er vanskelig å si nei til. To ord og en finger er nok. [4]`, ["Formål og tese i to setninger.", "Beskriver, navngir og forklarer samspillet.", "Farge som bindeledd mellom modalitetene.", "Vurderer virkningen og slutter konkret."], { tittel: "Et lite skritt for tidlig" }), t: "Kortsvar om en sammensatt tekst.", stor: true },
       `*Vurdering:* Svaret begynner med formålet, bruker fagbegrepene der de trengs, og viser hvordan delene henger sammen. Eleven kunne ha nevnt perspektivet. Vi ser døra rett forfra i øyehøyde, altså fra det stedet der vi ville ha stått.

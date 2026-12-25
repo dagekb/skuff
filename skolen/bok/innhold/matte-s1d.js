@@ -112,7 +112,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
 
         - et **sprang** eller et hull der (ikke kontinuerlig)
         - en **knekk** der (ulik stigning fra hver side)
-        - en **loddrett tangent** der (stigningstallet vokser over alle grenser)`, navn: "Tre grunner til at den deriverte mangler" },
+        - en **loddrett tangent** der (stigningstallet vokser over alle grenser)`, navn: "Tre vanlige grunner til at den deriverte mangler" },
       { eks: D`Undersøk om $f(x)=|2x-6|$ er deriverbar i $x=3$.`, navn: "Tallverdien", los: [
         D`$|2x-6|$ er $6-2x$ når $x<3$, og $2x-6$ når $x\geq 3$. $f(3)=0$.`,
         D`Fra venstre er stigningen $-2$, fra høyre er den 2. (For rette linjer er den deriverte bare stigningstallet.)`,
@@ -154,7 +154,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
         D`Når farten endrer seg, ligger grafen på den ene siden av tangenten. Her ligger den over. I kapittel 6 får dette sitt eget navn, *krumning*.`] },
       { eks: D`En influensasesong har $I(t)=60t^2-4t^3$ syke $t$ uker etter starten, for $0\leq t\leq 15$. Den deriverte er $I'(t)=120t-12t^2$. Finn $I(5)$ og $I'(5)$, og forklar hva som er forskjellen på dem. Når er flest syke?`, navn: "To tall om samme uke", los: [
         D`$I(5)=1500-500=1000$. Fem uker etter starten er 1 000 personer syke.`,
-        D`$I'(5)=600-300=300$. Da øker antallet med 300 syke per uke. Begge tallene trengs: Det første sier hvor mange senger sykehuset trenger i dag, det andre om de må skaffe flere.`,
+        D`$I'(5)=600-300=300$. Da øker antallet med 300 syke per uke. Begge tallene trengs: Det første sier hvor stor belastningen er i dag, det andre om den er på vei opp eller ned.`,
         D`Antallet er størst når det slutter å øke: $120t-12t^2=12t(10-t)=0$ gir $t=10$ (og $t=0$, som er starten). $I(10)=6000-4000=2000$.`] },
       { f: graf({ x: [0, 18], y: [0, 2400], steg: 2, stegY: 400, h: 270, xnavn: "uker", ynavn: "syke", f: [{ f: t => 60 * t * t - 4 * t ** 3, fra: 0, til: 15, navn: "I", navnX: 13, ved: 1, farge: "bla" }, { f: t => 1000 + 300 * (t - 5), fra: 2.2, til: 8.6, farge: "rod" }, { f: () => 2000, fra: 7.4, til: 12.6, farge: "gronn" }], punkt: [{ x: 5, y: 1000, farge: "rod" }, { x: 10, y: 2000, farge: "gronn" }] }), t: "Antall syke, med tangenten etter 5 uker (stigning 300) og på toppen (stigning 0)" },
       D`### Spør deg selv

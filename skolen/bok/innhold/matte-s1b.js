@@ -11,13 +11,13 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
   inn: [
     D`Fem uker etter åpningen sitter Ylva med kassaboka. Kafeen selger tid: En **spilletime** er én gjest i én time, og den koster 60 kr. Hun har telt spilletimene uke for uke.`,
     { tab: [["Uke", "1", "2", "3", "4", "5"], ["Spilletimer", "96", "142", "175", "207", "226"], ["Flere enn uka før", "", "46", "33", "32", "19"]], t: "De første fem ukene på Siste brikke" },
-    D`«Det går oppover hver eneste uke!» sier Kasim. Det gjør det. Men Ylva ser på den nederste raden. Økningen blir mindre og mindre. Fortsetter det slik, flater tallet ut, og da er spørsmålet *hvor*. De trenger rundt 290 spilletimer i uka for å dekke utgiftene. Flater det ut på 250, er de ferdige før jul. Flater det ut på 320, har de en sjanse.
+    D`«Det går oppover hver eneste uke!» sier Kasim. Det gjør det. Men Ylva ser på den nederste raden. Økningen blir mindre og mindre. Fortsetter det slik, flater tallet ut, og da er spørsmålet *hvor*. De trenger rundt 290 spilletimer i uka for å dekke utgiftene. Flater det ut på 250, er kontoen tom før påske. Flater det ut på 320, har de en sjanse.
 
     Ingen uke kommer til å gi svaret. Det finnes et tall som besøket nærmer seg, uten at det nødvendigvis noen gang står akkurat der i boka. Et slikt tall kalles en *grenseverdi*, og det viser seg å være nøkkelen til to helt ulike spørsmål: hva som skjer til slutt, og hva som skjer akkurat nå.`
   ],
   del: [
 /* ---------------------------------------------------------------- 2A */
-  { navn: "På vei mot et tall", ferd: ["m12-grenser-graf"], antall: [0, 1, 1, 1, 0], inn: [
+  { navn: "På vei mot et tall", ferd: ["m12-grenser-graf"], antall: [0, 1, 1, 0, 0], inn: [
       D`Et firma vokser med 50 prosent i året. Hvor fort vokser det *akkurat nå*, målt i prosent per år? Vi kan prøve å måle over kortere og kortere tid. Etter $h$ år er vekstfaktoren $1,5^h$, så veksten per år er $g(h)=\frac{1,5^h-1}{h}$. Vil vi ha svaret for dette øyeblikket, må vi sette $h=0$. Da står det $\frac{0}{0}$, og kalkulatoren protesterer. Men $h$ kan være så nær null vi vil:`,
       { tab: [[D`$h<0$`, D`$g(h)$`, D`$h>0$`, D`$g(h)$`], ["$-1$", "$0,33333$", "$1$", "$0,50000$"], ["$-0,1$", "$0,39735$", "$0,1$", "$0,41380$"], ["$-0,01$", "$0,40464$", "$0,01$", "$0,40629$"], ["$-0,001$", "$0,40538$", "$0,001$", "$0,40555$"]], t: D`$g(h)=\frac{1,5^h-1}{h}$ når $h$ nærmer seg 0 fra hver side` },
       D`Tallene til venstre stiger, og tallene til høyre synker. De møtes et sted mellom 0,40538 og 0,40555, altså omtrent 0,4055. Firmaet vokser med 40,55 prosent per år akkurat nå. (At det blir 50 prosent på et helt år, kommer av at også veksten vokser.) Funksjonen $g$ har ingen verdi i 0. Likevel peker den mot ett bestemt tall. Det kalles **grenseverdien**, og vi skriver
@@ -63,7 +63,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
       D`Som regel er grenseverdier kjedelige. $\lim_{x\to 2}(x^2+3x)$ er $4+6=10$, for når $x$ er nær 2, er $x^2$ nær 4 og $3x$ nær 6, og summen må da være nær 10. Slik er det med alle uttrykk som er bygget av pluss, minus, gange og dele, så lenge du ikke deler på null. **Du kan bare sette inn.**
 
       Det er bare når innsetting gir null i nevneren, at noe interessant skjer. Da må du se på telleren også.`,
-      { tab: [["Innsetting gir", "Da vet du", "Gjør dette"], ["et tall", "Det er grenseverdien.", "Ferdig"], [D`$\frac{c}{0}$, der $c\neq 0$`, "Verdiene vokser over alle grenser.", "Grenseverdien finnes ikke."], [D`$\frac{0}{0}$`, "Ingenting ennå", "Skriv om uttrykket, og prøv igjen."]], t: "Sett alltid inn først" },
+      { tab: [["Innsetting gir", "Da vet du", "Gjør dette"], ["et tall", "Det er grenseverdien.", "Ferdig"], [D`$\frac{c}{0}$, der $c\neq 0$`, "Tallverdiene vokser over alle grenser.", "Grenseverdien finnes ikke."], [D`$\frac{0}{0}$`, "Ingenting ennå", "Skriv om uttrykket, og prøv igjen."]], t: "Sett alltid inn først" },
       D`$\frac{0}{0}$ er ikke et tall. Det er en beskjed om at teller og nevner forsvinner samtidig, og da kommer alt an på hvilken av dem som har det mest travelt. I $\frac{x^2}{x}$ er telleren raskest, og brøken går mot 0. I $\frac{5x}{x}$ går den mot 5. Derfor kan samme $\frac{0}{0}$ gi hvilket som helst svar.
 
       ### Strategi 1: Finn den felles faktoren
@@ -111,7 +111,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
       kroner hver. To spørsmål melder seg. Hva skjer når $x$ er svært liten? Og hva skjer når $x$ blir svært stor?`,
       { f: graf({ x: [0, 20000], y: [0, 160], steg: 5000, stegY: 20, h: 250, xnavn: "spilletimer", ynavn: "kr", f: [{ f: x => 400000 / x + 10, navn: "E", navnX: 5400, ved: 1, farge: "bla", fra: 2600 }], asymptote: [{ y: 10, farge: "rod" }] }, M => tx(M.X(8200), M.Y(10) - 8, "y = 10", { s: 15, f: "rod" })), t: "Hva en spilletime har kostet i snitt når vi fordeler startkostnaden. Kurven er på vei ned mot 10 kr, men når aldri dit." },
       D`Del brøken i to: $E(x)=\frac{400\,000}{x}+10$. Når $x$ vokser over alle grenser, blir det første leddet så lite vi vil. Vi skriver $\lim_{x\to\infty}E(x)=10$, og linja $y=10$ kalles en **horisontal asymptote**. Når $x$ går mot null fra høyre, vokser det første leddet over alle grenser. Da er linja $x=0$ en **vertikal asymptote**.`,
-      { regel: D`**Vertikal asymptote** $x=a$: Tallverdien til $f(x)$ vokser over alle grenser når $x\to a$. Det skjer der nevneren går mot 0 og telleren ikke gjør det.
+      { regel: D`**Vertikal asymptote** $x=a$: Tallverdien til $f(x)$ vokser over alle grenser når $x\to a$ fra minst én side. For en brøk skjer det der nevneren går mot 0 og telleren ikke gjør det.
 
         **Horisontal asymptote** $y=L$: $f(x)\to L$ når $x\to\infty$ eller når $x\to-\infty$.`, navn: "Asymptoter" },
       { visste: D`$\infty$ er ikke et tall. Skrivemåten $x\to\infty$ betyr bare at $x$ vokser forbi ethvert tall du kan nevne. Derfor regner vi aldri *med* $\infty$, for eksempel ved å skrive $\frac{1}{\infty}$ i en løsning.` },
@@ -126,7 +126,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
       { tab: [["Høyeste grad", D`Når $x\to\pm\infty$`, "Eksempel"], ["lavere i telleren", D`$f(x)\to 0$, asymptote $y=0$`, D`$\frac{4x-1}{x^2+2}\to 0$`], ["lik", D`$f(x)\to$ forholdet mellom tallene foran`, D`$\frac{5x^2+3}{2x^2-x}\to\frac{5}{2}$`], ["høyere i telleren", "ingen horisontal asymptote", D`$\frac{x^3}{x+1}$ vokser over alle grenser`]], t: "En snarvei du kan bruke når du har forstått hvorfor" },
       D`### Eksponentialfunksjoner
       Modellen $N(t)=320-280\cdot 0,8^t$ passer godt med besøkstallene de første ukene. Når $t$ vokser, blir $0,8^t$ stadig mindre, for vi ganger med 0,8 om og om igjen. Derfor går $N(t)$ mot 320, og $y=320$ er en horisontal asymptote. Men bare til høyre: Når $t\to-\infty$, blir $0,8^t$ enormt stort, og grafen forsvinner nedover. En brøk med polynomer har samme asymptote i begge retninger. En eksponentialfunksjon har den bare i én.`,
-      { feil: "En graf kan aldri krysse en asymptote.", rett: D`En *vertikal* asymptote krysses aldri, for der er funksjonen ikke definert. En horisontal asymptote handler bare om det som skjer langt ute, og den kan godt krysses på veien. $f(x)=\frac{4x-1}{x^2+2}$ har asymptoten $y=0$ og krysser den i $x=\frac{1}{4}$.` }
+      { feil: "En graf kan aldri krysse en asymptote.", rett: D`En *vertikal* asymptote til en brøk krysses aldri, for der er funksjonen ikke definert. En horisontal asymptote handler bare om det som skjer langt ute, og den kan godt krysses på veien. $f(x)=\frac{4x-1}{x^2+2}$ har asymptoten $y=0$ og krysser den i $x=\frac{1}{4}$.` }
     ], oppg: [
       { grad: 1, sp: UTEN + abc("Finn den horisontale asymptoten.", D`$f(x)=\frac{6}{x}+2$`, D`$g(x)=\frac{8x+1}{2x-5}$`, D`$h(t)=50+30\cdot 0,9^t$`), svar: svar(D`$y=2$`, D`$y=4$`, D`$y=50$`) },
       { grad: 2, sp: UTEN + D`Finn alle asymptotene til $f(x)=\frac{2x+6}{x-4}$.`, svar: D`Vertikal: $x=4$ (telleren er 14 der). Horisontal: $y=2$.` },

@@ -71,7 +71,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
       { eks: D`Finn vendepunktet til $I(t)=60t^2-4t^3$, og finn vendetangenten.`, navn: "Den bratteste uka", los: [
         D`$I''(t)=120-24t$ er positiv for $t<5$ og negativ for $t>5$. Fortegnet skifter, og $I(5)=1000$. Vendepunktet er $(5, 1000)$.`,
         D`Stigningstallet er $I'(5)=600-300=300$.`,
-        D`Vendetangenten: $y-1000=300(t-5)$, altså $y=300t-500$. Ingen annen tangent til denne grafen stiger brattere. Fagfolk bruker den som et varsel om hvor ille det *kunne* blitt hvis farten ikke hadde avtatt.`] },
+        D`Vendetangenten: $y-1000=300(t-5)$, altså $y=300t-500$. Ingen annen tangent til denne grafen stiger brattere. Den viser hvor mange syke det *kunne* blitt hvis farten hadde holdt seg på det høyeste i stedet for å avta.`] },
       { feil: D`$f''(a)=0$ gir alltid et vendepunkt.`, rett: D`For $f(x)=x^4$ er $f''(x)=12x^2$, og $f''(0)=0$. Men $f''$ er positiv på begge sider, og grafen er en skål hele veien. Det må være et fortegnsskifte, akkurat som for toppunkter.` },
       D`### En snarvei til topp og bunn
       Har du alt funnet en $a$ med $f'(a)=0$, kan den andrederiverte avgjøre hva slags punkt det er. Krummer grafen nedover der, må det vannrette stedet være en topp. Krummer den oppover, er det en bunn.`,
@@ -141,7 +141,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
       { eks: D`Bruk en tangent til å anslå $\sqrt{101}$ uten kalkulator.`, navn: "Hoderegning med derivasjon", los: [
         D`$f(x)=\sqrt{x}$ er lett å regne ut i $a=100$: $f(100)=10$ og $f'(100)=\frac{1}{2\cdot 10}=0,05$.`,
         D`Tangenten: $y=0,05(x-100)+10$. For $x=101$ gir den $10,05$.`,
-        D`Kalkulatoren sier 10,04988. Feilen er omtrent én hundredel av en prosent.`] },
+        D`Kalkulatoren sier 10,04988. Feilen er omtrent én tusendel av en prosent.`] },
       D`### Når tangenten må treffe et punkt
       Noen ganger vet vi ikke hvor på grafen tangenten ligger, bare hva den skal gå gjennom. Da kaller vi $x$-verdien til tangeringspunktet $a$, setter opp tangenten med bokstaven $a$ i, og krever at punktet ligger på den. Her er et eksempel med en økonomisk tolkning. Kostnaden for å lage $x$ jakker er $K(x)=0,1x^2+10x+1000$ kr. Kostnaden *per jakke*, $\frac{K(x)}{x}$, er stigningstallet til linja fra origo til punktet $(x, K(x))$ på grafen. Den linja er slakest akkurat når den *så vidt berører* grafen.`,
       { eks: D`Finn tangenten til $K(x)=0,1x^2+10x+1000$ som går gjennom origo. Hva er lavest mulig kostnad per jakke?`, navn: "Den slakeste linja", los: [

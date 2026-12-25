@@ -26,7 +26,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
   ],
   del: [
 /* ---------------------------------------------------------------- 10A */
-  { navn: "Valg etter valg", ferd: ["m12-kombinatorikk"], antall: [1, 2, 2, 1, 1], inn: [
+  { navn: "Valg etter valg", ferd: ["m12-kombinatorikk"], antall: [1, 2, 2, 0, 0], inn: [
       D`En frokostkafé har tre slags brød, fire slags pålegg og to slags drikke. Hvor mange frokoster kan du sette sammen med ett av hvert? For hvert brød er det fire pålegg, og for hver av de tolv kombinasjonene er det to drikker.`,
       { f: plasser([[3, "brød"], [4, "pålegg"], [2, "drikke"]], { etter: "= 24" }), t: "Antall muligheter for hvert valg, ganget sammen" },
       { regel: D`Gjør du flere valg etter hverandre, og har det første $n_1$ muligheter, det neste $n_2$, og så videre, finnes det i alt
@@ -65,7 +65,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
       { grad: 5, sp: MED + D`Et passord skal ha åtte tegn, enten bare små bokstaver (26) eller små bokstaver og sifre (36). Hvor mange ganger flere er det i det andre tilfellet? Hvor mange tegn med bare små bokstaver trengs for å slå åtte tegn med begge deler? Hva lønner seg mest: flere sorter tegn eller lengre passord?`, svar: D`$\left(\frac{36}{26}\right)^8\approx 13,5$ ganger flere. $26^n>36^8$ gir $n>\frac{8\ln(36)}{\ln(26)}\approx 8,8$, altså ni tegn. Ett tegn til er mer verdt enn alle sifrene. Lengden står i eksponenten.` }
     ] },
 /* ---------------------------------------------------------------- 10B */
-  { navn: "I hvilken rekkefølge?", ferd: ["m12-ordnede"], antall: [1, 2, 2, 1, 1], inn: [
+  { navn: "I hvilken rekkefølge?", ferd: ["m12-ordnede"], antall: [0, 2, 2, 1, 1], inn: [
       D`Fem venner skal sitte på rad på en benk. Den første plassen kan fylles på fem måter, den neste på fire, og så videre til det bare er én igjen: $5\cdot 4\cdot 3\cdot 2\cdot 1=120$. Slike produkter dukker opp så ofte at de har fått sitt eget tegn, et utropstegn.`,
       { regel: D`**$n$ fakultet** er $n!=n\cdot(n-1)\cdot(n-2)\cdot\ldots\cdot 2\cdot 1$, og $0!=1$.
 
@@ -148,7 +148,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
       { grad: 5, sp: UTEN + D`Vis at $k\cdot\binom{n}{k}=n\cdot\binom{n-1}{k-1}$ på to måter: med fakulteter, og ved å telle på hvor mange måter man kan velge et utvalg på $k$ personer med en leder.`, svar: D`$k\cdot\frac{n!}{k!(n-k)!}=\frac{n!}{(k-1)!(n-k)!}=n\cdot\frac{(n-1)!}{(k-1)!(n-k)!}$. Telling: Velg utvalget først ($\binom{n}{k}$) og så lederen blant de $k$. Eller velg lederen først ($n$) og så de $k-1$ andre blant de $n-1$ som er igjen.` }
     ] },
 /* ---------------------------------------------------------------- 10D */
-  { navn: "Gunstige av mulige", ferd: ["m12-komb-sannsynlighet"], km: "KM3133", antall: [1, 2, 1, 1, 1], inn: [
+  { navn: "Gunstige av mulige", ferd: ["m12-komb-sannsynlighet"], km: "KM3133", antall: [1, 2, 0, 1, 1], inn: [
       D`Når alle utfall er like sannsynlige, er sannsynligheten for en hendelse
 
       $$P=\frac{\text{antall gunstige}}{\text{antall mulige}}$$
@@ -164,7 +164,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
         4. Velger du fra flere grupper, gang antallene for hver gruppe.
         5. Ligger svaret mellom 0 og 1, og er det rimelig?`, navn: "Sannsynlighet ved å telle" },
       D`### Bursdagene på quizen
-      Det satt 43 personer på quizkvelden i november. Hva er sannsynligheten for at minst to av dem har bursdag samme dag? De fleste tenker på 43 av 365 og gjetter noe rundt 12 prosent. Vi regner. For enkelhets skyld ser vi bort fra skuddårsdagen og antar at alle datoer er like vanlige.`,
+      Det kom 43 personer til quizkvelden i november. Hva er sannsynligheten for at minst to av dem har bursdag samme dag? De fleste tenker på 43 av 365 og gjetter noe rundt 12 prosent. Vi regner. For enkelhets skyld ser vi bort fra skuddårsdagen og antar at alle datoer er like vanlige.`,
       { eks: "Finn sannsynligheten for at minst to av 43 personer har samme bursdag.", navn: "Bursdagsproblemet", los: [
         D`«Minst to like» er det motsatte av «alle ulike».`,
         D`Mulige: Hver person kan ha 365 datoer, så $365^{43}$ (ordnet, med tilbakelegging).`,
@@ -212,7 +212,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
       { grad: 2, sp: UTEN + "En pizza kan ha hvilke som helst av seks slags fyll, også ingen. Hvor mange pizzaer er mulige? Hvor mange har nøyaktig tre slags?", svar: D`$2^6=64$ og $\binom{6}{3}=20$` },
       { grad: 3, sp: UTEN + "Av fem gutter og fire jenter skal tre trekkes ut tilfeldig. Finn sannsynligheten for at alle er av samme kjønn.", svar: D`$\frac{\binom{5}{3}+\binom{4}{3}}{\binom{9}{3}}=\frac{10+4}{84}=\frac{1}{6}$` },
       { grad: 3, sp: MED + "Fem venner bestiller hver sin av åtte retter uten å snakke sammen. Anta at alle rettene er like populære. Hva er sannsynligheten for at minst to bestiller det samme?", svar: D`$1-\frac{8\cdot 7\cdot 6\cdot 5\cdot 4}{8^5}=1-\frac{6720}{32\,768}\approx 0,795$` },
-      { grad: 4, sp: MED + D`For hvilke $n$ er $\binom{n}{2}=\binom{n}{5}$? Finn også $n$ når $\binom{n}{2}=190$.`, svar: D`Symmetrien gir $n=2+5=7$: begge er 21. $\frac{n(n-1)}{2}=190$ gir $n^2-n-380=0$ og $n=20$.` },
+      { grad: 4, sp: MED + D`For hvilken $n\geq 5$ er $\binom{n}{2}=\binom{n}{5}$? Finn også $n$ når $\binom{n}{2}=190$.`, svar: D`Symmetrien gir $n=2+5=7$: begge er 21. $\frac{n(n-1)}{2}=190$ gir $n^2-n-380=0$ og $n=20$.` },
       { grad: 5, sp: UTEN + D`Vis at $\binom{2n}{2}=2\binom{n}{2}+n^2$ både ved regning og ved å tenke på $n$ kvinner og $n$ menn som skal velge ut to personer.`, svar: D`Regning: $\frac{2n(2n-1)}{2}=2n^2-n$, og $2\cdot\frac{n(n-1)}{2}+n^2=n^2-n+n^2$. Telling: To av samme kjønn kan velges på $\binom{n}{2}$ måter for kvinnene og like mange for mennene. Én av hver: $n\cdot n$.` }
     ] }
   ],

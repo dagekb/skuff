@@ -26,7 +26,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
   ],
   del: [
 /* ---------------------------------------------------------------- 12A */
-  { navn: "Samme sjanse hver gang", ferd: ["m12-binomisk"], antall: [1, 2, 2, 1, 1], inn: [
+  { navn: "Samme sjanse hver gang", ferd: ["m12-binomisk"], antall: [1, 2, 1, 1, 1], inn: [
       D`Du kaster en terning fire ganger. Hva er sannsynligheten for *nøyaktig to* seksere? En bestemt rekkefølge, for eksempel først to seksere og så to andre, har sannsynligheten $\frac{1}{6}\cdot\frac{1}{6}\cdot\frac{5}{6}\cdot\frac{5}{6}$. Men sekserne kan komme andre steder også. Du skal velge to av fire plasser, og det kan du nå: $\binom{4}{2}=6$ måter.`,
       { f: rekker, t: "Seks rekkefølger med nøyaktig to seksere. Alle er like sannsynlige." },
       D`Hver av de seks har den samme sannsynligheten, for det er de samme fire faktorene i ulik rekkefølge. Altså er
@@ -71,7 +71,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
       { grad: 5, sp: MED + D`Hvor mange kast med fire terninger må til for at sannsynligheten for minst én gang fire seksere skal bli over 50 prosent? Sammenlign med 1296, og forklar hvorfor det ikke er halvparten.`, svar: D`$\left(\frac{1295}{1296}\right)^n<0,5$ gir $n>\frac{\ln(0,5)}{\ln(1295/1296)}\approx 898$. I løpet av 648 kast *venter* vi 0,5 treff, men noen ganger blir det flere enn ett. Da må det oftere bli ingen, så sannsynligheten for minst én er lavere enn 0,5.` }
     ] },
 /* ---------------------------------------------------------------- 12B */
-  { navn: "Hvor mange skal vi slippe inn?", ferd: ["m12-binomisk-bruk"], antall: [1, 2, 2, 1, 1], inn: [
+  { navn: "Hvor mange skal vi slippe inn?", ferd: ["m12-binomisk-bruk"], antall: [1, 2, 2, 1, 0], inn: [
       D`Det var 40 stoler. Høsten hadde lært dem at omtrent én av ti som melder seg på, ikke kommer. Så de tok imot 44, for $44\cdot 0,9=39,6$, og det er under 40. Regnestykket er riktig. Likevel er det et dårlig grunnlag for å bestemme noe, for det sier bare hva som skjer *i snitt*. Hvor ofte blir det for fullt?`,
       { eks: D`Hver av 44 påmeldte møter med sannsynligheten 0,9, uavhengig av de andre. Finn sannsynligheten for at flere enn 40 møter.`, navn: "Quizkvelden", los: [
         D`La $X$ være antall som møter. $X$ er binomisk med $n=44$ og $p=0,9$, og vi skal ha $P(X\geq 41)$. Det er bare fire tall, så vi regner dem ut:`,
@@ -80,7 +80,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
         D`Summen er $P(X>40)\approx 0,347$. Mer enn hver tredje gang blir det for få stoler.`,
         D`At det kom 43 eller flere, var derimot sjeldent: $0,0474+0,0097\approx 0,057$.`] },
       { f: fordeling(rek(33, 44).map(k => [k, bin(44, .9, k)]), { merk: k => k > 40, des: 2, b: 470, h: 220 }), t: "Antall som møter når 44 er påmeldt. De oransje stolpene er kveldene med for få stoler." },
-      D`Så hadde begge litt rett. Tre gjester på ølkasser var uflaks. At noen måtte stå, var dårlig regnet. Hva burde de ha gjort? Prøv med andre tall:`,
+      D`Så hadde begge litt rett. Tre gjester på ølkasser var uflaks. At det ble for få stoler, var dårlig regnet. Hva burde de ha gjort? Prøv med andre tall:`,
       { tab: [["Påmeldte", "Ventet antall", "P(flere enn 40)"], ["41", "36,9", "0,013"], ["42", "37,8", "0,068"], ["43", "38,7", "0,182"], ["44", "39,6", "0,347"], ["45", "40,5", "0,527"]], t: "Hvor ofte blir det for fullt?" },
       D`Tabellen gir ikke svaret, men den gjør spørsmålet tydelig: Hvor ille er en gjest uten stol, sammenlignet med en tom stol? Flyselskaper gjør det samme regnestykket. De overbooker med vilje, fordi et tomt sete ikke kan selges dagen etter. Ylva og Kasim ble enige om 42 neste gang. For hver tomme stol taper de noen titalls kroner. Den som måtte snu i døra, kommer kanskje aldri tilbake.
 
@@ -101,7 +101,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
         D`Drøyt 5 prosent. Det er litt overraskende hvis han gjetter, men langt fra umulig. Tjue personer som gjetter, vil i snitt gi ett slikt resultat.`,
         D`Legg merke til at vi regnet *minst* åtte, ikke nøyaktig åtte. Ni riktige ville vært enda mer overraskende, og må telle med.`] },
       { feil: D`$P(X\geq 8)=1-P(X\leq 8)$`, rett: D`Da faller 8 ut på begge sider. Det motsatte av «minst 8» er «høyst 7»: $P(X\geq 8)=1-P(X\leq 7)$. Skriv opp tallene som skal være med, 8, 9 og 10, så ser du hva som er igjen.` },
-      { tenk: "I en avis står det at en klasse med 28 elever hadde 9 syke på én dag, og at det med vanlig fravær på 5 prosent er «én til en million». Hvorfor bør du ikke bruke binomisk modell her?", svar: "Fordi sykdom smitter. Elevene er ikke uavhengige av hverandre. Det lave tallet viser at modellen er gal, ikke at noe mystisk har skjedd." }
+      { tenk: "I en avis står det at en klasse med 28 elever hadde 9 syke på én dag, og at det med vanlig fravær på 5 prosent er «mindre enn én til hundre tusen». Hvorfor bør du ikke bruke binomisk modell her?", svar: "Fordi sykdom smitter. Elevene er ikke uavhengige av hverandre. Det lave tallet viser at modellen er gal, ikke at noe mystisk har skjedd." }
     ], oppg: [
       { grad: 1, sp: D`Hvilke av disse er omtrent binomiske? a) Antall seksere på 20 kast. b) Antall kast til du får en sekser. c) Antall gutter blant 5 som trekkes ut fra en klasse på 25. d) Antall defekte blant 50 varer fra en stor fabrikk.`, svar: "a og d. I b er antall delforsøk ikke bestemt på forhånd. I c endrer sannsynligheten seg når noen er trukket ut." },
       { grad: 2, sp: MED + "Et busselskap har solgt 52 billetter til en buss med 50 seter. Hver passasjer møter med sannsynligheten 0,93. Finn sannsynligheten for at noen må stå igjen.", svar: D`$P(X\geq 51)=52\cdot 0,93^{51}\cdot 0,07+0,93^{52}\approx 0,0899+0,0230=0,113$` },
@@ -110,7 +110,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
       { grad: 5, sp: MED + D`Et kinolokale har $N$ plasser. En tom plass koster 60 kr i tapt fortjeneste, og en gjest uten plass koster 200 kr i erstatning. Ta $N=3$ og $p=0,8$. Sammenlign forventet kostnad når det selges 3 og når det selges 4 billetter.`, svar: D`Med 3: forventet antall tomme er $3-2,4=0,6$, altså 36 kr. Med 4: $P(X=4)=0,4096$, $P(3)=0,4096$, $P(2)=0,1536$, $P(1)=0,0256$, $P(0)=0,0016$. Forventet antall tomme: $0,1536+2\cdot 0,0256$ $+3\cdot 0,0016\approx 0,21$. Kostnad: $200\cdot 0,4096\approx 81,92$ kr og $60\cdot 0,2096\approx 12,58$ kr, i alt 94,50 kr. Det lønner seg ikke å overbooke her.` }
     ] },
 /* ---------------------------------------------------------------- 12C */
-  { navn: "Når hvert trekk endrer det neste", ferd: ["m12-hypergeometrisk"], antall: [1, 2, 2, 1, 1], inn: [
+  { navn: "Når hvert trekk endrer det neste", ferd: ["m12-hypergeometrisk"], antall: [1, 1, 2, 1, 0], inn: [
       D`Trekk du navnelapper fra en eske, legger du vanligvis ikke lappen tilbake. Da er det færre igjen neste gang, og sannsynligheten er ikke lenger den samme.`,
       { f: kuler, t: "Fire av ti kuler er røde. Tenk deg at du trekker en rød hver gang." },
       D`Da passer ikke den binomiske modellen. Men du har allerede verktøyet. I kapittel 10 regnet du ut hvor sannsynlig det var å få to voksne og to ungdommer i et utvalg. Regnestykket har et eget navn.`,
@@ -145,7 +145,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
       { grad: 5, sp: UTEN + D`Vis at $\binom{M}{0}\binom{N-M}{n}+\binom{M}{1}\binom{N-M}{n-1}+\ldots+\binom{M}{n}\binom{N-M}{0}=\binom{N}{n}$ når $n\leq M$ og $n\leq N-M$. Hvorfor måtte det være slik?`, svar: D`Begge sider teller antall måter å velge $n$ av $N$ på. Venstre side deler dem etter hvor mange av de $M$ spesielle som er med. Det måtte være slik fordi sannsynlighetene i fordelingen skal ha summen 1.` }
     ] },
 /* ---------------------------------------------------------------- 12D */
-  { navn: "Hvilken modell?", ferd: ["m12-velg-fordeling"], km: "KM3136", antall: [1, 2, 2, 1, 1], inn: [
+  { navn: "Hvilken modell?", ferd: ["m12-velg-fordeling"], km: "KM3136", antall: [1, 1, 1, 1, 1], inn: [
       D`De to modellene svarer på samme type spørsmål: Hvor mange treff blir det? Det som skiller dem, er ett ord. *Endrer* sannsynligheten seg underveis? Gjør den ikke det, er det binomisk. Gjør den det fordi du trekker uten å legge tilbake, er det hypergeometrisk.`,
       { tab: [["", "Binomisk", "Hypergeometrisk"], ["Trekning", "med tilbakelegging, eller gjentatte forsøk", "uten tilbakelegging"], ["Sannsynligheten", "lik hver gang", "endrer seg"], ["Du må vite", D`$n$ og $p$`, D`$N$, $M$ og $n$`], [D`$P(X=k)$`, D`$\binom{n}{k}p^k(1-p)^{n-k}$`, D`$\frac{\binom{M}{k}\binom{N-M}{n-k}}{\binom{N}{n}}$`], [D`$E(X)$`, D`$n\cdot p$`, D`$n\cdot\frac{M}{N}$`]], t: "To modeller side om side" },
       { eks: "Åtte av tjue elever i en gruppe har søskenbarn i utlandet. Fem elever trekkes ut. Finn sannsynligheten for nøyaktig to med begge modellene.", navn: "Liten gruppe", los: [
@@ -170,7 +170,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
         D`250 passer best, men 200 og 300 er også godt mulig. Metoden forutsetter at de merkede revene har blandet seg med de andre, og at de ikke er blitt mer på vakt.`] },
       { f: graf({ x: [0, 455], y: [0, .2], steg: 100, stegY: .05, h: 230, xnavn: "N", ynavn: "P(X = 8)", f: [{ f: x => { const N = Math.round(x); return N < 90 ? 0 : hyp(N, 40, 50, 8); }, fra: 90, til: 440, farge: "bla" }], punkt: [{ x: 250, y: hyp(250, 40, 50, 8), farge: "rod", navn: "250", dy: -10 }] }), t: "Hvor godt passer det vi så, med ulike bestander? Toppen ligger ved 250." },
       { feil: "Det står «trekkes tilfeldig», så det er hypergeometrisk.", rett: D`Spør heller: Fra *hvilken mengde*, og hvor stor er den? «Fem kunder trekkes tilfeldig, og 30 prosent av alle kunder er fornøyde» gir ingen mengde å telle i. Da er det binomisk. «Fem av de 20 kundene i butikken, der 6 er fornøyde» er hypergeometrisk.` },
-      { tenk: D`Hvorfor kan man si at den binomiske modellen er den hypergeometriske med uendelig mange kuler?`, svar: D`Når $N$ og $M$ vokser og $\frac{M}{N}=p$ hele tiden, betyr det stadig mindre at noen få kuler er borte. Brøkene $\frac{M}{N}, \frac{M-1}{N-1}, \ldots$ nærmer seg alle $p$, og i grensen er sannsynligheten den samme hver gang. Det er en grenseverdi, som i kapittel 3.` }
+      { tenk: D`Hvorfor kan man si at den binomiske modellen er den hypergeometriske med uendelig mange kuler?`, svar: D`Når $N$ og $M$ vokser og $\frac{M}{N}=p$ hele tiden, betyr det stadig mindre at noen få kuler er borte. Brøkene $\frac{M}{N}, \frac{M-1}{N-1}, \ldots$ nærmer seg alle $p$, og i grensen er sannsynligheten den samme hver gang. Det er en grenseverdi, som i kapittel 2.` }
     ], oppg: [
       { grad: 1, sp: "Binomisk, hypergeometrisk eller ingen av delene? a) 6 av 30 kort er jokere, og du trekker 4. b) 20 prosent av alle biler er røde, og du ser på de 12 neste. c) Du trekker kort til du får en joker.", svar: svar("Hypergeometrisk", "Binomisk (omtrent)", "Ingen av delene, for antall trekk er ikke bestemt") },
       { grad: 2, sp: MED + "I en gruppe på 10 liker 4 brettspill. Tre trekkes ut. Finn sannsynligheten for at nøyaktig to av dem gjør det. Hva blir svaret hvis gruppen er på 1000, og 400 liker brettspill?", svar: D`$\frac{\binom{4}{2}\binom{6}{1}}{\binom{10}{3}}=\frac{36}{120}=0,30$. I den store gruppen: omtrent $3\cdot 0,4^2\cdot 0,6=0,288$.` },

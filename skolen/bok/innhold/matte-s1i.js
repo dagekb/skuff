@@ -44,7 +44,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
 
         «Ikke ($A$ eller $B$)» er det samme som «ikke $A$ og ikke $B$».
         «Ikke ($A$ og $B$)» er det samme som «ikke $A$ eller ikke $B$».`, navn: "Union og motsetning" },
-      D`Regelen om «ikke» er verdt å tenke gjennom en gang til, for den går galt selv for folk som skriver lover og reglement. Står det at du *ikke* får refusjon hvis du er forsinket *og* mangler kvittering, så får du refusjon så snart *én* av delene er i orden. Står det *eller*, må begge være i orden. Ett lite ord flytter hele grupper av mennesker fra den ene siden til den andre.`,
+      D`Regelen om «ikke» er verdt å tenke gjennom en gang til, for den går galt selv for folk som skriver lover og reglement. Tenk deg et reglement der et krav blir avvist hvis du er for sent ute *og* mangler kvittering, og ellers blir godtatt. Da er det nok at *én* av delene er i orden. Står det *eller*, må begge være i orden. Ett lite ord flytter hele grupper av mennesker fra den ene siden til den andre.`,
       { feil: D`$3\cdot 45=135+20=155$`, rett: D`Her står det at $3\cdot 45$ er 155. Likhetstegnet betyr at det som står på hver side, er *samme tall*. Det betyr ikke «og så». Skriv $3\cdot 45=135$ på én linje og $135+20=155$ på den neste, eller alt i ett: $3\cdot 45+20=155$.` },
       D`### Fire tegn som blir blandet
       - $f(2)$ er en *verdi*. $f'(2)$ er en *vekstfart*. $f(x)=2$ er en *likning*.
@@ -149,7 +149,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
         D`Siden $x^2>0$, er $E'(x)=0\Leftrightarrow K'(x)\cdot x=K(x)\Leftrightarrow K'(x)=\frac{K(x)}{x}=E(x)$.`,
         D`Er punktet et minimum? $E(x)=ax+b+\frac{c}{x}$ og $E''(x)=\frac{2c}{x^3}>0$ for $x>0$. Grafen krummer oppover overalt, så det eneste stasjonære punktet er et minimum.`,
         D`Det finnes også: $E'(x)=a-\frac{c}{x^2}=0$ gir $x=\sqrt{\frac{c}{a}}$. Dermed er påstanden bevist for *alle* slike bedrifter på én gang.`] },
-      D`Sammenlign med kapittel 7, der du fant dette for ett bestemt selskap om gangen. Beviset er ikke lengre enn eksemplet. Det er hele poenget med bokstaver: De lar deg gjøre arbeidet én gang og bruke det mange ganger. Se også hvor forutsetningene kom inn. At $x$ er positiv, brukte vi to steder, først da vi ganget med $x^2$, og så da vi avgjorde fortegnet til $E''$. At $c$ er positiv, brukte vi til slutt. En bedrift uten faste kostnader ($c=0$) har ikke noe minimum, for der er $E(x)=ax+b$, og den er billigst jo mindre den lager.
+      D`Sammenlign med kapittel 7, der du fant dette for ett bestemt selskap om gangen. Beviset er ikke lengre enn eksemplet. Det er hele poenget med bokstaver: De lar deg gjøre arbeidet én gang og bruke det mange ganger. Se også hvor forutsetningene kom inn. At $x$ er positiv, brukte vi to steder: $x^2$ er ikke null, så vi kunne gange med den, og $x^3$ er positiv, så $E''$ er det også. At $c$ er positiv, brukte vi til slutt. En bedrift uten faste kostnader ($c=0$) har ikke noe minimum, for der er $E(x)=ax+b$, og den blir lavere jo mindre bedriften lager.
 
       Når du har skrevet et bevis, bør du lete etter hver forutsetning og spørre hvor den ble brukt. Finner du ikke stedet, er det enten en unødvendig forutsetning eller et hull i beviset. Det siste er vanligst.
 

@@ -16,7 +16,7 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
 
     der $t$ er minutter etter sprengningen og $g$ er milliondeler gass i lufta. (Modellen er vår, laget for å ligne på formen.)`,
     { f: areal({ x: [0, 40], y: [0, 30], steg: 5, stegY: 5, b: 380, h: 220, xnavn: "min", ynavn: "milliondeler", f: [{ f: t => 12 * t * Math.exp(-t / 6), navn: "g", navnX: 9, farge: "bla" }], flate: { f: t => 12 * t * Math.exp(-t / 6), a: 0, b: 40, farge: "bla", o: .2 } }), t: D`Toppen kommer etter 6 minutter. Arealet under grafen er den samlede dosen måleren har vært utsatt for.` },
-    D`Hvor mye gass passerer måleren *i alt*? Fra forrige kapittel vet vi at svaret er arealet under grafen, altså $\int g(t)\,dt$. Men finn en antiderivert! Funksjonen er et produkt av $t$ og en eksponentialfunksjon, og vi har ingen regel for produkter.
+    D`Hvor stor er den *samlede* dosen? Fra forrige kapittel vet vi at svaret er arealet under grafen, altså $\int g(t)\,dt$. Men finn en antiderivert! Funksjonen er et produkt av $t$ og en eksponentialfunksjon, og vi har ingen regel for produkter.
 
     Vi har derivasjonsregler for produkter og sammensatte funksjoner. Leser vi dem baklengs, får vi to metoder som løser de fleste integralene i dette faget. Den tredje metoden i kapitlet er ren algebra: å dele en brøk i biter vi kan fra før.`
   ],
@@ -33,7 +33,7 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
         D`La $F$ være en antiderivert til $f$, altså $F'(u)=f(u)$. Høyre side er da $F(u)+C$, der $u=u(x)$.`,
         D`Vi deriverer $F(u(x))$ med kjerneregelen: $\left(F(u(x))\right)'=F'(u(x))\cdot u'(x)=f(u(x))\cdot u'(x)$.`,
         D`Det er nettopp integranden på venstre side. Altså er $F(u(x))+C$ svaret også der.`] },
-      D`Regelen er kjerneregelen lest fra høyre mot venstre, verken mer eller mindre. Skrivemåten $du=u'(x)\,dx$ er et regnskap som sørger for at vi ikke mister den deriverte av kjernen på vegen.`,
+      D`Regelen er kjerneregelen lest fra høyre mot venstre, verken mer eller mindre. Skrivemåten $du=u'(x)\,dx$ er et regnskap som sørger for at vi ikke mister den deriverte av kjernen på veien.`,
       { eks: D`Finn $\int 2x(x^2+1)^4\,dx$.`, navn: "Kjernen og den deriverte er der", los: [
         D`$u=x^2+1$ gir $du=2x\,dx$.`,
         D`$\int u^4\,du=\frac{u^5}{5}+C=\frac{(x^2+1)^5}{5}+C$`] },
@@ -88,7 +88,7 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
         D`Vi velger $u=x$, for da blir $u'=1$. Da må $v'=e^{2x}$, så $v=\frac{1}{2}e^{2x}$.`,
         D`$\int x\,e^{2x}\,dx=\frac{1}{2}x\,e^{2x}-\int\frac{1}{2}e^{2x}\,dx=\frac{1}{2}x\,e^{2x}-\frac{1}{4}e^{2x}+C$`,
         D`Kontroll: $\frac{1}{2}e^{2x}+x\,e^{2x}-\frac{1}{2}e^{2x}=x\,e^{2x}$.`,
-        D`Hadde vi valgt $u=e^{2x}$ og $v'=x$, ville det nye integralet inneholdt $x^2e^{2x}$, og vi hadde gått feil veg.`] },
+        D`Hadde vi valgt $u=e^{2x}$ og $v'=x$, ville det nye integralet inneholdt $x^2e^{2x}$, og vi hadde gått feil vei.`] },
       D`En huskeregel holder langt: La en potens av $x$ være $u$ når den andre faktoren er en eksponentialfunksjon, for eksponentialfunksjoner blir ikke verre av å integreres, mens potensen blir enklere av å deriveres. Er den andre faktoren en logaritme, snur vi: Da er logaritmen $u$. Regelen er ikke en lov. Den riktige prøven er alltid om det *nye* integralet ble lettere enn det gamle.
 
       Nå kan vi løse integralet fra starten av kapitlet.`,
@@ -199,7 +199,7 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
       Et ubestemt integral kan alltid kontrolleres ved å derivere. Har du brukt substitusjon, skal kjerneregelen gi deg den deriverte av kjernen tilbake. Har du brukt delvis integrasjon, skal to av leddene oppheve hverandre. Skjer ikke det, er det en feil et sted. For bestemte integraler tar du et overslag: laveste og høyeste funksjonsverdi ganger bredden gir grenser som svaret må ligge mellom.
 
       Vanlige feller er å glemme $du$, å beholde de gamle grensene, å miste et minustegn når $v=-e^{-x}$, og å dele opp en brøk der telleren har for høy grad.`,
-      { visste: D`Joseph Liouville viste på 1830-tallet at noen funksjoner ikke har noen antiderivert som kan skrives med de vanlige funksjonene. Ingen metode, lært eller ulært, vil noen gang finne en slik formel for $e^{-x^2}$. Likevel er arealet under hele den grafen helt presist: $\sqrt{\pi}$. Hvor $\pi$ kommer fra, er en av de vakre overraskelsene i matematikken på universitetet.` }
+      { visste: D`Joseph Liouville viste på 1830-tallet at noen funksjoner ikke har noen antiderivert som kan skrives med de vanlige funksjonene. En slik formel finnes ikke for $e^{-x^2}$, uansett hvor lenge noen leter. Likevel er arealet under hele den grafen helt presist: $\sqrt{\pi}$. Hvor $\pi$ kommer fra, er en av de vakre overraskelsene i matematikken på universitetet.` }
     ], oppg: [
       { grad: 1, sp: abc(D`Hvilken metode vil du bruke? Du skal ikke regne ut.`, D`$\int x^2\,e^{x^3}\,dx$`, D`$\int x^2e^{-x}\,dx$`, D`$\int\frac{x+5}{x^2+x-2}\,dx$`, D`$\int\frac{x^2+x}{\sqrt{x}}\,dx$`), svar: svar(D`Substitusjon med $u=x^3$.`, "Delvis integrasjon, to ganger.", D`Delbrøker, med $x^2+x-2=(x-1)(x+2)$.`, D`Skriv om til potenser: $x^{\frac{3}{2}}+x^{\frac{1}{2}}$.`) },
       { grad: 2, sp: UTEN + D`Regn ut a, c og d i forrige oppgave.`, svar: D`a) $\frac{1}{3}e^{x^3}+C$. c) $\frac{2}{x-1}-\frac{1}{x+2}$ gir $2\ln|x-1|-\ln|x+2|+C$. d) $\frac{2}{5}x^{\frac{5}{2}}+\frac{2}{3}x^{\frac{3}{2}}+C$.` },

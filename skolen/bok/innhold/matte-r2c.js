@@ -17,7 +17,7 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
 
     $$15-51,5\cdot 6,8+10\cdot 7,4-45\cdot 2,2-13,5\cdot 2,4\approx -393$$`,
     { f: areal({ x: [0, 20], y: [-60, 30], steg: 2, stegY: 10, h: 270, b: 400, xnavn: "km", ynavn: "meter per km" }, M => [[0, 6.8, -51.5, "−350 m"], [6.8, 14.2, 10, "+74 m"], [14.2, 16.4, -45, "−99 m"], [16.4, 18.8, -13.5, "−32 m"]].map(([a, b, v, t]) => `<rect x="${n1(M.X(a))}" y="${n1(Math.min(M.Y(v), M.Y(0)))}" width="${n1(M.X(b) - M.X(a))}" height="${n1(Math.abs(M.Y(v) - M.Y(0)))}" fill="${FARGE[v < 0 ? "rod" : "gronn"]}" fill-opacity=".3" stroke="${FARGE[v < 0 ? "rod" : "gronn"]}" stroke-width="2"/>` + tx(M.X((a + b) / 2) + (a > 16 ? 22 : 0), v < 0 ? (a > 16 ? M.Y(v) + 18 : M.Y(v / 2) + 5) : M.Y(v) - 8, t, { s: 14.5, f: v < 0 ? "rod" : "gronn" })).join("")), t: "Stigningen langs tunnelen i den eldre planen. Hver flate er høydeforskjellen på strekningen: høyde (meter per kilometer) ganger bredde (kilometer)." },
-    D`Hvert ledd er *arealet av et rektangel* i figuren, regnet med minus når det ligger under aksen. Dybden er summen av arealene. Men en ekte veg knekker ikke. Mellom bakkene er det slake overganger der stigningen endrer seg litt for hver meter. Da er flaten ikke satt sammen av rektangler lenger, og spørsmålet blir: Hvordan finner vi arealet under en *krum* graf?
+    D`Hvert ledd er *arealet av et rektangel* i figuren, regnet med minus når det ligger under aksen. Dybden er summen av arealene. Men en ekte vei knekker ikke. Mellom bakkene er det slake overganger der stigningen endrer seg litt for hver meter. Da er flaten ikke satt sammen av rektangler lenger, og spørsmålet blir: Hvordan finner vi arealet under en *krum* graf?
 
     Svaret er integralet. Det er en av de største oppdagelsene i matematikken, og det rare er at det henger sammen med derivasjon, som tilsynelatende handler om noe helt annet.`
   ],
@@ -43,7 +43,7 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
         D`Kvadratsummen beviste vi i kapittel 2: $\frac{1}{n^3}\cdot\frac{n(n+1)(2n+1)}{6}=\frac{(n+1)(2n+1)}{6n^2}$.`,
         D`Vi deler teller og nevner på $n^2$: $\frac{\left(1+\frac{1}{n}\right)\left(2+\frac{1}{n}\right)}{6}$. Når $n\to\infty$, går dette mot $\frac{1\cdot 2}{6}=\frac{1}{3}$.`,
         D`$\int_0^1 x^2\,dx=\frac{1}{3}$, nøyaktig.`] },
-      D`Parabelen deler altså enhetskvadratet i forholdet 1 til 2. Arkimedes visste det i praksis alt for over 2200 år siden, med en geometrisk rekke i stedet for en grenseverdi. Men se hvor mye arbeid det var! Vi trengte en egen sumformel for akkurat denne funksjonen. Om to delkapitler finner vi en snarveg som gjør det samme på én linje.
+      D`Parabelen deler altså enhetskvadratet i forholdet 1 til 2. Arkimedes visste det i praksis alt for over 2200 år siden, med en geometrisk rekke i stedet for en grenseverdi. Men se hvor mye arbeid det var! Vi trengte en egen sumformel for akkurat denne funksjonen. Om to delkapitler finner vi en snarvei som gjør det samme på én linje.
 
       ### Når grafen ligger under aksen
       Definisjonen sier ikke «areal». Den sier sum av $f(x_i)\cdot\Delta x$, og der $f$ er negativ, blir leddene negative. Integralet er derfor arealet *over* aksen minus arealet *under*. Slik fikk vi dybden til tunnelen til å stemme.`,
@@ -82,7 +82,7 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
         D`Et sted mellom $p$ og $q$ har grafen en tangent som er parallell med sekanten. (Det er **middelverdisetningen**, som vi bruker uten bevis.) Der er $H'\neq 0$, og det strider mot første linje.`,
         D`Altså er $H$ konstant, $H(x)=C$, og $G(x)=F(x)+C$.`] },
       D`Legg merke til ordene «på et intervall». Funksjonen $\frac{1}{x}$ er definert på *to* intervaller, $x<0$ og $x>0$, og da kan konstanten være ulik på de to sidene. Det får sjelden betydning i oppgaver, men det forklarer hvorfor et integral aldri kan gå tvers over $x=0$ her.`,
-      { f: graf({ x: [-3, 3], y: [-4, 6], b: 360, h: 270, f: [[-3, "graa"], [-1.5, "graa"], [0, "bla"], [1.5, "graa"], [3, "graa"]].map(([c, farge]) => ({ f: x => x * x * x / 3 - x + c, farge })), linje: [-1.5, 0, 1.5].map(c => ({ x1: 1, y1: 2 - 2 / 3 + c * 0 - 2 + c, x2: 2.6, y2: 0, b: 0 })).slice(0, 0) }, M => [-3, -1.5, 0, 1.5, 3].map(c => { const y = 2.667 - 2 + c; return F.linje(M.X(1.6), M.Y(y - 1.2), M.X(2.4), M.Y(y + 1.2), { b: 2.6, f: "rod" }); }).join("")), t: D`Fem antideriverte til $f(x)=x^2-1$. De er den samme kurven, flyttet opp og ned. I $x=2$ er stigningen 3 på alle sammen.` },
+      { f: graf({ x: [-3, 3], y: [-4, 6], b: 360, h: 270, f: [[-3, "graa"], [-1.5, "graa"], [0, "bla"], [1.5, "graa"], [3, "graa"]].map(([c, farge]) => ({ f: x => x * x * x / 3 - x + c, farge })) }, M => [-3, -1.5, 0, 1.5, 3].map(c => { const y = 2.667 - 2 + c; return F.linje(M.X(1.6), M.Y(y - 1.2), M.X(2.4), M.Y(y + 1.2), { b: 2.6, f: "rod" }); }).join("")), t: D`Fem antideriverte til $f(x)=x^2-1$. De er den samme kurven, flyttet opp og ned. I $x=2$ er stigningen 3 på alle sammen.` },
       D`### Reglene
       Hver derivasjonsregel er også en antiderivasjonsregel, lest baklengs. Kontroller hver linje i tabellen ved å derivere høyre side.`,
       { tab: [["Funksjon", "Antiderivert", "Forutsetning"], [D`$x^r$`, D`$\frac{x^{r+1}}{r+1}+C$`, D`$r\neq -1$ (*)`], [D`$\frac{1}{x}$`, D`$\ln|x|+C$`, D`$x\neq 0$`], [D`$e^x$`, D`$e^x+C$`, ""], [D`$e^{kx}$`, D`$\frac{1}{k}e^{kx}+C$`, D`$k\neq 0$`], [D`$a^x$`, D`$\frac{a^x}{\ln(a)}+C$`, D`$a>0$ og $a\neq 1$`], [D`$k\cdot f(x)$`, D`$k\cdot F(x)+C$`, ""], [D`$f(x)+g(x)$`, D`$F(x)+G(x)+C$`, ""]], t: D`Grunnreglene. De trigonometriske kommer i kapittel 7. (*) Er $r$ negativ, må $x\neq 0$. Er $r$ ikke et helt tall, må $x>0$.` },
@@ -133,20 +133,20 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
 
         $$\int_a^b f(x)\,dx=F(b)-F(a)$$`, navn: "Analysens fundamentalteorem" },
       { eks: D`Vis at $A'(x)=f(x)$.`, navn: "Bevis for første del", los: [
-        D`La $h>0$. $A(x+h)-A(x)=\int_x^{x+h}f(t)\,dt$, altså arealet av stripa.`,
+        D`La $h>0$ være så liten at $x+h$ fortsatt ligger i intervallet. $A(x+h)-A(x)=\int_x^{x+h}f(t)\,dt$, altså arealet av stripa.`,
         D`La $m$ være den minste og $M$ den største verdien $f$ har på $[x, x+h]$. De finnes fordi $f$ er kontinuerlig. Stripa inneholder et rektangel med høyde $m$ og ligger inni et med høyde $M$: $m\cdot h\leq A(x+h)-A(x)\leq M\cdot h$.`,
         D`Vi deler på $h$: $m\leq\frac{A(x+h)-A(x)}{h}\leq M$.`,
         D`La $h\to 0$. Intervallet krymper mot punktet $x$, og fordi $f$ er kontinuerlig, går både $m$ og $M$ mot $f(x)$. Brøken er klemt mellom dem og må gå mot det samme.`,
-        D`For $h<0$ går resonnementet på samme måte med stripa på venstre side. Altså er $A'(x)=f(x)$.`] },
+        D`For $h<0$ går resonnementet på samme måte med stripa på venstre side. Altså er $A'(x)=f(x)$. (I endepunktene $a$ og $b$ finnes bare den ene siden. Der viser beviset at $A$ er kontinuerlig, og det er alt vi trenger i neste bevis.)`] },
       { eks: D`Vis at $\int_a^b f(x)\,dx=F(b)-F(a)$.`, navn: "Bevis for andre del", los: [
         D`$A$ og $F$ er begge antideriverte til $f$, så de skiller seg med en konstant: $A(x)=F(x)+C$.`,
         D`$A(a)=\int_a^a f(t)\,dt=0$ gir $0=F(a)+C$, altså $C=-F(a)$.`,
         D`Da er $\int_a^b f(x)\,dx=A(b)=F(b)-F(a)$.`] },
-      D`Stopp og se hva som skjedde. For å finne et areal, en grenseverdi av summer med uendelig mange ledd, trenger vi bare å kjenne en antiderivert i *to punkter*. Alt i mellom ordner seg selv. Isaac Newton og Gottfried Wilhelm Leibniz fant sammenhengen hver for seg på 1600-tallet, og kranglet resten av livet om hvem som var først.
+      D`Stopp og se hva som skjedde. For å finne et areal, en grenseverdi av summer med uendelig mange ledd, trenger vi bare å kjenne en antiderivert i *to punkter*. Alt i mellom ordner seg selv. Isaac Newton og Gottfried Wilhelm Leibniz fant sammenhengen hver for seg på 1600-tallet, og striden om hvem som var først, fortsatte til etter at Leibniz var død.
 
       Legg også merke til *hvor* forutsetningen om kontinuitet ble brukt: i linja der $m$ og $M$ går mot $f(x)$. Har grafen et sprang akkurat i $x$, kan den minste og den største verdien i stripa være 1 og 5 uansett hvor smal stripa er, og da klemmer de ikke noe sammen.
 
-      Tenk til slutt på vegen under fjorden. La $s(x)$ være stigningen $x$ kilometer fra start og $H(x)$ høyden over havet. Den ene delen av teoremet sier at den som kjenner stigningen overalt, kan finne høyden ved å summere: $H(x)=H(0)+\int_0^x s(t)\,dt$. Den andre leser setningen tilbake: Den som kjenner høyden overalt, finner stigningen ved å derivere. Integrasjon og derivasjon er samme veg, gått i hver sin retning.
+      Tenk til slutt på veien under fjorden. La $s(x)$ være stigningen $x$ kilometer fra start og $H(x)$ høyden over havet. Den ene delen av teoremet sier at den som kjenner stigningen overalt, kan finne høyden ved å summere: $H(x)=H(0)+\int_0^x s(t)\,dt$. Den andre leser setningen tilbake: Den som kjenner høyden overalt, finner stigningen ved å derivere. Integrasjon og derivasjon er samme vei, gått i hver sin retning.
 
       ### Slik brukes det
       Vi skriver $\left[F(x)\right]_a^b$ for $F(b)-F(a)$. Konstanten $C$ trenger vi ikke, for den forsvinner i subtraksjonen.`,
@@ -160,7 +160,7 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
         D`$\left[-2e^{-\frac{x}{2}}\right]_0^4=-2e^{-2}-(-2e^0)=2-2e^{-2}\approx 1,73$`,
         D`Rimelig? Grafen synker fra 1 til 0,14 over en bredde på 4, så arealet må ligge mellom 0,54 og 4. Det gjør det.`] },
       D`### Arealfunksjonen forteller om grafen
-      Første del gir en ny måte å lese grafer på. Kjenner vi grafen til $f$, vet vi hvor $A$ stiger, synker og snur. Der $f$ går fra positiv til negativ, slutter arealet å vokse, og $A$ har et *toppunkt*. Der $f$ går fra negativ til positiv, har $A$ et bunnpunkt. Og siden $A''(x)=f'(x)$, vender $A$ den hule siden opp der $f$ stiger, og ned der $f$ synker. Alt vi lærte om drøfting i R1, kan brukes på et areal.`,
+      Første del gir en ny måte å lese grafer på. Kjenner vi grafen til $f$, vet vi hvor $A$ stiger, synker og snur. Der $f$ går fra positiv til negativ, slutter arealet å vokse, og $A$ har et *toppunkt*. Der $f$ går fra negativ til positiv, har $A$ et bunnpunkt. Og er $f$ deriverbar, er $A''(x)=f'(x)$, så $A$ vender den hule siden opp der $f$ stiger, og ned der $f$ synker. Alt vi lærte om drøfting i R1, kan brukes på et areal.`,
       { f: under({ x: [0, 6], steg: 1, b: 380, fs: [{ f: x => 3 - x, navn: "f(t) = 3 − t", y: [-3, 3], stegY: 1, h: 130, farge: "bla", nx: 3.3 }, { f: x => 3 * x - x * x / 2, navn: "A(x)", y: [0, 5], stegY: 1, h: 130, farge: "oransje", nx: .2, punkt: [{ x: 3, navn: "(3; 4,5)", dx: 0, dy: 22 }] }], merk: [3], xnavn: "x", alt: "Grafen til f og arealfunksjonen A" }), t: D`$f(t)=3-t$ og $A(x)=\int_0^x f(t)\,dt=3x-\frac{x^2}{2}$. $A$ er størst der $f$ er null, og $A(6)=0$ fordi de to trekantene er like store.` },
       D`Det gir også svaret på spørsmålet om $e^{-x^2}$. Funksjonen er kontinuerlig, så $A(x)=\int_0^x e^{-t^2}\,dt$ er en antiderivert. Den *finnes*, og vi kan regne ut verdiene så nøyaktig vi vil. Den kan bare ikke skrives med de funksjonene vi har navn på fra før. Slik kunne det også vært med $\ln(x)$, for fundamentalteoremet gir $\ln(x)=\int_1^x\frac{1}{t}\,dt$ når $x>0$. Hadde ingen funnet på logaritmen, ville den dukket opp her, som arealet under en hyperbel.`,
       { feil: D`$\int_{-1}^{1}\frac{1}{x^2}\,dx=\left[-\frac{1}{x}\right]_{-1}^{1}=-1-1=-2$`, rett: D`Funksjonen er positiv overalt, så svaret kan ikke være negativt. Teoremet krever at $f$ er kontinuerlig på *hele* $[a, b]$, og $\frac{1}{x^2}$ er ikke definert i $x=0$. Sjekk alltid forutsetningen først.` },
@@ -221,7 +221,7 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
       **Integralet av en endringsfart er den samlede endringen.** Det gjelder alt som har en endringsfart: strekning og fart, vann og liter per minutt, energi og effekt, dybde og stigning. Setningen gir endringen, ikke mengden. Vil du vite hvor mye det *er*, må du legge til det du startet med.`,
       { regel: D`Enheten til $\int_a^b f(x)\,dx$ er enheten til $f$ ganget med enheten til $x$. Meter per sekund ganger sekunder blir meter. Kilowatt ganger timer blir kilowattimer.`, navn: "Les enheten" },
       D`Regelen følger av definisjonen, for integralet er en sum av produkter $f(x_i)\cdot\Delta x$. Den er den raskeste måten å finne ut hva et integral betyr, og hvilke tall som må gjøres om før du regner.`,
-      { eks: D`Når det sprenges under havet, kan borehull treffe sprekker med sjøvann. Fagpressen har meldt om lekkasjer på 5000–6000 liter i minuttet i Rogfast. Tenk deg at det renner inn 5500 liter i minuttet i starten, og at lekkasjen minker mens fjellet tettes, slik at den etter $t$ timer er $q(t)=5500\cdot e^{-0,2t}$ liter per minutt. (Modellen er vår, ikke byggherrens.) Hvor mye vann må pumpes ut de ti første timene?`, navn: "Pass på enhetene", los: [
+      { eks: D`Når det sprenges under havet, kan borehull treffe sprekker med vann. På Bokn-siden av Rogfast har innlekkasje bremset arbeidet (Anlegg&Transport, desember 2026). Tenk deg at det renner inn 5500 liter i minuttet i starten, og at lekkasjen minker mens fjellet tettes, slik at den etter $t$ timer er $q(t)=5500\cdot e^{-0,2t}$ liter per minutt. (Mengden og modellen er våre, ikke byggherrens.) Hvor mye vann må pumpes ut de ti første timene?`, navn: "Pass på enhetene", los: [
         D`$q$ er i liter per *minutt*, men $t$ er i *timer*. Vi gjør om: $5500\cdot 60=330\,000$ liter per time, altså 330 kubikkmeter per time.`,
         D`$V=\int_0^{10}330\cdot e^{-0,2t}\,dt=\left[-1650\cdot e^{-0,2t}\right]_0^{10}=1650\cdot(1-e^{-2})\approx 1427$`,
         D`Det er omtrent 1430 kubikkmeter, litt over et halvt svømmebasseng på 50 meter.`,
@@ -282,7 +282,7 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
       Hvis du svarer på det første spørsmålet med «det er den antideriverte», har du byttet om *hva integralet er* og *hvordan vi regner det ut*. Det er en vanlig feil, og den er alvorlig, for da blir teoremet meningsløst: Det sier at to ulike ting er like.
 
       ### Fortegn, grenser og parenteser
-      De fleste regnefeilene er av tre slag. *Fortegn:* $F(a)$ skal trekkes fra i sin helhet, så sett parentes hver gang, også når $a=0$. Husk at $e^0=1$ og $\ln(1)=0$, så den nedre grensen gir ikke alltid null. *Grenser:* Et areal krever skjæringspunkter, og en strekning krever at du vet hvor farten er null. *Konstanter:* $C$ hører til i ubestemte integraler og bare der.
+      De fleste regnefeilene er av tre slag. *Fortegn:* $F(a)$ skal trekkes fra i sin helhet, så sett parentes hver gang, også når $a=0$. Husk at $e^0=1$ og $\cos(0)=1$. En nedre grense som er 0, gir altså ikke alltid null. *Grenser:* Et areal krever skjæringspunkter, og en strekning krever at du vet hvor farten er null. *Konstanter:* $C$ hører til i ubestemte integraler og bare der.
 
       Du har en gratis kontroll på alt sammen. Deriver den antideriverte. Får du tilbake integranden, er den vanskelige delen riktig. Se så på figuren: Er svaret av rimelig størrelse, og har det riktig fortegn?
 

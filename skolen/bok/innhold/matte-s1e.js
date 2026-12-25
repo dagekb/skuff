@@ -2,9 +2,9 @@
 {
 const { D, kap, graf, under, n1, tx, inni, kode, cas, tabell, abc, svar, UTEN, MED } = BOKER["matte-s1"].hj;
 // Prisen settes opp: rektangelet pris x antall får en stripe til og mister en
-const prisrektangel = () => { const x = 60, y = 40, w = 210, h = 120, dw = 52, dh = 30; let s = "";
+const prisrektangel = () => { const x = 56, y = 40, w = 230, h = 120, dw = 70, dh = 30; let s = "";
   s += `<rect x="${x}" y="${y + dh}" width="${w - dw}" height="${h}" fill="${FARGE.bla}" fill-opacity=".22" stroke="${FARGE.ink}" stroke-width="2"/>` + `<rect x="${x}" y="${y}" width="${w - dw}" height="${dh}" fill="${FARGE.gronn}" fill-opacity=".45" stroke="${FARGE.ink}" stroke-width="2"/>` + `<rect x="${x + w - dw}" y="${y + dh}" width="${dw}" height="${h}" fill="${FARGE.rod}" fill-opacity=".3" stroke="${FARGE.ink}" stroke-width="2" stroke-dasharray="6 5"/>`;
-  s += F.tx(x + (w - dw) / 2, y + dh + h / 2 + 6, "inntekt før og etter", { s: 14.5 }) + F.tx(x + (w - dw) / 2, y + dh / 2 + 6, "vinner: E(p)", { s: 15 }) + F.tx(x + w - dw / 2, y + dh + h / 2 - 2, "taper:", { s: 13.5 }) + F.tx(x + w - dw / 2, y + dh + h / 2 + 15, "p·E'(p)", { s: 13.5 }) + F.tx(x + w / 2, y + dh + h + 24, "antall solgt, E(p)", { s: 15.5 }) + F.tx(x - 12, y + dh + h / 2 + 5, "p", { s: 18, a: "end" }) + F.tx(x - 10, y + dh / 2 + 5, "+1 kr", { s: 14, a: "end", f: "gronn" });
+  s += F.tx(x + (w - dw) / 2, y + dh + h / 2 + 6, "inntekt før og etter", { s: 14.5 }) + F.tx(x + (w - dw) / 2, y + dh / 2 + 6, "vinner: E(p)", { s: 15 }) + F.tx(x + w - dw / 2, y + dh + h / 2 - 2, "taper:", { s: 13.5 }) + F.tx(x + w - dw / 2, y + dh + h / 2 + 15, "p·|E'(p)|", { s: 13.5 }) + F.tx(x + w / 2, y + dh + h + 24, "antall solgt, E(p)", { s: 15.5 }) + F.tx(x - 12, y + dh + h / 2 + 5, "p", { s: 18, a: "end" }) + F.tx(x - 10, y + dh / 2 + 5, "+1 kr", { s: 14, a: "end", f: "gronn" });
   return F.svg(300, 230, s, { alt: "Rektangel der bredden er antall solgt og høyden er prisen. En grønn stripe øverst er vunnet, en rød stripe til høyre er tapt.", maks: 400 }); };
 BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
 /* ================================================================ 5 */
@@ -69,7 +69,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
 
       Ta $f(x)=(3x+1)^4$. Skal du regne ut $f(2)$, gjør du det i to steg: Først $3\cdot 2+1=7$, så $7^4$. Det første steget kalles **kjernen**, og vi gir den navnet $u=3x+1$. Det andre er $f=u^4$. Øker $x$ med litt, øker $u$ med 3 ganger så mye. Og øker $u$ med litt, øker $u^4$ med $4u^3$ ganger så mye. Til sammen: $4u^3\cdot 3$.`,
       { f: (() => { const b = 470, boks = (x, w, t, u, f) => `<rect x="${x}" y="34" width="${w}" height="50" rx="4" fill="${FARGE[f]}" fill-opacity=".16" stroke="${FARGE[f]}" stroke-width="2"/>` + F.tx(x + w / 2, 57, t, { s: 17 }) + F.tx(x + w / 2, 76, u, { s: 13, v: 600 }); return F.svg(b, 112, boks(4, 112, "x", "øker med 1 del", "graa") + boks(200, 128, "u = 3x + 1", "øker med 3 deler", "oransje") + boks(418, 46, "u⁴", "", "bla").replace(/<text[^>]*><\/text>/, "") + F.linje(119, 59, 195, 59, { b: 2.4, pil: true }) + F.linje(331, 59, 413, 59, { b: 2.4, pil: true }) + F.tx(157, 49, "ganger 3", { s: 14.5, f: "oransje" }) + F.tx(372, 49, "ganger 4u³", { s: 14.5, f: "bla" }) + F.tx(b / 2, 105, "til sammen: ganger 4u³ · 3", { s: 16 }), { alt: "En endring i x ganges først med 3 og så med 4u i tredje", maks: 520 }); })(), t: "Endringen går gjennom kjernen og ut på den andre siden." },
-      { regel: D`Er $f(x)=g(u)$ der $u$ er en funksjon av $x$, så er
+      { regel: D`Er $f(x)=g(u)$ der $u$ er en funksjon av $x$, og begge er deriverbare, så er
 
         $$f'(x)=g'(u)\cdot u'$$
 
@@ -106,7 +106,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
 
       $$\frac{a^{x+h}-a^x}{h}=a^x\cdot\frac{a^h-1}{h}$$
 
-      $x$ slapp ut av grenseverdien. Tilbake står en brøk som bare avhenger av grunntallet $a$. Kaller vi grenseverdien $k$, er altså $f'(x)=k\cdot a^x$: **En eksponentialfunksjon vokser med en fart som er proporsjonal med seg selv.** Dobbelt så stor, dobbelt så rask. Slik er det med renter, med et rykte i starten og med prisene i en økonomi der alle legger på en fast prosent: Det er det som finnes fra før, som lager det nye.`,
+      $x$ slapp ut av grenseverdien. Tilbake står en brøk som bare avhenger av grunntallet $a$. Kaller vi grenseverdien $k$ (at den finnes for alle $a>0$, tar vi for gitt), er altså $f'(x)=k\cdot a^x$: **En eksponentialfunksjon vokser med en fart som er proporsjonal med seg selv.** Dobbelt så stor, dobbelt så rask. Slik er det med renter, med et rykte i starten og med prisene i en økonomi der alle legger på en fast prosent: Det er det som finnes fra før, som lager det nye.`,
       { tab: [[D`Grunntall $a$`, D`$k$ (grensen til $\frac{a^h-1}{h}$)`], ["2", "0,6931"], ["2,5", "0,9163"], [D`$e\approx 2,7183$`, "1"], ["3", "1,0986"], ["10", "2,3026"]], t: "For ett bestemt grunntall er k nøyaktig 1." },
       D`Et sted mellom 2,5 og 3 er $k=1$. Tallet er $e$, det samme som dukket opp med rente hele tida i kapittel 1. Det er ikke rart: $k=1$ betyr nettopp «vokser med 100 prosent i året, regnet i hvert øyeblikk». Funksjonen $e^x$ er **sin egen deriverte**.`,
       { regel: D`- $(e^x)'=e^x$, og med kjerne: $(e^u)'=e^u\cdot u'$
@@ -115,16 +115,16 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
       D`De to siste følger av den første og kjerneregelen:
 
       - Siden $a=e^{\ln(a)}$, er $a^x=e^{x\cdot\ln(a)}$. Kjernen er $x\cdot\ln(a)$, og den har den deriverte $\ln(a)$.
-      - $e^{\ln(x)}=x$. Deriver begge sider: $e^{\ln(x)}\cdot(\ln(x))'=1$. Den første faktoren er $x$, så $(\ln(x))'=\frac{1}{x}$.
+      - $e^{\ln(x)}=x$. Deriver begge sider: $e^{\ln(x)}\cdot(\ln(x))'=1$. Den første faktoren er $x$, så $(\ln(x))'=\frac{1}{x}$. (Her tar vi for gitt at $\ln(x)$ er deriverbar. Grafen er speilbildet av grafen til $e^x$, som ikke har noen knekk og aldri er vannrett.)
 
       Nå er også potensregelen bevist for alle eksponenter når $x>0$: $x^r=e^{r\ln(x)}$ har den deriverte $x^r\cdot\frac{r}{x}=r\cdot x^{r-1}$.`,
       { eks: D`Finn $N'(t)$ når $N(t)=320-280\cdot 0,8^t$. Hvor fort vokste besøket etter 1 uke og etter 10 uker?`, navn: "Servietten", los: [
         D`$N'(t)=-280\cdot\ln(0,8)\cdot 0,8^t\approx 62,5\cdot 0,8^t$. (Tallet $\ln(0,8)\approx -0,2231$ er negativt, så minus ganger minus blir pluss.)`,
         D`$N'(1)\approx 50,0$ og $N'(10)\approx 6,7$ spilletimer per uke, for hver uke som går.`,
         D`Etter ti uker vokser besøket altså fortsatt, men mer enn sju ganger så sakte. Den deriverte er selv en eksponentialfunksjon og går mot 0. Det passer med at $N$ har en horisontal asymptote.`] },
-      { eks: D`Deriver $f(x)=5e^{-0,2x}$ og $g(x)=\ln(x^2+1)$.`, navn: "Med kjerne", los: [
+      { eks: D`Deriver $f(x)=5e^{-0,2x}$ og $g(x)=\ln(x^2+5)$.`, navn: "Med kjerne", los: [
         D`$u=-0,2x$ gir $f'(x)=5e^{-0,2x}\cdot(-0,2)=-e^{-0,2x}$.`,
-        D`$u=x^2+1$ gir $g'(x)=\frac{2x}{x^2+1}$. Nevneren er det som sto i logaritmen, telleren er den deriverte av det.`] },
+        D`$u=x^2+5$ gir $g'(x)=\frac{2x}{x^2+5}$. Nevneren er det som sto i logaritmen, telleren er den deriverte av det.`] },
       { feil: D`$(e^x)'=x\cdot e^{x-1}$`, rett: D`Potensregelen gjelder når *grunntallet* er variabelen og eksponenten er fast, som i $x^5$. I $e^x$ er det omvendt. Se hvor $x$ står før du velger regel.` },
       D`### Prosentvis vekst akkurat nå
       Sett $f(t)$ for $u$ i regelen for logaritmen: $(\ln(f(t)))'=\frac{f'(t)}{f(t)}$. Høyre side er *farten delt på størrelsen*, altså hvor mange prosent $f$ vokser med per tidsenhet i øyeblikket. Det kalles den **relative vekstfarten**. En by med 200 000 innbyggere som vokser med 3 000 i året, har relativ vekstfart $\frac{3000}{200\,000}=1,5$ prosent. Økonomer oppgir nesten alltid vekst slik, for da kan små og store land sammenlignes.
@@ -140,13 +140,15 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
       { grad: 5, sp: D`La $k(a)$ være grenseverdien til $\frac{a^h-1}{h}$ når $h\to 0$. Vis at $k(ab)=k(a)+k(b)$ uten å bruke at $k(a)=\ln(a)$. Hva ligner regelen på? Tips: $(ab)^h-1=a^h(b^h-1)+(a^h-1)$.`, svar: D`Del tipset på $h$: $a^h\cdot\frac{b^h-1}{h}+\frac{a^h-1}{h}$. Når $h\to 0$, går $a^h\to 1$, og uttrykket går mot $k(b)+k(a)$. Det er logaritmeregelen for produkt. $k$ oppfører seg som en logaritme fordi den *er* en.` }
     ] },
 /* ---------------------------------------------------------------- 5D */
-  { navn: "Når to ting endrer seg samtidig", ferd: ["m12-produktregelen"], antall: [0, 1, 1, 1, 0], inn: [
+  { navn: "Når to ting endrer seg samtidig", ferd: ["m12-produktregelen"], antall: [0, 1, 0, 1, 0], inn: [
       D`Et teater selger $E(p)=900-3p$ billetter når prisen er $p$ kr. Nå koster billetten 100 kr, og 600 kommer. Bør prisen opp?
 
-      Inntekten er pris ganger antall. Setter teateret prisen opp 1 krone, skjer to ting på én gang. De 600 som fortsatt kommer, betaler 1 krone mer: *pluss 600 kr*. Men tre personer blir borte, og de ville betalt 100 kr hver: *minus 300 kr*. Til sammen omtrent 300 kr mer. Ja, prisen bør opp.`,
+      Inntekten er pris ganger antall. Setter teateret prisen opp 1 krone, skjer to ting på én gang. De rundt 600 som fortsatt kommer, betaler 1 krone mer: *pluss 600 kr*. Men tre personer blir borte, og de ville betalt 100 kr hver: *minus 300 kr*. Til sammen omtrent 300 kr mer. Ja, prisen bør opp.`,
       { f: prisrektangel(), t: "Inntekten er arealet. En høyere pris gir en ny stripe på toppen og tar bort en stripe på siden." },
       D`Den blå delen er inntekten som er den samme før og etter. Hjørnet der stripene møtes, altså den ekstra krona fra dem som *ikke* kom, finnes ikke. Med en liten prisendring er det hjørnet så lite at vi trygt kan se bort fra det. Regnestykket vi nettopp gjorde, er *produktregelen*. Inntekten er $I(p)=p\cdot E(p)$, og endringen har ett ledd for hver faktor:`,
-      { regel: D`$$(u\cdot v)'=u'\cdot v+u\cdot v'$$
+      { regel: D`Er $u$ og $v$ deriverbare funksjoner av $x$, er
+
+        $$(u\cdot v)'=u'\cdot v+u\cdot v'$$
 
         Deriver én faktor om gangen, og la den andre stå. Legg sammen.`, navn: "Produktregelen" },
       { eks: D`Bruk produktregelen på $I(p)=p(900-3p)$. Finn $I'(100)$ og $I'(200)$.`, navn: "Teateret", los: [
@@ -163,8 +165,8 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
       $$\frac{u(x+h)-u(x)}{h}\cdot v(x+h)+u(x)\cdot\frac{v(x+h)-v(x)}{h}$$
 
       Når $h\to 0$, går den første brøken mot $u'(x)$ og den andre mot $v'(x)$. Og $v(x+h)\to v(x)$, fordi en deriverbar funksjon er kontinuerlig. Der brukte vi resultatet fra 4C.`,
-      { eks: D`Deriver $f(x)=x^2\cdot e^x$ og $g(x)=x\cdot\ln(x)$.`, navn: "To vanlige produkter", los: [
-        D`$f'(x)=2x\cdot e^x+x^2\cdot e^x=x(x+2)e^x$. Faktoriser alltid når $e^x$ står i begge ledd. Da ser du nullpunktene med en gang: $x=0$ og $x=-2$, for $e^x$ er aldri 0.`,
+      { eks: D`Deriver $f(x)=x^3\cdot e^x$ og $g(x)=x\cdot\ln(x)$.`, navn: "To vanlige produkter", los: [
+        D`$f'(x)=3x^2\cdot e^x+x^3\cdot e^x=x^2(x+3)e^x$. Faktoriser alltid når $e^x$ står i begge ledd. Da ser du nullpunktene med en gang: $x=0$ og $x=-3$, for $e^x$ er aldri 0.`,
         D`$g'(x)=1\cdot\ln(x)+x\cdot\frac{1}{x}=\ln(x)+1$`] },
       { eks: D`En strømmetjeneste har $A(t)=(t+2)e^{-t}$ nye brukere (i tusen) per dag, $t$ dager etter lanseringen. Finn $A'(t)$, og forklar hva fortegnet sier.`, navn: "Med kjerne i den ene faktoren", los: [
         D`$u=t+2$, $u'=1$. $v=e^{-t}$, og kjerneregelen gir $v'=-e^{-t}$.`,

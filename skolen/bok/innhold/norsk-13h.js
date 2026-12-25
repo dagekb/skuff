@@ -18,7 +18,7 @@ Slik begynner det første skuespillet Jon Fosse skrev, *Nokon kjem til å komme*
 
 Våren 1945 var Norge fritt, og mange ville tilbake til hverdagen. For Gunvor Hofmo (1921–1995) fantes den ikke lenger. Kjæresten, den jødiske flyktningen Ruth Maier, var blitt arrestert i Oslo i november 1942 og drept i Auschwitz. I 1946 kom debuten *Jeg vil hjem til menneskene*. Tittelen er en setning fra en som står utenfor. Vil hun inn til de andre, eller vil hun hjem fra en verden der det ikke er mennesker?
 
-Hofmo begynte med rim og fast rytme og gikk mot frie vers. Mange dikterne gjorde det samme. *Etterkrigsmodernismen* leter etter et språk for det som ikke lar seg si på den gamle måten. Bildene blir gåtefulle, og det er opp til leseren å binde dem sammen. Ikke alle likte det. I 1953 reiste Arnulf Øverland landet rundt med foredraget «Tungetale fra Parnasset». *Tungetale* er å snakke i ekstase på et språk ingen forstår, og *Parnasset* er dikternes fjell. Striden fikk navnet *tungetaledebatten*.
+Hofmo begynte med rim og fast rytme og gikk mot frie vers. Mange diktere gjorde det samme. *Etterkrigsmodernismen* leter etter et språk for det som ikke lar seg si på den gamle måten. Bildene blir gåtefulle, og det er opp til leseren å binde dem sammen. Ikke alle likte det. I 1953 reiste Arnulf Øverland landet rundt med foredraget «Tungetale fra Parnasset». *Tungetale* er å snakke i ekstase på et språk ingen forstår, og *Parnasset* er dikternes fjell. Striden fikk navnet *tungetaledebatten*.
 
 Her er et dikt i samme tradisjon.`,
       { les: "Etterpå", dikt: true, tekst: `de har malt dørene i hele gata

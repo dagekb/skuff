@@ -110,7 +110,7 @@ Det samme gjelder språkstoff. «Dialekten er i endring» er sant om alle dialek
 
 ### Ta fagordet i bruk
 
-Et fagord er en påstand. Sier du *ironi*, må du kunne peke på stedet og si hva som egentlig menes. En god vane er å bygge utsagnet i tre ledd: *ordet*, *stedet* og *virkningen*. «Det er *ironi* når Helmer kaller seg fordomsfri, *for* i neste replikk er han redd for hva folk vil si, og *derfor* hører vi en annen mann enn den han tror han er.»
+Et fagord er en påstand. Sier du *ironi*, må du kunne peke på stedet og si hva som egentlig menes. En god vane er å bygge utsagnet i tre ledd: *ordet*, *stedet* og *virkningen*. «Det er *ironi* når Helmer sier at han er «mand for at tage alt på mig», *for* i neste akt tenker han bare på sin egen ære, og *derfor* hører vi en annen mann enn den han tror han er.»
 
 Bruk helst det enkleste ordet som er nøyaktig nok. *Setning* er et fagord. Det er *tekst*, *leser* og *bilde* også. Og bruk begreper som passer til teksten. Leter du etter besjeling i en pressemelding, finner du den kanskje, men du har mistet det som betyr noe.
 

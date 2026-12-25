@@ -18,8 +18,8 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
     "Derivere og integrere trigonometriske funksjoner, og vise hvor reglene kommer fra",
     "Skrive en svingning på formen $A\\sin(kx+\\varphi)+d$ og lage modeller av virkelige data"],
   inn: [
-    D`Mandag 28. september 2026 steg sjøen i Bodø til omtrent 136 centimeter over middelvann, sank til 132 under, steg igjen, sank igjen og var på veg opp da døgnet var over. Ingen ble overrasket. Kartverket hadde regnet det ut lenge på forhånd, og de kan gjøre det samme for årene som kommer.`,
-    { f: bodo(), t: D`Tidevannet i Bodø 28. september 2026, regnet ut time for time. Kilde: Kartverket.` },
+    D`Mandag 28. september 2026 steg sjøen i Bodø til omtrent 136 centimeter over middelvann, sank til 132 under, steg igjen, sank igjen og var på vei opp da døgnet var over. Ingen ble overrasket. Kartverket hadde regnet det ut lenge på forhånd, og de kan gjøre det samme for årene som kommer.`,
+    { f: bodo(), t: D`Tidevannet i Bodø 28. september 2026, regnet ut time for time. Kilde: Kartverket. Timene er i normaltid. Klokka viste én time mer, for det var sommertid.` },
     D`Verken polynomer eller eksponentialfunksjoner kan beskrive noe som gjentar seg i det uendelige. Til det trengs funksjoner som er bygd på en sirkel, for på en sirkel kommer man alltid tilbake til start. Dette er det lengste kapitlet i boka, og det bruker nesten alt som har stått før: bevis, grenseverdier, integraler og numerikk.`
   ],
   del: [
@@ -36,7 +36,7 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
       D`En radian er altså vinkelen der buen er like lang som radien. Den er $\frac{180°}{\pi}\approx 57,3°$. Lengde delt på lengde gir et tall uten benevning, og derfor skriver vi bare $v=\frac{\pi}{3}$ og ingenting bak.
 
       Snur vi definisjonen, får vi buelengden gratis: $b=v\cdot r$. En sektor med vinkel $v$ er $\frac{v}{2\pi}$ av hele sirkelen, så arealet er $\frac{v}{2\pi}\cdot\pi r^2=\frac{1}{2}vr^2$. Sammenlign med formlene for grader. Der må du dra med deg $\frac{\pi}{180}$ hver gang.`,
-      { eks: D`I kapittel 5 fant vi arealet av et tunnelløp. Hvor lang er buen over vegbanen, fra bunn til bunn? Sprengningsprofilet består av to veggbuer med radius 5,19 meter og vinkel 1,306, og en takbue som er satt sammen av to med radius 6,35 meter og vinkel 0,675.`, navn: "Tunnelbuen igjen", los: [
+      { eks: D`I kapittel 5 fant vi arealet av et tunnelløp. Hvor lang er buen fra bunn til bunn? Sprengningsprofilet består av to veggbuer med radius 5,19 meter og vinkel 1,306, og en takbue som er satt sammen av to med radius 6,35 meter og vinkel 0,675.`, navn: "Tunnelbuen igjen", los: [
         D`Hver bue er vinkel ganger radius: $1,306\cdot 5,19\approx 6,78$ og $0,675\cdot 6,35\approx 4,29$.`,
         D`Det er to av hver: $2\cdot(6,78+4,29)\approx 22,1$ meter.`,
         D`Ingen integraler og ingen røtter. Integralet for buelengde fra kapittel 5 måtte gitt det samme, men her er det raskere å gange.`] },
@@ -100,7 +100,7 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
         D`$\cos\left(\frac{\pi}{4}-\frac{\pi}{6}\right)=\frac{\sqrt{2}}{2}\cdot\frac{\sqrt{3}}{2}+\frac{\sqrt{2}}{2}\cdot\frac{1}{2}$`,
         D`$\cos\left(\frac{\pi}{12}\right)=\frac{\sqrt{6}+\sqrt{2}}{4}\approx 0,966$. Rimelig, for 15° er en liten vinkel, og $\cos(0)=1$.`] },
       D`### Å vise en identitet
-      Oppgaver av typen «vis at …» har et svar som er oppgitt. Det er vegen som teller, og den må gå *én* veg: Begynn med den ene siden, og skriv om til du står med den andre. Flytter du ledd over likhetstegnet underveis, har du brukt det du skulle vise.
+      Oppgaver av typen «vis at …» har et svar som er oppgitt. Det er veien som teller, og den må gå *én* vei: Begynn med den ene siden, og skriv om til du står med den andre. Flytter du ledd over likhetstegnet underveis, har du brukt det du skulle vise.
 
       Er du i tvil om påstanden er sann, prøv med et tall først. Stemmer den ikke for $x=1$, er det ingenting å bevise. Stemmer den, vet du bare at det er verdt å prøve. Skriv til slutt hvor identiteten gjelder. Står det en nevner, må den være forskjellig fra null.`,
       { eks: D`Vis at $\frac{1-\cos(2x)}{\sin(2x)}=\tan(x)$ når nevneren ikke er null.`, navn: "Fra den ene siden til den andre", los: [
@@ -225,7 +225,7 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
         - **likevektslinja** $y=d$, midt mellom største og minste verdi
         - **amplituden** $A$, avstanden fra likevektslinja til toppen
         - **perioden** $T=\frac{2\pi}{k}$, lengden av én hel svingning
-        - **faseforskyvningen** $-\frac{\varphi}{k}$: Der krysser grafen likevektslinja på veg opp.`, navn: "Harmonisk svingning" },
+        - **faseforskyvningen** $-\frac{\varphi}{k}$: Der krysser grafen likevektslinja på vei opp.`, navn: "Harmonisk svingning" },
       { f: graf({ x: [0, 13], y: [0, 9], steg: 1, stegY: 1, b: 440, h: 270, f: [{ f: x => 3 * Math.sin(PI / 4 * (x - 1)) + 5, farge: "bla", fra: 0, til: 12.6 }, { f: () => 5, farge: "graa", stiplet: true }], punkt: [{ x: 1, y: 5, farge: "rod" }, { x: 9, y: 5, farge: "rod" }], linje: [{ x1: 3, y1: 5, x2: 3, y2: 8, farge: "gronn" }, { x1: 1, y1: 1.2, x2: 9, y2: 1.2, farge: "oransje" }] }, M => tx(M.X(3) + 14, M.Y(6.4), "A = 3", { s: 16, f: "gronn", a: "start" }) + tx(M.X(5), M.Y(.35), "T = 8", { s: 16, f: "oransje" }) + tx(M.X(12.2), M.Y(5) + 20, "d = 5", { s: 16 })), t: D`$f(x)=3\sin\left(\frac{\pi}{4}(x-1)\right)+5$. Skrevet slik ser du starten på svingningen rett i formelen: $x=1$.` },
       D`Hvorfor er perioden $\frac{2\pi}{k}$? Sinus har gjort en hel runde når kjernen har vokst med $2\pi$. Når $x$ øker med $T$, øker $kx$ med $kT$, så $kT=2\pi$. Et stort tall $k$ gir altså kort periode og raske svingninger.
 
@@ -247,14 +247,14 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
       D`### Fire tall fra en tabell
       Når passer en sinusmodell? Først og fremst når det finnes en *grunn* til at noe skal gjenta seg: Jorda går rundt sola, månen rundt jorda, hjertet slår. At en graf går opp og så ned igjen, er ikke nok. Det gjør en parabel også, og den kommer aldri tilbake.
 
-      Deretter finner vi de fire tallene i denne rekkefølgen: $d$ fra midten mellom størst og minst, $A$ fra avstanden mellom dem, $k$ fra perioden, og til slutt tidspunktet $t_0$ der grafen krysser likevektslinja på veg opp. Perioden bør vi helst kjenne fra naturen og ikke fra målingene. Et år er 365 døgn også om vi bare har målt i tre måneder.
+      Deretter finner vi de fire tallene i denne rekkefølgen: $d$ fra midten mellom størst og minst, $A$ fra avstanden mellom dem, $k$ fra perioden, og til slutt tidspunktet $t_0$ der grafen krysser likevektslinja på vei opp. Perioden bør vi helst kjenne fra naturen og ikke fra målingene. Et år er 365 døgn også om vi bare har målt i tre måneder.
 
       ### En modell av tidevannet, for hånd
       Nå tar vi tallene fra Bodø. Største verdi er 136, minste er $-132$ centimeter. Da er likevektslinja $d=\frac{136-132}{2}=2$ og amplituden $A=\frac{136+132}{2}=134$.
 
       Perioden er tida fra topp til topp, omtrent fra klokka 1 til litt etter 13. Tidevannet lages mest av månen, og fra ett høyvann til det neste går det i gjennomsnitt 12 timer og 25 minutter. Vi bruker 12,4 timer, og da er $k=\frac{2\pi}{12,4}\approx 0,507$.
 
-      Grafen krysser likevektslinja på veg opp mellom klokka 10, da vannet sto på $-22$, og 11, da det sto på 45. En rett linje mellom punktene gir omtrent 10,4. Modellen er
+      Grafen krysser likevektslinja på vei opp mellom klokka 10, da vannet sto på $-22$, og 11, da det sto på 45. En rett linje mellom punktene gir omtrent 10,4. Modellen er
 
       $$f(t)=134\sin(0,507(t-10,4))+2$$`,
       { f: bodo([{ f: t => 134 * Math.sin(.507 * (t - 10.4)) + 2, farge: "rod", fra: 0, til: 24.5 }], { linje: [{ x1: 0, y1: 100, x2: 24.5, y2: 100, farge: "graa", stiplet: true }] }), t: D`Modellen og tallene fra Kartverket. Den stiplede linja er 100 centimeter over middelvann.` },
@@ -267,13 +267,13 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
       Se på figuren igjen. Fra klokka 7 til 13 ligger punktene tett på kurven. Om kvelden bommer modellen med opptil 31 centimeter, for det andre lavvannet er 21 centimeter høyere enn det første. En sinusfunksjon kan ikke ha to ulike bunner.
 
       Et program med sinusregresjon prøver alle fire tallene på en gang og finner den kurven som passer best med alle målingene.`,
-      { f: cas([["RegSin(liste1)", "129,56 sin(0,5122 x + 1,0819) + 2,58"]]), t: "Sinusregresjon på 27 timeverdier, fra midnatt og 26 timer framover." },
+      { f: cas([["RegSin(liste1)", "129,56 sin(0,5122 x + 1,0819) + 2,58"]]), t: "Sinusregresjon på 27 timeverdier, fra klokka 0 og 26 timer framover." },
       D`Største avvik er nå 15 centimeter. Bedre, men perioden er blitt $\frac{2\pi}{0,5122}\approx 12,27$ timer. Forskjellen fra 12,42 ser ubetydelig ut. Den er det i et døgn. Men etter tre uker, 504 timer, er forskjellen i kjernen $(0,5122-0,5059)\cdot 504\approx 3,2$ radianer. Det er en halv svingning, så modellen lover fjære når det er flo. Den er tilpasset ett døgn, og den vet ingenting om resten av måneden.
 
       Grunnen er at tidevannet er en *sum* av mange svingninger med forskjellige perioder, noen fra månen og noen fra sola. Perioder som er ulike, smelter ikke sammen til én sinuskurve slik som i beviset over. Kartverket regner med mange slike ledd, og det er derfor de kan regne ut vannstanden årevis fram i tid. En modell med ett ledd er en god forklaring og en dårlig tabell.`,
       { eks: D`Den 21. juni 2026 var dagen i Stavanger 18,49 timer lang, og 21. desember 6,19 timer. Den 21. mars var den 12,28. Lag en modell for daglengden $t$ døgn ut i året, og prøv den. (Kilde: timeanddate.com.)`, navn: "Lengden på dagen", los: [
         D`$d=\frac{18,49+6,19}{2}=12,34$ og $A=\frac{18,49-6,19}{2}=6,15$. Perioden er 365 døgn.`,
-        D`21. mars er dag 80, og da er daglengden nesten på likevektslinja og på veg opp. $f(t)=6,15\sin\left(\frac{2\pi}{365}(t-80)\right)+12,34$.`,
+        D`21. mars er dag 80, og da er daglengden nesten på likevektslinja og på vei opp. $f(t)=6,15\sin\left(\frac{2\pi}{365}(t-80)\right)+12,34$.`,
         D`Prøve 21. februar (dag 52): Modellen gir 9,49 timer. Den virkelige dagen var 9,85 timer, 22 minutter lengre. 21. april (dag 111) er modellen 29 minutter for høy.`,
         D`Modellen sier at dagen vokser fortest med $6,15\cdot\frac{2\pi}{365}\approx 0,106$ timer, altså 6 minutter og 21 sekunder i døgnet. Tabellen sier 5 minutter og 15 sekunder. Den virkelige kurven er slakere på midten enn en sinuskurve.`] },
       D`Legg merke til mønsteret i de to eksemplene. Vi lagde modellen av noen få tall, *prøvde* den på tall vi ikke hadde brukt, og spurte hvorfor den bommet. Det siste er det viktigste. Et avvik som er tilfeldig, må vi leve med. Et avvik som har et mønster, forteller at noe mangler i modellen.
@@ -281,11 +281,11 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
       Når du oppgir en modell, skal gyldighetsområdet følge med. For håndmodellen av tidevannet er det Bodø, omtrent ett døgn, og med en feil på opptil 30 centimeter. For daglengden er det Stavanger, alle år, med en feil på opptil en halv time. Den første er mer nøyaktig i et kort øyeblikk. Den andre varer.`
     ], oppg: [
       { grad: 1, sp: UTEN + D`Finn likevektslinje, amplitude, periode og verdimengde for $f(x)=3\sin\left(\frac{\pi}{6}x\right)+5$.`, svar: D`$y=5$, $A=3$, $T=\frac{2\pi}{\pi/6}=12$ og $V_f=[2, 8]$.` },
-      { grad: 2, sp: UTEN + D`Finn et funksjonsuttrykk for grafen.`, f: pigraf({ til: 2, steg: .25, hopp: 2, y: [-2.5, 3.5], stegY: 1, b: 380, h: 220, f: [{ f: x => 2 * Math.sin(2 * x) + 1, farge: "bla" }] }), svar: D`Størst 3 og minst $-1$ gir $d=1$ og $A=2$. Perioden er $\pi$, så $k=2$. Den krysser likevektslinja på veg opp i $x=0$: $f(x)=2\sin(2x)+1$.` },
+      { grad: 2, sp: UTEN + D`Finn et funksjonsuttrykk for grafen.`, f: pigraf({ til: 2, steg: .25, hopp: 2, y: [-2.5, 3.5], stegY: 1, b: 380, h: 220, f: [{ f: x => 2 * Math.sin(2 * x) + 1, farge: "bla" }] }), svar: D`Størst 3 og minst $-1$ gir $d=1$ og $A=2$. Perioden er $\pi$, så $k=2$. Den krysser likevektslinja på vei opp i $x=0$: $f(x)=2\sin(2x)+1$.` },
       { grad: 2, sp: UTEN + D`Skriv $\sin(x)+\sqrt{3}\cos(x)$ på formen $A\sin(x+\varphi)$.`, svar: D`$A=2$, $\tan(\varphi)=\sqrt{3}$ i første kvadrant: $2\sin\left(x+\frac{\pi}{3}\right)$.` },
       { grad: 3, sp: MED + D`Finn største verdi av $f(x)=-3\sin(x)+4\cos(x)$, og for hvilken $x\in[0, 2\pi\rangle$ den kommer.`, svar: D`$A=5$. $(-3, 4)$ ligger i andre kvadrant, så $\varphi=\pi-\tan^{-1}\left(\frac{4}{3}\right)\approx 2,214$. Største verdi er 5, når $x+2,214=\frac{\pi}{2}+2\pi$, altså $x\approx 5,64$.` },
       { grad: 3, sp: MED + D`London Eye er 135 meter høyt, hjulet er 120 meter i diameter, og en runde tar omtrent 30 minutter. Du går på nederst når $t=0$. Lag en modell for høyden $h(t)$, og finn hvor lenge du er mer enn 100 meter over bakken.`, svar: D`$h(t)=75-60\cos\left(\frac{\pi}{15}t\right)$ (eller $60\sin\left(\frac{\pi}{15}(t-7,5)\right)+75$). $h>100$ når $\cos\left(\frac{\pi}{15}t\right)<-\frac{5}{12}$. Det varer i omtrent 10,9 minutter.` },
-      { grad: 4, sp: abc(D`Normal middeltemperatur i Tromsø (1991–2020, Meteorologisk institutt) er lavest i februar, $-3,3\,°\text{C}$, og høyest i juli, 12,3 °C. April har 1,2 og mai 5,5. La $t=1$ være januar.`, D`Lag en modell for hånd, slik vi gjorde med tidevannet.`, D`Sinusregresjon på alle tolv månedene gir $7,6\sin(0,524t-2,26)+3,4$. Regn ut hva modellene gir for oktober, da normalen er 3,1. Hvorfor er de så ulike?`), svar: svar(D`$d=4,5$, $A=7,8$, $k=\frac{\pi}{6}$. Midtlinja krysses omtrent når $t=4,8$: $7,8\sin\left(\frac{\pi}{6}(t-4,8)\right)+4,5$.`, D`Håndmodellen gir omtrent 7,7 °C, regresjonen 4,7 °C. Håndmodellen bygger på bare fire måneder og bruker månedene *før* sommeren til å plassere kurven. Avkjølingen om høsten går i en annen takt enn oppvarmingen. Regresjonen fordeler feilen på hele året.`) },
+      { grad: 4, sp: abc(D`Normal middeltemperatur i Tromsø (1991–2020, Meteorologisk institutt) er lavest i februar, $-3,3\,°\text{C}$, og høyest i juli, 12,3 °C. April har 1,2 og mai 5,5. La $t=1$ være januar.`, D`Lag en modell for hånd, slik vi gjorde med tidevannet.`, D`Sinusregresjon på alle tolv månedene gir $7,6\sin(0,524t-2,26)+3,4$. Regn ut hva modellene gir for oktober, da normalen er 3,1. Hvorfor er de så ulike?`), svar: svar(D`$d=4,5$, $A=7,8$, $k=\frac{\pi}{6}$. Midtlinja krysses omtrent når $t=4,8$: $7,8\sin\left(\frac{\pi}{6}(t-4,8)\right)+4,5$.`, D`Håndmodellen gir omtrent 7,7 °C, regresjonen 4,6 °C. Håndmodellen bygger på bare fire måneder og bruker månedene *før* sommeren til å plassere kurven. Avkjølingen om høsten går i en annen takt enn oppvarmingen. Regresjonen fordeler feilen på hele året.`) },
       { grad: 4, sp: D`Kan daglengden i Tromsø beskrives med en funksjon av typen $A\sin(kt+\varphi)+d$? Begrunn, og foreslå hvordan modellen kan rettes.`, svar: D`Nei, ikke hele året. Der er det midnattssol i omtrent to måneder og mørketid i omtrent to, så daglengden er 24 timer lenge, og 0 timer lenge. En sinusfunksjon har ingen flate partier. En funksjon med delt forskrift kan være 24 i midnattssola, 0 i mørketida og en stigende eller synkende kurve imellom.` },
       { grad: 5, sp: abc(D`Månens og solas bidrag til tidevannet har perioder på 12,42 og 12,00 timer.`, D`Vis at $\sin(p)+\sin(q)=2\sin\left(\frac{p+q}{2}\right)\cos\left(\frac{p-q}{2}\right)$.`, D`Forklar hvorfor summen av to like sterke svingninger med disse periodene ser ut som én svingning med en amplitude som langsomt vokser og avtar.`, D`Hvor lenge er det mellom hver gang de er i takt? Slå opp ordet springflo.`), svar: svar(D`Skriv $p=u+v$ og $q=u-v$ med $u=\frac{p+q}{2}$ og $v=\frac{p-q}{2}$. Formlene for sum og differanse gir $\sin(u+v)+\sin(u-v)=2\sin(u)\cos(v)$.`, D`Sinusfaktoren svinger med gjennomsnittlig fart, omtrent to ganger i døgnet. Cosinusfaktoren har differansen i kjernen og endrer seg langsomt.`, D`De er i takt når den ene har gjort én runde mer: $\frac{t}{12}-\frac{t}{12,42}=1$ gir $t\approx 355$ timer, omtrent 14,8 døgn. Springflo kommer annenhver uke, ved nymåne og fullmåne.`) }
     ] },
@@ -322,7 +322,7 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
 
       **Feil kvadrant.** $\tan^{-1}$ kjenner ikke fortegnet til $a$ og $b$ hver for seg. Tegn punktet $(a, b)$.
 
-      **Fortegn i derivasjon.** Cosinus får minus når den deriveres, sinus når den integreres. Er du usikker, se på grafene: Cosinus synker fra $x=0$, så den deriverte *må* være negativ der. For sinus er det omvendt: Den stiger fra $x=0$, og $\cos(0)=1$ er positiv. To sekunder med en skisse er bedre enn en huskeregel du kan snu feil veg.
+      **Fortegn i derivasjon.** Cosinus får minus når den deriveres, sinus når den integreres. Er du usikker, se på grafene: Cosinus synker fra $x=0$, så den deriverte *må* være negativ der. For sinus er det omvendt: Den stiger fra $x=0$, og $\cos(0)=1$ er positiv. To sekunder med en skisse er bedre enn en huskeregel du kan snu feil vei.
 
       Noen av formlene står i formelarket til eksamen. Hvilke, ser du i eksamensveiledningen fra Utdanningsdirektoratet. Formelen er likevel til liten hjelp hvis du ikke kjenner igjen situasjonen den passer til.`
     ], oppg: [

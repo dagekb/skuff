@@ -196,7 +196,7 @@ bok("matte-s1", { navn: "Matte S1", under: "Matematikk for samfunn og økonomi",
   ],
   del: [
 /* ---------------------------------------------------------------- 1A */
-  { navn: "Rente på renta", ferd: ["m12-renter-vekst"], km: "KM3122", antall: [2, 2, 2, 1, 1], inn: [
+  { navn: "Rente på renta", ferd: ["m12-renter-vekst"], km: "KM3122", antall: [2, 1, 0, 1, 0], inn: [
       D`Den 1. juni 2025 fikk Ylva og Kasim 200 000 kr i lån. Renta er 0,5 prosent per måned, og de slipper å betale noe de første 15 månedene. Det høres raust ut. Men renta blir ikke borte av at ingen betaler den. Den legges til gjelda hver måned, og neste måned regnes renta av en litt større gjeld.
 
       Etter én måned er gjelda $200\,000+0,005\cdot 200\,000=200\,000\cdot 1,005$. Tallet 1,005 er **vekstfaktoren**: Å legge til 0,5 prosent er det samme som å gange med 1,005. Etter to måneder har vi ganget to ganger, og etter $n$ måneder $n$ ganger.`,
@@ -281,7 +281,7 @@ bok("matte-s1", { navn: "Matte S1", under: "Matematikk for samfunn og økonomi",
     ] },
 /* ---------------------------------------------------------------- 1C */
   { navn: "Spør etter eksponenten", ferd: ["m12-logaritmeregler"], antall: [0, 1, 1, 1, 1], inn: [
-      D`Brettspillet go spilles på et brett med 361 kryss. Hvert kryss er tomt, svart eller hvitt, så brettet kan se ut på høyst $3^{361}$ måter. Hvor stort er det? Kalkulatoren gir opp. Den tåler som regel tall opp til $10^{99}$.
+      D`Brettspillet go spilles på et brett med 361 kryss. Hvert kryss er tomt, svart eller hvitt, så brettet kan se ut på høyst $3^{361}$ måter. Hvor stort er det? Kalkulatoren gir opp. Den tåler som regel bare tall under $10^{100}$.
 
       Spørsmålet blir lettere når vi snur det: Hvilken tierpotens er det samme som $3^{361}$? Det er logaritmens jobb.`,
       { regel: D`$\lg(a)$ er tallet vi må opphøye 10 i for å få $a$: $10^{\lg(a)}=a$.
@@ -307,7 +307,7 @@ bok("matte-s1", { navn: "Matte S1", under: "Matematikk for samfunn og økonomi",
         D`For potensen: $a^p=(10^u)^p=10^{p\cdot u}$, så $\lg(a^p)=p\cdot u=p\cdot\lg(a)$.`,
         "Hver logaritmeregel er en potensregel lest baklengs. Den andre regelen beviser du selv i oppgavene."] },
       { eks: D`Hvor stort er $3^{361}$?`, navn: "Tilbake til go", los: [
-        D`$\lg(3^{361})=361\cdot\lg(3)\approx 361\cdot 0,477121=172,24$`,
+        D`$\lg(3^{361})=361\cdot\lg(3)\approx 361\cdot 0,477121\approx 172,24$`,
         D`Altså er $3^{361}\approx 10^{172,24}=10^{0,24}\cdot 10^{172}\approx 1,74\cdot 10^{172}$. Tallet har 173 sifre.`] },
       { visste: D`Ikke alle de $3^{361}$ stillingene er lov etter reglene i go. I 2016 klarte informatikeren John Tromp å telle de lovlige: omtrent $2,08\cdot 10^{170}$, altså litt over én av hundre. Tallet på atomer i den synlige delen av universet anslås ofte til rundt $10^{80}$.` },
       { feil: D`$\lg(a+b)=\lg(a)+\lg(b)$`, rett: D`Regelen gjelder et *produkt* inni logaritmen, ikke en sum. Prøv med tall: $\lg(10+10)=\lg(20)\approx 1,30$, mens $\lg(10)+\lg(10)=2$. For $\lg(a+b)$ finnes det ingen regel.` },
@@ -411,7 +411,7 @@ bok("matte-s1", { navn: "Matte S1", under: "Matematikk for samfunn og økonomi",
       { grad: 5, sp: UTEN + D`Lag en logaritmelikning som gir to kandidater når du regner, men der bare $x=4$ er en løsning. Forklar hvordan du tenkte.`, svar: D`For eksempel $\lg(x)+\lg(x-3)=\lg(4)$. Den gir $x^2-3x-4=0$ med $x=4$ og $x=-1$, og kravet $x>3$ stryker $x=-1$. Tanken: Velg en andregradslikning $(x-4)(x+1)=0$, og del $x^2-3x$ i to faktorer som begge er negative for $x=-1$.` }
     ] },
 /* ---------------------------------------------------------------- 1F */
-  { navn: "Skritt som ganger", ferd: ["m12-logaritmer-bruk"], antall: [0, 0, 1, 1, 1], inn: [
+  { navn: "Skritt som ganger", ferd: ["m12-logaritmer-bruk"], antall: [0, 0, 1, 1, 0], inn: [
       D`Ett bord i samtale lager omtrent 58 desibel midt i lokalet. Lørdag kveld er det sju bord. Blir det da $7\cdot 58=406$ desibel? Heldigvis ikke. Et jetfly som tar av like ved, er på rundt 140. Desibel er en skala der hvert skritt betyr å *gange*, og slike skalaer har egne regneregler.
 
       Vi bruker dem når størrelsene spenner over så mange tierpotenser at vanlige tall blir ubrukelige. Den svakeste lyden et menneske hører, har intensiteten $I_0=10^{-12}$ watt per kvadratmeter. En lyd som gjør vondt, er omkring tusen milliarder ganger sterkere.`,
@@ -433,7 +433,7 @@ bok("matte-s1", { navn: "Matte S1", under: "Matematikk for samfunn og økonomi",
       { f: (() => { const P = [[1735, 616109], [1750, 641980], [1769, 739180], [1800, 881499], [1825, 1035345], [1850, 1384149], [1875, 1796752], [1900, 2217971], [1925, 2738298], [1950, 3249954], [1975, 3997525], [2000, 4478497], [2026, 5627400]], b = 420, h = 266, X = a => 74 + (a - 1735) / 291 * (b - 92), Y = n => h - 34 - Math.log2(n / 500000) * 56; let s = ""; [500000, 1e6, 2e6, 4e6, 8e6].forEach(n => { s += `<path d="M74 ${n1(Y(n))}H${b - 6}" stroke="${FARGE.ink}" stroke-width="1" opacity=".3"/>` + F.tx(68, Y(n) + 5, n < 1e6 ? "500 000" : tall(n / 1e6) + " mill.", { s: 14, a: "end", v: 600 }); }); [1750, 1800, 1850, 1900, 1950, 2000].forEach(a => { s += `<path d="M${n1(X(a))} ${h - 34}V8" stroke="${FARGE.ink}" stroke-width=".8" opacity=".16"/>` + F.tx(X(a), h - 14, String(a), { s: 14, v: 600 }); }); s += F.linje(74, h - 34, 74, 6, { b: 2, pil: true }) + `<path d="M${P.map(q => n1(X(q[0])) + " " + n1(Y(q[1]))).join("L")}" fill="none" stroke="${FARGE.bla}" stroke-width="2.6"/>` + P.map(q => `<circle cx="${n1(X(q[0]))}" cy="${n1(Y(q[1]))}" r="4.4" fill="${FARGE.bla}" stroke="var(--kort)"/>`).join(""); return F.svg(b, h, s, { alt: "Folketallet i Norge på en logaritmisk akse", maks: 480 }); })(), t: "Folketallet i Norge med logaritmisk akse. Kilde: SSB, tabell 05803." },
       D`Hvorfor er dette nyttig? Er veksten eksponentiell, $N=N_0\cdot a^t$, så er $\lg(N)=\lg(N_0)+t\cdot\lg(a)$. Det er en *rett linje* i $t$, med stigningstallet $\lg(a)$. På en logaritmisk akse betyr rett linje altså fast prosentvis vekst, og jo brattere linja er, desto høyere er prosenten.
 
-      I figuren er linja slakest i starten. Fra 1735 til 1800 vokste folketallet med 0,55 prosent i året. Mellom 1825 og 1925 er kurven nesten rett, og veksten var 0,98 prosent i året, selv om hundretusener utvandret til Amerika. Fra 1950 til 2026 har den vært 0,72 prosent. På en vanlig akse ville de siste årene sett brattest ut, for det er flest *mennesker* flere hvert år nå.`,
+      I figuren er linja slakest i starten. Fra 1735 til 1800 vokste folketallet med 0,55 prosent i året. Mellom 1825 og 1925 er kurven nesten rett, og veksten var 0,98 prosent i året, selv om hundretusener utvandret til Amerika. Fra 1950 til 2026 har den vært 0,72 prosent. På en vanlig akse ville de siste årene sett brattest ut, for i de siste tiårene har det kommet til flest *mennesker* i året.`,
       { feil: "Kurven på den logaritmiske aksen er nesten rett, så folketallet øker med like mange mennesker hvert år.", rett: "Rett linje på en logaritmisk akse betyr like mange *prosent* hvert år. Antallet mennesker øker mer og mer. Se alltid på tallene langs aksen før du tolker en graf i en avis: Er avstanden fra 1 til 2 like stor som fra 2 til 4, er aksen logaritmisk." },
       { tenk: D`Hvor er null på en logaritmisk akse?`, svar: "Den finnes ikke. Går du nedover, halveres tallet for hvert skritt, og du kommer aldri til null. Derfor kan en logaritmisk akse ikke brukes for størrelser som kan være null eller negative, som et overskudd." }
     ], oppg: [

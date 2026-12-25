@@ -82,7 +82,9 @@ function bokBlokk(x, c) {
 const abc = s => { s = String(s); if (!/(^|[.:?!][*»)]*\s+|\n\s*)a\) [\s\S]*\sb\) /.test(s)) return s; let k = -1; return s.replace(/(^|\s)([a-h])\) /g, (m, f, c, i) => { const nr = c.charCodeAt(0) - 97; if (nr !== k + 1 || !nr && !/(^|[.:?!\n][*»)]*\s*)$/.test(s.slice(0, i))) return m; k = nr; return `\n\n${c}) `; }).trim(); };
 const trengerBredde = (h, kart) => {
   for (const [, b, x] of h.matchAll(/viewBox="[-\d.]+ [-\d.]+ ([\d.]+) ([\d.]+)"/g)) { if (!kart && +b > 440 || (kart || +b > 250) && b / x > 1.75) return true; break; }
-  for (const [, t] of h.matchAll(/<table([\s\S]*?)<\/table>/g)) { const r = /<tr[\s\S]*?<\/tr>/.exec(t), n = r ? (r[0].match(/<t[hd]/g) || []).length : 0; if (n >= 4 && t.replace(/<[^>]*>/g, "").length > n * 6 || n >= 7) return true; }
+  for (const [, t] of h.matchAll(/<table([\s\S]*?)<\/table>/g)) { const r = /<tr[\s\S]*?<\/tr>/.exec(t), n = r ? (r[0].match(/<t[hd]/g) || []).length : 0; if (n >= 4 && t.replace(/<[^>]*>/g, "").length > n * 6 || n >= 7) return true;
+    // Tre kolonner med lange ord (Parasympatisk, Fordøyelsen …) får ikke plass i en spalte
+    if (n === 3 && /^ class="ftab/.test(t) && [0, 1, 2].reduce((s, i) => s + Math.max(...[...t.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g)].map(x => ([...x[1].matchAll(/<t[hd][^>]*>([\s\S]*?)<\/t[hd]>/g)][i] || ["", ""])[1].replace(/<[^>]*>/g, " ").split(/\s+/).reduce((m, o) => Math.max(m, o.length), 0))), 0) > 30 && !/<(svg|math)/.test(t)) return true; }
   const par = /class="p-tab p-par/.test(h) && h.replace(/<svg[\s\S]*?<\/svg>/g, "").replace(/<[^>]*>/g, " ").split(/\s{2,}/).some(x => x.trim().length > 24); return par;
 };
 const gradTittel = (g, stil) => `<h5><span class="b-prikker" aria-hidden="true">${"<i></i>".repeat(g)}</span>${GRADNAVN[stil][g - 1]}</h5>`;

@@ -9,7 +9,7 @@ const vei13 = ark13(640, 246, t13(20, 30, "Fagartikkelen", { s: 20, v: 700, a: "
 (BOKER["norsk-13"].mer = [...(BOKER["norsk-13"].mer || []), () => [{ navn: "Rom med lås", f: dor13(10), laer: ["å forklare hva et essay er, fra Montaigne til i dag", "å gå fra et konkret bilde til en allmenn tanke", "å bruke digresjon, allusjon, selvironi og bilder", "å bruke vedlegg i et essay", "å bygge setninger som henger sammen"],
   inn: [`En kvinne går over en plen i en engelsk universitetsby. Hun har fått en tanke og ser seg ikke for. Straks reiser det seg en mann i sjakett for å stanse henne. Plenen er for universitetets lærere og studenter med stipend. Hun skal gå på grusen. Tanken blir borte for henne.
 
-Litt senere vil hun slå opp noe i biblioteket. I døra kommer enda en mann.`,
+Litt seinere vil hun slå opp noe i biblioteket. I døra kommer enda en mann.`,
     { les: "Ved biblioteket", tekst: `Jeg må ha åpnet den, for straks kom det ut, som en skytsengel som sperret veien med et flagr av sort kappe i stedet for hvite vinger, en avvisende, sølvgrå, vennlig herre, som beklaget med lav stemme, mens han vinket meg bort, at damer bare får adgang til biblioteket i følge med en av universitetets lærere eller med et introduksjonsbrev.`, av: "Virginia Woolf, A Room of One’s Own, 1929, oversatt for boka" },
     { f: dorkort13(10, "Biblioteket", [["Verket", "Virginia Woolf, «A Room of One’s Own» (1929)"], ["Vil gjennom", "en kvinne som skal slå opp noe"], ["Nøkkelen", "en mann ved siden av seg, eller et brev fra en"], ["Du står", "ute på grusen"]]), t: "Det tiende dørkortet." },
     `Woolf (1882–1941) kunne ha skrevet: «Kvinner hadde begrenset tilgang til akademiske ressurser.» Det er sant, og ingen hadde husket det. Hun skrev et *essay*. Hva er det som skjer i et essay, og hvordan skriver du ett selv?`],
@@ -30,6 +30,7 @@ De fleste gode essay beveger seg gjennom tre lag. Først kommer et *konkret bild
 
 Rekkefølgen er ikke en lov. Men hvis du begynner med den allmenne tanken, må leseren tro på deg uten å ha sett noe. «Mennesket har alltid vært opptatt av tid» er en setning som ikke forplikter seg til noe. «Bussen er sju minutter forsinket, og alle på holdeplassen ser på hver sin skjerm» gir leseren et sted å stå.`,
       { feil: `Temaet «å eie» har vært viktig for menneskene til alle tider.`, rett: `Jeg har elleve skrutrekkere og bruker én.` },
+      { eks: `Fra en ting til en essayåpning: en nøkkel ingen vet hva går til`, los: ["*Se på den:* «I skuffen vår ligger det en nøkkel med rød tråd rundt hodet. Den passer ikke noe sted.»", "*Ta deg selv med:* «Jeg har prøvd den i alle låsene vi har. Hver gang den ikke passet, ble jeg litt lettet.»", "*Løft blikket:* «Kanskje tar vi vare på slike nøkler fordi de lover at det finnes en dør til.»", "*Stryk forklaringen:* I utkastet sto det også: «Dette viser at mennesker trenger håp.» Det visste leseren allerede. Den siste setningen skal åpne noe, ikke låse det.", "*Se etter spørsmålet:* Hvorfor lettet? Det vet ikke jeget ennå. Der er resten av essayet."] },
       `### Woolfs grep
 
 Tilbake til plenen. Woolf var bedt om å holde foredrag om kvinner og litteratur. I stedet for å svare lager hun en forteller, et *jeg* som ikke helt er henne selv, og lar oss følge henne gjennom et par dager. Vi ser hva hun spiser, hvem som stanser henne, og hva hun ikke finner i bokhyllene. Først da kommer påstanden: En kvinne må ha penger og et eget rom for å kunne skrive. *A lock on the door*, sier hun, betyr evnen til å tenke selv.
@@ -121,13 +122,14 @@ Noen setninger har ingen feil og er likevel umulige å lese. Tell ord. Er det me
 
 > Det at forfatteren velger å la fortelleren være en person som er til stede i handlingen, og som dermed bare kan vite det han selv har sett, gjør at leseren blir nødt til å tolke det som skjer, på egen hånd.
 
-Hvem gjør hva? *Fortelleren er med i handlingen og vet bare det han har sett. Resten må leseren finne ut.* Tjue ord, og ingenting gikk tapt. Finn personen og verbet, og bygg derfra.
+Hvem gjør hva? *Fortelleren er med i handlingen og vet bare det han har sett. Resten må leseren finne ut.* Sytten ord, og ingenting gikk tapt. Finn personen og verbet, og bygg derfra.
 
 ### Setninger på vandring
 
 Feil oppstår sjelden når du skriver setningen første gang. De kommer når du retter. Du bytter ut et ord midt i, og slutten passer ikke lenger til begynnelsen. «Han er både flink til å tale og synge er han også god til» var trolig to gode setninger før noen slo dem sammen. Les derfor hele setningen på nytt hver gang du har endret en del av den.
 
 Pass også på at korte setninger ikke blir en vane. Ti på rad låter som en vaskeseddel. Varier: en lang setning som samler, og en kort som slår fast. Det er kontrasten leseren hører.`,
+      { eks: `Rett og bedre setningen: «Ved å stå i kø på legekontoret lærer man mye om folk, tålmodighet og at ingen snakker.»`, los: ["*Hvem gjør det?* *Man* står i køen, og *man* lærer. Åpningen henger altså ikke løst.", "*Er oppramsingen jevn?* Folk og tålmodighet er substantiver. *At ingen snakker* er en leddsetning. Der er feilen.", "*Rett den:* «I køen på legekontoret lærer man mye om folk, om tålmodighet og om taushet.»", "*Bedre den:* Nå er den riktig, men den kunne ha handlet om hvilken som helst kø. «I køen på legekontoret lærte jeg hvor lenge ti mennesker kan tie sammen.» Et tall, et jeg og ett verb gjør mer enn tre substantiver."] },
       { regel: `1. Finn det bøyde verbet i hver helsetning. 2. Spør hvem som gjør det. 3. Les oppramsinger med begynnelsen foran hvert ledd. 4. Les høyt. Der du må puste, trenger leseren hjelp.`, navn: "Kontroll av setninger" } ],
       oppg: [
         { grad: 2, sp: `Rett setningene: a) Uten å ha møtt faren beskrives han som streng. b) Talen er kort, morsom og med mye energi. c) Hun velger å tie. Fordi hun er redd for svaret.`, svar: `a) Uten å ha møtt faren beskriver fortelleren ham som streng. b) Talen er kort, morsom og energisk. c) Hun velger å tie fordi hun er redd for svaret.` },

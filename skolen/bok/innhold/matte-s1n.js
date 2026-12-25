@@ -31,7 +31,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
       Det samme gjelder i sannsynlighetsregningen.`,
       { eks: D`«Sannsynligheten for regn er 0,2 hver dag i juni. Da regner det nøyaktig 6 av de 30 dagene.» Vurder påstanden.`, navn: "Middels og godt", los: [
         D`**Middels svar:** «Galt, for det er tilfeldig. Det kan bli 5 eller 7.»`,
-        D`**Godt svar:** «6 er *forventningsverdien*, $30\cdot 0,2$, altså snittet over mange år med juni. Er dagene uavhengige, er antallet binomisk, og $P(X=6)=\binom{30}{6}\cdot 0,2^6\cdot 0,8^{24}\approx 0,18$. Det er det mest sannsynlige tallet, men det skjer bare omtrent hvert femte år. I tillegg er dagene neppe uavhengige. Regnvær varer gjerne i flere dager, og da blir både svært våte og svært tørre måneder vanligere.»`,
+        D`**Godt svar:** «6 er *forventningsverdien*, $30\cdot 0,2$, altså snittet over mange år med juni. Er dagene uavhengige, er antallet binomisk, og $P(X=6)=\binom{30}{6}\cdot 0,2^6\cdot 0,8^{24}\approx 0,18$. Det er det mest sannsynlige tallet, men det skjer i færre enn ett av fem år. I tillegg er dagene neppe uavhengige. Regnvær varer gjerne i flere dager, og da blir både svært våte og svært tørre måneder vanligere.»`,
         D`Forskjellen: Det gode svaret bruker fagordene riktig, regner ut noe som er relevant, og vurderer modellen.`] },
       { f: graf({ x: [0, 108], y: [-1150, 1000], steg: 20, stegY: 500, b: 420, h: 240, xnavn: "x", ynavn: "kr", f: [{ f: x => -.5 * x * x + 60 * x - 1000, fra: 0, til: 104, farge: "bla", navn: "O", navnX: 98, ved: 1 }, { f: x => 600 + 20 * (x - 40), fra: 18, til: 62, farge: "rod", stiplet: true }], punkt: [{ x: 40, y: 600, farge: "rod" }, { x: 60, y: 800, farge: "gronn" }] }, M => tx(M.X(43), M.Y(470), "i dag", { s: 14.5, f: "rod", a: "start" })), t: "En rask skisse gjør rådet i svar B lett å forstå. Tangenten viser hvor fort overskuddet øker i dag." },
       D`### Muntlig eksamen
@@ -55,7 +55,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
         D`*Er den lineær?* Differansene er $-64$, $-58$ og $-51$. De er ikke like.`,
         D`*Er den eksponentiell?* Kvotientene er $\frac{576}{640}=0,90$, $\frac{518}{576}\approx 0,90$ og $\frac{467}{518}\approx 0,90$. Ja.`,
         D`Modellen er $M(t)=640\cdot 0,9^t$, der $t$ er år etter den første tellingen.`,
-        D`$M'(t)=640\cdot\ln(0,9)\cdot 0,9^t$, så $M'(2)\approx 518\cdot(-0,105)\approx -54,6$.`,
+        D`$M'(t)=640\cdot\ln(0,9)\cdot 0,9^t$, så $M'(2)\approx 518\cdot(-0,1054)\approx -54,6$.`,
         D`Kontroll fra tabellen: $\frac{467-576}{2}=-54,5$. Foreningen mister omtrent 55 medlemmer i året rundt $t=2$.`] },
       { regel: D`- **Derivert:** Sett inn to nære verdier, og se om $\frac{f(a+h)-f(a-h)}{2h}$ passer.
         - **Likning:** Sett løsningen inn i den *opprinnelige* likningen.
@@ -308,7 +308,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
       { tab: [["Oppgave", "Svar"], ["1", D`$A(t)=1200\cdot 1,08^t$; omtrent 126 per år; etter 15,6 år`], ["2", "6,0 % og 4,0 %; opp 1,9 %; 3,2 %; omtrent 22 år"], ["3", "0,262; se løsningen; 0,673"], ["4", "49 deltakere, 305 kr, 8 005 kr; 44 deltakere"], ["5", "0,33; 44 prosent"]], t: "Fasit til del 2" },
       { eks: "Abonnentene", navn: "Oppgave 1", los: [
         D`**a** Kvotientene er $\frac{1296}{1200}=1,080$, $\frac{1400}{1296}\approx 1,080$, $\frac{1512}{1400}=1,080$ og $\frac{1633}{1512}\approx 1,080$. De er like, så veksten er eksponentiell med 8 prosent i året: $A(t)=1200\cdot 1,08^t$.`,
-        D`**b** $A'(t)=1200\cdot\ln(1,08)\cdot 1,08^t$, og $A'(4)\approx 1200\cdot 0,0770\cdot 1,3605\approx 125,6$. Fire år etter starten øker antallet med omtrent 126 abonnenter per år. Det passer med tabellen, der økningen det siste året var 121.`,
+        D`**b** $A'(t)=1200\cdot\ln(1,08)\cdot 1,08^t$, og $A'(4)\approx 1200\cdot 0,07696\cdot 1,3605\approx 125,6$. Fire år etter starten øker antallet med omtrent 126 abonnenter per år. Det passer med tabellen, der økningen det siste året var 121.`,
         D`**c** $1,08^t=\frac{4000}{1200}$ gir $t=\frac{\ln(10/3)}{\ln(1,08)}\approx 15,6$ år. Da skulle hver eneste husstand abonnert, og året etter flere enn alle. Veksten må flate ut lenge før. Modellen bygger på fire år og bør bare brukes noen få år framover.`] },
       { eks: "Lønn og priser", navn: "Oppgave 2", los: [
         D`**a** $\frac{551\,200}{520\,000}=1,06$ og $\frac{133,1}{128,0}\approx 1,0398$. Lønnen steg 6,0 prosent, prisene 4,0 prosent.`,
@@ -370,7 +370,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
       { tab: [["Hvis det viktigste er …", "bør de …"], ["høyest forventet beløp", "fortsette"], ["å være helt sikre på å slippe gjeld", "legge ned"], ["å holde det de har avtalt", "legge ned"], ["at stedet finnes neste år også", "fortsette, for da er det i hvert fall mulig"]], t: "Fire mål, to svar" },
       D`«Vi legger ned», sier Kasim.
 
-      Ylva ser på ham. Det var han som ville la være å skrive noen avtale. Det var hun som fant fram kvitteringen.
+      Ylva ser på ham. Det var han som syntes avtalen var for streng. Det var hun som ville ha den.
 
       «Jeg har drevet kafeen i ti tusen år», sier han. «Nitten av hundre ganger er pengene borte innen et år, og da skylder vi fortsatt på lånet. Nå kan vi gå herfra med tusen kroner og ingen gjeld. Du ba om å få vite det verste først. Dette er det.»
 

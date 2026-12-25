@@ -67,7 +67,7 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
         - Doblingstida er $\frac{\ln(2)}{k}$ når $k>0$. Den er den samme uansett når du begynner å telle.`, navn: "Eksponentiell modell" },
       { eks: D`Lag modellen av bare to tall: 256 i 2015 og 2779 i 2025. Finn doblingstida.`, navn: "To punkter er nok", los: [
         D`Med $t$ år etter 2015 er $N_0=256$, og $256\cdot b^{10}=2779$.`,
-        D`$b=\left(\frac{2779}{256}\right)^{\frac{1}{10}}\approx 1,269$, og $k=\ln(1,269)\approx 0,2385$.`,
+        D`$b=\left(\frac{2779}{256}\right)^{\frac{1}{10}}\approx 1,269$, og $k=\ln(b)\approx 0,2385$ når vi regner videre med alle desimalene i $b$.`,
         D`Doblingstida er $\frac{\ln(2)}{0,2385}\approx 2,9$ år.`,
         D`Prøve på et tall vi ikke brukte: $N(5)\approx 843$. Det virkelige tallet for 2020 var 853. Feilen er litt over en prosent.`] },
       D`### Se etter ei rett linje
@@ -137,13 +137,13 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
     ] },
 /* ---------------------------------------------------------------- 10D */
   { navn: "Et helt arbeid: strømmen i Norge", ferd: ["m13-datasett", "m13-analyse"], antall: [1, 1, 2, 2, 1], inn: [
-      D`Nå følger vi ett datasett hele vegen, slik du skal gjøre når læreren gir deg en modelleringsoppgave. Spørsmålet er: *Hvordan varierer strømforbruket i Norge gjennom året, og kan en modell laget av 2025 si noe om 2026?*
+      D`Nå følger vi ett datasett hele veien, slik du skal gjøre når læreren gir deg en modelleringsoppgave. Spørsmålet er: *Hvordan varierer strømforbruket i Norge gjennom året, og kan en modell laget av 2025 si noe om 2026?*
 
       ### 1. Skaff tall, og vær kritisk til dem
       Statnett publiserer forbruket i Norge for hvert døgn. Vi har regnet ut gjennomsnittlig effekt for hver måned, målt i gigawatt. (En gigawatt er en million kilowatt.) For november 2025 manglet en del døgn i datasettet, så det gjennomsnittet bygger på 22 dager. Det skriver vi ned, for den som leser arbeidet, må få vite det.
 
       Et månedsgjennomsnitt er et valg. Døgntallene hopper opp og ned med ukedagene, for kontorer og fabrikker bruker mindre i helgene. Når vi tar gjennomsnittet over en måned, forsvinner det hoppet, og rytmen gjennom året kommer fram. Prisen er at alt som er kortere enn en måned, også forsvinner. Husk det til steg 7.`,
-      { tab: [["Måned", "2025", "Modell", "2026", "Avvik 2026"], ...MND.map((m, i) => [m, t1(P25[i]), t1(strom(i + 1)), i < 11 ? t1(P26[i]) : "–", i < 11 ? t1(P26[i] - strom(i + 13)) : "–"])], t: "Gjennomsnittlig strømforbruk i gigawatt. Kilde for målingene: Statnett. Modellen er laget bare av tallene for 2025." },
+      { tab: [["Måned", "2025", "Modell", "2026", "Avvik 2026"], ...MND.map((m, i) => [m, t1(P25[i]), t1(strom(i + 1)), i < 11 ? t1(P26[i]) : "–", i < 11 ? t1(P26[i] - strom(i + 13)) : "–"])], t: "Gjennomsnittlig strømforbruk i gigawatt. Kilde for målingene: Statnett. Modellen er laget bare av tallene for 2025. Avvikene er regnet ut før avrunding." },
       D`### 2. Velg type
       Tallene er høye om vinteren og lave om sommeren. Forklaringen er oppvarming og lys, og begge følger sola. Det gjentar seg hvert år. Vi velger cosinus, fordi kurven er på topp nær starten av året, og vi *låser* perioden til 12 måneder. La $t=1$ være januar 2025, $t=2$ februar og så videre.
 

@@ -1,13 +1,13 @@
 /* Matte R2, kapittel 5: Volum og buelengde. Hode og hjelpere står i matte-r2.js.
-   Tunnelprofilet T10,5 er tegnet og regnet ut fra målene i utkastet til håndbok N500 (2015): veggradius 4,79 m med sentrum 1,57 m over vegen og 0,725 m til siden, hengradius 5,95 m med sentrum 0,664 m over vegen.
-   Sprengningsprofilet er 0,4 m utenfor og går 0,5 m under vegen. Integralet gir 74,59 m², det samme som håndboka. */
+   Tunnelprofilet T10,5 er tegnet og regnet ut fra målene i utkastet til håndbok N500 (2015): veggradius 4,79 m med sentrum 1,57 m over veien og 0,725 m til siden, hengradius 5,95 m med sentrum 0,664 m over veien.
+   Sprengningsprofilet er 0,4 m utenfor og går 0,5 m under veien. Integralet gir 74,59 m², det samme som håndboka. */
 {
 const { D, tx, n1, abc, svar, graf, areal, omdrei, UTEN, MED } = BOKER["matte-r2"].hj;
 // Halve bredden av tunnelprofilet i høyden y, med veggradius rv og hengradius rh
 const halv = (rv, rh) => y => y <= .664 + rh * .7808 ? .725 + Math.sqrt(Math.max(0, rv * rv - (y - 1.57) ** 2)) : Math.sqrt(Math.max(0, rh * rh - (y - .664) ** 2));
 const profil = () => { const k = 34, cx = 215, by = 262, X = x => cx + x * k, Y = y => by - y * k; const vei = (rv, rh, y0) => { const h = halv(rv, rh), topp = .664 + rh, l = []; for (let i = 0; i <= 70; i++) { const y = y0 + (topp - y0) * Math.sin(Math.PI / 2 * i / 70); l.push([h(y), y]); } return "M" + [...l.map(([x, y]) => `${n1(X(-x))} ${n1(Y(y))}`), ...l.reverse().map(([x, y]) => `${n1(X(x))} ${n1(Y(y))}`)].join(" L") + " Z"; };
   const y1 = 3.6, w = halv(5.19, 6.35)(y1);
-  return F.svg(440, 306, `<path d="${vei(5.19, 6.35, -.5)}" fill="${FARGE.graa}" fill-opacity=".35" stroke="${FARGE.ink}" stroke-width="2" stroke-dasharray="7 4"/><path d="${vei(4.79, 5.95, 0)}" fill="var(--kort)" stroke="${FARGE.bla}" stroke-width="3"/><rect x="${n1(X(-w))}" y="${n1(Y(y1) - 7)}" width="${n1(2 * w * k)}" height="14" fill="${FARGE.oransje}" fill-opacity=".6" stroke="${FARGE.oransje}" stroke-width="1.5"/>` + tx(cx, Y(y1) - 14, "w(y)", { s: 17, f: "oransje" }) + F.linje(X(-5.25), Y(0), X(5.25), Y(0), { b: 3 }) + tx(cx, Y(0) - 10, "vegbane 10,5 m", { s: 16 }) + F.linje(X(w) + 6, Y(y1), X(6.35), Y(y1), { b: 1.4, f: "graa" }) + tx(X(6.35) - 4, Y(y1) - 8, "dy", { s: 16, f: "oransje", a: "end" }) + F.linje(16, Y(0), 16, Y(6.7), { b: 2, pil: true }) + tx(26, Y(6.2), "y", { s: 16, a: "start" }), { alt: "Tverrsnittet av et tunnelløp med en vannrett stripe", maks: 470 }); };
+  return F.svg(440, 306, `<path d="${vei(5.19, 6.35, -.5)}" fill="${FARGE.graa}" fill-opacity=".35" stroke="${FARGE.ink}" stroke-width="2" stroke-dasharray="7 4"/><path d="${vei(4.79, 5.95, 0)}" fill="var(--kort)" stroke="${FARGE.bla}" stroke-width="3"/><rect x="${n1(X(-w))}" y="${n1(Y(y1) - 7)}" width="${n1(2 * w * k)}" height="14" fill="${FARGE.oransje}" fill-opacity=".6" stroke="${FARGE.oransje}" stroke-width="1.5"/>` + tx(cx, Y(y1) - 14, "w(y)", { s: 17, f: "oransje" }) + F.linje(X(-5.25), Y(0), X(5.25), Y(0), { b: 3 }) + tx(cx, Y(0) - 10, "veibane 10,5 m", { s: 16 }) + F.linje(X(w) + 6, Y(y1), X(6.35), Y(y1), { b: 1.4, f: "graa" }) + tx(X(6.35) - 4, Y(y1) - 8, "dy", { s: 16, f: "oransje", a: "end" }) + F.linje(16, Y(0), 16, Y(6.7), { b: 2, pil: true }) + tx(26, Y(6.2), "y", { s: 16, a: "start" }), { alt: "Tverrsnittet av et tunnelløp med en vannrett stripe", maks: 470 }); };
 BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
 /* ================================================================ 5 */
 { navn: "Volum og buelengde", laer: [
@@ -19,7 +19,7 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
   inn: [
     D`Når Rogfast er ferdig, skal det være sprengt ut to tunnelløp på 26,7 kilometer hver, med to kjørefelt i hvert løp. Hvor mye stein blir det?
 
-    Spørsmålet er ikke bare for moro. Steinen må fraktes ut, og noen må vite hvor mange lastebiler som trengs og hvor den skal legges. På Kvitsøy, en øykommune med noen få hundre innbyggere, kommer det omtrent to millioner kubikkmeter opp av bakken.
+    Spørsmålet er ikke bare for moro. Steinen må fraktes ut, og noen må vite hvor mange lastebiler som trengs og hvor den skal legges. På Kvitsøy, en øykommune med noen få hundre innbyggere, skal det ifølge Statens vegvesen sprenges ut omtrent 3,6 millioner kubikkmeter stein.
 
     For et rør med rette vegger og sirkelrund åpning hadde vi en formel. Men en tunnel er ikke rund. Veggene er buer av én sirkel, taket er en bue av en større, og bunnen er flat. Kapitlet handler om hvordan ett eneste grep, å skjære i tynne skiver, løser oppgaven for tunneler, kuler, glass og vaser, og hvordan nesten det samme grepet gir lengden av en krum linje.`
   ],
@@ -31,11 +31,11 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
 
         $$V=\int_a^b A(x)\,dx$$`, navn: "Volum som integral av tverrsnittet" },
       D`Formelen sier det samme som fundamentalteoremet gjorde om areal: Volumet vokser like fort som tverrsnittet er stort. To legemer som har like store tverrsnitt i alle høyder, har derfor samme volum, uansett hvor skjeve de er. En stabel mynter veier det samme om du skyver den på skrå.`,
-      { f: profil(), t: "Tverrsnittet av ett tunnelløp, tegnet etter målene i et utkast til vegvesenets håndbok fra 2015. Den stiplede linja er det som sprenges ut. Mellomrommet er plass til sikring i tak og vegger og til vegen under." },
-      { eks: D`Det stiplede profilet er satt sammen av to sirkelbuer. Målt i meter er bredden i høyden $y$ over vegbanen $w(y)=1,45+2\sqrt{5,19^2-(y-1,57)^2}$ opp til $y=5,62$, og $w(y)=2\sqrt{6,35^2-(y-0,664)^2}$ derfra og opp til toppen, $y=7,014$. Finn arealet, og volumet av stein per meter tunnel.`, navn: "Hvor mye stein?", los: [
+      { f: profil(), t: "Tverrsnittet av ett tunnelløp, tegnet etter målene i et utkast til vegvesenets håndbok fra 2015. Den stiplede linja er det som sprenges ut. Mellomrommet er plass til sikring i tak og vegger og til veien under." },
+      { eks: D`Det stiplede profilet er satt sammen av to sirkelbuer. Målt i meter er bredden i høyden $y$ over veibanen $w(y)=1,45+2\sqrt{5,19^2-(y-1,57)^2}$ opp til $y=5,62$, og $w(y)=2\sqrt{6,35^2-(y-0,664)^2}$ derfra og opp til toppen, $y=7,014$. Finn arealet, og volumet av stein per meter tunnel.`, navn: "Hvor mye stein?", los: [
         D`Vi skjærer *flaten* i vannrette striper. Arealet er $\int_{-0,5}^{5,62}w(y)\,dy+\int_{5,62}^{7,014}w(y)\,dy$.`,
         D`Et digitalt verktøy gir 74,59 kvadratmeter til sammen. Det er nøyaktig det tallet håndboka oppgir for denne tunneltypen.`,
-        D`Tverrsnittet er det samme hele vegen, så volumet per meter er 74,59 kubikkmeter. En salve på 5,5 meter gir omtrent 410 kubikkmeter fjell.`,
+        D`Tverrsnittet er det samme hele veien, så volumet per meter er 74,59 kubikkmeter. En salve på 5,5 meter gir omtrent 410 kubikkmeter fjell.`,
         D`To løp på 26 700 meter: $2\cdot 26\,700\cdot 74,59\approx 3\,983\,000$, altså omtrent 4,0 millioner kubikkmeter.`] },
       D`Tidsskriftet MIT Technology Review skrev i 2026 at prosjektet skal ta ut omtrent 8,5 millioner kubikkmeter. Det er over dobbelt så mye. Har vi regnet feil? Regnestykket er riktig for det det svarer på. Men vi har bare med de to hovedløpene. I tillegg kommer armen til Kvitsøy, tverrforbindelser, sjakter, nisjer og tekniske rom. Og steinen som ligger i en haug, tar større plass enn fjellet den kom fra, fordi det er luft mellom steinene. Kilden sier ikke hvilket av volumene tallet gjelder. Et modellsvar som ikke stemmer, er derfor ikke verdiløst. Det forteller deg hva du må spørre om.
 
@@ -73,9 +73,9 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
     ] },
 /* ---------------------------------------------------------------- 5B */
   { navn: "Hvor lang er en bue?", ferd: ["m13-buelengde"], antall: [1, 1, 1, 0, 1], inn: [
-      D`Mellom Randaberg og Bokn er vegen brattere enn på kartet. Kartet viser avstanden *bortover*. Vegen går også ned og opp, og den er derfor litt lenger. Hvor mye?
+      D`Mellom Randaberg og Bokn er veien brattere enn på kartet. Kartet viser avstanden *bortover*. Veien går også ned og opp, og den er derfor litt lenger. Hvor mye?
 
-      Vi deler vegen i små biter. En bit som går $\Delta x$ bortover og $\Delta y$ oppover, er nesten rett, og Pytagoras gir lengden:
+      Vi deler veien i små biter. En bit som går $\Delta x$ bortover og $\Delta y$ oppover, er nesten rett, og Pytagoras gir lengden:
 
       $$\Delta s\approx\sqrt{(\Delta x)^2+(\Delta y)^2}=\sqrt{1+\left(\frac{\Delta y}{\Delta x}\right)^2}\cdot\Delta x$$
 
@@ -89,10 +89,10 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
 
         $$O=2\pi\int_a^b f(x)\sqrt{1+f'(x)^2}\,dx$$`, navn: "Buelengde og overflate" },
       D`Overflaten forstår vi slik: Den lille biten $\Delta s$ går rundt i en sirkel med omkrets $2\pi f(x)$ og tegner et smalt bånd med areal omtrent $2\pi f(x)\cdot\Delta s$. Endeflatene er ikke med.`,
-      { eks: D`I den eldre planen falt tunnelen 5,15 % i 6800 meter, steg 1,00 % i 7400 meter, falt 4,50 % i 2200 meter og 1,35 % i 2400 meter. Hvor mye lenger er vegen enn avstanden på kartet?`, navn: "Vegen og kartet", los: [
+      { eks: D`I den eldre planen falt tunnelen 5,15 % i 6800 meter, steg 1,00 % i 7400 meter, falt 4,50 % i 2200 meter og 1,35 % i 2400 meter. Hvor mye lenger er veien enn avstanden på kartet?`, navn: "Veien og kartet", los: [
         D`På hver strekning er $f'(x)$ konstant, så lengden er $\sqrt{1+f'(x)^2}$ ganger avstanden.`,
         D`$6800\cdot\left(\sqrt{1+0,0515^2}-1\right)\approx 9,0$ meter. De andre strekningene gir 0,4, 2,2 og 0,2 meter.`,
-        D`Til sammen er vegen omtrent 12 meter lenger på nesten 19 kilometer. Stigningen er så liten at den nesten ikke betyr noe for lengden, enda den betyr alt for dybden.`,
+        D`Til sammen er veien omtrent 12 meter lenger på nesten 19 kilometer. Stigningen er så liten at den nesten ikke betyr noe for lengden, enda den betyr alt for dybden.`,
         D`Forklaringen er kvadratet: $0,05^2=0,0025$. Små stigninger blir *svært* små når de kvadreres. Husk det til siste kapittel.`] },
       { eks: D`Finn lengden av grafen til $f(x)=x^{\frac{3}{2}}$ fra $x=0$ til $x=4$.`, navn: "Når rota går opp", los: [
         D`$f'(x)=\frac{3}{2}\sqrt{x}$ gir $1+f'(x)^2=1+\frac{9}{4}x$.`,
@@ -137,7 +137,7 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
 
       **Derivert og funksjon byttet om.** I buelengden står $f'$ under rottegnet. I volumet står $f$.
 
-      En rask kontroll avslører de fleste feil: Legg legemet i en sylinder som er akkurat stor nok. Volumet må være mindre enn sylinderens, og er det en kjegle inni legemet, må det være større enn kjeglas. For buelengder er den rette linja mellom endepunktene alltid en nedre grense, siden ingen veg er kortere enn den.
+      En rask kontroll avslører de fleste feil: Legg legemet i en sylinder som er akkurat stor nok. Volumet må være mindre enn sylinderens, og er det en kjegle inni legemet, må det være større enn kjeglas. For buelengder er den rette linja mellom endepunktene alltid en nedre grense, siden ingen vei er kortere enn den.
 
       ### Kan du bevisene?
       Kjegle, kule og kuleoverflate er tre korte utledninger som viser at du behersker metoden, og de er fine å ha klare til en muntlig prøve. Øv også på å begrunne *formlene* selv: Hvorfor er volumet integralet av tverrsnittet? Hva er det som blir tilnærmet i en skive, og hvorfor forsvinner feilen når skivene blir tynnere? Hvorfor er det nok å vite at tverrsnittet er kontinuerlig?

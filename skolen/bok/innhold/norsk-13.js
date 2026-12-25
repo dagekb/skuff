@@ -232,7 +232,7 @@ I det *absurde teatret* fra 1950-årene er det handlingen som blir borte. I *Men
     { navn: "To hundre og femti ord", ferd: ["s13-kortsvar"], km: "KM14239 KM14244", inn: [
       `På skriftlig eksamen i norsk er den første oppgaven et *kortsvar*. Du får ett eller to tekstvedlegg og skriver 200–300 ord. Så lite plass krever at hver setning gjør en jobb.
 
-Et kortsvar er en liten, ferdig tekst med svar, bevis og slutt. Den har hele setninger og avsnitt, og den trenger ingen overskrift. Skriver du «I denne oppgaven skal jeg», har du brukt sju ord på ingenting.
+Et kortsvar er en liten, ferdig tekst med svar, bevis og slutt. Den har hele setninger og avsnitt, og den trenger ingen overskrift. Skriver du «I denne oppgaven skal jeg», har du brukt fem ord på ingenting.
 
 ### Påstand, eksempel, virkning
 
@@ -241,7 +241,7 @@ Hvert avsnitt i hoveddelen bygger du av tre ledd:
 - *Påstand:* det du mener teksten gjør.
 - *Eksempel:* stedet som viser det, gjerne med et kort sitat.
 - *Virkning:* hva dette gjør med leseren eller med meningen i teksten.`,
-      { f: merket13([["Helmer styrer hvem som får forlate rommet.", "Påstand", ROD13], ["Først «holder [han] hende tilbage», og så «låser [han] forstuedøren af».", "Eksempel", BLA13], ["Når makten vises som en nøkkel som blir vridd om, kan også den bakerste raden i salen se den.", "Virkning", GRO13]]), t: "Tre ledd, 32 ord." },
+      { f: merket13([["Helmer styrer hvem som får forlate rommet.", "Påstand", ROD13], ["Først «holder [han] hende tilbage», og så «låser [han] forstuedøren af».", "Eksempel", BLA13], ["Når makten vises som en nøkkel som blir vridd om, kan også den bakerste raden i salen se den.", "Virkning", GRO13]]), t: "Tre ledd, 37 ord." },
       `Virkningen er leddet som oftest mangler. «Det skaper spenning» teller ikke, for det kan sies om alt. Spør deg selv: Hva ville leseren ha tenkt eller følt annerledes hvis forfatteren ikke hadde gjort dette?
 
 De samme tre leddene virker når oppgaven gjelder en reklame, et dikt eller et språktrekk. Er fortellingen i gang fra første setning, uten noen innledning, kan du skrive at den begynner *in medias res*, sitere åpningen og si hva det gjør med leseren. Et svar om *metaspråk*, altså språk om språk, trenger også et belegg.
@@ -260,7 +260,7 @@ Du kan for eksempel bli bedt om å
 - reflektere over noe som gjelder språk, kultur og identitet
 
 Alt dette kommer i boka. Formen på svaret er den samme hver gang.`,
-      { tab: [["Åpning", "Vurdering"], ["Jeg har fått et utdrag fra et skuespill av Henrik Ibsen, som er en av Norges mest kjente forfattere.", "Sant, men uten svar. 18 ord brukt."], ["Ibsen bruker mange virkemidler i utdraget.", "Kan stå foran alle tekster som er skrevet."], ["Utdraget viser et ekteskap der den ene bestemmer hvem som får gå hvor.", "Svarer på oppgaven og lar leseren ane hvor resten går."]], t: "Tre måter å begynne på." },
+      { tab: [["Åpning", "Vurdering"], ["Jeg har fått et utdrag fra et skuespill av Henrik Ibsen, som er en av Norges mest kjente forfattere.", "Sant, men uten svar. 19 ord brukt."], ["Ibsen bruker mange virkemidler i utdraget.", "Kan stå foran alle tekster som er skrevet."], ["Utdraget viser et ekteskap der den ene bestemmer hvem som får gå hvor.", "Svarer på oppgaven og lar leseren ane hvor resten går."]], t: "Tre måter å begynne på." },
       `### Et budsjett`,
       { f: budsjett13, t: "Et kortsvar på 250 ord. Tallene er et forslag. Har du ett sterkt punkt, kan du bruke mer på det." },
       `Legg svaret i den første eller andre setningen. Skriv så ett avsnitt om hvert punkt, og la det siste avsnittet være kort: Si hva punktene viser sammen, eller pek på noe som ikke passer helt inn. En oppsummering som gjentar åpningen, er bortkastet på så liten plass. Velg to punkter og la resten ligge. Fem virkemidler på 250 ord gir femti ord til hvert, og da rekker du bare å nevne dem.
@@ -295,7 +295,8 @@ I den siste replikken begynner makten likevel å flytte seg. [5] Nora slutter å
       `Vinteren 1879–1880 ble *Et dukkehjem* vurdert av mange. Her er tre av dem. Les dem før du ser på oppgavene.`,
       { les: "Morgenbladets anmelder", tekst: "Digteren maa stille Kravet i hele dets ubønhørlige Strenghed og Konsekvense uden Hensyn til – den jævne Hverdagslighed", av: "Usignert anmeldelse i Morgenbladet 10. desember 1879" },
       { les: "Fredrik Petersen", tekst: "Samfundet behøver den guddommelige Idealitet, behøver Troen paa det Godes og det Skjønnes Ide for at kunne bestaa.", av: "Aftenbladet, januar 1880. Petersen var teolog" },
-      { les: "Gina Krog", tekst: "for os, som har ventet paa, at dette skulde siges, for os var det, da vi hørte [Bogens Ord om ‹det Vidunderlige›], som naar Festen begynder at ringes ind efter de mange Hverdage", av: "Aftenbladet 1880, undertegnet «G–g». Krog ble seinere en av lederne i kampen for stemmerett", f: kjede13("Tre målestokker", [["Kunsten", "Er det|konsekvent?", GRA13], ["Samfunnet", "Er det|oppbyggelig?", OKER13], ["Oss", "Er det|sant for oss?", GRO13]], false), t: "Tekstene er sitert etter innledningen til Et dukkehjem i Henrik Ibsens skrifter." },
+      { les: "Gina Krog", tekst: "for os, som har ventet paa, at dette skulde siges, for os var det, da vi hørte [Bogens Ord om ‹det Vidunderlige›], som naar Festen begynder at ringes ind efter de mange Hverdage", av: "Aftenbladet 1880, undertegnet «G–g». Krog ble seinere en av lederne i kampen for stemmerett" },
+      { f: kjede13("Tre målestokker", [["Kunsten", "Er det|konsekvent?", GRA13], ["Samfunnet", "Er det|oppbyggelig?", OKER13], ["Oss", "Er det|sant for oss?", GRO13]], false), t: "Tekstene er sitert etter innledningen til Et dukkehjem i Henrik Ibsens skrifter." },
       `De tre leser den samme slutten og kommer til hvert sitt svar, fordi de måler med ulike ting. Å finne målestokken i en anmeldelse er ofte mer opplysende enn å finne ut om anmelderen likte stykket. Morgenbladet var en konservativ avis. At den forsvarte slutten, viser at man ikke uten videre kan slutte fra avisens politikk til anmelderens dom.
 
 Slike tekster kalles *resepsjon*: måten et verk er blitt mottatt på. I en tolkning er resepsjonen en kilde til tida, og den kan gi deg en motstander å diskutere med. Den er ikke bevis for hva teksten betyr. At mange ble sinte i 1880, viser først og fremst hva de tok for gitt.
@@ -368,9 +369,12 @@ bok("norsk-13", { navn: "Norsk VG3", under: "Døra", fag: ["lesing", "skriving"]
     "dialekt": "talemål som hører til et geografisk område",
     "diegetisk lyd": "lyd som hører til i handlingen, så personene kan høre den",
     "diftong": "to vokaler i samme staving",
+    "digresjon": "sidesprang i en tekst, som gjerne kommer hjem med noe nytt",
     "dobbel bestemthet": "at bestemt form markeres både foran og bak: *den store bilen*",
     "dramatisk ironi": "når publikum vet mer enn en person på scenen",
     "episk teater": "teater som bryter innlevelsen så publikum skal tenke. Knyttet til Bertolt Brecht",
+    "etterrettelig": "slik at leseren alltid ser hva som er ditt, og hva som er hentet fra andre",
+    "fagfellevurdert": "lest og vurdert av andre forskere før publisering",
     "fjerde vegg": "den usynlige veggen mellom scenen og salen",
     "fonologi": "læren om språklydene",
     "forankring": "at ord forteller hvordan et bilde skal forstås",
@@ -384,52 +388,49 @@ bok("norsk-13", { navn: "Norsk VG3", under: "Døra", fag: ["lesing", "skriving"]
     "jambisk": "rytme der en svak staving følges av en sterk",
     "kampdiktning": "litteratur som vil få leseren til å handle",
     "kasus": "bøyingsform som viser hva ordet gjør i setningen",
+    "kodeveksling": "å veksle mellom to språk i samme samtale",
     "konnotasjon": "det et ord vekker av følelser og tanker",
-    "kortsvar": "sammenhengende svar på 200–300 ord på en avgrenset oppgave",
     "ladd ord": "ord som bærer med seg en dom, positiv eller negativ",
     "leksikon": "ordforrådet i et språk",
     "manipulerende design": "utforming som gjør ett valg lett og et annet tungt",
     "metafiksjon": "at en tekst gjør oppmerksom på at den er diktning",
-    "metaspråk": "språk om språk",
     "modernisme": "kunst som bryter med vant form for å vise en verden i oppløsning",
     "morfologi": "læren om bøying og ordlaging",
-    "motiv": "det konkrete en tekst handler om: personer, steder, hendelser",
     "multietnolekt": "måte å snakke på i flerspråklige miljøer, med trekk fra mange språk",
     "målmerke": "språktrekk som skiller talemål fra hverandre på kartet",
     "naturalisme": "retning i 1880-årene som viste mennesket styrt av arv, drifter og miljø",
     "novellette": "liten novelle",
     "nyrealisme": "brede, troverdige romaner om slekt, arbeid og moral, omkring 1905–1940",
     "nyromantikk": "retning i 1890-årene som var opptatt av stemninger, drømmer og det ubevisste",
-    "observasjon": "noe som kan pekes på i en tekst",
     "palatalisering": "j-aktig uttale av n, l, t eller d",
     "parafrase": "gjenfortelling med egne ord",
     "parallell oppbygning": "sammenligning der den ene teksten behandles ferdig før den andre",
     "pastisj": "etterligning av en stil uten å gjøre narr",
+    "primærkilde": "det du selv undersøker, for eksempel et dikt, et intervju eller en lov",
+    "problemstilling": "spørsmålet en fagtekst eller et framlegg skal svare på",
     "punktvis oppbygning": "sammenligning der hvert avsnitt tar ett punkt i begge tekstene",
     "realisme": "retning på 1800-tallet som satte problemer i samtida under debatt. Også en skrivemåte",
     "regionalisering": "at talemålene i en region blir likere hverandre",
-    "replikk": "det en person sier i et skuespill eller en fortelling",
     "resepsjon": "måten et verk blir mottatt på",
     "retrospeksjon": "tilbakeblikk i en fortelling",
     "retrospektiv teknikk": "når det avgjørende har hendt før handlingen begynner og avsløres underveis",
     "revitalisering": "arbeid for å få et truet språk i bruk igjen",
     "ringkomposisjon": "når en tekst slutter slik den begynte",
     "sammenligningspunkt": "sted der to tekster møtes og kan holdes opp mot hverandre",
-    "samsvar": "at et ord bøyes i kjønn og tall etter det ordet det hører til",
     "sceneanvisning": "forfatterens beskrivelse av rom, bevegelser og lyder i et drama",
     "skibbolet": "kjennetegn som røper hvilken gruppe noen hører til",
     "skjult premiss": "noe et argument forutsetter uten å si det",
     "sosiolekt": "talemål som hører til en sosial gruppe",
+    "språkbytte": "at en gruppe går over fra ett språk til et annet",
     "synsvinkel": "hvem vi opplever handlingen sammen med",
     "syntaks": "læren om hvordan ord blir til setninger",
-    "tema": "det en tekst sier noe om på et mer allment plan",
     "tese": "hovedpåstanden i en tolkning eller en artikkel",
     "tilsvar": "svar på en innvending",
     "tolkning": "begrunnet forslag til hva noe i en tekst kan bety",
     "tonegang": "om et ord begynner lavt (lågtone) eller høyt (høgtone)",
-    "tradisjon": "måte å skrive på som går videre fra forfatter til forfatter",
     "umyndig": "uten rett til å inngå avtaler og råde over egne penger",
     "undertekst": "det en person mener uten å si det",
+    "utvidet metafor": "bilde som fortsetter gjennom hele teksten",
     "vektor": "linje eller retning som leder blikket i et bilde",
     "vendepunkt": "stedet i en handling der forholdet mellom personene snur",
     "verfremdung": "grep som gjør det kjente fremmed, så publikum tenker over det",

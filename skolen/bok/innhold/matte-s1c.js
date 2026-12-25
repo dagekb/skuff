@@ -9,7 +9,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
     "Gi eksempler på priser, regler og avgifter som er diskontinuerlige, og forklare hvorfor de er det",
     "Bruke skjæringssetningen og halveringsmetoden til å finne løsninger du ikke kan regne ut"],
   inn: [
-    D`«To minutter kostet meg seksti kroner», sier gjesten. Han har spilt Backgammon i 62 minutter, og på veggen står det: *60 kr per påbegynt time*. Ylva peker på skiltet. Kasim gir ham pengene tilbake.
+    D`«To minutter kostet meg seksti kroner», sier gjesten. Han har spilt backgammon i 62 minutter, og på veggen står det: *60 kr per påbegynt time*. Ylva peker på skiltet. Kasim gir ham pengene tilbake.
 
     Etter stengetid tegner de to grafer på baksiden av en kvittering. Den ene er regelen på veggen. Den andre er det gjesten syntes han burde betale: én krone per minutt.`,
     { rad: [
@@ -17,7 +17,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
       { f: graf({ x: [0, 4], y: [0, 260], steg: 1, stegY: 60, b: 260, h: 230, xnavn: "timer", ynavn: "kr", f: [{ f: t => 60 * t, fra: 0, til: 4, farge: "oransje" }] }), t: "1 kr per minutt" }] },
     D`De to prisene er like ved hver hele time. Forskjellen er hva som skjer *mellom* dem. Til høyre gir to minutter ekstra to kroner ekstra. Til venstre gir to minutter ekstra enten ingenting eller seksti kroner, alt etter når de kommer.
 
-    Kafeen går over til å ta betalt per minutt. Men regelen de selv har skrevet under på, er av det andre slaget: 100 000 kr på kontoen, og de fortsetter. 99 999 kr, og de legger ned.`
+    Kafeen går over til å ta betalt per minutt. Men regelen de selv har skrevet under på, er av det andre slaget: 100 000 kr på kontoen, og de kan fortsette. 99 999 kr, og de legger ned.`
   ],
   del: [
 /* ---------------------------------------------------------------- 3A */
@@ -27,7 +27,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
 
         $$\lim_{x\to a}f(x)=f(a)$$
 
-        Ellers er den **diskontinuerlig** der. Er $f$ kontinuerlig i alle punkter i definisjonsmengden, sier vi at $f$ er en kontinuerlig funksjon.`, navn: "Kontinuitet" },
+        Er $f$ definert i $a$, men ikke kontinuerlig der, er den **diskontinuerlig** i $a$. Er $f$ kontinuerlig i alle punkter i definisjonsmengden, sier vi at $f$ er en kontinuerlig funksjon.`, navn: "Kontinuitet" },
       D`Den lille likningen krever tre ting på én gang: at $f(a)$ finnes, at grenseverdien finnes (altså at venstre og høyre er enige), og at de to er samme tall. Svikter én av dem, er det slutt.
 
       Polynomer, rotfunksjoner, eksponentialfunksjoner og logaritmer er kontinuerlige overalt der de er definert, og det er også summer, produkter og brøker av dem. Derfor er det sjelden noe å undersøke midt inne i en formel. Problemene oppstår i **skjøtene**, når en funksjon er satt sammen av flere uttrykk.`,

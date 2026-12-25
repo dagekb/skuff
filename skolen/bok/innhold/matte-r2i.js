@@ -22,16 +22,16 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
     "Finne fart og akselerasjon ved å derivere, og posisjon ved å integrere",
     "Bruke vektorfunksjoner på kast, svinger og andre bevegelser"],
   inn: [
-    D`Midt i Drammen går en veg rett inn i fjellet og kommer ut igjen nesten på toppen. Tunnelen heter Spiralen. Den er 1650 meter lang, stiger omtrent 160 meter og går seks runder rundt seg selv på vegen opp. Den ble åpnet i 1961, etter at byen hadde hentet stein i åsen i åtte år. (Kilder: Drammen kommune og lokalhistoriewiki.no.)`,
-    { f: rom({ x: [-1.4, 1.4], y: [-1.4, 1.4], z: [0, 3.4], k: 62, akser: false, kurve: [skrue(1.15, .0825, 6, { farge: "bla", b: 4 })], v: [[[0, 0, 0], [0, 0, 3.4], "", { f: "graa", b: 1.6, stiplet: true }]], p: { inn: [1.15, 0, 0, { navn: "inn", dx: -10, dy: 14 }], ut: [1.15, 0, 3.11, { navn: "ut", dx: -10, dy: -4 }] } }), t: D`En modell av Spiralen: seks runder med jevn stigning. Høyden er strukket.` },
-    D`Hvilken funksjon er dette? Ingen, i den vanlige betydningen. Sett ovenfra er vegen en sirkel som blir gått rundt seks ganger, og ingen $y=f(x)$ får til det. Men vi kan si hvor bilen er til enhver tid. Det er tre vanlige funksjoner, én for hver koordinat, og alt vi kan om derivasjon og integrasjon, virker på dem.`
+    D`Midt i Drammen går en vei rett inn i fjellet og kommer ut igjen nesten på toppen. Tunnelen heter Spiralen. Den er 1650 meter lang, stiger omtrent 160 meter og går seks og en halv runde rundt seg selv på veien opp. Den ble sprengt ut fra 1953 til 1961, og steinen ble brukt til gatene i byen. (Kilder: Drammen kommune og Visit Drammen.)`,
+    { f: rom({ x: [-1.4, 1.4], y: [-1.4, 1.4], z: [0, 3.65], k: 62, akser: false, kurve: [skrue(1.15, .0825, 6.5, { farge: "bla", b: 4 })], v: [[[0, 0, 0], [0, 0, 3.65], "", { f: "graa", b: 1.6, stiplet: true }]], p: { inn: [1.15, 0, 0, { navn: "inn", dx: -10, dy: 14 }], ut: [-1.15, 0, 3.37, { navn: "ut", dx: 10, dy: -8 }] } }), t: D`En modell av Spiralen: seks og en halv runde med jevn stigning. Høyden er strukket.` },
+    D`Hvilken funksjon er dette? Ingen, i den vanlige betydningen. Sett ovenfra er veien en sirkel som blir gått rundt mer enn seks ganger, og ingen $y=f(x)$ får til det. Men vi kan si hvor bilen er til enhver tid. Det er tre vanlige funksjoner, én for hver koordinat, og alt vi kan om derivasjon og integrasjon, virker på dem.`
   ],
   del: [
 /* ---------------------------------------------------------------- 9A */
   { navn: "Kurver med parameter", ferd: ["m13-kurver"], antall: [1, 2, 2, 1, 1], inn: [
       D`En **parameterframstilling** av en kurve gir posisjonen som funksjon av en parameter, ofte tida $t$. Vi skriver den som en vektorfunksjon, $\vec{r}(t)=[x(t), y(t)]$ i planet og $\vec{r}(t)=[x(t), y(t), z(t)]$ i rommet. Linjene i forrige kapittel er det enkleste eksemplet. Der var alle koordinatene lineære.
 
-      Sirkelen kjenner du fra enhetssirkelen. Gang med $R$, og legg til koordinatene til sentrum. Bruker vi ulike tall foran cosinus og sinus, blir sirkelen strukket mer den ene vegen enn den andre. Det er en **ellipse**. Lar vi i tillegg punktet stige jevnt, får vi en **skruelinje**.`,
+      Sirkelen kjenner du fra enhetssirkelen. Gang med $R$, og legg til koordinatene til sentrum. Bruker vi ulike tall foran cosinus og sinus, blir sirkelen strukket mer den ene veien enn den andre. Det er en **ellipse**. Lar vi i tillegg punktet stige jevnt, får vi en **skruelinje**.`,
       { regel: D`- **Sirkel** med sentrum $(a, b)$ og radius $R$: $\vec{r}(t)=[a+R\cos(t), b+R\sin(t)]$
         - **Ellipse** med halvakser $a$ og $b$: $\vec{r}(t)=[a\cos(t), b\sin(t)]$
         - **Skruelinje** med radius $R$: $\vec{r}(t)=[R\cos(t), R\sin(t), ct]$
@@ -42,7 +42,7 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
         D`Løs for $\cos(t)=\frac{x}{3}$ og $\sin(t)=\frac{y}{2}$.`,
         D`Enhetsformelen binder dem sammen: $\left(\frac{x}{3}\right)^2+\left(\frac{y}{2}\right)^2=1$.`,
         D`For andre kurver kan vi løse den ene likningen for $t$ og sette inn i den andre. $x=t-1$, $y=t^2$ gir $y=(x+1)^2$.`] },
-      D`Når vi fjerner $t$, mister vi noe. Likningen forteller *hvor* kurven er, men ikke når punktet er der, hvor fort det går, eller hvilken veg. Både $[t, t^2]$, $[2t, 4t^2]$ og $[-t, t^2]$ gir parabelen $y=x^2$. Den andre går dobbelt så fort, og den tredje går motsatt veg.
+      D`Når vi fjerner $t$, mister vi noe. Likningen forteller *hvor* kurven er, men ikke når punktet er der, hvor fort det går, eller hvilken vei. Både $[t, t^2]$, $[2t, 4t^2]$ og $[-t, t^2]$ gir parabelen $y=x^2$. Den andre går dobbelt så fort, og den tredje går motsatt vei.
 
       Pass også på hvor mye av kurven som er med. $[\sin(t), \sin^2(t)]$ oppfyller $y=x^2$, men punktet kommer aldri lenger ut enn til $x=\pm 1$. Det pendler fram og tilbake på et lite stykke av parabelen.
 
@@ -52,14 +52,14 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
 
         $$L=\int_a^b|\vec{r}\,'(t)|\,dt$$
 
-        i planet og i rommet. (Går punktet samme veg to ganger, telles den to ganger.)`, navn: "Kurvelengde" },
+        i planet og i rommet. (Går punktet samme vei to ganger, telles den to ganger.)`, navn: "Kurvelengde" },
       D`En graf $y=f(x)$ er kurven $[t, f(t)]$ med derivert $[1, f'(t)]$. Da får vi $\int_a^b\sqrt{1+(f'(t))^2}\,dt$, akkurat som i kapittel 5.`,
-      { eks: D`Modellen av Spiralen er $\vec{r}(t)=[R\cos(t), R\sin(t), ct]$ med seks runder. Finn en formel for lengden, og bruk den til å anslå radien.`, navn: "Spiralen", los: [
+      { eks: D`Modellen av Spiralen er $\vec{r}(t)=[R\cos(t), R\sin(t), ct]$ med seks og en halv runde. Finn en formel for lengden, og bruk den til å anslå radien.`, navn: "Spiralen", los: [
         D`$\vec{r}\,'(t)=[-R\sin(t), R\cos(t), c]$, og $|\vec{r}\,'(t)|=\sqrt{R^2\sin^2(t)+R^2\cos^2(t)+c^2}=\sqrt{R^2+c^2}$.`,
-        D`Den er konstant, så lengden av seks runder er $L=12\pi\sqrt{R^2+c^2}$.`,
-        D`Stigningen: $c\cdot 12\pi=160$ gir $c\approx 4,24$ meter per radian.`,
-        D`$\sqrt{R^2+c^2}=\frac{1650}{12\pi}\approx 43,8$ gir $R\approx 43,6$ meter.`,
-        D`Den virkelige radien må være mindre. Vi regnet som om hele tunnelen var skruelinje, men den har rette stykker i begge ender. Jo lengre de er, jo mindre er igjen til rundene.`] },
+        D`Den er konstant, så lengden av seks og en halv runde er $L=13\pi\sqrt{R^2+c^2}$.`,
+        D`Stigningen: $c\cdot 13\pi=160$ gir $c\approx 3,92$ meter per radian.`,
+        D`$\sqrt{R^2+c^2}=\frac{1650}{13\pi}\approx 40,4$ gir $R\approx 40,2$ meter.`,
+        D`Visit Drammen oppgir at radien er 35 meter. Da er rundene bare $13\pi\sqrt{35^2+3,92^2}\approx 1438$ meter. Vi regnet som om hele tunnelen var skruelinje. Stemmer tallene, er omtrent 210 meter noe annet, for eksempel strekninger inn til rundene og ut av dem.`] },
       { eks: D`Et punkt på et hjul med radius 1 som ruller bortover, følger **sykloiden** $\vec{r}(t)=[t-\sin(t), 1-\cos(t)]$. Finn lengden av én bue, og arealet under den.`, navn: "Refleksen på sykkelhjulet", los: [
         D`$\vec{r}\,'(t)=[1-\cos(t), \sin(t)]$, og $|\vec{r}\,'|^2=1-2\cos(t)+\cos^2(t)+\sin^2(t)=2-2\cos(t)$.`,
         D`Dobbel vinkel: $1-\cos(t)=2\sin^2\left(\frac{t}{2}\right)$, så $|\vec{r}\,'|=\sqrt{4\sin^2\left(\frac{t}{2}\right)}=2\sin\left(\frac{t}{2}\right)$. Sinus er ikke negativ her, for $\frac{t}{2}\in[0, \pi]$.`,
@@ -73,7 +73,7 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
       { grad: 2, sp: UTEN + D`Finn en likning uten $t$ for kurven $x=2t+1$, $y=t^2-t$.`, svar: D`$t=\frac{x-1}{2}$ gir $y=\frac{(x-1)^2}{4}-\frac{x-1}{2}=\frac{(x-1)(x-3)}{4}$.` },
       { grad: 3, sp: UTEN + D`Finn lengden av kurven $\vec{r}(t)=[3t^2, 4t^2, 5]$ for $t\in[0, 2]$. Hva slags kurve er det?`, svar: D`$\vec{r}\,'=[6t, 8t, 0]$ med lengde $10t$. $L=\int_0^2 10t\,dt=20$. Det er et rett linjestykke fra $(0, 0, 5)$ til $(12, 16, 5)$, gått med økende fart.` },
       { grad: 4, sp: UTEN + D`Finn lengden av $\vec{r}(t)=[e^t\cos(t), e^t\sin(t)]$ for $t\in[0, \pi]$. Beskriv kurven.`, svar: D`$\vec{r}\,'=e^t[\cos(t)-\sin(t), \sin(t)+\cos(t)]$. Kvadratet av lengden er $e^{2t}\cdot 2$. $L=\int_0^\pi\sqrt{2}e^t\,dt=\sqrt{2}(e^\pi-1)\approx 31,3$. Det er en spiral som fjerner seg fra origo fortere og fortere.` },
-      { grad: 5, sp: D`Vis at skruelinja $[R\cos(t), R\sin(t), ct]$ er den korteste vegen mellom to punkter på en sylinder når den går mindre enn en halv runde. Hint: Klipp opp sylinderen langs ei loddrett linje, og brett den ut. Hvor dukker lengden $\sqrt{R^2+c^2}$ opp?`, svar: D`Utbrettet er sylinderen et rektangel, og avstander langs flaten er uendret. Et punkt med vinkel $t$ og høyde $ct$ havner i $(Rt, ct)$, som ligger på ei rett linje gjennom origo. Rette linjer er kortest. (Går den mer enn en halv runde, er det kortere å gå andre vegen.) Lengden for $t=1$ er hypotenusen i en trekant med kateter $R$ og $c$.` }
+      { grad: 5, sp: D`Vis at skruelinja $[R\cos(t), R\sin(t), ct]$ er den korteste veien mellom to punkter på en sylinder når den går mindre enn en halv runde. Hint: Klipp opp sylinderen langs ei loddrett linje, og brett den ut. Hvor dukker lengden $\sqrt{R^2+c^2}$ opp?`, svar: D`Utbrettet er sylinderen et rektangel, og avstander langs flaten er uendret. Et punkt med vinkel $t$ og høyde $ct$ havner i $(Rt, ct)$, som ligger på ei rett linje gjennom origo. Rette linjer er kortest. (Går den mer enn en halv runde, er det kortere å gå andre veien.) Lengden for $t=1$ er hypotenusen i en trekant med kateter $R$ og $c$.` }
     ] },
 /* ---------------------------------------------------------------- 9B */
   { navn: "Fart og akselerasjon", ferd: ["m13-fart"], antall: [1, 1, 1, 1, 1], inn: [
@@ -85,7 +85,7 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
         - **akselerasjonsvektoren** $\vec{a}(t)=\vec{v}\,'(t)$
 
         Går vi baklengs, integrerer vi koordinat for koordinat. Da trengs startfarten og startposisjonen for å finne konstantene.`, navn: "Posisjon, fart, akselerasjon" },
-      D`Tilbakelagt veg fra $t=a$ til $t=b$ er $\int_a^b|\vec{v}(t)|\,dt$, altså kurvelengden. Forflytningen er $\vec{r}(b)-\vec{r}(a)=\int_a^b\vec{v}(t)\,dt$. Den er en vektor. Løper du en runde på banen, har du løpt 400 meter, og forflytningen er null.
+      D`Tilbakelagt vei fra $t=a$ til $t=b$ er $\int_a^b|\vec{v}(t)|\,dt$, altså kurvelengden. Forflytningen er $\vec{r}(b)-\vec{r}(a)=\int_a^b\vec{v}(t)\,dt$. Den er en vektor. Løper du en runde på banen, har du løpt 400 meter, og forflytningen er null.
 
       ### To slags akselerasjon
       I en bil merker du akselerasjon på to måter. Når føreren gir gass, blir du presset bakover i setet. I en sving blir du presset sidelengs, også når speedometeret står helt stille. Det siste er lett å bevise.`,
@@ -98,31 +98,31 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
       { eks: D`En bil kjører med banefart $v$ i en sirkel med radius $R$. Hvor stor er akselerasjonen? Regn ut for 80 kilometer i timen og radius 2000 meter.`, navn: "En sving i tunnelen", los: [
         D`Bilen går en vinkel $\frac{v}{R}$ per sekund: $\vec{r}(t)=\left[R\cos\left(\frac{v}{R}t\right), R\sin\left(\frac{v}{R}t\right)\right]$.`,
         D`$\vec{v}(t)=v\left[-\sin\left(\frac{v}{R}t\right), \cos\left(\frac{v}{R}t\right)\right]$, som har lengde $v$. Bra.`,
-        D`$\vec{a}(t)=-\frac{v^2}{R}\left[\cos\left(\frac{v}{R}t\right), \sin\left(\frac{v}{R}t\right)\right]$. Den peker motsatt veg av posisjonen, altså innover, og har lengden $\frac{v^2}{R}$.`,
+        D`$\vec{a}(t)=-\frac{v^2}{R}\left[\cos\left(\frac{v}{R}t\right), \sin\left(\frac{v}{R}t\right)\right]$. Den peker motsatt vei av posisjonen, altså innover, og har lengden $\frac{v^2}{R}$.`,
         D`$\frac{(80/3,6)^2}{2000}\approx 0,25$ meter per sekund i andre. Det merkes knapt. Med radius 500 blir det fire ganger så mye, og med dobbelt så stor fart også.`] },
-      D`I et høringsutkast fra 2015 til Statens vegvesens håndbok om tunneler står det at radien bør være over 2000 meter i en tunnel av den typen Rogfast bygges med. Da slipper man å gjøre den bredere for at førerne skal se langt nok framover i svingen.
+      D`I en tunnel er det som regel *sikten* og ikke akselerasjonen som bestemmer hvor krapp en sving kan være. Tunnelveggen er i veien, og føreren må se langt nok framover til å kunne stoppe. Er radien for liten til det, må tunnelen gjøres bredere på innsiden av svingen. (Kilde: Statens vegvesens håndbok om tunneler, høringsutgaven fra 2015.)
 
-      Men hvordan kommer bilen *inn* i svingen? Går vegen rett fra ei linje over i en sirkel, hopper akselerasjonen fra null til $\frac{v^2}{R}$ på et øyeblikk, og føreren måtte ha vridd rattet like brått. Derfor legger vegbyggere inn en **overgangskurve**, der svingen strammes jevnt.`,
-      { eks: D`Et punkt går med banefart 1, og fartsretningen har vinkelen $\frac{s^2}{100\,000}$ når det har gått $s$ meter. Hvor er det etter 100 meter?`, navn: "Vegen som ikke rykker", los: [
-        D`Fartsvektoren er $\left[\cos\left(\frac{s^2}{100\,000}\right), \sin\left(\frac{s^2}{100\,000}\right)\right]$. Lengden er 1, så $s$ er både tid og veglengde.`,
+      Men hvordan kommer bilen *inn* i svingen? Går veien rett fra ei linje over i en sirkel, hopper akselerasjonen fra null til $\frac{v^2}{R}$ på et øyeblikk, og føreren måtte ha vridd rattet like brått. Derfor legger veibyggere inn en **overgangskurve**, der svingen strammes jevnt.`,
+      { eks: D`Et punkt går med banefart 1, og fartsretningen har vinkelen $\frac{s^2}{100\,000}$ når det har gått $s$ meter. Hvor er det etter 100 meter?`, navn: "Veien som ikke rykker", los: [
+        D`Fartsvektoren er $\left[\cos\left(\frac{s^2}{100\,000}\right), \sin\left(\frac{s^2}{100\,000}\right)\right]$. Lengden er 1, så $s$ er både tid og veilengde.`,
         D`Akselerasjonen har lengden $\frac{2s}{100\,000}$ (kjerneregelen). Den vokser jevnt fra null, akkurat som vi ville. Ved $s=100$ er den $\frac{1}{500}$, det samme som i en sirkel med radius 500 meter.`,
         D`Posisjonen er integralet av farten, men ingen av de to har en antiderivert vi kan skrive opp. Vi bruker midtpunktmetoden.`,
-        D`Programmet gir $(99,90; 3,33)$. Etter 100 meter har vegen flyttet seg 3,3 meter til siden.`] },
-      { f: kode(["from math import cos, sin", "", "x = 0", "y = 0", "ds = 1", "for i in range(100):", "    s = (i + 0.5)*ds", "    x = x + cos(s**2/100000)*ds", "    y = y + sin(s**2/100000)*ds", "print(round(x, 2), round(y, 2))"], { ut: ["99.9 3.33"] }), t: "Kurven kalles en klotoide. Vegingeniører bruker den mellom rette strekninger og svinger." },
+        D`Programmet gir $(99,90; 3,33)$. Etter 100 meter har veien flyttet seg 3,3 meter til siden.`] },
+      { f: kode(["from math import cos, sin", "", "x = 0", "y = 0", "ds = 1", "for i in range(100):", "    s = (i + 0.5)*ds", "    x = x + cos(s**2/100000)*ds", "    y = y + sin(s**2/100000)*ds", "print(round(x, 2), round(y, 2))"], { ut: ["99.9 3.33"] }), t: "Kurven kalles en klotoide. Veiingeniører bruker den mellom rette strekninger og svinger." },
       D`### Kast
       Når vi kjenner kreftene, kjenner vi akselerasjonen, og alt annet følger ved integrasjon. For et kast uten luftmotstand er $\vec{a}=[0, 0, -g]$ med $g=9,81$ meter per sekund i andre.`,
-      { eks: D`En brannslange sikter fra $(0, 0, 1,5)$ med startfart $[12; 5; 14,7]$ (meter og sekunder). Hvor treffer vannet bakken, og hvor høyt når det?`, navn: "Vann i en bue", los: [
+      { eks: D`En brannslange sikter fra $(0; 0; 1,5)$ med startfart $[12; 5; 14,7]$ (meter og sekunder). Hvor treffer vannet bakken, og hvor høyt når det?`, navn: "Vann i en bue", los: [
         D`Integrer akselerasjonen: $\vec{v}(t)=[12; 5; 14,7-9,81t]$. Konstantene er startfarten.`,
         D`Integrer en gang til: $\vec{r}(t)=[12t; 5t; 1,5+14,7t-4,905t^2]$. Konstantene er startpunktet.`,
         D`Høyest når $z'(t)=0$: $t\approx 1,50$ og $z\approx 12,5$ meter.`,
-        D`Bakken er $z=0$: $t\approx 3,10$ (den negative løsningen er før kastet). Vannet treffer i $(37,1; 15,5)$.`,
-        D`Avstanden bortover er $13\cdot 3,10\approx 40,2$ meter, for $\sqrt{12^2+5^2}=13$. I virkeligheten bremser lufta vannet og river det i dråper, så strålen når mye kortere.`] },
+        D`Bakken er $z=0$: $t\approx 3,096$ (den negative løsningen er før kastet). Vannet treffer i $(37,1; 15,5)$.`,
+        D`Avstanden bortover er $13\cdot 3,096\approx 40,2$ meter, for $\sqrt{12^2+5^2}=13$. I virkeligheten bremser lufta vannet og river det i dråper, så strålen når mye kortere.`] },
       { feil: D`$\vec{r}(t)=[3t; 4t; 5]$, så farten når $t=2$ er $|\vec{r}(2)|=\sqrt{36+64+25}\approx 11,2$.`, rett: D`Det er *avstanden til origo*. Deriver først: $\vec{v}=[3, 4, 0]$ og banefarten er 5, hele tida.` }
     ], oppg: [
       { grad: 1, sp: UTEN + D`$\vec{r}(t)=[t^2, 2t, t^3]$. Finn fartsvektoren, banefarten og akselerasjonsvektoren når $t=1$.`, svar: D`$\vec{v}=[2t, 2, 3t^2]=[2, 2, 3]$ med banefart $\sqrt{17}$. $\vec{a}=[2, 0, 6t]=[2, 0, 6]$.` },
       { grad: 2, sp: UTEN + D`En drone har akselerasjonen $[2, 0, 6t]$, startfarten $[0, 3, 0]$ og starter i $(1, 0, 0)$. Finn posisjonen.`, svar: D`$\vec{v}=[2t, 3, 3t^2]$ og $\vec{r}=[t^2+1, 3t, t^3]$.` },
       { grad: 3, sp: UTEN + D`Et punkt følger $\vec{r}(t)=[2\cos(t), 2\sin(t), t]$. Vis at banefarten er konstant, og finn vinkelen mellom fartsvektoren og $xy$-planet uttrykt med tangens.`, svar: D`$\vec{v}=[-2\sin(t), 2\cos(t), 1]$ med lengde $\sqrt{5}$. Den vannrette delen har lengde 2 og den loddrette 1, så $\tan(\alpha)=\frac{1}{2}$, hele tida.` },
-      { grad: 4, sp: D`Når $\vec{r}(t)=[t^2-4t, t^3-3t]$: Finn når punktet er i ro, når farten er vannrett, og når punktet bremser rundt $t=1$.`, svar: D`$\vec{v}=[2t-4, 3t^2-3]$. Null i begge samtidig: $t=2$ gir $[0, 9]$, så punktet er aldri i ro. Vannrett når $3t^2-3=0$: $t=\pm 1$. $\vec{a}=[2, 6t]$ og $\vec{v}\cdot\vec{a}=4t-8+18t^3-18t=18t^3-14t-8$. I $t=1$ er den $-4$, så punktet bremser der.` },
+      { grad: 4, sp: D`Når $\vec{r}(t)=[t^2-4t, t^3-3t]$: Finn når punktet er i ro, når farten er vannrett, og om punktet øker farten eller bremser når $t=1$.`, svar: D`$\vec{v}=[2t-4, 3t^2-3]$. Null i begge samtidig: $t=2$ gir $[0, 9]$, så punktet er aldri i ro. Vannrett når $3t^2-3=0$: $t=\pm 1$. $\vec{a}=[2, 6t]$ og $\vec{v}\cdot\vec{a}=4t-8+18t^3-18t=18t^3-14t-8$. I $t=1$ er den $-4$, så punktet bremser der.` },
       { grad: 5, sp: abc(D`En ball kastes fra bakken med banefart $v$ i vinkel $\alpha$ med bakken, uten luftmotstand.`, D`Vis at den lander $\frac{v^2}{g}\sin(2\alpha)$ unna.`, D`Hvilken vinkel gir lengst kast? Hvorfor gir 30° og 60° like langt?`, D`I kulestøt slippes kula omtrent to meter over bakken. Vil den beste vinkelen da være større eller mindre enn i b? Forklar uten å regne.`), svar: svar(D`$x=vt\cos(\alpha)$ og $y=vt\sin(\alpha)-\frac{1}{2}gt^2$. $y=0$ gir $t=\frac{2v\sin(\alpha)}{g}$, og $x=\frac{2v^2\sin(\alpha)\cos(\alpha)}{g}=\frac{v^2}{g}\sin(2\alpha)$.`, D`$\sin(2\alpha)=1$ gir 45°. $\sin(60°)=\sin(120°)$.`, D`Mindre. Kula har de to meterne som ekstra falltid uansett. Da lønner det seg å bruke mer av farten bortover.`) }
     ] },
 /* ---------------------------------------------------------------- 9C */
@@ -166,7 +166,7 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
     ], oppg: [
       { grad: 2, sp: UTEN + D`Finn lengden av kurven $\vec{r}(t)=[\cos(2t), \sin(2t), \sqrt{5}\,t]$ for $t\in[0, 4]$.`, svar: D`Koordinatene i $\vec{r}\,'$ er $-2\sin(2t)$, $2\cos(2t)$ og $\sqrt{5}$, så lengden er $\sqrt{4+5}=3$. $L=3\cdot 4=12$.` },
       { grad: 3, sp: UTEN + D`To skip følger $\vec{r}_1(t)=[t; 2t]$ og $\vec{r}_2(t)=[8-t; t+2]$ (nautiske mil og timer). Krysser rutene hverandre? Kolliderer skipene?`, svar: D`Med parametrene $s$ og $t$: $s=8-t$ og $2s=t+2$ gir $t=\frac{14}{3}$ og $s=\frac{10}{3}$, så rutene krysser i $\left(\frac{10}{3}, \frac{20}{3}\right)$. Skipene er der til ulik tid. Samme tid krever $t=4$ fra $x$ og $t=2$ fra $y$, så de kolliderer ikke.` },
-      { grad: 3, sp: MED + D`Spiralen i Drammen har fartsgrense. Anta radius 44 meter og 30 kilometer i timen. Finn akselerasjonen mot sentrum, og sammenlign med $g=9,81$.`, svar: D`$\frac{(30/3,6)^2}{44}\approx 1,58$ meter per sekund i andre, omtrent 16 % av $g$. (Vi ser bort fra stigningen, som er liten.)` },
+      { grad: 3, sp: MED + D`Spiralen i Drammen har fartsgrense. Regn med radius 35 meter og 30 kilometer i timen. Finn akselerasjonen mot sentrum, og sammenlign med $g=9,81$.`, svar: D`$\frac{(30/3,6)^2}{35}\approx 1,98$ meter per sekund i andre, omtrent 20 % av $g$. (Vi ser bort fra stigningen, som er liten.)` },
       { grad: 4, sp: UTEN + D`Vis at kurven $\vec{r}(t)=[\cos(t), \sin(t), \cos(t)]$ ligger både på en sylinder og i et plan. Hva slags kurve må det være?`, svar: D`$x^2+y^2=1$ er en sylinder rundt $z$-aksen. $z=x$, altså $x-z=0$, er et plan på skrå. Snittet er en ellipse, slik overflaten av vannet i et skråstilt glass er.` },
       { grad: 4, sp: D`En elev finner posisjonen ved å integrere $\vec{v}(t)=[\cos(t), \sin(t)]$ med start i origo og svarer $\vec{r}(t)=[\sin(t), -\cos(t)]$. Finn feilen, og beskriv den riktige banen.`, svar: D`Konstantene mangler. $\vec{r}(0)$ blir $[0, -1]$, ikke origo. Riktig: $[\sin(t), 1-\cos(t)]$. Det er en sirkel med radius 1 og sentrum $(0, 1)$, gått mot klokka fra det laveste punktet.` },
       { grad: 5, sp: D`Et punkt beveger seg slik at $\vec{a}(t)=-\vec{r}(t)$ i planet, med $\vec{r}(0)=[2, 0]$ og $\vec{v}(0)=[0, 1]$. Vis at $\vec{r}(t)=[2\cos(t), \sin(t)]$ oppfyller alt dette. Hvilken form har banen, og når er farten størst?`, svar: D`$\vec{v}=[-2\sin(t), \cos(t)]$ og $\vec{a}=[-2\cos(t), -\sin(t)]=-\vec{r}$. Startverdiene stemmer. Banen er ellipsen $\frac{x^2}{4}+y^2=1$. $|\vec{v}|^2=4\sin^2(t)+\cos^2(t)=1+3\sin^2(t)$ er størst når $\sin(t)=\pm 1$, altså når punktet er nærmest origo.` }

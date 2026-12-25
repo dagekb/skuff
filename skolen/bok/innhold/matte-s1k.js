@@ -21,7 +21,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
   ],
   del: [
 /* ---------------------------------------------------------------- 11A */
-  { navn: "Når du vet noe mer", ferd: ["m12-betinget"], antall: [1, 2, 2, 1, 1], inn: [
+  { navn: "Når du vet noe mer", ferd: ["m12-betinget"], antall: [1, 1, 1, 1, 0], inn: [
       D`Ylva og Kasim spurte 120 nye gjester om de hadde fått hjelp med reglene første gang, og noterte hvem som kom igjen innen en måned:`,
       { tab: [["", "Kom igjen", "Kom ikke igjen", "Sum"], ["Fikk hjelp", "60", "20", "80"], ["Fikk ikke hjelp", "18", "22", "40"], ["**Sum**", "78", "42", "**120**"]], t: "Hva 120 gjester gjorde" },
       D`En tilfeldig gjest kom igjen med sannsynligheten $\frac{78}{120}=0,65$. Men så får du vite at gjesten *fikk hjelp*. Da er det bare den øverste raden som er aktuell, og sannsynligheten blir $\frac{60}{80}=0,75$. Den nye opplysningen har gjort utvalget mindre, og derfor endret svaret.`,
@@ -41,7 +41,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
 
       ### Uavhengige hendelser
       Endrer *ikke* den nye opplysningen sannsynligheten, er hendelsene uavhengige.`,
-      { regel: D`$A$ og $B$ er **uavhengige** når $P(A\mid B)=P(A)$. Da, og bare da, er
+      { regel: D`$A$ og $B$ er **uavhengige** når $P(A\mid B)=P(A)$ (vi antar at $P(B)>0$). Da, og bare da, er
 
         $$P(A\cap B)=P(A)\cdot P(B)$$`, navn: "Uavhengighet" },
       D`To terningkast er uavhengige. Terningen har ikke hukommelse. To kort som trekkes etter hverandre *uten* å legge det første tilbake, er avhengige. Og hendelser i virkeligheten er oftere avhengige enn folk tror. Er sannsynligheten for strømbrudd 1 prosent i to nabohus, er ikke sannsynligheten for at begge mister strømmen $0,01\cdot 0,01$, for det er samme ledning.`,
@@ -72,7 +72,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
         **Med formel (Bayes' setning):**
 
         $$P(A\mid B)=\frac{P(A)\cdot P(B\mid A)}{P(A)\cdot P(B\mid A)+P(\overline{A})\cdot P(B\mid\overline{A})}$$`, navn: "Å snu en betinget sannsynlighet" },
-      D`Nevneren er bare den totale sannsynligheten for $B$, som i 11A. Med tallene til vekta: $\frac{0,04\cdot 0,9}{0,04\cdot 0,9+0,96\cdot 0,1}=\frac{0,036}{0,132}\approx 0,27$. Det er nøyaktig de samme tallene som på figuren, delt på 1000. Setningen har navn etter presten Thomas Bayes. Den ble trykt i 1763, to år etter at han døde.`,
+      D`Nevneren er bare den totale sannsynligheten for $B$, som i 11A. Med tallene til vekta: $\frac{0,04\cdot 0,9}{0,04\cdot 0,9+0,96\cdot 0,1}=\frac{0,036}{0,132}\approx 0,27$. Det er nøyaktig de samme tallene som på figuren, delt på 1000. Setningen har navn etter presten Thomas Bayes. Arbeidet hans ble lagt fram i 1763, to år etter at han døde.`,
       { eks: "En sykdom rammer 1 prosent. En test oppdager 90 prosent av de syke, og gir falsk alarm hos 5 prosent av de friske. Du tester positivt. Hva er sannsynligheten for at du er syk?", navn: "Er du syk?", los: [
         D`Tenk på 10 000 personer. 100 er syke, og testen finner 90 av dem.`,
         D`9 900 er friske. 5 prosent av dem får falsk alarm: 495.`,
@@ -92,7 +92,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
       { grad: 5, sp: "Et skjermspill lar deg velge én av tre luker. Bak én er det en premie. Etter at du har valgt, åpner programlederen, som vet hvor premien er, en av de *andre* lukene og viser at den er tom. Du får bytte. Bør du det? Løs oppgaven med 900 tenkte spillere, og forklar hva som ville vært annerledes hvis programlederen åpnet en luke på måfå.", svar: "Alle 900 velger luke 1. 300 har premien der og taper på å bytte. For de 600 andre må programlederen åpne den eneste tomme luka som er igjen, og de vinner på å bytte. Bytt: 2/3 mot 1/3. Åpnes en luke på måfå, viser den premien for 300 av spillerne, og de er ute. Av de 600 som er igjen, vinner 300 på å bytte og 300 på å bli. Da er det likt. Det er det programlederen *vet*, som gir deg informasjon." }
     ] },
 /* ---------------------------------------------------------------- 11C */
-  { navn: "Tall som tilfeldigheten velger", ferd: ["m12-stokastisk"], km: "KM3137", antall: [1, 2, 2, 1, 1], inn: [
+  { navn: "Tall som tilfeldigheten velger", ferd: ["m12-stokastisk"], km: "KM3137", antall: [1, 0, 2, 1, 1], inn: [
       D`Hvor lenge blir neste gjest? Hvor mange kommer på fredag? Hvor mange seksere får du på fire kast? Svaret på alle tre er et *tall*, og ingen vet det på forhånd. Et slikt tall kaller vi en **stokastisk variabel**. Ordet kommer fra gresk og har med å gjette å gjøre. Vi bruker store bokstaver, gjerne $X$, om variabelen, og små bokstaver om verdiene den kan få.`,
       { regel: D`En **stokastisk variabel** $X$ gir hvert utfall en tallverdi. **Sannsynlighetsfordelingen** til $X$ forteller hvor sannsynlig hver verdi er. Alle sannsynlighetene er mellom 0 og 1, og
 
@@ -124,7 +124,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
       { grad: 5, sp: UTEN + D`Du kaster en terning til du får en sekser. La $X$ være antall kast. Finn $P(X=n)$ og $P(X>n)$. Vis at $P(X>m+n\mid X>m)=P(X>n)$, og forklar med ord hva det betyr.`, svar: D`$P(X=n)=\left(\frac{5}{6}\right)^{n-1}\cdot\frac{1}{6}$ og $P(X>n)=\left(\frac{5}{6}\right)^n$. $\frac{(5/6)^{m+n}}{(5/6)^m}=\left(\frac{5}{6}\right)^n$. Har du ventet i $m$ kast, er ventetiden videre like lang som om du begynte nå. Terningen har ingen hukommelse.` }
     ] },
 /* ---------------------------------------------------------------- 11D */
-  { navn: "I det lange løp", ferd: ["m12-forventningsverdi"], antall: [1, 2, 2, 1, 1], inn: [
+  { navn: "I det lange løp", ferd: ["m12-forventningsverdi"], antall: [1, 1, 2, 1, 0], inn: [
       D`Kunne Ylva oppsummere fordelingen over hvor lenge gjestene blir, med ett eneste tall? Tenk deg 1000 gjester. Omtrent 300 blir én time, 400 blir to, 200 blir tre og 100 blir fire. Til sammen er det $300+800+600+400=2\,100$ timer, altså 2,1 timer i snitt. Vi kan hoppe over de 1000 gjestene og regne rett med sannsynlighetene.`,
       { regel: D`**Forventningsverdien** til $X$ er
 
@@ -145,7 +145,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
         D`Netto gevinst $X$ er 100 med sannsynligheten $\frac{18}{37}$ og $-100$ med sannsynligheten $\frac{19}{37}$.`,
         D`$E(X)=100\cdot\frac{18}{37}-100\cdot\frac{19}{37}=-\frac{100}{37}\approx -2,70$ kr.`,
         D`I snitt taper du 2,70 kr for hver hundrelapp du setter på bordet. Det høres lite ut. Men spiller du 100 kr om gangen, 60 ganger i timen, i fire timer, er forventet tap $240\cdot 2,70\approx 650$ kr.`] },
-      { f: graf({ x: [-3.2, 32], y: [-1750, 420], steg: 5, stegY: 500, h: 290, tallvis: false, xnavn: "", ynavn: "kr", f: [{ f: x => -100 * 10 / 37 * x, fra: 0, til: 30, stiplet: true, farge: "rod" }] }, M => RUL.map((l, i) => `<path d="${l.map((v, j) => (j ? "L" : "M") + n1(M.X(j)) + " " + n1(M.Y(v))).join("")}" fill="none" stroke="${FARGE[["bla", "oransje", "gronn", "lilla", "turkis"][i]]}" stroke-width="2.2"/>`).join("") + [-1500, -1000, -500].map(v => F.tx(M.X(0) - 6, M.Y(v) + 5, tall(v), { s: 13, a: "end" })).join("") + tx(M.X(31.5), M.Y(0) - 9, "3000 spill", { s: 14, a: "end" })), t: "Fem spillere setter 10 kr på rødt 3000 ganger (simulert). Den stiplede linja er forventningsverdien. To av dem lå foran en kort stund." },
+      { f: graf({ x: [-3.2, 32], y: [-1750, 420], steg: 5, stegY: 500, h: 290, tallvis: false, xnavn: "", ynavn: "kr", f: [{ f: x => -100 * 10 / 37 * x, fra: 0, til: 30, stiplet: true, farge: "rod" }] }, M => RUL.map((l, i) => `<path d="${l.map((v, j) => (j ? "L" : "M") + n1(M.X(j)) + " " + n1(M.Y(v))).join("")}" fill="none" stroke="${FARGE[["bla", "oransje", "gronn", "lilla", "turkis"][i]]}" stroke-width="2.2"/>`).join("") + [-1500, -1000, -500].map(v => F.tx(M.X(0) - 6, M.Y(v) + 5, tall(v), { s: 13, a: "end" })).join("") + tx(M.X(31.5), M.Y(0) - 9, "3000 spill", { s: 14, a: "end" })), t: "Fem spillere setter 10 kr på rødt 3000 ganger (simulert). Den stiplede linja er forventningsverdien. Saldoen er tegnet for hvert hundrede spill. Etter noen hundre spill lå to av dem litt foran, men det varte ikke." },
       D`Se på figuren. Etter noen hundre spill ligger enkelte i pluss, og det er de som forteller om det etterpå. Etter 3000 spill ligger alle i minus. Linja *huset vinner i lengden* er ikke et slagord, men en konsekvens av store talls lov. Huset spiller nemlig mange tusen spill hver dag. For dem er det lange løp nådd før lunsj.
 
       Slik er det med alt pengespill. I Lotto går omtrent halvparten av innsatsen tilbake til spillerne som premier (Store norske leksikon, 2024). Forventet tap er altså rundt 50 kr for hver hundrelapp. Resten går til drift og gode formål. Ingen måte å velge tall på, og ingen måte å øke innsatsen på, kan gjøre en negativ forventningsverdi positiv. Automater og nettspill er i tillegg laget for at du skal spille *lenge*, og det er da forventningsverdien får virke.`,
@@ -162,7 +162,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
       { grad: 2, sp: UTEN + D`$E(X)=4$. Finn $E(3X-5)$ og $E(10-X)$.`, svar: "7 og 6" },
       { grad: 3, sp: MED + "Du skal betale for å kaste to terninger. Blir begge seksere, får du 100 kr. Blir nøyaktig én sekser, får du 10 kr. Hva må det koste for at spillet skal være rettferdig?", svar: D`$100\cdot\frac{1}{36}+10\cdot\frac{10}{36}=\frac{200}{36}\approx 5,56$ kr` },
       { grad: 4, sp: UTEN + "Du kaster en terning og får like mange kroner som øyne. Du kan velge å kaste om igjen én gang, men da må du beholde det andre kastet. Når bør du kaste om, og hva er forventet gevinst med beste strategi?", svar: D`Et nytt kast gir 3,5 i snitt. Kast om ved 1, 2 og 3. $E=\frac{4+5+6}{6}+\frac{3}{6}\cdot 3,5=2,5+1,75=4,25$ kr` },
-      { grad: 5, sp: MED + "En spiller dobler innsatsen hver gang hun taper på rødt i rulett: 10, 20, 40 … kr, og stopper når hun vinner. Hun har 1 270 kr. Hvor mange ganger kan hun tape på rad? Hvor mye er hun oppe når hun vinner? Finn sannsynligheten for å tape alt og forventet gevinst. Hvorfor virker ikke systemet?", svar: D`$10+20+\ldots+640=1270$: sju tap. Vinner hun, er hun alltid 10 kr oppe. $P(\text{tap})=\left(\frac{19}{37}\right)^7\approx 0,0094$. $E\approx 10\cdot 0,9906-1270\cdot 0,0094\approx -2,03$ kr. Hun bytter mange små gevinster mot et sjeldent, stort tap, og summen er fortsatt negativ. Alle innsatsene har negativ forventning, og da får summen det også.` }
+      { grad: 5, sp: MED + "En spiller dobler innsatsen hver gang hun taper på rødt i rulett: 10, 20, 40 … kr, og stopper når hun vinner. Hun har 1 270 kr. Hvor mange ganger kan hun tape på rad? Hvor mye er hun oppe når hun vinner? Finn sannsynligheten for å tape alt og forventet gevinst. Hvorfor virker ikke systemet?", svar: D`$10+20+\ldots+640=1270$: sju tap. Vinner hun, er hun alltid 10 kr oppe. $P(\text{tap})=\left(\frac{19}{37}\right)^7\approx 0,009416$. $E\approx 10\cdot 0,990584-1270\cdot 0,009416\approx -2,05$ kr. Hun bytter mange små gevinster mot et sjeldent, stort tap, og summen er fortsatt negativ. Alle innsatsene har negativ forventning, og da får summen det også.` }
     ] },
 /* ---------------------------------------------------------------- 11E */
   { navn: "Test deg selv", km: "KM3133 KM3137", inn: [
@@ -172,7 +172,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
         D`Tenk på 1000: 450 er under 40, og 315 av dem er for. 550 er 40 eller eldre, og 220 av dem er for. For i alt: $535$.`,
         D`$P(\text{under 40}\mid\text{for})=\frac{315}{535}\approx 0,59$. Andelen er større blant dem som er for, enn i hele befolkningen (0,45).`,
         D`$P(\text{for})=0,535$. Kommunen er så stor at vi kan regne de tre som uavhengige.`,
-        D`Minst én: $1-0,465^3\approx 1-0,1005=0,899$.`] },
+        D`Minst én: $1-0,465^3\approx 0,899$.`] },
       { f: tusen("1000 | innbyggere", [["under 40 år", 450, [["for", 315], ["ikke for", 135]]], ["40 år og eldre", 550, [["for", 220], ["ikke for", 330]]]], { merk: [0, 2] }), t: "Sykkelveien. De gule rutene er alle som er for." },
       D`### Hva betyr egentlig 70 prosent?
       At en terning gir sekser med sannsynligheten $\frac{1}{6}$, kan vi kontrollere ved å kaste mange ganger. Men hva betyr det at det er 70 prosent sjanse for regn i morgen? Det blir jo bare én morgendag. En rimelig tolkning er at blant alle dagene der meteorologen sier 70 prosent, regner det på omtrent sju av ti. Du kan ikke si at varselet var feil fordi det ble sol. Du må se på mange varsler for å vurdere det.

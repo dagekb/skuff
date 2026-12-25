@@ -159,7 +159,7 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
 
       **b)** Bestem avstanden fra $P$ til planet, og bruk den til å finne volumet av pyramiden $ABCP$.
 
-      **c)** En kule har sentrum i $P$ og tangerer planet. Bestem likningen for kula og koordinatene til tangeringspunktet.
+      **c)** Ei kule har sentrum i $P$ og tangerer planet. Bestem likningen for kula og koordinatene til tangeringspunktet.
 
       ### Oppgave 8 (4 poeng)
       Et punkt følger banen $\vec{r}(t)=\left[t^2, \frac{1}{3}t^3-t\right]$.
@@ -233,7 +233,7 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
 
       **b)** Noen foreslår å bruke parabelen $d(x)=\frac{1,9}{36}x(12-x)$ som modell for dybden. Finn arealet med et integral, og sammenlign med a.
 
-      **c)** Hvilken av de to anslagene stoler du mest på? Begrunn med tallene i tabellen.
+      **c)** Hvilket av de to anslagene stoler du mest på? Begrunn med tallene i tabellen.
 
       ### Oppgave 4 (5 poeng)
       I et vann ble det satt ut 100 ørret. La $N(t)$ være antall ørret etter $t$ år. Biologene regner med at
@@ -318,7 +318,7 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
       ### Hva poengene gis for
       I oppgave 3 er det ett poeng for grunnlaget, ett for å bruke antakelsen riktig og ett for en konklusjon som sier hva som er bevist. I oppgave 7 kan du få alle poengene på c selv om avstanden i b ble feil, hvis du regner riktig videre med det du fikk. I oppgave 10 gir «gal» uten moteksempel lite eller ingenting. Mange mister flere poeng på manglende begrunnelser enn på regnefeil, og det er en trøst, for det første er mye raskere å gjøre noe med.
 
-      Så et ord om tida. Brukte du mer enn en halvtime på en av oppgavene, så spør deg hva du ventet på. I en lang utregning er det ofte et tegn på at en kortere veg finnes. I oppgave 7b kunne du regnet ut grunnflata med avstandsformelen og cosinus, men lengden av vektorproduktet lå der allerede fra a. Oppgavene i et godt sett henger sammen, og svaret i én deloppgave er som regel verktøyet i den neste.`
+      Så et ord om tida. Brukte du mer enn en halvtime på en av oppgavene, så spør deg hva du ventet på. I en lang utregning er det ofte et tegn på at en kortere vei finnes. I oppgave 7b kunne du regnet ut grunnflata med avstandsformelen og cosinus, men lengden av vektorproduktet lå der allerede fra a. Oppgavene i et godt sett henger sammen, og svaret i én deloppgave er som regel verktøyet i den neste.`
     ], oppg: [
       { grad: 2, sp: UTEN + D`Hvorfor er summen i oppgave 2b alltid større enn $\frac{1}{2}$ når rekka konvergerer?`, svar: D`$S=\frac{3}{5-x}$, og $-1<x<5$ gir $0<5-x<6$. Da er $S>\frac{3}{6}$.` },
       { grad: 4, sp: UTEN + D`I oppgave 5: Finn volumet når det samme flatestykket dreies rundt $y$-aksen.`, svar: D`Uttrykt med $y$ er grensene $x=\frac{y}{2}$ og $x=\sqrt{y}$ for $y\in[0, 4]$. $\pi\int_0^4\left(y-\frac{y^2}{4}\right)dy=\pi\left(8-\frac{16}{3}\right)=\frac{8\pi}{3}$.` }
@@ -368,7 +368,7 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
     ] },
 /* ---------------------------------------------------------------- 11G */
   { navn: "Hvordan vet de at de møtes?", ferd: [], km: "KM3106 KM3105 KM3102 KM3103", inn: [
-      D`Oppe i dagen er det lett. Mottakere som bruker satellitter, bestemmer posisjonen til faste punkter ved hver tunnelåpning, og alle punktene ligger i samme koordinatsystem. Slik vet laget i Randaberg nøyaktig hvor laget på Bokn begynner, og hvilken retning de skal ha.
+      D`Oppe i dagen er det lett. Mottakere som bruker satellitter, bestemmer posisjonen til faste punkter ved hver tunnelåpning, og alle punktene ligger i samme koordinatsystem. Slik vet laget på Kvitsøy svært nøyaktig hvor laget på Bokn begynner, og hvilken retning de skal ha.
 
       Så går de inn i fjellet, og signalene fra satellittene er borte. Fra nå av må hvert nytt punkt måles fra det forrige. Et instrument som kalles totalstasjon, står i et kjent punkt, sikter bakover mot et annet kjent punkt og måler vinkelen og avstanden til et nytt. Så flyttes det fram, og alt gjentas. Slik får tunnelen en rekke av punkter, som et langt bein med mange ledd.
 
@@ -390,7 +390,7 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
       D`### Problemet er arven
       Hvor fort vokser feilen? For mange ledd er kvadratsummen omtrent $\int_0^nx^2\,dx=\frac{n^3}{3}$, akkurat som søylene og integralet i kapittel 3. Tar vi roten, vokser feilen som $n^{1,5}$. Blir tunnelen dobbelt så lang, blir feilen $2^{1,5}\approx 2,8$ ganger så stor. Lange tunneler er altså ikke bare lengre. De er vanskeligere.
 
-      Løsningen er et instrument som ikke arver noe. En **gyroteodolitt** har et hjul som spinner fort, og som retter seg inn mot nord fordi jorda dreier under det. Det trenger verken sikt, signaler eller et forrige punkt. Det kan stå midt i fjellet og si hvilken veg som er nord. Hver måling er litt *dårligere* enn med totalstasjonen, omtrent 0,8 milligon. Men feilen blir i sitt eget ledd og går ikke videre.`,
+      Løsningen er et instrument som ikke arver noe. En **gyroteodolitt** har et hjul som spinner fort, og som retter seg inn mot nord fordi jorda dreier under det. Det trenger verken sikt, signaler eller et forrige punkt. Det kan stå midt i fjellet og si hvilken vei som er nord. Hver måling er litt *dårligere* enn med totalstasjonen, omtrent 0,8 milligon. Men feilen blir i sitt eget ledd og går ikke videre.`,
       { eks: D`Regn på den samme tunnelen når retningen i hvert ledd måles for seg med en typisk feil på 0,8 milligon.`, navn: "Uten arv", los: [
         D`$\delta=0,0008\cdot\frac{\pi}{200}\approx 1,26\cdot 10^{-5}$ radianer, nesten tre ganger så stor som før.`,
         D`Hvert ledd gir nå $150\delta$ til siden, uansett hvor det er i tunnelen. Kvadratsummen er $50\cdot(150\delta)^2$.`,
@@ -400,12 +400,12 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
       D`I praksis måler ingen med gyro i hvert ledd, for det tar tid. I den svenske beregningen holdt det med fem gyromålinger for å komme ned fra 13 til omtrent 5 centimeter. Oppgaven slår fast at tunneler over omtrent 6 kilometer trenger dem.
 
       ### Lufta lurer også
-      Lysstrålen fra instrumentet går ikke helt rett. Den bøyes der lufta har ulik temperatur, og nær en tunnelvegg er det alltid en slik forskjell. Under Den engelske kanal ble avviket i retning 17,6 milligon etter 6,5 kilometer når de siktet nær veggen, og bare 2,4 når de siktet midt i tunnelen. Den feilen er ikke tilfeldig. Den trekker samme veg hver gang, og da hjelper ingen kvadratregel. Man må vite om den og flytte instrumentet.
+      Lysstrålen fra instrumentet går ikke helt rett. Den bøyes der lufta har ulik temperatur, og nær en tunnelvegg er det alltid en slik forskjell. Under Den engelske kanal ble avviket i retning 17,6 milligon etter 6,5 kilometer når de siktet nær veggen, og bare 2,4 når de siktet midt i tunnelen. Den feilen er ikke tilfeldig. Den trekker samme vei hver gang, og da hjelper ingen kvadratregel. Man må vite om den og flytte instrumentet.
 
       ### Svaret
       Hvordan vet de at de møtes? **De vet ikke at de treffer nøyaktig. De vet hvor stor feilen kan bli, og de visste det før den første salven.** Målingene ble planlagt på papiret først. Regnestykket sa hvor mange punkter, hvor gode instrumenter og hvor mange kontroller som måtte til, for at feilen skulle bli mindre enn det tunnelen tåler. Er regnestykket godt, er møtet en konsekvens.
 
-      Prosjektlederen i Skanska, som driver fra Bokn, sier at de klarer å møtes innenfor 5 centimeter (Engineering News-Record). Tunnelløpet er 10,5 meter bredt, så det er en halv prosent av bredden. Da du åpnet boka, hørtes det kanskje ut som skryt. Nå kan du regne på det.
+      Prosjektlederen i Skanska, som driver fra Bokn, sier at de med dagens teknologi klarer å møtes innenfor 5 centimeter (Engineering News-Record, 2025). Tunnelløpet er 10,5 meter bredt, så det er en halv prosent av bredden. Da du åpnet boka, hørtes det kanskje ut som skryt. Nå kan du regne på det.
 
       ### Hva vi har forenklet
       Vi har bare sett på feil til siden. Lengde og høyde måles og kontrolleres for seg. Vi har latt alle leddene være like lange, regnet fra én side og sett bort fra feil i punktene ved åpningen. Vi vet ikke hvilke retningsinstrumenter som brukes i Rogfast, for det har vi ikke funnet publisert. Regnestykkene over gjelder derfor lange tunneler generelt. Og gjennomslagene har ikke skjedd ennå. Etter planen kommer de i 2028 og 2029. Da blir avviket målt, og du kan lese i avisen om regnestykket holdt.
@@ -413,7 +413,7 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
       Se til slutt på hva som skulle til: en sum fra kapittel 2, et integral fra kapittel 3, en simulering som i kapittel 6, radianer fra kapittel 7 og koordinater i rommet fra kapittel 8. Ingen av delene handlet om tunneler. Det er noe av det merkeligste med matematikk. Du lærer den til ett formål, og så ligger den og venter på et annet.`
     ], oppg: [
       { grad: 2, sp: MED + D`Feilen i en enkelt vinkel er 0,30 milligon, altså $4,71\cdot 10^{-6}$ radianer. Hvor mye til siden gir den etter 9 kilometer? Sammenlign med tykkelsen på en finger.`, svar: D`$9000\cdot 4,71\cdot 10^{-6}\approx 0,042$ meter, altså 4 centimeter. Det er et par fingerbredder fra én eneste vinkel.` },
-      { grad: 3, sp: MED + D`Hva om Rogfast ble drevet fra bare én side, 26,7 kilometer, med ledd på 150 meter og samme vinkelfeil som i eksemplet? Bruk formelen for kvadratsummen med $n=178$.`, svar: D`$\frac{178\cdot 179\cdot 357}{6}=1\,895\,789$, og roten er omtrent 1377. $150\cdot 4,71\cdot 10^{-6}\cdot 1377\approx 0,97$ meter. Nesten en meter i typisk feil, og to meter ville ikke vært uvanlig.` },
+      { grad: 3, sp: MED + D`Hva om Rogfast ble drevet fra bare én side, 26,7 kilometer, med ledd på 150 meter og samme vinkelfeil som i eksemplet? Bruk formelen for kvadratsummen med $n=178$.`, svar: D`$\frac{178\cdot 179\cdot 357}{6}=1\,895\,789$, og roten er omtrent 1377. $150\cdot 4,71\cdot 10^{-6}\cdot 1377\approx 0,97$ meter. Nesten en meter i typisk feil, og den kunne blitt opp mot to meter.` },
       { grad: 4, sp: UTEN + D`To lag driver hver sin halvdel av en tunnel, med uavhengige feil. Bruk at feilen vokser som $L^{1,5}$, og vis at den samlede typiske feilen blir halvparten av det ett lag ville hatt på hele lengden.`, svar: D`Hver halvdel gir $\left(\frac{1}{2}\right)^{1,5}$ av feilen. Kvadratene er $\frac{1}{8}$ hver, summen er $\frac{1}{4}$, og roten av den er $\frac{1}{2}$.` },
       { grad: 5, sp: D`Du får bruke gyroen bare én gang i en tunnel med $n$ ledd. Den nullstiller feilen i retning (vi ser bort fra feilen i selve gyroen). Etter hvor mange ledd bør du måle? Bruk $\frac{n^3}{3}$ for kvadratsummen, og finn ut hvor mye mindre feilen blir.`, svar: D`Måler du etter $m$ ledd, blir kvadratsummen omtrent $g(m)=\frac{m^3}{3}+\frac{(n-m)^3}{3}$. $g'(m)=m^2-(n-m)^2=0$ gir $m=\frac{n}{2}$, midt i tunnelen. Da er $g=\frac{n^3}{12}$, en firedel av før, så feilen blir halvert.` },
       { grad: 5, sp: D`Endre programmet slik at det bruker en ny, uavhengig retning i hvert ledd i stedet for å legge feilene sammen. Hvilken linje endrer du? Forklar for en som ikke har lest boka, hvorfor den ene linja betyr så mye.`, svar: D`Bytt linje 11 til «retning = gauss(0, s)», og sett s til 0.0008*pi/200. Da får du omtrent 0,013. Forklaringen bør si at i den første utgaven husker retningen alle tidligere feil, og i den andre starter den på nytt hver gang.` }

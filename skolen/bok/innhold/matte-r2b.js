@@ -23,7 +23,7 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
   ],
   del: [
 /* ---------------------------------------------------------------- 2A */
-  { navn: "Tre veger til visshet", ferd: ["m13-bevis"], antall: [1, 2, 1, 1, 2], inn: [
+  { navn: "Tre veier til visshet", ferd: ["m13-bevis"], antall: [1, 2, 1, 1, 2], inn: [
       D`Det enkleste beviset starter i det vi vet, og går rett fram til det vi vil vise. Det kalles et **direkte bevis**. For å si noe om *alle* oddetall skriver vi et vilkårlig oddetall som $2k+1$, der $k$ er et helt tall. Da gjelder regningen for alle på en gang.`,
       { eks: D`Vis at når $n$ er et oddetall, er $n^2-1$ delelig med 8.`, navn: "Direkte bevis", los: [
         D`$n$ er et oddetall, så $n=2k+1$ for et helt tall $k$.`,
@@ -40,7 +40,7 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
         D`Det er lett: $n=2k+1$ gir $n^2=4k^2+4k+1=2(2k^2+2k)+1$, som er et oddetall.`,
         D`Dermed er også den opprinnelige påstanden bevist.`] },
       D`### Motsigelsesbevis
-      Den tredje vegen er å anta at påstanden er *gal* og følge antakelsen til den kolliderer med noe vi vet. Da må antakelsen forkastes. Metoden passer når påstanden sier at noe *ikke* finnes, for da gir antakelsen oss plutselig noe konkret å regne på.`,
+      Den tredje veien er å anta at påstanden er *gal* og følge antakelsen til den kolliderer med noe vi vet. Da må antakelsen forkastes. Metoden passer når påstanden sier at noe *ikke* finnes, for da gir antakelsen oss plutselig noe konkret å regne på.`,
       { eks: D`Vis at $\sqrt{2}$ ikke kan skrives som en brøk.`, navn: "Motsigelsesbevis", los: [
         D`Anta det motsatte: $\sqrt{2}=\frac{a}{b}$, der $a$ og $b$ er hele tall og brøken er forkortet så langt det går.`,
         D`Da er $a^2=2b^2$, så $a^2$ er et partall. Etter forrige eksempel er $a$ et partall, $a=2c$.`,
@@ -61,7 +61,7 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
       { grad: 3, sp: D`Vis kontrapositivt: Hvis $x+y\geq 10$, er minst ett av tallene $x$ og $y$ minst 5.`, svar: D`Den kontrapositive påstanden: Hvis både $x<5$ og $y<5$, er $x+y<10$. Det følger rett av å legge sammen de to ulikhetene.` },
       { grad: 4, sp: D`Vis ved motsigelse at $\log_2(3)$, altså løsningen av $2^x=3$, ikke kan skrives som en brøk.`, svar: D`Løsningen er positiv, for $2^x>1$. Anta at $x=\frac{a}{b}$ med positive hele tall. Da er $2^{\frac{a}{b}}=3$, og vi opphøyer i $b$: $2^a=3^b$. Venstre side er et partall og høyre side et oddetall. Det er umulig.` },
       { grad: 4, sp: abc(D`Her er et bevis for at $a^2+b^2\geq 2ab$ for alle reelle tall: «$(a-b)^2\geq 0$. Altså er $a^2-2ab+b^2\geq 0$. Vi legger til $2ab$ på begge sider.»`, "Hva er den bærende ideen?", D`Når er det likhet?`, D`Bruk resultatet til å vise at $\frac{x+y}{2}\geq\sqrt{xy}$ når $x$ og $y$ er positive.`), svar: svar("At et kvadrat aldri er negativt.", D`Når $(a-b)^2=0$, altså når $a=b$.`, D`Sett $a=\sqrt{x}$ og $b=\sqrt{y}$. Da står det $x+y\geq 2\sqrt{xy}$, og vi deler på 2.`) },
-      { grad: 5, sp: D`Finn feilen: «Påstand: Det finnes ikke noe største hele tall. Bevis: Anta at $N$ er det største. Da er $N^2\geq N$. Men $N$ er størst, så $N^2\leq N$. Altså er $N^2=N$, og $N=1$. Det største hele tallet er 1.»`, svar: D`Alle slutningene er riktige *gitt* antakelsen om at et største tall finnes. Det beviset viser, er: Hvis det finnes et største helt tall, er det 1. Men 2 er større enn 1, så vi har en motsigelse, og antakelsen må forkastes. Feilen er å stoppe med $N=1$ som svar i stedet for å oppdage at det er umulig.` }
+      { grad: 5, sp: D`Finn feilen: «Påstand: Det finnes ikke noe største hele tall. Bevis: Anta at $N$ er det største. Da er $N^2\geq N$. Men $N$ er størst, så $N^2\leq N$. Altså er $N^2=N$, og $N=1$ (0 er ikke størst, for 1 er større). Det største hele tallet er 1.»`, svar: D`Alle slutningene er riktige *gitt* antakelsen om at et største tall finnes. Det beviset viser, er: Hvis det finnes et største helt tall, er det 1. Men 2 er større enn 1, så vi har en motsigelse, og antakelsen må forkastes. Feilen er å stoppe med $N=1$ som svar i stedet for å oppdage at det er umulig.` }
     ] },
 /* ---------------------------------------------------------------- 2B */
   { navn: "Induksjon", ferd: ["m13-induksjon"], antall: [1, 1, 1, 1, 1], inn: [
@@ -111,9 +111,9 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
         D`Men trinnet må virke for *alle* $k$ fra og med 1. For $k=1$ har vi to biler. Fjerner vi den første, står nummer to igjen. Fjerner vi den siste, står nummer én igjen. De to gruppene har ingen bil felles.`,
         D`Brikke 1 feller ikke brikke 2. Resten av rekka står støtt.`] },
       D`### Hva tunnelen lærer oss om induksjon
-      Når et lag har sprengt en salve, setter de opp måleinstrumentet på nytt lenger inne. Den nye plassen måles ut fra den forrige, som ble målt ut fra den før der, helt tilbake til tunnelåpningen. Det ligner til forveksling på induksjon: Er første punkt riktig, og er hvert punkt riktig i forhold til det forrige, så er alle riktige.
+      Når et lag har drevet et stykke, setter de opp måleinstrumentet på nytt lenger inne. Den nye plassen måles ut fra den forrige, som ble målt ut fra den før der, helt tilbake til tunnelåpningen. Det ligner til forveksling på induksjon: Er første punkt riktig, og er hvert punkt riktig i forhold til det forrige, så er alle riktige.
 
-      I matematikken holder det. En sannhet blir ikke litt mindre sann når den gis videre. En *måling* gjør det. Hvert steg har en liten feil, og feilen fra det første steget følger med til det siste. Etter femti steg er spørsmålet ikke lenger *om* det siste punktet er feil, men *hvor mye*. Regnestykket som svarer på det, inneholder merkelig nok kvadratsummen du nettopp beviste. Vi kommer tilbake til den i siste kapittel.`
+      I matematikken holder det. En sannhet blir ikke litt mindre sann når den gis videre. En *måling* gjør det. Hvert steg har en liten feil, og feilen fra det første steget følger med til det siste. Hva gjør femti slike steg med det siste punktet? Regnestykket som svarer på det, inneholder merkelig nok kvadratsummen du nettopp beviste. Vi kommer tilbake til den i siste kapittel.`
     ], oppg: [
       { grad: 1, sp: D`Vi skal vise $2+4+6+\ldots+2n=n(n+1)$ med induksjon. Skriv ned grunnlaget, antakelsen og målet. Du skal ikke fullføre beviset.`, svar: D`Grunnlaget: $n=1$ gir $2=1\cdot 2$. Antakelsen: $2+4+\ldots+2k=k(k+1)$. Målet: $2+4+\ldots+2k+2(k+1)=(k+1)(k+2)$.` },
       { grad: 2, sp: D`Vis med induksjon at $1+3+5+\ldots+(2n-1)=n^2$.`, svar: D`$n=1$: $1=1^2$. Anta $1+3+\ldots+(2k-1)=k^2$. Neste ledd er $2(k+1)-1=2k+1$. Summen blir $k^2+2k+1=(k+1)^2$, som er formelen for $k+1$. Altså gjelder den for alle $n\geq 1$.` },

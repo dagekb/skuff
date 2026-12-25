@@ -113,7 +113,7 @@ De fleste får *-t* i intetkjønn og *-e* i flertall, som på bokmål. Pass på 
 ### Samsvar
 
 Partisippet bøyes etter det ordet det hører til når det står etter *vere, bli* eller *verte*. Bokmål har ikke dette, så det er lett å glemme.`,
-      { tab: [["", "Hankjønn/hunkjønn", "Intetkjønn", "Flertall"], ["e-verb (*stengje*)", "Døra er stengd.", "Huset er stengt.", "Dørene er stengde."], ["Sterke (*skrive*)", "Boka er skriven.", "Brevet er skrive.", "Breva er skrivne."], ["a-verb (*opne*)", "Døra er opna.", "Huset er opna.", "Dørene er opna."]], t: "Samsvar etter *vere*. A-verbene er de snille: De har samme form hele veien." },
+      { tab: [["", "Hankjønn, hunkjønn", "Intetkjønn", "Flertall"], ["e-verb (*stengje*)", "Døra er stengd.", "Huset er stengt.", "Dørene er stengde."], ["Sterke (*skrive*)", "Boka er skriven.", "Brevet er skrive.", "Breva er skrivne."], ["a-verb (*opne*)", "Døra er opna.", "Huset er opna.", "Dørene er opna."]], t: "Samsvar etter *vere*. A-verbene er de snille: De har samme form hele veien." },
       `### Passiv
 
 Etter hjelpeverb skriver du *-ast*: *Diktet kan lesast som ei bøn. Døra må opnast frå innsida.* Ellers bruker du *bli* eller *verte*: *Døra blir opna kvar morgon.* Verb som alltid ender på *-st*, er noe annet: *Han synest synd på henne. Det finst ei opning. Dei møtest på trappa.*`,
@@ -144,19 +144,19 @@ Skriv teksten på nynorsk fra første stund. Den som skriver på bokmål og over
 
 ### Et kortsvar på sidemål
 
-Oppgaven var: *Gjer greie for korleis døra blir brukt i «Eg andar hol i kvitan is», og kva funksjon ho har.* Svaret er skrevet for boka og er på omtrent 230 ord. Et kortsvar på eksamen skal være på 200–300.`,
+Oppgaven var: *Gjer greie for korleis døra blir brukt i «Eg andar hol i kvitan is», og kva funksjon ho har.* Svaret er skrevet for boka og er på omtrent 215 ord. Et kortsvar på eksamen skal være på 200–300.`,
       { f: merk13(nn(`I diktet «Eg andar hol i kvitan is» (1923) av Olav Nygard er døra grensa mellom sjukerommet og livet utanfor. Ho blir aldri opna, og det er nettopp det diktet handlar om. [1]
 
 Fyrst ser eg-et ut gjennom ruta. Han andar eit hol i isen og får auge på «eit hav av blaatt». Vindauget gjev han verda som bilete, men holet er ikkje større enn at han kan leggje «eine auga aat». Døra er noko anna. Gjennom henne kan ein gå ut med heile kroppen. [2]
 
 Rørsla mot døra er full av kraft. Gleda blir skildra som ein flaum som «riv med stryk og straum». Så stoggar alt i ei einaste line: «eg kvekk med hand paa døralaasen lagd». Verbet «kvekk» bryt flaumen, og handa blir liggjande. [3] Det som hindrar han, er ikkje låsen. Det er ei stemme som spør om han er «mogen». Ho kjenner minna hans frå sjukesenga, og eg les henne difor som hans eige medvit.
 
-Slik får døra to funksjonar. Ho viser kor nær livet er, og ho gjer det synleg at hindringa ligg i han sjølv. Når han til slutt «vel» gløymsle, treng ingen å låse. [4]`), ["Svarar på oppgåva med ein gong: kva døra er, og kva ho gjer.", "Samanliknar døra med ruta. Då blir funksjonen tydeleg.", "Eitt ord blir løfta fram og tolka.", "Avslutninga samlar og svarar på *funksjon*."], { tittel: "Døra som ikkje blir opna" }), t: "Kortsvar på nynorsk.", stor: true },
+Slik får døra to funksjonar. Ho viser kor nær livet er, og ho gjer det synleg at hindringa ligg i han sjølv. Når han til slutt «vel» gløymsle, treng ingen å låse. Den lukka døra viser ikkje at nokon held han inne. Ho viser at han ikkje er ferdig med det som ligg bak han. [4]`), ["Svarar på oppgåva med ein gong: kva døra er, og kva ho gjer.", "Samanliknar døra med ruta. Då blir funksjonen tydeleg.", "Eitt ord blir løfta fram og tolka.", "Avslutninga samlar og svarar på *funksjon*."], { tittel: "Døra som ikkje blir opna" }), t: "Kortsvar på nynorsk.", stor: true },
       `*Vurdering:* Svaret kommer raskt i gang, sitatene er korte, og hvert virkemiddel får en funksjon. Språket er gjennomført: *fyrst, gjev, line* og *difor* hører sammen i stil. Skal vi trekke for noe, er det at eleven kunne ha nevnt den strenge strofeformen. Karakteren ville ligget høyt.
 
 ### Fra nynorsk til bokmål
 
-Har du nynorsk som hovedmål, er det disse stedene du skal se etter i bokmålsteksten: *de* og *dem* (dei er begge deler), *da* og *når*, *hv-* i spørreord, *-lig* og ikke *-leg*, dobbel konsonant i *komme, sammen, rommet*, og *-et* i intetkjønn av partisippet også når ordet er i flertall: *Dørene er stengt*.` ],
+Har du nynorsk som hovedmål, er det disse stedene du skal se etter i bokmålsteksten: *de* og *dem* (dei er begge deler), *da* og *når*, *hv-* i spørreord, *-lig* og ikke *-leg*, dobbel konsonant i *komme, sammen, rommet*, og partisipp som ikke bøyes: *Dørene er stengt*.` ],
       oppg: [
         { grad: 2, sp: `Hvilke av disse ordene må byttes ut i en nynorsktekst? *forskjell, opplevelse, begynne, hvis, følelse, ensomhet, noe, bestemme*`, svar: `*Opplevelse* (oppleving), *hvis* (viss, dersom), *ensomhet* (einsemd) og *noe* (noko). De fire andre står i Nynorskordboka.` },
         { grad: 3, sp: `Rett teksten. Det er åtte bokmålsformer: «Novellen handler om en nøkkel som ligger under ein stein. Når farmora dør, selger dei huset. Forfattaren benytter korte setningar, og replikkene er enkle.»`, svar: nn(`Novella handlar om ein nøkkel som ligg under ein stein. Når farmora døyr, sel dei huset. Forfattaren nyttar korte setningar, og replikkane er enkle.`) + ` Åtte endringer: novella, handlar, ein, ligg, døyr, sel, nyttar, replikkane.` },
