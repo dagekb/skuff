@@ -20,7 +20,7 @@ const FIG = {}, HINT = { flervalg: "Vurder hver påstand for seg. Ord som «alle
 const hundre = v => `${Math.floor(Math.abs(v) / 100) * 100}-tallet${v < 0 ? " f.Kr." : ""}`;
 const his = o => {
   const les = s => rader(s), Q = les(o.Q), P = les(o.P), B = les(o.B), H = les(o.H).map(h => [+h[0], h[1], h[2], +h[3] || 0]), R = les(o.R), AA = les(o.A), Y = les(o.Y), M = les(o.M), RA = les(o.rask);
-  const S = (o.S || []).map(s => ({ ...s, t: rader(s.t).map(([k, t, h]) => [t, +k, h]) })), K = (o.K || []).flatMap(([f, q]) => rader(q).map(x => [...x.slice(0, 6), f]));
+  const S = (o.S || []).map(s => ({ ...s, t: rader(s.t).map(([k, t, h]) => [t, +k, h]) })), K = (o.K || []).flatMap(([f, q]) => rader(q).map(x => [...x.slice(0, 5), x[5] || "", f]));
   const paa = (l, n) => l.filter(x => x[0].includes(n)), nar = (l, n) => l.filter(x => [...x[0]].some(g => Math.abs(g - n) < 2)), tid = x => (x[3] ? "rundt " : "") + aar(x[0]);
   const spm = (r, x, tips) => { const [, sp, svar, feil, los, hint, fig] = x, hvis = {}, f = del(feil).map(y => { const [a, b] = y.split("~").map(z => z.trim()); if (b) hvis[a] = b; return a; }), rett = del(svar), fl = rett.length > 1; return { type: fl ? "flervalg" : "valg", sp, ...(fl ? { riktige: rett, feil: f } : { svar, feil: r.trekk(f, 3) }), hvis, hint: hint || (fl ? undefined : tips), losning: los, fig: fig ? typeof fig === "function" ? fig() : FIG[fig]() : undefined }; };
   const L = {

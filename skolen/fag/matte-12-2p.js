@@ -34,7 +34,7 @@ const st = (t, ...l) => ({ t, f: F.steg(l) });                                  
 const hv = (...l) => Object.fromEntries(l.filter(x => isFinite(x[0])).map(([x, t, d = [0, 1, 2].find(i => Math.abs(rund(x, i) - x) < 1e-9) || 0]) => [tall(rund(x, d)), t]));      // egne meldinger til vanlige feil: hv([tall, tekst, desimaler], …)
 const srt = (sp, kurver, ting, losning, m) => ({ type: "sorter", sp, kurver, ting, losning, ...m });
 const fvg = (sp, riktige, feil, losning, m) => ({ type: "flervalg", sp, riktige, feil, losning, ...m });
-const stor = s => s[0].toUpperCase() + s.slice(1), NAVN = ["Amina", "Jonas", "Sara", "Emil", "Leila", "Oskar", "Thea", "Mikkel", "Ingrid", "Yusuf", "Nora", "Henrik", "Maja", "Filip", "Hanna", "Adrian", "Selma", "Elias"];
+const stor = s => s[0].toUpperCase() + s.slice(1), NAVN = ["Amina", "Jonas", "Sara", "Emil", "Leila", "Oskar", "Thea", "Mikkel", "Ingrid", "Yusuf", "Nora", "Henrik", "Maja", "Filip", "Hanna", "Adrian", "Solveig", "Elias"];
 const ant = (n, en, fl) => `${tall(n)} ${n === 1 ? en : fl}`;                                  // «1 time», «3 timer»
 const kro = x => Math.abs(x - Math.round(x)) < 1e-6 ? tall(Math.round(x)) : tall(Math.trunc(x)) + "," + rund(x, 2).toFixed(2).slice(-2);      // kroner og øre: «12», «1,30»
 const P2 = kap => ({ fag: "matte", trinn: 12, kap: "2P: " + kap });
