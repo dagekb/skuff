@@ -183,12 +183,12 @@ BOKER["historie-13"].mer = [...(BOKER["historie-13"].mer || []), () => [
   /*TEST*/
   /* ---------- 4D ---------- */
   { navn: "Test deg selv: Valgdagen uten dato", ferd: [], km: "KM904 KM895", inn: [
-    { f: ramme(290, valgdag(), ["«Kvinner stemmer ved valg»", "Anders Beer Wilse, 1909 eller 1913", "Norsk Folkemuseum / Dextra Photo"], "Skisse: Tre kvinner med store hatter får utdelt hvite papirlapper av en mann i uniform foran en inngang."), t: "Skisse av oppstillingen. Klær og bakgrunn er forenklet." },
     `Tre kvinner i hatt og kåpe strekker hendene fram. En mann i uniform deler ut hvite lapper. Fotografen er Anders Beer Wilse, som tok rundt 200 000 bilder av Norge og kanskje har formet synet vårt på landet mer enn noen annen.
 
     Bildet er mye brukt når noen skal fortelle om stemmeretten. Men i oppslagsverket der mange finner det, står det en merkelig ting under: Det kan *enten* være fra stortingsvalget i 1909 *eller* fra kommunevalget i 1913. Lappene er «kanskje» stemmesedler.
 
     Spiller det noen rolle? Fire år er lite. Men akkurat disse fire årene er forskjellen på to ulike samfunn.`,
+    { f: ramme(290, valgdag(), ["«Kvinner stemmer ved valg»", "Anders Beer Wilse, 1909 eller 1913", "Norsk Folkemuseum / Dextra Photo"], "Skisse: Tre kvinner med store hatter får utdelt hvite papirlapper av en mann i uniform foran en inngang."), t: "Skisse av oppstillingen. Klær og bakgrunn er forenklet." },
     { tab: [["Valg", "Hvilke kvinner kunne stemme?"], ["Kommunevalg 1901, 1904 og 1907", "Kvinner med inntekt over en grense, eller gift med en mann med slik inntekt"], ["Stortingsvalg 1909", "De samme gruppene, rundt 280 000 kvinner. Det var 53 prosent av kvinnene over 25 år"], ["Kommunevalg 1910 og 1913", "Alle kvinner, på samme vilkår som menn"], ["Stortingsvalg 1915", "Alle kvinner, på samme vilkår som menn"]], t: "Hvem *kunne* ha stått der? Svaret avhenger av årstallet." },
     `### Hvis det er 1909
     Da viser bildet de første kvinnene i Norge som stemte ved et stortingsvalg. Men det viser også en grense. Nesten halvparten av kvinnene kunne *ikke* stilt seg i den køen. Tjenestejenta, fyrstikkpakkersken og vaskekonen er utenfor bildet, i bokstavelig forstand. Hattene og kåpene får en ny betydning.

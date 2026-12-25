@@ -96,13 +96,13 @@ c) Endringen er høyst $2 \cdot 2,43 = 4,9$ pm. For lys på 500 nm er det en hun
 - Høyere frekvens gir raskere elektroner.
 - Elektronene kommer med en gang. Var lys en jevn strøm av energi, burde svakt lys trenge tid på å fylle opp.
 
-Einstein løste den i 1905. Han brukte fire linjer: Lyset kommer i porsjoner. **Ett foton treffer ett elektron**, og gir det alt eller ingenting.`,
+Einstein løste den i 1905 med én tanke: Lyset kommer i porsjoner. **Ett foton treffer ett elektron**, og gir det alt eller ingenting.`,
     { regel: r`$$E_k = hf - W$$
 
 $W$ er **løsrivningsarbeidet**, energien det koster å komme ut av metallet. $E_k$ er energien til de raskeste elektronene.
 
 Lyset virker bare når $hf \geq W$. **Grensefrekvensen** er $f_g = \frac{W}{h}$.`, navn: "Fotoelektrisk effekt" },
-    r`Tenk på en automat som tar 20 kroner. Den tar imot en tjuekrone og gir deg ingenting for ti kronestykker, for den tar bare én mynt om gangen. Har du en hundrelapp, får du varen og 80 kroner i retur. Det røde lyset er en bøtte med kronestykker.
+    r`Tenk på en automat som tar 20 kroner. Den tar imot en tjuekrone og gir deg ingenting for hundre kronestykker, for den tar bare én mynt om gangen. Har du en hundrelapp, får du varen og 80 kroner i retur. Det røde lyset er en bøtte med kronestykker.
 
 Bildet forklarer alle de fire punktene. Fargen er størrelsen på mynten, og den avgjør om du får noe i det hele tatt. Lysstyrken er hvor mange mynter du har, og den avgjør hvor mange varer det blir. Vekslepengene er den kinetiske energien, og de avhenger bare av mynten. Og automaten svarer med en gang, enten du har én mynt eller tusen.`,
     { sim: "fotoelektrisk", o: { m: "na", l: 400, n: 3 }, tid: 1.5, t: "Fiolett lys på 400 nm mot natrium. Hvert foton har 3,1 eV, og 2,36 av dem går med til å komme løs." },
@@ -118,7 +118,7 @@ Hvordan måler man energien til elektroner som farer ut av en metallplate? Man b
 $$U_s = \frac{h}{e}f - \frac{W}{e}$$
 
 Det er likningen for en rett linje. Mål $U_s$ for flere farger, tegn, og les av.`,
-    { tab: [["$\\lambda$ (nm)", "$f$ ($10^{14}$ Hz)", "$U_s$ (V)"], ["365", "8,22", "1,02"], ["405", "7,41", "0,71"], ["436", "6,88", "0,49"], ["492", "6,10", "0,15"]], t: "Eksempel på målinger med natrium. De fire fargene er skilt ut med filtre foran en kvikksølvlampe." },
+    { tab: [["$\\lambda$ (nm)", "$f$ ($10^{14}$ Hz)", "$U_s$ (V)"], ["365", "8,22", "1,02"], ["405", "7,41", "0,71"], ["436", "6,88", "0,49"], ["492", "6,10", "0,15"]], t: "Eksempel på målinger med natrium. Tallene er laget for boka. De fire fargene er skilt ut med filtre foran en kvikksølvlampe." },
     { f: einF(), t: "Målingene fra tabellen med beste rette linje." },
     { eks: r`Regresjon på målingene gir $U_s = 4,10 \cdot 10^{-15}f - 2,34$ (SI-enheter). Finn Plancks konstant, løsrivningsarbeidet og grensefrekvensen.`, navn: "Les linja", los: [
       r`**Plancks konstant:** $h = 4,10 \cdot 10^{-15} \cdot 1,60 \cdot 10^{-19}\text{ J·s} = 6,6 \cdot 10^{-34}\text{ J·s}$.`,
@@ -130,7 +130,7 @@ Det er likningen for en rett linje. Mål $U_s$ for flere farger, tegn, og les av
 Effekten er i bruk i alt fra solceller til kameraer, selv om elektronene der bare blir løftet til et høyere nivå inne i materialet og ikke farer ut.`,
     { gjor: r`**Mål:** Anslå Plancks konstant med lysdioder.
 
-**Utstyr:** fire lysdioder med kjent bølgelengde (rød, gul, grønn, blå), regulerbar spenningskilde 0–3 V, motstand på 330 Ω i serie, voltmeter, et rør som skygger.
+**Utstyr:** fire lysdioder med kjent bølgelengde (rød, gul, grønn, blå), regulerbar spenningskilde 0–5 V, motstand på 330 Ω i serie, voltmeter, et rør som skygger.
 
 **Slik:** Skru opp spenningen til dioden *akkurat* begynner å lyse, sett gjennom røret i et mørkt rom. Les av spenningen over dioden. Energien $eU$ er da omtrent $hf$. Tegn $U$ mot $f$ og finn stigningstallet.
 
@@ -214,10 +214,10 @@ Sammenlign med en satellitt. Den kan ha hvilken baneradius som helst, og litt lu
       r`**Kinetisk:** $\frac{h^2}{8\pi^2mr^2} = \frac{(6,63 \cdot 10^{-34})^2}{8\pi^2 \cdot 9,11 \cdot 10^{-31} \cdot (5,3 \cdot 10^{-11})^2}\text{ J} = 2,18 \cdot 10^{-18}\text{ J} = 13,6\text{ eV}$.`,
       r`**Potensiell:** $-\frac{k_ee^2}{r} = -\frac{8,99 \cdot 10^9 \cdot (1,60 \cdot 10^{-19})^2}{5,3 \cdot 10^{-11}}\text{ J} = -27,1\text{ eV}$. **Sum:** $-13,5\text{ eV}$.`,
       r`**Halv størrelse:** $4 \cdot 13,6\text{ eV} - 2 \cdot 27,1\text{ eV} = 0,2\text{ eV}$. Det koster nesten 14 eV.`,
-      r`**Rimelig?** Målt energi er −13,6 eV. En grov regning med uskarphet treffer rett på. (Litt flaks er det, men bare litt.)`] },
+      r`**Rimelig?** Målt energi er −13,6 eV. At vi traffer så godt, er flaks: Vi valgte $p = \frac{h}{2\pi r}$, dobbelt så mye som det minste relasjonen krever. Et annet valg gir et annet tall, men av samme størrelse. Det er størrelsen regningen forklarer.`] },
     r`Atomet er altså ikke en liten ball med hard kant. Det er en balanse. Den elektriske kraften vil ha elektronet inn, og bølgeegenskapene gjør det dyrt å være trangt. Hele størrelsen på atomet, og dermed på alt annet, er bestemt av $h$, $m$, $e$ og $k_e$. Var Plancks konstant dobbelt så stor, ville atomene vært fire ganger så store, og du også.`,
     { f: F.bilde("elektronsky", { navn: true }), t: "Vi tegner ikke baner, men hvor sannsynlig det er å finne elektronet." },
-    r`Elektronet går ikke i bane, og det faller ikke. Det bare *er* der, i en sky, i tilstanden med lavest energi. Den kan ikke gi fra seg mer. Derfor lyser ikke et atom som er i grunntilstanden, og derfor er de like store i dag som for ti milliarder år siden.
+    r`Elektronet går ikke i bane, og det faller ikke. Det bare *er* der, i en sky, i tilstanden med lavest energi. Det kan ikke gi fra seg mer. Derfor lyser ikke et atom som er i grunntilstanden, og derfor er de like store i dag som for ti milliarder år siden.
 
 Fysikerne har målt dette på mange måter. Selv helium som er kjølt til nesten det absolutte nullpunkt, fryser ikke til is ved vanlig trykk. Atomene er så lette at den bevegelsen de *må* ha når de sitter trangt, er nok til å holde dem flytende. Den bevegelsen kan ikke kjøles bort, for den er ikke varme. Den er prisen for å være på ett sted.`
   ], oppg: [
@@ -304,12 +304,12 @@ Her er en overraskelse. Legg sammen massene til de tre kvarkene i et proton, og 
       r`**a) Ladning:** $0 = 1 - 1 + 0$. Stemmer. **Baryontall:** $1 = 1 + 0 + 0$. Stemmer. **Leptontall:** $0 = 0 + 1 - 1$. Stemmer. **Energi:** Nøytronet er litt tyngre enn de andre til sammen. Stemmer.`,
       r`Dette er betastråling. En ned-kvark er blitt til en opp-kvark.`,
       r`**b) Ladning:** $1 = 1 + 0$. Stemmer. **Baryontall:** 1 før, 0 etter. **Leptontall:** 0 før, −1 etter. Reaksjonen er forbudt.`,
-      r`**Rimelig?** Forskere har passet på tusenvis av tonn vann i flere tiår for å se om et proton noen gang faller fra hverandre. Ingen har sett det. Det er betryggende, siden du er laget av dem.`] },
+      r`**Rimelig?** Forskere har passet på titusenvis av tonn vann i flere tiår for å se om et proton noen gang faller fra hverandre. Ingen har sett det. Det er betryggende, siden du er laget av dem.`] },
     r`### Maskinen
 
 De tunge partiklene finnes ikke rundt oss. De må lages, og det koster energi, $E = mc^2$. Ved forskningssenteret **CERN** ved Genève ble protoner sendt rundt i den 27 km lange ringen **LHC** og kollidert med 6,8 TeV hver. En kollisjon har da nok energi til å lage tusenvis av nye partikler, men det er de sjeldne og tunge man er ute etter.
 
-Stor energi er også et godt mikroskop. Bølgelengden til et slikt proton er $\frac{hc}{E} = 1,8 \cdot 10^{-19}$ m, fem tusen ganger mindre enn protonet selv.
+Stor energi er også et godt mikroskop. Bølgelengden til et slikt proton er $\frac{hc}{E} = 1,8 \cdot 10^{-19}$ m, nesten ti tusen ganger mindre enn bredden på protonet selv.
 
 **Higgs-bosonet** ble funnet i 2012 av to forsøk, ATLAS og CMS, nesten femti år etter at det var forutsagt. Det har massen 125 GeV, 133 ganger protonmassen, og lever i omtrent $10^{-22}$ sekunder. Det kommer altså aldri fram til detektoren. Man måler det som blir igjen, og regner bakover. LHC ble slått av sommeren 2026 for å bygges om, og en kraftigere utgave skal starte i 2030.
 

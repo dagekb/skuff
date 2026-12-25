@@ -31,7 +31,7 @@ BOKER["historie-13"].mer = [...(BOKER["historie-13"].mer || []), () => [
     På bildet var **sør øverst**. De fleste har bare sett det snudd. Men i rommet finnes det ikke noe opp. At nord er øverst, er en vane fra kart som ble laget i Europa.
 
     Og er alle med? Finn Middelhavet nederst, og tenk deg videre rundt kanten. Norge ligger like utenfor. Kina, Japan og hele Amerika er på baksiden. Bildet av alle mennesker viser omtrent den halvdelen av jorda der de fleste *ikke* bodde.`,
-    { f: V.spalter([["Innenfor", ["Hele Afrika", "Antarktis øverst", "Mest hav og skyer"], "bla"], ["Utenfor", ["De tre om bord", "Norge, Kina og", "hele Amerika"], "oransje"], ["Siden", ["Flagg og plakater", "Snudd og beskåret", "Reklame"], "gronn"]], { s: 17 }), t: "Bildet er blant de mest trykte som finnes." },
+    { f: V.spalter([["Innenfor", ["Hele Afrika", "Antarktis øverst", "Mest hav og skyer"], "bla"], ["Utenfor", ["De tre om bord", ["Norge, Kina og", "hele Amerika"]], "oransje"], ["Siden", ["Flagg og plakater", "Snudd og beskåret", "Reklame"], "gronn"]], { s: 17 }), t: "Bildet er blant de mest trykte som finnes." },
     `De tre om bord har alle blitt nevnt som fotograf, og NASA nøyer seg med å takke hele mannskapet. Det gikk over femti år før noen igjen var langt nok ute til å se hele kloden, i april 2026.
 
     Miljøbevegelsen tok bildet til seg med en gang. Slik ble et bilde fra den kalde krigens dyreste kappløp et symbol på at vi har noe felles. Dette kapitlet går ned fra 29 400 kilometers høyde og ser på dem som ikke syntes: jenter ved en frokost, folk ved en foss, menn på en campingplass. Hvordan endret livene deres seg etter 1945?`

@@ -78,14 +78,13 @@ BOKER["historie-13"].mer = [...(BOKER["historie-13"].mer || []), () => [
   ] },
   /* ---------- 6B ---------- */
   { navn: "Mannen med sverdet", ferd: ["sf13-avkolonisering"], km: "KM899", antall: [1, 1, 1, 1, 1], inn: [
-    { f: ramme(330, bilen(false), ["Sverdtyven i Léopoldville", "Robert Lebeck, 29. juni 1960", "Archiv Robert Lebeck, Berlin"], "Skisse: En åpen, svart bil. I den står kong Baudouin i hvit uniform og hilser. Foran bilen løper en mann i dress med et sverd hevet i hånden. Til høyre står soldater med hjelm."), t: "Skisse. Fotografen hadde ett sekund." },
     `Dagen før Kongo skulle bli fritt, kjørte Belgias unge konge gjennom Léopoldville, byen som i dag heter Kinshasa. Bilen var åpen. Kong Baudouin sto oppreist i hvit uniform og hilste på en æresvakt. Da løp en mann fram, grep sverdet som lå i bilen, og svingte det over hodet.
 
     De to som står i bilen, snur ryggen til. Kongen har ikke merket det ennå. Fotografen **Robert Lebeck** sto på riktig sted, og bildet hans ble trykt over hele verden. En europeisk konge i hvitt. En afrikaner med makten i hånden. Bedre kunne ikke avkoloniseringen vært tegnet.
 
-    Mannen het **Ambroise Boimbo**. Han hadde vært soldat. Politiet tok ham etter noen meter, og sverdet kom tilbake til kongen. Senere arbeidet han som elektriker. Få avisene som trykte bildet, spurte hva han hadde ment.
-
-    ### Neste dag
+    Mannen het **Ambroise Boimbo**. Han hadde vært soldat. Politiet tok ham etter noen meter, og sverdet kom tilbake til kongen. Senere arbeidet han som elektriker. Få avisene som trykte bildet, spurte hva han hadde ment.`,
+    { f: ramme(330, bilen(false), ["Sverdtyven i Léopoldville", "Robert Lebeck, 29. juni 1960", "Archiv Robert Lebeck, Berlin"], "Skisse: En åpen, svart bil. I den står kong Baudouin i hvit uniform og hilser. Foran bilen løper en mann i dress med et sverd hevet i hånden. Til høyre står soldater med hjelm."), t: "Skisse. Fotografen hadde ett sekund." },
+    `### Neste dag
     30. juni 1960 var det seremoni. Kongen holdt en tale der han hyllet forfaren sin, Leopold 2., og ba kongoleserne om ikke å gjøre endringer for fort. Du husker hva Leopold hadde gjort i Kongo.
 
     Den nye statsministeren, **Patrice Lumumba**, sto ikke på programmet. Han gikk opp likevel. Friheten var ingen gave, sa han. Den var vunnet i en daglig kamp, med tårer, ild og blod. Han talte om tvangsarbeid, om lønn som ikke rakk til mat, og om å bli tiltalt som et barn. Talen gikk direkte på radio. I Belgia ble den kalt en fornærmelse.
@@ -93,15 +92,15 @@ BOKER["historie-13"].mer = [...(BOKER["historie-13"].mer || []), () => [
     Et halvt år senere var Lumumba drept. Kobberprovinsen Katanga hadde brutt ut med belgisk støtte, hæren hadde gjort opprør, og Lumumba hadde bedt både FN og Sovjetunionen om hjelp. Da ble han sett på som en fare i den kalde krigen. Kongolesiske motstandere skjøt ham, og belgiere var til stede. I 2002 beklaget den belgiske regjeringen sin del av ansvaret. I 2022 fikk familien en levning av ham til å begrave: en tann.
 
     Norge var også der. Fra 1960 til 1964 tjenestegjorde 1173 norske soldater i FN-styrken i Kongo, mange av dem som flygere og mekanikere. FNs generalsekretær, svensken **Dag Hammarskjöld**, var på vei til samtaler om våpenhvile da flyet hans styrtet natt til 18. september 1961. Alle om bord døde, og årsaken er aldri slått fast. For de norske soldatene var Kongo et fredsoppdrag. Lumumba og tilhengerne hans mente at FN gjorde for lite mot utbryterne i Katanga. I dag står han på sokkel i Kinshasa. Samme år og samme by, men to ulike fortellinger om hva som sto på spill.`,
-    { rad: [{ f: afrika60(), t: "De 17 landene som ble selvstendige i 1960." }, { f: V.soyler([["1945", 51, "graa"], ["1955", 76, "graa"], ["1965", 117, "oransje"], ["1975", 144, "oransje"], ["2011", 193, "bla"]], { tittel: "Medlemsland i FN", alt: "Søylediagram over medlemsland i FN: 51 i 1945, 76 i 1955, 117 i 1965, 144 i 1975 og 193 i 2011.", h: 420, s: 24 }), t: "Kilde: FN. Ingen nye medlemmer etter Sør-Sudan i 2011." }] },
+    { f: afrika60(), side: true, t: "De 17 landene som ble selvstendige i 1960." },
     `### Hvorfor akkurat da?
     I 1945 levde flere hundre millioner i kolonier. Tretti år senere var nesten alle frie. Tre ting virket sammen.
 
     - **Krigen** hadde gjort Storbritannia og Frankrike fattige og vist at de kunne slås. Koloniene hadde sendt soldater for å forsvare friheten i Europa og ville ha noe igjen.
     - **Bevegelsene** var blitt store. De hadde aviser, partier, fagforeninger og ledere med utdanning.
-    - **Verden** hadde fått nye regler. FN-pakten talte om folkenes selvbestemmelse, og verken USA eller Sovjetunionen ville forsvare de gamle imperiene.
-
-    ### Tre veier til flagget`,
+    - **Verden** hadde fått nye regler. FN-pakten talte om folkenes selvbestemmelse, og verken USA eller Sovjetunionen ville forsvare de gamle imperiene.`,
+    { f: V.soyler([["1945", 51, "graa"], ["1955", 76, "graa"], ["1965", 117, "oransje"], ["1975", 144, "oransje"], ["2011", 193, "bla"]], { tittel: "Medlemsland i FN", alt: "Søylediagram over medlemsland i FN: 51 i 1945, 76 i 1955, 117 i 1965, 144 i 1975 og 193 i 2011.", h: 250 }), t: "Kilde: FN. Ingen nye medlemmer etter Sør-Sudan i 2011." },
+    `### Tre veier til flagget`,
     { tab: [["Land", "Vei", "Pris"], ["**India og Pakistan**, 1947", "Massebevegelse med ikkevold, så hastig deling", "Mellom 12 og 20 millioner på flukt. Hundretusener drept, kanskje langt flere"], ["**Ghana**, 1957", "Streik, valg og forhandlinger", "Få liv. Ettpartistat fra 1964"], ["**Algerie**, 1962", "Åtte års krig mot Frankrike", "Flere hundre tusen drepte, tortur, en million som flyttet til Frankrike"]], t: "Der det bodde mange europeere, som i Algerie, Kenya og Sør-Afrika, ble kampen ofte lengst og hardest." },
     `Det samme gjaldt i Portugals kolonier. De ble ikke fri før det portugisiske diktaturet falt i 1974. I **Sør-Afrika** hadde det hvite mindretallet makten. **Apartheid** delte folk etter hudfarge fra 1948, og først i 1994 kunne alle stemme. Den norske staten ga penger til frigjøringsbevegelser i det sørlige Afrika fra tidlig i 1970-årene, og det var uvanlig for et NATO-land. Også norske skip fraktet lenge olje til apartheidstyret.
 

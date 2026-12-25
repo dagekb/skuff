@@ -83,10 +83,10 @@ BOKER["historie-13"].mer = [...(BOKER["historie-13"].mer || []), () => [
   ] },
   /* ---------- 3B ---------- */
   { navn: "En grav finner han overalt", ferd: ["sf13-utvandring"], km: "KM898", antall: [1, 1, 1, 1, 1], inn: [
-    { f: ramme(290, tunet(), ["Norsk familie foran huset, Dane County", "Andreas Larsen Dahl, 1870-årene", "Wisconsin Historical Society, Madison, USA"], "Skisse: En familie på sju står oppstilt på gresset foran et hvitt trehus. Midt i bildet er et bord med hvit duk båret ut, med en krukke og en kanne på."), t: "Skisse etter oppstillingen i mange av Dahls bilder." },
     `I 1870-årene dro en norsk innvandrer rundt i Wisconsin med kamera og hest. Andreas Larsen Dahl tok mer enn 1200 bilder av naboer og landsmenn. De stilte seg opp foran huset i sine beste klær. Og så bar de ut *tingene*: bordet, duken, symaskinen, gyngehesten.
 
     Hvorfor står det et stuebord på plenen? Fordi bildet skulle sendes hjem. Det var et svar på et spørsmål som slekta i Norge hadde stilt i årevis: Gikk det bra?`,
+    { f: ramme(290, tunet(), ["Norsk familie foran huset, Dane County", "Andreas Larsen Dahl, 1870-årene", "Wisconsin Historical Society, Madison, USA"], "Skisse: En familie på sju står oppstilt på gresset foran et hvitt trehus. Midt i bildet er et bord med hvit duk båret ut, med en krukke og en kanne på."), t: "Skisse etter oppstillingen i mange av Dahls bilder." },
     `### To menn som var uenige
     Den første gruppen norske utvandrere seilte fra Stavanger med skuta *Restauration* i 1825. Mange av dem var kvekere, som ikke fikk leve fritt med troen sin i Norge. I årene etter reiste det få. Så kom brevene.
 
@@ -124,15 +124,15 @@ BOKER["historie-13"].mer = [...(BOKER["historie-13"].mer || []), () => [
   ] },
   /* ---------- 3C ---------- */
   { navn: "Kartet på veggen", ferd: ["sf13-imperialisme"], km: "KM899", antall: [1, 1, 1, 1, 1], inn: [
-    { f: ramme(290, berlin(), ["Kongokonferansen i Berlin", "Adalbert von Rössler, trykt i 1885", "Deutsches Historisches Museum, Berlin"], "Skisse: Menn i mørke dresser sitter rundt et langt bord med papirer. Én står og peker. Bak ham henger et stort kart over Afrika."), t: "Skisse av oppstillingen. Kartet på veggen er nesten uten navn i innlandet." },
     `Hvem er innenfor dette bildet? Diplomater fra fjorten stater, samlet hos rikskansler Bismarck i Berlin fra november 1884 til februar 1885. En av statene var Sverige-Norge. Tegningen sto i et ukeblad som tyske familier leste i stua.
 
     Afrika er også til stede, som kart. Sultanen av Zanzibar ba om å få sende en utsending. Han fikk nei. Ingen afrikaner var i rommet.
 
     En vanlig misforståelse er at herrene delte kontinentet med linjal der og da. Det gjorde de ikke. De ble enige om *reglene*: Den som ville ha en kyst, måtte si fra til de andre og ha noen på stedet som kunne styre. Delingen skjedde i årene etterpå, i hundrevis av avtaler, ekspedisjoner og kriger.`,
+    { f: ramme(290, berlin(), ["Kongokonferansen i Berlin", "Adalbert von Rössler, trykt i 1885", "Deutsches Historisches Museum, Berlin"], "Skisse: Menn i mørke dresser sitter rundt et langt bord med papirer. Én står og peker. Bak ham henger et stort kart over Afrika."), t: "Skisse av oppstillingen. Kartet på veggen er nesten uten navn i innlandet." },
     { les: "Hva de lovet", tekst: "Alle makter som utøver overhøyhet eller innflytelse i de nevnte områdene, forplikter seg til å våke over at de innfødte stammene blir bevart, og til å sørge for at deres moralske og materielle kår blir bedre, og til å hjelpe til med å undertrykke slaveriet, og særlig slavehandelen.", av: "Generalakten fra Berlin, 26. februar 1885, artikkel 6. Oversatt for boka" },
-    { rad: [{ f: kart1914(), t: "Afrika i 1914, farget etter hvem som styrte. Grensene er dagens, og kartet er forenklet." }, { f: maktnavn() }] },
     `I 1870-årene styrte europeere rundt en tidel av Afrika, mest langs kysten. I 1914 var bare Etiopia og Liberia igjen som selvstendige stater. **Imperialisme** er at en stat skaffer seg makt over land og folk utenfor sine egne grenser. Hvorfor gikk det så fort?`,
+    { rad: [{ f: kart1914(), t: "Afrika i 1914, farget etter hvem som styrte. Grensene er dagens, og kartet er forenklet." }, { f: maktnavn() }] },
     { tab: [["Årsak", "Hva den forklarer", "Hva den ikke forklarer"], ["**Økonomi:** råvarer, markeder, investeringer", "Gummi i Kongo, gull og diamanter i sør", "Mange kolonier gikk med tap"], ["**Rivalisering:** ta det før de andre", "Hvorfor alt skjedde på én gang", "Hvorfor de ville ha noe i utgangspunktet"], ["**Ideologi:** rase, misjon, «sivilisering»", "Hvorfor folk hjemme godtok det", "Tidspunktet, for tankene var eldre"], ["**Teknologi:** dampskip, kinin, telegraf, maskingevær", "Hvorfor det var mulig nå", "Hvorfor de ønsket det"]], t: "Fire forklaringer som trenger hverandre." },
     `### Fluen og kameleonen
     Imperialismen skjedde ofte på papir. **Lobengula** var konge over ndebelene i det som nå er Zimbabwe. I 1888 kom utsendinger fra forretningsmannen Cecil Rhodes og ville ha retten til å grave etter gull. Kongen kunne ikke lese engelsk. En misjonær oversatte for ham, og kongen satte merket sitt.

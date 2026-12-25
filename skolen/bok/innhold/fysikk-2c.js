@@ -28,7 +28,7 @@ BOKER["fysikk-2"].mer = [...(BOKER["fysikk-2"].mer || []), () => [
 { navn: "Gravitasjon", f: aapning3(),
   laer: ["regne med Newtons gravitasjonslov og feltstyrken $g$ på bakken og i rommet", "finne fart og omløpstid i sirkelbaner, og bruke Keplers lover på ellipser", "bruke energibevaring i gravitasjonsfeltet, også langt fra jorda", "regne ut unnslipningsfart og forklare hva total energi forteller", "beregne en satellittbane med Python og bruke energien til å avsløre en dårlig metode"],
   inn: [
-    r`25. januar 1995 ble en forskningsrakett skutt opp fra Andøya for å studere nordlyset. Den nådde 1453 kilometer. Det er mer enn to og en halv gang så høyt som FramSat-1 går. Etter 24 minutter var den nede igjen, i havet nær Svalbard.
+    r`Den 25. januar 1995 ble en forskningsrakett skutt opp fra Andøya for å studere nordlyset. Den nådde 1453 kilometer. Det er mer enn to og en halv gang så høyt som FramSat-1 går. Etter 24 minutter var den nede igjen, i havet nær Svalbard.
 
 Raketten i 1995 kom altså mye høyere enn satellitten. Den falt ned. Satellitten har ikke falt ned. Se på figuren, som er tegnet i riktig målestokk: Verken 304, 565 eller 1453 kilometer er langt ute i rommet. Alle tre er like ved bakken, hvis du ser på hele jorda.
 
@@ -116,8 +116,8 @@ Massen til satellitten forkortes, og vi får farten i en sirkelbane.`,
 
 Høyere bane gir *lavere* fart og lengre omløpstid. Massen til satellitten betyr ingenting. $M$ er massen til det den går rundt.`, navn: "Sirkelbaner" },
     { eks: r`En værsatellitt skal stå stille over det samme stedet på ekvator. Da må den bruke ett døgn (23 h 56 min = 86 160 s) på en runde. a) Hvor høyt må den gå? b) Hvor fort går den?`, navn: "Geostasjonær bane", los: [
-      r`**a) Radien:** $r^3 = \frac{GMT^2}{4\pi^2} = \frac{3,98 \cdot 10^{14} \cdot 86\,160^2}{4\pi^2}\text{ m}^3 = 7,48 \cdot 10^{22}\text{ m}^3$, så $r = 4,21 \cdot 10^7\text{ m}$.`,
-      r`**Høyden:** $42\,100\text{ km} - 6370\text{ km} = 35\,800\text{ km}$ over bakken.`,
+      r`**a) Radien:** $r^3 = \frac{GMT^2}{4\pi^2} = \frac{3,98 \cdot 10^{14} \cdot 86\,160^2}{4\pi^2}\text{ m}^3 = 7,48 \cdot 10^{22}\text{ m}^3$, så $r = 4,214 \cdot 10^7\text{ m}$.`,
+      r`**Høyden:** $42\,140\text{ km} - 6370\text{ km} = 35\,770\text{ km}$, omtrent 35 800 km over bakken.`,
       r`**b) Farten:** $v = \sqrt{\frac{GM}{r}} = \sqrt{\frac{3,98 \cdot 10^{14}}{4,21 \cdot 10^7}}\text{ m/s} = 3,07\text{ km/s}$.`,
       r`**Rimelig?** Den går saktere enn FramSat-1 (7,58 km/s) og har mye lenger å gå. Derfor ett døgn mot halvannen time. Det finnes bare *én* slik høyde.`] },
     { f: geoF(), t: "I riktig målestokk. Fra Andøya står en geostasjonær satellitt høyst 12 grader over horisonten, og bare når den er rett i sør." },
@@ -203,7 +203,7 @@ $$\frac{1}{2}mv^2 - \frac{GMm}{R} = 0 \quad\Rightarrow\quad v = \sqrt{\frac{2GM}
 
 Fra jordoverflaten er det 11,2 km/s. Det er $\sqrt{2}$ ganger farten i en sirkelbane på samme sted. Massen og retningen spiller ingen rolle (så lenge jorda ikke er i veien). En rakett med motor trenger ikke *ha* den farten ved bakken. Den kan få energien underveis.`,
     { tab: [["Fra overflaten av", "$g$ (N/kg)", "Unnslipningsfart"], ["månen", "1,62", "2,4 km/s"], ["Mars", "3,73", "5,0 km/s"], ["jorda", "9,81", "11,2 km/s"], ["sola", "274", "618 km/s"]], t: "Regnet med formlene i dette kapitlet." },
-    { feil: r`Mange tror at noe med unnslipningsfart er «utenfor jordas tyngdekraft», og at det ikke bremses lenger.`, rett: r`Feltet har ingen kant. Det bremses hele veien, men kraften avtar så fort at farten aldri når null. Med 11,2 km/s ved bakken er det fortsatt 1,5 km/s igjen når det passerer månens avstand.` }
+    { feil: r`Mange tror at noe med unnslipningsfart er «utenfor jordas tyngdekraft», og at det ikke bremses lenger.`, rett: r`Feltet har ingen kant. Det bremses hele veien, men kraften avtar så fort at farten aldri når null. Med 11,2 km/s ved bakken er det fortsatt 1,4 km/s igjen når det passerer månens avstand.` }
   ], oppg: [
     { grad: 2, sp: r`Regn ut den potensielle energien til en satellitt på 200 kg a) på bakken og b) i en bane med radius 7000 km. Hvor mye øker den?`, svar: r`a) $-\frac{3,98 \cdot 10^{14} \cdot 200}{6,37 \cdot 10^6} = -12,5$ GJ.
 b) $-11,4$ GJ.
@@ -216,7 +216,7 @@ $v_2 = \frac{0,60}{34,4} \cdot 53,9 = 0,94$ km/s.` },
 Et hopp på 40 cm på jorda krever $v = \sqrt{2 \cdot 9,81 \cdot 0,40} = 2,8$ m/s. Du ville altså forsvunnet for godt ved et lite hopp.
 Farten i sirkelbane langs bakken er $\frac{0,53}{\sqrt{2}} = 0,37$ m/s, saktere enn vanlig gange. Du ville gått i bane, eller mistet bakken ved første skritt.` }
   ] },
-  { navn: "Baner med program", ferd: ["fy2-banekode"], km: "KM5120 KM5116", antall: [1, 1, 0, 1, 0], inn: [
+  { navn: "Baner med program", ferd: ["fy2-banekode"], km: "KM5120 KM5116", antall: [1, 1, 1, 1, 0], inn: [
     r`Sirkler og ellipser klarer vi med formler. Men hva om satellitten får et dytt midt i banen, møter litt luft, eller blir dratt av både jorda og månen? Da gjør vi som med fotballen: små steg.
 
 Bare kraften er ny. Legg jorda i origo. Akselerasjonen har størrelsen $\frac{GM}{r^2}$ og peker mot origo. Retningen dit er $-\frac{x}{r}$ og $-\frac{y}{r}$, så
@@ -273,8 +273,8 @@ Det er en generell lærdom. Skjermbildet av den gale banen ser helt overbevisend
 4. **Enheter:** meter, sekunder og kilogram overalt. Et program protesterer ikke mot kilometer.`, navn: "Slik kontrollerer du et baneprogram" },
     r`### Eksperimenter i bane
 
-Et program er et sted å stille spørsmål som er dyre å stille på ekte. Endre «vy» i den femte linja og se hva som skjer. Resultatene under kan du kontrollere med energien, $a = -\frac{GM}{2E}$ (der $E$ er per kilogram).`,
-    { tab: [["Startfart i 565 km", "Bane"], ["7,00 km/s", "ellipse som går inn i jorda"], ["7,58 km/s", "sirkel, 96 min"], ["8,50 km/s", "ellipse ut til 5400 km, 2,5 timer"], ["10,0 km/s", "ellipse ut til 40 600 km, 12 timer"], ["10,7 km/s eller mer", "kommer aldri tilbake"]], t: "Samme sted, samme retning, ulik fart." },
+Et program er et sted å stille spørsmål som er dyre å stille på ekte. Endre startverdien til «vy» og se hva som skjer. Resultatene under kan du kontrollere med energien, $a = -\frac{GM}{2E}$ (der $E$ er per kilogram).`,
+    { tab: [["Startfart i 565 km", "Bane"], ["7,00 km/s", "ellipse som går inn i jorda"], ["7,58 km/s", "sirkel, 96 min"], ["8,50 km/s", "ellipse ut til 5400 km, 2,5 timer"], ["10,0 km/s", "ellipse ut til 40 600 km, 12 timer"], ["10,72 km/s eller mer", "kommer aldri tilbake"]], t: "Samme sted, samme retning, ulik fart." },
     r`### Hva programmet ikke vet
 
 Programmet regner med at jorda er en perfekt kule, og at det ikke finnes luft, måne eller sol. Ingen av delene er helt sant. Jorda er litt tykkere rundt ekvator, og det får baneplanet til FramSat-1 til å dreie langsomt, omtrent én grad i døgnet. Det er med vilje: Da følger banen med sola gjennom året, og satellitten passerer hvert sted til omtrent samme klokkeslett.
