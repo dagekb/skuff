@@ -403,7 +403,7 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 
 
 ## Spill (skuff.no/spill/)
-- Spillportal for familien, alt på én mobil (Flagg og Mattestykker også på hver sin enhet). `spill/index.html` er portalen med kort til hvert spill.
+- Spillportal for familien, alt på én mobil (Flagg, Mattestykker og Sjakk også på hver sin enhet). `spill/index.html` er portalen med kort til hvert spill.
 - Spillene: `imposter/`, `hva-er-jeg/`, `pantomime/`, `sannhet-eller-utfordring/`, `stopp-dans/`, `mest-sannsynlig/`,
   `reaksjon/`, `skattejakt/`, `kjenner-du-meg/` (210 samtalekort for familien), `puslespill/`, `flagg/` og `matte/`.
   Legges et spill til, må det også inn i portalen.
@@ -469,6 +469,21 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - «Gangetabellen min» fylles med stykkene man klarer på første forsøk. localStorage `skuff-matte-v1` (`s` stjerner, `r` rekord, `ok`/`feil` per gangestykke; tall som
   bare øker, synkes). Mynter med kilden `matte`: 3 per ny stjerne og 5 for hver tiende
   nye rute i gangetabellen.
+
+### Sjakk (skuff.no/spill/sjakk/)
+- Eieren ba om det 25. desember 2026: sjakk mot datamaskinen, og mot andre på en annen enhet ved å lage rom og skrive kode, «så alle kan spille uten Claude-konto».
+  Først laget som en side i Claude (i det private repoet `dagekb/sjakk-mot-pc-og-flerspiller`). Utgaven her er den som gjelder på skuff.no.
+- `motor.js` er sjakkreglene og datamaskinen (fem nivåer, `Motor`). Den kjører i en egen tråd (Worker) og virker også i Node. Alt annet ligger i `index.html`, med egne
+  farger, egne SVG-brikker og norsk notasjon (K D T L S). Bruker ikke `felles.css`, `felles.js` eller `rom.js`. Øk `?v=` på `motor.js` begge stedene i `index.html` ved endringer.
+- Rommene er `webhotell/onskeliste/sjakkrom.php` (tabell `sj_rom`, skjemanummer `sj_skjema` i `ol_meta`), ikke `spillrom.php`, som er for oppgaver med svar å velge i.
+  Koden er fem tall. To spiller, og resten med koden ser på. Delt lenke: `?rom=<kode>`. Ingen innlogging: bare kallenavn og trekk lagres.
+- Hver spiller har sin egen «halvdel» (navn, parti, alle trekk til nå, gi opp, remis, omkamp) og en nøkkel som ligger på enheten. `utled()` regner ut partiet av de to
+  halvdelene. Regel som ikke må brytes: egne trekk er fasiten, og fra den andre tas høyst ett nytt, lovlig trekk når den andre er i trekket. Tjenesten nekter også å ta tilbake trekk
+  og å flytte to ganger på rad.
+- Trekk som ikke kom fram, sendes når nettet er tilbake, også etter at siden er lastet på nytt. Skriver man samme navn som en som er borte, får man plassen (ny mobil).
+  Rom der ingen ble med, slettes etter et døgn, andre 30 dager etter at de sist var i bruk, når noen lager et nytt.
+- localStorage `skuff-sjakk-v1` (valg og partiet mot datamaskinen) og `skuff-sjakk-rom` (rom man er med i), sessionStorage `skuff-sjakk-fane`. Ingen mynter.
+- `node spill/sjakk/test.js` prøver alt i ekte nettlesere mot tjenesten på port 8099, med `varsel_opphav` = `http://localhost:8098` i `_config.php`.
 
 ## Barnas side (skuff.no/barn/)
 - Barnets eget sted på iPaden (eieren ba om lærespill med belønning og mer struktur 22. desember 2026): Hjem, Min dag, Klokka, Netter og
