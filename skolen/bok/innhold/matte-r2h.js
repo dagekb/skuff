@@ -74,7 +74,7 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
         - Tetraeder: $V=\frac{1}{6}|(\vec{a}\times\vec{b})\cdot\vec{c}|$`, navn: "Areal og volum" },
       { eks: D`Punktene $A=(1, 0, 1)$, $B=(3, 1, 0)$, $C=(2, 3, 1)$ og $D=(2, 1, 4)$ er gitt. Finn arealet av trekant $ABC$ og volumet av tetraederet $ABCD$.`, navn: "Fire punkter", los: [
         D`$\vec{AB}=[2, 1, -1]$, $\vec{AC}=[1, 3, 0]$ og $\vec{AD}=[1, 1, 3]$`,
-        D`$\vec{AB}\times\vec{AC}=[1\cdot 0-(-1)\cdot 3; -1\cdot 1-2\cdot 0; 2\cdot 3-1\cdot 1]=[3, -1, 5]$`,
+        D`Koordinatene i $\vec{AB}\times\vec{AC}$ er $1\cdot 0-(-1)\cdot 3=3$, $\ -1\cdot 1-2\cdot 0=-1$ og $2\cdot 3-1\cdot 1=5$. Vektorproduktet er $[3, -1, 5]$.`,
         D`Kontroll: $[3, -1, 5]\cdot[2, 1, -1]=6-1-5=0$ og $[3, -1, 5]\cdot[1, 3, 0]=3-3=0$. Bra.`,
         D`Arealet er $\frac{1}{2}\sqrt{9+1+25}=\frac{\sqrt{35}}{2}\approx 2,96$.`,
         D`$[3, -1, 5]\cdot[1, 1, 3]=17$, så volumet er $\frac{17}{6}\approx 2,83$.`] },

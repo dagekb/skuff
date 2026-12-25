@@ -11,7 +11,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
     "Bruke riktig språk om vekst: forskjellen på hvor mye, hvor fort, og om farten øker"],
   inn: [
     D`Åpningskvelden 1. september var alt gratis, og køen til disken gikk ut på fortauet. Kasim telte den hver halvtime, for gøy, og skrev tallene på en serviett.`,
-    { tab: [["Klokka", "17.00", "17.30", "18.00", "18.30", "19.00", "19.30", "20.00"], ["I kø", "0", "14", "24", "30", "32", "30", "24"]], t: "Åpningskvelden" },
+    { tab: [["Klokka", "17", "18", "19", "20"], ["På hel time", "0", "24", "32", "24"], ["En halvtime senere", "14", "30", "30", ""]], t: "Køen på åpningskvelden" },
     D`Klokka 18 var køen på 24. Klokka 20 var den også på 24. For den som bare får vite tallet, er de to øyeblikkene like. For den som sto bak disken, var de helt forskjellige: Klokka 18 kom det flere og flere, og Kasim ringte etter hjelp. Klokka 20 begynte det å gå mot slutten.
 
     *Hvor mye* er ett spørsmål. *Hvor fort, og hvilken vei* er et annet. Hele dette kapitlet handler om det andre, og om hvordan man kan snakke presist om fart i et øyeblikk der ingenting rekker å skje.`
@@ -34,7 +34,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
       { feil: "«Arbeidsledigheten øker saktere enn før», så da er det færre arbeidsledige nå.", rett: D`Det er *flere* arbeidsledige nå enn før. Farten er lavere, men den er fortsatt positiv. Spør deg alltid: Handler setningen om tallet, eller om hvor fort tallet endrer seg?` },
       D`### Fra tidsrom til øyeblikk
       Køen på åpningskvelden passer med modellen $k(t)=32t-8t^2$, der $t$ er timer etter klokka 17. Hvor fort vokste den klokka 18, altså når $t=1$? Et øyeblikk har ingen lengde, så vi måler over korte tidsrom som *starter* der, og gjør dem kortere og kortere.`,
-      { tab: [["Tidsrom", "Lengde", "Endring i køen", "Vekstfart"], ["18.00–19.00", "1", "$32-24=8$", "8 per time"], ["18.00–18.30", "0,5", "$30-24=6$", "12 per time"], ["18.00–18.06", "0,1", "$25,52-24=1,52$", "15,2 per time"], ["18.00–18.00.36", "0,01", "$24,1592-24=0,1592$", "15,92 per time"]], t: "Snittet nærmer seg 16 når tidsrommet krymper." },
+      { tab: [["Fram til", "Timer", "Endring i køen", "Per time"], ["19.00", "1", "$32-24=8$", "8"], ["18.30", "0,5", "$30-24=6$", "12"], ["18.06", "0,1", "$25,52-24=1,52$", "15,2"], ["18.00.36", "0,01", "$24,1592-24=0,1592$", "15,92"]], t: "Snittet fra klokka 18.00 nærmer seg 16 når tidsrommet krymper." },
       { regel: D`Den **momentane vekstfarten** til $f$ i $x=a$ er det tallet den gjennomsnittlige vekstfarten nærmer seg når intervallet krymper mot $a$. Det er stigningstallet til **tangenten** i punktet, og vi skriver det $f'(a)$, som leses «f derivert av a».`, navn: "Momentan vekstfart" },
       { f: sekanter({ x: [0, 4.4], y: [0, 40], steg: 1, stegY: 8, h: 290, xnavn: "timer", ynavn: "i kø", f: KO, a: 1, hh: [1, .5], stig: 16, kurve: { navn: "k", navnX: 3.4, ved: 1, til: 4 } }), t: "To sekanter og tangenten (rød) i punktet (1, 24). Jo nærmere det andre punktet kommer, jo mer ligner sekanten på tangenten." },
       { eks: D`Modellen gir $k'(1)=16$, $k'(2)=0$ og $k'(3)=-16$. Forklar hva hvert av tallene betyr.`, navn: "Tolke en derivert", los: [

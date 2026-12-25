@@ -79,7 +79,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
       { eks: D`Finn $\lim_{x\to 5}\,\frac{\sqrt{x+4}-3}{x-5}$.`, navn: "Utvid med den konjugerte", los: [
         D`Innsetting gir $\frac{3-3}{0}=\frac{0}{0}$. Den konjugerte til telleren er $\sqrt{x+4}+3$, og vi ganger med den både oppe og nede.`,
         D`Telleren: $(\sqrt{x+4}-3)(\sqrt{x+4}+3)=x+4-9=x-5$`,
-        D`$\lim_{x\to 5}\,\frac{x-5}{(x-5)(\sqrt{x+4}+3)}=\lim_{x\to 5}\,\frac{1}{\sqrt{x+4}+3}=\frac{1}{6}$. La nevneren stå faktorisert, så ser du hva som kan forkortes.`] },
+        D`$\lim_{x\to 5}\,\frac{x-5}{(x-5)(\sqrt{x+4}+3)}$ $=\lim_{x\to 5}\,\frac{1}{\sqrt{x+4}+3}=\frac{1}{6}$. La nevneren stå faktorisert, så ser du hva som kan forkortes.`] },
       D`### Strategi 3: Rydd opp i brøker inni brøker`,
       { eks: D`Finn $\lim_{x\to 2}\,\frac{\frac{1}{x}-\frac{1}{2}}{x-2}$.`, navn: "Fellesnevner først", los: [
         D`Telleren blir $\frac{1}{x}-\frac{1}{2}=\frac{2-x}{2x}$.`,

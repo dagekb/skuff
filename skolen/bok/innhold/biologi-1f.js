@@ -17,7 +17,7 @@ const reinaret = () => { const b = 640, MND = ["jan", "feb", "mar", "apr", "mai"
   const felt = (a, n, f, t, y) => R(x0 + a * w, y, n * w, 34, f, 4, 1.6) + (t ? TX(x0 + (a + n / 2) * w, y + 23, t, { s: 16 }) : "");
   let u = MND.map((m, i) => TX(x0 + (i + .5) * w, 36, m, { s: 15, f: "#5a6275" }) + strek(`M${(x0 + i * w).toFixed(1)} 44V152`, "#d5dbe6", 1)).join("");
   u += TX(x0 - 8, 75, "året", { s: 17, a: "end" }) + TX(x0 - 8, 127, "beite", { s: 17, a: "end" });
-  u += felt(4, 1.6, "#dcead4", "kalving", 52) + felt(8.4, 1.8, "#f6dccb", "brunst", 52);
+  u += felt(4, 1.6, "#dcead4", "kalving", 52) + felt(8.4, 1.2, "#f6dccb", "brunst", 52);
   u += felt(0, 4.4, "#e9edf2", "lav under snøen", 104) + felt(4.4, 4.6, "#dcead4", "gress, urter og sopp", 104) + felt(9, 3, "#e9edf2", "lav igjen", 104);
   u += TX(320, 180, "fra brunst til kalving: 220–235 døgn", { s: 17 });
   return fig(b, 196, u, "Et år med kalving i mai, brunst i september og oktober, lav som vinterbeite og gress og urter om sommeren", 620); };
@@ -36,9 +36,9 @@ Vinterbeitet i Nordfjella er lav. Lav er ikke en plante. Den er to organismer so
 
 Reinlav er en gruppe på sju arter i slekten *Cladonia* i Norge. De mangler det ytre barklaget andre lav har, og det er en del av forklaringen på at de kan ta opp vann raskt når tåka kommer, og tørke inn like fort etterpå.
 
-De vokser langsomt. En godt utviklet lavmatte på fem–seks centimeter har brukt 15 til 25 år på å bli slik. Beites den ned, tar det omtrent like lang tid å bygge den opp igjen.
-
-Det tallet er verdt å henge opp i hodet. Et beite er ikke fornybart på samme måte som en eng.`
+De vokser langsomt, bare noen millimeter i året. En godt utviklet lavmatte på fem–seks centimeter har brukt 15 til 25 år på å bli slik. Beites den ned, tar det omtrent like lang tid å bygge den opp igjen.`,
+    { f: lavvekst(), t: "Slik bygges en nedbeitet lavmatte opp igjen. Kurven er en modell laget for denne boka, med noen millimeter tilvekst i året og langsommere vekst etter hvert." },
+    `Det tallet er verdt å henge opp i hodet. Et beite er ikke fornybart på samme måte som en eng.`
   ],
   del: [
   { navn: "Hvordan planter lever", ferd: ["bi1-plantefysiologi"], antall: [2, 1, 1, 1, 1], inn: [
@@ -61,7 +61,7 @@ I **silrørene** (floem) fraktes sukker fra der det lages eller lagres, til der 
 Huskeregel: ved er vann, sil er sukker.
 
 ### Bladet`,
-    { f: F.bilde("bladsnitt", { navn: ["kutikula", "overhud", "palisade", "svampvev", "ledning"] }), t: "Et snitt gjennom et blad. Nederst i midten ligger en spalteåpning mellom to lukkeceller, og det er der gassene går inn og ut." },
+    { f: F.bilde("bladsnitt", { navn: ["kutikula", "overhud", "palisade", "svampvev", "ledning"] }), t: "Et snitt gjennom et blad. I underhuden ligger en spalteåpning mellom to lukkeceller, og det er der gassene går inn og ut." },
     `Bladet har to motstridende oppgaver: slippe inn CO₂ og holde på vannet. Løsningen er **spalteåpninger** som kan åpnes og lukkes.
 
 To **lukkeceller** omgir hver åpning. Når de fylles med vann, buler de og åpningen blir større. Når de mister vann, lukker den seg. I tørke lukkes åpningene, og da stopper også CO₂-tilførselen, slik at fotosyntesen bremser. Planten velger tørst framfor sult, eller omvendt.
@@ -101,7 +101,7 @@ Mange planter har **mykorrhiza**: sopptråder som vokser inn i eller rundt røtt
   ], oppg: [
     { grad: 1, sp: "Hva fraktes i vedrør, og hva fraktes i silrør? Hvilken vei går det i hver av dem?", svar: "Vedrør (xylem): vann og mineraler, oppover. Silrør (floem): sukker, begge veier, fra der det lages eller lagres, til der det brukes." },
     { grad: 2, sp: "Forklar hvorfor en plante kan tørke inn selv om det står vann i jorda, hvis jorda er svært salt.", svar: "Opptaket av vann skjer ved osmose. Vann går dit det er mest oppløst stoff. Er jordvæsken saltere enn innholdet i rotcellene, går vannet ut av rota i stedet for inn. Planten står da i vann og tørker likevel." },
-    { grad: 3, sp: "Hvorfor vokser lav så sakte, og hvorfor er det et problem for forvaltningen av et villreinområde?", svar: "Lav har ingen røtter og ingen spalteåpninger, og den kan ikke styre vanntapet. Den er bare aktiv når den er fuktig, og tørker inn og stopper ellers. Veksten blir derfor summen av mange korte perioder, og tilveksten er noen få prosent av massen i året.\nFor forvaltningen betyr det at vinterbeitet ikke kan brukes hardt og raskt fornyes. En nedbeitet lavmatte trenger 15–25 år på å bygges opp igjen. Da må antall dyr tilpasses det beitet tåler over mange år, ikke over én sesong, og slitasje fra ferdsel på tørre rabber tar også lang tid å reparere." },
+    { grad: 3, sp: "Hvorfor vokser lav så sakte, og hvorfor er det et problem for forvaltningen av et villreinområde?", svar: "Lav har ingen røtter og ingen spalteåpninger, og den kan ikke styre vanntapet. Den er bare aktiv når den er fuktig, og tørker inn og stopper ellers. Veksten blir derfor summen av mange korte perioder, og en matte vokser bare noen millimeter i året.\nFor forvaltningen betyr det at vinterbeitet ikke kan brukes hardt og raskt fornyes. En nedbeitet lavmatte trenger 15–25 år på å bygges opp igjen. Da må antall dyr tilpasses det beitet tåler over mange år, ikke over én sesong, og slitasje fra ferdsel på tørre rabber tar også lang tid å reparere." },
     { grad: 4, sp: "En elev sier: «Planter puster ut oksygen og dyr puster ut karbondioksid, derfor passer de sammen.» Vurder utsagnet faglig.", svar: "Det er riktig i sum over et døgn med lys, men formuleringen skjuler to ting.\nFor det første driver planter celleånding hele døgnet, akkurat som dyr. De bruker oksygen og lager karbondioksid. Om dagen er fotosyntesen større, så netto blir det oksygen ut.\nFor det andre er «puster ut» et uheldig ord. Gassene går inn og ut ved diffusjon gjennom spalteåpninger, ikke ved en pustebevegelse.\nEn bedre formulering: Fotosyntese og celleånding er motsatte prosesser som begge foregår i planter. Over tid binder planter mer karbon enn de frigjør, og det er grunnen til at de bygger masse." },
     { grad: 5, sp: "Planlegg et forsøk som viser at lys påvirker veksten av en plante, og som tåler kritikk. Hva er variabelen, hva holder du likt, hva måler du, og hvor mange planter trenger du?", svar: "Eksempel: Variabel: lysmengde. To grupper erter, en i fullt lys og en i halvmørke.\nLikt: samme jord, samme potter, samme vanning, samme temperatur, samme art og frøparti, samme sådato.\nMåler: høyde hver dag i to uker, og tørrvekt til slutt. Tørrvekt er bedre enn høyde, fordi planter i mørke strekker seg uten å bygge masse.\nAntall: minst ti planter per gruppe, slik at gjennomsnittet ikke bestemmes av én plante. Oppgi gjennomsnitt og spredning.\nKritikk å møte: lyskilden gir også varme, så temperaturen må måles begge steder; plantene i den ene gruppen kan stå nærmere vinduet og få trekk; og den som måler, bør ikke vite hvilken gruppe som er hvilken når tørrvekten veies." }
   ] },
@@ -178,15 +178,15 @@ Hva som passer for den enkelte, er et spørsmål for helsesykepleier eller lege.
     { tab: [["Ser du …", "tenk på …"], ["vann som går oppover", "transpirasjonssug, kohesjon"], ["sukker som flyttes", "silrør"], ["en kurve som flater ut", "begrensende faktor"], ["avkom som er helt like", "ukjønnet formering"], ["hormoner i en syklus", "FSH, østrogen, LH, progesteron"]] },
     `### Et år delt i åtte
 
-Reindrift er den andre måten å leve med rein på i Norge, og den eldste. I nord deles året ikke i fire årstider, men i åtte, etter hva flokken gjør.`,
+Reindrift er den andre måten å leve med rein på i Norge. Jakt på villrein er eldre, helt tilbake til tiden etter istiden, men reindriften har formet fjellet i hundrevis av år. I nord deles året ikke i fire årstider, men i åtte, etter hva flokken gjør.`,
     { f: F.bilde("reindrift", { navn: true }), t: "De åtte årstidene i reindrifta. Året følger flokken, ikke kalenderen." },
     `Åtte årstider er ikke poesi. Det er en praktisk inndeling av et år der arbeidet skifter karakter hver sjette uke: kalving, merking, sommerbeite, brunst, slakting, flytting, vinterbeite, vårflytting.
 
-Språket følger med. I nordsamisk finnes et stort antall ord for snø og føreforhold, i en oversikt fra 2012 er det samlet om lag 318 begreper. Hvert av dem beskriver noe en reineier må kunne skille: snø som dyrene kan grave gjennom, snø med islag, snø som bærer en skuter, snø som har smeltet og frosset igjen.
+Språket følger med. I nordsamisk finnes et stort antall ord for snø og føreforhold, i en oversikt fra 2012 er det samlet om lag 318 ord. Hvert av dem beskriver noe en reineier må kunne skille: snø som dyrene kan grave gjennom, snø med islag, snø som bærer en skuter, snø som har smeltet og frosset igjen.
 
 Det er kunnskap av samme type som denne boka handler om. Et begrep er en måling: Det deler verden i kategorier som har konsekvenser.
 
-I 2024 var det 539 siidaandeler i norsk reindrift, og per 31. mars 2025 var det 217 152 tamrein i landet.
+Ved utgangen av driftsåret 2024/25 var det 538 siidaandeler i den samiske reindriften, med drøyt 3000 personer, og per 31. mars 2025 var det 217 152 tamrein i Norge.
 
 ### Når beitet låses
 
@@ -202,7 +202,7 @@ Villreinen i Nordfjella hadde ingen å flytte den.
 
 Nordfjella grenser til områder med tamrein. Siden villrein og tamrein er samme art, var det klart fra første dag at tamreinflokkene i nærheten måtte undersøkes. Det ble gjort i stort omfang, med prøver fra slakting år etter år, for å kunne si med rimelig sikkerhet at flokkene var frie for smitte.
 
-Det er også verdt å merke seg hva en slik beslutning betyr for folk. Et villreinområde er et sted. Et reinbeitedistrikt er et levebrød, en familie og en kultur, og regler som gjelder dyrene, treffer mennesker direkte. Da naturmangfoldloven ble skrevet, ble det derfor tatt inn at kunnskap fra tradisjonell bruk skal regnes med, ikke bare forskning. Vi kommer tilbake til loven i kapittel 9.
+Det er også verdt å merke seg hva en slik beslutning betyr for folk. Et villreinområde er et sted. Et reinbeitedistrikt er et levebrød, en familie og en kultur, og regler som gjelder dyrene, treffer mennesker direkte. Naturmangfoldloven sier at myndighetene skal legge vekt på kunnskap som bygger på generasjoners erfaring med naturen, blant annet samisk bruk, og ikke bare på forskning. Vi kommer tilbake til loven i kapittel 9.
 
 ### Hva et beite egentlig er
 
@@ -223,7 +223,7 @@ Denne gangen er tavla litt annerledes. Den handler om beitet.`,
     `Legg merke til at ingen av spørsmålene i siste kolonne kan besvares av biologi alene. Biologien sier hva som skjer hvis man velger det ene eller det andre. Hva man bør velge, er et annet slags spørsmål, og det er temaet i kapittel 9.`
   ], oppg: [
     { grad: 1, sp: "Hva er en lav bygd av, og hva får hver av partene ut av samarbeidet?", svar: "En lav er en sopp sammen med alger eller cyanobakterier. Soppen gir hus, feste, vann og mineraler. Algen driver fotosyntese og gir sukker." },
-    { grad: 2, sp: "En lavmatte på 5 cm er beitet helt ned. Omtrent hvor lenge må området være i fred før matta er like tykk igjen, og hvorfor tar det så lang tid?", svar: "Omtrent 15–25 år. Lav vokser bare når den er fuktig, og tilveksten er noen få prosent i året. Den har verken røtter eller spalteåpninger og kan ikke holde på vannet selv." },
+    { grad: 2, sp: "En lavmatte på 5 cm er beitet helt ned. Omtrent hvor lenge må området være i fred før matta er like tykk igjen, og hvorfor tar det så lang tid?", svar: "Omtrent 15–25 år. Lav vokser bare når den er fuktig, og en matte legger bare på seg noen millimeter i året. Den har verken røtter eller spalteåpninger og kan ikke holde på vannet selv." },
     { grad: 3, sp: "Hvorfor kan en vinter med mildvær og regn være farligere for rein enn en vinter med mye snø og jevn kulde?", svar: "Mildvær og regn midt på vinteren gjør snøen våt. Når det fryser igjen, dannes et islag over bakken eller inne i snøen. Da kommer ikke dyrene ned til laven, selv om beitet er uberørt under isen.\nJevn kulde med tørr snø er lettere å grave i. Snømengden i seg selv er altså ikke det avgjørende, men hvordan snøen er. Det er nettopp slike skiller de samiske snøbegrepene beskriver." },
     { grad: 4, sp: "Forklar hvorfor det kan ha betydning for en reinbestand hvor mange voksne bukker den har, og ikke bare hvor mange dyr til sammen. Bruk det du har lært om brunst og kalving.", svar: "Brunsten er kort, tre til fire uker, og simlene må befruktes i løpet av den. Med nok voksne bukker blir brunsten samlet, og de fleste simlene befruktes i første runde.\nEr bukkene få eller unge, trekker brunsten ut. Simler som ikke blir befruktet, får ny eggløsning etter 18–20 dager og kalver tilsvarende senere.\nSpredt kalving gir dårligere beskyttelse mot rovdyr, fordi det ikke lenger er mange kalver på én gang. Sene kalver får også kortere sommer til å vokse før første vinter.\nDerfor er sammensetningen av bestanden, altså alder og kjønn, en del av tilstanden, ikke bare totalt antall dyr." },
     { grad: 5, sp: "Skriv en kort tekst der du forklarer hvorfor kunnskap fra folk som driver med rein, kan være et nødvendig tillegg til forskning når et område skal forvaltes. Gi minst to konkrete eksempler, og nevn også hva slik kunnskap ikke kan svare på.", svar: "Eksempel: Reineiere observerer de samme dyrene og det samme landskapet hver dag, hele året, i mange år. Det gir et datagrunnlag ingen forskningsprosjekt har råd til å samle inn.\nEksempel 1: Sammenhengen mellom ro i brunsten, antall voksne bukker og hvor samlet kalvingen blir. Det er erfaring fra mange år med de samme flokkene.\nEksempel 2: Snø- og føreforhold. Begrepene skiller mellom snøtyper som avgjør om dyrene kommer ned til laven, og de er mer presise enn «mye snø».\nHva slik kunnskap ikke kan svare på: om et dyr som ser friskt ut, bærer smitte. Det krever laboratorieprøver. Den kan heller ikke alene si hvor mange dyr som er smittet i en bestand, for det krever et utvalg og statistikk.\nKonklusjon: De to kildene svarer på ulike spørsmål. Erfaring ser mønstre over tid og rom, forskning måler det som ikke er synlig. Naturmangfoldloven krever at begge deler legges til grunn." }

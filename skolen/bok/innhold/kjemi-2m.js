@@ -72,7 +72,7 @@ Gjør settet på nytt en måned senere. Det er da du ser hva som sitter, og hva 
   ], oppg: [
     { grad: 1, sp: "Regn ut i hodet:\na) pH i 0,010 mol/L NaOH\nb) lg 8\nc) $\\sqrt{9 \\cdot 10^{-8}}$", svar: "a) 12. b) 0,90. c) 3 · 10⁻⁴." },
     { grad: 2, sp: "En buffer har like mye syre som base, og pKₐ = 4,76. Hva blir pH hvis du gjør forholdet base : syre til 2 : 1? Til 1 : 10?", svar: "4,76 + 0,30 = 5,06. 4,76 − 1 = 3,76." },
-    { grad: 3, sp: "Løs uten kalkulator: $\\dfrac{x^2}{(2-x)^2} = 9$.", svar: "Ta roten: x : (2 − x) = 3. x = 6 − 3x, så x = 1,5." },
+    { grad: 3, sp: "Løs uten kalkulator: $\\dfrac{x^2}{(2-x)^2} = 9$.", svar: "Ta roten: x : (2 − x) = 3. x = 6 − 3x, så x = 1,5. Roten −3 gir x = 3. Den løser også likningen, men i en likevekt kan ikke 3 mol reagere når du startet med 2, så der forkastes den." },
     { grad: 4, sp: "En medelev skriver: «n = 0,10 · 25 = 2,5 mol. m = 2,5 · 40 = 100 g NaOH.» Løsningen var 25 mL med 0,10 mol/L. Hvordan kunne eleven oppdaget feilen uten å regne på nytt?", svar: "100 g NaOH kan umulig være løst i 25 mL. Med enheter ser man det også: mol/L · mL gir mmol, ikke mol. Svaret er 2,5 mmol = 0,10 g." },
     { grad: 5, sp: "Lag en del 1-oppgave på 4 poeng om et tema du synes er vanskelig. Tallene skal gå opp uten kalkulator. Skriv også løsning med poeng, og én vanlig feil du tror andre vil gjøre.", svar: "Prøv oppgaven på noen. Den er god hvis en som kan stoffet, bruker rundt tolv minutter, og hvis den vanlige feilen gir et svar som ser rimelig ut." }
   ] },
@@ -355,7 +355,7 @@ $$\\text{H₃O⁺(aq) + OH⁻(aq) }$$ $$\\text{ → 2 H₂O(l)}$$
 
 $$\\ln K = -\\dfrac{51\\,900}{8{,}31 \\cdot 723} = -8{,}64$$
 
-K = **1,8 · 10⁻⁴** *(2 p)*.
+K = **1,8 · 10⁻⁴** *(2 p)*. (ΔH° og ΔS° er målt ved 25 °C og endrer seg litt med temperaturen. Med måleverdier for 450 °C blir K omtrent 5 · 10⁻⁵, og det er den tabellen bygger på.)
 
 **e)** Ved 200 bar gir 400 °C 36 % og 450 °C bare 25 % *(1 p)*. Men tabellen viser *likevekt*, og fabrikken rekker ikke alltid dit. Ved 400 °C går det saktere, og katalysatoren må være større *(1 p)*. Enda lavere trykk ville spart utstyr og energi, men gir bare 9 % ved 50 bar *(1 p)*. Ammoniakken kjøles ut, og resten av gassen sendes rundt igjen. Da blir nesten alt brukt til slutt, og 25 % per runde er godt nok *(1 p)*.`,
     `### Oppgave 8
@@ -517,7 +517,7 @@ og hvis noen er villig til å betale for det.`, navn: "Svaret" },
 
 Omtrent halvparten av verdens mennesker får mat det ikke ville vært nok av uten dette stoffet. Den samme reaksjonen ga sprengstoff til to verdenskriger. Den forurenser fjorder og drikkevann. Det er ikke snakk om et godt eller et ondt stoff. Det er et stoff, og så er det det vi gjør med det.
 
-Julie og Ravn var enige om nesten alt da de var ferdige, men ikke om dette: Var det *dumt* å legge ned Rjukan? Ravn mente ja. Julie sa at ingen i 1963 fikk regningen for CO₂, og at det er regningen det er noe galt med, ikke folkene. De ble sittende til læreren skulle låse.
+Julie og Ravn var enige om nesten alt da de var ferdige, men ikke om dette: Var det *dumt* å legge ned Rjukan? Ravn mente ja. Julie sa at ingen i 1960-årene fikk regningen for CO₂, og at det er regningen det er noe galt med, ikke folkene. De ble sittende til læreren skulle låse.
 
 Nitrogenet fra den siste tønna er ute et sted. Noe er i et jorde, noe er i havet, og det meste er etter hvert blitt til N₂ igjen, tilbake der Birkeland og Eyde hentet det. Trippelbindingen er like sterk som før. Det tar 945 kilojoule per mol å bryte den. Hvordan vi gjør det neste gang, er opp til dem som kan kjemi.`
   ], oppg: [

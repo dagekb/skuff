@@ -24,13 +24,13 @@ BOKER["historie-13"].mer = [...(BOKER["historie-13"].mer || []), () => [
 /* ==================== 3 MASKINER, SKIP OG FLAGG ==================== */
 {
   navn: "Maskiner, skip og flagg",
-  f: ramme(330, skinnene(), ["«East and West Shaking Hands at Laying Last Rail»", "Andrew J. Russell, 10. mai 1869", "Yale University, New Haven, USA"], "Skisse: To damplokomotiver står front mot front. Menn i hatt står på og foran dem. I midten tar to menn hverandre i hånden, og over dem strekker to andre flasker mot hverandre."),
+  f: ramme(330, skinnene(), ["«East and West Shaking Hands at Laying Last Rail»", "Andrew J. Russell, 10. mai 1869", "Oakland Museum of California, USA"], "Skisse: To damplokomotiver står front mot front. Menn i hatt står på og foran dem. I midten tar to menn hverandre i hånden, og over dem strekker to andre flasker mot hverandre."),
   laer: ["Forklare hvorfor industrialiseringen begynte i Storbritannia, og drøfte hva den gjorde med folks liv", "Gjøre rede for hvorfor nordmenn utvandret, og se kulturmøtene fra flere sider", "Forklare hvorfor europeiske stater tok kolonier, og drøfte hva det førte til", "Bruke vitneutsagn, brev og avtaler som kilder mot hverandre"],
   inn: [
     `To lokomotiver er kjørt så tett sammen at de nesten rører hverandre. Mellom dem tar to ingeniører hverandre i hånden. Over hodene deres strekker to menn flasker mot hverandre for å skåle. Det er 10. mai 1869 på en slette i Utah, og for første gang går det jernbane tvers over Nord-Amerika. En reise som tok måneder med vogn, tar nå rundt en uke.
 
     Nyheten gikk raskere enn noe tog. Telegrafisten på stedet sendte ett ord ut på linjen: *Done*. Ferdig. I byene langt unna begynte klokkene å ringe.`,
-    { f: V.liggende([["Fra øst, Union Pacific", 1746, "bla", "1746 km"], ["Fra vest, Central Pacific", 1110, "rod", "1110 km"]], { nb: 230, plass: 520 }), t: "Så langt hadde hvert av selskapene bygd da de møttes. Den røde delen gikk gjennom fjellkjeden Sierra Nevada." },
+    { f: V.liggende([["Fra øst, Union Pacific", 1749, "bla", "1749 km"], ["Fra vest, Central Pacific", 1110, "rod", "1110 km"]], { nb: 230, plass: 520 }), t: "Så langt hadde hvert av selskapene bygd da de møttes. Den røde delen gikk gjennom fjellkjeden Sierra Nevada." },
     `### Hvem bygde den røde delen?
     Mellom 80 og 90 prosent av arbeidsstokken til Central Pacific var kinesere. Over 12 000 mann, kanskje langt flere, sprengte tunneler i fjellet, lå i telt gjennom vintre med meterdyp snø og fikk lavere lønn enn hvite arbeidere. Et lag på åtte kinesere la den aller siste skinna den dagen.
 

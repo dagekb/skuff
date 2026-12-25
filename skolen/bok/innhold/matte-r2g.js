@@ -72,7 +72,7 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
 
       ### Vinkelen mellom to vektorer
       Hva er $\cos(u-v)$? Skalarproduktet fra R1 gir svaret på noen få linjer.`,
-      { f: enhet({ s: 380, pk: [{ v: 105, navn: "(cos u, sin u)", farge: "bla", dx: 26, dy: -12 }, { v: 35, navn: "(cos v, sin v)", farge: "oransje", dx: -4, dy: -22 }], ekstra: (X, Y) => { const r = .34, p = v => `${n1(X(r * Math.cos(dg(v))))} ${n1(Y(r * Math.sin(dg(v))))}`, R = X(r) - X(0); return `<path d="M${p(35)}A${R} ${R} 0 0 0 ${p(105)}" fill="none" stroke="${FARGE.gronn}" stroke-width="3"/>` + tx(X(.5 * Math.cos(dg(70))), Y(.5 * Math.sin(dg(70))) + 4, "u − v", { s: 17, f: "gronn" }); } }), t: D`To enhetsvektorer. Vinkelen mellom dem er $u-v$.` },
+      { f: enhet({ s: 380, pk: [{ v: 105, navn: "(cos u, sin u)", farge: "bla", dx: 26, dy: -12 }, { v: 35, navn: "(cos v, sin v)", farge: "oransje", dx: -40, dy: -26 }], ekstra: (X, Y) => { const r = .34, p = v => `${n1(X(r * Math.cos(dg(v))))} ${n1(Y(r * Math.sin(dg(v))))}`, R = X(r) - X(0); return `<path d="M${p(35)}A${R} ${R} 0 0 0 ${p(105)}" fill="none" stroke="${FARGE.gronn}" stroke-width="3"/>` + tx(X(.5 * Math.cos(dg(70))), Y(.5 * Math.sin(dg(70))) + 4, "u − v", { s: 17, f: "gronn" }); } }), t: D`To enhetsvektorer. Vinkelen mellom dem er $u-v$.` },
       { eks: D`Vis at $\cos(u-v)=\cos(u)\cos(v)+\sin(u)\sin(v)$.`, navn: "Bevis", los: [
         D`La $\vec{a}=[\cos(u), \sin(u)]$ og $\vec{b}=[\cos(v), \sin(v)]$. Begge har lengde 1 etter enhetsformelen.`,
         D`Med koordinater er $\vec{a}\cdot\vec{b}=\cos(u)\cos(v)+\sin(u)\sin(v)$.`,
@@ -169,7 +169,7 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
 /* ---------------------------------------------------------------- 7D */
   { navn: "Derivere og integrere", ferd: ["m13-derivere-trig"], antall: [1, 1, 1, 1, 1], inn: [
       D`I R1 var noen derivasjonsregler bevist og andre tatt for gitt. Her er det én grenseverdi som bærer alt sammen. Når $x$ går mot null, går både $\sin(x)$ og $x$ mot null. Hva gjør forholdet?`,
-      { rad: [{ f: sinx(), t: D`Sektor av enhetssirkelen med vinkel $x$.` }, { f: kode(["from math import sin", "for h in [0.1, 0.01, 0.001]:", "    print(h, round(sin(h)/h, 8))"], { ut: ["0.1 0.99833417", "0.01 0.99998333", "0.001 0.99999983"] }), t: "Et program tipper 1. Det er ikke et bevis." }], t: "" },
+      { f: sinx(), t: D`Sektor av enhetssirkelen med vinkel $x$.` }, { f: kode(["from math import sin", "for h in [0.1, 0.01, 0.001]:", "    print(h, round(sin(h)/h, 8))"], { ut: ["0.1 0.99833417", "0.01 0.99998333", "0.001 0.99999983"] }), t: "Et program tipper 1. Det er ikke et bevis." },
       { eks: D`Vis at $\lim_{x\to 0}\frac{\sin(x)}{x}=1$.`, navn: "Bevis", los: [
         D`La $0<x<\frac{\pi}{2}$. På figuren ligger den blå trekanten inni sektoren, og sektoren inni den store trekanten.`,
         D`Den blå har grunnlinje 1 og høyde $\sin(x)$. Sektoren har arealet $\frac{1}{2}x$. Den store har kateter 1 og $\tan(x)$. Altså er $\frac{1}{2}\sin(x)<\frac{1}{2}x<\frac{1}{2}\tan(x)$.`,

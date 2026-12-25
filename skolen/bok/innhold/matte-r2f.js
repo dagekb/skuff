@@ -31,7 +31,7 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
 
         **Midtpunktmetoden:** $\Delta x\cdot\left(f(m_1)+f(m_2)+\ldots+f(m_n)\right)$, der $m_i$ er midten av del nummer $i$.
 
-        **Trapesmetoden:** $\Delta x\cdot\left(\frac{f(x_0)}{2}+f(x_1)+f(x_2)+\ldots+f(x_{n-1})+\frac{f(x_n)}{2}\right)$`, navn: "To bedre summer" },
+        **Trapesmetoden:** $\Delta x\cdot\left(\frac{f(x_0)+f(x_n)}{2}+S\right)$, der $S=f(x_1)+f(x_2)+\ldots+f(x_{n-1})$ er summen av verdiene mellom endepunktene`, navn: "To bedre summer" },
       D`Hvorfor teller endene halvt i trapesmetoden? Arealet av én stripe er $\frac{f(x_i)+f(x_{i+1})}{2}\cdot\Delta x$. Når vi legger sammen, er hver høyde *inni* med i to striper, den på venstre og den på høyre side. Endene er bare med i én.`,
       { eks: D`Bruk trapesmetoden med $n=4$ til å finne en tilnærming til $\int_0^2\frac{1}{1+x^2}\,dx$.`, navn: "For hånd", los: [
         D`$\Delta x=\frac{1}{2}$, og punktene er $0$, $\frac{1}{2}$, 1, $\frac{3}{2}$ og 2.`,

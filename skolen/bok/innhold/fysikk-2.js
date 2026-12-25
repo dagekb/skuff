@@ -504,7 +504,7 @@ Piloten ser pakken falle rett ned. De i båten ser en parabel. Begge har rett: F
 Med $y = 1,05$ m: $\frac{gx^2}{2v_0^2\cos^2\alpha} = 4,60\tan 52° - 1,05 = 4,838$.
 $v_0 = \sqrt{\frac{9,81 \cdot 4,60^2}{2 \cdot 0,3790 \cdot 4,838}} = 7,5$ m/s.` }
   ] },
-  { navn: "Når formlene ikke strekker til", ferd: ["fy2-numerisk"], km: "KM5120 KM5119", antall: [1, 1, 0, 1, 1], inn: [
+  { navn: "Når formlene ikke strekker til", ferd: ["fy2-numerisk"], km: "KM5120 KM5119", antall: [1, 1, 1, 1, 1], inn: [
     r`Fotballen skulle gå 62,7 meter. Spark en ekte ball like hardt, og den lander rundt 40 meter unna. Det er ikke en liten korreksjon. En tredel av svaret er borte, og det er lufta som har tatt den.
 
 Fra Fysikk 1 kjenner du modellen for **luftmotstanden**: $L = kv^2$, rettet mot farten. (Noen bruker bokstaven $R$. Det gjør også noen av oppgavene.) Tallet $k$ avhenger av størrelse, form og hvor tett lufta er. For en fotball er det omtrent 0,0058 kg/m. Ved 25 m/s er luftmotstanden 3,6 N. Tyngden av ballen er 4,2 N. De to kreftene er nesten like store.
@@ -652,7 +652,7 @@ while t < 30:
 3. «m = m + 270\*dt» gjør raketten tyngre i stedet for lettere.
 At posisjonen oppdateres før farten, er ikke en feil. Det er Eulers metode, og den gir nesten samme svar når steget er lite.` },
     { grad: 5, sp: r`En elev filmer et kast og leser av $x$ og $y$ i hvert bilde. $y$ mot $t$ passer til en parabel med $g = 9,8\text{ m/s}^2$. $x$ mot $t$ er ikke helt rett: Farten synker fra 6,1 til 5,8 m/s på 0,60 s. Ballen har massen 0,058 kg. Bruk tallene til å anslå $k$ i $L = kv^2$. Drøft om resultatet er til å stole på når farten er lest av med en usikkerhet på 0,1 m/s.`, svar: r`$a_x = -\frac{0,3}{0,60} = -0,5$ m/s². Regner vi banefarten som omtrent lik $v_x \approx 6,0$ m/s, er $k = \frac{m|a_x|}{v \cdot v_x} = \frac{0,058 \cdot 0,5}{36} = 8 \cdot 10^{-4}$ kg/m.
-Fartsendringen er $(0,3 \pm 0,2)$ m/s, for de absolutte usikkerhetene legges sammen ved minus. Det er 67 %. $k$ ligger altså et sted mellom $3 \cdot 10^{-4}$ og $13 \cdot 10^{-4}$. Riktig størrelsesorden (en tennisball har omtrent $12 \cdot 10^{-4}$), men ikke mer. Hun bør bruke et kast med høyere fart og lengre tid, og finne $a_x$ fra alle bildene med en rett linje i stedet for bare første og siste.` }
+Fartsendringen er $(0,3 \pm 0,2)$ m/s, for de absolutte usikkerhetene legges sammen ved minus. Det er 67 %. $k$ ligger altså et sted mellom $3 \cdot 10^{-4}$ og $13 \cdot 10^{-4}$. Riktig størrelsesorden (en tennisball har omtrent $12 \cdot 10^{-4}$), men ikke mer. Eleven bør bruke et kast med høyere fart og lengre tid, og finne $a_x$ fra alle bildene med en rett linje i stedet for bare første og siste.` }
   ] }
   ],
   sam: ["Middelverdien er det beste anslaget. Standardavviket $s$ sier hvor mye én måling spriker, og $\\frac{s}{\\sqrt{n}}$ hvor sikker middelverdien er.", "Absolutte usikkerheter legges sammen ved pluss og minus, relative ved gange og deling. En potens ganger den relative usikkerheten.", "Flere målinger hjelper mot tilfeldige feil. Systematiske feil krever en bedre metode.", "Vektorer deles i komponenter, og hver retning regnes for seg. Det gjelder krefter, fart og bevegelsesmengde.", "I et kast uten luft er $a_x = 0$ og $a_y = -g$ hele veien. Tida binder de to retningene sammen.", "Når kreftene endrer seg underveis, regner vi i små steg: krefter, akselerasjon, ny fart, ny posisjon. Prøv alltid svaret på et kjent tilfelle og med et mindre steg."],

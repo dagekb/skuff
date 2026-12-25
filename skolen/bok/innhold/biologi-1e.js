@@ -1,5 +1,5 @@
 /* Biologi 1, kapittel 5: Organer og livsprosesser. Sommeren 2017: hvordan virker en reinkropp, og hvor går smitten i den?
-   Ekte: reinens nese gjenvinner omkring 75 % av varmen og 80 % av vannet i utpusten ved lave temperaturer (Blix og Johnsen 1983, J Physiol / Resp Physiol 1985),
+   Ekte: reinens nese gjenvinner omkring 70 % av varmen og 80 % av vannet i utpusten ved lave temperaturer (Blix og Johnsen 1983, Johnsen m.fl. 1985; tallene er regnet ut fra målinger på hvilende dyr),
    motstrømsveksling i beina, vom med mikrober som bryter ned lav, reinlav er energirik og proteinfattig,
    rein tåler lave temperaturer før stoffskiftet må økes, prionene påvises i lymfeknuter flere måneder før hjernen (Veterinærinstituttet),
    obex er prøvestedet i hjernen. Menneskekroppens tall er standardtall fra fysiologien. Tegnesakene kommer fra biologi-1.js. */
@@ -105,7 +105,7 @@ Kapillærene er der alt det viktige skjer. En kapillær er så trang at røde bl
     { f: F.bilde("blod", { navn: true }), t: "Blod som har stått: plasma øverst, celler nederst." },
     `Omtrent 55 % av blodet er **plasma**, som er vann med salter, proteiner, næringsstoffer og avfall. Resten er celler: **røde blodceller** med hemoglobin, **hvite blodceller** til forsvar, og **blodplater** som tetter sår.
 
-Hemoglobin inneholder jern og binder oksygen der det er mye av det, og slipper det der det er lite. En rein i høyfjellet og en elev på skoleveien bruker nøyaktig det samme molekylet.
+Hemoglobin inneholder jern og binder oksygen der det er mye av det, og slipper det der det er lite. En rein i høyfjellet og en elev på skoleveien bruker samme slags molekyl, bygd på samme måte. Detaljene skiller seg likevel: reinens hemoglobin slipper oksygen nesten like lett i et kaldt bein som i en varm kropp, mens vårt holder hardere på det når det er kaldt.
 
 ### Hvor mye pumpes?
 
@@ -148,11 +148,11 @@ Dette er en undersøkelse du kan gjøre på en skoletime, og den viser sammenhen
 
 $$\\text{C}_6\\text{H}_{12}\\text{O}_6 + 6\\ \\text{O}_2 \\rightarrow 6\\ \\text{CO}_2 + 6\\ \\text{H}_2\\text{O}$$
 
-Energien som frigjøres, lagres som ATP. Detaljene i reaksjonsveien hører til i Biologi 2.`,
+En del av energien som frigjøres, lagres som ATP. Resten blir varme. Detaljene i reaksjonsveien hører til i Biologi 2.`,
     { f: F.bilde("lunger", { navn: true }), t: "Fra luftrøret til bronkiene, bronkiolene og alveolene." },
     `### Veien inn
 
-Lufta går gjennom nese eller munn, forbi strupehodet, ned i luftrøret, videre i bronkier og bronkioler, og til slutt ut i omkring 300 millioner **alveoler**. Luftveiene er kledd med flimmerhår og slim, som frakter støv og mikrober oppover.
+Lufta går gjennom nese eller munn, forbi strupehodet, ned i luftrøret, videre i bronkier og bronkioler, og til slutt ut i et sted mellom 300 og 500 millioner **alveoler**. Luftveiene er kledd med flimmerhår og slim, som frakter støv og mikrober oppover.
 
 ### Hvordan lufta kommer inn
 
@@ -195,7 +195,7 @@ Her er et stykke anatomi som er verdt å kjenne til. Reinen lever i tørr vinter
 
 I nesa til reinen er det store, foldede flater. Når dyret puster inn, varmes den kalde lufta opp av flatene, som selv kjøles ned. Når dyret puster ut, treffer den varme, fuktige lufta de samme kalde flatene. Da kondenserer vanndampen, og varmen blir igjen i nesa.
 
-Målinger viser at reinen på denne måten tar tilbake omkring 75 % av varmen og omkring 80 % av vannet i utpusten ved lave temperaturer.
+Målinger på hvilende rein i kulde viser at dyret på denne måten tar tilbake omkring 70 % av varmen og omkring 80 % av vannet i utpusten. Tallene gjelder dyr som står i ro; et dyr som løper, puster fortere, og da rekker mindre å kondensere.
 
 Det er den samme ideen som i motstrømsvekslingen i beina, og den samme ideen som i et varmegjenvinningsanlegg i et nytt skolebygg: La det som går ut, varme opp det som kommer inn.`,
     { feil: "Vi puster inn fordi lufta presser seg inn i lungene.", rett: "Vi puster inn fordi brystkassen blir større først. Da synker trykket inne, og lufta følger etter. Rekkefølgen er muskel, volum, trykk, luft." },
@@ -245,7 +245,7 @@ Det er også dette lymfevevet som tar opp prioner når et dyr spiser smittet jor
 En rein spiser lav, lyng, gress, urter og sopp. Lav er energirikt og svært proteinfattig, og cellulose kan ingen pattedyr fordøye selv. Vi mangler enzymet.
 
 Løsningen er å leie det inn.`,
-    { f: vomfig(), t: "Drøvtyggerens fire mager. Den første er et gjæringskammer med mikrober." },
+    { f: vomfig(), t: "Magen til en drøvtygger har fire kamre. Det første er et gjæringskammer med mikrober." },
     `**Vomma** er et stort kammer med bakterier, protister og sopp. De bryter ned cellulose til kortkjedede fettsyrer, som reinen tar opp gjennom vomveggen. Mikrobene formerer seg, følger med videre, og blir fordøyd i løpen. Slik får reinen protein fra en mat som nesten ikke inneholder protein.
 
 Drøvtygging er å gulpe opp fôret og tygge det om igjen. Det gir mikrobene større overflate å arbeide på, og det kan gjøres liggende, når dyret er i ly.
@@ -268,7 +268,7 @@ Mikrobefloraen tilpasser seg maten over uker. Derfor tåler ikke en rein som har
 
 Når proteiner brytes ned, blir det ammoniakk til overs. Ammoniakk er svært giftig allerede i små mengder. Leveren gjør den om til **urinstoff**, som er mye mindre giftig og kan fraktes i blodet til nyrene.
 
-Hvilket stoff dyr skiller ut, henger sammen med hvor mye vann de har: Fisk i vann skiller ut ammoniakk direkte, pattedyr lager urinstoff, og fugler og krypdyr lager urinsyre, som nesten ikke krever vann. Et egg har ingen do.
+Hvilket stoff dyr skiller ut, henger sammen med hvor mye vann de har: De fleste beinfisk skiller ut ammoniakk direkte over gjellene, pattedyr lager urinstoff, og fugler og krypdyr lager urinsyre, som nesten ikke krever vann. Et egg har ingen do.
 
 ### Nefronet`,
     { f: F.bilde("nefron", { navn: true }), t: "Et nefron. Først filtrering, så henting tilbake, og til slutt justering." },
@@ -321,7 +321,7 @@ En **meitemark** puster gjennom huden. Det går fordi den er tynn, så ingen cel
 **Insekter** har **trakeer**: rør som greiner seg og fører luft helt fram til cellene. Blodet deres frakter ikke oksygen i det hele tatt. Systemet er effektivt på korte avstander, og det er en av grunnene til at insekter ikke blir store.
 
 **Fisk** har gjeller. Vann inneholder omkring 7 mL oksygen per liter, mot 210 mL per liter i luft. Fisken må altså flytte mye vann, og den må hente ut mye av det som er der.`,
-    { tab: [["Motstrøm i gjellen", "Start", "Midt", "Slutt"], ["vann →", "100 %", "60 %", "20 %"], ["blod ←", "90 %", "50 %", "10 %"]], t: "Blodet går motsatt vei av vannet. Da er det hele veien mer oksygen i vannet enn i blodet ved siden av." },
+    { tab: [["Motstrøm i gjellen", "Start", "Midt", "Slutt"], ["vann →", "100 %", "60 %", "20 %"], ["blod ←", "90 %", "50 %", "10 %"]], t: "Blodet går motsatt vei av vannet. Da er det hele veien mer oksygen i vannet enn i blodet ved siden av. Tallene er en modell som viser prinsippet." },
     `Dette er den samme ideen som i reinens bein og i reinens nese. **Motstrøm** er en av de virkelig gode ideene i biologien, og den har oppstått flere ganger uavhengig.
 
 ### Hjerter`,
@@ -334,7 +334,7 @@ En **meitemark** puster gjennom huden. Det går fordi den er tynn, så ingen cel
 
 Leddyr og de fleste bløtdyr har **åpent kretsløp**: Væsken pumpes ut i hulrom og omgir organene. Virveldyr, leddormer og blekkspruter har **lukket kretsløp**.
 
-Ikke les dette som en rangstige. En makrell svømmer hele livet uten å stoppe, med to hjertekamre.
+Ikke les dette som en rangstige. En makrell svømmer hele livet uten å stoppe, med et hjerte som bare har ett forkammer og ett hjertekammer.
 
 ### Varme`,
     { f: F.bilde("tilpasning", { navn: true }), t: "Kropper formet av klimaet de lever i." },
@@ -364,7 +364,7 @@ Det er derfor spørsmålet «kan elgen bli syk av det samme?» ikke er et spørs
     { grad: 2, sp: "Hvorfor kan en fisk ta opp omtrent 80 % av oksygenet i vannet som passerer gjellene, mens et menneske bare tar opp omkring en firedel av oksygenet i lufta vi puster inn?", svar: "Fisken bruker motstrøm: vannet og blodet går motsatt vei, slik at det hele veien er mer oksygen i vannet enn i blodet ved siden av. Da fortsetter oksygenet å gå over hele veien gjennom gjellen.\nI lungene blandes den nye lufta med luft som allerede er der, og utvekslingen skjer mot en felles blanding. Vi har heller ikke behov for å hente ut mer, siden luft er rik på oksygen." },
     { grad: 3, sp: "Forklar hva motstrøm er, og gi tre eksempler fra kapitlet på hvor prinsippet brukes.", svar: "Motstrøm er at to strømmer går i motsatt retning ved siden av hverandre, slik at det er en forskjell mellom dem hele veien. Da fortsetter overføringen av varme eller stoff langs hele strekningen, i stedet for å stoppe når de to blir like.\nEksempler: gjellene hos fisk (oksygen fra vann til blod), beina hos rein (varme fra arterie til vene), og nesa hos rein (varme og vann mellom innpust og utpust). Henles sløyfe i nyren bygger på et beslektet prinsipp." },
     { grad: 4, sp: "Et dyr som er likevarmt, bruker mange ganger så mye energi som et vekselvarmt dyr av samme størrelse. Hvorfor har likevarme dyr likevel overlevd, og hvor er de i flertall?", svar: "Fordi jevn kroppstemperatur gir noe igjen for pengene: Musklene og nervene virker like godt i kulde, dyret kan være aktivt om natten og om vinteren, og det kan leve i områder der vekselvarme dyr blir for trege.\nDerfor er likevarme dyr i flertall der det er kaldt og der årstidene er sterke: i fjellet, i nord, på havet i kalde strøk.\nVekselvarme dyr dominerer der det er varmt og stabilt, og der mat er uforutsigbar, fordi de kan klare seg lenge uten å spise." },
-    { grad: 5, sp: "Velg et dyr du kjenner til, og beskriv hvordan det løser fire oppgaver: oksygen, transport, avfall og temperatur. Pek på minst én sammenheng mellom bygningen og miljøet det lever i.", svar: "Eksempel, torsk: Oksygen hentes fra vann med gjeller og motstrøm. Transporten går i et lukket kretsløp med et tokammerhjerte, der blodet går gjennom gjellene og videre ut i kroppen med lavt trykk. Avfall skilles i stor grad ut som ammoniakk rett over gjellene, fordi det alltid er vann til å fortynne det. Temperaturen følger sjøen, så fisken er vekselvarm, og den sparer dermed mye energi.\nSammenheng med miljøet: Alle fire løsningene forutsetter vann rundt kroppen hele tiden. På land faller gjellene sammen, ammoniakk kan ikke fortynnes, og vekten blir for stor for et skjelett som er bygd for å være i vann.\nEt annet dyr, for eksempel reinen, gir en annen, like god besvarelse så lenge de fire punktene er med og minst én sammenheng med miljøet er forklart." }
+    { grad: 5, sp: "Velg et dyr du kjenner til, og beskriv hvordan det løser fire oppgaver: oksygen, transport, avfall og temperatur. Pek på minst én sammenheng mellom bygningen og miljøet det lever i.", svar: "Eksempel, torsk: Oksygen hentes fra vann med gjeller og motstrøm. Transporten går i et lukket kretsløp med et hjerte med ett forkammer og ett hjertekammer, der blodet går gjennom gjellene og videre ut i kroppen med lavt trykk. Avfall skilles i stor grad ut som ammoniakk rett over gjellene, fordi det alltid er vann til å fortynne det. Temperaturen følger sjøen, så fisken er vekselvarm, og den sparer dermed mye energi.\nSammenheng med miljøet: Alle fire løsningene forutsetter vann rundt kroppen hele tiden. På land faller gjellene sammen, ammoniakk kan ikke fortynnes, og vekten blir for stor for et skjelett som er bygd for å være i vann.\nEt annet dyr, for eksempel reinen, gir en annen, like god besvarelse så lenge de fire punktene er med og minst én sammenheng med miljøet er forklart." }
   ] },
 
   { navn: "Test deg selv", inn: [

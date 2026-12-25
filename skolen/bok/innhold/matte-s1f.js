@@ -184,7 +184,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
       D`Små bestillinger gir mye frakt. Store gir fullt lager. Nesten alle optimeringsproblemer har denne formen: To hensyn trekker hver sin vei, og svaret ligger der de er i balanse. Finner du bare *ett* hensyn, har du trolig glemt noe.`,
       { eks: D`Et skilt skal ha 600 cm² til tekst, med 2 cm marg på sidene og 3 cm marg oppe og nede. Hvilke mål gir minst mulig skilt?`, navn: "To ukjente", los: [
         D`La tekstfeltet være $x$ cm bredt og $y$ cm høyt. Da er $xy=600$, så $y=\frac{600}{x}$.`,
-        D`Hele skiltet er $A=(x+4)(y+6)=(x+4)\left(\frac{600}{x}+6\right)=600+6x+\frac{2400}{x}+24$.`,
+        D`Hele skiltet er $A=(x+4)(y+6)$ $=(x+4)\left(\frac{600}{x}+6\right)$ $=600+6x+\frac{2400}{x}+24$.`,
         D`$A'(x)=6-\frac{2400}{x^2}=0$ gir $x^2=400$ og $x=20$. Da er $y=30$. $A''(x)>0$, så det er et minimum.`,
         D`Skiltet blir $24\times 36$ cm, med areal 864 cm². Oppgaven spurte etter *skiltet*, ikke tekstfeltet.`] },
       { feil: D`Løs $f'(x)=0$, og svar med det tallet.`, rett: D`Les spørsmålet en gang til. Spør oppgaven etter $x$, etter $f(x)$ eller etter noe tredje? Kan $x$ være et desimaltall? Er det du fant, et maksimum eller et minimum? Hver av disse har kostet noen et poeng.` },
@@ -208,7 +208,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
         { t: D`Fortegnslinja har også et kryss i 0, der $f$ ikke er definert:`, f: fortegn([-3, 0, 3], [["f'(x)", [1, -1, -1, 1], ["0", "×", "0"]]]) },
         D`Toppunkt $(-3, -6)$ og bunnpunkt $(3, 6)$. At toppen ligger *lavere* enn bunnen, er mulig fordi grafen er delt i to.`,
         D`*Krumning:* $f''(x)=\frac{18}{x^3}$ er positiv for $x>0$ og negativ for $x<0$. Fortegnet skifter i 0, men der er det ikke noe punkt. Altså ingen vendepunkter.`] },
-      { f: graf({ x: [-12, 12], y: [-16, 16], steg: 2, stegY: 4, h: 300, f: [{ f: x => x + 9 / x, fra: -12, til: -.55, farge: "bla" }, { f: x => x + 9 / x, fra: .55, til: 12, farge: "bla", navn: "f", navnX: 6, ved: 1 }, { f: x => x, stiplet: true, farge: "gronn" }], punkt: [{ x: -3, y: -6, farge: "rod" }, { x: 3, y: 6, farge: "rod" }] }, M => tx(M.X(9.4), M.Y(7.2), "y = x", { s: 15.5, f: "gronn", a: "start" }) + tx(M.X(3) - 3, M.Y(6) - 12, "(3, 6)", { s: 14.5, f: "rod", a: "middle" }) + tx(M.X(-3) + 2, M.Y(-6) + 24, "(−3, −6)", { s: 14.5, f: "rod", a: "middle" })), t: D`$f(x)=x+\frac{9}{x}$` },
+      { f: graf({ x: [-12, 12], y: [-16, 16], steg: 2, stegY: 4, h: 300, f: [{ f: x => x + 9 / x, fra: -12, til: -.55, farge: "bla" }, { f: x => x + 9 / x, fra: .55, til: 12, farge: "bla", navn: "f", navnX: 6, ved: 1 }, { f: x => x, stiplet: true, farge: "gronn" }], punkt: [{ x: -3, y: -6, farge: "rod" }, { x: 3, y: 6, farge: "rod" }] }, M => tx(M.X(9.4), M.Y(7.2), "y = x", { s: 15.5, f: "gronn", a: "start" }) + tx(M.X(3) - 3, M.Y(6) - 12, "(3, 6)", { s: 14.5, f: "rod", a: "middle" }) + tx(M.X(-3) - 12, M.Y(-6) - 2, "(−3, −6)", { s: 14.5, f: "rod", a: "end" })), t: D`$f(x)=x+\frac{9}{x}$` },
       D`### Hva sensor ser etter
       - **Fortegnslinje eller argument.** «$f'(x)=0$ gir $x=3$, så det er et bunnpunkt» er halve jobben. Vis hvorfor det er et bunnpunkt.
       - **Punkter med to koordinater.** Et *toppunkt* er $(3, 6)$. Den *største verdien* er 6. Den skjer *for* $x=3$. Tre ulike svar på tre ulike spørsmål.

@@ -82,7 +82,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
       { feil: D`$\left((5x+2)^3\right)'=3(5x+2)^2$`, rett: D`Kjernen er glemt. Det mangler $u'=5$, og svaret er $15(5x+2)^2$. En rask kontroll av regelen: $(2x)^2=4x^2$ har den deriverte $8x$. Kjerneregelen gir $2\cdot 2x\cdot 2=8x$. Uten $u'$ ville det blitt $4x$.` },
       { eks: D`Du setter inn 10 000 kr og lar dem stå i ti år med $p$ prosent rente. Da får du $K(p)=10\,000\left(1+\frac{p}{100}\right)^{10}$. Finn $K'(4)$, og forklar hva tallet betyr.`, navn: "Hva er et prosentpoeng verdt?", los: [
         D`Her er *renta* variabelen. $u=1+\frac{p}{100}$, og $u'=\frac{1}{100}$.`,
-        D`$K'(p)=10\,000\cdot 10\,u^9\cdot\frac{1}{100}=1000\left(1+\frac{p}{100}\right)^9$`,
+        D`$K'(p)=10\,000\cdot 10\,u^9\cdot\frac{1}{100}$ $=1000\left(1+\frac{p}{100}\right)^9$`,
         D`$K'(4)=1000\cdot 1,04^9\approx 1\,423$ kr per prosentpoeng.`,
         D`Får du 4,1 prosent i stedet for 4, tjener du omtrent $0,1\cdot 1\,423\approx 142$ kr mer på de ti årene. Det er nyttig å vite før du bruker en hel ettermiddag på å bytte bank.`] },
       D`### Når skal du se etter en kjerne?

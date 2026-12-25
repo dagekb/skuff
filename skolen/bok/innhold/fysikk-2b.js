@@ -180,7 +180,7 @@ Mot sentrum: $mg\cos\alpha - N = \frac{mv^2}{R}$. Den slipper når $N = 0$: $g\c
 Da har den sunket $R\left(1 - \frac{2}{3}\right) = \frac{R}{3}$. Verken $g$ eller massen betyr noe. Det ville skjedd på samme sted på månen.` }
   ] },
   { navn: "Test deg selv", km: "KM5124 KM5119", inn: [
-    r`Her er oppgavene blandet, også med stoff fra kapittel 1. De fleste feil i sirkeloppgaver kommer av at noen begynner med formelen i stedet for figuren. Bruk denne lista til du ikke trenger den lenger:`,
+    r`Her er oppgavene blandet, også med stoff fra kapittel 1. Overskriften røper ikke lenger om det er en sving, en loop eller et kast, og det gjør den ikke på eksamen heller. De fleste feil i sirkeloppgaver kommer av at noen begynner med formelen i stedet for figuren. Bruk denne lista til du ikke trenger den lenger:`,
     { tab: [["Spørsmål", "Hvorfor"], ["Hvor er sentrum?", "For kula i snora er det *ikke* der snora er festet."], ["Hvilke krefter er virkelige?", "Alt som drar eller dytter, har en avsender. Finn den."], ["Hvilke peker mot sentrum?", "Bare komponenten den veien teller i $\\frac{mv^2}{r}$."], ["Endrer farten seg?", "Bruk energi til å finne $v$ på det stedet du ser på."]], t: "Fire spørsmål før du regner." },
     r`### Huska
 

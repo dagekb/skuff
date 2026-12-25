@@ -66,7 +66,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
 
         I GeoGebra legger du punktene i en liste og bruker RegLin, RegPoly (med graden til slutt), RegEksp eller RegPot.`, navn: "Regresjon" },
       { eks: D`Punktene er $(0, 2)$, $(1, 3)$ og $(2, 7)$. Hvilken linje er best: $y=2x+2$ eller $y=2,5x+1,5$?`, navn: "To linjer, tre punkter", los: [
-        { t: "Avvikene er målt verdi minus verdien fra linja:", f: tabell([["Punkt", D`$(0, 2)$`, D`$(1, 3)$`, D`$(2, 7)$`, "Sum av kvadratene"], [D`$y=2x+2$`, "0", "−1", "1", D`$0+1+1=2$`], [D`$y=2,5x+1,5$`, "0,5", "−1", "0,5", D`$0,25+1+0,25=1,5$`]]) },
+        { t: "Avvikene er målt verdi minus verdien fra linja:", f: tabell([["Punkt", D`$y=2x+2$`, D`$y=2,5x+1,5$`], [D`$(0, 2)$`, "0", "0,5"], [D`$(1, 3)$`, "−1", "−1"], [D`$(2, 7)$`, "1", "0,5"], ["Sum av kvadratene", "2", "1,5"]]) },
         D`Den andre linja er bedre, enda den første går gjennom ett av punktene. Det er faktisk den beste av alle linjer. (Prøv i GeoGebra.)`] },
       D`### Fødselstallene
       La $t$ være antall år etter 2009. Regresjon på de 17 årene gir
@@ -201,7 +201,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
         **Data.** Jeg bruker konsumprisindeksen fra SSB, tabell 14700. Der finnes totalindeksen og en egen indeks for «Serveringstjenester», som er kafeer, restauranter og lignende. Jeg har hentet månedstallene fra 2001 til 2025 og regnet ut gjennomsnittet for hvert år. Tallene ble hentet i desember 2026.
 
         **Metode.** For hvert år har jeg delt indeksen for servering på totalindeksen og ganget med 100. Jeg kaller det den *relative prisen* $R$. Øker $R$, har servering blitt dyrere sammenlignet med det meste annet. Så har jeg laget en modell med regresjon og derivert den.` },
-      { tab: [["År", "2001", "2005", "2009", "2013", "2017", "2021", "2025"], ["Servering", "42,4", "47,9", "55,8", "64,1", "72,5", "81,6", "100"], ["Alt", "56,4", "59,7", "65,3", "69,6", "76,6", "84,3", "100"], ["R", "75,2", "80,2", "85,5", "92,1", "94,6", "96,8", "100"]], t: "Hvert fjerde år. Alle 25 årene er brukt i utregningene. 2025 = 100." },
+      { tab: [["År", "Servering", "Alt", "R"], ["2001", "42,4", "56,4", "75,2"], ["2005", "47,9", "59,7", "80,2"], ["2009", "55,8", "65,3", "85,5"], ["2013", "64,1", "69,6", "92,1"], ["2017", "72,5", "76,6", "94,6"], ["2021", "81,6", "84,3", "96,8"], ["2025", "100", "100", "100"]], t: "Hvert fjerde år. Alle 25 årene er brukt i utregningene. 2025 = 100." },
       { les: "Resultat", tekst: D`Fra 2001 til 2025 steg prisen på servering med $\frac{100}{42,4}-1\approx 136$ prosent, mens alle prisene samlet steg med $\frac{100}{56,4}-1\approx 77$ prosent. Den relative prisen økte fra 75,2 til 100, altså med 33 prosent.
 
         En rett linje passet dårlig. Avvikene var negative i begynnelsen, positive i midten og negative til slutt. Et andregradspolynom passet bedre, med avvik på høyst 1,9:

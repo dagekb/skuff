@@ -72,8 +72,11 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
         D`Prøve på et tall vi ikke brukte: $N(5)\approx 843$. Det virkelige tallet for 2020 var 853. Feilen er litt over en prosent.`] },
       D`### Se etter ei rett linje
       Øyet er dårlig til å avgjøre om en kurve er eksponentiell. Mange kurver krummer oppover. Men øyet er godt på rette linjer, og logaritmen gjør den ene om til den andre: $\ln(N)=\ln(N_0)+kt$. Plotter vi $\ln(N)$ mot $t$, skal punktene ligge på ei linje med stigningstall $k$.`,
-      { f: graf({ x: [-1, 11], y: [5, 8.5], steg: 1, stegY: .5, b: 420, h: 220, xnavn: "t", ynavn: "ln N", f: [{ f: t => Math.log(256) + .2385 * t, farge: "rod", fra: 0, til: 10.2 }], punkt: pk(SOL.map(Math.log), "bla") }), t: D`De samme tallene, men med $\ln(N)$ på andreaksen. Punktene ligger nesten på ei linje. En svak bølge er likevel synlig.` },
-      D`### Hva sier den deriverte og integralet?
+      { f: graf({ x: [-1, 11], y: [5, 8.5], steg: 1, stegY: 1, b: 420, h: 220, xnavn: "t", ynavn: "ln N", f: [{ f: t => Math.log(256) + .2385 * t, farge: "rod", fra: 0, til: 10.2 }], punkt: pk(SOL.map(Math.log), "bla") }), t: D`De samme tallene, men med $\ln(N)$ på andreaksen. Punktene ligger nesten på ei linje. En svak bølge er likevel synlig.` },
+      D`### Hvorfor ikke 23,85 prosent?
+      I $e$-formen står det 0,2385, men produksjonen øker med 26,9 % i året. Begge tallene er riktige. $k$ er den prosentvise vekstfarten *akkurat nå*: $\frac{N'(t)}{N(t)}=0,2385$. I løpet av året vokser også det som er kommet til, og etter tolv måneder har det blitt $e^{0,2385}-1\approx 0,269$. Det er samme sak som rentesrente. For små tall er forskjellen liten, for $e^k\approx 1+k$. En vekst med $k=0,02$ gir 2,02 % i året.
+
+      ### Hva sier den deriverte og integralet?
       $N'(10)=0,2385\cdot 2779\approx 663$. Enheten er terawattimer per år, *per år*: Produksjonen i 2025 økte så fort at den ett år senere ville vært omtrent 663 høyere om farten holdt seg. Økningen fra 2024 til 2025 var 636, så det stemmer godt.
 
       Integralet $\int_0^{10}256e^{0,2385t}\,dt=\frac{256}{0,2385}\left(e^{2,385}-1\right)\approx 10\,600$ er et anslag på all strøm solceller laget i løpet av de ti årene. Trapesmetoden på tallene i tabellen gir 10 610.
@@ -116,7 +119,9 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
         D`Vekstfarten var da $\frac{0,447\cdot 100}{4}\approx 11,2$ prosentpoeng i året.`,
         D`2025: $N(13)=\frac{100}{1+29,6e^{-5,811}}\approx 91,9$ %.`,
         D`Det virkelige tallet ble 95,9 % (Norsk elbilforening). Modellen var fire prosentpoeng for forsiktig.`] },
-      D`### Hvem bestemmer taket?
+      D`Beviset gir oss også en ny rett linje å se etter. Steg 3 sier at $\ln\left(\frac{N}{B-N}\right)=kt-\ln(a)$. Vet vi hva $B$ er, kan vi regne ut venstresiden for hver måling og se om punktene ligger på linje. For elbilene gjør de omtrent det. Avvikene er størst i 2014 og 2015, da salget gikk raskere enn kurven.
+
+      ### Hvem bestemmer taket?
       Vi satte $B=100$ fordi vi vet hva en prosentandel er. Lar vi programmet velge $B$ fritt, får vi omtrent 109. Kurven passer da litt bedre med punktene, men den lover en framtid der 109 av 100 nye biler er elbiler. Regresjonen vet ikke hva tallene betyr. Det gjør du.
 
       Legg også merke til hva modellen *ikke* sier. Den forklarer ikke avgiftsfritak, bedre batterier eller flere ladestasjoner. De som bestemte reglene, visste om dem. Kurven beskriver resultatet, og hadde Stortinget endret avgiftene brått i 2018, ville den ikke visst noe om det.
@@ -165,7 +170,7 @@ BOKER["matte-r2"].mer = [...(BOKER["matte-r2"].mer || []), () => [
       ### 6. Prøv den på noe nytt
       Så kommer prøven. Fra mars til oktober 2026 treffer modellen innenfor 0,7 gigawatt. Den har aldri sett de tallene, så det er bra. Men i januar og februar bommer den med 2,4 og 2,6. Hva skjedde? Statnett meldte om rekordforbruk 7. januar og forklarte det med kulden, og ifølge NVE var det 6 til 9 grader kaldere enn normalt i hele landet i den andre uka av året. Modellen kjenner datoen og ikke været.
 
-      Et avvik på 2,5 gigawatt høres kanskje lite ut. Over en måned er det omtrent 1,8 terawattimer, og i januar betaler folk mer for strømmen enn ellers. I november 2026 er avviket 1,3. Tre av de elleve månedene har altså store positive avvik, og ingen har store negative. Da bør vi også spørre om forbruket er i ferd med å øke, slik at likevektslinja burde stige litt fra år til år. Ett år med data kan ikke svare på det heller.
+      Et avvik på 2,5 gigawatt høres kanskje lite ut. Over en måned er det omtrent 1,8 terawattimer. I november 2026 er avviket 1,3. Tre av de elleve månedene har altså store positive avvik, og ingen har store negative. Da bør vi også spørre om forbruket er i ferd med å øke, slik at likevektslinja burde stige litt fra år til år. Ett år med data kan ikke svare på det heller.
 
       ### 7. Vurder, og si hva du ville gjort videre
       Modellen er god til å beskrive et *vanlig* år. Den kan brukes til å anslå energien gjennom et år og hvor mye som må spares til vinteren. Den må ikke brukes til å avgjøre hvor kraftige ledninger som trengs, for det er de kalde dagene som bestemmer det, og dem glatter månedsgjennomsnittet ut. Neste skritt ville vært å ta med temperaturen som en egen variabel, og flere år, så vi kan skille mellom et kaldt år og en varig endring.`,

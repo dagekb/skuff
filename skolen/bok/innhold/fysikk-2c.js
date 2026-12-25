@@ -216,7 +216,7 @@ $v_2 = \frac{0,60}{34,4} \cdot 53,9 = 0,94$ km/s.` },
 Et hopp på 40 cm på jorda krever $v = \sqrt{2 \cdot 9,81 \cdot 0,40} = 2,8$ m/s. Du ville altså forsvunnet for godt ved et lite hopp.
 Farten i sirkelbane langs bakken er $\frac{0,53}{\sqrt{2}} = 0,37$ m/s, saktere enn vanlig gange. Du ville gått i bane, eller mistet bakken ved første skritt.` }
   ] },
-  { navn: "Baner med program", ferd: ["fy2-banekode"], km: "KM5120 KM5116", antall: [1, 1, 0, 1, 0], inn: [
+  { navn: "Baner med program", ferd: ["fy2-banekode"], km: "KM5120 KM5116", antall: [1, 1, 1, 1, 0], inn: [
     r`Sirkler og ellipser klarer vi med formler. Men hva om satellitten får et dytt midt i banen, møter litt luft, eller blir dratt av både jorda og månen? Da gjør vi som med fotballen: små steg.
 
 Bare kraften er ny. Legg jorda i origo. Akselerasjonen har størrelsen $\frac{GM}{r^2}$ og peker mot origo. Retningen dit er $-\frac{x}{r}$ og $-\frac{y}{r}$, så

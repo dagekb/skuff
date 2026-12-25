@@ -1,5 +1,5 @@
 /* Biologi 1, kapittel 8: Sykdom og forsvar.
-   Ekte: flokkimmunitetsterskelen 1 - 1/R0 (regnet ut med skript: R0 2 -> 50 %, 5 -> 80 %, 7 -> 86 %, 12 -> 92 %, 18 -> 94 %),
+   Ekte: flokkimmunitetsterskelen 1 - 1/R0 (regnet ut med skript: R0 1,3 -> 23 %, 2 -> 50 %, 5 -> 80 %, 7 -> 86 %, 12 -> 92 %, 18 -> 94 %; sesonginfluensa oppgis oftest med R0 1,3-2),
    vCJS: 178 tilfeller i Storbritannia 1995-2023, siste i 2016, aldri påvist i Norge; sporadisk CJS 0,5-2 per million per år, 4-11 meldt i Norge årlig (FHI),
    skrantesjuke er ikke dokumentert overført til menneske, og VKM har vurdert risikoen som svært lav (2017 og senere),
    barnevaksinasjonsprogrammet verner mot 12 sykdommer (FHI 2026), NORM/NORM-VET 2025 og WHO. */
@@ -45,11 +45,11 @@ Hele dette kapitlet handler om hvordan smitte sprer seg og nedkjempes. Underveis
   ],
   del: [
   { navn: "Virus", ferd: ["bi1-virus"], km: "KM6297", antall: [2, 1, 1, 1, 1], inn: [
-    `Et virus er arvestoff i en proteinkappe. Det har ingen ribosomer, ingen stoffskifte og ingen egen evne til å lage noe.`,
+    `Et virus er arvestoff i en proteinkappe. Det har ingen ribosomer, ikke noe stoffskifte og ingen egen evne til å lage noe.`,
     { f: F.bilde("virus", { navn: true }), t: "Arvestoff inne i et kapsid. Noen virus har i tillegg en hinne av fett fra verten." },
     `### Levende eller ikke?
 
-Virus har arvestoff, de utvikler seg ved mutasjon og seleksjon, og de er tilpasset vertene sine. Men de kan ikke lage energi, og de kan ikke formere seg uten en celle.
+Virus har arvestoff, de utvikler seg ved mutasjon og seleksjon, og de er tilpasset vertene sine. Men de kan ikke skaffe seg energi selv, og de kan ikke formere seg uten en celle.
 
 De fleste biologer regner dem derfor ikke som levende. Det viktige er ikke hva man kaller dem, men hvordan de virker: De er parasitter inne i celler.`,
     { tab: [["", "Virus", "Bakterie"], ["celle", "nei", "ja"], ["ribosomer", "nei", "ja"], ["størrelse", "20–300 nm", "1–5 µm"], ["antibiotika", "virker ikke", "virker ofte"]] },
@@ -87,7 +87,7 @@ Av og til skjer noe større: To influensavirus infiserer samme dyr og bytter arv
 
 De fleste nye virussykdommer hos mennesker kommer fra dyr. Det kalles **zoonoser**.
 
-Grunnen er enkel: Et virus som er godt tilpasset en vert, har som regel liten grunn til å skifte. Men når mennesker og dyr kommer tett på hverandre, og når viruset muterer ofte, kan et overflateprotein tilfeldigvis passe godt nok til en reseptor hos den nye arten.
+Et virus som er godt tilpasset én vert, formerer seg godt der, og varianter som i tillegg passer til en annen art, oppstår sjelden. Men når mennesker og dyr kommer tett på hverandre, og når viruset muterer ofte, kan et overflateprotein tilfeldigvis passe godt nok til en reseptor hos den nye arten.
 
 Da er det to hindre igjen. Viruset må klare å formere seg i den nye verten, og det må klare å komme videre til neste individ. Mange smitteoverføringer stopper på det siste punktet: Én person blir syk, og der stopper det.
 
@@ -107,7 +107,7 @@ Legg merke til formen på kurvene. Med R = 2 er det 1 smittet i runde 0 og 64 i 
     { grad: 2, sp: "Sett virusformeringen i riktig rekkefølge: sammensetting, feste til reseptor, utslipp, kopiering, inngang i cellen.", svar: "Feste til reseptor, inngang i cellen, kopiering, sammensetting, utslipp." },
     { grad: 3, sp: "Forklar hvorfor influensavaksinen må fornyes hvert år, mens meslingvaksinen varer i mange år.", svar: "Influensaviruset er et RNA-virus som kopierer arvestoffet med mange feil. Overflateproteinene endrer seg litt hvert år, og antistoffene fra i fjor passer da dårligere. Vaksinen må oppdateres til de variantene som er i omløp.\nMeslingviruset endrer overflaten sin svært lite. Antistoffene og hukommelsescellene som dannes, passer derfor like godt mange år senere." },
     { grad: 4, sp: "Et virus har R = 1,1. En kommune innfører tiltak som senker R til 0,9. Forklar hvorfor denne lille endringen har stor betydning, og hva som kan gjøre at utbruddet likevel ikke stopper.", svar: "Med R over 1 vokser utbruddet i hver runde, og veksten er eksponentiell. Med R under 1 blir hver runde mindre enn den forrige, og utbruddet dør ut av seg selv. Grensen ved 1 er altså et vippepunkt, ikke en jevn skala.\nMed R = 1,1 er det etter 20 runder omkring 6,7 ganger så mange som i starten. Med R = 0,9 er det 0,12 ganger, altså nesten ingen.\nDet som likevel kan hindre at utbruddet stopper: R er et gjennomsnitt. Noen smitter mange flere enn andre, og i grupper med tett kontakt kan R lokalt være høyt selv om snittet er lavt. Dessuten kan tiltak virke en stund og så bli fulgt dårligere, og smitte kan komme inn på nytt utenfra." },
-    { grad: 5, sp: "Hvorfor er det vanskeligere å lage legemidler mot virus enn mot bakterier? Forklar med utgangspunkt i hvordan de to formerer seg.", svar: "Bakterier er celler med egne strukturer vi ikke har: cellevegg av peptidoglykan, egne ribosomer, egne enzymer for DNA-kopiering. Et legemiddel kan angripe disse og skade bakterien uten å skade oss særlig.\nVirus bruker cellens eget maskineri. Ribosomene, aminosyrene og mye av enzymapparatet er vårt. Et stoff som stopper kopieringen av viruset, risikerer derfor å stoppe cellens egen virksomhet.\nDe antivirale midlene som finnes, retter seg mot de få trinnene som er virusets egne: festingen til reseptoren, revers transkriptase hos retrovirus, eller enzymer som setter sammen virusdelene. De må i tillegg gis tidlig, før viruset har rukket å formere seg mye.\nDet er også grunnen til at forebygging med vaksine ofte er mer effektivt mot virussykdommer enn behandling." }
+    { grad: 5, sp: "Hvorfor er det vanskeligere å lage legemidler mot virus enn mot bakterier? Forklar med utgangspunkt i hvordan de to formerer seg.", svar: "Bakterier er celler med egne strukturer vi ikke har: cellevegg av peptidoglykan, egne ribosomer, egne enzymer for DNA-kopiering. Et legemiddel kan angripe disse og skade bakterien uten å skade oss særlig.\nVirus bruker cellens eget maskineri. Ribosomene, aminosyrene og mye av enzymapparatet er vårt. Et stoff som stopper kopieringen av viruset, risikerer derfor å stoppe cellens egen virksomhet.\nDe antivirale midlene som finnes, retter seg mot de få trinnene som er virusets egne: festingen til reseptoren, revers transkriptase hos retrovirus, eller virusets egne enzymer, for eksempel proteasen som klipper lange proteinkjeder til ferdige virusdeler. De må i tillegg gis tidlig, før viruset har rukket å formere seg mye.\nDet er også grunnen til at forebygging med vaksine ofte er mer effektivt mot virussykdommer enn behandling." }
   ] },
 
   { navn: "Bakterier og andre mikrober", ferd: ["bi1-bakterier"], antall: [2, 1, 1, 1, 1], inn: [
@@ -230,7 +230,7 @@ Her er en av de tydeligste forskjellene mellom prionsykdom og alt annet i dette 
 
 Immunforsvaret kjenner igjen det som er fremmed. Et prion er ikke fremmed. Det er kroppens eget protein, bare brettet feil. Det er ingen ny aminosyrerekke å kjenne igjen, og nesten ingenting å lage antistoff mot.
 
-Derfor gir prionsykdom ingen betennelse, ingen feber og ingen immunrespons som kan måles. Det er også derfor det ikke finnes noen vaksine, og hvorfor man ikke kan se på et blodprøvesvar at dyret er smittet.
+Derfor gir prionsykdom ikke den vanlige betennelsen, ingen feber og ikke noe antistoffsvar som kan måles. Inne i hjernevevet skjer det likevel noe: støttecellene svulmer opp og formerer seg, og det er en av forandringene patologen leter etter. Men det er en lokal reaksjon i vevet, ikke et svar som kan måles i en blodprøve. Det er også grunnen til at det ennå ikke finnes noen virksom vaksine, og til at man ikke kan se på et blodprøvesvar at dyret er smittet.
 
 Prionet går i tillegg inn i lymfevevet, altså midt i forsvarsapparatet, og bruker det som formeringssted. Det er en sykdom som bruker forsvaret som vertshus.`,
     { feil: "Betennelse er alltid noe galt som må stoppes.", rett: "Betennelse er en nødvendig del av forsvaret og av tilhelingen. Problemet er betennelse som er for kraftig, eller som ikke gir seg. Derfor brukes betennelsesdempende midler med omtanke, ikke rutinemessig." },
@@ -254,7 +254,7 @@ Prionet går i tillegg inn i lymfevevet, altså midt i forsvarsapparatet, og bru
 
 **Delvaksiner** inneholder ett protein eller et giftstoff som er gjort ufarlig (stivkrampe). De er svært trygge.
 
-**mRNA-vaksiner** gir cellene oppskriften på ett protein. mRNA-et ligger i en fettdråpe som smelter sammen med cellemembranen, ribosomene lager proteinet, og immunforsvaret lærer det å kjenne. mRNA-et går ikke inn i cellekjernen, endrer ikke DNA-et og brytes ned i løpet av kort tid.
+**mRNA-vaksiner** gir cellene oppskriften på ett protein. mRNA-et ligger i en liten fettdråpe som cellen tar inn i en blære, og derfra slipper mRNA-et ut i cellen. Ribosomene lager proteinet, og immunforsvaret lærer det å kjenne. mRNA-et går ikke inn i cellekjernen, endrer ikke DNA-et og brytes ned i løpet av kort tid.
 
 ### Flokkimmunitet`,
     { f: flokkfig(), t: "Samme smitte i to grupper. Når få er mottakelige, finner den ikke nye verter." },
@@ -267,7 +267,7 @@ Hvor mange som må være immune, kan regnes ut:
 $$\\text{terskel} = 1 - \\frac{1}{R_0}$$
 
 $R_0$ er hvor mange én smittet i gjennomsnitt smitter i en befolkning der ingen er immune.`,
-    { tab: [["Sykdom", "R₀", "Terskel"], ["influensa", "2", "50 %"], ["polio", "5–7", "80–86 %"], ["difteri", "6–7", "83–86 %"], ["meslinger", "12–18", "92–94 %"]], t: "R₀ er anslag. Tallet varierer mellom befolkninger og situasjoner, og terskelen varierer med det." },
+    { tab: [["Sykdom", "R₀", "Terskel"], ["influensa", "1,3–2", "23–50 %"], ["polio", "5–7", "80–86 %"], ["difteri", "6–7", "83–86 %"], ["meslinger", "12–18", "92–94 %"]], t: "R₀ er anslag. Tallet varierer mellom befolkninger og situasjoner, og terskelen varierer med det." },
     `Dette er grunnen til at kravene er så ulike. Meslinger er blant de mest smittsomme sykdommene som finnes, og derfor må nesten alle være immune. Faller dekningen fra 95 til 90 %, er det nok til at utbrudd kan oppstå igjen.
 
 ### I Norge
@@ -318,7 +318,7 @@ Et antibiotikum må treffe noe bakterier har, og som vi ikke har.`,
     { f: F.bilde("resistens", { navn: true }), t: "Medisinen lager ikke resistensen. Den velger den ut." },
     `I en stor gruppe bakterier finnes det av og til én med en mutasjon som gjør at den tåler medisinen. Mutasjonen oppsto tilfeldig, og den oppsto **før** behandlingen.
 
-Når medisinen dreper alle de andre, får denne ene all plassen og all maten. Etter noen timer er avkommet dens i flertall.
+Når medisinen dreper alle de andre, får denne ene all plassen og all maten. Etter noen timer er etterkommerne dens i flertall.
 
 Dette er naturlig seleksjon, i løpet av dager i stedet for årtusener. Og det er verdt å si tydelig: **Medisinen skaper ikke resistensen. Den velger den ut.**
 
@@ -377,7 +377,7 @@ I laboratoriet dyrkes bakterien, og små skiver med ulike midler legges på skå
     `### Den fjerde gruppen
 
 Dette kapitlet har handlet om virus, bakterier, sopp og parasitter. Nordfjella-saken handler om noe som ikke passer inn i noen av dem.`,
-    { tab: [["", "Bakterie", "Virus", "Prion"], ["arvestoff", "ja", "ja", "nei"], ["immunsvar", "ja", "ja", "nei"], ["vaksine mulig", "ofte", "ofte", "nei"], ["drepes av koking", "ja", "ja", "nei"]], t: "Prionet faller utenfor på alle punktene som pleier å hjelpe oss." },
+    { tab: [["", "Bakterie", "Virus", "Prion"], ["arvestoff", "ja", "ja", "nei"], ["immunsvar", "ja", "ja", "nei"], ["vaksine mulig", "ofte", "ofte", "ingen i dag"], ["drepes av koking", "som regel", "ja", "nei"]], t: "Prionet faller utenfor på alle punktene som pleier å hjelpe oss." },
     `Alle verktøyene i dette kapitlet forutsetter noe som ikke finnes hos et prion: et fremmed molekyl å kjenne igjen, en celledeling å stoppe, et arvestoff å ødelegge.
 
 Det eneste som står igjen, er å hindre at smitten kommer dit den ikke er. Det er grunnen til at tiltakene mot skrantesjuke handler om flytting av dyr, om kadaver, om salteplasser og om grenser mellom områder, og ikke om behandling.
@@ -404,7 +404,7 @@ Det er fristende å si at skrantesjuke er kugalskap om igjen. Det er ikke riktig
 
 Kugalskap spredte seg gjennom fôr. Storfe fikk kjøttbeinmel som inneholdt rester av andre dyr, og da fôret ble forbudt, stoppet spredningen. Smitten gikk gjennom et ledd mennesker kontrollerte.
 
-Skrantesjuke spres mellom dyr som lever fritt, gjennom spytt, urin, avføring og et beite ingen kontrollerer. Det er ikke noe ledd å forby.
+Skrantesjuke spres mellom dyr som lever fritt, gjennom spytt, urin, avføring og et beite ingen kontrollerer. Det finnes ikke ett enkelt ledd å forby.
 
 På den andre siden er det forskjeller som trekker motsatt vei. Smitten til mennesker fra storfe gikk gjennom kjøttprodukter der nervevev kunne følge med, i en tid uten testing. I Norge testes felte hjortedyr, og kjøtt fra dyr som har testet positivt, skal ikke spises. Prionet hos hjortedyr er dessuten ikke det samme som prionet hos storfe, og hvor lett et prion krysser en artsgrense, avhenger av hvor likt vertens eget protein er.
 
@@ -420,7 +420,7 @@ At den samme sykdommen kan oppstå spontant, arves og smitte, er uvanlig, og det
     { tab: [["Vet", "Vet ikke", "Må velge"], ["Kugalskap smittet til menneske.", "Kan skrantesjuke gjøre det?", "Skal alle felte dyr testes?"], ["Ingen slik smitte er dokumentert.", "Hvor mye smitte tåler et menneske?", "Hva skal jegere få lov til å bruke kjøttet til?"], ["Prionet overlever vanlig varmebehandling.", "Hvor lenge ligger smitten i et beite?", "Hvor lenge skal et område være uten dyr?"]], t: "Tavla, om risiko man ikke kan måle." }
   ], oppg: [
     { grad: 1, sp: "Virus, bakterie eller ingen av delene?\na) influensa\nb) salmonellose\nc) skrantesjuke\nd) stivkrampe", svar: "a) Virus.\nb) Bakterie.\nc) Ingen av delene, det er et prion.\nd) Bakterie (sykdommen skyldes et giftstoff fra bakterien)." },
-    { grad: 2, sp: "Hvorfor finnes det ingen vaksine mot prionsykdommer?", svar: "En vaksine virker ved at immunforsvaret lærer å kjenne igjen noe fremmed. Prionet er kroppens eget protein, bare brettet feil, og har samme aminosyrerekke som det normale. Det er derfor ikke noe fremmed antigen å lage hukommelse mot." },
+    { grad: 2, sp: "Hvorfor finnes det ingen virksom vaksine mot prionsykdommer?", svar: "En vaksine virker ved at immunforsvaret lærer å kjenne igjen noe fremmed. Prionet er kroppens eget protein, bare brettet feil, og har samme aminosyrerekke som det normale. Det er derfor ikke noe fremmed antigen å lage hukommelse mot. Det forskes på vaksiner som skal få immunforsvaret til å reagere på den feilbrettede formen alene, men ingen av dem virker godt nok til å brukes." },
     { grad: 3, sp: "Sammenlign hvordan en bakterieinfeksjon, en virusinfeksjon og en prionsykdom bekjempes eller ikke bekjempes av kroppen.", svar: "Bakterieinfeksjon: ytre sperrer stopper det meste, fagocytter spiser bakterier, antistoffer merker og nøytraliserer dem, og giftstoffer kan nøytraliseres. Antibiotika kan hjelpe.\nVirusinfeksjon: antistoffer fanger frie virus mellom celler, og T-drepeceller dreper infiserte celler innenfra. Hukommelse gir beskyttelse ved neste møte. Antivirale midler finnes mot noen virus.\nPrionsykdom: ingen av delene virker. Forsvaret oppfatter ikke prionet som fremmed, det finnes ingen celle å drepe og ingen formering å stoppe. Kroppen har ingen forsvarslinje mot det, og det finnes ingen behandling." },
     { grad: 4, sp: "Forklar hvorfor rådet om ikke å spise kjøtt fra dyr som har testet positivt, er fornuftig selv om risikoen vurderes som svært lav.", svar: "Vurderingen «svært lav risiko» betyr ikke «ingen risiko». Den bygger på at det ikke er dokumentert smitte til mennesker, men dokumentasjonen dekker få år, og prionsykdommer har svært lang inkubasjonstid. Fravær av påviste tilfeller er derfor et svakere bevis enn det ser ut som.\nI tillegg finnes det ett kjent eksempel på at en prionsykdom krysset artsgrensen, nemlig kugalskap.\nAvveiningen er usymmetrisk: Kostnaden ved å la være å spise kjøttet fra et positivt dyr er liten, mens konsekvensen hvis man tar feil, er en dødelig sykdom uten behandling.\nDet er dette som er føre-var-resonnementet: Når usikkerheten er stor og konsekvensen alvorlig, lar man usikkerheten telle i den forsiktige retningen." },
     { grad: 5, sp: "Et nytt smittestoff dukker opp hos et dyr i Norge. Hvilke spørsmål må besvares, og i hvilken rekkefølge, for å vite hvor alvorlig det er? Bruk minst fem av begrepene fra dette kapitlet.", svar: "Eksempel på rekkefølge:\n1. Hva er det? Virus, bakterie, sopp, parasitt eller prion. Det avgjør alt videre, blant annet om antibiotika eller vaksine er aktuelt.\n2. Hvordan smitter det? Direkte kontakt, luft, mat, vann, vektorer eller miljø. Smittevei bestemmer hvilke tiltak som kan virke.\n3. Hvor stort er R₀? Under 1 dør utbruddet ut av seg selv, over 1 vokser det.\n4. Hvor lang er inkubasjonstiden, og skiller dyret ut smitte før det blir sykt? Et smittestoff som skilles ut i symptomfri fase, er mye vanskeligere å stoppe.\n5. Hvilke arter kan det smitte? Reseptorer og proteinlikhet avgjør artsgrensen, og en zoonose er mer alvorlig.\n6. Overlever det i miljøet? Sporer og prioner gjør det, og da må tiltakene vare lenger.\n7. Finnes det behandling eller vaksine? Hvis ikke, står bare forebygging igjen.\nFor skrantesjuke er svarene på 4, 6 og 7 ugunstige: lang inkubasjonstid med utskilling av smitte, smittestoff som blir liggende i miljøet, og verken behandling eller vaksine." }

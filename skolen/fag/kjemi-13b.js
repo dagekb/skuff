@@ -87,7 +87,7 @@ NH3(g) # 193 # -46
 CH4(g) # 186 # -75
 C(s) # 6 # 0
 HCl(g) # 187 # -92
-CaCO3(s) # 93 # -1207
+CaCO3(s) # 93 # -1208
 CaO(s) # 40 # -635
 SO2(g) # 248 # -297
 SO3(g) # 257 # -396
@@ -235,8 +235,8 @@ lag({
     { t: "Regelen er enkel: er **ΔG negativ**, er reaksjonen spontan. Er den positiv, går reaksjonen motsatt vei. Er den **null**, er det likevekt.", f: F.tabell([["ΔG", "Betyr"], ["ΔG < 0", "spontan"], ["ΔG = 0", "likevekt"], ["ΔG > 0", "ikke spontan"]]) },
     { t: "Bruk modellen. Sett Δ*H* og Δ*S* til positive verdier, og dra opp temperaturen. Når blir reaksjonen spontan? Prøv så med begge negative.", f: F.sim("gibbsenergi") },
     { t: "Det finnes fire muligheter. Har Δ*H* og Δ*S* **ulikt fortegn**, bestemmer ikke temperaturen noe. Har de **samme fortegn**, blir det en temperatur der reaksjonen snur.", f: F.tabell([["ΔH", "ΔS", "Spontan"], ["−", "+", "alltid"], ["+", "−", "aldri"], ["+", "+", "når det er varmt"], ["−", "−", "når det er kaldt"]]) },
-    { t: `Eksempel: Kalkstein, ${kjem("CaCO3")}, blir til brent kalk og karbondioksid i en ovn. Δ*H*° = 178 kJ og Δ*S*° = 161 J/K. **Gjør om entropien til kJ/K**, ellers blir svaret helt feil.`, f: steg([["ΔG° = 178 - 298 \\cdot 0,161"], ["= 130\\text{ kJ}", "ikke spontan ved 25 °C"], ["T = \\frac{178\\,000}{161} = 1110\\text{ K}", "her blir ΔG° null, omtrent 830 °C"]]) },
-    { t: "Grafen viser det samme. Linjen starter i Δ*H* når *T* = 0, og heller nedover når Δ*S* er positiv. Der den krysser nullinjen, snur reaksjonen.", f: F.gibbs({ dH: 178, dS: 161, T: 1200, til: 1600 }) },
+    { t: `Eksempel: Kalkstein, ${kjem("CaCO3")}, blir til brent kalk og karbondioksid i en ovn. Δ*H*° = 179 kJ og Δ*S*° = 161 J/K. **Gjør om entropien til kJ/K**, ellers blir svaret helt feil.`, f: steg([["ΔG° = 179 - 298 \\cdot 0,161"], ["= 131\\text{ kJ}", "ikke spontan ved 25 °C"], ["T = \\frac{179\\,000}{161} = 1110\\text{ K}", "her blir ΔG° null, omtrent 840 °C"]]) },
+    { t: "Grafen viser det samme. Linjen starter i Δ*H* når *T* = 0, og heller nedover når Δ*S* er positiv. Der den krysser nullinjen, snur reaksjonen.", f: F.gibbs({ dH: 179, dS: 161, T: 1200, til: 1600 }) },
     { t: "Δ*G*° henger også sammen med likevektskonstanten. En negativ Δ*G*° gir *K* større enn 1, altså mest produkter. *R* er gasskonstanten, 8,31 J/(K·mol).", f: steg([["ΔG° = -R \\cdot T \\cdot \\ln K"], ["\\ln K = \\frac{-ΔG°}{R \\cdot T}"], ["K = e^{\\frac{-ΔG°}{R \\cdot T}}"]]) },
     { t: "Husk: **negativ ΔG betyr spontan, men ikke nødvendigvis rask**. Diamant kan bli til grafitt av seg selv, men det tar uendelig lang tid. Farten bestemmes av aktiveringsenergien." }
   ],
@@ -265,7 +265,7 @@ koblet reaksjon # spontan reaksjon som driver en annen som ikke er spontan`,
 4 # Δ*G* og Δ*G*° er ikke det samme. Hva er forskjellen? # Δ*G* gjelder de konsentrasjonene vi har akkurat nå # Δ*G* gjelder bare for gasser | Δ*G*° er alltid null ved likevekt | Δ*G*° gjelder bare når det er kaldt # Δ*G*° er en fast verdi ved standardtilstand. Ved likevekt er Δ*G* = 0, mens Δ*G*° gir *K*. # Hva betyr tegnet °?
 4 # Plast er laget av små molekyler med negativ Δ*H* og negativ Δ*S*. Hva kan skje ved høy temperatur? # Polymeren kan spaltes til monomerer igjen # Polymeren blir enda lengre og sterkere | Polymeren får høyere *K* for å dannes | Ingenting, for binding er for alltid # Når *T* er høy nok, blir Δ*G* for dannelsen positiv. Da går reaksjonen baklengs. Det utnyttes i kjemisk gjenvinning. # Hvilken vei er spontan når T er stor?
 5 # ln *K* ble plottet mot 1/*T* og ga en rett linje som stiger mot høyre. Hva forteller det? # Reaksjonen er eksoterm # Reaksjonen er endoterm | Entropien er null | *K* er uavhengig av temperaturen # Mot høyre er 1/*T* større, altså kaldere. *K* øker når det blir kaldere, og da er reaksjonen eksoterm. # Er høy 1/T varmt eller kaldt?
-5 # En elev regner ut Δ*G* = 178 − 298 · 161 = −47 800 kJ. Hvordan burde eleven sett at det er galt? # Tallet er urimelig stort for en reaksjon # Svaret har feil enhet, det skulle vært K | Δ*G* kan aldri være negativ | 298 K er for høy temperatur # Reaksjoner har typisk titalls til noen tusen kJ. Entropien var i J/K og måtte deles på 1000. Riktig svar er +130 kJ. # Er størrelsen rimelig?
+5 # En elev regner ut Δ*G* = 179 − 298 · 161 = −47 800 kJ. Hvordan burde eleven sett at det er galt? # Tallet er urimelig stort for en reaksjon # Svaret har feil enhet, det skulle vært K | Δ*G* kan aldri være negativ | 298 K er for høy temperatur # Reaksjoner har typisk titalls til noen tusen kJ. Entropien var i J/K og måtte deles på 1000. Riktig svar er +131 kJ. # Er størrelsen rimelig?
 5 # Et stoff kan finnes i to krystallformer. A → B har Δ*H* = +2 kJ/mol og Δ*S* = +7 J/(K·mol). Hvilken form er mest stabil ved 25 °C? # B, for *T* er over 286 K # A, for *T* er under 286 K | A, for reaksjonen er endoterm | de er like stabile ved alle temperaturer # 2000 : 7 = 286 K, altså 13 °C. Over den er omdanningen til B spontan. Slik kan tinn endre form når det blir kaldt. # Finn temperaturen der ΔG er null.`,
   T: [{ sp: "Når er en reaksjon av denne typen spontan?", kurver: ["Alltid", "Aldri", "Når det er varmt", "Når det er kaldt"], enkel: true, fra: 2, til: 5, hint: "Tenk på ΔG = ΔH − TΔS. Hva skjer med siste ledd når T er stor?", ting: R`0 # Eksoterm, og det dannes mer gass # Begge leddene gjør ΔG negativ # 1
 0 # ΔH = −196 kJ og ΔS = +125 J/K # Slik er det for ~2 H2O2 -> 2 H2O + O2~ # 1
@@ -274,7 +274,7 @@ koblet reaksjon # spontan reaksjon som driver en annen som ikke er spontan`,
 1 # ΔH = +286 kJ og ΔS = −137 J/K # Slik er det for ~3 O2 -> 2 O3~ # 2
 1 # ΔH > 0 og ΔS < 0 # Den kan bare drives av energi utenfra # 1
 2 # Smelting av et fast stoff # Det krever varme og gir mer frihet # 1
-2 # Spalting av kalkstein: ΔH = +178 kJ og ΔS = +161 J/K # Det skjer i en ovn # 1
+2 # Spalting av kalkstein: ΔH = +179 kJ og ΔS = +161 J/K # Det skjer i en ovn # 1
 2 # Fordamping av en væske # Over kokepunktet er den spontan ved 1 bar # 1
 2 # ΔH > 0 og ΔS > 0 # Entropien vinner når T er stor # 1
 3 # Vann som fryser # ΔH og ΔS er begge negative # 1

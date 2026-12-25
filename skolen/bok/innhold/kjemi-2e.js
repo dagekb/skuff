@@ -19,7 +19,7 @@ Salpetersyre er en sterk syre. Alt i den er enkelt: Hvert molekyl gir fra seg pr
   del: [
   { navn: "Syrer som holder igjen", ferd: ["kj2-svaksyre"], km: "KM6213 KM6239", antall: [1, 1, 1, 1, 1], inn: [
     `Lag to løsninger med 0,10 mol syre per liter, én av saltsyre og én av etansyre. Den første har pH 1,0. Den andre har 2,9. Det er like mange syremolekyler i begge, men i etansyren har bare ett av åtti gitt fra seg protonet sitt.`,
-    { f: prot(), t: "Like mye syre i begge. Forskjellen er hvor mange som er delt." },
+    { f: prot(), t: "Like mye syre i begge. Forskjellen er hvor mange som er delt. (Tegningen viser ett av tolv. I virkeligheten er det ett av åtti.)" },
     `Protolysen av en svak syre er en likevekt, og da har du allerede verktøyet. Sett opp massevirkningsloven, og la vannet være ute, for det er løsemiddelet:
 
 $$\\text{HA} + \\text{H}_2\\text{O} \\,\\text{⇌}\\, \\text{A}^- + \\text{H}_3\\text{O}^+$$ $$K_a = \\dfrac{[\\text{A}^-] \\cdot [\\text{H}_3\\text{O}^+]}{[\\text{HA}]}$$
@@ -40,7 +40,7 @@ $$K_a = \\dfrac{x^2}{c} \\Rightarrow x = \\sqrt{K_a \\cdot c}$$`,
 
 ### Hvorfor er noen syrer sterkere enn andre?
 
-En syre er sterk når den har det *godt uten protonet*. Ta etansyre og bytt ett H-atom i CH₃ med klor. Klor er elektronegativt og trekker elektroner til seg gjennom molekylet. Da fordeles den negative ladningen på A⁻ over et større område, ionet blir mer stabilt, og pKₐ faller fra 4,76 til 2,9. Kloretansyre er altså nesten hundre ganger så sterk. Samme tankegang forklarer hvorfor etansyre er en syre, mens etanol nesten ikke er det: I etanation deler to oksygenatomer på ladningen. I etanol måtte ett bære den alene.
+En syre er sterk når den har det *godt uten protonet*. Ta etansyre og bytt ett H-atom i CH₃ med klor. Klor er elektronegativt og trekker elektroner til seg gjennom molekylet. Da fordeles den negative ladningen på A⁻ over et større område, ionet blir mer stabilt, og pKₐ faller fra 4,76 til 2,9. $K_a$ er altså rundt 80 ganger så stor for kloretansyre. Samme tankegang forklarer hvorfor etansyre er en syre, mens etanol nesten ikke er det: I etanation deler to oksygenatomer på ladningen. I etanol måtte ett bære den alene.
 
 ### Den andre halvdelen av paret
 
@@ -75,7 +75,7 @@ Ta uttrykket for Kₐ, løs det for [H₃O⁺], og ta −lg på begge sider. Da 
 - Ti ganger så mye base gir pH = pKₐ + 1.
 - Bufferen virker i området pKₐ ± 1.
 - I brøken kan du bruke stoffmengder, for volumet er det samme.`, navn: "Bufferlikningen" },
-    { f: diagram({ x: [0, 100, 20], y: [0, 8, 2], xn: "mmol HCl tilsatt til 1 L", yn: "pH", b: 600, h: 310, serier: [{ p: [[0, 7], [.1, 4], [.3, 3.52], [1, 3], [2, 2.7], ...pk(4, 100, 4, v => -lg(v / 1000))], glatt: false, f: BLA, navn: "rent vann", sted: [99, 1.55], a: "end" }, { p: [...pk(0, 96, 4, v => 4.76 + lg((100 - v) / (100 + v))), [98, 2.77], [99.2, 2.41], [100, 2.24]], glatt: false, f: ROD, navn: "0,10 mol/L etanat og 0,10 mol/L etansyre", sted: [18, 5.25], a: "start" }], alt: "pH i rent vann faller straks til under 3 og videre til 1. pH i bufferen synker sakte fra 4,76 til omtrent 4 før den stuper ved 100 millimol" }), t: "Bufferen holder til nesten all basen er brukt opp. Så gir den etter på en gang." },
+    { f: diagram({ x: [0, 100, 20], y: [0, 8, 2], xn: "mmol HCl tilsatt til 1 L", yn: "pH", b: 600, h: 310, serier: [{ p: [[0, 7], [.1, 4], [.3, 3.52], [1, 3], [2, 2.7], ...pk(4, 100, 4, v => -lg(v / 1000))], glatt: false, f: BLA, navn: "rent vann", sted: [99, 1.55], a: "end" }, { p: pk(0, 100, 2, v => { const Ka = 10 ** -4.76; let a = 0, b = 7; for (let i = 0; i < 40; i++) { const m = (a + b) / 2, h = 10 ** -m; if (.1 + h - v / 1000 - .2 * Ka / (Ka + h) > 0) a = m; else b = m; } return a; }), glatt: false, f: ROD, navn: "0,10 mol/L etanat og 0,10 mol/L etansyre", sted: [18, 5.25], a: "start" }], alt: "pH i rent vann faller straks til under 3 og videre til 1. pH i bufferen synker sakte fra 4,76 til 3,8 ved 80 millimol, og så stadig brattere til 2,7 ved 100 millimol" }), t: "Bufferen holder til nesten all basen er brukt opp. Så gir den etter på en gang." },
     { eks: "En buffer inneholder 0,30 mol NH₄⁺ og 0,20 mol NH₃. pKₐ = 9,25.\n\na) Finn pH.\n\nb) Det tilsettes 0,050 mol NaOH. Finn ny pH.", navn: "Først reaksjonen, så likningen", los: ["**a)** Basen er NH₃. $\\text{pH} = 9{,}25 + \\lg \\dfrac{0{,}20}{0{,}30} = 9{,}25 - 0{,}18 = 9{,}07$.", "**b) Først** reagerer alt OH⁻ med syren: NH₄⁺ + OH⁻ → NH₃ + H₂O. Da er det 0,30 − 0,050 = 0,25 mol NH₄⁺ og 0,20 + 0,050 = 0,25 mol NH₃.", "**Så** likningen: $\\text{pH} = 9{,}25 + \\lg 1 = 9{,}25$.", "**Vurdering:** pH steg med 0,18. I en liter rent vann ville den samme mengden gitt pH 12,7."] },
     `Hvor mye syre eller base en buffer tåler, heter **bufferkapasiteten**. Den avhenger av hvor *mye* det er av paret, ikke av pH. Fortynner du en buffer med like mye vann, blir forholdet mellom base og syre det samme, og pH også. Men kapasiteten er halvert per liter, for det er halvparten så mange molekyler til å ta støyten.
 

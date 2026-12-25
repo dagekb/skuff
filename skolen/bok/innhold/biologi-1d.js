@@ -10,14 +10,14 @@ const gevirtid = () => { const x0 = 86, b = 536, w = b / 12, y1 = 70, y2 = 132, 
   const rad = (y, l) => l.map(([a, n, f, t]) => R(x0 + a * w, y, n * w, h, f, 4, 1.6) + (t ? TX(x0 + (a + n / 2) * w, y + 26, t, { s: 16 }) : "")).join("");
   return fig(640, 210, MND.map((m, i) => TX(x0 + (i + .5) * w, 46, m, { s: 15, f: "#5a6275" }) + strek(`M${(x0 + i * w).toFixed(1)} 54V180`, "#d5dbe6", 1)).join("")
     + TX(78, y1 + 26, "bukk", { s: 18, a: "end" }) + TX(78, y2 + 26, "simle", { s: 18, a: "end" })
-    + rad(y1, [[3, 4.5, "#dcead4", "geviret vokser"], [7.5, .7, "#f3c969", ""], [8.2, 1.8, "#f6dccb", "brunst"], [11, 1.6, "#e9edf2", "felles"]])
+    + rad(y1, [[3, 4.5, "#dcead4", "geviret vokser"], [7.5, .7, "#f3c969", ""], [8.4, 1.2, "#f6dccb", "brunst"], [11, 1, "#e9edf2", "felles"], [0, 1, "#e9edf2", ""]])
     + rad(y2, [[4.4, 4.6, "#dcead4", "geviret vokser"], [9, 3, "#f6dccb", "har gevir"], [0, 4.4, "#f6dccb", "har gevir"]])
     + TX(x0 + 7.85 * w, y1 - 6, "feier", { s: 15, f: "#8a6a1a" }) + TX(x0 + 4.4 * w, y2 + 72, "simla feller geviret rett etter kalving", { s: 16, a: "start" })
-    + strek(`M${(x0 + 4.4 * w).toFixed(1)} ${y2 + h}v18`, S, 1.6), "To tidslinjer over året. Bukken har gevir fra april til desember, simla beholder sitt gjennom vinteren og feller det etter kalving i mai", 620); };
+    + strek(`M${(x0 + 4.4 * w).toFixed(1)} ${y2 + h}v18`, S, 1.6), "To tidslinjer over året. Bukken har gevir fra april til desember og feller det i desember eller januar, mens simla beholder sitt gjennom vinteren og feller det etter kalving i mai", 620); };
 const g0fig = () => { const b = 640, cx = 196, cy = 120, r = 74; let u = "";
   const bue = (a0, a1, f) => { const R0 = r + 16, p0 = [cx + R0 * Math.cos(a0), cy + R0 * Math.sin(a0)], p1 = [cx + R0 * Math.cos(a1), cy + R0 * Math.sin(a1)]; return `<path d="M${p0[0].toFixed(1)} ${p0[1].toFixed(1)}A${R0} ${R0} 0 ${a1 - a0 > Math.PI ? 1 : 0} 1 ${p1[0].toFixed(1)} ${p1[1].toFixed(1)}" fill="none" stroke="${f}" stroke-width="22" stroke-linecap="butt"/>`; };
   const t = Math.PI * 2;
-  u += bue(-Math.PI / 2, -Math.PI / 2 + t * .45, "#dbe8f5") + bue(-Math.PI / 2 + t * .45, -Math.PI / 2 + t * .75, "#dcead4") + bue(-Math.PI / 2 + t * .75, -Math.PI / 2 + t * .92, "#fdf0c8") + bue(-Math.PI / 2 + t * .92, -Math.PI / 2 + t * .999, "#f6dccb");
+  u += bue(-Math.PI / 2, -Math.PI / 2 + t * .46, "#dbe8f5") + bue(-Math.PI / 2 + t * .46, -Math.PI / 2 + t * .79, "#dcead4") + bue(-Math.PI / 2 + t * .79, -Math.PI / 2 + t * .96, "#fdf0c8") + bue(-Math.PI / 2 + t * .96, -Math.PI / 2 + t * .999, "#f6dccb");
   u += TX(cx + 112, cy - 36, "G1 vekst", { s: 17, a: "start" }) + TX(cx + 100, cy + 76, "S: DNA kopieres", { s: 17, a: "start" }) + TX(cx - 104, cy + 70, "G2", { s: 17, a: "end" }) + TX(cx - 100, cy - 40, "M: deling", { s: 17, a: "end" });
   u += C(cx, cy, r, "#f7f9fb", 2, "#c9d1d9") + TX(cx, cy - 4, "cellesyklus", { s: 18 }) + TX(cx, cy + 22, "omtrent 24 timer", { s: 16, f: "#5a6275" });
   u += pil(392, 120, 436, 120, S, 2.6) + R(448, 70, 180, 100, "#eef3f8", 8, 2) + TX(538, 104, "G0", { s: 22 }) + TX(538, 132, "ut av syklusen", { s: 17 }) + TX(538, 155, "nerve- og muskelceller", { s: 14, f: "#5a6275" });
@@ -116,7 +116,7 @@ Uten halvering ville tallet doblet seg i hver generasjon. Rein har 70 kromosomer
 Med 35 par, som hos rein, blir antallet kombinasjoner $2^{35}$, altså over 34 milliarder, bare fra denne ene mekanismen.
 
 **2. Overkrysning.** Tidlig i den første delingen ligger de homologe kromosomene tett inntil hverandre og bytter biter.`,
-    { f: F.bilde("overkrysning", { navn: true }), t: "To homologe kromosomer bytter biter. Etterpå er ingen av kromatidene like noen av de opprinnelige." },
+    { f: F.bilde("overkrysning", { navn: true }), t: "To homologe kromosomer ligger inntil hverandre og bytter biter. Kromatidene som bytter, blir etterpå en blanding av mors og fars utgaver." },
     `Ingen nye gener lages ved overkrysning. Utgavene som finnes, blir stokket om i nye kombinasjoner.
 
 **3. Befruktning.** Hvilken sædcelle som treffer hvilken eggcelle, er tilfeldig.
@@ -128,8 +128,8 @@ Til sammen betyr dette at to kalver med samme foreldre praktisk talt aldri er li
 Her er grunnen til at dette hører hjemme i en bok om en syk flokk.
 
 Genet for prionproteinet, PRNP, finnes i flere utgaver hos villrein. Utgavene skiller seg i noen få aminosyrer. Hos villrein i Nordfjella er det gjort en studie av dette, og den fant at noen utgaver var overrepresentert blant de smittede dyrene.`,
-    { f: prnpflokk(), t: "En flokk er ikke like dyr. Fargene er ulike utgaver av det samme genet." },
-    `Ingen av utgavene gir immunitet. Dyr med den sjeldne utgaven kan også bli syke, men i gjennomsnitt kan det ta lengre tid.
+    { f: prnpflokk(), t: "En flokk er ikke like dyr. Fargene er ulike utgaver av det samme genet. Fordelingen her er laget for denne boka." },
+    `Ingen av utgavene gir immunitet. Dyr med de sjeldne utgavene kan også bli syke, og det ser ut til at sykdommen hos noen av dem kan ta lengre tid. Studien var liten, og den viser en sammenheng, ikke en årsak.
 
 Det er slik variasjon fungerer i en bestand. Den gir ikke garantier, den gir ulikhet i sjanser. Blir en bestand liten nok, forsvinner noe av variasjonen, og da har den færre kort på hånda neste gang noe skjer. Vi kommer tilbake til det i kapittel 9.
 
@@ -189,7 +189,7 @@ Tidlig oppdagelse gir bedre sjanser, og det er grunnen til masseundersøkelser s
 Det er verdt å se de to sykdommene i denne boka ved siden av hverandre.
 
 Ved kreft deler celler seg når de ikke skal. Ved skrantesjuke dør celler som ikke kan erstattes. Det ene er for mye deling, det andre er tap uten nydanning. Begge handler om at noe i reguleringen ikke virker, og i begge tilfeller går det lenge før noen merker noe.`,
-    { feil: "Kreft er straff for dårlige valg.", rett: "Mange får kreft uten at noen vet hvorfor. Alder og tilfeldige kopieringsfeil er de største faktorene. Livsstil flytter sannsynligheten, i begge retninger, men avgjør ikke." },
+    { feil: "Kreft er straff for dårlige valg.", rett: "Mange får kreft uten at noen vet hvorfor. Alder og tilfeldige kopieringsfeil ved celledeling har mye å si, og for mange tilfeller finnes det ingen enkeltårsak å peke på. Livsstil flytter sannsynligheten, i begge retninger, men avgjør ikke." },
     { eks: "Hvorfor er det vanskeligere å behandle kreft som har spredt seg, enn en svulst som sitter ett sted?", navn: "Hvorfor spredning er avgjørende", los: ["**Én svulst ett sted:** Den kan opereres bort, eller stråles med en stråle som rettes mot et avgrenset område.", "**Etter spredning:** Kreftcellene finnes flere steder, også steder ingen har funnet ennå. Kirurgi og stråling treffer bare det man vet om.", "**Da må behandlingen virke i hele kroppen:** cellegift, målrettede medisiner eller immunterapi. De når overalt, men rammer også friske celler som deler seg.", "**I tillegg:** Spredte svulster er ikke like. De har samlet opp ulike mutasjoner, og en behandling som virker på én, trenger ikke virke på en annen.", "**Derfor:** Tidlig oppdagelse handler nettopp om å komme før spredningen."] }
   ], oppg: [
     { grad: 1, sp: "Hva er forskjellen på en godartet og en ondartet svulst?", svar: "En godartet svulst vokser der den er, og holder seg innenfor sine grenser. En ondartet vokser inn i vevet rundt, og celler kan løsne og spre seg til andre deler av kroppen." },
@@ -235,8 +235,8 @@ Legg merke til formen på problemet, for den er den samme i mange fag. Man vet n
 Det finnes ikke noe valg der man slipper unna begge kostnadene. Det er verdt å si rett ut, for i skoleoppgaver finnes det ofte et riktig svar, og i forvaltning finnes det som oftest bare valg med ulike ulemper.
 
 ### Tavla, våren 2017`,
-    { tab: [["Vet", "Vet ikke", "Må velge"], ["Nerveceller erstattes ikke. Skaden er varig.", "Hvor mange av de 2000 dyrene er syke?", "Hvor mange dyr er man villig til å felle for å få vite det?"], ["Et levende dyr kan testes, men prøven er usikker.", "Hvor lenge går et dyr og skiller ut smitte?", "Skal flokken håndteres som én enhet?"], ["Flokken har genetisk variasjon i PRNP.", "Betyr variasjonen nok til noe?", "Skal det tas hensyn til arv hvis man en gang skal bygge opp igjen?"]], t: "Tavla etter vinteren og våren 2017." },
-    `Den siste raden er den som peker lengst fram. Den forutsetter at noen allerede tenkte på hva som skulle skje etterpå.`
+    { tab: [["Vet", "Vet ikke", "Må velge"], ["Nerveceller erstattes ikke. Skaden er varig.", "Hvor mange av de 2000 dyrene er syke?", "Hvor mange dyr er man villig til å felle for å få vite det?"], ["Et levende dyr kan testes, men prøven er usikker.", "Hvor lenge går et dyr og skiller ut smitte?", "Skal flokken håndteres som én enhet?"], ["Flokken har genetisk variasjon i PRNP.", "Betyr variasjonen nok til noe?", "Skal arvelig variasjon telle med når tiltak skal velges?"]], t: "Tavla etter vinteren og våren 2017." },
+    `Legg merke til at den siste raden er av et annet slag enn de andre. Spørsmålet om arv kan ikke avgjøres med en prøve. Det må avgjøres med en vurdering av hva man vil ta vare på.`
   ], oppg: [
     { grad: 1, sp: "Mitose eller meiose?\na) Et sår gror.\nb) Det lages sædceller.\nc) En bakterie blir til to. (Pass på: her er svaret et tredje ord.)\nd) En plante lager nye celler i rotspissen.", svar: "a) Mitose.\nb) Meiose.\nc) Verken eller. Bakterier deler seg ved todeling (binær fisjon). De har ikke kjerne, spindel eller kromosompar.\nd) Mitose." },
     { grad: 2, sp: "En celle har 8 kromosomer.\na) Hvor mange kromosomer har hver celle etter mitose?\nb) Hvor mange etter meiose?\nc) Hvor mange celler blir det i hvert tilfelle?", svar: "a) 8 kromosomer i hver av to celler.\nb) 4 kromosomer i hver.\nc) Mitose gir 2 celler, meiose gir 4." },

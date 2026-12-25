@@ -10,7 +10,7 @@ BOKER["kjemi-2"].mer = [...(BOKER["kjemi-2"].mer || []), () => [
 { navn: "Elektroner som arbeider", f: kraftverk(),
   laer: ["sette oksidasjonstall og se hvem som oksideres og reduseres", "balansere redokslikninger med halvreaksjoner, i sur og basisk løsning", "regne ut cellespenning og Gibbs-energi for en galvanisk celle", "regne fra strøm og tid til stoffmengde og masse, og til energi", "forklare hvordan batterier og brenselceller virker, og hvorfor jern ruster"],
   inn: [
-    `Den 11. mai 1911 begynte Vemork kraftstasjon å levere strøm. Den hadde en effekt på 108 megawatt og var den største i verden. Nesten alt gikk til ett formål: å brenne luft. Nede på Rjukan sto ovner der strømmen gikk som en skive av ild på flere meter, og der nitrogen og oksygen reagerte med hverandre.
+    `Den 11. mai 1911 begynte Vemork kraftstasjon å levere strøm. Den hadde en effekt på 108 megawatt og var den største i verden. Nesten alt gikk til ett formål: å brenne luft. Nede på Rjukan sto ovner der strømmen gikk som en skive av ild på to meter, og der nitrogen og oksygen reagerte med hverandre.
 
 Atomene i lufta hadde ligget sammen to og to som N₂ i millioner av år. For å bli til nitrat måtte hvert nitrogenatom gi fra seg fem elektroner. Elektroner er det egentlige temaet på Rjukan: hvem som har dem, hvem som vil ha dem, og hva det koster å flytte dem.`
   ],
@@ -54,7 +54,7 @@ I midten kan det gå begge veier. Nitritt står på +3. I kroppen kan det okside
 
 I organisk kjemi er det mindre vanlig å sette tall på alt, men regnskapet virker der også. Tell for det karbonatomet som endrer seg: −1 for hver binding til hydrogen, +1 for hver binding til oksygen (en dobbeltbinding teller som to), og 0 for bindinger til andre karbonatomer.`,
     { tab: [["Stoff", "Karbon med O", "Oksidasjonstall"], ["etanol, CH₃CH₂OH", "2 H, 1 O", "−2 + 1 = −1"], ["etanal, CH₃CHO", "1 H, 2 O", "−1 + 2 = +1"], ["etansyre, CH₃COOH", "0 H, 3 O", "+3"]], t: "Hvert trinn avgir to elektroner. Slik blir vin til eddik." },
-    { eks: "Brunstein, MnO₂, og saltsyre gir klorgass: MnO₂ + 4 HCl → MnCl₂ + Cl₂ + 2 H₂O. Hvem oksideres? Hvor mange av de fire HCl-molekylene er reduksjonsmiddel?", navn: "Fire molekyler, to jobber", los: ["**Mangan:** I MnO₂ er det +4 (to O på −2). I MnCl₂ er det +2. Mangan reduseres og tar opp 2 elektroner.", "**Klor:** I HCl er det −1. I Cl₂ er det 0. Klor oksideres.", "**Men ikke alt klor:** I MnCl₂ er klor fortsatt −1. Bare to av de fire kloratomene endrer seg, og hvert av dem avgir ett elektron. To avgitt, to tatt opp.", "**Svar:** To av HCl-molekylene er reduksjonsmiddel. De to andre gir bare fra seg H⁺ og blir med i saltet.", "**Vurdering:** Klorgass er giftig. Reaksjonen er grunnen til at rengjøringsmidler med hypokloritt aldri skal blandes med sure midler: Der skjer noe liknende."] },
+    { eks: "Brunstein, MnO₂, og saltsyre gir klorgass: MnO₂ + 4 HCl → MnCl₂ + Cl₂ + 2 H₂O. Hvem oksideres? Hvor mange av de fire HCl-molekylene er reduksjonsmiddel?", navn: "Fire molekyler, to jobber", los: ["**Mangan:** I MnO₂ er det +4 (to O på −2). I MnCl₂ er det +2. Mangan reduseres og tar opp 2 elektroner.", "**Klor:** I HCl er det −1. I Cl₂ er det 0. Klor oksideres.", "**Men ikke alt klor:** I MnCl₂ er klor fortsatt −1. Bare to av de fire kloratomene endrer seg, og hvert av dem avgir ett elektron. To avgitt, to tatt opp.", "**Svar:** To av HCl-molekylene er reduksjonsmiddel. De to andre gir bare fra seg H⁺ og blir med i saltet.", "**Vurdering:** Klorgass er giftig. Noe liknende skjer når rengjøringsmidler med hypokloritt blandes med sure midler. Derfor skal de aldri blandes."] },
     { feil: "Oksidasjonstallet +5 betyr at nitrogenatomet i nitrat har ladningen 5+.", rett: "Oksidasjonstallet er bokføring. Elektronene er delt, og den virkelige ladningen på nitrogenatomet er mye mindre. Derfor skrives oksidasjonstall med fortegnet først (+5), og ladning med fortegnet sist (Ca²⁺)." }
   ], oppg: [
     { grad: 1, sp: "Finn oksidasjonstallet til nitrogen.\na) N₂O\nb) NO₂⁻\nc) N₂H₄\nd) Mg₃N₂", svar: "a) +1. b) +3. c) −2. d) −3." },
@@ -104,7 +104,7 @@ Noen oksidasjonsmidler er vanskelige å titrere direkte. Da går vi en omvei. Pr
 
 $$\\text{I₂ + 2 S₂O₃²⁻ → 2 I⁻ + S₄O₆²⁻}$$
 
-Med litt stivelse er løsningen blåsvart så lenge det er jod igjen, og fargen blir borte i en enkelt dråpe. Metoden brukes til å måle klor i svømmebasseng, og i en litt annen form til C-vitamin i juice. I begge tilfellene er det tiosulfatet i byretten som teller elektronene for oss.`,
+Med litt stivelse er løsningen blåsvart så lenge det er jod igjen, og fargen blir borte i en enkelt dråpe. Metoden brukes til å måle hypokloritt i klorin. C-vitamin i juice kan måles motsatt vei: Du tilsetter en kjent mengde jod, C-vitaminet bruker opp noe av det, og tiosulfatet måler resten. I begge tilfellene er det tiosulfatet i byretten som teller elektronene for oss.`,
     { feil: "Når alle atomene stemmer, er redokslikningen balansert.", rett: "Ladningen må også stemme. Cu + Ag⁺ → Cu²⁺ + Ag har like mange atomer på begge sider, men ladningen er +1 til venstre og +2 til høyre. Et elektron er blitt borte i regnskapet." }
   ], oppg: [
     { grad: 1, sp: "Hvor mange elektroner må inn, og på hvilken side?\na) Cl₂ → 2 Cl⁻\nb) Sn²⁺ → Sn⁴⁺\nc) Al → Al³⁺", svar: "a) 2 til venstre. b) 2 til høyre. c) 3 til høyre." },
@@ -163,7 +163,7 @@ For det er et forbehold her. E° gjelder ved 1 mol/L, 1 bar og 25 °C. Når en c
     { grad: 5, sp: "Du kan velge fritt blant metallene i spenningsrekka.\na) Hvilke to gir høyest spenning av magnesium, aluminium, sink, kobber og sølv?\nb) Hvorfor lages ikke lommelyktbatterier av nettopp de to? Finn tre hensyn i tillegg til spenningen.\nc) Hvorfor kan ikke et batteri med litium ha vann i elektrolytten?", svar: "a) Mg og Ag, 3,17 V. b) For eksempel: Sølv er dyrt. Magnesium reagerer langsomt med vannet i elektrolytten. Det teller også hvor mange elektroner man får per gram, om stoffene er giftige, og hvor lenge batteriet kan ligge. c) Litium har E° = −3,04 V og reduserer vann til hydrogen. Batteriet ville utviklet gass og varme." }
   ] },
   { navn: "Strøm inn, stoff ut", ferd: ["kj2-elektrolyse"], km: "KM6214 KM6211", antall: [1, 1, 1, 1, 1], inn: [
-    `I 1929 sluttet Rjukan å brenne luft. Lysbuen brukte 61 000 kWh for hvert tonn nitrogen, og den tyske metoden, Haber–Bosch, klarte seg med en brøkdel. Den trengte nitrogen og *hydrogen*. I Tyskland fikk de hydrogenet fra kull. Rjukan hadde ikke kull. Rjukan hadde en foss.
+    `I 1929 begynte Rjukan å lage gjødsel på en ny måte. Lysbuen brukte 61 000 kWh for hvert tonn nitrogen, og den tyske metoden, Haber–Bosch, klarte seg med en brøkdel. Den trengte nitrogen og *hydrogen*. I Tyskland fikk de hydrogenet fra kull. Rjukan hadde ikke kull. Rjukan hadde en foss.
 
 Vann er brent hydrogen, og reaksjonen går av seg selv den ene veien. For å få hydrogenet tilbake må elektronene tvinges motsatt vei. Det kalles **elektrolyse**: en redoksreaksjon som drives av en strømkilde. Rett foran kraftstasjonen på Vemork bygde Hydro en hydrogenfabrikk. Den ble satt i drift våren 1929 og var i mange år verdens største anlegg for elektrolyse av vann.`,
     { f: F.bilde("vannelektrolyse", { navn: true, anim: false }), t: "To volumdeler hydrogen for hver del oksygen. På Vemork ble det brukt kaliumhydroksid i vannet, for rent vann leder nesten ikke strøm." },
@@ -182,7 +182,7 @@ Regelen er grov. Hva som faktisk kommer, avhenger også av konsentrasjonen, av e
 
 Ladning er strøm ganger tid. Vet du ladningen, vet du antall elektroner, og da vet du hvor mye stoff som er dannet. Michael Faraday fant sammenhengen på 1830-tallet, lenge før noen visste hva et elektron var.`,
     { f: flytkort([["ladning\nQ = I · t", LYSGUL], ["elektroner\nn(e⁻) = Q : F", LYSBLA], ["stoff\nn = n(e⁻) : z", LYSGRONN], ["masse\nm = n · M", LYSROD]], { h: 76 }), t: "Følg pilene. Skal du finne tiden, går du dem baklengs. Tid i sekunder, strøm i ampere." },
-    { eks: "Så mye hydrogen måtte til for nitrogenet i én tønne med den nye metoden: 1000 mol N gir 1000 mol NH₃, og det krever 1500 mol H₂. Hvor lang tid bruker en celle på 10 000 A?", navn: "Hydrogen til én tønne", los: ["**Halvreaksjonen** i basisk løsning:\n\n$$\\text{2 H₂O + 2 e⁻ → H₂ + 2 OH⁻}$$\n\nDet går to elektroner til hvert H₂.", "**Elektroner:** $2 \\cdot 1500 = 3000$ mol.", "**Ladning:** $Q = 3000\\ \\text{mol} \\cdot 96\\,500\\ \\text{C/mol} = 2{,}90 \\cdot 10^8$ C.", "**Tid:** $t = Q : I = 2{,}90 \\cdot 10^8 : 10\\,000 = 2{,}90 \\cdot 10^4$ s, altså 8,0 timer.", "**Vurdering:** Hydrogenet veier 1500 · 2,016 = 3024 g. En arbeidsdag og ti tusen ampere for tre kilo gass. Derfor hadde Rjukan nesten to hundre slike celler."] },
+    { eks: "Så mye hydrogen måtte til for nitrogenet i én tønne med den nye metoden: 1000 mol N gir 1000 mol NH₃, og det krever 1500 mol H₂. Hvor lang tid bruker en celle på 10 000 A?", navn: "Hydrogen til én tønne", los: ["**Halvreaksjonen** i basisk løsning:\n\n$$\\text{2 H₂O + 2 e⁻ → H₂ + 2 OH⁻}$$\n\nDet går to elektroner til hvert H₂.", "**Elektroner:** $2 \\cdot 1500 = 3000$ mol.", "**Ladning:** $Q = 3000\\ \\text{mol} \\cdot 96\\,500\\ \\text{C/mol} = 2{,}90 \\cdot 10^8$ C.", "**Tid:** $t = Q : I = 2{,}90 \\cdot 10^8 : 10\\,000 = 2{,}90 \\cdot 10^4$ s, altså 8,0 timer.", "**Vurdering:** Hydrogenet veier 1500 · 2,016 = 3024 g. En arbeidsdag og ti tusen ampere for tre kilo gass. Derfor sto det en hel hall full av slike celler på Vemork, koblet etter hverandre, så den samme strømmen ble brukt om igjen i hver av dem."] },
     `### Det spenningen koster
 
 Strømmen bestemmer *hvor mye* du får. Spenningen bestemmer *hva det koster*. Energien er
@@ -196,7 +196,7 @@ For å spalte vann trengs minst 1,23 V. Det er cellespenningen til hydrogen og o
 
 Av 6400 hydrogenatomer i vann er ett **deuterium**, med et nøytron i kjernen. Deuterium slipper litt saktere ut som gass. Når vann blir elektrolysert lenge, blir det som er igjen, derfor stadig rikere på D₂O, **tungtvann**. Fra 1934 laget Hydro det på Vemork, og solgte det til forskere.
 
-Under krigen ville tyske forskere ha det til en atomreaktor. Den 27. februar 1943 tok en gruppe norske soldater seg inn i kjelleren på Vemork og sprengte tungtvannscellene uten at noen ble drept. Et år senere ble fergen med de siste tønnene senket på Tinnsjøen. Atten mennesker døde, fjorten av dem sivile. Reaktoren ble aldri ferdig, og historikerne diskuterer fortsatt hvor nødvendig aksjonene var.`,
+Under krigen ville tyske forskere ha det til en atomreaktor. Natt til 28. februar 1943 tok en gruppe norske soldater seg inn i kjelleren på Vemork og sprengte tungtvannscellene uten at noen ble drept. Et år senere ble fergen med de siste tønnene senket på Tinnsjøen. Atten mennesker døde, fjorten av dem sivile. Reaktoren ble aldri ferdig, og historikerne diskuterer fortsatt hvor nødvendig aksjonene var.`,
     { feil: "Anoden er alltid positiv.", rett: "Anoden er alltid der *oksidasjonen* skjer. I en elektrolyse er den positiv, i et batteri i bruk er den negativ. Lær deg reaksjonen, ikke fortegnet." }
   ], oppg: [
     { grad: 1, sp: "Hva dannes ved katoden og ved anoden når dette elektrolyseres?\na) smeltet NaCl\nb) en løsning av CuCl₂\nc) en løsning av Na₂SO₄", svar: "a) Na og Cl₂. b) Cu og Cl₂. c) H₂ og O₂, for natrium og sulfat taper mot vannet." },
@@ -267,7 +267,7 @@ Fe²⁺ og OH⁻ møtes, blir oksidert videre og gir rust. Salt i vannet gjør d
 ### Fire feller
 
 - **Å gange E° med koeffisienten.** Masse og ladning ganges. Spenning ganges aldri.
-- **Å glemme z.** Al³⁺ trenger tre elektroner. Halvparten av alle feil i elektrolyse er her.
+- **Å glemme z.** Al³⁺ trenger tre elektroner. Mange av feilene i elektrolyse er her.
 - **Å regne med minutter.** Ampere er coulomb per *sekund*.
 - **Å tro at positiv E° betyr rask reaksjon.** Aluminium burde ha løst seg i regnvær. Hinnen stopper det.`,
 `### En oppgave, tatt sakte

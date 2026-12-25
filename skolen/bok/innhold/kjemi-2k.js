@@ -29,7 +29,7 @@ Fe³⁺ holder ikke hardere på oksygenet enn at karbonmonoksid kan ta det. I ma
 
 $$\\text{Fe₂O₃(s) + 3 CO(g) }$$ $$\\text{ → 2 Fe(l) + 3 CO₂(g)}$$
 
-Per kilo jern blir det minst 1,2 kg CO₂, og i praksis nærmere det dobbelte, for det trengs varme også. Nye verk prøver med hydrogen i stedet for CO. Da blir avfallet vann:
+Per kilo jern blir det minst 1,2 kg CO₂. For hele stålverket blir det i praksis rundt 2 kg, for det trengs varme også. Nye verk prøver med hydrogen i stedet for CO. Da blir avfallet vann:
 
 $$\\text{Fe₂O₃(s) + 3 H₂(g) }$$ $$\\text{ → 2 Fe(s) + 3 H₂O(g)}$$
 
@@ -62,7 +62,7 @@ Skrap er allerede metall. Elektronene er på plass. Å smelte aluminium krever b
 
 Problemet er blanding. Skrap av ulike legeringer gir en ny legering som ingen har bedt om, og det som har havnet i aluminium av jern og kobber, er vanskelig å få ut igjen. Derfor er en pantet boks bedre råvare enn en boks fra restavfallet. I 2025 ble 93,1 % av boksene med pant levert i Norge.
 
-I et batteri fra en elbil ligger litium, nikkel, kobolt, kobber og aluminium pakket i hverandre. På et anlegg i Fredrikstad blir pakkene tømt for strøm, knust og sortert. Det svarte pulveret som blir igjen, løses i syre, og metallene felles ut eller trekkes ut ett for ett. Det er kapittel 6 i stor skala. EU vedtok i 2023 at halvparten av litiumet i gamle batterier skal gjenvinnes innen utgangen av 2027, og 80 % innen utgangen av 2031.`,
+I et batteri fra en elbil ligger litium, nikkel, kobolt, kobber og aluminium pakket i hverandre. På et anlegg i Fredrikstad blir pakkene tømt for strøm, knust og sortert. Det svarte pulveret som blir igjen, løses i syre, og metallene felles ut eller trekkes ut ett for ett. Det er kapittel 6 i stor skala. EU vedtok i 2023 at halvparten av litiumet i gamle batterier skal gjenvinnes innen utgangen av 2027, og 80 % innen utgangen av 2031. Norge arbeider med å ta inn de samme reglene.`,
     { feil: "Metaller som ruster, er borte.", rett: "Atomene er der fortsatt, som ioner. Men de er spredt tynt utover, og det er det som er problemet. Å samle dem igjen koster mye mer enn å smelte om en klump. Det er entropien fra kapittel 4: Spredning går av seg selv, samling gjør det ikke." }
   ], oppg: [
     { grad: 1, sp: "Hvilken metode brukes, og hvorfor?\na) jern\nb) aluminium\nc) sink\nd) gull", svar: "a) Reduksjon med karbon (CO). b) Elektrolyse av smelte, for Al³⁺ er for vanskelig å redusere. c) Elektrolyse av løsning. d) Finnes som metall og skilles ut, for det er så edelt." },
@@ -129,7 +129,7 @@ Prinsippene er ikke en sjekkliste der tolv av tolv er bestått. De står ofte i 
 $$E = \\dfrac{m(\\text{avfall})}{m(\\text{produkt})}$$
 
 Store industrikjemikalier ligger gjerne på 1–5. Legemidler ligger ofte på 25–100 og høyere, mest på grunn av løsemidler. Vann regnes som regel ikke med.`,
-    { eks: "Legemiddelet ibuprofen (206,28 g/mol) ble først laget i seks trinn med reaktanter som til sammen har M = 514,5 g/mol. I 1990-årene kom en ny vei med tre trinn: 2-metylpropylbenzen (134,22), eddiksyreanhydrid (102,09), H₂ (2,02) og CO (28,01).\n\na) Regn ut atomøkonomien for begge.\n\nb) Hvor mye mindre avfall blir det per kilo hvis utbyttet er perfekt?", navn: "Samme pille, to veier", los: ["**a)** Gammel: 206,28 : 514,5 = 40 %. Ny: 206,28 : 266,34 = 77 %.", "**b)** Gammel: E = (514,5 − 206,28) : 206,28 = 1,49. Ny: (266,34 − 206,28) : 206,28 = 0,29. Det er 1,2 kg mindre avfall per kilo.", "**Biproduktet** i den nye veien er etansyre. Tas den vare på og selges, er nesten ingenting avfall.", "**Hvor kom gevinsten fra?** Færre trinn og katalysatorer i stedet for reaktanter som brukes opp. Begge deler er prinsipper."] },
+    { eks: "Legemiddelet ibuprofen (206,28 g/mol) ble først laget i seks trinn med reaktanter som til sammen har M = 515,0 g/mol. I 1990-årene kom en ny vei med tre trinn: 2-metylpropylbenzen (134,22), eddiksyreanhydrid (102,09), H₂ (2,02) og CO (28,01).\n\na) Regn ut atomøkonomien for begge.\n\nb) Hvor mye mindre avfall blir det per kilo hvis utbyttet er perfekt?", navn: "Samme pille, to veier", los: ["**a)** Gammel: 206,28 : 515,0 = 40 %. Ny: 206,28 : 266,34 = 77 %.", "**b)** Gammel: E = (515,0 − 206,28) : 206,28 = 1,50. Ny: (266,34 − 206,28) : 206,28 = 0,29. Det er 1,2 kg mindre avfall per kilo.", "**Biproduktet** i den nye veien er etansyre. Tas den vare på og selges, er nesten ingenting avfall.", "**Hvor kom gevinsten fra?** Færre trinn og katalysatorer i stedet for reaktanter som brukes opp. Begge deler er prinsipper."] },
     `### Per hva?
 
 Tall kan bare sammenlignes når de gjelder den *samme jobben*. «En glassflaske veier mer enn en plastflaske» er sant, men sier ingenting før vi vet hvor mange ganger flasken blir fylt. Derfor velger man en **funksjonell enhet**: å frakte 1000 liter brus, å lyse opp et rom i ett år, å gi en åker 100 kg nitrogen.

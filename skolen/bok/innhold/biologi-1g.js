@@ -2,7 +2,7 @@
    Ekte: svampaktige hull (vakuoler) i hjernevev er det klassiske funnet ved prionsykdom (Veterinærinstituttet),
    fangstmyopati er en kjent følge av langvarig jaging av hjortedyr, og obduksjonen av den første villreinsimla i Nordfjella
    viste revner i muskler, væske i lungene og lungebetennelse med fôrrester.
-   Tallene i søvnundersøkelsen er regnet ut med linjalfallformelen t = sqrt(2d/g) og en egen korrelasjonsutregning (r = -0,87). */
+   Tallene i søvnundersøkelsen er regnet ut med linjalfallformelen t = sqrt(2d/g) og en egen korrelasjonsutregning (r = -0,86). */
 {
 const { S, BLA, ROD, GRONN, GUL, GRA, ORANSJE, LILLA, BRUN, MORK, HVIT, HAV, JORD, P, C, E, R, G, TX, strek, pil, fig, inn, seri, terning, flytkort, blande, lapper, diagram, soyler, bokser } = BOKER["biologi-1"].v;
 const hjernevev = () => { const b = 640, rute = (x, t, hull) => { let u = R(x, 46, 230, 180, "#f4ece4", 10, 2) + TX(x + 115, 32, t, { s: 18 });
@@ -18,7 +18,7 @@ const sovnpunkt = () => diagram({ x: [5, 9.5, 1], y: [180, 220, 10], xn: "søvn 
 BOKER["biologi-1"].mer = [...(BOKER["biologi-1"].mer || []), () => [
 
 /* ==================== 7 STYRING OG BALANSE ==================== */
-{ navn: "Styring og balanse", f: F.bilde("nervecelle", { navn: true }),
+{ navn: "Styring og balanse", f: F.bilde("nervesystem", { navn: true }),
   laer: ["forklare hvordan et nervesignal oppstår og går videre i en synapse", "gjøre rede for hva hormoner er, og hvorfor bare noen celler svarer", "forklare homeostase med sensor, styringssenter og effektor", "beskrive hvordan temperatur og blodsukker reguleres", "vurdere hvordan søvn, aktivitet, mat, stress og rusmidler virker inn på reguleringen"],
   inn: [
     `En kropp som bare består av organer, er en maskin uten fører. Noe må måle, sammenligne og gripe inn. Det gjøres på to måter: med nerver, som er raske og presise, og med hormoner, som er langsommere og når alle.
@@ -72,7 +72,7 @@ Det er her svært mange legemidler og rusmidler virker: ved å etterligne et sig
 
 ### Reflekser og det autonome`,
     { f: F.bilde("refleks", { navn: true }), t: "Refleksbuen går via ryggmargen. Hjernen får beskjed etterpå." },
-    `En **refleks** kobles i ryggmargen og er raskere enn noe som må innom hjernen.
+    `De fleste **reflekser** kobles i ryggmargen, og de er raskere enn noe som må innom hjernen. Noen kobles i hjernestammen, for eksempel pupillen som trekker seg sammen i lys.
 
 Det **autonome** nervesystemet styrer det du ikke bestemmer. **Sympatikus** gjør kroppen klar til innsats: raskere puls, mer blod til musklene, utvidede pupiller, mindre fordøyelse. **Parasympatikus** gjør det motsatte: hvile og fordøyelse.
 
@@ -203,7 +203,7 @@ Positiv tilbakekobling er sjeldnere, nettopp fordi den ikke gir stabilitet. Den 
     { grad: 1, sp: "Hva gjør en sensor, et styringssenter og en effektor? Gi et eksempel fra temperaturreguleringen.", svar: "Sensoren måler, styringssenteret sammenligner med ønsket verdi, og effektoren gjør noe.\nEksempel: Sensorer i huden og i hypothalamus måler temperaturen. Hypothalamus er styringssenteret. Svettekjertlene og blodårene i huden er effektorer." },
     { grad: 2, sp: "Forklar hvorfor man fryser når feberen stiger, og svetter når den går ned.", svar: "Ved feber stiller hypothalamus den ønskede temperaturen høyere, for eksempel til 39 °C. Kroppen på 37 °C er da for kald i forhold til den nye verdien, og setter i gang skjelving og sammentrekning av blodårer i huden. Det kjennes som frysninger.\nNår feberen går ned, settes verdien tilbake til omkring 37 °C. Nå er kroppen for varm, og den svetter for å bli kvitt varmen." },
     { grad: 3, sp: "Hvorfor er det en fordel å ha to hormoner som virker motsatt vei på blodsukkeret, i stedet for ett?", svar: "Med bare ett hormon kan systemet enten øke eller senke, og den motsatte endringen må vente på at hormonet brytes ned. Reguleringen blir treg og upresis.\nMed insulin som senker og glukagon som øker, kan kroppen korrigere i begge retninger raskt, og den kan finjustere ved å endre forholdet mellom dem. Det ligner et kjøretøy med både gass og brems: Man kan holde en jevn fart i både motbakke og utforbakke." },
-    { grad: 4, sp: "Sammenlign diabetes type 1 og type 2 med utgangspunkt i hvor i reguleringssløyfen feilen sitter.", svar: "Ved type 1 er effektoren borte. Betacellene er ødelagt av immunforsvaret, og det produseres nesten ikke insulin. Sensoren og styringen fungerer, men beskjeden kan ikke sendes. Derfor må insulin tilføres utenfra.\nVed type 2 er mottakeren mindre følsom. Insulin produseres, ofte i store mengder til å begynne med, men målcellene svarer dårlig. Signalet sendes, men høres ikke. Over tid kan også produksjonen svikte, fordi betacellene slites ut av å arbeide hardt.\nFølgen for behandlingen: Type 1 krever insulin fra første dag. Ved type 2 kan tiltak som øker cellenes følsomhet, som fysisk aktivitet, ha stor virkning, i tillegg til legemidler og eventuelt insulin senere." },
+    { grad: 4, sp: "Sammenlign diabetes type 1 og type 2 med utgangspunkt i hvor i reguleringssløyfen feilen sitter.", svar: "Ved type 1 er det måleren og senderen som er borte. Betacellene i bukspyttkjertelen både måler blodsukkeret og sender beskjeden videre som insulin, og når immunforsvaret har ødelagt dem, kommer det ingen beskjed. Cellene som skal ta imot, virker som de skal, og derfor hjelper det å tilføre insulin utenfra.\nVed type 2 er mottakeren mindre følsom. Insulin produseres, ofte i store mengder til å begynne med, men målcellene svarer dårlig. Signalet sendes, men høres ikke. Over tid kan også produksjonen svikte, fordi betacellene slites ut av å arbeide hardt.\nFølgen for behandlingen: Type 1 krever insulin fra første dag. Ved type 2 kan tiltak som øker cellenes følsomhet, som fysisk aktivitet, ha stor virkning, i tillegg til legemidler og eventuelt insulin senere." },
     { grad: 5, sp: "Velg en reguleringsmekanisme (temperatur, blodsukker, vannbalanse eller pH) og beskriv den fullstendig: hva som måles, hvor sensoren og styringssenteret sitter, hvilke effektorer som brukes, og hva som skjer både når verdien er for høy og for lav.", svar: "Eksempel, vannbalanse:\nMåles: konsentrasjonen av oppløste stoffer i blodet (osmolaliteten), og i tillegg blodtrykk og blodvolum.\nSensor og styringssenter: celler i hypothalamus måler konsentrasjonen. Hypothalamus styrer utskillelsen av ADH fra hypofysens baklapp.\nEffektor: samlerørene i nyrene, som får flere vannkanaler når ADH stiger. I tillegg tørstefølelsen, som er en atferdseffektor.\nFor konsentrert blod, altså for lite vann: ADH stiger, samlerøret henter tilbake mer vann, urinen blir liten og mørk, og du blir tørst.\nFor tynt blod, altså for mye vann: ADH synker, samlerøret slipper vannet forbi, og urinen blir stor i mengde og lys.\nMerknad: Alkohol hemmer ADH, og det er derfor man tisser mye og blir tørst etterpå." }
   ] },
 
@@ -218,7 +218,7 @@ Mye av helsen avgjøres av ting ingen velger: arv, oppvekst, økonomi og tilfeld
 
 Utholdenhetstrening gjør hjertet sterkere, slik at slagvolumet øker. Siden minuttvolumet i hvile er det samme, synker hvilepulsen. Musklene får flere mitokondrier og flere kapillærer.
 
-Den best dokumenterte virkningen er at cellene blir **mer følsomme for insulin**. Muskler som har vært i bruk, tar opp glukose lettere, også uten insulin. Virkningen varer et døgn eller to etter en økt, og det er derfor regelmessighet betyr mer enn mengde.
+Den best dokumenterte virkningen er at cellene blir **mer følsomme for insulin**. Muskler som har vært i bruk, tar opp glukose lettere, også uten insulin. Virkningen varer et døgn eller to etter en økt. Derfor har det mye å si at det blir gjort jevnlig, ikke bare mye på én gang.
 
 ### Søvn
 
@@ -261,7 +261,7 @@ Dette er en undersøkelse du kan gjøre på deg selv, og den krever bare en linj
 1. En annen person holder en linjal loddrett med 0 nederst, mellom tommelen og pekefingeren din, uten at du berører den.
 2. Linjalen slippes uten varsel, og du griper så fort du kan.
 3. Les av hvor mange centimeter som falt.
-4. Gjør fem forsøk, og regn ut gjennomsnittet. Hopp over det første, som er en øvingsrunde.
+4. Ta én øvingsrunde først, og gjør så fem forsøk som du regner gjennomsnittet av.
 5. Regn fallengden om til tid: $t = \\sqrt{2d/g}$, med $d$ i meter og $g = 9{,}81$ m/s².
 6. Gjør dette til samme tid hver dag i en uke, og skriv opp hvor mange timer du sov natta før.
 
@@ -276,15 +276,15 @@ Altså 192 millisekunder.
     { f: sovnpunkt(), t: "De samme sju eksempelmålingene som punkter. Sammenhengen er tydelig, men ikke perfekt." },
     `**Hva tallene viser**
 
-Netter med under 7 timers søvn ga i gjennomsnitt 213 ms. Netter med 8 timer eller mer ga 190 ms. Forskjellen er 23 ms, altså omkring 12 %.
+Netter med under 7 timers søvn ga i gjennomsnitt 213 ms. Netter med 8 timer eller mer ga 190 ms. Forskjellen er 23 ms, altså omkring 11 % kortere.
 
-Korrelasjonskoeffisienten er −0,87. Minus betyr at mer søvn gir kortere reaksjonstid, og 0,87 betyr at punktene ligger nær en linje, men ikke på den.
+Korrelasjonskoeffisienten er −0,86. Minus betyr at mer søvn gir kortere reaksjonstid, og 0,87 betyr at punktene ligger nær en linje, men ikke på den.
 
 **Vurdering av undersøkelsen**
 
 Middels besvarelse: «Jeg sov dårlig og reagerte saktere. Søvn er viktig for reaksjonstiden.»
 
-God besvarelse: «Det er en tydelig sammenheng mellom søvnlengde og reaksjonstid i mine data (r = −0,87), men undersøkelsen har klare svakheter. Jeg er én person, og sju målinger er få. Jeg visste selv hvor mye jeg hadde sovet, og kan ubevisst ha anstrengt meg ulikt. Målingene ble gjort til samme tid på dagen, men ikke etter samme måltid. Dessuten varierte også andre ting i uka: trening, skjermtid og en dag med hodepine, som sammenfalt med den korteste natta. Sammenhengen kan derfor delvis skyldes noe annet som følger med dårlig søvn. For å si noe sikrere måtte flere personer gjennomføre det samme over lengre tid, og helst måtte søvnlengden styres, ikke bare observeres.»
+God besvarelse: «Det er en tydelig sammenheng mellom søvnlengde og reaksjonstid i mine data (r = −0,86), men undersøkelsen har klare svakheter. Jeg er én person, og sju målinger er få. Jeg visste selv hvor mye jeg hadde sovet, og kan ubevisst ha anstrengt meg ulikt. Målingene ble gjort til samme tid på dagen, men ikke etter samme måltid. Dessuten varierte også andre ting i uka: trening, skjermtid og en dag med hodepine, som falt sammen med den korteste natta. Sammenhengen kan derfor delvis skyldes noe annet som følger med dårlig søvn. For å si noe sikrere måtte flere personer gjennomføre det samme over lengre tid, og helst måtte søvnlengden styres, ikke bare observeres.»
 
 Forskjellen mellom de to er ikke mengden tall. Det er at den andre vet hva tallene ikke kan svare på.`,
     { gjor: "Gjør linjalforsøket fem ganger etter hverandre. Ble du raskere underveis? I så fall har du målt læring i tillegg til reaksjonstid, og det er en feilkilde å nevne i rapporten.", navn: "Prøv selv" },
@@ -294,7 +294,7 @@ Forskjellen mellom de to er ikke mengden tall. Det er at den andre vet hva talle
     { grad: 1, sp: "Nevn tre ting som påvirker helsen, og som man i stor grad ikke bestemmer selv.", svar: "Eksempler: gener, alder, oppvekstvilkår, økonomi, hvor man bor, og tilfeldigheter som skader eller sykdom." },
     { grad: 2, sp: "Forklar hvorfor hvilepulsen synker når man trener utholdenhet over tid.", svar: "Hjertet blir sterkere, og slagvolumet øker. Kroppen trenger like mye blod i hvile som før, altså omtrent samme minuttvolum. Når hvert slag flytter mer blod, trengs færre slag per minutt, og hvilepulsen synker." },
     { grad: 3, sp: "Forklar med reguleringsmekanismer hvorfor det blir vanskeligere å holde blodsukkeret stabilt etter flere netter med lite søvn.", svar: "Lite søvn gir høyere kortisolnivå. Kortisol øker frigjøringen av glukose fra leveren og motvirker insulinets virkning på cellene.\nSamtidig blir cellene mindre følsomme for insulin. Da må bukspyttkjertelen skille ut mer insulin for samme virkning, og blodsukkertoppene etter måltid blir høyere og varer lenger.\nReguleringen virker altså fortsatt, men den må arbeide hardere for å oppnå det samme, og den treffer dårligere." },
-    { grad: 4, sp: "En nettside skriver: «Studie viser at folk som spiser frokost, veier mindre. Spis frokost for å gå ned i vekt.» Vurder påstanden.", svar: "Studien viser en korrelasjon, ikke en årsak. Det kan være at frokost påvirker vekten, men det kan også være omvendt eller skyldes noe tredje.\nMulige forklaringer: Folk som spiser frokost, har ofte mer regelmessig døgnrytme, bedre søvn og mer stabil hverdag. De kan også være mer fysisk aktive. Det kan dessuten være at personer som prøver å gå ned i vekt, hopper over frokost, slik at årsaken går motsatt vei.\nFor å si noe om årsak måtte man fordele deltakerne tilfeldig til å spise eller droppe frokost, og følge dem over tid. Slike studier finnes, og de viser en langt svakere virkning enn overskriften lover.\nKonklusjon: Rådet kan være ufarlig, men begrunnelsen holder ikke." },
+    { grad: 4, sp: "En nettside skriver: «Studie viser at folk som drikker te hver kveld, sover bedre. Drikk te for å sove bedre.» Vurder påstanden.", svar: "Studien viser en korrelasjon, ikke en årsak. Det kan være at teen virker inn på søvnen, men det kan også være omvendt eller skyldes noe tredje.\nMulige forklaringer: Den som har en fast tekopp om kvelden, har ofte en fast kveldsrutine, mindre skjerm den siste timen og mer regelmessig leggetid. Det kan også gå motsatt vei: Den som sover dårlig, dropper kanskje kveldsdrikke i håp om å sove bedre.\nFor å si noe om årsak måtte deltakerne fordeles tilfeldig til te eller noe annet varmt uten te i, helst uten å vite hva de fikk, og søvnen måtte måles på samme måte i begge gruppene over flere uker.\nKonklusjon: Rådet er ufarlig, men begrunnelsen holder ikke. En studie som bare observerer, kan ikke skille teen fra rutinen rundt den." },
     { grad: 5, sp: "Planlegg en undersøkelse av hvordan noe du gjør, påvirker en kroppsfunksjon du kan måle. Beskriv variabel, måling, antall målinger, feilkilder og hva undersøkelsen ikke kan svare på.", svar: "Eksempel: Virker en kort gåtur på blodsukkeret etter et måltid?\nVariabel: ti minutters rolig gange rett etter måltidet, mot å sitte stille.\nMåling: hvis man har tilgang til måleutstyr, blodsukker 30, 60 og 90 minutter etter. Uten slikt utstyr kan man i stedet måle hvilepuls eller opplevd energi, og si tydelig at det er et indirekte mål.\nAntall: minst ti måltider av hver type, fordelt vekselvis, og helst samme måltid hver gang.\nFeilkilder: måltidets sammensetning, tidspunkt på dagen, søvn natta før, stress, og at man vet hvilken gruppe man er i.\nKan ikke svare på: om dette gjelder andre personer, om virkningen varer, og om den har betydning for helsen på lang sikt. Én person over to uker kan vise en tendens, ikke etablere en sammenheng." }
   ] },
 
@@ -307,7 +307,7 @@ Et av de tydeligste tegnene på sykdommen er at dyret ikke flykter. For å forst
 
 Frykt er ikke en følelse som ligger ett sted. Det er en rask vurdering: Sanseinntrykk kommer inn, et nettverk i hjernen sammenligner med erfaring, og hvis vurderingen slår ut, utløses en hel kjede. Sympatikus gjør kroppen klar på brøkdelen av et sekund. Adrenalin kommer rett etter og holder beredskapen oppe. Kortisol kommer etter minutter og varer lenger.
 
-Et villreinsdyr som ser et menneske, gjør denne vurderingen titalls ganger i løpet av en dag, og konklusjonen er nesten alltid den samme: Flytt deg.
+Et villreinsdyr gjør denne vurderingen hver gang det merker noe uvant, og konklusjonen er nesten alltid den samme: Flytt deg.
 
 Når nerveceller forsvinner fra de nettverkene som gjør vurderingen, blir ikke dyret modig. Det blir likegyldig. Beslutningen tas ikke lenger, eller den tas for sent.
 
@@ -317,7 +317,7 @@ Dette er et viktig poeng om hjernen generelt. Atferd er ikke noe som ligger uten
 
 Her ligger forklaringen på et praktisk problem som har gått igjen gjennom hele boka.
 
-Hjernen er ikke tilgjengelig. Man kan ikke ta en prøve fra hjernen til et levende dyr. Blodprøver har så langt ikke gitt noe pålitelig svar på denne sykdommen, fordi prionet i hovedsak ikke sirkulerer fritt.
+Hjernen er ikke tilgjengelig. Man kan ikke ta en prøve fra hjernen til et levende dyr. Blodprøver har så langt ikke gitt noe pålitelig svar på denne sykdommen. Det er svært lite prion i blodet, og mengden er for liten til at vanlige metoder finner den.
 
 Det som derimot er tilgjengelig, er lymfevev. Lymfeknutene i svelget og i tarmen inneholder prioner lenge før hjernen gjør det, og det finnes lymfevev i endetarmen som kan nås med en liten vevsprøve. Det var denne metoden som ble brukt på den GPS-merkede bukken i mars 2017.
 
