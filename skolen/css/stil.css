@@ -299,7 +299,7 @@ math:has(mfrac){margin-block:3px}
 .fark-t{max-width:480px;margin:0 auto;padding:14px 18px;text-align:left;background:color-mix(in srgb,var(--fc) 9%,var(--kort));border:2px solid var(--fc);border-radius:calc(12px*var(--rk))}.fark-t p:last-child{margin:0}.fark-h{display:block;font-size:20px}
 .en{white-space:normal}
 /* Chromium legger for mye luft etter rottegnet. rotluft() i app.js måler det og retter det opp der det trengs. */
-msqrt{margin-right:var(--rotluft,0)}
+msqrt{margin-right:var(--rotluft,0)}msqrt:has(mfrac){margin-right:0}
 /* Bilder på brikker og kort skal synes: lys bunn og store bilder */
 .brikke.bilde{background:var(--kort);color:var(--ink);font-size:34px;padding:4px 10px;min-width:60px;min-height:58px}.steg1{display:flex;justify-content:center;gap:14px;margin:4px 0 2px}.steg1 .brikke{min-width:64px;font-size:20px}
 /* Tre bildekort i to kolonner: det siste midt under */

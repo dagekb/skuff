@@ -39,11 +39,12 @@ Så tar de opp det samme klappet i klasserommet. Samme hender, samme mobil, samm
 
 ### To tall om en tone
 
-**Frekvens** er antall svingninger per sekund, målt i **hertz** (Hz). Høy frekvens gir lys tone. Unge ører hører fra omtrent 20 til 20 000 Hz, og de høyeste forsvinner med alderen. **Amplituden** er hvor kraftig det svinger. Den gir styrken.`,
-    { sim: "tone", o: { f: 400, a: 6 }, tid: 1, t: "En tone på 400 Hz. Dobles frekvensen, blir bølgene halvparten så lange." },
-    `**Bølgelengden** er hvor langt lyden kommer på én svingning. Lyd går omtrent 340 meter i sekundet i luft.
+**Frekvens** er antall svingninger per sekund, målt i **hertz** (Hz). Høy frekvens gir lys tone. Unge ører hører fra omtrent 20 til 20 000 Hz, og de høyeste forsvinner med alderen. **Amplituden** er hvor kraftig det svinger. Den gir styrken.
+
+**Bølgelengden** er hvor langt lyden kommer på én svingning. Lyd går omtrent 340 meter i sekundet i luft.
 
 $$\\lambda=\\dfrac{v}{f}$$`,
+    { sim: "tone", o: { f: 400, a: 6 }, tid: 1, t: "En tone på 400 Hz. Dobles frekvensen, blir bølgene halvparten så lange." },
     { eks: "Hvor lang er bølgen til en basstone på 50 Hz, og til en lys tone på 5000 Hz?", los: ["Bass: $\\dfrac{340}{50}=6{,}8$ meter. Lengre enn en stor varebil.", "Lys: $\\dfrac{340}{5000}=0{,}068$ meter, altså 7 centimeter.", "Den lange bølgen går rundt folk, stolper og hjørner. Den korte blir stoppet av hodet til mannen foran deg.", "Derfor hører naboen bare bassen, og derfor henges diskanthøyttalere høyt."] },
     `Lyden er treg sammenlignet med lys. Filmer du en scene på 34 meters avstand, kommer lyden et tidels sekund etter bildet, og munnen til vokalisten stemmer ikke lenger. En klipper retter det ved å flytte lydsporet. En tømrer ser det når noen slår på den andre siden av en stor byggeplass: Hammeren er på vei opp igjen før du hører slaget.
 
@@ -53,9 +54,10 @@ Lydnivå måles i **desibel** (dB). Skalaen er laget slik at den dekker alt fra 
     { regel: "- **+3 dB** er dobbelt så mye lydenergi. To like maskiner i stedet for én.\n- **+10 dB** er ti ganger så mye energi, og høres omtrent *dobbelt så høyt* ut.\n- **Dobbel avstand** utendørs gir omtrent **6 dB** mindre.", navn: "Tre regler for desibel" },
     { f: avstand(), t: "Lydnivå i dB fra en høyttaler ute. Det skjer mest de første meterne." },
     { eks: "En kompressor gir 82 dB der Wiktoria står. Hun starter en til av samme slag rett ved siden av. Hva blir nivået?", los: ["Ikke 164. Så høy lyd finnes knapt.", "Dobbelt så mye energi er +3 dB: $82+3=85$ dB.", "Så lite er det som skiller «greit» fra «hørselsvern på».", "Går hun fra 2 til 4 meters avstand, er hun nede på omtrent $85-6=79$ dB. Å flytte seg er gratis."] },
-    `### Hårceller vokser ikke ut igjen`,
+    `### Hårceller vokser ikke ut igjen
+
+I sneglehuset har du rundt 15 000 små hårceller i hvert øre. Sterk lyd bøyer dem til de knekker, og hos mennesker kommer de ikke tilbake. Først ryker de som tar de lyse tonene. Da hører du at noen snakker, men ikke *hva* de sier. Mange får i tillegg **tinnitus**, en pipelyd som ikke går av.`,
     { f: F.bilde("ore", { navn: ["gang", "trommehinne", "hammer", "snegle", "nerve"], anim: false }), t: "I sneglehuset sitter hårcellene som gjør svingninger om til nervesignaler." },
-    `I sneglehuset har du rundt 15 000 små hårceller i hvert øre. Sterk lyd bøyer dem til de knekker, og hos mennesker kommer de ikke tilbake. Først ryker de som tar de lyse tonene. Da hører du at noen snakker, men ikke *hva* de sier. Mange får i tillegg **tinnitus**, en pipelyd som ikke går av.`,
     { f: tidstabell(), t: "Så lenge kan du være i lyden på en dag uten vern. For hver tredje desibel halveres tida." },
     `Er snittet over arbeidsdagen 85 dB eller mer, *skal* du bruke hørselsvern, og arbeidsgiveren skal dele det ut før det. Øret skiller ikke mellom kappsag og favorittlåta. Lydteknikere, frisører med føner hele dagen og barnehageansatte er like utsatt som folk på verksted.`,
     { eks: "En lydtekniker står ved miksebordet i to timer. Måleren viser 97 dB i snitt. Propper demper 15 dB. Hva blir konklusjonen?", los: ["Uten propper: 97 dB gir 30 minutter. Hen skal stå i 120. Det er fire ganger for lenge.", "Med propper: $97-15=82$ dB ved øret. Under 85, altså greit.", "Men tas proppene ut bare i 15 minutter for å «høre ordentlig», er halve dagskvoten brukt på et kvarter.", "Propper for musikere demper alle toner omtrent like mye. Da låter det likt, bare lavere."] },
@@ -91,8 +93,8 @@ $$T=0{,}16\\cdot\\dfrac{V}{A}$$
 ### Når bølger møtes
 
 To bølger på samme sted legger seg sammen. Møtes topp og topp, blir det sterkere. Møtes topp og bunn, kan det bli nesten stille. Det heter **interferens**.`,
-    { sim: "interferens", o: { l: 4, d: 8, p: 3 }, tid: 1, t: "To kilder. Der veiene er en halv bølge ulike, slukker de hverandre." },
     { eks: "Ivar har satt en basshøyttaler på hver side av scenen. På ett sted ved garderoben er bassen på 50 Hz helt borte. Hvorfor?", los: ["Bølgelengden er 6,8 meter. En halv bølge er 3,4 meter.", "Han måler: 14,0 meter til den ene høyttaleren og 17,4 til den andre. Forskjellen er $17{,}4-14{,}0=3{,}4$ meter.", "Den ene kommer med en topp når den andre kommer med en bunn. De slukker hverandre *akkurat der*.", "Løsning: Sett begge bassene samlet midt foran scenen. Da er veien omtrent like lang fra begge, uansett hvor du står."] },
+    { sim: "interferens", o: { l: 4, d: 8, p: 3 }, tid: 1, t: "To kilder. Der veiene er en halv bølge ulike, slukker de hverandre." },
     `Støydempende hodetelefoner gjør det samme med vilje. En mikrofon hører støyen utenfor, og høyttaleren spiller den opp ned. Det virker best på jevn, dyp dur fra fly og ventilasjon, og dårlig på plutselige smell. De er derfor ikke godkjent hørselsvern, med mindre det står på dem.
 
 Mellom to vegger kan en basstone bli en **stående bølge**. Noen steder i rommet er den dobbelt så sterk, andre steder nesten borte. Mikser du med hodet på et slikt sted, retter du på en feil som bare finnes der du sitter.
@@ -117,7 +119,7 @@ Alle har hørt det: Noen går foran høyttaleren med en mikrofon, og salen fylle
     { f: F.bilde("emspekter", { navn: true, anim: false }), t: "Det elektromagnetiske spekteret. Øyet ser bare en smal stripe." },
     { tab: [["Type", "Møter du på jobb i"], ["radiobølger", "mobil, Wi-Fi, walkie-talkie"], ["mikrobølger", "mikrobølgeovn, radar, Wi-Fi"], ["infrarødt", "varmekamera, varmelampe, fiber"], ["synlig lys", "arbeidslys, laser i vater"], ["ultrafiolett (UV)", "sol, sveising, herding av negler"], ["røntgen", "tannlege, sveisekontroll, flyplass"], ["gamma", "kreftbehandling, sterilisering av utstyr"]] },
     `Farten er den samme for alle. Derfor henger bølgelengde og frekvens sammen på samme måte som for lyd, bare med lysfarten *c*:`,
-    { eks: "Hvor lang er bølgen til Wi-Fi på 2,4 GHz? G betyr milliard.", los: ["$\\lambda=\\dfrac{c}{f}=\\dfrac{3{,}0\\cdot10^8}{2{,}4\\cdot10^9}$", "$=0{,}125$ meter, altså 12,5 centimeter.", "Hullene i døra på mikrobølgeovnen er et par millimeter. Bølgene er mye større enn hullene og slipper nesten ikke ut. Lyset er mye mindre og gjør det. Derfor kan du se maten uten å bli varmet."] },
+    { eks: "Hvor lang er bølgen til Wi-Fi på 2,4 GHz? G betyr milliard.", los: ["$\\lambda=\\dfrac{c}{f}=\\dfrac{3{,}0\\cdot10^8}{2{,}4\\cdot10^9}$", "Det er 0,125 meter, altså 12,5 centimeter.", "Hullene i døra på mikrobølgeovnen er et par millimeter. Bølgene er mye større enn hullene og slipper nesten ikke ut. Lyset er mye mindre og gjør det. Derfor kan du se maten uten å bli varmet."] },
     `### Pakkene
 
 Strålingen kommer i små pakker, **fotoner**. Energien i hver pakke øker med frekvensen. Det er *den* som avgjør om strålingen kan skade DNA, ikke hvor mange pakker det er.

@@ -541,7 +541,7 @@ witness = a person who saw or heard something; see or hear it happen
 wreck = a ship that has been destroyed
 yard = the area outside a house
 yonder = over there
-`.trim().split("\n").map(l => { const i = l.indexOf(" = "); return [`{en:${l.slice(0, i)}}`, `{en:${l.slice(i + 3).replace(/[ˈˌ]/g, "\u2060$&\u2060")}}`]; }));
+`.trim().split("\n").map(l => { const i = l.indexOf(" = "); return [`{en:${l.slice(0, i)}}`, `{en:${l.slice(i + 3).replace(/[ˈˌ]/g, "\u2060$&\u2060").replace(/ \/(?=\S)/g, " /\u2060")}}`]; }));
 const FORSIDE = () => {
   const { r, c, p, s, g, tx, fig, tilf, SERIF, FONT, FAG, NATT, GRAA } = verktoy();
   const kort = (x, y, b, h, f, v) => g(x, y, 1, r(0, 0, b, h, f, 4, `stroke="#c4b793" stroke-width="3"`), { snu: v });

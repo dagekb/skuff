@@ -384,13 +384,10 @@ BOKER["matte-1p"].mer = [...(BOKER["matte-1p"].mer || []), () => [
         Ylva så på Oddvar, som satt bakerst på tilhørerplassene. Deretter så hun på arket.
 
         «Nei», sa hun. «Det koster 1,2 millioner mer i året. Det er 19 kroner per reise. Vi tror det er verdt det. Men det er noe vi *mener*, og det andre er noe vi har regnet ut.»` },
-      { les: "Ordskiftet", tekst: D`En representant sa at 1,2 millioner var det samme som skolebussen i hennes kommune, og at den også var viktig. Ingen hadde noe godt svar på det, for det var sant.
+      D`Så begynte ordskiftet. En representant sa at 1,2 millioner var det samme som skolebussen i hennes kommune, og at den også var viktig. Ingen hadde noe godt svar på det, for det var sant. En annen sa at han hadde sittet der i tolv år, og at dette var den første saken der begge sidene hadde det samme tallet.`,
+      { les: "Klokka 14.20", tekst: D`«Hva har dere gått ut fra?» spurte en tredje. Samira, som satt ved siden av Oddvar, lo så høyt at hun måtte gå ut på gangen.
 
-        En annen sa at han hadde sittet der i tolv år, og at dette var den første saken der begge sidene hadde det samme tallet.
-
-        «Hva har dere gått ut fra?» spurte en tredje. Samira, som satt ved siden av Oddvar, lo så høyt at hun måtte gå ut på gangen.
-
-        Klokka 14.20 stemte de. 24 var for batteriferja, og 19 var imot.` },
+        Så stemte de. 24 var for batteriferja, og 19 var imot.` },
       D`Matematikken avgjorde ikke saken. Den avgjorde hva saken kostet. Resten var politikk, og det skal det være. Et regneark kan si hva noe koster, og hvem som betaler. Det kan ikke si hva en øy er verdt.
 
       Men tenk på hva som hadde skjedd hvis Ylva hadde svart ja. Berit satt i salen med det samme regnearket. Det hadde tatt ett minutt å vise at det var galt, og da hadde ingen trodd på resten heller.`,

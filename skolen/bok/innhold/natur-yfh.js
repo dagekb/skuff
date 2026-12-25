@@ -33,7 +33,7 @@ BOKER["natur-yf"].mer = [...(BOKER["natur-yf"].mer || []), () => [
     `Kjøleskapet på pauserommet. Alle bruker det. Ingen eier det.
 
 Se på bildet i et halvt minutt før du leser videre. Hvor mange feil finner du? Skriv dem ned. Mot slutten av kapitlet ser du etter en gang til, og da finner du sannsynligvis flere.`,
-    `Mikrober lager osten i skapet, ødelegger salaten ved siden av og holder deg frisk mens du leser. Mathias går på helse- og oppvekstfag og har fått ansvar for at ingen blir syke av festivalen. Han og Hodan har én gryte suppe og én ettermiddag.`
+    `Mikrober lager osten i skapet, ødelegger salaten ved siden av og holder deg frisk mens du leser. Mathias går på helse- og oppvekstfag og har fått ansvar for at ingen blir syke av festivalen. Han og Hodan har to store kjeler suppe og én ettermiddag.`
   ],
   del: [
   { navn: "De du aldri ser", ferd: ["nfy-mikroorganismer"], antall: [1, 1, 1, 1, 0], inn: [
@@ -50,11 +50,12 @@ Se på bildet i et halvt minutt før du leser videre. Hvor mange feil finner du?
 
 Et hudråd til frisører og kokker: Når huden sprekker, forsvinner noen av de snille, og gule stafylokokker flytter inn i sprekkene. Et lite sår på fingeren til en kokk er derfor et matproblem, ikke bare et fingerproblem.
 
-### Forsvar i lag`,
-    { f: F.bilde("forsvar", { navn: ["taarer", "slim", "spytt", "hud", "syre", "gode"], anim: false }), t: "Det ytre forsvaret stopper det meste før du merker det." },
-    `Kommer noe forbi, tar hvite blodceller over. Noen spiser inntrengeren. Andre lager **antistoffer**, som passer til akkurat den. Første gang tar det over en uke. Neste gang går det på et par dager, fordi noen av cellene husker.
+### Forsvar i lag
+
+Hud, slim, tårer og magesyre stopper det meste. Kommer noe forbi, tar hvite blodceller over. Noen spiser inntrengeren. Andre lager **antistoffer**, som passer til akkurat den. Første gang tar det over en uke. Neste gang går det på et par dager, fordi noen av cellene husker.
 
 En **vaksine** gir kroppen øvingen uten sykdommen. Den beskytter deg, og den beskytter dem du steller. Eldre, spedbarn og folk som får kreftbehandling, har et svakere forsvar. For dem er *din* vaksine en del av *deres* vern. I helseyrker blir du derfor tilbudt vaksine mot influensa hver høst.`,
+    { f: F.bilde("forsvar", { navn: ["taarer", "slim", "spytt", "hud", "syre", "gode"], anim: false }), t: "Det ytre forsvaret stopper det meste før du merker det." },
     { eks: "På en avdeling bor 24 personer. Uten vaksine blir 1 av 4 smittet når influensaen kommer. Med vaksine halveres risikoen. Hvor mange færre blir smittet?", los: ["Uten: $24\\cdot\\dfrac{1}{4}=6$ personer.", "Med: $24\\cdot\\dfrac{1}{8}=3$ personer.", "Tre færre høres kanskje lite ut. For tre personer over 85 år kan det være forskjellen på en dårlig uke og et sykehusopphold.", "Smitter hver syk person dessuten færre videre, blir tallet enda lavere."] },
     `### Antibiotika og de som overlever
 
@@ -117,7 +118,7 @@ Norovirus er mesteren. Under hundre virus kan være nok til å bli smittet, og �
     { grad: 2, sp: "Hvilket ledd i smittekjeden brytes?\na) En kokk med feber blir hjemme.\nb) Du hoster i albuen.\nc) En hjelpepleier er vaksinert.\nd) Saksa desinfiseres.", svar: "a) kilde\nb) vei ut\nc) mottaker\nd) vei videre" },
     { grad: 3, sp: "Bruk søylene fra Wien. Hvis 250 kvinner fødte i april og 250 i juli, hvor mange færre døde i juli?", svar: "April: 250 · 0,183 ≈ 46. Juli: 250 · 0,012 = 3. Omtrent 43 færre." },
     { grad: 4, sp: "Var tallene fra Semmelweis et bevis? Skriv hva som taler for at håndvasken var årsaken, og hvilken annen undersøkelse du ville bedt om.", svar: "For: Dødeligheten falt rett etter at vasken begynte, fra 12 til 2 prosent. Den andre avdelingen, der ingen kom fra likstua, hadde lave tall hele tida. Det passer med en forklaring om noe på hendene.\nUsikkert: Andre ting kan ha endret seg på samme tid, som årstid eller hvem som ble lagt inn.\nBedre: Se på tall for flere år, og se om de stiger igjen når noen slutter å vaske seg. Sammenlign med avdelingen ved siden av i de samme månedene. (Å la halvparten av legene la være å vaske seg, er uetisk når du har grunn til å tro at det dreper.)" },
-    { grad: 5, sp: "En barnehage har hatt tre runder med omgangssyke på to måneder. Lag en plan med ett tiltak for hvert av de fem leddene. Ranger dem etter hva du tror har mest å si, og ta med hva foreldrene må få vite.", svar: "Eksempel:\nKilde: Barn og ansatte hjemme i 48 timer etter siste oppkast.\nVei ut: Stell og oppkast håndteres av én person med hansker og forkle, og bleier rett i lukket pose.\nVei videre: Såpe og vann ved ankomst, før mat og etter do. Leker som puttes i munnen, vaskes hver dag. Klor på toaletter.\nVei inn: Ingen felles fat der alle tar med fingrene.\nMottaker: Det finnes ikke vaksine mot norovirus i barnevaksinasjonsprogrammet, så her er det lite å gjøre.\nRangering: 48-timersregelen først, så håndvask, så stell. Det nytter lite å vaske leker hvis syke barn kommer tilbake for tidlig.\nForeldrene: regelen, hvorfor den gjelder også når barnet leker igjen, og at det er lov å ringe og spørre. Barnehagen bør også si fra til kommuneoverlegen." }
+    { grad: 5, sp: "En barnehage har hatt tre runder med omgangssyke på to måneder. Lag en plan med ett tiltak for hvert av de fem leddene. Ranger dem etter hva du tror har mest å si, og ta med hva foreldrene må få vite.", svar: "Eksempel:\nKilde: Barn og ansatte hjemme i 48 timer etter siste oppkast.\nVei ut: Stell og oppkast håndteres av én person med hansker og forkle, og bleier rett i lukket pose.\nVei videre: Såpe og vann ved ankomst, før mat og etter do. Leker som puttes i munnen, vaskes hver dag. Klor på toaletter.\nVei inn: Ingen felles fat der alle tar med fingrene.\nMottaker: Det finnes ikke vaksine mot norovirus som barna får, så her er det lite å gjøre.\nRangering: 48-timersregelen først, så håndvask, så stell. Det nytter lite å vaske leker hvis syke barn kommer tilbake for tidlig.\nForeldrene: regelen, hvorfor den gjelder også når barnet leker igjen, og at det er lov å ringe og spørre. Barnehagen bør også si fra til kommuneoverlegen." }
   ] },
 
   { navn: "Hundre munner og ett kjøkken", ferd: ["nfy-mattrygghet"], antall: [1, 1, 1, 1, 0], inn: [
@@ -209,10 +210,10 @@ Muggen i blåmuggost er valgt ut, testet og trygg. Muggen på syltetøyet har ko
   { navn: "Test deg selv", km: "KM13909 KM13926", inn: [
     `### Stauren til Mathias
 
-Suppa lages fredag etter skoletid og varmes opp lørdag. Alt må gjennom det kritiske punktet: fra 60 til 10 grader på to timer.
+Suppa kokes fredag formiddag, kjøles om ettermiddagen og varmes opp lørdag. Alt må gjennom det kritiske punktet: fra 60 til 10 grader på to timer.
 
 Skolekjøkkenet har en blåsekjøl. Den klarer 32 liter om gangen når suppa er fordelt i bokser på 5 liter. Kokkelæreren er der til klokka ni om kvelden. Da rekker de tre omganger.`,
-    { eks: "Hvor mange porsjoner på 3 desiliter kan de kjøle trygt?", los: ["$3\\cdot32=96$ liter.", "$96:0{,}3=320$ porsjoner.", "Det er 40 færre enn kjelene rekker til. Det hjelper ikke å koke mer enn du kan kjøle."], navn: "Tallet på døra: kjølingen" },
+    { eks: "Hvor mange porsjoner på 3 desiliter kan de kjøle trygt?", los: ["$3\\cdot32=96$ liter.", "$96:0{,}3=320$ porsjoner.", "Det er 40 færre enn på stauren til Hodan. Det hjelper ikke å koke mer enn du kan kjøle. De som jobber, får ta med matpakke."], navn: "Tallet på døra: kjølingen" },
     { f: staurer(8), t: "Åtte staurer. Mathias skriver «320 gjester»." },
     { eks: "Hvor stor effekt må blåsekjølen ha for å kjøle 32 liter fra 60 til 10 °C på to timer?", los: ["Varme ut: $32\\cdot4{,}2\\cdot50=6720$ kJ.", "Tid: 2 timer er 7200 sekunder.", "$6720:7200\\approx0{,}93$ kW. Omtrent som en panelovn, bare motsatt vei."], navn: "Kontroll med kapittel 5" },
     `Så lager de timeplanen for fredagen.`,
@@ -229,24 +230,24 @@ Hodan peker på den røde kurven i 8C. Kaldt ute hjelper ikke når varmen må gj
 ### Etterforskeren
 
 Når mange blir syke etter samme måltid, leter fagfolk ikke med mikroskop først. De leter med en tabell.`,
-    { eks: "Etter en bryllupsfest ble 39 av 70 gjester syke. Hvilken rett var trolig årsaken?", navn: "Mønstersvar: finn kilden", f: F.soyler([["laks", 56], ["kylling", 90], ["kake", 55]], { over: true, enhet: "%" }), los: ["Spurte om hva de spiste: Av 40 som spiste kylling, ble 36 syke. Av 30 som *ikke* gjorde det, ble 3 syke.", "Kylling: $36:40=90$ prosent. Uten kylling: $3:30=10$ prosent. Risikoen er ni ganger så stor.", "Laks: 28 av 50 syke (56 prosent). Uten laks: 11 av 20 (55 prosent). Ingen forskjell. Mange syke spiste laks, men bare fordi nesten alle gjorde det.", "**Konklusjon:** Kyllingen er mistenkt. De tre som ble syke uten kylling, kan ha fått smitte fra et serveringsfat eller en annen person.", "**Neste steg:** Spør kjøkkenet om temperatur og tid, og send rester til laboratoriet. Tabellen peker. Prøven avgjør."] },
+    { eks: "Etter en bryllupsfest ble 39 av 70 gjester syke. Hvilken rett var trolig årsaken?", navn: "Mønstersvar: finn kilden", f: F.soyler([["laks", 56], ["kylling", 90], ["kake", 55]], { over: true, enhet: "%" }).replace(/max-width:\d+px/, "max-width:330px"), los: ["Spurte om hva de spiste: Av 40 som spiste kylling, ble 36 syke. Av 30 som *ikke* gjorde det, ble 3 syke.", "Kylling: $36:40=90$ prosent. Uten kylling: $3:30=10$ prosent. Risikoen er ni ganger så stor.", "Laks: 28 av 50 syke (56 prosent). Uten laks: 11 av 20 (55 prosent). Ingen forskjell. Mange syke spiste laks, men bare fordi nesten alle gjorde det.", "**Konklusjon:** Kyllingen er mistenkt. De tre som ble syke uten kylling, kan ha fått smitte fra et serveringsfat eller en annen person.", "**Neste steg:** Spør kjøkkenet om temperatur og tid, og send rester til laboratoriet. Tabellen peker. Prøven avgjør."] },
     `Se på laksen en gang til. Over halvparten av dem som spiste den, ble syke. Hadde du bare fått det tallet, ville du ha dømt feil fisk. Du må alltid spørre: *sammenlignet med hva?* Det er den samme kontrollen som i forsøkene i kapittel 1.
 
 ### Når det likevel skjer
 
-Mathias har en side til i permen. Blir noen syke på festivalen: Personen får et eget toalett, og en vakt blir der. Den som vasker opp, har hansker og forkle, og tørker opp med papir før klor. Kjøkkenet får beskjed med en gang. Er det flere enn to med samme symptomer, ringer læreren legevakta (116 117), som varsler kommuneoverlegen. Er noen alvorlig syke, er det 113.
+Mathias har en side til i permen. Blir noen syke på festivalen: Personen får et eget toalett, og en vakt blir der. Den som vasker, har hansker og forkle, og bruker papir før klor. Kjøkkenet får beskjed med en gang. Er det flere enn to med samme symptomer, ringer læreren legevakta (116 117), som varsler kommuneoverlegen. Er noen alvorlig syke, er det 113.
 
 Han håper at ingen får bruk for siden. Men han skriver den på forhånd, for ingen tenker klart med en bøtte i hånda.
 
 ### Blandede oppgaver`,
-    { regel: "- Er det virus? Da hjelper ikke antibiotika.\n- Smitte? Tegn de fem leddene, og finn det som er lettest å bryte.\n- Mat? Spør om temperatur *og* tid.\n- Er det laget gift? Da redder ikke koking noe.\n- Mange syke? Sammenlign dem som spiste, med dem som ikke gjorde det.", navn: "Kjenn igjen oppgaven" }
+    { regel: "- Er det virus? Da hjelper ikke antibiotika.\n- Smitte? Tegn de fem leddene, og finn det som er lettest å bryte.\n- Mat? Spør om temperatur *og* tid. Er det laget gift, redder ikke koking noe.\n- Mange syke? Sammenlign dem som spiste, med dem som ikke gjorde det.", navn: "Kjenn igjen oppgaven" }
   ], oppg: [
     { grad: 1, sp: "Hvor lenge skal en kokk være hjemme etter siste oppkast?", svar: "48 timer." },
     { grad: 2, sp: "Skriv i riktig rekkefølge: desinfiser, fjern synlig skitt, la middelet virke, vask med såpe.", svar: "Fjern synlig skitt → vask med såpe → desinfiser → la middelet virke." },
     { grad: 3, sp: "En blåsekjøl klarer 20 liter på to timer. Et kjøkken har 90 liter gryterett. Hvor mange omganger trengs, og hvor lang tid tar det?", svar: "90 : 20 = 4,5, altså 5 omganger. 5 · 2 = 10 timer. Det er for lenge. Resten må holdes over 60 °C mens den venter, eller kjøkkenet må lage mindre." },
-    { grad: 3, sp: "Etter en klassetur ble 12 av 18 som spiste vaffelrøre rå fra bollen, syke. Av 12 som bare spiste stekte vafler, ble 1 syk. Regn ut risikoen i begge gruppene, og forklar resultatet.", svar: "Rå: 12 : 18 ≈ 67 prosent. Stekt: 1 : 12 ≈ 8 prosent. Omtrent åtte ganger så stor risiko.\nRøra kan ha fått bakterier fra egg, mel eller hender. Steking over 70 °C dreper dem. Den ene kan være smittet av en annen." },
+    { grad: 3, sp: "På en klassetur ble 12 av 18 som spiste rå vaffelrøre, syke. Av 12 som bare spiste stekte vafler, ble 1 syk. Regn ut og forklar risikoen i gruppene.", svar: "Rå: 12 : 18 ≈ 67 prosent. Stekt: 1 : 12 ≈ 8 prosent. Omtrent åtte ganger så stor risiko.\nRøra kan ha fått bakterier fra egg, mel eller hender. Steking over 70 °C dreper dem. Den ene kan være smittet av en annen." },
     { grad: 4, sp: "En frisør får en kunde med åpne sår i hodebunnen. Hva gjør hen? Tenk på kunden, neste kunde og seg selv.", svar: "Kunden: Spør vennlig om det er undersøkt av lege. Ikke bruk farge eller andre midler som svir. Tilby ny time når det er grodd, eller klipp uten å røre sårene.\nNeste kunde: Rengjør og så desinfiser saks, kam og stol. Nytt håndkle og ny kappe. Kast bladet.\nSeg selv: Hansker, for det kan være kroppsvæske. Håndhygiene når de er av. Dekk egne sår.\nTonen er viktig. Kunden er kanskje flau, og det trengs ikke mer enn én setning sagt lavt." },
-    { grad: 5, sp: "Et sykehjem vil kutte kostnader ved å lage all varm mat på et storkjøkken 40 km unna og kjøre den ut. Drøft mattrygghet, trivsel, energi og sårbarhet, og kom med to krav du ville stilt.", svar: "Mattrygghet: Maten må enten holdes over 60 °C hele veien eller kjøles fort og varmes opp igjen over 70. Hvert steg er et kritisk punkt. Et profesjonelt storkjøkken kan ha bedre kontroll enn et lite. Men gjør det én feil, rammer den mange, og beboerne har svakt forsvar.\nTrivsel: Lukten av middag gir matlyst. Den forsvinner. Underernæring er et kjent problem hos eldre.\nEnergi: Store kjeler er effektive. Transport og ny oppvarming kommer i tillegg.\nSårbarhet: En stengt vei gir ingen middag.\nKrav: 1. Logg med temperatur ved avgang og ankomst som sykehjemmet kan lese. 2. Et lite kjøkken på huset der det bakes og kokes noe hver dag, og mat på lager til to døgn.\nStandpunkt med hva som veide tyngst." }
+    { grad: 5, sp: "Et sykehjem vil hente all varm mat fra et storkjøkken 40 km unna. Drøft mattrygghet, trivsel, energi og sårbarhet, og kom med to krav.", svar: "Mattrygghet: Maten må enten holdes over 60 °C hele veien eller kjøles fort og varmes opp igjen over 70. Hvert steg er et kritisk punkt. Et profesjonelt storkjøkken kan ha bedre kontroll enn et lite. Men gjør det én feil, rammer den mange, og beboerne har svakt forsvar.\nTrivsel: Lukten av middag gir matlyst. Den forsvinner. Underernæring er et kjent problem hos eldre.\nEnergi: Store kjeler er effektive. Transport og ny oppvarming kommer i tillegg.\nSårbarhet: En stengt vei gir ingen middag.\nKrav: 1. Logg med temperatur ved avgang og ankomst som sykehjemmet kan lese. 2. Et lite kjøkken på huset der det bakes og kokes noe hver dag, og mat på lager til to døgn.\nStandpunkt med hva som veide tyngst." }
   ] }
   ],
   sam: [
@@ -255,7 +256,7 @@ Han håper at ingen får bruk for siden. Men han skriver den på forhånd, for i
     "Sprit på rene hender, såpe på skitne og ved omgangssyke. Hansker bare når det er en grunn.",
     "Etter oppkast og diaré: 48 timer hjemme fra mat, syke og små barn.",
     "Kjøl under 4, varm over 70, hold over 60, og kjøl fra 60 til 10 grader på to timer.",
-    "Gjær lager CO₂ og etanol. Melkesyrebakterier senker pH. Konservering setter opp hinder: salt, syre, kulde, tørt og uten luft."
+    "Gjær lager CO₂ og etanol. Melkesyrebakterier senker pH. Konservering setter opp hinder."
   ],
   samf: kortmikro()
 }

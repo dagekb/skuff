@@ -54,12 +54,12 @@ BOKER["matte-1p"].mer = [...(BOKER["matte-1p"].mer || []), () => [
       O(1, D`En kommune med 5 200 innbyggere bruker 1,3 millioner kr på snørydding i året. Hvor mye er det per innbygger?`, D`$\frac{1\,300\,000}{5\,200}=250$ kr.`),
       O(2, D`«Kinoen hadde 18 720 besøkende i fjor, 4 % flere enn året før.» Hvor mange var det året før?`, D`$\frac{18\,720}{1,04}=18\,000$.`),
       O(3, D`«Hver fjerde bil kjørte for fort», står det etter en kontroll der 212 biler passerte. Hvor mange var det omtrent? Avisa skriver også at tolv mistet førerkortet. Hvor mange prosent av bilene er det?`, D`Omtrent 53 biler. $\frac{12}{212}\approx 5,7\,\%$ av alle bilene.`),
-      O(4, D`Finn minst to spørsmål du ville ha stilt til påstanden: «Det nye badet får 60 000 besøk i året og går med overskudd fra dag én.»`, D`For eksempel: Hvor kommer 60 000 fra, og hvor mange besøk har liknende bad? Hva er tatt med i utgiftene (lån, strøm, vedlikehold)? Hvem har laget regnestykket? Med åpent 300 dager er det 200 besøk hver dag.`),
+      O(4, D`Finn minst to spørsmål du ville ha stilt til påstanden: «Det nye badet får 60 000 besøk i året og går med overskudd fra dag én.» Regn også om tallet på besøk til noe du kan se for deg. Skriv hva du har gått ut fra.`, D`For eksempel: Hvor kommer 60 000 fra, og hvor mange besøk har liknende bad? Hva er tatt med i utgiftene (lån, strøm, vedlikehold)? Hvem har laget regnestykket? Går vi ut fra at badet er åpent 300 dager, er det 200 besøk hver dag.`),
       O(5, D`Finn en sak med minst tre tall i avisa der du bor. Bruk de fem punktene i ramma, og skriv ti linjer om saken.`, D`Her blir svarene ulike. Et godt svar sier hva hvert tall betyr, kontrollerer minst ett av dem, regner om til noe per person eller per dag, og sier hva saken ikke forteller.`)
     ] },
 /* ---------------------------------------------------------------- 8B */
   { navn: "Diagrammer som lurer", ferd: ["m11p-diagram"], antall: [1, 1, 1, 1, 1], inn: [
-      D`Et diagram skal gjøre det lett å se det tallene sier. Det kan også gjøre det lett å se noe tallene *ikke* sier. I kapittel 2 så du hva som skjer når aksen ikke begynner i null. Her er tre andre måter å bli lurt på.
+      D`Et diagram skal gjøre det lett å se det tallene sier. Det kan også få deg til å se noe tallene *ikke* sier. I kapittel 2 begynte aksen ikke i null. Her er tre andre måter å bli lurt på.
 
       ### Når størrelsen vokser i to retninger
       På side 3 i rapporten var det to sirkler. Den ene hadde diameteren 31,0 mm for ferja og den andre 19,8 mm for hurtigbåten.`,

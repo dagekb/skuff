@@ -43,15 +43,15 @@ Hvordan vet vi hva stål tåler? Vi drar i det. En **strekkprøve** klemmer fast
 
 Bygg blir regnet ut slik at de alltid holder seg langt nede på den rette streken til venstre.
 
-### Se inn i materialet`,
-    { f: F.bilde("metallbinding", { navn: true, anim: false }), t: "I et metall beveger noen av elektronene seg fritt mellom ionene, som et lim som flyter." },
-    `**Metall:** Ionene ligger i lag, og de frie elektronene holder dem sammen i alle retninger. Skyves ett lag, følger limet med. Derfor kan metall bøyes, bankes og dras til tråd. De samme elektronene frakter strøm og varme. Det er grunnen til at en stålbenk kjennes kald: Den leder varmen bort fra hånda di.
+### Se inn i materialet
+
+**Metall:** Ionene ligger i lag, og de frie elektronene holder dem sammen i alle retninger. Skyves ett lag, følger limet med. Derfor kan metall bøyes, bankes og dras til tråd. De samme elektronene frakter strøm og varme. Det er grunnen til at en stålbenk kjennes kald: Den leder varmen bort fra hånda di.
 
 **Glass og keramikk:** Atomene er låst til bestemte naboer. Skyves et lag, ryker bindingene. En liten ripe er nok til å starte en sprekk, og en sprekk løper fort.
 
-**Plast** er lange kjeder. I en **termoplast** ligger de løst om hverandre som spagetti og glir når det blir varmt. Den kan smeltes om. I en **herdeplast** er kjedene bundet sammen på tvers til ett stort nett. Den smelter aldri, men forkuller. Epoksy, stikkontakter og vingene på vindturbiner er herdeplast, og det gjør dem vanskelige å gjenvinne.
-
-**Tre** er bunter av lange, hule fibre av cellulose, limt sammen av lignin.`,
+**Plast** er lange kjeder. I en **termoplast** ligger de løst om hverandre som spagetti og glir når det blir varmt. Den kan smeltes om. I en **herdeplast** er kjedene bundet sammen på tvers til ett stort nett. Den smelter aldri, men forkuller. Epoksy, stikkontakter og vingene på vindturbiner er herdeplast, og det gjør dem vanskelige å gjenvinne.`,
+    { f: F.bilde("metallbinding", { navn: true, anim: false }), t: "I et metall beveger noen av elektronene seg fritt mellom ionene, som et lim som flyter." },
+    `**Tre** er bunter av lange, hule fibre av cellulose, limt sammen av lignin.`,
     { f: trefiber(), t: "Hva vanlig konstruksjonsvirke tåler av trykk (klasse C24)." },
     `Tenk på en bunt sugerør. Trykker du fra enden, holder den. Trykker du fra siden, klemmes den flat. Derfor står stolper med fibrene loddrett, og derfor blir det merker i bjelken der en tung stolpe står på den.
 
@@ -181,7 +181,7 @@ Hodan trenger en benkeplate til utdelingen av suppe: 3 meter, lånt inn i låven
     { regel: "- Skal noe bære? Finn trykk og strekk, og hvor høyt det er.\n- Skal noe løftes eller fraktes? Regn ut volum og masse.\n- Står det ute? Tenk vann, oksygen, salt, sopp og sol.\n- Skal det rives eller kastes? Tenk alder og farlig avfall.", navn: "Kjenn igjen oppgaven" }
   ], oppg: [
     { grad: 1, sp: "Hva skal du gjøre med filler med linolje?\na) kaste dem i papiravfallet\nb) legge dem i en krøllet haug til i morgen\nc) legge dem i vann i en metallboks med lokk\nd) brette dem pent i skuffen", svar: "c) legge dem i vann i en metallboks med lokk" },
-    { grad: 2, sp: "En pall med 40 sekker à 25 kg står på 1,2 m · 0,8 m. Hvor mye veier det per kvadratmeter?", svar: "Masse: 40 · 25 = 1000 kg. Areal: 1,2 · 0,8 = 0,96 m². 1000 : 0,96 ≈ 1040 kg per m². Det er mer enn dobbelt så mye som et tett publikum. Spør før du setter den på et gammelt gulv." },
+    { grad: 2, sp: "En pall med 40 sekker à 25 kg står på 1,2 m · 0,8 m. Hvor mye veier det per kvadratmeter?", svar: "Masse: 40 · 25 = 1000 kg. Areal: 1,2 · 0,8 = 0,96 m². 1000 : 0,96 ≈ 1040 kg per m². Det er mer enn tre ganger så mye som et tett publikum. Spør før du setter den på et gammelt gulv." },
     { grad: 3, sp: "En bru av stål er 80 m lang. Stål utvider seg 0,012 mm per meter per grad. Hvor stor er forskjellen i lengde mellom −25 °C og 30 °C?", svar: "Forskjell: 55 grader. 0,012 · 80 · 55 = 52,8 mm, altså over fem centimeter. Derfor har bruer fuger i enden." },
     { grad: 3, sp: "Hvorfor beskytter sink stålet også når det har fått en ripe, mens maling ikke gjør det?", svar: "Maling er bare en sperre. I ripa kommer vann og oksygen til. Sink gir lettere fra seg elektroner enn jern, så det er sinken rundt ripa som reagerer i stedet for jernet." },
     { grad: 4, sp: "Et verksted vurderer å bytte epoksymaling på gulvet med slipt betong uten maling. Hva bør de undersøke om helse, holdbarhet og miljø før de bestemmer seg?", svar: "Helse: Epoksy kan gi varig allergi hos dem som legger den. Sliping av betong gir kvartsstøv, så det må gjøres med avsug og vann. Begge deler er best når verkstedet er stengt.\nHoldbarhet: Bar betong suger olje, som gir flekker og glatte partier. Den kan behandles med et middel som herder overflaten.\nMiljø: Sliping krever ingen ny maling hvert femte år. Epoksy er en herdeplast og kan ikke gjenvinnes.\nDe bør lese databladene, spørre noen som har hatt et slikt gulv i flere år, og prøve et lite område." },

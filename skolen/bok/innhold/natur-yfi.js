@@ -63,7 +63,7 @@ Skogbrukeren kan hogge alt på en gang (**flatehogst**) eller noen trær om gang
 ### Havet
 
 En fiskebestand er som penger på konto. Lever du av renten, varer den evig.`,
-    { eks: "En bestand er på 1000 tonn og vokser 20 prosent i året. Hvor mye kan fiskes?", f: kvote(), los: ["Veksten: $1000\\cdot0{,}20=200$ tonn. Fiskes akkurat det, holder bestanden seg.", "Fiskes 250, er det 950 igjen. Neste år blir veksten bare 190. Det går saktere i starten og fortere mot slutten.", "Forskjellen på 200 og 250 virker liten på kaia. Etter åtte år er den alt.", "I virkeligheten varierer veksten med mat, temperatur og rovdyr. Derfor settes kvoten med margin, og den justeres hvert år."] },
+    { eks: "En bestand er på 1000 tonn og vokser 20 prosent i året. Hvor mye kan fiskes?", f: kvote(), los: ["Veksten: $1000\\cdot0{,}20=200$ tonn. Fiskes akkurat det, holder bestanden seg.", "Fiskes 250, er det 950 igjen. Neste år blir veksten bare 190. Det går saktere i starten og fortere mot slutten.", "Forskjellen på 200 og 250 virker liten på kaia. I løpet av det niende året er bestanden borte.", "I virkeligheten varierer veksten med mat, temperatur og rovdyr. Derfor settes kvoten med margin, og den justeres hvert år."] },
     `**Oppdrett** gir mye mat og arbeid langs kysten. Lakselus, rømt fisk og avfall under merdene kan skade villfisken og bunnen. Lukkede anlegg kan løse mye av det, men koster mer og bruker strøm til pumper.
 
 ### Den som var der først

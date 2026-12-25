@@ -163,7 +163,7 @@ Du kan ikke sammenligne *en* pappskål med *en* keramikkskål. Den ene blir bruk
 
 Si at en pappskål gir 14 g CO₂ hver gang. En keramikkskål gir 600 g når den lages, og 4 g hver gang den vaskes.`,
     { eks: "Hvor mange ganger må keramikkskåla brukes før den er best?", los: ["Kall antall ganger $n$. Papp: $14n$. Keramikk: $600+4n$.", "Like store når $14n=600+4n$.", "Trekk fra $4n$ på begge sider: $10n=600$, altså $n=60$.", "Etter 60 ganger er keramikk best. *(Tallene er laget for boka.)*"] },
-    { f: skaaler(), t: "Keramikken starter med et stort hopp, men stiger langsommere. Etter 60 ganger har den tatt innpå." },
+    { f: skaaler(), t: "Keramikken starter med et stort hopp, men stiger langsommere. Etter 60 ganger er de like, og siden vinner keramikken." },
     { tenk: "Skolekantina har 400 keramikkskåler i et skap. De er brukt i årevis. Hodan kan låne dem. Hva blir regnestykket da?", svar: "De 600 grammene er allerede sluppet ut, og de blir ikke borte av at skålene får stå i skapet. Da er det bare vasken som teller: 4 g mot 14 g. Keramikk er best fra første porsjon. Den mest miljøvennlige tingen er ofte den som finnes fra før." },
     `### Den som tegner, bestemmer
 
@@ -238,7 +238,7 @@ Emil spurte 120 personer som hadde meldt interesse. 60 ville ta buss, 40 ville k
 - Vil 40 prosent ta buss, holder bussene til $150:0{,}4=375$ gjester.
 - Vil 60 prosent ta buss, holder de bare til $150:0{,}6=250$.
 
-Ti prosent feil i den ene retningen koster femti gjester. Å prøve et svar slik, ved å endre forutsetningen og se hvor mye resultatet flytter seg, heter en **følsomhetsanalyse**. Ordet er stort. Arbeidet er to regnestykker til.
+Ti prosentpoeng feil i den ene retningen koster femti gjester. Å prøve et svar slik, ved å endre forutsetningen og se hvor mye resultatet flytter seg, heter en **følsomhetsanalyse**. Ordet er stort. Arbeidet er to regnestykker til.
 
 Han kunne latt bussene kjøre to turer. Da doblet han antallet plasser, men turen tar 50 minutter hver vei med på- og avstigning, og siste pulje ville komme etter at bandet hadde begynt. Han skriver det på stauren likevel, i parentes: *(to turer = 600, men ikke hvis alle vil hjem klokka elleve)*.
 

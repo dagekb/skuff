@@ -21,7 +21,6 @@ const krem = () => soylediagram([["samme hansker\nhele veien", 7, "#d98a7a"], ["
 const skjerm = (n, t) => fig(300, 128, R(6, 6, 288, 116, "#22262e", 9, 3) + R(20, 20, 260, 88, "#0e1116", 5, 0) + TX(150, 84, n, { s: 58, f: "#ffd76a" }), t, 240);
 /* ---------- Låven den kvelden ---------- */
 const kvelden = () => { const r = terning(269); return fig(640, 372, `<defs><linearGradient id="yfkv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e1730"/><stop offset="1" stop-color="#4a4f72"/></linearGradient></defs>` + R(0, 0, 640, 372, "url(#yfkv)", 6, 0) + seri(46, () => C(r() * 640, r() * 170, .7 + r() * 1.1, "#fff", 0)) + P("M0 312Q180 296 340 306T640 300V372H0Z", "#3b4436", 0) + G(320, 312, .6, laavefront(0, 0, 1, { lys: true, port: () => P("M-70 -196H70V0H-70Z", "#ffe7a8", 4, "#efe6d2") })) + seri(8, i => folk(290 + i * 8.6, 312 - (i % 2) * 3, .34 + (i % 3) * .03, "#5b3a1e")) + [[34, 352, .62], [84, 334, .56], [122, 356, .62], [486, 350, .6], [528, 334, .56], [566, 356, .62], [606, 338, .56], [452, 332, .52], [168, 336, .52], [214, 352, .56]].map(([x, y, s], i) => folk(x, y, s, "#161a26", i % 4 === 0 ? 1 : 0)).join(""), "Låven om kvelden med lys ut av porten og mange mennesker inne. Ti mørke skikkelser står ute, spredt på begge sider", 600); };
-const kortvis = () => { const l = [["jobben", "begynn der\ndu kan", "#fdf0c8"], ["fordi", "si hvorfor,\nikke bare hva", "#dbe8f5"], ["tallet", "med enhet\nog kilde", "#e2ecd5"], ["men", "når gjelder\ndet ikke?", "#fbe3d6"]]; return fig(640, 112, l.map(([a, b, f], i) => R(i * 162, 0, 154, 110, f, 8, 2) + TX(i * 162 + 77, 32, a, { s: 21 }) + TX(i * 162 + 77, 66, b, { s: 18, v: 500 })).join(""), "Fire kort. Jobben: begynn der du kan. Fordi: si hvorfor, ikke bare hva. Tallet: med enhet og kilde. Men: når gjelder det ikke?", 620); };
 
 BOKER["natur-yf"].mer = [...(BOKER["natur-yf"].mer || []), () => [
 
@@ -44,7 +43,7 @@ Noen elever trekkes i tillegg ut til eksamen. Den er **muntlig-praktisk med forb
 
 Mange velger tema etter hva de tror høres fint ut. Da ender de med å snakke om svarte hull når de kan alt om sveisegass. Et godt tema er noe du har *gjort*. Da har du bilder i hodet, ord som sitter, og svar på spørsmålet etter spørsmålet.`,
     { tab: [["Du går på", "Du har kanskje lurt på"], ["bygg- og anleggsteknikk", "Hvorfor sprekker betong når det er kaldt?"], ["elektro og datateknologi", "Hvorfor blir skjøteledningen varm?"], ["helse- og oppvekstfag", "Hvorfor vasker vi oss etter hanskene?"], ["naturbruk", "Hvorfor blir det gule flekker i åkeren?"], ["restaurant- og matfag", "Hvorfor hever ikke deigen i dag?"]] },
-    { tab: [["Du går på", "Du har kanskje lurt på"], ["teknologi- og industrifag", "Hvorfor ruster det mest ved skruen?"], ["håndverk, design og produktutvikling", "Hvorfor krymper ull og ikke bomull likt?"], ["informasjonsteknologi og medieproduksjon", "Hvorfor hyler mikrofonen?"], ["salg, service og reiseliv", "Hvilken pakke har minst fotavtrykk?"], ["frisør, blomster, interiør og eksponering", "Hvorfor svir blekingen?"]], t: "Ti spørsmål fra ti programmer. Dine egne er bedre." },
+    { tab: [["Du går på", "Du har kanskje lurt på"], ["teknologi- og industrifag", "Hvorfor ruster det mest ved skruen?"], ["håndverk, design og produktutvikling", "Hvorfor krymper ull mer enn bomull?"], ["informasjonsteknologi og medieproduksjon", "Hvorfor hyler mikrofonen?"], ["salg, service og reiseliv", "Hvilken pakke har minst fotavtrykk?"], ["frisør, blomster, interiør og eksponering", "Hvorfor svir blekingen?"]], t: "Ti spørsmål fra ti programmer. Dine egne er bedre." },
     `### Fem linjer
 
 Alle sakene i denne boka er bygd likt. Bruk samme oppskrift på din.`,
@@ -64,7 +63,7 @@ Går noe galt, er det en gave. En ulykke er det ikke, for risikoen vurderte du p
 
 ### Når du ikke vet`,
     { regel: "1. **Si det:** «Det vet jeg ikke.»\n2. **Si hva du vet i nærheten:** «Men jeg vet at varme får de fleste stoffer til å utvide seg.»\n3. **Si hvordan du ville funnet det ut:** «Jeg ville sett i databladet, eller målt lengden før og etter.»", navn: "Tre trinn som slår gjetting" },
-    { feil: "«Jeg må bruke vanskelige ord, ellers høres det ikke ut som naturfag.»", rett: "Et fagord er et verktøy. Bruk det når det gjør setningen kortere eller mer nøyaktig, og vis at du vet hva det betyr. «Proteinene denaturerer, altså krøller seg ut, og da stivner egget» er bedre enn både «det skjer en denaturering» og «det blir hardt»." }
+    { feil: "«Jeg må bruke vanskelige ord, ellers høres det ikke ut som naturfag.»", rett: "Et fagord er et verktøy. Bruk det når det gjør setningen kortere eller mer nøyaktig, og vis at du vet hva det betyr. «Proteinene denaturerer, altså bretter seg ut og floker seg, og da stivner egget» er bedre enn både «det skjer en denaturering» og «det blir hardt»." }
   ], oppg: [
     { grad: 1, sp: "Hvor mange standpunktkarakterer får du i naturfag på yrkesfag?", svar: "Én." },
     { grad: 2, sp: "Gjør disse om til spørsmål som kan undersøkes:\na) Lim er spennende.\nb) Sprit er viktig.\nc) Kaffe smaker forskjellig.", svar: "Eksempler:\na) Holder trelim bedre når flatene er pusset?\nb) Hvor lang tid tar det før hendene er tørre med 1, 2 og 3 ml sprit?\nc) Blir kaffen surere når vannet er 80 °C enn når det er 95 °C?" },
@@ -140,7 +139,7 @@ De står ute, alle ti, og læreren med en termos. Tiril måker ved sidedøra, fo
 
 I pausen går folk ut for å se på snøen. Tallet på skjermen synker, fort og så saktere, til det nesten ikke er noen igjen. «Nå er det plass», sier Ivar.
 
-De går inn. Det er varmt der ennå. Gulvet er fullt av fotspor. Tiril stiller seg der hun sto i oktober, og klapper én gang.
+De går inn. Det er varmt der ennå. Gulvet er fullt av fotspor. Tiril stiller seg der hun sto forrige gang, og klapper én gang.
 
 Lyden henger i to og et halvt sekund. Det er det samme tomme rommet, med ti mennesker i.
 
@@ -166,7 +165,7 @@ Velg én av oppgavene under. Bruk en time på å forberede deg, og fem minutter 
     { grad: 3, sp: "En matbil har 3 kW til rådighet. En suppekjele bruker 2 kW, kjøleboksen 150 W og lyset 60 W. Kan de koble til en vannkoker på 2000 W? Hva ville du foreslått?", svar: "2000 + 150 + 60 = 2210 W. Med vannkokeren: 4210 W. Nei, det er 1210 W for mye.\nForslag: Kok vannet mens kjelen er av, eller ta med varmt vann på termos. Suppa må holde seg over 60 °C, så kjelen kan ikke være av lenge. Mål." },
     { grad: 3, sp: "Et rom på 300 m³ har A = 20 m². Hvor lang er etterklangen? Hva blir den når det kommer 40 personer som hver tar opp som 0,5 m²?", svar: "0,16 · 300 : 20 = 2,4 s. Med folk: A = 20 + 20 = 40 m². 0,16 · 300 : 40 = 1,2 s." },
     { grad: 4, sp: "Lag et kort med fem linjer til øvingseksamenen «Hvorfor er det tryggere å lage suppe i små bokser?». Bruk to kapitler.", svar: "Eksempel:\nFra jobben: En stor kjele med gryterett var fortsatt lunken neste morgen.\nSpørsmålet: Hvor mye fortere kjøles fem små bokser enn én stor kjele?\nNaturfaget: Varmen går ut gjennom overflaten (kapittel 5). Små bokser har mer overflate for hver liter. Mellom 8 og 60 °C dobler bakterier seg fort (kapittel 8).\nTallet: Mål temperaturen i midten hvert kvarter i en bøtte vann og i små bokser med samme vann. Grensen er fra 60 til 10 °C på to timer.\nForbeholdet: Vann er ikke suppe. Tykk suppe leder varmen dårligere fordi den ikke rører på seg, så den virkelige tida er lengre." },
-    { grad: 5, sp: "Øvingseksamen: «Et gammelt bygg der jeg bor, kan få et nytt liv.» Velg et bygg, foreslå hva det kan brukes til, og finn det tallet som bestemmer hvor mange det kan ta. Bruk minst tre kapitler. Avslutt med hva du ikke vet, og hvem du må spørre.", svar: "Et godt svar kan være bygd slik:\nBygget: en nedlagt butikk på 150 m² med takhøyde 3 meter.\nBruk: verksted for sykler og en liten kafé.\nTallene: utganger (én dør på 90 cm gir 90 personer, men det bør være to utganger), luft (en vifte på 1300 m³ i timen gir 50 personer), strøm (kurser til kompressor og kaffemaskin). Det laveste bestemmer: luft, 50.\nHusk de som jobber der.\nVelg hva som skal løftes: Viften kan byttes, men da kommer strømmen som neste stav.\nMiljø: Å bruke et bygg som står der, sparer utslippene fra et nytt.\nVet ikke: om det er asbest i taket, hva grunnen er forurenset med, og hva kommunen tillater. Spør: kommunen (bruksendring), brannvesenet, en fagperson på asbest og naboene.\nDet som løfter svaret, er at tallene henger sammen, og at du vet hvor din egen kunnskap slutter." }
+    { grad: 5, sp: "Øvingseksamen: «Et gammelt bygg der jeg bor, kan få et nytt liv.» Velg et bygg, foreslå hva det kan brukes til, og finn det tallet som bestemmer hvor mange det kan ta. Bruk minst tre kapitler. Avslutt med hva du ikke vet, og hvem du må spørre.", svar: "Et godt svar kan være bygd slik:\nBygget: en nedlagt butikk på 150 m² med takhøyde 3 meter.\nBruk: verksted for sykler og en liten kafé.\nTallene: utganger (én dør på 90 cm gir 90 personer, men det bør være to utganger), luft (en vifte på 1300 m³ i timen gir 50 personer), strøm (kurser til kompressor og kaffemaskin). Det laveste bestemmer: luft, 50.\nHusk de som jobber der.\nVelg hva som skal løftes: Viften kan byttes, men da kommer strømmen som neste stav.\nMiljø: Å bruke et bygg som står der, sparer utslippene fra et nytt.\nVet ikke: om det er asbest i taket, om grunnen er forurenset, og hva kommunen tillater. Spør: kommunen (bruksendring), brannvesenet, en fagperson på asbest og naboene.\nDet som løfter svaret, er at tallene henger sammen, og at du vet hvor din egen kunnskap slutter." }
   ] }
   ],
   sam: [
@@ -176,8 +175,7 @@ Velg én av oppgavene under. Bruk en time på å forberede deg, og fem minutter 
     "Vet du det ikke, så si det. Si så hva du vet, og hvordan du ville funnet det ut.",
     "Et godt svar har ikke flere fakta. Hvert faktum gjør noe.",
     "Les regelen en gang til. Står det gjest eller person?"
-  ],
-  samf: kortvis()
+  ]
 }
 ]];
 }

@@ -53,7 +53,7 @@ BOKER["matte-1p"].mer = [...(BOKER["matte-1p"].mer || []), () => [
     ] },
 /* ---------------------------------------------------------------- 6B */
   { navn: "Formler i arbeid og hverdag", ferd: ["m11-formler"], antall: [1, 1, 1, 1, 1], inn: [
-      D`En elektriker, en sykepleier og en båtfører bruker formler hver dag. De har sjelden laget dem selv, men de må vite hva hver bokstav står for, hvilken enhet den skal ha, og når formelen gjelder. Det er de tre spørsmålene du også skal stille.
+      D`En elektriker, en sykepleier og en båtfører bruker formler hver dag. De må vite hva hver bokstav står for, hvilken enhet den skal ha, og når formelen gjelder. Det skal du også spørre om.
 
       På skolen lærer du mange formler, men i arbeidslivet møter du flest du aldri har sett før. Da hjelper det ikke å ha pugget. Det som hjelper, er å kunne sette inn tall med riktig enhet, og å kunne snu formelen når det er noe annet du leter etter.`,
       { eks: D`Effekten i en stikkontakt er $P=U\cdot I$, der $P$ er effekten i watt, $U$ er spenningen i volt og $I$ er strømmen i ampere. På kjøkkenet er spenningen 230 V, og sikringen tåler 16 A. Kan du bruke vannkokeren (2 200 W) og vaffeljernet (1 200 W) samtidig?`, navn: "Tåler sikringen det?", los: [
@@ -168,7 +168,8 @@ BOKER["matte-1p"].mer = [...(BOKER["matte-1p"].mer || []), () => [
       D`### To hundre og elleve
       Så kom hun til den siste raden. Hun hadde lagt inn B8 bare for å ha en kontroll til. Der sto det 210,69. Hver innbygger var altså 211 mennesker. Hun slettet formelen og skrev den på nytt. 210,69.`,
       D`Hun åpnet vedlegg 2 og leste overskriften på tabellen for første gang siden november. Det sto ikke «mennesker». Det sto «passasjerer (ombordstigninger)». Hver gang noen gikk om bord, var det én. Hun selv var 380 av dem, bare på vei til og fra skolen.`,
-      { les: "Stille på linja", tekst: D`Ylva ringte de tre andre. Brage sa at det ikke betydde noe, for alle skjønte hva de mente. «Nei», sa Torjus. «Jeg trodde det var folk. Sekstisju tusen, det er nesten hele Finnmark.»
+      D`Hun ringte de tre andre. Brage sa at det ikke betydde noe, for alle skjønte hva de mente.`,
+      { les: "Stille på linja", tekst: D`«Nei», sa Torjus. «Jeg trodde det var folk. Sekstisju tusen, det er nesten hele Finnmark.»
 
         «Det står på plakaten», sa Ylva. «Og på brosjyren. Og på forsida av avisa, som henger i ramme hos Oddvar.»
 
@@ -243,7 +244,7 @@ Hva viser cella?`, D`$5^2+4=29$.`),
       O(3, D`Et bord med plass til seks settes inntil et likt bord med kortsida mot kortsida. Da forsvinner to plasser. Lag en formel for antall plasser med $n$ bord på rekke.`, D`Ett bord har to på hver langside og én på hver kortside. $4n+2$. Prøve: $n=1$ gir 6 og $n=2$ gir 10.`),
       O(3, D`Løs likningen $\frac{x+1}{3}=\frac{x}{4}+1$.`, D`Gang med 12: $4x+4=3x+12$, så $x=8$. Prøve: $\frac{9}{3}=3$ og $\frac{8}{4}+1=3$.`),
       O(4, D`Kroppen bryter ned koffein slik at omtrent halvparten er igjen etter fem timer. Lag et regneark på papir som viser hvor mye som er igjen av 200 mg hver femte time i ett døgn. Skriv formelen du kopierer. (Tida varierer mye fra person til person.)`, D`B1: 0,5. B3: 200. B4: =B3\*B\$1, kopiert nedover. 0 t: 200, 5 t: 100, 10 t: 50, 15 t: 25, 20 t: 12,5 mg. (25 timer: 6,25 mg.)`),
-      O(4, D`Snu formelen $A=\pi r^2$ slik at $r$ står alene. Hvor stor radius har en rund duk på 2 m²?`, D`$r=\sqrt{\frac{A}{\pi}}$. $\sqrt{\frac{2}{\pi}}\approx 0,80$ m.`),
+      O(4, D`Snu formelen $A=\pi r^2$ slik at $r$ står alene. Hvor stor radius har en rund duk på 2 m²?`, D`$r=\sqrt{\frac{A}{\pi}}$ gir radius $\sqrt{\frac{2}{\pi}}\approx 0,80$ m når arealet er 2 m².`),
       O(5, D`Skriv et program eller et regneark (på papir) som finner ut hvor mange uker det tar å spare til en sykkel til 6 000 kr når du begynner med 800 kr og sparer 250 kr i uka. Løs også oppgaven med en likning.`, D`Likning: $800+250x=6\,000$ gir $x=20,8$, altså 21 uker. Program: spart = 800, uke = 0, og så en løkke: while spart < 6000: spart = spart + 250 og uke = uke + 1. Det skriver ut 21.`)
     ] }
   ],

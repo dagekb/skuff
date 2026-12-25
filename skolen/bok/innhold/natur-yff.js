@@ -87,11 +87,11 @@ I et bygg er alt koblet i **parallell**. Hvert apparat får hele spenningen, og 
     { eks: "Tåler kursen de tre apparatene på 2000, 1000 og 1500 W samtidig?", los: ["Kursen tåler $P=230\\cdot16=3680$ W.", "Sammen bruker de $2000+1000+1500=4500$ W.", "Strømmen blir $4500:230\\approx19{,}6$ A. Sikringen på 16 A går.", "Den gjør jobben sin. Hva skulle ellers blitt varmt? Ledningen inne i veggen, der ingen ser den."] },
     `En **sikring** er altså der for å beskytte *ledningen*, ikke deg. Bytter noen den med en større, blir ledningen det svakeste punktet. Mange branner har startet slik.
 
-Det som beskytter *deg*, er **jordfeilbryteren**. Den sammenligner strømmen som går ut, med den som kommer tilbake. Er det forskjell, har noe tatt en annen vei, for eksempel gjennom et menneske. Da bryter den på en brøkdel av et sekund, vanligvis ved 30 mA. Den har en testknapp, som skal prøves et par ganger i året.`,
-    { f: F.bilde("sikring", { navn: ["maaler", "hoved", "automat", "kurs", "jord"], anim: false }), t: "Sikringsskapet. Å lese av måleren og slå en automat av og på er greit. Alt annet er for elektriker." },
-    `Når sikringen går: Trekk ut støpslene på kursen. Slå den på igjen. Sett i ett apparat om gangen. Går den når ett bestemt apparat kobles til, er det feil på det. Merk det og legg det bort. Går den uten at noe er koblet til, ringer du elektriker.
+Det som beskytter *deg*, er **jordfeilbryteren**. Den sammenligner strømmen som går ut, med den som kommer tilbake. Er det forskjell, har noe tatt en annen vei, for eksempel gjennom et menneske. Da bryter den på en brøkdel av et sekund, vanligvis ved 30 mA. Den har en testknapp, som skal prøves et par ganger i året.
 
-### Kabelen som spiser spenning
+Når sikringen går: Trekk ut støpslene på kursen. Slå den på igjen. Sett i ett apparat om gangen. Går den når ett bestemt apparat kobles til, er det feil på det. Merk det og legg det bort. Går den uten at noe er koblet til, ringer du elektriker.`,
+    { f: F.bilde("sikring", { navn: ["maaler", "hoved", "automat", "kurs", "jord"], anim: false }), t: "Sikringsskapet. Å lese av måleren og slå en automat av og på er greit. Alt annet er for elektriker." },
+    `### Kabelen som spiser spenning
 
 Scenen ligger 60 meter fra sikringsskapet. Lyset der blir merkbart svakere. En ledning har også motstand, og jo lengre og tynnere den er, desto mer.`,
     { regel: "**Spenningsfall:** $\\Delta U=\\dfrac{2\\cdot\\rho\\cdot L\\cdot I}{A}$\n\n$\\rho$ (rho) er 0,0175 for kobber, $L$ er lengden i meter, $I$ er strømmen i ampere, og $A$ er tverrsnittet i mm². Totallet er der fordi strømmen må fram *og* tilbake." },
@@ -256,7 +256,7 @@ Resten følger gjestene. I kapittel 5 så du at hver gjest trenger 46 W for å v
 
 Marit har ett spørsmål til: «Hva skal gå når strømmen er borte?» Da de prøvde, ble det mørkt og stille. Det er greit på en tirsdag med fire elever. Det er farlig med flere hundre mennesker.
 
-Yusuf lager en liste. Øverst: nødlys over dørene, for folk må finne ut. Så en høyttaler som kan si hva som skjer. Så lys ute, der folk samles. Lydanlegget, varmen og vafflene står ikke på lista. De fire tingene som gjør det, trenger til sammen 300 W.`,
+Yusuf lager en liste. Øverst: nødlys over dørene, for folk må finne ut. Så en høyttaler som kan si hva som skjer. Så lys ute, der folk samles. Lydanlegget, varmen og vafflene står ikke på lista. De tre tingene som gjør det, trenger til sammen 300 W.`,
     { eks: "Hvor lenge holder et batteri på 1,2 kWh når bare 80 prosent kan brukes?", los: ["Brukbart: $1{,}2\\cdot0{,}8=0{,}96$ kWh $=960$ Wh.", "Tid: $960:300=3{,}2$ timer.", "Å tømme låven tar noen minutter. Batteriet holder med god margin, og det koster en brøkdel av et aggregat som skulle drevet alt."], navn: "Reserven" },
     `Se hva som skjedde med problemet. «Vi trenger reservestrøm til 35 kW» ble til «vi trenger 300 W i en halvtime». Det var ikke elektronikk som løste det. Det var å spørre hva strømmen skulle brukes *til*.
 

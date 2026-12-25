@@ -237,7 +237,7 @@ BOKER["matte-1p"].mer = [...(BOKER["matte-1p"].mer || []), () => [
   { navn: "Fra målinger til modell", ferd: ["m11p-regresjon"], antall: [1, 1, 1, 1, 1], inn: [
       D`Virkelige tall ligger sjelden pent på en linje. Her er folketallet på Lomvær. Rapporten brukte tallene til og med 2025, og Ylva har lagt til det nye tallet fra januar 2026.`,
       { tab: [["År", "2005", "2010", "2015", "2020", "2022"], ["Folketall", "412", "389", "358", "326", "309"], ["**År**", "**2023**", "**2024**", "**2025**", "**2026**", ""], ["Folketall", "310", "313", "318", "321", ""]], t: "Folketallet på Lomvær 1. januar." },
-      D`Å finne den funksjonen som passer best til alle punktene samtidig, kalles **regresjon**. Du velger typen, og verktøyet finner tallene. «Best» betyr at avstandene fra punktene til grafen, sett under ett, er så små som mulig.
+      D`Å finne den funksjonen som passer best til alle punktene, kalles **regresjon**. Du velger typen, og verktøyet finner tallene. «Best» betyr at avstandene til punktene er så små som mulig til sammen.
 
       ### Med GeoGebra
       Skriv årene som antall år etter 2005, altså 0, 5, 10, 15, 17, 18, 19, 20 og 21. Legg tallene i to kolonner i regnearket, og lag en liste med punkter. Den heter vanligvis L1.`,

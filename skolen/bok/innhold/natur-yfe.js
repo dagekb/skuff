@@ -47,7 +47,7 @@ Varmen har tre veier.
 ### 2. Strømning
 
 Varm luft er lettere enn kald. Den stiger, kjøles ved et kaldt vindu og synker. Slik går den rundt.`,
-    { f: F.bilde("konveksjonrom", { navn: true, anim: false }), t: "Derfor står ovnen ofte under vinduet: Den varme lufta møter den kalde før den når føttene dine." },
+    { f: F.bilde("konveksjonrom", { navn: true, anim: false }).replace("max-width:540px", "max-width:400px"), t: "Derfor står ovnen ofte under vinduet: Den varme lufta møter den kalde før den når føttene dine." },
     `Strømning gjennom sprekker heter **trekk**. I et utett hus kan den ta mer varme enn veggene gjør. Den gode nyheten er at tettelist koster lite.
 
 ### 3. Stråling
@@ -162,12 +162,12 @@ Byggteknisk forskrift krever minst **26 m³ frisk luft i timen per person**.`,
 
 Hun nøyer seg ikke med regelen. Hun kontrollerer.`,
     { eks: "En person puster ut omtrent 18 liter CO₂ i timen. Hvor høyt blir nivået når hver får 26 m³ frisk luft med 430 ppm?", los: ["18 liter fordelt på 26 m³ (26 000 liter): $\\dfrac{18}{26\\,000}\\approx0{,}00069$, altså 690 milliontedeler.", "Lufta ute har 430 fra før: $430+690=1120$ ppm.", "Det er litt over anbefalingen på 1000. Danser folk, puster de mer, og tallet blir høyere.", "Konklusjon: 26 er et minimum, ikke et mål. Sanna foreslår å åpne låveporten på gløtt i pausen, og Ivar setter opp en CO₂-måler ved scenen."], navn: "Å kontrollere en regel" },
-    `Måleren har en jobb til. En vifte kan stoppe uten at noen hører det, særlig når et band spiller. Stiger tallet jevnt mot 1500, er det noe galt, og vakta ved scenen skal vite hva hen gjør da: Åpne portene, ta pause, finn Yusuf. Et tall uten en plan er bare pynt. Det gjelder alle målere på alle arbeidsplasser: temperaturen i kjølerommet, trykket på kjelen, blodsukkeret på arket.
+    `En vifte kan stoppe uten at noen hører det når et band spiller. Stiger tallet mot 1500, skal vakta ved scenen vite hva hen gjør: Åpne portene, ta pause, finn Yusuf. Et tall uten en plan er bare pynt. Det gjelder også temperaturen i kjølerommet, trykket på kjelen og blodsukkeret på arket.
 
 ### Hvilket tiltak først?
 
 Slik kan et helt svar på en vurderingsoppgave se ut.`,
-    { eks: "Et sykehjem fra 1985 bruker for mye strøm. Vaktmesteren foreslår solceller på taket. Vurder forslaget.", navn: "Mønstersvar: rekkefølge", los: ["**Hva vet vi?** Omtrent 60 prosent av strømmen i norske boliger går til romvarme. Et sykehjem har i tillegg mye varmtvann og ventilasjon døgnet rundt.", "**Hva gjør solceller?** De gir mest strøm om sommeren, når behovet for varme er minst. De minsker ikke tapet.", "**Hva bør komme først?** Etterisolere loftet og tette rundt vinduene (trinn 1). Varmegjenvinner i ventilasjonen (trinn 2). Den er særlig lønnsom her, for viftene kan aldri slås av.", "**Folk:** Beboerne sitter mye stille og fryser lett. Å senke temperaturen er ikke et alternativ. Tiltak som fjerner trekk, gir både lavere regning og bedre hverdag.", "**Konklusjon:** Solceller er et godt tiltak, men som nummer tre eller fire. Skal taket likevel tekkes om, kan det lønne seg å gjøre begge deler samtidig."] },
+    { eks: "Et sykehjem fra 1985 bruker for mye strøm. Vaktmesteren foreslår solceller på taket. Vurder forslaget.", navn: "Mønstersvar: rekkefølge", los: ["**Hva vet vi?** Omtrent 60 prosent av strømmen i norske boliger går til romvarme. Et sykehjem har i tillegg mye varmtvann og ventilasjon døgnet rundt.", "**Hva gjør solceller?** De gir mest strøm om sommeren, når behovet for varme er minst. De minsker ikke tapet.", "**Hva bør komme først?** Etterisolere loftet og tette rundt vinduene (trinn 1). Varmegjenvinner i ventilasjonen (trinn 2). Den er særlig lønnsom her, for viftene kan aldri slås av.", "**Folk:** Beboerne sitter mye stille og fryser lett. Å senke temperaturen er ikke et alternativ. Tiltak som fjerner trekk, gir både lavere regning og bedre hverdag.", "**Konklusjon:** Solceller er et godt tiltak, men som nummer tre eller fire i rekken."] },
     `Legg merke til at svaret ikke sier «nei». Det sier *når*.
 
 ### Blandede oppgaver`,

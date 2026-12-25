@@ -120,8 +120,8 @@
 @media print{
   .lek .b-opg:has(.p-tekst){break-inside:avoid}
   .bok .fkode{background:#fff;color:#1a1a22;border:1.2px solid #8a8794;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.86em;line-height:1.5}.bok .fk-inn,.bok .fk-ut{padding:.5em .8em;overflow:visible}.bok .fk-inn>div,.bok .fk-ut>div{padding-left:1.6em;text-indent:-1.6em}.bok .fk-ut{border-top:1.2px solid #c9c6d2;background:#f3f2f6}.bok .fk-ut small{color:#5a5670}.bok .fkode .gul{background:#fff0b8;margin:0 -.4em;padding-right:.4em;padding-left:2em}
-  /* Chrome setter for mye luft etter rottegnet på papir */
-  .bok :is(msqrt,mroot){margin-right:-.28em}
+  /* Chrome setter for mye luft etter rottegnet på papir, men ikke når rottegnet er høyt (brøk inni) */
+  .bok :is(msqrt,mroot){margin-right:-.28em}.bok :is(msqrt,mroot):has(mfrac){margin-right:0}
 }
 /* Brøk i en eksponent blir ellers så liten at den ikke kan leses */
 .bok msup>:nth-child(2) mfrac>*,.bok msup>mfrac:nth-child(2)>*{math-depth:1}

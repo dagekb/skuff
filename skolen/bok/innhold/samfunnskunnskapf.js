@@ -73,7 +73,7 @@ BOKER["samfunnskunnskap"].mer = [...(BOKER["samfunnskunnskap"].mer || []), () =>
     Når du skal sammenligne politiske systemer, må du stille de samme spørsmålene til alle. Hvem styrer? Hvordan fikk de makten? Hvem kan stoppe dem? Og kan de byttes ut fredelig?`,
     { tab: [["Land", "Hvem styrer?", "Hvordan fikk de makten?", "Hvem kan stoppe dem?"], ["**Norge** (monarki)", "En regjering Stortinget kan felle", "Forholdstallsvalg", "Stortinget, domstolene, velgerne"], ["**Storbritannia** (monarki)", "En regjering Underhuset kan felle", "Én vinner i hver av 650 kretser", "Parlamentet, velgerne, i noen grad domstolene"], ["**USA** (republikk)", "En president med fast periode på fire år", "Valgmenn fra delstatene", "Kongressen, Høyesterett, delstatene"], ["**Sveits** (republikk)", "Et råd på sju som deler makten", "Valgt av parlamentet", "Folket, i folkeavstemninger flere ganger i året"], ["**Kina** (republikk)", "Lederen for Kommunistpartiet", "Valgt inne i partiet, uten konkurranse fra andre", "I hovedsak bare partiet selv"]], t: "Sterkt forenklet. Monarki og republikk sier hvem som er statsoverhode, ikke om landet er fritt." },
     `### Når de to er uenige
-    I et **parlamentarisk** system kommer regjeringen fra parlamentet. Blir de uvenner, faller regjeringen, og man prøver igjen. I et **presidentstyre** velges de to hver for seg, og ingen kan kaste den andre fordi de er uenige. Det gir en tydelig leder og sterke bremser. Det kan også låse seg. Høsten 2025 ble ikke Kongressen i USA enig om budsjettet, og store deler av staten sto stille fra 1. oktober til 12. november. Det var den lengste stansen i landets historie.
+    I et **parlamentarisk** system kommer regjeringen fra parlamentet. Blir de uvenner, faller regjeringen, og man prøver igjen. I et **presidentstyre** velges de to hver for seg, og ingen kan kaste den andre fordi de er uenige. Det gir en tydelig leder og sterke bremser. Det kan også låse seg. Høsten 2025 ble ikke Kongressen i USA enig om budsjettet, og store deler av staten sto stille fra 1. oktober til 12. november. Ingen slik stans hadde vart så lenge før.
 
     ### Valgordningen lager partiene
     I Storbritannia vinner den som får flest stemmer i hver krets. Resten får ingenting. Det kalles **flertallsvalg i enkeltkretser**.`,
@@ -120,7 +120,7 @@ BOKER["samfunnskunnskap"].mer = [...(BOKER["samfunnskunnskap"].mer || []), () =>
 
     «Ja. Jeg stemte for kjøkkenregelen også. Jeg hadde ikke tenkt å gjøre det. Men så så jeg at det kom til å bli ja uansett, og da …» Hun tenker seg om. «Jeg har stemt ja fem ganger. Jeg tror jeg har ment nei i fire av dem.»
 
-    Kasim henter boka og legger den på bordet. Det ble tre mot to hver gang. Uten Synne hadde det vært to mot tre. Den i huset som har mest makt, er altså hun som sier minst, og hun har brukt den på å slippe unna.
+    Kasim henter boka og legger den på bordet. Det ble tre mot to hver gang. Hadde Synne stemt nei, ville det ha blitt to mot tre. Den i huset som har mest makt, er altså hun som sier minst, og hun har brukt den på å slippe unna.
 
     Ingen hadde truet henne. Ingen hadde bedt henne om noe. Hun hadde bare lagt merke til hva som var lettest. Slik virker den usynlige makten: Den trenger ikke å stoppe nei-et, for det blir aldri sagt.`,
     `### Triks som er eldre enn huset

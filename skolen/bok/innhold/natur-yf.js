@@ -65,7 +65,7 @@ const laavefront = (x, y, s, o = {}) => { const r = terning(o.fro || 1948), lys 
 const blande = (a, b, t) => "#" + [0, 2, 4].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - t) + parseInt(b.slice(i, i + 2), 16) * t).toString(16).padStart(2, "0")).join("");
 const folk = (x, y, s, f = "#1b1f2b", v = 0) => G(x, y, s, C(0, -92, 13, f, 0) + P("M-17 -74Q0 -84 17 -74L20 -34H12L10 0H-10L-12 -34H-20Z", f, 0) + (v ? strek(v > 0 ? "M14 -68L34 -92" : "M-14 -68L-34 -92", f, 7) : ""));
 /* ---------- Forsiden: låven om kvelden, med lys mellom bordene ---------- */
-const forside = () => { const r = terning(1987), id = "fyf", BK = 756; let u = `<defs><linearGradient id="${id}h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e1730"/><stop offset=".6" stop-color="#2b3b63"/><stop offset="1" stop-color="#8a6f86"/></linearGradient><linearGradient id="${id}j" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d6a4a"/><stop offset="1" stop-color="#20271f"/></linearGradient><radialGradient id="${id}g" gradientUnits="userSpaceOnUse" cx="500" cy="700" r="470"><stop offset="0" stop-color="#ffcf6b" stop-opacity=".75"/><stop offset=".5" stop-color="#f2a340" stop-opacity=".25"/><stop offset="1" stop-color="#f2a340" stop-opacity="0"/></radialGradient><linearGradient id="${id}p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd98a" stop-opacity=".85"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></linearGradient><clipPath id="${id}c"><rect width="1000" height="1060" rx="10"/></clipPath></defs><g clip-path="url(#${id}c)">`;
+const forside = () => { const r = terning(1987), id = "fyf", BK = 756; let u = `<defs><linearGradient id="${id}h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e1730"/><stop offset=".6" stop-color="#2b3b63"/><stop offset="1" stop-color="#8a6f86"/></linearGradient><linearGradient id="${id}j" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d6a4a"/><stop offset="1" stop-color="#20271f"/></linearGradient><radialGradient id="${id}g" gradientUnits="userSpaceOnUse" cx="500" cy="700" r="470"><stop offset="0" stop-color="#ffcf6b" stop-opacity=".75"/><stop offset=".5" stop-color="#f2a340" stop-opacity=".25"/><stop offset="1" stop-color="#f2a340" stop-opacity="0"/></radialGradient><linearGradient id="${id}p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd98a" stop-opacity=".85"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></linearGradient><clipPath id="${id}c"><rect y="150" width="1000" height="830" rx="10"/></clipPath></defs><g transform="translate(0 -150)"><g clip-path="url(#${id}c)">`;
   u += R(0, 0, 1000, 800, `url(#${id}h)`, 0, 0) + seri(70, () => C(r() * 1000, r() * 420, .9 + r() * 1.7, "#fff", 0, S, `opacity="${rd(.25 + r() * .6)}"`));
   u += P(`M-10 620C120 560 210 590 330 566C470 540 560 596 700 560C820 530 900 574 1010 548V800H-10Z`, "#1c2744", 0) + P(`M-10 690C160 640 300 676 480 650C660 628 840 676 1010 640V800H-10Z`, "#16203a", 0);
   u += R(0, BK - 8, 1000, 320, `url(#${id}j)`, 0, 0) + R(0, 230, 1000, 640, `url(#${id}g)`, 0, 0);
@@ -83,7 +83,7 @@ const forside = () => { const r = terning(1987), id = "fyf", BK = 756; let u = `
   u += strek(`M78 ${BK + 96}V${BK - 268}`, "#221a14", 11) + strek(`M930 ${BK + 90}V${BK - 262}`, "#221a14", 11) + lenke(78, BK - 262, 152, BK - 268, 30, 2) + lenke(848, BK - 268, 930, BK - 256, 30, 2) + lenke(152, BK - 268, 848, BK - 268, 0, 0);
   // folk på vei inn
   u += folk(404, BK + 62, 1.34, "#141824") + folk(352, BK + 78, 1.5, "#141824", -1) + folk(618, BK + 74, 1.46, "#141824") + folk(668, BK + 60, 1.3, "#141824") + folk(842, BK + 128, 1.8, "#0f131d");
-  return fig(1000, 1060, u + "</g>", "En rød låve om kvelden. Lyset skinner ut mellom bordene og gjennom den åpne porten, og noen mennesker er på vei inn. Ti lange trestaurer står lent mot veggen", 1000); };
+  return fig(1000, 830, u + "</g></g>", "En rød låve om kvelden. Lyset skinner ut mellom bordene og gjennom den åpne porten, og noen mennesker er på vei inn. Ti lange trestaurer står lent mot veggen", 1000); };
 /* ---------- Kapittel 1: figurer ---------- */
 const teipforsok = () => { const pl = (x, navn, m, f, stov, kg) => R(x, 34, 168, 40, f, 2, 2.2) + strek(`M${x + 8} 48h150M${x + 8} 61h120`, TREM, 1.4) + (stov ? seri(26, i => C(x + 10 + (i * 41) % 150, 38 + (i * 17) % 33, 1.8 + i % 3, "#8d8577", 0)) : "") + R(x + 64, 42, 40, 100, "#9aa3ab", 1, 1.8) + seri(6, i => strek(`M${x + 66} ${52 + i * 15}h36`, "#7e8890", 1.2)) + strek(`M${x + 84} 142V158M${x + 60} 172Q${x + 84} 142 ${x + 108} 172`, S, 2) + P(`M${x + 56} 172h56l-7 46h-42Z`, "#cfd6dd", 2.2) + P(`M${x + 58} 182h52l-1.5 9h-49Z`, "#d9c07a", 0) + TX(x + 84, 246, navn, { s: 19 }) + TX(x + 84, 22, m, { s: 17, v: 500 });
   return fig(600, 256, pl(4, "støvete", "plank 1", "#d8bf94", 1) + pl(216, "børstet", "plank 2", TRE) + pl(428, "vasket og tørr", "plank 3", "#dfc08d"), "Tre planker festet i lufta. Under hver henger en stripe teip med en bøtte sand i. Planke 1 er støvete, planke 2 er børstet og planke 3 er vasket og tørr", 560); };
@@ -99,47 +99,35 @@ const kanne = () => fig(640, 384, P("M20 74Q20 50 44 50H96V22H170V50H206Q232 50 
   + [[196, 40, "handelsnavnet, det du søker på i\nstoffkartoteket"], [262, 116, "faresymbolet: hva slags fare"], [270, 180, "varselordet: FARE er verre enn\nADVARSEL"], [308, 256, "H: Gir alvorlige etseskader på hud\nog øyne.\nP: Benytt vernehansker og\nvernebriller."]].map(([y1, y2, t], i) => strek(`M${[204, 126, 196, 198][i]} ${y1 - 6}L262 ${y2 - 6}`, S, 1.8) + C([204, 126, 196, 198][i], y1 - 6, 3.6, S, 0) + TX(270, y2, t, { s: 18, a: "start", v: 500 })).join(""), "En kanne med etikett. Piler peker på handelsnavnet Alkarens 40, faresymbolet for etsende, varselordet FARE, og H- og P-setningene nederst", 620);
 const datablad = () => { const n = ["hva det er", "farer", "innhold", "førstehjelp", "brann", "søl", "lagring", "vern", "egen-\nskaper", "reaktivt?", "giftighet", "miljø", "avfall", "transport", "regler", "annet"], viktig = { 2: 1, 4: 1, 5: 1, 6: 1, 7: 1, 8: 1, 13: 1 }; return fig(640, 330, n.map((t, i) => { const x = (i % 4) * 160, y = Math.floor(i / 4) * 82; return R(x, y, 154, 76, viktig[i + 1] ? "#fdf0c8" : "#f3f3ef", 6, viktig[i + 1] ? 2.6 : 1.4) + TX(x + 22, y + 30, i + 1, { s: 21 }) + TX(x + 84, y + (t.includes("\n") ? 36 : 47), t, { s: 18, v: viktig[i + 1] ? 700 : 500 }); }).join(""), "De 16 punktene i et sikkerhetsdatablad i et rutenett. Punkt 2 farer, 4 førstehjelp, 5 brann, 6 søl, 7 lagring, 8 vern og 13 avfall er fremhevet", 610); };
 const ORD = {
-  "absorpsjonsareal": "Hvor mye lyd et rom tar opp, regnet om til kvadratmeter som tar alt.",
+  "absorpsjonsareal": "Hvor mye lyd et rom tar opp, i kvadratmeter.",
   "allergen": "Stoff i mat eller produkter som noen reagerer allergisk på.",
-  "amplitude": "Hvor kraftig en bølge svinger.",
   "antibiotika": "Medisin mot bakterier. Virker ikke på virus.",
   "avviker": "En måling som er helt annerledes enn de andre.",
   "bakterie": "Levende organisme som er én celle uten kjerne.",
   "base": "Stoff som gir pH over 7 i vann.",
-  "basestasjon": "Antennen mobilen snakker med.",
-  "bit": "En null eller en ener.",
   "bølgelengde": "Avstanden fra en bølgetopp til den neste.",
   "desibel": "Måleenhet for lydnivå (dB).",
   "digitalt": "Gjort om til tall.",
   "effekt": "Energi per sekund. Måles i watt.",
   "eutrofiering": "For mye næring i vannet, så algene tar over.",
-  "enzym": "Protein som får en reaksjon i levende celler til å gå fort.",
+  "enzym": "Protein som får en reaksjon til å gå fort.",
   "etterklangstid": "Tida det tar før lyden har sunket 60 dB.",
   "feilkilde": "Noe som kan gjøre en måling gal.",
-  "fossilt": "Laget av planter og dyr som levde for millioner av år siden.",
-  "foton": "En pakke med elektromagnetisk stråling.",
-  "fotosyntese": "Planter lager sukker av vann og karbondioksid med energi fra lys.",
+  "fotosyntese": "Planter lager sukker av vann, CO₂ og lys.",
   "frekvens": "Antall svingninger per sekund. Måles i hertz.",
   "gjæring": "Mikrober gjør sukker om til andre stoffer uten å bruke oksygen.",
   "HACCP": "En metode for å finne og styre det som kan gå galt med mat.",
   "hypotese": "Et svar du tror på før du har undersøkt.",
   "interferens": "Bølger som møtes og forsterker eller slukker hverandre.",
   "internkontroll": "Bedriftens eget system for å følge reglene og rette feil.",
-  "ioniserende stråling": "Stråling som kan slå løs elektroner fra atomer.",
-  "jordvern": "Å ta vare på jord som kan brukes til mat.",
+  "ioniserende": "Om stråling: kan slå løs elektroner fra atomer.",
   "kalibrere": "Å kontrollere et måleutstyr mot noe du vet er riktig.",
-  "kantsone": "Stripe med planter mellom åker eller hogstfelt og vann.",
   "konsentrasjon": "Hvor mye av et stoff det er i en blanding.",
-  "korrosjon": "Metall som reagerer med omgivelsene og brytes ned, som rust.",
   "kretsløp": "Når stoffer går i ring og brukes om igjen.",
-  "kryptere": "Å gjøre en melding uleselig for andre enn mottakeren.",
-  "kryssmitte": "Når mikrober flyttes fra rå mat til mat som er klar til å spises.",
-  "legering": "Blanding av et metall og andre grunnstoffer.",
+  "kryssmitte": "Når mikrober flyttes til mat som er klar til å spises.",
   "livsløp": "Alt som skjer med et produkt fra råvare til avfall.",
-  "massetetthet": "Hvor mye en viss mengde av et stoff veier, for eksempel per kubikkmeter.",
+  "tetthet": "Masse per volum, for eksempel kilo per kubikkmeter.",
   "minimumsloven": "Det stoffet det er minst av i forhold til behovet, bestemmer veksten.",
-  "modulasjon": "Å endre en bølge i takt med det den skal fortelle.",
-  "mold": "Mørk jord laget av døde planter og dyr.",
   "motstand": "Hvor mye noe bremser den elektriske strømmen. Måles i ohm.",
   "normalflora": "Mikrobene som alltid bor på og i kroppen.",
   "pH": "Tall for hvor surt eller basisk noe er.",
@@ -150,13 +138,11 @@ const ORD = {
   "sikring": "Bryter strømmen når den blir for sterk.",
   "smittekjede": "De fem leddene som må henge sammen for at noen skal bli smittet.",
   "spenning": "Det som driver den elektriske strømmen. Måles i volt.",
-  "sporer": "Hvileform av noen bakterier som tåler koking.",
   "syre": "Stoff som gir pH under 7 i vann.",
-  "tensid": "Stoff med en ende som liker vann og en som liker fett. Finnes i såpe.",
+  "tensid": "Stoff med en ende som liker vann og en som liker fett.",
   "vaksine": "Øver opp forsvaret i kroppen uten at du blir syk.",
-  "varmeledning": "Varme som går gjennom et stoff.",
   "virkningsgrad": "Hvor stor del av energien som gjør den nytten du vil ha.",
-  "virus": "Arvestoff i en kappe. Må inn i en levende celle for å lage flere."
+  "virus": "Arvestoff i en kappe. Lager flere inne i en levende celle."
 };
 const V = { S, BLA, ROD, GRONN, GUL, GRA, ORANSJE, IS, ISBLA, DYP, KULL, LILLA, TRE, TREM, MOERK, LAAVE, LAAVEM, BETONG, STAAL, LYS, JORD, LYSGRONN, HAVRE, P, C, E, R, G, TX, strek, pil, fig, inn, seri, terning, flytkort, diagram, soylediagram, boks, STAUR, staurer, grunnplan, laavefront, blande, folk, matrise };
 
@@ -421,7 +407,7 @@ Mange kan stoffet, men svarer på noe annet enn det de ble spurt om. Verbet i op
     { tab: [["Det står", "Da skal du"], ["**beskriv**", "si hvordan noe er, uten å begrunne"], ["**forklar**", "si hvorfor det er slik, med *fordi*"], ["**regn ut**", "vise vei, svar og enhet"], ["**vurder**", "veie for og mot, og lande på noe"], ["**drøft**", "gi flere sider plass før du tar standpunkt"]] },
     `Ta døra som eksempel. *Beskriv* utgangene: Det er to, på 210 og 120 cm. *Forklar* hvorfor bredden betyr noe: Når mange vil ut samtidig, er det åpningen som avgjør hvor mange som slipper gjennom i minuttet. *Vurder* om låven er trygg nok: Bredden holder til 330, men sidedøra ligger i le for vinden og kan snø igjen, så svaret er ja hvis noen har ansvar for å måke.
 
-Det siste svaret er lengst fordi spørsmålet var størst. Et «ja» hadde vært for lite. En hel side hadde vært for mye.
+Det siste svaret er lengst fordi spørsmålet var størst. Et «ja» hadde vært for lite.
 
 ### Blandede oppgaver`,
     { regel: "- Står det *undersøk* eller *finn ut om*? Tenk variabler og hypotese.\n- Står det mange tall fra samme ting? Tenk gjennomsnitt og avviker.\n- Står det *kan gå galt*? Tenk S og K, og tiltak ovenfra og ned.\n- Er det et stoff på flaske? Tenk symbol, datablad og veien inn i kroppen.", navn: "Kjenn igjen oppgaven" }

@@ -33,7 +33,7 @@ BOKER["samfunnskunnskap"].mer = [...(BOKER["samfunnskunnskap"].mer || []), () =>
     Når noen bryter en norm, kommer det en **sanksjon**. Den kan være formell, som en bot, eller uformell, som et blikk, stillhet eller en vits. Sanksjoner kan også være positive: ros, latter, et nikk. De små er ofte de sterkeste. De færreste lar være å snike i køen av frykt for politiet.`,
     { tab: [["", "Formell", "Uformell"], ["**Norm**", "Husleia skal betales den første", "Man spiser ikke opp andres mat"], ["**Negativ sanksjon**", "Purring, oppsigelse", "Lapp på kjøleskapet, kald skulder"], ["**Positiv sanksjon**", "God referanse til neste utleier", "Noen har lagt av en porsjon til deg"]], t: "Det samme huset, to slags regler. Hvilken kolonne ville du helst ha vært på feil side av?" },
     `### Slik blir en regel til en vane
-    Den amerikanske sosiologen George Herbert Mead mente at vi blir oss selv ved å se oss med andres øyne. Et lite barn leker at det er mamma, buss-sjåfør eller lege, og prøver hvordan verden ser ut derfra. Etter hvert holder det ikke å tenke på hva *mamma* synes. Vi spør, uten å merke det, hva *folk* synes.
+    Den amerikanske filosofen og samfunnsforskeren George Herbert Mead mente at vi blir oss selv ved å se oss med andres øyne. Et lite barn leker at det er mamma, buss-sjåfør eller lege, og prøver hvordan verden ser ut derfra. Etter hvert holder det ikke å tenke på hva *mamma* synes. Vi spør, uten å merke det, hva *folk* synes.
 
     Når du følger normen også når ingen ser på, er den **internalisert**. Da er det du selv som deler ut sanksjonen, og den heter dårlig samvittighet.`,
     `### Roller som krasjer
@@ -171,7 +171,9 @@ BOKER["samfunnskunnskap"].mer = [...(BOKER["samfunnskunnskap"].mer || []), () =>
 
     Spørsmålet retten stiller, er altså snudd. Før var det: Gjorde den ene motstand? Nå er det: Hadde den andre fått et ja?`,
     { tab: [["Regel", "Hva den sier", "Hvor"], ["**Lavalder**", "Det er ulovlig å ha sex med noen under 16 år. Er barnet under 14, regnes det som voldtekt av barn.", "§§ 299–302"], ["**Jevnbyrdige**", "Straffen kan falle bort hvis de to er omtrent like i alder og utvikling. Det krever fortsatt at begge ville.", "§ 308"], ["**Uønsket berøring**", "Seksuell handling uten samtykke, for eksempel å ta noen på rumpa eller brystene.", "§ 297"], ["**Krenkende atferd**", "Blotting, grove seksuelle kommentarer, uønskede nakenbilder.", "§ 298"], ["**Private bilder**", "Det er ulovlig å gjøre krenkende eller åpenbart private bilder, film eller lyd tilgjengelig for andre uten lov.", "§ 267 a"], ["**Bilder av noen under 18**", "Seksualiserte bilder er ulovlige å lage, dele *og* ha.", "§ 311"]], t: "Utvalgte regler i straffeloven, forenklet. Kilde: lovdata.no, desember 2026." },
-    `Se nøye på den nest siste raden. Loven sier «gjør tilgjengelig». Det er ikke nødvendig å sende noe. Å holde opp telefonen i garderoben er nok. Og bildet trenger ikke være av naken hud: Loven nevner også noen som blir utsatt for vold eller ydmykes, og noen i en svært sårbar situasjon.
+    `Den siste raden har ett smalt unntak. Er den på bildet 16 eller 17 år og har sagt ja, og de to er omtrent like i alder og utvikling, *kan* straffen falle bort for den som tok bildet og har det. Unntaket gjelder ikke å dele det.
+
+    Se så på den nest siste raden. Loven sier «gjør tilgjengelig». Det er ikke nødvendig å sende noe. Å holde opp telefonen i garderoben er nok. Og bildet trenger ikke være av naken hud: Loven nevner også noen som blir utsatt for vold eller ydmykes, og noen i en svært sårbar situasjon.
 
     Hva med Synne på sofaen? Det var neppe straffbart. Men etter åndsverkloven § 104 skal den som er avbildet, som hovedregel si ja før et bilde blir vist offentlig. Tobias brøt altså en regel han aldri hadde hørt om, og en norm han burde ha kjent.
 

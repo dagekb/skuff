@@ -23,7 +23,7 @@ BOKER["samfunnskunnskap"].mer = [...(BOKER["samfunnskunnskap"].mer || []), () =>
   del: [
   /* ---------- 5A ---------- */
   { navn: "Noen må kjøpe dopapiret", ferd: ["sf11s-modell"], km: "KM475", antall: [1, 1, 1, 1, 0], inn: [
-    `De setter seg ned og skriver opp alt som må gjøres i huset i løpet av en uke. Lista får 31 punkter. Åtte av dem hadde ingen tenkt på som arbeid. Så skriver de hvem som gjorde hva forrige uke.`,
+    `De setter seg ned og skriver opp alt som må gjøres i huset i løpet av en uke. Lista får 31 punkter. Åtte av dem hadde ingen tenkt på som arbeid. Så skriver de hvem som gjorde hva den siste uka før Synne sluttet.`,
     { f: oppgaver31(), t: "31 oppgaver, talt opp av de fem. Tallene viser ikke hvor lang tid hver oppgave tok." },
     `Amund innvender at han har skiftet pakningen i kranen, og at det tok to timer. Det er en god innvending, og den skrives ned. Likevel er bildet klart. To av fem gjør to tredeler.
 
