@@ -74,7 +74,7 @@
 .p-kurv{table-layout:fixed;width:calc(100% - 2px)}.p-kurv th{font-family:var(--bhode);font-size:.92em;border:1.3px solid var(--strek);background:var(--fl);padding:.35em .5em;text-align:left}.p-kurv td{border:1.3px solid var(--strek);height:2.5em;width:auto}.p-kurv.under td{height:2.1em}.p-kurv.under th{width:46%;hyphens:auto}
 .p-bank{display:flex;flex-wrap:wrap;gap:.4em}.p-bank>span{border:1.3px solid var(--strek);border-radius:4px;padding:.05em .55em}
 .p-fyll{line-height:2.05}.p-fyll small{color:var(--svak)}.p-merk{line-height:1.8}
-.p-rett{border-left:none;font-style:italic}.p-sjekk{list-style:none;padding:0!important;font-size:.9em}.mono{font-family:ui-monospace,"DejaVu Sans Mono",monospace;font-size:.88em}
+.p-rett{border-left:none;font-style:italic}.p-sjekk{list-style:none;padding:0!important;font-size:.9em}.p-sjekk li{padding-left:1.7em;text-indent:-1.7em}.mono{font-family:ui-monospace,"DejaVu Sans Mono",monospace;font-size:.88em}
 .p-sym{font-size:1.45em;line-height:1.1;vertical-align:-.12em}.p-sym+span{margin-left:.35em}.lek .p-sym{font-size:1.7em}
 .p-tekst{background:color-mix(in srgb,#f0c46a 13%,var(--kort));border-radius:var(--br);padding:.9em 1.1em;margin-bottom:.8em}.p-tekst p:last-child{margin-bottom:0}.p-tekst h5{margin-bottom:.4em}
 .p-par .fig,.p-tab .fig{max-height:5.4em}.p-deler{padding-left:1.5em!important}.p-deler>li{margin:.7em 0!important;break-inside:avoid}.p-deler>li::marker{font-weight:700;color:var(--fs);font-family:var(--bhode)}

@@ -10,10 +10,18 @@ const hubbard = () => soyler([["før hogsten", 1, 0, "#9cc68c"], ["første året
 const elvekrets = () => fig(640, 250, R(4, 34, 170, 190, "#c3dce8", 10, 2) + TX(89, 62, "havet", { s: 20, f: MORK }) + R(466, 34, 170, 190, "#dcebd2", 10, 2) + TX(551, 62, "elva", { s: 20, f: MORK }) + inn(F.dyr("laks", { b: 120, tett: true, skygge: false }), 29, 84, 120, 60) + inn(F.dyr("laks", { b: 60, tett: true, skygge: false }), 521, 150, 60, 30) + pil(182, 90, 458, 90, "#c4402f", 5) + TX(320, 78, "opp: en hunn på 4 kg", { s: 17.5 }) + TX(320, 114, "16 g fosfor", { s: 17.5, v: 500 }) + pil(458, 176, 182, 176, "#2d6db3", 3.4) + TX(320, 164, "ned: 81 smolt på 20 g", { s: 17.5 }) + TX(320, 200, "6,5 g fosfor", { s: 17.5, v: 500 }) + TX(89, 204, "beite", { s: 17, v: 500, f: MORK }) + TX(551, 112, "gyter og dør,\neller drar", { s: 17, v: 500, f: MORK }), "En hunnlaks på 4 kilo tar med 16 gram fosfor fra havet til elva. 81 smolt på 20 gram tar med 6,5 gram fosfor ned igjen", 640);
 const nkrets = () => { const k = (x, y, t, u, f, w = 150) => R(x - w / 2, y - 30, w, 60, f, 8, 2) + TX(x, y - 4, t, { s: 19, f: MORK }) + TX(x, y + 19, u, { s: 16, v: 500, f: MORK }); return fig(640, 330, k(320, 36, "N₂", "nitrogen i lufta", "#cfe3ef", 170) + k(90, 170, "NH₄⁺", "ammonium", "#f3e3a8") + k(550, 170, "NO₃⁻", "nitrat", "#f0c6a8") + k(320, 292, "protein og DNA", "i planter og dyr", "#cfe6d2", 190) + pil(232, 52, 108, 134, GRONN) + TX(120, 74, "fiksering", { s: 17.5, f: GRONN }) + pil(172, 170, 468, 170, ORANSJE) + TX(320, 158, "nitrifikasjon", { s: 17.5, f: ORANSJE }) + TX(320, 192, "trenger oksygen", { s: 16, v: 500 }) + pil(532, 134, 410, 52, ROD) + TX(536, 74, "denitrifikasjon", { s: 17.5, f: ROD }) + TX(552, 95, "uten oksygen", { s: 16, v: 500 }) + pil(106, 206, 218, 282, S) + pil(536, 206, 422, 282, S) + TX(520, 268, "opptak", { s: 17.5 }) + pil(248, 256, 160, 206, BRUN) + TX(100, 268, "opptak", { s: 17.5 }) + TX(272, 232, "nedbryting", { s: 17.5, f: BRUN }), "Nitrogenkretsløpet: N₂ i lufta blir ammonium ved fiksering. Ammonium blir nitrat ved nitrifikasjon, som trenger oksygen. Nitrat blir N₂ ved denitrifikasjon uten oksygen. Planter tar opp ammonium og nitrat, og nedbryting gir ammonium", 640); };
 const isofig = () => fig(640, 268, R(70, 40, 540, 170, "#f6f9fb", 0, 1.2) + E(170, 168, 78, 27, "#dcebd2", 2) + TX(170, 174, "elva", { s: 18 }) + E(330, 118, 74, 29, "#cfe3ef", 2) + TX(330, 124, "Norskehavet", { s: 17 }) + E(500, 76, 78, 28, "#f3e3c8", 2) + TX(500, 82, "lenger sør", { s: 18 }) + pil(70, 210, 622, 210, S) + pil(70, 210, 70, 26, S) + TX(340, 238, "mer ¹³C: varmere hav, eller hav i stedet for elv", { s: 17.5, v: 500 }) + TX(82, 24, "mer ¹⁵N: høyere i næringskjeden", { s: 17.5, v: 500, a: "start" }), "Tenkt diagram. Mer ¹³C bortover og mer ¹⁵N oppover. Elva ligger nederst til venstre, Norskehavet i midten og havet lenger sør øverst til høyre", 640);
+const oppover = () => { const tre = (x, y, s) => G(x, y, s, P("M0 0v-16", "none", 4, "#6b4f35") + P("M0 -12l-13 0 13 -22 13 22Z", "#4e7f52", 1.6, "#3b6340") + P("M0 -28l-11 0 11 -20 11 20Z", "#4e7f52", 1.6, "#3b6340"));
+  return fig(640, 258, P("M0 168L640 66L640 252L0 252Z", JORD, 0) + R(0, 150, 164, 102, HAV, 0, 0) + strek("M150 172L640 94", "#6ba3c9", 13) + strek("M150 172L640 94", "#9ec9e2", 7)
+    + tre(300, 150, 1) + tre(470, 122, 1.1) + tre(556, 108, .9) + tre(214, 164, .85)
+    + G(330, 124, 1, inn(F.dyr("laks", { b: 120, tett: true, skygge: false }), -60, -26, 120, 52), -9)
+    + pil(200, 92, 580, 50, BLA, 3) + TX(330, 30, "laksen bærer havet oppover: nitrogen og fosfor i kroppen", { s: 18, f: BLA })
+    + pil(610, 214, 240, 240, BRUN, 3) + TX(420, 202, "vannet fører stoffene ned igjen", { s: 18, f: BRUN })
+    + TX(76, 140, "havet", { s: 19, f: MORK }) + TX(610, 128, "elva", { s: 19, a: "end", f: MORK }),
+    "Et landskap i snitt, med havet nede til venstre og elva som stiger mot høyre. En laks svømmer oppover elva. En pil oppover viser at laksen bærer nitrogen og fosfor med seg, og en pil nedover viser at vannet fører stoffene ned igjen", 640); };
 BOKER["biologi-2"].mer = [...(BOKER["biologi-2"].mer || []), () => [
 
 /* ==================== 9 ENERGI OG KRETSLØP ==================== */
-{ navn: "Energi og kretsløp", f: elvekrets(),
+{ navn: "Energi og kretsløp", f: oppover(),
   laer: ["regne på hvor mye energi som går videre i et økosystem", "forklare karbonkretsløpet med lagre, strømmer og ferske tall", "drøfte tiltak mot utslipp og vurdere hva de gjør med kretsløpet", "forklare nitrogenets kretsløp og hva som skjer når vi endrer det", "bruke isotoper og forsøk til å si hvordan vi vet dette"],
   inn: [
     `Når en laks dør i en bekk, blir den ikke borte. Den blir til døgnfluer, til neste års laksunger og til blader på oretreet ved kanten. Fosforet i den var ute i Norskehavet et halvt år før.
@@ -97,7 +105,7 @@ CO₂ løses i vann og gir karbonsyre, som slipper fra seg H⁺:
 CO₂ + H₂O ⇌ H₂CO₃ ⇌ H⁺ + HCO₃⁻
 
 pH i havoverflaten har falt fra omtrent 8,2 til 8,1 siden før industrien. Det høres lite ut, men skalaen er logaritmisk: $10^{0{,}1} \\approx 1{,}26$. Det er 26 % mer H⁺. H⁺ binder karbonat, som skjell, koraller og mange plankton trenger til kalk.`,
-    { feil: "«Skogen er jordas lunger og gir oss oksygenet vi puster.»", rett: "En gammel skog bruker omtrent like mye oksygen som den lager. Verdien ligger i det store *lageret* av karbon og alt som lever der." },
+    { feil: "«Jorda blir varmere fordi det er hull i ozonlaget.»", rett: "Ozonlaget stopper UV-stråling fra sola. Oppvarmingen kommer av at CO₂ og andre gasser holder på *varmestrålingen* fra jorda." },
     { tenk: "Utslippene fra kull, olje og gass er ventet å flate ut. Vil CO₂ i lufta da slutte å stige?", svar: "Nei. Utslippene er en *strøm*, lufta er et *lager*. Et badekar stiger så lenge det renner inn mer enn ut, selv om kranen står stille. For at CO₂ skal slutte å stige, må utslippene ned til omtrent det hav og land tar opp, og for at temperaturen skal slutte å øke, må de ned mot null." }
   ], oppg: [
     { grad: 1, sp: "Hvilken vei går karbonet: ut av lufta eller til lufta?\na) en tørr sommer med skogbrann\nb) algeblomstring om våren\nc) en myr som dreneres\nd) en ung skog", svar: "a) til\nb) ut av\nc) til\nd) ut av" },
@@ -190,7 +198,7 @@ Noen dyr snur strømmen. Sjøfugl gjødsler øyene de hekker på. Laks svømmer 
 
 I mange skotske bekker kommer det nesten ikke laks lenger. En gruppe forskere spurte: Hva mister bekken, ut over fisken? De valgte ti bekker og la ut 3000 egg i hver, fra de samme 30 familiene. I fem av bekkene la de også ut det som svarer til noen få døde laks.
 
-Et år senere var det **fem ganger så mye bunndyr** i bekkene med død laks. Ungene der vokste fortere, og flere ble store nok til å dra til havs som toåringer. Og en ting de ikke hadde ventet like tydelig: Flere *familier* overlevde. Rikelig med mat ga mer genetisk mangfold.
+Et år senere var det **fem ganger så mye bunndyr** i bekkene med død laks. Ungene der vokste fortere, og flere ble store nok til å dra til havs som toåringer. Og en ting de ikke hadde ventet like tydelig: Flere *familier* overlevde. Rikelig med mat gav mer genetisk mangfold.
 
 Se på oppsettet med øynene fra kapittel 1. Like mange egg, samme familier og fem gjentak av hver. Uten det kunne forskjellen vært at noen bekker var bedre fra før, eller at noen familier var sterkere.
 
@@ -237,7 +245,7 @@ Eksamen spør ofte om menneskelig påvirkning. Mange skriver en liste. En drøft
 4. **Hva koster det**, og for hvem?
 5. **Hvor sikkert** er det vi vet?
 
-Skriv for eksempel: «Fangvekster tar opp nitrat om høsten. Da er det mindre igjen til å renne ut (1–3). Bonden må kjøpe frø og så en gang til (4). Virkningen er målt på forsøksfelt, men varierer med nedbøren (5).» Fem setninger, og alt er med.
+Skriv for eksempel: «Fangvekster tar opp nitrat om høsten. Da er det mindre igjen til å renne ut (1–3). Bonden må kjøpe frø og så en gang til (4). Virkningen er målt på forsøksfelt, men varierer med nedbøren (5).» Fire setninger, og alt er med.
 
 ### Konvolutten: hva den spiste
 

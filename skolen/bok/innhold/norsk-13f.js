@@ -58,7 +58,7 @@ men staupe var for djupt og beiskt aa tøme.»` },
 
 Følg handa. I byrjinga er ho ikkje nemnd, berre auga og pusten. Så ligg ho på låsen, og der blir ho liggjande. Til slutt blir ho løfta som vern mot eit slag. Ein kunne ha skrive heile diktet som desse tre rørslene.
 
-Merk òg kven som stoggar han. Det er ingen annan i rommet, og ingen har låst. Stemma kjem «liksom sus i skogen», og ho veit alt han har drøymt. Ho krev at han vinn over minna sine før han går ut. Han orkar det ikkje. Han vel *gløymsle*, og han seier det som han ventar at andre vil seie: «Det lyt vel heite at eg vilde røme». Diktet dømmer han ikkje. Det lèt den siste linja vere hans.
+Merk òg kven som stoggar han. Det er ingen annan i rommet, og ingen har låst. Stemma kjem «liksom sus i skogen», og ho veit alt han har drøymt. Ho krev at han vinn over minna sine før han går ut. Han orkar det ikkje. Han vel *gløymsle*, og han seier det som han ventar at andre vil seie: «Det lyt vel heite at eg vilde røme». Diktet dømmer han ikkje. Det lèt den siste lina vere hans.
 
 Forma er streng. Kvar strofe har åtte liner med rimmønsteret abababcc. Rimparet til slutt samlar tanken: *munne – vunne*, *røme – tøme*. Den strenge forma held fast noko som elles ville ha fløymt over.`),
       { f: tid13(1910, 2025, [[1918, "1918|Duun:|Juvikfolke", GRO13, 1], [1923, "1923|Nygard:|Ved vebande", ROD13, -1, 6], [1948, "1948|Tor Jonsson:|Jarnnetter", BLA13, 1, -14], [1957, "1957|Vesaas:|Fuglane", GRO13, -1], [1966, "1966|Hauge: Dropar|i austavind", BLA13, 1, 26], [1983, "1983|Fosse debuterer", LIL13, -1], [2023, "2023|Nobelprisen|til Fosse", LIL13, 1, -22]], { alt: "Tidslinje over nynorsk litteratur: Duun Juvikfolke 1918, Nygard Ved vebande 1923, Tor Jonsson Jarnnetter 1948, Vesaas Fuglane 1957, Hauge Dropar i austavind 1966, Fosse debuterer 1983, Nobelprisen til Fosse 2023.", h: 226, m: 110 }), t: "Hundre år med nynorsk litteratur. Dei fire siste møter du i kapittel 8." },
@@ -120,7 +120,7 @@ Etter hjelpeverb skriver du *-ast*: *Diktet kan lesast som ei bøn. Døra må op
       { feil: `«Tittelen synes å være ironisk, og diktet leses som et håp.» → «Tittelen synas å vere ironisk, og diktet lesast som eit håp.»`, rett: `«Tittelen *ser ut til* å vere ironisk, og diktet *kan lesast* som eit håp.» *-as* finnes ikke i nynorsk. *Lesast* trenger et hjelpeverb.` },
       `### Valget er ditt
 
-Nynorsk har mange valgfrie former. *Fyrst* og *først*, *boka* og *bøkene*, *me* og *vi*, *vart* og *blei*, *å skriva* og *å skrive* er alle riktige. Velg det som ligner på dialekten din eller på nynorsken du har lest. Skriv de ti valgene dine på et kort, og bruk det hver gang.` ],
+Nynorsk har mange valgfrie former. *Fyrst* og *først*, *skule* og *skole*, *me* og *vi*, *vart* og *blei*, *å skriva* og *å skrive* er alle riktige. Velg det som ligner på dialekten din eller på nynorsken du har lest. Skriv de ti valgene dine på et kort, og bruk det hver gang.` ],
       oppg: [
         { grad: 2, sp: `Bøy verbene i presens og preteritum: a) å opne b) å bryte c) å velje d) å kome e) å kjenne`, svar: `a) opnar, opna b) bryt, braut c) vel, valde d) kjem, kom e) kjenner, kjende` },
         { grad: 3, sp: `Sett inn riktig form av partisippet: a) Brevet er (skrive). b) Dørene var (stengje). c) Diktet er (skrive) i 1923. d) Novellene er (skrive) for boka. e) Vindauga er (vaske).`, svar: `a) skrive b) stengde c) skrive d) skrivne e) vaska` },
@@ -160,7 +160,7 @@ Har du nynorsk som hovedmål, er det disse stedene du skal se etter i bokmålste
       oppg: [
         { grad: 2, sp: `Hvilke av disse ordene må byttes ut i en nynorsktekst? *forskjell, opplevelse, begynne, hvis, følelse, ensomhet, noe, bestemme*`, svar: `*Opplevelse* (oppleving), *hvis* (viss, dersom), *ensomhet* (einsemd) og *noe* (noko). De fire andre står i Nynorskordboka.` },
         { grad: 3, sp: `Rett teksten. Det er åtte bokmålsformer: «Novellen handler om en nøkkel som ligger under ein stein. Når farmora dør, selger dei huset. Forfattaren benytter korte setningar, og replikkene er enkle.»`, svar: nn(`Novella handlar om ein nøkkel som ligg under ein stein. Når farmora døyr, sel dei huset. Forfattaren nyttar korte setningar, og replikkane er enkle.`) + ` Åtte endringer: novella, handlar, ein, ligg, døyr, sel, nyttar, replikkane.` },
-        { grad: 4, sp: `Skriv om til bedre nynorsk: «Forfattarens bruk av kontraster fører til ei framheving av forskjellen mellom eg-ets situasjon og naturens tilstand.»`, svar: nn(`Døme: «Forfattaren set eg-et opp mot naturen, og då ser vi kor ulikt dei har det.»`) + ` Setningen er riktig bøyd i utgangspunktet, bortsett fra *kontraster* (kontrastar). Problemet er stilen: fire substantiv gjør jobben til to verb, og det står to s-genitiver.` },
+        { grad: 4, sp: `Skriv om til bedre nynorsk: «Forfattarens bruk av kontraster fører til ei framheving av forskjellen mellom eg-ets situasjon og naturens tilstand.»`, svar: nn(`Døme: «Forfattaren set eg-et opp mot naturen, og då ser vi kor ulikt dei har det.»`) + ` Setningen er riktig bøyd i utgangspunktet, bortsett fra *kontraster* (kontrastar). Problemet er stilen: fire substantiv gjør jobben til to verb, og det står tre s-genitiver.` },
         { grad: 5, sp: `Ta en tekst på minst en side som du selv har skrevet på sidemålet ditt. Les den i fire runder og før en feillogg: Hvilken gruppe har flest feil? Lag tre regler til deg selv, og skriv avsnittet med flest feil på nytt.`, svar: `Loggen kan være en tabell med runde, feil og rettet form. De fleste har én gruppe som skiller seg ut, ofte verb i presens. Reglene bør være så korte at du husker dem, for eksempel: «Sterke verb har ingen ending i presens.» Lagre loggen og se på den før neste skrivedag.` }
       ], antall: [1, 1, 1, 1, 1] },
     { navn: "Den åpne døra, den opne døra", ferd: ["s13-spraksammenligning"], km: "KM14243 KM14241", inn: [
@@ -176,7 +176,7 @@ Uten adjektiv setter norsk artikkelen bakpå: *døra*. Engelsk setter den foran:
 
 ### Bokmål og nynorsk`,
       { tab: [["Nivå", "Bokmål", "Nynorsk"], ["Lyd i skrift", "*sten/stein, løs/laus* er valgfritt", "diftongen er regelen: *stein, laus, røyk*"], ["Bøying", "to eller tre kjønn", "tre kjønn, og partisippet bøyes i samsvar"], ["Setning", "*Karis bil* og *bilen til Kari*", "helst *bilen til Kari*"], ["Ord", "*hva, hvem, hvordan; ensomhet*", "*kva, kven, korleis; einsemd*"]], t: "Forskjeller på fire nivåer." },
-      `En *diftong* er to vokaler i samme staving, som *ei, au* og *øy*. Nynorsk beholdt dem fra de norske dialektene, mens dansk hadde trukket dem sammen til én vokal, og det satte spor i bokmålet. Dansk har også *bløte konsonanter*: b, d, g der norsk har p, t, k (*løbe, gade, bog*). Det trekket møtte du i dialektene langs sørlandskysten i kapittel 4.
+      `En *diftong* er to vokaler i samme stavelse, som *ei, au* og *øy*. Nynorsk beholdt dem fra de norske dialektene, mens dansk hadde trukket dem sammen til én vokal, og det satte spor i bokmålet. Dansk har også *bløte konsonanter*: b, d, g der norsk har p, t, k (*løbe, gade, bog*). Det trekket møtte du i dialektene langs sørlandskysten i kapittel 4.
 
 ### Bakover og utover
 

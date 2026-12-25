@@ -87,7 +87,7 @@ Programmet under lar en bestand på $N$ individer leve i mange generasjoner. Hve
     { f: F.kode(["import random", "random.seed(6)", "", "def drift(N, p, generasjoner):", "    kurve = [p]", "    for g in range(generasjoner):", "        antall = 0", "        for i in range(2 * N):", "            if random.random() < p:", "                antall = antall + 1", "        p = antall / (2 * N)", "        kurve.append(p)", "    return kurve", "", "for N in [10, 100, 1000]:", "    for forsok in range(5):", "        k = drift(N, 0.5, 40)", "        print(N, k[10], k[40])"], { ut: ["10 0.4 0.85", "10 0.65 0.0", "10 0.95 1.0", "…"] }), t: "Linjen som begynner med «if random.random()», er hele biologien: Hvert allel i neste generasjon er A med sannsynlighet $p$. Tallet i «seed» gjør at du får de samme tilfeldige tallene hver gang." },
     { f: driftfig(0) },
     { f: driftfig(1) },
-    { f: driftfig(2), t: "Programmet er kjørt fem ganger for hver størrelse. Alle startet med $p = 0{,}5$, og ingen allel var bedre enn det andre." },
+    { f: driftfig(2), t: "Programmet er kjørt fem ganger for hver størrelse. Alle startet med $p = 0{,}5$, og ingen av allelene var bedre enn det andre." },
     `Se på $N = 10$. Etter førti generasjoner har to kurver truffet 0 og én truffet 1. Der blir de. Når et allel er borte, kommer det ikke tilbake uten en ny mutasjon. Vi kjørte programmet to tusen ganger til med $N = 10$, og i 81 prosent av dem var det ene allelet borte etter førti generasjoner. Med $N = 100$ skjedde det i en halv prosent.
 
 Driften har ingen retning. De fem kurvene gjorde fem ulike ting. Men den har et *resultat*: Små bestander mister variasjon, og de blir ulike hverandre.`,

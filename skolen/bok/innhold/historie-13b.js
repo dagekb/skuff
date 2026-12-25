@@ -91,7 +91,7 @@ BOKER["historie-13"].mer = [...(BOKER["historie-13"].mer || []), () => [
 
     Hva skjedde så? Referatet sier at forsamlingen lot ordet stå, «for å bevise at det er meningsfrihet». Andre fortellinger har rop om død og en vakt som får ham ut bakveien. En historiker har merket seg at versjonene skifter med hva fortelleren selv mener om revolusjonen.
 
-    Maleren David tok ham med. Så skulle tegningen bli et maleri på 4 ganger 6,6 meter. Det ble aldri ferdig. Pengene manglet, og det var et verre problem: Flere av heltene på bildet ble erklært for forrædere før malingen var tørr.`,
+    Maleren David tok ham med. Så skulle tegningen bli et maleri. Lerretet som er bevart, er 4 meter høyt og 6,6 meter bredt. Det ble aldri ferdig. Pengene manglet, og det var et verre problem: Flere av heltene på bildet ble erklært for forrædere før malingen var tørr.`,
     { f: ramme(310, ballhuset(), ["«Eden i Ballhuset»", "Jacques-Louis David, tegning vist i 1791. Versailles"], "Skisse: Et høyt, nakent rom fullt av menn som strekker armene mot en mann på et bord i midten. Nede til høyre sitter én mann med armene i kryss og bøyd hode."), t: "Skisse av oppstillingen. Se nede til høyre." },
     `### Tre revolusjoner, ett hav
     Mellom 1775 og 1825 ble styret veltet på begge sider av Atlanterhavet. Ideer, soldater, aviser og flyktninger reiste fram og tilbake. Derfor snakker historikere om **den atlantiske revolusjonstiden** og ikke bare om den franske.`,
@@ -190,7 +190,7 @@ BOKER["historie-13"].mer = [...(BOKER["historie-13"].mer || []), () => [
 
     Se på én detalj. Etter teorien kom de norrøne til områder der det *ikke bodde noen fra før*. Det passet i kampen mot dansk og svensk overmakt. Samtidig gjorde det samene usynlige i sitt eget land. Målet var frigjøring, og prisen ble betalt av noen andre. Det er mønsteret du skal kjenne igjen i dette delkapitlet.`,
     `### Hva sto det i leseboka?
-    Det er lett å tro at samer ikke ble nevnt i skolen. Slå opp i Nordahl Rolfsens lesebok for folkeskolen, fjerde del, fra 1895. Der står et langt stykke om presten Nils Stockfleth, som lærte samisk og laget de første skolebøkene. «Finner» er her det gamle norske ordet for samer.`,
+    Det er lett å tro at samer ikke ble nevnt i skolen. Slå opp i Nordahl Rolfsens lesebok for folkeskolen, fjerde del, fra 1895. Der står et langt stykke om presten Nils Stockfleth, som lærte samisk og laget skolebøker på språket. «Finner» er her det gamle norske ordet for samer.`,
     { les: "«Stockfleth»", tekst: "Det blev glæde paa finnerne, da de fik sine egne bøger, og var det nogen som studsed lidt, fordi det var nyt, saa tog presten det med sit gode lynne.", av: "Nordahl Rolfsen: *Læsebog for folkeskolen* IV, 1895" },
     `Teksten er vennlig. Den ber leseren beundre en mann som mente at samer skulle ha bøker på sitt eget språk. Tre år senere, i 1898, kom instruksen som gjorde norsk til språket i skolen og bare lot samisk og kvensk være et hjelpemiddel. Den samme skolen lærte altså bort at Stockfleth var en helt, og gjorde slutt på det han hadde kjempet for.
 
@@ -217,7 +217,7 @@ BOKER["historie-13"].mer = [...(BOKER["historie-13"].mer || []), () => [
   ] },
   /*TEST*/
   { navn: "Test deg selv: Friheten på loftet", ferd: [], km: "KM896 KM903", inn: [
-    `Etter Napoleon fikk Frankrike kongen tilbake. I juli 1830 mente Karl 10. at folk hadde fått for stor frihet. På én dag, med noen få forordninger, oppløste han nasjonalforsamlingen, stanset pressefriheten og strøk en stor del av borgerskapet fra valglistene. Aviser trykte protester. Fabrikkeiere stengte portene, og arbeiderne sto på gata uten lønn. Natten etter reiste det seg over 4000 barrikader i Paris. Etter tre dager var kongen ferdig.
+    `Etter Napoleon fikk Frankrike kongen tilbake. I juli 1830 mente Karl 10. at folk hadde fått for stor frihet. På én dag, med noen få forordninger, oppløste han nasjonalforsamlingen, stanset pressefriheten og strøk en stor del av borgerskapet fra valglistene. Aviser trykte protester. Fabrikkeiere stengte portene, og arbeiderne sto på gata uten lønn. I løpet av et par døgn reiste det seg over 4000 barrikader i Paris. Etter tre dager var kongen ferdig.
 
     Noen måneder senere malte Delacroix en av barrikadene. Foran går friheten selv, som en kvinne med det trefargede flagget. Rundt henne er en gutt fra gata, en mann i flosshatt, en arbeider og en student. Maleren hadde ikke kjempet. Til broren sin skrev han: «Har jeg ikke kjempet for landet mitt, kan jeg i det minste male for det.»`,
     { f: ramme(300, friheten(), ["«Friheten leder folket», 28. juli 1830", "Eugène Delacroix, malt høsten 1830", "Louvre, Paris"], "Skisse: En kvinne med fransk flagg i den ene hånden går over en barrikade. Ved siden av henne går en gutt med armene i været, og bak kommer en mann med flosshatt og flere med hevede våpen."), t: "Skisse av oppstillingen." },

@@ -62,7 +62,7 @@ BOKER["historie-13"].mer = [...(BOKER["historie-13"].mer || []), () => [
     `Etter krigen gikk partiene til valg på et **felles program**, og målet var at ingen lenger skulle trenge fattighjelp. Folketrygden ble lagt fram av en borgerlig regjering i 1966, etter mange års arbeid under Arbeiderpartiet. Slike ordninger kalles **universelle**. De er dyre, fordi også de rike får. Men nettopp derfor vil også de rike betale skatt til dem.
 
     ### Hva tallene sier om liv
-    I 1900 døde omtrent 80 av 1000 barn før de fylte ett år. I dag er det under to. Mye av nedgangen kom *før* de store trygdene, med rent vann, bedre mat og jordmødre. Velferdsstaten fikk altså ikke til alt alene.
+    Rundt år 1900 døde omtrent 90 av 1000 barn før de fylte ett år. I dag er det under to. Mye av nedgangen kom *før* de store trygdene, med rent vann, bedre mat og jordmødre. Velferdsstaten fikk altså ikke til alt alene.
 
     Den endringen du merker mest, er en annen.`,
     { f: V.kurver([{ n: "Menn", p: [[1972, 92.7], [1980, 93.2], [1987, 93], [1993, 85.1], [2000, 88.8], [2010, 86.5], [2020, 84.9], [2025, 85.4]], f: "graa", ved: [1977, 98] }, { n: "Kvinner", p: [[1972, 51.5], [1975, 55.1], [1980, 67], [1987, 78.4], [1993, 76.1], [2000, 81.5], [2010, 82], [2020, 80.4], [2025, 81.1]], f: "oransje", ved: [1984, 62] }], { x: [1970, 2027], xt: [1972, 1990, 2010, [2025, "2025"]], y1: 100, yt: [25, 50, 75, 100], enhet: " %", tittel: "Andel i arbeid, 25 til 54 år", alt: "Linjediagram. Andelen menn i arbeid gikk fra 93 prosent i 1972 til 85 i 2025. Andelen kvinner steg fra 52 prosent i 1972 til 78 i 1987 og 81 i 2025.", h: 330, prikk: false }), t: "Kilde: SSB, tabell 05111." },
@@ -146,7 +146,7 @@ BOKER["historie-13"].mer = [...(BOKER["historie-13"].mer || []), () => [
     ### Loven som virket baklengs
     1. februar 1975 innførte Norge **innvandringsstopp**. Den skulle vare i ett år. Politikerne ville ha tid til å løse problemer med bolig og arbeid for dem som alt var her.
 
-    Følgen ble en annen enn mange ventet. Før kunne en mann reise hjem og komme tilbake neste år. Nå måtte han velge. Reiste han, var døra lukket. Mange ble derfor, og familiene kom etter. Av dem som var kommet fra Tyrkia og Marokko mellom 1967 og 1975, reiste rundt 40 prosent ut igjen. Av pakistanerne reiste bare rundt sju prosent. Stoppen gjorde ikke arbeiderne færre. Den gjorde dem til familier, naboer og velgere.
+    Følgen ble en annen enn mange ventet. Før kunne en mann reise hjem og komme tilbake neste år. I årene fra 1967 til 1975 kom det menn fra Tyrkia og Marokko, og nesten 40 prosent så mange reiste den andre veien. Blant pakistanerne var det bare rundt sju prosent. Nå måtte de velge. Reiste en mann hjem, var døra lukket. Mange ble derfor, og familiene kom etter. Stoppen gjorde ikke arbeiderne færre. Den gjorde dem til familier, naboer og velgere.
 
     ### Hvorfor flytter mennesker?
     Historikere leter etter tre slags årsaker. Noe *skyver*, som krig, fattigdom eller forfølgelse. Noe *trekker*, som arbeid, trygghet eller frihet. Og noe *binder sammen*: en bror som har reist før, en billett, en lov. Uten det siste kan vi ikke forklare hvorfor så mange av pakistanerne i Norge kom fra noen få distrikter i Punjab.`,

@@ -199,7 +199,7 @@ Ibsen begynner med rommet. Han bruker over hundre ord på stua før noen sier no
 
 *Undertekst* er det personene mener uten å si det. I tredje akt sier Helmer at han må tømme brevkassen, fordi «der blir ikke plads til aviserne imorgen». Nora spør om han vil arbeide i natt. Replikkene handler om aviser og arbeid. Underteksten er at livet hennes ligger i kassen.
 
-*Dramatisk ironi* oppstår når publikum vet mer enn en person på scenen. Vi har sett brevet falle, og vi vet hva det står i det. Helmer finner en brukket hårnål i låsen og tror at barna har lekt der. Vi vet hvem som har prøvd å dirke den opp.
+*Dramatisk ironi* oppstår når publikum vet mer enn en person på scenen. Vi har sett brevet falle, og vi vet hva det står i det. Helmer finner en brukket hårnål i låsen. Nora gir barna skylden, og han tror henne. Vi vet hvem som har prøvd å dirke den opp.
 
 *Retrospektiv teknikk* betyr at det avgjørende har hendt før stykket begynner. Lånet og den falske underskriften er mange år gamle. Handlingen består i at de blir avslørt.
 
@@ -207,11 +207,11 @@ Ibsen begynner med rommet. Han bruker over hundre ord på stua før noen sier no
       `Nå skal vi se fire minutter av tredje akt. Helmer har hentet brevet i kassen, men ikke lest det. Nora tror at hun må dø.`,
       { f: LAAS13, t: "Fra tredje akt av Et dukkehjem (1879). En domino er en vid kappe til maskeball.", stor: true },
       { f: LAAS13B, t: "Fortsettelsen. Ordlyden følger Henrik Ibsens skrifter.", stor: true },
-      `Helmer låser døra med hendene mens munnen krever svar. Det er han som bestemmer om noen skal ut. Men se på den siste sceneanvisningen. Nora ser «ufravendt» på ham, altså uten å ta blikket vekk, og ansiktet stivner. Hun slutter å be. Fra nå av er det han som må forklare seg.`,
+      `Helmer låser døra med hendene mens munnen krever svar. Det er han som bestemmer om noen skal ut. Men se på den siste sceneanvisningen. Nora ser «ufravendt» på ham, altså uten å ta blikket vekk, og ansiktet stivner. Hun slutter å be, og hun begynner å forstå.`,
       { eks: `Fra det du ser, til det du mener`, los: ["*Observasjon:* Helmer låser forstuedøra mens han snakker. Nora har bedt om å få slippe ut to ganger.", "*Spørsmål:* Hvorfor viser Ibsen dette som en handling når Helmer kunne ha sagt «du blir her»?", "*Tolkning:* Låsen gjør et usynlig forhold synlig. Ekteskapet er et rom der den ene kan vri om nøkkelen.", "*Kontroll:* Stemmer det med resten? Ja: Den samme mannen har nøkkelen til brevkassen «altid»."] },
       `### Sluttscenen
 
-Et par sider seinere er brevet brent, og Helmer vil at alt skal være som før. Nora skifter til hverdagsklær, setter seg ved bordet og ber om den første alvorlige samtalen på åtte år. Så går hun. Dette er replikkene rett før:`,
+Et par sider seinere er brevet brent, og Helmer vil at alt skal være som før. Nora skifter til hverdagsklær, setter seg ved bordet og ber om den første alvorlige samtalen på åtte år. Så går hun. Dette er replikkene kort før:`,
       { f: manus13([["NORA", "[…] Se, her har du din ring tilbage. Giv mig min."], ["HELMER", "Også dette?"], ["NORA", "Dette også."], ["HELMER", "Her er den."], ["NORA", "Så. Ja, nu er det altså forbi. [Her er fire ord utelatt.] Om alle sager i huset ved pigerne besked – bedre, end jeg."]]), t: "Fra tredje akt. Ordene du får i kapittel 12, hører hjemme i den siste replikken." },
       `Stykket ligger fritt på nettet, så du kan slå opp ordene nå hvis du ikke orker å vente.
 
@@ -253,14 +253,14 @@ En kortsvarsoppgave har nesten alltid tre deler: et verb, et faglig redskap og e
 Du kan for eksempel bli bedt om å
 
 - sammenligne form eller innhold i to korte tekster
-- gjøre rede for den retoriske situasjonen til en sakprosatekst, eller forklare hvordan appellformene er brukt
+- gjøre rede for den retoriske situasjonen eller appellformene i en sakprosatekst
 - vise hvordan en person, naturen eller samfunnet er framstilt
 - beskrive særtrekk ved språket i en tekst
 - plassere en tekst i den tida den er skrevet i
 - reflektere over noe som gjelder språk, kultur og identitet
 
 Alt dette kommer i boka. Formen på svaret er den samme hver gang.`,
-      { tab: [["Åpning", "Vurdering"], ["Jeg har fått et utdrag fra et skuespill av Henrik Ibsen, som er en av Norges mest kjente forfattere.", "Sant, men uten svar. 19 ord brukt."], ["Ibsen bruker mange virkemidler i utdraget.", "Kan stå foran alle tekster som er skrevet."], ["Utdraget viser et ekteskap der den ene bestemmer hvem som får gå hvor.", "Svarer på oppgaven og lar leseren ane hvor resten går."]], t: "Tre måter å begynne på." },
+      { tab: [["Åpning", "Vurdering"], ["Jeg har fått et utdrag fra et skuespill av Henrik Ibsen, som er en av Norges mest kjente forfattere.", "Sant, men uten svar. 19 ord brukt."], ["Ibsen bruker mange virkemidler i utdraget.", "Kunne stått foran alle tekster."], ["Utdraget viser et ekteskap der den ene bestemmer hvem som får gå hvor.", "Svarer på oppgaven og lar leseren ane hvor resten går."]], t: "Tre måter å begynne på." },
       `### Et budsjett`,
       { f: budsjett13, t: "Et kortsvar på 250 ord. Tallene er et forslag. Har du ett sterkt punkt, kan du bruke mer på det." },
       `Legg svaret i den første eller andre setningen. Skriv så ett avsnitt om hvert punkt, og la det siste avsnittet være kort: Si hva punktene viser sammen, eller pek på noe som ikke passer helt inn. En oppsummering som gjentar åpningen, er bortkastet på så liten plass. Velg to punkter og la resten ligge. Fem virkemidler på 250 ord gir femti ord til hvert, og da rekker du bare å nevne dem.
@@ -339,11 +339,11 @@ Krog viser til «det vidunderlige». Ordet går igjen gjennom hele stykket, og l
   samf: kjede13("Slik bygger du et avsnitt", [["Påstand", "Hva gjør|teksten?", ROD13], ["Eksempel", "Hvor ser|du det?", BLA13], ["Virkning", "Hva gjør det|med leseren?", GRO13]]) };
 
 bok("norsk-13", { navn: "Norsk VG3", under: "Døra", fag: ["lesing", "skriving"], trinn: 13, sett: ["norsk-vg3"], tegn: [],
-  om: "Rett før jul i 1879 hørte et teaterpublikum i København en port smelle igjen. Ingen så den. Lyden ble diskutert i avisene hele vinteren, og den er ikke ferdig diskutert ennå.\n\nHvem har nøkkelen? Boka går gjennom tolv dører, fra Ibsens stue til i dag: en krok på et skur, en port med nummer 13, et passord ved en elv, et bibliotek som var stengt for den som spurte. Underveis lærer du å tolke litteratur og sakprosa, å skrive essay og fagartikler og å stå støtt på eksamen i begge målformene.",
+  om: "Rett før jul i 1879 hørte et teaterpublikum i København en port smelle igjen. Ingen så den. Slutten ble diskutert i avisene hele vinteren, og den er ikke ferdig diskutert ennå.\n\nHvem har nøkkelen? Boka går gjennom tolv dører, fra Ibsens stue til i dag: en krok på et skur, en port med nummer 13, et passord ved en elv, et bibliotek som var stengt for den som spurte. Underveis lærer du å tolke litteratur og sakprosa, å skrive essay og fagartikler og å stå støtt på eksamen i begge målformene.",
   forside: forside13,
   bruk: `**Boka følger ett spørsmål: Hvem har nøkkelen?** Hvert kapittel har sin egen dør. Kapitlene henger sammen, men du kan slå opp i dem hver for seg.
 
-**Dørene er ekte, og de siterte tekstene er det også.** De er gjengitt med den rettskrivingen kilden har. Der noe er utelatt, står det […]. Tekster av forfattere som døde etter 1955, er vernet av opphavsretten. Dem forteller vi om uten å sitere, og du finner dem på biblioteket eller på nb.no.
+**Dørene er ekte, og de siterte tekstene er det også.** De er gjengitt med den rettskrivingen kilden har. Der noe er utelatt, står det […]. Tekster av forfattere som døde etter 1955, er vernet av opphavsretten. Dem forteller vi om, og du får høyst noen få ord fra dem. Tekstene finner du på biblioteket eller på nb.no.
 
 **Elevsvarene, artiklene, essayene, samtalene, annonsene og andre moderne tekster er skrevet for boka,** og personene i dem er oppdiktet. Det står ved hver av dem.
 
@@ -368,7 +368,7 @@ bok("norsk-13", { navn: "Norsk VG3", under: "Døra", fag: ["lesing", "skriving"]
     "denotasjon": "det et ord viser til",
     "dialekt": "talemål som hører til et geografisk område",
     "diegetisk lyd": "lyd som hører til i handlingen, så personene kan høre den",
-    "diftong": "to vokaler i samme staving",
+    "diftong": "to vokaler i samme stavelse",
     "digresjon": "sidesprang i en tekst, som gjerne kommer hjem med noe nytt",
     "dobbel bestemthet": "at bestemt form markeres både foran og bak: *den store bilen*",
     "dramatisk ironi": "når publikum vet mer enn en person på scenen",
@@ -385,7 +385,7 @@ bok("norsk-13", { navn: "Norsk VG3", under: "Døra", fag: ["lesing", "skriving"]
     "innrømmelse": "at avsenderen gir motparten rett i noe før svaret kommer",
     "intertekstualitet": "forbindelsene mellom tekster",
     "inversjon": "at verbet kommer før subjektet når noe annet står først",
-    "jambisk": "rytme der en svak staving følges av en sterk",
+    "jambisk": "rytme der en svak stavelse følges av en sterk",
     "kampdiktning": "litteratur som vil få leseren til å handle",
     "kasus": "bøyingsform som viser hva ordet gjør i setningen",
     "kodeveksling": "å veksle mellom to språk i samme samtale",

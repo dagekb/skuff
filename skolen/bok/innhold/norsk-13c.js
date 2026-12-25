@@ -50,8 +50,8 @@ Daa finn ho Ro, daa ser ho Raad.
 Og snart i Svevn ho drøymer.
 
 Men ute Vinden strøymer.`];
-// Rytmen i en strofe: trykksterke stavinger som fylte sirkler
-const takt13 = (() => { const L = [["Som", "so", "ho", "ligg", "der", "mod", "og", "ør", "", "a"], ["det", "ban", "kar", "hardt", "paa", "U", "te-", "Dør", "", "a"], ["og", "hen", "ne", "just", "det", "va", "rar", "", "", "b"]]; return ark13(640, 216, L.map((l, i) => { const y = 34 + i * 62; return l.slice(0, 9).map((s, j) => s ? c13(44 + j * 64, y, 9, j % 2 ? ROD13 : "none", `stroke="${j % 2 ? ROD13 : GRA13}" stroke-width="2.5"`) + t13(44 + j * 64, y + 32, s, { s: 19, v: j % 2 ? 700 : 500 }) : "").join("") + t13(610, y + 32, l[9], { s: 20, v: 700, f: BLA13 }); }).join(""), "Rytmen i tre verselinjer fra Kravsmannen. Annenhver staving er trykksterk. De to første linjene har fire trykk og rimer, den tredje har tre trykk.", 620); })();
+// Rytmen i en strofe: trykktunge stavelser som fylte sirkler
+const takt13 = (() => { const L = [["Som", "so", "ho", "ligg", "der", "mod", "og", "ør", "", "a"], ["det", "ban", "kar", "hardt", "paa", "U", "te-", "Dør", "", "a"], ["og", "hen", "ne", "just", "det", "va", "rar", "", "", "b"]]; return ark13(640, 216, L.map((l, i) => { const y = 34 + i * 62; return l.slice(0, 9).map((s, j) => s ? c13(44 + j * 64, y, 9, j % 2 ? ROD13 : "none", `stroke="${j % 2 ? ROD13 : GRA13}" stroke-width="2.5"`) + t13(44 + j * 64, y + 32, s, { s: 19, v: j % 2 ? 700 : 500 }) : "").join("") + t13(610, y + 32, l[9], { s: 20, v: 700, f: BLA13 }); }).join(""), "Rytmen i tre verselinjer fra Kravsmannen. Annenhver stavelse er trykktung. De to første linjene har fire trykk og rimer, den tredje har tre trykk.", 620); })();
 
 (BOKER["norsk-13"].mer = [...(BOKER["norsk-13"].mer || []), () => [{ navn: "Det banker", f: dor13(3), laer: ["å forklare hva som skjedde med litteraturen rundt 1890", "å analysere rim, rytme, bilder og komposisjon i dikt", "å formulere en tese som andre kan være uenige i", "å ta en innvending på alvor og svare på den"],
   inn: [`Byggmester Halvard Solness er den fremste i sitt fag. Han har arbeidet seg opp fra ingenting, og han holder de unge på kontoret nede så godt han kan. En kveld forklarer han doktor Herdal hvorfor.`,
@@ -113,7 +113,7 @@ Diktet er på landsmålet i den tidas rettskriving. Les det høyt, helst to gang
 ### Form du kan høre
 
 Hver *strofe* har seks linjer med rimmønsteret aabccb. To linjer på rad med fire trykk driver fortellingen framover, og så kommer en kortere linje med tre trykk som bremser: «og aldri fær ho sova», «Ho spør, men ingen svarar».`,
-      { f: takt13, t: "Trykksterke stavinger er fylte. Annenhver staving er trykksterk hele veien, som skritt eller hjerteslag." },
+      { f: takt13, t: "Trykktunge stavelser er fylte. Annenhver stavelse er trykktung hele veien, som skritt eller hjerteslag." },
       `Den jevne rytmen kalles *jambisk*: svak, sterk, svak, sterk. Her passer den til innholdet, for det banker i den. Se på linja «kom att, kom att, legg Beine ned». Gjentakelsen gjør at vi hører daudingen.
 
 Rimene er helt regelmessige, og slik er det også i mange gamle folkeviser. Garborg låner formen, og med den følger det en forventning: I viser møter mennesker makter de ikke rår over. *Tre* går også igjen, slik det gjør i eventyr. Hun går ut tre ganger, og hun ber Fadervår tre ganger.
@@ -229,7 +229,7 @@ Og glemme,
 at vi sommetider ikke er, som vi burde være,
 mod hinanden.`, av: "Etter utgaven på bokselskap.no. En oblat er her en flytende holder for veken, tanden" },
       `Diktet «Nocturne» står i den samme samlingen. En *nocturne* er et rolig musikkstykke for natta.`,
-      { les: "Nocturne", dikt: true, tekst: `Møllens sorte vinger hviler,
+      { les: "Nocturne", dikt: true, tekst: `Møllens vinger stanser sin susen,
 aaen speiler nattens øie,
 blomsternes læber ydmygt beder,
 trærnes kroner hvisker, hvisker.
@@ -245,9 +245,10 @@ glemme de graa, sørgmodige tanker,
 slumre, sove, drømme, sove.
 
 Ude i blaaet svæver en kvinde,
+Herrens moder, Maria, Maria,
 lukker sjælenes øine kjærlig,
 træder jordvuggens gjænger varlig.`, av: "Sigbjørn Obstfelder: Digte (1893)" },
-      `I «Nocturne» ber hele verden aftenbønn, og alt sover trygt under en kvinne som gynger jorda som en vogge. Linjene er nesten like lange, og verbene legger seg til ro ett etter ett. Det er ingen som forstyrrer. Ha det i bakhodet når du går tilbake til «Genre». De to diktene er skrevet av samme mann, og de er to forskjellige netter.
+      `I «Nocturne» ber hele verden aftenbønn, og alt sover trygt mens jomfru Maria gynger jorda som en vogge. Linjene er nesten like lange, og verbene legger seg til ro ett etter ett. Det er ingen som forstyrrer. Ha det i bakhodet når du går tilbake til «Genre». De to diktene er skrevet av samme mann, og de er to forskjellige netter.
 
 «Genre» ligner også et stille bilde, helt til noe utenfor strekker hals. Merk at ingen har sagt noe høyt, og at den ene av de to voksne sover hele tida.
 
