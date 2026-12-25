@@ -404,7 +404,7 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 
 ## Spill (skuff.no/spill/)
 - Spillportal for familien, alt på én mobil (Flagg, Mattestykker, Sjakk og Minesveiper også på hver sin enhet). `spill/index.html` er portalen med kort til hvert spill.
-- Spillene: `sjakk/`, `minesveiper/`, `imposter/`, `hva-er-jeg/`, `pantomime/`, `sannhet-eller-utfordring/`, `stopp-dans/`, `mest-sannsynlig/`,
+- Spillene: `sjakk/`, `minesveiper/`, `fjellposten/`, `imposter/`, `hva-er-jeg/`, `pantomime/`, `sannhet-eller-utfordring/`, `stopp-dans/`, `mest-sannsynlig/`,
   `reaksjon/`, `skattejakt/`, `kjenner-du-meg/` (210 samtalekort for familien), `puslespill/`, `flagg/` og `matte/`.
   Legges et spill til, må det også inn i portalen.
 - Felles filer: `spill/felles.css` (farger, knapper, kort; hvert spill setter `--bg` og `--aksent`), `spill/felles.js`
@@ -498,6 +498,17 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - På mobil er rutene små: fingeren skyver med en lupe, ruta åpnes når man slipper, og man angrer ved å skyve ut av brettet.
 - localStorage `skuff-mine-v1` (valg og spillet mot datamaskinen) og `skuff-mine-rom`, sessionStorage `skuff-mine-fane`. Ingen mynter.
 - `node spill/minesveiper/test.js` prøver alt. `motor` virker uten noe mer, `tjeneste` spiller hele partier mot PHP-koden og sjekker at begge er enige, og resten er ekte nettlesere.
+
+### Fjellposten (skuff.no/spill/fjellposten/)
+- Eieren spurte 25. desember 2026 om «Elma også». Det er noen andres spill, så dette er et eget spill i samme sjanger (balansekjøring på tid) med eget navn, egen figur (en grevling på
+  moped), egne tegninger og egne baner. Ikke hent baner, figurer, navn eller lyder fra det gamle spillet.
+- `motor.js` er fysikken: faste steg på 2 ms med bare + - * / og kvadratrot, så en tur er helt gitt av knappetrykkene. Ikke bruk `Math.sin`, `Math.random` eller klokka der, for da kan
+  samme tur gi ulikt svar i to nettlesere. Rekorder, maskinens turer og lenker til venner er knappetrykkene som tekst (`pakk`/`pakkUt`), og tiden regnes ut på nytt når en lenke åpnes.
+- `baner.js` er de tolv banene, lettest først. `turer.js` er maskinens tur på hver bane og lages av `node spill/fjellposten/lag/bot.js`, som også beviser at banen lar seg fullføre.
+  Endres fysikken eller en bane: øk `VERSJON` i `motor.js` (nullstiller rekorder og gamle lenker), kjør boten og testene. Medaljene regnes ut fra maskinens tid (gull 1,5 ganger, sølv 2,2).
+- `tegn.js` tegner alt på et lerret, `spill.js` er siden. Øk `?v=` i `index.html` når filene endres. Ingen tjener: en utfordring er en lenke med hele turen etter `#`.
+- localStorage `skuff-fjell-v1` (navn, valg, rekorder og venners turer). Ingen mynter.
+- `node spill/fjellposten/test.js` prøver alt. `motor` virker uten noe mer, og `tur` kjører alle banene gjennom selve siden og krever samme tid på hundredelen.
 
 ## Barnas side (skuff.no/barn/)
 - Barnets eget sted på iPaden (eieren ba om lærespill med belønning og mer struktur 22. desember 2026): Hjem, Min dag, Klokka, Netter og
