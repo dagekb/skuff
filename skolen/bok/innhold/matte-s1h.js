@@ -75,7 +75,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
 
       i tusen. Modellen sier at det har blitt født omtrent 590 færre barn for hvert år som gikk. Er den god? Det ser vi best ved å tegne avvikene for seg.`,
       { f: under({ x: [0, 17], steg: 4, b: 420, xnavn: "t", fs: [{ f: FL, navn: "F(t)", y: [48, 65], stegY: 4, h: 150, farge: "bla", nx: 1.4, ny: 58.4, punkt: FODT.map((v, i) => ({ x: i, y: v / 1000 })) }, { f: () => 0, navn: "avvik", y: [-3.6, 4.2], stegY: 2, h: 130, farge: "oransje", nx: 2, ny: 3.2, punkt: FODT.map((v, i) => ({ x: i, y: v / 1000 - FL(i) })) }] }), t: "Antall fødte (i tusen) t år etter 2009, linja fra regresjonen, og avvikene" },
-      D`Avvikene ligger ikke tilfeldig. Først er de små, så fire år på rad over null, så en lang periode under og til slutt over igjen. Når avvikene har et *mønster*, er det noe modellen ikke har fått med seg. En rett linje tror at framtida er mer av det samme.
+      D`Avvikene ligger ikke tilfeldig. Først er de små, så tre år på rad over null, så en lang periode under (bare 2021 skiller seg ut) og til slutt godt over. Når avvikene har et *mønster*, er det noe modellen ikke har fått med seg. En rett linje tror at framtida er mer av det samme.
 
       Se hva den sier om 2040: $F(31)=43,4$ tusen. Kanskje. Så setter vi $F(t)=0$ og får $t=105$: I år 2114 blir det ifølge modellen født null barn i Norge. Ingen tror på det. Modellen beskriver *årene 2009–2025* nokså bra, og den er laget av bare de årene.`,
       { tab: [["Hva skjer når x øker med 1?", "Modelltype", "Typisk eksempel"], [D`$y$ øker med det *samme*`, "lineær", "drosjetur, fast timelønn"], [D`$y$ ganges med det *samme*`, "eksponentiell", "renter, prisvekst, smitte i starten"], [D`endringen øker med det samme`, "andregrads", "inntekt når prisen må ned"], [D`$y$ nærmer seg et tak eller et gulv`, "konstant pluss eksponentiell", D`besøket $320-280\cdot 0,8^t$`]], t: "Tenk etter hvilken type som passer til saken, før du tilpasser." },
@@ -137,14 +137,14 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
       { regel: D`- **Prisvekst** fra år 1 til år 2: $\frac{\text{KPI}_2}{\text{KPI}_1}-1$. Del alltid indekser på hverandre. Ikke trekk dem fra hverandre.
         - **Prosentpoeng** er forskjellen mellom to prosenttall. Fra 4 % til 6 % er 2 *prosentpoeng*, men 50 *prosent*.
         - **Reallønn** er lønn målt i kjøpekraft. Faktoren for reallønna er $\frac{\text{lønnsfaktor}}{\text{prisfaktor}}$.`, navn: "Tre begreper" },
-      { eks: "En lærling tjente 210 000 kr i 2021 og 245 000 kr i 2025. KPI var 84,3 i 2021 og 100 i 2025. Fikk lærlingen bedre råd?", navn: "Mer lønn, mindre å rutte med", los: [
-        D`Lønnsfaktor: $\frac{245\,000}{210\,000}\approx 1,167$. Lønna steg med 16,7 prosent.`,
+      { eks: "En lærling tjente 210 000 kr i 2021 og 247 000 kr i 2025. KPI var 84,3 i 2021 og 100 i 2025. Fikk lærlingen bedre råd?", navn: "Mer lønn, mindre å rutte med", los: [
+        D`Lønnsfaktor: $\frac{247\,000}{210\,000}\approx 1,176$. Lønna steg med 17,6 prosent.`,
         D`Prisfaktor: $\frac{100}{84,3}\approx 1,186$. Prisene steg med 18,6 prosent.`,
-        D`Reallønn: $\frac{1,167}{1,186}\approx 0,984$. Kjøpekraften *sank* med 1,6 prosent, selv om lønna økte med 35 000 kr.`,
+        D`Reallønn: $\frac{1,176}{1,186}\approx 0,992$. Kjøpekraften *sank* med omtrent 0,8 prosent, selv om lønna økte med 37 000 kr.`,
         D`For å ha like god råd som i 2021 måtte lærlingen tjent $210\,000\cdot 1,186\approx 249\,000$ kr.`] },
       D`### Uten arbeid
       Hva vil det si å være arbeidsledig? Ikke bare å være uten jobb, for da ville både pensjonister og de fleste skoleelever talt med. I SSBs arbeidskraftundersøkelse må du være uten arbeid, ha søkt arbeid de siste fire ukene *og* kunne begynne innen to uker. Ledigheten i prosent er antall ledige delt på **arbeidsstyrken**, som er de sysselsatte og de ledige til sammen. Den som gir opp å søke, forsvinner ut av både telleren og nevneren. Da synker ledigheten uten at noen har fått jobb.`,
-      { f: aars({ start: 2005, slutt: 2025, st: 5, y: [0, 5.6], stegY: 1, h: 240, ynavn: "prosent", serier: [{ d: LEDIG, f: "oransje" }] }), t: "Arbeidsledige i prosent av arbeidsstyrken, 15–74 år. Kilde: SSB, tabell 08517." },
+      { f: aars({ start: 2005, slutt: 2025, st: 5, y: [0, 5.6], stegY: 1, h: 240, ynavn: "prosent", serier: [{ d: LEDIG, f: "oransje" }] }), t: "Arbeidsledige i prosent av arbeidsstyrken, 15–74 år. Kilde: SSB, tabell 08517. Undersøkelsen ble lagt om i 2021." },
       { eks: "Ledigheten var 3,2 prosent i 2022 og 4,5 prosent i 2025. Beskriv endringen på tre måter.", navn: "Tre riktige overskrifter", los: [
         D`I prosentpoeng: $4,5-3,2=1,3$. «Ledigheten opp 1,3 prosentpoeng.»`,
         D`I prosent: $\frac{4,5}{3,2}\approx 1,41$. «Ledigheten har økt med 41 prosent.»`,
@@ -154,7 +154,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
       { eks: "Hvor mange var i arbeidsstyrken i 2025?", navn: "Baklengs", los: [
         D`136 000 ledige er 4,5 prosent av arbeidsstyrken $A$: $0,045\cdot A=136\,000$.`,
         D`$A=\frac{136\,000}{0,045}\approx 3,02$ millioner. Siden 4,5 er avrundet, kan det riktige tallet ligge et stykke unna. Med $4,45$ får du 3,06 millioner, og med $4,55$ får du 2,99.`] },
-      { tenk: "En partileder sier at ledigheten har gått ned under hans regjering. En annen sier at det er flere uten jobb enn før. Kan begge ha rett?", svar: "Ja. Vokser arbeidsstyrken, kan andelen synke selv om antallet øker. De kan også bruke ulike startår, ulike aldersgrupper eller ulike definisjoner. Spør begge om hva de har målt, og fra når." }
+      { tenk: "En partileder sier at ledigheten har gått ned mens partiet satt i regjering. En annen sier at det er flere uten jobb enn før. Kan begge ha rett?", svar: "Ja. Vokser arbeidsstyrken, kan andelen synke selv om antallet øker. De kan også bruke ulike startår, ulike aldersgrupper eller ulike definisjoner. Spør begge om hva de har målt, og fra når." }
     ], oppg: [
       { grad: 1, sp: UTEN + "Et parti gikk fra 20 til 25 prosents oppslutning. Hvor mange prosentpoeng er det? Hvor mange prosent?", svar: "5 prosentpoeng, 25 prosent" },
       { grad: 2, sp: MED + "KPI var 75,2 i 2016 og 100 i 2025. En sykkel kostet 4 000 kr i 2016. Hva ville den kostet i 2025 hvis prisen hadde fulgt KPI?", svar: D`$4000\cdot\frac{100}{75,2}\approx 5\,320$ kr` },
@@ -174,7 +174,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
         D`Den er størst der $P''(t)=-0,966t+3,14=0$, altså $t=\frac{3,14}{0,966}\approx 3,25$. $P'''(t)<0$, så det er et maksimum. $P'(3,25)\approx 4,7$.`,
         D`Et årsgjennomsnitt hører hjemme midt i året, så $t=3$ er sommeren 2022, og $t=3,25$ er tidlig på høsten 2022. Da steg indeksen med omtrent 4,7 poeng i året. Målt i prosent er det $\frac{P'(3,25)}{P(3,25)}\approx\frac{4,7}{90,3}\approx 5,2$ prosent.`] },
       { f: under({ x: [0, 8.2], steg: 1, b: 420, merk: [3.25], xnavn: "t", fs: [{ f: PK, navn: "P(t)", y: [74, 104], stegY: 10, h: 160, farge: "bla", fra: 0, til: 8, nx: .7, ny: 87, punkt: [80.4, 81.5, 84.3, 89.2, 94.1, 97.1, 100].map((v, i) => ({ x: i, y: v })) }, { f: PD, navn: "P'(t)", y: [-3, 5.6], stegY: 2, h: 130, farge: "oransje", fra: 0, til: 7.2, nx: 5.9, ny: 3.9, punkt: [{ x: 3.25 }] }] }), t: "KPI fra 2019 (t = 0) til 2025 (t = 6), modellen og den deriverte. Etter t = 6 er modellen på egen hånd." },
-      D`Se hva modellen sier etter 2025. $P'(t)$ blir negativ, og $P(8)\approx 95,3$. Ifølge modellen skulle prisene *falle* med nesten 5 prosent fram til 2027. Det er ingen grunn til å tro det. Et tredjegradspolynom må før eller siden stupe eller stikke av, uansett hva det handler om. Modellen er en god beskrivelse av årene 2019–2025 og en dårlig spåmann.
+      D`Se hva modellen sier etter 2025. $P'(t)$ blir negativ, og $P(8)\approx 95,5$. Ifølge modellen skulle prisene *falle* med nesten 5 prosent fram til 2027. Det er ingen grunn til å tro det. Et tredjegradspolynom må før eller siden stupe eller stikke av, uansett hva det handler om. Modellen er en god beskrivelse av årene 2019–2025 og en dårlig spåmann.
 
       Også ved *endene* av datasettet skal du være forsiktig med den deriverte. $P'(6)\approx 1,1$, men prisene steg i virkeligheten med 2,9 poeng det siste året. Kurven er i ferd med å svinge nedover, fordi ingen punkter til høyre holder den oppe.`,
       { regel: D`1. **Velg form** ut fra hvordan dataene endrer seg, og finn modellen med regresjon.
@@ -219,12 +219,18 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
       Her er hva en lærer kunne skrevet.
 
       - **Spørsmålet** er godt, for det kan besvares med tall, og det er ikke avgjort på forhånd. «Enn andre ting» gjør hele forskjellen.
-      - **Data og metode** er beskrevet så godt at en annen kan gjøre det samme. Tabellnummeret og datoen er med. En sekskantet smiley får de utregningene som er vist, men det skulle vært *ett* år med full utregning av $R$.
+      - **Data og metode** er beskrevet så godt at en annen kan gjøre det samme. Tabellnummeret og datoen er med. Det som mangler, er *ett* år med full utregning av $R$, så leseren kan se nøyaktig hva som er gjort.
       - **Modellen** er begrunnet med avvikene, ikke bare med at den «så fin ut». Den deriverte er tolket med ord og enhet.
       - **Drøftingen** skiller mellom hva tallene viser, og hva eleven *tror*. Det er det som løfter arbeidet mest.
-      - **Det som mangler:** Et anslag på hvor sikkert $R'(24)$ er, siden det ligger på enden av datasettet. Eleven kunne også prøvd en annen modell og sett om konklusjonen holdt.
+      - **Det største hullet:** Hovedfunnet er at økningen bremser, og det hviler på $R'(24)$, som ligger helt i enden av datasettet. Eleven burde ha prøvd om det holder på en annen måte.
 
-      Karakteren ville trolig blitt god. Med det siste punktet på plass kunne den blitt svært god.`,
+      Det siste kan rettes opp med noen få linjer. Slik kunne eleven ha gjort det:`,
+      { eks: D`Kontroller påstanden om at den relative prisen økte saktere mot slutten, uten å bruke modellen.`, navn: "En kontroll som løfter arbeidet", los: [
+        D`Først den utregningen som manglet: I 2013 var $R=\frac{64,1}{69,6}\cdot 100\approx 92,1$.`,
+        D`Gjennomsnittlig vekstfart 2001–2013: $\frac{92,1-75,2}{12}\approx 1,41$ poeng i året.`,
+        D`Gjennomsnittlig vekstfart 2013–2025: $\frac{100-92,1}{12}\approx 0,66$ poeng i året.`,
+        D`Den andre halvparten av perioden hadde under halvparten så rask økning. Konklusjonen holder altså også uten modellen. Hvor *mye* den bremser, er mer usikkert: Et tredjegradspolynom gir $R'(24)\approx 0,2$ i stedet for 0,5. Et ærlig svar er «mellom 0,2 og 0,7 poeng i året».`] },
+      D`Legg merke til at kontrollen bare bruker fire tall og en gjennomsnittlig vekstfart fra kapittel 4. Når et enkelt og et avansert verktøy gir samme svar, er det mye lettere å tro på det.`,
       { gjor: D`**Slik kommer du i gang.** Gå til ssb.no/statbank. Velg et tema, åpne en tabell, og velg variabler og år. Last ned som regneark. Skriv ned tabellnummeret og datoen. Bruk så skjemaet:
 
         - Mitt spørsmål: …
@@ -242,7 +248,7 @@ BOKER["matte-s1"].mer = [...(BOKER["matte-s1"].mer || []), () => kap([
     ] },
 /* ---------------------------------------------------------------- 8G */
   { navn: "Test deg selv", km: "KM3132 KM3140", inn: [
-      D`Kapitlet har handlet om å gå fra tall til modell og tilbake til virkeligheten. Den siste biten er den som oftest blir glemt. Her er en sjekkliste du kan bruke på dine egne svar, og på andres:`,
+      D`Kapitlet har handlet om å gå fra tall til modell og tilbake til virkeligheten. Den siste biten er den som oftest blir glemt. Her er en sjekkliste du kan bruke på dine egne svar, og på andres. Ingen av spørsmålene krever regning. De krever at du stopper opp:`,
       { tab: [["Spørsmål", "Fordi …"], ["Hvem har målt, og når?", "Tall uten kilde kan ikke kontrolleres."], ["Prosent av hva?", "Prosent og prosentpoeng er ikke det samme."], ["Per hvem?", "Store steder har mer av alt."], ["Hvor starter aksen?", "En kuttet akse forstørrer forskjeller."], ["Har avvikene et mønster?", "Da har modellen feil form."], ["Innenfor eller utenfor dataene?", "Utenfor er det en gjetning."], ["Kan noe tredje forklare begge?", "Samvariasjon er ikke årsak."]], t: "Sju spørsmål til et tall" },
       { eks: "Et treningssenter har notert antall medlemmer ved nyttår: 800, 920, 1 058 og 1 217 (år 0, 1, 2 og 3). Finn en modell, og bruk den til å finne vekstfarten etter tre år. Senteret har plass til 2 000. Når er det fullt?", navn: "En hel oppgave", los: [
         D`*Form:* $\frac{920}{800}=1,15$, $\frac{1058}{920}=1,15$ og $\frac{1217}{1058}\approx 1,150$. Samme faktor hvert år, altså eksponentiell.`,
