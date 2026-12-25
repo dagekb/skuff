@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<script src="/pinmur.js?v=3" data-kode="spill"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fjellposten</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#cfdcea">
+<script src="/tema.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Passion+One:wght@400;700&display=swap">
+<link rel="stylesheet" href="stil.css?v=1">
+</head>
+<body>
+<div id="meny">
+<header>
+  <a class="tilbake" href="/spill/">← Spill</a>
+  <h1>Fjellposten</h1>
+  <div class="verktoy">
+    <button class="ikon" id="hjelpKn" aria-label="Slik spiller du"><svg class="ik" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.500"/><path d="M9.200 9.300a2.900 2.900 0 1 1 4 2.700c-.8.4-1.200 1-1.200 1.900M12 17v.1"/></svg></button>
+    <button class="ikon lydKn" aria-pressed="true" aria-label="Lyd"><svg class="ik" viewBox="0 0 24 24"><path d="M4 9.500v5h4l5 4.500V5L8 9.500z"/><path class="paa" d="M16.500 9a4.500 4.500 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/><path class="av" d="m17 9.500 5 5m0-5-5 5"/></svg></button>
+    <button class="ikon tema" type="button" data-temabryter hidden><svg class="ik maane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500z"/></svg><svg class="ik sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg></button>
+  </div>
+</header>
+<main>
+  <div id="utfordring" hidden><p><b></b><span></span></p><button class="kn hoved">Ta utfordringen</button></div>
+  <p id="lenkefeil" role="alert" hidden></p>
+  <div id="topp"><p id="innledning">Hent brevene med mopeden, og lever dem i postkassen. Hold balansen, for hodet tåler ikke bakken.</p>
+  <div id="skyggefelt"><label for="skygge">Kjør om kapp med</label><select id="skygge"></select></div></div>
+  <ol id="ark" aria-label="Banene"></ol>
+</main>
+</div>
+<div id="spill" hidden>
+  <canvas id="lerret" aria-label="Spillet"></canvas>
+  <div id="hud"><button class="ikon" id="pauseKn" aria-label="Pause"><svg class="ik" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></svg></button><div id="tid" aria-hidden="true">0,00</div><div id="post" role="status"></div></div>
+  <p id="rop" role="status" hidden></p>
+  <div id="knapper" aria-hidden="true">
+    <div class="side"><button data-k="4"><svg class="ik" viewBox="0 0 24 24"><path d="M5 9a8 8 0 1 1-.6 6M5 3.500V9h5.500"/></svg></button><button data-k="8"><svg class="ik" viewBox="0 0 24 24"><path d="M19 9a8 8 0 1 0 .6 6M19 3.500V9h-5.500"/></svg></button></div>
+    <div class="side hoyre"><button data-k="16" class="liten"><svg class="ik" viewBox="0 0 24 24"><path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4"/></svg></button><button data-k="2">Brems</button><button data-k="1" class="gass">Gass</button></div>
+  </div>
+</div>
+<dialog id="slutt" aria-labelledby="sl"><h2 id="sl"></h2><div id="stempel"></div><p id="sluttekst"></p><div class="knapper"><button class="kn hoved" id="nesteKn">Neste bane</button><button class="kn" id="igjenKn">Kjør igjen</button><button class="kn" id="banerKn">Alle baner</button></div>
+  <form id="delfelt"><label for="navn">Utfordre en venn til å slå turen din</label><div><input id="navn" maxlength="14" autocomplete="nickname" placeholder="Navnet ditt"><button class="kn" id="delKn">Del lenken</button></div></form></dialog>
+<dialog id="pause" aria-labelledby="pa"><h2 id="pa">Pause</h2><p id="pausetips"></p><div class="knapper"><button class="kn hoved" id="videreKn">Fortsett</button><button class="kn" id="omKn">Start på nytt</button><button class="kn" id="utKn">Alle baner</button><button class="kn lydKn" aria-pressed="true"><span class="paa">Skru av lyden</span><span class="av">Skru på lyden</span></button></div></dialog>
+<dialog id="hjelp" aria-labelledby="hj"><h2 id="hj">Slik spiller du</h2>
+  <p>Kjør innom alle brevene. Da går flagget på postkassen opp, og du kan levere. Turen er over hvis hodet treffer bakken, eller du kjører i en tornebusk.</p>
+  <table><tr><th scope="col">Hva</th><th scope="col">Mobil</th><th scope="col">Tastatur</th></tr>
+  <tr><th scope="row">Gass</th><td>Gass</td><td>↑ eller W</td></tr><tr><th scope="row">Brems</th><td>Brems</td><td>↓ eller S</td></tr><tr><th scope="row">Len mot venstre</th><td><svg class="ik" viewBox="0 0 24 24" role="img" aria-label="Pil mot venstre"><path d="M5 9a8 8 0 1 1-.6 6M5 3.500V9h5.500"/></svg></td><td>← eller A</td></tr><tr><th scope="row">Len mot høyre</th><td><svg class="ik" viewBox="0 0 24 24" role="img" aria-label="Pil mot høyre"><path d="M19 9a8 8 0 1 0 .6 6M19 3.500V9h-5.500"/></svg></td><td>→ eller D</td></tr><tr><th scope="row">Snu</th><td><svg class="ik" viewBox="0 0 24 24" role="img" aria-label="To piler"><path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4"/></svg></td><td>Mellomrom</td></tr><tr><th scope="row">På nytt</th><td>Pause</td><td>R</td></tr></table>
+  <p>Lene deg virker best i lufta. Der kan du ta hele rundkast. Med full gass i bratte bakker må du lene deg framover.</p>
+  <form method="dialog"><button class="kn hoved">Skjønner</button></form></dialog>
+<script src="motor.js?v=1"></script>
+<script src="baner.js?v=1"></script>
+<script src="turer.js?v=1"></script>
+<script src="tegn.js?v=1"></script>
+<script src="spill.js?v=1"></script>
+</body>
+</html>
