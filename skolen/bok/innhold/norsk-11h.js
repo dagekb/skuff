@@ -1,6 +1,6 @@
 /* Norsk VG1, kapittel 8: Fagartikkelen (s11-avsnitt, s11-innledning, s11-drofting, s11-fagsprak). Mars.
    To hele fagartikler om samme sak: Emre (middels) og Ailin (god), og bearbeiding fra utkast til ferdig tekst.
-   Kildene til Ailin er ekte når de gjelder loven, forskriften, Bodø (Andersen og Aira 2022, s. 114, på stortinget.no) og fornorskingen (Store norske leksikon). Innleggene i Oterstraum Avis er funnet på.
+   Kildene til Ailin er ekte når de gjelder loven, forskriften, Bodø (Andersen og Aira 2022, s. 115, på stortinget.no) og fornorskingen (Store norske leksikon). Innleggene i Oterstraum Avis er funnet på.
    Ailin skriver at hun ikke har funnet noen kilde til hva navnene betyr. Mer enn det skal ikke sies her. */
 {
 const { under11, kjede11, nn, SV11, BLA11, OKER11, ROD11, GRO11, LIL11, GRA11, KANT11, r11, c11, p11, t11, ark11, boks11, avsn11, merk11, ordtall11, skilt11, logg11 } = BOKER["norsk-11"].v;
@@ -21,7 +21,7 @@ const AILIN = [`[1]I august 2025 satte kommunen opp et nytt skilt ved innkjørin
 
 [4]Flere innsendere skriver at de tre navnene betyr det samme. Jeg har ikke funnet noen kilde som bekrefter det, og bygger derfor ikke på det her.`,
 `[1]Motstanderne viser sjelden til loven, men til orden. [2]Lederen i bygdelaget skriver at et skilt «har én jobb», og at ambulansen må finne fram (Brødvik, 2025). Slik blir skiltet et spørsmål om trygghet, og da ser det urimelig ut å ønske seg mer tekst. [3]Tilhengerne svarer ikke at tre navn er like lett å lese som ett. De svarer at navnene er i bruk. «Jeg sa det i dag, til kona mi, da vi kjørte hjemmefra», sa Henry Mikkola på folkemøtet (Mikkola, 2025). [4]Heller ikke alle samer ser skiltet som en seier. Lærer Elle Marit Nilsen frykter at det skal bli noe kommunen gir i stedet for undervisning i samisk (Nilsen, 2025). [5]De tre snakker altså ikke om det samme. Den første snakker om hva et skilt er til, den andre om hvem som bruker navnet, og den tredje om hva språket trenger.`,
-`[1]At det handler om mer enn lesbarhet, kan vi se i Bodø. I 2011 fikk byen det samiske navnet Bådåddjo på skilt ved siden av det norske. Skiltet ble både tagget og skrudd ned, og Avisa Nordland fikk over 500 leserinnlegg om saken (Andersen & Aira, 2022, s. 114). [2]Bodø hadde ikke mistet navnet sitt. Et skilt til forandret ingenting for den som skulle finne fram. Reaksjonene må derfor ha handlet om noe annet: hvem byen tilhører.
+`[1]At det handler om mer enn lesbarhet, kan vi se i Bodø. I 2011 fikk byen det samiske navnet Bådåddjo på skilt ved siden av det norske. Skiltet ble både tagget og skrudd ned, og Avisa Nordland fikk over 500 leserinnlegg om saken (Andersen & Aira, 2022, s. 115). [2]Bodø hadde ikke mistet navnet sitt. Et skilt til forandret ingenting for den som skulle finne fram. Reaksjonene må derfor ha handlet om noe annet: hvem byen tilhører.
 
 [3]Bakgrunnen kan være fornorskingen. I rundt hundre år førte staten en politikk der samisk og kvensk skulle ut av skolen, og fra 1902 måtte nye eiendommer i Finnmark ha norske navn (Berg-Nordlie, u.å.). Et navn som nå kommer opp på et skilt, forteller at noe har vært borte, og at det ikke ble borte av seg selv. [4]For noen er det en oppreisning. For andre kan det kjennes som en anklage mot en bygd de er glad i.
 

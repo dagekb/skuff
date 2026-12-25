@@ -138,7 +138,15 @@ Muntlig er ikke en tekst lest høyt. Setningene må være kortere, det viktigste
 
 Den som leser opp et manus, ser ned. Den som har lært det utenat, er redd for å glemme en linje. Skriv heller hele framleggingen én gang for å se at den henger sammen, og kok den så ned til noen få kort. Skriv ut bare den første setningen, den siste setningen og sitatene:`,
       { rad: [{ f: kort11(["1 Åpning", "«Stedet jeg bor på, har to navn.»", "kartet og vi", "hvem har rett?", "SPØRSMÅLET"]) }, { f: kort11(["2 Slik er det", "bruk → skilt", "stadnamnlova 1990", "kommunen bestemmer navn på grender", "samisk og kvensk: «til vanleg»"]) }, { f: kort11(["3 Bør det være slik?", "for: kjenner stedet", "mot: folk flytter (jeg også)", "skillet: KALT / HETT", "«Et navn tilhører også dem som ga det.»"]) }], t: "Kortene til Emre. Tre kort for fem minutter. Han skrev dem om fire ganger, og da kunne han dem nesten uten å se." },
-      `Slik hørtes det ut. Teksten er skrevet ned etter det han sa, og er litt kortet:`,
+      `### Når du er nervøs
+
+Nesten alle er det, og de som hører på, merker det mindre enn du tror. Det som hjelper, er kjedelig: Øv høyt, stående, minst tre ganger, og ta tida. Lær de to første setningene godt, for det er der stemmen er tørrest. Se på én person om gangen, og hold blikket en hel setning. Mister du tråden, så stopp, se på kortet og begynn på neste punkt. En pause på tre sekunder føles som et minutt for deg. For lytteren er det bare et sted å puste.
+
+Emre mistet tråden én gang, mellom det andre og det tredje kortet. Han sa «vent litt», leste og fortsatte. Etterpå var det ingen andre enn han som husket det.
+
+### Slik hørtes det ut
+
+Teksten er skrevet ned etter det han sa, og er litt kortet:`,
       { f: merk11(`[1]Stedet jeg bor på, har to navn. Det ene står på kartet, og det andre bruker vi. Så hvem har rett, vi eller kartet? [2]Jeg skal først fortelle hvordan navn på steder blir bestemt i Norge. Så skal jeg drøfte om det bør være de som bor der, som bestemmer.
 
 [3]Navn blir til ved at folk bruker dem. Ingen holdt møte om Straumneset. Men når et navn skal på skilt og kart, må noen bestemme. Da gjelder stadnamnlova fra 1990. Kommunen bestemmer navn på tettsteder og grender. Samiske og kvenske navn som folk bruker, skal «til vanleg» stå sammen med det norske.
@@ -158,12 +166,6 @@ Noen grep som virker i en fagsamtale:
 - Svar kort først, og begrunn etterpå.
 - Gå tilbake til stoffet ditt: *Det ligner på det jeg sa om …*
 - Bygg på det andre sier. *Jeg er enig i det første, men …*
-
-### Når du er nervøs
-
-Nesten alle er det, og de som hører på, merker det mindre enn du tror. Det som hjelper, er kjedelig: Øv høyt, stående, minst tre ganger, og ta tida. Lær de to første setningene godt, for det er der stemmen er tørrest. Se på én person om gangen, og hold blikket en hel setning. Mister du tråden, så stopp, se på kortet og begynn på neste punkt. En pause på tre sekunder føles som et minutt for deg. For lytteren er det bare et sted å puste.
-
-Emre mistet tråden én gang, mellom det andre og det tredje kortet. Han sa «vent litt», leste og fortsatte. Etterpå var det ingen andre enn han som husket det.
 
 Hilde skrev én linje i boka si etterpå. *Det eldste stedet det står skrevet, og noen som kan språket.* Hun sendte den til Selam, som hadde spurt om å få høre hvordan det gikk.`,
       { gjor: "Lag en framlegging på fem minutter med utgangspunkt i teksten du har valgt fra mappa. Skriv tre kort. Legg fram for to andre, som skal stille tre spørsmål hver. Minst ett av dem skal være *Hva ville fått deg til å skifte mening?*", navn: "Høyt" }

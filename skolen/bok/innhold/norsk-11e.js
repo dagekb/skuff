@@ -2,7 +2,15 @@
    Bøyningene er kontrollert i Nynorskordboka. Der ordboka har to former, skal boka aldri kalle den ene feil.
    Selams leder sier at avisa setter om når folk ikke har sjanse til å forstå. Det er et frampek mot brevet i skuffen (kapittel 7). Ikke forklar det her. */
 {
-const { under11, kjede11, nn, BLA11, OKER11, ROD11, GRO11, LIL11, GRA11, r11, p11, t11, ark11, boks11, avsn11, brev11, merk11, skilt11, logg11 } = BOKER["norsk-11"].v;
+const { under11, kjede11, nn, BLA11, OKER11, ROD11, GRO11, LIL11, GRA11, r11, p11, c11, t11, ark11, boks11, avsn11, brev11, merk11, skilt11, logg11 } = BOKER["norsk-11"].v;
+
+// Pauserommet i «Pause»: klokka viser ti over tre, og den ene stolen er tom
+const stol5 = (x, y, f) => p11(`M${x} ${y - 92}V${y + 66}M${x + 88} ${y}V${y + 66}M${x} ${y + 34}H${x + 88}`, "none", f, 7) + r11(x - 5, y - 96, 12, 62, f, 5) + r11(x - 6, y - 6, 104, 13, f, 4);
+const appelsin5 = (x, y, r) => c11(x, y, r, "#d9731a") + c11(x, y, r * .88, "#fff3dc") + Array.from({ length: 9 }, (_, i) => { const a = i * 40 * Math.PI / 180, b = a + 34 * Math.PI / 180, q = r * .78, g = r * .14, m = (a + b) / 2; return p11(`M${(x + Math.cos(m) * g).toFixed(1)} ${(y + Math.sin(m) * g).toFixed(1)}L${(x + Math.cos(a) * q).toFixed(1)} ${(y + Math.sin(a) * q).toFixed(1)}A${q} ${q} 0 0 1 ${(x + Math.cos(b) * q).toFixed(1)} ${(y + Math.sin(b) * q).toFixed(1)}Z`, "#f0902b"); }).join("");
+const pauserom5 = () => ark11(640, 300, r11(0, 0, 640, 300, "#dfe5e3") + r11(0, 236, 640, 64, "#a9b0ab") + r11(0, 230, 640, 7, "#8c9691") + r11(0, 150, 640, 80, "#c6d3cf") + r11(0, 148, 640, 4, "#9fb0ab") +
+  c11(320, 76, 50, "#33383b") + c11(320, 76, 44, "#fbfbf7") + Array.from({ length: 12 }, (_, i) => { const a = i * 30 * Math.PI / 180, q = i % 3 ? 36 : 32; return p11(`M${(320 + Math.cos(a) * q).toFixed(1)} ${(76 + Math.sin(a) * q).toFixed(1)}L${(320 + Math.cos(a) * 40).toFixed(1)} ${(76 + Math.sin(a) * 40).toFixed(1)}`, "none", "#33383b", i % 3 ? 2 : 3.5); }).join("") +
+  p11("M320 76L342.9 78", "none", "#33383b", 5) + p11("M320 76L349.4 59", "none", "#33383b", 3.5) + c11(320, 76, 4, "#a33a22") +
+  stol5(132, 206, "#6d5a47") + `<g transform="translate(640 0) scale(-1 1)">` + stol5(132, 206, "#6d5a47") + `</g>` + appelsin5(462, 178, 22), "Et pauserom med to tomme stoler. Klokka på veggen viser ti over tre. På den ene stolen ligger en halv appelsin.", 520);
 
 const BOKS = nn(`Vi skulle ta kvar vår fryseboks, men det var berre éin.
 
@@ -227,15 +235,15 @@ Og posen, som er *kald*, *brenner*. Det er et paradoks som er bokstavelig sant, 
       { les: "Hugs", av: "dikt på nynorsk", tekst: HUGS, dikt: true },
       `De første seks linjene er en **oppramsing**, og fem av dem begynner likt (*anafor*). Formen er en huskeliste, og den går i samme fart som en travel morgen. Så kommer en blank linje. Den lager en pause, og så brytes mønsteret: *hugs at ho ikkje spurde*.
 
-Hva hender med linja før når du har lest den siste? *Hugs å svare henne* så ut som noe som måtte gjøres. Nå viser det seg at det ikke finnes noe spørsmål å svare på. Diktets «eg» går kanskje og har et svar klart til en som aldri har spurt. Slike øyeblikk, der slutten endrer det du alt har lest, kaller vi et **vendepunkt**.
+Hva hender med linja foran når du har lest den siste? *Hugs å svare henne* så ut som noe som måtte gjøres. Nå viser det seg at det ikke finnes noe spørsmål å svare på. Diktets «eg» går kanskje og har et svar klart til en som aldri har spurt. Slike øyeblikk, der slutten endrer det du alt har lest, kaller vi et **vendepunkt**.
 
 ### En scene
 
 I et skuespill finnes det ingen forteller som kan si «han sa det heilt vanleg». Alt må komme fram gjennom **replikker** og **sceneanvisninger**.`,
       { les: "Pause", av: "utdrag fra en scene på nynorsk", tekst: PAUSE },
-      `Milos lærer nynorsk av en kollega, og de snakker om en klokke. Men følg ordene *ho går ikkje*. Hva er det som står stille? Først er det klokka. Så spør Hanna om han har hørt noe, og han later som han ikke forstår. Når han endelig svarer, svarer hun med klokka igjen: «Ho kjem til å gå i morgon.» Hun trøster ham med batterier.
-
-Det sterkeste i scenen er ikke en replikk. Det er en halv appelsin på en stol. Hanna ba ham sette seg i den første linja. Hun ber ikke en gang til.`,
+      `Milos lærer nynorsk av en kollega, og de snakker om en klokke. Men følg ordene *ho går ikkje*. Hva er det som står stille? Først er det klokka. Så spør Hanna om han har hørt noe, og han later som han ikke forstår. Når han endelig svarer, svarer hun med klokka igjen: «Ho kjem til å gå i morgon.» Hun trøster ham med batterier.`,
+      { f: pauserom5(), t: "Det publikum ser: en klokke som står, og en halv appelsin på en tom stol." },
+      `Det sterkeste i scenen er ikke en replikk. Det er en halv appelsin på en stol. Hanna ba ham sette seg i den første linja. Hun ber ikke en gang til.`,
       { regel: "Se etter stedet der det som blir sagt, ikke passer med det som skjer. Der ligger underteksten. Bruk forsiktige ord når du skriver om den: kanskje, kan tyde på, det virker som.", navn: "Å lese det usagte" },
       { snakk: "Les «Pause» høyt i par, to ganger. Første gang som om Milos er sint, andre gang som om han er flau. Hvilke ord får nytt trykk? Hva gjør Hanna annerledes?" }
     ], oppg: [
