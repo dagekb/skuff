@@ -193,7 +193,7 @@ Er det for lite oksygen, blir det også **karbonmonoksid**, CO. Den binder seg t
   { navn: "Karbon på vandring", ferd: ["nfs-karbon"], antall: [2, 1, 2, 2, 1], inn: [
     `Den svarte klumpen på benken til Kasper er kull. Den er fra Ny-Ålesund. Før stedet ble en forskningsstasjon, var det en gruveby, fra 1916 til 1962. For rundt 60 millioner år siden vokste det sumpskog her. Trærne tok karbon ut av lufta og bygde seg selv av det. Noen av dem falt i myra og ble begravd før de rakk å råtne.`,
     { f: kullbit(), t: "Karbonet var ute av kretsløpet i 60 millioner år. Det kom tilbake på en ettermiddag, i en ovn." },
-    `Gruvene i Ny-Ålesund var farlige. Metan sivet ut av kullet og blandet seg med lufta. Mandag 5. november 1962 eksploderte det i gruva Esther, og 21 mennesker døde. Elleve av dem ligger der ennå. Gruva ble stengt for godt.
+    `Gruvene i Ny-Ålesund var farlige. Metan sivet ut av kullet og blandet seg med lufta. Mandag 5. november 1962 eksploderte det i gruva Ester, og 21 mennesker døde. Elleve av dem ligger der ennå. Gruva ble stengt for godt.
 
 ### Samme atom, nye steder
 
@@ -244,7 +244,7 @@ Karbon lager fire sterke bindinger, bygger lange og varierte molekyler, og binde
     `Oppgavene er blandet. Et godt første spørsmål til nesten alle er: *Hva er partiklene?* Ioner, metallatomer eller molekyler. Er det molekyler, er neste spørsmål: *Hva sitter ytterst på dem?* Med de to svarene kan du si noe fornuftig om stoffer du aldri har hørt om.`,
     { tab: [["Ser du …", "tenk på …"], ["metall og ikke-metall i formelen", "ioner, gitter, høyt smeltepunkt"], ["O–H eller N–H", "hydrogenbinding, høyt kokepunkt, løses i vann"], ["bare C og H", "upolart, løses i olje, brenner"], ["to stoffer med samme formel", "isomerer: tegn dem"], ["«-oat» til slutt", "ester: hvilken syre, hvilken alkohol?"], ["bobler med syre", "karbonat, og gassen er CO₂"], ["hvor kommer karbonet fra?", "nylig fra lufta, eller gammelt fra bakken?"]] },
     { feil: "Kokepunktet er høyt fordi bindingene i molekylet er sterke.", rett: "Bindingene *i* metan er svært sterke, og metan koker ved −162 °C. Det er kreftene *mellom* molekylene som bestemmer." },
-    { feil: "CₙH₂ₙ₊₂ for butan: C₄H₈.", rett: "$2 \\cdot 4 + 2 = 10$, altså C₄H₁₀. C₄H₈ er et *alken*, buten. To hydrogenatomer for lite er en dobbeltbinding." },
+    { feil: "$\\text{C}_n\\text{H}_{2n+2}$ for butan gir C₄H₈.", rett: "$2 \\cdot 4 + 2 = 10$, altså C₄H₁₀. C₄H₈ er et *alken*, buten. To hydrogenatomer for lite er en dobbeltbinding." },
     { eks: "Vitamin C (askorbinsyre) er et lite molekyl med fire OH-grupper. Vitamin A er en lang karbonkjede med én OH. Det ene kan du få for mye av, og det andre tisser du ut. Hvilket er hvilket?", navn: "Slik tenker du når du skal bruke struktur på noe nytt", los: ["**Partikler:** Begge er molekyler. Se hva som sitter ytterst.", "**Vitamin C:** Fire OH-grupper på seks karbon. Mange hydrogenbindinger til vann. Løses i vann.", "**Vitamin A:** En OH på tjue karbon. Nesten bare C–H. Løses i fett.", "**Følge:** Det som er løst i blod og urin, skylles ut. Det som er løst i fett, blir liggende. Vitamin C tisses ut. Vitamin A kan hope seg opp, for eksempel hvis du tar tran *og* tabletter hver dag.", "**Husk til neste kapittel:** Det gjelder ikke bare vitaminer."] },
     `### Loggen: 1. mai
 

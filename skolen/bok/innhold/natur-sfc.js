@@ -238,7 +238,7 @@ Fire navn er strøket på én dag. Eirin burde være fornøyd. Men hun ser på l
   ] }
   ],
   sam: ["All **elektromagnetisk stråling** er samme slags bølger. Høyere frekvens gir mer energi per **foton**.", "**Ioniserende** stråling kan slå løs elektroner og skade DNA. Radio, mikrobølger og synlig lys kan bare varme.", "**Ozonlaget** stopper UV på vei inn. **Drivhusgassene** holder igjen varme på vei ut.", "Alfa stoppes av papir, beta av aluminium, gamma svekkes av bly.", "Etter én **halveringstid** er halvparten igjen, etter to en firedel.", "**Becquerel** måler kilden, **gray** energien i vevet, **sievert** risikoen.", "Snittet i Norge er 5,2 mSv i året. Halvparten er **radon**, og den kan du måle.", "Spør: Hva slags, hvor mye, sammenlignet med hva, hvem sier det, og hva sier forskningen samlet?"],
-  samf: flytkort([["hva slags?", "#dbe8f5"], ["hvor mye?", "#fdf0c8"], ["sammenlignet\nmed hva?", "#dcead4"], ["hvem\nsier det?", "#f6dccb"], ["forskningen\nsamlet?", "#e3dcf0"]], { alt: "Fem spørsmål til en påstand om stråling: hva slags, hvor mye, sammenlignet med hva, hvem sier det, og hva sier forskningen samlet" })
+  samf: flytkort([["hva slags?", "#dbe8f5"], ["hvor mye?", "#fdf0c8"], ["målt mot\nhva?", "#dcead4"], ["hvem\nsier det?", "#f6dccb"], ["flere\nstudier?", "#e3dcf0"]], { alt: "Fem spørsmål til en påstand om stråling: hva slags, hvor mye, sammenlignet med hva, hvem sier det, og hva sier forskningen samlet" })
 }
 ]];
 }

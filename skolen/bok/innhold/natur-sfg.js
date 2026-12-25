@@ -311,7 +311,7 @@ Han visker ut streken. Så skriver han på en ny linje, som nummer tretten: *Gå
   ] }
   ],
   sam: ["**DNA** er en dobbeltspiral. A passer med T, G med C.", "**DNA → mRNA → protein.** Tre baser er ett kodon, ett kodon er én aminosyre.", "**Mutasjoner** er tilfeldige endringer i basene. Bare de i kjønnscellene går i arv.", "To **alleler** per gen. Dominant synes alltid, vikende bare når det er to.", "Bb × Bb gir 3 : 1. Hvert barn er et nytt kast.", "**Naturlig utvalg** krever variasjon, arv og utvalg. Uten arv, ingen evolusjon.", "Det er *bestanden* som utvikler seg, ikke dyret.", "En god teori sier hvor du skal lete. Tiktaalik ble funnet slik.", "Når klimaet endrer seg, kan arter flytte, tilpasse seg eller forsvinne. Fart og variasjon avgjør.", "En strek på lista er bare så god som spørsmålet som ble stilt."],
-  samf: flytkort([["DNA", "#dbe8f5"], ["protein", "#fdf0c8"], ["egenskap", "#f6dccb"], ["utvalg", "#e3dcf0"], ["ny blanding\ni bestanden", "#dcead4"]], { alt: "Fra DNA til protein, til egenskap, til utvalg, og til en ny blanding i bestanden" })
+  samf: flytkort([["DNA", "#dbe8f5"], ["protein", "#fdf0c8"], ["egenskap", "#f6dccb"], ["utvalg", "#e3dcf0"], ["bestanden\nendrer seg", "#dcead4"]], { alt: "Fra DNA til protein, til egenskap, til utvalg, og til en ny blanding i bestanden" })
 }
 ]];
 }

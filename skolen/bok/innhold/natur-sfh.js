@@ -181,7 +181,7 @@ Søknaden til Nkom er på én side. Hun skriver hva de vil sende, hvor sterkt, h
   ] }
   ],
   sam: ["**PCR** kopierer DNA: skille, feste, bygge. $2^n$ kopier etter $n$ runder.", "**Gelelektroforese** sorterer etter lengde. Korte biter kommer lengst.", "**Genspleising** flytter gener. Bakterier lager insulin fordi alle leser samme kode.", "**CRISPR** finner et sted med guide-RNA og kutter med Cas9.", "Endringer i kroppsceller går ikke i arv. Endringer i et befruktet egg gjør det hvis egget blir til et barn, og det er forbudt i Norge.", "En **gentest** gir oftest en sannsynlighet, og sier noe om slekta di også.", "Skill **fakta**, **verdi** og **regel**.", "Begrunn med konsekvenser, plikter, føre var eller rettferdighet, og si hvilken du bruker.", "En god drøfting gjør motstanderens argument sterkt og sier hva som ville snudd deg."],
-  samf: flytkort([["avgrens", "#dbe8f5"], ["fakta", "#fdf0c8"], ["hvem\nberøres?", "#f6dccb"], ["for og mot,\nog vei dem", "#e3dcf0"], ["konkluder,\nog si hva\nsom snur deg", "#dcead4"]], { alt: "Fra å avgrense, til fakta, til hvem som berøres, til å veie argumenter for og mot, til å konkludere og si hva som ville snudd deg" })
+  samf: flytkort([["avgrens", "#dbe8f5"], ["fakta", "#fdf0c8"], ["hvem\nberøres?", "#f6dccb"], ["for og mot,\nog vei dem", "#e3dcf0"], ["konkluder,\nog hva kan\nsnu deg?", "#dcead4"]], { alt: "Fra å avgrense, til fakta, til hvem som berøres, til å veie argumenter for og mot, til å konkludere og si hva som ville snudd deg" })
 }
 ]];
 }
