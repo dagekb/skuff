@@ -68,7 +68,7 @@ Jern(II), med bare to i ladning, er en mye svakere syre. Så lenge jernet er Fe�
     { eks: "pH i flaska gikk fra 2,5 til 2,3. Er det mye jern som må ha reagert?", los: ["$[\\text{H}_3\\text{O}^+]$ gikk fra $10^{-2{,}5} = 3{,}2$ mmol/L til $10^{-2{,}3} = 5{,}0$ mmol/L.", "Økningen er 1,8 mmol/L. Med to H⁺ per jernion svarer det til 0,9 mmol/L jern.", "Det er 17,2 mmol/L jern i vannet. Så minst 5 prosent har reagert og falt ut.", "**Minst**, for noe av syren gjemmer seg: Sulfationene i vannet kan ta opp H⁺ og bli HSO₄⁻. Det virkelige tallet er høyere."] },
     `Spørsmål fem er besvart, og klassen kan stryke det fra tavla. Vannet blir surere av å stå fordi det inneholder jern som ikke er ferdig reagert. Det betyr også at bekken har med seg mer surhet enn et pH-meter viser. Hvor mye mer, kan man måle, og det skal de gjøre i neste kapittel.`
   ], oppg: [
-    { grad: 1, sp: "Skriv den korresponderende basen til\na) HNO₃\nb) NH₄⁺\nc) HSO₄⁻", svar: "a) NO₃⁻. b) NH₃. c) SO₄²⁻." },
+    { grad: 1, sp: "Skriv den korresponderende basen til:\na) HNO₃\nb) NH₄⁺\nc) HSO₄⁻", svar: "a) NO₃⁻. b) NH₃. c) SO₄²⁻." },
     { grad: 1, sp: "Pek ut syren og basen på venstre side.\na) HCl + OH⁻ → Cl⁻ + H₂O\nb) CO₃²⁻ + H₂O ⇌ HCO₃⁻ + OH⁻", svar: "a) HCl er syre, OH⁻ er base. b) Vann er syre, karbonat er base." },
     { grad: 2, sp: "Vis med to likninger at HCO₃⁻ er en amfolytt.", svar: "Som base: HCO₃⁻ + H₃O⁺ → H₂CO₃ + H₂O. Som syre: HCO₃⁻ + OH⁻ → CO₃²⁻ + H₂O." },
     { grad: 2, sp: "Beskriv løsningen med to ord: sterk eller svak, konsentrert eller fortynnet.\na) 12 mol/L HCl\nb) 0,001 mol/L HNO₃\nc) 24 prosent eddik (4 mol/L etansyre)", svar: "a) Sterk og konsentrert. b) Sterk og fortynnet. c) Svak og ganske konsentrert. Den etser likevel, for svak er ikke det samme som ufarlig." },
@@ -140,22 +140,64 @@ Etter forrige delkapittel har du nok til å si hvorfor. Bekken nøytraliserte de
     `### Etiketten så langt`,
     { f: etikett(9), t: "Den eneste linjen på etiketten som trengte to datoer." }
   ], oppg: [
-    { grad: 1, sp: "Regn uten kalkulator. Hva er pH når [H₃O⁺] er\na) 10⁻⁴ mol/L?\nb) 0,01 mol/L?\nc) 10⁻⁹ mol/L?", svar: "a) 4. b) 2. c) 9." },
+    { grad: 1, sp: "Regn uten kalkulator. Hva er pH når [H₃O⁺] er:\na) 10⁻⁴ mol/L?\nb) 0,01 mol/L?\nc) 10⁻⁹ mol/L?", svar: "a) 4. b) 2. c) 9." },
     { grad: 1, sp: "Løsning A har pH 3, og løsning B har pH 6. Hvor mange ganger så høy er [H₃O⁺] i A?", svar: "1000 ganger." },
-    { grad: 2, sp: "Finn pH i\na) 0,0035 mol/L HNO₃\nb) 0,20 mol/L KOH", svar: "a) 2,46. b) pOH = 0,70, pH = 13,30." },
+    { grad: 2, sp: "Finn pH i:\na) 0,0035 mol/L HNO₃\nb) 0,20 mol/L KOH", svar: "a) 2,46. b) pOH = 0,70, pH = 13,30." },
     { grad: 2, sp: "Magesaft har pH 1,5. Hva er [H₃O⁺]?", svar: "10⁻¹·⁵ = 0,032 mol/L, eller 0,03 med riktig antall siffer." },
     { grad: 3, sp: "30,0 mL 0,100 mol/L NaOH blandes med 20,0 mL 0,100 mol/L HCl. Finn pH.", svar: "3,00 − 2,00 = 1,00 mmol OH⁻ igjen i 50,0 mL, altså 0,0200 mol/L. pOH = 1,70, pH = 12,30." },
     { grad: 3, sp: "Hvor mange milligram natron (NaHCO₃) trengs for å ta opp det H₃O⁺ som pH-meteret viser i en halv liter med pH 2,5? Hvorfor vil pH likevel ikke bli 7?", svar: "0,00316 · 0,50 = 1,58 mmol, og 1,58 · 84,01 = 133 mg. Når pH stiger, gir Fe³⁺ og Al³⁺ fra seg flere protoner. De må også nøytraliseres." },
     { grad: 4, sp: "En kommune skriver: «Gjennomsnittlig pH i avløpsvannet var 7,0 i går, så alt var i orden.» Loggen viser pH 3,0 i 12 timer og 11,0 i 12 timer.\na) Hva er galt med å ta gjennomsnittet?\nb) Hva ville pH blitt hvis alt vannet ble samlet i en tank, og det var sterk syre og sterk base?\nc) Hvilke tall burde stått i rapporten?", svar: "a) Vannet var aldri nøytralt. Et snitt skjuler at det var svært surt halve døgnet og svært basisk resten. b) Med like store volumer er det 10⁻³ mol/L av begge, og de nøytraliserer hverandre: pH 7. I en tank stemmer altså svaret, men fisken bodde ikke i tanken. c) Høyeste og laveste verdi, hvor lenge det varte, og hvor mye vann som gikk ut." },
     { grad: 5, sp: "Hvor surt er havet? pH i overflaten har falt fra rundt 8,2 i førindustriell tid til rundt 8,1 i dag, fordi havet tar opp CO₂.\na) Hvor mange prosent har [H₃O⁺] økt?\nb) Forklar med likninger hvorfor CO₂ gjør vann surere.\nc) Skjell er laget av CaCO₃. Hva skjer med karbonationene når [H₃O⁺] øker?\nd) En kommentator skriver at «havforsuring er et skremmeord, for havet er fortsatt basisk». Skriv et svar på tre–fire setninger.", svar: "a) 10⁰·¹ = 1,26, altså 26 prosent. b) CO₂ + H₂O ⇌ H₂CO₃, og H₂CO₃ + H₂O ⇌ HCO₃⁻ + H₃O⁺. c) CO₃²⁻ + H₃O⁺ → HCO₃⁻ + H₂O. Det blir færre karbonationer, og det blir vanskeligere for dyr å bygge skall. d) Et godt svar gir rett i at pH er over 7, forklarer at «forsuring» beskriver retningen, og at det er endringen og karbonatet dyrene merker. En økning på en firedel er stor for liv som er tilpasset noe annet." }
+  ] },
+  { navn: "Test deg selv", ferd: [], km: "KM6228 KM6234 KM6236", antall: 0, inn: [
+`Syre-base-oppgaver ser ofte ut som regneoppgaver. De fleste feilene kommer likevel før regningen, i valget mellom fire ting som ligner: om stoffet er en syre eller en base, om det er sterkt eller svakt, om det er mye eller lite av det, og om noe annet er i glasset og reagerer med det.`,
+    { tab: [["Ser du …", "tenk på …"], ["en pH, og du skal ha mol/L", "$10^{-\\text{pH}}$"], ["en sterk base", "[OH⁻] først, så pOH, og pH til slutt"], ["en svak syre", "Du kan ikke sette konsentrasjonen rett inn"], ["syre *og* base i samme glass", "mol av hver, trekk fra, del på hele volumet"], ["et salt i vann", "Kan et av ionene gi eller ta et H⁺?"], ["et metallion med 3+", "Vannet rundt det gir fra seg H⁺"]] },
+    { eks: "Fem glass har mistet etikettene. I hvert er det 0,10 mol/L av HCl, CH₃COOH, NaCl, Na₂CO₃ eller NaOH. pH-meteret viser 7,0, 11,6, 1,0, 13,0 og 2,9. Hvilket er hva?", navn: "Fem glass uten etikett", los: ["**Sorter først:** To er sure, ett er nøytralt og to er basiske.", "**De sure:** En sterk syre på 0,10 mol/L har pH 1,0. Det er HCl. Etansyre er svak, gir mindre H₃O⁺ og er 2,9.", "**Den nøytrale:** Verken Na⁺ eller Cl⁻ vil ha eller gi protoner. NaCl.", "**De basiske:** NaOH er sterk, pOH er 1,0 og pH 13,0. Karbonat er en svak base: $\\text{CO}_3^{2-} + \\text{H}_2\\text{O} \\text{⇌} \\text{HCO}_3^- + \\text{OH}^-$. Det gir 11,6.", "**Kontroll:** Drypp HCl i glasset med 11,6. Det skal bruse. Det gjør ikke NaOH.", "**Merk:** De to syrene trenger *like mye* NaOH. pH er ulik, men antallet protoner å hente er det samme."] },
+    `Ingen utregning var lengre enn én linje. Det som løste oppgaven, var å vite hva hvert stoff gjør med vannet.
+
+### To svar på samme spørsmål
+
+*«En løsning har pH 3,0. Hva vet du om den?»*`,
+    { les: "Middels svar", tekst: `Den er sur, for pH er under 7. Jo lavere pH, jo surere. [H₃O⁺] er 0,001 mol/L.` },
+    { les: "Godt svar", tekst: `Den er sur, og [H₃O⁺] er 10⁻³ mol/L. Det er 10 000 ganger mer enn i rent vann. Men jeg vet ikke hvor mye *syre* det er. Er det saltsyre, er konsentrasjonen 0,001 mol/L. Er det etansyre, må den være rundt 0,06 for å gi samme pH, og da trengs det omtrent seksti ganger så mye lut for å nøytralisere den. Jeg vet heller ikke om det er metallioner i den som gir fra seg flere protoner når pH stiger. pH sier hvor mange som er løse akkurat nå, og ikke hvor mange som står i kø.` },
+    `Begge regner riktig. Det andre svaret sier også hva tallet *ikke* forteller, og det er det spørsmålet egentlig er ute etter når noen spør «hva vet du om den?». Det er samme tanke som skiller et pH-meter fra det dere skal gjøre med flaska i neste kapittel.
+
+### Fem feller
+
+- **Å oppgi pOH som pH.** Er basen din på 1,3, har du stoppet for tidlig.
+- **Å si at pH 2 er dobbelt så surt som pH 4.** Det er hundre ganger.
+- **Å bruke *sterk* om noe som er konsentrert.** Sterk handler om hvor stor del som har reagert.
+- **Å glemme det nye volumet** når to løsninger er blandet.
+- **Å tro at alt som er surt, inneholder en syre på etiketten.** Fe³⁺, Al³⁺ og CO₂ gjør vann surt.
+
+### Arket på veggen
+
+Birk løfter pennen for å skrive *Det er for surt*. Så leser han setning nummer to på tavla og setter korken på igjen. I elva er pH rundt 7. Hydrogenkarbonatet har tatt syren.
+
+«Men hva skjedde med kobberet da?» spør Oda.
+
+De blar tilbake til figuren over når metallene feller ut. Jern og aluminium er for lengst ute ved pH 7. Kobberet henger igjen, og med bare noen mikrogram i literen er det ingenting som presser det ut.
+
+Det betyr at elva kan være klar, nøytral og full av oksygen, og likevel ha noe i seg som ikke hører hjemme der. «Vi har strøket alt som *syntes*», sier Yonas. Han ser på det som står igjen, og på streken han satte under Cu²⁺(aq) i høst.`
+  ], oppg: [
+    { grad: 1, sp: "Hva er pH omtrent, og er det surt, nøytralt eller basisk?\na) 0,1 mol/L HCl\nb) rent vann ved 25 °C\nc) 0,1 mol/L NaOH", svar: "a) 1, surt. b) 7, nøytralt. c) 13, basisk." },
+    { grad: 2, sp: "Skriv likning og pek ut begge parene: etansyre i vann.", svar: "CH₃COOH + H₂O ⇌ CH₃COO⁻ + H₃O⁺. Par 1: CH₃COOH og CH₃COO⁻. Par 2: H₃O⁺ og H₂O." },
+    { grad: 2, sp: "0,37 g Ca(OH)₂ løses i vann til 500 mL.\na) Finn [OH⁻].\nb) Finn pH.", svar: "a) M = 74,10 g/mol, n = 0,0050 mol, c = 0,010 mol/L, [OH⁻] = 0,020 mol/L. b) pOH = 1,70, pH = 12,30." },
+    { grad: 3, sp: "Hvorfor felles jernet i gruvevann ut når det tilsettes kalk? Svar på to måter: en gang med fellingsreglene fra kapittel 6 og en gang med likevekten fra dette kapitlet.", svar: "Felling: Kalk gir OH⁻, og Fe(OH)₃ er tungtløselig. Likevekt: Fe³⁺ + 3 H₂O ⇌ Fe(OH)₃ + 3 H⁺. OH⁻ fjerner H⁺, og likevekten forskyves mot høyre. Det er den samme hendelsen beskrevet fra to sider." },
+    { grad: 3, sp: "Birk måler pH i regnvann hjemme til 5,6 og ringer kommunen om sur nedbør. Hva bør de svare?", svar: "At 5,6 er omtrent det rent regnvann får av CO₂ i lufta. Sur nedbør er lavere enn det, gjerne under 5, og skyldes svovelsyre og salpetersyre. Han bør også fortelle hva han målte med, for med indikatorpapir er usikkerheten en halv enhet." },
+    { grad: 4, sp: "To løsninger har pH 3,0. Den ene er saltsyre og den andre etansyre.\na) Hvilken er mest konsentrert?\nb) Du tilsetter 0,10 mol/L NaOH til begge. Hvilken trenger mest?\nc) Hvilken tror du bruser lengst med en kalkbit?", svar: "a) Etansyren, for bare en liten del har gitt fra seg H⁺. b) Etansyren, av samme grunn. c) Etansyren. De starter omtrent like fort, men den har mye mer syre på lager." },
+    { grad: 5, sp: "Et firma selger «basisk vann med pH 9,5 som avsyrer kroppen».\na) Hvor mange mmol OH⁻ er det i en liter?\nb) Magesaft har pH rundt 1,5. Hvor mange milliliter magesaft skal til for å nøytralisere hele literen?\nc) Skriv et svar til en venn som vurderer å kjøpe det. Bruk tallene, og vær hyggelig.", svar: "a) pOH = 4,5, så [OH⁻] = 3,2 · 10⁻⁵ mol/L = 0,032 mmol i en liter. b) Magesaft har 32 mmol/L H₃O⁺, altså 32 µmol i hver milliliter. Det holder med én milliliter. c) For eksempel: Magen er surere enn cola med vilje, og én milliliter magesaft gjør vannet surt igjen. Vannet er trygt og slukker tørsten, men det gjør springvannet også." }
   ] }
   ],
   sam: [
-    "Skriv likning og pek ut begge parene: etansyre i vann. || CH₃COOH + H₂O ⇌ CH₃COO⁻ + H₃O⁺. Par 1: CH₃COOH og CH₃COO⁻. Par 2: H₃O⁺ og H₂O.",
-    "To løsninger har pH 3,0. Den ene er saltsyre og den andre etansyre. a) Hvilken er mest konsentrert? b) Du tilsetter 0,10 mol/L NaOH til begge. Hvilken trenger mest? c) Hvilken tror du bruser lengst med en kalkbit? || a) Etansyren, for bare en liten del har gitt fra seg H⁺. b) Etansyren, av samme grunn. c) Etansyren. De starter omtrent like fort, men den har mye mer syre på lager.",
-    "0,37 g Ca(OH)₂ løses i vann til 500 mL. a) Finn [OH⁻]. b) Finn pH. || a) M = 74,10 g/mol, n = 0,0050 mol, c = 0,010 mol/L, [OH⁻] = 0,020 mol/L. b) pOH = 1,70, pH = 12,30.",
-    "Hvorfor felles jernet i gruvevann ut når det tilsettes kalk? Svar på to måter: en gang med fellingsreglene fra kapittel 6 og en gang med likevekten fra dette kapitlet. || Felling: Kalk gir OH⁻, og Fe(OH)₃ er tungtløselig. Likevekt: Fe³⁺ + 3 H₂O ⇌ Fe(OH)₃ + 3 H⁺. OH⁻ fjerner H⁺, og likevekten forskyves mot høyre. Det er den samme hendelsen beskrevet fra to sider.",
-    "Birk måler pH i regnvann hjemme til 5,6 og ringer kommunen om sur nedbør. Hva bør de svare? || At 5,6 er omtrent det rent regnvann får av CO₂ i lufta. Sur nedbør er lavere enn det, gjerne under 5, og skyldes svovelsyre og salpetersyre. Han bør også fortelle hva han målte med, for med indikatorpapir er usikkerheten en halv enhet."
+"En **syre** gir fra seg et proton, og en **base** tar imot det. Reaksjonen heter **protolyse**.",
+    "Et **korresponderende par** er like bortsett fra ett H⁺.",
+    "**Sterk** er hvor stor del som har reagert. **Konsentrert** er hvor mye det er per liter.",
+    "$\\text{pH} = -\\lg[\\text{H}_3\\text{O}^+]$. Ett steg er en faktor på ti.",
+    "pH + pOH = 14,00 ved 25 °C.",
+    "Blandinger: finn mol av hver, trekk fra, og del på det nye volumet.",
+    "**Fe³⁺ og Al³⁺** er syrer, for vannet rundt dem gir fra seg protoner. Når jern(II) blir oksidert og faller ut som rust, blir vannet surere.",
+    "En **indikator** skifter farge i et lite område. Et **pH-meter** må kalibreres."
   ],
   samf: fig(640, 300, [["protolyse", "syren gir H⁺, basen tar", "par: bare ett H⁺ forskjell", LYSBLA], ["styrke", "sterk: alle, →   svak: noen, ⇌", "ikke det samme som konsentrert", LYSROD], ["pH", "−lg[H₃O⁺]", "ett steg er ti ganger", LYSGUL], ["pOH", "pH + pOH = 14,00", "for baser: finn OH⁻ først", LYSGRONN], ["jern", "Fe²⁺ → Fe³⁺ → Fe(OH)₃", "gir to H⁺ for hvert jernion", "#f3d3b8"]].map(([a, c, d, f], i) => { const y = 2 + i * 60; return R(2, y, 122, 52, f, 6, 2) + TX(63, y + 33, a, { s: 20, f: MORK }) + TX(140, y + 22, c, { s: 19, a: "start" }) + TX(140, y + 46, d, { s: 18, a: "start", v: 500 }); }).join(""), "Oppsummering av kapitlet: protolyse, styrke, pH, pOH og jern som syre")
 }

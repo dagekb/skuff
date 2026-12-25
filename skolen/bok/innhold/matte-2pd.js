@@ -35,7 +35,7 @@ BOKER["matte-2p"].mer = [...(BOKER["matte-2p"].mer || []), () => [
         D`Kontroll: $890+68\cdot 48=890+3\,264=4\,154$. Det stemmer.`] },
       { rad: [{ f: vekt("890 + 68x", "4 154"), t: "Like tungt på begge sider." }, { f: vekt("68x", "3 264"), t: "Ta bort 890 fra begge." }], t: "En likning er en vekt i balanse." },
       D`Hvorfor er det lov å trekke fra 890? Tenk på vekta. Tar du bort like mye fra begge skålene, er den fortsatt i balanse. Tallet $x$ er det samme som før. Det er hele begrunnelsen for all likningsløsning.`,
-      { regel: D`Du kan legge til, trekke fra, gange og dele med det samme tallet på begge sider av en likning. Du kan ikke dele på null.
+      { regel: D`Du kan legge til, trekke fra, gange og dele med det samme tallet på begge sider av en likning. Tallet du ganger eller deler med, kan ikke være null.
 
         Ganger eller deler du, gjelder det **alle leddene**.`, navn: "Hva som er lov" },
       { feil: D`$\frac{x+240}{3}=185$. Jeg ganger med 3 og får $x+240=185$.`, rett: D`Du må gange *begge* sidene. $\frac{x+240}{3}\cdot 3=185\cdot 3$ gir $x+240=555$, og $x=315$.` },
@@ -55,7 +55,7 @@ BOKER["matte-2p"].mer = [...(BOKER["matte-2p"].mer || []), () => [
       **Med prøving.** Et regneark eller en tabell med noen verdier er nok. Se etter raden der de to tallene er like.`,
       { tab: [["Uker", "Hanna", "Emil"], ["0", "2 600", "800"], ["2", "2 320", "1 120"], ["4", "2 040", "1 440"], ["**6**", "**1 760**", "**1 760**"], ["8", "1 480", "2 080"]], t: "Mellom uke 4 og uke 8 bytter de plass. Der må svaret ligge." },
       D`**Med graf.** Tegn begge uttrykkene som linjer. Der de krysser, har de samme verdi.`,
-      { f: graf({ x: [0, 10], y: [0, 2800], b: 440, h: 270, steg: 1, stegY: 400, xnavn: "uker", ynavn: "kr", f: [{ f: x => 2600 - 140 * x, navn: "Hanna", navnX: 1.6, ved: 1, farge: "bla" }, { f: x => 800 + 160 * x, navn: "Emil", navnX: 1.4, ved: 1, farge: "oransje" }], punkt: [{ x: 6, y: 1760, navn: "(6, 1 760)", farge: "rod" }] }), t: "Krysningspunktet gir begge svarene: når det skjer, og hvor mye de har da." },
+      { f: graf({ x: [0, 10], y: [0, 2800], b: 440, h: 270, steg: 1, stegY: 400, xnavn: "uker", ynavn: "kr", f: [{ f: x => 2600 - 140 * x, navn: "Hanna", navnX: 1.6, ved: 1, farge: "bla" }, { f: x => 800 + 160 * x, navn: "Emil", navnX: 1.4, ved: 1, farge: "oransje" }], punkt: [{ x: 6, y: 1760, navn: "", farge: "rod" }] }, M => tx(M.X(6), M.Y(1760) - 24, "(6, 1 760)", { s: 15.5, f: "rod" })), t: "Krysningspunktet gir begge svarene: når det skjer, og hvor mye de har da." },
       D`**Med et resonnement.** I starten er forskjellen 1 800 kr. Hver uke bruker Hanna 140 kr og Emil legger til 160 kr, så forskjellen krymper med 300 kr. $\frac{1\,800}{300}=6$ uker. Se på likningen igjen: $1\,800=300x$ er nøyaktig den samme tanken, skrevet med symboler.`,
       { tab: [["Metode", "Bra når", "Svakheten"], ["Regning", "du vil ha nøyaktig svar", "ikke alle likninger lar seg løse slik"], ["Prøving", "likningen er uvanlig, eller du har regneark", "du kan overse en løsning"], ["Graf", "du vil se helheten", "avlesningen er omtrentlig"], ["Resonnement", "noe endrer seg jevnt", "lett å rote når det blir mange ledd"]], t: "Ingen av dem er «den riktige». Bruk én til å løse og en annen til å kontrollere." },
       D`### Når x er opphøyd i noe
@@ -133,7 +133,7 @@ BOKER["matte-2p"].mer = [...(BOKER["matte-2p"].mer || []), () => [
 
       ### Når den ene ikke er en rett linje
       Metodene virker også når den ene likningen er av et annet slag. Et rektangulært bed har omkretsen 20 m og arealet 24 m². Da er $x+y=10$ og $xy=24$. Setter vi inn, får vi $x(10-x)=24$. Prøver vi oss fram, finner vi $4\cdot 6=24$ og $6\cdot 4=24$. Grafene krysser hverandre to ganger, men det er det samme bedet, bare snudd.`,
-      { f: graf({ x: [0, 12], y: [0, 12], b: 380, h: 300, steg: 2, stegY: 2, xnavn: "x (m)", ynavn: "y (m)", f: [{ f: x => 10 - x, navn: "x + y = 10", navnX: 1.9, ved: -1, til: 10, farge: "bla" }, { f: x => 24 / x, navn: "xy = 24", navnX: 9.4, ved: 1, fra: 2, farge: "gronn" }], punkt: [{ x: 4, y: 6, navn: "(4, 6)", farge: "rod" }, { x: 6, y: 4, navn: "(6, 4)", farge: "rod" }] }), t: "To krysningspunkter, to løsninger av likningssettet." },
+      { f: graf({ x: [0, 12], y: [0, 12], b: 380, h: 300, steg: 2, stegY: 2, xnavn: "x (m)", ynavn: "y (m)", f: [{ f: x => 10 - x, navn: "x + y = 10", navnX: 2.2, ved: -1, til: 10, dx: 6, dy: 6, farge: "bla" }, { f: x => 24 / x, navn: "xy = 24", navnX: 9.4, ved: 1, fra: 2, farge: "gronn" }], punkt: [{ x: 4, y: 6, navn: "(4, 6)", farge: "rod" }, { x: 6, y: 4, navn: "(6, 4)", farge: "rod" }] }), t: "To krysningspunkter, to løsninger av likningssettet." },
       { tenk: D`Hvorfor er det som regel nok med to likninger når det er to ukjente, og for lite med én?`, svar: D`Én likning gir en hel linje av mulige svar. $x+y=140$ passer med 0 og 140, 1 og 139 og så videre. Den andre likningen plukker ut det ene punktet som også passer med pengene. Bare når de to linjene er parallelle, går det ikke.` }
     ], oppg: [
       O(1, D`Sjekk om $x=5$ og $y=3$ er en løsning av likningssettet $\cases{2x+y=13 \\ x-y=1}$`, D`Nei. $2\cdot 5+3=13$ stemmer, men $5-3=2$, ikke 1. Begge må stemme.`),

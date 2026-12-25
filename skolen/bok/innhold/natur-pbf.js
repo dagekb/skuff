@@ -17,7 +17,7 @@ BOKER["natur-pb"].mer = [...(BOKER["natur-pb"].mer || []), () => [
   inn: [
     `Søndag 28. september 1969 falt det stein over den lille byen Murchison i Australia. En av dem gikk gjennom taket på en låve. Folk som plukket dem opp, sa at de luktet rødsprit.
 
-Lukten var viktig. Steinen inneholdt stoffer laget av karbon, og da kjemikerne fikk den i laboratoriet, fant de **aminosyrer**: byggesteinene i proteiner. Det er funnet 96 ulike. Tolv av dem finnes i kroppen din.
+Lukten var viktig. Steinen inneholdt stoffer laget av karbon, og da kjemikerne fikk den i laboratoriet, fant de **aminosyrer**: byggesteinene i proteiner. Det er funnet over åtti ulike. Noen få av dem er blant de tjue kroppen bygger proteiner av.
 
 Var det liv i steinen? Nei. Og det kan vi vite, for aminosyrer finnes i to utgaver som er speilbilder av hverandre, slik hendene dine er. I steinen er det omtrent like mange av hver. Alt liv på jorda bygger proteiner av bare den ene, den venstrehendte.
 
@@ -25,7 +25,7 @@ Naturen lager altså byggesteinene helt av seg selv, langt fra oss. Det den ikke
   ],
   del: [
   { navn: "To meter i hver celle", ferd: ["nfp-dna"], antall: [1, 1, 1, 1, 1], inn: [
-    `I nesten hver celle i kroppen din ligger det omtrent to meter **DNA**. Tråden er så tynn at to meter får plass i en cellekjerne som er noen tusendels millimeter bred. Legger du trådene fra alle cellene etter hverandre, rekker de anslagsvis til Pluto.
+    `I nesten hver celle i kroppen din ligger det omtrent to meter **DNA**. Tråden er så tynn at to meter får plass i en cellekjerne som er noen tusendels millimeter bred. Legger du trådene fra alle cellene etter hverandre, rekker de anslagsvis mange ganger ut til Pluto og tilbake.
 
 DNA er bygd som en vridd stige. Sidene er av sukker og fosfat. Trinnene er par av **baser**, og det finnes bare fire: adenin (A), tymin (T), guanin (G) og cytosin (C). Én bit med sukker, fosfat og base heter et **nukleotid**.`,
     { f: F.bilde("dnabit", { navn: true }), t: "En bit av stigen. Hydrogenbindingene i midten er svake, så de to sidene kan skilles uten å gå i stykker." },

@@ -32,14 +32,14 @@ BOKER["matte-2p"].mer = [...(BOKER["matte-2p"].mer || []), () => [
 
       Jon Isak kunne se hvor lenge folk hørte på episode 3 før de slo av. Episoden var 42 minutter. Her er 20 lyttere, i minutter, sortert:
 
-      $$1,\;2,\;2,\;3,\;5,\;8,\;14,\;22,\;31,\;36,\;38,\;40,\;41,\;41,\;42,\;42,\;42,\;42,\;42,\;42$$`,
+      1, 2, 2, 3, 5, 8, 14, 22, 31, 36, 38, 40, 41, 41, 42, 42, 42, 42, 42, 42`,
       { eks: D`Finn gjennomsnitt, median og typetall for lyttetidene.`, los: [
         D`Summen er 536 minutter. Gjennomsnittet er $\frac{536}{20}=26,8$ minutter.`,
         D`Det er 20 tall, så det er to i midten: nummer 10 og 11. Medianen er $\frac{36+38}{2}=37$ minutter.`,
         D`Typetallet er 42 minutter. Seks lyttere hørte helt til slutten.`] },
       { f: prikker(LYTT, 0, 45, 5, { merk: [[26.8, "snitt 26,8", "rod", -22], [37, "median 37", "gronn", 20]] }), t: "En prikk per lytter. Snittet ligger på et sted der det nesten ikke er noen." },
       D`Se på figuren. Lytterne er i to klumper: De som slår av med en gang, og de som blir til slutten. Snittet på 26,8 minutter havner i tomrommet mellom dem. Det er riktig regnet, men det beskriver nesten ingen. Et sentralmål kan altså være korrekt og ubrukelig samtidig.`,
-      { regel: D`$$\text{gjennomsnitt}=\frac{\text{summen av alle verdiene}}{\text{antall verdier}}$$
+      { regel: D`$$\text{snitt}=\frac{\text{summen av verdiene}}{\text{antallet}}$$
 
         **Medianen:** Sorter. Er antallet $n$ et oddetall, er medianen nummer $\frac{n+1}{2}$. Er det et partall, tar du snittet av de to midterste.`, navn: "Gjennomsnitt og median" },
       D`### Fra en frekvenstabell
@@ -128,7 +128,9 @@ BOKER["matte-2p"].mer = [...(BOKER["matte-2p"].mer || []), () => [
 
       ### Gjennomsnittet
       Vi vet ikke hva hver enkelt svarte. Men i den andre klassen ligger de et sted mellom 10 og 20, og noen er over 15 og noen under. Regner vi som om alle 22 ligger på 15, jevner feilene seg som regel ut. Tallet midt i klassen heter **klassemidtpunktet**.`,
-      { regel: D`$$\text{klassemidtpunkt}=\frac{\text{nedre grense}+\text{øvre grense}}{2}$$
+      { regel: D`Klassemidtpunktet er midt mellom nedre og øvre grense:
+
+        $$\text{midtpunkt}=\frac{\text{nedre}+\text{øvre}}{2}$$
 
         Gjennomsnittet i et gruppert materiale er summen av *midtpunkt ganger frekvens*, delt på antallet. Svaret er et anslag.`, navn: "Gjennomsnitt i gruppert materiale" },
       { eks: D`Anslå den gjennomsnittlige reisetiden.`, f: tabell([["Klasse", "Midtpunkt", "Frekvens", "Produkt"], ["$[0;\\,10⟩$", "5", "12", "60"], ["$[10;\\,20⟩$", "15", "22", "330"], ["$[20;\\,30⟩$", "25", "18", "450"], ["$[30;\\,60⟩$", "45", "24", "1 080"], ["$[60;\\,90⟩$", "75", "4", "300"], ["**Sum**", "", "**80**", "**2 220**"]]), los: [
@@ -145,7 +147,7 @@ BOKER["matte-2p"].mer = [...(BOKER["matte-2p"].mer || []), () => [
       Et **histogram** er et diagram for gruppert materiale. Søylene står tett sammen, for verdiene går over i hverandre. Er klassene like brede, kan høyden være frekvensen. Her er de ikke det. Tegner vi 24 personer med en høy og *bred* søyle, ser det ut som om nesten alle reiser mellom en halv og en hel time.
 
       Løsningen er å la **arealet** vise frekvensen. Da må høyden være frekvensen delt på bredden.`,
-      { regel: D`$$\text{høyden i et histogram}=\frac{\text{frekvens}}{\text{klassebredde}}$$`, navn: "Histogram med ulike klasser" },
+      { regel: D`$$\text{høyde}=\frac{\text{frekvens}}{\text{klassebredde}}$$`, navn: "Histogram med ulike klasser" },
       { rad: [
         { f: hist([[0, 10, 12, "rod"], [10, 20, 22, "rod"], [20, 30, 18, "rod"], [30, 60, 24, "rod"], [60, 90, 4, "rod"]], { x: [0, 90, 30], y: [25, 5], b: 250, h: 230, xnavn: "minutter", ynavn: "ansatte" }), t: "Misvisende: høyden er frekvensen." },
         { f: hist([[0, 10, 1.2], [10, 20, 2.2], [20, 30, 1.8], [30, 60, .8], [60, 90, 4 / 30]], { x: [0, 90, 30], y: [2.5, .5], b: 250, h: 230, xnavn: "minutter", ynavn: "ansatte per minutt" }), t: "Riktig: arealet er frekvensen." }

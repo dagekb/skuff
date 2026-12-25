@@ -237,7 +237,7 @@ BOKER["matte-2p"].mer = [...(BOKER["matte-2p"].mer || []), () => [
 
       ### Oppgave 3 (5 poeng)
       En legevakt målte ventetida for 80 pasienter.`,
-      { tab: [["Minutter", "Pasienter"], ["$[0,20\\rangle$", "24"], ["$[20,40\\rangle$", "28"], ["$[40,80\\rangle$", "20"], ["$[80,160\\rangle$", "8"]] },
+      { tab: [["Minutter", "Pasienter"], ["$[0;\\,20⟩$", "24"], ["$[20;\\,40⟩$", "28"], ["$[40;\\,80⟩$", "20"], ["$[80;\\,160⟩$", "8"]] },
       D`**a)** Regn ut gjennomsnittlig ventetid.
 
       **b)** Finn medianen.
@@ -278,7 +278,7 @@ BOKER["matte-2p"].mer = [...(BOKER["matte-2p"].mer || []), () => [
         D`Spør deg selv: Kunne setningen stått i et svar om noe helt annet? Da er den for vag.`] }
     ], oppg: [
       O(2, D`Med kalkulator: Et kredittkort har 2,1 % rente i måneden. Finn renta i året når ingenting betales.`, D`$1,021^{12}\approx 1,283$, altså 28,3 %.`),
-      O(3, D`Med kalkulator: 250 elever ble spurt om skoleveien. $[0,2\rangle$ km: 110. $[2,5\rangle$ km: 90. $[5,15\rangle$ km: 50. Finn gjennomsnittet og høydene i et histogram.`, D`Summen er $110+315+500=925$, og snittet $\frac{925}{250}=3,7$ km. Høydene er 55, 30 og 5.`),
+      O(3, D`Med kalkulator: 250 elever ble spurt om skoleveien. $[0;\,2⟩$ km: 110. $[2;\,5⟩$ km: 90. $[5;\,15⟩$ km: 50. Finn gjennomsnittet og høydene i et histogram.`, D`Summen er $110+315+500=925$, og snittet $\frac{925}{250}=3,7$ km. Høydene er 55, 30 og 5.`),
       O(4, D`Med kalkulator: En kopi av en statue skal være 60 cm høy. Originalen er 2,4 m, veier 900 kg og er laget av samme materiale. Hva veier kopien?`, D`$k=0,25$ og $k^3=\frac{1}{64}$. Kopien veier $\frac{900}{64}\approx 14$ kg.`)
     ] },
 /* ---------------------------------------------------------------- 9F */

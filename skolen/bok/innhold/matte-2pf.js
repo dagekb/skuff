@@ -213,7 +213,7 @@ BOKER["matte-2p"].mer = [...(BOKER["matte-2p"].mer || []), () => [
         D`Andel: $\frac{2\,068}{9\,021}\approx 22,9\,\%$ og $\frac{1\,799}{9\,905}\approx 18,2\,\%$. «Andelen barn og unge har sunket med 4,8 prosentpoeng.»`,
         D`Regnet i prosent av andelen er nedgangen enda større: $\frac{18,2}{22,9}\approx 0,79$, altså 21 %. Tre tall, én utvikling.`] },
       D`### Når to ting følger hverandre
-      Her er prisindeksen og antall innbyggere over 67 år i Vågan:`,
+      Her er prisindeksen og antall innbyggere som har fylt 67 år, i Vågan:`,
       { tab: [["År", "KPI", "67 år eller mer"], ["2006", "61,1", "1 307"], ["2010", "66,9", "1 334"], ["2016", "75,2", "1 520"], ["2020", "81,5", "1 674"], ["2025", "100", "1 916"]], t: "Når den ene øker, øker den andre. Kilde: SSB." },
       D`Blir melka dyrere av at folk i Svolvær fyller 67? Selvfølgelig ikke. Begge tallene stiger med tida, hver av sin grunn. At to størrelser følger hverandre, heter **korrelasjon**. Det beviser ikke at den ene er **årsaken** til den andre. Det kan være tilfeldig, det kan være en tredje ting som påvirker begge, og det kan være at det går motsatt vei av det du tror.`,
       { feil: D`Byer med mange brannmenn har mange branner. Vi bør altså ha færre brannmenn.`, rett: D`Store byer har mange av begge deler. Folketallet er den tredje faktoren som forklarer sammenhengen.` },

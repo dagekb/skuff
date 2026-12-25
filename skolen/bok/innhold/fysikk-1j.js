@@ -162,7 +162,7 @@ Fusjon gir mye energi av lite brensel, ingen CO₂ og lite langlivet avfall. Men
     { grad: 4, sp: "Et framtidig fusjonskraftverk skal gi 1000 MW elektrisk effekt med 35 % virkningsgrad. Hvert kilo D–T-brensel gir $3{,}4 \\cdot 10^{14}$ J.\na) Hvor mange kilo brensel trengs i døgnet?\nb) Et kullkraftverk med samme virkningsgrad bruker kull med 30 MJ/kg. Hvor mange av malmtogene våre, med 6800 tonn last, måtte komme hver dag?", svar: "a) $\\frac{1000}{0{,}35} = 2860$ MW\n$\\frac{2{,}86 \\cdot 10^9 \\cdot 86\\,400}{3{,}4 \\cdot 10^{14}} = 0{,}73$ kg\nb) $8{,}2 \\cdot 10^6$ kg, altså 8200 tonn eller vel ett tog" },
     { grad: 5, sp: "«Fusjonskraft er alltid tretti år unna, så det er bortkastet å forske på det.» Drøft. Hva kan fysikken si om det, og hva kan den ikke si?", svar: "Fysikken kan si at reaksjonen virker, hvor mye energi den gir, og hvilke krav som må oppfylles til temperatur, tetthet og tid. Resultatene er blitt mye bedre på femti år, men avstanden til et kraftverk er fortsatt stor: Hele anlegget må gi mer enn det bruker, døgnet rundt.\nDen kan ikke si når det lykkes, hva det vil koste, eller om pengene burde vært brukt på noe som virker i dag. Det siste er et verdivalg." }
   ] },
-  { navn: "Stjerner og grunnstoffer", ferd: ["fy1-stjerner"], antall: [1, 1, 1, 1, 1], inn: [
+  { navn: "Stjerner og grunnstoffer", ferd: ["fy1-stjerner"], antall: [1, 0, 1, 1, 1], inn: [
     `Veier du 70 kg, er omtrent 7 kg av deg hydrogen. De protonene er 13,8 milliarder år gamle, fra **big bang**. I de første minuttene var hele universet så varmt at en del av dem ble til helium, og ørlite til litium. Så ble det for kaldt. Resten av deg er laget senere, og et annet sted.
 
 ### En stjerne er en balanse

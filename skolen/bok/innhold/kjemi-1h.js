@@ -147,21 +147,62 @@ Reidun ser på tavla lenge. «Da har du enten feil i likningen, feil i målingen
     { f: etikett(8), t: "Uten luft skjer det nesten ingenting. Uten bakterier heller." }
   ], oppg: [
     { grad: 1, sp: "Hva er likt, og hva er bare konstant, ved likevekt: farten mot høyre og venstre, eller konsentrasjonene?", svar: "Fartene er like. Konsentrasjonene er konstante." },
-    { grad: 1, sp: "CO₂(g) ⇌ CO₂(aq). Hvilken vei forskyves likevekten når du\na) åpner flasken?\nb) presser inn mer CO₂?", svar: "a) Mot venstre, gassen går ut. b) Mot høyre, mer løses." },
-    { grad: 2, sp: "2 SO₂(g) + O₂(g) ⇌ 2 SO₃(g), ΔH = −198 kJ. Hvilken vei forskyves likevekten når\na) temperaturen øker?\nb) volumet blir mindre?\nc) SO₃ fjernes?\nd) det tilsettes en katalysator?", svar: "a) Venstre. b) Høyre (fra 3 til 2 mol gass). c) Høyre. d) Ingen forskyvning." },
+    { grad: 1, sp: "CO₂(g) ⇌ CO₂(aq). Hvilken vei forskyves likevekten når du:\na) åpner flasken?\nb) presser inn mer CO₂?", svar: "a) Mot venstre, gassen går ut. b) Mot høyre, mer løses." },
+    { grad: 2, sp: "2 SO₂(g) + O₂(g) ⇌ 2 SO₃(g), ΔH = −198 kJ. Hvilken vei forskyves likevekten når:\na) temperaturen øker?\nb) volumet blir mindre?\nc) SO₃ fjernes?\nd) det tilsettes en katalysator?", svar: "a) Venstre. b) Høyre (fra 3 til 2 mol gass). c) Høyre. d) Ingen forskyvning." },
     { grad: 2, sp: "CaCO₃(s) ⇌ CaO(s) + CO₂(g) er endoterm. Hvorfor må kalkovner ha god trekk i tillegg til varme?", svar: "Varmen forskyver mot høyre. Trekken fjerner CO₂, og da forskyves den enda mer. I et lukket rom ville reaksjonen stoppet i likevekt." },
     { grad: 3, sp: "Les av grafen for ammoniakk.\na) Hvor mye ammoniakk er det ved 400 °C og 300 atm? Og ved 100 atm?\nb) Hvor mye høyere må trykket være ved 500 °C for å få like mye som ved 400 °C og 100 atm?\nc) Hvorfor bygger man ikke anlegg for 1000 atm?", svar: "a) 47 prosent og 25 prosent. b) Omtrent tre ganger: 300 atm gir 26 prosent. c) Det krever svært tykke og dyre rør, mye energi til kompressorene, og er farligere. Gevinsten blir spist opp." },
     { grad: 3, sp: "Tegn to grafer for en likevekt der det er tilsatt mer reaktant etter en stund: en for konsentrasjonene og en for fartene. Merk tidspunktet.", svar: "Konsentrasjoner: Reaktanten hopper rett opp, synker så litt, og produktet øker jevnt til nytt nivå. Farter: Farten mot høyre hopper opp, farten mot venstre øker gradvis, og de møtes på et nytt og høyere nivå enn før." },
     { grad: 4, sp: "På et nettsted står det: «Drikk natron, så blir blodet basisk og kreften forsvinner.» Blodet har likevektene CO₂ + H₂O ⇌ H₂CO₃ ⇌ H⁺ + HCO₃⁻.\na) Hva skjer med likevektene når det kommer mer HCO₃⁻?\nb) Hvorfor endrer pH i blodet seg likevel så lite?\nc) Hvilke opplysninger ville du krevd før du trodde på påstanden?", svar: "a) De forskyves mot venstre: H⁺ bindes, og det dannes mer CO₂. b) CO₂ pustes ut, og nyrene skiller ut resten. Kroppen er ikke et lukket system og regulerer pH stramt, rundt 7,4. Klarer den ikke det, er det livsfarlig. c) Studier på mennesker med kontrollgruppe, publisert og kontrollert av andre, og hvem som tjener på påstanden. Mye natron kan gi alvorlig forstyrrelse i saltbalansen." },
     { grad: 5, sp: "Forklar likevekt for en på 14 år med to skåler vann og to kopper av ulik størrelse, der du øser fra den ene til den andre i begge retninger samtidig.\na) Beskriv hva du gjør, og hva eleven vil se.\nb) Hva i modellen svarer til fart, konsentrasjon og katalysator?\nc) Hvor bryter modellen sammen?", svar: "a) Start med alt vannet i den ene skålen. Øs med en kopp fra hver skål til den andre, like ofte. Etter en stund slutter nivåene å endre seg, selv om du fortsatt øser. De er ikke like hvis koppene er ulike. b) Vannet som flyttes per runde er farten, nivået er konsentrasjonen (en kopp får med mindre når det er lite vann), og en katalysator er å øse raskere med begge. c) Vannet endrer seg ikke til noe annet, og det finnes ingen partikler som må treffe hverandre. Temperatur og trykk er heller ikke med." }
+  ] },
+  { navn: "Test deg selv", ferd: [], km: "KM6230 KM6234", antall: 0, inn: [
+`Spørsmål i dette kapitlet handler om *hvor fort* eller *hvor langt*, og det er forskjellige ting. Hvor fort bestemmes av støtene og aktiveringsenergien. Hvor langt bestemmes av likevekten. Finn ut hvilket av dem du er blitt spurt om, før du nevner et eneste fagord. Står det «mer produkt», er det *langt*. Står det «raskere», er det *fort*. Noen ganger er det begge.`,
+    { tab: [["Ser du …", "tenk på …"], ["fort, sakte, etter 40 sekunder", "støt: hvor mange, og hvor mange som er harde nok"], ["en bratt eller flat kurve", "Bratt er fort. Høyden er mengden"], ["⇌ eller «lukket»", "farten er lik begge veier"], ["noe tilsettes, fjernes, varmes", "Hvilken vei motvirker endringen?"], ["trykk", "Tell mol gass på hver side"], ["katalysator, enzym", "lavere topp, samme start og slutt"]] },
+    { eks: "Regnvann med CO₂ løser kalkstein: CaCO₃(s) + CO₂(aq) + H₂O(l) ⇌ Ca²⁺(aq) + 2 HCO₃⁻(aq). Hvorfor vokser det dryppstein i en grotte og kjelstein i en vannkoker? Og hvorfor tar det ene tusen år og det andre noen uker?", navn: "Samme likning, to steder", los: ["**Hvor langt:** Nede i jorda er det mye CO₂, for røtter og små dyr puster den ut. Likevekten går mot høyre, og kalken løses.", "**Grotten:** Vannet drypper inn i luft med mindre CO₂. Gass forlater dråpen, og likevekten forskyves mot venstre for å lage mer. Da må det også felles ut CaCO₃.", "**Vannkokeren:** Gasser løser seg dårlig i varmt vann, så CO₂ går ut. Samme retning, samme bunnfall.", "**Hvor fort:** I grotten er det rundt ti grader, og lite gass forsvinner fra hver dråpe. I kokeren er det hundre grader, alt bobler, og det kommer ny liter flere ganger om dagen.", "**Og bort igjen:** Eddik fjerner kjelstein. H⁺ tar HCO₃⁻ og CO₃²⁻, og likevekten dras mot høyre."] },
+    `Likevekten forklarer *at* det skjer og i hvilken retning. Farten forklarer hvorfor ingen har sett en dryppstein vokse.
+
+### To svar på samme spørsmål
+
+*«Hvorfor holder melk seg lenger i kjøleskapet?»*`,
+    { les: "Middels svar", tekst: `Fordi det er kaldt der, og da går reaksjonene saktere. Bakteriene liker ikke kulde.` },
+    { les: "Godt svar", tekst: `Melk blir sur fordi bakterier gjør melkesukker om til melkesyre. De bruker enzymer, som er katalysatorer. Ved 4 °C har partiklene lavere energi enn ved 22 °C, så en mye mindre andel av støtene når opp til aktiveringsenergien. Antallet støt går også ned, men det betyr lite. En tommelfingerregel er at farten halveres for hver tiende grad. Da går det bare omtrent en firedel så fort. Det stopper ikke, og derfor er det en dato på kartongen. Regelen er grov, for levende celler følger den bare i et visst område.` },
+    `Det første svaret er riktig så langt det går. Men «liker ikke» er ingen forklaring, og «saktere» er det samme som det ble spurt om. Det andre sier hva som reagerer, hvorfor temperaturen betyr noe på partikkelnivå, omtrent *hvor mye*, og hvor regelen slutter å gjelde.
+
+### Fem feller
+
+- **Likevekt betyr ikke like mye.** Det er farten som er lik.
+- **En katalysator gir ikke mer produkt.** Den gir det samme før.
+- **Varme virker mest fordi støtene blir hardere**, og ikke fordi de blir flere.
+- **Trykk flytter bare likevekter med ulikt antall mol gass** på de to sidene.
+- **Stor ΔH betyr ikke stor fart.** En vedkubbe kan ligge i hundre år.
+
+### Arket på veggen
+
+Bakteriene i flaske B får Birk til å gå tilbake til *Det er jernet*. I flaska var det løst jern. Men i elva er pH rundt 7, og da går reaksjonen med oksygen raskt, også uten hjelp. Jernet rekker altså ikke å være Fe²⁺ så lenge. Det blir til korn av rust.
+
+130 tonn jern i året blir omtrent 250 tonn jernhydroksid. Noe av det legger seg på steinene.
+
+«Fisk spiser vel ikke stein», sier Yonas.
+
+«Nei», sier Oda, «men insektene de spiser, bor under dem.» Birk retter forslaget sitt til **Det er rust der maten skulle vært**. Det får stå. Ingen av dem tror at det er hele svaret, for rusten er tykkest nær bekken, og fisken er borte langt nedenfor.`
+  ], oppg: [
+    { grad: 1, sp: "Birk sier: «Når en likevekt har mest produkter, er reaksjonen mot høyre raskest.» Rett ham.", svar: "Ved likevekt går begge like fort. At det er mest produkter, betyr at farten mot høyre var størst *på vei dit*, og at likevekten ligger langt mot høyre." },
+    { grad: 2, sp: "Sink og saltsyre gir hydrogen. Du får 60 mL gass på 40 sekunder, og til slutt 98 mL.\na) Hva er gjennomsnittsfarten de første 40 sekundene?\nb) Hvor mye sink reagerte (24,5 L/mol)?\nc) Hva skjer med kurven om du bruker samme mengde sinkpulver?", svar: "a) 1,5 mL/s. b) 0,098 : 24,5 = 0,0040 mol, altså 0,26 g. c) Den blir brattere, men ender på 98 mL." },
+    { grad: 2, sp: "En reaksjon har ΔH = −50 kJ og Ea = 70 kJ.\na) Hva er aktiveringsenergien for reaksjonen tilbake?\nb) En katalysator senker Ea til 40 kJ. Hva blir den tilbake da?", svar: "a) 120 kJ. b) 90 kJ. Begge synker like mye, og ΔH er uendret." },
+    { grad: 3, sp: "Hvorfor holder spekemat seg lenger enn rått kjøtt? Bruk minst to av faktorene for reaksjonsfart.", svar: "Vannet er trukket ut med salt, så bakteriene har lite å løse næring i, og enzymene får færre støt. Lagres den kaldt, er i tillegg færre støt harde nok. (Saltet hindrer også bakteriene i å ta opp vann.)" },
+    { grad: 4, sp: "Hemoglobin (Hb) i blodet binder oksygen: Hb + O₂ ⇌ HbO₂.\na) Forklar med Le Chatelier hva som skjer i lungene og i en muskel som arbeider.\nb) Kullos, CO, binder seg mye sterkere enn O₂. Hvorfor er behandlingen rent oksygen?", svar: "a) I lungene er det mye O₂, og likevekten går mot høyre. I muskelen brukes O₂ opp, og den går mot venstre så oksygenet slippes. b) Mye oksygen gjør at O₂ vinner flere av støtene og gradvis skyver CO ut. Ved mistanke om kullos: ut i frisk luft og ring 113." },
+    { grad: 5, sp: "Lag en modell av en likevekt med mynter eller terninger.\na) Beskriv regler som gjør at like mange går hver vei etter en stund, men at det er flere på den ene siden.\nb) Spill tjue runder, og tegn grafen.\nc) Forstyrr modellen ved å legge til mynter på den ene siden. Følger den Le Chatelier?\nd) Hva viser modellen bedre enn en likning, og hva viser den dårligere?", svar: "a) For eksempel: 60 terninger på side A. I hver runde kaster du alle. De på side A som viser 1, 2 eller 3, flyttes til B. De på side B som viser 1, flyttes til A. b) Det blir ro når halvparten av A er like mye som en sjettedel av B, altså rundt 15 på A og 45 på B. Tallene svinger litt. c) Ja. Legger du 20 til på A, går de fleste etter hvert over til B, og det ender rundt 20 og 60. d) Den viser at det er tilfeldig hvem som reagerer, og at det aldri stopper. Den viser ikke energi, støt eller temperatur." }
   ] }
   ],
   sam: [
-    "Sink og saltsyre gir hydrogen. Du får 60 mL gass på 40 sekunder, og til slutt 98 mL. a) Hva er gjennomsnittsfarten de første 40 sekundene? b) Hvor mye sink reagerte (24,5 L/mol)? c) Hva skjer med kurven om du bruker samme mengde sinkpulver? || a) 1,5 mL/s. b) 0,098 : 24,5 = 0,0040 mol, altså 0,26 g. c) Den blir brattere, men ender på 98 mL.",
-    "Birk sier: «Når en likevekt har mest produkter, er reaksjonen mot høyre raskest.» Rett ham. || Ved likevekt går begge like fort. At det er mest produkter, betyr at farten mot høyre var størst *på vei dit*, og at likevekten ligger langt mot høyre.",
-    "En reaksjon har ΔH = −50 kJ og Ea = 70 kJ. a) Hva er aktiveringsenergien for reaksjonen tilbake? b) En katalysator senker Ea til 40 kJ. Hva blir den tilbake da? || a) 120 kJ. b) 90 kJ. Begge synker like mye, og ΔH er uendret.",
-    "Hvorfor holder spekemat seg lenger enn rått kjøtt? Bruk minst to av faktorene for reaksjonsfart. || Vannet er trukket ut med salt, så bakteriene har lite å løse næring i, og enzymene får færre støt. Lagres den kaldt, er i tillegg færre støt harde nok. (Saltet hindrer også bakteriene i å ta opp vann.)",
-    "Hemoglobin (Hb) i blodet binder oksygen: Hb + O₂ ⇌ HbO₂. a) Forklar med Le Chatelier hva som skjer i lungene og i en muskel som arbeider. b) Kullos, CO, binder seg mye sterkere enn O₂. Hvorfor er behandlingen rent oksygen? || a) I lungene er det mye O₂, og likevekten går mot høyre. I muskelen brukes O₂ opp, og den går mot venstre så oksygenet slippes. b) Mye oksygen gjør at O₂ vinner flere av støtene og gradvis skyver CO ut. Ved mistanke om kullos: ut i frisk luft og ring 113."
+"En reaksjon krever støt som er **harde nok** og treffer **riktig vei**. Den minste energien er **aktiveringsenergien**.",
+    "Farten øker med konsentrasjon, overflate, temperatur og røring, og med en **katalysator**.",
+    "Temperatur virker mest fordi en større andel av støtene blir harde nok.",
+    "$v = \\dfrac{\\Delta c}{\\Delta t}$. Bratt kurve betyr stor fart, og flat kurve betyr at det er slutt.",
+    "Ved **likevekt** går reaksjonen like fort begge veier. Mengdene er konstante, men sjelden like.",
+    "**Le Chatelier:** Likevekten forskyves slik at den motvirker endringen.",
+    "Varme skyver mot den endoterme siden. Høyere trykk skyver mot siden med færrest mol gass.",
+    "Hvor fort og hvor langt kan trekke hver sin vei. Da må man velge et **kompromiss**, slik man gjør med ammoniakk."
   ],
   samf: fig(640, 300, [["støt", "hardt nok og riktig vei", "Eₐ er kravet", LYSBLA], ["raskere", "mer, varmere, finere,", "røring og katalysator", LYSROD], ["katalysator", "ny vei, lavere topp", "samme ΔH, samme mengde", LYSGUL], ["likevekt", "like fort begge veier", "konstant, men ikke likt", LYSGRONN], ["forskyves", "slik at endringen motvirkes", "tell mol gass, skriv inn varmen", LYSLILLA]].map(([a, c, d, f], i) => { const y = 2 + i * 60; return R(2, y, 122, 52, f, 6, 2) + TX(63, y + 33, a, { s: 19, f: MORK }) + TX(140, y + 22, c, { s: 19, a: "start" }) + TX(140, y + 46, d, { s: 18, a: "start", v: 500 }); }).join(""), "Oppsummering av kapitlet: støt, fart, katalysator, likevekt og forskyvning")
 }

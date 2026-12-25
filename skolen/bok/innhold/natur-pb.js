@@ -147,7 +147,7 @@ I snart femti år har folk lyttet mot det samme stedet på himmelen. Ingen har h
 
 Du kan et yrke. Du har feilsøkt, målt, vurdert risiko og hørt kunder si ting som ikke stemmer. Naturfag er det samme arbeidet med andre ting på benken. Letingen etter liv ute i rommet er en god prøve på faget, for ingen kan fasiten. Alt vi har, er metoden.
 
-Boka følger letingen gjennom ni kapitler. Bølger er måten vi lytter på. Stråling og avstand er det som står i veien. DNA og evolusjon er det vi leter etter. Klima og miljøgifter avgjør hvor lenge en planet er verdt å ringe til. Alt i den røde tråden er ekte. Vi skiller hele veien mellom det som er **målt**, det som er **anslått**, og det som er **gjettet**.`
+Boka følger letingen kapittel for kapittel. Bølger er måten vi lytter på. Stråling og avstand er det som står i veien. DNA og evolusjon er det vi leter etter. Klima og miljøgifter avgjør hvor lenge en planet er verdt å ringe til. Alt i den røde tråden er ekte. Vi skiller hele veien mellom det som er **målt**, det som er **anslått**, og det som er **gjettet**.`
   ],
   del: [
   { navn: "En strek som ikke passet", ferd: ["nfp-forskning"], antall: [2, 2, 1, 1, 1], inn: [

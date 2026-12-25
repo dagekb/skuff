@@ -102,7 +102,7 @@ Hess' lov gjør det mulig å lage én tabell som dekker nesten all kjemi. Vi vel
 $$\\Delta H = \\text{sum }\\Delta H_f\\text{(produkter)}$$ $$-\\;\\text{sum }\\Delta H_f\\text{(reaktanter)}$$
 
 Gang med koeffisientene, sjekk tilstandene, og sett parentes rundt alt som er negativt.`, navn: "Produkter minus reaktanter" },
-    { eks: "Hvor mye varme gir det når svovelkis reagerer med luft og vann?", los: ["$2\\,\\text{FeS}_2 + 7\\,\\text{O}_2 + 2\\,\\text{H}_2\\text{O} \\rightarrow 2\\,\\text{Fe}^{2+} + 4\\,\\text{SO}_4^{2-} + 4\\,\\text{H}^+$", "Produkter: $2 \\cdot (-89{,}1) + 4 \\cdot (-909{,}3) + 4 \\cdot 0 = -3815{,}4$ kJ", "Reaktanter: $2 \\cdot (-178{,}2) + 7 \\cdot 0 + 2 \\cdot (-285{,}8) = -928{,}0$ kJ", "$\\Delta H = -3815{,}4 - (-928{,}0) = -2887{,}4$ kJ for to mol svovelkis", "Per mol: **−1444 kJ**. Det er mer enn halvannen gang så mye som ett mol naturgass gir."] },
+    { eks: "Hvor mye varme gir det når svovelkis reagerer med luft og vann?", los: ["$2\\,\\text{FeS}_2 + 7\\,\\text{O}_2 + 2\\,\\text{H}_2\\text{O} \\rightarrow$ $2\\,\\text{Fe}^{2+} + 4\\,\\text{SO}_4^{2-} + 4\\,\\text{H}^+$", "Produkter: $2 \\cdot (-89{,}1) + 4 \\cdot (-909{,}3) + 4 \\cdot 0 = -3815{,}4$ kJ", "Reaktanter: $2 \\cdot (-178{,}2) + 7 \\cdot 0 + 2 \\cdot (-285{,}8) = -928{,}0$ kJ", "$\\Delta H = -3815{,}4 - (-928{,}0) = -2887{,}4$ kJ for to mol svovelkis", "Per mol: **−1444 kJ**. Det er mer enn halvannen gang så mye som ett mol naturgass gir."] },
     { f: pyritt(), t: "Oksidasjonen av svovelkis i et entalpidiagram, for 2 mol FeS₂." },
     `Så kan vi svare Reidun. I kapittel 4 fant vi at det løser seg 3,01 millioner mol svovelkis i året. Ganger vi med 1444 kJ og deler på sekundene i et år, blir det 138 kilowatt, døgnet rundt. Det er som om 138 panelovner på tusen watt sto på fullt inni fjellet, uten at noen har skrudd dem på. Skulle noen fristes til å lage fjernvarme av det, er varmen spredt over så mye stein at det sjelden merkes.
 
@@ -121,22 +121,68 @@ Med dannelsesentalpier kan vi sammenligne brensler uten å tenne på dem. Men sp
     `### Etiketten så langt`,
     { f: etikett(7), t: "Denne linjen kan du ikke kjenne ved å holde på flaska. Du kan regne den ut." }
   ], oppg: [
-    { grad: 1, sp: "Reaksjonen A → B har ΔH = −40 kJ. Hva er ΔH for\na) B → A?\nb) 3 A → 3 B?", svar: "a) +40 kJ. b) −120 kJ." },
-    { grad: 1, sp: "Hva er dannelsesentalpien for\na) O₂(g)?\nb) Fe(s)?\nc) O₃(g): null eller ikke null?", svar: "a) 0. b) 0. c) Ikke null. O₂ er den vanlige formen av oksygen." },
+    { grad: 1, sp: "Reaksjonen A → B har ΔH = −40 kJ. Hva er ΔH for:\na) B → A?\nb) 3 A → 3 B?", svar: "a) +40 kJ. b) −120 kJ." },
+    { grad: 1, sp: "Hva er dannelsesentalpien for:\na) O₂(g)?\nb) Fe(s)?\nc) O₃(g): null eller ikke null?", svar: "a) 0. b) 0. c) Ikke null. O₂ er den vanlige formen av oksygen." },
     { grad: 2, sp: "Regn ut ΔH for forbrenning av propan til CO₂ og flytende vann. ΔHf for C₃H₈(g) er −103,8 kJ/mol.", svar: "C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O. Produkter: 3 · (−393,5) + 4 · (−285,8) = −2323,7. ΔH = −2323,7 − (−103,8) = −2219,9 kJ." },
     { grad: 2, sp: "Bruk tabellen til å finne ΔH for nøytralisering: H⁺(aq) + OH⁻(aq) → H₂O(l).", svar: "−285,8 − (0 − 230,0) = −55,8 kJ/mol." },
     { grad: 3, sp: "Regn ut ΔH for Fe(s) + Cu²⁺(aq) → Fe²⁺(aq) + Cu(s), og sammenlign med det klassen målte (−144 ± 7).", svar: "−89,1 − 64,8 = −153,9 kJ/mol. Grunnstoffene er null. Målingen er 10 kJ/mol for liten, mer enn usikkerheten, så det er en systematisk feil, trolig varmetap." },
     { grad: 3, sp: "En håndvarmer inneholder 15 g jern som ruster: 4 Fe + 3 O₂ → 2 Fe₂O₃. ΔHf for Fe₂O₃ er −824,2 kJ/mol.\na) Finn ΔH per mol jern.\nb) Hvor mye varme gir posen i alt?\nc) Hvorfor blir den ikke brennvarm?", svar: "a) 2 · (−824,2) : 4 = −412 kJ/mol. b) 0,269 mol · 412 = 111 kJ. c) Rustingen går sakte, over flere timer, og varmen rekker å slippe ut. Mengden varme og farten er to ulike ting." },
     { grad: 4, sp: "I en masovn: Fe₂O₃ + 3 CO → 2 Fe + 3 CO₂. Med hydrogen: Fe₂O₃ + 3 H₂ → 2 Fe + 3 H₂O(g).\na) Regn ut ΔH for begge. ΔHf for Fe₂O₃ er −824,2.\nb) Hva betyr forskjellen i praksis?\nc) Hvorfor er det likevel interessant å bytte?", svar: "a) CO: 3 · (−393,5) − (−824,2 + 3 · (−110,5)) = −24,8 kJ. H₂: 3 · (−241,8) − (−824,2) = +98,8 kJ. b) Reaksjonen med hydrogen er endoterm, så ovnen må få tilført varme hele tiden. c) Avfallet er vanndamp i stedet for CO₂. Er strømmen og hydrogenet laget uten utslipp, blir det meste av klimautslippet fra jernverket borte." },
     { grad: 5, sp: "En avis skriver: «Gruvehaug kan varme opp 75 boliger». De har regnet 1,21 GWh i året delt på 16 000 kWh per bolig.\na) Kontroller regnestykket med 3,01 · 10⁶ mol og 1444 kJ/mol.\nb) Finn minst tre grunner til at overskriften likevel er misvisende.\nc) Skriv en overskrift som er både sann og fristende.", svar: "a) 4,35 · 10¹² J : 3,6 · 10⁶ = 1,21 · 10⁶ kWh. Delt på 16 000 er det 75. Regningen stemmer. b) Varmen er spredt i store masser ved få grader og kan ikke hentes ut med vanlig utstyr. Tallet er beregnet, og ikke målt. Å hente varmen kan slippe inn mer luft, og da løser det seg mer metall. Man ønsker jo å stoppe reaksjonen. c) Egen tekst, for eksempel: «Steinhaugen som aldri blir kald»." }
+  ] },
+  { navn: "Test deg selv", ferd: [], km: "KM6229 KM6235", antall: 0, inn: [
+`En oppgave om varme kan løses på tre måter, og oppgaven sier sjelden hvilken. Se på hva du har fått oppgitt. Har du en temperatur, er det kalorimeteret. Har du bindinger eller strukturformler, er det bindingsenergier. Har du en tabell eller andre reaksjoner, er det Hess.`,
+    { tab: [["Du har …", "du bruker …"], ["gram vann og grader", "$q = mc\\Delta T$, så $\\Delta H = -q/n$"], ["bindingsenergier", "brutt minus dannet, og alt som gass"], ["$\\Delta H_f$ i en tabell", "produkter minus reaktanter"], ["to eller tre andre likninger", "snu, gang og legg sammen"], ["bare en beskrivelse", "Ble omgivelsene varmere? Da er $\\Delta H$ negativ"]] },
+    { eks: "Finn ΔH for forbrenning av etanol med bindingsenergier og med dannelsesentalpier. (C–H 413, C–C 346, C–O 358, O–H 463, O=O 498 og C=O 799 kJ/mol. $\\Delta H_f$ for C₂H₅OH(l) er −277,6.) Hvorfor blir svarene ulike?", navn: "To veier til samme topp", los: ["$\\text{C}_2\\text{H}_5\\text{OH} + 3\\,\\text{O}_2 \\rightarrow 2\\,\\text{CO}_2 + 3\\,\\text{H}_2\\text{O}$", "**Bindinger, brutt:** $5 \\cdot 413 + 346 + 358 + 463 + 3 \\cdot 498 = 4726$ kJ", "**Dannet:** $4 \\cdot 799 + 6 \\cdot 463 = 5974$ kJ. Altså $\\Delta H = -1248$ kJ/mol.", "**Dannelse:** $2 \\cdot (-393{,}5) + 3 \\cdot (-285{,}8) - (-277{,}6) = -1366{,}8$ kJ/mol", "**Hvorfor 119 kJ forskjell?** Det er ikke samme reaksjon. Bindingsenergiene gjelder når alt er gass. I tabellen er etanol og vann flytende.", "**Rett opp:** Når 3 mol damp blir til vann, kommer det 132 kJ til. Å fordampe etanolen koster 43. Da blir det $-1248 - 132 + 43 = -1337$.", "**Resten**, 30 kJ eller 2 prosent, kommer av at bindingsenergier er gjennomsnitt."] },
+    `Tilstandssymbolene er altså ikke pynt. Forskjellen på (l) og (g) i vannet er 44 kJ per mol, og den dukker opp hver gang noe brenner.
+
+### To svar på samme spørsmål
+
+*«Hvorfor blir en kuldepose kald?»*`,
+    { les: "Middels svar", tekst: `Fordi reaksjonen er endoterm. Den tar opp varme, og da blir det kaldt.` },
+    { les: "Godt svar", tekst: `I posen ligger et salt, ofte ammoniumnitrat, og en pose vann. Når den indre posen ryker, løses saltet. Å dra ionene ut av gitteret koster energi. Når vannmolekylene legger seg rundt dem, kommer noe av den tilbake, men ikke alt. Det som mangler, 25,7 kJ per mol, hentes fra vannet, og derfor synker temperaturen. ΔH er positiv, fordi stoffene har mer energi etterpå enn før. Det rare er at det skjer av seg selv. Entalpi er altså ikke det eneste som avgjør om noe skjer.` },
+    `Begge bruker ordet *endoterm* riktig. Men det første forklarer ordet med seg selv: Endoterm betyr nettopp å ta opp varme. Det andre sier *hva* som koster energi, *hvor* den hentes, og hvorfor fortegnet blir pluss. Den siste setningen åpner for et spørsmål til, og den som åpner døra selv, får som regel et spørsmål som passer.
+
+### Er tallet rimelig?
+
+Et svar på −1,4 kJ/mol for noe som brenner, er feil, uansett hvor pent det er regnet ut. Det hjelper å ha noen størrelser i bakhodet.`,
+    { tab: [["Det som skjer med ett mol", "Omtrent, kJ"], ["is smelter", "6"], ["en hydrogenbinding brytes", "10–40"], ["vann fordamper", "44"], ["syre og base nøytraliserer hverandre", "56"], ["en enkeltbinding brytes", "150–460"], ["metan brenner", "890"], ["uran spaltes i en reaktor", "20 000 000 000"]], t: "Ved 25 °C. Den siste er ikke kjemi, og det synes." },
+    `Er svaret ditt tusen ganger for stort eller for lite, har du trolig glemt å gå fra joule til kilojoule. Er det riktig størrelse, men galt fortegn, har du byttet om på vannet og reaksjonen. Det tar fem sekunder å sjekke, og det redder poeng.
+
+### Fire feller
+
+- **Fortegnet.** Vannet fikk varmen, så reaksjonen mistet den. Skriv minus med en gang.
+- **Joule og kilojoule.** $q$ kommer ut i joule, og ΔH skal være i kilojoule per mol.
+- **Feil masse.** $m$ er massen av det som blir varmet opp, altså løsningen, og ikke saltet du hadde i.
+- **Feil stoffmengde.** Del på den som begrenser.
+
+### Arket på veggen
+
+Yonas skriver: **Elva blir for varm.** 138 kilowatt må jo gå et sted.
+
+Det tar Oda fire linjer å regne ut. Hver kubikkmeter veier 1000 kilo, og det går 16,3 av dem i sekundet. 138 000 joule fordelt på 16 300 kilo vann er 8,5 joule per kilo. Vann trenger 4180 for å bli én grad varmere. «To tusendels grad», sier hun. «Hvis alt går i elva.»
+
+«Kan jeg få lov til å stryke den selv?» spør Yonas.
+
+Det er det raskeste noen har rukket å ta feil på det arket. Men nå er det regnet ut, og ingen trenger å lure på det mer.`
+  ], oppg: [
+    { grad: 1, sp: "100 mL 0,50 mol/L HCl og 100 mL 0,50 mol/L NaOH blandes. ΔH er −55,8 kJ/mol. Hvor mange grader stiger temperaturen hvis ingen varme går tapt?", svar: "n = 0,050 mol, q = 2,79 kJ. ΔT = 2790 : (200 · 4,18) = 3,3 °C." },
+    { grad: 2, sp: "Forklar med bindinger hvorfor det er eksotermt å brenne hydrogen, selv om det må en gnist til for å starte.", svar: "Gnisten gir energi til å bryte de første H–H- og O=O-bindingene. Så dannes O–H-bindinger, som er sterkere til sammen, og det gir mer energi enn det kostet. Overskuddet bryter bindinger i nabomolekylene." },
+    { grad: 3, sp: "ΔH for 2 SO₂ + O₂ → 2 SO₃ er −197,8 kJ. Regn ut ΔHf for SO₂ når ΔHf for SO₃ er −395,7 kJ/mol.", svar: "−197,8 = 2 · (−395,7) − 2x, så 2x = −791,4 + 197,8 = −593,6 og x = −296,8 kJ/mol." },
+    { grad: 3, sp: "Ett kilo brent kalk blandes med tre liter vann på 10 °C.\na) Hvor varmt kan det bli? Regn 1150 kJ og bare vannet.\nb) Skriv to tiltak for den som skal gjøre det.", svar: "a) ΔT = 1 150 000 : (3000 · 4,18) = 92 °C, altså kokende. Noe går til kalken og lufta, så litt mindre i praksis. b) Ha kalken i vannet litt etter litt mens du rører, og ikke omvendt. Bruk briller og hansker, for blandingen er både varm og etsende. Aller best: kjøp ferdig lesket kalk." },
+    { grad: 4, sp: "Birk mener at det er lurt å tette igjen gruvehaugen fordi det blir kaldere inni, og kulde løser problemet. Hva er rett, og hva har han byttet om på?", svar: "Tettes haugen, slipper det inn mindre oksygen. Da går reaksjonen saktere, og derfor blir det mindre varme. Kulden er en følge og ikke årsaken, selv om lavere temperatur også bremser litt." },
+    { grad: 5, sp: "«Snøen smelter raskere når du strør salt, altså er det en eksoterm reaksjon mellom salt og snø.»\na) Lag et forsøk med termometer som kan avgjøre om påstanden stemmer.\nb) ΔH for å løse NaCl i vann er +3,9 kJ/mol, og å smelte is koster 6,0 kJ/mol. Hva venter du å se?\nc) Skriv en bedre forklaring på hvorfor snøen smelter.", svar: "a) For eksempel: 100 g knust is i en isoporkopp, mål temperaturen, rør inn 30 g salt og mål hvert halve minutt. Kontroll: en kopp is uten salt. b) Begge deler koster energi, så blandingen blir kaldere, gjerne godt under −10 °C. c) Saltet løses i det tynne vannlaget på isen. Ioner i veien gjør at vannmolekyler sjeldnere fester seg til isen igjen, mens de løsner som før. Isen smelter, og varmen hentes fra omgivelsene." }
   ] }
   ],
   sam: [
-    "Forklar med bindinger hvorfor det er eksotermt å brenne hydrogen, selv om det må en gnist til for å starte. || Gnisten gir energi til å bryte de første H–H- og O=O-bindingene. Så dannes O–H-bindinger, som er sterkere til sammen, og det gir mer energi enn det kostet. Overskuddet bryter bindinger i nabomolekylene.",
-    "100 mL 0,50 mol/L HCl og 100 mL 0,50 mol/L NaOH blandes. ΔH er −55,8 kJ/mol. Hvor mange grader stiger temperaturen hvis ingen varme går tapt? || n = 0,050 mol, q = 2,79 kJ. ΔT = 2790 : (200 · 4,18) = 3,3 °C.",
-    "ΔH for 2 SO₂ + O₂ → 2 SO₃ er −197,8 kJ. Regn ut ΔHf for SO₂ når ΔHf for SO₃ er −395,7 kJ/mol. || −197,8 = 2 · (−395,7) − 2x, så 2x = −791,4 + 197,8 = −593,6 og x = −296,8 kJ/mol.",
-    "Ett kilo brent kalk blandes med tre liter vann på 10 °C. a) Hvor varmt kan det bli? Regn 1150 kJ og bare vannet. b) Skriv to tiltak for den som skal gjøre det. || a) ΔT = 1 150 000 : (3000 · 4,18) = 92 °C, altså kokende. Noe går til kalken og lufta, så litt mindre i praksis. b) Ha kalken i vannet litt etter litt mens du rører, og ikke omvendt. Bruk briller og hansker, for blandingen er både varm og etsende. Aller best: kjøp ferdig lesket kalk.",
-    "Birk mener at det er lurt å tette igjen gruvehaugen fordi det blir kaldere inni, og kulde løser problemet. Hva er rett, og hva har han byttet om på? || Tettes haugen, slipper det inn mindre oksygen. Da går reaksjonen saktere, og derfor blir det mindre varme. Kulden er en følge og ikke årsaken, selv om lavere temperatur også bremser litt."
+"**Eksoterm:** avgir varme, ΔH er negativ. **Endoterm:** tar opp varme, ΔH er positiv.",
+    "Å **bryte** bindinger koster energi. Å **danne** dem gir energi.",
+    "$\\Delta H \\approx$ sum(brutt) − sum(dannet), med bindingsenergier og alt som gass.",
+    "**Kalorimeter:** $q = mc\\Delta T$ og $\\Delta H = -q/n$. Varmetap gjør tallet for lite.",
+    "**Hess' lov:** Veien spiller ingen rolle. Snu likningen, og ΔH bytter fortegn.",
+    "Med **dannelsesentalpier**: produkter minus reaktanter. Grunnstoffene er null.",
+    "ΔH hører alltid til en likning med koeffisienter og tilstander.",
+    "Hvor *mye* varme en reaksjon gir, sier ingenting om hvor *fort* den går."
   ],
   samf: fig(640, 300, [["eksoterm", "varme ut, ΔH negativ", "de nye bindingene er sterkest", LYSROD], ["endoterm", "varme inn, ΔH positiv", "vannet rundt blir kaldere", LYSBLA], ["måle", "q = m · c · ΔT", "ΔH = −q : n", LYSGUL], ["Hess", "bare start og slutt teller", "snu: bytt fortegn, gang: gang", LYSGRONN], ["tabell", "produkter minus reaktanter", "grunnstoffene er null", LYSLILLA]].map(([a, c, d, f], i) => { const y = 2 + i * 60; return R(2, y, 122, 52, f, 6, 2) + TX(63, y + 33, a, { s: 20, f: MORK }) + TX(140, y + 22, c, { s: 19, a: "start" }) + TX(140, y + 46, d, { s: 18, a: "start", v: 500 }); }).join(""), "Oppsummering av kapitlet: eksoterm, endoterm, måling, Hess' lov og dannelsesentalpi")
 }

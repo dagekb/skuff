@@ -31,9 +31,9 @@ BOKER["matte-2p"].mer = [...(BOKER["matte-2p"].mer || []), () => [
       - **Skatten** regnes av trekkgrunnlaget, ikke av bruttolønna.
 
       Slik blir det med tall: $37\,500-750-450=36\,300$ kr i trekkgrunnlag. Skatten er $36\,300\cdot 0,25=9\,075$ kr. Netto blir $36\,300-9\,075=27\,225$ kr.`,
-      { regel: D`$$\text{trekkgrunnlag}=\text{brutto}-\text{pensjon}-\text{fagforening}$$
+      { regel: D`**trekkgrunnlag = brutto − pensjon − fagforening**
 
-        $$\text{netto}=\text{trekkgrunnlag}-\text{skattetrekk}$$
+        **netto = trekkgrunnlag − skattetrekk**
 
         Med **prosentkort** trekkes en fast prosent av trekkgrunnlaget. Med **tabellkort** leser arbeidsgiveren trekket av i en tabell fra Skatteetaten.`, navn: "Fra brutto til netto" },
       { eks: D`I april jobbet Oskar 150 vanlige timer og 6 timer overtid med 50 % tillegg. Trekkene er de samme: 2 % til pensjon, 450 kr til fagforeningen og 25 % skatt. Hva får han utbetalt?`, los: [

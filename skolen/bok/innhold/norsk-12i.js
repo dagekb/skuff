@@ -23,10 +23,10 @@ const ramme12 = ark12(640, 306, r12(150, 48, 340, 210, "#b98d3a", 4) + r12(164, 
 const soster12 = (() => { const rad = (y, a, b, c, f) => [[a, 10], [b, 230], [c, 450]].map(([t, x], i) => r12(x, y, 180, 56, i === 1 ? "#fffaf0" : f, 8) + (i === 1 ? `<rect x="${x}" y="${y}" width="180" height="56" rx="8" fill="none" stroke="${f}" stroke-width="2.5"/>` : "") + t.split("|").map((l, j, L) => t12(x + 90, y + 34 - (L.length - 1) * 10 + j * 21, l, { s: 18, v: 700, f: i === 1 ? "#2b2622" : "#fff" })).join("")).join("") + [192, 412].map(x => p12(`M${x} ${y + 28}h34`, "none", "var(--ink)", 2) + p12(`M${x + 28} ${y + 22}l7 6l-7 6`, "none", "var(--ink)", 2)).join(""); return ark12(640, 196, t12(100, 20, "Jeg-et", { s: 17, v: 700 }) + t12(320, 20, "Bildet", { s: 17, v: 700 }) + t12(540, 20, "Søsteren", { s: 17, v: 700 }) + rad(34, "Sophie, 10 år", "voksdukken|i grotten", "Louise", ROD12) + rad(124, "fortelleren|på kjøkkenet", "profilen|på svaberget", "søsteren|i Trondheim", BLA12), "Øverst: Sophie, voksdukken i grotten og Louise. Nederst: fortelleren på kjøkkenet, profilen på svaberget og søsteren i Trondheim.", 580); })();
 
 (BOKER["norsk-12"].mer = [...(BOKER["norsk-12"].mer || []), () => [{ navn: "Brudebåten", f: lag12(9), laer: ["å kjenne igjen romantikk og nasjonalromantikk og forklare hva som skiller dem", "å se hvem som er med i et nasjonalt bilde, og hvem som mangler", "å lese Camilla Collett som en stemme mot sin egen tid", "å sammenligne en gammel og en ny tekst punkt for punkt"],
-  inn: [`Sent på 1700-tallet vokste en gutt opp i Bergen som sønn av en fisker. Han het Johan Christian Dahl, kom i lære hos en maler og kalte seinere læretida *«næsten Trældomsaar»*. Så reiste han ut, ble professor i Dresden og malte norske fjell på bestilling fra folk som aldri hadde sett et.
+  inn: [`Sent på 1700-tallet vokste en gutt opp i Bergen som sønn av en fisker. Han het Johan Christian Dahl, kom i lære hos en maler og kalte seinere læretida *«næsten Trældomsaar»*. Så reiste han ut, ble professor i Dresden og malte norske fjell for folk som aldri hadde sett et.
 
 De som skapte bildet av det norske på 1800-tallet, var ofte byfolk, og svært ofte befant de seg et annet sted.`,
-    { f: funn12(9, "Brudeferd i Hardanger", [["Malt", "vinteren 1847–1848"], ["Av", "Hans Gude (landskapet) og Adolph Tidemand (folkene)"], ["Sted", "Düsseldorf i Tyskland"], ["Størrelse", "93,5 × 130 cm, olje på lerret"], ["Veien hit", "Kjøpt av Christiania Kunstforening og loddet ut til medlemmene i 1848. I Nasjonalmuseet siden 1895. Trykt på alt fra skolebøker til kakebokser."]]) },
+    { f: funn12(9, "Brudeferd i Hardanger", [["Malt", "vinteren 1847–1848"], ["Av", "Hans Gude (landskapet) og Adolph Tidemand (folkene)"], ["Sted", "Düsseldorf i Tyskland"], ["Størrelse", "93,5 × 130 cm, olje på lerret"], ["Veien hit", "Kjøpt av Christiania Kunstforening og loddet ut til medlemmene i 1848. I Nasjonalmuseet siden 1895. Gjengitt i bøker, på plakater og på postkort siden."]]) },
     `Kapitlet har to spørsmål. Hva var det de lette etter? Og hvem satt i båten?`],
   del: [
     { navn: "Naturen som svarer", ferd: ["l12-romantikk"], km: "KM14217 KM14216", inn: [
@@ -120,11 +120,11 @@ Som Norges Fjorde bevare.` },
 
 Det fantes en annen spelemann. Torgeir Augundsson (1799–1872) fra Telemark, kalt *Myllarguten*, lærte Bull slåttene som Bull seinere ble beundret for i Europa. I januar 1849 fikk Bull ham til hovedstaden, og for første gang hørte et konsertpublikum hardingfele. Det ble en suksess. For pengene kjøpte Myllarguten en gård, men den måtte han selge igjen i 1865 på grunn av gjeld.
 
-Fortellingen har to sider, og du bør ta med begge. Uten Bull hadde trolig få i byene visst hvem Myllarguten var. Samtidig var det Bull som ble rik på musikken, og Bull som ble malt i båten.
+Fortellingen har to sider, og du bør ta med begge. Uten Bull hadde trolig få i byene visst hvem Myllarguten var. Samtidig var det Bull som ble verdensberømt, og Bull som ble malt i båten.
 
 ### Er bildet løgn?
 
-Det er for enkelt å si. Folk giftet seg virkelig i Hardanger, og noen av dem hadde krone på. Kunstnerne valgte den ene dagen i året som så slik ut. Vi gjør det samme når vi velger bilde til profilen vår. Spørsmålet er heller hva som skjer når det utvalgte bildet er det eneste folk har sett.`,
+Det er for enkelt å si. Folk giftet seg virkelig i Hardanger, og noen av dem hadde krone på. Kunstnerne valgte bare den ene dagen i året som så slik ut, og lot de andre ligge. Vi gjør det samme når vi velger bilde til profilen vår. Spørsmålet er heller hva som skjer når det utvalgte bildet er det eneste folk har sett.`,
       { gjor: `Finn et norsk bilde fra i dag som skal vise «Norge»: en reiselivsannonse, en turistbrosjyre, forsiden på et reisemagasin. Skriv ned fem ting som er på det, og fem ting fra ditt eget nabolag som *ikke* er på det. Hvilke av dem ville en turist blitt overrasket over?`, navn: "Bilde av landet" }
     ], oppg: [
       { grad: 2, sp: `Forklar forskjellen på universalromantikk og nasjonalromantikk med én setning om hver.`, svar: `Universalromantikken lengter mot noe uendelig og guddommelig i naturen og mennesket, uansett land. Nasjonalromantikken leter etter det som er særpreget for ett folk, i språk, viser, natur og skikker.` },
@@ -148,9 +148,9 @@ Det er for enkelt å si. Folk giftet seg virkelig i Hardanger, og noen av dem ha
 Legg merke til hvordan vi vet dette. Om bruden i Hardanger finnes det malerier og sanger. Om de andre finnes det lister, lover og rapporter. De er skrevet *om* dem, sjelden *av* dem.`,
       `### Den andre skissen
 
-I 1852, fire år etter brudeferden, tegnet Adolph Tidemand et følge av reisende inne i ei bondestue. Skissen heter *Fantefølge i bondestue*. Kunstneren så dem altså. De ble bare ikke det bildet folk ville ha på veggen.
+I 1852, fire år etter brudeferden, tegnet Adolph Tidemand et følge av reisende inne i en bondestue. Skissen heter *Fantefølge i bondestue*. Kunstneren så dem altså. De ble bare ikke det bildet folk ville ha på veggen.
 
-Noe lignende gjelder dem som arbeidet med å samle. Den som slår opp *Norske Folkeviser*, finner navnet M.B. Landstad på tittelbladet. En stor del av visene og melodiene kom fra Olea Crøger (1801–1855). Hun underviste i sang i Kviteseid og gikk fra gård til gård for å høre dem som kunne visene. Den som skrev ned, fikk sjelden æren, og den som sang, enda sjeldnere.`,
+Noe lignende gjelder dem som arbeidet med å samle. Den som slår opp *Norske Folkeviser*, finner navnet M.B. Landstad på tittelbladet. En stor del av visene og melodiene kom fra Olea Crøger (1801–1855). Hun underviste i sang i Kviteseid og oppsøkte dem som kunne visene. Den som skrev ned, fikk sjelden æren, og den som sang, enda sjeldnere.`,
       `### Når er det verdt å nevne?
 
 Du kan ikke kritisere enhver tekst for alt den ikke handler om. Et maleri av et bryllup trenger ikke å vise et fengsel. Fraværet blir interessant når bildet gir seg ut for å vise *alle*, eller når det blir brukt slik av andre. Da kan du spørre:
@@ -183,7 +183,7 @@ løfter seg opp mot himmelen.`, ["Isak Saba, 1906 (dagens skrivemåte)", "Oversa
       { grad: 5, sp: `Skriv en museumstekst på 150 ord til Tidemands skisse *Fantefølge i bondestue* (1852). Forklar et ord som er nedsettende i dag, uten å skjule at det ble brukt. Legg ved tre setninger om valgene dine.`, svar: `Teksten bør si hva bildet viser, hvem romanifolket er, og hva som skjedde i samtida (listen fra 1845, Sundts bøker). Tittelen må stå, for den er Tidemands, men teksten kan forklare at «fant» var et skjellsord, og bruke romanifolket/taterne eller de reisende ellers. Unngå å gjøre menneskene på bildet til symboler. Kommentaren bør begrunne ordvalget og hva du utelot.` }
     ] },
     { navn: "Dukken i grotten", ferd: [], km: "KM14216 KM14217", inn: [
-      `Henrik Wergeland hadde ei søster, Camilla. Hun ble forelsket i Welhaven, brorens argeste motstander. Det ble ikke noe av. Hun giftet seg med en annen, ble enke tidlig og ga i 1854 og 1855 ut romanen *Amtmandens Døttre*. Navnet hennes sto ikke på boka. Mange visste det snart likevel.
+      `Henrik Wergeland hadde en søster, Camilla. Hun ble forelsket i Welhaven, brorens argeste motstander. Det ble ikke noe av. Hun giftet seg med en annen, ble enke tidlig og ga i 1854 og 1855 ut romanen *Amtmandens Døttre*. Navnet hennes sto ikke på boka. Mange visste det snart likevel.
 
 Camilla Collett (1813–1895) er vanskelig å plassere. Hun er romantiker i språket og realist i saken. Hovedpersonen Sophie er en av fire døtre på en embetsgård. De skal giftes, og det haster. Dette skriver Sophie i dagboka si:`,
       { les: "Fra «Amtmandens Døttre»", av: "Camilla Collett, 1854", tekst: `Ved hvilken dunkel Tilskikkelse blev mit Sind saa tidlig vakt til en Betragtning af Livets alvorlige Sider, til en dyb Sorg, en Angst over det vi kalde vor Bestemmelse? – Vor Bestemmelse er at giftes, ikke at blive lykkelige. I den Forstand har jeg seet begge mine ældre Søstre opfylde deres Bestemmelse. De toge deres Mænd med Overlæg, frivilligt, og dog vilde de ikke under nogen Omstændighed selv valgt dem.` },
@@ -193,7 +193,7 @@ Camilla Collett (1813–1895) er vanskelig å plassere. Hun er romantiker i spr�
 
 ### Romantikk mot romantikk
 
-Sophies historie har alt som hører romantikken til: følelser, hemmeligheter, ei grotte og en stor kjærlighet. Men Collett bruker følelsen som *bevis*. Hvis følelsen er det sanneste i mennesket, slik romantikerne sa, hvorfor er det da pinlig når en kvinne har en?
+Sophies historie har alt som hører romantikken til: følelser, hemmeligheter, en grotte og en stor kjærlighet. Men Collett bruker følelsen som *bevis*. Hvis følelsen er det sanneste i mennesket, slik romantikerne sa, hvorfor er det da pinlig når en kvinne har en?
 
 Dette var et ubehagelig spørsmål til hennes egen krets. Den beundret mannens indre og ba kvinnen holde sitt for seg selv. Seinere i romanen sier en mann til Sophie at det er kvinnens bestemmelse å ofre seg. Hun svarer:`,
       { les: "Sophie svarer", av: "Camilla Collett, 1854", tekst: `Nei, det er ikke Kvindens Bestemmelse at styrte sig i en vis Ulykke, uden at kunne frelse Nogen …` },
@@ -332,7 +332,7 @@ Så valgte eleven. Fire ting kan sies om språket, men bare én er med, nemlig t
 
 ### Innledning, overganger og slutt
 
-*Innledningen* skal nevne begge tekstene, det felles og hovedforskjellen. Klarer du det i to setninger, har leseren alt hun trenger.
+*Innledningen* skal nevne begge tekstene, det felles og hovedforskjellen. Klarer du det i to setninger, har leseren alt som trengs.
 
 *Overgangene* skal bære punktet videre, ikke teksten. «Nå skal jeg se på Munch» forteller hva du gjør. «Også stemningen skiller dem» forteller hva du har funnet.
 

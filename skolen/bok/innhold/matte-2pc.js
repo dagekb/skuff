@@ -29,9 +29,9 @@ BOKER["matte-2p"].mer = [...(BOKER["matte-2p"].mer || []), () => [
 /* ---------------------------------------------------------------- 3A */
   { navn: "Lån og sparing", ferd: ["m11-laan"], antall: [1, 1, 1, 1, 0], inn: [
       D`Når du låner penger, betaler du dem tilbake litt om gangen. Hver betaling kalles en **termin**, og **terminbeløpet** har to deler. **Avdraget** gjør lånet mindre. **Rentene** er det banken tar for at du får låne. Rentene regnes av **restlånet**, altså det du skylder akkurat nå.`,
-      { regel: D`$$\text{terminbeløp}=\text{avdrag}+\text{renter}$$
+      { regel: D`**terminbeløp = avdrag + renter**
 
-        $$\text{renter}=\text{restlån}\cdot\text{rente per termin}$$
+        **renter = restlån · rente per termin**
 
         Er renta oppgitt per år og du betaler hver måned, deler du årsrenta på 12.`, navn: "Hva en termin består av" },
       D`Det finnes to vanlige måter å betale på. Vi tar det samme lånet begge veier: 100 000 kr til 6 % rente, med én betaling i året i fem år.
@@ -120,7 +120,7 @@ BOKER["matte-2p"].mer = [...(BOKER["matte-2p"].mer || []), () => [
       D`### Når regningen ikke blir betalt
       Det kan skje alle at en regning blir liggende. Da er det en fast rekkefølge på det som skjer, og den er regulert i lov.`,
       { f: svg(520, 330, [["Forfall", "Fristen på regningen går ut. Forsinkelsesrenta begynner.", "bla"], ["Purring", "Gebyr på høyst 38 kr (2026), tidligst 14 dager etter forfall.", "bla"], ["Inkassovarsel", "Ny frist på minst 14 dager. Fortsatt billig å betale.", "gul"], ["Inkasso", "Et inkassobyrå overtar og legger til et salær.", "oransje"], ["Rettslig inndriving", "Kan gi trekk i lønna og betalingsanmerkning.", "rod"]].map(([a, b, f], i) => { const y = 10 + i * 64; return R(6, y, 508, 50, f, { o: .16, r: 4 }) + F.tx(20, y + 21, a, { s: 17, a: "start" }) + F.tx(20, y + 41, b, { s: 15.5, a: "start", v: 500 }) + (i < 4 ? L(260, y + 51, 260, y + 63, { pil: true, b: 2 }) : ""); }).join(""), "Fem trinn: forfall, purring, inkassovarsel, inkasso og rettslig inndriving, med hva som skjer på hvert trinn", 560), t: "Slik er det etter inkassoloven fra 1988, som gjelder i desember 2026. Kilde: Finanstilsynet og Lovdata." },
-      D`Purringen kan hoppes over. Mange sender et inkassovarsel med en gang, og da er fristen i det brevet den siste før saken går til inkasso. Stortinget vedtok en ny inkassolov i mai 2026. I desember 2026 var den ikke satt i kraft ennå, så gebyrer og framgangsmåte kan være endret når du leser dette. De gjeldende reglene finner du på finanstilsynet.no.
+      D`Purringen kan hoppes over. Mange sender et inkassovarsel med en gang, og da er fristen i det brevet den siste før saken går til inkasso. Stortinget vedtok en ny inkassolov i mai 2026. I desember 2026 var den ikke satt i kraft ennå, men det var ventet i 2027, så gebyrer og framgangsmåte kan være endret når du leser dette. De gjeldende reglene finner du på finanstilsynet.no.
 
       **Salær** er betalingen til inkassobyrået, og den legges på toppen av det du skylder. En **betalingsanmerkning** er en opplysning om at du ikke har betalt en gjeld. Så lenge den står der, er det vanskelig å få lån, og ofte også mobilabonnement eller leiekontrakt. Den slettes når gjelda er betalt.
 
@@ -142,7 +142,7 @@ BOKER["matte-2p"].mer = [...(BOKER["matte-2p"].mer || []), () => [
   { navn: "Hva koster lånet egentlig?", ferd: ["m12p-laanevalg"], antall: [1, 1, 1, 1, 1], inn: [
       D`Annonsen med lydmikseren sa 990 kr i måneden. Den lille skriften sa resten: 24 måneder, og 490 kr i **etableringsgebyr**. Da er det bare å legge sammen.
 
-      $$24\cdot 990+490=23\,760+490=24\,250$$
+      $$24\cdot 990+490=24\,250$$
 
       Mikseren til 18 000 kr koster 24 250 kr. Prisen for å låne er 6 250 kr. Det er det første tallet du skal finne, hver gang.`,
       { regel: D`Du betaler til sammen = antall terminer · terminbeløp + gebyrer

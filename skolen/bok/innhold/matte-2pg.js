@@ -6,7 +6,7 @@ const { D, K, n1, tx, L, R, C, P, svg, maal, graf, geo, stang, skala, tabell, st
 const H = (x, y, u, m = {}) => F.tx(x, y, u, { s: 15, v: 500, ...m });
 // Mørkerommet i plan, 1 : 50. 4200 x 3000 mm er 84 x 60 mm på arket
 const plan = skala(118, 83, m => { const x = 18, y = 12, b = 84, h = 60, v = m(1.6); let s = `<path d="M${m(x)} ${m(y)}H${m(x + b)}V${m(y + h)}H${m(x + 26)}M${m(x + 8)} ${m(y + h)}H${m(x)}V${m(y)}" fill="none" stroke="${K}" stroke-width="${v}" stroke-linecap="square"/>`; s += P(`M${m(x + 8)} ${m(y + h)}V${m(y + h - 18)}A${m(18)} ${m(18)} 0 0 1 ${m(x + 26)} ${m(y + h)}`, "none", { b: 1.4 }); s += R(m(x + 1), m(y + 1), m(b - 2), m(12), "bla", { o: .2 }) + H(m(x + b / 2), m(y + 9), "benk"); s += R(m(x + 34), m(y + 26), m(32), m(18), "gul", { o: .3 }) + H(m(x + 50), m(y + 37), "bord"); return s + maal(m(x), m(5), m(x + b), m(5), "4200", { dy: -4, s: 15.5 }) + maal(m(9), m(y), m(9), m(y + h), "3000", { dx: -4, dy: 22, s: 15.5, a: "middle" }).replace(/<text /, `<text transform="rotate(-90 ${m(5)} ${m(y + h / 2)})" `) + maal(m(x + 8), m(y + h + 5), m(x + 26), m(y + h + 5), "900", { dy: 17, s: 15.5 }); }, "Plantegning av et rom på 4200 x 3000 mm i målestokk 1 : 50, med benk, bord og en dør på 900 mm");
-const mynt = skala(120, 32, m => C(m(60), m(16), m(13.75), "gul", { o: .5, b: 1.6 }) + F.tx(m(60), m(18), "20", { s: 26 }) + maal(m(60 - 13.75), m(16), m(20), m(16), "", {}) + H(m(18), m(17.5), "27,5 mm", { a: "end" }) + H(m(80), m(17.5), "målestokk 1 : 1", { a: "start" }), "En sirkel med diameter 27,5 mm, like stor som en tjuekroning");
+const mynt = skala(120, 40, m => C(m(60), m(24), m(13.75), "gul", { o: .5, b: 1.6 }) + F.tx(m(60), m(26), "20", { s: 26 }) + maal(m(60 - 13.75), m(7), m(60 + 13.75), m(7), "27,5 mm", {}) + H(m(80), m(25.5), "målestokk 1 : 1", { a: "start" }), "En sirkel med diameter 27,5 mm, like stor som en tjuekroning");
 // Kart 1 : 20 000. Trykkeriet (20, 58), skolen (84, 58): 64 mm. Kaia (20, 10): 48 mm fra trykkeriet
 const kart = skala(130, 78, m => { let s = P(`M0 0H${m(130)}V${m(16)}Q${m(96)} ${m(24)} ${m(66)} ${m(14)}Q${m(40)} ${m(4)} 0 ${m(12)}Z`, "bla", { o: .28, k: "none" }) + `<path d="M${m(108)} ${m(78)}Q${m(100)} ${m(50)} ${m(112)} ${m(34)}Q${m(118)} ${m(26)} ${m(110)} ${m(18)}" fill="none" stroke="${FARGE.bla}" stroke-width="7" stroke-opacity=".45"/>`; s += L(m(20), m(60), m(84), m(60), { b: 2.6 }) + L(m(20), m(60), m(20), m(12), { b: 2.6 }) + L(m(84), m(60), m(130), m(66), { b: 2.6 }); [[20, 60, "trykkeriet", "start", 3, 6], [84, 60, "skolen", "middle", 0, 7], [20, 12, "kaia", "start", 3, 1.5]].forEach(([x, y, t, a, dx, dy]) => { s += C(m(x), m(y), 5, "rod") + H(m(x + dx), m(y + dy), t, { a }); }); s += H(m(100), m(9), "fjorden", { s: 15.5 }); return s + `<rect x="1" y="1" width="${m(130) - 2}" height="${m(78) - 2}" fill="none" stroke="${K}" stroke-width="1.6"/>` + H(m(127), m(75), "1 : 20 000", { a: "end" }); }, "Kart over Elvestrand i målestokk 1 : 20 000. Fra trykkeriet er det 64 mm til skolen og 48 mm til kaia");
 // Scenen i plan og fra siden, 1 : 50. 3600 x 2400 mm er 72 x 48 mm
@@ -40,7 +40,7 @@ BOKER["matte-2p"].mer = [...(BOKER["matte-2p"].mer || []), () => [
         D`Fra kart til virkelighet ganger vi: $64\text{ mm}\cdot 20\,000=1\,280\,000$ mm.`,
         D`Gjør om: $1\,280\,000$ mm $=1\,280$ m, for det er 1 000 mm i en meter.`,
         D`Det er omtrent 1,3 km. Rimelig? Ja, 1 cm er 200 m, og 6,4 cm er litt over 6 slike.`] },
-      { regel: D`$$\text{virkelighet}=\text{tegning}\cdot\text{målestokktallet}$$
+      { regel: D`**virkelighet = tegning · målestokktallet**
 
         $$\text{tegning}=\frac{\text{virkelighet}}{\text{målestokktallet}}$$
 
@@ -67,7 +67,7 @@ BOKER["matte-2p"].mer = [...(BOKER["matte-2p"].mer || []), () => [
         D`Volum: $0,8\cdot 25^3=0,8\cdot 15\,625=12\,500$ liter $=12,5$ m³.`] },
       { feil: D`Tomta er 6 cm² på et kart i 1 : 1 000. Da er den $6\cdot 1\,000=6\,000$ cm², altså 0,6 m².`, rett: D`Svaret avslører seg selv, for ingen selger 0,6 m². Arealet skal ganges med $1\,000^2$: $6\cdot 1\,000\,000=6\,000\,000$ cm² $=600$ m². Eller gjør det slik: 1 cm er 10 m, så 1 cm² er $10\cdot 10=100$ m².` },
       D`Den siste måten er ofte tryggest. Gjør først om 1 cm på kartet til meter, og tenk så på hva én rute på 1 cm² er i virkeligheten.`,
-      { tenk: D`En pizza med diameter 40 cm koster 260 kr, og en med diameter 30 cm koster 170 kr. Hvilken gir mest for pengene?`, svar: D`Lengdefaktoren er $\frac{40}{30}\approx 1,33$ og arealfaktoren $1,33^2\approx 1,78$. Prisfaktoren er $\frac{260}{170}\approx 1,53$. Du får 78 % mer pizza for 53 % mer penger, så den store er billigst per bit.` }
+      { tenk: D`En pizza med diameter 40 cm koster 260 kr, og en med diameter 30 cm koster 170 kr. Hvilken gir mest for pengene?`, svar: D`Lengdefaktoren er $\frac{40}{30}\approx 1,33$ og arealfaktoren $\left(\frac{40}{30}\right)^2\approx 1,78$. Prisfaktoren er $\frac{260}{170}\approx 1,53$. Du får 78 % mer pizza for 53 % mer penger, så den store er billigst per bit.` }
     ], oppg: [
       O(1, D`Et kart har målestokk 1 : 50 000. Hvor langt er: a) 1 cm b) 7 cm c) 2,5 mm?`, D`a) 500 m b) 3,5 km c) 125 m`),
       O(1, D`Du skal tegne en hage på 18 m × 12 m i målestokk 1 : 200. Hvor lange blir sidene på arket?`, D`9 cm og 6 cm`),
@@ -146,7 +146,7 @@ BOKER["matte-2p"].mer = [...(BOKER["matte-2p"].mer || []), () => [
       ### Trappa
       En trapp som er feil med en centimeter, merker du i knærne. **Opptrinnet** er høyden på hvert trinn, og **inntrinnet** er dybden du setter foten på. Veiledningen til byggteknisk forskrift (TEK17) har en formel for trapper som er gode å gå i:
 
-      $$2\cdot\text{opptrinn}+1\cdot\text{inntrinn}=620\text{ mm}\;\pm\;20\text{ mm}$$
+      **2 · opptrinn + 1 · inntrinn = 620 mm ± 20 mm**
 
       620 mm er omtrent lengden på et vanlig skritt.`,
       { eks: D`Høyden fra kjelleren til trykkeriet er 2 700 mm. Foreslå en trapp, og finn hvor lang den blir.`, los: [

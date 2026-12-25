@@ -142,7 +142,7 @@ En kontroll som **ladningsbalansen** koster ingenting. Den bruker tall du allere
     { tenk: "Kan ikke Yonas bare ha regnet feil på sulfatet? Hvor mye måtte sulfattallet vært for at regnskapet gikk opp uten et ukjent ion?", svar: "Da måtte det vært 63 : 2 = 32 mmol/L, eller 3,0 g/L. De målte 4,37 g/L, og rapporten sier 4,42. To uavhengige målinger er enige. Da må feilen ligge på den andre siden." }
   ], oppg: [
     { grad: 1, sp: "Hvorfor tørker du bunnfallet helt til to veiinger er like?", svar: "Da vet du at alt vannet er borte. Ellers veier du vann og får for høyt svar." },
-    { grad: 1, sp: "Hvilket ion kan du bruke for å felle ut\na) klorid?\nb) sulfat?\nc) karbonat?", svar: "a) Ag⁺. b) Ba²⁺. c) Ca²⁺ (eller Ba²⁺)." },
+    { grad: 1, sp: "Hvilket ion kan du bruke for å felle ut:\na) klorid?\nb) sulfat?\nc) karbonat?", svar: "a) Ag⁺. b) Ba²⁺. c) Ca²⁺ (eller Ba²⁺)." },
     { grad: 2, sp: "5,00 mL sjøvann gir 0,391 g AgCl. Finn konsentrasjonen av klorid i mol/L og g/L.", svar: "0,391 : 143,32 = 2,73 mmol. c = 0,546 mol/L. 0,546 · 35,45 = 19,3 g/L." },
     { grad: 2, sp: "2,465 g MgSO₄·xH₂O blir til 1,204 g når det varmes. Finn x.", svar: "Vann: 1,261 g = 0,0700 mol. MgSO₄: 1,204 : 120,37 = 0,01000 mol. x = 7." },
     { grad: 3, sp: "Tenk deg at Reidun hadde veid bunnfallet etter én time (0,3124 g).\na) Hvilken sulfatkonsentrasjon ville hun fått?\nb) Hvor stor ble feilen i prosent?\nc) Er dette en tilfeldig eller en systematisk feil?", svar: "a) 0,3124 : 233,39 : 0,0250 = 53,5 mmol/L. b) 18 %. c) Systematisk: Vann gjør alltid svaret for høyt." },
@@ -177,7 +177,7 @@ Først lager de en **standardkurve**: fem løsninger der de vet konsentrasjonen,
     { feil: "Absorbansen er 1,9 og standardkurven slutter på 1,0, så vi forlenger linjen med linjal.", rett: "Du vet ikke at den fortsetter rett. Fortynn prøven til den havner *innenfor* de punktene du har målt, og gang opp etterpå." },
     `### Når det er enda mindre
 
-Fotometri på farger klarer jern og kobber ned til noen tideler av et milligram per liter. Folla har titusener av ganger mindre enn det du har i flaska, og da må laboratoriene lese atomene selv. I **atomabsorpsjon** sprayes prøven inn i en flamme, slik at stoffet blir til frie atomer. Lampen er laget av det grunnstoffet man leter etter. En kobberlampe sender ut nøyaktig de linjene som kobberatomer tar opp, og alt annet i vannet er usynlig for den. Andre instrumenter gjør prøven om til ioner i et svært varmt plasma og sorterer dem etter masse. De kan finne milliarddeler.
+Fotometri på farger klarer jern og kobber ned til noen tideler av et milligram per liter. Folla har nesten fire tusen ganger mindre kobber enn flaska, og da må laboratoriene lese atomene selv. I **atomabsorpsjon** sprayes prøven inn i en flamme, slik at stoffet blir til frie atomer. Lampen er laget av det grunnstoffet man leter etter. En kobberlampe sender ut nøyaktig de linjene som kobberatomer tar opp, og alt annet i vannet er usynlig for den. Andre instrumenter gjør prøven om til ioner i et svært varmt plasma og sorterer dem etter masse. De kan finne milliarddeler.
 
 Spektroskopi svarer altså på to spørsmål. **Hvor** linjene ligger, sier hva som er der. **Hvor mye** lys som er borte, sier hvor mye det er. Det første er kvalitativt og det andre kvantitativt, og det er de samme sprangene mellom energinivåer som ligger bak.`,
     { gjor: `Du trenger seks like glass, en mørk saft eller te, vann, et hvitt ark og en mobil.
@@ -191,21 +191,66 @@ Spektroskopi svarer altså på to spørsmål. **Hvor** linjene ligger, sier hva 
     { f: etikett(10), t: "Den siste linjen er fylt ut. Nå vet klassen hva som er i flaska, og hva som skal til for å gjøre noe med det." }
   ], oppg: [
     { grad: 1, sp: "En løsning er blå. Hvilken farge bør lyset i fotometeret ha?", svar: "Oransje, rundt 610 nm. Det er det stoffet tar opp." },
-    { grad: 1, sp: "Finn absorbansen når det slipper gjennom\na) 10 prosent\nb) 50 prosent\nc) 1 prosent", svar: "a) 1. b) 0,30. c) 2." },
+    { grad: 1, sp: "Finn absorbansen når det slipper gjennom:\na) 10 prosent\nb) 50 prosent\nc) 1 prosent", svar: "a) 1. b) 0,30. c) 2." },
     { grad: 2, sp: "For Cu²⁺ i vann er ε = 12 L/(mol · cm) ved 800 nm.\na) Finn A når c = 0,050 mol/L og l = 1,0 cm.\nb) Hvor mye av lyset slipper gjennom?", svar: "a) 0,60. b) T = 10⁻⁰·⁶ = 0,25, altså 25 prosent." },
     { grad: 2, sp: "En prøve er fortynnet 50 ganger og gir A = 0,455 på standardkurven A = 0,199 · c (mg/L). Hvor mye jern var det i den opprinnelige prøven?", svar: "0,455 : 0,199 = 2,29 mg/L. Ganger 50: 114 mg/L." },
     { grad: 3, sp: "Etter fire uker gir flaske B, fortynnet 250 ganger, A = 0,489.\na) Regn ut Fe²⁺ i mmol/L.\nb) Sammenlign med grafen i kapittel 8.\nc) Etter åtte uker var det 6,1 mmol/L. Hvilken absorbans ville det gitt med samme fortynning? Hvorfor valgte de 100 ganger?", svar: "a) 2,46 mg/L · 250 = 614 mg/L, altså 11,0 mmol/L. b) Det stemmer. c) 6,1 · 55,85 : 250 = 1,36 mg/L gir A = 0,27. Med 100 ganger blir den 0,68. Da er utslaget større og den relative usikkerheten mindre." },
     { grad: 3, sp: "Yonas vil måle kobberet i flaska (1,07 mmol/L) direkte, med ε = 12 L/(mol · cm) og 1 cm glass.\na) Hva blir absorbansen?\nb) Fotometeret viser ± 0,005. Hvor stor blir den relative usikkerheten?\nc) Foreslå to måter å gjøre det bedre på.", svar: "a) 0,013. b) Nesten 40 prosent. c) Lengre lysvei, eller et stoff som binder kobber og gir sterkere farge. Jernet i vannet har også farge og må fjernes først. Eller en helt annen metode, som atomabsorpsjon." },
     { grad: 4, sp: "En app lover å «måle vannkvaliteten med mobilkameraet». Du legger en teststripe på et kort og tar bilde.\na) Hva kan appen faktisk måle?\nb) Nevn tre ting som kan gi feil svar, og si hvilke som er systematiske.\nc) Hvordan kan du teste den med det du har på skolen?", svar: "a) Fargen på stripen, og bare det stripen reagerer på. b) Lyset i rommet, kameraets automatiske farger, gammel stripe, for kort ventetid. Lys og kamera gir ofte samme feil hver gang, altså systematisk. c) Lag kjente løsninger, for eksempel med ulik pH, mål dem med appen og med kalibrert utstyr, og lag en graf over forskjellen." },
     { grad: 5, sp: "Du skal finne ut om vannet i et kobberrør hjemme inneholder mer kobber om morgenen enn etter at det har rent en stund.\na) Skriv spørsmål, hypotese og begrunnelse.\nb) Velg metode. Grensen i drikkevann er 2,0 mg/L. Er fotometri av Cu²⁺ uten fargestoff godt nok?\nc) Beskriv prøvetaking, standarder, blindprøve og paralleller.\nd) Hva kan du konkludere hvis begge prøvene er under det du kan måle?", svar: "a) For eksempel: Vann som har stått, har vært lenger i kontakt med røret. b) Nei: 2,0 mg/L er 0,031 mmol/L og gir A = 0,0004. Det må et fargestoff eller et laboratorium til. c) Første glass om morgenen og etter to minutter, over flere dager, samme type flaske, blindprøve av destillert vann. d) Bare at begge er lavere enn deteksjonsgrensen. Ikke at de er like, og ikke at de er null." }
+  ] },
+  { navn: "Test deg selv", ferd: [], km: "KM6233 KM6235 KM6238", antall: 0, inn: [
+`De tre foregående delene har hver sin metode, og oppgavene der sa alltid hvilken. Her må du velge selv. Begynn med hva du *vil* vite, og hvor mye det omtrent er av det. Som regel blir det bare én metode igjen.`,
+    { tab: [["Du vil vite …", "metode", "trenger omtrent"], ["hvor mye syre eller base", "titrering", "1 mmol/L eller mer"], ["hvor mye sulfat eller klorid", "gravimetri", "nok til 0,1 g bunnfall"], ["hvor mye krystallvann", "varme og veie", "et par gram"], ["lite av et stoff med farge", "fotometri", "noen tideler mg/L"], ["svært lite av et metall", "atomabsorpsjon", "mikrogram per liter"], ["om noe *er* der", "flammeprøve, felling", "noen dråper"]] },
+    { eks: "1,000 g av et hvitt pulver er en blanding av NaCl og Na₂CO₃. Det løses til 100 mL. Hvordan finner du ut hvor mye Na₂CO₃ det er i det?", navn: "To metoder på samme pulver", los: ["**Hva skiller de to?** Karbonat er en base, og det felles av Ba²⁺. Klorid gjør ingen av delene. Da finnes det to veier.", "**Titrering:** 20,0 mL trenger 15,08 mL 0,100 mol/L HCl. $\\text{CO}_3^{2-} + 2\\,\\text{H}^+ \\rightarrow \\text{CO}_2 + \\text{H}_2\\text{O}$", "$n = \\dfrac{1{,}508}{2} = 0{,}754$ mmol i 20 mL, altså 3,77 mmol i 100 mL. Ganget med 105,99 g/mol blir det 0,400 g.", "**Indikator:** Løsningen er sur av CO₂ når alt karbonatet er brukt opp. Metyloransje passer, fenolftalein skifter for tidlig.", "**Felling:** 50,0 mL gir 0,3731 g BaCO₃. Det er 1,891 mmol, og 3,78 mmol i alt: 0,401 g.", "**Svar:** 40 masseprosent. To metoder som kan ta feil på ulike måter, er enige."] },
+    `Var de *uenige*, hadde du lært enda mer. Hadde fellingen gitt mye mer enn titreringen, kunne det vært sulfat i pulveret. Det felles også av barium, men er nesten ikke en base.
+
+### Hvilken vei går feilen?
+
+Det er lite verdt å si at noe «kan ha påvirket resultatet». Si hvilken vei.`,
+    { tab: [["Det som skjedde", "Svaret blir"], ["NaOH har stått åpent og er svakere enn etiketten sier", "for høyt"], ["Bunnfallet var ikke helt tørt", "for høyt"], ["Litt bunnfall gikk gjennom filteret", "for lavt"], ["Fingeravtrykk på glasset i fotometeret", "for høyt"], ["Kolben var våt da prøven ble tilsatt", "uendret"], ["Pipetten var våt av vann", "for lavt"]] },
+    `### To svar på samme spørsmål
+
+*«Dere fikk 0,98 mol/L, og på flasken står det 1,00. Hva gjorde dere galt?»*`,
+    { les: "Middels svar", tekst: `Vi har nok lest av feil eller sølt litt. Neste gang skal vi være mer nøye.` },
+    { les: "Godt svar", tekst: `Kanskje ingenting. Avviket er 2 prosent. Titrerløsningen er oppgitt med 1 prosent usikkerhet, og pipetten og avlesningen gir omtrent 1 til. Da er 0,98 og 1,00 samme svar innenfor det vi kan måle. Var avviket like stort og samme vei hver gang, ville jeg sett etter noe systematisk: at titrerløsningen er sterkere enn det som står, eller at vi stopper for tidlig. Det kan prøves med en ny løsning. Søl tror jeg ikke på, for da ville parallellene sprikt.` },
+    `Den første innrømmer en feil som kanskje ikke finnes. Den andre regner først, og spør etterpå. Legg merke til at den også *avviser* en forklaring, og sier hvorfor.
+
+### Fire feller
+
+- **Å glemme å gange opp.** Er prøven fortynnet 20 ganger, er svaret 20 ganger større enn det du målte.
+- **Å bruke 1 : 1 på alt.** Svovelsyre gir fra seg to protoner, og sitronsyre tre.
+- **Å forlenge standardkurven.** Du vet bare noe om området du har målt i.
+- **Å blande presis og nøyaktig.** Tre like svar kan være like gale alle tre.
+
+### Arket på veggen
+
+Oda har funnet noe i en fotnote. I rapportene står det hvor mye kobber det er i vannet *i alt*. Instrumentet sprayer prøven inn i noe så varmt at alt blir til frie atomer, og så teller det dem.
+
+«Men i elva er det jo ikke atomer», sier hun. «Noe er Cu²⁺, noe sitter på rustkorn, og noe henger fast i humus. Maskinen ser ikke forskjell.»
+
+Yonas ser på streken han satte i august, under **(aq)**. Så skriver han et nytt spørsmål på arket: **Hvor mye av kobberet er løst og fritt?**
+
+Det er ikke en forklaring. Det er noe bedre, for nå vet de hva de skal lete etter.`
+  ], oppg: [
+    { grad: 1, sp: "Skriv hva du måler i:\na) en volumetrisk titrering\nb) en gravimetrisk titrering\nc) en gravimetrisk analyse\nd) fotometri", svar: "a) Volumet av titrerløsningen. b) Massen av titrerløsningen. c) Massen av et bunnfall eller et massetap. d) Hvor mye lys som blir tatt opp." },
+    { grad: 2, sp: "Velg metode, og begrunn med én setning:\na) hvor mye syre det er i en flaske eplejuice\nb) hvor mye krystallvann det er i et salt\nc) hvor mye jern det er i drikkevann (rundt 0,1 mg/L)\nd) om det er natrium i en prøve.", svar: "a) Titrering: nok stoff og en kjent reaksjon. b) Gravimetri: varm og vei. c) Fotometri med fargestoff eller atomabsorpsjon: for lite til de andre. d) Flammeprøve: spørsmålet er bare om det er der." },
+    { grad: 2, sp: "«Vi fikk 12,31, 12,29 og 12,30 mL, så svaret er helt sikkert riktig.» Hva mangler i resonnementet?", svar: "Tallene er presise. Er titrerløsningen feil laget, eller indikatoren feil valgt, er alle tre like gale. En kontroll med en kjent prøve eller en annen metode må til." },
+    { grad: 3, sp: "20,0 mL fortynnet svovelsyre trenger 14,60 mL 0,100 mol/L NaOH. Fra en like stor prøve av den samme syren felles 0,170 g BaSO₄.\na) Regn ut konsentrasjonen på begge måter.\nb) Stemmer de overens?", svar: "a) Titrering: 1,460 mmol NaOH, 0,730 mmol syre, 0,0365 mol/L. Felling: 0,170 : 233,39 = 0,728 mmol, 0,0364 mol/L. b) Ja, forskjellen er 0,2 prosent. To metoder med ulike feil gir samme svar, og det er et sterkt argument." },
+    { grad: 3, sp: "En gruppe skal titrere eddik og har glemt å fortynne. De bruker 5,00 mL eddik (1,2 mol/L) og 0,100 mol/L NaOH i en byrette på 50 mL.\na) Hva går galt?\nb) Hva gjør de?", svar: "a) 6,0 mmol syre trenger 60 mL, og byretten er tom før de er i mål. b) Fortynne eddiken ti eller tjue ganger i målekolbe, eller bruke sterkere base." },
+    { grad: 4, sp: "Hvorfor måtte prøven fra flaska kokes med peroksid før titreringen? Forklar med kunnskap fra kapittel 8 og 9.", svar: "Fe²⁺ oksideres svært sakte i surt vann (høy aktiveringsenergi). Ved pH 8,3 går det raskere, men fortsatt sakte nok til at pH synker mens man venter. Fe³⁺ feller ut med en gang og gir fra seg H⁺. Med alt som Fe³⁺ blir endepunktet stabilt." },
+    { grad: 5, sp: "Du får en flaske med ukjent innhold: klart, fargeløst vann med pH 3,2. Du har titrerutstyr, sølvnitrat, bariumklorid, en vekt og en flamme til flammeprøve.\na) Lag en rekkefølge for undersøkelsene, og begrunn den. Tenk på hvor mye av prøven hver av dem bruker.\nb) Hvordan kan ladningsbalansen brukes til slutt?\nc) Hva kan du ikke finne ut med dette utstyret?", svar: "a) Først det som bruker minst: flammeprøve med noen dråper. Så prøvene med Ag⁺ og Ba²⁺ i små mengder, for å se hvilke anioner som er der. Deretter titrering, og til slutt gravimetri på det anionet du fant. b) Summen av plussladningene du kjenner, skal være lik summen av minusladningene. Er den ikke det, mangler det et ion. c) For eksempel metaller i små mengder, stoffer uten ladning, og hvilken syre det er hvis den er svak." }
   ] }
   ],
   sam: [
-    "Velg metode, og begrunn med én setning: a) hvor mye syre det er i en flaske eplejuice, b) hvor mye krystallvann det er i et salt, c) hvor mye jern det er i drikkevann (rundt 0,1 mg/L), d) om det er natrium i en prøve. || a) Titrering: nok stoff og en kjent reaksjon. b) Gravimetri: varm og vei. c) Fotometri med fargestoff eller atomabsorpsjon: for lite til de andre. d) Flammeprøve: spørsmålet er bare om det er der.",
-    "20,0 mL fortynnet svovelsyre trenger 14,60 mL 0,100 mol/L NaOH. Fra en like stor prøve av den samme syren felles 0,170 g BaSO₄. a) Regn ut konsentrasjonen på begge måter. b) Stemmer de overens? || a) Titrering: 1,460 mmol NaOH, 0,730 mmol syre, 0,0365 mol/L. Felling: 0,170 : 233,39 = 0,728 mmol, 0,0364 mol/L. b) Ja, forskjellen er 0,2 prosent. To metoder med ulike feil gir samme svar, og det er et sterkt argument.",
-    "«Vi fikk 12,31, 12,29 og 12,30 mL, så svaret er helt sikkert riktig.» Hva mangler i resonnementet? || Tallene er presise. Er titrerløsningen feil laget, eller indikatoren feil valgt, er alle tre like gale. En kontroll med en kjent prøve eller en annen metode må til.",
-    "Hvorfor måtte prøven fra flaska kokes med peroksid før titreringen? Forklar med kunnskap fra kapittel 8 og 9. || Fe²⁺ oksideres svært sakte i surt vann (høy aktiveringsenergi). Ved pH 8,3 går det raskere, men fortsatt sakte nok til at pH synker mens man venter. Fe³⁺ feller ut med en gang og gir fra seg H⁺. Med alt som Fe³⁺ blir endepunktet stabilt.",
-    "En gruppe skal titrere eddik og har glemt å fortynne. De bruker 5,00 mL eddik (1,2 mol/L) og 0,100 mol/L NaOH i en byrette på 50 mL. a) Hva går galt? b) Hva gjør de? || a) 6,0 mmol syre trenger 60 mL, og byretten er tom før de er i mål. b) Fortynne eddiken ti eller tjue ganger i målekolbe, eller bruke sterkere base."
+"**Titrering:** $n = cV$ for den kjente løsningen, så likningen, så prøven. Husk fortynningen.",
+    "**Ekvivalenspunktet** er der mengdene stemmer. **Endepunktet** er der fargen skifter.",
+    "Med svak syre er ekvivalenspunktet over pH 7. Velg indikator etter det.",
+    "**Gravimetri:** felle, filtrere, vaske, tørke til konstant masse, veie. Gå alltid veien om stoffmengden.",
+    "**Fotometri:** $A = -\\lg T$ og $A = \\varepsilon c l$. Lag standardkurve, og fortynn til du havner innenfor den.",
+    "En **blindprøve** har alt unntatt det du leter etter.",
+    "**Ladningsbalansen** kan avsløre ioner ingen har målt.",
+    "En feilkilde skal ha et navn, en retning og en størrelse. Like svar er **presise**, men ikke nødvendigvis **nøyaktige**."
   ],
   samf: fig(640, 300, [["titrering", "dropp til alt har reagert", "n = c · V, eller n = c · m", LYSROD], ["felling", "felle, filtrere, tørke, veie", "gram → mol → mol ion → gram", LYSGRA], ["fotometri", "A = ε · c · l", "les av på en standardkurve", LYSGRONN], ["balanse", "pluss skal være lik minus", "avslører ioner du ikke målte", LYSBLA], ["flaska", "65 ± 1 mmol OH⁻ per liter", "tjue ganger det pH viser", "#f3d3b8"]].map(([a, c, d, f], i) => { const y = 2 + i * 60; return R(2, y, 122, 52, f, 6, 2) + TX(63, y + 33, a, { s: 20, f: MORK }) + TX(140, y + 22, c, { s: 19, a: "start" }) + TX(140, y + 46, d, { s: 18, a: "start", v: 500 }); }).join(""), "Oppsummering av kapitlet: titrering, felling, fotometri, ladningsbalanse og resultatet for flaska")
 }

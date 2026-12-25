@@ -289,9 +289,13 @@ bok("matte-2p", { navn: "Matematikk 2P", under: "Stemmer det?", fag: ["matte"], 
   { navn: "Vekstfaktor", ferd: ["m12p-vekst"], antall: [1, 1, 0, 1, 0], inn: [
       D`Øker en pris med 10 %, betaler du alt du betalte før (100 %), og 10 % til. Det er 110 %, eller 1,10 ganger så mye. Synker prisen med 15 %, er det 85 % igjen, og du betaler 0,85 ganger så mye. Tallet vi ganger med, heter **vekstfaktoren**. Den er større enn 1 når noe vokser, og mindre enn 1 når noe minker.`,
       { tab: [["Endring", "Det du har igjen", "Vekstfaktor"], ["10 % opp", "110 %", "1,10"], ["3,3 % opp", "103,3 %", "1,033"], ["15 % ned", "85 %", "0,85"], ["0,5 % ned", "99,5 %", "0,995"], ["100 % opp", "200 %", "2"]], t: "Hundre prosent opp er en dobling. Hundre prosent ned er ingenting igjen." },
-      { regel: D`$$\text{vekstfaktor}=1+\frac{p}{100}\quad\text{når noe øker med }p\,\%$$
+      { regel: D`Når noe **øker** med $p$ %:
 
-        $$\text{vekstfaktor}=1-\frac{p}{100}\quad\text{når noe minker med }p\,\%$$
+        $$\text{vekstfaktor}=1+\frac{p}{100}$$
+
+        Når noe **minker** med $p$ %:
+
+        $$\text{vekstfaktor}=1-\frac{p}{100}$$
 
         Ny verdi er gammel verdi **ganger** vekstfaktoren. Gammel verdi er ny verdi **delt på** vekstfaktoren.`, navn: "Vekstfaktor" },
       { eks: D`Finn prisene: a) Husleia på 8 500 kr øker med 3,3 %. Hva blir den nye? b) En jakke koster 1 020 kr etter 15 % avslag. Hva kostet den før?`, los: [
@@ -308,9 +312,9 @@ bok("matte-2p", { navn: "Matematikk 2P", under: "Stemmer det?", fag: ["matte"], 
 
       Eldbjørg skrev noe i den lille boka si.
 
-      Nasrin tok kalkulatoren. For hver episode ble tallet omtrent 1,1 ganger så stort, og den neste økningen regnes av det *nye*, større tallet. Da må faktorene ganges:
+      Nasrin tok kalkulatoren. For hver episode ble tallet omtrent 1,1 ganger så stort, og den neste økningen regnes av det *nye*, større tallet. Da må de sju faktorene ganges:
 
-      $$1,1\cdot 1,1\cdot 1,1\cdot 1,1\cdot 1,1\cdot 1,1\cdot 1,1=1,1^7\approx 1,949$$
+      $$1,1\cdot 1,1\cdot\ldots\cdot 1,1=1,1^7\approx 1,949$$
 
       Det er 94,9 % mer, ikke 70 %. Nesten en dobling.`,
       { f: stang([{ navn: "Start", d: [[200, "200 kr", "bla"]] }, { navn: "20 % opp", d: [[200, "200 kr", "bla"], [40, "40", "oransje"]] }, { navn: "20 % ned", d: [[192, "192 kr", "bla"], [48, "48", "none"]] }], { b: 470, hele: 250, alt: "Tre stenger. Start: 200 kr. 20 prosent opp: 200 pluss 40 kr. 20 prosent ned: 48 kr forsvinner av 240 kr, og det er 192 kr igjen" }), t: D`20 % opp og så 20 % ned gir ikke det du begynte med. Nedgangen regnes av 240 kr, og derfor er den større enn økningen.` },
@@ -326,7 +330,9 @@ bok("matte-2p", { navn: "Matematikk 2P", under: "Stemmer det?", fag: ["matte"], 
       D`### Den gjennomsnittlige endringen
       Fra 520 til 1 013 nedlastinger er det sju steg. Økningen var ikke helt lik hver gang: 10,6 %, 9,0 %, 10,7 % og så videre. Hvilken *fast* vekstfaktor ville gitt samme resultat? Kall den $b$. Da er
 
-      $$520\cdot b^7=1\,013\qquad\text{og}\qquad b^7=\frac{1\,013}{520}\approx 1,948$$
+      $$520\cdot b^7=1\,013$$
+
+      $$b^7=\frac{1\,013}{520}\approx 1,948$$
 
       Vi leter etter tallet som ganget med seg selv sju ganger blir 1,948. Det er sjuenderota: $b=\sqrt[7]{1,948}\approx 1,100$. Den gjennomsnittlige veksten var 10,0 % per episode. Så langt har Tarjei rett.`,
       { regel: D`Går en verdi fra $A$ til $B$ på $n$ perioder, er den gjennomsnittlige vekstfaktoren
@@ -421,7 +427,7 @@ bok("matte-2p", { navn: "Matematikk 2P", under: "Stemmer det?", fag: ["matte"], 
         D`Etter to: $65\cdot 0,95+8=61,75+8=69,75\approx 70$.`,
         D`Etter tre: $69,75\cdot 0,95+8\approx 74,3$, altså 74.`,
         D`Rund av når du svarer, men regn videre med det tallet du har på kalkulatoren.`] },
-      { regel: D`$$\text{ny verdi}=\text{gammel verdi}\cdot\text{vekstfaktor}\pm\text{fast endring}$$
+      { regel: D`**ny verdi = gammel verdi · vekstfaktor ± fast endring**
 
         Regelen er den samme i hver runde. Det er bare den gamle verdien som er ny.`, navn: "En stegvis modell" },
       D`### Regnearket gjør det samme
@@ -432,10 +438,10 @@ bok("matte-2p", { navn: "Matematikk 2P", under: "Stemmer det?", fag: ["matte"], 
       ### Når står det stille?
       Etter ett år er det 106 medlemmer, etter to år 131 og etter tre år 144. Det går saktere og saktere. Hvorfor? Jo flere medlemmer, jo flere er de 5 prosentene som slutter. Til slutt slutter like mange som det kommer til:
 
-      $$0,05\cdot x=8\qquad\text{gir}\qquad x=\frac{8}{0,05}=160$$
+      $$0,05x=8\quad\text{gir}\quad x=\frac{8}{0,05}=160$$
 
       Ved 160 medlemmer slutter 8 og kommer 8. Tallet kan ikke vokse forbi det, uansett hvor lenge de holder på, så lenge de to tallene er de samme.`,
-      { f: kurve([["fra 60", Array.from({ length: 13 }, (_, i) => [i * 4, 160 - 100 * .95 ** (i * 4)]), "bla"], ["fra 240", Array.from({ length: 13 }, (_, i) => [i * 4, 160 + 80 * .95 ** (i * 4)]), "oransje"]], { x: [0, 48], y: [0, 250], steg: 12, stegY: 50, b: 460, h: 250, enhet: "medlemmer", visX: t => t + " mnd" }), t: "Begynner de over 160, synker tallet. Begynner de under, stiger det. Begge nærmer seg 160." },
+      { f: kurve([["fra 60", Array.from({ length: 13 }, (_, i) => [i * 4, 160 - 100 * .95 ** (i * 4)]), "bla", 0, [17, 92]], ["fra 240", Array.from({ length: 13 }, (_, i) => [i * 4, 160 + 80 * .95 ** (i * 4)]), "oransje", 0, [13, 218]]], { x: [0, 48], y: [0, 250], steg: 12, stegY: 50, b: 460, h: 250, enhet: "medlemmer", navnVed: "inne", visX: t => t + " mnd" }), t: "Begynner de over 160, synker tallet. Begynner de under, stiger det. Begge nærmer seg 160." },
       { eks: D`I Storvatnet ved Elvestrand er det 2 400 ørreter. Bestanden vokser med 8 % i året, og jeger- og fiskerforeningen vil selge fiskekort slik at det blir tatt opp like mange hvert år. a) Hva skjer hvis de tar opp 260? b) Hvor mange kan de ta opp uten at bestanden synker?`, los: [
         D`a) Etter ett år: $2\,400\cdot 1,08-260=2\,332$. Etter to: $2\,332\cdot 1,08-260\approx 2\,259$. Bestanden synker, og den synker mer for hvert år: først med 68, så med 73.`,
         D`Etter 12 år er den på 1 110. Da er veksten bare 89 fisk i året, og de tar fortsatt 260.`,
@@ -494,7 +500,9 @@ bok("matte-2p", { navn: "Matematikk 2P", under: "Stemmer det?", fag: ["matte"], 
   { navn: "Dommen, og test deg selv", km: "KM447", inn: [
       D`Den første episoden i vårsesongen ble tatt opp torsdag 15. januar. Fra da av telte de på nytt, så den heter episode 1. Nasrin hadde regnet ut når modellen når hele Norge. Ved nyttår 2026 bodde det 5 627 400 mennesker her (kilde: SSB). Hun prøvde seg fram fra den siste episoden i høst:
 
-      $$1\,013\cdot 1,1^{90}\approx 5\,380\,000\qquad 1\,013\cdot 1,1^{91}\approx 5\,920\,000$$
+      $$1\,013\cdot 1,1^{90}\approx 5\,380\,000$$
+
+      $$1\,013\cdot 1,1^{91}\approx 5\,920\,000$$
 
       Regnestykket til Tarjei stemte altså. Med en episode hver fjortende dag fra 15. januar kommer nummer 99 torsdag 28. juni 2029, og da hører alle på, også spedbarna. «Og to uker etter?» spurte Eldbjørg. Jon Isak tastet: 6,5 millioner. Det er nesten 900 000 flere enn det finnes folk.`,
       { les: "To stempler", tekst: D`Nasrin holdt det ene stempelet. «Tallene fra i høst er riktige. Ti prosent er riktig. Regnestykket er riktig. *Stemmer*.»
