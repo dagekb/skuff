@@ -357,6 +357,8 @@ bok("matte-1t", { navn: "Matte 1T", under: "Teoretisk matematikk for VG1", fag: 
   { navn: "Test deg selv", km: "KM12756 KM12764", inn: [
       D`Hvert kapittel slutter med et blandet oppgavesett. Her får du ikke vite hvilken regel som passer, og det er en egen ferdighet å se det selv. Slik er det på prøver og eksamen også. Der er det vanlig med en del uten hjelpemidler og en del med. Derfor er oppgavene merket.
 
+      Fra og med våren 2027 er datamaskin ikke lov på noen av delene av eksamen i matematikk på videregående. På delen med hjelpemidler kan du ha egne notater på papir, trykte hjelpemidler og en enkel vitenskapelig kalkulator, men ikke en som tegner grafer eller løser likninger (Udir, desember 2026). Digitale verktøy er fortsatt en del av faget, og du bruker dem gjennom året. Reglene kan bli endret, så sjekk udir.no det året du har faget.
+
       ### Hvordan se hva du skal gjøre
       Mange oppgaver med potenser og røtter ser vanskelige ut fordi det skjer flere ting på en gang. Still disse spørsmålene i rekkefølge:
 
