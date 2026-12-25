@@ -59,7 +59,7 @@ BOKER["religion"].mer = [...(BOKER["religion"].mer || []), () => [
 
     Ludwig **Feuerbach** (1841) mente at mennesket tar det beste i seg selv, kjærlighet, klokskap og styrke, og plasserer det i himmelen. Så kneler det for det. Dette kalles **projeksjon**. Målet hans var å hente det ned igjen.
 
-    Karl **Marx** (1844) var enig, men synes Feuerbach stanset for tidlig. *Hvorfor* trenger folk en himmel?`,
+    Karl **Marx** (1844) var enig, men syntes Feuerbach stanset for tidlig. *Hvorfor* trenger folk en himmel?`,
     { les: "Marx om religionen", tekst: "Den religiøse nøden er både et uttrykk for den virkelige nøden og en protest mot den. Religionen er den trengte skapningens sukk, hjertet i en hjerteløs verden … Den er folkets opium.", av: "Karl Marx, 1844. Gjengitt for boka" },
     `De fleste har hørt den siste setningen. Få har hørt de foran. Opium var på den tiden først og fremst smertestillende. Marx håner ikke den som tar medisinen. Han vil fjerne det som gjør vondt. Kritikken hans er likevel hard: Den som er bedøvd, gjør ikke opprør.
 

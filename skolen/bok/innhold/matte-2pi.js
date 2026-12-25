@@ -32,7 +32,7 @@ BOKER["matte-2p"].mer = [...(BOKER["matte-2p"].mer || []), () => [
       - kan lage en **modell** og si når den slutter å gjelde
       - klarer å **vurdere** om et svar, eller en påstand, er rimelig`,
       { eks: D`En hytte ble kjøpt for 1 200 000 kr i 2015 og solgt for 1 800 000 kr i 2025. KPI var 72,6 i 2015 og 100 i 2025 (kilde: SSB). Har verdien økt mer enn prisene ellers?`, navn: "To svar på samme oppgave", f: stang([{ navn: "kjøpt 2015", d: [[1200, "1 200 000", "graa"]] }, { navn: "i 2025-kr", d: [[1653, "1 653 000", "bla"]] }, { navn: "solgt 2025", d: [[1653, "", "bla"], [147, "", "oransje"]] }], { b: 460, hele: 1900 }), los: [
-        D`**Svar A:** «$1\,800:1\,200=1,5$. $100:72,6=1,38$. Ja.»`,
+        D`**Svar A:** «$1\,800:1\,200=1,5$. $100:72,6\approx 1,38$. Ja.»`,
         D`**Svar B:** «1 200 000 kr i 2015 tilsvarer $1\,200\,000\cdot\frac{100}{72,6}\approx 1\,653\,000$ kr i 2025-kroner. Hytta ble solgt for 1 800 000 kr, altså 147 000 kr mer. $\frac{1\,800\,000}{1\,653\,000}\approx 1,09$, så verdien har økt omtrent 9 % mer enn prisene ellers. Jeg har ikke regnet med det eierne har brukt på vedlikehold. Tar vi med det, er det ikke sikkert de har tjent noe.»`] },
       D`Begge har regnet riktig. Svar A viser også at eleven vet hvilke tall som skal sammenlignes. Men leseren må gjette hva 1,5 og 1,38 er, og hvor mye mer hytta har steget. Svar B oversetter til kroner, sier hvor stor forskjellen er, og nevner hva som mangler. Det er tre setninger mer, og de viser det faget handler om.
 
@@ -307,7 +307,7 @@ BOKER["matte-2p"].mer = [...(BOKER["matte-2p"].mer || []), () => [
         D`**Oppgave 12 a):** 1 cm er 500 m. $6\cdot 500=3\,000$ m $=3$ km.`,
         D`**Oppgave 12 b):** 1 cm er 0,5 km, så 1 cm² er $0,5\cdot 0,5=0,25$ km². $8\cdot 0,25=2$ km².`,
         D`**Oppgave 13:** Skyggen er 6 ganger så lang, så masten er 6 ganger så høy: $6\cdot 1,5=9$ m.`,
-        D`**Oppgave 14:** v blir 200, 100 og 50. Etter tre runder er 50 ikke større enn 60, og programmet skriver 3. Det tar altså tre runder, eller 18 timer, før det er under 60 igjen.`] },
+        D`**Oppgave 14:** v blir 200, 100 og 50. Etter tre runder er 50 ikke større enn 60, og programmet skriver 3. Etter tre runder, altså 18 timer, er det mindre enn 60 igjen.`] },
       { feil: D`Oppgave 12 b): $8\cdot 500=4\,000$ m² $=4$ km².`, rett: D`Det er to feil i én. 1 cm² er ikke 500 m², men $500\text{ m}\cdot 500\text{ m}$. Og en kvadratkilometer er ikke tusen kvadratmeter, men en million.` },
       { tenk: D`Hvilke av oppgavene på del 1 kunne du ha kontrollert på under ett minutt?`, svar: D`Nesten alle. 1 b): $500\cdot 1,08$. 6: Sett svaret inn i likningen. 7: Regn ut begge bestillingene. 8: Prøv et tall. 13: Forholdet mellom høyde og skygge skal være 0,75 begge steder.` },
       D`### Hva sier resultatet?
@@ -315,7 +315,7 @@ BOKER["matte-2p"].mer = [...(BOKER["matte-2p"].mer || []), () => [
       { tab: [["Oppgave", "Emne", "Les om igjen"], ["1, 2", "prosent og vekstfaktor", "1A"], ["3, 5", "indeks og reallønn", "2C og 2D"], ["4", "lønn og skatt", "2A og 2B"], ["6, 7, 8", "likninger og ulikheter", "kapittel 4"], ["9, 10, 11", "statistikk", "5A, 5B og 6A"], ["12, 13", "målestokk og formlikhet", "7A og 7B"], ["14", "program", "8B"]], t: "Fra feil til øving." }
     ], oppg: [
       O(3, D`Lag to nye oppgaver av samme type som dem du fikk minst til på. Løs dem, og bytt med en annen.`, D`Her er svarene ulike. Å lage en god oppgave krever at du vet hva som er vanskelig med den.`),
-      O(4, D`En elev skrev dette på oppgave 5: «$\frac{424}{108}=3,93$ og $\frac{400}{100}=4$. Lavere.» Er det riktig tenkt? Hva mangler for at det skal være et godt svar?`, D`Ja, det er riktig. Eleven har delt lønn på indeks begge årene, og 3,93 er mindre enn 4. Det mangler en forklaring på hva tallene er, for eksempel: «Reallønna gikk fra 400 000 til omtrent 393 000 kr.»`)
+      O(4, D`En elev skrev dette på oppgave 5: «$\frac{424}{108}\approx 3,93$ og $\frac{400}{100}=4$. Lavere.» Er det riktig tenkt? Hva mangler for at det skal være et godt svar?`, D`Ja, det er riktig. Eleven har delt lønn på indeks begge årene, og 3,93 er mindre enn 4. Det mangler en forklaring på hva tallene er, for eksempel: «Reallønna gikk fra 400 000 til omtrent 393 000 kr.»`)
     ] },
 /* ---------------------------------------------------------------- 9G */
   { navn: "Løsninger til del 2", km: "KM447 KM448 KM450 KM451 KM452 KM453", inn: [
@@ -391,7 +391,7 @@ BOKER["matte-2p"].mer = [...(BOKER["matte-2p"].mer || []), () => [
         D`Kunne den ha blitt bevist hvis boka var tom? Tenk deg at 5 % av alt de sier, er galt. Sjansen for at 20 påstander på rad likevel er riktige, er $0,95^{20}\approx 0,36$.`,
         D`Det skjer altså i mer enn én av tre slike serier. En tom bok hadde bare vist at ingen hadde funnet noe *ennå*.`,
         D`Påstander med *alltid* og *aldri* kan felles av ett eneste eksempel. De kan ikke bevises med mange.`] },
-      D`«Vi har ikke rettet en eneste ting i hele høst.» Det var det Tarjei hadde sagt i januar, og han hadde ment det som et bevis. Jon Isak så bort på diagrammet fra Elvestrand Blad, der søylene ble borte etter 2011. Det var den samme setningen.
+      D`«Vi har ikke rettet en eneste ting i hele høst.» Det var det Tarjei hadde sagt i januar, og han hadde ment det som et bevis. Jon Isak så bort på diagrammet fra Elvestrand Blad, der søylene nesten ble borte etter 2011. Det var den samme setningen.
 
       ### Så få ord som mulig
       Hva skulle stå på koppen? Tarjei foreslo «nesten aldri». «Nesten er en andel», sa Nasrin. «Ti feil av hvor mange? Det har vi ikke talt.» En på det bakerste bordet ropte «som retter seg selv», og det var pent, men da måtte hele setningen skrives om. Eldbjørg tok koppen sin, den røde pennen og ett ord.`,
@@ -414,7 +414,7 @@ BOKER["matte-2p"].mer = [...(BOKER["matte-2p"].mer || []), () => [
     ], oppg: [
       O(1, D`De ti feilene fordelte seg slik: Tarjei 4, Jon Isak 4, Nasrin 1 og Eldbjørg 1. Hvor mange prosent sto Tarjei for?`, D`40 %`),
       O(2, D`Er påstandene sanne? Hvis ikke, finn ett moteksempel. a) Alle tall som kan deles på 6, kan deles på 3. b) Alle tall som kan deles på 3, kan deles på 6. c) Går en pris først opp og så ned med like mange prosent, er den aldri tilbake til start.`, D`a) Sann. b) Gal, for eksempel 9. c) Sann når prosenten er over 0: $(1+k)(1-k)=1-k^2$, og det er mindre enn 1. (Med 0 % er den gal!)`),
-      O(3, D`Den siste episoden ble lastet ned 1 312 ganger. Modellen fra høsten, $f(x)=520\cdot 1,1^x$ med $x$ som antall episoder etter den første, gir et annet tall for episode 17. Hvor mange prosent bommet modellen?`, D`$f(16)\approx 2\,389$. $\frac{2\,389-1\,312}{1\,312}\approx 0,82$. Modellen traff 82 % for høyt. Den gjaldt i høst.`),
+      O(3, D`Den siste episoden ble lastet ned 1 312 ganger. Modellen fra høsten, $f(x)=520\cdot 1,1^x$ med $x$ som antall episoder etter den første, gir et annet tall. Det var episode nummer 17 i alt. Hvor mange prosent bommet modellen?`, D`$f(16)\approx 2\,389$. $\frac{2\,389-1\,312}{1\,312}\approx 0,82$. Modellen traff 82 % for høyt. Den gjaldt i høst.`),
       O(4, D`Gå ut fra at 5 % av alt som blir sagt, er galt. Hvor mange påstander må du sjekke for at sjansen for å finne minst én feil skal være over 95 %? Prøv deg fram.`, D`Vi må ha $0,95^n<0,05$. $n=50$ gir 0,077 og $n=60$ gir 0,046. $n=58$ gir 0,051 og $n=59$ gir 0,048. Altså 59.`),
       O(5, D`Lag din egen episode. Finn en påstand med et tall i, der du bor eller i noe du leser. Finn kilden, regn etter, og rett påstanden med så få ord som mulig. Skriv til slutt hva du selv har gått ut fra, og be en annen lete etter feil i det du har gjort.`, D`Her er svarene ulike. Et godt svar har en kilde med årstall, en utregning som andre kan følge, en rettelse på få ord og minst én ting du er usikker på. Finner den andre en feil, er opplegget vellykket.`)
     ] }

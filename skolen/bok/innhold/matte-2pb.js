@@ -5,7 +5,7 @@ const { D, K, n1, tx, L, R, C, P, svg, graf, stang, kurve, akse, ark, tabell, st
 const KPI = { 1980: 20.8, 1985: 32.1, 1990: 43.5, 1995: 48.9, 2000: 54.8, 2005: 59.7, 2010: 66.9, 2015: 72.6, 2020: 81.5, 2025: 100 };
 const lonn = [[2015, 100, 100, 100], [2016, 102.5, 103.6, 98.9], [2017, 104.9, 105.5, 99.4], [2018, 108.1, 108.4, 99.7], [2019, 112.1, 110.7, 101.2], [2020, 114.5, 112.3, 102], [2021, 119.3, 116.1, 102.7], [2022, 124.8, 122.9, 101.6], [2023, 132.4, 129.6, 102.1], [2024, 139.4, 133.7, 104.3], [2025, 145.8, 137.7, 105.8]];
 // Skatten i 2026 for en lønnsmottaker uten andre fradrag
-const skatt = b => b * .076 + Math.max(0, b - Math.min(.46 * b, 95700) - 114540) * .22 + [[226100, 318300, .017], [318300, 725050, .04], [725050, 980100, .137], [980100, 1467200, .168]].reduce((s, [l, h, p]) => s + Math.max(0, Math.min(b, h) - l) * p, 0);
+const skatt = b => Math.max(0, Math.min(b * .076, (b - 99650) * .25)) + Math.max(0, b - Math.min(.46 * b, 95700) - 114540) * .22 + [[226100, 318300, .017], [318300, 725050, .04], [725050, 980100, .137], [980100, 1467200, .168]].reduce((s, [l, h, p]) => s + Math.max(0, Math.min(b, h) - l) * p, 0);
 BOKER["matte-2p"].mer = [...(BOKER["matte-2p"].mer || []), () => [
 /* ============================================================ Kapittel 2 */
 { navn: "Lønn, priser og kroneverdi", laer: [
@@ -70,8 +70,8 @@ BOKER["matte-2p"].mer = [...(BOKER["matte-2p"].mer || []), () => [
 /* ---------------------------------------------------------------- 2B */
   { navn: "Skatt og fradrag", ferd: ["m12p-skatt"], antall: [1, 1, 1, 1, 0], inn: [
       D`Skattetrekket på lønnsslippen er et forskudd. Den virkelige skatten regnes ut når året er over. Er det trukket for mye, får du penger tilbake. Er det trukket for lite, får du en regning. Skatten til en lønnsmottaker har tre deler:`,
-      { tab: [["Del", "Sats i 2026", "Regnes av"], ["Trygdeavgift", "7,6 %", "hele lønna"], ["Skatt på alminnelig inntekt", "22 %", "lønna minus fradragene"], ["Trinnskatt", "fra 1,7 %", "det som er over 226 100 kr"]], t: "Kilde: Skatteetaten. Satsene endres hvert år." },
-      D`Et **fradrag** er et beløp som trekkes fra lønna *før* skatten regnes ut. Alle lønnsmottakere får to: **minstefradraget**, som er 46 % av lønna og høyst 95 700 kr, og **personfradraget** på 114 540 kr. I tillegg får du fradrag for blant annet renter du har betalt på lån. Det som er igjen når fradragene er trukket fra, heter **alminnelig inntekt**.`,
+      { tab: [["Del", "Sats i 2026", "Regnes av"], ["Trygdeavgift", "7,6 %", "hele lønna"], ["Skatt på alminnelig inntekt", "22 %", "lønna minus fradragene"], ["Trinnskatt", "fra 1,7 %", "det som er over 226 100 kr"]], t: "Kilde: Skatteetaten. Satsene endres hvert år. Tjener du under 99 650 kr, betaler du ikke trygdeavgift." },
+      D`Et **fradrag** er et beløp som trekkes fra lønna *før* skatten regnes ut. Alle lønnsmottakere får to: **minstefradraget**, som er 46 % av lønna og høyst 95 700 kr, og **personfradraget** på 114 540 kr. I tillegg får du fradrag for blant annet renter du har betalt på lån. Det som er igjen når fradragene er trukket fra, kaller vi **alminnelig inntekt**. På skattemeldingen er tallet høyere, for der blir personfradraget trukket fra helt til slutt. Skatten blir den samme.`,
       { f: stang([{ navn: "Lønn", d: [[480, "480 000 kr", "bla"]] }, { navn: "Fordelt", d: [[95.7, "95 700", "gul"], [114.54, "114 540", "gul"], [269.76, "269 760 kr", "oransje"]] }], { b: 480, alt: "Lønn på 480 000 kr delt i minstefradrag 95 700, personfradrag 114 540 og alminnelig inntekt 269 760" }), t: "De to fradragene er gule. Bare den siste biten er det 22 % skatt på." },
       { eks: D`Thea tjener 480 000 kr i 2026 og har ingen andre fradrag. Hva betaler hun i skatt?`, los: [
         D`Trygdeavgift: $480\,000\cdot 0,076=36\,480$ kr.`,
@@ -130,7 +130,7 @@ BOKER["matte-2p"].mer = [...(BOKER["matte-2p"].mer || []), () => [
       $$\frac{100}{61,1}\approx 1,637$$
 
       Prisene har altså økt med 63,7 % siden 2006. Poeng og prosent er bare det samme når du begynner i basisåret, der indeksen er 100.`,
-      { feil: D`KPI gikk fra 94,1 i 2023 til 97,1 i 2024. Prisene steg 3 %.`, rett: D`Indeksen steg 3 *poeng*. I prosent er det $\frac{97,1}{94,1}\approx 1,032$, altså 3,2 %. Når avisene skriver at «prisveksten er 3,2 prosent», har de delt, ikke trukket fra.` },
+      { feil: D`KPI gikk fra 84,3 i 2021 til 89,2 i 2022. Prisene steg 4,9 %.`, rett: D`Indeksen steg 4,9 *poeng*. I prosent er det $\frac{89,2}{84,3}\approx 1,058$, altså 5,8 %. Da avisene skrev at «prisveksten var 5,8 prosent», hadde de delt, ikke trukket fra.` },
       D`### Slik lages en indeks
       Du kan lage din egen. Si at Jon Isak bruker penger på tre ting. For hver av dem deler vi den nye prisen på den gamle og ganger med det han brukte i basisåret.`,
       { tab: [["Vare", "Brukt i 2025", "Prisendring", "Koster i 2026"], ["Buss", "600 kr", "+5 %", "630 kr"], ["Mat ute", "900 kr", "+4 %", "936 kr"], ["Spill", "500 kr", "−10 %", "450 kr"], ["**Sum**", "**2 000 kr**", "", "**2 016 kr**"]], t: "Handlekurven til Jon Isak for én måned." },
@@ -147,7 +147,7 @@ BOKER["matte-2p"].mer = [...(BOKER["matte-2p"].mer || []), () => [
       O(3, D`Et månedskort på bussen kostet 540 kr i 2010 (KPI 66,9) og 860 kr i 2025 (KPI 100). Har prisen steget mer eller mindre enn prisene ellers?`, D`Hadde den fulgt KPI, ville den vært $540\cdot\frac{100}{66,9}\approx 807$ kr. Kortet har steget mer. Prisen økte med 59 %, og KPI med 49 %.`),
       O(3, D`En dings koster 1 500 kr både i 2015 og i 2025. Har den blitt billigere? Regn ut i 2025-kroner. (KPI 72,6 og 100.)`, D`Ja. $1\,500\cdot\frac{100}{72,6}\approx 2\,066$ kr i 2025-kroner. Realprisen har sunket med omtrent 27 %.`),
       O(4, D`Lag din egen indeks: Skriv ned tre ting du bruker penger på i en måned, og hva du bruker på hver. Anta at den største posten blir 8 % dyrere og de andre 2 % dyrere. Hva blir indeksen? Forklar hvorfor den ikke blir 104.`, D`Svarene er ulike. For eksempel 1 000, 300 og 200 kr. De blir $1\,080+306+204=1\,590$ kr, og $\frac{1\,590}{1\,500}\cdot 100=106$. Snittet av 8, 2 og 2 er 4, men den største posten teller mest, så indeksen blir høyere enn 104.`),
-      O(5, D`I den gamle serien fra SSB var 2015 basisår. Da var KPI 100 i 2015 og 137,7 i 2025. I den nye er tallene 72,6 og 100. Vis at de to seriene sier det samme om prisveksten. Finn KPI for 2020 i den gamle serien når den er 81,5 i den nye.`, D`$\frac{137,7}{100}=1,377$ og $\frac{100}{72,6}\approx 1,377$. Forholdet er det samme. For 2020: $\frac{81,5}{72,6}\cdot 100\approx 112,3$.`)
+      O(5, D`I den gamle serien fra SSB var 2015 basisår. Da var KPI 100 i 2015 og 137,7 i 2025. I den nye er tallene 72,6 og 100. Vis at de to seriene sier det samme om prisveksten. Finn KPI for 2020 i den gamle serien når den er 81,5 i den nye.`, D`$\frac{137,7}{100}=1,377$ og $\frac{100}{72,6}\approx 1,377$. Forholdet er det samme. For 2020: $\frac{81,5}{72,6}\cdot 100\approx 112,3$. (Hos SSB sto det 112,2. Forskjellen kommer av at tallene i den nye serien er rundet av.)`)
     ] },
 /* ---------------------------------------------------------------- 2D */
   { navn: "Kroneverdi og reallønn", ferd: ["m12p-kroneverdi"], antall: 1, inn: [
@@ -212,7 +212,7 @@ BOKER["matte-2p"].mer = [...(BOKER["matte-2p"].mer || []), () => [
       { eks: D`«Jeg tjente 400 000 kr i 2010 og 560 000 kr i 2025, så jeg har fått det 40 prosent bedre.» KPI var 66,9 i 2010 og 100 i 2025. Rett påstanden.`, navn: "Samme type påstand", los: [
         D`Den nominelle lønna er ganget med $\frac{560\,000}{400\,000}=1,40$. Den delen stemmer.`,
         D`Prisene er ganget med $\frac{100}{66,9}\approx 1,495$. De har altså steget mer enn lønna.`,
-        D`Kjøpekraften er ganget med $\frac{1,40}{1,495}\approx 0,937$. Den har sunket med 6,3 %.`,
+        D`Kjøpekraften er ganget med $\frac{1,40}{1,495}\approx 0,936$. Den har sunket med 6,4 %.`,
         D`Rettet: «Jeg tjente 400 000 kr i 2010 og 560 000 kr i 2025, så jeg kan kjøpe 6 prosent mindre.» Her endte regnestykket på motsatt side av null.`] },
       D`### Test deg selv
       Oppgavene er blandet. Spør deg selv hver gang: Er dette kroner fra samme år? Er det før eller etter skatt? Er tallet et poeng, en prosent eller et beløp? Klarer du å svare på de tre, er selve regningen den enkle delen av oppgaven. Skriv alltid årstallet ved siden av beløpet, så ser du fort hvilke tall som hører sammen.`,

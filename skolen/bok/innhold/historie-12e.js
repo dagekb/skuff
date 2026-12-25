@@ -120,12 +120,12 @@ BOKER["historie-12"].mer = [...(BOKER["historie-12"].mer || []), () => [
     `Seks mil i luftlinje fra Lendbreen, på den andre siden av breene, ligger Jostedalen. Da folk kom dit etter svartedauden, forteller sagnet, var gårdene tomme. Dyrene gikk løse. Det eneste levende mennesket var ei lita jente, så sky at hun flyktet som en fugl. Til slutt fikk de fanget henne, og de kalte henne Rypa. Hun vokste opp, giftet seg og ble stammor til en slekt som fortsatt bærer navnet.
 
     Det er vanskelig å glemme henne. Nettopp derfor må vi se nærmere på hvem som har fortalt om henne, og når.`,
-    { tab: [["År", "Kilde", "Hva står det?"], ["1349", "Ingen fra dalen", "Ingenting"], ["1596", "Skatteliste", "Folk bor i dalen igjen"], ["1664", "Dokument om dalen", "Dalen var før «kongens øde mark»"], ["1695", "Tysk lærebok i geografi", "Det finnes en «rypeslekt» i Jostedalen"], ["1833", "Andreas Faye, «Norske Sagn»", "Hele fortellingen, på trykk"]], t: "Sporene etter Jostedalsrypa, i rekkefølge." },
+    { tab: [["År", "Kilde", "Hva står det?"], ["1349", "Ingen fra dalen", "Ingenting"], ["1596", "Skatteliste", "Folk bor i dalen igjen"], ["1664", "Dokument om dalen", "Dalen var før «kongens øde mark»"], ["1695", "Tysk lærebok i geografi", "Det finnes en «rypeslekt» i Jostedalen"], ["1715", "Første nedskrift", "Sagnet om jenta"], ["1833", "Andreas Faye, «Norske Sagn»", "Sagnet blir kjent i hele landet"]], t: "Sporene etter Jostedalsrypa, i rekkefølge." },
     `### Hva taler for?
     Dalen var trolig virkelig folketom en tid. Den dukker ikke opp i kildene etter 1350 før på slutten av 1500-tallet. Og slekten fantes. Sagnet har altså rett i to ting: Folk ble borte, og en familie hadde et uvanlig navn.
 
     ### Hva taler mot?
-    Fra pesten til den første omtalen av slekten går det 346 år. Det er omtrent like langt som fra 1680 til i dag. Tenk etter hva *din* familie forteller om 1680. De fleste familier kan si noe om besteforeldrene til besteforeldrene, og så blir det stille.
+    Fra pesten til den første omtalen av slekten går det 346 år, og sagnet selv ble først skrevet ned i 1715. Det er omtrent like langt som fra 1680 til i dag. Tenk etter hva *din* familie forteller om 1680. De fleste familier kan si noe om besteforeldrene til besteforeldrene, og så blir det stille.
 
     Samme historie, om ett barn som overlever alene, fortelles også fra andre bygder i Sogn og ellers i Norden. Folkeminneforskere kaller det et **vandresagn**. Når en fortelling dukker opp mange steder med nytt navn hver gang, er det fortellingen som har reist, ikke jenta. Kanskje fantes navnet først, og så fikk det en forklaring.`,
     `### Hvordan blir en dal tom?

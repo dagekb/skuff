@@ -108,7 +108,7 @@ BOKER["matte-2p"].mer = [...(BOKER["matte-2p"].mer || []), () => [
       Hver kopp koster 68 kr. Da er oppstarten $2\,250-20\cdot 68=890$ kr. Metoden virker når den ene ukjente forsvinner når vi trekker fra.`,
       { f: stang([{ navn: "48 kopper", d: [[890, "890", "gul"], [1360, "20 kopper", "bla"], [1904, "28 kopper til: 1 904 kr", "oransje"]] }, { navn: "20 kopper", d: [[890, "890", "gul"], [1360, "20 kopper", "bla"]] }], { b: 480, alt: "To kvitteringer som stenger: begge har oppstart 890 og 20 kopper. Den lengste har 28 kopper til, som koster 1 904 kr" }), t: "Det som er likt på de to kvitteringene, forsvinner når vi trekker fra." },
       D`### Sett inn
-      Den metoden som alltid virker, er **innsettingsmetoden**. Du bruker den ene likningen til å skrive en ukjent ved hjelp av den andre.`,
+      En metode som alltid virker på slike par av likninger, er **innsettingsmetoden**. Du bruker den ene likningen til å skrive en ukjent ved hjelp av den andre.`,
       { regel: D`1. Løs den enkleste likningen for den ene ukjente.
         2. Sett uttrykket inn i den andre likningen. Nå er det bare én ukjent igjen.
         3. Løs, og finn den andre ukjente.
@@ -134,14 +134,14 @@ BOKER["matte-2p"].mer = [...(BOKER["matte-2p"].mer || []), () => [
       ### Når den ene ikke er en rett linje
       Metodene virker også når den ene likningen er av et annet slag. Et rektangulært bed har omkretsen 20 m og arealet 24 m². Da er $x+y=10$ og $xy=24$. Setter vi inn, får vi $x(10-x)=24$. Prøver vi oss fram, finner vi $4\cdot 6=24$ og $6\cdot 4=24$. Grafene krysser hverandre to ganger, men det er det samme bedet, bare snudd.`,
       { f: graf({ x: [0, 12], y: [0, 12], b: 380, h: 300, steg: 2, stegY: 2, xnavn: "x (m)", ynavn: "y (m)", f: [{ f: x => 10 - x, navn: "x + y = 10", navnX: 1.9, ved: -1, til: 10, farge: "bla" }, { f: x => 24 / x, navn: "xy = 24", navnX: 9.4, ved: 1, fra: 2, farge: "gronn" }], punkt: [{ x: 4, y: 6, navn: "(4, 6)", farge: "rod" }, { x: 6, y: 4, navn: "(6, 4)", farge: "rod" }] }), t: "To krysningspunkter, to løsninger av likningssettet." },
-      { tenk: D`Hvorfor er det nok med to likninger når det er to ukjente, og for lite med én?`, svar: D`Én likning gir en hel linje av mulige svar. $x+y=140$ passer med 0 og 140, 1 og 139 og så videre. Den andre likningen plukker ut det ene punktet som også passer med pengene.` }
+      { tenk: D`Hvorfor er det som regel nok med to likninger når det er to ukjente, og for lite med én?`, svar: D`Én likning gir en hel linje av mulige svar. $x+y=140$ passer med 0 og 140, 1 og 139 og så videre. Den andre likningen plukker ut det ene punktet som også passer med pengene. Bare når de to linjene er parallelle, går det ikke.` }
     ], oppg: [
       O(1, D`Sjekk om $x=5$ og $y=3$ er en løsning av likningssettet $\cases{2x+y=13 \\ x-y=1}$`, D`Nei. $2\cdot 5+3=13$ stemmer, men $5-3=2$, ikke 1. Begge må stemme.`),
       O(1, D`Løs likningssettet ved å sette inn: $\cases{y=x+4 \\ 3x+y=24}$`, D`$3x+x+4=24$ gir $x=5$ og $y=9$.`),
       O(2, D`To kaffe og tre boller koster 179 kr. To kaffe og fem boller koster 249 kr. Hva koster hver av delene?`, D`Forskjellen er to boller: 70 kr, så en bolle koster 35 kr. To kaffe koster $179-105=74$ kr, så en kaffe koster 37 kr.`),
       O(3, D`En parkeringsautomat har 86 mynter, bare tiere og tjuere. Verdien er 1 240 kr. Hvor mange er det av hver?`, D`$x+y=86$ og $10x+20y=1\,240$. $10x+20(86-x)=1\,240$ gir $x=48$. Det er 48 tiere og 38 tjuere.`),
       O(3, D`Strømavtale A koster 49 kr i måneden og 6 øre per kWh i påslag. Avtale B koster 19 kr og 10 øre per kWh. a) Sett opp to uttrykk for månedsprisen utenom selve strømmen. b) Ved hvilket forbruk koster de det samme?`, D`a) A: $49+0,06x$, B: $19+0,10x$. b) $30=0,04x$ gir $x=750$ kWh.`),
-      O(4, D`En båt kjører 24 km med strømmen på 1,5 timer og 24 km mot strømmen på 2 timer. Finn farten til båten i stille vann og farten til strømmen.`, D`Med: $b+s=16$ km/t. Mot: $b-s=12$ km/t. Legg sammen: $2b=28$, så $b=14$ km/t og $s=2$ km/t.`),
+      O(4, D`En båt kjører 24 km med strømmen på 1,5 timer og 24 km mot strømmen på 2 timer. Finn farten til båten i stille vann og farten til strømmen.`, D`Med: $b+s=16$ km/h. Mot: $b-s=12$ km/h. Legg sammen: $2b=28$, så $b=14$ km/h og $s=2$ km/t.`),
       O(4, D`En skoleklasse påstår at de solgte 60 lodd for 1 330 kr. Loddene kostet 20 kr eller 50 kr. Vis at noe er galt. Finn en salgssum i nærheten som er mulig.`, D`$20(60-y)+50y=1\,330$ gir $30y=130$ og $y\approx 4,33$. Det går ikke. Med 4 femtilapper blir det 1 320 kr, og med 5 blir det 1 350 kr.`),
       O(5, D`Lag et likningssett der løsningen er $x=12$ og $y=7$, og en tekst fra virkeligheten som passer til. La noen andre løse den, og sjekk at de finner svaret uten å spørre deg om noe.`, D`For eksempel: «19 personer reiste med buss. Voksne betalte 50 kr og barn 25 kr. Det ble 775 kr til sammen.» $x+y=19$ og $50x+25y=775$.`)
     ] },

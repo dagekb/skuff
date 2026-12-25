@@ -1,11 +1,11 @@
 /* Norsk VG2, kapittel 7: fagartikkelen (s12-fagartikkel, s12-rede-drofte, s12-litterar-artikkel, s12-tekstbinding, s12-nyansere). Se merknaden øverst i norsk-12.js. */
 {
-const { under12, kjede12, BLA12, OKER12, ROD12, GRO12, LIL12, GRA12, BRUN12, nn, p12, r12, c12, t12, ark12, boks12, avsn12, brev12, ring12, merk12, trakt12, lag12, funn12, vers12, soyler12, merket12 } = BOKER["norsk-12"].v;
+const { under12, kjede12, BLA12, OKER12, ROD12, GRO12, LIL12, GRA12, BRUN12, nn, p12, r12, c12, t12, ark12, boks12, avsn12, brev12, ring12, merk12, trakt12, lag12, funn12, vers12, soyler12, setn12 } = BOKER["norsk-12"].v;
 
 /* Avsnittet som en vekt: rede og drøfte */
 const vekt12 = (() => {
   const L = (x, t, l, f) => r12(x, 96, 236, 84, `color-mix(in srgb,${f} 17%,var(--kort))`, 7, `stroke="${f}" stroke-width="2.4"`) + t12(x + 118, 123, t, { s: 19, v: 700, f }) + l.map((q, i) => t12(x + 118, 146 + i * 21, q, { s: 17, v: 500 })).join("");
-  return ark12(640, 262, r12(150, 10, 340, 58, "color-mix(in srgb," + GRA12 + " 14%,var(--kort))", 7, `stroke="${GRA12}" stroke-width="2"`) + t12(320, 34, "Rede gjøre", { s: 19, v: 700 }) + t12(320, 56, "det leseren må vite før vi kan veie", { s: 17, v: 500 }) + p12("M320 68v18", "none", "var(--ink)", 2.5) + p12("M130 86h380M130 86v10M510 86v10", "none", "var(--ink)", 2.5) + L(12, "Argument for", ["Latteren rammer", "dommeren"], BLA12) + L(392, "Motargument", ["Latteren rammer", "også bakeren"], ROD12) + p12("M130 180v16h380v-16M320 196v12", "none", "var(--ink)", 2.5) + r12(96, 208, 448, 46, `color-mix(in srgb,${GRO12} 20%,var(--kort))`, 7, `stroke="${GRO12}" stroke-width="2.4"`) + t12(320, 237, "Avveining: Hva veier tyngst, og hvorfor?", { s: 19, v: 700, f: GRO12 }), "Redegjørelsen øverst gir leseren det som trengs. Så kommer argument for (latteren rammer dommeren) og motargument (latteren rammer også bakeren). Nederst binder avveiningen dem sammen: Hva veier tyngst, og hvorfor?");
+  return ark12(640, 262, r12(150, 10, 340, 58, "color-mix(in srgb," + GRA12 + " 14%,var(--kort))", 7, `stroke="${GRA12}" stroke-width="2"`) + t12(320, 34, "Gjøre rede for", { s: 19, v: 700 }) + t12(320, 56, "det leseren må vite før vi kan veie", { s: 17, v: 500 }) + p12("M320 68v18", "none", "var(--ink)", 2.5) + p12("M130 86h380M130 86v10M510 86v10", "none", "var(--ink)", 2.5) + L(12, "Argument for", ["Latteren rammer", "dommeren"], BLA12) + L(392, "Motargument", ["Latteren rammer", "også bakeren"], ROD12) + p12("M130 180v16h380v-16M320 196v12", "none", "var(--ink)", 2.5) + r12(96, 208, 448, 46, `color-mix(in srgb,${GRO12} 20%,var(--kort))`, 7, `stroke="${GRO12}" stroke-width="2.4"`) + t12(320, 237, "Avveining: Hva veier tyngst, og hvorfor?", { s: 19, v: 700, f: GRO12 }), "Redegjørelsen øverst gir leseren det som trengs. Så kommer argument for (latteren rammer dommeren) og motargument (latteren rammer også bakeren). Nederst binder avveiningen dem sammen: Hva veier tyngst, og hvorfor?");
 })();
 
 /* Styrken på påstander */
@@ -15,10 +15,10 @@ const styrke12 = (() => {
 })();
 
 (BOKER["norsk-12"].mer = [...(BOKER["norsk-12"].mer || []), () => [{ navn: "Bakeren", f: lag12(7), laer: ["å bygge opp en fagartikkel med tydelige avsnitt og saklig tone", "å gjøre rede for noe og drøfte noe, og å vite hvilken av delene du driver med", "å skrive en litterær tolkning med tese og belegg", "å binde setninger og avsnitt sammen", "å si akkurat så mye som du kan vise"],
-  inn: [`Noen blir straffet for det en annen har gjort. På norsk sier vi da at man *retter baker for smed*. Uttrykket kommer fra et dikt på vers. Det sto i et ukeblad i København i 1784, skrevet av en fyllesyk mann som nesten ikke hadde penger igjen.
+  inn: [`Noen blir straffet for det en annen har gjort. På norsk sier vi da at man *retter baker for smed*. Uttrykket kommer fra et dikt på vers. Det sto i et ukeblad i København i 1784, skrevet av en mann som var syk og hadde lite penger.
 
 I dette kapitlet skal du lese diktet, se to elever skrive fagartikkel om det og finne ut hvorfor den ene artikkelen er bedre. Så skal du skrive din egen.`,
-    { f: funn12(7, "Smeden og Bageren", [["Skrevet", "1784"], ["Av", "Johan Herman Wessel (1742–1785) fra Vestby"], ["Sjanger", "komisk fortelling på vers"], ["Trykt i", "Wessels eget ukeblad, *Votre Serviteur Otiosis* (omtrent: Deres tjener, dere som har tid til overs)"], ["Veien hit", "Ukebladet gikk dårlig, men diktet ble lært utenat i flere generasjoner. Uttrykket lever også hos folk som aldri har hørt om Wessel."]]) }],
+    { f: funn12(7, "Smeden og Bageren", [["Skrevet", "1784"], ["Av", "Johan Herman Wessel (1742–1785) fra Vestby"], ["Sjanger", "komisk fortelling på vers"], ["Trykt i", "Wessels eget ukeblad, *Votre Serviteur Otiosis* (omtrent: Deres tjener, dere som har tid til overs)"], ["Veien hit", "Ukebladet gikk dårlig, men diktet ble folkelesning. Uttrykket lever også hos folk som aldri har hørt om Wessel."]]) }],
   del: [
     { navn: "Et svar på noe", ferd: ["s12-fagartikkel"], km: "KM14219 KM14216", inn: [
       { les: "Smeden og Bageren, første del", av: "Johan Herman Wessel, 1784", dikt: true, tekst: `Der var en liden Bye, i Byen var en Smed,
@@ -134,12 +134,19 @@ Her er en drøfting i fire steg. Spørsmålet er: *Er diktet en kritikk av retts
       { rad: [{ f: boks12(`<p style="margin:0 0 .3em;font-weight:700;color:${OKER12}">3 Avveining</p>` + avsn12(`At presset kommer utenfra, frikjenner ham ikke. En dommer er til for å stå imot slikt. Derfor veier det første argumentet tyngst.`), { b: 300 }) }, { f: boks12(`<p style="margin:0 0 .3em;font-weight:700;color:${GRO12}">4 Konklusjon</p>` + avsn12(`Diktet kritiserer rettsvesenet, men særlig dommere som lar *nytten* avgjøre hva som er *rett*.`), { b: 300 }) }], t: "Legg merke til at konklusjonen er mer presis enn spørsmålet. Det er et godt tegn." },
       `To lister med argumenter er bare råstoff. Steg 3 er drøftingen. Du må si *hva* som veier tyngst, og *hvorfor*. Mangler det, sitter leseren igjen med en vekt uten viser.
 
-Motargumentet må være ekte. «Noen vil kanskje si at det er greit å drepe bakeren» er ikke en innvending noen kommer med. Finn heller det beste som kan sies mot deg. Klarer påstanden din det, er den verdt å skrive om.`,
+Motargumentet må være ekte. «Noen vil kanskje si at det er greit å drepe bakeren» er ikke en innvending noen kommer med. Finn heller det beste som kan sies mot deg, helst noe du selv har tenkt på og skjøvet til side. Klarer påstanden din det, er den verdt å skrive om.`,
+      `### Hvor kommer drøftingen?
+
+Det finnes to vanlige måter å bygge artikkelen på. Den ene er å gjøre rede for alt først og drøfte til slutt, slik Svar B i neste delkapittel gjør. Den er oversiktlig, og den er trygg når leseren trenger mye bakgrunn. Den andre er å drøfte underveis: Hvert avsnitt tar for seg ett trekk ved teksten, forklarer det og veier det med en gang. Den gir bedre flyt, men krever at du holder styr på hovedspørsmålet.
+
+Velg etter emnet. Skal du sammenligne to tekster, er det ofte lurt å drøfte underveis, ellers må leseren huske den første teksten altfor lenge. Skal du forklare en språkreform, trenger leseren årstallene før hun kan være med på å mene noe.
+
+Uansett bør du vise leseren når du skifter fra den ene arbeidsmåten til den andre. Ord som *for det første* og *dette viser seg i* hører til redegjørelsen. Ord som *likevel, til gjengjeld, mot dette kan man innvende* og *tyngst veier* sier at nå drøfter du.`,
       { eks: `Drøft kort: Er det borgerne eller dommeren som har mest skyld?`, los: [
         `**Argument for borgerne:** De kommer med forslaget, og de vet at bakeren er uskyldig.`,
         `**Argument for dommeren:** Han har makten, og han kunne sagt nei.`,
         `**Avvei:** Et forslag dreper ingen før noen med myndighet sier ja. Men uten borgerne hadde han dømt smeden.`,
-        `**Konkluder:** «Borgerne har skylden for ideen og dommeren for dommen. Tyngst veier dommeren, fordi hele jobben hans går ut på å stå imot akkurat slike forslag. At han kaller det <i>‘det Indfald var ei galt’</i>, viser at han ikke engang prøvde.»`] },
+        `**Konkluder:** «Borgerne har skylden for ideen og dommeren for dommen. Tyngst veier dommeren, fordi hele jobben hans går ut på å stå imot akkurat slike forslag. At han sier om forslaget at ‘det Indfald var ei galt’, viser at han ikke engang prøvde.»`] },
       { feil: `«På den ene siden er dommeren feig. På den andre siden er borgerne egoistiske. Det finnes altså mange måter å se det på.»`, rett: `De to første setningene er ikke motsetninger, og den siste gir opp. Spør: Hvilken av de to forklarer mest? Da må du velge, og da begynner drøftingen.` }
     ], oppg: [
       { grad: 2, sp: `Gjør spørsmålet drøftbart: *Hvem er hovedpersonen i «Smeden og Bageren»?*`, svar: `For eksempel: «Hvorfor får bakeren ikke en eneste replikk?» eller «I hvilken grad er bakeren hovedpersonen, når han først blir nevnt mot slutten?»` },
@@ -157,24 +164,24 @@ Wessel bruker mange virkemidler. Han bruker blant annet rim, ironi og parenteser
 Dommeren er ironisk skildret. Han later som om han tenker seg godt om, men han har bestemt seg allerede. Han sier at «det Indfald var ei galt», og det betyr at han liker ideen. [6] Han burde sagt nei.
 
 Diktet er fra opplysningstiden, og da var folk opptatt av fornuft. [7] Diktet er veldig aktuelt i dag, for det er fortsatt mye urettferdighet i verden. [8] Vi sier fortsatt «å rette baker for smed».`, ["Riktige opplysninger, men hva skal de brukes til? Drikkingen kunne vært knyttet til parentesen om kroa.", "Hva skal vi finne ut? Her mangler det viktigste.", "Hele avsnittet er handlingsreferat. To setninger er nok.", "Sitatet er løst: Det er ikke sagt hvem som snakker, eller hva det viser.", "Dette kan sies om alle dikt.", "Det beste avsnittet. Påstand, sitat og tolkning. Her er det en artikkel.", "Sant, men ikke brukt. Hva har fornuften med borgerne å gjøre?", "For bastant og for vagt på en gang. Hvem blir bakeren i dag?"], { tittel: "Svar A: Smeden og bakeren" }), t: "Eleven kan stoffet. Det som mangler, er et spørsmål som bruker det." },
-      `Se på note 6 før du leser videre. Der gjør eleven akkurat det hun skal. Hadde resten av artikkelen vært skrevet slik, ville den vært god. Det er ofte slik med middels tekster. De har ett avsnitt som vet hva det vil, og fire som venter på tur.
+      `Se på note 6 før du leser videre. Der gjør eleven akkurat det oppgaven ber om. Hadde resten av artikkelen vært skrevet slik, ville den vært god. Det er ofte slik med middels tekster. De har ett avsnitt som vet hva det vil, og fire som venter på tur.
 
 Svar B begynner der A slutter.`,
       { les: "Svar B: Den fornuftige dommen", av: "Mønstersvar, skrevet for boka", tekst: `Å rette baker for smed er å straffe den uskyldige. Uttrykket stammer fra «Smeden og Bageren» (1784), en komisk fortelling på vers av Johan Herman Wessel. En mann blir henrettet for et drap alle vet at han ikke har begått, og leseren ler. Denne artikkelen undersøker hvordan Wessel får det til, og drøfter hvem latteren rammer.
 
 Handlingen er enkel. En smed dreper en mann på kroa og tilstår. Fire borgere ber dommeren skåne ham, for byen har bare én smed. Derimot har den to bakere, og den eldste kan unnværes. Dommeren finner ingen paragraf som forbyr det, og bakeren må dø.
 
-Det morsomme ligger ikke i dette, men i hvordan det blir sagt. Alle i diktet snakker rolig og høflig. Borgerne kaller dommeren «Velviseste», og han svarer at forslaget «var ei galt». Deretter «bladrer [han] i sin Lov omhyggelig». Adverbet er lite, men viktig. Han er nøye med alt unntatt spørsmålet om hvem som har drept. Slik oppstår ironien: Ordene hører til en god dommer, mens handlingen er et mord til.
+Det morsomme ligger ikke i dette, men i hvordan det blir sagt. Alle i diktet snakker rolig og høflig. Borgerne kaller dommeren «Velviseste», og han svarer at forslaget «var ei galt». Deretter blar han «i sin Lov omhyggelig». Adverbet er ett enkelt ord, men det er viktig. Han er nøye med alt unntatt spørsmålet om hvem som har drept. Slik oppstår ironien: Ordene hører til en god dommer, mens handlingen er et mord til.
 
 Fortelleren gjør avstanden enda større. Han avbryter seg selv for å fortelle at han bare går på skikkelige kroer, og han avslutter med en moral om at man alltid bør være forberedt på døden. Moralen er sann, men den har ingenting med saken å gjøre. Bakeren døde ikke fordi han var uforberedt. Fortelleren har altså fulgt med på alt og forstått ingenting, og dermed må leseren trekke lærdommen selv.` },
-      `Stopp her et øyeblikk. Redegjørelsen er ferdig. Handlingen fikk fire setninger, og hvert virkemiddel er knyttet til noe det *gjør*. Nå begynner drøftingen.`,
+      `Stopp her et øyeblikk. Redegjørelsen er ferdig. Handlingen fikk fem korte setninger, og hvert virkemiddel er knyttet til noe det *gjør*. Nå begynner drøftingen.`,
       { les: "Svar B, siste del", av: "Mønstersvar, skrevet for boka", tekst: `Man kan se diktet som en kritikk av dumme dommere. Men dommeren er ikke dum, og det er ikke borgerne heller. De regner. Én smed og to bakere gir et klart svar dersom det eneste spørsmålet er hva byen har bruk for. Dette er interessant når vi vet at diktet er fra opplysningstida. Forfatterne på 1700-tallet ville at fornuft og nytte skulle erstatte overtro og gamle vaner. Wessel viser hva som skjer når nytten får styre alene. Da blir et menneske til en regneenhet.
 
 Mot dette kan man innvende at Wessel neppe hadde et program. Han skrev for moro skyld, og for penger, og ukebladet hans het omtrent «Til dere som har tid til overs». Det er sant at diktet ikke argumenterer. Likevel veier teksten tyngre enn hensikten. Den eneste som viser en følelse, er nemlig bakeren, som «græd Guds jammerlig». Linja kommer etter en dom full av rettsspråk, og den er helt enkel. Der slutter vitsen, om bare i to linjer.
 
 Det er trolig derfor uttrykket har overlevd. Vi bruker det når en ansatt får skylden for noe sjefen har gjort, eller når en hel klasse må sitte igjen på grunn av én. Situasjonen er sjelden livsfarlig, men mønsteret er det samme: Noen må betale, og valget faller på den det er lettest å unnvære. «Smeden og Bageren» får oss til å le av dem som velger. Så minner bakeren oss om at det er en som gråter.` },
       `### Hva er forskjellen?`,
-      { tab: [["", "Svar A", "Svar B"], ["**Spørsmål**", "«jeg skal skrive om»", "«hvordan … og hvem latteren rammer»"], ["**Handling**", "et helt avsnitt", "fire setninger"], ["**Sitat**", "står alene", "flettet inn, så forklart"], ["**Kontekst**", "nevnt", "brukt som argument"]] },
+      { tab: [["", "Svar A", "Svar B"], ["**Spørsmål**", "«jeg skal skrive om»", "«hvordan … og hvem latteren rammer»"], ["**Handling**", "en tredel av teksten", "en tidel"], ["**Sitat**", "står alene", "flettet inn, så forklart"], ["**Kontekst**", "nevnt", "brukt som argument"]] },
       `B er lengre, men det er ikke derfor den er bedre. Regn på det: A bruker en tredel av plassen på handlingen. B bruker omtrent en tidel. Plassen som blir ledig, går til drøftingen.
 
 Legg også merke til hva B *ikke* gjør. Den nevner ikke rim. Den sier ingenting om barndommen til Wessel. En fagartikkel skal ikke ha med alt du vet, bare det spørsmålet trenger. Det er vondt å stryke noe man har lest seg opp på. Gjør det likevel.`
@@ -185,7 +192,7 @@ Legg også merke til hva B *ikke* gjør. Den nevner ikke rim. Den sier ingenting
       { grad: 5, sp: `Velg ett avsnitt fra Svar A og skriv det om så det kunne stått i Svar B. Skriv deretter en kommentar på 100 ord om hva du endret, og hvorfor.`, svar: `Vurder kommentaren like nøye som avsnittet. Gode begrunnelser viser til oppgaven eller leseren («jeg strøk fødselsåret fordi det ikke hjelper oss å forstå dommen»). Svake begrunnelser viser til deg («jeg synes det høres bedre ut»). Etter omskrivingen bør avsnittet ha én hovedtanke, ett flettet sitat og minst én setning som sier hva sitatet viser.` }
     ] },
     { navn: "En tese om et liv på fire linjer", ferd: ["s12-litterar-artikkel"], km: "KM14219 KM14216", inn: [
-      `Wessel skrev gravskrifter på bestilling og for moro skyld. En brygger fikk tre linjer: *«Her ligger Walt, / Han giorde Malt, / Og det var Alt.»* Til slutt skrev han en til seg selv:`,
+      `Wessel skrev flere komiske gravskrifter. En brygger fikk tre linjer: *«Her ligger Walt, / Han giorde Malt, / Og det var Alt.»* Til slutt skrev han en til seg selv:`,
       { les: "Digterens Gravskrift over sig selv", av: "Johan Herman Wessel (1742–1785)", dikt: true, tekst: `Han aad og drak, var aldrig glad,
 Hans Støvlehæle gik han skieve;
 Han ingen Ting bestille gad,
@@ -208,7 +215,9 @@ Belegget er en detalj i teksten. Den blir først til et argument når du forklar
       { les: "Fra et svar", av: "Mønstersvar, skrevet for boka", tekst: `Den viktigste linja handler om sko. «Hans Støvlehæle gik han skieve» er en opplysning så liten at den virker som en spøk. I en vanlig gravskrift ville det stått hva den døde hadde utrettet, men her får vi vite hva han har slitt på. Bildet er likevel presist. Skjeve hæler får den som går mye uten å ta vare på noe. Det sier på fem ord det en ærlig venn ville brukt en kveld på.
 
 Verbet *gad* binder så de to siste linjene sammen. Først gidder han ikke arbeide, og så gidder han ikke leve. Ved å bruke samme dagligdagse verb om begge deler gjør Wessel det siste like hverdagslig som det første. Vi ler av rimet *gad – glad* og oppdager litt for sent at de to ordene er motsetninger.` },
-      `Avsnittet nevner ikke at Wessel selv var fattig, syk og drakk. Det *kunne* det gjort. Men et biografisk poeng må komme etter tekstpoenget, og det må merkes som bakgrunn: «Linja får ekstra tyngde når vi vet at Wessel døde førtitre år gammel.» Begynner du med livet, blir diktet fort bare et vitnemål.`,
+      `Avsnittet nevner ikke at Wessel selv var fattig, syk og drakk. Det *kunne* det gjort. Men et biografisk poeng må komme etter tekstpoenget, og det må merkes som bakgrunn: «Linja får ekstra tyngde når vi vet at Wessel døde førtitre år gammel.» Begynner du med livet, blir diktet fort bare et vitnemål. Da leter du etter forfatteren og slutter å se på ordene hans.
+
+Husk også at det er forskjell på den som skriver, og den som snakker. I gravskriften heter begge Wessel, men den ene har laget den andre. Skriv *jeget, stemmen* eller *personen i diktet* når du er usikker.`,
       `### Hvis teksten rører ved noe
 
 Diktet er morsomt, og det er mørkt. Å miste gnisten er også noe folk opplever i dag. Kjenner du det igjen hos deg selv eller en venn, trenger du ikke å gjøre en vits av det. Mental Helse svarer døgnet rundt på 116 123, og Alarmtelefonen for barn og unge har nummer 116 111.`,
@@ -243,10 +252,15 @@ Pass på at pekeordet peker på noe bestemt. «Dommeren snakker med borgeren fø
       `### 3 Samme tråd gjennom avsnittet
 
 Den siste tråden er at setningene handler om det samme. I et godt avsnitt begynner setningene ofte med noe leseren alt vet, og slutter med noe nytt. Det nye blir så starten på neste setning:`,
-      { f: merket12([["Dommeren bladrer i ", ""], ["loven", "nytt", OKER12], [". ", ""], ["Der", "kjent", GRO12], [" finner han ", ""], ["ingen paragraf om bakere", "nytt", OKER12], [". ", ""], ["Den mangelen", "kjent", GRO12], [" bruker han som ", ""], ["et ja", "nytt", OKER12], [".", ""]]), t: "Kjent – nytt, kjent – nytt. Slik går leseren på steiner over elva." },
+      { f: setn12([["Dommeren bladrer i"], ["loven.", "nytt", OKER12], ["Der", "kjent", GRO12], ["finner han"], ["ingen paragraf om bakere.", "nytt", OKER12], ["Den mangelen", "kjent", GRO12], ["bruker han som"], ["et ja.", "nytt", OKER12]]), t: "Kjent – nytt, kjent – nytt. Slik går leseren på steiner over elva." },
       `### Mellom avsnittene
 
 Mellom avsnitt trengs det ofte en hel setning. Se hvordan Svar B går fra språk til drøfting: *«Man kan se diktet som en kritikk av dumme dommere. Men dommeren er ikke dum …»* Den første setningen oppsummerer det leseren sannsynligvis tenker nå. Den andre snur. Prøv å unngå de tomme overgangene: «Nå skal jeg gå over til å …» forteller bare at det kommer et avsnitt til, og det kunne leseren se.`,
+      `### Disposisjonen er den store tråden
+
+Bindeord kan ikke redde en tekst der avsnittene står i feil rekkefølge. Lag derfor en disposisjon før du skriver, og prøv den etterpå. Skriv hvert avsnitt som ett stikkord på en lapp, stokk lappene, og be en annen legge dem i den rekkefølgen som virker naturlig. Får dere samme resultat, holder tråden. Får dere to ulike, er det ikke sikkert at din er feil, men da må overgangene gjøre mer av jobben.
+
+Tre rekkefølger er vanlige i norskfaget. Du kan gå *kronologisk*, for eksempel gjennom en språkhistorie. Du kan gå *fra det opplagte til det overraskende*, som i de fleste tolkninger. Eller du kan gå *punkt for punkt* når du sammenligner to tekster: først språket i begge, så fortelleren i begge. Den siste er bedre enn å ta hele den ene teksten først, for da slipper leseren å hoppe fram og tilbake.`,
       { eks: `Bind sammen: *Fortelleren går på kro. Han liker bare skikkelige steder. Han forteller om et drap. Han er rolig.* Skriv to setninger.`, los: [
         `**Hva er hovedsaken?** At han er rolig. Det bør stå til slutt.`,
         `**Hva er sammenhengen?** Motsetning mellom hva han bryr seg om, og hva han forteller.`,
@@ -267,7 +281,7 @@ b) Dommeren leste loven, *men* han dømte bakeren.`, svar: `a) Loven blir årsak
       { f: styrke12, t: "Søylene viser hvor mye påstanden lover. Lengst er ikke best. Du må kunne betale for det du lover." },
       `### For mye
 
-«Alle på 1700-tallet trodde på fornuften.» Det holder å finne én person som ikke gjorde det, så er påstanden borte. Ord som *alle, alltid, ingen, beviser* og *folk flest mente* bør få en rød strek under seg i utkastet. Noen ganger kan de stå. «Alle i diktet snakker høflig» kan kontrolleres på to minutter.
+«Alle på 1700-tallet trodde på fornuften.» Det holder å finne én person som ikke gjorde det, så er påstanden borte. Ord som *alle, alltid, ingen, beviser* og *folk flest mente* bør få en rød strek under seg i utkastet. Noen ganger kan de stå. «Alle i diktet snakker høflig» kan kontrolleres på et par minutter.
 
 Vær særlig forsiktig med to påstander. Den ene er hva *forfatteren mente*. Vi har teksten, men vi har sjelden hensikten. «Diktet kan leses som en kritikk av …» er ikke feigere enn «Wessel vil kritisere …». Det er riktigere. Den andre er *at noe beviser noe*. En tolkning beviser sjelden, men den kan *vise, tyde på, underbygge* og *svekke*.
 
@@ -277,13 +291,15 @@ Vær særlig forsiktig med to påstander. Den ene er hva *forfatteren mente*. Vi
       { tab: [["Spør", "Forsiktigere", "Sterkere"], ["**Hvor mange?**", "noen, enkelte, flere", "de fleste, så å si alle"], ["**Hvor ofte?**", "av og til, iblant", "vanligvis, som regel"], ["**Hvor sikkert?**", "kan, muligens, tyder på", "trolig, åpenbart, viser"], ["**I hvilken grad?**", "delvis, i noen grad", "i hovedsak, i høy grad"]] },
       `### To verktøy til
 
-Små ord er ikke den eneste måten å nyansere på. Du kan også **avgrense**: «Wessels dikt er humoristiske» blir bedre som «De *komiske fortellingene* er humoristiske, mens et dikt som ‘Søvnen’ er alvorlig». Og du kan **skille**: «Er dommeren skyldig? *Juridisk* har han dekning, *moralsk* har han det ikke.» Å skille mellom to ting som ble blandet sammen, er ofte det klokeste du gjør i en hel artikkel.`,
+Små ord er ikke den eneste måten å nyansere på. Du kan også **avgrense**: «Wessels dikt er humoristiske» blir bedre som «De *komiske fortellingene* er humoristiske, mens et dikt som ‘Søvnen’ er alvorlig». Og du kan **skille**: «Er dommeren skyldig? *Juridisk* har han dekning, *moralsk* har han det ikke.» Å skille mellom to ting som ble blandet sammen, er ofte det klokeste du gjør i en hel artikkel.
+
+Nyansering hører også til i muntlige diskusjoner. Sier noen «den dommeren er jo en idiot», trenger du verken å gi dem rett eller å gå i strupen på dem. «Dum er han ikke, men han er feig» er et bedre bidrag enn begge deler. Du beholder det som var riktig i innlegget, og du bytter ut det som ikke var presist nok.`,
       { eks: `Nyanser påstanden: *Opplysningstida var fornuftens tid.*`, los: [
         `**Finn moteksempler.** Wessels dommer er fornuftig og grusom. Montanus er lærd og dum. Og folk flest levde slik de alltid hadde gjort.`,
         `**Hva kan stå?** At fornuften var et *ideal* for mange av dem som skrev.`,
         `**Avgrens og skill.** *Blant forfatterne*, ikke i hele folket. *Et ideal*, ikke en beskrivelse.`,
         `**Ny påstand:** «Fornuften var et ideal for mange forfattere på 1700-tallet, men flere av dem gjorde også narr av den som brukte den uten omtanke.» Den er lengre, og den er til å stole på.`] },
-      { feil: `«Man bør alltid legge til <i>kanskje</i> for å være på den sikre siden.»`, rett: `Forbehold skal si noe om *hva* du er usikker på. «Diktet er trolig skrevet for ukebladet» sier noe. «Diktet er kanskje morsomt» sier bare at du ikke tør.` },
+      { feil: `«Man bør alltid legge til ‘kanskje’ for å være på den sikre siden.»`, rett: `Forbehold skal si noe om *hva* du er usikker på. «Diktet er trolig skrevet for ukebladet» sier noe. «Diktet er kanskje morsomt» sier bare at du ikke tør.` },
       { snakk: `To kritikere omtaler samme bok. Den ene skriver «et mesterverk». Den andre skriver «den beste åpningen jeg har lest i år, men midtdelen drar ut». Hvem stoler du mest på, og hvorfor? Finn et eksempel fra politikk eller sport der den mest bastante vant diskusjonen, enda den andre hadde rett.` },
       { regel: `Les gjennom utkastet med tre farger. **Rødt** på alt som er sagt sikrere enn du kan vise. **Blått** på forbehold som ikke sier hva du er usikker på. **Grønt** på steder der du har skilt mellom to ting. Har du mye rødt, må du dempe. Har du mye blått, må du våge. Har du ikke noe grønt, har du trolig ikke drøftet ennå.`, navn: "Tre farger" }
     ], oppg: [
@@ -306,7 +322,7 @@ Styret har samtidig merket seg at vaktmester var til stede. Bemanningen på vakt
 Styret har vært i kontakt med advokat og kan ikke se at denne løsningen er i strid med regelverket.
 
 Vi er glade for at saken med dette har funnet en god løsning, og ønsker publikum velkommen tilbake. Husk badehette.` },
-      `Styret bruker nesten de samme fire trekkene som i diktet: Den skyldige er nyttig, en annen er lettere å unnvære, ingen regel forbyr det, og til slutt kommer et vennlig råd som ikke har noe med saken å gjøre.`,
+      `Tonen er vennlig, og hvert avsnitt er rimelig nok for seg. Det er først når du leser dem i sammenheng, at du ser hva som har skjedd. Styret bruker nesten de samme fire trekkene som i diktet: Den skyldige er nyttig, en annen er lettere å unnvære, ingen regel forbyr det, og til slutt kommer et vennlig råd som ikke har noe med saken å gjøre.`,
       { f: vers12(`Men da i vores Bye en Smed vi ikkun have,
 Jeg maatte være reent af Lave,
 Ifald jeg vilde see ham død.
@@ -320,7 +336,9 @@ Eleven bak dette utkastet har sett noe viktig, men skrevet for fort. Finn minst 
       { les: "Utkast", av: "Skrevet for boka", tekst: `Pressemeldingen er helt lik diktet til Wessel. Styret er skikkelig kyniske, og det beviser at folk ikke har forandret seg siden 1784. De skriver at vaktmesteren var tilstede. Det betyr at de gir han skylden. Språket er vanskelig. Dommeren i diktet sier det rett ut. Styret sier det ikke rett ut. Pressemeldingen er skrevet i dag. Diktet er mye bedre skrevet. Begge handler om urettferdighet, og det er et viktig tema.` },
       `Tanken i utkastet er god: *Dommeren sier det rett ut. Styret sier det ikke rett ut.* Der ligger hele artikkelen og venter. Hvorfor snakker makten annerledes i dag? Kanskje fordi flere kan svare. Dommeren i diktet trenger ikke å pakke inn noe, for han regner med at alle er enige. Styret vet at vaktmesteren kan ringe avisa. De pene ordene er altså et tegn på at noe er blitt bedre, selv om de brukes til å skjule noe som er galt. Et slikt poeng kan du ikke få øye på hvis du allerede har bestemt deg for at alt er *helt likt*.
 
-Når du skriver artikkelen din, bør du derfor vente med konklusjonen. Skriv først ned det som er likt. Skriv så ned det som *ikke* stemmer, også det som er brysomt for ideen din. Der de to listene gnisser mot hverandre, finner du drøftingen.`,
+Når du skriver artikkelen din, bør du derfor vente med konklusjonen. Skriv først ned det som er likt. Skriv så ned det som *ikke* stemmer, også det som er brysomt for ideen din. Der de to listene gnisser mot hverandre, finner du drøftingen.
+
+Prøv til slutt å finne ditt eget eksempel. Det bør være lite og hverdagslig. En klasse som mister turen på grunn av tre elever, et lag som bytter trener i stedet for keeper, en familie der den yngste alltid får skylden fordi ingen gidder å spørre. Store eksempler, som kriger og diktatorer, gjør ofte artikkelen svakere. De er så alvorlige at sammenligningen med en komisk fortelling skurrer, og leseren begynner å tenke på noe annet enn det du ville vise. Et lite eksempel som passer nøyaktig, slår nesten alltid et stort som bare passer sånn omtrent, om det passer i det hele tatt.`,
       `Etter kapitlet bør du kunne svare ja på dette:
 
 - Jeg kan si i én setning hva artikkelen min skal finne ut.

@@ -73,7 +73,7 @@ BOKER["matte-2p"].mer = [...(BOKER["matte-2p"].mer || []), () => [
       O(1, D`Du skal tegne en hage på 18 m × 12 m i målestokk 1 : 200. Hvor lange blir sidene på arket?`, D`9 cm og 6 cm`),
       O(2, D`To byer ligger 34 km fra hverandre. På et kart er det 8,5 cm. Finn målestokken.`, D`$\frac{3\,400\,000}{8,5}=400\,000$, altså 1 : 400 000.`),
       O(2, D`Alle sidene i en eske blir tre ganger så lange. Hvor mange ganger så store blir: a) overflaten b) volumet?`, D`a) 9 ganger b) 27 ganger`),
-      O(3, D`Se på kartet over Elvestrand. Det er 48 mm fra trykkeriet til kaia. Du går 5 km/t. Hvor lang tid tar det å gå fra kaia via trykkeriet til skolen?`, D`$(48+64)\cdot 20\,000=2\,240\,000$ mm $=2,24$ km. $\frac{2,24}{5}=0,448$ timer, omtrent 27 minutter.`),
+      O(3, D`Se på kartet over Elvestrand. Det er 48 mm fra trykkeriet til kaia. Du går 5 km/h. Hvor lang tid tar det å gå fra kaia via trykkeriet til skolen?`, D`$(48+64)\cdot 20\,000=2\,240\,000$ mm $=2,24$ km. $\frac{2,24}{5}=0,448$ timer, omtrent 27 minutter.`),
       O(3, D`En innsjø dekker 14 cm² på et kart i målestokk 1 : 50 000. Hvor mange kvadratkilometer er den?`, D`1 cm er 0,5 km, så 1 cm² er 0,25 km². $14\cdot 0,25=3,5$ km².`),
       O(4, D`Et akvarium rommer 60 liter. Et annet har samme form, men er 50 % lengre i alle retninger. a) Hvor mye rommer det? b) Glasset i det lille koster 400 kr, og prisen følger arealet. Hva koster glasset i det store?`, D`a) $60\cdot 1,5^3=202,5$ liter. b) $400\cdot 1,5^2=900$ kr.`),
       O(5, D`En flaske rommer 0,5 liter. En annen har samme form og rommer 1,5 liter. Hvor mange ganger så høy er den? Hvor mange ganger mer plast trengs det, hvis plasten er like tykk?`, D`$k^3=3$ gir $k=\sqrt[3]{3}\approx 1,44$. Arealet er $k^2\approx 2,08$ ganger så stort. Den store flaska rommer tre ganger så mye med bare litt over dobbelt så mye plast.`)
@@ -163,7 +163,7 @@ BOKER["matte-2p"].mer = [...(BOKER["matte-2p"].mer || []), () => [
       O(2, D`En TV er oppgitt til 55 tommer. Det er diagonalen, og 1 tomme er 2,54 cm. Bredden er 121,8 cm. Finn høyden.`, D`Diagonalen er 139,7 cm. $\sqrt{139,7^2-121,8^2}\approx 68,4$ cm.`),
       O(3, D`En terrasse er et rektangel på 6 m × 4 m der det er spart ut et blomsterbed formet som en kvart sirkel med radius 2 m i det ene hjørnet. Finn arealet av terrassen.`, D`Kvartsirkelen er $\frac{\pi\cdot 2^2}{4}\approx 3,14$ m². Arealet er $24-3,14\approx 20,9$ m².`),
       O(3, D`Finn opptrinn og inntrinn for en trapp som skal være 2 550 mm høy med 15 opptrinn. Bruk trappeformelen.`, D`Opptrinn 170 mm. Inntrinn $620-340=280$ mm. (Alt fra 260 til 300 mm er innenfor.)`),
-      O(4, D`Naboen har støpt en platting på 3,0 m × 5,0 m. Den ene diagonalen er 5,83 m og den andre 5,78 m. Er hjørnene rette? Forklar.`, D`I et rektangel er begge diagonalene $\sqrt{34}\approx 5,83$ m. Her er de ulike, så plattingen er litt skjev, med omtrent 5 cm forskjell.`),
+      O(4, D`Naboen har støpt en platting på 3,0 m × 5,0 m. Den ene diagonalen er 5,86 m og den andre 5,80 m. Er hjørnene rette? Forklar.`, D`I et rektangel er begge diagonalene $\sqrt{34}\approx 5,83$ m. Her er de ulike, med 6 cm forskjell, så plattingen er litt skjev.`),
       O(5, D`Du har 24 m gjerde og vil lage et rektangel med størst mulig areal inntil en husvegg, så du bare trenger gjerde på tre sider. Prøv deg fram i en tabell. Hvilke mål er best?`, D`Er dybden $x$, er lengden $24-2x$ og arealet $x(24-2x)$. $x=5$ gir 70, $x=6$ gir 72 og $x=7$ gir 70. Best er 6 m × 12 m, 72 m².`)
     ] },
 /* ---------------------------------------------------------------- 7D */
@@ -238,7 +238,7 @@ BOKER["matte-2p"].mer = [...(BOKER["matte-2p"].mer || []), () => [
     ], oppg: [
       O(1, D`Et kart har målestokk 1 : 25 000. Hvor mange centimeter på kartet er 4 km?`, D`$\frac{400\,000}{25\,000}=16$ cm`),
       O(1, D`Du forstørrer et bilde til 300 %. Hvor mange ganger mer blekk går med?`, D`9 ganger, for blekket følger arealet.`),
-      O(2, D`En flaggstang kaster en skygge på 9,6 m når en meterstokk kaster en skygge på 1,2 m. Hvor høy er stanga?`, D`8 m`),
+      O(2, D`En flaggstang kaster en skygge på 9,6 m når en loddrett pinne på 1 m kaster en skygge på 1,2 m. Hvor høy er stanga?`, D`8 m`),
       O(3, D`En hage er 7,5 cm² på en tegning i målestokk 1 : 200. Hvor stor er den i m²?`, D`1 cm er 2 m, så 1 cm² er 4 m². $7,5\cdot 4=30$ m².`),
       O(3, D`En vinkelhylle skal ha en skråstiver fra et punkt 24 cm nede på veggen til et punkt 32 cm ut på hylla. Hvor lang må den være?`, D`$\sqrt{24^2+32^2}=40$ cm`),
       O(4, D`A5 er halvparten av A4. Hvor mange prosent står det på kopimaskinen når du forminsker fra A4 til A5? Hva om du går fra A3 til A5?`, D`$\frac{1}{\sqrt{2}}\approx 0,707$, altså 71 %. Fra A3 til A5 er det to steg: 50 %.`),

@@ -167,7 +167,7 @@ Fire like bindinger i et tetraeder, tre like i en trekant eller to like på rett
 
 **Hydrogenbinding** er den sterkeste av de tre. Den oppstår når hydrogen er bundet til nitrogen, oksygen eller fluor og møter et ledig elektronpar på nitrogen, oksygen eller fluor i et annet molekyl. Disse tre atomene er små og svært elektronegative. Hydrogenet blir nesten strippet for elektronet sitt og kommer tett innpå naboen.`,
     { f: F.bilde("hydrogenbinding", { navn: true, anim: false }), t: "I is har hvert vannmolekyl fire naboer i faste avstander, og det blir hulrom imellom. Derfor flyter is." },
-    { tab: [["Kraft", "Virker mellom", "Typisk styrke"], ["London", "alle molekyler", "0,1–40 kJ/mol"], ["Dipol", "polare molekyler", "5–25 kJ/mol"], ["Hydrogenbinding", "H på N, O, F og et ledig par på N, O, F", "10–40 kJ/mol"], ["Til sammenlikning: kovalent O–H", "atomene i molekylet", "463 kJ/mol"]], t: "Omtrentlige verdier. I store molekyler kan londonkreftene til sammen bli større enn hydrogenbindingene." },
+    { tab: [["Kraft", "Virker mellom", "Typisk styrke"], ["London", "alle molekyler", "0,1–40 kJ/mol"], ["Dipol", "polare molekyler", "5–25 kJ/mol"], ["Hydrogenbinding", "H på N, O, F og et ledig par på N, O, F", "10–40 kJ/mol"], ["Til sammenligning: kovalent O–H", "atomene i molekylet", "463 kJ/mol"]], t: "Omtrentlige verdier. I store molekyler kan londonkreftene til sammen bli større enn hydrogenbindingene." },
     { feil: "Hydrogenbindingen er bindingen mellom hydrogen og oksygen inne i vannmolekylet.", rett: "Den bindingen er kovalent og omtrent tjue ganger så sterk. Hydrogenbindingen går fra hydrogen i ett molekyl til oksygen i et annet. Navnet er dårlig valgt, men det er for sent å bytte." },
     `### Likt løser likt
 
@@ -188,7 +188,7 @@ Kobberionet i vann skrives derfor ofte $[\\text{Cu(H}_2\\text{O)}_6]^{2+}$. Det 
 
 1. La det renne en tynn stråle fra kranen. Gni kammen mot tørt hår, og hold den inntil strålen uten å ta på vannet. Hva skjer?
 2. Bytt vannet med en tynn stråle matolje fra en flaske over et glass. Skjer det samme?
-3. Forklar forskjellen med polare og upolare molekyler. Lag en tegning av hvordan vannmolekylene legger seg nær kammen.`, navn: "Bøy en vannstråle" }
+3. Forklar forskjellen med polare og upolare molekyler. Lag en tegning av hvordan vannmolekylene legger seg nær kammen. (Polariteten er ikke hele forklaringen. Vann leder litt strøm, og strålen blir derfor også litt ladet av kammen.)`, navn: "Bøy en vannstråle" }
   ], oppg: [
     { grad: 1, sp: "Hvilke krefter virker mellom molekylene i\na) metan, CH₄?\nb) vann, H₂O?\nc) hydrogenklorid, HCl?", svar: "a) Bare londonkrefter. b) Hydrogenbindinger, og londonkrefter. c) Dipolkrefter og londonkrefter. Klor er ikke blant de tre som gir hydrogenbinding." },
     { grad: 1, sp: "Tegn et vannmolekyl og et ammoniakkmolekyl med en hydrogenbinding mellom. Merk δ+ og δ−.", svar: "For eksempel fra et hydrogen (δ+) i vann til det ledige paret på nitrogen (δ−) i ammoniakk, med stiplet strek." },
@@ -252,14 +252,52 @@ Tilbake til benken til Reidun. Nå kan vi forklare den.`,
     { grad: 3, sp: "Veisalt på vinterføre er NaCl. Bruk det du vet om is og salt, og foreslå hva som skjer på overflaten av isen når saltet kommer på. Lag en tegning av partiklene.", svar: "Det er alltid litt flytende vann på overflaten. Saltet løses der, og ionene blir hydratisert. Vannmolekyler som er opptatt med ioner, finner ikke så lett tilbake til isgitteret. Isen smelter fortere enn den fryser igjen, helt til det er kaldere enn omtrent −20 °C." },
     { grad: 4, sp: "En produsent lover en «diamantbelagt» stekepanne som «leder varme som et metall, fordi diamant er hardt». Diamant leder varme bedre enn kobber, det er sant. Hva er galt med begrunnelsen?", svar: "Hardhet og varmeledning er to ulike ting. Diamant er hardt og leder varme godt av beslektede grunner: Atomene sitter stivt i et lett og regelmessig nettverk, så svingninger går raskt gjennom det. Men det følger ikke av at noe er hardt, at det leder varme. Kvarts er hardt og leder dårlig. I metaller er det elektronene som frakter varmen. Et tynt lag betyr dessuten lite for hvordan hele panna leder." },
     { grad: 5, sp: "Du får fire ukjente, faste stoffer: ett metall, ett salt, ett molekylstoff og ett atomgitter. Du har vann, et batteri med lampe og ledninger, en varmeplate som går til 200 °C, og en hammer.\na) Lag en plan med så få tester som mulig som skiller alle fire.\nb) Hvilket stoff kan lure planen din? Finn minst ett.", svar: "a) For eksempel: Test strøm på det faste stoffet. Leder det, er det metallet. Prøv å løse resten i vann og test strøm i vannet. Leder det, er det saltet. Varm de to siste til 200 °C. Det som smelter, er molekylstoffet. Tre tester holder. b) Grafitt er et atomgitter som leder strøm. Bariumsulfat er et salt som nesten ikke løses i vann. Sukker løses uten å lede, og noen molekylstoffer tåler over 200 °C. Hammeren kan brukes som kontroll: Metallet bøyer seg, saltet sprekker." }
+  ] },
+  { navn: "Test deg selv", ferd: [], km: "KM6231 KM6234", antall: 0, inn: [
+`Nesten alle spørsmål om binding kan løses med de to spørsmålene fra 2D: Hvilke partikler består stoffet av, og hva må løsne? Vansken er å se at det er *det* det blir spurt om. Begynn alltid med å si hva slags stoff du har foran deg. Er det feil, blir resten også feil, uansett hvor godt du regner.`,
+    { tab: [["Står det …", "så spør …"], ["smelter, koker, fordamper", "Hvilke krefter *mellom* partiklene slipper taket?"], ["løser seg, blander seg", "Hva er stoffet, og hva er løsemiddelet?"], ["leder strøm", "Finnes det ladninger, og kan de flytte seg?"], ["form, vinkel, polart", "Hvordan ser lewisstrukturen ut? Tegn den først"], ["formelen til et salt", "Hvordan blir ladningene null til sammen?"]] },
+    { eks: "Butan (C₄H₁₀), aceton (CH₃COCH₃) og etanol (C₂H₅OH) koker ved 0, 56 og 78 °C. Butan løser seg nesten ikke i vann, de to andre blander seg med vann i alle forhold. Forklar.", navn: "Tre væsker og ett glass vann", los: ["**Molekylstoffer alle tre.** Da handler både koking og blanding om krefter mellom molekyler.", "**Størrelse:** Butan og aceton har nesten samme masse, 58 u. Londonkreftene er omtrent like. Etanol er lettest med 46 u og har de svakeste.", "**Butan:** ΔEN mellom C og H er 0,35. Upolart. Bare londonkrefter, og ingenting å tilby vannet.", "**Aceton:** Dobbeltbindingen C=O har ΔEN 0,89, og ingenting i molekylet opphever den. Polart. Dipolkrefter gir 56 grader mer enn butan.", "**Etanol:** H bundet til O gir hydrogenbindinger. De slår de andre to, selv om molekylet er minst.", "**Og i vann?** Aceton har ingen H på oksygenet og kan ikke lage hydrogenbindinger med seg selv. Men det har ledige par som *vannet* kan binde seg til, og det holder."] },
+    `Den siste linjen er den de fleste glemmer. Hydrogenbinding trenger en giver og en mottaker, og de kan høre til hvert sitt stoff.
+
+### To svar på samme spørsmål
+
+*«Hvorfor løser koksalt seg i vann, men ikke i matolje?»*`,
+    { les: "Middels svar", tekst: `Fordi likt løser likt. Salt er polart, og vann er polart, så de løser seg i hverandre. Olje er upolart.` },
+    { les: "Godt svar", tekst: `Koksalt er bygd av Na⁺ og Cl⁻ i et gitter, så det som må løsne, er ioner som trekker sterkt på hverandre. Vannmolekyler er dipoler. Mange av dem legger seg rundt hvert ion, med oksygenet mot Na⁺ og hydrogenet mot Cl⁻. Det gir til sammen omtrent like mye energi som gitteret krever, og ionene følger med ut i løsningen. Oljemolekyler er upolare. De har bare londonkrefter å tilby, og det er langt fra nok til å dra et ion løs.` },
+    `Det første svaret kommer fram, men på en snarvei som ikke holder. Et salt er ikke «polart». Det har hele ladninger, og ikke en litt positiv og en litt negativ side. «Likt løser likt» er en huskeregel og forklarer ingenting. Det andre svaret sier hvilke partikler det er, hva som må brytes, og hva som kommer i stedet.
+
+### Fire feller
+
+- **Å bryte feil binding.** Når vann koker, holder O–H. Det er kreftene mellom molekylene som gir seg.
+- **Å glemme formen.** CO₂ har to polare bindinger og er likevel upolart.
+- **Å telle ledige par når du gir navn.** De bestemmer vinkelen, men formen har navn etter atomene.
+- **Å snakke om NaCl-molekyler.** Et saltkorn er ett stort gitter, og formelen er et forholdstall.
+
+### Arket på veggen
+
+Birk har lest at det bobler i elver fordi de tar opp luft. Han skriver: **Det er for lite oksygen i vannet.**
+
+«Oksygen er upolart», sier Oda. «Da løser det seg dårlig i vann.» Det er riktig, og det gjelder alle elver i hele verden. Fisk klarer seg med det lille som er. Spørsmålet er om det er *mindre* i Folla enn i andre elver, og det sier ikke polaritet noe om. De trenger et tall.
+
+Yonas skriver under sitt eget forslag fra forrige gang: «Alle metallene i flaska er ioner med vann rundt seg. Fisken møter altså ikke kobber. Den møter Cu²⁺(aq).» Han setter strek under det siste, uten helt å vite hvorfor.`
+  ], oppg: [
+{ grad: 1, sp: "Sant eller usant? Rett på dem som er gale.\na) Alle molekyler med polare bindinger er polare.\nb) Det er hydrogenbindinger mellom molekylene i metan, for de inneholder hydrogen.\nc) Faste salter leder ikke strøm.", svar: "a) Usant. CO₂ og CCl₄ er symmetriske, og dipolene opphever hverandre. b) Usant. Hydrogenet må være bundet til N, O eller F. c) Sant. Ionene står fast i gitteret." },
+    { grad: 2, sp: "Skriv formelen og type binding:\na) jern(III)oksid\nb) fosfortriklorid\nc) messing, en blanding av kobber og sink.", svar: "a) Fe₂O₃, ionebinding med en del kovalent karakter (ΔEN 1,61). b) PCl₃, polar kovalent (ΔEN 0,97). c) Ingen fast formel, metallbinding." },
+    { grad: 3, sp: "Tegn lewisstrukturen til formaldehyd, CH₂O, der karbon er i midten. Hvilken form har molekylet, og er det polart?", svar: "12 valenselektroner: to C–H, en dobbeltbinding C=O og to ledige par på oksygen. Tre elektrongrupper: trigonal plan. Polart, for oksygen trekker mer enn hydrogen." },
+    { grad: 3, sp: "Ammoniakk løser seg svært godt i vann, metan nesten ikke. Molekylene er omtrent like store. Forklar.", svar: "Ammoniakk er polart og kan både gi og ta imot hydrogenbindinger med vann. Metan er upolart og har bare londonkrefter. Vannet holder heller sammen med seg selv." },
+    { grad: 4, sp: "Magnesiumsulfat er epsomsalt, som finnes i mange fjellbekker.\na) Skriv formelen.\nb) Hvilke bindinger er det i stoffet? Det er to slag.\nc) Hvilken form har sulfationet?\nd) Hva skjer når det løses i vann, og hva må ikke brytes?", svar: "a) MgSO₄. b) Ionebindinger mellom Mg²⁺ og SO₄²⁻, og polare kovalente bindinger mellom S og O inne i ionet. c) Tetraedrisk. d) Ionene blir hydratisert og skilles. Bindingene inne i sulfationet holder." },
+    { grad: 5, sp: "En elev får spørsmålet «Hvorfor er vann flytende ved romtemperatur?» og svarer: «Fordi det har sterke bindinger.» Gi tilbakemelding, og skriv svaret du ville gitt.", svar: "Svaret sier ikke hvilke bindinger, og de sterke bindingene inne i molekylet har ikke noe med saken å gjøre. Bedre: Vannmolekyler er polare fordi de er vinklet og oksygen trekker mest på elektronene. De lager hydrogenbindinger med hverandre, opptil fire hver. De kreftene er mye sterkere enn mellom andre molekyler av samme størrelse, så det trengs 100 °C før de slipper taket." }
   ] }
   ],
   sam: [
-    "Skriv formelen og type binding: a) jern(III)oksid b) fosfortriklorid c) messing, en blanding av kobber og sink. || a) Fe₂O₃, ionebinding med en del kovalent karakter (ΔEN 1,61). b) PCl₃, polar kovalent (ΔEN 0,97). c) Ingen fast formel, metallbinding.",
-    "Tegn lewisstrukturen til formaldehyd, CH₂O, der karbon er i midten. Hvilken form har molekylet, og er det polart? || 12 valenselektroner: to C–H, en dobbeltbinding C=O og to ledige par på oksygen. Tre elektrongrupper: trigonal plan. Polart, for oksygen trekker mer enn hydrogen.",
-    "Ammoniakk løser seg svært godt i vann, metan nesten ikke. Molekylene er omtrent like store. Forklar. || Ammoniakk er polart og kan både gi og ta imot hydrogenbindinger med vann. Metan er upolart og har bare londonkrefter. Vannet holder heller sammen med seg selv.",
-    "Magnesiumsulfat er epsomsalt, som finnes i mange fjellbekker. a) Skriv formelen. b) Hvilke bindinger er det i stoffet? Det er to slag. c) Hvilken form har sulfationet? d) Hva skjer når det løses i vann, og hva må ikke brytes? || a) MgSO₄. b) Ionebindinger mellom Mg²⁺ og SO₄²⁻, og polare kovalente bindinger mellom S og O inne i ionet. c) Tetraedrisk. d) Ionene blir hydratisert og skilles. Bindingene inne i sulfationet holder.",
-    "En elev får spørsmålet «Hvorfor er vann flytende ved romtemperatur?» og svarer: «Fordi det har sterke bindinger.» Gi tilbakemelding, og skriv svaret du ville gitt. || Svaret sier ikke hvilke bindinger, og de sterke bindingene inne i molekylet har ikke noe med saken å gjøre. Bedre: Vannmolekyler er polare fordi de er vinklet og oksygen trekker mest på elektronene. De lager hydrogenbindinger med hverandre, opptil fire hver. De kreftene er mye sterkere enn mellom andre molekyler av samme størrelse, så det trengs 100 °C før de slipper taket."
+"Alle bindinger er **tiltrekning mellom pluss og minus**, og de oppstår fordi energien blir lavere.",
+    "**Ionebinding:** ioner i et gitter. **Kovalent binding:** felles elektronpar. **Metallbinding:** positive ioner i en sjø av frie elektroner.",
+    "ΔEN forteller hvor skjevt elektronene er delt. Grensene er glidende.",
+    "Tell **elektrongruppene** rundt midtatomet. To gir 180°, tre gir 120° og fire gir 109,5°. Ledige par klemmer vinklene litt sammen.",
+    "Et molekyl er **polart** når det har polare bindinger som ikke opphever hverandre.",
+    "Mellom molekyler virker **londonkrefter**, **dipolkrefter** og **hydrogenbindinger** (H på N, O eller F).",
+    "Smeltepunkt, løselighet, ledningsevne og styrke følger av hvilke partikler det er, og hva som må løsne.",
+    "Ioner i vann er **hydratisert**: De har vannmolekyler rundt seg."
   ],
   samf: fig(640, 330, [["ioner", "NaCl", LYSROD, "motsatt ladning", "sprøtt, høyt\nsmeltepunkt", "leder smeltet\neller løst"], ["metall", "Cu", LYSGRA, "elektronsjø", "bøyelig", "leder alltid"], ["molekyler", "H₂O", LYSBLA, "svake krefter\nimellom", "lavt\nsmeltepunkt", "leder ikke"], ["atomer", "diamant", LYSGUL, "kovalente\noveralt", "hardt, svært\nhøyt smeltep.", "leder sjelden"]].map(([a, b, f, c, d, e], i) => { const x = 2 + i * 160; return R(x, 2, 154, 326, f, 8, 2) + TX(x + 77, 32, a, { s: 20, f: MORK }) + TX(x + 77, 60, b, { s: 19, f: MORK, v: 500 }) + strek(`M${x + 16} 76H${x + 138}`, MORK, 1.6) + TX(x + 77, 106, c, { s: 18, f: MORK, v: 500 }) + TX(x + 77, 178, d, { s: 18, f: MORK, v: 500 }) + TX(x + 77, 254, e, { s: 18, f: MORK, v: 500 }); }).join("") + "", "Fire typer stoff. Ioner: motsatt ladning, sprøtt med høyt smeltepunkt, leder smeltet eller løst. Metall: elektronsjø, bøyelig, leder alltid. Molekyler: svake krefter imellom, lavt smeltepunkt, leder ikke. Atomer: kovalente bindinger overalt, hardt med svært høyt smeltepunkt, leder sjelden")
 }

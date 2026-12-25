@@ -227,7 +227,7 @@ $$\\text{utbytte} = \\dfrac{\\text{det du fikk}}{\\text{det du kunne fått}} \\c
 2. Mål omkretsen av ballongen når det slutter å bruse. Regn ut volumet som om den er en kule.
 3. Gjenta med 2, 3, 4, 5, 6 og 7 g natron, og ny eddik hver gang. Ta av ballongen forsiktig. Ikke skru kork på.
 4. Tegn volumet mot mengden natron. Hvor knekker linjen, og hva betyr det?
-5. Sammenlikn med grafen under. Hvorfor ligger punktene dine trolig lavere?`, navn: "Finn knekken" },
+5. Sammenlign med grafen under. Hvorfor ligger punktene dine trolig lavere?`, navn: "Finn knekken" },
     { f: knekk(), t: "Det kjemien sier: 50 mL eddik med 7 % etansyre holder til 4,9 g natron og gir 1,43 L gass ved 25 °C." },
     `### Et godt utbytte kan fortsatt gi mye avfall
 
@@ -261,14 +261,72 @@ Det er ikke et kjemisk spørsmål lenger, men uten kjemien hadde de ikke hatt ta
     { grad: 3, sp: "Regn ut atomøkonomien når ønsket produkt er CaO i CaCO₃ → CaO + CO₂. Kan den bli høyere hvis du er flinkere?", svar: "56,08 : 100,09 · 100 % = 56,0 %. Nei. Den er bestemt av reaksjonen. Den eneste måten er å finne en annen reaksjon, eller å bruke CO₂ til noe." },
     { grad: 4, sp: "Et anlegg skal hente kobber ut av gruvevann i tre trinn. Utbyttet er 92 % i det første, 85 % i det andre og 97 % i det tredje.\na) Hva er det samlede utbyttet?\nb) Hvor mange tonn kobber gir det av 8,9 tonn i året?\nc) Hvilket trinn lønner det seg å forbedre, og hvorfor?", svar: "a) 0,92 · 0,85 · 0,97 = 0,76, altså 76 %. b) 6,8 tonn. c) Det andre har mest å gå på. Å løfte det til 95 % gir 85 % samlet, mens et perfekt tredje trinn bare gir 78 %. Men prisen på forbedringen teller også." },
     { grad: 5, sp: "Hydrogenperoksid brukes til å bleke papir i stedet for klor: 2 H₂O₂ → 2 H₂O + O₂ (oksygenet er det som virker).\na) Regn ut atomøkonomien når oksygenet er det ønskede produktet.\nb) Tallet er lavt. Er reaksjonen likevel grønn? Drøft hva atomøkonomi ikke fanger opp.\nc) Foreslå ett tall til som burde stått sammen med atomøkonomien i en miljørapport.", svar: "a) 32,00 : (2 · 34,02) · 100 % = 47,0 %. b) Ja, det kan den være. Resten blir vann, som er ufarlig. Atomøkonomi teller all masse likt og sier ikke noe om avfallet er giftig, om stoffene er fornybare, eller hvor mye energi som går med. c) For eksempel mengden farlig avfall per kilo produkt, energibruk, CO₂-utslipp eller giftighet for vannlevende organismer." }
+  ] },
+  { navn: "Test deg selv", ferd: [], km: "KM6235 KM6209", antall: 0, inn: [
+`Regneoppgaver i kjemi ser forskjellige ut, men de er det samme huset med ulike dører. Du kommer inn med gram, liter eller et antall, går gjennom mol, og ut igjen et annet sted. Det som skiller en lett oppgave fra en vanskelig, er sjelden regningen. Det er om du ser hvilken dør du står foran.`,
+    { tab: [["Ser du …", "trenger du …"], ["bare ett stoff", "$n = m/M$, og ingen likning"], ["ett stoff inn og et annet ut", "balansert likning og molforhold"], ["mengden av *to* reaktanter", "hvilken som begrenser, før alt annet"], ["«du får bare …»", "utbytte: det du fikk delt på det mulige"], ["prosent av hvert grunnstoff", "tenk 100 g, og del på atommassen"], ["en gass", "molvolum, og temperaturen det gjelder ved"]] },
+    { eks: "En brusetablett inneholder 1,00 g natron, NaHCO₃, og 0,700 g sitronsyre, C₆H₈O₇, som kan gi fra seg tre H⁺. Hvor mye gass gir den i et glass vann ved 25 °C, og hva er igjen?", navn: "Ingen har sagt hvilken metode", los: ["**Se etter ordene:** To reaktanter, en gass og en rest. Det er altså begrensende reaktant *og* molvolum.", "**Likningen:** $\\text{C}_6\\text{H}_8\\text{O}_7 + 3\\,\\text{HCO}_3^-$ $\\rightarrow \\text{C}_6\\text{H}_5\\text{O}_7^{3-} + 3\\,\\text{H}_2\\text{O} + 3\\,\\text{CO}_2$", "**Mol:** Natron: $1{,}00 : 84{,}01 = 0{,}0119$. Sitronsyre: $0{,}700 : 192{,}12 = 0{,}00364$.", "**Del på koeffisienten:** $0{,}0119 : 3 = 0{,}00397$ mot $0{,}00364 : 1$. Sitronsyren er lavest og begrenser.", "**Gass:** $3 \\cdot 0{,}00364 = 0{,}0109$ mol, og $0{,}0109 \\cdot 24{,}5 = 0{,}268$ L. Omtrent et kvart glass.", "**Igjen:** $0{,}0119 - 0{,}0109 = 0{,}0010$ mol natron, omtrent 0,08 g. Derfor smaker slike drikker litt såpe."] },
+    `Fabrikken kunne truffet nøyaktig. At de har i litt for mye natron, er trolig et valg: En rest av syre er surere enn de fleste liker.
+
+### To svar på samme spørsmål
+
+*«10,0 g jern og 10,0 g svovel varmes til de danner FeS. Hvor mye jernsulfid blir det?»*`,
+    { les: "Middels svar", tekst: `n = 10,0 : 55,85 = 0,179. m = 0,179 · 87,91 = 15,7 g.` },
+    { les: "Godt svar", tekst: `Fe + S → FeS, så de reagerer én til én.
+
+Jern: 10,0 g : 55,85 g/mol = 0,179 mol. Svovel: 10,0 g : 32,06 g/mol = 0,312 mol. Det er minst jern, og jernet begrenser.
+
+Det blir 0,179 mol FeS, som veier 0,179 mol · 87,91 g/mol = 15,7 g.
+
+Kontroll: Det blir 0,133 mol svovel til overs, altså 4,3 g. 15,7 + 4,3 = 20,0 g, det samme som jeg startet med.` },
+    `Begge har riktig svar. Men i det første ser vi ikke om eleven *visste* at jernet begrenset, eller bare begynte med det stoffet som sto først. Hadde oppgaven begynt med svovel, kunne svaret blitt 27,4 gram. Det andre viser valget, har enheter på alt og kontrollerer med massen. Den siste linjen tar ti sekunder.
+
+### Når likningen mangler
+
+Ofte får du bare en setning, og må lage likningen selv. Da hjelper det å kjenne igjen noen faste vendinger.
+
+- «Brenner fullstendig» betyr at stoffet reagerer med O₂. Karbon blir CO₂, og hydrogen blir H₂O.
+- «Løses i syre» om et uedelt metall betyr at metallet blir til ioner, og at det dannes H₂.
+- «Bruser med syre» om et salt betyr som regel karbonat. Da får du CO₂ og H₂O.
+- «Bunnfall» betyr at to ioner har funnet hverandre. Skriv bare dem.
+- «Varmes opp til massen er konstant» betyr at noe går bort som gass, ofte vann eller CO₂.
+
+Skriv formlene først, og sett inn tallene etterpå. En vakkert balansert likning med feil formel er bortkastet arbeid.
+
+### Tre kontroller på ti sekunder
+
+- **Enheten.** Blir det gram når du venter gram?
+- **Størrelsen.** Et stoff med molmasse rundt 60 har omtrent 0,02 mol per gram. Får du 60 mol av ett gram, har du ganget i stedet for å dele.
+- **Regnskapet.** Massen av alt som går inn, er massen av alt som kommer ut, medregnet gass og rester.
+
+### Arket på veggen
+
+Birk har sett på tallene fra regnestykket på tavla og skriver: **Det er jernet. Det er mest av det.** 961 milligram i literen er mer enn alle de andre metallene til sammen, og hele bekken er farget av det.
+
+«*Mest* er ikke det samme som *verst*», sier Oda.
+
+«Nei», sier Yonas, «men det er et sted å begynne.»
+
+Forslaget blir stående med et spørsmålstegn. De vet hvor mange jernioner det er. Hva som er mye for en fisk, står ikke i periodesystemet. For å finne ut det må noen ha undersøkt det, og det må finnes et sted det er skrevet ned.`
+  ], oppg: [
+{ grad: 1, sp: "Hva regner du ut når du\\na) deler gram på g/mol?\\nb) ganger mol med 24,5 L/mol?\\nc) ganger mol med 6,022 · 10²³ per mol?", svar: "a) Stoffmengden i mol. b) Volumet av en gass ved 25 °C. c) Antallet partikler." },
+    { grad: 5, sp: "Hvor mange kobberatomer er det i en ledning på 1,00 m med diameter 1,0 mm? Tettheten til kobber er 8,96 g/cm³.\\na) Lag et overslag i hodet først, bare med tierpotenser.\\nb) Regn ut.\\nc) Hvor nær kom du, og hvilket av tallene i overslaget var dårligst?", svar: "a) For eksempel: volumet er litt under 1 cm³, massen litt under 10 g, omtrent 0,1 mol, og altså rundt 10²³ atomer. b) Volum: π · 0,050² · 100 = 0,785 cm³. Masse: 7,04 g. n = 7,04 : 63,55 = 0,111 mol. N = 6,7 · 10²². c) Et overslag som treffer riktig tierpotens, er godt nok til å avsløre et komma på feil plass." },
+    { grad: 2, sp: "Aluminiumsfolie inneholder nesten rent aluminium. Et stykke veier 0,540 g.\na) Hvor mange mol er det?\nb) Hvor mange atomer?\nc) Det reagerer med oksygen til Al₂O₃. Hvor mye oksid kan det bli?", svar: "a) 0,540 : 26,98 = 0,0200 mol. b) 1,21 · 10²². c) 0,0100 mol Al₂O₃ · 101,96 g/mol = 1,02 g." },
+    { grad: 3, sp: "Når svovelkis røstes, brennes den: FeS₂ + O₂ → Fe₂O₃ + SO₂.\na) Balanser.\nb) Hvor mye SO₂ kommer fra 100 kg FeS₂?\nc) Hvilken type reaksjon er det?", svar: "a) 4 FeS₂ + 11 O₂ → 2 Fe₂O₃ + 8 SO₂. b) 833,5 mol FeS₂ gir 1667 mol SO₂, som er 107 kg. c) Redoks." },
+    { grad: 2, sp: "Du har to hvite pulver, NaCl og NaHCO₃, i umerkede glass på et øvingsrom. Foreslå en test, skriv likningen, og si hvilken reaksjonstype det er.", svar: "Drypp på litt eddik. NaHCO₃ bruser: HCO₃⁻ + CH₃COOH → CH₃COO⁻ + H₂O + CO₂. Syre-base. Man smaker aldri på kjemikalier." },
+    { grad: 4, sp: "8,40 g nitrogen og 1,50 g hydrogen reagerer til ammoniakk. Det dannes 6,33 g. Finn begrensende reaktant, teoretisk utbytte og prosentvis utbytte.", svar: "0,2998 mol N₂ og 0,7426 mol H₂. H₂ delt på 3 gir 0,2475, så hydrogen begrenser. Teoretisk: 0,4950 mol NH₃ = 8,44 g. Utbytte: 75,0 %." },
+    { grad: 4, sp: "Birk sier at jernet i Skarbekken veier 14 ganger så mye som kobberet, og at det derfor er 14 ganger så farlig for fisk. Finn to feil i resonnementet.", svar: "Antall ioner er 16 ganger så stort, for atommassene er ulike. Og farlighet følger ikke mengden: Ulike ioner virker helt ulikt i kroppen, så man må sammenligne hver av dem med hva fisken tåler av akkurat det ionet." }
   ] }
   ],
   sam: [
-    "Aluminiumsfolie inneholder nesten rent aluminium. Et stykke veier 0,540 g. a) Hvor mange mol er det? b) Hvor mange atomer? c) Det reagerer med oksygen til Al₂O₃. Hvor mye oksid kan det bli? || a) 0,540 : 26,98 = 0,0200 mol. b) 1,21 · 10²². c) 0,0100 mol Al₂O₃ · 101,96 g/mol = 1,02 g.",
-    "Når svovelkis røstes, brennes den: FeS₂ + O₂ → Fe₂O₃ + SO₂. a) Balanser. b) Hvor mye SO₂ kommer fra 100 kg FeS₂? c) Hvilken type reaksjon er det? || a) 4 FeS₂ + 11 O₂ → 2 Fe₂O₃ + 8 SO₂. b) 833,5 mol FeS₂ gir 1667 mol SO₂, som er 107 kg. c) Redoks.",
-    "Du har to hvite pulver, NaCl og NaHCO₃, i umerkede glass på et øvingsrom. Foreslå en test, skriv likningen, og si hvilken reaksjonstype det er. || Drypp på litt eddik. NaHCO₃ bruser: HCO₃⁻ + CH₃COOH → CH₃COO⁻ + H₂O + CO₂. Syre-base. Man smaker aldri på kjemikalier.",
-    "8,40 g nitrogen og 1,50 g hydrogen reagerer til ammoniakk. Det dannes 6,33 g. Finn begrensende reaktant, teoretisk utbytte og prosentvis utbytte. || 0,2998 mol N₂ og 0,7426 mol H₂. H₂ delt på 3 gir 0,2475, så hydrogen begrenser. Teoretisk: 0,4950 mol NH₃ = 8,44 g. Utbytte: 75,0 %.",
-    "Birk sier at jernet i Skarbekken veier 14 ganger så mye som kobberet, og at det derfor er 14 ganger så farlig for fisk. Finn to feil i resonnementet. || Antall ioner er 16 ganger så stort, for atommassene er ulike. Og farlighet følger ikke mengden: Ulike ioner virker helt ulikt i kroppen, så man må sammenlikne hver av dem med hva fisken tåler av akkurat det ionet."
+"**Ett mol** er 6,022 · 10²³ partikler. $n = \\dfrac{m}{M}$ er formelen alt annet bygger på.",
+    "Gasser: **24,5 L/mol** ved 25 °C, uansett hvilken gass det er.",
+    "En **balansert** likning har like mange atomer av hvert slag og lik ladning på begge sider. Endre bare tallene foran.",
+    "**Felling:** ioner blir til fast stoff. **Syre-base:** et proton flytter seg. **Redoks:** elektroner flytter seg.",
+    "**Støkiometri:** til mol, gang med forholdet, fra mol.",
+    "Den reaktanten som gir lavest tall når du deler på koeffisienten, **begrenser**.",
+    "**Utbytte** er det du fikk delt på det du kunne fått. **Atomøkonomi** er hvor mye av massen som *kan* havne i produktet.",
+    "Avvik mellom regning og måling er et sted å lete, og ikke et nederlag."
   ],
   samf: fig(640, 300, [["mol", "n = m : M", "N = n · Nₐ,  V = n · 24,5 L/mol", LYSGUL], ["likning", "like atomer, lik ladning", "koeffisientene er antall mol", LYSBLA], ["type", "felling · syre-base · redoks", "ioner · H⁺ · elektroner", LYSGRONN], ["mengde", "g → mol → mol → g", "det du søker, står øverst", LYSROD], ["utbytte", "det som tar slutt først, styrer", "fått delt på mulig", LYSLILLA]].map(([a, c, d, f], i) => { const y = 2 + i * 60; return R(2, y, 122, 52, f, 6, 2) + TX(63, y + 33, a, { s: 20, f: MORK }) + TX(140, y + 22, c, { s: 19, a: "start" }) + TX(140, y + 46, d, { s: 18, a: "start", v: 500 }); }).join(""), "Oppsummering av kapitlet: mol, likning, reaksjonstype, mengdeberegning og utbytte")
 }

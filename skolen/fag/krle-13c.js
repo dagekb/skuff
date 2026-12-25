@@ -832,7 +832,7 @@ rel({
     { t: "**Taoismen** (daoismen) er kritisk til regler og ambisjoner. Boka *Daodejing* er etter tradisjonen skrevet av **Laozi**, men ingen vet om han har levd. **Dao** er veien alt følger. **Wu wei** er å handle uten å tvinge, som vannet som finner veien. *Yin* og *yang* er motsetninger som utfyller hverandre, som mørkt og lyst.", f: F.symbol("taoisme", { b: 130 }) },
     { t: "**Zhuangzi**, den andre store taoisten, drømte en gang at han var en sommerfugl. Da han våknet, spurte han: Er jeg Zhuangzi som har drømt at jeg var en sommerfugl, eller en sommerfugl som nå drømmer at den er Zhuangzi? Kan vi være sikre på hva som er virkelig?" },
     { t: "**Vedanta** bygger på Upanishadene i hinduismen. Filosofen Shankara mente at det innerste selvet, **atman**, er ett med **brahman**, det som ligger bak alt. Opplevelsen av å være atskilt er uvitenhet. Andre hinduistiske filosofer, som Ramanuja og Madhva, var uenige og holdt på forskjellen mellom sjelen og Gud.", f: FIG.os_selv() },
-    { t: "**Buddhistisk filosofi** sier at det vi kaller «jeg», er en strøm av skiftende deler: **anatta**, ikke-selv. I en gammel dialog forklarer munken Nagasena det med en vogn. Nagarjuna gikk videre og sa at *alt* er tomt for egen, uavhengig eksistens (**sunyata**, tomhet).", f: FIG.os_vogn() },
+    { t: "**Buddhistisk filosofi** sier at det vi kaller «jeg», er en strøm av skiftende deler: **anatta**, ikke-selv. I en gammel dialog forklarer munken Nagasena det med en vogn. Nagarjuna gikk videre og sa at *alt* er tomt for egen, uavhengig eksistens (**shunyata**, tomhet).", f: FIG.os_vogn() },
     { t: "**Samsara** og karma gir et menneskesyn der livet er en del av noe større enn én livstid, og der dyr og mennesker hører sammen. Derfor er **ahimsa**, ikke-vold mot alt levende, et viktig ideal, særlig i jainismen.", f: F.bilde("samsara", { utforsk: true, maks: 440 }) },
     { t: "**Pass på motsetningen «øst mot vest»:** «Østen er kollektiv og åndelig, Vesten er individualistisk og fornuftig» er en stereotypi. India har hatt streng logikk og materialister, og Vesten har mystikere og fellesskapstenkere. Sammenlign *tenkere*, ikke himmelretninger." }
   ],
@@ -845,7 +845,7 @@ rel({
 2 # brahman # det som ligger bak og i alt som finnes, i hinduistisk filosofi # =
 3 # anatta # læren om at det ikke finnes et fast selv # anatman|ikke-selv
 3 # advaita vedanta # retning som lærer at atman og brahman er ett # advaita
-4 # sunyata # tomhet: ingenting finnes uavhengig av alt annet # shunyata|tomhet
+4 # shunyata # tomhet: ingenting finnes uavhengig av alt annet # shunyata|tomhet
 4 # ahimsa # ikke-vold mot alt levende # =`,
   Q: `1 # Hvem er kjent for begrepene *ren* og *li*? # Konfucius # Laozi ~ Han knyttes til taoismen.|Buddha|Shankara ~ Han var filosof i hinduismen. # Han levde i Kina 551–479 f.Kr. ifølge tradisjonen.
 1 # Hva betyr *wu wei*? # Å handle uten å tvinge # Å arbeide hardt hver dag|Å ofre til forfedrene|Å adlyde keiseren blindt # Det er ikke latskap, men å virke i takt med tingene.

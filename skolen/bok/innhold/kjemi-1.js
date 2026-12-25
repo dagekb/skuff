@@ -96,7 +96,75 @@ const stige = () => { const Y = e => 300 + e / 13.6 * 272, niv = [[1, -13.6], [2
   u += pil(190, Q(-13.6), 190, Q(-3.4) + 2, GRONN, 3.4) + TX(200, 190, "tar opp\nenergi", { s: 18, a: "start", f: GRONN }) + pil(340, Q(-1.51), 340, Q(-3.4) - 1, ROD, 3.4) + pil(430, Q(-3.4), 430, Q(-13.6) - 2, "#7a4fc0", 3.4) + TX(440, 190, "sender ut\nfoton", { s: 18, a: "start", f: "#7a4fc0" });
   return fig(620, 312, u, "Energinivåene i hydrogenatomet: n lik 1 er minus 13,6 elektronvolt, n lik 2 minus 3,4, n lik 3 minus 1,51 og n lik 4 minus 0,85. En pil opp viser at atomet tar opp energi. Piler ned viser at det sender ut lys", 580); };
 const ORD = {
-  "atom": "Den minste delen av et grunnstoff."
+  "absorbans": "Hvor mye lys en løsning tar opp. A = −lg T, der T er andelen som slipper gjennom.",
+  "aktiveringsenergi": "Den minste energien partiklene må ha i et støt for at de skal reagere. Skrives Eₐ.",
+  "amfolytt": "Stoff som både kan gi fra seg og ta opp et proton. Vann og hydrogenkarbonat er eksempler.",
+  "atomnummer": "Antall protoner i kjernen. Det avgjør hvilket grunnstoff det er.",
+  "atomøkonomi": "Hvor stor del av massen til reaktantene som havner i produktet du vil ha.",
+  "base": "Stoff som tar opp protoner.",
+  "Beers lov": "A = ε · c · l. Absorbansen er proporsjonal med konsentrasjonen.",
+  "bindingsenergi": "Energien som trengs for å bryte ett mol av en binding i gass.",
+  "blindprøve": "Prøve som er behandlet likt med de andre, men mangler stoffet du leter etter.",
+  "dannelsesentalpi": "Entalpiendringen når ett mol av et stoff dannes av grunnstoffene i sin vanlige form.",
+  "dipol": "Molekyl med en litt positiv og en litt negativ side.",
+  "E-faktor": "Kilo avfall per kilo produkt.",
+  "eksoterm": "Reaksjon som gir fra seg varme. ΔH er negativ.",
+  "ekvivalenspunkt": "Punktet i en titrering der stoffene har reagert i nøyaktig det forholdet likningen sier.",
+  "elektronegativitet": "Hvor sterkt et atom trekker på elektronene i en binding.",
+  "elektronkonfigurasjon": "Hvordan elektronene i et atom er fordelt på skall og underskall.",
+  "endepunkt": "Det du ser i en titrering: der indikatoren skifter farge.",
+  "endoterm": "Reaksjon som tar opp varme. ΔH er positiv.",
+  "entalpi": "Mål på energien i et system ved konstant trykk. Endringen, ΔH, er varmen som går inn eller ut.",
+  "fellingsreaksjon": "Reaksjon der ioner i løsning danner et fast, tungtløselig stoff.",
+  "fortynning": "Å gjøre konsentrasjonen lavere ved å tilsette løsemiddel. Stoffmengden er den samme.",
+  "fotometer": "Instrument som måler hvor mye lys av en bestemt farge som slipper gjennom en prøve.",
+  "gravimetrisk analyse": "Å finne mengden av et stoff ved å veie, ofte etter felling.",
+  "grenseverdi": "Høyeste mengde av et stoff som er tillatt, for eksempel i drikkevann.",
+  "Hess' lov": "Entalpiendringen er den samme uansett hvilken vei reaksjonen går.",
+  "hydrogenbinding": "Sterk tiltrekning mellom et hydrogenatom bundet til N, O eller F og et ledig elektronpar i et annet molekyl.",
+  "indikator": "Stoff som skifter farge i et bestemt pH-område.",
+  "ion": "Atom eller atomgruppe med elektrisk ladning.",
+  "ionebinding": "Tiltrekningen mellom positive og negative ioner i et gitter.",
+  "ioniseringsenergi": "Energien som trengs for å fjerne det ytterste elektronet fra et atom i gass.",
+  "isotoper": "Atomer av samme grunnstoff med ulikt antall nøytroner.",
+  "kalorimeter": "Isolert beholder til å måle varmen fra en reaksjon.",
+  "katalysator": "Stoff som gjør en reaksjon raskere ved å gi den en vei med lavere aktiveringsenergi, uten å bli brukt opp.",
+  "kinetikk": "Læren om hvor fort reaksjoner går.",
+  "konsentrasjon": "Mengde stoff per volum løsning, for eksempel i mol/L eller mg/L.",
+  "korresponderende par": "En syre og basen den blir til når den har gitt fra seg ett proton.",
+  "kovalent binding": "Binding der to atomer deler et eller flere elektronpar. Også kalt elektronparbinding.",
+  "krystallvann": "Vannmolekyler med fast plass i et krystall.",
+  "ladningsbalanse": "At summen av positive ladninger i en løsning er lik summen av negative.",
+  "Le Chateliers prinsipp": "En likevekt som blir forstyrret, forskyves i den retningen som motvirker endringen.",
+  "likevekt": "Tilstand der reaksjonen går like fort begge veier, så mengdene er konstante.",
+  "metallbinding": "Tiltrekningen mellom positive metallioner og elektronene de deler.",
+  "mettet løsning": "Løsning som inneholder så mye av et stoff som den kan ved den temperaturen.",
+  "mol": "Enheten for stoffmengde. Ett mol er 6,022 · 10²³ partikler.",
+  "molmasse": "Massen til ett mol av et stoff, i g/mol. Kalles også molar masse.",
+  "oksoniumion": "H₃O⁺, ionet som gjør vannløsninger sure.",
+  "oktettregelen": "At mange atomer får åtte elektroner i ytterste skall når de binder seg.",
+  "orbital": "Området der et elektron mest sannsynlig er. Det er plass til to i hver.",
+  "overskudd": "Når det er mer av en reaktant enn det går med.",
+  "pH": "−lg[H₃O⁺]. Under 7 er surt og over 7 er basisk ved 25 °C.",
+  "ppb": "Deler per milliard. I vann er 1 ppb omtrent 1 µg/L.",
+  "ppm": "Deler per million. I vann er 1 ppm omtrent 1 mg/L.",
+  "protolyse": "Reaksjon der et proton flyttes fra en syre til en base.",
+  "reaktant": "Stoff som er med fra starten av en reaksjon.",
+  "sikkerhetsdatablad": "Dokument på 16 punkter om farene ved et stoff og hvordan det skal håndteres.",
+  "standardkurve": "Graf laget av målinger på kjente løsninger. Brukes til å finne en ukjent konsentrasjon.",
+  "støkiometri": "Regning med forholdet mellom stoffmengdene i en reaksjon.",
+  "svak syre": "Syre der bare en del av molekylene har gitt fra seg protonet.",
+  "syre": "Stoff som gir fra seg protoner.",
+  "systematisk feil": "Feil som trekker alle målingene i samme retning.",
+  "tilbaketitrering": "Å tilsette for mye av en reaktant og titrere det som er igjen.",
+  "tilskuerion": "Ion som er i løsningen, men ikke er med i reaksjonen.",
+  "titrering": "Å finne mengden av et stoff ved å la det reagere med en kjent løsning til alt er brukt opp.",
+  "tungtløselig": "Stoff som nesten ikke løser seg i vann.",
+  "usikkerhet": "Hvor mye et måleresultat kan avvike fra det riktige, for eksempel 65 ± 1.",
+  "valenselektroner": "Elektronene i det ytterste skallet. De bestemmer hvordan atomet reagerer.",
+  "volumetrisk": "Målt med volum, for eksempel i en byrette.",
+  "VSEPR": "Modell som gir formen på molekyler ut fra at elektronpar frastøter hverandre."
+
 };
 const V = { S, BLA, ROD, GRONN, GUL, GRA, ORANSJE, KULL, LILLA, HAV, MORK, RUST, RUSTLYS, VANN, CUBLA, LYSGUL, LYSBLA, LYSGRONN, LYSROD, LYSLILLA, LYSGRA, P, C, E, R, G, TX, strek, pil, fig, inn, seri, terning, flytkort, diagram, soylediagram, blande, flaske, etikett, ion, vannmol, kappe, beger, trippel, sym, elvekart, gruve, landskap, BLOKK, blokk, UV, linjefig };
 bok("kjemi-1", {
@@ -248,7 +316,7 @@ Al³⁺ er altså både lite og sterkt ladet. Hold fast på det. Et ion med mye 
     { grad: 5, sp: "Ioniseringsenergien til grunnstoffene i periode 2 er, fra venstre: 520, 900, 801, 1086, 1402, 1314, 1681 og 2081 kJ/mol.\na) Tegn dem i en graf.\nb) Forklar hovedmønsteret og begge hakkene.\nc) En venn sier at teorien er feil, siden den har to unntak på åtte. Svar.", svar: "a) Grafen stiger fra 520 til 2081 med to små fall. b) Effektiv kjerneladning øker mens skallet er det samme, derfor stiger den. Fallet fra Be til B kommer av at elektronet i bor tas fra 2p i stedet for 2s. Fallet fra N til O kommer av at to elektroner i oksygen deler orbital. c) For eksempel: Den enkle regelen «øker bortover» er en forenkling. Modellen med orbitaler forklarer både regelen og hakkene, og den sier på forhånd at de skal komme på akkurat de to stedene. At hakkene finnes, er et argument for modellen." }
   ] },
   { navn: "Lyset fra atomene", ferd: ["kj1-spektre"], km: "KM6224 KM6234", antall: [1, 1, 1, 1, 1], inn: [
-    `Strø litt vanlig salt i en gassflamme, og den blir gul. Kobbersalter gir grønt, kaliumsalter lys fiolett. Fyrverkeri er det samme, bare med større budsjett. Hvert grunnstoff har sin farge, og det kommer av hvordan elektronene sitter.`,
+    `Strø litt vanlig salt i en gassflamme, og den blir gul. Kobbersalter gir grønt, kaliumsalter lys fiolett. Fyrverkeri er det samme, bare med større budsjett. Mange grunnstoffer har sin egen flammefarge, og det kommer av hvordan elektronene sitter.`,
     { f: F.bilde("flammeprover", { navn: true, anim: false }), t: "Flammefarger. Den gule fra natrium er så sterk at den lett overdøver de andre." },
     `### Trinnene i stigen
 
@@ -304,14 +372,53 @@ Etter hvert kapittel fyller klassen ut én linje på etiketten til flaska. De ni
     { grad: 3, sp: "En lærer strør et ukjent salt i flammen. Den blir kraftig gul. Yonas noterer «natrium, ingenting annet». Hvorfor er det for tidlig å skrive det siste?", svar: "Den gule fargen fra natrium er så sterk at den dekker svakere farger, og bittesmå mengder natrium er nok. Det kan være flere metaller i saltet. Et spektroskop viser alle linjene hver for seg, eller han kan se gjennom blått glass som tar bort det gule." },
     { grad: 4, sp: "I en prøve av drikkevann finner instrumentet en linje ved 324,8 nm, men ikke ved 327,4 nm.\na) Kan du si at det er kobber i vannet? Drøft.\nb) Hva ville du gjort for å bli sikrere?", svar: "a) Ikke sikkert. Linjen ved 324,8 er den sterkeste fra kobber, så ved svært små mengder kan den andre være for svak til å synes. Men den kan også komme fra et annet stoff eller fra støy. Det er et tegn, ikke et bevis. b) For eksempel måle på nytt, måle en prøve uten kobber (en blindprøve), tilsette en kjent mengde kobber og se om linjen vokser, eller konsentrere prøven ved å dampe inn." },
     { grad: 5, sp: "En stjerne har mørke linjer ved 588,9 og 589,5 nm i spekteret. Noen sier: «Da vet vi at stjernen er full av natrium.» Skriv et svar på fire til seks setninger som sier hva linjene viser, og hva de ikke viser.", svar: "Et godt svar har med: Linjene viser at det finnes natriumatomer i gass som lyset har gått gjennom, og at gassen er kaldere enn det som lyser bak. Natrium gir svært sterke linjer, så det trenger ikke være mye av det. Styrken på linjen henger sammen med mengden, men også med temperaturen. Gassen kan ligge ytterst i stjernen eller et sted mellom stjernen og oss. Linjene sier ingenting om det indre. (Sola har kraftige natriumlinjer, men består av over 98 prosent hydrogen og helium.)" }
+  ] },
+  { navn: "Test deg selv", ferd: [], km: "KM6224 KM6232 KM6234", antall: 0, inn: [
+`Så langt har overskriften røpt hva oppgavene handlet om. Det gjør den ikke her, og heller ikke når noen spør deg ansikt til ansikt. Da er det første du må finne ut, hva slags spørsmål du har fått. Tabellen er et sted å starte. Dekk til den høyre kolonnen, og se om du kan den.`,
+    { tab: [["Ser du …", "begynn med …"], ["hvilket ion, hvilken ladning", "valenselektronene, eller hoppet i ioniseringsenergiene"], ["størst, minst, høyest", "Samme skall? Tell protoner. Ulikt skall? Tell skall"], ["farge, linjer, bølgelengde", "energien mellom to trinn, $E = hc/\\lambda$"], ["«hvorfor»", "drag, skjerming og avstand, i den rekkefølgen"], ["en modell", "hva den får til, og hvor den stopper"]] },
+    { eks: "Strontiumsalter gir rød flamme, men en løsning av strontiumklorid er fargeløs. Hvilken ladning har ionet, er det større eller mindre enn Ca²⁺, og hvor kommer fargen fra?", navn: "Tre spørsmål i ett", los: ["**Hva slags spørsmål?** Det første er konfigurasjon, det andre er størrelse, og det tredje er energitrinn. Ta dem hver for seg.", "**Ionet:** Strontium står i periode 5, gruppe 2, og slutter på 5s². De to går først. Ionet er Sr²⁺, med samme konfigurasjon som krypton.", "**Størrelsen:** Ca²⁺ har tre skall igjen, Sr²⁺ har fire. Sr²⁺ er størst. (Tabellen sier 118 mot 100 pm.)", "**Løsningen:** Sr²⁺ har bare fulle underskall. Neste trinn ligger så høyt at det trengs ultrafiolett lys for å komme dit. Synlig lys går rett gjennom.", "**Flammen:** Der får strontium elektroner tilbake og blir til atomer og små molekyler. De har trinn som ligger tettere, og noen av sprangene passer til rødt."] },
+    `Legg merke til at det samme grunnstoffet kan være fargeløst og rødt på samme dag. Fargen hører til elektronene og hvor de befinner seg, og ikke til kjernen.
+
+### To svar på samme spørsmål
+
+*«Hvorfor reagerer natrium lettere enn magnesium?»*`,
+    { les: "Middels svar", tekst: `Natrium har bare ett elektron i ytterste skall, og det vil det gi bort for å få fullt skall. Magnesium har to og må gi bort begge, og det er vanskeligere.` },
+    { les: "Godt svar", tekst: `Begge har de ytterste elektronene i skall 3, så avstanden er ikke så ulik. Men magnesium har ett proton mer, og like mange elektroner innenfor. Draget er derfor sterkere. Det vises i første ioniseringsenergi: 738 kJ/mol for magnesium og 496 for natrium. Magnesium må dessuten gi fra seg to elektroner, og det koster 738 + 1451 = 2189 kJ/mol. Tallene gjelder enkeltatomer i gass. I en ekte reaksjon får ionene energi tilbake når vann eller andre ioner legger seg rundt dem, så ioniseringsenergien er en viktig del av svaret, men ikke hele.` },
+    `Det første svaret er ikke galt. Det beskriver *hva* som skjer, og sier «vanskeligere» uten å si hvorfor. Ordet «vil» gjør dessuten atomet til en person. Det andre har en årsak (draget), et tall fra en tabell og en setning om hva tallet ikke dekker.
+
+### Fire feller
+
+- **Å ta 3d før 4s** når jern og kobber blir til ioner. De ytterste går først.
+- **Å si at atomet «vil ha» åtte.** Si at energien blir lavere, og hva som gjør at den blir det.
+- **Å blande kort bølgelengde med lite energi.** De går hver sin vei. Kort bølge, mye energi.
+- **Å slutte fra én linje.** Et grunnstoff er funnet når alle de sterke linjene er der.
+
+### Arket på veggen
+
+Ved siden av tavla har Oda hengt opp et tomt ark. Øverst står det *Hvorfor er det nesten ikke fisk der?* Alle som har en idé, skriver den ned. Ingen får stryke noe uten å ha en grunn som tåler å bli lest høyt.
+
+Yonas er først: **Det er noe annet i vannet enn kobber.** «Setningen på tavla sier bare noe om kobberet. Spekteret viste fem metaller til.»
+
+«Fire», sier Birk. «Sølvet var ikke der.»
+
+Forslaget blir stående. De vet nå *hvilke* grunnstoffer det er, men ikke hvor mye, og heller ikke hva hvert av dem gjør med en fisk. Under det er det god plass.`
+  ], oppg: [
+{ grad: 1, sp: "En partikkel har 13 protoner og 10 elektroner. Hva er det, og hvilken edelgass har den samme elektronkonfigurasjonen?", svar: "Al³⁺. Tretten protoner er aluminium, og tre færre elektroner gir ladningen 3+. Ti elektroner har også neon." },
+    { grad: 2, sp: "Et ukjent grunnstoff slutter på 3p⁴. Skriv hele elektronkonfigurasjonen, og si hvilken periode og gruppe det står i, hvilket ion det danner, og om ionet er større eller mindre enn atomet.", svar: "Svovel: 1s² 2s² 2p⁶ 3s² 3p⁴. Periode 3, gruppe 16. Det danner S²⁻, som er større enn atomet, fordi to ekstra elektroner frastøter de andre." },
+    { grad: 2, sp: "Sett i rekkefølge etter størrelse, minst først: Na⁺, Al³⁺, O²⁻, Mg²⁺. Begrunn med én setning.", svar: "Al³⁺, Mg²⁺, Na⁺, O²⁻. Alle har ti elektroner, og jo flere protoner som trekker på dem, jo mindre blir ionet." },
+    { grad: 3, sp: "Forklar for en på ungdomsskolen hvorfor en natriumflamme alltid er gul og aldri blå.", svar: "For eksempel: Elektronene i natrium kan bare stå på bestemte energitrinn. Når de faller ned igjen, sender de ut lys med nøyaktig den energien som skiller trinnene. For natrium passer det største spranget i synlig lys til gult." },
+    { grad: 4, sp: "Et foton fra en sinklampe har bølgelengde 213,9 nm.\na) Regn ut energien i joule.\nb) En binding mellom to karbonatomer trenger 346 kJ/mol for å ryke. Kan lyset fra lampa bryte den?\nc) Hva sier det om bruken av slike lamper?", svar: "a) 6,63 · 10⁻³⁴ · 3,00 · 10⁸ / (213,9 · 10⁻⁹) = 9,30 · 10⁻¹⁹ J. b) Per mol: 9,30 · 10⁻¹⁹ · 6,022 · 10²³ = 560 000 J = 560 kJ. Det er mer enn 346 kJ, så ja. c) Lyset kan skade øyne og hud og må skjermes." },
+    { grad: 5, sp: "Oda påstår at grunnstoff nummer 119, hvis noen lager det, kommer til å bli et svært reaktivt metall. Hun har aldri sett det, og det har ingen andre heller. Hvordan kan hun likevel ha gode grunner?", svar: "Etter nummer 118, som avslutter periode 7, fylles 8s. Nummer 119 ville få ett elektron ytterst, i et åttende skall, og stå i gruppe 1 under cesium og francium. Ioniseringsenergien er lav nederst i gruppen. Det er samme måte å tenke på som Mendelejev brukte. (For svært tunge atomer blir mønstrene mindre sikre, så det er en god hypotese og ikke et svar.)" }
   ] }
   ],
   sam: [
-    "Et ukjent grunnstoff slutter på 3p⁴. Skriv hele elektronkonfigurasjonen, og si hvilken periode og gruppe det står i, hvilket ion det danner, og om ionet er større eller mindre enn atomet. || Svovel: 1s² 2s² 2p⁶ 3s² 3p⁴. Periode 3, gruppe 16. Det danner S²⁻, som er større enn atomet, fordi to ekstra elektroner frastøter de andre.",
-    "Sett i rekkefølge etter størrelse, minst først: Na⁺, Al³⁺, O²⁻, Mg²⁺. Begrunn med én setning. || Al³⁺, Mg²⁺, Na⁺, O²⁻. Alle har ti elektroner, og jo flere protoner som trekker på dem, jo mindre blir ionet.",
-    "Forklar for en på ungdomsskolen hvorfor en natriumflamme alltid er gul og aldri blå. || For eksempel: Elektronene i natrium kan bare stå på bestemte energitrinn. Når de faller ned igjen, sender de ut lys med nøyaktig den energien som skiller trinnene. For natrium passer det største spranget i synlig lys til gult.",
-    "Et foton fra en sinklampe har bølgelengde 213,9 nm. a) Regn ut energien i joule. b) En binding mellom to karbonatomer trenger 346 kJ/mol for å ryke. Kan lyset fra lampa bryte den? c) Hva sier det om bruken av slike lamper? || a) 6,63 · 10⁻³⁴ · 3,00 · 10⁸ / (213,9 · 10⁻⁹) = 9,30 · 10⁻¹⁹ J. b) Per mol: 9,30 · 10⁻¹⁹ · 6,022 · 10²³ = 560 000 J = 560 kJ. Det er mer enn 346 kJ, så ja. c) Lyset kan skade øyne og hud og må skjermes.",
-    "Oda påstår at grunnstoff nummer 119, hvis noen lager det, kommer til å bli et svært reaktivt metall. Hun har aldri sett det, og det har ingen andre heller. Hvordan kan hun likevel ha gode grunner? || Etter nummer 118, som avslutter periode 7, fylles 8s. Nummer 119 ville få ett elektron ytterst, i et åttende skall, og stå i gruppe 1 under cesium og francium. Ioniseringsenergien er lav nederst i gruppen. Det er samme måte å tenke på som Mendelejev brukte. (For svært tunge atomer blir mønstrene mindre sikre, så det er en god hypotese og ikke et svar.)"
+"Elektronene er i **orbitaler**, med plass til to i hver. De fyller fra lavest energi: 1s 2s 2p 3s 3p 4s 3d 4p.",
+    "Når d-metaller blir til ioner, går 4s-elektronene **først**. Fe²⁺ er [Ar] 3d⁶ og Fe³⁺ er [Ar] 3d⁵.",
+    "Bortover i en periode øker **draget** fra kjernen. Atomene blir mindre, og ioniseringsenergi og elektronegativitet øker. Nedover er det omvendt.",
+    "Et **hopp** i ioniseringsenergiene viser hvor mange valenselektroner det er.",
+    "Positive ioner er mindre enn atomet sitt, og negative er større.",
+    "Et elektron som faller fra et trinn til et lavere, sender ut et **foton** med energien $E = hc/\\lambda$. Hvert grunnstoff har sine egne linjer.",
+    "En **modell** er god til noe bestemt. Si hva den viser, og hvor den svikter."
   ],
   samf: fig(640, 372, R(2, 2, 206, 368, LYSBLA, 8, 2) + R(216, 2, 206, 368, LYSGRONN, 8, 2) + R(430, 2, 206, 368, LYSGUL, 8, 2) + TX(105, 32, "elektronene", { s: 20, f: MORK }) + TX(319, 32, "mønstrene", { s: 20, f: MORK }) + TX(533, 32, "lyset", { s: 20, f: MORK })
     + TX(105, 72, "1s 2s 2p 3s 3p\n4s 3d 4p", { s: 20, f: MORK, v: 500 }) + [0, 1, 2].map(i => R(63 + i * 28, 122, 28, 34, "#fff", 2, 1.8, MORK) + TX(77 + i * 28, 146, i ? "↑" : "↑↓", { s: 20, f: MORK, v: 500 })).join("") + TX(105, 186, "to i hver,\nén i hver først", { s: 18, f: MORK, v: 500 }) + TX(105, 256, "ioner: ytterste\nskall går først", { s: 18, f: MORK, v: 500 }) + TX(105, 326, "Fe²⁺ er [Ar] 3d⁶", { s: 18, f: MORK })

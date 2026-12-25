@@ -21,10 +21,10 @@ BOKER["matte-2p"].mer = [...(BOKER["matte-2p"].mer || []), () => [
   del: [
 /* ---------------------------------------------------------------- 6A */
   { navn: "Andeler og løpende summer", ferd: ["m12p-kumulativ"], antall: [1, 1, 1, 0, 0], inn: [
-      D`I kapittel 1 så vi hvor mange som lastet ned episode 8 dag for dag. Det var 356 den første dagen, 231 den neste og så videre. Etter to uker var det 1 013 til sammen. Jon Isak lurer på noe annet nå: Hvor lenge må de vente før *de fleste* har hentet episoden?
+      D`I kapittel 1 så vi hvor mange som lastet ned den siste episoden i høst, dag for dag. Det var 356 den første dagen, 231 den neste og så videre. Etter to uker var det 1 013 til sammen. Jon Isak lurer på noe annet nå: Hvor lenge må de vente før *de fleste* har hentet episoden?
 
       Da trenger han to nye kolonner. **Relativ frekvens** er andelen av det hele: frekvensen delt på totalen. **Kumulativ frekvens** er en løpende sum: hvor mange det er *til og med* den raden.`,
-      { tab: [["Dag", "Frekvens", "Relativ", "Kumulativ"], ["1", "356", "35,1 %", "356"], ["2", "231", "22,8 %", "587"], ["3", "150", "14,8 %", "737"], ["4", "98", "9,7 %", "835"], ["5", "64", "6,3 %", "899"], ["6", "41", "4,0 %", "940"], ["7", "27", "2,7 %", "967"], ["8–14", "46", "4,5 %", "1 013"]], t: "Nedlastinger av episode 8. De sju siste dagene er slått sammen." },
+      { tab: [["Dag", "Frekvens", "Relativ", "Kumulativ"], ["1", "356", "35,1 %", "356"], ["2", "231", "22,8 %", "587"], ["3", "150", "14,8 %", "737"], ["4", "98", "9,7 %", "835"], ["5", "64", "6,3 %", "899"], ["6", "41", "4,0 %", "940"], ["7", "27", "2,7 %", "967"], ["8–14", "46", "4,5 %", "1 013"]], t: "Nedlastinger av den siste episoden i høst. De sju siste dagene er slått sammen." },
       { regel: D`$$\text{relativ frekvens}=\frac{\text{frekvens}}{\text{antall i alt}}$$
 
         Den **kumulative frekvensen** får du ved å legge til én frekvens om gangen. Det siste tallet skal være lik antallet i alt. Er det ikke det, har du regnet feil et sted.`, navn: "Relativ og kumulativ frekvens" },
@@ -181,7 +181,7 @@ BOKER["matte-2p"].mer = [...(BOKER["matte-2p"].mer || []), () => [
   { navn: "Tall i nyhetene", ferd: ["m12p-medier"], antall: [1, 1, 1, 0, 0], inn: [
       D`Eldbjørg var korrekturleser i Elvestrand Blad fra 1977 til 2011. Hun leste alt før det ble trykt. I tillegg førte avisa liste over **rettelser**, altså feil som ble oppdaget etterpå og rettet i avisa dagen etter. Jon Isak fant listen i et skap og laget et diagram.`,
       { f: akse([["2006", 43, "43"], ["2007", 39, "39"], ["2008", 46, "46"], ["2009", 41, "41"], ["2010", 38, "38"], ["2011", 44, "44"], ["2012", 3, "3", "rod"], ["2013", 1, "1", "rod"], ["2014", 0, "0", "rod"], ["2015", 0, "0", "rod"]], 0, 50, 10, { b: 480, h: 220 }), t: "Rettelser i Elvestrand Blad per år. Fra 2014 til avisa ble lagt ned i 2021 var det ingen." },
-      D`«Se så flinke de ble!» sa Tarjei. «Null feil i åtte år!»
+      D`«Se så flinke de ble!» sa Tarjei. «Ikke én rettelse på åtte år!»
 
       Eldbjørg sa bare: «Jeg ble sagt opp ved nyttår 2012.»
 
@@ -245,7 +245,7 @@ BOKER["matte-2p"].mer = [...(BOKER["matte-2p"].mer || []), () => [
       Lytteren fra Vågan skrev tilbake og lurte på om dette kom til å fortsette. Et datasett sier bare noe om det som har vært. Skal vi si noe om 2036, må vi lage en modell, og da gjelder reglene fra kapittel 1.`,
       { eks: D`Anslå hvor mange som har fylt 67 i Vågan i 2036, på to måter. I 2016 var det 2 796 som hadde fylt 57, og i 2026 er det 3 195 (kilde: SSB).`, navn: "To veier til 2036", los: [
         D`**Måte 1, lineær modell:** Fra 2006 til 2026 økte tallet fra 1 307 til 1 947. Det er $\frac{640}{20}=32$ personer i året. Om ti år: $1\,947+320=2\,267$.`,
-        D`**Måte 2, følg folkene:** De som har fylt 67 i 2036, har alt fylt 57 i dag. Av de 2 796 som hadde fylt 57 i 2016, ble det 1 947 på 67 år eller mer i 2026. Det er $\frac{1\,947}{2\,796}\approx 0,696$. Resten er døde eller har flyttet.`,
+        D`**Måte 2, følg folkene:** De som har fylt 67 i 2036, har alt fylt 57 i dag. Av de 2 796 som hadde fylt 57 i 2016, ble det 1 947 på 67 år eller mer i 2026. Det er $\frac{1\,947}{2\,796}\approx 0,696$. De som mangler, er døde eller har flyttet. Noen har også flyttet inn, og de er med i tallet.`,
         D`Holder den andelen seg, blir det $3\,195\cdot 0,696\approx 2\,224$ i 2036.`,
         D`De to anslagene skiller 43 personer. Når to ulike metoder gir nesten samme svar, kan vi stole litt mer på det. En kommune som planlegger sykehjem, kan si «omtrent 2 200 til 2 300».`] },
       D`Legg merke til at den andre måten bruker mer kunnskap. Den vet at ingen kan fylle 67 uten først å ha vært 57. Et godt datasett sammen med litt sunn fornuft slår ofte en linje gjennom to punkter.
@@ -259,7 +259,7 @@ BOKER["matte-2p"].mer = [...(BOKER["matte-2p"].mer || []), () => [
       O(2, D`En kommune spør om bibliotekets åpningstider ved å legge et skjema på biblioteket. Hva er galt med utvalget?`, D`Bare de som alt er på biblioteket når det er åpent, får svare. De som ikke rekker det på grunn av åpningstidene, blir ikke spurt.`),
       O(3, D`Folketallet i en kommune, per 1. januar: 2016: 12 400. 2026: 11 600. Antall bosatte over 80 år: 620 og 754. a) Regn ut andelene. b) Skriv én setning som er sann og viktig for dem som planlegger sykehjem.`, D`a) 5,0 % og 6,5 %. b) For eksempel: «Antallet innbyggere over 80 år økte med 22 % på ti år, selv om det bor færre i kommunen.» Det er antallet som avgjør hvor mange plasser det trengs.`),
       O(3, D`I en tabell er klassene $[0;\,20⟩$, $[20;\,40⟩$, $[40;\,60⟩$ og $[60;\,100⟩$ med 30, 45, 15 og 10 personer. a) Finn kumulativ frekvens. b) Hvor mange prosent er under 60? c) Anslå medianen.`, D`a) 30, 75, 90, 100 b) 90 % c) $20+\frac{20}{45}\cdot 20\approx 28,9$`),
-      O(4, D`To kilder sier ulike ting om samme by: «Vold øker med 25 %» og «Vold på laveste nivå på ti år». Lag tall for elleve år som gjør begge sanne.`, D`For eksempel 90, 85, 80, 75, 70, 65, 60, 56, 52, 40 og så 50. Fra 40 til 50 er 25 % økning. Den andre kilden kan mene de to siste årene samlet, eller ha skrevet før det siste året. Hvilket år du sammenligner med, avgjør historien.`),
+      O(4, D`To kilder sier ulike ting om samme by: «Volden økte med 25 % i fjor» og «Volden nesten halvert på ti år». Lag tall for elleve år som gjør begge sanne.`, D`For eksempel 90, 85, 80, 75, 70, 65, 60, 56, 52, 40 og så 50. Fra 40 til 50 er 25 % økning. Fra 90 til 50 er en nedgang på $\frac{40}{90}\approx 44\,\%$. Hvilket år du sammenligner med, avgjør historien.`),
       O(5, D`Lag en tabell for vurdering av en presentasjon med tall, med fem rader som *du* mener er viktigst. Bruk den på en nyhetssak eller på en tekst du har skrevet selv, og skriv ned én ting du ville endret.`, D`Her finnes det ingen fasit. En god tabell har med kilden, hva som er telt, om noe er sammenlignet, om diagrammet er ærlig, og om det er sagt mer enn tallene viser.`)
     ] }
   ],

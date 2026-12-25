@@ -16,7 +16,7 @@ BOKER["matte-2p"].mer = [...(BOKER["matte-2p"].mer || []), () => [
     "Velge det målet som passer til spørsmålet, og forklare hvorfor"],
   inn: [D`Etter episoden om lønn hadde det kommet en melding fra en lytter som ville følge opp:`,
     { f: paastand(5) },
-    D`«Den kan vi ta på ti minutter», sa Tarjei. «Snittet er jo midten. Halvparten over, halvparten under. Stemmer.»
+    D`«Den kan vi ta på ti minutter», sa Tarjei. «Snittet er jo midten, er det ikke? Halvparten over og halvparten under?»
 
     Jon Isak hadde slått opp hos SSB mens de snakket. «Snittlønna i 2025 var 62 070 kr i måneden», leste han. «Og 63 prosent tjener *mindre* enn det.» Det ble en lengre episode enn planlagt.
 
@@ -151,7 +151,7 @@ BOKER["matte-2p"].mer = [...(BOKER["matte-2p"].mer || []), () => [
         { f: hist([[0, 10, 1.2], [10, 20, 2.2], [20, 30, 1.8], [30, 60, .8], [60, 90, 4 / 30]], { x: [0, 90, 30], y: [2.5, .5], b: 250, h: 230, xnavn: "minutter", ynavn: "ansatte per minutt" }), t: "Riktig: arealet er frekvensen." }
       ], t: "De samme tallene. Se på klassen fra 30 til 60 minutter." },
       D`Kontroller med klassen $[30;\,60⟩$: Høyden er $\frac{24}{30}=0,8$ ansatte per minutt, og arealet er $0,8\cdot 30=24$ ansatte.`,
-      { feil: D`Klassen $[30;\,60⟩$ har flest ansatte, så det vanligste er å bruke mellom 30 og 60 minutter.`, rett: D`Klassen er tre ganger så bred som hver av de tre første. Per minutt er det flest i klassen $[10;\,20⟩$. Lager du klassene bredere, får du alltid flere i dem.` },
+      { feil: D`Klassen $[30;\,60⟩$ har flest ansatte, så det vanligste er å bruke mellom 30 og 60 minutter.`, rett: D`Klassen er tre ganger så bred som hver av de tre første. Per minutt er det flest i klassen $[10;\,20⟩$. Lager du en klasse bredere, får du aldri færre i den, og som regel flere.` },
       { tenk: D`Snittet ble 27,75 minutter. Hva måtte vi ha visst for å finne det nøyaktige svaret?`, svar: D`Hva hver av de 80 svarte. Når materialet er gruppert, er den opplysningen borte. Derfor bør du ta vare på rådataene hvis du kan.` }
     ], oppg: [
       O(1, D`Finn klassemidtpunktet og klassebredden: a) $[20;\,40⟩$ b) $[150;\,155⟩$ c) $[0;\,2,5⟩$`, D`a) 30 og 20 b) 152,5 og 5 c) 1,25 og 2,5`),
@@ -233,7 +233,7 @@ BOKER["matte-2p"].mer = [...(BOKER["matte-2p"].mer || []), () => [
       O(3, D`Et trinn har 18 elever i A med snittkarakter 4,3 og 27 elever i B med snitt 3,8. Finn snittet for alle 45.`, D`$\frac{18\cdot 4,3+27\cdot 3,8}{45}=\frac{180}{45}=4,0$.`),
       O(3, D`Anslå gjennomsnitt og median: $[0;\,20⟩$: 10 personer. $[20;\,40⟩$: 25 personer. $[40;\,80⟩$: 15 personer.`, D`Snitt: $100+750+900=1\,750$, og $\frac{1\,750}{50}=35$. Median: nummer 25 gir $20+\frac{15}{25}\cdot 20=32$.`),
       O(4, D`To snekkere kapper lister på 60 cm. A: 59,9, 60,0, 60,1, 60,0, 60,0. B: 59,5, 60,6, 60,0, 59,6, 60,3. a) Vis at begge har snitt 60,0. b) Finn standardavvikene. c) Hvem ville du latt kappe listene i stua di?`, D`a) Summen er 300,0 for begge. b) A: $\sqrt{\frac{0,02}{5}}\approx 0,06$ cm. B: $\sqrt{\frac{0,86}{5}}\approx 0,41$ cm. c) A. Snittet er likt, men listene til B passer ikke sammen.`),
-      O(4, D`Rett påstanden, og begrunn: «I snitt eier hver nordmann litt over fem millioner kroner, så folk flest er millionærer.» Du trenger ikke sjekke tallet.`, D`For eksempel: «I snitt eier hver nordmann *noen* millioner, men folk flest eier mindre enn det.» Formue er svært skjevt fordelt, så snittet ligger langt over medianen.`),
+      O(4, D`Rett påstanden, og begrunn: «En vanlig husholdning i Norge har en nettoformue på 3,9 millioner kroner.» I 2024 var snittet 3 890 400 kr. Halvparten av husholdningene hadde mindre enn 1 955 700 kr (kilde: SSB). Nettoformue er det du eier, minus det du skylder.`, D`For eksempel: «En vanlig husholdning i Norge har en nettoformue på omtrent *2* millioner kroner.» Medianen er 1 955 700 kr. Snittet er nesten dobbelt så høyt fordi noen få eier svært mye. Å bytte ut «En vanlig husholdning» med «Husholdningene» og legge til «i snitt» er også riktig.`),
       O(5, D`Et datasett med 20 verdier har snitt 50 og standardavvik 0. Du legger til én verdi, 71. a) Hva blir det nye snittet? b) Finn det nye standardavviket. c) Hva blir medianen og kvartilbredden?`, D`a) $\frac{1\,000+71}{21}=51$. b) 20 verdier avviker med 1 og én med 20: $\sqrt{\frac{20+400}{21}}=\sqrt{20}\approx 4,47$. c) Medianen er 50 og kvartilbredden 0. De merker ikke den nye verdien.`)
     ] }
   ],

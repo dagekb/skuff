@@ -154,7 +154,7 @@ En kontroll som **ladningsbalansen** koster ingenting. Den bruker tall du allere
     `Kobberet i Folla er 17,8 mikrogram per liter. For å få et bunnfall på et tidels gram måtte du ha filtrert flere tusen liter elv. Så lite må måles på en annen måte, og den vanligste er lys.
 
 I kapittel 1 så du at elektroner bare kan ta opp bestemte porsjoner energi. Et stoff som tar opp noen av fargene i hvitt lys, får farge av dem som er igjen. Tar det opp oransje, ser det blått ut. De to er **komplementærfarger**.`,
-    { tab: [["Vi ser", "Stoffet tar opp", "Bølgelengde"], ["gul", "fiolett", "420 nm"], ["oransje", "blågrønn", "490 nm"], ["rødfiolett", "grønn", "530 nm"], ["blå", "oransje", "610 nm"], ["blågrønn", "rød", "660 nm"]], t: "Omtrentlige verdier. Et stoff tar som regel opp et bredt bånd, ikke én linje." },
+    { tab: [["Vi ser", "Stoffet tar opp", "Bølgelengde"], ["gul", "fiolett", "420 nm"], ["oransje", "blå", "470 nm"], ["rødfiolett", "grønn", "530 nm"], ["blå", "oransje", "610 nm"], ["blågrønn", "rød", "660 nm"]], t: "Omtrentlige verdier. Et stoff tar som regel opp et bredt bånd, ikke én linje." },
     `Et **fotometer** bruker dette til å telle. Det sender lys med én bestemt farge gjennom prøven og måler hvor mye som kommer ut på den andre siden.`,
     { f: lysvei(), t: "Lyset som måles, har fargen prøven tar opp, og ikke fargen den har." },
     `Andelen som slipper gjennom, kalles **transmisjon**, $T$. Den er lett å forstå, men vanskelig å regne med. Setter du to like glass etter hverandre, og hvert av dem slipper gjennom halvparten, kommer det en firedel ut. Tre glass gir en åttedel. Derfor bruker vi en størrelse som øker like mye for hvert glass.`,
@@ -179,14 +179,14 @@ Først lager de en **standardkurve**: fem løsninger der de vet konsentrasjonen,
 
 Fotometri på farger klarer jern og kobber ned til noen tideler av et milligram per liter. Folla har titusener av ganger mindre enn det du har i flaska, og da må laboratoriene lese atomene selv. I **atomabsorpsjon** sprayes prøven inn i en flamme, slik at stoffet blir til frie atomer. Lampen er laget av det grunnstoffet man leter etter. En kobberlampe sender ut nøyaktig de linjene som kobberatomer tar opp, og alt annet i vannet er usynlig for den. Andre instrumenter gjør prøven om til ioner i et svært varmt plasma og sorterer dem etter masse. De kan finne milliarddeler.
 
-Spektroskopi svarer altså på to spørsmål. **Hvor** linjene ligger, sier hva som er der. **Hvor mye** lys som er borte, sier hvor mye det er. Det første er kvalitativt og det andre kvantitativt, og det er de samme spranget mellom energinivåer som ligger bak.`,
-    { gjor: `Du trenger tre like glass, en mørk saft eller te, vann, et hvitt ark og en mobil.
+Spektroskopi svarer altså på to spørsmål. **Hvor** linjene ligger, sier hva som er der. **Hvor mye** lys som er borte, sier hvor mye det er. Det første er kvalitativt og det andre kvantitativt, og det er de samme sprangene mellom energinivåer som ligger bak.`,
+    { gjor: `Du trenger seks like glass, en mørk saft eller te, vann, et hvitt ark og en mobil.
 
 1. Lag løsninger med 1, 2, 3, 4 og 5 spiseskjeer te i like mye vann til sammen. Det er standardene.
 2. Få noen til å lage en ukjent uten å si hvor mye de tok.
 3. Ta bilde av alle på hvitt ark i jevnt lys, og finn hvor den ukjente hører hjemme.
 4. Bruk gjerne en app som leser av fargeverdier. Lag en graf. Blir den rett?
-5. Hvor presist traff du? Hva må være likt for at sammenlikningen skal holde?`, navn: "Øyet som fotometer" },
+5. Hvor presist traff du? Hva må være likt for at sammenligningen skal holde?`, navn: "Øyet som fotometer" },
     `### Etiketten så langt`,
     { f: etikett(10), t: "Den siste linjen er fylt ut. Nå vet klassen hva som er i flaska, og hva som skal til for å gjøre noe med det." }
   ], oppg: [

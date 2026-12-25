@@ -156,14 +156,55 @@ Organiske navn hører også hjemme i historien om kobberet. Når malm skal skill
     { grad: 3, sp: "Tegn og sett navn på alle alkoholene med formelen C₄H₁₀O.", svar: "Fire: butan-1-ol, butan-2-ol, 2-metylpropan-1-ol og 2-metylpropan-2-ol." },
     { grad: 4, sp: "En flaske neglelakkfjerner har teksten «100 % acetonfri». Innholdet er etyletanoat. En nettbutikk skriver at den «ikke inneholder kjemiske løsemidler».\na) Tegn propanon og etyletanoat. Hvilke stoffklasser er de?\nb) Er det første utsagnet sant? Er det andre?\nc) Skriv en setning om innholdet som er både kort og riktig.", svar: "a) Propanon er et keton, etyletanoat en ester. b) Det første er sant: aceton er propanon, og det er ikke med. Det andre er usant. Etyletanoat er et kjemisk stoff og et løsemiddel, og det er derfor det løser lakk. c) For eksempel: «Løsemiddel: etyletanoat. Brannfarlig, bruk der det er god lufting.»" },
     { grad: 5, sp: "Lag et eget navnekart som figuren i starten av kapitlet, men for organiske stoffer.\na) Det skal ta en strekformel og ende i et navn, og bruke høyst seks spørsmål.\nb) Prøv det på 3-metylbutan-1-ol, pentan-3-on, 2-metylpropansyre og etylmetanoat.\nc) Finn et molekyl kartet ditt ikke klarer, og si hvilken regel som mangler.", svar: "a) Et kart som virker, spør for eksempel: Er det en gruppe med oksygen eller nitrogen? Er det C=O? Hva sitter ved siden av C=O (H, C, OH eller OC)? Hvor lang er den lengste kjeden med gruppen på? Fra hvilken ende blir tallet lavest? Hva stikker ut, og hvor? b) Kartet skal gi navnene i oppgaven. c) For eksempel ringer (sykloheksan), molekyler med to ulike grupper (melkesyre) eller dobbeltbindinger der gruppene kan stå på ulike sider (cis og trans)." }
+  ] },
+  { navn: "Test deg selv", ferd: [], km: "KM6209 KM6225", antall: 0, inn: [
+`Den som har pugget alle navnene, kan fortsatt svare feil. Feilen ligger nesten alltid i det første valget: hvilken type stoff det er. Bruk derfor fem sekunder på det før du skriver noe. Metall og ikke-metall? To ikke-metaller? Karbon med hydrogen? Et sammensatt ion?
+
+Deretter må du se nøye på endelsen. Kjemispråket er fullt av ord som nesten er like.`,
+    { tab: [["Ordet", "Formelen", "Forvekslet med"], ["sulf**id**", "S²⁻", "sulf**itt** SO₃²⁻ og sulf**at** SO₄²⁻"], ["ammon**ium**", "NH₄⁺, et ion", "ammon**iakk** NH₃, en gass"], ["nitr**id**", "N³⁻", "nitr**itt** NO₂⁻ og nitr**at** NO₃⁻"], ["**hydrogenklorid**", "HCl(g), molekyler", "**saltsyre** HCl(aq), ioner"], ["et**an**, et**en**", "C₂H₆, C₂H₄", "etan**ol** C₂H₅OH og etan**al** CH₃CHO"], ["met**yl**", "CH₃–, en sidegruppe", "met**an** CH₄, et stoff"]] },
+    { eks: "På en krukke står det (NH₄)₂Fe(SO₄)₂ · 6 H₂O. Hva heter stoffet, og hvilke ioner får du hvis du løser det i vann?", navn: "Et stoff du ikke har sett før", los: ["**Type:** Metall og sammensatte ioner. Det er et salt, og da skal ingen antall være med i navnet.", "**Finn det du kjenner:** To NH₄⁺ gir 2+. To SO₄²⁻ gir 4−.", "**Finn det du ikke kjenner:** Jernet må dekke resten, 4 − 2 = 2. Det er Fe²⁺.", "**Prikken:** seks krystallvann for hver formelenhet.", "**Navnet:** ammoniumjern(II)sulfat med seks krystallvann. I gamle bøker heter det Mohrs salt.", "**I vann:** NH₄⁺, Fe²⁺ og SO₄²⁻, i forholdet 2 : 1 : 2, og krystallvannet blir borte i resten av vannet."] },
+    `Du hadde ingen regel for salter med *to* ulike metaller eller positive ioner. Det gjorde ikke noe. Ladningene må gå opp uansett hvor mange slags ioner det er.
+
+### To svar på samme spørsmål
+
+*«Hva er forskjellen på HCl(g) og HCl(aq)?»*`,
+    { les: "Middels svar", tekst: `HCl(g) er hydrogenklorid, og det er en gass. HCl(aq) er saltsyre, og den er løst i vann.` },
+    { les: "Godt svar", tekst: `Formelen er den samme, men partiklene er ikke det. HCl(g) er molekyler med en polar kovalent binding, og heter hydrogenklorid. Leder du gassen ned i vann, reagerer molekylene med vannet og blir til ioner, H₃O⁺ og Cl⁻. Da heter det saltsyre. Forskjellen kan måles: Saltsyre leder strøm, og flytende hydrogenklorid gjør det nesten ikke. Formelen HCl(aq) er altså en kortform. Den sier hva som ble helt i vannet, og ikke hva som er der etterpå.` },
+    `Begge svarene har riktige navn. Det andre bruker navnet som en inngang til hva stoffet *er*, og foreslår en måling som ville vist forskjellen. Legg merke til at det ikke er vanskeligere ord i det. Det er bare ett spørsmål til som er besvart: hva finnes egentlig i glasset?
+
+### Når navnet er feil i kilden
+
+Birk skal finne ut hvor mye nitritt det er lov å ha i vann, og en nettside svarer 50 mg/L. Forskriften sier 0,5. Han har ikke lest feil. Siden har skrevet *nitritt* der det skulle stått *nitrat*.
+
+Den slags er lett å oppdage når du vet hva du skal se etter. Står det en formel ved siden av, så sjekk at den passer med navnet. Står det et tall, så sammenlign med en kilde til, helst den som eier tallet. Er de to uenige med en faktor ti, hundre eller tusen, er det som regel et navn, en enhet eller et komma som er byttet.
+
+### Arket på veggen
+
+Det gir Yonas en idé. Han skriver: **Noen har målt eller skrevet feil.** «Kanskje står det mikrogram et sted der det skulle vært milligram. Da er det tusen ganger mer kobber enn de tror, og gåten er løst.»
+
+«Da ville elva vært omtrent som flaska», sier Oda. «Og den er klar.»
+
+«Kobber i de mengdene ser man jo ikke», sier Birk.
+
+De blir enige om at forslaget er godt fordi det kan *prøves*. Finnes det flere målinger, fra ulike år og ulike laboratorier? Er de like, må feilen i så fall ha vært gjort på samme måte hver gang.`
+  ], oppg: [
+{ grad: 2, sp: "Finn formelen eller navnet.\na) kaliumpermanganat, når ionet er MnO₄⁻\nb) Cu₂S\nc) natriumsulfitt\nd) SF₆", svar: "a) KMnO₄. b) Kobber(I)sulfid: S²⁻ gir 2−, og to kobberioner deler på 2+. c) Na₂SO₃. d) Svovelheksafluorid." },
+    { grad: 1, sp: "Fyll ut:\na) KNO₃\nb) kobber(I)oksid\nc) N₂O₅\nd) ammoniumkarbonat\ne) propan-2-ol", svar: "a) Kaliumnitrat. b) Cu₂O. c) Dinitrogenpentaoksid. d) (NH₄)₂CO₃. e) CH₃CH(OH)CH₃." },
+    { grad: 3, sp: "En lapp på et glass er halvveis visket ut: «…sulfat · 7 H₂O, hvit». Hvilke to stoffer er det mest sannsynlig, og hvordan ville du funnet ut hvilket?", svar: "Magnesiumsulfat (epsomsalt) og sinksulfat, begge er hvite eller fargeløse med sju krystallvann. Jern(II)sulfat er grønt og kobbersulfat blått. Se etter CAS-nummer. Finnes det ikke, må stoffet analyseres eller leveres som farlig avfall. Man bruker ikke et glass man ikke vet hva inneholder." },
+    { grad: 3, sp: "Etansyre og metylmetanoat er isomerer med formelen C₂H₄O₂. Den ene koker ved 118 °C og den andre ved 32 °C. Tegn begge, og avgjør hvilken som er hvilken.", svar: "Etansyre: CH₃–C(=O)–OH, har O–H og lager sterke hydrogenbindinger, 118 °C. Metylmetanoat: H–C(=O)–O–CH₃, har ikke O–H, 32 °C." },
+    { grad: 4, sp: "Skriv en veiledning på fem linjer til en elev som tror at «jern(III)» betyr tre jernatomer. Bruk FeCl₃ og Fe₂O₃.", svar: "Veiledningen bør si at romertallet er ladningen på hvert jernion, vise at det er ett jernatom i FeCl₃ og to i Fe₂O₃, og at ladningen er 3+ i begge: 3 · (1−) = 3−, og 3 · (2−) = 6− delt på to jern." },
+    { grad: 5, sp: "En person advarer på nettet mot «dihydrogenmonoksid, som finnes i sur nedbør, kan gi brannskader og dreper tusenvis hvert år ved innånding».\na) Hva er stoffet?\nb) Er påstandene usanne?\nc) Hva lærer eksempelet deg om å vurdere tekster om kjemikalier?", svar: "a) Vann. b) Nei, hver for seg er de sanne: damp brenner, og folk drukner. c) Et fremmed navn og et utvalg av sanne fakta kan skape frykt. Finn ut hva stoffet er, hvor mye det er snakk om, og hva som er utelatt." }
   ] }
   ],
   sam: [
-    "Fyll ut: a) KNO₃ b) kobber(I)oksid c) N₂O₅ d) ammoniumkarbonat e) propan-2-ol || a) Kaliumnitrat. b) Cu₂O. c) Dinitrogenpentaoksid. d) (NH₄)₂CO₃. e) CH₃CH(OH)CH₃.",
-    "En lapp på et glass er halvveis visket ut: «…sulfat · 7 H₂O, hvit». Hvilke to stoffer er det mest sannsynlig, og hvordan ville du funnet ut hvilket? || Magnesiumsulfat (epsomsalt) og sinksulfat, begge er hvite eller fargeløse med sju krystallvann. Jern(II)sulfat er grønt og kobbersulfat blått. Se etter CAS-nummer. Finnes det ikke, må stoffet analyseres eller leveres som farlig avfall. Man bruker ikke et glass man ikke vet hva inneholder.",
-    "Etansyre og metylmetanoat er isomerer med formelen C₂H₄O₂. Den ene koker ved 118 °C og den andre ved 32 °C. Tegn begge, og avgjør hvilken som er hvilken. || Etansyre: CH₃–C(=O)–OH, har O–H og lager sterke hydrogenbindinger, 118 °C. Metylmetanoat: H–C(=O)–O–CH₃, har ikke O–H, 32 °C.",
-    "Skriv en veiledning på fem linjer til en elev som tror at «jern(III)» betyr tre jernatomer. Bruk FeCl₃ og Fe₂O₃. || Veiledningen bør si at romertallet er ladningen på hvert jernion, vise at det er ett jernatom i FeCl₃ og to i Fe₂O₃, og at ladningen er 3+ i begge: 3 · (1−) = 3−, og 3 · (2−) = 6− delt på to jern.",
-    "En person advarer på nettet mot «dihydrogenmonoksid, som finnes i sur nedbør, kan gi brannskader og dreper tusenvis hvert år ved innånding». a) Hva er stoffet? b) Er påstandene usanne? c) Hva lærer eksempelet deg om å vurdere tekster om kjemikalier? || a) Vann. b) Nei, hver for seg er de sanne: damp brenner, og folk drukner. c) Et fremmed navn og et utvalg av sanne fakta kan skape frykt. Finn ut hva stoffet er, hvor mye det er snakk om, og hva som er utelatt."
+"Finn **typen** stoff først. Salt: ingen tallord. To ikke-metaller: tallord.",
+    "I et salt skal **ladningene** til sammen bli null. Det gir formelen.",
+    "**Romertallet** er ladningen på metallionet, og ikke antallet.",
+    "**-id** er ett grunnstoff, **-at** har oksygen, og **-itt** har ett oksygen færre.",
+    "**Krystallvann** står etter prikken og skal være med når du veier.",
+    "**(s)**, **(l)**, **(g)** og **(aq)** forteller hvordan partiklene har det.",
+    "Et organisk navn leses som sidegruppe, stamme og endelse. Den **funksjonelle gruppen** gir endelsen og det laveste tallet.",
+    "**Isomerer** har samme molekylformel, men ulik oppbygning og ulike egenskaper."
   ],
   samf: fig(640, 292, [["salt", "positivt ion + negativt ion", "Fe₂(SO₄)₃", "jern(III)sulfat", LYSBLA], ["molekyl", "tallord", "N₂O₅", "dinitrogenpentaoksid", LYSGRONN], ["syre", "eget navn, (aq)", "HNO₃", "salpetersyre", LYSROD], ["hydrat", "· antall H₂O", "CuSO₄ · 5 H₂O", "kobber(II)sulfat\nmed fem krystallvann", LYSLILLA], ["organisk", "tall-gruppe + stamme + endelse", "", "2-metylpropan-1-ol", LYSGUL]].map(([a, c, d, e, f], i) => { const y = 2 + i * 58; return R(2, y, 122, 50, f, 6, 2) + TX(63, y + 32, a, { s: 20, f: MORK }) + TX(136, y + 32, c, { s: 18, a: "start", v: 500 }) + (e.includes("\n") ? TX(638, y + 20, d, { s: 18, a: "end" }) + TX(638, y + 43, "kobber(II)sulfat + vann", { s: 17, a: "end", v: 500 }) : d ? TX(638, y + 20, d, { s: 18, a: "end" }) + TX(638, y + 43, e, { s: 18, a: "end", v: 500 }) : TX(638, y + 32, e, { s: 18, a: "end" })); }).join(""), "Oversikt over navneregler: salt, molekyl, syre, hydrat og organisk stoff, med et eksempel på hver")
 }

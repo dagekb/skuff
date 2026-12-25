@@ -8,7 +8,7 @@ const maane = (x, y, r, alder) => { const v = alder / 29.53 * 2 * Math.PI, c = M
 const NYMAANE = [Date.UTC(2027, 1, 6, 16), Date.UTC(2027, 2, 8, 9.5), Date.UTC(2027, 3, 6, 24), Date.UTC(2027, 4, 6, 11), Date.UTC(2027, 8, 30, 2.6), Date.UTC(2027, 9, 29, 13.6)];
 const maanerute = (m0, d0, uker, merk, alt) => { const D = 864e5, S = Date.UTC(2027, m0 - 1, d0), b = 88, h = 62; let u = ["man", "tir", "ons", "tor", "fre", "lør", "søn"].map((d, i) => te(12 + i * b + b / 2, 18, d, { s: 17 })).join("");
   for (let i = 0; i < uker * 7; i++) { const t = new Date(S + i * D), m = t.getUTCMonth() + 1, d = t.getUTCDate(), x = 12 + i % 7 * b, y = 28 + Math.floor(i / 7) * h, k = merk[m + "-" + d], ny = NYMAANE.filter(n => n <= t.getTime() + 20 * 36e5).pop(), a = (t.getTime() + 20 * 36e5 - ny) / D;
-    u += re(x, y, b, h, k ? LYS[k[1]] || k[1] : i % 7 === 6 ? "#fbeee6" : "#fffdf8", 0, k ? 3 : 1.4) + te(x + 8, y + 21, d + (d === 1 || !i ? "/" + m : ""), { s: 17, a: "start", v: 700 }) + maane(x + b - 18, y + 18, 11, a) + (k ? te(x + b / 2, y + 53, k[0], { s: 16.5, v: 800 }) : ""); }
+    u += re(x, y, b, h, k ? LYS[k[1]] || k[1] : i % 7 === 6 ? "#fbeee6" : "#fffdf8", 0, k ? 3 : 1.4) + te(x + 8, y + 21, d + (d === 1 || !i ? "/" + m : ""), { s: 17, a: "start", v: 700 }) + maane(x + b - 18, y + 18, 11, a) + (k ? te(x + b / 2, y + 53, k[0], k[0] === "Deepavali" ? { s: 15, v: 700 } : { s: 16.5, v: 800 }) : ""); }
   return F.svg(640, 32 + uker * h, u, { alt, maks: 640 }); };
 K.maane = maane; K.maanerute = maanerute;
 // Når på året tre høytider faller, fem år på rad

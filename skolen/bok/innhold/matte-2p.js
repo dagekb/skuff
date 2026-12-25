@@ -179,8 +179,8 @@ bok("matte-2p", { navn: "Matematikk 2P", under: "Stemmer det?", fag: ["matte"], 
   Du trenger kalkulator i mange av oppgavene. Noen steder viser boka regneark, graftegner og programmer. Da står det hva du skriver, og hva du får, så du kan følge med uten maskin. Fra våren 2027 er eksamen uten datamaskin. Hva det betyr, står i kapittel 9. På skuff.no/skolen finner du flere oppgaver til hvert avsnitt og prøver på hver vanskelighetsgrad.`,
   ord: {
     "algoritme": "Nøyaktig oppskrift, steg for steg, på hvordan noe skal gjøres.",
-    "alminnelig inntekt": "Det som er igjen av inntekten når fradragene er trukket fra. Den blir det regnet 22 % skatt av.",
-    "annuitetslån": "Lån der du betaler like mye hver gang. Først er det mest rente, mot slutten mest avdrag.",
+    "alminnelig inntekt": "Det som er igjen av inntekten når fradragene er trukket fra. I denne boka er personfradraget også trukket fra. Skatten er 22 % av det.",
+    "annuitetslån": "Lån der du betaler like mye hver gang. Rentedelen er størst først, og avdraget blir større for hver gang.",
     "arbeidstegning": "Tegning med mål i millimeter og målestokk, så nøyaktig at en annen kan bygge etter den.",
     "avdrag": "Den delen av en innbetaling som gjør gjelda mindre.",
     "avvik": "Forskjellen mellom to verdier, for eksempel mellom en måling og gjennomsnittet.",
@@ -335,10 +335,10 @@ bok("matte-2p", { navn: "Matematikk 2P", under: "Stemmer det?", fag: ["matte"], 
 
         Du kan *ikke* dele den samlede prosenten på antall perioder.`, navn: "Gjennomsnittlig vekst" },
       { eks: D`Vågan kommune i Lofoten hadde 9 023 innbyggere 1. januar 2010 og 9 905 innbyggere 1. januar 2026 (kilde: SSB). Hvor mange prosent vokste folketallet med i året i gjennomsnitt?`, los: [
-        D`Samlet vekstfaktor: $\frac{9\,905}{9\,023}\approx 1,0977$. Kommunen vokste med 9,8 % i alt.`,
-        D`Det er 16 år: $b=\sqrt[16]{1,0977}\approx 1,00584$.`,
-        D`Veksten var omtrent 0,58 % i året.`,
-        D`På kalkulatoren kan du bruke $1,0977^{\frac{1}{16}}$ hvis du ikke finner tasten for høyere røtter. Husk parentes rundt brøken i eksponenten.`] },
+        D`Samlet vekstfaktor: $\frac{9\,905}{9\,023}\approx 1,0978$. Kommunen vokste med 9,8 % i alt.`,
+        D`Det er 16 år: $b=\sqrt[16]{1,0978}\approx 1,00585$.`,
+        D`Veksten var omtrent 0,6 % i året.`,
+        D`På kalkulatoren kan du bruke $1,0978^{\frac{1}{16}}$ hvis du ikke finner tasten for høyere røtter. Husk parentes rundt brøken i eksponenten.`] },
       { eks: D`Husleia er 11 200 kr. Den er satt opp med 4 % hvert av de tre siste årene. Hva var den for tre år siden?`, los: [
         D`Kall den gamle husleia $x$. Da er $x\cdot 1,04^3=11\,200$.`,
         D`$x=\frac{11\,200}{1,04^3}\approx\frac{11\,200}{1,124864}\approx 9\,957$ kr.`,
@@ -352,7 +352,7 @@ bok("matte-2p", { navn: "Matematikk 2P", under: "Stemmer det?", fag: ["matte"], 
       O(3, D`En kommune går fra 4 200 til 3 780 innbyggere på 9 år. Finn den gjennomsnittlige årlige endringen i prosent.`, D`$\sqrt[9]{\frac{3\,780}{4\,200}}=\sqrt[9]{0,9}\approx 0,9884$. Omtrent 1,2 % ned i året.`),
       O(3, D`En bruktbil er verdt 148 000 kr. Den har tapt 14 % av verdien hvert år i fire år. Hva var den verdt for fire år siden?`, D`$\frac{148\,000}{0,86^4}\approx\frac{148\,000}{0,547}\approx 270\,600$ kr.`),
       O(4, D`En butikk setter først opp alle prisene med 25 % og holder så «25 % på alt». Hva er kundenes egentlige avslag? Hvor stort måtte avslaget vært for å komme tilbake til den gamle prisen?`, D`$1,25\cdot 0,75=0,9375$. Avslaget er 6,25 %. For å komme tilbake må faktoren være $\frac{1}{1,25}=0,80$, altså 20 % avslag.`),
-      O(4, D`Prisen på en vare steg med 12 %, 3 % og 6 % tre år på rad. Finn den samlede økningen i prosent og den gjennomsnittlige per år. Forklar hvorfor gjennomsnittet ikke er helt 7 %.`, D`$1,12\cdot 1,03\cdot 1,06\approx 1,2228$, altså 22,3 %. $\sqrt[3]{1,2228}\approx 1,0694$, altså 6,9 % i året. Prosentene regnes av ulike tall, så de kan ikke legges sammen og deles på tre.`),
+      O(4, D`Prisen på en vare steg med 12 %, 3 % og 6 % tre år på rad. Finn den samlede økningen i prosent og den gjennomsnittlige per år. Forklar hvorfor gjennomsnittet ikke er helt 7 %.`, D`$1,12\cdot 1,03\cdot 1,06\approx 1,2228$, altså 22,3 %. $\sqrt[3]{1,2228}\approx 1,0693$, altså 6,9 % i året. Prosentene regnes av ulike tall, så de kan ikke legges sammen og deles på tre.`),
       O(5, D`Noe øker med $p$ % og minker så med $p$ %. Vis at den samlede vekstfaktoren er $1-\left(\frac{p}{100}\right)^2$, og forklar hva det betyr.`, D`Med $k=\frac{p}{100}$ er faktoren $(1+k)(1-k)=1-k^2$. Den er alltid mindre enn 1, så du ender alltid lavere enn du begynte. Er $p=20$, er faktoren $1-0,04=0,96$.`)
     ] },
 /* ---------------------------------------------------------------- 1B */
@@ -461,7 +461,7 @@ bok("matte-2p", { navn: "Matematikk 2P", under: "Stemmer det?", fag: ["matte"], 
         - Bruker du den **utenfor** målingene, **ekstrapolerer** du. Det blir mer usikkert jo lenger ut du går.
         - **Avviket** er forskjellen mellom det modellen sier, og det som ble målt.`, navn: "Tre ord om modeller" },
       { f: graf({ x: [0, 17], y: [0, 2500], b: 460, h: 280, steg: 2, stegY: 500, xnavn: "x", ynavn: "nedlastinger", f: [{ f: x => 520 * 1.1 ** x, fra: 0, til: 7, farge: "bla" }, { f: x => 520 * 1.1 ** x, fra: 7, til: 16.5, farge: "bla", stiplet: true }], punkt: punkter([[0, 520], [1, 575], [2, 627], [3, 694], [4, 760], [5, 842], [6, 921], [7, 1013]], "rod") }, M => R(M.X(0), M.Y(2500), M.X(7) - M.X(0), M.Y(0) - M.Y(2500), "gronn", { o: .1, w: 0 }) + tx(M.X(3.5), M.Y(2200), "målt", { s: 16, f: "gronn" }) + tx(M.X(11), M.Y(2200), "gjettet", { s: 16, f: "graa" })), t: D`Til venstre har vi målinger. Til høyre har vi bare formelen $f(x)=520\cdot 1,1^x$.` },
-      { eks: D`Den nye sesongen begynte 15. januar 2026. To uker senere viste målingen at episode 9 var lastet ned 1 046 ganger. Modellen sa 1 115. Hvor stort er avviket i antall og i prosent av det som ble målt?`, los: [
+      { eks: D`Vårsesongen begynte 15. januar 2026. To uker senere viste målingen at den første episoden, nummer 9 i alt, var lastet ned 1 046 ganger. Modellen sa 1 115. Hvor stort er avviket i antall og i prosent av det som ble målt?`, los: [
         D`Avviket er $1\,115-1\,046=69$ nedlastinger.`,
         D`I prosent av målingen: $\frac{69}{1\,046}\approx 0,066=6,6\,\%$.`,
         D`Modellen lå for høyt. Én bom beviser ikke at den er gal, men det er et tegn vi bør følge med på.`] },
@@ -492,11 +492,11 @@ bok("matte-2p", { navn: "Matematikk 2P", under: "Stemmer det?", fag: ["matte"], 
     ] },
 /* ---------------------------------------------------------------- 1E */
   { navn: "Dommen, og test deg selv", km: "KM447", inn: [
-      D`Første episode ble tatt opp torsdag 15. januar. Nasrin hadde regnet ut når modellen når hele Norge. Ved nyttår 2026 bodde det 5 627 400 mennesker her (kilde: SSB). Hun prøvde seg fram fra episode 8:
+      D`Den første episoden i vårsesongen ble tatt opp torsdag 15. januar. Fra da av telte de på nytt, så den heter episode 1. Nasrin hadde regnet ut når modellen når hele Norge. Ved nyttår 2026 bodde det 5 627 400 mennesker her (kilde: SSB). Hun prøvde seg fram fra den siste episoden i høst:
 
       $$1\,013\cdot 1,1^{90}\approx 5\,380\,000\qquad 1\,013\cdot 1,1^{91}\approx 5\,920\,000$$
 
-      Regnestykket til Tarjei stemte altså. Med en episode hver fjortende dag blir det torsdag 14. juni 2029, og da hører alle på, også spedbarna. «Og to uker etter?» spurte Eldbjørg. Jon Isak tastet: 6,5 millioner. Det er nesten 900 000 flere enn det finnes folk.`,
+      Regnestykket til Tarjei stemte altså. Med en episode hver fjortende dag fra 15. januar kommer nummer 99 torsdag 28. juni 2029, og da hører alle på, også spedbarna. «Og to uker etter?» spurte Eldbjørg. Jon Isak tastet: 6,5 millioner. Det er nesten 900 000 flere enn det finnes folk.`,
       { les: "To stempler", tekst: D`Nasrin holdt det ene stempelet. «Tallene fra i høst er riktige. Ti prosent er riktig. Regnestykket er riktig. *Stemmer*.»
 
         Jon Isak holdt det andre. «Det bor 6 480 mennesker i Elvestrand, og naboen min på 91 har aldri hørt en podkast. *Stemmer ikke*.»

@@ -191,7 +191,7 @@ BOKER["matte-2p"].mer = [...(BOKER["matte-2p"].mer || []), () => [
       O(3, D`Du stabler 48 kopper i to trekanter ved siden av hverandre. Går det opp uten rest? Prøv ulike størrelser.`, D`Trekanttallene opp til 48 er 1, 3, 6, 10, 15, 21, 28, 36 og 45. $45+3=48$, så ni rader og to rader går opp.`),
       O(4, D`Et rykte har nådd 2 700 av 9 000 innbyggere. I går var det 600 nye, og hver av dem forteller det til to tilfeldige i dag. a) Omtrent hvor mange nye blir det i dag? b) Hva ville ren dobling gitt?`, D`a) $1\,200\cdot 0,7=840$ b) 1 200`),
       O(4, D`Rett påstanden: «Bretter du et ark på midten 50 ganger, rekker det til månen.» Arket er 0,1 mm tykt, og det er omtrent 384 000 km til månen.`, D`$0,1\cdot 2^{50}$ mm $\approx 1,13\cdot 10^{14}$ mm $=113$ millioner km. Regnestykket holder med god margin, men ingen kan brette et ark så mange ganger. For eksempel: «Kunne du brettet et ark 42 ganger, ville det rukket til månen.»`),
-      O(5, D`Endre modellen slik at hver person bare forteller det til *én* tilfeldig person, i stedet for to. Forklar uten å regne hva som skjer med ryktet.`, D`Da blir det aldri flere nye enn dagen før, og så snart noen treffer en som vet det, blir det færre. I snitt dør ryktet ut raskt. Det må fortelles til mer enn én hver for å spre seg.`)
+      O(5, D`Endre modellen slik at hver person bare forteller det til *én* tilfeldig person, i stedet for to. Forklar uten å regne hva som skjer med ryktet.`, D`Da er det bare én ny om dagen. Første gang noen treffer en som alt vet det, stopper ryktet. Bare en liten del av bygda får høre det. Skal et rykte vokse, må hver fortelle det til mer enn én i snitt.`)
     ] }
   ],
   sam: [
