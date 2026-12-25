@@ -31,7 +31,7 @@ BOKER["fysikk-2"].mer = [...(BOKER["fysikk-2"].mer || []), () => [
 
 Noe holder igjen. Det kan ikke være magnetisme alene, for kobberet er ikke en magnet. Det kan ikke være elektrisitet alene, for ingen har koblet til et batteri. Svaret er at magneten *lager* strømmen selv, mens den faller.
 
-Michael Faraday fant dette ut i 1831. Ørsted hadde vist at strøm lager magnetfelt, og Faraday lette i ti år etter det motsatte. Han la sterke magneter ved siden av ledninger og ventet på strøm. Det kom ingen. Så la han merke til at nåla på måleren rykket til i det øyeblikket magneten ble *flyttet*.
+Michael Faraday fant dette ut i 1831. Ørsted hadde vist at strøm lager magnetfelt, og Faraday lette i ti år etter det motsatte. Han la sterke magneter ved siden av ledninger og ventet på strøm. Det kom ingen. Så la han merke til at nåla på måleren rykket til i det øyeblikket strømmen i en spole ved siden av ble slått *på* eller *av*. Noen uker senere fikk han den samme virkningen ved å *flytte* en magnet.
 
 Nesten all strømmen i Norge lages slik.`
   ],
@@ -107,7 +107,7 @@ Loven bør prøves, og det er mange måter å gjøre det på.`,
 **Risiko:** Sterke magneter knuser hvis de slår sammen, og de klyper. Hold dem unna pacemakere og bankkort.`, navn: "Å indusere spenning (på skolen)" },
     { f: spoleGraf(), t: "En magnet faller gjennom en spole. Loggeren tegner to topper med hvert sitt fortegn." },
     r`Kurven sier mye hvis du kan lese den. Når magneten kommer, øker fluksen, og spenningen går den ene veien. Midt i spolen er fluksen størst. Da endrer den seg ikke et øyeblikk, og spenningen er null. Når magneten går ut, minker fluksen, og spenningen snur. Den andre toppen er *høyere* fordi magneten har fått større fart. Men den er også *smalere*, og arealet under de to toppene er like stort. Det må det være: Arealet er $N\Delta\Phi$, og alt som gikk inn, gikk ut igjen.`,
-    { tab: [["$h$ (cm)", "$v$ (m/s)", "$U_{\\text{maks}}$ (V)", "$\\frac{U}{v}$ (V·s/m)"], ["5,0", "0,99", "0,41", "0,41"], ["10,0", "1,40", "0,57", "0,41"], ["20,0", "1,98", "0,83", "0,42"], ["40,0", "2,80", "1,15", "0,41"]], t: "Eksempel på målinger. Er hypotesen «dobbelt så fort gir dobbelt så stor spenning» rimelig?" },
+    { tab: [["$h$ (cm)", "$v$ (m/s)", "$U_{\\text{maks}}$ (V)", "$\\frac{U}{v}$ (V·s/m)"], ["5,0", "0,99", "0,41", "0,41"], ["10,0", "1,40", "0,57", "0,41"], ["20,0", "1,98", "0,83", "0,42"], ["40,0", "2,80", "1,15", "0,41"]], t: "Eksempel på målinger. Tallene er laget for boka. Er hypotesen «dobbelt så fort gir dobbelt så stor spenning» rimelig?" },
     r`Forholdet i den siste kolonnen er konstant innenfor noen prosent. Det er det Faradays lov forutsier: Samme fluksendring på halve tida gir dobbel spenning. En god rapport ville sagt hvor stor usikkerheten i $h$ er (en halv centimeter betyr mye når $h$ er 5 cm), og foreslått en videre undersøkelse, for eksempel med ulikt antall vindinger.
 
 ### Lenz: naturen er motvillig`,
@@ -208,13 +208,13 @@ Den siden som har flest vindinger, har høyest spenning og minst strøm.`, navn:
 
 ### Hvorfor 420 000 volt?
 
-Ledninger har resistans, og strøm i en resistans gir varme: $P_{\text{tap}} = RI^2$. For å overføre en bestemt effekt $P = UI$ kan du velge mellom høy spenning og stor strøm. Strømmen er kvadrert i tapet, spenningen er ikke med. Da er valget enkelt.`,
+Ledninger har resistans, og strøm i en resistans gir varme: $P_{\text{tap}} = RI^2$. For å overføre en bestemt effekt $P = UI$ kan du velge mellom høy spenning og stor strøm. Strømmen er kvadrert i tapet, spenningen er ikke med. Da er valget enkelt. (Vi regner som om det var én leder. Ekte kraftlinjer har tre, men tankegangen er den samme.)`,
     { f: nettF(), t: "Høy spenning på de lange strekkene, lav der folk bor." },
     { eks: r`20 MW skal gjennom en linje med resistansen 5,0 Ω. Finn tapet når spenningen er a) 22 kV og b) 132 kV.`, navn: "Seks ganger så høyt", los: [
       r`**a)** $I = \frac{P}{U} = \frac{20 \cdot 10^6}{22\,000}\text{ A} = 909\text{ A}$. $P_{\text{tap}} = RI^2 = 5,0 \cdot 909^2\text{ W} = 4,1\text{ MW}$, altså 21 %.`,
       r`**b)** $I = 152\text{ A}$ og $P_{\text{tap}} = 0,11\text{ MW}$, altså 0,6 %.`,
       r`**Rimelig?** Seks ganger så høy spenning gir en sjettedel av strømmen og $\frac{1}{36}$ av tapet. $\frac{4,1}{36} = 0,11$. Det stemmer.`] },
-    { feil: r`Mange regner ut tapet som $\frac{U^2}{R}$ og setter inn 132 kV.`, rett: r`132 kV er spenningen mellom linja og jord (eller mellom linjene). Spenningen *langs* linja, fra den ene enden til den andre, er bare $RI = 760$ V. Bruk $RI^2$, så går det ikke galt.` },
+    { feil: r`Mange regner ut tapet som $\frac{U^2}{R}$ og setter inn 132 kV.`, rett: r`132 kV er spenningen *mellom* ledningene. Spenningen *langs* linja, fra den ene enden til den andre, er bare $RI = 760$ V. Bruk $RI^2$, så går det ikke galt.` },
     r`Høyspent krever høye master, lange isolatorer og god avstand, så helt fram til huset går det ikke. I 2024 forsvant 8,3 TWh som varme i regional- og distribusjonsnettet i Norge, omtrent fem prosent av det som ble produsert.
 
 ### Induksjon på kjøkkenbenken
@@ -236,7 +236,7 @@ Nå kan vi svare på det siste spørsmålet i loggen fra kapittel 5. Nordlyset e
       r`**Rimelig?** Det blir 2 V per kilometer. Regnet ut fra målinger i 1994–2011 var det største feltet i Nord-Norge 4,5 V per kilometer, så størrelsen stemmer. Modellen er grov, for strømmen i bakken går på mange dyp samtidig.`] },
     r`50 ampere høres lite ut for en linje som tåler over tusen. Problemet er at den endrer seg sakte, over minutter, så for transformatoren er den *likestrøm*. Den magnetiserer jernkjernen fast i én retning, og kjernen rekker ikke lenger å følge vekselstrømmen. Den blir varm, og nettet ustabilt.
 
-13. mars 1989 falt strømmen ut i hele Quebec i Canada på halvannet minutt. Seks millioner mennesker var uten strøm i ni timer. 30. oktober 2003 ble det mørkt i Malmö i omtrent en time. I 2024 koblet en transformator ved Namsos seg ut under en storm. Derfor følger nettselskapene med på sola, og det er en av grunnene til at noen skyter raketter fra Andøya.`
+Den 13. mars 1989 falt strømmen ut i hele Quebec i Canada på halvannet minutt. Seks millioner mennesker var uten strøm i ni timer. 30. oktober 2003 ble det mørkt i Malmö i omtrent en time. I 2024 ble en transformator ved Namsos koblet ut under en storm. Derfor følger nettselskapene med på sola, og det er en av grunnene til at noen skyter raketter fra Andøya.`
   ], oppg: [
     { grad: 2, sp: r`En transformator har 1500 vindinger på primærsiden, som er koblet til 230 V. Den skal gi 20 V til en datamaskin som bruker 65 W. Hvor mange vindinger trengs på sekundærsiden? Finn strømmen på begge sider.`, svar: r`$N_2 = 1500 \cdot \frac{20}{230} = 130$. $I_2 = \frac{65}{20} = 3,3$ A. $I_1 = \frac{65}{230} = 0,28$ A.` },
     { grad: 3, sp: r`Forklar hvorfor a) en transformator ikke virker på likestrøm, b) kjernen er laget av tynne plater, og c) en aluminiumskjele blir dårlig varmet på en vanlig induksjonstopp.`, svar: r`a) Konstant strøm gir konstant fluks, og da blir det ikke indusert spenning.

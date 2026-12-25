@@ -192,7 +192,7 @@ Da hjelper det ikke med krysningsskjema, for ingen har én genotype du kan peke 
 
 ### Skriv det så sensor kan følge deg
 
-I arveoppgaver får du poeng for veien, ikke bare svaret. Skriv hva bokstavene betyr, før du bruker dem: «A = lilla, a = hvit.» Velg bokstaver der stor og liten er lette å skille. S og s er et dårlig valg for hånd. Skriv kjønnscellene. Avslutt med en setning der du svarer på det det ble spurt om, for eksempel sjansen for en *sønn med* egenskapen, som ikke er det samme som sjansen for at en sønn har den.
+I arveoppgaver får du poeng for veien, ikke bare svaret. Skriv hva bokstavene betyr, før du bruker dem: «A = lilla, a = hvit.» Velg bokstaver der stor og liten er lette å skille. S og s er et dårlig valg for hånd. Skriv kjønnscellene. Regner du sannsynlighet, så si om du ganger fordi begge deler må skje, eller legger sammen fordi det finnes flere veier. Avslutt med en setning der du svarer på det det ble spurt om, for eksempel sjansen for en *sønn med* egenskapen, som ikke er det samme som sjansen for at en sønn har den.
 
 Den siste er verdt å stoppe ved. Er mor bærer av et X-bundet allel, er sjansen $\\frac{1}{2}$ for at en sønn har egenskapen, men bare $\\frac{1}{4}$ for at neste barn blir en sønn med den.
 

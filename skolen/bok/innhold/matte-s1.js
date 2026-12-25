@@ -109,10 +109,10 @@ const lengde = f => { let t = f, u; do { u = t; t = t.replace(/\\frac\{([^{}]*)\
 const smal = (s, m = 17) => typeof s !== "string" ? s : s.replace(/(\$\$?)([^$]+)\1/g, (h, d, f) => { if (d === "$$" || /\\cases/.test(f) || lengde(f) <= m) return h; const l = [""]; let n = 0; for (const x of f.match(/\\[A-Za-z]+|\\.|[^\\]/g) || []) { if (/^[([{]$/.test(x)) n++; else if (/^[)\]}]$/.test(x)) n--; if (!n && /^(=|\\approx|\\Leftrightarrow|\\Rightarrow|\\leq|\\geq)$/.test(x) && l[l.length - 1].trim()) l.push(""); l[l.length - 1] += x; } const u = []; l.forEach(x => { if (u.length && lengde(u[u.length - 1] + x) <= m) u[u.length - 1] += x; else u.push(x); }); return u.map(x => "$" + x.trim() + "$").join(" "); });
 const kap = l => (l.forEach(k => k.del.forEach(d => (d.oppg || []).forEach(o => { o.svar = smal(o.svar); }))), l);
 const hj = { kap, KAFE, konto, tusen, fordeling, under, sekanter, tabell, D, n1, tx, inni, graf, fortegn, intervall, felt, kode, cas, stolper, abc, svar, UTEN, MED };
-bok("matte-s1", { navn: "Matte S1", under: "Matematikk for samfunn og økonomi", fag: ["matte"], trinn: 12, kurs: "S1", sett: ["matte-S1"], hj,
+bok("matte-s1", { navn: "Matte S1", under: "Matematikk for samfunn og økonomi", fag: ["matte"], trinn: 12, kurs: "S1", sett: ["matte-S1"], fro: 2, hj,
   om: D`Hva er det beste valget når du bare får prøve én gang? Hva skal en vare koste, hvor mye tåler lånet, og hvor overrasket skal du være når noe går galt?
 
-  Boka følger Ylva og Kasim, som åpner en kafé med 300 brettspill og har ett år på å få det til å gå rundt. Derivasjon finner prisen, kombinatorikk teller mulighetene, og sannsynlighet forklarer kveldene som ikke ble som planlagt. Kafeen er oppdiktet, men tallene om renter, priser og befolkning er ekte.
+  Boka følger Ylva og Kasim, som åpner en kafé med 300 brettspill og har ett år på å få det til å gå rundt. Derivasjon finner prisen, kombinatorikk teller mulighetene, og sannsynlighet forklarer kveldene som ikke ble som planlagt. Kafeen er oppdiktet, men tallene om priser, arbeid og befolkning i Norge er ekte.
 
   Når du er ferdig, kan du derivere og drøfte funksjoner, finne beste pris og størst overskudd, regne med logaritmer, lage modeller av tall fra samfunnet og regne på tilfeldigheter. Hver del har gjennomregnede eksempler, oppgaver på fem nivåer og full fasit. Siste kapittel har et helt øvingssett til eksamen.`,
   ord: {

@@ -147,7 +147,7 @@ I haust stod tre ungar utanfor med ein ball. Dei kika inn gjennom glaset i døra
 
 Den siste setningen hos Woolf er lang, og den går i skritt. «Og jeg tenkte på … og på … og jeg tenkte …» Leddene er bygd likt, så vi går oss ikke bort. Semikolonene er små stopp under gatelyktene. Så kommer den tanken alt har vært på vei mot, og den er formet som et forbehold: *kanskje*. I originalen står det «locked out» og «locked in». To små ord skiller de to skjebnene.
 
-«Golvet» gjør det motsatte. Setningene er korte og ser uskyldige ut. «Eg har teke kurset.» «Eg hadde òg dårleg tid.» Fortelleren forklarer seg uten at noen har spurt. Når noen gjør det, bør leseren spisse ørene.
+«Golvet» gjør det motsatte. Setningene er korte og ser uskyldige ut. «Eg har teke kurset.» «Eg hadde òg dårleg tid.» Fortelleren forklarer seg uten at noen har spurt om det, og uten å se på de tre ungene. Når noen gjør det, bør leseren spisse ørene.
 
 ### Før du skriver
 
