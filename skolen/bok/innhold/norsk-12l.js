@@ -6,7 +6,7 @@ const { SV12, ARK12, KANT12, kjede12, BLA12, OKER12, ROD12, GRO12, LIL12, GRA12,
 const rekke12 = ark12(640, 262, [["1 Innhold", "Svarer teksten på oppgaven?", 20, 600, ROD12], ["2 Struktur", "Står avsnittene i riktig rekkefølge?", 60, 520, OKER12], ["3 Kilder og sitater", "Kan leseren finne dem igjen?", 100, 440, GRO12], ["4 Språk", "Setninger, tegn, skriveregler", 140, 360, BLA12]].map(([a, b, x, w, f], i) => r12(x, 8 + i * 61, w, 54, f, 6) + t12(320, 30 + i * 61, a, { s: 19, f: "#fff", v: 700 }) + t12(320, 51 + i * 61, b, { s: 17, f: "#fff" })).join(""), "Fire nivåer ovenfra og ned: innhold, struktur, kilder og sitater, språk.", 580);
 
 /* Et tegn med plass til to helsetninger, og ett med plass til en liste */
-const tegn12 = ark12(640, 214, [[":", "Kolon", "Nå kommer det.", 20, OKER12], [";", "Semikolon", "To som hører sammen.", 226, BLA12], ["–", "Tankestrek", "Vent litt.", 432, ROD12]].map(([a, b, c, x, f]) => r12(x, 14, 188, 184, "none", 8, `stroke="${f}" stroke-width="3"`) + t12(x + 94, 98, a, { s: 84, v: 700, f }) + t12(x + 94, 146, b, { s: 20, v: 700 }) + t12(x + 94, 174, c, { s: 17.5 })).join(""), "Tre tegn. Kolon: Nå kommer det. Semikolon: To som hører sammen. Tankestrek: Vent litt.", 580);
+const tegn12 = ark12(640, 214, [[":", "Kolon", "Nå kommer det.", 20, OKER12], [";", "Semikolon", "To hører sammen.", 226, BLA12], ["–", "Tankestrek", "Vent litt.", 432, ROD12]].map(([a, b, c, x, f]) => r12(x, 14, 188, 184, "none", 8, `stroke="${f}" stroke-width="3"`) + t12(x + 94, 98, a, { s: 84, v: 700, f }) + t12(x + 94, 146, b, { s: 20, v: 700 }) + t12(x + 94, 174, c, { s: 17.5 })).join(""), "Tre tegn. Kolon: Nå kommer det. Semikolon: To som hører sammen. Tankestrek: Vent litt.", 580);
 
 /* Hva skjedde med tekstene? To akser */
 const skjebne12 = ark12(640, 372, p12("M96 30V318H626", "none", "currentColor", 2.5) + t12(362, 352, "Hvor viktig noen syntes teksten var", { s: 18, v: 700 }) + `<g transform="translate(34 174) rotate(-90)">${t12(0, 0, "Hvor mye vi har igjen", { s: 18, v: 700 })}</g>` + t12(110, 340, "lite", { s: 16, a: "start" }) + t12(622, 340, "svært", { s: 16, a: "end" }) +
@@ -288,7 +288,7 @@ Pass på fella med årstall. Det er sant at Holberg var bekymret for trykte bøk
 - sammenligning punkt for punkt (kapittel 9)
 - bearbeiding, aktiv form og tegn (dette kapitlet)
 
-Se særlig på tegnene i tekst A. Hele utdraget er to setninger. Hvor ville du satt punktum, og hva ville Holberg tapt på det?
+Se særlig på tegnene i tekst A. Utdraget er på bare tre setninger. Hvor ville du satt punktum, og hva ville Holberg tapt på det?
 
 Velg selv hvor mye tid du bruker på hver del, men sett av de siste ti minuttene til å lese det du har skrevet. En leser som ikke er deg, skal kunne følge det uten å spørre. Det er til syvende og sist det en tekst er til for.`
     ], oppg: [

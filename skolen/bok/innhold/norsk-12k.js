@@ -65,7 +65,7 @@ Ingenting er grammatisk galt. Men ingen har noen gang sagt den høyt, og det er 
 
 **Skriv aktivt.** *Boka vart lesen av mange* blir *Mange las boka*. Passiv er lov når du ikke vet hvem som gjorde det, men la den ikke bli en vane.
 
-**Bruk *til* i stedet for genitiv-s.** *Kommunens planar* blir *planane til kommunen*, og *forfattarens stil* blir *stilen til forfattaren*. Ved personnavn går *Ibsens drama* fint, og *drama av Ibsen* går like fint.
+**Bruk «til» i stedet for genitiv-s.** *Kommunens planar* blir *planane til kommunen*, og *forfattarens stil* blir *stilen til forfattaren*. Ved personnavn går *Ibsens drama* fint, og *drama av Ibsen* går like fint.
 
 **Velg nynorske ord.** Mange ord på *-het* og *-else* har egne slektninger på nynorsk. Noen av dem er vakrere enn dem de erstatter.`,
       { tab: [["Bokmål", "Nynorsk", "Bokmål", "Nynorsk"], ["kjærlighet", "kjærleik", "forskjell", "skilnad"], ["frihet", "fridom", "mulighet", "høve"], ["ensomhet", "einsemd", "erfaring", "røynsle"], ["følelse", "kjensle", "beskrive", "skildre"], ["bevegelse", "rørsle", "anbefale", "tilrå"], ["virkelighet", "røyndom", "spørsmål", "spørsmål"]] },
