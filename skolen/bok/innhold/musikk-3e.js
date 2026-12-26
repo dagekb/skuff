@@ -79,7 +79,7 @@ return [
     { feil: "En god beat har alle rutene fulle.", rett: "Da blir det bare støy. **Pausene** gjør at vi hører mønsteret. Prøv å tømme en rute i stedet for å fylle en til.", navn: "Fullt er ikke best" },
     { visste: "Lager noen en beat, er det den personens verk. Du må spørre om lov før du bruker den i din egen låt, og du skal si hvem som har laget den. Slik vil du også ha det når noen liker *din*.", navn: "Andres beater" },
     "### Skru opp!\nMutter tar grytene ned fra veggen. Leo får kasserollen, Mira får to skjeer, Una en kost og Omar ei brødboks. Selv tar hun den store gryta.\n\n*Dum. Ka. Dum. Ka.* Hun treffer med en gang.\n\n«Du har gjort dette før», sier Omar.\n\n«Nei da», sier Mutter. Hun stopper. «Eller …»",
-    ...sang("skru_opp", { akk: true, forst: true, navn: "Slik gjør dere" }),
+    ...sang("skru_opp", { akk: true, b: 720, forst: true, navn: "Slik gjør dere" }),
   ], oppg: [
     O(1, "På hvilke ruter spiller basstromma? Og klappet?", F.trommer({ klapp: "..x...x.", basstromme: "x..xx..." }, { puls: 4 }), "Basstromma spiller på rute 1, 4 og 5. Klappet kommer på rute 3 og 7."),
     O(2, "Fargelegg: Basstromme på 1 og 5. Skarptromme på 3 og 7. Hi-hat på alle rutene. Si den med munnen.", tommeruter(["hi-hat", "skarptromme", "basstromme"]), "Alle rutene for hi-hat er fylt. Skarptromme: 3 og 7. Basstromme: 1 og 5."),

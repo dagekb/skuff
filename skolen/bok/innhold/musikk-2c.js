@@ -1,7 +1,7 @@
 /* Musikk 2, kapittel 3: styrke, klang og form (november). Rammen og tegnesakene står i musikk-2.js.
    Spor 3: lyden er svak, så dåsen er laget for noen som er nær. I lokket er det malt et vindu med et lys. */
 BOKER["musikk-2"].mer = [...(BOKER["musikk-2"].mer || []), () => {
-const { S, P, C, E, R, G, TX, TL, FA, I, strek, flate, rekt, inst, pp, havvindu, dasen, kile, stoff, sporene, O, kort, kobl, rader, boksene, visa, scene, bilde, ark, rute, tegn } = BOKER["musikk-2"].v();
+const { S, P, C, E, R, G, TX, TL, FA, I, strek, flate, rekt, inst, pp, havvindu, dasen, kile, stoff, sporkort, O, kort, kobl, rader, boksene, visa, scene, bilde, ark, rute, tegn } = BOKER["musikk-2"].v();
 const lykt = (x, y, s = 1, snu = 0) => G(x, y, s, P("M14 -16L230 -92V92L14 16Z", "#fff3b0", 0) + R(-70, -13, 70, 26, "#3f4e80", 6, 3) + P("M0 -13L18 -22V22L0 13Z", "#8a93a8", 3) + C(-34, 0, 5, FA.rod, 2), { snu });
 const stromlos = () => scene(1000, 560, [
   rekt(0, 0, 1000, 560, "#39406a"), rekt(0, 430, 1000, 130, "#2b2f52"), strek("M0 430H1000", S, 2.4),
@@ -75,7 +75,7 @@ del: [
     { snakk: "Hvilken klang liker du best: tre, metall, skinn, strenger eller luft? Hva ville **du** byttet bort for et instrument?" }],
   oppg: [
     O(2, "Gå på lydjakt hjemme. Bank **lett** med ei treskje. Skriv eller tegn én ting for hver klang.", rader([[stoff("tre", .7), "tre:"], [stoff("metall", .7), "metall:"], [stoff("streng", .7), "strenger eller strikk:"], [stoff("luft", .7), "luft:"]], { h: 96, alt: "Fire rader med plass til å skrive" }), "For eksempel: Tre: fjøl. Metall: kasserolle. Strikk: hårstrikk rundt en kopp. Luft: blås over en flaske.", { fri: true }),
-    O(4, "Lag lyden av en regnværsdag med ting du finner. Hva bruker du til dette?\n- små dråper\n- mye regn\n- en dør som knirker", "", "For eksempel: a) fingernegler på et glass, b) ris i en boks, c) en stol som knirker.", { linjer: 2 }),
+    O(4, "Lag lyden av en regnværsdag med ting du finner. Hva bruker du til dette?\n\na) små dråper\n\nb) mye regn\n\nc) en dør som knirker", "", "For eksempel: a) fingernegler på et glass, b) ris i en boks, c) en stol som knirker.", { linjer: 2 }),
     O(5, "Finn opp et nytt instrument, og gi det et navn. Tegn det. Hva er lyden laget av?", F.folk.tegn(220), "", { fri: true })] },
 { navn: "Det som kommer igjen", ferd: ["mu2-form"], km: "KM13714", antall: [1, 0, 1, 1, 0],
   inn: ["Matpause! Omar har brød, ost, brød. «Se der», sier Tiril. «Du har pakket med deg en ABA.» Så tar hun en bit av B-en.",
@@ -96,5 +96,5 @@ del: [
     O(2, "Skriv **A** eller **B** under hver del. Den første er alltid A.", ark(1000, 330, [["🍎", "🍌", "🍎"], ["🌲", "🌲", "⭐"], ["🎩", "🧦", "🎩", "🧦"]].map((l, j) => (j ? strek(`M20 ${j * 110}H980`, "#e3e6ef", 2) : "") + TX(20, j * 110 + 66, "abc"[j] + ")", { s: 32, a: "start" }) + l.map((e, i) => TX(150 + i * 210, j * 110 + 76, e, { s: 62 }) + rute(196 + i * 210, j * 110 + 24, 62)).join("")).join(""), "Tre rader med like og ulike bilder og en rute etter hvert bilde"), "a) A B A. b) A A B. c) A B A B."),
     O(5, "Lag en rytme med formen A B A. Tegn A i den første og den siste ruta og B i midten. Klapp den.", ark(1000, 200, ["A", "B", "A"].map((t, i) => R(6 + i * 332, 6, 324, 188, "#fff", 16, 2.6) + TX(40 + i * 332, 50, t, { s: 40, f: t === "A" ? "#2f6fd0" : "#c0341d" })).join(""), "Tre tomme ruter merket A, B og A"), "", { fri: true })] }],
   sam: ["**Styrke** er hvor sterk eller svak lyden er. Den kan endre seg litt etter litt eller brått.", "**Klang** er det som gjør at vi hører forskjell på tre, metall, skinn, strenger og luft.", "**Form** er planen for delene. Like deler får samme bokstav, som i A B A.", "**Verset** får nye ord. **Refrenget** har de samme ordene hver gang.", "**Spor 3:** Spilledåsen er så svak at bare den som er nær, kan høre den. I lokket er det malt et vindu med et lys."],
-  samf: sporene(3) }];
+  samf: sporkort(3) }];
 }];

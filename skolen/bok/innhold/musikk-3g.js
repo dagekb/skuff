@@ -89,7 +89,7 @@ return [
     O(2, "Hvilken pause varer like lenge som en halvnote? Tegn begge.", fig(900, 170, R(4, 4, 892, 162, "#fff", 16, 2.6), "Tom ramme til å tegne i", 560), "Halvpausen. Begge varer i to slag."),
     O(3, "Lag en takt i 3/4 med én halvnote. Hva må du ha i tillegg?", tommelinjer(1, { takter: 1, slag: 3, b: 260 }), "Ett slag til: en fjerdedelsnote, to åttedelsnoter eller en fjerdedelspause."),
     O(4, "Finn sangen: a) Den er fra Åland. b) Den handler om ei kråke som blir til tolv par sko. c) Den slutter med et brak.", null, "a) Vem kan segla (4C) b) Kråkevisa (4A) c) Overraskelsen (6B)", { linjer: 2 }),
-    O(5, "Tenk på deg selv i september og nå. Skriv tre ting du kan i musikk som du ikke kunne da, og én ting du vil lære neste år.", null, "Bare du vet svaret. Se på lista på neste side hvis du trenger hjelp til å huske.", { linjer: 4 })
+    O(5, "Tenk på deg selv i september og nå. Skriv tre ting du kan i musikk som du ikke kunne da, og én ting du vil lære neste år.", null, "Bare du vet svaret. Se på lista i sammendraget hvis du trenger hjelp til å huske.", { linjer: 4 })
   ] }
   ], sam: ["Rytme, toner og rekkefølge ble til én melodi.", "Når alle husene er like langt unna, kommer alle lydene fram i takt.", "Seks hus spilte hver sin tone for ei jente som ikke fikk sove.", "En god konsert har en begynnelse, en slutt og noen som lytter.", "Alle er musikalske."], samf: VG(["Jeg kan lese fire noter og fire pauser.", "Jeg kan spille en melodi fra noter.", "Jeg kan spille en melodi etter øret.", "Jeg kan synge en sang fra et annet land.", "Jeg kan danse en ringdans.", "Jeg kan lage et ostinat, en melodi og en beat.", "Jeg kjenner de fire instrumentfamiliene.", "Jeg kan bruke ordene tempo, styrke og klang."]) }
 ];
