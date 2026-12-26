@@ -74,7 +74,7 @@ return [
       "«Heter noen her Jakob?» roper Leo. Ingen rekker opp hånda.\n\n«Rart», sier Una. «Alle kom ut. Men ikke bakeren.»\n\n«Hysj», sier postbudet. «Der er det alltid stille nå.»",
       { tenk: "Se på bakeriet på bildet. Hva står på skiltet? Hva kan J-en bety?", svar: "Det står BAKERI og J. LUND. J er den første bokstaven i et navn. Det kan være Julie, Jonas, Jens … eller noe annet." },
       "Den neste leken er flere hundre år gammel, så noen av ordene er rare. En **krigsmann** er en soldat.",
-      ...sang("bro_bro_brille", { sp: false, f: brua(), gjor: "1. To barn lager en bru. De har hvert sitt ord: gull og sølv.\n2. De andre går under brua og synger.\n3. På «gryta» fanger brua den som er under. Velg et ord, og still deg bak den som har det." }),
+      ...sang("bro_bro_brille", { sp: false, f: brua(), gjor: "1. To barn lager en bru. De har hvert sitt ord: gull og sølv.\n2. De andre går under brua og synger.\n3. På «gryta» fanger brua den som er under. Velg et ord, og still deg bak den som har det.\n4. Er alle fanget? Da er det dragkamp: gull mot sølv!" }),
       ...sang("enebaerbusk", { vers: [1, 2], sp: false, f: uka(), gjor: "1. Gå rundt i ring og syng om enebærbusken.\n2. Slipp hendene, og vis med armene det dere synger om.\n3. Nytt vers for hver dag: «skyller vårt tøy», «henger opp tøy», «ruller vårt tøy», «stryker vårt tøy», «vasker vårt gulv». På søndag: «Så gjør vi så når på tur vi skal gå»." })
     ],
     oppg: [

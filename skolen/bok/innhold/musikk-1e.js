@@ -45,7 +45,7 @@ return [
       { f: spiller(), t: "Store ting lager ofte mørke lyder. Barna hadde rett." },
       "### Hvordan får vi lyd i dem?\n\nEt **instrument** er noe vi spiller på. Noen blåser vi i. Noen har strenger, som vi klimper på med fingrene eller stryker på med en bue. Og noen slår vi på, rister eller skraper.",
       { f: grupper() },
-      { f: F.lydbord([["tuba", "tuba", { n: "F2 G2 A2 F2", i: "tuba", bpm: 92 }], ["trompet", "trompet", { n: "F4 G4 A4 F4", i: "trompet", bpm: 92 }], ["fiolin", "fiolin", { n: "F4 G4 A4 F4", i: "fiolin", bpm: 92 }], ["skarptromme", "tromme", { tr: { skarptromme: "x...x...x...x..." }, bpm: 92 }]].map(([i, navn, s]) => ({ navn, f: F.instrument(i, { b: 90 }), s }))), t: "Tubaen er dyp og rund. Trompeten er lys og blank. Fiolinen synger. Tromma sier bare «tokk»." },
+      { f: F.lydbord([["trompet", "trompet", { n: "F4 G4 A4 F4", i: "trompet", bpm: 92 }], ["fiolin", "fiolin", { n: "F4 G4 A4 F4", i: "fiolin", bpm: 92 }], ["skarptromme", "tromme", { tr: { skarptromme: "x...x...x...x..." }, bpm: 92 }]].map(([i, navn, s]) => ({ navn, f: F.instrument(i, { b: 90 }), s }))), t: "Hør forskjell: Trompeten er blank og klar. Fiolinen synger. Tromma sier bare «tokk»!" },
       { visste: "En **bue** til fiolin har lange hår fra halen til en hest. Fiolin heter også **fele**." },
       "Noen instrumenter gjør flere ting på en gang. Inni **pianoet** er det strenger. Når du trykker ned en tangent, slår en liten hammer på strengen. **Trekkspillet** puster når du drar det ut og inn.",
       "### Lite og stort\n\nBåde trompeten og tubaen er lange rør som er krøllet sammen. Rettet ut er røret i en trompet lengre enn deg. Røret i en stor tuba er lengre enn en bil!",
