@@ -3,7 +3,7 @@
 html.leses-bok{overflow:hidden;overscroll-behavior:none}html.leses-bok body{overflow:hidden;position:fixed;inset:0;padding:0}html.leses-bok .htopp{display:none}
 .leser{--gul:#ffe25a;--gronn:#a9e88c;--blaa:#a3d8ff;--rosa:#ffb6d3;position:fixed;inset:0;z-index:4;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:var(--side);color:var(--ink);font:400 16px/1.4 "Schibsted Bok",system-ui,sans-serif;--skygge:#1a1a2224}
 :root[data-tema="mork"] .leser{--skygge:#0009}@media (prefers-color-scheme:dark){:root:not([data-tema="lys"]) .leser{--skygge:#0009}}
-.leser button{font:inherit;color:inherit;cursor:pointer}.leser .ik{width:24px;height:24px;flex:none;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.leser button{font:inherit;color:inherit;cursor:pointer}.leser .mknapp:not(.sakte,.lett,.fl){color:#fff}.leser .ik{width:24px;height:24px;flex:none;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
 /* Toppen */
 .l-topp{display:flex;align-items:center;gap:4px;min-height:56px;padding:env(safe-area-inset-top) max(10px,env(safe-area-inset-right)) 0 max(6px,env(safe-area-inset-left))}

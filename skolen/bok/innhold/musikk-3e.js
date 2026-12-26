@@ -49,7 +49,7 @@ return [
     "Å **komponere** er å lage ny musikk. Den som gjør det, kalles **komponist**. Du trenger ikke være voksen, og du trenger ikke være ferdig med å lære noter. Mutter har kunnet noter i fem måneder.",
     { regel: "**Oppskrift på en melodi**\n1. Velg få toner. C, D, E, G og A er et trygt valg.\n2. Fyll hver takt med akkurat fire slag.\n3. Lag et **spørsmål** på to takter. Det skal høres uferdig ut.\n4. Lag et **svar** på to takter. Det skal komme hjem til C.\n5. **Gjenta** noe, så den blir lett å huske.", navn: "Oppskriften" },
     { eks: "Mutter lager sin første låt. Hvordan gjør hun det?", f: F.noter("C4 D4 E4 G4 | E4 E4 D4:2 | C4 D4 E4 G4 | E4 D4 C4:2", { takt: "4/4", navn: true, farge: true, b: 420 }), los: ["Hun velger tonene C, D, E og G.", "**Spørsmålet** er takt 1 og 2. Det slutter på D. Det kjennes ikke ferdig.", "**Takt 3** er helt lik takt 1. Da kjenner vi den igjen.", "**Svaret** slutter på C. Nå er den hjemme."] },
-    "«Den heter «Skrutrekkeren»», sier Mutter. «Kan jeg få spille den en gang til?»\n\nHun får spille den elleve ganger til.",
+    "«Den heter *Skrutrekkeren*», sier Mutter. «Kan jeg få spille den en gang til?»\n\nHun får spille den elleve ganger til.",
     { feil: "En god melodi må ha mange toner og være vanskelig.", rett: "De melodiene du husker best, er ofte enkle. De har få toner, mest **trinn**, ett eller to **sprang** og noe som kommer igjen.", navn: "Jo flere, jo bedre?" },
     "### Perlene på snora\nOmar har tegnet seks perler på Fyrtavla. «*Seks toner på rad, som perler på en snor*», sier han. «På rad! Da er de naboer. Ingen er hoppet over.»\n\n«Vi har D, E, G og A», sier Mira.",
     { f: perler(), stor: true, t: "Hvilke to toner mangler?" },
@@ -108,6 +108,6 @@ return [
     O(4, "Stormen skal høres ut som om den *drar bort*. Hvordan kan dere få fram det? Skriv tre ting dere kan endre.", null, "Et forslag: Spill svakere og svakere. La det gå saktere. Ta bort én og én lyd, og la lengre pauser komme inn.", { linjer: 3 }),
     O(5, "Tegn lydkartet til din egen lydfortelling. Skriv navnet på lydene til venstre.", lydkart(false), "Mange svar er riktige. Kan en annen spille etter kartet ditt uten at du forklarer?")
   ] }
-  ], sam: ["Et ostinat er et lite mønster som gjentas.", "Flere mønstre samtidig heter lag på lag. C, D, E, G og A passer godt sammen.", "Å komponere er å lage musikk. En melodi kan ha et spørsmål og et svar.", "En beat er et trommemønster som går om igjen. Hver tromme har sitt spor.", "Fra idé til ferdig: prøv, endre, skriv ned og spill for andre.", "Hjertet har C, og måka har F. Alle seks tonene er funnet.", "T. er et menneske."], samf: perler(false) }
+  ], sam: ["Et ostinat er et lite mønster som gjentas.", "C, D, E, G og A passer godt sammen, lag på lag.", "En melodi kan ha et spørsmål og et svar.", "I en beat har hver tromme sitt eget spor.", "Fra idé til ferdig: prøv, endre, skriv ned og spill for andre.", "Hjertet har C, og måka har F. Alle seks tonene er funnet.", "T. er et menneske."], samf: perler(false) }
 ];
 }];
