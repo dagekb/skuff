@@ -1,7 +1,9 @@
 /* Det leseren husker i lærebøkene: hvor du var, bokmerker, fargemerker og notater. Alt ligger på brukeren (SPILL og flett() i /konto.js).
 
-   skuff-boker-v1     { fag, str, sted: { "<bok>": { k, a, p, t } } }         stedet der man sluttet i hver bok
+   skuff-boker-v1     { fag, tekst, sted: { "<bok>": { k, a, p, t } } }         stedet der man sluttet i hver bok
    skuff-bok-<bok>    [ { id, t, type: "farge" | "notat" | "bok", k, a, e, s, f, n } | { id, t, x: 1 } ]
+
+   { type: "tegn" } er en tegning for hånd: l = [ [farge 0–3, tykkelse 0–2, "x y dx dy …"], … ], målt fra tegnet a, i 1/60 av skriftstørrelsen.
 
    k er delen av boka: «3» innledningen til kapittel 3, «3B» delkapittel, «3.s» sammendraget, eller innhold, fasit, ord og maal.
    a og e er tegn nummer fra og til i teksten i den delen, og s er selve teksten. Derfor havner merket på riktig ord på alle skjermer, og teksten
@@ -36,7 +38,7 @@ const MERKER = (() => {
   /* ---------- teksten i en del av boka, som én lang rekke tegn ----------
      Knapper og svar er ikke med. En figur teller som ett tegn (￼), så den kan være et sted, og mellom to avsnitt står det et linjeskift. Endres reglene her, flytter merkene seg: finn() leter
      da opp teksten på nytt, men bare når sitatet er det samme. */
-  const UTE = "button,annotation,.omer,.slutt,script,style", FIGUR = "svg,.simb,.utf,img", BLOKK = /^(P|LI|H\d|TD|TH|TR|DIV|FIGURE|FIGCAPTION|SECTION|HEADER|ASIDE|ARTICLE|OL|UL|DT|DD|BLOCKQUOTE|TABLE|NAV|A)$/;
+  const UTE = "button,annotation,i[data-side],.omer,.slutt,script,style", FIGUR = "svg,.simb,.utf,img", BLOKK = /^(P|LI|H\d|TD|TH|TR|DIV|FIGURE|FIGCAPTION|SECTION|HEADER|ASIDE|ARTICLE|OL|UL|DT|DD|BLOCKQUOTE|TABLE|NAV|A)$/;
   const MELLOM = { mfrac: "/", msup: "^" };   // så en brøk ikke blir «34» i et sitat
   function strom(noder) {
     const ledd = [], av = new Map(); let txt = "";
@@ -60,6 +62,16 @@ const MERKER = (() => {
   const pen = s => String(s || "").replace(/￼/g, " ").replace(/\u00ad/g, "").replace(/\s+/g, " ").trim();
   // Trekker et område fra et annet: det som er igjen
   const minus = ([a, e], [x, y]) => [[a, Math.min(e, x)], [Math.max(a, y), e]].filter(([p, q]) => q > p);
-  return { felles, settFelles, steder, settSted, alle, sortert, endre, angre, plass, strom, leddVed, finn, pen, minus, nyId, nokkel, LAGER };
+  // Strekene i en tegning som tekst: første punkt og så hvor langt det er til det neste
+  const pakkStrek = p => p.map(([x, y], i) => [Math.round(x) - (i && Math.round(p[i - 1][0])), Math.round(y) - (i && Math.round(p[i - 1][1]))].join(" ")).join(" ");
+  const lesStrek = s => { const t = String(s).split(" ").map(Number), ut = []; let x = 0, y = 0; for (let i = 0; i + 1 < t.length; i += 2) { x += t[i] || 0; y += t[i + 1] || 0; ut.push([x, y]); } return ut; };
+  // Tar bort punkter som ikke synes på formen
+  function forenkle(p, tol) {
+    const behold = new Uint8Array(p.length), ko = [[0, p.length - 1]]; behold[0] = behold[p.length - 1] = 1;
+    while (ko.length) { const [a, e] = ko.pop(), [x, y] = p[a], dx = p[e][0] - x, dy = p[e][1] - y, l = Math.hypot(dx, dy); let m = tol, v = 0; for (let i = a + 1; i < e; i++) { const px = p[i][0] - x, py = p[i][1] - y, d = l ? Math.abs(px * dy - py * dx) / l : Math.hypot(px, py); if (d > m) { m = d; v = i; } } if (v) { behold[v] = 1; ko.push([a, v], [v, e]); } }
+    return p.filter((_, i) => behold[i]);
+  }
+  const plassBrukt = () => { let n = 0; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith("skuff-bok-")) n += localStorage.getItem(k).length; } return n; };
+  return { pakkStrek, lesStrek, forenkle, plassBrukt, felles, settFelles, steder, settSted, alle, sortert, endre, angre, plass, strom, leddVed, finn, pen, minus, nyId, nokkel, LAGER };
 })();
 if (typeof module !== "undefined") module.exports = MERKER;

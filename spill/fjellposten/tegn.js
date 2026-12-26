@@ -8,12 +8,14 @@ const ens = f => Object.fromEntries(Object.keys(FIGUR).map(k => [k, f]));
 
 const areal = f => f.reduce((s, p, i) => { const q = f[(i + 1) % f.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0);
 function bygg(bane) { // former som bare trengs én gang per bane
-  const alt = new Path2D(), gress = new Path2D(), is = new Path2D(), ferdig = [];
+  const alt = new Path2D(), gress = new Path2D(), is = new Path2D(), hule = bane.hul.length;
+  const alle = bane.flater.flat(), vx = Math.min(...alle.map(p => p[0])), hx = Math.max(...alle.map(p => p[0])), ty = Math.min(...alle.map(p => p[1]));
+  if (hule) alt.rect(vx - 60, ty - 60, hx - vx + 120, bane.y1 - ty + 120); // inne i fjellet er alt jord unntatt hulene (fylles med evenodd)
   bane.flater.forEach((f, n) => {
-    f.forEach((p, i) => i ? alt.lineTo(p[0], p[1]) : alt.moveTo(p[0], p[1])); alt.closePath(); const r = areal(f) > 0 ? 1 : -1; let aapen = null;
-    f.forEach((p, i) => { const q = f[(i + 1) % f.length], dx = (q[0] - p[0]) * r, dy = q[1] - p[1], opp = dx > 0 && Math.abs(dy) < dx * 2.500 && !(n === 0 && i >= f.length - 3 && p[1] >= bane.y1), mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2; if (!opp) { aapen = null; return; } const d = bane.is.some(z => mx >= z[0] && mx <= z[2] && my >= z[1] && my <= z[3]) ? is : gress; if (aapen !== d) d.moveTo(p[0], p[1]); d.lineTo(q[0], q[1]); aapen = d; });
+    f.forEach((p, i) => i ? alt.lineTo(p[0], p[1]) : alt.moveTo(p[0], p[1])); alt.closePath(); const r = (areal(f) > 0 ? 1 : -1) * (n < hule ? -1 : 1); let aapen = null;
+    f.forEach((p, i) => { const q = f[(i + 1) % f.length], dx = (q[0] - p[0]) * r, dy = q[1] - p[1], opp = dx > 0 && Math.abs(dy) < dx * 2.500 && !(!hule && n === 0 && i >= f.length - 3 && p[1] >= bane.y1), mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2; if (!opp) { aapen = null; return; } const d = bane.is.some(z => mx >= z[0] && mx <= z[2] && my >= z[1] && my <= z[3]) ? is : gress; if (aapen !== d) d.moveTo(p[0], p[1]); d.lineTo(q[0], q[1]); aapen = d; });
   });
-  const xs = bane.flater[0].map(p => p[0]); return { alt, gress, is, v: Math.min(...xs), h: Math.max(...xs), bunn: bane.y1, topp: Math.min(...bane.flater[0].map(p => p[1])) };
+  const f = bane.flater[0], xs = f.map(p => p[0]); return { alt, gress, is, hule, v: Math.min(...xs), h: Math.max(...xs), bunn: bane.y1, topp: Math.min(...f.map(p => p[1])) };
 }
 const tagg = x => Math.abs(x - Math.floor(x) - .5) * 4 - 1, bolge = (x, f) => tagg(x * .31 + f) * .5 + tagg(x * .83 + f * 2.100) * .3 + tagg(x * 2.170 + f * 3.700) * .11; // spisse topper
 function fjell(c, w, h, P, fro, kx, ky, s) { // tre fjellrekker som flytter seg saktere jo lenger bak de er
@@ -25,11 +27,12 @@ function fjell(c, w, h, P, fro, kx, ky, s) { // tre fjellrekker som flytter seg 
   });
 }
 function terreng(c, F, P, tid) {
-  c.fillStyle = P.jord; c.fill(F.alt); c.fillRect(F.v - 60, F.topp, 60.050, F.bunn - F.topp + 60); c.fillRect(F.h - .05, F.topp, 60, F.bunn - F.topp + 60); c.fillRect(F.v, F.bunn - .05, F.h - F.v, 60);
-  c.save(); c.clip(F.alt); P.lag.forEach((f, i) => { c.save(); c.translate(0, 1.300 + i * 2.200); c.fillStyle = f; c.fill(F.alt); c.restore(); }); c.restore();
-  c.lineCap = 'butt'; c.lineJoin = 'round'; c.save(); c.clip(F.alt); c.lineWidth = .7; c.strokeStyle = P.gress; c.stroke(F.gress); c.lineWidth = .9; c.strokeStyle = P.is; c.stroke(F.is); c.restore();
+  c.fillStyle = P.jord; const R = F.hule ? 'evenodd' : 'nonzero'; c.fill(F.alt, R); if (!F.hule) { c.fillRect(F.v - 60, F.topp, 60.050, F.bunn - F.topp + 60); c.fillRect(F.h - .05, F.topp, 60, F.bunn - F.topp + 60); c.fillRect(F.v, F.bunn - .05, F.h - F.v, 60); }
+  c.save(); c.clip(F.alt, R); P.lag.forEach((f, i) => { c.save(); c.translate(0, 1.300 + i * 2.200); c.fillStyle = f; c.fill(F.alt, R); c.restore(); }); c.restore();
+  c.lineCap = 'butt'; c.lineJoin = 'round'; c.save(); c.clip(F.alt, R); c.lineWidth = .7; c.strokeStyle = P.gress; c.stroke(F.gress); c.lineWidth = .9; c.strokeStyle = P.is; c.stroke(F.is); c.restore();
 }
-function brev(c, x, y, a = 1) { c.save(); c.translate(x, y); c.scale(a, a); c.fillStyle = '#fff'; c.strokeStyle = FIGUR.kant; c.lineWidth = .07; c.lineJoin = 'round'; c.beginPath(); c.rect(-.5, -.34, 1, .68); c.fill(); c.stroke(); c.beginPath(); c.moveTo(-.5, -.34); c.lineTo(0, .08); c.lineTo(.5, -.34); c.stroke(); c.fillStyle = FIGUR.veske; c.beginPath(); c.arc(0, .06, .12, 0, 7); c.fill(); c.restore(); }
+const PIL = { ned: 0, venstre: 1, opp: 2, hoyre: 3 };
+function brev(c, x, y, a = 1, t) { c.save(); c.translate(x, y); c.scale(a, a); c.fillStyle = '#fff'; c.strokeStyle = FIGUR.kant; c.lineWidth = .07; c.lineJoin = 'round'; c.beginPath(); c.rect(-.5, -.34, 1, .68); c.fill(); c.stroke(); c.beginPath(); c.moveTo(-.5, -.34); c.lineTo(0, .08); c.lineTo(.5, -.34); c.stroke(); c.fillStyle = FIGUR.veske; if (t) { c.fillStyle = FIGUR.kant; c.beginPath(); c.arc(0, 0, .62, 0, 7); c.fill(); c.rotate(PIL[t] * Math.PI / 2); c.fillStyle = FIGUR.hjelm; c.beginPath(); c.moveTo(0, .48); c.lineTo(-.4, .02); c.lineTo(-.16, .02); c.lineTo(-.16, -.42); c.lineTo(.16, -.42); c.lineTo(.16, .02); c.lineTo(.4, .02); c.closePath(); c.fill(); } else { c.beginPath(); c.arc(0, .06, .12, 0, 7); c.fill(); } c.restore(); }
 function kasse(c, x, y, opp) { // postkassen: foten står en meter under midten
   c.save(); c.translate(x, y); c.strokeStyle = FIGUR.kant; c.lineWidth = .08; c.lineJoin = 'round'; c.fillStyle = '#8a5a35'; c.fillRect(-.1, .2, .2, .85); c.fillStyle = FIGUR.veske; c.beginPath(); c.moveTo(-.62, .3); c.lineTo(-.62, -.2); c.arc(-.27, -.2, .35, Math.PI, 0); c.lineTo(.62, -.55); c.lineTo(.62, .3); c.closePath(); c.fill(); c.stroke();
   c.fillStyle = '#fff'; c.fillRect(-.45, -.18, .36, .09); c.save(); c.translate(.36, -.1); c.rotate(opp ? 0 : Math.PI / 2); c.fillStyle = FIGUR.hjelm; c.beginPath(); c.moveTo(-.05, 0); c.lineTo(-.05, -.95); c.lineTo(.42, -.78); c.lineTo(.05, -.58); c.lineTo(.05, 0); c.closePath(); c.fill(); c.stroke(); c.restore(); c.restore();
@@ -62,9 +65,15 @@ function falt(c, x, y, a, F) { c.save(); c.translate(x, y); c.rotate(a); c.trans
 
 function miniatyr(cv, bane, nr) { // bildet på frimerket er banen selv
   const c = cv.getContext('2d'), w = cv.width = 420, h = cv.height = 300, F = bygg(bane), b = bane.b, P = { ...DAG }, farger = [['#a9d3e4', '#3b4a6b', '#4f9d5d'], ['#f3c9a5', '#5a3a57', '#d9694a'], ['#c9c3e6', '#35355f', '#7b6cc4'], ['#bfe6dc', '#205058', '#2c9c8f']][nr % 4];
-  P.himmel = farger[0]; P.jord = farger[1]; P.gress = farger[2]; P.lag = [farger[1], farger[1]]; if (nr % 4) { P.fjell = ['rgba(255,255,255,.35)', 'rgba(255,255,255,.3)', 'rgba(255,255,255,.25)']; P.sno = 'rgba(255,255,255,.4)'; } fjell(c, w, h, P, nr, 0, 0, 1);
-  const punkt = [...b.brev, b.maal, b.start], x0 = Math.min(...punkt.map(p => p[0])) - 4, x1 = Math.max(...punkt.map(p => p[0])) + 4, y0 = Math.min(...punkt.map(p => p[1])), y1 = Math.max(...punkt.map(p => p[1])), s = w / Math.min(x1 - x0, 46), m = [Math.max(x0 + 23, Math.min(x1 - 23, b.brev[1][0])), (y0 + y1) / 2]; if (x1 - x0 < 46) m[0] = (x0 + x1) / 2;
-  c.save(); c.translate(w / 2, h * .56); c.scale(s, s); c.translate(-m[0], -m[1]); (b.vind || []).forEach(v => vind(c, v, P, 0)); terreng(c, F, P, 0); (b.sopp || []).forEach(q => sopp(c, q[0], q[1], 0)); (b.pigg || []).forEach(q => torn(c, q[0], q[1])); b.brev.forEach(q => brev(c, q[0], q[1], 1.900)); kasse(c, b.maal[0], b.maal[1] - .6, true); c.restore();
+  P.himmel = farger[0]; P.jord = farger[1]; P.gress = farger[2]; P.lag = [farger[1], farger[1]]; if (nr % 4) { P.fjell = ['rgba(255,255,255,.35)', 'rgba(255,255,255,.3)', 'rgba(255,255,255,.25)']; P.sno = 'rgba(255,255,255,.4)'; } fjell(c, w, h, P, nr % 12, 0, 0, 1);
+  const punkt = [...b.brev, b.maal, b.start], x0 = Math.min(...punkt.map(p => p[0])) - 4, x1 = Math.max(...punkt.map(p => p[0])) + 4, y0 = Math.min(...punkt.map(p => p[1])), y1 = Math.max(...punkt.map(p => p[1])), s = bane.hul.length ? Math.min(w / (x1 - x0), h / (y1 - y0 + 7)) : Math.min(w / Math.min(x1 - x0, 46), h / Math.min(y1 - y0 + 7, 26)), m = [Math.max(x0 + 23, Math.min(x1 - 23, (b.brev[1] || b.brev[0])[0])), (y0 + y1) / 2]; if (x1 - x0 < 46 || bane.hul.length) m[0] = (x0 + x1) / 2;
+  c.save(); c.translate(w / 2, h * .56); c.scale(s, s); c.translate(-m[0], -m[1]); (b.vind || []).forEach(v => vind(c, v, P, 0)); terreng(c, F, P, 0); (b.sopp || []).forEach(q => sopp(c, q[0], q[1], 0)); (b.pigg || []).forEach(q => torn(c, q[0], q[1])); b.brev.forEach(q => brev(c, q[0], q[1], 1.7, q[2])); kasse(c, b.maal[0], b.maal[1] - .6, true); c.restore();
 }
-rot.Tegn = { DAG, NATT, FIGUR, ens, bygg, fjell, terreng, brev, kasse, sopp, torn, vind, moped, falt, miniatyr };
+function minikart(bane, F, bredde, hoyde, D) { // hele banen i ett lite bilde. Gir bildet og en funksjon fra meter til punkter på kartet
+  const b = bane.b, p = [...b.brev, b.maal, b.start], hele = bane.hul.flat(), q = hele.length ? hele : p, x0 = Math.min(...q.map(v => v[0])) - (hele.length ? 1.5 : 7), x1 = Math.max(...q.map(v => v[0])) + (hele.length ? 1.5 : 7), y0 = Math.min(...q.map(v => v[1])) - (hele.length ? 1.5 : 4), y1 = Math.max(...q.map(v => v[1])) + (hele.length ? 1.5 : 4);
+  const s = Math.min(bredde / (x1 - x0), hoyde / (y1 - y0)), w = Math.max(46, (x1 - x0) * s), h = Math.max(34, (y1 - y0) * s), dx = (w - (x1 - x0) * s) / 2, dy = (h - (y1 - y0) * s) / 2, cv = document.createElement('canvas'), c = cv.getContext('2d'); cv.width = w * D; cv.height = h * D; c.scale(D, D);
+  c.fillStyle = '#fff'; c.fillRect(0, 0, w, h); c.save(); c.translate(dx, dy); c.scale(s, s); c.translate(-x0, -y0); c.fillStyle = '#7f90a8'; c.fill(F.alt, F.hule ? 'evenodd' : 'nonzero'); if (!F.hule) { c.fillRect(F.v - 60, F.topp, 60, 200); c.fillRect(F.h, F.topp, 60, 200); c.fillRect(F.v, F.bunn - .1, F.h - F.v, 60); }
+  c.fillStyle = '#7b1f4b'; for (const t of b.pigg || []) c.fillRect(t[0] - .6, t[1] - .6, 1.2, 1.2); c.fillStyle = '#e2572b'; for (const t of b.sopp || []) c.fillRect(t[0] - .9, t[1] - 1, 1.8, 1); c.restore(); return { cv, w, h, sted: (x, y) => [Math.max(3, Math.min(w - 3, dx + (x - x0) * s)), Math.max(3, Math.min(h - 3, dy + (y - y0) * s))] };
+}
+rot.Tegn = { minikart, DAG, NATT, FIGUR, ens, bygg, fjell, terreng, brev, kasse, sopp, torn, vind, moped, falt, miniatyr };
 })(self);

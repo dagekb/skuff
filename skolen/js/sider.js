@@ -20,7 +20,7 @@ const figurInni = () => { try { if (!window.FIGUR) return ""; const f = SKATT.pr
 
 /* ---------- Velkommen ---------- */
 function velkommen() {
-  document.body.classList.add("i-okt"); const h0 = location.hash.slice(1), maal = /^(planet|om|ov)\//.test(h0) ? h0 : "", t0 = /^(?:planet|om)\/(\d+)/.exec(h0); let v = t0 && TRINN[t0[1]] ? +t0[1] : -1;   // kommer man fra Skolen, er trinnet alt valgt
+  document.body.classList.add("i-okt"); const h0 = location.hash.slice(1), maal = /^(planet|om|ov)\//.test(h0) ? h0 : "", fo = /^ov\/([^/]+)/.exec(h0), t0 = /^(?:planet|om)\/(\d+)/.exec(h0) || fo && FERD[fo[1]] && [0, FERD[fo[1]].trinn]; let v = t0 && TRINN[t0[1]] ? +t0[1] : -1;   // kommer man fra Skolen, er trinnet alt valgt
 
   const tegn = () => {
     const ren = STIL === "ren", n = $("#v-navn") ? $("#v-navn").value : navn();
