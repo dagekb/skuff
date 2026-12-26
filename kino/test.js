@@ -19,4 +19,6 @@ const s = H.samle({
   floro: { ting: [{ slag: "scene", tittel: "Bukkane På Tur", alder: null, lenker: { floro: "f" }, visninger: [v("floro", "2027-04-23 18:00", "https://b")] }] },
 });
 lik(s.length, 1); lik(s[0].visninger.length, 2); lik(s[0].visninger[1].billett, "https://b"); lik(s[0].lenker.floro, "f"); lik(s[0].alder, 3);
+const f = (tittel, trailer) => H.samle({ forde: { ting: [{ slag: "film", tittel, trailer, lenker: {}, visninger: [] }] } })[0];
+lik(f("The Angry Birds Movie 3", null).trailerEngelsk, true); lik(f("The Angry Birds Movie 3", "norsk123").trailer, "norsk123"); lik(f("The Angry Birds Movie 3", "norsk123").trailerEngelsk, undefined); lik(f("Ukjent", null).trailer, null);
 console.log("Alt i orden.");
