@@ -59,7 +59,7 @@ BOKER["mathelse-8"].mer.push(() => [
 
       Hva ble bedre? Hva ble dårligere? Hva måtte du justere?`, navn: "Halvparten" },
       `### Når maten ikke er sikker
-      Et varmere klima gir mer tørke noen steder og mer flom andre steder, og da blir avlingene usikre. **Matsikkerhet** betyr at alle, hele tiden, har tilgang til nok og trygg mat. Det handler ikke bare om hvor mye som blir dyrket, men også om fred, veier, lager og om folk har råd. Verden lager nok mat til alle i dag. Likevel er det hundrevis av millioner som ikke får nok.`,
+      Et varmere klima gir mer tørke noen steder og mer flom andre steder, og da blir avlingene usikre. **Matsikkerhet** betyr at alle, hele tiden, har tilgang til nok og trygg mat. Det handler ikke bare om hvor mye som blir dyrket, men også om fred, veier, lager og om folk har råd. Verden lager nok mat til alle i dag. Likevel var det omtrent 645 millioner mennesker som ikke fikk nok i 2025, ifølge FN.`,
       { f: F.bilde("matsikkerhet", { navn: true }), t: "Fire ting må være på plass på en gang", stor: true }
     ], oppg: [
       { grad: 4, sp: "Kantina lager 68 porsjoner. Med ren kjøttsaus går det med 100 g kjøttdeig per porsjon. Med halvt om halvt går det med 50 g kjøttdeig og 30 g tørre linser. Regn ut avtrykket i begge tilfellene, og hvor mye de sparer.", svar: "Ren: 68 · 0,1 kg = 6,8 kg · 23,7 = 161 kg. Halvt om halvt: 3,4 kg · 23,7 = 80,6 kg, og linser 2,04 kg · 2 = 4,1 kg, til sammen 84,7 kg. De sparer omtrent 76 kg CO₂-ekvivalenter på én lunsj." },
@@ -73,7 +73,7 @@ BOKER["mathelse-8"].mer.push(() => [
       { f: F.bilde("matsvinn", { navn: true }), t: "Kilo spiselig mat som kastes per innbygger i Norge på ett år (2024)", stor: true },
       `Norge kastet omtrent **73 kilo** per innbygger i 2024. Nesten halvparten skjer hjemme. Når mat blir kastet, er alt som ble brukt på å lage den, brukt til ingen nytte: jord, vann, arbeid, penger og energi. På verdensbasis står svinnet for 8–10 prosent av klimagassutslippene.
 
-      Det går riktig vei. Fra 2015 til 2024 gikk svinnet i Norge ned med 24 prosent. Målet er å halvere det innen 2030.`,
+      Det går riktig vei. Fra 2015 til 2024 gikk svinnet i Norge ned med 24 prosent, når vi holder jordbruket utenfor. Målet er å halvere det innen 2030.`,
       { f: F.soyler([["Nådd i 2024", 24], ["Mål i 2030", 50]], { over: true }), t: "Prosent mindre matsvinn siden 2015" },
       `### Hvorfor kaster vi?
       Ingen kaster mat med vilje. Vi lager litt for mye for sikkerhets skyld. Noe blir borte bakerst i kjøleskapet. Noe kastes på dato uten at noen har smakt. Rester av måltider, frukt og grønt, og brød er det det går mest av.
@@ -130,7 +130,7 @@ BOKER["mathelse-8"].mer.push(() => [
       { tab: [["Forslag", "Regnestykke", "Resultat"], ["Pris 30 kr, og ti kunder gir opp", "50 · 30 − 1 320 − 240", "−60 kr"], ["Billigere råvarer, 13 kr", "1 500 − 80 · 13 − 240", "+220 kr"], ["Lag 62 i stedet for 80", "1 500 − 62 · 16,50 − 240", "+237 kr"]], t: "Alle tre er regnet for én dag. Bare det siste gir mindre mat i dunken." },
       `Se på det første. Setter de opp prisen med fem kroner og mister ti kunder, ender de på *nøyaktig samme sted*. Det andre virker, men da blir det mindre fisk og mer hvitt mel. Det tredje koster ingenting, bortsett fra motet til å lage mindre.
 
-      Og så husker alle uke 3, da det gikk tomt tre dager på rad.
+      Og så husker alle uke 3, da det gikk tomt tre av fem dager.
 
       «Problemet er ikke at vi lager for mye», sier Linh sakte. «Det er at vi *gjetter*.»
 

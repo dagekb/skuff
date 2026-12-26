@@ -162,14 +162,15 @@ Se på bordet. Mye av det er brød, men ingen er like. Kornet som vokser best p�
 - **Lefse** og flatbrød er norske svar på det samme spørsmålet.
 
 Teff har ikke gluten. Bestemor har laget injeraen av *bare* teff, i en ren bolle, for Rimas skyld. Rima spiser fire.`,
-    O({ tittel: "Naan i panna", porsjoner: 8, enhet: "brød", tid: "1 ½ time", voksen: "ved panna", bilde: F.mat("naan", { b: 130 }), ting: [[7, "dl", "hvetemel"], [0.5, "pk.", "gjær"], [1, "ts", "sukker"], [1, "ts", "salt"], [1.5, "dl", "lunkent vann"], [1.5, "dl", "yoghurt naturell"], [2, "ss", "rapsolje"], "Til å pensle", [2, "ss", "smeltet smør"], [1, "ss", "hakket koriander eller persille"]], utstyr: ["bolle", "kjevle", "stekepanne med lokk", "stekespade", "pensel"], steg: ["Rør gjær og sukker ut i vannet. Ha i yoghurt, olje, salt og mel. Elt i 5–8 minutter.", "La deigen heve lunt i 1 time.", "Del i 8 biter. Kjevle dem til ovale brød, ½ cm tykke.", "Varm panna godt, uten fett. Legg i ett brød, og sett på lokket.", "Når det kommer store bobler etter 1–2 minutter, snur du brødet. Stek i 1–2 minutter til.", "Pensle med smør og urter."], tips: "Lokket holder på varmen, litt som i en tandoor. Uten melk: soyayoghurt og rapsolje i stedet for smør." }),
-    `Arjun i 6B har med seg naan. Faren hans synes at panna er juks, men spiser tre.
-
-### Ulike måter, samme respekt`,
+    `### Ulike måter, samme respekt`,
     { f: F.bilde("bordskikk", { navn: true }), stor: true, t: "Pinner, bestikk eller hender. Ingen av delene er finere enn de andre." },
     `Injera er både tallerken, brød og skje. Gryterettene ligger oppå, og alle spiser fra det samme fatet. Du river av en bit med høyre hånd og plukker opp maten med den. Er du gjest og usikker, er det lov å se på de andre, eller å spørre: «Hvordan gjør dere det?»
 
-### Mat og tro
+### Naan uten leirovn
+
+Arjun i 6B har med seg naan. Faren hans synes at panna er juks, men spiser tre.`,
+    O({ tittel: "Naan i panna", porsjoner: 8, enhet: "brød", tid: "1 ½ time", voksen: "ved panna", bilde: F.mat("naan", { b: 130 }), ting: [[7, "dl", "hvetemel"], [0.5, "pk.", "gjær"], [1, "ts", "sukker"], [1, "ts", "salt"], [1.5, "dl", "lunkent vann"], [1.5, "dl", "yoghurt naturell"], [2, "ss", "rapsolje"], "Til å pensle", [2, "ss", "smeltet smør"], [1, "ss", "hakket koriander eller persille"]], utstyr: ["bolle", "kjevle", "stekepanne med lokk", "stekespade", "pensel"], steg: ["Rør gjær og sukker ut i vannet. Ha i yoghurt, olje, salt og mel. Elt i 5–8 minutter.", "La deigen heve lunt i 1 time.", "Del i 8 biter. Kjevle dem til ovale brød, ½ cm tykke.", "Varm panna godt, uten fett. Legg i ett brød, og sett på lokket.", "Når det kommer store bobler etter 1–2 minutter, snur du brødet. Stek i 1–2 minutter til.", "Pensle med smør og urter."], tips: "Lokket holder på varmen, litt som i en tandoor. Uten melk: soyayoghurt og rapsolje i stedet for smør." }),
+    `### Mat og tro
 
 Mange velger mat etter religion eller etter hva de mener er riktig:`,
     { tab: [["Noen spiser", "Det betyr"], ["**halal**", "mat som er tillatt i islam. Ikke svin eller alkohol."], ["**kosher**", "mat etter jødiske regler. Ikke svin eller skalldyr, og kjøtt og melk holdes hver for seg."], ["uten storfe", "mange hinduer"], ["**vegetar**", "ikke kjøtt og fisk"], ["**vegansk**", "ingenting fra dyr"]], t: "Folk følger reglene på ulike måter." },

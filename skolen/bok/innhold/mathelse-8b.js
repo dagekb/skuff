@@ -73,7 +73,7 @@ const varmeinn = () => fig(620, 230, [["etter 5 min", 10], ["etter 12 min", 26],
 
       **Gjær** er en liten sopp. Den spiser sukker fra melet og lager gassen **karbondioksid**, og litt smak på kjøpet. Varmen bestemmer farten. I kjøleskapet går det svært langsomt, og rundt 35 grader går det fort. Rundt 50 grader dør gjæren. Vannet skal derfor kjennes verken varmt eller kaldt på fingeren.`,
       { f: treglass(), t: "Samme deig, samme tid, tre temperaturer. Alle tre hadde blitt like store til slutt.", stor: true },
-      `Legg merke til bildeteksten. Den kalde deigen er ikke ødelagt, bare treg. Setter du den i kjøleskapet over natta, er den klar om morgenen, og den smaker mer, fordi gjæren og melet har fått god tid. Det heter **kaldheving**, og for en kantine som åpner klokka 08.30, er det en liten revolusjon.
+      `Legg merke til bildeteksten. Den kalde deigen er ikke ødelagt, bare treg. Setter du den i kjøleskapet over natta, er den klar om morgenen, og den smaker mer, fordi gjæren og melet har fått god tid. Det heter **kaldheving**, og for en vakt som begynner klokka 08.30, er det en liten revolusjon.
 
       **Bakepulver** er noe helt annet: natron, et surt pulver og litt stivelse. Når det blir vått og varmt, kommer gassen med en gang. Da må røra rett i ovnen. Og her vil du *ikke* ha noe sterkt nett. Elter du en muffinsrøre, blir muffinsene seige. Rør til melet er borte, og stopp.`,
       `### Når gluten er problemet
@@ -107,8 +107,8 @@ const varmeinn = () => fig(620, 230, [["etter 5 min", 10], ["etter 12 min", 26],
       Som regel. Det meste som går galt på et kjøkken, er for mye eller for lite av noe, og det kan rettes mens gryta fortsatt står på plata. Bare én ting kan ikke reddes: mat som har stått for lenge i faresonen.`,
       { tab: [["Problemet nå", "Redningen"], ["for tynn saus", "kok inn uten lokk, eller jevn med 1 ss maisstivelse i litt kaldt vann"], ["for tykk suppe", "spe med vann eller kraft, og smak til på nytt"], ["klumper i sausen", "sil den, eller kjør den med stavmikser"], ["svidd i bunnen", "hell over i en ren gryte, og ikke skrap"], ["tørr kylling", "skjær den i biter, og vend dem i saus"], ["for myk pasta", "ha den i en form med saus og ost, og gratiner"]], t: "Førstehjelp for middager" },
       `### Når du ikke har tid til å vente
-      Noen dager er det ikke tid til gjær. Scones er bakepulverbakst i sin enkleste form: Du rører sammen, klasker deigen på brettet og er ferdig på en halvtime. Kefiren er sur og setter fart i natronet i bakepulveret. Deigen skal være løs og klissete. Er den pen og fast, har du brukt for mye mel.`,
-      kort({ tittel: "Grove kefirscones", porsjoner: 12, enhet: "stykker", tid: "30 min", ovn: "230 grader", bilde: F.mat("rundstykke"), ting: [[4, "dl", "siktet hvetemel"], [3, "dl", "sammalt hvetemel, fint"], [3, "ts", "bakepulver"], [1, "ts", "salt"], [2, "ts", "sukker"], [6, "dl", "kefir"]], utstyr: ["bolle", "slikkepott", "stekebrett", "bakepapir"], steg: ["Sett ovnen på 230 grader. Legg bakepapir på brettet.", "Bland alt det tørre godt, så bakepulveret blir jevnt fordelt.", "Hell i kefiren, og rør så vidt sammen med slikkepotten. Deigen skal være klumpete og løs.", "Legg 12 klatter på brettet med ei skje. Ikke form dem.", "Stek midt i ovnen i omtrent 15 minutter, til de er gylne. Spis dem ferske."], tips: "Har du ikke kefir, rører du 1 ss sitronsaft i 6 dl melk og venter i fem minutter. Laktosefri kefir går like godt." }),
+      Noen dager er det ikke tid til gjær. Scones er bakepulverbakst i sin enkleste form: Du rører sammen, klasker deigen på brettet og er ferdig på en halvtime. Kefiren er sur og setter fart i natronet i bakepulveret. Deigen skal være løs og klissete. Er den pen og fast, trenger den en skvett kefir til.`,
+      kort({ tittel: "Grove kefirscones", porsjoner: 12, enhet: "stykker", tid: "30 min", ovn: "230 grader", bilde: F.mat("rundstykke"), ting: [[2, "dl", "siktet hvetemel"], [4, "dl", "sammalt hvetemel, fint"], [3, "ts", "bakepulver"], [1, "ts", "salt"], [2, "ts", "sukker"], [4, "dl", "kefir"]], utstyr: ["bolle", "slikkepott", "stekebrett", "bakepapir"], steg: ["Sett ovnen på 230 grader. Legg bakepapir på brettet.", "Bland alt det tørre godt, så bakepulveret blir jevnt fordelt.", "Hell i kefiren, og rør så vidt sammen med slikkepotten. Deigen skal være klumpete og løs. Er den tørr, har du i litt mer kefir.", "Legg 12 klatter på brettet med ei skje. Ikke form dem.", "Stek midt i ovnen i 12–15 minutter, til de er gylne. Spis dem ferske."], tips: "Har du ikke kefir, rører du 1 ss sitronsaft i 4 dl melk og venter i fem minutter. Laktosefri kefir går like godt." }),
       sjekk("Kefirscones", "en tannpirker kommer ut uten deig på, og bunnen er gyllen.", "Ha i revet ost og gressløk, eller tørket frukt. Bytt halvparten av det sammalte melet med havregryn.", "Er de tette og seige, har du rørt for lenge. Er de flate, har røra stått og ventet mens ovnen ble varm. Gassen forsvant før de kom inn."),
       `### Samme deig, ny middag
       Gjærdeigen kan du nå. Rull den flat, og du har fredag. Her er bunnen halvgrov, og den stekes så varmt ovnen klarer. Høy varme gir sprø bunn før fyllet rekker å bli vått.`,
@@ -127,7 +127,7 @@ const varmeinn = () => fig(620, 230, [["etter 5 min", 10], ["etter 12 min", 26],
       kassa(1),
       `Det er det første plusset. Det er lite, men det er der *etter* at utstyret er betalt. Råvarene gikk fra 16,50 til 15 kroner per porsjon, selv om de bare bakte to av dagene og la på mer frukt.
 
-      «Uten termometrene hadde det vært åtte hundre», sier Hedda.
+      «Uten utstyret hadde det vært åtte hundre», sier Hedda.
 
       «Uten termometrene hadde vi gjettet på kyllingen», sier Linh.
 
@@ -140,7 +140,7 @@ const varmeinn = () => fig(620, 230, [["etter 5 min", 10], ["etter 12 min", 26],
 
       **Torsdag, Yusuf.** Rundstykkene er runde. De er *runde*. Kaldhevet over natta, 75 gram gjær spart, og jeg fikk sove til halv åtte.
 
-      **Fredag, Hedda.** Steketermometeret viste 71 på kyllingen etter tiden som sto i oppskriften. Fire minutter til, så 76. Ovnen lyver fortsatt med 15 grader. Nå står det på en lapp på ovnsdøra.` },
+      **Fredag, Hedda.** I går viste steketermometeret 71 på kyllingen etter tiden som sto i oppskriften. Fire minutter til, så 76. Ovnen lyver fortsatt med 15 grader. Nå står det på en lapp på ovnsdøra.` },
       `Les loggen en gang til, og finn begrepene fra kapitlet i den. Aslak beskriver at vann har et *kokepunkt*. Linh har gjort et lite forsøk med to metoder og ti smakere. Yusuf har brukt *kaldheving*, og Hedda har målt i stedet for å stole på klokka. Ingen av dem har skrevet «vi fulgte oppskriften». De skriver hva som skjedde da de gjorde det.
 
       Det er forskjellen på å lage mat etter en oppskrift og å lage mat med hodet på. Oppskriften er skrevet av noen med en annen ovn, andre poteter og bedre tid. Tallene i den er et utgangspunkt. Det er øynene, fingrene og termometeret ditt som avgjør når maten er ferdig.
@@ -203,7 +203,7 @@ const varmeinn = () => fig(620, 230, [["etter 5 min", 10], ["etter 12 min", 26],
       { feil: "Suppa er for salt. Kok en potet i den, så trekker poteten ut saltet.", rett: "Poteten suger opp litt av væsken, men væsken som er igjen, er like salt som før. Lag heller *mer* av retten uten salt: mer vann, tomat, linser eller grønnsaker." },
       { f: fig(620, 214, [["for salt", "#dbe9f2"], ["mer mat,\nikke mer salt", "#dff0e4"], ["passe", "#fdf1c9"]].map(([t, f], i) => { const x = 20 + i * 206, h = [50, 100, 100][i]; return P(`M${x} 30H${x + 160}L${x + 146} 150Q${x + 80} 160 ${x + 14} 150Z`, "#fff", 2.4) + P(`M${x + 14 - h * .1} ${150 - h}H${x + 146 + h * .1}L${x + 146} 149Q${x + 80} 159 ${x + 14} 149Z`, f, 1.6) + seri(12, k => C(x + 28 + (k * 47) % 104, 146 - (k * 29) % Math.max(20, h - 14), 3.4, S, 0)) + TX(x + 80, 184, t, { s: 18 }) + (i < 2 ? pil(x + 168, 92, x + 198, 92, ROD, 3.4) : ""); }).join(""), "Tre skåler med like mange saltkorn. I den første er det lite mat, og den er for salt. I de to neste er det dobbelt så mye mat, og saltet er fordelt på mer."), t: "Like mye salt i alle tre. Det er mengden mat som er forskjellig.", stor: true },
       `### Krydder har også en tid
-      Tørkede krydder og urter slipper mest smak i varmt *fett*. Fres dem i oljen et halvt minutt før du har i væsken, så smaker den samme teskjeen dobbelt så mye. Lenger tåler de ikke. Brent krydder er bittert.
+      Tørkede krydder og urter slipper mest smak i varmt *fett*. Fres dem i oljen et halvt minutt før du har i væsken, så smaker den samme teskjeen mye mer. Lenger tåler de ikke. Brent krydder er bittert.
 
       Friske, myke urter som persille, koriander og basilikum er motsatt. Aromaen fordamper når de koker, så de skal i helt til slutt. Timian og rosmarin har harde blad og tåler å være med fra begynnelsen. Har du bare tørkede urter der oppskriften sier friske, bruker du omtrent en tredel, for vannet er borte og smaken er tettere.`,
       { tab: [["Krydder eller urt", "Passer til", "Når?"], ["spisskummen", "linser, bønner, kikerter", "i varm olje"], ["paprikapulver", "kylling, bønner", "kort i olje, brenner lett"], ["timian", "rotgrønnsaker, kylling", "fra begynnelsen"], ["tørket oregano", "pizza, tomatsaus", "i sausen"], ["kanel", "grøt, epler, gryter", "fra begynnelsen"], ["fersk persille", "fisk, suppe, poteter", "helt til slutt"], ["fersk basilikum", "tomat og ost", "helt til slutt"]], t: "Sju smaker som får deg gjennom det meste" },
@@ -293,7 +293,7 @@ const varmeinn = () => fig(620, 230, [["etter 5 min", 10], ["etter 12 min", 26],
 
     { navn: "Test deg selv", inn: [
       `Fra tirsdag til fredag sto det en kasse ved utgangen med en blokk og et spørsmål: **Hvorfor spiser du ikke her?** Klassen regnet med å få ti svar. De fikk 84.`,
-      { f: lapper(["Rekker det ikke.\nKøen er lengre\nenn pausen.", "Jeg har matpakke.\nDen er god.\nHilsen meg", "Hva er det i\nsuppa? Spurte.\nIngen visste.", "14 minutter i kø.\n6 minutter å\nspise på.", "Tåler ikke egg.\nTør ikke.", "Den suppa på\nmandag.\nUnnskyld."]), t: "Seks av de 84 lappene", stor: true },
+      { f: lapper(["Rekker det ikke.\nKøen er lengre\nenn pausen.", "Jeg har matpakke.\nDen er god.\nHilsen meg", "Hva er det i\nsuppa? Spurte.\nIngen visste.", "14 minutter i kø.\n11 minutter å\nspise på.", "Tåler ikke egg.\nTør ikke.", "Den suppa på\nmandag.\nUnnskyld."]), t: "Seks av de 84 lappene", stor: true },
       { f: liggende([["rekker det ikke", 31], ["egen mat, fornøyd", 22], ["vet ikke hva som er i", 14], ["liker ikke maten", 9], ["for dyrt", 8]], { L: 220, alt: "Svarene fordelt: rekker det ikke 31, egen mat og fornøyd 22, vet ikke hva som er i maten 14, liker ikke maten 9, for dyrt 8." }), t: "84 svar, sortert av Hedda", stor: true },
       `Aslak leser dem høyt. Det blir stille etter den om egg.
 

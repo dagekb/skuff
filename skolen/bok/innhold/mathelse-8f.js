@@ -26,7 +26,7 @@ BOKER["mathelse-8"].mer.push(() => [
       `### Å gange opp
       1. Regn ut faktoren: antall du skal lage til, delt på antallet i oppskriften. 68 : 4 = 17.
       2. Gang alle råvarene med faktoren. Regn om til kilo og liter med en gang, så er det lettere å handle.
-      3. Hold igjen på salt, sterkt krydder og vann. Ha i to tredeler, og smak til.
+      3. Hold igjen på salt, sterkt krydder og vann. Ha i tre firedeler, og smak til.
       4. Koketiden for hver *bit* er den samme. Men det tar mye lenger tid å få en stor gryte til å koke, og å få den kald igjen.
       5. Stek i flere omganger. En full panne koker maten i stedet for å brune den.
 
@@ -49,11 +49,11 @@ BOKER["mathelse-8"].mer.push(() => [
       { f: varmestige(), t: "Alt i grader celsius. Heng den ved ovnen.", stor: true },
       `### Kjernetemperatur
       Mål midt i den tykkeste delen, uten å treffe beinet. Fisk er ferdig når den flaker seg og er hvit eller ugjennomsiktig helt inn, uansett hva klokka sier.`,
-      { tab: [["Mat", "Ferdig når"], ["kjøttdeig, burger, fiskefarse", "75 °C i midten"], ["kylling", "75 °C, klar kraft"], ["hele stykker av storfe og lam", "godt stekt utenpå"], ["fisk", "den flaker seg"], ["rester", "rykende varme, over 70 °C"], ["brød", "det høres hult ut under"]], t: "Bruk termometer når du er i tvil, og når du lager til andre" },
+      { tab: [["Mat", "Ferdig når"], ["kjøttdeig, burger, fiskefarse", "75 °C i midten"], ["kylling", "75 °C, også ved beinet"], ["hele stykker av storfe og lam", "godt stekt utenpå"], ["fisk", "den flaker seg"], ["rester", "rykende varme, over 70 °C"], ["brød", "det høres hult ut under"]], t: "Bruk termometer når du er i tvil, og når du lager til andre" },
       `### I ovnen og på plata
       Tidene gjelder en varm ovn. Skru den på i god tid. Kantina sin ovn viste 15 grader for mye hele vinteren, så lær din egen å kjenne. Alle temperaturene i boka er for over- og undervarme. Bruker du varmluft, setter du ovnen omtrent 20 grader lavere.`,
-      { tab: [["Mat", "Varme", "Tid"], ["laksefilet, 600 g", "180 °C", "10–15 min"], ["kyllinglår", "180 °C", "45–50 min"], ["rotgrønnsaker i biter", "210 °C", "30–45 min"], ["boller", "225 °C", "6–10 min"], ["scones", "230 °C", "ca. 15 min"], ["pizza", "250 °C", "10–15 min"]], t: "Ovnen" },
-      { tab: [["Kok", "Tid"], ["poteter", "20–25 min"], ["ris (1 dl ris, 2 dl vann)", "ca. 20 min"], ["røde linser", "10–15 min"], ["byggryn", "25–30 min"], ["egg, smilende", "6–7 min"], ["egg, hardkokt", "opp mot 10 min"], ["fiskebiter i suppe", "3–4 min, trekker"]], t: "I gryta. Egg legges i kokende vann." },
+      { tab: [["Mat", "Varme", "Tid"], ["laksefilet, 600 g", "180 °C", "10–15 min"], ["kyllinglår", "180 °C", "45–50 min"], ["rotgrønnsaker i biter", "210 °C", "30–45 min"], ["boller", "225 °C", "6–10 min"], ["scones", "230 °C", "12–15 min"], ["pizza", "250 °C", "10–15 min"]], t: "Ovnen" },
+      { tab: [["Kok", "Tid"], ["poteter", "20–25 min"], ["ris (1 dl ris, 2 dl vann)", "ca. 20 min"], ["røde linser", "15–20 min"], ["byggryn", "25–30 min"], ["egg, smilende", "6–7 min"], ["egg, hardkokt", "opp mot 10 min"], ["fiskebiter i suppe", "3–4 min, trekker"]], t: "I gryta. Egg legges i kokende vann." },
       `### Hvor lenge holder det?
       Tidene gjelder mat som er kjølt raskt og står på 4 grader. Fryseren stopper bakteriene, men dreper dem ikke, så maten er like gammel når du tiner den som da du frøs den.`,
       { tab: [["Mat", "Kjøleskap, 4 °C", "Fryser, −18 °C"], ["rester av middag", "2–4 dager", "2–3 måneder"], ["kokt ris og pasta", "2–3 dager", "1–2 måneder"], ["hummus, kikertkrem", "3–4 dager", "ca. 1 måned"], ["brød", "blir tørt", "ca. 3 måneder"], ["kraft", "2–3 dager", "ca. 6 måneder"]], t: "Anslag. Skriv alltid dato på boksen." },
@@ -64,7 +64,7 @@ BOKER["mathelse-8"].mer.push(() => [
       Sett varene der de har det best. Kjøtt og fisk skal ligge nederst, der det er kaldest, og slik at ingenting kan dryppe på det som er under. Frukt og grønt har egne skuffer. Døra er varmest. Der passer syltetøy, sennep og smør, men ikke melk som skal vare lenge. Tine mat gjør du i kjøleskapet, på et fat, natten før.`,
       `### Når noe går galt
       - **Brannskade:** temperert vann, omtrent 20 grader, i 20 minutter. Ikke is, ikke smør.
-      - **Kutt:** trykk med noe rent, hold hånden høyt. Slutter det ikke etter ti minutter, trenger du hjelp.
+      - **Kutt:** trykk med noe rent, og hold hånden høyt. Dra til lege hvis kuttet er dypt eller spriker, eller hvis det fortsatt blør etter 20 minutter. Blør det kraftig, ringer du 113.
       - **Brann i fett:** lokk på, plata av. **Aldri vann.**
       - **Setter noe seg fast i halsen:** la den som kan hoste, hoste. Ellers fem slag mellom skulderbladene, så fem støt i magen, og ring 113.
       - **Allergisk sjokk:** adrenalinpenn på utsiden av låret, ring 113.
@@ -87,7 +87,7 @@ BOKER["mathelse-8"].mer.push(() => [
       Kjøtt gir protein, umami og noe å tygge på. Bytter du det ut, må du få tilbake alle tre. **Protein** får du fra bønner, linser, egg, ost eller tofu. **Umami** får du fra soyasaus, tomatpuré, sopp eller moden ost. **Tyggemotstand** får du ved å la halvparten av bønnene være hele, eller ved å steke noe til det får skorpe.
 
       ### Lag den billigere
-      Bruk halvparten så mye av den dyreste råvaren, og dobbelt så mye av den billigste. Kjøp det som er i sesong. Kok bønner fra tørr vare når du har tid: Bløtlegg over natta, og la dem koke kraftig. Røde kidneybønner må koke i minst en halv time, for rå bønner inneholder **lektin**, som gir kvalme og magesmerter. Hermetiske er ferdig kokt.`,
+      Bruk halvparten så mye av den dyreste råvaren, og dobbelt så mye av den billigste. Kjøp det som er i sesong. Kok bønner fra tørr vare når du har tid: Bløtlegg over natta, og la dem koke kraftig. Hell av bløtleggingsvannet. Røde kidneybønner må koke i minst en halv time, for rå bønner inneholder **lektin**, som gir kvalme og magesmerter. Hermetiske er ferdig kokt.`,
       `### En oppskrift til overs
       Denne fikk ikke plass i de førti dagene. Den krever ingen gjær, ingen elting og ikke noe hvetemel, og Linh har spist den opp før de andre rakk å smake, to ganger.`,
       kort({ tittel: "Frøknekkebrød uten hvete", porsjoner: 1, enhet: "stekebrett", tid: "1 t 15 min", ovn: "150 grader", bilde: F.mat("knekkebrod"), ting: [[2, "dl", "maismel, fint"], [1, "dl", "solsikkefrø"], [1, "dl", "linfrø"], [1, "dl", "gresskarkjerner"], [0.5, "ts", "salt"], [0.5, "dl", "rapsolje"], [2, "dl", "kokende vann"]], utstyr: ["bolle", "bakepapir", "stekebrett", "kjevle"], steg: ["Sett ovnen på 150 grader. Bland maismel, frø og salt i en bolle.", "Hell i olje og kokende vann. Rør, og la røren stå i 5 minutter. Linfrøene suger opp vann og blir til lim.", "Legg røren på bakepapir, legg et ark til oppå, og kjevle den så tynt du kan. Den skal dekke brettet.", "Trekk av det øverste arket. Rut opp med en kniv.", "Stek i omtrent en time, til de er helt tørre og lysegylne.", "Avkjøl på rist, og bryt dem fra hverandre."], tips: "Kjøp maismel som er merket glutenfritt når du baker til en med cøliaki." }),

@@ -35,7 +35,7 @@ BOKER["mathelse-8"].mer.push(() => [
 
       Legg merke til at ingen av disse rettene ble *funnet opp*. De er det som skjer når folk som kan faget sitt, må klare seg med det som finnes.`,
       `### Det «ekte norske» kom utenfra
-      Poteten er fra Sør-Amerika og kom til Norge på 1700-tallet. Mange var skeptiske. Noen generasjoner senere kunne ingen tenke seg middag uten. Kaffen kom fra Afrika, og kanelen i bollene fra Asia. Gjærbrød ble vanlig rundt 1900. Frossenpizza kom i 1980, og rundt 13 prosent av oss spiser taco på en vanlig fredag.
+      Poteten er fra Sør-Amerika og kom til Norge på 1700-tallet. Mange var skeptiske. Noen generasjoner senere kunne ingen tenke seg middag uten. Kaffen kom fra Afrika, og kanelen i bollene fra Asia. Gjærbrød ble vanlig rundt 1900. Frossenpizza kom i 1980, og i 2023 spiste rundt 13 prosent av oss taco hver fredag.
 
       Det som er nytt for én generasjon, er tradisjon for den neste. Besteforeldrene dine har spist retter som *deres* besteforeldre syntes var rare.`,
       { f: F.tidslinje([[1900, "Gjærbrød blir vanlig"], [1980, "Frossenpizza"]], { perioder: [[1750, 1810, "Poteten blir vanlig"], [1930, 1940, "Oslofrokosten"]] }), t: "Noen ganger maten forandret seg. Oslofrokosten var gratis skolemat i Oslo: melk, grovt brød, ost og frukt.", stor: true },
@@ -52,21 +52,21 @@ BOKER["mathelse-8"].mer.push(() => [
       `Torsdag er det fiskegrateng, og én bolle til hver. Fastelavnssøndag er siste søndag før den kristne fastetiden, og før i tiden brukte folk opp det fete og gode før den begynte. Skolens regler sier at søte bakevarer er for spesielle anledninger. Én gang i året er en anledning.`,
       kort({ tittel: "Fastelavnsboller", porsjoner: 24, enhet: "boller", tid: "2 timer", ovn: "225 grader", bilde: F.rett("boller"), ting: [[1, "kg", "hvetemel"], [6, "dl", "melk"], [150, "g", "smør"], [1.5, "dl", "sukker"], [1, "pk.", "tørrgjær"], [2, "ts", "malt kardemomme"], [0.5, "ts", "salt"], "Til å fylle med", [5, "dl", "kremfløte"], [2, "dl", "syltetøy"], [1, "ss", "melis"]], utstyr: ["bakebolle", "kasserolle", "stekebrett", "visp", "sil"], steg: ["Smelt smøret, og ha i melka. Blandingen skal være lunken, som en varm hånd.", "Bland mel, sukker, gjær, kardemomme og salt. Hell i væsken.", "Elt i 10 minutter, til deigen er glatt og slipper bollen.", "La den heve under et klede i 45–60 minutter, til den er dobbelt så stor.", "Del i 24, og trill boller. La dem etterheve på brettet i 20–30 minutter.", "Stek midt i ovnen i 6–10 minutter, til de er gylne. Avkjøl dem helt på rist.", "Skjær av et lokk. Fyll med syltetøy og pisket krem, legg på lokket og sikt over melis."], tips: "Fyll dem like før servering. Krem må stå kaldt. Hveteboller og fastelavnsboller er samme deig. Uten melk: havredrikk, plantemargarin og en plantekrem som kan piskes." })
     ], oppg: [
-      { grad: 4, sp: "Fårikåloppskriften er til fire. Kantina lager 70 porsjoner. Regn ut hvor mye kjøtt, kål og pepper de trenger etter oppskriften. Hvorfor bør de likevel ikke ha i like mye vann per porsjon?", svar: "70 : 4 = 17,5. Kjøtt: 17,5 · 1,5 = 26,25 kg. Kål: det samme. Pepper: 17,5 · 4 = 70 ts, som er 3,5 dl. (Mange ville begynt med mindre og smakt.) Vann: I en stor gryte fordamper det mindre i forhold til mengden, og kålen slipper mye vann selv." },
+      { grad: 4, sp: "Fårikåloppskriften er til fire. Kantina lager 70 porsjoner. Regn ut hvor mye kjøtt, kål og pepper de trenger etter oppskriften. Hvorfor bør de likevel ikke ha i like mye vann per porsjon?", svar: "70 : 4 = 17,5. Kjøtt: 17,5 · 1,5 = 26,25 kg. Kål: det samme. Pepper: 17,5 · 4 = 70 ts, som er 3,5 dl. (Mange ville begynt med mindre og smakt.) (Kantina serverte en mindre porsjon og brukte omtrent halvparten så mye kjøtt.) Vann: I en stor gryte fordamper det mindre i forhold til mengden, og kålen slipper mye vann selv." },
       { grad: 5, sp: "Noen sier: «Taco på fredag er ikke norsk mat.» Andre sier: «Da er ikke poteter det heller.» Diskuter. Hva må til før en rett kan kalles norsk?", svar: "Et godt svar foreslår et kjennetegn og prøver det på flere retter: hvor råvarene kommer fra, hvor gammel retten er, hvor mange som lager den, eller om den har fått en egen form her. Den norske fredagstacoen er for eksempel ganske ulik meksikansk taco. Med streng målestokk forsvinner både potet, kaffe og kanelboller. Med løs målestokk blir nesten alt norsk. Det er lov å konkludere med at grensen flytter seg." }
     ] },
 
     { navn: "Bidos på fredag", ferd: ["mh8-samisk"], km: "KM13641", antall: 3, inn: [
       `«Aslak kan ta fredagen», sier noen. «Du har vel rein?»
 
-      Aslak ser opp fra oppvasken. «Vi har en båt», sier Aslak.
+      Aslak ser opp fra oppvasken. «Vi har en båt», sier han.
 
       Det blir litt stille, og så ler de, og så begynner det å bli interessant.
 
       Bestemoren til Aslak er **sjøsamisk**, fra Varanger i Øst-Finnmark. Familien har levd av fiske og en liten gård ved fjorden så langt noen kan huske. De har aldri eid en eneste rein. Reinkjøttet fikk de av slekt på vidda, i bytte mot tørrfisk. Slik har kyst og innland byttet mat med hverandre i mange hundre år.`,
       `### Ikke én matkultur, men flere
       De fleste samer driver ikke med reindrift. De bor i byer og bygder over hele landet og er lærere, elektrikere og elever i åttende klasse. Og maten er ulik fra sted til sted, fordi naturen er det.`,
-      { tab: [["Område", "Mat som har vært viktig"], ["ved fjordene (sjøsamisk)", "sei, torsk, kveite, melk og sau"], ["på vidda", "rein, fisk fra vann og elver, multer"], ["lulesamisk", "fisk, rein, bær og småbruk"], ["sørsamisk", "rein, og planter som kvann og syre"], ["østsamisk", "laks, ferskvannsfisk og rein"]], t: "En grov oversikt. Naboer har alltid lært av hverandre. Kvann ligner på svært giftige planter, så den plukker du aldri på egen hånd." },
+      { tab: [["Område", "Mat som har vært viktig"], ["ved fjordene (sjøsamisk)", "sei, torsk, kveite, melk og sau"], ["på vidda", "rein, fisk fra vann og elver, multer"], ["lulesamisk", "fisk, bær, rein og mat fra småbruk"], ["sørsamisk", "rein, og planter som kvann og syre"], ["østsamisk", "laks, ferskvannsfisk og rein"]], t: "En grov oversikt. Naboer har alltid lært av hverandre. Kvann ligner på svært giftige planter, så den plukker du aldri på egen hånd." },
       `Mange retter er felles med norsk, kvensk og finsk mat. Det er sjelden riktig å si at en rett *bare* tilhører ett folk.`,
       { f: F.bilde("samiskmat", { navn: true }), t: "Noen matvarer og retter i samisk mat i dag", stor: true },
       `### Hele dyret
@@ -98,7 +98,7 @@ BOKER["mathelse-8"].mer.push(() => [
     { navn: "Krydder i varmt fett", ferd: ["mh8-asia"], km: "KM13641", antall: 3, inn: [
       `«Linh kan ta mandagen», sier noen. «Noe … asiatisk?»
 
-      Linh legger ned kniven. «Jeg er født på sykehuset her borte», sier Linh. «Jeg lager god fårikål.» Så tenker Linh seg om. «Men foreldrene til mamma er fra Vietnam. Jeg kan lage *bún*, hvis noen skaffer meg fiskesaus. Hva kan du lage?»
+      Linh legger ned kniven. «Jeg er født på sykehuset her borte», sier Linh. «Jeg lager god fårikål.» Så tenker hun seg om. «Men foreldrene til mamma er fra Vietnam. Jeg kan lage *bún*, hvis noen skaffer meg fiskesaus. Hva kan du lage?»
 
       Den som spurte, kan lage toast.
 
@@ -151,13 +151,13 @@ BOKER["mathelse-8"].mer.push(() => [
       Høytider er fulle av mat med mening. Usyret brød i den jødiske høytiden *pesach* minner om et folk som måtte dra i hast. Dadler avslutter dagens faste i ramadan. Lysene i den hinduiske festen *divali* og julelysene handler begge om lyset som vinner over mørket.`,
       { f: F.bilde("hoytidsmat", { navn: true }), t: "Mat til høytid og fest. Folk feirer på ulike måter.", stor: true },
       `### Smaksprøven
-      Ramadan har begynt, og Yusuf faster. Fra daggry til solnedgang spiser og drikker Yusuf ingenting, og denne uka har Yusuf vakt på kjøkkenet.
+      Ramadan har begynt, og Yusuf faster: ingen mat og ingen drikke fra daggry til solnedgang. Det er også den uka det er Yusufs tur til å ha vakt på kjøkkenet.
 
       Mange muslimer faster i ramadan, men ikke alle. Barn, syke, gravide og folk på reise trenger ikke. Noen på Yusufs alder faster hele måneden, noen faster et par dager, og noen begynner når de er eldre. Det avgjør de sammen med familien.
 
       «Skal du ikke bytte vakt?» sier Hedda.
 
-      «Hvorfor det?» sier Yusuf. «Nesa mi faster ikke.» Yusuf bøyer seg over gryta og lukter. «Mer syre. Du må smake for meg.»
+      «Hvorfor det?» sier Yusuf, og bøyer seg over gryta. «Nesa mi faster ikke. Mer syre. Du må smake for meg.»
 
       Hedda smaker. Det mangler sitron.
 
@@ -206,8 +206,8 @@ BOKER["mathelse-8"].mer.push(() => [
       `Lista fylles før klokka 14. De må lime på et ark til. 120 navn: elever, lærere, foreldre, helsesykepleieren og en mann som viser seg å være reparatøren av kjøleskapet.
 
       ### Slik ble det mulig
-      Se på hva som måtte sitte for å lage den menyen, og kjenn etter hvor mye av det du kan nå. Noen måtte regne bakover fra 11.30 for fire gryter med ulik koketid. Noen måtte gange opp oppskriftene til 120. Fårikålen skulle holde over 60 grader, og sausen måtte smakes til av en som ikke fastet. Fisken måtte ha sin egen fjøl. Noen måtte vite at tadka brenner på ti sekunder. Og noen måtte ha skrevet lista.`,
-      { f: plan([["Fårikål", [505, 530, "a", ""], [530, 675, "p", "koker"]], ["Rotgrønt", [560, 580, "a", ""], [600, 630, "p", "ovn"]], ["Brød", [570, 600, "a", "elt"], [620, 675, "a", "stek"]], ["Dal, ris", [625, 640, "a", ""], [640, 670, "p", "koker"], [670, 685, "a", ""]], ["Fiskekaker", [600, 625, "a", "farse"], [645, 685, "a", "stek"]], ["Bordet", 660, 688, "a", "dekk"]], 500, 700, 40, "Tidsplan for dag 40. Fårikålen begynner 8.25 og koker til 11.15. Rotgrønnsaker, brød, dal og fiskekaker legges inn slik at alt er ferdig rett før 11.30.", 690), t: "Fire gryter, ett klokkeslett. Den grønne streken er 11.30.", stor: true },
+      Se på hva som måtte sitte for å lage den menyen, og kjenn etter hvor mye av det du kan nå. Noen måtte regne bakover fra 11.30 for fire gryter med ulik koketid. Noen måtte gange opp oppskriftene til 120. Fårikålen skulle holde over 60 grader, og linsene måtte smakes til av en som ikke fastet. Fisken måtte ha sin egen fjøl. Noen måtte vite at tadka brenner på ti sekunder. Og noen måtte ha skrevet lista.`,
+      { f: plan([["Fårikål", [510, 535, "a", ""], [535, 675, "p", "koker"]], ["Rotgrønt", [560, 580, "a", ""], [600, 630, "p", "ovn"]], ["Brød", [570, 600, "a", "elt"], [620, 675, "a", "stek"]], ["Dal, ris", [625, 640, "a", ""], [640, 670, "p", "koker"], [670, 685, "a", ""]], ["Fiskekaker", [600, 625, "a", "farse"], [645, 685, "a", "stek"]], ["Bordet", 660, 688, "a", "dekk"]], 500, 700, 40, "Tidsplan for dag 40. Fårikålen begynner 8.30 og koker til 11.15. Rotgrønnsaker, brød, dal og fiskekaker legges inn slik at alt er ferdig rett før 11.30.", 690), t: "Fire gryter, ett klokkeslett. Den grønne streken er 11.30.", stor: true },
       `Klokka 11.30 sitter 118 mennesker ved ett bord. To ble syke og får pengene igjen. Et øyeblikk er det bare lyden av brød som blir revet. En i tiende sitter ved siden av faren til Linh og får vite nøyaktig hvor stor en kålbåt skal være. Rigmor har satt seg. Det er det ingen som har sett henne gjøre i en matpause før.
 
       Ingen spør hvem som er *fra* hva.`,
@@ -253,7 +253,7 @@ BOKER["mathelse-8"].mer.push(() => [
       8. **Etterpå:** Skriv ned hva du ville gjort annerledes, og hva som ble kastet.`,
       { f: flytkort([["spør", "#fbe3d6"], ["planlegg", "#fdf1c9"], ["lag", "#dff0e4"], ["smak til", "#dbe9f2"], ["spis", "#fdf1c9"], ["skriv ned", "#fbe3d6"]], { b: 88, h: 60, s: 17 }), t: "Seks steg. De fleste hopper over det første og det siste.", stor: true },
       `### Slik vurderer du deg selv
-      Lærere ser gjerne på fire ting når de vurderer praktisk arbeid. Gi deg selv en setning på hver av dem, ikke et tall.`,
+      Lærere ser gjerne på fem ting når de vurderer praktisk arbeid. Gi deg selv en setning på hver av dem, ikke et tall.`,
       { tab: [["Se etter", "Spør deg selv"], ["Planen", "Ble alt ferdig samtidig? Hvor ble jeg stående og vente?"], ["Håndverket", "Var bitene like store? Var maten ferdig, men ikke mer enn ferdig?"], ["Tryggheten", "Holdt jeg rått og ferdig atskilt hele veien?"], ["Smaken", "Hva gjorde jeg da jeg smakte til, og hva skjedde?"], ["Forklaringen", "Kan jeg si *hvorfor* jeg gjorde det slik?"]], t: "Den siste raden er den som skiller en som følger en oppskrift, fra en som kan lage mat." },
       `Det finnes ingen som får til alt. Faren til Linh har laget fårikål i tjue år og svidde den i fjor. Forskjellen på en god kokk og en dårlig er ikke at den gode aldri mislykkes, men at den gode vet hvorfor det skjedde.
 
@@ -278,7 +278,7 @@ BOKER["mathelse-8"].mer.push(() => [
       { grad: 3, sp: "En suppe til 4 bruker 1,2 kg tomater. Hvor mye trenger du til 14? (kapittel 1)", svar: "14 : 4 = 3,5. 3,5 · 1,2 = 4,2 kg." },
       { grad: 3, sp: "En gryte skal koke i 2 t 15 min, og det tar 35 min å gjøre klart. Når må du begynne for å spise klokka 17.30, med ti minutter i buffer? (kapittel 1)", svar: "2 t 15 min + 35 min + 10 min = 3 timer. Du må begynne klokka 14.30." },
       { grad: 3, sp: "Forklar hvorfor både hummus med brød og dal med ris gir alle aminosyrene kroppen trenger. (kapittel 4)", svar: "Belgvekster og korn mangler litt av hver sine aminosyrer. Sammen utfyller de hverandre." },
-      { grad: 4, sp: "Et storfe har klimaavtrykk 23,7 kg per kilo kjøtt og hvit fisk 2,9. Er det nok til å si at fisk er best for naturen? (kapittel 5 og 6)", svar: "Nei, men det er nok til å si at fisken har lavere klimaavtrykk per kilo. Du må også vite om bestanden tåler fisket, hvordan fisken er fanget, og hva dyret ga ellers, for eksempel melk, og om det beitet på jord som ikke kan brukes til annet." },
+      { grad: 4, sp: "Storfekjøtt har et klimaavtrykk på 23,7 kg per kilo, og hvit fisk på 2,9. Er det nok til å si at fisk er best for naturen? (kapittel 5 og 6)", svar: "Nei, men det er nok til å si at fisken har lavere klimaavtrykk per kilo. Du må også vite om bestanden tåler fisket, hvordan fisken er fanget, og hva dyret ga ellers, for eksempel melk, og om det beitet på jord som ikke kan brukes til annet." },
       { grad: 4, sp: "Finn tre retter i boka som bruker lang tid på svak varme, og tre som bruker kort tid på høy varme. Forklar hva råvarene i hver gruppe har til felles. (kapittel 2 og 7)", svar: "Lang tid: fårikål, bidos, bolognese. Kjøttet har mye bindevev som må bli til gelatin, eller smakene skal trekke sammen. Kort tid: stekt ris, råvarer i wok, pannebrød, pytt i panne. Bitene er små, tynne eller allerede kokt, og målet er brun skorpe." },
       { grad: 5, sp: "Velg en påstand om mat du har hørt den siste uka. Undersøk den med de tre spørsmålene, finn minst to kilder, og skriv en konklusjon på tre setninger. (kapittel 4)", svar: "Svaret er ditt. Konklusjonen skal si hvor sikkert det er, ikke bare ja eller nei: «Det ser ut til at …», «Det finnes ikke gode bevis for at …». Kildene må være uavhengige av hverandre. To nettsider som siterer den samme influenseren, er én kilde." },
       { grad: 5, sp: "Hva var det viktigste 8A gjorde riktig på førti dager? Velg én ting og forsvar valget mot en som mener noe annet. (hele boka)", svar: "Det finnes flere gode svar: at de kastet maten fra kjøleskapet, at de spurte dem som ikke spiste i kantina, at de sa nei til FokusBar, at de veide dunken, eller at de la opp til at alle kunne spise det samme. Et godt svar viser hva som hadde skjedd uten, og møter det beste motargumentet." }
