@@ -16,12 +16,13 @@ const FAG = {
   krle:     { id: "krle",     navn: "KRLE",     farge: "#a5673f", lys: "#f3e4d9", ikon: "🕊️" },
   fysikk:   { id: "fysikk",   navn: "Fysikk",   farge: "#2f86d6", lys: "#d9eafb", ikon: "⚡" },
   kjemi:    { id: "kjemi",    navn: "Kjemi",    farge: "#a24bc9", lys: "#f0dff8", ikon: "⚗️" },
-  biologi:  { id: "biologi",  navn: "Biologi",  farge: "#7c9a1e", lys: "#ebf2d2", ikon: "🧬" }
+  biologi:  { id: "biologi",  navn: "Biologi",  farge: "#7c9a1e", lys: "#ebf2d2", ikon: "🧬" },
+  mathelse: { id: "mathelse", navn: "Mat og helse", farge: "#d8344a", lys: "#fbdde1", ikon: "🥕" }
 };
 // Noen fag heter noe annet på videregående. I en setning skrives navnet med liten forbokstav, men ikke forkortelsen KRLE
 const fagNavn = (fag, t) => fag === "krle" && t > 10 ? "Religion og etikk" : fag === "samfunn" && t > 11 ? "Historie" : FAG[fag].navn;
 const fagLite = (fag, t) => { const n = fagNavn(fag, t); return n === "KRLE" ? n : n.toLowerCase(); };
-const FAGLISTE = ["lesing", "skriving", "matte", "engelsk", "samfunn", "natur", "krle", "fysikk", "kjemi", "biologi"];   // nye fag legges til SIST: rekkefølgen brukes i lagret fremgang
+const FAGLISTE = ["lesing", "skriving", "matte", "engelsk", "samfunn", "natur", "krle", "fysikk", "kjemi", "biologi", "mathelse"];   // nye fag legges til SIST: rekkefølgen brukes i lagret fremgang
 
 // Ett trinn på skolen er én planet. Fargene brukes til å tegne planeten, [hav, land, sky/ring].
 const TRINN = [

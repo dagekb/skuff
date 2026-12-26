@@ -1,6 +1,6 @@
 /* Kompetansemålene fra læreplanene (LK20), hentet fra Udirs åpne database (data.udir.no) 22. og 23. desember 2026.
    Planene som gjelder fra 1. august 2026: MAT01-06, MAT08-01, MAT09-02, MAT05-04, MAT03-02, MAT04-02, NOR01-08, ENG01-06, ENG04-02,
-   SAF01-05, GEO01-02, SAK01-01, HIS01-03, NAT01-05, RLE01-04, REL01-02, FYS01-02, KJE01-02 og BIO01-02.
+   SAF01-05, GEO01-02, SAK01-01, HIS01-03, NAT01-05, RLE01-04, REL01-02, FYS01-02, KJE01-02 og BIO01-02. MHE01-03 ble hentet 26. desember 2026.
    Yrkesfag har ti ulike sett i naturfag med mange like mål: her står hvert mål én gang, med koden fra det første settet det står i.
    Ordlyden er Udirs egen (forskrift), også når den er på nynorsk. Ikke endre teksten. «etter» er trinnet målene skal være nådd etter. */
 const MAALSETT = [
@@ -854,5 +854,38 @@ const MAALSETT = [
     ["KM6283", "gjere greie for korleis eigenskapar blir arva, og utforske årsaker til genotypisk og fenotypisk variasjon i populasjonar"],
     ["KM6286", "utforske korleis evolusjonære prosessar påverkar genlageret til populasjonar, og samanlikne ulike mekanismar for artsdanning"],
     ["KM6302", "vurdere kommersiell bruk av genteknologi i medisin og matproduksjon, og drøfte etiske problemstillingar ved bruk av slik teknologi"]
+  ] },
+  { id: "mathelse-4", fag: "mathelse", etter: 4, navn: "Mat og helse etter 4. trinn", kilde: "https://www.udir.no/lk20/mhe01-03/kompetansemaal-og-vurdering/kv1053", maal: [
+    ["KM13616", "følgje prinsipp for god hygiene i samband med matlaging"],
+    ["KM13621", "bruke reiskap, rom- og vektmål og enkle teknikkar i samband med matlaging"],
+    ["KM13622", "kjenne att smakar i mat og undre seg over kvifor smak er noko vi opplever ulikt"],
+    ["KM13623", "fortelje om kva som kjenneteiknar sunn og variert mat og kvifor det er viktig for helsa"],
+    ["KM13617", "utnytte lokale matvarer i matlaging og presentere ledda i produksjonskjeda frå råvare til måltid"],
+    ["KM13618", "sortere avfall i samband med matlaging og forklare kvifor det er viktig å gjere det"],
+    ["KM13619", "lage enkle måltid og bidra til å skape ei triveleg ramme rundt måltid saman med andre"],
+    ["KM13624", "samtale om måltidsskikkar frå norsk og samisk kultur og frå andre kulturar, og om verdien av å ete saman med andre"],
+    ["KM13620", "samtale om korleis skulemåltidet kan bidra til ein god skulekvardag"]
+  ] },
+  { id: "mathelse-7", fag: "mathelse", etter: 7, navn: "Mat og helse etter 7. trinn", kilde: "https://www.udir.no/lk20/mhe01-03/kompetansemaal-og-vurdering/kv1054", maal: [
+    ["KM13625", "bruke reiskap, grunnleggjande teknikkar og matlagingsmetodar til å lage trygg og berekraftig mat som gir grunnlag for god helse"],
+    ["KM13634", "bruke sansane til å utforske og vurdere matens smak og tekstur og til å utforske anretning av mat"],
+    ["KM13627", "kjenne att og greie ut om grunnsmakar i matvarer og fortelje om og diskutere korleis smak kan påverke matpreferansar og matval"],
+    ["KM13626", "bruke oppskrifter i matlaging og rekne ut og vurdere mengda i porsjonane både med og utan bruk av digitale ressursar"],
+    ["KM13628", "vise samanhengar mellom matvaregrupper og næringsstoff som er viktige for god helse"],
+    ["KM13629", "bruke matmerking og kostmodellar til å setje saman eit sunt, variert og berekraftig kosthald og reflektere rundt vala sine"],
+    ["KM13630", "bruke digitale ressursar til å samanlikne og drøfte produktinformasjon og reklame i ulike medium"],
+    ["KM13631", "utnytte matvarer og restar frå matlaging og reflektere over eige matforbruk"],
+    ["KM13632", "utforske og presentere tradisjonelle norske og samiske metodar for å konservere mat på og kunne fortelje om råvarene som blir konserverte"],
+    ["KM13633", "lage måltid frå ulike kulturar og fortelje om og utforske korleis sosialt fellesskap og samhandling kan vere med på å styrkje god helse"]
+  ] },
+  { id: "mathelse-10", fag: "mathelse", etter: 10, navn: "Mat og helse etter 10. trinn", kilde: "https://www.udir.no/lk20/mhe01-03/kompetansemaal-og-vurdering/kv1055", maal: [
+    ["KM13635", "planleggje og bruke eigna reiskap, teknikkar og matlagingsmetodar til å lage trygg og berekraftig mat som gir grunnlag for god helse"],
+    ["KM13636", "bruke sansane til å vurdere kvaliteten på matvarer, utforske og kombinere smakar i matlaginga og forbetre oppskrifter, menyar og anretning av mat"],
+    ["KM13637", "drøfte korleis kosthald kan bidra til god helse, og bruke digitale ressursar til å vurdere eige kosthald og til å velje sunne og varierte matvarer i samband med matlaging"],
+    ["KM13638", "gjere greie for og kritisk vurdere påstandar, råd og informasjon om kosthald og helse"],
+    ["KM13639", "kritisk vurdere informasjon om matproduksjon og drøfte korleis forbrukarmakt kan påverke lokal og global matproduksjon"],
+    ["KM13640", "utforske klimaavtrykket til matvarer og gjere greie for korleis matval og matforbruk kan påverke miljøet, klimaet og matsikkerheita"],
+    ["KM13641", "lage mat frå norsk og samisk kultur og frå andre kulturar og samanlikne og utforske råvarer og matlagingsmetodar som blir brukte i ulike matkulturar"],
+    ["KM13642", "vise gjennom matlaging og måltid korleis identitet og fellesskap blir formidla i ulike kulturar"]
   ] }
 ];

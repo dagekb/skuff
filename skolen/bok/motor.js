@@ -34,7 +34,7 @@ const bok = (id, m, kap) => { if (BOKER[id]) throw new Error("Boka finnes fra f�
 const bokStil = b => b.stil || (b.trinn <= 4 ? "lek" : b.trinn <= 7 ? "toff" : "ren");
 // Kapitlene lages først når boka åpnes. Store bøker er delt: <id>b.js legger til flere med BOKER["<id>"].mer = [...(BOKER["<id>"].mer || []), () => [ … ]]
 const bokKap = b => (globalThis.SIMTRINN = b.trinn, typeof b.kap === "function" ? (b.kap = [b.kap, ...(b.mer || [])].flatMap(f => f())) : b.kap);
-const bokFarge = b => ({ norsk: "#c23f1c", lesing: "#c23f1c", matte: "#4c3fc4", engelsk: "#b0245f", samfunn: "#94620a", natur: "#25702d", krle: "#83492a", fysikk: "#1a5f9f", kjemi: "#7c2f9f", biologi: "#566b10" })[b.fag.length > 1 ? "norsk" : b.fag[0]];
+const bokFarge = b => ({ norsk: "#c23f1c", lesing: "#c23f1c", matte: "#4c3fc4", engelsk: "#b0245f", samfunn: "#94620a", natur: "#25702d", krle: "#83492a", fysikk: "#1a5f9f", kjemi: "#7c2f9f", biologi: "#566b10", mathelse: "#a81d31" })[b.fag.length > 1 ? "norsk" : b.fag[0]];
 const bokFagnavn = b => b.fag.length > 1 ? "Norsk" : FAG[b.fag[0]].navn;
 const GRADNAVN = { lek: ["Start", "Øv", "Trygg", "Sterk", "Ekspert"], toff: ["Start", "Øve", "Trygg", "Sterk", "Ekspert"], ren: ["Start", "Øve", "Trygg", "Sterk", "Ekspert"] };
 
@@ -137,7 +137,16 @@ const FORSIDER = {
   krle(r) { let u = ""; const p = (x, y) => { let s = ""; for (let i = 0; i < 8; i++) s += `<ellipse cx="${x}" cy="${y - 8}" rx="3.4" ry="8" transform="rotate(${i * 45} ${x} ${y})" fill="none" stroke="currentColor" stroke-width=".9"/>`; return s + `<circle cx="${x}" cy="${y}" r="2.6"/>`; }; for (let i = 0; i < 6; i++) for (let j = 0; j < 4; j++) u += p(100 + j * 31 + (i % 2) * 15.5, 140 + i * 28); return u; },
   fysikk() { let u = ""; for (let k = 0; k < 16; k++) u += `<circle cx="112" cy="214" r="${8 + k * 9}" fill="none" stroke="currentColor" stroke-width="${rd(1.6 - k * .07)}"/><circle cx="176" cy="214" r="${8 + k * 9}" fill="none" stroke="currentColor" stroke-width="${rd(1.6 - k * .07)}"/>`; return `<clipPath id="fk"><rect x="70" y="118" width="140" height="179"/></clipPath><g clip-path="url(#fk)">${u}</g>`; },
   kjemi(r) { let u = ""; const s = 15, h = s * Math.sqrt(3); for (let i = 0; i < 9; i++) for (let j = 0; j < 7; j++) { if (r.tall() < .28) continue; const x = 92 + i * s * 1.5, y = 136 + j * h + (i % 2) * h / 2, p = [0, 1, 2, 3, 4, 5].map(k => [x + s * Math.cos(k * Math.PI / 3), y + s * Math.sin(k * Math.PI / 3)]); u += `<path d="M${p.map(q => q.map(rd).join(" ")).join("L")}Z" fill="none" stroke="currentColor" stroke-width="1.3"/>`; if (r.sjanse(.35)) u += `<circle cx="${rd(p[r.hel(0, 5)][0])}" cy="${rd(p[r.hel(0, 5)][1])}" r="3.2"/>`; } return u; },
-  biologi(r) { let u = ""; for (let i = 0; i < 40; i++) { const y = 110 + i * 5, a = i * .42, x1 = 158 + 32 * Math.sin(a), x2 = 158 - 32 * Math.sin(a); u += `<path d="M${rd(x1)} ${y}L${rd(x2)} ${y}" stroke="currentColor" stroke-width=".8" opacity=".6"/><circle cx="${rd(x1)}" cy="${y}" r="${rd(2.4 + Math.cos(a) * 1.1)}"/><circle cx="${rd(x2)}" cy="${y}" r="${rd(2.4 - Math.cos(a) * 1.1)}"/>`; } return u; }
+  biologi(r) { let u = ""; for (let i = 0; i < 40; i++) { const y = 110 + i * 5, a = i * .42, x1 = 158 + 32 * Math.sin(a), x2 = 158 - 32 * Math.sin(a); u += `<path d="M${rd(x1)} ${y}L${rd(x2)} ${y}" stroke="currentColor" stroke-width=".8" opacity=".6"/><circle cx="${rd(x1)}" cy="${y}" r="${rd(2.4 + Math.cos(a) * 1.1)}"/><circle cx="${rd(x2)}" cy="${y}" r="${rd(2.4 - Math.cos(a) * 1.1)}"/>`; } return u; },
+  mathelse(r) { let u = ""; const s = `fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"`, ting = [
+    `<path d="M0 12C-5 4 -5 -4 0 -6C5 -4 5 4 0 12ZM0 -6C-3 -10 -5 -11 -6 -11M0 -6V-12M0 -6C3 -10 5 -11 6 -11M-2 1H1M-1 5H2" ${s}/>`,
+    `<path d="M0 -6C-4 -9 -10 -7 -9 1C-8 8 -4 11 0 9C4 11 8 8 9 1C10 -7 4 -9 0 -6ZM0 -6C0 -9 1 -11 3 -12" ${s}/>`,
+    `<path d="M-9 -1H9C9 6 5 10 0 10C-5 10 -9 6 -9 -1ZM-3 -4C-5 -7 -1 -8 -3 -11M3 -4C1 -7 5 -8 3 -11" ${s}/>`,
+    `<path d="M0 12V0M0 0C-5 -3 -5 -12 0 -12C5 -12 5 -3 0 0ZM-2 -10C-3 -7 -3 -4 0 0M2 -10C3 -7 3 -4 0 0" ${s}/>`,
+    `<path d="M-10 0C-5 -7 4 -7 8 0C4 7 -5 7 -10 0ZM8 0L13 -5V5ZM-6 -1H-5.8" ${s}/>`,
+    `<path d="M0 12V-10M0 -7C-4 -7 -5 -3 0 -2C5 -3 4 -7 0 -7M0 -1C-5 -2 -6 3 0 4C6 3 5 -2 0 -1M0 -10C-2 -12 2 -12 0 -10" ${s}/>`,
+    `<ellipse cx="0" cy="1" rx="8" ry="10" ${s}/><circle cx="0" cy="3" r="4" ${s}/>`];
+    let f = -1; for (let i = 0; i < 7; i++) for (let j = 0; j < 4; j++) { let k = r.hel(0, 6); if (k === f) k = (k + 1) % 7; f = k; u += `<g transform="translate(${100 + j * 31 + (i % 2) * 15} ${134 + i * 25})rotate(${r.hel(-24, 24)})">${ting[k]}</g>`; } return u; }
 };
 function bokForside(b) {
   const m = b.fag.length > 1 ? "norsk" : b.fag[0], r = tilfeldig(b.trinn * 97 + m.length * 13 + b.kurs.length), nr = /^(.*?)\s*(\d+|[12][PT]|[RS][12])$/.exec(b.navn), navn = nr ? nr[1] : b.navn, lengst = Math.max(...navn.split(" ").map(x => x.length), nr && !navn.includes(" ") ? navn.length + nr[2].length + 1 : 0), st = Math.min(17, (lengst > 13 ? 138 : 150) / lengst), lin = navn.includes(" ") && b.navn.length * st * .52 > 84 ? 2 : 1;   // en tittel på to linjer gir mindre plass til bildet
