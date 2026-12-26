@@ -64,7 +64,7 @@ const BLOKKER = {
   visste: x => boksB("b-visste", x.navn || "Visste du?", bokSide(x, x.visste)),
   gjor: x => boksB("b-gjor", x.navn || "Prøv selv", bokSide(x, x.gjor)),
   snakk: x => boksB("b-gjor", x.navn || "Snakk sammen", bokSide(x, x.snakk)),
-  rad: x => `<figure class="b-rad" style="--n:${x.rad.length}"><div>${x.rad.map(y => `<div>${y.f || (typeof y === "string" ? (/</.test(y) ? y : T(y)) : "")}${y.t ? `<p>${T(y.t)}</p>` : ""}</div>`).join("")}</div>${x.t ? `<figcaption>${T(x.t)}</figcaption>` : ""}</figure>`,
+  rad: x => `<figure class="b-rad" style="--n:${x.rad.length}"><div>${x.rad.map(y => `<div>${y.f || (typeof y === "string" ? (/</.test(y) ? y : T(y)) : y.t ? "" : (() => { throw new Error("rad tar bare { f, t }, ikke " + JSON.stringify(y).slice(0, 60)); })())}${y.t ? `<p>${T(y.t)}</p>` : ""}</div>`).join("")}</div>${x.t ? `<figcaption>${T(x.t)}</figcaption>` : ""}</figure>`,
   sim: x => bokFigur(typeof document === "undefined" ? simTegn(x.sim, { ...SIM[x.sim].start, ...(x.o || {}) }, x.tid || 0) + (x.les === false ? "" : `<div class="b-simles">${simLes(x.sim, { ...SIM[x.sim].start, ...(x.o || {}) }, x.tid || 0)}</div>`) : F.sim(x.sim, x.o || {}, { stille: true, ...(x.valg || {}) }), x.t),
   tenk: (x, c) => { const n = c.nr(); c.svar(n, x.svar ? T(x.svar) : ""); return `<div class="b-tenk"><b class="b-nr">${n}</b><div>${bokTekst(x.tenk)}${bokFigur(x.f)}${x.linjer ? pLinjer(x.linjer) : ""}</div></div>`; },
   les: x => `<article class="b-les"><h4>${T(x.les)}</h4>${x.av ? `<p class="b-av">${T(x.av)}</p>` : ""}${bokFigur(x.f, x.t)}${x.dikt ? `<div class="b-dikt">${String(x.tekst).trim().split(/\n\s*\n/).map(v => `<p>${v.split("\n").map(l => T(l.trim())).join("<br>")}</p>`).join("")}</div>` : bokTekst(x.tekst)}</article>`,

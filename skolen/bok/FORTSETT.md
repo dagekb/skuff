@@ -5,6 +5,8 @@ Planen er 92 bøker: én per fag og trinn fra førskolen til VG3 (alle id-ene st
 ## Status
 Bøkene som er ferdige og ligger ute, står i `pdf.json`:
 - **Ferdig (92 av 92):** alle fagene på alle trinn fra førskolen til og med VG3, 25. desember 2026. En bok som ikke står i `pdf.json`, er ikke ferdig kontrollert, også når teksten ligger i `innhold/`.
+- **Mat og helse, 1.–10. trinn** (eieren ba om dem 26. desember 2026): id-ene er `mathelse-1` til `mathelse-10`. De som er kontrollert og lagt ut, står i `pdf.json`.
+- **Musikk, 1.–10. trinn** (bestilt samme dag): id-ene er `musikk-1` til `musikk-10`. Oppgavene i `fag/` lages og kontrolleres først, så bøkene.
 
 En bok tar omtrent en time å skrive og en halv time å kontrollere, og flere kan lages samtidig.
 
@@ -17,7 +19,7 @@ En bok tar omtrent en time å skrive og en halv time å kontrollere, og flere ka
 5. `bash skolen/bok/legg-ut-pdf.sh <mappe> <bok-id>` legger PDF-en på grenen `boker` (eieren har sagt ja til at bøkene legges ut når de er kontrollert).
 6. `node skolen/bok/lag-liste.js --publiser`, `node skolen/lag-indeks.js`, og `lag-liste.js --publiser` en gang til. Prøv med `node skolen/bok/prov-side.js http://localhost:<port>` før publisering og `… https://skuff.no` etterpå.
 7. `node skolen/bok/se-over.js http://localhost:<port> <bok-id> …` finner tabeller som kuttes på papir, tekst som forsvinner i mørkt tema, tekster i en figur som ligger oppå hverandre, og ruter i sorteringsoppgaver som er for trange til navnet.
-8. `node skolen/bok/prov-leser.js http://localhost:<port> <bok-id> …` ser på alle sidene i leseren på mobil, iPad og PC (boka må stå i `liste.js`): figurer som ikke får plass, tabeller som er for brede, og tomme sider.
+8. `node skolen/bok/prov-leser.js http://localhost:<port> <bok-id> …` ser på alle sidene i leseren på mobil, iPad og PC (også bøker som ikke står i `liste.js` ennå): figurer som ikke får plass, tabeller som er for brede, tekst under kanten og tomme sider.
 
 To bøker som deler ferdigheter (som `matte-r1` og `matte-s1`), får ulike automatiske oppgaver når den ene har `fro: 2` øverst i boka. `test.js` sier fra om felt motoren ikke kjenner, for eksempel `fig` i stedet for `f`.
 
@@ -49,6 +51,7 @@ På ungdomstrinnet: tomme reklamerammer på en nattbuss (norsk-8), en veverihall
 På VG1 er rammen nærmere virkeligheten: en debattredaksjon og et skilt på tre språk (norsk-11), en rapport om en ferje (matte-1p), en ordbokredaksjon i Leeds (engelsk-11), den sekstiende breddegraden rundt jorda (geografi, der alt er ekte), fem elever som deler hus og skriver husregler (samfunnskunnskap), en forskningsby der man ikke får sende radiosignaler (natur-sf) og en låve som skal bli festival (natur-yf). På VG2 og VG3 er nesten alt ekte: skriftene i Bergen fra runepinnene til i dag (norsk-12), voksenlivets regnestykker (matte-2p), målingene av Nigardsbreen (matte-r1), en brettspillkafé (matte-s1, fortsetter i matte-s2), en undertekstredaksjon (engelsk-12), funnene i isen på Lendbreen (historie-12), malmtoget på Ofotbanen (fysikk-1), vannet fra Folldal gruver (kjemi-1), Hardangervidda (biologi-1), døra i litteraturen fra 1879 (norsk-13), tunnelen Rogfast (matte-r2), talene som aldri ble holdt (engelsk-13), det som er utenfor kjente bilder (historie-13), letingen etter liv i universet (natur-pb), et kalenderutvalg i en kommune (religion), rakettene på Andøya (fysikk-2), Rjukan og Notodden (kjemi-2) og villaksen (biologi-2). Ikke røp løsningen på gåtene i omtaler eller på forsider.
 
 ## Må ses på igjen
+- **Mat og helse** (står med år i bøkene): matsvinn, pant, sortering, selvforsyning, burhøns, laks, sult, Fairtrade, dagligvarekjedene, klimatall for mat, reglene for reklame, energidrikk og miljøpåstander, matsvinnloven, nøkkelhullet, studentbudsjettet, og datoene for ramadan og nyttår i ulike kulturer.
 - `samfunn-7`, 5B og en oppgave i 7C: aldersgrensen på sosiale medier var bare et lovforslag da boka ble skrevet (18. desember 2026). Rett teksten når Stortinget har stemt.
 - **Eksamen på 10. trinn** (siste kapittel i bøkene for 10. trinn): reglene er slik de var i desember 2026 (blant annet sikker nettleser fra våren 2027, med bare de nettsidene som er lenket i oppgaven, og hjelpemidler på papir). Se etter hver høst på udir.no om noe er endret.
 - **Tall som blir gamle:** renter, skatt, stipend og SIFO-tall i `matte-9` og `matte-10`, klima, utslipp og laksefiske i `natur-9` og `natur-10`, og folketall, kriger og valg i `samfunn-9` og `samfunn-10`. De står med år.

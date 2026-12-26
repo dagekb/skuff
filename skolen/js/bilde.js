@@ -80,7 +80,10 @@ F.bilde = (id, o = {}) => {
 function finnDel(svg, x, y, blant, naer = true) {
   const med = e => { for (let g = e && e.closest && e.closest("[data-d]"); g; g = g.parentElement && g.parentElement.closest("[data-d]")) { if (!svg.contains(g)) return null; if (blant.includes(g.dataset.d)) return g.dataset.d; } return null; };
   const ved = (a, b) => { for (const e of document.elementsFromPoint(a, b)) { if (!svg.contains(e)) continue; const k = med(e); if (k) return k; } return null; };
-  let k = ved(x, y); if (k || !naer) return k; for (const r of [7, 14, 21]) for (let i = 0; i < 8; i++) if ((k = ved(x + Math.cos(i * Math.PI / 4) * r, y + Math.sin(i * Math.PI / 4) * r))) return k; return null;
+  let k = ved(x, y); if (!naer) return k;
+  // En liten del oppå en stor er vanskelig å treffe med fingeren: et trykk like ved den gjelder den lille
+  if (k) { const rute = d => { let a = null; svg.querySelectorAll(`[data-d="${d}"]`).forEach(g => { const r = g.getBoundingClientRect(); if (r.width + r.height) a = a ? { l: Math.min(a.l, r.left), o: Math.min(a.o, r.top), h: Math.max(a.h, r.right), n: Math.max(a.n, r.bottom) } : { l: r.left, o: r.top, h: r.right, n: r.bottom }; }); return a && { ...a, a: (a.h - a.l) * (a.n - a.o) }; }, stor = rute(k); let best = stor && stor.a > 3000 ? 9 : 0; for (const d of blant) { if (d === k) continue; const q = rute(d); if (!q || q.a > 700 || q.a * 6 > stor.a) continue; const u = Math.hypot(Math.max(q.l - x, 0, x - q.h), Math.max(q.o - y, 0, y - q.n)); if (u < best) { best = u; k = d; } } return k; }
+  for (const r of [7, 14, 21]) for (let i = 0; i < 8; i++) if ((k = ved(x + Math.cos(i * Math.PI / 4) * r, y + Math.sin(i * Math.PI / 4) * r))) return k; return null;
 }
 if (typeof document !== "undefined") document.addEventListener("click", e => {
   const u = e.target.closest && e.target.closest(".utf"); if (!u) return; if (e.target.closest(".utf-l")) { if (typeof SI === "function") SI(u.querySelector(".utf-t").dataset.si); return; } const B = BILDER[u.dataset.bilde], svg = u.querySelector("svg"), t = u.querySelector(".utf-t"); if (!B || !svg.contains(e.target)) return;

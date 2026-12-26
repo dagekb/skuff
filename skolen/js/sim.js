@@ -20,7 +20,7 @@ const SIM = {};
 const sim = (id, s) => { if (SIM[id]) throw new Error("Modellen finnes fra før: " + id); SIM[id] = Object.assign({ bunn: "", styr: {}, start: {}, les: () => [], verdi: () => ({}) }, s, { id }); };
 // Til og med 10. trinn står fart i «km/t», og på videregående i «km/h», slik som i tekstene. SIMTRINN settes der oppgaver og bøker lages
 globalThis.SIMTRINN = 13; const simEnhet = s => SIMTRINN <= 10 ? s.replace(/km\/h/g, "km/t") : s;
-const simVerdi = (st, v) => simEnhet(typeof st[1] === "object" ? st[1][v] : `${tall(v)}${st[4] ? (/^(°(?!C)|%.)/.test(st[4]) ? "" : " ") + st[4] : ""}`);
+const simVerdi = (st, v) => simEnhet(typeof st[1] === "object" ? st[1][v] : `${tall(v)}${st[4] ? (/^(°(?!C)|%[^ ])/.test(st[4]) ? "" : " ") + st[4] : ""}`);
 function simTegn(id, o, t = 0) {
   const S = SIM[id], h = bildeHjelp(11); h.anim = false; let s = S.tegn(h, o, t); if (S.bunn) s = `<rect width="${S.b}" height="${S.h}" fill="${h.lin(BUNN[S.bunn])}"/>` + s;
   return `<svg viewBox="0 0 ${S.b} ${S.h}" class="fig fbilde${S.bunn ? " flate" : ""}" style="max-width:${S.maks || Math.round(S.b * 1.35)}px" role="img" aria-label="${escT(S.navn)}"><defs>${h.defs.join("")}</defs>${s}</svg>`;
