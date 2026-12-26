@@ -460,7 +460,9 @@ const LESER = (() => {
     if (e.key === "Escape") { if (S.tusj) settTusj(false); if (S.notat) settNotat(false); if (S.penn) settPenn(false); lukkSmaa(); fjernValg(); return; } if (felt) return; const v = { ArrowRight: 1, PageDown: 1, ArrowLeft: -1, PageUp: -1 }[e.key] || (e.key === " " && !kn ? e.shiftKey ? -1 : 1 : 0); if (v && !e.shiftKey || v && e.key === " ") { e.preventDefault(); bla(v); } else if (e.key === "Home") { e.preventDefault(); vis(S.naa, 0); } else if (e.key === "End") { e.preventDefault(); vis(S.naa, S.naa.antall - 1); }
   });
   // Noe nytt fra en annen fane eller en annen enhet
-  const nytt = k => { if (!S) return; if (k === MERKER.nokkel(S.B.id)) tegnAlle(); else if (k === MERKER.LAGER && !S.rort) { const s = MERKER.steder()[S.B.id]; if (s && (s.k !== S.her.k || s.a !== S.her.a)) gaaTil({ k: s.k, a: s.a }, { med: false }); } };
+  // Stedet kom fra en annen enhet: gå dit, men lagre det ikke på nytt. Sidene er ulike på de to, så da ville de dyttet hverandre bakover i boka
+  function folg(s) { const i = leddAv(s.k); if (i < 0) return; stoppTale(); stansBlad(); S.naa = hentKap(i); S.her = { k: s.k, a: s.a }; S.side = sideFor(S.naa, s.k, s.a); S.side -= S.side % S.m.per; plasser(S.naa, S.side); framme(false); }
+  const nytt = k => { if (!S) return; if (k === MERKER.nokkel(S.B.id)) tegnAlle(); else if (k === MERKER.LAGER && !S.rort) { const s = MERKER.steder()[S.B.id]; if (s && (s.k !== S.her.k || s.a !== S.her.a)) folg(s); } };
   addEventListener("storage", e => { if (e.key === MERKER.nokkel(S && S.B.id)) nytt(e.key); }); document.addEventListener("konto-hentet", e => (e.detail || []).forEach(nytt)); for (const h of ["pointerdown", "keydown"]) addEventListener(h, () => { if (S) S.rort = true; }, true);
   addEventListener("pagehide", stoppTale); if (document.fonts) document.fonts.addEventListener("loadingdone", () => { if (S && S.klarNaa) { clearTimeout(S.fv); S.fv = setTimeout(() => S && !S.blad && leggOm(), 60); } });
 
