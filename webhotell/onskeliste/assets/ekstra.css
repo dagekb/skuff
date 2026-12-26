@@ -22,3 +22,19 @@
 
 /* Når butikken ikke slipper oss inn, er det ikke en grønn «ferdig»-melding. */
 .fetch-status.fetch-varsel:not(:empty) { color: inherit; }
+
+/* Bredere side overalt på store skjermer (eieren ba om det 26. desember 2026). Alt begynner ved samme venstrekant som logoen.
+   Bare avsnitt og enkle skjemaer har en grense, så linjene går an å lese. Innlogging o.l. (.slim) er fortsatt et smalt kort. */
+.top-inner, .page { max-width: 1480px; }
+.foot-inner, .foot-copy { max-width: 1432px; }
+body:not(.slim) .content { max-width: none; margin-inline: 0; }
+.content > p, .content > ul:not([class]), .content > ol:not([class]) { max-width: 50rem; }
+.content > .form:not(.card):not(.narrow) { max-width: 900px; }
+@media (min-width: 641px) {
+  /* Fast bredde på knappene, ellers står overskriftene i tabellen skjevt. */
+  .my-lists .thead, .my-lists .trow { grid-template-columns: minmax(0, 1fr) 150px 80px 160px 150px; }
+}
+@media (min-width: 1200px) {
+  .page:has(> .side) { grid-template-columns: minmax(0, 1fr) 320px; gap: 56px; }
+  .grid-item { grid-template-columns: 1.5fr 1.5fr 1.5fr 1fr; }
+}
