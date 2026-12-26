@@ -3,7 +3,7 @@
 plan("musikk", 9, {
   sett: [],
   mot: "musikk-10",
-  kort: "Akkorder, låtskriving, lyd og kode, musikkhistorie og musikk i samfunnet",
+  kort: "Akkorder, låtskriving, lyd og kode, musikkhistorie og musikk i samfunnet.",
   laere: [
     "forklare trinn og funksjon i en akkordrekke, og finne fram i kvintsirkelen",
     "bygge en melodi av motiver, og lage en hook som sitter",
