@@ -842,7 +842,7 @@ const FJ = {
   bonner: h => stro("tbb", 30, [0, 0, 31, 28], (x, y, r) => bruk(bonne(h, "tbn", "#a8372c", "#e8a08c"), x, y, r() * 180, 1.05))
 };
 const TB = { gront: { ingen: "ikke noe", salat: "salat", brokkoli: "brokkoli", gulrot: "gulrot", erter: "erter" }, korn: { ingen: "ikke noe", potet: "potet", ris: "fullkornsris", pasta: "fullkornspasta", brod: "grovt brød" }, protein: { ingen: "ikke noe", laks: "laks", bonner: "bønner", egg: "egg", kylling: "kylling" } };
-const tbSvar = o => { const m = [o.gront === "ingen" && "noe grønt", o.korn === "ingen" && "korn eller potet", o.protein === "ingen" && "noe med protein"].filter(Boolean); return m.length ? "Legg på " + (m.length > 1 ? m.slice(0, -1).join(", ") + " og " : "") + m[m.length - 1] : o.del === "kvart" ? "Gi plass til mer grønt" : "Dette er en god tallerken"; };
+const tbSvar = o => { const m = [o.gront === "ingen" && "grønt", o.korn === "ingen" && "korn eller potet", o.protein === "ingen" && "protein"].filter(Boolean); return m.length > 2 ? "Hva vil du legge på tallerkenen?" : m.length ? "Legg på " + (m.length > 1 ? m.slice(0, -1).join(", ") + " og " : "") + m[m.length - 1] : o.del === "kvart" ? "Gi plass til mer grønt" : "Dette er en god tallerken"; };
 sim("tallerkenbygger", {
   navn: "Bygg en balansert tallerken", b: 340, h: 268, bunn: "varm",
   styr: { gront: ["Grønnsaker", TB.gront], korn: ["Korn eller potet", TB.korn], protein: ["Protein", TB.protein], del: ["Plass til grønt", { kvart: "en firedel", halv: "halve tallerkenen" }] },
