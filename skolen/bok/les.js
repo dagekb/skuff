@@ -37,9 +37,11 @@ function delNavn(B, k) { const m = /^(\d+)([A-Z]?)/.exec(k), K = m && B.kap[m[1]
 const begynt = () => { const s = MERKER.steder(); return Object.keys(s).map(id => ({ B: BOKLISTE.find(b => b.id === id), s: s[id] })).filter(x => x.B && x.s && x.s.k).sort((a, b) => b.s.t - a.s.t); };
 const lestTil = s => s.p ? `<i class="lest" style="--p:${s.p}" role="img" aria-label="${Math.round(s.p * 100)} % lest"></i>` : "";
 
+// Noen ganger svarer nettstedet ikke på én av filene. Da lastes siden på nytt én gang av seg selv, og først etter det får man knappen
+function proevIgjen() { try { const t = +sessionStorage.getItem("bok-igjen") || 0; if (Date.now() - t < 30000 || navigator.onLine === false) return false; sessionStorage.setItem("bok-igjen", Date.now()); } catch (e) { return false; } setTimeout(() => location.reload(), 900); return true; }
 async function visKapittel(B, del) {
   const nokkel = `${B.id}-${del}`, f = forste; document.title = B.navn; if (!(BOKER[B.id] && BOKER[B.id].klar)) { LESER.lukk(); H.innerHTML = `<p class="h-vent">Henter ${escT(B.navn)} …</p>`; }
-  let b; try { b = await hentBok(B); } catch (e) { console.error(e); if (naa === nokkel) H.innerHTML = `<p class="h-vent">Fikk ikke hentet boka. Sjekk nettet, og prøv igjen.<br><br><button class="svkn" type="button" onclick="location.reload()">Prøv igjen</button></p>`; return; }
+  let b; try { b = await hentBok(B); } catch (e) { console.error(e); if (naa !== nokkel) return; if (proevIgjen()) return; H.innerHTML = `<p class="h-vent">Fikk ikke hentet boka. Sjekk nettet, og prøv igjen.<br><br><button class="svkn" type="button" onclick="location.reload()">Prøv igjen</button></p>`; return; }
   if (naa === nokkel && !LESER.aapne(B, b, del, f, forside)) location.replace("#" + B.id);
 }
 function rute() {
