@@ -1,0 +1,1316 @@
+{
+ "oppdatert": "2026-12-26T15:21:16.445Z",
+ "kilder": {
+  "teater": "2026-12-26T15:20:53.039Z",
+  "floro": "2026-12-26T15:20:53.039Z",
+  "forde": "2026-12-26T15:20:53.039Z"
+ },
+ "ting": [
+  {
+   "id": "film-bukkene-bruse-drar-til-syden",
+   "slag": "film",
+   "tittel": "Bukkene Bruse drar til syden",
+   "alder": 0,
+   "familie": true,
+   "sjanger": "",
+   "lengde": "1t 17min",
+   "premiere": "2026-12-25",
+   "norskTale": true,
+   "tekst": "Dei tre Bukkane Bruse byter ut vaflar på setra med grisefest i Syden i denne elleville animasjonsfilmen.",
+   "bilde": "https://mff.dx.no/213133.jpg",
+   "trailer": "wXCQ3CmeJ64",
+   "lenker": {
+    "forde": "https://fordehuset.no/bukkene-bruse-drar-til-syden-DXM20240670",
+    "floro": "https://www.florokulturhus.no/bukkene-bruse-drar-til-syden-DXM20240670"
+   },
+   "visninger": [
+    {
+     "sted": "forde",
+     "tid": "2026-12-26 12:30",
+     "sal": "STORSALEN",
+     "billett": "https://checkout.ebillett.no/153/events/120694/purchase?kanal=dxf"
+    },
+    {
+     "sted": "forde",
+     "tid": "2026-12-27 13:00",
+     "sal": "STORSALEN",
+     "billett": "https://checkout.ebillett.no/153/events/121312/purchase?kanal=dxf"
+    },
+    {
+     "sted": "floro",
+     "tid": "2026-12-27 16:00",
+     "sal": "Kinosalen",
+     "billett": "https://checkout.ebillett.no/142/events/31677/purchase?kanal=dxf"
+    },
+    {
+     "sted": "forde",
+     "tid": "2026-12-28 11:15",
+     "sal": "STORSALEN",
+     "billett": "https://checkout.ebillett.no/153/events/121381/purchase?kanal=dxf"
+    },
+    {
+     "sted": "forde",
+     "tid": "2026-12-28 17:00",
+     "sal": "STORSALEN",
+     "billett": "https://checkout.ebillett.no/153/events/121087/purchase?kanal=dxf"
+    },
+    {
+     "sted": "forde",
+     "tid": "2026-12-29 11:15",
+     "sal": "STORSALEN",
+     "billett": "https://checkout.ebillett.no/153/events/121472/purchase?kanal=dxf"
+    },
+    {
+     "sted": "forde",
+     "tid": "2026-12-29 17:00",
+     "sal": "STORSALEN",
+     "billett": "https://checkout.ebillett.no/153/events/121466/purchase?kanal=dxf"
+    },
+    {
+     "sted": "forde",
+     "tid": "2026-12-30 11:15",
+     "sal": "STORSALEN",
+     "billett": "https://checkout.ebillett.no/153/events/121489/purchase?kanal=dxf"
+    },
+    {
+     "sted": "forde",
+     "tid": "2026-12-30 17:00",
+     "sal": "STORSALEN",
+     "billett": "https://checkout.ebillett.no/153/events/121475/purchase?kanal=dxf"
+    },
+    {
+     "sted": "forde",
+     "tid": "2027-01-01 14:30",
+     "sal": "STORSALEN",
+     "billett": "https://checkout.ebillett.no/153/events/121446/purchase?kanal=dxf"
+    },
+    {
+     "sted": "forde",
+     "tid": "2027-01-02 12:00",
+     "sal": "STORSALEN",
+     "billett": "https://checkout.ebillett.no/153/events/121440/purchase?kanal=dxf"
+    },
+    {
+     "sted": "forde",
+     "tid": "2027-01-03 13:15",
+     "sal": "STORSALEN",
+     "billett": "https://checkout.ebillett.no/153/events/121437/purchase?kanal=dxf"
+    },
+    {
+     "sted": "floro",
+     "tid": "2027-01-03 16:00",
+     "sal": "Kinosalen",
+     "billett": "https://checkout.ebillett.no/142/events/31684/purchase?kanal=dxf"
+    },
+    {
+     "sted": "floro",
+     "tid": "2027-01-06 18:00",
+     "sal": "Kinosalen",
+     "billett": "https://checkout.ebillett.no/142/events/31688/purchase?kanal=dxf"
+    },
+    {
+     "sted": "floro",
+     "tid": "2027-01-09 13:00",
+     "sal": "Kinosalen",
+     "billett": "https://checkout.ebillett.no/142/events/31726/purchase?kanal=dxf"
+    },
+    {
+     "sted": "floro",
+     "tid": "2027-01-10 16:00",
+     "sal": "Kinosalen",
+     "billett": "https://checkout.ebillett.no/142/events/31728/purchase?kanal=dxf"
+    }
+   ]
+  },
+  {
+   "id": "film-i-play-rocky",
+   "slag": "film",
+   "tittel": "I Play Rocky",
+   "alder": 9,
+   "familie": false,
+   "sjanger": "Drama, Komedie",
+   "lengde": "2t 8min",
+   "premiere": "2026-12-25",
+   "norskTale": false,
+   "tekst": "Årets feelgood-film!",
+   "bilde": "https://mff.dx.no/216538.jpg",
+   "trailer": null,
+   "lenker": {
+    "forde": "https://fordehuset.no/i-play-rocky-DXM20260744",
+    "floro": "https://www.florokulturhus.no/i-play-rocky-DXM20260744"
+   },
+   "visninger": [
+    {
+     "sted": "forde",
+     "tid": "2026-12-26 13:00",
+     "sal": "LISJESALEN",
+     "billett": "https://checkout.ebillett.no/153/events/121451/purchase?kanal=dxf"
+    },
+    {
+     "sted": "forde",
+     "tid": "2026-12-28 17:45",
+     "sal": "LISJESALEN",
+     "billett": "https://checkout.ebillett.no/153/events/121379/purchase?kanal=dxf"
+    },
+    {
+     "sted": "forde",
+     "tid": "2026-12-30 20:10",
+     "sal": "LISJESALEN",
+     "billett": "https://checkout.ebillett.no/153/events/121473/purchase?kanal=dxf"
+    },
+    {
+     "sted": "forde",
+     "tid": "2027-01-03 19:10",
+     "sal": "LISJESALEN",
+     "billett": "https://checkout.ebillett.no/153/events/121480/purchase?kanal=dxf"
+    },
+    {
+     "sted": "floro",
+     "tid": "2027-01-10 20:15",
+     "sal": "Kinosalen",
+     "billett": "https://checkout.ebillett.no/142/events/31730/purchase?kanal=dxf"
+    }
+   ]
+  },
+  {
+   "id": "film-viqueens",
+   "slag": "film",
+   "tittel": "ViQueens",
+   "alder": 6,
+   "familie": true,
+   "sjanger": "Familiefilm",
+   "lengde": "1t 35min",
+   "premiere": "2026-12-25",
+   "norskTale": true,
+   "tekst": "ViQueens er ei eventyrleg historie om mot, vennskap og at kvar generasjon er ei ny byrjing.",
+   "bilde": "https://mff.dx.no/219482.jpg",
+   "trailer": "0ewpXJLTxGc",
+   "lenker": {
+    "forde": "https://fordehuset.no/viqueens-DXM20250991",
+    "floro": "https://www.florokulturhus.no/viqueens-DXM20250991"
+   },
+   "visninger": [
+    {
+     "sted": "forde",
+     "tid": "2026-12-26 14:30",
+     "sal": "STORSALEN",
+     "billett": "https://checkout.ebillett.no/153/events/120696/purchase?kanal=dxf"
+    },
+    {
+     "sted": "forde",
+     "tid": "2026-12-27 15:00",
+     "sal": "STORSALEN",
+     "billett": "https://checkout.ebillett.no/153/events/121313/purchase?kanal=dxf"
+    },
+    {
+     "sted": "floro",
+     "tid": "2026-12-27 17:50",
+     "sal": "Kinosalen",
+     "billett": "https://checkout.ebillett.no/142/events/31678/purchase?kanal=dxf"
+    },
+    {
+     "sted": "forde",
+     "tid": "2026-12-28 12:00",
+     "sal": "LISJESALEN",
+     "billett": "https://checkout.ebillett.no/153/events/121088/purchase?kanal=dxf"
+    },
+    {
+     "sted": "forde",
+     "tid": "2026-12-29 13:15",
+     "sal": "STORSALEN",
+     "billett": "https://checkout.ebillett.no/153/events/121468/purchase?kanal=dxf"
+    },
+    {
+     "sted": "forde",
+     "tid": "2026-12-29 17:45",
+     "sal": "LISJESALEN",
+     "billett": "https://checkout.ebillett.no/153/events/121467/purchase?kanal=dxf"
+    },
+    {
+     "sted": "forde",
+     "tid": "2026-12-30 14:40",
+     "sal": "LISJESALEN",
+     "billett": "https://checkout.ebillett.no/153/events/121488/purchase?kanal=dxf"
+    },
+    {
+     "sted": "forde",
+     "tid": "2027-01-01 15:30",
+     "sal": "LISJESALEN",
+     "billett": "https://checkout.ebillett.no/153/events/121447/purchase?kanal=dxf"
+    },
+    {
+     "sted": "forde",
+     "tid": "2027-01-02 14:00",
+     "sal": "STORSALEN",
+     "billett": "https://checkout.ebillett.no/153/events/121441/purchase?kanal=dxf"
+    },
+    {
+     "sted": "forde",
+     "tid": "2027-01-03 14:15",
+     "sal": "LISJESALEN",
+     "billett": "https://checkout.ebillett.no/153/events/121436/purchase?kanal=dxf"
+    },
+    {
+     "sted": "floro",
+     "tid": "2027-01-03 17:50",
+     "sal": "Kinosalen",
+     "billett": "https://checkout.ebillett.no/142/events/31685/purchase?kanal=dxf"
+    }
+   ]
+  },
+  {
+   "id": "film-dune-part-three",
+   "slag": "film",
+   "tittel": "Dune: Part Three",
+   "alder": 12,
+   "familie": false,
+   "sjanger": "Action, Drama, Sci-Fi",
+   "lengde": "2t 30min",
+   "premiere": "2026-12-16",
+   "norskTale": false,
+   "tekst": "Alt har leia til denne augeblinken.",
+   "bilde": "https://mff.dx.no/216871.jpg",
+   "trailer": "JNkgxNdcu28",
+   "lenker": {
+    "forde": "https://fordehuset.no/dune-part-three-DXM20260272",
+    "floro": "https://www.florokulturhus.no/dune-part-three-DXM20260272"
+   },
+   "visninger": [
+    {
+     "sted": "forde",
+     "tid": "2026-12-26 15:50",
+     "sal": "LISJESALEN",
+     "billett": "https://checkout.ebillett.no/153/events/120697/purchase?kanal=dxf"
+    },
+    {
+     "sted": "forde",
+     "tid": "2026-12-27 16:00",
+     "sal": "LISJESALEN",
+     "billett": "https://checkout.ebillett.no/153/events/121315/purchase?kanal=dxf"
+    },
+    {
+     "sted": "forde",
+     "tid": "2026-12-29 20:00",
+     "sal": "LISJESALEN",
+     "billett": "https://checkout.ebillett.no/153/events/121471/purchase?kanal=dxf"
+    },
+    {
+     "sted": "forde",
+     "tid": "2026-12-30 13:15",
+     "sal": "STORSALEN",
+     "billett": "https://checkout.ebillett.no/153/events/121479/purchase?kanal=dxf"
+    },
+    {
+     "sted": "floro",
+     "tid": "2026-12-30 20:10",
+     "sal": "Kinosalen",
+     "billett": "https://checkout.ebillett.no/142/events/31681/purchase?kanal=dxf"
+    },
+    {
+     "sted": "forde",
+     "tid": "2027-01-01 16:20",
+     "sal": "STORSALEN",
+     "billett": "https://checkout.ebillett.no/153/events/121484/purchase?kanal=dxf"
+    },
+    {
+     "sted": "forde",
+     "tid": "2027-01-03 18:20",
+     "sal": "STORSALEN",
+     "billett": "https://checkout.ebillett.no/153/events/121481/purchase?kanal=dxf"
+    },
+    {
+     "sted": "floro",
+     "tid": "2027-01-03 20:00",
+     "sal": "Kinosalen",
+     "billett": "https://checkout.ebillett.no/142/events/31687/purchase?kanal=dxf"
+    }
+   ]
+  },
+  {
+   "id": "film-jumanji-open-world",
+   "slag": "film",
+   "tittel": "Jumanji: Open World",
+   "alder": 9,
+   "familie": false,
+   "sjanger": "Action, Eventyr, Komedie",
+   "lengde": "2t 0min",
+   "premiere": "2026-12-25",
+   "norskTale": false,
+   "tekst": "OUR WORLD. NEW RULES. ONE FINAL GAME.",
+   "bilde": "https://mff.dx.no/215238.png",
+   "trailer": null,
+   "lenker": {
+    "forde": "https://fordehuset.no/jumanji-open-world-DXM20241011",
+    "floro": "https://www.florokulturhus.no/jumanji-open-world-DXM20241011"
+   },
+   "visninger": [
+    {
+     "sted": "forde",
+     "tid": "2026-12-26 16:45",
+     "sal": "STORSALEN",
+     "billett": "https://checkout.ebillett.no/153/events/121377/purchase?kanal=dxf"
+    },
+    {
+     "sted": "forde",
+     "tid": "2026-12-27 19:10",
+     "sal": "LISJESALEN",
+     "billett": "https://checkout.ebillett.no/153/events/121316/purchase?kanal=dxf"
+    },
+    {
+     "sted": "forde",
+     "tid": "2026-12-30 17:30",
+     "sal": "LISJESALEN",
+     "billett": "https://checkout.ebillett.no/153/events/121476/purchase?kanal=dxf"
+    },
+    {
+     "sted": "forde",
+     "tid": "2027-01-01 12:50",
+     "sal": "LISJESALEN",
+     "billett": "https://checkout.ebillett.no/153/events/121445/purchase?kanal=dxf"
+    },
+    {
+     "sted": "forde",
+     "tid": "2027-01-02 15:00",
+     "sal": "LISJESALEN",
+     "billett": "https://checkout.ebillett.no/153/events/121443/purchase?kanal=dxf"
+    },
+    {
+     "sted": "forde",
+     "tid": "2027-01-03 16:30",
+     "sal": "LISJESALEN",
+     "billett": "https://checkout.ebillett.no/153/events/121483/purchase?kanal=dxf"
+    },
+    {
+     "sted": "floro",
+     "tid": "2027-01-08 17:45",
+     "sal": "Kinosalen",
+     "billett": "https://checkout.ebillett.no/142/events/31724/purchase?kanal=dxf"
+    },
+    {
+     "sted": "floro",
+     "tid": "2027-01-09 14:55",
+     "sal": "Kinosalen",
+     "billett": "https://checkout.ebillett.no/142/events/31727/purchase?kanal=dxf"
+    }
+   ]
+  },
+  {
+   "id": "film-the-angry-birds-movie-3",
+   "slag": "film",
+   "tittel": "The Angry Birds Movie 3",
+   "alder": 0,
+   "familie": true,
+   "sjanger": "Animasjon, Barnefilm",
+   "lengde": "1t 37min",
+   "premiere": "2026-12-25",
+   "norskTale": true,
+   "tekst": "Angry Birds er tilbake, no med nye fugleungar!",
+   "bilde": "https://mff.dx.no/217098.jpg",
+   "trailer": "FjYzudbOzlY",
+   "lenker": {
+    "forde": "https://fordehuset.no/the-angry-birds-movie-3-DXM20251036",
+    "floro": "https://www.florokulturhus.no/the-angry-birds-movie-3-DXM20251036"
+   },
+   "visninger": [
+    {
+     "sted": "forde",
+     "tid": "2026-12-27 13:45",
+     "sal": "LISJESALEN",
+     "billett": "https://checkout.ebillett.no/153/events/120693/purchase?kanal=dxf"
+    },
+    {
+     "sted": "forde",
+     "tid": "2026-12-29 14:30",
+     "sal": "LISJESALEN",
+     "billett": "https://checkout.ebillett.no/153/events/121469/purchase?kanal=dxf"
+    },
+    {
+     "sted": "forde",
+     "tid": "2026-12-30 12:15",
+     "sal": "LISJESALEN",
+     "billett": "https://checkout.ebillett.no/153/events/121487/purchase?kanal=dxf"
+    },
+    {
+     "sted": "floro",
+     "tid": "2026-12-30 18:00",
+     "sal": "Kinosalen",
+     "billett": "https://checkout.ebillett.no/142/events/31680/purchase?kanal=dxf"
+    },
+    {
+     "sted": "forde",
+     "tid": "2027-01-01 12:15",
+     "sal": "STORSALEN",
+     "billett": "https://checkout.ebillett.no/153/events/121486/purchase?kanal=dxf"
+    },
+    {
+     "sted": "forde",
+     "tid": "2027-01-02 12:45",
+     "sal": "LISJESALEN",
+     "billett": "https://checkout.ebillett.no/153/events/121442/purchase?kanal=dxf"
+    }
+   ],
+   "trailerEngelsk": true
+  },
+  {
+   "id": "film-avengers-doomsday",
+   "slag": "film",
+   "tittel": "Avengers: Doomsday",
+   "alder": 12,
+   "familie": false,
+   "sjanger": "Action, Eventyr, Superheltfilm",
+   "lengde": "2t 29min",
+   "premiere": "2026-12-16",
+   "norskTale": false,
+   "tekst": "I Avengers: Doomsday frå Marvel Studios må heltar frå tre ulike univers samlast for å stå opp mot ein eksistensiell trussel ulikt noko anna.",
+   "bilde": "https://mff.dx.no/219157.jpg",
+   "trailer": "ZG4ERpFUt8I",
+   "lenker": {
+    "forde": "https://fordehuset.no/avengers-doomsday-DXM20260002",
+    "floro": "https://www.florokulturhus.no/avengers-doomsday-DXM20260002"
+   },
+   "visninger": [
+    {
+     "sted": "forde",
+     "tid": "2026-12-27 17:15",
+     "sal": "STORSALEN",
+     "billett": "https://checkout.ebillett.no/153/events/121317/purchase?kanal=dxf"
+    },
+    {
+     "sted": "floro",
+     "tid": "2026-12-27 19:55",
+     "sal": "Kinosalen",
+     "billett": "https://checkout.ebillett.no/142/events/31679/purchase?kanal=dxf"
+    },
+    {
+     "sted": "forde",
+     "tid": "2026-12-28 19:00",
+     "sal": "STORSALEN",
+     "billett": "https://checkout.ebillett.no/153/events/121380/purchase?kanal=dxf"
+    },
+    {
+     "sted": "forde",
+     "tid": "2026-12-29 19:00",
+     "sal": "STORSALEN",
+     "billett": "https://checkout.ebillett.no/153/events/121470/purchase?kanal=dxf"
+    },
+    {
+     "sted": "forde",
+     "tid": "2026-12-30 19:00",
+     "sal": "STORSALEN",
+     "billett": "https://checkout.ebillett.no/153/events/121477/purchase?kanal=dxf"
+    },
+    {
+     "sted": "forde",
+     "tid": "2027-01-02 16:30",
+     "sal": "STORSALEN",
+     "billett": "https://checkout.ebillett.no/153/events/121439/purchase?kanal=dxf"
+    },
+    {
+     "sted": "forde",
+     "tid": "2027-01-03 15:15",
+     "sal": "STORSALEN",
+     "billett": "https://checkout.ebillett.no/153/events/121482/purchase?kanal=dxf"
+    },
+    {
+     "sted": "floro",
+     "tid": "2027-01-06 19:50",
+     "sal": "Kinosalen",
+     "billett": "https://checkout.ebillett.no/142/events/31689/purchase?kanal=dxf"
+    },
+    {
+     "sted": "floro",
+     "tid": "2027-01-08 20:20",
+     "sal": "Kinosalen",
+     "billett": "https://checkout.ebillett.no/142/events/31725/purchase?kanal=dxf"
+    }
+   ]
+  },
+  {
+   "id": "film-fatherland",
+   "slag": "film",
+   "tittel": "Fatherland",
+   "alder": 6,
+   "familie": false,
+   "sjanger": "Biografi, Drama",
+   "lengde": "1t 22min",
+   "premiere": "2026-12-25",
+   "norskTale": false,
+   "tekst": "En roadtrip gjennom etterkrigstidens Tyskland. Sommeren 1949 setter forfatter og nobelprisvinner Thomas Mann seg inn i en svart Buick sammen med datteren Erika.",
+   "bilde": "https://mff.dx.no/207799.jpg",
+   "trailer": null,
+   "lenker": {
+    "forde": "https://fordehuset.no/fatherland-DXM20260563"
+   },
+   "visninger": [
+    {
+     "sted": "forde",
+     "tid": "2026-12-28 13:15",
+     "sal": "STORSALEN",
+     "billett": "https://checkout.ebillett.no/153/events/121289/purchase?kanal=dxf"
+    },
+    {
+     "sted": "forde",
+     "tid": "2027-01-01 17:40",
+     "sal": "LISJESALEN",
+     "billett": "https://checkout.ebillett.no/153/events/121485/purchase?kanal=dxf"
+    }
+   ]
+  },
+  {
+   "id": "film-wicker",
+   "slag": "film",
+   "tittel": "Wicker",
+   "alder": 12,
+   "familie": false,
+   "sjanger": "Komedie, Romantikk",
+   "lengde": "1t 45min",
+   "premiere": "2026-12-25",
+   "norskTale": false,
+   "tekst": "Olivia Colman og Alexander Skarsgård i ein sjarmerande og underfundig romantisk komedie om kjærleik, einsemd og ein svært uvanleg draumeprins.",
+   "bilde": "https://mff.dx.no/217491.jpg",
+   "trailer": "u0WEUckEsaM",
+   "lenker": {
+    "forde": "https://fordehuset.no/wicker-DXM20260187",
+    "floro": "https://www.florokulturhus.no/wicker-DXM20260187"
+   },
+   "visninger": [
+    {
+     "sted": "forde",
+     "tid": "2026-12-28 20:20",
+     "sal": "LISJESALEN",
+     "billett": "https://checkout.ebillett.no/153/events/121378/purchase?kanal=dxf"
+    },
+    {
+     "sted": "forde",
+     "tid": "2026-12-29 12:15",
+     "sal": "LISJESALEN",
+     "billett": "https://checkout.ebillett.no/153/events/121089/purchase?kanal=dxf"
+    },
+    {
+     "sted": "forde",
+     "tid": "2027-01-02 17:30",
+     "sal": "LISJESALEN",
+     "billett": "https://checkout.ebillett.no/153/events/121444/purchase?kanal=dxf"
+    },
+    {
+     "sted": "floro",
+     "tid": "2027-01-10 17:55",
+     "sal": "Kinosalen",
+     "billett": "https://checkout.ebillett.no/142/events/31729/purchase?kanal=dxf"
+    }
+   ]
+  },
+  {
+   "id": "film-a-vanne-blomster-om-kvelden",
+   "slag": "film",
+   "tittel": "Å vanne blomster om kvelden",
+   "alder": 12,
+   "familie": false,
+   "sjanger": "Drama",
+   "lengde": "2t 0min",
+   "premiere": "2027-01-08",
+   "norskTale": false,
+   "tekst": "Basert på den elskede romanen Å vanne blomster om kvelden – en varm og livsbejaende fortelling fra regissøren av Den fabelaktige Amélie fra Montmartre",
+   "bilde": "https://mff.dx.no/215676.jpg",
+   "trailer": null,
+   "lenker": {
+    "forde": "https://fordehuset.no/a-vanne-blomster-om-kvelden-DXM20260523"
+   },
+   "visninger": []
+  },
+  {
+   "id": "scene-frykteleg-harde-landskap",
+   "slag": "scene",
+   "tittel": "Frykteleg harde landskap",
+   "arrangor": "Teater Vestland",
+   "alder": null,
+   "familie": false,
+   "tekst": "Nytt konsept: Kveldsarrangement i Røyst, restauranten held ope. «Han vaaaaa der!» Det sa bestemora til Oddvar Torsheim ganske ofte under oppveksten hans.",
+   "bilde": "https://www.teatervestland.no/wp-content/uploads/2026/12/1080x1620-torsheim.jpg",
+   "lenker": {
+    "teater": "https://www.teatervestland.no/program/frykteleg-harde-landskap/"
+   },
+   "visninger": [
+    {
+     "sted": "forde",
+     "tid": "2027-01-12 19:30",
+     "sal": "Nynorskhuset, Scene 2",
+     "billett": null
+    }
+   ]
+  },
+  {
+   "id": "film-children-of-blood-and-bone",
+   "slag": "film",
+   "tittel": "Children of Blood and Bone",
+   "alder": 12,
+   "familie": false,
+   "sjanger": "Action, Eventyr, Fantasy",
+   "lengde": "2t 26min",
+   "premiere": "2027-01-15",
+   "norskTale": false,
+   "tekst": "Filmatisering av den populære ungdomsromanen.",
+   "bilde": "https://mff.dx.no/220094.jpg",
+   "trailer": null,
+   "lenker": {
+    "forde": "https://fordehuset.no/children-of-blood-and-bone-DXM20260597"
+   },
+   "visninger": []
+  },
+  {
+   "id": "film-klasseturen",
+   "slag": "film",
+   "tittel": "Klasseturen",
+   "alder": 12,
+   "familie": false,
+   "sjanger": "Drama, Coming of age",
+   "lengde": "1t 34min",
+   "premiere": "2027-01-15",
+   "norskTale": false,
+   "tekst": "Når en skoleklasse drar på studietur til Auschwitz i Polen, er intensjonen at de skal oppleve en av historiens største tragedier på kroppen.",
+   "bilde": "https://mff.dx.no/215360.jpg",
+   "trailer": null,
+   "lenker": {
+    "forde": "https://fordehuset.no/klasseturen-DXM20260854"
+   },
+   "visninger": []
+  },
+  {
+   "id": "film-paradiset-er-stengt-hvis-du-drepes-av-en-kvinne",
+   "slag": "film",
+   "tittel": "Paradiset er stengt hvis du drepes av en kvinne",
+   "alder": null,
+   "familie": false,
+   "sjanger": "Action, Norsk, Thriller",
+   "lengde": "1t 50min",
+   "premiere": "2027-01-15",
+   "norskTale": false,
+   "tekst": "Alle andre prøvde å komme seg ut. Hun dro tilbake. En kvinnelig skarpskytter reiser fra Norge til Mosul med ett mål: å redde lillesøsteren som er kidnappet av kalifatet.",
+   "bilde": "https://mff.dx.no/219735.jpg",
+   "trailer": null,
+   "lenker": {
+    "forde": "https://fordehuset.no/paradiset-er-stengt-hvis-du-drepes-av-en-kvinne-DXM20260667"
+   },
+   "visninger": []
+  },
+  {
+   "id": "film-det-mystiske-milliontyveriet",
+   "slag": "film",
+   "tittel": "Det mystiske milliontyveriet",
+   "alder": 0,
+   "familie": true,
+   "sjanger": "Animasjon, Barnefilm, Familiefilm",
+   "lengde": "1t 16min",
+   "premiere": "2027-01-22",
+   "norskTale": false,
+   "tekst": "En spennende og morsom krimgåte for de minste. Helge har jobbet hele livet for å bli banksjef, og endelig skjer det!",
+   "bilde": "https://mff.dx.no/209111.png",
+   "trailer": null,
+   "lenker": {
+    "forde": "https://fordehuset.no/det-mystiske-milliontyveriet-DXM20260564"
+   },
+   "visninger": []
+  },
+  {
+   "id": "film-momo-eller-kampen-om-tiden",
+   "slag": "film",
+   "tittel": "MOMO eller kampen om tiden",
+   "alder": 9,
+   "familie": false,
+   "sjanger": "",
+   "lengde": "1t 30min",
+   "premiere": "2027-01-22",
+   "norskTale": false,
+   "tekst": "Basert på Michael Endes klassikar, forfattaren bak «Den uendelege historia».",
+   "bilde": "https://mff.dx.no/207888.jpg",
+   "trailer": null,
+   "lenker": {
+    "forde": "https://fordehuset.no/momo-eller-kampen-om-tiden-DXM20260240"
+   },
+   "visninger": []
+  },
+  {
+   "id": "film-river",
+   "slag": "film",
+   "tittel": "River",
+   "alder": 15,
+   "familie": false,
+   "sjanger": "Horror",
+   "lengde": "1t 32min",
+   "premiere": "2027-01-22",
+   "norskTale": false,
+   "tekst": "Fear runs deep",
+   "bilde": "https://mff.dx.no/215534.jpg",
+   "trailer": null,
+   "lenker": {
+    "forde": "https://fordehuset.no/river-DXM20261146"
+   },
+   "visninger": []
+  },
+  {
+   "id": "scene-rusalka",
+   "slag": "scene",
+   "tittel": "Rusalka – ein eventyropera",
+   "arrangor": "OperaKysten",
+   "alder": 8,
+   "familie": true,
+   "tekst": "for heile familien Eit magisk eventyr om kjærleik, lengt og draumen om å høyre til! Langt nede i djupet bur vassnymfa Rusalka.",
+   "bilde": "https://mff.dx.no/220224.png",
+   "lenker": {
+    "forde": "https://fordehuset.no/opera-kysten-q2xgp1",
+    "floro": "https://www.florokulturhus.no/opera-kysten-d4epc3"
+   },
+   "visninger": [
+    {
+     "sted": "forde",
+     "tid": "2027-01-22 18:00",
+     "sal": "STORSALEN",
+     "billett": "https://checkout.ebillett.no/153/events/120150/purchase?kanal=dxf"
+    },
+    {
+     "sted": "floro",
+     "tid": "2027-01-23 18:00",
+     "sal": "Kinosalen",
+     "billett": "https://checkout.ebillett.no/142/events/31435/purchase?kanal=dxf"
+    }
+   ]
+  },
+  {
+   "id": "scene-lukk-opp-lukk-opp",
+   "slag": "scene",
+   "tittel": "Lúkk opp, lúkk opp",
+   "arrangor": "Teater Vestland",
+   "alder": null,
+   "familie": false,
+   "tekst": "Tillaup til ein Torsheim-musikal «Vestlendingen er tvisynt: han ler med det eine auge og gret med det andre” – Oddvar Torsheim Kjende og kjære karakterar frå låtuniverset …",
+   "bilde": "https://www.teatervestland.no/wp-content/uploads/2026/11/2027-teatervestland-lukkopplukkopp-1080x1620px.jpg",
+   "lenker": {
+    "teater": "https://www.teatervestland.no/program/lukk-opp-lukk-opp/"
+   },
+   "visninger": [
+    {
+     "sted": "forde",
+     "tid": "2027-01-22 19:00",
+     "sal": "Nynorskhuset, Teatersalen",
+     "billett": null
+    }
+   ]
+  },
+  {
+   "id": "film-bygd-pa-kjaerlighet",
+   "slag": "film",
+   "tittel": "Bygd på kjærlighet",
+   "alder": 6,
+   "familie": false,
+   "sjanger": "Drama, Komedie",
+   "lengde": "1t 45min",
+   "premiere": "2027-01-29",
+   "norskTale": false,
+   "tekst": "«Bygd på kjærlighet» er basert på dei verkelege hendingane som førte til at Pizza Grandiosa såg dagens lys.",
+   "bilde": "https://mff.dx.no/218617.jpg",
+   "trailer": null,
+   "lenker": {
+    "forde": "https://fordehuset.no/bygd-pa-kjaerlighet-DXM20260488"
+   },
+   "visninger": []
+  },
+  {
+   "id": "film-istid-6-kokepunkt",
+   "slag": "film",
+   "tittel": "Istid 6: Kokepunkt",
+   "alder": null,
+   "familie": true,
+   "sjanger": "Animasjon, Familiefilm, Komedie",
+   "lengde": "1t 24min",
+   "premiere": "2027-02-05",
+   "norskTale": false,
+   "tekst": "Gjengen er tilbake i en ny heit film!",
+   "bilde": "https://mff.dx.no/202785.jpg",
+   "trailer": "LYoFdPKuRHc",
+   "lenker": {
+    "forde": "https://fordehuset.no/istid-6-kokepunkt-DXM20260325"
+   },
+   "visninger": []
+  },
+  {
+   "id": "film-drommen-om-narnia",
+   "slag": "film",
+   "tittel": "Drømmen om Narnia",
+   "alder": null,
+   "familie": true,
+   "sjanger": "Eventyr, Familiefilm, Fantasy",
+   "lengde": "2t 10min",
+   "premiere": "2027-02-12",
+   "norskTale": false,
+   "tekst": "Greta Gerwig tar oss med tilbake til Narnia i et storslått nytt eventyr basert på C.S. Lewis’ elskede univers.",
+   "bilde": "https://mff.dx.no/221065.jpg",
+   "trailer": "rUDxKRL2MPU",
+   "lenker": {
+    "forde": "https://fordehuset.no/drommen-om-narnia-DXM20261002"
+   },
+   "visninger": [],
+   "trailerEngelsk": true
+  },
+  {
+   "id": "scene-florarevyen-2027",
+   "slag": "scene",
+   "tittel": "Florarevyen 2027",
+   "arrangor": null,
+   "alder": null,
+   "familie": false,
+   "tekst": "Florarevyen brenn etter å stå på scena igjen. Vi er i full fyr føre 2027-revyen med flammande engasjement og gnistrande nummer (jada, det blir litt om den nye …",
+   "bilde": "https://mff.dx.no/217957.png",
+   "lenker": {
+    "floro": "https://www.florokulturhus.no/florarevyen-oving-wq38zx"
+   },
+   "visninger": [
+    {
+     "sted": "floro",
+     "tid": "2027-02-12 19:30",
+     "sal": "Kinosalen",
+     "billett": "https://checkout.ebillett.no/142/events/31147/purchase?kanal=dxf"
+    },
+    {
+     "sted": "floro",
+     "tid": "2027-02-13 18:30",
+     "sal": "Kinosalen",
+     "billett": "https://checkout.ebillett.no/142/events/31656/purchase?kanal=dxf"
+    },
+    {
+     "sted": "floro",
+     "tid": "2027-02-19 19:30",
+     "sal": "Kinosalen",
+     "billett": "https://checkout.ebillett.no/142/events/31657/purchase?kanal=dxf"
+    },
+    {
+     "sted": "floro",
+     "tid": "2027-02-20 18:30",
+     "sal": "Kinosalen",
+     "billett": "https://checkout.ebillett.no/142/events/31658/purchase?kanal=dxf"
+    }
+   ]
+  },
+  {
+   "id": "film-hekt",
+   "slag": "film",
+   "tittel": "HEKT",
+   "alder": 9,
+   "familie": false,
+   "sjanger": "Coming of age, Drama",
+   "lengde": "1t 50min",
+   "premiere": "2027-02-19",
+   "norskTale": false,
+   "tekst": "Sofia (17) har alltid stått i kulissene, i skolerevyens rekvisittgruppe og i skyggen av bestevenninnene Agnes og Hennie.",
+   "bilde": "https://mff.dx.no/221052.jpg",
+   "trailer": null,
+   "lenker": {
+    "forde": "https://fordehuset.no/hekt-DXM20250859"
+   },
+   "visninger": []
+  },
+  {
+   "id": "film-in-cod-we-trust",
+   "slag": "film",
+   "tittel": "In Cod We Trust",
+   "alder": 0,
+   "familie": false,
+   "sjanger": "Dokumentar, Norsk",
+   "lengde": "1t 24min",
+   "premiere": "2027-02-19",
+   "norskTale": false,
+   "tekst": "En visuelt slående, varm og underholdende kinodokumentar",
+   "bilde": "https://mff.dx.no/209892.jpg",
+   "trailer": null,
+   "lenker": {
+    "forde": "https://fordehuset.no/in-cod-we-trust-DXM20260413"
+   },
+   "visninger": []
+  },
+  {
+   "id": "scene-klypa",
+   "slag": "scene",
+   "tittel": "Klypa – «Det verste fra bygda»",
+   "arrangor": null,
+   "alder": null,
+   "familie": false,
+   "tekst": "Thomas Ryste, mannen bak Klypa, har tidlegare fylt salar i Bergen – og denne gongen toppar han det heile.",
+   "bilde": "https://mff.dx.no/217436.jpg",
+   "lenker": {
+    "forde": "https://fordehuset.no/klypa-df9y2e",
+    "floro": "https://www.florokulturhus.no/klypa-j4qam7"
+   },
+   "visninger": [
+    {
+     "sted": "forde",
+     "tid": "2027-02-20 18:30",
+     "sal": "STORSALEN",
+     "billett": "https://checkout.ebillett.no/153/events/117795/purchase?kanal=dxf"
+    },
+    {
+     "sted": "floro",
+     "tid": "2027-09-17 18:30",
+     "sal": "Kinosalen",
+     "billett": "https://checkout.ebillett.no/142/events/31628/purchase?kanal=dxf"
+    }
+   ]
+  },
+  {
+   "id": "film-vampyr",
+   "slag": "film",
+   "tittel": "Vampyr",
+   "alder": null,
+   "familie": false,
+   "sjanger": "Thriller",
+   "lengde": "0t 20min",
+   "premiere": "2027-02-26",
+   "norskTale": false,
+   "tekst": "En Munch-elskende kunstner blir dratt inn i et drapsmysterium når han kommer over en gammel dagbok som påstår at den verdenskjente maleren drepte flere av sine modeller.",
+   "bilde": "https://mff.dx.no/215999.jpg",
+   "trailer": null,
+   "lenker": {
+    "forde": "https://fordehuset.no/vampyr-DXM20260855"
+   },
+   "visninger": []
+  },
+  {
+   "id": "scene-humorgalla",
+   "slag": "scene",
+   "tittel": "Humorgalla",
+   "arrangor": null,
+   "alder": null,
+   "familie": false,
+   "tekst": "i Førdehuset Laurdag 27. februar 2027 tek denne firkløveren med seg mikrofonen og gjer seg klare til å underhalde publikum i Førde og på ærverdige Førdehuset.",
+   "bilde": "https://mff.dx.no/215640.jpg",
+   "lenker": {
+    "forde": "https://fordehuset.no/humorgalla-z6dro9i"
+   },
+   "visninger": [
+    {
+     "sted": "forde",
+     "tid": "2027-02-27 20:00",
+     "sal": "STORSALEN",
+     "billett": "https://checkout.ebillett.no/153/events/119576/purchase?kanal=dxf"
+    }
+   ]
+  },
+  {
+   "id": "scene-spelet-om-livet",
+   "slag": "scene",
+   "tittel": "Spelet om livet",
+   "arrangor": "Teater Vestland",
+   "alder": null,
+   "familie": false,
+   "tekst": "Improteater om naboen din Livet til naboen din blir løfta opp på teaterscena for éin kveld!",
+   "bilde": "https://www.teatervestland.no/wp-content/uploads/2026/11/2026-speletomlivet-1080x1620px.jpg",
+   "lenker": {
+    "teater": "https://www.teatervestland.no/program/spelet-om-livet/2027-03-05/",
+    "floro": "https://www.florokulturhus.no/teater-vestland-spelet-om-livet-t1q2dc"
+   },
+   "visninger": [
+    {
+     "sted": "forde",
+     "tid": "2027-03-05 19:00",
+     "sal": "Nynorskhuset, Scene 2",
+     "billett": null
+    },
+    {
+     "sted": "forde",
+     "tid": "2027-03-06 18:00",
+     "sal": "Nynorskhuset, Scene 2",
+     "billett": null
+    },
+    {
+     "sted": "floro",
+     "tid": "2027-03-16 19:00",
+     "sal": "Festsalen",
+     "billett": "https://checkout.ebillett.no/142/events/31630/purchase?kanal=dxf"
+    },
+    {
+     "sted": "forde",
+     "tid": "2027-05-08 18:00",
+     "sal": "Nynorskhuset, Scene 2",
+     "billett": null
+    }
+   ]
+  },
+  {
+   "id": "scene-kakejazz",
+   "slag": "scene",
+   "tittel": "Kakejazz",
+   "arrangor": "Riksteatret",
+   "alder": 5,
+   "familie": true,
+   "tekst": "Når barna får styre showet! Har du nokon gong vore åleine heime og bakt kake heilt utan oppskrift?",
+   "bilde": "https://mff.dx.no/200880.jpg",
+   "lenker": {
+    "forde": "https://fordehuset.no/riksteatret-kakejazz-s4t5dp",
+    "floro": "https://www.florokulturhus.no/riksteateret-kakejazz-n1gka3"
+   },
+   "visninger": [
+    {
+     "sted": "floro",
+     "tid": "2027-03-06 17:00",
+     "sal": "Kinosalen",
+     "billett": "https://checkout.ebillett.no/142/events/30852/purchase?kanal=dxf"
+    },
+    {
+     "sted": "forde",
+     "tid": "2027-03-07 17:00",
+     "sal": "STORSALEN",
+     "billett": "https://checkout.ebillett.no/153/events/117885/purchase?kanal=dxf"
+    }
+   ]
+  },
+  {
+   "id": "scene-hei-jeg-heter-marit",
+   "slag": "scene",
+   "tittel": "Hei, jeg heter Marit",
+   "arrangor": null,
+   "alder": null,
+   "familie": false,
+   "tekst": "Marit Voldsæter er ein av landets mest folkekjære scenekunstnarar – og no kan du oppleve henne i eit heilt nytt format: som foredragshaldar i det personlege, ærlege og …",
+   "bilde": "https://mff.dx.no/220399.jpg",
+   "lenker": {
+    "forde": "https://fordehuset.no/forelopig-marit-voldsaeter-at6o4w"
+   },
+   "visninger": [
+    {
+     "sted": "forde",
+     "tid": "2027-03-17 19:00",
+     "sal": "STORSALEN",
+     "billett": "https://checkout.ebillett.no/153/events/120838/purchase?kanal=dxf"
+    }
+   ]
+  },
+  {
+   "id": "scene-bukkane-bruse-pa-badeland",
+   "slag": "scene",
+   "tittel": "Bukkane Bruse på badeland",
+   "arrangor": "Teater Vestland",
+   "alder": 3,
+   "familie": true,
+   "tekst": "Velkommen om bord på badebussen! Bukkane Bruse er som vanleg på veg til seters for å gjere seg feite. Men så får dei auge på eit skilt: Badeland. Hmmm, tenker bukkane.",
+   "bilde": "https://www.teatervestland.no/wp-content/uploads/2026/11/2026-teatervestland-bukkenebruse-1080x1620px-1.jpg",
+   "lenker": {
+    "teater": "https://www.teatervestland.no/program/bukkane-bruse-pa-badeland/2027-03-19/",
+    "floro": "https://www.florokulturhus.no/bukkene-bruse-i-badeland-q9j1zzf"
+   },
+   "visninger": [
+    {
+     "sted": "forde",
+     "tid": "2027-03-19 18:00",
+     "sal": "Nynorskhuset, Teatersalen",
+     "billett": null
+    },
+    {
+     "sted": "forde",
+     "tid": "2027-03-20 16:00",
+     "sal": "Nynorskhuset, Teatersalen",
+     "billett": null
+    },
+    {
+     "sted": "forde",
+     "tid": "2027-03-31 18:00",
+     "sal": "Nynorskhuset, Teatersalen",
+     "billett": null
+    },
+    {
+     "sted": "forde",
+     "tid": "2027-04-01 18:00",
+     "sal": "Nynorskhuset, Teatersalen",
+     "billett": null
+    },
+    {
+     "sted": "floro",
+     "tid": "2027-04-23 18:00",
+     "sal": "Kinosalen",
+     "billett": "https://checkout.ebillett.no/142/events/31210/purchase?kanal=dxf"
+    },
+    {
+     "sted": "forde",
+     "tid": "2027-04-24 16:00",
+     "sal": "Nynorskhuset, Teatersalen",
+     "billett": null
+    }
+   ]
+  },
+  {
+   "id": "scene-1984-dub",
+   "slag": "scene",
+   "tittel": "1984 dub",
+   "arrangor": "Riksteatret",
+   "alder": null,
+   "familie": false,
+   "tekst": "Kunsten å overvåke (seg selv) Korleis ville George Orwells «1984» sett ut frå vår tid – i ei verd der algoritmar, kunstig intelligens og teknologigigantar stadig får …",
+   "bilde": "https://mff.dx.no/216839.png",
+   "lenker": {
+    "forde": "https://fordehuset.no/riksteatret-1984-dub-p5s1hix"
+   },
+   "visninger": [
+    {
+     "sted": "forde",
+     "tid": "2027-04-04 18:00",
+     "sal": "STORSALEN",
+     "billett": "https://checkout.ebillett.no/153/events/118336/purchase?kanal=dxf"
+    }
+   ]
+  },
+  {
+   "id": "scene-hope-hurper-og-heltinner",
+   "slag": "scene",
+   "tittel": "HOPE, hurper og heltinner",
+   "arrangor": "Teater Vestland",
+   "alder": null,
+   "familie": false,
+   "tekst": "Eit historisk humorshow! Basert på Marta Breen si bok «60 damer du skulle ha møtt» blæs Christine Hope liv i dei mest banebrytande kvinnene i Noreg.",
+   "bilde": "https://www.teatervestland.no/wp-content/uploads/2026/11/design-uten-navn-4.jpg",
+   "lenker": {
+    "teater": "https://www.teatervestland.no/program/hope-hurper-og-heltinner/"
+   },
+   "visninger": [
+    {
+     "sted": "forde",
+     "tid": "2027-04-10 19:00",
+     "sal": "Nynorskhuset, Teatersalen",
+     "billett": null
+    }
+   ]
+  },
+  {
+   "id": "scene-woys",
+   "slag": "scene",
+   "tittel": "WOYS - Operaens unge talent møter Noreg",
+   "arrangor": null,
+   "alder": null,
+   "familie": false,
+   "tekst": "Kom tett på det beste frå operaverda, når Operaens talentfulle songarar legg ut på noregsturné med ei konsertforestilling i regi av Vidar Magnussen.",
+   "bilde": "https://mff.dx.no/220343.jpg",
+   "lenker": {
+    "forde": "https://fordehuset.no/opera-nordfjord-gy5d3m"
+   },
+   "visninger": [
+    {
+     "sted": "forde",
+     "tid": "2027-04-24 17:00",
+     "sal": "STORSALEN",
+     "billett": "https://checkout.ebillett.no/153/events/120097/purchase?kanal=dxf"
+    }
+   ]
+  },
+  {
+   "id": "scene-iselin-guttormsen",
+   "slag": "scene",
+   "tittel": "Iselin Guttormsen - Kommer!",
+   "arrangor": null,
+   "alder": null,
+   "familie": false,
+   "tekst": "ISELIN GUTTORMSEN – KOMMER! Jakta på org*smen Kjem du? Etter braksuksessen med Onenightstand er Iselin Guttormsen tilbake med eit splitter nytt soloshow: Kommer!",
+   "bilde": "https://mff.dx.no/218462.png",
+   "lenker": {
+    "forde": "https://fordehuset.no/iselin-guttormsen-mn78jwe"
+   },
+   "visninger": [
+    {
+     "sted": "forde",
+     "tid": "2027-05-02 18:30",
+     "sal": "STORSALEN",
+     "billett": "https://checkout.ebillett.no/153/events/119045/purchase?kanal=dxf"
+    }
+   ]
+  },
+  {
+   "id": "scene-juksa-litt",
+   "slag": "scene",
+   "tittel": "Juksa litt",
+   "arrangor": "Teater Vestland",
+   "alder": null,
+   "familie": false,
+   "tekst": "Velkommen til ein musikal om Ingrid Espelid Hovig! Kven var dama som gjorde persilledusken til allemannseige og fekk ein heil nasjon til å samlast rundt …",
+   "bilde": "https://www.teatervestland.no/wp-content/uploads/2026/11/2026-digitalmarknadspakke-juksalitt-1080x1620-1.jpg",
+   "lenker": {
+    "teater": "https://www.teatervestland.no/program/juksa-litt/2027-10-09/",
+    "floro": "https://www.florokulturhus.no/teater-vestland-hovudframasyning-e9adn8"
+   },
+   "visninger": [
+    {
+     "sted": "forde",
+     "tid": "2027-10-08 19:00",
+     "sal": "Nynorskhuset, Teatersalen",
+     "billett": null
+    },
+    {
+     "sted": "forde",
+     "tid": "2027-10-09 18:00",
+     "sal": "Nynorskhuset, Teatersalen",
+     "billett": null
+    },
+    {
+     "sted": "floro",
+     "tid": "2027-10-16 18:00",
+     "sal": "Kinosalen",
+     "billett": "https://checkout.ebillett.no/142/events/31214/purchase?kanal=dxf"
+    },
+    {
+     "sted": "forde",
+     "tid": "2027-10-19 19:00",
+     "sal": "Nynorskhuset, Teatersalen",
+     "billett": null
+    },
+    {
+     "sted": "forde",
+     "tid": "2027-10-23 18:00",
+     "sal": "Nynorskhuset, Teatersalen",
+     "billett": null
+    },
+    {
+     "sted": "forde",
+     "tid": "2027-11-10 19:00",
+     "sal": "Nynorskhuset, Teatersalen",
+     "billett": null
+    }
+   ]
+  },
+  {
+   "id": "scene-bare-visvas",
+   "slag": "scene",
+   "tittel": "Bare VisVas - Kristian Valen",
+   "arrangor": null,
+   "alder": null,
+   "familie": false,
+   "tekst": "Etter seks år på veien med suksessen «Fartøy Valen seiler igjen», er seilasen over – og i oktober inviterer Valen til sin sjette helaftens produksjon: «Bare VisVas» .",
+   "bilde": "https://mff.dx.no/209710.jpg",
+   "lenker": {
+    "floro": "https://www.florokulturhus.no/valen-b7y6jr"
+   },
+   "visninger": [
+    {
+     "sted": "floro",
+     "tid": "2027-11-05 19:00",
+     "sal": "Kinosalen",
+     "billett": "https://checkout.ebillett.no/142/events/31398/purchase?kanal=dxf"
+    }
+   ]
+  },
+  {
+   "id": "scene-grand-kyiv-ballett-2027",
+   "slag": "scene",
+   "tittel": "Grand Kyiv Ballett 2027 - Nøtteknekkeren: Symphony of Lights",
+   "arrangor": null,
+   "alder": null,
+   "familie": true,
+   "tekst": "I Symphony of Lights møter Tsjajkovskijs berømte musikk klassisk ballett, lysende kostymer og et visuelt uttrykk som gir den kjente julefortellingen en ny dimensjon.",
+   "bilde": "https://mff.dx.no/219093.jpg",
+   "lenker": {
+    "floro": "https://www.florokulturhus.no/notteknekkeren-zz42gn"
+   },
+   "visninger": [
+    {
+     "sted": "floro",
+     "tid": "2027-12-14 18:00",
+     "sal": "Kinosalen",
+     "billett": "https://checkout.ebillett.no/142/events/30847/purchase?kanal=dxf"
+    }
+   ]
+  }
+ ]
+}
