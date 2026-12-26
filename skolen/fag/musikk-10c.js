@@ -61,7 +61,7 @@ const kol = (...f) => `<div style="display:flex;gap:8px;justify-content:center;a
 const NAVN = ["Nora", "Jonas", "Amina", "Emil", "Thea", "Yusuf", "Ingrid", "Elias", "Aisha", "Mikkel", "Linh", "Noah", "Máret", "Filip", "Zara", "Oskar"];
 /* ---------- Musikkhjelpere ---------- */
 const nn = t => F.mus.norsk(t), okt = t => +/(-?\d)$/.exec(t)[1];
-const T5 = t => (okt(t) > 4 ? "høy " : okt(t) < 4 ? "lav " : "") + nn(t);                                    // «høy C» som elevene sier det
+const T5 = t => (okt(t) > 5 ? "svært høy " : okt(t) > 4 ? "høy " : okt(t) < 3 ? "dyp " : okt(t) < 4 ? "lav " : "") + nn(t); // «høy C» som elevene sier det
 const toner = s => (Array.isArray(s) ? s : s.split(/\s+/)).filter(x => /^[A-H][#b]?\d/.test(x)).map(x => x.split(/[:'>~^]/)[0].split("+").map(T5).join(" og ")).join(", ");
 const akk = (l, d = 1) => l.join("+") + ":" + d;
 const bred = f => `<div class="ftabb" style="width:100%">${f}</div>`;   // valg med noter eller kode får hele bredden på mobilen

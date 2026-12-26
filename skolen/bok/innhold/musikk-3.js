@@ -303,12 +303,11 @@ return [
   ] },
   { navn: "Rytmer i kroppen", antall: 0, km: "KM13716 KM13718", inn: [
     "Regnet trommer på taket av maskinhuset. Mira gjør pannekaker på primusen til Mutter. Leo klapper med deiga. Det er ikke lurt.\n\nHer er en klappelek. Du trenger bare hender, og en å klappe med.",
-    ...sang("pannekaker", { forst: true, gf: klappene() }),
+    ...sang("pannekaker", { forst: true }).flatMap((x, i) => i ? [x] : [x, { f: klappene(), stor: true, t: "Dere to sett ovenfra. H er høyre hånd, og V er venstre." }]),
     { tenk: "Hvor mange ta-ord er det i den første linja, «Pannekake, syltetøy»? Skriv dem.", svar: "Pan-ne-ka-ke er *ti-ti ti-ti*, og syl-te-tøy er *ti-ti ta*. Til sammen: ti-ti ti-ti ti-ti ta." },
     "### Rap\nI en **rap** snakker du i rytme. Du trenger ingen melodi, men du må treffe pulsen, og ordene bør rime.",
     ...sang("matpakkerap", { gjor: "1. Tramp en jevn puls: *en, to, tre, fire*.\n2. Les teksten sakte i takt. Hver linje er fire slag.\n3. Legg på klapp på *to* og *fire*.\n4. Del linjene mellom dere. Den siste linja sier alle.\n5. Prøv igjen, og gjør «klikk, klikk, klakk» og «knask og smask» til lyder med tunga.", navn: "Slik gjør dere" }),
     { gjor: "Lag en rap om fyret, om noe du kan reparere eller om en sel. Bruk den samme rytmen som i Matpakkerappen: sju stavelser i hver linje, og den siste er lang.\n\n**Begynn gjerne slik:** *Tåka ligger tung og grå, …*\n\nFinn rimordene først. Da blir resten lettere. Klapp stavelsene mens du skriver, så kjenner du om linja er for lang.", navn: "Lag selv: din egen rap" },
-    { linjer: 4 },
     "### Kroppen er et trommesett\nDu har med deg et helt slagverk overalt. **Tramp** er stortromma. **Klapp** er skarptromma. **Lårene** er små trommer, og **knips** er cymbaler.",
     { f: F.kroppsrytme("t l k l | t l k k", { puls: 2, navn: true }), t: "Tramp, lår, klapp, lår. Tramp, lår, klapp, klapp. Begynn sakte." },
     { gjor: "Hver kveld klokka åtte åpnet fyrvokteren vaktboka og lyttet. Det skal du gjøre også, én gang i hvert kapittel. Finn ei skrivebok og skriv **Vaktbok** på den.\n\n1. Sett deg ved et vindu klokka åtte, eller en annen fast tid.\n2. Vær helt stille i ett minutt. Bare lytt.\n3. Skriv datoen, været og alt du hørte.\n4. **Denne gangen:** Tegn lydene som **korte prikker** og **lange streker**.\n\n«14. september. Regn. Hørte: et kjøleskap (lang strek), en hund (tre prikker), en sel (for lang til å få plass).»", navn: "Din vaktbok klokka åtte" },

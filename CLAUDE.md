@@ -672,6 +672,7 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - **Leseren** (eieren ba om den 26. desember 2026: bøkene «skal leses som en bok på siden», med notater, bokmerker og markering, og siden må «huske hvor du var»):
   `leser.js` og `leser.css` legger ett kapittel om gangen ut i CSS-spalter, én spalte per side: to sider på iPad liggende og PC, én på mobil. Bladet som snus, er en kopi av siden
   (`kopi()`), så kopien må bli helt lik. `maal()` får tabeller, modeller og bokser til å passe på siden, og holder figurer samlet i Safari, som ellers deler dem.
+  En ramme med `overflow:hidden` kan ikke deles mellom to sider, og da forsvinner teksten under kanten. `leser.css` gjør den om til `clip`; det gjelder bare rammer i figurer.
   Bare leseren bruker `leser.css`. `bok.css`, `motor.js` og `papir.js` brukes også av PDF-ene: endres de, må PDF-ene lages på nytt.
 - `merker.js` (`MERKER`) er lagringen: `skuff-boker-v1` = { fag, str, sted: { <bok>: { k, a, p, t } } } og `skuff-bok-<bok>` = liste med { id, t, type: farge/notat/bok, k, a, e, s, f, n }.
   Stedene er tegn i teksten (kapittel eller del, og tegn nummer a til e), ikke sidetall, så de tåler ny skjermbredde og tekststørrelse. `s` er sitatet, som brukes til å finne

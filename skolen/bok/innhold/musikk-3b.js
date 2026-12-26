@@ -41,8 +41,8 @@ return [
     { regel: "Jo **høyere** noten ligger på linjene, jo **lysere** er tonen.\nJo **lavere** den ligger, jo **mørkere** er den.", f: lysmork() },
     "Mutter nikker sakte. «Da er det som en stige», sier hun. «Høyt på stigen, lys tone. Det kunne de jo ha sagt på skolen.»",
     "### Tegnet foran\nFørst på linjene står det en stor krøll. Den heter **G-nøkkel**. Krøllen snurrer rundt linje 2 og sier: «Her bor tonen G!» Når du vet hvor én tone bor, finner du alle de andre.",
-    { gjor: "**Dere trenger:** fem tau, hoppetau eller lange streker med kritt på bakken.\n\n1. Legg fem linjer så dere kan stå mellom dem.\n2. En leser roper: «Linje 2!» eller «Mellomrom 3!» Den som er note, løper dit.\n3. De andre synger en lys eller mørk tone, etter hvor høyt noten står.\n4. Still opp fire noter etter hverandre. Syng dem fra venstre til høyre.\n\n**Lytt etter:** Blir tonen lysere når noten flytter seg oppover?", navn: "Prøv selv: levende noter på moloen", f: tauene() },
-    "Selma vil være G-nøkkel. Det går bra så lenge ingen spør om en F."
+    { gjor: "**Dere trenger:** fem tau, hoppetau eller lange streker med kritt på bakken.\n\n1. Legg fem linjer så dere kan stå mellom dem.\n2. En leser roper: «Linje 2!» eller «Mellomrom 3!» Den som er note, løper dit.\n3. De andre synger en lys eller mørk tone, etter hvor høyt noten står.\n4. Still opp fire noter etter hverandre. Syng dem fra venstre til høyre.\n\n**Lytt etter:** Blir tonen lysere når noten flytter seg oppover?", navn: "Prøv selv: levende noter på moloen" },
+    { f: tauene(), stor: true, t: "Selma vil være G-nøkkel. Det går bra så lenge ingen spør om en F." },
   ], oppg: [
     O(1, "Skriv hvor notene ligger: *linje* eller *mellomrom*, og hvilket nummer.", linjene([2, 5, 0], { under: ["a", "b", "c"], farge: false, alt: "Tre noter på notelinjer" }), "a) Linje 2. b) Mellomrom 3. c) Linje 1.", { linjer: 1 }),
     O(2, "Tegn noter: én på **linje 4**, én i **mellomrom 1** og én på **linje 5**. Hvilken av dem er lysest?", linjene([], { nokkel: true, alt: "Tomme notelinjer" }), "Den på linje 5 er lysest, for den ligger høyest."),

@@ -300,7 +300,7 @@ lag({
     { t: "I elektronisk musikk lages lyden av **strøm**, ikke av strenger eller luft. En **synthesizer** lager svingninger som en høyttaler gjør om til lyd.\nHør samme tone i fire former. Hvilken er mykest, og hvilken er skarpest?", f: F.lydbord([{ navn: "Myk", s: { n: "A3:2", i: "svev", bpm: 80 } }, { navn: "Firkantet", s: { n: "A3:2", i: "firkant", bpm: 80 } }, { navn: "Sagtann", s: { n: "A3:2", i: "sagtann", bpm: 80 } }, { navn: "Piano", s: { n: "A3:2", i: "piano", bpm: 80 } }]) + F.tonelab({ hz: 220, styrke: .5, form: "sawtooth" }) },
     { t: "Mange av de første som laget elektronisk musikk, klippet i **lydbånd** med saks. I 1960-årene arbeidet nordmannen **Arne Nordheim** i et studio i Warszawa, og **Delia Derbyshire** laget lyder for britisk radio og TV.\nI 1968 spilte **Wendy Carlos** inn musikk av Bach på synthesizer, og albumet ble en stor suksess.", f: F.bilde("elektronisk", { maks: 360, navn: ["synth", "modul", "trommemaskin"] }) },
     { t: "En **sequencer** husker et mønster og spiller det om og om igjen. Trykk i rutene, så lager du ditt eget mønster. Hver kolonne er et kort øyeblikk, og hver rad er en tone.\nSpiller den tonene i en akkord én og én, heter det en **arpeggio**. En **sampler** er noe annet: Den spiller av korte opptak.", f: F.melodibrett({ toner: ["A4", "C5", "D5", "E5", "G5", "A5"], steg: 8, i: "firkant", start: "A4 E5 C5 E5 G5 E5 C5 E5", bpm: 120, d: .5 }) },
-    { t: "**Disko** på 1970-tallet ble spilt på klubber der blant andre svarte og skeive kunne danse sammen i fred. Basstromma slo på **alle fire slag**: «fire på gulvet».\nI Chicago tok DJ-er som **Frankie Knuckles** ideen videre med trommemaskiner. Klubben het The Warehouse, og derfra kommer trolig navnet **house**.", f: F.trommemaskin({ tr: { hihataapen: "..x...x...x...x.", klapp: "....x.......x...", basstromme: "x...x...x...x..." }, bpm: 122, steg: 16 }) },
+    { t: "**Disco** på 1970-tallet ble spilt på klubber der blant andre svarte og skeive kunne danse sammen i fred. Basstromma slo på **alle fire slag**: «fire på gulvet».\nI Chicago tok DJ-er som **Frankie Knuckles** ideen videre med trommemaskiner. Klubben het The Warehouse, og derfra kommer trolig navnet **house**.", f: F.trommemaskin({ tr: { hihataapen: "..x...x...x...x.", klapp: "....x.......x...", basstromme: "x...x...x...x..." }, bpm: 122, steg: 16 }) },
     { t: "I Detroit, midt på 1980-tallet, laget Juan Atkins, Derrick May og Kevin Saunderson **techno**. De var inspirert av den tyske gruppa Kraftwerk og av tanken på framtiden.\nTempoet skiller stilene: house går i omtrent 115–130 slag i minuttet, techno i 120–150, og drum and bass i 160–180.", f: F.lyder(["house", "techno", "dnb"].map(k => elSt(k)), { navn: ["House", "Techno", "Drum and bass"] }) },
     { t: "Mye dansemusikk er bygd rundt **oppbygging** og **drop**. Lydene tetner, trommene slår oftere og oftere, og et **filter** kan slippe gjennom mer og mer av lyden. Så blir det stille et øyeblikk. Når bassen og basstromma kommer tilbake, slipper spenningen.\nLukk øynene og løft hånda når du tror droppet kommer.", f: F.lyd(bygget(), { t: "Hør oppbygging og drop" }) + spenn([1, 2, 4, 5, 0, 5, 5], { navn: ["takt 1", "2", "3", "4", "stopp", "drop", "6"], akse: "Lyd", merk: 5 }) },
     { t: "Norge er godt med. Duoen **Röyksopp** ga ut «Melody A.M.» i 2001. **Kygo** gjorde den rolige varianten tropisk house kjent, i rundt 100–115 slag i minuttet, og **Alan Walker** har publikum over hele verden.", f: F.lyd({ ...band("Am | F | C | G", { stil: "rolig", i: "marimba", bi: "synthbass", bpm: 106 }), tr: { basstromme: "X...X...X...X...", klapp: "....x.......x...", hihat: "..x...x...x...x." }, trs: .55, gj: 2 }, { t: "Hør et eksempel i rolig house-tempo" }) },
@@ -308,7 +308,7 @@ lag({
   ],
   Q: `
 1 # Hvilket instrument lager lyd med strøm? # synthesizer # fele|blokkfløyte|triangel # Synthesizeren lager svingninger som en høyttaler gjør om til lyd.
-1 # Hva betyr «fire på gulvet»? # Basstromma slår på alle fire slag # Fire dansere står på gulvet|Låta har fire vers|Fire ulike trommer spiller etter tur # Mønsteret er vanlig i disko, house og techno.
+1 # Hva betyr «fire på gulvet»? # Basstromma slår på alle fire slag # Fire dansere står på gulvet|Låta har fire vers|Fire ulike trommer spiller etter tur # Mønsteret er vanlig i disco, house og techno.
 1 # Hva er et drop? # Stedet der bassen og trommene kommer tilbake for fullt # Stedet der låta slutter helt|Stedet der sangeren får synge alene uten musikk|En pause mellom to konserter # Før droppet er det ofte en oppbygging og et øyeblikk med stillhet.
 1 # Hva gjør en trommemaskin? # Spiller trommemønstre som du programmerer # Tar opp trommene mens trommeslageren spiller|Stemmer trommeskinnene|Lærer deg å danse # Du velger hvilke ruter som skal ha lyd.
 1 # Hvilken norsk artist er kjent for elektronisk musikk? # Alan Walker # Edvard Grieg|Ole Bull|Myllarguten # Alan Walker, Kygo og Röyksopp er kjent langt utenfor Norge.
@@ -316,7 +316,7 @@ lag({
 2 # Hvor begynte housemusikken? # Chicago # Detroit|Bergen|Warszawa # DJ-en Frankie Knuckles spilte på klubben The Warehouse i Chicago.
 2 # Hvor begynte technoen? # Detroit # Chicago|Kingston|Bergen # Juan Atkins, Derrick May og Kevin Saunderson var tre av de første.
 2 # Hva gjør en sequencer? # Husker et mønster av toner og spiller det av # Gjør svake lyder sterkere og sterke lyder svakere|Oversetter teksten til engelsk|Tar opp stemmen din # Du legger inn mønsteret én gang, og maskinen gjentar det nøyaktig.
-2 # Hvilken stil fra 1970-tallet hadde fire på gulvet før house? # disko # blues|opera|punk # House vokste ut av disko.
+2 # Hvilken stil fra 1970-tallet hadde fire på gulvet før house? # disco # blues|opera|punk # House vokste ut av disco.
 2 # Hvem spilte inn musikk av Bach på synthesizer i 1968? # Wendy Carlos # Frankie Knuckles|Kygo|Edvard Grieg # Albumet viste mange at synthesizeren var et ekte instrument.
 2 # Hvilken norsk komponist arbeidet med elektronisk musikk i Warszawa på 1960-tallet? # Arne Nordheim # Rikard Nordraak|Alan Walker|Johan Svendsen # Han blandet lydbånd, elektronikk og orkester.
 2 # Hvilken duo ga ut «Melody A.M.» i 2001? # Röyksopp # Karpe|Gåte|Kraftwerk # Duoen er fra Tromsø og startet i Bergen.
@@ -413,7 +413,7 @@ Takter i minuttet ved 120 # 30 # 120|60|40
 Tetner før droppet # oppbygging # refreng|solo|outro
 Husker et mønster # sequencer # metronom|mikser|capo
 Bach på synth i 1968 # Wendy Carlos # Kygo|Röyksopp|Karpe
-Raskest # drum and bass # house|hiphop|disko
+Raskest # drum and bass # house|hiphop|disco
 Bit som gjentas # loop # drop|solo|bro
 Slag i 8 takter # 32 # 16|24|64`
 });
