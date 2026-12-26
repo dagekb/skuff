@@ -26,6 +26,9 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - Oppbygging: `index.php` (ruter) → `app/sider/*.php` (én fil per side), `app/lib.php` (database, innlogging, skjemasikring),
   `app/hent.php` (henter produktinfo og bilder; all henting utenfra går gjennom `trygg_hent()` som nekter interne adresser),
   `app/skjema.php` (tabellene; øk `SKJEMA_VERSJON` ved endringer), `app/oppsett.php` (topp og bunn).
+- Noen butikker (Clas Ohlson) svarer webhotellet med en robotsperre («Client Challenge»). `er_sperretittel()` kjenner den igjen, navnet lages av lenken
+  (`navn_fra_lenke()`), og siden sier fra. Sperren skal ikke omgås. Bokmerket (`app/sider/verktoy.php`) leser navn, pris og bilde i brukerens egen nettleser.
+  Øk `V` i `app/oppsett.php` ved endringer i `assets/`.
 - Designet er `assets/style.css` og `assets/app.js` fra den opprinnelige tjenesten. Egne tillegg legges i `assets/ekstra.css`.
   Siden har streng CSP: ingen inline-stil eller inline-skript.
 - Eieren av en liste skal aldri se hvem som har kjøpt hva, unntatt i takkelisten.
