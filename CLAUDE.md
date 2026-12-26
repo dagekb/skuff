@@ -536,8 +536,14 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 
 ### Minesveiper (skuff.no/spill/minesveiper/)
 - Eieren ba om det 25. desember 2026: «det minesveiper-spillet som var på msn før i gamle dager», mot datamaskinen og mot andre «på samme måte som sjakk». To spillere leter etter
-  minene på det samme brettet: funn gir poeng og ny tur, bom sender turen videre. 16 x 16 med 51 miner (først til 26) eller 10 x 10 med 21 (først til 11).
+  minene på det samme brettet: funn gir poeng og ny tur, bom sender turen videre. Den som først har over halvparten av minene, vinner.
   Bomben åpner 5 x 5 ruter, én gang per spiller, bare når man ligger under; finner den en mine, fortsetter man. Bombereglene er etter hukommelsen, ikke fra en kilde.
+- Brettene (`STR` i `motor.js` og `MI_STR` i `minerom.php`, må være like): 10 x 10, 16 x 16, 22 x 22, 16 x 8, 24 x 12 og 30 x 16, alle med ca. 15 % miner og et odde antall. Eieren ba 26. desember 2026
+  om færre miner («veldig lite øyer»), større brett og avlange brett. `l` og `s` er de gamle brettene, bare for partier som var i gang (`ERSTATT`). Avlange brett snus på høykant
+  når skjermen er det (`snudd`, `rutenr()` og `sted()` i `spill.js`), men rutene har de samme numrene, så to spillere kan se det hver sin vei.
+- Første trykk i et parti er aldri en mine (samme dag): `tryggStart()` i `motor.js` og `mi_trygg_start()` i `minerom.php` flytter mina.
+- Egne merker (samme dag): høyreklikk, skift og venstre knapp, eller skift og Enter merker en rute som trygg, og den kan ikke åpnes før merket er fjernet. På berøringsskjerm brukes knappen med haken.
+  Merkene ligger bare i nettleseren (`pc.merker` og `net.merker`) og skal aldri sendes til tjenesten eller vises for den andre.
 - `motor.js` er reglene (`Stilling`) og datamaskinen. Den kjører i en egen tråd og virker i Node. Datamaskinen får bare det som er synlig (`synlig()`), aldri kartet. `analyser()` teller
   nøyaktig hvor minene kan ligge, og «Mester» tar også hensyn til hva en bom røper. `spill.js` er siden, `stil.css` utseendet (sjøkart). Øk `?v=` i `index.html` og ved `new Worker` i `spill.js`.
 - Et trekk er «34» (åpne rute 34) eller «b34» (bombe). Kartet er ett tegn per rute: x er mine, 0–8 tallet, og . er noe vi ikke vet.
