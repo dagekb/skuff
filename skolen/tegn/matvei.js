@@ -433,7 +433,7 @@
 
   mb("konservering", { navn: "Slik holder maten seg", b: 390, h: 334, bunn: "", los: true,
     deler: {
-      vann: ["vann", [45, 66], [45, 83], "Bakterier må ha vann for å vokse."], varme: ["varme", [120, 66], [120, 83], "De fleste liker det lunkent, mellom 5 og 60 grader."], mat: ["næring", [195, 66], [195, 83], "Bakterier spiser av den samme maten som oss."], tid: ["tid", [270, 66], [270, 83], "Under gode forhold kan de dobles hvert tjuende minutt."], surhet: ["lite syre", [345, 66], [345, 83], "De fleste trives ikke når det er surt."],
+      vann: ["vann", [45, 66], [45, 83], "Bakterier må ha vann for å vokse."], varme: ["varme", [120, 66], [120, 83], "De fleste liker det lunkent, mellom 8 og 60 grader."], mat: ["næring", [195, 66], [195, 83], "Bakterier spiser av den samme maten som oss."], tid: ["tid", [270, 66], [270, 83], "Under gode forhold kan de dobles hvert tjuende minutt."], surhet: ["lite syre", [345, 66], [345, 83], "De fleste trives ikke når det er surt."],
       torking: ["tørking", [67, 184], [67, 199], "Vannet fjernes. Da kan ikke bakteriene vokse.", [22, 112]], salting: ["salting", [195, 184], [195, 199], "Saltet binder vannet, så bakteriene ikke får tak i det.", [150, 112]], kulde: ["frysing", [323, 184], [323, 199], "I kulde stopper bakteriene, men de fleste dør ikke.", [278, 112]],
       syrning: ["syrning", [67, 299], [67, 315], "Maten blir så sur at de farlige bakteriene ikke vokser.", [22, 228]], koking: ["hermetisering", [195, 299], [195, 315], "Sterk varme dreper bakteriene, og tett lokk holder nye ute.", [150, 228]], royking: ["røyking", [323, 299], [323, 315], "Røyken tørker overflaten og har stoffer som hemmer bakterier. Fisken saltes først.", [278, 228]]
     },

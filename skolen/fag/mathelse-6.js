@@ -48,7 +48,7 @@ const fyll = (l, n, r) => { const x = r.av(nar(l, n)); return { type: "fyll", sp
 const sorter = (l, n, r) => {
   const x = r.av(l.filter(s => n >= s.n[0] && n <= s.n[1])), T0 = x.ting || (x.ting = R(x.t).map(([k, t, h, f]) => [t, +k, h, f])), m = x.antall || (n < 3 ? 5 : 6), ut = x.k.map((_, i) => r.av(T0.filter(t => t[1] === i)));
   for (const t of r.bland(T0)) if (ut.length < m && !ut.includes(t)) ut.push(t);
-  return { type: "sorter", sp: x.sp, kurver: x.k, ting: r.bland(ut).map(t => [t[3] ? bit(t[3], t[0], 66) : t[0], t[1]]), hint: x.hint, losning: x.k.map((k, i) => `**${k}:** ${ut.filter(t => t[1] === i).map(t => t[0]).join(" · ")}`).join("\n") + ut.filter(t => t[2]).slice(0, 2).map(t => "\n" + t[2]).join("") };
+  return { type: "sorter", sp: x.sp, kurver: x.k, ting: r.bland(ut).map(t => [t[3] ? bit(t[3], t[0], 66) : t[0], t[1]]), hint: x.hint, losning: x.k.map((k, i) => `**${k}:** ${ut.filter(t => t[1] === i).map(t => t[0]).join(" · ")}`).join("\n") + ut.filter(t => t[2]).slice(0, 2).map(t => `\n**${stor1(t[0])}${/[.?!»]$/.test(t[0]) ? "" : ":"}** ${t[2]}`).join("") };
 };
 // Oppgaver til en tegning: trykk på delen, delen med spørsmålstegn, eller tallene på tegningen
 const bildeQ = (l, n, r) => {

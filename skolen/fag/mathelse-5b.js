@@ -774,7 +774,7 @@ const modR = rekkene(`
 femte({
   id: "mh5-modeller", kap: "Mat for kroppen", navn: "Tallerkenmodellen og matsirkelen", ikon: "🍽️", om: "Halvparten grønt, en firedel korn eller potet og en firedel protein.",
   forklar: () => [
-    { t: "Hvor mye av hver mat er passe? Det kan være vanskelig å huske gram. Derfor finnes **modeller**: enkle tegninger som viser det på et blikk. Den vanligste er **tallerkenmodellen**. Den har tre deler.", f: F.sektor([["grønt og frukt", 50], ["korn eller potet", 25], ["proteinrikt", 25]]) },
+    { t: "Hvor mye av hver mat er passe? Det kan være vanskelig å huske gram. Derfor finnes **modeller**: enkle tegninger som viser det på et blikk. Den vanligste er **tallerkenmodellen**. Den har tre deler.", f: F.sektor([["grønt og frukt", 50, "gronn"], ["korn eller potet", 25, "gul"], ["proteinrikt", 25, "rosa"]]) },
     { t: "Bygg en tallerken selv. Velg noe til hver del, og prøv med **en firedel** og **halve tallerkenen** grønt. Når er den i balanse? Finn to ulike tallerkener du har lyst på.", f: F.sim("tallerkenbygger", { gront: "ingen", korn: "potet", protein: "laks", del: "kvart" }) },
     { t: "Modellen passer til mat fra hele verden. Laks med poteter, dal med ris og bønner med tortilla ser helt ulike ut. Men alle tre har noe grønt, noe av korn eller potet og noe med protein.", f: F.bilde("tallerkener", { navn: true }) },
     { t: "**Matsirkelen** viser hele dagen. Den har med melk, olje, nøtter og vann også. Hva spiser du ofte, og hva finner du ikke i sirkelen? Godteri og brus er ikke med, for det er ikke noe vi trenger hver dag.", f: F.bilde("matsirkel", { navn: true }) },
