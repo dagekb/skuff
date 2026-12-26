@@ -11,7 +11,7 @@
 const R = s => s.trim().split("\n").map(l => l.split("#").map(x => x.trim()));
 const D = s => (s || "").split("|").map(x => x.trim()).filter(Boolean);
 const og = l => l.length < 2 ? l.join("") : l.slice(0, -1).join(", ") + " og " + l[l.length - 1];
-const stor1 = s => s[0].toUpperCase() + s.slice(1), liten1 = s => /^[A-ZÆØÅ][a-zæøå ]/.test(s) && !/^(Norge|Norsk Folkemuseum|Kristiansund|Lofoten|Etiopia|Eritrea|India|Japan|Mexico|Tyrkia|Italia|Marokko|Nigeria|Korea|Peru|Ikeda|Nøkkelhullet)(?![a-zæøå])/.test(s) ? s[0].toLowerCase() + s.slice(1) : s, pkt = s => /[.!?]$/.test(s) ? s : s + ".", sit = s => s[0] === "«" ? s : `«${s}»`;
+const stor1 = s => s[0].toUpperCase() + s.slice(1), liten1 = s => /^[A-ZÆØÅÉ][a-zæøåé ]/.test(s) && !/^(Norge|Norsk Folkemuseum|Kristiansund|Lofoten|Etiopia|Eritrea|India|Japan|Mexico|Tyrkia|Italia|Marokko|Nigeria|Korea|Peru|Ikeda|Nøkkelhullet)(?![a-zæøå])/.test(s) ? s[0].toLowerCase() + s.slice(1) : s, pkt = s => /[.!?]$/.test(s) ? s : s + ".", sit = s => s[0] === "«" ? s : `«${s}»`;
 const FIG = {}, figur = f => { if (!f) return undefined; const [k, ...a] = f.split(":"); if (!FIG[k]) throw new Error("Ukjent figur: " + f); return FIG[k](...a); };
 const femte = o => ferdighet({ fag: "mathelse", trinn: 5, ...o });
 // Hvilke slags oppgaver hver grad gir: plan[n - 1] er bokstaver, og oftere bokstav betyr oftere trukket

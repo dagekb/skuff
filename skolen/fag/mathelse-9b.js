@@ -374,7 +374,7 @@ Object.assign(FIG, {
   y9diab: () => F.tabell([["", "Type 1", "Type 2"], ["Hva skjer", "kroppen slutter å lage insulin", "insulinet virker dårligere"], ["Skyldes maten?", "nei", "maten kan påvirke risikoen, sammen med gener og bevegelse"], ["Behandling", "insulin hele livet", "mat, bevegelse og ofte medisin"]]),
   y9faktor: () => F.tabell([["Kan vi ofte gjøre noe med", "Styrer vi lite over"], ["mat og drikke", "genene våre"], ["bevegelse og søvn", "alder"], ["tobakk", "penger og arbeidstid"], ["å gå til legen i tide", "flaks og uflaks"]]),
   y9smor: () => F.soyler([["Smør", 52], ["Olivenolje", 14], ["Rapsolje", 7.3]], { over: true, enhet: "g mettet fett per 100 g" }),
-  y9salt: () => F.vare({ navn: "Fredagspizza", slogan: "Klar på 12 minutter", bilde: "tomat", slag: "eske", farge: "#b5452c", vekt: "400 g", ingredienser: [["hvetemel", 38], ["ost", 18], "tomat", "vann", "skinke", "salt"], allergener: ["hvete", "ost"], naering: { energi: 980, fett: 9, mettet: 4.2, karbo: 27, sukker: 3, fiber: 2, protein: 10, salt: 1.3 }, side: "bak", vis: "naering" })
+  y9salt: () => F.vare({ navn: "Fredagspizza", slogan: "Klar på 12 minutter", bilde: "tomat", slag: "eske", farge: "#b5452c", vekt: "400 g", ingredienser: [["hvetemel", 38], ["ost av melk", 18], "tomat", "vann", "skinke", "salt"], allergener: ["hvete", "melk"], naering: { energi: 980, fett: 9, mettet: 4.2, karbo: 27, sukker: 3, fiber: 2, protein: 10, salt: 1.3 }, side: "bak", vis: "naering" })
 });
 const saltregn = (r, n) => { const [navn, s, g] = r.av([["Pizzaen", 1.3, 200], ["Suppa fra pose", .8, 250], ["Brødet", 1, 80], ["Pølsa", 2, 100], ["Osten", 1.2, 20], ["Spekeskinka", 5, 30], ["Bønnene på boks", .6, 200]]), k = n < 3 ? 1 : r.av([1, 2]), sv = rund(s * g * k / 100, 2); return regn1(`${navn} har **${tall(s)} g salt per 100 g**. Hvor mye salt er det i **${g * k} g**?`, sv, "g", `$${tall(s)}:100\\cdot${g * k}=${tall(sv)}$ g.${n > 2 ? " Til sammenligning er rådet høyst 5,75 g om dagen for voksne." : ""}`, { tol: .011, hint: "Finn saltet i 1 g eller i 50 g først." }); };
 const risiko = (r, n) => { const a = r.av([2, 4, 5, 10, 20]), p = r.av([10, 20, 25, 50]), ny = rund(a * (1 + p / 100), 2), N = r.av([100, 200, 1000]); return n < 4 ? regn1(`I en gruppe får **${a} av 100** en bestemt sykdom. Hvor mange blir det i en by med **${tall(N * 10)}** mennesker, hvis risikoen er den samme?`, a * N / 10, "personer", `$${a}:100\\cdot${tall(N * 10).replace(/\s/g, "\\,")}=${tall(a * N / 10)}$.`.replace(/\\,/g, " ")) : regn1(`Risikoen for en sykdom er **${a} %**. En overskrift sier at en vane øker risikoen med **${p} %**. Hvor mange prosent blir risikoen da?`, ny, "%", `${p} % av ${a} er $${tall(a * p / 100)}$. Ny risiko: $${a}+${tall(a * p / 100)}=${tall(ny)}$ %. Altså ikke ${a + p} %. Spør alltid: Prosent av hva?`, { hint: "Finn hvor mye tillegget er av den opprinnelige risikoen.", hvis: { [tall(a + p)]: `Tillegget er ${p} % **av ${a} %**, ikke ${p} hele prosentpoeng.` } }); };
@@ -383,7 +383,7 @@ lag({
   forklar: () => [
     { t: "Ingen blir syk av én pizza, og ingen blir frisk av én salat. Det som betyr noe, er **mønsteret gjennom mange år**. Og maten er bare én av mange ting som virker inn. Noen spiser variert og blir syke likevel. Sykdom er aldri et bevis på at noen har gjort noe galt.", f: figur("y9faktor") },
     { t: "Derfor snakker forskere om **risiko**: hvor sannsynlig noe er i en stor gruppe. Kostrådene bygger på hundrevis av studier, og de som følger dem, har i snitt lavere risiko for hjerte- og karsykdom, diabetes type 2 og noen typer kreft." },
-    { t: "**Hjertet og blodårene:** Mye mettet fett gir høyere kolesterol i blodet, og over tid kan årene bli trange. Umettet fett gjør det motsatte. Rådet er derfor å *bytte*, ikke å kutte alt fett: rapsolje for smør, laks for pølse. Trykk på figuren og se forskjellen på fettsyrene.", f: F.bilde("fettsyrer", { utforsk: true }) },
+    { t: "**Hjertet og blodårene:** Mye mettet fett gir høyere kolesterol i blodet, og over tid kan årene bli trange. Umettet fett gjør det motsatte. Rådet er derfor å *bytte*, ikke å kutte alt fett: rapsolje i stedet for smør, laks i stedet for pølse. Trykk på figuren og se forskjellen på fettsyrene.", f: F.bilde("fettsyrer", { utforsk: true }) },
     { t: "**Salt** binder vann i kroppen og kan gi høyere blodtrykk. Det meste ligger gjemt i ferdigmat, brød, ost og pålegg, ikke i saltbøssa. Tunga venner seg til mindre salt på noen uker.", f: figur("y9salt") },
     { t: "**Diabetes** er to ulike sykdommer. Type 1 kan ingen spise seg til. Kroppen angriper sine egne celler. Ved type 2 virker insulinet dårligere, og der kan mat, bevegelse og gener spille sammen.", f: figur("y9diab") },
     { t: "**Fiber** gjør at blodsukkeret stiger roligere, og gir mat til de gode bakteriene i tarmen. Folk som spiser mye fullkorn, har lavere risiko for tarmkreft. Prøv modellen: Hva skjer når du bytter til grovt, og når du har grønnsaker og bønner til?", f: F.sim("blodsukkermat", { mat: "fint", fiber: "nei" }) },
@@ -486,16 +486,9 @@ lag({
 1 # Pollenallergi` }
   ],
   I: [
-    { b: "kroppogmat", n: [1, 4], sp: "Hvilken del av kroppen er merket?", finn: "Trykk på", d: `
-1 # hjerne # hjernen # bruker mye energi, og omega-3 er en del av cellene der
-1 # blod # blodet # trenger jern for å frakte oksygen
-1 # mage # magen og tarmen # har glede av fiber
-2 # bein # beina og tennene # trenger kalsium og vitamin D
-2 # muskler # musklene # bygges av protein
-2 # oyne # øynene # trenger vitamin A` },
-    { b: "fettsyrer", n: [2, 5], sp: "Hva er merket på tegningen?", finn: "Trykk på", d: `
-2 # umettet # mat med mest umettet fett # rapsolje, nøtter og fisk hører til her
-2 # mettet # mat med mest mettet fett # smør, ost og kokosfett hører til her
+    { b: "fettsyrer", n: [1, 5], sp: "Hva er merket på tegningen?", finn: "Trykk på", d: `
+1 # umettet # mat med mest umettet fett # rapsolje, nøtter og fisk hører til her
+1 # mettet # mat med mest mettet fett # smør, fløte og bacon hører til her
 3 # boyd # bøyde kjeder # ligger løst, og fettet er flytende
 3 # rett # rette kjeder # ligger tett, og fettet er fast` }
   ],
@@ -512,7 +505,7 @@ Object.assign(FIG, {
   t9rensvis: () => F.reklame({ slagord: "Rens kroppen på 7 dager!", vare: "juice", merke: "Klar+", pris: 399, slag: "post", triks: ["hast", "kjent", "sunn", "skjult"], liten: "Ikke godkjent som medisin.", vis: true }),
   t9prot: () => F.tabell([["100 g", "Protein"], ["Gulost", "27 g"], ["Laks", "20 g"], ["Egg", "13 g"], ["Grovt brød", "9 g"], ["Kokte linser", "8 g"]]),
   t9prov: () => F.sektor([["ulovlig funn", 21], ["uten funn", 72]], {}),
-  t9supper: () => F.tabell([["Per 100 g", "«Supermat» fra langt unna", "Vanlig mat herfra"], ["Omega-3", "chiafrø: 19 g", "linfrø: 23 g"], ["Fiber", "chiafrø: 41 g", "linfrø: 27 g"], ["Protein", "quinoa, tørr: 14 g", "havregryn: 14 g"], ["Pris (tenkt)", "35–50 kr", "4–8 kr"]]),
+  t9supper: () => F.tabell([["Per 100 g", "«Supermat» fra langt unna", "Vanlig mat herfra"], ["Omega-3", "chiafrø: 19 g", "linfrø: 23 g"], ["Fiber", "chiafrø: 41 g", "linfrø: 27 g"], ["Protein", "quinoa, tørr: 14 g", "havregryn: 14 g"], ["Pris (tenkt)", "10–20 kr", "2–5 kr"]]),
   t9trapp: () => F.flyt(["Hva påstås?", "Hvem tjener på det?", "Finnes det gode studier?", "Hva sier helsemyndighetene?", "Trenger jeg det?"], { farger: ["bla", "oransje", "lilla", "gronn", "turkis"] })
 });
 const proteinpris = (r, n) => { const [navn, p, g] = r.av([["Proteinbaren", 30, 20], ["Proteinpuddingen", 25, 20], ["Yoghurten med ekstra protein", 24, 16], ["Skyren", 20, 20], ["Eggene i en omelett", 9, 18], ["Boksen med makrell i tomat", 24, 24], ["Linsene i en porsjon dal", 6, 15]]), sv = rund(p / g, 2); return regn1(`${navn} koster **${p} kr** og gir **${g} g protein**. Hva koster **ett gram protein**? (Tenkte priser.)`, sv, "kr", `$${p}:${g}${Number.isInteger(p / g * 100) ? "=" : "\\approx"}${tall(sv)}$ kr per gram. Merk at vanlig mat ofte gir like mye protein for mindre penger, og flere andre næringsstoffer i tillegg.`, { tol: .011, hint: "Del prisen på antall gram." }); };

@@ -69,7 +69,7 @@ const lag = ({ Q = "", P = "", B = "", K = "", Y = "", S = [], I = [], X = [], V
   return ferdighet({ fag: "mathelse", trinn: 6, ...f, ...(rask ? { rask: rl ? r => { const x = r.av(rl); return { q: x.q, svar: x.svar, feil: r.trekk(x.feil, 3) }; } : rask } : {}), oppgave(n, r) { const d = velg(r, slag(n))(r, n); if (!d.hint && !d.passasje) d.hint = hint[d.type] || VINK[d.type]; return d; } });
 };
 // Mengder slik de skrives på kjøkkenet: 1.5 -> «1 ½», klokkeslett og beløp, og brt: tallet som svar (helt tall eller brøk). Klokkeslett: 1040 -> «17.20»
-const mg = x => F.mengde(x), kl = m => `${Math.floor(m / 60)}.${String(m % 60).padStart(2, "0")}`, kr = x => (Math.round(x * 100) / 100).toFixed(Number.isInteger(Math.round(x * 100) / 100) ? 0 : 2).replace(".", ",") + " kr";
+const mg = x => x > 20 && x % 1 ? tall(x) : F.mengde(x), kl = m => `${Math.floor(m / 60)}.${String(m % 60).padStart(2, "0")}`, kr = x => (Math.round(x * 100) / 100).toFixed(Number.isInteger(Math.round(x * 100) / 100) ? 0 : 2).replace(".", ",") + " kr";
 const brt = x => { const h = Math.floor(x + 1e-9), r = x - h; if (r < 1e-9) return h; const [t, n] = [[1, 4], [1, 3], [1, 2], [2, 3], [3, 4]].find(([t, n]) => Math.abs(t / n - r) < 1e-6); return h ? [h, t, n] : [t, n]; };
 const HVEM = ["Amina", "Jonas", "Thea", "Yusuf", "Linh", "Mateo", "Ines", "Aksel", "Zara", "Kofi", "Hanna", "Samir", "Tuva", "Noor", "Emil", "Iben", "Elias", "Lea", "Adam", "Priya"];
 /* ---------- slutt på hjelperne ---------- */
