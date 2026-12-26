@@ -201,7 +201,7 @@ const LESER = (() => {
   function fyllInnhold(rot) { rot.querySelectorAll("i[data-side]").forEach(e => { const k = e.dataset.side.startsWith(S.B.id + "-") ? e.dataset.side.slice(S.B.id.length + 1) : e.dataset.side, f = foran(leddAv(k)); e.textContent = f === null ? "" : f + (S.delsted[k] || 0) + 1; }); }
   function tellBoka(vent = 250) {
     clearTimeout(S.teller); const den = S; S.teller = setTimeout(() => {
-      if (S !== den) return; if (S.blad || !S.klarNaa || document.querySelector(".leser dialog[open]")) return tellBoka(400); const i = S.ledd.findIndex((_, j) => !S.sjekket.has(j)); if (i < 0) return;
+      if (S !== den) return; if (S.blad || S.strek || S.dra || !S.linje.hidden || !getSelection().isCollapsed || !S.klarNaa || document.querySelector(".leser dialog[open]")) return tellBoka(400); const i = S.ledd.findIndex((_, j) => !S.sjekket.has(j)); if (i < 0) return;
       const finnes = S.kap.find(k => k.i === i), kap = finnes || byggKap(i), nytt = settTall(kap); if (!finnes) kap.rull.remove(); if (nytt) { tegnSider(S.naa, S.side); visHvor(); fyllInnhold(S.rot); } tellBoka(60);
     }, vent);
   }

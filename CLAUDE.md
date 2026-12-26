@@ -683,9 +683,14 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   (`kopi()`), så kopien må bli helt lik. `maal()` får tabeller, modeller og bokser til å passe på siden, og holder figurer samlet i Safari, som ellers deler dem.
   En ramme med `overflow:hidden` kan ikke deles mellom to sider, og da forsvinner teksten under kanten. `leser.css` gjør den om til `clip`; det gjelder bare rammer i figurer.
   Bare leseren bruker `leser.css`. `bok.css`, `motor.js` og `papir.js` brukes også av PDF-ene: endres de, må PDF-ene lages på nytt.
-- `merker.js` (`MERKER`) er lagringen: `skuff-boker-v1` = { fag, str, sted: { <bok>: { k, a, p, t } } } og `skuff-bok-<bok>` = liste med { id, t, type: farge/notat/bok, k, a, e, s, f, n }.
+- `merker.js` (`MERKER`) er lagringen: `skuff-boker-v1` = { fag, tekst, sted: { <bok>: { k, a, p, t } } } og `skuff-bok-<bok>` = liste med { id, t, type: farge/notat/bok/tegn, k, a, e, s, f, n, l }.
   Stedene er tegn i teksten (kapittel eller del, og tegn nummer a til e), ikke sidetall, så de tåler ny skjermbredde og tekststørrelse. `s` er sitatet, som brukes til å finne
   stedet igjen når boka er rettet. Et slettet merke blir liggende som `{ id, t, x: 1 }`, ellers kommer det tilbake fra en annen enhet.
+- Ønsker fra eieren 26. desember 2026 om leseren: mindre tekst som standard («litt lite tekst på hver side») og valg fra 50 til 175 % (`STR`, lagret som `tekst`), notat som festes der man
+  trykker, oppgavene i «Øv mer på Skolen» i en stor boks (`visOving()`, øvingssiden i en ramme; går man ut av øvingen, lukkes boksen), «side X av hele boka» og sidetall i innholdet.
+  Sidene i hele boka telles i bakgrunnen (`tellBoka()`), ett kapittel om gangen, og huskes per skjerm og størrelse i `skuff-sidetall` (bare på enheten). Tellingen venter mens noen merker eller tegner.
+- Tegne for hånd («Tegn», samme dag): `type: "tegn"` med streker i `l`, målt fra et tegn i teksten i 1/60 av skriftstørrelsen, så tegningen følger teksten når sidene deles om. Streker nær hverandre blir én
+  tegning. Når en penn er brukt, tegner bare pennen, og fingeren blar. Høyst 1,2 MB merker til sammen, for alt går til kontoen (`lager.php` tar 2 MB).
 - Prøv leseren med `node skolen/bok/leser-test.js <http://localhost:port>` (blaing, merking, notater, søk, å komme tilbake, og to enheter med konto) og
   `node skolen/bok/prov-leser.js <http://localhost:port> [bok-id …]` (alle sidene på tre skjermer: kuttede figurer, for brede tabeller og tomme sider).
 - Etter endringer i en bok: `node skolen/bok/test.js <bok-id>` (alle ferdigheter og kompetansemål er med, nok tekst, ingen formfeil), så
