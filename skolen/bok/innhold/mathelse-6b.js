@@ -100,7 +100,7 @@ Skriv handleliste, og sjekk kjøleskapet før du går. Spis noe først. Er du su
     `### Noe rart i innkjøpene
 
 – Kom og se, sier Yosef. Han har bladd om til innkjøpene i kassaboka og tegnet dem av.`,
-    { f: linjer({ x: ["jan", "feb", "mars", "april", "mai", "juni", "juli", "aug", "sept"], maks: 40, steg: 10, tittel: "Innkjøp i 1996", y: "antall", serier: [{ navn: "sekker med mel", farge: "#b5651d", d: [36, 36, 34, 30, 25, 19, 5, 21, 12], ved: 2, dy: -14 }, { navn: "kasser med kokos, mandler og poteter", farge: "#2f6fb5", d: [4, 4, 6, 10, 15, 20, 5, 19, 28], ved: 5, dy: 34 }], alt: "Linjediagram. Melinnkjøpene faller fra 36 sekker i januar til 12 i september. Kokos, mandler og poteter stiger fra 4 til 28 kasser." }), stor: true, t: "I juli var det fellesferie, og bakeriet var stengt i tre uker." },
+    { f: linjer({ x: ["jan", "feb", "mars", "april", "mai", "juni", "juli", "aug", "sept"], maks: 40, steg: 10, tittel: "Innkjøp i 1996", y: "antall", serier: [{ navn: "sekker med mel", farge: "#b5651d", d: [36, 36, 34, 30, 25, 19, 5, 21, 12], ved: 2, dy: -14 }, { navn: "kokos, mandler, poteter (kasser)", farge: "#2f6fb5", d: [4, 4, 6, 10, 15, 20, 5, 19, 28], ved: 2, dy: -66 }], alt: "Linjediagram. Melinnkjøpene faller fra 36 sekker i januar til 12 i september. Kokos, mandler og poteter stiger fra 4 til 28 kasser." }), stor: true, t: "I juli var det fellesferie, og bakeriet var stengt i tre uker." },
     `– Han solgte like mye som før, men han brukte mindre og mindre mel, sier Yosef. – Hva solgte han da?
 
 Svaret står i kassaboka. I januar: brød, rundstykker, wienerbrød. I september: kokosmakroner, mandelkaker og potetsalat i store bøtter. Noen har ringet rundt ordet *mel* på side 212, så hardt at blyanten har gått gjennom papiret.`,

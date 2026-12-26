@@ -20,7 +20,7 @@ På norske kjøkken måler vi i desiliter og skjeer. Målene skal være *strøkn
     `### Hvor mye veier en desiliter?
 
 Vekt er mest nøyaktig, særlig når du baker. Med tabellen kan du regne begge veier.`,
-    { tab: [["1 dl", "gram", "1 dl", "gram"], ["hvetemel", "60", "ris", "80"], ["grovt mel", "55", "linser", "80"], ["havregryn", "40", "makaroni", "45"], ["sukker", "90", "revet ost", "40"], ["melis", "60", "rosiner", "60"], ["potetmel", "70", "kakao", "40"], ["maizena", "50", "smør, olje", "90"], ["sirup", "125", "melk, vann", "100"]], t: "1 ss mel er 10 g, sukker 18 g, smør 15 g og salt 20 g." },
+    { tab: [["1 dl", "gram", "1 dl", "gram"], ["hvetemel", "60", "ris", "80"], ["grovt mel", "55", "linser", "80"], ["havregryn", "40", "makaroni", "45"], ["sukker", "90", "revet ost", "40"], ["melis", "60", "rosiner", "60"], ["potetmel", "70", "kakao", "40"], ["maizena", "50", "smør, olje", "90"], ["sirup", "125", "melk, vann", "100"]], t: "1 ss mel er ca. 10 g, sukker 13 g, smør 14 g og salt 18 g." },
     { eks: "En oppskrift sier 350 g hvetemel og 135 g sukker. Du har bare et desilitermål.", los: ["Mel: $350:60\\approx 5,8$ dl. Mål 6 dl, men hold igjen litt til slutt.", "Sukker: $135:90=1,5$ dl.", "Sjekk om det er rimelig: Omtrent fire ganger så mye mel som sukker i desiliter høres riktig ut for en gjærbakst eller et formbrød."] },
     `### Utenlandske oppskrifter
 

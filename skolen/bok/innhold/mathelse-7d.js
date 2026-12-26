@@ -24,6 +24,10 @@ De har **3 600 kroner** igjen av budsjettet. For de pengene skal de kjøpe reste
     `Kaia leser alltid baksiden først. «Forsiden er skrevet av dem som vil selge», sier hun. «Baksiden er skrevet av loven.»
 
 Det er nesten helt sant. Forsiden *kan* si «Knas til frokost». Baksiden *må* fortelle hva varen inneholder, og reglene for det er strenge.`,
+    { tab: [["Dette kan stå på forsiden", "Dette må stå på pakken"], ["«Knas til frokost»", "alle ingrediensene, etter vekt"], ["et bilde av bær, selv om det er lite av dem", "hvor mange prosent bær det er, når bildet lover bær"], ["«Bestemors oppskrift»", "hvem som har laget varen"], ["«Kilde til fiber» (bare hvis det er nok)", "næringsinnhold per 100 g"], ["en glad bjørn", "allergener, dato og nettovekt"]], t: "Venstre side skal friste. Høyre side skal opplyse." },
+    `Legg merke til linje to. Er det bilde av jordbær foran, må det stå bak hvor mange prosent jordbær det er i. «Med smak av jordbær» er noe annet: Da kan det være uten et eneste bær.
+
+Kaia har en fast vei gjennom pakningen. Først allergenene, så ingredienslista, så tabellen. Det tar henne elleve sekunder. Hun har gjort det siden hun var sju.`,
     { f: F.vare(MUS), t: "En tenkt müsli. Hva er det mest av? Hva er det nest mest av?" },
     `### Fem ting baksiden forteller
 
@@ -67,6 +71,8 @@ Men nettbutikken *vil selge*. Varene øverst kan være betalt plass. Derfor sjek
 
 Å **drøfte** er å legge fram det som taler *for*, og det som taler *mot*, før du bestemmer deg. Fjellgry er ferdig og holder lenge. Den hjemmelagde tar en halvtime, men gir mer fiber. Ingen av delene er «riktig». Det kommer an på hva du trenger. Det viktigste er at den som hører på, kan se hvordan du tenkte.`,
     { feil: "Mange tror at hjemmelaget alltid er sunnere.", rett: "Det kommer an på hva du har i. Laget hadde først dobbelt så mye honning og rosiner. Da ble det 17 g sukker per 100 g. De kuttet begge i to og kom ned i 10. Uten regnearket hadde de aldri merket det." },
+    { f: F.regneark([["Vare", "Gram", "Sukker per 100 g", "Sukker"], ["havregryn", "200", "1", "2"], ["frø", "130", "2", "2,6"], ["rosiner", "60", "65", "39"], ["honning", "40", "80", "32"], ["olje", "22", "0", "0"], ["til sammen", "452", "", "75,6"]], { merk: ["D4"] }), t: "Emres første utgave. I D4 står det =B4*C4/100." },
+    { eks: "Bruk regnearket. Hvor mye sukker er det per 100 g i den første utgaven? Hva skjer når rosiner og honning halveres?", los: ["Første utgave: 75,6 g sukker i 452 g müsli. 75,6 : 452 ≈ 0,167, altså **17 g per 100 g**.", "Halvert: Rosinene gir 19,5 g og honningen 16 g. Med gryn og frø blir det 2 + 2,6 + 19,5 + 16 = 40,1 g.", "Vekten blir 452 − 30 − 20 = 402 g.", "40,1 : 402 ≈ 0,10, altså **10 g per 100 g**. Emre endret bare to ruter, og resten regnet regnearket ut selv."], navn: "Eksempel: én rute, nytt svar" },
     { f: F.oppskrift({ tittel: "Ristet müsli", porsjoner: 8, tid: "10 min + 25 min i ovnen", ovn: "150 °C", voksen: "ved ovnen", bilde: F.mat("havregryn", { b: 150, alt: "En skål med gryn" }), ting: [[5, "dl", "havregryn (200 g)"], [1, "dl", "solsikkefrø (65 g)"], [1, "dl", "gresskarkjerner (65 g)"], [2, "ss", "rapsolje"], [1, "ss", "honning"], [0.5, "ts", "kanel"], [0.5, "dl", "rosiner (30 g)"]], utstyr: ["stekebrett", "bakepapir", "bolle"], steg: ["Sett ovnen på 150 grader. Bland alt unntatt rosinene godt i en bolle.", "Bre blandingen tynt ut på brettet.", "Rist i 25 minutter. Rør om hvert åttende minutt, for kantene blir brune først.", "Ta ut brettet, og bland inn rosinene. Avkjøl helt.", "Hell i et tett glass, og skriv dato på det."], tips: "Holder seg sprø i en måned. Bruk glutenfrie gryn hvis noen har cøliaki." }) },
     "**Slik vet du at den er ferdig:** Den dufter av nøtt og er lys gyllen. Den blir ikke sprø før den er kald.\n\n**Dette lærer müslien deg:** Du er produsent nå. Skriv din egen ingrediensliste etter vekt. Rosinene skal i til slutt. I ovnen ville de blitt harde som småstein."
   ], oppg: [

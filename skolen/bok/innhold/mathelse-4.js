@@ -141,7 +141,6 @@ bok("mathelse-4", { navn: "Mat og helse 4", under: "Matvogna", fag: ["mathelse"]
     "biogass": "Gass som blir laget av matavfall. Den kan brukes i busser og biler.",
     "boaššu": "Plassen innerst i lávvuen, der maten står. Ordet er nordsamisk.",
     "brødskalaen": "Merket på brødposen som viser hvor grovt brødet er.",
-    "bærekraftig": "Når vi bruker naturen slik at det blir nok også til dem som kommer etter oss.",
     "cøliaki": "En sykdom som gjør at tarmen blir skadd av gluten.",
     "dal": "Gryte av linser. Mange i India, Nepal, Pakistan og Bangladesh spiser den ofte.",
     "desiliter (dl)": "Et mål for hvor mye plass noe tar. Ti desiliter er én liter.",
@@ -154,6 +153,7 @@ bok("mathelse-4", { navn: "Mat og helse 4", under: "Matvogna", fag: ["mathelse"]
     "foredling": "Når en råvare blir gjort om til noe nytt, som når melk blir til ost.",
     "gáffevuostá": "Kaffeost. En mild ost som mange har i kaffen. Ordet er nordsamisk.",
     "gáhkku": "Mykt, flatt samisk brød som kan stekes i panne eller på bål. Ordet er nordsamisk.",
+    "gjær": "Bitte små levende celler som lager gass i deigen, så brød og pizza hever.",
     "gluten": "Et stoff i hvete, rug og bygg. Det gjør deigen seig og holder på lufta.",
     "grunnsmaker": "De fem smakene tunga kjenner: søtt, surt, salt, bittert og umami.",
     "halal": "Mat som er tillatt i islam.",
@@ -162,6 +162,7 @@ bok("mathelse-4", { navn: "Mat og helse 4", under: "Matvogna", fag: ["mathelse"]
     "kalsium": "Et stoff i melk og yoghurt som skjelettet og tennene trenger.",
     "kosher": "Mat som er tillatt etter jødiske regler.",
     "kostråd": "Råd om hva det er lurt å spise ofte, og hva vi bør ha av og til.",
+    "kraft": "Vann som har fått smak av grønnsaker, kjøtt eller bein. Brukes i suppe og gryte.",
     "kryddermål (krm)": "Det minste målet på kjøkkenet. Ett kryddermål er 1 milliliter.",
     "lávvu": "Samisk telt med åpning i toppen, der røyken slipper ut. Ordet er nordsamisk.",
     "ledd": "Ett steg i en kjede, for eksempel mølla i kjeden fra korn til brød.",
@@ -172,19 +173,20 @@ bok("mathelse-4", { navn: "Mat og helse 4", under: "Matvogna", fag: ["mathelse"]
     "porsjon": "Så mye mat som passer til én person.",
     "produksjonskjede": "Alle stedene maten er innom på veien fra jord eller hav til bordet.",
     "protein": "Byggesteinene kroppen bruker til muskler og annet. Det er mye av det i fisk, egg, bønner, linser, melk og kjøtt.",
+    "rammen": "Alt rundt måltidet som ikke er mat: bordet, lyset, stemmene og menneskene.",
     "råvare": "Mat som ikke er gjort noe med ennå, som korn, melk og poteter.",
     "Samefolkets dag": "6. februar. Samenes nasjonaldag.",
     "Sápmi": "Området der samene har bodd lenge. Det ligger i Norge, Sverige, Finland og Russland.",
     "sesong": "Den tida på året da en råvare er moden og fersk.",
     "siste forbruksdag": "Siste dag maten er trygg å spise. Etter den skal den ikke spises.",
-    "skjære seg": "Når noe som skulle være glatt, blir til klumper og væske.",
     "småkoke": "Koke rolig, med små bobler.",
     "smake til": "Smake på maten, tenke og rette litt på smaken før den serveres.",
     "smaksløker": "Bitte små knopper på tunga som kjenner smak.",
     "stabbur": "Hus på stolper der folk på gården lagret mat.",
     "syrne": "La maten bli sur på en måte som gjør at den holder seg.",
     "umami": "Den fyldige grunnsmaken i blant annet ost, sopp, tomat og kjøttkraft.",
-    "urfolk": "Et folk som bodde i et område før grensene mellom landene ble laget."
+    "urfolk": "Et folk som bodde i et område før grensene mellom landene ble laget.",
+    "åpent spørsmål": "Et spørsmål som ikke kan besvares med bare ja eller nei."
   } }, () => {
 const { S, st, P, C, E, R, G, TX, scene, sky, sol, boble, fig, klipp, FA, rekt, strek, flate, vri, TL, nr, pil, merkelapp, korn, mat, rett, red, inni, pp, hd, forkle, prat, O, kort, vogn, iluka, kai, ahkku, bilde, tavla, lappen, uker, ark, selvann, hus } = v();
 const skum = (x, y, r = 14, n = 7) => [...Array(n)].map((_, i) => C(x + Math.cos(i * 2.4) * r * (.5 + i / n), y + Math.sin(i * 2.4) * r * (.4 + i / n * .6), r * (.35 + (i % 3) * .16), "#fff", 1.6)).join("");
@@ -200,7 +202,7 @@ const klar4 = () => scene(1000, 540, rekt(0, 0, 1000, 540, "#fff3dc") + rekt(0, 
 return [
 { navn: "Trygt og rent", f: vaske(), laer: ["å vaske hendene så bakteriene blir borte", "hvorfor rått kjøtt skal ligge for seg", "hvilke temperaturer som gjør maten trygg", "hvor maten skal stå i kjøleskapet"],
 inn: [
-  "Dette er både ei lærebok og ei kokebok. Du skal følge klasse 4B i seks uker.\n\n- **Oppskriftene** står i egne rammer. Les alt før du begynner. Rutene kan du krysse av når varen står på benken.\n- Står det **«Sammen med en voksen»**, skal en voksen være på kjøkkenet. Det gjelder kniv, komfyr og ovn.\n- **Spør** alltid om noen ikke tåler noe. Under oppskriftene står det hva du kan bytte.\n- **Kokkens notat** forteller hva du øver på, og hvordan du ser at maten er ferdig.\n- Det er også **en sak** som må løses. Den begynner allerede på neste side.",
+  "Dette er både ei lærebok og ei kokebok. Du skal følge klasse 4B i seks uker.\n\n- **Oppskriftene** står i egne rammer. Les alt før du begynner. Rutene kan du krysse av når varen står på benken.\n- Står det **«Sammen med en voksen»**, skal en voksen være på kjøkkenet. Det gjelder kniv, komfyr og ovn.\n- **Spør** alltid om noen ikke tåler noe. Under oppskriftene står det hva du kan bytte.\n- **Kokkens notat** forteller hva du øver på, og hvordan du ser at maten er ferdig.\n- Det er også **en sak** som må løses. Den begynner med en gang.",
   { f: uker(1), t: "Seks uker til høstmarkedet." },
   { les: "Det som sto under presenningen", f: laana(), tekst: "Om seks uker er det høstmarked på brygga i Havna. Hver klasse skal ha en bod. På lista står det: *Plass 14. Klasse 4B. Ta med egen bod.*\n\n«Vi har ingen bod,» sier Omar.\n\n«Jeg har en,» sier Tordis.\n\nTordis er gammel og har mel på jakka, enda det er lenge siden hun bakte. Bak naustet hennes står noe stort under en blå presenning. Hun drar i et tau. Der står det ei rød vogn med luke, skorstein og flate hjul.\n\n«Den heter Tordis på hjul,» sier hun. «Her sto jeg i tjueto år. Så stengte jeg tidlig en dag i juni, og så ble det aldri til at jeg åpnet igjen. Dere kan låne den hvis dere vasker den.»\n\n«Hva solgte du?» spør Leo.\n\n«Sju retter. Jeg har stekt tusenvis av pannekaker i den luka og aldri smakt en eneste. Jeg tåler ikke egg.» Hun gir nøkkelen til Mira. «Navn glemmer jeg fort. Men jeg glemmer aldri hva folk spiser.»\n\nSå må hun gå. Hun skal til søsteren sin i Vadsø og kommer ikke hjem før den dagen markedet åpner.\n\nPå benken sitter áhkku til Una og strikker. Áhkku betyr bestemor på nordsamisk. Hun ser på vogna over brillene. Lenge. Så teller hun masker igjen." }
 ],
@@ -218,8 +220,8 @@ del: [
   { tab: [["Vask hendene før du …", "Vask hendene etter at du …"], ["lager mat", "har vært på do"], ["spiser", "har nyst eller pusset nesen"], ["dekker på bordet", "har klappet et dyr eller brukt mobilen"], ["", "har tatt i rått kjøtt, rå fisk eller rå egg"]], t: "Når skal hendene vaskes?" },
   { gjor: "Bakterier kan du ikke se. Men kanel kan du se, og den sitter fast i fett akkurat som dem.\n\n1. Gni en halv teskje matolje inn i hendene. Dryss kanel på.\n2. Vask med **bare vann** i 20 sekunder. Se nøye etter. Hvor sitter kanelen?\n3. Vask så med **såpe** etter de seks stegene.\n4. Skriv opp: Hvilke tre steder ble rene sist?\n\nMange finner kanel mellom fingrene, rundt neglene og på tommelen. Det er der du må gni lengst.", navn: "Kanelprøven" },
   "### Rått kjøtt for seg\nRått kjøtt, og særlig kylling, kan ha bakterier vi blir syke av. Når kjøttet blir stekt, dør de. Men salaten skal ikke stekes. Hvis kjøttsaft kommer på salaten, spiser du bakteriene levende.",
-  { f: F.bilde("korshygiene", { navn: true, anim: false }), t: "Øverst flytter bakteriene seg med kniven og fjøla. Nederst er alt holdt for seg." },
   { eks: "Omar skal lage kylling og salat. Han har bare én fjøl og én kniv. I hvilken rekkefølge gjør han det?", los: ["**Hva skal ikke stekes?** Salaten. Den må ikke komme nær rått kjøtt.", "**Først:** Han skyller salaten, kutter den og setter bollen langt unna.", "**Så:** Han kutter kyllingen på den samme fjøla.", "**Til slutt:** Han vasker fjøl, kniv, benk og hender med såpe og varmt vann.", "Salat først, kjøtt sist. Da kan ingenting fra kjøttet havne i salaten."] },
+  { f: F.bilde("korshygiene", { navn: true, anim: false }), t: "Øverst flytter bakteriene seg med kniven og fjøla. Nederst er alt holdt for seg." },
   { feil: "Rå kylling må skylles i vasken før den stekes.", rett: "Nei. Vannet spruter bakteriene ut over benken, kranen og deg. Det er varmen som gjør kyllingen trygg. Frukt og grønnsaker skal du derimot skylle." },
   "### Kluten\nEn klut er våt, lun og full av matrester. Bedre blir det ikke for en bakterie. Bytt klut ofte, gjerne hver dag, og vask den på **60 grader** eller mer. Kluten til gulvet skal aldri brukes på benken.",
   { f: klar4(), t: "Slik ser en klar kokk ut." },

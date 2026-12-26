@@ -96,7 +96,7 @@ Legen hadde et navn på det: **bakerastma**.`,
 
 – Hver dag, sier Tolle. – Brød støver ikke.
 
-Slik er det for de fleste med bakerastma. Rima og Tolle går begge ut når melposen åpnes, men de har *hver sin* grunn:`,
+Slik er det for mange med bakerastma, men ikke for alle. Rima og Tolle går begge ut når melposen åpnes, men de har *hver sin* grunn:`,
     { tab: [["", "Rima", "Tolle"], ["Det heter", "cøliaki", "bakerastma"], ["Problemet er", "gluten i magen og tarmen", "melstøv i lungene"], ["Brødskive?", "nei", "ja"], ["Åpen melpose?", "helst ikke, det legger seg på lepper og mat", "nei"], ["Glutenfritt melstøv?", "ja", "vet ikke, best å la være"]], t: "To mennesker, to grunner." },
     `### Hvorfor skiltet ble hengende
 
@@ -151,15 +151,13 @@ Noen plystrer.`,
     `Disse sidene er laget for å ligge åpne på kjøkkenbenken. Få gjerne melflekker på dem.
 
 ### Mål`,
-    { tab: [["Mål", "Er det samme som"], ["1 krm", "1 ml"], ["1 ts", "5 ml"], ["1 ss", "15 ml = 3 ts"], ["½ dl", "50 ml ≈ 3 ss"], ["1 dl", "100 ml"], ["1 liter", "10 dl"]] },
-    { tab: [["Mål", "Er det samme som"], ["1 kg", "1000 g"], ["1 hg", "100 g"], ["1 pakke tørrgjær", "1 pakke fersk (50 g)"], ["½ egg", "≈ 2 ss sammenvispet"], ["1 fedd hvitløk", "≈ 1 ts hakket"], ["1 klype", "det du får mellom to fingre"]] },
+    { tab: [["Mål", "Det er", "Mål", "Det er"], ["1 krm", "1 ml", "1 kg", "1000 g"], ["1 ts", "5 ml", "1 hg", "100 g"], ["1 ss", "15 ml = 3 ts", "1 pakke tørrgjær", "50 g fersk gjær"], ["½ dl", "50 ml ≈ 3 ss", "½ egg", "≈ 2 ss, visp først"], ["1 dl", "100 ml", "1 fedd hvitløk", "≈ 1 ts hakket"], ["1 liter", "10 dl", "1 klype", "mellom to fingre"]] },
     `### Hva veier én desiliter?`,
     { tab: [["Vare", "1 dl", "Vare", "1 dl"], ["vann, melk", "100 g", "havregryn", "40 g"], ["hvetemel", "60 g", "ris", "80 g"], ["sammalt mel, grovt", "55 g", "tørre linser", "80 g"], ["sukker", "90 g", "rosiner", "60 g"], ["melis", "60 g", "kakao", "40 g"], ["smeltet smør, olje", "90 g", "revet ost", "40 g"], ["sirup, syltetøy", "125 g", "maisstivelse", "50 g"]], t: "Omtrentlige tall. Bruk vekt når det må være nøyaktig." },
     `### Så lenge koker det`,
     { tab: [["Mat", "Tid fra det koker"], ["hele poteter", "20–25 min"], ["poteter i små terninger", "10–12 min"], ["gulrot i skiver", "5–8 min"], ["brokkoli i buketter", "3–4 min"], ["ris (1 del ris, 2 deler vann)", "ca. 20 min"], ["pasta", "se på pakka, ofte 8–12 min"], ["røde linser", "10–20 min"], ["grønne linser", "20–25 min"], ["egg, bløtkokt", "5–6 min"], ["egg, smilende", "6–7 min"], ["egg, hardkokt", "ca. 10 min"]] },
     `### Varme`,
-    { tab: [["Mat i ovnen", "Grader"], ["frøknekkebrød", "150"], ["kaker i form", "175"], ["fisk", "180–200"], ["fiskepinner, gratenger", "200–220"], ["boller", "225"], ["scones", "230"], ["pizza", "250"]], t: "Over- og undervarme. Med varmluft tar du ofte 20 grader mindre." },
-    { tab: [["Midt i maten", "Grader"], ["kylling og annen fugl", "75"], ["kjøttdeig og farse", "75"], ["rester som varmes", "75"], ["grovt brød", "ca. 96"], ["varm mat på buffé", "over 60"], ["kjøleskapet", "4 eller lavere"], ["fryseren", "−18"]], t: "Mål i den tykkeste delen." },
+    { tab: [["I ovnen", "Grader", "Midt i maten", "Grader"], ["frøknekkebrød", "150", "kylling og annen fugl", "75"], ["kaker i form", "175", "kjøttdeig og farse", "75"], ["fisk", "180–200", "rester som varmes", "75"], ["fiskepinner, gratenger", "200–220", "grovt brød", "ca. 96"], ["boller", "225", "varm mat på buffé", "over 60"], ["scones", "230", "kjøleskapet", "4 eller lavere"], ["pizza", "250", "fryseren", "−18"]], t: "Over- og undervarme. Med varmluft tar du ofte 20 grader mindre. Mål i den tykkeste delen." },
     `### Så lenge holder det`,
     { tab: [["Mat", "Kjøleskap", "Fryser"], ["rester av middag", "2–4 dager", "2–3 måneder"], ["kokt ris", "1–2 dager", "1–2 måneder"], ["rå kjøttdeig", "til siste forbruksdag", "2–3 måneder"], ["rå fisk", "1–2 dager", "2–6 måneder"], ["brød", "(bruk brødboks)", "2–3 måneder"], ["egg", "se, lukt og smak etter «best før»", "uten skall, 6 måneder"], ["hummus", "3–4 dager", "2–3 måneder"], ["syltetøy med lite sukker", "ca. 2 uker", "6–12 måneder"], ["eplemos", "ca. 1 uke", "12 måneder"]], t: "Gjelder når maten er kjølt fort og står tett." },
     `### Bytter når noen ikke tåler noe`,

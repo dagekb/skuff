@@ -32,7 +32,7 @@ Fersk torsk er omtrent 80 prosent vann. Henger du den opp i kald vind fra februa
 
 ### Salting: bind vannet
 
-Salt trekker vann ut av maten og binder det som er igjen, så mikrobene ikke får tak i det. **Klippfisk** er torsk som både er saltet og tørket. Før ble den lagt ut på flate berg ved sjøen, på *klippene*. Hver kveld måtte folk samle den i stabler og dekke den til. I Kristiansund begynte de med dette i 1691, og byen ble rik på det.`,
+Salt trekker vann ut av maten og binder det som er igjen, så mikrobene ikke får tak i det. **Klippfisk** er torsk som både er saltet og tørket. Før ble den lagt ut på flate berg ved sjøen, på *klippene*. Hver kveld måtte folk samle den i stabler og dekke den til. Ved Kristiansund begynte de med dette rundt 1691, og senere ble byen rik på det.`,
     { rad: [{ f: F.bilde("torkfisk", { navn: ["hjell", "fisk", "sol", "vind"] }), t: "**Tørrfisk:** bare vind og tid." }, { f: F.bilde("salting", { navn: true }), t: "**Salting:** Fenalår er lammelår som er saltet og hengt til tørk." }] },
     `**Fenalår** ligger i salt i omtrent en uke og henger så luftig i to til fire måneder. Slik mat kaller vi **spekemat**.
 
@@ -70,6 +70,7 @@ Klippfisk må få vannet sitt igjen før du kan spise den. Det heter å **vanne 
 Sukker binder vann, akkurat slik salt gjør. Når bær kokes med sukker, dør de fleste mikrobene i varmen, og nye får det vanskelig. Med *mye* sukker holder syltetøyet i måneder på et kjølig sted. Med *lite* sukker må det i kjøleskap eller fryser.
 
 Rene glass er like viktig som sukkeret. Vask dem i varmt såpevann, skyll dem, og varm dem i ovnen på 120 grader i 15 minutter. Et kaldt glass kan sprekke når det får varmt syltetøy i seg.`,
+    { f: F.bilde("sylting", { navn: true, maks: 430 }), t: "Seks steg, fra bær til kjeller." },
     O({ tittel: "Bringebærsyltetøy på et kvarter", porsjoner: 3, enhet: "små glass", tid: "15 min + avkjøling", voksen: "ved komfyren og med glassene", bilde: F.mat("syltetoy", { b: 130 }), ting: [[500, "g", "bringebær, friske eller frosne"], [150, "g", "sukker"], [1, "ss", "sitronsaft"]], utstyr: ["vid kjele", "sleiv", "øse", "tre rene, varme glass med lokk", "liten tallerken fra fryseren"], steg: ["Kok opp bærene på middels varme. Rør hele tida, så de ikke svir seg.", "Rør inn sukker og sitronsaft. Kok uten lokk i 8–10 minutter.", "Ta en dråpe på den kalde tallerkenen. Dra en finger gjennom. Holder streken seg, er det tykt nok.", "Fyll i glassene, helt opp til en halv centimeter fra kanten. Sett på lokket.", "Skriv innhold og dato. La det bli kaldt, og sett det i kjøleskapet."], tips: "Dette har lite sukker. Det holder i omtrent to uker i kjøleskapet og et halvt år i fryseren. Ser du mugg, kaster du **hele** glasset." }),
     { regel: "Kokende syltetøy er varmere enn kokende vann, og det *klistrer* seg fast til huden. Bruk lang sleiv og lange ermer, og la en voksen helle.", navn: "Pass på" },
     `**Saft** lages også av bær og sukker. I en saftkoker stiger dampen opp gjennom bærene og trekker safta ut.
@@ -104,7 +105,7 @@ Olaugs kjeller merket ingenting.`,
     { grad: 4, sp: "To poser jordbær har tint. I den ene er bærene hele. I den andre flyter de i rød saft. Hva kan ha skjedd med dem i fryseren?", linjer: 3, svar: "Den andre posen frøs sakte, kanskje fordi den var stor og tykk. Da ble iskrystallene store og rev hull i cellene, og saften rant ut. Den første ble fryst fort og flatt." },
     { grad: 5, sp: "Sett opp en tabell med fem måter å konservere på. Skriv hva hver av dem gjør med mikrobene, og én matvare til hver. Hvilken bruker minst strøm?", linjer: 7, svar: "For eksempel: tørking (tar vannet, tørrfisk), salting (binder vannet, klippfisk), sukker og koking (dreper mange og binder vannet, syltetøy), syre (for surt, syltet agurk), frysing (stopper dem, erter). Tørking i vind og salting bruker nesten ikke strøm. Frysing bruker strøm hele året." }
   ] },
-  { navn: "Mat fra Sápmi", ferd: ["mh6-samisk"], km: "KM13632 KM13633", antall: [1, 1, 2, 1, 1], inn: [
+  { navn: "Mat fra Sápmi", ferd: ["mh6-samisk"], km: "KM13632 KM13633", antall: [1, 1, 0, 1, 1], inn: [
     { f: postkort(F.kjedesteg("reinsamling"), "Kautokeino", "Torsdag 1. oktober", ["Hei fra áhkku! I går var vi ved gjerdet og", "så på reinen. I dag koker vi bidos, og jeg", "har stekt 15 gáhkku på bål. Tre er igjen.", "Åpningsdagen: Rima kan spise bidos!", "Hilsen Márjá"]), stor: true },
     `Samene er et **urfolk**. Området der samene har levd fra gammelt av, heter **Sápmi**, og det strekker seg over deler av Norge, Sverige, Finland og Russland. Det finnes ikke *én* samisk mat. På vidda har reinen vært viktigst, langs fjordene fisken, og i innlandet lenger sør både rein, elg, fisk og bær.
 
@@ -113,7 +114,7 @@ De fleste samer lever ikke av reindrift. Márjá spiser taco på fredager, som r
 ### Hele dyret
 
 Om høsten samles reinen, og noen av dyrene slaktes. Det er tradisjon å bruke **alt**. Kjøttet blir mat. Beina gir kraft og marg. Blodet kan bli til pannekaker. Skinnet blir til sko og klær. Håndverket heter **duodji** på nordsamisk. Det handler om å ikke sløse, og om respekt for dyret.`,
-    { f: F.bilde("reinvei", { navn: true, maks: 500 }), stor: true, t: "Fra vidda til tallerkenen." },
+    { f: F.bilde("reinvei", { navn: true, maks: 470 }), t: "Fra vidda til tallerkenen." },
     `### Kunnskap om vind og røyk
 
 Seint på vinteren er lufta på vidda kald og tørr. Da **tørkes** reinkjøtt ute, høyt oppe der dyr ikke når det. Tørket kjøtt veier lite og gir mye kraft på tur.
@@ -139,6 +140,8 @@ Bidos er festmat. Den kokes til bryllup, konfirmasjon og **Samefolkets dag 6. fe
   ], oppg: [
     { grad: 1, sp: "Skriv hva ordene betyr: a) duodji b) árran c) gáhkku", svar: "a) samisk håndverk b) ildstedet i lávvuen c) samisk brød stekt på stein, i panne eller ved bål" },
     { grad: 2, sp: "Nevn fire ting som kan lages av reinen når hele dyret blir brukt.", svar: "For eksempel mat av kjøttet, kraft og marg av beina, pannekaker av blodet, og sko eller klær av skinnet." },
+    { grad: 3, sp: "Hører maten mest til *sjøsamisk* matkultur eller til *reindrift*? Tørket fisk, bidos, suppe med rognboller, suovas, kokt torsk, tørket reinkjøtt.", linjer: 3, svar: "Sjøsamisk: tørket fisk, suppe med rognboller og kokt torsk. Reindrift: bidos, suovas og tørket reinkjøtt." },
+    { grad: 3, sp: "Áhkku skal steke 45 gáhkku til et bryllup. Oppskriften gir 15. a) Hvor mye av hvert mel trenger hun? b) Hvor mye melk?", linjer: 2, svar: "Hun ganger med 3. a) 3 · 325 g = 975 g hvetemel og 975 g sammalt mel. b) 3 · 5 dl = 15 dl, altså 1 ½ liter." },
     { grad: 4, sp: "Noen sier: «Samer spiser reinkjøtt hver dag.» Skriv et svar som er riktig og høflig. Bruk det du har lest.", linjer: 4, svar: "Det stemmer ikke. Samer bor mange steder og spiser ulikt. Langs kysten har fisk vært viktigst, og de fleste samer driver ikke med rein. Mange lager tradisjonsmat som bidos til fest og spiser taco og pasta ellers, slik andre gjør." },
     { grad: 5, sp: "Velg én samisk måte å ta vare på mat på og én fra kysten av Norge. Sammenlign dem: råvare, metode, årstid og hva som skjer med mikrobene.", linjer: 6, svar: "For eksempel tørket reinkjøtt og tørrfisk: ulik råvare, men samme metode. Begge henger høyt i kald, tørr vind seint på vinteren. Kulden stopper mikrobene mens vannet forsvinner. Eller suovas og røykelaks: Begge blir saltet og røykt, så overflaten tørker og røyken hemmer mikrobene." }
   ] },
@@ -182,7 +185,7 @@ Når noe skal feires, kommer den beste maten fram.`,
 ### Bollene er bereist
 
 Kardemommen i skolebollen vokser i India. Kanelen kommer fra trær i Sør-Asia, og kokosen fra kysten i tropiske land. Krydder har reist med karavaner og skip i tusenvis av år. Uten dem hadde den norske bakeren hatt lite å lokke med.`,
-    { f: F.bilde("krydderveien", { navn: true }), stor: true, t: "Veiene krydderet tok." },
+    { f: F.bilde("krydderveien", { navn: true }), stor: true, t: "Krydder på et marked. Mye av dette har reist langt." },
     { gjor: "**Du trenger:** 1 ts hele spisskummenfrø eller kardemommekapsler, en tørr panne og en morter. En voksen er med ved komfyren.\n\n1. Lukt på krydderet slik det er.\n2. Rist det i panna på middels varme i 1–2 minutter. Rør hele tida. Lukt igjen.\n3. Støt det i morteren. Lukt en tredje gang.\n4. Gi lukten poeng fra 1 til 5 hver gang.\n\n**Hvorfor?** Duften sitter i oljer inne i krydderet. Varme og støting slipper dem ut. Derfor freser vi krydder i litt olje før resten går i gryta.", navn: "Forsøk: vekk krydderet" },
     `### To skiver til
 
@@ -201,6 +204,6 @@ Rima ser på Márjá. Márjá ser på Rima. *Han tåler brød.* Rima rynker pann
     { grad: 5, sp: "Dere skal ha smaksbord for seks: én spiser halal, én er veganer, én har cøliaki, én er allergisk mot melk, og to spiser alt. Sett opp fire retter så alle kan spise minst tre av dem. Begrunn valget.", linjer: 7, svar: "For eksempel: Kikertgryte med ris (alle seks). Hummus med grønnsaksstaver (alle seks, men sjekk sesam). Fruktsalat (alle seks). Ovnslaks med potet (ikke veganeren). Ikke svin, alkohol eller gelatin. Bruk glutenfri buljong, og ha egne skjeer til hver rett." }
   ] }
   ],
-  sam: ["Mikrober trenger **vann, varme, næring og tid**. Konservering tar bort minst én av dem.", "**Tørrfisk** er bare tørket. **Klippfisk** er saltet og tørket. Røyking tørker utenpå og hemmer mikrober.", "**Sukker** binder vann, **syre** gjør det surt, og **kulde** stopper mikrobene uten å drepe dem.", "Raking, graving og speking overlater vi til voksne som kan det.", "Samisk matkultur bygger på å bruke hele dyret, på fisk ved kysten og på tørking og røyking. **Bidos** og **gáhkku** er levende mattradisjoner.", "Brød, spisemåter og høytidsmat er ulike fra sted til sted. Ingen er finere enn andre.", "**Spør, ikke gjett**, når du skal lage mat til andre."] }
+  sam: ["Mikrober trenger **vann, varme, næring og tid**. Konservering tar bort minst én av dem.", "**Tørrfisk** er bare tørket. **Klippfisk** er saltet og tørket. Røyking tørker utenpå og hemmer mikrober.", "**Sukker** binder vann, **syre** gjør det surt, og **kulde** stopper mikrobene uten å drepe dem.", "Raking, graving og speking overlater vi til voksne som kan det.", "Samisk matkultur bygger på å bruke hele dyret, på fisk ved kysten og på tørking og røyking. **Bidos** og **gáhkku** er levende mattradisjoner.", "Brød, spisemåter og høytidsmat er ulike fra sted til sted. Ingen er finere enn andre.", "**Spør, ikke gjett**, når du skal lage mat til andre."], samf: F.bilde("konservering", { navn: true, maks: 400 }) }
 ]);
 }

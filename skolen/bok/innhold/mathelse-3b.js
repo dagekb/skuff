@@ -1,5 +1,5 @@
 /* Mat og helse 3, kapittel 2: Mål, les og lag (oktober og november). Spor 2: ett stykke som ble fisket opp igjen, altså ikke noe som smelter. */
-BOKER["mathelse-3"].mer = [...(BOKER["mathelse-3"].mer || []), () => { const { S, P, C, E, R, G, TX, hode, katt, sild, tre, boka, kake, ark, spor, bilde, kort, rute, serie, scene, merke, gjest, flaskeb, smaker, hel, strek, flate, rekt, vri, mat, rett, red, M, inni, O, kobl, rader, VG, X, rut, bolle, stro, straale, haand, kjele, glass, gaffel, gryn, ret, fatet, OPP, oppskrift, kjelem, dryss, boblene, utse, pp, siden, tavla, vindu, utsikt, rommet, benk, bordet, kokeboka, gryta } = BOKER["mathelse-3"].v();
+BOKER["mathelse-3"].mer = [...(BOKER["mathelse-3"].mer || []), () => { const { S, P, C, E, R, G, TX, hode, katt, sild, tre, boka, kake, ark, spor, bilde, kort, rute, serie, scene, lav, merke, gjest, flaskeb, smaker, hel, strek, flate, rekt, vri, mat, rett, red, M, inni, O, kobl, rader, VG, X, rut, bolle, stro, straale, haand, kjele, glass, gaffel, gryn, ret, fatet, OPP, oppskrift, kjelem, dryss, boblene, utse, pp, siden, tavla, vindu, utsikt, rommet, benk, bordet, kokeboka, gryta } = BOKER["mathelse-3"].v();
 const steg = (id, nr) => () => F.bildesteg(id, nr);
 Object.assign(OPP, {
   grot: { navn: "Havregrøt", kap: "2A", bilde: () => F.rett("havregrot"), o: { porsjoner: 4, tid: "10 min", voksen: "ved komfyren", ting: [[3, "dl", "havregryn"], [9, "dl", "vann"], [.5, "ts", "salt"], "På toppen", ["", "", "frukt, bær eller kanel"]], utstyr: ["kjele", "sleiv", "dl-mål", "teskje"] },
@@ -92,18 +92,17 @@ return [
     { f: F.bilde("heving", { navn: true }), t: "Bobler kan komme på flere måter. I brød er det oftest gjær som gjør jobben." },
     "Gjæren vil ha det lunt. Er vannet iskaldt, jobber den sakte. Er vannet for varmt, **dør** den. Lunkent vann, omtrent **37 grader**, er best. Det er like varmt som kroppen din, så kjenn på det med håndleddet. Kjennes det verken varmt eller kaldt, er det riktig.",
     { gjor: "**Du trenger:** tre små flasker, tre ballonger, 3 ts tørrgjær, 2 ss sukker og vann.\n\n1. Ha 1 ts gjær i hver flaske.\n2. Flaske 1 får 1 dl **kaldt** vann og 1 ss **sukker**. Flaske 2 får 1 dl **lunkent** vann uten sukker. Flaske 3 får 1 dl **lunkent** vann og 1 ss **sukker**.\n3. Rist lett. Tre en ballong over hver åpning.\n4. Se på dem etter 15, 30 og 60 minutter.\n\nHva tror du skjer? Skriv det ned **før** du ser på bildet.", navn: "Prøv selv: ballongen som blåser seg opp" },
-    { linjer: 2 },
     { f: gjarforsok(), t: "Etter en time. Gjæren i flaske 2 hadde nesten ingenting å spise." },
     "### Elt, så gassen blir inne\nDet hjelper ikke med gass hvis den lekker ut. Derfor **elter** vi: klem deigen ut, brett den, og snu. Gjør det om igjen i 10 til 15 minutter. Melet har et stoff som blir til et seigt nett når du elter. Nettet heter **gluten**, og det holder på gassen som en ballong.",
-    { f: F.bilde("gluten"), t: "Først ligger trådene hulter til bulter. Etter eltingen er de blitt et nett." },
+    { f: lav(F.bilde("gluten"), 60), t: "Først ligger trådene hulter til bulter. Etter eltingen er de blitt et nett." },
     { regel: "**Bland, elt, hev, form, hev igjen, stek.**\nNår du former, klemmer du ut litt gass. Derfor må deigen heve en gang til.", navn: "Seks steg fra mel til bakst" },
     { sim: "hevedeig", o: { temp: 37, min: 60 }, t: "Deigen etter en time i lunt vær. Den er omtrent dobbelt så stor." },
     "### Bakerens to hemmelige prøver\n**Fingerprøven:** Trykk forsiktig på deigen. Kommer gropa *sakte* tilbake, har den hevet nok.\n\n**Bankeprøven:** Når bakverket er stekt, banker en voksen på undersiden. Høres det **hult** ut, som ei lita tromme, er det ferdig.",
     { f: gropa(), t: "Fingerprøven. Spretter gropa tilbake med en gang, må deigen heve mer." },
-    { f: gjest("borghild", "Hilsen en baker på ferie. Jeg våknet\nklokka fire likevel, så jeg bakte\nfrokost til hele huset."), t: "" },
     { f: oppskrift("rundstykker"), stor: true },
     { regel: "Rundstykkene er ferdige når de er **gylne på toppen** og låter **hult** når dere banker under. La dem avkjøle på ei rist, ellers blir bunnen klissete.", navn: "Slik vet du at de er ferdige" },
     { tab: [["Gikk det galt?", "Hva skjedde?", "Neste gang"], ["De hevet ikke", "For varmt vann, eller gammel gjær", "Kjenn på vannet med håndleddet"], ["De ble harde som steiner", "For mye mel", "Mål med flat topp"], ["De ble flate", "Hevet for kort, eller for lite eltet", "Bruk fingerprøven"], ["Mørke ute, rå inni", "For varm ovn", "Lavere varme og litt lengre tid"]], t: "Feilsøking for rundstykker." },
+    { f: gjest("borghild", "Hilsen en baker på ferie. Jeg våknet\nklokka fire likevel, så jeg bakte\nfrokost til hele huset."), t: "" },
     { regel: "Strø på frø før steking. Bytt 1 dl av melet med havregryn. For den som ikke tåler gluten, bruker dere en glutenfri melblanding og følger oppskriften på pakka.", navn: "Bytt og varier" }
   ], oppg: [
     O(2, "Sett stegene i riktig rekkefølge. Skriv 1 til 6.", kort([3, 6, 1, 4, 2, 5].map(n => [() => inni(F.bildesteg("deigsteg", n), -122, -98, 244, 196), ""]), { h: 280, kol: 3, rute: true, bs: 1 }), "3, 6, 1, 4, 2, 5. Rekkefølgen er bland, elt, hev, form, hev igjen, stek.", { bred: true }),

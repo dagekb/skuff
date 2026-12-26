@@ -39,12 +39,12 @@ return [
     "### Fem håndfuller\nDu har kanskje hørt om **fem om dagen**. Det betyr minst fem håndfuller frukt, bær og grønnsaker. Bruk **din egen hånd** til å måle. Da får små folk små porsjoner og store folk store.",
     { f: haandfull(), t: "Én dag, fem håndfuller. Poteter er god mat, men de teller ikke her. De hører sammen med ris og pasta." },
     { feil: "Kake er dårlig mat, så den må man aldri spise.", rett: "Ingen mat er slem. Det som betyr mest, er det du spiser **oftest**. Kake smaker best når det er noe å feire.", navn: "Er kake forbudt?" },
-    { gjor: "**Du trenger:** ark og fargeblyanter.\n\n1. Tegn sju ruter, én for hver dag.\n2. Hver kveld fargelegger du en prikk for hver farge frukt og grønt du har spist den dagen: rød, oransje, gul, grønn, blå, hvit.\n3. Se på arket etter en uke. Hvilken farge mangler? Finn på noe godt i den fargen.", navn: "Prøv selv: regnbueuka" },
-    { f: gjest("isak", "Hilsen brubyggerne på vestsiden.\nVi var førti mann, og ingen ble\nsultne av denne."), t: "" },
     { f: oppskrift("linser"), stor: true },
     { regel: "Gryta er ferdig når linsene er **helt myke og nesten har løst seg opp**. Den tykner mens den står. Er den for tykk, har du i litt vann.", navn: "Slik vet du at den er ferdig" },
     { tab: [["Gikk det galt?", "Prøv dette"], ["Den brant seg i bunnen", "Rør oftere, og bruk lavere varme"], ["Den er tynn", "Ta av lokket, og kok 5 minutter til"], ["Den er litt for sterk", "Ha en skje yoghurt på toppen"]], t: "Feilsøking for linsegryte." },
-    { regel: "Lag tallerkenen til Borghild: linsegryte med **ris eller grovt brød**, og mye grønt ved siden av. Røde linser trenger ikke ligge i vann først. Mange i India spiser en slik rett nesten hver dag og kaller den **dal**.", navn: "Bytt og varier" }
+    { regel: "Lag tallerkenen til Borghild: linsegryte med **ris eller grovt brød**, og mye grønt ved siden av. Røde linser trenger ikke ligge i vann først. Mange i India spiser en slik rett nesten hver dag og kaller den **dal**.", navn: "Bytt og varier" },
+    { f: gjest("isak", "Hilsen brubyggerne på vestsiden.\nVi var førti mann, og ingen ble\nsultne av denne."), t: "" },
+    { gjor: "**Du trenger:** ark og fargeblyanter.\n\n1. Tegn sju ruter, én for hver dag.\n2. Hver kveld fargelegger du en prikk for hver farge frukt og grønt du har spist den dagen: rød, oransje, gul, grønn, blå, hvit.\n3. Se på arket etter en uke. Hvilken farge mangler? Finn på noe godt i den fargen.", navn: "Prøv selv: regnbueuka" },
   ], oppg: [
     O(1, "Hvor på tallerkenen hører maten til? Skriv **grønt**, **korn eller potet** eller **protein** under.", kort([[M("ris"), "____________"], [M("brokkoli"), "____________"], [M("egg"), "____________"], [M("linser"), "____________"]], { h: 230 }), "Ris: korn eller potet. Brokkoli: grønt. Egg: protein. Linser: protein.", { bred: true }),
     O(1, "Hva er best mot tørst? Hvilket råd sier det?", "", "Vann. Det er råd nummer 7."),
@@ -65,12 +65,12 @@ return [
     { sim: "grovhetssim", o: { korn: 60 }, t: "Seks deler sammalt mel og fire deler hvitt." },
     { f: lureri(), t: "Tre ting som kan lure deg i brødhylla." },
     { regel: "Se ikke på fargen. **Se på merket.**", navn: "Brødregelen" },
-    { visste: "Grovt er mer enn brød. Havregryn, fullkornspasta, byggryn og popkorn er også laget av hele kornet." },
-    { f: gjest("nora", "Hilsen to speidere. Vi hadde denne\ni sekken i fem dager. Den var like\nsprø den siste dagen."), t: "" },
     { f: oppskrift("knekkebrod"), stor: true },
     { regel: "Knekkebrødene er ferdige når de er **tørre og sprø tvers gjennom**. Knekk ett. Bøyer det seg, trenger de 10 minutter til. La dem ligge på rist til de er helt kalde.", navn: "Slik vet du at de er ferdige" },
     { tab: [["Gikk det galt?", "Prøv dette"], ["Myke i midten", "Smør røra tynnere ut, og stek lenger"], ["Brente i kanten", "Kanten var tynnest. Gjør den litt tykkere"], ["De falt fra hverandre", "La røra stå i 10 minutter, så frøene binder"]], t: "Feilsøking for knekkebrød." },
-    { regel: "Er noen allergiske mot sesam, bytter dere med mer solsikkefrø. Strø på litt grovt salt eller karve før steking. I en tett boks holder de seg sprø i flere uker.", navn: "Bytt og varier" }
+    { regel: "Er noen allergiske mot sesam, bytter dere med mer solsikkefrø. Strø på litt grovt salt eller karve før steking. I en tett boks holder de seg sprø i flere uker.", navn: "Bytt og varier" },
+    { visste: "Grovt er mer enn brød. Havregryn, fullkornspasta, byggryn og popkorn er også laget av hele kornet." },
+    { f: gjest("nora", "Hilsen to speidere. Vi hadde denne\ni sekken i fem dager. Den var like\nsprø den siste dagen."), t: "" },
   ], oppg: [
     O(1, "Hvor mange felt er fylt? Fargelegg merkene.\n**fint** 1 felt · **halvgrovt** 2 felt · **grovt** 3 felt · **ekstra grovt** 4 felt", ark(1000, 290, ["fint", "halvgrovt", "grovt", "ekstra grovt"].map((t, i) => { const x = 125 + i * 250; return C(x, 118, 90, "#fff", 4) + strek(`M${x} 28V208M${x - 90} 118H${x + 90}`, S, 4) + TX(x, 262, t, { s: 32 }); }).join(""), "Fire tomme brødmerker med fire felt hver"), "Ett, to, tre og fire felt.", { bred: true }),
     O(2, "Hvilke av disse er laget av hele kornet? Sett ring rundt.", kort([[M("havregryn"), "havregryn"], [M("loff"), "loff"], [M("fullkornspasta"), "fullkorns-\npasta"], [M("ris"), "hvit ris"], [M("grovbrod"), "grovbrød"]], { h: 240 }), "Havregryn, fullkornspasta og grovbrød."),

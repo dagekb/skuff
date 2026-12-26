@@ -97,7 +97,68 @@ const sjekk = (navn, ferdig, varier, galt) => ({ regel: `**Ferdig når:** ${ferd
 const kort = o => ({ f: F.oppskrift(o), stor: true });
 const V = { S, PET, TEGL, OKER, SALV, GRA, PAPIR, LYS, BLEKK, TRE, SAND, SERIF, P, C, E, R, G, TX, strek, pil, fig, inn, seri, mat, rett, verk, kr, kl, KRAV, GRYTE, REGN, INNT, BRUKT, HUS, gata, bordplan, kort200, tidsplan, liggende, profil, flyt, linje, lapper, ruter, sjekk, kort };
 
-/*ORD0*/const ORD = {};/*ORD1*/
+/*ORD0*/const ORD = {
+  "allergen": "stoff i mat som kan gi allergi; fjorten av dem skal alltid framheves i ingredienslista",
+  "allergi": "at kroppens forsvar reagerer på noe ufarlig i maten; kan være livsfarlig selv ved små mengder",
+  "anslag": "et tall som er beregnet så godt det går, men ikke målt nøyaktig",
+  "artsmangfold": "hvor mange ulike arter av dyr, planter og andre levende ting det er på et sted",
+  "bacalao": "gryte av klippfisk, potet, løk, tomat og olje; på spansk betyr ordet torsk",
+  "bekreftelsesfellen": "at vi legger merke til det som støtter det vi tror, og overser resten",
+  "belgvekster": "linser, bønner, erter og kikerter; frø som vokser i en belg",
+  "berbere": "krydderblanding med chili fra Etiopia og Eritrea",
+  "beredskap": "å være forberedt på at noe går galt, for eksempel at strømmen blir borte",
+  "bidos": "samisk festmat: reinkjøtt som koker lenge i egen kraft, ofte med potet og gulrot",
+  "bindevev": "det seige som holder muskelfibrene sammen i kjøtt; blir til gelatin når det koker lenge",
+  "blindtest": "smakstest der de som smaker, ikke vet hva som er hva",
+  "bruning": "at overflaten får farge og ny smak når den er tørr og varmere enn omtrent 140 °C",
+  "cøliaki": "sykdom der gluten skader tarmen; behandles med glutenfri mat hele livet",
+  "CO₂-ekvivalenter": "felles mål for klimagasser, der alle gassene er regnet om til den varmen CO₂ ville gitt",
+  "duodji": "samisk håndverk og kunsthåndverk (nordsamisk)",
+  "emulsjon": "blanding av fett og vann som holder sammen, for eksempel majones",
+  "enhetspris": "hva varen koster per kilo, liter eller stykk",
+  "faktor": "tallet du ganger mengdene med: nye porsjoner delt på porsjonene i oppskriften",
+  "faresonen": "mellom 8 og 60 °C, der bakterier i mat formerer seg raskt",
+  "flaskehals": "det i en plan som går saktest og bestemmer hvor lang tid alt tar",
+  "forbruker": "den som kjøper eller bruker en vare",
+  "fornorsking": "politikken som presset samer, kvener og andre til å legge bort språk og kultur",
+  "gáffevuostá": "mild ost som legges i kaffen (nordsamisk)",
+  "gáhkku": "mykt, samisk brød stekt i panne, på takke eller ved ildstedet (nordsamisk)",
+  "grønnvasking": "å få noe til å virke mer miljøvennlig enn det er",
+  "hallusinere": "når en KI-tjeneste finner på noe og skriver det som om det var sant",
+  "hāngī": "maorisk måte å lage mat på varme steiner i en grop i jorda",
+  "høykasse": "isolert kasse eller dyne der en kokende gryte blir ferdig uten mer strøm",
+  "identitet": "det vi opplever som oss selv, og som andre kjenner oss igjen på",
+  "injera": "stort, surt og mykt flatbrød av teff, vanlig i Etiopia og Eritrea",
+  "kantsone": "stripe med planter mellom åker og vann; fanger jord og næring",
+  "klimaavtrykk": "alle klimagassene en vare har gitt fra jord til bord",
+  "klippfisk": "fisk som er saltet og så tørket",
+  "kokegrop": "grop i jorda der mat blir stekt på varme steiner under torv og jord",
+  "kontrollgruppe": "de i et forsøk som ikke får det som testes, så man har noe å sammenligne med",
+  "kostråd": "myndighetenes råd om hva slags mat folk bør spise mest og minst av",
+  "kritisk punkt": "det siste stedet i oppskriften der en fare kan stoppes",
+  "kryssmitte": "at bakterier flyttes fra rå mat til ferdig mat, for eksempel med en kniv",
+  "laktoseintoleranse": "at tarmen ikke bryter ned melkesukker; gir vondt i magen, men er ikke farlig",
+  "loddtrekning": "å la tilfeldigheten bestemme hvem som havner i hvilken gruppe i et forsøk",
+  "matsikkerhet": "at alle, hele tiden, har tilgang til nok, trygg og næringsrik mat",
+  "matsvinn": "mat som kunne vært spist, men som blir kastet",
+  "mattrygghet": "at maten ikke gjør oss syke",
+  "overgjødsling": "at for mye næring havner i vann, så algene tar over og oksygenet blir brukt opp",
+  "placebo": "behandling uten virkestoff, brukt for å sammenligne i forsøk",
+  "samvariasjon": "at to ting endrer seg i takt, uten at den ene nødvendigvis er årsaken til den andre",
+  "selvforsyning": "hvor mye av maten vi spiser, som er laget i landet selv, oftest målt i energi",
+  "språkmodell": "dataprogram som lager tekst ved å regne ut hvilke ord som pleier å følge etter hverandre",
+  "standpunktkarakter": "karakteren som viser hva du kan ved slutten av opplæringen i faget",
+  "stivelse": "karbohydrat i korn og potet som binder væske når det varmes opp",
+  "teff": "glutenfritt korn med svært små frø, dyrket i Etiopia og Eritrea",
+  "TONE": "huskeord for å vurdere kilder: troverdighet, objektivitet, nøyaktighet og egnethet",
+  "tredje faktor": "noe skjult som påvirker to ting, så det ser ut som om den ene gir den andre",
+  "trekanttest": "smakstest med tre prøver der to er like, og du skal finne den som er ulik",
+  "tørrfisk": "fisk som er tørket i kald luft uten salt",
+  "umami": "grunnsmaken som er fyldig og rund, for eksempel i moden ost, soyasaus og stekt sopp",
+  "umettet fett": "fett som ofte er flytende, for eksempel i rapsolje, nøtter og fet fisk",
+  "vannavtrykk": "alt vannet som er brukt for å lage en vare, også regnet",
+  "Wigilia": "julaften og julaftensmåltidet i Polen"
+};/*ORD1*/
 
 bok("mathelse-10", {
   navn: "Mat og helse 10", under: "Langbordet", fag: ["mathelse"], trinn: 10, sett: ["mathelse-10"], tegn: ["kjokken", "mat", "matvei"], v: V, forside,
@@ -220,7 +281,7 @@ I EU og Norge skal 14 allergener alltid framheves i ingredienslista, for eksempe
     { f: F.bilde("allergener", { navn: true, maks: 620 }), t: "De 14 allergenene som skal merkes." },
     { eks: "En gjest på Langbordet har nøtteallergi. I menyen er det en salat med ristede valnøtter. Hvordan løser klassen det?", navn: "Nøtter ved bordet", los: ["Første mulighet er å bytte. Ristede solsikkekjerner gir samme knas, og da er faren borte. Det er alltid det sikreste.", "Må nøttene være med, lages den nøttefrie salaten først, med rent utstyr, på en benk der nøttene ikke er åpnet.", "Nøttene serveres i en egen, merket bolle med egen skje, langt fra de andre fatene.", "Klassen valgte å bytte. På et bord der 200 forsyner seg, kan ingen passe på en skje."] },
     { regel: "Tung pust, hevelse i ansikt eller hals, eller utslett over hele kroppen etter mat kan være en alvorlig allergisk reaksjon. **Ring 113 med en gang.** Har gjesten adrenalinpenn, skal den brukes med en gang. La gjesten sitte eller ligge slik det er lettest å puste, og bli der.", navn: "Når det haster" },
-    kort({ tittel: "Kylling og ris i én gryte", porsjoner: 4, tid: "45 min", bilde: F.rett("wok", { b: 190 }), ting: ["Først, på ren fjøl", [1, "stk.", "løk"], [2, "stk.", "gulrøtter"], [1, "stk.", "paprika"], [2, "fedd", "hvitløk"], "Så, på egen fjøl", [500, "g", "kyllinglår uten bein"], "Resten", [2, "ss", "rapsolje"], [2, "ts", "malt spisskummen"], [3, "dl", "langkornet ris"], [6, "dl", "varmt vann"], [1.5, "ts", "salt"], [1, "stk.", "lime eller sitron"]], utstyr: ["vid gryte med tett lokk", "to skjærefjøler", "steketermometer"], steg: ["Kutt alle grønnsakene først, på en ren fjøl. Sett dem unna.", "Skjær kyllingen i store biter på en annen fjøl. Vask hender, kniv og fjøl med varmt vann og såpe med en gang.", "Brun kyllingen i oljen på god varme, i to omganger, ca. 2 minutter på hver side. Den skal ikke være ferdig ennå. Ta den opp på en egen tallerken.", "Fres løk og gulrot i samme gryte i 3 minutter. Ha i hvitløk, spisskummen og ris, og rør i ett minutt.", "Hell på vannet, og skrap løs det brune i bunnen. Ha i saltet. Legg kyllingen og kyllingsaften på toppen.", "Kok opp. Skru ned til laveste varme, legg på lokk, og la gryta stå i 18 minutter. Ikke løft på lokket.", "Mål temperaturen i den tykkeste kyllingbiten. Den skal være 75 °C. Legg paprikaen på, og la gryta hvile under lokk i 5 minutter. Klem over lime."], tips: "Rester skal ut av gryta og ned i en lav form med en gang. Husk at risen er like ømfintlig som kyllingen." }),
+    kort({ tittel: "Kylling og ris i én gryte", porsjoner: 4, tid: "45 min", bilde: F.rett("jollofris", { b: 190 }), ting: ["Først, på ren fjøl", [1, "stk.", "løk"], [2, "stk.", "gulrøtter"], [1, "stk.", "paprika"], [2, "fedd", "hvitløk"], "Så, på egen fjøl", [500, "g", "kyllinglår uten bein"], "Resten", [2, "ss", "rapsolje"], [2, "ts", "malt spisskummen"], [3, "dl", "langkornet ris"], [6, "dl", "varmt vann"], [1.5, "ts", "salt"], [1, "stk.", "lime eller sitron"]], utstyr: ["vid gryte med tett lokk", "to skjærefjøler", "steketermometer"], steg: ["Kutt alle grønnsakene først, på en ren fjøl. Sett dem unna.", "Skjær kyllingen i store biter på en annen fjøl. Vask hender, kniv og fjøl med varmt vann og såpe med en gang.", "Brun kyllingen i oljen på god varme, i to omganger, ca. 2 minutter på hver side. Den skal ikke være ferdig ennå. Ta den opp på en egen tallerken.", "Fres løk og gulrot i samme gryte i 3 minutter. Ha i hvitløk, spisskummen og ris, og rør i ett minutt.", "Hell på vannet, og skrap løs det brune i bunnen. Ha i saltet. Legg kyllingen og kyllingsaften på toppen.", "Kok opp. Skru ned til laveste varme, legg på lokk, og la gryta stå i 18 minutter. Ikke løft på lokket.", "Mål temperaturen i den tykkeste kyllingbiten. Den skal være 75 °C. Legg paprikaen på, og la gryta hvile under lokk i 5 minutter. Klem over lime."], tips: "Rester skal ut av gryta og ned i en lav form med en gang. Husk at risen er like ømfintlig som kyllingen." }),
     sjekk("Kylling og ris", "termometeret viser 75 °C midt i den tykkeste biten, og risen har sugd opp all væsken.", "bytt kyllingen med to bokser kikerter. Da forsvinner det ene kritiske punktet, men ikke det andre. Retten er uten gluten, melk, egg og nøtter.", "*Risen er hard og gryta tørr:* 1 dl kokende vann, lokk på, fem minutter til. *Risen er grøt:* for mye vann, eller for mye røring."),
     { snakk: "Klassen spurte ikke om navn på kortene. Hva vant de på det, og hva mistet de? Hva ville du gjort hvis to hundre gjester skulle få trygg mat, og du ikke visste hvem som hadde nøtteallergi?" }
   ],
@@ -259,9 +320,12 @@ Alt som koker, koker ved 100 grader. Men boblene slår, og det betyr noe. Fisk f
     { feil: "Gryta er for salt. Legg i en rå potet, så suger den opp saltet.", rett: "Poteten suger opp salt *vann*, og resten er like salt som før. Saltet forsvinner ikke. Det eneste som hjelper, er mer av alt det andre: usaltet væske, grønnsaker, bønner eller fløte." },
     { tab: [["Problem", "Årsak", "Redning"], ["smaker flatt", "mangler syre, ikke salt", "sitron eller eddik, litt om gangen"], ["for salt", "saltet er løst i væsken", "gjør porsjonen større"], ["for sterkt", "chili løser seg i fett", "fløte, yoghurt, kokosmelk"], ["svidd i bunnen", "for varmt, for lite røring", "hell over i ny gryte, ikke skrap"], ["for tynt", "for mye vann", "kok uten lokk, eller jevn"], ["tørt kjøtt", "for lang tid", "skjær tynt, og ha i varm saus"]], t: "Seks redningsaksjoner. Finn årsaken før du gjør noe." },
     { eks: "Vilde har kokt en liter suppe og hatt i 15 g salt. Hun synes 10 g per liter er passe. Hvor mye usaltet væske og grønnsaker må hun ha i?", navn: "Hvor mye skal til?", los: ["15 g salt skal bli 10 g per liter. Da må det være $15 : 10 = 1{,}5$ liter suppe.", "Hun har 1 liter og må ha i 0,5 liter til, for eksempel 3 dl vann og 2 dl kokte linser.", "Smak også på de andre krydderne etterpå. De ble tynnet ut like mye."] },
+    `### Løken på fire trinn
+Nesten alle gryter i boka begynner med løk. Hvor lenge du steker den, bestemmer hva gryta blir.`,
+    { f: fig(640, 176, [["blank", "5 min", "#f3e6b4", "skarp blir mild"], ["gyllen", "10–15 min", "#e0b04c", "søt"], ["brun", "35–45 min", "#8f5a2a", "søt og umami"], ["svidd", "for lenge", "#2f2622", "bitter, kast"]].map(([n, t, f, s], i) => { const x = 82 + i * 158; return C(x, 54, 46, "#7f8890", 2.4) + C(x, 54, 38, "#5c656d", 1.6) + seri(5, k => { const v = k * 1.257 + i * .4, a = x + Math.cos(v) * 19, c = 54 + Math.sin(v) * 19; return P(`M${rd(a - 11)} ${rd(c)}a11 11 0 0 1 22 0a11 7 0 0 1 -22 0Z`, f, 1.6); }) + TX(x, 124, n, { s: 19, v: 700 }) + TX(x, 146, t, { s: 17, v: 500 }) + TX(x, 168, s, { s: 17, v: 500, f: BLEKK }); }).join(""), "Løk i fire panner: blank etter fem minutter er mild, gyllen etter 10 til 15 minutter er søt, brun etter 35 til 45 minutter er søt og har umami, og svidd løk er bitter og må kastes", 640), t: "Tiden gjelder et tykt lag løk på middels varme." },
+    { gjor: "Del en løk i to. Stek den ene halvdelen i ei varm, vid panne med god plass, og den andre i ei lita kald panne med lokk. Bruk like mye olje og like mye salt. Smak etter 10 og 20 minutter, og skriv ned farge, lukt og smak. Du har nå stekt og dampet den samme råvaren.", navn: "To halve løk" },
     kort({ tittel: "Løksuppe med stekt brød", porsjoner: 4, tid: "1 t 15 min", ovn: "250 °C grill", bilde: F.rett("suppe", { b: 190 }), ting: [[1, "kg", "gul løk"], [3, "ss", "rapsolje"], [1, "ts", "salt"], [1, "ss", "hvetemel"], [2, "ss", "eplesidereddik"], [1.2, "l", "grønnsaksbuljong"], [1, "ts", "tørket timian"], [4, "skiver", "grovt brød, gjerne tørt"], [100, "g", "revet ost"]], utstyr: ["vid, tykkbunnet gryte", "tresleiv", "stekebrett"], steg: ["Skrell løken, del den i to, og skjær den i tynne skiver. Varm oljen i gryta på middels varme.", "Ha i løk og salt. De første 15 minuttene slipper løken vann og blir blank. Rør av og til.", "Når vannet er borte, begynner bruningen. Rør oftere. Etter 35–45 minutter er løken mørk og gyllen. Svir den seg i bunnen, tar du en spiseskje vann og skraper.", "Strø over melet, og rør i ett minutt. Hell i eddiken, og kok ut bunnen.", "Ha i buljong og timian. Småkok i 15 minutter. Smak til. Buljong er salt, så smak før du salter.", "Legg brødet på brettet med osten på, og grill det til osten bobler, 2–3 minutter. Bli stående ved ovnen. Legg brødet på suppa."], tips: "Løken skrumper inn til en tredel. Det er meningen: Det er vannet som går, og smaken som blir igjen." }),
-    sjekk("Løksuppa", "løken er brun tvers igjennom og smaker søtt, og suppa har farge som mørk te.", "uten gluten: jevn med 2 ts maisstivelse rørt ut i kaldt vann, og bruk glutenfritt brød. Uten melk: dropp osten, og stek brødet i olje med hvitløk.", "*Løken ble svart i kantene, men rå inni:* for høy varme. *Suppa smaker brent:* den kan ikke reddes. Begynn på nytt, for brent smak brer seg."),
-    { gjor: "Del en løk i to. Stek den ene halvdelen i ei varm, vid panne med god plass, og den andre i ei lita kald panne med lokk. Bruk like mye olje og like mye salt. Smak etter 10 og 20 minutter, og skriv ned farge, lukt og smak. Du har nå stekt og dampet den samme råvaren.", navn: "To halve løk" }
+    sjekk("Løksuppa", "løken er brun tvers igjennom og smaker søtt, og suppa har farge som mørk te.", "uten gluten: jevn med 2 ts maisstivelse rørt ut i kaldt vann, og bruk glutenfritt brød. Uten melk: dropp osten, og stek brødet i olje med hvitløk.", "*Løken ble svart i kantene, men rå inni:* for høy varme. *Suppa smaker brent:* den kan ikke reddes. Begynn på nytt, for brent smak brer seg.")
   ],
   oppg: [
     { grad: 1, sp: "Hva slags koking passer best til a) torskefilet b) pasta c) gryterett av høyrygg?", svar: "a) trekke b) fosskoke c) småkoke" },
@@ -297,9 +361,10 @@ Derfor er **plan B** en del av middagen. Bestem før du handler hva resten skal 
     { tab: [["Grønt", "Stivelse", "Protein", "Binder"], ["kål, stekt", "potet", "linser", "tomatsaus"], ["gulrot, rå", "bygg", "egg", "yoghurt og urter"], ["brokkoli", "pasta", "sei", "sennep"], ["rotgrønnsaker, bakt", "ris", "kylling", "karri og kokos"]], t: "Velg én fra hver kolonne. Noen kombinasjoner er bedre enn andre. Finn ut hvilke." },
     `### Når valgene drar hver sin vei
 Bærekraft er mer enn klima. Lam som har beitet i fjellet, har høyt avtrykk fordi drøvtyggere lager metan, men det bruker gress i utmark der vi ikke kan dyrke korn. Kylling har lavt avtrykk, men spiser korn og soya som mennesker kunne spist. Laks er sunt og norsk, men fôret kommer langveisfra. Og den som har lite penger, har færre valg enn den som har mye. Du skal kunne se avveiningene og begrunne hvor du lander. Du skal ikke lande samme sted som alle andre.`,
+    { tenk: "Du har igjen to stekte seistykker, en halv kål og fire poteter. Hva blir middagen i morgen?", svar: "For eksempel fiskekaker i panne: Mos potetene, bland med fisken, et egg og litt mel, og stek. Eller en suppe med kål, potet og fisken i til slutt. Fisken skal varmes til 75 °C, for den er en rest." },
+    { snakk: "Kjøkkenet på et sykehjem har penger til én av to ting: fersk fisk to ganger i uka, eller mer frukt og grønt hver dag. Hva bør de velge? Hvem bør få være med og bestemme, og hva vil dere vite før dere svarer?" },
     kort({ tittel: "Sei i langpanne med potet og purre", porsjoner: 4, tid: "50 min, 15 av dem arbeid", ovn: "220 °C", bilde: F.mat("torsk", { b: 170 }), ting: [[800, "g", "poteter"], [1, "stk.", "purre"], [3, "ss", "rapsolje"], [1, "ts", "salt"], [600, "g", "seifilet, fersk eller tint"], [2, "ss", "grov sennep"], [1, "ss", "honning"], [1, "stk.", "sitron"], "Ved siden av", [0.25, "stk.", "hodekål"], [2, "stk.", "epler"], [1, "ss", "eddik"]], utstyr: ["langpanne med bakepapir", "bolle", "steketermometer"], steg: ["Sett ovnen på 220 °C. Vask potetene, og skjær dem i skiver på en halv centimeter. Skrell dem bare hvis de trenger det.", "Vend potetene i 2 ss olje og halvparten av saltet. Spre dem i ett lag. Stek dem midt i ovnen i 20 minutter.", "Skyll purren godt mellom lagene, og skjær den i ringer. Snu potetene, og strø purren over. Stek i 5 minutter.", "Rør sammen sennep, honning og 1 ss olje. Tørk fisken, del den i fire, salt den, og smør på blandingen. Legg fisken på potetene, og stek i 10–12 minutter.", "Riv kål og epler imens, og vend dem i eddik og en klype salt.", "Klem sitronen over fisken. Server fra langpanna."], tips: "Mens ovnen arbeider, har du 25 minutter til kålsalat, bord og oppvask. Da er kjøkkenet ryddig når maten er ferdig." }),
-    sjekk("Seien", "fisken deler seg i flak når du stikker en gaffel i den og vrir. Termometeret viser 55–60 °C i den tykkeste delen.", "bytt sei med en boks kikerter og 150 g feta, og stek alt i 15 minutter. Bytt purre med løk eller kålrot. Retten er uten gluten, melk og egg, men har fisk og sennep.", "*Potetene er harde:* for tykke skiver eller for fullt brett. *Fisken er tørr:* den gikk inn for tidlig."),
-    { tenk: "Du har igjen to stekte seistykker, en halv kål og fire poteter. Hva blir middagen i morgen?", svar: "For eksempel fiskekaker i panne: Mos potetene, bland med fisken, et egg og litt mel, og stek. Eller en suppe med kål, potet og fisken i til slutt. Fisken skal varmes til 75 °C, for den er en rest." }
+    sjekk("Seien", "fisken deler seg i flak når du stikker en gaffel i den og vrir. Termometeret viser 55–60 °C i den tykkeste delen.", "bytt sei med en boks kikerter og 150 g feta, og stek alt i 15 minutter. Bytt purre med løk eller kålrot. Retten er uten gluten, melk og egg, men har fisk og sennep.", "*Potetene er harde:* for tykke skiver eller for fullt brett. *Fisken er tørr:* den gikk inn for tidlig.")
   ],
   oppg: [
     { grad: 1, sp: "Nevn fire norske grønnsaker som finnes i butikken i februar.", svar: "For eksempel gulrot, hodekål, kålrot, løk, potet, rødbete og grønnkål." },

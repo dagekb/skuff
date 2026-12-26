@@ -133,6 +133,8 @@ const ORD = {
   "jevne": "Å gjøre en saus eller suppe tykkere, for eksempel med mel.",
   "jod": "Et mineral som styrer stoffskiftet. Det finnes i hvit fisk, melk og egg.",
   "kalsium": "Et mineral som bygger bein og tenner.",
+  "karbondioksid": "Gassen som lager boblene i brød og kaker når de hever.",
+  "kimen": "Den lille delen av kornet som kan spire til en ny plante.",
   "kjernetemperatur": "Temperaturen midt inne i maten.",
   "klippfisk": "Fisk som er saltet og tørket.",
   "konservere": "Å gjøre maten slik at den holder seg lenge.",
@@ -150,6 +152,7 @@ const ORD = {
   "porsjonspris": "Det maten koster for én person.",
   "rasp": "Fine smuler av tørt brød.",
   "sammalt mel": "Mel der hele kornet er malt med, også skallet og kimen.",
+  "siktet mel": "Mel der skallet og kimen er siktet bort. Det er lysere og har mindre fiber.",
   "skjørbuk": "En sykdom folk får når de mangler vitamin C lenge.",
   "småkoke": "Å koke så rolig at det bare kommer noen bobler av gangen.",
   "spe": "Å helle i litt væske om gangen mens du rører.",
@@ -193,7 +196,7 @@ Object.assign(V, { tidslist });
 
 bok("mathelse-6", {
   navn: "Mat og helse 6", under: "Bakeriet på hjørnet", fag: ["mathelse"], trinn: 6, sett: ["mathelse-7"], tegn: ["mat", "kjokken", "matvei"], v: V, forside,
-  om: "«Stengt i dag. Åpner igjen lørdag.» Skiltet har hengt på døra til Hjørnebakeriet i tretti år. Nå får 6B nøkkelen og 51 dager på seg til å åpne for én eneste lørdag.\n\nDu blir med på alt som må til: fyre opp en ovn som har stått stille, regne en bolleoppskrift om fra 24 til 96, lese det som står bak på pakka, og lage mat som alle rundt bordet kan spise. Boka har over 25 oppskrifter, med forsøk og smaksprøver, og tabeller du kan slå opp i mens du lager mat.\n\nUnderveis samler klassen spor. For hvorfor kom den lørdagen aldri?",
+  om: "«Stengt i dag. Åpner igjen lørdag.» Skiltet har hengt på døra til Hjørnebakeriet i tretti år. Nå får 6B nøkkelen og 51 dager på seg til å åpne for én eneste lørdag.\n\nDu blir med på alt som må til: fyre opp en ovn som har stått stille, regne en bolleoppskrift om fra 24 til 96, lese det som står bak på pakka, og lage mat som alle rundt bordet kan spise. Boka har 30 oppskrifter, med forsøk og smaksprøver, og tabeller du kan slå opp i mens du lager mat.\n\nUnderveis samler klassen spor. For hvorfor kom den lørdagen aldri?",
   bruk: "Boka er både lærebok og kokebok. Les forklaringen, lag maten, og løs oppgavene etterpå.\n\nOppskriftene er til fire når det ikke står noe annet. Les hele oppskriften før du begynner, og finn fram alt utstyret. Der det står «Sammen med en voksen», gjelder det varme plater, ovn og skarpe kniver, helt til du har lært det skikkelig.\n\nHjørnebakeriet, Tangvik og menneskene i boka er funnet på. Det er butikkene, merkene og prisene også. Maten og reglene for trygg mat er virkelige. Tåler noen rundt bordet ikke en matvare, står det ofte et bytte nederst på kortet. Har du allergi selv, følger du alltid rådene du har fått fra legen.\n\nBakerst, i kapittel 7, ligger tabellene du trenger oftest: mål, vekt, temperaturer og hvor lenge maten holder. På skuff.no/skolen finner du mange flere oppgaver til hver del.",
   ord: ORD
 }, () => [
