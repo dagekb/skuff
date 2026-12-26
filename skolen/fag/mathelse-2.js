@@ -40,7 +40,7 @@ const sort = (sp, kurver, l, n, r, hint, los, o = {}) => { const m = kurver.leng
 // Riktig rekkefølge: trekker m av stegene, men beholder rekkefølgen
 const rekke = (sp, l, m, r, hint, los) => { const nr = r.trekk(l.map((_, i) => i), Math.min(m, l.length)).sort((a, b) => a - b), v = nr.map(i => l[i]); return { type: "rekke", sp, svar: v.map(x => val(x, 110)), hint, losning: (los ? los + "\n" : "") + v.map((x, i) => `**${i + 1}.** ${stor1(ren(x))}`).join("\n") }; };
 // Trykk på bildet: DELER = { del: "det du skal trykke på ; forklaring" }
-const trykk = (bilde, DELER, r, { sp = "Trykk på", hint, bare, o, fig } = {}) => { const alle = Object.keys(DELER), k = r.av(bare || alle), [hva, los] = DELER[k].split(";").map(x => x.trim()); return { type: "trykk", bilde, svar: k, blant: alle, sp: `${sp} **${hva}**.`, hint, losning: los, ...(fig ? { fig } : {}), o: { nr: false, ...o } }; };
+const trykk = (bilde, DELER, r, { sp = "Trykk på", hint, bare, o, fig } = {}) => { const alle = Object.keys(DELER), k = r.av(bare || alle), [hva, los] = DELER[k].split(";").map(x => x.trim()); return { type: "trykk", bilde, svar: k, blant: alle, sp: `${sp} ${hva.includes("**") ? hva : `**${hva}**`}.`, hint, losning: los, ...(fig ? { fig } : {}), o: { nr: false, ...o } }; };
 // Egne, korte tekster til rutene i en bildeoppskrift (for utforsk)
 const stegtekst = (id, l) => Object.fromEntries(Object.keys(BILDER[id].deler).map((k, i) => [k, [BILDER[id].deler[k][0], l[i]]]));
 // En tegning lagt inn i en annen

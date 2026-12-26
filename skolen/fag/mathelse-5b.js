@@ -389,4 +389,399 @@ femte({
   ],
   oppgave: blanding(["bbvspoqqP", "bvskpqqPhr", "bvskoqqPhrwf", "vkkwfqqPprb", "kkwfqqqPprb"], { b: tekstB1, v: tekstK.v, s: tekstK.s, f: tekstK.f, w: tekstS.s, p: tekstB.p, o: tekstB.o, h: tekstB.h, q: spm(tekstQ, "Tenk på hva vannet gjør, og hvordan det kjennes når du tygger."), P: sanne(tekstP, "Tenk på hva som skjer med vannet i maten."), r: tekstR, k: tekstKo })
 });
+
+/* ---------- Karbohydrater og fiber ---------- */
+FIG.c_korn = k => F.bilde("korn", { ...(k && { spor: k }), alt: "Et hvetekorn i snitt, og to boller med mel" });
+FIG.c_kurve = () => F.bilde("langsomme", { alt: "To kurver for blodsukkeret de tre første timene etter at du har spist" });
+FIG.c_grov = () => F.bilde("grovhet", { prosent: false, alt: "Fire brødskiver med hver sin sirkel" });
+FIG.c_mat = (...l) => kol(...l.map(x => F.mat(x, { b: 110 })));
+// [navn, karbohydrat, fiber] i gram per 100 g, avrundet fra Matvaretabellen
+const KARB = [["havregryn", 57, 12], ["loff", 46, 4], ["ekstra grovt brød", 34, 8], ["knekkebrød av rug", 55, 18], ["kokte linser", 11, 9], ["kokte kidneybønner", 10, 15], ["kokte kikerter", 10, 8], ["banan", 20, 2], ["eple", 9, 3], ["appelsin", 8, 2], ["bringebær", 3, 4], ["gulrot", 5, 2], ["kokt egg", 0, 0], ["laks", 0, 0], ["kyllingfilet", 0, 0], ["hvitost", 0, 0], ["hvetemel", 68, 5], ["sammalt mel", 58, 13]];
+const karbT = (l, i = 2) => F.tabell([["100 g", i === 2 ? "fiber" : "karbohydrat"], ...l.map(x => [x[0], x[i] + " g"])]);
+const karbM = (n, r) => {
+  if (n < 4) { const i = n < 3 ? 2 : r.av([1, 2]); let l, s; do { l = r.trekk(KARB, 4); s = [...l].sort((a, b) => b[i] - a[i]); } while (s[0][i] === s[1][i] || s[2][i] === s[3][i]); const mest = r.sjanse(.6), x = mest ? s[0] : s[3], o = i === 2 ? "fiber" : "karbohydrater"; return { type: "valg", sp: `Les tabellen. Hvilken mat har **${mest ? "mest" : "minst"} ${o}** i 100 g?`, fig: karbT(l, i), svar: x[0], feil: l.filter(y => y !== x).map(y => y[0]), hint: `Se etter det ${mest ? "største" : "minste"} tallet.`, losning: `**${stor1(x[0])}** har ${x[i]} g ${o} i 100 g.` }; }
+  const D2 = [["ekstra grovt brød", 8, 50, "To skiver"], ["loff", 4, 50, "To skiver"], ["havregryn", 12, 50, "En porsjon grøt"], ["kokte linser", 9, 200, "En stor porsjon"], ["kokte kidneybønner", 15, 100, "En porsjon"], ["knekkebrød av rug", 18, 50, "Fire knekkebrød"], ["bringebær", 4, 150, "En skål"], ["eple", 3, 100, "Et lite eple"]], x = r.av(D2), v = x[1] * x[2] / 100;
+  if (n === 4 || r.sjanse(.4)) return { type: "tall", sp: `100 g ${x[0]} har omtrent **${x[1]} g fiber**. ${x[3]} er **${x[2]} g**. Hvor mye fiber er det?`, svar: v, enhet: "g", hint: x[2] === 50 ? "50 g er halvparten av 100 g." : x[2] === 100 ? "Det er akkurat 100 g." : "Hvor mange ganger 100 g er det?", losning: `${x[1]} g i 100 g gir **${tall(v)} g** i ${x[2]} g.` };
+  const [a, b] = r.trekk(D2.filter(y => y[2] !== 100), 2), s = (a[1] * a[2] + b[1] * b[2]) / 100; return { type: "tall", sp: `Tabellen viser fiber i 100 g. Lunsjen er **${a[2]} g ${a[0]}** og **${b[2]} g ${b[0]}**. Hvor mange gram fiber blir det til sammen?`, fig: F.tabell([["100 g", "fiber"], [a[0], a[1] + " g"], [b[0], b[1] + " g"]]), svar: s, enhet: "g", hint: "Regn ut hver mat for seg først.", losning: `${tall(a[1] * a[2] / 100)} + ${tall(b[1] * b[2] / 100)} = **${tall(s)} g fiber**.` }; };
+const karbK = kurvene(["mest stivelse", "mest sukker", "lite av begge"], `
+0 # potet=kokt potet # Planten lagrer energi som stivelse i poteten. # 12345
+0 # ris=ris # Riskorn er fulle av stivelse. # 12345
+0 # pasta=pasta # Pasta er laget av hvetemel og har mye stivelse. # 12345
+0 # loff=loff # Loff er bakt av siktet mel, og det er mest stivelse. # 123
+0 # havregryn=havregryn # Havre har stivelse, og mye fiber også. # 2345
+0 # knekkebrod=knekkebrød # Det er bakt av mel. # 123
+0 # linser=linser # Linser har stivelse, fiber og protein. # 345
+0 # flatbrod=flatbrød # Det er bakt av mel. # 345
+1 # honning=honning # Honning er nesten bare sukker og litt vann. # 12345
+1 # saft=saft # Sukkeret er løst opp i vannet. # 1234
+1 # drue=druer # Druer har druesukker og fruktsukker. # 123
+1 # banan=moden banan # Når bananen modner, blir stivelsen til sukker. # 45
+1 # juice=appelsinjuice # Sukkeret er fra frukten, men det meste av fiberen er borte. # 345
+1 # syltetoy=syltetøy # Det er laget av bær og sukker. # 1234
+1 # brus=brus med sukker # En halv liter kan ha rundt 50 gram sukker. # 123
+2 # egg=egg # Egg har protein og fett, men nesten ingen karbohydrater. # 12345
+2 # torsk=torsk # Fisk har protein, men ikke karbohydrater. # 12345
+2 # kyllingfilet=kylling # Kjøtt har protein, men nesten ingen karbohydrater. # 1234
+2 # rapsolje=rapsolje # Olje er bare fett. # 12345
+2 # smor=smør # Smør er mest fett. # 1234
+2 # hvitost=hvitost # Melkesukkeret er nesten borte når osten er laget. # 345
+`, { vis: bit, sp: "Hva slags karbohydrater er det mest av? Sorter.", en: t => `Hva er riktig om **${t}**?`, alle: (k, i) => ["Velg alt som har **mye stivelse**.", "Velg alt der det meste av karbohydratene er **sukker**.", "Velg alt som har **nesten ingen karbohydrater**."][i], hint: "Smaker det søtt? Er det laget av korn eller potet? Eller kommer det fra et dyr eller er bare fett?" });
+const karbB = begreper(`
+karbohydrater # felles navn på stivelse, sukker og fiber # 123
+stivelse # mange sukkerbiter i lange kjeder, som i potet og korn # 1234
+sukker # små karbohydrater som smaker søtt # 123
+fiber # del av planter som tynntarmen ikke klarer å bryte ned # 1234
+fullkorn # hele kornet er med: skall, kim og frøhvite # 45
+kim # delen av kornet som kan bli en ny plante # 2345
+kli # skallet utenpå kornet, med mye fiber # 2345
+siktet mel # mel der det meste av skallet er siktet bort # 2345
+sammalt mel # mel der hele kornet er malt med # 123
+blodsukker # sukkeret som fraktes rundt i blodet # 2345
+druesukker # den lille sukkerbiten som cellene bruker til energi # 345
+energi # det kroppen trenger for å bevege seg, tenke og holde varmen # 123
+tykktarm # stedet der nyttige bakterier lever av fiber # 345
+`, "Tenk på kornet: Hva er ytterst, og hva er innerst?");
+const karbQ = lesQ(`
+12 # Hvilken mat har mye stivelse? # Potet # Laks|Smør|Agurk med mye saft # Poteten er plantens matlager, og der ligger stivelsen. # Hvilken av dem metter godt og vokser under jorda?
+12 # Hva bruker kroppen karbohydrater mest til? # Energi # Å lage nye negler av stivelse|Å fryse|Å få farge på håret # Muskler og hjerne bruker sukkeret som blir til når stivelse brytes ned. # Hva trenger du for å løpe og tenke?
+12 # Hvilken del av kornet har mest fiber? # Skallet # Det hvite i midten ~ Der er det mest stivelse.|Lufta mellom kornene|Bare børsten ytterst på spissen # Skallet kalles kli når det er malt. # Hva er kornet pakket inn i? # c_korn
+12 # Hva er forskjellen på sammalt og siktet mel? # Skallet er med i det sammalte # Sammalt mel er tilsatt sukker|Siktet mel er laget av ris og ikke av hvete|Det er ingen forskjell # I siktet mel er det meste av skall og kim tatt bort. # Se på de to bollene. # c_korn
+123 # Hva skjer med stivelsen når du spiser brød? # Den brytes ned til sukker # Den blir til fiber|Den blir til protein i musklene|Den kommer ut igjen uten å være brukt # Spytt og tarm deler de lange kjedene i små sukkerbiter som går ut i blodet. # Stivelse er en lang kjede. Hva er leddene laget av?
+123 # Tygg en bit brød lenge, i et helt minutt. Hvorfor begynner det å smake litt søtt? # Spyttet bryter ned stivelse # Tennene lager sukker når de treffer hverandre|Brødet blir varmt|Brødet får smak av tunga # Et stoff i spyttet deler stivelsen i små, søte biter. Prøv! # Hva blander seg med brødet i munnen?
+123 # Hva gjør fiber for magen? # Holder den i gang # Gjør den iskald|Stopper all mat i magen i mange dager ~ Det er omvendt.|Fyller den med luft # Fiber trekker til seg vann og gir mat til nyttige bakterier i tykktarmen. # Tenk på noe som gir fylde og fart.
+123 # Hvor finner du fiber? # I planter # I kjøtt ~ Kjøtt har tråder, men ikke kostfiber.|I melk|I alt som er brunt # Korn, bønner, linser, grønnsaker, frukt, bær og nøtter har fiber. Dyr har det ikke. # Vokser det, eller beiter det?
+234 # Kurvene viser blodsukkeret etter to slags brød. Hva skjer etter fint brød? # Det stiger fort og faller fort # Det holder seg helt likt i tre timer|Det faller før det stiger|Det stiger svært sakte og flater ut # Lite fiber gjør at stivelsen brytes ned raskt. Tegningen er en skisse, og kropper er litt ulike. # Hvilken kurve har høyest topp? # c_kurve
+234 # Hvorfor holder grovt brød deg ofte mett lenger enn fint? # Fiberen gjør at det går saktere # Grovt brød er alltid større|Grovt brød har ikke stivelse ~ Det har stivelse, men også mye fiber.|Fint brød har altfor mye fiber i skorpa # Fiber tar plass, og karbohydratene brytes ned roligere. # Hva er det mer av i grovt brød?
+234 # Et brød er mørkt på farge. Kan du være sikker på at det er grovt? # Nei, fargen kan komme av malt eller sirup # Ja, mørkt brød er alltid av hele korn|Ja, for siktet mel er alltid svart|Nei, for grovt brød er alltid kritthvitt # Se på Brødskala'n eller les ingrediensene i stedet. # Kan man farge en deig?
+234 # Hva er best rett før en lang fjelltur? # Havregrøt med banan # En stor flaske brus ~ Den gir rask energi, men lite annet og ingen fiber.|Bare et salatblad|Bare en spiseskje olje # Havre gir energi over lang tid, og banan gir litt raskt. # Turen er lang. Hva varer?
+234 # Hva har et eple som eplejuice nesten ikke har? # Fiber # Sukker ~ Begge har sukker.|Vann ~ Begge har mye vann.|Smak av eple # Fiberen blir igjen når saften presses ut. Derfor metter eplet mer. # Hva er igjen i pressa når juicen er ferdig?
+234 # Knekkebrød har 18 g fiber i 100 g, og loff har 4 g. Hva forteller tallene? # Knekkebrødet er laget av mer av hele kornet # Loffen er laget uten korn|Knekkebrødet er søtere|Loffen har mer av skallet på kornet enn knekkebrødet har # Fiber sitter i skallet. Mye fiber betyr mye av skallet. # Hvor i kornet er fiberen?
+345 # Bønner har mye fiber **og** protein. Hva betyr det for en middag? # De kan gjøre gryter og salater mettende # De kan bare brukes som pynt|De må alltid spises med loff for å virke|De gir ingen energi # Belgvekster hører til i flere matgrupper på en gang. # Hva gjør fiber og protein for metthet?
+345 # Noen sier: «Karbohydrater er usunt.» Hva er det beste svaret? # Det kommer an på hvilken mat det er # Det er riktig, for kroppen kan ikke bruke dem|Det er riktig for alle over ti år|Det er feil, for alle karbohydrater er helt like # Grovt brød, bønner, frukt og havre gir fiber og næring. Brus og godteri gir mest sukker. # Er havregrøt og brus det samme?
+345 # Hvorfor får du energi av både ris, potet og pasta, selv om de smaker lite søtt? # Stivelsen blir til sukker i kroppen # De er dynket i skjult sukker før de selges|De blir til fett med en gang|De har mye salt # Lange kjeder smaker ikke søtt, men de er bygd av sukkerbiter. # Hva er stivelse bygd av?
+345 # Hvordan får du mer fiber i pannekaker uten å bytte rett? # Bytter noe av melet med sammalt # Steker dem lenger|Bruker mer smør|Bytter melka med brus og har mer sukker i røra # Sammalt mel har skallet med: omtrent 13 g fiber mot 5 g i 100 g mel. # Hvilken ingrediens er laget av korn?
+345 # En venn bytter fra lite til veldig mye fiber på én dag og får luft i magen. Hva er et godt råd? # Øk litt om gangen og drikk vann # Slutt å spise planter|Spis all fiberen til frokost og ingenting resten av dagen|Drikk mindre vann # Bakteriene i tarmen må venne seg til mer fiber, og fiber trenger vann. # Hva trenger både tarmen og fiberen?
+45 # Kurven med fint brød går under startstreken etter to timer. Hvordan kan det kjennes? # Som å bli sulten igjen fort # Som å være overmett i tre dager|Som å ha feber|Det kan ikke kjennes, for blodsukkeret er alltid likt # Når blodsukkeret faller fort, kan du bli slapp og sulten. Men søvn, bevegelse og resten av måltidet betyr også mye. # Hva sier kroppen når energien er brukt? # c_kurve
+45 # Du skal lage et brød med omtrent dobbelt så mye fiber. Hvilken plan er best? # Bytte mye av det siktede melet med sammalt # Bruke dobbelt så mye gjær|Bruke dobbelt så mye siktet mel ~ Da blir brødet større, men like fint.|Steke det dobbelt så lenge og på mye høyere varme # Det er andelen av hele korn som bestemmer fiberen. # Hvor sitter fiberen, og hvordan får du mer av den delen?
+45 # Et fint og et grovt brød har omtrent like mye energi per skive. Hvorfor anbefaler Helsedirektoratet likevel grovt? # Det har mer fiber, vitaminer og mineraler # Det er alltid billigere|Det er lettere å skjære i tynne skiver|Det har ikke noe stivelse # I skall og kim er det fiber, B-vitaminer og jern. Tallet for energi forteller ikke alt. # Hva følger med når hele kornet er med?
+45 # «Uten tilsatt sukker» står det på en juice. Kan den likevel ha mye sukker? # Ja, sukker fra frukten # Nei, da er det null sukker ~ «Tilsatt» betyr bare at ingen har hatt i ekstra.|Nei, sukker finnes bare i godteri og brus|Ja, men bare hvis den er gul # Appelsinjuice har omtrent 9 gram sukker i 100 g, selv om alt kommer fra frukten. # Hva betyr ordet «tilsatt»?
+`);
+const karbP = lesP(`
+12 # Potet, ris og pasta har mye stivelse # Potet, ris og pasta er mest protein
+12 # Fiber finnes i planter # Fiber finnes i fisk og kjøtt
+12 # Stivelse gir energi # Stivelse gir ingen energi
+123 # Sammalt mel har med skallet på kornet # Sammalt mel er kornet uten skall
+123 # Fiber hjelper magen # Fiber er farlig for magen
+123 # Karbohydrater er stivelse, sukker og fiber # Karbohydrater er bare et annet ord for sukker
+234 # Stivelse er lange kjeder av små sukkerbiter # Stivelse er en slags fett
+234 # Mørkt brød er ikke alltid grovt # Mørkt brød er alltid grovt
+234 # Et helt eple har mer fiber enn eplejuice # Eplejuice har mer fiber enn et helt eple
+234 # Knekkebrød av rug har mer fiber enn loff # Loff har mer fiber enn knekkebrød av rug
+345 # Bønner gir både fiber og protein # Bønner gir bare sukker
+345 # Fiber blir mat for bakterier i tykktarmen # Fiber dreper alle bakterier i tykktarmen
+345 # «Uten tilsatt sukker» kan ha sukker fra frukten # «Uten tilsatt sukker» betyr alltid null sukker
+45 # Fett, protein og fiber sammen med brød gir roligere blodsukker # Blodsukkeret er helt likt uansett hva du spiser til brødet
+45 # Blodsukkeret går opp og ned hos alle friske hver dag # Hos friske er blodsukkeret alltid helt likt
+`);
+const karbD = delene("korn", `
+skall # skallet # Har mest fiber, og kalles kli når det er malt. # 12345
+hvite # frøhviten # Er den største delen, og den er mest stivelse. # 12345
+kim # kimen # Kan spire til en ny plante, og har sunt fett og vitaminer. # 12345
+sammalt # det sammalte melet # Er laget av hele kornet, med skall og kim. # 12345
+siktet # det siktede melet # Er laget nesten bare av det hvite inni kornet. # 12345
+`, { om: "kornet", hint: "Ytterst er skallet. Den lille spiren ligger i den ene enden." });
+const karbKu = (n, r) => { const x = r.av([["Trykk på kurven etter **fint brød**.", "fint", "Den kurven stiger brattest.", "Fint brød gir en høy og rask topp."], ["Trykk på kurven etter **grovt brød**.", "grovt", "Den kurven er lavere og lengre.", "Grovt brød gir en lavere og lengre kurve."], ["Trykk på kurven som har høyest topp.", "fint", "Hvilken når lengst opp?", "Etter fint brød stiger blodsukkeret raskest."], ["Du vil ha energi som varer. Trykk på kurven du ønsker deg.", "grovt", "Hvilken holder seg oppe lengst?", "Grovt brød gir en jevnere kurve som varer lenger."]]); return { type: "trykk", sp: x[0], bilde: "langsomme", svar: x[1], blant: ["fint", "grovt", "start"], hint: x[2], losning: { t: x[3], f: F.bilde("langsomme", { navn: true }) } }; };
+const karbS = (n, r) => { if (r.sjanse(.55)) { const [navn, f, a, b] = r.av([["halvgrovt", 2, 26, 50], ["grovt", 3, 51, 75], ["ekstra grovt", 4, 76, 100]]); return { type: "sim", sp: `Baker du med mer sammalt mel, blir brødet grovere. Still inn så brødet blir **${navn}** på Brødskala'n.`, sim: "grovhetssim", start: { korn: r.av([0, 5, 10]) }, maal: { felt: [f, f] }, riktige: { korn: Math.round((a + b) / 2 / 5) * 5 }, hint: "Se på hvor mange felt av sirkelen som blir fylt.", losning: `Brødet er ${navn} når mellom ${a} og ${b} prosent av melet er sammalt eller hele korn.` }; }
+  return { type: "sim", sp: "Velg mat og tilbehør så energien varer **lengst**, altså så toppen kommer senest.", sim: "blodsukkermat", start: { mat: r.av(["drikke", "fint"]), fiber: "nei" }, maal: { topp: [70, 80] }, riktige: { mat: "grovt", fiber: "ja" }, hint: "Hva gjør at sukkeret slipper sakte ut i blodet?", losning: "Grovt brød med tilbehør som har fiber, gir den lengste og roligste kurven i modellen. På ordentlig er kropper litt ulike." }; };
+const karbR = rekkene(`
+123 # Fra brødskive til energi. Sett i rekkefølge. # Du tygger brødet|Spyttet begynner på stivelsen|Tarmen deler resten i små sukkerbiter|Sukkeret går ut i blodet|Musklene bruker det til energi # Hvor begynner maten reisen?
+234 # Sett brødene fra minst til mest hele korn. # fint|halvgrovt|grovt|ekstra grovt # Tenk på hvor mye av sirkelen som er fylt.
+234 # Sett maten fra minst til mest fiber i 100 gram. # laks|loff|havregryn|knekkebrød av rug # Hvilken er ikke en plante? # Laks 0 g, loff omtrent 4 g, havregryn omtrent 12 g og knekkebrød av rug omtrent 18 g.
+345 # Fra korn til siktet mel. Sett i rekkefølge. # Kornet blir tresket|Kornet blir renset|Kornet blir malt|Skallet blir siktet bort|Melet blir pakket i poser # Når kan skallet siktes bort?
+345 # Sett frokostene fra kortest til lengst metthet, slik modellen viser. # Bare et glass saft|To skiver loff|To grove skiver|To grove skiver med bønnemos og paprika # Hva gir mest fiber?
+`);
+femte({
+  id: "mh5-karbo", kap: "Mat for kroppen", navn: "Karbohydrater og fiber", ikon: "🌾", om: "Stivelse, sukker og fiber: energi til hodet og beina, og mat for magen.",
+  forklar: () => [
+    { t: "Hvor får du krefter til å sykle, tenke og le? En stor del kommer fra **karbohydrater**. De finnes i tre slag: **stivelse**, **sukker** og **fiber**. Hjernen bruker energi hele døgnet, også når du sover.", f: F.bilde("kroppogmat", { navn: ["hjerne", "mage"] }) },
+    { t: "**Stivelse** er lange kjeder av små sukkerbiter. Den finnes i potet, ris, brød og pasta. Kroppen klipper kjedene i stykker, litt etter litt, og bruker bitene til energi. Tygg en brødbit i et minutt, så kjenner du at den blir litt søt!", f: kol(F.mat("potet", { b: 120, alt: "Potet" }), F.mat("ris", { b: 120, alt: "Ris" }), F.mat("pasta", { b: 120, alt: "Pasta" })) },
+    { t: "Se inni et hvetekorn. **Skallet** har fiber, **kimen** har vitaminer og sunt fett, og **frøhviten** er mest stivelse. I **sammalt** mel er alt med. I **siktet** mel er det meste av skall og kim tatt bort. Trykk på delene.", f: F.bilde("korn", { utforsk: true }) },
+    { t: "**Fiber** kan ikke tynntarmen bryte ned. Er den da bortkastet? Nei! Fiber gir metthet, holder magen i gang og er mat for nyttige bakterier i **tykktarmen**. Fiber finnes bare i planter.", f: kol(F.mat("linser", { b: 120, alt: "Linser" }), F.mat("havregryn", { b: 120, alt: "Havregryn" }), F.mat("bringebaer", { b: 120, alt: "Bringebær" })) },
+    { t: "Etter maten stiger **blodsukkeret**. Med fint brød går det fort opp og fort ned. Med grovt brød blir kurven lavere og varer lenger. Prøv selv: Hva skjer når du velger grønnsaker og bønner til?", f: F.sim("blodsukkermat", { mat: "fint", fiber: "nei" }) },
+    { t: "Er sukker forbudt? Nei. Men saft, brus og godteri gir mye sukker og lite annet. Frukt har også sukker, og der får du vann, fiber og vitaminer på kjøpet. Vann er den beste tørstedrikken.", f: kol(F.mat("eple", { b: 120, alt: "Eple" }), F.mat("melkeglass", { b: 120, alt: "Et glass melk" }), F.mat("vann", { b: 120, alt: "Et glass vann" })) },
+    { t: "Bak rundstykker der omtrent 70 prosent av melet er **sammalt**. Da er de grove. Kjenn på deigen: Grovt mel trekker til seg vann saktere, så deigen skal være litt klissete i starten.", f: F.oppskrift({ tittel: "Grove rundstykker", porsjoner: 16, enhet: "stykker", tid: "2 timer", ovn: "225 grader", voksen: "ved ovnen", bilde: F.mat("rundstykke", { b: 150, alt: "Et rundstykke" }), ting: [[500, "g", "sammalt hvetemel, fint"], [200, "g", "hvetemel"], [0.5, "pakke", "tørrgjær"], [1.5, "ts", "salt"], [5.5, "dl", "lunkent vann"], [2, "ss", "rapsolje"]], utstyr: ["kjøkkenvekt", "stor bolle", "sleiv", "kjøkkenhåndkle", "stekebrett med bakepapir"], steg: ["Bland mel, gjær og salt. Hell i vann og olje, og rør til en deig.", "Elt i 10 minutter. Ha bare på litt ekstra mel hvis du må.", "Legg et klede over bollen, og la deigen heve i 1 time.", "Form 16 rundstykker, og legg dem på bakepapir. La dem etterheve i 30 minutter. Skru på ovnen: 225 °C.", "Stek på midterste hylle i 12–15 minutter.", "Avkjøl på rist, så bunnen ikke blir fuktig."], tips: "Frys det du ikke spiser samme dag. Pensle med vann og dryss på frø før steking, hvis du vil." }) }
+  ],
+  oppgave: blanding(["vvspokqqPtgm", "vsfpohmqqPtgsj", "sfpohmqqPuSrsj", "fpohmqqqPSr", "fpmmqqqPSrh"], { v: karbK.v, s: karbK.s, f: karbK.f, k: karbK.v, p: karbB.p, o: karbB.o, h: karbB.h, t: karbD.t, g: karbD.g, j: karbD.s, u: karbKu, S: karbS, m: karbM, r: karbR, q: spm(karbQ, "Tenk på kornet, og på hva som skjer med maten i kroppen."), P: sanne(karbP, "Tenk på hvor i kornet fiberen sitter, og hva kroppen gjør med stivelsen.") })
+});
+
+/* ---------- Protein og fett ---------- */
+FIG.f_fett = () => F.bilde("fettsyrer", { alt: "To ruter med mat over to ruter med tegnede kjeder av fettsyrer" });
+FIG.f_kropp = k => F.bilde("kroppogmat", { ...(k && { spor: k }), alt: "Et barn og seks sirkler med mat, med streker til deler av kroppen" });
+FIG.f_mat = (...l) => kol(...l.map(x => F.mat(x, { b: 110 })));
+// [navn, protein, fett, mettet fett] i gram per 100 g, avrundet fra Matvaretabellen
+const PROT = [["kokt egg", 13, 11, 3], ["torsk", 17, 1, 0], ["laks", 20, 16, 2], ["makrell", 18, 24, 5], ["kyllingfilet", 23, 2, 0], ["kjøttdeig", 19, 13, 6], ["hvitost", 27, 27, 17], ["tofu", 13, 9, 1], ["kokte linser", 8, 1, 0], ["kokte kikerter", 7, 2, 0], ["kokte kidneybønner", 9, 1, 0], ["mandler", 21, 52, 4], ["peanøtter", 26, 49, 7], ["havregryn", 14, 7, 1], ["gulrot", 1, 0, 0], ["eple", 0, 0, 0], ["avokado", 2, 20, 3]];
+const FETT = [["smør", 82, 52], ["kokosfett", 100, 92], ["rapsolje", 99, 7], ["olivenolje", 99, 14], ["hvitost", 27, 17], ["laks", 16, 2], ["makrell", 24, 5], ["mandler", 52, 4], ["valnøtter", 66, 5], ["avokado", 20, 3], ["kjøttdeig", 13, 6]];
+const pfTab = (o, l, i) => F.tabell([["100 g", o], ...l.map(x => [x[0], x[i] + " g"])]);
+const pfM = (n, r) => {
+  if (n < 4) { const fett = n > 1 && r.sjanse(.45), L = fett ? FETT : PROT, i = fett ? 2 : 1, o = fett ? "mettet fett" : "protein"; let l, s; do { l = r.trekk(L, 4); s = [...l].sort((a, b) => b[i] - a[i]); } while (s[0][i] === s[1][i] || s[2][i] === s[3][i]); const m = r.sjanse(.6), x = m ? s[0] : s[3]; return { type: "valg", sp: `Les tabellen. Hvilken mat har **${m ? "mest" : "minst"} ${o}** i 100 g?`, fig: pfTab(o, l, i), svar: x[0], feil: l.filter(y => y !== x).map(y => y[0]), hint: `Finn det ${m ? "største" : "minste"} tallet i tabellen.`, losning: `**${stor1(x[0])}** har ${x[i]} g ${o} i 100 g.` }; }
+  if (r.sjanse(.55)) { const [a, ga] = r.av([["torsk", 150], ["laks", 125], ["kyllingfilet", 120], ["kokte linser", 200], ["tofu", 150], ["kokte kidneybønner", 200], ["hvitost", 20], ["kokt egg", 50]]), p = PROT.find(x => x[0] === a)[1], v = Math.round(p * ga) / 100; return { type: "tall", sp: `100 g ${a} har omtrent **${p} g protein**. Hvor mye protein er det i **${ga} g**?`, svar: v, enhet: "g", hint: "Finn først ut hvor mye det er i 10 gram, eller i halvparten av 100 gram.", losning: `${p} : 100 · ${ga} = **${tall(v)} g protein**.` }; }
+  const par = r.av([["smør", "rapsolje", 10, "stekingen"], ["smør", "avokado", 20, "brødskiva"], ["kokosfett", "olivenolje", 10, "wokpanna"], ["hvitost", "mandler", 20, "salaten"]]), A1 = FETT.find(x => x[0] === par[0]), B1 = FETT.find(x => x[0] === par[1]), v = Math.round((A1[2] - B1[2]) * par[2]) / 100; return { type: "tall", sp: `Kokken bytter **${par[2]} g ${par[0]}** med **${par[2]} g ${par[1]}** til ${par[3]}. Hvor mange gram **mindre mettet fett** blir det?`, fig: F.tabell([["100 g", "mettet fett"], [A1[0], A1[2] + " g"], [B1[0], B1[2] + " g"]]), svar: v, enhet: "g", hint: `${par[2]} g er ${par[2] === 10 ? "en tidel" : "en femdel"} av 100 g.`, losning: `Forskjellen i 100 g er ${A1[2]} − ${B1[2]} = ${A1[2] - B1[2]} g. I ${par[2]} g blir det **${tall(v)} g**.` }; };
+const protK = kurvene(["mye protein, fra dyr", "mye protein, fra planter", "lite protein"], `
+0 # egg=egg # Egg har omtrent 13 g protein i 100 g. # 12345
+0 # laks=laks # Laks har omtrent 20 g protein i 100 g. # 12345
+0 # torsk=torsk # Torsk er nesten bare protein og vann. # 12345
+0 # kyllingfilet=kylling # Kylling har omtrent 23 g protein i 100 g. # 1234
+0 # hvitost=hvitost # Ost er melk uten det meste av vannet. # 1234
+0 # reinkjott=reinkjøtt # Reinkjøtt er magert og har mye protein og jern. # 2345
+0 # cottagecheese=cottage cheese # Den er laget av melk. # 345
+1 # linser=linser # Linser er belgvekster med både protein og fiber. # 12345
+1 # kikerter=kikerter # Kikerter er belgvekster. # 12345
+1 # kidneybonner=kidneybønner # Bønner er belgvekster. # 12345
+1 # tofu=tofu # Tofu er laget av soyabønner. # 2345
+1 # peanott=peanøtter # Peanøtter er egentlig en belgvekst. # 2345
+1 # mandel=mandler # Mandler har mye protein og umettet fett. # 345
+2 # agurk=agurk # Agurk er nesten bare vann. # 12345
+2 # eple=eple # Eple har vann, fiber og sukker. # 1234
+2 # smor=smør # Smør er nesten bare fett. # 12345
+2 # rapsolje=rapsolje # Olje er bare fett. # 2345
+2 # honning=honning # Honning er nesten bare sukker. # 2345
+2 # potet=potet # Potet har mest stivelse og litt protein. # 45
+`, { vis: bit, sp: "Hvor kommer proteinet fra? Sorter.", en: t => `Hva passer for **${t}**?`, alle: (k, i) => ["Velg alt som har mye protein og kommer fra **dyr**.", "Velg alt som har mye protein og kommer fra **planter**.", "Velg alt som har **lite protein**."][i], hint: "Fisk, egg, kjøtt og ost kommer fra dyr. Bønner, linser, kikerter og nøtter er planter." });
+const fettK = kurvene(["mest umettet fett", "mest mettet fett"], `
+0 # rapsolje=rapsolje # Bare 7 g av 100 g er mettet. # 12345
+0 # olivenolje=olivenolje # Den er flytende og mest umettet. # 1234
+0 # avokado=avokado # Omtrent 20 g fett i 100 g, og det meste er umettet. # 12345
+0 # laks=laks # Fet fisk har mye umettet fett, også omega-3. # 12345
+0 # makrell=makrell # Fet fisk har mye umettet fett. # 2345
+0 # valnott=valnøtter # Nøtter har mye umettet fett. # 2345
+0 # mandel=mandler # Nøtter har mye umettet fett. # 1234
+0 # solsikkefro=solsikkefrø # Frø har mye umettet fett. # 345
+1 # smor=smør # Mer enn halvparten er mettet fett. # 12345
+1 # flote=fløte # Fett fra melk er mest mettet. # 12345
+1 # hvitost=hvitost # Fett fra melk er mest mettet. # 1234
+1 # romme=rømme # Fett fra melk er mest mettet. # 2345
+1 # kokosfett # Det er fra en plante, men likevel nesten bare mettet. # 45
+1 # fettkanten på bacon # Fettet er fast i kjøleskapet. # 2345
+1 # iskrem med fløte # Fløte har mest mettet fett. # 345
+`, { vis: bit, sp: "Hva slags fett er det mest av? Sorter.", en: t => `Hva slags fett er det mest av i **${t}**?`, alle: k => `Velg alt som har **${k}**.`, hint: "Er det flytende eller mykt i kjøleskapet, er det oftest umettet. Er det hardt, er det oftest mettet." });
+const pfB = begreper(`
+protein # stoff kroppen bruker til å bygge og reparere # 123
+fett # stoff som gir mye energi på liten plass # 123
+umettet fett # den typen det er mest av i oljer, nøtter og fet fisk # 1234
+mettet fett # den typen det er mest av i smør, fløte og ost # 1234
+belgvekster # bønner, linser, erter og kikerter # 123
+omega-3 # umettet fett som hjernen og hjertet trenger, fra fet fisk # 2345
+tofu # fast matvare laget av soyabønner # 2345
+aminosyrer # små byggeklosser som protein er satt sammen av # 345
+tahini # krem av malte sesamfrø # 345
+vegetarianer # en som ikke spiser kjøtt og fisk # 1234
+veganer # en som ikke spiser noe fra dyr # 2345
+kolesterol # fettstoff i blodet # 45
+hele nøtter # farlig for barn under tre år, for de kan sette seg i halsen # 345
+`, "Tenk på hva kroppen bygger, og hva som er mykt eller hardt i kjøleskapet.");
+const pfQ = lesQ(`
+12 # Hva bruker kroppen protein til? # Bygge og reparere # Bare til å holde seg tørst|Farge på klærne dine|Lage vann til tårene og svetten # Muskler, hud, hår og blod bygges og repareres med protein. # Hva trenger en kropp som vokser?
+12 # Hvilken mat fra planter har mye protein? # Linser # Agurk|Rapsolje ~ Olje er bare fett.|Honning rett fra bikuben # Linser, bønner og kikerter er belgvekster. # Hvilken er en belgvekst?
+12 # Hva slags fett er flytende i flaska? # Olje # Smør|Fast margarin i pakke|Kokosfett som har stått kaldt # Oljer har mest umettet fett, og det holder seg flytende. # Hva kan du helle?
+12 # Hva er tofu laget av? # Soyabønner # Fisk|Egg og hvetemel som er pisket|Reddiker # Soyabønner blir til soyamelk, som stivner til tofu. # Det er en belgvekst.
+123 # Hvorfor trenger kroppen fett? # Til energi og for å ta opp noen vitaminer # Til ingenting ~ Kroppen kan ikke leve uten fett.|Bare for å holde maten blank på tallerkenen når den serveres|Til å lage bein og tenner av olje # Vitamin A, D, E og K løses i fett. Fett er også med i hver eneste celle. # Hva løses i fett, men ikke i vann?
+123 # Hva er lurt å steke i til hverdags? # Rapsolje # Kokosfett ~ Det har mest mettet fett av alle.|Bare fløte|Smør, for det er alltid det beste for hjertet ~ Smør har mye mettet fett. Olje er et bedre valg til hverdags. # Rapsolje har lite mettet fett og mye umettet. # Hvilket fett er flytende og norskdyrket?
+123 # Hvor mange ganger i uka anbefaler Helsedirektoratet fisk til middag? # To til tre # Aldri|Én gang i måneden, men da veldig mye|Hver dag i alle måltider # Minst én av gangene bør være fet fisk, som laks, makrell eller sild. # Det er mer enn én, men ikke hver dag.
+123 # Hva er belgvekster? # Bønner, linser, erter og kikerter # Gulrot, potet og kålrot|Alle grønnsaker som vokser under jorda|Laks, sei og torsk # Frøene vokser i belger. De har protein og fiber på en gang. # Hva vokser i en belg?
+234 # Hvorfor blir smør hardt i kjøleskapet mens olje holder seg flytende? # Mettet fett pakker seg tettere # Smør er laget av vann|Olja er varmere enn kjøleskapet|Oljeflaska er av glass og holder på varmen i flere uker # De rette kjedene i mettet fett ligger tett. De bøyde kjedene i umettet fett får ikke pakket seg. # Se på de rette og de bøyde kjedene. # f_fett
+234 # Du er vegetarianer og vil ha protein i lunsjen. Hva passer? # Hummus på grovt brød # Kaviar|Loff med syltetøy ~ Det er mest stivelse og sukker.|Leverpostei og agurk på knekkebrød ~ Leverpostei er laget av kjøtt. # Hummus er laget av kikerter, og brødet gir også litt protein. # Hva er laget av belgvekster?
+234 # Ris og bønner, hummus og pita, dal og chapati. Hva har rettene til felles? # Korn og belgvekster sammen # Alle har kjøtt|Alle er laget i Norge siden vikingtida|Alle er kalde # Korn og belgvekster har ulike byggeklosser av protein, så de utfyller hverandre. Mange kulturer har funnet ut dette. # Finn kornet i hver rett. Hva er det andre?
+234 # Hvorfor blir du ofte mett lenge av egg eller bønner til frokost? # Protein metter godt # De er varme|De inneholder mest sukker, og sukker holder alle mette helt til kvelden|De veier mer enn andre # Protein brytes ned rolig. I bønner hjelper fiberen også. # Hva har egg og bønner mye av?
+234 # Kan man få for lite protein i Norge? # Det er uvanlig når man spiser variert # Ja, alle trenger proteinpulver hver dag ~ Unge som spiser variert, trenger det ikke, heller ikke når de trener.|Nei, for vann har mye protein|Ja, alle som ikke spiser kjøtt til hvert måltid # Fisk, egg, melk, kjøtt, bønner, linser og korn gir til sammen mer enn nok for de fleste. # Hvor mange matvarer har protein?
+345 # Du bytter smør med rapsolje i stekepanna. Hva oppnår du? # Mer umettet og mindre mettet fett # Mindre fett totalt ~ Olje har like mye fett, bare av en annen type.|Mer protein|Ingen fett i det hele tatt, siden olje er flytende # Rapsolje har 7 g mettet fett i 100 g, og smør har 52 g. Det er bra for hjertet. # Er det mengden eller typen fett som endrer seg?
+345 # Vennen din tåler ikke egg. Hva kan gi protein i omeletten i stedet? # En kikertmelrøre eller tofu # Mer smør|Bare eggehvite ~ Allergi mot egg gjelder også hviten.|En dobbel porsjon paprika og agurk # Belgvekster gir protein uten egg. Bruk rene redskaper, så det ikke følger med egg. # Hvilke matvarer har protein, men ingen egg?
+345 # Mandler har 52 g fett i 100 g. Er de et dårlig valg? # Nei, det meste er umettet # Ja, alt fett er like skadelig ~ Typen fett og hvor mye du spiser, betyr mye.|Ja, for nøtter er godteri|Nei, for mandler har ikke fett når de er usaltede # Nøtter har umettet fett, fiber og protein. En liten neve er passe. Den som er allergisk, må holde seg unna. # Hva slags fett er det i nøtter?
+345 # Hvorfor er laks bra for både hjerne og hjerte? # Den har omega-3 # Den er rosa|Den har mye mettet fett|Den svømmer mot strømmen og er derfor sterkere enn annen mat # Omega-3 er umettet fett. Kroppen klarer ikke å lage nok selv. # Hva slags fett er det i fet fisk?
+345 # Torsk og laks er begge fisk. Hva er den største forskjellen i næring? # Laksen har mye mer fett # Torsken har ikke protein|Laksen er en plante|Torsken har mye mer fett enn laksen har, siden den er hvit # Torsk har 1 g fett i 100 g, laks omtrent 16 g. Begge har mye protein. # Den ene kalles mager fisk, den andre fet fisk.
+45 # Kokosfett blir reklamert for som sunt. Hva sier tallene: 92 g mettet fett i 100 g? # Det har mer mettet fett enn smør # Det er best for hjertet, siden det kommer fra en plante ~ Ikke alt fra planter er umettet.|Det har nesten bare umettet fett|Det er ikke fett # Smør har 52 g mettet fett i 100 g. Sjekk tallene, ikke bare hva reklamen sier. # Sammenlign 92 med 52.
+45 # Klassen lager burger. Halvparten av kjøttdeigen byttes med bønner. Hva skjer? # Mer fiber og mindre mettet fett # Ikke noe protein igjen|Mer mettet fett|Burgeren blir laget av fisk og ikke lenger av kjøtt # Bønner har protein og fiber, men nesten ikke fett. Kjøttdeig har protein og jern, og en del mettet fett. # Hva har bønner som kjøtt ikke har?
+45 # En matpakke har knekkebrød, agurk og eple. Hva kan gjøre den mer mettende? # Egg eller bønnesalat # Mer agurk|Et glass saft|To epler til og en ekstra pose med druer # Pakken har fiber og karbohydrater, men lite protein. # Hvilket næringsstoff er det lite av?
+45 # Er kjøtt eller belgvekster best som protein? # Begge gir protein, og de har ulike fordeler # Bare kjøtt, for planter mangler protein|Bare belgvekster, for kjøtt gir ingen næring kroppen kan bruke|Ingen av dem # Kjøtt har jern og vitamin B12. Belgvekster har fiber, og gir oftest mindre klimagasser. Rådet er å variere og ikke spise for mye rødt kjøtt. # Må det finnes bare én vinner?
+`);
+const pfP = lesP(`
+12 # Fisk, egg og bønner har mye protein # Agurk, eple og smør har mye protein
+12 # Kroppen trenger fett # Kroppen trenger ikke fett i det hele tatt
+12 # Olje har mest umettet fett # Olje har mest mettet fett
+123 # Protein bygger og reparerer kroppen # Protein er det samme som sukker
+123 # Smør har mye mettet fett # Smør har nesten bare umettet fett
+123 # Tofu er laget av soyabønner # Tofu er laget av fisk
+234 # Laks, makrell og sild er fet fisk # Torsk, sei og hyse er fet fisk
+234 # Noen vitaminer trenger fett for å tas opp # Alle vitaminer tas opp best helt uten fett
+234 # Vegetarmat kan gi nok protein # Vegetarmat har aldri protein
+345 # Kokosfett har mye mettet fett # Kokosfett har nesten ikke mettet fett
+345 # Omega-3 er umettet fett # Omega-3 er en slags sukker
+345 # Korn og belgvekster utfyller hverandre # Korn og belgvekster kan aldri spises sammen
+45 # Å bytte smør med olje endrer typen fett # Å bytte smør med olje fjerner alt fettet
+45 # Et fettrikt matvalg kan være sunt # Alt med mye fett er usunt
+`);
+const pfB1 = trykkene("fettsyrer", `
+123 # Trykk på ruta med mat som har mest **umettet** fett. # umettet # Se etter olje, avokado og fisk. # Oljer, nøtter, avokado og fet fisk har mest umettet fett.
+123 # Trykk på ruta med mat som har mest **mettet** fett. # mettet # Se etter smør, fløte og ost. # Smør, fløte, ost og bacon har mest mettet fett.
+234 # Hvilke kjeder pakker seg tett og blir til hardt fett? Trykk på dem. # rett # Er det lettest å stable rette pinner eller bøyde? # Rette kjeder ligger tett. Derfor er smør hardt i kjøleskapet.
+234 # Hvilke kjeder holder olja flytende i kjøleskapet? Trykk på dem. # boyd # Prøv å stable bøyde greiner i hodet ditt. # Bøyde kjeder får ikke pakket seg, så olja renner.
+345 # Du skal velge fett til hverdagsstekingen. Trykk på ruta du helst henter fra. # umettet # Hva anbefaler Helsedirektoratet mest av? # Rådet er å velge planteoljer og myk margarin framfor smør til hverdags.
+`, {}, ["umettet", "mettet", "boyd", "rett"]);
+const pfR = rekkene(`
+123 # Fra bønneplante til hummus. Sett i rekkefølge. # Kikerten vokser i en belg|Kikertene tørkes|De bløtlegges og kokes|De moses med tahini og sitron|Hummusen smøres på brødet # Hva må gjøres før du kan mose dem?
+234 # Sett maten fra minst til mest protein i 100 gram. # eple|kokte linser|kokt egg|kyllingfilet # Hvilken er nesten bare vann? # Eple 0 g, kokte linser 8 g, kokt egg 13 g og kyllingfilet 23 g.
+345 # Sett fra minst til mest mettet fett i 100 gram. # rapsolje|olivenolje|smør|kokosfett # Hvilke er flytende? # Rapsolje 7 g, olivenolje 14 g, smør 52 g og kokosfett 92 g.
+345 # Sett fra minst til mest fett i 100 gram. # torsk|kokt egg|laks|mandler # Hvilken er mager fisk? # Torsk 1 g, kokt egg omtrent 11 g, laks omtrent 16 g og mandler omtrent 52 g.
+`);
+const pfU = lista([
+  ...[["123", "Hvilken kombinasjon gir både korn og belgvekster?", ["Ris og røde linser", "Pita og hummus", "Tortilla og bønner", "Grovt brød og kikertsalat", "Chapati og dal"], ["Ris og laks", "Potet og smør", "Agurk og rømme", "Egg og bacon", "Pasta og ost", "Banan og melk"], "Se etter ett korn og én belgvekst.", "Korn: ris, brød, pita, tortilla og pasta. Belgvekster: bønner, linser og kikerter."], ["234", "Hvilket bytte gir mindre mettet fett?", ["Smør til rapsolje", "Rømme til yoghurt naturell", "Bacon til makrell i tomat", "Fløte til melk i suppa", "Pølse til hummus"], ["Rapsolje til smør", "Torsk til bacon", "Yoghurt til fløte", "Avokado til smør", "Olivenolje til kokosfett"], "Finn ut hva som blir borte, og hva som kommer inn.", "Smør, fløte, bacon og kokosfett har mye mettet fett. Olje, fisk og belgvekster har lite."], ["345", "Hvilken lunsj gir protein uten noe fra dyr?", ["Bønnewrap med avokado", "Linsesuppe og grovt brød", "Nudler med tofu", "Kikertsalat med couscous", "Brød med peanøttsmør"], ["Omelett med spinat", "Laks på knekkebrød", "Yoghurt med bær", "Brød med hvitost", "Pannekaker med egg"], "Egg, melk, ost, kjøtt og fisk kommer fra dyr.", "Belgvekster, tofu og nøtter gir protein fra planter."]].map(([g, sp, ja, nei, hint, los]) => ({ g, f: (n, r) => { const j = r.av(ja); return { type: "valg", sp, svar: j, feil: r.trekk(nei, 3), hint, losning: `**${j}** er riktig. ${los}` }; } }))
+]);
+femte({
+  id: "mh5-proteinfett", kap: "Mat for kroppen", navn: "Protein og fett", ikon: "🐟", om: "Byggeklosser fra fisk og bønner, og forskjellen på olje og smør.",
+  forklar: () => [
+    { t: "Kroppen din bygger om seg selv hele tiden: ny hud, nytt hår og sterkere muskler. Til det trenger den **protein**. Protein er som byggeklosser: Kroppen tar dem fra hverandre og bygger noe nytt.", f: F.bilde("kroppogmat", { navn: ["muskler", "blod", "bein"] }) },
+    { t: "Protein finnes i mat fra **dyr**, som fisk, egg, melk og kjøtt. Det finnes også i mat fra **planter**, særlig i **belgvekster**: bønner, linser, erter og kikerter. De gir fiber på kjøpet.", f: kol(F.mat("egg", { b: 110, alt: "Egg" }), F.mat("torsk", { b: 110, alt: "Torsk" }), F.mat("kikerter", { b: 110, alt: "Kikerter" })) },
+    { t: "Ris og bønner. Hummus og pita. Dal og chapati. Mange steder i verden setter folk **korn og belgvekster** sammen. De har litt ulike byggeklosser, så de utfyller hverandre.", f: kol(F.rett("dal", { b: 170, alt: "En skål med linsegryte" }), F.mat("pita", { b: 130, alt: "Pitabrød" })) },
+    { t: "**Fett** gir mye energi på liten plass. Kroppen trenger fett i alle cellene og for å ta opp vitamin A, D, E og K. Det finnes to hovedtyper: **umettet** og **mettet**. Trykk på rutene, og se hvor de finnes.", f: F.bilde("fettsyrer", { utforsk: true }) },
+    { t: "Et kjøkkentriks: Er fettet **flytende** i kjøleskapet, er det mest umettet. Er det **hardt**, er det mest mettet. Rådet er å velge umettet oftest, for det er bra for hjertet. Smør er lov, men rapsolje er et bedre hverdagsvalg.", f: kol(F.mat("rapsolje", { b: 140, alt: "En flaske rapsolje" }), F.mat("smor", { b: 140, alt: "En smørpakke" })) },
+    { t: "Fet fisk som laks, makrell og sild har **omega-3**. Det er umettet fett som hjernen, synet og hjertet trenger. Rådet er fisk til middag to til tre ganger i uka. Makrell i tomat på brødskiva er også fet fisk.", f: kol(F.mat("laks", { b: 140, alt: "Laks" }), F.mat("makrell", { b: 140, alt: "Makrell" })) },
+    { t: "Lag **hummus**: protein fra kikerter og umettet fett fra olje og sesam. Smak til med sitron og salt. Er du allergisk mot sesam, bytter du tahini med yoghurt eller en ekstra skje olje.", f: F.oppskrift({ tittel: "Hummus", porsjoner: 6, tid: "15 min", voksen: "med stavmikseren", bilde: F.mat("hummus", { b: 150, alt: "En skål hummus" }), ting: [[2, "bokser", "kikerter (à ca. 400 g)"], [1, "ss", "tahini (malte sesamfrø)"], [0.5, "", "sitron, saften"], [1, "", "hvitløksfedd"], [4, "ss", "raps- eller olivenolje"], [4, "ss", "kaldt vann"], [0.5, "ts", "salt"], [1, "krm", "spisskummen"]], utstyr: ["dørslag", "høy bolle", "stavmikser", "teskje til å smake med"], steg: ["Hell kikertene i et dørslag, og skyll dem i kaldt vann.", "Ha kikerter, tahini, sitronsaft, hvitløk og vann i en høy bolle.", "Kjør med stavmikser sammen med en voksen. Hold den helt nede, så det ikke spruter. **Trekk ut støpselet** før noen skraper av kniven.", "Hell i olja litt om gangen til hummusen er glatt.", "Smak til med salt, spisskummen og mer sitron. Server med gulrotstaver og grovt brød."], tips: "Holder seg 2–4 dager i tett boks i kjøleskapet. Uten mikser kan du mose med gaffel. Da blir den grovere, men like god." }) }
+  ],
+  oppgave: blanding(["vvspoqqPtmu", "vswpohqqPtmur", "sfWwohmqqPtur", "fWphmmqqPrut", "fWpmmqqqPru"], { v: protK.v, s: protK.s, f: protK.f, w: fettK.v, W: fettK.s, p: pfB.p, o: pfB.o, h: pfB.h, t: pfB1, m: pfM, r: pfR, u: pfU, q: spm(pfQ, "Tenk på hva kroppen bygger med, og hva som er hardt eller flytende i kjøleskapet."), P: sanne(pfP, "Tenk på hvor maten kommer fra, og hva slags fett den har.") })
+});
+
+/* ---------- Tallerkenmodellen og andre kostmodeller ---------- */
+FIG.m_sirkel = k => F.bilde("matsirkel", { ...(k && { spor: k }), alt: "En sirkel delt i felter med mat, med et vannglass i midten" });
+FIG.m_tall = () => F.bilde("tallerkener", { alt: "Tre tallerkener med ulike middager" });
+FIG.m_mat = (...l) => kol(...l.map(x => F.mat(x, { b: 110 })));
+const DELER = ["grønnsaker, frukt og bær", "korn eller potet", "proteinrik mat"];
+const modK = kurvene(DELER, `
+0 # brokkoli=brokkoli # Brokkoli er en grønnsak. # 123
+0 # tomat=tomat # Tomat hører til i den store, grønne halvdelen. # 123
+0 # gulrot=gulrot # En gulrot er én porsjon. # 1234
+0 # blabaer=blåbær # Bær teller med i halvdelen. # 1234
+0 # paprika=paprika # Paprika er en grønnsak med mye vitamin C. # 123
+0 # sukkererter=sukkererter # Sukkererter spises med belgen og regnes som grønnsak. # 45
+0 # hodekal=hodekål # Kål er en billig norsk grønnsak. # 2345
+0 # tomatsaus av hermetiske tomater # Grønnsaker på boks teller også. # 345
+0 # frosne erter og mais # Frosne grønnsaker er like gode som ferske. # 2345
+1 # potet=potet # Potet hører til sammen med kornet, og ikke i den grønne halvdelen. # 12345
+1 # fullkornsris=fullkornsris # Ris er korn. # 1234
+1 # fullkornspasta=fullkornspasta # Pasta er laget av korn. # 1234
+1 # grovbrod=grovt brød # Brød er laget av korn. # 123
+1 # tortilla=grov tortilla # Tortilla er laget av mais eller hvete. # 2345
+1 # couscous=couscous # Couscous er laget av hvete. # 2345
+1 # byggryn=byggryn # Bygg er korn og passer godt i suppe og salat. # 345
+2 # laks=laks # Fisk er proteinrik. # 123
+2 # egg=egg # Egg er proteinrikt. # 123
+2 # linser=linser # Linser er belgvekster med mye protein. # 2345
+2 # kidneybonner=bønner # Bønner er belgvekster med mye protein. # 1234
+2 # kyllingfilet=kylling # Kylling er proteinrik. # 123
+2 # tofu=tofu # Tofu er laget av soyabønner. # 2345
+2 # cottagecheese=cottage cheese # Meieriprodukter kan også være den proteinrike delen. # 345
+2 # makrell=makrell # Makrell er fet fisk. # 2345
+`, { vis: bit, sp: "Hvor på tallerkenen hører maten til? Sorter.", en: t => `Hvor på tallerkenmodellen hører **${t}** til?`, alle: k => `Velg alt som hører til i delen **${k}**.`, hint: "Potet hører sammen med kornet. Bønner og linser hører sammen med fisk, egg og kjøtt." });
+// Middager: rett, hva den har av de tre delene, og et godt forslag til det som mangler
+const MIDD = R(`
+123 # Fiskepinner og kokte poteter # 1|2 # Revet gulrot og erter
+123 # Pasta med tomatsaus og grønnsaker # 0|1 # Linser i sausen
+123 # Omelett med spinat og tomat # 0|2 # En skive grovt brød
+123 # Kylling og ris # 1|2 # Wokede grønnsaker
+1234 # Laks og brokkoli # 0|2 # Kokte poteter
+1234 # Grønnsakssuppe med gulrot og kålrot # 0 # Bønner i suppa og grovt brød
+234 # Pannekaker med skinke # 1|2 # Råkost av kål og eple
+234 # Risgrøt med kanel # 1 # Grønnsaksstaver, og egg eller fisk på brødskive
+234 # Taco med kjøttdeig og lefse # 1|2 # Mye salat, mais og tomat
+345 # Wok med grønnsaker og tofu # 0|2 # Nudler eller fullkornsris
+345 # Pita med hummus # 1|2 # Agurk, tomat og salat
+345 # Bakt potet med smør # 1 # Bønner i tomatsaus og en stor salat
+345 # Salat med tomat, agurk og melon # 0 # Kikerter og byggryn
+45 # Fiskesuppe med mest fløte og fisk # 2 # Mange grønnsaker og et stykke grovt brød
+`);
+const modH = (n, r) => { const [, rett, har, fors] = r.av(MIDD.filter(x => x[0].includes(n))), h = D(har).map(Number), mangler = [0, 1, 2].filter(i => !h.includes(i));
+  if (n < 4 || r.sjanse(.4)) return { type: "flervalg", sp: `**${rett}**\n\nHvilke deler av tallerkenmodellen mangler?`, riktige: mangler.map(i => DELER[i]), feil: h.map(i => DELER[i]), hint: "Finn fram alle tre: noe grønt, noe av korn eller potet, og noe med protein.", losning: `Her mangler **${og(mangler.map(i => DELER[i]))}**. Et godt forslag: ${liten1(fors)}.` };
+  const f = MIDD.filter(x => { const m = [0, 1, 2].filter(i => !D(x[2]).map(Number).includes(i)); return x[1] !== rett && !mangler.every(i => m.includes(i)); }).map(x => x[3]); return { type: "valg", sp: `**${rett}**\n\nHva gjør måltidet mest likt tallerkenmodellen?`, svar: fors, feil: r.trekk([...new Set(f)], 3), hint: "Finn ut hvilke av de tre delene som mangler først.", losning: `Måltidet mangler ${og(mangler.map(i => DELER[i]))}. **${fors}** fyller det som mangler.` }; };
+const PORSJ = [["1 gulrot", 1], ["1 lite eple", 1], ["1 liten banan", 1], ["½ appelsin", 1], ["7 cherrytomater", 1], ["5 jordbær", 1], ["20 bringebær", 1], ["3 buketter brokkoli", 1], ["1 dl juice", 1], ["2 små epler", 2], ["14 cherrytomater", 2], ["10 jordbær", 2], ["1 appelsin", 2], ["2 kokte poteter", 0], ["en neve rosiner", 0]];
+const modP = (n, r) => { const k = n < 3 ? 3 : n < 5 ? 4 : 5, u = PORSJ.filter((x, i) => n > 2 || i < 9), l = r.trekk(u, k), s = l.reduce((a, x) => a + x[1], 0);
+  if (n > 3 && r.sjanse(.5)) { const v = l.filter(x => x[1]), sum = v.reduce((a, x) => a + x[1], 0); if (sum < 5 && sum > 0) return { type: "tall", sp: `Rådet er minst **5 porsjoner** frukt, bær og grønnsaker om dagen. Én porsjon er 100 g. Så langt i dag:\n\n${v.map(x => "• " + x[0]).join("\n")}\n\nHvor mange **gram** mangler for å nå 5 porsjoner?`, svar: (5 - sum) * 100, enhet: "g", hint: "Tell porsjonene først. Gang det som mangler, med 100.", losning: `${v.map(x => `${x[0]}: ${x[1]}`).join("\n")}\nTil sammen ${sum}. Det mangler ${5 - sum} ${5 - sum === 1 ? "porsjon" : "porsjoner"}, altså **${(5 - sum) * 100} g**.` }; }
+  return { type: "tall", sp: `Hvor mange porsjoner frukt, bær og grønnsaker er dette til sammen?\n\n${l.map(x => "• " + x[0]).join("\n")}`, svar: s, enhet: s === 1 ? "porsjon" : "porsjoner", hint: n < 3 ? "Én liten frukt eller én gulrot er én porsjon." : "7 cherrytomater eller 5 jordbær er én porsjon. Potet og tørket frukt teller ikke.", losning: `${l.map(x => `${x[0]}: ${x[1]}`).join("\n")}\nTil sammen **${s}**.` }; };
+const modQ = lesQ(`
+12 # Hvor stor del av tallerkenen bør være grønnsaker, frukt og bær? # Halvparten # En firedel ~ Så mye er det av korn og av protein.|En tidel|Hele tallerkenen, hver eneste dag # Halvparten grønt, en firedel korn eller potet og en firedel protein. # Det er den største delen.
+12 # Hvor hører poteten til i tallerkenmodellen? # Sammen med korn # Sammen med grønnsakene ~ Potet har mye stivelse, så den hører til hos kornet.|Sammen med fisk og egg|Den er ikke lov å ha på tallerkenen # Potet gir energi fra stivelse, akkurat som ris, pasta og brød. # Hvilket næringsstoff har poteten mest av?
+12 # Hva er den beste drikken når du er tørst? # Vann # Saft|Brus uten kullsyre|Eplejuice til alle måltidene # «Drikk vann!» er ett av de sju kostrådene. # Se i midten av matsirkelen. # m_sirkel
+12 # Hva viser de tre tallerkenene? # At mye ulik mat passer i modellen # At bare laks er sunt|At alle må spise det samme|At maten må være norsk for at tallerkenen skal være riktig # Laks og poteter, dal med ris og bønner med tortilla har alle grønt, korn eller potet og protein. # Se om du finner de tre delene på hver tallerken. # m_tall
+123 # Hva er en kostmodell? # En enkel tegning som viser gode mengder # En person som viser fram klær|En regel med straff hvis du bryter den|En oppskrift på middag for hver dag i året # Modellen hjelper deg å velge, men den bestemmer ikke akkurat hva du skal spise. # Hva er et modellfly i forhold til et ekte fly?
+123 # Lapskaus er alt blandet i én gryte. Kan tallerkenmodellen brukes? # Ja, tenk på hva som er i gryta # Nei, modellen gjelder bare mat som ligger hver for seg|Nei, lapskaus er ikke mat|Ja, men bare hvis lapskausen sorteres med gaffel # Se etter nok grønnsaker, poteter og litt kjøtt eller bønner. # Hva er retten laget av?
+123 # Du er ikke glad i brokkoli. Hva kan du gjøre? # Velge en annen grønnsak # La den grønne halvdelen stå tom resten av livet|Spise bare potet ~ Potet er i en annen del.|Bytte den med saft # Modellen sier «grønnsaker, frukt og bær», ikke hvilke. Det finnes hundrevis å velge i. # Er brokkoli den eneste grønnsaken?
+123 # Hvor mange porsjoner frukt, bær og grønnsaker anbefales om dagen? # Minst fem # Nøyaktig én|Høyst to|Minst femti små porsjoner # Minst fem, og gjerne åtte. Én porsjon er omtrent 100 gram når du er over ti år. # Rådet kalles ofte det samme som antall fingre på én hånd.
+234 # Hvilken av disse teller **ikke** som en porsjon frukt eller grønt? # En kokt potet # En gulrot|Frosne erter og mais i en liten bolle|Hermetiske tomater # Potet er sunt, men regnes sammen med korn. Frossent og hermetisk grønt teller. # Hvilken har mest stivelse?
+234 # Må hvert eneste måltid se ut som tallerkenmodellen? # Nei, det er helheten som teller # Ja, ellers virker ikke maten|Ja, også når du bare spiser en gulrot på vei hjem fra skolen|Nei, modellen gjelder bare i helgene # Hva du spiser over dager og uker, betyr mest. Er frokosten uten grønt, kan du ta mer til middag. # Spiser vi likt hele uka?
+234 # Hvorfor er den grønne delen størst? # Den gir vitaminer, mineraler og fiber # Grønt er den vakreste fargen|Den er dyrest og bør derfor få mest plass|Den har mest protein # Grønnsaker og frukt gir mye næring, og mange spiser for lite av dem. # Hva har grønnsaker mye av?
+234 # Hva er mest bærekraftig og i tråd med kostrådene? # Mer belgvekster og fisk, mindre rødt kjøtt # Mer bacon og mindre bønner|Bare mat som er fløyet langt|Å kjøpe dobbelt så mye mat, så alle er sikre på å ha nok # Å dyrke belgvekster gir lite klimagasser, og rådet er å velge fisk, bønner og linser oftere enn rødt kjøtt. # Hvilke råvarer er bra for både kropp og klima?
+234 # Matsirkelen har flere felter enn tallerkenmodellen. Hva passer den best til? # Å tenke på hele dagen # Å måle temperaturen på maten|Å bestemme hvor stor tallerkenen bør være på restaurant|Å finne prisen # Matsirkelen har med melk, olje og nøtter også, som du får i løpet av dagen. # Hvilke felter mangler på en middagstallerken? # m_sirkel
+345 # En gammel plakat viser tallerkenen delt i tre like deler. Hva er nytt nå? # Den grønne delen er blitt større # Kornet er tatt helt bort|Proteinet skal fylle halve tallerkenen|Det er ingen forskjell på en tredel og en halv # Nå er rådet halvparten grønt. Forskning gjør at råd av og til endres. # Hva er størst, en tredel eller en halv?
+345 # To venner lager middag. Den ene er vegetarianer, den andre er vant til fisk. Hvilken plan passer best? # Tacobord med både bønner og fisk # Bare laks, så kan vegetarianeren spise potet|To helt ulike middager i to rom|Bare salatblader til begge, så ingen får protein # Med et bord der alle velger, kan begge få alle tre delene. # Hvordan kan begge få protein?
+345 # Hvilken lunsj er nærmest tallerkenmodellen? # Grovt brød, egg, paprika og eple # Loff med syltetøy og et glass saft|To bananer og en juice med ekstra mye fruktkjøtt|Skinke på en hvit bagett # Brød er korn, egg er protein, og paprika og eple er den grønne delen. # Let etter alle tre delene.
+345 # Hva er en svakhet ved tallerkenmodellen? # Den viser ikke hvor godt maten er laget # Den er for vanskelig til at noen kan huske den|Den gjelder bare i Norge|Den sier at alle må spise fisk # Den viser mengder, men ikke salt, sukker eller type fett. Da hjelper Nøkkelhullet og innholdet på pakken. # Hva kan du ikke se på en tegning av en tallerken?
+345 # Hvorfor er det greit at tallerkener ser ulike ut rundt i verden? # Samme næring finnes i mye ulik mat # Fordi modellen bare gjelder for noen folk|Fordi mat ikke har næring i andre land|Fordi alle land har akkurat de samme råvarene hele året # Korn kan være ris, mais, hvete eller teff. Protein kan være fisk, linser eller kjøtt. # Hva kan være kornet i India, i Mexico og i Etiopia?
+45 # En familie vil spise mer bærekraftig, men ingen vil bytte alt på en gang. Hva er en god start? # Bytte halve kjøttdeigen med linser i sausen # Kaste alt kjøttet i fryseren ~ Å kaste mat er dårlig for klimaet.|Slutte å spise middag på hverdager|Kjøpe nye tallerkener som er mye mindre # Små bytter er lette å fortsette med, og retten er fortsatt kjent. # Hvilket forslag klarer man å gjøre hver uke?
+45 # Du har 300 gram mat på tallerkenen. Hvor mye bør være grønt etter modellen? # Omtrent 150 g # Omtrent 75 g ~ Det er en firedel.|Omtrent 100 g ~ Det er en tredel.|Omtrent 300 g # Halvparten av 300 er 150. Modellen handler egentlig om plass på tallerkenen, så dette er et omtrentlig tall. # Hva er halvparten av 300?
+45 # En pizza med tykk bunn har ost, skinke og litt tomatsaus. Hvordan får du den nærmere modellen uten å droppe pizza? # Grov, tynnere bunn og mye grønnsaker # Dobbelt med ost og skinke|Kutte den i flere og mye mindre biter|Fjerne tomatsausen # Du kan endre deler av en rett du liker. Salat ved siden av hjelper også. # Hvilken del av modellen er det for lite av?
+45 # En app gir hver matvare grønn eller rød farge. En avokado ble rød fordi den har mye fett. Hva er problemet? # Appen ser bare på én ting # Avokado er en rød frukt|Alle apper tar alltid feil|Avokado har ikke fett, så appen må ha målt noe helt annet # Fettet i avokado er mest umettet, og den har fiber. En modell som ser på bare ett tall, kan bomme. # Hva slags fett er det i avokado?
+`);
+const modP2 = lesP(`
+12 # Halve tallerkenen bør være grønt, frukt og bær # Halve tallerkenen bør være kjøtt
+12 # Potet hører sammen med korn # Potet hører sammen med fisk
+12 # Vann er den beste tørstedrikken # Saft er den beste tørstedrikken
+123 # Bønner kan være den proteinrike delen # Bønner kan bare være pynt
+123 # Frosne grønnsaker teller med # Bare ferske grønnsaker teller
+123 # En gulrot er omtrent én porsjon # Du må spise fem gulrøtter for å få én porsjon
+234 # Modellen passer for gryteretter også # Modellen gjelder bare når maten ligger hver for seg
+234 # Det du spiser over tid, teller mest # Ett måltid bestemmer om du spiser sunt
+234 # Fisk, bønner og linser anbefales oftere enn rødt kjøtt # Rødt kjøtt anbefales oftere enn fisk og bønner
+345 # Kostråd kan endres når vi vet mer # Kostråd kan aldri endres
+345 # Mat fra mange kulturer passer i modellen # Bare norsk mat passer i modellen
+45 # En modell er en forenkling # En modell viser alt om maten
+45 # Tallerkenmodellen viser ikke hvor mye salt det er i maten # Tallerkenmodellen viser nøyaktig hvor mye salt det er
+`);
+const modT = trykkene("matsirkel", `
+12 # Trykk på det største feltet i matsirkelen. # gront # Se etter grønnsaker, frukt og bær. # Mest av maten bør være fra planter.
+12 # Hvor står drikken du bør velge når du er tørst? Trykk der. # vann # Se i midten. # Vann står i midten fordi vi trenger det til alle måltider.
+123 # Trykk på feltet der **poteten** hører til. # korn # Poteten bor sammen med brødet. # Potet og korn gir stivelse.
+123 # Trykk på feltet der **linser** hører til. # protein # De har mye av det samme som fisk og egg. # Belgvekster er proteinrike.
+234 # Trykk på feltet der **yoghurt** hører til. # meieri # Hva er yoghurt laget av? # Melk, yoghurt og ost gir blant annet kalsium og jod.
+234 # Trykk på feltet som er minst, men likevel viktig. # fett # Du trenger bare litt olje og en liten neve nøtter. # Olje og nøtter gir umettet fett.
+345 # Frokosten er grovt brød med makrell i tomat. Trykk på **to** felter den dekker best. # korn|protein # Hva er brødet, og hva er fisken? # Brødet er korn, og makrellen er proteinrik. Litt tomat er med også, men mest smak.
+345 # Lunsjen er havregrøt med melk og eple. Trykk på **tre** felter. # korn|meieri|gront # Ta én ingrediens om gangen. # Havre er korn, melk er meieri, og eple er frukt.
+`, {}, ["gront", "korn", "meieri", "protein", "fett", "vann"]);
+const modS = (n, r) => { const [navn, k] = r.av([["poteter", "potet"], ["fullkornsris", "ris"], ["fullkornspasta", "pasta"], ["grovt brød", "brod"]]), [pn, p] = r.av([["laks", "laks"], ["bønner", "bonner"], ["egg", "egg"], ["kylling", "kylling"]]); return { type: "sim", sp: `På kjøkkenbenken ligger ${navn} og ${pn}. Bygg ferdig tallerkenen etter tallerkenmodellen: alle tre delene, og riktig plass til det grønne.`, sim: "tallerkenbygger", start: { gront: "ingen", korn: k, protein: p, del: "kvart" }, maal: { gront: [50, 50], grupper: [3, 3] }, riktige: { gront: r.av(["salat", "brokkoli", "gulrot", "erter"]), del: "halv" }, hint: "Velg en grønnsak. Hvor stor del av tallerkenen skal den ha?", losning: "Velg en grønnsak, og gi den **halve tallerkenen**. Resten deles likt mellom korn eller potet og proteinrik mat." }; };
+const modB = begreper(`
+kostråd # råd fra myndighetene om hva som er bra å spise # 123
+tallerkenmodellen # viser hvor mye plass hver matgruppe bør få # 123
+matsirkelen # viser hva du bør få i deg i løpet av en dag # 123
+porsjon frukt eller grønt # omtrent 100 g når du er over ti år # 2345
+variert # mange ulike slags mat i løpet av uka # 1234
+bærekraftig # noe som ikke bruker opp jorda for dem som kommer etter oss # 2345
+planterik # mye mat fra planter, som korn, bønner og grønnsaker # 2345
+Helsedirektoratet # gir de norske kostrådene # 345
+forenkling # en tegning eller regel som utelater detaljer # 45
+rødt kjøtt # kjøtt fra storfe, sau, geit og svin # 345
+`, "Tenk på hva som er en tegning, hva som er et råd, og hva som er mat.");
+const modR = rekkene(`
+123 # Slik planlegger du en middag med tallerkenmodellen. Sett i rekkefølge. # Se hva du har i kjøleskapet|Velg grønnsaker til halve tallerkenen|Velg korn eller potet|Velg noe proteinrikt|Lag mat og smak til # Hva er lurt å gjøre før du velger?
+234 # Sett feltene på tallerkenen fra minst til størst for denne middagen: 50 g bønner, 70 g ris og 150 g grønnsaker. # bønner|ris|grønnsaker # Se på tallene.
+345 # Sett middagene fra minst til mest lik tallerkenmodellen. # Bare hvit loff|Loff med hvitost|Grovt brød med egg og litt agurk|Grovt brød med egg og en stor salat # Hvor mange deler har hver, og hvor mye grønt? # Først én del, så to, så alle tre med lite grønt, og til slutt alle tre med mye grønt.
+`);
+femte({
+  id: "mh5-modeller", kap: "Mat for kroppen", navn: "Tallerkenmodellen og matsirkelen", ikon: "🍽️", om: "Halvparten grønt, en firedel korn eller potet og en firedel protein.",
+  forklar: () => [
+    { t: "Hvor mye av hver mat er passe? Det kan være vanskelig å huske gram. Derfor finnes **modeller**: enkle tegninger som viser det på et blikk. Den vanligste er **tallerkenmodellen**. Den har tre deler.", f: F.sektor([["grønt og frukt", 50], ["korn eller potet", 25], ["proteinrikt", 25]]) },
+    { t: "Bygg en tallerken selv. Velg noe til hver del, og prøv med **en firedel** og **halve tallerkenen** grønt. Når er den i balanse? Finn to ulike tallerkener du har lyst på.", f: F.sim("tallerkenbygger", { gront: "ingen", korn: "potet", protein: "laks", del: "kvart" }) },
+    { t: "Modellen passer til mat fra hele verden. Laks med poteter, dal med ris og bønner med tortilla ser helt ulike ut. Men alle tre har noe grønt, noe av korn eller potet og noe med protein.", f: F.bilde("tallerkener", { navn: true }) },
+    { t: "**Matsirkelen** viser hele dagen. Den har med melk, olje, nøtter og vann også. Hva spiser du ofte, og hva finner du ikke i sirkelen? Godteri og brus er ikke med, for det er ikke noe vi trenger hver dag.", f: F.bilde("matsirkel", { navn: true }) },
+    { t: "Rådet er minst **fem porsjoner** frukt, bær og grønnsaker om dagen, og gjerne åtte. Når du er over ti år, er én porsjon omtrent **100 gram**: en gulrot, sju cherrytomater eller en halv appelsin. Potet teller ikke her. Den bor sammen med kornet.", f: kol(F.mat("gulrot", { b: 110, alt: "En gulrot" }), F.mat("appelsin", { b: 110, alt: "Appelsin" }), F.mat("bringebaer", { b: 110, alt: "Bringebær" })) },
+    { t: "En modell er en **forenkling**. Er alt blandet i ei gryte, tenker du på hva som er *i* gryta. Er ett måltid uten grønt, tar du mer senere. Og **bærekraftig** blir det når planter får mest plass og fisk, bønner og linser kommer oftere enn rødt kjøtt.", f: F.rett("gryterett", { b: 180, alt: "En gryterett" }) },
+    { t: "Sett tallerkenmodellen på bordet: grove tortillaer, bønner og masse grønt. Alle fyller sin egen, så den passer for vegetarianere også. Prøv å få halve tortillaen full av grønnsaker. Tåler noen ikke hvete, bruker dere maistortilla.", f: F.oppskrift({ tittel: "Bønnetortilla med kål og gulrot", porsjoner: 4, tid: "30 min", voksen: "ved komfyren og med kniven", bilde: F.rett("taco", { b: 150, alt: "Fylte tortillaer" }), ting: [[8, "", "små, grove tortillaer"], [1, "", "løk"], [1, "ss", "rapsolje"], [2, "bokser", "kidneybønner eller svarte bønner"], [1, "boks", "hakkede tomater"], [2, "ts", "malt spisskummen"], [0.5, "ts", "salt"], "Grønt", [0.25, "", "hodekål"], [2, "", "gulrøtter"], [2, "dl", "mais"], [1, "", "lime"], [2, "dl", "yoghurt naturell"]], utstyr: ["stekepanne", "dørslag", "rivjern", "kniv og skjærefjøl"], steg: ["Finhakk løken, og fres den blank i olja.", "Skyll bønnene i dørslaget. Ha bønner, tomater og spisskummen i panna, og la det småkoke i 10 minutter.", "Snitt kålen tynt, og riv gulrøttene. Bland med mais og limesaft.", "Mos litt av bønnene med en gaffel, så blir fyllet kremet. Smak til med salt.", "Varm tortillaene. Fyll dem med mest grønt, så bønner og en skje yoghurt."], tips: "Rester av bønnefyllet blir en god suppe neste dag. Spe med buljong og kok opp." }) }
+  ],
+  oppgave: blanding(["vvsqqPtthBk", "vsfqqPthhkBr", "fsqqPthhkBrS", "fqqqPthhkkBS", "qqqPtBhhkkrS"], { v: modK.v, s: modK.s, f: modK.f, h: modH, k: modP, q: spm(modQ, "Tenk på de tre delene: grønt, korn eller potet, og protein."), P: sanne(modP2, "Tenk på tallerkenen med de tre delene."), t: modT, S: modS, B: (n, r) => r.av([modB.p, modB.o, modB.h])(n, r), r: modR })
+});
 }

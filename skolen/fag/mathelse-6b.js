@@ -501,4 +501,242 @@ lag({
 4 # Drikker du havredrikk, bør den være [tilsatt|uten] kalsium, for havre har [lite|mye] av det fra før.`,
   X: [[1.8, 1, 5, kildeQ(["jern", "kalsium", "jod"])], [1.4, 3, 5, minTall], [1.3, 1, 3, jobbQ]]
 });
+
+/* ============================== LES INGREDIENSLISTA ============================== */
+/* Varer med ingredienser i prosent (navn og tall er funnet på til oppgavene) */
+const PAKKE = [
+  { navn: "Havregull", hva: "müsli", slag: "pose", bilde: "havregryn", farge: "#d99a2b", vekt: "500 g", g: 500, l: [["havregryn", 62], ["rosiner", 14], ["honning", 10], ["solsikkefrø", 8], ["rapsolje", 5], ["salt", 1]], n: { energi: 1700, fett: 11, mettet: 1.2, karbo: 62, sukker: 18, fiber: 8, protein: 10, salt: .5 } },
+  { navn: "Røde Rolf", hva: "ketchup", slag: "boks", bilde: "ketchup", farge: "#c8322b", vekt: "400 g", g: 400, l: [["tomatpuré", 65], ["sukker", 18], ["eddik", 12], ["maisstivelse", 3], ["salt", 2]], n: { energi: 450, fett: .1, mettet: 0, karbo: 24, sukker: 22, fiber: 1, protein: 1.5, salt: 2 } },
+  { navn: "Fjordkaka", hva: "fiskekaker", slag: "eske", bilde: "fiskekake", farge: "#2f7db0", vekt: "600 g", g: 600, l: [["fisk", 60], ["melk", 22], ["potetmel", 8], ["løk", 5], ["rapsolje", 4], ["salt", 1]], n: { energi: 520, fett: 5, mettet: .6, karbo: 9, sukker: 1.5, fiber: .5, protein: 11, salt: 1.2 }, alg: ["fisk", "melk"] },
+  { navn: "Solskiva", hva: "grovt brød", slag: "pose", bilde: "grovbrod", farge: "#9a6a35", vekt: "750 g", g: 750, l: [["sammalt hvete", 38], ["vann", 32], ["hvetemel", 20], ["havregryn", 6], ["gjær", 2], ["salt", 1], ["rapsolje", 1]], n: { energi: 980, fett: 2.5, mettet: .4, karbo: 40, sukker: 2, fiber: 7, protein: 9, salt: 1 }, alg: ["hvete", "hvetemel", "havregryn"] },
+  { navn: "Bærdrøm", hva: "bæryoghurt", slag: "beger", bilde: "yoghurt", farge: "#a63d7a", vekt: "150 g", g: 150, l: [["yoghurt", 80], ["bringebær", 9], ["sukker", 8], ["maisstivelse", 3]], n: { energi: 380, fett: 2.8, mettet: 1.8, karbo: 13, sukker: 12, fiber: .5, protein: 3.4, salt: .1 }, alg: ["yoghurt"] },
+  { navn: "Kikko", hva: "hummus", slag: "beger", bilde: "hummus", farge: "#c7a14a", vekt: "200 g", g: 200, l: [["kikerter", 58], ["rapsolje", 18], ["vann", 12], ["sesampasta", 8], ["sitronsaft", 3], ["salt", 1]], n: { energi: 1150, fett: 22, mettet: 2, karbo: 10, sukker: .5, fiber: 5, protein: 6, salt: 1 }, alg: ["sesampasta"] }
+];
+const vareAv = (p, o = {}) => F.vare({ navn: p.navn, slogan: p.hva, slag: p.slag, bilde: p.bilde, farge: p.farge, vekt: p.vekt, ingredienser: p.l, allergener: p.alg || [], naering: p.n, per: 100, side: "bak", ...o });
+const uProsent = p => p.l.map(x => x[0]);
+/* Hva er det mest av? Og hvor mye er det i pakka? */
+const listeQ = (r, n) => {
+  const p = r.av(PAKKE), slag = n === 1 ? 1 : n === 2 ? r.hel(1, 3) : r.hel(2, 5), i = r.hel(0, p.l.length - 2);
+  if (slag === 1) { const mest = n === 1 && r.sjanse(.6) || r.sjanse(.5); return { type: "valg", sp: `Dette står bak på en pakke ${p.hva}. Hvilken ingrediens er det **${mest ? "mest" : "minst"}** av?`, fig: vareAv({ ...p, l: uProsent(p) }, { vis: "ingredienser", naering: undefined }), svar: mest ? p.l[0][0] : p.l[p.l.length - 1][0], feil: r.trekk(p.l.slice(1, -1).map(x => x[0]), 3), losning: `Ingrediensene står etter **vekt**. Den det er mest av, står først: ${p.l[0][0]}. Den det er minst av, står sist: ${p.l[p.l.length - 1][0]}.`, hint: "Rekkefølgen på lista er ikke tilfeldig." }; }
+  if (slag === 2) { const [a, b] = [p.l[i], p.l[r.hel(i + 1, p.l.length - 1)]]; const v = r.bland([a[0], b[0]]); return { type: "valg", sp: `I ${p.hva} står ingrediensene slik:\n\n{lilla:«${stor1(uProsent(p).join(", "))}.»}\n\nHva er sant?`, svar: `Det er mer ${a[0]} enn ${b[0]}`, feil: [`Det er mer ${b[0]} enn ${a[0]}`, `Det er like mye av de to`, "Lista sier ingenting om mengden"], losning: `${stor1(a[0])} står foran ${b[0]} på lista. Da er det mer ${a[0]}, eller i hvert fall ikke mindre.`, hint: `Hvem av ${v[0]} og ${v[1]} står først?` }; }
+  if (slag === 3) { const s = r.trekk(p.l.map((x, j) => j).filter(j => p.l.findIndex(y => y[1] === p.l[j][1]) === j), Math.min(4, p.l.length)).sort((a, b) => a - b); return { type: "rekke", sp: `Du skal skrive ingredienslista til ${p.hva}. Sett ingrediensene i riktig rekkefølge.`, fig: F.tabell([["I 100 g", "Vekt"], ...r.bland(s).map(j => [p.l[j][0], p.l[j][1] + " g"])]), svar: s.map(j => p.l[j][0]), losning: `Mest først: ${s.map(j => `${p.l[j][0]} (${p.l[j][1]} g)`).join(", ")}.`, hint: "Den tyngste ingrediensen skal stå først." }; }
+  const x = p.l[slag === 4 ? 0 : r.hel(0, 2)], s = x[1] * p.g / 100; return { type: "tall", sp: `En pakke ${p.hva} veier **${p.vekt}**. På lista står det «${x[0]} ${x[1]} %». Hvor mange gram er det?`, svar: s, enhet: "g", losning: `1 % av ${p.g} g er ${tall(p.g / 100)} g. ${x[1]} · ${tall(p.g / 100)} = **${tall(s)} g**.`, hint: "Finn 1 % først: Del vekten på 100." };
+};
+/* Næringsinnhold: per 100 g og per porsjon */
+const naerQ = (r, n) => {
+  const p = r.av(PAKKE), fig = vareAv(p, { vis: "naering" }), F1 = [["fett", "fett"], ["sukker", "sukkerarter"], ["fiber", "fiber"], ["protein", "protein"], ["salt", "salt"]], [k, navn] = r.av(F1);
+  if (n < 3 || r.sjanse(.3)) return { type: "tall", sp: `Les på pakka. Hvor mange gram **${navn}** er det i 100 g ${p.hva}?`, fig, svar: p.n[k], enhet: "g", losning: `I tabellen står det ${navn}: **${tall(p.n[k])} g** per 100 g.`, hint: "Finn riktig linje i tabellen." };
+  const por = r.av([50, 200, 25, 150].filter(g => Number.isInteger(Math.round(p.n[k] * g * 100) / 1000) || g === 50 || g === 200)), s = Math.round(p.n[k] * por) / 100; return { type: "tall", sp: `Du spiser **${por} g** ${p.hva}. Hvor mange gram **${navn}** får du i deg?`, fig, svar: s, enhet: "g", tol: .011, hvis: { [tall(p.n[k])]: `Det er i 100 g. Du spiser ${por} g.` }, losning: `Per 100 g er det ${tall(p.n[k])} g. ${por} g er ${tall(por / 100)} av 100 g: ${tall(por / 100)} · ${tall(p.n[k])} = **${tall(s)} g**.`, hint: "Tallene på pakka gjelder 100 g. Hvor stor del av 100 g spiser du?" };
+};
+/* Sukker med andre navn */
+const SUKKERNAVN = ["sirup", "honning", "glukose", "fruktose", "druesukker", "glukosesirup", "rørsukker", "sukrose"], IKKESUKKER = ["havregryn", "salt", "rapsolje", "gjær", "maisstivelse", "eddik", "vann", "hvetemel", "karri", "sitronsyre", "solsikkefrø"];
+const sukkerQ = (r, n) => { const s = r.trekk(SUKKERNAVN, n < 3 ? 2 : 3), i = r.trekk(IKKESUKKER, 3); if (n > 3 && r.sjanse(.5)) { const l = [i[0], s[0], i[1], s[1], ...(s[2] ? [s[2]] : []), "salt"].filter((x, j, a) => a.indexOf(x) === j), t = l.filter(x => SUKKERNAVN.includes(x)).length; return { type: "tall", sp: `Hvor mange av ingrediensene er en slags **sukker**?\n\n{lilla:«${stor1(l.join(", "))}.»}`, svar: t, losning: `${stor1(og(l.filter(x => SUKKERNAVN.includes(x))))} er sukker med andre navn. Det er **${t}**. Når sukkeret deles på flere navn, havner hvert av dem lenger ned på lista.`, hint: "Sirup, honning og ord som slutter på -ose, er sukker." }; } return { type: "flervalg", sp: "Hvilke av disse er en slags **sukker**? Velg alle som passer.", riktige: s, feil: i, losning: `${stor1(og(s))} er sukker med andre navn. Ord som slutter på **-ose**, er ofte sukker.`, hint: "Se etter sirup, honning og ord som slutter på -ose." }; };
+FIG.baklista = () => vareAv(PAKKE[0], { vis: "ingredienser" });
+FIG.bakdato = () => F.vare({ navn: "Fjordkaka", slogan: "fiskekaker", slag: "eske", bilde: "fiskekake", farge: "#2f7db0", vekt: "600 g", ingredienser: ["fisk (60 %)", "melk", "potetmel", "løk", "salt"], allergener: ["fisk", "melk"], oppbevaring: "Kjøles, 0–4 °C", dato: ["Siste forbruksdag", "14.03.2027"], side: "bak" });
+FIG.tobrod = () => rad([[F.merke("grov2", { b: 90 }), "brød A"], [F.merke("grov4", { b: 90 }), "brød B"]], 110);
+FIG.eliste = () => F.tabell([["På lista", "Hva det er"], ["E 300", "vitamin C, holder fargen"], ["E 330", "sitronsyre, gjør maten sur"], ["E 100", "gurkemeie, gir gul farge"], ["E 440", "pektin fra eple, gjør syltetøy tykt"]]);
+lag({
+  id: "mh6-ingredienser", kap: "Les på pakka", navn: "Les ingredienslista", ikon: "🔎", om: "Hva som er i pakka, hvor mye det er, og hva tallene betyr.",
+  forklar: () => [
+    { t: "Forsiden av pakka vil at du skal kjøpe den. **Baksiden** forteller hva du får. Det er lover som bestemmer hva som må stå der. Når du kan lese baksiden, kan ingen lure deg.", f: vareAv(PAKKE[0], { side: "foran", merker: [] }) },
+    { t: "Først **ingredienslista**. Ingrediensene står etter vekt: Det er **mest av det som står først**, og minst av det som står sist. Her er det mest havregryn. Havren er framhevet på forsiden, og derfor må de også skrive **hvor mange prosent** det er.", f: vareAv(PAKKE[0], { vis: "ingredienser", naering: undefined }) },
+    { t: "Prosent kan du regne om til gram. Pakka veier 500 g, og 62 % er havregryn:\n\n1 % av 500 g er 5 g.\n$62 \\cdot 5 = 310$ g havregryn.", f: F.tabell([["I 500 g müsli", "Gram"], ["havregryn, 62 %", "310 g"], ["rosiner, 14 %", "70 g"], ["honning, 10 %", "50 g"]]) },
+    { t: "Så **næringsinnholdet**. Tallene gjelder nesten alltid **100 g**. Da kan du sammenligne to pakker, selv om de er ulikt store. Men det er ikke det du spiser! Tar du 50 g müsli, må du halvere tallene.", f: vareAv(PAKKE[0], { vis: "naering" }) },
+    { t: "**Sukker** har mange navn: sirup, honning, glukose, fruktose, druesukker. Ord som slutter på **-ose**, er ofte sukker. I næringsinnholdet står alt samlet som **sukkerarter**. Der er også sukkeret som finnes naturlig i melk og frukt.", f: rad([[F.mat("sukker", { b: 84 }), "sukker"], [F.mat("honning", { b: 84 }), "honning"], [F.mat("drue", { b: 84 }), "fruktsukker"]], 92) },
+    { t: "**E-nummer** høres farlig ut, men er bare en kode. Den betyr at stoffet er undersøkt og godkjent. Noen er helt vanlige ting. E 300 er vitamin C, og E 100 er gurkemeie. Du trenger ikke være redd for dem, men du kan velge varer med få ingredienser hvis du vil.", f: F.tabell([["På lista", "Hva det er"], ["E 300", "vitamin C"], ["E 330", "sitronsyre"], ["E 100", "gurkemeie"]]) },
+    { t: "På brødposen ser du **brødskalaen**. Den viser hvor stor del av melet som er sammalt eller hele korn. Fire fylte felt betyr at brødet er ekstra grovt, 76–100 %. Fargen på brødet sier lite, for sirup og malt kan gjøre et fint brød mørkt.", f: F.bilde("grovhet", { utforsk: true }) },
+    { t: "Nå skal du lage din egen vare! Lag müsli, og skriv ingredienslista etterpå. Hva veier mest? Finn et navn, og tegn forsiden. Pass på at du ikke lover noe som ikke er sant.", f: F.oppskrift({ tittel: "Din egen müsli", porsjoner: 10, tid: "35 min", ovn: "150 grader", voksen: "ved ovnen", bilde: F.mat("havregryn", { b: 120 }), ting: [[4, "dl", "havregryn (160 g)"], [1, "dl", "solsikkefrø (60 g)"], [1, "dl", "rosiner (60 g)"], [2, "ss", "honning (ca. 40 g)"], [2, "ss", "rapsolje (ca. 27 g)"], [1, "krm", "salt (1 g)"]], utstyr: ["bolle", "sleiv", "stekebrett", "bakepapir"], steg: ["Sett ovnen på 150 grader.", "Rør sammen olje, honning og salt i bollen.", "Bland inn havregryn og frø til alt er fuktig.", "Spre det tynt på bakepapir. Stek midt i ovnen i 20–25 minutter. Rør om et par ganger.", "La müslien bli helt kald. Da blir den sprø. Bland i rosinene til slutt.", "Ha den i en tett boks, og lim på lista di."], tips: "Barn under ett år skal ikke ha honning. Tåler noen ikke gluten, må havren være merket glutenfri." }) }
+  ],
+  S: [{ n: [1, 4], sp: "Hvor på pakka finner du svaret?", k: ["Ingredienslista", "Næringsinnholdet", "Andre steder på pakka"], hint: "Lista sier hva varen er laget av. Tabellen sier hvor mye det er av hvert næringsstoff.", t: `0 # Er det honning i müslien?
+0 # Er det mest fisk eller mest mel?
+0 # Er det hasselnøtter i sjokoladen?
+0 # Hvilke krydder er brukt?
+1 # Hvor mye salt er det i 100 g?
+1 # Hvor mye fiber er det i brødet?
+1 # Hvor mange gram protein er det?
+1 # Hvor mye mettet fett er det?
+2 # Hvor lenge holder varen seg?
+2 # Hvor mye veier pakka?
+2 # Skal den stå i kjøleskapet?
+2 # Hvem har laget varen?` }],
+  Q: `1 # Hvordan er ingredienslista ordnet? # Mest først og minst sist # Etter alfabetet|Billigst først og dyrest sist|Sunnest først og usunnest sist # Rekkefølgen følger vekten av ingrediensene. # Se på hva som står først på et brød.
+1 # Næringsinnholdet gjelder nesten alltid en bestemt mengde. Hvilken? # 100 g eller 100 ml # én skje|hele pakka|en dagsporsjon # Da kan vi sammenligne pakker som er ulikt store. # Det er et rundt tall.
+1 # Hvilken ingrediens er det mest av i denne müslien? # havregryn # rosiner|honning|salt # Havregryn står først på lista. # Se etter den første. # baklista
+1 # Hva betyr det når en ingrediens står aller sist? # Det er minst av den # Den er dyrest|Den er farlig|Den er lagt til av butikken # Ofte er det salt, krydder eller vitaminer. # Lista går fra mye til lite.
+1 # Hva forteller forsiden på pakka mest om? # Det produsenten vil at du skal legge merke til # Alt som er i varen|Hvem som har kjøpt den|Hva den koster å lage # Forsiden er nesten som en reklame. Fakta står bak. # Hvem har laget forsiden?
+1 # Hvilken av disse er en slags sukker? # sirup # stivelse|gjær|eddik # Sirup er sukker og vann. # Den er seig og søt.
+2 # Et brød er mørkebrunt. Hvordan vet du om det er **grovt**? # Se på brødskalaen og ingredienslista # Se på fargen på skorpa~Sirup og malt kan gjøre et fint brød mørkt.|Kjenn om det er tungt|Se om det er firkantet # Står sammalt mel eller hele korn først, er det grovt. # Hvor finner du fakta?
+2 # Hvilket brød er grovest? # brød B # brød A|de er like grove|det kan vi ikke vite # Fire fylte felt betyr 76–100 % sammalt mel eller hele korn. Brød A har 26–50 %. # Tell hvor mange felt som er fylt. # tobrod
+2 # Hva betyr et **E-nummer** på lista? # Stoffet er undersøkt og godkjent # Stoffet er ekstra farlig|Varen kommer fra et eple|Varen er økologisk # Koden brukes i hele Europa. Noen E-numre er vanlige stoffer, som vitamin C. # Hvem gir et slikt nummer?
+2 # Tabellen viser fire E-numre. Hvilket gjør maten **sur**? # E 330 # E 100|E 300|E 440 # E 330 er sitronsyre, som finnes i sitroner. # Hvilken har noe med sitron å gjøre? # eliste
+2 # En drikk har lista «Vann, sukker, eplesaft, sitronsyre, aroma». Hva er det mest av etter vann? # sukker # eplesaft~Selv om det er et eple på flaska, er det mer sukker.|sitronsyre|aroma # Sukker står som nummer to på lista. # Hvilket ord kommer rett etter vann?
+2 # Du ser på bildet av fiskekakene. Hva betyr «Siste forbruksdag 14.03.2027»? # De skal ikke spises etter den datoen # De smaker best etter den datoen|De ble laget den dagen|De koster mindre fra den dagen # Den står på mat som kan bli farlig uten at du merker det. # Hva betyr ordet «siste»? # bakdato
+3 # Forsiden sier «Med ekte blåbær!», og på lista står det «blåbær 2 %». Hva er lurest å tenke? # Det er sant, men det er svært lite # Det er mest blåbær i pakka|Det er ikke lov å skrive prosent|Blåbær veier ingenting # 2 % av 500 g er 10 g, omtrent ti bær. # Hvor mye er 2 % av hele pakka?
+3 # Hvorfor deler noen produsenter sukkeret i «sukker, glukosesirup, honning» på lista? # Da havner hvert av dem lenger ned # Da blir varen mindre søt|Da forsvinner sukkeret i ovnen|Da slipper de å skrive det i tabellen # Legger du dem sammen, kan det være mest sukker av alt. Tabellen med sukkerarter viser hele mengden. # Hva hadde stått først hvis alt var skrevet som «sukker»?
+3 # En yoghurt naturell har 4 g sukkerarter per 100 g, men ikke sukker på lista. Hvordan går det til? # Det er naturlig melkesukker # Noen har glemt å skrive det|Yoghurt blir søt av kulda|Tallet er bare til pynt # Melk har sukker av seg selv. Det heter laktose. # Hva er yoghurt laget av?
+3 # Müslien har 18 g sukkerarter per 100 g. Hvor mye er det i en porsjon på 50 g? # 9 g # 18 g~Det er i 100 g.|36 g|5 g # 50 g er halvparten av 100 g, og halvparten av 18 er 9. # Hvor stor del av 100 g er porsjonen?
+3 # Hvilke opplysninger **må** stå på en pakke med ferdig mat? # ingredienser|næringsinnhold|holdbarhet # hvor god maten smaker # I tillegg må det stå blant annet vekt, allergener og hvem som er ansvarlig. # Hva er fakta, og hva er mening?
+3 # «Kyllingpølser» har lista «kyllingkjøtt 55 %, vann, potetmel …». Hvor stor del er **ikke** kylling? # 45 % # 55 %|5 %|100 % # 100 − 55 = 45. Resten er vann, mel, krydder og annet. # Alt til sammen er 100 %.
+4 # Chips A har 1,2 g salt per 100 g. Chips B har 0,6 g salt per porsjon på 30 g. Hvilken er saltest? # B, for det er 2 g per 100 g # A, for 1,2 er mer enn 0,6|De er like salte|Det går ikke an å finne ut # 30 g har 0,6 g. 10 g har 0,2 g, og 100 g har 2 g. Pass på om tallene gjelder porsjon eller 100 g! # Regn om B til 100 g.
+4 # På et brød står det «grovt, 60 %». Hva er det 60 % **av**? # av melet # av hele brødet, med vann og alt|av fiberen|av prisen # Brødskalaen viser hvor stor del av melet og kornet som er sammalt eller helt. # Hva i brødet kan være grovt eller fint?
+4 # To syltetøy: A har «bær 60 %, sukker», og B har «sukker, bær 35 %». Hva er sant om B? # Det er mer sukker enn bær i det # Det er mer bær enn i A|Det er like mye av hvert|Det har ikke sukker i seg # Sukker står foran bær på lista. Derfor er det mer enn 35 % sukker. # Hva står først?
+4 # Hvorfor står «havregryn (62 %)» med prosent, men ikke «salt»? # Havre er framhevet på pakka # Salt kan ikke veies|Prosent brukes bare på korn|Salt har ikke noe navn # Når navnet, bildet eller teksten på pakka framhever en ingrediens, må de skrive hvor mye det er av den. # Hva er det bilde av på pakka?
+4 # Hva er det beste tipset når du vil finne en yoghurt med lite **tilsatt** sukker? # Se om sukker står på ingredienslista # Se etter det fineste bæret på lokket|Velg den som er rosa|Velg den dyreste # Naturell yoghurt har bare melkesukker. Du kan ha i bær selv. # Hvor ser du hva som er tilsatt?
+5 # En müsli på 400 g har 25 % nøtter og frø. En annen på 750 g har 16 %. Hvilken pakke har flest gram nøtter og frø? # Den på 750 g # Den på 400 g~Prosenten er høyere, men pakka er mindre.|De har like mange gram|Den med mest salt # 25 % av 400 g er 100 g. 16 % av 750 g er 120 g. # Regn ut hver for seg.
+5 # En drikk har 10 g sukkerarter per 100 ml. Hvor mye sukker er det i en flaske på ½ liter? # 50 g # 10 g|20 g|100 g # ½ liter er 500 ml, altså fem ganger så mye: 5 · 10 = 50 g. Det er omtrent 25 sukkerbiter. # Hvor mange ganger 100 ml er det i flaska?
+5 # «Uten tilsatt sukker» står på en juice med 9 g sukkerarter per 100 ml. Er det løgn? # Nei, sukkeret kommer fra frukten # Ja, for juice kan ikke ha sukker|Ja, for 9 g er for lite|Nei, for sukkerarter er det samme som salt # Teksten er sann, men juice har likevel omtrent like mye sukker som mange bruser. Derfor er det lurt å lese tabellen også. # Hva er juice laget av?
+5 # Du skal lage ingredienslista til pannekaker med 6 dl melk (600 g), 3 egg (180 g), 3 dl mel (180 g) og ½ ts salt (3 g). Hvilken liste er riktig? # melk, egg, hvetemel, salt # hvetemel, melk, egg, salt|salt, hvetemel, egg, melk|egg, hvetemel, melk, salt # Melk veier mest og salt minst. Egg og mel veier like mye her, så de to kan bytte plass. # Hva veier mest?`,
+  P: `1 # Det er mest av ingrediensen som står først # Det er mest av ingrediensen som står sist
+1 # Næringsinnholdet gjelder 100 g eller 100 ml # Næringsinnholdet gjelder alltid hele pakka
+2 # Mørkt brød kan være fint brød # Mørkt brød er alltid grovt
+2 # E-nummer betyr at stoffet er godkjent # E-nummer betyr at stoffet er farlig
+3 # Glukose og sirup er sukker # Glukose og sirup er en slags fiber
+3 # Naturell yoghurt har naturlig melkesukker # Naturell yoghurt må ha tilsatt sukker for å være yoghurt
+4 # Forsiden kan være sann og likevel gi feil inntrykk # Alt som står på forsiden, er løgn
+4 # Allergener skal være framhevet på lista # Allergener trenger ikke å stå på pakka
+5 # Sukkerarter i tabellen er både tilsatt og naturlig sukker # Sukkerarter i tabellen er bare sukker som er tilsatt`,
+  B: `1 # ingrediens # noe maten er laget av
+1 # næringsinnhold # tabellen med fett, sukker, protein og salt
+2 # sukkerarter # alt sukkeret til sammen, også det naturlige
+2 # sammalt mel # mel der hele kornet er med
+2 # E-nummer # kode for et godkjent stoff i mat
+3 # produsent # den som har laget varen
+3 # brødskalaen # viser hvor grovt et brød er
+4 # framheve # å gjøre noe ekstra tydelig, for eksempel med fet skrift
+4 # aroma # stoff som gir lukt og smak`,
+  Y: `1 # Det er [mest|minst] av ingrediensen som står først, og [minst|mest] av den som står sist.
+2 # Tallene i tabellen gjelder [100 g|1 kg|én skje]. Spiser du 50 g, får du [halvparten|det dobbelte].
+3 # Glukose, fruktose og [sirup|stivelse|gjær] er sukker. I tabellen står alt samlet som [sukkerarter|fiber].
+4 # Er en ingrediens [framhevet|glemt] på forsiden, må det stå hvor mange [prosent|kroner] det er av den.`,
+  X: [[3.2, 1, 5, listeQ], [2, 1, 5, naerQ], [1.3, 2, 5, sukkerQ]]
+});
+
+/* ============================== ALLERGI OG INTOLERANSE ============================== */
+/* Varer og allergenene i dem (alt er funnet på) */
+const AV = [
+  ["Fiskekaker", ["fisk (60 %)", "melk", "potetmel", "løk", "salt"], ["fisk", "melk"], "fiskekake"], ["Tomatsuppe", ["tomat (65 %)", "vann", "fløte", "løk", "selleri", "salt"], ["melk", "selleri"], "tomat"], ["Pesto", ["basilikum", "rapsolje", "ost", "cashewnøtter", "salt"], ["melk", "nøtter"], "basilikum"],
+  ["Hummus", ["kikerter (58 %)", "rapsolje", "vann", "sesampasta", "sitronsaft", "salt"], ["sesamfrø"], "hummus"], ["Majones", ["rapsolje (75 %)", "vann", "eggeplomme", "eddik", "sennep", "salt"], ["egg", "sennep"], "majones"], ["Kjeks", ["hvetemel", "sukker", "smør", "sirup", "salt"], ["gluten", "melk"], "knekkebrod"],
+  ["Soyasaus", ["vann", "soyabønner", "hvete", "salt"], ["soya", "gluten"], "soyasaus"], ["Müslibar", ["havregryn", "honning", "peanøtter", "rosiner", "salt"], ["gluten", "peanøtter"], "havregryn"], ["Grønnsakssuppe", ["vann", "gulrot", "potet", "purre", "salt", "pepper"], [], "gulrot"], ["Karbonader", ["storfekjøtt (85 %)", "vann", "potetmel", "løk", "salt", "pepper"], [], "karbonade"],
+  ["Rekesalat", ["reker (40 %)", "rapsolje", "eggeplomme", "dill", "sennep", "salt"], ["skalldyr", "egg", "sennep"], "reke"], ["Knekkebrød", ["sammalt rug", "vann", "sesamfrø", "salt"], ["gluten", "sesamfrø"], "knekkebrod"], ["Eplemos", ["epler (90 %)", "sukker", "vann"], [], "eple"]
+];
+const SKJULT = { melk: { ost: "ost er laget av melk", smør: "smør er laget av melk", "fløte": "fløte er en del av melken" }, gluten: { hvetemel: "hvete har gluten", hvete: "hvete har gluten", "sammalt rug": "rug har gluten", havregryn: "vanlig havre har spor av hvete eller bygg" }, sesamfrø: { sesampasta: "sesampasta er malte sesamfrø" }, egg: { eggeplomme: "plommen er en del av egget" }, nøtter: { cashewnøtter: "cashewnøtter hører til nøttene" }, soya: { soyabønner: "soyabønner er soya" }, skalldyr: { reker: "reker er skalldyr" } };
+const hvorforA = (v, a) => { const s = SKJULT[a] || {}, t = v[1].find(x => s[x.replace(/ \(.*/, "")]); return t ? `${t.replace(/ \(.*/, "")}: ${s[t.replace(/ \(.*/, "")]}` : `det står ${a} på lista`; };
+const ALGN = ["melk", "egg", "gluten", "fisk", "soya", "sesamfrø", "nøtter", "peanøtter", "skalldyr", "sennep", "selleri"];
+const sier = a => a === "gluten" ? "har cøliaki og tåler ikke gluten" : `er allergisk mot ${a}`;
+const kanQ = (r, n) => {
+  const a = r.av(n < 3 ? ["melk", "egg", "fisk", "nøtter", "gluten"] : ["melk", "egg", "gluten", "sesamfrø", "soya", "sennep", "selleri", "skalldyr"]), hvem = r.av(HVEM), har = AV.filter(v => v[2].includes(a)), uten = AV.filter(v => !v[2].includes(a)), kort = l => l.join(", ");
+  if (r.sjanse(.5)) { const ok = r.av(uten), nei = r.trekk(har, Math.min(2, har.length)); while (nei.length < 2) return kanQ(r, n); const l = r.bland([ok, ...nei]); return { type: "valg", sp: `${hvem} ${sier(a)}. Hvilken av disse varene passer?`, fig: F.tabell([["Vare", "Ingredienser"], ...l.map(v => [v[0], kort(v[1])])]), valg: l.map(v => v[0]), svar: ok[0], losning: nei.map(v => `**${v[0]}** passer ikke: ${hvorforA(v, a)}.`).join("\n") + `\n**${ok[0]}** har ikke ${a}.`, hint: `Hva er laget av ${a === "gluten" ? "hvete, rug eller bygg" : a}?` }; }
+  const v = r.av(AV.filter(x => x[2].length)), g = v[2], f = r.trekk(ALGN.filter(x => !g.includes(x) && !(x === "peanøtter" && g.includes("nøtter")) && !(x === "nøtter" && g.includes("peanøtter"))), 5 - g.length); return { type: g.length > 1 ? "flervalg" : "valg", sp: `Hvilke${g.length > 1 ? "" : "t"} av allergenene er i ${v[0].toLowerCase()}?${g.length > 1 ? " Velg alle som passer." : ""}\n\n{lilla:«${stor1(kort(v[1]))}.»}`, fig: F.mat(v[3], { b: 110 }), ...(g.length > 1 ? { riktige: g, feil: f } : { svar: g[0], feil: f.slice(0, 3) }), losning: g.map(x => `**${stor1(x)}:** ${hvorforA(v, x)}.`).join("\n"), hint: "Noen allergener gjemmer seg bak andre ord. Hva er smør laget av?" };
+};
+/* Bytt ut */
+const BYTT = [["melk i pannekaker", "havredrikk", "melk", "Havredrikk er laget av havre og vann. Den som også har cøliaki, trenger en glutenfri plantedrikk."], ["hvetemel i sausen", "maisstivelse", "gluten", "Mais har ikke gluten."], ["smør på brødet", "margarin uten melk", "melk", "Noen margariner har melk i seg, så les på pakka."], ["nøtter på salaten", "ristede solsikkefrø", "nøtter", "Solsikkefrø er frø, ikke nøtter. Sjekk at det ikke står «kan inneholde spor av nøtter»."], ["fløte i suppa", "kokosmelk", "melk", "Kokosmelk er ikke melk fra dyr, selv om den heter det."], ["soyasaus i woken", "salt og limesaft", "soya", "Vanlig soyasaus har både soya og hvete."], ["pasta av hvete", "pasta av ris eller mais", "gluten", "Husk egen kjele og egen sil."], ["pesto med cashewnøtter", "urter, olje og solsikkefrø", "nøtter", "Du kan lage den selv og vet akkurat hva som er i."]];
+const byttQ = (r, n) => { if (r.sjanse(.4)) { const l = r.trekk(BYTT, n < 3 ? 3 : 4); return { type: "par", sp: "Hva kan du bytte med?", par: l.map(x => [x[0], x[1]]), losning: l.map(x => `**${stor1(x[0])} → ${x[1]}.** ${x[3]}`).join("\n"), hint: "Hva gjør ingrediensen i retten? Gir den væske, sprøhet eller tykkelse?" }; } const x = r.av(BYTT), hvem = r.av(HVEM), feil = { melk: ["laktosefri melk", "yoghurt", "kesam"], gluten: ["rugmel", "speltmel", "byggmel"], nøtter: ["hakkede mandler", "valnøtter", "hasselnøttsmør"], soya: ["misopasta av soya", "tofu", "sukkerfri soyasaus"] }[x[2]]; return { type: "valg", sp: `${hvem} ${sier(x[2])}. Hva kan du bruke i stedet for ${x[0]}?`, svar: x[1], feil, losning: x[3] + ({ melk: " Laktosefri melk er fortsatt melk og har de samme proteinene.", gluten: " Rug, spelt og bygg har gluten.", nøtter: " Mandler, valnøtter og hasselnøtter er nøtter.", soya: " Miso og tofu er laget av soyabønner." }[x[2]]), hint: `Hvilke av svarene har fortsatt ${x[2]} i seg?` }; };
+/* Hva handler det om: allergi, laktoseintoleranse eller cøliaki? */
+const TRE = [["Immunforsvaret reagerer på proteiner i egg.", 0], ["En smule peanøtt kan være farlig.", 0], ["Leppene hovner opp rett etter en bit fisk.", 0], ["Kroppen lager for lite av stoffet som deler melkesukker.", 1], ["Litt melk går bra, men mye gir vondt i magen.", 1], ["Gulost går vanligvis fint, for den har nesten ikke melkesukker.", 1], ["Gluten skader tarmen, og kosten må være glutenfri hele livet.", 2], ["Hvete, rug og bygg må bort, men ris og mais går fint.", 2], ["Det er en sykdom der kroppen angriper sin egen tarm.", 2]];
+const treQ = (r, n) => { const k = ["Matallergi", "Laktoseintoleranse", "Cøliaki"]; if (r.sjanse(.5)) { const l = r.trekk(TRE, n < 3 ? 4 : 6); if (new Set(l.map(x => x[1])).size < 2) return treQ(r, n); return { type: "sorter", sp: "Hva handler det om?", kurver: k, ting: l, losning: k.map((x, i) => `**${x}:** ${TRE.filter(t => t[1] === i)[0][0]}`).join("\n"), hint: "Allergi er immunforsvaret, laktose er melkesukker, og cøliaki handler om gluten." }; } const x = r.av(TRE); return { type: "valg", sp: `Hva passer beskrivelsen til?\n\n{lilla:«${x[0]}»}`, valg: k, svar: k[x[1]], losning: ["**Matallergi:** Immunforsvaret tror at et protein i maten er farlig. Selv små mengder kan være nok.", "**Laktoseintoleranse:** Kroppen har for lite av stoffet som deler melkesukker. Det er ubehagelig, men ikke en allergi.", "**Cøliaki:** Gluten får kroppen til å skade tarmen. Det er verken allergi eller vanlig intoleranse, og kosten må være glutenfri."][x[1]], hint: "Se etter ordene immunforsvar, melkesukker og gluten." }; };
+FIG.spor = () => F.vare({ navn: "Krøsj", slogan: "sprø havrekjeks", slag: "eske", bilde: "havregryn", farge: "#7a4fa0", vekt: "200 g", ingredienser: ["havregryn (45 %)", "hvetemel", "sukker", "smør", "salt"], allergener: ["havregryn", "hvetemel", "smør"], spor: ["mandler"], side: "bak" });
+FIG.varsel = () => F.tabell([["Tegn på alvorlig allergi"], ["trang hals eller tung pust"], ["utslett og hevelse i ansiktet"], ["kaster opp, blir svimmel"]]);
+lag({
+  id: "mh6-allergi", kap: "Les på pakka", navn: "Mat som alle kan spise", ikon: "🥜", om: "Allergi, intoleranse og cøliaki, og hvordan vi lager trygg mat sammen.",
+  forklar: () => [
+    { t: "I nesten hver klasse er det noen som ikke tåler all mat. For dem er det ikke snakk om å like eller ikke like. Det kan være **alvorlig**. Den gode nyheten: Når dere kan litt om det, kan alle spise sammen.", f: F.bilde("maltid", {}) },
+    { t: "**Allergi:** Immunforsvaret, som skal passe på mot sykdom, tror at et protein i maten er farlig. Så lite som en smule kan være nok. Derfor må maten unngås **helt**. Vanlige ting barn er allergiske mot, er melk, egg, nøtter, peanøtter og fisk.", f: rad([[F.mat("melk", { b: 66 }), "melk"], [F.mat("egg", { b: 66 }), "egg"], [F.mat("peanott", { b: 66 }), "peanøtt"], [F.mat("torsk", { b: 66 }), "fisk"]], 72) },
+    { t: "**Laktoseintoleranse** er noe annet. Melk har et sukker som heter laktose. Noen har for lite av stoffet som deler det opp, og får vondt i magen av mye melk. Litt går ofte bra. **Laktosefri** melk passer for dem, men **ikke** for den som er allergisk mot melk. Proteinene er der fortsatt!", f: rad([[F.merke("laktosefri", { b: 90 }), "laktosefri"], [F.mat("melk", { b: 90 }), "har melkeprotein"]], 110) },
+    { t: "**Cøliaki** er en sykdom der **gluten** gjør at kroppen skader sin egen tarm. Gluten er i hvete, rug, bygg og spelt. Omtrent 1–2 av 100 har det. De må spise glutenfritt hele livet. Se etter merket med kornakset med strek over.", f: rad([[F.merke("glutenfri", { b: 90 }), "glutenfri"], [F.mat("ris", { b: 90 }), "ris: ok"], [F.mat("hvetemel", { b: 90 }), "hvete: nei"]], 100) },
+    { t: "Loven sier at **14 allergener** alltid skal stå på pakka, og de skal være **framhevet**, for eksempel med fet skrift. Trykk og bli kjent med dem.", f: F.bilde("allergener", { utforsk: true }) },
+    { t: "Allergener gjemmer seg bak andre ord. **Smør, fløte og ost** er melk. **Sammalt rug** er gluten. **Majones** har egg. «Kan inneholde spor av …» betyr at litt kan ha havnet i maten på fabrikken. Les lista **hver gang**, for oppskriften kan være endret.", f: F.vare({ navn: "Krøsj", slogan: "sprø havrekjeks", slag: "eske", bilde: "havregryn", farge: "#7a4fa0", vekt: "200 g", ingredienser: ["havregryn (45 %)", "hvetemel", "sukker", "smør", "salt"], allergener: ["havregryn", "hvetemel", "smør"], spor: ["mandler"], side: "bak", vis: "allergener" }) },
+    { t: "Slik lager dere trygg mat på kjøkkenet:\n\n1. **Spør** den det gjelder, og en voksen.\n2. **Les** alle listene.\n3. Lag den trygge maten **først**, med rene hender og ren benk.\n4. Bruk **egen** skjærefjøl, kniv, kjele og øse.\n5. Dekk til, og merk maten med navn.\n6. Press aldri noen til å smake." },
+    { t: "Får noen **trang hals, tung pust eller blir svimmel** etter å ha spist? Rop på en voksen, og **ring 113 med en gang**. Har personen en adrenalinpenn, skal den settes på **utsiden av låret**. Bli hos den som er syk.", f: F.tabell([["Alvorlig? Ring 113"], ["trang hals eller tung pust"], ["hovner opp i ansiktet"], ["svimmel eller slapp"]]) },
+    { t: "Chili sin carne er en gryte uten melk, egg, gluten, nøtter, fisk og soya. Da kan nesten alle spise av samme gryte. Det er en fin måte å være sammen på! Les på hver boks likevel.", f: F.oppskrift({ tittel: "Chili sin carne", porsjoner: 4, tid: "40 min", voksen: "ved komfyren og med kniven", bilde: F.rett("chili"), ting: [[1, "", "løk"], [1, "", "paprika"], [2, "", "gulrøtter"], [2, "ss", "rapsolje"], [2, "ts", "malt spisskummen"], [1, "ts", "paprikapulver"], [2, "", "bokser hakkede tomater (400 g)"], [2, "", "bokser bønner (400 g)"], [1, "", "liten boks mais"], [0.5, "ts", "salt"], "Til servering", [3, "dl", "ris"]], utstyr: ["gryte", "skjærefjøl", "kniv", "boksåpner", "dørslag"], steg: ["Vask benk og hender. Les ingredienslista på boksene og krydderet.", "Hakk løk, paprika og gulrot i små biter.", "Fres dem i oljen i 5 minutter. Ha i krydderet, og rør i ett minutt.", "Ha i tomatene. La det småkoke i 15 minutter.", "Skyll bønner og mais i dørslaget. Ha dem i, og kok i 5 minutter til.", "Kok risen imens. Smak til med salt. Sett sterk saus på bordet ved siden av."], tips: "Noen krydderblandinger og buljonger har selleri, sennep eller hvete i seg. Rømme og ost settes i egne skåler på bordet, med egen skje." }) }
+  ],
+  I: [{ b: "allergener", n: [1, 4], hv: "Hvor er", d: `1 # melk # melk # er også i smør, ost og fløte
+1 # egg # egg # er også i majones og mange kaker
+1 # fisk # fisk # er også i kaviar og fiskekaker
+1 # gluten # korn med gluten # er i hvete, rug og bygg
+2 # peanott # peanøtter # vokser under jorda og er egentlig en belgvekst
+2 # notter # nøtter # er for eksempel mandler, hasselnøtter og cashewnøtter
+2 # soya # soya # er bønnen som tofu og soyasaus er laget av
+3 # sesam # sesamfrø # er i hummus og på mange hamburgerbrød
+3 # skalldyr # skalldyr # er reker, krabbe og hummer
+3 # selleri # selleri # er i mange buljonger og supper
+4 # sennep # sennep # er i mange dressinger og marinader
+4 # blotdyr # bløtdyr # er blåskjell, østers og blekksprut`, ikke: ["tall"] }],
+  S: [{ n: [1, 4], sp: "Har maten gluten?", k: ["Har gluten", "Uten gluten"], hint: "Hvete, rug, bygg og spelt har gluten.", t: `0 # brød av hvetemel # # mat:loff
+0 # vanlig pasta # # mat:pasta
+0 # knekkebrød av rug # # mat:knekkebrod
+0 # couscous # Couscous er laget av hvete. # mat:couscous
+0 # soyasaus # Vanlig soyasaus er laget med hvete. # mat:soyasaus
+0 # speltboller
+1 # ris # # mat:ris
+1 # poteter # # mat:potet
+1 # maistortilla
+1 # linser # # mat:linser
+1 # egg # # mat:egg
+1 # banan # # mat:banan` }, { n: [2, 5], sp: "Gjør dette maten tryggere for en med allergi, eller blir det farligere?", k: ["Tryggere", "Farligere"], t: `0 # vaske hendene før du lager den trygge maten
+0 # lage den allergivennlige maten først
+0 # lese ingredienslista hver gang
+0 # egen skje i hver skål
+0 # skrive navn på boksen
+0 # la den det gjelder forsyne seg først
+1 # plukke nøttene av kaken # Smuler og fett fra nøttene er igjen.
+1 # bruke samme brødkniv til alt
+1 # si «litt går sikkert bra» # Så lite som en smule kan være nok.
+1 # kaste pakka før noen har lest den
+1 # steke fisk og kjøttkaker i samme panne
+1 # overraske med hemmelig ingrediens` }],
+  Q: `1 # Hva reagerer i kroppen når du er **allergisk** mot mat? # immunforsvaret # skjelettet|smaksløkene|hjertet # Immunforsvaret tror at et protein i maten er farlig. # Det skal egentlig passe på mot sykdom.
+1 # Hva betyr det at allergenene er **framhevet** på lista? # De er lette å se, for eksempel med fet skrift # De er skrevet på engelsk|De står på en egen lapp i butikken|De er tatt ut av maten # Loven sier at de 14 allergenene skal skille seg ut. # Hvordan gjør du et ord tydelig?
+1 # En i klassen er allergisk mot egg. Hva må dere passe på? # majones # brus|ris|epler # Majones er laget av eggeplommer og olje. # Hva er laget av egg? # mat:majones
+1 # Hvilket nummer ringer du hvis noen får trang hals og tung pust etter maten? # 113 # 110|112|02800 # 113 er ambulanse. Rop på en voksen samtidig. # Nummeret til ambulansen.
+1 # En venn sier: «Jeg tåler ikke nøtter.» Hva gjør du? # Tar det på alvor og spør hva som er trygt # Gir vennen en bitte liten bit for å teste|Sier at alle liker nøtter|Plukker nøttene av kaken # Det er aldri greit å teste. Den det gjelder, vet mest om sin egen allergi. # Hva ville du selv ønsket?
+1 # Hvilket korn har **ikke** gluten? # mais # hvete|rug|bygg # Mais, ris og hirse er uten gluten. # Hva er popkorn laget av?
+2 # En i gruppa er allergisk mot **melk**. Hjelper det med laktosefri melk? # Nei, melkeproteinene er der fortsatt # Ja, for den er uten melk~Den er laget av melk. Bare melkesukkeret er delt opp.|Ja, hvis den er kald|Nei, for den har mer fett # Bruk en plantedrikk i stedet. # Hva er det en allergi reagerer på: sukker eller protein?
+2 # Hva betyr «Kan inneholde spor av mandler» på kjeksen? # Litt mandel kan ha havnet i den på fabrikken # Det er mest mandler i den|Mandlene er tatt ut igjen|Den smaker av mandler # Fabrikken lager kanskje noe med mandler på samme maskin. Den som er allergisk, bør la være. # Står mandler på selve lista? # spor
+2 # Hvilken ingrediens på kjeksen viser at den har **melk**? # smør # sukker|salt|hvetemel # Smør er laget av fløte, som er en del av melken. # Hva er laget av melk? # spor
+2 # Hvem må holde seg helt unna gluten hele livet? # den som har cøliaki # den som er allergisk mot egg|den som er laktoseintolerant|alle som trener mye # Gluten skader tarmen deres. Andre har ingen fordel av å slutte med gluten. # Hvilken av dem handler om gluten?
+2 # Hva er riktig om **laktoseintoleranse**? # Mange tåler litt melk # Alle må ringe 113 av én slurk|Det smitter|Det betyr at du er allergisk mot kyr # Kroppen har for lite av stoffet som deler melkesukker. Det gir luft og vondt i magen, men er ikke farlig. # Er det det samme som allergi?
+2 # Hvilke av disse er blant de 14 allergenene som alltid skal stå på pakka? # sesamfrø|fisk|soya # sukker # Sukker kan være mye av i maten, men er ikke et av de 14 allergenene. # Hva kan noen være allergiske mot?
+3 # Dere baker til en med cøliaki med glutenfritt mel. Hva kan likevel ødelegge? # Rester av hvetemel på benken og i sikten # At ovnen er for varm|At deigen er for blank|At mer enn to baker sammen # Vask alt først, og bruk egne redskaper. Smuler er nok til å skade tarmen. # Hva lå på benken fra før?
+3 # Hvorfor må den allergivennlige maten lages **først**? # Da er benk, redskap og hender rene # Da blir den varmere|Da tar den kortere tid å spise|Da slipper de andre å vente # Etterpå kan det være litt melk, nøtt eller mel overalt. # Når er kjøkkenet renest?
+3 # Hvilke ord på en ingrediensliste betyr at varen har **melk**? # smør|fløte|ost # kokosmelk # Kokosmelk er fra kokosnøtt. Smør, fløte og ost er laget av melk fra dyr. # Hvilken kommer ikke fra et dyr?
+3 # Hvor settes en adrenalinpenn? # på utsiden av låret # i halsen|på fingertuppen|i magen # Låret har en stor muskel, og medisinen virker fort. Ring 113 også når pennen er brukt. # Det er en stor muskel på beinet.
+3 # Tabellen viser tegn på alvorlig allergi. Hva gjør du først? # Får tak i en voksen og ringer 113 # Venter en time og ser|Gir vennen et glass melk|Lar vennen gå hjem alene # Det kan gå fort. Bli hos den som er syk. # Er det bedre å ringe for mye eller for lite? # varsel
+3 # Er peanøtt en nøtt? # Nei, den er en belgvekst, som erter # Ja, den vokser på nøttetrær|Nei, den er et korn|Ja, den er en mandel uten skall # Derfor står peanøtter og nøtter hver for seg blant allergenene. Mange unngår likevel begge. # Den vokser under jorda. # mat:peanott
+4 # En klasse skal på tur. To tåler ikke gluten, og én er allergisk mot melk. Hva kan alle spise? # maistortilla med bønner og grønnsaker # pølse i hvetebrød|grove skiver med ost|pastasalat med fetaost # Mais, bønner og grønnsaker har verken gluten eller melk. Les på pakkene likevel. # Fjern først alt med hvete, så alt med ost.
+4 # Hvorfor er det **ikke** smart å slutte med gluten bare for sikkerhets skyld? # Glutenfrie varer har ofte mindre fiber og protein # Gluten er et vitamin alle må ha|Glutenfri mat er ulovlig for andre|Magen slutter å virke uten hvete # Tror du at du ikke tåler gluten, må legen undersøke det mens du fortsatt spiser det. # Hva mister du når du dropper grovt brød?
+4 # Oppskriften på en saus du alltid kjøper, er blitt endret. Hva lærer det oss? # Vi må lese lista hver gang # Vi kan stole på det vi husker|Vi må aldri kjøpe saus|Allergener kan ikke endres # Produsenten kan bytte ut en ingrediens uten at pakka ser annerledes ut foran. # Hva hvis de har byttet til noe med melk?
+4 # Hva er galt med å steke fiskekaker og grønnsaksburgere i **samme** panne når en er allergisk mot fisk? # Fiskeprotein havner i burgeren # Burgeren blir for varm|Grønnsaker smaker aldri av fisk|Pannen kan ikke brukes igjen # Steking fjerner ikke allergener. Bruk egen, ren panne og egen stekespade. # Hva blir igjen i oljen?
+4 # Noen sier: «Du er bare kresen.» Hva er det beste svaret til den som sier det om en med allergi? # «Allergi er en sykdom, ikke et valg» # «Alle er litt kresne»|«Da kan vi teste med en liten bit»|«Bare spis, så går det over» # Den med allergi kan ikke bestemme seg for å tåle maten. # Kan man velge å slutte å være allergisk?
+5 # I en klasse på 25 har 2 matallergi. Hvor mange prosent er det? # 8 % # 2 %|25 %|12,5 % # 2 av 25 er det samme som 8 av 100. For alle barn i Norge regner fagfolk med omtrent 5 av 100. # Hvor mange ganger går 25 i 100?
+5 # Dere skal lage buffé til foreldrekveld. Hvilken plan er tryggest? # Skilt med allergener, egne skjeer og trygg mat øverst på bordet # Alt på samme fat, så ingen føler seg utenfor|Ingen skilt, men en voksen som husker alt|Be alle med allergi om å spise hjemme først # Skilt gjør at alle kan velge selv, og egne skjeer hindrer at maten blandes. # Hvordan får en fremmed vite hva som er i maten?
+5 # Hvorfor er kokos- og havredrikk ikke alltid et trygt bytte for vanlig melk? # Havre kan ha spor av gluten # De er laget av kumelk|De kan ikke varmes opp|De har mer melkesukker # Tenk på hele gruppa: Et bytte som hjelper én, kan være feil for en annen. Se etter glutenfri havre. # Hva hvis en annen i gruppa har cøliaki?
+5 # Vafler til klassen: hvetemel, melk, egg, smør og sukker. Hvor mange av de 14 allergenene er i dem? # 3 # 4~Smør er også melk.|5|2 # Gluten i hvetemelet, melk i melk og smør, og egg. # Hører smør og melk til samme allergen? # rett:vafler
+5 # Hvorfor er **felles mat** viktig når noen ikke tåler alt? # Da slipper de å være utenfor # Da blir maten billigere for skolen|Da lærer de seg å tåle maten|Da trenger ingen å lese lista # Ofte trenger dere bare å bytte én ting i oppskriften for at alle kan spise det samme. # Hvordan kjennes det å sitte med egen mat?`,
+  P: `1 # Smør og ost er laget av melk # Smør har ingenting med melk å gjøre
+1 # Allergi handler om immunforsvaret # Allergi er det samme som å være kresen
+2 # En smule kan være nok til å gi en allergisk reaksjon # Litt går alltid bra, også med allergi
+2 # Laktosefri melk passer ikke for den som er allergisk mot melk # Laktosefri melk passer for alle med melkeallergi
+2 # Cøliaki varer hele livet # Cøliaki går over etter noen uker uten brød
+3 # Allergener blir ikke borte når maten stekes # Allergener forsvinner når maten blir varm nok
+3 # Nøttene må aldri bare plukkes av kaken # Uten nøttene på toppen er kaken trygg
+4 # Glutenfri mat er ikke sunnere for dem som tåler gluten # Alle blir friskere av å slutte med gluten
+4 # Adrenalinpennen settes på utsiden av låret # Adrenalinpennen settes i halsen
+5 # De 14 allergenene skal opplyses om i kantiner også # Allergener må bare opplyses om på pakker`,
+  B: `1 # allergen # noe i maten som kan gi en allergisk reaksjon
+1 # gluten # protein i hvete, rug og bygg
+2 # laktose # sukkeret i melk
+2 # immunforsvaret # kroppens forsvar mot sykdom
+2 # cøliaki # sykdom der gluten skader tarmen
+3 # spor # svært små mengder som kan ha havnet i maten
+3 # intoleranse # at kroppen ikke klarer å fordøye noe ordentlig
+4 # adrenalinpenn # medisin mot alvorlig allergisk reaksjon
+4 # reaksjon # det kroppen gjør når den møter noe`,
+  K: `2 # Dere lager mat til en med nøtteallergi. Sett stegene i rekkefølge. # Spør hva personen ikke tåler|Les alle ingredienslistene|Vask benk, hender og redskap|Lag den trygge maten|Dekk til og merk den # Først vite, så lese, så vaske, så lage. # Hva må dere vite aller først?
+4 # En venn får trang hals etter å ha spist. Sett det du gjør i rekkefølge. # Rop på en voksen|Ring 113|Hjelp med adrenalinpennen hvis personen har den|Bli der til ambulansen kommer # Flere kan hjelpe til samtidig. Følg det de sier på 113. # Hvem trenger du hjelp av først?`,
+  Y: `1 # Ved allergi reagerer [immunforsvaret|smaken] på et [protein|vitamin] i maten. Da må maten unngås [helt|litt].
+2 # Den som er laktoseintolerant, har vansker med [melkesukker|egg]. Den som har cøliaki, må holde seg unna [gluten|laktose].
+3 # Kjøkkenet er renest når vi begynner. Derfor lager vi den [allergivennlige|vanlige] maten først, med [egne|de samme] redskaper.
+4 # Rug og spelt [har|har ikke] gluten. Ris og mais [har ikke|har] gluten.`,
+  X: [[2.6, 1, 5, kanQ], [1.8, 1, 5, byttQ], [1.5, 1, 5, treQ]]
+});
 }

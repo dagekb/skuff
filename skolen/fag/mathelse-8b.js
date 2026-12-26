@@ -580,4 +580,271 @@ lag({
 5 # Fagfolk er uenige om en detalj i et kostråd. Hva er den beste tolkningen? # Uenighet om detaljer er vanlig når kunnskap bygges # Da vet ingen noe om mat|Da kan vi velge det rådet vi liker|Da må en av dem lyve # De kan være helt enige om hovedlinjene, for eksempel mer grønt og fullkorn.
 5 # Hvilket spørsmål er best å stille når noen sier «forskning viser at …»? # Hvilken forskning? # Hvor får jeg kjøpt det?|Hvor mange er enige med deg?|Er du sikker? # Den som har en kilde, kan vise den. Da kan du sjekke selv.`
 });
+
+/* ============================== 11. NORSK LANDBRUK ============================== */
+const SELV = [["melk", "melk"], ["kjøtt", "kjott"], ["egg", "egg"], ["poteter", "potet"], ["grønnsaker", "gront"], ["matkorn", "korn"], ["frukt og bær", "frukt"]];
+const selvQ = (r, n) => {
+  const v = r.hel(1, 3), S = F.MATTALL.selv;
+  if (v === 1) { const [navn, k] = r.av(SELV), kg = r.av([100, 200, 50]); return { type: "tall", sp: `Omtrent **${S[k]} %** av ${navn === "matkorn" ? "matkornet" : navn === "melk" ? "melka" : navn === "kjøtt" ? "kjøttet" : navn === "egg" ? "eggene" : navn === "poteter" ? "potetene" : navn === "grønnsaker" ? "grønnsakene" : "frukten og bærene"} vi spiser i Norge, er norsk (${S.aar}). Hvor mange prosent kommer da fra **andre land**?`, svar: 100 - S[k], enhet: "%", losning: `100 − ${S[k]} = **${100 - S[k]} %**. ${S[k] > 90 ? "Gras vokser godt i hele landet, og det blir til melk og kjøtt." : S[k] < 35 ? "Klimaet og jorda setter grenser, og mye er billigere å importere." : "Resten kommer særlig om vinteren og våren."}`, hint: "Norsk og importert er til sammen 100 %." }; }
+  const l = r.trekk(SELV, 4).sort((a, b) => S[b[1]] - S[a[1]]); if (v === 2 && S[l[0][1]] - S[l[1][1]] > 1) return { type: "valg", sp: "Hva er vi **mest** selvforsynte med i Norge?", svar: stor1(l[0][0]), feil: l.slice(1).map(x => stor1(x[0])), losning: `${l.map(x => `${stor1(x[0])}: ${S[x[1]]} %`).join(" · ")} (${S.aar}).`, hint: "Hva kan lages av gras, og hva trenger lang, varm sommer?" };
+  const m = l.slice().reverse(); return S[m[1][1]] - S[m[0][1]] > 1 ? { type: "valg", sp: "Hva må vi hente **mest** av fra andre land?", svar: stor1(m[0][0]), feil: m.slice(1).map(x => stor1(x[0])), losning: `Så mye av det vi spiser, er norsk: ${m.map(x => `${x[0]} ${S[x[1]]} %`).join(" · ")} (${S.aar}).`, hint: "Hva trenger lang og varm sommer?" } : selvQ(r, n);
+};
+const arealQ = (r, n) => {
+  const v = r.hel(1, 3), da = r.av([20, 40, 50, 80, 120, 250]);
+  if (v === 1) return { type: "tall", sp: `Bønder måler jorda i **dekar**. 1 dekar er 1000 kvadratmeter. Hvor mange kvadratmeter er **${da} dekar**?`, svar: da * 1000, enhet: "m²", losning: `${da} · 1000 = **${tall(da * 1000)} m²**. En vanlig fotballbane er omtrent 7 dekar.`, hint: "Gang med 1000." };
+  if (v === 2) { const k = r.av([400, 450, 500]), d = r.av([10, 20, 30, 50]); return { type: "tall", sp: `En bonde høster **${k} kg hvete per dekar**. Hun har ${d} dekar. Hvor mange **tonn** blir det? (1 tonn = 1000 kg)`, fig: figur("s:tresking"), svar: k * d / 1000, enhet: "tonn", hvis: { [tall(k * d)]: "Det er kilo. Del på 1000 for å få tonn." }, losning: `${k} · ${d} = ${tall(k * d)} kg = **${tall(k * d / 1000)} tonn**. Hvor stor avlingen blir, varierer med vær, jord og sort.`, hint: "Finn kilo først, og gjør om til tonn." }; }
+  const korn = r.av([200, 300, 600]), br = .5; return { type: "tall", sp: `Et brød trenger omtrent 0,5 kg mel. Vi tenker oss at **${korn} kg sammalt mel** kommer fra ett stykke åker. Hvor mange brød blir det?`, fig: figur("m:sammalt+r:brod"), svar: korn / br, enhet: "brød", losning: `${korn} : 0,5 = **${korn / br} brød**. Med sammalt mel brukes hele kornet, så det blir flere brød av den samme åkeren enn med siktet mel.`, hint: "Hvor mange brød får du av én kilo mel?" };
+};
+const STEDER = R(`Østlandet og Trøndelag # det meste av kornet # Her er det flate jorder og nok varme om sommeren.
+Rogaland # mange av tomatene # Tomatene vokser i oppvarmede drivhus, og fylket har lange tradisjoner for det.
+Hardanger # mange av eplene og plommene # Fjorden gir milde vintre, og fjellsidene får mye sol.
+fjellet og utmarka # beite til sauer og kyr # Dyrene gjør gras vi ikke kan spise, om til mat.
+Finnmark # mye av reinkjøttet # Her er det store vidder, og reindrift er en viktig samisk næring.
+Innlandet # mange av potetene # Fylket har mye god jord, og potet er en viktig vekst der.`).map(([s, h, o]) => ({ s, h, o }));
+const stedQ = (r, n) => { const l = r.trekk(STEDER, 4); return n < 3 ? { type: "par", sp: "Hva er området særlig kjent for å produsere?", par: l.map(x => [stor1(x.s), x.h]), losning: l.map(x => `**${stor1(x.s)}:** ${x.h}. ${x.o}`).join("\n") } : { type: "valg", sp: `Hvorfor kommer **${l[0].h}** fra ${l[0].s}?`, svar: l[0].o, feil: l.slice(1).map(x => x.o), losning: `**${stor1(l[0].s)}:** ${l[0].o}`, hint: "Tenk på klima, jord og landskap." }; };
+lag({
+  id: "mh8-landbruk", kap: "Fra hav og jord", navn: "Norsk landbruk", ikon: "🚜", om: "Hva vi dyrker, hvorfor vi importerer, og hvem som er med fra jord til bord.",
+  forklar: () => [
+    { t: "Ta en brødskive med gulost og tomat. Hvor kommer den fra? Osten er nesten sikkert norsk. Tomaten kan være fra Rogaland eller Spania. Og kornet i brødet? Det er oftere importert enn norsk.\n\nHvorfor er det slik?", f: F.rett("brodskiver") },
+    { t: "Bare omtrent **3 prosent** av Norge er jordbruksjord. Resten er fjell, skog, vann og myr. Og bare rundt en tredel av jorda har klima og kvalitet som passer til matkorn.\n\nPå mye av resten vokser det **gras**. Det kan ikke vi spise, men det kan kyr, sauer og geiter.", f: F.sektor([["Fjell, skog, vann og annet", 97], ["Jordbruk", 3]]) },
+    { t: "Derfor er vi nesten selvforsynte med melk, egg og kjøtt, mens korn og frukt i stor grad kommer utenfra. Til sammen lages omtrent **41 prosent** av maten vår i Norge, målt i energi (2025). Tallet blir omtrent 36 når vi trekker fra importert dyrefôr.", f: F.bilde("selvforsyning") },
+    { t: "Mange er med på veien fra åker til brød. Trykk på leddene. Hvert ledd koster penger, og hvert ledd kan gi svinn.", f: F.bilde("kornvei", { utforsk: true }) },
+    { t: "Melk er en kjølekjede. Den er kald fra kua er melket, til du heller den i glasset. På meieriet blir den **pasteurisert**: varmet til 72 grader i 15 sekunder. Da dør bakterier som kan gjøre oss syke, og smaken blir værende.", f: F.bilde("melkvei", { utforsk: true }) },
+    { t: "I 1999 var det rundt 70 000 gårdsbruk i Norge. I 2025 var det omtrent 37 000. Jorda drives av færre, større bruk.\n\nStaten bestemmer mye gjennom **tilskudd** til bønder og **toll** på importert mat. Uten det ville mye mat utenfra vært billigere enn den norske.", f: F.utvikling([[1999, 71], [2019, 39], [2025, 37]], { enhet: "tusen bruk" }) },
+    { t: "Hvor mye mat bør Norge lage selv? Her er folk uenige, og begge sider har gode argumenter:\n\n**Mer norsk mat** gir beredskap, arbeid i bygdene og jord som holdes i bruk.\n**Mer import** kan gi lavere priser, større utvalg og salg av varer fra land der de vokser best.\n\nHva du mener, handler om verdier. Men fakta må være i orden." },
+    { t: "Bygg er kornet som tåler norsk klima best, og det dyrkes langt mot nord. Her får det være hovedperson i en middag med råvarer som alle vokser i Norge.", f: F.oppskrift({ tittel: "Lun byggsalat med bakte rotgrønnsaker", porsjoner: 4, tid: "50 min", ovn: "210 grader", bilde: F.rett("ovnsgronnsaker"), ting: [[3, "dl", "byggryn (perlebygg)"], [4, "", "gulrøtter"], [0.25, "", "kålrot"], [2, "", "rødløk"], [4, "ss", "rapsolje"], [1, "ts", "salt"], [1, "ss", "eplecidereddik"], [1, "ts", "honning"], [1, "ts", "sennep"], [150, "g", "hvitost i terninger"], [1, "", "potte persille"]], utstyr: ["langpanne", "gryte", "dørslag", "bolle"], steg: ["Sett ovnen på 210 grader. Kok opp 1,5 liter vann med halvparten av saltet.", "Skrell og skjær gulrot, kålrot og løk i like store biter, omtrent 2 cm. Da blir alt ferdig samtidig.", "Vend grønnsakene i halvparten av oljen og resten av saltet. Bak i 30 minutter. Snu dem én gang.", "Kok byggrynene så lenge det står på pakka, ofte 25–30 minutter. Hell av vannet.", "Visp sammen resten av oljen, eddik, honning og sennep.", "Vend alt sammen med ost og persille. Server lunt."], tips: "Bygg har gluten. Bruk kokte poteter eller ris hvis noen har cøliaki. Uten ost, men med bønner, blir den vegansk når du bytter honningen med sirup." }) },
+    { t: "**Gjør dette på kjøkkenet:** Finn fem råvarer i butikken, og se etter opprinnelsesland. Hvor mange er norske? Prøv å gjøre det i august og igjen i mars, og sammenlign." }
+  ],
+  V: { Q: 3.2, I: 1.6, S: 1.4 }, X: [[1.7, 1, 5, selvQ], [1, 2, 5, arealQ], [.8, 1, 5, stedQ]],
+  I: [{ b: "kornvei", n: [1, 3], sp: "Hvilket ledd viser ruta med spørsmålstegnet?", d: `1 # aker # åkeren # Kornet sås om våren og vokser hele sommeren.
+2 # tresking # treskingen # Maskinen skiller kornene fra strået.
+1 # molle # mølla # Kornet males og siktes til mel.
+1 # bakeri # bakeriet # Mel blir til deig og brød.
+1 # butikkbrod # butikken # Her velger kundene mellom fint og grovt.
+1 # brodmat # brødskiva # Siste ledd før munnen.` }, { b: "melkvei", n: [1, 4], sp: "Hvilket ledd viser ruta med spørsmålstegnet?", d: `1 # kubeite # kua på beite # Gras blir til melk.
+1 # melking # melkingen # Melka går rett til en kald tank på gården.
+2 # tankbilen # tankbilen # Den frakter melka kald til meieriet.
+2 # meieri # meieriet # Her blir melka pasteurisert og homogenisert.
+2 # butikkmelk # kjøledisken # Her skal det være 4 grader eller kaldere.` }, { b: "kjottvei", n: [2, 5], sp: "Hvilket ledd viser ruta med spørsmålstegnet?", d: `2 # gaarden # gården # Dyra fôres og stelles av bonden.
+2 # dyretransport # transporten # Dyra kjøres, og reglene sier hvor lenge det kan vare.
+2 # slakteri # slakteriet # Veterinærer fra Mattilsynet kontrollerer dyra.
+3 # kjottforedling # foredlingen # Kjøttet skjæres ned og blir til filet, deig og pølser.
+2 # butikkjott # butikken # Pakkene er merket med land og dato.` }],
+  S: [{ n: [1, 3], sp: "Er dette vanligvis norsk eller importert i butikken?", k: ["Vanligvis norsk", "Importert"], hint: "Hva klarer seg i norsk klima, og hva trenger lang varme?", t: `0 # melk
+0 # egg
+0 # poteter om høsten
+0 # svinekjøtt
+0 # kålrot
+0 # gulost # Mye ost er norsk, men butikkene har også ost fra mange andre land.
+1 # bananer
+1 # ris
+1 # appelsiner
+1 # avokado
+1 # kakao
+1 # kaffe
+1 # mango` }, { n: [2, 5], sp: "Hvem i kjeden gjør jobben?", k: ["Bonden", "Industrien", "Butikken"], hint: "Dyrke, lage om eller selge?", t: `0 # sår korn om våren
+0 # melker kyr
+0 # gjødsler jorda
+0 # reparerer gjerder på beitet
+1 # pasteuriserer melk
+1 # maler korn til mel
+1 # lager ost av melk
+1 # skjærer ned kjøtt
+2 # setter prisen på hylla
+2 # velger hva som står i øyehøyde
+2 # setter ned prisen på varer med kort dato` }, { n: [3, 5], sp: "Taler argumentet for **mer norsk** matproduksjon, eller for **mer import**?", k: ["For mer norsk", "For mer import"], hint: "Du trenger ikke være enig. Hvem ville brukt argumentet?", t: `0 # Vi trenger mat hvis grensene stenges.
+0 # Jord som ikke brukes, gror igjen.
+0 # Gårdene gir arbeid i bygdene.
+0 # Vi kan selv bestemme reglene for dyrevelferd.
+0 # Beite holder landskapet åpent.
+1 # Mange varer er billigere utenfra.
+1 # Frukt vokser bedre i varmere land.
+1 # Handel gir bønder i andre land inntekt.
+1 # Kundene får flere varer å velge mellom.
+1 # Dårlig vær i Norge betyr mindre når vi handler med flere land.` }],
+  B: `1 # landbruk # jordbruk, husdyrhold og skogbruk
+1 # husdyr # dyr som holdes på gård, som kyr, sauer og høner
+1 # råvare # mat før den er blitt til en ferdig vare
+2 # selvforsyning # hvor stor del av maten vår vi lager selv
+2 # import # varer vi kjøper fra andre land
+2 # beite # område der dyr spiser gras
+2 # pasteurisering # melka varmes til 72 grader i 15 sekunder, så bakterier dør
+3 # kraftfôr # dyrefôr med mye energi, laget av blant annet korn og soya
+3 # tilskudd # penger staten betaler, for eksempel til bønder
+3 # toll # avgift på varer som kommer inn i landet
+4 # drøvtygger # dyr med flere mager som kan leve av gras
+4 # homogenisering # fettet i melka deles i små dråper, så fløten ikke flyter opp
+4 # utmark # skog og fjell der dyr kan beite, men som ikke er dyrket`,
+  K: `1 # Fra korn til brødskive. Sett leddene i rekkefølge. # bonden sår|kornet treskes|mølla maler|bakeriet baker|butikken selger # Hvert ledd gjør noe med varen og legger på litt i prisen.
+2 # Fra ku til glass. # kua melkes|melka kjøles på gården|tankbilen henter|meieriet pasteuriserer|kartongene kjøres til butikken # Melka holdes kald hele veien bortsett fra de sekundene den pasteuriseres.
+3 # Fra melk til gulost. # melka får syrekultur og løype|ostemassen skjæres i korn|mysen renner av|osten presses|den ligger i saltlake|den modnes på lager # Løype får melkeproteinet til å stivne. Mysen kan bli til brunost.
+4 # Fra jord til potetmos. # settepoteter legges i jorda om våren|planten vokser over bakken|knollene blir store under jorda|potetene høstes|de sorteres og lagres mørkt|de kokes og moses # Knollen er plantens matlager, og derfor er den full av stivelse.
+5 # Tørken ødelegger kornet i et land som eksporterer mye. Hva kan skje i Norge? # det blir mindre korn på verdensmarkedet|prisen på korn stiger|møllene betaler mer|bakeriene setter opp prisen|brødet blir dyrere i butikken # Fordi vi importerer mye matkorn, merker vi hva som skjer andre steder.`,
+  Y: `1 # Melk, egg og kjøtt er for det meste [norsk|importert]. Frukt er for det meste [importert|norsk].
+2 # Kua er en [drøvtygger|fugl]. Den kan leve av [gras|bare korn], som mennesker ikke kan fordøye.
+3 # Staten støtter bøndene med [tilskudd|import]. Varer utenfra kan få [toll|løype], så de blir dyrere.
+4 # Bare rundt [3|30|60] prosent av Norge er jordbruksjord. Mye av den passer best til [gras|matkorn].
+5 # Når importert fôr trekkes fra, blir selvforsyningen [lavere|høyere]. Da teller vi bare mat laget med [norske|billige] ressurser.`,
+  P: `1 # Det meste av melka vi drikker, er norsk # Vi importerer det meste av melka vår
+1 # Poteter vokser under jorda # Poteter vokser på busker
+2 # Bygg tåler kjølig klima godt # Ris er det vanligste kornet i Norge
+2 # Pasteurisert melk er varmet opp kort # Pasteurisert melk er tilsatt kjemikalier
+3 # Antall gårdsbruk har gått ned # Det blir stadig flere gårdsbruk i Norge
+3 # Mye norsk jord egner seg bedre til gras enn til korn # Vi kunne lett dyrket korn overalt hvis vi ville
+4 # Norske dyr får også noe importert fôr # Alt norske dyr spiser, er dyrket i Norge
+4 # Beitedyr lager mat av gras vi ikke kan spise # Alt areal dyr beiter på, kunne vært kornåker
+5 # Hvor mye mat Norge bør lage selv, er et politisk spørsmål # Det finnes ett riktig svar på hvor selvforsynt Norge bør være`,
+  Q: `1 # Hvilken av disse kan dyrkes ute i Norge? # Kålrot # Banan|Kaffe|Appelsin # Kålrot tåler kulde og kan lagres hele vinteren. # # m:kalrot
+1 # Hva lages på mølla? # Mel # Melk|Smør|Egg # Kornet males og siktes. # # s:molle
+1 # Hva spiser kyr aller mest av? # Gras # Epler|Fisk|Brød # De får gras på beite om sommeren og surfôr, altså syrnet gras, om vinteren. Mange får kraftfôr i tillegg. # # s:kubeite
+1 # Hvor blir melka pasteurisert? # På meieriet # I butikken|På mølla|Hjemme på kjøkkenet # 72 grader i 15 sekunder, og så raskt ned til 4 grader. # # s:meieri
+2 # Hvilket kornslag dyrkes det mest av i Norge? # Bygg # Hvete|Rug|Ris # Omtrent halvparten av kornarealet er bygg. Det meste blir dyrefôr. # # m:byggryn
+2 # Hvorfor kan gulrøtter være norske også i februar? # De lagres kaldt og fuktig fra høsten # De vokser under snøen|De dyrkes i kjellere|De fryses og tines # Rotgrønnsaker, kål og løk tåler lagring godt. # # m:gulrot
+2 # Hva betyr det at Norge er **selvforsynt** med noe? # At vi lager like mye som vi bruker # At vi ikke spiser det|At vi kjøper alt i utlandet|At alle dyrker det selv # Vi er nesten selvforsynt med melk, egg og kjøtt.
+2 # Hvem kontrollerer at dyr på gård og slakteri har det forsvarlig? # Mattilsynet # Forbrukertilsynet|Butikkene|Skattekontoret # Mattilsynet passer på mattrygghet, plantehelse og dyrevelferd. # # s:slakteri
+3 # Hvorfor importerer vi så mye korn til brød? # Lite av jorda passer til matkorn av god nok kvalitet # Norske møller er stengt|Korn kan ikke lagres|Brød spises bare til jul # Kornet trenger en lang nok og tørr nok sensommer. I våte år går mye av hveten til fôr. # # s:aker
+3 # Hvorfor blir maten dyrere for hvert ledd i kjeden? # Alle ledd har arbeid, lokaler og transport å betale # Maten blir tyngre underveis|Hvert ledd legger i mer salt|Staten eier alle ledd # Bonden, industrien, transporten og butikken skal alle ha sin del av prisen. # # b:kornvei
+3 # Hva kan skje med beitet i fjellet når dyra blir borte? # Busker og trær vokser opp # Det blir til åker av seg selv|Snøen blir liggende om sommeren|Graset blir til korn # Dette kalles gjengroing. Noen planter og insekter trenger åpne beiter.
+3 # Kyr får ofte kraftfôr i tillegg til gras. Hva er en grunn til det? # Det gir mer melk # Det gjør melka sur|Gras er giftig|Det er forbudt med bare gras # Noe av fôret er importert, blant annet soya. Derfor finnes det to tall for selvforsyning.
+4 # Tallet for selvforsyning er 41 %, men 36 % når fôret er regnet med. Hvorfor er de ulike? # Noe av dyrefôret er dyrket i andre land # Det ene tallet er feil|Fisken er talt dobbelt|Tallene er fra hver sin ukedag # Uten importert fôr hadde vi hatt mindre norsk melk, egg og kjøtt. # # b:selvforsyning
+4 # Hva er en ulempe ved toll på importerte tomater? # De kan bli dyrere for kundene # Norske tomater blir røde|Butikkene må selge dem gratis|Det blir mindre arbeid på norske gårder # Fordelen er at norske dyrkere kan selge sine. Toll er alltid en avveining. # # m:tomat
+4 # Færre og større gårder: Hva er et argument **for** denne utviklingen? # Maskinene brukes mer, så maten blir billigere å lage # Flere bygder får nye naboer|Alle små jorder blir brukt|Bøndene får lengre vei til jordene # Et argument mot er at små og bratte jorder går ut av bruk.
+4 # Hvorfor kan **bygg** være et lurt korn å spise mer av i Norge? # Det tåler klimaet og kan dyrkes langt mot nord # Det har mest sukker|Det er uten gluten|Det vokser i drivhus # Bygg har også mye løselig fiber. Den som har cøliaki, må likevel la det være. # # m:byggryn
+5 # Klassen skal lage en helnorsk middag i mars. Hvilken er lettest å få til? # Fiskekaker, poteter og råkost av kål og gulrot # Fersk mais og jordbær|Avokado og reker|Risotto med asparges # Poteter, kål og gulrot kommer fra lager. Fisk finnes hele året. # # r:fiskekaker
+5 # Sauene på fjellet: Hvilket utsagn tar med **begge** sider? # «De lager mat av gras, men slipper ut metan» # «Sau er alltid best for naturen»|«Sau er det verste vi har»|«Sauer spiser bare ugress» # Når du drøfter, viser du fordeler og ulemper før du konkluderer. # # m:lammekjott
+5 # En by vil bygge boliger på et kornjorde. Hva er det viktigste motargumentet i matdebatten? # God jord er knapp og kan ikke lages på nytt # Korn er finere enn hus|Boliger er forbudt|Det er for lite vann i byen # Et argument for er at folk trenger steder å bo. Slike saker avgjøres av politikere. # # s:aker
+5 # Et skilt i butikken sier «Laget i Norge» på en ferdigpizza. Hva kan du **ikke** vite sikkert? # At råvarene er norske # At noen har satt den sammen i Norge|At den er en matvare|At den er laget et sted # Ost, tomat og korn kan komme fra mange land. Et opprinnelsesmerke som krever norske råvarer, sier mer. # # r:pizza`
+});
+
+/* ============================== 12. FISKE OG OPPDRETT ============================== */
+const BRUK = R(`garn # et nett som står stille i vannet, der fisken setter seg fast i maskene
+line # et langt tau med mange kroker og agn
+teine # et bur med åpning som er lett å finne inn i og vanskelig å finne ut av
+trål # en stor pose av nett som trekkes etter båten
+not # et stort nett som legges i ring rundt en stim og snurpes sammen
+juksa # en snor med noen få kroker som trekkes opp og ned`).map(([n, f]) => ({ n, f }));
+const brukQ = (r, n) => { const l = r.trekk(BRUK, 4), x = l[0]; return r.sjanse(.4) ? { type: "par", sp: "Hvordan virker redskapene fiskerne bruker?", par: l.map(y => [stor1(y.n), y.f]), losning: l.map(y => `**${stor1(y.n)}:** ${pkt(y.f)}`).join("\n") } : r.sjanse(.5) ? { type: "valg", sp: `Hvilket fiskeredskap er dette?\n\n{lilla:«${stor1(x.f)}»}`, svar: stor1(x.n), feil: l.slice(1).map(y => stor1(y.n)), losning: `**${stor1(x.n)}:** ${pkt(x.f)}`, hint: "Står redskapet stille, blir det trukket, eller lokker det med agn?" } : { type: "valg", sp: `Hva er **${x.n}**?`, svar: stor1(x.f), feil: l.slice(1).map(y => stor1(y.f)), losning: `**${stor1(x.n)}:** ${pkt(x.f)}`, hint: "Tenk på om du har sett ordet i en fiskehistorie eller ved en brygge." }; };
+const kvoteQ = (r, n) => {
+  const v = r.hel(1, 3);
+  if (v === 1) { const t = r.av([12, 15, 18, 20, 25]), k = t * r.hel(5, 9), x = r.hel(2, 4); return { type: "tall", sp: `En båt har en kvote på **${k} tonn** torsk. Den har hatt ${x} turer og tatt ${t} tonn hver gang. Hvor mye er igjen av kvoten?`, fig: figur("s:fiskebaat"), svar: k - t * x, enhet: "tonn", losning: `${x} · ${t} = ${t * x} tonn er tatt. ${k} − ${t * x} = **${k - t * x} tonn** igjen. Når kvoten er brukt opp, må fisket etter torsk stoppe.`, hint: "Hvor mye er fisket til nå?" }; }
+  if (v === 2) { const s = r.av([2, 3, 4, 5]), p = r.av([55, 60, 65]); return { type: "tall", sp: `En laks veier **${s} kg**. I denne oppgaven blir **${p} %** av den til filet. Hvor mange kilo filet blir det?`, fig: figur("m:laks"), svar: runde(s * p / 100, 2), enhet: "kg", losning: `${p} % av ${s} kg = ${tall(p / 100)} · ${s} = **${tall(runde(s * p / 100, 2))} kg**. Bein og hode kan bli til kraft, og resten kan bli til olje og fôr.`, hint: `Finn 10 % av ${s} kg først.` }; }
+  const el = r.av([12, 20, 24, 28]), g = r.av([125, 150]); return { type: "tall", sp: `Klassen lager fiskesuppe til **${el} personer** og regner **${g} g** fisk til hver. Hvor mange kilo fisk trenger dere?`, fig: figur("r:fiskesuppe"), svar: el * g / 1000, enhet: "kg", hvis: { [tall(el * g)]: "Det er gram. Del på 1000." }, losning: `${el} · ${g} g = ${tall(el * g)} g = **${tall(el * g / 1000)} kg**.`, hint: "Regn ut i gram, og gjør om til kilo." };
+};
+const eksportQ = (r, n) => {
+  const v = r.hel(1, 4);
+  if (v === 1) return { type: "tall", sp: "I 2025 solgte Norge **2,8 millioner tonn** sjømat til andre land. Omtrent **1,4 millioner tonn** av det var laks. Hvor mange prosent er det?", fig: figur("m:laks"), svar: 50, tol: 1, enhet: "%", losning: "1,4 : 2,8 = 0,5 = **50 %**. Halvparten av vekten var altså laks.", hint: "Hvor mange ganger går 1,4 opp i 2,8?" };
+  if (v === 2) return { type: "tall", sp: "Norsk sjømateksport var verdt **74,5 milliarder** kroner i 2015 og **181,5 milliarder** i 2025. Hvor mange milliarder økte den med?", svar: 107, enhet: "milliarder", losning: "181,5 − 74,5 = **107 milliarder kroner**. Både prisene og mengden laks har økt.", hint: "Trekk det gamle tallet fra det nye." };
+  if (v === 3) { const a = r.av([100, 200, 1000]); return { type: "tall", sp: `I 2025 døde **14,2 %** av laksen i norske anlegg i sjøen (Veterinærinstituttet). Hvor mange er det av **${tall(a)} laks**? Rund av til en hel.`, fig: figur("s:merd"), svar: Math.round(a * .142), tol: .51, enhet: "laks", losning: `0,142 · ${tall(a)} = ${tall(runde(a * .142, 1))}, altså omtrent **${Math.round(a * .142)}**. Tallet var 16,7 % i 2023. Det går ned, men mange mener at det fortsatt er altfor høyt.`, hint: "14,2 % er det samme som 0,142." }; }
+  return { type: "valg", sp: "Diagrammet viser hvor mange prosent av oppdrettslaksen som døde i sjøen hvert år. Hva viser det?", fig: F.soyler([["2023", 16.7], ["2024", 15.4], ["2025", 14.2]], { over: true }), svar: "Andelen har gått ned to år på rad", feil: ["Andelen er halvert", "Andelen har økt hvert år", "Det dør ingen laks lenger"], losning: "16,7 → 15,4 → 14,2 %. Det er en nedgang på 2,5 prosentpoeng, men langt fra en halvering.", hint: "Sammenlign høyden på søylene, og les tallene." };
+};
+const SESONG = R(`skrei # januar til april # Skreien er torsk som svømmer fra Barentshavet til Lofoten for å gyte.
+makrell # sommeren # Makrellen kommer inn til kysten når vannet blir varmt.
+krabbe # høsten # Da er krabben full av mat etter sommeren.
+oppdrettslaks # hele året # Laksen i merdene kan slaktes når markedet vil ha den.`).map(([f, t, h]) => ({ f, t, h }));
+const sesQ = (r, n) => { const x = r.av(SESONG); return { type: "valg", sp: `Når er det **best sesong** for ${x.f}?`, svar: stor1(x.t), feil: SESONG.filter(y => y !== x).map(y => stor1(y.t)), losning: `**${stor1(x.t)}.** ${x.h}`, hint: "Er det en villfisk som vandrer, eller en som bor i merd?" }; };
+lag({
+  id: "mh8-havet", kap: "Fra hav og jord", navn: "Fiske og oppdrett", ikon: "🐟", om: "Hvordan sjømaten kommer på land, og hva folk er uenige om.",
+  forklar: () => [
+    { t: "Norge har en av verdens lengste kystlinjer og en liten befolkning. Vi henter mye mer mat ut av havet enn vi klarer å spise. Derfor blir det meste solgt til andre land.\n\nI 2025 eksporterte vi sjømat for 181,5 milliarder kroner. Bare olje og gass er en større eksportvare.", f: F.bilde("lokalt", { navn: ["sjo"] }) },
+    { t: "Sjømat kommer fra to næringer. **Fiske** er å høste vill fisk. **Oppdrett** er å ale opp fisk i merder. Trykk på veien til villfisken. Fisken må holdes kald og gå fort, for den blir dårlig raskere enn kjøtt.", f: F.bilde("fiskevei", { utforsk: true }) },
+    { t: "Fiskerne velger redskap etter hva de skal ha. **Garn** står stille, **line** har kroker, **teine** er et bur, **not** ringer inn en stim, og **trål** trekkes etter båten.\n\nFår de noe annet enn det de er ute etter, kalles det **bifangst**.", f: rad([[F.kjedesteg("fiskebaat"), "sjarken legger garn"]], 220) },
+    { t: "Hvis alle fisket så mye de ville, kunne bestanden forsvinne. Det skjedde nesten med silda på slutten av 1960-tallet.\n\nNå regner havforskere ut hvor mye fisk det er. Så bestemmer myndighetene en **kvote**: hvor mye det er lov til å ta. Målet er å høste uten å tømme.", f: F.flyt(["Forskerne teller", "Kvoten bestemmes", "Fiskerne fisker", "Nok fisk får gyte"], { ring: true }) },
+    { t: "**Laksen** begynner livet i ferskvann på land. Når den er klar for saltvann, heter den *smolt* og settes ut i merden. Den slaktes når den veier fire til fem kilo. Trykk på stegene.", f: F.bilde("laksevei", { utforsk: true }) },
+    { t: "Oppdrett er en stor næring, og folk er uenige om hvor stor den bør være. Se på begge sider før du bestemmer deg.", f: F.tabell([["Fordeler folk peker på", "Problemer folk peker på"], ["arbeid langs kysten", "lakselus som smitter til villaks"], ["mye mat med omega-3", "14 % av fisken døde i sjøen i 2025"], ["lavere utslipp enn storfekjøtt", "rømt laks blander seg med villaks"], ["store inntekter fra eksport", "noe av fôret er importert soya"]]) },
+    { t: "Merker kan hjelpe når du velger. **MSC** gjelder vill fisk fra bestander som blir forvaltet godt. **ASC** gjelder oppdrett som følger strengere krav til miljø og arbeid. På pakka skal det også stå om fisken er fisket eller oppdrettet, og hvor." },
+    { t: "Fisk stivner ved lav temperatur og trenger bare noen minutter. Derfor kommer den i suppa helt til slutt.", f: F.oppskrift({ tittel: "Fiskesuppe med rotgrønnsaker", porsjoner: 4, tid: "35 min", bilde: F.rett("fiskesuppe"), ting: [[400, "g", "sei eller torsk"], [2, "", "poteter"], [2, "", "gulrøtter"], [1, "", "løk eller en bit purre"], [1, "ss", "rapsolje"], [8, "dl", "fiske- eller grønnsakskraft"], [1.5, "dl", "matfløte"], [0.5, "", "sitron"], [2, "ss", "hakket dill eller gressløk"]], utstyr: ["gryte", "skjærefjøl til grønt", "skjærefjøl til fisk"], steg: ["Skjær poteter og gulrøtter i små terninger, og løken i tynne skiver.", "Fres løken blank i oljen. Ha i poteter, gulrøtter og kraft.", "Kok under lokk i 10–12 minutter, til grønnsakene er møre.", "Skjær fisken i terninger på 2–3 cm på sin egen fjøl. Vask hender og redskaper etterpå.", "Ha i fløten, og gi suppa et oppkok. Trekk gryta av varmen, og ha i fisken. La den trekke i 3–4 minutter, til den flaker seg.", "Smak til med sitron og salt. Dryss på urter."], tips: "Kraft er ofte salt nok, så smak før du salter. Bruk havrefløte hvis noen ikke tåler melk. Er noen allergiske mot fisk, lager du en egen gryte med bønner." }) },
+    { t: "**Gjør dette på kjøkkenet:** Prøv en fisk du sjelden spiser. Sei er mager, billig og god i panna. Se på pakka: Er den fisket eller oppdrettet, og hvor?" }
+  ],
+  V: { Q: 3.2, I: 1.4, S: 1.4 }, X: [[1.1, 1, 4, brukQ], [1, 2, 5, kvoteQ], [1, 3, 5, eksportQ], [.6, 1, 3, sesQ]],
+  I: [{ b: "fiskevei", n: [1, 3], sp: "Hvilket ledd viser ruta med spørsmålstegnet?", d: `1 # fiskebaat # fiskebåten # Her blir fisken fanget og lagt på is.
+2 # fiskemottak # fiskemottaket # Fisken veies, og mottaket kjøper den av fiskeren.
+2 # fiskeforedling # foredlingen # Fisken blir skåret til filet.
+2 # kjolebil # kjølebilen # Den holder fisken kald på veien.
+1 # fiskedisk # fiskedisken # Her ligger fisken på is til kundene.
+1 # fiskemiddag # middagen # Siste stopp på veien.` }, { b: "laksevei", n: [2, 5], sp: "Hvilket ledd viser ruta med spørsmålstegnet?", d: `2 # settefisk # settefiskanlegget # Små laks vokser opp i ferskvann på land.
+2 # merd # merden # Laksen vokser i en stor notpose i sjøen.
+3 # lakseforedling # foredlingen # Laksen slaktes, renses og skjæres til filet.
+3 # kjolebil # kjølebilen # Mye laks kjøres kaldt til andre land.
+2 # butikklaks # butikken # Pakka skal vise at laksen er oppdrettet.` }],
+  S: [{ n: [1, 4], sp: "Er fisken **mager** eller **fet**?", k: ["Mager", "Fet"], hint: "Fet fisk har fettet i kjøttet. Mager fisk har det i leveren.", t: `0 # torsk
+0 # sei
+0 # hyse
+0 # lyr
+0 # skrei # Skrei er torsk på gytevandring.
+1 # laks
+1 # ørret
+1 # makrell
+1 # sild
+1 # røye` }, { n: [1, 4], sp: "Hører dette til fiske etter vill fisk, eller til oppdrett?", k: ["Fiske", "Oppdrett"], hint: "Fanger man noe som lever fritt, eller passer man på dyr hele livet?", t: `0 # kvote
+0 # garn
+0 # bifangst
+0 # skreisesong
+0 # sjark
+0 # trål
+1 # merd
+1 # fôring hver dag
+1 # smolt settes ut
+1 # settefiskanlegg
+1 # telling av lakselus på fisken` }, { n: [3, 5], sp: "Taler argumentet **for** mer lakseoppdrett eller **imot**?", k: ["For", "Imot"], hint: "Du trenger ikke være enig. Hvem ville brukt argumentet?", t: `0 # Kommuner langs kysten får arbeidsplasser.
+0 # Verden trenger mer mat fra havet.
+0 # Laks gir mindre klimagass per kilo enn storfekjøtt.
+0 # Eksporten gir Norge store inntekter.
+0 # Laks er en god kilde til omega-3.
+1 # Lus fra anleggene kan skade villaksen.
+1 # Mange fisker dør før de skal slaktes.
+1 # Rømt laks kan blande seg med villaks.
+1 # Avfall fra anleggene synker til bunnen under merdene.
+1 # Noe av fôret kunne vært brukt direkte til mat for mennesker.` }],
+  B: `1 # oppdrett # å ale opp fisk i anlegg
+1 # filet # fiskestykke uten bein
+1 # villfisk # fisk som lever fritt
+2 # kvote # hvor mye det er lov til å fiske
+2 # merd # en stor notpose i sjøen med fisk i
+2 # bifangst # fangst av noe annet enn det man er ute etter
+2 # skrei # torsk som vandrer til Lofoten for å gyte
+3 # smolt # ung laks som er klar for saltvann
+3 # lakselus # en liten parasitt som suger seg fast på laksen
+3 # overfiske # å ta så mye fisk at det blir for få igjen
+4 # bestand # all fisk av samme art i et område
+4 # eksport # varer vi selger til andre land
+4 # foredling # å gjøre råvaren om til et ferdig produkt`,
+  K: `1 # Villfiskens vei. Sett den i rekkefølge. # båten får fisk i garnet|fisken legges på is|den leveres på mottaket|den blir til filet|den selges i fiskedisken|den blir til middag # Kulden følger fisken hele veien.
+2 # Hvordan vokser en oppdrettslaks opp? # rogna klekkes i ferskvann|yngelen vokser på land|den blir smolt og tåler salt|den settes ut i merden|den slaktes ved fire–fem kilo # Fra egg til slakt tar det omtrent tre år.
+3 # Hvordan styres fisket etter torsk? # forskere undersøker bestanden|de gir råd om hvor mye som kan fiskes|myndighetene setter kvoten|båtene får hver sin del|fangsten veies og meldes inn # Rådet kommer fra forskere, men det er politikere som bestemmer.
+4 # Hva kan skje når det fiskes for mye av én art? # båtene tar flere fisk enn det blir født|det blir få gytefisk igjen|bestanden krymper|fisket må stanses|bestanden trenger år på å vokse igjen # Silda ble nesten borte på slutten av 1960-tallet, og det tok rundt tjue år før den var tilbake.`,
+  Y: `1 # Vill fisk blir [fanget|alet opp]. Oppdrettsfisk bor i [merder|garn].
+2 # En [kvote|kjede] sier hvor mye det er lov til å fiske. Den skal hindre [overfiske|eksport].
+3 # Laksen lever først i [ferskvann|saltvann]. Når den tåler sjøen, heter den [smolt|skrei].
+4 # Fet fisk har mye [omega-3|fiber] og vitamin [D|C]. Eksempler er laks og [makrell|torsk].
+5 # Lakselus er en [parasitt|bakterie]. Mange fisker tett sammen gjør at den sprer seg [lettere|saktere].`,
+  P: `1 # Mye av fisken fra Norge selges til andre land # Nesten all norsk fisk spises i Norge
+1 # Fisk må holdes kald hele veien # Fisk tåler romtemperatur bedre enn kjøtt
+2 # Torsk er en mager fisk # All fisk har like mye fett
+2 # Kvoter skal gi nok fisk også i framtiden # Kvoter er laget for at fiskerne skal få fri
+3 # Frossen fisk kan være like god som fersk # Frossen fisk har mistet proteinet
+3 # Laks er oppdrettet i det meste av Norge # Laksen i butikken er for det meste villfisk
+4 # Lus er et problem både for oppdrettsfisk og villfisk # Lakselus finnes bare i oppdrettsanlegg
+4 # Dødeligheten i merdene gikk ned fra 2023 til 2025 # Det dør nesten ingen laks i merdene
+5 # Både fiske og oppdrett påvirker naturen # Bare oppdrett påvirker havet, fiske gjør det ikke`,
+  Q: `1 # Hva heter det når fisk ales opp i anlegg? # Oppdrett # Fiske|Fangst|Jakt # Laks er den vanligste oppdrettsfisken i Norge. # # s:merd
+1 # Hvorfor ligger fisken på is i båten og i disken? # Så den holder seg fersk lenger # Så den blir tyngre|Så den blir salt|Så den får blanke øyne igjen # Bakterier og enzymer arbeider sakte når det er rundt null grader. # # s:fiskedisk
+1 # Hva er en **merd**? # En notpose i sjøen der fisken vokser # En fiskebåt|En type garn|Et lager på land # Den henger fra en ring som flyter i overflaten.
+1 # Hvilken norsk by er kjent for Fisketorget og lange tradisjoner med fiskehandel? # Bergen # Hamar|Kongsberg|Røros # Tørrfisk fra nord ble solgt i Bergen til kjøpmenn fra Europa i flere hundre år.
+2 # Hvorfor får fiskere kvoter? # For at det skal bli nok fisk igjen # For at fisken skal bli dyrere å spise|For at båtene skal bli like store|For at fisken skal vokse i merder # Forskere gir råd om hvor mye bestanden tåler. # # s:fiskebaat
+2 # Hva er **skrei**? # Torsk på vandring for å gyte # Ung laks|En type sild|Tørket hyse # Den kommer til Lofoten og Vesterålen fra januar til april. # # m:torsk
+2 # Hva er **bifangst**? # Fangst man ikke var ute etter # Den største fisken|Fangst på søndag|Fisk som blir solgt billig # Redskap med riktig maskevidde slipper små fisk ut igjen og gir mindre bifangst.
+2 # Når skal fisken i fiskesuppa? # Helt til slutt # Først, sammen med potetene|Halvveis i kokingen|Den skal ikke varmes # Fisken er ferdig på 3–4 minutter i varm suppe. Koker den lenge, faller den fra hverandre. # # r:fiskesuppe
+3 # Hvorfor selges så mye norsk fisk til andre land? # Vi er få folk og får svært mye fisk # Vi liker ikke fisk|Det er forbudt å spise mer|Fisken tåler ikke norsk vann # Eksporten gir også mange arbeidsplasser og store inntekter.
+3 # Silda ble nesten borte på slutten av 1960-tallet. Hva var hovedgrunnen? # Nye, effektive båter tok for mye # Laksen spiste den opp|Vannet frøs til is|Folk sluttet å like sild # Det tok rundt tjue år før bestanden var stor igjen. I dag er sildefisket regulert med kvoter. # # m:fisk
+3 # Lakselus svekker fisken. Hvorfor er dette et problem også utenfor merdene? # Lusa kan spre seg til villaks og sjøørret # Lusa spiser garn|Lusa kan leve på mennesker|Lusa gjør vannet surt # Villaksen er blitt sjeldnere og står på den norske rødlista.
+3 # Hva må stå på pakka når du kjøper fisk? # om den er fisket eller oppdrettet|hvor den kommer fra # navnet på fiskeren|hvor mange bein den har # Da kan kundene velge ut fra det de synes er viktig.
+4 # Hvorfor kan garn med **store** masker være bra for bestanden? # Små fisk slipper ut og kan gyte senere # Store fisk slipper unna|Garnet blir billigere å frakte|Fisken blir ferskere # Reglene om maskevidde skal gi fisken tid til å bli voksen.
+4 # Hva er forskjellen på merkene MSC og ASC? # MSC er for vill fisk, ASC for oppdrett # MSC er norsk, ASC er svensk|MSC er for fersk fisk, ASC for frossen|Det er ingen forskjell # Begge krever at bestemte regler for natur og miljø følges. # # x:fiske
+4 # Hvorfor diskuteres **lukkede** anlegg i sjøen eller på land? # De kan gi mindre lus og færre rømninger # De gir fisken mer sol|De er alltid billigst|Da trenger fisken ikke fôr # De koster mer og bruker mer strøm. Politikere og næringen er uenige om hvor fort det skal gå. # # s:merd
+4 # Laks spiser fôr av både planter og fisk. Hvorfor er det omdiskutert? # Råvarene kunne vært brukt på andre måter # Laks tåler ikke planter|Fôret er gratis|Fôret gjør laksen salt # Laksen er flink til å gjøre fôr om til mat, men fôret må også komme fra et sted.
+5 # Du skal velge mellom oppdrettslaks og villfanget sei. Hvilket utsagn er mest **balansert**? # «Begge har fordeler. Det kommer an på hva jeg legger vekt på» # «Sei er alltid best, uansett»|«Laks er alltid best, uansett»|«Det er umulig å vite noe om fisk» # Laks har mer omega-3 og D-vitamin. Sei har lavere klimaavtrykk per kilo. Pris og smak teller også. # # m:laks+m:torsk
+5 # Forskerne anbefaler lavere torskekvote, men fiskerne trenger inntekt. Hvorfor er saken vanskelig? # Det som er best nå, kan skade framtiden # Forskerne vet ingenting om torsk|Fiskere har ikke lov til å mene noe|Torsken eies av forskerne # For lite fisk om noen år går også ut over fiskerne. Derfor må kort og lang sikt veies mot hverandre.
+5 # En annonse sier «100 % naturlig laks». Hva bør du sjekke? # Hva firmaet mener med «naturlig» # Om laksen er rosa|Om annonsen er fin|Om laks finnes i naturen # Ordet er ikke fastsatt for fisk. Se heller etter om den er vill eller oppdrettet, og etter merker med krav. # # m:laks
+5 # Hvorfor eksporterer Norge mye **hel** fisk som blir til filet i andre land? # Arbeidet er ofte billigere der # Norske kniver er for sløve|Det er ulovlig å lage filet i Norge|Filet kan ikke fryses # Et motargument er at vi mister arbeidsplasser og verdier, og at avskjæret kunne vært brukt her. # # s:fiskeforedling`
+});
 }

@@ -23,7 +23,7 @@ const Xs = (l, b) => l.map(x => X(x, b));
 // Tegninger på rad med ord under: rad(["mat:gulrot kutt", "→", "rett:suppe suppe"])
 const rad = (l, { b = 104, maks } = {}) => {
   let x = 4, ut = ""; const H = b * .78, lin = l.some(k => k.includes("/")) ? 2 : 1;
-  l.forEach((k, i) => { if (!k.includes(":")) { ut += A.vis(F.tx(x + 15, H / 2 + 12, k, { s: 30, f: "graa" }), .1 + i * .4); x += 32; return; } const [kode, ...o] = k.split(" "), t = o.join(" "), linjer = t.split("/"), w = Math.max(b + 8, ...linjer.map(q => q.length * 9.6 + 12)); ut += A.inn(figur(kode, kode.startsWith("red:") ? H : b, x + (w - (kode.startsWith("red:") ? H : b)) / 2, 2) + linjer.map((q, j) => q ? F.tx(x + w / 2, H + 22 + j * 20, q, { s: 17 }) : "").join(""), .1 + i * .4); x += w + 4; });
+  l.forEach((k, i) => { if (!k.includes(":")) { ut += A.vis(F.tx(x + 15, H / 2 + 12, k, { s: 30, f: "graa" }), .1 + i * .4); x += 32; return; } const [kode, ...o] = k.split(" "), t = o.join(" "), linjer = t.split("/"), w = Math.max(b + 8, ...linjer.map(q => q.length * 9.6 + 12)); ut += A.inn(figur(kode, /^(red|merke):/.test(kode) ? H : b, x + (w - (/^(red|merke):/.test(kode) ? H : b)) / 2, 2) + linjer.map((q, j) => q ? F.tx(x + w / 2, H + 22 + j * 20, q, { s: 17 }) : "").join(""), .1 + i * .4); x += w + 4; });
   return F.svg(x, H + (l.some(k => k.includes(" ")) ? 12 + lin * 20 : 6), ut, { maks: maks || Math.min(560, x * 1.2), alt: "Tegninger på rad" });
 };
 const lesQ = s => R(s).map(([n, sp, svar, feil, los, hint, fig]) => { const f = D(feil).map(x => x.split(">>").map(y => y.trim())); return { n: +n, sp, svar, feil: f.map(x => x[0]), hvis: Object.fromEntries(f.filter(x => x[1])), los, hint, fig }; });

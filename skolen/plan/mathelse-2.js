@@ -28,7 +28,7 @@ plan("mathelse", 2, {
   ],
   uten: {},
   kap: [
-    { navn: "Rent og kaldt", om: "Bakterier, håndvask og hvor maten bor", tegn: ["mat", "kjokken", "matvei"], ferd: {
+    { navn: "Rent og kaldt", om: "Bakterier, håndvask og hvor maten bor", tegn: ["mat", "kjokken"], ferd: {
       "mh2-bakterier": "KM13616",
       "mh2-kjoleskap": "KM13616"
     } },
@@ -37,7 +37,7 @@ plan("mathelse", 2, {
       "mh2-teknikker": "KM13621",
       "mh2-bildeoppskrift": "KM13621 KM13619"
     } },
-    { navn: "Smak og gode måltider", om: "Smakslek, frokost og noe å drikke", tegn: ["mat", "kjokken"], ferd: {
+    { navn: "Smak og gode måltider", om: "Smakslek, frokost og noe å drikke", tegn: ["mat", "kjokken", "matvei"], ferd: {
       "mh2-smakslek": "KM13622",
       "mh2-frokost": "KM13623 KM13619",
       "mh2-drikke": "KM13623"

@@ -582,9 +582,9 @@ Torsk på vei for å gyte # skrei # sei|sild|smolt
 });
 
 /* ============================== PLANTEPROTEIN ============================== */
-const PROT = [["Røde linser, tørre", 22.5], ["Kjøttdeig av storfe, rå", 17.9], ["Tofu", 13.4], ["Egg", 12.9], ["Linser, kokte", 7.8], ["Kikerter på boks", 6.2]], KLNAVN = { storfe: "storfe", lam: "lam", svin: "svin", kylling: "kylling", laks: "laks", egg: "egg", ost: "ost", belg: "bønner og linser" };
+const KLNAVN = { storfe: "storfe", lam: "lam", svin: "svin", kylling: "kylling", laks: "laks", egg: "egg", ost: "ost", belg: "bønner og linser" };
 Object.assign(FIG, {
-  p9prot: () => F.soyler(PROT.map(([a, b]) => [a, b]), { over: true, enhet: "g protein per 100 g" }),
+  p9prot: () => F.soyler([["Linser,\ntørre", 22.5], ["Kjøtt-\ndeig", 17.9], ["Tofu", 13.4], ["Egg", 12.9], ["Linser,\nkokte", 7.8], ["Kikerter\nboks", 6.2]], { over: true, enhet: "g protein per 100 g" }),
   p9par: () => rad([[F.mat("ris"), "korn"], [F.mat("kidneybonner"), "belgvekst"]], 120),
   p9klima: () => F.soyler([["Storfe", 23.7], ["Svin", 6.4], ["Kylling", 5.5], ["Egg", 4.3], ["Bønner og linser", 2]], { over: true, enhet: "kg CO₂-ekv. per kg" }),
   p9tofu: () => rad([[F.mat("tofu"), "A: rett fra pakka"], [F.mat("tofu"), "B: presset, tørket og vendt i potetmel"]], 140)

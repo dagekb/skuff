@@ -65,7 +65,8 @@ const lag = ({ Q = "", P = "", B = "", K = "", Y = "", S = [], I = [], X = [], V
 const skriv = s => { const l = R(s).map(([n, sp, sj, eks]) => ({ n: +n, sp: ny(sp), sj: D(sj), eks: ny(eks) })); return (r, n) => { const x = r.av(nar(l, n).length ? nar(l, n) : l); return { type: "fri", sp: x.sp, min: 25, sjekk: x.sj, eksempel: x.eks, hint: "Skriv enkelt og ærlig, som om du forklarer det til en i klassen." }; }; };
 // Flere tegninger ved siden av hverandre, med tekst under: rad([[svg, "tekst"], …])
 const rad = (l, b = 120) => `<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">${l.map(([f, t]) => `<div style="width:${b}px;text-align:center">${f}${t ? `<small>${escT(t)}</small>` : ""}</div>`).join("")}</div>`;
-const matnavn = k => F.matvarer[k].navn, mat = (k, b = 90) => F.mat(k, { b }), rett = (k, b = 150) => F.rett(k, { b });
+const FLERT = { linser: "linser", kikerter: "kikerter", kidneybonner: "kidneybønner", hvitebonner: "hvite bønner", erter: "erter", sukkererter: "sukkererter", hvitost: "gulost", laks: "laks", torsk: "torsk", makrell: "makrell", salat: "salat", mandel: "mandler", valnott: "valnøtter", peanott: "peanøtter", hasselnott: "hasselnøtter", drue: "druer", reke: "reker", mais: "mais", hodekal: "hodekål", solsikkefro: "solsikkefrø" };
+const matnavn = k => FLERT[k] || F.matvarer[k].navn, mat = (k, b = 90) => F.mat(k, { b }), rett = (k, b = 150) => F.rett(k, { b });
 const matrad = (l, b = 84) => rad(l.map(k => { const [i, t] = [].concat(k); return [F.mat(i, { b }), t === undefined ? matnavn(i) : t]; }), b);
 const rettrad = (l, b = 120) => rad(l.map(k => { const [i, t] = [].concat(k); return [F.rett(i, { b }), t === undefined ? F.retter[i].navn : t]; }), b);
 const klk = m => `${Math.floor(m / 60)}.${String(m % 60).padStart(2, "0")}`;   // 985 minutter etter midnatt er 16.25

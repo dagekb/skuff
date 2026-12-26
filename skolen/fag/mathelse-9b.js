@@ -100,13 +100,13 @@ const skaler = (L, opp = [1, 2, 3, 5, 6, 8, 10, 12]) => (r, n) => {
 };
 /* ---------- slutt på hjelperne ---------- */
 /* ============================== VITAMINER OG MINERALER ============================== */
-const VC = [["Rød paprika, rå", 126], ["Grønnkål, rå", 120], ["Kiwi", 91], ["Appelsin", 54], ["Kokt potet", 11]], FEJ = [["Leverpostei", 6.7], ["Havregryn", 4.1], ["Kokte linser", 2.4], ["Kjøttdeig, storfe", 1.9], ["Egg", 1.8]], CA9 = [["Gulost", 818], ["Yoghurt", 160], ["Grønnkål", 157], ["Lettmelk", 132], ["Egg", 51]], JOD9 = [["Kokt torsk", 325], ["Brunost", 202], ["Egg", 56], ["Melk", 16], ["Laks", 4]];
+const VC = [["Rå paprika", 126], ["Rå grønnkål", 120], ["Kiwi", 91], ["Appelsin", 54], ["Kokt potet", 11]], FEJ = [["Leverpostei", 6.7], ["Havregryn", 4.1], ["Kokte linser", 2.4], ["Kjøttdeig av storfe", 1.9], ["Egg", 1.8]], CA9 = [["Gulost", 818], ["Yoghurt", 160], ["Grønnkål", 157], ["Lettmelk", 132], ["Egg", 55]], JOD9 = [["Kokt torsk", 325], ["Brunost", 202], ["Egg", 56], ["Melk", 16], ["Laks", 4]];
 const STOFF9 = [
   ["vitamin A", "synet, huden og immunforsvaret", "gulrot, lever og egg"], ["vitamin B12", "røde blodceller og nervesystemet", "fisk, kjøtt, egg og melk"], ["folat", "å lage nytt blod", "bladgrønnsaker, bønner og linser"], ["vitamin C", "immunforsvaret og opptaket av jern", "paprika, kiwi, kål og poteter"], ["vitamin D", "beinbygningen og opptaket av kalsium", "fet fisk, tran og egg"], ["jern", "å frakte oksygen i blodet", "leverpostei, grovt korn og linser"], ["kalsium", "bein og tenner", "melk, ost og grønnkål"], ["jod", "stoffskiftet", "torsk, melk og egg"]
 ];
 Object.assign(FIG, {
   v9c: () => F.soyler(VC, { over: true, enhet: "mg vitamin C per 100 g" }),
-  v9fe: () => F.soyler(FEJ, { over: true, enhet: "mg jern per 100 g" }),
+  v9fe: () => F.soyler([["Lever-\npostei", 6.7], ["Havregryn", 4.1], ["Kokte\nlinser", 2.4], ["Kjøtt-\ndeig", 1.9], ["Egg", 1.8]], { over: true, enhet: "mg jern per 100 g" }),
   v9jod: () => F.soyler(JOD9, { over: true, enhet: "µg jod per 100 g" }),
   v9kok: () => F.tabell([["100 g", "Vitamin C"], ["Rød paprika, rå", "126 mg"], ["Rød paprika, ovnsbakt", "103 mg"], ["Rød paprika, kokt", "95 mg"]]),
   v9hvem: () => F.tabell([["Hvem", "Bør passe på"], ["De som får lite sol og fet fisk", "vitamin D"], ["De som har kraftig menstruasjon", "jern"], ["De som planlegger å bli gravide", "folat"], ["De som spiser vegansk", "B12, jod og kalsium"], ["Spedbarn", "vitamin D"]]),
@@ -372,7 +372,7 @@ lag({
 Object.assign(FIG, {
   y9risk: () => F.tabell([["", "Får tarmkreft i løpet av livet"], ["Spiser lite bearbeidet kjøtt", "ca. 5 av 100"], ["Spiser 50 g hver dag", "ca. 6 av 100"]]),
   y9diab: () => F.tabell([["", "Type 1", "Type 2"], ["Hva skjer", "kroppen slutter å lage insulin", "insulinet virker dårligere"], ["Skyldes maten?", "nei", "maten kan påvirke risikoen, sammen med gener og bevegelse"], ["Behandling", "insulin hele livet", "mat, bevegelse og ofte medisin"]]),
-  y9faktor: () => F.flyt(["Gener", "Mat", "Bevegelse og søvn", "Tobakk", "Økonomi og flaks", "Helse over tid"], { farger: ["lilla", "gronn", "bla", "graa", "oransje", "turkis"] }),
+  y9faktor: () => F.tabell([["Kan vi ofte gjøre noe med", "Styrer vi lite over"], ["mat og drikke", "genene våre"], ["bevegelse og søvn", "alder"], ["tobakk", "penger og arbeidstid"], ["å gå til legen i tide", "flaks og uflaks"]]),
   y9smor: () => F.soyler([["Smør", 52], ["Olivenolje", 14], ["Rapsolje", 7.3]], { over: true, enhet: "g mettet fett per 100 g" }),
   y9salt: () => F.vare({ navn: "Fredagspizza", slogan: "Klar på 12 minutter", bilde: "tomat", slag: "eske", farge: "#b5452c", vekt: "400 g", ingredienser: [["hvetemel", 38], ["ost", 18], "tomat", "vann", "skinke", "salt"], allergener: ["hvete", "ost"], naering: { energi: 980, fett: 9, mettet: 4.2, karbo: 27, sukker: 3, fiber: 2, protein: 10, salt: 1.3 }, side: "bak", vis: "naering" })
 });
@@ -504,5 +504,421 @@ lag({
     [1.1, 2, 5, risiko],
     [.9, 2, 5, r => { const lav = r.sjanse(.6); return { type: "sim", sp: lav ? "Still inn måltidet som gir **roligst** kurve for blodsukkeret." : "Still inn måltidet som får blodsukkeret til å stige **raskest og høyest**.", sim: "blodsukkermat", start: lav ? { mat: "drikke", fiber: "nei" } : { mat: "grovt", fiber: "ja" }, maal: { topp: (t => [t, t])(SIM.blodsukkermat.verdi(lav ? { mat: "grovt", fiber: "ja" } : { mat: "drikke", fiber: "nei" }).topp) }, riktige: lav ? { mat: "grovt", fiber: "ja" } : { mat: "drikke", fiber: "nei" }, losning: lav ? "Grovt brød med grønnsaker og bønner gir mest fiber, så sukkeret kommer litt etter litt." : "I søt drikke er sukkeret allerede løst opp, og det er ingen fiber som bremser. Kurven er en skisse, ikke en måling." }; }]
   ]
+});
+
+/* ============================== TRENDER OG TILSKUDD ============================== */
+Object.assign(FIG, {
+  t9rens: () => F.reklame({ slagord: "Rens kroppen på 7 dager!", vare: "juice", merke: "Klar+", pris: 399, slag: "post", triks: ["hast", "kjent", "sunn", "skjult"], liten: "Ikke godkjent som medisin." }),
+  t9rensvis: () => F.reklame({ slagord: "Rens kroppen på 7 dager!", vare: "juice", merke: "Klar+", pris: 399, slag: "post", triks: ["hast", "kjent", "sunn", "skjult"], liten: "Ikke godkjent som medisin.", vis: true }),
+  t9prot: () => F.tabell([["100 g", "Protein"], ["Gulost", "27 g"], ["Laks", "20 g"], ["Egg", "13 g"], ["Brødskive, grov", "ca. 9 g"], ["Kokte linser", "8 g"]]),
+  t9prov: () => F.sektor([["med ulovlige eller farlige stoffer", 21], ["uten slike funn", 72]], {}),
+  t9supper: () => F.tabell([["Per 100 g", "«Supermat» fra langt unna", "Vanlig mat herfra"], ["Omega-3", "chiafrø: 19 g", "linfrø: 23 g"], ["Fiber", "chiafrø: 41 g", "linfrø: 27 g"], ["Vitamin C", "gojibær, tørket: 0 mg", "grønnkål, rå: 120 mg"], ["Pris (tenkt)", "35–50 kr", "4–8 kr"]]),
+  t9trapp: () => F.flyt(["Hva påstås?", "Hvem tjener på det?", "Finnes det gode studier?", "Hva sier helsemyndighetene?", "Trenger jeg det?"], { farger: ["bla", "oransje", "lilla", "gronn", "turkis"] })
+});
+const proteinpris = (r, n) => { const [navn, p, g] = r.av([["Proteinbaren", 30, 20], ["Proteinpuddingen", 25, 20], ["Yoghurten med ekstra protein", 24, 16], ["Skyren", 20, 20], ["Eggene i en omelett", 9, 18], ["Boksen med makrell i tomat", 24, 24], ["Linsene i en porsjon dal", 6, 15]]), sv = rund(p / g, 2); return regn1(`${navn} koster **${p} kr** og gir **${g} g protein**. Hva koster **ett gram protein**? (Tenkte priser.)`, sv, "kr", `$${p}:${g}${Number.isInteger(p / g * 100) ? "=" : "\\approx"}${tall(sv)}$ kr per gram. Merk at vanlig mat ofte gir like mye protein for mindre penger, og flere andre næringsstoffer i tillegg.`, { tol: .011, hint: "Del prisen på antall gram." }); };
+const testandel = (r, n) => { const [a, b] = r.av([[21, 93], [5, 20], [12, 60], [9, 45], [30, 120], [14, 40]]), v = a / b * 100; return regn1(a === 21 ? `I 2019 ble **93** kosttilskudd kjøpt fra nettbutikker og testet. **21** av dem hadde dopingmidler, legemidler eller ulovlig mye koffein. Omtrent hvor mange **prosent** er det? Rund av til hele prosent.` : `Et (tenkt) laboratorium tester **${b}** kosttilskudd. **${a}** av dem inneholder noe som ikke står på pakka. Hvor mange **prosent** er det?`, Math.round(v), "%", `$${a}:${b}${Number.isInteger(v) ? "=" : "\\approx"}${tall(rund(v / 100, 3))}$, altså ${Number.isInteger(v) ? "" : "ca. "}${Math.round(v)} %.`, { tol: Number.isInteger(v) ? 0 : .6, hint: "Del antallet med feil på alle som ble testet, og gang med 100." }); };
+lag({
+  id: "mh9-trender", kap: "Påstander, reklame og makt", navn: "Trender, tilskudd og detox", ikon: "🔎", om: "Hva stemmer, hva er bare salg, og hva kan være farlig?",
+  forklar: () => [
+    { t: "Hvert år kommer en ny mattrend: sellerijuice, kollagen, proteinpudding, faste, «rens». Noe er godt, noe er unødvendig, og noe er direkte farlig. Du trenger ikke være ekspert for å avsløre det meste. Du trenger **fem spørsmål**.", f: figur("t9trapp") },
+    { t: "**«Detox» og «rens».** Lever og nyrer renser blodet ditt hele døgnet, gratis. Forskere har ikke funnet at detox-kurer fjerner noe som helst. Se etter hva som mangler: Hvilket giftstoff er det snakk om? Hvordan ble det målt? Det står aldri. Hvilke fire triks finner du i annonsen?", f: figur("t9rensvis") },
+    { t: "**«Supermat»** er et ord fra reklamen, ikke fra forskningen. Hvem som helst kan bruke det. Chiafrø og gojibær er helt fin mat, men linfrø og grønnkål gjør mye av den samme jobben, til en brøkdel av prisen.", f: figur("t9supper") },
+    { t: "**Protein overalt.** Protein på pakka selger, også på mat som har mye fra før. Ungdom som spiser variert, får nok, også når de trener mye. En proteinbar er en dyr og grei matbit, ikke et krav. Etter trening er en brødskive med ost og et glass melk like bra.", f: figur("t9prot") },
+    { t: "**Kosttilskudd blir ikke godkjent før de selges.** Produsenten har selv ansvaret. I 2019 testet norske forskere 93 produkter fra nettbutikker. 21 av dem hadde dopingmidler, legemidler eller ulovlig mye koffein. Piller som lover raske muskler eller mye energi, er de mest risikable.", f: figur("t9prov") },
+    { t: "**«Naturlig» betyr ikke trygt.** Hvit fluesopp er helt naturlig. Det betyr heller ikke farlig at noe har et E-nummer: E 300 er vitamin C. Spør hva stoffet gjør og hvor mye det er, ikke hvor det kommer fra." },
+    { t: "**Dietter som stryker hele matgrupper**, gjør det vanskelig å få i seg nok av alt, særlig når man vokser. Glutenfritt er livsviktig for den som har cøliaki, men ikke sunnere for andre. Lover noen en ny kropp på kort tid, selger de en drøm. Kropper er forskjellige, og de er ikke prosjekter som må fikses. Blir mat eller kropp noe du tenker på hele tida, så snakk med en voksen du stoler på, helsesykepleier eller Alarmtelefonen 116 111." },
+    { t: "**Trender kan også være gode.** Surdeig, kimchi, havremelk, bålmat og bønner fikk alle fart av trender. Prøv det som virker godt, og la det som krever at du skal føle deg dårlig først, ligge. Her er en «proteinpudding» du kan røre sammen selv:", f: F.oppskrift({ tittel: "Kald havrekrem med bær", porsjoner: 2, tid: "10 min + 1 time i kjøleskap", bilde: F.mat("yoghurt"), ting: [[2, "dl", "yoghurt naturell, gjerne gresk"], [1, "dl", "melk"], [1, "dl", "havregryn"], [1, "", "moden banan"], [1, "ts", "kakao"], [1, "dl", "bær"]], utstyr: ["bolle", "gaffel", "to glass"], steg: ["Mos bananen med en gaffel.", "Rør inn yoghurt, melk, havregryn og kakao til alt er jevnt.", "Fordel i to glass og sett dem kaldt i minst en time, så havren sveller.", "Legg bær på toppen rett før dere spiser."], tips: "Uten melk: bruk soyayoghurt og havredrikk. Står fint i kjøleskapet til neste dag, og passer til frokost." }) }
+  ],
+  Q: `
+1 # Hvilke organer renser blodet ditt hele tiden? # Lever og nyrer # Magesekken og tennene|Lungene og huden alene|Hjernen og musklene # Derfor er det ingenting en «rensekur» trenger å gjøre.
+1 # Hva betyr «detox» i en reklame som regel? # Et løfte om å fjerne giftstoffer # At varen er testet av leger|At varen er vegansk|At maten er fri for bakterier # Annonsene sier nesten aldri hvilket stoff det gjelder eller hvordan det er målt.
+1 # Hvem bestemmer hva som kan kalles «supermat»? # Ingen, det er et reklameord # Mattilsynet, etter en streng prøve|Verdens helseorganisasjon|Skolen din # Ordet har ingen vitenskapelig definisjon.
+1 # Må kosttilskudd godkjennes av myndighetene før de selges? # Nei, produsenten har ansvaret selv # Ja, alle blir testet i laboratorium først|Ja, men bare de som koster mye|Nei, for de er aldri farlige # Mattilsynet fører tilsyn, men sjekker ikke hvert produkt på forhånd.
+1 # Trenger ungdom som trener, proteinpulver? # Nei, vanlig variert mat holder # Ja, ellers forsvinner musklene med en gang|Ja, hver eneste dag|Bare de som spiller fotball # Melk, egg, fisk, kjøtt, brød og belgvekster dekker behovet.
+1 # Hvem må spise glutenfritt? # De som har cøliaki # Alle som vil være friske|Alle som er slitne|Alle som er allergiske mot egg # For andre er glutenfri mat verken sunnere eller usunnere, men ofte dyrere.
+1 # Hva er et varselsignal i en annonse for et tilskudd? # «Virker på 3 dager, garantert!» # En liste over innholdet|Navn og adresse på firmaet|En anbefalt dose # Raske og store løfter er et av de vanligste tegnene på tull.
+1 # Er noe trygt fordi det er **naturlig**? # Nei, også naturen lager gift # Ja, alt fra naturen er trygt|Ja, hvis pakka er grønn|Ja, men bare om sommeren # Hvit fluesopp og revebjelle er naturlige og svært giftige.
+2 # Hvor finner du det mest pålitelige svaret om en diett? # Helsenorge.no # En video med mange visninger|Nettsiden som selger dietten|En kjent persons kokebok # Helsenorge er myndighetenes side og selger ingenting.
+2 # Hva fant forskere da de testet 93 tilskudd fra nettbutikker i 2019? # At 21 hadde ulovlige eller farlige stoffer # At alle var helt rene|At alle 93 var forfalsket|At de virket bedre enn mat # Dopingmidler, legemidler og ulovlig mye koffein sto ikke på pakka. (Tidsskriftet, 2019)
+2 # Hvilket av disse er vitamin C? # E 300 # E 951|E 102|E 621 # Et E-nummer betyr at stoffet er vurdert og godkjent i Europa. Det sier ikke om det er naturlig eller ikke.
+2 # Hvilke tegn tyder på at en påstand om mat er tvilsom? # Den lover raskt resultat|Den som sier det, selger varen|Den bygger bare på én historie # Den viser til flere studier|Den sier hva den ikke vet # Ærlige kilder forteller om usikkerhet.
+2 # Hva er en **placeboeffekt**? # Man føler seg bedre fordi man venter det # At maten smaker mer når den er dyr|At en pille er laget av sukker|At to dietter virker likt # Derfor sammenligner forskere med en «liksompille» som ser helt lik ut.
+2 # Hva er et **sitat fra en fornøyd kunde** verdt som bevis? # Lite, det er én persons opplevelse # Mye, for kunden har betalt for varen|Like mye som en stor studie|Mer enn råd fra leger # Vi vet ikke om kunden finnes, om noe annet hjalp, eller hva de misfornøyde sa.
+2 # Hva kan dietter som kutter hele matgrupper føre til for unge? # At de mangler næring når de vokser # At de alltid blir høyere|At immunforsvaret lærer nye ting|At de får for mye av alt # Kroppen bygger bein, blod og hjerne i tenårene og trenger mat fra hele spekteret.
+2 # Hvilket billig frø har minst like mye omega-3 som chiafrø? # Linfrø # Riskorn|Hvetekorn|Kruspersille # 23 mot 19 gram per 100 gram. Knus linfrøene, så får du mer ut av dem.
+3 # Hvilket triks bruker annonsen når det står «Bare i dag!»? # Den lager hastverk # Den viser til forskning|Den gir deg rabatt for alltid|Den forteller hva varen er laget av # Når vi har dårlig tid, tenker vi dårligere. Tilbudet er ofte der i morgen også. # Hva føler du når noe snart er over? # t9rens
+3 # Hva er det viktigste som **mangler** i annonsen? # Hvilket giftstoff som fjernes, og bevis # Et bilde av varen|En pris|Et slagord med store bokstaver # Uten navn på stoffet og en måling er påstanden umulig å sjekke. # Tenk: Hva ville en forsker spurt om? # t9rens
+3 # Hva viser tabellen om «supermat»? # Billig mat herfra kan være like god # Mat fra langt unna er farlig|Chiafrø har verken fiber eller omega-3|Gojibær har mest vitamin C # Chiafrø er fin mat med mye fiber. Men linfrø har mer omega-3, og grønnkål har mye vitamin C, som blir borte når gojibær tørkes. # Sammenlign rad for rad. # t9supper
+3 # Tor har trent og vil ha minst 20 g protein. Hva dekker det uten spesialprodukter? # To grove skiver med gulost og et glass melk # Et eple og et glass vann|En bolle pasta uten noe til|En pose potetgull # To skiver, 40 g ost og 2 dl melk gir ca. $8+11+7=26$ g. # Se hvor mye protein ost og brød har. # t9prot
+3 # En kjendis sier at hen ble frisk av å kutte brød. Hvorfor er ikke det et bevis? # Andre ting kan ha endret seg samtidig # Kjendiser spiser aldri brød|Brød kan ikke påvirke noen|Bare leger kan bli friske # Kanskje hen også sov mer, trente mer eller ble frisk av seg selv.
+3 # Hvorfor lager butikkene så mange produkter med «protein» på pakka? # Ordet selger, og varen kan koste mer # Myndighetene krever det|Folk i Norge mangler protein|Protein må brukes opp før det blir dårlig # De fleste får mer protein enn de trenger. Pudding og sjokolade blir ikke noe annet av at det står protein på.
+3 # Tilskuddet kommer fra en nettside uten adresse og organisasjonsnummer. Hva gjør du? # Lar være å kjøpe # Kjøper lite for å teste på deg selv|Kjøper mye før det blir utsolgt|Spør i kommentarfeltet om det er trygt # Du kan verken klage eller vite hva som er i pillene.
+3 # En venninne har kjøpt en «rens» og drikker bare juice. Hva er et godt svar? # Jeg bryr meg om deg. Kroppen trenger ordentlig mat # Gi beskjed når du ser annerledes ut|Du burde tatt en lengre kur|Det der er bare dumt av deg # Vis omsorg uten å snakke om utseende. Er du bekymret, si fra til en voksen eller helsesykepleier.
+4 # En studie er betalt av firmaet som selger pulveret. Hva betyr det? # Den kan være riktig, men bør sjekkes ekstra nøye # Den er alltid falsk|Den er sikrere enn andre studier|Den kan ikke leses av andre # Se om uavhengige forskere har funnet det samme.
+4 # «Folk som spiser frokost med chiafrø, er friskere.» Hva kan være den egentlige forklaringen? # De har ofte flere gode vaner # Chiafrø er sterkere enn medisin|Friske folk har bedre smak|Frø virker bare om morgenen # To ting kan henge sammen uten at den ene er årsaken til den andre.
+4 # Hvorfor er mattrender oftest dyre? # Noen tjener på at det er nytt og spesielt # Sunn mat er alltid dyrest|Det er forbudt å selge dem billig|Bønder tar mer betalt for trender # Vann, havregryn, gulrot og linser har ingen stor reklamekampanje.
+4 # Hva er forskjellen på en **trend** og et **kostråd**? # Kostråd bygger på summen av mange studier # Kostråd skiftes ut hver måned|Trender er laget av myndighetene|Trender gjelder bare for voksne # Kostråd endres sakte og forteller hvorfor. Trender kommer og går.
+4 # Hvorfor kan noe godt også bli en trend? # Mange får lyst til å prøve det samtidig # Myndighetene bestemmer hva som er trendy|Bare usunn mat kan bli populær|God mat trenger ikke reklame # Surdeig, bønner og fermenterte grønnsaker er gamle teknikker som ble populære på nytt.
+4 # «Uten kjemikalier!» står det på juicen. Hva er galt med påstanden? # All mat består av kjemiske stoffer # Juice er laget av plast|Bare vann er uten kjemikalier~Vann er også et kjemisk stoff: H₂O.|Det er lov å si det om alt på glass # Vann, sukker, vitamin C og fruktsyre er alle kjemiske stoffer.
+5 # To annonser: A «1 av 3 merket bedring», B «67 % merket ingen forskjell». Hva er riktig? # De kan beskrive samme resultat # A er dobbelt så bra som B|B viser et farligere produkt|A må være løgn # En av tre merket bedring, altså gjorde to av tre det ikke. Måten det sies på, styrer hva vi føler.
+5 # Et firma testet pulveret på 12 personer i to uker og fant «sterkere bein». Hva er den største svakheten? # For få personer og for kort tid # At de testet på mennesker|At pulveret hadde smak|At de skrev ned resultatet # Bein forandrer seg over måneder og år. Og hvor var gruppen som ikke fikk pulver?
+5 # Hvilken test ville best vist om et pulver virker? # Loddtrekning, og halvparten får et liksompulver # Spørre dem som allerede har kjøpt det|La de sterkeste få pulveret|Lese alle anmeldelsene på nettsiden # Loddtrekningen gjør gruppene like, og ingen vet hvem som får hva.
+5 # Du skal svare på innlegget: «Melk gir slim i halsen, alle vet det.» Hva er best? # «Studier har ikke funnet at melk gir mer slim» # «Du er dum som tror på sånt»|«Alle vet jo at det er sant»|«Melk er farlig, så det spiller ingen rolle» # Vær saklig, og vis gjerne til en kilde. Melk kan kjennes tykk i munnen, og det er nok derfor mange tror det.
+5 # Hva er den tryggeste regelen når du ikke finner ut om et tilskudd er bra? # La det være, og spør en fagperson # Ta halv dose og se hva som skjer|Velg det med flest stjerner|Ta det sammen med et annet # Farmasøyt, helsesykepleier og lege svarer gratis eller billig, og de selger deg ingen drøm.
+`,
+  P: `
+1 # Leveren og nyrene renser blodet selv. # Kroppen trenger en juicekur for å bli ren.
+1 # «Supermat» er et reklameord. # «Supermat» er et godkjent merke.
+2 # Kosttilskudd godkjennes ikke før salg. # Alle kosttilskudd er testet av Mattilsynet før de selges.
+2 # Et E-nummer betyr at stoffet er vurdert og godkjent. # Alt med E-nummer er farlig.
+3 # Glutenfri mat er nødvendig for dem med cøliaki. # Glutenfri mat er sunnere for alle.
+3 # Naturlige stoffer kan også være giftige. # Det som er naturlig, kan ikke skade deg.
+4 # To ting kan skje samtidig uten at den ene er årsaken. # Skjer to ting samtidig, må den ene være årsaken til den andre.
+4 # Noen trender er gode vaner i ny drakt. # Alt som er en trend, er tull.
+5 # «1 av 3» og «33 %» er omtrent det samme. # «1 av 3» er mye mer enn «33 %».
+`,
+  B: `
+1 # detox # løfte om å «rense» kroppen, uten bevis
+1 # trend # noe mange begynner med samtidig
+1 # diett # bestemte regler for hva man spiser
+2 # kosttilskudd # tabletter, pulver eller olje med næringsstoffer
+2 # supermat # reklameord uten fast betydning
+2 # placebo # behandling uten virkestoff
+3 # dopingmiddel # forbudt stoff som kan øke ytelsen
+3 # uavhengig # ikke betalt av dem som tjener på svaret
+3 # tilsetningsstoff # stoff som tilsettes for å gi holdbarhet, farge eller konsistens
+4 # årsakssammenheng # at det ene faktisk fører til det andre
+4 # kontrollgruppe # de som ikke får det som testes, så man kan sammenligne
+`,
+  K: `
+2 # Du ser en annonse for et tilskudd. Hva er en god rekkefølge? # Finn ut nøyaktig hva som påstås|Se hvem som selger det|Søk etter påstanden hos en uavhengig kilde|Vurder om du trenger det|Bestem deg, gjerne neste dag # Den som venter en dag, kjøper sjeldnere noe unødvendig.
+4 # Hvordan tester forskere om et tilskudd virker? # Finn mange deltakere|Trekk lodd om hvem som får hva|Gi den ene gruppen en liksompille|Mål alle på samme måte|Sammenlign gruppene # Verken deltakerne eller de som måler, bør vite hvem som fikk hva.
+5 # Ranger bevisene. Sterkest først. # En oppsummering av mange studier|En stor studie med loddtrekning|En liten studie med 12 personer|En historie fra en fornøyd kunde # Jo flere mennesker og jo bedre sammenligning, jo sikrere svar.
+`,
+  Y: `
+1 # Kroppen renses av [lever|hjerte|hud] og [nyrer|lunger|muskler], ikke av en juicekur.
+2 # Kosttilskudd blir [ikke|alltid|to ganger] godkjent før de selges, og [produsenten|kunden|skolen] har ansvaret for innholdet.
+3 # En annonse som sier «bare i dag», vil at du skal få [hastverk|kunnskap|allergi].
+4 # Er en studie betalt av [selgeren|leserne|elevene], bør du lete etter [uavhengige|dyrere|kortere] studier.
+5 # I en god test får den ene gruppen en [liksompille|sterkere pille|oppskrift], og hvem som får hva, avgjøres ved [loddtrekning|håndsopprekning|alder].
+`,
+  S: [
+    { n: [1, 5], sp: "Hva støttes av forskning, og hva er en myte?", k: ["Støttes av forskning", "Myte eller løst løfte"], t: `
+0 # Fiber er bra for tarmen
+0 # Mange i Norge trenger mer vitamin D om vinteren
+0 # Folat er viktig tidlig i svangerskapet
+0 # Fet fisk har omega-3
+0 # Umettet fett er bedre for hjertet enn mettet
+1 # Juice i sju dager renser leveren
+1 # Glutenfritt er sunnere for alle
+1 # Alle som trener, må ha proteinpulver
+1 # Melk gir slim i lungene
+1 # Naturlige stoffer kan ikke være farlige` },
+    { n: [2, 5], sp: "Tegn på en god kilde, eller et varselsignal?", k: ["God kilde", "Varselsignal"], t: `
+0 # Oppgir hvem som har skrevet det
+0 # Viser til flere studier
+0 # Sier hva som er usikkert
+0 # Har ingenting å selge
+0 # Forklarer hvem rådet gjelder for
+1 # Lover resultat på en uke
+1 # Sier at leger «skjuler sannheten»
+1 # Har bare historier fra fornøyde kunder
+1 # Ber deg kjøpe nå
+1 # Bruker bilder av kropper før og etter` }
+  ],
+  X: [
+    [1.2, 2, 5, proteinpris],
+    [1, 2, 5, testandel],
+    [1, 1, 4, (r, n) => { const T9 = [["hast", "«Bare i dag!»", "hastverk"], ["kjent", "En kjent person anbefaler varen", "tillit til kjendisen"], ["sunn", "Det står «Naturlig» i en grønn sirkel", "ord som høres sunne ut"], ["gratis", "«Kjøp 2, betal 1»", "følelsen av å få noe gratis"], ["glede", "Hjerter og glade farger", "gode følelser"]], t = r.av(T9), and = T9.filter(x => x !== t); return { type: "valg", sp: "Hvilket virkemiddel bruker denne tenkte annonsen?", fig: F.reklame({ slagord: r.av(["Ny energi!", "Best i test!", "Din beste dag"]), vare: r.av(["juice", "yoghurt", "vann", "frokost"]), merke: r.av(["Klar+", "Vita", "Topp", "Frisk"]), pris: r.av([49, 79, 129]), slag: r.av(["plakat", "post"]), triks: [t[0]] }), svar: stor1(t[2]), feil: r.trekk(and, 3).map(x => stor1(x[2])), losning: `${t[1]}: Annonsen spiller på ${t[2]}. Det sier ingenting om hvor bra varen er.`, hint: "Se etter det som ikke handler om selve varen." }; }]
+  ]
+});
+
+/* ============================== MEDIER OG PÅVIRKERE ============================== */
+Object.assign(FIG, {
+  e9vid: () => F.reklame({ slagord: "Kvelden er reddet!", vare: "chips", merke: "Knasko", slag: "video", triks: ["kjent"], liten: "takk til @knasko" }),
+  e9ok: () => F.reklame({ slagord: "Kvelden er reddet!", vare: "chips", merke: "Knasko", slag: "video", triks: ["kjent"], liten: "REKLAME for Knasko" }),
+  e9brus: () => F.reklame({ slagord: "Vinn billetter! Kjøp to", vare: "brus", merke: "Sprutt", pris: 19, slag: "post", triks: ["hast", "figur"] }),
+  e9chat: () => F.chat([["Alex", "Så du videoen til @matmaks? Han elsker de nye chipsene"], ["Noor", "Ja, men han fikk dem gratis av firmaet"], ["Alex", "Det sto jo ikke noe om det?"], ["Noor", "Nei. Det er det som er problemet"]]),
+  e9maalt: () => F.soyler([["Så reklamen", 5000], ["Klikket", 400], ["Kjøpte", 80]], { over: true, enhet: "antall personer (tenkt kampanje)" }),
+  e9lov: () => F.tabell([["Regel", "Gjelder"], ["Skjult reklame er forbudt", "alle medier"], ["Usunn mat kan ikke reklameres for mot barn", "alle under 18 år"], ["Energidrikk kan ikke selges til barn", "under 16 år"], ["Reklame kan ikke be barn direkte om å kjøpe", "alle under 18 år"]])
+});
+const klikk = (r, n) => { const S = r.av([2000, 5000, 10000, 20000, 50000]), p = r.av([1, 2, 4, 5, 10]), k = S * p / 100, q = r.av([5, 10, 20]), kj = k * q / 100, T = x => tall(x); return n < 4 ? regn1(`En video med reklame blir sett av **${T(S)}** ungdommer. **${p} %** klikker på lenken. Hvor mange er det?`, k, "personer", `${p} % av ${T(S)} er ${T(k)}.`, { hint: "Finn 1 % først." }) : regn1(`**${T(S)}** ser videoen. **${p} %** av dem klikker, og **${q} %** av dem som klikker, kjøper varen. Hvor mange kjøper?`, kj, "personer", `Klikker: ${p} % av ${T(S)} = ${T(k)}. Kjøper: ${q} % av ${T(k)} = ${T(kj)}. Slik måler firmaer om en påvirker er verdt pengene.`, { hint: "Ta ett steg om gangen: først de som klikker.", hvis: { [T(k)]: "Så mange klikker. Hvor mange av dem kjøper?" } }); };
+lag({
+  id: "mh9-medier", kap: "Påstander, reklame og makt", navn: "Påvirkere og reklame for mat", ikon: "📱", om: "Kjenn igjen reklamen, også når den ser ut som noe annet.",
+  forklar: () => [
+    { t: "Før kom reklamen i pausen på TV. Nå kommer den midt i en video fra noen du liker, og det er hele poenget. Vi hører mer på folk vi føler at vi kjenner. En **påvirker** (influenser) tjener penger på det båndet.", f: figur("e9chat") },
+    { t: "**Når er noe reklame?** Når noen får noe igjen for å vise det fram: penger, rabatt, reiser eller gratis varer. Da må det merkes, så du ser det **med en gang**. «Reklame» og «annonse» er tydelige ord. «Sponset», «i samarbeid med» og «gave» er for uklare, sier Forbrukertilsynet. Finner du merkingen her?", f: figur("e9vid") },
+    { t: "**Skjult reklame er forbudt.** Både påvirkeren og firmaet har ansvar. En takk til firmaet nederst med liten skrift er ikke nok." },
+    { t: "Siden 25. oktober 2025 er det forbudt å **rette reklame for usunn mat mot barn under 18 år** i Norge: godteri, brus, snacks, is og mer. Det gjelder også i sosiale medier, spill og konkurranser. Varene er fortsatt lov å selge. Fra 2026 er det dessuten forbudt å selge energidrikk til barn under 16.", f: figur("e9lov") },
+    { t: "**Hvorfor virker det?** En algoritme viser deg mer av det du stopper ved. Ser du én brusvideo ferdig, får du fem til. Etter hvert virker det som om «alle» drikker akkurat den. Firmaet måler hvert ledd.", f: figur("e9maalt") },
+    { t: "Matreklame handler sjelden om mat. Den handler om vennskap, humor, sommer og å høre til. Trykk på triksene i butikken også: Varene står der de står av en grunn.", f: F.bilde("butikken", { utforsk: true }) },
+    { t: "**Tre spørsmål holder langt:** Hvem betaler for dette? Hvilken følelse vil de gi meg? Hva sier de *ikke*? Og husk filteret: Maten i reklamen er pyntet, lyssatt og ofte uspiselig." },
+    { t: "**Prøv selv:** Neste gang du ser på korte videoer, teller du i ti minutter. Hvor mange viste mat eller drikke? Hvor mange var merket? Ser du skjult reklame, kan du tipse Forbrukertilsynet. For reklame mot barn for usunn mat er det Helsedirektoratet." }
+  ],
+  Q: `
+1 # Hva er en **påvirker**? # En som tjener penger på følgerne sine # En som lager reglene for reklame|En som kontrollerer maten i butikken|En som jobber på apotek # Også kalt influenser. Båndet til følgerne gjør anbefalingene verdifulle for firmaer.
+1 # Hvilket ord merker reklame tydelig nok? # Annonse # Gave|I samarbeid med|Tusen takk # «Reklame» og «annonse» er alltid klare.
+1 # Når må et innlegg merkes som reklame? # Når noen får noe igjen for å vise varen # Bare når det koster mer enn 1000 kr|Bare når det er på TV|Når varen er usunn # Også gratis varer, rabatt og reiser teller.
+1 # Når ble det forbudt å rette reklame for usunn mat mot barn i Norge? # Høsten 2025 # Våren 1950|Høsten 2010|Det er ikke forbudt # Forbudet gjelder fra 25. oktober 2025 og beskytter alle under 18 år.
+1 # Hvor gammel må du være for å kjøpe energidrikk i Norge? # 16 år # 13 år|18 år|Det er ingen grense # Aldersgrensen kom 1. januar 2026.
+1 # Hva er **skjult reklame**? # Reklame som ikke er tydelig merket # Reklame med små bilder|Reklame som vises om natta|Reklame for hemmelige varer # Den er forbudt fordi vi har rett til å vite når noen prøver å selge oss noe.
+1 # Hvorfor står det ofte godteri ved kassa? # Vi står og venter og får lyst # Der er det kaldest i butikken|Der ser ingen det|Loven sier at det må stå der # Det kalles impulskjøp: noe du ikke hadde tenkt å kjøpe.
+2 # Hvilke varer er alltid omfattet av forbudet mot reklame rettet mot barn? # Brus|Godteri|Potetgull # Frukt|Grovt brød # Frukt, grønt, brød, fisk og kjøtt er ikke omfattet.
+2 # Hvor gjelder forbudet? # På TV, i spill og i sosiale medier # Bare på TV og kino|Bare på plakater ved skoler|Bare i aviser på papir # Konkurranser og sponsing er også med.
+2 # Er det fortsatt lov å **selge** brus til 14-åringer? # Ja, forbudet gjelder reklame # Nei, det er forbudt over hele landet|Bare på fredager og lørdager|Bare hvis en voksen er med # For energidrikk er det derimot egen aldersgrense: 16 år.
+2 # Hva gjør en **algoritme** i en app? # Velger hva du får se # Bestemmer hva maten koster|Merker reklame for deg|Sletter usunn mat # Den bruker det du har sett, likt og stoppet ved.
+2 # Hva er et **impulskjøp**? # Noe du kjøper uten å ha planlagt det # Noe du har spart til lenge|Noe du kjøper for en venn|Noe du bytter i butikken # Varer ved kassa og på endehyllene er plassert for dette.
+2 # Hvorfor er «#gave» et dårlig merke? # Det sier ikke tydelig at det er reklame # Det er for langt å lese|Det er bare lov til jul|Det viser prisen på varen # Følgerne kan tro at det er en gave fra en venn.
+2 # Hvem har ansvaret når reklamen er skjult? # Både påvirkeren og firmaet # Bare den som ser på|Bare appen|Ingen, for det er på nett # Begge har tjent på det, og begge kan få reaksjoner.
+2 # Hvor kan du tipse om skjult reklame? # Forbrukertilsynet # Politiet på 112|Biblioteket|Matvaretabellen # Tilsynet passer på at markedsføringsloven blir fulgt.
+3 # Er denne videoen merket godt nok som reklame? # Nei, det må stå tydelig at det er reklame # Ja, firmaet er nevnt nederst|Ja, for alle skjønner det|Det trengs ikke i videoer # En takk i liten skrift forteller ikke at noen har betalt. # Les teksten nederst. Står ordet «reklame» der? # e9vid
+3 # Hva er forskjellen fra en skjult reklame her? # Den sier rett ut at den er reklame # Den viser en annen vare|Den har ingen kjent person|Den er for sunn mat # Merkingen er på plass. Men chips er usunn mat, så den kan likevel ikke rettes mot barn. # Les linjen nederst i videoen. # e9ok
+3 # Hvilke to grunner gjør denne reklamen problematisk i Norge? # Den er for brus og er laget for barn # Den har en pris og et bilde|Den er på nett og har farger|Den er kort og har få ord # En tegnefigur og en konkurranse retter seg mot barn, og brus er omfattet av forbudet. # Hvem tror du figuren er laget for? # e9brus
+3 # Hva er poenget til Noor i samtalen? # Vi har rett til å vite at han fikk noe igjen # Chipsen smaker sikkert vondt|Maks burde ikke lage videoer|Alex må slutte å se på video # Gratis varer gjør at det er reklame, og da skal det merkes. # Hva visste ikke Alex? # e9chat
+3 # Hvor stor del av dem som så reklamen, kjøpte varen? # 1,6 % # 8 %|16 %|20 %~80 av 400 er de som klikket og kjøpte. Spørsmålet gjelder alle som så den. # $80:5000=0,016$. Selv om få kjøper, kan det lønne seg når mange ser den. # Del dem som kjøpte, på alle som så. # e9maalt
+3 # Hvorfor velger firmaer ofte små påvirkere med 5000 følgere? # Følgerne stoler ofte mer på dem # De trenger ikke merke reklamen|De kjenner alle følgerne personlig|De har ikke lov til å si nei # En anbefaling fra «en som meg» virker sterkere enn en fra en stor stjerne.
+3 # Et brusfirma sponser laget ditt med drakter der logoen er stor. Hva er det? # En form for reklame # En gave uten hensikt|Et kostråd|Et kvalitetsmerke # Sponsing gir firmaet synlighet og god stemning. Regelverket ser også på om det er rettet mot barn.
+3 # Hvorfor er energidrikk forbudt å selge til barn, mens kaffe ikke er det? # Energidrikk drikkes mer av unge og i store mengder # Kaffe har ikke koffein|Energidrikk har alkohol i seg|Kaffe er bare for voksne ved lov # Koffein kan gi hjertebank, uro og dårlig søvn, og barn tåler mindre enn voksne.
+4 # Hva er det sterkeste argumentet **for** forbudet mot reklame for usunn mat til barn? # Barn har vanskeligere for å gjennomskue reklame # Reklame koster firmaene for mye|Voksne liker ikke reklame|Barn har ikke lov til å spise godteri # Myndighetene mener også at det gjør det lettere for familier å ta gode valg.
+4 # Hva er et vanlig argument **mot** forbudet? # Foreldre og unge bør få bestemme selv # Reklame virker aldri på noen|Godteri er sunt i store mengder|Barn ser ikke på skjerm # Noen er redde for at staten bestemmer for mye, eller mener at grensene er uklare. Begge syn finnes i Norge.
+4 # Hvorfor kan det virke som om «alle» på din alder drikker en bestemt brus? # Du får se mer av det du har sett før # Alle må kjøpe den for å få bruke appen|Skolen anbefaler den|Det finnes ikke andre merker # Feeden din er ikke et utsnitt av virkeligheten. Den er satt sammen for deg.
+4 # En påvirker lager oppskrifter og sier: «Jeg elsker denne sausen», og hun eier firmaet. Hva må hun gjøre? # Merke at det er reklame # Ingenting, for hun har rett til å like den|Slutte å lage oppskrifter|Bytte navn på sausen # Egen vinning er også vinning. Følgerne må få vite at hun tjener på det.
+4 # Hvordan kan sosiale medier gjøre noe **bra** for matglede? # Spre oppskrifter og matkultur gratis # Gjøre at alle spiser likt|Vise at man må ha dyrt utstyr|Passe på hva du spiser # Du kan lære å brette dumplings av en bestemor på andre siden av jorda.
+4 # Hvorfor står de dyreste merkene ofte i øyehøyde i butikken? # Vi tar det vi ser først # De tyngste varene må stå der|De billigste er utsolgt|Det er loven # Se høyere og lavere, og sammenlign enhetsprisen.
+5 # Et brusfirma lager en video der ungdommer redder en strand for plast. Brusen vises i to sekunder. Hva er dette? # Reklame som bygger et godt bilde av merket # En nyhetssak|En kampanje fra staten|Et kostråd om drikke # Det kalles merkevarebygging. Strandryddingen kan være bra, men målet er at du skal like merket.
+5 # Du lager en plakat som skal få flere til å spise i kantina. Hva er ærlig markedsføring? # Vise maten slik den faktisk ser ut # Skrive at alle blir smartere av suppa|Få en kjendis til å si at hen spiser der|Skrive «siste sjanse» hver dag # Du kan bruke farger, humor og følelser uten å lure noen.
+5 # «Ni av ti ungdommer velger Sprutt!» Hva må du vite? # Hvem de spurte, og hvilke valg de fikk # Hva flasken er laget av|Hvem som tegnet logoen|Hvor mange som jobber i firmaet # Kanskje de spurte ti stykker på firmaets egen fest, og det bare fantes Sprutt.
+5 # En app viser en brusreklame til en 15-åring som har oppgitt at hen er 19. Hva gjør dette vanskelig å stoppe? # Reglene avhenger av at alderen er riktig # 15-åringer har lov til å se all reklame|Appen er ikke på norsk|Brus er ikke omfattet # Derfor er det diskusjon om hvordan alder skal kontrolleres på nett uten å samle for mye om folk.
+`,
+  P: `
+1 # Gratis varer mot omtale er reklame. # Det er bare reklame hvis man får penger.
+1 # Skjult reklame er forbudt. # Skjult reklame er lov på nett.
+2 # Usunn mat er fortsatt lov å selge til ungdom. # Forbudet i 2025 gjorde det ulovlig å selge brus til barn.
+2 # Energidrikk har 16-årsgrense fra 2026. # Energidrikk har 13-årsgrense.
+3 # En algoritme viser deg mer av det du stopper ved. # Alle får se det samme i appen.
+3 # Sponsing er også reklame. # Sponsing er en gave uten hensikt.
+4 # Reklame selger ofte en følelse. # Reklame gir deg alle fakta du trenger.
+4 # Følgerne kan stole mer på små påvirkere. # Jo flere følgere, jo mer sant er det som sies.
+`,
+  B: `
+1 # reklame # betalt budskap som skal få deg til å kjøpe eller like noe
+1 # påvirker # en som tjener penger på å nå følgerne sine
+1 # logo # merket som viser hvilket firma det er
+2 # algoritme # regler som velger hva du får se i en app
+2 # sponsing # firma betaler for å bli vist fram
+2 # impulskjøp # noe du kjøper uten å ha planlagt det
+3 # målgruppe # de reklamen er laget for å nå
+3 # Forbrukertilsynet # passer på at reklame og salg følger loven
+3 # virkemiddel # noe som brukes for å påvirke deg
+4 # merkevarebygging # å gi folk gode følelser for et merke over tid
+`,
+  K: `
+2 # Hvordan jobber en reklamekampanje? # Firmaet bestemmer målgruppen|Det betaler en påvirker|Videoen legges ut|Algoritmen viser den til flere|Firmaet måler hvor mange som kjøpte # Alt kan måles, og neste kampanje blir mer treffsikker.
+3 # Du ser en video om mat. Hva er en lur rekkefølge å tenke i? # Se etter om den er merket|Finn ut hvem som betaler|Spør hvilken følelse den gir deg|Tenk over hva som ikke blir sagt|Bestem deg for hva du mener # Å tenke tar noen sekunder. Det er alt som skal til.
+`,
+  Y: `
+1 # Får du noe [gratis|ferskt|tungt] mot å vise det fram, er det [reklame|en nyhet|et kostråd].
+2 # Reklame for usunn mat kan ikke rettes mot barn under [18|12|21] år, og energidrikk kan ikke selges til dem under [16|13|20].
+3 # Det du får se i en app, velges av en [algoritme|butikk|lærer] som bruker det du har [sett|spist|skrevet på skolen] før.
+4 # Reklamen handler ofte om [følelser|kjemi|vekt] og sier lite om [innholdet|fargen|logoen].
+5 # «Ni av ti» sier lite før du vet [hvem|hvor pent|hvor høyt] de spurte, og hvor [mange|gamle|raske] det var.
+`,
+  S: [
+    { n: [1, 4], sp: "Er innlegget reklame?", k: ["Reklame", "Ikke reklame"], hint: "Får den som legger ut, noe igjen for det?", t: `
+0 # En påvirker viser sjokolade hun har fått gratis
+0 # En video der gamer får betalt for å drikke en brus
+0 # En rabattkode du får av en youtuber
+0 # Et brusfirma har logoen sin på håndballdrakten
+0 # En kjent kokk viser sin egen saus og lenker til butikken
+1 # En venn legger ut bilde av pizzaen hun lagde
+1 # Helsedirektoratet informerer om kostråd
+1 # Bestefar deler oppskriften på lefser
+1 # En journalist tester ti pizzaer og sier hvilken som er dårligst
+1 # Klassen din deler bilde av suppen de kokte` },
+    { n: [2, 5], sp: "Kan varen reklameres for mot barn etter reglene fra 2025?", k: ["Ja", "Nei"], hint: "Frukt, grønt, brød og fisk er greit.", t: `
+0 # Epler
+0 # Grovt brød
+0 # Torsk
+0 # Vann
+0 # Gulrøtter
+1 # Brus
+1 # Melkesjokolade
+1 # Potetgull
+1 # Iskrem
+1 # Energidrikk
+1 # Kaker` }
+  ],
+  I: [
+    { b: "butikken", n: [1, 5], sp: "Hvilket sted i butikken er merket?", finn: "Trykk på", d: `
+1 # kasse # varene ved kassa # frister deg mens du venter
+2 # oye # hyllene i øyehøyde # er plassen for varene butikken helst vil selge
+2 # barn # hyllene i barnas høyde # har godteri og figurer som små barn ser
+2 # gavl # endehylla # ser ut som et tilbud, selv når det ikke er det
+3 # bunn # de nederste hyllene # har ofte de billigste varene
+2 # frukt # frukten ved inngangen # gir god lukt og farger når du kommer inn` }
+  ],
+  X: [
+    [1.4, 2, 5, klikk],
+    [.9, 2, 5, dataQ([{ n: [2, 5], hva: "Noor teller matvideoer i feeden sin i fire dager. Den første dagen så Noor én burgervideo ferdig. (Tenkte tall.)", x: ["Dag", ""], y: ["Matvideoer på 10 min", ""], xs: ["Dag 1", "Dag 2", "Dag 3", "Dag 4"], ys: [2, 5, 9, 12], sl: 1, vis: "soyler", q: `
+2 # Hva skjer med antallet matvideoer? # Det øker for hver dag # Det synker for hver dag|Det er likt hver dag|Det øker og synker om hverandre # Fra 2 til 12 på fire dager.
+3 # Hva er den mest sannsynlige grunnen? # Algoritmen har lagt merke til hva Noor så på # Flere har begynt å lage mat i Norge|Det er sommer|Noor har slettet appen # Den som ser en video ferdig, får flere av samme slag.
+4 # Hva kan Noor gjøre for å endre det? # Bla forbi og velge «vis mindre av dette» # Se flere burgervideoer ferdig|Slå av lyden|Dele videoene med venner # Appen lærer av det du ikke ser på også.
+5 # Hvorfor kan ikke Noor si at «alle under 18 får 12 matvideoer»? # Hver feed er forskjellig # Noor telte for nøyaktig|12 er et for høyt tall|Dag 4 var en fredag # Dette er én person i én app. For å si noe om alle, må mange være med.` }])]
+  ],
+  rask: `
+Betalt for å vise fram # reklame # nyhet|kostråd|oppskrift
+Tjener på følgerne sine # påvirker # farmasøyt|kokk|dommer
+Tydelig merking # annonse # gave|takk|samarbeid
+Velger det du får se # algoritme # logo|antenne|kvittering
+Aldersgrense energidrikk # 16 år # 13 år|18 år|21 år
+Uplanlagt kjøp # impulskjøp # abonnement|gavekort|bytte
+De reklamen er for # målgruppe # vennegjeng|jury|styre
+Reklame ikke merket # skjult # gratis|billig|gammel
+Merket til et firma # logo # kode|kupong|meny
+Tips om skjult reklame # Forbrukertilsynet # politiet|biblioteket|brannvesenet
+`
+});
+
+/* ============================== FORBRUKERMAKT ============================== */
+Object.assign(FIG, {
+  h9palme: () => F.soyler([["2011", 100], ["2012", 34]], { over: true, enhet: "palmeolje i mat, 2011 = 100" }),
+  h9lapp: () => rad([[F.prislapp({ navn: "Havregryn A", pris: 19.9, mengde: "750 g", enhetspris: "26,53 kr per kg" }), "A"], [F.prislapp({ navn: "Havregryn B", pris: 24.9, mengde: "1,2 kg", enhetspris: "20,75 kr per kg" }), "B"]], 220),
+  h9merker: () => rad([[F.merke("nokkelhull"), "Nøkkelhullet"], [F.merke("okologisk"), "Ø-merket"], [F.merke("rettferdig"), "rettferdig handel"], [F.merke("fiske"), "bærekraftig fiske"], [F.merke("norsk"), "norsk mat"]], 92),
+  h9egg: () => F.tabell([["Egg fra", "Høner per m² inne", "Uteområde"], ["Frittgående inne", "inntil 9", "ikke krav"], ["Økologiske", "inntil 6", "minst 4 m² per høne"]]),
+  h9klage: () => F.ark("Hei!\n\nJeg kjøpte havregryn hos dere tirsdag, og posen hadde hull.\n\nJeg legger ved bilde og kvittering, og vil gjerne ha en ny pose eller pengene tilbake.\n\nHilsen Kim", { tittel: "Melding til butikken", farge: "bla" })
+});
+const enhetspris = (r, n) => {
+  const V9 = [["havregryn", "kg", [500, 750, 1000, 1500]], ["ris", "kg", [500, 1000, 2000]], ["ost", "kg", [250, 400, 500, 800]], ["kaffe", "kg", [250, 500]], ["juice", "liter", [250, 500, 1000, 1500]], ["yoghurt", "kg", [150, 500, 1000]]], v = r.av(V9), e = v[1] === "kg" ? "g" : "ml";
+  if (n < 4) { const g = r.av(v[2].filter(x => x !== 1000)), k = r.av([20, 24, 32, 40, 60]), p = k * g / 1000; return regn1(`**${tall(g)} ${e} ${v[0]}** koster **${tall(p)} kr**. Hva er enhetsprisen, altså prisen per **${v[1]}**?`, k, "kr", `$${tall(p)}:${tall(g / 1000)}=${k}$ kr per ${v[1]}.`, { hint: `Hvor mange ganger går ${g} ${e} opp i 1000 ${e}?` }); }
+  const [a, b] = r.trekk(v[2], 2).sort((x, y) => x - y), ka = r.av([36, 40, 48, 60]), kb = r.av([24, 28, 32, 44, 52].filter(x => x !== ka)), pa = ka * a / 1000, pb = kb * b / 1000, bill = ka < kb ? "Den lille" : "Den store"; return { type: "valg", sp: `Liten pakke ${v[0]}: **${tall(a)} ${e}** til **${tall(rund(pa, 2))} kr**. Stor pakke: **${tall(b)} ${e}** til **${tall(rund(pb, 2))} kr**. Hvilken har lavest pris per ${v[1]}?`, valg: ["Den lille", "Den store", "De er like"], svar: bill, losning: `Liten: $${tall(rund(pa, 2))}:${tall(a / 1000)}=${ka}$ kr per ${v[1]}. Stor: $${tall(rund(pb, 2))}:${tall(b / 1000)}=${kb}$ kr per ${v[1]}. Stor pakke er altså ikke alltid billigst, og den lønner seg bare hvis alt blir brukt.`, hint: `Regn ut prisen for 1 ${v[1]} av hver.` };
+};
+const boikott = (r, n) => { const N = r.av([200, 500, 1000, 2000]), p = r.av([5, 10, 20, 25]), pris = r.av([10, 20, 25, 30]), sv = N * p / 100 * pris * 4; return regn1(`**${tall(N)}** kunder kjøper en vare til **${pris} kr** hver uke. En kampanje får **${p} %** av dem til å slutte. Hvor mye taper produsenten på **fire uker**?`, sv, "kr", `${p} % av ${tall(N)} er ${tall(N * p / 100)} kunder. $${tall(N * p / 100)}\\cdot${pris}\\cdot4=$ ${tall(sv)} kr.`, { hint: "Hvor mange kunder slutter? Hva brukte de på én uke?" }); };
+lag({
+  id: "mh9-forbrukermakt", kap: "Påstander, reklame og makt", navn: "Makten til forbrukerne", ikon: "🛒", om: "Når valgene våre endrer utvalget, og når de ikke gjør det.",
+  forklar: () => [
+    { t: "Hver gang noe piper i kassa, får butikken vite hva folk vil ha. Selger en vare dårlig, forsvinner den fra hylla. Slik styrer kundene litt av hva som finnes. Trykk deg rundt i sirkelen.", f: F.bilde("makt", { utforsk: true }) },
+    { t: "**Et ekte eksempel:** I 2011 startet organisasjoner en kampanje mot palmeolje i norsk mat, fordi regnskog ble hogd for å dyrke den. Folk skrev til produsentene og valgte andre varer. På ett år falt bruken med omtrent to tredeler.", f: figur("h9palme") },
+    { t: "Du har flere verktøy enn lommeboka: **kjøpe** det du vil ha mer av, **la være** å kjøpe (boikott), **si fra** til butikken, **klage** når noe er feil, **stille spørsmål** og **gå sammen** med andre. Én melding er liten. Hundre meldinger er et møte på hovedkontoret." },
+    { t: "**Merker** hjelper når du ikke har tid til å lese alt. Men hvert merke svarer bare på ett spørsmål. Nøkkelhullet sier noe om næring, ikke om dyrevelferd. Ø sier noe om dyrkingen, ikke om hvor sunt det er.", f: figur("h9merker") },
+    { t: "**Pris er også makt.** Butikken må vise pris per kilo eller liter, så du kan sammenligne. Stor pakke er ofte billigst, men ikke alltid, og aldri hvis halvparten blir kastet.", f: figur("h9lapp") },
+    { t: "**Hvor går grensene?** Ikke alle har råd til å velge det dyreste, og noen ganger finnes det ikke noe valg i hylla. Noen få store kjeder selger nesten all maten i Norge. Derfor holder det ikke at hver enkelt velger «riktig». Lover og politikk endrer det for alle på en gang, slik som forbudet mot reklame for usunn mat til barn." },
+    { t: "Hvem har ansvaret: kunden, butikken, produsenten eller politikerne? Folk er uenige, og svaret kan være ulikt fra sak til sak. Hvor store ville du laget kakestykkene?", f: F.sektor([["kunden", 1], ["butikken", 1], ["produsenten", 1], ["politikerne", 1]], { vis: () => "?" }) },
+    { t: "**Prøv det:** Velg én vare du kjøper ofte. Finn enhetsprisen, landet den kommer fra og ett merke på den. Skriv så en vennlig melding til butikken om noe du vil ha mer av. Slik kan en god klage se ut:", f: figur("h9klage") }
+  ],
+  Q: `
+1 # Hva er **forbrukermakt**? # At kundenes valg påvirker det som selges # At butikken bestemmer hva du skal spise|At politikerne eier butikkene|At de som er eldst, handler først # Forbrukere er alle som kjøper varer eller tjenester til eget bruk.
+1 # Hva er en **boikott**? # Å la være å kjøpe noe for å si fra # Å kjøpe alt på tilbud|Å åpne en ny butikk|Å bytte en vare # Når mange gjør det samtidig, merker produsenten det.
+1 # Hva forteller **enhetsprisen**? # Prisen per kilo eller liter # Prisen uten avgift|Prisen på forrige ukes tilbud|Hvor mange varer som er igjen # Den gjør det mulig å sammenligne pakker i ulike størrelser.
+1 # Hva skjer ofte med varer som selger dårlig? # Butikken slutter å ta dem inn # De blir gratis for alltid|De får Nøkkelhullet|De må selges ved lov # Hylleplassen er verdifull, så den brukes til det som blir kjøpt.
+1 # Hva bør du ta vare på hvis du vil klage på en vare? # Kvitteringen # Handleposen|Prislappen fra nabovaren|Reklamen # Kvitteringen viser hvor og når du kjøpte den. Et bilde av feilen hjelper også.
+1 # Hvilket merke forteller at maten er sunnere enn andre av samme slag? # Nøkkelhullet # Ø-merket|Resirkuleringsmerket|Rettferdig handel # Nøkkelhullet har krav til fett, sukker, salt og fiber.
+1 # Hva sier et merke for rettferdig handel noe om? # Betaling og vilkår for bøndene # Hvor sunn maten er|Hvor fersk maten er|At maten er laget i Norge # Bøndene får en minstepris og et ekstra beløp de selv bestemmer over.
+2 # Hva skjedde med palmeolje i norsk mat etter kampanjen i 2011? # Bruken falt kraftig på ett år # Bruken økte til det dobbelte|Det ble forbudt å dyrke palmer|Ingenting endret seg # Den falt med omtrent to tredeler, fordi produsentene byttet til andre oljer.
+2 # Hva garanterer Ø-merket? # At varen er økologisk produsert # At varen er norsk|At varen er sunnest|At varen er billigst # Økologisk betyr blant annet ingen kunstgjødsel og strengere krav til plass for dyrene. Varen kan komme fra andre land.
+2 # Hvilke måter har du å påvirke på som forbruker? # Velge andre varer|Skrive til butikken|Klage på feil # Ta varer uten å betale|Skrive falske anmeldelser # Ærlige tilbakemeldinger virker best, særlig når mange gjør det sammen.
+2 # Hvorfor må butikken vise pris per kilo? # Så kundene kan sammenligne # Så maten holder seg lenger|Så butikken kan selge dyrere|Så kassa virker # Uten enhetspris er det vanskelig å se at en liten pakke er dyr.
+2 # Hva kan butikkene se når varer blir registrert i kassa? # Hva som selger, og når # Hva du tenker om maten|Hvor sunt du spiser hjemme|Hvem som lager middagen # Med kundekort eller app kan de også koble kjøpene til deg.
+2 # Hva betyr et merke for bærekraftig fiske? # At fisken er fanget uten å tømme bestanden # At fisken er fersk i dag|At fisken er uten bein|At fisken er norsk oppdrettslaks # Merket for villfisk heter MSC. For oppdrett finnes ASC.
+2 # Hva er en **interesseorganisasjon**? # En gruppe som jobber for en sak sammen # En butikk med mange varer|En avdeling i politiet|En klubb bare for bønder # Forbrukerrådet, miljøorganisasjoner og bondeorganisasjoner er eksempler. De kan være uenige.
+3 # Hvilken pakke havregryn lønner seg mest hvis du spiser den opp? # B, den har lavest pris per kilo # A, den koster minst|De er like|A, for den er lettere å bære # 20,75 kr mot 26,53 kr per kilo. A koster mindre i kassa, men gir mindre mat for pengene. # Sammenlign tallet nederst på lappene. # h9lapp
+3 # Hvor mye av palmeoljen var igjen etter ett år? # Omtrent en tredel # Omtrent halvparten|Omtrent to tredeler~To tredeler er det som ble borte.|Nesten alt # 34 av 100 er omtrent en tredel. # Hvor høy er den andre søylen sammenlignet med den første? # h9palme
+3 # Hva gjør klagen til Kim god? # Den er vennlig, konkret og sier hva Kim vil # Den er lang og sint|Den truer med å henge ut butikken|Den nevner ikke hva som er feil # Hva, når, bevis og ønsket løsning. Da er det lett for butikken å si ja. # Hva får butikken vite? # h9klage
+3 # En pose er merket både Ø og Nøkkelhull. Hva vet du? # Den er økologisk og et sunnere valg i sin gruppe # Den er norsk og billig|Den er glutenfri og vegansk|Den er bedre enn all annen mat # To merker svarer på to spørsmål. Pris, land og smak må du sjekke selv.
+3 # Hvilke egg gir hønene mest plass? # Økologiske # Frittgående inne|De er helt like|Det kan ikke leses av tabellen # Inntil 6 høner per kvadratmeter mot inntil 9, og de har krav på uteområde. # Færre høner per kvadratmeter gir mer plass. # h9egg
+3 # Mange kunder ber om melkefri is, men få kjøper den når den kommer. Hva skjer nok? # Isen forsvinner fra butikken # Butikken bestiller dobbelt så mye|Isen blir gratis|All annen is blir fjernet # Butikken lytter til ord, men handler etter salget.
+3 # Hvorfor virker en kampanje bedre enn at én person slutter å kjøpe noe? # Produsenten merker det først når mange gjør det # Én person har ikke lov til å velge|Kampanjer er alltid riktige|Da blir varen billigere for alle # Kampanjer får også oppmerksomhet i mediene, og det er ofte det firmaene frykter mest.
+3 # Hva er **ikke** forbrukermakt? # At kongen åpner en bro # At folk slutter å kjøpe egg fra bur|At en klasse skriver til en kjede|At noen spør etter glutenfri kake # Forbrukermakt handler om valg og meninger fra dem som kjøper.
+4 # Hva er den største svakheten ved å overlate alt til forbrukerne? # Ikke alle har råd, tid eller kunnskap # Forbrukere vil aldri noe godt|Butikkene kan ikke lese|Det er forbudt å velge # Derfor trengs også lover og ansvar hos dem som lager og selger maten.
+4 # Hvorfor kan en lov virke raskere enn kundenes valg? # Den gjelder alle produsenter samtidig # Lover koster ingenting|Kunder følger aldri med|Lover kan ikke endres # Da slipper også den som vil gjøre det bedre, å konkurrere mot noen som gjør det billigere.
+4 # Et firma skriver «Vi elsker naturen» på en vanlig plastflaske. Hva kalles det når det ikke er noe bak? # Grønnvasking # Boikott|Resirkulering|Økologisk # Påstander om miljø skal kunne dokumenteres. Se etter tall og godkjente merker.
+4 # Hvorfor kan en boikott også ramme noen den ikke var ment for? # Arbeiderne kan miste jobben # Butikken får for mange kunder|Varene blir usunne|Produsenten får mer å gjøre # Derfor spør mange heller om bedre vilkår først, og boikotter hvis ingenting skjer.
+4 # Palmeolje ble byttet med andre oljer. Hvorfor er ikke saken helt enkel? # Andre oljer trenger ofte mer jord for like mye olje # Palmeolje er sunnest av alle|Palmer vokser i Norge|Andre oljer finnes ikke # Oljepalmen gir svært mye olje per mål. Noen mener bærekraftig palmeolje er bedre enn å bytte, andre er uenige.
+4 # Hvorfor er det et problem at noen få kjeder selger nesten all maten? # Kundene og leverandørene får færre valg # Maten blir alltid gammel|Butikkene får for lite plass|Det er for mange butikker # På den andre siden kan store kjeder kjøpe inn billig. Myndighetene følger med på konkurransen.
+5 # Klassen vil ha mer grønnsaker i kantina. Hvilken plan har best sjanse? # Spørre elevene, regne på prisen og møte rektor # Slutte å spise i kantina uten å si hvorfor|Skrive sinte kommentarer på nett|Vente til noen andre gjør det # Kunnskap, tall og et konkret forslag gjør det lett å si ja.
+5 # To kunder: Den ene kjøper økologisk, den andre har dårlig råd og kjøper det billigste. Hva er rettferdig å si? # Begge gjør et valg ut fra det de har # Bare den første bryr seg|Den andre burde handle sjeldnere|Den første sløser # Valg handler også om penger. Å bruke opp maten, spise bønner og drikke vann er billig og bra for miljøet.
+5 # Et firma lover å slutte med en omstridt praksis innen 2027. Hva bør forbrukere gjøre? # Følge med på om det skjer # Regne saken som løst i dag|Boikotte firmaet for alltid|Slutte å stille spørsmål # Løfter er en start. Organisasjoner og journalister som følger opp, gjør dem mer verdt.
+5 # «Jeg er bare én, så det spiller ingen rolle.» Hva er det beste svaret? # Mange enkeltvalg var det som fjernet palmeoljen # Du har rett, bare politikere kan endre noe|Du må ta ansvar for alt alene|Én person bestemmer alt i butikken # Begge deler er sant: Én betyr lite, og alle endringer starter med noen.
+`,
+  P: `
+1 # Hva vi kjøper, påvirker hva butikken selger. # Butikken bryr seg ikke om hva som blir solgt.
+1 # Enhetsprisen gjør det mulig å sammenligne. # Den billigste pakka har alltid lavest pris per kilo.
+2 # Et merke svarer bare på ett spørsmål. # Et merke betyr at varen er best på alt.
+2 # Økologiske varer kan komme fra andre land. # Økologisk betyr at varen er norsk.
+3 # En konkret og vennlig klage virker best. # En klage virker bare hvis du er sint nok.
+3 # En kampanje virker best når mange er med. # Én person kan alene fjerne en vare fra alle butikker.
+4 # Lover kan endre noe for alle samtidig. # Bare kundene har ansvar for hva som selges.
+4 # Tomme miljøord kalles grønnvasking. # Alt med grønn pakke er bra for miljøet.
+`,
+  B: `
+1 # forbruker # en som kjøper varer eller tjenester til eget bruk
+1 # enhetspris # pris per kilo, liter eller stykk
+1 # boikott # å la være å kjøpe noe for å si fra
+2 # utvalg # alle varene butikken har å velge mellom
+2 # produsent # den som lager eller dyrker varen
+2 # reklamasjon # å klage på en vare med feil
+3 # kampanje # mange tiltak samlet for å nå et mål
+3 # etterspørsel # hvor mye kundene vil kjøpe
+4 # grønnvasking # å virke mer miljøvennlig enn man er
+4 # konkurranse # at flere kjemper om de samme kundene
+`,
+  K: `
+1 # Du finner mugg i brødet du kjøpte i går. Hva gjør du? # Ta bilde av brødet|Finn kvitteringen|Ta med eller vis fram varen i butikken|Forklar hva som er feil|Få nytt brød eller pengene tilbake # Du har rett til å klage når en vare har feil.
+3 # Hvordan kan en kampanje føre til endring? # Noen oppdager et problem|De forteller andre om det|Mange kunder spør eller velger bort varen|Produsenten taper penger og omdømme|Oppskriften blir endret # Omtrent slik gikk det med palmeoljen.
+`,
+  Y: `
+1 # Når mange kjøper en vare, vil butikken ta inn [mer|mindre|ingen] av den. Det kalles [forbrukermakt|allergi|sesong].
+2 # Ø-merket betyr at varen er [økologisk|norsk|sukkerfri], og Nøkkelhullet at den er et [sunnere|billigere|større] valg i sin gruppe.
+3 # Enhetsprisen er pris per [kilo|pose|kunde] eller [liter|butikk|hylle].
+4 # Reklame som later som en vare er miljøvennlig, kalles [grønnvasking|hvitvasking|håndvasking].
+5 # Lover gjelder [alle|noen få|bare kunder], mens valg i butikken avhenger av [råd og kunnskap|været|alderen på varen].
+`,
+  S: [
+    { n: [1, 5], sp: "Hva sier merket eller lappen noe om?", k: ["Næring", "Dyrking og miljø", "Pris"], hint: "Tenk på hvilket spørsmål den svarer på.", t: `
+0 # Nøkkelhullet
+0 # Næringsinnhold per 100 g
+0 # Merket som viser hvor grovt brødet er
+1 # Ø-merket
+1 # Merket for bærekraftig fiske
+1 # EUs grønne blad av stjerner
+1 # Svanemerket # Svanemerket er mest på vaskemidler, papir og lignende, ikke på maten selv.
+2 # Kr 24,90
+2 # 20,75 kr per kg
+2 # «Før 49, nå 39»` },
+    { n: [2, 5], sp: "Hvem har mest makt til å gjøre dette?", k: ["Du som kunde", "Butikk og produsent", "Politikerne"], t: `
+0 # Velge vann i stedet for brus
+0 # Spørre etter glutenfrie boller
+0 # Klage på en vare med feil
+1 # Bytte ut palmeoljen i en kjeks
+1 # Flytte godteriet bort fra kassa
+1 # Bestemme hva som står i øyehøyde
+1 # Kaste mindre mat på lageret
+2 # Forby reklame for usunn mat rettet mot barn
+2 # Bestemme hvor mye plass høner skal ha
+2 # Endre momsen på mat` }
+  ],
+  I: [
+    { b: "makt", n: [1, 4], sp: "Hva skjer på dette stedet i sirkelen?", finn: "Trykk på bildet der", d: `
+1 # kjop # kunden velger en vare # viser hva folk vil ha
+2 # butikk # butikken ser hva som selger # bestemmer hva som bestilles
+2 # produsent # produsenten lager mer # følger etterspørselen
+3 # utvalg # utvalget i hylla endrer seg # er resultatet av mange valg
+2 # si # noen sier fra # virker selv om man ikke kjøper noe` }
+  ],
+  X: [
+    [1.5, 1, 5, enhetspris],
+    [1.1, 3, 5, boikott]
+  ],
+  rask: `
+Pris per kilo # enhetspris # pant|rabatt|avgift
+La være å kjøpe # boikott # kampanje|klage|abonnement
+Merke for sunnere mat # Nøkkelhullet # Ø|panteflaske|Svanen
+Merke for økologisk # Ø # Nøkkelhullet|E|pant
+Viser hvor du kjøpte # kvittering # handleliste|pose|reklame
+Falske miljøord # grønnvasking # sortering|sponsing|økologi
+Oljen kampanjen gjaldt # palmeolje # rapsolje|tran|olivenolje
+Den som kjøper # forbruker # produsent|selger|bonde
+Den som lager varen # produsent # kunde|kasserer|forbruker
+Klage på en feil # reklamasjon # reklame|kampanje|boikott
+`
 });
 }
