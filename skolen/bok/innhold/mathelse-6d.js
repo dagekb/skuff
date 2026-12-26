@@ -32,7 +32,7 @@ Det står det ingenting om. Rima blar til siste side. Hun leser lista en gang ti
   ],
   del: [
   { navn: "Bokstavene i maten", ferd: ["mh6-vitaminer"], km: "KM13628", antall: [1, 2, 2, 1, 1], inn: [
-    { les: "I 1747 var James Lind skipslege på *HMS Salisbury*. Etter to måneder på havet hadde mange av mannskapet **skjørbuk**. Tannkjøttet blødde, beina ble svake, og gamle sår gikk opp igjen. De levde av skipskjeks og salt kjøtt.\n\nLind valgte ut tolv syke menn. Alle fikk den samme maten, og de lå i det samme rommet. Så delte han dem i par, og ga hvert par hver sin ting i tillegg.\n\nEtter seks dager var de to som hadde fått appelsiner og sitroner, nesten friske. Den ene var tilbake på jobb. De andre var like syke.", tittel: "Tolv sjømenn", f: seksPar() },
+    { les: "Tolv sjømenn", tekst: "I 1747 var James Lind skipslege på *HMS Salisbury*. Etter to måneder på havet hadde mange av mannskapet **skjørbuk**. Tannkjøttet blødde, beina ble svake, og gamle sår gikk opp igjen. De levde av skipskjeks og salt kjøtt.\n\nLind valgte ut tolv syke menn. Alle fikk den samme maten, og de lå i det samme rommet. Så delte han dem i par, og ga hvert par hver sin ting i tillegg.\n\nEtter seks dager var de to som hadde fått appelsiner og sitroner, nesten friske. Den ene var tilbake på jobb. De som hadde fått eplesider, var litt bedre. De andre åtte var like syke.", f: seksPar() },
     `Lind visste ikke *hvorfor* frukten virket. Først nesten to hundre år senere fant forskere stoffet: **vitamin C**.
 
 Legg merke til hvordan han gjorde det. Alt var likt, unntatt én ting. Det er det samme som en rettferdig smaksprøve, og det er derfor vi kan stole på svaret.
@@ -106,7 +106,7 @@ Men Rima vil være sikker først.`
   ], oppg: [
     { grad: 2, sp: "Skriv riktig mineral: a) sitter i de røde blodcellene b) bygger bein og tenner c) styrer stoffskiftet", svar: "a) jern b) kalsium c) jod" },
     { grad: 3, sp: "Finn hjelperen. Hva kan du legge til så kroppen får med seg mer jern? a) en skål havregrøt b) en taco med bønner c) grovt brød med hummus", svar: "Noe med vitamin C, for eksempel: a) bær eller appelsin b) paprika og tomat c) paprika i skiver" },
-    { grad: 4, sp: "Et glass melk på 2 dl har omtrent 264 mg kalsium. To skiver ost har 164 mg. En elev bør ha rundt 1100 mg om dagen. a) Hvor mye gir to glass melk og fire skiver ost? b) Når eleven dagens mål?", linjer: 3, svar: "a) 2 · 264 + 2 · 164 = 528 + 328 = 856 mg. b) Nesten. Det mangler 244 mg, og det kommer fra yoghurt, grønnkål, brød og annen mat i løpet av dagen." },
+    { grad: 4, sp: "Et glass melk på 2 dl har omtrent 264 mg kalsium. To skiver ost har 164 mg. En elev på elleve år bør få rundt 1150 mg om dagen. a) Hvor mye gir to glass melk og fire skiver ost? b) Når eleven dagens mål?", linjer: 3, svar: "a) 2 · 264 + 2 · 164 = 528 + 328 = 856 mg. b) Nesten. Det mangler 294 mg, og det kommer fra yoghurt, grønnkål, brød og annen mat i løpet av dagen." },
     { grad: 5, sp: "Lag en dag med frokost, lunsj og middag som har jern, kalsium, jod, vitamin C og vitamin D. Sett strek under kildene, og skriv hvilke som hjelper hverandre.", linjer: 7, svar: "For eksempel: Frokost: havregrøt (jern) med bær (C) og melk (kalsium, jod). Lunsj: grovt brød (jern) med egg (D, jod), paprika (C) og ost (kalsium). Middag: laks (D) med poteter og grønnkål (C, kalsium). Parene er jern + C og kalsium + D." }
   ] }
   ],

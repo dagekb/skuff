@@ -161,7 +161,7 @@ bok("mathelse-8", {
       `Legg merke til det siste steget. Når mengdene blir store, er det bedre å **veie** enn å måle. Seksti desiliter mel med litt ulik fart i hånden blir fort en halv kilo feil. Vekta bryr seg ikke om hvor hardt du pakker målet.
 
       `,
-      { tab: [["Vare", "1 dl veier", "1 ss veier"], ["vann, melk", "100 g", "15 g"], ["siktet hvetemel", "60 g", "9 g"], ["havregryn", "40 g", "6 g"], ["ris, tørre linser", "80 g", "12 g"], ["sukker", "90 g", "13 g"], ["rapsolje", "90 g", "14 g"]], t: "En desiliter veier ikke det samme av alt. Flere varer står i kapittel 8." },
+      { tab: [["Vare", "1 dl veier", "1 ss veier"], ["vann, melk", "100 g", "15 g"], ["siktet hvetemel", "60 g", "10 g"], ["havregryn", "40 g", "6 g"], ["ris, tørre linser", "80 g", "12 g"], ["sukker", "90 g", "14 g"], ["rapsolje", "90 g", "14 g"]], t: "En desiliter veier ikke det samme av alt. Flere varer står i kapittel 8." },
       `Tre ting kan du likevel ikke gange.
 
       - **Tid.** Seksti porsjoner suppe koker ikke femten ganger så lenge. Linsene trenger de samme 15 minuttene. Det som tar lengre tid, er å få en stor gryte til å *begynne* å koke, og å skrelle femten ganger så mange gulrøtter.

@@ -124,3 +124,140 @@ Norge har hatt **åpenhetsloven** siden 2022. Større firmaer må undersøke om 
     { grad: 4, sp: "Et firma svarer på brevet: «Vi tar menneskerettigheter på største alvor.» Hva mangler? Skriv et oppfølgingsspørsmål som er vanskelig å svare vagt på.", svar: "Det mangler fakta: hvilke land, hvor mange gårder, hva de har funnet og gjort. For eksempel: «Hvor mange prosent av kakaoen deres kan dere spore tilbake til gården, og hvor mange gårder besøkte dere i fjor?»" },
     { grad: 5, sp: "Drøft: *Er det bedre å slutte å kjøpe sjokolade enn å kjøpe sjokolade der noen kan ha blitt utnyttet?* Bruk ordene leveinntekt, leverandørkjede og etterspørsel.", svar: "Slutter mange, faller etterspørselen og prisen, og bøndene kan miste inntekten de har og komme enda lenger fra en leveinntekt. Fortsetter vi uten å spørre, får firmaene ingen grunn til å rydde opp i leverandørkjeden. Mange mener derfor at det er bedre å kjøpe merket og stille krav. Svaret kan være ulikt, men må si noe om følgene for bonden." }
   ] },
+  { navn: "Klimaavtrykket til maten", ferd: ["mh9-avtrykk"], antall: [1, 1, 1, 1, 1], inn: [
+    `*Kjøttdeig, 14 kg. Kikerter, 600 gram.*
+
+Hva er best for klimaet: norsk lam eller importerte linser? Ost eller kylling? Mange tror svaret handler om hvor langt maten har reist. Det gjør det nesten aldri.
+
+For å svare må vi regne på *hele* reisen: jord, gjødsel, fôr, dyr, energi, pakking, frakt og det som blir kastet. Summen kalles **klimaavtrykket**. Enheten er kilo **CO₂-ekvivalenter**. Det betyr at andre klimagasser, som metan og lystgass, er regnet om til den mengden CO₂ som gir samme oppvarming.`,
+    { f: stolper([["lam", 33.9, "#c96a58"], ["storfe", 23.7, "#c96a58"], ["ost", 16.5, "#e8c56d"], ["laks", 8.2, "#e9a08c"], ["svin", 6.4, "#e9b3a4"], ["kylling", 5.5, "#f0ddb0"], ["egg", 4.3, "#f3e3b0"], ["hvit fisk", 2.9, "#bcd6ea"], ["belgvekster", 2, "#8fbf7a"], ["korn", 1.9, "#8fbf7a"], ["grønnsaker", 1.1, "#8fbf7a"]], "Klimaavtrykk per kilo mat i Norge: lam 33,9, storfe 23,7, ost 16,5, laks 8,2, svin 6,4, kylling 5,5, egg 4,3, hvit fisk 2,9, belgvekster 2, korn 1,9 og grønnsaker 1,1 kilo CO2-ekvivalenter", { enhet: "kg CO₂-ekvivalenter per kg mat", h: 30 }), t: "Norske tall fra forskningssenteret CICERO (2021)." },
+    `Kyr, sauer og geiter er **drøvtyggere**. I magen deres bor det bakterier som bryter ned gress og lager metan, og den kommer ut som rap. Derfor ligger lam, storfe og ost øverst. Det trengs omtrent ti liter melk til ett kilo ost.`,
+    { eks: "Kjøttkaker til fire (500 g storfekjøttdeig) eller torsdagsretten (160 g linser og 240 g kikerter): Hvor stort er avtrykket av det som gir proteinet?", los: ["Kjøttdeig: $0,5\\cdot 23,7\\approx 11,9$ kg.", "Belgvekster: $0,4\\cdot 2=0,8$ kg.", "Forskjellen er ca. 11 kg CO₂-ekvivalenter på én middag, og kjøttkakene ligger omtrent 15 ganger så høyt.", "Bruk samme undersøkelse for begge, og gjør gram om til kilo først."] },
+    { sim: "klimamat", o: { vare: "storfe", g: 150 }, t: "Avtrykket til 150 g av én matvare." },
+    `### Frakten
+
+Hvor mye frakten betyr, kommer an på hva maten reiser med. Å frakte ett tonn i én kilometer gir omtrent 1130 gram CO₂ med fly, 200 med lastebil, 50 med tog og 10 med skip.`,
+    { eks: "Ett kilo linser reiser 8000 km med skip. Ett kilo kjøttdeig reiser 200 km med lastebil. Hvor mye slipper hver av dem ut på reisen?", los: ["Ett kilo er 0,001 tonn.", "Linsene: $0,001\\cdot 8000\\cdot 10=80$ g.", "Kjøttdeigen: $0,001\\cdot 200\\cdot 200=40$ g.", "Reisen til linsene er dobbelt så stor. Men hele avtrykket er 2000 g for linsene og 23 700 g for kjøttdeigen. *Hva* du spiser, betyr mer enn hvor det kommer fra."] },
+    `Unntaket er mat med fly, som fersk asparges eller bær fra andre siden av jorda. **Kortreist** mat kan ha andre fordeler: arbeid i bygda, ferske varer, og at du vet hvem som har laget den.
+
+### Per hva?
+
+Ett kilo salat og ett kilo ost gir ikke samme næring. Regner vi per 100 gram *protein* i stedet, blir rekkefølgen en annen: storfekjøttdeig 13,2 kg, ost 6,1, laks 4,1 og egg 3,3. Osten ligger fortsatt høyt, men langt under kjøttet, for den har mer protein i hver kilo. Spør alltid: *Per hva?*
+
+### To riktige tall
+
+To seriøse undersøkelser kan gi ulike tall for samme mat.`,
+    { tab: [["Per kilo mat", "Norske tall", "Snitt for verden"], ["Lam", "33,9 kg", "39,7 kg"], ["Storfe fra melkekyr", "23,7 kg", "33,3 kg"], ["Svin", "6,4 kg", "12,3 kg"], ["Kylling", "5,5 kg", "9,9 kg"]], t: "Verdenstall fra Poore og Nemecek (2018). Noen steder hogges skog for å lage beite og dyrke fôr." },
+    { feil: "Mange tror at to ulike tall betyr at noen lyver.", rett: "De har målt ulike ting: norske gårder, eller alle verdens gårder. Rekkefølgen er nesten den samme. Bland aldri tall fra to undersøkelser i ett regnestykke." },
+    `### Vann og jord
+
+Mat bruker også vann. **Vannavtrykket** til storfekjøtt er mange ganger større enn til poteter og linser, men det meste er regn som faller på åker og beite. Vann betyr mest der det er lite av det. Ris har et høyere klimaavtrykk enn annet korn, fordi bakterier i de våte rismarkene lager metan.
+
+Omtrent tre firedeler av verdens jordbruksjord brukes til husdyr og fôr. Men Norge er spesielt. Bare omtrent 3 prosent av landet er jordbruksjord, og bare en del av den passer til matkorn.`,
+    { tab: [["For beitedyr i Norge", "Mot"], ["bruker gress der det ikke kan dyrkes korn", "slipper ut metan"], ["holder landskapet åpent for mange arter", "får også kraftfôr, noe av det importert"], ["gir mat og arbeid i hele landet", "kan komme i konflikt med rovdyr og natur"]], t: "Begge spaltene er sanne. Folk legger ulik vekt på dem." },
+    `### Hva virker?
+
+Kast mindre. Spis litt mindre kjøtt fra drøvtyggere. Bruk mer belgvekster, korn, poteter og grønnsaker. Og velg det du faktisk liker, for bare det varer. Her er fredagstacoen, halvveis endret:`,
+    { f: F.oppskrift({ tittel: "Halv-og-halv-taco", porsjoner: 4, tid: "30 min", bilde: F.rett("taco", { alt: "Taco med fyll" }), ting: [[200, "g", "storfekjøttdeig"], [1, "boks", "svarte bønner eller kidneybønner (400 g)"], [1, "", "løk"], [2, "fedd", "hvitløk"], [1, "ss", "olje"], [2, "ts", "spisskummen"], [2, "ts", "paprikapulver"], [.5, "ts", "chilipulver"], [2, "ss", "tomatpuré"], [1, "dl", "vann"], [.5, "ts", "salt"], "Til", [8, "", "tortillaer"], ["", "", "grønnsaker, lime og rømme"]], utstyr: ["stekepanne", "dørslag"], steg: ["Skyll bønnene. Mos halvparten grovt med en gaffel.", "Varm panna godt. Stek kjøttdeigen i oljen uten å røre det første minuttet, til undersiden er brun.", "Ha i hakket løk og hvitløk, og stek til løken er myk.", "Rør inn krydder og tomatpuré i ett minutt.", "Ha i bønner og vann. La det småkoke i fem minutter, og smak til med salt og lime.", "Varm tortillaene i en tørr panne, og kutt grønnsakene imens."], tips: "Moste bønner binder fyllet, så det ikke faller ut. Si ikke noe før alle har smakt." }), t: "Krydderet er det samme som på posen, men du bestemmer saltet." },
+    { f: stolper([["bare storfe", 9.5, "#c96a58"], ["halvt og halvt", 5.1, "#d9a06a"], ["kylling", 2.2, "#f0ddb0"], ["bare bønner", 0.8, "#8fbf7a"]], "Klimaavtrykk for 400 gram tacofyll: bare storfe 9,5, halvt storfe og halvt bønner 5,1, kylling 2,2 og bare bønner 0,8 kilo", { enhet: "kg CO₂-ekvivalenter for 400 g tacofyll", h: 34 }), t: "Halvparten kjøtt, nesten halvparten av avtrykket." }
+  ], oppg: [
+    { grad: 1, sp: "Hvorfor har storfe og sau høyere klimaavtrykk enn gris og kylling?", svar: "De er drøvtyggere. Bakterier i magen lager metan når de bryter ned gress, og metan er en sterk klimagass." },
+    { grad: 2, sp: "Regn ut avtrykket for proteinkilden i disse middagene til fire (norske tall):\n\na) 600 g laks\n\nb) 600 g torsk\n\nc) 8 egg à 60 g", svar: "a) 0,6 · 8,2 ≈ 4,9 kg. b) 0,6 · 2,9 ≈ 1,7 kg. c) 0,48 · 4,3 ≈ 2,1 kg." },
+    { grad: 3, sp: "Vis at «halvt og halvt» i tacofiguren stemmer: 200 g storfe og 200 g bønner.", svar: "0,2 · 23,7 = 4,74 og 0,2 · 2 = 0,4. Summen er 5,14, altså ca. 5,1 kg." },
+    { grad: 4, sp: "En familie på fire bytter 500 g storfekjøttdeig med 400 g belgvekster én gang i uka i et helt år (52 uker). Hvor mye sparer de? En bensinbil slipper ut ca. 0,15 kg CO₂ per km. Hvor mange kilometer tilsvarer det?", svar: "11,85 − 0,8 = 11,05 kg per uke, og 11,05 · 52 ≈ 575 kg i året. 575 : 0,15 ≈ 3800 km." },
+    { grad: 4, sp: "En annonse skriver: «Osten vår har lavere klimaavtrykk enn storfekjøtt, og er derfor klimavennlig.» Vurder påstanden med tallene i kapitlet.", svar: "Første del er riktig: 16,5 mot 23,7 kg per kilo, og 6,1 mot 13,2 per 100 g protein. Men osten er blant de høyeste av alle matvarene. Lavere enn det nest høyeste er ikke det samme som lavt. Sammenlign med bønner, egg eller hvit fisk." },
+    { grad: 5, sp: "«Vi bør slutte med sau i Norge.» «Vi bør ha mer sau i Norge.» Skriv det sterkeste argumentet for hver, og finn ett spørsmål som fakta kan svare på, og ett som bare verdier kan svare på.", svar: "Slutte: Lam har det høyeste avtrykket per kilo (33,9). Mer: Sau gjør utmarksbeite til mat og holder landskapet åpent. Fakta: Hvor mye metan slipper en sau ut, eller hvor mye kraftfôr får den? Verdier: Hvor mye er et åpent kulturlandskap eller et levende bygdesamfunn verdt?" }
+  ] },
+
+  { navn: "Nok mat til alle", ferd: ["mh9-matsikkerhet"], antall: [1, 1, 1, 1, 1], inn: [
+    `*Ris: ikke å få. Kokken tar byggryn.* Linja er fra mai 1974.
+
+«HA!» sier Unni så høyt at Bjarne søler kaffe. «Byggryn! Jeg *sa* det!»
+
+I januar trodde klassen at hun husket feil. Det gjorde hun ikke. Hun husket én vår.
+
+I 1972 og 1973 sviktet avlingene flere steder i verden på en gang. Olja ble dyr, og dermed også gjødsel og frakt. Prisen på korn og ris steg til rekordnivå, og Thailand, som pleide å selge mye ris til andre land, stanset salget en periode. På Kafé Dampen betydde det byggryn i bollen. I Bangladesh, Etiopia og Sahel kom tørke eller flom på toppen, og der ble det hungersnød. Høsten 1974 møttes ledere fra hele verden i Roma og lovet at ingen barn skulle legge seg sultne om ti år.
+
+### Hvor mange sulter i dag?
+
+Verden dyrker nok mat til alle. Likevel sultet omtrent **645 millioner mennesker** i 2025, ifølge FN. Det er 7,8 prosent, eller omtrent én av tretten.`,
+    { f: stolper([["Afrika", 309, "#e0a63f"], ["Asia", 292, "#8fb8dc"], ["resten av verden", 44, "#cfd3da"]], "Antall mennesker som sultet i 2025: Afrika 309 millioner, Asia 292 millioner og resten av verden 44 millioner", { enhet: "millioner mennesker som sultet i 2025", h: 38, venstre: 190 }), t: "Tall fra FN-rapporten SOFI (2026). I Asia bor det tre ganger så mange som i Afrika, så andelen er mye høyere i Afrika." },
+    `### Fire søyler
+
+**Matsikkerhet** betyr at alle, hele tiden, har tilgang til nok, trygg og næringsrik mat. Den hviler på fire søyler. Tar du bort én, faller taket.`,
+    { f: F.bilde("matsikkerhet", { navn: true }), t: "Maten må finnes, folk må ha råd, den må kunne brukes trygt, og det må vare." },
+    { tab: [["Ordet", "Betyr", "Mangler det når …"], ["matsikkerhet", "nok og god mat, hele tiden", "familien ikke har råd til middag"], ["mattrygghet", "maten gjør deg ikke syk", "kyllingen er rå"], ["selvforsyning", "maten lages i eget land", "alt må importeres"]], t: "Tre ord som ofte blir blandet sammen." },
+    `### Hvorfor sulter noen?
+
+Krig er hovedårsaken til de verste krisene. Folk må flykte fra åkrene, veier blir stengt, og prisene stiger. Tørke, flom, fattigdom og kutt i nødhjelp gjør det verre. I 2025 hadde 266 millioner mennesker i 47 land **akutt** mangel på mat, altså så lite at det sto om liv og helse.`,
+    { f: F.flyt(["Krig", "Bønder må flykte", "Åkrene ligger brakk", "Lite mat, høye priser", "Sult"]), t: "Fra krig til sult. Hvert ledd kan ta bare noen uker." },
+    `**Tilgang** handler om penger. 2,69 milliarder mennesker hadde ikke råd til et sunt kosthold i 2025. Bruker en familie halve inntekten på mat, er et prishopp en katastrofe.`,
+    { eks: "To familier kjøper den samme maten for 3000 kr i måneden. Familie A tjener 30 000 kr, familie B 6000 kr. Matprisene stiger med 40 prosent. Hva skjer?", los: ["Maten koster nå $1,4\\cdot 3000=4200$ kr.", "Familie A går fra $3000:30\\,000=10$ prosent til $4200:30\\,000=14$ prosent av inntekten. Det merkes.", "Familie B går fra $3000:6000=50$ prosent til $4200:6000=70$ prosent.", "Familie B har bare 1800 kr igjen til husleie, skole og medisin. *Samme prishopp, helt ulike liv.*"] },
+    `Dette gjelder ikke bare land langt unna. Også i Norge har noen for lite penger til mat. Det er ikke noe å skamme seg over, og det finnes hjelp, for eksempel på Nav, hos matsentraler og hos helsesykepleier på skolen.
+
+### Maten som kastes
+
+Samtidig kastet verden omtrent 1,05 milliarder tonn mat i 2022. Det er 19 prosent av maten som når butikker, spisesteder og hjem. Resten av pizzaen din kan ikke sendes til en flyktningleir. Men mindre svinn sparer jord, vann og penger, og når færre konkurrerer om maten, kan den bli billigere.
+
+### Hva hjelper?
+
+**Nødhjelp** og fred redder liv *nå*. På sikt hjelper frø som tåler tørke, vanning, lager, veier, skoler, og at kvinner får eie jorda de dyrker. **Skolemåltider** gir både mat og en grunn til å gå på skolen. Og variasjon er en forsikring: Svikter maisen, kan bønnene klare seg.`,
+    { les: "Intervju med en bonde", av: "Tenkt person, laget for øving", tekst: "Tørken har vart i to år. Brønnen er nesten tom, og prisen på mel har doblet seg. Vi har fått frø som tåler mer varme, og nå deler femten familier på en ny vannpumpe." },
+    { f: F.oppskrift({ tittel: "Skapmiddag: pasta e fagioli", porsjoner: 4, tid: "30 min", bilde: F.mat("hvitebonner", { alt: "Hvite bønner" }), ting: [[2, "ss", "olje"], [1, "", "løk"], [2, "fedd", "hvitløk"], [2, "bokser", "hvite bønner (400 g)"], [1, "boks", "hakkede tomater (400 g)"], [1, "l", "vann"], [1, "", "terning grønnsaksbuljong"], [1, "ts", "tørket rosmarin eller timian"], [3, "dl", "små makaroni"]], utstyr: ["stor gryte", "dørslag"], steg: ["Hakk løk og hvitløk, og fres dem myke i oljen i fem minutter.", "Skyll bønnene. Mos en firedel av dem med en gaffel.", "Ha bønner, tomat, vann, buljong og urter i gryta. La det småkoke i ti minutter.", "Ha i makaronien, og kok den etter tiden på pakka. Rør, for den legger seg på bunnen.", "Smak til. Trenger den syre, har du i en teskje eddik."], tips: "Makaronien suger videre når suppa står. Skal du ha rester, kok den for seg. Uten gluten: glutenfri pasta, eller 2 dl ris og 20 minutter." }), t: "Italiensk bondemat. Alt tåler å stå i skapet i måneder, bortsett fra løken, som holder i uker." },
+    `**Slik vet du at den er ferdig:** Suppa er kremet av de moste bønnene, og makaronien har litt motstand. **Tenk som en planlegger:** Hva koster den per person? Hvilke næringsstoffer mangler? (C-vitamin og kalsium. Paprika på boks eller fryst, og litt ost, ville hjulpet.)`
+  ], oppg: [
+    { grad: 1, sp: "Hvilken søyle er borte?\n\na) Maten finnes i butikken, men er for dyr.\n\nb) Avlingen har slått feil i hele landet.\n\nc) Vannet er forurenset, så maten gjør folk syke.\n\nd) Det er nok mat nå, men tomt hver vår.", svar: "a) Tilgang (råd). b) Tilgjengelighet (nok mat). c) Utnyttelse (trygg bruk). d) Stabilitet." },
+    { grad: 2, sp: "645 millioner er 7,8 prosent av alle mennesker. Omtrent hvor mange mennesker finnes det da i verden? Hvor mange kilo mat ble kastet per person i 2022, når det bodde 8 milliarder på jorda?", svar: "645 : 0,078 ≈ 8270 millioner, altså ca. 8,3 milliarder. 1,05 milliarder tonn : 8 milliarder ≈ 0,131 tonn = 131 kg per person." },
+    { grad: 3, sp: "Forklar hvordan man kan ha mattrygghet uten matsikkerhet, og matsikkerhet uten selvforsyning. Gi ett eksempel på hver.", svar: "Maten kan være helt trygg, men for liten: en familie med en halv boks bønner. Et land kan importere det meste og likevel ha nok mat til alle, som Singapore, så lenge handelen virker og det har råd." },
+    { grad: 4, sp: "En hjelpeorganisasjon kan dele ut ris eller penger etter en flom. Når er ris best, og når er penger best?", svar: "Ris er best når butikker og veier er ødelagt og det ikke finnes mat å kjøpe. Penger er ofte bedre når markedet virker: Folk velger selv, og lokale bønder og butikker får solgt varene sine." },
+    { grad: 4, sp: "Unni husket byggryn, og Rigmor husket ikke noe om det. Bruk vareboka til å forklare at begge kan ha rett, og si hva dette viser om vitner.", svar: "Risen var borte bare en periode i 1974. Unni husker den perioden, Rigmor resten. Et vitne som sier noe annet enn de andre, trenger ikke ta feil. Det kan beskrive en annen tid. Derfor skal man skrive opp alt og stryke først når man har belegg." },
+    { grad: 5, sp: "I 1974 lovet verden at ingen barn skulle legge seg sultne om ti år. Skriv et løfte for i dag som er mulig å holde og kontrollere. Ta med hvem, hva, hvor mye og når, og finn det svakeste punktet.", svar: "For eksempel: «Innen 2035 skal alle elever i de 20 fattigste landene få ett gratis skolemåltid hver skoledag, betalt av de 20 rikeste.» Svakheter: krig stenger skoler, barn utenfor skolen får ikke mat, og rike land kan ombestemme seg." }
+  ] },
+  { navn: "Test deg selv", inn: [
+    `Nå vet du hva linjene i en varebok kan fortelle. Da er det på tide å regne. Klassen har én stor fordel: Høsten 1977 strøk Ågot nummer 14 av menyen i fem uker. Det gir et forsøk som er gjort for nesten femti år siden, uten at noen visste det.
+
+### Fem uker med, fem uker uten
+
+I uke 35 til 39 ble nummer 14 servert hver torsdag, og klubben spiste. I uke 40 til 44 satt de på trappa med matpakke. Alt annet på menyen var som før. Milan summerer varene for de to periodene.`,
+    { f: B9.v.varebok("", [["", "uke 35–39", "uke 40–44"], ["Løk", "55 kg", "35 kg"], ["Hakket tomat", "40 bokser", "10 bokser"], ["Eddik", "35 dl", "20 dl"], ["Linser", "4,2 kg", "0"], ["Ris", "9,2 kg", "5,0 kg"], ["Makaroni", "10,0 kg", "7,3 kg"], ["Kikerter", "3,0 kg", "0"], ["Hvitløk", "10 hoder", "0"], ["Poteter", "240 kg", "238 kg"], ["Reker", "15 kg", "15 kg"]], "Vareboka i to perioder. Uke 35 til 39 først, uke 40 til 44 sist. Løk 55 og 35 kilo, hakket tomat 40 og 10 bokser, eddik 35 og 20 desiliter, linser 4,2 og 0 kilo, ris 9,2 og 5 kilo, makaroni 10 og 7,3 kilo, kikerter 3 og 0 kilo, hvitløk 10 og 0 hoder, poteter 240 og 238 kilo, reker 15 og 15 kilo", [380, 540, 700]), t: "Vareboka 1977, summert av 9B. Én boks tomat er 800 gram." },
+    { tenk: "Stopp her, og finn ut selv: Hvilken vare er den krokete? Hva kan den sure være? Skriv ned svarene før du leser videre.", svar: "Potetene og rekene er nesten uendret, så ingen av dem hørte til i retten. Makaronien falt med 2,7 kg, og den er krokete, glatt og full av stivelse. Eddiken falt med 15 dl, og hvitløken forsvant helt. Den sure er eddik med rå hvitløk, som svir." },
+    { eks: "Hvor mye makaroni gikk det med per torsdag, og hvor mye blir det til fire porsjoner? Kokken laget 21 porsjoner. 1 dl makaroni veier 45 g.", los: ["Forskjellen er $10,0-7,3=2,7$ kg på fem torsdager.", "Per torsdag: $2,7:5=0,54$ kg, altså 540 g.", "Per porsjon: $540:21\\approx 26$ g.", "Til fire: $4\\cdot 26=104$ g, og $104:45\\approx 2,3$ dl. Klassen runder av til 2¼ dl."], navn: "Fra varebok til gryte" },
+    `«*Makaroni*», sier Ine. «Krokete. Kokes for seg, i mye vann. Vannet har stivelse.»
+
+«Og glipper unna gaffelen», sier Rigmor.
+
+Arnfinn sier ingenting på en stund. «Jeg har fortalt om de rekene i førti år», sier han til slutt.
+
+Thuy blar tilbake i loggen til mars, der hun skrev SÅ LENGE med store bokstaver. Makaroni er laget av hvete. «Oldebarnet ditt», sier hun til Rigmor. «Vi må ha en egen gryte med glutenfri makaroni, og eget dørslag.» Den største feilen de kunne gjort, var å slutte å sjekke da de trodde at de var ferdige.
+
+### Runde 7
+
+De lager tre gryter samme ettermiddag, med 1½, 2¼ og 3 desiliter makaroni. Den sure røres av eddik, vann, salt og revet hvitløk og settes ved siden av, i en liten kopp. *Hver tar selv.*`,
+    { f: B9.v.panel([["1½ dl", [3, 3, 2, 4, 3]], ["2¼ dl", [5, 6, 5, 5, 6]], ["3 dl", [4, 4, 3, 4, 4]]], "Poeng for tre mengder makaroni. En og en halv desiliter fikk 3 i snitt, to og en kvart fikk 5,4, og tre desiliter fikk 3,8", "Hvor likt? 1–6"), t: "Runde 7. Mengden fra vareboka vant, uten at noen av de fem visste hvilken det var." },
+    `Rigmor spiser opp uten å si et ord. Så skyver hun bollen over bordet.
+
+«En strek til, takk», sier hun.
+
+### Det som fortsatt mangler
+
+Klassen har en rett. De kan lage den til fire eller til førti. Men de vet ikke hva den heter, hvem som laget den, eller hva tegnene betyr. Ine har mistet litt av troen på teorien sin, for makaronien skal jo ha «skru opp», og det skal linsene også. Der står V-en rett vei.
+
+Kristin viser dem to linjer til i vareboka. Den ene står på nesten hver side: *Krydder: kokken ordner selv.* Den andre står bare én gang, med Ågots skrift:`,
+    { f: B9.v.varebok("Uke 23, 1975", [["Torsdag 5. juni: Kaffe og kake til alle."], ["Kokken spanderer. Vil ikke si hvorfor."]], "To linjer i vareboka fra uke 23 i 1975: Torsdag 5. juni: Kaffe og kake til alle. Kokken spanderer. Vil ikke si hvorfor.", [900, 1000, 1100]), t: "Hva skjedde den dagen?" },
+    `«Bursdagen hans?» foreslår Milan.
+
+«Den feiret han i mars», sier Unni. «Det vet jeg, for det var jeg som førte lønningslista.»`
+  ], oppg: [
+    { grad: 1, sp: "Hvilket ord passer?\n\na) Klimagass fra magen til drøvtyggere.\n\nb) Alle leddene fra bonde til butikk.\n\nc) Et valg der noe godt må velges bort.\n\nd) Nok og næringsrik mat til alle, hele tiden.", svar: "a) Metan. b) Leverandørkjede. c) Dilemma. d) Matsikkerhet." },
+    { grad: 2, sp: "Regn ut forskjellen per torsdag for løk, tomat og eddik, slik eksemplet gjør for makaroni.", svar: "Løk: 20 kg : 5 = 4 kg. Tomat: 30 bokser : 5 = 6 bokser. Eddik: 15 dl : 5 = 3 dl." },
+    { grad: 3, sp: "Potetene gikk ned fra 240 til 238 kg. Hvorfor kan klassen likevel si at potet ikke var i retten?", svar: "To kilo på fem uker er 0,4 kg per torsdag, altså under 20 g per porsjon. Det er mindre enn vanlig slingring fra uke til uke. Hadde retten hatt potet, ville tallet falt tydelig, som for de andre varene." },
+    { grad: 3, sp: "De som satt på trappa, kunne valgt å spise noe annet på menyen de fem ukene. Hvorfor ville vareboka da vært vanskeligere å tolke?", svar: "Da ville andre varer ha økt samtidig, for eksempel ris hvis de tok en annen rett med ris. Forskjellen ville ikke lenger bare vist nummer 14. Fordi de tok med matpakke, var alt annet omtrent likt. Det er regelen om én endring." },
+    { grad: 4, sp: "Regn ut klimaavtrykket for proteinkildene i 20 porsjoner av nummer 14 (0,84 kg linser og 0,6 kg kikerter) og i 20 porsjoner kjøttkaker (2,5 kg kjøttdeig). Bruk norske tall. Hvor mange ganger så stort er det største?", svar: "Nr. 14: 1,44 · 2 = 2,9 kg. Kjøttkaker: 2,5 · 23,7 ≈ 59 kg. Det er omtrent 20 ganger så mye." },
+    { grad: 4, sp: "Finn alle kildene klassen har brukt til nå for å vite at den krokete er makaroni. Ranger dem fra sterkest til svakest, og begrunn.", svar: "For eksempel: 1. Vareboka (skrevet samtidig, av en som ikke visste at noen ville lete). 2. Blindtesten (fem personer, tydelig forskjell). 3. Jodprøven (viser stivelse, men passer på mye). 4. Rigmors minne om gaffelen (førti år gammelt, men konkret)." },
+    { grad: 5, sp: "Kokken målte aldri i desiliter. Han brukte kaffekoppen uten hank, og den rommer 1½ dl. Regn ut hvor mange *kopper* han brukte per torsdag av linser, ris, makaroni og kikerter. 1 dl linser, ris eller tørre kikerter veier 80 g, og 1 dl makaroni 45 g. Sammenlign med det du ser foran linjene på side 41.", svar: "Linser: 840 g : 80 = 10,5 dl = 7 kopper. Ris: 840 g = 7 kopper. Makaroni: 540 : 45 = 12 dl = 8 kopper. Kikerter: 600 : 80 = 7,5 dl = 5 kopper. Linser og ris har det samme tegnet foran seg, og de andre har hvert sitt." },
+    { grad: 5, sp: "Undersøk: Hva skjedde i verden torsdag 5. juni 1975? Finn minst tre hendelser, og vurder hvilken av dem en kokk som het Severin Mansen, kunne hatt grunn til å feire.", svar: "Du finner blant annet at Storbritannia hadde folkeavstemning om EF, og at Suezkanalen åpnet igjen etter å ha vært stengt i nøyaktig åtte år. Hvilken som betyr noe for en kokk i Rossvik, er et åpent spørsmål. Svaret kommer i kapittel 6." }
+  ] }
+  ],
+  sam: ["Dyr har egenverdi. Drøft et dilemma med fem steg: spørsmål, berørte, fakta og verdier, valg, kostnad.", "«Frittgående» betyr at høna går løst inne. Økologiske høner har mer plass og uteområde.", "Bonden får omtrent 6 prosent av prisen på en sjokolade. Rettferdig handel gir minstepris og premie, og åpenhetsloven gir deg rett til å spørre.", "Klimaavtrykket er høyest for mat fra drøvtyggere. Hva du spiser, betyr som regel mer enn hvor langt det har reist.", "Bruk aldri tall fra to undersøkelser i samme regnestykke, og spør alltid: per hva?", "Matsikkerhet hviler på fire søyler: nok mat, råd til den, trygg bruk og stabilitet. Krig er hovedårsaken til de verste sultkrisene.", "Når bare én ting er endret, kan forskjellen fortelle hva den betydde."] }
+]];
+}

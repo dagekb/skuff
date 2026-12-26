@@ -111,7 +111,7 @@ BOKER["mathelse-8"].mer.push(() => [
 
       «Seks er ikke så mye», sier Yusuf.
 
-      Hedda har sluttet å høre etter. Hun har slått opp på den aller første siden i kassaboka, den Rigmor skrev i august, og fingeren hennes står på en linje alle har lest femti ganger. *Laget: 80. Solgt: 60.*
+      Hedda har sluttet å høre etter. Hun har bladd tilbake i kassaboka til siden Rigmor viste dem den første dagen, og fingeren hennes står på en linje alle har lest femti ganger. *Laget: 80. Solgt: 60.*
 
       «Hvor mange var det i høst?» sier hun.`,
       `### Regnestykket
@@ -181,7 +181,7 @@ BOKER["mathelse-8"].mer.push(() => [
       Forskere, bilmekanikere og leger arbeider på akkurat denne måten. Det krever ikke at du er spesielt flink. Det krever at du tåler å se på noe litt ubehagelig, for eksempel en dunk, lenger enn de andre orker.
 
       ### Hvem hadde skylden?
-      Det er fristende å si at det var Rigmor. Hun laget åtti. Men hun hadde en grunn, og ingen hadde spurt om den på femten år. Rektor hadde sett det samme tallet i regnskapet. Elevene hadde båret dunken. Alle hadde en bit av svaret, og ingen hadde lagt bitene ved siden av hverandre.
+      Det er fristende å si at det var Rigmor. Hun laget åtti. Men hun hadde en grunn, og ingen hadde spurt om den på femten år. Rektor hadde sett det samme tallet i regnskapet. Elevene hadde båret dunken. Alle hadde en bit av svaret, og ingen hadde lagt bitene ved siden av hverandre før nå.
 
       Slik er det ofte med matsvinn, både i en kantine og hjemme. Det finnes sjelden en som har gjort noe galt. Det finnes en vane som en gang var fornuftig, og som ingen har sett på siden. Derfor er «hvorfor gjør vi det slik?» et bedre spørsmål enn «hvem gjorde dette?».
 
