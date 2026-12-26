@@ -82,7 +82,11 @@ De fleste mikrober trives dårlig når det er surt. **Eddik** på 7 prosent er s
 **Syrning** er noe annet. Der lager *bakteriene* syren selv. **Melkesyrebakterier** spiser sukker og lager melkesyre. Da blir det så surt at de farlige bakteriene gir opp. Slik blir melk til yoghurt og rømme, og kål til kimchi.`,
     { f: F.bilde("syrning", { navn: true }), stor: true, t: "Gode bakterier på jobb." },
     { feil: "Mange tror at alle bakterier i mat er farlige.", rett: "Uten bakterier hadde vi ikke hatt yoghurt, rømme, ost eller kimchi. De gode bakteriene tar plassen og gjør maten sur. Det er *noen få* slag som gjør oss syke, og det er dem vi holder unna med kulde, varme og rene hender." },
-    `### Kulde
+    `### Tett boks
+
+Ved **hermetisering** blir maten varmet sterkt i en tett boks. Mikrobene dør, og ingen nye slipper inn. Derfor holder kikerter på boks i årevis.
+
+### Kulde
 
 Så kom fryseren. På **−18 grader** stopper mikrobene helt opp. Men de fleste *dør ikke*. Når maten tiner, våkner de. Derfor skal kjøtt og fisk tine i kjøleskapet og ikke på benken.
 

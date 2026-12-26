@@ -286,7 +286,7 @@ const DAN_Q = lesQ(`
 2 # Hva er reinlender? # en rolig pardans som går i to # en rask dans for bare én|en ringdans uten musikk|en rolig pardans som går i tre # Navnet kommer av Rheinland, et område i Tyskland. # Tell: én, to, én, to.
 2 # Hva betyr «samle» i et dansetrinn? # sette føttene inntil hverandre # plukke opp noe fra gulvet|snu seg helt rundt|hoppe høyt på begge føttene # Steg, samle, steg: foten kommer inntil før neste steg. # Hvor havner den andre foten?
 2 # Hva er svikt? # en myk fjæring i knærne # et hardt tramp|en snurr på tå|en pause i musikken # Svikten gjør at kroppen følger musikken. # Kjenn på knærne når du går.
-2 # Hvor kommer linjedans fra? # USA # Tyskland|Færøyene|Japan # Den er mye danset til {en:country}, men også til disko og pop. # Tenk på cowboyhatter.
+2 # Hvor kommer linjedans fra? # USA # Tyskland|Færøyene|Japan # Den er mye danset til {en:country}, men også til disco og pop. # Tenk på cowboyhatter.
 2 # Hva heter de fire trinnene i reinlenderen? # steg, samle, steg, hopp # hopp, hopp, tramp, snurr|steg, steg, steg, steg|klapp, klapp, steg, stopp # Hoppet er lite, ofte bare en svikt. # Det tredje er helt likt det første.
 3 # Musikken til en dans har deler på åtte takter. Hva skjer ofte når en ny del begynner? # Dansen får et nytt trinn. # Alle setter seg ned.|Musikken blir borte.|Pulsen forsvinner. # Derfor må du lytte etter når melodien skifter. # Hvorfor er det lurt å lytte til melodien?
 3 # Hvorfor teller vi til åtte når vi lærer en dans? # Mange trinn går over åtte slag. # Fordi vi har åtte fingre.|Fordi en sang har åtte vers.|Fordi åtte er et lykketall. # To takter med fire slag er åtte. # Hvor mange slag er det i to takter?

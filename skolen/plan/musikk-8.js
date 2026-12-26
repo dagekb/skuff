@@ -34,7 +34,7 @@ plan("musikk", 8, {
   ],
   uten: {},
   kap: [
-    { navn: "Øve, synge og spille", om: "Øv lurt, bruk stemmen, og kom videre på gitar, piano, bass og trommer.", tegn: ["musikk", "instrumenter", "musikkliv", "sanger"], ferd: { "mu8-ovingsplan": "KM13732", "mu8-stemmen": "KM13730 KM13732", "mu8-gitar": "KM13730 KM13738", "mu8-piano": "KM13730 KM13738", "mu8-bassogtrommer": "KM13730" } },
+    { navn: "Øve, synge og spille", om: "Øv lurt, bruk stemmen, og kom videre på gitar, piano, bass og trommer.", tegn: ["musikk", "instrumenter", "sanger"], ferd: { "mu8-ovingsplan": "KM13732", "mu8-stemmen": "KM13730 KM13732", "mu8-gitar": "KM13730 KM13738", "mu8-piano": "KM13730 KM13738", "mu8-bassogtrommer": "KM13730" } },
     { navn: "Noter og gehør", om: "Les og skriv det du hører, og finn grunntonen uten noter.", tegn: ["musikk"], ferd: { "mu8-noter": "KM13738", "mu8-gehor": "KM13738" } },
     { navn: "Lyd og musikkprogram", om: "Hva lyd er, hvordan et musikkprogram virker, og hvordan et beat blir til.", tegn: ["musikk", "instrumenter", "musikkliv", "bolger"], ferd: { "mu8-lydlaere": "KM13731 KM13734", "mu8-musikkprogram": "KM13731", "mu8-beat": "KM13731" } },
     { navn: "Lytte og forstå", om: "Virkemidler, form og ord for det du hører.", tegn: ["musikk", "sanger", "musikkliv"], ferd: { "mu8-virkemidler": "KM13736 KM13734", "mu8-form": "KM13734 KM13736" } },

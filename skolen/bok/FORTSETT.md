@@ -6,7 +6,8 @@ Planen er 92 bøker: én per fag og trinn fra førskolen til VG3 (alle id-ene st
 Bøkene som er ferdige og ligger ute, står i `pdf.json`:
 - **Ferdig (92 av 92):** alle fagene på alle trinn fra førskolen til og med VG3, 25. desember 2026. En bok som ikke står i `pdf.json`, er ikke ferdig kontrollert, også når teksten ligger i `innhold/`.
 - **Mat og helse, 1.–10. trinn** (eieren ba om dem 26. desember 2026): id-ene er `mathelse-1` til `mathelse-10`. De som er kontrollert og lagt ut, står i `pdf.json`.
-- **Musikk, 1.–10. trinn** (bestilt samme dag): id-ene er `musikk-1` til `musikk-10`. Oppgavene i `fag/` lages og kontrolleres først, så bøkene.
+- **Musikk, 1.–10. trinn** (bestilt samme dag): id-ene er `musikk-1` til `musikk-10`. Oppgavene i `fag/` lages og kontrolleres først, så bøkene. Samme dag sa eieren «Du kan vente med bøkene fra 4.-10. klasse»:
+  bare `musikk-1`, `musikk-2` og `musikk-3` lages nå. Ikke start på de andre før eieren ber om det.
 
 En bok tar omtrent en time å skrive og en halv time å kontrollere, og flere kan lages samtidig.
 
