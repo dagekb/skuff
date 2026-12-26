@@ -4,7 +4,7 @@
    1 flette (Una), 2 krøll (Leo), 3 briller (Mira), 4 hjul (Omar), 5 sel (Selma). Sporene ellers: lukt av tre og kaffe, nøkler som klirrer, spon, og bordet i kjelleren (5C).
    Det er vaktmesteren Gerd, og det får vi vite i 6A. Gerd er med på alle de store kapittelbildene (raker, reparerer takrenna, henger opp lys, bærer stigen, kjører trillebår), men teksten
    sier det ikke før i kapittel 6. Ikke røp det i ordlista, på baksiden, i navnene på kapitlene eller i fasiten før det.
-   Boka er kokebok også: femten oppskrifter med bilde av hvert steg. Bakterier, måling, plantedeler, umami og brødskala kommer i bøkene for 2. og 3. trinn og læres ikke bort her.
+   Boka er kokebok også: fjorten oppskrifter med bilde av hvert steg. Bakterier, måling, plantedeler, umami og brødskala kommer i bøkene for 2. og 3. trinn og læres ikke bort her.
    Tegnesakene ligger i V og brukes av mathelse-1b.js og videre gjennom BOKER["mathelse-1"].v(). De lages først når boka åpnes, for F.folk lastes etter denne filen. */
 {
 let lager;
@@ -103,10 +103,10 @@ const felt = (l, { kol = l.length, h = 340, s = 30 } = {}) => { const b = 1000 /
 const m = (id, o = {}) => F.mat(id, { skygge: false, ...o }), rt = (id, o = {}) => F.rett(id, { skygge: false, ...o }), k = id => F.redskap(id), bilde = (id, u, o = {}) => F.bilde(id, { utsnitt: u, anim: false, ...o });
 /* ---------- Oppskriftskortet ----------  bildeoppskrift for dem som ikke kan lese ennå: bilde av hver ting og hvert steg. Bruker klassene til F.oppskrift.
    ting: [mengde, enhet, navn, bilde]. utstyr: [navn, bilde]. steg: [tekst, bilde] */
-const bilderute = (svg, t, hoy) => `<div style="flex:1 1 5em;max-width:8em;text-align:center;line-height:1.25"><div style="height:${hoy}em;display:flex;align-items:flex-end;justify-content:center">${svg.replace(/^<svg /, '<svg height="100%" width="100%" preserveAspectRatio="xMidYMax meet" ').replace(/max-width:\d+px/, "max-width:100%;max-height:100%")}</div><span style="font-size:.92em">${t}</span></div>`;
+const bilderute = (svg, t, hoy) => `<div style="flex:1 1 4.6em;max-width:7.6em;text-align:center;line-height:1.25"><div style="height:${hoy}em;display:flex;align-items:flex-end;justify-content:center">${svg.replace(/^<svg /, '<svg height="100%" width="100%" preserveAspectRatio="xMidYMax meet" ').replace(/max-width:\d+px/, "max-width:100%;max-height:100%")}</div><span style="font-size:.92em">${t}</span></div>`;
 const oppskrift = ({ tittel, til = 4, enhet = "porsjoner", tid, voksen = "", bilde: bi, ting, utstyr = [], steg: l, tips = "" }) => {
-  const kol = l.length === 4 || l.length === 2 ? 235 : 160, bb = kol > 200 ? 190 : 185, rad = (l2, hoy) => `<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:.35em .4em;margin-bottom:.45em">${l2.map(x => bilderute(x[1], x[0], hoy)).join("")}</div>`;
-  return `<div class="fopp" style="font-size:.92em"><div class="fopp-t" style="padding:8px 18px"><div class="fopp-b" style="max-width:120px">${bi}</div><div><b class="fopp-h">${T(tittel)}</b><div class="fopp-f"><span><small>til</small> <b>${F.mengde(til)}</b> ${enhet}</span><span><small>tid</small> <b>${tid}</b></span></div>${voksen ? `<p class="fopp-v">Sammen med en voksen${voksen === true ? "" : " " + voksen}</p>` : ""}</div></div><div class="fopp-i" style="padding:10px 18px 4px"><b class="fopp-o" style="margin-bottom:0">Du trenger</b>${rad(ting.map(([a, e, n, b]) => [(a !== "" ? `<b>${typeof a === "number" ? F.mengde(a) : a}${e ? " " + e : ""}</b> ` : "") + n, b]), 2.9)}${utstyr.length ? rad(utstyr, 2.3) : ""}</div><div class="fopp-g" style="padding:12px 18px 10px;border-top:2px dashed color-mix(in srgb,var(--f) 45%,var(--kort))"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,${kol}px),1fr));gap:.6em 1.1em">${l.map(([t, b], i) => `<div style="break-inside:avoid"><div style="max-width:${bb}px;margin:0 auto .25em">${b}</div><div class="fopp-l"><em>${i + 1}</em><span style="flex:1;min-width:0;padding-top:.15em;line-height:1.3">${T(t)}</span></div></div>`).join("")}</div></div>${tips ? `<p class="fopp-tips" style="padding:8px 18px"><b>Kan byttes:</b> ${T(tips)}</p>` : ""}</div>`;
+  const kol = l.length === 4 || l.length === 2 ? 235 : 160, bb = kol > 200 ? 168 : 180, rad = (l2, hoy) => `<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:.35em .4em;margin-bottom:.45em">${l2.map(x => bilderute(x[1], x[0], hoy)).join("")}</div>`;
+  return `<div class="fopp" style="font-size:.92em"><div class="fopp-t" style="padding:8px 18px"><div class="fopp-b" style="max-width:120px">${bi}</div><div><b class="fopp-h">${T(tittel)}</b><div class="fopp-f"><span><small>til</small> <b>${F.mengde(til)}</b> ${enhet}</span><span><small>tid</small> <b>${tid}</b></span></div>${voksen ? `<p class="fopp-v">Sammen med en voksen${voksen === true ? "" : " " + voksen}</p>` : ""}</div></div><div class="fopp-i" style="padding:10px 18px 4px"><b class="fopp-o" style="margin-bottom:0">Du trenger</b>${rad(ting.map(([a, e, n, b]) => [(a !== "" ? `<b>${typeof a === "number" ? F.mengde(a) : a}${e ? " " + e : ""}</b> ` : "") + n, b]), 2.6)}${utstyr.length ? rad(utstyr, 2.1) : ""}</div><div class="fopp-g" style="padding:12px 18px 10px;border-top:2px dashed color-mix(in srgb,var(--f) 45%,var(--kort))"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,${kol}px),1fr));gap:.6em 1.1em">${l.map(([t, b], i) => `<div style="break-inside:avoid"><div style="max-width:${bb}px;margin:0 auto .25em">${b}</div><div class="fopp-l"><em>${i + 1}</em><span style="flex:1;min-width:0;padding-top:.15em;line-height:1.3">${T(t)}</span></div></div>`).join("")}</div></div>${tips ? `<p class="fopp-tips" style="padding:8px 18px"><b>Kan byttes:</b> ${T(tips)}</p>` : ""}</div>`;
 };
 return { oppskrift, ramme, linjer2, kort, strekark, kasser, jn, felt, m, rt, k, bilde, AAR, trekrone, snofnugg, vindu, kjokken, S, P, C, E, R, G, lem, TX, EM, fig, klipp, FOLK, hode, person, selma, selhode, ark, tegn, scene, boble, sol, sky, tre, gran, hus, blokk, baat, bolge, maake, lin, rute,
   boksen, N, midt, staa, mat, rett, red, dyr, strek, flate, felt0, damp, U, gerd, pp, hodet, SELM, folk, kokk, FL, benken, steg, klokke, pil, nokler, skaal, merke, TOPP, skje, REKKE, rekka, skjerekke, BLAA };
@@ -123,7 +123,7 @@ const forsida = () => { const { C, G, P, fig, klipp, felt0, strek, kokk, skaal, 
 bok("mathelse-1", {
   navn: "Mat og helse 1", under: "Skjea som ble igjen", fag: ["mathelse"], trinn: 1, sett: ["mathelse-4"], tegn: ["folk", "mat", "kjokken", "matvei", "dyr"], v: V,
   forside: forsida,
-  om: "Klasse 1B lager mat, og det blir en porsjon til overs. Una setter den i kjøleskapet med en lapp: «Til den som er sulten.» Neste morgen er skåla tom og vasket. Oppi ligger det ei liten treskje med et rart merke. Hvem har lagt den der?\n\nBli med Leo, Mira, Omar, Una og selen Selma gjennom et helt år på skolekjøkkenet. Dere lærer å gjøre klar hendene, bruke redskapene, smake, dekke bord, sortere avfall og finne ut hvor maten kommer fra.\n\nBoka er også en kokebok. Den har femten oppskrifter med bilde av hvert steg, forsøk med kanel og nese, og god plass til å tegne.",
+  om: "Klasse 1B lager mat, og det blir en porsjon til overs. Una setter den i kjøleskapet med en lapp: «Til den som er sulten.» Neste morgen er skåla tom og vasket. Oppi ligger det ei liten treskje med et rart merke. Hvem har lagt den der?\n\nBli med Leo, Mira, Omar, Una og selen Selma gjennom et helt år på skolekjøkkenet. Dere lærer å gjøre klar hendene, bruke redskapene, smake, dekke bord, sortere avfall og finne ut hvor maten kommer fra.\n\nBoka er også en kokebok. Den har fjorten oppskrifter med bilde av hvert steg, forsøk med kanel og nese, og god plass til å tegne.",
   bruk: "Boka er laget for å leses og kokes sammen. En voksen leser høyt, og barnet ser, svarer, tegner, smaker og rører. Fem minutter er ofte nok.\n\n- **Oppskriftene** har bilde av hvert steg, så barnet kan følge med selv. De fleste kan lages uten komfyr. Står det «sammen med en voksen», skal en voksen være med hele tiden.\n- **Allergi er alvor.** Spør alltid om noen ikke tåler noe, før dere lager mat til andre. Nederst på oppskriftene står det hva dere kan bytte.\n- **Små søsken:** Del druer og små tomater på langs. Barn under tre år skal ikke ha hele nøtter, og barn under ett år skal ikke ha honning.\n- **Snakk sammen** har ikke ett riktig svar. La barnet tenke ferdig.\n- **Alle hjem og alle matpakker er ulike.** Snakk om hva dere liker og hva som gjør godt, og ikke om hvem som spiser riktig.\n- **Oppgavene** har fem nivåer. Hopp gjerne over noen, og ta dem senere.",
   ord: {
     råvare: "Mat slik den er før vi lager noe av den, som en gulrot eller et egg.",
@@ -200,7 +200,7 @@ return [
     { f: maal(), t: "Disse måler vi med. Den voksne hjelper til." }
   ],
   del: [
-  { navn: "Rene hender", ferd: ["mh1-haandvask"], km: "KM13616", antall: 1,
+  { navn: "Rene hender", ferd: ["mh1-haandvask"], km: "KM13616", antall: [1, 1, 0, 1, 0],
     inn: [
       "Leo har gravd etter meitemark i friminuttet. Leo fant sju. Nå skal Leo lage mat.",
       { f: leograver() },
@@ -220,7 +220,7 @@ return [
       { grad: 4, sp: "Una gnir hendene og teller til tjue. Jonas gnir og teller til fire. Hvem får reneste hender? Forklar hvorfor.", svar: "Una. Såpa trenger litt tid for å få skitten til å slippe." },
       { grad: 5, sp: "Lag en plakat som kan henge ved vasken hjemme. Tegn tre ting alle må huske når de vasker hendene.", svar: "For eksempel: bruk såpe, tell til tjue, husk tommelen, tørk godt.", f: felt(["1", "2", "3"], { h: 380, s: 40 }), bred: true }
     ] },
-  { navn: "Klar på fem fingre", ferd: ["mh1-kledd"], km: "KM13616", antall: 1,
+  { navn: "Klar på fem fingre", ferd: ["mh1-kledd"], km: "KM13616", antall: [0, 0, 1, 0, 0],
     inn: [
       "Før et fly letter, går piloten gjennom ei liste for å se at alt er klart. Kokken har også ei liste. Den sitter på hånda!",
       { f: femhand(), t: "Tell på fingrene før dere lager mat." },
@@ -239,7 +239,7 @@ return [
       { grad: 4, sp: "Una har gjort alle de fem tingene. Så faller en hårlokk ned i øynene, og Una stryker den bort med hånda. Hva må Una gjøre nå?", svar: "Vaske hendene en gang til, for Una tok på håret." },
       { grad: 5, sp: "Selma har verken hår, ermer eller ringer. Lag ei egen liste til Selma. Hva bør en sel gjøre før matlagingen?", svar: "For eksempel: vaske luffene, tørke halen, ta på et stort forkle og ikke slikke på sleiva.", linjer: 3 }
     ] },
-  { navn: "Redskapene våre", ferd: ["mh1-redskap"], km: "KM13621", antall: 1,
+  { navn: "Redskapene våre", ferd: ["mh1-redskap"], km: "KM13621", antall: [1, 1, 0, 1, 0],
     inn: [
       "Selma er først i skuffen.",
       { f: selmahatt(), t: "Hva er det Selma har på hodet?" },
@@ -260,7 +260,7 @@ return [
       { grad: 4, sp: "Gå på jakt på kjøkkenet hjemme. Finn ett redskap til hver jobb, og tegn det.", svar: "For eksempel: måle med desilitermål, røre med sleiv, øse med øse og rive med rivjern.", f: felt(["måle", "røre", "øse", "rive"], { kol: 2, h: 270 }), bred: true },
       { grad: 5, sp: "Finn opp et redskap som ikke finnes. Tegn det. Hva heter det, og hvilken jobb gjør det?", svar: "Her er det bare fantasien som bestemmer. Et godt navn forteller hva redskapet gjør.", f: tegn(400), linjer: 1, bred: true }
     ] },
-  { navn: "Varmt og skarpt", ferd: ["mh1-trygt"], km: "KM13616 KM13621", antall: 1,
+  { navn: "Varmt og skarpt", ferd: ["mh1-trygt"], km: "KM13616 KM13621", antall: [0, 1, 0, 1, 0],
     inn: [
       "Neste morgen er Una først inn på kjøkkenet. Den blå skåla står på benken. Den er tom. Den er **vasket**. Og oppi ligger det ei lita skje.",
       { f: skjefunn(), t: "Una ser på skjea med lupe. Merket er skåret inn i treet." },

@@ -79,3 +79,191 @@ const templinje = () => {
 const ruter = (l, alt, b = 156) => fig(l.length * b, 176, l.map(([t, n], i) => G(i * b, 0, 1, R(3, 0, b - 10, 118, "#fbf8f1", 6, 1.8, "#c9bda4") + G((b - 104) / 2, 14, 1, t) + TX((b - 4) / 2, 140, n, { s: 16.5 }))).join(""), alt, l.length * b);
 const BOB = (x, y, r = 5) => C(x, y, r, "#dff0fa", 1.6, "#7fb0d2");
 const V = { S, ROD, BLA, GRONN, GUL, ORANSJE, BRUN, GRA, PAPIR, BLEKK, LYS, SERIF, P, C, E, R, G, TX, strek, pil, fig, inn, seri, terning, tegn, tegnrad, TEGN9, side41, menykort, tavla, ruter, BOB, RETTER71 };
+
+bok("mathelse-9", {
+  navn: "Mat og helse 9", under: "Retten uten navn", fag: ["mathelse"], trinn: 9, sett: ["mathelse-10"], tegn: ["kjokken", "mat", "matvei", "kart"], v: V, forside: forside9,
+  om: "På menyen til Kafé Dampen sto det fjorten retter. Tretten av dem hadde navn. Nummer fjorten ble bare servert på torsdager, og der navnet skulle ha stått, var det en strek.\n\nFolk bestilte den likevel. «En strek, takk.»\n\nKafeen stengte i 1983. Nå har en niendeklasse fått kokkens notatbok, der oppskriften står uten navn og uten mål. En gammel stamgjest fyller 90 år i mai og vil ha en siste porsjon.\n\nFor å lage retten må klassen kunne det som står i denne boka: kjemien i kasserollen, hvordan en oppskrift testes, hva maten gjør med kroppen, hvem som tjener penger på den, og hvordan retter og råvarer har reist rundt i verden.\n\nBoka er både lærebok og kokebok, med over tjue oppskrifter, oppgaver på fem nivåer og fasit.",
+  bruk: "Boka har sju kapitler. Hver del begynner med forklaringer, figurer og eksempler, og slutter med oppgaver på fem nivåer: Start, Øve, Trygg, Sterk og Ekspert. Du trenger ikke gjøre alle. Hvert av de seks første kapitlene ender med «Test deg selv», der oppgavene er blandet. Kapittel 7 er et oppslag med mål, koketider, temperaturer og bytter. Skriv svarene i din egen bok. Fasiten står bakerst, sammen med en ordliste.\n\nOppskriftene er til å lage. Les hele oppskriften før du begynner, og finn fram alt du trenger. Rutene foran ingrediensene er til å krysse av i. De fleste oppskriftene er til fire. Har noen du lager mat til, allergi, leser du ingredienslista på hver eneste pakke, også på buljong og krydderblandinger. Er du ny på kjøkkenet, tar du steking i mye olje sammen med noen som har gjort det før.\n\nGjennom hele boka følger du klasse 9B, som prøver å finne ut av en rett uten navn. Byen Rossvik, verftet, Kafé Dampen, notatboka, vareboka og alle menneskene der er funnet på. Resten er ekte: kjemien, næringstallene, historien, handelen og matretten. Reklamene, merkene og prisene i boka er tenkte. Tall som endrer seg, har årstall.\n\nVil du løse saken selv, kan du det. Alt du trenger, står i boka før klassen kommer på det.",
+  ord: globalThis.ORD_MH9 || {}
+}, () => [
+
+/* ==================== 1 KJØKKENKJEMI ==================== */
+{ navn: "Kjøkkenkjemi",
+  laer: ["forklare hvorfor mat brunes, stivner, tykner og skiller seg, og bruke det til å redde maten", "lage hvite, brune og innkokte sauser, og rette feil i dem", "velge, oppbevare og steke fisk så den blir saftig", "koke linser, bønner og kikerter trygt, og gjøre dem gode", "lese en oppskrift som mangler ord, og finne ut hva den må handle om"],
+  inn: [
+    `Torsdag 15. januar 2026 legger Kristin Lindvik en blå notatbok på kjøkkenbenken til 9B. Hjørnene er slitt runde, og den lukter svakt av krydder og gammelt skap.
+
+Boka ble funnet før jul, bak en løs plate på kjøkkenet i den gamle Kafé Dampen. Kafeen lå ved porten til Rossvik Verft og holdt åpent fra 1958 til 1983. De siste fjorten årene het kokken Severin Mansen. Det er alt noen vet om ham. Han lagde maten, og han sa ikke stort.
+
+I taket på kafeen hang menyen. Den så slik ut:`,
+    { f: menykort(), t: "Menyen på Kafé Dampen fra 1971. Nummer 14 ble bare servert på torsdager." },
+    `Tretten retter har navn. Den siste har en strek. Folk som ville ha den, sa «en strek, takk», og så fikk de en dyp bolle med noe varmt.
+
+Rigmor Tangen spiste en strek hver torsdag i tolv år. Torsdag 21. mai fyller hun 90, og hun har ett ønske til dagen. Hun vil ha den en gang til.
+
+«Hva var det i den?» spør Ine.
+
+«Det skulle dere spurt om for førti år siden», sier Rigmor.
+
+Hun er ikke den eneste som husker retten. Fem gamle stamgjester møtes fortsatt til kaffe hver torsdag, og de kaller seg Torsdagsklubben. Klassen spør alle fem, hver for seg.`,
+    { tab: [["Hvem", "Det de husker"], ["Rigmor, 89", "Sprø løk på toppen. Og noe som sved."], ["Odd Arne, 79", "Kjøttdeig. Brun og god."], ["Arnfinn, 82", "Reker! Små, krokete reker."], ["Unni, 76", "Rød saus. Og byggryn, tror jeg."], ["Bjarne, 85", "Det luktet som i Bombay. Jeg var til sjøs."]], t: "Fem vitner, én rett. Retten ble sist servert i 1983." },
+    `Ingen av dem lyver. Men hukommelsen er ikke et opptak. Hver gang vi henter fram et minne, bygger vi det opp på nytt, og hull blir fylt med det som virker rimelig. Klassen trenger noe som ikke har endret seg siden 1983. Det ligger på benken. De fleste sidene i notatboka er vanlige oppskrifter: 3 kg fiskefarse, 40 poteter, 2 ss salt. Men på side 41 står dette:`,
+    { f: side41(), t: "Side 41. Ingen navn på råvarene, ingen mål, og ett merkelig tegn foran hver linje." },
+    `«Han har glemt halve oppskriften», sier Milan. «Det står ikke hvor mye av noe som helst.»
+
+Thuy ser på tegnene. «Eller så er det vi som har glemt å spørre hva de betyr.»
+
+Kristin skriver fire spørsmål på tavla: **Hva er det? Hvor mye av hver? Hvem var kokken? Og hva heter den?** Ingen får svare med noe de bare tror. Alt skal ha et *belegg*, noe man kan peke på.
+
+De begynner med det første spørsmålet. Kokken har ikke skrevet hva råvarene heter. Men han har skrevet hva man skal *gjøre* med dem, og mat oppfører seg ikke tilfeldig. Kan du kjemien, røper framgangsmåten hva som ligger i gryta.`
+  ],
+  del: [
+  { navn: "Kjemien i kasserollen", ferd: ["mh9-matkjemi"], antall: [2, 1, 1, 1, 1], inn: [
+    `*Den sprø. Lag den først. Tynne ringer, litt mel, varm olje. Ta den opp før den er brun nok. Gjør for mye, for noen stjeler.*
+
+Ringer kan være mye, men de fleste i klassen gjetter løk med en gang. Det interessante er resten. Hvorfor mel? Hvorfor må oljen være varm? Og hvorfor i all verden skal den tas opp *før* den er brun nok?
+
+Å lage mat er å styre kjemi. Fire ting går igjen i nesten alle oppskrifter: Maten **brunes**, **protein** stivner, **stivelse** tykner, og **fett og vann** blandes. Hver av dem skjer ved en bestemt temperatur eller på en bestemt måte.`,
+    { f: templinje(), t: "Temperaturen bestemmer hva som skjer. Så lenge det er vann på overflaten, slipper ikke maten over 100 grader." },
+    `### Bruning
+
+Når overflaten på maten blir over ca. 140 °C, reagerer protein og sukker med hverandre. Reaksjonen heter **maillardreaksjonen**, etter den franske kjemikeren Louis Camille Maillard. Den lager brun farge og hundrevis av nye smaksstoffer som ikke fantes i råvaren. Lukten av nystekt brød, brent kaffe og stekt løk kommer derfra.`,
+    { f: F.bilde("bruning", { navn: true }), t: "Lyst, gyllent, brunt og brent. Smaken blir kraftigere hele veien, helt til den blir bitter." },
+    `Hvorfor blir kokt mat aldri brun? Fordi vann ikke blir varmere enn ca. 100 °C. Skrur du plata høyere, koker vannet villere, men det blir ikke varmere. All den ekstra varmen går med til å gjøre vann om til damp.`,
+    { sim: "kokepunkt", o: { plate: 9, min: 12 }, tid: 1, t: "Full plate, og vannet er fortsatt 100 grader." },
+    `Det samme gjelder våt mat i en varm panne. Så lenge overflaten er fuktig, sitter den fast på 100 grader. Først når vannet er dampet bort, kan temperaturen stige videre mot 140. Derfor tørker vi biff, fisk og tofu med papir før steking. Og derfor steker vi litt om gangen: Er panna full, slipper maten ut mer vann enn panna klarer å dampe bort.`,
+    { eks: "Milan har 3 store løker i ringer og én panne. Han heller alt i på en gang. Etter ti minutter er løken myk, blek og våt. Hva gikk galt, og hva gjør han neste gang?", navn: "Runde 1: den bleke løken", los: ["Løk er nesten 90 prosent vann. Tre løker slipper ut mye damp på en gang.", "Vannet blir liggende i panna. Da holder løken seg på 100 grader, og den koker i sitt eget vann.", "Neste gang steker han en tredel om gangen, i en vid panne, og venter til oljen er varm før løken går i.", "Melet hjelper også: Det suger opp fukt fra overflaten og blir til en tynn skorpe."] },
+    `**Karamellisering** ligner, men er noe annet. Der er det bare sukker som brytes ned, fra ca. 160 °C. Løk har både sukker og protein, så når den blir brun i panna, er det mest maillardreaksjonen du ser. Karamellen på toppen av en karamellpudding er derimot bare sukker.`,
+    { tab: [["", "Maillard", "Karamellisering"], ["Trenger", "protein og sukker", "bare sukker"], ["Starter", "ca. 140 °C", "ca. 160 °C"], ["Eksempel", "brødskorpe, stekt løk, biff", "karamell"]] },
+    `### Før den er brun nok
+
+Ine følger oppskriften bokstavelig og tar opp løken når den er lys gyllen. Hun legger den på papir. To minutter senere er den nøttebrun, uten at noen har rørt den.
+
+Varmen stopper ikke når maten forlater panna. Løken er full av varm olje, og bruningen fortsetter til den er kjølt ned. Det heter **ettervarme**, og det gjelder alt: Eggerøre stivner videre på tallerkenen, og en stek blir noen grader varmere mens den hviler. Kokken på Dampen visste det. Milan, som ventet til løken var perfekt i panna, fikk den svart.`,
+    { f: F.oppskrift({ tittel: "Sprø løk", porsjoner: 4, tid: "30 min", bilde: F.mat("lok", { alt: "En løk" }), ting: [[3, "", "løk"], [2, "ss", "hvetemel eller maismel"], [.5, "ts", "salt"], [1, "dl", "rapsolje"]], utstyr: ["vid stekepanne", "hullsleiv eller tang", "tallerken med kjøkkenpapir", "lokk som passer til panna"], steg: ["Skrell løkene. Skjær dem i ringer på 2–3 mm, så like tykke du klarer.", "Bland mel og salt i en bolle. Vend løken i det, og rist av det som ikke sitter fast.", "Varm oljen i panna på middels høy varme. Legg i én løkring. Freser den med en gang, er oljen klar.", "Stek en tredel av løken om gangen i 5–7 minutter. Rør ofte.", "Ta løken opp når den er lys gyllen. Den blir mørkere på papiret.", "Spre den utover, så dampen slipper ut. Den blir sprø når den er kald."], tips: "Gå aldri fra en panne med varm olje, og ha lokket ved siden av. Tar den fyr: Skru av plata og legg på lokket. **Aldri vann på brennende fett.**" }), t: "Den sprø. Lag for mye, for noen stjeler." },
+    `**Slik vet du at den er ferdig:** Den er gyllen, bobler lite, og ringene rasler mot hverandre på papiret. Bobler det mye, er det fortsatt vann igjen. Ble den myk etter en time, lå den for tett mens den var varm. Løken kan også stekes i ovnen, men da må den vendes ofte.
+
+### Protein stivner
+
+Protein er lange, sammenkrøllede tråder. Varme, syre og pisking får dem til å rette seg ut og hekte seg i hverandre. Det heter å **denaturere**. Eggehviten går fra klar til hvit litt over 60 °C, og plommen stivner fra ca. 65 °C. Prosessen går bare én vei: Et kokt egg blir aldri rått igjen. Blir varmen for sterk, strammer trådene seg til og klemmer ut vannet. Da får du gummiaktig egg, tørr fisk og seig kylling.`,
+    { f: F.bilde("eggkoking", { navn: true }), t: "Samme egg, ulik tid. Plommen stivner sist fordi den ligger innerst og trenger høyere temperatur." },
+    `### Stivelse tykner
+
+**Stivelse** er små korn i mel, ris, pasta, potet og belgvekster. I varm væske suger de til seg vann, sveller og gjør væsken tykk. Det begynner rundt 65 °C, og blir skikkelig tykt når det nesten koker. Havner melet rett i det varme, tykner utsiden av klumpen før vannet kommer inn til midten. Det er slik melklumper blir til. Løsningen er å skille melkornene fra hverandre *før* de blir varme, i kald væske eller i smeltet fett.`,
+    { f: F.bilde("jevning", { navn: true }), t: "Fra kaldt til tykt. Kornene sveller til de ligger tett i tett." },
+    `### Fett og vann blandes
+
+Olje og vann skiller lag. Rister du hardt, deler oljen seg i bitte små dråper, og blandingen blir en **emulsjon**. Den holder ikke lenge alene. En **emulgator** er et stoff med én ende som liker vann og én som liker fett. Den legger seg rundt dråpene og hindrer dem i å slå seg sammen. Eggeplomme har emulgatoren **lecitin**, og sennep hjelper også.`,
+    { f: F.bilde("emulsjon", { navn: true }), t: "Uten emulgator flyter oljen opp igjen. Med emulgator blir dråpene værende hver for seg." },
+    { f: F.oppskrift({ tittel: "Sennepsdressing", porsjoner: 4, tid: "5 min", ting: [[1, "ss", "sitronsaft eller eddik"], [1, "ts", "sennep"], [1, "krm", "salt"], [3, "ss", "rapsolje eller olivenolje"]], utstyr: ["syltetøyglass med lokk"], steg: ["Ha sitronsaft, sennep og salt i glasset. Rist til saltet er løst opp.", "Hell i oljen, skru på lokket og rist hardt i et halvt minutt.", "Dypp et salatblad i dressingen og smak. Er den for sur, tar du litt mer olje."], tips: "Salt løser seg i vann, men ikke i olje. Derfor går saltet i først." }) },
+    `**Majones** er den samme ideen dratt lenger: nesten bare olje, holdt sammen av én eggeplomme. Oljen må i dråpevis i begynnelsen. Kommer det for mye på en gang, rekker ikke dråpene å skille seg fra hverandre, og majonesen **skiller seg** og blir tynn og grynete. Da er den ikke ødelagt. Ta en ny plomme i en ren bolle, og rør den mislykkede majonesen inn, litt etter litt. Plommen skal være rå, så bruk pakkede norske egg.`,
+    { feil: "Mange tror at mat som har skilt seg, er klumpete eller er blitt for tykk, må kastes.", rett: "Nesten alt kan reddes når du vet hvilken av de fire tingene som gikk galt. Bare det brente kan ikke bli ubrent." },
+    { tab: [["Det som skjer", "Årsak", "Redning"], ["Blir ikke brunt", "vann på overflaten", "tørk, mindre om gangen, varmere panne"], ["Gummiaktig egg", "for varmt", "ta det av tidligere neste gang"], ["Klumper i sausen", "melet ble varmt før det ble vått", "sil den"], ["Majonesen skiller seg", "for mye olje for fort", "ny plomme, litt om gangen"]], t: "Fire feil og hva du gjør med dem." },
+    { gjor: "**Du trenger:** to like glass med lokk, 2 ss sitronsaft, 6 ss olje, 1 ts sennep og en klokke.\n\n1. Ha 1 ss sitronsaft og 3 ss olje i hvert glass. Ha sennep i det ene.\n2. Skriv ned hva du tror kommer til å skje.\n3. Rist begge like hardt i et halvt minutt, og sett dem ved siden av hverandre.\n4. Se på dem etter 1, 5 og 15 minutter.\n\n**Se etter:** Glasset uten sennep skiller seg i løpet av få minutter. Hvor lenge holder det andre? Bruk begge som dressing etterpå.", navn: "Forsøk: Hvem skiller seg først?" },
+    `På tavla skriver Kristin det første svaret. *Den sprø = løk.* Belegget er at ringer vendt i mel og stekt i varm olje brunes gjennom ettervarme, akkurat som notatboka sier. Rigmor får smake. Hun tygger lenge.
+
+«Den lyden», sier hun. «Den har jeg ikke hørt siden 1983.»`
+  ], oppg: [
+    { grad: 1, sp: "Hvilken av de fire tingene er på gang: bruning, protein som stivner, stivelse som tykner eller fett og vann som blandes?\n\na) En brødskive i brødristeren.\n\nb) Pannekakerøra blir fast i panna. (To svar er riktige.)\n\nc) Du rister en dressing.\n\nd) Suppa blir tykkere når du har i utrørt potetmel.", svar: "a) Bruning. b) Egget stivner og stivelsen i melet tykner. (Undersiden brunes også.) c) Fett og vann blandes. d) Stivelse tykner." },
+    { grad: 2, sp: "Forklar for en som er ti år, hvorfor poteter blir brune i ovnen, men ikke i kasserollen.", svar: "Vannet i kasserollen blir ikke varmere enn 100 grader, og bruningen begynner først rundt 140. I ovnen tørker utsiden av poteten, og da kan den bli varm nok." },
+    { grad: 3, sp: "Du skal steke 400 g sopp. Sopp er for det meste vann. Skriv en framgangsmåte i tre steg som gir brun sopp, og begrunn hvert steg.", svar: "For eksempel: 1) Varm panna godt, så vannet damper fort. 2) Stek litt sopp om gangen, så det ikke blir liggende vann i panna. 3) Vent til vannet er dampet bort før du salter og rører mye, for først da kan overflaten bli over 140 grader." },
+    { grad: 4, sp: "En oppskrift på brun saus sier at du kan bruke «kulør» for å få farge i stedet for å brune løk og kjøtt. Hva mister du da?", svar: "Smaken. Bruningen lager ikke bare farge, men også hundrevis av nye smaksstoffer. Kulør gir bare fargen." },
+    { grad: 4, sp: "Hvorfor skriver kokken på Dampen «litt mel» og ikke «mye mel»? Tenk på hva melet gjør, og hva som skjer når det blir for tykt.", svar: "Litt mel suger opp fukten på overflaten og blir en tynn, sprø skorpe. Et tykt lag suger opp mye olje, blir deigete innerst og brenner lettere, mens løken under dampkoker." },
+    { grad: 5, sp: "Kjemikeren og kokken sier hver sin ting om en stek som hviler. Kokken: «Den må hvile, så den ikke mister saften.» Kjemikeren: «Den må hvile, for den er ikke ferdig.» Forklar hvordan begge kan ha rett.", svar: "Ettervarmen fortsetter å varme midten av steken noen grader, så den er faktisk ikke ferdig når den tas ut. Samtidig roer proteinet og væsken seg når temperaturen jevner seg ut, så mindre saft renner ut når den skjæres." },
+    { grad: 5, sp: "Planlegg et forsøk som viser om det er melet eller tiden på papiret som gjør løken sprø. Hva endrer du, hva holder du likt, og hva måler du?", svar: "For eksempel fire porsjoner av samme løk: med og uten mel, og prøvd rett fra panna og etter ti minutter på papir. Lik tykkelse, like mye løk, samme olje og samme tid i panna. Mål hvor høyt den knaser, eller la noen som ikke vet hvilken som er hvilken, gi poeng fra 1 til 6." }
+  ] },
+  { navn: "Sauser som virker", ferd: ["mh9-sauser"], antall: [1, 1, 1, 1, 1], inn: [
+    `*Den røde. La den stå til den er halvparten. Sukker hvis den er sur. Salt til slutt.*
+
+Torsdag 29. januar er det sausens tur. En saus binder måltidet sammen, og lærer du noen få, kan du nesten alle. I det franske kjøkkenet kalles grunnsausene **morsauser**, fordi andre sauser lages av dem. Har du ost i en béchamel, har du ostesaus. Legger du den mellom pastaplater, har du halve lasagnen.`,
+    { tab: [["Morsaus", "Væske", "Det som gjør den tykk"], ["Béchamel", "melk", "lys jevning"], ["Velouté", "lys kraft", "lys jevning"], ["Brun saus", "brun kraft", "brunet jevning"], ["Tomatsaus", "tomat", "tomaten selv, kokt inn"], ["Hollandaise", "smør og sitron", "eggeplomme, en emulsjon"]], t: "De fem morsausene. Fire av dem jevnes eller kokes inn. Den femte er en varm slektning av majonesen." },
+    `### Hvit saus
+
+Hvit saus starter med en **jevning** av smør og mel, på fransk *roux* (uttales «ru»). Fettet legger seg rundt melkornene og holder dem fra hverandre, så de ikke klumper seg når melka kommer.`,
+    { f: F.bilde("sausesteg", { navn: true }), t: "Fra smør til saus. Visp i bunnen hele tiden: Der ligger melet, og der svir det seg først." },
+    `Sausen må **koke**. Stivelsen sveller ikke skikkelig før den er nesten kokende varm, og råsmaken av mel blir borte etter omtrent fem minutter på svak varme. En saus som smaker mel, er nesten alltid tatt av for tidlig.
+
+Steker du jevningen lenger før du har i væske, blir melet brunt. Smaken blir kraftigere, men stivelsen blir svakere, for noe av den brytes ned av varmen. Derfor blir brun saus tynnere enn hvit saus med like mye mel.`,
+    { tab: [["Jevning", "Stekes", "Smak", "Tykner"], ["hvit", "1–2 min", "mild", "mest"], ["lys", "3–5 min", "litt nøttesmak", "litt mindre"], ["brun", "10 min eller mer", "kraftig", "minst"]], t: "Jo mørkere jevning, jo mer smak og jo mindre tykning. Blir den svart, må du begynne på nytt." },
+    { f: F.oppskrift({ tittel: "Ostesaus", porsjoner: 4, tid: "15 min", ting: [[2, "ss", "smør"], [3, "ss", "hvetemel"], [5, "dl", "melk"], [100, "g", "revet ost"], [2, "krm", "salt"], [1, "krm", "pepper"]], utstyr: ["kasserolle", "visp"], steg: ["Smelt smøret på middels varme. Visp inn melet, og la det frese i ett minutt uten å bli brunt.", "Hell i omtrent en desiliter melk, og visp til sausen er glatt. Hell i resten, litt etter litt.", "Kok opp mens du visper. La sausen småkoke i fem minutter.", "Ta kasserollen av plata. Rør inn osten til den er smeltet.", "Smak til med salt og pepper. Osten er salt, så smak først."], tips: "Osten går i til slutt, uten koking. Blir det for varmt, klumper proteinet i osten seg, og fettet renner ut." }), t: "Til pasta, blomkål eller lasagne. Hopp over osten, og du har vanlig hvit saus." },
+    `**Uten hvete:** Bruk **maisenna** eller potetmel. Det er nesten ren stivelse, så du trenger bare omtrent halvparten så mye: 3 ss hvetemel blir til ca. 1½ ss maisenna. Rør det ut i kaldt vann eller kald melk, og hell blandingen i sausen mens du visper. **Med plantedrikk:** Usøtet havre- eller soyadrikk virker like godt i hvit saus som melk.
+
+### Tykk uten mel
+
+Den røde på side 41 har ikke noe mel. Den skal bare stå «til den er halvparten». Det heter å **koke inn**, eller redusere. Uten lokk damper vannet bort, og alt det andre blir igjen. Smaken blir sterkere, og sausen blir tykkere. Men saltet damper heller ikke bort.`,
+    { f: fig(640, 236, [[8, "8 dl", "1 g salt per dl", "0 min"], [4, "4 dl", "2 g salt per dl", "15 min"], [2, "2 dl", "4 g salt per dl", "25 min"]].map(([dl, a, b, c], i) => { const x = 20 + i * 210, h = dl * 13, r = terning(17 + i * 5); return TX(x + 82, 22, c, { s: 18 }) + P(`M${x} 52V166Q${x} 176 ${x + 10} 176H${x + 154}Q${x + 164} 176 ${x + 164} 166V52`, "#eef1f4", 2.6) + P(`M${x + 2} ${174 - h}H${x + 162}V165Q${x + 162} 174 ${x + 153} 174H${x + 11}Q${x + 2} 174 ${x + 2} 165Z`, "#c9463a", 0) + strek(`M${x + 164} 70h32`, S, 5) + seri(8, k => R(x + 12 + (k % 4) * 38 + r() * 14, 170 - h + 6 + (k < 4 ? 0 : 1) * (h / 2 - 3) + r() * Math.max(2, h / 2 - 16), 9, 9, "#fff", 1.5, 1.2, "#7d2620")).join("") + TX(x + 82, 200, a, { s: 19, v: 700 }) + TX(x + 82, 224, b, { s: 17, v: 500 }); }).join(""), "Tre kasseroller med den samme sausen etter 0, 15 og 25 minutter. Mengden synker fra 8 til 4 og 2 desiliter, mens antallet saltkorn er det samme i alle tre"), t: "Vannet forsvinner. Saltet blir. Hver hvite firkant er ett gram salt." },
+    { eks: "Du har 8 dl kraft med 1 g salt per dl, som smaker akkurat passe. Du koker den ned til 2 dl. Hvor salt blir den?", los: ["Det er $8\\cdot 1=8$ g salt i kasserollen.", "Etter innkokingen er de 8 grammene fordelt på 2 dl: $8:2=4$ g per dl.", "Sausen er fire ganger så salt som da du smakte på den. **Salt derfor alltid til slutt.**"] },
+    { f: F.oppskrift({ tittel: "Den røde", porsjoner: 4, tid: "35 min", bilde: F.mat("tomat", { alt: "En tomat" }), ting: [[2, "ss", "olje"], [2, "", "fedd hvitløk, finhakket"], [2, "bokser", "hakkede tomater (400 g)"], [.5, "ts", "sukker, hvis den er sur"], [.5, "ts", "salt, til slutt"]], utstyr: ["vid kasserolle", "sleiv"], steg: ["Fres hvitløken i oljen på middels varme i ett minutt. Den skal dufte, ikke bli brun.", "Hell i tomatene. Merk av hvor høyt sausen står, for eksempel med håndtaket på sleiva.", "La sausen småkoke uten lokk i 20–25 minutter, til den er omtrent halvparten. Rør av og til, oftere mot slutten.", "Smak. Er den sur, har du i litt sukker. Smak igjen.", "Ha i salt til slutt."], tips: "En vid kasserolle gir raskere innkoking enn en høy, for vannet damper bare fra overflaten." }), t: "Sukkeret tar ikke bort syren. Det balanserer den, så du merker den mindre." },
+    `### Når det går galt
+
+De fleste sauser kan reddes, bare du gjør det i riktig rekkefølge: konsistensen først, smaken etterpå.`,
+    { tab: [["Problem", "Gjør dette"], ["Klumper", "visp hardt, eller hell sausen gjennom en sil"], ["For tynn", "kok inn, eller ha i litt mer utrørt mel og kok opp"], ["For tykk", "spe med vann, melk eller usaltet kraft"], ["For salt", "spe, og jevn på nytt om den blir tynn"], ["Flat smak", "noen dråper sitron eller eddik før du tar mer salt"], ["Bitter og svart", "brent jevning, begynn på nytt"]] },
+    { feil: "Mange tror at en for salt saus kan reddes med sukker.", rett: "Sukker kan dempe litt, men saltet er der fortsatt. Det eneste som virker, er mer væske uten salt." },
+    `### Vannet fra den krokete
+
+Thuy leser linje fire en gang til. *For seg. Mye vann. Ta vare på litt av vannet.* Hvorfor skulle noen ta vare på kokevann?
+
+I margen ved den røde finner hun en liten blyantlinje til: *Er den for tynn, ta en skvett av vannet fra den krokete.* Altså kan det vannet **jevne** en saus. Da må det være stivelse i det.
+
+Det kan klassen undersøke. Jod blir blåsvart når det møter stivelse. Kristin låner jodoppløsning av naturfaglæreren, og de drypper den i tre glass med kokevann.`,
+    { f: ruter([["#f3d9cf", "vann fra\nreker", "#b06a2a"], ["#efe6c8", "vann fra\npoteter", "#1f2447"], ["#f4f1e6", "vann fra\nris", "#1f2447"]].map(([v, t, d]) => [P("M22 6L30 86H70L78 6", "#f5fbfe", 2.2) + P("M25.500 34L30.500 84H69.500L74.500 34Z", v, 0) + E(50, 52, 17, 11, d, 0) + E(44, 64, 7, 5, d, 0) + C(50, -4, 4, "#8a4a1c", 0), t]), "Tre glass med kokevann og en dråpe jod i hvert. I vannet fra reker er dråpen fortsatt brun. I vannet fra poteter og ris er den blåsvart", 200), t: "Brun dråpe: ingen stivelse. Blåsvart dråpe: stivelse. Vann med jod i er bare til forsøket og helles ut etterpå." },
+    `Reker er dyr, og dyr lager ikke stivelse. Det gjør planter. Den krokete er altså ikke reker, uansett hva Arnfinn husker.
+
+«Da er det noe galt med jodet», sier Arnfinn da han får høre det.
+
+Klassen skriver potetbåter på tavla, med et spørsmålstegn. De er krokete, de er fulle av stivelse, og Unni mener hun husker noe mykt og gult.`,
+    { tenk: "Nevn minst tre andre ting enn poteter og ris som ville gitt en blåsvart dråpe.", svar: "Alt med mye stivelse: pasta, brød, havregryn, bygg, mais, bønner, linser, erter, couscous, nudler. Ingen av dem er utelukket ennå." }
+  ], oppg: [
+    { grad: 1, sp: "Hvilken morsaus er utgangspunktet?\n\na) Ostesaus.\n\nb) Sausen på en pizza.\n\nc) Sausen til kjøttkaker.\n\nd) Den hvite sausen i lasagne.", svar: "a) Béchamel. b) Tomatsaus. c) Brun saus. d) Béchamel." },
+    { grad: 2, sp: "Oppskriften på ostesaus er til fire. Skriv ingrediensene til seks.", svar: "Gang med 1½: 3 ss smør, 4½ ss hvetemel, 7½ dl melk, 150 g ost, 3 krm salt og 1½ krm pepper." },
+    { grad: 2, sp: "Du har ikke hvetemel. Hvor mye maisenna trenger du til 5 dl melk, og hvordan har du det i?", svar: "Ca. 1½ ss, halvparten av 3 ss hvetemel. Rør det ut i litt av den kalde melka, hell det i resten og kok opp mens du visper." },
+    { grad: 3, sp: "En kraft på 6 dl har 1,5 g salt per dl. Den kokes inn til 3 dl. Hvor mye salt er det per desiliter etterpå? Hvor mye vann må du ha i for å få tilbake smaken?", svar: "Det er 6 · 1,5 = 9 g salt. 9 : 3 = 3 g per dl, dobbelt så mye som før. Du må spe med 3 dl, og da er du tilbake der du begynte." },
+    { grad: 4, sp: "Finn to feil i oppskriften, og forklar hva som ville skjedd: «Kok opp 5 dl melk med salt og ost. Strø 3 ss hvetemel over og rør til det tykner.»", svar: "1) Melet strøs rett i varm væske og klumper seg, for utsiden av hver klump tykner og stenger vannet ute. 2) Osten koker med fra starten, så den kan klumpe seg og skille seg. Saltet bør også vente, for osten er salt." },
+    { grad: 4, sp: "Kokken på Dampen koker inn tomaten i stedet for å jevne den med mel. Nevn to fordeler og en ulempe.", svar: "Fordeler: kraftigere smak, ingen melsmak, og de som ikke tåler hvete, kan spise den. Ulemper: Det tar lengre tid, bruker mer strøm og gir mindre saus." },
+    { grad: 5, sp: "Hvorfor virker vann fra kokt pasta, ris eller potet i en saus både som jevning og som hjelp til å blande fett og vann? Bruk ordene *stivelse* og *emulsjon*.", svar: "Kokevannet inneholder stivelse som har sluppet ut. Den gjør vannet tykkere, så sausen fester seg bedre. Tykk væske gjør det også vanskeligere for fettdråpene å flyte sammen, så emulsjonen holder lenger." },
+    { grad: 5, sp: "Du har 8 dl tomatsaus og vil ha 4 dl. I en vid kasserolle damper det bort 2 dl på 10 minutter, og i en høy, smal halvparten så mye. Når må du sette over sausen i hver av dem hvis den skal være ferdig klokka 17.00? Regn med 5 minutter til oppkok.", svar: "Du må dampe bort 4 dl. Vid: 20 min + 5 = 25 min, så klokka 16.35. Smal: 40 min + 5 = 45 min, så klokka 16.15." }
+  ] },
+  { navn: "Fisk som blir saftig", ferd: ["mh9-fisk"], antall: [1, 1, 1, 1, 1], inn: [
+    `Nummer 4 på menyen var sei med løk. «Fisken på Dampen var aldri tørr», sier Unni. «Jeg har ikke fått så god sei siden.» Oppskriften står på side 12, og der har kokken strøket under én setning: *Ta den av før den er ferdig.* Det er den samme tanken som med løken.
+
+Mange tror de ikke liker fisk, men har egentlig bare spist fisk som har fått for mye varme. Fisk har korte muskelfibre og lite **bindevev**, det seige som holder muskler sammen. Den blir mør på noen få minutter, og tørr på noen få til.
+
+### Fet og mager
+
+**Fet fisk** har fettet i kjøttet: laks, ørret, makrell og sild. Den tåler sterk varme bedre, for fettet leder varmen saktere og holder kjøttet saftig. **Mager fisk** har fettet i leveren: torsk, sei og hyse. Den må behandles mildere. De gir deg også ulike ting.`,
+    { tab: [["Per 100 g, kokt", "Omega-3", "Jod", "D-vitamin"], ["Makrell", "5,4 g", "24 µg", "4,8 µg"], ["Laks", "2,1 g", "4 µg", "5,8 µg"], ["Torsk", "0,4 g", "325 µg", "0,8 µg"]], t: "Fet fisk er best på omega-3 og D-vitamin, mager fisk på jod. Derfor er rådet å variere. (µg er mikrogram, milliondels gram.)" },
+    `### Er den fersk?
+
+Hel fisk skal ha klare øyne, røde gjeller og fast kjøtt som spretter tilbake når du trykker. Den skal lukte rent, av sjø og ikke av gammel fisk. Filet skal være blank og hel, ikke gul og tørr i kantene. Fryst fisk er like bra. Den er ofte frosset ned samme døgn som den ble fanget, og den er gjerne billigst. Tin den i kjøleskapet over natta, og klapp den tørr.
+
+### Når er den ferdig?
+
+Rå fisk er blank og litt gjennomsiktig. Når proteinet stivner, blir den matt og lys, og kjøttet deler seg i flak når du trykker lett med en gaffel. Vi sier at den **flaker seg**. Ta den av varmen da, eller litt før. Ettervarmen tar resten.`,
+    { f: ruter([[P("M4 34Q30 14 70 22Q98 28 98 46Q96 66 60 70Q20 74 4 56Z", "#f0b7a6", 2.2) + strek("M22 32Q18 46 24 60M42 25Q36 44 44 66M62 24Q58 44 64 66M80 28Q78 44 82 60", "#e09a86", 2) + P("M12 40Q30 26 60 28", "none", 4, "#fff"), "rå: blank og\ngjennomsiktig"], [P("M4 34Q30 14 70 22Q98 28 98 46Q96 66 60 70Q20 74 4 56Z", "#f6d3c2", 2.2) + strek("M22 32Q18 46 24 60M62 24Q58 44 64 66M80 28Q78 44 82 60", "#e0a68e", 2) + P("M42 24Q32 44 44 69L52 68Q42 44 52 23Z", "#fff8f2", 1.6, "#d98f76"), "ferdig: matt,\nflaker seg"], [P("M6 38Q30 24 68 28Q92 32 92 46Q90 60 58 63Q22 66 6 54Z", "#efc4ad", 2.2) + seri(6, i => C(16 + i * 13, 36 + (i % 2) * 20, 4.5, "#fff", 1.2, "#cbb8ad")) + strek("M24 32Q20 46 26 60M44 28Q40 44 46 62M64 28Q60 44 66 60", "#cf9a82", 2), "for lenge: liten,\ntørr, hvite perler"]], "Tre laksestykker. Det rå er blankt. Det ferdige er matt og deler seg i flak. Det som har stått for lenge, har krympet og har hvite dråper av protein utenpå", 200), t: "De hvite perlene er protein som er presset ut sammen med saften. De er ufarlige, men et tegn på for mye varme." },
+    { feil: "Mange tror at de hvite perlene på laksen er fett, eller et tegn på at fisken er dårlig.", rett: "Det er det samme proteinet som i resten av fisken. Trådene har strammet seg og klemt det ut. Neste gang: lavere varme eller kortere tid." },
+    `### Kokt fisk skal ikke koke
+
+Det finnes fire måter å varme mat i vann på, og forskjellen er hvor mye vannet rører seg. Fisk skal **trekke** i vann som så vidt damper, rundt 85 °C. I fosskok slår boblene fisken i stykker, og proteinet presser ut saften.`,
+    { f: F.bilde("koking", { navn: true }), t: "Posjere ca. 75°, trekke ca. 85°, småkoke ca. 95° og fosskoke 100°. Se på boblene, så trenger du ikke termometer." },
+    `### Skinnet ned
+
+Skal fisken stekes, er skinnet din beste venn. Det beskytter kjøttet mot den varme panna, og det blir sprøtt når det er tørt. Legg fisken med skinnet ned i varm panne, og la den ligge. Fargen skifter nedenfra og opp. Når den lyse kanten har nådd to tredeler av høyden, snur du, og da trenger den bare et minutt til.`,
+    { f: fig(640, 190, [["rett i panna", .08], ["etter 4 min", .4], ["etter 7 min", .68], ["snudd: 1 min til", 1]].map(([t, k], i) => { const x = 8 + i * 160, h = 62, g = h * Math.min(1, k); return G(x, 0, 1, P("M4 52Q4 40 18 40H116Q132 40 132 54V102H4Z", "#e98f73", 2.2) + (i < 3 ? P(`M4 ${102 - g}H132V102H4Z`, "#f7d8c8", 0) + R(2, 98, 132, 9, "#6c7683", 3, 1.6) : P("M4 52Q4 40 18 40H116Q132 40 132 54V102H4Z", "#f7d8c8", 0) + R(2, 36, 132, 9, "#6c7683", 3, 1.6) + R(4, 96, 128, 6, "#c98b5c", 2, 0)) + strek("M-6 122H142", "#3a3f48", 7) + TX(68, 156, t, { s: 18 }) + (i === 2 ? strek("M-4 60H140", "#b8323a", 2.4, 'stroke-dasharray="6 6"') : "")); }).join(""), "Fire laksestykker sett fra siden i en panne. Den lyse, ferdige delen vokser nedenfra og opp. Når den når to tredeler av høyden, snus stykket"), t: "Den stiplede linja er to tredeler. Det grå er skinnet." },
+    { f: F.oppskrift({ tittel: "Laks med sprøtt skinn og agurksalat", porsjoner: 4, tid: "25 min", bilde: F.rett("laks", { alt: "En tallerken med laks" }), ting: [[600, "g", "laks- eller ørretfilet med skinn, i 4 biter"], [2, "ss", "rapsolje"], [.5, "ts", "salt"], [800, "g", "poteter"], "Agurksalat", [1, "", "agurk"], [2, "ss", "eddik"], [1, "ss", "sukker"], [1, "krm", "salt"]], utstyr: ["stekepanne", "kasserolle", "stekespade", "kjøkkenpapir"], steg: ["Sett over potetene. De skal koke i 20 minutter fra vannet koker.", "Skjær agurken i så tynne skiver du klarer. Rør ut sukker og salt i eddiken, hell over og sett kaldt.", "Klapp laksen helt tørr, særlig på skinnet. Strø på salt.", "Varm panna med oljen på middels høy varme. Legg laksen i med skinnet ned, og trykk den lett ned i ti sekunder.", "La den ligge i ro i 5–8 minutter, til to tredeler av siden er lys.", "Snu, skru av varmen og la den stå i ett minutt."], tips: "Henger skinnet fast? Vent. Det slipper av seg selv når det er sprøtt." }) },
+    `### Trygg fisk
+
+Fisk blir fort dårlig. Legg den nederst i kjøleskapet, på 4 °C eller kaldere, og bruk den innen et par dager. Vask fjøl, kniv og hender etterpå. Er datoen for «siste forbruksdag» passert, skal fisken kastes, også om den lukter bra. Frys den heller *før* datoen.
+
+Vill fisk kan ha **kveis**, en liten rundorm. Vanlig steking og koking tar knekken på den. Skal villfisk spises rå, må den først fryses på −20 °C i et døgn. Norsk oppdrettslaks trenger ikke det, for den spiser tørrfôr og får ikke i seg kveis.`,
+    { f: F.oppskrift({ tittel: "Sei i ovn med tomat", porsjoner: 4, tid: "40 min", ovn: "180 grader", bilde: F.mat("fisk", { alt: "En hel fisk" }), ting: [[600, "g", "seifilet eller annen hvit fisk"], [2, "bokser", "hakkede tomater (400 g)"], [1, "", "løk"], [2, "", "fedd hvitløk"], [2, "ss", "olje"], [1, "ts", "paprikapulver"], [.5, "ts", "salt"], [3, "dl", "ris"]], utstyr: ["ildfast form", "stekepanne", "kasserolle"], steg: ["Tin fisken i kjøleskapet over natta. Skru ovnen på 180 grader, og klapp fisken tørr.", "Hakk løk og hvitløk, og fres dem myke i oljen. Ha i paprikapulveret, så tomatene, og la sausen koke i ti minutter.", "Kok risen i 6 dl vann under lokk, ca. 20 minutter på svak varme.", "Hell sausen i formen. Salt fisken, legg den oppi, og skje litt saus over.", "Stek i 12–15 minutter, til fisken flaker seg."], tips: "Sausen beskytter den magre fisken mot tørr varme. Er bitene tynne, holder det med ti minutter." }), t: "Rimelig, og nesten umulig å ødelegge." },
+    `Milan har lest på pakka med reker mens de andre stekte. *Kokt og frosset om bord.* Reker i butikken er som regel kokt på båten, minuttet etter at de kom opp av havet. De skal bare tines. Det var ingen grunn til at en kokk skulle koke dem «for seg» i «mye vann». Nå er det to belegg mot rekene, og de peker samme vei.`,
+    { tenk: "Jodprøven og teksten på pakka er to forskjellige slags belegg. Hvorfor står en konklusjon sterkere når de to sier det samme, enn om klassen hadde gjort jodprøven to ganger?", svar: "Gjentar du samme prøve, kan den samme feilen være med begge gangene. To uavhengige belegg har sjelden den samme svakheten. Når de likevel er enige, er det mindre sannsynlig at det er tilfeldig." }
+  ], oppg: [
+    { grad: 1, sp: "Fet eller mager?\n\na) sei\n\nb) makrell\n\nc) ørret\n\nd) hyse", svar: "a) Mager. b) Fet. c) Fet. d) Mager." },
+    { grad: 2, sp: "Bruk tabellen over fet og mager fisk. Hvor mange gram kokt laks må du spise for å få like mye omega-3 som i 100 g makrell? Rund av til nærmeste 10 g.", svar: "5,4 : 2,1 ≈ 2,57, altså ca. 260 g laks." },
+    { grad: 3, sp: "Skriv hva du ser etter når du skal avgjøre om en hel makrell i fiskedisken er fersk. Nevn fire ting.", svar: "Klare, blanke øyne, røde gjeller, fast kjøtt som spretter tilbake, og ren lukt av sjø." },
+    { grad: 3, sp: "Oppskriften sier: «Kok fiskesuppen med torsken i 25 minutter.» Rett oppskriften, og begrunn.", svar: "Kok grønnsakene og kraften først, og la torsken trekke de siste 3–4 minuttene. Etter 25 minutter er proteinet strammet helt til, og fisken er tørr og har falt fra hverandre." },
+    { grad: 4, sp: "Du har torskefilet og en stekepanne. Hva gjør du annerledes enn med laks, og hvorfor?", svar: "Torsken er mager og tørker fortere. Bruk middels varme, stek kortere, og beskytt den, for eksempel med et tynt lag mel eller ved å la den trekke ferdig i en saus. Ta den av tidligere og regn med ettervarmen." },
+    { grad: 4, sp: "Rådet er fisk til middag to til tre ganger i uka, og at minst 200 g av den er fet. Lag tre fiskemiddager for én uke som oppfyller det, og som ikke ligner på hverandre.", svar: "For eksempel laks i ovn med poteter, fiskesuppe med sei og grønnsaker, og taco med makrell eller ørret. Minst én av middagene må ha 200 g fet fisk per person, eller to av dem 100 g hver, og metodene bør være ulike." },
+    { grad: 5, sp: "En venn sier: «Jeg liker ikke fisk.» Finn tre mulige grunner som ikke handler om selve fisken, og foreslå én rett for hver grunn.", svar: "For eksempel: Den var tørr (prøv laks som tas av i tide), den luktet (prøv helt fersk eller fryst fisk i en syrlig saus), eller konsistensen var løs (prøv sprøstekt fisk i taco). Poenget er å endre tilberedningen og ikke å presse." }
+  ] },

@@ -35,7 +35,8 @@
 .mtid{position:absolute;left:0;right:0;top:0;height:10px;border-radius:9px;background:var(--felt);overflow:hidden}.mtid i{display:block;height:100%;width:100%;background:var(--f)}
 .rolig .himmel{display:grid;place-items:center;overflow:visible}.rolig .met1{position:static;background:var(--kort);color:var(--ink);border:var(--bk) solid var(--kant);border-radius:16px;box-shadow:none;min-width:200px;min-height:130px;font-size:34px}
 .maalsett a,.strev a,.oversikt a{color:inherit}
-@media (max-width:480px){.grader{gap:5px}.grader button{font-size:13.5px;padding:8px 0 6px}.grader .ringen{--s:38px!important}.fagvalg{gap:5px}.fagvalg a{padding:6px 2px;font-size:15px}.gradrader>div{grid-template-columns:58px 1fr auto;gap:8px}.gradrader small{min-width:0}}
+@media (max-width:374px){.fagvalg a{font-size:12px!important}}
+@media (max-width:480px){.grader{gap:5px}.grader button{font-size:13.5px;padding:8px 0 6px}.grader .ringen{--s:38px!important}.fagvalg{gap:5px}.fagvalg a{padding:6px 2px;font-size:13px;letter-spacing:-.25px}.gradrader>div{grid-template-columns:58px 1fr auto;gap:8px}.gradrader small{min-width:0}}
 @media (max-width:360px){.grader{gap:4px}.grader button{font-size:12px}.bunn{gap:0;padding-inline:3px}.bunn a{font-size:11.5px;letter-spacing:0!important}}
 @media print{.paa,.paa2{color:#000}.kort{border:0;box-shadow:none;padding:0}.maalsett:not([open])>*{display:block}}
 

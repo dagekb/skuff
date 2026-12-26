@@ -614,6 +614,12 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   Planen sier per kapittel hvilke tegnefiler som lastes (`tegn: ["kropp"]`), og `plan-test.js` sier fra når en mangler eller lastes uten å bli brukt. `trykk`-oppgaver og `alt`-tekster skal aldri røpe svaret.
   Muhammed og andre profeter i islam avbildes aldri. Kroppen tegnes saklig og skjematisk.
   Navn i bildene som står rett på siden (ikke oppå tegningen), følger temaet: `js/navnute.js` lages av `node skolen/lag-navnute.js`. Kjør den når det er laget nye bilder.
+- Mat og helse 1.–10. trinn (eieren ba om det 26. desember 2026: «Lag til komplett mat og helse», og «Publiser mat og helse når det er klart»). Tegningene ligger i `tegn/mat.js` (`F.mat`, `F.rett`,
+  næring og grunnsmaker), `tegn/kjokken.js` (`F.redskap`, `F.oppskrift`, kjøkkenet, og modeller for heving, koking, porsjoner, sukker og temperatur) og `tegn/matvei.js` (`F.vare`, `F.prislapp`, `F.reklame`, kart, fester,
+  sortering og `F.MATTALL`). Mat omtales positivt: aldri vekt, kalorier som mål, slanking, idealkropp eller «sunn/usunn» om folk. Ingen ekte merkevarer. Rådene om trygg mat følger Mattilsynet, og kostrådene
+  Helsedirektoratet. Grunnoppskriftene er like på alle trinn og i bøkene: pannekaker 3 dl mel, 6 dl melk, 3 egg og ½ ts salt; havregrøt 3 dl gryn, 9 dl vann og ½ ts salt (til fire); scones 6 dl mel og 4 dl kefir.
+  Ses over én gang i året: `F.MATTALL` (matsvinn, selvforsyning, klima), burhøns, laks, sult, Fairtrade, pant, reglene for reklame og energidrikk, nøkkelhullet, matsvinnloven og datoene for ramadan.
+- Bilder leses høyt med teksten under når barnet trykker på dem (1. og 2. trinn). I språkfagene og matte (`LESFAG` i `js/bildeord.js`) skjer det ikke når ordet er det som skal leses.
 - Nytt fag: legg det SIST i `FAG` og `FAGLISTE` (rekkefølgen er lagret i `S.start` for de tre første fagene; nye bruker `S.startx`), gi det en farge
   `--fag-<id>` i begge stilfilene, og lag `fag/` og `plan/`. Resten av siden følger med av seg selv.
 - `js/kjerne.js` (tilfeldighet, `T()` for tekst og formler, uttrykk), `js/figurer.js` (`F` figurer som SVG, `A` animasjoner),

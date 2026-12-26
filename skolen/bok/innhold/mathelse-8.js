@@ -79,18 +79,19 @@ const forside = () => {
   const lampe = x => strek(`M${x} -10V330`, "#3b4048", 5) + P(`M${x - 64} 392C${x - 60} 346 ${x - 26} 328 ${x} 328C${x + 26} 328 ${x + 60} 346 ${x + 64} 392Z`, ROD, 4, "#5e1d14") + E(x, 394, 58, 12, "#ffe7a6", 0) + P(`M${x - 58} 398L${x - 150} 640H${x + 150}L${x + 58} 398Z`, "#ffe9b0", 0, S, 'opacity=".28"');
   const disk = R(-10, 726, 1020, 46, "#e8dcc6", 4, 5, "#4b3a28") + R(-10, 772, 1020, 300, "#7c2f22", 0, 5, "#3d130c") + seri(10, i => strek(`M${50 + i * 104} 778V1070`, "#5e1d14", 4)) + R(330, 836, 340, 128, "#f7efdc", 6, 4, "#4b3a28") + TX(500, 890, "DAG", { s: 34, f: "#4b3a28", v: 700, k: 'letter-spacing="6"' }) + TX(500, 944, "1 av 40", { s: 48, f: "#7c2f22", v: 800 });
   const brett = G(792, 600, 1, seri(5, i => R(0, i * 24, 176, 20, ["#d7a24a", "#cf9640"][i % 2], 7, 3, "#6d4715")));
-  return fig(1000, 1060, `<defs><clipPath id="mh8f"><rect width="1000" height="1060" rx="10"/></clipPath></defs><g clip-path="url(#mh8f)">` + R(0, 0, 1000, 1060, "#eef3ef", 0, 0) + flis + tavle + klokke + lampe(250) + lampe(620) + disk
-    + verk("gryte", 60, 520, 270) + rett("suppe", 322, 590, 210) + mat("grovbrod", 530, 596, 200) + brett + mat("eple", 700, 640, 100) + mat("rundstykke", 470, 668, 92) + "</g>", "En kantinedisk med gryte, suppe, brød og en stabel med brett. På veggen henger en menytavle og en klokke. På disken står det: Dag 1 av 40.");
+  return fig(1000, 980, `<defs><clipPath id="mh8f"><rect width="1000" height="980" rx="10"/></clipPath></defs><g clip-path="url(#mh8f)">` + R(0, 0, 1000, 1060, "#eef3ef", 0, 0) + `<g transform="translate(0 -20)">` + flis + lampe(250) + lampe(620) + tavle + klokke + disk
+    + verk("gryte", 60, 520, 270) + rett("suppe", 322, 590, 210) + mat("grovbrod", 530, 596, 200) + brett + mat("eple", 700, 640, 100) + mat("rundstykke", 470, 668, 92) + "</g></g>", "En kantinedisk med gryte, suppe, brød og en stabel med brett. På veggen henger en menytavle og en klokke. På disken står det: Dag 1 av 40.");
 };
 const V = { S, ROD, GRONN, GUL, BLA, GRA, LYS, KRITT, TRE, STAL, P, C, E, R, G, TX, strek, pil, fig, inn, seri, mat, rett, verk, UKER, kr, kassa, kurve, plan, kl, liggende, flytkort, sjekk, kort, lapper };
 
+const ORD = {};
 bok("mathelse-8", {
   navn: "Mat og helse 8", under: "Førti dager i kantina", fag: ["mathelse"], trinn: 8, sett: ["mathelse-10"], tegn: ["kjokken", "mat", "matvei"], v: V, forside,
   om: "Kantina ved Granholt skole taper seksti kroner om dagen. Det høres ikke mye ut. Etter en høst er det blitt 4 500, og rektor har skrevet et brev: Om kassaboka ikke er i null etter førti skoledager, blir dørene stengt.\n\n8A sier at de kan ordne det. Det er 24 elever, ett kjøkken og en kantineleder som har hørt det før.\n\nFor å klare det må de lære det kokker kan: å regne bakover fra serveringen, å kjenne på en deig, å smake til en suppe ingen vil ha, og å se forskjell på et kostråd og en salgsplakat. De må vite hvor maten kommer fra, hva den koster, og hvem som står i køen.\n\nBoka er både lærebok og kokebok, med oppskrifter til hverdag og fest. Regnskapet ligger åpent hele veien. Alt du trenger for å finne feilen før klassen gjør det, står der fra første side.",
   bruk: "Boka har sju kapitler og et oppslag bakerst. Hver del begynner med forklaringer, eksempler og ofte en oppskrift, og slutter med oppgaver på fem nivåer: Start, Øve, Trygg, Sterk og Ekspert. Du trenger ikke gjøre alle. Hvert kapittel ender med «Test deg selv», der oppgavene er blandet. Skriv svarene i din egen bok. Fasiten står bakerst, sammen med en ordliste.\n\nOppskriftene er laget for å brukes. Les hele før du begynner, og se etter boksen under: Der står det når maten er ferdig, hva du kan bytte, og hva som gikk galt hvis den ikke ble som den skulle. Spør alltid om allergier før du lager mat til andre. Kapittel 8 har tabellene du trenger ved kjøkkenbenken.\n\nEn sak går gjennom hele boka: 8A har førti skoledager på å få kantina til å gå rundt. Granholt skole, menneskene, firmaene, varene og alle tallene i kassaboka er funnet på. Det som står om matlaging, bakterier, lover, helse, landbruk, klima og kultur, er fakta. Tall som endrer seg fra år til år, står med årstall.\n\nBakteriene i boka er også ekte. Vask hendene.",
   ord: ORD
 }, () => [
-{ navn: "Kjøkkenet som arbeidsplass", f: null, laer: ["å regne ut når du må begynne, når alt skal være ferdig samtidig", "å gjøre en oppskrift om fra fire til seksti porsjoner, og finne hva én porsjon koster", "hva bakterier trenger, hvordan de reiser, og hva som stopper dem", "å velge, bruke og stelle kniver, panner og maskiner"],
+{ navn: "Kjøkkenet som arbeidsplass", laer: ["å regne ut når du må begynne, når alt skal være ferdig samtidig", "å gjøre en oppskrift om fra fire til seksti porsjoner, og finne hva én porsjon koster", "hva bakterier trenger, hvordan de reiser, og hva som stopper dem", "å velge, bruke og stelle kniver, panner og maskiner"],
   inn: [
     `Mandag 7. desember klokka 08.20 står seks elever fra 8A i en gang som lukter kaffe og oppvaskmaskin. På døra henger to ark. Det øverste er fra rektor.`,
     { les: "Til alle på Granholt skole", av: "Oppdiktet brev", tekst: `Kantina har i høst gått med underskudd: 4 500 kroner på 75 skoledager. Skolen kan ikke dekke dette videre.
@@ -150,13 +151,15 @@ bok("mathelse-8", {
       `Oppskriften er til fire. Det kommer seksti. Yusuf ganger alt med femten i hodet, og bare to av tallene blir feil. Det ene var saltet.
 
       Å **skalere** en oppskrift er å gjøre den større eller mindre uten at forholdet mellom ingrediensene forandrer seg. Regnestykket er alltid det samme: Finn hvor mange ganger oppskriften skal med, og gang *alt* med det tallet.`,
-      { eks: "Suppa på neste side er til 4 og bruker 3 dl røde linser. Hvor mye trengs til 60, og hvor mye veier det?", los: ["60 : 4 = 15. Alt skal ganges med 15.", "15 · 3 dl = 45 dl linser, altså 4,5 liter.", "1 dl røde linser veier omtrent 80 gram. 45 · 80 g = 3 600 g = 3,6 kg."] },
-      `Tre ting kan du likevel ikke gange.
+      { eks: "Linsesuppa lenger ned er til 4 og bruker 3 dl røde linser. Hvor mye trengs til 60, og hvor mye veier det?", los: ["60 : 4 = 15. Alt skal ganges med 15.", "15 · 3 dl = 45 dl linser, altså 4,5 liter.", "1 dl røde linser veier omtrent 80 gram. 45 · 80 g = 3 600 g = 3,6 kg."] },
+      `Legg merke til det siste steget. Når mengdene blir store, er det bedre å **veie** enn å måle. Seksti desiliter mel med litt ulik fart i hånden blir fort en halv kilo feil. Vekta bryr seg ikke om hvor hardt du pakker målet.
+
+      Tre ting kan du likevel ikke gange.
 
       - **Tid.** Seksti porsjoner suppe koker ikke femten ganger så lenge. Linsene trenger de samme 15 minuttene. Det som tar lengre tid, er å få en stor gryte til å *begynne* å koke, og å skrelle femten ganger så mange gulrøtter.
       - **Fordamping.** En stor gryte er dypere og har mindre overflate for hver liter. Da damper det bort mindre vann. Hold igjen litt av vannet, og ha i resten til slutt hvis suppa trenger det.
       - **Smak.** Salt, chili og sterke krydder smaker ofte mer enn ventet i store mengder. Begynn med tre firedeler, og smak deg fram.`,
-      { f: fig(620, 236, verk("kasserolle", 20, 92, 130) + TX(88, 216, "4 porsjoner", { s: 19 }) + TX(200, 142, "· 15", { s: 30, f: ROD, v: 800 }) + pil(166, 162, 236, 162, ROD, 4) + verk("gryte", 250, 6, 230) + TX(368, 216, "60 porsjoner", { s: 19 }) + TX(554, 66, "gang med 15:", { s: 18, v: 700 }) + TX(554, 92, "råvarer", { s: 18, v: 500 }) + TX(554, 134, "ikke:", { s: 18, v: 700, f: ROD }) + TX(554, 160, "tid\nalt vannet", { s: 18, v: 500 }), "En liten kasserolle med fire porsjoner og en stor gryte med seksti. Råvarene ganges med 15, men ikke tiden og ikke alt vannet."), t: "Samme oppskrift, to gryter" },
+      { f: fig(620, 250, verk("kasserolle", 20, 92, 130) + TX(88, 244, "4 porsjoner", { s: 19 }) + TX(200, 142, "· 15", { s: 30, f: ROD, v: 800 }) + pil(166, 162, 236, 162, ROD, 4) + verk("gryte", 250, 6, 230) + TX(368, 244, "60 porsjoner", { s: 19 }) + TX(554, 66, "gang med 15:", { s: 18, v: 700 }) + TX(554, 92, "råvarer", { s: 18, v: 500 }) + TX(554, 134, "ikke:", { s: 18, v: 700, f: ROD }) + TX(554, 160, "tid\nalt vannet", { s: 18, v: 500 }), "En liten kasserolle med fire porsjoner og en stor gryte med seksti. Råvarene ganges med 15, men ikke tiden og ikke alt vannet."), t: "Samme oppskrift, to gryter" },
       kort({ tittel: "Rød linsesuppe", porsjoner: 4, tid: "30 min", bilde: F.rett("suppe"), ting: [[3, "dl", "røde linser"], [2, "", "gulrøtter"], [1, "", "løk"], [2, "", "fedd hvitløk"], [2, "ss", "rapsolje"], [2, "ts", "malt spisskummen"], [1, "boks", "hakkede tomater (400 g)"], [9, "dl", "vann"], [1, "ts", "salt"], [0.5, "", "sitron"], "På toppen", ["", "", "yoghurt naturell og persille"]], utstyr: ["kasserolle", "sil", "stavmikser"], steg: ["Skyll linsene i en sil til vannet er nesten klart.", "Skjær løk og gulrøtter i små terninger, og finhakk hvitløken.", "Fres løken blank i oljen på middels varme. Ha i hvitløk og spisskummen, og rør i et halvt minutt.", "Ha i gulrøtter, linser, tomater og vann. Kok opp, og skum av.", "Småkok under lokk i 15–20 minutter, til linsene går i stykker når du rører.", "Ta kasserollen av plata, og kjør suppa glatt.", "Ha i salt og sitronsaft. Smak til."], tips: "Ingen av ingrediensene i selve suppa har melk eller gluten. Yoghurten står i en skål ved siden av." }),
       sjekk("Linsesuppe", "linsene er helt møre og suppa er tykk nok til å dekke baksiden av ei skje.", "Bytt spisskummen med timian eller ingefær. En boks kokosmelk i stedet for 4 dl av vannet gir en rundere suppe. Hold linsene hele hvis du liker noe å tygge på.", "Er den for tykk, har du i vann, litt om gangen. Smaker den flatt, mangler den ofte syre og ikke salt."),
       `### Hva koster én porsjon?
@@ -175,3 +178,127 @@ bok("mathelse-8", {
       { grad: 4, sp: "Hedda vil sette opp prisen fra 25 til 30 kr. I dag selger kantina 60 porsjoner. Hvor mange må fortsatt kjøpe for at inntekten ikke skal bli lavere enn før?", svar: "Inntekten i dag er 60 · 25 = 1 500 kr. 1 500 : 30 = 50. Hvis mer enn ti slutter å handle, taper kantina på det." },
       { grad: 5, sp: "En kokk skalerer en gryterett fra 4 til 80 og ganger også chilien og vannet med 20. Hva blir sannsynligvis galt med retten, og hva burde kokken ha gjort?", svar: "Retten blir for tynn, fordi mindre vann damper bort for hver liter i en stor gryte. Den blir trolig også for sterk. Kokken burde ha holdt igjen vann, begynt med rundt tre firedeler av chilien, og smakt seg fram. Chili kan ikke tas ut igjen." }
     ] },
+
+    { navn: "Det du ikke ser", ferd: ["mh8-bakterier"], km: "KM13635", antall: 3, inn: [
+      `Torsdag ettermiddag finner Rigmor en kjele med ris på benken. Den har stått der siden lunsj dagen før. Risen er hvit og fin og lukter ingenting.
+
+      «Vi kan vel bare koke den opp igjen?» sier Aslak.
+
+      Rigmor tømmer den i den grønne dunken uten å svare, og setter så kjelen foran Aslak. Aslak skrubber, og Rigmor forklarer.`,
+      `### Hva de trenger
+      Det finnes bakterier i nesten all mat, og de fleste er ufarlige. Noen gjør nytte: yoghurt, ost og gjæret kål er laget av bakterier som får jobbe i fred. Problemet er de få artene som gjør deg syk, og hvor fort de blir mange.
+
+      Bakterier trenger **næring, vann, varme og tid**. Når alt ligger til rette, deler hver bakterie seg i to på omtrent tjue minutter. Det høres langsomt ut helt til du regner på det.`,
+      { tab: [["Tid", "Antall"], ["0", "100"], ["1 time", "800"], ["2 timer", "6 400"], ["3 timer", "51 200"], ["4 timer", "409 600"]], t: "Dobling hvert 20. minutt. Tre doblinger i timen er det samme som å gange med åtte." },
+      `Vann er grunnen til at en pakke tørre linser holder i årevis, mens kokte linser må i kjøleskapet. Varme er grunnen til at vi har kjøleskap. Mellom **8 og 60 grader** er **faresonen**, der bakteriene formerer seg raskt.`,
+      { f: F.bilde("temperaturer", { navn: true }), t: "Kulde setter dem på pause. Varme dreper de fleste.", stor: true },
+      `Så tilbake til risen. I ris og pasta finnes en bakterie som heter *Bacillus cereus*. Den kan lage **sporer**, en slags hvileform som overlever koking. Står risen lunken, våkner sporene, og bakteriene kan lage en gift som *også* tåler koking. Derfor hjalp ikke Aslaks forslag. Du kan koke bort bakteriene, men ikke giften.
+
+      Det er også grunnen til at nesa ikke er til å stole på her. Bakteriene som får mat til å lukte vondt, er stort sett andre enn dem som gjør deg syk.`,
+      { sim: "matogtid", o: { temp: 20, timer: 6 }, tid: 6, t: "Mat som har stått framme i seks timer ved 20 grader" },
+      `### Hvordan de reiser
+      Bakterier har ikke bein. Noen må bære dem. Veien fra ett sted til et annet kaller vi en **smittevei**, og på et kjøkken er det tre av dem som betyr mest:
+
+      - **Fra rå mat til ferdig mat**, på kniv, fjøl og hender. Dette er **krysskontaminering**. Den kuttede salaten blir ikke varmet opp etterpå, så det som havner på den, blir der.
+      - **Fra folk.** Den som er magesyk eller har et sår på hånden, kan smitte alle som spiser. Noroviruset, som gir omgangssyke, trenger bare noen få partikler.
+      - **Fra jord og vann**, på grønnsaker og bær som ikke er skylt.`,
+      { f: F.bilde("korshygiene", { navn: true }), t: "Rått og ferdig hver for seg: egen fjøl, egen kniv, rene hender imellom", stor: true },
+      { tab: [["Smittestoff", "Vanlig kilde", "Dette hjelper"], ["Campylobacter", "rå kylling, urent vann", "75 °C, egen fjøl"], ["Salmonella", "kylling, kjøtt, noen egg", "75 °C, egen fjøl"], ["E. coli (EHEC)", "kvernet kjøtt, grønt", "gjennomstek, skyll"], ["Listeria", "røkt og gravet fisk", "kaldt, kort lagring"], ["Norovirus", "folk som er syke", "hold deg hjemme"], ["Bacillus cereus", "lunken ris og pasta", "kjøl fort"]], t: "Du trenger ikke pugge navnene. Se heller på den siste kolonnen: Fem vaner stopper nesten alt." },
+      `### Hvorfor kan en biff være rosa?
+      På et helt stykke storfekjøtt sitter bakteriene på *utsiden*, og de dør når overflaten stekes. I kjøttdeig er utsiden kvernet inn i resten. Derfor skal burgere, kjøttkaker, kylling og farse ha **75 grader** innerst, mens en hel biff kan være rosa. Farge er et dårlig mål. Bruk termometer.`,
+      { rad: [{ f: F.mat("biff", { b: 140 }), t: "bakteriene er utenpå" }, { f: F.mat("kjottdeig", { b: 140 }), t: "bakteriene er overalt" }, { f: F.steketermometer({ grader: 75, ting: "kjottdeig" }), t: "det eneste som gir svar" }] },
+      `### Det farligste skjer etter middagen
+      Den store gryta er kantinas største risiko. Ti liter suppe bruker lang tid på å bli kald, og midten kan stå i faresonen til neste morgen. Regelen er at varm mat skal fra **60 til 10 grader på høyst to timer**. Det klarer du bare hvis du hjelper til: Fordel maten i små, flate bokser, sett dem i kaldt vann, og la lokket være av til dampen er borte. Først når maten er kald, skal den i kjøleskapet. Setter du den inn varm, varmer den opp melka ved siden av.
+
+      Rester holder i to til fire dager. Når du varmer dem, skal de være rykende varme helt inn.`,
+      { feil: "Jeg skyller kyllingen under springen, så blir bakteriene borte.", rett: "Vannet spruter bakteriene utover vasken, benken og deg. Det er varmen som dreper dem. La kyllingen gå rett fra pakka til panna, og vask hendene etterpå." },
+      `Ris som er kjølt *riktig*, er derimot en gave. Stekt ris blir faktisk best med kald ris fra dagen før, fordi kornene har tørket litt og ikke klistrer seg sammen.`,
+      kort({ tittel: "Stekt ris med egg og grønnsaker", porsjoner: 2, tid: "15 min", bilde: F.rett("stektris"), ting: [[4, "dl", "kald, kokt ris fra i går"], [2, "", "egg"], [1, "", "gulrot"], [1, "", "løk"], [1, "dl", "frosne erter"], [2, "ss", "rapsolje"], [1.5, "ss", "soyasaus"]], utstyr: ["stor stekepanne eller wok"], steg: ["Bruk bare ris som ble kjølt raskt og har stått i kjøleskapet.", "Skjær gulrot og løk i små terninger. Pisk eggene med en gaffel.", "Stek gulrot og løk i halvparten av oljen på høy varme i 3 minutter.", "Ha i risen. Rør, og la den bli rykende varm.", "Skyv risen til side, hell i resten av oljen og eggene, og rør til de stivner.", "Bland alt med erter og soyasaus. Stek i 2 minutter til."], tips: "Vanlig soyasaus er laget med hvete. Bruk glutenfri soyasaus hvis noen har cøliaki." }),
+      sjekk("Stekt ris", "det ryker av risen i hele panna, egget er stivnet og kornene ligger hver for seg.", "Alt du har i små mengder, passer her: paprika, brokkoli, mais, rester av kylling. Uten egg bruker du terninger av tofu.", "Ble den til en klump, var risen fortsatt varm, eller panna for full. Stek i to omganger."),
+      { gjor: `Sett et glass vann med termometer på den øverste hylla i kjøleskapet hjemme, og et på den nederste. Les av neste dag.
+
+      Det skal stå **4 grader eller mindre**. Ofte er det flere grader forskjell på hyllene, og døra er varmest. Det er derfor kjøttdeigen skal nederst og sennepen kan stå i døra.`, navn: "Mål kjøleskapet" }
+    ], oppg: [
+      { grad: 4, sp: "En bakterie dobler antallet hvert 20. minutt. Det er 200 bakterier per gram i en salat klokka 11.00. Hvor mange er det klokka 13.00 hvis den blir stående i romtemperatur? Hvorfor blir svaret i virkeligheten sjelden helt nøyaktig?", svar: "To timer er seks doblinger: 200 · 2 · 2 · 2 · 2 · 2 · 2 = 200 · 64 = 12 800. I virkeligheten avhenger det av temperaturen, hvor mye vann og syre det er i maten, og hvilken bakterie det er. De bruker også litt tid på å komme i gang." },
+      { grad: 5, sp: "Kantina har ti liter linsesuppe til overs klokka 12.00. Skriv en rutine på fire punkter som gjør at den trygt kan brukes i morgen, og forklar hvorfor hvert punkt er med.", svar: "For eksempel: 1) Del suppa i flate bokser, så varmen kommer fort ut. 2) Sett boksene i kaldt vann uten lokk, og mål at den går fra 60 til 10 grader på høyst to timer. 3) Sett lokk på, skriv dato, og sett den i kjøleskap på 4 grader. 4) Varm den til den er rykende varm, over 70 grader helt gjennom, og bare én gang. Alternativet er å fryse den." }
+    ] },
+
+    { navn: "Kniver, panner og maskiner", ferd: ["mh8-redskap"], km: "KM13635", antall: 3, inn: [
+      `Den første som skjærer seg i kantina, er Hedda. Kniven var ikke skarp. Den var sløv, og den gled på et tomatskinn.
+
+      Det overrasker mange, men det er den sløve kniven som er farligst. En skarp kniv går dit du vil. En sløv må presses, og når den endelig slipper taket, går den dit den selv vil.`,
+      `### Tre kniver er nok
+      En **kokkekniv** er arbeidshesten: grønnsaker, kjøtt, urter. En **grønnsakskniv** er til det små, som å rense et eple. En **brødkniv** har tagger og sager seg gjennom alt med hard skorpe og myk midte, også tomater. Resten av knivblokka er pynt.`,
+      { rad: [{ f: F.redskap("kokkekniv", { b: 150 }), t: "kokkekniv" }, { f: F.redskap("gronnsakskniv", { b: 150 }), t: "grønnsakskniv" }, { f: F.redskap("brodkniv", { b: 150 }), t: "brødkniv" }] },
+      `### Hånden som holder maten
+      Alle ser på hånden med kniven. Det er den andre som er i fare. Trekk fingertuppene inn, så hånden ser ut som en klo. Det heter **bjørneklo**. Bladet glir langs knokene, og fingertuppene er ikke der kniven er. I **vippegrepet** blir spissen av kniven stående på fjøla, mens bladet vippes opp og ned. Skal du dele noe rundt i to, bruker du **tunnelgrepet**: Hånden lager en bro over maten, og kniven går under.`,
+      { f: F.bilde("skjaereteknikk", { navn: true }), t: "Bjørneklo. Hold på bladet der det møter skaftet, så styrer du bedre.", stor: true },
+      `Legg en fuktig klut under skjærefjøla, så ligger den stille. Er det noe rundt, som en løk eller en potet, lager du en flat side først og legger den ned.
+
+      Løk er den beste øvelsen som finnes. Lagene i løken gjør halve jobben for deg, så lenge du lar roten være i fred til slutt. Det er den som holder alt sammen.`,
+      { f: F.bilde("lokkutt", { navn: true }), t: "Slik hakker du løk", stor: true },
+      `### Hvorfor like biter?
+      Varmen bruker tid på å komme inn til midten. Er bitene ulike, blir de små til mos før de store er møre. Det har altså ingenting med pynt å gjøre. Små biter blir fortere ferdige enn store, og det kan du bruke: Har du dårlig tid, kutter du mindre.`,
+      { f: F.bilde("kutt", { navn: true }), t: "Ulike måter å kutte på gir ulik koketid og ulik følelse i munnen", stor: true },
+      `### Hold den skarp
+      Vask kniven for hånd, og tørk den med en gang. I oppvaskmaskinen slår den mot annet utstyr. Legg den aldri skjult i oppvaskvannet, der neste hånd finner den. Skjær på tre eller plast, aldri på tallerken eller stein.
+
+      Et **slipestål** retter opp eggen når den har bøyd seg litt. En **brynestein** sliper bort litt stål og lager en ny egg. Hold kniven i en vinkel på 15–20 grader mot steinen, omtrent som to mynter under knivryggen. Klassen finner en brynestein på ønskelista til neste uke, og Rigmor viser hvordan. Tomaten er prøven: Skjærer kniven seg gjennom skinnet av sin egen tyngde, er den skarp.`,
+      `### Panna avgjør
+      Panner ser like ut, men de tåler ulike ting.`,
+      { tab: [["Panne", "God til", "Pass på"], ["Slippbelegg", "egg, fisk, pannekaker", "middels varme, ikke stål mot belegget"], ["Støpejern", "biff, flatbrød, sprø poteter", "tørk den helt, smør tynt med olje"], ["Stål", "det meste, også sauser", "varm panna før du har i fettet"]], t: "Støpejern ruster hvis det står vått. Ruster den likevel, kan den skrubbes ren og brennes inn med olje på nytt." },
+      { f: fig(640, 214, verk("stekepanne", 18, 20, 180) + TX(108, 200, "steke", { s: 19 }) + verk("kasserolle", 246, 26, 160) + TX(326, 200, "koke", { s: 19 }) + verk("wok", 446, 20, 184) + TX(538, 200, "wokke", { s: 19 }), "En stekepanne, en kasserolle og en wok"), t: "Stekepanna har lave kanter, så dampen slipper bort. Kasserollen holder på den." },
+      `### Maskiner
+      Maskiner på kjøkkenet har én regel: **Trekk ut støpselet før du tar på knivene.** Et uhell med startknappen er nok. Bruk staven som følger med, ikke fingrene, når du skal dytte noe ned i en foodprosessor, og vent til kniven står helt stille før du åpner.
+
+      Stavmikseren holdes *under* overflaten så lenge den går, ellers spruter den. Er suppa varm, tar du gryta av plata først.`,
+      { visste: "Når du kutter løk, ødelegger kniven cellene i den. Da møtes to stoffer som lå hver for seg, og de blir til en gass som svir i øynene. En skarp kniv knuser færre celler enn en sløv. Det finnes altså en grunn til å slipe kniven før du går løs på femten løker." },
+      kort({ tittel: "Råkost med eple og kål", porsjoner: 4, tid: "15 min", bilde: F.rett("rakost"), ting: [[300, "g", "hodekål"], [2, "", "gulrøtter"], [1, "", "eple"], [1, "dl", "yoghurt naturell"], [1, "ss", "sitronsaft"], [1, "ts", "honning"], [1, "krm", "salt"]], utstyr: ["kokkekniv", "skjærefjøl", "rivjern"], steg: ["Del kålen i båter gjennom stilken, så den holder sammen. Legg en flat side ned.", "Skjær kålen i så tynne strimler du klarer. Bruk bjørneklo.", "Riv gulrøttene. Slutt i god tid før fingrene når rivjernet.", "Del eplet i fire, fjern kjernehuset og skjær det i tynne staver.", "Rør sammen yoghurt, sitronsaft, honning og salt. Vend alt sammen."], tips: "Bytt yoghurten med 2 ss rapsolje hvis noen ikke tåler melk. Honning skal ikke gis til barn under ett år." }),
+      sjekk("Råkost", "strimlene er så tynne at de bøyer seg, og alt er dekket av et tynt lag dressing. Det er kutteteknikken du øver på her, så se på strimlene og ikke på klokka.", "Rødkål, kålrot og pære går like godt. Rosiner eller solsikkefrø gir noe å bite i.", "Er den vassen, har den stått for lenge. Saltet trekker vann ut av kålen, så bland inn dressingen rett før servering."),
+      { gjor: `Kutt tre gulrøtter: én i skiver på 2 cm, én i terninger på 1 cm og én i tynne staver. Kok dem i hver sin kasserolle, og start klokka når vannet koker.
+
+      Stikk med en spiss kniv hvert andre minutt, og skriv ned når hver av dem er mør. Du vil se at stavene er ferdige lenge før de tykke skivene. Det er den *korteste* veien inn til midten som teller.`, navn: "Hvor mye betyr størrelsen?" }
+    ], oppg: [
+      { grad: 4, sp: "En oppskrift sier at rotgrønnsakene skal i «grove biter» og bakes i 40 minutter. Du har bare 25 minutter. Hva gjør du, og hvorfor virker det?", svar: "Kutt dem mindre, for eksempel i terninger på rundt 1 cm. Da er veien inn til midten kortere, og varmen når fram fortere. Spre dem utover panna, og sjekk dem tidlig, for små biter brenner seg også fortere." },
+      { grad: 5, sp: "Kantina har 1 000 kroner til utstyr. Velg mellom en ny kokkekniv (450), en brynestein (190), to steketermometre (300), et minuttur (150) og en liten foodprosessor (900). Begrunn valget med hva som gjør størst forskjell for trygghet, tid og kvalitet.", svar: "Et godt svar holder seg innenfor budsjettet og sier hva hver ting løser. For eksempel brynestein, termometre og minuttur til 640 kr: steinen gjør alle de gamle knivene skarpe, termometrene gjør kylling og rester trygge, og minutturet hindrer at noe brenner. Foodprosessoren sparer tid, men tar nesten hele budsjettet og gjør ingenting for tryggheten." }
+    ] },
+
+    { navn: "Test deg selv", inn: [
+      `Fredag 11. desember klokka 14 er den første uka over. Pastaen kom på bordet samtidig med sausen, tre dager på rad. Ingen har blitt syke. Rigmor har sagt «ikke dumt» én gang, til Linh, om en merkelapp.
+
+      På benken ligger **vaktloggen**, en grønn skrivebok der hver vakt skal skrive det neste vakt trenger å vite. De har ulike oppfatninger av hva det er.`,
+      { les: "Vaktloggen, uke 50", av: "Oppdiktet", tekst: `**Mandag, Hedda.** Pasta klar 10.40. Saus klar 11.25. Lærdom: 45 minutter er en lang tid å stå og se på pasta. Ny regel: Den som koker pasta, skal først spørre hvor sausen er.
+
+      **Tirsdag, Yusuf.** Målte ovnen. Den sier 200 og er 185. Alt vi baker, må stå litt lenger enn det står i oppskriften, eller vi må lære ovnen å snakke sant.
+
+      **Onsdag, Linh.** Jeg vasket sleiva, og så brukte noen den i pastavannet, og så i min suppe. Det holder at én person glemmer det. Fra i dag har den glutenfrie sleiva rød tape på skaftet. Rør du den, må du flytte utenlands.
+
+      **Torsdag, Aslak.** Ris. Jeg vil ikke snakke om det. Jo, forresten: Suppe i flate bokser, fem centimeter dyp, ble 9 grader på en time og førti minutter i kaldt vann. Den store gryta var 31 grader inni etter like lang tid.
+
+      **Fredag, Hedda.** Skar meg i fingeren med den sløve kniven. Plaster, hanske og ny jobb i kassa. Kassa har ingen egg.` },
+      `Aslaks notat er det mest verdifulle i hele boka, for det er en **måling**. Den store gryta og de flate boksene inneholdt den samme suppa. Forskjellen er hvor langt varmen må gå for å slippe ut. Fem centimeter er kort, tretti er langt. Etter hundre minutter var den ene trygg å sette i kjøleskapet. Den andre sto midt i faresonen med hele kvelden foran seg.
+
+      Linhs notat handler om noe annet. **Cøliaki** er ikke en smak eller et valg. Gluten skader tarmen hos den som har sykdommen, og det skal svært lite til. Derfor nytter det ikke å være nesten nøye. Rød tape er billig.
+
+      Så åpner Hedda kassaboka.`,
+      kassa(0),
+      `Tre hundre i minus. Det er seksti kroner om dagen, på kronen det samme som i høst.
+
+      «Men vi gjorde jo alt *riktig*», sier Hedda.
+
+      «Ja», sier Rigmor. «Og det var ikke det som var galt.» Hun peker på brynesteinen i utstyrskatalogen. «Trettifem dager igjen. Hva har dere tenkt å gjøre på mandag?»`,
+      { f: F.bilde("forstehjelp", { navn: true }), t: "Henger ved vasken: hva du gjør når noe går galt", stor: true },
+      `Før du går videre, bør du kunne svare på dette uten å bla: Hva er forskjellen på aktiv og passiv tid? Hvilke temperaturer ligger faresonen mellom? Hvor skal fingertuppene være når du kutter? Hvordan får du ti liter suppe trygt ned i temperatur?`
+    ], oppg: [
+      { grad: 1, sp: "Hvilken temperatur skal kylling og kjøttdeig ha innerst før de er trygge?", svar: "75 grader." },
+      { grad: 2, sp: "Er dette aktiv eller passiv tid? a) å hakke løk b) å la deigen heve c) at kyllingen hviler d) å røre i en saus", svar: "a) Aktiv. b) Passiv. c) Passiv. d) Aktiv." },
+      { grad: 2, sp: "Du brenner deg på ei varm langpanne. Hva gjør du, og hvor lenge?", svar: "Skyller med rennende vann på omtrent 20 grader i opptil 20 minutter. Ikke is, smør eller olje. Si fra til en voksen, og oppsøk lege hvis brannsåret er stort, dypt eller sitter i ansiktet, på hender eller føtter." },
+      { grad: 3, sp: "Finn tre feil: «Først kuttet jeg den rå kyllingen. Så snudde jeg fjøla og kuttet salaten på den andre siden. Kyllingen stekte jeg til den ikke var rosa lenger. Resten sto på benken til neste dag, for den må jo bli kald før den settes inn.»", svar: "Å snu fjøla er ikke nok, for saft renner ned på undersiden, og kniven og hendene er de samme. Farge er ikke et sikkert tegn, så bruk termometer og sjekk at det er 75 grader. Resten skal kjøles fort, ned til 10 grader på høyst to timer, og ikke stå på benken over natta." },
+      { grad: 3, sp: "Et måltid skal på bordet klokka 18.15. Gryteretten trenger 20 minutter forarbeid og 90 minutter på plata. Risen trenger 25 minutter, salaten 10. Lag en tidsplan.", svar: "16.25: begynn på gryta. 16.45: gryta småkoker. 17.50: sett på risen. 18.05: lag salaten. 18.15: server. En god plan har også litt buffer, for eksempel ved å begynne ti minutter tidligere." },
+      { grad: 4, sp: "I uke 50 laget kantina 400 porsjoner og solgte 300. Hva kostet råvarene i én porsjon, og hva sitter kantina igjen med per solgte porsjon før de faste utgiftene er betalt?", svar: "Råvarene kostet 6 600 : 400 = 16,50 kr per porsjon som ble laget. Inntekten var 7 500 kr. 7 500 − 6 600 = 900 kr, og 900 : 300 = 3 kr per solgte porsjon. Det er mye mindre enn 25 − 16,50 = 8,50, og det er verdt å lure på hvorfor." },
+      { grad: 5, sp: "Rigmor sier at det de gjorde riktig, «ikke var det som var galt». Hva kan hun mene? Skriv to forslag til hva underskuddet kommer av, og hvilke tall du ville ha samlet inn for å sjekke dem.", svar: "Hun mener at god planlegging og hygiene er nødvendig, men at det ikke gjør noe med regnestykket. Forslagene kan være mange: prisen er for lav, råvarene for dyre, for få kunder, for mye mat blir igjen, eller de faste utgiftene er for høye. Det viktige er at du foreslår noe som kan *måles*, for eksempel hvor mange som går forbi, hva hver vare koster, eller hvor mye som blir kastet." }
+    ] }
+  ],
+  sam: ["Regn tiden bakover fra serveringen. Begynn med det som tar lengst tid, og legg inn en buffer.", "Aktiv tid er når du arbeider, passiv tid når maten passer seg selv. Bruk den passive.", "Gang råvarene når du skalerer, men ikke tiden. Smak deg fram med salt og sterke krydder.", "Bakterier trenger næring, vann, varme og tid. Faresonen er 8–60 °C.", "Kylling, farse og oppvarmede rester skal ha 75 °C. Kjøl varm mat fra 60 til 10 °C på høyst to timer.", "Hold rått og ferdig fra hverandre. Hold deg hjemme når du er syk.", "En skarp kniv er tryggere enn en sløv. Bruk bjørneklo, og trekk ut støpselet før du tar på knivene i en maskin."] }
+]);
+}
