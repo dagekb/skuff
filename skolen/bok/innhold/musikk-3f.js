@@ -30,7 +30,7 @@ return [
     "«*Rodde T. hjem til mor*», leser Una. «Da er T. et **barn**!»\n\n«Et barn som bodde i fyret», sier Mira, «mens mora var på land.»\n\nOmar ser på knaggen, den som sitter så langt nede. Han ser på Una. Una ser på Leo. Ute på trappa står Mutter og smører et hengsel. Hun nynner.\n\n«Men navnet hennes begynner jo på M», hvisker Leo.\n\n«Vi sier ingenting», hvisker Una. «Ikke før vi vet det helt sikkert.»"
   ],
   del: [
-  { navn: "Fire familier", ferd: ["mu3-familier"], km: "KM13719", antall: [1, 0, 1, 1, 1], inn: [
+  { navn: "Fire familier", ferd: ["mu3-familier"], km: "KM13719", antall: [1, 0, 0, 1, 1], inn: [
     "Alle lyder kommer av noe som **svinger** fort fram og tilbake. Instrumentene deles i fire **familier**, etter *hva* som svinger, eller hvordan vi får lyden i gang.",
     { f: familie(0) }, { f: familie(1) }, { f: familie(2) }, { f: familie(3) },
     { regel: "I hver familie finnes det store og små.\n\n**Lange strenger og lange rør gir mørke toner. Korte gir lyse.**\n\nDerfor er kontrabassen mørk og fiolinen lys, og derfor brummer tubaen." },
