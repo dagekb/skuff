@@ -10,7 +10,7 @@ plan("musikk", 6, {
     "lage en basslinje som passer til akkordene",
     "kjenne igjen og spille groove fra rock, disco, reggae og hiphop",
     "vite hva hver rolle i bandet gjør, og holde sammen i samspill",
-    "synge en sang med uttrykk og en andrestemme",
+    "synge i mikrofon, kor og kanon, og finne en andrestemme",
     "sette sammen kroppsrytmer og improvisere over akkorder",
     "skrive en egen låt med vers, refreng og hook",
     "sample lyd med lov og mikse med volum, panorering, klang og EQ",
@@ -34,10 +34,10 @@ plan("musikk", 6, {
   uten: {},
   kap: [
     { navn: "Toner og akkorder", om: "Skalaer, avstander mellom toner og koden bak akkordene.", tegn: ["musikk", "sanger"], ferd: { "mu6-skalaer": "KM13723", "mu6-intervaller": "KM13723", "mu6-besifring": "KM13723" } },
-    { navn: "I bandet", om: "Bass, groove, roller og sang som holder sammen.", tegn: ["musikk", "instrumenter", "sanger"], ferd: { "mu6-bass": "KM13723", "mu6-groove": "KM13721 KM13723", "mu6-band": "KM13723", "mu6-sang": "KM13721 KM13723" } },
+    { navn: "I bandet", om: "Bass, groove, roller og sang som holder sammen.", tegn: ["musikk", "instrumenter", "musikkliv", "sanger"], ferd: { "mu6-bass": "KM13723", "mu6-groove": "KM13721 KM13723", "mu6-band": "KM13723", "mu6-sang": "KM13721 KM13723" } },
     { navn: "Skap noe selv", om: "Kroppsrytmer, improvisasjon, egne låter og en logg som gjør deg bedre.", tegn: ["musikk", "musikkliv", "sanger"], ferd: { "mu6-kroppsrytme": "KM13722", "mu6-improvisasjon": "KM13722", "mu6-laatskriving": "KM13722 KM13728", "mu6-prosess": "KM13729" } },
-    { navn: "I studio", om: "Klipp ut lyd, bygg noe nytt, og finn balansen.", tegn: ["musikk", "musikkliv", "sanger"], ferd: { "mu6-sampling": "KM13728 KM13725", "mu6-miks": "KM13728" } },
-    { navn: "Musikken som formet vår", om: "Fra Chopin til Chuck Berry, og sporene vi hører i dag.", tegn: ["musikk", "instrumenter", "musikkliv", "sanger"], ferd: { "mu6-romantikk": "KM13725", "mu6-jazz": "KM13725 KM13721", "mu6-rock": "KM13725 KM13721" } },
+    { navn: "I studio", om: "Klipp ut lyd, bygg noe nytt, og finn balansen.", tegn: ["musikk", "instrumenter", "musikkliv"], ferd: { "mu6-sampling": "KM13728 KM13725", "mu6-miks": "KM13728" } },
+    { navn: "Musikken som formet vår", om: "Fra Chopin til Chuck Berry, og sporene vi hører i dag.", tegn: ["musikk", "musikkliv"], ferd: { "mu6-romantikk": "KM13725", "mu6-jazz": "KM13725 KM13721", "mu6-rock": "KM13725 KM13721" } },
     { navn: "Dans, verden og roller", om: "Swing og salsa, skeive takter, og hvem som får hvilke roller.", tegn: ["musikk", "instrumenter", "musikkliv", "sanger"], ferd: { "mu6-danser": "KM13721", "mu6-verden": "KM13721", "mu6-stereotypier": "KM13727", "mu6-video": "KM13727" } }
   ]
 });

@@ -371,4 +371,138 @@ Tunge riff med vreng # heavy metal`),
     J: (n, r) => { const [a, b] = r.av(UKTRYKK), sn = r.sjanse(.5), l = sn ? [b, a] : [a, b], sp = { "Visesang": ["Hvilken lyd passer best til et sted der alle skal høre **hvert ord** i teksten?", "Ingen trommer og ingen vreng gir plass til ordene."], "Reggae": ["I hvilken lyd ligger gitaren på **«og»-ene**?", "Korte hogg mellom slagene er kjennetegnet på reggae."], "Disko": ["I hvilken lyd slår stortromma på **alle fire slag**?", "Det jevne dunket holder hele dansegulvet samlet."], "Heavy metal": ["I hvilken lyd spiller gitar og bass **det samme riffet**?", "Når bassen dobler gitaren, blir riffet tungt og mørkt."] }, v = r.av([a, b].filter(x => sp[x])); return { type: "valg", sp: sp[v][0], hor: l.map(ungLyd), hornavn: LYD12, hortekst: l.map((x, i) => `Lyd ${i + 1}: ${UNG8[x][1]}`).join("\n"), valg: LYD12, svar: LYD12[l.indexOf(v)], hint: "Hør hele den ene først. Skriv ned ett ord om trommene og ett om gitaren.", losning: `Det er **${LYD12[l.indexOf(v)]}**, ${stor1(v) === "Visesang" ? "visesangen" : v.toLowerCase()}. ${sp[v][1]}` }; }
   })
 });
+
+/* ---------- Dans gjennom hundre år ---------- */
+const DANSL = {
+  "Vals": [() => F.sangstykke("vals_maalselv", { takter: [1, 8] }), "En fele spiller i jevn tretakt: ett tungt slag og to lette."],
+  "Reinlender": [() => F.sangstykke("reinlender", { takter: [1, 4] }), "En fele spiller i rolig totakt. Slagene er tunge, med mange korte toner på hvert slag."],
+  "Swing": [() => F.sangstykke("groove_swing", { gj: 4 }), "Kontrabassen går ett steg på hvert slag, og cymbalen spiller lang–kort, lang–kort. Firetakt i rask fart."],
+  "Salsa": [() => F.sangstykke("groove_salsa", { gj: 4 }), "Claves, congas, kubjelle og maracas spiller hver sin rytme oppå hverandre i firetakt."],
+  "Hiphopdans": [() => F.sangstykke("groove_hiphop", { gj: 4 }), "En tung beat i firetakt med synthbass. Rundt 88 slag i minuttet, og skarptromme på 2 og 4."],
+  "Diskodans": [() => F.sangstykke("groove_disco", { gj: 4 }), "Stortromme på alle fire slagene, åpen hi-hat imellom og en bass som hopper i oktaver."]
+};
+const DTRINN = {   // steg: [navn, rytme over én runde, takt, slag i minuttet, forklaring]
+  salsa: ["salsa", "x x x r x x x r", "4/4", [84, 92, 100], "Tell 1, 2, 3 – 5, 6, 7. Føttene hviler på 4 og 8."],
+  chacha: ["cha-cha-cha", "x x x x:.5 x:.5 x x x x:.5 x:.5", "4/4", [84, 92, 100], "Tell 1, 2, 3, 4 og. De raske stegene er «4 og 1»: cha-cha-cha."],
+  reinlender: ["reinlender", "x x x r x x x r", "4/4", [100, 108, 116], "Tre steg og en liten svikt: V-H-V-svikt, H-V-H-svikt."],
+  swing: ["swing på seks tellinger", "x r x r x x x r x r x x", "6/4", [112, 120, 126], "Side på 1, side på 3, bak på 5 og på plass på 6."],
+  vals: ["vals", "x x x x x x", "3/4", [96, 104, 112], "Ett steg på hvert slag, og litt mer tyngde på eneren."]
+};
+const POSN = k => F.POSITURER[k][0], ATTE = ["svikt", "hopp", "kruk", "snurr", "klapp", "tramp", "armer_opp", "bue", "strekk", "lav", "steg", "spark"];
+const daQ = lesQ(`
+12 # Hva er en **pardans**? # En dans der to holder i hverandre # En dans med to forskjellige sko|En dans som varer i to minutter|En dans som bare søsken danser # Vals, swing og salsa er pardanser. # Hvor mange er et par?
+12 # Hvilken dans er kjent for **hallingkast**, der man sparker ned en hatt? # Halling # Vals|Salsa|Linjedans # Hatten henger på en stang. Alle kan danse halling, og mange gjør det alene. # Svaret ligger i ordet.
+12 # Hvor vokste **breaking** fram? # I Bronx i New York # I Wien|På Røros|I Havana # Danserne viste seg fram når trommebruddet, «breaket», kom. Derav navnet. # Samme sted som hiphopen.
+12 # Hvor mange tellinger er det i en **åtter**? # 8 # 2|5|12 # Dansere teller til åtte. Det er to takter i 4/4. # Svaret ligger i ordet.
+12 # Hva kalles en planlagt dans, laget trinn for trinn? # Koreografi # Improvisasjon|Backbeat|Partitur # Improviserer du, finner du på trinnene mens du danser. # Ordet kommer fra gresk og betyr omtrent «danseskrift».
+123 # Hvem skapte **lindy hop** i New York i slutten av 1920-årene? # Svarte ungdommer i Harlem # Dansere ved det russiske hoffet|Bønder i Hallingdal|En ballettlærer i Paris # Dansen vokste fram til storbandjazz på steder som Savoy Ballroom. # Hvem bodde i bydelen Harlem?
+123 # Hva er en **freeze** i breaking? # Å stoppe helt i en stilling # Å danse på is|Å spole musikken tilbake|Å bytte partner # Stillingen skal treffe et slag i musikken. # Hva betyr ordet på norsk?
+123 # Hva skal du gjøre før du danser tett med noen? # Spørre, og ta et nei på en fin måte # Begynne, og se om det går bra|Vente til hen er alene|Spørre vennene til hen # Alle bestemmer over sin egen kropp, også midt i en dans. # Hvem bestemmer over kroppen din?
+234 # Da **valsen** kom til Europas dansesaler rundt 1800, ble mange sjokkert. Hvorfor? # Paret holdt tett rundt hverandre # Musikken var uten melodi|Bare barn fikk danse|Man danset uten sko # I eldre selskapsdanser holdt man bare i hendene. The Times kalte valsen uanstendig i 1816. # Hvor står de to danserne?
+234 # På **Savoy Ballroom** i Harlem danset svarte og hvite på samme gulv fra 1926. Hvorfor var det spesielt? # De fleste dansesteder skilte folk etter hudfarge # Harlem hadde ingen andre dansegulv|Dans var forbudt i New York|Bare orkesteret fikk danse # Raseskillet preget USA. På Savoy var det dansen som telte. # Hva var vanlig andre steder i USA da?
+234 # **Twisten** ble en verdensmote rundt 1960. Hva var nytt? # Man danset sammen uten å holde i hverandre # Man danset med langsomme steg i ring|Man måtte ha gått på kurs|Man danset bare til fele # Ingen trengte å føre eller følge, og ingen trengte partner. Mange voksne syntes det så rart ut. # Hvor var hendene?
+234 # Hvorfor kan en **gangar** og en **linjedans** begge kalles sosiale danser? # De er laget for at folk skal danse sammen # De har de samme trinnene|De kommer fra samme land|De må ha dommere # Sosial dans handler om fellesskap. Scenedans er laget for å bli sett på. # Hvem er dansen til for?
+234 # I hvilken del av breaking brukes hender og føtter på gulvet i raske mønstre? # Footwork # Toprock|Freeze|Battle # Toprock er stående, power moves er rotasjoner, og freeze er en stopp. # Hvilken del av kroppen har gitt navn til den?
+345 # I 1902 begynte **Hulda Garborg** å lage danser til norske folkeviser med steg fra Færøyene. Hva passer det sammen med i tiden? # Norge ville vise sin egen kultur før 1905 # Norge ble okkupert av Tyskland|Rocken kom til Oslo|Plateselskapene trengte dansemusikk # Unionen med Sverige ble oppløst tre år senere. Songdansen var ny, men mange trodde den var eldgammel. # Hva skjedde i Norge i 1905?
+345 # Breaking var med i **OL i Paris i 2024**. Hva var mange i miljøet uenige om? # Om en kultur fra gata kan måles med poeng # Om det skulle spilles musikk til|Om dansere kan være over 18 år|Om gulvet skulle være av is # Noen var stolte, og andre var redde for at improvisasjon og fellesskap skulle bli borte. Gullet gikk til Ami og Phil Wizard. # Hva må en idrett ha som en fest ikke trenger?
+345 # Hvorfor har mange danser fra ulike land **røtter i Vest-Afrika**? # Slavebundne og etterkommerne deres tok rytme og bevegelse med seg # Alle dansekurs begynte der|Dansene er hentet fra samme film|Der ble notene funnet opp # Lindy hop, samba, salsa og hiphopdans har alle slike røtter, blandet med mye annet. # Hvordan kom folk derfra til Amerika?
+345 # Hva kan dans fortelle om et samfunn? # Hvem som får være sammen, og hvordan # Hvor høye fjellene er|Hvor mange som bor der|Hvilke dyr som finnes # Se på hvem som danser med hvem, hvem som fører, og hvor de får danse. # Tenk på valsen og på Savoy.
+45 # Du vil at publikum skal merke det siste refrenget. Hvilket grep virker sterkest? # Alle går fra kanon til samme bevegelse # Alle fortsetter som før|Alle går ut av scenen før det begynner|Alle ser ned i gulvet # Når mange plutselig gjør det samme, blir det tydelig og kraftig. # Hvordan kan dansen forandre seg samtidig med musikken?
+45 # Klassen vil bruke trinn fra **bhangra** i en forestilling. Hva er mest respektfullt? # Lære trinnene av noen som kan dem, og si hvor de er fra # Finne på noe som ser morsomt ut|Si at dere fant dem opp|Bruke dem uten å nevne noe # Bhangra kommer fra Punjab. Mange i Norge kan den. Å lære og nevne kilden er noe annet enn å herme for å le. # Hva ville du ønsket hvis noen brukte noe som betyr mye for familien din?
+45 # Noen sier at tradisjonsdans bør danses nøyaktig som før. Hva kan **hallingen** lære oss om det? # Danserne har alltid satt sammen egne trinn # Den har hatt faste trinn siden 1600|Den ble skrevet ned av Grieg|Den danses bare av gamle # I halling velger danseren selv rekkefølgen. Fornying er en del av tradisjonen, slik det også er i breaking. # Hvem bestemmer rekkefølgen i en halling?`);
+const daP = lesP(`
+12 # Vals går i tretakt. # Vals går i firetakt.
+12 # En åtter er to takter i 4/4. # En åtter er åtte takter i 4/4.
+12 # Lindy hop danses til swingjazz. # Lindy hop danses til hardingfele.
+123 # I linjedans gjør alle de samme trinnene. # I linjedans må alle ha en fast partner.
+123 # I pardans kan hvem som helst føre. # I pardans må den høyeste alltid føre.
+123 # Oppvarming gjør det lettere å unngå skader. # Oppvarming trengs bare før turn.
+234 # Valsen ble først sett på som upassende av mange. # Valsen ble straks sett på som den fineste kirkedansen.
+234 # I salsa står føttene stille på 4 og 8. # I salsa tar man alltid åtte like steg på åtte slag.
+234 # Songdansen slik vi kjenner den, ble laget rundt 1902. # Songdansen er danset likt siden vikingtiden.
+234 # Halling og breaking har begge dansere som utfordrer hverandre. # I halling og breaking er det forbudt å finne på egne trinn.
+345 # Dans kan vise hvem som har makt i et samfunn. # Dans har ingenting med samfunnet å gjøre.
+345 # En koreografi kan være beskyttet av åndsverkloven. # Koreografier kan aldri være beskyttet av loven.
+345 # Improviserte danser bygger på trinn man har øvd på. # Improviserte danser krever ingen øving.
+45 # Samme bevegelse kan få ny mening når tempoet endres. # En bevegelse betyr alltid det samme, uansett tempo.`);
+const daK = kurvene(["To og to", "I ring eller på rekke", "Mest alene"], `
+0 # Vals # Paret snurrer rundt hverandre mens de går rundt i salen.
+0 # Reinlender # To og to, først side ved side og så rundt.
+0 # Lindy hop # Et par som både holder i hverandre og slipper for å improvisere.
+0 # Salsa # Én fører og én følger. Rollene kan byttes.
+0 # Springar # To og to etter hverandre rundt gulvet.
+0 # Polka # Et par som danser raskt rundt.
+0 # Tango # Tett pardans fra Buenos Aires og Montevideo. # 345
+1 # Færøydans # Alle holder hverandre i hendene og synger. # 12345
+1 # Linjedans # Alle står på rekker og ser samme vei.
+1 # Dabke # Danserne holder hender på en rekke, og den første leder. # 2345
+1 # Hora # En ringdans med armene på skuldrene til hverandre. # 2345
+1 # Songdans # Ring med færøysteg til norske viser. # 2345
+2 # Halling # Danseren viser spenst og kast, som regel alene.
+2 # Breaking # Én om gangen går inn i ringen og svarer den forrige.
+2 # Twist # Man står ansikt til ansikt, men ingen holder i hverandre. # 345
+2 # Steppdans # Danseren lager rytmen med skoene sine. # 345`, { sp: "Hvordan står danserne som regel?", en: t => `Hvordan danses **${/^(Lindy|Færøy|Hora|Dabke)/.test(t) ? t.toLowerCase() : t.toLowerCase()}** som regel?`, alle: k => k[0] === "T" ? "Hvilke danser danses **to og to**?" : k[0] === "I" ? "Hvilke danser danses **i ring eller på rekke**?" : "Hvilke danser danses **mest alene**?", hint: "Se for deg gulvet ovenfra. Hvem holder i hvem?" });
+const daB = begreper(`
+koreografi # planlagt dans med faste trinn
+improvisasjon # å finne på trinnene mens man danser
+åtter # åtte tellinger, altså to takter i 4/4
+unisont # alle gjør det samme samtidig
+kanon # samme bevegelser, men gruppene starter etter hverandre
+svikt # knærne bøyes og strekkes i takt
+føre # å foreslå retning og trinn i en pardans
+battle # dansere svarer hverandre etter tur # 2345
+toprock # stående trinn i breaking # 2345
+nivå # hvor høyt eller lavt i rommet man danser
+formasjon # hvordan danserne står i forhold til hverandre # 2345
+sosial dans # dans der alle kan være med # 345
+scenedans # dans laget for å bli sett på # 345`);
+const daR = rekkene(`
+123 # Slik lærer du et nytt trinn. Sett i rekkefølge. # se trinnet mens noen viser det|gå det sakte uten musikk|tell høyt mens du går|dans det til rolig musikk|dans det i full fart # Farten kommer sist. # Langsomt og riktig først. Musikken kommer inn når føttene kan veien.
+234 # Sett dansene i rekkefølge etter når de ble moderne. # vals|lindy hop|twist|breaking # Den eldste kom rundt 1800, den yngste på 1970-tallet. # Vals rundt 1800, lindy hop rundt 1928, twist rundt 1960 og breaking på 1970-tallet.
+234 # Sett delene i breaking slik en runde ofte går. # toprock|footwork|power moves|freeze # Den starter stående og slutter med en stopp. # Stående trinn, så ned på gulvet, så rotasjoner, og til slutt en frossen stilling.
+345 # Slik lager gruppa en koreografi. Sett i rekkefølge. # velg musikk og finn åtterne|hver lager én åtter|sett åtterne sammen|bestem formasjoner|film og rett|vis den fram # Bevegelsene må finnes før dere kan plassere dem i rommet. # Begynn med musikken, for den bestemmer hvor lange delene er.
+345 # Slik gikk det med mange danser. Sett i rekkefølge. # Ungdom finner på dansen på et sted for seg selv|Voksne synes den er upassende|Danseskoler lager regler for den|Den danses i bryllup av alle # Tenk på valsen. # Valsen gikk fra skandale til bryllupsdans. Lignende ting har skjedd med tango og swing.`);
+const daE = egen(`
+4 # Beskriv en åtter du har laget, så nøyaktig at noen andre kan danse den. Bruk tellingene 1–8. # Alle åtte tellingene er med|Jeg sier hvilken fot eller arm|Jeg sier noe om nivå, kraft eller retning # 1–2: stort steg til høyre med høyre fot. 3: klapp høyt over hodet. 4: pause. 5–6: ned på huk med rak rygg. 7: hopp opp med armene ut. 8: frys med blikket mot publikum. Tellingene 1 til 4 er myke, og 5 til 8 er kraftige. # 40 # Hva gjør føttene på 1, 2, 3 …?
+5 # Velg én dans fra 1900-tallet. Forklar hva den kan fortelle om samfunnet den kom fra. # Jeg sier når og hvor dansen kommer fra|Jeg har minst to eksempler på det den viser|Jeg skiller mellom det jeg vet og det jeg tror # Lindy hop vokste fram blant svarte ungdommer i Harlem i slutten av 1920-årene. Mange steder i USA var svarte og hvite skilt, men på Savoy Ballroom danset de på samme gulv. Dansen er full av improvisasjon, og jeg tror det sier noe om frihet i en tid der de unge manglet nettopp det. # 45 # Hvem danset, hvor fikk de danse, og hvem fikk ikke være med?
+5 # En gruppe på fem skal danse sammen. Én sitter i rullestol, og én vil ikke bli tatt på. Lag en plan som gjør at alle kan være med på ordentlig. # Alle har en synlig rolle|Planen bruker rom, nivå og tid|Ingen blir presset # Alle lager sin egen åtter, og vi setter dem sammen. Vi bruker kanon med armer og blikk, slik at alle kan gjøre det samme på sin måte. Hjulene gir fart i store sirkler, og vi andre løper i samme bane. Vi avtaler avstand, så ingen tar på hverandre. På siste åtter gjør alle armbevegelsen unisont. # 45 # Hva kan alle fem gjøre på sin egen måte?`);
+aattende({
+  id: "mu8-dans", navn: "Dans: trinn, frihet og samfunn", ikon: "🕺", kap: "Tradisjon og historie", om: "Finn trinnet i musikken, bygg åttere, og oppdag hvorfor vals, lindy hop og twist en gang sjokkerte.",
+  forklar: () => [
+    { t: "Reis deg. Hør hver lyd, og la føttene finne pulsen.\n\nHvilken får deg til å gynge, og hvilken får deg til å snurre?", f: F.lyder([DANSL.Swing[0](), DANSL.Vals[0]()], { navn: LYD12 }) },
+    { t: "Lyd 1 er swing i **firetakt**. Lyd 2 er vals i **tretakt**. Musikken bestemmer hvor mange steg som får plass.\n\n**Trikset:** finn eneren først, og så trinnet." },
+    { t: "Grunntrinnet i vals: fram, side, samle – bak, side, samle. Eneren er tyngst.\n\nGå ruta fire ganger, og hør så på Lyd 2 en gang til.", f: F.dansetrinn("vals") },
+    { t: "Da valsen kom til dansesalene rundt 1800, ble mange **sjokkert**: Paret holdt tett rundt hverandre! I dag er den bryllupsdans.\n\nDans forteller hvem som får være sammen, og hvordan." },
+    { t: "**Lindy hop** ble skapt av svarte ungdommer i Harlem rundt 1928. På **Savoy Ballroom** danset svarte og hvite på samme gulv, og det var uvanlig i USA.\n\nRundt 1960 kom **twisten**: Man danset sammen uten å holde i hverandre.", f: F.musikktid({ kun: ["swing", "rock", "disko", "hiphop"] }) },
+    { t: "**Halling** og **breaking** ligner mer enn du tror: Danserne viser spenst, utfordrer hverandre og setter sammen egne trinn.", f: kol(F.danser("kruk", { navn: true }), F.danser("spark", { navn: true, hvem: 2 }), F.danser("frys", { navn: true, hvem: 4 })) },
+    { t: "Slik lager du din egen dans: Bygg den av **åttere**. Lag to som er ulike, og prøv **ABAB**.\n\n**Vanlig feil:** å fylle alle tellingene. En pause eller en frys er ofte det publikum husker.", f: F.koreografi(["steg", "steg", "klapp", "frys", "lav", "lav", "hopp", "armer_opp"], { tall: [1, 2, 3, 4, 5, 6, 7, 8] }) },
+    { t: "Din tur: dans åtteren over fire ganger til beaten. Gjør den så **baklengs**, fra 8 til 1.\n\nSpør alltid før du tar på noen. Et nei trenger ingen forklaring.", f: F.lyd(F.sangstykke("groove_hiphop", { gj: 8 }), { t: "Dans" }) }
+  ],
+  rask: raskAv(`
+Går i tretakt # vals
+Kast mot en hatt # halling
+Harlem, slutten av 1920-tallet # lindy hop
+Uten å holde partneren # twist
+Toprock og freeze # breaking
+Åtte tellinger # åtter
+Alle gjør det samme # unisont
+Starter etter hverandre # kanon
+Rekker, uten partner # linjedans
+Kjede med sang # færøydans
+Finne på underveis # improvisere
+Planlagt dans # koreografi`),
+  oppgave: blanding(["QPBKLLTKO", "QPBKLLTRO", "QPKRLTGAOB", "QPKRLTAAGE", "QPKRTAAEB"], {
+    Q: spm(daQ), P: sanne(daP, "Se dansen for deg, og tell."), K: (n, r) => daK[r.av(["s", "f", "v"])](n, r), B: (n, r) => daB[r.av(["p", "o", "h"])](n, r), R: daR, E: daE,
+    // Hvilken dans passer til musikken?
+    L: (n, r) => { const v = r.av(Object.keys(DANSL)), f = Object.keys(DANSL).filter(x => x !== v && !([v, x].includes("Hiphopdans") && [v, x].includes("Diskodans"))); return { type: "valg", sp: "Hvilken dans passer til denne musikken?", hor: DANSL[v][0](), hortekst: DANSL[v][1], svar: v, feil: r.trekk(f, 3), hint: "Tell først: er det tre eller fire slag mellom hver ener? Lytt så etter instrumentene.", losning: `**${v}.** ${DANSL[v][1]}` }; },
+    // Stegrytmen
+    T: (n, r) => { const id = r.av(n < 3 ? ["salsa", "vals", "reinlender"] : ["salsa", "chacha", "swing", "reinlender"]), [navn, m, takt, bpm, ht] = DTRINN[id]; return { type: "taktslag", sp: `Slå rytmen føttene lager i **${navn}**.${n < 3 ? `\n\n${ht}` : ""}`, svar: m, takt, bpm: r.av(bpm), skjul: n === 5, hint: n < 3 ? "Slå bare når en fot settes i gulvet." : ht, losning: `${ht} Slå rytmen med hendene til den sitter, og gå den så med føttene.` }; },
+    // Tall og takter
+    G: (n, r) => { const v = r.hel(0, 3); if (v === 0) { const a = r.av([4, 8, 12, 16, 20, 24, 32]); return { type: "tall", sp: `Et stykke i 4/4 varer i **${a} takter**. Hvor mange **åttere** må dere lage?`, svar: a / 2, enhet: "åttere", hint: "Én åtter er to takter i 4/4.", losning: `${a} : 2 = **${a / 2} åttere**.` }; } if (v === 1) { const bpm = r.av([96, 120, 128, 80]), att = r.av([4, 8, 12]), s = att * 8 * 60 / bpm; return { type: "tall", sp: `Musikken har **${bpm} slag i minuttet**. Dere har laget ${att} åttere. Hvor mange sekunder varer dansen?`, svar: Math.round(s * 10) / 10, enhet: "sekunder", hint: `Finn først antall slag: ${att} · 8.`, losning: `${att} · 8 = ${att * 8} slag. ${att * 8} : ${bpm} · 60 = **${tall(Math.round(s * 10) / 10)} sekunder**.` }; } if (v === 2) { const a = r.av([2, 4]), t = r.av([12, 16, 24, 32]); return { type: "tall", sp: `En vals har ${t} takter. Ruta i grunntrinnet tar to takter. Hvor mange ganger rekker dere rundt ruta?`, svar: t / 2, enhet: "ganger", hint: "Første takt går fram, og andre takt går tilbake.", losning: `${t} : 2 = **${t / 2} ganger**.` }; } const d = r.av([["vals", { slag: 3, svikter: 2 }, "**tre slag** og **to svikter** (en lang og en kort) i hver takt"], ["springar", { slag: 3, svikter: 3 }, "**tre slag** og **én svikt på hvert slag**"], ["reinlender", { slag: 2 }, "**to slag** i hver takt"]]); return { type: "sim", sp: `Velg dansen som har ${d[2]}.`, sim: "svikt", start: { dans: d[0] === "vals" ? "reinlender" : "vals", tempo: 100 }, vis: ["dans"], maal: Object.fromEntries(Object.entries(d[1]).map(([k, x]) => [k, [x, x]])), riktige: { dans: d[0] }, hint: "Følg den gule prikken. Hvor mange ganger går den ned mellom to enere?", losning: `Det er **${F.DANSER[d[0]] ? F.DANSER[d[0]].navn.toLowerCase() : "hallingspringar"}**. Andre bygder kan ha andre svikter i sin springar.` }; },
+    // Hvilket trinn kommer på tellingen?
+    O: (n, r) => { const p = r.trekk(ATTE, 4), i = r.hel(0, 3), v = r.hel(0, 2); if (v === 0) return { type: "valg", sp: `Hva gjør danseren på **${i + 1}**?`, fig: F.koreografi(p, { navn: false, alt: `Fire stillinger på rad: ${p.map((x, j) => `${j + 1} ${F.POSITURER[x][1].split(/[.,]/)[0].toLowerCase()}`).join("; ")}` }), svar: stor1(POSN(p[i])), feil: p.filter((_, j) => j !== i).map(x => stor1(POSN(x))), hint: "Tallet står i sirkelen over figuren.", losning: `På ${i + 1} kommer **${POSN(p[i])}**. ${F.POSITURER[p[i]][1]}` }; if (v === 1) { const k = r.trekk([0, 1, 2, 3], 3), l = [...p]; [l[k[0]], l[k[1]]] = [l[k[1]], l[k[0]]]; return { type: "valg", sp: "Den øverste raden er koreografien. I den nederste har danseren byttet om på to trinn. Hvilke tellinger?", fig: F.koreografi([...p, ...l], { tall: [1, 2, 3, 4, 1, 2, 3, 4] }), svar: og([k[0] + 1, k[1] + 1].sort().map(String)), feil: r.trekk([[1, 2], [1, 3], [1, 4], [2, 3], [2, 4], [3, 4]].filter(x => x.join() !== [k[0] + 1, k[1] + 1].sort().join()), 3).map(x => og(x.map(String))), hint: "Sammenlign rett ned, én telling om gangen.", losning: `På ${og([k[0] + 1, k[1] + 1].sort().map(String))} er **${POSN(p[k[0]])}** og **${POSN(p[k[1]])}** byttet om.` }; } return { type: "rekke", sp: `Sett trinnene i samme rekkefølge som på tegningen.`, fig: F.koreografi(p, { navn: false }), svar: p.map(POSN), hint: "Begynn på 1, der sirkelen er rød.", losning: `${p.map((x, j) => `${j + 1}: ${POSN(x)}`).join(", ")}. Si dem høyt mens du danser.` }; },
+    // Kanon, baklengs og dobbelt tempo
+    A: (n, r) => { const p = r.trekk(ATTE, 4), l = [...p, ...r.trekk(ATTE.filter(x => !p.includes(x)), 4)], v = r.hel(0, 2), fig = F.koreografi(l, { tall: [1, 2, 3, 4, 5, 6, 7, 8] }); if (v === 0) { const ut = r.av([2, 4]), t = r.hel(ut + 1, 8), x = l[t - 1 - ut]; return { type: "valg", sp: `Gruppe 1 danser åtteren på tegningen. Gruppe 2 gjør det samme i **kanon**, men starter ${ut === 2 ? "to" : "fire"} tellinger senere. Hva gjør gruppe 2 på **${t}**?`, fig, svar: stor1(POSN(x)), feil: r.trekk(l.filter(y => y !== x && y !== l[t - 1]), 2).map(y => stor1(POSN(y))).concat(stor1(POSN(l[t - 1]))), hint: `Gruppe 2 ligger ${ut === 2 ? "to" : "fire"} tellinger bak. Hva gjorde gruppe 1 da?`, losning: `Gruppe 2 gjør på ${t} det gruppe 1 gjorde på ${t - ut}: **${POSN(x)}**.` }; } if (v === 1) { const t = r.hel(1, 7), x = l[8 - t]; return { type: "valg", sp: `Dans hele åtteren **baklengs**, slik at 8 kommer først. Hva gjør du på **${t}**?`, fig, svar: stor1(POSN(x)), feil: r.trekk(l.filter(y => y !== x), 3).map(y => stor1(POSN(y))), hint: "Tell fra slutten: 8 blir 1, 7 blir 2, 6 blir 3.", losning: `På ${t} kommer det som sto på ${9 - t}: **${POSN(x)}**.` }; } const t = r.hel(1, 4); return { type: "valg", sp: `Dans åtteren i **dobbelt tempo**, to trinn på hver telling. Hvilke to trinn kommer på **${t}**?`, fig, svar: stor1(`${POSN(l[2 * t - 2])} og ${POSN(l[2 * t - 1])}`), feil: [1, 2, 3, 4].filter(q => q !== t).map(q => stor1(`${POSN(l[2 * q - 2])} og ${POSN(l[2 * q - 1])}`)), hint: "På 1 kommer de to første trinnene. Hva kommer på 2?", losning: `På ${t} kommer trinn ${2 * t - 1} og ${2 * t}. Hele åtteren er ferdig på fire tellinger.` }; }
+  })
+});
 }
