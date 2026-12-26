@@ -314,8 +314,57 @@ F.forsoksgraf({ punkter: [[1, 2.1], [2, 3.9]], feil: 0.3 })        målepunkter 
 - funksjoner: `F.krefter`, `F.fartsgraf`, `F.bro`, `F.termometer`, `F.energiting`, `F.energikjede`, `F.sankey`, `F.maaler`, `F.usikkerhetTall`, `F.usikkerhet`, `F.lineaer`, `F.forsoksgraf` (se forklaringen øverst i filen)
 
 ## instrumenter
-instrumenter.js: under arbeid
-- funksjoner: `F.INSTRUMENTER`, `F.instrumenter`, `F.instrument` (se forklaringen øverst i filen)
+Skolen: instrumentene, folk som spiller, delene deres, stemmen og øret, musikkscener og lydmodeller (musikkfaget)  
+F.instrument("fiolin", { b: 120 })        ett av 96 instrumenter, tegnet i samme stil. navn: true skriver navnet under (navn: "egen tekst" går også),  
+snu: true speiler, skygge: false tar bort skyggen, alt: tekst til skjermlesere (ellers røper den ikke svaret), x og y plasserer det i en annen SVG.  
+F.INSTRUMENTER.fiolin = { navn: "fiolin", art: "en", flertall: "fioliner", familie: "streng", lyd: "…" }  
+De som er tegnet som par eller sett (maracas, pauker, claves …), har også vis: «maracas», som er det som står under.  
+familie: streng, tast, tre, messing, slag, elektro, stemme, blas (munnspill, lur, bukkehorn), annet (munnharpe) og utstyr (bue, mikrofon,  
+metronom, stemmegaffel, notestativ, kapodaster, plekter, hodetelefoner).  
+F.instrumenter("messing") gir nøklene i en familie, F.instrumenter(["tre", "messing"]) i flere, F.instrumenter() alle, F.instrumenter((i, k) => …) det du vil.  
+Alle nøklene i F.mus.INSTRUMENT og F.mus.TROMME virker også her. Æ, ø og å kan skrives som de er («fløyte»).  
+F.spiller("fiolin", { b: 200 })           et menneske som spiller, med riktig holdning og grep. navn: true gir navnet under, snu, alt, x og y som over.  
+F.SPILLERE = { nøkkel: "navn" } viser alle: fiolin hardingfele gitar ukulele elgitar elbass cello blokkfloyte klarinett floyte trompet piano  
+trekkspill munnspill djembe trommesett kor dirigent dj produsent harpe altsaks xylofon.  
+F.dirigent("4/4", { b: 220, anim: true }) slagfiguren for 2/4, 3/4, 4/4 eller 6/8 (seks slag), slik dirigenten selv ser høyre hånd. Med anim: true  
+følger en taktstokk banen, og slag: 0.8 er sekunder per slag. Uten anim står bare banen med tallene (bruk det på papir).  
+F.lydmerke("sterk", { b: 100, navn: true }) dyr som viser hvordan lyden er: sterk svak rask langsom lys mork lang kort myk hard (F.LYDMERKER har navnene).  
+Bilder med deler (F.bilde): fiolin_deler hardingfele_deler gitar_deler ukulele_deler elgitar_deler blokkfloyte_deler klarinett_deler trompet_deler  
+trommesett_deler piano_inni orgel_deler mikrofon_deler stemmen stemmebaand oret_inni orkester band korps storband studio.  
+oret_inni viser hårcellene forstørret; «ore» i kropp.js er det enklere øret. band, korps og storband har mange folk og er tunge (130–210 kB):  
+bruk høyst én av dem på en side.  
+Modeller (F.sim): streng luftrom overtoner ekkotid lydstyrke pianohammer.  
+streng, luftrom, overtoner og pianohammer har en «Hør»-knapp i tegningen, og tonen følger gliderne. Den krever at /musikk/klang.js er lastet.  
+ekkotid er ekkoet i lufta (bildet «ekko» i bolger.js er noe annet). lydstyrke bruker tallene til WHO for voksne og den norske grensen for konserter.  
+Inne i filen: form() er flaten med lys og skygge, ror() et blankt rør, inst(id, …) registrerer et instrument, spiller(id, …) en som spiller.  
+h.lett = 1 eller 2 tegner enklere, til små tegninger og scener med mange folk.
+- `fiolin_deler` Fiolinen: snegle (sneglen), skruer (stemmeskruene), gripebrett (gripebrettet), fhull (f-hullene), hake (hakebrettet), strenger (strengene), kropp (kroppen), stol (stolen), holder (strengeholderen), bue (buen), bust (hestehårene)
+- `hardingfele_deler` Hardingfela: hode (løvehodet), skruer (stemmeskruene), brett (gripebrettet), spille (spillestrengene), under (understrengene), rosing (rosingen), fhull (f-hullene), stol (stolen), hake (hakebrettet)
+- `gitar_deler` Gitaren: hode (hodet), skruer (stemmeskruene), sadel (sadelen), baand (båndene), hals (halsen), strenger (strengene), hull (lydhullet), kropp (kroppen), stol (stolen)
+- `ukulele_deler` Ukulelen: hode (hodet), skruer (stemmeskruene), hals (halsen), baand (båndene), strenger (strengene), hull (lydhullet), kropp (kroppen), stol (stolen)
+- `elgitar_deler` Elgitaren: hode (hodet), skruer (stemmeskruene), hals (halsen), kropp (kroppen), pickup (pickupene), strenger (strengene), stol (stolen), arm (svingarmen), knott (volum og tone), uttak (kontakten)
+- `blokkfloyte_deler` Blokkfløyta: munn (munnstykket), labium (vinduet), hull (fingerhullene), dobbel (dobbelthullene), fot (foten), hode (hodet), midt (midtstykket), tommel (tommelhullet)
+- `klarinett_deler` Klarinetten: munn (munnstykket), flis (flisa), klemme (klemma), tonne (tønna), over (overstykket), hull (fingerhullene), klaff (klaffene), under (understykket), klokke (klokka)
+- `trompet_deler` Trompeten: munn (munnstykket), ror (munnrøret), knapp (ventilknappene), ventil (ventilene), stemme (stemmebøylen), vann (vannklaffen), klokke (klokka)
+- `trommesett_deler` Trommesettet: ride (ridecymbalen), crash (crashcymbalen), tam1 (mellomtammen), tam2 (lilletammen), hihat (hi-haten), gulv (gulvtammen), bass (basstromma), skarp (skarptromma)
+- `piano_inni` Inni et flygel: tangent (tangenten), hammer (hammeren), streng (strengen), demper (demperen)
+- `mikrofon_deler` Inni en dynamisk mikrofon: gitter (gitteret), membran (membranen), spole (spolen), magnet (magneten), skaft (håndtaket), kabel (kabelen)
+- `orgel_deler` Orgelet: piper (pipene), vindlade (vindladen), belg (belgen), kanal (vindkanalen), manual (manualene), register (registrene), pedal (pedalene)
+- `stemmen` Slik lager kroppen stemmen: nese (nesehulen), munn (munnhulen), tunge (tunga), svelg (svelget), lokk (strupelokket), baand (stemmebåndene), ror (luftrøret), lunger (lungene), gulv (mellomgulvet)
+- `stemmebaand` Stemmebåndene sett ovenfra: baand (stemmebåndene), spalte (åpningen), lukket (lukket), lokk (strupelokket), brusk (bruskene)
+- `oret_inni` Slik hører vi: ytre (det ytre øret), hinne (trommehinna), bein (øreknoklene), snegle (sneglehuset), haar (hårcellene), nerve (hørselsnerven)
+- `band` Et band på scenen: vokal (vokalisten), gitar (gitaristen), bass (bassisten), trommer (trommeslageren), tast (tangentspilleren), monitor (monitoren), pa (PA-anlegget)
+- `korps` Et korps: major (tambourmajoren), fane (fanen), tre (treblåserne), messing (messingblåserne), slag (slagverkerne)
+- `storband` Et storband: trompeter (trompetene), tromboner (trombonene), sakser (saksofonene), piano (pianoet), bass (bassen), trommer (trommene), gitar (gitaren)
+- `orkester` Symfoniorkesteret sett ovenfra: dirigent (dirigenten), fiolin1 (1. fioliner), fiolin2 (2. fioliner), bratsj (bratsjer), cello (celloer), bass (kontrabasser), tre (treblåsere), horn (valthorn), messing (trompeter, tromboner og tuba), slag (pauker og slagverk), harpe (harpe)
+- `studio` Et lydstudio: rom (opptaksrommet), mik (mikrofonen), filter (popfilteret), tlf (hodetelefonene), monitor (studiohøyttalerne), daw (musikkprogrammet), miks (miksepulten), tekniker (lydteknikeren)
+- modell `pianohammer` Slik lager flygelet lyd. Stilles: u = Tangenten 0–100 % ned. Tall: trykk, tone. Kan spilles av
+- modell `streng` Strengen. Stilles: lengde = Lengde 30–100 cm, tykk = Tykkelse 0.3–1 mm, kraft = Stramming 20–120 N. Tall: hz, lengde, tykk, kraft. Kan spilles av
+- modell `luftrom` Lufta i fløyta. Stilles: lengde = Lengden på røret 20–60 cm, hull = Åpne hull 0–6. Tall: hz, lengde, hull, luft. Kan spilles av
+- modell `overtoner` Grunntone og overtoner. Stilles: d1 = Grunntonen 0–100 %, d2 = 1. overtone 0–100 %, d3 = 2. overtone 0–100 %, d4 = 3. overtone 0–100 %, d5 = 4. overtone 0–100 %. Tall: antall, d1, d2, d3, d4, d5. Kan spilles av
+- modell `ekkotid` Ekko. Stilles: avstand = Avstand til fjellveggen 10–340 m. Tall: tid, avstand. Kan spilles av
+- modell `lydstyrke` Hvor sterk er lyden?. Stilles: lyd = Lyden hvisk/prat/klokke/rop/mc/foner/oret/sirene/bor. Tall: db. Kan spilles av
+- funksjoner: `F.INSTRUMENTER`, `F.instrumenter`, `F.instrument`, `F.SPILLERE`, `F.spiller`, `F.dirigent`, `F.LYDMERKER`, `F.lydmerke` (se forklaringen øverst i filen)
 
 ## jord
 Stjernereisen: jorda – vann, vær, årstider, geologi, kretsløp, klima, energi og miljø (js/bilde.js forklarer hvordan bildene er laget)  
@@ -830,11 +879,76 @@ Oppgavetyper (i tillegg til de vanlige): klaviatur, notelinje, taktslag og tromm
 - funksjoner: `F.noter`, `F.rytme`, `F.lyd`, `F.lyder`, `F.hor`, `F.klaver`, `F.grep`, `F.flotegrep`, `F.trommer`, `F.trommemaskin`, `F.melodibrett`, `F.mikser`, `F.lydbord`, `F.bolge`, `F.tonelab`, `F.notekode`, `F.tonehoyde`, `F.mus` (se forklaringen øverst i filen)
 
 ## musikkliv
-
+Musikkliv: dans, kroppsrytme, musikkhistorien, Norge og Sápmi, verden, å lage og dele musikk  
+DANS  
+F.danser("svikt", { navn: true })            én dansepositur (id-ene i F.POSITURER). F.koreografi(["klar", "svikt", "snurr"], { takt: "4/4" })   positurer på rad med tellingen under  
+F.dansetrinn("vals", { rolle: "forer" })     golvkart med nummererte fotspor. V og H = venstre og høyre. Dansene står i F.DANSER (id, navn, takt, roller).  
+rolle: "forer" | "folger", del: [1, 2] bare noen av delene, kort: true uten tekst, tittel: false, om: false, b: bredde. Alle dansene er enkle grunntrinn; mange har lokale varianter  
+KROPP OG RYTME  
+F.kropp("klapp", { navn: true })             klapp, lår, tramp, knips, bryst (F.KROPPSLYDER). F.kroppsrytme("t t k . | l l k .", { puls: 2, navn: true })   puls = ruter i hvert slag; t tramp, k klapp, l lår, n knips, b bryst, . pause, ? tom rute, | ny linje  
+HISTORIE  
+F.musikktid({ fra: "barokk", til: "romantikk" })   tidslinje med små bilder og år. Eller { kun: ["barokk", "jazz"], merk: "jazz", utennavn: true, utenaar: true, per: 3 }. Id-ene står i F.MUSIKKTIDER  
+FORM OG MELODI  
+F.formkart(["A", "A", "B", "A"], { navn: { A: "vers", B: "refreng" } })   også ["intro", "vers", "refreng"], takter: [8, 8, 8, 8] (bredde), spor: 2 (spørsmålstegn på nr. 2, telles fra 0), merk: 1  
+F.kurve("C4 D4 E4:2 r:1 G4", { navn: true })       melodien som en linje, skrevet som i F.noter eller «c d e». merk: "topp" | "bunn" | [1, 2], til: "…" (en melodi til, stiplet), akse: false, stolper: false  
+BILDER   F.bilde("jazz1920", { navn: true, utforsk: true … })  
+Historie: steinalderfloyte antikkmusikk gregoriansk middelalderspill renessansemusikk barokkmusikk klassisisme romantikk romantikkorkester nasjonalromantikk jazz1920 swingband blues rocknroll pop1960 disco punk hiphop elektronisk popstudio  
+Norge og Sápmi: spelemann kveding samisk_konsert lavvo_joik julebukk stjernespill syttendemai_korps lur_fjell  
+Verden: verden_vestafrika verden_zimbabwe verden_indonesia verden_india verden_japan verden_brasil verden_trinidad verden_mexico verden_klezmer verden_flamenco verden_midtosten verden_skottland  
+Å lage og dele: daw lydkort midi lytteskjema tonekurve konsert oving penger_musikk horselvern  
+MODELLER   F.sim("svikt", { dans: "vals" })   vals, springar (= hallingspringar), reinlender.   F.sim("strommepenger", { ada: 10, bo: 90, maate: "samlet" })   samlet = én felles pott, bruker = hver lytter for seg
 - `steinalderfloyte` Musikk i steinalderen: floyte (beinfløyte), hull (fingerhull), maleri (hulemalerier), baal (bål), klapp (klapping), klaer (skinnklær)
 - `antikkmusikk` Musikk i det gamle Hellas: lyre (lyre), aulos (aulos), tilhorer (sanger), soyle (søyle), stol (krakk)
 - `gregoriansk` Sang i klosteret: munker (munker som synger), noter (neumer), bok (sangbok), bue (hvelving), lys (stearinlys)
-- funksjoner: `F.POSITURER`, `F.danser`, `F.koreografi`, `F.DANSER`, `F.dansetrinn`, `F.kropp`, `F.KROPPSLYDER`, `F.kroppsrytme`, `F._folk` (se forklaringen øverst i filen)
+- `middelalderspill` Spillemenn på torget i middelalderen: fidel (fidel), tromme (enhåndsfløyte og tromme), dreielire (dreielire), dans (folk som danser), penger (hatt til penger)
+- `renessansemusikk` Musikk i renessansen: lutt (lutt), gambe (gambe), kor (sangere), noter (stemmebøker), krage (pipekrage)
+- `barokkmusikk` Konsert på slottet i barokken: cembalo (cembalo), stryk (fioliner), cello (cello), orgel (orgel), parykk (parykk)
+- `klassisisme` Strykekvartett i klassisismen: fiolin1 (førstefiolin), fiolin2 (andrefiolin), bratsj (bratsj), cello (cello), noter (notestativer)
+- `romantikk` Musikk hjemme i romantikken: flygel (flygel), pianist (pianist), sanger (sanger), tilhorere (gjester), maleri (naturmaleri)
+- `romantikkorkester` Stort orkester i romantikken: dirigent (dirigent), strykere (strykere), tre (treblåsere), messing (messingblåsere), pauker (pauker), harpe (harpe)
+- `nasjonalromantikk` Folkemusikken inn i konsertsalen: fele (hardingfele), komponist (komponist), noter (noter), fjell (fjell og fjord), dans (dansere)
+- `jazz1920` Jazz i New Orleans rundt 1920: kornett (trompet eller kornett), klarinett (klarinett), trombone (trombone), banjo (banjo), tromme (trommer)
+- `swingband` Storband og swing på 1930-tallet: saks (saksofoner), trombone (tromboner), trompet (trompeter), komp (komp), sanger (sanger), dans (dansepar)
+- `blues` Blues på verandaen: gitar (gitar), sang (sanger), munnspill (munnspill), veranda (veranda), jorde (bomullsåker)
+- `rocknroll` Rock ’n’ roll på 1950-tallet: gitar (elgitar), bass (kontrabass), jukeboks (jukeboks), dans (ungdommer som danser), tromme (trommer)
+- `pop1960` Pop og rock på 1960-tallet: bass (elbass), tromme (trommesett), gitar (elgitar), sang (to som synger), forsterker (forsterker), fans (fans)
+- `disco` Disko på 1970-tallet: kule (diskokule), dj (DJ), dansere (dansere), klaer (glitter og vide bukser), golv (dansegulv med lys)
+- `punk` Punk på 1970-tallet: hanekam (hanekam), gitar (elgitar), bass (elbass), tromme (trommer), jakke (skinnjakke med nagler), plakat (hjemmelaget plakat)
+- `hiphop` Hiphop i Bronx på 1970-tallet: dj (DJ), platespillere (to platespillere og mikser), mc (MC), breaking (breaking), graffiti (graffiti), hoyttaler (høyttalere)
+- `elektronisk` Elektronisk musikk: synth (synthesizer), trommemaskin (trommemaskin), modul (modulsynth), musiker (musikere), lys (lydbølger)
+- `popstudio` Å lage pop på 2020-tallet: pc (musikkprogram), produsent (produsent), artist (artist), mikrofon (studiomikrofon), keyboard (MIDI-keyboard), skum (lyddempende plater)
+- `spelemann` Spelemann med hardingfele: fele (hardingfele), understrenger (understrenger), bue (bue), tramp (tramp), bunad (bunad)
+- `kveding` Kveding: kveder (kveder), ung (ung kveder), lyttere (lyttere), krull (krull)
+- `samisk_konsert` Samisk konsert: artist (artist som joiker), kofte (kofte (gákti)), gitar (elgitar), tangent (synthesizer), tromme (trommer), publikum (publikum)
+- `lavvo_joik` Joik ved bålet: lavvo (lavvo), joiker (en som joiker), svarer (en som er med), baal (bål), lys (nordlys)
+- `julebukk` Julebukk i romjula: doer (døra åpnes), maske (maske), bukk (bukkehode på stang), sang (julesang), godt (noe godt)
+- `stjernespill` Stjernespill: stjerne (stjernen), konger (de tre kongene), skjorter (hvite skjorter), sang (sangen), sno (snøen)
+- `syttendemai_korps` Skolekorps på 17. mai: drill (tamburmajor), trompet (trompet), klarinett (klarinett), tuba (tuba), tromme (skarptromme), stor (stortromme)
+- `lur_fjell` Lur og kulokk på setra: lur (lur), budeie (budeie), kulokk (kulokk), kyr (kyr), seter (seter)
+- `verden_vestafrika` Djembe og balafon i Vest-Afrika: djembe (djembe), balafon (balafon), kalebasser (kalebasser), dans (dans), baobab (baobabtre)
+- `verden_zimbabwe` Mbira i Zimbabwe: mbira (mbira), kalebass (kalebass), hosho (hosho), tunger (metalltunger), korker (skjell eller korker)
+- `verden_indonesia` Gamelan i Indonesia: gong (stor gong), bonang (bonang), saron (saron), kendang (kendang), drakt (batikk)
+- `verden_india` Sitar og tabla i India: sitar (sitar), tabla (tabla), tanpura (tanpura), teppe (scene med teppe)
+- `verden_japan` Taiko i Japan: odaiko (stor taiko), taiko (taiko), bachi (trommestikker (bachi)), happi (happi)
+- `verden_brasil` Samba i Brasil: surdo (surdo), tamborim (tamborim), agogo (agogô), dans (sambadans), gate (karneval)
+- `verden_trinidad` Steelband på Trinidad: tenor (tenorpanne), bass (basspanner), toner (hver bulk er en tone), stikker (stikker med gummi)
+- `verden_mexico` Mariachi i Mexico: trompet (trompet), fiolin (fiolin), vihuela (vihuela), guitarron (guitarrón), drakt (charrodrakt)
+- `verden_klezmer` Klezmer: klarinett (klarinett), fiolin (fiolin), trekkspill (trekkspill), bass (kontrabass), fest (bryllupsfest)
+- `verden_flamenco` Flamenco i Spania: sang (sanger), gitar (gitar), cajon (cajón), dans (danser), palmas (klapping)
+- `verden_midtosten` Oud og darbuka i Midtøsten: oud (oud), darbuka (darbuka), riqq (riqq), sang (sanger), gitter (utskåret treverk)
+- `verden_skottland` Sekkepipe i Skottland: sekk (sekken), borduner (tre bordunpiper), spillepipe (spillepipe), kilt (kilt), tromme (skarptromme)
+- `daw` Skjermen i et musikkprogram: knapper (avspillingsknapper), spor (spor), klipp (lydklipp), midi (MIDI-klipp), hode (avspillingshode), mikser (mikser)
+- `lydkort` Fra mikrofon til høyttaler: mikrofon (mikrofon), lydkort (lydkort), pc (datamaskin), hoyttaler (høyttaler), bolge (jevn bølge), tall (måling for måling)
+- `midi` MIDI: keyboard og pianorull: rull (pianorull), note (én tone), styrke (anslagsstyrke), keyboard (MIDI-keyboard), tangent (tangent som holdes nede)
+- `oving` En gruppe som øver sammen: tangenter (keyboard), bass (bass), sang (sanger), ukulele (ukulele), tromme (tromme), form (formen på veggen)
+- `konsert` Konsert: scene (scene), lys (lys), hoyttalere (høyttalere), publikum (publikum), lydbord (lydbord), utgang (rømningsvei)
+- `penger_musikk` Hvem får betalt når en låt strømmes?: lytter (lytter), tjeneste (strømme- tjeneste), selskap (plateselskap), artist (artist), tono (TONO og forlag), skriver (låtskriver)
+- `horselvern` Ta vare på hørselen: oreklokker (øreklokker), orepropper (ørepropper), volum (ikke for høyt), pause (pauser)
+- `lytteskjema` Et skjema til å lytte med: instrument (instrumenter), tempo (tempo), styrke (styrke), stemning (stemning), form (form)
+- `tonekurve` En melodi tegnet som en linje: trinn (trinn oppover), sprang (sprang), topp (toppunkt), lik (samme tone to ganger), ned (nedover), slutt (hvile)
+- modell `svikt` Svikt: kroppen går ned og opp i takt. Stilles: dans = Dans vals/springar/reinlender, tempo = Tempo 60–150 slag i minuttet. Tall: slag, svikter. Kan spilles av
+- modell `strommepenger` To måter å dele strømmepengene på (oppdiktet eksempel). Stilles: ada = Ada spiller artist X 5–100 ganger, bo = Bo spiller artist Y 5–100 ganger, maate = Fordeling samlet/bruker. Tall: x, y, n
+- funksjoner: `F.POSITURER`, `F.danser`, `F.koreografi`, `F.DANSER`, `F.dansetrinn`, `F.kropp`, `F.KROPPSLYDER`, `F.kroppsrytme`, `F.MUSIKKTIDER`, `F.musikktid`, `F.formkart`, `F.kurve` (se forklaringen øverst i filen)
 
 ## natur
 Stjernereisen: planter, sopp, leveområder, næringskjeder, økologi og evolusjon (js/bilde.js og js/sim.js forklarer hvordan bilder og modeller er laget)  
@@ -967,6 +1081,24 @@ F.lyskurve({ dybde: 1, periode: 4, dager: 14, forste: 1.6 })    lyskurven til en
 - modell `beboelig` Finn den beboelige sonen. Stilles: stjerne = Stjernen er rod/sol/varm, d = Avstand til planeten 0.05–4 AU. Tall: inn, ut, lys, ok. Kan spilles av
 - modell `kometbane` Halen peker alltid bort fra sola. Stilles: sted = Hvor kometen er i banen 0–100 %. Tall: avstand, fart, x, y, hale. Kan spilles av
 - funksjoner: `F.planetinfo`, `F.planet`, `F.manefase`, `F.hr`, `F.lyskurve` (se forklaringen øverst i filen)
+
+## sanger
+Sangboka: sanger, regler, sangleker, danser, instrumentalstykker, kanoner, grooves og akkordrekker til musikkfaget  
+F.sang("lisa_gikk")                       noter med tekst under, akkorder over og spilleknapp  
+{ vers: 1 (hvilket vers som står under notene), takter: [1, 4] (opptakten følger med), i: "blokkfloyte", bpm, akk: false, tekst: false, komp: false (bare melodien),  
+uten: "melodi" (syng selv: bare kompet høres) | "tekst" | "noter" (bare knappen), flytt: 2 (halvtoner opp eller ned, også akkordene), b: 340 (bredden notene brytes etter), og alle valgene til F.noter (navn, farge, finger, ta …) }  
+F.sangtekst(id, { vers: [1, 2], akk: true, uttale: true, oversatt: true, opphav: true, lek: true })   versene, med akkordene over ordene i vers 1  
+F.sangstykke(id, { takter, i, komp, uten, bpm, flytt, gj })   stykket til KLANG, F.hor og F.lyd  
+F.kanon(id, stemmer, { ganger: 2 })       notene med nummer der hver stemme begynner, og en knapp som spiller alle stemmene  
+F.sangliste({ trinn: 2, slag: "sanglek" | [...], tema: "jul", spr: "no", sok: "fugl" })   id-ene som passer, i rekkefølgen her  
+F.sanglek(id)                             «Slik gjør dere» som nummerert liste  
+F.SANGER[id] = { t tittel, o opphav og hvorfor den er fri, slag, trinn: [fra, til], tema, takt, toneart (kryss +, b −), bpm, n noter (med taktstreker), tx stavelser til vers 1 (én per note, "_" når den holdes; tx2, tx3 … til de andre versene når de finnes),  
+akk ett felt per hel takt («G | C D7 | Am:3 D:1», «.» = samme akkord), vers: ["linje\nlinje", …], spr språket, uttale, oversatt, lek: ["steg", …], inn: takter mellom stemmene i en kanon, omf: omfanget («C4–D5»),  
+komp: { stil, i, tr trommer, bass egne basstoner }, bar: true når den bare er rytme }  
+slag: sang, sanglek, regle, rap, kanon, dans, instrumental, groove (trommer), akkorder (akkordrekke med komp), riff (riff og basslinjer).  
+Opphavsrett: alt her er folkemusikk, verk der opphaverne (også oversetteren) døde i 1955 eller før, eller laget til Skolen. Legg aldri til noe som er nyere. Joik står ikke her: den hører til personer og familier.  
+Prøves med skriptet prov.js (takter, stavelser, akkorder, omfang og bredde), som ligger utenfor repoet.
+- funksjoner: `F.sangstykke`, `F.sang`, `F.sangtekst`, `F.sanglek`, `F.kanon`, `F.sangliste`, `F.SANGER`, `F.sangbiter` (se forklaringen øverst i filen)
 
 ## stoff
 
