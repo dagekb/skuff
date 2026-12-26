@@ -47,7 +47,7 @@ Du har rundt **10 000 smaksløker**. De fleste sitter på tunga, noen i ganen og
 
 **Forventning.** Farger du eplesaft rød, sier mange at den smaker av bær. Hjernen har bestemt seg før glasset når munnen.
 
-**Følelse.** Sterkt er ikke en smak. Chili virker på nervene som kjenner *varme*, og mynte på dem som kjenner *kulde*. Derfor hjelper melk mot chili: Fettet i melken løser opp det som brenner. Vann skyller det bare rundt.
+**Følelse.** Sterkt er ikke en smak. Chili virker på nervene som kjenner *varme*, og mynte på dem som kjenner *kulde*. Derfor hjelper melk mot chili: Stoffet som brenner, løser seg i fett og ikke i vann. Fettet og proteinene i melken tar det med seg. Vann skyller det bare rundt.
 
 **Minner.** Lukt og minner henger tett sammen. For Magnor smaker kokos av lørdag. For Yosef er det nybrent kaffe, slik bestemoren gjør det når familien samles.
 

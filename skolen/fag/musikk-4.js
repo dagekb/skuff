@@ -63,7 +63,7 @@ const MELODIER = ["C4 E4 G4 E4 | A4 B4 C5:2 | A4 G4 E4 D4 | C4:4", "G4 E4 G4 C5 
 const HORD = [["AHA", "Du sier det når du plutselig skjønner noe."], ["HAHA", "Det er lyden av latter."], ["HEHE", "Det er lyden av en litt lur latter."], ["HAGE", "Der vokser det blomster og busker."], ["HEGG", "Det er et tre med hvite blomster."], ["HADDE", "«Jeg har en ball i dag. I går … jeg to.»"], ["DAG", "Det motsatte av natt."], ["EGG", "Høna legger det."], ["FAG", "Matte er et, og musikk er et annet."], ["FACE", "Det engelske ordet for ansikt."], ["HAGEFEE", "Et lite eventyrvesen som passer på blomstene."]];
 const tilNote = c => c === "H" ? "B4" : c + "4";
 const LES_Q = lesQ(`
-1 # Hvilken tone kommer rett etter A når vi går oppover? # H # B|I|F # Tonene heter C, D, E, F, G, A, H og så C igjen. # Det er ikke B, selv om det er slik i alfabetet.
+1 # Du spiller oppover på de hvite tangentene. Hvilken tone kommer rett etter A? # H # B|I|F # Tonene heter C, D, E, F, G, A, H og så C igjen. # I Norge er B den svarte tangenten rett før H.
 1 # Hva heter tonen på linje 3, midt på notelinjene? # H # A|G|F # Linje 3 er den midterste linja, og der står H. # A er i mellomrommet rett under.
 1 # Hvor mange linjer er det på notelinjene? # fem # fire|seks|åtte # Vi teller linjene nedenfra: 1, 2, 3, 4, 5. # Tell med fingrene på én hånd.
 1 # Hva heter tonen som kommer rett etter H oppover? # C # D|I|A # Etter H begynner vi på nytt med C. Vi kaller den høy C. # Tonerekka begynner på nytt.
@@ -77,7 +77,7 @@ const LES_Q = lesQ(`
 3 # Hvorfor klapper vi rytmen før vi spiller tonene? # Da øver vi på én ting om gangen. # Da blir tonene litt lysere etterpå.|Da slipper vi å lese notene etterpå.|Da varer melodien litt lenger. # Når rytmen sitter, er det lettere å få med tonene. # Er det lett å gjøre alt på én gang?
 3 # Takt 1 og takt 3 er helt like. Hva kan du bruke det til? # Du øver på den bare én gang. # Du kan hoppe over hele takt 3.|Du må spille takt 3 sterkere.|Du kan spille takt 3 baklengs. # Like takter spilles likt. Da er melodien kortere enn du tror! # Hvor mange ulike takter må du lære?
 3 # Hva betyr det at en melodi går i trinn? # Den går til nabotonen hver gang. # Den hopper en oktav hver gang.|Den blir på samme tone.|Den har en pause mellom tonene. # Trinn er små skritt, som i en trapp. # Tenk på en trapp.
-3 # Hvor sakte skal du spille første gang? # så sakte at du får det riktig # så sakte at alle sover|like fort som i filmen|så fort du klarer # Først riktig, så litt raskere. Da lærer fingrene det rette. # Hva er viktigst først?
+3 # Hvor sakte skal du spille første gang? # så sakte at du får det riktig # så sakte at alle rundt deg sovner|like fort som i filmen|så fort du klarer # Først riktig, så litt raskere. Da lærer fingrene det rette. # Hva er viktigst først?
 4 # Hvorfor høres C og høy C så like ut? # Den høye svinger dobbelt så fort. # De står på samme linje i notene.|De spilles på den samme tangenten.|De varer alltid akkurat like lenge. # Når den ene svinger dobbelt så fort som den andre, smelter tonene sammen. # Tenk på hvordan lyden svinger.
 4 # Du ser et sprang fra C helt opp til høy C. Hva hører du? # et stort hopp opp til samme tone # et lite skritt opp|et stort hopp ned|to toner som er helt like # Det er et oktavsprang, og tonen heter det samme. # Hvor langt er det mellom dem?
 4 # En melodi begynner på G og slutter på C. Hvor kjennes det ut som at den er ferdig? # på C # på G|midt i melodien|på den lengste tonen # Når melodien går i C, er C hjemme. # Hvilken tone er «hjemme»?
@@ -88,7 +88,7 @@ const LES_Q = lesQ(`
 5 # To melodier har de samme tonene i samme rekkefølge. Kan de likevel høres ulike ut? # Ja, hvis rytmen er ulik. # Nei, de må bli like.|Ja, på stort ark.|Nei, ikke på piano. # Toner og rytme lager melodien sammen. # Hva mer enn toner er det i en melodi?
 5 # Hva er den beste måten å lære en melodi på åtte takter på? # ta to takter om gangen # ta alt på én gang, igjen og igjen|begynne midt inne i takt 5|bare høre på andre spille # Små biter sitter fortere. Så setter vi bitene sammen. # Er det lett å huske mye på én gang?`);
 const LES_S = lesS(`
-1 # Etter A kommer H. # Etter A kommer B.
+1 # På de hvite tangentene kommer H etter A. # På de hvite tangentene kommer E etter A.
 1 # Høy C er lysere enn C. # Høy C er mørkere enn C.
 2 # En oktav er åtte toner når du teller med begge endene. # En oktav er fem toner når du teller med begge endene.
 2 # H står på linje 3. # H står på linje 5.
@@ -199,7 +199,7 @@ const UK_Q = lesQ(`
 5 # Du vil at refrenget skal høres større ut enn verset. Hva kan du gjøre med høyre hånd? # slå flere og kraftigere slag # slutte helt å slå|holde for alle strengene|slå bare på én streng # Flere slag og mer kraft gir mer energi. Prøv: rolig vers, fullt refreng. # Hva gir mer lyd og energi?`);
 const UK_S = lesS(`
 1 # Ukulelen har fire strenger. # Ukulelen har seks strenger.
-1 # Et grep er flere fingrer og strenger som gir en akkord. # Et grep er en pause i musikken.
+1 # Et grep viser hvor fingrene skal stå på strengene. # Et grep er en pause i musikken.
 2 # Pekefingeren er nummer 1. # Tommelen er nummer 1.
 2 # En ring over strengen betyr at den skal klinge uten finger. # En ring over strengen betyr at den skal være stille.
 3 # Fingeren skal stå tett bak metallstreken. # Fingeren skal stå rett oppå metallstreken.
@@ -278,8 +278,8 @@ const FL_Q = lesQ(`
 1 # Hvor setter du leppene? # rundt tuppen av munnstykket # over alle hullene|på enden nederst|rundt hele hodet # Bare litt av tuppen skal være mellom leppene, og tennene skal ikke bite. # Hvor går lufta inn?
 2 # Hvilket hull tetter tommelen på venstre hånd? # det på baksiden # det helt nederst|det største foran|ingen av hullene # Tommelhullet er bak, og resten er foran. # Tommelen er på den andre siden enn de andre fingrene.
 2 # Hva hjelper det å si «dy» når du begynner på en tone? # Tonen får en tydelig start. # Tonen blir mye lysere.|Fløyta blir varmere og tørrere.|Du slipper å tette alle hullene. # Tunga er som ei lita dør som slipper lufta ut. # Prøv å si «dy, dy, dy» uten fløyte.
-2 # Hvilken tone bruker færrest fingrer? # H # A|G|D # H har bare tommelen og pekefingeren. # Den er lysest av de fem.
-2 # Hvilken tone bruker flest fingrer? # D # H|A|G # D har tommelen og seks fingrer til. # Den er mørkest av de fem.
+2 # Hvilken av disse tonene bruker færrest fingrer? # H # A|G|D # H har bare tommelen og pekefingeren. # Den er lysest av de fem.
+2 # Hvilken av disse tonene bruker flest fingrer? # D # H|A|G # D har tommelen og seks fingrer til. # Den er mørkest av de fem.
 2 # Hvorfor må fingrene ligge flatt på hullene? # Da slipper ikke lufta ut. # Da ser det finere ut på bilder.|Da blir fløyta lettere å holde rein.|Da slipper du å bruke tommelen. # Er det en liten sprekk, lekker lufta, og tonen piper. # Tenk på et hull i ei bøtte.
 3 # Det hviner når du spiller G. Hva er den vanligste grunnen? # Et hull lekker luft. # Fløyta har feil farge på munnstykket.|Du har spilt for mange ganger i dag.|Du holder fløyta med venstre hånd øverst. # Kjenn etter med fingertuppene om alle hullene er helt tette. Hardt blåst luft gir også hvin. # Hva skjer hvis fingeren ligger litt skjevt?
 3 # Du spiller H og skal til A. Hva gjør du? # setter ned langfingeren # løfter pekefingeren|løfter alle fingre|løfter tommelen # H har tommel og pekefinger. A har langfingeren i tillegg. # Hvilken finger er neste i rekka?

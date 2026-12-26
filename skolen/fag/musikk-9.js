@@ -47,8 +47,8 @@ const delene = (bilde, tekst, { o = {}, om = "tegningen", hint = "Se nøye på t
     m: (n, r) => { const l = r.trekk(av(n), n < 3 ? 3 : 4); return { type: "par", sp: "Hva hører sammen?", par: l.map(x => [x.navn, x.f]), hint: "Ta først dem du er sikker på.", losning: l.map(x => `**${stor1(x.navn)}:** ${pkt(x.f)}`).join("\n") }; }
   };
 };
-// Meteorregn: linjer med kort ledetråd # svar. De gale svarene er andre svar fra listen
-const raskAv = tekst => { const L = R(tekst); return r => { const x = r.av(L), f = [...new Set(L.map(y => y[1]))].filter(y => y !== x[1]); return { q: x[0], svar: x[1], feil: r.trekk(f, 3) }; }; };
+// Meteorregn: linjer med kort ledetråd # svar. De gale svarene er andre svar fra listen, tall mot tall når det går
+const raskAv = tekst => { const L = R(tekst); const tl = s => /^[\d–]+( |$)/.test(s); return r => { const x = r.av(L), alle = [...new Set(L.map(y => y[1]))].filter(y => y !== x[1]), lik = alle.filter(y => tl(y) === tl(x[1])); return { q: x[0], svar: x[1], feil: r.trekk(lik.length > 2 ? lik : alle, 3) }; }; };
 // Rekkefølger: linjer med grad # spørsmål # ledd|ledd|ledd # hint # forklaring
 const rekkene = tekst => { const L = R(tekst); return (n, r) => { const [, sp, l, hint, los] = r.av(L.filter(x => x[0].includes(n))); return { type: "rekke", sp, svar: D(l), hint: hint || "Hva må ha skjedd først? Begynn der.", losning: los || `Riktig rekkefølge:\n${D(l).map((x, i) => `${i + 1}. ${pkt(x)}`).join("\n")}` }; }; };
 // Lytteoppgaver fra en liste. LYD har stykkene. Flere stykker blir knappene A, B, C, og svarene er da bokstaver når feltet med feil svar er tomt

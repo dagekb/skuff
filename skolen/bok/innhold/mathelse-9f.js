@@ -28,7 +28,7 @@ B9.mer = [...(B9.mer || []), () => [
   inn: [
     `Torsdag 23. april. Milan skriver sju ord i søkefeltet: *løk, linser, ris, makaroni, kikerter, tomat, eddik.*
 
-I januar fikk han over en million treff. Nå tar det elleve sekunder. Etter tre minutter har han fire retter fra fire land på tavla.`,
+I januar fikk han over en million treff. Nå tar det elleve sekunder. Etter tre minutter har han fire retter fra fire kjøkken på tavla.`,
     { tab: [["Retten", "Fra", "Har", "Mangler"], ["khichdi", "India", "ris, linser", "fem av sju"], ["mujaddara", "Libanon, Syria", "ris, linser, stekt løk", "fire av sju"], ["pasta e lenticchie", "Italia", "pasta, linser, tomat, løk", "tre av sju"], ["koshari", "Egypt", "alle sju", "ingenting"]], t: "Fire kandidater. Løken i den italienske retten er hakket, ikke sprø." },
     `«*Koshari*», leser Ine. Hun prøver ordet en gang til. «Ris og linser, makaroni, kikerter, tomatsaus, sprø løk, hvitløk med eddik. Det er den! Det er jo akkurat den!»
 
@@ -54,7 +54,7 @@ Det blir helt vill jubel i ti sekunder. Så ser alle på Kristin.
 
 ### Samme rett, flere hjem
 
-Falafel lages av favabønner i Egypt, og oftest av kikerter i Libanon, Syria og Israel. Shakshuka knyttes oftest til Tunisia og ble kjent i flere land da folk flyttet. Flere land kaller hummus sin egen. Det er lov å være uenige og likevel dele fatet.
+Falafel lages av favabønner i Egypt, og oftest av kikerter i Libanon, Syria, Palestina og Israel. Shakshuka knyttes oftest til Tunisia og ble kjent i flere land da folk flyttet. Flere land kaller hummus sin egen. Det er lov å være uenige og likevel dele fatet.
 
 ### Smak uten mye salt`,
     { tab: [["Smaksgiver", "Smaker", "Prøv i"], ["sumak (tørkede bær)", "surt og friskt", "salat"], ["tahini (malt sesam)", "nøtteaktig", "hummus, dressing"], ["harissa", "sterkt og røkt", "suppe, egg"], ["spisskummen", "varmt og jordaktig", "falafel, gryter"], ["mynte", "kjølig", "te, yoghurt"]] },

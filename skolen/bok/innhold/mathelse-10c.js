@@ -78,7 +78,7 @@ En vane som er lett å beholde, slår en perfekt plan. Denne frokosten tar et kv
     `«Vi kan jo bare regne ut om den er sunn», sier Eskil.
 
 Det kan de nesten. **Kostholdsplanleggeren** er et gratis verktøy fra Helsedirektoratet og Mattilsynet. Du skriver inn matvarer og mengder, og verktøyet slår opp i **Matvaretabellen**, der innholdet i matvarer er analysert. Ut kommer næringsstoffer og matvaregrupper. Det har ingen varer å selge, og det er en god grunn til å velge det framfor en tilfeldig app.`,
-    { f: flyt([["mat og\nmengde", LYS], ["oppslag i\nMatvaretabellen", SAND], ["grupper og\nstoffer", LYS], ["din\nvurdering", "#f3d9cc"]], { h: 84, s: 18 }), t: "De tre første leddene gjør maskinen fort. Det siste gjør den ikke." },
+    { f: flyt([["mat og\nmengde", LYS], ["oppslag i\ntabellen", SAND], ["grupper og\nstoffer", LYS], ["din\nvurdering", "#f3d9cc"]], { h: 84, s: 18 }), t: "De tre første leddene gjør maskinen fort. Det siste gjør den ikke." },
     `### Vurder måltider, ikke mennesker
 I denne boka vurderer vi gryter, matpakker og tenkte personer. Det har to grunner. Det er lettere å være saklig når det ikke handler om en selv. Og det folk spiser, kan røpe sykdom, tro og økonomi. Det er deres sak. Du kan alltid be om å bruke en tenkt person i en skoleoppgave.
 

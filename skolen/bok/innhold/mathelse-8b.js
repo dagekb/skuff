@@ -131,7 +131,7 @@ const varmeinn = () => fig(620, 230, [["etter 5 min", 10], ["etter 12 min", 26],
 
       «Uten termometrene hadde vi gjettet på kyllingen», sier Linh.
 
-      Aslak har gått ut med avfallet. Yusuf holder døra. De bruker fortsatt fire armer på det.`,
+      Aslak har gått ut med avfallet igjen. Yusuf holder døra for ham. De bruker fortsatt fire armer på det.`,
       { les: "Vaktloggen, uke 51", av: "Oppdiktet", tekst: `**Mandag, Aslak.** Kokte poteter til 58. Første gryte: fosskok, så skallet sprakk og de gikk i oppløsning. Andre gryte: skrudde ned da det kokte. Like fort ferdig, og hele. Vann er 100 grader uansett hvor sint det ser ut.
 
       **Tirsdag, Yusuf.** Diskoser. Se eget avsnitt. Hevet i 90 minutter i stedet for 60 fordi hele skolen sto i skolegården.

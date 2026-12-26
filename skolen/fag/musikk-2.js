@@ -126,12 +126,12 @@ const L = Q(`
 12 # g:ru/0 # Hva gjør hendene når du ser dette tegnet? # 🤫 er stille # 👏 klapper sterkt / 👏 klapper to ganger / 🏃 klapper fortere # Tegnet er en pause. Tell slaget inni deg, og vent.
 2 # g:ru/H # Hvor mange slag varer «ta-a»? # 2️⃣ to # 1️⃣ ett / 3️⃣ tre / 4️⃣ fire # «Ta-a» varer i to slag. Klapp én gang, og hold hendene sammen på det neste.
 2 # # {N} klapper «ta-a». Hva gjør {N} på det andre slaget? # 🤲 holder hendene sammen # 👏 klapper en gang til / 👣 tramper / 🏃 klapper fortere # Lyden varer i to slag. Vi klapper én gang og holder.
-23 # # Hvorfor har vi **pauser** i musikken? # 🤫 Stillheten er en del av rytmen. # 😴 Da kan alle sove. / 🙈 Noen har glemt sangen. / 🏁 Pausen betyr at sangen er slutt. # Uten pauser ville alt gått i ett. Stillhet gjør rytmen spennende.
+23 # # Hvorfor har vi **pauser** i musikken? # 🤫 Stillheten er en del av rytmen. # 😴 Da kan alle sove. / 🙈 Noen har glemt sangen. / 🏁 Pausen betyr at sangen er slutt. # Uten pauser ville alt gått i ett. Stillhet gjør rytmen spennende. # Tenk på en sang uten en eneste pause. Hvordan blir det?
 3 # # Hvilken varer **lengst**? # g:ru/H ta-a # g:ru/1 ta / g:ru/2 ti-ti / g:ru/0 hysj # Ta-a varer i to slag. De andre varer i ett slag.
-3 # # Hva gjør **pulsen** når det er pause? # ❤️ Den går videre som før. # 🛑 Den stopper. / 🐇 Den går fortere. / 🐢 Den går saktere. # Pulsen går hele tiden, også når ingen lager lyd.
+3 # # Hva gjør **pulsen** når det er pause? # ❤️ Den går videre som før. # 🛑 Den stopper. / 🐇 Den går fortere. / 🐢 Den går saktere. # Pulsen går hele tiden, også når ingen lager lyd. # Tell inni deg mens det er stille. Hva gjør tallene?
 34 # # Hvor mange «ti» får plass i én «ta-a»? # 4️⃣ fire # 2️⃣ to / 3️⃣ tre / 1️⃣ én # Ta-a er to slag, og hvert slag har plass til to «ti».
 4 # # {N} klapper også når det står en pause. Hva hører vi da? # 👏 et klapp for mye # 🤫 et klapp for lite / 🐢 at pulsen går saktere / 🎵 en lengre tone # På pausen skal det være stille. Klapper vi der, blir det et klapp for mye.
-4 # # Hvorfor er det lurt å si rytmen: «ta, ti-ti, ta»? # 🧠 Da er den lettere å huske. # 📢 Da blir trommene sterkere. / 🎨 Da får noten farge. / 💤 Da slipper vi å klappe. # Når munnen kan rytmen, klarer hendene den også.
+4 # # Hvorfor er det lurt å si rytmen: «ta, ti-ti, ta»? # 🧠 Da er den lettere å huske. # 📢 Da blir trommene sterkere. / 🎨 Da får noten farge. / 💤 Da slipper vi å klappe. # Når munnen kan rytmen, klarer hendene den også. # Si den tre ganger. Klapp den så uten å se.
 5 # # «Ta-a» og «ta hysj» varer like lenge. Hva er **forskjellen**? # 🎺 Ta-a klinger hele tiden, ta hysj blir stille. # 🐇 Ta-a er raskere enn ta hysj. / 👏 Ta-a har to klapp, ta hysj har ett. / 🤝 Det er ingen forskjell. # Begge varer i to slag. I ta-a holder vi lyden. I «ta hysj» stopper vi den.
 5 # # En rytme skal vare i **fire** slag. {N} har skrevet «ta-a ta». Hva må {N} gjøre? # ➕ legge til ett slag # ➖ ta bort ett slag / ➕ legge til to slag / 👍 ingenting # Ta-a er to slag, og ta er ett. Det er tre. Da mangler det ett.
 `);
@@ -174,8 +174,8 @@ const MARSJ = { f: F.danser("tramp", { b: 110, navn: false, anim: false }), t: "
 const KR = { 2: "l k | l k", 3: "l k k | l k k", 4: "l k k k | l k k k" };
 const L = Q(`
 1 # # Hvilket slag er **tungt** i musikken? # g:slag/Ttt det første # 🏁 det siste / 🤫 det stille # Det første slaget i takten er det tunge. Der tramper vi gjerne.
-1 # d:tramp # Når går vi gjerne i marsj? # 🥁 i et tog med musikk # 😴 når vi sover / 🛁 når vi bader # Marsj er musikk til å gå til: én, to, én, to.
-12 # # Hvor mange føtter bruker vi når vi går i marsj? # 2️⃣ to # 1️⃣ én / 3️⃣ tre # Venstre, høyre, venstre, høyre. Derfor passer det å telle til to.
+1 # d:tramp # Når går vi gjerne i marsj? # 🥁 i et tog med musikk # 😴 når vi sover / 🛁 når vi bader # Marsj er musikk til å gå til: én, to, én, to. # Tenk på et korps. Når ser du det?
+12 # # Hvor mange føtter bruker vi når vi går i marsj? # 2️⃣ to # 1️⃣ én / 3️⃣ tre # Venstre, høyre, venstre, høyre. Derfor passer det å telle til to. # Reis deg, og gå på stedet.
 12 # # Hva teller vi når vi danser **vals**? # 3️⃣ én, to, tre # 2️⃣ én, to / 5️⃣ én, to, tre, fire, fem # Vals går i tre. Det første slaget er tungt.
 2 # g:slag/Ttt_Ttt # Den store prikken er et tungt slag. Hva passer til bildet? # 💃 vals # 🚶 marsj # Det er ett tungt og to lette. Det er tre slag, altså vals.
 2 # g:slag/Tt_Tt_Tt # Den store prikken er et tungt slag. Hva passer til bildet? # 🚶 marsj # 💃 vals # Ett tungt og ett lett: én, to, én, to. Det er marsj.
@@ -184,8 +184,8 @@ const L = Q(`
 3 # # Hvordan kan du **høre** hvor en ny takt begynner? # 🥁 Det første slaget er litt sterkere. # 🤫 Det blir alltid stille først. / 🐇 Musikken går fortere der. / 🎶 Det kommer alltid en ny sang. # Hør etter det tunge slaget. Der begynner takten.
 34 # # {N} går i marsj, men musikken er en vals. Hva merker {N}? # 👣 Det tunge slaget kommer på feil fot av og til. # 😴 Musikken blir borte. / 🔥 Skoene blir varme. / 👍 Alt passer helt fint. # Vi har to føtter, og valsen har tre slag. Da bytter det tunge slaget fot hver gang.
 4 # # En takt i vals har tre slag. Hvor mange slag er det i **to** takter? # 6️⃣ seks # 3️⃣ tre / 5️⃣ fem / 4️⃣ fire # Tre slag og tre slag til er seks.
-45 # # {N} lager musikk til folk som skal **gå** sammen i tog. Hva bør {N} velge? # 🚶 musikk som går i to # 💃 musikk som går i tre / 🎲 musikk uten puls / 🤫 musikk med lange pauser # To føtter, to slag. Da kommer alle på samme fot.
-5 # # Går vals alltid **saktere** enn marsj? # 🙅 Nei, det handler om tallet på slag. # 🐢 Ja, vals er alltid sakte. / 🐇 Nei, vals er alltid raskest. / 🤷 Det kan ingen vite. # Takten sier hvor mange slag det er i hver gruppe. Farten heter tempo, og den kan være både rask og langsom.
+45 # # {N} lager musikk til folk som skal **gå** sammen i tog. Hva bør {N} velge? # 🚶 musikk som går i to # 💃 musikk som går i tre / 🎲 musikk uten puls / 🤫 musikk med lange pauser # To føtter, to slag. Da kommer alle på samme fot. # Hvor mange føtter går du med?
+5 # # Går vals alltid **saktere** enn marsj? # 🙅 Nei, det handler om tallet på slag. # 🐢 Ja, vals er alltid sakte. / 🐇 Nei, vals er alltid raskest. / 🤷 Det kan ingen vite. # Takten sier hvor mange slag det er i hver gruppe. Farten heter tempo, og den kan være både rask og langsom. # Kan du telle «én, to, tre» både fort og sakte?
 5 # # Vi klapper bare på det **tunge** slaget i en vals. Hvor mange slag er vi stille mellom klappene? # 2️⃣ to # 1️⃣ ett / 3️⃣ tre / 0️⃣ ingen # Vals: KLAPP, stille, stille. Så kommer neste tunge slag.
 `);
 ferdighet({ id: "mu2-takt", fag: "musikk", trinn: 2, kap: "Rytmer og takt", navn: "Marsj og vals", ikon: "🚶", om: "Finn det tunge slaget, og tell til to eller tre.",
@@ -226,18 +226,18 @@ const tall = t => [...t].flatMap((c, i) => c === "x" ? [i + 1] : []), rem = l =>
 // Numre fra 1 til 8 over rutene, og fargeskifte etter fire
 const ruter = (t, v = {}) => F.trommer(t, { puls: 1, slag: 8, ...v }).replace(/data-i="(\d+)"([^>]*?)fill-opacity="\.(?:17|05)"/g, (_, i, x) => `data-i="${i}"${x}fill-opacity="${i % 8 > 3 ? .17 : .05}"`);
 const L = Q(`
-1 # # Hvilken tromme har den **mørkeste** lyden? # i:basstromme basstromme # i:skarptromme skarptromme / i:triangel triangel # Den største tromma har den mørkeste lyden: BOM.
+1 # # Hvilken tromme har den **mørkeste** lyden? # i:basstromme basstromme # i:skarptromme skarptromme / i:triangel triangel # Den største tromma har den mørkeste lyden: BOM. # Store trommer lager ofte mørk lyd.
 1 # g:tr/x..x.x.. # Vi leser rutene fra venstre mot høyre. Hva betyr en **tom** rute? # 🤫 Der er det stille. # 👏 Der slår vi hardt. / 🏃 Der løper vi. # Fylt rute er et slag. Tom rute er stille.
-12 # # Hvem bruker føttene når de spiller? # s:trommesett en som spiller trommesett # s:fiolin en som spiller fiolin # Den ene foten trår på pedalen til basstromma. Den andre styrer hi-haten.
-2 # # Hva er en **trommemaskin**? # 🎛️ en maskin som spiller rytmen du lager # 🧺 en maskin som vasker trommer / 🚚 en bil med trommer i / 🥁 en veldig stor tromme # I trommemaskinen fyller du ruter, og maskinen spiller dem om igjen og om igjen.
-2 # # To fylte ruter står rett **over** hverandre. Hva hører vi? # 🤝 to trommer samtidig # 🐇 to slag etter hverandre / 🤫 ingenting / 📢 bare den ene tromma # Alt som står over hverandre, spilles samtidig.
-23 # # Hva bruker mange låter **hi-haten** til? # ⏱️ til å holde jevn fart # 🎤 til å synge teksten / 🏁 bare til å slutte / 🎨 til å tegne med # Hi-haten sier «tss tss tss tss» jevnt og trutt. Da er det lett å holde pulsen.
-3 # # {N} lager en rytme til dansing. Hva er lurt? # 🔁 gjenta rytmen mange ganger # 🎲 gjøre noe nytt på hvert slag / 🤫 ha mest stillhet / 🐌 skifte fart hele tiden # Når rytmen gjentas, vet kroppen hva som kommer. Da er det lett å danse.
+12 # # Hvem bruker føttene når de spiller? # s:trommesett en som spiller trommesett # s:fiolin en som spiller fiolin # Den ene foten trår på pedalen til basstromma. Den andre styrer hi-haten. # Se på bildene. Hvem har en pedal på gulvet?
+2 # # Hva er en **trommemaskin**? # 🎛️ en maskin som spiller rytmen du lager # 🧺 en maskin som vasker trommer / 🚚 en bil med trommer i / 🥁 en veldig stor tromme # I trommemaskinen fyller du ruter, og maskinen spiller dem om igjen og om igjen. # Del ordet i to: tromme og maskin.
+2 # # To fylte ruter står rett **over** hverandre. Hva hører vi? # 🤝 to trommer samtidig # 🐇 to slag etter hverandre / 🤫 ingenting / 📢 bare den ene tromma # Alt som står over hverandre, spilles samtidig. # Se på tallet over rutene. Har de samme tall?
+23 # # Hva bruker mange låter **hi-haten** til? # ⏱️ til å holde jevn fart # 🎤 til å synge teksten / 🏁 bare til å slutte / 🎨 til å tegne med # Hi-haten sier «tss tss tss tss» jevnt og trutt. Da er det lett å holde pulsen. # Tenk på «tss, tss, tss, tss» gjennom hele låta.
+3 # # {N} lager en rytme til dansing. Hva er lurt? # 🔁 gjenta rytmen mange ganger # 🎲 gjøre noe nytt på hvert slag / 🤫 ha mest stillhet / 🐌 skifte fart hele tiden # Når rytmen gjentas, vet kroppen hva som kommer. Da er det lett å danse. # Hva trenger føttene for å bli med?
 34 # # Alle rutene er fylt på alle trommene. Hvordan høres det ut? # 📢 Alt spiller hele tiden. # 🤫 Det er helt stille. / 🎵 Det blir en melodi. / 🐢 Det går veldig sakte. # Uten tomme ruter er det vanskelig å høre rytmen. Stillhet hjelper!
-4 # # {N} vil at rytmen skal få en liten **overraskelse** til slutt. Hva kan {N} gjøre? # 🎁 bytte noen slag i de siste rutene # 🔁 spille helt likt hele tiden / 🙉 slå av lyden fra starten / 📦 pakke bort trommene # Trommeslagere gjør ofte noe nytt rett før en ny del. Det heter et **brekk**.
+4 # # {N} vil at rytmen skal få en liten **overraskelse** til slutt. Hva kan {N} gjøre? # 🎁 bytte noen slag i de siste rutene # 🔁 spille helt likt hele tiden / 🙉 slå av lyden fra starten / 📦 pakke bort trommene # Trommeslagere gjør ofte noe nytt rett før en ny del. Det heter et **brekk**. # Hvor i rytmen kommer slutten?
 45 # # Rytmen har 8 ruter og spilles 4 ganger. Hva hører vi etter rute 8? # 🔁 rute 1 en gang til # 🏁 at sangen er slutt / 🤫 fire ruter stillhet / 🎶 en helt ny rytme # Rytmen går i ring. Etter 8 kommer 1.
 5 # # Basstromma slår i rute 1 og 5. Skarptromma skal svare **midt mellom**. Hvilke ruter passer? # 3 og 7 # 1 og 5 / 2 og 6 / 4 og 8 # Midt mellom 1 og 5 er 3. Midt mellom 5 og neste 1 er 7. Bom, tsjakk, bom, tsjakk!
-5 # # Hvorfor er det lurt å **skrive** rytmen i ruter? # 📝 Da kan andre spille den også. # 🔊 Da blir den sterkere. / 🐇 Da går den fortere. / 🎨 Da får trommene farge. # Rutene er en oppskrift. Den som leser dem, kan spille det samme.
+5 # # Hvorfor er det lurt å **skrive** rytmen i ruter? # 📝 Da kan andre spille den også. # 🔊 Da blir den sterkere. / 🐇 Da går den fortere. / 🎨 Da får trommene farge. # Rutene er en oppskrift. Den som leser dem, kan spille det samme. # Hva kan en venn gjøre med arket ditt?
 `);
 ferdighet({ id: "mu2-trommerytme", fag: "musikk", trinn: 2, kap: "Rytmer og takt", navn: "Trommer i ruter", ikon: "🎛️", om: "Les, bygg og lag egne trommerytmer.",
   forklar: () => [
@@ -276,17 +276,17 @@ const retn = id => F.mus.tolk(sst(id).spor[0].n).filter(x => x.n && x.n.length).
 const TALLT = id => { const m = retn(id), g = ((F.SANGER[id].toneart || 0) * 7 % 12 + 12) % 12, bunn = Math.floor((Math.min(...m) - g) / 12) * 12 + g, D = [0, 2, 4, 5, 7, 9, 11]; return m.map(x => D.indexOf((x - bunn) % 12) + 1 + 7 * Math.floor((x - bunn) / 12)).join(" – "); };   // trinnet i skalaen, der grunntonen er 1
 const L = Q(`
 1 # ⬇️ # Hva gjør tonene når de går **ned**? # l:mork De blir mørkere. # l:lys De blir lysere. / l:sterk De blir sterkere. # Ned betyr mørkere. Opp betyr lysere.
-1 # # Hva heter det når mange toner kommer etter hverandre, så vi kan synge dem? # 🎵 en melodi # 🥁 en tromme / 🤫 en pause # Tonene som kommer etter hverandre, er **melodien**.
+1 # # Hva heter det når mange toner kommer etter hverandre, så vi kan synge dem? # 🎵 en melodi # 🥁 en tromme / 🤫 en pause # Tonene som kommer etter hverandre, er **melodien**. # Det er det du nynner.
 12 # g:kurve/C4_D4_E4_G4_A4 # Streken viser en melodi. Hvilken vei går den? # ⬆️ opp # ⬇️ ned / ➡️ på samme sted # Streken begynner nederst og går oppover. Da blir tonene lysere.
 12 # g:kurve/A4_G4_E4_D4_C4 # Streken viser en melodi. Hvilken vei går den? # ⬇️ ned # ⬆️ opp / ➡️ på samme sted # Streken begynner øverst og går nedover. Da blir tonene mørkere.
 12 # g:kurve/E4_E4_E4_E4_E4 # Streken viser en melodi. Hvilken vei går den? # ➡️ på samme sted # ⬆️ opp / ⬇️ ned # Streken er flat. Det er samme tone hele tiden.
 2 # # Du går opp ei trapp og synger en tone på hvert trinn. Hva skjer med tonene? # l:lys De blir lysere. # l:mork De blir mørkere. / l:kort De blir kortere. # For hvert trinn opp blir tonen litt lysere.
 23 # # {N} sklir ned sklia. Melodien skal gå **samme vei**. Hva synger {N}? # ⬇️ en melodi som går ned # ⬆️ en melodi som går opp / ➡️ samme tone hele tiden # Sklia går ned, og da synger {N} fra lyst til mørkt.
-3 # # Hvilken del av en sang er **melodien**? # 🎶 det du nynner uten ord # 🥁 slagene på tromma / 📖 ordene i teksten / 👏 klappene # Melodien er tonene. Du kan nynne den uten å huske ett eneste ord.
-34 # # Kan en melodi gå opp og samtidig bli **svakere**? # 👍 Ja, lyst og sterkt er to ulike ting. # 🙅 Nei, lyse toner er alltid sterke. / 🙅 Nei, da går den ned. / 🤷 Bare på piano. # Høyt oppe betyr lyst. Styrken bestemmer vi selv.
-4 # # {N} vil gjøre slutten av sangen **rolig**. Hva kan {N} gjøre med melodien? # ⬇️ la den gå ned til en mørk tone # ⬆️ la den hoppe opp til den lyseste tonen / 🐇 la den gå fortere og fortere / 🎲 bytte tone hele tiden # Mange sanger lander på en mørk tone til slutt. Det kjennes ut som å sette seg ned.
+3 # # Hvilken del av en sang er **melodien**? # 🎶 det du nynner uten ord # 🥁 slagene på tromma / 📖 ordene i teksten / 👏 klappene # Melodien er tonene. Du kan nynne den uten å huske ett eneste ord. # Syng «la, la, la» i stedet for ordene. Hva er igjen?
+34 # # Kan en melodi gå opp og samtidig bli **svakere**? # 👍 Ja, lyst og sterkt er to ulike ting. # 🙅 Nei, lyse toner er alltid sterke. / 🙅 Nei, da går den ned. / 🤷 Bare på piano. # Høyt oppe betyr lyst. Styrken bestemmer vi selv. # Syng en lys tone. Kan du synge den svakt også?
+4 # # {N} vil gjøre slutten av sangen **rolig**. Hva kan {N} gjøre med melodien? # ⬇️ la den gå ned til en mørk tone # ⬆️ la den hoppe opp til den lyseste tonen / 🐇 la den gå fortere og fortere / 🎲 bytte tone hele tiden # Mange sanger lander på en mørk tone til slutt. Det kjennes ut som å sette seg ned. # Hva passer når du skal sove: lyse eller mørke toner?
 45 # # Melodien «hopper». Hva betyr det? # 🐸 Det er langt mellom to toner. # 🏃 Tonene går fort. / 📢 Tonene er sterke. / 🤫 Det er en pause. # Et hopp går forbi flere trinn på tonetrappa. Et trinn går til naboen.
-5 # # Går en melodi opp når vi spiller den **sterkere**? # 🙅 Nei, da er tonene like lyse som før. # ⬆️ Ja, sterke toner er høyere oppe. / ⬇️ Nei, da går den ned. / 🐇 Ja, og fortere også. # Sterkt handler om styrken. Opp og ned handler om lyse og mørke toner.
+5 # # Går en melodi opp når vi spiller den **sterkere**? # 🙅 Nei, da er tonene like lyse som før. # ⬆️ Ja, sterke toner er høyere oppe. / ⬇️ Nei, da går den ned. / 🐇 Ja, og fortere også. # Sterkt handler om styrken. Opp og ned handler om lyse og mørke toner. # Syng en tone. Syng den samme tonen sterkere.
 5 # # Vi spiller en melodi som går opp, men **baklengs**. Hva hører vi? # ⬇️ en melodi som går ned # ⬆️ en melodi som går opp / ➡️ samme tone hele tiden / 🤫 ingenting # Den siste tonen kommer først. Da går veien ned igjen.
 `);
 ferdighet({ id: "mu2-melodi", fag: "musikk", trinn: 2, kap: "Toner og melodi", navn: "Melodien opp og ned", ikon: "🎢", om: "Hør om melodien går opp, ned eller likt.",
@@ -322,17 +322,17 @@ const ord = l => l.join(", "), svl = l => ({ f: TP(l, { maks: 230 }) });
 const andre = (r, k, n) => { const ut = []; let g = 0; while (ut.length < n && g++ < 200) { const x = k.slice(), i = r.hel(0, k.length - 1); x[i] = r.av(T.filter(t => t !== k[i])); if (g > 60) x.reverse(); if (![k, ...ut].some(y => y.join() === x.join())) ut.push(x); } return ut; };
 const L = Q(`
 1 # # Hvor er den **mørkeste** tonen på tonetrappa? # ⬇️ nederst # ⬆️ øverst / ➡️ midt på # Vi begynner nederst på C. Der er den mørkeste tonen.
-1 # i:xylofon # Hva slår vi med når vi spiller på xylofon? # 🥢 køller # ✏️ blyanter / 🥄 skjeer # Køller er pinner med ei kule på enden. La dem sprette på staven!
-12 # i:klokkespill # Hvordan får vi stavene til å klinge **lenge**? # 🏀 La kølla sprette rett opp igjen. # ✊ Hold kølla nede på staven. / ✋ Legg hånda på staven. # Når kølla ligger på staven, stopper lyden. La den sprette som en ball.
-2 # # Hvor midt på staven er det best å slå? # 🎯 midt på # ⬅️ helt ytterst på kanten / 🔩 på skruen # Midt på staven klinger den best. Ved skruene blir lyden kort og matt.
+1 # i:xylofon # Hva slår vi med når vi spiller på xylofon? # 🥢 køller # ✏️ blyanter / 🥄 skjeer # Køller er pinner med ei kule på enden. La dem sprette på staven! # Se for deg en xylofon. Hva holder spilleren i hendene?
+12 # i:klokkespill # Hvordan får vi stavene til å klinge **lenge**? # 🏀 La kølla sprette rett opp igjen. # ✊ Hold kølla nede på staven. / ✋ Legg hånda på staven. # Når kølla ligger på staven, stopper lyden. La den sprette som en ball. # Hva skjer med lyden hvis kølla blir liggende på staven?
+2 # # Hvor på staven er det best å slå? # 🎯 midt på # ⬅️ helt ytterst på kanten / 🔩 på skruen # Midt på staven klinger den best. Ved skruene blir lyden kort og matt. # Helt ute på enden klinger staven dårlig.
 2 # # Hva heter de fem første tonene på tonetrappa? # C, D, E, F, G # A, B, C, D, E / F, G, H, I, J # Tonetrappa begynner på C. Så kommer D, E, F og G.
 23 # # Du står på **E** og går ett trinn opp. Hvor er du? # F # D / G / C # C, D, E, **F**, G.
 23 # # Du står på **D** og går ett trinn ned. Hvor er du? # C # E / F / G # Rett under D ligger **C**.
-3 # # Stavene på xylofonen er ikke like lange. Hva betyr det? # 📏 Lang stav gir mørk tone. # 📏 Lang stav gir lys tone. / 📢 Lang stav gir sterk lyd. / 🎨 Det er bare til pynt. # Lange staver svinger langsomt. Da blir tonen mørk.
+3 # # Stavene på xylofonen er ikke like lange. Hva betyr det? # 📏 Lang stav gir mørk tone. # 📏 Lang stav gir lys tone. / 📢 Lang stav gir sterk lyd. / 🎨 Det er bare til pynt. # Lange staver svinger langsomt. Da blir tonen mørk. # Tenk på en stor bjørn og en liten fugl.
 34 # # {N} vil spille fra C til G uten å hoppe over noen. Hvor mange toner blir det? # 5️⃣ fem # 4️⃣ fire / 3️⃣ tre / 6️⃣ seks # C, D, E, F, G. Det er fem toner.
 4 # # Hvor mange trinn går du **opp** fra C til F? # 3️⃣ tre # 4️⃣ fire / 2️⃣ to / 5️⃣ fem # Fra C til D, fra D til E, fra E til F. Det er tre trinn.
 4 # # {N} spiller C, E, G. Hva gjør {N} på tonetrappa? # 🐸 hopper over et trinn hver gang # 🐜 går til naboen hver gang / ⬇️ går nedover / 🔁 står på samme trinn # Mellom C og E ligger D. Mellom E og G ligger F. {N} hopper over dem.
-5 # # Hvorfor har **alle** instrumenter de samme tonenavnene? # 🤝 Da kan vi spille sammen. # 🎨 Da blir de like fine. / 📢 Da spiller alle like sterkt. / 💰 Da blir de billigere. # Når pianisten sier C, vet fiolinisten hva det er. Navnene er et felles språk.
+5 # # Hvorfor har **alle** instrumenter de samme tonenavnene? # 🤝 Da kan vi spille sammen. # 🎨 Da blir de like fine. / 📢 Da spiller alle like sterkt. / 💰 Da blir de billigere. # Når pianisten sier C, vet fiolinisten hva det er. Navnene er et felles språk. # Tenk på et helt band som skal spille samme sang.
 5 # # Tonene har tall: C er 1, D er 2, E er 3. Hvilket tall får **G**? # 5️⃣ fem # 4️⃣ fire / 6️⃣ seks / 7️⃣ sju # C 1, D 2, E 3, F 4, **G 5**.
 `);
 ferdighet({ id: "mu2-tonetrapp", fag: "musikk", trinn: 2, kap: "Toner og melodi", navn: "Tonetrappa", ikon: "🎹", om: "Spill tonene C, D, E, F og G på stavspill og tangenter.",
@@ -378,19 +378,19 @@ const band = (l, bpm = 112) => { const spor = l.filter(k => BAND[k][2].n).map(k 
 const bbit = k => k === "klapp" ? { f: em("👏"), t: "klapp", ord: "klapp" } : { f: F.instrument(k, { b: 120 }), t: BAND[k][0], ord: BAND[k][0] }, liste = l => l.length < 2 ? l[0] : l.slice(0, -1).join(", ") + " og " + l[l.length - 1], bn = l => liste(l.map(k => BAND[k][0]));
 const velg = (r, m) => { const l = [r.av(MELO), ...r.trekk([...FAST, r.av(TRO)], Math.min(3, m - 1))]; if (l.length < m) l.push(r.av(TRO.filter(k => !l.includes(k)))); return l; };
 const L = Q(`
-1 # # To barn synger **samtidig**. Hva betyr det? # 👭 De synger på likt. # 🧍 Den ene synger, så den andre. / 🤫 Ingen synger. # Samtidig betyr på likt. Da hører vi to stemmer sammen.
+1 # # To barn synger **samtidig**. Hva betyr det? # 👭 De synger på likt. # 🧍 Den ene synger, så den andre. / 🤫 Ingen synger. # Samtidig betyr på likt. Da hører vi to stemmer sammen. # Tenk på bursdagssangen. Når begynner alle?
 1 # b:orkester # Mange spiller sammen. Hva må de gjøre? # 👂 høre på hverandre # 🙉 holde seg for ørene / 🏃 spille hver sin sang # Når alle lytter, blir det **én** musikk.
-12 # # Hvor mange toner kan **én** xylofonspiller slå på likt med to køller? # 2️⃣ to # 1️⃣ én / 5️⃣ fem # Én kølle i hver hånd gir to toner samtidig.
-2 # # Hva skal vi gjøre hvis vi ikke hører de andre når vi spiller? # 🔉 spille svakere # 🔊 spille sterkere / 🏃 spille fortere / 😴 slutte å telle # Hører du ikke de andre, spiller du for sterkt. Spill litt svakere.
-23 # # Hva er en **bordun**? # ➖ en tone som ligger under hele tiden # 🥁 en stor tromme / 🎤 en som synger sterkt / 🏁 den siste tonen i en sang # Borduntonen klinger under melodien uten å stoppe. Det er som et gulv melodien går på.
-3 # i:sekkepipe # Sekkepipa har piper som lager samme tone **hele tiden**. Hva heter den tonen? # ➖ bordun # 🎵 melodi / 🤫 pause / 🥁 rytme # Den ene pipa spiller melodien. De andre ligger på én tone. Det er **bordunen**.
+12 # # Hvor mange toner kan **én** xylofonspiller slå på likt med to køller? # 2️⃣ to # 1️⃣ én / 5️⃣ fem # Én kølle i hver hånd gir to toner samtidig. # Hvor mange køller har spilleren?
+2 # # Hva skal vi gjøre hvis vi ikke hører de andre når vi spiller? # 🔉 spille svakere # 🔊 spille sterkere / 🏃 spille fortere / 😴 slutte å telle # Hører du ikke de andre, spiller du for sterkt. Spill litt svakere. # Hva må du gjøre for å høre de andre?
+23 # # Hva er en **bordun**? # ➖ en tone som ligger under hele tiden # 🥁 en stor tromme / 🎤 en som synger sterkt / 🏁 den siste tonen i en sang # Borduntonen klinger under melodien uten å stoppe. Det er som et gulv melodien går på. # Tenk på sekkepipa.
+3 # i:sekkepipe # Sekkepipa har piper som lager samme tone **hele tiden**. Hva heter den tonen? # ➖ bordun # 🎵 melodi / 🤫 pause / 🥁 rytme # Den ene pipa spiller melodien. De andre ligger på én tone. Det er **bordunen**. # Ordet begynner på B.
 3 # # Hva kan melodien gjøre mens bordunen ligger i ro? # 🎢 gå opp og ned # 🔇 bli borte / ➖ bare stå stille / 💤 vente til bordunen er ferdig # Bordunen er gulvet. Melodien kan danse oppå.
-34 # # {N} spiller melodien. Hva kan en venn gjøre for å **hjelpe**? # ➖ spille C og G rolig under # 🎲 spille helt andre toner fort / 📢 spille så sterkt som mulig / 🚪 gå ut av rommet # C og G passer under mange melodier som slutter på C.
-4 # # Hvem spiller vanligvis de **mørkeste** tonene i et band? # i:kontrabass den som spiller bass # i:floyte den som spiller fløyte / i:fiolin den som spiller fiolin / i:triangel den som spiller triangel # Bassen ligger nederst. De andre bygger oppå.
+34 # # {N} spiller melodien. Hva kan en venn gjøre for å **hjelpe**? # ➖ spille C og G rolig under # 🎲 spille helt andre toner fort / 📢 spille så sterkt som mulig / 🚪 gå ut av rommet # C og G passer under mange melodier som slutter på C. # Tenk på det sekkepipa gjør.
+4 # # Hvem spiller vanligvis de **mørkeste** tonene i et band? # i:kontrabass den som spiller bass # i:floyte den som spiller fløyte / i:fiolin den som spiller fiolin / i:triangel den som spiller triangel # Bassen ligger nederst. De andre bygger oppå. # Store instrumenter har ofte mørke toner.
 4 # # To toner er **naboer**, som C og D. Vi spiller dem samtidig. Hvordan høres det ut? # 🐝 Det gnisser litt. # 🤫 Vi hører ingenting. / 🥁 Det høres ut som ei tromme. / 🔔 Det blir én tone. # Naboer gnisser mot hverandre. Det kan være spennende når musikken skal være skummel!
-45 # # Hvorfor teller vi «én, to, tre, fire» **før** vi begynner å spille sammen? # 🤝 Da starter alle på likt. # 🧮 Da øver vi på matte. / 📢 Da blir musikken sterkere. / 🎨 Da husker vi teksten. # Tellingen viser farten også. Alle hører hvor fort det skal gå.
-5 # # Er det **feil** når to toner gnisser? # 🎬 Nei, det kan gjøre musikken spennende. # 🙅 Ja, det er alltid feil. / 🔇 Ja, da er noe ødelagt. / 🤷 Nei, for vi hører det ikke. # Den som lager musikk, bestemmer. Gnissende toner kan passe til en skummel scene.
-5 # # Bordunen er C og G. Melodien skal kjennes **ferdig**. Hvilken tone bør den slutte på? # C # D / F / A # C er hjemme, og den er med i bordunen. Da faller alt på plass.
+45 # # Hvorfor teller vi «én, to, tre, fire» **før** vi begynner å spille sammen? # 🤝 Da starter alle på likt. # 🧮 Da øver vi på matte. / 📢 Da blir musikken sterkere. / 🎨 Da husker vi teksten. # Tellingen viser farten også. Alle hører hvor fort det skal gå. # Hva ville skjedd hvis ingen telte?
+5 # # Er det **feil** når to toner gnisser? # 🎬 Nei, det kan gjøre musikken spennende. # 🙅 Ja, det er alltid feil. / 🔇 Ja, da er noe ødelagt. / 🤷 Nei, for vi hører det ikke. # Den som lager musikk, bestemmer. Gnissende toner kan passe til en skummel scene. # Tenk på musikken i en skummel film.
+5 # # Bordunen er C og G. Melodien skal kjennes **ferdig**. Hvilken tone bør den slutte på? # C # D / F / A # C er hjemme, og den er med i bordunen. Da faller alt på plass. # Hvilken tone er hjemme?
 `);
 ferdighet({ id: "mu2-sammen", fag: "musikk", trinn: 2, kap: "Toner og melodi", navn: "Toner sammen", ikon: "🤝", om: "To toner på likt, bordun og lag på lag.",
   forklar: () => [
@@ -421,18 +421,18 @@ const T = TONER, ord = l => l.join(", "), svl = l => ({ f: TP(l, { maks: 230 }) 
 const MOT = ["C D E", "E D C", "C E G", "G E C", "E F G", "G F E", "C C G", "E E C", "D E F", "C E D", "E G F", "E G D", "G G E", "C D D", "D F E", "F E D"].map(x => x.split(" ")), opp = l => l.map(t => T[T.indexOf(t) + 1]), LAV = MOT.filter(l => !l.includes("G"));
 const HJEM = ["E G E D", "C E G E", "G F E D", "E F G D", "C D E D", "G E F D", "E D F E", "C G E D"], BORTE = ["D", "F", "G"];
 const L = Q(`
-1 # # Hvem kan **lage** en melodi? # 🙌 alle # 👑 bare voksne / 🎻 bare de som har fiolin # Alle kan finne på en melodi. Nynn noe du aldri har hørt før!
+1 # # Hvem kan **lage** en melodi? # 🙌 alle # 👑 bare voksne / 🎻 bare de som har fiolin # Alle kan finne på en melodi. Nynn noe du aldri har hørt før! # Kan du nynne noe du finner på selv?
 1 # # Du har laget en melodi du liker. Hva kan du gjøre for å huske den? # 🔁 spille den mange ganger # 🙈 lukke øynene / 🏃 løpe en tur # Når du spiller den igjen og igjen, sitter den i hendene og i hodet.
-12 # # Mange melodier slutter på en tone som kjennes ferdig. Vi sier at den er **hjemme**. Hvilken tone er hjemme her? # C # D / F # I melodiene våre er **C** hjemme. Når vi lander der, kjennes det ferdig ut.
+12 # # Mange melodier slutter på en tone som kjennes ferdig. Vi sier at den er **hjemme**. Hvilken tone er hjemme her? # C # D / F # I melodiene våre er **C** hjemme. Når vi lander der, kjennes det ferdig ut. # Det er den første tonen på tonetrappa.
 2 # # {N} har laget en liten bit på tre toner. Hva er lurt å gjøre først? # 🔁 spille biten en gang til # 🗑️ kaste den / 🎲 aldri bruke den igjen / 📢 rope den ut # Når en bit kommer igjen, kjenner vi den igjen. Da blir det en melodi.
-23 # # Hvor kan du **skrive ned** melodien din så andre kan spille den? # 🖍️ som fargede toner på et ark # 🧦 i en sokk / 💨 i lufta / 📦 i en eske # Tegn en runding for hver tone, og skriv navnet inni. Da kan andre lese den.
-3 # # Hva gjør en melodi **lett** å synge? # 🐜 små trinn og biter som gjentas # 🐸 store hopp hele tiden / 🎲 nye toner hver gang / 🐇 veldig mange raske toner # Små trinn er lette for stemmen. Gjentakelse er lett for hodet.
+23 # # Hvor kan du **skrive ned** melodien din så andre kan spille den? # 🖍️ som fargede toner på et ark # 🧦 i en sokk / 💨 i lufta / 📦 i en eske # Tegn en runding for hver tone, og skriv navnet inni. Da kan andre lese den. # Hva kan en venn lese etterpå?
+3 # # Hva gjør en melodi **lett** å synge? # 🐜 små trinn og biter som gjentas # 🐸 store hopp hele tiden / 🎲 nye toner hver gang / 🐇 veldig mange raske toner # Små trinn er lette for stemmen. Gjentakelse er lett for hodet. # Tenk på «Lisa gikk til skolen». Er det mange store hopp der?
 34 # # Hvordan kan vi gjøre en melodi mer **spennende**? # 🎁 bytte ut en tone der ingen venter det # ➖ bruke bare én tone / 🤫 stryke alle tonene / 😴 spille den til vi sovner # En liten overraskelse gjør at vi hører etter.
-4 # # {N} spiller melodien sin baklengs. Hvilken tone kommer **først** da? # 🏁 den siste # 🚦 den første / 🎯 den midterste / 🌟 den lyseste # Baklengs betyr at slutten blir starten.
+4 # # {N} spiller melodien sin baklengs. Hvilken tone kommer **først** da? # 🏁 den siste # 🚦 den første / 🎯 den midterste / 🌟 den lyseste # Baklengs betyr at slutten blir starten. # Baklengs betyr at vi begynner bakerst.
 4 # # {N} mener melodien ikke ble bra. Hva er et godt råd? # ✏️ Bytt én tone, og hør igjen. # 🗑️ Gi opp med en gang. / 🙉 Slutt å høre på den. / 📢 Spill den mye sterkere. # De som lager musikk, prøver mange ganger. De endrer litt og hører etter.
-45 # # Hva kan vi endre i en melodi uten å bytte **toner**? # 🥁 rytmen # 🎹 navnet på tonene / 🪜 plassen på tonetrappa / 🎵 hvilken tone som er lysest # De samme tonene kan være lange eller korte. Da høres melodien helt annerledes ut.
-5 # # Alle liker **ikke** den samme melodien. Hva betyr det? # 💛 Vi har ulik smak, og det er fint. # 👎 Melodien er feil. / 🙉 Noen hører dårlig. / 🏆 Bare én av oss har rett. # Musikk treffer oss ulikt. Ingen smak er riktigere enn en annen.
-5 # # {N} vil at melodien skal høres ut som om den **ikke** er ferdig. Hva kan {N} gjøre? # slutte på D # slutte på C / spille to ganger / spille svakt # D er ikke hjemme. Da venter øret på mer.
+45 # # Hva kan vi endre i en melodi uten å bytte **toner**? # 🥁 rytmen # 🎹 navnet på tonene / 🪜 plassen på tonetrappa / 🎵 hvilken tone som er lysest # De samme tonene kan være lange eller korte. Da høres melodien helt annerledes ut. # Klapp melodien. Hva er det hendene lager?
+5 # # Alle liker **ikke** den samme melodien. Hva betyr det? # 💛 Vi har ulik smak, og det er fint. # 👎 Melodien er feil. / 🙉 Noen hører dårlig. / 🏆 Bare én av oss har rett. # Musikk treffer oss ulikt. Ingen smak er riktigere enn en annen. # Liker alle i klassen den samme maten?
+5 # # {N} vil at melodien skal høres ut som om den **ikke** er ferdig. Hva kan {N} gjøre? # slutte på D # slutte på C / spille to ganger / spille svakt # D er ikke hjemme. Da venter øret på mer. # Hvilken tone er hjemme? Ikke slutt på den.
 `);
 ferdighet({ id: "mu2-lagmelodi", fag: "musikk", trinn: 2, kap: "Toner og melodi", navn: "Lag en melodi", ikon: "✏️", om: "Finn på, gjenta og avslutt din egen melodi.",
   forklar: () => [
@@ -472,18 +472,18 @@ const st = (f, m, i = "trompet", bpm = 132) => ({ n: FORM[f][1](m.split(" ")).jo
 const kb = (f, ord = true) => ({ f: KILE(f, 120), ...(ord ? { t: FORM[f][0], ord: FORM[f][0] } : {}) });
 const OPP = ["🚂 Toget kommer nærmere.", "🌧️ Regnet blir til styrtregn.", "🎺 Korpset kommer mot deg.", "🐝 Bia flyr mot øret ditt.", "💨 Vinden vokser til storm.", "🌅 Sola står opp, og alle fuglene våkner."], NED = ["🚗 Bilen kjører bort.", "😴 Barnet sovner til vuggesangen.", "🎺 Korpset går rundt hjørnet.", "🌧️ Regnet gir seg.", "🌙 Byen blir stille om kvelden.", "🔔 Klokka klinger ut."];
 const L = Q(`
-1 # # Hvilket tegn er **sterkest**? # l:sterk løve # l:svak mus # Løva brøler sterkt. Musa piper svakt.
-1 # 👶 # Babyen skal sove. Hvordan synger vi? # 🤫 svakere og svakere # 📢 sterkere og sterkere / 🥁 så sterkt vi kan # Når styrken krymper, blir det rolig i rommet.
+1 # # Hvilket tegn er **sterkest**? # l:sterk løve # l:svak mus # Løva brøler sterkt. Musa piper svakt. # Hvem av dem lager mest lyd?
+1 # 👶 # Babyen skal sove. Hvordan synger vi? # 🤫 svakere og svakere # 📢 sterkere og sterkere / 🥁 så sterkt vi kan # Når styrken krymper, blir det rolig i rommet. # Hva skjer hvis du synger sterkt til en baby?
 12 # g:kile/opp # Tegnet blir **bredere**. Hva gjør musikken da? # 📢 Den blir sterkere. # 🤫 Den blir svakere. / 🐇 Den går fortere. # Smalt betyr svakt. Bredt betyr sterkt.
 12 # g:kile/ned # Tegnet blir **smalere**. Hva gjør musikken da? # 🤫 Den blir svakere. # 📢 Den blir sterkere. / 🐢 Den går saktere. # Bredt betyr sterkt. Smalt betyr svakt.
 2 # # Et langt tog kjører forbi deg. Hvordan er lyden? # g:kile/oppned # g:kile/ned / g:kile/likt # Den vokser når toget kommer, og krymper når toget drar.
 23 # # {N} vil overraske alle som hører på. Hva er lurt? # g:kile/brattopp plutselig sterkt # g:kile/likt like sterkt hele tiden / g:kile/ned litt etter litt svakere # En brå endring får alle til å skvette!
-3 # # Hvordan spiller vi **sterkere** på ei tromme? # ✋ slår med større bevegelser # 🐇 slår fortere / 🤏 slår med små bevegelser / 🙈 lukker øynene # Stor bevegelse gir mye kraft. Da blir lyden sterk.
-34 # # Kan musikk være **svak** og **rask** samtidig? # 🐁 Ja, som ei mus som piler av gårde. # 🙅 Nei, rask musikk er alltid sterk. / 🙅 Nei, svak musikk er alltid langsom. / 🤷 Bare når vi synger. # Styrke og fart er to ulike ting. Vi kan blande dem som vi vil.
-4 # # Alle i koret skal synge litt etter litt sterkere. Hva må de gjøre i **starten**? # 🤫 begynne svakt # 📢 begynne så sterkt de kan / 😶 ikke synge / 🐇 synge fort # Begynner vi sterkt, er det ingen plass til å vokse.
+3 # # Hvordan spiller vi **sterkere** på ei tromme? # ✋ slår med større bevegelser # 🐇 slår fortere / 🤏 slår med små bevegelser / 🙈 lukker øynene # Stor bevegelse gir mye kraft. Da blir lyden sterk. # Prøv på bordet. Slå svakt, og så sterkt. Hva gjør hånda?
+34 # # Kan musikk være **svak** og **rask** samtidig? # 🐁 Ja, som ei mus som piler av gårde. # 🙅 Nei, rask musikk er alltid sterk. / 🙅 Nei, svak musikk er alltid langsom. / 🤷 Bare når vi synger. # Styrke og fart er to ulike ting. Vi kan blande dem som vi vil. # Prøv å klappe fort med bare to fingre.
+4 # # Alle i koret skal synge litt etter litt sterkere. Hva må de gjøre i **starten**? # 🤫 begynne svakt # 📢 begynne så sterkt de kan / 😶 ikke synge / 🐇 synge fort # Begynner vi sterkt, er det ingen plass til å vokse. # Hvis vi roper fra starten, hva har vi igjen til slutten?
 4 # # {N} spiller en skummel lyd i et teater. Først er det nesten stille. Så kommer et brak! Hvilket tegn passer? # g:kile/brattopp # g:kile/opp / g:kile/brattned / g:kile/oppned # Fra svakt til sterkt med ett. Tegnet er smalt og blir plutselig bredt.
-45 # # Hvorfor skifter musikk ofte mellom sterkt og svakt? # 🎢 Da blir den mer spennende å høre på. # 😴 Da blir spilleren mindre trøtt. / 📏 Da blir den kortere. / 🎨 Da får den farger. # Er alt like sterkt hele tiden, slutter ørene å følge med.
-5 # # Høyttaleren er skrudd **helt** opp. Hva kan skje med ørene over tid? # 👂 De kan bli skadet. # 💪 De blir sterkere. / 📏 De blir større. / 🤷 Ingenting. # Veldig sterk lyd kan skade hørselen. Skru ned, og ta pauser fra lyden.
+45 # # Hvorfor skifter musikk ofte mellom sterkt og svakt? # 🎢 Da blir den mer spennende å høre på. # 😴 Da blir spilleren mindre trøtt. / 📏 Da blir den kortere. / 🎨 Da får den farger. # Er alt like sterkt hele tiden, slutter ørene å følge med. # Hvordan ville det vært hvis alt var like sterkt?
+5 # # Høyttaleren er skrudd **helt** opp. Hva kan skje med ørene over tid? # 👂 De kan bli skadet. # 💪 De blir sterkere. / 📏 De blir større. / 🤷 Ingenting. # Veldig sterk lyd kan skade hørselen. Skru ned, og ta pauser fra lyden. # Ørene kan ikke lukke seg, slik øynene kan.
 `);
 ferdighet({ id: "mu2-dynamikk", fag: "musikk", trinn: 2, kap: "Hvordan musikken høres ut", navn: "Styrken vokser og krymper", ikon: "📢", om: "Litt etter litt sterkere, eller plutselig svakt.",
   forklar: () => [
@@ -520,19 +520,19 @@ const lyd = (k, q = 0, bpm = 108) => { const L = F.INSTRUMENTER[k].lyd; if (TROM
 const ib = (k, b = 120) => ({ f: F.instrument(k, { b }), t: inavn(k), ord: inavn(k) }), bilde1 = (k, b = 120) => ({ f: F.instrument(k, { b }), ord: inavn(k) });
 const LANG = ["triangel", "rorklokker", "crash", "klokkespill"], KORT = ["claves", "treblokk", "xylofon"];
 const L = Q(`
-1 # 🍳 # Du slår med ei skje på ei **stekepanne**. Hvilken lyd får du? # pling! # tokk! / pust! # Stekepanna er av metall. Metall klinger blankt.
-1 # 🚪 # Du banker på ei **dør av tre**. Hvilken lyd får du? # bank, bank! # pling, pling! / piiip! # Tre gir en tørr og kort lyd.
-12 # # Du slår på tre ting med ei skje. Hvilken **plinger**? # 🥫 en boks av metall # 🪵 en vedkubbe / 📦 en pappeske # Metall gir en blank lyd. Ta en tom boks, og hør selv!
-2 # g:stoff/skinn # Hva gjør **skinnet** på tromma når vi slår? # 🏀 Det spretter opp og ned. # 😴 Det ligger helt stille. / 🎨 Det skifter farge. # Skinnet er stramt. Det spretter så fort at vi hører det som lyd.
-2 # i:trompet # En trompet er laget av metall. Hva er det som lager **tonen**? # 💨 lufta vi blåser inn # 🔨 at vi slår på metallet / 🧵 strengene inni # Vi blåser i trompeten. Da svinger lufta i røret, og vi hører en tone.
-23 # # Hvem lager lyd med **luft** og hører til i kroppen din? # 🗣️ stemmen # 👏 klappene / 👣 trampene / 👌 knipsene # Stemmen bruker luft fra lungene.
-3 # # Hvorfor heter det en **klangfarge**? # 👂 Hvert instrument har sin egen lyd. # 🎨 Instrumentene er malt i farger. / 🌈 Vi ser farger når vi spiller. / 📢 Alle spiller like sterkt. # Du kjenner igjen en venn på stemmen. Slik kjenner du igjen fiolinen på klangen.
-3 # # Fiolinen og fløyta spiller **samme tone**. Hva er forskjellig? # 👂 klangen # 🎵 tonen / 🏷️ navnet på tonen / 🤷 ingenting # Tonen er den samme, men lyden er ulik. Det heter **klang**.
-34 # # {N} legger hånda på triangelet mens det klinger. Hva skjer? # 🤫 Lyden stopper. # 📢 Lyden blir sterkere. / 🐇 Lyden blir raskere. / 🎵 Det kommer en ny tone. # Metallet må få svinge fritt. Hånda stopper svingningene.
-4 # # {N} skal lage lyden av en **hest** som går. Hva passer best? # 🥥 to halve kokosnøtter # 🔔 ei bjelle / 🎻 en fiolin / 🍃 et blad # Kokosskall mot hverandre gir en tørr «klipp-klopp», nesten som tre.
-45 # # Vi strammer en **streng** hardere. Hva skjer med tonen? # l:lys Den blir lysere. # l:mork Den blir mørkere. / l:lang Den blir lengre. / l:svak Den blir svakere. # En stram streng svinger fortere. Da blir tonen lysere.
-5 # # {N} lager en gitar av en melkekartong. Hva kan være **strengene**? # ➰ gummistrikker # 🥄 skjeer / 🪨 steiner / 🧻 dopapir # Strikkene kan strammes og svinge. Kartongen gjør lyden sterkere.
-5 # # Hvorfor er kontrabassen **mørkere** enn fiolinen? # 📏 Strengene er lengre og tykkere. # 🎨 Den er malt mørkere. / 🐌 Den spilles alltid saktere. / 📢 Den spilles alltid sterkere. # Lange og tykke strenger svinger langsomt. Da blir tonen mørk.
+1 # 🍳 # Du slår med ei skje på ei **stekepanne**. Hvilken lyd får du? # pling! # tokk! / pust! # Stekepanna er av metall. Metall klinger blankt. # Stekepanna er av metall. Hvordan låter metall?
+1 # 🚪 # Du banker på ei **dør av tre**. Hvilken lyd får du? # bank, bank! # pling, pling! / piiip! # Tre gir en tørr og kort lyd. # Bank på ei dør hjemme, og hør.
+12 # # Du slår på tre ting med ei skje. Hvilken **plinger**? # 🥫 en boks av metall # 🪵 en vedkubbe / 📦 en pappeske # Metall gir en blank lyd. Ta en tom boks, og hør selv! # Harde, blanke ting plinger best.
+2 # g:stoff/skinn # Hva gjør **skinnet** på tromma når vi slår? # 🏀 Det spretter opp og ned. # 😴 Det ligger helt stille. / 🎨 Det skifter farge. # Skinnet er stramt. Det spretter så fort at vi hører det som lyd. # Tenk på en trampoline.
+2 # i:trompet # En trompet er laget av metall. Hva er det som lager **tonen**? # 💨 lufta vi blåser inn # 🔨 at vi slår på metallet / 🧵 strengene inni # Vi blåser i trompeten. Da svinger lufta i røret, og vi hører en tone. # Trompeten er stille til du gjør noe. Hva må du gjøre?
+23 # # Hvem lager lyd med **luft** og hører til i kroppen din? # 🗣️ stemmen # 👏 klappene / 👣 trampene / 👌 knipsene # Stemmen bruker luft fra lungene. # Hva bruker du når du synger?
+3 # # Hvorfor heter det en **klangfarge**? # 👂 Hvert instrument har sin egen lyd. # 🎨 Instrumentene er malt i farger. / 🌈 Vi ser farger når vi spiller. / 📢 Alle spiller like sterkt. # Du kjenner igjen en venn på stemmen. Slik kjenner du igjen fiolinen på klangen. # Kan du kjenne igjen en venn på stemmen?
+3 # # Fiolinen og fløyta spiller **samme tone**. Hva er forskjellig? # 👂 klangen # 🎵 tonen / 🏷️ navnet på tonen / 🤷 ingenting # Tonen er den samme, men lyden er ulik. Det heter **klang**. # Lukk øynene. Hvordan vet du hvem som spiller?
+34 # # {N} legger hånda på triangelet mens det klinger. Hva skjer? # 🤫 Lyden stopper. # 📢 Lyden blir sterkere. / 🐇 Lyden blir raskere. / 🎵 Det kommer en ny tone. # Metallet må få svinge fritt. Hånda stopper svingningene. # Hva skjer når du holder fast noe som rister?
+4 # # {N} skal lage lyden av en **hest** som går. Hva passer best? # 🥥 to halve kokosnøtter # 🔔 ei bjelle / 🎻 en fiolin / 🍃 et blad # Kokosskall mot hverandre gir en tørr «klipp-klopp», nesten som tre. # Hovene sier «klipp, klopp».
+45 # # Vi strammer en **streng** hardere. Hva skjer med tonen? # l:lys Den blir lysere. # l:mork Den blir mørkere. / l:lang Den blir lengre. / l:svak Den blir svakere. # En stram streng svinger fortere. Da blir tonen lysere. # En stram streng svinger fortere.
+5 # # {N} lager en gitar av en melkekartong. Hva kan være **strengene**? # ➰ gummistrikker # 🥄 skjeer / 🪨 steiner / 🧻 dopapir # Strikkene kan strammes og svinge. Kartongen gjør lyden sterkere. # Strenger må kunne strekkes og svinge.
+5 # # Hvorfor er kontrabassen **mørkere** enn fiolinen? # 📏 Strengene er lengre og tykkere. # 🎨 Den er malt mørkere. / 🐌 Den spilles alltid saktere. / 📢 Den spilles alltid sterkere. # Lange og tykke strenger svinger langsomt. Da blir tonen mørk. # Store dyr har ofte mørk stemme.
 `);
 ferdighet({ id: "mu2-klang", fag: "musikk", trinn: 2, kap: "Hvordan musikken høres ut", navn: "Klang", ikon: "🔔", om: "Tre, metall, skinn, strenger og luft har hver sin lyd.",
   forklar: () => [
@@ -574,16 +574,16 @@ const FARGE1 = { A: "🟧", B: "🟦" };
 const L = Q(`
 1 # 🧦 🧦 # Når to deler av en sang er **helt like**, hva kaller vi dem? # A og A # A og B # Like deler får samme bokstav.
 1 # 🧦 🧢 # Når to deler av en sang er **ulike**, hva kaller vi dem? # A og B # A og A # En ny del får en ny bokstav.
-12 # # Hvilken del av en sang kommer **igjen og igjen** med de samme ordene? # 🔁 refrenget # 📖 verset / 🤫 pausen # Refrenget er det alle kan. Det kommer mellom versene.
+12 # # Hvilken del av en sang kommer **igjen og igjen** med de samme ordene? # 🔁 refrenget # 📖 verset / 🤫 pausen # Refrenget er det alle kan. Det kommer mellom versene. # Hvilken del kan du etter å ha hørt den to ganger?
 2 # g:form/ABA # Hva skjer etter del B i denne musikken? # 🔁 A kommer tilbake. # 🆕 Det kommer noe helt nytt. / 🔁 B en gang til # Vi leser fra venstre: A, B, A.
-2 # # Hva er **nytt** i hvert vers av en sang? # 📖 ordene # 🎵 melodien / 🥁 pulsen / 🎤 stemmen # Versene har som regel samme melodi, men nye ord forteller mer av historien.
-23 # # Alle i salen synger med på én del av sangen. Hvilken er det nok? # 🔁 refrenget # 📖 vers tre / 📖 vers fem / 🤫 pausen # Refrenget kommer mange ganger. Da lærer alle det fort.
+2 # # Hva er **nytt** i hvert vers av en sang? # 📖 ordene # 🎵 melodien / 🥁 pulsen / 🎤 stemmen # Versene har som regel samme melodi, men nye ord forteller mer av historien. # Refrenget er likt hver gang. Hva er annerledes i versene?
+23 # # Alle i salen synger med på én del av sangen. Hvilken er det nok? # 🔁 refrenget # 📖 vers tre / 📖 vers fem / 🤫 pausen # Refrenget kommer mange ganger. Da lærer alle det fort. # Hvilken del har alle hørt flere ganger?
 3 # # {N} lager en sang: vers, refreng, vers, refreng. Hvor mange **ulike** deler er det? # 2️⃣ to # 4️⃣ fire / 3️⃣ tre / 1️⃣ én # Det er fire deler til sammen, men bare to slag: vers og refreng.
-34 # # Hvorfor er det fint at noe **kommer tilbake** i musikken? # 💡 Da kjenner vi det igjen. # 😴 Da slipper vi å høre etter. / 📏 Da blir den kortere. / 🔇 Da blir den svakere. # Det er som å møte en venn på nytt. Så er det gøy med noe nytt imellom.
+34 # # Hvorfor er det fint at noe **kommer tilbake** i musikken? # 💡 Da kjenner vi det igjen. # 😴 Da slipper vi å høre etter. / 📏 Da blir den kortere. / 🔇 Da blir den svakere. # Det er som å møte en venn på nytt. Så er det gøy med noe nytt imellom. # Tenk på en sang du kjenner godt.
 4 # g:form/AABA # Hvor i musikken kommer det noe **nytt**? # 3️⃣ i del tre # 1️⃣ i del én / 2️⃣ i del to / 4️⃣ i del fire # A, A … så kommer B i del tre. Til slutt er A tilbake.
 45 # # Vi danser til ABA. Hvordan kan dansen **passe** til musikken? # 💃 samme trinn i start og slutt, nye trinn i midten # 🧍 stå stille hele tiden / 🎲 nye trinn i alle tre delene / 🔁 samme trinn i alle tre delene # Når musikken kommer tilbake, kan trinnene også komme tilbake.
 5 # # Et musikkstykke har delene A, B, A, C, A. Hva er det som holder stykket **sammen**? # 🔁 at A kommer igjen # 🆕 at alt er nytt / 🤫 at det er stille / 🏁 at det slutter med C # A er som veien hjem. Etter hver ny del kommer vi tilbake til A.
-5 # # {N} vil lage et **refreng** alle husker. Hva er lurt? # 🎯 få ord og en enkel melodi # 📚 mange vanskelige ord / 🎲 nye ord hver gang / 🤫 nesten ingen lyd # Korte og enkle refrenger setter seg i hodet.
+5 # # {N} vil lage et **refreng** alle husker. Hva er lurt? # 🎯 få ord og en enkel melodi # 📚 mange vanskelige ord / 🎲 nye ord hver gang / 🤫 nesten ingen lyd # Korte og enkle refrenger setter seg i hodet. # Tenk på et refreng du kan. Er det langt og vanskelig?
 `);
 ferdighet({ id: "mu2-form", fag: "musikk", trinn: 2, kap: "Hvordan musikken høres ut", navn: "Likt og ulikt", ikon: "🧩", om: "Hør hva som kommer igjen, og finn vers og refreng.",
   forklar: () => { const S = { A: DEL.A[0], B: DEL.B[0], C: DEL.C[0], i: INS[0], slag: "maracas" }; return [

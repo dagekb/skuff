@@ -45,7 +45,7 @@ Når noe er framhevet i navnet eller på bildet, må det stå hvor mange **prose
 
 ### Sukker har mange navn
 
-Glukose, fruktose, sirup, honning, druesukker, maltodekstrin. Ord som slutter på **-ose**, er ofte et slags sukker. Noen produsenter bruker tre slag i stedet for ett. Da veier hvert av dem litt, og de havner lenger ned på lista. Se derfor på linja **sukkerarter**. Der er alt lagt sammen, også det som finnes naturlig i melk og frukt.`,
+Glukose, fruktose, sirup, honning, druesukker. Alt dette er sukker. Ord som slutter på **-ose**, er ofte et slags sukker. Noen produsenter bruker tre slag i stedet for ett. Da veier hvert av dem litt, og de havner lenger ned på lista. Se derfor på linja **sukkerarter**. Der er alt lagt sammen, også det som finnes naturlig i melk og frukt.`,
     { feil: "Mange tror at E-nummer betyr at maten er farlig.", rett: "Et E-nummer betyr at stoffet er undersøkt og **godkjent** i Europa. E 300 er vitamin C, som finnes i appelsin. E 330 er sitronsyre. E 100 er det gule i gurkemeie. Du kan gjerne velge mat med få ingredienser, men ikke fordi numrene er giftige." },
     `### Hvor grovt er brødet?
 
@@ -69,7 +69,7 @@ Havre står på lista over allergener, og derfor er ordet framhevet, selv om den
   ], oppg: [
     { grad: 1, sp: "Se på baksiden av Morgengry. a) Hva er det mest av? b) Er det mest rosiner eller honning? c) Hvilke to allergener er i müslien?", svar: "a) havregryn b) rosiner (15 % mot 9 %) c) havre og hasselnøtter" },
     { grad: 3, sp: "Et brød er bakt av 300 g sammalt rug, 100 g sammalt hvete og 400 g fint hvetemel. Hvor mange prosent grovt er det, og hvor mange felt fylles?", linjer: 2, svar: "400 av 800 g er sammalt: 50 %. Det ligger mellom 26 og 50, altså to fylte felt." },
-    { grad: 4, sp: "Skriv ingredienslista til Scones på et kvarter (delkapittel 1C) i riktig rekkefølge. 1 dl hvetemel veier 60 g, 1 dl kefir 100 g, og 1 ts bakepulver 5 g. Sett strek under allergenene, slik fet skrift gjør på en pakke.", linjer: 4, svar: "Kefir 400 g, hvetemel 360 g, smør 50 g, bakepulver 15 g, salt 3 g. Lista: **kefir** (melk), **hvetemel**, **smør** (melk), bakepulver, salt. Det som er uthevet her, skal ha strek under." },
+    { grad: 4, sp: "Skriv ingredienslista til Scones på en halvtime (delkapittel 1C) i riktig rekkefølge. 1 dl hvetemel veier 60 g, 1 dl kefir 100 g, og 1 ts bakepulver 5 g. Sett strek under allergenene, slik fet skrift gjør på en pakke.", linjer: 4, svar: "Kefir 400 g, hvetemel 360 g, smør 50 g, bakepulver 15 g, salt 3 g. Lista: **kefir** (melk), **hvetemel**, **smør** (melk), bakepulver, salt. Det som er uthevet her, skal ha strek under." },
     { grad: 5, sp: "En frokostblanding har «havremel, sukker, glukosesirup, honning, sjokolade» på lista. Forsiden sier «Laget av havre». a) Hvorfor kan det likevel være mer sukker enn havre? b) Hvor på pakka finner du svaret?", linjer: 4, svar: "a) Sukkeret er delt på flere navn. Hver for seg veier de mindre enn havren, men sukker, glukosesirup og honning kan til sammen veie mer. b) På linja «sukkerarter» i næringsinnholdet." }
   ] },
   { navn: "Når kroppen tar feil", ferd: ["mh6-allergi"], km: "KM13629 KM13633", antall: [1, 2, 1, 1, 1], inn: [
@@ -109,7 +109,7 @@ Loven sier at **14 allergener** alltid skal stå på pakka og være framhevet, f
 
 ### Kake til alle
 
-Den beste måten å ta hensyn på er ofte å lage noe *alle* kan spise. Kaka under har ikke egg, melk eller nøtter. Kaker som denne ble populære i USA i 1930-årene, da mange ikke hadde råd til egg og smør.`,
+Den beste måten å ta hensyn på er ofte å lage noe *alle* kan spise. Kaka under har ikke egg, melk eller nøtter. Kaker som denne ble bakt i USA i 1930-årene, da mange ikke hadde råd til egg og smør.`,
     O({ tittel: "Sjokoladekake uten egg, melk og nøtter", porsjoner: 16, enhet: "biter", tid: "50 min", ovn: "175 grader", voksen: "ved ovnen", bilde: F.mat("sjokolade", { b: 130 }), ting: [[3, "dl", "hvetemel"], [2, "dl", "sukker"], [0.75, "dl", "kakao"], [1, "ts", "natron"], [0.5, "ts", "salt"], [1, "dl", "rapsolje"], [1, "ss", "eddik (7 %)"], [2.5, "dl", "kaldt vann"], "Glasur", [2, "dl", "melis"], [1, "ss", "kakao"], [1.5, "ss", "varmt vann"]], utstyr: ["bolle", "visp", "desilitermål", "form på 20 x 20 cm", "bakepapir", "trepinne"], steg: ["Sett ovnen på 175 grader. Legg bakepapir i forma.", "Visp alt det tørre sammen, til det ikke er noen klumper.", "Hell i olje, eddik og vann. Rør til røra er jevn, og ikke lenger. Se på boblene!", "Hell røra i forma **med en gang**, og sett den midt i ovnen.", "Stek i 30–35 minutter. Stikk en trepinne i midten. Den skal være tørr når du drar den ut.", "Avkjøl. Rør glasuren glatt, og smør den over."], tips: "Uten gluten: Bruk en glutenfri melblanding, eget utstyr og glutenfritt bakepulver eller rent natron. Les på kakaopakka. Noen har spor av melk eller nøtter." }),
     `Når Rima går hjem, stopper hun på trappa. Tolle sitter i bilen med vinduet nede.
 
@@ -141,7 +141,7 @@ I nettbutikken er det 23 slags yoghurt.
 
 **4. Bestem hva du leter etter først.** Mest fiber? Lavest pris? Noe Vanja kan spise? Det finnes ikke *én* beste vare. Det finnes en som passer best til det du trenger.`,
     { tab: [["Per 100 g", "Havfryd", "Sprøtind", "Skolepinnen"], ["Fisk", "65 %", "52 %", "58 %"], ["Salt", "0,9 g", "1,1 g", "0,7 g"], ["Fiber", "1,2 g", "1,0 g", "3,1 g"], ["Pris per kg", "110 kr", "64 kr", "89 kr"], ["Hvete / melk", "ja / nei", "ja / ja", "ja / nei"]], t: "Fiskepinneduellen. Alle merkene er tenkte." },
-    { eks: "Hvilken pakke gir mest *fisk* for pengene?", los: ["Havfryd: 1 kg har 650 g fisk. 110 : 0,65 = 169 kr for et kilo fisk.", "Sprøtind: 1 kg har 520 g fisk. 64 : 0,52 = 123 kr.", "Skolepinnen: 89 : 0,58 = 153 kr.", "Sprøtind er billigst også når vi bare regner fisken. Men den har melk i seg, så Vanja kan ikke spise den. Da faller valget på **Skolepinnen**, som er billigere enn Havfryd og har mest fiber og minst salt."], navn: "Eksempel: duellen avgjøres" },
+    { eks: "Hvilken pakke gir mest *fisk* for pengene?", los: ["Havfryd: 1 kg har 650 g fisk. 110 : 0,65 = 169 kr for et kilo fisk.", "Sprøtind: 1 kg har 520 g fisk. 64 : 0,52 = 123 kr.", "Skolepinnen: 89 : 0,58 = 153 kr.", "Sprøtind er billigst også når vi bare regner fisken. Men den har melk i seg, så Vanja kan ikke spise den. Da faller valget på **Skolepinnen**, som er billigere enn Havfryd og har mest fiber og minst salt.", "Alle tre har hvete, så Rima må få noe annet."], navn: "Eksempel: duellen avgjøres" },
     `### Hvor finner du tallene?
 
 - **Matvaretabellen** fra Mattilsynet har næringsinnholdet i rundt 2000 matvarer. Den er gratis og åpen for alle.
@@ -174,7 +174,7 @@ Hva skjer hvis klassen stiller med sin egen vare i duellen?`,
   ] },
   { navn: "Prisen slutter på 9", ferd: ["mh6-triks"], km: "KM13630", antall: [1, 1, 2, 1, 1], inn: [
     `Vanja har laget plakaten til åpningsdagen. Hun er fornøyd. Ganske lenge.`,
-    { f: F.reklame({ slagord: "Verdens beste bolle!", vare: "brod", merke: "Hjørnebakeriet", pris: 19, farge: "#c9482f", slag: "plakat", triks: ["slagord", "hast", "kjent", "pris"], vis: true, b: 330 }), t: "Vanjas første forslag, etter at klassen har satt tall på triksene." },
+    { f: F.reklame({ slagord: "Verdens beste bolle!", vare: "brod", merke: "6B", pris: 19, farge: "#c9482f", slag: "plakat", triks: ["slagord", "hast", "kjent", "pris"], vis: true, b: 330 }), t: "Vanjas første forslag, etter at klassen har satt tall på triksene." },
     `– Hvem har kåret den til verdens beste? spør Rima.
 
 – Og boller koster 15, ikke 19, sier Yosef.
@@ -189,7 +189,7 @@ Vanja sukker. Men hun er god på reklame, og derfor er hun også den som ser tri
 - **Kjente fjes:** En fotballspiller får betalt for å smile til en yoghurt. Det gjør hen ikke til ekspert.
 - **Pris:** 19 kroner føles mye billigere enn 20, men det skiller bare én krone.
 - **Store ord:** «Naturlig», «deilig», «best». De kan ikke måles, så de lover ingenting.
-- **Gratis:** «Kjøp 2, betal for 1» er bare billig hvis du trenger to.
+- **Gratis:** «Kjøp 3, betal for 2» er bare billig hvis du bruker alle tre.
 - **Følelser:** Vennegjengen på bildet har det gøy. Drikken har ikke noe med det å gjøre.`,
     `Før de begynner, bestemmer de hvem de vil nå: **målgruppa**. En yoghurt med tegneserie på er laget for barn. Den samme yoghurten i en svart boks er laget for voksne som trener.
 
