@@ -58,6 +58,14 @@
   .kort .naar { color: var(--fg); font-weight: 600; margin-bottom: 6px; }
   .lenker { display: flex; flex-wrap: wrap; gap: 0 16px; font-size: .92rem; }
   .lenker a { padding: 8px 0; }
+  .lenker button { font: inherit; padding: 8px 0; border: 0; background: none; color: var(--accent); text-decoration: underline; cursor: pointer; }
+  .spill { position: absolute; inset: 0; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+  .spill:focus-visible { outline-offset: -4px; }
+  .spill span { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; background: rgba(20, 16, 13, .72); color: #fff; }
+  .spill:hover span { background: var(--accent); color: var(--paa); }
+  .spill svg { width: 20px; height: 20px; margin-left: 3px; fill: currentColor; }
+  .trailer { grid-column: 1 / -1; scroll-margin: 16px; }
+  .trailer iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 8px; background: #000; }
   .tider { grid-column: 1 / -1; display: grid; gap: 12px; }
   .sted h4 { margin: 0; padding-top: 10px; border-top: 1px solid var(--line); font-size: .95rem; }
   .dag { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 16px; align-items: center; min-height: 44px; font-size: .95rem; }
@@ -177,12 +185,38 @@
     }
     return ut;
   }
+  /** Traileren spilles i kortet. YouTube lastes først når noen trykker, og bare én trailer er åpen om gangen. */
+  function lukkTrailer() {
+    document.querySelectorAll(".trailer").forEach(e => e.remove());
+    document.querySelectorAll("[data-trailer]").forEach(k => { k.setAttribute("aria-expanded", "false"); if (k.dataset.tekst) k.textContent = k.dataset.tekst; });
+  }
+  function visTrailer(t, artikkel) {
+    const apen = artikkel.querySelector(".trailer");
+    lukkTrailer();
+    if (apen) return;
+    const f = el("iframe"); f.title = "Trailer for " + t.tittel; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true;
+    f.referrerPolicy = "strict-origin-when-cross-origin";   // YouTube nekter å spille uten
+    f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(t.trailer) + "?autoplay=1&rel=0&playsinline=1&hl=no";
+    const boks = el("div", "trailer", f, el("div", "lenker", lenke("Åpne på YouTube", "https://www.youtube.com/watch?v=" + encodeURIComponent(t.trailer))));
+    artikkel.children[1].after(boks);
+    artikkel.querySelectorAll("[data-trailer]").forEach(k => { k.setAttribute("aria-expanded", "true"); if (k.dataset.tekst) k.textContent = "Lukk trailer"; });
+    boks.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }
+  function trailerknapp(t, tekst) {
+    const k = el("button", tekst ? "" : "spill", tekst || null); k.type = "button"; k.dataset.trailer = ""; k.setAttribute("aria-expanded", "false");
+    if (tekst) k.dataset.tekst = tekst;
+    else { k.setAttribute("aria-label", "Spill trailer for " + t.tittel); k.innerHTML = '<span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l16 9-16 9z"/></svg></span>'; }
+    k.onclick = () => visTrailer(t, k.closest(".kort"));
+    return k;
+  }
   function kort(t) {
     const kommer = !t.visninger.length;
     const fakta = el("ul", "fakta", el("li", "alder", alder(t)), t.norskTale ? el("li", "", "Norsk tale") : null, t.lengde ? el("li", "", t.lengde.replace(/(\d+)t/, "$1 t").replace(/(\d+)min/, "$1 min")) : null, t.arrangor ? el("li", "", t.arrangor) : null);
     const lenker = el("div", "lenker", ...["floro", "forde", "teater"].filter(s => t.lenker[s] && (valg.sted === "alle" || s === valg.sted || s === "teater")).slice(0, 1).map(s => lenke("Les mer", t.lenker[s])),
-      t.trailer ? lenke("Se trailer", "https://www.youtube.com/watch?v=" + encodeURIComponent(t.trailer)) : null);
-    return el("article", "kort", plakat(t), el("div", "", el("h3", "", t.tittel), fakta, kommer ? el("p", "naar", `Ventes ${skriv(t.premiere, { day: "numeric", month: "long" })} i ${Object.keys(t.lenker).filter(s => STED[s]).map(s => STED[s]).join(" og ")}`) : null, t.tekst ? el("p", "", t.tekst) : null, lenker), kommer ? null : tider(t));
+      t.trailer ? trailerknapp(t, t.trailerEngelsk ? "Se trailer (engelsk)" : "Se trailer") : null);
+    const bildet = plakat(t);
+    if (t.trailer) bildet.append(trailerknapp(t));
+    return el("article", "kort", bildet, el("div", "", el("h3", "", t.tittel), fakta, kommer ? el("p", "naar", `Ventes ${skriv(t.premiere, { day: "numeric", month: "long" })} i ${Object.keys(t.lenker).filter(s => STED[s]).map(s => STED[s]).join(" og ")}`) : null, t.tekst ? el("p", "", t.tekst) : null, lenker), kommer ? null : tider(t));
   }
   const del = (tittel, liste) => liste.length ? el("section", "", el("h2", "", tittel), el("div", "kort-liste", ...liste.map(kort))) : null;
 

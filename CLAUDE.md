@@ -135,6 +135,8 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - `.github/workflows/hent-kino.yml` kjører morgen og ettermiddag og lagrer `program.json` (siden leser den) og `raa.json` (sist hentet per kilde, brukes når en
   kilde feiler) på grenen `kino-data`. Lokalt leser siden `kino/data/` (ikke i git): `node kino/hent.js kino/data`.
 - Klokkeslettene er norsk tid uten tidssone. Plakatene vises rett fra kinoenes og teaterets egne adresser og kopieres ikke. Bare korte utdrag av omtalene.
+- Trailere (eieren ba om at de spilles av rett på siden, 26. desember 2026): YouTube-nøkkelen kommer fra kinoens filmside, ellers fra `RESERVE` i `hent.js` (offisielle
+  engelske, merket «engelsk»). De spilles i kortet fra youtube-nocookie.com, som først lastes når noen trykker.
 - Valgene ligger i localStorage `kino-sted` og `kino-visning`, per enhet.
 
 ## Konto (skuff.no/konto/)

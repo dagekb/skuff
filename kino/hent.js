@@ -14,6 +14,12 @@ const HUS = {
 };
 const TEATER = "https://www.teatervestland.no";   // bare de vanlige sidene: /wp-json/ er stengt i robots.txt
 
+// Offisielle engelske trailere (YouTube) for filmer der kinoene ikke har noen. Brukes bare til kinoen legger inn sin egen. Nøkkelen er nokkel(tittel).
+const RESERVE = {
+  "the-angry-birds-movie-3": "FjYzudbOzlY",   // Paramount Pictures
+  "drommen-om-narnia": "rUDxKRL2MPU",         // Netflix
+};
+
 const vent = ms => new Promise(r => setTimeout(r, ms));
 async function hent(url) {
   for (let i = 0; ; i++) {
@@ -169,6 +175,7 @@ function samle(raa) {
     }
   }
   const ut = [...alle.values()];
+  for (const t of ut) if (t.slag === "film" && !t.trailer && RESERVE[nokkel(t.tittel)]) { t.trailer = RESERVE[nokkel(t.tittel)]; t.trailerEngelsk = true; }
   ut.forEach(t => t.visninger.sort((a, b) => a.tid.localeCompare(b.tid)));
   const forst = t => t.visninger.length ? t.visninger[0].tid : t.premiere || "9";
   return ut.sort((a, b) => forst(a).localeCompare(forst(b)) || a.tittel.localeCompare(b.tittel, "nb"));
