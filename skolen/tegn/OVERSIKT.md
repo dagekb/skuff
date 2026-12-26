@@ -1,6 +1,6 @@
 # Illustrasjoner og modeller
 
-Laget av `node stjernereisen/tegn-test.js --oversikt`. Ikke rediger for hånd. Bruk: `F.bilde("id", { navn: true })`, `F.sim("id")`, se OPPSKRIFT.md. Navnet i parentes etter hver del er det eleven ser.
+Laget av `node skolen/tegn-test.js --oversikt`. Ikke rediger for hånd. Bruk: `F.bilde("id", { navn: true })`, `F.sim("id")`, se OPPSKRIFT.md. Navnet i parentes etter hver del er det eleven ser.
 
 ## bolger
 bolger.js: bølger, lyd, lys, elektrisitet, magnetisme, stråling og moderne fysikk, fra 5. trinn til fysikk 2.  
@@ -313,6 +313,10 @@ F.forsoksgraf({ punkter: [[1, 2.1], [2, 3.9]], feil: 0.3 })        målepunkter 
 - modell `termolov` Termofysikkens første lov: varme og arbeid på en gass. Stilles: Q = Varme tilført Q -300–300 J, W = Arbeid på gassen W -300–300 J. Tall: endring. Kan spilles av
 - funksjoner: `F.krefter`, `F.fartsgraf`, `F.bro`, `F.termometer`, `F.energiting`, `F.energikjede`, `F.sankey`, `F.maaler`, `F.usikkerhetTall`, `F.usikkerhet`, `F.lineaer`, `F.forsoksgraf` (se forklaringen øverst i filen)
 
+## instrumenter
+instrumenter.js: under arbeid
+- funksjoner: `F.INSTRUMENTER`, `F.instrumenter`, `F.instrument` (se forklaringen øverst i filen)
+
 ## jord
 Stjernereisen: jorda – vann, vær, årstider, geologi, kretsløp, klima, energi og miljø (js/bilde.js forklarer hvordan bildene er laget)  
 F.vaersymbol("regn")                et lite bilde av været. sol, lettskyet, skyet, regnbyger, regn, sludd, sno, hagl, torden, taake, vind, natt  
@@ -331,7 +335,7 @@ Metamorfe: gneis, skifer, marmor, kvartsitt, eklogitt, kleberstein
 F.STEINNAVN.gneis                 ["gneis", "metamorf", "kort om bergarten"]  
 F.pangea(200, { navn: true })       kart over hvor kontinentene lå, 0 til 250 millioner år siden (modellen «pangea» spiller det av)  
 Alle tar også { maks } (største bredde i piksler, unntatt målerne: maks_b). Teksten for skjermlesere røper ikke svaret, unntatt alderen i F.pangea.  
-Kystlinjer og plategrenser er forenklet fra stjernereisen/fag/kart.js (Natural Earth, Bird 2003). Plasseringen i fortiden er omtrentlig.
+Kystlinjer og plategrenser er forenklet fra skolen/fag/kart.js (Natural Earth, Bird 2003). Plasseringen i fortiden er omtrentlig.
 - `arstidvinter` Vinter: snofall (snøfall), tre (bart tre), fjord (is på fjorden), snomann (snømann), skispor (skispor), fjell (snødekte fjell)
 - `arstidvaar` Vår: snoflekk (snø som smelter), bekk (bekken blir stor), hvitveis (hvitveis), tre (museører), trekkfugl (trekkfugler kommer), fjell (snø på toppene)
 - `arstidsommer` Sommer: tre (bjørk med grønne blad), blomster (blomster), sommerfugl (sommerfugl), baat (seilbåt), fjell (lite snø i fjellet)
@@ -489,6 +493,89 @@ I tekster i figurene er _2 og _{ab} senket, og ^+ og ^{2−} hevet.
 - modell `gibbsenergi` Går reaksjonen av seg selv? ΔG = ΔH − TΔS. Stilles: H = ΔH -200–200 kJ/mol, S = ΔS -300–300 J/(K·mol), T = Temperatur 0–1000 K. Tall: G
 - funksjoner: `F.mol`, `F.molliste`, `F.molekyl`, `F.strek`, `F.lewis`, `F.geometri`, `F.trendtall`, `F.trend`, `F.konfig`, `F.elektronkonfig`, `F.spektre`, `F.spekter`, `F.energiprofil`, `F.entalpi`, `F.losetall`, `F.loselighet`, `F.titrering`, `F.titrerkurve`, `F.spenningsrekka`, `F.massespektrum`, `F.ir`, `F.kromatogram`, `F.tynnsjikt`, `F.polymer`, `F.nmr`, `F.gibbs` (se forklaringen øverst i filen)
 
+## kjokken
+Kjøkkenet: redskap, mål, teknikker, hygiene, varme, bildeoppskrifter, oppskriftskortet og modeller (mat og helse).  
+js/bilde.js og js/sim.js forklarer hvordan bilder og modeller er laget. Filen virker alene, uten tegn/mat.js.  
+REDSKAP   F.redskap("visp", { b: 80 })                   ett redskap på gjennomsiktig bunn. snu: true speiler. alt: teksten som leses (sier ikke navnet av seg selv)  
+F.redskap("visp", { b: 80, x: 10, y: 20 })     samme, til bruk inne i en annen SVG  
+F.REDSKAP.visp = { navn: "visp", bruk: "Piske inn luft", tegn }      alle redskapene, til oppgaver som trekker tilfeldig  
+kniver og skjæring: kokkekniv gronnsakskniv brodkniv spekekniv skjaerefjol skreller rivjern ostehovel pizzahjul  
+røre og løfte: visp spiralvisp slikkepott ose sleiv stekespade tang sil dorslag kjevle pensel potetstapper hvitlokspresse sitronpresse boksapner morter  
+maskiner: handmikser stavmikser foodprosessor brodrister vannkoker mikrobolgeovn komfyr kjoleskap fryser oppvaskmaskin vaffeljern takke  
+boller og mål: bakebolle miksebolle desilitermal litermal spiseskje teskje kryddermal malesett kjokkenvekt steketermometer minuttur  
+gryter og former: kasserolle gryte lokk stekepanne wok langpanne stekebrett brodform kakeform muffinsform ildfastform rist bakepapir  
+rent og trygt: grytekluter forkle kjokkenhandkle oppvaskkost svamp klut sape brannteppe  
+bordet: gaffel kniv skje bestikk tallerken dyptallerken bolle glass kopp serviett matboks termos  
+MÅL OG KNOTTER (alt: teksten som leses. Den røper ikke tallet av seg selv)  
+F.maalebeger({ dl: 2.5, stor: true, farge: "#8fcbe9" })        stor: litermål med 10 dl, ellers 5 dl. Strek for hver halve dl. tekst: false tar bort tallene  
+F.skjemaal(["1 ss", "0,5 ts", "2 krm"])                        måleskjeer med innhold, i riktig forhold (15, 5 og 1 ml). farge på innholdet, tekst: false skjuler målene  
+F.kjokkenvekt({ g: 350, ting: "mel" })                         ting: mel sukker salt havregryn ris kakao linser rosiner (i bolle), en vare under, eller egen SVG. enhet: "kg"  
+F.steketermometer({ grader: 75, ting: "kjott" })               ting: en vare, egen SVG eller "" (bare termometeret)  
+F.ovn({ grader: 200, program: "varmluft", hylle: "midten" })   program: "over- og undervarme" varmluft grill undervarme lys. hylle: øverst midten nederst. mat: egen SVG på platen  
+F.platetopp({ plater: [0, 6, 0, 3] })                          ovenfra: bak venstre, bak høyre, foran venstre, foran høyre, 0–9. tekst: false skjuler tallene  
+F.mengde(1.5) = "1 ½", F.mengde(2.3) = "2,3"  
+varer (ting): gulrot lok tomat agurk salat kylling kjott kjottdeig laks egg melk ost smor brod potet paprika eple mel baer rester  
+OPPSKRIFT  F.oppskrift({ tittel: "Havregrøt", porsjoner: 2, til: 6, tid: "10 min", ovn: "200 grader", voksen: "ved komfyren", bilde: F.rett("havregrot"),  
+ting: [[2, "dl", "havregryn"], [0.5, "ts", "salt"], "På toppen", ["", "", "litt kanel"]], utstyr: ["kasserolle"], steg: ["…"], bildesteg: [svg, …], tips: "…" })  
+Tallene i ting gjelder for «porsjoner» og regnes om til «til». En tekst i ting blir en liten overskrift. voksen: true gir bare «Sammen med en voksen».  
+enhet: "boller" når oppskriften gir stykker. Rutene kan krysses av på skjermen og er tomme på papir. Tall inne i stegene regnes ikke om. CSS: klassene fopp…  
+F.bildesteg("pannekakesteg")          alle rutene som en liste til bildesteg i kortet. F.bildesteg("pannekakesteg", 4, { b: 150 }) er én rute (til rekke og par)  
+F.bildestegtekst("pannekakesteg")     [["visp mel og melk", "Ha mel og …"], …]  
+Virker for: handvask eggkoking koking oppvask kutt lokkutt varmemetoder varmeoverforing jevning emulsjon gluten heving deigsteg  
+pannekakesteg grotsteg sausesteg suppesteg kakesteg  
+BILDER     F.bilde(id, { navn: true })  
+hygiene og sikkerhet: handvask korshygiene kledd kjokkenet sikkerkjokken forstehjelp brann kjoleskapet temperaturer oppvask  
+teknikk: skjaereteknikk vippegrep tunnelgrep kutt lokkutt eggdeling koking varmemetoder varmeoverforing eggkoking  
+hva som skjer i maten: jevning emulsjon bruning gluten heving  
+i steg: deigsteg kakesteg pannekakesteg sausesteg suppesteg grotsteg      bordet og planen: dekkebord anretning rekkefolge  
+Bilder med nummer i rutene kan vises uten: F.bilde("lokkutt", { nr: false })  
+MODELLER   F.sim(id, start)  
+porsjoner { n, rett: pannekaker|grot|suppe }   matogtid { temp, timer }   kjernetemperatur { ovn, min, ting: stek|kylling }   koktegg { min }  
+hevedeig { temp, min }   kokepunkt { plate, min }   arbeidsplan { potet, fisk, salat: minutter før klokka 17 }  
+Tallene er forenklede modeller: de viser hvordan det henger sammen, og er ikke en stektetabell.
+- `handvask` Slik vasker du hendene: vaat (skyll), saape (såpe), mellom (mellom fingrene), tommel (tomlene), negler (fingertuppene), tork (skyll og tørk)
+- `korshygiene` Hold rått kjøtt og grønnsaker hver for seg: kjott (rått kjøtt), bakterier (bakterier), salat (salat med kjøttsaft), rodfjol (egen fjøl til rått kjøtt), vask (vask i mellom), gronnfjol (egen fjøl til grønt)
+- `kledd` Klar for kjøkkenet: haar (samlet hår), erme (oppbrettede ermer), hender (rene hender), ringer (ingen ringer), negler (korte negler), plaster (plaster på sår), forkle (rent forkle)
+- `kjokkenet` Kjøkkenet på skolen: kjoleskap (kjøleskap), skap (overskap), vifte (vifte), teppe (brannteppe), forstehjelp (førstehjelp), vask (vask), benk (benk), avfall (avfall), skuff (skuffer), komfyr (komfyr)
+- `sikkerkjokken` Finn farene på kjøkkenet: haar (løst hår), haandtak (håndtak ut av kanten), klut (klut ved plata), kniv (kniv i oppvask- vannet), vann (vann på gulvet), skuff (åpen skuff), ledning (ledning ved vann)
+- `forstehjelp` Førstehjelp på kjøkkenet: brent (brent deg?), vann (lunkent vann i 20 minutter), kutt (kuttet deg?), press (press og hold hånden opp), plaster (plaster), ring (ring 113)
+- `brann` Brann i fett: kvel flammene, bruk aldri vann: lokk (legg på lokk), skru (skru av plata), vann (aldri vann!), ring (ring 110)
+- `eggkoking` Så lenge koker egget: m4 (4 minutter), m6 (6 minutter), m8 (8 minutter), m10 (10 minutter)
+- `kjoleskapet` Hva skal ligge hvor i kjøleskapet?: ferdig (rester og ferdigmat), meieri (ost, melk og yoghurt), raatt (rått kjøtt og fisk), gront (grønnsaker og frukt), dor (drikke, smør og syltetøy), grader (4 grader)
+- `temperaturer` Temperaturer på kjøkkenet: koking (vann koker), kjerne (trygt gjennomstekt), varmhold (holde maten varm), fare (faresonen), kjol (kjøleskap), frys (fryser)
+- `skjaereteknikk` Bjørneklo og grepet om kniven: klo (bjørneklo), knoker (knokene styrer kniven), tupper (fingertuppene er trukket inn), spiss (spissen i fjøla), grep (fast grep om skaftet), skiver (like tykke skiver)
+- `vippegrep` Vippegrep: hakke urter og løk: spiss (spissen blir stående), flat (flat hånd oppå bladet), skaft (skaftet går opp og ned), urter (hakket persille)
+- `tunnelgrep` Tunnelgrep: dele runde ting i to: tommel (tommelen på den ene siden), fingre (fingrene på den andre siden), tunnel (tunnelen), flat (flat side ned), kniv (kniven)
+- `kutt` Måter å kutte på: skiver (skiver), staver (staver), terninger (terninger), strimler (strimler), finhakk (finhakk), baater (båter)
+- `lokkutt` Slik hakker du løk: del (del i to), langs (snitt mot roten), tvers (skjær på tvers), hakk (små terninger)
+- `eggdeling` Skille plomme og hvite: skall (halvt skall), plomme (plomme), hvite (eggehvite), bolle1 (bolle til hviter), bolle2 (bolle til plommer)
+- `koking` Fra rolig til fosskoking: posjere (posjere), trekke (trekke), smaakoke (småkoke), fosskoke (fosskoke)
+- `oppvask` Vask opp i riktig rekkefølge: glass (1. glass), bestikk (2. bestikk), tallerkener (3. tallerkener), gryter (4. gryter)
+- `varmemetoder` Sju måter å varme mat på: koke (koke), dampe (dampe), steke (steke), ovnsbake (bake i ovn), wokke (wok), grille (grille), mikro (mikrobølge)
+- `varmeoverforing` Slik kommer varmen fram til maten: ledning (ledning), stromning (strømning), straaling (stråling)
+- `jevning` Mel tykner sausen: kaldt (rør ut i kaldt), varm (varm opp, rør), sveller (kornene sveller), tykk (sausen er tykk)
+- `emulsjon` Olje og vann blandes med eggeplomme: lag (olje over vann), ristet (ristet), emulsjon (med eggeplomme)
+- `bruning` Bruning gir smak og farge: blek (ikke brunet), lys (så vidt gyllen), brun (gyllenbrun), svidd (svidd), grense (bruningen begynner)
+- `gluten` Elting lager et seigt nett: for (før elting), etter (etter elting), luft (holder på lufta)
+- `heving` Fire måter å få luft i deigen: gjaer (gjær), bakepulver (bakepulver), pisket (pisket luft), damp (damp)
+- `deigsteg` Fra mel til ferdig brød: blande (bland), elte (elt), heve (hev), forme (form), etterheve (etterhev), stek (stek)
+- `pannekakesteg` Pannekaker i seks steg: mel (visp mel og melk), egg (ha i egg), hvile (la røra svelle), hell (hell i varm panne), snu (snu), spis (server)
+- `grotsteg` Havregrøt i seks steg: maal (mål havregryn), vann (ha i vann), kok (kok opp), ror (rør og småkok), salt (smak til med salt), spis (server)
+- `sausesteg` Hvit saus i seks steg: smor (smelt smør), mel (rør inn mel), melk (spe med melk), kok (småkok), smak (smak til), bruk (server)
+- `suppesteg` Grønnsakssuppe i seks steg: kutt (kutt grønnsaker), fres (fres løk), vann (hell i kraft), kok (småkok), mos (kjør glatt), spis (server)
+- `kakesteg` Sukkerbrød i seks steg: pisk (pisk eggedosis), sikt (sikt i mel), vend (vend forsiktig), form (hell i form), stek (stek), pynt (avkjøl og pynt)
+- `dekkebord` Slik dekker du bordet: tallerken (tallerken), gaffel (gaffel), kniv (kniv), skje (suppeskje), glass (glass), serviett (serviett), dessert (dessertskje)
+- `anretning` Samme mat, to måter å legge den opp på: rotete (rotete), fin (fint lagt opp), farger (farger), hoyde (litt høyde), kant (ren kant)
+- `rekkefolge` Plan for middag klokka fem: klar (gjør klar), potet (poteter: skrell og kok), fisk (laks: krydre og stek), salat (salat: skyll og kutt), bord (dekk bordet), spis (spis)
+- modell `porsjoner` Oppskriften til flere eller færre. Stilles: n = Personer 1–12, rett = Rett pannekaker/grot/suppe. Tall: n, hvetemel, melk, egg, salt
+- modell `matogtid` Bakterier i maten som står framme. Stilles: temp = Temperatur -18–100 °C, timer = Tid 0–12 timer. Tall: temp, timer, antall, fare
+- modell `kjernetemperatur` Kjernetemperatur i en stek. Stilles: ovn = Ovnen 100–225 °C, min = Tid i ovnen 0–150 min, ting = Kjøtt stek/kylling. Tall: kjerne, ovn, min
+- modell `koktegg` Så lenge koker egget. Stilles: min = Koketid 0–14 min. Tall: min
+- modell `hevedeig` Gjærdeig som hever. Stilles: temp = Temperatur 0–60 °C, min = Tid 0–180 min. Tall: ganger, temp, min
+- modell `kokepunkt` Vann på plata. Stilles: plate = Plata 0–9, min = Tid 0–30 min. Tall: temp, koker, plate. Kan spilles av
+- modell `arbeidsplan` Middagen er klokka fem. Når må du begynne?. Stilles: potet = Poteter, start 5–60 min før, fisk = Laks, start 5–60 min før, salat = Salat, start 5–60 min før. Tall: potet, fisk, salat, passer
+- funksjoner: `F.REDSKAP`, `F.redskap`, `F.bildesteg`, `F.bildestegtekst`, `F.mengde`, `F.maalebeger`, `F.skjemaal`, `F.kjokkenvekt`, `F.steketermometer`, `F.ovn`, `F.platetopp`, `F.oppskrift` (se forklaringen øverst i filen)
+
 ## kropp
 Stjernereisen: illustrasjoner av menneskekroppen (js/bilde.js forklarer hvordan de er laget)
 - `oye` Øyet: hornhinne (hornhinnen), pupill (pupillen), iris (regnbuehinnen), linse (linsen), glass (glasslegemet), netthinne (netthinnen), gulflekk (den gule flekken), nerve (synsnerven), senehinne (senehinnen)
@@ -559,6 +646,195 @@ Stjernereisen: illustrasjoner av menneskekroppen (js/bilde.js forklarer hvordan 
 - modell `blodsukker` Blodsukkeret etter et måltid. Stilles: k = Karbohydrater 10–120 g, v = Kroppen frisk/uten/med. Tall: topp, etterTo. Kan spilles av
 - modell `puls` Pulsen fra hvile til løping. Stilles: i = Hvor hardt 0–100 %, a = Alder 6–80 år. Tall: puls, maks, hvile. Kan spilles av
 - funksjoner: `F.matvare` (se forklaringen øverst i filen)
+
+## mat
+Mat og helse: matvarer, retter, smak, næring og merking  
+F.mat("gulrot")  én matvare (163). Navnene står i F.matvarer[id] = { navn: "gulrot", art: "en", flertall: "gulrøtter", gruppe: "gront" }, gruppene i F.matgrupper.  
+F.rett("taco")   én rett på fat, i skål eller i gryte (56). F.retter[id] = { navn, slag }.  
+Valg for begge: b (bredde, ellers 120 og 160), snu: true, skygge: false, alt: "…". Med x og y blir det en indre <svg> som kan legges i en annen tegning.  
+alt må settes når tegningen skal beskrives: uten den står det bare «Tegning av en matvare», så svaret ikke røpes. id-en uten æ, ø og å, men «brødskive» går også.  
+F.merke("nokkelhull")  merker på maten: nokkelhull, okologisk, eublad, norsk, rettferdig, fiske, betegnelse, glutenfri, laktosefri, vegansk, halal, resirkulering,  
+matkontakt, kjolevare, frysevare, pant, grov1 til grov4 (brødskalaen). F.merker[id] = { navn, om }. Egne skisser som viser ideen, ikke de ekte logoene.  
+F.vare({ navn, slogan, bilde: "havregryn", slag: "eske" | "pose" | "boks" | "beger", farge: "#c9782c", merker: ["nokkelhull"], vekt: "500 g",  
+ingredienser: [["havregryn", 62], ["honning", 12], "salt"], allergener: ["havre"], spor: ["mandler"],  
+naering: { energi: 1840, fett: 16, mettet: 1.8, karbo: 58, sukker: 14, fiber: 8, protein: 10, salt: 0.35 }, per: 100, porsjon: 45, enhet: "g", kcal: 1,  
+oppbevaring: "Tørt …", dato: ["Best før", "12.03.2027"], opprinnelse: "Norge", produsent: "…", side: "foran" | "bak" | "begge", vis: "naering" })  
+En tenkt matpakning. Ord i ingrediensene som inneholder et av allergenene, får fet skrift. porsjon gir en kolonne til. energi er i kJ, kcal: 1 viser også kcal.  
+vis markerer ett felt med gult: ingredienser, allergener, naering, oppbevaring, dato, vekt, opprinnelse eller produsent.  
+Bilder (F.bilde): matgrupper, matsirkel, grunnsmaker, smaksloker, sansene, tekstur, korn, eggtest, grovhet, fettsyrer, naering, tallerkener, kroppogmat, langsomme,  
+allergener, matregnbue, frokost, matpakken, sesong, lokalt. grovhet tar { prosent: false } (uten tallene).  
+Modeller (F.sim): tallerkenbygger, sukkerbiter, grovhetssim, blodsukkermat.  
+Fakta: kostrådene fra Helsedirektoratet (tallerkenen: halvparten grønt), Brødskala'n, Matvaretabellen (sukker i drikke, runde tall), forskriften om matinformasjon  
+(de 14 allergenene) og Statsforvalterens sesongkalender. Kurvene for blodsukker er skisser, ikke målinger.
+- `matgrupper` Matvaregruppene i et matskap: gront (grønnsaker), frukt (frukt og bær), korn (korn og brød), potet (poteter), belg (bønner og linser), fisk (fisk og sjømat), meieri (melk og ost), kjott (kjøtt og egg), fett (olje og nøtter)
+- `matsirkel` Matsirkelen: hvor mye av hver matgruppe: gront (grønnsaker, frukt og bær), korn (korn og poteter), meieri (melk og ost), protein (fisk, bønner, egg og kjøtt), fett (olje og nøtter), vann (vann)
+- `grunnsmaker` De fem grunnsmakene med mat: salt (salt), sott (søtt), surt (surt), bittert (bittert), umami (umami)
+- `smaksloker` Smaksløkene: du kjenner alle smakene over hele tunga: tupp (tuppen), side (siden), bak (bakerst), midt (midten), lok (smaksløk), pore (åpning), celle (smaksceller), nerve (nerve til hjernen)
+- `sansene` Sansene ved matbordet: syn (synet), lukt (lukten), smak (smaken), horsel (hørselen), folelse (følelsen)
+- `tekstur` Hvordan maten kjennes i munnen: spro (sprø), myk (myk), kremet (kremet), seig (seig), saftig (saftig), hard (hard)
+- `korn` Et hvetekorn i snitt, og hva mel er laget av: skall (skallet (kliet)), hvite (frøhviten), kim (kimen), skjegg (børsten), sammalt (sammalt mel), siktet (siktet mel)
+- `eggtest` Er egget ferskt? Legg det i vann: fersk (ferskt), eldre (noen uker), gammelt (gammelt), luft (luftrommet)
+- `grovhet` Fra fint til ekstra grovt brød: fint (fint), halvgrovt (halvgrovt), grovt (grovt), ekstra (ekstra grovt)
+- `fettsyrer` Mettet og umettet fett i maten: umettet (mest umettet fett), mettet (mest mettet fett), boyd (bøyde kjeder: flytende), rett (rette kjeder: fast)
+- `naering` Hvor finner du viktige næringsstoffer?: jern (jern), kalsium (kalsium), vitc (vitamin C), vitd (vitamin D), b12 (vitamin B12), folat (folat), jod (jod), omega3 (omega-3)
+- `tallerkener` Tre balanserte tallerkener: laks (laks og poteter), dal (dal, ris og naan), bonner (bønner og tortilla)
+- `kroppogmat` Hva maten gjør i kroppen: hjerne (hjernen), muskler (musklene), mage (magen og tarmen), oyne (øynene), blod (blodet), bein (beina og tennene)
+- `langsomme` Blodsukkeret etter fint og grovt brød: fint (fint brød), grovt (grovt brød), start (du spiser)
+- `allergener` De 14 allergenene som skal merkes: gluten (gluten), skalldyr (skalldyr), egg (egg), fisk (fisk), peanott (peanøtter), soya (soya), melk (melk), notter (nøtter), selleri (selleri), sennep (sennep), sesam (sesamfrø), sulfitt (sulfitt), lupin (lupin), blotdyr (bløtdyr)
+- `matregnbue` Spis regnbuen: frukt og grønt i fem farger: rod (rødt), oransje (oransje og gult), gronn (grønt), bla (blått og lilla), hvit (hvitt)
+- `frokost` Et godt frokostbord: grot (havregrøt med bær), brod (grove brødskiver), melk (melk), vann (vann), frukt (frukt), gront (grønnsaker), egg (egg)
+- `matpakken` En god matpakke: brod (grovt brød), gront (grønnsaker), frukt (frukt og bær), protein (egg og kikerter), vann (vann)
+- `sesong` Norske grønnsaker, frukt og bær gjennom året: vinter (vinter), var (vår), sommer (sommer), host (høst)
+- `lokalt` Norske råvarer og hvor de kommer fra: fjell (fjellet), sjo (havet og fjorden), skog (skogen), gard (gården), aker (åkeren), hage (frukthagen)
+- modell `tallerkenbygger` Bygg en balansert tallerken. Stilles: gront = Grønnsaker ingen/salat/brokkoli/gulrot/erter, korn = Korn eller potet ingen/potet/ris/pasta/brod, protein = Protein ingen/laks/bonner/egg/kylling, del = Plass til grønt kvart/halv. Tall: gront, grupper, ferdig
+- modell `sukkerbiter` Hvor mye sukker er det i drikken?. Stilles: drikke = Drikke vann/melk/juice/saft/iste/brus/energi, ml = Mengde 100–500 ml. Tall: biter, gram
+- modell `grovhetssim` Brødskalaen: hvor grovt er brødet?. Stilles: korn = Sammalt mel og hele korn 0–100 %. Tall: korn, felt
+- modell `blodsukkermat` Blodsukkeret etter et måltid. Stilles: mat = Mat drikke/fint/grovt, fiber = Tilbehør nei/ja. Tall: topp. Kan spilles av
+- funksjoner: `F.matvarer`, `F.matgrupper`, `F.mat`, `F.retter`, `F.rett`, `F.merker`, `F.merke`, `F.vare` (se forklaringen øverst i filen)
+
+## matvei
+Mat og helse: matens vei fra råvare til måltid, konservering, matkulturer, forbruk og bærekraft (js/bilde.js og js/sim.js forklarer bildene og modellene)  
+Bildene brukes slik: F.bilde("kornvei", { navn: true }). Filen virker uten mat.js og kjokken.js: alt den trenger, er tegnet her.  
+F.kjede(["aker", ["molle", "mølla"], "bakeri"], { … })   en egen rekke av steg, fra venstre til høyre og så tilbake. Et steg er en id fra  
+listen under, eller [id, eget navn]  
+kol: 3, nr: true, navn: true      steg i bredden, tall i hjørnet, navn under  
+b: 390, maks, alt                 bredden på tegningen, største bredde på siden, tekst for skjermlesere  
+Til oppgaver der stegene skal settes i rekkefølge: bruk navn: false og nr: false, og lag alt-teksten selv  
+F.kjedesteg("tresking", { b: 160, alt })   ett steg som et lite bilde (120 x 96)  
+F.KJEDESTEG                         alle stegene: F.KJEDESTEG.tresking.navn gir navnet. Id-ene:  
+aker tresking molle bakeri butikkbrod brodmat kubeite melking tankbilen meieri butikkmelk melkeglasset lope ostekorn  
+myse ostepress saltlake ostelager fiskebaat fiskemottak fiskeforedling kjolebil fiskedisk fiskemiddag settefisk merd  
+lakseforedling butikklaks laksemiddag potetsetting potetplante potethosting potetvask butikkpotet potetmat epleblom  
+epletre eplehosting epleknusing eplepress eplejuice honsehus eggsamling eggpakkeri butikkegg eggkoking frokostegget  
+gaarden dyretransport slakteri kjottforedling butikkjott kjottmiddag reinbeite reinsamling reinslakt reinforedling  
+bidoskoking reinmaaltid kakaotre kakaogjaring kakaotorking kakaoskip sjokoladefabrikk sjokoladen risplanting  
+risterrasse rishosting risterking rismolle risbolle bananplante bananhosting bananvask bananskip bananmodning  
+butikkbanan saafro vanne luke hostegulrot vaskekutt spisegront bieblomst bikuben vokstavle slynge tappehonning  
+honningbrod rensebaer kokesylt reneglass fylleglass lokkglass kjoligsylt raavarer fylleboks lukkeboks autoklav boksbad  
+hermetikkhylle gahkkudeig gahkkuheve gahkkuform gahkkustek gahkkureist gahkkuspis maiskoke masa masaball  
+tortillapresse comal tacofyll naandeig naanheve naanform tandoor naanut naanspis sushiris sushieddik noririsen  
+sushifyll sushirull sushikutt lefsedeig lefseemne lefsekjevle lefsetakke lefsesmor lefsebrett fisketur fiskerens  
+fiskskyll fiskmel fiskpanne fisktallerken  
+F.festbord("jul", { navn: true })   et dekket bord til en høytid: jul, id, paske, diwali, same (samefolkets dag), nouruz. Det samme som  
+F.bilde("festjul"), F.bilde("festid") … Bordene er eksempler: folk feirer på ulike måter  
+F.reklame({ slagord, vare, … })     en tenkt annonse, uten ekte merker  
+vare                              brus, sjokolade, yoghurt, chips, frokost, burger, is, eple, vann, juice, brod, melk  
+slag: "plakat"                    eller "post" (i sosiale medier) eller "video"  
+merke: "Sprutt", pris: 19         oppdiktet merke og pris (tall eller tekst). farge: "#e2487a", liten: "liten skrift nederst"  
+triks: ["hast", "kjent"]          det som tegnes inn: hast (bare i dag), kjent (kjent person), figur (figur for barn), sunn («Naturlig»),  
+gratis (kjøp 2, betal 1), glede (hjerter), skjult (liten skrift). slagord, farger og pris får bare tall  
+vis: true                         setter tall ved triksene og forklarer dem under. Uten vis røpes ingenting  
+F.kvittering([["Melk", 22.9], ["Brød", 2, 34.9]], { … })   [vare, pris] eller [vare, antall, pris per stk]. Summen regnes ut  
+butikk, dato, betalt              tekster. rabatt: ["Kupong", -10]. sum: false tar bort summen  
+skjul: "sum"                      viser «?» i stedet for summen, eller for prisen på varen med det navnet  
+F.prislapp({ navn: "Havregryn", pris: 23.9, mengde: "1,1 kg", enhetspris: "21,73 kr per kg" })   hyllelapp  
+for: 49.9                         prisen før tilbudet (gul lapp). skjul: "enhetspris" eller "pris" gir «?»  
+F.MATTALL                           tallene bak klimamat, vannavtrykk, matsvinn, selvforsyning og mattransport. De står først i koden under,  
+med kilde, og kan rettes der. Alle er anslag. Selvforsyning og matsvinn bør ses over én gang i året  
+Produksjon: kornvei melkvei ostevei fiskevei laksevei potetvei eplevei eggvei kjottvei reinvei kakaovei risvei bananvei gronnsaksvei honningvei  
+Konservering: konservering torkfisk klippfisk rokeri graving raking salting sylting safting hermetikk frysing syrning stabbur samiskmat  
+njalla kokegrop arran  
+Måltider: maltid skolemaaltid frokostverden bordskikk hoytidsmat fest… krydderveien tortillasteg naansteg sushisteg lefsesteg gahkkusteg  
+kjokkenhage sanking fiske  
+Forbruk: matsvinn rester sorteringskjokken sesongvalg mattransport butikken makt matsikkerhet selvforsyning beredskap. Modeller: klimamat  
+vannavtrykk. (Kompost står i en annen fil.)
+- `kornvei` Fra korn til brød: aker (åkeren), tresking (tresking), molle (mølla), bakeri (bakeriet), butikkbrod (butikken), brodmat (brødskiva)
+- `melkvei` Fra ku til glass: kubeite (kua på beite), melking (melking), tankbilen (tankbilen), meieri (meieriet), butikkmelk (kjøledisken), melkeglasset (melkeglasset)
+- `ostevei` Fra melk til ost: lope (syre og løype), ostekorn (skjære ostemassen), myse (mysen renner av), ostepress (pressing), saltlake (saltlake), ostelager (lagring)
+- `fiskevei` Fra hav til tallerken: fiskebaat (fiskebåten), fiskemottak (fiskemottaket), fiskeforedling (foredling), kjolebil (kjølebilen), fiskedisk (fiskedisken), fiskemiddag (middagen)
+- `laksevei` Laksens vei fra anlegg til middag: settefisk (settefisk), merd (merden), lakseforedling (foredling), kjolebil (kjølebilen), butikklaks (butikken), laksemiddag (middagen)
+- `potetvei` Fra settepotet til middag: potetsetting (sette poteter), potetplante (planten vokser), potethosting (høsting), potetvask (vask og sortering), butikkpotet (butikken), potetmat (kokte poteter)
+- `eplevei` Fra epletre til jus: epleblom (blomstring), epletre (eplene modnes), eplehosting (plukking), epleknusing (vask og kverning), eplepress (pressing), eplejuice (eplejus)
+- `eggvei` Fra høne til frokostegg: honsehus (hønene), eggsamling (eggene samles), eggpakkeri (eggpakkeriet), butikkegg (butikken), eggkoking (koking), frokostegget (egg til frokost)
+- `kjottvei` Fra gård til middag: gaarden (gården), dyretransport (transport), slakteri (slakteriet), kjottforedling (foredling), butikkjott (butikken), kjottmiddag (middagen)
+- `reinvei` Fra reinen på vidda til måltidet: reinbeite (reinen beiter), reinsamling (samling), reinslakt (slakteri), reinforedling (foredling), bidoskoking (bidos kokes), reinmaaltid (måltidet)
+- `kakaovei` Fra kakaotre til sjokolade: kakaotre (kakaotreet), kakaogjaring (gjæring), kakaotorking (tørking), kakaoskip (skipet), sjokoladefabrikk (fabrikken), sjokoladen (sjokolade)
+- `risvei` Fra risåker til bolle: risplanting (planting), risterrasse (risen vokser), rishosting (høsting), risterking (tresking og tørking), rismolle (rismølla), risbolle (ris på bordet)
+- `bananvei` Bananens reise: bananplante (bananplanten), bananhosting (høsting), bananvask (vask og pakking), bananskip (kjøleskipet), bananmodning (modning), butikkbanan (butikken)
+- `gronnsaksvei` Fra frø til matfat: saafro (så frø), vanne (vanne), luke (luke ugress), hostegulrot (høste), vaskekutt (vaske og kutte), spisegront (spise)
+- `honningvei` Fra blomst til honning: bieblomst (nektar), bikuben (bikubene), vokstavle (ta ut tavler), slynge (slynging), tappehonning (tapping), honningbrod (honning på brød)
+- `konservering` Slik holder maten seg: vann (vann), varme (varme), mat (næring), tid (tid), surhet (lite syre), torking (tørking), salting (salting), kulde (frysing), syrning (syrning), koking (hermetisering), royking (røyking)
+- `torkfisk` Tørrfisk på hjell: hjell (hjell), fisk (torsk), sol (sol), vind (vind), sjo (havet)
+- `klippfisk` Klippfisk: flekke (1 flekke), salte (2 salte), torke (3 tørke), svaberg (svaberg), stabel (stabel), snu (snu fisken)
+- `rokeri` Kaldrøyking og varmrøyking: kald (kaldrøyking), varm (varmrøyking), royk (røyk), flis (flis av løvtre), laks (laks), temp (termometer)
+- `graving` Gravlaks i lag: press (press), topp (filet med skinnet opp), krydder (salt, sukker og pepper), dill (dill), bunn (filet med skinnet ned), fat (fat i kjøleskap)
+- `raking` Rakfisk: lokk (press og lokk), lake (lake), fisk (ørret eller røye), salt (salt), kulde (under 6 grader)
+- `salting` Spekemat: tonne (i salt), skinke (spekeskinke), fenalaar (fenalår), polse (spekepølser), luke (luftig og tørt), fat (ferdig spekemat)
+- `sylting` Slik lager vi syltetøy: rensebaer (rense), kokesylt (koke med sukker), reneglass (rene, varme glass), fylleglass (fylle), lokkglass (lokk og merke), kjoligsylt (stå kjølig)
+- `safting` Saftkoker: baer (bær og sukker), damp (varm damp), samle (safta samles), vann (kokende vann), slange (slange), flaske (varm, ren flaske)
+- `hermetikk` Hermetikk: raavarer (råvarer), fylleboks (fylle boksen), lukkeboks (tett lokk), autoklav (sterk varme), boksbad (avkjøling), hermetikkhylle (holder i årevis)
+- `frysing` Frysing: temp (−18 grader), merke (merk med dato), flat (pakk flatt og tett), rask (fort), sakte (sakte)
+- `syrning` Syrning av kål: vekt (vekt), lake (lake av salt), kaal (finkuttet kål), bobler (gassbobler), bakterier (melkesyrebakterier)
+- `stabbur` Stabburet: stolper (stolper), trapp (løs trapp), korn (kornbinge), speke (spekemat), flatbrod (flatbrød), loft (loft), glugge (glugge)
+- `samiskmat` Tørking og røyking av reinkjøtt: stativ (tørkestativ), kjott (tørket reinkjøtt), lavvo (lávvu), royk (røyk), luft (sol, vind og kulde), luovvi (luovvi)
+- `njalla` Njalla: bu (lafta bu), mat (mat), stamme (én trestamme), stige (stige), dyr (dyrene når ikke opp)
+- `kokegrop` Kokegrop: dekke (dekket til), mat (kjøtt eller fisk), steiner (varme steiner), kull (kull og aske), jord (jord)
+- `arran` Inne i lávvuen: reahpen (reahpen), kjele (kjele), arran (árran), boassu (boaššu), loaidu (loaidu), ris (bjørkeris)
+- `gahkkusteg` Gáhkku: gahkkudeig (deig), gahkkuheve (heve), gahkkuform (forme flate brød), gahkkustek (steke), gahkkureist (på høykant), gahkkuspis (spise)
+- `maltid` Et måltid sammen: sende (sende fatet), snakke (prate sammen), smake (smake på nytt), hjelpe (alle hjelper til), felles (felles retter)
+- `skolemaaltid` Skolemåltidet: grovt (grovt brød), gront (grønt og frukt), drikke (vann eller melk), vask (rene hender), tid (nok tid), egen (ulik mat)
+- `frokostverden` Frokost rundt i verden: norge (Norge), japan (Japan), tyrkia (Tyrkia), mexico (Mexico), india (India), etiopia (Etiopia)
+- `bordskikk` Ulike måter å spise på: pinner (spisepinner), hender (hendene), bestikk (kniv og gaffel), felles (felles fat)
+- `festjul` Julebord: ribbe (ribbe), poteter (poteter), kaal (surkål), tytte (tyttebær), kaker (pepperkaker), pynt (gran og lys)
+- `festid` Id-bord: dadler (dadler), biryani (biryani), baklava (baklava), maamoul (maamoul), te (te), pynt (lykter)
+- `festpaske` Påskebord: lam (lammestek), egg (malte egg), brod (påskebrød), appelsin (appelsiner), blomst (påskeliljer)
+- `festdiwali` Diwali-bord: diya (diya), laddu (laddu), barfi (barfi), samosa (samosa), rangoli (rangoli), krans (blomsterkrans)
+- `festsame` Samefolkets dag: bidos (bidos), gahkku (gáhkku), kjott (tørket reinkjøtt), multer (multer), kaffe (kaffe), flagg (sameflagget)
+- `festnouruz` Nouruz-bord: sabzeh (sabzeh), sib (sib), sir (sir), samanu (samanu), somaq (somaq), serkeh (serkeh), senjed (senjed), speil (speil og lys), egg (malte egg)
+- `hoytidsmat` Mat til høytid og fest: jul (jul), id (id), paske (påske), diwali (diwali), same (samefolkets dag), nouruz (nouruz)
+- `krydderveien` Krydder på markedet: pepper (pepper), gurkemeie (gurkemeie), kanel (kanel), paprika (paprika), nellik (nellik), kardemomme (kardemomme), muskat (muskat)
+- `tortillasteg` Tortilla av mais: maiskoke (koke mais med kalk), masa (male deig), masaball (baller), tortillapresse (presse), comal (steke), tacofyll (fylle)
+- `naansteg` Naan: naandeig (deig), naanheve (heve), naanform (forme), tandoor (i tandooren), naanut (ta ut), naanspis (spise)
+- `sushisteg` Sushi-ruller (maki): sushiris (koke ris), sushieddik (eddik i risen), noririsen (ris på nori), sushifyll (fyll), sushirull (rulle), sushikutt (skjære og spise)
+- `lefsesteg` Potetlefse: lefsedeig (potetdeig), lefseemne (emner), lefsekjevle (kjevle tynt), lefsetakke (steke på takke), lefsesmor (smør og sukker), lefsebrett (brette)
+- `fiske` Fra fisketur til panne: fisketur (få fisk), fiskerens (rense), fiskskyll (skylle), fiskmel (vende i mel), fiskpanne (steke), fisktallerken (spise)
+- `kjokkenhage` Kjøkkenhagen: tomat (tomater), erter (erter), gulrot (gulrøtter), salat (salat), urter (urter), kompost (kompost), vann (regnvann)
+- `sanking` Mat fra naturen: blaabaer (blåbær), tyttebaer (tyttebær), kantarell (kantarell), kontroll (soppkontroll), nesle (brennesle), kurv (kurv)
+- `matsvinn` Hvor kastes maten?: gaard (gård), industri (industri), butikk (butikk), hjemme (hjemme)
+- `rester` Nytt liv til rester: brod (tørt brød), potet (kokte poteter), banan (brune bananer), gront (slappe grønnsaker)
+- `sorteringskjokken` Kildesortering på kjøkkenet: mat (mat), papir (papp og papir), plast (plast), glass (glass og metall), rest (restavfall)
+- `sesongvalg` Norsk mat i sesong: vaar (vår), sommer (sommer), host (høst), vinter (vinter)
+- `mattransport` Utslipp fra frakt av mat: fly (fly), bil (lastebil), tog (tog), baat (skip)
+- `butikken` Slik selger butikken: oye (øyehøyde), bunn (lave hyller), gavl (endehylle), barn (barnas høyde), kasse (ved kassa), frukt (lukt og farger)
+- `makt` Slik virker valgene dine: kjop (du velger), butikk (butikken ser salget), produsent (produsenten lager mer), utvalg (utvalget endres), si (si fra)
+- `matsikkerhet` Matsikkerhet: fire søyler: nok (nok mat), raad (råd til mat), trygg (trygg mat), stabil (hele tiden)
+- `selvforsyning` Laget i Norge?
+- `beredskap` Beredskapslager for en uke: penger (lader og kontanter), vann (vann), hermetikk (hermetikk), torr (tørrvarer), varme (kokeapparat), radio (radio), lys (lys og lykt), forst (førstehjelp), pledd (varme klær), hygiene (såpe og papir)
+- modell `klimamat` Klimaavtrykket til maten. Stilles: vare = Matvare lam/storfe/ost/laks/svin/kylling/ris/egg/fisk/belg/korn/gront/potet, g = Mengde 50–400 g. Tall: co2, perkg
+- modell `vannavtrykk` Vannet bak maten. Stilles: vare = Matvare storfe/svin/kylling/belg/egg/korn/melk/frukt/potet/gront, g = Mengde 100–500 g. Tall: liter, badekar
+- funksjoner: `F.KJEDESTEG`, `F.kjede`, `F.kjedesteg`, `F.festbord`, `F.MATTALL`, `F.reklame`, `F.kvittering`, `F.prislapp` (se forklaringen øverst i filen)
+
+## musikk
+Musikk: noter, lyd, instrumenter å spille på og musikkoppgaver  
+TONER skrives «C4», «F#4», «Bb4» (= B på norsk) og «H4» (H kan også skrives B4). C4 er nøkkelhulls-C. NOTER er en tekst: tone:lengde i slag.  
+"G4 G4 A4:2 | r:1 F#4:.5 C5:1.5"   r = pause, uten lengde = 1 slag, :t = triol (1/3 slag), "C4+E4+G4:2" = samklang  
+Merker etter lengden: ' staccato, > aksent, ~ bue til neste (samme tone holdes), ^ fermate.   Taktstreker kommer av seg selv når takt er gitt.  
+|: og :| repetisjon (spilles to ganger), pp p mp mf f ff styrke, cresc dim gradvis til neste styrke.   "x:1 x:.5" = rytme uten tonehøyde  
+ET STYKKE er en slik tekst, eller { n: "…", i: "fiolin", bpm: 100 (eller [80, 140] gradvis), s: .8, spor: [{ n, i, s, o: +12 halvtoner, p: pan }], tr: { basstromme: "x...x...", hihat: "x.x.x.x." }, gj: 2 ganger, sving: .6 }  
+tr: ett tegn per sekstendedel (fjerdedels slag). x slag, X sterkt, o svakt, . stille.  Instrumentene og trommene står i /musikk/klang.js (KLANG.NAVN, KLANG.TROMMER) og i F.mus.INSTRUMENT og F.mus.TROMME her.  
+F.noter(n, { takt: "4/4", nokkel: "g" | "f" | "slag", toneart: 1 (kryss) / -1 (b), b: 460, tekst: "Fa-der Ja-kob", navn: true, farge: true, akk: ["C", "", "G"], finger: [1, 2], ta: true, merk: [2], tom: true })  
+F.rytme(n, { takt, ta: true })                      rytme på én linje  
+F.lyd(stykke, { t: "Hør", sakte: true, sloyfe: true })   knapp som spiller  
+F.hor(stykke, { t, …valgene til F.noter })          noter med knapp; tonen som høres, lyser  
+F.lyder([stykke, stykke], { navn: ["A", "B"] })     flere knapper på rad  
+F.klaver({ fra: "C4", til: "C5", merk: { C4: "1" } eller ["C4", "E4"], navn: true, farge: true, spill: true, i: "piano" })  
+F.grep("ukulele" | "gitar", "Am")    F.flotegrep("G4", { system: "barokk" })  
+F.trommer({ basstromme: "x...x...", … }, { spill: true, bpm })    rytmen som ruter  
+Til å lage musikk selv (på papir vises et stillbilde):  
+F.trommemaskin({ tr: { … }, bpm, steg: 16, spor: ["basstromme", "skarptromme", "hihat"] })  
+F.melodibrett({ toner: ["C4", "D4", "E4", "G4", "A4", "C5"], steg: 8, i: "marimba", start: "C4 E4 …", bpm })  
+F.mikser({ bpm, spor: [{ navn: "Trommer", tr }, { navn: "Bass", n, i }], paa: ["Trommer"] })  
+F.lydbord([{ navn: "Fiolin", s: stykke, ikon: "🎻" }, …])          F.tonelab({ hz: 440, styrke: .5, form: "sine" })  
+F.notekode({ start: "C4 D4 E4", i: "piano", takt: "4/4" })          F.tonehoyde({ tone: "A4" })  (mikrofon)  
+Oppgavetyper (i tillegg til de vanlige): klaviatur, notelinje, taktslag og trommebrett. Se bunnen av filen. Musikk som hører til en oppgave, legges i feltet hor på oppgaven (alle typene), med hortekst for den som ikke kan høre.
+- funksjoner: `F.noter`, `F.rytme`, `F.lyd`, `F.lyder`, `F.hor`, `F.klaver`, `F.grep`, `F.flotegrep`, `F.trommer`, `F.trommemaskin`, `F.melodibrett`, `F.mikser`, `F.lydbord`, `F.bolge`, `F.tonelab`, `F.notekode`, `F.tonehoyde`, `F.mus` (se forklaringen øverst i filen)
+
+## musikkliv
+
+- `steinalderfloyte` Musikk i steinalderen: floyte (beinfløyte), hull (fingerhull), maleri (hulemalerier), baal (bål), klapp (klapping), klaer (skinnklær)
+- `antikkmusikk` Musikk i det gamle Hellas: lyre (lyre), aulos (aulos), tilhorer (sanger), soyle (søyle), stol (krakk)
+- `gregoriansk` Sang i klosteret: munker (munker som synger), noter (neumer), bok (sangbok), bue (hvelving), lys (stearinlys)
+- funksjoner: `F.POSITURER`, `F.danser`, `F.koreografi`, `F.DANSER`, `F.dansetrinn`, `F.kropp`, `F.KROPPSLYDER`, `F.kroppsrytme`, `F._folk` (se forklaringen øverst i filen)
 
 ## natur
 Stjernereisen: planter, sopp, leveområder, næringskjeder, økologi og evolusjon (js/bilde.js og js/sim.js forklarer hvordan bilder og modeller er laget)  
