@@ -1,4 +1,48 @@
-/* Kjøkkenet: redskap, mål, teknikker, hygiene og varme (js/bilde.js forklarer hvordan bildene er laget)
+/* ============================================================
+   Kjøkkenet: redskap, mål, teknikker, hygiene, varme, bildeoppskrifter, oppskriftskortet og modeller (mat og helse).
+   js/bilde.js og js/sim.js forklarer hvordan bilder og modeller er laget. Filen virker alene, uten tegn/mat.js.
+
+   REDSKAP   F.redskap("visp", { b: 80 })                   ett redskap på gjennomsiktig bunn. snu: true speiler. alt: teksten som leses (sier ikke navnet av seg selv)
+             F.redskap("visp", { b: 80, x: 10, y: 20 })     samme, til bruk inne i en annen SVG
+             F.REDSKAP.visp = { navn: "visp", bruk: "Piske inn luft", tegn }      alle redskapene, til oppgaver som trekker tilfeldig
+     kniver og skjæring: kokkekniv gronnsakskniv brodkniv spekekniv skjaerefjol skreller rivjern ostehovel pizzahjul
+     røre og løfte: visp spiralvisp slikkepott ose sleiv stekespade tang sil dorslag kjevle pensel potetstapper hvitlokspresse sitronpresse boksapner morter
+     maskiner: handmikser stavmikser foodprosessor brodrister vannkoker mikrobolgeovn komfyr kjoleskap fryser oppvaskmaskin vaffeljern takke
+     boller og mål: bakebolle miksebolle desilitermal litermal spiseskje teskje kryddermal malesett kjokkenvekt steketermometer minuttur
+     gryter og former: kasserolle gryte lokk stekepanne wok langpanne stekebrett brodform kakeform muffinsform ildfastform rist bakepapir
+     rent og trygt: grytekluter forkle kjokkenhandkle oppvaskkost svamp klut sape brannteppe
+     bordet: gaffel kniv skje bestikk tallerken dyptallerken bolle glass kopp serviett matboks termos
+
+   MÅL OG KNOTTER (alt: teksten som leses. Den røper ikke tallet av seg selv)
+     F.maalebeger({ dl: 2.5, stor: true, farge: "#8fcbe9" })        stor: litermål med 10 dl, ellers 5 dl. Strek for hver halve dl. tekst: false tar bort tallene
+     F.skjemaal(["1 ss", "0,5 ts", "2 krm"])                        måleskjeer med innhold, i riktig forhold (15, 5 og 1 ml). farge på innholdet, tekst: false skjuler målene
+     F.kjokkenvekt({ g: 350, ting: "mel" })                         ting: mel sukker salt havregryn ris kakao linser rosiner (i bolle), en vare under, eller egen SVG. enhet: "kg"
+     F.steketermometer({ grader: 72, ting: "kjott" })               ting: en vare, egen SVG eller "" (bare termometeret)
+     F.ovn({ grader: 200, program: "varmluft", hylle: "midten" })   program: "over- og undervarme" varmluft grill undervarme lys. hylle: øverst midten nederst. mat: egen SVG på platen
+     F.platetopp({ plater: [0, 6, 0, 3] })                          ovenfra: bak venstre, bak høyre, foran venstre, foran høyre, 0–9. tekst: false skjuler tallene
+     F.mengde(1.5) = "1 ½", F.mengde(2.3) = "2,3"
+     varer (ting): gulrot lok tomat agurk salat kylling kjott kjottdeig laks egg melk ost smor brod potet paprika eple mel baer rester
+
+   OPPSKRIFT  F.oppskrift({ tittel: "Havregrøt", porsjoner: 2, til: 6, tid: "10 min", ovn: "200 grader", voksen: "ved komfyren", bilde: F.rett("havregrot"),
+                ting: [[2, "dl", "havregryn"], [0.5, "ts", "salt"], "På toppen", ["", "", "litt kanel"]], utstyr: ["kasserolle"], steg: ["…"], bildesteg: [svg, …], tips: "…" })
+              Tallene i ting gjelder for «porsjoner» og regnes om til «til». En tekst i ting blir en liten overskrift. voksen: true gir bare «Sammen med en voksen».
+              enhet: "boller" når oppskriften gir stykker. Rutene kan krysses av på skjermen og er tomme på papir. Tall inne i stegene regnes ikke om. CSS: klassene fopp…
+   F.bildesteg("pannekakesteg")          alle rutene som en liste til bildesteg i kortet. F.bildesteg("pannekakesteg", 4, { b: 150 }) er én rute (til rekke og par)
+   F.bildestegtekst("pannekakesteg")     [["visp mel og melk", "Ha mel og …"], …]
+              Virker for: handvask eggkoking koking oppvask kutt lokkutt varmemetoder varmeoverforing jevning emulsjon gluten heving deigsteg
+              pannekakesteg grotsteg sausesteg suppesteg kakesteg
+
+   BILDER     F.bilde(id, { navn: true })
+     hygiene og sikkerhet: handvask korshygiene kledd kjokkenet sikkerkjokken forstehjelp brann kjoleskapet temperaturer oppvask
+     teknikk: skjaereteknikk vippegrep tunnelgrep kutt lokkutt eggdeling koking varmemetoder varmeoverforing eggkoking
+     hva som skjer i maten: jevning emulsjon bruning gluten heving
+     i steg: deigsteg kakesteg pannekakesteg sausesteg suppesteg grotsteg      bordet og planen: dekkebord anretning rekkefolge
+     Bilder med nummer i rutene kan vises uten: F.bilde("lokkutt", { nr: false })
+
+   MODELLER   F.sim(id, start)
+     porsjoner { n, rett: pannekaker|grot|suppe }   matogtid { temp, timer }   kjernetemperatur { ovn, min, ting: stek|kylling }   koktegg { min }
+     hevedeig { temp, min }   kokepunkt { plate, min }   arbeidsplan { potet, fisk, salat: minutter før klokka 17 }
+     Tallene er forenklede modeller: de viser hvordan det henger sammen, og er ikke en stektetabell.
    ============================================================ */
 (() => {
 const PI = Math.PI, r1 = x => Math.round(x * 10) / 10, sin = v => Math.sin(v * PI / 180), cos = v => Math.cos(v * PI / 180), alle = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join("");
@@ -138,6 +182,8 @@ const RED4 = {
   brannteppe: ["brannteppe", "Kvele en liten brann", h => { return R(-24, -46, 48, 62, 4, M.farge(h, "#d8362c", 20), "#7d1c16", 1.6) + S("M-10 -46V-50H10V-46", "#7d1c16", 2) + G(0, -22, 1, C(0, 0, 15, "#fff", "#7d1c16", 1.2) + P("M0 -11Q9 -3 7 5Q5 11 0 11Q-7 11 -7 4Q-7 0 -3 -4Q-2 1 1 0Q3 -4 0 -11Z", "#f07a2c", "#b3471a", 1.2)) + S("M-10 2V34M10 2V34", "#1f222a", 6) + S("M-10 2V34M10 2V34", "#565d6c", 3.4) + P("M-20 14H20V19H-20Z", "#a3241c", "#7d1c16", 1.2) + S("M-20 -40V8", "#fff", 2, `opacity=".45"`); }],
 };
 Object.assign(RED2, RED3, RED4);
+Object.assign(RED, RED2);
+const red = (h, k, x, y, s = 1, v = 0) => G(x, y, s, /^(teskje|spiseskje|kryddermal)$/.test(k) ? RED[k][2](h).replace(/<text[\s\S]*?<\/text>/g, "") : RED[k][2](h), v); // ett redskap i en annen tegning: x, y er midten, s størrelsen (1 = 100 punkter), v vinkelen
 /* ---------- Hender ----------
    Hver hånd er lag på lag. I ett lag tegnes omrisset av alle delene først og fargen etterpå, så det ikke blir streker mellom dem.
    finger: { p: [[x, y], …] fra roten til tuppen, w: [bredden ved hvert punkt], negl: "opp" (hele neglen vises) | "side" | "", ledd: [plassene langs fingeren der huden folder seg, 0–1] }
@@ -251,34 +297,35 @@ const h0mork = (f, k) => mork(f, k);
 const dobbelpil = (x, y, x2, y2, b, f = "#3d57a8", w = 4) => { const mx = (x + x2) / 2 - (y2 - y) / Math.hypot(x2 - x, y2 - y) * b, my = (y + y2) / 2 + (x2 - x) / Math.hypot(x2 - x, y2 - y) * b, v = (a, c, d, e) => Math.atan2(e - c, d - a) * 180 / PI, sp = (x, y, v) => { const l = w * 2.4 + 3, q = a => `${r1(x - l * cos(v + a))} ${r1(y - l * sin(v + a))}`; return P(`M${r1(x)} ${r1(y)}L${q(28)}L${q(-28)}Z`, f, "#fff", 1.2); }, d = `M${x} ${y}Q${r1(mx)} ${r1(my)} ${x2} ${y2}`; return S(d, "#fff", w + 2.6) + S(d, f, w) + sp(x2 + cos(v(mx, my, x2, y2)) * 6, y2 + sin(v(mx, my, x2, y2)) * 6, v(mx, my, x2, y2)) + sp(x + cos(v(mx, my, x, y)) * 6, y + sin(v(mx, my, x, y)) * 6, v(mx, my, x, y)); };
 // Hele bildet i en avrundet ramme, så armer og bord ikke går utenfor
 const ramme = (h, b, hh, bg, inni, r = 14) => h.klipp(R(0, 0, b, hh, r, "#000"), h.pynt(`<rect width="${b}" height="${hh}" fill="${Array.isArray(bg) ? h.lin(bg) : bg}"/>`) + inni);
-/* ---------- Hygiene og sikkerhet ---------- */
-const boble = (x, y, r) => C(x, y, r, "#ffffff", "#8cbcd8", 1.1, `fill-opacity=".86"`) + C(x - r * .32, y - r * .36, r * .24, "#fff");
-const skum = l => l.map(([x, y, r]) => boble(x, y, r)).join("");
 // Rute med rund kant og farge. (x, y) er hjørnet
 const rute = (h, x, y, b, hh, f, k, inni, r = 12) => h.klipp(R(x, y, b, hh, r, "#000"), R(x, y, b, hh, 0, h.lin([h.lys(f, .55), f])) + G(x, y, 1, inni)) + R(x, y, b, hh, r, "none", k, 2);
 const nummer = (x, y, n, f = "#3d57a8") => C(x, y, 10.5, f, "#fff", 2) + TX(x, y + 5, n, 14, "#fff", "middle", 800);
+/* ---------- Bilder i ruter: kol ruter per rad, hver rute er ph høy. liste: [nøkkel, navn, forklaring, farge, kant, h => tegning (i rutens egne mål), merkeplass] ---------- */
+const LYSB = ["#cfe9f7", "#7fb4d2"], VARM = ["#fdeccb", "#e0b56a"], GRO = ["#dff0df", "#8cc48a"], ROD = ["#fbe3dd", "#dd9a8c"], LILLA = ["#e4e0f5", "#a99bd6"], GRAA = ["#e6ebf1", "#a9b5c4"];
+const STEG = {};
+const ruter = (id, navn, kol, ph, liste, { nr = false, linjer = 1, bunn = "" } = {}) => {
+  const pw = (384 - 9 * (kol - 1)) / kol, dy = ph + 14 + linjer * 16, rader = Math.ceil(liste.length / kol), rest = liste.length % kol, pos = i => { const r = Math.floor(i / kol), n = r === rader - 1 && rest ? rest : kol, m = (390 - n * pw - (n - 1) * 9) / 2; return [m + (i % kol) * (pw + 9), 4 + r * dy]; };
+  STEG[id] = { navn, pw, ph, liste };
+  return bilde(id, {
+    navn, b: 390, h: 4 + rader * dy + 2, bunn,
+    deler: Object.fromEntries(liste.map(([k, n, f, , , , m], i) => { const [x, y] = pos(i); return [k, [n, [r1(x + pw / 2), y + ph - 5], [r1(x + pw / 2), y + ph + 20, "middle"], f, [r1(x + (m ? m[0] : pw / 2)), r1(y + (m ? m[1] : ph / 2))]]]; })),
+    tegn: (h, o) => liste.map(([k, , , [f, kk], t], i) => { const [x, y] = pos(i); return h.d(k, rute(h, x, y, pw, ph, f, kk, t(h, pw, ph)) + (nr && o.nr !== false ? nummer(x + 15, y + 15, i + 1) : "")); }).join("")
+  });
+};
+/* ---------- Hygiene og sikkerhet ---------- */
+const boble = (x, y, r) => C(x, y, r, "#ffffff", "#8cbcd8", 1.1, `fill-opacity=".86"`) + C(x - r * .32, y - r * .36, r * .24, "#fff");
+const skum = l => l.map(([x, y, r]) => boble(x, y, r)).join("");
 const kran = (h, x, y, s = 1) => G(x, y, s, S("M-34 -40V-14Q-34 -4 -24 -4H-6Q2 -4 2 6", "#6a7488", 15) + S("M-34 -40V-14Q-34 -4 -24 -4H-6Q2 -4 2 6", "#dfe5ee", 11.5) + S("M-37 -38V-14Q-37 -7 -28 -7H-10", "#fff", 2.4) + R(-6.5, 4, 17, 6, 2, "#b9c3d0", "#6a7488", 1.4));
 const straale = (x, y, hh, b = 9) => P(`M${x - b / 2} ${y}Q${x - b * .3} ${y + hh / 2} ${x - b * .65} ${y + hh}H${x + b * .65}Q${x + b * .3} ${y + hh / 2} ${x + b / 2} ${y}Z`, "#9ad6f2", "", 0, `opacity=".85"`) + S(`M${x - b * .12} ${y + 2}V${y + hh - 3}`, "#fff", 1.8, `opacity=".9"`);
-bilde("handvask", {
-  navn: "Slik vasker du hendene", b: 390, h: 304, bunn: "",
-  deler: {
-    vaat: ["skyll", [66, 122], [66, 144], "Gjør hendene våte i lunkent vann.", [66, 66]],
-    saape: ["såpe", [195, 122], [195, 144], "Ta såpe, og gni håndflatene mot hverandre til det skummer.", [195, 66]],
-    mellom: ["mellom fingrene", [324, 122], [324, 144], "Gni oppå hendene og mellom alle fingrene. Bytt hånd.", [324, 66]],
-    tommel: ["tomlene", [66, 276], [66, 298], "Ta rundt tommelen og gni. Tommelen blir ofte glemt.", [66, 220]],
-    negler: ["fingertuppene", [195, 276], [195, 298], "Gni fingertuppene og neglene mot håndflaten. Under neglene er det mange bakterier.", [195, 220]],
-    tork: ["skyll og tørk", [324, 276], [324, 298], "Skyll av all såpen, og tørk hendene helt tørre. Hele vasken skal ta 40–60 sekunder.", [324, 220]]
-  },
-  tegn: (h, o) => {
-    const a = HUDER[1], b = HUDER[3], B = "#cfe9f7", K0 = "#7fb4d2", r = (i, k, inni) => { const x = 4 + i % 3 * 129.5, y = 4 + Math.floor(i / 3) * 154; return h.d(k, rute(h, x, y, 123, 122, B, K0, inni) + (o.nr === false ? "" : nummer(x + 15, y + 15, i + 1))); }, par = (o = {}) => G(38, 76, .52, apenHand(h, a, { spre: .35, ...o }), 14) + G(86, 76, [-.52, .52], apenHand(h, a, { spre: .35, ...o }), -14);
-    return r(0, "vaat", kran(h, 62, 16, .8) + G(40, 82, [-.54, .54], apenHand(h, a, { spre: .3 }), 20) + straale(62, 24, 40, 11) + G(83, 84, .54, apenHand(h, a, { spre: .3 }), -20) + P("M57 58Q62 53 68 58L74 68Q62 63 50 69Z", "#c4e8f8", "", 0, `opacity=".9"`) + S("M40 58q8 -6 14 0M84 60q-8 -7 -15 -1M44 76q-9 2 -11 9M82 78q9 2 10 9", "#5aa5cf", 2) + [[36, 50, 2.6], [92, 50, 3], [28, 62, 2], [99, 64, 2.4], [58, 104, 2.6], [68, 110, 2.2], [48, 44, 2], [78, 42, 2.2]].map(([x, y, q]) => C(x, y, q, "#9ad6f2", "#4b9cc6", 1)).join("")) +
-      r(1, "saape", G(75, 74, [-.58, .58], apenHand(h, a, { spre: .05, flate: true, tommel: .2 }), -26) + G(51, 76, .58, apenHand(h, a, { spre: .05, l: [1, 1, 1, 1, .8] }), 27) + skum([[60, 18, 7], [74, 16, 5], [88, 24, 8], [44, 28, 6], [32, 44, 5], [100, 42, 6], [50, 40, 4.5], [94, 60, 4.5], [40, 92, 6], [84, 100, 5], [24, 66, 4], [60, 58, 5], [68, 48, 3.5]]) + S("M16 96q-4 -8 0 -16M107 98q4 -8 0 -16", "#5a7fa8", 2.2)) +
-      r(2, "mellom", G(48, 74, .57, apenHand(h, a, { spre: .8, l: [1, 1, 1, 1, .8] }), 50) + G(84, 62, [-.57, .57], apenHand(h, a, { spre: 1.15, l: [1, 1, 1, 1, .9] }), -58) + skum([[64, 26, 7], [48, 34, 5], [79, 20, 5], [33, 48, 5], [62, 96, 6], [77, 101, 4.5], [46, 92, 4], [94, 34, 5]])) +
-      r(3, "tommel", G(62, 98, .64, apenHand(h, b, { spre: .1, tommel: .5 }), 80) + G(84, 71, [-.62, .62], apenHand(h, b, { spre: -.1, l: [.66, .62, .6, .66, 0], negl: false, arm: 80 }), -74) + skum([[44, 20, 6], [30, 30, 5], [22, 48, 4.5], [98, 92, 5], [86, 100, 6], [44, 100, 5], [90, 30, 5], [106, 42, 4]])) +
-      r(4, "negler", G(54, 90, .66, apenHand(h, b, { spre: .25, flate: true }), 72) + G(76, 40, [.58, -.58], apenHand(h, b, { spre: -.1, l: [.62, .6, .62, .76, .7], arm: 80 }), 20) + skum([[36, 58, 5], [46, 46, 6], [90, 72, 6], [102, 84, 4.5], [82, 104, 5], [26, 72, 4], [70, 94, 4]])) +
-      r(5, "tork", G(40, 76, .57, apenHand(h, b, { spre: .1 }), 64) + (() => { const d = "M38 38Q62 30 88 38Q100 42 98 54Q94 80 100 108Q88 102 78 109Q68 103 58 110Q48 104 36 108Q44 80 34 56Q30 42 38 38Z"; return P(d, h.lin(["#ffffff", "#eef2f7", "#c9d3de"], 60), "#8693a5", 1.6) + h.klipp(`<path d="${d}"/>`, S("M30 88Q66 82 104 90M32 95Q66 89 104 97", "#e4574c", 3.2)) + S("M50 40Q60 66 54 102M74 36Q82 62 78 102", "#aab7c6", 1.5); })() + G(90, 68, [-.57, .57], apenHand(h, b, { spre: .15 }), -62));
-  }
-});
+const HA = HUDER[1], HB = HUDER[3];
+ruter("handvask", "Slik vasker du hendene", 3, 122, [
+  ["vaat", "skyll", "Gjør hendene våte i lunkent vann.", LYSB, h => kran(h, 62, 16, .8) + G(40, 82, [-.54, .54], apenHand(h, HA, { spre: .3 }), 20) + straale(62, 24, 40, 11) + G(83, 84, .54, apenHand(h, HA, { spre: .3 }), -20) + P("M57 58Q62 53 68 58L74 68Q62 63 50 69Z", "#c4e8f8", "", 0, `opacity=".9"`) + S("M40 58q8 -6 14 0M84 60q-8 -7 -15 -1M44 76q-9 2 -11 9M82 78q9 2 10 9", "#5aa5cf", 2) + [[36, 50, 2.6], [92, 50, 3], [28, 62, 2], [99, 64, 2.4], [58, 104, 2.6], [68, 110, 2.2], [48, 44, 2], [78, 42, 2.2]].map(([x, y, q]) => C(x, y, q, "#9ad6f2", "#4b9cc6", 1)).join("")],
+  ["saape", "såpe", "Ta såpe, og gni håndflatene mot hverandre til det skummer.", LYSB, h => G(75, 74, [-.58, .58], apenHand(h, HA, { spre: .05, flate: true, tommel: .2 }), -26) + G(51, 76, .58, apenHand(h, HA, { spre: .05, l: [1, 1, 1, 1, .8] }), 27) + skum([[60, 18, 7], [74, 16, 5], [88, 24, 8], [44, 28, 6], [32, 44, 5], [100, 42, 6], [50, 40, 4.5], [94, 60, 4.5], [40, 92, 6], [84, 100, 5], [24, 66, 4], [60, 58, 5], [68, 48, 3.5]]) + S("M16 96q-4 -8 0 -16M107 98q4 -8 0 -16", "#5a7fa8", 2.2)],
+  ["mellom", "mellom fingrene", "Gni oppå hendene og mellom alle fingrene. Bytt hånd.", LYSB, h => G(48, 74, .57, apenHand(h, HA, { spre: .8, l: [1, 1, 1, 1, .8] }), 50) + G(84, 62, [-.57, .57], apenHand(h, HA, { spre: 1.15, l: [1, 1, 1, 1, .9] }), -58) + skum([[64, 26, 7], [48, 34, 5], [79, 20, 5], [33, 48, 5], [62, 96, 6], [77, 101, 4.5], [46, 92, 4], [94, 34, 5]])],
+  ["tommel", "tomlene", "Ta rundt tommelen og gni. Tommelen blir ofte glemt.", LYSB, h => G(62, 98, .64, apenHand(h, HB, { spre: .1, tommel: .5 }), 80) + G(84, 71, [-.62, .62], apenHand(h, HB, { spre: -.1, l: [.66, .62, .6, .66, 0], negl: false, arm: 80 }), -74) + skum([[44, 20, 6], [30, 30, 5], [22, 48, 4.5], [98, 92, 5], [86, 100, 6], [44, 100, 5], [90, 30, 5], [106, 42, 4]])],
+  ["negler", "fingertuppene", "Gni fingertuppene og neglene mot håndflaten. Under neglene er det mange bakterier.", LYSB, h => G(54, 90, .66, apenHand(h, HB, { spre: .25, flate: true }), 72) + G(76, 40, [.58, -.58], apenHand(h, HB, { spre: -.1, l: [.62, .6, .62, .76, .7], arm: 80 }), 20) + skum([[36, 58, 5], [46, 46, 6], [90, 72, 6], [102, 84, 4.5], [82, 104, 5], [26, 72, 4], [70, 94, 4]])],
+  ["tork", "skyll og tørk", "Skyll av all såpen, og tørk hendene helt tørre. Hele vasken skal ta 40–60 sekunder.", LYSB, h => G(40, 76, .57, apenHand(h, HB, { spre: .1 }), 64) + (() => { const d = "M38 38Q62 30 88 38Q100 42 98 54Q94 80 100 108Q88 102 78 109Q68 103 58 110Q48 104 36 108Q44 80 34 56Q30 42 38 38Z"; return P(d, h.lin(["#ffffff", "#eef2f7", "#c9d3de"], 60), "#8693a5", 1.6) + h.klipp(`<path d="${d}"/>`, S("M30 88Q66 82 104 90M32 95Q66 89 104 97", "#e4574c", 3.2)) + S("M50 40Q60 66 54 102M74 36Q82 62 78 102", "#aab7c6", 1.5); })() + G(90, 68, [-.57, .57], apenHand(h, HB, { spre: .15 }), -62)]
+], { nr: true });
 bilde("korshygiene", {
   navn: "Hold rått kjøtt og grønnsaker hver for seg", b: 390, h: 322, bunn: "",
   deler: {
@@ -432,18 +479,7 @@ bilde("brann", {
       r(201, 160, "#e4e0f5", "#a99bd6", h.d("ring", R(18, 14, 62, 116, 3, h.lin(["#d79a5c", "#b9793c"], 0), "#7a4a1c", 1.700) + R(27, 24, 44, 40, 2, "none", "#96602f", 1.500) + R(27, 74, 44, 44, 2, "none", "#96602f", 1.500) + C(72, 72, 3.500, "#f3d06a", "#8a6a1c", 1.200) + S("M10 60q-8 -8 0 -16", "#8c93a3", 2.600) + G(124, 72, 1.140, R(-22, -40, 44, 80, 7, h.lin(["#565d6c", "#23262f"], 60), "#17191f", 1.600) + R(-18, -33, 36, 62, 3, h.lin(["#ffffff", "#e2eaf3"])) + TX(0, -6, "110", 19, "#c62f25", "middle", 800) + C(0, 14, 9, "#2f9e54") + S("M-4 10Q-4 18 4 18", "#fff", 2.600) + S("M-5 -36.500H5", "#8c93a3", 1.600) + C(0, 34, 2.400, "#8c93a3"), 6)));
   }
 });
-/* ---------- Bilder i ruter: kol ruter per rad, hver rute er ph høy. liste: [nøkkel, navn, forklaring, farge, kant, h => tegning (i rutens egne mål), merkeplass] ---------- */
-const LYSB = ["#cfe9f7", "#7fb4d2"], VARM = ["#fdeccb", "#e0b56a"], GRO = ["#dff0df", "#8cc48a"], ROD = ["#fbe3dd", "#dd9a8c"], LILLA = ["#e4e0f5", "#a99bd6"], GRAA = ["#e6ebf1", "#a9b5c4"];
-const STEG = {};
-const ruter = (id, navn, kol, ph, liste, { nr = false, linjer = 1, bunn = "" } = {}) => {
-  const pw = (384 - 9 * (kol - 1)) / kol, dy = ph + 14 + linjer * 16, rader = Math.ceil(liste.length / kol), rest = liste.length % kol, pos = i => { const r = Math.floor(i / kol), n = r === rader - 1 && rest ? rest : kol, m = (390 - n * pw - (n - 1) * 9) / 2; return [m + (i % kol) * (pw + 9), 4 + r * dy]; };
-  STEG[id] = { navn, pw, ph, liste };
-  return bilde(id, {
-    navn, b: 390, h: 4 + rader * dy + 2, bunn,
-    deler: Object.fromEntries(liste.map(([k, n, f, , , , m], i) => { const [x, y] = pos(i); return [k, [n, [r1(x + pw / 2), y + ph - 5], [r1(x + pw / 2), y + ph + 20, "middle"], f, [r1(x + (m ? m[0] : pw / 2)), r1(y + (m ? m[1] : ph / 2))]]]; })),
-    tegn: (h, o) => liste.map(([k, , , [f, kk], t], i) => { const [x, y] = pos(i); return h.d(k, rute(h, x, y, pw, ph, f, kk, t(h, pw, ph)) + (nr && o.nr !== false ? nummer(x + 15, y + 15, i + 1) : "")); }).join("")
-  });
-};
+/* ---------- Egg, kjøleskap og temperaturer ---------- */
 // Halvt egg etter m minutter i kokende vann, rundt 0 0, 46 bredt og 60 høyt
 const blandF = (a, b, t) => { const q = i => parseInt(a.slice(i, i + 2), 16), p = i => parseInt(b.slice(i, i + 2), 16); return "#" + [1, 3, 5].map(i => Math.round(q(i) + (p(i) - q(i)) * Math.max(0, Math.min(1, t))).toString(16).padStart(2, "0")).join(""); };
 const eggform = (s, y = 0) => `M0 ${-30 * s + y}C${15 * s} ${-30 * s + y} ${24 * s} ${-6 * s + y} ${24 * s} ${7 * s + y}C${24 * s} ${22 * s + y} ${13 * s} ${29 * s + y} 0 ${29 * s + y}C${-13 * s} ${29 * s + y} ${-24 * s} ${22 * s + y} ${-24 * s} ${7 * s + y}C${-24 * s} ${-6 * s + y} ${-15 * s} ${-30 * s + y} 0 ${-30 * s + y}Z`;
@@ -608,7 +644,7 @@ bilde("eggdeling", {
     plomme: ["plomme", [170, 60], [176, 24, "middle"], "Hell plommen forsiktig fram og tilbake mellom skallene. Hun må ikke sprekke.".replace("Hun", "Den")],
     hvite: ["eggehvite", [196, 162], [262, 178, "start"], "Hviten renner ned i bollen. Fett fra plommen gjør at hviten ikke blir stiv når du pisker den."],
     bolle1: ["bolle til hviter", [196, 262], [196, 300, "middle"], "Bruk en ren og tørr bolle."],
-    bolle2: ["bolle til\nplommer", [336, 254], [340, 290, "middle"], "Plommen legges her når all hviten er av."]
+    bolle2: ["bolle til\nplommer", [336, 254], [340, 283, "middle"], "Plommen legges her når all hviten er av."]
   },
   tegn: h => {
     const hud = HUDER[2], pl = (x, y, r) => C(x, y, r, h.rad(["#ffd65c", "#f8a81e", "#dd7f0a"]), "#b9660a", 1.4) + O(x - r * .35, y - r * .4, r * .28, r * .18, "#fff", "", 0, `opacity=".85" transform="rotate(-30 ${x - r * .35} ${y - r * .4})"`);
@@ -645,7 +681,7 @@ ruter("oppvask", "Vask opp i riktig rekkefølge", 4, 138, [
   ["gryter", "4. gryter", "Gryter og panner er feitest og tas til slutt. Bytt vann når det blir skittent.", LYSB, h => red(h, "gryte", 44, 46, .78) + vannmugge(h, 92, "#b39a66", O(-12, 1, 7, 2, "#e8bf5a", "", 0, `opacity=".9"`) + O(8, -1, 5, 1.5, "#e8bf5a", "", 0, `opacity=".9"`) + O(18, 2, 4, 1.3, "#e8bf5a", "", 0, `opacity=".9"`) + boble(-22, 0, 2.5))]
 ]);
 // Liten klokke med farget del av timen. min: minutter
-const tidur = (x, y, min, r = 16) => { const a = min >= 60 ? 359.9 : min * 6; return C(x, y, r, "#fff", "#3d57a8", 2.2) + P(`M${x} ${y}V${y - r + 2.5}A${r - 2.5} ${r - 2.5} 0 ${a > 180 ? 1 : 0} 1 ${r1(x + sin(a) * (r - 2.5))} ${r1(y - cos(a) * (r - 2.5))}Z`, "#bccdf5") + TX(x, y + 5, min, 14, "#1d1a2f", "middle", 800); };
+const tidur = (x, y, min, r = 16) => { const a = min >= 60 ? 359.9 : min * 6; return C(x, y, r, "#fff", "#3d57a8", 2.2) + (min >= 60 ? C(x, y, r - 2.5, "#bccdf5") : P(`M${x} ${y}V${y - r + 2.5}A${r - 2.5} ${r - 2.5} 0 ${a > 180 ? 1 : 0} 1 ${r1(x + sin(a) * (r - 2.5))} ${r1(y - cos(a) * (r - 2.5))}Z`, "#bccdf5")) + TX(x, y + 5, min, 14, "#1d1a2f", "middle", 800); };
 // Stekeovn innenfra: b x hh med hylle, glød og mat på hylla (tegnet rundt 0 0)
 const ovnrom = (h, b, hh, inni, { over = false } = {}) => R(0, 0, b, hh, 8, h.lin(["#5a4236", "#2c211c"]), "#17191f", 1.8) + R(6, 6, b - 12, hh - 12, 5, h.rad([["#ffcf7a"], ["#d9803a", .55], ["#7a3f22"]], { x: .5, y: over ? .1 : .9, r: .95 }), "#3a2a22", 1.2) + (over ? S(`M14 13H${b - 14}`, "#ff7a3c", 4) + S(`M14 13H${b - 14}`, "#ffd9a0", 1.6) : S(`M14 ${hh - 12}H${b - 14}`, "#ff7a3c", 4) + S(`M14 ${hh - 12}H${b - 14}`, "#ffd9a0", 1.6)) + S(`M6 ${r1(hh * .7)}H${b - 6}` + alle(Math.floor((b - 20) / 9), i => `M${12 + i * 9} ${r1(hh * .7)}v4`), "#c5ccd6", 2) + inni;
 const flammer = (h, x, y, n, a, s) => alle(n, i => G(x + i * a, y, [s, s * .8], P("M0 0C-8 0 -12 -6 -9 -14C-7 -19 -3 -20 -2 -27C6 -22 12 -12 9 -6C7 -1 4 0 0 0Z", h.lin(["#ffcf5a", "#f4742a"]), "#c8481c", 1.2)));
@@ -687,13 +723,13 @@ ruter("emulsjon", "Olje og vann blandes med eggeplomme", 3, 150, [
 ]);
 const toast = (h, f, k) => P("M-30 34V-8Q-40 -12 -38 -22Q-36 -36 -16 -36H16Q36 -36 38 -22Q40 -12 30 -8V34Q30 38 26 38H-26Q-30 38 -30 34Z", h.lin([h.lys(k, .1), h.mork(k, .15)]), h.mork(k, .35), 1.7) + P("M-25 30V-10Q-34 -14 -32 -22Q-30 -31 -15 -31H15Q30 -31 32 -22Q34 -14 25 -10V30Q25 33 22 33H-22Q-25 33 -25 30Z", h.rad([h.lys(f, .28), f, h.mork(f, .1)], { x: .45, y: .4, r: .75 })) + (() => { const r = fro(17); return alle(26, () => { const x = -23 + r() * 46, y = -25 + r() * 54; return O(x, y, 1 + r() * 2, .8 + r() * 1.2, h.mork(f, .22), "", 0, `opacity=".6"`); }); })();
 bilde("bruning", {
-  navn: "Bruning gir smak og farge", b: 390, h: 268, bunn: "",
+  navn: "Bruning gir smak og farge", b: 390, h: 236, bunn: "",
   deler: {
     blek: ["ikke brunet", [52, 112], [52, 136, "middle"], "Så lenge maten er våt, blir den ikke varmere enn 100 grader. Da får den ikke skorpe."],
     lys: ["så vidt gyllen", [148, 112], [148, 136, "middle"], "Når overflaten er tørr og over omtrent 140 grader, reagerer proteiner og sukker. Det heter maillardreaksjonen."],
     brun: ["gyllenbrun", [244, 112], [244, 136, "middle"], "Nå er smaken og lukten best."],
     svidd: ["svidd", [339, 112], [339, 136, "middle"], "Blir det for varmt eller for lenge, smaker maten bittert. Ikke spis det som er svart."],
-    grense: ["bruningen begynner", [146, 190], [152, 260, "middle"], "Omtrent 140 grader i overflaten."]
+    grense: ["bruningen begynner", [163, 166], [178, 170, "start"], "Omtrent 140 grader i overflaten."]
   },
   tegn: h => {
     const x = t => 22 + (t - 80) * 2.05;
@@ -727,14 +763,283 @@ ruter("deigsteg", "Fra mel til ferdig brød", 3, 116, [
   ["etterheve", "etterhev", "La bollene heve på platen en gang til, i omtrent en halv time.", GRO, (h, pw, ph) => bordflate(h, pw, ph, 88) + plate2(h, 10, 96, 100, [[34, 78], [60, 76], [86, 78], [30, 90], [60, 90], [90, 90]].map(([x, y]) => bolleb(h, x, y - 2, .82, "#f0d9a8")).join("")) + tidur(101, 24, 30) + damp(48, 58, 0)],
   ["stek", "stek", "Stek på 220–250 grader til skorpen er gyllen. Avkjøl på rist.", ROD, (h, pw, ph) => G(8, 8, 1, ovnrom(h, 106, 92, [[28, 54], [53, 53], [78, 54]].map(([x, y]) => bolleb(h, x, y, .92, "#d08a3c")).join("")))]
 ], { nr: true });
-Object.assign(RED, RED2);
+/* ---------- Bildeoppskrifter: hver rute kan også hentes alene med F.bildesteg(id, nr) ---------- */
+const BLAA = "#4f8fc4", blaabolle = (h, x, y, inni, s = 1, f = BLAA) => G(x, y, s, kar(h, { rx: 42, ry: 11, rb: 26, hh: 36, bue: 1, f: M.farge(h, f), k: mork(f, .5), inne: h.lys(f, .7), inni }));
+const fyll = (h, f, y = 3, a = 40, b = 9.5) => O(0, y, a, b, h.lin([h.lys(f, .3), f]), h.mork(f, .25), 1) + S(`M${-a * .6} ${y - b * .3}Q${-a * .2} ${y - b * .75} ${a * .25} ${y - b * .6}`, "#fff", 2, `opacity=".7"`);
+// Kanne eller mål som heller: strålen går fra tuten og l ned
+const heller = (h, x, y, f, l = 34, hva = "melk") => P(`M${x - 3} ${y}Q${x - 9} ${y + 6} ${x - 9} ${y + l}H${x - 3}Q${x - 2} ${y + 10} ${x + 5} ${y + 5}Z`, f, mork(f, .25), 1.1) + O(x - 6, y + l, 8, 2.4, f, mork(f, .25), 1) + (hva === "melk" ? `<g transform="translate(${x + 14} ${y - 10})rotate(-68)">${vare(h, "melk", 0, 0, .74)}</g>` : hva === "mel" ? "" : G(x + 17, y - 5, 1, P("M-16 5L-13 -13H14L17 14Q17 18 13 18H-8Q-12 18 -13 14Z", M.glass(h), GLK, 1.5, `transform="rotate(-58)"`) + P("M-13 7L-6 -10L8 13L-6 17Z", f, "", 0, `opacity=".8" transform="rotate(-34)"`) + S("M10 -14Q24 -20 24 -4Q22 8 12 8", GLK, 4)));
+const strossel = (h, x, y, b, l, f = "#fffaf0", frr = 3) => { const r = fro(frr); return alle(26, () => { const t = r(), a = r() * 2 - 1; return O(x + a * b * (.3 + t * .7), y + t * l, 1.3 + r(), 1.1 + r() * .6, f, mork(f, .22), .6); }); };
+const panneP = (h, x, y, inni, s = 1) => G(x, y, s, S("M34 3L62 -6", "#17191f", 9) + S("M36 1.500L60 -6", "#5b6170", 3) + kar(h, { rx: 40, ry: 14, rb: 34, hh: 9, f: M.svart(h), k: SVK, inne: h.lin(["#3a3f4b", "#565d6c"]), inni, kant: 3 }));
+const komf = (pw, y, varme = 1) => R(8, y, pw - 16, 12, 4, "#33383f", "#17191f", 1.3) + R(24, y - 1.5, pw - 48, 4, 2, blandF("#6a6f7c", "#ff6a35", varme));
+const lokp = h => P("M-32 4Q-34 -14 0 -20Q34 -14 32 4Z", M.staal(h, 0), STK, 1.5) + C(0, -23, 4, "#3a3f4b", "#17191f", 1);
+const kasse = (h, x, y, inne, inni = "", s = 1, v = "") => G(x, y, s, S("M34 7L62 0", "#17191f", 9) + S("M36 5L60 -1", "#5b6170", 3) + kar(h, { rx: 37, ry: 11, hh: 34, f: M.staal(h), k: STK, inne: inne ? h.lin([h.lys(inne, .3), inne]) : "#c5ced9", inni: inni || " ", kant: 2.6 }) + S("M-29 15V34", "#fff", 3, `opacity=".7"`) + v);
+const tallrk = (h, x, y, b, inni, f = "#ffffff") => G(x, y, 1, O(0, 3, b, b * .32, "#b3becb") + O(0, 0, b, b * .32, h.lin([f, h.mork(f, .1)]), "#7a8698", 1.5) + O(0, 0, b * .72, b * .22, h.lin([h.mork(f, .07), f]), "#b9c3cf", 1) + inni);
+const eggknekk = (h, x, y) => G(x - 13, y, .5, skallkopp(h), -28) + G(x + 13, y - 3, .5, skallkopp(h), 32) + S(`M${x} ${y + 8}V${y + 20}`, "#eef4f6", 7) + C(x, y + 16, 7.5, h.rad(["#ffd65c", "#f8a81e", "#dd7f0a"]), "#b9660a", 1.2);
+const pannekake = (h, x, y, a, b, f = "#eec27a") => O(x, y, a, b, h.rad([h.lys(f, .25), f, h.mork(f, .12)]), h.mork(f, .35), 1.3) + [[-.5, -.1], [.1, -.4], [.4, .2], [-.15, .35], [.6, -.25], [-.3, -.5]].map(([u, v]) => O(x + u * a, y + v * b, a * .12, b * .13, "#b9742c", "", 0, `opacity=".55"`)).join("");
+const smorbit = (h, x, y, s = 1) => G(x, y, s, P("M-9 -3L-3 -7H9L4 -3Z", "#fff3b8", "#b0913a", 1) + P("M-9 -3H4V4H-9Z", "#ffe27a", "#b0913a", 1) + P("M4 -3L9 -7V0L4 4Z", "#e6bb46", "#b0913a", 1));
+const hS = (h, x, y, s, v, hud) => `<g transform="translate(${x} ${y})rotate(${v})scale(${s})">${skaftHand(h, hud)}</g>`;
+ruter("pannekakesteg", "Pannekaker i seks steg", 3, 112, [
+  ["mel", "visp mel og melk", "Ha mel og litt salt i en bolle. Hell i halvparten av melka først, og visp til røra er glatt.", LYSB, (h, pw, ph) => bordflate(h, pw, ph, 90) + blaabolle(h, 56, 58, P("M-38 6Q-16 -10 0 -6Q16 -12 38 6Q0 18 -38 6Z", "#fffaf0", "#d3c19a", 1.1) + O(10, 2, 11, 3.5, "#ffffff", "#c9d4dd", 1)) + heller(h, 74, 30, "#ffffff", 30)],
+  ["egg", "ha i egg", "Hell i resten av melka, og visp inn eggene.", LYSB, (h, pw, ph) => bordflate(h, pw, ph, 90) + blaabolle(h, 60, 62, fyll(h, "#fbeec2") + C(-14, 4, 6.5, "#f8a81e", "#b9660a", 1)) + eggknekk(h, 62, 28) ],
+  ["hvile", "la røra svelle", "La røra stå i 20–30 minutter. Melet trekker til seg væske, og pannekakene henger bedre sammen.", GRO, (h, pw, ph) => bordflate(h, pw, ph, 90) + blaabolle(h, 52, 60, fyll(h, "#f9e6ab")) + red(h, "visp", 66, 34, .56, 205) + tidur(103, 24, 30)],
+  ["hell", "hell i varm panne", "Smelt litt smør i panna på middels varme. Hell i en øse røre, og vipp panna så røra renner utover.", VARM, (h, pw, ph) => komf(pw, 92) + panneP(h, 52, 72, O(0, 1, 27, 8, "#f9e6ab", "#d9b566", 1.2) + smorbit(h, -24, 3, .6)) + P("M58 36Q55 52 56 68H64Q64 52 66 38Z", "#f9e6ab", "#d9b566", 1.1) + G(76, 30, 1, S("M8 -4L34 -20", STK, 5) + S("M8 -4L34 -20", "#dfe5ee", 2.6) + P("M-18 -4Q-20 12 -6 14Q8 14 12 0Z", M.staal(h), STK, 1.4) + O(-3, -2, 15, 4.5, "#f9e6ab", STK, 1.3, `transform="rotate(8)"`))],
+  ["snu", "snu", "Snu når kanten er tørr og undersiden er gyllen.", VARM, (h, pw, ph) => komf(pw, 92) + panneP(h, 50, 74, "") + damp(28, 50, 2) + `<g transform="translate(54 46)rotate(-18)">${pannekake(h, 0, 0, 29, 9)}</g>` + P("M50 58L96 42L99 48L54 66Z", h.lin(["#5b6170", "#23262f"]), "#17191f", 1.2) + S("M96 45L118 36", "#17191f", 7) + pil("M34 30Q54 8 80 22", 85, 26, 42, "#3d57a8", 3.4)],
+  ["spis", "server", "Hold pannekakene varme under folie, og server med bær eller syltetøy.", ROD, (h, pw, ph) => bordflate(h, pw, ph, 80) + skygge(61, 92, 46, 7) + tallrk(h, 61, 84, 46, [0, 1, 2, 3, 4].map(i => pannekake(h, i % 2 ? 1 : -1, -2 - i * 5, 31, 9)).join("") + G(0, -28, .48, VARE.baer(h)) + P("M-14 -22Q-18 -12 -12 -8Q-8 -12 -9 -20Z", "#a02c3c", "#6e1a28", .8)) + damp(61, 42, 3)]
+], { nr: true });
+const roreskje = (h, x, y, v, s = .62) => red(h, "sleiv", x, y, s, v);
+ruter("grotsteg", "Havregrøt i seks steg", 3, 112, [
+  ["maal", "mål havregryn", "1 dl havregryn til hver person.", VARM, (h, pw, ph) => bordflate(h, pw, ph, 90) + G(36, 62, 1, P("M-20 -34H20V34H-20Z", h.lin([["#f3d39a"], ["#fbe8c4", .35], ["#d7ac66"]], 0), "#8f6c34", 1.4) + R(-20, -14, 40, 26, 0, "#5fae45") + `<g>` + S("M0 9V-8M0 -8Q-5 -11 -4 -15M0 -4Q-7 -5 -8 -10M0 -4Q7 -5 8 -10M0 2Q-7 1 -8 -4M0 2Q7 1 8 -4", "#fffbe6", 2.6) + `</g>` + O(0, -34, 20, 4.5, "#fff3dc", "#8f6c34", 1.3)) + G(88, 70, .62, red(h, "desilitermal", 0, 0, 1)) + strossel(h, 82, 26, 12, 32, "#f0d6a0", 5)],
+  ["vann", "ha i vann", "2 dl vann eller melk til 1 dl havregryn.", LYSB, (h, pw, ph) => bordflate(h, pw, ph, 90) + kasse(h, 50, 60, "#cdebf8", strossel(h, 0, -4, 28, 10, "#f0d6a0", 8)) + heller(h, 66, 28, "#a9dcf3", 34, "vann")],
+  ["kok", "kok opp", "Sett kasserollen på plata, og la det koke opp.", ROD, (h, pw, ph) => komf(pw, 94) + kasse(h, 52, 50, "#ecdcb8", [[-20, 2, 5], [-6, 4, 6], [10, 0, 5], [22, 3, 4], [2, -4, 3.5]].map(q => boble(...q)).join("")) + damp(52, 34, 4)],
+  ["ror", "rør og småkok", "Skru ned varmen, og rør til grøten er tykk. Det tar omtrent tre til fem minutter.", VARM, (h, pw, ph) => komf(pw, 94, .55) + kasse(h, 48, 52, "#ecd6a4", S("M-24 2Q-12 -5 0 2T24 2", "#fff6dc", 2.6) + strossel(h, 0, -5, 28, 12, "#d9b87a", 4)) + roreskje(h, 60, 30, 28) + tidur(102, 22, 5)],
+  ["salt", "smak til med salt", "Litt salt gir mer smak. Smak på en ren skje.", GRO, (h, pw, ph) => bordflate(h, pw, ph, 90) + kasse(h, 50, 60, "#ecd6a4", S("M-24 2Q-12 -5 0 2T24 2", "#fff6dc", 2.6)) + G(74, 24, 1, P("M-10 -14H10L13 12Q13 15 10 15H-10Q-13 15 -13 12Z", M.glass(h), GLK, 1.4) + P("M-12 0H12L13 12Q13 15 10 15H-10Q-13 15 -13 12Z", "#fff", "#c3cdd6", .8) + P("M-11 -14Q-10 -24 0 -24Q10 -24 11 -14Z", M.staal(h), STK, 1.3) + [-5, 0, 5].map(x => C(x, -19, 1.2, "#3a3f4b")).join(""), 205) + strossel(h, 66, 38, 9, 20, "#ffffff", 6)],
+  ["spis", "server", "Ha på bær, nøtter eller kanel, og litt melk.", ROD, (h, pw, ph) => bordflate(h, pw, ph, 80) + skygge(61, 100, 34, 5) + G(61, 58, 1, kar(h, { rx: 42, ry: 13, rb: 24, hh: 34, bue: 1, f: M.farge(h, "#e08a5a"), k: "#7a3a1c", inne: "#f9dcc8", inni: fyll(h, "#ecd6a4", 3, 38, 10.5) + O(0, 3, 15, 4.5, "#fff", "#d9d2bd", .8) + G(-16, 1, .38, VARE.baer(h)) + G(16, 4, .34, VARE.baer(h)) + strossel(h, 2, -5, 24, 8, "#a8651e", 9) })) + damp(61, 40, 3)]
+], { nr: true });
+ruter("sausesteg", "Hvit saus i seks steg", 3, 112, [
+  ["smor", "smelt smør", "Smelt smøret på middels varme. Det skal ikke bli brunt.", VARM, (h, pw, ph) => komf(pw, 94, .6) + kasse(h, 50, 52, "", O(0, 6, 24, 5, "#ffe27a", "#d9b33e", 1) + smorbit(h, -2, 2, 1.05))],
+  ["mel", "rør inn mel", "Dryss i melet, og rør til en glatt masse. La den frese i et halvt minutt.", VARM, (h, pw, ph) => komf(pw, 94, .6) + kasse(h, 46, 54, "#f3dc96", S("M-22 3Q-10 -5 2 3T22 2", "#fff3cf", 2.6)) + red(h, "visp", 34, 28, .54, 160) + `<g transform="translate(84 24)rotate(-30)">${red(h, "spiseskje", 0, 0, .5)}</g>` + strossel(h, 62, 30, 9, 24, "#fffaf0", 7)],
+  ["melk", "spe med melk", "Hell i litt melk om gangen, og visp godt hver gang. Da blir det ingen klumper.", LYSB, (h, pw, ph) => komf(pw, 94, .6) + kasse(h, 46, 54, "#fbf1d4", O(16, 3, 11, 3.5, "#fff", "#d9d2bd", .9)) + red(h, "visp", 30, 28, .54, 160) + heller(h, 72, 26, "#ffffff", 32)],
+  ["kok", "småkok", "La sausen småkoke i omtrent fem minutter, så melsmaken blir borte. Rør hele tiden i bunnen.", VARM, (h, pw, ph) => komf(pw, 94, .7) + kasse(h, 48, 54, "#fbf1d4", [[-18, 2, 4], [-2, 4, 5], [14, 1, 4]].map(([x, y, r]) => C(x, y, r, "#fffbee", "#d9c48c", 1.1)).join("")) + red(h, "visp", 58, 26, .56, 200) + damp(24, 40, 2) + tidur(102, 22, 5)],
+  ["smak", "smak til", "Ha i salt, pepper og kanskje litt revet muskat eller ost. Smak med en ren skje.", GRO, (h, pw, ph) => bordflate(h, pw, ph, 90) + kasse(h, 46, 62, "#fbf1d4", strossel(h, 0, -4, 22, 9, "#5a4a3a", 12)) + G(38, 26, .36, red(h, "morter", 0, 0, 1)) + `<g transform="translate(86 40)rotate(40)">${red(h, "skje", 0, 0, .56)}</g>`],
+  ["bruk", "server", "Hvit saus passer til fisk, grønnsaker og lasagne.", ROD, (h, pw, ph) => bordflate(h, pw, ph, 78) + skygge(61, 90, 48, 7) + tallrk(h, 61, 80, 48, [[-30, 0], [-22, 6], [-20, -5]].map(([x, y]) => G(x, y, .32, VARE.potet(h))).join("") + P("M-12 6Q-14 -8 6 -11Q26 -12 30 -2Q28 8 10 9Q-6 10 -12 6Z", "#ffffff", "#b5c0cb", 1.2) + S("M0 -9Q6 -2 0 8M12 -10Q18 -2 12 8", "#d5dde5", 1.3) + P("M-6 -4Q0 -14 12 -12Q24 -11 24 -3Q20 0 18 6Q12 8 10 2Q4 0 0 4Q-6 2 -6 -4Z", h.lin(["#fffaea", "#f3e2b4"]), "#cfb67a", 1.1) + alle(7, i => O(-1 + i * 3.5, -8 + (i * 5 % 7), 1.6, .9, "#4a9a3c")) + G(32, 5, .3, VARE.gulrot(h))) + damp(66, 58, 2)]
+], { nr: true });
+ruter("suppesteg", "Grønnsakssuppe i seks steg", 3, 112, [
+  ["kutt", "kutt grønnsaker", "Vask, skrell og skjær grønnsakene i like store biter.", GRAA, (h, pw, ph) => bordflate(h, pw, ph, 60) + G(0, 0, 1, fjolflate(h, 10, 18, pw - 20, 80, 10)) + vare(h, "gulrot", 40, 40, .7, 8) + vare(h, "potet", 88, 42, .56) + [[30, 74], [46, 80], [62, 74]].map(([x, y], i) => gulrotskive(h, x, y, 10, i * 9)).join("") + [[80, 70], [94, 78], [84, 86]].map(([x, y], i) => terning(h, x, y, .8, "#f1dfa0", i * 9 - 8)).join("")],
+  ["fres", "fres løk", "Fres løk i litt olje til den er blank og myk. Det gir mye smak.", VARM, (h, pw, ph) => komf(pw, 94, .8) + G(56, 52, 1, kar(h, { rx: 42, ry: 13, hh: 32, f: M.farge(h, "#d94f43"), k: "#7a1c18", inne: "#f3e6dc", inni: O(0, 5, 34, 7, "#f3dc96") + haug(h, 26, 0, 8, 30, 12, ["#fffbe6", "#f3efc4"], .5, 6) })) + roreskje(h, 70, 28, 28) + S("M28 38l-4 -8M42 34l-1 -9", "#e0a030", 2.2)],
+  ["vann", "hell i kraft", "Ha i grønnsakene og kraft eller vann med buljong, så det så vidt dekker.", LYSB, (h, pw, ph) => komf(pw, 94, .8) + G(50, 54, 1, kar(h, { rx: 42, ry: 13, hh: 30, f: M.farge(h, "#d94f43"), k: "#7a1c18", inne: "#f3e6dc", inni: O(0, 4, 39, 9, "#f0c878") + [[-20, 2], [-4, 6], [14, 3]].map(([x, y], i) => gulrotskive(h, x, y, 7, i * 20)).join("") + terning(h, 26, 4, .7, "#f1dfa0") + terning(h, -10, -4, .7, "#f1dfa0") })) + heller(h, 72, 26, "#f0c878", 28, "vann")],
+  ["kok", "småkok", "Legg på lokk, og la suppa småkoke til grønnsakene er møre, omtrent 15 minutter.", VARM, (h, pw, ph) => komf(pw, 94, .6) + G(54, 54, 1, S("M-44 8H-52V18H-44M44 8H52V18H44", "#7a1c18", 4) + kar(h, { rx: 42, ry: 13, hh: 30, f: M.farge(h, "#d94f43"), k: "#7a1c18", inne: "#f3e6dc" }) + P("M-42 0Q-38 -19 0 -21Q38 -19 42 0Q0 16 -42 0Z", M.farge(h, "#e2675b"), "#7a1c18", 1.5) + O(0, -23, 7, 4, "#3a3f4b", "#17191f", 1.1) + S("M-28 -6Q-20 -14 -6 -16", "#fff", 2.6, `opacity=".6"`)) + damp(22, 32, 2) + tidur(102, 22, 15)],
+  ["mos", "kjør glatt", "Vil du ha glatt suppe, bruker du stavmikser. Ta kjelen av plata, og hold mikseren helt nede.", LILLA, (h, pw, ph) => bordflate(h, pw, ph, 88) + G(56, 62, 1, kar(h, { rx: 42, ry: 13, hh: 28, f: M.farge(h, "#d94f43"), k: "#7a1c18", inne: "#f3e6dc", inni: O(0, 4, 39, 9.5, h.lin(["#f7ad5c", "#ee8c34"]), "#c4661a", 1) + O(8, 4, 19, 5, "none", "#fbd0a0", 1.6) + O(8, 4, 26, 7, "none", "#fbd0a0", 1.3) })) + h.klipp(R(0, 0, pw, 67, 0, "#000"), `<g transform="translate(72 26)rotate(8)">${red(h, "stavmikser", 0, 0, .86)}</g>`)],
+  ["spis", "server", "Smak til med salt, pepper og urter. Server med grovt brød.", ROD, (h, pw, ph) => bordflate(h, pw, ph, 78) + skygge(54, 100, 32, 5) + G(54, 58, 1, kar(h, { rx: 40, ry: 13, rb: 24, hh: 34, bue: 1, f: M.hvit(h), k: "#6f7b8d", inne: "#fff", inni: fyll(h, "#f0953f", 3, 37, 10.5) + S("M-14 4Q-4 -4 6 3T20 1", "#fff6e0", 2.6) + alle(8, i => O(-16 + i * 5, 1 + (i * 5 % 7), 2, 1.1, "#4a9a3c", "#2b6427", .5)) })) + G(103, 88, .5, VARE.brod(h)) + damp(54, 40, 3)]
+], { nr: true });
+const kakef = (h, x, y, topp, kake = "#eec27a", s = 1) => G(x, y, s, O(0, 26, 44, 9, "#a9b5c4", "#5b6677", 1.2) + P("M-36 0V22Q-36 32 0 32Q36 32 36 22V0Z", M.staal(h, 0), STK, 1.5) + O(0, 0, 36, 10, h.lin([h.lys(kake, .2), kake]), STK, 1.6) + topp);
+ruter("kakesteg", "Sukkerbrød i seks steg", 3, 112, [
+  ["pisk", "pisk eggedosis", "Pisk egg og sukker til det er tykt og lyst. Da er det fullt av luft.", LYSB, (h, pw, ph) => bordflate(h, pw, ph, 90) + G(70, 32, .82, red(h, "handmikser", 0, 0, 1)) + blaabolle(h, 56, 62, fyll(h, "#fdeeb0") + S("M-20 5Q-8 -4 6 4T26 2", "#fffbe6", 3))],
+  ["sikt", "sikt i mel", "Sikt mel og bakepulver over, så det ikke blir klumper.", LYSB, (h, pw, ph) => bordflate(h, pw, ph, 90) + strossel(h, 58, 40, 20, 26, "#ffffff", 10) + blaabolle(h, 56, 66, fyll(h, "#fdeeb0") + O(0, 1, 20, 4.5, "#fffaf0", "#e2d5b4", .9)) + G(58, 28, 1, S("M26 -2H56", STK, 5) + S("M26 -2H56", "#dfe5ee", 2.6) + P("M-27 -4Q-24 18 0 18Q24 18 27 -4Z", h.lin([["#ffffff", 0, .8], ["#c5ced9", 1, .8]]), STK, 1.4) + S("M-20 4Q0 14 20 4M-14 11Q0 18 14 11M-12 0V13M0 2V17M12 0V13", "#8c98a9", .9) + O(0, -4, 27, 7, "#eef2f6", STK, 1.6) + P("M-20 -4Q-8 -15 6 -10Q18 -10 21 -4Q0 3 -20 -4Z", "#fffdf8", "#d3c19a", 1.1))],
+  ["vend", "vend forsiktig", "Bruk en slikkepott, og vend fra bunnen og opp. Rører du hardt, slår du ut lufta.", GRO, (h, pw, ph) => bordflate(h, pw, ph, 90) + `<g transform="translate(76 30)rotate(212)">${red(h, "slikkepott", 0, 0, .66)}</g>` + blaabolle(h, 54, 62, fyll(h, "#fdeeb0") + P("M4 2Q14 -8 26 -2Q26 6 12 7Q4 7 4 2Z", "#fff6cf", "#d9c078", 1)) + pil("M24 46Q26 22 52 26", 57, 28, 24, "#3d57a8", 3.4)],
+  ["form", "hell i form", "Smør formen, eller bruk bakepapir. Fyll den to tredjedeler.", LYSB, (h, pw, ph) => bordflate(h, pw, ph, 88) + kakef(h, 54, 68, O(0, 2, 32, 7.5, "#fdeeb0", "#d9c078", 1) + O(6, 1, 13, 3, "#fff6cf", "#d9c078", .8)) + P("M58 34Q55 50 54 68H66Q66 50 70 40Z", "#fdeeb0", "#d9c078", 1.2) + G(90, 26, .72, P("M-42 0C-42 20 -34 36 -13 38H13C34 36 42 20 42 0Z", M.farge(h, BLAA), mork(BLAA, .5), 2) + O(0, 0, 42, 11, "#fdeeb0", mork(BLAA, .5), 2), -58)],
+  ["stek", "stek", "Stek midt i ovnen på 170–180 grader. Ikke åpne døra de første 20 minuttene.", ROD, (h, pw, ph) => G(8, 8, 1, ovnrom(h, 106, 92, G(53, 46, .82, P("M-34 0Q-30 -18 0 -20Q30 -18 34 0Z", "#d99a45", "#8a5a1c", 1.5) + P("M-36 0V20Q-36 26 -30 26H30Q36 26 36 20V0Z", M.staal(h, 0), STK, 1.5)))) + tidur(100, 24, 30)],
+  ["pynt", "avkjøl og pynt", "Stikk i midten: kommer pinnen tørr ut, er kaken ferdig. La den bli kald før du pynter.", ROD, (h, pw, ph) => bordflate(h, pw, ph, 82) + skygge(61, 100, 48, 6) + G(61, 60, 1, O(0, 34, 50, 10, "#e6ebf1", "#7a8698", 1.4) + P("M-38 0V28Q-38 38 0 38Q38 38 38 28V0Z", h.lin(["#f6dc96", "#e2b456"]), "#a57c2a", 1.5) + P("M-38 14Q0 25 38 14V19Q0 30 -38 19Z", "#c93a4a", "#8e2030", .9) + P("M-40 0Q-38 14 -30 9Q-26 18 -18 12Q-10 21 -2 14Q8 22 16 13Q24 19 30 10Q38 13 40 0Q38 -14 0 -15Q-38 -14 -40 0Z", h.lin(["#ffffff", "#eef0f2"]), "#b9c3cc", 1.3) + [[-22, -3], [-8, -9], [10, -9], [24, -2], [6, 1], [-8, 3]].map(([x, y]) => P(`M${x} ${y + 6}Q${x - 7} ${y - 1} ${x - 4} ${y - 5}Q${x} ${y - 7} ${x + 4} ${y - 5}Q${x + 7} ${y - 1} ${x} ${y + 6}Z`, "#e23a3a", "#8e1c1c", .9) + S(`M${x - 3} ${y - 6}L${x} ${y - 4}L${x + 3} ${y - 6}`, "#3f8a34", 2)).join(""))]
+], { nr: true });
+/* ---------- Bordet, tallerkenen og planen ---------- */
+// Tallerken rett ovenfra
+const flattall = (h, x, y, r, f = "#ffffff", kant = "") => C(x + 3, y + 5, r, "#2a2140", "", 0, `opacity=".16"`) + C(x, y, r, h.rad([f, h.mork(f, .03), h.mork(f, .14)], { x: .4, y: .35, r: .8 }), "#8c97a7", 1.6) + (kant ? C(x, y, r - 5, "none", kant, 3) : "") + C(x, y, r * .7, h.rad([h.mork(f, .04), f], { x: .55, y: .6, r: .7 }), "#c5ced9", 1.2);
+bilde("dekkebord", {
+  navn: "Slik dekker du bordet", b: 390, h: 300, bunn: "",
+  deler: {
+    tallerken: ["tallerken", [196, 176], [196, 180, "middle"], "Står midt foran stolen, to fingerbredder fra bordkanten."],
+    gaffel: ["gaffel", [102, 200], [58, 258, "middle"], "Til venstre for tallerkenen, med tindene opp."],
+    kniv: ["kniv", [288, 200], [276, 284, "middle"], "Til høyre for tallerkenen, med eggen inn mot tallerkenen."],
+    skje: ["suppeskje", [316, 200], [336, 258, "middle"], "Utenfor kniven, når det er suppe. Du begynner ytterst og går innover."],
+    glass: ["glass", [294, 72], [346, 32, "middle"], "Rett over kniven."],
+    serviett: ["serviett", [62, 160], [44, 88, "middle"], "Til venstre for gaffelen eller på tallerkenen."],
+    dessert: ["dessertskje", [196, 58], [196, 32, "middle"], "Over tallerkenen, med skaftet mot høyre."]
+  },
+  tegn: h => ramme(h, 390, 300, ["#c98f55", "#b27a40"], h.pynt(alle(7, i => S(`M0 ${20 + i * 44}Q120 ${14 + i * 44} 220 ${22 + i * 44}T390 ${18 + i * 44}`, "#94602c", 1.4, `opacity=".5"`)) + R(24, 44, 342, 220, 10, "#2a2140", "", 0, `opacity=".18" transform="translate(3 5)"`) + R(24, 44, 342, 220, 10, h.lin(["#e8f0ea", "#cbdccf"]), "#7f9c88", 1.6) + R(32, 52, 326, 204, 6, "none", "#9ab7a3", 1.4, `stroke-dasharray="5 4"`)) +
+    h.d("serviett", G(58, 170, 1, P("M-22 -46H20V48H-22Z", h.lin(["#f7b8a0", "#e08a6c"], 30), "#9a4a30", 1.5, `transform="translate(2 3)" opacity=".5"`) + P("M-22 -48H20V46H-22Z", h.lin(["#fbcab6", "#e8977a"], 30), "#9a4a30", 1.5) + S("M-8 -48V46M-22 -30H20", "#c46a4c", 1.2, `opacity=".6"`))) +
+    h.d("gaffel", G(104, 172, 1.32, RED.gaffel[2](h), -18)) + h.d("kniv", G(286, 172, 1.32, RED.kniv[2](h), -17)) + h.d("skje", G(318, 172, 1.32, RED.skje[2](h), -18)) +
+    h.d("dessert", G(196, 62, .92, RED.skje[2](h), -108)) + h.d("tallerken", flattall(h, 196, 176, 72, "#ffffff", "#5f9ad0")) +
+    h.d("glass", C(298, 78, 25, "#2a2140", "", 0, `opacity=".16"`) + C(294, 72, 25, h.rad([["#ffffff", 0, .9], ["#d6ecf5", .7, .85], ["#a9d2e4", 1, .95]]), GLK, 1.8) + C(294, 72, 19, h.rad(["#cdebf8", "#8fcbe9"]), "#5aa5cf", 1.2) + S("M282 64Q286 57 294 57", "#fff", 3) + S("M302 84Q306 81 308 76", "#fff", 2, `opacity=".8"`)))
+});
+const dillkvist = (h, x, y, s, v) => G(x, y, s, S("M0 20Q2 0 0 -22" + alle(7, i => `M0 ${14 - i * 5}Q${-8 + i} ${8 - i * 5} ${-13 + i * 1.2} ${4 - i * 5}M0 ${12 - i * 5}Q${8 - i} ${6 - i * 5} ${13 - i * 1.2} ${2 - i * 5}M${-7 + i * .7} ${9 - i * 5}l-2 -6M${7 - i * .7} ${7 - i * 5}l2 -6`), "#2f7f32", 1.7) + S("M0 20Q2 0 0 -22", "#5fae45", 1.1), v);
+bilde("anretning", {
+  navn: "Samme mat, to måter å legge den opp på", b: 390, h: 262, bunn: "",
+  deler: {
+    rotete: ["rotete", [98, 214], [98, 250, "middle"], "Alt ligger i en haug, og sausen er sølt på kanten."],
+    fin: ["fint lagt opp", [292, 214], [292, 250, "middle"], "Maten har plass rundt seg, kanten er ren, og fargene kommer fram."],
+    farger: ["farger", [334, 146], [360, 24, "middle"], "Ulike farger ved siden av hverandre gir appetitt."],
+    hoyde: ["litt høyde", [288, 88], [272, 24, "middle"], "Fisken ligger oppå potetene, ikke ved siden av."],
+    kant: ["ren kant", [214, 118], [214, 246, "middle"], "Tørk av kanten med et rent papir før du serverer.".replace("rent papir", "rent tørkepapir")]
+  },
+  tegn: h => {
+    const ert = (x, y) => C(x, y, 4, h.rad(["#a5dd7c", "#5fae45"]), "#2f6f27", .9);
+    return h.d("rotete", flattall(h, 98, 122, 88) + P(K("40,150 52,108 86,82 128,86 158,112 168,150 176,184 150,178 130,196 92,180 58,190"), h.lin(["#fff3cf", "#eed48e"]), "#c7a24c", 1.3) + O(36, 176, 7, 4, "#f3dfa4", "#c7a24c", 1) + O(166, 72, 6, 4, "#f3dfa4", "#c7a24c", 1) + O(28, 110, 4, 3, "#f3dfa4", "#c7a24c", .9) + vare(h, "potet", 66, 118, .72, 20) + vare(h, "potet", 92, 150, .72, -30) + vare(h, "laks", 110, 122, 1.15, 38) + vare(h, "potet", 128, 98, .66, 60) + [[70, 142], [84, 104], [126, 146], [142, 128], [104, 164], [58, 132], [116, 92]].map(([x, y], i) => gulrotskive(h, x, y, 9, i * 40)).join("") + [[78, 160], [96, 96], [148, 146], [62, 104], [134, 162], [118, 172], [152, 164], [86, 132], [182, 132], [46, 160]].map(q => ert(...q)).join("") + P("M84 118Q100 108 124 122Q134 138 118 142Q96 144 84 118Z", "#f3dfa4", "#c7a24c", 1, `opacity=".9"`)) +
+      h.d("fin", h.d("kant", flattall(h, 292, 122, 88)) + P("M238 146C250 168 286 178 322 164C296 184 254 184 238 146Z", h.lin(["#fff3cf", "#eed48e"]), "#c7a24c", 1.1) + [[332, 164, 4.5], [341, 156, 3.2], [346, 148, 2.2]].map(([x, y, r]) => C(x, y, r, "#f7e3a8", "#c7a24c", 1)).join("") +
+        h.d("farger", [[330, 104], [338, 118], [336, 133], [327, 146]].map(([x, y], i) => gulrotskive(h, x, y, 10, i * 14, .9)).join("") + [[252, 96], [246, 105], [255, 107], [243, 115], [252, 118], [244, 126], [254, 129], [249, 137], [261, 99], [262, 90]].map(q => ert(...q)).join("")) +
+        [[270, 124], [310, 122], [290, 132]].map(([x, y], i) => vare(h, "potet", x, y, .6, i * 30 - 20)).join("") + h.d("hoyde", O(294, 118, 36, 12, "#2a2140", "", 0, `opacity=".2"`) + vare(h, "laks", 291, 102, 1.18, -8) + dillkvist(h, 292, 92, .72, 62)) + G(318, 74, 1, P("M-12 6A13 13 0 0 1 12 -8Z", h.lin(["#fff29a", "#f0cf3a"]), "#a58a14", 1.3) + S("M0 -1L-4 -10M0 -1L-9 -6M0 -1L4 -12", "#fffbe0", 1.4))) + h.pynt(hake(372, 210, 12) + kryss(18, 210, 12));
+  }
+});
+bilde("rekkefolge", {
+  navn: "Plan for middag klokka fem", b: 390, h: 330, bunn: "",
+  deler: {
+    klar: ["gjør klar", [58, 60], [54, 43, "start"], "Vask hendene, les oppskriften, og finn fram alt du trenger."],
+    potet: ["poteter: skrell og kok", [96, 104], [92, 87, "start"], "Potetene tar lengst tid, så de må på først. Mens de koker, gjør du noe annet."],
+    fisk: ["laks: krydre og stek", [138, 148], [134, 131, "start"], "Sett på ovnen i god tid. Fisken skal være ferdig samtidig med potetene."],
+    salat: ["salat: skyll og kutt", [180, 192], [176, 175, "start"], "Lag salaten mens poteter og fisk passer seg selv."],
+    bord: ["dekk bordet", [262, 236], [258, 219, "start"], "Dekk bordet de siste minuttene."],
+    spis: ["spis", [360, 282], [336, 287, "end"], "Alt er varmt og ferdig samtidig."]
+  },
+  tegn: h => {
+    const x = m => 54 + m * 5.3, arb = "#3d8f6a", bar = (a, b, y, f, venter) => R(x(a), y, (b - a) * 5.3, 20, 5, h.lin([h.lys(f, .25), f]), h.mork(f, .4), 1.5) + (venter ? h.klipp(R(x(a), y, (b - a) * 5.3, 20, 5, "#000"), S(alle(Math.ceil((b - a) * 5.3 / 9) + 3, i => `M${r1(x(a) - 14 + i * 9)} ${y + 22}l14 -24`), "#fff", 2.6, `opacity=".55"`)) : S(`M${r1(x(a) + 5)} ${y + 5}H${r1(x(b) - 5)}`, "#fff", 2, `opacity=".5"`));
+    const rad = (k, y, ik, inni) => h.d(k, C(26, y + 8, 18, "#fff7e8", "#d9b87a", 1.6) + ik(26, y + 8) + inni);
+    return h.pynt([0, 15, 30, 45, 60].map(m => S(`M${r1(x(m))} 24V300`, m === 60 ? "#d8362c" : "#a9b5c4", m === 60 ? 2.6 : 1.3, m === 60 ? "" : `stroke-dasharray="3 4"`) + `<g>` + TX(Math.min(368, x(m)), 16, ["16.00", "16.15", "16.30", "16.45", "17.00"][m / 15], 13.5, "currentColor", "middle", 800) + `</g>`).join("")) +
+      rad("klar", 52, (a, b) => red(h, "sape", a, b, .3), bar(0, 7, 52, arb)) +
+      rad("potet", 96, (a, b) => vare(h, "potet", a, b, .52), bar(7, 17, 96, arb) + bar(17, 50, 96, "#e8954a", 1) + red(h, "kasserolle", x(38), 106, .26)) +
+      rad("fisk", 140, (a, b) => vare(h, "laks", a, b, .46), bar(15, 21, 140, arb) + bar(35, 53, 140, "#e8954a", 1)) +
+      rad("salat", 184, (a, b) => vare(h, "salat", a, b, .5), bar(23, 35, 184, arb)) +
+      rad("bord", 228, (a, b) => red(h, "bestikk", a, b, .32), bar(38, 48, 228, arb) + bar(53, 58, 228, arb)) +
+      h.d("spis", C(26, 280, 18, "#fff7e8", "#d9b87a", 1.6) + G(26, 281, .34, tallrk(h, 0, 0, 44, vare(h, "laks", 0, -6, .8))) + P(`M${r1(x(60))} 272l6 10l11 2l-8 8l2 11l-11 -6l-11 6l2 -11l-8 -8l11 -2Z`, "#ffc93c", "#a8741a", 1.5)) +
+      h.pynt(R(54, 306, 22, 13, 4, arb, h.mork(arb, .4), 1.2) + `<g>` + TX(82, 317, "du arbeider", 13.5, "currentColor", "start", 700) + `</g>` + R(186, 306, 22, 13, 4, "#e8954a", h.mork("#e8954a", .4), 1.2) + h.klipp(R(186, 306, 22, 13, 4, "#000"), S("M184 321l12 -18M193 321l12 -18M202 321l12 -18", "#fff", 2.4, `opacity=".55"`)) + `<g>` + TX(214, 317, "passer seg selv", 13.5, "currentColor", "start", 700) + `</g>`);
+  }
+});
+/* ---------- Funksjoner til oppgaver, steg og bøker ---------- */
 F.REDSKAP = {};
 for (const [k, [navn, bruk, tegn]] of Object.entries(RED)) F.REDSKAP[k] = { navn, bruk, tegn };
-// Ett redskap i en annen tegning: x, y er midten, s størrelsen (1 = 100 punkter), v vinkelen
-const red = (h, k, x, y, s = 1, v = 0) => G(x, y, s, RED[k][2](h), v);
 F.redskap = (id, { b = 90, x, y, snu = false, alt = "Tegning av et redskap" } = {}) => {
   if (!RED[id]) throw new Error("Ukjent redskap: " + id); const h = bildeHjelp(id.length * 7 + id.charCodeAt(0)); let s = RED[id][2](h); if (snu) s = `<g transform="scale(-1 1)">${s}</g>`; const i = `<defs>${h.defs.join("")}</defs>${s}`;
   return x === undefined ? `<svg viewBox="-52 -52 104 104" class="fig" style="max-width:${b}px" role="img" aria-label="${escT(alt)}">${i}</svg>` : `<svg x="${r1(x)}" y="${r1(y)}" width="${b}" height="${b}" viewBox="-52 -52 104 104">${i}</svg>`;
 };
-bilde("prove2", { navn: "p", b: 390, h: 330, deler: {}, tegn: h => G(100, 120, 1, apenHand(h, HUDER[1])) + G(290, 120, 1, apenHand(h, HUDER[3], { flate: true, spre: 1 })) });
+let teller = 400; const ark = (b, hh, tegn, alt, maks = b) => { const h = bildeHjelp(++teller % 900 + 400), s = tegn(h); return `<svg viewBox="0 0 ${b} ${hh}" class="fig" style="max-width:${maks}px" role="img" aria-label="${escT(alt)}"><defs>${h.defs.join("")}</defs>${s}</svg>`; };
+// Én rute fra en bildeoppskrift eller et annet bilde i ruter (nr fra 1). Uten nr: alle rutene som en liste
+F.bildesteg = (id, nr, { b = 150, alt } = {}) => {
+  const S = STEG[id]; if (!S) throw new Error("Bildet har ikke ruter: " + id); if (nr === undefined) return S.liste.map((_, i) => F.bildesteg(id, i + 1, { b })); const l = S.liste[nr - 1]; if (!l) throw new Error(`${id} har ikke rute ${nr}`);
+  return ark(r1(S.pw + 4), S.ph + 4, h => rute(h, 2, 2, S.pw, S.ph, ...l[3], l[4](h, S.pw, S.ph)), alt || l[1], b);
+};
+F.bildestegtekst = id => STEG[id].liste.map(l => [l[1], l[2]]);
+// Mengde på norsk: 0.5 → ½, 1.5 → 1 ½, 2.3 → 2,3
+const BROK = [[.25, "¼"], [.5, "½"], [.75, "¾"], [1 / 3, "⅓"], [2 / 3, "⅔"]];
+const mengde = v => { if (typeof v !== "number") return String(v ?? ""); const e = v < 20 ? .02 : .001, n = Math.floor(v + .015), r = v - n, q = BROK.find(([x]) => Math.abs(r - x) < e); if (Math.abs(r) < .015) return tall(n); if (q && v < 20) return (n ? n + " " : "") + q[1]; return tall(v >= 20 ? Math.round(v) : Math.round(v * 10) / 10); };
+F.mengde = mengde;
+// Skjeer og desilitermål finnes bare i hele, halve og kvarte (og tredeler av en desiliter)
+const kjokkenmaal = (v, e) => { if (typeof v !== "number" || !/^(ss|ts|krm|dl)$/.test(e || "") || v >= 10) return v; const f = v % 1; if (e === "dl" && (Math.abs(f - 1 / 3) < .03 || Math.abs(f - 2 / 3) < .03)) return v; return Math.max(.25, Math.round(v * 4) / 4); };
+F.maalebeger = ({ dl = 2.5, stor = true, farge = "#8fcbe9", tekst = true, alt = "Målebeger med væske" } = {}) => ark(stor ? 190 : 160, stor ? 226 : 176, h => {
+  const n = stor ? 10 : 5, H = stor ? 176 : 126, y0 = stor ? 206 : 156, st = H / n * .94, x = v => 34 - (1 - (y0 - v) / H) * -8 - ((y0 - v) / H) * 14, xv = v => 28 - (y0 - v) * .055, xh = v => 128 + (y0 - v) * .055, topp = y0 - H - 4, v = y0 - dl * st;
+  return O(78, y0 + 3, 58, 6, "#2a2140", "", 0, `opacity=".14"`) + S(`M${xh(topp + 26)} ${topp + 24}H160Q174 ${topp + 26} 172 ${topp + 44}L166 ${y0 - 40}Q164 ${y0 - 26} 150 ${y0 - 26}H${r1(xh(y0 - 26))}`, GLK, 12) + S(`M${xh(topp + 26)} ${topp + 24}H160Q174 ${topp + 26} 172 ${topp + 44}L166 ${y0 - 40}Q164 ${y0 - 26} 150 ${y0 - 26}H${r1(xh(y0 - 26))}`, "#e6f5fb", 8.4) +
+    P(`M${r1(xv(topp))} ${topp}L${r1(xv(topp)) - 9} ${topp - 5}L${r1(xv(topp + 14))} ${topp + 16}L${r1(xv(y0 - 8))} ${y0 - 8}Q${r1(xv(y0))} ${y0} ${r1(xv(y0)) + 9} ${y0}H${r1(xh(y0)) - 9}Q${r1(xh(y0))} ${y0} ${r1(xh(y0 - 8))} ${y0 - 8}L${r1(xh(topp))} ${topp}Z`, "#f4fbfe", GLK, 2.2) +
+    (dl > 0 ? P(`M${r1(xv(v)) + 1.4} ${r1(v)}H${r1(xh(v)) - 1.4}L${r1(xh(y0 - 8)) - 1.4} ${y0 - 8}Q${r1(xh(y0)) - 1.6} ${y0 - 1.6} ${r1(xh(y0)) - 9} ${y0 - 1.6}H${r1(xv(y0)) + 9}Q${r1(xv(y0)) + 1.4} ${y0 - 1.6} ${r1(xv(y0 - 8)) + 1.4} ${y0 - 8}Z`, h.lin([h.lys(farge, .3), farge]), "") + S(`M${r1(xv(v)) + 1.4} ${r1(v)}H${r1(xh(v)) - 1.4}`, h.mork(farge, .42), 2.4) : "") +
+    alle(n * 2, i => { const q = (i + 1) / 2, y = r1(y0 - q * st), hel = q % 1 === 0; return S(`M${r1(xv(y)) + (hel ? 34 : 34)} ${y}h${hel ? 34 : 18}`, "#b3261c", hel ? 2 : 1.4) + (hel && tekst ? TX(xv(y) + 28, y + 5, q, 14, "#b3261c", "end", 800) : ""); }) + (tekst ? TX(112, topp + 22, "dl", 15, "#b3261c", "middle", 800) : "") + S(`M${r1(xv(topp + 24)) + 7} ${topp + 26}L${r1(xv(y0 - 30)) + 5} ${y0 - 30}`, "#fff", 4, `opacity=".75"`);
+}, alt, stor ? 210 : 176);
+// Måleskjeer: «1 ss», «0,5 ts», «2 krm», «1 ml». Størrelsene er i riktig forhold (15, 5 og 1 ml)
+F.skjemaal = (liste, { farge = "#f2cf8e", tekst = true, alt = "Måleskjeer med innhold" } = {}) => {
+  const les = t => { const m = String(t).trim().replace("½", "0,5").replace("¼", "0,25").match(/^([\d,.]+)\s*(ss|ts|krm|ml)$/); if (!m) throw new Error("Skjemål: " + t); return [+m[1].replace(",", "."), m[2] === "ml" ? "krm" : m[2]]; }, l = liste.map(les), RR = { ss: 31, ts: 21.5, krm: 12.6 }, FA = { ss: "#d8433c", ts: "#3f9e5a", krm: "#3f78c4" }, bredde = { ss: 122, ts: 98, krm: 74 };
+  let x = 6; const sk = []; l.forEach(([v, e], j) => { const n = Math.max(1, Math.ceil(v - .001)), x0 = x; for (let i = 0; i < n; i++) { sk.push([x, e, Math.min(1, v - i)]); x += bredde[e]; } sk.push([(x0 + x - 10) / 2, 0, `${mengde(v)} ${e}`]); x += 8; });
+  return ark(x, tekst ? 82 : 58, h => sk.map(([x, e, v]) => { if (!e) return tekst ? `<g>${TX(x, 76, v, 16, "currentColor", "middle", 800)}</g>` : ""; const r = RR[e], y = 14, f = FA[e], d = `M${x} ${y}A${r} ${r} 0 0 0 ${x + 2 * r} ${y}Z`, niv = y + r * (1 - v) * .92; return S(`M${x + 2 * r - 2} ${y + 3}H${x + bredde[e] - 12}`, h.mork(f, .4), 9) + S(`M${x + 2 * r - 2} ${y + 3}H${x + bredde[e] - 12}`, f, 6.4) + S(`M${x + 2 * r + 2} ${y + 1.6}H${x + bredde[e] - 16}`, "#fff", 1.6, `opacity=".5"`) + C(x + bredde[e] - 15, y + 3, 1.8, "#fff", h.mork(f, .4), .8) + P(d, "#ffffff", h.mork(f, .4), 2.4) + h.klipp(`<path d="${d}"/>`, `<rect x="${x}" y="${r1(niv)}" width="${2 * r}" height="${r + 4}" fill="${h.lin([farge, h.mork(farge, .1)])}"/>` + S(`M${x} ${r1(niv)}H${x + 2 * r}`, h.mork(farge, .32), 1.6) + C(x + r, y, r - .6, "none", f, 3.4)) + P(d, "none", h.mork(f, .4), 2) + S(`M${x - 1.5} ${y}H${x + 2 * r + 1.5}`, h.mork(f, .4), 3); }).join(""), alt, Math.round(x * 1.15));
+};
+const PULVER = { mel: "#fffaf0", sukker: "#ffffff", salt: "#ffffff", havregryn: "#ecd2a0", ris: "#fffbee", kakao: "#6b4028", linser: "#d8703a", rosiner: "#4a2c3a", nøtter: "#c98f55", smuldret: "#e6c07a" };
+F.kjokkenvekt = ({ g = 350, ting = "mel", bolle, enhet = "g", alt = "Digital kjøkkenvekt" } = {}) => ark(190, 176, h => {
+  const egen = String(ting).trim()[0] === "<", iB = bolle ?? (!egen && !VARE[ting] || ting === "mel"), f = PULVER[ting] || "#e8dcc0";
+  const ob = iB ? G(95, 52, 1, kar(h, { rx: 50, ry: 13, rb: 30, hh: 42, bue: 1, f: M.glass(h), k: GLK, inne: "#eef7fb" }) + P("M-46 1Q-26 -20 0 -24Q26 -20 46 1Q0 21 -46 1Z", h.lin([h.lys(f, .3), f, h.mork(f, .12)]), h.mork(f, .35), 1.4) + (ting === "havregryn" || ting === "ris" || ting === "linser" ? strossel(h, 0, -14, 32, 20, h.mork(f, .06), 5) : S("M-22 -8Q-10 -16 2 -17", "#fff", 3, `opacity=".9"`)) + S("M-40 13Q-34 34 -22 40", "#fff", 3.5, `opacity=".7"`)) : egen ? `<svg x="50" y="8" width="90" height="90" overflow="visible">${ting}</svg>` : typeof F.mat === "function" && globalThis.MATVARER && MATVARER[ting] && !VARE[ting] ? "" : G(95, 64, 1.35, VARE[ting](h));
+  return O(95, 166, 82, 7, "#2a2140", "", 0, `opacity=".16"`) + R(28, 98, 134, 9, 4.5, M.staal(h), STK, 1.5) + ob + P("M40 107H150L170 156Q171 163 163 163H27Q19 163 20 156Z", h.lin(["#ffffff", "#dfe6ee", "#bcc7d3"]), "#6f7b8d", 1.8) + R(56, 118, 78, 32, 5, h.lin(["#d9f2dd", "#b5dfbf"]), "#4a5568", 1.8) + TX(126, 142, `${tall(g)} ${enhet}`, 21, "#16301d", "end", 800) + C(40, 140, 6.5, "#e4574c", "#8e2620", 1.2) + C(151, 140, 6.5, "#7a8698", "#3a4454", 1.2) + S("M36 112H146", "#fff", 2, `opacity=".9"`);
+}, alt, 210);
+F.steketermometer = ({ grader = 72, ting = "kjott", alt = "Digitalt steketermometer" } = {}) => ark(230, 132, h => (ting ? skygge(70, 112, 62, 7) : "") + (String(ting).trim()[0] === "<" ? `<svg x="14" y="28" width="104" height="92" overflow="visible">${ting}</svg>` : ting && VARE[ting] ? G(66, 78, 1.9, VARE[ting](h)) : "") + S("M150 52L76 80", "#5b6677", 5) + S("M150 52L76 80", "#e6ebf1", 2.8) + `<g transform="translate(150 52)rotate(-20)">` + R(-8, -11, 22, 22, 4, "#d8362c", "#7a1c18", 1.6) + R(6, -21, 68, 42, 8, h.lin(["#ffffff", "#d5dde7"]), "#5b6677", 1.8) + R(13, -14, 54, 28, 4, h.lin(["#d9f2dd", "#b5dfbf"]), "#4a5568", 1.6) + TX(40, 7, `${tall(grader)}°`, 21, "#16301d", "middle", 800) + `</g>`, alt, 250);
+// Programmene på en stekeovn. Symbolene er de som er vanlige på ovner
+const PROG = { "over- og undervarme": "over- og undervarme", varmluft: "varmluft", grill: "grill", undervarme: "undervarme", lys: "lys" };
+const progsym = (h, p, x, y, s, f = "#1d1a2f") => G(x, y, s, R(-13, -12, 26, 24, 3, "#fff", f, 2) + ({ "over- og undervarme": S("M-8 -7H8M-8 7H8", f, 2.6), varmluft: alle(4, i => `<path d="M0 0Q4 -4 1 -8Q-4 -7 0 0" fill="${f}" transform="rotate(${i * 90})"/>`) + C(0, 0, 1.8, f), grill: S("M-9 -7L-6 -3L-3 -7L0 -3L3 -7L6 -3L9 -7", f, 2.2), undervarme: S("M-8 7H8", f, 2.6), lys: C(0, -1, 4, "none", f, 1.8) + S("M0 -8V-7M7 -1H6M-7 -1H-6M-2 6H2", f, 1.8) }[p]));
+F.ovn = ({ grader = 200, program = "varmluft", hylle = "midten", mat = "", tekst = true, alt = "Stekeovn med knotter og hyller" } = {}) => {
+  if (!PROG[program]) throw new Error("Ukjent program: " + program); const HY = { øverst: 0, midten: 1, nederst: 2 }; if (hylle && HY[hylle] === undefined) throw new Error("Ukjent hylle: " + hylle);
+  return ark(330, 296, h => {
+    const kn = (x, y, v) => C(x + 1.5, y + 3, 23, "#2a2140", "", 0, `opacity=".2"`) + C(x, y, 23, h.rad(["#ffffff", "#e2e8ef", "#b5c0cd"]), "#5b6677", 1.8) + `<g transform="translate(${x} ${y})rotate(${r1(v)})">` + R(-4, -21, 8, 34, 4, M.staal(h, 0), "#5b6677", 1.2) + S("M0 -19V-9", "#d8362c", 3.4) + `</g>`;
+    const vin = t => t <= 0 ? 0 : 40 + (Math.min(300, t) - 50) / 250 * 280, P5 = Object.keys(PROG), pv = i => -100 + i * 50, gl = grader > 0, ov = gl && program !== "undervarme" && program !== "lys", un = gl && program !== "grill" && program !== "lys";
+    return R(3, 3, 324, 290, 9, h.lin(["#f7f9fb", "#c9d2dd"]), "#5b6677", 2) + R(9, 9, 312, 98, 5, h.lin(["#ffffff", "#e4eaf1"]), "#a9b5c4", 1.2) +
+      // Knotten til venstre: program
+      P5.map((p, i) => progsym(h, p, 78 + sin(pv(i)) * 45, 66 - cos(pv(i)) * 42, p === program ? .84 : .7, p === program ? "#c62f25" : "#5b6677")).join("") + kn(78, 68, pv(P5.indexOf(program))) +
+      // Knotten til høyre: temperatur
+      [0, 50, 100, 150, 200, 250].map(t => { const a = vin(t); return S(`M${r1(246 + sin(a) * 27)} ${r1(63 - cos(a) * 27)}L${r1(246 + sin(a) * 31)} ${r1(63 - cos(a) * 31)}`, "#1d1a2f", 2) + TX(246 + sin(a) * 45, 67 - cos(a) * 38, t, 13, "#1d1a2f", "middle", 800); }).join("") + [75, 125, 175, 225, 275].map(t => { const a = vin(t); return S(`M${r1(246 + sin(a) * 27)} ${r1(63 - cos(a) * 27)}L${r1(246 + sin(a) * 30)} ${r1(63 - cos(a) * 30)}`, "#7a8698", 1.4); }).join("") + kn(246, 63, vin(grader)) +
+      (tekst ? R(133, 18, 58, 28, 4, "#23262f", "#17191f", 1.4) + TX(162, 38, `${tall(grader)}°`, 18, "#ff9a6a", "middle", 800) : "") + S("M52 120H278", "#5b6677", 9) + S("M52 120H278", "#f3f6fa", 5.6) +
+      R(18, 134, 294, 150, 8, h.lin(["#5a4236", "#2c211c"]), "#17191f", 2) + R(27, 142, 276, 134, 5, gl ? h.lin([["#e08a42"], ["#a85a2c", .5], ["#d97f3a"]]) : h.lin(["#6b5a50", "#4a3c34"]), "#3a2a22", 1.4) +
+      (ov ? S(program === "grill" ? "M44 153" + alle(12, i => `l10 ${i % 2 ? -7 : 7}l10 ${i % 2 ? 7 : -7}`) : "M44 150H286", "#ff6a35", 4.4) + S(program === "grill" ? "M44 153" + alle(12, i => `l10 ${i % 2 ? -7 : 7}l10 ${i % 2 ? 7 : -7}`) : "M44 150H286", "#ffd9a0", 1.6) : "") + (un ? S("M44 269H286", "#ff6a35", 4.4) + S("M44 269H286", "#ffd9a0", 1.6) : "") +
+      (program === "varmluft" ? C(165, 208, 25, "#5a3a28", "#3a2a22", 1.4) + G(165, 208, 1, `<g class="b-snurr" style="--v:3s">` + alle(4, i => `<path d="M0 0Q12 -10 4 -21Q-11 -17 0 0" fill="#c5ccd6" stroke="#5b6677" transform="rotate(${i * 90})"/>`) + C(0, 0, 4, "#8c98a9", "#5b6677", 1) + `</g>`) : program === "lys" ? C(287, 156, 8, "#fff3b0", "#c9a53c", 1.4) : "") +
+      [180, 214, 248].map((y, i) => { const er = HY[hylle] === i; return S(`M27 ${y}H36M294 ${y}H303`, "#c5ccd6", 4) + (er ? P(`M34 ${y - 5}H296L290 ${y + 5}H40Z`, "#4a505e", "#17191f", 1.4) + S(`M40 ${y - 4}H288`, "#8c93a3", 1.6) + (mat ? `<svg x="120" y="${y - 60}" width="90" height="58" overflow="visible">${mat}</svg>` : [104, 146, 188, 230].map(x => bolleb(h, x, y - 12, .82)).join("")) : S(`M36 ${y}H294`, "#d5dbe3", 1.6, `opacity=".45"`)); }).join("") + P("M27 142H120L70 276H27Z", "#fff", "", 0, `opacity=".07"`);
+  }, alt, 360);
+};
+// Platetopp ovenfra. plater: [bak til venstre, bak til høyre, foran til venstre, foran til høyre], 0 (av) til 9
+F.platetopp = ({ plater = [0, 6, 0, 3], tekst = true, alt = "Platetopp sett ovenfra" } = {}) => ark(290, 214, h => R(4, 7, 282, 204, 12, "#0f1116", "", 0, `opacity=".25"`) + R(4, 4, 282, 202, 12, h.lin(["#4a505c", "#262a33", "#1a1d24"], 60), "#0f1116", 2) + S("M14 30L60 12H120", "#fff", 2, `opacity=".12"`) +
+  [[80, 52, 33], [208, 54, 38], [80, 134, 40], [208, 134, 33]].map(([x, y, r], i) => { const v = plater[i] || 0; return (v ? C(x, y, r - 1, h.rad([["#ff8a50", 0, .25 + v * .07], ["#ff5a28", .7, .2 + v * .08], ["#e03a18", 1, .15 + v * .06]], { x: .5, y: .5, r: .5 })) + alle(3, j => C(x, y, r * (.32 + j * .24), "none", "#ffc9a0", 1.6, `opacity="${r1(.15 + v * .07)}"`)) : "") + C(x, y, r, "none", v ? "#ffb08a" : "#9aa3b2", 2) + C(x, y, r * .5, "none", v ? "#ffb08a" : "#6f7888", 1.2, `opacity=".7"`); }).join("") +
+  R(48, 180, 194, 21, 5, "#15171c", "#5b6170", 1.2) + (tekst ? [[0, 80, 52], [1, 208, 54], [2, 80, 134], [3, 208, 134]].map(([i, x, y]) => R(x - 13, y - 13, 26, 26, 6, "#15171c", "#5b6170", 1.2) + TX(x, y + 7, plater[i] || 0, 19, plater[i] ? "#ff7a50" : "#8c93a3", "middle", 800)).join("") : "") + S("M62 190.5H78M212 190.5H228M220 182.5V198.5", "#e6ebf1", 2.4) + C(145, 190.5, 5, "none", "#ff7a50", 2) + S("M145 183V188", "#ff7a50", 2.2), alt, 320);
+/* Oppskriftskort. ting: [mengde, enhet, vare] eller en tekst (blir en liten overskrift). til: antall porsjoner det skal regnes om til */
+F.oppskrift = ({ tittel, porsjoner = 4, til, tid = "", ting = [], steg = [], utstyr = [], voksen = "", bilde: bi = "", bildesteg = [], tips = "", ovn = "", enhet = "porsjoner" }) => {
+  const n = til || porsjoner, k = n / porsjoner, boks = inni => `<label class="fopp-r"><input type="checkbox"><i aria-hidden="true"></i><span>${inni}</span></label>`, flis = (t, inni) => `<span><small>${t}</small><b>${inni}</b></span>`;
+  const m = (v, e) => typeof v === "number" ? mengde(k === 1 ? v : kjokkenmaal(v * k, e)) : String(v ?? "");
+  return `<div class="fopp"><div class="fopp-t"${bi ? "" : ` data-uten`}>${bi ? `<div class="fopp-b">${bi}</div>` : ""}<div><b class="fopp-h">${T(tittel)}</b><div class="fopp-f">${flis(n === 1 && enhet === "porsjoner" ? "porsjon" : escT(enhet), mengde(n))}${tid ? flis("tid", escT(tid)) : ""}${ovn ? flis("ovn", escT(ovn)) : ""}</div>${voksen ? `<p class="fopp-v">Sammen med en voksen${voksen === true ? "" : " " + T(voksen)}</p>` : ""}</div></div><div class="fopp-k"><div class="fopp-i"><b class="fopp-o">Du trenger</b><ul>${ting.map(t => typeof t === "string" ? `<li class="fopp-u">${T(t)}</li>` : `<li>${boks(`${m(t[0], t[1]) ? `<b>${m(t[0], t[1])}${t[1] ? " " + escT(t[1]) : ""}</b> ` : ""}${T(t[2])}`)}</li>`).join("")}</ul>${utstyr.length ? `<b class="fopp-o">Utstyr</b><p class="fopp-s">${T(utstyr.join(", "))}</p>` : ""}</div><div class="fopp-g"><b class="fopp-o">Slik gjør du</b><ol${bildesteg.length ? ` class="fopp-bs"` : ""}>${steg.map((s, i) => `<li>${bildesteg[i] ? `<div class="fopp-sb">${bildesteg[i]}</div>` : ""}<div class="fopp-l"><em>${i + 1}</em>${boks(T(s))}</div></li>`).join("")}</ol></div></div>${tips ? `<p class="fopp-tips"><b>Tips:</b> ${T(tips)}</p>` : ""}</div>`;
+};
+/* ---------- Modeller ---------- */
+// Vekst etter temperatur, 0–1: laveste, beste og høyeste temperatur
+const vekst = (T, a, b, c) => T <= a || T >= c ? 0 : (T - c) * (T - a) ** 2 / ((b - a) * ((b - a) * (T - b) - (b - c) * (b + a - 2 * T)));
+// Lite termometer med soner. felt: [[fra, til, farge]…], skala fra min til max over høyden hh
+const gradstokk = (h, x, y, hh, T, min, max, felt, merker = []) => { const q = t => y + hh - (Math.max(min, Math.min(max, t)) - min) / (max - min) * hh; return h.klipp(R(x, y - 6, 20, hh + 12, 10, "#000"), `<rect x="${x}" y="${y - 6}" width="20" height="${hh + 12}" fill="#dfe5ec"/>` + felt.map(([a, b, f]) => `<rect x="${x}" y="${r1(q(b) - (b >= max ? 6 : 0))}" width="20" height="${r1(q(a) - q(b) + (b >= max ? 6 : 0) + (a <= min ? 6 : 0))}" fill="${f}"/>`).join("") + `<rect x="${x + 3}" y="${y}" width="4" height="${hh}" rx="2" fill="#fff" opacity=".45"/>`) + R(x, y - 6, 20, hh + 12, 10, "none", "#4a5568", 2) + merker.map(t => TX(x - 6, q(t) + 5, String(t).replace("-", "−"), 13, "#1d1a2f", "end", 700)).join("") + P(`M${x + 21} ${r1(q(T))}l13 -8v16Z`, "#1d1a2f", "#fff", 1.4) + skilt(h, x + 63, q(T), `${String(T).replace("-", "−")}°`, "#1d1a2f", 56); };
+const tidtekst = m => m < 60 ? `${tall(Math.round(m))} min` : `${tall(Math.floor(m / 60))} t${m % 60 ? ` ${Math.round(m % 60)} min` : ""}`;
+const klokkeslett = m => `${Math.floor(m / 60)}.${String(Math.round(m % 60)).padStart(2, "0")}`;
+const PORS = {
+  pannekaker: ["Pannekaker", [["dl", 3, "hvetemel", "#fffaf0"], ["dl", 6, "melk", "#e4ecf6"], ["stk", 3, "egg", "egg"], ["ts", .5, "salt", "#ffffff"]]],
+  grot: ["Havregrøt", [["dl", 4, "havregryn", "#ecd2a0"], ["dl", 8, "vann", "#a9dcf3"], ["dl", 2, "blåbær", "#4a56b0"], ["ts", 1, "salt", "#ffffff"]]],
+  suppe: ["Grønnsakssuppe", [["dl", 10, "kraft", "#f0c878"], ["stk", 4, "gulrøtter", "gulrot"], ["stk", 4, "poteter", "potet"], ["stk", 1, "løk", "lok"]]]
+};
+const ING = { hvetemel: "mel", blåbær: "baer", gulrøtter: "gulrot", poteter: "potet", løk: "lok" };
+sim("porsjoner", {
+  navn: "Oppskriften til flere eller færre", b: 390, h: 268, bunn: "varm", styr: { n: ["Personer", 1, 12, 1, ""], rett: ["Rett", Object.fromEntries(Object.entries(PORS).map(([k, v]) => [k, v[0]]))] }, start: { n: 4, rett: "pannekaker" },
+  tegn: (h, o) => {
+    const l = PORS[o.rett][1], maal = (x, y, dl, f) => { const v = Math.min(1, dl / 10); return G(x, y, 1, P("M-15 0H15L12.5 38Q12.5 41 9.5 41H-9.500Q-12.5 41 -12.5 38Z", "#f4fbfe", GLK, 1.6) + (v > 0 ? P(`M${r1(-14.6 + (1 - v) * 2.2)} ${r1(2 + (1 - v) * 37)}H${r1(14.6 - (1 - v) * 2.2)}L12 38Q12 40.4 9.5 40.4H-9.5Q-12 40.4 -12 38Z`, f, h.mork(f, .3), 1) : "") + S(alle(9, i => `M-${r1(13.6 - i * .2)} ${r1(5.7 + i * 3.7)}h${i === 4 ? 9 : 5}`), "#b3261c", 1) + S("M15 7H21Q24 7 23.5 11L22 26Q21.5 30 13 30", GLK, 2.6)); };
+    return h.pynt(R(0, 0, 390, 84, 0, h.lin(["#dfe9f6", "#c9d8ec"])) + alle(o.n, i => { const kol = Math.min(6, o.n), rad = o.n > 6 ? 2 : 1, x = 195 + (i % 6 - ((i >= 6 ? o.n - 6 : kol) - 1) / 2) * 60, y = rad === 2 ? 25 + Math.floor(i / 6) * 34 : 44; return tallrk(h, x, y, 24, o.rett === "pannekaker" ? pannekake(h, 0, -2, 14, 4.2) + pannekake(h, 1, -5, 14, 4.2) + pannekake(h, 0, -8, 14, 4.2) : O(0, -1, 16, 4.8, o.rett === "grot" ? "#ecd6a4" : "#f0953f", "#a87830", 1) + (o.rett === "grot" ? C(-3, -2, 2, "#4a56b0") + C(2, -1, 2, "#4a56b0") + C(5, -3, 2, "#4a56b0") : O(-4, -1, 2.5, 1.2, "#ffb566") + O(4, -2, 2.5, 1.2, "#4a9a3c"))); })) +
+      l.map(([slag, m, navn, f], i) => { const x = 51 + i * 96, v = m * o.n / 4; let s = ""; if (slag === "dl") { const n = Math.ceil(v / 10 - .001); s = alle(n, j => { const q = n > 2 ? .58 : .94; return `<g transform="translate(${r1(x - 3 + (j - (n - 1) / 2) * 41 * q)} ${n > 1 ? 130 : 118})scale(${n > 2 ? .66 : n > 1 ? q : 1.35})">${maal(0, 0, Math.min(10, v - j * 10), f)}</g>`; }); } else if (slag === "stk") { const n = Math.ceil(v - .001), kol = n > 6 ? 4 : n > 1 ? Math.min(3, n) : 1, q = n > 6 ? .3 : n > 2 ? .42 : .64, dx = n > 6 ? 20 : 27, rad = Math.ceil(n / kol); s = alle(n, j => { const del = Math.min(1, v - j), xx = x + (j % kol - (kol - 1) / 2) * dx, yy = 146 + (Math.floor(j / kol) - (rad - 1) / 2) * (n > 6 ? 21 : 26); return del > .99 ? vare(h, f, xx, yy, q * 1.05) : h.klipp(`<rect x="${r1(xx - 30)}" y="${r1(yy - 30)}" width="${r1(30 + (del - .5) * 24)}" height="60"/>`, vare(h, f, xx, yy, q * 1.05)) + `<g opacity=".22">${vare(h, f, xx, yy, q * 1.05)}</g>`; }); } else { const n = Math.ceil(v - .001), q = n > 2 ? .72 : 1; s = alle(n, j => { const del = Math.min(1, v - j), yy = 146 + (j - (n - 1) / 2) * 26 * q; return G(x - 26, yy - 8, q, S("M30 2H58", "#1f5f33", 7) + S("M30 2H58", "#3f9e5a", 4.6) + P("M0 0A15 15 0 0 0 30 0Z", "#ffffff", "#1f5f33", 2) + h.klipp(`<path d="M0 0A15 15 0 0 0 30 0Z"/>`, `<rect x="0" y="${r1(15 * (1 - del) * .92)}" width="30" height="16" fill="${f === "#ffffff" ? "#e3e9f2" : f}"/>`) + P("M0 0A15 15 0 0 0 30 0Z", "none", "#1f5f33", 2)); }); }
+        return R(x - 45, 94, 90, 166, 12, "#fffdf8", "#e0b56a", 1.6) + s + TX(x, 218, `${mengde(slag === "ts" || slag === "dl" ? Math.round(v * 8) / 8 : v)}${slag === "stk" ? "" : " " + slag}`, 18, "#1d1a2f", "middle", 800) + TX(x, 242, navn, 13.5, "#4a4560", "middle", 700); }).join("");
+  },
+  les: o => PORS[o.rett][1].map(([s, m, n]) => [n[0].toUpperCase() + n.slice(1), `${mengde(m * o.n / 4)}${s === "stk" ? "" : " " + s}`]),
+  verdi: o => Object.fromEntries([["n", o.n], ...PORS[o.rett][1].map(([, m, n]) => [n, m * o.n / 4])])
+});
+const bakt = o => { const g = vekst(o.temp, 2, 37, 49), dob = g > .002 ? 20 / g : Infinity; const n = o.temp >= 60 ? (o.timer > 0 ? 0 : 100) : o.temp >= 49 ? 100 * .5 ** (o.timer * 2) : Math.min(1e9, 100 * 2 ** (o.timer * 60 / dob)); return { dob, n }; };
+const antall = n => n >= 1e9 ? "over 1 milliard" : n >= 1e6 ? `${tall(Math.round(n / 1e5) / 10)} mill.` : n < 1 ? "nesten ingen" : tall(n >= 1000 ? Math.round(n / 100) * 100 : Math.round(n));
+sim("matogtid", {
+  navn: "Bakterier i maten som står framme", b: 390, h: 268, bunn: "lab", styr: { temp: ["Temperatur", -18, 100, 1, "°C"], timer: ["Tid", 0, 12, .5, "timer"] }, start: { temp: 20, timer: 4 },
+  tegn: (h, o) => {
+    const { n } = bakt(o), k = n < 1 ? 0 : Math.round(Math.min(90, Math.max(2, (Math.log10(n) - 1.5) * 13))), r = fro(23), d = [];
+    while (d.length < k) { const x = r() * 2 - 1, y = r() * 2 - 1; if (x * x + y * y < .92) d.push([x, y, r() * 180]); }
+    return gradstokk(h, 44, 22, 218, o.temp, -18, 100, [[-18, 0, "#5f94d8"], [0, 8, "#8fd0ee"], [8, 60, "#ee5f50"], [60, 100, "#5fb576"]], [-18, 8, 60, 100]) +
+      `<g transform="translate(262 144)">` + O(0, 92, 96, 10, "#2a2140", "", 0, `opacity=".16"`) + C(0, 0, 100, h.rad(["#fff8ea", "#f7e2b8", "#e6c486"]), "#a57c2a", 3) + [[-50, -40, 16], [40, -56, 13], [58, 30, 17], [-30, 50, 15], [4, -8, 18], [-66, 18, 11], [16, 66, 12]].map(([x, y, q]) => C(x, y, q, "#f0cf96", "", 0, `opacity=".8"`)).join("") + h.klipp(`<circle r="98"/>`, d.map(([x, y, v]) => bakterie(x * 90, y * 90, k > 55 ? .56 : .72, v, o.temp >= 49 ? "#9a97a8" : "#8a5bc4")).join("")) + C(0, 0, 100, "none", "#3a3f4b", 7) + C(0, 0, 100, "none", "#dfe5ee", 2) + S("M-72 -34Q-58 -62 -30 -74", "#fff", 6, `opacity=".7"`) + `</g>` + C(352, 34, 24, "#fff", "#3d57a8", 2.6) + S(`M352 34L${r1(352 + sin(o.timer * 30) * 14)} ${r1(34 - cos(o.timer * 30) * 14)}`, "#1d1a2f", 3.6) + S(`M352 34L${r1(352 + sin(o.timer * 360) * 19)} ${r1(34 - cos(o.timer * 360) * 19)}`, "#1d1a2f", 2.2) + alle(12, i => S(`M${r1(352 + sin(i * 30) * 20)} ${r1(34 - cos(i * 30) * 20)}L${r1(352 + sin(i * 30) * 22)} ${r1(34 - cos(i * 30) * 22)}`, "#3d57a8", 1.6));
+  },
+  les: o => { const { dob, n } = bakt(o); return [["Antall per gram", antall(n)], ["Dobles hver", dob === Infinity ? "–" : dob > 60 * 48 ? "over to døgn" : tidtekst(dob >= 100 ? Math.round(dob / 30) * 30 : dob)], ["Bakteriene", o.temp >= 60 ? "dør" : o.temp >= 49 ? "vokser ikke" : o.temp <= 0 ? "ligger i dvale" : dob > 300 ? "vokser sakte" : "vokser fort"]]; },
+  verdi: o => ({ temp: o.temp, timer: o.timer, antall: Math.round(bakt(o).n), fare: +(o.temp > 8 && o.temp < 60) })
+});
+const STEK = { stek: ["Svinestek", 88, "kjott"], kylling: ["Kylling", 95, "kylling"] };
+const kjerneT = o => { const tau = STEK[o.ting][1] * Math.max(.7, 1 + (175 - o.ovn) / 200); return Math.max(5, Math.min(98, o.ovn - (o.ovn - 5) * 1.6 * Math.exp(-o.min / tau))); };
+const kjottF = (T, kyl) => kyl ? (T < 50 ? blandF("#f3b0a6", "#f0a89c", T / 50) : T < 72 ? blandF("#f3b9a8", "#f8e6cf", (T - 50) / 22) : T < 100 ? blandF("#f8e6cf", "#ecd0a2", (T - 72) / 28) : blandF("#dba75e", "#9a5a22", (T - 100) / 60)) : T < 45 ? "#c03a42" : T < 60 ? blandF("#c03a42", "#e0808a", (T - 45) / 15) : T < 70 ? blandF("#e0808a", "#d9b49c", (T - 60) / 10) : T < 100 ? blandF("#d9b49c", "#b08563", (T - 70) / 30) : blandF("#9a6540", "#5a2e16", (T - 100) / 60);
+sim("kjernetemperatur", {
+  navn: "Kjernetemperatur i en stek", b: 390, h: 270, bunn: "varm", styr: { ovn: ["Ovnen", 100, 225, 25, "°C"], min: ["Tid i ovnen", 0, 150, 5, "min"], ting: ["Kjøtt", { stek: "svinestek", kylling: "kylling" }] }, start: { ovn: 175, min: 70, ting: "stek" },
+  tegn: (h, o) => {
+    const T = kjerneT(o), kyl = o.ting === "kylling", ov = o.min === 0 ? 5 : Math.min(o.ovn * .86, 5 + (o.ovn - 5) * (1 - Math.exp(-o.min / 18))), st = [0, .3, .55, .75, .9, 1].map(q => [kjottF(T + (Math.min(ov, 98) - T) * q ** 1.6, kyl), q * .93]);
+    const d = kyl ? K("-88,14 -80,-30 -44,-56 4,-60 52,-48 86,-16 88,20 66,44 10,52 -52,46") : K("-92,8 -80,-36 -36,-54 24,-54 76,-38 94,4 82,38 24,48 -40,48 -80,38");
+    return G(14, 14, 1, ovnrom(h, 362, 242, "")) + G(195, 142, 1, P("M-124 44H124L112 66H-112Z", h.lin(["#7a8290", "#3a3f4b"]), "#17191f", 1.8) + P(d, h.rad([...st, [kjottF(ov, kyl), 1]], { x: .5, y: .5, r: .54 }), h.mork(kjottF(Math.max(ov, 60), kyl), .4), 3) + (ov > 70 ? h.klipp(`<path d="${d}"/>`, P(d, "none", kjottF(ov, kyl), 17, `opacity=".55"`) + P(d, "none", h.mork(kjottF(ov, kyl), .12), 8, `opacity=".8"`)) : "") + (kyl ? S("M-40 -8Q0 -22 44 -6M-46 14Q0 2 52 16", "#fff", 1.6, `opacity=".3"`) : S("M-44 -10Q-20 -24 6 -12T50 -14M-40 18Q-10 6 14 18T56 12", "#fff", 1.6, `opacity=".28"`) + S("M-78 -38Q-36 -58 24 -57Q60 -52 78 -40", blandF("#fbeee0", "#d9a35c", (ov - 60) / 90), 7)) + S("M58 -96L4 -4", "#5b6677", 5.5) + S("M58 -96L4 -4", "#e6ebf1", 3) + C(3, -2, 4, "#d8362c", "#fff", 1.6)) +
+      R(222, 18, 88, 44, 8, h.lin(["#ffffff", "#d5dde7"]), "#5b6677", 2) + R(229, 25, 74, 30, 4, h.lin(["#d9f2dd", "#b5dfbf"]), "#4a5568", 1.6) + TX(266, 48, `${Math.round(T)}°`, 22, "#16301d", "middle", 800) + skilt(h, 70, 40, `ovn ${o.ovn}°`, "#d8362c", 86);
+  },
+  les: o => { const T = kjerneT(o); return [["Kjernetemperatur", `${Math.round(T)} °C`], ["Inni er kjøttet", o.ting === "kylling" ? (T < 72 ? "ikke trygt ennå" : T < 82 ? "gjennomstekt og saftig" : "gjennomstekt, men tørt") : T < 50 ? "rått" : T < 65 ? "ikke ferdig" : T < 71 ? "saftig" : T < 80 ? "gjennomstekt" : "tørt"]]; },
+  verdi: o => ({ kjerne: Math.round(kjerneT(o)), ovn: o.ovn, min: o.min })
+});
+sim("koktegg", {
+  navn: "Så lenge koker egget", b: 390, h: 250, bunn: "varm", styr: { min: ["Koketid", 0, 14, .5, "min"] }, start: { min: 6 },
+  tegn: (h, o) => skygge(272, 214, 74, 9) + G(272, 116, 3.1, eggsnitt(h, o.min)) + G(98, 130, 1.08, glasskjele(h, { varme: 1, dmp: 3, bob: [...bobler(16, 2, 4.5, 6, 54, 31)], mat: G(0, 34, .86, VARE.egg(h)) })) + C(98, 48, 32, "#fff", "#3d57a8", 3) + (o.min >= 1 / 60 ? P(`M98 48V20A28 28 0 ${o.min > 7.5 ? 1 : 0} 1 ${r1(98 + sin(Math.min(359, o.min * 24)) * 28)} ${r1(48 - cos(Math.min(359, o.min * 24)) * 28)}Z`, "#bccdf5") : "") + TX(98, 55, tall(o.min), 20, "#1d1a2f", "middle", 800),
+  les: o => [["Hviten", o.min < 1 ? "rå" : o.min < 3.5 ? "delvis stiv" : "stiv"], ["Plommen", o.min < 3.5 ? "rå og flytende" : o.min < 5.5 ? "rennende" : o.min < 7.5 ? "tykk og myk" : o.min < 9.5 ? "fast, litt myk innerst" : o.min <= 11 ? "fast" : "tørr, med grå kant"], ["Egget er", o.min < 3.5 ? "ikke ferdig" : o.min < 5.5 ? "bløtkokt" : o.min < 7.5 ? "smilende" : "hardkokt"]],
+  verdi: o => ({ min: o.min })
+});
+const deigV = o => { const g = vekst(o.temp, 1, 35, 49) / vekst(25, 1, 35, 49), x = g * o.min / 60; return { g, x, V: x <= 1.6 ? 1 + x ** 1.25 : Math.max(1.9, 2.8 - (x - 1.6) * .35) }; };
+sim("hevedeig", {
+  navn: "Gjærdeig som hever", b: 390, h: 268, bunn: "lab", styr: { temp: ["Temperatur", 0, 60, 1, "°C"], min: ["Tid", 0, 180, 5, "min"] }, start: { temp: 25, min: 60 },
+  tegn: (h, o) => {
+    const { g, V } = deigV(o), hh = 58 * V, y0 = 232, r = fro(41), n = Math.round((V - 1) * 34);
+    return gradstokk(h, 34, 22, 218, o.temp, 0, 60, [[0, 10, "#8fd0ee"], [10, 25, "#bfe0a8"], [25, 40, "#5fb576"], [40, 49, "#f5b04a"], [49, 60, "#ee5f50"]], [0, 25, 37, 50]) + skygge(216, 244, 74, 8) +
+      h.klipp(`<path d="M146 34V224Q146 240 162 240H270Q286 240 286 224V34Z"/>`, P(`M140 250V${r1(y0 - hh + 14)}Q150 ${r1(y0 - hh - 4)} 216 ${r1(y0 - hh - 6)}Q282 ${r1(y0 - hh - 4)} 292 ${r1(y0 - hh + 14)}V250Z`, h.lin(["#fbeecb", "#f0d9a4", "#dfc084"]), "#a9843c", 1.8) + alle(n, () => { const q = 2 + r() * 4 * Math.min(1.3, V - .7), x = 154 + r() * 124, y = y0 - 2 - r() * (hh - 14); return O(x, y, q * 1.15, q * .9, "#fffaf0", "#c9a75c", 1); }) + S(`M158 ${r1(y0 - hh + 6)}Q180 ${r1(y0 - hh)} 206 ${r1(y0 - hh)}`, "#fff", 3.5, `opacity=".7"`)) +
+      P("M144 30V224Q144 242 162 242H270Q288 242 288 224V30Z", "#ffffff", GLK, 3, `fill-opacity=".1"`) + S("M140 30H292", GLK, 6) + S("M140 30H292", "#e6f5fb", 3) + S("M154 46V206", "#fff", 5, `opacity=".7"`) + S("M140 174H292", "#d8362c", 2.6, `stroke-dasharray="7 5"`) + TX(300, 179, "start", 13.5, "#b3261c", "start", 800) + S("M140 116H292", "#3d57a8", 2, `stroke-dasharray="3 5"`) + TX(300, 121, "dobbelt", 13.5, "#2f4690", "start", 800) +
+      `<g transform="translate(346 226)">` + C(0, 0, 34, "#fff8e6", "#3a3f4b", 4) + [[-12, -10], [10, -4], [-6, 13]].map(([x, y], i) => O(x, y, 9, 7, o.temp >= 49 ? "#b5b2ad" : h.rad(["#fff3d6", "#d9b06a"]), "#7a5a24", 1.3) + (o.temp >= 49 ? S(`M${x - 4} ${y - 2}l3 3m0 -3l-3 3M${x + 1} ${y - 2}l3 3m0 -3l-3 3`, "#4a4560", 1.2) : S(`M${x - 4} ${y - 1}q1.5 ${g < .15 ? 0 : -2.5} 3 0M${x + 1.5} ${y - 1}q1.5 ${g < .15 ? 0 : -2.5} 3 0`, "#4a3210", 1.3)) + (g > .5 && o.temp < 49 ? boble(x + 11, y - 7, 3.2) : "")).join("") + `</g>` + tidur(344, 52, o.min, 24);
+  },
+  les: o => { const { g, x, V } = deigV(o); return [["Størrelse", `${tall(Math.round(V * 10) / 10)} ganger`], ["Gjæren", o.temp >= 49 ? "dør" : g < .15 ? "nesten i dvale" : g < .7 ? "arbeider sakte" : "trives"], ["Deigen", V < 1.85 ? (o.temp >= 49 ? "hever ikke" : "må heve mer") : x <= 1.6 ? "ferdig hevet" : "hevet for lenge"]]; },
+  verdi: o => ({ ganger: Math.round(deigV(o).V * 10) / 10, temp: o.temp, min: o.min })
+});
+const vannT = o => { const P0 = o.plate / 9 * 1500, eq = 18 + P0 / 3.5, T = eq - (eq - 10) * Math.exp(-o.min / 20); return { T: Math.min(100, T), kok: T >= 99.9 ? Math.max(0, (P0 - 287) / 1213) : 0 }; };
+sim("kokepunkt", {
+  navn: "Vann på plata", b: 390, h: 258, bunn: "lab", styr: { plate: ["Plata", 0, 9, 1, ""], min: ["Tid", 0, 30, 1, "min"] }, start: { plate: 6, min: 5 }, tid: () => Infinity,
+  tegn: (h, o, t) => {
+    const { T, kok } = vannT(o), r = fro(3), n = T < 55 ? 0 : T < 80 ? 10 : T < 99.9 ? 24 : Math.round(20 + kok * 26), bob = Array.from({ length: n }, (_, i) => { const x = -46 + r() * 92, f = r(), s = r(), stig = T >= 80; if (!stig) return [x, 54 - f * 2, 1 + s]; const v = T < 99.9 ? .22 : .5 + kok * .7, y = 54 - ((f + t * v * (.7 + s * .6)) % 1) * (T < 99.9 ? 34 : 52), q = T < 99.9 ? 1.2 + s * 1.6 : 1.8 + s * (1.5 + kok * 5); return [x + Math.sin(y / 6 + i) * 2, y, q * (.7 + (54 - y) / 130)]; });
+    return gradstokk(h, 44, 22, 208, Math.round(T), 0, 100, [[0, 100, h.lin([["#d8362c"], ["#f5a742", .4], ["#8fcbe9"]])]], [0, 50, 100]) + skygge(256, 238, 120, 8) + G(256, 104, 1.72, glasskjele(h, { varme: o.plate / 9, bob, skumm: kok > .45 ? .5 + kok * .7 : 0, dmp: T < 60 ? 0 : T < 99.9 ? 2 : 3 + Math.round(kok * 2) })) + skilt(h, 256, 219, `plata på ${o.plate}`, o.plate ? "#c9402a" : "#6a7488", 104);
+  },
+  les: o => { const { T, kok } = vannT(o); return [["Vannet er", `${Math.round(T)} °C`], ["Det du ser", T < 55 ? "ingen bobler" : T < 80 ? "små bobler på bunnen" : T < 99.9 ? "bobler som stiger" : kok < .25 ? "småkoker" : "fosskoker"]]; },
+  verdi: o => ({ temp: Math.round(vannT(o).T), koker: +(vannT(o).T >= 99.9), plate: o.plate })
+});
+const RETT3 = { potet: ["poteter", 35, "potet", "#c98a3a"], fisk: ["laks i ovnen", 20, "laks", "#e2694a"], salat: ["salat", 15, "salat", "#4f9a3c"] };
+sim("arbeidsplan", {
+  navn: "Middagen er klokka fem. Når må du begynne?", b: 390, h: 262, bunn: "", styr: { potet: ["Poteter, start", 5, 60, 5, "min før"], fisk: ["Laks, start", 5, 60, 5, "min før"], salat: ["Salat, start", 5, 60, 5, "min før"] }, start: { potet: 20, fisk: 50, salat: 15 },
+  tegn: (h, o) => {
+    const x = m => 62 + (60 - m) * 3.9;
+    return R(1, 1, 388, 260, 12, h.lin(["#fffaf0", "#fbeccd"]), "#e0b56a", 1.6) + [60, 45, 30, 15, 0, -15].map(m => S(`M${r1(x(m))} 30V236`, m ? "#b9a98a" : "#d8362c", m ? 1.3 : 3, m ? `stroke-dasharray="3 5"` : "") + TX(x(m), 21, klokkeslett(1020 - m), 13.5, m ? "#4a4560" : "#c62f25", "middle", 800)).join("") +
+      Object.entries(RETT3).map(([k, [navn, d, v, f]], i) => { const y = 66 + i * 58, a = o[k], b = a - d, x0 = x(a), x1 = x(b), ok = b >= 0 && b <= 5, for_ = b > 5; return C(30, y + 12, 21, "#fff", f, 2) + vare(h, v, 30, y + 12, .56) + TX(Math.min(x0, 163), y - 5, `${navn}, ${d} min`, 13.5, "#1d1a2f", "start", 700) + (for_ ? S(`M${r1(x1)} ${y + 12}H${r1(x(0))}`, "#7a9cc4", 3, `stroke-dasharray="2 7"`) : "") + h.klipp(R(x0, y, x1 - x0, 25, 7, "#000"), R(x0, y, x1 - x0, 25, 0, h.lin([h.lys(f, .3), f])) + (b < 0 ? `<rect x="${r1(x(0))}" y="${y}" width="200" height="25" fill="#d8362c" opacity=".6"/>` : "") + S(`M${r1(x0 + 7)} ${y + 6}H${r1(x1 - 7)}`, "#fff", 2.2, `opacity=".5"`)) + R(x0, y, x1 - x0, 25, 7, "none", h.mork(f, .4), 2) + G(Math.min(372, x1 + (ok ? (b ? 9 : 17) : 17)) + (ok && b === 5 ? 28 : 0), y + 12, 1, ok ? hake(0, 0, 11) : b < 0 ? kryss(0, 0, 11) : C(0, 0, 11, "#5a86c4", "#fff", 2) + S("M0 -6V6M-5.2 -3L5.2 3M-5.2 3L5.2 -3", "#fff", 2)); }).join("") + S(`M${x(0)} 236V246`, "#d8362c", 3) + TX(x(0) - 8, 251, "middag", 14, "#c62f25", "end", 800);
+  },
+  les: o => Object.entries(RETT3).map(([k, [n, d]]) => { const b = o[k] - d; return [n[0].toUpperCase() + n.slice(1), `klar ${klokkeslett(1020 - b)}${b < 0 ? " (for sent)" : b > 5 ? " (blir kald)".replace("kald", k === "salat" ? "slapp" : "kald") : " (passer)"}`]; }),
+  verdi: o => ({ ...Object.fromEntries(Object.entries(RETT3).map(([k, [, d]]) => [k, o[k] - d])), passer: Object.entries(RETT3).filter(([k, [, d]]) => o[k] - d >= 0 && o[k] - d <= 5).length })
+});
 })();
