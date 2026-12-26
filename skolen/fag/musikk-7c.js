@@ -536,7 +536,7 @@ lag({
     { t: "Hva binder en gruppe sammen?\n**Lyd:** felles låter og helter\n**Stil:** klær, hår, dans og symboler\n**Steder:** en klubb, et ungdomshus, en gruppe på nett\n**Verdier:** for eksempel likeverd, frihet eller å lage ting selv\nFor mange gir det trygghet: Her er det noen som er som meg." },
     { t: "Fellesskap har også en bakside. Noen kan bli holdt utenfor, eller kjenne at de *må* like det samme. Da er det bra å huske at ingen eier en sjanger. Du kan like både opera og hiphop, bytte smak på en onsdag og kle deg som du vil.\nFordommer om musikk er også fordommer: Klær og låter sier lite om hvor snill noen er." },
     { t: "Musikk gir også tilhørighet i større grupper: korps på 17. mai, sangen til et fotballag, salmer, en nasjonalsang eller danser fra landet til besteforeldrene. De fleste hører til i mange grupper samtidig.", f: F.bilde("syttendemai_korps", { maks: 350 }) },
-    { t: "**Prøv selv:** Intervju en voksen om musikken hen hørte på som ung. Hvordan kledde de seg? Hvor møttes de? Hva sa de voksne om musikken da? Lag en plakat eller en podkast, og spør om lov før du deler." }
+    { t: "**Prøv selv:** Intervju en voksen om musikken hen hørte på som ung. Hvordan kledde folk seg? Hvor møttes de? Hva sa de voksne om musikken da? Lag en plakat eller en podkast, og spør om lov før du deler." }
   ],
   Q: `
 1 # Hva er identitet? # det som gjør at du er deg # et slags instrument|en rask takt|navnet på en konsert # Musikk kan være en liten del av den.
@@ -559,7 +559,7 @@ lag({
 4 # Hvorfor er det for enkelt å si at man ser på klærne hva slags musikk noen liker? # Folk blander stiler og kan like mye forskjellig # Klær har ikke fantes lenge nok|Musikk har ingenting med mennesker å gjøre|Alle kler seg helt likt i dag # Stil kan være et signal, men det er ikke et bevis.
 4 # Mange reggaesanger handler om urettferdighet. Hva kan det gjøre for en gruppe? # Gi dem en felles stemme # Gjøre at de mister språket sitt|Gjøre at musikken går fortere|Hindre andre i å høre på # Musikk kan både samle folk og fortelle andre hvordan de har det.
 4 # Foreldre har ofte ment at de unges musikk er støy. Hva forteller det oss? # Ny musikk utfordrer det folk er vant til # All ny musikk er dårlig laget|Eldre mennesker kan ikke høre|Musikk var bedre før i tiden # Både jazz, rock, punk og rap er blitt kalt støy. I dag regnes de som viktig kultur.
-4 # Hvordan kan musikk hjelpe en som har flyttet til et nytt land? # Kjent musikk gir trygghet, og ny musikk gir nye venner # Hen må glemme musikken fra før|Hen må bare høre på nasjonalsangen|Musikk virker bare i landet der den er laget # Mange har flere musikkulturer i seg samtidig.
+4 # Hvordan kan musikk hjelpe en som har flyttet til et nytt land? # Kjent musikk kan gi trygghet, og ny musikk nye venner # Hen må glemme musikken fra før|Hen må bare høre på nasjonalsangen|Musikk virker bare i landet der den er laget # Mange har flere musikkulturer i seg samtidig.
 5 # En artist fra en liten subkultur får en stor hit. Gamle fans sier hen har «solgt seg». Hva er det klokeste spørsmålet? # Er musikken eller verdiene forandret, eller bare antallet lyttere? # Hvem av de gamle fansene kledde seg mest riktig?|Hvor mye kostet den første gitaren?|Hvorfor er ikke alle hits like lange? # Det finnes gode argumenter på begge sider. Spørsmålet hjelper oss å finne ut hva uenigheten handler om.
 5 # Du skal lage et musikkarrangement der ulike grupper møtes. Hva gir best sjanse for nye fellesskap? # La gruppene lage noe sammen # Gi hver gruppe sitt eget rom|Spille én sjanger som ingen kjenner|La gruppene konkurrere om hvem som er best # Når man skaper noe sammen, blir man kjent.
 5 # Er en gruppe fans på nett en subkultur? Hva er det beste svaret? # Ja, hvis de deler stil, ord og verdier # Nei, for subkulturer fantes bare på 1970-tallet|Ja, alle som har mobil, er en subkultur|Nei, for man må ha hanekam # Møtestedet kan være digitalt. Det er fellesskapet som teller.`,
@@ -671,7 +671,7 @@ lag({
   id: "mu7-sapmi", kap: "Musikk og mennesker", navn: "Musikk fra Sápmi: joik og nye stemmer", ikon: "🌌",
   om: "Joiken er en av de eldste musikkformene i Europa, og den er mer levende enn på lenge. Møt artistene som bærer den videre.",
   forklar: () => [
-    { t: "**Sápmi** er samenes land og strekker seg over Norge, Sverige, Finland og Russland.\n**Joik** er en av de eldste musikkformene i Europa som fortsatt er i bruk. På nordsamisk heter den *luohti*, på lulesamisk *vuolle* og på sørsamisk *vuelie*.", f: F.bilde("lavvo_joik", { maks: 350, navn: ["lavvo", "joiker", "baal"] }) },
+    { t: "**Sápmi** er samenes område og strekker seg over Norge, Sverige, Finland og Russland.\n**Joik** er en av de eldste musikkformene i Europa som fortsatt er i bruk. På nordsamisk heter den *luohti*, på lulesamisk *vuolle* og på sørsamisk *vuelie*.", f: F.bilde("lavvo_joik", { maks: 350, navn: ["lavvo", "joiker", "baal"] }) },
     { t: "En joik er kort, og den går i ring uten en tydelig slutt. Man joiker ikke *om* noen. Man **joiker noen**: et menneske, et dyr eller et sted.\nEn personjoik hører til den som blir joiket. Derfor spør man før man bruker den.\nHer på siden spiller vi ikke av noen etterlignet joik. Den skal du få høre av samiske artister." },
     { t: "I flere hundre år ble joiken kalt synd. Trommer ble tatt og brent, og i fornorskingstiden var joik forbudt mange steder på skolen og i kirken.\nLikevel levde joiken videre. For mange samer handler den om identitet: om slekt, språk og steder man hører til." },
     { t: "**Nils-Aslak Valkeapää** (1943–2001), også kalt **Áillohaš**, ga ut «Joikuja» i 1968. Han satte joik sammen med gitar og andre instrumenter, og viste at tradisjon og nåtid kan gå sammen. I 1994 joiket han da OL åpnet på Lillehammer." },
@@ -682,7 +682,7 @@ lag({
   ],
   Q: `
 1 # Hva er joik? # samisk vokalmusikk # en norsk pardans|et slags orgel|en sang på latin # Joik er en av de eldste musikkformene i Europa som fortsatt er i bruk.
-1 # Hva heter samenes land? # Sápmi # Jotunheimen|Samoa|Svalbard # Det strekker seg over Norge, Sverige, Finland og Russland.
+1 # Hva heter samenes område? # Sápmi # Jotunheimen|Samoa|Svalbard # Det strekker seg over Norge, Sverige, Finland og Russland.
 1 # Hva kan man joike? # en person, et dyr eller et sted # bare fjell|bare folk man er i slekt med|bare en motstander # Man joiker noen eller noe.
 1 # Når er samenes nasjonaldag? # 6. februar # 17. mai|24. desember|1. april # Da synger mange «Sámi soga lávlla».
 1 # Hvilken artist er kjent for å blande joik, rock og jazz? # Mari Boine # Edvard Grieg|Alan Walker|Ole Bull # Hun ga ut «Gula Gula» i 1989.
@@ -717,7 +717,7 @@ lag({
 4 # Musikk kan være en del av kampen for rettigheter # Musikk har aldri noe med rettigheter å gjøre
 5 # Tradisjoner kan forandre seg og likevel være ekte # En tradisjon er bare ekte hvis den er uforandret`,
   B: `
-1 # Sápmi # samenes land over fire stater
+1 # Sápmi # samenes område, som ligger i fire land
 1 # joik # samisk vokalmusikk som ofte går i ring
 2 # luohti # joik på nordsamisk
 2 # vuelie # joik på sørsamisk
@@ -794,8 +794,8 @@ lag({
   om: "Slik hører du, og slik kan du nyte musikk høyt og lenge resten av livet. Mål lydstyrke, og planlegg en konsert.",
   forklar: () => [
     { t: "Lyd er små trykkbølger i lufta. De går inn i **øregangen** og får **trommehinna** til å svinge. Tre bittesmå bein sender svingningene videre til **sneglehuset**. Der gjør tusenvis av **hårceller** dem om til signaler, og **hørselsnerven** sender signalene til hjernen.", f: F.bilde("oret_inni", { maks: 380, navn: ["hinne", "bein", "snegle", "nerve"] }) },
-    { t: "Hårcellene er sårbare. Blir de utsatt for for sterk lyd eller for mye lyd, kan de bli ødelagt, og de vokser ikke ut igjen.\nTegn på at ørene har fått for mye, er **piping** (tinnitus) eller at alt høres dumpt ut." },
-    { t: "Lydstyrke måles i **desibel (dB)**. Dra og se hvor lenge det er trygt å høre på ulike lyder. Tallene er fra Verdens helseorganisasjon og gjelder voksne i løpet av én uke.", f: F.sim("lydstyrke", { lyd: "prat" }) },
+    { t: "Hårcellene er sårbare. Er lyden for sterk, eller varer den for lenge, kan de bli ødelagt, og de vokser ikke ut igjen.\nTegn på at ørene har fått for mye, er **piping** (tinnitus) eller at alt høres dumpt ut." },
+    { t: "Lydstyrke måles i **desibel (dB)**. Velg en lyd, og se hvor lenge det er trygt å høre på den. Tallene er fra Verdens helseorganisasjon og gjelder voksne i løpet av én uke.", f: F.sim("lydstyrke", { lyd: "prat" }) },
     { t: "Desibel er en litt rar skala. Hver gang tallet øker med **10**, høres lyden omtrent dobbelt så sterk ut. Samtidig blir den trygge tiden mye kortere:\n80 dB: 40 timer i uka\n90 dB: 4 timer\n100 dB: 20 minutter" },
     { t: "Øretelefoner er helt greit når du bruker dem lurt. **60/60-regelen** er lett å huske: ikke over 60 prosent volum, og en pause etter 60 minutter. Med støydemping slipper du å skru opp for å overdøve bussen.\nMobilen kan ofte varsle deg når det blir for høyt.", f: F.bilde("horselvern", { maks: 360, navn: true }) },
     { t: "På konsert og på øving:\n**Ørepropper** demper lyden, men du hører fortsatt musikken godt.\n**Avstand:** Ikke stå rett foran høyttalerne.\n**Pauser:** Gå ut i ti minutter hver time.\n**Armlengde-regelen:** Må du rope til en som står en armlengde unna, er det for høyt." },

@@ -214,7 +214,7 @@ Slik begynner det, torsdag 20. august 2026. Frøydis, som har 6B i mat og helse,
 – Halve byen vet hvorfor, sier Frøydis. – Jeg også. Men vi har lovet å tie til dere har funnet det ut selv. Spør om hva dere vil, bortsett fra akkurat det.
 
 Yosef teller på fingrene. Lørdag 10. oktober 2026 er det tretti år siden, på dagen. Til da er det 51 dager.`,
-    { f: gjeng(), stor: true, t: "Fem av de 24 i klassen, læreren deres og vaktmesteren. *Áhkku* er bestemor på nordsamisk." },
+    { f: gjeng(), stor: true, t: "Fem av de 24 i klassen, læreren og vaktmesteren. *Áhkku* betyr bestemor." },
     `Klassen går fra rom til rom. Alt står på plass: bakebordet, eltemaskinen, hyllene. På veggen henger et innrammet svennebrev til bakermester Torolf Vang, fra 1980. Og innerst står ovnen. Den er høy som en voksen, svart, og har tre luker over hverandre. På et messingskilt står det *Bjørnen*.`,
     { f: plan(), stor: true, t: "Hjørnebakeriet sett ovenfra." },
     `Vaktmester Tolle har fulgt klassen over gata med en kasse verktøy. Han rekker den inn gjennom døra.
