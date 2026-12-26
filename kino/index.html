@@ -77,6 +77,9 @@
   .tider { grid-column: 1 / -1; display: grid; gap: 12px; }
   .sted h4 { margin: 0; padding-top: 10px; border-top: 1px solid var(--line); font-size: .95rem; }
   .dag { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 16px; align-items: center; min-height: 44px; font-size: .95rem; }
+  .uke { color: var(--muted); font-size: .82rem; font-weight: 400; letter-spacing: 0; white-space: nowrap; }
+  .dag .uke { display: block; line-height: 1.2; }
+  h2 .uke { font-size: .95rem; }
   .klokker { display: flex; flex-wrap: wrap; gap: 6px; }
   .kl { display: inline-grid; place-items: center; min-width: 64px; min-height: 38px; padding: 4px 12px; border: 1px solid var(--accent); border-radius: 8px; color: var(--accent); font-weight: 650; font-variant-numeric: tabular-nums; text-decoration: none; }
   a.kl:hover { background: var(--accent); color: var(--paa); }
@@ -170,6 +173,9 @@
   const skriv = (d, o) => new Intl.DateTimeFormat("nb-NO", { timeZone: "UTC", ...o }).format(somDato(d));
   const stor = s => s[0].toUpperCase() + s.slice(1);
   const plussDag = d => { const x = somDato(d); x.setUTCDate(x.getUTCDate() + 1); return x.toISOString().slice(0, 10); };
+  /** Norsk ukenummer (ISO 8601): uken hører til året torsdagen ligger i. */
+  function uke(d) { const x = somDato(d); x.setUTCDate(x.getUTCDate() + 4 - (x.getUTCDay() || 7)); return Math.ceil(((x - Date.UTC(x.getUTCFullYear(), 0, 1, 12)) / 864e5 + 1) / 7); }
+  const ukemerke = d => el("small", "uke", "uke " + uke(d));
   function dagnavn(d, langt) {
     const idag = naa().slice(0, 10), aar = d.slice(0, 4) !== idag.slice(0, 4) && somDato(d) - somDato(idag) > 200 * 864e5 ? { year: "numeric" } : {};
     if (d === idag) return langt ? "I dag, " + skriv(d, { weekday: "long", day: "numeric", month: "long" }) : "I dag";
@@ -202,7 +208,7 @@
       const saler = [...new Set(v.map(x => x.sal).filter(Boolean))], hus = t.slag === "scene" && saler.length === 1 ? " – " + (saler[0] === saler[0].toUpperCase() ? stor(saler[0].toLowerCase()) : saler[0]) : "";
       const boks = el("div", "sted", el("h4", "", STED[s] + hus));
       for (const d of alle ? dager : dager.slice(0, VISTE_DAGER))
-        boks.append(el("div", "dag", el("span", "", dagnavn(d)), el("div", "klokker", ...v.filter(x => x.tid.startsWith(d)).map(x => klokke(t, x)))));
+        boks.append(el("div", "dag", el("span", "", dagnavn(d), ukemerke(d)), el("div", "klokker", ...v.filter(x => x.tid.startsWith(d)).map(x => klokke(t, x)))));
       if (!alle) {
         const k = el("button", "mer", `Vis ${dager.length - VISTE_DAGER} dager til`); k.type = "button";
         k.setAttribute("aria-label", `${k.textContent} for ${t.tittel} i ${STED[s]}`);
@@ -244,13 +250,13 @@
       t.trailer ? trailerknapp(t, t.trailerEngelsk ? "Se trailer (engelsk)" : "Se trailer") : null);
     const bildet = plakat(t);
     if (t.trailer) bildet.append(trailerknapp(t));
-    return el("article", "kort", bildet, el("div", "", el("h3", "", t.tittel), fakta, kommer ? el("p", "naar", `Ventes ${skriv(t.premiere, { day: "numeric", month: "long" })} i ${Object.keys(t.lenker).filter(s => STED[s]).map(s => STED[s]).join(" og ")}`) : null, t.tekst ? el("p", "", t.tekst) : null, lenker), kommer ? null : tider(t));
+    return el("article", "kort", bildet, el("div", "", el("h3", "", t.tittel), fakta, kommer ? el("p", "naar", `Ventes ${skriv(t.premiere, { day: "numeric", month: "long" })} (uke ${uke(t.premiere)}) i ${Object.keys(t.lenker).filter(s => STED[s]).map(s => STED[s]).join(" og ")}`) : null, t.tekst ? el("p", "", t.tekst) : null, lenker), kommer ? null : tider(t));
   }
   const del = (tittel, liste) => liste.length ? el("section", "", el("h2", "", tittel), el("div", "kort-liste", ...liste.map(kort))) : null;
 
   function dagvisning(liste) {
     const rader = liste.flatMap(t => t.visninger.map(v => ({ t, v }))).sort((a, b) => a.v.tid.localeCompare(b.v.tid));
-    return [...new Set(rader.map(r => r.v.tid.slice(0, 10)))].map(d => el("section", "", el("h2", "", dagnavn(d, true)), el("div", "dagkort", ...rader.filter(r => r.v.tid.startsWith(d)).map(({ t, v }) => {
+    return [...new Set(rader.map(r => r.v.tid.slice(0, 10)))].map(d => el("section", "", el("h2", "", dagnavn(d, true), " ", ukemerke(d)), el("div", "dagkort", ...rader.filter(r => r.v.tid.startsWith(d)).map(({ t, v }) => {
       const i = el("img"); i.alt = ""; i.loading = "lazy"; i.referrerPolicy = "no-referrer"; i.onerror = () => { i.style.visibility = "hidden"; }; if (t.bilde) i.src = bilde(t.bilde, 120);
       return el("div", "rad", klokke(t, v), i, el("div", "", el("b", "", t.tittel), el("small", "", [STED[v.sted], t.slag === "scene" ? "Teater" : "Kino", alder(t)].join(" · "))));
     }))));
