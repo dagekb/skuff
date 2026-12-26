@@ -7,7 +7,7 @@ plan("musikk", 8, {
     "lage en øvingsplan med mål, korte økter og tilbakemelding",
     "synge trygt gjennom stemmeskiftet og bruke pust, register og klang",
     "spille akkorder på gitar og piano, også med omvendinger og rolige skifter",
-    "holde et komp på bass og trommer og låse stortromma til bassen",
+    "holde et komp på bass og trommer og låse basstromma til bassen",
     "finne grunntonen og høre hvilke akkorder som skifter",
     "lese og skrive toner, rytmer og besifring når du lager musikk",
     "forklare frekvens, amplitude, overtoner og klangfarge",

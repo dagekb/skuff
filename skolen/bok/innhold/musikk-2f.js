@@ -1,7 +1,7 @@
 /* Musikk 2, kapittel 6: vårkonserten, der gåten løses, og kapittel 7: å slå opp i. Rammen og tegnesakene står i musikk-2.js.
    Løsningen: Urmaker Lien lagde to dåser, én til datteren Asta og én til vennen Eivind i nabohuset. Astas dåse spør, og Eivinds dåse svarer. */
 BOKER["musikk-2"].mer = [...(BOKER["musikk-2"].mer || []), () => {
-const { S, P, C, E, R, G, TX, TL, FA, U, tf, inst, strek, flate, rekt, pp, hd, himmel, havvindu, note8, Q, SV, dasen, rull, tomrull, RU, TR, trapp, stav, kile, STOFF, stoff, O, kort, rader, prat, sang, visa, scene, boble, bilde, ark, rute } = BOKER["musikk-2"].v();
+const { S, P, C, E, R, G, TX, TL, FA, U, tf, inst, strek, flate, rekt, pp, hd, himmel, havvindu, note8, Q, SV, brygge, eivind, bolge, sky, dasen, rull, tomrull, RU, TR, trapp, stav, kile, STOFF, stoff, O, kort, rader, prat, sang, visa, scene, boble, bilde, ark, rute } = BOKER["musikk-2"].v();
 const hodebak = (x, y, s, haar, trk) => G(x, y, s, P("M-46 70Q-44 24 0 24Q44 24 46 70Z", trk, 3) + C(0, 0, 32, haar, 3) + P("M-32 0Q-36 26 -22 30H22Q36 26 32 0Z", haar, 0));
 const salen = () => scene(1000, 600, [
   rekt(0, 0, 1000, 600, "#f3e3cc"), R(120, 40, 640, 330, "#cfe3f4", 0, 3), rekt(120, 330, 640, 60, "#c98f55"), strek("M120 330H760M120 390H760", S, 3),
@@ -21,6 +21,7 @@ const begge = () => scene(1000, 480, [
   G(210, 446, 1.6, pp("asta", { sitt: true, munn: "ler", v: [-34, -46], h: [50, -66] })), G(790, 446, 1.6, pp("eivind", { sitt: true, munn: "ler", v: [-50, -66], h: [36, -46] })),
   R(330, 356, 340, 18, "#8a5630", 4), strek("M360 374V470M640 374V470", S, 10), G(418, 356, .55, dasen(1)), G(582, 356, .55, dasen(1))
 ].join(""), "Asta og Eivind sitter ved hver sin side av et bord. På bordet står to like spilledåser");
+const slutten = () => scene(1000, 330, [himmel(1000, 330, "#8fd0ee", "#ffe3b8"), rekt(0, 190, 1000, 140, "#5fb3d9"), strek("M0 190H1000", S, 2.4), bolge(120, 220, 80), bolge(300, 262, 70), bolge(60, 290, 60), brygge(420, 236, 580, 94), eivind(560, 236, 1.05, { speil: true }), G(850, 262, 1.02, pp("selma", { munn: "ler", v: [-50, -90], h: [46, -60] })), G(792, 150, 1, TX(0, 0, "🐟", { s: 84 })), G(300, 90, .9, sky()), G(700, 60, .7, sky())].join(""), "Eivind fisker fra brygga. Ved siden av ham står Selma og holder en fisk");
 const VL = "E4 G4 E4 G4 | F4:.5 E4:.5 F4:.5 E4:.5 D4:2 | G4 E4 G4 E4 | F4:.5 E4:.5 F4:.5 D4:.5 C4:2";
 const visetekst = "Er du vå- ken? Er det no- en der? Jeg er vå- ken. Jeg er all- tid her.".split(" ");
 const programmet = () => ark(1000, 420, [R(130, 6, 740, 408, "#fff8ea", 12, 3), TX(500, 62, "Vårkonsert med 2B", { s: 40, f: "#c0341d" }),
@@ -68,16 +69,18 @@ del: [
     { tenk: "Hvorfor plystret Eivind akkurat de to tonene hele året?", svar: "Det er G og E, starten på svaret hans. Han satt rett under vinduet til Asta, men ingen av dem visste det." },
     "Dagen etter setter de de to dåsene ved siden av hverandre på Solgløtt. Asta og Eivind sveiver samtidig. Når den ene spiller, er den andre stille. Når den ene er stille, spiller den andre. Hver dåse har tapper akkurat der den andre er glatt. Det var aldri en halv sang. Det var én sang i to esker.",
     { f: begge(), t: "To dåser, én melodi" },
-    { les: "Er du våken?", av: "Laget til denne boka", f: F.hor({ n: VL, i: "klokkespill", bpm: 80, takt: "4/4" }, { takt: "4/4", b: 600, maks: 640, tekst: visetekst, akk: ["C", , , , "G7", , , , , "C", , , , "G7", , , , "C"], alt: "Noter til Er du våken?", t: "Hør" }), t: "Linje 1 er spørsmålet. Linje 2 er svaret.", dikt: true, tekst: "**1.** Er du våken? Er det noen der?\nJeg er våken. Jeg er alltid her.\n\n**2.** Er du sulten? Vil du ha litt mat?\nJeg er sulten. Jeg vil ha et fat!" },
+    { les: "Er du våken?", av: "Laget til denne boka", f: F.hor({ n: VL, i: "klokkespill", bpm: 80, takt: "4/4" }, { takt: "4/4", b: 470, maks: 560, tekst: visetekst, akk: ["C", , , , "G7", , , , , "C", , , , "G7", , , , "C"], alt: "Noter til Er du våken?", t: "Hør" }), t: "Linje 1 er spørsmålet. Linje 2 er svaret.", dikt: true, tekst: "**1.** Er du våken? Er det noen der?\nJeg er våken. Jeg er alltid her.\n\n**2.** Er du sulten? Vil du ha litt mat?\nJeg er sulten. Jeg vil ha et fat!" },
     { gjor: "**Slik gjør dere:** Still dere på hver sin side av rommet. Den ene gruppa synger spørsmålet. Den andre gruppa svarer. Syng svakt, som om alle andre sover. Prøv også med klokkespill i stedet for ord, eller plystre.", navn: "Fra vindu til vindu" },
     { les: "Hver kveld", av: "Les selv", dikt: true, tekst: "Nå bor Eivind på Solgløtt.\nHan bor rett over gangen for Asta.\nHver kveld står begge dørene på gløtt.\nAsta sveiver. Dåsen spør.\nEivind sveiver. Dåsen svarer.\nSå sover de.\nOg Una?\nHun fikk beholde knappene." },
+    { tab: [["Sporet", "Hva det betydde"], ["1. Valsen er glatt halve tida.", "Der skal Eivind spille."], ["2. Melodien slutter på D.", "Spørsmål er ikke hjemme. Svaret går hjem til C."], ["3. Lyden er svak, og det er et vindu i lokket.", "Den skulle bare høres over smuget, til vinduet rett over."], ["4. Asta lytter og venter.", "Hun visste at noen skulle svare."], ["5. Klokka er den samme på skiltet.", "Faren til Asta var urmakeren."]], t: "De fem sporene" },
     visa("takk_for_sang", { b: 660, t: "Den siste sangen på konserten" }),
     { gjor: "**Slik gjør dere:** Klapp i hånda til en ved siden av dere på «Klapp i hånda», og vink på «nikk farvel». Nynn melodien én gang til uten ord mens dere går ut av rommet, svakere og svakere.", navn: "Gå ut syngende" }],
   oppg: [
     O(2, "Hvor er tappene på valsen til Eivind? Sett prikker der hans dåse spiller. Husk at den er stille først.", tomrull(16, { h: 36 }), "De åtte første rutene er tomme. Så kommer G, E, G, E, F-E, F-D og en lang C."),
     O(4, "Lag et nytt vers til «Er du våken?». Spørsmålet har først 4 og så 5 stavelser. Det har svaret også.", ark(1000, 260, ["Spør:", "", "Svar:", ""].map((t, i) => TX(16, 48 + i * 62, t, { s: 30, a: "start" }) + Array.from({ length: i % 2 ? 5 : 4 }, (_, k) => R(130 + k * 170, 8 + i * 62, 160, 54, i < 2 ? "#fff6dc" : "#eaf6ee", 10, 2.4)).join("")).join(""), "Fire rader med ruter til stavelser: fire, fem, fire og fem"), "For eksempel: «Er du mett nå? Vil du ha litt mer? Jeg er mett nå. Jeg vil ikke mer.»", { fri: true }),
     O(5, "Lag en hemmelig melodi sammen med en venn. Den ene lager spørsmålet, og den andre lager svaret. Når skal dere bruke den?", tomrull(16, { h: 36 }), "", { fri: true })] }],
-  sam: ["Et **program** er planen for en konsert. Øv mest på start og slutt.", "Vi kan **ta opp** lyder og sette dem sammen til musikk. Spør om lov før du tar opp andre.", "Et godt publikum lytter, også når det er stille.", "**Løsningen:** Spilledåsen spurte, og den andre dåsen svarte. De to hørte sammen, akkurat som Asta og Eivind."] },
+  sam: ["Et **program** er planen for en konsert. Øv mest på start og slutt.", "Vi kan **ta opp** lyder og sette dem sammen til musikk. Spør om lov før du tar opp andre.", "Et godt publikum lytter, også når det er stille.", "**Løsningen:** Spilledåsen spurte, og den andre dåsen svarte. De to hørte sammen, akkurat som Asta og Eivind."],
+  samf: slutten() },
 { navn: "Å slå opp i", laer: ["finne tegn, toner og ord når du trenger dem", "finne igjen en sang du likte"],
   inn: ["Her står alt samlet. Bruk det når du lager din egen musikk."],
 del: [
@@ -93,9 +96,9 @@ del: [
   oppg: [O(2, "Lag en hel side musikk. Velg takt, skriv en rytme på åtte slag, gi den toner fra trappa, og tegn styrken under. Bruk sidene her når du lurer på noe.", ark(1000, 330, ["takt:", "rytme:", "toner:", "styrke:"].map((t, i) => R(6, 6 + i * 81, 988, 74, i % 2 ? "#fff" : "#f3f8fd", 12, 2.2) + TX(26, 54 + i * 81, t, { s: 30, a: "start" })).join(""), "Fire tomme rader: takt, rytme, toner og styrke"), "", { fri: true })] },
 { navn: "Ord og sanger",
   inn: [
-    { tab: [["Hvor fort? (tempo)", "Hvor sterkt? (styrke)", "Hva slags lyd? (klang)"], ["langsomt", "svakt", "lys eller mørk"], ["rolig", "midt imellom", "myk eller hard"], ["raskt", "sterkt", "lang eller kort"], ["fortere og fortere", "sterkere og sterkere", "blank, rusten, hul, varm …"]], t: "Ord å velge mellom når du forteller om musikk" },
     "Hver sang, regle og dans i boka står i ett av kapitlene. Her er de ordnet etter hva du har lyst til.",
-    SANGTAB],
-  oppg: [O(1, "Hvilke tre sanger likte du best? Skriv dem, og si «fordi» til noen.", "", "", { linjer: 3 }), O(3, "Hvilke sanger mangler på lista? Skriv de beste sangene fra klassen, familien eller laget ditt.", "", "", { linjer: 3 })] }],
+    SANGTAB,
+    { tab: [["Hvor fort? (tempo)", "Hvor sterkt? (styrke)", "Hva slags lyd? (klang)"], ["langsomt", "svakt", "lys eller mørk"], ["rolig", "midt imellom", "myk eller hard"], ["raskt", "sterkt", "lang eller kort"], ["fortere og fortere", "sterkere og sterkere", "blank, rusten, hul, varm …"]], t: "Ord å velge mellom når du forteller om musikk" }],
+  oppg: [O(1, "Hvilke tre sanger likte du best? Skriv dem, og si «fordi» til noen. Mangler det en sang på lista? Skriv den også!", "", "", { linjer: 4 })] }],
   sam: ["Du kan lese og lage rytmer, finne toner og fortelle hva du hører.", "Sangene er dine nå. Lær dem bort!"] }];
 }];

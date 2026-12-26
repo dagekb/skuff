@@ -38,7 +38,7 @@ return [
 { navn: "Konsert på brygga",
   laer: ["Vise fram det du kan, og høre på andre.", "Lage en konsert.", "Finne en sang som passer, hele året."],
   inn: [
-    "Una snur og løper hele veien ned til brygga. Fletta står rett ut.\n\n«Tora!» roper Una. «Hva heter Jakob mer enn Jakob?»\n\n«Lund», sier Tora.\n\nUna får nesten ikke puste. «Bakeren», sier Una. «J. LUND. **J for Jakob!**»\n\n«Bakeren?» sier Tora. «Men jeg har jo kjøpt boller av ham hver dag! Han har **skjegg**. Jakob hadde ikke skjegg.»\n\n«Han var sju!» sier alle barna."
+    "Una snur og løper hele veien ned til brygga. Fletta står rett ut.\n\n«Tora!» roper Una. «Hva heter Jakob mer enn Jakob?»\n\n«Lund», sier Tora. «Det heter halve gata.»\n\nUna får nesten ikke puste. «Bakeren», sier Una. «J. LUND. **J for Jakob!**»\n\n«Bakeren?» sier Tora. «Men jeg har jo kjøpt boller av ham hver dag! Han har **skjegg**. Jakob hadde ikke skjegg.»\n\n«Han var sju!» sier alle barna."
   ],
   del: [
   { navn: "Svaret", km: "KM13712 KM13715", antall: 0,
@@ -61,10 +61,10 @@ return [
     inn: [
       "En **konsert** er når noen spiller og synger for andre som hører på. Lørdag har hele Havnegata konsert på brygga.",
       { f: plakat(), t: "Klokka fire, så klart. Bakeren har sovet litt ekstra på fredag." },
+      { gjor: "1. **Hva** skal dere vise? Velg tre ting: en sang, en dans, en rytme, en lydfortelling eller en egen lyd.\n2. **Hvem** gjør hva? Noen kan ta imot folk eller holde plakaten.\n3. **Hvor** skal publikum sitte?\n4. Øv tre ganger. Lag en plakat.\n5. Kjør!", navn: "Lag deres egen konsert" },
       { regel: "**Du som spiller:**\n\n- Øv på forhånd, sakte først.\n- Er du nervøs? Pust rolig. Nesten alle er litt nervøse.\n- Blir det feil, så spill videre.\n- Bukk eller vink til slutt.\n\n**Du som hører på:**\n\n- Vær stille mens de spiller.\n- Klapp når de er ferdige.\n- Si noe du likte.", navn: "Slik blir det en fin konsert" },
       { f: konsert(), t: "Lørdag klokka fire. Alle er her. Nå mangler det bare deg." },
       ...sang("boller", { f: boller(), gjor: "1. Syng med tre toner som går nedover trappa: «Bol-ler nå!»\n2. Midt i sangen går det fort. Klapp ordene der.\n3. Lek bakeri: Én selger, og resten står i kø og synger." }),
-      { gjor: "1. **Hva** skal dere vise? Velg tre ting: en sang, en dans, en rytme, en lydfortelling eller en egen lyd.\n2. **Hvem** gjør hva? Noen kan ta imot folk eller holde plakaten.\n3. **Hvor** skal publikum sitte?\n4. Øv tre ganger. Lag en plakat.\n5. Kjør!", navn: "Lag deres egen konsert" },
       ...sang("takk_for_sang", { gjor: "Slik slutter konserten: Klapp på «Klapp i hånda», nikk på «nikk farvel», og legg hånda på brystet på siste linje." }),
       "Mandag klokka fire er det helt vanlig i Havnegata. Måkene skriker. En hund bjeffer. Leo hopper på ett bein.\n\n**Duu. Duu. Duu. Duu.**\n\n**Taa! Taa! Taa! Taa!**\n\n«Hva var det?» sier Selma.\n\n«Det vet du jo!» sier alle.\n\n«Ja», sier Selma. «Men det er så gøy å spørre.»"
     ],
@@ -78,13 +78,13 @@ return [
   { navn: "Sangboka", km: "KM13712", antall: 0,
     inn: [
       "Her er flere sanger og regler. De passer til mange slags dager.",
-      ...sang("gni_gni_gni", { f: hender(), navn: "Når dere vasker hendene", gjor: "Syng rolig, én gang gjennom, mens dere gnir. Da har dere vasket i omtrent 20 sekunder." }),
-      ...sang("hver_ting_har_sitt_hus", { f: hus(), navn: "Når dere rydder", gjor: "Rydd mens dere synger. Syng refrenget sterkt først, og nesten uten lyd på «Stille som ei mus!»" }),
-      ...sang("fingrene", { f: fingre(), navn: "Når dere venter på bussen", gjor: "Ta på én finger for hver linje. Kil håndflata på Per Spellemann." }),
-      ...sang("hurra_for_deg", { f: kake(), navn: "Når noen fyller år", gjor: "Stå i ring rundt den som har bursdag. Marsjer, bukk, nikk, nei og snu dere når sangen sier det." }),
-      ...sang("alle_fugler", { f: vaaren(), navn: "Når det blir vår", gjor: "Lytt først ute. Hvor mange ulike fugler hører dere? Syng, og la noen være fugler med lyse «pip» og «tvitt»." }),
-      ...sang("blinke_stjerne", { f: stue(), navn: "Når det er kveld", gjor: "Åpne og lukk hendene som stjerner som blinker, i takt med pulsen." }),
-      ...sang("tenn_et_lys", { f: lys(), navn: "Når det er advent", gjor: "Syng ett vers den første uka, to den neste, tre den tredje og alle fire den siste." })
+      ...sang("gni_gni_gni", { f: hender(), t: "**Når dere vasker hendene:** Syng rolig, én gang gjennom, mens dere gnir. Da har dere vasket i omtrent 20 sekunder.", gjor: " " }),
+      ...sang("fingrene", { f: fingre(), t: "**Når dere venter på bussen:** Ta på én finger for hver linje. Kil håndflata på Per Spellemann.", gjor: " " }),
+      ...sang("hver_ting_har_sitt_hus", { sp: false, f: hus(), t: "**Når dere rydder:** Rydd mens dere synger. Syng refrenget sterkt først, og nesten uten lyd på «Stille som ei mus!»", gjor: " " }),
+      ...sang("hurra_for_deg", { sp: false, f: kake(), t: "**Når noen fyller år:** Stå i ring rundt den som har bursdag. Marsjer, bukk, nikk, nei og snu dere når sangen sier det.", gjor: " " }),
+      ...sang("alle_fugler", { del: [3, 3], f: vaaren(), t: "**Når det blir vår:** Lytt først ute. Hvor mange ulike fugler hører dere? Syng, og la noen være fugler med lyse «pip» og «tvitt».", gjor: " " }),
+      ...sang("blinke_stjerne", { del: [3, 3], f: stue(), t: "**Når det er kveld:** Åpne og lukk hendene som stjerner som blinker, i takt med pulsen.", gjor: " " }),
+      ...sang("tenn_et_lys", { sp: true, f: lys(), t: "**Når det er advent:** Syng ett vers den første uka, to den neste, tre den tredje og alle fire den siste.", gjor: " " })
     ],
     oppg: [
       { grad: 1, sp: "Hvilken sang i boka liker du best? Tegn noe fra den.", svar: "Bare du vet det.", f: tegn(340), bred: true },
@@ -108,7 +108,7 @@ return [
     ] }
   ],
   sam: ["På en **konsert** spiller noen, og andre hører på.", "Det er lov å være nervøs, og det er lov å gjøre feil.", "Det finnes en sang til nesten alt."],
-  samf: lydbok("GÅTEN ER LØST", [["🥁", "Vi hørte etter."], [(x, y) => baller2(x, y), "Vi svarte."], ["🎵", "Sangen var svaret."], ["❤️", "To venner fant hverandre."]], { h: 104 }) }
+  samf: lydbok("GÅTEN ER LØST", [["🥁", "Vi hørte etter."], [(x, y) => baller2(x, y), "Vi svarte."], ["🎵", "Sangen var svaret."], ["❤️", "To venner fant hverandre."]], { h: 92 }) }
 ];
 function baller2(x, y) { return C(x - 60, y, 26, BL, 2.6) + C(x + 4, y, 15, OR, 2.6) + C(x + 40, y, 15, OR, 2.6) + C(x + 92, y, 26, BL, 2.6); }
 }];

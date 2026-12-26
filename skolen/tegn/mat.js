@@ -752,7 +752,7 @@ bilde("matpakken", {
     brod: ["grovt brød", [104, 104], [104, 22, "middle"], "To grove brødskiver metter lenge. Pålegget kan være ost, makrell, hummus eller kylling."],
     gront: ["grønnsaker", [252, 74], [236, 22, "middle"], "Gulrotstaver, agurk og paprika er sprøtt og friskt, og lett å ta med."],
     frukt: ["frukt og bær", [226, 196], [214, 292, "middle"], "Druer, eplebåter eller bær. Del gjerne store druer på langs til de minste."],
-    protein: ["egg og\nkikerter", [90, 222], [82, 277, "middle"], "Noe med protein, som egg, kikerter, ost eller rester fra middagen."],
+    protein: ["egg og kikerter", [90, 222], [82, 292, "middle"], "Noe med protein, som egg, kikerter, ost eller rester fra middagen."],
     vann: ["vann", [342, 140], [342, 292, "middle"], "En flaske vann er alt du trenger å drikke."]
   },
   tegn: h => { const rom = (x, y, b, H, f) => form(h, rr(x, y, b, H, 12), { f: [mk(f, .22), f], k: f, dyp: 4, sk: .35, lys: 0 });
