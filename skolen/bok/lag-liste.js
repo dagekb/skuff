@@ -20,7 +20,7 @@ for (const id of last.liste()) {
 const orden = ["norsk", "matte", "engelsk", "samfunn", "natur", "krle", "fysikk", "kjemi", "biologi"], fag = b => orden.indexOf(b.fag.length > 1 ? "norsk" : b.fag[0]); ut.sort((a, b) => a.trinn - b.trinn || fag(a) - fag(b) || (a.navn < b.navn ? -1 : 1));
 const s = `/* Laget av lag-liste.js. Ikke rediger for hånd. ${ut.length} bøker. */\nconst BOKPDF = ${JSON.stringify("https://raw.githubusercontent.com/dagekb/skuff/boker/")};\nconst BOKLISTE = [\n${ut.map(x => JSON.stringify(x)).join(",\n")}\n];\n`;
 fs.writeFileSync(her("liste.js"), s); let h = fs.readFileSync(her("index.html"), "utf8"); const v = (f, p) => { h = h.replace(new RegExp(`(${f.replace(/[./]/g, "\\$&")}\\?v=)\\w+`), "$1" + p); };
-v("liste.js", hash(her("liste.js"))); for (const f of ["papir.js", "motor.js", "les.js", "bok.css", "hylle.css"]) v(f, hash(her(f)));
+v("liste.js", hash(her("liste.js"))); for (const f of ["papir.js", "motor.js", "merker.js", "leser.js", "les.js", "bok.css", "hylle.css", "leser.css"]) v(f, hash(her(f)));
 // De felles filene skal ha samme versjon som i ../ov/index.html, også på forsiden av Skolen
 const mor = fs.readFileSync(her("../ov/index.html"), "utf8"); for (const m of mor.matchAll(/((?:js|css|plan)\/[\w-]+\.(?:js|css))\?v=(\w+)/g)) v("../" + m[1], m[2]);
 fs.writeFileSync(her("index.html"), h);

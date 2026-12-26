@@ -80,7 +80,7 @@ function mp_lagre(): never {
     mp_cors(true);
     if (!str_starts_with((string)($_SERVER['CONTENT_TYPE'] ?? ''), 'application/json')) mp_json(['ok' => false, 'feil' => 'Feil format.'], 415);
     $b = bruker();
-    if (!$b) mp_json(['ok' => false, 'innlogget' => false, 'feil' => 'Du er ikke logget inn.'], 401);
+    if (!$b || feil_konto($b)) mp_json(['ok' => false, 'innlogget' => false, 'feil' => 'Du er ikke logget inn.'], 401);
     $ra = (string)file_get_contents('php://input', false, null, 0, MP_MAKS_BYTE + 1000);
     // Pakkes ut som objekter, ikke lister, så tomme {} forblir {} når planen skrives tilbake.
     $inn = json_decode($ra, false, 64);

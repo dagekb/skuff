@@ -1,6 +1,6 @@
 <?php
-// Felles lagring for sider på skuff.no som lagrer alt som én JSON per bruker (Livsplan, Pengeplanleggeren og
-// fremgangen i barnas lærespill, der en voksen er logget inn).
+// Felles lagring for sider på skuff.no som lagrer alt som én JSON per bruker (Livsplan, Pengeplanleggeren,
+// fremgangen i barnas lærespill og alle spillene, app=spill, som /konto.js lagrer).
 // Samme oppbygging som matplan.php, men med appen som parameter. Man logger inn med ønskeliste-brukeren.
 //
 //   GET  ?app=livsplan&gjor=hent      { innlogget, navn, versjon, data }
@@ -17,7 +17,7 @@ const OL = true;
 require __DIR__ . '/app/lib.php';
 require __DIR__ . '/app/skjema.php';
 
-const SK_APPER = ['livsplan', 'penger', 'barn'];
+const SK_APPER = ['livsplan', 'penger', 'barn', 'spill'];
 const SK_OPPHAV = ['https://skuff.no', 'https://www.skuff.no'];
 const SK_MAKS_BYTE = 2000000;
 
@@ -27,7 +27,7 @@ header('Referrer-Policy: no-referrer');
 header('Cache-Control: no-store');
 
 // Siden på skuff.no. Lokalt kan adressen settes med skuff_url i _config.php.
-const SK_SIDER = ['livsplan' => 'livsplanleggeren', 'penger' => 'pengeplan', 'barn' => 'barn'];
+const SK_SIDER = ['livsplan' => 'livsplanleggeren', 'penger' => 'pengeplan', 'barn' => 'barn', 'spill' => 'spill'];
 function sk_side(string $app): string { return rtrim((string)(cfg('skuff_url') ?: 'https://skuff.no'), '/') . '/' . (SK_SIDER[$app] ?? $app) . '/'; }
 
 function sk_tabeller(): void {
@@ -77,12 +77,19 @@ function sk_hent(string $app): never {
     exit;
 }
 
+function sk_kopi(array $b, string $app, bool $finnes): void {
+    if (!$finnes || (int)verdi('SELECT MAX(tid) FROM ko_kopi WHERE bruker_id = ? AND app = ?', [$b['id'], $app]) > time() - 86400) return;
+    q('INSERT INTO ko_kopi (bruker_id, app, data, tid) SELECT bruker_id, app, data, ? FROM sk_lager WHERE bruker_id = ? AND app = ?', [time(), $b['id'], $app]);
+    $gammel = verdi('SELECT tid FROM ko_kopi WHERE bruker_id = ? AND app = ? ORDER BY tid DESC LIMIT 1 OFFSET 13', [$b['id'], $app]);
+    if ($gammel) q('DELETE FROM ko_kopi WHERE bruker_id = ? AND app = ? AND tid < ?', [$b['id'], $app, $gammel]);
+}
+
 function sk_lagre(string $app): never {
     // Riktig Origin og JSON (som gir forhåndssjekk i nettleseren) hindrer andre sider i å lagre for brukeren.
     sk_cors(true);
     if (!str_starts_with((string)($_SERVER['CONTENT_TYPE'] ?? ''), 'application/json')) sk_json(['ok' => false, 'feil' => 'Feil format.'], 415);
     $b = bruker();
-    if (!$b) sk_json(['ok' => false, 'innlogget' => false, 'feil' => 'Du er ikke logget inn.'], 401);
+    if (!$b || feil_konto($b)) sk_json(['ok' => false, 'innlogget' => false, 'feil' => 'Du er ikke logget inn.'], 401);
     $inn = json_decode((string)file_get_contents('php://input', false, null, 0, SK_MAKS_BYTE + 1000), false, 64);
     if (!is_object($inn) || !is_object($inn->data ?? null)) sk_json(['ok' => false, 'feil' => 'Dataene mangler.'], 400);
     $data = json_encode($inn->data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
@@ -99,6 +106,8 @@ function sk_lagre(string $app): never {
         sk_json(['ok' => false, 'konflikt' => true, 'versjon' => $naa, 'feil' => 'Endret fra en annen enhet.'], 409);
     }
     $ny = $naa + 1;
+    // En kopi av det som lå der, høyst én per dag, og de 14 siste. Da kan noe som blir ødelagt av en feil, hentes fram igjen.
+    sk_kopi($b, $app, $r !== null);
     q('INSERT INTO sk_lager (bruker_id, app, data, versjon, endret) VALUES (?, ?, ?, ?, ?)
        ON DUPLICATE KEY UPDATE data = VALUES(data), versjon = VALUES(versjon), endret = VALUES(endret)', [$b['id'], $app, $data, $ny, time()]);
     $db->commit();
@@ -114,37 +123,15 @@ function sk_json_inn(int $maks): array {
 }
 function sk_inn(): never {
     sk_cors(true);
-    $inn = sk_json_inn(4000);
-    $epost = mb_strtolower(mb_substr(trim((string)($inn['epost'] ?? '')), 0, 190));
-    $passord = mb_substr((string)($inn['passord'] ?? ''), 0, 500);
-    if (!bremse('inn|' . $epost, 8, 900) || !bremse('inn-ip|' . ip_hash(), 30, 900)) {
-        sk_json(['ok' => false, 'feil' => 'For mange forsøk. Vent et kvarter og prøv igjen.'], 429);
-    }
-    $b = filter_var($epost, FILTER_VALIDATE_EMAIL) ? rad('SELECT * FROM ol_brukere WHERE epost = ?', [$epost]) : null;
-    if (!$b || $passord === '' || !password_verify($passord, (string)$b['pass_hash'])) {
-        sk_json(['ok' => false, 'feil' => 'Feil e-postadresse eller passord.'], 401);
-    }
-    logg_inn((int)$b['id'], true);
+    [$status, $feil, $b] = ko_prov_inn(sk_json_inn(4000)); // app/konto.php, felles for hele skuff.no
+    if (!$b) sk_json(['ok' => false, 'feil' => $feil], $status);
     sk_json(['ok' => true, 'innlogget' => true, 'navn' => (string)$b['fornavn']]);
 }
 function sk_ny(): never {
     sk_cors(true);
-    $inn = sk_json_inn(4000);
-    $fornavn = mb_substr(trim((string)($inn['fornavn'] ?? '')), 0, 60);
-    $etternavn = mb_substr(trim((string)($inn['etternavn'] ?? '')), 0, 60);
-    $epost = mb_strtolower(mb_substr(trim((string)($inn['epost'] ?? '')), 0, 190));
-    $p = mb_substr((string)($inn['passord'] ?? ''), 0, 500);
-    $feil = '';
-    if ($fornavn === '' || $etternavn === '') $feil = 'Skriv inn både fornavn og etternavn.';
-    elseif (!filter_var($epost, FILTER_VALIDATE_EMAIL)) $feil = 'E-postadressen ser ikke riktig ut.';
-    elseif (strlen($p) < 8) $feil = 'Passordet må ha minst 8 tegn.';
-    elseif (!bremse('nybruker|' . ip_hash(), 5, 3600)) sk_json(['ok' => false, 'feil' => 'For mange nye brukere herfra nå. Prøv igjen om en stund.'], 429);
-    elseif (verdi('SELECT 1 FROM ol_brukere WHERE epost = ?', [$epost])) $feil = 'Det finnes allerede en bruker med denne e-postadressen. Logg inn i stedet.';
-    if ($feil !== '') sk_json(['ok' => false, 'feil' => $feil], 400);
-    q('INSERT INTO ol_brukere (fornavn, etternavn, epost, pass_hash, nyhetsbrev) VALUES (?, ?, ?, ?, 0)',
-        [$fornavn, $etternavn, $epost, password_hash($p, PASSWORD_DEFAULT)]);
-    logg_inn((int)db()->lastInsertId(), true);
-    sk_json(['ok' => true, 'innlogget' => true, 'navn' => $fornavn]);
+    [$status, $feil, $b] = ko_ny_bruker(sk_json_inn(4000));
+    if (!$b) sk_json(['ok' => false, 'feil' => $feil], $status);
+    sk_json(['ok' => true, 'innlogget' => true, 'navn' => (string)$b['fornavn']]);
 }
 function sk_ut(): never {
     sk_cors(true);
@@ -167,6 +154,7 @@ try {
     if (!in_array($app, SK_APPER, true)) { http_response_code(404); echo 'Finnes ikke.'; exit; }
     start_okt();
     sk_tabeller();
+    ko_tabeller();
     if ($gjor === 'hent') sk_hent($app);
     if ($gjor === 'lagre' && er_post()) sk_lagre($app);
     if ($gjor === 'inn' && er_post()) sk_inn();

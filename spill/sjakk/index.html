@@ -2,7 +2,7 @@
 <html lang="no">
 <head>
 <meta charset="utf-8">
-<script src="/pinmur.js?v=3" data-kode="spill"></script>
+<script src="/pinmur.js?v=7" data-kode="spill"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sjakk</title>
 <meta name="robots" content="noindex">
@@ -396,6 +396,7 @@ function tegn() {
   let st = ['Spill mot en venn', 'Lag et rom og del koden, eller skriv koden du har fått.'];
   if (vent) st = net.fase === 'soker' ? [`Leter etter rom ${net.kode} …`, ''] : net.fase === 'lager' ? ['Lager rom …', ''] : ['Venter på motspiller …', 'Partiet starter når den andre har skrevet koden.'];
   if (spill) st = statustekst(a, l, pcM ? 'Datamaskinen' : mot);
+  if (spill && a.slutt && (pcM || net.rolle !== 's') && window.KONTO) KONTO.resultat('sjakk', `Sjakk mot ${pcM ? 'datamaskinen' : mot}: ${st.join('. ').replace('!. ', '! ')}`, { farge: a.min === 'w' ? 'hvit' : 'svart', resultat: a.slutt.res, trekk: l.san.join(' ') }, (pcM ? 'pc' : net.kode + ':' + a.g) + a.trekk.join(' '));
   if (S.vis != null) st = [`Trekk ${S.vis} av ${n}`, 'Du ser på en tidligere stilling. Trykk på brettet for å gå tilbake.'];
   if ($('status').textContent !== st[0]) $('status').textContent = st[0]; $('under').textContent = st[1]; $('under').hidden = !st[1];
   // synlighet

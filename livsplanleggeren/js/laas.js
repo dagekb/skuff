@@ -230,7 +230,7 @@
     skjerm.addEventListener("click", e => {
       if (!e.target.closest("[data-l=glemt]")) return;
       if (!confirm("Glemt mønsteret? Da må du logge ut og inn igjen med passordet ditt. Mønsteret fjernes fra denne enheten, og du kan lage et nytt etterpå.")) return;
-      if (window.KONTO && KONTO.loggUt) { skriv(K.laast, null); skriv(K.monster, null); skriv(K.feil, null); KONTO.loggUt(); }
+      if (window.LPL_KONTO && LPL_KONTO.loggUt) { skriv(K.laast, null); skriv(K.monster, null); skriv(K.feil, null); LPL_KONTO.loggUt(); }
     });
     venteTid(r);
   }

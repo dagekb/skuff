@@ -2,7 +2,7 @@
 <html lang="no">
 <head>
 <meta charset="utf-8">
-<script src="/pinmur.js?v=3" data-kode="spill"></script>
+<script src="/pinmur.js?v=7" data-kode="spill"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Pantomime</title>
 <meta name="robots" content="noindex">
@@ -118,7 +118,7 @@ function tidUte(){
   $("fEmo").textContent=vant?"🏆":"⏰";$("fTit").textContent=vant?G.lag[i]+" vant!":"Tiden er ute!";
   $("fTxt").textContent=vant?`Først til ${S.m} poeng.`:`${G.lag[i]} fikk ${G.denne} ${G.denne===1?"poeng":"poeng"} denne turen.`;
   poeng("fPoeng");$("neste").hidden=vant;$("nyttSpill").hidden=!vant;
-  if(vant){PIP.seier();konfetti()}else PIP.slutt();
+  if(vant){if(window.KONTO)KONTO.resultat("pantomime",`Pantomime: ${G.lag[i]} vant`);PIP.seier();konfetti()}else PIP.slutt();
   vis("s-ferdig");
 }
 $("neste").onclick=()=>{G.tur++;klar()};

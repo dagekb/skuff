@@ -2,7 +2,7 @@
 <html lang="no">
 <head>
 <meta charset="utf-8">
-<script src="/pinmur.js?v=3" data-kode="spill"></script>
+<script src="/pinmur.js?v=7" data-kode="spill"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Reaksjonsduell</title>
 <meta name="robots" content="noindex">
@@ -116,7 +116,7 @@ function trykk(i,e){
 }
 function neste(){stilling();const w=G.p[1]>=S.maal?1:G.p[2]>=S.maal?2:0;
   if(w)T=setTimeout(()=>slutt(navn(w)+" vant!",`${G.p[1]} – ${G.p[2]}`),1300);else T=setTimeout(runde,1600)}
-function slutt(tit,txt){clearTimeout(T);G=null;document.body.classList.remove("spiller");vaaken(false);$("vTit").textContent=tit;$("vTxt").textContent=txt;PIP.seier();konfetti();vis("s-vinner")}
+function slutt(tit,txt){clearTimeout(T);G=null;document.body.classList.remove("spiller");vaaken(false);$("vTit").textContent=tit;$("vTxt").textContent=txt;if(window.KONTO)KONTO.resultat("reaksjon",`Reaksjon: ${tit} ${txt}`);PIP.seier();konfetti();vis("s-vinner")}
 for(const i of[1,2])$("omr"+i).addEventListener("pointerdown",e=>trykk(i,e));
 function start(){lyd();G={p:{1:0,2:0},tider:[],fase:""};document.body.classList.add("spiller");$("s-duell").classList.toggle("solo",S.m===1);vis("s-duell");vaaken();runde()}
 $("start").onclick=start;$("igjen").onclick=start;

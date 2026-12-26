@@ -1,10 +1,12 @@
-// Pinkode-mur for hele skuff.no.
-// Last filen øverst i <head> på hver side: <script src="/pinmur.js?v=3"></script>
-// Hver enhet husker riktig kode i localStorage («skuff_pin»), så koden tastes bare én gang per enhet.
-// Byttes koden, får HASH ny verdi og alle enheter må taste den nye. Øk da også ?v= på alle sidene.
-// Noen sider kan også åpnes med en egen kode som eieren kan dele, se EGNE. De merkes med data-kode på skriptet:
-// <script src="/pinmur.js?v=3" data-kode="spill"></script>. Hovedkoden åpner alltid alt, den egne koden bare de merkede sidene.
-// Muren hindrer vanlige besøkende i å se sidene. Den er ingen ekte lås: filene ligger åpent på GitHub.
+// Låsen for hele skuff.no: konto, eller pinkode så lenge eieren tillater det.
+// Last filen øverst i <head> på hver side: <script src="/pinmur.js?v=7"></script>
+//
+// Konto: /konto.js (lastes herfra) spør tjenesten hvem som er innlogget og hva de har tilgang til, og husker svaret i
+// localStorage («skuff-konto»). En godkjent bruker slipper inn på områdene eieren har krysset av for på skuff.no/konto/.
+// Pinkode: hver enhet husker riktig kode («skuff_pin»). Eieren kan slå pinkoden helt av på skuff.no/konto/. Byttes koden, får HASH ny
+// verdi og alle enheter må taste den nye. Øk da også ?v= på alle sidene. Noen sider kan åpnes med en egen kode, se EGNE, og merkes med
+// data-kode på skriptet: <script src="/pinmur.js?v=7" data-kode="spill"></script>. Hovedkoden åpner alt, den egne bare de merkede sidene.
+// Låsen hindrer vanlige besøkende i å se sidene. Filene ligger åpent på GitHub. Det som er lagret på brukerne, er ekte beskyttet på tjeneren.
 (function () {
   var SALT = "25652c92748c557d6083ee3202ca1ade";
   var RUNDER = 200000;
@@ -20,15 +22,29 @@
   function lagre(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function fjern(k) { try { localStorage.removeItem(k); } catch (e) {} }
 
-  if (hent(NOKKEL) === HASH) return;
-
   var rot = document.documentElement;
   var skript = document.currentScript;
   var egen = EGNE[(skript && skript.getAttribute("data-kode")) || ""] || null;
-  if (egen && hent(egen.nokkel) === egen.hash) {
-    rot.classList.add("pin-egen");   // siden kan skjule lenker til det som fortsatt er låst
-    return;
+
+  // Området siden hører til: mappen, eller «voksenspill» for /spill/18-pluss/. Forsiden er tom tekst og åpen for alle som er sluppet inn.
+  function omraadeFor(sti) { var d = String(sti).split("/")[1] || ""; return /^\/spill\/18-pluss(\/|$)/.test(sti) ? "voksenspill" : d === "stjernereisen" ? "skolen" : /\./.test(d) ? "" : d; }
+  function avgjor() {
+    var k = null; try { k = JSON.parse(hent("skuff-konto")); } catch (e) {}
+    if (k && k.id) {
+      if (k.status === "sperret") return "sperret";
+      if (k.mangler) return "fodt";   // fødselsdatoen
+      if (k.skjult && k.skjult.indexOf(P.omraade) >= 0) return "ung";   // under 18: gjelder også om pinkoden er tastet
+      if (k.status === "aktiv") return !P.omraade || k.admin || k.omraader.indexOf("alt") >= 0 || k.omraader.indexOf(P.omraade) >= 0 ? "ok" : "nekt";
+    }
+    if (!k || k.pin !== false) { if (hent(NOKKEL) === HASH) return "ok"; if (egen && hent(egen.nokkel) === egen.hash) return "egen"; }
+    return k && k.id ? "venter" : "inn";
   }
+  var P = window.PINMUR = { omraade: omraadeFor(location.pathname), omraadeFor: omraadeFor, avgjor: avgjor, pin: true, boks: null };
+  P.svar = avgjor();
+  var kjs = document.createElement("script"); kjs.src = "/konto.js?v=4"; kjs.async = true; kjs.onerror = function () { if (mur) visPin(); };
+  document.head.appendChild(kjs);
+  if (P.svar === "ok") return;
+  if (P.svar === "egen") { rot.classList.add("pin-egen"); return; }   // siden kan skjule lenker til det som fortsatt er låst
   rot.classList.add("pinmur");
 
   var css = document.createElement("style");
@@ -36,30 +52,32 @@
     "html.pinmur body > :not(#pinmur) { display: none !important; }",
     "html.pinmur, html.pinmur body { overflow: hidden !important; }",
     "html.pinmur body::before, html.pinmur body::after { display: none !important; }",
-    "#pinmur { --pm-bg: #f6f1ea; --pm-fg: #2b2622; --pm-dempet: #7a6f66; --pm-linje: #e3d9cc; --pm-kort: #fffdf9; --pm-aksent: #b4643c;",
-    "  position: fixed; inset: 0; z-index: 2147483647; visibility: visible !important; display: grid; place-items: center;",
+    "#pinmur { --pm-bg: #f6f1ea; --pm-fg: #2b2622; --pm-dempet: #6b6058; --pm-linje: #e3d9cc; --pm-kort: #fffdf9; --pm-aksent: #b4643c; --pm-knapp: #2b2622; --pm-paa: #fffdf9; --pm-feil: #b3261e;",
+    "  position: fixed; inset: 0; overflow-y: auto; z-index: 2147483647; visibility: visible !important; display: grid; place-items: center;",
     "  padding: 24px; background: var(--pm-bg); color: var(--pm-fg); -webkit-tap-highlight-color: transparent;",
     "  font: 17px/1.4 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; user-select: none; -webkit-user-select: none; }",
-    "@media (prefers-color-scheme: dark) { html:not([data-tema='lys']) #pinmur { --pm-bg: #1d1a17; --pm-fg: #eee7de; --pm-dempet: #a39789; --pm-linje: #38322c; --pm-kort: #262220; --pm-aksent: #e08a5c; } }",
-    "html[data-tema='mork'] #pinmur { --pm-bg: #1d1a17; --pm-fg: #eee7de; --pm-dempet: #a39789; --pm-linje: #38322c; --pm-kort: #262220; --pm-aksent: #e08a5c; }",
-    "#pinmur .pm-boks { width: 100%; max-width: 300px; text-align: center; }",
+    "@media (prefers-color-scheme: dark) { html:not([data-tema='lys']) #pinmur { --pm-bg: #1d1a17; --pm-fg: #eee7de; --pm-dempet: #a39789; --pm-linje: #38322c; --pm-kort: #262220; --pm-aksent: #e08a5c; --pm-knapp: #eee7de; --pm-paa: #1d1a17; --pm-feil: #ff9d91; } }",
+    "html[data-tema='mork'] #pinmur { --pm-bg: #1d1a17; --pm-fg: #eee7de; --pm-dempet: #a39789; --pm-linje: #38322c; --pm-kort: #262220; --pm-aksent: #e08a5c; --pm-knapp: #eee7de; --pm-paa: #1d1a17; --pm-feil: #ff9d91; }",
+    "#pinmur .pm-boks { width: 100%; max-width: 360px; margin: auto; text-align: center; }",
+    "#pinmur [hidden] { display: none !important; }",
     "#pinmur .pm-ikon { width: 44px; height: 44px; margin: 0 auto 10px; color: var(--pm-aksent); }",
     "#pinmur h1 { font-size: 1.6rem; margin: 0 0 4px; letter-spacing: -0.02em; color: var(--pm-fg) !important;",
     "  background: none !important; -webkit-text-fill-color: currentColor !important; text-shadow: none !important; }",
-    "#pinmur p { margin: 0; min-height: 1.4em; color: var(--pm-dempet); }",
-    "#pinmur p.pm-feil { color: #c0392b; }",
+    "#pinmur .pm-tekst { margin: 0; min-height: 1.4em; color: var(--pm-dempet); }",
+    "#pinmur .pm-tekst.pm-feil { color: var(--pm-feil); }",
+    "#pinmur .pm-konto { margin-top: 18px; min-height: 260px; }",
     "#pinmur .pm-prikker { display: flex; justify-content: center; gap: 16px; margin: 22px 0 26px; }",
     "#pinmur .pm-prikker span { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--pm-dempet); }",
     "#pinmur .pm-prikker span.pa { background: var(--pm-fg); border-color: var(--pm-fg); }",
     "#pinmur .pm-prikker.rist { animation: pm-rist .35s; }",
     "@keyframes pm-rist { 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }",
-    "#pinmur .pm-taster { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; justify-items: center; }",
-    "#pinmur button { width: 72px; height: 72px; border-radius: 50%; border: 1px solid var(--pm-linje); background: var(--pm-kort);",
+    "#pinmur .pm-taster { max-width: 300px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; justify-items: center; }",
+    "#pinmur .pm-taster button { width: 72px; height: 72px; border-radius: 50%; border: 1px solid var(--pm-linje); background: var(--pm-kort);",
     "  color: var(--pm-fg); font: inherit; font-size: 1.6rem; cursor: pointer; touch-action: manipulation; }",
-    "#pinmur button:active { background: var(--pm-linje); }",
-    "#pinmur button:disabled { opacity: .4; }",
-    "#pinmur button.pm-tom { visibility: hidden; }",
-    "#pinmur button.pm-slett { border: 0; background: none; font-size: 1.3rem; }"
+    "#pinmur .pm-taster button:active { background: var(--pm-linje); }",
+    "#pinmur .pm-taster button:disabled { opacity: .4; }",
+    "#pinmur .pm-taster button.pm-tom { visibility: hidden; }",
+    "#pinmur .pm-taster button.pm-slett { border: 0; background: none; font-size: 1.3rem; }"
   ].join("\n");
   (document.head || rot).appendChild(css);
 
@@ -84,9 +102,9 @@
 
   function tegn(tekst, feil) {
     prikker.querySelectorAll("span").forEach(function (s, i) { s.className = i < kode.length ? "pa" : ""; });
-    if (tekst !== undefined) { melding.textContent = tekst; melding.className = feil ? "pm-feil" : ""; }
+    if (tekst !== undefined) { melding.textContent = tekst; melding.className = "pm-tekst" + (feil ? " pm-feil" : ""); }
     var vent = ventIgjen() > 0;
-    mur.querySelectorAll("button").forEach(function (b) { b.disabled = vent || opptatt; });
+    mur.querySelectorAll(".pm-taster button").forEach(function (b) { b.disabled = vent || opptatt; });
   }
 
   function sjekkVent() {
@@ -156,23 +174,34 @@
     mur.innerHTML =
       '<div class="pm-boks">' +
       '<svg class="pm-ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>' +
-      "<h1>" + (egen ? egen.navn : "skuff") + "</h1><p>Skriv pinkoden</p>" +
+      "<h1>" + (egen ? egen.navn : "skuff") + "</h1>" +
+      '<div class="pm-konto"></div><div class="pm-pin" hidden><p class="pm-tekst" role="status">Skriv pinkoden</p>' +
       '<div class="pm-prikker" aria-hidden="true">' + tomme + "</div>" +
-      '<div class="pm-taster">' + taster + "</div></div>";
+      '<div class="pm-taster">' + taster + '</div><div class="ko"><div class="ko-lenker"><button type="button" class="ko-l" data-til-konto>Logg inn med konto</button></div></div></div></div>';
     document.body.appendChild(mur);
     prikker = mur.querySelector(".pm-prikker");
-    melding = mur.querySelector("p");
+    melding = mur.querySelector(".pm-tekst");
+    P.boks = mur.querySelector(".pm-konto");
     mur.addEventListener("click", function (e) {
       var b = e.target.closest("button[data-t]");
       if (b) trykk(b.getAttribute("data-t"));
+      if (e.target.closest("[data-til-konto]")) P.visKonto();
     });
     document.addEventListener("keydown", function (e) {
+      if (mur.querySelector(".pm-pin").hidden) return;   // da skriver man i innloggingen
       if (/^[0-9]$/.test(e.key)) { e.preventDefault(); trykk(e.key); }
       else if (e.key === "Backspace") { e.preventDefault(); trykk("slett"); }
     }, true);
     tegn();
     sjekkVent();
+    // konto.js fyller inn innloggingen. Får vi den ikke, står tastaturet for pinkoden der i stedet.
+    if (!/(^|\.)skuff\.no$/.test(location.hostname) && hent("skuff-konto-lokal") !== "1") visPin();
+    else { if (P.vedVis) P.vedVis(); setTimeout(function () { if (!P.boks.firstChild) visPin(); }, 5000); }
   }
+  function visDel(pin) { if (!mur) return; mur.querySelector(".pm-pin").hidden = !pin; P.boks.hidden = pin; }
+  function visPin() { visDel(true); }
+  P.visPin = visPin;
+  P.visKonto = function () { visDel(false); };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", vis);
   else vis();

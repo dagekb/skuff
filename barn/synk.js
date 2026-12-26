@@ -115,7 +115,9 @@ const SYNK = (() => {
       const d = await r.json();
       if (!d || !d.ok) { sett("feil"); return false; }
       if (!d.innlogget) { sett("ute"); return false; }
-      if (meta.bruker !== d.bruker) meta.bruker = d.bruker;
+      // Det som ligger her, hører til en annen bruker. /konto.js legger det til side og laster siden på nytt.
+      if (meta.bruker && meta.bruker !== d.bruker) { sett("ute"); return false; }
+      meta.bruker = d.bruker;
       meta.versjon = d.versjon; meta.navn = d.navn || "";
       sistePakke = d.data && obj(d.data) && obj(d.data.deler) ? d.data : null;
       skrivMeta();
@@ -131,7 +133,7 @@ const SYNK = (() => {
       if (sistePakke && kanon(p.deler) === kanon(sistePakke.deler)) { sett("ok"); return; }
       const body = JSON.stringify({ versjon: meta.versjon || 0, data: p });
       // keepalive: sendingen fullføres selv om siden lukkes (nettleserne tillater det opp til 64 kB).
-      const r = await fetch(API + "&gjor=lagre", {
+      const r = await fetch(API + "&gjor=lagre&som=" + meta.bruker, {
         method: "POST", credentials: "include", cache: "no-store", headers: { "Content-Type": "application/json" },
         body, keepalive: document.visibilityState === "hidden" && body.length < 60000
       });

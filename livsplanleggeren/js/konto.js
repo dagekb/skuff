@@ -210,5 +210,5 @@
     e.preventDefault();
     if (a.dataset.konto === "ut") loggUt(); else { fane = "inn"; visPort("inn"); }
   });
-  window.KONTO = { loggUt, visPort };
+  window.LPL_KONTO = { loggUt, visPort };
 })();

@@ -11,15 +11,22 @@ if (er_post()) {
         if ($f === '' || $l === '') flash('Skriv inn både fornavn og etternavn.', 'error');
         elseif (!filter_var($ep, FILTER_VALIDATE_EMAIL)) flash('E-postadressen ser ikke riktig ut.', 'error');
         elseif (verdi('SELECT 1 FROM ol_brukere WHERE epost = ? AND id <> ?', [$ep, $b['id']])) flash('E-postadressen er i bruk av en annen bruker.', 'error');
-        else { q('UPDATE ol_brukere SET fornavn = ?, etternavn = ?, epost = ? WHERE id = ?', [$f, $l, $ep, $b['id']]); flash('Lagret.'); }
+        else { q('UPDATE ol_brukere SET fornavn = ?, etternavn = ?, epost = ? WHERE id = ?', [$f, $l, $ep, $b['id']]);
+            // Lenker sendt til den gamle adressen beviser ikke at den nye er din (se ko_eier_bekreftet).
+            if ($ep !== mb_strtolower((string)$b['epost'])) q('DELETE FROM ol_nokler WHERE bruker_id = ? AND type <> "husk"', [$b['id']]);
+            flash('Lagret.');
+        }
     } elseif ($gjor === 'passord') {
         $p = (string)($_POST['passord'] ?? '');
         if (!password_verify((string)($_POST['gammelt'] ?? ''), $b['pass_hash'])) flash('Det gamle passordet stemmer ikke.', 'error');
         elseif (strlen($p) < 8) flash('Passordet må ha minst 8 tegn.', 'error');
         elseif ($p !== (string)($_POST['passord2'] ?? '')) flash('Passordene er ikke like.', 'error');
         else {
-            q('UPDATE ol_brukere SET pass_hash = ? WHERE id = ?', [password_hash($p, PASSWORD_DEFAULT), $b['id']]);
+            $ny = password_hash($p, PASSWORD_DEFAULT);
+            q('UPDATE ol_brukere SET pass_hash = ? WHERE id = ?', [$ny, $b['id']]);
+            $husket = isset(enhet_kontoer()[(int)$b['id']]);
             q('DELETE FROM ol_nokler WHERE bruker_id = ?', [$b['id']]);
+            logg_inn((int)$b['id'], $husket); // denne enheten fortsetter, de andre logges ut
             flash('Passordet er endret.');
         }
     } elseif ($gjor === 'slett') {
@@ -36,6 +43,7 @@ if (er_post()) {
             foreach (['kv_feed', 'kv_brukere'] as $t) { try { q("DELETE FROM $t WHERE bruker_id = ?", [$b['id']]); } catch (PDOException $e) { /* tabellen finnes ikke ennå */ } }
             q('DELETE FROM ol_brukere WHERE id = ?', [$b['id']]);
             logg_ut();
+            ko_slett((int)$b['id']); // tilgangen, resultatene og kopiene i den felles kontoen
             flash('Brukeren din og alle listene er slettet.', 'info');
             redirect('');
         }

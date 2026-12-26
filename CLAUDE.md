@@ -125,9 +125,39 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   mottaker med det som er nytt. Samme tilbud varsles ikke to ganger. Adressene finnes bare i databasen på webhotellet:
   de skal aldri til GitHub, i logger eller i svar fra tjenesten. Lokal test: `epost_logg` og `varsel_opphav` i `_config.php`.
 
+## Konto (skuff.no/konto/)
+- Én konto for hele skuff.no og ønskelisten (eieren ba om «et felles system» 25. desember 2026). Eieren er admin og bestemmer hvem som får tilgang og
+  til hva, og det folk gjør, lagres på brukeren så det er der neste gang de kommer.
+- **Ingen overvåking.** Med «logges» mente eieren «huskes til neste gang». Besøk, tid, trykk og enheter skal ikke registreres, og brukerne skal ikke få
+  opp beskjeder om logging.
+- Tjenesten: `webhotell/onskeliste/brukerkonto.php` (adressene) og `app/konto.php` (funksjonene, også brukt av `lager.php`). Brukerne er `ol_brukere`.
+  Egne tabeller: `ko_tilgang` (status `venter`/`aktiv`/`sperret`, rolle, områder), `ko_resultater` (ferdige spill, vises bare for brukeren selv) og
+  `ko_kopi` (kopi av `sk_lager`, høyst én om dagen, de 14 siste). I `ol_meta`: `ko_pin`, `ko_18`, `ko_skjema`. Alt admin kan gjøre, sjekkes på serveren.
+- Admin: rollen gis bare i `nyttpassord.php`, når passordet velges fra en lenke sendt til eierens adresse (`KO_EIER`, bare en hash, for repoet er åpent).
+  Å registrere adressen gir ingenting. Derfor slettes alle utestående lenker når noen bytter e-postadresse. Behold begge deler.
+- Klienten: `/konto.js`, lastet av `pinmur.js` på alle sidene (og direkte av `/konto/` og `slektstre/`). `window.KONTO`. Svaret fra tjenesten huskes som
+  `skuff-konto`, og `pinmur.js` avgjør ut fra det. Er tjenesten nede, gjelder det siste svaret. Øk `?v=` på `/konto.js` i `pinmur.js`, `konto/` og `slektstre/`.
+- **Flere kontoer på samme enhet** (`KONTO.velger()`, åpnes fra navnet på forsiden og `/konto/`, og fra låsen): informasjonskapselen `ol_kontoer` har en «husk meg»-nøkkel per
+  konto, og `ol_husk` er den som er i bruk (`enhet_kontoer()` i `app/lib.php`). `?gjor=bytt` bytter. Bare en voksen kan bytte til en voksen uten passord. Behold det, ellers er
+  aldersgrensen verdiløs. Å logge ut tar aldri i bruk en annen konto av seg selv.
+- Alt som lagres for en bruker, sendes med `som=<bruker-id>` i adressen, og tjenesten svarer 401 (`feil_konto()`) når en annen er logget inn. En fane som står åpen mens noen
+  bytter konto i en annen, starter på nytt uten å skrive til localStorage (`paaNytt()`), unntatt Trading. Ny lagring må gjøre det samme.
+- **Fødselsdato** (`ol_brukere.fodt`): legges inn én gang, i skjemaet eller på låsen («fodt»), og bare admin kan endre den etterpå. Den som er under 18, får `skjult` i svaret fra tjenesten:
+  Spill 18+ alltid, og det eieren har valgt under Innstillinger (Trading fra starten). Det går foran både tilgang og en tastet pinkode. Selve datoen sendes bare til brukeren og admin.
+- Områdene (`KO_OMRAADER` i `app/konto.php` og `NAVN` i `konto.js`) er mappene, og `voksenspill` er `/spill/18-pluss/`. Ny side: legg mappen til begge steder,
+  ellers ser bare de med «Alt» den.
+- Spillene: alt i localStorage som passer med `SPILL` i `konto.js`, lagres i `lager.php?app=spill`. Nytt spill: legg nøkkelen til der. Trading og private planer
+  skal ikke med. Bildene i IndexedDB (Tegnebrettet, egne puslespillbilder) ligger foreløpig bare på enheten. Lærespillene for barn flettes fortsatt av `barn/synk.js` (app=barn).
+  Lærebøkene (`LEVENDE`) hentes og flettes også mens noen leser: hvert merke og hver bok for seg, der det som er endret sist, vinner. Siden får beskjed med hendelsen `konto-hentet`.
+  Logger en annen inn på samme enhet, legges det som ikke er lagret, til side som `skuff-gjemt-<bruker>-<…>`. To brukeres ting skal aldri blandes.
+- Resultater: et spill sier fra selv når det er slutt: `if (window.KONTO) KONTO.resultat("sjakk", "Sjakk mot …: Du vant!", { detaljer }, id)`,
+  der `id` hindrer at samme parti lagres to ganger. Bare for innloggede.
+- `node konto/test.js` prøver alt mot en tom lokal database (se toppen av filen). Lokalt er kontoen av til `skuff-konto-lokal` = `1` i localStorage.
+
 ## Pinkode-mur (hele skuff.no)
-- `/pinmur.js?v=3` lastes rett etter `<meta charset>` på ALLE html-sidene (ikke de rene videresendingene `livsplan/` og `imposter/`,
-  og ikke `slektstre/`, som har sin egen lås med to koder, se Slektstre).
+- Muren viser innlogging, og pinkoden ligger bak «Bruk pinkode». Eieren kan slå pinkoden av under Innstillinger på `/konto/`. Da må alle ha konto.
+- `/pinmur.js?v=7` lastes rett etter `<meta charset>` på ALLE html-sidene (ikke de rene videresendingene `livsplan/` og `imposter/`,
+  ikke `konto/`, og ikke `slektstre/`, som har sin egen lås med to koder, se Slektstre).
   Nye sider må også ha den. Uten riktig kode skjules alt i `<body>` (`html.pinmur`), og en tastatur-mur med fire sifre vises.
   Koden sjekkes med PBKDF2-SHA256 (200 000 runder, `SALT`/`HASH` i filen); riktig kode lagres som `skuff_pin` i localStorage,
   så hver enhet (og hver hjemskjerm-app) taster den én gang, og siden lastes på nytt. Fem feil gir 30 sekunders ventetid.
@@ -137,7 +167,8 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   `data-kode="spill"`. `/spill/18-pluss/` skal aldri ha det, for spillkoden er for barn og familie.
 - Selve pinkodene skal aldri stå i repoet. Ny kode: regn ut ny `HASH` med Node `crypto.pbkdf2Sync` og øk `?v=` på alle sidene.
   Behold `SALT`, ellers slutter de egne kodene i `EGNE` å virke til de også er regnet ut på nytt.
-- Eieren vet at muren bare stopper vanlige besøkende: filene ligger åpent på GitHub, og en firesifret kode kan knekkes.
+- Eieren vet at muren bare stopper vanlige besøkende: filene ligger åpent på GitHub, og en firesifret kode kan knekkes. Det gjelder også tilgangen per konto.
+  Det som er lagret på brukerne, er ekte beskyttet på serveren.
 
 ## Skjermlås (alle tre sidene)
 - `/livsplanleggeren/js/laas.js` lastes i `<head>` rett etter `/tema.js` på Livsplanleggeren, Matplan og Pengeplan (uten defer,
@@ -608,7 +639,17 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   `motor.js` gjør teksten til sider, `papir.js` gjør oppgavene i `fag/` om til oppgaver som kan løses på papir, med fasit, og `bok.css` er utseendet på skjerm og på A4.
 - Utseendet følger trinnet: `lek` til og med 4., `toff` 5–7 og `ren` fra 8. Skriftene ligger i `fonter/` (åpne lisenser, `LISENS.txt`).
 - `tegn/folk.js` har de faste figurene i bøkene til og med 4. trinn (selen Selma, Leo, Mira, Omar og Una). Bruk dem i nye bøker, og tegn aldri nye barn ved siden av.
-- `bok/index.html`, `hylle.css` og `les.js` er bokhylla og leseren: `#<bok>`, `#<bok>-3`, `#<bok>-3B`, `#<bok>-fasit`, og `#for/<trinn>/<fag>/<kurs>` fra portalen.
+- `bok/index.html`, `hylle.css` og `les.js` er bokhylla og siden om hver bok: `#<bok>`, `#<bok>-3`, `#<bok>-3B`, `#<bok>-fasit`, `#<bok>-videre` (der man var), og
+  `#for/<trinn>/<fag>/<kurs>` fra portalen.
+- **Leseren** (eieren ba om den 26. desember 2026: bøkene «skal leses som en bok på siden», med notater, bokmerker og markering, og siden må «huske hvor du var»):
+  `leser.js` og `leser.css` legger ett kapittel om gangen ut i CSS-spalter, én spalte per side: to sider på iPad liggende og PC, én på mobil. Bladet som snus, er en kopi av siden
+  (`kopi()`), så kopien må bli helt lik. `maal()` får tabeller, modeller og bokser til å passe på siden, og holder figurer samlet i Safari, som ellers deler dem.
+  Bare leseren bruker `leser.css`. `bok.css`, `motor.js` og `papir.js` brukes også av PDF-ene: endres de, må PDF-ene lages på nytt.
+- `merker.js` (`MERKER`) er lagringen: `skuff-boker-v1` = { fag, str, sted: { <bok>: { k, a, p, t } } } og `skuff-bok-<bok>` = liste med { id, t, type: farge/notat/bok, k, a, e, s, f, n }.
+  Stedene er tegn i teksten (kapittel eller del, og tegn nummer a til e), ikke sidetall, så de tåler ny skjermbredde og tekststørrelse. `s` er sitatet, som brukes til å finne
+  stedet igjen når boka er rettet. Et slettet merke blir liggende som `{ id, t, x: 1 }`, ellers kommer det tilbake fra en annen enhet.
+- Prøv leseren med `node skolen/bok/leser-test.js <http://localhost:port>` (blaing, merking, notater, søk, å komme tilbake, og to enheter med konto) og
+  `node skolen/bok/prov-leser.js <http://localhost:port> [bok-id …]` (alle sidene på tre skjermer: kuttede figurer, for brede tabeller og tomme sider).
 - Etter endringer i en bok: `node skolen/bok/test.js <bok-id>` (alle ferdigheter og kompetansemål er med, nok tekst, ingen formfeil), så
   `node skolen/bok/lag-pdf.js <mappe> <bok-id> --ferdig` (lager PDF-en, forsiden i `forsider/` og sidetallet i `pdf.json`) og til slutt
   `node skolen/bok/lag-liste.js`. Uten ny `liste.js` vises ikke endringene.
@@ -621,7 +662,7 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   «alle bøkene for 1. klasse», altså VG1 (norsk, matte 1T og 1P, engelsk, geografi, samfunnskunnskap og naturfag for studieforberedende og yrkesfag), og senere
   samme dag om «resten av bøkene til videregående»: VG2 og VG3. Dermed er alle de 92 bøkene ferdige, kontrollert og lagt ut.
   `bok/FORTSETT.md` har status, fremgangsmåten med forfatter og kontrollør, vanlige feil og verktøyene `luft.py` (halvtomme sider), `prov-side.js` (bokhylla på mobil og iPad)
-  og `se-over.js` (kuttede tabeller på papir, brede overskrifter på mobil og uleselig tekst i mørkt tema).
+  og `se-over.js` (kuttede tabeller på papir og uleselig tekst i mørkt tema).
 - Portalen viser lenken «Lærebok» bare for bøkene i `liste.js`: kjør `lag-indeks.js` etter `lag-liste.js` (`--uten-bok` lager indeksen uten lenkene).
   Tekstene på forsiden av portalen nevner selv fagene som finnes.
 - Bøker som deler ferdigheter (R1/S1 og R2/S2), får ulike automatiske oppgaver med `fro: 2` øverst i den ene boka.

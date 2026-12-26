@@ -63,6 +63,19 @@ const SKY = (() => {
     render();
   }
 
+  // En annen bruker har logget inn på denne enheten. Det som ligger her, er ikke deres: det som ikke er lagret i
+  // databasen, legges til side til den forrige logger inn igjen (samme sted som i /konto.js), og siden starter på nytt.
+  function annenBruker(id) {
+    if (lesMeta().bruker !== id) {
+      try {
+        if (meta.ulagret) localStorage.setItem("skuff-gjemt-" + meta.bruker + "-" + META, JSON.stringify({ [META]: JSON.stringify(meta), [LS_KEY]: JSON.stringify(state) }));
+        localStorage.removeItem(LS_KEY);
+      } catch (e) { return sett("feil"); }
+      meta = { bruker: id, versjon: 0, ulagret: false }; skrivMeta();
+    }
+    status = "henter"; location.reload();
+  }
+
   async function hent(forste) {
     let d;
     try {
@@ -75,7 +88,8 @@ const SKY = (() => {
     if (!d || !d.ok) { if (forste) sett("feil"); return; }
     if (!d.innlogget) { sett("ute"); return; }
     navn = d.navn || "";
-    if (meta.bruker !== d.bruker) meta = { bruker: d.bruker, versjon: 0, ulagret: true };
+    if (meta.bruker && meta.bruker !== d.bruker) return annenBruker(d.bruker);
+    if (!meta.bruker) meta = { bruker: d.bruker, versjon: 0, ulagret: true };
     if (d.data && d.versjon !== meta.versjon) {
       const mistet = meta.ulagret && meta.versjon > 0;
       ta(d.data);
@@ -108,7 +122,7 @@ const SKY = (() => {
     sett("lagrer");
     let r, d;
     try {
-      r = await fetch(API + "&gjor=lagre", {
+      r = await fetch(API + "&gjor=lagre&som=" + meta.bruker, {
         method: "POST", credentials: "include", cache: "no-store",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ versjon: meta.versjon || 0, data: state })
@@ -164,7 +178,7 @@ const SKY = (() => {
       const body = JSON.stringify({ versjon: meta.versjon || 0, data: state });
       if (body.length > 60000) return;   // nettleseren slipper ikke større forespørsler gjennom når siden lukkes
       try {
-        fetch(API + "&gjor=lagre", { method: "POST", credentials: "include", keepalive: true,
+        fetch(API + "&gjor=lagre&som=" + meta.bruker, { method: "POST", credentials: "include", keepalive: true,
           headers: { "Content-Type": "application/json" }, body });
         // Svaret kommer aldri fram. Regn med at det gikk, ellers tror neste besøk at planen er endret et annet sted.
         meta.versjon = (meta.versjon || 0) + 1;

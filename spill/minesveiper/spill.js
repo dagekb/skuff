@@ -161,6 +161,7 @@ function tegn() {
   }
   $('igjen').textContent = s.igjen; $('maal').textContent = 'først til ' + s.maal;
   let st = ['Spill mot en venn', 'Lag et rom, eller skriv koden du har fått.']; if (vent) st = net.fase === 'soker' ? [`Leter etter rom ${pen(net.kode)} …`, ''] : net.fase === 'lager' ? ['Lager rom …', ''] : ['Venter på motspiller …', 'Partiet starter når den andre har skrevet koden.']; if (A) st = statustekst();
+  if (A && v >= 0 && A.min >= 0 && window.KONTO) KONTO.resultat('minesveiper', `Minesveiper mot ${pcM ? 'maskinen' : A.navn[1 - A.min]}: ${st.join('. ').replace('!. ', '! ')}`, { brett: A.str, poeng: s.poeng.join('–'), trekk: A.trekk.length }, A.id + A.trekk.join(' '));
   if ($('status').textContent !== st[0]) $('status').textContent = st[0]; $('under').textContent = st[1]; $('under').hidden = !st[1];
   const bk = $('bombeKn'), spiller = A && A.min >= 0; bk.hidden = !spiller || v >= 0; if (spiller) { bk.disabled = !k || !s.kanBombe(A.min); bk.setAttribute('aria-pressed', bombe); bk.title = !s.bombe[A.min] ? 'Du har brukt bomben din' : s.kanBombe(A.min) ? 'Åpner 5 × 5 ruter' : 'Du kan bombe når du ligger under'; bk.lastElementChild.textContent = !s.bombe[A.min] ? 'Brukt' : 'Bombe'; }
   $('lobby').hidden = !lob; $('billett').hidden = !(vent && net.fase === 'venter'); $('oppsett').hidden = !pcM; $('loggen').hidden = !A; $('pcKn').hidden = !pcM; $('nettKn').hidden = pcM || !net;

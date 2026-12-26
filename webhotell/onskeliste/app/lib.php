@@ -139,11 +139,14 @@ function bruker(): ?array {
     if ($b !== false) return $b;
     $b = null;
     if (!empty($_SESSION['uid'])) $b = rad('SELECT * FROM ol_brukere WHERE id = ?', [$_SESSION['uid']]);
+    // Byttes passordet, logges alle andre økter ut også, ikke bare «husk meg».
+    if ($b && ($_SESSION['pm'] ??= passordmerke($b['pass_hash'])) !== passordmerke($b['pass_hash'])) $b = null;
     if (!$b && !empty($_COOKIE['ol_husk'])) {
         $t = rad('SELECT * FROM ol_nokler WHERE type = "husk" AND hash = ? AND utloper > NOW()', [hash('sha256', (string)$_COOKIE['ol_husk'])]);
         if ($t && ($b = rad('SELECT * FROM ol_brukere WHERE id = ?', [$t['bruker_id']]))) {
             session_regenerate_id(true);
             $_SESSION['uid'] = (int)$b['id'];
+            $_SESSION['pm'] = passordmerke($b['pass_hash']);
             // «Husk meg» fornyes hver gang den brukes, så man er innlogget så lenge man er innom minst hver 90. dag.
             q('UPDATE ol_nokler SET utloper = DATE_ADD(NOW(), INTERVAL 90 DAY) WHERE type = "husk" AND hash = ?', [hash('sha256', (string)$_COOKIE['ol_husk'])]);
             if (!headers_sent()) sett_kake('ol_husk', (string)$_COOKIE['ol_husk'], 90 * 86400);
@@ -154,6 +157,7 @@ function bruker(): ?array {
     if (!$b) unset($_SESSION['uid']);
     return $b;
 }
+function passordmerke(string $hash): string { return substr(hemmelig('pm|' . $hash), 0, 16); }
 function krev_innlogging(): array {
     $b = bruker();
     if (!$b) {
@@ -165,20 +169,63 @@ function krev_innlogging(): array {
 function logg_inn(int $id, bool $husk): void {
     session_regenerate_id(true);
     $_SESSION['uid'] = $id;
+    $_SESSION['pm'] = passordmerke((string)verdi('SELECT pass_hash FROM ol_brukere WHERE id = ?', [$id]));
     unset($_SESSION['csrf']);
     q('UPDATE ol_brukere SET sist_inn = NOW() WHERE id = ?', [$id]);
     if ($husk) {
+        $k = enhet_kontoer();
+        if (isset($k[$id])) q('DELETE FROM ol_nokler WHERE type = "husk" AND hash = ?', [hash('sha256', $k[$id])]);
+        unset($k[$id]);
         $t = bin2hex(random_bytes(32));
         q('INSERT INTO ol_nokler (bruker_id, type, hash, utloper) VALUES (?, "husk", ?, DATE_ADD(NOW(), INTERVAL 90 DAY))', [$id, hash('sha256', $t)]);
-        sett_kake('ol_husk', $t, 90 * 86400);
+        sett_enhet_kontoer($k + [$id => $t], $t);
     }
 }
-function logg_ut(): void {
-    if (!empty($_COOKIE['ol_husk'])) q('DELETE FROM ol_nokler WHERE type = "husk" AND hash = ?', [hash('sha256', (string)$_COOKIE['ol_husk'])]);
-    sett_kake('ol_husk', '', -1);
+// Logger ut den som er i bruk. De andre kontoene på enheten står igjen, men ingen av dem tas i bruk av seg selv.
+function logg_ut(bool $alle = false): void {
+    $k = enhet_kontoer();
+    foreach ($k as $id => $t) {
+        if (!$alle && $id !== (int)($_SESSION['uid'] ?? 0) && $t !== ($_COOKIE['ol_husk'] ?? '')) continue;
+        q('DELETE FROM ol_nokler WHERE type = "husk" AND hash = ?', [hash('sha256', $t)]);
+        unset($k[$id]);
+    }
+    sett_enhet_kontoer($k, '');
     $_SESSION = [];
     session_regenerate_id(true);
 }
+
+// Man kan være pålogget med flere kontoer på samme enhet. Hver har sin egen «husk meg»-nøkkel. ol_husk er den som er i bruk,
+// ol_kontoer er alle, med punktum mellom. Byttes passordet, slettes nøklene i basen, og kontoen forsvinner fra enheten.
+const MAKS_KONTOER = 8;
+function enhet_kontoer(): array { // [bruker-id => nøkkel], eldste først
+    $tekst = fn(string $k) => is_string($_COOKIE[$k] ?? null) ? $_COOKIE[$k] : '';
+    $n = [];
+    foreach (explode('.', $tekst('ol_kontoer') . '.' . $tekst('ol_husk')) as $t) if (preg_match('/^[0-9a-f]{64}$/', $t) && count($n) <= MAKS_KONTOER) $n[hash('sha256', $t)] = $t;
+    if (!$n) return [];
+    $eier = q('SELECT hash, bruker_id FROM ol_nokler WHERE type = "husk" AND utloper > NOW() AND hash IN (' . implode(',', array_fill(0, count($n), '?')) . ')', array_keys($n))->fetchAll(PDO::FETCH_KEY_PAIR);
+    $ut = [];
+    foreach ($n as $h => $t) if (isset($eier[$h])) $ut[(int)$eier[$h]] = $t;
+    return $ut;
+}
+function sett_enhet_kontoer(array $k, string $iBruk): void {
+    foreach (['ol_kontoer' => implode('.', array_slice($k, -MAKS_KONTOER, null, true)), 'ol_husk' => $iBruk] as $navn => $v) {
+        sett_kake($navn, $v, $v === '' ? -1 : 90 * 86400);
+        $_COOKIE[$navn] = $v;
+    }
+}
+// Økten beholder nummeret sitt, så andre sider som henter noe akkurat nå, ikke logger den forrige inn igjen.
+function bytt_konto(int $id): bool {
+    $k = enhet_kontoer();
+    $hash = isset($k[$id]) ? verdi('SELECT pass_hash FROM ol_brukere WHERE id = ?', [$id]) : null;
+    if (!$hash) return false;
+    $_SESSION = ['uid' => $id, 'pm' => passordmerke((string)$hash)];
+    q('UPDATE ol_nokler SET utloper = DATE_ADD(NOW(), INTERVAL 90 DAY) WHERE type = "husk" AND hash = ?', [hash('sha256', $k[$id])]);
+    q('UPDATE ol_brukere SET sist_inn = NOW() WHERE id = ?', [$id]);
+    sett_enhet_kontoer($k, $k[$id]);
+    return true;
+}
+// Sidene sier hvem de lagrer for (?som=). Har noen byttet konto i en annen fane, skal ingenting havne på feil person.
+function feil_konto(array $b): bool { return isset($_GET['som']) && (int)$_GET['som'] !== (int)$b['id']; }
 function lag_nokkel(int $brukerId, string $type, int $minutter): string {
     $t = bin2hex(random_bytes(32));
     q('DELETE FROM ol_nokler WHERE utloper < NOW()');
@@ -253,6 +300,8 @@ function valg(array $alt, mixed $valgt): string {
     foreach ($alt as $k => $v) $ut .= '<option value="' . e($k) . '"' . ((string)$k === (string)$valgt ? ' selected' : '') . '>' . e($v) . '</option>';
     return $ut;
 }
+
+require_once __DIR__ . '/konto.php';
 
 // ---------- Lister ----------
 
