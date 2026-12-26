@@ -42,6 +42,7 @@ const RED = [
   steg("omar", { munn: "ler", v: [-44, 2], h: [40, 2] }, [76, 126, 176, 226].map(x => G(x, 234, .82, P("M-22 -64L-17 0H17L22 -64Z", "#e58bb0", 3) + E(0, -64, 22, 5, "#f7b9d2", 2.4))).join(""), "", { farge: "rosa", alt: "Fire glass med smoothie" })
 ];
 const svar = () => fig(1000, 540, `<rect width="1000" height="540" rx="22" fill="#e6b877"/>` + `<g transform="rotate(-2 500 280)">` + R(130, 30, 740, 470, "#fffdf6", 10, 4) + TX(500, 98, "Til deg som lager skjeene", { s: 42 }) + merke(500, 262, 84, { n: 9, w: 11, f: "#3f86c9" }) + `<circle cx="554" cy="352" r="0"/>` + TX(500, 424, "Vil du spise med oss?", { s: 38 }) + TX(500, 474, "Hilsen 1B", { s: 32, v: 600 }) + `<circle cx="636" cy="206" r="16" fill="#8a5a2c"/>` + strek("M660 196q30 -20 58 -6", "#8a5a2c", 4) + TX(764, 172, "Ja takk!", { s: 40, f: "#8a5a2c" }) + "</g>", "Kortet er kommet tilbake. Noen har tegnet en brun prikk til og skrevet: Ja takk!", 480);
+const skrott = (x, y, b, h) => G(x, y + 6, h / 104, strek("M0 -40Q2 -52 10 -56", "#7a4a24", 5) + P("M-26 -34C-14 -44 14 -44 26 -34C14 -12 14 14 26 34C12 44 -12 44 -26 34C-14 14 -14 -12 -26 -34Z", "#fdf3d6", 3) + P("M-26 -34C-14 -46 14 -46 26 -34C16 -26 -16 -26 -26 -34ZM-26 34C-14 46 14 46 26 34C16 27 -16 27 -26 34Z", "#d8433b", 3) + E(-4, -4, 2.6, 5, "#6b3a1c", 0) + E(5, 5, 2.6, 5, "#6b3a1c", 0));
 return [
 { navn: "Fra jord til bord",
   laer: ["Fortelle hvor noe av maten vår kommer fra.", "Lage smør og dyrke karse.", "Sortere avfall, og bruke opp maten."],
@@ -61,7 +62,7 @@ return [
       "Mye mat går gjennom mange hender før den kommer til deg. Se på brødet:",
       { f: F.bilde("kornvei", { navn: true, anim: false }), t: "Fra åkeren til brødskiva. Begynn på 1, og følg pilene." },
       "- **Bonden** sår kornet, og høster det når det er gult.\n- På **mølla** blir kornet malt til mel.\n- På **bakeriet** blir melet til deig, og deigen til brød.\n- I **butikken** kjøper vi brødet.",
-      { f: `<div style="max-width:320px;margin:auto">${F.bilde("melkvei", { navn: true, anim: false })}</div>`, t: "Melka reiser også. Hvor mange stopp har den?" },
+      { f: `<div style="max-width:400px;margin:auto">${F.bilde("melkvei", { navn: true, anim: false })}</div>`, t: "Melka reiser også. Hvor mange stopp har den?" },
       "Et **meieri** lager melk om til yoghurt, ost og smør. Smør kan dere også lage selv, med armene!\n\nMen først: Noe mat reiser nesten ikke. **Karse** vokser i vinduet.",
       { gjor: "**Dere trenger:** et fat, bomull eller tørkepapir, karsefrø og vann.\n\n1. Legg våt bomull på fatet, og strø frøene tett utover.\n2. Sett fatet i vinduet. Hold bomullen fuktig **hver dag**.\n3. Etter omtrent en uke kan dere klippe karsen. Den er god på brødskive med smør!", navn: "Dyrk karse", f: KARSE() },
       { f: oppskrift({ tittel: "Smør i glass", til: 1, enhet: "liten bolle", tid: "20 min", voksen: "som hjelper til å riste og helle", bilde: m("smor"), ting: [[2, "dl", "kremfløte", m("flote")], [1, "klype", "salt", m("salt")], ["", "", "kaldt vann", m("vann")]], utstyr: [["glass med tett lokk", k("syltetoyglass")], ["sil", k("sil")], ["bolle", k("bolle")], ["teskje", k("teskje")]], steg: [["La fløten stå litt på benken. Hell den i glasset. Det skal bare være **halvfullt**. Skru lokket godt på.", SMOR[0]], ["Rist i 10 til 15 minutter. Bytt på! Først blir det krem, så blir det en klump.", SMOR[1]], ["Hell av væsken, og skyll klumpen i kaldt vann.", SMOR[2]], ["Rør inn litt salt. Smak på en brødskive.", SMOR[3]]], tips: "Den som ikke tåler melk, kan ha margarin uten melk eller avokado på brødet." }) },
@@ -79,8 +80,8 @@ return [
       "Etter kjøkkendagen er benken full av skall, kartonger og papir.\n\n«Kast det!» sier Leo.\n\n«Hvor da?» sier Mira. «Det er **fem** dunker.»",
       { f: F.bilde("sorteringskjokken", { navn: true, anim: false }), t: "Fem dunker. Fargene kan være annerledes der du bor. Se på merket!" },
       "Når vi **sorterer**, legger vi like ting sammen. Da kan de bli til noe nytt.",
-      { f: `<div style="max-width:430px;margin:auto">${F.bilde("avfallblir", { navn: true, anim: false })}</div>`, t: "Se hva avfallet kan bli til!" },
-      { feil: "Bananskall er bare søppel.", rett: "Bananskall er **matavfall**. Det kan bli til gass som en buss kan kjøre på, og til gjødsel som hjelper nye planter å vokse." },
+      { f: `<div style="max-width:470px;margin:auto">${F.bilde("avfallblir", { navn: true, anim: false })}</div>`, t: "Se hva avfallet kan bli til!" },
+      { feil: "Bananskall er bare søppel.", rett: "Bananskall er **matavfall**. Det kan bli til gass som busser kjører på, og til gjødsel for nye planter." },
       "### Det beste er å spise opp\n\nMat som blir kastet, har brukt jord, vann og mye arbeid til ingen nytte. Derfor er det aller beste å **bruke opp** maten. Rester kan bli til lunsj i morgen, og tørt brød kan ristes. Brune bananer er ekstra søte!",
       { f: oppskrift({ tittel: "Redd bananen", til: 4, enhet: "glass", tid: "10 min", voksen: "med stavmikseren", bilde: rt("smoothie"), ting: [[2, "", "brune bananer", m("banan")], [4, "dl", "bær", m("blabaer")], [3, "dl", "appelsinjuice", m("juice")], [2, "dl", "yoghurt uten sukker", m("yoghurtnaturell")]], utstyr: [["høy bolle", k("bakebolle")], ["desilitermål", k("desilitermal")], ["stavmikser", k("stavmikser")], ["4 glass", k("glass")]], steg: [["Skrell bananene. Skallet er **matavfall**.", RED[0]], ["Ha alt i den høye bollen.", RED[1]], ["Den voksne kjører stavmikseren til alt er glatt.", RED[2]], ["Hell i fire glass. Skål for bananen!", RED[3]]], tips: "Yoghurt av soya eller havre går like fint. Frosne bær fra andre land må koke i ett minutt først." }) },
       "### Døra i kjelleren\n\nAvfallet skal ned i kjelleren. Omar holder døra oppe. Leo, Una og Mira bærer. Der nede er det en dør til, og den står på gløtt.",
@@ -94,7 +95,7 @@ return [
       { f: skjerekke(5) }
     ],
     oppg: [
-      { grad: 1, sp: "Hva er **matavfall**? Sett ring rundt tre ting.", svar: "Potetskrell, muggent brød og eplet.", f: kort([[m("potetskrell")], ["📰"], [m("muggbrod")], [m("eple")], [k("syltetoyglass")], ["🥫"]], { kol: 3, h: 180 }) },
+      { grad: 1, sp: "Hva er **matavfall**? Sett ring rundt tre ting.", svar: "Potetskrell, muggent brød og epleskrotten.", f: kort([[m("potetskrell")], ["📰"], [m("muggbrod")], [skrott], [k("syltetoyglass")], ["🥫"]], { kol: 3, h: 180 }) },
       { grad: 2, sp: "Sorter for klassen. Trekk strek til riktig dunk.", svar: "Mat: potetskrell. Papir: avis og eske. Plast: flaske. Glass og metall: glass og boks.", f: kasser(["📰", k("syltetoyglass"), m("potetskrell"), "📦", "🥫", "🧴"], [["mat", "", "#bfe3b0"], ["papir", "", "#bcd3f3"], ["plast", "", "#d6c6ee"], ["glass og\nmetall", "", "#b9e0dc"]], { s: 30 }), bred: true },
       { grad: 3, sp: "Hva kan restene bli til? Trekk strek.", svar: "Brune bananer: smoothie. Tørt brød: ristet brød. Kokte poteter: potetmos. Slappe grønnsaker: suppe.", f: strekark([[m("banan"), rt("smoothie")], [m("grovbrod"), k("brodrister")], [m("potet"), rt("potetmos")], [m("gulrot"), rt("suppe")]], [3, 0, 1, 2]) },
       { grad: 4, sp: "Selma vil bare ha to dunker: «fisk» og «ikke fisk». Hvorfor går ikke det så bra?", svar: "Da blir papir, plast, glass og mat blandet sammen. Da er det vanskelig å lage noe nytt av det." },

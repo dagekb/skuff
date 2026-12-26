@@ -110,7 +110,7 @@ Før 1492 fantes det ikke tomat i Italia, chili i India, potet i Irland eller ka
 
 I Mexico og Mellom-Amerika har folk i omtrent 3000 år kokt mais med **kalk** før de maler den. Det heter **nixtamalisering**. Skallet løsner, deigen henger sammen, og vitamin B₃ blir tilgjengelig for kroppen. Da maisen kom til Europa, fulgte ikke oppskriften med. Der mais ble nesten den eneste maten, fikk mange fattige den alvorlige sykdommen **pellagra**. *En råvare kan reise uten kunnskapen som hører til.* Det kan også en side i ei notatbok.`,
     { f: F.bilde("tortillasteg", { navn: true }), t: "Mais kokt med kalk er en gammel oppfinnelse." },
-    { eks: "Hvorfor holder tortillaer av kalkbehandlet mais sammen, når maismel fra butikken (polenta) bare smuldrer?", los: ["Mais har ikke gluten, så noe annet må binde.", "Kalken løser opp stoffer i skallet, og de blir til et slags lim i deigen.", "Polenta er bare malt mais. Den kan bli grøt når stivelsen klistrer, men ikke en deig du kan presse flat.", "Skal du lage maistortillaer, må det stå **masa harina** på posen. Det er mel av kalkbehandlet mais."] },
+    { eks: "Hvorfor holder tortillaer av kalkbehandlet mais sammen, når polenta bare smuldrer?", los: ["Mais har ikke gluten, så noe annet må binde.", "Kalken løser opp stoffer i skallet, og de blir til et slags lim i deigen.", "Polenta er bare malt mais. Den kan bli grøt, men ikke en deig du kan presse flat.", "Skal du lage maistortillaer, må det stå **masa harina** på posen. Det er mel av kalkbehandlet mais."] },
     `### Mer enn taco
 
 Taco i Meksiko er en liten, myk tortilla med noe godt i, spist i hånda på gata. **Mole** er en tykk saus av chili, krydder og ofte litt kakao. I Peru er **ceviche** rå fisk i limesaft. Syren gjør fisken hvit og fast, men den dreper ikke alle parasitter og bakterier. Fisken må derfor ha vært dypfryst først, og den passer ikke for små barn, gravide og syke. I Brasil koker man svarte bønner og kjøtt til **feijoada**.
@@ -119,9 +119,7 @@ Taco i Meksiko er en liten, myk tortilla med noe godt i, spist i hånda på gata
 
 Millioner av afrikanere ble tvunget over Atlanterhavet som slaver. De tok med kunnskap om blant annet ris, okra og bønner, og den lever i maten i Brasil, Karibia og USA i dag. Mange amerikanske retter har røtter i kjøkken der kokken ikke var fri, og der ingen skrev ned navnet på den som sto ved gryta.
 
-«Så det har skjedd før», sier Thuy.
-
-«Det har skjedd mest hele tiden», sier Kristin.
+«Så det har skjedd før», sier Thuy. «Det har skjedd mest hele tiden», sier Kristin.
 
 ### Når du lager andres mat
 

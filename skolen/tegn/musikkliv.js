@@ -1024,7 +1024,7 @@ const bolgeklipp = (x, y, b, hh, f, fr = 1) => R(x, y, b, hh, f, mk(f, .35), .9,
 const midiklipp = (x, y, b, hh, f, fr = 1) => R(x, y, b, hh, f, mk(f, .35), .9, 2.500) + S(fra(Math.floor(b / 9), i => `M${r1(x + 4 + i * 9)} ${r1(y + hh * (.2 + .6 * Math.abs(sin(i * 1.300 * fr))))}h6`).join(""), mk(f, .6), 2.200);
 scene("daw", "Skjermen i et musikkprogram", { bunn: "natt" }, {
   knapper: ["avspillingsknapper", [84, 16], [184, 22], "Spill av, stopp og ta opp."],
-  spor: ["spor", [38, 158], [38, 176], "Hvert instrument eller hver stemme har sitt eget spor."],
+  spor: ["spor", [56, 129], [98, 133], "Hvert instrument eller hver stemme har sitt eget spor."],
   klipp: ["lydklipp", [324, 60], [336, 90], "Et opptak. Kan flyttes, klippes og kopieres."],
   midi: ["MIDI-klipp", [170, 107], [176, 140], "Beskjeder om hvilke toner som skal spilles. Hver tone kan endres etterpå."],
   hode: ["avspillingshode", [240, 160], [312, 170], "Viser hvor i låta man er."],

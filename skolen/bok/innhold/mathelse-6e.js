@@ -49,7 +49,10 @@ Glukose, fruktose, sirup, honning, druesukker, maltodekstrin. Ord som slutter p�
 **Brødskalaen** viser hvor stor del av *melet* som er sammalt eller hele korn. Vann, gjær og frø er ikke med i regnestykket.`,
     { f: F.bilde("grovhet", { navn: true }), stor: true, t: "Ett fylt felt er fint brød. Fire er ekstra grovt." },
     { eks: "Hvor grovt er Hjørnebrødet?", los: ["Oppskriften har 500 g sammalt hvetemel og 200 g fint hvetemel. Det er 700 g mel i alt.", "500 : 700 ≈ 0,71, altså **71 %**.", "71 % ligger mellom 51 og 75. Brødet er **grovt**, med tre fylte felt."], navn: "Eksempel: brødskalaen" },
-    `Fargen kan lure deg. Sirup og malt gjør fint brød mørkt, og et brød med mye sammalt hvete kan være lyst. Tell feltene, ikke se på skorpa.
+    `Fargen kan lure deg. Sirup og malt gjør fint brød mørkt, og et brød med mye sammalt hvete kan være lyst. Tell feltene, ikke se på skorpa.`,
+    { gjor: "**Du trenger:** fem pakker hjemmefra, for eksempel brød, yoghurt, ketsjup, pålegg og frokostblanding, og et ark.\n\n1. *Dekk til baksiden.* Gjett hvilken av dem som har mest sukkerarter per 100 g. Skriv rekkefølgen.\n2. Se på baksidene. Skriv tallene i en tabell.\n3. Let etter sukkernavn i ingredienslista. Hvor mange ulike finner du i hver pakke?\n4. Sett pakkene i riktig rekkefølge. Hva overrasket deg?\n\n**Se etter:** Står det sukkerarter i en vare uten sukker på ingredienslista? Da kommer de fra melk, frukt eller korn.", navn: "Undersøkelse: detektiv i kjøkkenskapet" },
+    { snakk: "Forsiden av en pakke har bilde av jordbær. På baksiden står det «jordbær (2 %)». Er det løgn? Hva burde det stått?" },
+    `### Et knekkebrød for alle
 
 Nå skal klassen lage noe som Rima også kan spise. Etterpå skal de skrive ingredienslista selv.`,
     O({ tittel: "Frøknekkebrød", porsjoner: 20, enhet: "biter", tid: "1 ½ time", ovn: "150 grader", voksen: "ved ovnen", bilde: F.mat("knekkebrod", { b: 130 }), ting: [[2, "dl", "glutenfrie havregryn (80 g)"], [1.5, "dl", "solsikkefrø (90 g)"], [1, "dl", "linfrø (65 g)"], [1, "dl", "gresskarkjerner (60 g)"], [0.5, "ts", "salt (3 g)"], [2.5, "dl", "vann"]], utstyr: ["bolle", "sleiv", "stekebrett", "to ark bakepapir", "kjevle", "kniv"], steg: ["Rør alt det tørre sammen. Ha i vannet, og la det stå i 15 minutter. Linfrøene blir glatte og binder alt sammen.", "Sett ovnen på 150 grader.", "Ha massen på et bakepapir. Legg det andre arket oppå, og kjevle den tynn, omtrent 3 mm.", "Dra av det øverste papiret. Skjær riller, så det blir 20 biter.", "Stek midt i ovnen i 60–70 minutter. Åpne døra på gløtt et par ganger, så dampen slipper ut.", "Avkjøl på rist, og brekk i bitene."], tips: "Bare havre som er merket glutenfri, er trygg ved cøliaki. Vanlig havre har ofte fått korn av hvete eller bygg i seg på åkeren eller i mølla." }),
@@ -59,12 +62,11 @@ Vannet damper bort, så vi regner bare med det tørre: 80 + 90 + 65 + 60 + 3 ≈
 
 > **Ingredienser:** solsikkefrø (30 %), **havre**gryn (glutenfrie), linfrø, gresskarkjerner, salt.
 
-Havre står på lista over allergener, og derfor er ordet framhevet, selv om den er glutenfri.`,
-    { snakk: "Forsiden av en pakke har bilde av jordbær. På baksiden står det «jordbær (2 %)». Er det løgn? Hva burde det stått?" }
+Havre står på lista over allergener, og derfor er ordet framhevet, selv om den er glutenfri.`
   ], oppg: [
     { grad: 1, sp: "Se på baksiden av Morgengry. a) Hva er det mest av? b) Er det mest rosiner eller honning? c) Hvilke to allergener er i müslien?", svar: "a) havregryn b) rosiner (15 % mot 9 %) c) havre og hasselnøtter" },
     { grad: 3, sp: "Et brød er bakt av 300 g sammalt rug, 100 g sammalt hvete og 400 g fint hvetemel. Hvor mange prosent grovt er det, og hvor mange felt fylles?", linjer: 2, svar: "400 av 800 g er sammalt: 50 %. Det ligger mellom 26 og 50, altså to fylte felt." },
-    { grad: 4, sp: "Skriv ingredienslista til Scones på et kvarter (delkapittel 1C) i riktig rekkefølge. 1 dl hvetemel veier 60 g, 1 dl kefir 100 g, og 1 ts bakepulver 5 g. Sett strek under allergenene.", linjer: 4, svar: "Kefir 400 g, hvetemel 360 g, smør 50 g, bakepulver 15 g, salt 3 g. Lista: <u>kefir</u> (melk), <u>hvetemel</u>, <u>smør</u> (melk), bakepulver, salt." },
+    { grad: 4, sp: "Skriv ingredienslista til Scones på et kvarter (delkapittel 1C) i riktig rekkefølge. 1 dl hvetemel veier 60 g, 1 dl kefir 100 g, og 1 ts bakepulver 5 g. Sett strek under allergenene, slik fet skrift gjør på en pakke.", linjer: 4, svar: "Kefir 400 g, hvetemel 360 g, smør 50 g, bakepulver 15 g, salt 3 g. Lista: **kefir** (melk), **hvetemel**, **smør** (melk), bakepulver, salt. Det som er uthevet her, skal ha strek under." },
     { grad: 5, sp: "En frokostblanding har «havremel, sukker, glukosesirup, honning, sjokolade» på lista. Forsiden sier «Laget av havre». a) Hvorfor kan det likevel være mer sukker enn havre? b) Hvor på pakka finner du svaret?", linjer: 4, svar: "a) Sukkeret er delt på flere navn. Hver for seg veier de mindre enn havren, men sukker, glukosesirup og honning kan til sammen veie mer. b) På linja «sukkerarter» i næringsinnholdet." }
   ] },
   { navn: "Når kroppen tar feil", ferd: ["mh6-allergi"], km: "KM13629 KM13633", antall: [1, 2, 1, 1, 1], inn: [
@@ -87,7 +89,7 @@ Immunforsvaret kan ta feil av mer enn mat. Pollen fra bjørk, hår fra katter og
 **Laktoseintoleranse** er ikke allergi. Melk har et sukker som heter laktose. Noen har for lite av stoffet som deler det opp, og får luft og vondt i magen. Litt melk går ofte bra.
 
 **Cøliaki** er en sykdom der **gluten** får kroppen til å skade sin egen tarm. Gluten finnes i hvete, rug, bygg og spelt. Én til to av hundre har cøliaki. Rima har det, og må spise glutenfritt hele livet. En smule gjør skade, selv om hun ikke merker det med en gang.`,
-    { tab: [["", "Allergi mot melk", "Laktose-intoleranse", "Cøliaki"], ["Hva reagerer på hva?", "immunforsvaret på protein", "tarmen på melkesukker", "kroppen på gluten"], ["Går litt bra?", "nei", "ofte ja", "nei"], ["Laktosefri melk?", "**nei**", "ja", "ja"], ["Vanlig brød?", "ja, uten melk", "ja", "**nei**"]], t: "Tre ulike ting." },
+    { tab: [["", "Allergi mot melk", "Laktoseintoleranse", "Cøliaki"], ["Hva reagerer på hva?", "immunforsvaret på protein", "tarmen på melkesukker", "kroppen på gluten"], ["Går litt bra?", "nei", "ofte ja", "nei"], ["Laktosefri melk?", "**nei**", "ja", "ja"], ["Vanlig brød?", "ja, uten melk", "ja", "**nei**"]], t: "Tre ulike ting." },
     { feil: "Mange tror at laktosefri melk er trygg for den som er allergisk mot melk.", rett: "Bare melke*sukkeret* er delt opp. **Proteinene** er der fortsatt, og det er dem Vanja reagerer på. Hun bruker havredrikk eller soyadrikk." },
     `### Fjorten som alltid skal nevnes
 
@@ -99,9 +101,13 @@ Loven sier at **14 allergener** alltid skal stå på pakka og være framhevet, f
 ### Slik blir maten trygg`,
     { regel: "1. **Spør** den det gjelder. Hen vet mest.\n2. **Les** alle listene.\n3. Lag den trygge maten **først**, med ren benk og rene hender.\n4. Bruk **eget** utstyr: fjøl, kniv, bolle og øse.\n5. **Dekk til og merk** maten. Sett den øverst i kjøleskapet.\n6. Server den med **egen skje**, og la den det gjelder, forsyne seg først.", navn: "Seks steg" },
     { regel: "Hoven tunge, trang hals, tung pust, eller svimmel og slapp etter mat? Rop på en voksen, og **ring 113 med en gang**. Har personen en adrenalinpenn, skal den settes på **utsiden av låret**. Bli hos den som er syk.", navn: "Når det haster" },
-    `Den beste måten å ta hensyn på er ofte å lage noe *alle* kan spise. Kaka under har ikke egg, melk eller nøtter. Kaker som denne ble populære i USA i 1930-årene, da mange ikke hadde råd til egg og smør.`,
+    { gjor: "**Du trenger:** 1 ts natron, 1 ts bakepulver, 1 ss eddik, vann og tre glass på et fat.\n\n1. Ha ½ ts natron i glass A og B, og ½ ts bakepulver i glass C.\n2. Hell 1 ss kaldt vann i A. Hva skjer?\n3. Hell 1 ss eddik i B, og 1 ss kaldt vann i C.\n4. Sett C i en skål med varmt vann fra springen. Hva skjer nå?\n\n**Hvorfor?** Natron er basisk og trenger noe *surt* for å lage gass. Bakepulver har natron og et surt pulver i seg allerede. Derfor holder det med vann, og varme gjør at det går fortere.", navn: "Forsøk: tre glass som bruser" },
+    `Gassen heter **karbondioksid**. Det er den som hever kaka under, uten gjær og uten egg: natron i det tørre, eddik i det våte. Den samme gassen løftet sconesene i kapittel 1. Venter du med å steke, forsvinner boblene, og kaka blir flat.
+
+### Kake til alle
+
+Den beste måten å ta hensyn på er ofte å lage noe *alle* kan spise. Kaka under har ikke egg, melk eller nøtter. Kaker som denne ble populære i USA i 1930-årene, da mange ikke hadde råd til egg og smør.`,
     O({ tittel: "Sjokoladekake uten egg, melk og nøtter", porsjoner: 16, enhet: "biter", tid: "50 min", ovn: "175 grader", voksen: "ved ovnen", bilde: F.mat("sjokolade", { b: 130 }), ting: [[3, "dl", "hvetemel"], [2, "dl", "sukker"], [0.75, "dl", "kakao"], [1, "ts", "natron"], [0.5, "ts", "salt"], [1, "dl", "rapsolje"], [1, "ss", "eddik (7 %)"], [2.5, "dl", "kaldt vann"], "Glasur", [2, "dl", "melis"], [1, "ss", "kakao"], [1.5, "ss", "varmt vann"]], utstyr: ["bolle", "visp", "desilitermål", "form på 20 x 20 cm", "bakepapir", "trepinne"], steg: ["Sett ovnen på 175 grader. Legg bakepapir i forma.", "Visp alt det tørre sammen, til det ikke er noen klumper.", "Hell i olje, eddik og vann. Rør til røra er jevn, og ikke lenger. Se på boblene!", "Hell røra i forma **med en gang**, og sett den midt i ovnen.", "Stek i 30–35 minutter. Stikk en trepinne i midten. Den skal være tørr når du drar den ut.", "Avkjøl. Rør glasuren glatt, og smør den over."], tips: "Uten gluten: Bruk en glutenfri melblanding, eget utstyr og glutenfritt bakepulver eller rent natron. Les på kakaopakka. Noen har spor av melk eller nøtter." }),
-    `**Hvorfor hever den uten gjær og egg?** Natron er basisk, og eddik er en syre. Når de møtes, lager de gassen karbondioksid. Det er den samme gassen som i sconesene i kapittel 1. Venter du med å steke, forsvinner boblene, og kaka blir flat.`,
     `Når Rima går hjem, stopper hun på trappa. Tolle sitter i bilen med vinduet nede.
 
 – Var det mye mel i dag? spør han.
@@ -144,14 +150,13 @@ I nettbutikken er det 23 slags yoghurt.
 Før du stoler på en side, spør du: *Vil de fortelle meg noe, eller selge meg noe?* De øverste treffene i et søk er ofte annonser. En blogg kan leve av å anbefale varer. En KI-robot svarer pent og kan likevel ta feil. Finn derfor det samme tallet på **to steder** som ikke har skrevet av hverandre.`,
     { tab: [["Hvem", "Vil ofte", "Bruk den til"], ["Mattilsynet, Helsedirektoratet", "informere", "fakta om mat"], ["produsenten", "selge sin vare", "ingredienser og tall"], ["nettbutikken", "selge", "pris og utvalg"], ["en influenser", "bli sett, og ofte tjene penger", "idéer, ikke fakta"]], t: "Samme matvare, ulike avsendere." },
     { rad: [{ f: F.merke("nokkelhull", { b: 130 }), t: "**Nøkkelhullet:** blant de sunnere *i sin gruppe*." }, { f: F.merke("okologisk", { b: 130 }), t: "**Økologisk:** sier hvordan maten er *dyrket*." }] },
-    `En pizza med nøkkelhull er sunnere enn mange andre pizzaer, men den er ikke en salat. En økologisk kjeks er fortsatt en kjeks.
-
-### Eller lage dem selv
+    { feil: "Mange tror at alt med nøkkelhull eller økologisk merke er noe du bør spise mye av.", rett: "En pizza med nøkkelhull har mindre salt og mettet fett enn mange andre *pizzaer*, men den er ikke en salat. En økologisk kjeks er fortsatt en kjeks. Merket svarer på ett spørsmål. Du må vite hvilket." },
+    { gjor: "**Du trenger:** to varer av samme slag, for eksempel to slags knekkebrød. Bruk pakkene eller en nettbutikk.\n\n1. Skriv ned hva *du* leter etter, før du ser på tallene.\n2. Lag en tabell med minst fire rader: pris per kilo og tre tall per 100 g.\n3. Finn ett av tallene et sted til. Stemmer det?\n4. Smak på begge i en blindtest.\n5. Skriv konklusjonen i én setning: «Jeg velger … fordi …»", navn: "Undersøkelse: din egen produktduell" },
+    `### Eller lage dem selv
 
 Hva skjer hvis klassen stiller med sin egen vare i duellen?`,
     O({ tittel: "Klassens egne fiskepinner", porsjoner: 4, tid: "40 min", ovn: "220 grader", voksen: "med kniven og ved ovnen", bilde: F.mat("fisk", { b: 130 }), ting: [[500, "g", "torsk eller sei uten bein"], [0.5, "ts", "salt"], [1, "dl", "hvetemel"], [2, "", "egg"], [3, "dl", "rasp (gjerne fra kapittel 2)"], [2, "ss", "rapsolje"]], utstyr: ["skjærefjøl til fisk", "kniv", "tre dype tallerkener", "gaffel", "stekebrett", "bakepapir"], steg: ["Sett ovnen på 220 grader. Pensle bakepapiret med litt olje.", "Tørk fisken med kjøkkenpapir. Skjær den i staver på 2 x 8 cm. Salt dem.", "Ha mel i den første tallerkenen, sammenvispet egg i den andre og rasp i den tredje.", "Bruk én hånd til det tørre og én til det våte. Vend hver bit i mel, så i egg, så i rasp.", "Legg bitene på brettet. Drypp resten av oljen over. Vask hender, fjøl og benk.", "Stek i 12–15 minutter. Snu dem etter halve tida."], tips: "Uten gluten: maismel og knuste glutenfrie cornflakes. Uten egg: tykk plantedrikk rørt med 1 ss mel. Server med råkost og poteter." }),
-    `**Faller raspen av?** Da var fisken våt, eller du hoppet over melet. Melet er limet som egget fester seg i. **Myke pinner?** De lå for tett, så dampen ble fanget.`,
-    { gjor: "**Du trenger:** to varer av samme slag, for eksempel to slags knekkebrød. Bruk pakkene eller en nettbutikk.\n\n1. Skriv ned hva *du* leter etter, før du ser på tallene.\n2. Lag en tabell med minst fire rader: pris per kilo og tre tall per 100 g.\n3. Finn ett av tallene et sted til. Stemmer det?\n4. Smak på begge i en blindtest.\n5. Skriv konklusjonen i én setning: «Jeg velger … fordi …»", navn: "Undersøkelse: din egen produktduell" }
+    `**Faller raspen av?** Da var fisken våt, eller du hoppet over melet. Melet er limet som egget fester seg i. **Myke pinner?** De lå for tett, så dampen ble fanget.`
   ], oppg: [
     { grad: 1, sp: "Hvilken fiskepinne i tabellen har a) mest fisk? b) minst salt? c) lavest kilopris?", svar: "a) Havfryd b) Skolepinnen c) Sprøtind" },
     { grad: 2, sp: "«Bare 3 g sukker per porsjon!» En porsjon er 25 g. Hvor mye sukker er det per 100 g?", svar: "100 : 25 = 4. 4 · 3 g = 12 g sukker per 100 g." },
@@ -184,24 +189,30 @@ Vanja sukker. Men hun er god på reklame, og derfor er hun også den som ser tri
 Legg merke til hvor varene står neste gang du handler. Ingenting er tilfeldig.`,
     { f: F.bilde("butikken", { navn: true }), stor: true, t: "Det butikken tjener mest på, står ofte i øyehøyde. Det billigste står ofte nederst." },
     { tab: [["Sted", "Hvorfor akkurat der?"], ["øyehøyde", "Der ser vi først."], ["lave hyller", "Billige varer du må bøye deg etter."], ["endehylla", "Ser ut som tilbud. Sjekk lappen."], ["ved kassa", "Du venter og kjeder deg."], ["frukt ved inngangen", "Friske farger gir godt humør."], ["melken innerst", "Du må gå forbi alt det andre."]] },
-    `Et kjøp du ikke hadde planlagt, heter **impulskjøp**. Det beste mottrekket er en handleliste og en mett mage.
-
-### Lukt er reklame
-
-Et bakeri trenger nesten ikke plakat. Når døra står åpen, gjør nesa jobben. Vafler virker enda bedre, for lukten av smør og kardemomme bærer langt.`,
-    O({ tittel: "Vafler som lokker", porsjoner: 8, enhet: "plater", tid: "50 min", voksen: "ved vaffeljernet", bilde: F.rett("vafler"), ting: [[4, "dl", "hvetemel"], [1, "dl", "sukker"], [1, "ts", "bakepulver"], [1, "ts", "kardemomme"], [4, "dl", "melk"], [3, "", "egg"], [100, "g", "smør"]], utstyr: ["bolle", "visp", "liten kjele", "øse", "vaffeljern", "rist"], steg: ["Smelt smøret, og la det kjølne litt.", "Bland alt det tørre. Visp inn melken litt etter litt, så det ikke blir klumper.", "Visp inn eggene og til slutt smøret. La røra svelle i 20–30 minutter.", "Varm vaffeljernet. Smør det med litt smør før den første vaffelen.", "Hell i ½–1 dl røre. Stek til det nesten ikke damper lenger, i 2–4 minutter.", "Legg vaflene på **rist**, ikke i bunke, så holder de seg sprø."], tips: "Yosef står ved den åpne døra med klokke: Etter fire minutter kom den første og spurte hva det kostet. Uten melk: havredrikk og margarin uten melk." }),
+    `Et kjøp du ikke hadde planlagt, heter **impulskjøp**. Det beste mottrekket er en handleliste og en mett mage.`,
+    { f: F.reklame({ slagord: "Beste bollene i byen!", vare: "brod", merke: "nora_i_tangvik", slag: "post", farge: "#2f7fb5", b: 270 }), side: true, t: "Merket som reklame. Lov." },
     `### Når reklamen ikke ligner reklame
 
 Kusina til Vanja har 4000 følgere. Hun vil gjerne filme bakeriet og si at bollene er best i byen, hvis hun får ti skoleboller gratis.
 
 – Det er lov, sier Frøydis, – hvis alle ser at det er reklame.
 
-Får noen **penger eller gratis varer** for å vise fram noe, er det reklame. Da skal det stå «reklame» eller «annonse» tydelig, helt i starten. **Skjult reklame er forbudt.**`,
-    { rad: [{ f: F.reklame({ slagord: "Beste bollene i byen!", vare: "brod", merke: "nora_i_tangvik", slag: "post", farge: "#2f7fb5", b: 270 }), t: "Merket. Lov." }, { t: "Andre regler som beskytter deg:\n\n- Reklame for usunn mat og drikke skal ikke rettes mot noen **under 18 år** (fra oktober 2025).\n- Reklame kan ikke be barn om å kjøpe, eller om å mase på de voksne.\n- Butikker kan ikke selge **energidrikk** til noen under 16 år (fra januar 2026).\n- Ingen har lov til å påstå at mat **kurerer sykdom**." }] },
+Får noen **penger eller gratis varer** for å vise fram noe, er det reklame. Da skal det stå «reklame» eller «annonse» tydelig, helt i starten. **Skjult reklame er forbudt.**
+
+### Lover som passer på deg
+
+- Reklame for usunn mat og drikke skal ikke rettes mot noen **under 18 år** (fra oktober 2025).
+- Reklame kan ikke be barn om å kjøpe, eller om å mase på de voksne.
+- Butikker kan ikke selge **energidrikk** til noen under 16 år (fra januar 2026).
+- Ingen har lov til å påstå at mat **kurerer sykdom**.`,
+    `### Lukt er reklame
+
+Et bakeri trenger nesten ikke plakat. Når døra står åpen, gjør nesa jobben. Vafler virker enda bedre, for lukten av smør og kardemomme bærer langt.`,
+    O({ tittel: "Vafler som lokker", porsjoner: 8, enhet: "plater", tid: "50 min", voksen: "ved vaffeljernet", bilde: F.rett("vafler"), ting: [[4, "dl", "hvetemel"], [1, "dl", "sukker"], [1, "ts", "bakepulver"], [1, "ts", "kardemomme"], [4, "dl", "melk"], [3, "", "egg"], [100, "g", "smør"]], utstyr: ["bolle", "visp", "liten kjele", "øse", "vaffeljern", "rist"], steg: ["Smelt smøret, og la det kjølne litt.", "Bland alt det tørre. Visp inn melken litt etter litt, så det ikke blir klumper.", "Visp inn eggene og til slutt smøret. La røra svelle i 20–30 minutter.", "Varm vaffeljernet. Smør det med litt smør før den første vaffelen.", "Hell i ½–1 dl røre. Stek til det nesten ikke damper lenger, i 2–4 minutter.", "Legg vaflene på **rist**, ikke i bunke, så holder de seg sprø."], tips: "Yosef står ved den åpne døra med klokke: Etter fire minutter kom den første og spurte hva det kostet. Uten melk: havredrikk og margarin uten melk." }),
     { regel: "**Hvem** har laget dette? Hva vil de at jeg skal **gjøre**? Hva **forteller de ikke**?", navn: "Tre spørsmål til all reklame" },
     { gjor: "**Du trenger:** to slags juice, en dyr og en billig, og to like glass merket A og B. Sjekk allergi.\n\n1. En voksen heller opp uten at noen ser på.\n2. Smak. Gi poeng fra 1 til 5, og gjett hvilken som er dyrest.\n3. Se på pakkene, og smak en gang til.\n4. Forandret poengene seg?\n\n**Se etter:** Smakte dere på juicen eller på pakka?", navn: "Forsøk: blindtest" },
     `Vanja lager plakaten på nytt. Den er ærlig, og den er mye bedre.`,
-    { f: fig(520, 300, R(0, 0, 520, 300, "#fff6df", 10, 4) + R(14, 14, 492, 272, "none", 6, 2, "#c9482f") + inn(F.rett("hveteboller"), 30, 96, 190, 160) + TX(260, 62, "Hjørnebakeriet åpner igjen", { s: 29, serif: true, f: "#8a2f1c" }) + TX(236, 116, "Lørdag 10. oktober kl. 10–15", { s: 19.5, a: "start" }) + TX(236, 150, "Skoleboller, 15 kr. Bakt på fredag.", { s: 16.5, a: "start", v: 500 }) + TX(236, 178, "Også uten gluten og uten melk.", { s: 16.5, a: "start", v: 500 }) + TX(236, 206, "Alle varer har innholdet på skiltet.", { s: 16.5, a: "start", v: 500 }) + TX(236, 246, "Laget av 6B. Smak, og si hva du synes.", { s: 16.5, a: "start" }), "Den nye plakaten: Hjørnebakeriet åpner igjen lørdag 10. oktober klokka 10 til 15. Skoleboller 15 kroner. Alle varer har innholdet på skiltet.", 500), t: "Alt på plakaten kan sjekkes." }
+    { f: fig(520, 300, R(0, 0, 520, 300, "#fff6df", 10, 4) + R(14, 14, 492, 272, "none", 6, 2, "#c9482f") + inn(F.rett("hveteboller"), 30, 96, 190, 160) + TX(260, 62, "Hjørnebakeriet åpner igjen", { s: 29, serif: true, f: "#8a2f1c" }) + TX(236, 116, "Lørdag 10. oktober kl. 10–15", { s: 19.5, a: "start" }) + TX(236, 150, "Skoleboller, 15 kr. Bakt på fredag.", { s: 16.5, a: "start", v: 500 }) + TX(236, 178, "Også uten gluten og uten melk.", { s: 16.5, a: "start", v: 500 }) + TX(236, 206, "Alle varer har innholdet på skiltet.", { s: 16.5, a: "start", v: 500 }) + TX(236, 246, "Smak, og si hva du synes!  6B", { s: 16.5, a: "start" }), "Den nye plakaten: Hjørnebakeriet åpner igjen lørdag 10. oktober klokka 10 til 15. Skoleboller 15 kroner. Alle varer har innholdet på skiltet.", 500), t: "Alt på plakaten kan sjekkes." }
   ], oppg: [
     { grad: 1, sp: "Hvilket triks er brukt? a) «Kun 3 igjen!» b) 99 kr c) En kjent skiløper spiser frokostblandingen.", svar: "a) hast b) pris som slutter på 9 c) kjent person" },
     { grad: 3, sp: "Finn tre ting på Vanjas nye plakat som kan sjekkes, og som ikke kunne sjekkes på den første.", linjer: 3, svar: "For eksempel: prisen (15 kr), åpningstida, at det finnes varer uten gluten og melk, og at innholdet står på skiltet. «Verdens beste» kan ingen sjekke." },

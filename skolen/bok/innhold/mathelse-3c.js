@@ -31,7 +31,7 @@ return [
   { navn: "Tungas alfabet", ferd: ["mh3-grunnsmaker"], km: "KM13622", antall: [0, 0, 1, 1, 1], inn: [
     "Tunga kan kjenne **fem grunnsmaker**. Alt du spiser, er en blanding av dem, sammen med lukten av maten.",
     { f: F.bilde("grunnsmaker", { navn: true }), t: "De fem grunnsmakene, og mat som har mye av hver." },
-    { tab: [["Smak", "Kjennes", "Finnes i"], ["Søtt", "rundt og mildt", "honning, banan, modne bær"], ["Surt", "skarpt, og munnen blir våt", "sitron, rips, yoghurt"], ["Salt", "tydelig med en gang", "salt, oliven, skinke"], ["Bittert", "bakerst, og det sitter igjen", "ren kakao, grapefrukt, grønnkål"], ["Umami", "fyldig, og det varer lenge", "kraft, stekt sopp, tørket tomat"]], t: "Fem smaker å lete etter." },
+    { tab: [["Smak", "Kjennes", "Finnes i"], ["Søtt", "rundt og mildt", "honning, banan, modne bær"], ["Surt", "skarpt, og munnen blir våt", "sitron, rips, yoghurt"], ["Salt", "tydelig med en gang", "salt, oliven, skinke"], ["Bittert", "tørt og skarpt, og det sitter igjen", "ren kakao, grapefrukt, grønnkål"], ["Umami", "fyldig, og det varer lenge", "kraft, stekt sopp, tørket tomat"]], t: "Fem smaker å lete etter." },
     { visste: "**Umami** er det nyeste ordet. En forsker i Japan lurte på hva som gjorde suppekraft så god. I 1908 fant han ut at det var en egen smak, og ga den et navn. Umami betyr omtrent «det som smaker godt»." },
     "### Hvor sitter smaken?\nStikk ut tunga foran speilet. Ser du små, runde knotter? I dem sitter **smaksløkene**. Du har noen tusen av dem.",
     { f: F.bilde("smaksloker"), t: "Alle deler av tunga kjenner alle de fem smakene. Midt på er det færrest smaksløker." },

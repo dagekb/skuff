@@ -87,7 +87,7 @@ Det betyr ikke at du skal la være å bruke den. Det betyr at du må vite når d
 Gode kilder har noen som svarer for dem, og de viser hvor de har det fra. Se også på **datoen**. Kostrådene ble endret i 2024. En plakat fra 2015 kan derfor være feil uten at noen har løyet.`,
     { tab: [["Kilde", "Tjener på rådet?", "Kan sjekkes?"], ["Helsenorge, Helsedirektoratet", "nei", "ja, viser kilder"], ["Mattilsynet", "nei", "ja, viser til regler"], ["leksikon, lærebok", "nei", "ja, har forfattere"], ["butikk for kosttilskudd", "ja", "sjelden"], ["profil med rabattkode", "ja", "nesten aldri"], ["KI uten kilder", "det vet du ikke", "bare ved å slå opp selv"]], t: "Hvem kan du ringe hvis rådet er galt?" },
     `### Søk som en som vil vite det
-Søker du på *er melk farlig*, får du sider som sier at melk er farlig. Søket ditt inneholder allerede svaret. Søk heller på *melk helse forskning* eller *kostråd melk Helsedirektoratet*. Les nettadressen før du trykker. Åpne to kilder som ikke har skrevet av hverandre. Er de uenige, se hvem som har grunner.`,
+Søker du på *er melk farlig*, får du sider som sier at melk er farlig. Søket ditt inneholder allerede svaret. Søk heller på *melk helse forskning* eller *kostråd melk Helsedirektoratet*. Les nettadressen før du åpner siden. Åpne to kilder som ikke har skrevet av hverandre. Er de uenige, se hvem som har grunner.`,
     { feil: "Jeg sjekket på fem nettsider, og alle sa det samme. Da må det være riktig.", rett: "Alle fem hadde kopiert den samme pressemeldingen. Det er én kilde, fem ganger." },
     `### Når svaret er et menneske
 Noen spørsmål hører ikke hjemme hos en søkemotor. Gjelder det **deg** og kroppen din, vet et menneske mer: helsesykepleier, fastlegen eller en voksen du stoler på. Helsesykepleier på skolen har taushetsplikt og koster ingenting. Alarmtelefonen for barn og unge er **116 111**. Legevakt er **116 117**, Giftinformasjonen er **22 59 13 00**, og ved fare for liv ringer du **113**.
@@ -216,6 +216,8 @@ Når du skal vurdere en kilde på en prøve, er det lett å skrive det samme hve
 Her er en vurdering av en annen kilde, skrevet av en elev. Oppgaven var om honning hjelper mot hoste, og kilden var nettsiden til en bigård:`,
     { les: "Kildevurdering: «Honning, naturens egen hostesaft»", tekst: "Siden er laget av en bigård som selger honning. De kan mye om bier, men de skriver ikke at de har spurt noen med medisinsk utdanning.\n\nDe tjener på at jeg tror på det, og de nevner ingen ulemper. Jeg vet fra før at barn under ett år aldri skal ha honning, og det står ikke der. Det er en viktig ting å utelate.\n\nDe skriver «studier viser», men de sier ikke hvilke. Siden har ingen dato.\n\nKilden svarer på hva bigården mener, ikke på om honning virker. Jeg kan bruke den som eksempel på reklame. For å svare på spørsmålet må jeg finne en gjennomgang av forskning, for eksempel gjennom Helsebiblioteket.", av: "Elevtekst, laget for boka" },
     `Legg merke til at eleven ikke sier at honning *ikke* hjelper. Hen sier at denne kilden ikke kan svare på det. Det er en viktig forskjell. En dårlig kilde gjør ikke påstanden gal, den gjør den bare ubevist.
+
+Pass også på det motsatte. En kilde kan ha fine titler, mange fotnoter og et vitenskapelig navn, og likevel svare på noe annet enn det du spurte om. Da er den troverdig og ubrukelig på en gang.
 
 ### Saken
 Avisa *Haugbru Tidende* har denne overskriften: **Grøt gir toppkarakterer!** Under står det: *Elever som spiser havregrøt, får bedre karakterer. Det viser en ny studie. – Spis grøt, sier forskerne.*
