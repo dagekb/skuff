@@ -422,7 +422,7 @@ const troQ = lesQ(`
 345 # Bandet blir raskere og raskere. Hvem har ansvaret for pulsen? # Alle i bandet, med trommisen som støtte # Bare sangeren|Bare trommisen ~ Trommisen er viktig, men alle må lytte og holde igjen.|Publikum # Øv sammen med metronom, og lytt på hi-haten. # Hvem spiller egentlig pulsen?
 345 # Beaten skal passe til et rolig vers med svak sang. Hva gjør du? # Spiller svakere og enklere, kanskje med lukket hi-hat # Legger inn brekk i hver takt|Bytter til det raskeste du kan|Slår crash på alle slag # Trommisen former låta. Lite i verset gjør at refrenget løfter seg. # Hva skal høres best i verset?
 345 # Hva skjer med følelsen når skarptromma bare kommer på 3? # Det kjennes halvparten så raskt # Det blir raskere|Taktarten blir 3/4|Bassen blir borte # Det kalles «half-time»: pulsen er den samme, men beaten kjennes tung og bred. # Tell pulsen. Endrer den seg?
-45 # I disko slår basstromma på alle fire slag. Hva kalles det ofte? # Four on the floor # Backbeat ~ Det er skarptromma på 2 og 4.|Brekk|Half-time # Fire slag «i gulvet» gjør det lett å danse. # Foten slår fire ganger.
+45 # I disco slår basstromma på alle fire slag. Hva kalles det ofte? # Four on the floor # Backbeat ~ Det er skarptromma på 2 og 4.|Brekk|Half-time # Fire slag «i gulvet» gjør det lett å danse. # Foten slår fire ganger.
 45 # Hvorfor er det lurt å øve svakt av og til? # Du må kontrollere bevegelsene, og ørene får hvile # Du trenger ikke telle da|Da blir trommene større|Da lærer du bare sakte # Det er vanskeligere å spille svakt og jevnt enn sterkt. # Hva må musklene gjøre for å ikke slå hardt?`, "Tenk på hvem som gjør hva: to hender og to føtter.");
 const troD = delene("trommesett_deler", `
 bass # basstromma # den største tromma, som spilles med en fotpedal
