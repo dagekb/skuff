@@ -10,7 +10,7 @@ defined('OL') or exit;
 
 // Områdene man kan gi tilgang til. Nøkkelen er mappen på skuff.no, og «voksenspill» er /spill/18-pluss/.
 const KO_OMRAADER = ['spill', 'voksenspill', 'barn', 'skolen', 'skriveboka', 'tegnebrettet', 'pianoboka', 'gitarboka', 'floyteboka', 'bokstaver',
-    'tilbud', 'livsplanleggeren', 'matplan', 'pengeplan', 'huset', 'slektstre', 'trading'];
+    'tilbud', 'kino', 'livsplanleggeren', 'matplan', 'pengeplan', 'huset', 'slektstre', 'trading'];
 // Eierens e-postadresse som SHA-256, fordi repoet er åpent. Å kjenne adressen gir ingenting: rettighetene kommer først når
 // passordet er valgt fra en lenke som er sendt dit (ko_eier_bekreftet, kalt fra nyttpassord.php).
 // «eier_hash» i _config.php brukes bare i de lokale testene.

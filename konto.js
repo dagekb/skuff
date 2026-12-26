@@ -21,7 +21,7 @@ window.KONTO = (() => {
   const ROT = EGEN ? "https://onskeliste.skuff.no" : "http://" + location.hostname + ":8099", API = ROT + "/brukerkonto.php", LAGER = ROT + "/lager.php?app=spill";
   const MUR = window.PINMUR || null, OMR = MUR ? MUR.omraade : location.pathname.split("/")[1] || "";
   const NAVN = { spill: "Spill", voksenspill: "Spill 18+", barn: "Barnas side", skolen: "Skolen", skriveboka: "Skriveboka", tegnebrettet: "Tegnebrettet", pianoboka: "Pianoboka", gitarboka: "Gitarboka", floyteboka: "Fløyteboka",
-    bokstaver: "Bokstaver", tilbud: "Tilbud", livsplanleggeren: "Livsplanleggeren", matplan: "Matplan", pengeplan: "Pengeplan", huset: "Huset", slektstre: "Slektstre", trading: "Trading" };
+    bokstaver: "Bokstaver", tilbud: "Tilbud", kino: "Barnekino", livsplanleggeren: "Livsplanleggeren", matplan: "Matplan", pengeplan: "Pengeplan", huset: "Huset", slektstre: "Slektstre", trading: "Trading" };
   const el = (tagg, klasse, tekst) => { const e = document.createElement(tagg); if (klasse) e.className = klasse; if (tekst != null) e.textContent = tekst; return e; };
 
   // Rydder etter den første utgaven, som førte logg.

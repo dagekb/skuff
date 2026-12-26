@@ -125,6 +125,18 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   mottaker med det som er nytt. Samme tilbud varsles ikke to ganger. Adressene finnes bare i databasen på webhotellet:
   de skal aldri til GitHub, i logger eller i svar fra tjenesten. Lokal test: `epost_logg` og `varsel_opphav` i `_config.php`.
 
+## Barnekino (skuff.no/kino/)
+- Eieren ba om det 26. desember 2026: kino i Florø og Førde for barn til og med 6 år, med teater og plakater. Barnets navn skal ikke stå i koden.
+- `kino/hent.js <datamappe>` henter fra Førdehuset og Florø kulturhus (samme system, DX: `/page-data/<sti>/page-data.json`, det siden selv viser) og de vanlige
+  sidene til Teater Vestland (`/wp-json/` er stengt i robots.txt og skal ikke brukes; det gjelder også hele ebillett.no, som det bare lenkes til).
+- Film er med når aldersgrensen er A eller 6 **og** den er merket barn, familie eller animasjon, for 6 år betyr bare at filmen ikke er skadelig. Teater er med når
+  omtalen sier fra 6 år eller yngre, eller «hele familien» uten alder. Alderen leses av teksten (`scenealder()`). Kommende filmer uten aldersgrense
+  merkes «Aldersgrense ikke satt». Reglene prøves med `node kino/test.js`.
+- `.github/workflows/hent-kino.yml` kjører morgen og ettermiddag og lagrer `program.json` (siden leser den) og `raa.json` (sist hentet per kilde, brukes når en
+  kilde feiler) på grenen `kino-data`. Lokalt leser siden `kino/data/` (ikke i git): `node kino/hent.js kino/data`.
+- Klokkeslettene er norsk tid uten tidssone. Plakatene vises rett fra kinoenes og teaterets egne adresser og kopieres ikke. Bare korte utdrag av omtalene.
+- Valgene ligger i localStorage `kino-sted` og `kino-visning`, per enhet.
+
 ## Konto (skuff.no/konto/)
 - Én konto for hele skuff.no og ønskelisten (eieren ba om «et felles system» 25. desember 2026). Eieren er admin og bestemmer hvem som får tilgang og
   til hva, og det folk gjør, lagres på brukeren så det er der neste gang de kommer.

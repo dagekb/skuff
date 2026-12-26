@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<script src="/pinmur.js?v=7"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barnekino – skuff</title>
+<meta name="description" content="Kino og teater for de minste i Florø og Førde.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f6f1ea">
+<script src="/tema.js"></script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='3' y='9' width='26' height='16' rx='3' fill='%23b4643c'/><rect x='12' y='15' width='8' height='3' rx='1.5' fill='%23f6f1ea'/></svg>">
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f6f1ea; --fg: #2b2622; --muted: #6f655c; --line: #e3d9cc; --card: #fffdf9; --accent: #a9562f; --paa: #fff; --svak: #f3e6da;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-tema="lys"]) {
+      color-scheme: dark;
+      --bg: #1d1a17; --fg: #eee7de; --muted: #a39789; --line: #38322c; --card: #262220; --accent: #e08a5c; --paa: #1d1a17; --svak: #362b24;
+    }
+  }
+  :root[data-tema="mork"] {
+    color-scheme: dark;
+    --bg: #1d1a17; --fg: #eee7de; --muted: #a39789; --line: #38322c; --card: #262220; --accent: #e08a5c; --paa: #1d1a17; --svak: #362b24;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 28px 16px 80px; }
+  a { color: var(--accent); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .tilbake { display: inline-block; color: var(--muted); text-decoration: none; font-size: .9rem; padding: 6px 0; }
+  .topp { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  h1 { font-size: 2.2rem; letter-spacing: -.02em; line-height: 1.15; margin: 0; }
+  .lead { color: var(--muted); margin: 4px 0 20px; max-width: 60ch; }
+  .tema { flex: none; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--card); color: var(--fg); cursor: pointer; }
+  .tema svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .tema[aria-pressed="true"] .maane, .tema[aria-pressed="false"] .sol { display: none; }
+
+  .valg { display: flex; flex-wrap: wrap; gap: 10px 20px; }
+  .valg > div { display: flex; border: 1px solid var(--line); border-radius: 999px; background: var(--card); padding: 3px; }
+  .valg button { font: inherit; font-size: .92rem; min-height: 40px; padding: 6px 15px; border: 0; border-radius: 999px; background: none; color: var(--fg); cursor: pointer; }
+  .valg button[aria-pressed="true"] { background: var(--accent); color: var(--paa); font-weight: 600; }
+
+  h2 { font-size: 1.35rem; letter-spacing: -.01em; margin: 36px 0 12px; }
+  .kort-liste { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .kort { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 14px 16px; align-content: start; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+  .plakat { position: relative; align-self: start; border-radius: 8px; overflow: hidden; background: var(--svak); }
+  .plakat img { display: block; width: 100%; height: auto; }
+  .plakat.tom { aspect-ratio: 2 / 3; display: grid; place-items: center; padding: 8px; text-align: center; font-weight: 700; font-size: .85rem; color: var(--muted); overflow-wrap: anywhere; }
+  .kort h3 { font-size: 1.2rem; line-height: 1.25; margin: 0 0 6px; text-wrap: balance; overflow-wrap: anywhere; }
+  .fakta { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; padding: 0; list-style: none; font-size: .82rem; }
+  .fakta li { padding: 2px 9px; border-radius: 6px; background: var(--svak); }
+  .fakta .alder { background: var(--fg); color: var(--card); font-weight: 600; }
+  .kort p { margin: 0; font-size: .93rem; color: var(--muted); }
+  .kort .naar { color: var(--fg); font-weight: 600; margin-bottom: 6px; }
+  .lenker { display: flex; flex-wrap: wrap; gap: 0 16px; font-size: .92rem; }
+  .lenker a { padding: 8px 0; }
+  .tider { grid-column: 1 / -1; display: grid; gap: 12px; }
+  .sted h4 { margin: 0; padding-top: 10px; border-top: 1px solid var(--line); font-size: .95rem; }
+  .dag { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 16px; align-items: center; min-height: 44px; font-size: .95rem; }
+  .klokker { display: flex; flex-wrap: wrap; gap: 6px; }
+  .kl { display: inline-grid; place-items: center; min-width: 64px; min-height: 38px; padding: 4px 12px; border: 1px solid var(--accent); border-radius: 8px; color: var(--accent); font-weight: 650; font-variant-numeric: tabular-nums; text-decoration: none; }
+  a.kl:hover { background: var(--accent); color: var(--paa); }
+  .mer { font: inherit; font-size: .92rem; min-height: 40px; padding: 4px 0; border: 0; background: none; color: var(--accent); text-decoration: underline; cursor: pointer; }
+
+  .dagkort { border: 1px solid var(--line); border-radius: 14px; background: var(--card); padding: 2px 14px; }
+  .rad { display: grid; grid-template-columns: 64px 44px minmax(0, 1fr); gap: 14px; align-items: center; padding: 10px 0; }
+  .rad + .rad { border-top: 1px solid var(--line); }
+  .rad img { display: block; width: 44px; height: 66px; object-fit: cover; border-radius: 5px; background: var(--svak); }
+  .rad b { display: block; line-height: 1.3; overflow-wrap: anywhere; }
+  .rad small { color: var(--muted); font-size: .86rem; }
+  .rad .kl { padding: 4px 0; }
+
+  .melding { border: 1px solid var(--line); border-radius: 14px; background: var(--card); padding: 16px; margin: 20px 0 0; }
+  .melding p { margin: 0; }
+  footer { margin-top: 44px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; }
+  footer p { margin: 0 0 8px; max-width: 70ch; }
+  @media (min-width: 800px) {
+    .kort-liste { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .kort { grid-template-columns: 150px minmax(0, 1fr); align-content: start; }
+    .dag { grid-template-columns: 150px minmax(0, 1fr); }
+  }
+</style>
+</head>
+<body>
+<main>
+  <a class="tilbake" href="/">← skuff.no</a>
+  <div class="topp">
+    <h1>Barnekino</h1>
+    <button class="tema" type="button" data-temabryter hidden>
+      <svg class="maane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      <svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </div>
+  <p class="lead">Kino og teater i Florø og Førde for barn til og med 6 år. Trykk på et klokkeslett for å kjøpe billett.</p>
+
+  <div class="valg">
+    <div role="group" aria-label="Sted" id="sted">
+      <button type="button" data-v="alle">Begge</button><button type="button" data-v="floro">Florø</button><button type="button" data-v="forde">Førde</button>
+    </div>
+    <div role="group" aria-label="Visning" id="visning">
+      <button type="button" data-v="film">Alle titler</button><button type="button" data-v="dag">Dag for dag</button>
+    </div>
+  </div>
+
+  <div id="innhold" aria-live="polite"><div class="melding"><p>Henter programmet …</p></div></div>
+
+  <footer>
+    <p>Filmer er med når de har aldersgrense «Tillatt for alle» eller 6 år og er laget for barn eller familie. Teater er med når det er anbefalt fra 6 år eller yngre, eller er for hele familien uten at alderen er oppgitt.</p>
+    <p id="hentet"></p>
+    <p>Kilder: <a href="https://www.florokulturhus.no/kinoprogram">Florø kulturhus</a>, <a href="https://fordehuset.no/kinoprogram">Førdehuset</a> og <a href="https://www.teatervestland.no/program/">Teater Vestland</a>. Sjekk alltid tiden hos dem før dere drar.</p>
+  </footer>
+</main>
+
+<script>
+(() => {
+  "use strict";
+  const LOKALT = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  const DATA = LOKALT ? "data/program.json" : "https://raw.githubusercontent.com/dagekb/skuff/kino-data/program.json";
+  const STED = { floro: "Florø", forde: "Førde" }, VISTE_DAGER = 3;
+  const felt = document.getElementById("innhold"), apne = new Set();
+  const les = (k, ok, std) => { try { const v = localStorage.getItem(k); return ok.includes(v) ? v : std; } catch { return std; } };
+  const valg = { sted: les("kino-sted", ["alle", "floro", "forde"], "alle"), visning: les("kino-visning", ["film", "dag"], "film") };
+  let ting = null;
+
+  const el = (tagg, klasse, ...barn) => { const e = document.createElement(tagg); if (klasse) e.className = klasse; e.append(...barn.filter(b => b != null && b !== "")); return e; };
+  const lenke = (tekst, href, klasse) => { const a = el("a", klasse, tekst); a.href = href; a.target = "_blank"; a.rel = "noopener"; return a; };
+  // Klokkeslettene er norsk tid uten tidssone, så «nå» regnes også om til norsk tid.
+  const naa = () => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Oslo", dateStyle: "short", timeStyle: "short" }).format(new Date());
+  const somDato = d => new Date(d + "T12:00:00Z");
+  const skriv = (d, o) => new Intl.DateTimeFormat("nb-NO", { timeZone: "UTC", ...o }).format(somDato(d));
+  const stor = s => s[0].toUpperCase() + s.slice(1);
+  const plussDag = d => { const x = somDato(d); x.setUTCDate(x.getUTCDate() + 1); return x.toISOString().slice(0, 10); };
+  function dagnavn(d, langt) {
+    const idag = naa().slice(0, 10), aar = d.slice(0, 4) !== idag.slice(0, 4) && somDato(d) - somDato(idag) > 200 * 864e5 ? { year: "numeric" } : {};
+    if (d === idag) return langt ? "I dag, " + skriv(d, { weekday: "long", day: "numeric", month: "long" }) : "I dag";
+    if (d === plussDag(idag)) return langt ? "I morgen, " + skriv(d, { weekday: "long", day: "numeric", month: "long" }) : "I morgen";
+    return stor(skriv(d, langt ? { weekday: "long", day: "numeric", month: "long", ...aar } : { weekday: "short", day: "numeric", month: "short", ...aar }));
+  }
+  const kl = tid => tid.slice(11).replace(":", ".");
+  // Bildene hentes i passe størrelse fra kinoenes egen bildetjener. De kopieres ikke hit.
+  const bilde = (u, b) => /^https:\/\/mff\.dx\.no\//.test(u) ? u + "?w=" + b + "&auto=compress,format" : u;
+  const alder = t => t.alder == null ? (t.slag === "film" ? "Aldersgrense ikke satt" : "Alder ikke oppgitt") : t.slag === "scene" ? "Fra " + t.alder + " år" : t.alder === 0 ? "Tillatt for alle" : t.alder + " år";
+
+  function klokke(t, v) {
+    const tekst = kl(v.tid), href = v.billett || t.lenker[v.sted] || t.lenker.teater;
+    const e = href ? lenke(tekst, href, "kl") : el("span", "kl", tekst);
+    if (href) e.setAttribute("aria-label", `Billett til ${t.tittel}, ${dagnavn(v.tid.slice(0, 10))} kl. ${tekst} i ${STED[v.sted]}`);
+    return e;
+  }
+  function plakat(t) {
+    const boks = el("div", "plakat"), tom = () => { boks.classList.add("tom"); boks.replaceChildren(t.tittel); };
+    if (!t.bilde) { tom(); return boks; }
+    const i = el("img"); i.alt = "Plakat for " + t.tittel; i.loading = "lazy"; i.referrerPolicy = "no-referrer"; i.onerror = tom; i.src = bilde(t.bilde, 400);
+    boks.append(i); return boks;
+  }
+  function tider(t) {
+    const ut = el("div", "tider");
+    for (const s of ["floro", "forde"]) {
+      const v = t.visninger.filter(x => x.sted === s);
+      if (!v.length) continue;
+      const dager = [...new Set(v.map(x => x.tid.slice(0, 10)))], nr = t.id + s, alle = apne.has(nr) || dager.length <= VISTE_DAGER + 1;
+      const saler = [...new Set(v.map(x => x.sal).filter(Boolean))], hus = t.slag === "scene" && saler.length === 1 ? " – " + (saler[0] === saler[0].toUpperCase() ? stor(saler[0].toLowerCase()) : saler[0]) : "";
+      const boks = el("div", "sted", el("h4", "", STED[s] + hus));
+      for (const d of alle ? dager : dager.slice(0, VISTE_DAGER))
+        boks.append(el("div", "dag", el("span", "", dagnavn(d)), el("div", "klokker", ...v.filter(x => x.tid.startsWith(d)).map(x => klokke(t, x)))));
+      if (!alle) {
+        const k = el("button", "mer", `Vis ${dager.length - VISTE_DAGER} dager til`); k.type = "button";
+        k.setAttribute("aria-label", `${k.textContent} for ${t.tittel} i ${STED[s]}`);
+        k.onclick = () => { apne.add(nr); const ny = tider(t); ut.replaceWith(ny); ny.querySelector("a")?.focus({ preventScroll: true }); };
+        boks.append(k);
+      }
+      ut.append(boks);
+    }
+    return ut;
+  }
+  function kort(t) {
+    const kommer = !t.visninger.length;
+    const fakta = el("ul", "fakta", el("li", "alder", alder(t)), t.norskTale ? el("li", "", "Norsk tale") : null, t.lengde ? el("li", "", t.lengde.replace(/(\d+)t/, "$1 t").replace(/(\d+)min/, "$1 min")) : null, t.arrangor ? el("li", "", t.arrangor) : null);
+    const lenker = el("div", "lenker", ...["floro", "forde", "teater"].filter(s => t.lenker[s] && (valg.sted === "alle" || s === valg.sted || s === "teater")).slice(0, 1).map(s => lenke("Les mer", t.lenker[s])),
+      t.trailer ? lenke("Se trailer", "https://www.youtube.com/watch?v=" + encodeURIComponent(t.trailer)) : null);
+    return el("article", "kort", plakat(t), el("div", "", el("h3", "", t.tittel), fakta, kommer ? el("p", "naar", `Ventes ${skriv(t.premiere, { day: "numeric", month: "long" })} i ${Object.keys(t.lenker).filter(s => STED[s]).map(s => STED[s]).join(" og ")}`) : null, t.tekst ? el("p", "", t.tekst) : null, lenker), kommer ? null : tider(t));
+  }
+  const del = (tittel, liste) => liste.length ? el("section", "", el("h2", "", tittel), el("div", "kort-liste", ...liste.map(kort))) : null;
+
+  function dagvisning(liste) {
+    const rader = liste.flatMap(t => t.visninger.map(v => ({ t, v }))).sort((a, b) => a.v.tid.localeCompare(b.v.tid));
+    return [...new Set(rader.map(r => r.v.tid.slice(0, 10)))].map(d => el("section", "", el("h2", "", dagnavn(d, true)), el("div", "dagkort", ...rader.filter(r => r.v.tid.startsWith(d)).map(({ t, v }) => {
+      const i = el("img"); i.alt = ""; i.loading = "lazy"; i.referrerPolicy = "no-referrer"; i.onerror = () => { i.style.visibility = "hidden"; }; if (t.bilde) i.src = bilde(t.bilde, 120);
+      return el("div", "rad", klokke(t, v), i, el("div", "", el("b", "", t.tittel), el("small", "", [STED[v.sted], t.slag === "scene" ? "Teater" : "Kino", alder(t)].join(" · "))));
+    }))));
+  }
+
+  function tegn() {
+    for (const [id, v] of Object.entries(valg)) document.querySelectorAll(`#${id} button`).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === v)));
+    if (!ting) return;
+    const fra = naa(), idag = fra.slice(0, 10), her = s => valg.sted === "alle" || s === valg.sted;
+    const liste = ting.map(t => ({ ...t, hadde: t.visninger.length > 0, visninger: t.visninger.filter(v => her(v.sted) && v.tid >= fra) })).sort((a, b) => (a.visninger[0]?.tid || "9").localeCompare(b.visninger[0]?.tid || "9"));
+    const gaar = liste.filter(t => t.visninger.length), kommer = liste.filter(t => !t.hadde && t.premiere >= idag && Object.keys(t.lenker).some(her)).sort((a, b) => a.premiere.localeCompare(b.premiere));
+    const biter = valg.visning === "dag" ? dagvisning(gaar) : [del("På kino nå", gaar.filter(t => t.slag === "film")), del("Teater og scene", gaar.filter(t => t.slag === "scene"))];
+    if (!gaar.some(t => t.slag === "film")) biter.unshift(el("div", "melding", el("p", "", `Ingen barnefilmer med klokkeslett ${valg.sted === "alle" ? "" : "i " + STED[valg.sted] + " "}akkurat nå.`)));
+    felt.replaceChildren(...biter.filter(Boolean), ...[del("Kommer på kino", kommer)].filter(Boolean));
+  }
+
+  document.querySelectorAll(".valg button").forEach(b => b.addEventListener("click", () => {
+    const id = b.parentElement.id; valg[id] = b.dataset.v; try { localStorage.setItem("kino-" + id, b.dataset.v); } catch {} tegn();
+  }));
+  tegn();
+  fetch(DATA, { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
+    ting = d.ting; tegn();
+    const eldst = Object.values(d.kilder).sort()[0], naar = new Intl.DateTimeFormat("nb-NO", { timeZone: "Europe/Oslo", weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }).format(new Date(eldst));
+    document.getElementById("hentet").textContent = `Programmet ble sist hentet ${naar}. Det hentes på nytt morgen og ettermiddag.`;
+    if (Date.now() - new Date(eldst) > 3 * 864e5) felt.before(el("div", "melding", el("p", "", `Noe av programmet er ikke oppdatert siden ${naar}, så nye tider kan mangle. Se kildene nederst.`)));
+  }).catch(() => { felt.replaceChildren(el("div", "melding", el("p", "", "Fikk ikke hentet programmet. Prøv å laste siden på nytt, eller se kinoenes egne sider nederst."))); });
+})();
+</script>
+</body>
+</html>
