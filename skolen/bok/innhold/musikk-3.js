@@ -303,7 +303,7 @@ return [
   ] },
   { navn: "Rytmer i kroppen", antall: 0, km: "KM13716 KM13718", inn: [
     "Regnet trommer på taket av maskinhuset. Mira gjør pannekaker på primusen til Mutter. Leo klapper med deiga. Det er ikke lurt.\n\nHer er en klappelek. Du trenger bare hender, og en å klappe med.",
-    ...sang("pannekaker", { gf: klappene() }),
+    ...sang("pannekaker", { forst: true, gf: klappene() }),
     { tenk: "Hvor mange ta-ord er det i den første linja, «Pannekake, syltetøy»? Skriv dem.", svar: "Pan-ne-ka-ke er *ti-ti ti-ti*, og syl-te-tøy er *ti-ti ta*. Til sammen: ti-ti ti-ti ti-ti ta." },
     "### Rap\nI en **rap** snakker du i rytme. Du trenger ingen melodi, men du må treffe pulsen, og ordene bør rime.",
     ...sang("matpakkerap", { gjor: "1. Tramp en jevn puls: *en, to, tre, fire*.\n2. Les teksten sakte i takt. Hver linje er fire slag.\n3. Legg på klapp på *to* og *fire*.\n4. Del linjene mellom dere. Den siste linja sier alle.\n5. Prøv igjen, og gjør «klikk, klikk, klakk» og «knask og smask» til lyder med tunga.", navn: "Slik gjør dere" }),

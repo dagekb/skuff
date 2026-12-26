@@ -16,6 +16,7 @@ const venner = () => ark(1000, 250, [["C", "G", "klinger mykt", 0], ["C", "E", "
 
 
 const ringsang = (id, tekst) => ({ ...visa(id, { noter: false }), f: spillark(id), dikt: false, tekst });
+const hjemtrapp = () => scene(1000, 300, rekt(0, 0, 1000, 300, "#eaf3fb") + TONER.map((t, i) => R(56 + i * 178, 226 - i * 36, 178, 100 + i * 36, tf(t), 6, 2.6) + TX(145 + i * 178, 282 - i * 6, t, { s: 44, f: hvitt(t) })).join("") + TX(136, 214, "🏠", { s: 100 }) + G(330, 188, .92, pp("leo", { munn: "o", v: [-52, -96], h: [52, -96] })) + strek("M286 168Q250 128 206 150", S, 5, 'stroke-dasharray="10 9"') + flate("M190 158L212 138L216 164Z", S), "Ei trapp med fem trinn, fra C nederst til G øverst. Leo står på trinnet D og ser mot et hus på trinnet C");
 const oppskr = () => rader([[() => TR("C E", -30, 0, 26), "Lag en liten bit.", "Tre eller fire toner er nok."], ["🔁", "Spill den en gang til.", "Da husker vi den."], [() => TR("D F", -30, 0, 26), "Flytt den ett trinn opp.", "Samme mønster, nytt sted."], ["🏠", "Gå hjem til C.", "Da kjennes den ferdig."]], { h: 112, alt: "Oppskrift på en melodi i fire steg" });
 return [
 { navn: "Toner og melodier", f: klassen(), laer: ["høre og tegne om en melodi går opp eller ned", "finne tonene C, D, E, F og G på et stavspill", "spille to toner på likt", "lage din egen melodi"],
@@ -71,13 +72,14 @@ del: [
     { snakk: "Når gjør du ting på likt med andre? Hvordan vet dere når dere skal starte?" }],
   oppg: [
     O(2, "Klinger det mykt, eller gnisser det? Se på trappa: Naboer gnisser. Sett kryss på dem som **gnisser**.", ark(1000, 200, [["C", "D"], ["C", "G"], ["E", "F"], ["C", "E"], ["F", "G"]].map(([a, b], i) => { const x = 100 + i * 200; return R(x - 92, 6, 184, 188, "#fff", 16, 2.4) + TR(a + " " + b, x - 40, 66, 34).replace(/^/, "") + rute(x - 26, 126, 54); }).join(""), "Fem par med toner og en rute under hvert par"), "C og D, E og F, F og G gnisser. De er naboer."),
-    O(4, "Fire skal spille «Lille Hans» sammen. Gi alle en jobb. Skriv hva hver av dem gjør.", rader([["🎵", "Melodien:"], [() => TR("C G", -30, 0, 26), "Bordunen:"], [I("skarptromme", 84), "Pulsen:"], ["👂", "Den som lytter:"]], { h: 100, alt: "Fire jobber med plass til å skrive" }), "For eksempel: Una spiller melodien, Omar spiller C og G, Leo slår pulsen svakt, og Mira sier fra når noen er for sterke.", { fri: true }),
+    O(4, "Fire skal spille «Lille Hans» sammen. Gi alle en jobb. Skriv hva hver av dem gjør.", rader([["🎵", "Melodien:"], [() => TR("C G", -30, 0, 26), "Bordunen:"], [I("skarptromme", 84), "Pulsen:"], ["👂", "Den som lytter:"]], { h: 100, bs: .86, alt: "Fire jobber med plass til å skrive" }), "For eksempel: Una spiller melodien, Omar spiller C og G, Leo slår pulsen svakt, og Mira sier fra når noen er for sterke.", { fri: true }),
     O(5, "Finn to ting hjemme som klinger, for eksempel to glass eller to kopper. Slå på dem samtidig. Klinger det mykt, eller gnisser det? Tegn dem, og skriv hva du hørte.", F.folk.tegn(300), "", { linjer: 1 })] },
 { navn: "Hjem til C", ferd: ["mu2-lagmelodi"], km: "KM13713", antall: [1, 0, 0, 1, 0],
   inn: ["Nå vil alle lage sin egen melodi. Leo slår på stavene så fort han kan. Det høres ut som et kjøkkenskap som ramler ned.\n\n«Fint!» sier Tiril. «Kan du spille det en gang til?» Det kan ikke Leo.",
     "Å lage ny musikk heter å **komponere**. Det er lurt å begynne med noe lite. Da husker du det.",
     { f: oppskr(), t: "En oppskrift på en melodi" },
     "Hvorfor skal vi hjem til C? Spill C, D, E, F, G og så F, E, D. Stopp der. Kjenner du det? Det er som å stå på det nederste trinnet i trappa med en fot i lufta. Så spiller du C. Ahh! Nå er du **hjemme**. Når vi bruker de tonene vi har brukt her, er C hjemme.",
+    { f: hjemtrapp(), t: "Leo står på D. Ett trinn igjen, så er han hjemme." },
     { regel: "- Slutter melodien på **C**, kjennes den ferdig.\n- Slutter den på **D** eller **G**, kjennes det som om det skal komme noe mer.", navn: "Ferdig eller ikke ferdig" },
     { eks: "Mira lager en melodi etter oppskriften.", f: ark(1000, 116, [["C E C", 56, "liten bit"], ["C E C", 301, "en gang til"], ["D F D", 546, "ett trinn opp"], ["E D C", 791, "hjem til C"]].map(([l, x, t]) => TR(l, x, 40, 30) + TX(x + 68, 104, t, { s: 27, v: 600 })).join(""), "Melodien til Mira: C E C, C E C, D F D, E D C"), los: ["Hun finner en liten bit: C, E, C. Hun spiller den to ganger.", "Hun flytter den ett trinn opp: D, F, D.", "Hun går ned til C: E, D, C. Ferdig!"], navn: "Slik gjør Mira" },
     "Her er et stykke til klokkespill. Den første halvdelen stopper på en lang G. Da venter vi på mer. Den andre halvdelen går hjem til C.",

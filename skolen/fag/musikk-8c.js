@@ -554,7 +554,7 @@ const opK = kurvene(["Spør først", "Lov uten å spørre"], `
 0 # Legge et trommebrudd fra en kjent plate inn i låta di og gi den ut # Et sample krever ja fra både låtskriveren og eieren av opptaket. # 12345
 0 # Oversette en popsang til nynorsk og gi den ut # En oversettelse er en bearbeiding. # 12345
 0 # Skrive ny tekst til en vernet melodi og legge den ut # Melodien er fortsatt noen andres. # 12345
-0 # Gi ut et eget korpsarrangement av en låt fra 2015 # Et nytt arrangement endrer verket. # 2345
+0 # Gi ut et arrangement for korps av en låt fra 2015 # Et nytt arrangement endrer verket. # 2345
 0 # Bruke en kjent låt i en reklamefilm for loppemarkedet # Reklame er offentlig bruk, og film trenger egne avtaler. # 12345
 0 # Legge et helt album fra en artist åpent på nettsiden din # Å publisere er noe bare de som har rettighetene, kan gjøre. # 12345
 0 # Legge ut en film av en venn som synger # Vennen bestemmer selv over bilder og opptak av seg. # 12345
@@ -841,7 +841,7 @@ const brK = kurvene(["Skaper musikken", "Framfører musikken", "Gjør det mulig"
 1 # Danser i en forestilling # Musikken blir synlig gjennom kroppen.
 2 # Lydtekniker # Sørger for at publikum hører alt.
 2 # Booker # Skaffer spillejobbene.
-2 # Instrumentmaker # Uten instrumenter blir det stille.
+2 # Fiolinbygger # Uten instrumenter blir det stille.
 2 # Lystekniker # Lyset er en del av opplevelsen.
 2 # Manager # Planlegger og passer på avtalene. # 2345
 2 # Frivillig i garderoben på festivalen # Festivaler er avhengige av frivillige.`, { sp: "Hva gjør de mest? Sorter yrkene og oppgavene.", en: t => `**${t}**\n\nHva passer best?`, alle: k => `Hvem ${k === "Gjør det mulig" ? "**gjør det mulig** for andre å skape og framføre" : `**${k.toLowerCase()}**`}?`, hint: "Skaper: lager noe nytt. Framfører: gjør det for publikum. Gjør det mulig: arbeider rundt." });

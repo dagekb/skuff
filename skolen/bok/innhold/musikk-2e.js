@@ -81,7 +81,7 @@ del: [
     { gjor: "**Slik gjør dere:** Syng sakte og svakt. Åpne og lukk hendene som små stjerner, ett blink på hvert slag. Prøv så å synge den som en rask marsj. Er det fremdeles en god natta-sang?", navn: "Blinkestjerner" },
     visa("blinke_stjerne", { b: 760, t: "Formen er A B A. Hør at starten kommer igjen til slutt." }),
     "Her er sangen til Leo. Den synges i mange barnetog 17. mai. Teksten er fra 1841, så noen ord er rare. «En alen» er et gammelt mål, litt over 60 centimeter.",
-    ...visa("vi_ere_en_nasjon", { b: 760, delt: "Tekst til marsj: Tell én, to, én, to mens dere går.", t: "Tromma går på hvert slag. Notene er for en voksen som spiller." }),
+    ...visa("vi_ere_en_nasjon", { b: 760, delt: "Sangen er en marsj. Tell én, to, én, to mens dere går.", t: "Tromma går på hvert slag. Notene er for en voksen som spiller." }),
     { gjor: "**Slik gjør dere:** Gå på rekke i takt. Trommeslageren går først og slår jevnt. Venstre fot på det tunge slaget. Vift med noe!", navn: "Barnetog" },
     { eks: "Leo hører på sangen til Una. Hva kan han si?", los: ["**Tempo:** «Den går langsomt.»", "**Melodi:** «Den hopper opp, og så går den ned.»", "**Form:** «Starten kommer igjen til slutt.»", "**Fordi:** «Den er fin, fordi slutten kommer hjem.»"], navn: "Leo prøver igjen" },
     { feil: "Den er bra. Den er dårlig.", rett: "Det sier hva du mener, men ikke hva du hører. Legg til «fordi», og bruk et ord for musikk." },
@@ -89,10 +89,10 @@ del: [
     { f: plakat(), t: "Plakaten henger på butikken, på biblioteket og nede ved brygga." },
     "På veien hjem nynner Una på en ny sang. Marsjen til Leo fikk føttene til å gå. Denne er så rolig at hun nesten sovner. Hun liker begge to, og hun vet hvorfor.",
     visa("maaneskinn", { b: 700, maks: 590, t: "Prøv å synge den så svakt at ingen båter våkner." }),
-    { gjor: "**Slik gjør dere:** Vugg fra side til side, ett vugg på hver takt. Én lager bølger ved å dra hånda sakte over bordet. Til slutt sier alle «sukk» på ordentlig.", navn: "Båter i måneskinn" }],
+    { gjor: "**Slik gjør dere:** Vugg fra side til side, ett vugg på hver takt. På «sukk» sukker alle på ordentlig.", navn: "Båter i måneskinn" }],
   oppg: [
-    O(2, "Finn ordene som er motsatt av hverandre. Trekk strek.", kobl([["raskt", "svakt"], ["sterkt", "mørkt"], ["lyst", "langt"], ["kort", "langsomt"]], [0, 1, 2, 3], { h: 74 }), "Raskt og langsomt, sterkt og svakt, lyst og mørkt, kort og langt."),
-    O(4, "Velg en sang du liker. Fyll ut.", rader([["🎵", "Sangen heter:"], ["🐇", "Tempo:"], ["📢", "Styrke:"], ["👂", "Jeg hører:"], ["💛", "Jeg liker den fordi:"]], { h: 92, alt: "Fem rader med plass til å skrive" }), "", { fri: true }),
-    O(5, "Spør en voksen om en sang de liker, og hør den sammen. Skriv ett ord dere begge valgte, og ett ord der dere var uenige.", "", "", { linjer: 3 })] }],
-  sam: ["Et **spørsmål** i musikk stopper på en tone som venter. Et **svar** ligner på spørsmålet og går hjem.", "Å **improvisere** er å finne på musikken mens du spiller.", "Musikk kan ligne på dyr, vær og historier. Vi velger lyst eller mørkt, raskt eller langsomt, sterkt eller svakt.", "Si hva du liker, og si **fordi**.", "**Gåten:** Spilledåsen er ikke ødelagt. Den spør, og den venter på et svar. Hvem har svaret?"] }];
+    O(2, "Finn ordene som er motsatt av hverandre. Trekk strek.", kobl([["raskt", "svakt"], ["sterkt", "mørkt"], ["lyst", "langt"], ["kort", "langsomt"]], [0, 1, 2, 3], { h: 66 }), "Raskt og langsomt, sterkt og svakt, lyst og mørkt, kort og langt."),
+    O(4, "Velg en sang du liker. Fyll ut.", rader([["🎵", "Sangen heter:"], ["🐇", "Tempo:"], ["📢", "Styrke:"], ["👂", "Jeg hører:"], ["💛", "Jeg liker den fordi:"]], { h: 82, bs: .7, alt: "Fem rader med plass til å skrive" }), "", { fri: true }),
+    O(5, "Spør en voksen om en sang de liker, og hør den sammen. Skriv ett ord dere begge valgte, og ett ord der dere var uenige.", "", "", { linjer: 2 })] }],
+  sam: ["Et **spørsmål** i musikk stopper på en tone som venter. Et **svar** ligner på spørsmålet og går hjem.", "Å **improvisere** er å finne på musikken mens du spiller.", "Musikk kan ligne på dyr, vær og historier.", "Si hva du liker, og si **fordi**.", "**Gåten:** Dåsen er ikke ødelagt. Den spør! Hvem har svaret?"] }];
 }];
