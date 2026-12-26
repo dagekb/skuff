@@ -874,13 +874,13 @@ F.klaver({ fra: "C4", til: "C5", merk: { C4: "1" } eller ["C4", "E4"], navn: tru
 F.grep("ukulele" | "gitar", "Am")    F.flotegrep("G4", { system: "barokk" })  
 F.trommer({ basstromme: "x...x...", … }, { spill: true, bpm })    rytmen som ruter  
 Til å lage musikk selv (på papir vises et stillbilde):  
-F.trommemaskin({ tr: { … }, bpm, steg: 16, spor: ["basstromme", "skarptromme", "hihat"] })  
+F.trommemaskin({ tr: { … }, bpm, steg: 16, spor: ["basstromme", "skarptromme", "hihat"], navn: { basstromme: "stor tromme" } })  
 F.melodibrett({ toner: ["C4", "D4", "E4", "G4", "A4", "C5"], steg: 8, i: "marimba", start: "C4 E4 …", bpm })  
 F.mikser({ bpm, spor: [{ navn: "Trommer", tr }, { navn: "Bass", n, i }], paa: ["Trommer"] })  
 F.lydbord([{ navn: "Fiolin", s: stykke, ikon: "🎻" }, …])          F.tonelab({ hz: 440, styrke: .5, form: "sine" })  
 F.notekode({ start: "C4 D4 E4", i: "piano", takt: "4/4" })          F.tonehoyde({ tone: "A4" })  (mikrofon)  
 Oppgavetyper (i tillegg til de vanlige): klaviatur, notelinje, taktslag og trommebrett. Se bunnen av filen. Musikk som hører til en oppgave, legges i feltet hor på oppgaven (alle typene), med hortekst for den som ikke kan høre.
-- funksjoner: `F.noter`, `F.rytme`, `F.lyd`, `F.lyder`, `F.hor`, `F.klaver`, `F.grep`, `F.flotegrep`, `F.trommer`, `F.trommemaskin`, `F.melodibrett`, `F.mikser`, `F.lydbord`, `F.bolge`, `F.tonelab`, `F.notekode`, `F.tonehoyde`, `F.mus` (se forklaringen øverst i filen)
+- funksjoner: `F.noter`, `F.rytme`, `F.lyd`, `F.lyder`, `F.hor`, `F.klaver`, `F.grep`, `F.flotegrep`, `F.trommer`, `F.trommemaskin`, `F.melodibrett`, `F.mikser`, `F.lydbord`, `F.bolge`, `F.tonelab`, `F.notekode`, `F.tonehoyde`, `F.mus`, `F.baller` (se forklaringen øverst i filen)
 
 ## musikkliv
 Musikkliv: dans, kroppsrytme, musikkhistorien, Norge og Sápmi, verden, å lage og dele musikk  
@@ -916,7 +916,7 @@ MODELLER   F.sim("svikt", { dans: "vals" })   vals, springar (= hallingspringar)
 - `blues` Blues på verandaen: gitar (gitar), sang (sanger), munnspill (munnspill), veranda (veranda), jorde (bomullsåker)
 - `rocknroll` Rock ’n’ roll på 1950-tallet: gitar (elgitar), bass (kontrabass), jukeboks (jukeboks), dans (ungdommer som danser), tromme (trommer)
 - `pop1960` Pop og rock på 1960-tallet: bass (elbass), tromme (trommesett), gitar (elgitar), sang (to som synger), forsterker (forsterker), fans (fans)
-- `disco` Disko på 1970-tallet: kule (diskokule), dj (DJ), dansere (dansere), klaer (glitter og vide bukser), golv (dansegulv med lys)
+- `disco` Disco på 1970-tallet: kule (diskokule), dj (DJ), dansere (dansere), klaer (glitter og vide bukser), golv (dansegulv med lys)
 - `punk` Punk på 1970-tallet: hanekam (hanekam), gitar (elgitar), bass (elbass), tromme (trommer), jakke (skinnjakke med nagler), plakat (hjemmelaget plakat)
 - `hiphop` Hiphop i Bronx på 1970-tallet: dj (DJ), platespillere (to platespillere og mikser), mc (MC), breaking (breaking), graffiti (graffiti), hoyttaler (høyttalere)
 - `elektronisk` Elektronisk musikk: synth (synthesizer), trommemaskin (trommemaskin), modul (modulsynth), musiker (musikere), lys (lydbølger)
@@ -927,7 +927,7 @@ MODELLER   F.sim("svikt", { dans: "vals" })   vals, springar (= hallingspringar)
 - `lavvo_joik` Joik ved bålet: lavvo (lavvo), joiker (en som joiker), svarer (en som er med), baal (bål), lys (nordlys)
 - `julebukk` Julebukk i romjula: doer (døra åpnes), maske (maske), bukk (bukkehode på stang), sang (julesang), godt (noe godt)
 - `stjernespill` Stjernespill: stjerne (stjernen), konger (de tre kongene), skjorter (hvite skjorter), sang (sangen), sno (snøen)
-- `syttendemai_korps` Skolekorps på 17. mai: drill (tamburmajor), trompet (trompet), klarinett (klarinett), tuba (tuba), tromme (skarptromme), stor (stortromme)
+- `syttendemai_korps` Skolekorps på 17. mai: drill (tamburmajor), trompet (trompet), klarinett (klarinett), tuba (tuba), tromme (skarptromme), stor (basstromme)
 - `lur_fjell` Lur og kulokk på setra: lur (lur), budeie (budeie), kulokk (kulokk), kyr (kyr), seter (seter)
 - `verden_vestafrika` Djembe og balafon i Vest-Afrika: djembe (djembe), balafon (balafon), kalebasser (kalebasser), dans (dans), baobab (baobabtre)
 - `verden_zimbabwe` Mbira i Zimbabwe: mbira (mbira), kalebass (kalebass), hosho (hosho), tunger (metalltunger), korker (skjell eller korker)

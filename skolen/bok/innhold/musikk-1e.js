@@ -71,11 +71,11 @@ return [
       { f: stemninger() },
       "**Ingen føler feil.** To kan høre den samme musikken og kjenne hver sin ting. Men det er ofte noe i musikken som hjelper til: Rolig musikk er gjerne langsom og svak. Vill musikk er gjerne rask og sterk.",
       { gjor: "Spill **glad**, **sint**, **trøtt** eller **lur** på strikkharpa eller med fingrene på bordet. De andre gjetter.\n\n**Lytt etter:** Er den rask eller langsom? Sterk eller svak? Lys eller mørk?", navn: "Spill en følelse" },
+      { regel: "Musikk kan trøste, og musikk kan hjelpe deg å gråte ferdig. Er du lei deg lenge, så si det til en voksen du er trygg på.", navn: "Når du er lei deg" },
+      { snakk: "Hvilken musikk vil du ha når du er glad? Når du skal sove? Når du er sint?" },
       { gjor: "Sett på musikk uten ord. Lukk øynene først. La så blyanten gå dit musikken går.\n\nPrøv «Morgenstemning» og «I Dovregubbens hall» av Edvard Grieg. **Lytt etter:** Hvor står sola opp? Hvor begynner trollene å løpe?", navn: "Tegn musikken", f: musikkstrek(), bred: true },
       { eks: "Hva skjer i filmen? Bildene er helt like. Men hør på musikken!", f: film(), los: ["Med **skummel** musikk tror vi at det er noe farlig bak døra.", "Med **morsom** musikk tror vi at noen har gjemt seg for å tulle.", "Musikken forteller oss hva vi skal vente på."] },
       ...sang("maaneskinn", { del: [4, 4], f: natta(), t: "Klokka er tre om natta i Havnegata. Alle sover. Nesten alle.", gjor: "1. Syng langsomt og svakt, som om noen skal sove.\n2. Vugg fra side til side, eller vugg en bamse.\n3. Syng siste linje så svakt at bare bamsen hører det." }),
-      { regel: "Musikk kan trøste, og musikk kan hjelpe deg å gråte ferdig. Er du lei deg lenge, så si det til en voksen du er trygg på.", navn: "Når du er lei deg" },
-      { snakk: "Hvilken musikk vil du ha når du er glad? Når du skal sove? Når du er sint?" }
     ],
     oppg: [
       { grad: 1, sp: "Hvilken musikk passer til bildet? Trekk strek.", svar: "Dette passer for mange: natt og rolig, spøkelse og skummel, fest og glad, uvær og vill. Har du valgt noe annet og kan si hvorfor, er det også riktig.", f: strekark([["🌙", "t@rolig"], ["👻", "t@skummel"], ["🎈", "t@glad"], ["⛈️", "t@vill"]], [2, 0, 3, 1], { h: 350, s: 38 }), bred: true },
