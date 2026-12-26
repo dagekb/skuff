@@ -77,7 +77,7 @@ return [
     { f: roerne(), stor: true, t: "Prøv på gulvet. Trekk på likt!" },
     ...sang("michael_row", { akk: true, forst: true, vers: [1, "Sister, help to trim the boat,\nhallelujah!\nSister, help to trim the boat,\nhallelujah!", "Jordan’s stream is wide and deep,\nhallelujah!\nJordan’s stream is wide and deep,\nhallelujah!"], gjor: "1. Sett dere på gulvet to og to etter hverandre, som i en båt.\n2. Trekk årene på *eneren* i hver takt.\n3. En forsanger synger linja. Alle svarer: «Hallelujah!»\n4. Prøv å ro uten sang. Hvor lenge holder dere takten?", navn: "Slik gjør dere" }),
     "### Frankrike: på brua\nI byen Avignon står det ei gammel steinbru som stopper midt ute i elva. Flommen tok resten for over tre hundre år siden.",
-    ...sang("sur_le_pont", { akk: true, uttale: [["dangs", "dang-sø"], ["angkår", "ang-kå-rø"]], navn: "Slik gjør dere" }),
+    ...sang("sur_le_pont", { akk: true, uttale: true, navn: "Slik gjør dere" }),
     "Den femte havna er Veracruz i Mexico. Den sangen er en dans, og den kommer lenger bak i kapittelet."
   ], oppg: [
     O(1, "Hvor kommer sangene fra? Trekk strek.", pil([["Sakura", "Frankrike"], ["Vem kan segla", "Japan"], ["Michael, Row the Boat", "Åland"], ["Sur le pont d’Avignon", "USA"]], [1, 2, 3, 0], { h: 84 }), "Sakura: Japan. Vem kan segla: Åland. Michael, Row the Boat: USA. Sur le pont d’Avignon: Frankrike."),
