@@ -694,7 +694,7 @@ const verF = kurvene(["gjør at flere hører til", "gjør at noen faller utenfor
 1 # Å kommentere hvor mye eller lite andre spiser # Det er ubehagelig, og bare den som spiser, kjenner om hen er mett. # 2345
 `, { sp: "Hva skjer rundt bordet? Sorter.", en: t => `Rundt bordet skjer dette. Hva fører det til?\n\n**${t}**`, alle: k => `Velg alt som **${k}**.`, hint: "Hvordan ville du hatt det om det var deg?" });
 const verB = trykkene("bordskikk", `
-12 # Trykk på måten som er vanlig blant annet i Kina, Japan og Korea. # pinner # Se etter to tynne redskap. # Spisepinner brukes av mange i Øst-Asia. Bollen kan løftes opp mot munnen.
+12 # Trykk på måten som er vanlig blant annet i Kina, Japan og Korea. # pinner # Se etter to tynne redskap. # Spisepinner brukes av mange i Øst-Asia. I Kina og Japan kan bollen løftes opp mot munnen.
 12 # Trykk på måten der mange spiser fra det samme fatet. # felles # Se etter flere hender. # I Etiopia og Eritrea deler mange en stor injera, og alle spiser fra sin side.
 123 # Mange i India og i flere land i Afrika spiser slik. De vasker hendene først. Trykk. # hender # Hva brukes i stedet for redskap? # Mange bruker høyre hånd. Du kjenner hvor varm maten er, før den når munnen.
 123 # Trykk på måten der ett redskap holder maten fast mens det andre deler. # bestikk # Se etter kniv. # Kniv og gaffel er vanlig blant annet i Europa.

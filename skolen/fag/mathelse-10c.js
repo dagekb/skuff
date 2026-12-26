@@ -695,7 +695,7 @@ lag({
 1 # Drøvtyggere slipper ut metan.
 1 # Det kan bli konflikt med rovdyr.
 1 # Mange av dyrene får også kraftfôr med importerte råvarer.
-1 # Arealet kunne i stedet grodd igjen og lagret karbon i skog.`, hint: "Er det en fordel eller en ulempe for den som bestemmer?" }
+1 # Arealet kunne i stedet grodd igjen og lagret karbon i skog.`, hint: "Er det en fordel eller en ulempe med flere dyr på beite?" }
   ],
   Q: `1 # Hvorfor er humler viktige for maten vår? # De pollinerer frukt og bær # De spiser opp ugresset|De gjødsler jorda|De vanner åkrene # Uten pollinering blir det færre og mindre frukter. # Hva gjør humla i blomsten?
 1 # Hvor kommer det meste av vannet i et vannavtrykk fra? # regn på åker og beite # springen på kjøkkenet|havet|vannflasker på gården # Vannet går med til at plantene skal vokse, også fôret til dyrene. # Hva får gresset til å vokse?
