@@ -10,7 +10,7 @@ const stol = (x, y, s, f) => G(x, y, s, R(-70, -150, 140, 130, f, 26, 3) + R(-84
 const solgloett = () => scene(1000, 580, [
   rekt(0, 0, 1000, 580, "#f7ead7"), rekt(0, 440, 1000, 140, "#c9a27a"), strek("M0 440H1000", S, 2.4),
   havvindu(70, 50, 300, 230, { ute: "#6d7fb5", vann: "#3f5f8f", sno: true }),
-  gran(850, 450, 2.1), ...[[850, 180, "#ffd23f"], [815, 270, "#d8432a"], [885, 290, "#2f6fd0"], [800, 350, "#ffd23f"], [860, 370, "#d8432a"], [905, 372, "#ff8fb3"]].map(([x, y, f]) => C(x, y, 11, f, 2.4)),
+  G(850, 450, 2.1, gran()), ...[[850, 214, "#ffd23f"], [826, 292, "#d8432a"], [876, 300, "#2f6fd0"], [796, 384, "#ffd23f"], [846, 372, "#d8432a"], [902, 392, "#ff8fb3"]].map(([x, y, f]) => C(x, y, 11, f, 2.4)),
   R(440, 60, 250, 70, "#fff", 10, 3), TX(565, 106, "Solgløtt", { s: 40 }),
   stol(250, 520, 1.35, "#5b8f7a"), G(250, 520, 1.45, pp("asta", { sitt: true, munn: "smil", v: [-34, -46], h: [36, -46] })),
   G(445, 560, 1.4, pp("omar", { munn: "o", v: [-44, -62], h: [44, -62] })), G(560, 550, 1.45, pp("mira", { munn: "ler", v: [-40, -50], h: [40, -50] })),
@@ -25,7 +25,7 @@ const lytter = () => scene(1000, 400, [
 ].join(""), "Omar nynner. Asta sitter i stolen med lukkede øyne og holder hånda bak øret");
 const enebaer = () => scene(1000, 430, [
   himmel(1000, 300, "#cfe3f4", "#f2f7fc"), rekt(0, 220, 1000, 210, "#f7fbff"), strek("M0 220Q250 200 500 220T1000 216", "#9fb6cc", 2.4),
-  gran(90, 260, 1), gran(910, 262, 1.1), ...[...Array(26)].map((_, i) => C((i * 137) % 1000, (i * 89) % 200 + 10, 4, "#fff", 1)),
+  G(90, 262, 1, gran()), G(910, 264, 1.1, gran()), ...[...Array(26)].map((_, i) => C((i * 137) % 1000, (i * 89) % 200 + 10, 4, "#fff", 1)),
   G(500, 250, 1, P("M-60 60Q-80 0 -40 -30Q-30 -70 0 -76Q34 -70 44 -30Q80 0 62 60Z", "#3f7f4f", 3) + [[-30, 0], [10, -30], [34, 10], [-10, 30], [20, 40]].map(([x, y]) => C(x, y, 7, "#3f4e80", 2)).join("")),
   ring(["linh", "nils", "una", "omar", "leo", "mira", "maja"], { x: 500, y: 330, a: 330, b: 80, s: 1.05 })
 ].join(""), "Sju barn går i ring rundt en busk i snøen. Omar er med i rullestolen");
