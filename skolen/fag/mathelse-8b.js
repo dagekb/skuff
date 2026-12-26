@@ -46,11 +46,13 @@ const sorter = (l, n, r) => {
   return { type: "sorter", sp: x.sp, kurver: x.k, ting: r.bland(ut).map(t => [t[0], t[1]]), hint: x.hint, losning: x.k.map((k, i) => `**${k}:** ${ut.filter(t => t[1] === i).map(t => t[0]).join(" · ")}`).join("\n") + ut.filter(t => t[2]).slice(0, 2).map(t => "\n" + t[2]).join("") };
 };
 // Oppgaver til en tegning: trykk på delen, delen med spørsmålstegn, eller tallene på tegningen
+// lett: 1 = delene er så lette å kjenne igjen at vi aldri spør etter navnet, bare etter hva de er eller gjør
+// hvor: "Trykk på ruta der maten smaker mest **#**." = egen setning når «Hvor er …?» ikke passer til navnene
 // uten: { trakt: "rest" } = resten teller ikke som en egen del når trakten skal trykkes på (den ligger oppå). ei: { trakt: "rest" } = de to er aldri gale svar for hverandre (merkene kan forveksles)
 const bildeQ = (l, n, r) => {
   const B = r.av(l.filter(x => n >= (x.n ? x.n[0] : 1) && n <= (x.n ? x.n[1] : 5))), L = B.l || (B.l = R(B.d).map(([g, k, navn, om]) => ({ n: +g, k, navn, om }))), mulig = L.filter(d => d.n <= n), nye = mulig.filter(d => d.n >= n - 1), d = r.av(nye.length > 1 ? nye : mulig), har = (m, a, b) => ` ${(m || {})[a] || ""} `.includes(` ${b} `), kryss = (a, b) => har(B.ei, a.k, b.k) || har(B.ei, b.k, a.k), andre = r.trekk(L.filter(y => y !== d && y.n <= n + 1 && !kryss(d, y)), 3), alene = andre.filter((y, i) => !andre.slice(0, i).some(z => kryss(y, z))), blant = L.map(y => y.k).filter(k => !har(B.uten, d.k, k)), o = B.o || {}, los = [{ t: `**${stor1(d.navn)}** ${pkt(d.om)}`, f: F.bilde(B.b, { ...o, navn: [d.k], lys: [d.k] }) }];
-  const slag = velg(r, [[n < 4 ? 3 : 0, "navn"], [n < 5 ? 3 : 1, "spor"], [n > 1 && L.length > 3 && alene.length > 1 ? 2 : 0, "tall"], [n > 1 ? 3 : 0, "ledd"], [n > 2 ? 2.5 : 0, "gjor"]].filter(x => x[0]));
-  if (slag === "navn") return { type: "trykk", sp: `Hvor er **${d.navn}**? Trykk på tegningen.`, bilde: B.b, svar: d.k, blant, o, losning: los };
+  const slag = velg(r, [[n < 4 && !B.lett ? 3 : 0, "navn"], [B.lett ? 0 : n < 5 ? 3 : 1, "spor"], [n > 1 && !B.lett && L.length > 3 && alene.length > 1 ? 2 : 0, "tall"], [n > 1 || B.lett ? 3 : 0, "ledd"], [n > 2 || B.lett ? 2.5 : 0, "gjor"]].filter(x => x[0]));
+  if (slag === "navn") return { type: "trykk", sp: B.hvor ? B.hvor.replace("#", d.navn) : `Hvor er **${d.navn}**? Trykk på tegningen.`, bilde: B.b, svar: d.k, blant, o, losning: los };
   if (slag === "spor") return { type: "valg", sp: B.sp || "Hva heter delen med spørsmålstegnet?", fig: F.bilde(B.b, { ...o, spor: d.k }), svar: d.navn, feil: andre.map(y => y.navn), losning: los };
   if (slag === "tall") { const p = r.bland([d, ...alene]); return { type: "par", sp: "Hvilket navn hører til hvert tall på tegningen?", fig: F.bilde(B.b, { ...o, tall: p.map(y => y.k) }), par: p.map((y, i) => [String(i + 1), y.navn]), losning: [{ t: p.map((y, i) => `**${i + 1}** er ${y.navn}.`).join(" "), f: F.bilde(B.b, { ...o, navn: p.map(y => y.k) }) }] }; }
   if (slag === "ledd") return { type: "trykk", sp: `Trykk på det beskrivelsen passer til:\n\n{lilla:«${pkt(d.om)}»}`, bilde: B.b, svar: d.k, blant, o, losning: los };
@@ -242,7 +244,7 @@ lag({
     { t: "**Gjør dette på kjøkkenet:** Finn to pakker av samme slag, for eksempel to brød eller to typer müsli. Sammenlign fiber, sukkerarter og protein per 100 gram. Hva er den største forskjellen, og kan du finne grunnen i ingredienslista?" }
   ],
   V: { Q: 3.4, I: 1.4, S: 1.4 }, X: [[2.4, 1, 5, naerQ], [.9, 3, 5, jouleQ], [.6, 2, 5, blodSim]],
-  I: [{ b: "kroppogmat", n: [1, 3], sp: "Hvilken del av kroppen peker spørsmålstegnet på?", d: `1 # hjerne # hjernen # Den bruker mest karbohydrat og jobber hele døgnet.
+  I: [{ b: "kroppogmat", lett: 1, n: [1, 3], sp: "Hvilken del av kroppen peker spørsmålstegnet på?", d: `1 # hjerne # hjernen # Den bruker mest karbohydrat og jobber hele døgnet.
 1 # muskler # musklene # De bygges og repareres med protein.
 1 # mage # magen og tarmen # Her er fiber til god hjelp.
 2 # oyne # øynene # De trenger blant annet vitamin A.
@@ -365,12 +367,12 @@ lag({
     { t: "Rådene gjelder **mønsteret over tid**, ikke hvert måltid. En kake i en bursdag ødelegger ingenting, og en gulrot redder ingenting. Tenk på uka, og på hva du kan ha **mer** av.\n\nFolk med sykdom eller allergi kan trenge andre råd, og får dem av helsepersonell." },
     { t: "**Tallerkenmodellen** er rådene i praksis. Halvparten av tallerkenen er grønnsaker, en firedel er korn eller potet, og en firedel er mat med mye protein. Trykk på de tre tallerkenene: Samme modell, tre kjøkken.", f: F.bilde("tallerkener", { utforsk: true }) },
     { t: "**Vann** er den beste tørstedrikken. Still inn ulike drikker, og se hvor mye sukker det er i dem. Sukkeret i juice kommer fra frukten, men virker på tennene omtrent som annet sukker. I melk er det melkesukker, og det er ikke tilsatt.", f: F.sim("sukkerbiter", { drikke: "brus", ml: 500 }) },
-    { t: "**Energidrikk** har mye koffein: omtrent 32 mg i en desiliter, mot 10 i cola. Koffein kan gi hjertebank, uro og dårligere søvn, og kroppen til unge er mer følsom.\n\nHelsedirektoratet sier at barn og unge ikke bør drikke det. Fra **1. januar 2026** er det forbudt å selge det til noen under 16 år.", f: F.soyler([["Cola", 10], ["Energi- drikk", 32]], { over: true }) },
+    { t: "**Energidrikk** har mye koffein: omtrent 32 mg i en desiliter, mot 10 i cola. Koffein kan gi hjertebank, uro og dårligere søvn, og barn og unge tåler mindre enn voksne.\n\nHelsedirektoratet sier at barn og unge ikke bør drikke det. Fra **1. januar 2026** er det forbudt å selge det til noen under 16 år.", f: F.soyler([["Cola", 10], ["Energidrikk", 32]], { over: true }) },
     { t: "Slik ser rådene ut som middag. Tortillaene er korn, bønnene er protein, og resten er grønt.", f: F.oppskrift({ tittel: "Bønnetaco med maissalsa", porsjoner: 4, tid: "30 min", bilde: F.rett("taco"), ting: ["Bønner", [2, "bokser", "svarte bønner eller kidneybønner (400 g)"], [1, "", "løk"], [1, "ss", "rapsolje"], [2, "ts", "malt spisskummen"], [1, "ts", "paprikapulver"], [0.5, "ts", "salt"], "Salsa og tilbehør", [1, "boks", "mais (ca. 300 g)"], [3, "", "tomater"], [1, "", "lime"], [1, "", "lite salathode"], [2, "dl", "yoghurt naturell"], [8, "", "grove tortillaer"]], utstyr: ["stekepanne", "bolle", "dørslag"], steg: ["Skyll bønnene i dørslag, og la dem renne av. Finhakk løken.", "Fres løken blank i oljen. Ha i krydderet, og la det frese i et halvt minutt, så det slipper aromaen.", "Ha i bønnene, saltet og 1 dl vann. Småkok i 10 minutter, og mos noen av bønnene med en gaffel, så blir det kremet.", "Skjær tomatene i terninger. Bland med mais og saften av halve limen.", "Varm tortillaene i tørr panne. Fyll med salat, bønner, salsa og yoghurt, og skvis over resten av limen."], tips: "Bruk maistortilla hvis noen har cøliaki. Sett chilisaus ved siden av, så velger alle styrken selv." }) },
     { t: "**Gjør dette på kjøkkenet:** Ta en middag du liker. Finn **én** ting som gjør at den passer enda bedre med rådene, uten at den mister det du liker ved den. Pizza med halvparten sammalt mel i bunnen og en skål råkost ved siden av er fortsatt pizza." }
   ],
   V: { Q: 3.4, I: 1, S: 1.4 }, X: [[1.3, 2, 5, sukkerQ], [.7, 1, 4, tallSim], [.6, 3, 5, grovSim], [.9, 3, 5, maalQ], [.8, 1, 4, turGront]],
-  I: [{ b: "matsirkel", n: [1, 3], sp: "Hvilken matgruppe viser spørsmålstegnet?", d: `1 # gront # grønnsaker, frukt og bær # Den største gruppen, minst fem porsjoner om dagen.
+  I: [{ b: "matsirkel", lett: 1, n: [1, 3], sp: "Hvilken matgruppe viser spørsmålstegnet?", d: `1 # gront # grønnsaker, frukt og bær # Den største gruppen, minst fem porsjoner om dagen.
 1 # korn # korn og poteter # Gir stivelse, og fiber når det er grovt.
 2 # meieri # melk og ost # En viktig kilde til kalsium og jod.
 2 # protein # fisk, bønner, egg og kjøtt # Gir protein, og her er rådet å velge fisk og belgvekster oftere.
@@ -458,7 +460,7 @@ lag({
 /* ============================== 10. HVEM SIER DET? ============================== */
 // Tenkte kilder: tekst, slag, tittel, hvem, avsender, hensikt, svakhet
 const KILDER = [
-  { t: "Etter tre dager med GrønnRens var jeg et nytt menneske! Bruk koden NORA20 for 20 % avslag.", o: { slag: "post", hvem: "@nora.lever, 48 000 følgere", naar: "2026", tenkt: true }, av: "En influenser som får betalt", hen: "Å selge en vare", svak: "Den bygger på én persons opplevelse, og hun tjener på salget", ok: 0 },
+  { t: "Etter tre dager med GrønnRens var jeg et nytt menneske! Bruk koden NORA20 for 20 % avslag.", o: { slag: "post", hvem: "@nora.lever, 48 000 følgere", naar: "2026", tenkt: true }, av: "En influenser som får betalt", hen: "Å selge en vare", svak: "Den bygger på én persons opplevelse, og avsenderen tjener på salget", ok: 0 },
   { t: "Vi gikk gjennom 45 studier av fullkorn og hjertesykdom. Samlet tyder de på at de som spiser mest fullkorn, blir sjeldnere syke.", o: { slag: "bok", tittel: "Samlet oversikt over forskning", hvem: "forskere ved tre universiteter", naar: "2024", tenkt: true }, av: "Forskere", hen: "Å samle og dele kunnskap", svak: "Den viser en sammenheng, men ikke alene hva som er årsaken", ok: 1 },
   { t: "Kan bacon gjøre deg smartere? Ny studie overrasker forskerne! 12 studenter spiste bacon i en uke …", o: { slag: "nett", tittel: "Klikknytt", hvem: "redaksjonen", adresse: "klikknytt.example", naar: "2026", tenkt: true }, av: "En nettavis som lever av klikk", hen: "Å få mange til å klikke", svak: "Studien har bare tolv deltakere og varte i en uke", ok: 0 },
   { t: "Barn og unge bør ikke drikke energidrikk. Koffein kan gi dårligere søvn, og mange får i seg mer enn de tror.", o: { slag: "nett", tittel: "Råd om energidrikk", hvem: "en offentlig helsemyndighet", naar: "2026", tenkt: true }, av: "En offentlig etat", hen: "Å gi råd som bygger på forskning", svak: "Den er kort og viser ikke selv til alle studiene", ok: 1 },
@@ -489,9 +491,9 @@ const myteQ = (r, n) => { const x = r.av(MYTE), ja = x.s === "stemmer"; return {
 lag({
   id: "mh8-kilder", kap: "Mat og helse", navn: "Hvem sier det?", ikon: "🕵️", om: "Finn avsenderen, formålet og bevisene bak råd om mat.",
   forklar: () => [
-    { t: "Du får opp en video: «Slutt med brød, og du får superkrefter!» Den har 200 000 likerklikk. Betyr det at den er sann?\n\nLikerklikk måler hvor mange som **likte** noe, ikke om det stemmer. For å finne ut det må du stille tre spørsmål.", f: F.reklame({ slagord: "Null brød. Full kraft!", vare: "juice", merke: "GrønnKraft", slag: "post", triks: ["kjent", "glede"] }) },
+    { t: "Du får opp en annonse: «Slutt med brød, og du får superkrefter!» Den har 1204 likerklikk. Betyr det at den er sann?\n\nLikerklikk måler hvor mange som **likte** noe, ikke om det stemmer. For å finne ut det må du stille tre spørsmål.", f: F.reklame({ slagord: "Null brød. Full kraft!", vare: "juice", merke: "GrønnKraft", slag: "post", triks: ["kjent", "glede"] }) },
     { t: "**1. Hvem sier det?** Finn avsenderen. Alle kan kalle seg «kostholdsekspert» eller «ernæringsrådgiver», for de titlene er ikke beskyttet. *Klinisk ernæringsfysiolog* er en beskyttet tittel som krever utdanning og godkjenning.\n\n**2. Hvorfor sier de det?** Tjener de penger på det, vil de ha klikk, eller er det jobben deres å informere?\n\n**3. Hvordan vet de det?** Viser de til forskning, eller bare til en opplevelse?", f: F.flyt(["Hvem?", "Hvorfor?", "Hvordan vet de det?"]) },
-    { t: "Prøv på denne. Hvem er avsenderen? Hva vil hun? Hvordan vet hun det?\n\nHun får betalt, hun vil at du skal kjøpe, og beviset er hennes egen følelse etter tre dager.", f: F.kilde(KILDER[0].t, KILDER[0].o) },
+    { t: "Prøv på denne. Hvem er avsenderen? Hva er målet? Hva er beviset?\n\nDen som skriver, får betalt og vil at du skal kjøpe. Beviset er én persons følelse etter tre dager.", f: F.kilde(KILDER[0].t, KILDER[0].o) },
     { t: "**Bevis har ulik styrke.** En venninnes erfaring er en historie. Én studie er et spor. Når mange studier peker samme vei, begynner vi å vite noe. Slik bygges kunnskap, fra svakt til sterkt:", f: F.tabell([["Bevis", "Hvor sterkt?"], ["«Det virket for meg»", "svakt"], ["Én liten studie", "litt"], ["Én stor, god studie", "bedre"], ["Mange studier samlet", "sterkest"]]) },
     { t: "**Reklame skal merkes.** Ordene «reklame» eller «annonse» skal være lette å se. Det gjelder også når noen har fått varen gratis i bytte mot omtale.\n\nFra **oktober 2025** er det forbudt å reklamere for blant annet godteri, brus og snacks til alle under 18 år, også i sosiale medier og spill. Trykk deg gjennom triksene her, så kjenner du dem igjen senere.", f: F.reklame({ slagord: "Kun i dag: energi for vinnere!", vare: "yoghurt", merke: "Topp", pris: 19, triks: ["hast", "sunn", "skjult"], liten: "Inneholder tilsatt sukker", vis: true }) },
     { t: "**Varselord:** «mirakel», «renser kroppen», «alle bør», «legene vil ikke at du skal vite», «100 % naturlig». God kunnskap er ofte litt kjedeligere: «kan», «tyder på», «i denne gruppen».\n\n**KI** kan forklare godt, men også finne på både fakta og kilder. Be om kilden, åpne den, og se om den finnes og sier det samme." },
@@ -563,7 +565,7 @@ lag({
 1 # Hvilket ord skal stå på et innlegg noen får betalt for? # Reklame # Tips|Elsker|Dagens # Ordene «reklame» og «annonse» er alltid tydelige nok, sier Forbrukertilsynet.
 1 # Hvilke av disse er offentlige kilder om mat? # helsenorge.no|mattilsynet.no # en matblogg|en nettbutikk for kosttilskudd # Offentlige sider er laget for å informere, ikke for å selge.
 1 # Hva er en **påstand**? # Noe som blir sagt å være sant # Noe som er bevist|En vare som er på tilbud|En oppskrift # En påstand kan være sann eller usann. Den må undersøkes.
-2 # En influenser viser fram en proteinbar hun har fått gratis. Hva må hun gjøre? # Merke innlegget tydelig som reklame # Ingenting, hun fikk jo ikke penger~Gratis ting i bytte mot omtale er også reklame.|Skrive «gave» med små bokstaver|Levere baren tilbake # Merket skal synes med en gang du ser innlegget.
+2 # En influenser har fått en proteinbar gratis og viser den fram. Hva er regelen? # Innlegget skal merkes tydelig som reklame # Ingenting kreves når det ikke er betalt med penger~Gratis ting i bytte mot omtale er også reklame.|Det holder med ordet «gave» i liten skrift|Baren må leveres tilbake etterpå # Merket skal synes med en gang du ser innlegget.
 2 # Hvorfor er en nettbutikk som selger vitaminer, en svak kilde om hvor mye vitaminer du trenger? # Den tjener på at du kjøper mer # Den har ikke lov til å ha nettside|Vitaminer finnes ikke|Den er alltid gammel # Sjekk heller helsenorge.no.
 2 # «9 av 10 anbefaler!» Hva bør du spørre om først? # Hvem og hvor mange er spurt? # Hva heter den siste?|Er 9 et heldig tall?|Hvor gammel er reklamen? # Ti ansatte i firmaet er noe helt annet enn tusen tilfeldige.
 2 # Hvilken setning lyder mest som god forskning? # «Resultatene tyder på en liten forskjell» # «Dette er endelig bevist én gang for alle»|«Ekspertene er sjokkert over resultatet»|«Du vil ikke tro hva forskerne fant!» # Forskere er forsiktige med ordene, for de vet at de kan ta feil.
@@ -605,7 +607,7 @@ const stedQ = (r, n) => { const l = r.trekk(STEDER, 4); return n < 3 ? { type: "
 lag({
   id: "mh8-landbruk", kap: "Fra hav og jord", navn: "Norsk landbruk", ikon: "🚜", om: "Hva vi dyrker, hvorfor vi importerer, og hvem som er med fra jord til bord.",
   forklar: () => [
-    { t: "Ta en brødskive med gulost og tomat. Hvor kommer den fra? Osten er nesten sikkert norsk. Tomaten kan være fra Rogaland eller Spania. Og kornet i brødet? Det er oftere importert enn norsk.\n\nHvorfor er det slik?", f: F.rett("brodskiver") },
+    { t: "Ta en brødskive med gulost og tomat. Hvor kommer den fra? Osten er trolig norsk. Tomaten kan være fra Rogaland eller Spania. Og kornet i brødet? Det er oftere importert enn norsk.\n\nHvorfor er det slik?", f: F.rett("brodskiver") },
     { t: "Bare omtrent **3 prosent** av Norge er jordbruksjord. Resten er fjell, skog, vann og myr. Og bare rundt en tredel av jorda har klima og kvalitet som passer til matkorn.\n\nPå mye av resten vokser det **gras**. Det kan ikke vi spise, men det kan kyr, sauer og geiter.", f: F.sektor([["Fjell, skog, vann og annet", 97], ["Jordbruk", 3]]) },
     { t: "Derfor er vi nesten selvforsynte med melk, egg og kjøtt, mens korn og frukt i stor grad kommer utenfra. Til sammen lages omtrent **41 prosent** av maten vår i Norge, målt i energi (2025). Tallet blir omtrent 36 når vi trekker fra importert dyrefôr.", f: F.bilde("selvforsyning") },
     { t: "Mange er med på veien fra åker til brød. Trykk på leddene. Hvert ledd koster penger, og hvert ledd kan gi svinn.", f: F.bilde("kornvei", { utforsk: true }) },
@@ -616,16 +618,16 @@ lag({
     { t: "**Gjør dette på kjøkkenet:** Finn fem råvarer i butikken, og se etter opprinnelsesland. Hvor mange er norske? Prøv å gjøre det i august og igjen i mars, og sammenlign." }
   ],
   V: { Q: 3.2, I: 1.6, S: 1.4 }, X: [[1.7, 1, 5, selvQ], [1, 2, 5, arealQ], [.8, 1, 5, stedQ]],
-  I: [{ b: "kornvei", n: [1, 3], sp: "Hvilket ledd viser ruta med spørsmålstegnet?", d: `1 # aker # åkeren # Kornet sås om våren og vokser hele sommeren.
+  I: [{ b: "kornvei", lett: 1, n: [1, 3], sp: "Hvilket ledd viser ruta med spørsmålstegnet?", d: `1 # aker # åkeren # Kornet sås om våren og vokser hele sommeren.
 2 # tresking # treskingen # Maskinen skiller kornene fra strået.
 1 # molle # mølla # Kornet males og siktes til mel.
 1 # bakeri # bakeriet # Mel blir til deig og brød.
 1 # butikkbrod # butikken # Her velger kundene mellom fint og grovt.
-1 # brodmat # brødskiva # Siste ledd før munnen.` }, { b: "melkvei", n: [1, 4], sp: "Hvilket ledd viser ruta med spørsmålstegnet?", d: `1 # kubeite # kua på beite # Gras blir til melk.
+1 # brodmat # brødskiva # Siste ledd før munnen.` }, { b: "melkvei", lett: 1, n: [1, 4], sp: "Hvilket ledd viser ruta med spørsmålstegnet?", d: `1 # kubeite # kua på beite # Gras blir til melk.
 1 # melking # melkingen # Melka går rett til en kald tank på gården.
 2 # tankbilen # tankbilen # Den frakter melka kald til meieriet.
 2 # meieri # meieriet # Her blir melka pasteurisert og homogenisert.
-2 # butikkmelk # kjøledisken # Her skal det være 4 grader eller kaldere.` }, { b: "kjottvei", n: [2, 5], sp: "Hvilket ledd viser ruta med spørsmålstegnet?", d: `2 # gaarden # gården # Dyra fôres og stelles av bonden.
+2 # butikkmelk # kjøledisken # Her skal det være 4 grader eller kaldere.` }, { b: "kjottvei", lett: 1, n: [2, 5], sp: "Hvilket ledd viser ruta med spørsmålstegnet?", d: `2 # gaarden # gården # Dyra fôres og stelles av bonden.
 2 # dyretransport # transporten # Dyra kjøres, og reglene sier hvor lenge det kan vare.
 2 # slakteri # slakteriet # Veterinærer fra Mattilsynet kontrollerer dyra.
 3 # kjottforedling # foredlingen # Kjøttet skjæres ned og blir til filet, deig og pølser.
@@ -756,7 +758,7 @@ lag({
     { t: "**Gjør dette på kjøkkenet:** Prøv en fisk du sjelden spiser. Sei er mager, billig og god i panna. Se på pakka: Er den fisket eller oppdrettet, og hvor?" }
   ],
   V: { Q: 3.2, I: 1.4, S: 1.4 }, X: [[1.1, 1, 4, brukQ], [1, 2, 5, kvoteQ], [1, 3, 5, eksportQ], [.6, 1, 3, sesQ]],
-  I: [{ b: "fiskevei", n: [1, 3], sp: "Hvilket ledd viser ruta med spørsmålstegnet?", d: `1 # fiskebaat # fiskebåten # Her blir fisken fanget og lagt på is.
+  I: [{ b: "fiskevei", lett: 1, n: [1, 3], sp: "Hvilket ledd viser ruta med spørsmålstegnet?", d: `1 # fiskebaat # fiskebåten # Her blir fisken fanget og lagt på is.
 2 # fiskemottak # fiskemottaket # Fisken veies, og mottaket kjøper den av fiskeren.
 2 # fiskeforedling # foredlingen # Fisken blir skåret til filet.
 2 # kjolebil # kjølebilen # Den holder fisken kald på veien.

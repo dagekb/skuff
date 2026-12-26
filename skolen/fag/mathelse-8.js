@@ -46,11 +46,13 @@ const sorter = (l, n, r) => {
   return { type: "sorter", sp: x.sp, kurver: x.k, ting: r.bland(ut).map(t => [t[0], t[1]]), hint: x.hint, losning: x.k.map((k, i) => `**${k}:** ${ut.filter(t => t[1] === i).map(t => t[0]).join(" · ")}`).join("\n") + ut.filter(t => t[2]).slice(0, 2).map(t => "\n" + t[2]).join("") };
 };
 // Oppgaver til en tegning: trykk på delen, delen med spørsmålstegn, eller tallene på tegningen
+// lett: 1 = delene er så lette å kjenne igjen at vi aldri spør etter navnet, bare etter hva de er eller gjør
+// hvor: "Trykk på ruta der maten smaker mest **#**." = egen setning når «Hvor er …?» ikke passer til navnene
 // uten: { trakt: "rest" } = resten teller ikke som en egen del når trakten skal trykkes på (den ligger oppå). ei: { trakt: "rest" } = de to er aldri gale svar for hverandre (merkene kan forveksles)
 const bildeQ = (l, n, r) => {
   const B = r.av(l.filter(x => n >= (x.n ? x.n[0] : 1) && n <= (x.n ? x.n[1] : 5))), L = B.l || (B.l = R(B.d).map(([g, k, navn, om]) => ({ n: +g, k, navn, om }))), mulig = L.filter(d => d.n <= n), nye = mulig.filter(d => d.n >= n - 1), d = r.av(nye.length > 1 ? nye : mulig), har = (m, a, b) => ` ${(m || {})[a] || ""} `.includes(` ${b} `), kryss = (a, b) => har(B.ei, a.k, b.k) || har(B.ei, b.k, a.k), andre = r.trekk(L.filter(y => y !== d && y.n <= n + 1 && !kryss(d, y)), 3), alene = andre.filter((y, i) => !andre.slice(0, i).some(z => kryss(y, z))), blant = L.map(y => y.k).filter(k => !har(B.uten, d.k, k)), o = B.o || {}, los = [{ t: `**${stor1(d.navn)}** ${pkt(d.om)}`, f: F.bilde(B.b, { ...o, navn: [d.k], lys: [d.k] }) }];
-  const slag = velg(r, [[n < 4 ? 3 : 0, "navn"], [n < 5 ? 3 : 1, "spor"], [n > 1 && L.length > 3 && alene.length > 1 ? 2 : 0, "tall"], [n > 1 ? 3 : 0, "ledd"], [n > 2 ? 2.5 : 0, "gjor"]].filter(x => x[0]));
-  if (slag === "navn") return { type: "trykk", sp: `Hvor er **${d.navn}**? Trykk på tegningen.`, bilde: B.b, svar: d.k, blant, o, losning: los };
+  const slag = velg(r, [[n < 4 && !B.lett ? 3 : 0, "navn"], [B.lett ? 0 : n < 5 ? 3 : 1, "spor"], [n > 1 && !B.lett && L.length > 3 && alene.length > 1 ? 2 : 0, "tall"], [n > 1 || B.lett ? 3 : 0, "ledd"], [n > 2 || B.lett ? 2.5 : 0, "gjor"]].filter(x => x[0]));
+  if (slag === "navn") return { type: "trykk", sp: B.hvor ? B.hvor.replace("#", d.navn) : `Hvor er **${d.navn}**? Trykk på tegningen.`, bilde: B.b, svar: d.k, blant, o, losning: los };
   if (slag === "spor") return { type: "valg", sp: B.sp || "Hva heter delen med spørsmålstegnet?", fig: F.bilde(B.b, { ...o, spor: d.k }), svar: d.navn, feil: andre.map(y => y.navn), losning: los };
   if (slag === "tall") { const p = r.bland([d, ...alene]); return { type: "par", sp: "Hvilket navn hører til hvert tall på tegningen?", fig: F.bilde(B.b, { ...o, tall: p.map(y => y.k) }), par: p.map((y, i) => [String(i + 1), y.navn]), losning: [{ t: p.map((y, i) => `**${i + 1}** er ${y.navn}.`).join(" "), f: F.bilde(B.b, { ...o, navn: p.map(y => y.k) }) }] }; }
   if (slag === "ledd") return { type: "trykk", sp: `Trykk på det beskrivelsen passer til:\n\n{lilla:«${pkt(d.om)}»}`, bilde: B.b, svar: d.k, blant, o, losning: los };
@@ -84,7 +86,7 @@ const planQ = (r, n) => {
   const [navn, a, v, h, f] = r.av(n < 3 ? RETTER.filter(x => !/heving|fårikål/.test(x[0])) : RETTER), T0 = r.av(TIDER), fig = () => figur(f);
   if (n < 3) return { type: "klokke", sp: `Maten skal stå på bordet klokka ${kl(T0)}. **${stor1(navn)}** trenger ${v} minutter ${/laks|lasagne|grønnsaker|kylling/.test(navn) ? "i ovnen" : "på komfyren"}${h ? ` og ${h} minutter hvile etterpå` : ""}. Når må varmen senest være i gang? Still klokka.`, svar: [Math.floor((T0 - v - h) / 60), (T0 - v - h) % 60], steg: 5, fig: fig(), losning: `Regn bakover fra ${kl(T0)}. ${h ? `Først hvilen: ${kl(T0)} − ${h} min = ${kl(T0 - h)}. Så varmen: ${kl(T0 - h)} − ${v} min` : `${kl(T0)} − ${v} min`} = **${kl(T0 - v - h)}**.`, hint: "Begynn med serveringen og gå bakover." };
   const s = T0 - a - v - h;
-  return { type: "valg", sp: `**${stor1(navn)}:** ${a} min forarbeid, ${v} min varme eller venting${h ? ` og ${h} min hvile` : ""}. Maten skal på bordet klokka ${kl(T0)}. Når må du **begynne**?`, svar: "Kl. " + kl(s), feil: [...new Set([s + a, s + h + (h ? 0 : 5), T0 - a, s - 30, s + 30, s + v].filter(x => x !== s && x < T0).map(x => "Kl. " + kl(x)))].slice(0, 5), hvis: { ["Kl. " + kl(s + a)]: "Da rekker du ikke forarbeidet. Det må også med.", ["Kl. " + kl(s + v)]: "Du har glemt tiden maten er i varmen." }, fig: fig(), losning: `${a} + ${v}${h ? ` + ${h}` : ""} = ${a + v + h} minutter til sammen. ${kl(T0)} − ${a + v + h} min = **${kl(s)}**. Legg gjerne på 10 minutter ekstra, så har du noe å gå på.`, hint: "Legg sammen alt som tar tid, og trekk fra klokkeslettet." };
+  return { type: "valg", sp: `**${stor1(navn)}:** ${a} min forarbeid, ${v} min varme eller venting${h ? ` og ${h} min hvile` : ""}. Maten skal på bordet klokka ${kl(T0)}. Når må du **begynne**?`, svar: "Kl. " + kl(s), feil: [...new Set([s + a, T0 - a, s + h + (h ? 0 : 5), s - 30, s + 30, s + v].filter(x => x !== s && x < T0).map(x => "Kl. " + kl(x)))].slice(0, 4), hvis: { ["Kl. " + kl(s + a)]: "Da rekker du ikke forarbeidet. Det må også med.", ["Kl. " + kl(s + v)]: "Du har glemt tiden maten er i varmen." }, fig: fig(), losning: `${a} + ${v}${h ? ` + ${h}` : ""} = ${a + v + h} minutter til sammen. ${kl(T0)} − ${a + v + h} min = **${kl(s)}**. Legg gjerne på 10 minutter ekstra, så har du noe å gå på.`, hint: "Legg sammen alt som tar tid, og trekk fra klokkeslettet." };
 };
 // To ting samtidig: den passive tiden kan brukes til noe annet
 const PASSIV = [["Grytebrødet hever", 60], ["Potetene koker", 20], ["Lasagnen står i ovnen", 40], ["Kyllinglårene steker i ovnen", 50], ["Risen koker under lokk", 20], ["Linsegryta småkoker", 25], ["Pannekakerøra sveller", 30], ["Rotgrønnsakene baker i ovnen", 35]];
@@ -248,8 +250,8 @@ const bakSim = (r, n) => {
 lag({
   id: "mh8-bakterier", kap: "Kjøkkenet som arbeidsplass", navn: "Bakterier og smitteveier", ikon: "🦠", om: "Hva de trenger, hvordan de sprer seg, og hva som stopper dem.",
   forklar: () => [
-    { t: "Risen fra fredagsmiddagen ble stående i kjelen til lørdag. Den ser fin ut og lukter ingenting. Er den trygg?\n\nNei. Noen bakterier i ris tåler koking, og når risen står lunken, kan de lage en gift. **Du kan verken se, lukte eller smake det.** Derfor må vi stole på tid og temperatur, ikke på nesa.", f: F.mat("ris", { b: 130 }) },
-    { t: "Bakterier trenger **næring, vann, varme og tid**. I de beste forholdene deler én bakterie seg i to på rundt 20 minutter. Se hva det blir til når hundre bakterier får stå i fred.", f: F.tabell([["Tid", "Antall"], ["0", "100"], ["1 time", "800"], ["2 timer", "6 400"], ["3 timer", "51 200"], ["4 timer", "409 600"]]) },
+    { t: "Risen fra fredagsmiddagen ble stående i kasserollen til lørdag. Den ser fin ut og lukter ingenting. Er den trygg?\n\nNei. Noen bakterier i ris tåler koking, og når risen står lunken, kan de lage en gift. **Du kan verken se, lukte eller smake det.** Derfor må vi stole på tid og temperatur, ikke på nesa.", f: F.mat("ris", { b: 130 }) },
+    { t: "Bakterier trenger **næring, vann, varme og tid**. Når alt ligger til rette, deler én bakterie seg i to på rundt 20 minutter. Se hva det blir til når hundre bakterier får stå i fred.", f: F.tabell([["Tid", "Antall"], ["0", "100"], ["1 time", "800"], ["2 timer", "6 400"], ["3 timer", "51 200"], ["4 timer", "409 600"]]) },
     { t: "Temperaturen avgjør hvor fort det går. Mellom **8 og 60 °C** er **faresonen**. Trykk på termometeret og se hva som skjer ved hver temperatur.", f: F.bilde("temperaturer", { utforsk: true }) },
     { t: "Prøv modellen. La tiden stå på 6 timer, og sammenlign 4, 20 og 37 grader. Finn også ut hva som skjer over 60.", f: F.sim("matogtid", { temp: 20, timer: 6 }) },
     { t: "Bakterier har ikke bein. Noen må frakte dem. Det kalles en **smittevei**:\n\n**Fra rå mat til ferdig mat**, på kniv, fjøl og hender. Dette er **krysskontaminering**.\n**Fra mennesker**, når den som lager mat, er syk eller har et sår på hånden.\n**Fra jord og vann**, på grønnsaker og bær som ikke er skylt.", f: F.bilde("korshygiene", { utforsk: true }) },
@@ -541,7 +543,7 @@ tynne skiver aubergine med grillmerker # grilling # posjering|småkoking|trekkin
 en klar kraft av grønnsaker # lang småkoking # wok|grilling|fosskoking på full varme # Rolig varme trekker ut smak uten å gjøre krafta grumsete. # k:gryte
 pannekaker # steking i panne # damping|småkoking|trekking # Det tynne laget røre stivner mot den varme bunnen og blir gyllent. # r:pannekaker
 tørkede kikerter som har ligget i vann # lang småkoking # steking i 5 minutter|mikrobølgeovn i 1 minutt|grilling # Kikertene må suge vann og bli møre helt inn. # m:kikerter
-en hel kylling til fire # baking i ovn # wok|posjering i 5 minutter|steking i 5 minutter # Den tykke midten trenger jevn varme lenge nok til 75 grader. # m:kyllinglar
+en hel kylling til fire # baking i ovn # wok|posjering i 5 minutter|steking i 5 minutter # Den tykke midten trenger jevn varme lenge nok til 75 grader. #
 blåskjell # damping # baking i en time|frityrsteking|lang koking # Litt væske og tett lokk: Skjellene åpner seg etter noen minutter. # m:blaskjell`).map(([j, s, f, h, b]) => ({ j, s, f: D(f), h, b }));
 const metQ = (r, n) => { const x = r.av(METODE); return { type: "valg", sp: `Hvilken metode passer best til **${x.j}**?`, fig: figur(x.b), svar: stor1(x.s), feil: x.f.map(stor1), losning: `**${stor1(x.s)}.** ${x.h}`, hint: "Er råvaren tynn eller tykk, mør eller seig? Skal den bli sprø eller myk?" }; };
 const ovnQ = (r, n) => {
@@ -575,7 +577,7 @@ lag({
   I: [{ b: "koking", n: [1, 4], sp: "Hva heter det når vannet ser slik ut?", d: `1 # fosskoke # fosskoking # 100 grader og store bobler. Passer til pasta.
 2 # smaakoke # småkoking # Rundt 95 grader og små bobler. Passer til gryte og suppe.
 2 # trekke # trekking # Rundt 85 grader, vannet koker ikke. Passer til fisk og kjøttkaker.
-3 # posjere # posjering # Rundt 75 grader, vannet rører seg så vidt. Passer til egg uten skall.` }, { b: "varmemetoder", n: [1, 3], sp: "Hvilken varmemetode viser ruta med spørsmålstegn?", d: `1 # koke # koking # Maten ligger i vann på omtrent 100 grader.
+3 # posjere # posjering # Rundt 75 grader, vannet rører seg så vidt. Passer til egg uten skall.` }, { b: "varmemetoder", lett: 1, n: [1, 3], sp: "Hvilken varmemetode viser ruta med spørsmålstegn?", d: `1 # koke # koking # Maten ligger i vann på omtrent 100 grader.
 1 # dampe # damping # Maten ligger over vannet, under lokk.
 1 # steke # steking # Maten ligger i litt fett i en varm, flat panne.
 1 # ovnsbake # baking i ovn # Varm luft er rundt hele maten.
@@ -701,8 +703,8 @@ const grovQ = (r, n) => {
   return { type: "valg", sp: `Et brød har **${tall(s)} g sammalt mel** og **${tall(tot - s)} g siktet mel**. Hva kan det kalles på brødskalaen?`, svar: N[k], feil: N.filter((_, i) => i !== k), losning: `${reg} sammalt. **${N[k]}** er ${["0–25", "26–50", "51–75", "76–100"][k]} %.`, hint: "Regn ut hvor stor del av alt melet som er sammalt. Grensene er 25, 50 og 75 prosent." };
 };
 const heveSim = (r, n) => {
-  const v = r.sjanse(.5), mulig = (o, k, l) => l.filter(x => { const g = SIM.hevedeig.verdi({ ...o, [k]: x }).ganger; return g >= 1.9 && g <= 2.3; });
-  if (v) { const temp = r.av([20, 24, 27, 30, 35]), l = mulig({ temp }, "min", Array.from({ length: 37 }, (_, i) => i * 5)); if (l.length) return { type: "sim", sp: `Deigen står i **${temp} grader**. Hvor lenge må den heve før den er omtrent **dobbelt så stor**? Still inn tiden.`, sim: "hevedeig", vis: ["min"], start: { temp, min: 10 }, maal: { ganger: [1.9, 2.3] }, riktige: { min: r.av(l) }, losning: `I modellen tar det omtrent ${l[0]}${l.length > 1 ? `–${l[l.length - 1]}` : ""} minutter ved ${temp} grader. Er det kaldere, tar det lengre tid. Se på deigen, ikke bare på klokka.`, hint: "Flytt tiden til deigen når streken for dobbelt." }; }
+  const v = r.sjanse(.5), mulig = (o, k, l) => l.filter(x => { const p = { ...o, [k]: x }, g = SIM.hevedeig.verdi(p).ganger; return g >= 1.9 && g <= 2.3 && SIM.hevedeig.les(p)[2][1] === "ferdig hevet"; });
+  if (v) { const temp = r.av([20, 24, 27, 30, 35]), l = mulig({ temp }, "min", Array.from({ length: 37 }, (_, i) => i * 5)); if (l.length) return { type: "sim", sp: `Deigen står i **${temp} grader**. Hvor lenge må den heve før den er omtrent **dobbelt så stor**? Still inn tiden.`, sim: "hevedeig", vis: ["min"], start: { temp, min: 10 }, maal: { ganger: [1.9, 2.3], min: [l[0], l[l.length - 1]] }, riktige: { min: r.av(l) }, losning: `I modellen tar det omtrent ${l[0]}${l.length > 1 ? `–${l[l.length - 1]}` : ""} minutter ved ${temp} grader. Er det kaldere, tar det lengre tid. Se på deigen, ikke bare på klokka.`, hint: "Flytt tiden til deigen når streken for dobbelt." }; }
   const min = r.av([45, 60, 75]), l = mulig({ min }, "temp", Array.from({ length: 61 }, (_, i) => i));
   return { type: "sim", sp: `Du har **${min} minutter** til hevingen. Hvilken temperatur gjør deigen omtrent **dobbelt så stor** på den tiden?`, sim: "hevedeig", vis: ["temp"], start: { temp: r.av([5, 55]), min }, maal: { ganger: [1.9, 2.3] }, riktige: { temp: r.av(l) }, losning: `Lunkent er best. Under 10 grader arbeider gjæren svært sakte, og rundt 50 grader dør den. Her passer det for eksempel med ${l[Math.floor(l.length / 2)]} grader.`, hint: "For kaldt går sakte. For varmt dreper gjæren." };
 };
@@ -737,7 +739,7 @@ lag({
     { t: "**Gjør dette på kjøkkenet:** Ta en liten klump hvetedeig, og elt den under rennende vann. Stivelsen renner bort som hvitt vann, og igjen i hånden har du noe som ligner tyggegummi. Det er gluten.\n\nTest eltingen: Strekk en bit deig tynt mellom fingrene. Kan du nesten se gjennom den uten at den ryker, er den ferdig." }
   ],
   V: { Q: 3, I: 1.8, S: 1.2 }, X: [[1.3, 1, 4, heveQ], [1.5, 3, 5, grovQ], [.9, 2, 5, heveSim], [1.6, 1, 5, deigTall], [1.5, 2, 5, feilQ]],
-  I: [{ b: "deigsteg", n: [1, 2], sp: "Hva heter steget i ruta med spørsmålstegnet?", o: { nr: false }, d: `1 # blande # blandingen # Mel, vann, gjær og salt møtes i bollen.
+  I: [{ b: "deigsteg", lett: 1, n: [1, 2], sp: "Hva heter steget i ruta med spørsmålstegnet?", o: { nr: false }, d: `1 # blande # blandingen # Mel, vann, gjær og salt møtes i bollen.
 1 # elte # eltingen # Gluten bindes sammen til et nett.
 1 # heve # hevingen # Gjæren lager gass, og deigen vokser.
 2 # forme # formingen # Deigen deles og får fasong.
@@ -884,7 +886,7 @@ lag({
     { t: "**Gjør dette på kjøkkenet:** Fyll fem glass med lunkent vann og litt av hver: sukker, salt, sitronsaft, kald, sterk te og soyasaus med mye vann. La noen smake med lukkede øyne og finne grunnsmaken.\n\nLag så to skåler av den samme suppa, og ha noen dråper sitron i den ene. Hvilken liker folk best, og hvorfor?" }
   ],
   V: { Q: 3.2, I: 1.2, S: 1.2, B: 1.2 }, X: [[2.4, 2, 5, justQ], [1.8, 1, 3, smakQ], [1.1, 3, 5, dressQ], [1, 4, 5, testQ]],
-  I: [{ b: "grunnsmaker", n: [1, 2], sp: "Hvilken grunnsmak har mest med maten ved spørsmålstegnet å gjøre?", d: `1 # salt # salt # Finnes i spekemat, fetaost og chips.
+  I: [{ b: "grunnsmaker", n: [1, 2], hvor: "Trykk på ruta der maten smaker mest **#**.", sp: "Hvilken grunnsmak har mest med maten ved spørsmålstegnet å gjøre?", d: `1 # salt # salt # Finnes i spekemat, fetaost og chips.
 1 # sott # søtt # Kommer av sukker i for eksempel honning og moden frukt.
 1 # surt # surt # Kommer av syre, som i sitron og eddik.
 2 # bittert # bittert # Finnes i kakao, kaffe og grapefrukt.

@@ -633,7 +633,7 @@ Object.assign(FIG, {
   i9retter: () => rad(RETTMO.map(([k, n]) => [F.rett(k), n]), 120),
   i9smak: () => F.tabell([["Smaksgiver", "Smaker", "Prøv i"], ["sumak", "surt og friskt", "salat"], ["tahini", "nøtteaktig", "hummus, dressing"], ["harissa", "sterkt og røkt", "suppe, egg"], ["spisskummen", "varmt og jordaktig", "falafel, gryter"], ["mynte", "kjølig", "te, yoghurt"]]),
   i9meze: () => F.tabell([["Meze til 6", "Passer uten"], ["hummus og pita", "melk og egg"], ["tabbouleh", "melk og egg"], ["yoghurt med agurk", "gluten og egg"], ["oliven og dadler", "gluten, melk og egg"]]),
-  i9merke: () => F.vare({ navn: "Hummus", ingr: "KIKERTER 60 %, vann, rapsolje, tahini av SESAMFRØ, sitronsaft, salt, hvitløk", allergener: ["sesam"] })
+  i9merke: () => F.vare({ navn: "Hummus", slag: "beger", bilde: "kikerter", farge: "#8a6a2f", side: "bak", ingredienser: [["kikerter", 60], "vann", "rapsolje", ["sesampasta", 8], "sitronsaft", "salt", "hvitløk"], allergener: ["sesam"] })
 });
 const mezeregn = r => { const o = r.av([["hummus", 2, "bokser kikerter", 4], ["linsesuppe", 4, "dl røde linser", 4], ["shakshuka", 8, "egg", 4], ["chapati til å dyppe med", 8, "brød", 4]]), til = r.av([6, 8, 10, 12, 20]), s = o[1] * til / 4; return regn1(`${stor1(o[0])} til 4 trenger **${o[1]} ${o[2]}**. Hvor mye trengs til **${til}** gjester?`, s, o[2], `Per person: $${o[1]}:4=${tall(o[1] / 4)}$. $${tall(o[1] / 4)}\\cdot${til}=${tall(s)}$ ${o[2]}.`, { hint: "Finn mengden til én person først." }); };
 const mopris = (r, n) => { const b = r.av([9, 12, 15]), t = r.av([6, 8, 10]), a = r.av([5, 7, 9]), sum = 2 * b + t + a, k = r.av([25, 30, 35]), g = 700; return n < 4 ? regn1(`Hjemmelaget hummus: 2 bokser kikerter à **${b} kr**, tahini for **${t} kr** og sitron, hvitløk og olje for **${a} kr**. Hva koster hele porsjonen? (Tenkte priser.)`, sum, "kr", `$2\\cdot${b}+${t}+${a}=${sum}$ kr.`, { hint: "Husk at det er to bokser." }) : regn1(`Hjemmelaget hummus koster **${sum} kr** for **${g} g**. Et beger på 200 g i butikken koster **${k} kr**. Hvor mange kroner **per kilo** er begeret dyrere? Rund av til hele kroner. (Tenkte priser.)`, Math.round(k * 5 - sum / g * 1000), "kr", `Butikk: $${k}\\cdot5=${k * 5}$ kr per kg. Hjemme: $${sum}:0,7\\approx${tall(rund(sum / .7, 1))}$ kr per kg. Forskjell: ca. ${Math.round(k * 5 - sum / g * 1000)} kr.`, { tol: 1, hint: "Gjør begge om til kroner per kilo. 1 kg er fem beger på 200 g." }); };
@@ -765,7 +765,6 @@ const VNAVN = { mais: "mais", potet: "potet", tomat: "tomat", chili: "chili", ka
 const AMLAND = [["MX", "Mexico", "nordamerika", "tortilla av mais og mole", "Rett sør for USA."], ["PE", "Peru", "soramerika", "ceviche og mange hundre typer poteter", "Vest i Sør-Amerika, ved Stillehavet."], ["BR", "Brasil", "soramerika", "feijoada, en gryte med svarte bønner", "Det største landet i Sør-Amerika."], ["ET", "Etiopia", "afrika", "injera av teff", "Øst i Afrika, på Afrikas horn."], ["NG", "Nigeria", "afrika", "jollofris", "Ved Guineabukta i Vest-Afrika."], ["SN", "Senegal", "afrika", "ris med fisk, tomat og grønnsaker", "Helt vest i Afrika, ved Atlanterhavet."], ["KE", "Kenya", "afrika", "ugali, fast grøt av maismel", "Øst i Afrika, ved ekvator."]];
 Object.assign(FIG, {
   n9bytte: () => F.tabell([["Fra Amerika", "Til Amerika"], ["mais og poteter", "hvete og ris"], ["tomat og chili", "sukkerrør og kaffe"], ["kakao og vanilje", "kyr, griser og høner"], ["bønner og peanøtter", "bananer og okra"]]),
-  n9tom: () => F.tidslinje([[1492, "Columbus når Amerika"], [1550, "Tomaten er kjent i Italia"], [1750, "Poteten kommer til Norge"], [1965, "Taco til Stavanger"]]),
   n9retter: () => rad([[F.rett("jollofris"), "Jollof"], [F.rett("injera"), "Injera"], [F.rett("taco"), "Taco"]], 120),
   n9stivelse: () => F.tabell([["Basismat", "Der den er vanlig"], ["mais", "Mexico, Øst-Afrika"], ["kassava", "Brasil, Vest- og Mellom-Afrika"], ["teff", "Etiopia, Eritrea"], ["ris", "Vest-Afrika, Brasil"], ["quinoa", "Andesfjellene"]]),
   n9kilde: () => F.kilde("Mormor sa alltid at jollof uten litt svidd bunn ikke er jollof. Kusina mi i Ghana er uenig om alt annet: risen, krydderet og hvem som lager den best. Vi krangler hver jul, og så spiser vi opp hele gryta.", { slag: "intervju", hvem: "Chidi, 15 år (tenkt person)", tenkt: true })
@@ -888,7 +887,7 @@ lag({
 Potetens hjemsted # Sør-Amerika # Irland|Norge|Kina
 Flatbrød av teff # injera # pita|naan|lefse
 Ris fra Vest-Afrika # jollof # risotto|paella|sushi
-Fast maisgrøt # ugali # polse|tofu|mole
+Fast maisgrøt # ugali # pølse|tofu|mole
 Fisk i limesaft # ceviche # sashimi|lutefisk|rakfisk
 Bønnegryte i Brasil # feijoada # ugali|tagine|borsjtsj
 Deig av kokt mais # masa # mole|teff|malt
@@ -896,5 +895,272 @@ Giftig som rå # kassava # gulrot|eple|agurk
 Kakao vokste først i # Amerika # Europa|Australia|Norge
 Saus med chili og kakao # mole # pesto|remulade|sennep
 `
+});
+
+/* ============================== MIGRASJON ============================== */
+Object.assign(FIG, {
+  m9tid: () => F.tidslinje([[1550, "Tomaten er kjent i Italia"], [1750, "Poteten kommer til Norge"], [1889, "Pizza Margherita"], [1905, "Pizzasted i New York"], [1970, "Pizza i Norge"]]),
+  m9pizza: () => F.kart("verden", { punkt: [["Napoli", 41, 14, "rod", "h"], ["New York", 41, -74, "bla", "v"], ["Oslo", 60, 11, "gronn", "h"]], linje: [{ p: [[41, 14], [37, -8], [38, -40], [41, -74]], farge: "rod" }, { p: [[41, -74], [50, -45], [58, -15], [60, 11]], farge: "bla", stiplet: true }], alt: "Verdenskart med en linje fra Napoli til New York og en stiplet linje videre til Oslo" }),
+  m9hvorfor: () => F.tabell([["Folk flytter fordi …", "Mat som fulgte med"], ["de søker arbeid", "pizza til New York, taco til Stavanger"], ["de flykter fra krig", "nye butikker og spisesteder"], ["de blir tvunget", "okra og ris til Amerika"], ["de handler", "pepper og kanel til Europa"]]),
+  m9taco: () => F.tabell([["", "Mexico", "Norsk fredag"], ["Lefse", "liten, av mais", "stor, av hvete"], ["Fyll", "grillet eller langkokt", "kjøttdeig med krydderblanding"], ["Oppå", "løk, koriander, lime", "mais, agurk, rømme, ost"]]),
+  m9pizzatall: () => F.soyler([["hver fredag", 13], ["minst én gang\ni måneden", 84]], { over: true, enhet: "% av nordmenn som spiste taco (2023)" }),
+  m9brev: () => F.kilde("Vi fikk ikke tak i hvetemelet mamma brukte, så vi byttet med det butikken hadde. Brødet ble annerledes. Første gang gråt hun litt. Nå er det dette brødet jeg savner når jeg er bortreist.", { slag: "intervju", hvem: "Lana, 16 år (tenkt person)", tenkt: true })
+});
+const pizzaregn = (r, n) => { const o = r.hel(1, 3); return o === 1 ? (() => { const a = r.av([[1905, "det første pizzastedet i New York åpnet"], [1889, "pizza Margherita fikk navnet sitt"], [1970, "det første pizzastedet i Norge åpnet"], [1965, "taco kom til Stavanger med oljefolk"]]), b = r.av([2025, 2026]); return regn1(`I **${a[0]}** ${a[1].replace(/^(.*) (åpnet|fikk|kom)/, "$2 $1")}. Hvor mange år var det siden i **${b}**?`, b - a[0], "år", `$${b}-${a[0]}=${b - a[0]}$ år. Mye av det vi kaller tradisjon, er yngre enn vi tror.`, { hint: "Trekk årstallene fra hverandre." }); })() : o === 2 ? regn1("Nordmenn spiser omtrent **50 millioner** frossenpizzaer i året. Norge har omtrent **5,6 millioner** innbyggere. Hvor mange blir det per person? Rund av til hele pizzaer.", 9, "pizzaer", "$50:5,6\\approx8,9$, altså omtrent 9 pizzaer hver.", { hint: "Millionene kan strykes: 50 delt på 5,6." }) : (() => { const p = r.av([100, 200, 500, 1000]); return regn1(`I 2023 spiste **13 %** av nordmenn taco hver fredag. Hvor mange av **${p}** personer svarer det til?`, 13 * p / 100, "personer", `$${p}\\cdot0,13=${tall(13 * p / 100)}$.`, { hint: "Finn 1 % først." }); })(); };
+lag({
+  id: "mh9-migrasjon", kap: "Kjøkken på reise", navn: "Når maten flytter", ikon: "🌯", om: "Hvordan pizza, taco og kebab ble norsk hverdag.",
+  forklar: () => [
+    { t: "Hva er mest norsk: brunost, taco eller frossenpizza? Mye av det vi kaller vårt, har kommet utenfra. Når mennesker flytter, tar de med seg oppskrifter, krydder og minner. **Migrasjon** betyr at folk flytter fra et sted til et annet.", f: figur("m9tid") },
+    { t: "**Hvorfor flytter folk?** For arbeid, kjærlighet, trygghet eller fordi de blir tvunget. Hver grunn har satt spor på tallerkenen.", f: figur("m9hvorfor") },
+    { t: "**Pizza** var billig gatemat for fattige i Napoli. Mer enn fire millioner italienere reiste til USA mellom 1880 og 1920, og pizzaen ble med. Der fikk den mer ost og tykkere bunn, og det var denne utgaven som slo gjennom i Norge i 1970-årene. Pizzaen har altså reist to ganger før den kom hit.", f: figur("m9pizza") },
+    { t: "**Taco** fulgte med amerikanske oljefolk til Stavanger i 1965. Utgaven deres var **tex-mex**, fra grenseområdet mellom Texas og Mexico. Så gjorde nordmenn den til sin egen med agurk, hermetisk mais og rømme. Er den «feil»? Nei, men den er en annen rett enn den i Mexico.", f: figur("m9taco") },
+    { t: "**Mat endrer seg når den flytter.** Tre ting skjer ofte: Man bytter råvarer som ikke finnes, tilpasser smaken til nye gjester, og lager retten i et nytt måltid. Slik ble kebab til hurtigmat i brød i Berlin og Oslo, og sushi fikk laks da nordmenn solgte oppdrettsfisk til Japan i 1980- og 1990-årene." },
+    { t: "**Det gikk også ut fra Norge.** Omtrent 800 000 nordmenn utvandret til Amerika på 1800- og tidlig på 1900-tallet. Der er lefse og lutefisk fortsatt festmat for mange av etterkommerne. Det forteller noe viktig: Når du er langt hjemmefra, kan mat bli den sterkeste tråden tilbake.", f: rad([[F.rett("lefse"), "Lefse"], [F.rett("lutefisk"), "Lutefisk"]], 130) },
+    { t: "**Mat og følelser:** For den som har flyttet, kan en rett være språk, barndom og trøst. Derfor er det sårt når noen rynker på nesa av matpakka. Spør heller: Hva heter det? Hvordan lages det? Smak hvis du får lov.", f: figur("m9brev") },
+    { t: "**Lag noe som har reist:** en taco med norsk fisk, meksikansk lefse og en salat i slekt med coleslaw.", f: F.oppskrift({ tittel: "Fisketaco med eplekål", porsjoner: 4, tid: "25 min", bilde: F.rett("taco"), ting: [[8, "", "små tortillaer"], [500, "g", "fiskekaker eller torskefilet"], [2, "ss", "rapsolje"], "Eplekål", [300, "g", "hodekål"], [1, "", "eple"], [2, "ss", "sitronsaft"], [1, "krm", "salt"], "Saus", [2, "dl", "lettrømme"], [1, "ts", "paprikapulver"]], utstyr: ["stekepanne", "skjærefjøl og kniv"], steg: ["Snitt kålen så tynt du klarer. Riv eplet grovt. Bland med sitronsaft og salt, og klem med hendene til kålen blir myk.", "Rør sammen rømme og paprikapulver.", "Stek fisken i olja, 3–4 minutter på hver side, til den er gjennomvarm. Filet er ferdig når den flaker seg.", "Varm tortillaene i en tørr panne, et halvt minutt på hver side.", "Fyll med kål, fisk og saus, og spis med en gang."], tips: "Uten gluten: Velg maistortilla og torskefilet. Uten fisk: Bruk svarte bønner. Uten melk: Bruk en saus av avokado og sitron." }) }
+  ],
+  Q: `
+1 # Hva betyr **migrasjon**? # At folk flytter til et nytt sted # At maten blir gammel og dårlig|At land bytter penger|En type matlaging uten varme # Folk kan flytte mellom land eller innenfor et land.
+1 # Hvilken by er pizzaen særlig knyttet til? # Napoli # Paris og Lyon|London|Berlin # Der var den billig gatemat.
+1 # Hvor kom taco først til Norge? # Stavanger # Tromsø og Bodø|Lillehammer|Trondheim # Amerikanere i oljebransjen tok den med i 1965.
+1 # Hva er **tex-mex**? # Mat fra grensa mellom Texas og Mexico # En type spill om mat fra USA|Maten som ble spist i Mexico før år 1500|Et norsk krydder # Mye av det vi kjenner som taco i Norge, kommer derfra.
+1 # Hva er en **tradisjon**? # Noe som gjøres igjen og går i arv # Noe som aldri har endret seg|Noe som bare skjer i utlandet|En lov om mat # Tradisjoner kan endre seg, og nye kan bli til på få år.
+1 # Hva betyr **fusion** på en meny? # Matkulturer er blandet med vilje # Maten er tilberedt i et laboratorium|Maten er kald|Alt er laget uten salt # Fisketaco med eplekål er et eksempel.
+1 # Hvilken norsk mat tok utvandrere med til Amerika? # Lefse # Taco og nachos|Kebab|Sushi # Mange av etterkommerne lager fortsatt lefse til jul.
+2 # Omtrent hvor mange nordmenn utvandret til Amerika på 1800- og tidlig på 1900-tallet? # 800 000 # 800|8000|80 millioner # For et lite land var det enormt mange.
+2 # Hva skjedde med pizzaen i USA? # Den fikk mer ost og tykkere bunn # Den ble forbudt som gatemat i New York|Den mistet tomaten|Den ble alltid spist kald # Italienske bakere hadde andre råvarer og nye kunder.
+2 # Hvilke grunner kan folk ha til å flytte? # Arbeid|Krig|Familie # At maten har for mye krydder|Dårlig internett i en time # Noen velger det selv, andre må.
+2 # Når ble kebab vanlig i Oslo? # Fra 1980-årene # Rundt 1880|I 1965|Etter 2015 # Innvandrere fra blant annet Tyrkia og Pakistan åpnet spisesteder.
+2 # Hva bidro Norge med til sushi? # Oppdrettslaks # Risen som brukes i rullene|Tang fra Lofoten|Spisepinner av bjørk # Japanske kokker brukte lite rå laks før norsk oppdrettslaks ble solgt dit.
+2 # Hva skjer ofte med en rett når den flytter? # Råvarer byttes ut # Den forsvinner etter ett år|Den blir alltid billigere|Ingenting kan endres # Man bruker det butikken har, og tilpasser smaken.
+2 # Hvilken plante forandret norsk hverdagsmat på 1700-tallet? # Poteten # Tomaten og paprikaen|Bananen|Risen # Den kom opprinnelig fra Sør-Amerika.
+3 # Hva er den tydeligste forskjellen mellom de to tacoene? # Mexico bruker mais og enkel topping # I Norge brukes aldri kjøtt eller grønt|Mexico bruker rømme og agurk|De er helt like # Begge er god mat, men de er ulike retter med samme navn. # Sammenlign rad for rad. # m9taco
+3 # Hvor mange år gikk det fra pizzastedet i New York til pizza ble servert i Norge? # 65 # 16|81|195 # $1970-1905=65$. # Finn begge årene på linja. # m9tid
+3 # Hva forteller Lana om mat og identitet? # Det nye brødet er blitt en del av henne # Hun liker ikke mat fra butikken|Oppskriften var feil fra starten|Moren sluttet å bake # Først var det et savn, så ble det en ny tradisjon. # Hvilket brød savner hun nå? # m9brev
+3 # Hvor mange av nordmenn spiste taco minst én gang i måneden i 2023? # Mer enn åtte av ti # Omtrent én av ti|Omtrent halvparten|Alle # 84 % er mer enn åtte av ti. # Les den høyeste søylen. # m9pizzatall
+3 # Hvorfor ble taco så populær som fredagsmat i Norge? # Alle kan fylle sin egen # Den tar mange timer å lage|Den var billig fordi mais dyrkes i fjellet|Det står i norsk lov # Rask å lage, lett å dele og enkel å tilpasse. Så tok reklame og vaner over.
+3 # Hvilken grunn til å flytte passer til okra og ris i Amerika? # Folk ble tvunget # Folk søkte bedre lønn|De dro på ferie|De fulgte etter dyrene # Mennesker ble ført over havet som slaver. Kunnskapen deres levde videre i maten. # Les raden der okra står. # m9hvorfor
+3 # Hvorfor finnes det ofte butikker med mat fra mange land i byer? # Folk som bor der, etterspør varene # Byer har egne regler for krydder|Varene kan bare fraktes til byer|Bønder nekter å selge ute på landet # Når mange vil ha koriander, okra eller surdeig, lønner det seg å selge det.
+4 # «Taco er ikke norsk.» Hva er det beste svaret? # Den kom utenfra, men norske vaner er blitt til rundt den # Alt som spises i Norge, er helt norsk fra start|Bare brunost og fisk er lov å kalle mat her|Taco finnes ikke utenfor Norge # Fredagstaco med agurk finnes knapt andre steder. Opphav og vane er to ulike ting.
+4 # Hvorfor kan det være sårende at noen ler av matpakka di? # Mat er knyttet til hjem og familie # Matpakker er alltid hemmelige|Latter gjør maten dårlig|Det er forbudt å ha med mat # Å avvise maten kan føles som å avvise den som har laget den.
+4 # Lefse er mer vanlig ved høytider hos noen i Minnesota enn hos mange i Norge. Hvordan kan det forklares? # De som flyttet, holdt fast på det gamle # Lefse ble funnet opp i Minnesota|Det er forbudt med lefse i Norge|Poteter smaker bedre i Amerika # Langt hjemmefra kan en skikk bli ekstra viktig. Samtidig endret maten seg i Norge.
+4 # Hva er forskjellen på å bli **inspirert av** og å **utnytte** en matkultur? # Om de som eier tradisjonen, får ære og respekt # Om retten smaker godt eller dårlig|Om den serveres på fat eller brett|Om oppskriften har mer enn ti ingredienser # Å si hvor retten er fra, uttale navnet riktig og ikke gjøre narr, er en god start.
+4 # Hvorfor er «den ekte oppskriften» ofte vanskelig å finne? # Retter har mange utgaver og endrer seg # Kokker lyver alltid om hva de gjør|Oppskrifter er hemmelige ved lov|Gamle retter hadde ikke navn # To naboer i Napoli kan være uenige om samme pizza.
+4 # Hva kan mat bety for en som nettopp har flyktet? # Noe kjent i en ny hverdag # Ingenting, for mat er bare energi|At de aldri vil smake noe nytt|At de må åpne restaurant # Å finne det riktige krydderet kan gi litt kontroll og trøst.
+5 # Du skal lage en meny som viser **migrasjon** til Norge gjennom 300 år. Hvilken passer best? # Potetsuppe, pizza og kebab # Tre typer norsk brunost|Rakfisk, flatbrød og kvann|Blåbær, multer og tyttebær # Poteten kom på 1700-tallet, pizza i 1970-årene og kebab i 1980-årene.
+5 # En restaurant kaller retten «nordisk curry». Hvilket spørsmål er mest nyttig? # Hva er hentet fra hvor? # Er curry et forbudt ord i Norge?|Hvor mange stoler har stedet?|Er retten eldre enn 1000 år? # God fusion forteller hvilke tradisjoner den bygger på.
+5 # Om hundre år skal noen skrive om norsk mat i 2026. Hva bør de finne? # Både fårikål, taco og dal # Bare mat som fantes før 1800|Bare mat fra norske gårder|Bare det som sto i reklamen # Matkultur er det folk faktisk lager og deler, både gammelt og nytt.
+`,
+  P: `
+1 # Mye av det vi spiser i Norge, har kommet utenfra. # Norsk mat har alltid vært den samme.
+1 # Pizza var gatemat for fattige i Napoli. # Pizza ble funnet opp i Norge.
+2 # Norsk taco ligner mest på tex-mex. # Norsk taco er den eldste utgaven av taco.
+2 # Retter endrer seg når de flytter. # En rett må være lik overalt for å være god.
+3 # En tradisjon kan være bare noen tiår gammel. # En tradisjon må være minst tusen år gammel.
+4 # Mat kan være en viktig del av hvem man er. # Mat har ingenting med identitet å gjøre.
+5 # Å si hvor en rett kommer fra, viser respekt. # Det spiller ingen rolle hvor en rett kommer fra.
+`,
+  B: `
+1 # migrasjon # at folk flytter til et nytt sted
+1 # utvandrer # en som flytter ut av landet
+1 # innvandrer # en som flytter inn i landet
+1 # tradisjon # noe som gjentas og går i arv
+2 # tex-mex # mat fra grenseområdet mellom USA og Mexico
+2 # fusion # blanding av matkulturer med vilje
+2 # opphav # der noe kommer fra
+3 # identitet # det som gjør deg til deg
+3 # tilpasning # å endre noe så det passer et nytt sted
+4 # diaspora # folk med felles opphav som bor spredt i verden
+`,
+  K: `
+2 # Hvilken vei tok pizzaen til Norge? # Gatemat i Napoli|Italienere utvandrer til USA|Pizzasted i New York|Tykkere bunn og mer ost|Pizza blir populær i Norge # Den italienske utgaven med tynn bunn kom mange steder i Norge først senere.
+4 # Sett hendelsene i riktig rekkefølge. Eldst først. # Potet til Norge|Pizza Margherita får navn|Taco til Stavanger|Kebab blir vanlig i Oslo # 1700-tallet, 1889, 1965 og 1980-årene.
+`,
+  Y: `
+1 # Når folk [flytter|sover|betaler], tar de med seg [mat og minner|været|fjellene].
+2 # Taco kom til [Stavanger|Hamar|Alta] med folk som jobbet med [olje|fisk|skog].
+3 # Retter blir ofte [tilpasset|glemt|forbudt] når råvarene ikke finnes på det nye [stedet|bordet|kartet].
+4 # For den som har flyttet, kan en rett være en tråd til [hjemstedet|butikken|framtida], og derfor er [respekt|fart|pris] viktig.
+5 # En skikk kan leve [lenger|kortere|aldri] hos dem som flyttet, enn på stedet den [kom fra|ble solgt|ble fraktet].
+`,
+  S: [
+    { n: [1, 4], sp: "Når ble maten vanlig i Norge?", k: ["Før 1900", "Etter 1960"], t: `
+0 # Potet
+0 # Flatbrød
+0 # Lutefisk
+0 # Grøt
+0 # Spekemat
+1 # Pizza
+1 # Taco
+1 # Kebab
+1 # Sushi
+1 # Hummus` },
+    { n: [2, 5], sp: "Hva viser setningen?", k: ["Tilpasning", "Å holde på det gamle"], hint: "Er retten endret, eller holdes den lik?", t: `
+0 # Rømme og agurk på tacoen
+0 # Laks i sushien
+0 # Kebab i norsk grovbrød
+0 # Mer ost på pizzaen i USA
+0 # Dal med norske gulrøtter og kålrot
+1 # Lefse til jul i Minnesota
+1 # Injera av teff sendt med posten
+1 # Bestemors kjele fulgte med på flyttelasset
+1 # Samme brød til nyttår i fire generasjoner` }
+  ],
+  X: [
+    [1, 1, 5, pizzaregn],
+    [1.1, 1, 4, (r, n) => { const [k, navn, hva, h] = r.av([["IT", "Italia", "pizza", "Støvelen i Middelhavet."], ["TR", "Tyrkia", "döner kebab", "Lengst øst på kartet, sør for Svartehavet."], ["GR", "Hellas", "gresk salat med feta", "Sør i Europa, med mange øyer."], ["ES", "Spania", "paella", "Den store halvøya i sørvest."], ["PL", "Polen", "pierogi", "Øst for Tyskland."], ["UA", "Ukraina", "borsjtsj", "Et stort land nord for Svartehavet."]]); return { type: "kart", kart: "europa", sp: `Mange spiser **${hva}** i Norge i dag. Trykk på landet retten er knyttet til${n < 3 ? `: **${navn}**` : ""}.`, svar: k, losning: `${stor1(hva)} er knyttet til ${navn}. ${h}`, hint: h }; }],
+    [.9, 2, 5, skaler([{ navn: "Fisketaco", p: 4, ting: [[8, "", "tortillaer"], [500, "g", "fisk"], [300, "g", "hodekål"], [2, "dl", "lettrømme"], [2, "ss", "sitronsaft"]] }])]
+  ],
+  rask: `
+Pizzaens hjemby # Napoli # Paris|Berlin|Madrid
+Taco kom først til # Stavanger # Hamar|Tromsø|Moss
+Å flytte til et nytt sted # migrasjon # tradisjon|fusion|kalori
+Mat fra Texas og Mexico # tex-mex # sushi|meze|tapas
+Blandet matkultur # fusion # sesong|buffé|dessert
+Rotgrønnsak fra Peru # potet # pepperrot|kålrot|bete
+Norsk fisk i sushi # laks # sild|torsk|sei
+Norsk mat i Minnesota # lefse # taco|kebab|dal
+Der noe kommer fra # opphav # avgift|oppvask|utsalg
+Suppe med rødbeter # borsjtsj # gumbo|ramen|pho
+`
+});
+
+/* ============================== HØYTIDER ============================== */
+Object.assign(FIG, {
+  h9regler: () => F.tabell([["Mange som er …", "lar være å spise"], ["muslimer", "svin og alkohol"], ["jøder", "svin og skalldyr, kjøtt sammen med melk"], ["hinduer", "storfe, noen alt kjøtt"], ["ortodokse i fastetid", "kjøtt, egg og melk"]]),
+  h9kal: () => F.tabell([["Høytid", "Når", "Noe som er vanlig"], ["Samefolkets dag", "6. februar", "bidos"], ["Nouruz", "rundt 20. mars", "sju ting på s"], ["Pesach", "mars–april", "matza"], ["Divali", "oktober–november", "lys og søtsaker"], ["Jul", "desember", "ribbe, pinnekjøtt"]]),
+  h9gjester: () => F.tabell([["Gjest", "Må eller vil unngå"], ["Yusuf", "svin, vil ha halal kjøtt"], ["Ella", "gluten (cøliaki)"], ["Priya", "alt kjøtt og fisk"], ["Noah", "melk (allergi)"]]),
+  h9ramadan: () => F.tabell([["År", "Ramadan begynner omtrent"], ["2025", "1. mars"], ["2026", "18. februar"], ["2027", "8. februar"]])
+});
+const GJ9 = { t: ["halal", "kjøttfri", "uten gluten", "uten melk"] };
+const hoytid = (r, n) => {
+  const o = r.hel(1, n < 3 ? 2 : 4);
+  if (o === 1) { const p = r.av([8, 12, 15, 20, 24, 30]), d = r.av([2, 3]); return regn1(`Til iftar regner dere **${d} dadler** per gjest. En pakke har **30 dadler**. Hvor mange pakker må dere kjøpe til **${p}** gjester?`, Math.ceil(p * d / 30), undefined, `$${d}\\cdot${p}=${d * p}$ dadler. ${d * p % 30 ? `$${d * p}:30\\approx${tall(rund(d * p / 30, 1))}$, så dere må runde **opp** til ${Math.ceil(p * d / 30)}.` : `$${d * p}:30=${d * p / 30}$ pakker.`}`, { hint: "Finn hvor mange dadler dere trenger. Kan man kjøpe en halv pakke?" }); }
+  if (o === 2) { const a = r.av([2, 3, 4, 5]); return regn1(`Ramadan begynner omtrent **11 dager tidligere** for hvert år. Omtrent hvor mange dager flytter den seg på **${a} år**?`, 11 * a, "dager", `$11\\cdot${a}=${11 * a}$ dager. Derfor kan ramadan være både om vinteren og om sommeren.`, { hint: "Like mange dager hvert år." }); }
+  if (o === 3) { const T = r.hel(17, 19), m = r.av([0, 10, 20, 30, 40, 50]), L = r.av([35, 40, 50, 65]), t0 = T * 60 + m - L; return { type: "klokke", steg: 5, sp: `Sola går ned klokka **${T}.${String(m).padStart(2, "0")}**, og da skal suppa stå på bordet. Den tar **${L} minutter**. Når må du begynne?`, svar: [Math.floor(t0 / 60), t0 % 60], losning: `Gå ${L} minutter bakover fra ${T}.${String(m).padStart(2, "0")}. Da er klokka ${Math.floor(t0 / 60)}.${String(t0 % 60).padStart(2, "0")}. Legg gjerne til litt ekstra tid.`, hint: L > 60 ? "Gå én time tilbake først, og så resten." : "Gå bakover til hel time først, om det hjelper." }; }
+  const g = r.av([12, 16, 20, 24]), s = 3 * g / 4; return regn1(`Linsesuppa til 4 trenger **3 dl røde linser**, og 1 dl veier **80 g**. Hvor mange **gram** linser trengs til **${g}** gjester?`, s * 80, "g", `$3\\cdot${g / 4}=${s}$ dl. $${s}\\cdot80=${s * 80}$ g.`, { hint: "Hvor mange ganger større blir oppskriften?" });
+};
+lag({
+  id: "mh9-hoytider", kap: "Kjøkken på reise", navn: "Høytider og måltider som samler", ikon: "🪔", om: "Hva maten betyr når folk feirer, og hvordan du inviterer alle.",
+  forklar: () => [
+    { t: "Lukten av noe helt bestemt kan fortelle deg at det er fest. Nesten alle folk har mat som hører til de viktige dagene. Trykk deg rundt på seks bord. De er eksempler. Familier feirer ulikt, og mange feirer ikke i det hele tatt.", f: F.bilde("hoytidsmat", { utforsk: true }) },
+    { t: "**Mat som forteller:** Under **pesach** spiser jøder **matza**, brød uten gjær, til minne om flukten fra Egypt, da det ikke var tid til å la deigen heve. På **nouruz**-bordet, nyttår i blant annet Iran og Afghanistan, står ting som begynner på s, og hver av dem betyr noe: spirer for nytt liv, eple for helse.", f: F.bilde("festnouruz", { utforsk: true }) },
+    { t: "**Faste** er å la være å spise i en periode. I **ramadan** faster mange voksne muslimer fra daggry til solnedgang. Måltidet når sola går ned, heter **iftar** og begynner ofte med dadler og vann. Barn, syke, gravide og reisende trenger ikke faste. Når måneden er over, feires **id al-fitr**.", f: F.bilde("festid", { navn: true }) },
+    { t: "**Divali** er en lysfest for hinduer, sikher og jainer. **Samefolkets dag** 6. februar feires ofte med bidos, og man hilser **Lihkku beivviin** på nordsamisk. I norske hjem spiser omtrent halvparten ribbe på julaften og 40 % pinnekjøtt. I Etiopia feirer ortodokse kristne jul 7. januar.", f: figur("h9kal") },
+    { t: "**Regler for mat** kan være en del av troen, og folk følger dem ulikt. Du trenger ikke kunne alle. Du trenger å spørre: «Er det noe du ikke spiser?» Det spørsmålet dekker religion, allergi og smak, og ingen må forklare hvorfor.", f: figur("h9regler") },
+    { t: "**Ett bord for alle:** Lag grunnretten så flest mulig kan spise den, og sett resten ved siden av. Ris, linser, grønnsaker og frukt passer for nesten alle. Husk egne skjeer og rene fjøler for allergi, og skriv lapper.", f: figur("h9gjester") },
+    { t: "**Måter å spise på:** Med bestikk, spisepinner eller hendene, fra eget eller felles fat. Ingen måte er finere enn en annen. Er du gjest, så se hva verten gjør. Er du vert, så vis med et smil.", f: F.bilde("bordskikk", { utforsk: true }) },
+    { t: "**Lag en suppe som samler.** Rød linsesuppe er vanlig til iftar i mange land, og den er uten kjøtt, melk, egg og gluten.", f: F.oppskrift({ tittel: "Rød linsesuppe", porsjoner: 4, tid: "35 min", bilde: F.rett("suppe"), ting: [[3, "dl", "røde linser"], [1, "", "løk"], [2, "", "gulrøtter"], [2, "fedd", "hvitløk"], [2, "ss", "olje"], [2, "ss", "tomatpuré"], [2, "ts", "spisskummen"], [12, "dl", "vann"], [1.5, "ts", "salt"], [1, "", "sitron"]], utstyr: ["stor kasserolle", "stavmikser"], steg: ["Skyll linsene til vannet er klart.", "Hakk løk, gulrot og hvitløk. Fres dem i olja i 5 minutter.", "Ha i tomatpuré og spisskummen, og rør i 1 minutt.", "Tilsett linser og vann. Kok opp, og la suppa småkoke i 20 minutter.", "Kjør den glatt. Smak til med salt og saft av halve sitronen.", "Server med resten av sitronen i båter."], tips: "Blir den for tykk, spe med litt vann. Server brød ved siden av, både med og uten gluten." }) }
+  ],
+  Q: `
+1 # Hva er **iftar**? # Måltidet når dagens faste er over # Bønnen som leses når sola står opp|En søt kake med nøtter til bursdag|En type brød uten gjær # Mange begynner med dadler og vann.
+1 # Når er samefolkets dag? # 6. februar # 17. mai|24. desember|1. januar # Dagen markerer det første samiske landsmøtet i Trondheim i 1917.
+1 # Hva er vanlig å spise på samefolkets dag? # Bidos # Pinnekjøtt og kålrot|Matza|Samosa # Det er en gryte eller suppe med reinkjøtt, potet og gulrot.
+1 # Hva er **matza**? # Brød uten gjær # Søt drikk av dadler|En rett av lam og ris|Kake med sju lag # Det spises under pesach, den jødiske påsken.
+1 # Hva er **divali** kjent for? # Lys og søtsaker # Faste i en hel måned uten mat|Malte egg og påskelam|Fisk på julaften # Det feires av hinduer, sikher og jainer i oktober eller november.
+1 # Hva er **id al-fitr**? # Festen når ramadan er over # Den første dagen i ramadan|Det jødiske nyttåret|En samisk festdag i februar # Den feires med fine klær, besøk og ofte søt mat.
+1 # Hvilket spørsmål er best å stille en gjest? # Er det noe du ikke spiser? # Hvorfor er du så kresen på mat?|Hvilken religion har familien din?|Kan du ikke bare smake? # Da får du vite det du trenger, uten at gjesten må forklare seg.
+2 # Hvem trenger ikke å faste i ramadan? # Barn|Syke|Gravide # Alle over 18|De som bor i Norge # Mange barn prøver litt likevel, for eksempel en halv dag, fordi de har lyst.
+2 # Hvorfor flytter ramadan seg i vår kalender? # Den følger måneåret # Den følger skolens ferier i hvert land|Den følger været og avlingene|Noen trekker lodd om datoen # Et måneår er omtrent 11 dager kortere enn et solår.
+2 # Hva betyr **halal**? # Tillatt etter islam # Matretter fra Tyrkia|Kjøtt uten salt|Mat for barn # Svin og alkohol er ikke halal. Kjøtt skal være slaktet på en bestemt måte.
+2 # Hva kan ikke serveres i samme måltid etter **kosher**-reglene? # Kjøtt og melk # Fisk og ris|Brød og salt|Eple og honning # Mange har derfor egne kjeler og tallerkener til kjøtt og melk.
+2 # Hvor vanlig er ribbe på julaften i Norge? # Omtrent halvparten spiser det # Nesten ingen spiser det i dag|Alle spiser det, etter en gammel lov|Omtrent én av hundre # Omtrent 40 % spiser pinnekjøtt. Andre spiser fisk, kalkun, nøttestek eller noe annet.
+2 # Hva står på **nouruz**-bordet? # Sju ting på s # Sju slag julekaker med smør|Bare usyret brød og vann|Lutefisk og ertestuing # Navnene begynner på s på persisk, som sib (eple) og sir (hvitløk).
+2 # Hva spiser ortodokse kristne som følger fasten **ikke**? # Kjøtt|Egg|Melk # Brød|Bønner # I Etiopia finnes det derfor mange gode retter uten dyreprodukter.
+3 # Hvilken grunnrett passer for alle fire gjestene? # Ris med linser og grønnsaker # Lasagne med svinekjøttdeig og ost|Kyllinggryte med fløte og brød|Fiskegrateng med makaroni # Uten kjøtt, gluten og melk. Den må lages i rene kjeler. # Gå gjennom gjestene én for én. # h9gjester
+3 # Hvilken høytid i tabellen har **fast dato** hvert år? # Samefolkets dag # Både pesach og divali|Nouruz|Ingen av dem # Den er 6. februar. Jul har også fast dato, men her står bare måneden. # Hvor står det en bestemt dag? # h9kal
+3 # Omtrent når begynner ramadan i 2028, hvis mønsteret fortsetter? # Sent i januar # Tidlig i mars|Midt i april|Sent i desember # 8. februar minus 11 dager er omtrent 28. januar. Den nøyaktige datoen følger månen. # Hvor mange dager flytter den seg hvert år? # h9ramadan
+3 # En jødisk venn kommer på middag. Hvilken rett er det tryggest å foreslå? # Ovnsbakt laks med poteter # Reker med hvitløk og brød|Skinke med potetsalat|Kjøttkaker i fløtesaus # Laks har finner og skjell. Spør likevel, for noen trenger egne kjeler. # Finn det som ikke bryter noen av punktene. # h9regler
+3 # Hvorfor er linsesuppe et lurt valg til en stor iftar? # Den kan lages klar og passer mange # Den må stå kald i to dager først|Linser er forbudt ellers i året|Den metter ikke, så alle går tidlig # Suppa er rimelig, gir væske og er lett å varme når sola går ned.
+3 # Du spiser hos noen som spiser med hendene. Hva er lurt? # Vaske hendene og se hva verten gjør # Si at du bare kan spise med gaffel|Spise med begge hendene i fatet|Vente til alle andre har gått # Mange steder brukes bare høyre hånd. Spør du vennlig, får du hjelp.
+3 # Hvorfor er brødet flatt ved pesach? # Det er uten gjær # Det er stekt under en stein|Det er laget av poteter|Det er kjevlet to ganger # Det minner om flukten fra Egypt, da deigen ikke fikk tid til å heve.
+4 # Hva har mange høytider til felles, på tvers av religion? # Mat som deles, og noe man minnes # Den samme datoen hvert eneste år|De samme rettene i alle land|At man alltid skal faste etterpå # Fellesskap, minner og gjestfrihet går igjen, selv om rettene er ulike.
+4 # Kjøttet på **id al-adha** deles ofte i tre. Hva sier det om høytiden? # Å dele med andre er viktig # Kjøttet er for tungt å bære hjem|Man spiser tre måltider den dagen|Tre personer må lage maten # En del går til familien, en del til slekt og venner og en del til dem som trenger det.
+4 # Hvorfor er det upresist å si «muslimer spiser biryani til id»? # Skikkene er ulike fra land til land # Biryani er alltid laget av svinekjøtt|Id feires uten noe mat i det hele tatt|Ingen vet hva biryani er # Biryani er vanlig i Sør-Asia. I Tyrkia, Marokko eller Bosnia står noe annet på bordet.
+4 # Familien din har alltid ribbe, men i år kommer en som ikke spiser svin. Hva er en god løsning? # Ribba og en rett til på bordet # Be gjesten ta med matpakke hjemmefra|Si at det er kylling|Avlyse hele middagen # Tradisjonen kan leve videre samtidig som alle er med. Husk egne skjeer og fat.
+4 # Hvorfor lager mange minoriteter ekstra mye tradisjonsmat ved høytider? # Det holder språk og historie levende # Det er påbudt for alle som har flyttet|Maten kan ikke lages andre dager|De har bare råvarer den dagen # Sammen med maten følger ord, sanger og fortellinger til de yngste.
+5 # Klassen skal ha festmåltid med mat fra elevenes høytider. Hva er viktigst å avklare først? # Allergier og hva folk ikke spiser # Hvem som har den fineste høytiden|Hvilken farge duken skal ha|Om alle kan kle seg likt # Sikkerhet først, så hva hver enkelt har lyst til å vise. Ingen skal måtte representere en hel religion.
+5 # Noen spør en medelev: «Hvorfor spiser dere sånt?» Hva er en bedre måte å spørre på? # Hva betyr den retten for deg? # Er ikke det ganske rart, egentlig?|Må du gjøre det foreldrene sier?|Hva spiser alle fra landet ditt? # Spør om personen, ikke om en hel gruppe. Det er også greit å ikke ville svare.
+5 # Du skal pynte et bord til flere høytider på en gang. Hva er en god tanke? # La dem det gjelder, være med og bestemme # Blande alle symbolene i ett stort fat|Velge pynten som ser mest eksotisk ut|Bruke bare det du kjenner fra før # Symboler kan være hellige for noen. Den som kjenner dem, vet hva som passer hvor.
+`,
+  P: `
+1 # Folk innen samme religion kan feire ulikt. # Alle i en religion spiser det samme til fest.
+1 # Iftar er måltidet etter solnedgang i ramadan. # I ramadan spiser ingen noe på en hel måned.
+2 # Barn trenger ikke å faste i ramadan. # Alle muslimer må faste, også små barn.
+2 # Ramadan flytter seg omtrent 11 dager hvert år. # Ramadan er alltid i samme måned hos oss.
+3 # Å spise med hendene er god bordskikk mange steder. # Å spise uten bestikk er alltid uhøflig.
+4 # Du kan spørre hva noen ikke spiser, uten å spørre hvorfor. # Gjester bør forklare grunnen når de ikke vil ha noe.
+5 # En tradisjon kan få en rett til på bordet og fortsatt være en tradisjon. # Endrer du én rett, er tradisjonen ødelagt.
+`,
+  B: `
+1 # faste # å la være å spise i en periode
+1 # iftar # måltidet som avslutter dagens faste
+1 # høytid # dager som er viktige i en religion eller kultur
+2 # matza # brød uten gjær
+2 # halal # tillatt etter islam
+2 # kosher # tillatt etter jødiske matregler
+2 # bidos # samisk festmat med reinkjøtt
+3 # nouruz # nyttår ved vårjevndøgn, blant annet i Iran
+3 # diya # liten lampe som tennes til divali
+3 # gjestfrihet # å ta godt imot dem som kommer
+4 # symbol # noe som står for noe annet
+`,
+  K: `
+2 # Hvordan foregår en vanlig dag i ramadan for en som faster? # Et måltid før daggry|Skole eller jobb uten mat og drikke|Sola går ned|Dadler og vann|Middag sammen med andre # Måltidet før daggry kalles ofte suhoor.
+4 # Du skal invitere åtte gjester. Hva gjør du, i riktig rekkefølge? # Spør hva gjestene ikke spiser|Velg en grunnrett flest kan spise|Skriv handleliste og tidsplan|Lag allergimaten først med rent utstyr|Sett fram med lapper # Allergimaten først, så kommer det ikke spor fra resten.
+`,
+  Y: `
+1 # I ramadan faster mange fra [daggry|midnatt|middag] til [solnedgang|lunsj|neste dag].
+2 # Under pesach spises [matza|biryani|bidos], som er brød uten [gjær|vann|mel].
+3 # På nordsamisk hilser man [Lihkku beivviin|Id mubarak|Shalom] på samefolkets dag, den 6. [februar|mai|desember].
+4 # Lag [grunnretten|desserten|drikken] så flest kan spise den, og bruk [egne skjeer|samme skje|én kniv] til allergimat.
+5 # Spør om hva retten betyr for [personen|landet|religionen], så slipper ingen å svare for en hel [gruppe|familie|by].
+`,
+  S: [
+    { n: [1, 5], sp: "Hvilken høytid hører maten mest til?", k: ["Jul i Norge", "Id", "Divali"], hint: "Tenk på bordene du så på.", t: `
+0 # Ribbe
+0 # Pinnekjøtt
+0 # Lutefisk
+0 # Pepperkaker
+1 # Maamoul # Småkaker med dadler eller nøtter.
+1 # Baklava
+1 # Dadler og te
+2 # Laddu # Søte kuler, ofte av kikertmel.
+2 # Barfi # Søtt konfekt av melk.
+2 # Samosa` },
+    { n: [2, 5], sp: "Kan retten serveres til en som verken spiser kjøtt eller fisk?", k: ["Ja", "Nei"], t: `
+0 # Rød linsesuppe
+0 # Matza
+0 # Hummus
+0 # Risgrøt
+0 # Fylte dadler
+1 # Bidos
+1 # Lutefisk
+1 # Pinnekjøtt
+1 # Biryani med kylling
+1 # Kjøttsuppe` }
+  ],
+  I: [
+    { b: "hoytidsmat", n: [1, 3], sp: "Hvilken høytid er merket?", finn: "Trykk på maten til", d: `
+1 # jul # jul # feires av kristne i desember, og av mange andre som en familiefest
+1 # id # id # feires når ramadan er over
+1 # diwali # divali # er lysfesten til hinduer, sikher og jainer
+1 # same # samefolkets dag # feires 6. februar
+2 # nouruz # nouruz # er nyttår rundt 20. mars` },
+    { b: "festid", n: [2, 5], sp: "Hva er merket på id-bordet?", finn: "Finn på id-bordet:", d: `
+2 # dadler # dadler # er ofte det første man spiser når fasten er over
+2 # biryani # biryani # er krydret ris, særlig vanlig i Sør-Asia
+2 # baklava # baklava # er tynne deiglag med nøtter og sirup
+3 # maamoul # maamoul # er småkaker med dadler eller nøtter inni` },
+    { b: "festnouruz", n: [3, 5], sp: "Hva er merket på nouruz-bordet?", finn: "Finn på nouruz-bordet:", d: `
+3 # sabzeh # sabzeh # er spirer og står for nytt liv
+3 # sib # sib # er eple og står for helse og skjønnhet
+3 # sir # sir # er hvitløk
+3 # serkeh # serkeh # er eddik` }
+  ],
+  X: [
+    [1.5, 1, 5, hoytid],
+    [.8, 2, 5, skaler([{ navn: "Rød linsesuppe", p: 4, ting: [[3, "dl", "røde linser"], [12, "dl", "vann"], [2, "", "gulrøtter"], [2, "ss", "tomatpuré"], [1, "", "sitron"]] }])]
+  ]
 });
 }

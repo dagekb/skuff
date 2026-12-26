@@ -314,7 +314,7 @@ const KONTR = R(`
 345 # Smoothie i skål # Skiver av fast eple og nøtter eller frø # Mer frossen most mango|Glatt yoghurt|En flat klatt honning på toppen # Smoothien er glatt. Eple og frø må tygges.
 345 # Ovnsbakt laks # Lettkokte, sprø sukkererter # Mykkokte gulrøtter og potetmos|Rømmesaus|Potetmos # Laksen er mør. Sukkererter gir knekk.
 345 # Sprø taco med hardt skjell # Kremet guacamole # Mais som er ristet hard|Knuste tortillachips|Rå, tykke løkringer med tørt krydder # Skjellet knaser. Guacamolen er myk og binder alt sammen.
-45 # Seig, tørket frukt på et fat # Kremet kesam # Karamell|Mer tørket frukt av en annen farge|Lakris # Kesamen er myk, så ikke alt må tygges like lenge.
+45 # Seig, tørket frukt på et fat # Kremet yoghurt # Karamell|Mer tørket frukt av en annen farge|Lakris # Yoghurten er myk, så ikke alt må tygges like lenge.
 `);
 const tekstKo = (n, r) => { const [, rett, sv, f, h] = r.av(KONTR.filter(x => x[0].includes(n))); return { type: "valg", sp: `**${rett}** trenger mer kontrast i munnen. Hva gir størst forskjell i tekstur?`, svar: sv, feil: D(f), hint: "Finn først ut om retten er myk eller sprø. Kontrast er det motsatte.", losning: h }; };
 const tekstQ = lesQ(`

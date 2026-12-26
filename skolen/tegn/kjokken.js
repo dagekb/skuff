@@ -307,7 +307,7 @@ const ruter = (id, navn, kol, ph, liste, { nr = false, linjer = 1, bunn = "" } =
   const pw = (384 - 9 * (kol - 1)) / kol, dy = ph + 14 + linjer * 16, rader = Math.ceil(liste.length / kol), rest = liste.length % kol, pos = i => { const r = Math.floor(i / kol), n = r === rader - 1 && rest ? rest : kol, m = (390 - n * pw - (n - 1) * 9) / 2; return [m + (i % kol) * (pw + 9), 4 + r * dy]; };
   STEG[id] = { navn, pw, ph, liste };
   return bilde(id, {
-    navn, b: 390, h: 4 + rader * dy + 2, bunn,
+    navn, b: 390, h: 4 + rader * dy + 2, bunn, ute: !bunn, // navnene står under rutene, i sidens egen tekstfarge
     deler: Object.fromEntries(liste.map(([k, n, f, , , , m], i) => { const [x, y] = pos(i); return [k, [n, [r1(x + pw / 2), y + ph - 5], [r1(x + pw / 2), y + ph + 20, "middle"], f, [r1(x + (m ? m[0] : pw / 2)), r1(y + (m ? m[1] : ph / 2))]]]; })),
     tegn: (h, o) => liste.map(([k, , , [f, kk], t], i) => { const [x, y] = pos(i); return h.d(k, rute(h, x, y, pw, ph, f, kk, t(h, pw, ph)) + (nr && o.nr !== false ? nummer(x + 15, y + 15, i + 1) : "")); }).join("")
   });

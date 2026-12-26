@@ -79,7 +79,7 @@ const HVEM = ["Amina", "Jonas", "Thea", "Yusuf", "Linh", "Mateo", "Ines", "Aksel
 const DUELL = [
   { hva: "yoghurt", l: [["Bærdrøm", 12, .5, .1, 3.4, 12, 150], ["Kvitskål", 4, 0, .1, 3.8, 28, 500], ["Skogskål", 9, 1, .1, 3.5, 42, 600]] },
   { hva: "frokostblanding", l: [["Sjokosnurr", 28, 5, .6, 7, 45, 375], ["Havregull", 18, 8, .5, 10, 48, 500], ["Kornglans", 9, 10, .3, 11, 39, 750]] },
-  { hva: "brød", l: [["Solskiva", 2, 7, 1, 9, 36, 750], ["Lysskorpa", 4, 3, 1.2, 8, 24, 500], ["Kjerneknask", 1, 9, .9, 10, 45, 900]] },
+  { hva: "brød", l: [["Solskiva", 2, 7, 1, 9, 36, 750], ["Lysskorpa", 4, 3, 1.2, 8, 22, 500], ["Kjerneknask", 1, 9, .9, 10, 45, 900]] },
   { hva: "knekkebrød", l: [["Frøfine", 1.5, 16, 1.3, 14, 34, 200], ["Rugrask", 2, 14, 1, 10, 25, 250], ["Hveteblid", 5, 5, 1.6, 11, 18, 200]] }
 ];
 const EGENSK = [["sukkerarter", 1, "minst", "lite"], ["fiber", 2, "mest", "mye"], ["salt", 3, "minst", "lite"], ["protein", 4, "mest", "mye"]];
@@ -94,7 +94,7 @@ const duellQ = (r, n) => {
 const kiloQ = (r, n) => {
   const g = r.av(DUELL), l = n < 4 ? r.trekk(g.l, 2) : g.l, kp = v => v[5] / v[6] * 1000, fig = F.tabell([[stor1(g.hva), "Pris", "Pakke"], ...l.map(v => [v[0], kr(v[5]), v[6] + " g"])]), bil = l.slice().sort((a, b) => kp(a) - kp(b))[0], enk = l.filter(v => Number.isInteger(kp(v)));
   if (enk.length && r.sjanse(.5)) { const v = r.av(enk); return { type: "tall", sp: `Hva er **kiloprisen** på ${v[0]}?`, fig, svar: kp(v), enhet: "kr", losning: `${v[6]} g er ${tall(v[6] / 1000)} kg. ${v[5]} : ${tall(v[6] / 1000)} = **${tall(kp(v))} kr per kg**. Du kan også finne hva 100 g koster (${tall(kp(v) / 10)} kr), og gange med 10.`, hint: "Hvor mange ganger må du ha pakka for å få 1000 g?" }; }
-  return { type: "valg", sp: `Hvilken vare er **billigst per kilo**?`, fig, valg: l.map(v => v[0]).concat(l.length < 3 ? ["De er like dyre"] : []), svar: bil[0], losning: l.map(v => `${v[0]}: ${v[5]} : ${tall(v[6] / 1000)} ≈ ${tall(Math.round(kp(v)))} kr per kg`).join("\n"), hint: "Regn om begge til pris for 1 kg, eller finn prisen for 100 g." };
+  return { type: "valg", sp: `Hvilken vare er **billigst per kilo**?`, fig, valg: l.map(v => v[0]).concat(l.length < 3 ? ["De er like dyre"] : []), svar: bil[0], losning: l.map(v => `${v[0]}: ${v[5]} : ${tall(v[6] / 1000)} ${Number.isInteger(+kp(v).toFixed(6)) ? "=" : "≈"} ${tall(Math.round(kp(v)))} kr per kg`).join("\n"), hint: `Regn om ${l.length > 2 ? "alle" : "begge"} til pris for 1 kg, eller finn prisen for 100 g.` };
 };
 /* Porsjon mot 100 g */
 const porQ = (r, n) => {
@@ -111,7 +111,7 @@ FIG.okomerke = () => F.merke("okologisk", { b: 120 });
 FIG.ark = () => F.tabell([["", "A", "B", "C"], ["1", "Vare", "Pris (kr)", "Vekt (kg)"], ["2", "Ris 1", "30", "1"], ["3", "Ris 2", "25", "0,5"]]);
 FIG.soktreff = () => F.tabell([["Treff", "Hvem står bak?"], ["1", "Annonse fra en yoghurtfabrikk"], ["2", "Matvaretabellen (Mattilsynet)"], ["3", "En blogg som selger pulver"]]);
 lag({
-  id: "mh6-sammenligne", kap: "Les på pakka", navn: "Sammenlign varer på nettet", ikon: "⚖️", om: "Finn tall du kan stole på, og sammenlign to varer rettferdig.",
+  id: "mh6-sammenligne", kap: "Pakker og reklame", navn: "Sammenlign varer på nettet", ikon: "⚖️", om: "Finn tall du kan stole på, og sammenlign to varer rettferdig.",
   forklar: () => [
     { t: "Tre yoghurter står i hylla. Den ene roper «Full av bær!», den andre heter bare «Naturell», og den tredje har et fint bilde av en skog. Hvilken passer best for deg? Det kan du finne ut på fem minutter med en telefon eller en PC.", f: duellTab(DUELL[0], DUELL[0].l, [0, 3]) },
     { t: "Regel 1: **Sammenlign varer av samme slag.** Yoghurt med yoghurt, brød med brød. Regel 2: **Bruk per 100 g.** Noen pakker skriver tall for en liten porsjon, og da ser tallet lite ut.\n\n«4 g sukker per porsjon på 20 g» er det samme som **20 g per 100 g**.", f: F.tabell([["", "Per porsjon", "Per 100 g"], ["Müsli A", "4 g (av 20 g)", "20 g"], ["Müsli B", "–", "15 g"]]) },
@@ -214,7 +214,7 @@ FIG.reklsunn = () => F.reklame({ slagord: "Sprøtt til frokost!", vare: "frokost
 FIG.reklhast = () => F.reklame({ slagord: "Hør det knase!", vare: "chips", merke: "Knusk", pris: 19, triks: ["hast"], farge: "#c8602b" });
 FIG.butikk = () => F.bilde("butikken", { navn: true });
 lag({
-  id: "mh6-triks", kap: "Les på pakka", navn: "Gjennomskue reklamen", ikon: "🎯", om: "Triksene i reklame, butikker og videoer, og reglene som beskytter deg.",
+  id: "mh6-triks", kap: "Pakker og reklame", navn: "Gjennomskue reklamen", ikon: "🎯", om: "Triksene i reklame, butikker og videoer, og reglene som beskytter deg.",
   forklar: () => [
     { t: "Har du noen gang gått inn i en butikk for å kjøpe melk, og kommet ut med noe helt annet? Da virket triksene. Reklame er laget av folk som er veldig flinke til å få oss til å **ville ha** ting. Nå skal du lære å se hva de gjør.", f: F.reklame({ slagord: "Brus med sprut!", vare: "brus", merke: "Boble", pris: 19, triks: ["hast", "kjent"] }) },
     { t: "Her er den samme reklamen med triksene avslørt. **Hastverk** gjør at du ikke rekker å tenke. **Kjente personer** får betalt for å smile. En pris på 19 kr føles mye lavere enn 20. Og ordene lover mer enn varen kan holde.", f: F.reklame({ slagord: "Brus med sprut!", vare: "brus", merke: "Boble", pris: 19, triks: ["slagord", "hast", "kjent", "pris"], vis: true }) },
@@ -327,9 +327,9 @@ lag({
     { t: "**Tørking** er den eldste metoden. Usaltet torsk henger på **hjell** langs kysten i nord fra vinteren til våren. Vind og sol tar vannet. Det er tørrfisk, og den har vært handelsvare siden vikingtida. Den holder i årevis.", f: F.bilde("torkfisk", { navn: ["hjell", "fisk", "sol", "vind"] }) },
     { t: "**Salting** virker fordi saltet trekker ut vann og binder resten. **Klippfisk** er torsk som er både saltet og tørket. **Fenalår** er et lammelår som først ligger i salt i rundt en uke, og så henger luftig i 2–4 måneder. Slik mat kaller vi **spekemat**.", f: F.bilde("salting", { navn: ["tonne", "skinke", "fenalaar", "polse"] }) },
     { t: "**Røyking** tørker maten utenpå, og røyken har stoffer som hemmer mikrobene. Trykk på tegningen, og se på forskjellen. Maten saltes alltid først.", f: F.bilde("rokeri", { utforsk: { kald: ["kaldrøyking", "Røyken er under 30 grader. Fisken blir ikke varm nok til å bli gjennomstekt, så den er myk og blank. Røykelaks lages slik."], varm: ["varmrøyking", "Over 60 grader. Fisken blir røykt og ferdig stekt på én gang, og deler seg i flak."], royk: ["røyk", "Gir smak og farge og hemmer mikrober."], flis: ["flis av løvtre", "Ulike tresorter gir ulik smak. Bjørk, or og bøk er vanlige."], laks: ["laks", "Filetene er saltet først."], temp: ["termometer", "Den som røyker, må følge med på temperaturen hele tiden."] } }) },
-    { t: "**Graving:** Laks legges kaldt med salt, sukker og dill i 1–4 døgn. **Raking:** Ørret eller røye ligger i lake uten luft i 2–3 måneder og får en sterk smak. Rakfisk kan bli farlig hvis det er for lite salt eller for varmt. Derfor overlater vi raking, graving og speking til dem som kan det.", f: rad([[F.bilde("graving", { b: 170 }), "graving"], [F.bilde("raking", { b: 170 }), "raking"]], 180) },
+    { t: "**Graving:** Laks legges kaldt med salt, sukker og dill i 1–4 døgn. **Raking:** Ørret eller røye ligger i lake uten luft i 2–3 måneder og får en sterk smak. Rakfisk kan bli farlig hvis det er for lite salt eller for varmt. Derfor overlater vi raking, graving og speking til dem som kan det.", f: rad([[F.bilde("graving", { b: 250 }), "graving"], [F.bilde("raking", { b: 250 }), "raking"]], 256) },
     { t: "Vi trenger ikke disse metodene for å overleve lenger, for vi har fryser. Men mange elsker smaken, og kunnskapen er en del av historien vår. Tørrfisk fra Lofoten og Rakfisk fra Valdres har til og med **beskyttede navn**.", f: F.bilde("klippfisk", { navn: ["stabel", "snu", "svaberg"] }) },
-    { t: "Prøv den eldste metoden selv: Tørk epler! Vei eplene før og etter. Da ser du hvor mye vann som er borte.", f: F.oppskrift({ tittel: "Tørkede epleringer", porsjoner: 4, tid: "20 min + 4 timer i ovnen", ovn: "75 grader varmluft", voksen: "med kniven og ved ovnen", bilde: F.mat("eple", { b: 120 }), ting: [[4, "", "epler (ca. 600 g)"], [5, "dl", "vann"], [1, "ss", "sitronsaft"], [0.5, "ts", "kanel, hvis dere vil"]], utstyr: ["skjærefjøl", "kniv", "vekt", "bolle", "stekerist med bakepapir", "tresleiv"], steg: ["Skyll eplene, og ta ut kjernehuset. Skjær ringer på 3–4 millimeter.", "Vei ringene, og skriv ned tallet.", "Legg dem i vann med sitronsaft i fem minutter. Da blir de ikke brune.", "Tørk dem med papir. Legg dem uten at de overlapper, og dryss på kanel.", "Tørk på 75 grader i 3–4 timer. Klem en tresleiv i ovnsdøra, så dampen slipper ut.", "De er ferdige når de er myke som lær og ikke våte inni. La dem bli kalde, og vei på nytt.", "Ha dem i en tett boks."], tips: "Blir de sprø, har de mistet enda mer vann. Det er også godt!" }) }
+    { t: "Prøv den eldste metoden selv: Tørk epler! Vei eplene før og etter. Da ser du hvor mye vann som er borte.", f: F.oppskrift({ tittel: "Tørkede epleringer", porsjoner: 4, tid: "4 ½ time", ovn: "75 grader", voksen: "med kniven og ved ovnen", bilde: F.mat("eple", { b: 120 }), ting: [[4, "", "epler (ca. 600 g)"], [5, "dl", "vann"], [1, "ss", "sitronsaft"], [0.5, "ts", "kanel, hvis dere vil"]], utstyr: ["skjærefjøl", "kniv", "vekt", "bolle", "stekerist med bakepapir", "tresleiv"], steg: ["Skyll eplene, og ta ut kjernehuset. Skjær ringer på 3–4 millimeter.", "Vei ringene, og skriv ned tallet.", "Legg dem i vann med sitronsaft i fem minutter. Da blir de ikke brune.", "Tørk dem med papir. Legg dem uten at de overlapper, og dryss på kanel.", "Tørk på 75 grader varmluft i 3–4 timer. Klem en tresleiv i ovnsdøra, så dampen slipper ut.", "De er ferdige når de er myke som lær og ikke våte inni. La dem bli kalde, og vei på nytt.", "Ha dem i en tett boks."], tips: "Blir de sprø, har de mistet enda mer vann. Det er også godt!" }) }
   ],
   I: [{ b: "rokeri", n: [2, 4], d: `2 # kald # kaldrøyking # gir myk og blank røykelaks
 2 # varm # varmrøyking # gjør fisken ferdig stekt og røykt på én gang
@@ -447,16 +447,16 @@ FIG.krystall = () => F.bilde("frysing", { navn: ["rask", "sakte"] });
 lag({
   id: "mh6-sylting", kap: "Tradisjoner og matkulturer", navn: "Sylte, syrne og fryse", ikon: "🍓", om: "Sukker, syre og kulde holder bær og grønnsaker gode lenge.",
   forklar: () => [
-    { t: "I august er skogen full av bær. I februar er den full av snø. Men et glass syltetøy smaker sommer hele året! Mikrober trenger vann, varme, næring og tid, og de fleste hater syre. Nå skal du se tre måter å stoppe dem på: **sukker, syre og kulde**.", f: rad([[F.mat("jordbaer", { b: 90 }), "sukker"], [F.mat("rodlok", { b: 90 }), "syre"], [F.mat("erter", { b: 90 }), "kulde"]], 100) },
+    { t: "I august er skogen full av bær. I februar er den full av snø. Men et glass syltetøy smaker sommer hele året! Mikrober trenger vann, varme, næring og tid, og de fleste hater syre. Nå skal du se tre måter å stoppe dem på: **sukker, syre og kulde**.", f: rad([[F.mat("jordbaer", { b: 90 }), "bær + sukker"], [F.mat("rodlok", { b: 90 }), "løk + eddik"], [F.mat("erter", { b: 90 }), "erter + kulde"]], 100) },
     { t: "**Sukker** binder vannet, akkurat som salt gjør. Bær, sukker og varme blir til syltetøy. Glassene må være **helt rene og varme**, ellers får du mugg med på kjøpet. Med **mye** sukker holder det seg i et kjølig skap. Med **lite** sukker må det i kjøleskapet eller fryseren.", f: F.bilde("sylting", { navn: true }) },
     { t: "**Saft** lages også av bær og sukker. I en saftkoker trekker varm damp safta ut av bærene. Vær forsiktig: Damp og kokende saft brenner, så dette gjør dere sammen med en voksen.", f: F.bilde("safting", { utforsk: { baer: ["bær og sukker", "Dampen gjør bærene myke, så safta renner ut."], damp: ["varm damp", "Stiger opp gjennom røret i midten."], samle: ["safta samles", "Den renner ned i beholderen rundt."], vann: ["kokende vann", "Lager dampen. Det må ikke koke tørt."], slange: ["slangen", "Her tappes safta. Den er kokvarm!"], flaske: ["flaska", "Må være ren og varm, og fylles helt opp."] } }) },
     { t: "**Eddik** er surt, og mikrober vokser dårlig i noe surt. Agurk, rødbeter og løk i **eddiklake** holder seg i ukevis i kjøleskapet. Bruk vanlig **eddik på 7 %**. Eddik**essens** er mye sterkere og kan etse, så den skal en voksen ta seg av.", f: rad([[F.mat("agurk", { b: 90 }), "agurk"], [F.mat("bete", { b: 90 }), "rødbete"], [F.mat("rodlok", { b: 90 }), "rødløk"]], 100) },
     { t: "**Syrning** er når gode bakterier lager syren selv. **Melkesyrebakterier** spiser sukker og lager melkesyre. Da blir maten sur, og de farlige bakteriene trives ikke. Slik lages yoghurt og rømme av melk, og kimchi av kål. Norsk **surkål** er derimot vanligvis kokt med eddik, sukker og karve.", f: F.bilde("syrning", { navn: true }) },
     { t: "**Frysing** på −18 grader **stopper** mikrobene, men de fleste **dør ikke**. Når maten tiner, våkner de igjen. Frys **fort**: Da blir iskrystallene små, og maten holder på saften. Store krystaller river hull, og da blir maten vassen. Pakk derfor flatt, og skriv navn og dato.", f: F.bilde("frysing", { navn: ["temp", "merke", "flat", "rask", "sakte"] }) },
-    { t: "Lag rosa løk til taco, burger eller brødskive. Se hvordan syren endrer fargen!", f: F.oppskrift({ tittel: "Syltet rødløk", porsjoner: 8, tid: "15 min + 30 min i laken", voksen: "ved komfyren og med kniven", bilde: F.mat("rodlok", { b: 120 }), ting: [[2, "", "rødløk"], [1, "dl", "eddik (7 %)"], [1, "dl", "sukker"], [1, "dl", "vann"], [0.5, "ts", "salt"]], utstyr: ["kjele", "skjærefjøl", "kniv", "rent glass med lokk"], steg: ["Skrell løken, og skjær den i tynne ringer.", "Kok opp eddik, sukker, vann og salt. Rør til sukkeret er borte. Hold ansiktet unna dampen, for den stikker i nesa.", "Ta kjelen av varmen, og vent i fem minutter.", "Legg løken i glasset, og hell laken over så alt er dekket.", "La det stå i 30 minutter. Sett det så i kjøleskapet.", "Skriv dato på lokket. Bruk ren gaffel hver gang, og spis den opp innen to uker."], tips: "Laken kan smakes til med pepperkorn eller et laurbærblad." }) },
+    { t: "Lag rosa løk til taco, burger eller brødskive. Se hvordan syren endrer fargen!", f: F.oppskrift({ tittel: "Syltet rødløk", porsjoner: 8, tid: "45 min", voksen: "ved komfyren og med kniven", bilde: F.mat("rodlok", { b: 120 }), ting: [[2, "", "rødløk"], [1, "dl", "eddik (7 %)"], [1, "dl", "sukker"], [1, "dl", "vann"], [0.5, "ts", "salt"]], utstyr: ["kjele", "skjærefjøl", "kniv", "rent glass med lokk"], steg: ["Skrell løken, og skjær den i tynne ringer.", "Kok opp eddik, sukker, vann og salt. Rør til sukkeret er borte. Hold ansiktet unna dampen, for den stikker i nesa.", "Ta kjelen av varmen, og vent i fem minutter.", "Legg løken i glasset, og hell laken over så alt er dekket.", "La det stå i 30 minutter. Sett det så i kjøleskapet.", "Skriv dato på lokket. Bruk ren gaffel hver gang, og spis den opp innen to uker."], tips: "Laken kan smakes til med pepperkorn eller et laurbærblad." }) },
     { t: "Og her er sommer på glass. Dette syltetøyet kokes ikke, så bærene smaker helt friskt. Det har lite sukker og må derfor stå kaldt.", f: F.oppskrift({ tittel: "Rørt jordbærsyltetøy", porsjoner: 3, enhet: "små glass", tid: "20 min", bilde: F.mat("syltetoy", { b: 120 }), ting: [[500, "g", "jordbær, friske eller tinte"], [150, "g", "sukker"], [1, "ss", "sitronsaft"]], utstyr: ["bolle", "gaffel eller potetstapper", "sleiv", "3 rene glass eller bokser"], steg: ["Vask hendene og alt utstyret godt.", "Mos bærene grovt. Hell ut litt av saften hvis de har vært frosne.", "Ha i sukker og sitronsaft.", "Rør rolig i 5–10 minutter, til sukkeret ikke knaser lenger.", "Fyll i helt rene glass. Skriv navn og dato."], tips: "Holder omtrent en uke i kjøleskapet, og flere måneder i fryseren. Ser du mugg, kaster du hele glasset." }) }
   ],
-  I: [{ b: "sylting", n: [1, 3], sp: "Hva skjer i steget som er merket med spørsmålstegn?", hv: "Hvilket bilde viser at vi", d: `1 # rensebaer # renser bærene # må gjøres aller først
+  I: [{ b: "sylting", n: [1, 3], o: { nr: false }, sp: "Hva skjer i steget som er merket med spørsmålstegn?", hv: "Hvilket bilde viser at vi", d: `1 # rensebaer # renser bærene # må gjøres aller først
 1 # kokesylt # koker med sukker # lager selve syltetøyet
 2 # reneglass # gjør glassene rene og varme # hindrer mugg
 2 # fylleglass # fyller glassene # gjøres mens glassene er rene og varme
@@ -537,5 +537,249 @@ lag({
 3 # Melkesyrebakterier lager [syre|sukker] av sukkeret i maten. Slik blir melk til [yoghurt|brus].
 4 # Fryser maten [fort|sakte], blir iskrystallene små, og maten holder på [saften|eddiken].`,
   X: [[1.8, 1, 5, syltQ], [1, 4, 5, kaalQ], [1, 1, 5, velgQ]]
+});
+
+/* ============================== SAMISK MAT ============================== */
+/* Nordsamiske ord om mat (kontrollert mot faktagrunnlaget) */
+const SAMORD = [["bidos", "gryte med reinkjøtt"], ["gáhkku", "flatt, mykt brød"], ["guolli", "fisk"], ["láibi", "brød"], ["njálla", "forrådshus på en stolpe"], ["árran", "ildsted"], ["gáffevuostá", "kaffeost"]];
+const samQ = (r, n) => { const u = x => !(x[0] === "láibi"), l = r.trekk(SAMORD.filter(x => n > 2 ? true : u(x)), n < 3 ? 3 : 4); if (l.some(x => x[0] === "láibi") && l.some(x => x[0] === "gáhkku")) return samQ(r, n); if (r.sjanse(.5)) return { type: "par", sp: "Hva betyr de **nordsamiske** ordene?", par: l, losning: l.map(x => `**${x[0]}:** ${x[1]}`).join("\n"), hint: "Husk forklaringen: Bidos er festmat, og njálla står høyt." }; const x = l[0]; return { type: "valg", sp: `Hva er **${x[0]}** på nordsamisk?`, svar: x[1], feil: l.slice(1).map(y => y[1]).concat(l.length < 4 ? ["et lite fiskegarn"] : []), losning: `**${stor1(x[0])}** betyr ${x[1]}.`, hint: { bidos: "Mange spiser det på Samefolkets dag.", "gáhkku": "Det stekes i en tørr panne eller på en stein.", guolli: "Mange sjøsamer har levd av dette fra fjorden.", "láibi": "Det kan du smøre smør på.", "njálla": "Dyrene når ikke opp i det.", "árran": "Det ligger midt i lávvuen.", "gáffevuostá": "Du kan legge den i koppen." }[x[0]] }; };
+/* Gáhkku og bidos: større og mindre mengde. Gáhkku til 15 stk, bidos til 4 personer */
+const GAHK = [["melk", 5, "dl"], ["smør", 50, "g"], ["gjær", 25, "g"], ["mel", 650, "g"]], BIDOS = [["reinkjøtt", 500, "g"], ["kraft", 10, "dl"], ["poteter", 4, "stk"], ["gulrøtter", 2, "stk"]];
+const samMengde = (r, n) => { const g = r.sjanse(.5), l = g ? GAHK : BIDOS, x = r.av(l), f = g ? r.av(n < 4 ? [2] : [2, 3]) : r.av(n < 4 ? [2] : [1.5, 2, 3]), base = g ? 15 : 4, s = x[1] * f; return { type: "tall", sp: `En oppskrift på ${g ? "gáhkku gir **15 brød**" : "bidos er til **4 personer**"} og har ${tall(x[1])} ${x[2] === "stk" ? "" : x[2] + " "}${x[0]}. Hvor mye trenger du til **${base * f} ${g ? "brød" : "personer"}**?`, fig: F.rett(g ? "gahkku" : "bidos", { b: 130 }), svar: s, enhet: x[2], losning: `${base * f} er ${tall(f)} ganger ${base}. ${tall(f)} · ${tall(x[1])} = **${tall(s)}${x[2] === "stk" ? "" : " " + x[2]}** ${x[0]}.`, hint: `Hvor mange ganger så mange er ${base * f} som ${base}?` }; };
+const stekQ = (r, n) => { const br = r.av([8, 12, 15, 16, 20]), om = r.av([2, 3, 4]), m = r.av([2, 3]), run = Math.ceil(br / om), s = run * m * 2; return { type: "tall", sp: `Du skal steke **${br} gáhkku**. Det er plass til **${om}** i panna, og hvert brød trenger **${m} minutter på hver side**. Hvor mange minutter tar stekingen?`, fig: F.rett("gahkku", { b: 120 }), svar: s, enhet: "min", hvis: { [run * m]: "Husk at begge sidene skal stekes." }, losning: `${br} : ${om} ${br % om ? `= ${Math.floor(br / om)} fulle panner og litt til, altså **${run} runder**` : `= **${run} runder**`}. Hver runde tar 2 · ${m} = ${2 * m} minutter. ${run} · ${2 * m} = **${s} minutter**.`, hint: "Hvor mange runder blir det, og hvor lang tid tar én runde?" }; };
+FIG.samk = () => F.bilde("samiskmat", {});
+FIG.njall = () => F.bilde("njalla", {});
+FIG.arr = () => F.bilde("arran", {});
+FIG.samefest = () => F.bilde("festsame", {});
+FIG.reinv = () => F.bilde("reinvei", { navn: false });
+FIG.aarstid = () => F.tabell([["Årstid", "Nordsamisk", "Hva mange gjør med mat"], ["vårvinter", "giđđadálvi", "tørker kjøtt i kald, tørr luft"], ["sommer", "geassi", "fisker"], ["høst", "čakča", "plukker bær og slakter"]]);
+lag({
+  id: "mh6-samisk", kap: "Tradisjoner og matkulturer", navn: "Samisk mat", ikon: "🦌", om: "Bidos, tørket reinkjøtt, fisk og gáhkku, og måter å ta vare på mat på.",
+  forklar: () => [
+    { t: "Samene er et **urfolk**, og Sápmi strekker seg over deler av Norge, Sverige, Finland og Russland. Det finnes mange samiske matkulturer: Ved kysten har fisken vært viktigst, og på vidda reinen. Mange samer lager tradisjonsmat i dag, ved siden av taco og pasta. Vet du navnet på en samisk rett?", f: F.bilde("festsame", { navn: ["bidos", "gahkku", "kjott", "multer", "flagg"] }) },
+    { t: "Når reinen slaktes, er det tradisjon å bruke **hele dyret**. Kjøttet blir mat, beina gir kraft og margbein, og skinnet blir til klær og sko. Håndverket heter **duodji** på nordsamisk. Slik sløses det lite, og det gir respekt for dyret.", f: F.bilde("reinvei", { navn: true }) },
+    { t: "Hvordan tar man vare på kjøtt på vidda? Trykk på tegningen. Seint på vinteren er lufta kald, tørr og full av vind. Da **tørkes** kjøttet ute. **Suovas** (nordsamisk) er reinkjøtt som er saltet og røykt i omtrent åtte timer, og så skåret tynt og stekt.", f: F.bilde("samiskmat", { utforsk: { stativ: ["tørkestativ", "Kjøttet henger høyt og luftig."], kjott: ["tørket reinkjøtt", "Holder lenge og veier lite. Fint å ha med på tur."], lavvo: ["lávvu", "Et telt av stenger og duk. Røyken går ut på toppen."], royk: ["røyk", "Gir smak og hemmer mikrober."], luft: ["sol, vind og kulde", "Kulden stopper mikrobene mens vinden tar vannet."], luovvi: ["luovvi", "En plattform på stolper der ting kan ligge tørt og trygt."] } }) },
+    { t: "Maten må også være trygg for dyr. **Njálla** er et lite forrådshus høyt på en stolpe. Inne i lávvuen er ildstedet, **árran**, i midten. Bak det ligger **boaššu**, plassen for mat og kokekar. Alt dette er nordsamiske ord.", f: rad([[F.bilde("njalla", { b: 250 }), "njálla"], [F.bilde("arran", { b: 250, navn: ["arran", "boassu", "kjele"] }), "inne i lávvuen"]], 256) },
+    { t: "**Bidos** er festmat: reinkjøtt som koker lenge og mørt med potet, gulrot og løk. Mange spiser det i bryllup og på **Samefolkets dag 6. februar**. Da kan du ønske til lykke med dagen på nordsamisk: **Lihkku beivviin!**", f: F.rett("bidos", { b: 180 }) },
+    { t: "Langs fjordene er **sjøsamisk** mat full av fisk: kokt torsk, tørket fisk og rognbollesuppe. Planter ga vitamin C om vinteren. Sørsamer har brukt kvann, men **kvann ligner på giftige planter**, så den skal barn aldri plukke. Til kaffen har mange **gáffevuostá**, en mild ost som knirker mellom tennene.", f: F.mat("torsk", { b: 140 }) },
+    { t: "Brødet **gáhkku** heter gáhkko på lulesamisk og gahkkoe på sørsamisk. Det stekes på stein, i panne eller ved bålet, og det er godt med bare smør.", f: F.bilde("gahkkusteg", { navn: true }) },
+    { t: "Nå skal du steke gáhkku. Lag dem ute på bål sammen med voksne, eller i en tørr stekepanne.", f: F.oppskrift({ tittel: "Gáhkku", porsjoner: 15, enhet: "brød", tid: "1 ½ time", voksen: "ved panna eller bålet", bilde: F.rett("gahkku"), ting: [[5, "dl", "melk"], [50, "g", "smør"], [25, "g", "fersk gjær (en halv pakke)"], [1, "ss", "sirup"], [0.5, "ts", "salt"], [325, "g", "hvetemel (ca. 5 ½ dl)"], [325, "g", "sammalt mel (ca. 6 dl)"]], utstyr: ["kjele", "bolle", "sleiv", "stekepanne", "stekespade", "rent kjøkkenhåndkle"], steg: ["Smelt smøret, og ha i melken. Blandingen skal være lunken, som fingeren din.", "Rør ut gjæren i bollen. Ha i sirup, salt og mel.", "Elt deigen til den er jevn og myk. La den heve under håndkleet i 45 minutter.", "Del deigen i 15 like biter. Trykk dem til flate brød, omtrent 1 cm tykke.", "Prikk dem med en gaffel, og la dem hvile i 10 minutter.", "Stek dem i tørr panne på middels varme, 2–3 minutter på hver side.", "Stable dem i håndkleet, så holder de seg myke."], tips: "I ovnen steker de på 200 grader i 10–12 minutter. Er deigen veldig klissete, har du i litt mer mel." }) }
+  ],
+  I: [{ b: "samiskmat", n: [1, 4], hv: "Hvor er", d: `1 # stativ # tørkestativet # er der kjøttet henger
+1 # lavvo # lávvuen # er teltet med ild inni
+2 # kjott # det tørkede reinkjøttet # veier lite og holder lenge
+3 # luovvi # luovvien # er en plattform der ting ligger tørt over bakken`, ikke: ["tall"] }, { b: "arran", n: [2, 5], hv: "Hvor er", d: `2 # arran # árran # er ildstedet midt i lávvuen
+2 # kjele # kjelen # henger over ilden
+3 # boassu # boaššu # er plassen for mat og kokekar bak ildstedet
+4 # reahpen # reahpen # er åpningen i toppen der røyken går ut`, ikke: ["tall"] }, { b: "njalla", n: [1, 3], hv: "Hvor er", d: `1 # mat # maten # ligger trygt og luftig
+1 # stamme # trestammen # løfter huset høyt over bakken
+2 # stige # stigen # tas i bruk når noen skal opp`, ikke: ["tall"] }, { b: "gahkkusteg", n: [1, 3], o: { nr: false }, sp: "Hva skjer i steget som er merket med spørsmålstegn?", hv: "Hvilket bilde viser at vi", d: `1 # gahkkuform # former flate brød # gjøres etter hevingen
+1 # gahkkustek # steker brødene # gjøres i tørr panne
+2 # gahkkuheve # lar deigen heve # gjør deigen luftig
+2 # gahkkudeig # rører deigen # er det aller første steget`, ikke: ["tall", "navn"] }],
+  S: [{ n: [2, 5], sp: "Hører dette mest til sjøsamisk eller til reindriftssamisk matkultur?", k: ["Sjøsamisk", "Reindriftssamisk"], hint: "Fjord eller vidde? Husk at mange har byttet mat med hverandre.", t: `0 # rognbollesuppe
+0 # kokt torsk fra fjorden
+0 # tørket fisk
+0 # sei
+1 # tørket reinkjøtt
+1 # margbein av rein
+1 # suovas
+1 # reintunge i kraft` }, { n: [1, 4], sp: "Hva er dette?", k: ["Noe å spise", "Et sted eller en ting"], hint: "Alle ordene er nordsamiske.", t: `0 # bidos # Gryte med reinkjøtt, potet og gulrot.
+0 # gáhkku # Flatt, mykt brød.
+0 # suovas # Saltet og røykt reinkjøtt.
+0 # gáffevuostá # Mild ost til kaffen.
+0 # guolli # Fisk.
+1 # njálla # Forrådshus på en stolpe.
+1 # árran # Ildstedet.
+1 # lávvu # Teltet.
+1 # boaššu # Plassen bak ildstedet.
+1 # luovvi # Plattform til å oppbevare ting på.` }],
+  Q: `1 # Hva er de viktigste ingrediensene i **bidos**? # reinkjøtt, potet og gulrot # laks, ris og litt tang|kylling, mais og revet ost|linser, tomat og løk # Kjøttet koker lenge, og kraften gir den gode smaken. # Hvilket dyr lever på vidda? # rett:bidos
+1 # Når er **Samefolkets dag**? # 6. februar # 17. mai|24. desember|1. juli # Den minnes et stort møte i Trondheim i 1917. # Det er om vinteren. # samefest
+1 # Hva er **gáhkku**? # et flatt, mykt brød # en fiskesuppe|et tørket kjøttstykke|en kaffekopp # Det stekes i tørr panne, på stein eller ved bålet. # Se på bildet. # rett:gahkku
+1 # Hva betyr det at samene er et **urfolk**? # De bodde her før landegrensene kom # De bor bare i de største byene|De kom hit som de aller siste|De har ikke egne språk # Sápmi strekker seg over fire land. Samene har egne språk og en egen kultur. # Hva fantes først, grensene eller folkene?
+1 # Hvorfor står **njálla** på en høy stolpe? # Så dyr ikke når maten # Så det blir varmere|Så utsikten blir fin|Så snøen kan ligge under # Rovdyr og mus kan ikke klatre opp. # Hvem står på bakken og ser opp? # njall
+1 # Hva er **árran**? # ildstedet i lávvuen # døra inn til lávvuen|et slags flatt brød|en stor reinflokk # Ved árran lages maten, og alle sitter rundt. Ordet er nordsamisk. # Hva brenner midt i teltet? # arr
+2 # Hvorfor tørkes reinkjøtt seint på vinteren? # Lufta er kald og tørr # Reinen er størst da|Det er mest regn|Sola varmer kjøttet til det koker # Kulden stopper mikrobene, og vinden tar vannet. # Hva trenger mikrober? # samk
+2 # Hva er **suovas**? # saltet og røykt reinkjøtt # tørket fisk uten salt|søt melk med bær|kokt rogn # Det røykes i omtrent åtte timer, skjæres tynt og stekes. Ordet er nordsamisk. # Hva gjør ilden i lávvuen med kjøttet?
+2 # Hva kan reinen gi oss, når **hele dyret** brukes? # kjøtt|skinn til klær # ull til garn # Reinen har skinn med pels, og det brukes til klær og sko. Ull kommer fra sauer. # Hva har en rein, og hva har en sau?
+2 # Hvilket brød **ligner** mest på gáhkku? # lompe eller pita # loff i skiver|knekkebrød|kransekake # Alle tre er flate og myke. Knekkebrød er flatt, men sprøtt. # Hva er både flatt og mykt?
+2 # Hva var viktigst på matbordet for mange **sjøsamer**? # fisk # reinkjøtt|epler|ris # De bodde ved fjordene og hadde ofte også noen kyr og sauer. # Hva finner du i fjorden?
+2 # Hva kan du si til noen på Samefolkets dag på nordsamisk? # Lihkku beivviin! # Gáhkku ja láibi!|Boaššu, boaššu!|Guolli! # Det betyr «til lykke med dagen». # Tre av svarene er mat eller et sted.
+3 # Hvorfor er det best å skrive «**mange** samer spiser bidos» i stedet for «samer spiser bidos»? # Alle samer er ikke like # «Mange» er et samisk ord|Bidos er nesten borte|Det er kortere å lese # Noen er sjøsamer, noen bor i byen, og noen liker ikke kjøtt. Akkurat som at ikke alle nordmenn spiser fårikål. # Spiser alle i Norge det samme?
+3 # Hvorfor heter det samme brødet gáhkku, gáhkko og gahkkoe? # Det er ordet på tre samiske språk # Det er tre stavefeil|Det kommer an på formen|Det er navnet på tre slags mel # Nordsamisk, lulesamisk og sørsamisk er ulike språk. # Hvor mange samiske språk kjenner du?
+3 # Hva har tørrfisk og tørket reinkjøtt til felles? # Vind og kulde tar vannet # Begge er kokt i lake|Begge er laget i fabrikk|Begge må stå i fryseren # To ulike folk og råvarer, men den samme smarte ideen. # Hva mangler i begge? # samk
+3 # Hvorfor er tørket kjøtt god **turmat**? # Det veier lite og holder seg # Det er tungt og mettende|Det må stekes først|Det smelter i sekken # Vannet er borte, så du bærer mest protein. # Hva veier mye i ferskt kjøtt?
+3 # Hvilken plante skal barn **aldri** plukke selv, selv om den har vært brukt i samisk mat? # kvann # blåbær|multe|tyttebær # Den ligner på svært giftige planter. Bare de som kjenner den godt, kan plukke den. # Den har store blader og en hul stilk.
+3 # Tabellen viser årstider. Når passer det å tørke kjøtt? # om vårvinteren # om sommeren|om høsten|hele året like godt # Da er det fortsatt kaldt, men sola er kommet tilbake og lufta er tørr. # Når er det kald og tørr luft? # aarstid
+4 # En gjest får **kaffeost** og tørket reinkjøtt til kaffen. Hva forteller det? # Gjesten er velkommen # Det er på tide å gå|Middagen er brent|Kaffen er for sterk # I mange samiske hjem er kaffen en rolig stund der man setter seg og prater. # Hva gjør du når du får besøk?
+4 # Hvorfor er samisk mat et godt eksempel på **bærekraft**? # Mye brukes, og lite kastes # Alt er pakket i tynn plast|Maten flys inn fra andre land|Det brukes aldri dyr # Hele dyret blir brukt, og råvarene kommer fra naturen i nærheten. # Hva gjøres med bein og skinn?
+4 # En restaurant vil servere samisk mat. Hva er mest respektfullt? # samarbeide med samiske kokker # finne på samiske navn selv|pynte med lekelávvu|si at alle samer spiser dette # Da blir både maten og historien riktig, og de som eier tradisjonen, er med. # Hvem kan mest om maten?
+4 # Hvorfor er kraft av reinbein bra å koke bidos i? # Den gir smak fra marg og bein # Den gjør kjøttet blått|Den fjerner potetene|Den koker uten varme # Beina koker lenge og gir fyldig smak. Slik blir enda mer av dyret brukt. # Hva er kraft laget av? # rett:bidos
+4 # Hva er likt mellom **stabbur** og **njálla**? # Begge står på stolper # Begge har en stor peis|Begge er bygd av stein|Begge er en slags telt # De løfter maten opp fra bakken. Stolpene stopper mus og andre dyr, og lufta holder maten tørr. # Hvorfor står de høyt? # njall
+5 # Et reinkjøttstykke på 2 kg mister 60 % av vekten når det tørkes. Hvor mye veier det etterpå? # 0,8 kg # 1,2 kg~Det er det som blir borte.|1,4 kg|0,6 kg # 60 % av 2 kg er 1,2 kg. 2 − 1,2 = 0,8 kg. # Hvor mange prosent er igjen?
+5 # Hva mener vi når vi sier at samisk mat er **levende kultur**? # Den lages og endres i dag # Den finnes bare på museum|Den lever ute i skogen|Den er helt lik for alltid # Før ble gáhkku stekt uten gjær, og nå er gjær vanlig. Kokker lager også bidos på nye måter. # Er kultur noe som står stille?
+5 # Hvorfor finner vi flate brød som gáhkku, lefse og chapati så mange steder i verden? # Mel, vann og en varm flate er nok # Alle lærte det av den samme kokken|Flate brød veier ingenting|Ovner er forbudt mange steder # Ulike folk har funnet den samme løsningen, og noen har lært av naboene. # Hva trenger du ikke for å lage dem?`,
+  P: `1 # Bidos er ofte festmat # Bidos er en slags iskrem
+1 # Gáhkku stekes i panne eller på stein # Gáhkku spises alltid rå
+2 # Mange sjøsamer har levd mye av fisk # Alle samer driver med rein
+2 # Samefolkets dag er 6. februar # Samefolkets dag er 17. mai
+3 # Det finnes flere samiske språk # Alle samer snakker det samme samiske språket
+3 # Barn skal ikke plukke kvann selv # Kvann er trygg for alle å plukke
+4 # Samisk mat lages og utvikles i dag # Samisk mat er noe som bare fantes før
+5 # Tørking og røyking er brukt av mange folk # Tørking av mat ble funnet opp av én person`,
+  B: `1 # Sápmi # området der samene har levd fra gammelt av
+1 # bidos # gryte med reinkjøtt og rotgrønnsaker
+2 # urfolk # folk som bodde et sted før dagens grenser
+2 # lávvu # telt med plass til ildsted
+2 # suovas # saltet og røykt reinkjøtt
+3 # duodji # samisk håndverk
+3 # sjøsamer # samer som har levd av fiske ved fjordene
+4 # kraft # væske med smak fra bein og grønnsaker`,
+  K: `2 # Sett stegene i riktig rekkefølge når du lager bidos. # Kok kjøttet lenge i vann|Kutt kjøttet i biter|Ha i potet og gulrot|Smak til og server # Kjøttet trenger lengst tid, og grønnsakene kommer i til slutt. # Hva tar lengst tid å bli mørt?
+3 # Sett stegene i riktig rekkefølge når du lager gáhkku. # Rør deigen|La den heve|Form flate brød|Stek på begge sider|Stable dem i et håndkle # Håndkleet holder dampen inne, så brødene blir myke. # Når skal deigen hvile?`,
+  Y: `1 # Mange spiser [bidos|sushi] på Samefolkets dag, som er [6. februar|17. mai].
+2 # Reinkjøtt tørkes når lufta er [kald og tørr|varm og fuktig]. Da stopper [mikrobene|reinen].
+3 # Midt i lávvuen er ildstedet, [árran|njálla]. Maten kan lagres i en [njálla|gáhkku] høyt over bakken.
+4 # Gáhkku er det [nordsamiske|kvenske] ordet. På sørsamisk heter det [gahkkoe|láibi].`,
+  X: [[1.4, 1, 5, samQ], [1.2, 2, 5, samMengde], [1, 3, 5, stekQ]]
+});
+
+/* ============================== MATKULTURER ============================== */
+/* Retter fra verden: [navn, hva det er, sted, verdensdel, tegning] */
+const VERDEN = [["sushi", "syrlig ris med fisk, grønnsaker eller egg", "Japan", "Asia", "sushi"], ["kimchi", "kål som er gjæret med chili", "Korea", "Asia", ""], ["dal", "linsegryte med krydder", "India og Pakistan", "Asia", "dal"], ["pho", "suppe med risnudler og friske urter", "Vietnam", "Asia", ""], ["injera", "surt, svampete flatbrød av teff", "Etiopia og Eritrea", "Afrika", "injera"], ["jollof", "ris kokt i én gryte med tomat og chili", "Vest-Afrika", "Afrika", "jollofris"], ["ugali", "fast grøt av maismel", "Øst-Afrika", "Afrika", ""], ["tortilla", "flatt brød av mais", "Mexico", "Amerika", "m:tortilla"], ["ceviche", "fisk i limesaft", "Peru", "Amerika", ""], ["feijoada", "gryte med svarte bønner", "Brasil", "Amerika", ""], ["paella", "ris med safran i en stor panne", "Spania", "Europa", ""], ["borsj", "suppe av rødbeter", "Ukraina", "Europa", "borsjtsj"], ["pierogi", "kokte deigputer med fyll", "Polen", "Europa", ""], ["fårikål", "lam og kål kokt sammen", "Norge", "Europa", "farikal"]];
+const vFig = x => !x[4] ? undefined : x[4].startsWith("m:") ? F.mat(x[4].slice(2), { b: 120 }) : F.rett(x[4], { b: 130 });
+const verdenQ = (r, n) => {
+  const x = r.av(n < 3 ? VERDEN.filter(v => !["ugali", "ceviche", "feijoada", "pierogi", "pho"].includes(v[0])) : VERDEN), andre = r.trekk(VERDEN.filter(v => v !== x), 3), los = `**${stor1(x[0])}** er ${x[1]}, og er vanlig i ${x[2]}. I dag kan du få den mange steder i verden.`;
+  if (r.sjanse(.4)) return { type: "valg", sp: `Hva er **${x[0]}**?`, fig: vFig(x), svar: x[1], feil: andre.map(v => v[1]), losning: los, hint: `Retten er vanlig i ${x[2]}.` };
+  if (n > 2 && r.sjanse(.5)) return { type: "valg", sp: `Hvilken rett er **${x[1]}**?`, svar: x[0], feil: andre.map(v => v[0]), losning: los, hint: `Den er vanlig i ${x[2]}.` };
+  return { type: "valg", sp: `Hvilken verdensdel kommer **${x[0]}** opprinnelig fra?`, fig: vFig(x), valg: ["Asia", "Afrika", "Amerika", "Europa"], svar: x[3], losning: los, hint: `Det er ${x[1]}.` };
+};
+/* Mat som passer for alle rundt bordet */
+const RETT = [["linsegryte med ris", []], ["grønnsakssuppe med brød", []], ["tomatsuppe med egg", ["egg"]], ["pizza med ost og tomat", ["melk"]], ["kyllinggryte med ris", ["kjøtt"]], ["taco med storfekjøttdeig", ["kjøtt", "storfe"]], ["pølser av svin med potetstappe", ["kjøtt", "svin", "melk"]], ["laks med poteter", ["fisk"]], ["omelett med skinke", ["kjøtt", "svin", "egg"]], ["bønner og mais i tortilla", []], ["pasta med reker", ["skalldyr"]], ["fiskekaker med salat", ["fisk", "melk"]], ["biff med poteter", ["kjøtt", "storfe"]], ["pannekaker med bær", ["egg", "melk"]], ["falafel i salat med tomat", []]];
+const GJEST = [["er vegetarianer og spiser ikke kjøtt eller fisk", ["kjøtt", "fisk", "skalldyr"]], ["spiser ikke svinekjøtt", ["svin"]], ["spiser ikke storfekjøtt", ["storfe"]], ["er veganer og spiser ingenting fra dyr", ["kjøtt", "fisk", "skalldyr", "egg", "melk"]], ["er allergisk mot egg", ["egg"]], ["er allergisk mot fisk", ["fisk"]], ["spiser ikke skalldyr", ["skalldyr"]]];
+const gjestQ = (r, n) => { const g = r.trekk(GJEST, n < 4 ? 1 : 2), nei = new Set(g.flatMap(x => x[1])), ok = RETT.filter(x => !x[1].some(y => nei.has(y))), feil = RETT.filter(x => x[1].some(y => nei.has(y))), navn = r.trekk(HVEM, g.length); if (!ok.length || feil.length < (n < 3 ? 2 : 3)) return gjestQ(r, n); const s = r.av(ok), f = r.trekk(feil, n < 3 ? 2 : 3); return { type: "valg", sp: `${g.map((x, i) => `${navn[i]} ${x[0]}.`).join(" ")} Hvilken rett kan **${g.length > 1 ? "begge" : navn[0]}** spise?`, svar: s[0], feil: f.map(x => x[0]), losning: `${stor1(s[0])} passer. ${f.map(x => `${stor1(x[0])} har ${og(x[1].filter(y => nei.has(y)))}.`).join(" ")} Les alltid på pakkene, og spør den det gjelder.`, hint: "Stryk rettene som har noe en av dem ikke spiser." }; };
+/* Chapati: 8 stykker av 9 dl mel, 4 dl vann og 1 ts salt. Dal: 4 porsjoner av 4 dl linser og 6 dl vann */
+const kulMengde = (r, n) => { const c = r.sjanse(.5), l = c ? [["mel", 9, "dl"], ["vann", 4, "dl"], ["salt", 1, "ts"]] : [["røde linser", 4, "dl"], ["vann", 6, "dl"], ["hakkede tomater", 1, "boks"]], x = r.av(l), base = c ? 8 : 4, f = r.av(n < 4 ? [2, 3] : [.5, 1.5, 2.5, 3].filter(q => Number.isInteger(base * q))), s = x[1] * f; return { type: "tall", sp: `${c ? "Oppskriften på chapati gir **8 brød**" : "Oppskriften på dal er til **4 personer**"} og har ${tall(x[1])} ${x[2]} ${x[0]}. Hvor mye trenger du til **${base * f} ${c ? "brød" : "personer"}**?`, svar: s, enhet: x[2] === "boks" && s !== 1 ? "bokser" : x[2], losning: `${base * f} er ${tall(f)} ganger ${base}. ${tall(f)} · ${tall(x[1])} = **${tall(s)} ${x[2] === "boks" && s !== 1 ? "bokser" : x[2]}** ${x[0]}.`, hint: `Hvor mange ganger så mange er ${base * f} som ${base}?` }; };
+FIG.frokv = () => F.bilde("frokostverden", { navn: true });
+FIG.skikk = () => F.bilde("bordskikk", {});
+FIG.idb = () => F.bilde("festid", { navn: true });
+FIG.diw = () => F.bilde("festdiwali", { navn: true });
+FIG.nour = () => F.bilde("festnouruz", {});
+FIG.bordet = () => F.bilde("maltid", {});
+FIG.fest = () => F.bilde("hoytidsmat", { navn: true });
+FIG.krydd = () => F.bilde("krydderveien", { navn: true });
+FIG.faste = () => F.tabell([["Tid", "I ramadan"], ["før soloppgang", "et måltid sammen"], ["om dagen", "faste for mange voksne"], ["ved solnedgang", "iftar, gjerne dadler først"]]);
+lag({
+  id: "mh6-kulturer", kap: "Tradisjoner og matkulturer", navn: "Matkulturer rundt bordet", ikon: "🌍", om: "Retter fra hele verden, høytider og hvorfor det er godt å spise sammen.",
+  forklar: () => [
+    { t: "Hva er «vanlig» frokost? Det kommer an på hvor du spør! Mat forteller hvor vi kommer fra, hva som vokser der, og hva familien liker. I Norge møtes mange matkulturer i den samme klassen. Trykk på frokostene.", f: F.bilde("frokostverden", { utforsk: { norge: ["Norge", "Mange spiser brødskive med pålegg og melk til."], japan: ["Japan", "Ris, misosuppe og grillet fisk er en klassisk frokost."], tyrkia: ["Tyrkia", "Mange små skåler med ost, oliven, egg og tomat, og te i små glass."], mexico: ["Mexico", "Egg på tortilla med salsa og bønner."], india: ["India", "I sør er idli vanlig, dampede kaker av ris og linser, med saus til."], etiopia: ["Etiopia", "Surt flatbrød, eller en tykk grøt med krydret smør i midten."] } }) },
+    { t: "**Brød** finnes nesten overalt, men ser ulikt ut. Tortilla av mais i Mexico, injera av teff i Etiopia, naan fra leirovnen **tandoor** i India og Pakistan, og lefse i Norge. Kornet som vokser best på stedet, bestemmer ofte hva brødet lages av.", f: F.bilde("naansteg", { navn: true }) },
+    { t: "Vi **spiser** også på ulike måter: med pinner, kniv og gaffel eller hendene. I Etiopia deler mange ett stort fat og plukker opp maten med biter av injera. Ingen måte er finere enn en annen. Er du gjest, kan du se på de andre eller spørre: «Hvordan gjør dere det?»", f: F.bilde("bordskikk", { navn: true }) },
+    { t: "**Fest** har egen mat. Under **ramadan** faster mange muslimer fra daggry til solnedgang, og til **id** er det søtsaker og fellesskap. Til **diwali** lager mange hinduer søtsaker og tenner lys. **Nouruz** er nyttår om våren for mange, blant annet fra Iran og Afghanistan. Hvilken høytid kjenner du best?", f: F.bilde("hoytidsmat", { navn: true }) },
+    { t: "Noen velger mat etter **religion** eller det de mener er riktig. Mange muslimer spiser **halal** og ikke svin. Mange jøder spiser **kosher**. Mange hinduer spiser ikke storfe. **Vegetarianere** spiser ikke kjøtt og fisk, og **veganere** ikke noe fra dyr. Ikke gjett ut fra hvem noen er. **Spør** heller!", f: rad([[F.merke("halal", { b: 90 }), "halal"], [F.merke("vegansk", { b: 90 }), "vegansk"]], 110) },
+    { t: "Å **spise sammen** er bra for oss. Vi får snakket, le og vist at vi bryr oss. Mange smaker på mer når andre smaker. Trykk på tegningen, og se hva som gjør et måltid hyggelig.", f: F.bilde("maltid", { utforsk: { sende: ["sende fatet", "Da får alle, og ingen må strekke seg over bordet."], snakke: ["prate sammen", "Telefonen kan hvile. Spør noen hvordan dagen har vært."], smake: ["smake på nytt", "«Jeg er ikke vant til smaken» er finere enn «æsj»."], hjelpe: ["alle hjelper til", "Dekke, servere, rydde og vaske opp."], felles: ["felles retter", "Når alle tar fra de samme fatene, kan hver velge sitt."] } }) },
+    { t: "**Krydder** har reist verden rundt med skip og karavaner i tusenvis av år. Kardemomme fra India havnet i norske boller! Rist krydderet lett i olje, så kommer mer av smaken fram.", f: F.bilde("krydderveien", { navn: true }) },
+    { t: "Lag en gryte mange i Sør-Asia spiser hver uke: **dal**, linsegryte. Den er billig, mettende og uten kjøtt.", f: F.oppskrift({ tittel: "Dal med røde linser", porsjoner: 4, tid: "35 min", voksen: "ved komfyren og med kniven", bilde: F.rett("dal"), ting: [[4, "dl", "røde linser"], [6, "dl", "vann"], [1, "boks", "hakkede tomater (400 g)"], [1, "", "løk"], [2, "", "fedd hvitløk"], [2, "ss", "rapsolje"], [2, "ts", "malt spisskummen"], [1, "ts", "gurkemeie"], [1, "ts", "salt"], [0.5, "", "sitron"]], utstyr: ["gryte", "sil", "skjærefjøl", "kniv", "sleiv"], steg: ["Skyll linsene i silen til vannet er nesten klart.", "Hakk løk og hvitløk fint. Fres i oljen på middels varme til løken er blank.", "Ha i krydderet, og rør i et halvt minutt. Kjenn lukten!", "Ha i linser, vann og tomater. Kok opp.", "La det småkoke under lokk i 20 minutter. Rør av og til, så det ikke svir seg. Er det for tykt, har du i litt mer vann.", "Smak til med salt og sitronsaft."], tips: "Er noen ikke vant til sterk mat, setter dere chili på bordet, så hver tar det de vil." }) },
+    { t: "Og **chapati** til å plukke opp dalen med. Du trenger bare mel, vann og salt.", f: F.oppskrift({ tittel: "Chapati", porsjoner: 8, enhet: "brød", tid: "50 min", voksen: "ved stekepanna", bilde: F.mat("tortilla", { b: 120 }), ting: [[9, "dl", "mel, gjerne halvparten fint sammalt"], [4, "dl", "lunkent vann (ta litt om gangen)"], [1, "ts", "salt"]], utstyr: ["bolle", "kjevle", "stekepanne", "stekespade", "rent kjøkkenhåndkle"], steg: ["Bland mel og salt. Rør inn vannet litt etter litt til deigen er myk, men ikke klissete.", "Elt i fem minutter. Dekk til, og la den hvile i 20 minutter.", "Del deigen i 8 boller, og kjevle dem tynne og runde.", "Varm panna uten fett til den er godt varm.", "Stek 1–2 minutter på hver side, til det kommer bobler og brune flekker.", "Legg dem i håndkleet, så de holder seg myke."], tips: "Tåler noen ikke gluten, passer ris like godt til dalen." }) }
+  ],
+  I: [{ b: "bordskikk", n: [1, 2], hv: "Hvilket bilde viser at noen spiser med", d: `1 # pinner # spisepinner # er vanlig i Kina, Japan og Korea
+1 # hender # hendene # er vanlig i deler av India og Afrika
+1 # bestikk # kniv og gaffel # er vanlig i Norge
+2 # felles # hendene fra et felles fat # er vanlig i Etiopia`, ikke: ["tall", "navn"], sp: "Hva spiser de med i ruta med spørsmålstegn?" }, { b: "festid", n: [2, 4], hv: "Hvor er", d: `2 # dadler # dadlene # spises ofte først når fasten brytes
+2 # biryani # biryanien # er ris med krydder og kjøtt eller grønnsaker
+3 # baklava # baklavaen # er tynn deig med nøtter og sirup
+4 # te # teen # drikkes av små glass`, ikke: ["tall"] }, { b: "festdiwali", n: [2, 5], hv: "Hvor er", d: `2 # diya # diyaen # er en liten oljelampe
+3 # rangoli # rangolien # er et mønster av farget pulver på gulvet
+3 # samosa # samosaene # er trekanter med krydret fyll
+4 # laddu # ladduene # er runde søtsaker`, ikke: ["tall"] }, { b: "krydderveien", n: [1, 4], hv: "Hvor er", d: `1 # kanel # kanelen # er tørket bark som ruller seg sammen
+2 # gurkemeie # gurkemeien # er et gult pulver fra en rot
+2 # pepper # pepperen # er små, tørkede bær
+3 # kardemomme # kardemommen # er grønne frøkapsler, og frøene brukes i norske boller
+4 # nellik # nellikene # er tørkede blomsterknopper`, ikke: ["tall"] }],
+  S: [{ n: [1, 4], sp: "Hvilken verdensdel kommer retten opprinnelig fra?", k: ["Asia", "Afrika", "Europa"], t: `0 # sushi # Japan
+0 # kimchi # Korea
+0 # dal # Sør-Asia
+0 # naan # Sentral- og Sør-Asia
+0 # dim sum # Kina
+1 # injera # Etiopia og Eritrea
+1 # jollof # Vest-Afrika
+1 # ugali # Øst-Afrika
+1 # couscous # Nord-Afrika
+2 # pizza # Italia
+2 # paella # Spania
+2 # borsj # Ukraina
+2 # pierogi # Polen
+2 # lefse # Norge` }, { n: [2, 5], sp: "Hvilket korn er maten laget av?", k: ["Hvete", "Mais", "Ris"], hint: "Sushi er ris, tortilla kommer fra Mexico, og couscous er små korn av hvetegryn.", t: `0 # couscous # Små korn av hvetegryn. # mat:couscous
+0 # naan
+0 # chapati
+0 # spagetti
+1 # tradisjonell tortilla fra Mexico
+1 # ugali # Fast grøt av maismel.
+1 # popkorn
+1 # polenta
+2 # sushi # Ris med eddik i.
+2 # jollof
+2 # paella
+2 # biryani` }, { n: [1, 4], sp: "Hva er hyggelig å si når du får mat du aldri har smakt før?", k: ["Hyggelig", "Sårende"], t: `0 # «Hva heter denne retten?»
+0 # «Jeg er ikke vant til smaken, men takk for at jeg fikk prøve»
+0 # «Kan du fortelle hvordan den er laget?»
+0 # «Kan jeg få smake litt først?»
+0 # «Hvordan pleier dere å spise den?»
+1 # «Æsj, det lukter!»
+1 # «Hvorfor spiser du ikke vanlig mat?»
+1 # «Det der er jo ikke mat»
+1 # «Jeg kan ikke tro at noen liker det der»` }],
+  Q: `1 # Hvorfor er det ulik mat i ulike land? # Ulike ting vokser der # Noen land har ikke smak|Folk har ulike tenner|Det er bestemt i en lov # Klima, jord, handel og religion har formet maten. Mais kommer fra Amerika, og ris vokser best der det er varmt og vått. # Vokser bananer i Norge?
+1 # Hva er **id al-fitr**? # festen etter ramadan # en japansk frokost|en slags pannekake|den norske nasjonaldagen # Mange muslimer feirer med god mat, søtsaker, nye klær og besøk. # Hva kommer etter en lang faste? # idb
+1 # Hva er dal laget av? # linser # laks|rødbeter|teff # Dal er en krydret linsegryte som er vanlig i India, Pakistan, Nepal og Bangladesh. # Det er en belgvekst. # rett:dal
+1 # Du er gjest og vet ikke hvordan maten spises. Hva er lurt? # Se på de andre eller spørre # Vente til alle er ferdige|Si at du ikke er sulten|Le av det # De fleste blir glade når noen er nysgjerrige. # Hvem ved bordet vet det? # skikk
+1 # Hvilken høytid har **diya**, små oljelamper? # diwali # jul|påske|17. mai # Diwali kalles lysfesten, og mange lager søtsaker som laddu og barfi. # Den kalles også lysfesten. # diw
+1 # Hva er godt med å spise **sammen**? # Vi får snakket med hverandre # Da slipper alle å rydde etterpå|Da blir maten varmere|Da smaker alt likt # Fellesmåltider er bra for både trivsel og helse. # Hva gjør dere rundt bordet i tillegg til å spise? # bordet
+2 # Hva betyr **halal**? # tillatt for muslimer # sterkt krydret|laget i Tyrkia|uten salt # Mange muslimer spiser halalkjøtt og spiser ikke svin. # Det er et ord fra religionen islam.
+2 # Hva er **iftar**? # måltidet ved solnedgang # frokosten før soloppgang|en rett med svinekjøtt|en japansk suppe # Da brytes fasten. Mange starter med dadler og vann. # Se på siste linje i tabellen. # faste
+2 # Hvilken frokost på tegningen har spisepinner ved siden av? # den fra Japan # den fra Norge|den fra Mexico|den fra Etiopia # Ris, misosuppe og fisk er en klassisk japansk frokost. # Let etter pinnene. # frokv
+2 # Hvordan spiser mange **injera**? # De plukker opp maten med biter av den # De smører den med syltetøy|De drikker den av kopp|De steker den til den er knusk # Injera er både brød, tallerken og bestikk. Den er laget av kornet teff. # Hva trenger du ikke når brødet er bestikk?
+2 # Hva spiser **ikke** en vegetarianer? # fisk # ost|linser|brød # Vegetarianere spiser ikke kjøtt og fisk. Mange spiser egg og melk, men det gjør ikke veganere. # Hva svømmer i havet?
+2 # Hva kan stå på et **nouruz**-bord? # spirende grønt|malte egg # pinnekjøtt # Nouruz er nyttår ved vårjevndøgn. Mange dekker et bord med sju ting som begynner på s på persisk. # Høytiden handler om våren. # nour
+3 # Hvorfor er **«de spiser alltid…»** en dårlig måte å snakke om et land på? # Folk i samme land spiser ulikt # Det er for kort|Man må bruke det engelske navnet|Mat er hemmelig # I alle land er det forskjell på by og land, fest og hverdag, og på familier. Skriv heller «mange spiser». # Spiser alle i klassen din det samme?
+3 # Hva har **tandoor** og en norsk bakerovn til felles? # Begge steker brød med sterk varme # Begge er laget av leire og jord|Begge er tent med strøm|Begge er helt flate # Tandoor er en leirovn der naan klistres til veggen og stekes på et par minutter. # Hva lager vi i begge?
+3 # Hvor kommer **maisen** i en tortilla opprinnelig fra? # Amerika # Asia|Europa|Afrika # Folk i Mexico har dyrket mais i mange tusen år. Den kom til Europa etter 1492. # Hvilket land er kjent for tortilla?
+3 # Hvorfor var krydder så **dyrt** i gamle dager i Europa? # Det kom langveisfra med skip # Det var laget av gull og sølv|Det vokste bare om natta|Alle spiste det hver dag # Pepper, kanel og nellik kom fra Asia, og reisen tok mange måneder. # Hvor vokser pepper? # krydd
+3 # En venn faster under ramadan. Hva er en god ting å gjøre i friminuttet? # Være sammen som vanlig # Holde seg unna|Prøve å lure vennen til å spise|Si at det er dumt # Du kan godt spise maten din. Spør gjerne hvordan de feirer id. Barn trenger ikke å faste, men noen prøver litt. # Hva ønsker en venn seg? # faste
+3 # Hvilke er **flate brød** fra ulike steder? # chapati|lefse|tortilla # paella # Paella er en risrett fra Spania. De andre er flate brød fra Sør-Asia, Norge og Mexico. # Hvilken er laget av ris?
+4 # Du skal lage mat til en som spiser **kosher**. Hva er det smarteste første steget? # Spørre hva personen spiser # Lage noe med svinekjøtt|Google én oppskrift og håpe|La være å invitere # Mange som spiser kosher, holder kjøtt og melk hver for seg og spiser ikke svin og skalldyr. Hvor strengt det er, varierer. # Hvem vet mest om dette?
+4 # Hvorfor er kardemomme vanlig i norske boller, når den vokser i India? # Handel har flyttet matvarer i århundrer # Den vokste i Norge før|Bollene er laget i India|Norge har byttet navn på timian # Mye vi kaller norsk, kom utenfra: poteten fra Sør-Amerika og krydder fra Asia. # Hvordan kom varer hit? # krydd
+4 # Hva viser det at pizza, taco og sushi er blitt vanlig mat i Norge? # Matkultur endrer seg # Norsk mat er forbudt|Alle har glemt fårikål|Folk har fått nye smaksløker # Folk flytter, reiser og lærer av hverandre. Slik har det alltid vært. # Var det pizza her for hundre år siden?
+4 # Hvordan kan et måltid hjelpe en som er **ny i klassen**? # Det gir noe å gjøre og prate om # Da slipper man å si hei til noen|Maten gjør at alle blir like|Da må den nye rydde alene # Å lage mat, dekke bord og spise sammen gir noe å snakke om. # Hva skjer rundt bordet? # bordet
+4 # To klassekamerater krangler: «Man skal spise med gaffel!» «Nei, med hendene!» Hvem har rett? # Begge, det kommer an på # Den med gaffel, alltid|Den med hendene, alltid|Ingen, man skal bruke skje # Det kommer an på maten og stedet. Du spiser sikkert taco og vaffel med hendene, og suppe med skje. # Hvordan spiser du en brødskive? # skikk
+4 # Hvorfor er mat ofte viktig i **høytider**? # Den samler folk og minner om noe # Den må være dyr for å være ekte|Den er alltid den samme over hele verden|Den gjør dagen kortere # Pesach, id, jul og diwali har alle mat med en historie. # Hvem spiser du sammen med på fest? # fest
+5 # En skole skal ha matfestival. Hvilken plan er best? # Elever som vil, viser en rett de er glad i # Alle må ta med mat fra landet de «ser ut som»|Bare retter læreren kjenner|En konkurranse om beste land # Ingen skal bli plassert i en bås. En som er født i Norge, kan like godt lage taco eller lefse. # Hvem bør bestemme hva du viser fram?
+5 # Pho er laget av risnudler, kraft og urter, som var lett å få tak i der retten ble til. Hva lærer det oss om tradisjonsmat? # Den bygger ofte på det folk hadde # Den er alltid laget av konger|Den er lik i alle land|Den bør ikke endres # Fårikål er lam og kål, dal er linser, og injera er teff. Folk brukte råvarene de hadde rundt seg. # Hvor fikk folk tak i maten?
+5 # Å koke mais med kalk gjør at kroppen får tak i mer vitamin B3. Hva kan vi lære av det? # Gamle måter kan være kloke # Kalk er et krydder|Mais er farlig uten salt|Vitaminer kommer fra gryta # Folk i Mexico gjorde det lenge før noen visste hva et vitamin var. Metoden heter nixtamalisering. # Visste de hvorfor det virket?
+5 # Hvorfor bør vi **ikke** gjette hva noen spiser ut fra navnet eller utseendet deres? # Det kan bli feil og såre # Navn er hemmelige|Alle spiser det samme uansett|Det er bare lov for voksne # Mennesker i samme familie kan ha ulike vaner. Å spørre alle likt er vennlig. # Hvordan ville du likt det selv?`,
+  P: `1 # Det finnes mange riktige måter å spise på # Kniv og gaffel er den eneste riktige måten å spise på
+1 # Diwali feires med lys og ofte søtsaker # Diwali feires med pinnekjøtt
+2 # Mange starter iftar med dadler # Iftar spises midt på dagen
+2 # Veganere spiser ikke egg # Veganere spiser egg og ost
+3 # Matkultur endrer seg over tid # Matkulturen i et land er alltid den samme
+3 # Mais kommer opprinnelig fra Amerika # Mais kommer opprinnelig fra Norge
+4 # Poteten kom til Norge på 1700-tallet # Vikingene spiste poteter til fisken
+4 # Mange hinduer spiser ikke storfe # Alle hinduer er veganere
+5 # Å spise sammen er bra for trivselen # Hvem vi spiser sammen med, har ingenting å si for trivselen`,
+  B: `1 # ramadan # måneden da mange muslimer faster om dagen
+2 # tandoor # varm leirovn som naan stekes i
+2 # halal # tillatt mat for muslimer
+2 # kosher # tillatt mat for jøder
+2 # vegetarianer # en som ikke spiser kjøtt og fisk
+3 # teff # lite korn fra Etiopia
+3 # matkultur # maten og måtene å spise på som folk deler
+4 # faste # å la være å spise en tid
+4 # nixtamalisering # å koke mais med kalk`,
+  Y: `1 # Injera er et flatt brød fra [Etiopia|Island]. Mange bruker det til å [plukke opp|male] maten.
+2 # Under ramadan faster mange fra [daggry|midnatt] til [solnedgang|frokost]. Måltidet etterpå heter [iftar|tandoor].
+3 # Skriv «[mange|alle] i Japan spiser fisk til frokost», for folk er [ulike|like].
+4 # Naan stekes i en [tandoor|wok]. Tradisjonell tortilla lages av [mais|ris].`,
+  X: [[2.2, 1, 5, verdenQ], [1.8, 1, 5, gjestQ], [1.2, 3, 5, kulMengde]]
 });
 }

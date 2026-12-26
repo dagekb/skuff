@@ -120,7 +120,7 @@ dialog::backdrop{background:#0b0820b3}
 .opg{background:var(--kort);border:var(--bk) solid var(--kant);border-radius:calc(22px*var(--rk));padding:16px;box-shadow:var(--sk5)}
 .sprad{display:flex;gap:12px;align-items:flex-start;margin-bottom:8px}.sp{flex:1;font-size:22px;line-height:1.35;margin:4px 0 10px;font-weight:700;overflow-wrap:anywhere}
 .ofig{display:flex;justify-content:center;justify-content:safe center;margin:6px 0 12px;overflow-x:auto}
-.ofig>*{flex:0 1 auto}
+.ofig>*{flex:0 1 auto}.ofig>.fopp{flex:1 1 100%;min-width:0}
 .fig{display:block;width:100%;height:auto;margin:0 auto;font-family:var(--skrift);overflow:visible;max-height:44dvh}
 .lydkn{display:flex;margin:2px auto 14px;align-items:center;gap:10px;min-height:64px;padding:8px 26px;border-radius:99px;border:var(--bk) solid var(--kant);background:var(--gul);color:var(--gult);font-weight:var(--fet);font-size:22px;box-shadow:var(--sk4)}
 .nyf{position:relative;margin-top:14px}.merkel{position:absolute;top:-14px;left:16px;background:#ff5a45;color:#fff;border-radius:99px;padding:1px 14px;font-weight:var(--fet);border:2px solid var(--kant)}

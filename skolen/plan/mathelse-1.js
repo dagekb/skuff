@@ -47,7 +47,7 @@ plan("mathelse", 1, {
       "mh1-matpakke": "KM13620 KM13623",
       "mh1-dekkebord": "KM13619",
       "mh1-sammen": "KM13619 KM13624" } },
-    { navn: "Matens reise", om: "Fra jorda, dyret og havet til bordet, og hva vi gjør med restene.", tegn: ["mat", "kjokken", "matvei"], ferd: {
+    { navn: "Matens reise", om: "Fra jorda, dyret og havet til bordet, og hva vi gjør med restene.", tegn: ["mat", "kjokken", "matvei", "dyr"], ferd: {
       "mh1-hvorfra": "KM13617",
       "mh1-sortere": "KM13618" } }
   ]

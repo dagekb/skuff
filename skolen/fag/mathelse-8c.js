@@ -46,11 +46,13 @@ const sorter = (l, n, r) => {
   return { type: "sorter", sp: x.sp, kurver: x.k, ting: r.bland(ut).map(t => [t[0], t[1]]), hint: x.hint, losning: x.k.map((k, i) => `**${k}:** ${ut.filter(t => t[1] === i).map(t => t[0]).join(" · ")}`).join("\n") + ut.filter(t => t[2]).slice(0, 2).map(t => "\n" + t[2]).join("") };
 };
 // Oppgaver til en tegning: trykk på delen, delen med spørsmålstegn, eller tallene på tegningen
+// lett: 1 = delene er så lette å kjenne igjen at vi aldri spør etter navnet, bare etter hva de er eller gjør
+// hvor: "Trykk på ruta der maten smaker mest **#**." = egen setning når «Hvor er …?» ikke passer til navnene
 // uten: { trakt: "rest" } = resten teller ikke som en egen del når trakten skal trykkes på (den ligger oppå). ei: { trakt: "rest" } = de to er aldri gale svar for hverandre (merkene kan forveksles)
 const bildeQ = (l, n, r) => {
   const B = r.av(l.filter(x => n >= (x.n ? x.n[0] : 1) && n <= (x.n ? x.n[1] : 5))), L = B.l || (B.l = R(B.d).map(([g, k, navn, om]) => ({ n: +g, k, navn, om }))), mulig = L.filter(d => d.n <= n), nye = mulig.filter(d => d.n >= n - 1), d = r.av(nye.length > 1 ? nye : mulig), har = (m, a, b) => ` ${(m || {})[a] || ""} `.includes(` ${b} `), kryss = (a, b) => har(B.ei, a.k, b.k) || har(B.ei, b.k, a.k), andre = r.trekk(L.filter(y => y !== d && y.n <= n + 1 && !kryss(d, y)), 3), alene = andre.filter((y, i) => !andre.slice(0, i).some(z => kryss(y, z))), blant = L.map(y => y.k).filter(k => !har(B.uten, d.k, k)), o = B.o || {}, los = [{ t: `**${stor1(d.navn)}** ${pkt(d.om)}`, f: F.bilde(B.b, { ...o, navn: [d.k], lys: [d.k] }) }];
-  const slag = velg(r, [[n < 4 ? 3 : 0, "navn"], [n < 5 ? 3 : 1, "spor"], [n > 1 && L.length > 3 && alene.length > 1 ? 2 : 0, "tall"], [n > 1 ? 3 : 0, "ledd"], [n > 2 ? 2.5 : 0, "gjor"]].filter(x => x[0]));
-  if (slag === "navn") return { type: "trykk", sp: `Hvor er **${d.navn}**? Trykk på tegningen.`, bilde: B.b, svar: d.k, blant, o, losning: los };
+  const slag = velg(r, [[n < 4 && !B.lett ? 3 : 0, "navn"], [B.lett ? 0 : n < 5 ? 3 : 1, "spor"], [n > 1 && !B.lett && L.length > 3 && alene.length > 1 ? 2 : 0, "tall"], [n > 1 || B.lett ? 3 : 0, "ledd"], [n > 2 || B.lett ? 2.5 : 0, "gjor"]].filter(x => x[0]));
+  if (slag === "navn") return { type: "trykk", sp: B.hvor ? B.hvor.replace("#", d.navn) : `Hvor er **${d.navn}**? Trykk på tegningen.`, bilde: B.b, svar: d.k, blant, o, losning: los };
   if (slag === "spor") return { type: "valg", sp: B.sp || "Hva heter delen med spørsmålstegnet?", fig: F.bilde(B.b, { ...o, spor: d.k }), svar: d.navn, feil: andre.map(y => y.navn), losning: los };
   if (slag === "tall") { const p = r.bland([d, ...alene]); return { type: "par", sp: "Hvilket navn hører til hvert tall på tegningen?", fig: F.bilde(B.b, { ...o, tall: p.map(y => y.k) }), par: p.map((y, i) => [String(i + 1), y.navn]), losning: [{ t: p.map((y, i) => `**${i + 1}** er ${y.navn}.`).join(" "), f: F.bilde(B.b, { ...o, navn: p.map(y => y.k) }) }] }; }
   if (slag === "ledd") return { type: "trykk", sp: `Trykk på det beskrivelsen passer til:\n\n{lilla:«${pkt(d.om)}»}`, bilde: B.b, svar: d.k, blant, o, losning: los };
@@ -99,6 +101,18 @@ const klimaSim = (r, n) => {
   if (r.sjanse(.55)) { const k = r.av(["storfe", "ost", "laks", "kylling", "belg"]), g = r.hel(4, 14) * 25, v = F.MATTALL.klima[k] * g / 1000, d = Math.max(F.MATTALL.klima[k] * .026, .02); return { type: "sim", sp: `Hvor mye **${KN[k]}** gir omtrent **${tall(runde(v, v < 1 ? 2 : 1))} kg** klimagass? Still inn mengden.`, sim: "klimamat", vis: ["g"], start: { vare: k, g: g < 200 ? 400 : 50 }, maal: { co2: [runde(v - d, 3), runde(v + d, 3)] }, riktige: { g }, losning: `**${g} gram** ${KN[k]} gir ${tall(runde(v, 2))} kg, fordi 1 kg gir ${tall(F.MATTALL.klima[k])} kg.`, hint: "Flytt mengden og se på det røde tallet." }; }
   const V = F.MATTALL.vann, k = r.av(["storfe", "kylling", "korn", "frukt"]), g = r.hel(2, 10) * 50; return { type: "sim", sp: `Hvor mye **${{ storfe: "storfekjøtt", kylling: "kylling", korn: "korn og brød", frukt: "frukt" }[k]}** har et vannavtrykk på omtrent **${tall(Math.round(V[k] * g / 1000))} liter**? Still inn mengden.`, sim: "vannavtrykk", vis: ["g"], start: { vare: k, g: g < 300 ? 500 : 100 }, maal: { liter: [Math.round(V[k] * (g - 20) / 1000), Math.round(V[k] * (g + 20) / 1000)] }, riktige: { g }, losning: `**${g} gram**. Tallet er et snitt for verden, og det meste er regn som faller på åker og beite. I Norge er vann sjelden knapt, men mange andre steder er det det.`, hint: "Flytt mengden og følg med på antall liter." };
 };
+// Les av tegningen med tallene for frakt og for svinn: { grad, spørsmål, delen, hvorfor }
+const lesAv = (bilde, blant, l) => { const L = R(l).map(([n, sp, svar, los]) => ({ n: +n, sp, svar, los })); return (r, n) => { const x = r.av(L.filter(y => y.n <= n && y.n >= n - 2)); return { type: "trykk", sp: x.sp, bilde, svar: x.svar, blant, losning: [{ t: x.los, f: F.bilde(bilde, { lys: [x.svar] }) }], hint: "Les av tallene på tegningen, og sammenlign." }; }; };
+const lesFrakt = lesAv("mattransport", ["fly", "bil", "tog", "baat"], `1 # Trykk på fraktmåten som gir **minst** utslipp per tonn og kilometer. # baat # **Skipet** gir 10 gram. Ett skip tar tusenvis av tonn på en gang.
+1 # Trykk på fraktmåten som gir **fire ganger** så mye utslipp som toget. # bil # Toget gir 50 gram. 4 · 50 = 200 gram, og det er **lastebilen**.
+2 # Trykk på fraktmåten som gir **fem ganger** så mye utslipp som skipet. # tog # 5 · 10 = 50 gram. Det er **toget**.
+2 # Trykk på fraktmåten som gir **fem til seks ganger** så mye utslipp som lastebilen. # fly # 1130 : 200 = 5,65. Det er **flyet**.
+3 # Trykk på fraktmåten som gir **5 prosent** av utslippet til lastebilen. # baat # 5 % av 200 er 10 gram. Det er **skipet**.
+3 # Et tonn mat fraktes 100 km og gir 5 kg klimagass. Trykk på fraktmåten. # tog # 5 kg er 5000 gram. 5000 : 100 = 50 gram per kilometer. Det er **toget**.
+4 # To tonn mat fraktes 500 km og gir 200 kg klimagass. Trykk på fraktmåten. # bil # 200 000 g : 500 km = 400 g per kilometer for to tonn, altså 200 g per tonn. Det er **lastebilen**.
+4 # Ti tonn bananer fraktes 9000 km og gir 900 kg klimagass. Trykk på fraktmåten. # baat # 900 000 g : 9000 km = 100 g per kilometer for ti tonn, altså 10 g per tonn. Det er **skipet**.
+5 # Et halvt tonn bær fraktes 4000 km og gir 2260 kg klimagass. Trykk på fraktmåten. # fly # 2 260 000 g : 4000 km = 565 g per kilometer for et halvt tonn, altså 1130 g per tonn. Det er **flyet**.
+5 # Du bytter fra lastebil og sparer **tre firedeler** av utslippet. Trykk på det du byttet til. # tog # En firedel er igjen: 200 : 4 = 50 gram. Det er **toget**.`);
 lag({
   id: "mh8-klima", kap: "Klima og svinn", navn: "Maten og klimaet", ikon: "🌍", om: "Hvorfor en biff og en bønnegryte har så ulikt avtrykk.",
   forklar: () => [
@@ -111,11 +125,7 @@ lag({
     { t: "Små endringer i retter mange lager ofte, betyr mest. Her er halvparten av kjøttet byttet med linser. Avtrykket fra kjøttet og linsene går fra 9,5 til 5 kg, og sausen blir både rundere og rimeligere.", f: F.oppskrift({ tittel: "Halvt om halvt-bolognese", porsjoner: 4, tid: "40 min", bilde: F.rett("pasta"), ting: [[200, "g", "kjøttdeig"], [1.5, "dl", "røde linser"], [1, "", "løk"], [2, "", "gulrøtter"], [2, "", "fedd hvitløk"], [1, "ss", "rapsolje"], [2, "ss", "tomatpuré"], [2, "bokser", "hakkede tomater (400 g)"], [2, "dl", "vann"], [2, "ts", "tørket oregano"], [1, "ts", "salt"], [350, "g", "fullkornspasta"]], utstyr: ["stor stekepanne eller gryte", "gryte til pasta", "rivjern"], steg: ["Finhakk løk og hvitløk, og riv gulrøttene. Skyll linsene i en sil.", "Brun kjøttdeigen i oljen på sterk varme, til det ikke er noe rosa igjen.", "Ha i løk, hvitløk, gulrot og tomatpuré. Fres i 3 minutter.", "Ha i linser, tomater, vann, oregano og salt. Småkok under lokk i 20 minutter. Rør av og til, for linser setter seg lett i bunnen.", "Kok pastaen i 3,5 liter vann mens sausen koker.", "Smak til. Trenger den syre, sødme eller salt?"], tips: "Uten kjøtt: Bruk 3 dl linser og 5 dl vann. En skje soyasaus gir umami." }) },
     { t: "**Gjør dette på kjøkkenet:** Velg en rett dere lager ofte. Finn råvaren med størst avtrykk, og prøv å bytte halvparten med noe annet. Smak: Hva ble bedre, og hva må justeres?" }
   ],
-  V: { Q: 3.2, S: 1.4 }, X: [[1.8, 1, 5, co2Q], [1.1, 4, 5, bytteQ], [.8, 2, 5, fraktQ], [.8, 2, 5, klimaSim]],
-  I: [{ b: "mattransport", n: [1, 3], sp: "Hva slags frakt viser spørsmålstegnet?", d: `1 # fly # flyet # Det gir mest utslipp per tonn og kilometer.
-1 # bil # lastebilen # Den kjører det meste av maten den siste delen av veien.
-1 # tog # toget # Det gir omtrent en firedel så mye utslipp som lastebilen.
-1 # baat # skipet # Det gir minst utslipp og frakter blant annet bananer.` }],
+  V: { Q: 3.2, S: 1.4 }, X: [[1.8, 1, 5, co2Q], [1.1, 4, 5, bytteQ], [.8, 2, 5, fraktQ], [.8, 2, 5, klimaSim], [.7, 1, 5, lesFrakt]],
   S: [{ n: [1, 4], sp: "Har maten vanligvis høyt eller lavt klimaavtrykk **per kilo**?", k: ["Lavt", "Høyt"], hint: "Skill mellom planter og produkter fra drøvtyggere.", t: `0 # poteter
 0 # gulrøtter
 0 # linser
@@ -133,7 +143,7 @@ lag({
 1 # lastebiler mellom byer
 2 # bilturen til butikken
 2 # stekeovnen som er på uten mat i
-2 # mat som blir kastet fra kjøleskapet` }, { n: [3, 5], sp: "Taler argumentet for å ha **mange** beitedyr i Norge, eller for å ha **færre**?", k: ["For mange", "For færre"], hint: "Du trenger ikke være enig. Hvem ville brukt argumentet?", t: `0 # Gras kan ikke spises av mennesker.
+2 # kokeplata som står på for lenge` }, { n: [3, 5], sp: "Taler argumentet for å ha **mange** beitedyr i Norge, eller for å ha **færre**?", k: ["For mange", "For færre"], hint: "Du trenger ikke være enig. Hvem ville brukt argumentet?", t: `0 # Gras kan ikke spises av mennesker.
 0 # Mye norsk jord passer ikke til matkorn.
 0 # Beite hindrer at landskapet gror igjen.
 0 # Husdyr gir arbeid i bygder med lite annet.
@@ -178,7 +188,7 @@ lag({
 2 # Hvorfor har storfekjøtt høyere avtrykk enn kylling? # Kyr lager metan og trenger mer fôr # Kyr må fraktes lenger enn kylling|Storfekjøtt må lagres kaldere|Kylling får aldri importert fôr # Kyr vokser også saktere, så de spiser i lengre tid før slakt. # # m:biff+m:kyllingfilet
 2 # Hvilken klimagass kommer fra magen til kyr og sauer? # Metan # Oksygen|Helium|Nitrogen # Mikrober i vomma lager metan når de bryter ned gras. # # s:kubeite
 2 # Bananer kommer fra Mellom-Amerika. Hvorfor er avtrykket likevel lavt? # De fraktes med skip # De vokser på båten|De veier ingenting|De flys om natten # Ett skip tar enorme mengder, så det blir lite utslipp per kilo. # # m:banan
-2 # Hva er **bærekraftig** matproduksjon? # Den dekker behovene nå uten å ødelegge for dem som kommer etter # Den gir så mye mat som mulig hvert år, uansett hva det koster naturen|Den skjer bare i det landet der maten blir spist # Begrepet handler om natur, mennesker og økonomi på en gang.
+2 # Hva er **bærekraftig** matproduksjon? # Den dekker behovene nå uten å ødelegge for dem som kommer etter # Den gir så mye mat som mulig hvert år, uansett hva det koster naturen|Den skjer bare i det landet der maten blir spist|Den bruker ingen maskiner og ikke noe strøm på veien til butikken # Begrepet handler om natur, mennesker og økonomi på en gang.
 3 # Ferske bringebær i januar kan ha høyt avtrykk. Hvorfor? # De kan være fløyet hit # Røde bær gir mer gass|Bær har mye metan|De er tyngre enn sommerens # Frosne bær eller norske bær i sesong er ofte et lettere valg. # # m:bringebaer
 3 # Hvorfor er rismarker en kilde til metan? # Mikrober uten oksygen lager gassen i den våte jorda # Risplantene slipper ut metan når de blomstrer|Bøndene brenner halmen, og da dannes det metan|Traktorene på rismarkene går på metan # Når jorda står under vann, er det lite oksygen der. # # s:risterrasse
 3 # Hvorfor er ikke **per kilo** alltid den beste måten å sammenligne på? # Matvarer gir ulik næring, og vi spiser ulike mengder # Klimagass kan ikke måles i kilo, bare i liter|Tallene blir alltid høyere når vi regner per kilo|Alle matvarer har likt avtrykk når de er kokt # Noen regner derfor per 100 gram protein eller per porsjon.
@@ -222,7 +232,17 @@ litt yoghurt på bunnen # dressing eller vaffelrøre # tomatsaus på boks|kjøtt
 myke epler # eplemos eller smuldrepai # tacokrydder|fiskekaker|majones # m:eple
 kyllingskrog etter middagen # kraft til suppe # smoothie|müsli|kakefyll # m:kyllinglar
 stilken på brokkoli # råkost eller suppe # saft|kakestrø|sjokolade # m:brokkoli`).map(([v, s, f, b]) => ({ v, s, f: D(f), b: b === "rester" ? "m:potet" : b }));
-const reddQ = (r, n) => { const x = r.av(REDD); return { type: "valg", sp: `Du har **${x.v}**. Hva er en god måte å bruke det på?`, fig: figur(x.b), svar: stor1(x.s), feil: x.f.map(stor1), losning: `**${stor1(x.s)}.** Rester som har stått kaldt, holder seg i 2–4 dager. Lukt og se etter før du bruker dem, og varm varme retter til de er rykende varme.`, hint: "Hvilken rett trenger akkurat den smaken og konsistensen?" }; };
+const reddQ = (r, n) => { const x = r.av(REDD); return { type: "valg", sp: `Du har **${x.v}**. Hva er en god måte å bruke det på?`, fig: figur(x.b), svar: stor1(x.s), feil: x.f.map(stor1), losning: `**${stor1(x.s)}.** ${/kokt|kylling/.test(x.v) ? "Rester som er kjølt raskt, holder seg i 2–4 dager i kjøleskapet. Varm dem til de er rykende varme." : "Se, lukt og smak først. Er det mugg eller vond lukt, skal det kastes."}`, hint: "Hvilken rett trenger akkurat den smaken og konsistensen?" }; };
+const lesSvinn = lesAv("matsvinn", ["gaard", "industri", "butikk", "hjemme"], `1 # Trykk på leddet der det kastes **mest** mat. # hjemme # **Hjemme** kastes 35 kg per person i året. Mye av det er rester, brød, frukt og grønt.
+1 # Trykk på leddet der det kastes **fem ganger** så mye som i butikken. # hjemme # Butikken kaster 7 kg per person. 5 · 7 = 35 kg, og det er **hjemme**.
+2 # Trykk på leddet der det kastes **halvannen gang** så mye som på gården. # industri # Gården kaster 8 kg. 1,5 · 8 = 12 kg, og det er **industrien**.
+2 # Trykk på leddet der det kastes **1 kg mindre** enn på gården. # butikk # 8 − 1 = 7 kg. Det er **butikken**.
+3 # Trykk på leddet som står for omtrent **en tredel** av det hjemmene kaster. # industri # 35 : 3 er omtrent 12 kg. Det er **industrien**.
+3 # Varer går ut på dato før noen kjøper dem. Trykk på leddet der dette skjer. # butikk # I **butikken**. Lavere pris på varer med kort dato hjelper.
+4 # Et ledd halverer svinnet sitt, og kaster da 17,5 kg per person. Trykk på leddet. # hjemme # 2 · 17,5 = 35 kg. Det er **hjemme**.
+4 # Gulrøtter blir liggende igjen på jordet fordi de er skjeve. Trykk på leddet der dette skjer. # gaard # På **gården**. Noen steder kan slike grønnsaker selges billigere eller bli til suppe.
+5 # Et ledd kutter svinnet med 25 prosent, og kaster da 9 kg per person. Trykk på leddet. # industri # 75 % er 9 kg. 9 : 0,75 = 12 kg. Det er **industrien**.
+5 # Et ledd kutter svinnet med en firedel, og kaster da 6 kg per person. Trykk på leddet. # gaard # Tre firedeler er 6 kg, så en firedel er 2 kg, og alt er 8 kg. Det er **gården**.`);
 lag({
   id: "mh8-svinn", kap: "Klima og svinn", navn: "Matsvinn: tall og tiltak", ikon: "🗑️", om: "Hvor mye spiselig mat som kastes, hvorfor, og hva som virker.",
   forklar: () => [
@@ -236,11 +256,7 @@ lag({
     { t: "En restemiddag trenger en base, noe grønt, noe med protein og en god smak. Oppskriften er bare et eksempel.", f: F.oppskrift({ tittel: "Pytt i panne med det du har", porsjoner: 4, tid: "25 min", bilde: F.rett("omelett"), ting: [[800, "g", "kokte poteter"], [1, "", "løk"], [300, "g", "grønnsaker, kokte eller rå"], [200, "g", "rester av kjøtt, eller bønner"], [2, "ss", "rapsolje"], [4, "", "egg"], [0.5, "ts", "salt"], ["", "", "pepper og urter"]], utstyr: ["stor stekepanne", "liten stekepanne til egg"], steg: ["Skjær alt i terninger på omtrent 1 cm. Like store biter blir like varme.", "Stek potetene i halvparten av oljen på ganske sterk varme i 8 minutter. La dem ligge i ro, så blir de sprø.", "Ha i løk og rå grønnsaker, og stek i 5 minutter til.", "Ha i kokte rester, og varm til alt er rykende varmt.", "Stek eggene i resten av oljen, og legg dem på toppen. Smak til."], tips: "Er noen allergiske mot egg, bruker du flere bønner. Syltet rødbete eller agurk ved siden av gir syre." }) },
     { t: "**Gjør dette på kjøkkenet:** Lag en «spis meg først»-boks i kjøleskapet, og legg i det som må brukes. Prøv i to uker. Hva havnet der oftest, og hva kunne dere kjøpt mindre av?" }
   ],
-  V: { Q: 3.2, S: 1.4 }, X: [[2, 2, 5, vektQ], [1, 1, 4, mengdeQ], [1, 1, 4, reddQ]],
-  I: [{ b: "matsvinn", n: [1, 3], sp: "Hvilket ledd i matkjeden peker spørsmålstegnet på?", o: {}, d: `1 # gaard # gården # Noe blir liggende på jordet eller har feil størrelse.
-1 # industri # industrien # Rester fra produksjon og varer med feil.
-1 # butikk # butikken # Varer går ut på dato før noen kjøper dem.
-1 # hjemme # hjemmene # Her kastes det aller mest.` }],
+  V: { Q: 3.2, S: 1.4 }, X: [[2, 2, 5, vektQ], [1, 1, 4, mengdeQ], [1, 1, 4, reddQ], [.7, 1, 5, lesSvinn]],
   S: [{ n: [1, 3], sp: "Er det **matsvinn** eller matavfall vi ikke kan spise?", k: ["Matsvinn", "Annet matavfall"], hint: "Kunne maten vært spist på et tidspunkt?", t: `0 # brødskiver som ble gamle
 0 # pasta igjen i gryta
 0 # et uspist eple
@@ -293,7 +309,7 @@ lag({
   P: `1 # Bananskall er matavfall, men ikke matsvinn # Alt som havner i matdunken, er matsvinn
 1 # Brød kan fryses # Brød blir farlig av å fryses
 2 # Hjemmene står for omtrent halvparten av svinnet # Butikkene kaster aller mest mat i Norge
-2 # Mat kan være fin etter «best før» # «Best før» betyr farlig dagen etter
+2 # Etter «best før» kan maten fortsatt være fin # «Best før» betyr farlig dagen etter
 3 # Kildesortering er bra, men gir ikke mindre svinn # Når maten sorteres, er den ikke svinn lenger
 3 # Et tilbud er bare billig hvis maten blir spist # Det lønner seg alltid å kjøpe tre for to
 4 # Svinn på gården kan skyldes krav til form og størrelse # Bønder kaster aldri mat
@@ -349,18 +365,18 @@ lag({
     { t: "I mange hundre år vokste nesten all maten på noen korte sommermåneder. Det folk høstet, slaktet og fisket, måtte vare til neste sommer. Uten kjøleskap var svaret å **konservere**: ta bort vannet, eller gjøre maten så salt eller sur at bakteriene ikke trives. Trykk på metodene.", f: F.bilde("konservering", { utforsk: true }) },
     { t: "Derfor er så mye norsk tradisjonsmat tørket, saltet, røykt eller syrnet. **Stabburet** var kjøleskap, fryser og bank på en gang. Legg merke til den løse trappa og stolpene: De skulle holde mus og fukt ute.", f: F.bilde("stabbur", { utforsk: true }) },
     { t: "**Naturen** bestemte hva folk spiste hvor. Langs kysten var det fisk og sild. På Vestlandet gikk sauene ute, og jula fikk *pinnekjøtt*. I kornbygdene på Østlandet hadde folk griser, og der ble *ribbe* vanlig.\n\n**Tørrfisk** fra nord ble tørket av kald vind og solgt til Europa alt i vikingtida. Den er fortsatt en stor eksportvare.", f: F.bilde("torkfisk", { utforsk: true }) },
-    { t: "«Ekte norsk» mat er ofte kommet utenfra. **Poteten** er fra Sør-Amerika og kom til Norge på 1700-tallet. **Kaffe** er fra Afrika. **Kanel** i bollene er fra Asia. Det som er nytt for én generasjon, er tradisjon for den neste.", f: F.tidslinje([[1750, "Poteten kommer"], [1900, "Gjærbrød blir vanlig"], [1932, "Oslofrokosten"], [1980, "Frossen pizza"]]) },
+    { t: "«Ekte norsk» mat er ofte kommet utenfra. **Poteten** er fra Sør-Amerika og kom til Norge på 1700-tallet. **Kaffe** er fra Afrika. **Kanel** i bollene er fra Asia. Det som er nytt for én generasjon, er tradisjon for den neste.", f: F.tidslinje([[1900, "Gjærbrød blir vanlig"], [1980, "Frossen pizza"]], { perioder: [[1750, 1810, "Poteten blir vanlig"], [1930, 1940, "Oslofrokosten"]] }) },
     { t: "Hva endrer matvanene? **Teknologi** (komfyr, fryser), **råd og lover**, **penger**, **handel** og **mennesker som flytter**. Folk som har kommet til Norge, har tatt med seg retter som nå er hverdagsmat for mange. Nordmenn som reiste ut, tok lefsa med til Amerika." },
     { t: "Norge har hatt flere matkulturer hele tida. Samisk, kvensk, skogfinsk og romani/taternes matkultur er alle en del av landets historie. *Kaffeost* brukes både i samisk og kvensk tradisjon, og *motti* er en skogfinsk rett av havremel. Neste ferdighet handler om samisk mat." },
     { t: "Fårikål ble kåret til nasjonalrett i 1972 og på nytt i 2014. Den viser hvordan enkle råvarer og lang tid kan gi mye smak.", f: F.oppskrift({ tittel: "Fårikål", porsjoner: 4, tid: "2 t 45 min", bilde: F.rett("farikal"), ting: [[1.5, "kg", "lammekjøtt med bein (fårikålkjøtt)"], [1.5, "kg", "hodekål"], [4, "ts", "hel svart pepper"], [2, "ts", "salt"], [3, "dl", "vann"], [1, "kg", "poteter"]], utstyr: ["stor gryte med lokk", "kokkekniv"], steg: ["Del kålen i båter. La stilken sitte i, så holder båtene sammen.", "Legg kjøtt og kål lagvis i gryta, med det feteste kjøttet nederst. Dryss salt og pepper mellom lagene.", "Hell på vannet, kok opp, og legg på lokk.", "La det småkoke i 2–2,5 timer. Retten er ferdig når kjøttet løsner fra beinet.", "Kok potetene de siste 25 minuttene.", "Server rykende varmt på varme tallerkener."], tips: "Hvorfor så lenge? Seigt kjøtt har bindevev som må bli til gelatin. Uten kjøtt: Bruk kål, rotgrønnsaker og hvite bønner, og kok i 40 minutter." }) },
     { t: "**Gjør dette i praksis:** Spør en voksen over 60 år hva som var hverdagsmat da de var 13. Hva spiser du som de aldri hadde smakt, og omvendt? Finn én grunn til hver forskjell." }
   ],
   V: { Q: 3.2, I: 1.4, S: 1.4 }, X: [[1.7, 1, 5, rettQ], [1.4, 2, 5, konsQ], [.4, 3, 5, tidQ]],
-  I: [{ b: "stabbur", n: [1, 4], d: `1 # stolper # stolpene # De løfter huset opp fra bakken, så mus og fukt holdes ute.
+  I: [{ b: "stabbur", lett: 1, n: [1, 4], d: `1 # stolper # stolpene # De løfter huset opp fra bakken, så mus og fukt holdes ute.
 2 # trapp # den løse trappa # Åpningen inn til døra gjorde det vanskelig for mus å komme inn.
 2 # korn # kornbingen # Her lå kornet tørt gjennom vinteren.
 2 # speke # spekematen # Saltet kjøtt hang i luft og tørket videre.
-1 # flatbrod # flatbrødet # Tørt brød som kunne ligge i månedsvis.` }, { b: "torkfisk", n: [2, 4], d: `2 # hjell # hjellen # Et stativ av stokker som fisken henger på.
+1 # flatbrod # flatbrødet # Tørt brød som kunne ligge i månedsvis.` }, { b: "torkfisk", lett: 1, n: [2, 4], d: `2 # hjell # hjellen # Et stativ av stokker som fisken henger på.
 2 # fisk # torsken # Den henger to og to, uten salt.
 3 # vind # vinden # Den frakter bort fuktigheten.` }, { b: "klippfisk", n: [3, 5], sp: "Hva viser spørsmålstegnet?", d: `3 # flekke # flekkingen # Fisken deles, og ryggbeinet tas ut.
 3 # salte # saltingen # Salt trekker vann ut av fisken.
@@ -372,7 +388,7 @@ lag({
 0 # surmelk
 0 # torsk
 0 # havre
-1 # potet # Den kommer fra Sør-Amerika.
+1 # potet # Poteten kommer fra Sør-Amerika.
 1 # tomat # Tomaten er også fra Amerika.
 1 # mais
 1 # paprika
@@ -400,7 +416,7 @@ lag({
   K: `1 # Slik lages lefse. # kok og mos potetene|bland inn mel|kjevle tynt|stek på takke|smør og brett # Potetlefser er myke fordi potetene holder på vann.
 2 # Fårikål til søndag. Hva gjør du først og sist? # del kålen i båter|legg kjøtt og kål lagvis|hell på vann|småkok i over to timer|server på varme tallerkener # Lang tid og lav varme gjør kjøttet mørt.
 3 # Fra torsk til lutefisk. # torsken fanges i nord|den henges på hjell til den er tørr|den tørre fisken bløtlegges i vann|den ligger i lut og sveller|luta vannes ut|fisken dampes eller bakes # Tørkingen gjør at den holder i årevis, og luta gjør den myk igjen.
-4 # Hvordan kan en ny rett bli «norsk»? # noen få smaker den på reise|en butikk begynner å selge ingrediensene|familier lager sin egen variant|den blir en fast vane|barna synes den alltid har vært der # Slik gikk det med tacoen fra 1960-tallet til i dag.`,
+4 # Hvordan kan en ny rett bli «norsk»? # noen få smaker den på reise eller hos naboer|en butikk begynner å selge ingrediensene|familier lager sin egen variant|den blir en fast vane|barna synes den alltid har vært der # Slik gikk det med tacoen fra 1960-tallet til i dag.`,
   Y: `1 # Før kjøleskapet måtte maten [konserveres|kastes]. Den kunne tørkes, røykes eller [saltes|vaskes].
 2 # Tørrfisk er tørket [uten|med] salt. Klippfisk er [saltet|syltet] og tørket.
 3 # Pinnekjøtt er av [lam|svin] og kommer fra [Vestlandet|Finnmark]. Ribbe er av [svin|lam].
@@ -453,10 +469,11 @@ const SAMORD = R(`brød som stekes på stein, panne eller glør # gáhkku # gáh
 brød # láibi # lájbbe # laejpie # brød
 fisk # guolli # guolle # guelie # fisk`).map(([om, nord, lule, sor, kort]) => ({ om, kort, nord, lule, sor }));
 const SPR = { nord: "nordsamisk", lule: "lulesamisk", sor: "sørsamisk" };
+const ordtabell = x => { const y = SAMORD.filter(z => z !== x); return F.tabell([["", ...y.map(z => stor1(z.kort))], ...Object.keys(SPR).map(k => [stor1(SPR[k]), ...y.map(z => z[k])])]); };
 const samordQ = (r, n) => {
   const x = r.av(SAMORD), sp = r.av(Object.keys(SPR)), alle = `**Nordsamisk** ${x.nord} · **lulesamisk** ${x.lule} · **sørsamisk** ${x.sor}.`;
-  if (n < 4 || r.sjanse(.4)) { const y = r.trekk(SAMORD, 3); return r.sjanse(.5) ? { type: "par", sp: `Hva betyr ordene på **${SPR[sp]}**?`, par: y.map(z => [stor1(z[sp]), z.om]), losning: y.map(z => `**${stor1(z[sp])}** betyr ${z.kort}.`).join(" "), hint: "Ordet for det flate brødet ligner i alle de tre språkene." } : { type: "par", sp: `Ordet for **${x.kort}** i tre samiske språk. Hvilket hører til hvor?`, fig: F.tabell([["", "Nordsamisk", "Lulesamisk", "Sørsamisk"], ...SAMORD.filter(z => z !== x).map(z => [z.kort, z.nord, z.lule, z.sor])]), par: Object.keys(SPR).map(k => [stor1(SPR[k]), x[k]]), losning: alle, hint: "Se etter mønsteret i tabellen: Hvordan slutter ordene i hvert språk?" }; }
-  return { type: "valg", sp: `Du leser ordet **${x[sp]}** på en meny. Hvilket språk er det?`, fig: F.tabell([["", "Nordsamisk", "Lulesamisk", "Sørsamisk"], ...SAMORD.filter(z => z !== x).map(z => [z.kort, z.nord, z.lule, z.sor])]), svar: stor1(SPR[sp]), feil: [...Object.keys(SPR).filter(k => k !== sp).map(k => stor1(SPR[k])), "Kvensk"], losning: `${alle} Språkene er i slekt, men så ulike at det ene ikke uten videre forstås av dem som snakker det andre.`, hint: "Sammenlign endelsen med de andre ordene i tabellen." };
+  if (n < 4 || r.sjanse(.4)) { const y = r.trekk(SAMORD, 3); return r.sjanse(.5) ? { type: "par", sp: `Hva betyr ordene på **${SPR[sp]}**?`, par: y.map(z => [stor1(z[sp]), z.om]), losning: y.map(z => `**${stor1(z[sp])}** betyr ${z.kort}.`).join(" "), hint: "Ordet for det flate brødet ligner i alle de tre språkene." } : { type: "par", sp: `Ordet for **${x.kort}** i tre samiske språk. Hvilket hører til hvor?`, fig: ordtabell(x), par: Object.keys(SPR).map(k => [stor1(SPR[k]), x[k]]), losning: alle, hint: "Se etter mønsteret i tabellen: Hvordan slutter ordene i hvert språk?" }; }
+  return { type: "valg", sp: `Du leser ordet **${x[sp]}** på en meny. Hvilket språk er det?`, fig: ordtabell(x), svar: stor1(SPR[sp]), feil: [...Object.keys(SPR).filter(k => k !== sp).map(k => stor1(SPR[k])), "Kvensk"], losning: `${alle} Språkene er i slekt, men så ulike at det ene ikke uten videre forstås av dem som snakker det andre.`, hint: "Sammenlign endelsen med de andre ordene i tabellen." };
 };
 const ARST = R(`giđđadálvi # vårvinter # februar og mars # Lufta er kald og tørr, så mange henger kjøtt til tørk.
 giđđa # vår # april og mai # Reinen er på vei til kalvingslandet.
@@ -472,7 +489,7 @@ const arstidQ = (r, n) => {
 };
 const BIDOS = [["reinkjøtt", 500, "g"], ["poteter", 4, ""], ["gulrøtter", 2, ""], ["vann eller kraft", 1, "liter"]];
 const bidosQ = (r, n) => {
-  if (r.sjanse(.6)) { const p = r.av(n < 4 ? [2, 8, 12] : [6, 10, 14, 26]), [navn, m, e] = r.av(BIDOS), sv = m * p / 4; return { type: "tall", sp: `En oppskrift på bidos til **4** har **${tall(m)}${e ? " " + e : ""} ${navn}**. Hvor mye trengs til **${p}** personer?`, fig: F.rett("bidos"), svar: sv, enhet: e || "stk", losning: `Til én: ${tall(m)} : 4 = ${tall(m / 4)}. ${tall(m / 4)} · ${p} = **${tall(sv)}${e ? " " + e : ""}**.${Number.isInteger(sv) || e ? "" : " I praksis runder du av til en hel."}`, hint: "Finn mengden til én person først." }; }
+  if (r.sjanse(.6)) { const p = r.av(n < 4 ? [2, 8, 12] : [6, 10, 14, 26]), [navn, m, e] = r.av(BIDOS), sv = m * p / 4; return { type: "tall", sp: `En oppskrift på bidos til **4** har **${tall(m)}${e ? " " + e : ""} ${navn}**. Hvor ${e ? "mye" : "mange"} trengs til **${p}** personer?`, fig: F.rett("bidos"), svar: sv, enhet: e || "stk", losning: `Til én: ${tall(m)} : 4 = ${tall(m / 4)}. ${tall(m / 4)} · ${p} = **${tall(sv)}${e ? " " + e : ""}**.${Number.isInteger(sv) || e ? "" : " I praksis runder du av til en hel."}`, hint: "Finn mengden til én person først." }; }
   const kg = r.av([2, 4, 5, 8]), p = r.av([50, 60, 70]); return { type: "tall", sp: `Ferskt kjøtt er for det meste vann. Tenk deg at **${kg} kg** reinkjøtt mister **${p} %** av vekta når det tørker. Hvor mange kilo veier det tørre kjøttet?`, fig: F.mat("reinkjott", { b: 110 }), svar: runde(kg * (100 - p) / 100, 2), enhet: "kg", hvis: { [tall(runde(kg * p / 100, 2))]: "Så mye forsvinner. Hvor mye er igjen?" }, losning: `Det er ${100 - p} % igjen. ${tall((100 - p) / 100)} · ${kg} = **${tall(runde(kg * (100 - p) / 100, 2))} kg**. Tørt kjøtt er lett å bære og holder seg lenge. Det var viktig for folk på flytting, og er praktisk på tur i dag.`, hint: "Hvor mange prosent er igjen?" };
 };
 lag({
@@ -495,15 +512,15 @@ lag({
 2 # kjele # kjelen # Den henger over ilden.
 3 # reahpen # reahpen # Åpningen i toppen der røyken går ut.
 4 # boassu # boaššu # Plassen innerst, bak ildstedet, for mat og kokekar.
-4 # loaidu # loaidu # Plassen på siden av ildstedet der folk sitter og sover.` }, { b: "njalla", n: [2, 4], d: `2 # bu # den lafta bua # Her lå maten tørt og kjølig.
+4 # loaidu # loaidu # Plassen på siden av ildstedet der folk sitter og sover.` }, { b: "njalla", lett: 1, n: [2, 4], d: `2 # bu # den lafta bua # Her lå maten tørt og kjølig.
 2 # stamme # trestammen # Den ene stolpen gjorde det vanskelig for dyr å klatre opp.
 3 # stige # stigen # Den ble tatt bort når ingen skulle opp.` }],
-  S: [{ n: [1, 4], sp: "Hører maten eller ordet særlig til **kyst og fjord** eller til **reindrift**?", k: ["Sjøsamisk: kyst og fjord", "Reindrift"], hint: "Hva er råvaren?", t: `0 # rognbollesuppe # Den står høyt i sjøsamiske områder i Nord-Troms.
+  S: [{ n: [1, 4], sp: "Hører maten eller ordet særlig til **kyst og fjord** eller til **reindrift**?", k: ["Sjøsamisk: kyst og fjord", "Reindrift"], hint: "Hva er råvaren?", t: `0 # rognbollesuppe # Rognbollesuppe er mye brukt i sjøsamiske områder i Nord-Troms.
 0 # fersk torsk med lever
 0 # tørket sei
 0 # garnfiske i fjorden
-1 # suovas # Saltet og røykt reinkjøtt.
-1 # gurpi # Hakket reinkjøtt som er røykt.
+1 # suovas # *Suovas* er saltet og røykt reinkjøtt.
+1 # gurpi # *Gurpi* er hakket reinkjøtt som er røykt.
 1 # tørket reinkjøtt
 1 # kokt kjøtt med margbein
 1 # flytting mellom beiter` }, { n: [2, 5], sp: "Hvilken metode er dette?", k: ["Tørke", "Røyke", "Koke", "Steke på panne"], antall: 6, hint: "Hva er varmekilden, og er det vann i gryta?", t: `0 # kjøtt henger ute på vårvinteren
@@ -583,8 +600,8 @@ momo # Nepal # NP # små deigputer med fyll, dampet og servert med saus # Slektn
 const LANDHINT = { VN: "Landet er langt og smalt og ligger ved Sørkinahavet.", KR: "Landet ligger på en halvøy mellom Kina og Japan.", JP: "Landet er en rekke øyer lengst øst.", CN: "Landet er et av de to med flest innbyggere.", IN: "Landet er en stor trekant ut i Indiahavet.", TH: "Landet ligger vest for Laos og Kambodsja.", PK: "Landet ligger rett vest for India.", ID: "Landet er et øyrike ved ekvator.", NP: "Et fjelland mellom India og Kina." };
 const LAND8 = { VN: "Vietnam", KR: "Sør-Korea", JP: "Japan", CN: "Kina", IN: "India", TH: "Thailand", PK: "Pakistan", ID: "Indonesia", NP: "Nepal" };
 const landQ = (r, n) => {
-  const l = r.trekk(ASIA, 4), x = l[0], los = `**${stor1(x.rett)}** (${LAND8[x.k]}): ${pkt(x.om)} ${x.mer}`;
-  if (r.sjanse(.4)) return { type: "kart", kart: "asia", svar: x.k, sp: n < 4 ? `**${stor1(x.rett)}** er ${x.om}. Retten er særlig kjent fra **${LAND8[x.k]}**. Trykk på landet.` : `**${stor1(x.rett)}** er ${x.om}. Trykk på landet den er særlig kjent fra.`, losning: los, hint: LANDHINT[x.k] };
+  const l0 = r.trekk(ASIA, 5), begge = l0.some(y => y.rett === "momo") && l0.some(y => y.rett === "dim sum"), l = (begge ? l0.filter(y => y.rett !== "dim sum") : l0).slice(0, 4), x = l[0], los = `**${stor1(x.rett)}** (${LAND8[x.k]}): ${pkt(x.om)} ${x.mer}`;
+  if (x.k !== "PK" && r.sjanse(.4)) return { type: "kart", kart: "asia", svar: x.k, sp: n < 4 ? `**${stor1(x.rett)}** er ${x.om}. Retten er særlig kjent fra **${LAND8[x.k]}**. Trykk på landet.` : `**${stor1(x.rett)}** er ${x.om}. Trykk på landet den er særlig kjent fra.`, losning: los, hint: LANDHINT[x.k] };
   if (r.sjanse(.45)) return { type: "par", sp: "Hvor er rettene særlig kjent fra?", par: l.map(y => [stor1(y.rett), LAND8[y.k]]), losning: l.map(y => `**${stor1(y.rett)}** (${LAND8[y.k]}): ${pkt(y.om)}`).join("\n"), hint: "Mange retter lages i flere land. Velg det landet retten oftest forbindes med." };
   return { type: "valg", sp: `Hvilken rett er dette?\n\n{lilla:«${stor1(x.om)}»}`, svar: stor1(x.rett), feil: l.slice(1).map(y => stor1(y.rett)), losning: los, hint: `Retten er særlig kjent fra ${LAND8[x.k]}.` };
 };
@@ -639,7 +656,7 @@ lag({
 0 # miso
 1 # lime
 1 # riseddik
-1 # tamarind # Brunt fruktkjøtt fra en belg. Det er surt og litt søtt.
+1 # tamarind # Tamarind er brunt fruktkjøtt fra en belg, surt og litt søtt.
 2 # ingefær
 2 # chili
 2 # sitrongress
@@ -652,7 +669,7 @@ lag({
 1 # hvite hveteboller uten skorpe
 2 # kinakål med salt og chili i krukke
 2 # soyabønner og salt i flere måneder
-2 # røre av ris og linser til dosa` }, { n: [3, 5], sp: "Kom planten til Asia fra **Amerika** etter 1492, eller var den der fra før?", k: ["Kom fra Amerika", "Fantes i Asia"], hint: "Chili, tomat og potet har noe til felles.", t: `0 # chili # Den kom med portugisiske skip på 1500-tallet. I dag er det vanskelig å tenke seg thaimat uten.
+2 # røre av ris og linser til dosa` }, { n: [3, 5], sp: "Kom planten til Asia fra **Amerika** etter 1492, eller var den der fra før?", k: ["Kom fra Amerika", "Fantes i Asia"], hint: "Chili, tomat og potet har noe til felles.", t: `0 # chili # Chilien kom med portugisiske skip på 1500-tallet. I dag er det vanskelig å tenke seg thaimat uten.
 0 # tomat
 0 # potet
 0 # mais
@@ -675,7 +692,7 @@ lag({
 3 # tandoor # svært varm ovn av leire
 4 # koji # muggsopp som brukes til soyasaus og miso
 4 # sashimi # rå fisk i skiver, uten ris
-4 # sentralkjøkken # stort kjøkken som lager mat til flere steder`,
+4 # congee # risgrøt som mange i Kina spiser til frokost`,
   K: `1 # Du skal woke grønnsaker. Hva er riktig rekkefølge? # skjær alt i tynne biter|varm panna og oljen|stek de harde grønnsakene|ha i de myke|ha i sausen til slutt # Alt må være skåret på forhånd, for steking tar bare noen minutter.
 2 # Maki, sushi i rull. # kok risen|bland inn riseddik|legg ris på nori|legg på fyll|rull stramt|skjær med fuktig kniv # Risen må være kjølt litt, ellers blir tangarket mykt.
 3 # Slik blir kinakål til kimchi. # kålen saltes så vannet trekker ut|den skylles|den blandes med chili, hvitløk og ingefær|den pakkes tett i krukke|melkesyrebakterier gjør den sur # Lite luft og nok salt gir de gode bakteriene fordelen.
@@ -765,7 +782,7 @@ gjestfrihet # Naboen kommer alltid med te og kaker når noen banker på.
 tro # Yusuf og familien spiser dadler når sola går ned under ramadan.
 minner # Lukten av kanel får Eirik til å tenke på sommeren hos besteforeldrene.
 nytt vennskap # To i klassen bytter matpakker og smaker på hverandres mat.
-verdier # Ingrid spiser ikke kjøtt fordi hen er opptatt av dyr og klima.
+verdier # Ingrid spiser ikke kjøtt, av hensyn til dyr og klima.
 tilhørighet # Laget spiser pastasalat sammen før hver kamp, alltid på samme benk.
 tro # Hana og foreldrene spiser usyret brød i påsken pesach.
 gjestfrihet # Bestefar til Tuva setter fram en ekstra tallerken i tilfelle noen kommer.
@@ -782,20 +799,17 @@ lag({
     { t: "**Bordskikk** er regler vi sjelden tenker på før vi møter andre. Noen steder spiser man med kniv og gaffel, andre steder med pinner eller med høyre hånd. Ingen måte er finere enn en annen. Alle har regler for hva som er høflig. Trykk og les.", f: F.bilde("bordskikk", { utforsk: true }) },
     { t: "**Tro** kan gi regler for maten. Mange muslimer spiser *halal*, og mange jøder spiser *kosher*. Mange hinduer spiser ikke storfe, og noen kristne faster før påske. Men folk følger reglene ulikt.\n\nDen eneste som vet hva en person spiser, er personen selv. Spør vennlig: «Er det noe du ikke spiser?»" },
     { t: "**Høytider** er fulle av mat med mening. Usyret brød i pesach minner om et folk som måtte dra i hast. Dadler avslutter dagens faste i ramadan. Lysene i divali og julelysene viser begge at lyset vinner over mørket. Trykk på bordene.", f: F.bilde("hoytidsmat", { utforsk: true }) },
-    { t: "Mat kan samle, men den kan også stenge ute. Hvis noen rynker på nesa av matpakka til en annen, sier de egentlig noe om personen. Og hvis alt på festen er noe én ikke kan spise, sitter hen der uten mat.\n\nEn god vert tenker: *Hvordan kan alle spise det samme?*" },
+    { t: "Mat kan samle, men den kan også stenge ute. Hvis noen rynker på nesa av matpakka til en annen, sier de egentlig noe om personen. Og hvis alt på festen er noe én ikke kan spise, blir den ene sittende uten mat.\n\nEn god vert tenker: *Hvordan kan alle spise det samme?*" },
     { t: "Retter der alle setter sammen sin egen, løser mye. Her river alle av det samme brødet.", f: F.oppskrift({ tittel: "Pannebrød til deling med kikertkrem", porsjoner: 4, enhet: "personer", tid: "50 min", bilde: F.rett("hummus"), ting: [[4.5, "dl", "hvetemel"], [4.5, "dl", "sammalt hvetemel, fint"], [1, "ts", "salt"], [3.5, "dl", "lunkent vann"], "Kikertkrem", [2, "bokser", "kikerter (à 400 g)"], [0.5, "dl", "rapsolje"], [1, "", "sitron, saften"], [1, "", "fedd hvitløk"], [0.5, "ts", "salt"], "På bordet", [600, "g", "grønnsaker i staver eller terninger"]], utstyr: ["bakebolle", "kjevle", "stekepanne", "stavmikser"], steg: ["Rør sammen mel, salt og vann, og elt i 5 minutter. La deigen hvile under et klede i 20 minutter.", "Hell av kikertene, men spar 1 dl av vannet. Kjør dem glatte med olje, sitron, hvitløk og salt. Spe med kikertvann til kremen er myk.", "Del deigen i 8, og kjevle hver bit ut til 2–3 mm.", "Stek dem i tørr, varm panne i 1–2 minutter på hver side, til de har brune flekker.", "Legg brødene i et klede, så de holder seg myke. Sett alt midt på bordet."], tips: "Retten er uten kjøtt, melk, egg, nøtter og sesam. Har noen cøliaki, lager du brød av glutenfritt mel først, med rene redskaper." }) },
     { t: "**Gjør dette i praksis:** Velg en rett som betyr noe for deg eller noen du kjenner. Skriv tre setninger: Hvem lager den, når, og hva hadde vært borte hvis retten forsvant?" }
   ],
   V: { Q: 3.2, I: 1.6, S: 1.4 }, X: [[1.4, 1, 5, hoytQ], [1.5, 1, 5, gjestQ], [.8, 2, 5, funkQ]],
-  I: [{ b: "frokostverden", n: [1, 4], sp: "Hvilket land viser spørsmålstegnet et frokosteksempel fra?", d: `1 # norge # Norge # Mange spiser brødskiver med pålegg.
-1 # japan # Japan # Et vanlig måltid er ris, misosuppe og fisk.
-2 # tyrkia # Tyrkia # Mange små skåler deles: ost, oliven, egg, tomat og brød.
-2 # mexico # Mexico # Egg med tortilla, bønner og salsa er vanlig.
-3 # india # India # I sør spiser mange idli eller dosa av ris og linser.
-3 # etiopia # Etiopia # Biter av injera blandet med krydret saus er en vanlig frokost.` }, { b: "bordskikk", n: [1, 3], sp: "Hvilken måte å spise på viser spørsmålstegnet?", d: `1 # pinner # spisepinner # Vanlig i blant annet Kina, Japan og Korea.
-1 # hender # hendene # Vanlig i blant annet India og Etiopia, ofte bare med høyre hånd.
-1 # bestikk # kniv og gaffel # Vanlig i blant annet Norge.
-1 # felles # felles fat # Alle spiser av samme fat, og det viser fellesskap.` }, { b: "festnouruz", n: [3, 5], d: `3 # sabzeh # sabzeh # Spirer av hvete eller linser, et tegn på nytt liv.
+  I: [{ b: "frokostverden", n: [1, 4], sp: "Hvilken frokost viser spørsmålstegnet?", d: `1 # norge # frokosten fra Norge # Mange spiser brødskiver med pålegg.
+1 # japan # frokosten fra Japan # Et vanlig måltid er ris, misosuppe og fisk.
+2 # tyrkia # frokosten fra Tyrkia # Mange små skåler deles: ost, oliven, egg, tomat og brød.
+2 # mexico # frokosten fra Mexico # Egg med tortilla, bønner og salsa er vanlig.
+3 # india # frokosten fra India # I sør spiser mange idli eller dosa av ris og linser.
+3 # etiopia # frokosten fra Etiopia # Biter av injera blandet med krydret saus er en vanlig frokost.` }, { b: "festnouruz", n: [3, 5], d: `3 # sabzeh # sabzeh # Spirer av hvete eller linser, et tegn på nytt liv.
 3 # sib # sib # Epler, et tegn på skjønnhet og god helse.
 3 # sir # sir # Hvitløk, som skal beskytte.
 4 # samanu # samanu # Søt pudding av spirt hvete.
@@ -849,16 +863,16 @@ lag({
 3 # En allergi må alltid tas på alvor # Den som sier nei takk til mat, er bare kresen
 3 # Symbolmat minner om en historie eller et ønske # Høytidsmat velges bare fordi den er billig
 4 # En familie kan feire samme høytid annerledes enn naboen # Det finnes én riktig måte å feire id på
-4 # Taus uenighet om mat kan løses ved å snakke sammen # Den som er gjest, må alltid spise alt
+4 # En gjest kan si nei takk på en høflig måte # Den som er gjest, må alltid spise alt
 5 # Mat kan både samle folk og stenge noen ute # Mat skaper alltid fellesskap av seg selv`,
-  Q: `1 # Hva betyr **identitet**? # Hva som gjør deg til den du er # Hvor mye mat du trenger|Hvor lenge et måltid varer|Hvilken klasse du går i # Mat, språk, familie, interesser og tro kan alle være en del av identiteten.
+  Q: `1 # Hva betyr **identitet**? # Hva som gjør deg til den du er # Hvor mye mat du trenger|Hvor lenge et måltid varer|Hvor lenge du har gått på skolen # Mat, språk, familie, interesser og tro kan alle være en del av identiteten.
 1 # Du er på besøk og vet ikke hvordan man spiser retten. Hva er lurt? # Se på de andre, eller spørre # Vente til alle har gått fra bordet|Si at du ikke er sulten|Be om en annen rett # De fleste blir glade når noen er nysgjerrige. # # b:bordskikk
 1 # Hva er det høfligste å si når du **ikke** liker maten? # «Nei takk, men så fint at du har laget mat» # «Æsj, hva er dette for noe rart?»|«Hjemme hos oss lager vi mye bedre mat»|«Jeg spiser det hvis du betaler meg» # Du har lov til å si nei. Måten du sier det på, betyr mye.
 1 # Hvorfor er det koselig å dele av samme fat? # Alle er med på det samme måltidet # Maten blir mindre salt|Det går alltid raskere|Ingen trenger å vaske hendene # Husk rene hender og egne skjeer når det trengs.
 2 # Hva betyr **halal**? # Tillatt etter reglene i islam # Mat uten salt og krydder|Mat som er laget i Norge|Mat som er kjøpt på marked # Reglene gjelder særlig hvilke dyr man spiser, og hvordan de er slaktet. # # x:halal
 2 # I pesach spiser mange jøder brød **uten** heving. Hvorfor? # Det minner om en flukt der brødet ikke rakk å heve # Gjær var forbudt å selge|Det er billigere enn vanlig brød|Det skal holde seg i ett år # Brødet heter *matza*. Maten forteller historien på nytt hvert år.
 2 # Hvilken fest har ofte et bord med sju ting på **s**? # Nouruz, nyttår om våren # Jul, i desember|Id al-fitr, etter ramadan|Samefolkets dag, i februar # Hver ting står for et ønske for det nye året.
-2 # Ei jente har med en matpakke som lukter sterkt. Noen ler. Hva hjelper best? # Si at det ser spennende ut, og snakke med hen # Le litt, så det går fortere over|Be hen om å ta med brødskiver neste gang|Flytte seg til et annet bord # Mat er personlig. En vennlig kommentar kan snu stemningen rundt bordet.
+2 # Ei jente har med en matpakke som lukter sterkt. Noen ler. Hva hjelper best? # Si at det ser spennende ut, og spørre hva det er # Le litt med de andre, så det går fortere over|Foreslå brødskiver i matpakka neste gang|Flytte seg stille til et annet bord # Mat er personlig. En vennlig kommentar kan snu stemningen rundt bordet.
 3 # Hvorfor får gamle oppskrifter ofte stor betydning for folk som har **flyttet**? # Smak og lukt vekker minner om steder og mennesker # Nye land har ikke egne oppskrifter|Gamle oppskrifter er alltid sunnest|Mat hjemmefra kan ikke bli dårlig # Lukt og minner henger tett sammen i hjernen.
 3 # Skolen har fest på en dag i **ramadan**. Hva er en omtenksom løsning? # Legge maten til etter solnedgang eller sende med mat hjem # Be alle spise samtidig, uansett|Avlyse festen for hele skolen|Ikke nevne det for noen # Spør dem det gjelder. Noen faster, andre ikke, og de vet best selv.
 3 # Hva er forskjellen på **stereotypi** og kunnskap om en matkultur? # Stereotypien sier «alle», kunnskapen sier «mange» # Kunnskap handler om fortida, stereotypien om nåtida|Stereotypier er skrevet ned, kunnskap er muntlig|Stereotypier gjelder bare mat fra andre land # Små ord som «mange» og «ofte» gjør setningen både sannere og vennligere.
