@@ -8,7 +8,7 @@ const samlet = () => TABELL.filter(([a, b]) => S.ok[gangenokkel(a, b)] > 0).leng
 
 /* ---------- Tale ---------- */
 const kanSnakke = "speechSynthesis" in window;
-function si(t, alltid) { if (!kanSnakke || !alltid && !(window.STEMME && STEMME.paa())) return; try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t), v = speechSynthesis.getVoices().find(x => /^(nb|no)/i.test(x.lang)); u.lang = "nb-NO"; u.rate = .92; if (v) u.voice = v; speechSynthesis.speak(u); } catch (e) {} }
+function si(t, alltid) { if (!kanSnakke || !alltid && !(window.STEMME && STEMME.paa())) return; try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); STEMME.gi(u, "nb"); u.rate = .92; speechSynthesis.speak(u); } catch (e) {} }
 
 /* ---------- Stykket på tavla ---------- */
 const pynt = t => esc(t).replace(/(\d+)\/(\d+)/g, `<span class="brok" role="img" aria-label="$1 over $2"><i>$1</i><i>$2</i></span>`);

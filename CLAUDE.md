@@ -47,9 +47,17 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   localStorage `skuff-stemme` (`paa`/`av`, per enhet) og er AV fra start.
 - Regelen: alt som leses uten at noen har bedt om det (oppgaver, forklaringer, ros, diktat, ord når man velger et bilde), leses bare når
   `STEMME.paa()` er sann. Trykk på en lytteknapp leser alltid. Lag aldri en egen innstilling for dette på en side.
-- Nye sider som snakker: last `/stemme.js?v=1` i `<head>` etter `/tema.js`. Knappen legger seg foran temaknappen. Er toppen skjult i
+- Nye sider som snakker: last `/stemme.js?v=2` i `<head>` etter `/tema.js`. Knappen legger seg foran temaknappen. Er toppen skjult i
   en økt, legges `STEMME.knapp("ikon")` i toppen av økta. Matplan har den bare i kokkemodus (`data-uten-knapp` på skriptet).
   Hendelsen `stemme` på `document` sier fra når valget endres. Animasjoner må ikke vente på stemmen når den er av.
+- Hvilken stemme som leser, velges også i `stemme.js` (eieren ba om en mer naturlig stemme 26. desember 2026). Sidene kaller `STEMME.gi(ytring, "nb")`
+  (eller `"en"`) på hver `SpeechSynthesisUtterance` og velger aldri stemme selv. `STEMME.har("nb")` sier om det finnes en. Standard er den mest naturlige på
+  enheten (`klasse()`: naturlig, premium, forbedret, enkel, robot). Eget valg ligger i localStorage `skuff-stemme-valg` (`{nb, en}` med `voiceURI`, eller
+  `standard`), per enhet. Leseren i lærebøkene (`skolen/bok/leser.js`) velger fortsatt selv til den er lagt om.
+- Velgeren (`STEMME.velger()`) har «Hør» og hjelp per enhet. Den åpnes fra bobla som kommer når stemmen slås på, og fra `STEMME.velgknapp()` i innstillingene.
+- Stemmer med `localService: false` sender teksten til den som lager nettleseren. Der navn eller egne ord kan bli lest (Barnas side, Skriveboka), brukes
+  `STEMME.gi(u, "nb", true)` og `STEMME.har("nb", true)`, som bare tar stemmer på enheten. Finnes ingen, er Skriveboka stille.
+- Safari viser med vilje bare stemmene som fulgte med (WebKit-feil 203689), så nedlastede stemmer hjelper trolig ikke på iPhone og iPad. Ikke lov noe annet.
 
 ## Bokstaver (skuff.no/bokstaver/)
 - Navnevelger for puffete 3D-bokstaver i fire skrifter. `bokstavnavn.js`, `stiler.json` og mappene `<stil>/`
