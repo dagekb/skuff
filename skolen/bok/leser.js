@@ -240,7 +240,7 @@ const LESER = (() => {
     if (blink && f && f[1] > f[0]) setTimeout(() => { if (!S) return; kap.lag.insertAdjacentHTML("beforeend", strok(kap, d, f[0], f[1], "blink")); setTimeout(() => kap.lag.querySelectorAll(".blink").forEach(e => e.remove()), 2200); }, med && !rolig.matches ? 650 : 50);
   }
   // Skjermen, skriften eller tekststørrelsen er endret: samme sted i teksten, nye sider
-  function leggOm() { if (!S) return; stansBlad(); const strLukket = S.str_.hidden; lukkSmaa(); S.str_.hidden = strLukket; settRamme(); nyeTall(); S.kap.filter(k => k !== S.naa).forEach(k => k.rull.remove()); S.kap = [S.naa]; S.klar = null; maal(S.naa); S.side = sideFor(S.naa, S.her.k, S.her.a); S.side -= S.side % S.m.per; plasser(S.naa, S.side); framme(false); }
+  function leggOm() { if (!S) return; stansBlad(); const strLukket = S.str_.hidden, valgt = !S.linje.hidden && velger; lukkSmaa(); S.str_.hidden = strLukket; settRamme(); nyeTall(); S.kap.filter(k => k !== S.naa).forEach(k => k.rull.remove()); S.kap = [S.naa]; S.klar = null; maal(S.naa); S.side = sideFor(S.naa, S.her.k, S.her.a); S.side -= S.side % S.m.per; plasser(S.naa, S.side); framme(false); if (valgt) { const r = valgt.id ? S.naa.lag.querySelector(`[data-id="${valgt.id}"]`) : utvalg() && getSelection().getRangeAt(0); if (r) visLinje(valgt, r.getBoundingClientRect()); } }
   // Noe på siden kan ha fått ny høyde (en modell man stiller på)
   function tellOm() { if (!S || S.blad) return; const k = S.naa, d = tell(k); if (d === k.antall) return; k.antall = d; k.deler.forEach(x => { x.kol = null; }); settTall(k); tegnLag(k); S.side = Math.min(S.side, k.antall - 1); S.side -= S.side % S.m.per; plasser(k, S.side); framme(); }
 
