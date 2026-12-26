@@ -101,7 +101,7 @@ Kartdataene ligger i `fag/kart.js` (laget av `lag-kart.js`, ikke rør den) og la
   og virkning, `F.kilde("teksten", { slag: "dagbok" | "brev" | "avis" | "nett" | "plakat" | "lov" | "intervju" | "reklame" | "post", tittel, hvem, naar, adresse, tenkt: true })` (`tenkt` når kilden er laget for øving og ikke er ekte), `F.pyramide([["0–14", 5, 5], …])` og
   `F.utvikling([[1900, 2.2], [1950, 3.3]], { enhet })`. `aar(-500)` gir «500 f.Kr.». Årstall settes rett inn i teksten, aldri med `tall()` (den gir 1 814).
 
-## Illustrasjoner og modeller: naturfag, KRLE, fysikk, kjemi og biologi (`js/bilde.js`, `js/sim.js`, `tegn/`)
+## Illustrasjoner og modeller: naturfag, KRLE, fysikk, kjemi, biologi og mat og helse (`js/bilde.js`, `js/sim.js`, `tegn/`)
 Tegningene ligger i `tegn/*.js`, og alle står i `tegn/OVERSIKT.md` med deler, valg og tall (lages av `node skolen/tegn-test.js --oversikt`). Planen sier hvilke filer trinnet bruker: `tegn: ["kropp", "celle"]`
 på planen, eller helst på hvert kapittel, for bare de lastes ned til telefonen. Trengs kartene, skrives også `"kart"`. `node skolen/plan-test.js <fag>-<trinn>` sier hvilke filer hvert kapittel mangler eller
 laster uten å bruke (dyrene i `F.naeringsnett`, `F.naeringskjede` og `F.energipyramide` kommer fra `dyr`, så da trengs både `"natur"` og `"dyr"`, eller `lett: true`).
@@ -116,6 +116,13 @@ laster uten å bruke (dyrene i `F.naeringsnett`, `F.naeringskjede` og `F.energip
 - Kjemiske formler skrives med `kjem("2 H2 + O2 -> 2 H2O")`, som gir 2 H₂ + O₂ → 2 H₂O. Ladning: `kjem("SO4^2-")`. Likevekt: `<=>`. `atomer("Ca(OH)2")` teller atomene.
 - Ny tegning: les toppen av `js/bilde.js`, se på `oye` i `tegn/kropp.js`, og kjør `node skolen/tegn-test.js <fil>`. Se alltid på den i nettleseren etterpå.
 - Nytt fag legges sist i `FAG` og `FAGLISTE`. `fagNavn(fag, trinn)` gir navnet (KRLE heter Religion og etikk på VG3, samfunnsfag heter Historie på VG2 og VG3), og `fagHer()` i `js/app.js` sier hvilke fag eleven ser på forsiden.
+
+## Musikk (`tegn/musikk.js`, lydene i `/musikk/klang.js`)
+Toppen av `tegn/musikk.js` sier hvordan toner («C4», «F#4», «H4»), notetekst («G4 G4 A4:2 | r:1 C5:.5») og et stykke (`{ n, i, bpm, spor, tr, gj }`) skrives. Planen må ha `tegn: ["musikk"]`.
+- Figurer: `F.noter`, `F.rytme`, `F.klaver`, `F.grep`, `F.flotegrep`, `F.trommer`. Med lyd: `F.hor` (noter som lyser når de spilles), `F.lyd`, `F.lyder`, `F.lydbord`. Til å lage musikk: `F.trommemaskin`, `F.melodibrett`, `F.mikser`, `F.tonelab`, `F.notekode`, `F.tonehoyde`.
+- Lytteoppgaver: feltet `hor` på en vanlig oppgave er et stykke, eller 2–4 stykker (knappene A, B, C …, eller egne navn i `hornavn`). `hortekst` må være med: det eleven får lese i stedet, slik at oppgaven kan løses uten å høre («Den første tonen er C4 og den andre er C6»). `sakte: true` gir en knapp som spiller saktere. Musikk i `fig` røper ofte svaret (notene står der), så bruk `hor`.
+- Egne oppgavetyper: `klaviatur` (`svar: ["C4", "E4"]`, `fra`, `til`, `navn: false`, `oktav: false`, `start`, `i`), `notelinje` (`svar: ["E4", "G4"]`, `nokkel: "g"/"f"`, `start`), `taktslag` (slå rytmen: `svar: "x x:.5 x:.5 x:2"`, `takt`, `bpm`, `skjul`) og `trommebrett` (`svar: { hihat: "x.x.x.x.", basstromme: "x...x..." }`, `start`, `puls`, `bpm`).
+- `F.mus` har hjelpere: `norsk("Bb4")` = B, `midi`, `tone`, `akkordToner("gitar", "Am")`, `INSTRUMENT` (navn og familie) og `TROMME`. Tonen B i koden heter H på norsk, og Bb heter B: skriv alltid norske navn i tekstene.
 
 ## Prøving
 `node skolen/test.js matte-5` lager 200 oppgaver av hver ferdighet og sjekker dem. `--vis <id>` skriver ut eksempler. Testen finner

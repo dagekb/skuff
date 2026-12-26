@@ -1,6 +1,6 @@
 /* Kompetansemålene fra læreplanene (LK20), hentet fra Udirs åpne database (data.udir.no) 22. og 23. desember 2026.
    Planene som gjelder fra 1. august 2026: MAT01-06, MAT08-01, MAT09-02, MAT05-04, MAT03-02, MAT04-02, NOR01-08, ENG01-06, ENG04-02,
-   SAF01-05, GEO01-02, SAK01-01, HIS01-03, NAT01-05, RLE01-04, REL01-02, FYS01-02, KJE01-02 og BIO01-02. MHE01-03 ble hentet 26. desember 2026.
+   SAF01-05, GEO01-02, SAK01-01, HIS01-03, NAT01-05, RLE01-04, REL01-02, FYS01-02, KJE01-02 og BIO01-02. MHE01-03 og MUS01-03 ble hentet 26. desember 2026.
    Yrkesfag har ti ulike sett i naturfag med mange like mål: her står hvert mål én gang, med koden fra det første settet det står i.
    Ordlyden er Udirs egen (forskrift), også når den er på nynorsk. Ikke endre teksten. «etter» er trinnet målene skal være nådd etter. */
 const MAALSETT = [
@@ -887,5 +887,41 @@ const MAALSETT = [
     ["KM13640", "utforske klimaavtrykket til matvarer og gjere greie for korleis matval og matforbruk kan påverke miljøet, klimaet og matsikkerheita"],
     ["KM13641", "lage mat frå norsk og samisk kultur og frå andre kulturar og samanlikne og utforske råvarer og matlagingsmetodar som blir brukte i ulike matkulturar"],
     ["KM13642", "vise gjennom matlaging og måltid korleis identitet og fellesskap blir formidla i ulike kulturar"]
+  ] },
+  { id: "musikk-2", fag: "musikk", etter: 2, navn: "Musikk etter 2. trinn", kilde: "https://www.udir.no/lk20/mus01-03/kompetansemaal-og-vurdering/kv1063", maal: [
+    ["KM13712", "utøve et repertoar av sangleker, sanger og danser hentet fra elevenes nære musikkultur og fra kulturarven"],
+    ["KM13714", "utforske og eksperimentere med puls, rytme, tempo, klang, melodi, dynamikk, harmoni og form i dans, med stemmen og i spill på instrumenter"],
+    ["KM13713", "leke med musikkens grunnelementer gjennom lyd og stemme, lage mønstre og sette sammen mønstrene til enkle improvisasjoner og komposisjoner, også med digitale verktøy"],
+    ["KM13715", "formidle opplevelser av ulike musikalske uttrykk gjennom samtale og kunstneriske uttrykksformer"]
+  ] },
+  { id: "musikk-4", fag: "musikk", etter: 4, navn: "Musikk etter 4. trinn", kilde: "https://www.udir.no/lk20/mus01-03/kompetansemaal-og-vurdering/kv1064", maal: [
+    ["KM13716", "utøve og utforske et repertoar av sanger og danser fra ulike musikkulturer, inkludert samisk musikkultur"],
+    ["KM13718", "synge og spille på instrumenter alene og sammen med andre ved bruk av gehør og enkel notasjon"],
+    ["KM13717", "eksperimentere med rytmer, melodier og andre grunnelementer, sette sammen mønstre til komposisjoner, også ved bruk av digitale verktøy, og beskrive arbeidsprosesser og resultater"],
+    ["KM13719", "formidle egne musikkopplevelser og beskrive bruk av musikalske virkemidler ved hjelp av enkle fagbegreper"],
+    ["KM13720", "samtale om og reflektere over hvordan musikk skaper mening når den brukes i ulike sosiale sammenhenger"]
+  ] },
+  { id: "musikk-7", fag: "musikk", etter: 7, navn: "Musikk etter 7. trinn", kilde: "https://www.udir.no/lk20/mus01-03/kompetansemaal-og-vurdering/kv1065", maal: [
+    ["KM13721", "utøve et repertoar av musikk, sang, andre vokale uttrykk og dans fra samtiden og historien"],
+    ["KM13725", "utforske og drøfte hvordan musikk fra fortiden påvirker dagens musikk"],
+    ["KM13723", "øve inn og framføre sang og musikk, i samspill eller individuelt, gehørbasert og ved bruk av enkle notasjonsteknikker"],
+    ["KM13722", "lytte, eksperimentere og skape nye uttrykk med instrumenter, kropp, stemme eller lyd fra andre kilder, og presentere resultatet"],
+    ["KM13728", "bruke teknologi og digitale verktøy til å skape, øve inn og bearbeide musikk"],
+    ["KM13729", "bruke fagbegreper i beskrivelse av og refleksjon over arbeidsprosesser, resultater, musikalske uttrykk og virkemidler"],
+    ["KM13726", "utforske og formidle musikalske opplevelser og erfaringer"],
+    ["KM13727", "undersøke hvordan kjønn, kjønnsroller og seksualitet fremstilles i musikk og dans i det offentlige rom, og skape uttrykk som utfordrer stereotypier"],
+    ["KM13724", "reflektere over hvordan musikk kan spille ulike roller for utvikling av individer og gruppers identitet"]
+  ] },
+  { id: "musikk-10", fag: "musikk", etter: 10, navn: "Musikk etter 10. trinn", kilde: "https://www.udir.no/lk20/mus01-03/kompetansemaal-og-vurdering/kv1066", maal: [
+    ["KM13730", "utøve et variert repertoar av musikk, sang, andre vokale uttrykk og dans"],
+    ["KM13735", "reflektere over hvordan musikalske tradisjoner, inkludert samiske musikktradisjoner, bevares og fornyes"],
+    ["KM13732", "samarbeide med andre om å planlegge og gjennomføre øvingsprosesser hvor det inngår selvvalgt sang, andre vokale uttrykk, spill på instrumenter eller dans, og formidle resultatet i gruppe eller individuelt"],
+    ["KM13731", "skape og programmere musikalske forløp ved å eksperimentere med lyd fra ulike kilder"],
+    ["KM13736", "utforske og formidle musikalske opplevelser og erfaringer, og reflektere over bruk av musikalske virkemidler"],
+    ["KM13737", "lytte og prøve ut ulike uttrykk og begrunne valg i skapende prosesser fra idé til ferdig resultat"],
+    ["KM13738", "bruke gehør og notasjonsteknikker som støtte i skapende arbeid"],
+    ["KM13734", "bruke relevante fagbegreper i skapende arbeid og i refleksjon over prosesser og resultater"],
+    ["KM13733", "utforske og reflektere over hvordan musikk, sang og dans som estetiske uttrykk er påvirket av og uttrykk for historiske og samfunnsmessige forhold, og skape musikalske uttrykk som tar opp utfordringer i samtiden"],
+    ["KM13739", "utforske og drøfte musikkens og dansens betydning i samfunnet og etiske problemstillinger knyttet til musikalske ytringer og musikkulturer"]
   ] }
 ];

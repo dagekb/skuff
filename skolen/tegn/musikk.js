@@ -22,7 +22,7 @@
    F.mikser({ bpm, spor: [{ navn: "Trommer", tr }, { navn: "Bass", n, i }], paa: ["Trommer"] })
    F.lydbord([{ navn: "Fiolin", s: stykke, ikon: "🎻" }, …])          F.tonelab({ hz: 440, styrke: .5, form: "sine" })
    F.notekode({ start: "C4 D4 E4", i: "piano", takt: "4/4" })          F.tonehoyde({ tone: "A4" })  (mikrofon)
-   Oppgavetyper (i tillegg til de vanlige): klaviatur, notelinje, taktslag og trommebrett. Se bunnen av filen. Kan ikke oppgaven løses uten å høre, settes hor: true.
+   Oppgavetyper (i tillegg til de vanlige): klaviatur, notelinje, taktslag og trommebrett. Se bunnen av filen. Musikk som hører til en oppgave, legges i feltet hor på oppgaven (alle typene), med hortekst for den som ikke kan høre.
    ============================================================ */
 (() => {
 const TR = { C: 0, D: 1, E: 2, F: 3, G: 4, A: 5, B: 6 }, HT = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }, KR = ["F", "C", "G", "D", "A", "E", "B"], BE = ["B", "E", "A", "D", "G", "C", "F"], NAVN12 = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
@@ -182,7 +182,7 @@ F.mus = MUS;
 
 /* ---------- Oppgavetypene ----------
    klaviatur: spill tonene på tangenter.  svar: ["C4", "E4", "G4"], fra/til, navn: false (uten tonenavn), oktav: false (alle oktaver godtas), start: ["C4"] (vist), i: "piano"
-   notelinje: sett notene på linjene.     svar: ["E4", "G4"], nokkel: "g", hor: true + fig med F.lyd når det er diktat, start: ["C4"] (første tone er gitt)
+   notelinje: sett notene på linjene.     svar: ["E4", "G4"], nokkel: "g", start: ["C4"] (første tone er gitt)
    taktslag:  slå rytmen på tromma.       svar: "x x:.5 x:.5 x", takt: "4/4", bpm: 80, tol: .13 (sekunder), skjul: true (vis ikke noten)
    trommebrett: sett kryss i rutene.      svar: { hihat: "x.x.x.x.", basstromme: "x...x..." }, start: { hihat: "x.x.x.x." } (alt satt, kan ikke endres), puls: 4, bpm */
 const E = (tag, klasse, html) => { const e = document.createElement(tag); if (klasse) e.className = klasse; if (html !== undefined) e.innerHTML = html; if (tag === "button") e.type = "button"; return e; }, TYPENE = typeof TYPER === "undefined" ? {} : TYPER;   // boka og tegningsprøven har ikke oppgavetypene
@@ -245,7 +245,7 @@ TYPENE.trommebrett = {
 let klangLast = null; const harKlang = () => typeof KLANG !== "undefined";
 function klangen(inst) { if (typeof document === "undefined") return Promise.resolve(); if (!klangLast) klangLast = harKlang() ? Promise.resolve() : new Promise((ok, nei) => { const s = document.createElement("script"); s.src = "/musikk/klang.js?v=1"; s.onload = ok; s.onerror = () => { klangLast = null; s.remove(); nei(new Error("Får ikke hentet lyden")); }; document.head.append(s); }); klangLast.catch(() => {}); return klangLast.then(() => { if (inst && KLANG.naa()) return KLANG.hent(inst); }); }
 const lydTone = (i, m, lengde = .7) => { if (harKlang()) KLANG.start(); klangen().then(() => KLANG.hent(i)).then(() => KLANG.tone(i, m, { lengde, styrke: .8 })).catch(() => {}); }, lydTromme = (t, styrke = .85) => { if (harKlang()) KLANG.start(); klangen().then(() => KLANG.hent("trommer")).then(() => t === "taiko" ? 0 : KLANG.tromme(t, { styrke })).catch(() => {}); };
-function spillAv(st, ved, ferdig, v = {}) { if (harKlang()) KLANG.start(); const h = hendelser(st); return klangen().then(() => KLANG.spill(h.l, { ved, ferdig, lengde: h.lengde, ...v })); }
+function spillAv(st, ved, ferdig, v = {}) { try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {} if (harKlang()) KLANG.start(); const h = hendelser(st); return klangen().then(() => KLANG.spill(h.l, { ved, ferdig, lengde: h.lengde, ...v })); }
 const sakte = st => { const S = typeof st === "string" ? { n: st } : { ...st }; S.bpm = [].concat(S.bpm || 100).map(b => b * .62); return S; };
 MUS.spill = spillAv; MUS.klangen = klangen;
 if (typeof customElements !== "undefined" && !customElements.get("mus-spill")) {

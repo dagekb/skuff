@@ -452,8 +452,9 @@ function sjekkOppgave(o) {
   const t = TYPER[o.type]; if (!t) return ["ukjent type: " + o.type];
   const f = t.gyldig(o); if (typeof o.sp !== "string" || !o.sp.trim()) f.push("sp (spørsmålet) mangler");
   if (o.losning === undefined && !t.fri) f.push("losning (forklaringen) mangler");
+  if (o.hor) { if (!o.hortekst) f.push("hor må ha hortekst: det eleven får lese i stedet når man ikke kan høre"); try { [].concat(o.hor).forEach(s => F.lyd(s)); } catch (e) { f.push("hor: " + e.message); } }   // musikk som spilles (tegn/musikk.js)
   const steg = [].concat(o.losning === undefined ? [] : o.losning).map(s => typeof s === "string" ? { t: s } : s); if (steg.some(s => !s || typeof s.t !== "string")) f.push("losning har et steg uten t");
-  try { [o.sp, o.hint, o.enhet, o.foran, ...steg.map(s => s.t), ...Object.values(o.hvis || {}), ...[].concat(o.valg || [], o.feil || [], o.riktige || []).filter(x => typeof x === "string")].forEach(x => { if (x !== undefined) { T(x); tale(x); } }); if (!f.length) t.fasit(o); } catch (e) { f.push(e.message); }
+  try { [o.sp, o.hint, o.hortekst, o.enhet, o.foran, ...steg.map(s => s.t), ...Object.values(o.hvis || {}), ...[].concat(o.valg || [], o.feil || [], o.riktige || []).filter(x => typeof x === "string")].forEach(x => { if (x !== undefined) { T(x); tale(x); } }); if (!f.length) t.fasit(o); } catch (e) { f.push(e.message); }
   const alt = [o.sp, o.hint, o.fig, ...steg.map(s => s.t + (s.f || ""))].join(" "); if (/undefined|NaN|\[object|Infinity/.test(alt)) f.push("«undefined», «NaN» eller lignende i teksten: " + (/.{0,40}(undefined|NaN|\[object|Infinity).{0,20}/.exec(alt) || [""])[0]);
   return f;
 }

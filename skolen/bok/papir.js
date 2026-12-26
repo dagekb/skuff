@@ -20,7 +20,7 @@ const pBilde = x => x && typeof x === "object" && x.f && !x.sym, pBare = x => pB
 // Spørsmålene er skrevet for en skjerm. Her får de papirord. null: oppgaven kan ikke stå på papir.
 function papirSp(o) {
   let s = String(o.sp || "");
-  if (o.lyd || /\b(lytt|hør|listen|hear)\b/i.test(s.replace(/hører (sammen|til|hjemme)/gi, ""))) return null;
+  if (o.lyd || o.hor || /\b(lytt|hør|listen|hear)\b/i.test(s.replace(/hører (sammen|til|hjemme)/gi, ""))) return null;
   const b = [
     [/\bTrykk på linja der\b/g, "Sett et kryss på linja der"], [/\bTrykk der\b/g, "Sett et kryss der"], [/\bTrykk på (dem|bildene|setningene|ordene|tallene|delene|hendelsene) i riktig rekkefølge/g, "Sett $1 i riktig rekkefølge"], [/\bTrykk på tallene i rekkefølge/g, "Sett tallene i rekkefølge"], [/\bTrykk i rekkefølge/g, "Sett i rekkefølge"],
     [/,? og trykk på (det|den|dem)\b(?! \w)/g, ""], [/\bTrykk på kartet\b(?=\.|$)/g, "Finn stedet på kartet"],
@@ -63,6 +63,10 @@ const PAPIR = {
   tallinje: o => [`<div class="p-fig bred">${F.tallinje({ fra: o.fra, til: o.til, steg: o.steg || 1, vis: o.vis, fmt: o.fmt, merk: o.merk || [], d: 0 })}</div><p class="p-hint">Sett et kryss på linja.</p>`, "ved " + T(linjetall(o, o.svar))],
   brokfarg(o) { const d = o.deler || o.svar[1], n = o.svar[0] * d / o.svar[1]; return [`<div class="p-fig">${F.brok(0, d, { form: o.form, d: 0, tekst: false })}</div>`, `${n} av ${d} deler er farget`]; },
   penger(o) { const ut = []; let x = o.svar; (o.mynter || [1, 5, 10, 20]).slice().sort((a, b) => b - a).forEach(m => { while (x >= m) { ut.push(m); x -= m; } }); return [`<p class="p-hint">Du kan bruke ${(o.mynter || [1, 5, 10, 20]).join(", ").replace(/, ([^,]*)$/, " og $1")} kr. Skriv eller tegn pengene.</p>${pLinjer(1)}`, ut.join(" + ") + " (for eksempel)"]; },
+  // Musikk (tegn/musikk.js). Rytmen man slår på tromma, finnes bare på siden
+  klaviatur: o => [`<p class="p-hint">${o.svar.length > 1 ? `Skriv tallene 1 til ${o.svar.length} på tangentene, i den rekkefølgen de skal spilles.` : "Sett kryss på tangenten."}</p><div class="p-fig">${F.klaver({ fra: o.fra, til: o.til, navn: o.navn })}</div>`, T(o.svar.map(F.mus.norsk).join(", "))],
+  notelinje: o => [`<div class="p-fig">${F.noter(o.svar.join(" "), { nokkel: o.nokkel, tom: true, slutt: false })}</div><p class="p-hint">Tegn ${o.svar.length > 1 ? "notene" : "noten"}.</p>`, `<div class="p-fig liten">${TYPER.notelinje.fasit(o)}</div>`],
+  trommebrett: o => { const k = Object.keys(o.svar), n = o.svar[k[0]].replace(/[\s|]/g, "").length; return [`<div class="p-fig">${F.trommer(Object.fromEntries(k.map(x => [x, (o.start || {})[x] || ".".repeat(n)])), { puls: o.puls })}</div><p class="p-hint">Fargelegg rutene.</p>`, `<div class="p-fig liten">${TYPER.trommebrett.fasit(o)}</div>`]; },
   balanser: o => [`<p class="p-svar">${[o.venstre, o.hoyre].map((l) => l.map(f => `${pSkriv(3)} ${T(kjem(f))}`).join(" + ")).join(" → ")}</p>`, TYPER.balanser.fasit(o)],
   haand: (o, r, t) => t > 4 ? null : [`<p class="p-spor">${escT(o.ord)}</p><p class="p-svar p-stor">${pLinjer(2)}</p>`, T(o.ord)],
   trykk(o, r) { const B = BILDER[o.bilde], l = [].concat(o.svar), a = (o.blant || Object.keys(B.deler)).filter(k => !l.includes(k)), v = r.bland([...l, ...r.trekk(a, Math.max(0, 5 - l.length))]); if (v.length < 2) return null; return [`<div class="p-fig stor">${F.bilde(o.bilde, { ...(o.o || {}), tall: v, anim: false })}</div><p class="p-svar">Tall: ${pSkriv(6)}</p>`, l.map(k => v.indexOf(k) + 1).sort((x, y) => x - y).join(" og ") + (l.length < 3 ? ` (${l.map(k => T(delNavn(o.bilde, k))).join(", ")})` : "")]; },
