@@ -20,7 +20,7 @@ const KODER = {
   d: [(id, b) => F.dunk(id, { b: Math.round(b * .8), alt: "En dunk" }), id => "dunken til " + F.dunk.navn[id]]
 };
 // Pakninger til sorteringen
-const PAKKE = { brus: ["Brus", "appelsin", "boks", "#e0852b"], brod: ["Brød", "grovbrod", "pose", "#c98a3c"], gulrot: ["Gulrot", "gulrot", "pose", "#3f9a5a"], havre: ["Havregryn", "havregryn", "eske", "#3d7fc4"], pasta: ["Pasta", "pasta", "eske", "#c4563d"], yoghurt: ["Yoghurt", "bringebaer", "beger", "#d9709a"], drue: ["Druer", "drue", "beger", "#7a5bb8"], mais: ["Mais", "mais", "boks", "#d6a21f"], tomat: ["Tomat", "tomat", "boks", "#b8423a"], bonner: ["Bønner", "kidneybonner", "boks", "#4b7f52"] };
+const PAKKE = { brus: ["Brus", "appelsin", "boks", "#e0852b"], vann: ["Sitronvann", "sitron", "boks", "#3f9fc4"], brod: ["Brød", "grovbrod", "pose", "#c98a3c"], gulrot: ["Gulrot", "gulrot", "pose", "#3f9a5a"], havre: ["Havregryn", "havregryn", "eske", "#3d7fc4"], pasta: ["Pasta", "pasta", "eske", "#c4563d"], yoghurt: ["Yoghurt", "bringebaer", "beger", "#d9709a"], drue: ["Druer", "drue", "beger", "#7a5bb8"], mais: ["Mais", "mais", "boks", "#d6a21f"], tomat: ["Tomat", "tomat", "boks", "#b8423a"], bonner: ["Bønner", "kidneybonner", "boks", "#4b7f52"] };
 const erKode = x => /^[mruksdfp]:[a-z]+(\/\d)?$/.test(x);
 const em = (e, s = 62, b = 120) => F.svg(92, 84, `<text x="46" y="${rd(42 + s * .36)}" font-size="${s}" text-anchor="middle">${e}</text>`, { maks: b });
 const tegn1 = (x, b = 120) => erKode(x) ? KODER[x[0]][0](x.slice(2), b) : em(x, 60, Math.min(b, 120));
@@ -360,7 +360,7 @@ const DK = {
   plast: ["plastemballasje", del("p:drue~tomt plastbeger|p:brod~brødpose av plast|p:gulrot~tom plastpose|p:yoghurt~tomt yoghurtbeger|m:ketchup~tom ketchupflaske")],
   glass: ["glass og metall", del("m:syltetoy~tomt syltetøyglass|p:mais~tom maisboks|m:makrell~tom makrellboks|p:tomat~tom tomatboks|m:kaviar~tom kaviartube|m:honning~tomt honningglass|p:bonner~tom bønneboks")],
   rest: ["restavfall", del("u:oppvaskkost~utslitt oppvaskkost|🍽️~knust tallerken|📄~brukt bakepapir|🩹~brukt plaster|🧹~støv fra gulvet")],
-  pant: ["pant", del("m:brus~tom brusflaske med pant|p:brus~tom brusboks med pant|💧~tom vannflaske med pant")]
+  pant: ["pant", del("m:brus~tom brusflaske med pant|p:brus~tom brusboks med pant|p:vann~tom boks med pant")]
 };
 // Kort tekst under dunkene, så svaret kan leses og ikke bare ses på fargen
 const DTEKST = { mat: "matavfall", papir: "papp og papir", plast: "plast", glass: "glass og metall", rest: "restavfall", pant: "pant" }, dunk = (k, b) => val(`d:${k}~${DTEKST[k]}`, b);

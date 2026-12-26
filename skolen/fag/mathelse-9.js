@@ -137,7 +137,7 @@ lag({
 2 # Hvilke to ting må til for maillardreaksjonen, i tillegg til varme? # Protein og sukker # Salt og vann|Fett og salt|Syre og stivelse # Protein og sukker reagerer med hverandre når det er varmt og tørt nok.
 2 # Hva er karamellisering? # Sukker som brytes ned og brunes # Protein som stivner|Mel som sveller i saus|Protein og sukker som reagerer~Det er maillardreaksjonen. Karamellisering trenger bare sukker. # Karamellisering skjer med sukker alene, fra ca. 160 °C.
 2 # Hva betyr det at protein **denaturerer**? # At det endrer form # At det forsvinner ut av maten~Proteinet er der fortsatt, og kroppen kan bruke det.|At det blir til fett|At det blir til sukker # Trådene folder seg ut og hekter seg i hverandre. Maten blir fastere, men proteinet er der fortsatt.
-2 # Hva kan få protein til å denaturere? # Varme|Syre|Pisking # Kaldt vann|Mørke|Lufttett lokk # Varme stivner egget, sitron stivner fisk, og pisking gjør eggehvite til skum.
+2 # Hva kan få protein til å denaturere? # Varme|Syre|Pisking # Kaldt vann|Mørke|Lufttett lokk # Varme får egget til å stivne, sitron gjør fisken fast, og pisking gjør eggehvite til skum.
 2 # Hva er en emulgator? # Et stoff som holder fett og vann sammen # Et stoff som gjør maten søtere|En maskin som pisker inn luft|Et krydder som gir gul farge # En emulgator har én ende som trives i vann og én som trives i fett.
 2 # Hvilke matvarer er emulsjoner? # Majones|Melk|Dressing med sennep # Eplejus|Honning|Kokt potet # I melk svever små fettdråper i vann. Slik er det også i majones og i en god dressing.
 2 # Hvorfor rører vi mel ut i kaldt vann før det skal i varm væske? # Så det ikke klumper seg # Så det blir søtere|Så melet ikke blir brunt|Så sausen blir tynnere~Mengden mel er den samme, så sausen blir like tykk. # Kaldt vann skiller melkornene før stivelsen begynner å svelle.
@@ -154,7 +154,7 @@ lag({
 4 # Biffene er like store og steker på samme varme. Hvorfor er B fortsatt 100 °C utenpå etter 3 minutter? # Varmen går med til å dampe bort vann # Marinaden er kaldere enn kjøttet hele tiden|B har mindre protein enn A|Panna slutter å varme når noe er vått # All varmen brukes først til å fordampe vannet. Når det er borte, stiger temperaturen igjen. # Hva skjer med vann ved 100 °C? # k9stek
 4 # Begge skal stekes i lik panne. Hvilken blir brun først? # A, for den er tørr utenpå # B, for den er våtere utenpå|B, for marinaden leder varmen|De blir brune likt # Vannet på B må dampe bort først. Tørk derfor av marinade før steking. # Hva må skje før flaten kan bli 140 °C? # k9to
 4 # Du steker to like brød. Det ene ble penslet med melk før det gikk i ovnen. Hvorfor blir det brunere? # Melk gir mer protein og sukker på skorpa # Melk gjør at ovnen blir varmere|Melk hindrer at brødet hever|Melk gjør at skorpa holder seg på 100 °C~Da ville den ikke blitt brun. # Mer av de to stoffene som reagerer, gir mer bruning.
-4 # Løk som steker rolig i tjue minutter, blir både brun og søt. Hvorfor smaker den søtere enn rå løk? # Den skarpe smaken blir borte, og sukkeret kommer fram # Det dannes mer sukker enn det var stivelse i løken|Smøret i panna gjør om protein til sukker|Vannet i løken blir til sirup # Rå løk har også sukker, men skarpe stoffer dekker det. Når de forsvinner og løken brunes, kjenner du sødmen.
+4 # Løk som steker rolig i tjue minutter, blir både brun og søt. Hvorfor smaker den søtere enn rå løk? # Den skarpe smaken blir borte, og sukkeret kommer fram # Løken har mye stivelse, og den blir til sukker|Smøret i panna gjør om protein til sukker|Vannet i løken blir til sirup # Rå løk har også sukker, men skarpe stoffer dekker det. Når de forsvinner og løken brunes, kjenner du sødmen.
 4 # Du vil ha en dressing som er rund og ikke for sur. Forholdet er 1 del eddik og 1 del olje. Hva bør du endre? # Bruke mer olje # Bruke mer eddik|Bruke mindre olje|Varme opp eddiken # Et vanlig forhold er 1 del syre til 3 deler olje. Fettet runder av det sure.
 4 # Hvorfor er det lurt å skru av varmen **før** en fløtesaus med egg koker? # Eggeproteinet klumper seg når det blir for varmt # Fløten blir til smør når den koker|Egget løser seg opp og sausen blir tynn|Stivelsen i egget slutter å virke~Egg har ikke stivelse. # Varmt nok gjør proteinet sausen tykk. For varmt gjør det til eggerøre i saus.
 5 # Majonesen har skilt seg og er blitt tynn og grynete. Hva er beste redning? # Rør den dråpevis inn i en ny eggeplomme # Kok den opp under omrøring~Varme gjør egget til eggerøre.|Hell i resten av oljen på en gang~Det var trolig for mye olje på en gang som gjorde at den skilte seg.|Ha i en skje hvetemel # En ny plomme gir ny emulgator. Når du begynner forsiktig igjen, får dråpene plass hver for seg.
@@ -166,7 +166,7 @@ lag({
 `,
   P: `
 1 # Maten blir brun når overflaten er varm og tørr. # Maten blir brun bare den koker lenge nok.
-1 # Kokende vann er ca. 100 °C, uansett hvor høyt plata står. # Vannet blir varmere jo hardere det koker.
+1 # Kokende vann er ca. 100 °C, uansett hvor høyt du skrur opp plata. # Vannet blir varmere jo hardere det koker.
 2 # Maillardreaksjonen trenger både protein og sukker. # Maillardreaksjonen er bare sukker som smelter.
 2 # Et stekt egg har like mye protein som et rått. # Proteinet i egget blir borte når det stekes.
 2 # Mel bør røres ut i noe kaldt eller i smeltet smør. # Mel bør strøs rett i kokende saus.
@@ -336,7 +336,7 @@ lag({
 1 # Hvit saus lages av smør, mel og melk. # Hvit saus lages av fløte og sukker.
 1 # Salt til slutt, for sausen blir saltere når den koker inn. # Salt først, for salt damper bort når sausen koker.
 2 # Maisenna må røres ut i noe kaldt. # Maisenna må rett i den kokende sausen.
-2 # Med lokk på blir sausen lenge like tynn. # Med lokk på koker sausen raskere inn.
+2 # Med lokk på drypper dampen ned igjen, og sausen forblir tynn. # Med lokk på koker sausen raskere inn.
 2 # Maisenna er glutenfri. # Hvetemel er glutenfritt når det er kokt.
 3 # En brun jevning tykner dårligere enn en hvit. # Jo brunere jevningen er, jo tykkere blir sausen.
 3 # For salt saus kan spes med mer usaltet væske. # En rå potet i sausen trekker ut alt saltet.
@@ -374,7 +374,7 @@ lag({
 5 # Smaker sausen flatt, prøver du litt [syre|mel|vann]. Er den for salt, [sper|koker|jevner] du den.
 `,
   S: [
-    { n: [1, 5], sp: "Hvilken morsaus bygger den på?", k: ["Béchamel", "Tomatsaus", "Emulsjon av egg og fett"], hint: "Er grunnlaget melk og mel, tomat eller egg?", t: `
+    { n: [1, 5], sp: "Hva bygger sausen på?", k: ["Béchamel", "Tomatsaus", "Emulsjon av egg og fett"], hint: "Er grunnlaget melk og mel, tomat eller egg?", t: `
 0 # Ostesaus til blomkål
 0 # Den hvite sausen i lasagne
 0 # Persillesaus til fisk
@@ -511,14 +511,14 @@ lag({
 2 # jod # mineral som det er mye av i torsk og sei
 2 # kveis # liten rundorm som kan finnes i vill fisk
 3 # skrei # torsk som kommer inn til kysten for å gyte om vinteren
-3 # posjere # koke svært forsiktig, rett under kokepunktet
+3 # gravlaks # laks som har modnet i salt, sukker og dill
 3 # kjølekjede # maten holdes kald hele veien fra båt til bord
 4 # bindevev # det seige som holder muskler sammen
 `,
   K: `
 1 # Du skal koke torsk. Sett stegene i rekkefølge. # Kok opp vann med salt|Skru ned varmen|Legg fisken i vannet|La den trekke til den flaker seg|Løft den forsiktig opp # Fisken skal i etter at du har skrudd ned.
 2 # Hvordan steker du laks med sprøtt skinn? # Tørk fisken og salt den|Varm panna med litt olje|Legg fisken med skinnet ned|Vent til fargen har skiftet nesten helt opp|Snu, og stek kort på den andre siden # Nesten hele tiden stekes fisken på skinnsiden.
-3 # Fiskesuppe: Hva skal i kasserollen først og sist? # Løk som freses blank|Kraft og potetbiter|Gulrot i skiver|Fløte|Fiskebiter|Hakket gressløk på toppen # Det som trenger lengst tid, skal først i. Fisken trenger bare 3–4 minutter.
+3 # Fiskesuppe: Hva skal i kasserollen først og sist? # Løk som freses blank|Kraft, potetbiter og gulrot|Fløte|Fiskebiter|Hakket gressløk på toppen # Det som trenger lengst tid, skal først i. Fisken trenger bare 3–4 minutter.
 4 # Fra hav til bord: Hvordan holdes fisken fersk? # Fisken sløyes og renses|Den legges på is om bord|Den kjøles ned på mottaket|Kjølebilen kjører den til butikken|Du legger den i kjøleskapet med en gang # Ryker kulden i ett ledd, vokser bakteriene i alle leddene etterpå.
 `,
   Y: `
@@ -601,7 +601,7 @@ lag({
     { t: "Linser, bønner, erter og kikerter kalles **belgvekster**. De er billige, holder seg i årevis i skapet, og mange av verdens mest elskede retter er bygd på dem: dal, hummus, falafel, feijoada og ertesuppe. Rådet i Norge er å spise bønner eller linser til middag minst én gang i uka.", f: rad([[F.mat("linser"), "linser"], [F.mat("kikerter"), "kikerter"], [F.mat("kidneybonner"), "kidneybønner"], [F.mat("tofu"), "tofu (soya)"]], 84) },
     { t: "**Protein** er bygd av 20 aminosyrer. Ni av dem kan ikke kroppen lage selv, så de må komme fra maten. Korn har lite av noen, belgvekster har lite av andre, og sammen dekker de alt. Ris og bønner, hummus og brød, dal og chapati: Folk har satt dem sammen i tusenvis av år. Det trenger ikke være i samme måltid, bare i løpet av dagen.", f: figur("p9par") },
     { t: "Se på mengden protein. Kokte linser har mindre enn tørre, fordi de har sugd til seg vann. **Sammenlign derfor alltid mat slik du spiser den.**", f: figur("p9prot") },
-    { t: "Tørkede bønner må bløtlegges over natta og kokes skikkelig. Rå bønner har **lektin**, et stoff som gir kvalme og oppkast. Kidneybønner skal koke i ca. en halv time etter bløtleggingen, på ordentlig kok. Bønner på boks er ferdig kokt. Røde linser trenger ikke bløtlegges og er klare på 15–20 minutter.", f: F.tabell([["", "Bløtlegging", "Koking"], ["Røde linser", "nei", "15–20 min"], ["Kidneybønner, tørre", "over natta", "ca. 30 min, godt kok"], ["Kikerter, tørre", "over natta", "ca. 1 time"], ["Bønner på boks", "nei", "bare varmes"]]) },
+    { t: "Tørkede bønner må bløtlegges over natta og kokes skikkelig. Rå bønner har **lektin**, et stoff som gir kvalme og oppkast. Kidneybønner skal koke i ca. en halv time etter bløtleggingen, på ordentlig kok. Bønner på boks er ferdig kokt. Røde linser trenger ikke bløtlegges og er klare på 15–20 minutter.", f: F.tabell([["", "Bløtlegging", "Koking"], ["Røde linser", "nei", "15–20 min"], ["Kidneybønner, tørre", "over natta", "minst 30 min, godt kok"], ["Kikerter, tørre", "over natta", "ca. 1 time"], ["Bønner på boks", "nei", "bare varmes"]]) },
     { t: "**Hvordan få smak?** Belgvekster er milde og trenger hjelp av umami, syre og krydder: stekt løk, tomat, soyasaus, sopp, spisskummen og sitron. Tofu må først presses og tørkes. Da blir den sprø, av samme grunn som biffen: Tørr overflate brunes.", f: figur("p9tofu") },
     { t: "Klimaavtrykket er også en grunn til at mange bruker dem. Bytt mellom matvarene i modellen, og se hva 150 gram gir. Du trenger ikke velge enten–eller: Halvt kjøtt og halvt bønner i tacoen er også en endring.", f: F.sim("klimamat", { vare: "belg", g: 150 }) },
     { t: "Jernet i planter er vanskeligere å ta opp enn jernet i kjøtt. **Vitamin C i samme måltid hjelper.** Litt paprika, tomat eller sitron i gryten gir altså både bedre smak og mer jern. Spiser man ingenting fra dyr, må man også passe på vitamin B12, som bare finnes i mat fra dyr og i beriket mat eller tilskudd.", f: rad([[F.mat("linser"), "jern"], [F.mat("paprika"), "vitamin C"]], 110) },
@@ -617,7 +617,7 @@ lag({
 1 # Hva har linser mye av, i tillegg til protein? # Fiber # Vitamin D|Omega-3|Kolesterol # Kokte linser har ca. 9 g fiber per 100 g. Det er mer enn i grovt brød.
 1 # Hvordan er bønner på boks sammenlignet med tørre? # De er ferdig kokt # De må bløtlegges lenger|De er rå~Bønnene er kokt i boksen. Du trenger bare skylle og varme dem.|De har ikke protein # Skyll av laken, så er de klare til bruk.
 2 # Hva er protein bygd opp av? # Aminosyrer # Fettsyrer|Stivelse|Mineraler # Det finnes 20 ulike. Ni av dem må vi få gjennom maten.
-2 # Hvorfor passer korn og belgvekster så godt sammen? # De har ulike aminosyrer mye av # Begge har mye vitamin B12|De koker nøyaktig like lenge|Kornet fjerner lektinet # Det den ene har lite av, har den andre mer av. Sammen gir de alle aminosyrene vi trenger.
+2 # Hvorfor passer korn og belgvekster så godt sammen? # De utfyller hverandre med aminosyrer # Begge har mye vitamin B12|De koker nøyaktig like lenge|Kornet fjerner lektinet # Det den ene har lite av, har den andre mer av. Sammen gir de alle aminosyrene vi trenger.
 2 # Hva er lektin? # Et stoff i rå bønner som gir kvalme # Et protein som gjør bønner søte|Et vitamin som bare finnes i tofu|Fettet i peanøtter~Du tenker kanskje på lecitin, emulgatoren i egg og soya. # God koking ødelegger lektinet.
 2 # Hvilke retter bygger på belgvekster? # Dal|Falafel|Ertesuppe # Risotto|Potetmos # Dal er linser, falafel er kikerter eller bønner, og ertesuppe er tørkede erter.
 2 # Hvorfor bør du skylle bønner fra boks? # Laken er salt og tykk # Bønnene er skitne|Vannet koker dem ferdig|Ellers er de giftige~Bønner fra boks er trygge rett fra boksen. # Skyllingen tar bort mye av saltet og gjør gryten mindre grumsete.
@@ -632,7 +632,7 @@ lag({
 3 # Hvem må passe ekstra på når de spiser ferdigrett med linser og soya? # En som er allergisk mot belgvekster # En som ikke tåler laktose|En som har cøliaki, for linser har gluten~Linser har ikke gluten av seg selv, men sjekk ingredienslista og «spor av».|En som er allergisk mot fisk # Soya, peanøtt og lupin er belgvekster og må merkes tydelig på pakka.
 3 # Du skal lage falafel av **tørre** kikerter. Hva gjør du først? # Legger dem i bløt over natta # Koker dem til mos|Steker dem tørre i ovn|Maler dem til mel og steker straks # Falafel lages av bløtlagte, rå kikerter som males og stekes. Farsen er tørr nok til å holde sammen, og steken gjør dem ferdige.
 3 # Tacoen skal være halvt kjøtt og halvt bønner. Hva er et godt argument for det? # Lavere pris og klimaavtrykk, men kjent smak # Bønner gjør kjøttdeigen fri for protein|Kjøttdeig må blandes for å bli trygg|Bønner har mer B12 enn kjøtt # Små bytter er lettere å holde på med enn store.
-4 # Omtrent hvor mange ganger høyere er klimaavtrykket til storfe enn til bønner og linser per kilo? # 12 # 2|5|50 # $23,7:2\\approx12$. Tallene er norske anslag fra 2021 og avhenger av hvordan dyrene er fôret. # Del det store tallet på det lille. # p9klima
+4 # Omtrent hvor mange ganger så stort er klimaavtrykket til storfe som til bønner og linser, per kilo? # 12 # 2|5|50 # $23,7:2\\approx12$. Tallene er norske anslag fra 2021 og avhenger av hvordan dyrene er fôret. # Del det store tallet på det lille. # p9klima
 4 # Hva sier diagrammet **ikke** noe om? # Hvor mye vi spiser av hver ting # Utslipp per kilo|Hvilken som har lavest utslipp|At svin ligger lavere enn storfe # Utslippet fra det du spiser avhenger både av tallet per kilo og av mengden. Næring og beitebruk vises heller ikke. # Hva måtte du visst i tillegg for å regne på en hel uke? # p9klima
 4 # En klassekamerat sier: «Uten kjøtt får du ikke nok protein.» Hva er det beste svaret? # Belgvekster, korn, nøtter og soya dekker behovet når de varieres # Det stemmer, for planter har ikke protein|Protein er bare viktig for idrettsutøvere|Du må drikke proteinpulver hver dag~Pulver er unødvendig når kosten er variert. # Variasjon er nøkkelen. Den som spiser helt vegansk, må i tillegg sikre blant annet B12 og jod.
 4 # Hvorfor er belgvekster bra for jorda de dyrkes i? # Bakterier på røttene binder nitrogen fra lufta # De vokser uten vann og lys|De tar opp alt saltet i jorda|De holder ugress borte med lektin # Nitrogen er gjødsel. Derfor kan neste års korn trenge mindre gjødsel der det har vokst erter.
@@ -742,7 +742,7 @@ Object.assign(FIG, {
   u9to: () => F.tabell([["", "Runde 1", "Runde 2"], ["Mel", "hvetemel", "halvt sammalt"], ["Sukker", "125 g", "90 g"], ["Steketid", "15 min", "20 min"], ["Resultat", "saftig", "tørr"]])
 });
 const kutt = (r, n) => {
-  const [navn, g, vare] = r.av([["Muffinsoppskriften", 200, "sukker"], ["Kakeoppskriften", 300, "sukker"], ["Pannekakene", 80, "smør"], ["Suppeoppskriften", 20, "salt"], ["Müslioppskriften", 120, "honning"]]), p = r.av(n < 3 ? [10, 25, 50] : [10, 20, 25, 30, 40]), bort = g * p / 100;
+  const [navn, g, vare] = r.av([["Muffinsoppskriften", 200, "sukker"], ["Kakeoppskriften", 300, "sukker"], ["Vaffeloppskriften", 100, "smør"], ["Suppeoppskriften", 20, "salt"], ["Müslioppskriften", 120, "honning"]]), p = r.av(n < 3 ? [10, 25, 50] : [10, 20, 25, 30, 40]), bort = g * p / 100;
   return r.sjanse(.6) ? regn1(`${navn} har **${g} g ${vare}**. Du kutter **${p} %**. Hvor mye bruker du da?`, g - bort, "g", `$${g}\\cdot\\frac{${p}}{100}=${tall(bort)}$ g tas bort. $${g}-${tall(bort)}=${tall(g - bort)}$ g igjen.`, { hint: "Finn først hvor mye du tar bort.", ...(bort !== g - bort ? { hvis: { [tall(bort)]: "Så mye tar du bort. Hvor mye er igjen?" } } : {}) }) : regn1(`${navn} hadde **${g} g ${vare}**, men du brukte bare **${tall(g - bort)} g**. Hvor mange prosent kuttet du?`, p, "%", `Du tok bort $${g}-${tall(g - bort)}=${tall(bort)}$ g. $${tall(bort)}:${g}=${tall(p / 100)}=${p}\\,\\%$.`.replace("\\,", " "), { hint: "Hvor mange gram tok du bort? Del på det du startet med." });
 };
 const grovere = (r, n) => { const t = r.av([4, 6, 8, 10]), d = r.av([[1, 2, "halvparten"], [1, 4, "en firedel"], [3, 4, "tre firedeler"]].filter(d => t * d[0] % d[1] === 0)), g = t * d[0] / d[1]; return regn1(`En deig har **${t} dl hvetemel**. Du vil bytte **${d[2]}** med sammalt mel. Hvor mange dl **hvetemel** er det igjen?`, t - g, "dl", `Sammalt: $${t}${d[0] > 1 ? "\\cdot" + d[0] : ""}:${d[1]}=${g}$ dl. Hvetemel: $${t}-${g}=${t - g}$ dl. Husk litt ekstra væske, for sammalt mel suger mer.`, { hint: "Regn ut hvor mye som byttes, og trekk fra.", ...(g !== t - g ? { hvis: { [tall(g)]: "Så mye sammalt mel blir det. Hvor mye hvetemel er igjen?" } } : {}) }); };
@@ -757,7 +757,7 @@ lag({
     { t: "Skriv **logg**: hva du endret, hva som var likt, hvordan det smakte og hva du vil prøve neste gang. Hukommelsen lurer oss, særlig når kaka er spist.", f: figur("u9logg") },
     { t: "La andre smake **blindt**, uten å vite hvilken som er ny. Da påvirkes de ikke av hva de tror. Server like store biter med samme temperatur, i tilfeldig rekkefølge, med vann imellom. Spør om det du undersøker («Hvor saftig, fra 1 til 6?»), ikke bare om de liker den.", f: figur("u9score") },
     { t: "**Bytter:** Melk kan nesten alltid byttes med havre- eller soyadrikk. I muffins kan ett egg byttes med en moden banan eller litt eplemos, men i en luftig sukkerbrødbunn bærer egget hele kaka. Hvetemel kan ikke uten videre byttes med maismel, for det mangler gluten: Bruk en glutenfri melblanding." },
-    { t: "Her er en grovere utgave av vanlige muffins. Lag den som den står. Velg så **én** ting du vil endre, og lag den igjen.", f: F.oppskrift({ tittel: "Eplemuffins, versjon 2", porsjoner: 10, enhet: "muffins", tid: "35 min", ovn: "180 grader", bilde: F.rett("muffins"), ting: [[2, "dl", "hvetemel"], [2, "dl", "sammalt hvetemel, fin"], [3, "ts", "bakepulver"], [1, "ts", "kanel"], [1, "dl", "sukker"], [2, "", "egg"], [2.5, "dl", "melk"], [1, "dl", "rapsolje"], [1, "", "eple"]], utstyr: ["to boller", "muffinsformer"], steg: ["Skru ovnen på 180 grader. Vask eplet og skjær det i små terninger.", "Bland mel, bakepulver, kanel og sukker i den ene bollen.", "Visp egg, melk og olje i den andre. Hell det i det tørre, og rør bare til det henger sammen.", "Vend inn eplet, og fordel røra i ti former.", "Stek midt i ovnen i 15–20 minutter. Stikk en pinne i midten: Kommer den tørr ut, er de ferdige."], tips: "Rør lite! Mye røring gir et seigt glutennett. Melkefritt: bruk havredrikk. Glutenfritt: bruk 4 dl glutenfri melblanding." }) }
+    { t: "Her er en grovere utgave av vanlige muffins. Lag den som den står. Velg så **én** ting du vil endre, og lag den igjen.", f: F.oppskrift({ tittel: "Eplemuffins, versjon 2", porsjoner: 12, enhet: "muffins", tid: "35 min", ovn: "180 grader", bilde: F.rett("muffins"), ting: [[2, "dl", "hvetemel"], [2, "dl", "sammalt hvetemel, fin"], [3, "ts", "bakepulver"], [1, "ts", "kanel"], [1, "dl", "sukker"], [2, "", "egg"], [2.5, "dl", "melk"], [1, "dl", "rapsolje"], [1, "", "eple"]], utstyr: ["to boller", "muffinsformer"], steg: ["Skru ovnen på 180 grader. Vask eplet og skjær det i små terninger.", "Bland mel, bakepulver, kanel og sukker i den ene bollen.", "Visp egg, melk og olje i den andre. Hell det i det tørre, og rør bare til det henger sammen.", "Vend inn eplet, og fordel røra i tolv former.", "Stek midt i ovnen i 15–20 minutter. Stikk en pinne i midten: Kommer den tørr ut, er de ferdige."], tips: "Rør lite! Mye røring gir et seigt glutennett. Melkefritt: bruk havredrikk. Glutenfritt: bruk 4 dl glutenfri melblanding." }) }
   ],
   Q: `
 1 # Hvor mange ting bør du endre om gangen når du tester en oppskrift? # Én # Minst tre|Alle på en gang|Ingen # Da vet du hva som ga forskjellen.
@@ -779,7 +779,7 @@ lag({
 3 # Runde 2 ble tørr. Hva kan du si om årsaken? # Den er umulig å vite, for tre ting er endret # Det var det sammalte melet|Det var mindre sukker|Det var de fem ekstra minuttene i ovnen # Alle tre kan gi tørr kake. Endre én ting om gangen neste gang. # Hvor mange rader er forskjellige? # u9to
 3 # Hvilken endring er mest fornuftig i neste runde? # 0,5 dl mer melk # Mer sukker, mindre fett og nye former|Mindre melk|Bytte ut hele oppskriften # Kaka er tørr. Loggen peker på væske, og bare den ene tingen endres. # Hva var problemet i loggen? # u9logg
 3 # Hva viser resultatet av smakstesten? # Litt mer melk ga saftigst kake # Jo mer melk, jo saftigere kake~Se på søylen til høyre: Med mye mer melk gikk poengene ned.|Melk har ingen betydning|Originalen var best # Det finnes ofte et beste punkt. For lite og for mye er begge deler dårligere. # Sammenlign alle tre søylene. # u9score
-3 # Pannekakene dine blir seige. Hva er mest sannsynlig? # Du har visp røra for lenge og hard # Du har brukt for mye melk i røra|Du har brukt for lite salt|Panna var for ren # Mye visping gir et sterkt glutennett. La røra hvile, så slapper det av.
+3 # Pannekakene dine blir seige. Hva er mest sannsynlig? # Du har vispet røra for lenge og hardt # Du har brukt for mye melk i røra|Du har brukt for lite salt|Panna var for ren # Mye visping gir et sterkt glutennett. La røra hvile, så slapper det av.
 3 # En kake uten egg skal bli luftig. Hva kan hjelpe mest? # Litt mer bakepulver og noe som binder # Dobbel steketid|Mer mel og mindre væske|Kaldere ovn # Egget gjorde to jobber: Det ga luft og bandt. Begge må erstattes.
 3 # Du skal lage suppa mindre salt uten at den smaker kjedelig. Hva prøver du? # Urter, stekt løk og litt sitron # Mer vann og ingenting annet|Mer buljong~Buljong er en av de salteste tingene i skapet.|Mer smør i stedet for grønnsaker # Umami, syre og urter løfter smaken når saltet går ned.
 3 # Hvorfor er «Likte du den?» et svakt spørsmål i en smakstest? # Svaret sier ikke hva du bør endre # Folk vet aldri hva de liker|Spørsmålet er ulovlig i smakstester|Alle svarer alltid ja # Spør om noe bestemt: Hvor søt er den? Hvor saftig? Hvilken har mest eplesmak?
@@ -820,7 +820,7 @@ lag({
 4 # original # utgaven du startet med og sammenligner mot
 `,
   K: `
-1 # Du vil forbedre en oppskrift. Sett arbeidet i rekkefølge. # Lag oppskriften slik den står|Bestem hva du vil forbedre|Endre én ting|Smak på begge utgavene|Skriv ned resultatet # Du må kjenne originalen før du kan si om endringen hjelper.
+1 # Du vil forbedre en oppskrift. Sett arbeidet i rekkefølge. # Lag retten slik oppskriften står, og smak|Bestem hva du vil forbedre|Endre én ting|Smak på begge utgavene|Skriv ned resultatet # Du må kjenne originalen før du kan si om endringen hjelper.
 2 # Slik gjør dere en blindtest: # Lag to utgaver|Merk tallerkenene med tall du alene kan tyde|Server i tilfeldig rekkefølge|La alle skrive poeng uten å snakke sammen|Avslør hvilken som var hvilken # Snakker smakerne sammen først, påvirker de hverandre.
 4 # Dere utvikler en vegetarburger over flere uker. Hva er en god rekkefølge? # Finn ut hva folk savner i den gamle|Velg ett mål: Den skal holde sammen|Test tre måter å binde den på|Velg den beste og test smaken blindt|Skriv den ferdige oppskriften # Få burgeren til å holde først. Så kan dere jobbe med smaken.
 `,
@@ -934,7 +934,7 @@ lag({
 2 # Hvilke fire ting bør varieres i en meny? # Farge, tekstur, råvare og metode # Pris, vekt, butikk og bestikk|Salt, sukker, fett og mel|Glass, fat, duk og lys # Da blir måltidet spennende fra start til slutt.
 2 # Hva betyr det at en råvare er **i sesong**? # Den høstes nå # Den er på tilbud|Den er importert|Den er fryst # Da smaker den ofte mest og koster minst.
 2 # En gjest har cøliaki. Hvilke råvarer kan du trygt bygge menyen på? # Ris|Poteter|Mais # Couscous|Bygg # Couscous er laget av hvete, og bygg har også gluten.
-2 # Hvilke av disse kan gjøres ferdig dagen før? # Smuldredeig|Salatdressing|Suppegrunnlag # Stekt laks|Dressing på salaten # Dressingen lages før, men helles på rett før servering. Ellers visner bladene.
+2 # Hvilke av disse kan gjøres ferdig dagen før? # Smuldredeig|Salatdressing|Suppegrunnlag # Stekt laks med sprøtt skinn|Dressing på salaten # Dressingen lages før, men helles på rett før servering. Ellers visner bladene.
 2 # Hvorfor er det best å lage én meny som passer for alle? # Alle kan dele samme måltid # Det er forbudt å lage to retter|Allergikere liker ikke egen mat|Det blir alltid dyrere å lage én # Å spise det samme gir fellesskap og mindre arbeid.
 2 # Hvilken forrett passer best før lasagne? # En frisk salat # Pasta i fløtesaus|Hvitløksbrød med ost|Potetgrateng # Lasagne er tung og mettende. Noe lett og sprøtt før er best.
 2 # Du har bare én stekeovn. Hva må du sjekke når du velger retter? # At de ikke trenger ulik temperatur samtidig # At begge rettene er like store på platen|At begge har samme farge|At ingen av dem trenger salt # Laks på 180 og pizza på 250 grader går ikke i samme ovn på samme tid.

@@ -8,7 +8,7 @@ plan("mathelse", 5, {
     "kutte med trygge grep, koke, steke og bruke ovnen sammen med en voksen",
     "forstå fagordene i en oppskrift og måle og regne om med dl, ss og gram",
     "kjenne igjen de fem grunnsmakene og beskrive hvordan mat kjennes i munnen",
-    "fortelle hva karbohidrater, protein, fett og fiber gjør, og hvor de finnes",
+    "fortelle hva karbohydrater, protein, fett og fiber gjør, og hvor de finnes",
     "bruke tallerkenmodellen, brødskalaen og Nøkkelhullet når du velger mat",
     "vite forskjellen på «best før» og «siste forbruksdag», og på reklame og fakta",
     "lage god mat av rester og se hva som kastes og hvorfor",

@@ -165,13 +165,13 @@ lag({
   K: `1 # Sett råvarene fra minst til mest klimagass per kilo. # poteter|kylling|ost|lammekjøtt # Omtrent 0,5 · 5,5 · 16,5 · 33,9 kg.
 2 # Sett fraktmåtene fra minst til mest utslipp. # skip|tog|lastebil|fly # Per tonn og kilometer: 10, 50, 200 og 1130 gram.
 3 # Sett middagene fra minst til mest klimagass. # linsegryte med ris|kyllingwok|storfebiff med poteter # Hovedråvaren avgjør mest.
-4 # Hvordan blir gras til klimagass og biff? # kua spiser gras|mikrober i magen bryter det ned|det dannes metan|kua raper|metan varmer atmosfæren # Metan varmer mye mer enn CO₂, men blir borte fra lufta etter rundt tolv år.
+4 # Hvordan blir gras til klimagass? # kua spiser gras|mikrober i magen bryter det ned|det dannes metan|kua raper|metan varmer atmosfæren # Metan varmer mye mer enn CO₂, men blir borte fra lufta etter rundt tolv år.
 5 # Kantinen vil kutte utslipp. Hva er en lur framgangsmåte? # finn rettene som selges mest|regn ut avtrykket for hver|bytt ut noe av råvaren med størst avtrykk|la elevene smake|sammenlign salg og utslipp etterpå # Et tiltak virker bare hvis folk liker maten.`,
   Y: `1 # Storfekjøtt har [høyere|lavere] klimaavtrykk enn linser. Det skyldes blant annet [metan|salt] fra kyrne.
 2 # For de fleste matvarer er transporten en [liten|stor] del av avtrykket. Unntaket er mat som kommer med [fly|skip].
 3 # Metan kommer fra [drøvtyggere|høner], og [lystgass|oksygen] kommer fra gjødsel.
 4 # Når mat kastes, er utslippet [allerede skjedd|gjort om]. Derfor hjelper det å kaste [mindre|sortert].
-5 # En norsk tomat fra et drivhus varmet med [fornybar energi|olje] kan ha [lavere|høyere] avtrykk enn en importert.`,
+5 # Blir drivhuset varmet med fornybar energi, kan en norsk tomat om vinteren ha [lavere|høyere] avtrykk enn en importert. Blir det varmet med [gass|vannkraft], kan det være omvendt.`,
   P: `1 # Poteter har lavt klimaavtrykk # Alle grønnsaker har høyere avtrykk enn kjøtt
 1 # Å kaste mindre mat er bra for klimaet # Mat som kastes, gir ingen utslipp fordi den er naturlig
 2 # Hva du spiser, betyr ofte mer enn hvor langt det har reist # Kortreist mat har alltid lavest avtrykk
@@ -196,7 +196,7 @@ lag({
 4 # Hvorfor kan en importert tomat om vinteren ha **lavere** avtrykk enn en fra et drivhus varmet med gass? # Oppvarmingen kan gi mer utslipp enn frakten # Lastebiler gir ikke utslipp om vinteren|Tomater fra drivhus tar opp mer metan|Importerte tomater er lettere å dyrke i kulde # Med fornybar energi i drivhuset kan det bli omvendt. # # m:tomat
 4 # Lam har høyt avtrykk per kilo, men beiter i fjellet. Hva er riktig å si? # Begge deler er sant og må veies mot hverandre # Beitet gjør at utslippet ikke skal regnes med|Utslippet gjør at beite ikke har noen nytte|Tallet må være feil når dyra går ute # Utslippet er reelt, og det er også nytten av beitet. Hva som teller mest, er et verdispørsmål. # # m:lammekjott
 4 # Hva er et godt argument **mot** å se bare på klima når man velger mat? # Næring, pris, dyrevelferd og kultur betyr også noe # Klimaet påvirkes ikke av hva vanlige folk spiser|Alle matvarer har omtrent det samme avtrykket|Tallene er anslag, så vi kan se bort fra dem # Et godt valg tar hensyn til flere ting på en gang.
-4 # Soya til dyrefôr er omdiskutert. Hvorfor? # Dyrking kan føre til at skog hogges # Soya har for lite protein til dyr|Soya slipper ut metan når den lagres|Soya kan bare dyrkes i drivhus # Norske fôrfirmaer sier at soyaen de kjøper, er sertifisert uten avskoging. Mange mener likevel at vi bør bruke mer norsk fôr.
+4 # Soya til dyrefôr er omdiskutert. Hvorfor? # Dyrking kan føre til at skog hogges # Soya har for lite protein til dyr|Soya slipper ut metan når den lagres|Soya kan bare dyrkes i drivhus # De som lager fôr til norsk laks, kjøper soya som er sertifisert som avskogingsfri. Mange mener likevel at vi bør bruke mer norsk fôr.
 5 # Én undersøkelse sier at ost gir 16,5 kg per kilo, en annen 23,9 kg. Hva er den beste forklaringen? # De bruker ulike land og regnemåter # Osten er blitt tyngre|En av dem har regnet feil med vilje|Ost kan ikke undersøkes # Det ene er for norsk kosthold, det andre er et snitt for verden. Bland aldri tall fra ulike undersøkelser. # # m:hvitost
 5 # Kantinen vil halvere utslippene. Hva har trolig **størst** virkning? # Bytte ut mye av storfekjøttet # Bruke tynnere servietter|Kjøpe norsk salt|Skru av lyset i ti minutter # Råvarene med høyest avtrykk som brukes mye, gir størst utslag.
 5 # En pakke er merket «klimavennlig». Hva bør du spørre om? # Sammenlignet med hva? # Hvor mye veier pakka?|Hvem fant opp ordet?|Er pakka grønn? # Ordet alene sier lite. Et tall, en metode og en kilde gjør påstanden mulig å sjekke.
@@ -283,7 +283,7 @@ lag({
 0 # gi bort mat du ikke rekker å spise
 1 # kaste maten i riktig dunk # Kildesortering gir biogass, og det er bra. Men maten er fortsatt kastet.
 1 # kjøpe tre for to uten plan
-1 # la være å se på restene
+1 # sette restene bakerst og glemme dem
 1 # skylle maten ned i vasken` }],
   B: `1 # matsvinn # mat som kunne vært spist, men som blir kastet
 1 # rester # mat som er igjen etter et måltid
@@ -355,7 +355,9 @@ rakfisk # salt og modning uten luft # Melkesyre og salt stopper uønskede bakter
 surmelk # syrning # Melkesyrebakteriene gjør melka så sur at andre bakterier trives dårlig.
 røkelaks # salting og røyking # Røyken tørker fisken og har stoffer som hemmer bakterier.
 syltetøy # koking med sukker # Sukkeret binder vannet, så muggen får det vanskelig.`).map(([v, m, h]) => ({ v, m, h }));
-const konsQ = (r, n) => { const l = r.trekk(KONS, 8), x = l[0], g = [...new Set(l.map(y => y.m))].filter(m => m !== x.m).slice(0, 3); return n < 4 ? { type: "valg", sp: `Hvordan får **${x.v}** lang holdbarhet?`, svar: stor1(x.m), feil: g.map(stor1), losning: `**${stor1(x.v)}:** ${x.m}. ${x.h}`, hint: "Hva er gjort med maten: Er den tørr, salt, sur, søt eller røykt?" } : { type: "valg", sp: `Hvorfor holder **${x.v}** seg så lenge?`, svar: x.h.split(". ")[0].replace(/\.$/, "") + ".", feil: r.trekk([...new Set(l.slice(1).filter(y => y.m !== x.m).map(y => y.h.split(". ")[0].replace(/\.$/, "") + "."))], 3), losning: `Metoden er ${x.m}. ${x.h}`, hint: "Bakterier trenger vann, varme og passe surhet. Hva mangler her?" }; };
+// Mat der forklaringen på den andre også ville passet, så den ikke kan stå som galt svar
+const LIKT = { tørrfisk: ["klippfisk", "flatbrød", "fenalår"], klippfisk: ["tørrfisk"], flatbrød: ["tørrfisk"], fenalår: ["tørrfisk"], røkelaks: ["tørrfisk"], surmelk: ["rakfisk"] };
+const konsQ = (r, n) => { const x = r.av(KONS), l = [x, ...r.bland(KONS.filter(y => y !== x && !(LIKT[x.v] || []).includes(y.v)))], g = [...new Set(l.map(y => y.m))].filter(m => m !== x.m).slice(0, 3); return n < 4 ? { type: "valg", sp: `Hvordan får **${x.v}** lang holdbarhet?`, svar: stor1(x.m), feil: g.map(stor1), losning: `**${stor1(x.v)}:** ${x.m}. ${x.h}`, hint: "Hva er gjort med maten: Er den tørr, salt, sur, søt eller røykt?" } : { type: "valg", sp: `Hvorfor holder **${x.v}** seg så lenge?`, svar: x.h.split(". ")[0].replace(/\.$/, "") + ".", feil: r.trekk([...new Set(l.slice(1).filter(y => y.m !== x.m).map(y => y.h.split(". ")[0].replace(/\.$/, "") + "."))], 3), losning: `Metoden er ${x.m}. ${x.h}`, hint: "Bakterier trenger vann, varme og passe surhet. Hva mangler her?" }; };
 const HIST = [["poteter blir vanlige i Norge", 1800], ["skolene i Oslo gir varm mat", 1885], ["Oslofrokosten", 1932], ["frossenpizza i butikkene", 1980], ["taco på fredag er blitt en vane", 2010]];
 const tidQ = (r, n) => { const l = r.trekk(HIST, n < 4 ? 3 : 4).sort((a, b) => a[1] - b[1]); return { type: "rekke", sp: "Sett hendelsene i rekkefølge, eldst først.", svar: l.map(x => x[0]), losning: "Poteten slo gjennom fra slutten av 1700-tallet. Varm skolemat kom i Oslo i 1880-årene, Oslofrokosten i 1930-årene, frossenpizzaen i 1980, og fredagstacoen ble en vane fra 1990-årene og utover.", hint: "Hva krever fryser? Hva kom før det fantes strøm på kjøkkenet?" }; };
 lag({
@@ -381,7 +383,7 @@ lag({
 3 # vind # vinden # Den frakter bort fuktigheten.` }, { b: "klippfisk", n: [3, 5], sp: "Hva viser spørsmålstegnet?", d: `3 # flekke # flekkingen # Fisken deles, og ryggbeinet tas ut.
 3 # salte # saltingen # Salt trekker vann ut av fisken.
 3 # torke # tørkingen # Fisken mister enda mer vann. Før lå den på svaberg i sola.` }],
-  S: [{ n: [1, 4], sp: "Vokste råvaren i Norge før år 1500, eller kom den senere?", k: ["Fantes i Norge", "Kom senere"], hint: "Tenk på hva som kom fra Amerika, og hva som krever varme.", t: `0 # bygg
+  S: [{ n: [1, 4], sp: "Fantes råvaren i Norge før år 1500, eller kom den senere?", k: ["Fantes i Norge", "Kom senere"], hint: "Tenk på hva som kom fra Amerika, og hva som krever varme.", t: `0 # bygg
 0 # sild
 0 # sauekjøtt
 0 # blåbær
@@ -484,8 +486,8 @@ geassi # sommer # juli # Kalvene merkes, og multene begynner å modnes.
 čakčadálvi # høstvinter # november og desember # Mye av slaktingen skjer nå, og kulda bevarer kjøttet.
 dálvi # vinter # januar # Kokt kjøtt og kraft varmer på kalde dager.`).map(([s, n, m, h], i) => ({ s, n, m, h, i }));
 const arstidQ = (r, n) => {
-  if (r.sjanse(.5)) { const st = r.hel(0, 7), l = Array.from({ length: n < 4 ? 4 : 5 }, (_, i) => ARST[(st + i) % 8]); return { type: "rekke", sp: `Mange samer deler året i **åtte** årstider. Sett disse i rekkefølge. Start med **${l[0].n}**.`, svar: l.map(x => stor1(x.n)), losning: `Hele året på nordsamisk:\n${ARST.map(x => `**${x.s}** – ${x.n}`).join("\n")}`, hint: "Navnene er satt sammen av to årstider som ligger inntil hverandre." }; }
-  const l = r.trekk(ARST, 4), x = l[0]; return r.sjanse(.5) ? { type: "par", sp: "Årstidene på **nordsamisk**. Hva betyr ordene?", par: l.map(y => [y.s, y.n]), losning: l.map(y => `**${y.s}** er ${y.n}, omtrent ${y.m}.`).join(" "), hint: "*Giđđa* er vår, *geassi* er sommer, *čakča* er høst og *dálvi* er vinter." } : { type: "valg", sp: `Hva betyr det nordsamiske ordet **${x.s}**?`, svar: stor1(x.n), feil: l.slice(1).map(y => stor1(y.n)), losning: `**${stor1(x.s)}** er ${x.n}, omtrent ${x.m}. ${x.h}`, hint: "*Giđđa* er vår, *geassi* er sommer, *čakča* er høst og *dálvi* er vinter." };
+  if (r.sjanse(.5)) { const st = r.hel(0, 7), l = Array.from({ length: n < 4 ? 4 : 5 }, (_, i) => ARST[(st + i) % 8]); return { type: "rekke", sp: `Mange samer deler året i **åtte** årstider. Sett disse i rekkefølge. Start med **${l[0].n}**.`, svar: l.map(x => stor1(x.n)), losning: `Hele året på nordsamisk:\n${ARST.map(x => `**${x.s}** – ${x.n}`).join("\n")}\nNår årstidene begynner, varierer med sted og vær.`, hint: "Navnene er satt sammen av to årstider som ligger inntil hverandre." }; }
+  const l = r.trekk(ARST, 4), x = l[0]; return r.sjanse(.5) ? { type: "par", sp: "Årstidene på **nordsamisk**. Hva betyr ordene?", par: l.map(y => [y.s, y.n]), losning: l.map(y => `**${y.s}** er ${y.n}, omtrent ${y.m}.`).join(" ") + " Månedene varierer med sted og vær.", hint: "*Giđđa* er vår, *geassi* er sommer, *čakča* er høst og *dálvi* er vinter." } : { type: "valg", sp: `Hva betyr det nordsamiske ordet **${x.s}**?`, svar: stor1(x.n), feil: l.slice(1).map(y => stor1(y.n)), losning: `**${stor1(x.s)}** er ${x.n}, omtrent ${x.m}. Månedene varierer med sted og vær. ${x.h}`, hint: "*Giđđa* er vår, *geassi* er sommer, *čakča* er høst og *dálvi* er vinter." };
 };
 const BIDOS = [["reinkjøtt", 500, "g"], ["poteter", 4, ""], ["gulrøtter", 2, ""], ["vann eller kraft", 1, "liter"]];
 const bidosQ = (r, n) => {
@@ -508,10 +510,10 @@ lag({
   I: [{ b: "samiskmat", n: [1, 4], d: `1 # stativ # tørkestativet # Her henger kjøttet i friluft.
 1 # lavvo # lávvuen # Et telt der røyken fra ildstedet kan brukes til å røyke kjøtt.
 2 # royk # røyken # Den tørker kjøttet, gir smak og hemmer bakterier.
-3 # luovvi # luovvi # Nordsamisk ord for et stillas som mat og utstyr kan ligge på, høyt over bakken.` }, { b: "arran", n: [2, 5], d: `2 # arran # árran # Ildstedet midt i lávvuen eller gammen.
+3 # luovvi # luovvi # Nordsamisk ord for et stillas av tre der utstyr og mat kan ligge høyt over bakken.` }, { b: "arran", n: [2, 5], d: `2 # arran # árran # Ildstedet midt i lávvuen eller gammen.
 2 # kjele # kjelen # Den henger over ilden.
 3 # reahpen # reahpen # Åpningen i toppen der røyken går ut.
-4 # boassu # boaššu # Plassen innerst, bak ildstedet, for mat og kokekar.
+4 # boassu # boaššu # Kjøkkenplassen innerst, bak ildstedet, med mat og kokekar.
 4 # loaidu # loaidu # Plassen på siden av ildstedet der folk sitter og sover.` }, { b: "njalla", lett: 1, n: [2, 4], d: `2 # bu # den lafta bua # Her lå maten tørt og kjølig.
 2 # stamme # trestammen # Den ene stolpen gjorde det vanskelig for dyr å klatre opp.
 3 # stige # stigen # Den ble tatt bort når ingen skulle opp.` }],
@@ -536,7 +538,7 @@ lag({
   B: `1 # bidos # suppe med reinkjøtt, potet og gulrot
 1 # gáhkku # flatt, mykt stekebrød, på nordsamisk
 1 # lávvu # telt med ildsted i midten, på nordsamisk
-2 # suovas # saltet, røykt og stekt reinkjøtt
+2 # suovas # saltet og røykt reinkjøtt som skjæres tynt
 2 # árran # ildstedet, på nordsamisk
 2 # reindrift # å leve av å holde flokker av rein
 2 # sjøsamer # samer med røtter i fiske og småbruk ved kysten
@@ -545,7 +547,7 @@ lag({
 3 # njálla # lite forrådshus på en høy stolpe
 4 # faatna # kvann, på sørsamisk
 4 # gurpi # hakket og røykt reinkjøtt i nettfett
-4 # gåmpa # kokte planter i reinmelk, på sørsamisk
+4 # jåamoe # engsyre, på sørsamisk
 4 # urfolk # folk som var der før landets grenser ble trukket`,
   K: `1 # Slik lages gáhkku. # bland deigen|la den heve|form flate brød|stek på tørr panne|snu og stek den andre sida # Uten ovn må brødet være flatt, ellers blir det rått inni.
 2 # Bidos: Hva gjør du først? # legg kjøttet i kaldt vann|kok opp og skum av|la det trekke i over en time|ha i potet, gulrot og løk|smak til med salt # Grønnsakene kommer sist, ellers koker de i stykker.
@@ -615,7 +617,7 @@ ingefær # rot med skarp smak # skarp og frisk # ingefaer
 sitrongress # stilker som gir frisk aroma # sitronaktig # 
 lime # sur, grønn sitrusfrukt # syre # lime
 ghee # klaret smør som tåler høy varme # nøtteaktig og fyldig # 
-garam masala # blanding av varme krydder # kanel, nellik og kardemomme # `).map(([v, hva, smak, m]) => ({ v, hva, smak, m }));
+garam masala # blanding av varme krydder # varm og rund, med blant annet kanel, nellik og kardemomme # `).map(([v, hva, smak, m]) => ({ v, hva, smak, m }));
 const ravQ = (r, n) => { const l = r.trekk(RAV, n < 4 ? 4 : 5), x = l[0]; return r.sjanse(.5) ? { type: "par", sp: "Hva er råvarene?", par: l.map(y => [stor1(y.v), y.hva]), losning: l.map(y => `**${stor1(y.v)}:** ${pkt(y.hva)}`).join("\n") } : { type: "valg", sp: `Hva er **${x.v}**?`, fig: x.m ? F.mat(x.m, { b: 110 }) : undefined, svar: stor1(x.hva), feil: l.slice(1, 4).map(y => stor1(y.hva)), losning: `**${stor1(x.v)}:** ${pkt(x.hva)} Smaken er ${x.smak.replace("nesten ingen, den", "nesten borte, for tofuen")}.`, hint: "Er det en saus, en rot, en frukt eller et fett?" }; };
 const LIK = R(`kimchi # tysk surkål # melkesyregjæring av kål
 chapati # lefse # flatt brød stekt på plate
@@ -634,7 +636,7 @@ lag({
     { t: "**Gjæring** gir både holdbarhet og umami. Soyasaus, miso og fiskesaus har hver sin historie, men samme idé: Salt holder de farlige bakteriene unna mens gode mikrober og enzymer bryter ned protein til smak.\n\n*Kimchi* er grønnsaker gjæret med melkesyre. Slik kunne koreanere spise grønt hele vinteren." },
     { t: "**Krydder** var en gang så verdifullt at det endret verdenshistorien. Svart pepper, kanel og nellik ble fraktet fra Sør- og Sørøst-Asia til Europa over land og hav. Trykk på krydderet.", f: F.bilde("krydderveien", { utforsk: true }) },
     { t: "Mange aromastoffer løses i **fett**, ikke i vann. Derfor steker kokker i Sør-Asia ofte hele krydder i varmt fett og heller det over retten til slutt. Det kalles *tadka*. Kjenn på lukten når spisskummen treffer oljen: Det er forskjellen på en flat og en levende linsegryte." },
-    { t: "I denne retten møtes tre metoder: koking, steking av krydder og balanse mellom salt og syre.", f: F.oppskrift({ tittel: "Dal med tadka", porsjoner: 4, tid: "35 min", bilde: F.rett("dal"), ting: [[3, "dl", "røde linser"], [8, "dl", "vann"], [1, "ts", "gurkemeie"], [1, "ts", "salt"], [1, "boks", "hakkede tomater (400 g)"], [3, "dl", "ris"], "Tadka", [2, "ss", "rapsolje eller ghee"], [2, "ts", "hel spisskummen"], [1, "", "løk"], [3, "", "fedd hvitløk"], [1, "ss", "revet ingefær"], [1, "ts", "garam masala"], [1, "", "lime"]], utstyr: ["kasserolle til linsene", "kasserolle til risen", "liten stekepanne", "sil"], steg: ["Skyll linsene til vannet er nesten klart. Kok dem med vann og gurkemeie i 15 minutter. Skum av.", "Kok risen i 6 dl vann under lokk i omtrent 20 minutter.", "Ha tomat og salt i linsene, og småkok i 10 minutter til. Rør ofte mot slutten.", "Varm oljen. Ha i spisskummen, og vent til den bruser og dufter, omtrent 30 sekunder. Blir den svart, må du begynne på nytt.", "Ha i finhakket løk, og stek den gyllen. Ha i hvitløk og ingefær det siste minuttet, og rør inn garam masala.", "Hell alt over linsene. Smak til med lime og salt."], tips: "Hold ansiktet unna når krydderet går i olja. Spisskummen er ikke det samme som karve, selv om frøene ligner." }) },
+    { t: "I denne retten møtes tre metoder: koking, steking av krydder og balanse mellom salt og syre.", f: F.oppskrift({ tittel: "Dal med tadka", porsjoner: 4, tid: "35 min", bilde: F.rett("dal"), ting: [[3, "dl", "røde linser"], [8, "dl", "vann"], [1, "ts", "gurkemeie"], [1, "ts", "salt"], [1, "boks", "hakkede tomater (400 g)"], [3, "dl", "ris"], "Tadka", [2, "ss", "rapsolje eller ghee"], [2, "ts", "hel spisskummen"], [1, "", "løk"], [3, "", "fedd hvitløk"], [1, "ss", "revet ingefær"], [1, "ts", "garam masala"], [1, "", "lime"]], utstyr: ["kasserolle til linsene", "kasserolle til risen", "liten stekepanne", "sil"], steg: ["Skyll linsene til vannet er nesten klart. Kok dem med vann og gurkemeie i 15 minutter. Skum av.", "Kok risen i 6 dl vann under lokk i omtrent 20 minutter.", "Ha tomat og salt i linsene, og småkok i 10 minutter til. Rør ofte mot slutten.", "Varm oljen. Ha i spisskummen, og vent til den bruser og dufter, omtrent 30 sekunder. Blir den svart, må du begynne på nytt.", "Ha i finhakket løk, og stek den gyllen. Ha i hvitløk og ingefær det siste minuttet, og rør inn garam masala.", "Hell alt over linsene. Smak til med lime og salt."], tips: "Hold ansiktet unna når krydderet går i oljen. Spisskummen er ikke det samme som karve, selv om frøene ligner." }) },
     { t: "**Gjør dette på kjøkkenet:** Lag to små porsjoner linser. Rør spisskummen rett i den ene, og stek den i olje til den andre. Smak på begge. Finn så en norsk rett der fett bærer smaken på samme måte." }
   ],
   V: { Q: 3.2, S: 1.3, I: 1.2 }, X: [[1.7, 1, 5, landQ], [1.2, 1, 5, ravQ], [.7, 2, 5, likQ], [.7, 2, 5, risQ]],
@@ -701,7 +703,7 @@ lag({
 2 # Ris vokser best der det er [varmt og vått|kaldt og tørt]. Nord i Kina er [hvete|kakao] derfor vanligere.
 3 # Mange aromastoffer løses i [fett|vann]. Derfor stekes krydder i [olje|damp] før det blandes i retten.
 4 # Soyasaus lages av [soyabønner|solsikker] og [hvete|mais] som gjæres med salt.
-5 # Chili kom til Asia fra [Amerika|Europa] på [1500-tallet|1900-tallet]. En råvare kan altså bli [tradisjon|ulovlig] selv om den kom utenfra.`,
+5 # Chiliplanten stammer fra [Amerika|Europa] og kom til Asia på [1500-tallet|1900-tallet]. En råvare kan altså bli [tradisjon|ulovlig] selv om den kom utenfra.`,
   P: `1 # Asia har mange ulike matkulturer # Alle i Asia spiser omtrent det samme
 1 # Hvete er vanlig nord i Kina og i India # Alle i Asia spiser ris til hvert måltid
 2 # Sushi trenger ikke ha rå fisk # Sushi betyr rå fisk
@@ -709,7 +711,7 @@ lag({
 3 # Kimchi ble laget for å ta vare på grønnsaker # Kimchi er bedervet kål
 3 # Mange i India er vegetarianere, men langt fra alle # Ingen i India spiser kjøtt
 4 # Chili kommer opprinnelig fra Amerika # Chili har alltid vokst i Thailand
-4 # Smaksforsterkeren i soyasaus er naturlig glutamat # Umami finnes bare i mat fra Asia
+4 # Mye av umamismaken i soyasaus kommer fra glutamat # Umami finnes bare i mat fra Asia
 5 # Retter forandrer seg når folk flytter og tar dem med # Den eneste ekte utgaven av en rett er den eldste`,
   Q: `1 # Hvorfor skjærer man grønnsaker tynt før de skal i wok? # De blir ferdige raskt og jevnt # De får mer vitamin C i seg|De holder seg kalde inni|De smaker mindre av sausen # Kort tid på høy varme gir sprø grønnsaker med farge. # # r:wok
 1 # Hva er **tofu** laget av? # Soyabønner # Melk fra ku|Ris|Fisk # Soyamelk stivner og presses, omtrent som ost. Tofu har mye protein.
