@@ -100,7 +100,7 @@ return [
   ], oppg: [
     O(1, "Se på notene til «Lisa gikk til skolen». Hvilken tone begynner og slutter sangen på?", null, "C, både først og sist."),
     O(2, "Hvor mange ganger kommer tonen A i «Lisa gikk til skolen»? Hvilke ord synger du da?", null, "Fire ganger, i takt 3. Da synger du «sang på vei-en»."),
-    O(3, "Hvilken takt passer til hvilken beskrivelse? Trekk strek.", pil([[[() => inni(F.noter("C4 D4 E4 F4", { b: 230 }), -56, -38, 150, 80), " "], "samme tone hele tida"], [[() => inni(F.noter("F4 F4 F4 F4", { b: 230 }), -56, -38, 150, 80), " "], "et stort sprang"], [[() => inni(F.noter("C4:2 A4:2", { b: 230 }), -56, -38, 150, 80), " "], "trinn oppover"]], [1, 2, 0], { h: 120, vb: 330 }), "C D E F: trinn oppover. F F F F: samme tone hele tida. C A: et stort sprang."),
+    O(3, "Hvilken takt passer til hvilken beskrivelse? Trekk strek.", pil([[[() => inni(F.noter("C4 D4 E4 F4", { b: 230 }), -56, -38, 150, 80), " "], "samme tone hele tida"], [[() => inni(F.noter("F4 F4 F4 F4", { b: 230 }), -56, -38, 150, 80), " "], "et stort sprang"], [[() => inni(F.noter("C4:2 A4:2", { b: 230 }), -56, -38, 150, 80), " "], "trinn oppover"]], [2, 0, 1], { h: 120, vb: 330 }), "C D E F: trinn oppover. F F F F: samme tone hele tida. C A: et stort sprang."),
     O(4, "Leo står på fyret, 170 meter fra Naustet. Lyden går 340 meter på ett sekund. Hvor lenge er lyden underveis?", null, "Et halvt sekund, for 170 er halvparten av 340.", { linjer: 1 }),
     O(5, "Lag et eget vers til «Lisa gikk til skolen». Det må ha like mange stavelser som vers 1: 6, 5, 6 og 5. Klapp og tell.", null, "Mange svar er riktige. Et forslag: «Selma sov på skjæret, / drømte om en sild. / Bølgen kom og kilte, / selen den ble vill.» 6, 5, 6 og 5.", { linjer: 4 })
   ] }
