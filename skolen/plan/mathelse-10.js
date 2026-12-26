@@ -1,4 +1,4 @@
-/* Planen for mat og helse på 10. trinn (MHE01-02). Målene etter 10. trinn er delt mellom 8., 9. og 10. trinn, og settet prøves her, siden trinnet avslutter grunnskolen.
+/* Planen for mat og helse på 10. trinn (MHE01-03). Målene etter 10. trinn er delt mellom 8., 9. og 10. trinn, og settet prøves her, siden trinnet avslutter grunnskolen.
    Faget har standpunktkarakter, men ikke eksamen. Dette trinnet setter alt sammen: planlegge og lede et måltid, forbedre oppskrifter på egen hånd, lese forskning og påstander kritisk,
    veie klima, natur og beredskap mot hverandre, og fortelle noe med maten. Id-ene er faste: endres de, mister eleven stjernene. */
 plan("mathelse", 10, {
@@ -22,7 +22,7 @@ plan("mathelse", 10, {
   ],
   ikke: [
     ["Hvordan kroppen bryter ned og bruker næringsstoffene, med kjemien bak", 11],
-    ["Forskningsmetode i dybden, med etikk og statistikk for undersøkelser av mennesker", 12],
+    ["Lage egne undersøkelser med problemstilling og metode, og vurdere hvor pålitelige de er", 11],
     ["Handel, tollavtaler og landbrukspolitikk i samfunnskunnskap og geografi", 11],
     ["Fermentering, konservering og matproduksjon som yrkesfag", 11],
     ["Enzymer og energiomsetning i cellene i biologi", 13]

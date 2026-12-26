@@ -152,7 +152,7 @@ lag({
 4 # «De billigste eggene er alltid fra høner som har det dårligst.» Hvorfor er setningen for enkel? # Pris påvirkes også av størrelse, tilbud og butikk # Pris har aldri sammenheng med hvordan dyr har det|Alle egg koster det samme|Dyre egg er alltid eldre # Bedre plass koster ofte mer, men prisen alene er ikke et bevis.
 4 # Hvilken rolle kunne sagt: «Jeg vil gjøre det bedre, men banken må også få sitt»? # Bonden # Høna|Mattilsynet|Den som eier butikkjeden # Mange bønder har store lån på fjøset. # Hvem har investert i fjøset? # w9syn
 5 # Skolen skal bestemme hvilke egg kantina skal bruke. Hva er en god måte å avgjøre det på? # Finne fakta, høre flere sider og si hva vi velger bort # La den som er sikrest i sin sak, bestemme for alle|Velge kartongen med finest bilde|Slutte med mat til alle er enige # Et godt vedtak forklarer også hva det koster, i kroner eller på andre måter.
-5 # Tar sier: «Du kan ikke mene noe om dyrevelferd når du spiser pølse.» Hva er det beste svaret? # Man kan bry seg om dyr og likevel spise kjøtt # Det stemmer, bare veganere har lov til å mene noe|Pølse er ikke laget av dyr|Meninger om mat bør være hemmelige # Argumenter bør vurderes for det de sier, ikke for hvem som sier dem.
+5 # En i klassen sier: «Du kan ikke mene noe om dyrevelferd når du spiser pølse.» Hva er det beste svaret? # Man kan bry seg om dyr og likevel spise kjøtt # Det stemmer, bare veganere har lov til å mene noe|Pølse er ikke laget av dyr|Meninger om mat bør være hemmelige # Argumenter bør vurderes for det de sier, ikke for hvem som sier dem.
 5 # En kampanje viser ett bilde fra ett dårlig fjøs. Hva bør du spørre om? # Om det er vanlig, eller et unntak # Om bildet har høy oppløsning|Om fjøset er rødt|Om bonden er gammel # Bildet kan være helt sant og likevel ikke vise hvordan det er de fleste steder. Se etter tall fra tilsynet.
 5 # Hvilket av disse er et **kompromiss**? # Mindre kjøtt i uka, men fra dyr med bedre plass # At alle slutter med kjøtt fra i morgen av|Ikke endre noe som helst|La noen andre bestemme alt # Et kompromiss gir hver side noe. Mange familier kan få det til innen samme budsjett.
 `,
@@ -657,7 +657,7 @@ lag({
 1 # Hva er **falafel**? # Stekte kuler av bønner eller kikerter # Kjøttboller av kylling og lam|Små baguetter med ost|En suppe av tomater # De er sprø utenpå og grønne av urter inni.
 1 # Hva er hovedråvarene i shakshuka? # Egg og tomat # Ris og melk med kanel|Fisk og poteter|Lam og plommer # Eggene stivner i den varme sausen.
 1 # Hvilken frukt vokser på palmer og er vanlig i området? # Dadler # Epler og pærer|Bringebær|Plommer # Folk har dyrket dadler i over 5000 år.
-1 # Hva brukes ofte til å plukke opp maten med ved et mezebord? # Flatbrød # Spisepinner av bambus|En liten sleiv|En sugerørkopp # Et stykke pita eller annet flatbrød er både tallerken og skje.
+1 # Hva brukes ofte til å plukke opp maten med ved et mezebord? # Flatbrød # Spisepinner av bambus|En liten sleiv|Et sugerør # Et stykke pita eller annet flatbrød er både tallerken og skje.
 2 # Hva er en **tagine**? # Både leirgryta og retten i den # En stekeovn av leire i bakken|Et krydder fra Iran|En type pannekake # Det høye lokket samler dampen.
 2 # Hva er **harissa**? # Krydderpasta av chili # En myk ost av geitemelk|Søt sirup til kaker|Tørkede sitronskall # Den er særlig knyttet til Tunisia.
 2 # Hvilken smak gir **sumak**? # Syrlig # Søt som honning|Bitter som kaffe|Salt som sjøvann # Sumak er tørkede, malte bær med en friskhet i slekt med sitron.
