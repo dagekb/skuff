@@ -80,11 +80,17 @@ const LESER = (() => {
     // Rutenett i en figur der en spalte er klemt til nesten ingenting, får mindre skrift
     let klemt = alle(".b-fig [style*='grid-template-columns']").map(e => { if (e.dataset.fs === undefined) e.dataset.fs = e.style.fontSize; else e.style.fontSize = e.dataset.fs; return e; }).filter(e => !e.closest(".simb")).map(e => [e, parseFloat(getComputedStyle(e).fontSize)]); const trang = ([e]) => [...e.children].some(c => { const q = c.getClientRects()[0]; return q && q.width < 40 && c.textContent.trim().length > 4; }); klemt = klemt.filter(trang);
     for (let f = .9; f > .65 && klemt.length; f -= .08) { klemt.forEach(([e, px]) => { e.style.fontSize = px * f + "px"; }); klemt = klemt.filter(trang); }
+    // Rader med navn og forklaring: er forklaringen klemt til en smal stripe, settes den under navnet i alle radene i figuren
+    const rader = alle("figure [style*='display:flex'],.b-fig [style*='display:flex']").filter(e => !e.closest("svg,.simb,.fopp") && e.children.length > 1 && !e.querySelector("svg,img")); rader.forEach(e => e.classList.remove("stabl"));
+    const smale = rader.filter(e => { const b = [...e.children], px = parseFloat(getComputedStyle(e).fontSize); return b.every(c => c.textContent.trim().length > 3) && b.some(c => { const q = c.getClientRects()[0]; return q && q.width < px * 7.5 && c.textContent.trim().length > 16 && hoyde(c) > px * 3.6; }); });
+    if (smale.length) { const f = new Set(smale.map(e => e.closest("figure,.b-fig"))); rader.filter(e => f.has(e.closest("figure,.b-fig")) && [...e.children].every(c => c.textContent.trim().length > 3)).forEach(e => e.classList.add("stabl")); }
     // Høye tabeller i en figur krymper, og to høye ting ved siden av hverandre settes under hverandre
     alle(".ftabb table").map(e => [e, e.getBoundingClientRect().height]).filter(x => x[1] > hc * .92).forEach(([e, h]) => { e.style.fontSize = parseFloat(getComputedStyle(e).fontSize) * Math.max(.7, hc * .84 / h) + "px"; });
     alle(".b-rad").map(e => [e, Math.max(...[...e.firstElementChild.children].map(hoyde)), hoyde(e)]).forEach(([e, h, alt]) => { if (h > hc * .7) e.classList.add("enkel", "delbar"); else if (alt > hc * .96) e.classList.add("delbar"); });
     // Store bokser og oppgaver kan deles mellom to sider, ellers blir det halvtomme sider
     alle(".b-boks,.b-sam,.b-opg,.b-tenk,.b-ik,.p-tekst,.b-les").map(e => [e, hoyde(e) > hc * (e.matches(".b-opg,.b-tenk") ? .8 : .38)]).forEach(([e, stor]) => { if (stor) e.classList.add("delbar"); });
+    // En figur som er høyere enn siden, må deles uansett. Da begynner den rett etter teksten, ikke øverst på en ny side
+    alle(".b-fig,.b-fig [style*='break-inside:avoid']").filter(e => !e.closest("svg,.simb")).map(e => [e, hoyde(e)]).forEach(([e, h]) => { if (h > hc) e.classList.add("delbar"); });
     // Safari deler et rutenett tvers gjennom figurene i det. Da holdes rutenettet samlet, eller det legges ut som linjer når det er for høyt. Chrome gjør dette selv
     for (let n = 0; n < 6; n++) { const d = new Set(alle("svg,img,.utf,.simb").filter(e => e.getClientRects().length > 1 && hoyde(e) < hc * .97 && !e.parentElement.closest("svg,.simb")).map(e => { let ut = e.parentElement === F ? e : e.parentElement; for (let q = e.parentElement; q !== F; q = q.parentElement) if (/grid|flex/.test(getComputedStyle(q).display)) ut = q; return ut; })); if (!d.size) break;
       [...d].map(q => [q, hoyde(q), q.firstElementChild ? q.firstElementChild.getClientRects()[0] : null, parseFloat(getComputedStyle(q).columnGap) || 0]).forEach(([q, h, b, g]) => { if (h < hc * .95 && !q.classList.contains("hel")) q.classList.add("hel"); else if (b) { q.classList.remove("hel"); q.classList.add("lin"); q.style.setProperty("--lb", b.width + "px"); q.style.setProperty("--lg", g / 2 + "px"); } }); }
@@ -113,7 +119,9 @@ const LESER = (() => {
     for (const d of kap.deler) {
       const s = strom(d), L = s.ledd; if (!L.length) continue; if (!d.kol) { let siste = null; for (let i = L.length - 1; i >= 0 && !siste; i--) siste = kol(L[i]); d.kol = siste ? siste[1] : -1; } if (d.kol < side) continue;
       let v = 0, h = L.length - 1; while (v < h) { const m = (v + h) >> 1; let i = m, c = null; while (i <= h && !(c = kol(L[i]))) i++; if (c && c[1] >= side) h = m; else v = Math.max(m, c ? m : i - 1) + 1; } while (v < L.length - 1 && !kol(L[v])) v++;
-      const l = L[v], c = kol(l); if (l.figur || !c || c[0] >= side) return { k: d.k, a: l.a };
+      let l = L[v], c = kol(l);
+      if (c && c[0] > side) { const x = L.slice(0, v).find(q => { const r = kol(q); return r && r[0] <= side && r[1] >= side; }); if (x) { l = x; c = kol(l); } }   // to spalter ved siden av hverandre: den venstre kan gå over flere sider enn den høyre
+      if (l.figur || !c || c[0] >= side) return { k: d.k, a: l.a };
       let p = 0, q = l.l - 1; while (p < q) { const m = (p + q) >> 1; RA.setStart(l.n, m); RA.setEnd(l.n, m + 1); const r = RA.getClientRects()[0]; if (r && spalte(kap, r.left + r.width / 2) >= side) q = m; else p = m + 1; } while (p < l.l - 1 && /\s/.test(l.n.data[p])) p++; return { k: d.k, a: l.a + p };
     }
     const d = kap.deler[kap.deler.length - 1]; return { k: d.k, a: 0 };
