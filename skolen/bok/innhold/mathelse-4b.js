@@ -1,7 +1,7 @@
 /* Mat og helse 4, kapittel 2: Kokken på jobb. Spor 2 er redskapstavla: pannekakepanna var lånt bort fra 12. til 16. juni. Menyen til markedet bestemmes i 2D og 2E: suppe, scones og fruktvann. */
 {
 BOKER["mathelse-4"].mer = [...(BOKER["mathelse-4"].mer || []), () => {
-const { S, st, P, C, E, R, G, TX, scene, boble, fig, klipp, FA, rekt, strek, flate, vri, TL, nr, pil, merkelapp, korn, mat, rett, red, inni, pp, hd, forkle, prat, O, kort, RT, bilde, tavla, ark, kai, hus, krukke, scone, selvann } = BOKER["mathelse-4"].v();
+const { S, st, P, C, E, R, G, TX, scene, boble, fig, klipp, FA, rekt, strek, flate, vri, TL, nr, pil, merkelapp, korn, mat, rett, red, inni, pp, hd, forkle, prat, O, kort, RT, bilde, tavla, ark, kai, hus, krukke, scone, selvann, uker } = BOKER["mathelse-4"].v();
 // Inne i vogna: vegg med hylle, luke ut mot sjøen og benken foran. inn: det som skjer bak benken, paa: det som står på den
 const innevogn = (inn, paa, alt, { h = 560, b0 = 420 } = {}) => scene(1000, h, rekt(0, 0, 1000, h, "#c94a3a") + [...Array(11)].map((_, i) => strek(`M${i * 100} 0V${h}`, "#a93a2c", 3)).join("") + klipp('<rect x="330" y="40" width="340" height="170" rx="10"/>', `<g transform="translate(330 40) scale(.62)">${kai(560, 280, 230, { brygge: false })}</g>`) + R(330, 40, 340, 170, "none", 10, 6) + [[40, 104], [730, 104]].map(([x, y]) => R(x, y, 230, 14, FA.trem, 3, 2.6)).join("") + [[70, "#e2a13a"], [120, "#9fc3d8"], [170, "#c9605a"], [220, "#7fa86a"], [760, "#7fa86a"], [812, "#e2a13a"], [864, "#fffdf5"], [916, "#9fc3d8"]].map(([x, c]) => R(x - 18, 52, 36, 52, c, 6, 2.6) + R(x - 20, 44, 40, 13, "#f4f1ea", 3, 2.2)).join("") + inn + rekt(0, b0, 1000, h - b0, FA.tre) + rekt(0, b0, 1000, 18, "#ecc590") + strek(`M0 ${b0}H1000M0 ${b0 + 18}H1000`, S, 3) + paa, alt);
 const mel = (x, y, r = 40) => [[0, 0, r], [-r, 14, r * .7], [r * .9, 16, r * .66], [-r * .4, -r * .6, r * .6], [r * .5, -r * .6, r * .5]].map(([a, b, q]) => C(x + a, y + b, q, "#ffffff", 0, 'opacity=".85"')).join("");
@@ -21,9 +21,10 @@ const omreg = () => fig(1000, 300, rekt(0, 0, 1000, 300, "#fff") + [[["1 liter",
 
 return [
 { navn: "Kokken på jobb", f: kapf(), laer: ["hvilket redskap som passer til jobben", "å måle med desiliter, skjeer og gram", "å doble og halvere en oppskrift", "hva som skjer når vi koker og steker", "å planlegge så alt blir ferdig samtidig"],
+inn: [{ f: uker(2), t: "Uke 2. Vogna skinner. Nå skal 4B lære det en kokk må kunne." }],
 del: [
 { navn: "Riktig redskap", ferd: ["mh4-velge"], km: "KM13621", antall: [1, 1, 1, 0, 0], inn: [
-  { les: "Streken på veggen", tekst: "Uke 2. Vogna er ren, og nå skal alt på plass igjen. Over benken henger det redskap på kroker. Rundt hvert redskap har Tordis malt en strek. Da er det lett å se hva som mangler.\n\n«Åtte streker,» teller Omar. «Sju redskaper.»\n\nPå den siste kroken henger bare en lapp." },
+  { les: "Streken på veggen", tekst: "Nå skal alt på plass igjen i vogna. Over benken henger det redskap på kroker. Rundt hvert redskap har Tordis malt en strek. Da er det lett å se hva som mangler.\n\n«Åtte streker,» teller Omar. «Sju redskaper.»\n\nPå den siste kroken henger bare en lapp." },
   { f: redtavle(), t: "Redskapstavla i vogna. Hva slags redskap hører til den tomme streken?" },
   "Prøv å spise suppe med gaffel. Det går, men middagen varer til i morgen. Slik er det når du lager mat også. **Riktig redskap gjør jobben lettere, tryggere og mer nøyaktig.**",
   "### Skjære og rive\nKokkekniven er til store ting, som kål. Den lille **grønnsakskniven** er til små ting, som en gulrot. **Brødkniven** har tagger og sager seg gjennom skorpa. **Rivjernet** lager fine strimler. Når gulrota blir kort, stopper du. Den siste biten spiser du.",

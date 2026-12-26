@@ -122,6 +122,10 @@ Toppen av `tegn/musikk.js` sier hvordan toner («C4», «F#4», «H4»), notetek
 - Figurer: `F.noter`, `F.rytme`, `F.klaver`, `F.grep`, `F.flotegrep`, `F.trommer`. Med lyd: `F.hor` (noter som lyser når de spilles), `F.lyd`, `F.lyder`, `F.lydbord`. Til å lage musikk: `F.trommemaskin`, `F.melodibrett`, `F.mikser`, `F.tonelab`, `F.notekode`, `F.tonehoyde`.
 - Lytteoppgaver: feltet `hor` på en vanlig oppgave er et stykke, eller 2–4 stykker (knappene A, B, C …, eller egne navn i `hornavn`). `hortekst` må være med: det eleven får lese i stedet, slik at oppgaven kan løses uten å høre («Først kommer C, så den høye C-en to oktaver over», med tonenavn eleven kjenner, aldri «C4»). `sakte: true` gir en knapp som spiller saktere. Musikk i `fig` røper ofte svaret (notene står der), så bruk `hor`.
 - Egne oppgavetyper: `klaviatur` (`svar: ["C4", "E4"]`, `fra`, `til`, `navn: false`, `oktav: false`, `start`, `i`), `notelinje` (`svar: ["E4", "G4"]`, `nokkel: "g"/"f"`, `start`), `taktslag` (slå rytmen: `svar: "x x:.5 x:.5 x:2"`, `takt`, `bpm`, `skjul`) og `trommebrett` (`svar: { hihat: "x.x.x.x.", basstromme: "x...x..." }`, `start`, `puls`, `bpm`).
+- `start` betyr to ulike ting: i `klaviatur` er det toner som er spilt FØR svaret (de står ikke i `svar`), i `notelinje` er det de første tonene AV svaret (de står også i `svar`).
+- Trommeruter (`tr`) spilles alltid med fire ruter per slag, og gjentas til stykket er slutt. `puls` styrer bare tallene over rutene. Har mønsteret to ruter per slag, sendes dobbelt `bpm`. Skal noe bare spilles én gang, fylles raden ut med tomme ruter.
+- For de yngste: `baller: true` på `taktslag` viser baller i stedet for noter (`F.baller(svar)` er tegningen), og `navn: { basstromme: "stor tromme" }` gir egne navn på radene i `trommebrett` og `F.trommer`.
+- Knappene i `F.lyder` heter A, B, C. Bruk `navn: ["Lyd 1", "Lyd 2"]` når eleven kan forveksle dem med toner.
 - `F.mus` har hjelpere: `norsk("Bb4")` = B, `midi`, `tone`, `akkordToner("gitar", "Am")`, `INSTRUMENT` (navn og familie) og `TROMME`. Tonen B i koden heter H på norsk, og Bb heter B: skriv alltid norske navn i tekstene.
 
 ## Prøving

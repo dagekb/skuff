@@ -137,12 +137,12 @@ BOKER["mathelse-8"].mer.push(() => [
       Aslak har tatt fram telefonen. Han leser meldingen høyt. *Vi spurte.*`,
       `### Lista
       Det tar dem en halvtime å lage den, og den får plass på ett ark.`,
-      { regel: "1. Menyen for neste dag henger i alle klasserom **klokka 08.45**, med allergener.\n2. Vil du ha lunsj, skriver du deg opp og betaler **før klokka 14.00**. Mandagens lunsj bestilles fredag.\n3. Vi lager det antallet som står på lista. Ikke ett mer.\n4. Du henter maten uten å betale i køen.\n5. Glemte du det? Da får du en grov brødskive med ost. Ingen går sultne.\n6. Trenger du hjelp til å betale, sier du det til kontaktlæreren din. Det blir mellom dere.", navn: "Lista" },
-      `Onsdag 27. januar henger den oppe for første gang. Klokka 14.00 dagen før hadde 66 skrevet seg opp. De lager 66. Klokka 11.52 er gryta tom, og ingen har snudd i døra.
+      { regel: "1. Menyen for neste dag henger i alle klasserom **klokka 08.45**, med allergener.\n2. Vil du ha lunsj, skriver du deg opp og betaler **før klokka 14.00**. Mandagens lunsj bestilles fredag. Blir du syk, får du pengene igjen.\n3. Vi lager det antallet som står på lista. Ikke ett mer.\n4. Du henter maten uten å betale i køen.\n5. Glemte du det? Da får du en grov brødskive med ost. Ingen går sultne.\n6. Trenger du hjelp til å betale, sier du det til kontaktlæreren din. Det blir mellom dere.", navn: "Lista" },
+      `Tirsdag 26. januar henger den oppe for første gang. Klokka 14.00 har 66 skrevet seg opp til onsdagen. De lager 66. Klokka 11.52 dagen etter er gryta tom, og ingen har snudd i døra.
 
-      Noe annet skjer også, og det hadde ingen regnet med. Køen er borte. Det som tok tid, var aldri å øse opp maten. Det var å stå foran disken og bestemme seg, lete etter kort, og vente på at betalingen skulle gå gjennom. Nå er alt det gjort dagen før.`,
+      Noe annet skjer også, og det hadde ingen regnet med. Køen er nesten borte. Det som tok tid, var aldri å øse opp maten. Det var å stå foran disken og bestemme seg, lete etter kort, og vente på at betalingen skulle gå gjennom. Nå er alt det gjort dagen før.`,
       { f: ko(), t: "Matpausen for den som står sist i køen", stor: true },
-      `Trettién av lappene på veggen handlet om køen. De prøvde å løse svinnet, og løste den i stedet. Slik er det noen ganger når du treffer årsaken: Flere ting faller på plass på en gang.
+      `Trettién av lappene på veggen handlet om køen. De prøvde å løse svinnet, og fikk løst køen på kjøpet. Slik er det noen ganger når du treffer årsaken: Flere ting faller på plass på en gang.
 
       Lista er ikke gratis. Den som vil bestemme seg klokka elleve, taper på den. Og den krever at noen husker å henge den opp, hver dag.`,
       { snakk: "Hvem får det bedre med lista, og hvem får det dårligere? Ville den virket på din skole? Hva er det første som ville gått galt?" }

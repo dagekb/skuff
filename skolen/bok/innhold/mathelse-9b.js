@@ -166,7 +166,7 @@ Lag en liste over alt som trengs, se hva du har, og regn ut prisen per person. H
 
 ### Det som glapp unna gaffelen
 
-Torsdag 5. mars er det siste runde før våren. Klassen har gode belegg for tre ting nå: Like mye ris og linser. Tomatsausen kokt til halvparten. Løk for fire i en porsjon for tre, for noen stjeler. Bare potetbåtene vil ikke gå opp. Ine prøver med store, små, skrelte og uskrelte. Ingen av dem får mer enn 3,2 i snitt.`,
+Torsdag 5. mars er siste runde før våren. Klassen har gode belegg for tre ting nå: Like mye ris og linser. Tomatsausen kokt til halvparten. Løk for fire i en porsjon for tre, for noen stjeler. Bare potetbåtene vil ikke gå opp. Ine prøver med store, små, skrelte og uskrelte. Ingen av dem får mer enn 3,2 i snitt.`,
     { f: panel([["store båter", [3, 3, 2, 4, 3]], ["små båter", [3, 4, 2, 4, 3]], ["uten potet", [3, 4, 3, 3, 4]]], "Poeng for tre utgaver. Store potetbåter fikk 3 i snitt, små fikk 3,2, og utgaven helt uten potet fikk 3,4", "Hvor likt? 1–6"), t: "Runde 6. Utgaven helt uten potet fikk mest." },
     `«Når det blir bedre uten, er det kanskje fordi det er feil ting», sier Thuy.
 

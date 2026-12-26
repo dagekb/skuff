@@ -20,8 +20,8 @@ del: [
   "I ei kjede henger alt sammen. **Stopper ett ledd, stopper resten.** Uten mølla får ikke bakeren mel. Uten sjåføren blir hylla i butikken tom.",
   "### Kald hele veien\nMelk blir fort dårlig. Derfor må den være **kald på hele turen**. Tankbilen er kald, og butikken har kjøledisk. På **meieriet** blir melka varmet fort opp og kjølt ned igjen. Det dreper bakterier, og det heter **pasteurisering**.",
   { f: F.bilde("melkvei", { navn: true, anim: false }), t: "Fra ku til glass. Hvor mange av leddene må være kalde?" },
-  "### Noe helt nytt\nNoen ganger blir en råvare til noe helt annet. Melk kan bli til ost. Epler kan bli til jus. Det kaller vi **foredling**.",
-  { f: kort([[mat("melk", -42, 0, 80) + pil(-6, 0, 24, 0, FA.gronn, 5) + mat("hvitost", 64, 0, 84), "melk → ost"], [mat("eple", -42, 0, 78) + pil(-6, 0, 24, 0, FA.gronn, 5) + mat("juice", 64, 0, 84), "epler → jus"], [mat("torsk", -42, 0, 88) + pil(6, 0, 34, 0, FA.gronn, 5) + mat("fiskekake", 72, 0, 78), "torsk → fiskekaker"]], { h: 200, s: 32, f: ["#f5faf1", "#fff"] }), t: "Tre råvarer og det de kan bli til." },
+  "### Noe helt nytt\nNoen ganger blir en råvare til noe helt annet. Melk kan bli til ost. Bringebær kan bli til syltetøy. Det kaller vi **foredling**.",
+  { f: kort([[mat("melk", -42, 0, 80) + pil(-6, 0, 24, 0, FA.gronn, 5) + mat("hvitost", 64, 0, 84), "melk → ost"], [mat("bringebaer", -42, 0, 78) + pil(-6, 0, 24, 0, FA.gronn, 5) + mat("syltetoy", 64, 0, 84), "bringebær → syltetøy"], [mat("torsk", -42, 0, 88) + pil(6, 0, 34, 0, FA.gronn, 5) + mat("fiskekake", 72, 0, 78), "torsk → fiskekaker"]], { h: 200, s: 32, f: ["#f5faf1", "#fff"] }), t: "Tre råvarer og det de kan bli til." },
   { regel: "1. **Velg** én matvare.\n2. Finn **4 til 6 ledd**.\n3. **Tegn** dem i rekkefølge med piler mellom.\n4. Skriv **én setning** til hvert ledd: Hva skjer? Hvem jobber der?\n5. **Fortell** det til noen, og vis fram en smaksprøve.", navn: "Slik presenterer du en kjede" },
   { eks: "Omar har snakket med Gunvald og vil presentere veien til fiskekakene. Hva kan han si?", los: ["**Fiskebåten:** «Gunvald drar ut klokka fem og fisker torsk og hyse.»", "**Fiskemottaket:** «Der blir fisken veid og lagt i is.»", "**Foredlingen:** «Fisken blir renset, malt og blandet med litt melk og salt.»", "**Kjølebilen:** «Sjåføren kjører fiskekakene kaldt til butikken.»", "**Middagen:** «Vi steker dem i panna. Vær så god, her er en bit!»"] },
   { visste: "I fløten flyter det små kuler av fett rundt i vann. Når du rister på et glass med fløte, dunker kulene sammen og henger seg fast i hverandre. Til slutt er alle samlet i én klump. Det er smøret." },
@@ -54,7 +54,7 @@ del: [
 ], oppg: [
   O(1, "Hvor kommer maten fra: kysten, fjellet eller åkeren? a) Torsk. b) Poteter. c) Reinkjøtt. d) Hvete.", "a) Kysten. b) Åkeren. c) Fjellet (og vidda). d) Åkeren."),
   O(2, "Når er norske varer i sesong? Velg mellom vår, sommer og høst. a) Jordbær. b) Asparges. c) Epler.", "a) Sommer. b) Vår (mai og juni). c) Høst."),
-  O(3, "«Fårikål er en rett fra steder med mange sauer.» Forklar sammenhengen med egne ord. Finn på en rett som kunne kommet fra et sted med mye fisk og poteter.", "Folk brukte det de hadde. Der det var mange sauer, ble det mye retter av sauekjøtt. Et sted med fisk og poteter kunne hatt fiskegrateng, fiskeball eller fiskesuppe med potet.", { linjer: 3 }),
+  O(3, "«Fårikål er en rett fra steder med mange sauer.» Forklar sammenhengen med egne ord. Finn på en rett som kunne kommet fra et sted med mye fisk og poteter.", "Folk brukte det de hadde. Der det var mange sauer, ble det mye retter av sauekjøtt. Et sted med fisk og poteter kunne hatt fiskegrateng, fiskeboller eller fiskesuppe med potet.", { linjer: 3 }),
   O(4, "Familien til Adam vil lage en middag med mat fra nærheten i januar. De bor ved kysten. Hva kan de bruke, og hvorfor finnes grønnsakene fortsatt?", "For eksempel torsk, poteter, gulrøtter og kål. Grønnsakene ble høstet om høsten og har ligget på et kaldt lager.", { linjer: 3 }),
   O(5, "Vær matdetektiv der du bor. Finn én råvare som dyrkes, fiskes eller lages i nærheten. Skriv hvor den kommer fra, når den er i sesong, og hvilken rett du vil lage av den.", "Eksempel: «Vi har et drivhus med tomater i nabobygda. De er modne fra april til oktober. Jeg vil lage pasta med tomatsaus.»", { linjer: 5 })
 ] },
@@ -104,6 +104,6 @@ del: [
 ] }
 ],
 sam: ["Produksjonskjeden er veien fra råvare til bord. Stopper ett ledd, stopper resten.", "Foredling er når en råvare blir til noe nytt, som melk til ost.", "Lokal mat er dyrket, fisket eller laget i nærheten. Mye mat har en sesong.", "Best før: se, lukt og smak. Siste forbruksdag: ikke spis etterpå.", "Nesten halvparten av matsvinnet skjer hjemme.", "Avfall som er riktig sortert, blir til nye ting, gass og gjødsel."],
-samf: prat([["leo", "Følg maten\nbakover."], ["selma", "Ø!"], ["mira", "Best før er\nikke død etter."], ["omar", "Tomme bokser\ner råvarer."]], { h: 290 }) }
+samf: prat([["leo", "Følg maten\nbakover."], ["selma", "Ø!"], ["mira", "Best før er\nikke død etter."], ["omar", "Tom boks\ner råvare."]], { h: 290 }) }
 ]; }];
 }

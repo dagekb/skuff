@@ -60,7 +60,7 @@ Et **dilemma** er et valg der du ikke kan få alt det gode på en gang. Hvor ska
     `### Fisk er også dyr
 
 Dyrevelferdsloven gjelder fisk. Laks i oppdrett gir mye mat, arbeid og inntekt langs kysten. Samtidig dør mange av dem i sjøen, av lus, sykdom, skader og behandling.`,
-    { f: stolper([["2023", 16.7, "#e9a08c"], ["2024", 15.4, "#e9a08c"], ["2025", 14.2, "#e9a08c"]], "Andel oppdrettslaks som døde i sjøen: 16,7 prosent i 2023, 15,4 i 2024 og 14,2 i 2025", { enhet: "% av laksen i sjøen som døde", maks: 20, venstre: 80, h: 38, mal: [5, ""] }), t: "14,2 prosent i 2025 var omtrent 55 millioner fisk. Den stiplede streken er målet, rundt 5 prosent." },
+    { f: stolper([["2023", 16.7, "#e9a08c"], ["2024", 15.4, "#e9a08c"], ["2025", 14.2, "#e9a08c"]], "Andel oppdrettslaks som døde i sjøen: 16,7 prosent i 2023, 15,4 i 2024 og 14,2 i 2025", { enhet: "% av laksen i sjøen som døde", maks: 20, venstre: 80, h: 38, mal: [5, ""] }), t: "14,2 prosent var ca. 55 millioner fisk. Streken er målet, ca. 5 prosent." },
     `### Sakte endringer
 
 Når kravene endres, må fjøs bygges om, og det tar tid. Alle storfe i Norge skal gå i **løsdrift** fra 2034, altså gå fritt i fjøset i stedet for å stå bundet. Kylling som vokser svært raskt, kan få problemer med bein og hjerte. I januar 2026 lovet næringen å slutte med den raskeste rasen innen utgangen av 2027. Det er et løfte, ikke en lov.
@@ -68,6 +68,11 @@ Når kravene endres, må fjøs bygges om, og det tar tid. Alle storfe i Norge sk
 ### Slik drøfter du et dilemma`,
     { regel: "1. Hva er **spørsmålet**?\n2. Hvem blir **berørt**?\n3. Hva er **fakta**, og hva er **verdier**?\n4. Hvilke **valg** finnes?\n5. Hva velger du, og hva **koster** det?", navn: "Fem steg" },
     { eks: "«Skolekantina bør bare bruke økologiske egg.» Er dette fakta eller verdier? Drøft kort.", los: ["Setningen har ordet *bør*. Den er en **verdi**, altså noe man mener er viktig. Den kan ikke måles.", "**Fakta** som kan sjekkes: Økologiske høner har mer plass og uteområde. Eggene koster mer.", "**Berørt:** hønene, bonden, elevene som betaler, og de som har dårlig råd.", "**Valg:** økologiske, frittgående, færre egg, eller økologiske én dag i uka.", "**Kostnad:** Velger kantina de dyreste, må noe annet bli billigere, eller prisen på eggerøre gå opp. Et godt vedtak sier det høyt."] },
+    `### En halvferdig drøfting
+
+Ine har begynt på en drøfting om laks. Fem steg, men det siste mangler.`,
+    { tab: [["Steg", "Notatene til Ine"], ["1. spørsmål", "Bør kantina servere oppdrettslaks én gang i uka?"], ["2. berørt", "fisken, de som jobber på anlegget, elevene, villaksen"], ["3. fakta", "mye omega-3 og vitamin D. 14,2 prosent døde i sjøen i 2025"], ["3. verdier", "dyr skal ikke lide. Alle bør få sunn mat"], ["4. valg", "laks, sild, makrell eller bønnegryte"], ["5. vedtak", "?"]] },
+    { snakk: "Skriv steg 5 hver for dere, med hva valget koster. Sammenlign etterpå. Er dere uenige om fakta eller om verdier?" },
     `Folk ser ulike sider. Bonden tenker på friske dyr, inntekt og en arbeidsdag som går opp. Dyrevernorganisasjonen tenker på hvordan dyret har det. Kunden tenker på pris, smak og samvittighet. Noen slutter å spise kjøtt. Andre spiser mindre av det, velger dyr som har beitet, eller mener at norske regler er gode nok. Alle fire kan ha tenkt grundig.
 
 Og søstera til Bjarne? Hun fulgte reglene og det man visste den gangen. Kunnskapen ble større, og så ble loven strengere. Det kommer den til å gjøre igjen.`,
@@ -230,7 +235,7 @@ I uke 35 til 39 ble nummer 14 servert hver torsdag, og klubben spiste. I uke 40 
 
 Arnfinn sier ingenting på en stund. «Jeg har fortalt om de rekene i førti år», sier han til slutt.
 
-Thuy blar tilbake i loggen til mars, der hun skrev SÅ LENGE med store bokstaver. Makaroni er laget av hvete. «Oldebarnet ditt», sier hun til Rigmor. «Vi må ha en egen gryte med glutenfri makaroni, og eget dørslag.» Den største feilen de kunne gjort, var å slutte å sjekke da de trodde at de var ferdige.
+Thuy blar tilbake i loggen, til siden der hun skrev SÅ LENGE med store bokstaver. Makaroni er laget av hvete. «Oldebarnet ditt», sier hun til Rigmor. «Vi må ha en egen gryte med glutenfri makaroni, og eget dørslag.» Den største feilen de kunne gjort, var å slutte å sjekke da de trodde at de var ferdige.
 
 ### Runde 7
 

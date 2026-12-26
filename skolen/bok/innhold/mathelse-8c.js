@@ -214,7 +214,7 @@ BOKER["mathelse-8"].mer.push(() => [
 
 { navn: "Fra hav og jord", laer: ["hvorfor Norge lager mye melk og kjøtt, men lite korn og frukt", "veien fra åker, fjøs og fjord til tallerkenen", "hva folk er uenige om i landbruk, fiske og oppdrett", "å velge mellom varer når pris, smak, dyr og natur ikke peker samme vei"],
   inn: [
-    `Kjøleskapet er tomt, og det gir en mulighet. Når alt skal kjøpes inn på nytt, kan man bestemme seg for *hva*.
+    `Kjøleskapet er reparert og nesten tomt, og det gir en mulighet. Når nesten alt skal kjøpes inn på nytt, kan man bestemme seg for *hva*.
 
     Mandag 18. januar står det «NORSK UKE» på tavla. Det var Aslaks forslag. Bestemoren hans bor i Varanger og ringer hver søndag, og hun hadde spurt hva kantina serverte.
 
@@ -318,7 +318,7 @@ BOKER["mathelse-8"].mer.push(() => [
       { tab: [["", "Norsk", "Øko", "Import"], ["Pris (dobbelt)", "2 · 2 = 4", "1 · 2 = 2", "3 · 2 = 6"], ["Smak nå", "3", "3", "2"], ["Miljø", "2", "3", "1"], ["Beredskap", "3", "3", "1"], ["**Sum**", "**12**", "**11**", "**10**"]], t: "Poengene er deres, ikke fasit. Et annet valg av vekt gir en annen vinner." },
       `Legg merke til raden «smak nå». I januar har alle de norske gulrøttene ligget på lager siden i høst. De er gode likevel, for gulrot tåler lagring. Hadde det vært tomater, ville tallene sett annerledes ut.
 
-      Tabellen bestemmer ikke. Den viser dem hva de egentlig er uenige om. Yusuf ville gitt økologisk mer for miljø. Linh synes smaken er lik. Hadde prisen telt tre ganger, hadde den importerte vunnet.`,
+      Tabellen bestemmer ikke. Den viser dem hva de egentlig er uenige om. Yusuf ville gitt økologisk mer for miljø. Linh synes smaken er lik. Hadde prisen telt fem ganger i stedet for to, hadde den importerte vunnet.`,
       `### Merkene
       Et **merke** er en snarvei: Noen andre har sjekket noe for deg. Men du må vite *hva* de har sjekket. Et merke for økologi sier ingenting om smaken, og et norsk flagg sier ingenting om sukker.`,
       { f: fig(620, 200, [["norsk", "norske\nråvarer"], ["okologisk", "økologisk\ndyrket"], ["fiske", "bærekraftig\nvillfisk"], ["nokkelhull", "sunnere i sin\nvaregruppe"]].map(([m, t], i) => inn(F.merke(m, { b: 110 }), 22 + i * 152, 6, 116, 116) + TX(80 + i * 152, 152, t, { s: 18, v: 500 })).join(""), "Fire merker: norske råvarer, økologisk dyrket, bærekraftig villfisk og sunnere i sin varegruppe"), t: "Skisser av fire slags merker. De ekte ser litt annerledes ut.", stor: true },
@@ -356,7 +356,7 @@ BOKER["mathelse-8"].mer.push(() => [
 
       De ser på hverandre. Det finnes ikke noe tall som er riktig både mandag og tirsdag.
 
-      Rigmor tørker av benken. «Jeg har laget åtti om dagen i nitten år», sier hun. «Det føltes trygt.»`,
+      Rigmor tørker av benken. «Jeg har laget åtti om dagen i femten år», sier hun. «Det føltes trygt.»`,
       { les: "Fra telefonen til Aslak, søndag 24. januar", av: "Oppdiktet", tekst: `**Bestemor:** Hvordan gikk det med seien?
 
       **Aslak:** Tomt på fjorten minutter
@@ -381,7 +381,7 @@ BOKER["mathelse-8"].mer.push(() => [
 
       Da finnes det tre veier. Du kan lage for mye og være trygg. Du kan lage for lite og være sparsom. Eller du kan skaffe deg bedre opplysninger. Havforskerne teller fisk av akkurat den grunnen, og de første stormvarslene ble laget for folk på sjøen.
 
-      Klassen har nå prøvd de to første veiene samme uke. Begge kostet penger. I oppgave 6 og 7 kan du regne ut hvor mye. Den tredje veien har de ikke prøvd ennå, og akkurat nå er det bare én person som vet det. Hun bor i Varanger.
+      Klassen har nå prøvd de to første veiene samme uke. Begge kostet penger. I de to siste oppgavene i kapitlet kan du regne ut hvor mye. Den tredje veien har de ikke prøvd ennå, og akkurat nå er det bare én person som vet det. Hun bor i Varanger.
 
       I dette kapitlet har du sett at mat har en lang historie før den når fram til deg. Landet har lite jord, men mye gras og en lang kyst, og det forklarer mye av det vi er gode til. Bønder, fiskere, forskere, møllere, sjåfører og ansatte i butikken har gjort sitt. Du har også sett at folk er uenige om hvordan det bør gjøres, og at begge sider ofte har et poeng.
 

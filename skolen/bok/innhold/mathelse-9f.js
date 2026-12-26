@@ -113,7 +113,7 @@ I Mexico og Mellom-Amerika har folk i omtrent 3000 år kokt mais med **kalk** f�
     { eks: "Hvorfor holder tortillaer av kalkbehandlet mais sammen, når polenta bare smuldrer?", los: ["Mais har ikke gluten, så noe annet må binde.", "Kalken løser opp stoffer i skallet, og de blir til et slags lim i deigen.", "Polenta er bare malt mais. Den kan bli grøt, men ikke en deig du kan presse flat.", "Skal du lage maistortillaer, må det stå **masa harina** på posen. Det er mel av kalkbehandlet mais."] },
     `### Mer enn taco
 
-Taco i Meksiko er en liten, myk tortilla med noe godt i, spist i hånda på gata. **Mole** er en tykk saus av chili, krydder og ofte litt kakao. I Peru er **ceviche** rå fisk i limesaft. Syren gjør fisken hvit og fast, men den dreper ikke alle parasitter og bakterier. Fisken må derfor ha vært dypfryst først, og den passer ikke for små barn, gravide og syke. I Brasil koker man svarte bønner og kjøtt til **feijoada**.
+Taco i Mexico er en liten, myk tortilla med noe godt i, spist i hånda på gata. **Mole** er en tykk saus av chili, krydder og ofte litt kakao. I Peru er **ceviche** rå fisk i limesaft. Syren gjør fisken hvit og fast, men den dreper ikke alle parasitter og bakterier. Fisken må derfor ha vært dypfryst først, og den passer ikke for små barn, gravide og syke. I Brasil koker man svarte bønner og kjøtt til **feijoada**.
 
 ### Kunnskapen som ble tvunget med
 
@@ -241,7 +241,7 @@ I Egypt heter retten **koshari**, og den selges på gata i Kairo hver eneste dag
 
 De har bestemt seg for å følge den, uten å regne om. Fire kilo løk. Sju kopper linser og sju kopper ris. Åtte kopper makaroni. Fem kopper kikerter, som har ligget i vann siden i går. Seks store bokser tomat. Tre desiliter eddik. Tjueen porsjoner.
 
-Mona Mansour kommer med toget fra Bergen halv tolv. Hun har en papirpose i hånda. Oppi ligger en tykk, hvit kopp med et blått tau malt rundt kanten. Den mangler hanken.
+Mona Mansour kommer med bussen fra Bergen halv tolv. Hun har en papirpose i hånda. Oppi ligger en tykk, hvit kopp med et blått tau malt rundt kanten. Den mangler hanken.
 
 Ine måler risen med den.`,
     { f: B9.v.snitt(), t: "Bollen, lag for lag. Rekkefølgen er den samme som på gata i Kairo." },

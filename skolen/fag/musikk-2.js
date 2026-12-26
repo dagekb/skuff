@@ -45,7 +45,7 @@ const BI = {
 const TOK = /^([a-z]):([\wæøå#?/.-]+)$/i, erBilde = t => TOK.test(t) || /\p{Extended_Pictographic}/u.test(t) && !/[a-zæøå]/i.test(t);
 const em = (e, s = 62) => F.svg(92, 84, `<text x="46" y="${rd(42 + s * .36)}" font-size="${s}" text-anchor="middle">${e}</text>`, { maks: 120 });
 const bildet = (t, b = 130) => { const m = TOK.exec(t); return m ? BI[m[1]](m[2], b) : em(t); };
-const INAVN = { altsaks: "en saksofon", floyte: "en tverrfløyte", maracas: "maracas", claves: "claves", pauker: "pauker", rorklokker: "rørklokker", basstromme: "ei basstromme" };   // navnene vi bruker på 1. og 2. trinn
+const INAVN = { altsaks: "en saksofon", floyte: "en tverrfløyte", maracas: "maracas", claves: "claves", pauker: "pauker", rorklokker: "rørklokker", basstromme: "ei basstromme", skarptromme: "ei skarptromme", taiko: "ei taikotromme", congas: "congatrommer", bongotrommer: "bongotrommer", crash: "en cymbal", kastanjetter: "kastanjetter" };   // navnene vi bruker på 1. og 2. trinn
 const inavn = k => INAVN[k] || (v => (v.art ? v.art + " " : "") + (v.vis || v.navn))(F.INSTRUMENTER[k]);
 const ordFor = t => { const m = TOK.exec(t); if (!m) return ""; const [, s, k] = m; return s === "i" ? inavn(k) : s === "l" ? F.LYDMERKER[k] : s === "k" ? F.KROPPSLYDER[k] : s === "d" ? F.POSITURER[k][0] : s === "y" ? `${F.dyrinfo[k].art} ${F.dyrinfo[k].navn}` : ""; };
 const bit = s => { if (typeof s !== "string") return s; const i = s.indexOf(" "), a = i < 0 ? s : s.slice(0, i), t = i < 0 ? "" : s.slice(i + 1).trim(); if (!erBilde(a)) return s; const f = bildet(a), o = ordFor(a); return t ? { f, t, ord: t } : o ? { f, ord: o } : { f }; };   // «ord» leses når barnet trykker på bildet

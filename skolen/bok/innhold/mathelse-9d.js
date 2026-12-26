@@ -137,9 +137,9 @@ Hver gang noe piper i kassa, får butikken vite hva folk vil ha. **Etterspørsel
 5. **Tips** tilsynet når regler blir brutt.
 6. **Gå sammen.** Én melding er en melding. Hundre meldinger er et møte på hovedkontoret.
 
-En klage virker best når den er kort, vennlig og konkret:`,
-    { les: "Melding til butikken", tekst: "Hei!\n\nJeg kjøpte havregryn hos dere tirsdag, og posen hadde hull. Jeg legger ved bilde av posen og kvitteringen, og vil gjerne ha en ny pose eller pengene tilbake.\n\nHilsen Kim" },
-    `### Hva merkene svarer på
+En klage virker best når den er kort, vennlig og konkret: *Hei! Jeg kjøpte havregryn hos dere tirsdag, og posen hadde hull. Jeg legger ved bilde av posen og kvitteringen, og vil gjerne ha en ny pose eller pengene tilbake. Hilsen Kim.*
+
+### Hva merkene svarer på
 
 Et **merke** hjelper når du ikke har tid til å lese alt. Men hvert merke svarer bare på *ett* spørsmål. Godteri kan være økologisk, og mat med Nøkkelhull kan være fløyet hit.`,
     { rad: [["nokkelhull", "Nøkkelhullet: mindre salt, sukker og mettet fett enn lignende varer"], ["okologisk", "Ø-merket: dyrket etter reglene for økologisk mat"], ["rettferdig", "Rettferdig handel: krav til pris og arbeid"], ["fiske", "Bærekraftig fiske: ikke fisket for hardt"]].map(([m, t]) => ({ f: F.merke(m, { b: 110 }), t })), t: "Fire merker, fire ulike spørsmål. Tegningene er forenklet." },

@@ -34,7 +34,7 @@ return [
     { regel: "- Vask hendene, og vent til alle har fått.\n- Smak hvis du har lyst. Si «nei takk» hvis du ikke vil.\n- Spør gjerne: «**Hva er det i denne?**»\n- Si fra hvis du er allergisk.\n- Takk for maten, og hjelp til å rydde.", navn: "Gjestereglene" },
     { f: oppskrift("dadel") },
     { f: oppskrift("spyd") },
-    "### To kort til festen\n\nNils i klassen tåler ikke melk. Drikker Nils melk, får Nils vondt i magen. «Da lager vi noe **alle** kan spise», sier Samira. Derfor er det ingen melk i kortene fra Samira og Arjun.",
+    "### To kort til festen\n\nNils i klassen tåler ikke melk. Melk gir Nils vondt i magen. «Da lager vi noe **alle** kan spise», sier Samira. Derfor er det ingen melk i kortene fra Samira og Arjun.",
     { regel: "**Dadelkulene** er ferdige når de er faste og ikke klistrer til fingrene. Er røra for klissete til å trille? Ha i mer havregryn. **Spydene** er ferdige når dere har brukt opp frukten.", navn: "Slik vet du at det er ferdig" },
     { visste: "Bytt kokos med knuste frø. Finn havregryn merket «glutenfri» hvis noen ikke tåler gluten. Skal små barn være med på festen, deler dere druer og bær på langs, så ingen setter dem i halsen.", navn: "Bytt og varier" }
   ], oppg: [
