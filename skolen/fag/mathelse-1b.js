@@ -7,9 +7,9 @@
    Q  grader # bilde over svaret («!» foran: bare i løsningen) # spørsmål # svar (flere: «a + b») # feil / feil ~ kommentar til den feilen # forklaring # hint      {N} blir et navn */
 const NAVN = ["Ali", "Mia", "Noor", "Emil", "Sara", "Jonas", "Amina", "Ella", "Nils", "Maja", "Áilu", "Elle", "Kim", "Linh", "Adam", "Ida", "Tiril", "Yusuf", "Olav", "Zara", "Mikkel", "Hanna", "Iben", "Samir"];
 const UT = {
-  haar: ["kledd", [138, 2, 116, 110]], erme: ["kledd", [50, 128, 88, 124]], hand: ["kledd", [252, 74, 88, 104]], ringhand: ["kledd", [54, 74, 88, 104]], plaster: ["kledd", [254, 164, 72, 60]], forkle: ["kledd", [120, 140, 150, 170]],
+  haar: ["kledd", [138, 2, 116, 110]], erme: ["kledd", [50, 128, 83, 122]], hand: ["kledd", [252, 74, 88, 104]], ringhand: ["kledd", [54, 74, 88, 104]], plaster: ["kledd", [254, 164, 72, 60]], forkle: ["kledd", [120, 140, 150, 170]],
   fhaar: ["sikkerkjokken", [262, 46, 118, 150]], fhaandtak: ["sikkerkjokken", [172, 100, 100, 86]], fklut: ["sikkerkjokken", [106, 126, 72, 58]], fvann: ["sikkerkjokken", [90, 262, 180, 62]], fskuff: ["sikkerkjokken", [48, 186, 80, 64]],
-  matdunk: ["sorteringskjokken", [8, 124, 77, 126]], papirdunk: ["sorteringskjokken", [82, 124, 77, 126]], plastdunk: ["sorteringskjokken", [157, 124, 77, 126]], glassdunk: ["sorteringskjokken", [232, 124, 77, 126]], restdunk: ["sorteringskjokken", [306, 124, 77, 126]],
+  matdunk: ["sorteringskjokken", [8, 127, 77, 123]], papirdunk: ["sorteringskjokken", [82, 127, 77, 123]], plastdunk: ["sorteringskjokken", [157, 127, 77, 123]], glassdunk: ["sorteringskjokken", [232, 127, 77, 123]], restdunk: ["sorteringskjokken", [306, 127, 77, 123]],
   pinner: ["bordskikk", [6, 8, 186, 114]], hender: ["bordskikk", [198, 8, 186, 114]], bestikk: ["bordskikk", [6, 150, 186, 114]], fellesfat: ["bordskikk", [198, 150, 186, 114]],
   jul: ["hoytidsmat", [6, 10, 122, 116]], id: ["hoytidsmat", [134, 10, 122, 116]], paske: ["hoytidsmat", [262, 10, 122, 116]], diwali: ["hoytidsmat", [6, 156, 122, 116]], samedag: ["hoytidsmat", [134, 156, 122, 116]], nouruz: ["hoytidsmat", [262, 156, 122, 116]],
   sende: ["maltid", [66, 62, 140, 118]], prate: ["maltid", [228, 24, 140, 118]], smake: ["maltid", [290, 74, 100, 150]],
@@ -137,7 +137,7 @@ ferdighet({
 const SE = {
   syn: ["👁️ øynene", "ser", ["m:banan at bananen er gul", "m:jordbaer at jordbæret er rødt", "m:agurk at agurken er grønn", "r:suppe at suppa er oransje", "m:blabaer at blåbærene er blå"]], lukt: ["👃 nesen", "lukter", ["r:boller lukten av nybakte boller", "m:kanel duften av kanel", "🔥 lukten av brent mat", "m:lok lukten av stekt løk", "☕ lukten av kaffe"]],
   smak: ["👅 tunga", "smaker", ["m:sitron at sitronen er sur", "m:honning at honningen er søt", "m:salt at suppa er salt", "m:kakao at kakaoen er bitter"]], horsel: ["👂 ørene", "hører", ["m:knekkebrod lyden av knekkebrød som knaser", "🍿 lyden av popkorn som popper", "s:minuttur lyden av minutturet som ringer", "s:stekepanne lyden når det freser i panna", "s:kasserolle lyden når det bobler i kjelen"]],
-  folelse: ["✋ huden", "kjenner", ["🧊 at isbiten er kald", "m:grovbrod at brødet er mykt", "s:bakebolle at deigen er klissete", "m:fersken at fersken er lodden", "s:kopp at koppen er varm"]]
+  folelse: ["✋ huden", "kjenner", ["🧊 at isbiten er kald å holde i", "m:grovbrod at brødet er mykt å klemme på", "s:bakebolle at deigen er klissete på fingrene", "m:fersken at fersken er lodden å ta på", "s:kopp at koppen er varm å holde rundt"]]
 };
 const NAER = { folelse: ["smak", "syn"], smak: ["folelse"], syn: ["folelse"] };   // sanser som også kan merke det samme, og derfor ikke er gale svar
 const SA = Object.keys(SE), O = k => uten(SE[k][0]), TRYKK = { syn: ["øynene", "ser"], lukt: ["nesen", "lukter"], smak: ["munnen", "smaker"], horsel: ["øret", "hører"], folelse: ["hånda", "kjenner på maten"] };
@@ -191,7 +191,7 @@ ferdighet({
    Matpakka
    ============================================================ */
 {
-const DEL = { brod: ["brødet", "Grovt brød metter lenge.", ["m:grovbrod grovt brød", "m:knekkebrod grovt knekkebrød", "m:rundstykke grovt rundstykke", "m:pita pitabrød"]], gront: ["grønnsakene", "Grønnsaker er sprø og friske.", ["m:gulrot gulrotstaver", "m:agurk agurk", "m:paprika paprika", "m:tomat små tomater"]], frukt: ["frukten og bærene", "Frukt og bær er søtt og godt.", ["m:eple eplebåter", "m:drue delte druer", "m:blabaer blåbær", "m:paere pære"]], protein: ["eggene og kikertene", "Egg og kikerter bygger kroppen.", ["m:egg kokt egg", "m:hvitost ost", "m:kyllingfilet kylling", "m:hummus hummus", "m:makrell makrell"]], vann: ["vannet", "Vann er best når du er tørst.", ["m:vann vann", "m:melk melk"]] };
+const DEL = { brod: ["brødet", "Grovt brød metter lenge.", ["m:grovbrod grovt brød", "m:knekkebrod grovt knekkebrød", "m:rundstykke grovt rundstykke", "m:pita pitabrød"]], gront: ["grønnsakene", "Grønnsaker er sprø og friske.", ["m:gulrot gulrotstaver", "m:agurk agurk", "m:paprika paprika", "m:tomat små tomater"]], frukt: ["frukten og bærene", "Frukt og bær er søtt og godt.", ["m:eple eplebåter", "m:drue delte druer", "m:blabaer blåbær", "m:paere pære"]], protein: ["eggene og kikertene", "Egg og kikerter bygger kroppen.", ["m:egg kokt egg", "m:hvitost ost", "m:kyllinglar kylling", "m:hummus hummus", "m:makrell makrell"]], vann: ["vannet", "Vann er best når du er tørst.", ["m:vann vann", "m:melk melk"]] };
 const DK = Object.keys(DEL), NAVND = { brod: "🍞 brød", gront: "🥕 grønnsaker", frukt: "🍎 frukt eller bær", protein: "🥚 pålegg, egg eller bønner", vann: "💧 drikke" };
 const FINT = ["🧼 vaske hendene først", "💬 prate rolig sammen", "🪑 sitte godt", "⏰ ha nok tid", "🧽 rydde etter seg", "🙂 la andre spise i fred", "💧 drikke vann"], DUMT = ["😝 si «æsj» om andres mat", "🏃 løpe rundt med maten", "⚡ stresse", "🥪 kaste mat på andre", "📢 rope høyt", "🤲 ta mat fra andre"];
 const DAG = ["🧼 vaske hendene", "🎒 finne matboksen", "🥪 spise i ro", "🧽 rydde og tørke av pulten", "⚽ gå ut og leke"], LAG = ["🧼 vaske hendene", "m:grovbrod finne fram brødet", "m:hvitost legge på pålegg", "s:matboks legge maten i boksen", "🎒 legge boksen i sekken"];
@@ -374,7 +374,7 @@ const L = Q(`
 12 # m:gulrot # Hvor vokser gulrota? # ⬇️ nede i jorda # 🌳 på et tre / 🌊 i havet / 🏭 i en fabrikk # Bare de grønne bladene stikker opp. Resten er under jorda.
 12 # # Hvem lager honning? # d:bie biene # d:bjorn bjørnen / d:maur maurene / d:ku kua # Biene henter søt saft i blomster og lager honning av den.
 2 # m:juice # Hva er eplejuice laget av? # m:eple epler # m:potet poteter / m:melk melk / m:erter erter # Vi presser eplene, og ut renner saften.
-23 # m:grovbrod # Hva blir melet til brød laget av? # 🌾 korn # 🪨 stein / 🥛 melk / ❄️ snø # Mølla maler kornet til mel. Bakeren lager deig av melet.
+23 # m:grovbrod # Hva er melet i brødet laget av? # 🌾 korn # 🪨 stein / 🥛 melk / ❄️ snø # Mølla maler kornet til mel. Bakeren lager deig av melet.
 23 # # {N} tror at melk kommer fra butikken. Hvor var melka **før** det? # k:kubeite hos kua på gården # k:honsehus i hønsehuset / k:fiskebaat på havet # Kua, bonden, tankbilen og meieriet har alle vært med før melka kom til butikken.
 3 # # Hvilken av disse er laget av melk? # m:smor smør # m:syltetoy syltetøy / m:honning honning / m:rapsolje rapsolje # Når vi rister fløte lenge, blir den til smør. # Hva får du når du rister fløte?
 3 # # Hvorfor trenger epletreet bier? # 🐝 Biene flyr fra blomst til blomst. # 🍎 Biene plukker eplene. / 💧 Biene vanner treet. / 🎨 Biene maler eplene røde. # Når biene besøker blomstene, kan blomstene bli til epler. # Hva gjør biene når de er på besøk i blomstene?

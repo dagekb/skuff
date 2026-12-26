@@ -187,7 +187,7 @@ lag({
 1 # Hvilket tiltak hjelper klimaet **og** lommeboka? # Å spise opp restene # Å kaste mat som er kjøpt på tilbud|Å kjøre to ganger til butikken|Å ha ovnen på hele dagen # Maten er allerede laget og betalt.
 2 # Hvorfor har storfekjøtt høyere avtrykk enn kylling? # Kyr lager metan og trenger mer fôr # Kyr må fraktes lenger enn kylling|Storfekjøtt må lagres kaldere|Kylling får aldri importert fôr # Kyr vokser også saktere, så de spiser i lengre tid før slakt. # # m:biff+m:kyllingfilet
 2 # Hvilken klimagass kommer fra magen til kyr og sauer? # Metan # Oksygen|Helium|Nitrogen # Mikrober i vomma lager metan når de bryter ned gras. # # s:kubeite
-2 # Bananer kommer fra Mellom-Amerika. Hvorfor er avtrykket likevel lavt? # De fraktes med skip # De vokser på båten|De veier ingenting|De flys om natten # Ett skip tar enorme mengder, så det blir lite utslipp per kilo. # # m:banan
+2 # Mange bananer kommer fra Mellom- og Sør-Amerika. Hvorfor er avtrykket likevel lavt? # De fraktes med skip # De vokser på båten|De veier ingenting|De flys om natten # Ett skip tar enorme mengder, så det blir lite utslipp per kilo. # # m:banan
 2 # Hva er **bærekraftig** matproduksjon? # Den dekker behovene nå uten å ødelegge for dem som kommer etter # Den gir så mye mat som mulig hvert år, uansett hva det koster naturen|Den skjer bare i det landet der maten blir spist|Den bruker ingen maskiner og ikke noe strøm på veien til butikken # Begrepet handler om natur, mennesker og økonomi på en gang.
 3 # Ferske bringebær i januar kan ha høyt avtrykk. Hvorfor? # De kan være fløyet hit # Røde bær gir mer gass|Bær har mye metan|De er tyngre enn sommerens # Frosne bær eller norske bær i sesong er ofte et lettere valg. # # m:bringebaer
 3 # Hvorfor er rismarker en kilde til metan? # Mikrober uten oksygen lager gassen i den våte jorda # Risplantene slipper ut metan når de blomstrer|Bøndene brenner halmen, og da dannes det metan|Traktorene på rismarkene går på metan # Når jorda står under vann, er det lite oksygen der. # # s:risterrasse
@@ -272,8 +272,8 @@ lag({
 0 # fryse brød i skiver
 0 # lage suppe av rester
 1 # sette ned prisen på varer med kort dato
-1 # gi overskudd til en matsentral # Matsentraler gir mat videre til dem som trenger den.
-1 # selge skjeve grønnsaker
+1 # gi usolgte varer fra hyllene til en matsentral # Matsentraler gir mat videre til dem som trenger den.
+1 # sette skjeve grønnsaker fram i hylla
 2 # lage juice av epler som er for små
 2 # bruke mer av dyret
 2 # skrive «ofte god etter» på melka` }, { n: [3, 5], sp: "Reduserer tiltaket svinnet, eller flytter det bare problemet?", k: ["Mindre svinn", "Ikke mindre svinn"], hint: "Blir maten spist, eller havner den i en dunk likevel?", t: `0 # lage riktig mengde
@@ -298,7 +298,7 @@ lag({
 4 # matsvinnloven # lov fra 2025 som gir bedrifter plikter om svinn`,
   K: `1 # Du skal handle uten å få svinn. Hva er lurt? # se i kjøleskapet|planlegg måltidene|skriv handleliste|kjøp det som står på lista|sett det nye bakerst # Da brukes det eldste først.
 2 # Sett leddene fra minst til mest svinn i Norge per innbygger. # butikk|gård|industri|hjemme # Omtrent 7, 8, 12 og 35 kg i 2024.
-3 # Hva er best å gjøre med overskuddsmat? Sett fra best til dårligst. # spise den selv|gi den til andre mennesker|bruke den til dyrefôr|lage biogass av den|brenne den med restavfallet # Jo høyere opp, desto mer av verdien blir tatt vare på.
+3 # Hva er best å gjøre med overskuddsmat? Sett fra best til dårligst. # la mennesker spise den|bruke den til dyrefôr|lage biogass av den|brenne den med restavfallet # Jo høyere opp, desto mer av verdien blir tatt vare på.
 4 # Klassen vil redusere svinnet i kantinen. Sett arbeidet i rekkefølge. # vei det som kastes i en uke|finn ut hva og hvorfor|velg ett tiltak|gjennomfør det i to uker|vei på nytt|sammenlign # Uten å måle vet dere ikke om det virket.
 5 # Hva skjer med matavfall som blir sortert? # det hentes i egen pose|bakterier bryter det ned uten oksygen|det dannes biogass|gassen blir drivstoff til busser|resten blir gjødsel på jordet # Slik kan næringen komme tilbake til jorda.`,
   Y: `1 # Mat som kunne vært spist, heter [matsvinn|biogass]. Det meste kastes [hjemme|i butikken].

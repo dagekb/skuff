@@ -159,7 +159,7 @@ lag({
 1 # Hva bør du finne ut **først** når du skal lage mat til mange? # hvor mange som kommer, og hva de ikke kan spise # hvilken farge duken skal ha, og om du trenger blomster|hvor lenge oppvasken tar, og hvem som skal ta den|hvilken musikk som passer, og hvor høyt den skal stå # Antallet bestemmer mengdene, og allergier bestemmer hvilke retter du kan velge. # Hva bygger resten av planen på?
 1 # Hvorfor er en gryterett et godt valg til 40 gjester? # Alt blir ferdig samtidig # Den trenger ingen planlegging i det hele tatt|Den kan stå lunken på benken hele dagen|Den blir best når den lages i siste liten # Én stor gryte passer seg selv, og alle får varm mat på samme tid. # Hvor mange porsjoner lages på en gang?
 1 # Hvor varm skal ferdig mat holdes fram til servering? # over 60 °C # omtrent 20 °C|omtrent 40 °C|rundt 50 °C # Under 60 °C kan bakterier begynne å vokse. # Hvor slutter faresonen?
-2 # Du skal koke tre ganger så mye pasta som vanlig i en stor kjele. Hvor lenge skal pastaen koke? # like lenge som det står på pakken # tre ganger så lenge som det står på pakken~Hver pastabit er like tykk som før. Det er tiden til vannet koker, som blir lengre.|en tredel av tiden på pakken|til alt vannet er kokt bort # Varmen skal inn til midten av hver bit, og bitene er ikke blitt større. # Er hver pastabit blitt tykkere?
+2 # Du skal koke tre ganger så mye pasta som vanlig i en stor kjele. Hvor lenge skal pastaen koke? # like lenge som det står på pakka # tre ganger så lenge som det står på pakka~Hver pastabit er like tykk som før. Det er tiden til vannet koker, som blir lengre.|en tredel av tiden på pakka|til alt vannet er kokt bort # Varmen skal inn til midten av hver bit, og bitene er ikke blitt større. # Er hver pastabit blitt tykkere?
 2 # Hvorfor er det lurt å veie melet når du baker til 60? # Det blir mer nøyaktig og går fortere # Mel blir lettere når det er mye av det|Desilitermål kan ikke brukes til tørre varer|Vekta blander melet bedre enn hendene # 42 desiliter er lett å telle feil. 2,5 kg veier du på et øyeblikk. # Hvor mange ganger måtte du fylt desilitermålet?
 2 # Hva er **flaskehalsen** når 30 gjester skal ha vafler fra ett jern? # vaffeljernet # røra|syltetøyet|tallerkenene # Alt annet kan gjøres klart på forhånd, men jernet lager én vaffel om gangen. # Hva må alle vente på?
 2 # Hvorfor planlegger kokker baklengs? # Fordi tidspunktet for servering er fast # Fordi det er lettere å regne med minus|Fordi oppvasken alltid skal tas først|Fordi oppskriftene er skrevet nedenfra og opp # Du vet når maten skal stå på bordet. Da trekker du fra tidene og finner når du må begynne. # Hvilket tidspunkt kan ikke flyttes?
@@ -410,10 +410,10 @@ lag({
 2 # Den stekte risen er klissete, for den ble laget av dampende fersk ris.`, hint: "Hva ser du på maten: svidd, blekt eller vått?" }
   ],
   I: [
-    { b: "koking", n: [1, 4], tr: "Hvilken gryte viser @? Trykk på den.", o: { nr: false }, d: `1 # trekke # å trekke # væsken er varm og urolig, men bobler nesten ikke; passer til fisk
+    { b: "koking", n: [1, 4], tr: "Hvilken gryte viser @? Trykk på den.", o: { nr: false }, ei: { trekke: "posjere" }, d: `1 # trekke # å trekke # væsken er varm og urolig, men bobler nesten ikke; passer til fisk
 1 # smaakoke # å småkoke # små bobler stiger rolig; passer til gryteretter og saus
 2 # fosskoke # å fosskoke # store bobler og mye bevegelse; passer til pasta
-3 # posjere # å posjere # maten gjøres forsiktig ferdig i væske godt under kokepunktet` },
+3 # posjere # å posjere # den forsiktigste varmen av de fire; brukes til egg uten skall` },
     { b: "bruning", n: [2, 5], tr: "Hvilken skive er @? Trykk på den.", o: { nr: false }, sp: "Hvor langt er bruningen kommet der spørsmålstegnet står?", d: `1 # blek # ikke brunet # her har det vært for lav varme eller for mye vann
 2 # lys # så vidt gyllen # her har bruningen nettopp begynt
 2 # brun # gyllenbrun # her er det mest smak, uten at noe er bittert
@@ -483,8 +483,8 @@ lag({
 2 # klimaavtrykk # klimagassene som slippes ut når maten blir til
 2 # utmark # fjell og skog der dyr kan beite, men der vi ikke dyrker korn
 3 # bærekraft # å dekke behovene våre uten å ødelegge for dem som kommer etter
-3 # drøvtygger # dyr som ku, sau og rein, som kan leve av gras
-3 # metan # klimagass som dannes når drøvtyggere fordøyer gras
+3 # drøvtygger # dyr som ku, sau og rein, som kan leve av gress
+3 # metan # klimagass som dannes når drøvtyggere fordøyer gress
 4 # CO₂-ekvivalent # felles mål som gjør at ulike klimagasser kan legges sammen
 4 # avveining # å veie fordeler og ulemper mot hverandre`,
   P: `1 # Hva du spiser, betyr som regel mer for klimaet enn hvor langt maten har reist # Kortreist mat har alltid lavest klimaavtrykk
@@ -493,7 +493,7 @@ lag({
 2 # Gulrot og kål fra lager kan være norske også i mars # Alle norske grønnsaker er borte om vinteren
 3 # Du kan kutte mye ved å bytte ut en del av kjøttet # Det hjelper bare hvis alle slutter helt med kjøtt
 3 # Et tall per kilo sier ikke alt, fordi porsjonene er ulike # Tall per kilo er alltid det samme som tall per porsjon
-4 # Beitedyr kan bruke gras fra steder der vi ikke kan dyrke korn # Kjøtt fra beite har ingen klimautslipp
+4 # Beitedyr kan bruke gress fra steder der vi ikke kan dyrke korn # Kjøtt fra beite har ingen klimautslipp
 4 # En bærekraftig middag må også være noe folk har råd til og liker # Bærekraft handler bare om utslipp av CO₂
 5 # To personer kan veie hensynene ulikt og begge ha gode argumenter # Det finnes alltid ett valg som er best på alle måter`,
   K: `1 # Du skal lage middag av det du har. Sett stegene i rekkefølge. # Se hva som må brukes først|Velg en rett som passer til det|Skriv opp det som mangler|Handle bare det på listen # Da bestemmer maten i kjøleskapet retten, ikke omvendt.
@@ -542,8 +542,8 @@ lag({
 3 # «Jeg kjøper bare kortreist, så da er maten min klimavennlig.» Hva er det beste svaret? # Frakt er oftest en liten del, så det betyr mer hva du kjøper # Kortreist mat har alltid høyere utslipp enn importert mat|Det stemmer for alt unntatt frukt og grønnsaker|Frakt betyr ingenting for noen matvarer # For de fleste matvarer er frakten under en tidel av utslippet. Fly er unntaket. # Hvor stor del er frakten av det hele?
 3 # Hvilken matvare gir jern, protein og fiber i samme rett uten kjøtt? # linser # ris|potetmel|kokosmelk # Ha i paprika eller sitron, for vitamin C øker opptaket av jern. # Hvilken er en belgvekst?
 3 # Fisken i fryseren skal tines til i morgen. Hva er det beste? # i kjøleskapet over natta # på benken til i morgen tidlig|i varmt vann i en time|på varmeovnen under en klut # I kjøleskapet blir overflaten aldri så varm at bakteriene trives. # Hvor er det kaldt hele tiden?
-4 # Hva er det beste argumentet **for** å spise noe norsk lammekjøtt, selv om utslippet per kilo er høyt? # Sauen kan gjøre gras i utmarka om til mat # Lam har lavere utslipp enn linser|Metan fra sau er ikke en klimagass|Sauen trenger ikke noe areal # Bare omtrent 3 % av Norge er jordbruksareal. Fjellbeite gir mat der vi ikke kan dyrke korn. # Hva spiser sauen, og hvor?
-4 # Hva er det beste argumentet **mot** å bruke beite som grunn til å spise mye storfe? # Utslippet av metan er høyt, og dyra får også kraftfôr # Kyr kan ikke fordøye gras|Beitedyr finnes ikke i Norge lenger|Alt gras i Norge er importert # Et valg kan ha en god side og likevel være dyrt for klimaet når mengden blir stor. # Hva kommer ut av fordøyelsen til en drøvtygger?
+4 # Hva er det beste argumentet **for** å spise noe norsk lammekjøtt, selv om utslippet per kilo er høyt? # Sauen kan gjøre gress i utmarka om til mat # Lam har lavere utslipp enn linser|Metan fra sau er ikke en klimagass|Sauen trenger ikke noe areal # Bare omtrent 3 % av Norge er jordbruksareal. Fjellbeite gir mat der vi ikke kan dyrke korn. # Hva spiser sauen, og hvor?
+4 # Hva er det beste argumentet **mot** å bruke beite som grunn til å spise mye storfe? # Utslippet av metan er høyt, og dyra får også kraftfôr # Kyr kan ikke fordøye gress|Beitedyr finnes ikke i Norge lenger|Alt gress i Norge er importert # Et valg kan ha en god side og likevel være dyrt for klimaet når mengden blir stor. # Hva kommer ut av fordøyelsen til en drøvtygger?
 4 # En gryte har 500 g kjøttdeig, og avtrykket er høyt. Du bytter 250 g mot 250 g kokte linser. Hva skjer med avtrykket fra disse to ingrediensene? # Det blir omtrent halvert # Det forsvinner nesten helt|Det blir det samme, for vekten er lik|Det synker med en tidel # Halvparten av kjøttet er igjen, og linsene legger til svært lite. # Hvor mye av kjøttet er igjen?
 4 # Du skal lage middag for 30 kroner per person. Hva tar du bort eller bytter **først** i en laksemiddag med asparges i februar? # aspargesen, som er importert og utenfor sesong # potetene, som er det billigste på tallerkenen|gulrøttene, som finnes på norsk lager|vannet på bordet, som er gratis # Asparges i februar har reist langt, noen ganger med fly, og er dyr. # Hva er dyrest i forhold til det du får?
 5 # Tre venner er uenige: Aksel vil ha billigst, Hedda vil ha lavest utslipp, og Jonas vil ha mest norsk. Hvilken middag kommer best ut for alle tre? # byggryn med kålrot, erter og løk # biff med norske poteter|risgryn med reker og avokado|importert kikertburger med asparges # Bygg, kålrot, erter og løk dyrkes i Norge, koster lite og har lavt utslipp. # Stryk rettene som taper klart på ett av kravene.
@@ -666,7 +666,7 @@ lag({
 2 # Hva skal du gjøre med yoghurt som er én dag over «best før», men lukter og smaker friskt? # spise den # kaste den med en gang|koke den i ti minutter|fryse den i et døgn først # «Best før» handler om kvalitet. Se, lukt og smak. «Siste forbruksdag» er noe annet. # Hva er forskjellen på de to datoene?
 3 # Ni av tolv testere finner den ulike prøven i en trekanttest. Hva tyder det på? # at det er en forskjell man kan smake # at den ene prøven er bedre enn den andre|at testerne gjettet|at prøvene var helt like # Ved ren gjetting ville bare omtrent fire av tolv truffet. Men testen sier ikke hvilken folk liker. # Hvor mange ville truffet ved gjetting?
 3 # Hvorfor er det dumt at samme person både serverer og vet hva som er hva? # Hen kan røpe noe med ansikt og tonefall # Hen blir for sliten til å smake selv|Hen har dårligere luktesans enn de andre|Hen må spise opp det som blir igjen # I grundige tester vet ikke serveringspersonen det heller. Det kalles dobbeltblind test. # Hva kan testerne lese ut av den som serverer?
-3 # Hva er et tegn på at en pakket fisk er blitt behandlet dårlig? # Pakken er full av væske, og fisken er bløt # Fisken er kald å ta på|Fisken er fast og blank|Det står fangstområde på pakken # Væsken kommer fra ødelagte celler, for eksempel når fisken er frosset sakte eller har ligget lenge. # Hvor kommer væsken fra?
+3 # Hva er et tegn på at en pakket fisk er blitt behandlet dårlig? # Pakka er full av væske, og fisken er bløt # Fisken er kald å ta på|Fisken er fast og blank|Det står fangstområde på pakka # Væsken kommer fra ødelagte celler, for eksempel når fisken er frosset sakte eller har ligget lenge. # Hvor kommer væsken fra?
 3 # Hvorfor smaker en tomat fra kjøleskapet ofte mindre enn en på benken? # Kulde demper aromaen # Kjøleskapet suger ut alt sukkeret|Lyset i kjøleskapet bleker smaken|Tomaten begynner å gjære i kulden # Ta den ut en stund før du spiser den. # Hva skjer med lukten når maten er kald?
 4 # To elever gir samme suppe 2 og 5 på en skala uten forklaring. Hva bør endres først? # Hvert tall på skalaen må forklares med ord # Eleven som ga 2, bør ikke få være med|Skalaen bør gå fra 1 til 100|Suppa bør serveres kaldere # Uten felles forklaring betyr tallene ulike ting. # Betyr 5 det samme for begge?
 4 # En dyr og en billig olivenolje får like god vurdering i en blindtest. Når flaskene vises, foretrekker alle den dyre. Hva er skjedd? # Forventningen virket inn # Oljen er blitt bedre av å stå i lyset|Smaksløkene ble trøtte av den første testen|Blindtesten må ha vært feil # Merke og pris påvirker det vi tror vi smaker. # Hva var ulikt i de to testene?
