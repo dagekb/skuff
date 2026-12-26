@@ -4,7 +4,7 @@ Bøkene skal kunne brukes alene. En elev som bare har denne boka, skal lære alt
 
 ## Filene
 - Én bok er én fil: `bok/innhold/<id>.js`. Blir den over ca. 2500 linjer eller 350 kB, deles kapitlene: `<id>b.js`, `<id>c.js` osv. legger til kapitler med `BOKER["<id>"].mer = [...(BOKER["<id>"].mer || []), () => [ … ]]`.
-- Id: `norsk-0` … `norsk-13` (lesing og skriving sammen), `matte-0` … `matte-10`, `matte-1p`, `matte-1t`, `matte-2p`, `matte-r1`, `matte-s1`, `matte-r2`, `matte-s2`, `engelsk-0` … `engelsk-13`, `samfunn-0` … `samfunn-10`, `geografi`, `samfunnskunnskap`, `historie-12`, `historie-13`, `natur-0` … `natur-10`, `natur-sf`, `natur-yf`, `natur-pb`, `krle-1` … `krle-10`, `religion`, `mathelse-1` … `mathelse-10`, `fysikk-1`, `fysikk-2`, `kjemi-1`, `kjemi-2`, `biologi-1`, `biologi-2`.
+- Id: `norsk-0` … `norsk-13` (lesing og skriving sammen), `matte-0` … `matte-10`, `matte-1p`, `matte-1t`, `matte-2p`, `matte-r1`, `matte-s1`, `matte-r2`, `matte-s2`, `engelsk-0` … `engelsk-13`, `samfunn-0` … `samfunn-10`, `geografi`, `samfunnskunnskap`, `historie-12`, `historie-13`, `natur-0` … `natur-10`, `natur-sf`, `natur-yf`, `natur-pb`, `krle-1` … `krle-10`, `religion`, `mathelse-1` … `mathelse-10`, `musikk-1` … `musikk-10`, `fysikk-1`, `fysikk-2`, `kjemi-1`, `kjemi-2`, `biologi-1`, `biologi-2`.
 - Alle felt og blokker står forklart øverst i `motor.js`. Bruk bare dem.
 
 ```js
