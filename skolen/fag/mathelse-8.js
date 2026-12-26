@@ -266,7 +266,7 @@ lag({
 1 # koking # kokepunktet # 100 grader dreper bakterier, men ikke alle sporer og gifter.
 2 # fare # faresonen # Mellom 8 og 60 grader vokser bakterier fort.
 2 # varmhold # varmholding # Mat som skal stå varm, holdes på minst 60 grader.
-2 # kjerne # trygg kjernetemperatur # 75 grader innerst i kylling og kjøttdeig.` }, { b: "korshygiene", n: [2, 5], sp: "Hva viser delen med spørsmålstegnet?", d: `2 # kjott # rått kjøtt # Her kommer bakteriene fra.
+2 # kjerne # trygg kjernetemperatur # 75 grader innerst i kylling og kjøttdeig.` }, { b: "korshygiene", n: [2, 5], ei: { kjott: "rodfjol" }, uten: { kjott: "rodfjol" }, sp: "Hva viser delen med spørsmålstegnet?", d: `2 # kjott # rått kjøtt # Her kommer bakteriene fra.
 2 # salat # salaten som er blitt smittet # Den spises rå, så bakteriene blir ikke varmet bort.
 3 # vask # vasken mellom arbeidet # Såpe og varmt vann bryter smitteveien.
 3 # rodfjol # fjøla til rått kjøtt # Den brukes bare til mat som skal varmes opp.

@@ -247,7 +247,7 @@ lag({
   id: "mh8-svinn", kap: "Klima og svinn", navn: "Matsvinn: tall og tiltak", ikon: "🗑️", om: "Hvor mye spiselig mat som kastes, hvorfor, og hva som virker.",
   forklar: () => [
     { t: "Tenk deg at du kjøper fire poser mat og setter igjen en av dem på parkeringsplassen. Høres det rart ut? I verden går en stor del av maten tapt på veien fra jord til munn.\n\n**Matsvinn** er mat som kunne vært spist, men som blir kastet. Bananskall og kaffegrut er *matavfall*, men ikke matsvinn.", f: rad([[F.mat("loff"), "svinn hvis det kastes"], [F.mat("te"), "teblader: avfall"]], 140) },
-    { t: "I Norge ble det kastet omtrent **73 kilo** spiselig mat per innbygger i 2024. Trykk på leddene. Hvor er haugen størst?", f: F.bilde("matsvinn", { utforsk: true }) },
+    { t: "I Norge ble det kastet omtrent **73 kilo** spiselig mat per innbygger i 2024. Tegningen viser de fire største leddene. Trykk på dem. Hvor er haugen størst?", f: F.bilde("matsvinn", { utforsk: true }) },
     { t: "Hvorfor er svinn et problem? Alt som ble brukt på å lage maten, er brukt til ingen nytte: jord, vann, arbeid og energi. Svinn står for **8–10 prosent** av verdens klimagassutslipp (FN, 2024).\n\nDet går riktig vei: Fra 2015 til 2024 gikk svinnet i Norge ned 24 prosent. Målet er å halvere det innen 2030.", f: F.soyler([["Mål 2030", 50], ["Nådd i 2024", 24]], { over: true }) },
     { t: "Det meste som kastes hjemme, er rester av måltider, frukt og grønt, og brød. Grunnene er ofte små: Vi lager litt for mye, glemmer noe bakerst i kjøleskapet, eller kaster på dato uten å smake.\n\nIngen gjør dette med vilje. Derfor er det systemet, ikke skammen, som hjelper." },
     { t: "**Fire grep som virker:**\n\n1. **Planlegg:** Se i kjøleskapet før du handler.\n2. **Mål:** Regn ut hvor mye pasta, ris og potet dere trenger.\n3. **Først inn, først ut:** Sett det som må brukes, lengst fram.\n4. **Frys:** Brød i skiver, rester i små bokser med dato.", f: F.bilde("frysing", { navn: true }) },
@@ -375,7 +375,7 @@ lag({
   ],
   V: { Q: 3.2, I: 1.4, S: 1.4 }, X: [[1.7, 1, 5, rettQ], [1.4, 2, 5, konsQ], [.4, 3, 5, tidQ]],
   I: [{ b: "stabbur", lett: 1, n: [1, 4], d: `1 # stolper # stolpene # De løfter huset opp fra bakken, så mus og fukt holdes ute.
-2 # trapp # den løse trappa # Åpningen inn til døra gjorde det vanskelig for mus å komme inn.
+2 # trapp # den løse trappa # Åpningen mellom trappa og døra gjorde det vanskelig for mus å komme inn.
 2 # korn # kornbingen # Her lå kornet tørt gjennom vinteren.
 2 # speke # spekematen # Saltet kjøtt hang i luft og tørket videre.
 1 # flatbrod # flatbrødet # Tørt brød som kunne ligge i månedsvis.` }, { b: "torkfisk", lett: 1, n: [2, 4], d: `2 # hjell # hjellen # Et stativ av stokker som fisken henger på.
