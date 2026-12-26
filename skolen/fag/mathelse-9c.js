@@ -361,4 +361,540 @@ Ekstra beløp til bønder # premie # bot|toll|pant
 Fraktes mest med # skip # fly|sykkel|drone
 `
 });
+
+/* ============================== AVTRYKK ============================== */
+const KM = F.MATTALL.klima, KN = { lam: "lam", storfe: "storfe", ost: "ost", laks: "laks", svin: "svin", kylling: "kylling", egg: "egg", belg: "bønner og linser", korn: "brød", gront: "grønnsaker", potet: "poteter" }, KPROT = { storfe: [17.9, "storfekjøttdeig"], ost: [27, "gulost"], egg: [12.9, "egg"], laks: [19.9, "laks"] };
+Object.assign(FIG, {
+  j9kilo: () => F.soyler([["Lam", 33.9], ["Storfe", 23.7], ["Ost", 16.5], ["Laks", 8.2], ["Kylling", 5.5], ["Bønner", 2]], { over: true, enhet: "kg CO₂-ekv. per kg mat (norske tall)" }),
+  j9prot: () => F.soyler([["Storfe", 13.2], ["Ost", 6.1], ["Laks", 4.1], ["Egg", 3.3]], { over: true, enhet: "kg CO₂-ekv. per 100 g protein" }),
+  j9to: () => F.tabell([["Per kilo mat", "Norsk undersøkelse", "Snitt for verden"], ["Lam", "33,9 kg", "39,7 kg"], ["Storfe fra melkekyr", "23,7 kg", "33,3 kg"], ["Svin", "6,4 kg", "12,3 kg"], ["Kylling", "5,5 kg", "9,9 kg"]]),
+  j9beite: () => F.tabell([["For beitedyr i Norge", "Mot"], ["bruker gress der det ikke kan dyrkes korn", "slipper ut metan"], ["holder landskapet åpent for mange arter", "mange får også kraftfôr, noe av det importert"], ["gir mat og arbeid i hele landet", "kan komme i konflikt med rovdyr og natur"]]),
+  j9taco: () => F.tabell([["400 g fyll til tacoen", "kg CO₂-ekv."], ["storfekjøttdeig", "9,5"], ["halvt storfe, halvt bønner", "5,1"], ["kylling", "2,2"], ["bønner", "0,8"]])
+});
+const avtrykk = (r, n) => {
+  const nk = Object.keys(KN), v = r.av(["lam", "storfe", "ost", "laks", "svin", "kylling", "egg", "belg"]), g = r.av([100, 200, 250, 400, 500, 800]), a = rund(KM[v] * g / 1000, 2);
+  if (n < 3) return regn1(`**${stor1(KN[v])}** gir ca. **${tall(KM[v])} kg** CO₂-ekvivalenter per kilo. Hvor mye gir **${g} g**?`, a, "kg", `$${tall(KM[v])}\\cdot${tall(g / 1000)}=${tall(a)}$ kg.`, { tol: .06, hint: `${g} g er ${tall(g / 1000)} kg.` });
+  const w = r.av(["belg", "potet", "gront", "korn"]), h = r.av([300, 400, 500]), b = rund(KM[w] * h / 1000, 2);
+  if (r.sjanse(.5)) return regn1(`En gryte har **${g} g ${KN[v]}** (${tall(KM[v])} kg CO₂-ekv. per kg) og **${h} g ${KN[w]}** (${tall(KM[w])} kg per kg). Hvor stort er avtrykket til sammen?`, rund(a + b, 2), "kg", `${stor1(KN[v])}: $${tall(KM[v])}\\cdot${tall(g / 1000)}=${tall(a)}$ kg. ${stor1(KN[w])}: $${tall(KM[w])}\\cdot${tall(h / 1000)}=${tall(b)}$ kg. Sum: $${tall(rund(a + b, 2))}$ kg.`, { tol: .06, hint: "Regn ut hver råvare for seg, i kilo." });
+  const p = r.av([4, 5, 8, 10]), G = r.av([1, 2]); return regn1(`En klasse lager mat til **${p * 5} personer** og bruker **${G * p} kg ${KN[v]}** (${tall(KM[v])} kg CO₂-ekv. per kg). Hvor mye blir det **per person**?`, rund(KM[v] * G / 5, 2), "kg", `$${tall(KM[v])}\\cdot${G * p}=${tall(rund(KM[v] * G * p, 1))}$ kg i alt. $${tall(rund(KM[v] * G * p, 1))}:${p * 5}\\approx${tall(rund(KM[v] * G / 5, 2))}$ kg hver.`, { tol: .06, hint: "Finn hele avtrykket først, og del på antall personer." });
+};
+const perprot = (r, n) => { const v = r.av(Object.keys(KPROT)), [p, navn] = KPROT[v], a = KM[v] / (p / 10); return regn1(`1 kg ${navn} gir **${tall(KM[v])} kg** CO₂-ekvivalenter og har **${tall(p * 10)} g protein**. Hvor mye klimagass blir det per **100 g protein**? Rund av til én desimal.`, rund(a, 1), "kg", `${tall(p * 10)} g er $${tall(p / 10)}$ ganger 100 g. $${tall(KM[v])}:${tall(p / 10)}\\approx${tall(rund(a, 1))}$ kg. Slik kan vi sammenligne matvarer som gir oss omtrent det samme.`, { tol: .11, hint: "Hvor mange ganger går 100 g opp i proteinet?" }); };
+const frakt9 = (r, n) => { const F9 = { fly: 1130, bil: 200, tog: 50, skip: 10 }, [vare, m, km] = r.av([["asparges fra Sør-Amerika", "fly", 10000], ["bananer fra Mellom-Amerika", "skip", 10000], ["tomater fra Sør-Europa", "bil", 3000], ["epler fra et norsk fylke", "bil", 500], ["laks til Asia", "fly", 8000], ["appelsiner fra Sør-Europa", "tog", 3000]]), g = F9[m] * km / 1000; return regn1(`**1 kg ${vare}** fraktes **${tall(km)} km** med ${m}. Frakt med ${m} gir ca. **${tall(F9[m])} g** CO₂ per tonn og kilometer, altså **${tall(F9[m] / 1000)} g** per kilo og kilometer. Hvor mange gram CO₂ blir det?`, g, "g", `$${tall(F9[m] / 1000)}\\cdot${km}=${tall(g).replace(/\s/g, "")}$ g${g >= 1000 ? `, altså ${tall(g / 1000)} kg` : ""}. Flyfrakt gir mye, men svært lite av maten vår kommer med fly.`, { hint: "Gang gram per kilometer med antall kilometer." }); };
+lag({
+  id: "mh9-avtrykk", kap: "Maten, dyra og kloden", navn: "Klimaavtrykket til maten", ikon: "🌍", om: "Sammenlign råvarer, og forstå hva tallene kan og ikke kan si.",
+  forklar: () => [
+    { t: "Hva er best for klimaet: norsk lam eller importerte bønner? Ost eller kylling? For å svare må vi **regne på hele reisen**: jord, gjødsel, fôr, dyr, energi, pakking, frakt og svinn. Summen kalles **klimaavtrykket**.", f: figur("j9kilo") },
+    { t: "Enheten er **kg CO₂-ekvivalenter**. Da er metan og lystgass regnet om til så mye CO₂ som gir samme oppvarming. Kyr, sauer og geiter er **drøvtyggere**. Bakterier i magen deres bryter ned gress og lager metan. Derfor ligger de høyt. Prøv selv:", f: F.sim("klimamat", { vare: "storfe", g: 200 }) },
+    { t: "**Hva sammenligner vi?** Et kilo salat og et kilo ost gir ikke samme næring. Regner vi per 100 gram protein i stedet for per kilo, kommer osten bedre ut: Den har mer protein i hver kilo enn kjøttdeigen. Spør alltid: Per hva?", f: figur("j9prot") },
+    { t: "**Tall kan sprike uten at noen juger.** To seriøse undersøkelser gir ulike tall for samme mat. Den ene ser på norske gårder, den andre på et snitt for hele verden, der noen steder hogger skog for å lage beite. Rekkefølgen er likevel nesten den samme. Bruk aldri tall fra to undersøkelser i samme regnestykke.", f: figur("j9to") },
+    { t: "**Kortreist er ikke alltid best.** For de fleste matvarer er frakten under 10 % av avtrykket. Unntaket er mat med fly: fersk asparges eller bær fra andre siden av jorda. Hva du spiser, betyr altså som regel mer enn hvor det kommer fra.", f: F.bilde("mattransport", { utforsk: true }) },
+    { t: "**Andre avtrykk:** Mat bruker også vann og jord. Omtrent tre firedeler av verdens jordbruksjord brukes til husdyr og fôr. Vann betyr mest der det er lite av det. Sammenlign noen varer:", f: F.sim("vannavtrykk", { vare: "storfe", g: 200 }) },
+    { t: "**Norge er spesielt.** Bare omtrent 3 % av landet er jordbruksjord, og bare en del av den passer til matkorn. Sau og storfe kan gjøre gress og fjellbeite om til mat. Samtidig slipper de ut metan. Fakta er de samme for alle, men folk legger ulik vekt på dem.", f: figur("j9beite") },
+    { t: "**Hva virker?** Kast mindre, spis litt mindre kjøtt fra drøvtyggere, bruk mer belgvekster, korn, poteter og grønnsaker, og velg det du liker, så varer det. Prøv: Lag fredagstacoen med halvparten bønner. Regn ut hva du sparer, og hør om noen merket det.", f: figur("j9taco") }
+  ],
+  Q: `
+1 # Hva er et **klimaavtrykk**? # Alle klimagassene maten fører til, fra jord til bord # Avtrykket av støvler på et jorde|Temperaturen maten serveres på|Hvor langt maten har reist, og ingenting annet # Dyrking, fôr, dyr, energi, pakking, frakt og svinn teller med.
+1 # Hvilken av disse har høyest klimaavtrykk per kilo? # Lam # Kylling|Poteter|Brød # Drøvtyggere slipper ut metan.
+1 # Hvilken klimagass lager kua i magen? # Metan # Oksygen|Helium|Ozon # Bakterier i vomma bryter ned gress og lager metan, som kua raper ut.
+1 # Hvilken av disse har lavest klimaavtrykk per kilo? # Poteter # Ost|Laks|Svin # Poteter gir omtrent et halvt kilo CO₂-ekvivalenter per kilo.
+1 # Hvilket dyr er en drøvtygger? # Sau # Gris|Høne|Laks # Kyr, sauer, geiter og rein er drøvtyggere.
+1 # Hvilken frakt gir mest CO₂ per tonn og kilometer? # Fly # Skip|Tog|Lastebil # Fly gir over hundre ganger så mye som skip.
+1 # Hva hjelper klimaet uansett hva du spiser? # Å kaste mindre mat # Å kjøpe mest mulig på tilbud|Å skylle maten lenger|Å spise fortere # Mat som kastes, har gitt utslipp til ingen nytte.
+2 # Hva betyr **CO₂-ekvivalenter**? # Ulike klimagasser regnet om til CO₂ # CO₂ som kommer ut av biler og busser|Karbonet i maten vi spiser|Vekten av maten med pakning # Da kan metan, lystgass og CO₂ legges sammen i ett tall.
+2 # Hva teller med i klimaavtrykket til en ost? # Metan fra kua|Dyrking av fôret|Strøm på meieriet # Fargen på osten|Hvor gammel kunden er # Alt som trengs for å lage og frakte osten, teller.
+2 # Hvor stor del av avtrykket kommer fra frakten for de fleste matvarer? # Under 10 % # Omtrent halvparten|Omtrent 90 %|Alt sammen # Dyrkingen og dyreholdet betyr mest.
+2 # Hvilken mat blir oftest fraktet med fly? # Fersk asparges # Bananer|Tørr ris|Kaffebønner # Lett, dyr og lite holdbar mat går med fly. Bananer, ris og kaffe tar båten.
+2 # Hvor stor del av jordbruksjorda i verden brukes til husdyr og fôr? # Omtrent tre firedeler # Omtrent en tidel|Omtrent en firedel|Nesten ingenting # Det gir 18 % av energien og 37 % av proteinet verden spiser.
+2 # Hvorfor kan ikke hele Norge dyrke matkorn? # Klima, fjell og lite jordbruksjord # Korn vokser bare i land uten vinter|Det er forbudt mange steder|Vi har for mye sol # Bare ca. 3 % av landet er jordbruksjord, og en del av den passer bare til gress.
+2 # Hva er vannavtrykk? # Vannet som brukes for å lage maten # Vannet vi drikker sammen med maten|Hvor våt maten er|Havet båten seiler over # Mye av det er regn som faller på åkeren og beitet. Det teller mest der vann er knapt.
+2 # Et kilo ost har høyere avtrykk enn et kilo kylling. Hva er hovedgrunnen? # Det trengs ca. 10 liter melk til et kilo ost # Ost må fraktes mye lenger enn kylling gjør|Ost ligger lenge på lager|Kylling trenger ikke fôr # Melka kommer fra drøvtyggere, og utslippet blir samlet i en liten ost.
+3 # Hvor mange ganger høyere er avtrykket til lam enn til bønner per kilo? # Omtrent 17 # Omtrent 2|Omtrent 32|Omtrent 340 # $33,9:2\\approx17$. # Del det ene tallet på det andre. # j9kilo
+3 # Hvor mye mindre gir halvt-om-halvt-tacoen enn den med bare storfe? # 4,4 kg # 0,8 kg|5,1 kg|9,5 kg # $9,5-5,1=4,4$ kg. Det er nesten en halvering. # Finn de to radene, og trekk fra. # j9taco
+3 # Hva skjer med forskjellen på storfe og ost når vi regner per 100 g protein? # Storfe er fortsatt høyest, omtrent det dobbelte # Ost blir høyest, omtrent det tredobbelte|De blir helt like|Begge får null utslipp # $13,2:6,1\\approx2,2$. Per kilo er forskjellen mindre, 23,7 mot 16,5, for ost har mer protein. # Sammenlign de to første søylene. # j9prot
+3 # Hvilket argument for beitedyr handler om **natur**? # De holder landskapet åpent for mange arter # De gir mat og arbeid i hele landet vårt|De slipper ut metan|De får kraftfôr # Når beitingen slutter, gror mange steder igjen. # Hvilket punkt handler om planter og dyr ute? # j9beite
+3 # Hvorfor kan tomater fra Spania noen ganger ha lavere avtrykk enn tomater fra et drivhus lenger nord? # Drivhuset kan bruke mye energi # Spanske tomater veier mindre|Sol lager CO₂|Lastebiler har ikke utslipp # Hvis drivhuset varmes med ren strøm eller spillvarme, kan svaret bli motsatt. Det kommer an på.
+3 # En familie bytter 500 g storfekjøttdeig med 500 g kylling én gang i uka. Hva er regnestykket for hvor mye de sparer per uke? # $(23,7-5,5)\\cdot0,5$ # $23,7+5,5$|$23,7\\cdot5,5$|$(23,7+5,5):0,5$ # $18,2\\cdot0,5=9,1$ kg CO₂-ekvivalenter hver uke.
+3 # Hvorfor er det nyttig å spørre «per hva?» # Svaret kan bli et annet per porsjon enn per kilo # Kilo er ikke en enhet man kan bruke på mat|Det gjør tallene lavere|Ellers er tallene hemmelige # Kaffe har høyt avtrykk per kilo, men vi bruker bare noen gram per kopp.
+3 # Hva er mest klimavennlig av disse middagene? # Linsesuppe med brød # Lammegryte|Ostefondue|Biff med poteter # Belgvekster og korn ligger lavt. Suppa kan godt være den beste også.
+4 # Begge undersøkelsene er seriøse. Hvorfor er tallene for verden høyere enn de norske? # Noen steder hogges skog, og produksjonen varierer mer # Den ene har regnet feil og burde vært trukket tilbake|Dyr i andre land er større|Norge har ikke drøvtyggere # Fôr, avskoging, klima og regnemåte gjør at tallene blir ulike. # Hva kan være annerledes på gårder i andre land? # j9to
+4 # Hva er **likt** i de to undersøkelsene? # Rekkefølgen fra høyest til lavest # Tallene for lam|Forskjellen mellom svin og kylling i kilo|Ingenting # Lam, storfe, svin, kylling. Når ulike undersøkelser er enige om mønsteret, kan vi stole mer på det. # Se bort fra tallene, og se på rekkefølgen. # j9to
+4 # Mørk sjokolade har høyt avtrykk per kilo. Hvorfor betyr den likevel lite for de fleste? # Vi spiser lite av den # Den er laget av planter|Den smelter|Avtrykket gjelder bare fabrikken # Avtrykket ditt er tallet per kilo ganger mengden du spiser.
+4 # Bananer reiser 10 000 km og har likevel lavt avtrykk. Hvorfor? # De går med skip og trenger lite i dyrkingen # Skip går for seil og har null utslipp i dag|Bananer veier nesten ingenting|Ruta er kortere enn folk tror # Skip er langsomme, men frakter enorme mengder med lite utslipp per kilo.
+4 # To personer er enige om tallene, men uenige om hva Norge bør gjøre. Hvordan er det mulig? # De legger ulik vekt på klima, natur, jobb og mat # En av dem må ha regnet feil et sted på veien|Tall kan ikke brukes i politikk|De har ikke lest tallene # Fakta sier hva som er. Verdier sier hva vi synes er viktigst.
+4 # Hvorfor er det misvisende å skrive «klimavennlig biff» når den er 10 % bedre enn vanlig? # Den kan fortsatt ligge høyt # 10 % er for mye|Biff har ikke avtrykk|Klimavennlig er et forbudt ord på skolen # Bedre enn før er bra, men sammenligningen må være tydelig.
+5 # «Jeg spiser bare kortreist, så maten min er klimavennlig.» Han spiser lam fire dager i uka. Hva mangler? # Hva han spiser, betyr mer enn avstanden # Lam kan ikke være kortreist|Kortreist mat har alltid null utslipp|Han burde spise lam sju dager # Frakt er en liten del. Kortreist kan ha andre fordeler, som lokale jobber.
+5 # Du skal foreslå én endring for kantina som gir størst klimaeffekt. Hva velger du å undersøke først? # Hvor mye storfekjøtt de bruker # Om serviettene er hvite eller brune|Hvor epleskivene kommer fra|Hvor lenge kjøleskapet står åpent # Start der avtrykket er størst. Å kutte litt der gir mer enn å kutte alt av noe lite.
+5 # Et brev i avisa blander tall fra to undersøkelser: norsk lam (33,9) og verdens svin (12,3). Hva er feil? # Tallene er regnet på ulike måter # Det er for få desimaler i tallene|Tall hører ikke hjemme i aviser|Lam og svin er nesten samme dyr # Bruk samme undersøkelse for begge: 33,9 og 6,4, eller 39,7 og 12,3.
+5 # Hvilken påstand er det **best** dekning for? # Mindre svinn og mer belgvekster senker avtrykket # Transport er det som betyr mest for all slags mat|Alle må slutte med melk nå|Norsk mat har ikke avtrykk # Rådet er støttet av begge undersøkelsene og passer sammen med kostrådene.
+`,
+  P: `
+1 # Drøvtyggere slipper ut metan. # Bare biler slipper ut klimagasser.
+1 # Mat vi kaster, har også et klimaavtrykk. # Mat som kastes, teller ikke i klimaregnskapet.
+2 # Frakten er en liten del av avtrykket for det meste av maten. # Lang reise betyr alltid høyt avtrykk.
+2 # Skip gir mye mindre utslipp per kilo enn fly. # Skip og fly gir omtrent samme utslipp.
+3 # Avtrykket avhenger av både tall per kilo og mengden vi spiser. # Bare tallet per kilo betyr noe.
+4 # Ulike undersøkelser kan gi ulike tall. # Er to tall ulike, må en av forskerne lyve.
+4 # Beitedyr kan bruke jord som ikke passer til korn. # All jord i Norge kan brukes til matkorn.
+5 # Tall fra to undersøkelser bør ikke blandes. # Man kan trygt velge de tallene man liker best fra ulike steder.
+`,
+  B: `
+1 # klimaavtrykk # klimagassene en vare fører til fra start til slutt
+1 # drøvtygger # dyr som tygger maten om igjen, som ku og sau
+1 # metan # klimagass fra blant annet magen til kua
+2 # vannavtrykk # vannet som trengs for å lage en vare
+2 # kraftfôr # fôr av korn og soya som gir mye energi
+2 # kortreist # laget i nærheten av der den spises
+3 # avskoging # å hogge skog for godt
+3 # utmark # skog, fjell og beite som ikke er dyrket
+4 # bærekraftig # dekker behovene i dag uten å ødelegge for dem som kommer etter
+`,
+  K: `
+1 # Ranger etter klimaavtrykk per kilo. Høyest først. # Lam|Ost|Kylling|Bønner # 33,9, 16,5, 5,5 og 2,0 kg (norske tall fra 2021).
+2 # Ranger fraktmåtene etter CO₂ per tonn og kilometer. Høyest først. # Fly|Lastebil|Tog|Skip # 1130, 200, 50 og 10 gram.
+4 # Du skal regne ut avtrykket til en middag. Hva gjør du? # Skriv ned råvarene med mengder|Gjør om gram til kilo|Finn tall per kilo fra én undersøkelse|Gang mengde og tall|Legg sammen og del på antall personer # Én undersøkelse, samme enhet hele veien.
+`,
+  Y: `
+1 # Kyr og sauer er [drøvtyggere|rovdyr|fugler] og slipper ut klimagassen [metan|oksygen|helium].
+2 # For det meste av maten er [dyrkingen|frakten|posen] viktigere enn [frakten|dyrkingen|smaken].
+3 # Avtrykket til en middag er tallet per kilo [ganger|delt på|minus] hvor mange [kilo|kroner|kilometer] vi bruker.
+4 # Regner vi per 100 g [protein|vann|salt], blir det lettere å sammenligne ost og [kjøtt|vann|sukker].
+5 # Tall fra to undersøkelser bør ikke [blandes|leses|sammenlignes i en tabell med kilder], fordi de kan være regnet på [ulike|samme|gamle] måter.
+`,
+  S: [
+    { n: [1, 4], sp: "Høyt, middels eller lavt klimaavtrykk per kilo?", k: ["Høyt (over 15)", "Middels (4–10)", "Lavt (under 4)"], hint: "Drøvtyggere høyest, planter lavest.", t: `
+0 # Lam
+0 # Storfe
+0 # Ost
+1 # Laks # 8,2 kg per kilo i den norske undersøkelsen.
+1 # Svin
+1 # Kylling
+1 # Egg
+2 # Bønner
+2 # Poteter
+2 # Brød
+2 # Gulrøtter` },
+    { n: [2, 5], sp: "Gir endringen stor eller liten effekt på klimaavtrykket?", k: ["Stor effekt", "Liten effekt"], hint: "Hvor mye av avtrykket gjelder det?", t: `
+0 # Bytte biff med bønnegryte én dag i uka
+0 # Slutte å kaste en firedel av maten
+0 # Bytte fersk flymat med mat i sesong
+0 # Bruke halvparten så mye storfe i tacoen
+1 # Velge norsk agurk i stedet for svensk
+1 # Bytte plastpose med papirpose # Emballasjen er en liten del av avtrykket til det meste av maten.
+1 # Kjøpe epler med pen fasong
+1 # Droppe pynten på toppen` }
+  ],
+  X: [
+    [1.4, 1, 5, avtrykk],
+    [.9, 4, 5, perprot],
+    [.9, 2, 5, frakt9],
+    [.9, 1, 5, r => { const V = F.MATTALL.vann || {}, v = r.av(["storfe", "svin", "kylling", "belg", "korn", "potet"]), g = r.av([100, 200, 300, 500]), L = { storfe: 15415, svin: 5988, kylling: 4325, belg: 4000, korn: 1600, potet: 400 }[v], navn = { ...KN, korn: "korn og brød" }[v], l = SIM.vannavtrykk.verdi({ vare: v, g }).liter; return { type: "sim", sp: `Hvor mye vann går med til **${g} g ${navn}**? Still inn modellen.`, sim: "vannavtrykk", start: { vare: v === "storfe" ? "potet" : "storfe", g: 150 }, maal: { liter: [l * .999, l * 1.001] }, riktige: { vare: v, g }, losning: `${g} g ${navn} trenger ca. ${tall(Math.round(l))} liter. Mye av det er regn på åker og beite, så tallet betyr mest der vann er knapt.` }; }]
+  ],
+  rask: `
+Klimagass fra kua # metan # oksygen|helium|nitrogen
+Høyest per kilo # lam # kylling|egg|poteter
+Lavest per kilo # poteter # ost|laks|svin
+Mest CO₂ per km # fly # skip|tog|lastebil
+Minst CO₂ per km # skip # fly|lastebil|varebil
+Tygger maten om igjen # drøvtygger # rovdyr|altspiser|gnager
+Hogge skog for godt # avskoging # beiting|sesong|pløying
+Laget i nærheten # kortreist # importert|frossen|eksotisk
+Skog og fjell til beite # utmark # åker|drivhus|hage
+Alle gasser i ett tall # CO₂-ekv. # kilojoule|gradtall|pH
+`
+});
+
+/* ============================== MATSIKKERHET ============================== */
+Object.assign(FIG, {
+  q9sult: () => F.soyler([["Asia", 292], ["Afrika", 309], ["Resten", 44]], { over: true, enhet: "millioner mennesker som sultet i 2025" }),
+  q9andel: () => F.tabell([["2025", "Andel som sultet"], ["Hele verden", "7,8 %"], ["Afrika", "20 %"]]),
+  q9svinn: () => F.sektor([["blir spist", 81], ["blir kastet", 19]], {}),
+  q9aarsak: () => F.flyt(["Krig", "Bønder må flykte", "Åkrene ligger brakk", "Lite mat og høye priser", "Sult"], {}),
+  q9kilde: () => F.kilde("Tørken har vart i to år. Brønnen er nesten tom, og prisen på mel har doblet seg. Vi har fått frø som tåler mer varme, og nå deler femten familier på en ny vannpumpe.", { slag: "intervju", hvem: "bonde (tenkt person)", tenkt: true })
+});
+const sulttall = (r, n) => { const o = r.hel(1, 4); return o === 1 ? regn1(`I 2025 sultet omtrent **7,8 %** av verdens befolkning. Hvor mange av **${r.av([1000]) && "1000"}** mennesker er det?`, 78, "personer", `$1000\\cdot0,078=78$. Omtrent 1 av 13.`, { hint: "1 % av 1000 er 10." }) : o === 2 ? regn1("Omtrent **645 millioner** sultet i 2025. **309 millioner** av dem bodde i Afrika. Omtrent hvor mange prosent er det? Rund av til hele prosent.", 48, "%", `$309:645\\approx0,479$, altså ca. 48 %.`, { tol: 1, hint: "Del delen på det hele." }) : o === 3 ? (() => { const p = r.av([100, 200, 500, 1000]); return regn1(`I Afrika sultet omtrent **20 %** i 2025. Hvor mange av **${p}** personer svarer det til?`, p / 5, "personer", `20 % er en femdel. $${p}:5=${p / 5}$.`, { hint: "20 % er det samme som en femdel." }); })() : regn1("Verden kaster omtrent **1,05 milliarder tonn** mat i året. Husholdningene står for **60 %**. Hvor mange millioner tonn er det?", 630, "millioner tonn", `1,05 milliarder er 1050 millioner. $1050\\cdot0,6=630$ millioner tonn. (Tall fra 2022.)`, { hint: "1 milliard er 1000 millioner." }); };
+const prisokning = (r, n) => { const [v, a] = r.av([["mel", 20], ["ris", 30], ["bønner", 40], ["matolje", 50]]), p = r.av([10, 20, 50, 100]), ny = a * (1 + p / 100); return n < 4 ? regn1(`En sekk ${v} kostet **${a} kr**. Etter en tørke øker prisen med **${p} %**. Hva koster den nå? (Tenkte priser.)`, ny, "kr", `${p} % av ${a} er ${tall(a * p / 100)}. $${a}+${tall(a * p / 100)}=${tall(ny)}$ kr.`, { hint: "Finn økningen først." }) : (() => { const i = r.av([200, 400]), del = r.av([50, 60]), m = i * del / 100, q = r.av([20, 50]); return regn1(`En familie har **${i} kr** i uka og bruker **${del} %** på mat. Så øker matprisene med **${q} %**. Hvor mye **mer** må de bruke for å få den samme maten?`, m * q / 100, "kr", `Mat før: $${i}\\cdot${tall(del / 100)}=${m}$ kr. Økning: $${m}\\cdot${tall(q / 100)}=${tall(m * q / 100)}$ kr. Den som bruker mye av inntekten på mat, merker prishopp mest.`, { hint: "Finn hvor mye de bruker på mat før prisen øker." }); })(); };
+lag({
+  id: "mh9-matsikkerhet", kap: "Maten, dyra og kloden", navn: "Matsikkerhet i verden", ikon: "🌾", om: "Hvorfor noen sulter i en verden med nok mat.",
+  forklar: () => [
+    { t: "Verden dyrker nok mat til alle. Likevel sultet omtrent **645 millioner mennesker** i 2025. Det er 7,8 %, eller omtrent én av tretten. Sult handler altså ikke bare om å dyrke mer, men om hvem som får tak i maten.", f: figur("q9sult") },
+    { t: "**Matsikkerhet** betyr at alle alltid har tilgang til nok, trygg og næringsrik mat. Den hviler på fire søyler. Tar du bort én, faller taket. Trykk på dem.", f: F.bilde("matsikkerhet", { utforsk: true }) },
+    { t: "Ikke bland ordene: **Mattrygghet** er at maten ikke gjør deg syk. **Matsikkerhet** er at du har nok mat, hele tiden. Man kan ha trygg mat, men for lite av den, og nok mat, men for lite variert." },
+    { t: "**Hvorfor sulter folk?** Krig er hovedårsaken til de verste krisene. Folk må flykte fra åkrene, veier blir stengt og prisene stiger. Tørke, flom, fattigdom og kutt i nødhjelp gjør det verre. I 2025 hadde 266 millioner i 47 land akutt mangel på mat.", f: figur("q9aarsak") },
+    { t: "**Tilgang handler om penger.** 2,69 milliarder mennesker hadde ikke råd til et sunt kosthold i 2025. Bruker en familie halve inntekten på mat, blir et prishopp en katastrofe. Dette gjelder ikke bare land langt unna: Også i Norge har noen for lite penger til mat. Det er ikke noe å skamme seg over, og det finnes hjelp." },
+    { t: "Samtidig kaster verden omtrent **1,05 milliarder tonn mat** i året (tall fra 2022), 19 % av maten som når butikker, spisesteder og hjem. Resten av pizzaen din kan ikke sendes til en flyktningleir. Men mindre svinn sparer jord, vann og penger, og kan gjøre maten billigere.", f: figur("q9svinn") },
+    { t: "**Hva hjelper?** Fred og nødhjelp redder liv nå. På sikt hjelper frø som tåler tørke, vanning, lager, veier, skoler og at kvinner får eie jord. Skolemåltider gir både mat og en grunn til å gå på skolen.", f: figur("q9kilde") },
+    { t: "**Prøv på kjøkkenet:** Lag en middag til fire av varer som tåler å stå i skapet i et år: ris, linser, hermetiske tomater, olje, krydder. Hva koster den per person? Hvilke næringsstoffer mangler? Da har du tenkt som en som planlegger nødhjelp." }
+  ],
+  Q: `
+1 # Hva er **matsikkerhet**? # At alle har nok og næringsrik mat hele tiden # At maten er kokt lenge nok til å være trygg|At maten er låst inne|At maten er økologisk # Det er noe annet enn mattrygghet, som handler om at maten ikke gjør oss syke.
+1 # Hva er **mattrygghet**? # At maten ikke gjør oss syke # At vi har nok mat i skapet hjemme|At maten er billig|At maten er norsk # Hygiene, riktig temperatur og merking gir mattrygghet.
+1 # Omtrent hvor stor del av verdens befolkning sultet i 2025? # 1 av 13 # 1 av 2|1 av 4|1 av 1000 # 7,8 % er omtrent 1 av 13.
+1 # Hva er hovedårsaken til de verste sultkatastrofene i dag? # Krig og konflikt # At folk spiser for fort|Mangel på oppskrifter|For mange butikker # Krig hindrer folk i å dyrke, handle og få hjelp.
+1 # Produserer verden nok mat til alle? # Ja, men den er ujevnt fordelt # Nei, det mangler halvparten|Ja, og derfor sulter ingen|Det vet ingen # Problemet er tilgang, pris, krig og svinn.
+1 # Hva er **nødhjelp**? # Rask hjelp i en krise # Hjelp med lekser|Lån til bedrifter|Mat til dyr i dyrehage # Mat, vann, telt og medisiner når noe akutt har skjedd.
+1 # Hva kan ødelegge en avling? # Tørke # Bier|Regn på riktig tid|Kompost # Også flom, storm, skadedyr og krig kan gjøre det.
+2 # Hvilke fire ting må til for matsikkerhet? # Nok mat, råd til den, trygg mat og at det varer # Butikk i nærheten, egen bil, fryser og god komfyr|Kjøtt, fisk, melk og brød|Sol, regn, vind og snø # Tilgjengelighet, tilgang, utnyttelse og stabilitet.
+2 # Butikken er full, men familien har ikke penger. Hvilken søyle mangler? # Råd til mat # Nok mat|Trygg mat|Søylen for smak # Maten finnes, men ikke alle får tak i den.
+2 # Det finnes mat, men vannet er skittent, så barna blir syke. Hvilken søyle mangler? # Trygg mat # Råd til mat|Nok mat i landet|Mat hele tiden # Kroppen får ikke nytte av maten når man er syk i magen.
+2 # Hvilke av disse kan gjøre at matprisene stiger? # Krig|Tørke|Dyrere drivstoff # At flere lærer å lage mat|At mindre mat kastes # Når det er mindre mat å få kjøpt, eller dyrere å frakte den, stiger prisen.
+2 # Hvor mye av maten som når butikker, spisesteder og hjem, blir kastet i verden? # Omtrent en femdel # Omtrent halvparten|Omtrent 1 %|Alt # 19 %, etter FNs beregning for 2022. Husholdningene står for det meste.
+2 # Hvor mange kunne ikke betale for et sunt kosthold i 2025? # 2,69 milliarder # 2,69 millioner|645 000|8 milliarder # Det er mange flere enn dem som sulter. Magen kan være full av billig mat uten nok næring.
+2 # Hvorfor er **skolemåltid** et viktig tiltak i mange land? # Det gir mat og får flere til å gå på skolen # Det gjør skoledagen kortere, så flere får fri|Det sparer oppvask hjemme|Det er forbudt å ha med matpakke # Særlig jenter får oftere fullføre skolen der det finnes mat.
+3 # Hvilken verdensdel har flest som sulter i **antall**, etter figuren? # Afrika # Asia|Resten av verden|De er like # 309 millioner mot 292 millioner i Asia. # Sammenlign de to høyeste søylene nøye. # q9sult
+3 # Afrika og Asia har nesten like mange som sulter. Hvorfor er andelen mye høyere i Afrika? # Det bor færre mennesker i Afrika # Det finnes ikke jordbruk i Afrika|Asia har mer sol og regn|Tallene er byttet om # Samme antall blir en større del når det er færre å dele på. # Hvor bor det flest mennesker? # q9andel
+3 # Hva skjer hvis krigen stopper, men veiene fortsatt er ødelagt? # Maten kommer ikke fram, så prisene er fortsatt høye # Alt blir som før med en gang, for nå er det jo fred|Folk slutter å være sultne|Åkrene vokser fortere # Årsakene henger sammen. Derfor trengs både fred og gjenoppbygging. # Hvilke ledd i kjeden er fortsatt brutt? # q9aarsak
+3 # Hvilke to tiltak i intervjuet hjelper på **lang** sikt? # Frø som tåler varme, og en felles vannpumpe # Høyere pris på mel, og en brønn som er tom|To år med tørke|Femten familier og et intervju # De gjør bøndene bedre rustet neste gang det blir tørt. # Hva kan brukes igjen neste år? # q9kilde
+3 # Hvorfor merker en fattig familie et prishopp på 20 % mer enn en rik? # De bruker en større del av inntekten på mat # Butikkene tar mer betalt av dem enn av andre|De spiser alltid mer|De liker ikke billig mat # Bruker du halvparten av pengene på mat, finnes det lite å kutte andre steder.
+3 # Hvorfor kan man være **underernært** selv om man er mett? # Maten kan mangle vitaminer og mineraler # Kroppen teller bare middager|Man er aldri mett når man er underernært|Fordi maten er for varm # Ris eller mais hver dag metter, men gir for lite jern, sink og vitamin A. Det kalles skjult sult.
+3 # Hva er den beste grunnen til å lagre korn i gode år? # Da finnes det mat når avlingen svikter # Korn blir bedre av å bli gammelt|Da slipper bøndene å så|Korn blir billigere å kaste # Lager gir stabilitet, den fjerde søylen. Norge bygger også opp kornlager.
+4 # Hva er forskjellen på nødhjelp og utviklingsarbeid? # Nødhjelp redder liv nå, utvikling gir trygghet over tid # Nødhjelp er alltid penger, og utvikling er alltid mat|De er det samme|Utvikling er bare for byer # Begge trengs. Uten fred og inntekt kommer krisen tilbake.
+4 # Hvorfor kan det være lurt å gi **penger** i stedet for mat når butikkene fortsatt har varer? # Folk kan kjøpe det de trenger, og butikkene overlever # Det er forbudt å dele ut mat i land som er i krise|Da slipper hjelperne å reise|Penger veier mindre # Gratis mat i store mengder kan ta kundene fra lokale bønder. Finnes det ikke mat å kjøpe, må den sendes.
+4 # Hvorfor påvirker krig i ett kornland prisen på brød i et annet? # Mange land kjøper korn på samme verdensmarked # Korn smitter over grenser|Brød kan bare lages av korn fra ett land|Alle land er i krig samtidig # Når mindre korn blir solgt, konkurrerer alle om det som er igjen.
+4 # Hvordan kan klimaendringer påvirke matsikkerheten? # Mer tørke og flom gir usikre avlinger # Alle land får større og bedre avlinger|Maten blir varmere å spise|Det blir flere sesonger i året # Noen steder i nord kan få lengre vekstsesong, men de som alt har lite, blir ofte hardest rammet.
+4 # Er det riktig å si «spis opp, for barn i andre land sulter»? # Nei, men svinn har likevel en pris # Ja, resten din blir sendt dit|Ja, det er hovedårsaken til sult|Nei, det sulter ingen lenger # Skyld hjelper ingen. Mindre svinn er bra for klima, penger og ressurser.
+4 # Hvorfor er det viktig at kvinner får eie jord og låne penger der mange er småbønder? # De dyrker mye av maten, men mangler ofte rettigheter # Menn har ikke lov til å dyrke jord i disse landene|De spiser mindre enn menn|Jorda blir større # Når de kan kjøpe frø og utstyr, øker avlingene, og mer går til mat og skole for barna.
+5 # Et land har nok korn på lager, men sulten øker i nord. Hva undersøker du først? # Om maten når fram, og om folk har råd # Om kornet på lageret har riktig farge|Om det regner i sør|Om folk i nord liker korn # Søyle én er på plass. Da er det tilgang og trygg transport som bør sjekkes.
+5 # En overskrift sier: «Sulten synker!» Andelen gikk fra 8,1 til 7,8 % på ett år. Hva er en god kommentar? # Det er bedring, men 645 millioner er svært mange # Da er problemet snart løst, og vi kan slappe av|Da må tallet være feil|Da kan nødhjelpen stoppe # Snittet kan også skjule at det går motsatt vei noen steder.
+5 # Hvilken plan gir en landsby tryggest mat neste år? # Flere ulike vekster, lager og tilgang på vann # Bare én vekst, den som gir mest i gode år|Å selge alt kornet med en gang|Å vente på nødhjelp # Svikter én avling, kan en annen klare seg. Variasjon er en forsikring.
+5 # Hvorfor bør bilder i en innsamling vise folk med verdighet? # De er mennesker med ressurser, ikke bare ofre # Det er forbudt å vise bilder av folk som sulter|Bilder har ingen virkning|Da samler man inn mindre # Tenk på hvordan du selv ville blitt vist fram. De som rammes, løser også mye selv.
+`,
+  P: `
+1 # Verden produserer nok mat til alle. # Sult skyldes bare at det dyrkes for lite mat.
+1 # Mattrygghet og matsikkerhet er to ulike ting. # Mattrygghet og matsikkerhet betyr det samme.
+2 # Krig er hovedårsaken til de verste sultkrisene. # De fleste sultkriser skyldes at folk ikke kan lage mat.
+2 # Man kan være mett og likevel mangle næring. # Er man mett, har man fått alt kroppen trenger.
+3 # Et prishopp rammer dem med lite penger hardest. # Et prishopp rammer alle like hardt.
+3 # Penger kan være god nødhjelp når butikkene har mat. # Nødhjelp må alltid være sekker med mat.
+4 # Mange ulike vekster gir tryggere mat. # Det er tryggest å satse alt på én vekst.
+`,
+  B: `
+1 # matsikkerhet # nok, trygg og næringsrik mat til alle, hele tiden
+1 # mattrygghet # at maten ikke gjør oss syke
+1 # avling # det som høstes av en åker
+2 # nødhjelp # rask hjelp i en krise
+2 # tilgang # at folk får tak i maten og har råd til den
+2 # stabilitet # at det varer, også i dårlige år
+3 # underernæring # kroppen får for lite av det den trenger
+3 # selvforsyning # hvor mye av maten et land lager selv
+3 # bistand # støtte til utvikling i andre land
+4 # skjult sult # nok energi, men for lite vitaminer og mineraler
+`,
+  K: `
+2 # Hvordan kan krig føre til sult? # Krigen kommer til området|Bøndene må flykte|Ingen sår eller høster|Det blir lite mat, og prisen stiger|Mange har ikke råd til å spise nok # Kjeden kan brytes flere steder, for eksempel med trygge veier for nødhjelp.
+4 # En tørke rammer. Hva hjelper først, og hva hjelper senere? # Vann og mat til dem som trenger det nå|Frø til neste såtid|Brønner og vanning|Lager og forsikring mot dårlige år # Fra å redde liv til å bygge trygghet.
+`,
+  Y: `
+1 # Omtrent [7,8|50|0,1] % av verdens befolkning [sultet|kokte mat|var bønder] i 2025.
+2 # Mattrygghet betyr at maten ikke gjør oss [syke|mette|glade]. Matsikkerhet betyr at alle har [nok|dyr|norsk] mat.
+3 # Bruker en familie mye av inntekten på [mat|klær|musikk], blir de hardt rammet når prisene [stiger|synker|er like].
+4 # Nødhjelp redder liv [nå|om ti år|bare i Norge], mens skoler, vanning og fred virker [over tid|samme dag|aldri].
+5 # Flere ulike [vekster|butikker|gjerder] på åkeren gjør at ikke alt går tapt når én [svikter|vokser|selges].
+`,
+  S: [
+    { n: [1, 5], sp: "Hvilken søyle svikter?", k: ["Nok mat", "Råd til mat", "Trygg mat"], hint: "Finnes maten? Har folk penger? Kan de spise den uten å bli syke?", t: `
+0 # Flommen tok hele avlingen
+0 # Skipet med korn ble stoppet
+0 # Gresshopper spiste åkeren
+1 # Butikken er full, men lønna er borte
+1 # Prisen på mel er doblet
+1 # Familien må velge mellom medisin og mat
+2 # Brønnen er forurenset
+2 # Kornet har fått mugg på lageret
+2 # Det finnes ikke ved til å koke maten` },
+    { n: [2, 5], sp: "Virker tiltaket raskt eller over lang tid?", k: ["Raskt", "Over lang tid"], t: `
+0 # Dele ut ferdige matpakker
+0 # Kjøre rent vann med tankbil
+0 # Gi penger til mat denne uka
+1 # Bygge vei til markedet
+1 # Lære bort nye måter å dyrke på
+1 # Plante trær som holder på jorda
+1 # Gi flere barn skolegang
+1 # Bygge kornlager` }
+  ],
+  I: [
+    { b: "matsikkerhet", n: [1, 5], sp: "Hva står den merkede søylen for?", finn: "Trykk på søylen for", d: `
+1 # nok # nok mat # betyr at maten finnes
+1 # raad # råd til mat # handler om inntekt og priser
+2 # trygg # trygg mat # handler om rent vann og hygiene
+2 # stabil # mat hele tiden # betyr at det varer, også i dårlige år` }
+  ],
+  X: [
+    [1, 1, 5, sulttall],
+    [1.2, 1, 5, prisokning]
+  ]
+});
+
+/* ============================== MIDTØSTEN OG NORD-AFRIKA ============================== */
+const MOLAND = [["MA", "Marokko", "tagine og couscous", "Helt vest i Nord-Afrika, nærmest Spania."], ["TN", "Tunisia", "harissa og shakshuka", "Et lite land i Nord-Afrika, rett sør for Italia."], ["EG", "Egypt", "falafel av favabønner", "Der Nilen renner ut i Middelhavet, nordøst i Afrika."], ["TR", "Tyrkia", "baklava og lang frokost med mange småretter", "Mellom Middelhavet og Svartehavet."], ["IR", "Iran", "ris med safran og granateple", "Øst for Irak, med kyst mot Persiabukta."], ["LB", "Libanon", "tabbouleh og meze", "Et lite land ved Middelhavet, nord for Israel."]];
+const RETTMO = [["hummus", "Hummus", "kikerter, tahini, sitron og hvitløk"], ["falafel", "Falafel", "malte bønner eller kikerter som stekes i olje"], ["shakshuka", "Shakshuka", "egg som stivner i krydret tomatsaus"], ["couscous", "Couscous", "små dampede korn av hvetegryn"]];
+Object.assign(FIG, {
+  i9kart: () => F.kart("midtosten", { farg: { TR: "gul", IR: "oransje", LB: "rod", EG: "gronn" }, navn: ["TR", "IR", "EG"], alt: "Kart over Midtøsten der Tyrkia, Iran, Egypt og Libanon er farget" }),
+  i9kart2: () => F.kart("afrika", { farg: { MA: "rod", DZ: "gul", TN: "oransje", LY: "gronn", EG: "bla" }, navn: ["MA", "DZ", "LY", "EG"], alt: "Kart over Afrika der de fem landene langs nordkysten er farget" }),
+  i9retter: () => rad(RETTMO.map(([k, n]) => [F.rett(k), n]), 120),
+  i9smak: () => F.tabell([["Smaksgiver", "Smaker", "Prøv i"], ["sumak", "surt og friskt", "salat"], ["tahini", "nøtteaktig", "hummus, dressing"], ["harissa", "sterkt og røkt", "suppe, egg"], ["spisskummen", "varmt og jordaktig", "falafel, gryter"], ["mynte", "kjølig", "te, yoghurt"]]),
+  i9meze: () => F.tabell([["Meze til 6", "Passer uten"], ["hummus og pita", "melk og egg"], ["tabbouleh", "melk og egg"], ["yoghurt med agurk", "gluten og egg"], ["oliven og dadler", "gluten, melk og egg"]]),
+  i9merke: () => F.vare({ navn: "Hummus", ingr: "KIKERTER 60 %, vann, rapsolje, tahini av SESAMFRØ, sitronsaft, salt, hvitløk", allergener: ["sesam"] })
+});
+const mezeregn = r => { const o = r.av([["hummus", 2, "bokser kikerter", 4], ["linsesuppe", 4, "dl røde linser", 4], ["shakshuka", 8, "egg", 4], ["chapati til å dyppe med", 8, "brød", 4]]), til = r.av([6, 8, 10, 12, 20]), s = o[1] * til / 4; return regn1(`${stor1(o[0])} til 4 trenger **${o[1]} ${o[2]}**. Hvor mye trengs til **${til}** gjester?`, s, o[2], `Per person: $${o[1]}:4=${tall(o[1] / 4)}$. $${tall(o[1] / 4)}\\cdot${til}=${tall(s)}$ ${o[2]}.`, { hint: "Finn mengden til én person først." }); };
+const mopris = (r, n) => { const b = r.av([9, 12, 15]), t = r.av([6, 8, 10]), a = r.av([5, 7, 9]), sum = 2 * b + t + a, k = r.av([25, 30, 35]), g = 700; return n < 4 ? regn1(`Hjemmelaget hummus: 2 bokser kikerter à **${b} kr**, tahini for **${t} kr** og sitron, hvitløk og olje for **${a} kr**. Hva koster hele porsjonen? (Tenkte priser.)`, sum, "kr", `$2\\cdot${b}+${t}+${a}=${sum}$ kr.`, { hint: "Husk at det er to bokser." }) : regn1(`Hjemmelaget hummus koster **${sum} kr** for **${g} g**. Et beger på 200 g i butikken koster **${k} kr**. Hvor mange kroner **per kilo** er begeret dyrere? Rund av til hele kroner. (Tenkte priser.)`, Math.round(k * 5 - sum / g * 1000), "kr", `Butikk: $${k}\\cdot5=${k * 5}$ kr per kg. Hjemme: $${sum}:0,7\\approx${tall(rund(sum / .7, 1))}$ kr per kg. Forskjell: ca. ${Math.round(k * 5 - sum / g * 1000)} kr.`, { tol: 1, hint: "Gjør begge om til kroner per kilo. 1 kg er fem beger på 200 g." }); };
+lag({
+  id: "mh9-midtosten", kap: "Kjøkken på reise", navn: "Midtøsten og Nord-Afrika", ikon: "🧆", om: "Kikerter, krydder, flatbrød og bord fulle av småretter.",
+  forklar: () => [
+    { t: "Mange av rettene i dette kapittelet har du kanskje smakt: hummus, falafel, couscous, shakshuka. De kommer fra et område som strekker seg fra Marokko i vest til Iran i øst. Her begynte mennesker å dyrke hvete for over 10 000 år siden.", f: figur("i9retter") },
+    { t: "Området har mange land, språk og religioner. Derfor finnes det ikke ett «arabisk kjøkken». Folk i Tyrkia og Iran er for eksempel stort sett ikke arabere. Men klima, handel og historie har gitt felles råvarer: hvete, kikerter, linser, oliven, yoghurt, lam og mange krydder.", f: figur("i9kart") },
+    { t: "**Meze** er mange små retter som deles. Man river av brød og dypper. Det passer mange gjester med ulike behov, for hver tar det som passer. I Tyrkia, Libanon og flere andre land er slike bord vanlige.", f: figur("i9meze") },
+    { t: "**Nord-Afrika:** Couscous er små korn av hvetegryn som dampes over en gryte, så de tar smak av krafta. **Tagine** er både leirgryta og retten. Det kjegleformede lokket samler dampen, så den renner tilbake og holder kjøttet saftig. I Tunisia er **harissa**, en krydderpasta av chili, på nesten alle bord.", f: figur("i9kart2") },
+    { t: "**Samme rett, flere hjem.** Falafel lages av favabønner i Egypt og oftest av kikerter i Libanon, Syria og Israel. Shakshuka knyttes oftest til Tunisia og ble kjent i flere land da folk flyttet. Flere land kaller hummus sin egen. Det er lov å være uenige og likevel dele fatet." },
+    { t: "**Smaken bygges med syre, urter og krydder**, mer enn med salt. Sitron og sumak gir friskhet, tahini gir fylde, spisskummen gir varme. Bytter du halve saltmengden med sitron, savner du den nesten ikke.", f: figur("i9smak") },
+    { t: "**Hensyn:** Mange muslimer og jøder spiser ikke svinekjøtt, og mange spør etter halal eller kosher. Mye av maten her er uten kjøtt fra før. Husk at tahini er **sesam**, et av de 14 allergenene som skal merkes, og at couscous, bulgur og pita har gluten.", f: figur("i9merke") },
+    { t: "**Lag shakshuka.** Den er billig, mettende og klar på en halvtime. Hemmeligheten er å la sausen koke inn før du slår i eggene.", f: F.oppskrift({ tittel: "Shakshuka", porsjoner: 4, tid: "30 min", bilde: F.rett("shakshuka"), ting: [[2, "ss", "olje"], [1, "", "løk"], [1, "", "rød paprika"], [2, "fedd", "hvitløk"], [2, "ts", "spisskummen"], [2, "ts", "paprikapulver"], [2, "bokser", "hakkede tomater (400 g)"], [0.5, "ts", "salt"], [8, "", "egg"], [1, "potte", "persille"]], utstyr: ["stor stekepanne med lokk", "kniv og skjærefjøl"], steg: ["Hakk løk og paprika. Fres dem myke i olja på middels varme, ca. 8 minutter.", "Ha i finhakket hvitløk og krydder. Rør i 1 minutt, til det dufter.", "Hell i tomatene og saltet. La det boble uten lokk i 10 minutter, til sausen er tykk.", "Lag åtte groper med en skje, og knekk ett egg i hver.", "Legg på lokk og skru ned. Vent 5–8 minutter, til hviten er stiv.", "Strø over persille, og server med brød."], tips: "Uten egg: Bruk 2 bokser kikerter eller hvite bønner i stedet. Uten gluten: Server med ris eller glutenfritt brød." }) }
+  ],
+  Q: `
+1 # Hva er hummus laget av? # Kikerter # Erter og rømme|Potetmos med olje|Malt lammekjøtt # I tillegg har den tahini, sitron, hvitløk og olje.
+1 # Hva er **tahini**? # Pasta av sesamfrø # Tørket og malt oksekjøtt|En type flatbrød|En søt drikk av dadler # Tahini gir hummus fylde. Den må unngås av folk med sesamallergi.
+1 # Hva er **couscous**? # Små korn av hvetegryn # En type ris fra Marokko|Malte og ristede kikerter|Frø fra en palme # Den dampes og spises ofte med gryterett. Den har gluten.
+1 # Hva er **meze**? # Mange småretter som deles # Den siste retten i et selskap|En stor gryte med lam|En søt kake med nøtter # Det er vanlig i blant annet Tyrkia og Libanon.
+1 # Hva er **falafel**? # Stekte kuler av bønner eller kikerter # Kjøttboller av kylling og lam|Små baguetter med ost|En suppe av tomater # De er sprø utenpå og grønne av urter inni.
+1 # Hva er hovedråvarene i shakshuka? # Egg og tomat # Ris og melk med kanel|Fisk og poteter|Lam og plommer # Eggene stivner i den varme sausen.
+1 # Hvilken frukt vokser på palmer og er vanlig i området? # Dadler # Epler og pærer|Bringebær|Plommer # Folk har dyrket dadler i over 5000 år.
+1 # Hva brukes ofte til å plukke opp maten med ved et mezebord? # Flatbrød # Spisepinner av bambus|En liten sleiv|Salatblader av jern # Et stykke pita eller annet flatbrød er både tallerken og skje.
+2 # Hva er en **tagine**? # Både leirgryta og retten i den # En stekeovn av leire i bakken|Et krydder fra Iran|En type pannekake # Det høye lokket samler dampen.
+2 # Hva er **harissa**? # Krydderpasta av chili # En myk ost av geitemelk|Søt sirup til kaker|Tørkede sitronskall # Den er særlig knyttet til Tunisia.
+2 # Hvilken smak gir **sumak**? # Syrlig # Søt som honning|Bitter som kaffe|Salt som sjøvann # Sumak er tørkede, malte bær med en friskhet i slekt med sitron.
+2 # Hva er **bulgur**? # Knust, forkokt hvete # Små, tørkede bønner|En type yoghurt|Malte dadler # Den brukes blant annet i tabbouleh. Den har gluten.
+2 # Hva er **baklava**? # Butterdeig med nøtter og sirup # Grillet lam på spyd|Suppe av gule linser|Syrlig salat med bulgur # Tynne deiglag, hakkede nøtter og sirup. Mange land har sin egen variant.
+2 # Hvilket allergen skal være uthevet på en pakke hummus? # Sesam # Selleri og sennep|Bløtdyr|Lupin # Tahini er malte sesamfrø.
+2 # Hvilke av disse inneholder gluten? # Couscous|Bulgur|Pita # Hummus|Linser # Couscous og bulgur er hvete, og pita bakes av hvetemel.
+2 # Hvorfor dampes couscous ofte over gryteretten? # Den tar smak av dampen # Da blir den grønn på farge|Da mister den alt gluten|Da trenger man ikke gryte # Kornene sveller i den varme dampen og blir luftige.
+3 # Hvilken rett på mezebordet passer for en som ikke tåler **gluten**? # Yoghurt med agurk # Tabbouleh med bulgur|Hummus servert på pita|Ingen av rettene passer # Tabbouleh har bulgur, og pita er hvetebrød. Oliven og dadler går også fint. # Let etter «gluten» i kolonnen til høyre. # i9meze
+3 # Du vil bruke mindre salt i linsesuppa. Hva fra tabellen hjelper mest? # Sumak # Mer av alt på en gang|Tahini i store mengder|Ingen av dem kan hjelpe # Syre får fram andre smaker, akkurat som salt. # Hva smaker surt og friskt? # i9smak
+3 # Hvilket allergen er uthevet i ingredienslista, og hvorfor? # Sesam, for noen reagerer kraftig # Kikerter, for det er mest av dem|Hvitløk, for den lukter sterkt|Olje, for den er dyr # Loven krever at 14 allergener skal være lette å finne. # Se etter store bokstaver. # i9merke
+3 # Hvorfor er det kjegleformede lokket på en tagine lurt der det er lite vann? # Dampen blir til vann igjen og drypper ned # Lokket suger vann ut av lufta ute|Det gjør at maten ikke trenger varme|Det slipper all dampen raskt ut # Toppen av lokket er kjøligere, så dampen fortetter seg der.
+3 # Shakshukaen ble tynn som suppe. Hva gjorde kokken feil? # Kokte ikke inn sausen # Brukte altfor mange egg|Hadde i for mye paprikapulver|Skrudde ned varmen til slutt # Uten lokk fordamper vannet i tomatene. Vent med eggene til sausen er tykk.
+3 # Hvorfor skal krydderet stekes et minutt i olja? # Smaken løses i fett og varme # Krydderet må miste fargen|Da blir det mindre sterkt|Krydder er giftig når det er rått # Mange smaksstoffer løser seg i fett. Steker du for lenge, blir de bitre.
+3 # Hvorfor passer hummus og flatbrød godt sammen som næring? # Sammen gir de mer komplett protein # Brødet fjerner alt fettet i hummusen|De har nøyaktig samme næring|Hummus har ikke noe protein # Belgvekster og korn utfyller hverandre. Mange kjøkken har funnet ut det for lenge siden.
+4 # Hvorfor er det upresist å snakke om «arabisk mat» i hele området? # Tyrkia og Iran er for eksempel ikke arabiske land # Det finnes ingen arabiske retter i det hele tatt|Alle land spiser helt likt|Arabisk er navnet på et krydder # Tyrkisk og persisk er egne språk og kulturer. Kurdere og amasigher (berbere) er andre folk i området.
+4 # Falafel er ulik i Egypt og Libanon. Hva er den mest sannsynlige grunnen? # Kokker bruker det som dyrkes i nærheten # Én av dem har lest oppskriften feil|Loven bestemmer hva falafel skal være|Kikerter var forbudt i Egypt # Favabønner er gammel hverdagsmat i Egypt.
+4 # Hvorfor er mange retter fra området laget med tørkede bønner, linser og korn? # De tåler lagring i varme # De er de dyreste råvarene|De vokser bare i havet|De trenger kjøleskap # Før kjøleskap var tørking en god måte å ta vare på maten på.
+4 # To land krangler om hvem som «eier» hummus. Hva er en god måte å forstå det på? # Mat er en del av identiteten til folk # Den som vinner, får enerett på retten|Kikerter vokser bare i ett land|Rettens navn avgjør saken # Det er sjelden mulig å bevise hvem som var først. Mange har laget den lenge.
+4 # Hva er riktig om svinekjøtt i området? # Mange lar være å spise det, men ikke alle # Det er den vanligste råvaren i alle land|Ingen har noen gang spist det|Det er forbudt å snakke om # Både islam og jødedom har regler mot svinekjøtt. Mange kristne i området spiser det.
+5 # Du skal lage meze til åtte. Én har sesamallergi. Hva gjør du? # Lager bønnepuré uten tahini # Tar bort sesam fra hummusen med en skje|Lar gjesten spise det andre rundt hummusen|Bruker litt mindre tahini enn vanlig # Hvite bønner, sitron og olje gir en like god dipp. Sjekk også brødet, for det kan ha sesam på.
+5 # En oppskrift på «ekte marokkansk couscous» er ferdig på fem minutter. Hva er sant? # Den bruker forkokt couscous, og det er greit # Den er ulovlig å kalle couscous|Marokkanere spiser aldri couscous|Fem minutter er tradisjonen # Pakkene vi kjøper, er dampet på forhånd. Tradisjonelt dampes den flere ganger, og det tar lang tid.
+5 # Hva bør du endre hvis shakshukaen skal passe for en veganer? # Bytte egg med kikerter # Bytte tomat med rømme og ost|Bruke bare eggehvite|Bytte olja med smør # Kikerter gir protein og metter. Resten av retten er alt vegansk.
+`,
+  P: `
+1 # Hummus er laget av kikerter. # Hummus er laget av poteter.
+1 # Meze er småretter som deles. # Meze er en dessert med nøtter.
+2 # Couscous er laget av hvete. # Couscous er en glutenfri type ris.
+2 # Tahini er malte sesamfrø. # Tahini er en ost uten allergener.
+3 # Krydder får mer smak når det varmes litt i olje. # Krydder bør alltid røres i til slutt i kaldt vann.
+3 # Falafel kan lages av både favabønner og kikerter. # Det finnes bare én riktig falafel.
+4 # Tyrkia og Iran er ikke arabiske land. # Alle i Midtøsten er arabere.
+5 # Syre kan erstatte noe av saltet. # Uten mye salt smaker maten alltid ingenting.
+`,
+  B: `
+1 # hummus # dipp av kikerter, sesam, sitron og hvitløk
+1 # falafel # stekte kuler av bønner eller kikerter
+1 # meze # mange småretter som deles
+2 # tagine # leirgryte med kjegleformet lokk
+2 # tahini # pasta av malte sesamfrø
+2 # harissa # sterk krydderpasta av chili
+2 # bulgur # knust hvete som er forkokt
+3 # sumak # syrlig krydder av tørkede bær
+3 # tabbouleh # salat med mye persille, bulgur og sitron
+3 # halal # tillatt etter reglene i islam
+4 # kosher # tillatt etter matreglene i jødedommen
+`,
+  K: `
+2 # Hvordan lager du shakshuka? # Fres løk og paprika mykt|Varm krydderet i ett minutt|Kok inn tomatsausen|Knekk eggene i groper|Legg på lokk til hviten er stiv # Eggene skal i til slutt, ellers blir de harde før sausen er ferdig.
+3 # Hvordan lager du falafel? # Bløtlegg kikertene over natta|Mal dem med urter og krydder|Form små kuler|Stek dem gylne|Server i pita med salat # Bruk bløtlagte kikerter, ikke kokte. Da holder kulene bedre sammen.
+`,
+  Y: `
+1 # Hummus lages av [kikerter|poteter|ris] og [tahini|rømme|sirup].
+2 # Couscous er laget av [hvete|mais|linser] og har derfor [gluten|laktose|sesam].
+3 # Lokket på en tagine samler [dampen|røyken|støvet], så den renner tilbake og holder maten [saftig|tørr|kald].
+4 # Falafel lages av favabønner i [Egypt|Norge|Japan] og oftest av [kikerter|poteter|nøtter] i Libanon.
+5 # Skal du bruke mindre salt, kan du legge til noe [surt|søtt|varmt], som [sitron|sukker|olje].
+`,
+  S: [
+    { n: [1, 5], sp: "Hva er basen i maten?", k: ["Korn", "Belgvekster", "Frukt eller frø"], t: `
+0 # Couscous
+0 # Bulgur
+0 # Pita
+1 # Hummus
+1 # Falafel
+1 # Linsesuppe
+2 # Dadler
+2 # Granateple
+2 # Tahini
+2 # Oliven` },
+    { n: [2, 5], sp: "Kan en som ikke tåler gluten, spise dette?", k: ["Ja", "Nei"], hint: "Gluten finnes i hvete, rug og bygg.", t: `
+0 # Hummus uten brød
+0 # Ris med safran
+0 # Dadler
+0 # Granateple
+0 # Shakshuka uten brød
+1 # Couscous
+1 # Tabbouleh med bulgur
+1 # Pita
+1 # Baklava # Deiglagene er av hvetemel.` }
+  ],
+  X: [
+    [1.3, 1, 5, (r, n) => { const [k, navn, mat, h] = r.av(MOLAND), kart = r.sjanse(.5) || !["MA", "TN", "EG"].includes(k) ? (["MA", "TN"].includes(k) ? "afrika" : "midtosten") : "afrika"; return { type: "kart", kart, sp: n < 4 ? `Trykk på **${navn}**, der mange lager ${mat}.` : `Hvor lager mange ${mat}? Trykk på landet: **${navn}**.`, svar: k, losning: h, hint: h }; }],
+    [1, 1, 3, r => { const L = r.trekk(RETTMO, 4), x = L[0]; return { type: "valg", sp: "Hvilken rett er dette?", fig: `<div style="max-width:200px;margin:auto">${F.rett(x[0])}</div>`, svar: x[1], feil: L.slice(1).map(y => y[1]), losning: `${x[1]}: ${x[2]}.`, hint: "Se etter råvarene du kjenner igjen." }; }],
+    [1, 2, 5, mezeregn],
+    [.8, 3, 5, mopris]
+  ],
+  rask: `
+Dipp av kikerter # hummus # pesto|rømme|guacamole
+Mange småretter # meze # buffé|dessert|lunsj
+Pasta av sesam # tahini # harissa|pesto|sennep
+Leirgryte med lokk # tagine # wok|tandoor|steinovn
+Sterk chilipasta # harissa # tahini|sumak|labneh
+Små korn av hvete # couscous # ris|quinoa|linser
+Syrlig krydder # sumak # kanel|vanilje|nellik
+Kake med nøtter # baklava # falafel|bulgur|pita
+Egg i tomatsaus # shakshuka # tabbouleh|hummus|couscous
+Frukt fra palme # daddel # plomme|eple|rips
+`
+});
+
+/* ============================== AMERIKA OG AFRIKA SØR FOR SAHARA ============================== */
+const FRAAM = ["mais", "potet", "tomat", "chili", "kakao", "peanott", "squash", "paprika", "sotpotet", "avokado", "ananas"], FRAAN = ["havregryn", "ris", "gulrot", "hodekal", "eple", "banan", "melk", "vannmelon", "drue"];
+const VNAVN = { mais: "mais", potet: "potet", tomat: "tomat", chili: "chili", kakao: "kakao", peanott: "peanøtt", squash: "squash", paprika: "paprika", sotpotet: "søtpotet", avokado: "avokado", ananas: "ananas", havregryn: "havre", ris: "ris", gulrot: "gulrot", hodekal: "hodekål", eple: "eple", banan: "banan", melk: "kumelk", vannmelon: "vannmelon", drue: "druer" };
+const AMLAND = [["MX", "Mexico", "nordamerika", "tortilla av mais og mole", "Rett sør for USA."], ["PE", "Peru", "soramerika", "ceviche og mange hundre typer poteter", "Vest i Sør-Amerika, ved Stillehavet."], ["BR", "Brasil", "soramerika", "feijoada, en gryte med svarte bønner", "Det største landet i Sør-Amerika."], ["ET", "Etiopia", "afrika", "injera av teff", "Øst i Afrika, på Afrikas horn."], ["NG", "Nigeria", "afrika", "jollofris", "Ved Guineabukta i Vest-Afrika."], ["SN", "Senegal", "afrika", "ris med fisk, tomat og grønnsaker", "Helt vest i Afrika, ved Atlanterhavet."], ["KE", "Kenya", "afrika", "ugali, fast grøt av maismel", "Øst i Afrika, ved ekvator."]];
+Object.assign(FIG, {
+  n9bytte: () => F.tabell([["Fra Amerika", "Til Amerika"], ["mais og poteter", "hvete og ris"], ["tomat og chili", "sukkerrør og kaffe"], ["kakao og vanilje", "kyr, griser og høner"], ["bønner og peanøtter", "bananer og okra"]]),
+  n9tom: () => F.tidslinje([[1492, "Columbus når Amerika"], [1550, "Tomaten er kjent i Italia"], [1750, "Poteten kommer til Norge"], [1965, "Taco til Stavanger"]]),
+  n9retter: () => rad([[F.rett("jollofris"), "Jollof"], [F.rett("injera"), "Injera"], [F.rett("taco"), "Taco"]], 120),
+  n9stivelse: () => F.tabell([["Basismat", "Der den er vanlig"], ["mais", "Mexico, Øst-Afrika"], ["kassava", "Brasil, Vest- og Mellom-Afrika"], ["teff", "Etiopia, Eritrea"], ["ris", "Vest-Afrika, Brasil"], ["quinoa", "Andesfjellene"]]),
+  n9kilde: () => F.kilde("Mormor sa alltid at jollof uten litt svidd bunn ikke er jollof. Kusina mi i Ghana er uenig om alt annet: risen, krydderet og hvem som lager den best. Vi krangler hver jul, og så spiser vi opp hele gryta.", { slag: "intervju", hvem: "Chidi, 15 år (tenkt person)", tenkt: true })
+});
+lag({
+  id: "mh9-amerika", kap: "Kjøkken på reise", navn: "Amerika og Afrika", ikon: "🌽", om: "Mais, chili, jollof og injera, og plantene som forandret verden.",
+  forklar: () => [
+    { t: "Tenk deg italiensk mat uten tomat, norsk mat uten poteter og sjokolade som ingen har hørt om. Slik var Europa før 1492. Tomat, potet, mais, chili og kakao kommer alle fra **Amerika**, der folk hadde dyrket dem i tusenvis av år.", f: figur("n9bytte") },
+    { t: "Plantene reiste begge veier over havet. Men det gjorde også sykdommer, krig og **slavehandel**. Millioner av afrikanere ble tvunget over Atlanterhavet. De tok med kunnskap om blant annet ris, okra og bønner, og den lever i maten i Brasil, Karibia og USA i dag." },
+    { t: "**Mexico:** Mais kokes i vann med kalk. Det kalles **nixtamalisering**. Skallet løsner, deigen holder sammen, og kroppen får tak i vitamin B3. Folk fant på dette lenge før noen visste hva et vitamin er. Følg veien fra korn til taco.", f: F.bilde("tortillasteg", { utforsk: true }) },
+    { t: "**Sør-Amerika:** I Peru lages **ceviche**: fisk i limesaft. Syren gjør proteinet hvitt og fast, omtrent som varme gjør. Men den dreper ikke alle bakterier og parasitter, så fisken må være helt fersk og ha vært frossen. I Brasil er **feijoada**, svarte bønner med svinekjøtt og ris, en rett mange samles om." },
+    { t: "**Afrika er 54 land**, ikke ett kjøkken. I Etiopia og Eritrea spiser mange **injera**, et surt flatbrød av kornet teff som gjærer i flere dager. I Øst-Afrika trilles **ugali**, fast maisgrøt, til kuler. I Vest-Afrika diskuteres det høylytt hvem som lager best **jollofris**.", f: figur("n9retter") },
+    { t: "**Basismat** er det som metter mest og er billigst. Den er ulik fra sted til sted, men har samme jobb som potet og brød hos oss. **Kassava** er en rot som må skrelles og kokes godt, for rå kassava kan være giftig. De som dyrker den, vet hvordan.", f: figur("n9stivelse") },
+    { t: "Mat er også stolthet og vennskapelig krangling. Når du lager en rett fra et annet sted: Finn ut hva den heter, hvem som lager den, og hvordan den spises. Endrer du noe, så si det.", f: figur("n9kilde") },
+    { t: "**Lag jollofris.** Alt kokes i én gryte, så risen suger til seg tomatsmaken.", f: F.oppskrift({ tittel: "Jollofris", porsjoner: 4, tid: "50 min", bilde: F.rett("jollofris"), ting: [[1, "boks", "hakkede tomater (400 g)"], [1, "", "rød paprika"], [0.5, "", "rød chili"], [1, "", "løk"], [2, "fedd", "hvitløk"], [3, "ss", "olje"], [2, "ss", "tomatpuré"], [1, "ts", "timian"], [1, "ts", "karri"], [3, "dl", "langkornet ris"], [4, "dl", "grønnsakskraft"], [0.5, "ts", "salt"]], utstyr: ["stavmikser", "kasserolle med lokk"], steg: ["Kjør tomater, paprika og chili til en glatt saus. Vask hendene etter chilien.", "Fres hakket løk i olja i 5 minutter. Ha i hvitløk, tomatpuré, timian og karri, og stek i 2 minutter.", "Hell i sausen, og la den koke uten lokk i 10 minutter.", "Skyll risen, og rør den inn sammen med kraft og salt.", "Kok opp, legg på lokk og skru ned til lav varme. La det stå i 25 minutter uten å røre.", "Ta av varmen, vent 5 minutter, og luft risen med en gaffel."], tips: "Lar du bunnen få litt farge til slutt, får risen en røkt smak mange setter høyt. Server med kylling, fisk eller stekte bønner. Uten chili er den mild." }) }
+  ],
+  Q: `
+1 # Hvilken verdensdel kommer poteten fra? # Sør-Amerika # Europa, trolig Irland|Asia, nær Kina|Oseania # Folk i Andesfjellene har dyrket den i tusenvis av år.
+1 # Hva lages tradisjonelle tortillaer i Mexico av? # Mais # Hvete og gjær|Poteter og melk|Malte bønner # I dag finnes også mange av hvetemel.
+1 # Hva er **injera**? # Surt flatbrød av teff # Søt kake med kokos|Sterk saus av chili|En gryte av tre # Det er vanlig i Etiopia og Eritrea. Biter av brødet brukes til å plukke opp maten.
+1 # Hva er **jollof**? # Ris kokt i tomat og krydder # En suppe av fisk og melk|Stekte bananer med sukker|Flatbrød av mais # Mange land i Vest-Afrika har sin utgave.
+1 # Hvilke av disse kommer opprinnelig fra Amerika? # Tomat|Kakao|Mais # Ris|Gulrot # Ris kommer fra Asia og Afrika, og gulrota fra området rundt dagens Afghanistan.
+1 # Hva er **ugali**? # Fast grøt av maismel # En stor krydret pølse|En drikk av kakao|Tørket fisk på pinne # Den er vanlig i Øst-Afrika og trilles til kuler med hånda.
+1 # Hvor mange land er det i Afrika? # 54 # 1|7|208 # Derfor bør man si hvilket land eller område en rett kommer fra.
+2 # Hva skjer når mais kokes med kalk? # Vitamin B3 blir tilgjengelig # Maisen mister all smaken sin|Maisen blir til sukker|Alt vannet forsvinner # Det heter nixtamalisering. Deigen holder også bedre sammen.
+2 # Hva gjør limesaften med fisken i ceviche? # Gjør proteinet hvitt og fast # Koker den ved 100 grader|Dreper alle bakterier og parasitter|Fjerner alt protein # Syre endrer proteinet, men gjør ikke fisken like trygg som varme.
+2 # Hva er **teff**? # Et lite korn # En type gjæret melk|Et krydder av bark|En fisk fra Nilen # Teff er naturlig glutenfritt og har mye jern.
+2 # Hva er hovedråvaren i brasiliansk **feijoada**? # Svarte bønner # Hvite poteter og løk|Fersk tunfisk|Grønne bananer # Den serveres ofte med ris, grønnkål og appelsin.
+2 # Hvorfor må kassava skrelles og tilberedes riktig? # Den kan være giftig rå # Den er for søt når den er rå|Skallet er for dyrt|Den mister ellers fargen # Rota inneholder stoffer som kan danne blåsyre. Riktig behandling fjerner dem.
+2 # Hvilken grønnsak fra Afrika tykner gryteretter i Louisiana og Brasil? # Okra # Hodekål og purre|Poteter|Rødbeter # Kunnskapen om okra kom til Amerika med afrikanere som ble ført dit som slaver.
+2 # Hva er **basismat**? # Det som metter mest i hverdagen # Mat man bare spiser til fest|Maten med høyest pris|Mat uten karbohydrater # Ris, mais, brød, poteter og kassava er basismat ulike steder.
+3 # Hvilken vei gikk hveten og kyrne etter 1492? # Til Amerika # Fra Amerika til Europa|De fantes begge steder fra før|Fra Amerika til Afrika # Før det fantes verken kuer, griser eller hvete i Amerika. # Se hvilken kolonne de står i. # n9bytte
+3 # Hvilken basismat er vanlig i **både** Mexico og Øst-Afrika? # Mais # Teff og quinoa|Ris og hvete|Kassava # Mais kom til Afrika fra Amerika på 1500-tallet og ble svært viktig. # Les kolonnen til høyre. # n9stivelse
+3 # Hva mener Chidi egentlig med intervjuet? # Retten samler familien, selv når de er uenige # Ghana bør slutte å lage jollof|Svidd mat er alltid best|Familien hans er uvenner # «Vi krangler hver jul, og så spiser vi opp hele gryta.» # Hva gjør de etter krangelen? # n9kilde
+3 # Jollofrisen ble grøtete. Hva er mest sannsynlig? # Det ble rørt mye i den # Den kokte med lokk på hele tida|Det var for lite tomatsaus|Risen ble skylt først # Røring sliter stivelse av kornene. Langkornet ris, skylling og ro gir løs ris.
+3 # Hvorfor er sur, gjæret injera-deig smart i et land uten kjøleskap overalt? # Syre bremser skadelige bakterier # Den trenger ikke å stekes etterpå|Den blir aldri mugne|Bakterier finnes bare i melk # Gjæringen gir også smak og de små hullene som suger opp sausen.
+3 # Hvorfor er bønner og mais en god kombinasjon? # Proteinene utfyller hverandre # Begge er fulle av vitamin C|Maisen fjerner bønnesmaken|Bønner gjør maisen glutenfri # Mange folk i Amerika har dyrket mais, bønner og squash på samme åker i tusenvis av år.
+3 # Hvorfor er det rart å si «den italienske tomaten har alltid vært der»? # Den kom fra Amerika etter 1492 # Tomater vokser ikke i Italia|Italia fantes ikke før tomaten|Tomaten kom fra Norge # Det tok lang tid før den ble vanlig mat. Mange trodde først at den var giftig.
+4 # Hvorfor fikk mange fattige i Europa mangelsykdom da de levde av mais? # De kjente ikke til koking med kalk # Maisen i Europa var en annen plante|De spiste for mye frukt til|Mais er giftig for europeere # Plantene ble tatt med, men ikke kunnskapen. Sykdommen heter pellagra og skyldes mangel på vitamin B3.
+4 # Hva viser historien om okra og ris i Amerika? # Slavegjorte afrikanere hadde verdifull kunnskap # Mat reiser alltid på en fredelig måte|Afrikansk mat fantes ikke før 1900|Ris vokser bare i Europa # Mange retter i dag bygger på kunnskap fra folk som aldri fikk æren.
+4 # Hvorfor er overskriften «Afrikansk mat» for vid? # Den dekker 54 land og mange hundre folk # Ingen i Afrika lager mat hjemme|Afrika har bare én rett|Overskrifter skal alltid ha tall # «Mat fra Etiopia» eller «Vest-Afrika» er mer presist. Tenk om noen skrev «Europeisk mat» om lutefisk.
+4 # Hva er forskjellen på ceviche og stekt fisk når det gjelder mattrygghet? # Syre dreper ikke alt, varme gjør # De er helt like trygge|Stekt fisk er farligst|Ceviche varmes til 75 grader # Derfor brukes helt fersk fisk som har vært frossen mot parasitter.
+4 # Quinoa ble plutselig populær i rike land. Hva kan skje i Andes, der den dyrkes? # Både høyere inntekt og dyrere mat lokalt # Ingenting, for handel påvirker ingen|Alle bønder slutter å dyrke|Quinoaen mister næringen # Høy etterspørsel kan gi bønder mer betalt. Samtidig kan det bli dyrere for dem som kjøper den til hverdags.
+5 # Du lager «jollof» med bulgur og ost. Hva er mest respektfullt når du serverer? # Si at den er inspirert av jollof # Si at dette er den ekte oppskriften|Si at originalen er dårligere|La være å si noe om retten # Alle får lov til å eksperimentere. Å være ærlig om hva du har endret, viser respekt.
+5 # Klassen skal lage «mat fra Amerika før 1492». Hvilken meny er mulig? # Maistortilla, bønner, tomat og chili # Maistortilla med ost og kylling|Hvetebrød med tomat og løk|Ris med svarte bønner og biff # Ost, høner, hvete, ris og storfe kom først senere. Kalkun fantes, så den kunne vært med.
+5 # Uten chili ville mange kjøkken sett annerledes ut. Hvilken påstand er riktig? # Chili kom til Asia og Afrika etter 1492 # Chili har alltid vokst i India|Chili ble funnet opp i Ungarn|Chili brukes bare i Mexico # Portugisiske sjøfolk tok den med østover på 1500-tallet, og den ble raskt populær.
+`,
+  P: `
+1 # Poteten kommer fra Sør-Amerika. # Poteten har alltid vokst i Norge.
+1 # Afrika har 54 land med mange kjøkken. # Afrika er ett land med én matkultur.
+2 # Syre i ceviche gjør ikke fisken like trygg som varme. # Limesaft koker fisken, så alle bakterier dør.
+2 # Mais kokt med kalk gir mer nyttig vitamin B3. # Kalk ødelegger all næring i maisen.
+3 # Tomaten kom til Italia fra Amerika. # Tomaten er opprinnelig italiensk.
+4 # Afrikanere som ble slaver, tok med seg kunnskap om mat. # Bare europeere brakte matkunnskap til Amerika.
+4 # Chili kom til Asia først etter 1492. # Chili stammer fra India.
+`,
+  B: `
+1 # tortilla # tynt, rundt brød av mais eller hvete
+1 # injera # surt, porete flatbrød av teff
+1 # jollof # ris kokt i krydret tomatsaus
+2 # nixtamalisering # å koke mais med kalk
+2 # ceviche # fisk som har ligget i limesaft
+2 # ugali # fast grøt av maismel
+2 # basismat # det som metter mest i hverdagen
+3 # mole # tykk saus fra Mexico med chili og mange krydder
+3 # kassava # stivelsesrik rot som også heter maniok
+3 # feijoada # gryte med svarte bønner fra Brasil
+4 # pellagra # sykdom som skyldes mangel på vitamin B3
+`,
+  K: `
+2 # Hvordan blir mais til tortilla? # Koke maisen med kalk|Male den til deig|Trille baller|Presse dem flate|Steke dem på varm plate # Deigen kalles masa, og stekeplata kalles comal.
+3 # Hvordan lager du jollofris? # Kjør tomat, paprika og chili glatt|Stek løk, tomatpuré og krydder|Kok inn sausen|Rør inn ris og kraft|La den trekke under lokk # Etter at lokket er på, skal du ikke røre.
+`,
+  Y: `
+1 # Tomat, potet og [mais|ris|gulrot] kommer fra [Amerika|Europa|Oseania].
+2 # Injera bakes av kornet [teff|havre|rug], og deigen [gjærer|fryser|koker] i flere dager.
+3 # I ceviche blir fisken fast av [syre|salt|sukker], men den blir ikke like trygg som når den [varmes|skylles|kuttes].
+4 # Europeerne tok med maisen, men ikke [kunnskapen|vannet|jorda] om å koke den med [kalk|salt|melk].
+5 # Endrer du en rett fra et annet sted, er det fint å si at den er [inspirert av|bedre enn|det samme som] originalen.
+`,
+  S: [
+    { n: [1, 5], sp: "Hvor kommer planten opprinnelig fra?", k: ["Amerika", "Andre steder"], antall: 6, hint: "Hva fantes i Europa før 1492?", t: `
+0 # Potet
+0 # Tomat
+0 # Mais
+0 # Kakao
+0 # Chili
+0 # Peanøtt
+0 # Søtpotet
+1 # Ris
+1 # Hvete
+1 # Gulrot
+1 # Banan # Bananer kommer fra Sørøst-Asia.
+1 # Kaffe # Kaffeplanten kommer fra Etiopia.
+1 # Okra` },
+    { n: [2, 5], sp: "Hvor hører retten hjemme?", k: ["Latin-Amerika", "Øst-Afrika", "Vest-Afrika"], t: `
+0 # Ceviche
+0 # Feijoada
+0 # Mole
+0 # Tamales # Maisdeig dampet i maisblad, vanlig til jul i Mexico.
+1 # Injera
+1 # Ugali
+2 # Jollof
+2 # Ris med fisk fra Senegal` }
+  ],
+  I: [
+    { b: "tortillasteg", n: [1, 4], sp: "Hva skjer i steget med spørsmålstegn?", finn: "Trykk på steget der man", d: `
+2 # maiskoke # koker maisen med kalk # får skallet til å løsne og frigjør vitamin B3
+2 # masa # maler maisen til deig # gir en deig som holder sammen
+1 # tortillapresse # presser ballene flate # gjør at alle blir like tynne
+1 # comal # steker på en varm plate # gir brune flekker og smak
+1 # tacofyll # fyller tortillaen # er siste steg før man spiser` }
+  ],
+  X: [
+    [1.3, 1, 5, (r, n) => { const [k, navn, kart, mat, h] = r.av(AMLAND); return { type: "kart", kart, sp: `Mange i **${navn}** lager ${mat}. Trykk på landet.`, svar: k, losning: h, hint: h }; }],
+    [1, 1, 5, (r, n) => { const x = r.av(FRAAM), f = r.trekk(FRAAN, 3); return r.sjanse(.5) ? { type: "valg", sp: "Hvilken av disse kommer opprinnelig fra **Amerika**?", svar: { t: stor1(VNAVN[x]), f: F.mat(x) }, feil: f.map(y => ({ t: stor1(VNAVN[y]), f: F.mat(y) })), losning: `${stor1(VNAVN[x])} ble dyrket i Amerika lenge før 1492.`, hint: "Hva fantes i Europa, Asia eller Afrika fra før?" } : (() => { const y = r.av(FRAAN), g = r.trekk(FRAAM, 3); return { type: "valg", sp: "Hvilken av disse kom **ikke** opprinnelig fra Amerika?", svar: { t: stor1(VNAVN[y]), f: F.mat(y) }, feil: g.map(z => ({ t: stor1(VNAVN[z]), f: F.mat(z) })), losning: `${stor1(og(g.map(z => VNAVN[z])))} kommer fra Amerika. ${stor1(VNAVN[y])} gjør ikke det.`, hint: "Tre av dem ble dyrket i Amerika før 1492." }; })(); }],
+    [.9, 2, 5, skaler([{ navn: "Jollofris", p: 4, ting: [[3, "dl", "ris"], [4, "dl", "kraft"], [2, "ss", "tomatpuré"], [3, "ss", "olje"]] }, { navn: "Bønnetaco", p: 4, ting: [[2, "bokser", "bønner"], [8, "", "tortillaer"], [2, "", "tomater"]] }])]
+  ],
+  rask: `
+Potetens hjemsted # Sør-Amerika # Irland|Norge|Kina
+Flatbrød av teff # injera # pita|naan|lefse
+Ris fra Vest-Afrika # jollof # risotto|paella|sushi
+Fast maisgrøt # ugali # polse|tofu|mole
+Fisk i limesaft # ceviche # sashimi|lutefisk|rakfisk
+Bønnegryte i Brasil # feijoada # ugali|tagine|borsjtsj
+Deig av kokt mais # masa # mole|teff|malt
+Giftig som rå # kassava # gulrot|eple|agurk
+Kakao vokste først i # Amerika # Europa|Australia|Norge
+Saus med chili og kakao # mole # pesto|remulade|sennep
+`
+});
 }
