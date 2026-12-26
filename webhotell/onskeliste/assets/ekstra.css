@@ -19,3 +19,6 @@
 
 /* Skjulte elementer skal være skjult, også når de ellers har display: flex eller grid. */
 [hidden] { display: none !important; }
+
+/* Når butikken ikke slipper oss inn, er det ikke en grønn «ferdig»-melding. */
+.fetch-status.fetch-varsel:not(:empty) { color: inherit; }

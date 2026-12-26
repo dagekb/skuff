@@ -157,6 +157,7 @@
       var url = input.value.trim();
       if (!url || url === last || !/\w\.\w/.test(url)) return;
       last = url;
+      if (status) status.classList.remove('fetch-varsel');
       if (status) status.textContent = 'Henter info fra butikken …';
       var body = new FormData();
       body.set('url', url);
@@ -164,8 +165,15 @@
       fetch(api.getAttribute('data-fetch-info'), { method: 'POST', body: body, credentials: 'same-origin', headers: { Accept: 'application/json' } })
         .then(function (r) { return r.json(); })
         .then(function (d) {
-          if (!d.ok) { if (status) status.textContent = d.error || ''; return; }
           var name = form.querySelector('[name=navn]'), price = form.querySelector('[name=pris]');
+          // Det som ble hentet fra forrige lenke, skal ikke bli stående på en ny vare.
+          if (!d.name && name.dataset.auto) { name.value = ''; delete name.dataset.auto; }
+          if (!d.price && price.dataset.auto) { price.value = ''; delete price.dataset.auto; }
+          if (!d.image && form.querySelector('[name=bilde]').value) {
+            form.querySelector('[name=bilde]').value = '';
+            if (!form.querySelector('[name=bildefil]').files.length) $('.img-preview', form).hidden = true;
+          }
+          if (!d.ok) { if (status) status.textContent = d.error || ''; return; }
           if (d.name && (!name.value || name.dataset.auto)) { name.value = d.name; name.dataset.auto = '1'; }
           if (d.price && (!price.value || price.dataset.auto)) { price.value = d.price; price.dataset.auto = '1'; }
           if (d.image) {
@@ -173,6 +181,18 @@
             var img = $('.img-preview', form);
             img.src = d.image_url;
             img.hidden = false;
+          }
+          if (status && d.melding) {
+            status.classList.add('fetch-varsel');
+            status.textContent = d.melding + ' ';
+            if (d.tips) {
+              var tips = document.createElement('a');
+              tips.href = d.tips.url;
+              tips.target = '_blank';
+              tips.textContent = d.tips.tekst;
+              status.appendChild(tips);
+            }
+            return;
           }
           if (status) status.textContent = 'Fant ' + [d.name ? 'navn' : '', d.price ? 'pris' : '', d.image ? 'bilde' : ''].filter(Boolean).join(', ') + ' ✓';
         })
@@ -235,7 +255,7 @@
           var prev = $('.img-preview', addForm);
           if (prev) prev.hidden = true;
           $$('[data-auto]', addForm).forEach(function (el) { delete el.dataset.auto; });
-          if (status) status.textContent = d.message + ' ✓';
+          if (status) { status.classList.remove('fetch-varsel'); status.textContent = d.message + ' ✓'; }
           li.classList.add('flash-new');
           addForm.querySelector('[name=lenke]').focus();
         })

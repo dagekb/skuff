@@ -75,7 +75,31 @@ function absolutt(string $lenke, string $base): string {
     return $rot . rtrim(dirname($b['path'] ?? '/'), '/') . '/' . $lenke;
 }
 
-// Leser navn, pris og bildeadresse ut av HTML-en til en produktside.
+// Noen butikker svarer med en robotsperre i stedet for varen. Da er tittelen på siden ikke et produktnavn.
+function er_sperretittel(string $navn, string $url): bool {
+    $navn = trim($navn);
+    if (strcasecmp(preg_replace('/^www\./i', '', $navn) ?? '', vert($url)) === 0) return true;
+    return (bool)preg_match('/^(client challenge|just a moment|one moment,? please|(bare )?et øyeblikk|attention required|access (to this page has been )?denied'
+        . '|pardon our interruption|robot check|(bot|human) (verification|challenge|check)|are you (a )?(human|robot)|you have been blocked|sorry, you have been blocked'
+        . '|(vercel )?security (check|checkpoint|verification)\b|verify(ing)? (that )?you|checking your browser|ddos-guard|request (blocked|rejected)'
+        . '|(vent litt|please wait|captcha|forbidden|unauthorized)\s*([|.…!–-]|$)'
+        . '|(error )?(401|403|404|429|50[023])\b[\s:–-]*(forbidden|access|not found|too many|error|service|unauthorized|bad|$))/iu', $navn);
+}
+
+// Lager et navn av selve lenken når butikken ikke slipper oss inn: «…/Rosa-genser-str-38/p/44-5900» blir «Rosa genser str 38».
+function navn_fra_lenke(string $lenke): string {
+    $navn = '';
+    foreach (explode('/', rawurldecode((string)parse_url($lenke, PHP_URL_PATH))) as $del) {
+        if (!mb_check_encoding($del, 'UTF-8') || preg_match('/^[0-9a-f]{8}-[0-9a-f]{4}-/i', $del)) continue;
+        $del = preg_replace('/\.(html?|php|aspx?)$/i', '', $del) ?? '';
+        $del = trim(preg_replace('/[-_+\s]+/u', ' ', $del) ?? '');
+        $del = preg_replace('/(\s+(p|id|art|prod)?\s?\d{5,})+$/i', '', $del) ?? ''; // varenummeret til slutt
+        if (preg_match_all('/\p{L}{2,}/u', $del) >= 2) $navn = $del; // den siste delen med minst to ord er varen, de før er kategorier
+    }
+    return mb_substr(mb_strtoupper(mb_substr($navn, 0, 1)) . mb_substr($navn, 1), 0, 200);
+}
+
+// Leser navn, pris og bildeadresse ut av HTML-en til en produktside. Alt er tomt når siden er en robotsperre.
 function tolk_produktside(string $html, string $url): array {
     $ut = ['name' => '', 'price' => null, 'image' => ''];
     $html = mb_convert_encoding($html, 'UTF-8', 'UTF-8');
@@ -111,8 +135,10 @@ function tolk_produktside(string $html, string $url): array {
             }
         }
     }
+    $vare = $ut['name'] !== ''; // butikken sier selv at dette er en vare
     if ($ut['name'] === '') $ut['name'] = $meta['og:title'] ?? ($meta['twitter:title'] ?? '');
     if ($ut['name'] === '' && preg_match('~<title[^>]*>(.*?)</title>~is', $html, $t)) $ut['name'] = html_entity_decode(strip_tags($t[1]), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+    if ($ut['name'] !== '' && !$vare && er_sperretittel($ut['name'], $url)) return ['name' => '', 'price' => null, 'image' => ''];
     if ($ut['image'] === '') $ut['image'] = $meta['og:image:secure_url'] ?? ($meta['og:image'] ?? ($meta['twitter:image'] ?? ($meta['image'] ?? '')));
     if ($ut['price'] === null) {
         $p = $meta['product:price:amount'] ?? ($meta['og:price:amount'] ?? ($meta['price'] ?? ''));
@@ -195,6 +221,6 @@ function onske_fra_skjema(): array {
     ];
     if ($o['lenke'] !== '' && !preg_match('~^https?://~i', $o['lenke'])) $o['lenke'] = 'https://' . $o['lenke'];
     if ($o['lenke'] !== '' && (!filter_var($o['lenke'], FILTER_VALIDATE_URL) || !preg_match('~^https?://[^/]+\.[^/]+~i', $o['lenke']))) $o['lenke'] = '';
-    if ($o['navn'] === '' && $o['lenke'] !== '') $o['navn'] = vert($o['lenke']);
+    if ($o['navn'] === '' && $o['lenke'] !== '') $o['navn'] = navn_fra_lenke($o['lenke']) ?: vert($o['lenke']);
     return $o;
 }

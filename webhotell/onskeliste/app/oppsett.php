@@ -3,7 +3,7 @@
 declare(strict_types=1);
 defined('OL') or exit;
 
-const V = '1';
+const V = '2';
 
 function logo(): string {
     return '<a class="logo" href="' . e(url()) . '" aria-label="' . e(cfg('navn') . cfg('tld')) . ' – til forsiden"><span class="logo-text">' . e(cfg('navn')) . '<span class="logo-tld">' . e(cfg('tld')) . '</span></span></a>';
