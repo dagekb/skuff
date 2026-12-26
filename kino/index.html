@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <script src="/pinmur.js?v=7"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Barnekino – skuff</title>
-<meta name="description" content="Kino og teater for de minste i Florø og Førde.">
+<title>Kino og teater – skuff</title>
+<meta name="description" content="Kino og teater i Florø og Førde.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#f6f1ea">
 <script src="/tema.js"></script>
@@ -40,6 +40,14 @@
   .tema[aria-pressed="true"] .maane, .tema[aria-pressed="false"] .sol { display: none; }
 
   .valg { display: flex; flex-wrap: wrap; gap: 10px 20px; }
+  .aldersvalg { margin: 0 0 14px; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+  .aldersvalg .valg { align-items: center; gap: 8px 14px; }
+  .aldersvalg .valg > span { font-weight: 650; }
+  .aldersvalg .valg > div { background: var(--bg); }
+  .aldersvalg .valg button { min-width: 42px; padding: 6px 11px; font-variant-numeric: tabular-nums; }
+  .kryss { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 6px; cursor: pointer; }
+  .kryss input { width: 22px; height: 22px; margin: 0; accent-color: var(--accent); }
+  .aldersvalg p { margin: 0; color: var(--muted); font-size: .88rem; }
   .valg > div { display: flex; border: 1px solid var(--line); border-radius: 999px; background: var(--card); padding: 3px; }
   .valg button { font: inherit; font-size: .92rem; min-height: 40px; padding: 6px 15px; border: 0; border-radius: 999px; background: none; color: var(--fg); cursor: pointer; }
   .valg button[aria-pressed="true"] { background: var(--accent); color: var(--paa); font-weight: 600; }
@@ -97,13 +105,24 @@
 <main>
   <a class="tilbake" href="/">← skuff.no</a>
   <div class="topp">
-    <h1>Barnekino</h1>
+    <h1>Kino og teater</h1>
     <button class="tema" type="button" data-temabryter hidden>
       <svg class="maane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
       <svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
     </button>
   </div>
-  <p class="lead">Kino og teater i Florø og Førde for barn til og med 6 år. Trykk på et klokkeslett for å kjøpe billett.</p>
+  <p class="lead">Alt som går i Florø og Førde. Trykk på et klokkeslett for å kjøpe billett.</p>
+
+  <div class="aldersvalg">
+    <div class="valg">
+      <span id="alder-navn">Aldersgrense opp til</span>
+      <div role="group" aria-labelledby="alder-navn" id="alder">
+        <button type="button" data-v="0" aria-label="Tillatt for alle">A</button><button type="button" data-v="6" aria-label="6 år">6</button><button type="button" data-v="9" aria-label="9 år">9</button><button type="button" data-v="12" aria-label="12 år">12</button><button type="button" data-v="15" aria-label="15 år">15</button><button type="button" data-v="alle">Vis alt</button>
+      </div>
+    </div>
+    <label class="kryss"><input type="checkbox" id="barn"> <span>Bare for barn og familie</span></label>
+    <p id="antall" aria-live="polite"></p>
+  </div>
 
   <div class="valg">
     <div role="group" aria-label="Sted" id="sted">
@@ -114,10 +133,11 @@
     </div>
   </div>
 
-  <div id="innhold" aria-live="polite"><div class="melding"><p>Henter programmet …</p></div></div>
+  <div id="innhold"><div class="melding"><p>Henter programmet …</p></div></div>
 
   <footer>
-    <p>Filmer er med når de har aldersgrense «Tillatt for alle» eller 6 år og er laget for barn eller familie. Teater er med når det er anbefalt fra 6 år eller yngre, eller er for hele familien uten at alderen er oppgitt.</p>
+    <p id="lagring"></p>
+    <p>Aldersgrensen på film sier hvem som får se den, ikke hvem den er laget for. For teater brukes alderen forestillingen er anbefalt fra. Er alderen ukjent, vises titler for barn og familie alltid, og resten bare med «Vis alt».</p>
     <p id="hentet"></p>
     <p>Kilder: <a href="https://www.florokulturhus.no/kinoprogram">Florø kulturhus</a>, <a href="https://fordehuset.no/kinoprogram">Førdehuset</a> og <a href="https://www.teatervestland.no/program/">Teater Vestland</a>. Sjekk alltid tiden hos dem før dere drar.</p>
   </footer>
@@ -131,7 +151,15 @@
   const STED = { floro: "Florø", forde: "Førde" }, VISTE_DAGER = 3;
   const felt = document.getElementById("innhold"), apne = new Set();
   const les = (k, ok, std) => { try { const v = localStorage.getItem(k); return ok.includes(v) ? v : std; } catch { return std; } };
-  const valg = { sted: les("kino-sted", ["alle", "floro", "forde"], "alle"), visning: les("kino-visning", ["film", "dag"], "film") };
+  const valg = { sted: les("kino-sted", ["alle", "floro", "forde"], "alle"), visning: les("kino-visning", ["film", "dag"], "film"),
+    alder: les("kino-alder", ["0", "6", "9", "12", "15", "alle"], "6"), barn: les("kino-barn", ["ja", "nei"], "ja") };
+  // Valgene ligger i localStorage som kino-…, og /konto.js lagrer dem på brukeren når man er logget inn (se SPILL der).
+  let venter = 0;
+  function husk(id, v) {
+    valg[id] = v; try { localStorage.setItem("kino-" + id, v); } catch {}
+    clearTimeout(venter); venter = setTimeout(() => window.KONTO?.lagreNaa(), 800);
+    tegn();
+  }
   let ting = null;
 
   const el = (tagg, klasse, ...barn) => { const e = document.createElement(tagg); if (klasse) e.className = klasse; e.append(...barn.filter(b => b != null && b !== "")); return e; };
@@ -211,7 +239,7 @@
   }
   function kort(t) {
     const kommer = !t.visninger.length;
-    const fakta = el("ul", "fakta", el("li", "alder", alder(t)), t.norskTale ? el("li", "", "Norsk tale") : null, t.lengde ? el("li", "", t.lengde.replace(/(\d+)t/, "$1 t").replace(/(\d+)min/, "$1 min")) : null, t.arrangor ? el("li", "", t.arrangor) : null);
+    const fakta = el("ul", "fakta", el("li", "alder", alder(t)), t.norskTale ? el("li", "", "Norsk tale") : null, !t.familie && t.sjanger ? el("li", "", t.sjanger.split(", ").slice(0, 2).join(", ")) : null, t.lengde ? el("li", "", t.lengde.replace(/(\d+)t/, "$1 t").replace(/(\d+)min/, "$1 min").replace(/ 0 min$/, "")) : null, t.arrangor ? el("li", "", t.arrangor) : null);
     const lenker = el("div", "lenker", ...["floro", "forde", "teater"].filter(s => t.lenker[s] && (valg.sted === "alle" || s === valg.sted || s === "teater")).slice(0, 1).map(s => lenke("Les mer", t.lenker[s])),
       t.trailer ? trailerknapp(t, t.trailerEngelsk ? "Se trailer (engelsk)" : "Se trailer") : null);
     const bildet = plakat(t);
@@ -229,19 +257,30 @@
   }
 
   function tegn() {
+    document.getElementById("barn").checked = valg.barn === "ja";
     for (const [id, v] of Object.entries(valg)) document.querySelectorAll(`#${id} button`).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === v)));
     if (!ting) return;
     const fra = naa(), idag = fra.slice(0, 10), her = s => valg.sted === "alle" || s === valg.sted;
     const liste = ting.map(t => ({ ...t, hadde: t.visninger.length > 0, visninger: t.visninger.filter(v => her(v.sted) && v.tid >= fra) })).sort((a, b) => (a.visninger[0]?.tid || "9").localeCompare(b.visninger[0]?.tid || "9"));
-    const gaar = liste.filter(t => t.visninger.length), kommer = liste.filter(t => !t.hadde && t.premiere >= idag && Object.keys(t.lenker).some(her)).sort((a, b) => a.premiere.localeCompare(b.premiere));
+    const aktuelle = liste.filter(t => t.visninger.length || (!t.hadde && t.premiere >= idag && Object.keys(t.lenker).some(her)));
+    const innenfor = aktuelle.filter(t => valg.alder === "alle" || (t.alder == null ? t.familie : t.alder <= +valg.alder)), vises = innenfor.filter(t => valg.barn === "nei" || t.familie), borte = innenfor.length - vises.length;
+    document.getElementById("antall").textContent = `Viser ${vises.length} av ${aktuelle.length} titler.` + (borte ? ` ${borte} til er innenfor aldersgrensen, men skjult fordi de ikke er laget for barn.` : "");
+    const gaar = vises.filter(t => t.visninger.length), kommer = vises.filter(t => !t.visninger.length && !t.hadde && t.premiere >= idag && Object.keys(t.lenker).some(her)).sort((a, b) => a.premiere.localeCompare(b.premiere));
     const biter = valg.visning === "dag" ? dagvisning(gaar) : [del("På kino nå", gaar.filter(t => t.slag === "film")), del("Teater og scene", gaar.filter(t => t.slag === "scene"))];
-    if (!gaar.some(t => t.slag === "film")) biter.unshift(el("div", "melding", el("p", "", `Ingen barnefilmer med klokkeslett ${valg.sted === "alle" ? "" : "i " + STED[valg.sted] + " "}akkurat nå.`)));
+    if (!gaar.some(t => t.slag === "film")) biter.unshift(el("div", "melding", el("p", "", `Ingen filmer med disse valgene ${valg.sted === "alle" ? "" : "i " + STED[valg.sted] + " "}akkurat nå.`)));
     felt.replaceChildren(...biter.filter(Boolean), ...[del("Kommer på kino", kommer)].filter(Boolean));
   }
 
   document.querySelectorAll(".valg button").forEach(b => b.addEventListener("click", () => {
-    const id = b.parentElement.id; valg[id] = b.dataset.v; try { localStorage.setItem("kino-" + id, b.dataset.v); } catch {} tegn();
+    husk(b.parentElement.id, b.dataset.v);
   }));
+  document.getElementById("barn").addEventListener("change", e => husk("barn", e.target.checked ? "ja" : "nei"));
+  function lagring() {
+    const inne = window.KONTO && KONTO.hvem().id, p = document.getElementById("lagring");
+    if (inne) p.textContent = "Valgene dine lagres på kontoen din og følger med til andre enheter.";
+    else { const a = el("a", "", "Logg inn"); a.href = "/konto/"; p.replaceChildren(a, " for å lagre valgene på kontoen din. Nå huskes de bare på denne enheten."); }
+  }
+  document.addEventListener("konto", lagring); addEventListener("load", lagring);
   tegn();
   fetch(DATA, { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
     ting = d.ting; tegn();
