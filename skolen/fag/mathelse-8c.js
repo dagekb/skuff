@@ -234,10 +234,10 @@ kyllingskrog etter middagen # kraft til suppe # smoothie|müsli|kakefyll # m:kyl
 stilken på brokkoli # råkost eller suppe # saft|kakestrø|sjokolade # m:brokkoli`).map(([v, s, f, b]) => ({ v, s, f: D(f), b: b === "rester" ? "m:potet" : b }));
 const reddQ = (r, n) => { const x = r.av(REDD); return { type: "valg", sp: `Du har **${x.v}**. Hva er en god måte å bruke det på?`, fig: figur(x.b), svar: stor1(x.s), feil: x.f.map(stor1), losning: `**${stor1(x.s)}.** ${/kokt|kylling/.test(x.v) ? "Rester som er kjølt raskt, holder seg i 2–4 dager i kjøleskapet. Varm dem til de er rykende varme." : "Se, lukt og smak først. Er det mugg eller vond lukt, skal det kastes."}`, hint: "Hvilken rett trenger akkurat den smaken og konsistensen?" }; };
 const lesSvinn = lesAv("matsvinn", ["gaard", "industri", "butikk", "hjemme"], `1 # Trykk på leddet der det kastes **mest** mat. # hjemme # **Hjemme** kastes 35 kg per person i året. Mye av det er rester, brød, frukt og grønt.
-1 # Trykk på leddet der det kastes **fem ganger** så mye som i butikken. # hjemme # Butikken kaster 7 kg per person. 5 · 7 = 35 kg, og det er **hjemme**.
-2 # Trykk på leddet der det kastes **halvannen gang** så mye som på gården. # industri # Gården kaster 8 kg. 1,5 · 8 = 12 kg, og det er **industrien**.
-2 # Trykk på leddet der det kastes **1 kg mindre** enn på gården. # butikk # 8 − 1 = 7 kg. Det er **butikken**.
-3 # Trykk på leddet som står for omtrent **en tredel** av det hjemmene kaster. # industri # 35 : 3 er omtrent 12 kg. Det er **industrien**.
+1 # Trykk på leddet der det kastes **mer enn fire ganger** så mye som i butikken. # hjemme # Butikken kaster 8 kg per person. 4 · 8 = 32 kg, og bare **hjemme** kastes det mer enn det.
+2 # Trykk på leddet der det kastes **3 kg mer** enn på gården. # industri # Gården kaster 10 kg. 10 + 3 = 13 kg, og det er **industrien**.
+2 # Trykk på leddet der det kastes **2 kg mindre** enn på gården. # butikk # 10 − 2 = 8 kg. Det er **butikken**.
+3 # Trykk på leddet som står for **litt over en tredel** av det hjemmene kaster. # industri # 35 : 3 er omtrent 12 kg. **Industrien** kaster 13 kg.
 3 # Varer går ut på dato før noen kjøper dem. Trykk på leddet der dette skjer. # butikk # I **butikken**. Lavere pris på varer med kort dato hjelper.
 4 # Et ledd halverer svinnet sitt, og kaster da 17,5 kg per person. Trykk på leddet. # hjemme # 2 · 17,5 = 35 kg. Det er **hjemme**.
 4 # Gulrøtter blir liggende igjen på jordet fordi de er skjeve. Trykk på leddet der dette skjer. # gaard # På **gården**. Noen steder kan slike grønnsaker selges billigere eller bli til suppe.
@@ -297,7 +297,7 @@ lag({
 4 # biogjødsel # næring til jorda, laget av råtnet matavfall
 4 # matsvinnloven # lov fra 2025 som gir bedrifter plikter om svinn`,
   K: `1 # Du skal handle uten å få svinn. Hva er lurt? # se i kjøleskapet|planlegg måltidene|skriv handleliste|kjøp det som står på lista|sett det nye bakerst # Da brukes det eldste først.
-2 # Sett leddene fra minst til mest svinn i Norge per innbygger. # butikk|gård|industri|hjemme # Omtrent 7, 8, 12 og 35 kg i 2024.
+2 # Sett leddene fra minst til mest svinn i Norge per innbygger. # butikk|gård|industri|hjemme # Omtrent 8, 10, 13 og 35 kg i 2024.
 3 # Hva er best å gjøre med overskuddsmat? Sett fra best til dårligst. # la mennesker spise den|bruke den til dyrefôr|lage biogass av den|brenne den med restavfallet # Jo høyere opp, desto mer av verdien blir tatt vare på.
 4 # Klassen vil redusere svinnet i kantinen. Sett arbeidet i rekkefølge. # vei det som kastes i en uke|finn ut hva og hvorfor|velg ett tiltak|gjennomfør det i to uker|vei på nytt|sammenlign # Uten å måle vet dere ikke om det virket.
 5 # Hva skjer med matavfall som blir sortert? # det hentes i egen pose|bakterier bryter det ned uten oksygen|det dannes biogass|gassen blir drivstoff til busser|resten blir gjødsel på jordet # Slik kan næringen komme tilbake til jorda.`,

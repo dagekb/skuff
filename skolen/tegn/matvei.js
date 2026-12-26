@@ -54,8 +54,8 @@
   const MATTALL = {
     klima: { storfe: 23.7, lam: 33.9, svin: 6.4, kylling: 5.5, laks: 8.2, fisk: 2.9, ost: 16.5, egg: 4.3, ris: 4.5, belg: 2, korn: 1.9, gront: 1.1, potet: 0.5 },
     vann: { storfe: 15415, svin: 5988, kylling: 4325, belg: 4000, egg: 3265, korn: 1600, melk: 1020, frukt: 1000, potet: 400, gront: 300 },
-    // Matsvinn i Norge, kg per innbygger i året (Matvett: 73,4 kg i alt i 2024, fordelt med andelene per ledd. Servering, sjømat og grossister er ikke tegnet)
-    svinn: { gaard: 8, industri: 12, butikk: 7, hjemme: 35 },
+    // Matsvinn i Norge, kg per innbygger i året (Matvett: 73,4 kg i alt i 2024, delt på leddene etter andelene hos NORSUS: 13, 17, 12 og 47 %. Butikk 7,9 kg er målt i 2024, hjemme i 2023. Servering, sjømat og grossister er ikke tegnet)
+    svinn: { gaard: 10, industri: 13, butikk: 8, hjemme: 35 },
     // Hvor stor del av det vi spiser, som er laget i Norge, prosent (alt: Helsedirektoratet, 40,7 i 2025. Gruppene: Landbruksdirektoratet, matkorn 2024)
     selv: { aar: "2024–2025", alt: 41, melk: 98, kjott: 97, egg: 96, potet: 77, gront: 50, korn: 30, frukt: 7 },
     // Gram CO2-ekvivalenter for å frakte ett tonn mat én kilometer (Poore og Nemecek 2018)
