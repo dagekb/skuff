@@ -44,7 +44,7 @@ function startOkt(v) {
       }
       if (!g || !l) { naa = null; return v.ferdig({ nr, rett }); }
       if (v.maksDeler) l = l.slice(0, v.maksDeler);
-      ko = l.map(o => ({ ...g, o: { trinn: g.f.trinn, minus: g.f.minus, ...o } }));
+      ko = l.map(o => ({ ...g, o: { trinn: g.f.trinn, fag: g.f.fag, minus: g.f.minus, ...o } }));
     }
     naa = ko.shift(); const nyF = !v.prove && naa.f.id !== forrige && !provd(naa.f) && v.forklarNye !== false, igjen = !nyF && !v.prove && paaRad >= 3 && (!naa.o.passasje || naa.o.forst); forrige = naa.f.id;
     fremdrift(); if (v.farger) $(".okt").style.setProperty("--f", farge(naa.f.fag));

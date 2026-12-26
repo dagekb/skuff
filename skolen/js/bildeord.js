@@ -13,9 +13,11 @@ to 2️⃣|tre 3️⃣|fire 4️⃣|fem 5️⃣|seks 6️⃣|sju 7️⃣|åtte 8
   if (/^\p{L}/u.test(o)) BILDEORD[e] = { l: o.replace("?", "").split("/"), tvil: o.endsWith("?") };
 });
 
+// I disse fagene skal barnet lese teksten under bildet selv. I de andre leses den når man trykker, for der er det faget som øves, ikke lesingen.
+const LESFAG = /^(les|skriv|norsk|matte|engelsk)/;
 // Tegninger som ikke er emojier, kan ha ordet med seg: { f, ord: "en brannbil" }. Med stille: true i oppgaven sies ingenting (når ordet er svaret).
 const bildeord = (x, o = {}) => {
-  if (!x || !x.f || o.stille) return ""; if (x.ord) return String(x.ord); if (x.t) return "";
+  if (!x || !x.f || o.stille) return ""; if (x.ord) return String(x.ord); if (x.t) return LESFAG.test(o.fag || "les") ? "" : String(x.t).replace(/[*_]/g, "");
   const b = BILDEORD[String(x.f).replace(/<[^>]*>/g, "").replace(/\uFE0F/g, "").trim()]; if (!b) return "";
   if (b.l.length === 1) return b.l[0];
   const s = JSON.stringify([o.losning, o.hint, o.sp]).toLowerCase(), t = b.l.filter(w => new RegExp(`(^|[^a-zæøå])${w}([^a-zæøå]|$)`).test(s));
