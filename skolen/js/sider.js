@@ -7,7 +7,7 @@
    fremgang(), mannskap(), verksted(), tekster(), diplom(), voksen(), velkommen()
    ============================================================ */
 // Fagene ved siden av hverandre: én rad på nettbrett, to eller tre like rader på mobil (3 + 2, 4 + 3, 3 + 3 + 3)
-const fagRutenett = n => ` style="--fn:${n};--fs:${n < 5 ? n : n === 7 || n === 8 ? 4 : n > 9 ? 4 : 3}"`;
+const fagRutenett = n => `${n > 8 ? " data-mange" : ""} style="--fn:${n};--fs:${n < 5 ? n : n === 7 || n === 8 ? 4 : n > 9 ? 4 : 3}"`;
 const ringSvg = (a, tekst, s = 58) => `<span class="ringen" style="--a:${klem(a, 0, 1)};--s:${s}px"><b>${tekst}</b></span>`;
 const strekene = (o, av) => `<span class="gradstrek" role="img" aria-label="${[1, 2, 3, 4, 5].map(i => `Grad ${i}: ${o.av ? Math.floor(o.g[i] / o.av * 100) : 0} prosent`).join(", ")}">${[1, 2, 3, 4, 5].map(i => `<i style="--a:${o.av ? o.g[i] / o.av : 0}"></i>`).join("")}</span>`;
 // Merket på en ferdighet. Lange merker (0,5 > 0,45) får mindre skrift, så de får plass

@@ -622,6 +622,12 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   sortering og `F.MATTALL`). Mat omtales positivt: aldri vekt, kalorier som mål, slanking, idealkropp eller «sunn/usunn» om folk. Ingen ekte merkevarer. Rådene om trygg mat følger Mattilsynet, og kostrådene
   Helsedirektoratet. Grunnoppskriftene er like på alle trinn og i bøkene: pannekaker 3 dl mel, 6 dl melk, 3 egg og ½ ts salt; havregrøt 3 dl gryn, 9 dl vann og ½ ts salt (til fire); scones 6 dl mel og 4 dl kefir.
   Ses over én gang i året: `F.MATTALL` (matsvinn, selvforsyning, klima), burhøns, laks, sult, Fairtrade, pant, reglene for reklame og energidrikk, nøkkelhullet, matsvinnloven og datoene for ramadan.
+- Musikk 1.–10. trinn (eieren ba om det 26. desember 2026: «Etterpå kan du lage til musikk», og «Publiser musikk når det er klart»). `tegn/musikk.js` har notene, lydene og oppgavetypene `klaviatur`, `notelinje`,
+  `taktslag` og `trommebrett` (`F.noter`, `F.lyd`, `F.hor`, `F.trommer`), `tegn/sanger.js` har `F.SANGER` (sanger, melodier og trommemønstre med opphav), og `tegn/instrumenter.js` og `tegn/musikkliv.js` tegner instrumenter,
+  mennesker, danser og musikk fra hele verden. Lydene er laget av egen kode og ligger som mp3 i `/musikk/klang/` (`/musikk/klang.js` spiller dem). B i koden er tonen som heter H på norsk.
+  Alle oppgaver med lyd kan løses uten å høre («Jeg kan ikke høre nå» viser `hortekst`, som aldri skal være selve svaret). Lyd spilles bare når noen trykker.
+  Bare musikk som er falt i det fri, eller som er laget til Skolen. Nyere låter nevnes med tittel og artist, aldri med tekst eller noter. Ingen oppdiktet joik og ingen noter til joik. Dansetrinn vi har laget selv, skal det stå at vi har laget.
+  Ses over én gang i året: tallene om bransjen og kjønn, TONO, reglene for strømming og opphavsrett (en lovendring ble vedtatt 18. desember 2026), og rådene om hørsel.
 - Bilder leses høyt med teksten under når barnet trykker på dem (1. og 2. trinn). I språkfagene og matte (`LESFAG` i `js/bildeord.js`) skjer det ikke når ordet er det som skal leses.
 - Nytt fag: legg det SIST i `FAG` og `FAGLISTE` (rekkefølgen er lagret i `S.start` for de tre første fagene; nye bruker `S.startx`), gi det en farge
   `--fag-<id>` i begge stilfilene, og lag `fag/` og `plan/`. Resten av siden følger med av seg selv.
@@ -684,6 +690,7 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   «alle bøkene for 1. klasse», altså VG1 (norsk, matte 1T og 1P, engelsk, geografi, samfunnskunnskap og naturfag for studieforberedende og yrkesfag), og senere
   samme dag om «resten av bøkene til videregående»: VG2 og VG3. Dermed var de 92 bøkene i de første fagene ferdige, kontrollert og lagt ut.
   26. desember kom mat og helse for 1.–10. trinn i tillegg, og bøkene legges ut etter hvert som de er kontrollert. `bok/pdf.json` viser alltid hvilke bøker som er ferdige.
+  Samme dag sa eieren om musikkbøkene: «Du kan vente med bøkene fra 4.-10. klasse.» Bare 1.–3. trinn lages, til eieren ber om resten.
   `bok/FORTSETT.md` har status, fremgangsmåten med forfatter og kontrollør, vanlige feil og verktøyene `luft.py` (halvtomme sider), `prov-side.js` (bokhylla på mobil og iPad)
   og `se-over.js` (kuttede tabeller på papir og uleselig tekst i mørkt tema).
 - Portalen viser lenken «Lærebok» bare for bøkene i `liste.js`: kjør `lag-indeks.js` etter `lag-liste.js` (`--uten-bok` lager indeksen uten lenkene).
