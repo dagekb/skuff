@@ -50,13 +50,13 @@ const sorter = (l, n, r) => {
   return { type: "sorter", sp: x.sp, kurver: x.k, ting: r.bland(ut).map(t => [t[0], t[1]]), hint: x.hint, losning: x.k.map((k, i) => `**${k}:** ${ut.filter(t => t[1] === i).map(t => t[0]).join(" · ")}`).join("\n") + ut.filter(t => t[2]).slice(0, 2).map(t => "\n" + t[2]).join("") };
 };
 // Oppgaver til en tegning: trykk på delen, delen med spørsmålstegn, eller tallene på tegningen
-// uten: { a: "b" } = b teller ikke som en egen del når a skal trykkes på. ei: { a: "b" } = de to er aldri gale svar for hverandre. bare: { a: "trykk" } = delen brukes bare til å trykke på («spor»: bare med spørsmålstegn). utall: ingen tall på tegningen
+// uten: { a: "b" } = b teller ikke som en egen del når a skal trykkes på. ei: { a: "b" } = de to er aldri gale svar for hverandre. bare: { a: "trykk" } = delen brukes bare til å trykke på («spor»: bare med spørsmålstegn). utall: ingen tall på tegningen. tr: spørsmålet når man skal trykke (@ er navnet)
 const bildeQ = (l, n, r) => {
   const B = r.av(l.filter(x => n >= (x.n ? x.n[0] : 1) && n <= (x.n ? x.n[1] : 5))), L = B.l || (B.l = R(B.d).map(([g, k, navn, om]) => ({ n: +g, k, navn, om }))), mulig = L.filter(d => d.n <= n), nye = mulig.filter(d => d.n >= n - 1), d = r.av(nye.length > 1 ? nye : mulig), har = (m, a, b) => ` ${(m || {})[a] || ""} `.includes(` ${b} `), kryss = (a, b) => har(B.ei, a.k, b.k) || har(B.ei, b.k, a.k), kan = (y, m) => !(B.bare || {})[y.k] || B.bare[y.k] === m, andre = r.trekk(L.filter(y => y !== d && y.n <= n + 1 && !kryss(d, y)), 3), alene = andre.filter((y, i) => kan(y, "spor") && !andre.slice(0, i).some(z => kryss(y, z))), blant = L.map(y => y.k).filter(k => !har(B.uten, d.k, k)), T = kan(d, "trykk"), M = kan(d, "spor"), o = B.o || {}, los = [{ t: `**${stor1(d.navn)}:** ${pkt(d.om)}`, f: F.bilde(B.b, { ...o, navn: [d.k], lys: [d.k] }) }];
   const slag = velg(r, [[T && n < 4 ? 3 : 0, "navn"], [M ? n < 5 ? 3 : 1 : 0, "spor"], [M && !B.utall && n > 1 && L.length > 3 && alene.length > 1 ? 2 : 0, "tall"], [T && n > 1 ? 3 : 0, "ledd"], [M && n > 2 ? 2.5 : 0, "gjor"]].filter(x => x[0]));
-  if (slag === "navn") return { type: "trykk", sp: `Hvor er **${d.navn}**? Trykk på tegningen.`, bilde: B.b, svar: d.k, blant, o, losning: los };
+  if (slag === "navn") return { type: "trykk", sp: (B.tr || "Hvor er @? Trykk på tegningen.").replace("@", `**${d.navn}**`), bilde: B.b, svar: d.k, blant, o, losning: los };
   if (slag === "spor") return { type: "valg", sp: B.sp || "Hva viser delen med spørsmålstegnet?", fig: F.bilde(B.b, { ...o, spor: d.k }), svar: d.navn, feil: andre.map(y => y.navn), losning: los };
-  if (slag === "tall") { const p = r.bland([d, ...alene]); return { type: "par", sp: "Hvilket navn hører til hvert tall på tegningen?", fig: F.bilde(B.b, { ...o, tall: p.map(y => y.k) }), par: p.map((y, i) => [String(i + 1), y.navn]), losning: [{ t: p.map((y, i) => `**${i + 1}** er ${y.navn}.`).join(" "), f: F.bilde(B.b, { ...o, navn: p.map(y => y.k) }) }] }; }
+  if (slag === "tall") { const p = r.bland([d, ...alene]); return { type: "par", sp: "Hva hører til hvert tall på tegningen?", fig: F.bilde(B.b, { ...o, tall: p.map(y => y.k) }), par: p.map((y, i) => [String(i + 1), y.navn]), losning: [{ t: p.map((y, i) => `**${i + 1}** er ${y.navn}.`).join(" "), f: F.bilde(B.b, { ...o, navn: p.map(y => y.k) }) }] }; }
   if (slag === "ledd") return { type: "trykk", sp: `Trykk på det beskrivelsen passer til:\n\n{lilla:«${pkt(stor1(d.om))}»}`, bilde: B.b, svar: d.k, blant, o, losning: los };
   return { type: "valg", sp: "Hva passer til delen med spørsmålstegnet?", fig: F.bilde(B.b, { ...o, spor: d.k }), svar: stor1(pkt(d.om)), feil: andre.map(y => stor1(pkt(y.om))), losning: los };
 };
@@ -179,7 +179,7 @@ FIG.nofest = () => F.bilde("festsame", { navn: true });
 FIG.noarran = () => F.bilde("arran", { navn: true });
 FIG.nofisk = () => rad([[F.bilde("torkfisk", {}), "tørrfisk: bare tørket"], [F.bilde("klippfisk", { nr: false }), "klippfisk: saltet og tørket"]], 210);
 FIG.nobid = () => F.oppskrift({ tittel: "Bidos", porsjoner: 4, tid: "1 t 45 min", bilde: F.rett("bidos"), ting: [[500, "g", "reinkjøtt i terninger (bog)"], [1, "l", "vann eller kraft"], [4, "", "poteter"], [2, "", "gulrøtter"], [1, "", "løk"], [1.5, "ts", "salt"], [1, "ss", "smør"]], utstyr: ["stor kjele med lokk", "kokkekniv", "skumsleiv"], steg: ["Ha smøret i kjelen, og brun kjøttet lett.", "Hell på vannet, kok opp, og øs av skummet. Tilsett salt.", "La det trekke under lokk på svak varme i omtrent en time, til kjøttet er mørt.", "Skjær løk, gulrot og potet i biter.", "Ha dem i kjelen, og la alt småkoke i 20–25 minutter.", "Smak til. Server med gáhkku eller flatbrød."], tips: "Noen jevner bidosen, andre ikke, og mange har potet i, mens andre lar være. Finner dere ikke reinkjøtt, kan metoden brukes med lam eller storfe. Da er det en gryte etter samme metode, ikke bidos. Uten melk: bytt smøret med rapsolje." });
-FIG.nogah = () => F.oppskrift({ tittel: "Gáhkku", porsjoner: 15, enhet: "stykker", tid: "1 t 30 min", bilde: F.rett("gahkku"), ting: [[5, "dl", "melk"], [50, "g", "smør"], [25, "g", "fersk gjær"], [325, "g", "hvetemel"], [325, "g", "sammalt hvetemel, fint"], [1, "ss", "sirup"], [0.5, "ts", "salt"]], utstyr: ["stor bolle", "kjevle", "takke eller tørr stekepanne"], steg: ["Smelt smøret, ha i melka, og varm til den er lunken.", "Rør ut gjæren, og bland inn sirup, salt og mel.", "Rør og elt til en myk, litt klissete deig. La den heve i 45 minutter.", "Del i 15 emner på melet benk, og form dem til flate brød, omtrent 1 cm tykke. Prikk med gaffel.", "Stek i tørr panne på middels varme, 2–3 minutter på hver side."], tips: "Uten melk: havredrikk og rapsolje. Ved cøliaki må dere bruke en egen glutenfri oppskrift." });
+FIG.nogah = () => F.oppskrift({ tittel: "Gáhkku", porsjoner: 15, enhet: "stykker", tid: "1 t 30 min", bilde: F.rett("gahkku"), ting: [[5, "dl", "melk"], [50, "g", "smør"], [25, "g", "fersk gjær"], [325, "g", "hvetemel"], [325, "g", "sammalt hvetemel, fint"], [1, "ss", "sirup"], [0.5, "ts", "salt"]], utstyr: ["stor bolle", "kjevle", "takke eller tørr stekepanne"], steg: ["Smelt smøret, ha i melka, og varm til den er lunken.", "Rør ut gjæren, og bland inn sirup, salt og mel.", "Rør og elt til en myk, litt klissete deig. La den heve i 45 minutter.", "Del i 15 emner på en benk med litt mel, og form dem til flate brød, omtrent 1 cm tykke. Prikk med gaffel.", "Stek i tørr panne på middels varme, 2–3 minutter på hver side."], tips: "Uten melk: havredrikk og rapsolje. Ved cøliaki må dere bruke en egen glutenfri oppskrift." });
 const NOR = [
   ["fårikål", "lam og kål kokt med hel pepper", "kåret til Norges nasjonalrett i 1972 og på nytt i 2014"], ["pinnekjøtt", "saltet og tørket lammeribbe som dampes", "julemat som kommer fra Vestlandet"], ["ribbe", "svineribbe stekt med sprø svor", "den vanligste middagen på julaften"], ["lutefisk", "tørrfisk bløtlagt i lut og vann", "spises mest i ukene før jul"], ["bidos", "reinkjøtt kokt med rotgrønnsaker i egen kraft", "samisk festmat, vanlig 6. februar"], ["rømmegrøt", "grøt kokt på rømme og mel", "festmat om sommeren mange steder"], ["raspeball", "kokt ball av revne poteter", "heter også komle, klubb eller ball"], ["sodd", "kjøtt og små boller i klar kraft", "festmat i Trøndelag"], ["møsbrømlefse", "lefse med saus av brunost", "kjent fra Salten"], ["persetorsk", "torsk presset med salt og sukker", "kjent fra Bergen"]
 ];
@@ -192,7 +192,7 @@ lag({
     { t: "**Samisk mat** lages i hele Sápmi, og den er ulik fra sted til sted. Mange sjøsamer bruker mye fisk, mens reindriftssamer lager mye mat av rein. En viktig tanke er felles: **Bruk hele dyret.** Kjøttet tørkes og røykes, margen spises, og skinn og horn blir til duodji, samisk håndverk.", f: FIG.nosame() },
     { t: "Ildstedet, **árran** på nordsamisk, er midten i lávvuen. Der lages maten, og der sitter gjestene. Å by på kaffe betyr at man har tid til deg. Noen har **gáffevuostá**, en mild ost som ikke smelter, i koppen.", f: FIG.noarran() },
     { t: "**Bidos** er festmat i mange samiske hjem, ofte 6. februar, på samefolkets dag. Reinkjøtt trekker lenge i sin egen kraft. Ordet skrives biđus eller biđos på nordsamisk. Potet og gulrot er forholdsvis nye i gryta, og det viser hvordan en tradisjon tar opp nye ting.", f: FIG.nobid() },
-    { t: "**Flere tradisjoner** hører til i Norge. Mange kvener lager kaffeost, kaffijuusto. Skogfinnene har motti, en grov melrett av havre. Romanifolket har hatt med seg matlaging på bål langs veien. Innvandrere har gitt oss kebab, curry og taco. Alt sammen lages på norske kjøkken i dag." },
+    { t: "**Flere tradisjoner** hører til i Norge. Mange kvener lager kaffeost, kaffijuusto. Skogfinnene har motti, en grov melrett av havre. Romanifolket, taterne, har mat fra et liv på reise. Innvandrere har gitt oss kebab, curry og taco. Alt sammen lages på norske kjøkken i dag." },
     { t: "Maten har også en vond side av historien. I fornorskingstiden ble mange samer og kvener presset til å skjule språk og skikker, også ved bordet. Derfor betyr det noe å bruke de riktige navnene, og å spørre dem som eier tradisjonen." },
     { t: "Prøv å lage gáhkku. Det heter gáhkko på lulesamisk og gahkkoe på sørsamisk. Brødet kan stekes i panne, på takke eller ved bålet. Sammenlign med pitabrød og naan: Hva er likt, og hva er annerledes?", f: FIG.nogah() }
   ],
@@ -364,12 +364,12 @@ lag({
 2 # tamales`, hint: "Tenk på hvilket korn som vokser der retten kommer fra." }
   ],
   I: [
-    { b: "naansteg", n: [1, 3], sp: "Hva skjer i det steget spørsmålstegnet viser?", d: `1 # naandeig # deigen blandes # mel, vann, yoghurt og gjær
+    { b: "naansteg", n: [1, 3], tr: "I hvilket steg ser du at @? Trykk på det.", sp: "Hva skjer i det steget spørsmålstegnet viser?", d: `1 # naandeig # deigen blandes # mel, vann, yoghurt og gjær
 1 # naanheve # deigen hever # gjæren lager gass, så deigen blir luftig
 2 # naanform # leivene formes # de skal være flate, så de blir ferdige fort
 2 # tandoor # brødet stekes # det klistres til den varme veggen
 3 # naanut # brødet tas ut # det er ferdig etter omtrent et minutt` },
-    { b: "tortillasteg", n: [3, 5], sp: "Hva skjer i det steget spørsmålstegnet viser?", d: `1 # maiskoke # maisen kokes med kalk # skallet løsner, og vitamin B3 blir tilgjengelig
+    { b: "tortillasteg", n: [3, 5], tr: "I hvilket steg ser du at @? Trykk på det.", sp: "Hva skjer i det steget spørsmålstegnet viser?", d: `1 # maiskoke # maisen kokes med kalk # skallet løsner, og vitamin B3 blir tilgjengelig
 2 # masa # deigen males # den kokte maisen blir til masa
 2 # tortillapresse # deigen presses flat # ballene blir til tynne, runde leiver
 3 # comal # leivene stekes # på en flat plate uten fett
@@ -419,7 +419,7 @@ const VER = [
 ];
 const VEH = { Mexico: "Det er i Nord-Amerika.", Andesfjellene: "Det er i Sør-Amerika.", Etiopia: "Det er øst i Afrika.", "Midtøsten": "Det er der Asia, Afrika og Europa møtes.", "Sør-Kina": "Det er øst i Asia.", "Sør-India": "Det er i Asia, sør for Himalaya.", Molukkene: "Det er på øyer sørøst i Asia." };
 const VEPKT = [["Andesfjellene", -13, -72], ["Mexico", 19, -99], ["Etiopia", 8, 38.5], ["Midtøsten", 34, 42], ["Sør-India", 11, 77], ["Sør-Kina", 26, 105], ["Molukkene", -2, 128]];
-FIG.vekart = () => F.kart("verden", { punkt: [["potet", -13, -72], ["mais, chili", 19, -99], ["kaffe", 8, 38.5], ["hvete", 34, 42], ["pepper", 11, 77, "rod", "v"], ["ris, te", 30, 108], ["nellik", -2, 128]], alt: "Verdenskart med opprinnelsesstedet til potet, mais, chili, kaffe, hvete, pepper, ris, te og nellik." });
+FIG.vekart = () => F.kart("verden", { punkt: [["potet", -13, -72], ["mais, chili", 19, -99], ["kaffe", 8, 38.5, "rod", "v"], ["hvete", 34, 42, "rod", "v"], ["pepper", 11, 77, "rod", "h"], ["ris, te", 28, 105, "rod", "h"], ["nellik", -2, 128, "rod", "h"]], alt: "Verdenskart med opprinnelsesstedet til potet, mais, chili, kaffe, hvete, pepper, ris, te og nellik." });
 FIG.vebytte = () => F.tabell([["Fra Amerika", "Til Amerika"], ["potet, mais, tomat", "hvete, ris"], ["chili, paprika", "sukkerrør, kaffe"], ["bønner, kakao", "ku, gris, høne"]]);
 FIG.vesukker = () => F.kart("verden", { linje: [{ p: [[50, -3], [8, -2]], farge: "bla", pil: true }, { p: [[6, -2], [15, -61]], farge: "rod", pil: true }, { p: [[20, -62], [49, -6]], farge: "gronn", pil: true }], utsnitt: [-10, -95, 62, 25], tekst: [["varer", 28, -22, "bla"], ["mennesker som slaver", 4, -34, "rod"], ["sukker", 42, -48, "gronn"]], alt: "Trekanthandelen over Atlanterhavet: varer til Afrika, mennesker som slaver til Amerika og sukker til Europa." });
 FIG.vekrydder = () => F.bilde("krydderveien", { navn: true });
@@ -528,7 +528,7 @@ Bare én får selge # monopol # koloni|eksport|import`
 
 /* ============================== MAT OG IDENTITET ============================== */
 const HOY = [
-  ["jul", "ribbe, pinnekjøtt eller fisk", "festjul", "kristendom, og en familiefest for mange som ikke er religiøse"], ["id al-fitr", "søtsaker, gryter og dadler", "festid", "islam, når fastemåneden ramadan er slutt"], ["divali", "søtsaker som laddu og barfi", "festdiwali", "hinduisme, og feires også av sikher og jainister"], ["nouruz", "urteris med fisk og et bord med sju ting på s", "festnouruz", "persisk nyttår ved vårjevndøgn"], ["påske", "egg og lam", "festpaske", "kristendom"], ["samefolkets dag", "bidos og gáhkku", "festsame", "samisk nasjonaldag 6. februar"], ["pesach", "usyret brød, matza", null, "jødedom, til minne om utvandringen fra Egypt"]
+  ["jul", "ribbe, pinnekjøtt eller fisk", "festjul", "kristendom, og en familiefest for mange som ikke er religiøse"], ["id al-fitr", "søtsaker, gryter og dadler", "festid", "islam, når fastemåneden ramadan er slutt"], ["diwali", "søtsaker som laddu og barfi", "festdiwali", "hinduisme, og feires også av sikher og jainister"], ["nouruz", "urteris med fisk og et bord med sju ting på s", "festnouruz", "persisk nyttår ved vårjevndøgn"], ["påske", "egg og lam", "festpaske", "kristendom"], ["samefolkets dag", "bidos og gáhkku", "festsame", "samisk nasjonaldag 6. februar"], ["pesach", "usyret brød, matza", null, "jødedom, til minne om utvandringen fra Egypt"]
 ];
 const REG = [
   ["En gjest spiser halal.", "kikertgryte med ris", "gryte med svinekjøtt", "Svin er ikke halal. Annet kjøtt må være halalslaktet, så plantemat er ofte enklest."], ["En gjest spiser kosher.", "bakt potet med salat", "reker i fløtesaus", "Skalldyr er ikke kosher, og kjøtt og melk holdes hver for seg. Spør gjesten om kjøkkenutstyret også må være kosher."], ["En gjest er hindu og spiser ikke storfe.", "dal med naan", "hamburger av storfe", "Kua er hellig for mange hinduer. Mange er også vegetarianere, så spør."],
@@ -537,7 +537,7 @@ const REG = [
 FIG.idfest = () => F.bilde("hoytidsmat", { navn: true });
 FIG.idfro = () => F.bilde("frokostverden", { navn: true });
 FIG.idskikk = () => F.bilde("bordskikk", { navn: true });
-FIG.idboller = () => F.oppskrift({ tittel: "Kardemommeboller", porsjoner: 12, enhet: "boller", tid: "2 t", bilde: F.rett("boller"), ting: [[500, "g", "hvetemel"], [3, "dl", "melk"], [75, "g", "smør"], [0.75, "dl", "sukker"], [25, "g", "fersk gjær"], [1, "ts", "kardemomme"], [0.25, "ts", "salt"]], utstyr: ["bakebolle", "stekebrett med bakepapir", "bakepensel"], steg: ["Smelt smøret, ha i melka, og varm til den er lunken.", "Rør ut gjæren, og bland inn sukker, salt, kardemomme og mel.", "Elt deigen til den er smidig, omtrent 10 minutter i maskin.", "La den heve til dobbel størrelse, 45–60 minutter.", "Form 12 boller, legg dem på brettet, og etterhev i 20 minutter.", "Stek midt i ovnen på 225 °C i 8–10 minutter."], tips: "Uten melk: havredrikk og melkefri margarin. Ved cøliaki: egen glutenfri oppskrift. Kardemommen kom langs handelsveiene fra India." });
+FIG.idboller = () => F.oppskrift({ tittel: "Boller med kardemomme", porsjoner: 12, enhet: "boller", tid: "2 t", bilde: F.rett("boller"), ting: [[500, "g", "hvetemel"], [3, "dl", "melk"], [75, "g", "smør"], [0.75, "dl", "sukker"], [25, "g", "fersk gjær"], [1, "ts", "kardemomme"], [0.25, "ts", "salt"]], utstyr: ["bakebolle", "stekebrett med bakepapir", "bakepensel"], steg: ["Smelt smøret, ha i melka, og varm til den er lunken.", "Rør ut gjæren, og bland inn sukker, salt, kardemomme og mel.", "Elt deigen til den er smidig, omtrent 10 minutter i maskin.", "La den heve til dobbel størrelse, 45–60 minutter.", "Form 12 boller, legg dem på brettet, og etterhev i 20 minutter.", "Stek midt i ovnen på 225 °C i 8–10 minutter."], tips: "Uten melk: havredrikk og melkefri margarin. Ved cøliaki: egen glutenfri oppskrift. Kardemommen kom langs handelsveiene fra India." });
 FIG.idvenn = () => F.kilde("Hver fredag lager vi samosa hjemme. Da vi flyttet, fant vi ikke de riktige bladene, så mamma bruker spinat. Søsteren min sier det er feil. Jeg synes det smaker som hjemme.", { slag: "brev", hvem: "en ungdom på 15 år", tenkt: true });
 lag({
   id: "mh10-identitet", kap: "Mat og kultur", navn: "Mat, identitet og fellesskap", ikon: "🫂", om: "Hva maten forteller om hvem vi er, hvor vi hører til, og hvem vi vil være med.",
@@ -547,7 +547,7 @@ lag({
     { t: "**Høytider** samler folk rundt faste retter. Smaken er den samme år etter år, og nettopp det er poenget. Men husk: Ingen høytid feires likt i alle hjem.", f: FIG.idfest() },
     { t: "**Måten vi spiser på**, forteller også noe. Pinner, hender, bestikk eller felles fat krever hver sin ferdighet og har hver sine regler for høflighet. Ingen måte er finere enn en annen.", f: FIG.idskikk() },
     { t: "Måltider kan **åpne** og **stenge**. Å by på mat sier: Du hører til her. Men et bord der noen ikke kan spise noe, sier det motsatte, selv om ingen mente det. Å le av andres matpakke gjør vondt fordi det rammer mer enn maten." },
-    { t: "Pass på **merkelappene**. «Italienere spiser pizza» sier lite om 59 millioner mennesker. Skriv heller «mange» og «ofte», og la folk fortelle selv. Frokosten på kartet er eksempler, ikke regler.", f: FIG.idfro() },
+    { t: "Pass på **merkelappene**. «Italienere spiser pizza» sier lite om 59 millioner mennesker. Skriv heller «mange» og «ofte», og la folk fortelle selv. Frokostene på tegningen er eksempler, ikke regler.", f: FIG.idfro() },
     { t: "Noen lager **ny** identitet med mat: ungdom som velger vegetarisk av hensyn til klimaet, byer som finner tilbake til gamle sorter, eller familier som blander to kjøkken. Tradisjon er noe vi gjør, ikke bare noe vi har." },
     { t: "Lag boller sammen, og fortell mens deigen hever: Hvilken lukt minner deg om noe godt? Du velger selv hva du vil dele. Skriv én setning som kunne stått på et kort ved siden av fatet.", f: FIG.idboller() }
   ],
@@ -575,7 +575,7 @@ lag({
 3 # Du skal intervjue en person om en matrett som betyr noe for hen. Sett arbeidet i rekkefølge. # Spør om lov, og fortell hva svarene skal brukes til|Still åpne spørsmål|Lytt og noter|Les opp det du har skrevet, så hen kan rette|Lag retten eller teksten # Den som deler, skal bestemme hva som blir fortalt.
 4 # En elev har fått stygge ord om matpakka si. Hva gjør du? Sett det i en lur rekkefølge. # Si tydelig fra at det ikke er greit|Sett deg ved siden av den som ble rammet|Spør hvordan det går|Snakk med en voksen på skolen # Skolen har plikt til å gjøre noe når noen blir krenket.`,
   Y: `1 # Følelsen av å være en del av noe heter [tilhørighet|faste|eksport]. Et måltid kan gi den når alle [kan spise noe|spiser det samme]. # Alle trenger ikke spise likt, men alle må få plass.
-2 # I ramadan faster mange muslimer fra [daggry til solnedgang|kveld til morgen]. Måltidet etter solnedgang heter [iftar|pesach|divali]. # Barn, syke og gravide er blant dem som kan la være.
+2 # I ramadan faster mange muslimer fra [daggry til solnedgang|kveld til morgen]. Måltidet etter solnedgang heter [iftar|pesach|diwali]. # Barn, syke og gravide er blant dem som kan la være.
 3 # Et forenklet bilde av en hel gruppe er en [stereotypi|tradisjon|identitet]. Den unngår du ved å skrive [mange|alle]. # Folk i samme gruppe er ulike.
 4 # Usyret brød til pesach er et [symbol|allergen]. Det minner om at folk måtte [dra i hast|vente lenge], før deigen rakk å heve. # Fortellingen står i 2. Mosebok.`,
   S: [
@@ -601,16 +601,16 @@ lag({
 1 # «Du er sikkert vant til sterkere mat, du.»`, hint: "Hvordan ville det føltes å høre setningen?" }
   ],
   I: [
-    { b: "bordskikk", n: [1, 2], sp: "Hvilken måte å spise på viser spørsmålstegnet?", d: `1 # pinner # spisepinner # vanlig blant annet i Kina, Japan, Korea og Vietnam
+    { b: "bordskikk", n: [1, 2], sp: "Hvilken måte å spise på viser spørsmålstegnet?", d: `1 # pinner # spisepinnene # vanlig blant annet i Kina, Japan, Korea og Vietnam
 1 # hender # hendene # vanlig mange steder i Afrika og Asia, og til taco og pizza
-1 # bestikk # kniv og gaffel # vanlig blant annet i Europa
-1 # felles # felles fat # alle tar av det samme, og måltidet blir et samarbeid` },
-    { b: "frokostverden", n: [2, 5], sp: "Hvilket land er dette frokosteksempelet fra?", d: `1 # norge # Norge # brød med pålegg og melk
-1 # japan # Japan # ris, misosuppe og fisk
-2 # tyrkia # Tyrkia # mange små skåler med oliven, ost, tomat og te
-2 # mexico # Mexico # tortilla med egg, bønner og saus
-3 # india # India # flatt eller dampet brød med linser eller saus
-3 # etiopia # Etiopia # injera med gryte og kaffe` }
+1 # bestikk # kniven og gaffelen # vanlig blant annet i Europa
+1 # felles # det felles fatet # alle tar av det samme, og måltidet blir et samarbeid` },
+    { b: "frokostverden", n: [2, 5], sp: "Hvilket eksempel viser spørsmålstegnet?", d: `1 # norge # frokosten fra Norge # brød med pålegg og melk
+1 # japan # frokosten fra Japan # ris, misosuppe og fisk
+2 # tyrkia # frokosten fra Tyrkia # mange små skåler med oliven, ost, tomat og te
+2 # mexico # frokosten fra Mexico # tortilla med egg, bønner og saus
+3 # india # frokosten fra India # flatt eller dampet brød med linser eller saus
+3 # etiopia # frokosten fra Etiopia # injera med gryte og kaffe` }
   ],
   Q: `1 # Hvorfor lager mange familier den samme maten hver jul eller id? # Smaken gir minner og tilhørighet # Butikken har bare én rett da|Det er påbudt ved lov|Andre retter er forbudt # Det som gjentas, blir en tradisjon. # Hva føler man når alt er «som det pleier»?
 1 # En medelev har med mat du ikke kjenner. Hva er en fin måte å spørre på? # «Hva heter den retten?» # «Hvorfor lukter det sånn her?»|«Kan du sette deg et annet sted?»|«Spiser dere bare slikt?» # Vær nysgjerrig uten å dømme. # Hvilket spørsmål ville du likt å få?
@@ -643,7 +643,7 @@ const VES = [["hummus med pitabrød", ["hvete", "sesam"]], ["fiskesuppe med flø
 FIG.vebord = () => F.bilde("maltid", { navn: true });
 FIG.vemeny = () => F.kilde("LIHKKU BEIVVIIN! (gratulerer med dagen, nordsamisk)\n\nBidos: reinkjøtt, potet, gulrot. Lagd etter oppskriften til bestemora til en av oss.\nBidos uten kjøtt: vår egen variant med bønner. Den er ikke tradisjonell.\nGáhkku: inneholder hvete og melk.\nMultekrem: inneholder melk.\n\nSpør oss gjerne om historien bak rettene.", { slag: "brev", tittel: "Menykort", hvem: "en 10. klasse", tenkt: true });
 FIG.vehummus = () => F.oppskrift({ tittel: "Hummus til deling", porsjoner: 6, enhet: "som smårett", tid: "15 min", bilde: F.rett("hummus"), ting: [[2, "bokser", "kikerter (à ca. 240 g avrent)"], [1, "ss", "tahini (sesampasta)"], [0.5, "", "sitron, saften"], [2, "fedd", "hvitløk"], [1, "dl", "olivenolje eller rapsolje"], [0.5, "ts", "spisskummen"], [0.5, "ts", "salt"], ["", "", "litt av kikertvannet"]], utstyr: ["stavmikser eller hurtigmikser", "sil", "vid skål"], steg: ["Sil av kikertene, og spar litt av vannet.", "Ha alt i mikseren, og kjør til hummusen er helt glatt.", "Er den for tykk, rører du inn litt kikertvann.", "Smak til med mer salt og sitron.", "Stryk den ut i en vid skål. Lag en grop med skjeen, og hell litt olje i gropa.", "Pynt med noe som viser hva som er i: hele kikerter og litt spisskummen."], tips: "Tahini er laget av sesam, som er et allergen. Bytt med mer olje om noen ikke tåler det. Server med pita og grønnsaksstaver." });
-FIG.veplan = () => F.tabell([["Når", "Hva", "Hvem"], ["to uker før", "spørre om allergi og regler for mat", "Vertene"], ["én uke før", "prøvelage, skrive menykort", "Kjøkken"], ["dagen før", "handle, dekke på, lage kald mat", "alle"], ["samme dag", "varmmat, ta imot gjester", "alle"], ["etterpå", "rydde, dele rester, evaluere", "alle"]]);
+FIG.veplan = () => F.tabell([["Når", "Hva", "Hvem"], ["to uker før", "spørre om allergi og regler for mat", "vertene"], ["én uke før", "prøvelage, skrive menykort", "kokkene"], ["dagen før", "handle, dekke på, lage kald mat", "alle"], ["samme dag", "varmmat, ta imot gjester", "alle"], ["etterpå", "rydde, dele rester, evaluere", "alle"]]);
 FIG.vetre = () => rad([[F.mat("kikerter"), "smak som bærer en historie"], [F.bilde("bordskikk", { nr: false }), "en måte å spise på"], [F.bilde("maltid", { nr: false }), "noen å spise sammen med"]], 170);
 lag({
   id: "mh10-vertskap", kap: "Mat og kultur", navn: "Et måltid som forteller noe", ikon: "🕯️", om: "Planlegg, lag og hold et måltid der maten sier noe om hvem dere er.",

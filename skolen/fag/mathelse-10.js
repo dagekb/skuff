@@ -50,13 +50,13 @@ const sorter = (l, n, r) => {
   return { type: "sorter", sp: x.sp, kurver: x.k, ting: r.bland(ut).map(t => [t[0], t[1]]), hint: x.hint, losning: x.k.map((k, i) => `**${k}:** ${ut.filter(t => t[1] === i).map(t => t[0]).join(" · ")}`).join("\n") + ut.filter(t => t[2]).slice(0, 2).map(t => "\n" + t[2]).join("") };
 };
 // Oppgaver til en tegning: trykk på delen, delen med spørsmålstegn, eller tallene på tegningen
-// uten: { a: "b" } = b teller ikke som en egen del når a skal trykkes på. ei: { a: "b" } = de to er aldri gale svar for hverandre. bare: { a: "trykk" } = delen brukes bare til å trykke på («spor»: bare med spørsmålstegn). utall: ingen tall på tegningen
+// uten: { a: "b" } = b teller ikke som en egen del når a skal trykkes på. ei: { a: "b" } = de to er aldri gale svar for hverandre. bare: { a: "trykk" } = delen brukes bare til å trykke på («spor»: bare med spørsmålstegn). utall: ingen tall på tegningen. tr: spørsmålet når man skal trykke (@ er navnet)
 const bildeQ = (l, n, r) => {
   const B = r.av(l.filter(x => n >= (x.n ? x.n[0] : 1) && n <= (x.n ? x.n[1] : 5))), L = B.l || (B.l = R(B.d).map(([g, k, navn, om]) => ({ n: +g, k, navn, om }))), mulig = L.filter(d => d.n <= n), nye = mulig.filter(d => d.n >= n - 1), d = r.av(nye.length > 1 ? nye : mulig), har = (m, a, b) => ` ${(m || {})[a] || ""} `.includes(` ${b} `), kryss = (a, b) => har(B.ei, a.k, b.k) || har(B.ei, b.k, a.k), kan = (y, m) => !(B.bare || {})[y.k] || B.bare[y.k] === m, andre = r.trekk(L.filter(y => y !== d && y.n <= n + 1 && !kryss(d, y)), 3), alene = andre.filter((y, i) => kan(y, "spor") && !andre.slice(0, i).some(z => kryss(y, z))), blant = L.map(y => y.k).filter(k => !har(B.uten, d.k, k)), T = kan(d, "trykk"), M = kan(d, "spor"), o = B.o || {}, los = [{ t: `**${stor1(d.navn)}:** ${pkt(d.om)}`, f: F.bilde(B.b, { ...o, navn: [d.k], lys: [d.k] }) }];
   const slag = velg(r, [[T && n < 4 ? 3 : 0, "navn"], [M ? n < 5 ? 3 : 1 : 0, "spor"], [M && !B.utall && n > 1 && L.length > 3 && alene.length > 1 ? 2 : 0, "tall"], [T && n > 1 ? 3 : 0, "ledd"], [M && n > 2 ? 2.5 : 0, "gjor"]].filter(x => x[0]));
-  if (slag === "navn") return { type: "trykk", sp: `Hvor er **${d.navn}**? Trykk på tegningen.`, bilde: B.b, svar: d.k, blant, o, losning: los };
+  if (slag === "navn") return { type: "trykk", sp: (B.tr || "Hvor er @? Trykk på tegningen.").replace("@", `**${d.navn}**`), bilde: B.b, svar: d.k, blant, o, losning: los };
   if (slag === "spor") return { type: "valg", sp: B.sp || "Hva viser delen med spørsmålstegnet?", fig: F.bilde(B.b, { ...o, spor: d.k }), svar: d.navn, feil: andre.map(y => y.navn), losning: los };
-  if (slag === "tall") { const p = r.bland([d, ...alene]); return { type: "par", sp: "Hvilket navn hører til hvert tall på tegningen?", fig: F.bilde(B.b, { ...o, tall: p.map(y => y.k) }), par: p.map((y, i) => [String(i + 1), y.navn]), losning: [{ t: p.map((y, i) => `**${i + 1}** er ${y.navn}.`).join(" "), f: F.bilde(B.b, { ...o, navn: p.map(y => y.k) }) }] }; }
+  if (slag === "tall") { const p = r.bland([d, ...alene]); return { type: "par", sp: "Hva hører til hvert tall på tegningen?", fig: F.bilde(B.b, { ...o, tall: p.map(y => y.k) }), par: p.map((y, i) => [String(i + 1), y.navn]), losning: [{ t: p.map((y, i) => `**${i + 1}** er ${y.navn}.`).join(" "), f: F.bilde(B.b, { ...o, navn: p.map(y => y.k) }) }] }; }
   if (slag === "ledd") return { type: "trykk", sp: `Trykk på det beskrivelsen passer til:\n\n{lilla:«${pkt(stor1(d.om))}»}`, bilde: B.b, svar: d.k, blant, o, losning: los };
   return { type: "valg", sp: "Hva passer til delen med spørsmålstegnet?", fig: F.bilde(B.b, { ...o, spor: d.k }), svar: stor1(pkt(d.om)), feil: andre.map(y => stor1(pkt(y.om))), losning: los };
 };
@@ -410,11 +410,11 @@ lag({
 2 # Den stekte risen er klissete, for den ble laget av dampende fersk ris.`, hint: "Hva ser du på maten: svidd, blekt eller vått?" }
   ],
   I: [
-    { b: "koking", n: [1, 4], o: { nr: false }, d: `1 # trekke # å trekke # væsken er varm og urolig, men bobler nesten ikke; passer til fisk
+    { b: "koking", n: [1, 4], tr: "Hvilken gryte viser @? Trykk på den.", o: { nr: false }, d: `1 # trekke # å trekke # væsken er varm og urolig, men bobler nesten ikke; passer til fisk
 1 # smaakoke # å småkoke # små bobler stiger rolig; passer til gryteretter og saus
 2 # fosskoke # å fosskoke # store bobler og mye bevegelse; passer til pasta
 3 # posjere # å posjere # maten gjøres forsiktig ferdig i væske godt under kokepunktet` },
-    { b: "bruning", n: [2, 5], o: { nr: false }, sp: "Hvor langt er bruningen kommet der spørsmålstegnet står?", d: `1 # blek # ikke brunet # her har det vært for lav varme eller for mye vann
+    { b: "bruning", n: [2, 5], tr: "Hvilken skive er @? Trykk på den.", o: { nr: false }, sp: "Hvor langt er bruningen kommet der spørsmålstegnet står?", d: `1 # blek # ikke brunet # her har det vært for lav varme eller for mye vann
 2 # lys # så vidt gyllen # her har bruningen nettopp begynt
 2 # brun # gyllenbrun # her er det mest smak, uten at noe er bittert
 3 # svidd # svidd # her er det bittert og svart, og det skjæres bort` }
@@ -457,7 +457,7 @@ Fisk i suppe skal # trekke # fosskoke|heve|gjære`
 /* ============================== BÆREKRAFTIG HVERDAGSMAT ============================== */
 FIG.mibygg = () => F.oppskrift({ tittel: "Byggotto med rotgrønnsaker og bønner", porsjoner: 4, tid: "50 min", bilde: F.mat("byggryn"), ting: [[3, "dl", "byggryn"], [1, "stk.", "løk"], [2, "stk.", "gulrøtter"], [200, "g", "kålrot"], [2, "ss", "rapsolje"], [1, "l", "varm grønnsakskraft"], [1, "boks", "hvite bønner"], [100, "g", "grønnkål"], [50, "g", "revet lagret ost"], [1, "stk.", "sitron"]], utstyr: ["vid gryte", "sleiv", "skjærefjøl og kniv", "rivjern"], steg: ["Hakk løken. Skjær gulrot og kålrot i små terninger, og strimle grønnkålen.", "Fres løk og rotgrønnsaker i oljen i fem minutter. Rør inn byggrynene.", "Hell i en tredel av kraften. La det småkoke, og rør av og til.", "Spe med resten av kraften etter hvert som den kokes inn, i alt 30–35 minutter. Smak: Grynene skal være møre med litt tygg.", "Skyll bønnene, og varm dem i gryta sammen med grønnkålen de siste fem minuttene.", "Ta gryta av plata. Rør inn osten, og smak til med sitron, salt og pepper."], tips: "Uten gluten: Bruk rundkornet ris i stedet for bygg, og regn 20 minutter. Uten melk: Dropp osten, og rør inn 1 ss olje og litt ekstra sitron. Les alltid på krafta." });
 const MIK = [["storfe", "storfekjøtt"], ["lam", "lammekjøtt"], ["svin", "svinekjøtt"], ["kylling", "kylling"], ["laks", "laks"], ["fisk", "torsk"], ["belg", "linser"], ["egg", "egg"]];
-FIG.miklima = () => F.soyler(MIK.filter(x => x[0] !== "lam").sort((a, b) => F.MATTALL.klima[b[0]] - F.MATTALL.klima[a[0]]).map(x => [x[1].replace("kjøtt", ""), F.MATTALL.klima[x[0]]]), { over: true, enhet: "kg CO₂-ekv. per kg" });
+FIG.miklima = () => F.soyler(MIK.filter(x => x[0] !== "lam").sort((a, b) => F.MATTALL.klima[b[0]] - F.MATTALL.klima[a[0]]).map(x => [x[0] === "svin" ? "svin" : x[1].replace("kjøtt", ""), F.MATTALL.klima[x[0]]]), { over: true, enhet: "kg CO₂-ekv. per kg" });
 FIG.mirester = () => F.bilde("rester", { navn: true });
 // Måneder i butikk, norsk vare: [første, siste] (kan gå over nyttår)
 const MISES = [["asparges", 5, 6], ["brokkoli", 6, 10], ["squash", 6, 9], ["sukkererter", 7, 9], ["mais", 8, 9], ["gresskar", 9, 11], ["rosenkål", 9, 1], ["grønnkål", 9, 3], ["purre", 7, 2], ["blomkål", 6, 10], ["rabarbra", 5, 9], ["reddik", 5, 10]], MND = "januar februar mars april mai juni juli august september oktober november desember".split(" "), iSes = (x, m) => x[1] <= x[2] ? m >= x[1] && m <= x[2] : m >= x[1] || m <= x[2];
@@ -474,7 +474,7 @@ lag({
     { t: "Prøv selv: Finn to porsjoner som gir omtrent like stort avtrykk.", f: F.sim("klimamat", { vare: "kylling", g: 150 }) },
     { t: "**Sesong** gjør maten billigere og bedre. Mye norsk grønt finnes hele året fra lager: gulrot, kål, kålrot og løk. Annet er på sitt beste bare noen uker.", f: FIG.misesong() },
     { t: "**Mat du kaster, er det dårligste kjøpet.** I 2024 ble det kastet 73 kg mat per innbygger i Norge, og nesten halvparten av det hjemme. Lag derfor «plan B» før du handler: Hva kan bli til noe nytt i morgen?", f: FIG.mirester() },
-    { t: "Bærekraft har flere sider enn klima. Fisk, grovt korn, belgvekster og grønnsaker er både sunt og lett for klimaet. Kjøtt fra sau og ku som beiter i utmarka, bruker areal vi ikke kan dyrke mat på, men gir høye utslipp av metan. Prisen avgjør også hva folk kan velge. Gode valg er **avveininger**, og det er lov å lande på ulike svar." },
+    { t: "Bærekraft har flere sider enn klima. Sild, sei, grovt korn, belgvekster og grønnsaker er både sunt og lett for klimaet. Kjøtt fra sau og ku som beiter i utmarka, bruker areal vi ikke kan dyrke mat på, men gir høye utslipp av metan. Prisen avgjør også hva folk kan velge. Gode valg er **avveininger**, og det er lov å lande på ulike svar." },
     { t: "Her er en middag som treffer på mye: norsk korn, rotgrønnsaker som finnes hele vinteren, og bønner som gir protein. Den koster lite og tåler å stå til i morgen.", f: FIG.mibygg() }
   ],
   B: `1 # sesong # tiden på året da en råvare er moden der du bor
@@ -650,7 +650,7 @@ lag({
 1 # gammelt # et gammelt egg # flyter opp fordi luftrommet er blitt stort
 2 # eldre # et egg som er noen uker # reiser seg på spissen, men ligger på bunnen
 3 # luft # luftrommet # vokser når vann fordamper gjennom skallet` },
-    { b: "tekstur", n: [1, 3], sp: "Hvilken tekstur viser spørsmålstegnet?", d: `1 # spro # sprø # knekker med en lyd når du biter
+    { b: "tekstur", n: [1, 3], tr: "Hvilket bilde viser noe som er @? Trykk på det.", sp: "Hvilken tekstur viser spørsmålstegnet?", d: `1 # spro # sprø # knekker med en lyd når du biter
 1 # kremet # kremet # er glatt og jevn og legger seg rundt tunga
 2 # seig # seig # må tygges lenge og strekker seg
 2 # saftig # saftig # slipper ut væske når du biter
@@ -768,7 +768,7 @@ lag({
 2 # parmesan i pastaen
 2 # tahini i hummusen`, antall: 6, hint: "Blir retten friskere, sprøere eller rundere?" }
   ],
-  I: [{ b: "grunnsmaker", n: [1, 3], sp: "Hvilken grunnsmak er det der spørsmålstegnet står?", d: `1 # salt # salt # løfter andre smaker og demper bittert
+  I: [{ b: "grunnsmaker", n: [1, 3], tr: "Hvilket bilde viser mat med grunnsmaken @? Trykk på det.", sp: "Hvilken grunnsmak er det der spørsmålstegnet står?", d: `1 # salt # salt # løfter andre smaker og demper bittert
 1 # sott # søtt # runder av både surt og bittert
 1 # surt # surt # gjør fet mat lettere og demper søtt
 1 # bittert # bittert # finnes i kaffe, grapefrukt og ruccola

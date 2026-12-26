@@ -851,7 +851,7 @@ lag({
 2 # Iftar i ramadan kan foregå slik. # sola går ned|fasten brytes med dadler og vann|mange ber|familien spiser middag sammen|gjester får te og søtsaker # Rekkefølgen varierer mellom familier og land.
 3 # Hvordan kan en rett bli et familieminne? # noen lager den til en bestemt dag|den gjentas år etter år|barna hjelper til|oppskriften skrives ned|neste generasjon lager sin egen variant # Det er gjentakelsen og menneskene som gir mening.
 4 # Klassen skal lage internasjonal matdag uten stereotypier. Hva er en god plan? # spør hvem som har lyst til å dele en rett|la dem fortelle selv om de vil|finn historien bak rettene|lag maten sammen|skriv lapper med innhold og allergener # Ingen skal være nødt til å representere et helt land.`,
-  Y: `1 # Mat kan vise hvem vi er, og det kalles [identitet|kalori]. Når vi spiser sammen, bygger vi [fellesskap|kjøkken].
+  Y: `1 # Mat kan vise hvem vi er, og det kalles [identitet|porsjon]. Når vi spiser sammen, bygger vi [fellesskap|kjøkken].
 2 # Halal betyr [tillatt|gratis] og hører til [islam|jødedommen]. Kosher hører til [jødedommen|hinduismen].
 3 # Bordskikk er [ulik|lik] fra sted til sted. Det høflige er å [følge med og spørre|gjøre narr].
 4 # Å tro at alle fra et land spiser det samme, er en [stereotypi|tradisjon]. Det beste er å [spørre|gjette].
