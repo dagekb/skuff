@@ -106,9 +106,9 @@ const DEL2 = () => [
     oppg: [
       { grad: 1, sp: "Hva er **brød**? Sett ring rundt fire ting.", svar: "Gáhkku, naan, pitabrød og grovbrød.", f: kort([[rt("gahkku")], [m("tomat")], [m("naan")], [m("pita")], [m("fisk")], [m("grovbrod")]], { kol: 3, h: 180 }) },
       { grad: 2, sp: "Hva sier vi på samefolkets dag? Sett kryss ved det som er riktig.", svar: "Lihkku beivviin!", f: jn([["", "Lihkku beivviin!"], ["", "God jul!"], ["", "Gratulerer med\nbursdagen!"]], { h: 90 }) },
-      { grad: 3, sp: "Tegn en rett som er vanlig hjemme hos deg, eller hos noen du kjenner. Hva heter den? Hvem lager den?", svar: "Fortell om retten din. Kanskje du kan lære bort hva den heter på et annet språk.", f: felt([""], { h: 200 }) },
+      { grad: 3, sp: "Tegn en rett som er vanlig hjemme hos deg, eller hos noen du kjenner. Hva heter den? Hvem lager den?", svar: "Fortell om retten din. Kanskje du kan lære bort hva den heter på et annet språk.", f: felt([""], { h: 420 }) },
       { grad: 4, sp: "Noor spiser ris med hånda. Jonas sier: «Må du ikke ha gaffel?» Hva kan Noor svare?", svar: "For eksempel: «Hjemme hos oss spiser vi ofte med hånda. Jeg har vasket den. Vil du prøve?» Folk spiser på mange måter." },
-      { grad: 5, sp: "Spør en som er mye eldre enn deg: Hva spiste du til middag da du var seks år? Hva er likt, og hva er annerledes nå?", svar: "Mange vil fortelle om fisk, poteter og grøt, eller om mat fra et annet land. Pizza og taco var ikke så vanlig før.", linjer: 2 }
+      { grad: 5, sp: "Spør en som er mye eldre enn deg: Hva spiste du til middag da du var seks år? Hva er likt, og hva er annerledes nå?", svar: "Mange vil fortelle om fisk, poteter og grøt, eller om mat fra et annet land. Pizza og taco var ikke så vanlig før.", f: felt(["før", "nå"], { h: 300 }) }
     ] }
 ];
 return [

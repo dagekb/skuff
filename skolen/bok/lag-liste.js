@@ -17,7 +17,7 @@ for (const id of last.liste()) {
   let b; try { b = last(id); } catch (e) { console.log(`Hopper over ${id}, som ikke kan leses ennå: ${e.message}`); continue; }
   ut.push(linje(id, b));
 }
-const orden = ["norsk", "matte", "engelsk", "samfunn", "natur", "krle", "fysikk", "kjemi", "biologi"], fag = b => orden.indexOf(b.fag.length > 1 ? "norsk" : b.fag[0]); ut.sort((a, b) => a.trinn - b.trinn || fag(a) - fag(b) || (a.navn < b.navn ? -1 : 1));
+const orden = ["norsk", "matte", "engelsk", "samfunn", "natur", "krle", "fysikk", "kjemi", "biologi", "mathelse", "musikk"], fag = b => orden.indexOf(b.fag.length > 1 ? "norsk" : b.fag[0]); ut.sort((a, b) => a.trinn - b.trinn || fag(a) - fag(b) || (a.navn < b.navn ? -1 : 1));
 const s = `/* Laget av lag-liste.js. Ikke rediger for hånd. ${ut.length} bøker. */\nconst BOKPDF = ${JSON.stringify("https://raw.githubusercontent.com/dagekb/skuff/boker/")};\nconst BOKLISTE = [\n${ut.map(x => JSON.stringify(x)).join(",\n")}\n];\n`;
 fs.writeFileSync(her("liste.js"), s); let h = fs.readFileSync(her("index.html"), "utf8"); const v = (f, p) => { h = h.replace(new RegExp(`(${f.replace(/[./]/g, "\\$&")}\\?v=)\\w+`), "$1" + p); };
 v("liste.js", hash(her("liste.js"))); for (const f of ["papir.js", "motor.js", "merker.js", "leser.js", "les.js", "bok.css", "hylle.css", "leser.css"]) v(f, hash(her(f)));

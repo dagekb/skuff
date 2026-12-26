@@ -518,7 +518,7 @@ const LANG = ["triangel", "rorklokker", "crash", "klokkespill"], KORT = ["claves
 const L = Q(`
 1 # 🥣 # Du slår med ei skje på en **gryte**. Hvilken lyd får du? # pling! # tokk! / pust! # Gryta er av metall. Metall klinger blankt.
 1 # 🚪 # Du banker på ei **dør av tre**. Hvilken lyd får du? # bank, bank! # pling, pling! / piiip! # Tre gir en tørr og kort lyd.
-12 # # Du har et tomt syltetøyglass av metall, en pinne og et gummistrikk. Hva **plinger**? # 🥫 boksen av metall # 🪵 pinnen av tre / ➰ strikken # Metall gir en blank lyd. Slå på boksen med ei skje og hør!
+12 # # Du slår på tre ting med ei skje. Hvilken **plinger**? # 🥫 en boks av metall # 🪵 en vedkubbe / 📦 en pappeske # Metall gir en blank lyd. Ta en tom boks, og hør selv!
 2 # g:stoff/skinn # Hva gjør **skinnet** på tromma når vi slår? # 🏀 Det spretter opp og ned. # 😴 Det ligger helt stille. / 🎨 Det skifter farge. # Skinnet er stramt. Det spretter så fort at vi hører det som lyd.
 2 # i:trompet # En trompet er laget av metall. Hva er det som lager **tonen**? # 💨 lufta vi blåser inn # 🔨 at vi slår på metallet / 🧵 strengene inni # Vi blåser i trompeten. Da svinger lufta i røret, og vi hører en tone.
 23 # # Hvem lager lyd med **luft** og hører til i kroppen din? # 🗣️ stemmen # 👏 klappene / 👣 trampene / 🫰 knipsene # Stemmen bruker luft fra lungene.
@@ -536,7 +536,7 @@ ferdighet({ id: "mu2-klang", fag: "musikk", trinn: 2, kap: "Hvordan musikken hø
     { t: "Noen har **strenger** som svinger. Vi stryker med en bue, eller vi knipser med fingrene.", f: F.lydbord([["bue", "fiolin"], ["knipsing", "gitar"]].map(([n, k], i) => ({ navn: n, f: F.instrument(k, { b: 84 }), s: lyd(k, i) }))) },
     { t: "I andre er det **luft** som svinger. Da må vi blåse.", f: F.lydbord([["fløyte", "floyte"], ["trompet", "trompet"]].map(([n, k], i) => ({ navn: n, f: F.instrument(k, { b: 84 }), s: lyd(k, i + 1) }))) },
     { t: "Her er **samme melodi** på tre instrumenter. Tonene er like, men lyden er ulik. Det heter **klang**.", f: F.lyder(["fiolin", "trompet", "xylofon"].map(k => ({ n: "C5 E5 G5 E5 C5:2", i: k, bpm: 116 })), { navn: ["Fiolin", "Trompet", "Xylofon"] }) },
-    { t: "**Nå du!** Bank forsiktig med en blyant på tre, metall og plast hjemme. Hva klinger **lengst**?", f: rad(["g:stoff/tre tre", "g:stoff/metall metall", "g:stoff/skinn skinn"]) }
+    { t: "**Nå du!** Bank forsiktig med en blyant på tre, metall og plast hjemme. Hva klinger **lengst**?", f: rad(["g:stoff/tre tre", "g:stoff/metall metall", "🧴 plast"]) }
   ],
   oppgave: blanding(L, [
     [[1, 2, 3], 6, (r, n) => { const g = r.av(G), k = r.av(GR[g]), f = r.trekk(G.filter(x => x !== g), n < 3 ? 2 : 3); return V(r, `${stor1(inavn(k))}. Hvordan lager vi lyd?`, stoff(g), f.map(stoff), { t: FORK[g], f: vis2(F.instrument(k, { b: 130 }), F.lyd(lyd(k))) }, "Se på bildet. Må vi slå, blåse eller bruke strenger?", { fig: F.instrument(k, { b: 170 }) }); }],

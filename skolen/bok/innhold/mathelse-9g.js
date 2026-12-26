@@ -79,7 +79,7 @@ Smør blir brunt rundt 140–150 grader og svir seg litt over det. Rapsolje tål
 
 ### Når er det trygt?`,
     { f: termo(), t: "Bruk steketermometer midt i det tykkeste stykket." },
-    { regel: "**Kylling, farse og rester:** 75 °C hele veien inn.\n**Hel biff:** Bakteriene sitter utenpå. Brun alle sidene, så kan den være rosa inni.\n**Fisk:** Saftig ved 50–55 °C. Gravide, små barn og syke bør ha den gjennomstekt.\n**Avkjøling:** Fra 60 til 10 °C på høyst to timer.\n**Frosne bær fra utlandet:** Kokes i ett minutt.", navn: "Trygg mat" },
+    { regel: "- **Kylling, farse og rester:** 75 °C hele veien inn.\n- **Hel biff:** Bakteriene sitter utenpå. Brun alle sidene, så kan den være rosa inni.\n- **Fisk:** Saftig ved 50–55 °C. Gravide, små barn og syke bør ha den gjennomstekt.\n- **Avkjøling:** Fra 60 til 10 °C på høyst to timer.\n- **Frosne bær fra utlandet:** Kokes i ett minutt.", navn: "Trygg mat" },
     { eks: "Du har tre liter varm suppe igjen kl. 19.00. Hvordan får du den trygt i kjøleskapet?", los: ["En full gryte er tykk, og midten holder seg varm i mange timer. Den er i faresonen hele natta.", "Fordel suppa i flate bokser, høyst 5 cm dype. Da slipper varmen ut mye fortere.", "Sett boksene i vasken med kaldt vann, og rør noen ganger.", "Når dampen er borte og boksen kjennes lunken, setter du den i kjøleskapet med lokket på gløtt. Merk den med dato."] }
   ], oppg: [
     { grad: 1, sp: "Hvilken temperatur?\n\na) kjøleskap\n\nb) fryser\n\nc) trygg kjernetemperatur for kylling\n\nd) faresonen", svar: "a) 4 °C. b) −18 °C. c) 75 °C. d) 8–60 °C." },
@@ -108,7 +108,7 @@ Spør først hva råvaren *gjør* i oppskriften. Egg i en omelett kan ikke bytte
     `### Smak til
 
 Når noe mangler, er det nesten alltid én av fem ting. Prøv i denne rekkefølgen, litt om gangen, og smak mellom hver.`,
-    { f: F.flyt(["Salt: får fram de andre smakene", "Syre: sitron, eddik, tomat", "Umami: soyasaus, ost, tomatpuré", "Sødme: honning, sukker, stekt løk", "Noe sprøtt på toppen"]), t: "Fra Kafé Dampen: «Smak. Vent. Smak igjen.»" }
+    { regel: "1. **Salt** får fram de andre smakene.\n2. **Syre:** sitron, eddik, tomat.\n3. **Umami:** soyasaus, moden ost, tomatpuré.\n4. **Sødme:** honning, sukker, stekt løk.\n5. **Noe sprøtt** på toppen.", navn: "Smak, vent, smak igjen" }
   ], oppg: [
     { grad: 1, sp: "Hva gjør du?\n\na) Yoghurten er tre dager over «best før».\n\nb) Kjøttdeigen er én dag over «siste forbruksdag».\n\nc) Det er mugg på én brødskive i posen.", svar: "a) Se, lukt og smak. Er den fin, spiser du den. b) Kast den. c) Kast brødet. Muggen kan ha spredt seg uten at du ser det." },
     { grad: 2, sp: "En kake bruker 250 g smør. Hvor mye rapsolje trenger du i stedet?", svar: "4/5 av 250 g er 200 g. 1 dl olje veier 90 g, så det er ca. 2,2 dl." },

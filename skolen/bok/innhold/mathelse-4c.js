@@ -74,7 +74,8 @@ del: [
   O(5, "Dere er kokker i matvogna. En kunde sier: «Suppa smaker ikke noe.» En annen sier om den samme suppa: «Den er for salt.» Hva kan dere sette på disken, så begge blir fornøyd? Forklar hvorfor dere ikke bør salte hele gryta mer.", "For eksempel små skåler med salt, sitronbåter, urter og yoghurt, så hver kunde kan smake til selv. Salter dere hele gryta, blir den enda verre for den andre, og salt kan ikke tas ut igjen.", { linjer: 4 })
 ] }
 ],
-sam: ["Smaksløkene på tunga kjenner fem grunnsmaker: søtt, salt, surt, bittert og umami.", "Nesa kjenner lukta av maten. Er den tett, smaker maten lite.", "Vi opplever smak ulikt. Ingen smaker feil.", "Mange må smake 8 til 10 ganger før de liker noe nytt.", "Smak, tenk og rett. Bruk ren skje, og ha i litt om gangen."] },
+sam: ["Smaksløkene på tunga kjenner fem grunnsmaker: søtt, salt, surt, bittert og umami.", "Nesa kjenner lukta av maten. Er den tett, smaker maten lite.", "Vi opplever smak ulikt. Ingen smaker feil.", "Mange må smake 8 til 10 ganger før de liker noe nytt.", "Smak, tenk og rett. Bruk ren skje, og ha i litt om gangen."],
+samf: prat([["leo", "Nesa gjør mye\nav jobben!"], ["una", "Ingen smaker\nfeil."], ["omar", "Litt om gangen,\nog ren skje."]], { h: 290 }) },
 
 { navn: "Mat som gjør godt", f: kapf4(), laer: ["hva maten gjør i kroppen", "kostrådene, og hvorfor vi har dem", "å variere maten gjennom dagen og uka", "hvor det er sukker, og hva det gjør med tennene", "hva som gjør et skolemåltid godt"],
 inn: [{ f: uker(4), t: "Uke 4. I dag åpner luka på prøve, og hele skolen får smake." }],

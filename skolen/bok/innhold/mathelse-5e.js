@@ -12,7 +12,7 @@ BOKER["mathelse-5"].mer = [...(BOKER["mathelse-5"].mer || []), () => [
 { navn: "Se, lukt, smak og tenk", f: kjoleskap(),
   laer: ["skille mellom «best før» og «siste forbruksdag»", "vite når mugg kan skjæres bort, og når alt må kastes", "skille reklame fra produktinformasjon, og sammenlikne to varer", "ta vare på rester og lage ny mat av dem", "lese det femte merket på lokkene"],
   inn: [
-    "Søndag 23. mai er dag 21. Det er langt til neste butikk, og alt som er kjøpt i Trondheim, har vært om bord i seks dager. Senait åpner kjøleskapet. Hva må spises i dag? Hva kan vente? Og hva må over bord?",
+    "Søndag 23. mai er dag 21. Det er langt til neste butikk, og alt de kjøpte i Trondheim på tirsdag, har vært om bord i fem dager. Senait åpner kjøleskapet. Hva må spises i dag? Hva kan vente? Og hva må over bord?",
     "Over bord går det for øvrig ingenting. På Lomvi tar de matavfallet med i land."
   ],
   del: [

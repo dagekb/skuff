@@ -58,7 +58,7 @@ const menykort = () => {
   let u = R(0, 0, 470, 560, "#fbf6e9", 4, 2.2, "#8c6a44") + R(12, 12, 446, 536, "none", 2, 1.4, "#8c6a44") + TX(235, 58, "KAFÉ DAMPEN", { s: 32, v: 700, f: "#6b2a24" }) + TX(235, 84, "Rossvik, 2. september 1971", { s: 17, v: 400, serif: true, f: "#5b4a34" });
   RETTER71.forEach(([n, p], i) => { const y = 122 + i * 28; u += TX(40, y, `${i + 1}.`, { s: 18, a: "start", v: 600, serif: true, f: "#3d3226" }) + TX(74, y, n, { s: 18, a: "start", v: 400, serif: true, f: "#3d3226" }) + TX(430, y, p, { s: 18, a: "end", v: 400, serif: true, f: "#3d3226" }); });
   const y = 122 + 13 * 28; u += TX(40, y, "14.", { s: 18, a: "start", v: 600, serif: true, f: "#3d3226" }) + strek(`M76 ${y - 5}H232`, "#3d3226", 2.6) + TX(246, y, "(torsdag)", { s: 18, a: "start", v: 400, serif: true, f: "#3d3226" }) + TX(430, y, "4,50", { s: 18, a: "end", v: 400, serif: true, f: "#3d3226" }) + TX(235, y + 42, "Kaffe med påfyll kr 1,00", { s: 16, v: 400, serif: true, f: "#5b4a34" });
-  return fig(470, 560, u, "Et gammelt menykort fra Kafé Dampen med fjorten nummererte retter og priser. De tretten første har navn, som kjøttkaker og lapskaus. Nummer fjorten har bare en strek der navnet skulle stått, torsdag i parentes og prisen 4,50", 440);
+  return fig(470, 560, u, "Et gammelt menykort fra Kafé Dampen med fjorten nummererte retter og priser. De tretten første har navn, som kjøttkaker og lapskaus. Nummer fjorten har bare en strek der navnet skulle stått, torsdag i parentes og prisen 4,50", 405);
 };
 /* Forsiden: et serveringsfat og linja uten navn */
 const forside9 = () => {
@@ -79,7 +79,7 @@ const templinje = () => {
 const ruter = (l, alt, b = 156) => fig(l.length * b, 176, l.map(([t, n], i) => G(i * b, 0, 1, R(3, 0, b - 10, 118, "#fbf8f1", 6, 1.8, "#c9bda4") + G((b - 104) / 2, 14, 1, t) + TX((b - 4) / 2, 140, n, { s: 16.5 }))).join(""), alt, l.length * b);
 const BOB = (x, y, r = 5) => C(x, y, r, "#dff0fa", 1.6, "#7fb0d2");
 /* Navnet i permen: «S. Mans» og en krusedull. Med svar = true står det også slik det skal leses */
-const navnetrekk = svar => fig(600, 130, R(4, 4, svar ? 592 : 400, 120, "#f4ecd6", 4, 2, "#b9a77f") + TX(40, 82, "S. Mans", { s: 46, a: "start", v: 500, serif: true, k: 'font-style="italic"', f: "#2b3a6b" }) + strek("M192 80c6 -4 10 -14 16 -20c8 -8 16 -4 14 6c-2 12 -16 18 -20 8c-2 -8 6 -14 14 -14c8 2 12 2 18 -2c-6 10 -10 22 -4 23c8 1 14 -12 17 -22c-4 10 -7 22 0 22c7 0 12 -10 16 -18c2 -4 6 -5 8 -1c-6 8 -8 18 -4 20c22 4 40 -6 62 -12", "#2b3a6b", 3.2) + (svar ? pil(352, 74, 392, 74, GRA, 2.6) + TX(404, 82, "Mansour", { s: 42, a: "start", v: 600, serif: true, k: 'font-style="italic"', f: "#2b3a6b" }) : ""), svar ? "Navnetrekket i permen, S. Mans og en krusedull, og ved siden av det samme navnet skrevet tydelig: Mansour" : "Et navnetrekk skrevet med blå penn: S. Mans, og så en krusedull", 600);
+const navnetrekk = svar => fig(svar ? 600 : 400, 130, R(4, 4, svar ? 592 : 392, 120, "#f4ecd6", 4, 2, "#b9a77f") + TX(40, 82, "S. Mans", { s: 46, a: "start", v: 500, serif: true, k: 'font-style="italic"', f: "#2b3a6b" }) + strek("M190 80c5 -2 9 -9 14 -13c6 -4 9 1 5 7c-4 6 -10 7 -10 2c1 -6 10 -9 17 -7c5 1 8 -3 10 -4c-3 6 -3 10 1 10c5 0 9 -5 12 -8c-2 4 -1 7 3 7c5 0 7 -5 12 -6c5 -1 6 3 11 3c22 0 42 -13 80 -9", "#2b3a6b", 3) + (svar ? pil(362, 74, 396, 74, GRA, 2.6) + TX(408, 82, "Mansour", { s: 42, a: "start", v: 600, serif: true, k: 'font-style="italic"', f: "#2b3a6b" }) : ""), svar ? "Navnetrekket i permen, S. Mans og en krusedull, og ved siden av det samme navnet skrevet tydelig: Mansour" : "Et navnetrekk skrevet med blå penn: S. Mans, og så en krusedull", svar ? 600 : 260);
 const V = { navnetrekk, S, ROD, BLA, GRONN, GUL, ORANSJE, BRUN, GRA, PAPIR, BLEKK, LYS, SERIF, P, C, E, R, G, TX, strek, pil, fig, inn, seri, terning, tegn, tegnrad, TEGN9, side41, menykort, tavla, ruter, BOB, RETTER71 };
 
 bok("mathelse-9", {
@@ -158,11 +158,9 @@ bok("mathelse-9", {
   inn: [
     `Torsdag 15. januar 2026 legger Kristin Lindvik en blå notatbok på kjøkkenbenken til 9B. Hjørnene er slitt runde, og den lukter svakt av krydder og gammelt skap.
 
-Boka ble funnet før jul, bak en løs plate på kjøkkenet i den gamle Kafé Dampen. Kafeen lå ved porten til Rossvik Verft og holdt åpent fra 1958 til 1983. De siste fjorten årene het kokken Severin Mansen, ifølge lønnslista til verftet. På innsiden av permen har han skrevet navnet sitt selv.`,
-    { f: navnetrekk(), t: "Navnetrekket i permen." },
-    `Det er alt noen vet om ham. Han lagde maten, og han sa ikke stort.
-
-I taket på kafeen hang menyen. Den så slik ut:`,
+Boka ble funnet før jul, bak en løs plate på kjøkkenet i den gamle Kafé Dampen. Kafeen lå ved porten til Rossvik Verft og holdt åpent fra 1958 til 1983. De siste fjorten årene het kokken Severin Mansen, ifølge lønnslista til verftet. Det er alt noen vet om ham. Han lagde maten, og han sa ikke stort. På innsiden av permen har han skrevet navnet sitt selv.`,
+    { f: navnetrekk() },
+    `I taket på kafeen hang menyen. Den så slik ut:`,
     { f: menykort(), t: "Menyen på Kafé Dampen fra 1971. Nummer 14 ble bare servert på torsdager." },
     `Tretten retter har navn. Den siste har en strek. Folk som ville ha den, sa «en strek, takk», og så fikk de en dyp bolle med noe varmt.
 

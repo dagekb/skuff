@@ -37,10 +37,10 @@ return [
     { f: farget(), t: "Oddnys selleri. **Hvor har vannet gått?**" },
     { f: oppskrift("fat") },
     { regel: "«Klarer dere å få **alle seks** delene på ett fat?» spør Oddny. Fatet er ferdig når du kan peke på dem: rot, stilk, blad, blomst, frukt og frø. La gjestene gjette hva som er hva.", navn: "Slik vet du at det er ferdig" },
-    { visste: "Bytt innen samme del! Gulrot kan bli reddik eller kålrot. Brokkoli kan bli blomkål. Paprika kan bli tomat. Solsikkefrø kan bli erter. Dippen til Leo er god til alt sammen.", navn: "Bytt og varier" },
+    { visste: "Bytt innen samme del! Gulrot kan bli reddik eller kålrot. Brokkoli kan bli blomkål. Paprika kan bli tomat. Selleri kan bli knutekål. Solsikkefrø kan bli erter. Dippen til Leo er god til alt sammen.", navn: "Bytt og varier" },
     { regel: "Du skal bare spise planter og bær når en **voksen** vet hva det er. Noen er giftige. Rabarbra er et eksempel: Stilken er god i grøt, men **bladene er giftige**.", navn: "Spør først" }
   ], oppg: [
-    O(1, "Hvilken del av planten er det? Trekk strek.", kobl([[[M("gulrot"), "gulrot"], "blad"], [[M("salat"), "salat"], "rot"], [[M("eple"), "eple"], "frø"], [[M("erter"), "erter"], "frukt"]], [1, 0, 3, 2]), "Gulrot: rot. Salat: blad. Eple: frukt. Erter: frø."),
+    O(1, "Hvilken del av planten er det? Trekk strek.", kobl([[[M("gulrot"), "gulrot"], "rot"], [[M("salat"), "salat"], "blad"], [[M("eple"), "eple"], "frukt"], [[M("erter"), "erter"], "frø"]], [2, 0, 3, 1], { h: 98 }), "Gulrot: rot. Salat: blad. Eple: frukt. Erter: frø."),
     O(2, "Sett ring rundt alt som har vokst **under jorda**.", kort([[M("potet"), "potet"], [M("tomat"), "tomat"], [M("reddik"), "reddik"], [M("brokkoli"), "brokkoli"], [M("lok"), "løk"], [M("mais"), "mais"]], { kol: 3, h: 184 }), "Potet, reddik og løk."),
     O(3, "Skriv navnene på delene i superplanta: **blad, blomst, frukt, frø, rot, stilk**.", superplanta(false), "a blomst, b frukt, c frø, d blad, e stilk, f rot."),
     O(3, "Agurken har frø inni. Er den en rot, en stilk eller en frukt for planten? Hvordan vet du det?", "", "En frukt. Det er frukten som har frø inni seg.", { linjer: 1 }),
@@ -56,7 +56,7 @@ return [
     { f: melkemat(), t: "**Finn noe som er laget av melk eller korn hjemme hos deg.**", stor: true },
     "### Mat fra nærheten\n\nNoe av maten vi spiser, har reist langt. Bananen har reist over havet. Annen mat vokser rett ved siden av oss. Den kaller vi **lokal mat**, og den er ulik fra sted til sted.",
     { f: lokal(), t: "**Hva kan man høste, fiske eller dyrke der du bor?**", stor: true },
-    { snakk: "Mange i Nord-Norge har reinkjøtt, multer og fisk fra stedet der de bor. I Hardanger er det epletrær overalt. Hvilken mat er stedet ditt kjent for? Spør en voksen." },
+    { snakk: "Mange i Nord-Norge har reinkjøtt, multer og fisk fra stedet der de bor. I Hardanger er det mange epletrær. Hvilken mat er stedet ditt kjent for? Spør en voksen." },
     "### Smør med muskler\n\nFløte er den fete delen av melka. Den er full av bitte små dråper med fett. Når du rister hardt, klistrer dråpene seg sammen. Først blir fløten til krem. Så sier det klunk, og der ligger en klump **smør**. Den tynne væsken som er igjen, heter **kjernemelk**.",
     { f: oppskrift("smor") },
     { f: oppskrift("flatbrod") },
@@ -66,7 +66,7 @@ return [
     { f: oddnysbod(), t: "**Spor 4.** Hvem lager mat til tretti, men handler bare til én?" },
     "«Og en ting til», sier Oddny. «Den som handlet, gikk litt bredbeint. Som om bakken gynget.»\n\nBarna ser på hverandre. Mira skriver så blyanten knirker. Kaptein spiser det ene hjørnet av arket."
   ], oppg: [
-    O(1, "Hvor kommer maten fra? Trekk strek.", kobl([[[M("yoghurt"), "yoghurt"], [KS("aker", 100), "åkeren"]], [[M("grovbrod"), "brød"], [KS("kubeite", 100), "kua"]], [[M("koktegg"), "egg"], [KS("honsehus", 100), "høna"]]], [1, 0, 2], { h: 124 }), "Yoghurt: kua. Brød: åkeren. Egg: høna."),
+    O(1, "Hvor kommer maten fra? Trekk strek.", kobl([[[M("yoghurt"), "yoghurt"], [KS("kubeite", 100), "kua"]], [[M("grovbrod"), "brød"], [KS("aker", 100), "åkeren"]], [[M("koktegg"), "egg"], [KS("honsehus", 100), "høna"]]], [1, 2, 0], { h: 124 }), "Yoghurt: kua. Brød: åkeren. Egg: høna."),
     O(2, "Skriv 1, 2, 3 og 4 i rutene, så melka reiser riktig vei.", kort([[KS("meieri", 170), "meieri"], [KS("kubeite", 170), "kua"], [KS("butikkmelk", 170), "butikk"], [KS("tankbilen", 170), "tankbil"]], { h: 260, rute: true, bs: 1.05 }), "Meieri 3, kua 1, butikk 4, tankbil 2."),
     O(3, "Skriv **R** hvis setningen er riktig, og **G** hvis den er gal.", VG(["Smør er laget av korn.", "På mølla blir korn til mel.", "Melka blir varmet opp på meieriet."]), "G, R, R. Smør er laget av fløte, som kommer fra melk."),
     O(4, "Hvorfor blir melka varmet opp på meieriet? Og hvorfor må den være kald etterpå?", "", "Varmen dreper bakterier som kan gjøre oss syke. Kulden gjør at nye bakterier vokser sakte.", { linjer: 2 }),

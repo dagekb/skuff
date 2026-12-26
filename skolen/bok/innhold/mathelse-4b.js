@@ -141,6 +141,7 @@ del: [
   O(5, "Lag en meny til en klassefest for tjue elever. Tre tåler ikke melk, to har cøliaki, og fire spiser ikke svinekjøtt. Alle skal kunne spise det samme. Forklar hvorfor menyen din passer for alle.", "For eksempel linsegryte med ris, en stor fruktsalat og vann. Linser, ris, tomat og krydder er uten gluten, melk og kjøtt. Husk å sjekke krydderblandingen og bruke rent utstyr.", { linjer: 5 })
 ] }
 ],
-sam: ["Riktig redskap gjør jobben lettere, tryggere og mer nøyaktig.", "1 ss er 3 ts. 1 liter er 10 dl. Desiliter måler plass, og gram måler vekt.", "Skal dere være dobbelt så mange, må du doble alt i oppskriften.", "Vann blir ikke varmere enn 100 grader. Ei panne blir mye varmere, og da får maten brun skorpe.", "Aldri vann på brennende fett. Legg på lokk, skru av plata og rop på en voksen.", "Les hele oppskriften først, og tell bakover fra når dere skal spise.", "Et godt måltid har noe grønt, noe av korn eller potet og noe med protein."] }
+sam: ["Riktig redskap gjør jobben lettere, tryggere og mer nøyaktig.", "1 ss er 3 ts. 1 liter er 10 dl. Desiliter måler plass, og gram måler vekt.", "Skal dere være dobbelt så mange, må du doble alt i oppskriften.", "Vann blir ikke varmere enn 100 grader. Ei panne blir mye varmere, og da får maten brun skorpe.", "Aldri vann på brennende fett. Legg på lokk, skru av plata og rop på en voksen.", "Les hele oppskriften først, og tell bakover fra når dere skal spise.", "Et godt måltid har noe grønt, noe av korn eller potet og noe med protein."],
+samf: prat([["leo", "1 ss er\nikke 1 ts!"], ["mira", "Les hele\noppskriften."], ["omar", "Tell\nbakover."], ["una", "Skru ned når\ndet koker."]], { h: 290 }) }
 ]; }];
 }

@@ -165,7 +165,7 @@ Tre vaner hjelper mest: Gå med **liste**. Gå **mett**. Kjøp råvarer du kan b
 { navn: "Påstander om mat", ferd: ["mh10-paastander"], km: "KM13638", antall: [1, 1, 2, 1, 2],
   inn: [
     `E-posten fra Vital Haugbru har et vedlegg. Det er plakaten som skal henge over serveringen.`,
-    { f: F.reklame({ slagord: "Energi fra naturen!", vare: "juice", slag: "plakat", merke: "Grønnkraft", pris: 299, farge: "grønn", triks: ["sunn", "kjent", "hast"], vis: true }), t: "Plakaten. Butikken, pulveret og alle tallene er funnet på for boka." },
+    { f: F.reklame({ slagord: "Energi fra naturen!", vare: "juice", slag: "plakat", merke: "Grønnkraft", pris: 299, farge: "grønn", triks: ["sunn", "kjent", "hast"], vis: true }), t: "Plakaten. Flaska er pulveret rørt ut i vann. Butikken, pulveret og tallene er funnet på for boka." },
     `I e-posten står det mer: *Grønnkraft renser kroppen, gir deg energi og er rikt på jern. 9 av 10 kunder føler seg bedre etter en uke. 100 % naturlig.*
 
 Amina leser høyt. «Er dette sant?»
@@ -223,7 +223,7 @@ Den sterke har en *regel* (når er det greit?), et *faktum* fra saken og en *gre
 
 Begynn heller ikke med «I dagens samfunn». Begynn med det som gjør saken vanskelig: «Klassen mangler penger, og noen vil gi dem. Prisen er en logo ved bordenden.» Da vet leseren med en gang hva som står mot hva.
 
-Muntlig gjelder det samme, men kortere. Si hva du mener, gi den beste grunnen, nevn det beste argumentet mot deg, og svar på det. Det tar et halvt minutt, og de fleste stopper etter det første.
+Muntlig gjelder det samme, men kortere. Si hva du mener, gi den beste grunnen, nevn det beste argumentet mot deg, og svar på det. Det tar et halvt minutt, og de fleste stopper etter det første. Den som svarer på motargumentet, viser at hen har tenkt gjennom saken fra begge sider.
 
 ### Saken
 Etter at klassen sa nei til Grønnkraft, kommer det et nytt tilbud. Det er fra Brunos bruskiosk ved stasjonen, som også er oppdiktet.
@@ -251,5 +251,5 @@ En boks Sprutt er på 33 centiliter og har 10 gram sukker per desiliter. Birgitt
   ],
   sam: ["Det er mønsteret over tid som teller for helsa, ikke det enkelte måltidet. Risiko sier noe om grupper, ikke om deg.", "Kunnskap er ikke nok. Tid, pris, reklame og vaner bestemmer også, og derfor deler flere ansvaret.", "Digitale verktøy gir anslag. Se på matvaregruppene først, bruk flere dager, og pass på personvernet.", "Sammenlign enhetspris, og spør hva du egentlig betaler for. Baksiden forteller mer enn forsiden.", "Still fem spørsmål til en påstand: Hva sies? Hvem sier det? Hva er beviset? Hva sier andre? Hvor sikkert er det?", "Den som er åpen om usikkerhet, er ofte mer til å stole på enn den som er skråsikker.", "En drøfting har to sider, en avveiing og en konklusjon som følger av den."] },
 ]];
-function linjeKim() { const d = [["ma", 2], ["ti", 4], ["on", 2], ["to", 5], ["fr", 3], ["lø", 1], ["sø", 4]], H = 190, X = i => 74 + i * 74, Y = v => H - v * 30; return fig(600, 236, seri(7, v => v < 6 ? strek(`M50 ${Y(v)}H580`, S, v ? 1 : 2.2, v ? 'opacity=".2"' : "") + TX(40, Y(v) + 6, v, { s: 17, a: "end", v: 500 }) : "") + d.map(([n, v], i) => R(X(i) - 4, Y(v), 48, v * 30, SALV, 3, 1.8) + TX(X(i) + 20, H + 24, n, { s: 18 })).join("") + strek(`M50 ${Y(3)}H580`, TEGL, 3, 'stroke-dasharray="8 6"') + TX(584, Y(3) - 8, "snitt", { s: 17, a: "end", f: TEGL, v: 700 }), "Søylediagram med porsjoner frukt og grønt per dag: mandag 2, tirsdag 4, onsdag 2, torsdag 5, fredag 3, lørdag 1, søndag 4. Snittet er 3", 600); }
+function linjeKim() { const d = [["ma", 2], ["ti", 4], ["on", 2], ["to", 5], ["fr", 3], ["lø", 1], ["sø", 4]], H = 190, X = i => 74 + i * 74, Y = v => H - v * 30; return fig(600, 236, seri(7, v => v < 6 ? strek(`M50 ${Y(v)}H580`, S, v ? 1 : 2.2, v ? 'opacity=".2"' : "") + TX(40, Y(v) + 6, v, { s: 17, a: "end", v: 500 }) : "") + d.map(([n, v], i) => R(X(i) - 4, Y(v), 48, v * 30, SALV, 3, 1.8) + TX(X(i) + 20, H + 24, n, { s: 18 })).join("") + strek(`M50 ${Y(3)}H580`, TEGL, 3, 'stroke-dasharray="8 6"') + TX(X(5) + 20, Y(3) - 9, "snitt", { s: 17, f: TEGL, v: 700 }), "Søylediagram med porsjoner frukt og grønt per dag: mandag 2, tirsdag 4, onsdag 2, torsdag 5, fredag 3, lørdag 1, søndag 4. Snittet er 3", 600); }
 }

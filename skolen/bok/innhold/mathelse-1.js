@@ -238,7 +238,7 @@ return [
       { grad: 4, sp: "Una har gjort alle de fem tingene. Så faller en hårlokk ned i øynene, og Una stryker den bort med hånda. Hva må Una gjøre nå?", svar: "Vaske hendene en gang til, for Una tok på håret." },
       { grad: 5, sp: "Selma har verken hår, ermer eller ringer. Lag ei egen liste til Selma. Hva bør en sel gjøre før matlagingen?", svar: "For eksempel: vaske luffene, tørke halen, ta på et stort forkle og ikke slikke på sleiva.", linjer: 3 }
     ] },
-  { navn: "Redskapene våre", ferd: ["mh1-redskap"], km: "KM13621", antall: [1, 0, 0, 0, 0],
+  { navn: "Redskapene våre", ferd: ["mh1-redskap"], km: "KM13621", antall: [0, 1, 0, 0, 0],
     inn: [
       "Selma er først i skuffen.",
       { f: selmahatt(), t: "Hva er det Selma har på hodet?" },
@@ -269,8 +269,8 @@ return [
       { tenk: "Her er det **sju ting** som ikke er trygge. Klarer du å finne alle?", f: F.bilde("sikkerkjokken", { anim: false }), svar: "Løst hår. Håndtaket på kjelen stikker ut. Et håndkle ligger ved plata. Det er vann på gulvet. En skuff står åpen. En kniv ligger i oppvaskvannet. En ledning ligger ved vannet." },
       { regel: "- En plate er varm **lenge** etter at den er slått av.\n- Snu håndtaket **inn over** komfyren.\n- Bruk **tørre** grytekluter.\n- Pass deg for **dampen** når noen løfter på lokket.", navn: "Når noe er varmt" },
       { regel: "- Skjær bare når en voksen er ved siden av.\n- Hold i **skaftet**, og ha maten på skjærefjøla.\n- Stå rolig. Se på det du skjærer, ikke på den du prater med.\n- Legg aldri kniven i oppvaskvannet. Der kan ingen se den.", navn: "Når noe er skarpt" },
-      { regel: "1. Rop på en voksen med en gang.\n2. Hold det som er brent, under **lunkent, rennende vann** i 20 minutter.", navn: "Hvis noen brenner seg", f: `<div style="max-width:215px;margin:auto">${brent()}</div>` },
-      { f: oppskrift({ tittel: "Kokt egg", til: 4, enhet: "egg", tid: "15 min", voksen: "ved komfyren", bilde: m("koktegg"), ting: [[4, "", "egg", m("egg")], ["", "", "vann", m("vann")], ["litt", "", "salt", m("salt")]], utstyr: [["kjele", k("kasserolle")], ["øse", k("ose")], ["klokke", k("minuttur")], ["bolle", k("bakebolle")]], steg: [["Den voksne koker opp vann i en kjele.", EGG[0]], ["Legg eggene forsiktig oppi med øsa, ett om gangen.", EGG[1]], ["La dem koke i 10 minutter. Følg med på klokka.", EGG[2]], ["Den voksne heller av det varme vannet og fyller på med kaldt.", EGG[3]], ["Skrell eggene når de er kalde nok til å holde i.", EGG[4]]], tips: "Den som ikke tåler egg, kan ha hummus eller avokado på brødskiva." }) },
+      { regel: "1. Rop på en voksen med en gang.\n2. Hold det som er brent, under **lunkent, rennende vann** i 20 minutter.", navn: "Hvis noen brenner seg", f: `<div style="max-width:170px;margin:auto">${brent()}</div>` },
+      { f: oppskrift({ tittel: "Kokt egg", til: 4, enhet: "egg", tid: "15 min", voksen: "ved komfyren", bilde: m("koktegg"), ting: [[4, "", "egg", m("egg")], ["", "", "vann", m("vann")], ["litt", "", "salt", m("salt")]], utstyr: [["kjele", k("kasserolle")], ["øse", k("ose")], ["klokke", k("minuttur")], ["bolle", k("bakebolle")]], steg: [["Den voksne koker opp vann i en kjele.", EGG[0]], ["Senk eggene ned med øsa sammen, ett om gangen.", EGG[1]], ["La dem koke i 10 minutter. Følg med på klokka.", EGG[2]], ["Den voksne heller av det varme vannet og fyller på med kaldt.", EGG[3]], ["Skrell eggene når de er kalde nok til å holde i.", EGG[4]]], tips: "Den som ikke tåler egg, kan ha hummus eller avokado på brødskiva." }) },
       { rad: [{ f: F.bildesteg("eggkoking", 2, { b: 170 }), t: "6 minutter" }, { f: F.bildesteg("eggkoking", 4, { b: 170 }), t: "10 minutter" }], t: "Klokka bestemmer hvordan plommen blir." },
       "Det blir ett egg til overs. Una ser på skåla. Una ser på knaggene. Det er fem ledige.\n\n«Vi prøver en gang til», sier Una og skriver en ny lapp.",
       { f: skjerekke(1), t: "Den første skjea henger på veggen." }
@@ -279,7 +279,7 @@ return [
       { grad: 1, sp: "Hva kan bli veldig varmt? Sett ring rundt tre ting.", svar: "Komfyren, vannkokeren og brødristeren.", f: kort([[k("komfyr")], [k("glass")], [k("vannkoker")], [k("kjoleskap")], [k("brodrister")], [k("skjaerefjol")]], { kol: 3, h: 190 }) },
       { grad: 2, sp: "Er det lurt? Sett kryss.", svar: "Ja, nei, ja, nei.", f: jn([["💧", "Vi tørker opp vann på gulvet."], [k("kjokkenhandkle"), "Håndkleet ligger ved\nden varme plata."], [k("grytekluter"), "Vi bruker tørre grytekluter."], [k("kokkekniv"), "Vi legger kniven i\noppvaskvannet."]]), bred: true },
       { grad: 3, sp: "Hva er farlig her? Hva kan skje, og hva må vi gjøre?", svar: "Håndtaket stikker ut fra komfyren. Noen kan dulte borti det, så kjelen velter og det varme vannet renner over dem. Vi må snu håndtaket inn.", f: haandtak() },
-      { grad: 4, sp: "Jonas tar på ei plate som nettopp er slått av, og brenner fingeren. Hva skal Jonas gjøre først? Hva skal Jonas gjøre etterpå, og hvor lenge?", svar: "Først rope på en voksen. Så holde fingeren under lunkent, rennende vann i 20 minutter." },
+      { grad: 4, sp: "Jonas tar på ei plate som nettopp er slått av, og brenner fingeren. Hva skal Jonas gjøre først? Hva skal Jonas gjøre etterpå, og hvor lenge?", svar: "Først rope på en voksen. Så holde fingeren under lunkent, rennende vann i 20 minutter.", f: felt(["1. først", "2. etterpå"], { h: 300 }) },
       { grad: 5, sp: "Tegn kjøkkenet hjemme. Sett **rød** ring rundt alt som kan bli varmt, og **blå** ring rundt alt som er skarpt. Er det noe som bør flyttes?", svar: "For eksempel rødt på komfyr, stekeovn og vannkoker, og blått på kniver, rivjern og saks.", f: tegn(480, "Kjøkkenet hjemme"), bred: true }
     ] }
   ],

@@ -83,7 +83,7 @@ Vi lar oss lett lure av det vi vet. Får du høre at det ene knekkebrødet var d
     `Så kommer avsløringen. 163 er lagets egne, stekt i går kveld. 582 er kjøpt i butikken. Og 427? Det er *også* lagets egne, fra samme brett som 163. De har bare stått i en åpen bolle på kjøkkenet hele natta.
 
 Se på tallene igjen. Salt og nøttesmak er nesten like i 163 og 427, men sprøheten har falt fra 4,5 til 2,5. Knekkebrødene har sugd til seg fukt fra lufta. Uten test ville noen sagt: «Oppskriften er dårlig.» Nå vet laget at det er *lokket* det kommer an på.`,
-    { f: F.oppskrift({ tittel: "Frøknekkebrød", porsjoner: 24, enhet: "stk.", tid: "15 min + 1 time i ovnen", ovn: "160 °C varmluft", voksen: "ved ovnen", bilde: F.mat("knekkebrod", { b: 150, alt: "Et knekkebrød" }), ting: [[3, "dl", "sammalt hvetemel"], [3, "dl", "havregryn"], [2, "dl", "solsikkefrø"], [1, "dl", "linfrø"], [1, "dl", "sesamfrø"], [1, "ts", "salt"], [5.5, "dl", "vann"]], utstyr: ["bolle", "to stekebrett", "bakepapir", "slikkepott"], steg: ["Sett ovnen på 160 grader. Bland alt det tørre, rør inn vannet, og vent i 10 minutter. Røra blir tykk som grøt.", "Bre røra *tynt* utover to brett med bakepapir. Legg gjerne et bakepapir oppå, og jevn ut med hendene.", "Stek begge brettene i 10 minutter. Ta dem ut, og del opp med pizzahjul i 12 ruter på hvert brett.", "Stek videre i 45–55 minutter. Bytt plass på brettene halvveis, og slipp ut dampen.", "Slå av ovnen, og la dem tørke med døra på gløtt til de er helt kalde. Oppbevar dem i tett boks."], tips: "Til Kaia: bytt melet med mer glutenfrie havregryn. Sesam er et allergen. Bruk solsikkefrø i stedet hvis noen ikke tåler det." }) },
+    { f: F.oppskrift({ tittel: "Frøknekkebrød", porsjoner: 24, enhet: "stk.", tid: "15 min + 1 time i ovnen", ovn: "160 °C varmluft", voksen: "ved ovnen", bilde: F.mat("knekkebrod", { b: 150, alt: "Et knekkebrød" }), ting: [[3, "dl", "sammalt hvetemel"], [3, "dl", "havregryn"], [2, "dl", "solsikkefrø"], [1, "dl", "linfrø"], [1, "dl", "sesamfrø"], [1, "ts", "salt"], [5.5, "dl", "vann"]], utstyr: ["bolle", "to stekebrett", "bakepapir", "slikkepott"], steg: ["Sett ovnen på 160 grader. Bland alt det tørre, rør inn vannet, og vent i 10 minutter. Røra blir tykk som grøt.", "Bre røra tynt utover to brett med bakepapir. Legg gjerne et bakepapir oppå, og jevn ut med hendene.", "Stek begge brettene i 10 minutter. Ta dem ut, og del opp med pizzahjul i 12 ruter på hvert brett.", "Stek videre i 45–55 minutter. Bytt plass på brettene halvveis, og slipp ut dampen.", "Slå av ovnen, og la dem tørke med døra på gløtt til de er helt kalde. Oppbevar dem i tett boks."], tips: "Til Kaia: bytt melet med mer glutenfrie havregryn. Sesam er et allergen. Bruk solsikkefrø i stedet hvis noen ikke tåler det." }) },
     "**Slik vet du at de er ferdige:** De knekker med et smell. Bøyer de seg, trenger de ti minutter til.\n\n**Dette lærer knekkebrødene deg:** Sprøtt betyr tørt. Linfrøene lager en slags gelé med vannet, og den holder alt sammen uten gjær og egg.",
     `### Tilbake til tallerkenen
 
@@ -95,3 +95,84 @@ Ylva ser på tavla etter testen. «Vi gjør akkurat det samme feil med den der»
     { grad: 4, sp: "En klasse tester tre slags juice. De bruker glass merket med navnet på butikken, alle smaker i samme rekkefølge, og de snakker sammen underveis. Finn tre feil, og rett dem.", svar: "Butikknavnet må bort, og glassene må få tresifrede koder. Smakerne bør få juicen i ulik rekkefølge, for den første og den siste blir lett husket best. De må skrive hver for seg før de snakker, ellers smitter meningene. De bør også drikke vann mellom hver.", linjer: 4 },
     { grad: 5, sp: "Lag en smakstest dere kan gjøre i klassen eller hjemme. Skriv hva dere vil finne ut, hvilke tre egenskaper dere gir tall fra 1 til 5, hvordan dere holder kodene hemmelige, og hva dere må spørre om før noen smaker.", svar: "Et godt opplegg har et spørsmål som kan besvares («Hvilket brød er mest saftig dagen etter?»), tre egenskaper å gi tall, tresifrede koder, like store prøver, vann og ulik rekkefølge. Den som setter kodene, smaker ikke. Før noen smaker, må dere spørre om allergi.", linjer: 7, bred: true }
   ] },
+  { navn: "Førtién tallerkener på ni minutter", ferd: ["mh7-anrette"], km: "KM13634", antall: [1, 1, 1, 1, 1], inn: [
+    `Første forsøk på å legge opp fisk går dårlig. Alle fem lager hver sin tallerken fra start til slutt. Ylvas er vakker og tar fire minutter. Emres tar tjue sekunder og ser ut som den har falt i gulvet.
+
+«Kan ikke alle bare forsyne seg?» spør Sander.
+
+Det kan de, og ofte er det best. Men i kveld kommer det gjester til huset: tre fra fiskemottaket, som skal fortelle om skreien. Da vil laget at maten skal se ut som om noen har tenkt på den.
+
+**Anretning** er måten maten ligger på. Vi begynner å spise med øynene, og hjernen gjetter på smaken lenge før gaffelen er framme.`,
+    { f: F.bilde("anretning"), t: "Samme mat, to ganger." },
+    `### Fem ting å tenke på
+
+1. **Farge:** Hvit fisk på hvit tallerken med hvite poteter forsvinner. Rødkål, gulrot eller noe grønt redder den.
+2. **Tekstur:** Noe mykt trenger noe sprøtt ved siden av seg.
+3. **Plass:** La omtrent en tredel av tallerkenen være tom. Kanten er rammen.
+4. **Høyde:** Len fisken mot potetene, i stedet for å legge alt flatt utover. Tre eller fem små ting ser ofte bedre ut enn to eller fire.
+5. **Alt kan spises.** Ingen tannpirkere eller stilker som noen kan sette i halsen.`,
+    `Forskjellen mellom to ting kalles **kontrast**: lyst mot mørkt, mykt mot sprøtt, varmt mot kaldt. En tallerken uten kontrast blir kjedelig selv om smaken er god.`,
+    { f: samleband(), t: "Fem stasjoner. Tallerkenen flytter seg, og kokkene står stille." },
+    { eks: "Hver av de fem bruker 12 sekunder på sin del. Hvor lang tid tar 41 tallerkener?", los: ["Den første tallerkenen må innom alle fem: 5 · 12 = 60 sekunder.", "Etter det kommer det én ferdig tallerken hvert tolvte sekund.", "De 40 neste tar 40 · 12 = 480 sekunder.", "60 + 480 = 540 sekunder = **9 minutter**. Hver for seg, med 60 sekunder per tallerken og fem kokker, ville det også tatt rundt 9 minutter. Men da måtte alle kunne alt, og ingen tallerkener ville blitt like."], navn: "Eksempel: samlebåndet" },
+    { regel: "Kald mat kan legges opp på forhånd. Varm mat legges opp sist, på varme tallerkener. Saus og dressing kommer rett før servering, så ingenting blir bløtt.", navn: "Rekkefølgen" },
+    `### Trygghet er også pynt
+
+Den som har cøliaki, melkeallergi eller fiskeallergi, skal ha en tallerken som er like fin som de andre. Legg opp de tallerkenene **først**, med rene hender og rent redskap, og merk dem. Kaia har opplevd å få maten sin sist, på en papptallerken. «Det er ikke maten jeg husker», sier hun.`,
+    { feil: "Mange tror at pen mat må ha mye pynt.", rett: "Den vanligste feilen er for mye. Velg to ting: for eksempel dill og en sitronbåt. Pynten skal passe til smaken. Jordbær hører ikke hjemme på torsk." },
+    { f: F.oppskrift({ tittel: "Ovnsbakt torsk med purre", tid: "45 min", ovn: "200 °C", voksen: "ved ovnen", bilde: F.rett("laks", { b: 190, alt: "Fisk med poteter og grønnsaker på en tallerken" }), ting: [[800, "g", "poteter"], [1, "stk.", "purre"], [3, "stk.", "gulrøtter"], [2, "ss", "rapsolje"], [1, "ts", "salt"], [600, "g", "torskefilet uten bein"], [0.5, "stk.", "sitron"], "Saus", [2, "dl", "yoghurt naturell"], [2, "ss", "hakket dill"]], utstyr: ["kjele", "ildfast form"], steg: ["Kok potetene i 20–25 minutter. Sett ovnen på 200 grader.", "Skjær purre og gulrot i tynne skiver. Bland dem med oljen og halvparten av saltet i formen, og stek i 10 minutter.", "Del fisken i fire. Legg den oppå, og dryss på resten av saltet og litt revet sitronskall.", "Stek i 12–15 minutter. Rør sammen sausen imens.", "Legg opp: grønnsaker først, fisken på skrå over, potetene ved siden av, sausen til slutt."], tips: "Havreyoghurt gir en saus uten melk." }) },
+    "**Slik vet du at den er ferdig:** Fisken er hvit hele veien og deler seg i flak når du presser lett med en gaffel.\n\n**Dette lærer torsken deg:** Fisk har lite av det seige bindevevet som kjøtt har. Derfor går det fort, og fem minutter for mye gjør den tørr.",
+    { f: F.oppskrift({ tittel: "Tilslørte bondepiker", tid: "30 min", voksen: "ved komfyren", ting: [[4, "stk.", "epler"], [1, "dl", "vann"], [2, "ss", "sukker"], "Sprøtt", [2, "dl", "smuler av tørt brød"], [1, "ss", "smør"], [2, "ss", "sukker"], [0.5, "ts", "kanel"], "Topp", [3, "dl", "kremfløte"]], utstyr: ["kjele", "stekepanne", "fire glass"], steg: ["Skrell eplene, del dem i biter, og kok dem møre i vannet i 10 minutter. Mos med gaffel, ha i 2 ss sukker, og avkjøl.", "Rist brødsmuler, smør, sukker og kanel i panna på middels varme i 5 minutter. Rør hele tiden. Avkjøl på et fat.", "Pisk fløten til myk krem.", "Legg lag på lag i glassene: eple, smuler, krem, og så en gang til."], tips: "Kald kokoskrem kan piskes i stedet for fløte, og margarin uten melk kan ta plassen til smøret." }) },
+    "**Dette lærer bondepikene deg:** Kontrast. Kaldt og mykt, søtt og syrlig, og så knaser det. Legg lagene rett før servering. Står glassene en time, trekker smulene til seg vann, akkurat som knekkebrød 427."
+  ], oppg: [
+    { grad: 1, sp: "Hvilken kontrast er det: farge, tekstur eller temperatur?\na) ristede frø på myk suppe\nb) kald rømme på varm vaffel\nc) grønn dill på hvit fisk", svar: "a) tekstur  b) temperatur  c) farge" },
+    { grad: 2, sp: "Fire elever på et samlebånd bruker 15 sekunder hver. Hvor lang tid går det til den første tallerkenen er ferdig? Hvor ofte kommer det en ny etter det?", svar: "4 · 15 = 60 sekunder til den første. Etter det kommer det en ny hvert 15. sekund." },
+    { grad: 3, sp: "Tegn en tallerken med torsk, poteter, gulrot og saus sett ovenfra. Skriv piler til tre grep du har brukt.", svar: "Grepene kan være farge, tekstur, tom plass, høyde, oddetall eller ren kant.", linjer: 8, bred: true },
+    { grad: 4, sp: "En tallerken har fiskeboller i hvit saus, kokt blomkål og potetmos. Alt er lyst og mykt. Gi tre forslag som gir mer kontrast, uten å kaste noe.", svar: "For eksempel: rå gulrot i strimler (farge og tekstur), sprøstekt løk eller ristede brødsmuler (tekstur), dill eller gressløk (farge og smak), en skje tyttebær eller sitron (farge og syre).", linjer: 4 },
+    { grad: 5, sp: "Samlebåndet har fem stasjoner. Fire bruker 12 sekunder, men den som skjærer fisk, bruker 24. Hvor ofte kommer det en ferdig tallerken? Hvor lang tid tar 41 nå, omtrent? Hva kan laget gjøre?", svar: "Den tregeste bestemmer farten, så det kommer én hvert 24. sekund. Den første tar 4 · 12 + 24 = 72 s, og de 40 neste 40 · 24 = 960 s. Til sammen 1 032 s, omtrent 17 minutter. De kan sette to på fisken eller dele den på forhånd.", linjer: 4 }
+  ] },
+  { navn: "Hvorfor liker du det?", ferd: ["mh7-preferanser"], km: "KM13627", antall: [1, 1, 1, 1, 1], inn: [
+    `Sander spiser torsken. Det er nesten så det blir stille.
+
+«Den smaker jo ingenting», sier han. «Eller. Den smaker litt som smør.» Han har aldri spist torsk før. Han har bare sagt at han ikke liker det.
+
+Det du liker best, kalles dine **preferanser**. Noe av det er du født med. Resten har du lært, og du lærer fortsatt.
+
+### Født sånn, blitt sånn
+
+Nyfødte liker søtt med en gang. Det er lurt laget, for morsmelk er søt. Mange små barn skyr det bitre, og også det kan ha vært nyttig: En del giftige planter smaker bittert. Noen mennesker kjenner bitre stoffer mye sterkere enn andre. Smaker rosenkål vondt for deg og godt for søsteren din, kan dere begge ha rett.
+
+Men det meste er vane. I noen land er frokosten sur og gjæret, i andre sterk, og i andre søt. Ingen er født med lyst på brunost. Vi får sansen for det som er rundt oss, og for det vi har spist sammen med folk vi liker.`,
+    { regel: "Mange må smake på noe nytt åtte til ti ganger før de liker det. En bitte liten bit teller. Ingen skal presses, for da lærer vi bare at maten er ubehagelig.", navn: "Åtte til ti" },
+    `Sanders vei er vanlig: Først *vil jeg ikke*. Så *kan jeg lukte på det*. Så *en smule*. Så, en dag, uten at han helt merker det, *kan jeg få mer?*`,
+    `### Hva styrer valget ditt?
+
+Selv når du liker noe, er det ikke sikkert du velger det. Andre ting er med og bestemmer:`,
+    { tab: [["Det kan være …", "For eksempel"], ["vane", "«Vi har alltid taco på fredag.»"], ["venner", "«Alle andre tok pizza.»"], ["humør", "«Når jeg er syk, vil jeg ha suppa til farmor.»"], ["helse og allergi", "«Jeg tåler ikke egg.»"], ["tro og verdier", "«Vi spiser halal.» «Jeg spiser ikke dyr.»"], ["pris og tid", "«Det må være ferdig på et kvarter.»"], ["reklame", "«Den fra videoen!»"]], t: "Ofte er det flere på en gang." },
+    `Noen av disse er ønsker, og noen er **grenser**. Emre kan ikke bare «prøve litt» svinekjøtt. Kaia blir syk av en brødsmule. En god kokk spør derfor to ting: *Hva liker du?* og *Hva spiser du ikke?* Det andre svaret trenger ingen forklaring.`,
+    { f: F.soyler([["pannekaker", 16], ["fylt lefse", 12], ["suppe", 8], ["brødskiver", 4]], { over: true }), t: "Alle førti stemte over onsdagens turmat." },
+    { eks: "Pannekaker fikk 16 av 40 stemmer. Hvor mange prosent er det? Er det flertall?", los: ["16 : 40 = 0,4 = **40 %**.", "Pannekaker fikk *flest* stemmer, men ikke over halvparten.", "24 av 40 ville altså ha noe annet. Laget velger fylt lefse, for den kan spises med votter på, og alle kan fylle sin egen. Pannekakene lover de til torsdagens frokost."], navn: "Eksempel: flest er ikke alltid flertall" },
+    `### Mat alle kan bygge selv
+
+Med ti ulike behov i samme rom er det dumt å lage ti middager. Lag heller **én grunnrett alle kan spise**, og sett resten i skåler. Da velger folk selv, og ingen må be om noe spesielt.`,
+    { f: F.oppskrift({ tittel: "Bønnetaco alle kan bygge", tid: "30 min", voksen: "ved komfyren", bilde: F.rett("taco", { b: 190, alt: "Taco med fyll" }), ting: [[2, "boks", "svarte bønner eller kidneybønner"], [1, "stk.", "løk"], [1, "ss", "rapsolje"], [2, "ss", "tomatpuré"], [1, "ts", "spisskummen"], [1, "ts", "paprikapulver"], [1, "dl", "vann"], [8, "stk.", "maistortillaer"], "I hver sin skål", [200, "g", "hodekål i strimler"], [2, "stk.", "gulrøtter, revet"], [1, "boks", "mais"], ["", "", "salsa, revet ost, limebåter"]], utstyr: ["stekepanne", "seks små skåler", "én skje til hver skål"], steg: ["Hell bønnene i en sil, og skyll dem. Hakk løken.", "Fres løken i oljen i 5 minutter. Rør inn tomatpuré og krydder, og la det surre i 1 minutt.", "Ha i bønner og vann. Småkok i 8 minutter, og knus halvparten av bønnene med en gaffel.", "Gjør klar skålene. Varm tortillaene i tørr panne, et halvt minutt på hver side.", "Sett alt på bordet. Hver skål har sin egen skje."], tips: "Vil noen ha kjøtt, steker du det i en egen panne." }) },
+    "**Slik vet du at den er ferdig:** Bønnene henger sammen når du drar skjea gjennom.\n\n**Dette lærer tacoen deg:** Grunnretten er uten gluten, melk, egg, nøtter og kjøtt. Det som ikke passer for alle, ligger i skåler med egen skje.",
+    `### Onsdag morgen
+
+Det har snødd igjen, seks centimeter. Tallerkenen er tom og vasket, og gårdsplassen er like slett som i går. Men i kjøleskapet i bislaget står to ting igjen: yoghurtsausen, skrapt sammen i en liten kopp, og et helt glass med bondepiker. Fisken, potetene og kålen er borte.
+
+«Noen er kresne», sier Emre.
+
+«Kanskje», sier Kaia. Hun ser lenge på de to glassene. «Eller så er det noe helt annet.»`
+  ], oppg: [
+    { grad: 1, sp: "Hva styrer valget mest: vane, venner, pris eller allergi?\na) «Jeg tar det samme som deg.»\nb) «Det er 30 kroner billigere.»\nc) «Vi pleier å ha grøt på lørdag.»\nd) «Jeg tåler ikke skalldyr.»", svar: "a) venner  b) pris  c) vane  d) allergi" },
+    { grad: 2, sp: "Bruk søylene over turmaten. Hvor mange prosent av de 40 stemte på disse rettene?\na) fylt lefse\nb) suppe\nc) brødskiver", svar: "a) 12 : 40 = 30 %  b) 8 : 40 = 20 %  c) 4 : 40 = 10 %" },
+    { grad: 3, sp: "Tenk på en matvare du ikke likte før, men som du liker nå. Hva tror du skjedde? Bruk minst to av årsakene i tabellen.", svar: "For eksempel: Jeg likte ikke oliven. Så hadde venninna mi det på pizza hver gang jeg var der (venner), og etter en stund ble jeg vant til smaken (vane).", linjer: 4 },
+    { grad: 4, sp: "Hva er forskjellen på en preferanse og en grense? Gi to eksempler på hver, og forklar hvordan en god vert behandler dem.", svar: "Preferanse: noe du helst vil ha eller helst slipper («jeg er ikke så glad i sopp»). Grense: noe du ikke kan eller vil spise på grunn av helse, tro eller verdier (allergi, halal, vegetarianer). En god vert spør om begge, tilbyr noe annet uten å gjøre et nummer ut av det, og tar grensene helt på alvor.", linjer: 4 },
+    { grad: 5, sp: "Se på det som sto igjen i bislaget: yoghurtsaus, og et glass med eplemos, brødsmuler med smør, og krem. Lag to ulike forklaringer. Hva kunne laget gjort neste kveld for å finne ut hvilken som er riktig?", svar: "Forklaring 1: Personen liker ikke de rettene. Forklaring 2: Det er noe i begge som personen ikke tåler, for eksempel melk, for både yoghurt, krem og smør er laget av melk. De kan lage samme saus med havreyoghurt neste gang. Blir den spist, var det ikke sausen, men melken.", linjer: 4 }
+  ] }
+  ],
+  sam: ["En smak som er for sterk, rettes med en smak som trekker den andre veien. Surt mot søtt og fett, bittert mot salt.", "Dressing: 3 deler olje og 1 del syre.", "Beskriv maten før du dømmer den. En blindtest med koder gjør smakingen rettferdig.", "Farge, tekstur, plass, høyde, og alt på tallerkenen kan spises.", "Noe av smaken er medfødt, men det meste er lært. Ønsker kan vi prøve å forandre, grenser respekterer vi."],
+  samf: tavle(2)
+}
+]];
+}
