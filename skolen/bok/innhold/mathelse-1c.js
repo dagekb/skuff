@@ -33,19 +33,19 @@ return [
   laer: ["Kjenne smakene søtt, surt, salt og bittert.", "Bruke alle fem sansene når du spiser.", "Smake på noe nytt, og si fra på en vennlig måte."],
   inn: [
     { f: kap3(), t: "Desember på skolekjøkkenet. Hvem har fått noe surt i munnen?" },
-    "Det er mørkt når skolen begynner. Men treet utenfor vinduet har fått lys, og på benken står det fire små skåler.",
-    "«I dag skal vi ikke lage mat», sier læreren. «I dag skal vi **smake**.»\n\n«Endelig», sier Leo."
+    "Det er mørkt når skolen begynner. Men treet utenfor vinduet har fått lys.",
+    "«I dag skal vi bare **smake**», sier læreren. «Endelig», sier Leo."
   ],
   del: [
-  { navn: "Fire smaker", ferd: ["mh1-smaker"], km: "KM13622", antall: [0, 1, 0, 1, 0],
+  { navn: "Fire smaker", ferd: ["mh1-smaker"], km: "KM13622", antall: [0, 0, 0, 1, 0],
     inn: [
       "Leo får banan. Mira får sitron. Omar får oliven, og Una får en bitte liten klype kakao uten sukker.",
       { f: smaker(), t: "Søtt, surt, salt og bittert. Lag de fire ansiktene selv!" },
       "Tunga er full av noe som heter **smaksløker**. De er så små at du ikke ser dem. De sitter over hele tunga, og alle steder på tunga kan kjenne alle smakene.",
-      { gjor: "Se på tunga di i speilet. Den er full av små prikker, og inne i mange av dem sitter smaksløkene.\n\nLegg så litt sitronsaft midt på tunga med en teskje. Legg litt ytterst på tuppen etterpå. Kjente du surt begge stedene?", navn: "Se på tunga" },
+      { gjor: "Se på tunga i speilet. Smaksløkene sitter inne i mange av de små prikkene.\n\nLegg litt sitronsaft midt på tunga med en teskje, og så litt ytterst. Kjente du surt begge stedene?", navn: "Se på tunga" },
       { f: finnsmak(), t: "Mye mat har flere smaker på en gang. Rips er både sure og litt søte." },
       "### Smak til\n\nKokker smaker på maten **mens** de lager den. Det heter å **smake til**.",
-      { regel: "- Ha i **litt** om gangen.\n- Rør, og smak med en **ren** skje.\n- Trenger maten mer? Da har du i litt til.\n\nDu kan alltid ha i mer salt. Men du kan ikke ta det ut igjen!", navn: "Slik smaker du til", f: kort([[m("salt"), "1. litt i"], [k("sleiv"), "2. rør"], [k("teskje"), "3. smak"]], { h: 220 }) },
+      { regel: "- Ha i **litt** om gangen.\n- Rør, og smak med en **ren** skje.\n- Trenger maten mer? Da har du i litt til.\n\nDu kan alltid ha i mer salt. Men du kan ikke ta det ut igjen!", navn: "Slik smaker du til" },
       { f: oppskrift({ tittel: "Grønnsaksdipp", tid: "15 min", voksen: "med kniven", bilde: k("bolle"), ting: [[2, "dl", "yoghurt uten sukker", m("yoghurtnaturell")], [1, "ts", "sitronsaft", m("sitron")], [1, "klype", "salt", m("salt")], [4, "", "gulrøtter", m("gulrot")], [1, "", "agurk", m("agurk")]], utstyr: [["skjærefjøl", k("skjaerefjol")], ["kniv til den voksne", k("gronnsakskniv")], ["bolle", k("bakebolle")], ["rene skjeer", k("teskje")]], steg: [["Vask grønnsakene. Den voksne skjærer dem i staver.", DIPP[0]], ["Ha yoghurten i bollen. **Smak.**", DIPP[1]], ["Rør inn sitronsaften. **Smak igjen.**", DIPP[2]], ["Ha i litt salt, og rør. **Smak.** Når var den best?", DIPP[3]]], tips: "Yoghurt av havre eller soya går like fint hvis noen ikke tåler melk." }) },
       "«Den mangler fisk», sier Selma.",
       "### Ikke ennå\n\nUna smaker på en oliven. Una rynker på nesa.",
@@ -60,7 +60,7 @@ return [
       { grad: 4, sp: "Jonas lager suppe og har i en hel skje salt med en gang. Nå smaker den bare salt. Hva kunne Jonas gjort i stedet?", svar: "Jonas kunne hatt i litt salt om gangen, rørt og smakt med en ren skje hver gang. Salt som er i, kan ikke tas ut." },
       { grad: 5, sp: "Finn på en rett som er både **søt** og **sur**. Hva har du i den? Tegn den, og gi den et navn.", svar: "For eksempel yoghurt med honning, eller en kake med sitron og jordbær.", f: felt([""], { h: 300 }), linjer: 1 }
     ] },
-  { navn: "Fem sanser", ferd: ["mh1-sansene"], km: "KM13622", antall: [0, 1, 0, 1, 0],
+  { navn: "Fem sanser", ferd: ["mh1-sansene"], km: "KM13622", antall: [0, 1, 0, 0, 0],
     inn: [
       "Resten av dippen settes i kjøleskapet. Og neste morgen …",
       { f: brilleskje(), t: "«Det er jo brillene **mine**!» sier Mira." },
@@ -72,7 +72,7 @@ return [
       { f: F.bilde("sansene", { navn: true, anim: false }), t: "Vi bruker alle fem sansene når vi spiser." },
       "- **Synet** ser om bananen er gul eller brun.\n- **Lukten** kjenner at brødet er ferdig.\n- **Hørselen** hører at knekkebrødet knaser.\n- **Følelsen** kjenner om maten er varm, kald, myk eller hard.\n- **Smaken** kjenner søtt, surt, salt og bittert.",
       { f: `<div style="max-width:330px;margin:auto">${F.bilde("tekstur", { navn: true, anim: false })}</div>`, t: "Seks ord for hvordan maten kjennes i munnen." },
-      { gjor: "**Dere trenger:** en bit eple og en bit pære til hver.\n\n1. Lukk øynene, og hold deg for nesa.\n2. La en annen gi deg en bit. Tygg. Er det eple eller pære?\n3. Slipp nesa. Hva skjer?\n\n**Hvorfor?** Mye av det vi kaller smak, er egentlig **lukt**. Lukten går opp i nesa fra munnen når vi tygger. Derfor smaker maten lite når du er forkjølet.", navn: "Eple eller pære?", f: kort([[m("eple"), "eple?"], [m("paere"), "pære?"]], { h: 230 }) },
+      { gjor: "**Dere trenger:** en bit eple og en bit pære til hver.\n\n1. Lukk øynene, og hold deg for nesa.\n2. La en annen gi deg en bit. Tygg. Er det eple eller pære?\n3. Slipp nesa. Hva skjer?\n\n**Hvorfor?** Mye av det vi kaller smak, er egentlig **lukt**. Lukten går opp i nesa fra munnen når vi tygger. Derfor smaker maten lite når du er forkjølet.", navn: "Eple eller pære?" },
       { f: oppskrift({ tittel: "Yoghurt i tre lag", til: 4, enhet: "glass", tid: "10 min", bilde: fig(120, 130, glasset(60, 122, 1.14, 3), "Et glass med tre lag", 120), ting: [[2, "", "knekkebrød", m("knekkebrod")], [4, "dl", "yoghurt uten sukker", m("yoghurtnaturell")], [2, "dl", "bær", m("bringebaer")]], utstyr: [["ren pose", fig(60, 56, P("M10 8H50L54 50H6Z", "#dff0fa", 3) + strek("M10 16H50", "#4d8fc4", 4), "Pose")], ["kjevle", k("kjevle")], ["4 glass", k("glass")], ["spiseskje", k("spiseskje")]], steg: [["Knus knekkebrødene i posen med kjevla.", LAG[0]], ["Ha **kremet** yoghurt i glassene.", LAG[1]], ["Legg på **saftige** bær.", LAG[2]], ["Dryss på det **sprø** til slutt. Hør når du tygger!", LAG[3]]], tips: "Glutenfritt knekkebrød og yoghurt av soya eller havre går like fint. Frosne bær fra andre land må koke i ett minutt først." }) },
       "Alle knaser. Så legger Omar fra seg skjea.\n\n«Hysj! Hører dere?»\n\n*Klirr, klirr, klirr.*\n\nNoe klirrer ute i gangen. Leo spretter opp og løper til døra. Men gangen er tom.",
       { snakk: "Hva kan klirre slik når noen går? Finn tre ting." },

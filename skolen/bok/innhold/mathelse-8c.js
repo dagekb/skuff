@@ -308,7 +308,7 @@ BOKER["mathelse-8"].mer.push(() => [
       `### Merkene
       Et **merke** er en snarvei: Noen andre har sjekket noe for deg. Men du må vite *hva* de har sjekket. Et merke for økologi sier ingenting om smaken, og et norsk flagg sier ingenting om sukker.`,
       { f: fig(620, 200, [["norsk", "norske\nråvarer"], ["okologisk", "økologisk\ndyrket"], ["fiske", "bærekraftig\nvillfisk"], ["nokkelhull", "sunnere i sin\nvaregruppe"]].map(([m, t], i) => inn(F.merke(m, { b: 110 }), 22 + i * 152, 6, 116, 116) + TX(80 + i * 152, 152, t, { s: 18, v: 500 })).join(""), "Fire merker: norske råvarer, økologisk dyrket, bærekraftig villfisk og sunnere i sin varegruppe"), t: "Skisser av fire slags merker. De ekte ser litt annerledes ut.", stor: true },
-      `- **Norske råvarer** (Nyt Norge): råvarene er norske, og varen er laget og pakket her.
+      `- **Norske råvarer** (Nyt Norge): kjøtt, egg og melk er helt norsk, i sammensatte varer er minst 75 prosent av råvarene det, og varen er laget og pakket her.
       - **Økologisk** (Debios Ø): dyrket uten kunstgjødsel og med strenge regler for sprøytemidler. Kontrollert.
       - **Beskyttede betegnelser**: navnet hører til et sted eller en oppskrift. «Tørrfisk fra Lofoten» *må* være fra Lofoten.
       - **Nøkkelhullet**: et sunnere valg innenfor samme varegruppe. Styres av myndighetene.

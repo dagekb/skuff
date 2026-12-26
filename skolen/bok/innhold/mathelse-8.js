@@ -76,15 +76,87 @@ const forside = () => {
   const flis = seri(9, y => seri(11, x => R(x * 92 - (y % 2) * 46, 300 + y * 44, 90, 42, ["#dfe9e4", "#d6e3dd", "#e6eeea"][(x * 5 + y * 3) % 3], 2, 0)));
   const tavle = R(90, 40, 520, 236, "#8a5a34", 8, 5, "#4d2f1a") + R(106, 56, 488, 204, KRITT, 3, 0) + TX(350, 108, "I dag", { s: 46, f: "#f3efe0", v: 700 }) + strek("M210 126C300 120 400 130 490 122", "#f3efe0", 3) + TX(350, 176, "suppe · brød · frukt", { s: 34, f: "#f6d98a", v: 500 }) + TX(350, 234, "25 kr", { s: 42, f: "#f3efe0", v: 700 });
   const klokke = C(800, 158, 96, "#fff", 11, "#3b4048") + seri(12, i => { const v = i * Math.PI / 6; return strek(`M${rd(800 + Math.sin(v) * 78)} ${rd(158 - Math.cos(v) * 78)}L${rd(800 + Math.sin(v) * 66)} ${rd(158 - Math.cos(v) * 66)}`, "#3b4048", i % 3 ? 4 : 8); }) + strek("M800 158L770 96", "#3b4048", 10) + strek("M800 158L800 222", "#3b4048", 7) + C(800, 158, 9, ROD, 0);
-  const lampe = x => strek(`M${x} -10V330`, "#3b4048", 5) + P(`M${x - 64} 392C${x - 60} 346 ${x - 26} 328 ${x} 328C${x + 26} 328 ${x + 60} 346 ${x + 64} 392Z`, ROD, 4, "#5e1d14") + E(x, 394, 58, 12, "#ffe7a6", 0) + P(`M${x - 58} 398L${x - 150} 640H${x + 150}L${x + 58} 398Z`, "#ffe9b0", 0, S, 'opacity=".28"');
-  const disk = R(-10, 726, 1020, 46, "#e8dcc6", 4, 5, "#4b3a28") + R(-10, 772, 1020, 300, "#7c2f22", 0, 5, "#3d130c") + seri(10, i => strek(`M${50 + i * 104} 778V1070`, "#5e1d14", 4)) + R(330, 836, 340, 128, "#f7efdc", 6, 4, "#4b3a28") + TX(500, 890, "DAG", { s: 34, f: "#4b3a28", v: 700, k: 'letter-spacing="6"' }) + TX(500, 944, "1 av 40", { s: 48, f: "#7c2f22", v: 800 });
-  const brett = G(792, 600, 1, seri(5, i => R(0, i * 24, 176, 20, ["#d7a24a", "#cf9640"][i % 2], 7, 3, "#6d4715")));
-  return fig(1000, 980, `<defs><clipPath id="mh8f"><rect width="1000" height="980" rx="10"/></clipPath></defs><g clip-path="url(#mh8f)">` + R(0, 0, 1000, 1060, "#eef3ef", 0, 0) + `<g transform="translate(0 -20)">` + flis + lampe(250) + lampe(620) + tavle + klokke + disk
-    + verk("gryte", 60, 520, 270) + rett("suppe", 322, 590, 210) + mat("grovbrod", 530, 596, 200) + brett + mat("eple", 700, 640, 100) + mat("rundstykke", 470, 668, 92) + "</g></g>", "En kantinedisk med gryte, suppe, brød og en stabel med brett. På veggen henger en menytavle og en klokke. På disken står det: Dag 1 av 40.");
+  const lampe = x => strek(`M${x} -10V282`, "#3b4048", 5) + P(`M${x - 64} 344C${x - 60} 298 ${x - 26} 280 ${x} 280C${x + 26} 280 ${x + 60} 298 ${x + 64} 344Z`, ROD, 4, "#5e1d14") + E(x, 346, 58, 12, "#ffe7a6", 0) + P(`M${x - 58} 350L${x - 150} 590H${x + 150}L${x + 58} 350Z`, "#ffe9b0", 0, S, 'opacity=".28"');
+  const disk = R(-10, 676, 1020, 46, "#e8dcc6", 4, 5, "#4b3a28") + R(-10, 722, 1020, 300, "#7c2f22", 0, 5, "#3d130c") + seri(10, i => strek(`M${50 + i * 104} 728V1070`, "#5e1d14", 4)) + R(340, 760, 320, 112, "#f7efdc", 6, 4, "#4b3a28") + TX(500, 806, "DAG", { s: 30, f: "#4b3a28", v: 700, k: 'letter-spacing="6"' }) + TX(500, 856, "1 av 40", { s: 46, f: "#7c2f22", v: 800 });
+  const brett = G(792, 550, 1, seri(5, i => R(0, i * 24, 176, 20, ["#d7a24a", "#cf9640"][i % 2], 7, 3, "#6d4715")));
+  return fig(1000, 860, `<defs><clipPath id="mh8f"><rect width="1000" height="860" rx="10"/></clipPath></defs><g clip-path="url(#mh8f)">` + R(0, 0, 1000, 1060, "#eef3ef", 0, 0) + `<g transform="translate(0 -30)">` + flis + lampe(250) + lampe(620) + tavle + klokke + disk
+    + verk("gryte", 60, 470, 270) + rett("suppe", 322, 540, 210) + mat("grovbrod", 530, 546, 200) + brett + mat("eple", 700, 590, 100) + mat("rundstykke", 470, 618, 92) + "</g></g>", "En kantinedisk med gryte, suppe, brød og en stabel med brett. På veggen henger en menytavle og en klokke. På disken står det: Dag 1 av 40.");
 };
 const V = { S, ROD, GRONN, GUL, BLA, GRA, LYS, KRITT, TRE, STAL, P, C, E, R, G, TX, strek, pil, fig, inn, seri, mat, rett, verk, UKER, kr, kassa, kurve, plan, kl, liggende, flytkort, sjekk, kort, lapper };
 
-const ORD = {};
+const ORD = {
+  "aktiv tid": "tid i en oppskrift der du må gjøre noe selv",
+  "allergi": "immunforsvaret reagerer på et stoff, i mat som regel et protein",
+  "aminosyrer": "byggesteinene i protein",
+  "bestand": "all fisk eller alle dyr av samme art i et område",
+  "bifangst": "fisk eller dyr som blir fanget uten at det var meningen",
+  "bindevev": "seige fibrer i kjøtt som blir til gelatin når de varmes lenge",
+  "blindtest": "test der smakerne ikke vet hva de smaker på",
+  "bordskikk": "regler for hvordan man spiser sammen",
+  "buffer": "ekstra tid i en plan som ikke er satt av til noe",
+  "cøliaki": "sykdom der gluten skader tynntarmen",
+  "drøvtyggere": "dyr med flere mager som kan leve av gras, som ku, sau og rein",
+  "duodji": "nordsamisk ord for håndverk",
+  "eksport": "varer som blir solgt til andre land",
+  "enhetsprisen": "prisen per kilo, liter eller stykk",
+  "etylen": "gass fra moden frukt som får annen frukt til å modnes",
+  "faresonen": "mellom 8 og 60 grader, der bakterier formerer seg raskt",
+  "faste utgifter": "utgifter som er like store uansett hvor mye du selger",
+  "fiber": "karbohydrat fra planter som kroppen ikke bryter ned selv",
+  "flaskehals": "det steget i en plan som alt annet må vente på",
+  "forbrukermakt": "den påvirkningen folk har gjennom det de kjøper",
+  "fornorsking": "statens politikk for å få samer, kvener og skogfinner til å gi fra seg språk og kultur",
+  "gelatin": "det bindevev blir til når det kokes lenge",
+  "gjær": "levende sopp som lager gass i deigen",
+  "gjæring": "mikrober forandrer maten og gir holdbarhet og smak",
+  "gluten": "protein i hvete, rug og bygg som gjør deigen seig",
+  "grunnsmaker": "søtt, salt, surt, bittert og umami",
+  "halal": "mat som er tillatt i islam",
+  "høring": "at alle kan si sin mening om et forslag før det blir vedtatt",
+  "iftar": "måltidet etter solnedgang i ramadan",
+  "intoleranse": "at kroppen tåler et stoff dårlig, uten at det er en allergi",
+  "jevne": "gjøre en saus eller suppe tykkere",
+  "kapsaicin": "stoffet i chili som kjennes brennende",
+  "karbohydrat": "sukker, stivelse og fiber",
+  "kilojoule": "enhet for energi, forkortet kJ",
+  "klimaavtrykk": "summen av klimagasser en vare har gitt",
+  "koffein": "oppkvikkende stoff i kaffe, te, cola og energidrikk",
+  "konservere": "behandle mat så den varer lenge",
+  "kosher": "mat som er tillatt i jødedommen",
+  "kostrådene": "myndighetenes råd om hva vi bør spise mest og minst av",
+  "krysskontaminering": "at bakterier flytter seg fra én matvare til en annen",
+  "kvote": "hvor mye det er lov til å fiske",
+  "matavfall": "alt av mat som kastes, også skall og bein",
+  "matsikkerhet": "at alle har tilgang til nok og trygg mat",
+  "matsvinn": "mat som kunne vært spist, men som blir kastet",
+  "merd": "notpose i sjøen der oppdrettsfisk lever",
+  "metan": "klimagass, blant annet fra drøvtyggere og rismarker",
+  "mettet fett": "fett som ofte er fast i romtemperatur, som smør",
+  "næringsdeklarasjonen": "tabellen på pakka som viser energi og næringsstoffer",
+  "oppdrett": "å ale opp fisk i anlegg",
+  "passiv tid": "tid i en oppskrift der maten passer seg selv",
+  "pasteurisert": "varmet kort så bakterier dør, for eksempel 72 °C i 15 sekunder",
+  "porsjonsprisen": "det råvarene til én porsjon koster",
+  "protein": "næringsstoff som er bygd av aminosyrer",
+  "råvarer": "maten før du har laget noe av den",
+  "selvforsyning": "hvor stor del av maten i et land som er laget i landet",
+  "sesong": "tiden på året da en vare er moden og finnes i store mengder",
+  "sjøsamisk": "samisk kultur ved kysten og fjordene",
+  "skjult reklame": "reklame som ikke er merket som reklame",
+  "skrei": "torsk som vandrer til kysten for å gyte om vinteren",
+  "smolt": "ung laks som er klar for saltvann",
+  "solanin": "giftig stoff i grønne poteter",
+  "sporer": "hvileform av bakterier som tåler koking",
+  "stivelse": "lange kjeder av sukker, som i brød og poteter",
+  "suovas": "nordsamisk ord for saltet og røykt reinkjøtt",
+  "tadka": "krydder stekt i fett og helt over retten til slutt",
+  "tilskudd": "penger fra staten, for eksempel til bønder",
+  "toll": "avgift på varer som kommer fra andre land",
+  "umami": "den fyldige smaken i blant annet kraft, tomat og moden ost",
+  "umettet fett": "fett som ofte er flytende i romtemperatur, som rapsolje",
+  "utmarka": "skog og fjell som ikke er dyrket",
+  "árran": "nordsamisk ord for ildsted"
+};
 bok("mathelse-8", {
   navn: "Mat og helse 8", under: "Førti dager i kantina", fag: ["mathelse"], trinn: 8, sett: ["mathelse-10"], tegn: ["kjokken", "mat", "matvei"], v: V, forside,
   om: "Kantina ved Granholt skole taper seksti kroner om dagen. Det høres ikke mye ut. Etter en høst er det blitt 4 500, og rektor har skrevet et brev: Om kassaboka ikke er i null etter førti skoledager, blir dørene stengt.\n\n8A sier at de kan ordne det. Det er 24 elever, ett kjøkken og en kantineleder som har hørt det før.\n\nFor å klare det må de lære det kokker kan: å regne bakover fra serveringen, å kjenne på en deig, å smake til en suppe ingen vil ha, og å se forskjell på et kostråd og en salgsplakat. De må vite hvor maten kommer fra, hva den koster, og hvem som står i køen.\n\nBoka er både lærebok og kokebok, med oppskrifter til hverdag og fest. Regnskapet ligger åpent hele veien. Alt du trenger for å finne feilen før klassen gjør det, står der fra første side.",

@@ -78,13 +78,78 @@ const templinje = () => {
 /* Fire ruter med egne tegninger: [[tegning (100 x 90), tekst], …] */
 const ruter = (l, alt, b = 156) => fig(l.length * b, 176, l.map(([t, n], i) => G(i * b, 0, 1, R(3, 0, b - 10, 118, "#fbf8f1", 6, 1.8, "#c9bda4") + G((b - 104) / 2, 14, 1, t) + TX((b - 4) / 2, 140, n, { s: 16.5 }))).join(""), alt, l.length * b);
 const BOB = (x, y, r = 5) => C(x, y, r, "#dff0fa", 1.6, "#7fb0d2");
-const V = { S, ROD, BLA, GRONN, GUL, ORANSJE, BRUN, GRA, PAPIR, BLEKK, LYS, SERIF, P, C, E, R, G, TX, strek, pil, fig, inn, seri, terning, tegn, tegnrad, TEGN9, side41, menykort, tavla, ruter, BOB, RETTER71 };
+/* Navnet i permen: «S. Mans» og en krusedull. Med svar = true står det også slik det skal leses */
+const navnetrekk = svar => fig(600, 130, R(4, 4, svar ? 592 : 400, 120, "#f4ecd6", 4, 2, "#b9a77f") + TX(40, 82, "S. Mans", { s: 46, a: "start", v: 500, serif: true, k: 'font-style="italic"', f: "#2b3a6b" }) + strek("M192 80c6 -4 10 -14 16 -20c8 -8 16 -4 14 6c-2 12 -16 18 -20 8c-2 -8 6 -14 14 -14c8 2 12 2 18 -2c-6 10 -10 22 -4 23c8 1 14 -12 17 -22c-4 10 -7 22 0 22c7 0 12 -10 16 -18c2 -4 6 -5 8 -1c-6 8 -8 18 -4 20c22 4 40 -6 62 -12", "#2b3a6b", 3.2) + (svar ? pil(352, 74, 392, 74, GRA, 2.6) + TX(404, 82, "Mansour", { s: 42, a: "start", v: 600, serif: true, k: 'font-style="italic"', f: "#2b3a6b" }) : ""), svar ? "Navnetrekket i permen, S. Mans og en krusedull, og ved siden av det samme navnet skrevet tydelig: Mansour" : "Et navnetrekk skrevet med blå penn: S. Mans, og så en krusedull", 600);
+const V = { navnetrekk, S, ROD, BLA, GRONN, GUL, ORANSJE, BRUN, GRA, PAPIR, BLEKK, LYS, SERIF, P, C, E, R, G, TX, strek, pil, fig, inn, seri, terning, tegn, tegnrad, TEGN9, side41, menykort, tavla, ruter, BOB, RETTER71 };
 
 bok("mathelse-9", {
   navn: "Mat og helse 9", under: "Retten uten navn", fag: ["mathelse"], trinn: 9, sett: ["mathelse-10"], tegn: ["kjokken", "mat", "matvei"], v: V, forside: forside9,
   om: "På menyen til Kafé Dampen sto det fjorten retter. Tretten av dem hadde navn. Nummer fjorten ble bare servert på torsdager, og der navnet skulle ha stått, var det en strek.\n\nFolk bestilte den likevel. «En strek, takk.»\n\nKafeen stengte i 1983. Nå har en niendeklasse fått kokkens notatbok, der oppskriften står uten navn og uten mål. En gammel stamgjest fyller 90 år i mai og vil ha en siste porsjon.\n\nFor å lage retten må klassen kunne det som står i denne boka: kjemien i kasserollen, hvordan en oppskrift testes, hva maten gjør med kroppen, hvem som tjener penger på den, og hvordan retter og råvarer har reist rundt i verden.\n\nBoka er både lærebok og kokebok, med over tjue oppskrifter, oppgaver på fem nivåer og fasit.",
   bruk: "Boka har sju kapitler. Hver del begynner med forklaringer, figurer og eksempler, og slutter med oppgaver på fem nivåer: Start, Øve, Trygg, Sterk og Ekspert. Du trenger ikke gjøre alle. Hvert av de seks første kapitlene ender med «Test deg selv», der oppgavene er blandet. Kapittel 7 er et oppslag med mål, koketider, temperaturer og bytter. Skriv svarene i din egen bok. Fasiten står bakerst, sammen med en ordliste.\n\nOppskriftene er til å lage. Les hele oppskriften før du begynner, og finn fram alt du trenger. Rutene foran ingrediensene er til å krysse av i. De fleste oppskriftene er til fire. Har noen du lager mat til, allergi, leser du ingredienslista på hver eneste pakke, også på buljong og krydderblandinger. Er du ny på kjøkkenet, tar du steking i mye olje sammen med noen som har gjort det før.\n\nGjennom hele boka følger du klasse 9B, som prøver å finne ut av en rett uten navn. Byen Rossvik, verftet, Kafé Dampen, notatboka, vareboka og alle menneskene der er funnet på. Resten er ekte: kjemien, næringstallene, historien, handelen og matretten. Reklamene, merkene og prisene i boka er tenkte. Tall som endrer seg, har årstall.\n\nVil du løse saken selv, kan du det. Alt du trenger, står i boka før klassen kommer på det.",
-  ord: globalThis.ORD_MH9 || {}
+  ord: {
+    "algoritme": "regler et program følger, for eksempel for å velge hva du får se i en app",
+    "aminosyrer": "byggesteinene i protein; ni av dem må vi få gjennom maten",
+    "barnearbeid": "arbeid som er farlig for barn eller går ut over skolen",
+    "basismat": "maten som metter mest i et kjøkken, som ris, potet, mais eller brød",
+    "bekreftelsesfelle": "at vi legger merke til det som støtter teorien vår, og overser resten",
+    "belgvekster": "linser, bønner, erter og kikerter; frø som vokser i en belg",
+    "beriket": "tilsatt vitaminer eller mineraler, for eksempel melk med vitamin D",
+    "bindevev": "det som holder muskelfibrene sammen i kjøtt og fisk",
+    "CO₂-ekvivalenter": "mål som regner alle klimagasser om til den mengden CO₂ som gir like mye oppvarming",
+    "cøliaki": "sykdom der gluten skader tarmen, så maten må være helt uten gluten",
+    "denaturere": "når protein folder seg ut og stivner av varme, syre eller pisking",
+    "dilemma": "valg der du ikke kan få alt det gode på en gang",
+    "drøvtyggere": "dyr som ku, sau og geit, som tygger maten to ganger og slipper ut metan",
+    "dyrevelferd": "hvordan et dyr har det, både i kroppen og i hverdagen",
+    "egenverdi": "å være verdt noe i seg selv, ikke bare fordi andre har nytte av det",
+    "emulgator": "stoff som holder fett og vann sammen, som lecitin i eggeplomme",
+    "emulsjon": "blanding av små dråper fett i vann, eller vann i fett, som majones",
+    "enhetspris": "prisen per kilo, liter eller stykk",
+    "essensielle": "stoffer kroppen trenger, men ikke kan lage selv",
+    "etterspørsel": "hvor mye kundene vil kjøpe av en vare",
+    "ettervarme": "varmen som fortsetter å steke maten etter at den er tatt av plata",
+    "fiber": "den delen av plantene som vi ikke fordøyer, og som er bra for tarmen",
+    "forbrukermakt": "makten kunder har når de kjøper, lar være, spør eller klager",
+    "grønnvasking": "å virke mer miljøvennlig enn man er",
+    "halal": "tillatt etter reglene i islam",
+    "harissa": "sterk krydderpasta av chili, vanlig i Tunisia",
+    "høring": "runde der alle kan si sin mening om et forslag før det blir bestemt",
+    "iftar": "måltidet etter solnedgang i ramadan",
+    "innkoking": "å la vann dampe bort, så saus og smak blir kraftigere",
+    "jevning": "mel eller annen stivelse som gjør en saus tykk",
+    "karamellisering": "når sukker blir brunt og får ny smak ved omtrent 160 grader",
+    "kosher": "tillatt etter reglene i jødedommen",
+    "kveis": "parasitt i villfisk; dør når fisken fryses eller varmes nok",
+    "lektin": "giftig stoff i rå bønner; ødelegges av kraftig koking",
+    "leveinntekt": "inntekt som er nok til mat, hus, skole og helse",
+    "leverandørkjede": "alle leddene fra råvaren til den ferdige varen i butikken",
+    "løsdrift": "fjøs der dyra går fritt i stedet for å stå bundet",
+    "maillardreaksjonen": "når protein og sukker gjør maten brun og gir ny smak, over ca. 140 grader",
+    "matsikkerhet": "at alle, hele tiden, har tilgang til nok, trygg og næringsrik mat",
+    "mattrygghet": "at maten ikke gjør deg syk",
+    "meze": "mange småretter som deles rundt bordet",
+    "migrasjon": "at mennesker flytter for å bo et annet sted",
+    "mineraler": "stoffer fra jord og vann som kroppen trenger litt av, som jern og kalsium",
+    "minstepris": "laveste pris bonden får, også når verdensprisen faller",
+    "nixtamalisering": "å koke mais med kalk, så den holder sammen og gir mer vitamin B₃",
+    "nødhjelp": "mat, vann og hjelp som redder liv med en gang",
+    "placebo": "virkning som kommer av at vi tror noe hjelper",
+    "premie": "ekstra penger i rettferdig handel, som bøndene selv bestemmer over",
+    "ramadan": "måneden da mange muslimer faster mens det er lyst",
+    "risiko": "hvor sannsynlig det er at noe skjer",
+    "selvforsyning": "hvor mye av maten et land lager selv",
+    "sesong": "tiden på året da en råvare er moden og best",
+    "skjørbuk": "sykdom av for lite vitamin C",
+    "stivelse": "karbohydrat i mel, ris og potet, som sveller og tykner i varmt vann",
+    "supermat": "ord i reklame uten fast betydning",
+    "syre": "det som smaker surt, som sitron og eddik",
+    "tahini": "pasta av malte sesamfrø",
+    "tex-mex": "blanding av meksikansk mat og mat fra Texas",
+    "trekanttest": "smakstest der to av tre prøver er like, og du skal finne den tredje",
+    "umami": "den fyldige smaken i blant annet kjøtt, moden ost, sopp og soyasaus",
+    "vannavtrykk": "alt vannet som går med til å lage en vare",
+    "variabel": "noe som kan endres i et forsøk; endre bare én om gangen"
+  }
 }, () => [
 
 /* ==================== 1 KJØKKENKJEMI ==================== */
@@ -93,7 +158,9 @@ bok("mathelse-9", {
   inn: [
     `Torsdag 15. januar 2026 legger Kristin Lindvik en blå notatbok på kjøkkenbenken til 9B. Hjørnene er slitt runde, og den lukter svakt av krydder og gammelt skap.
 
-Boka ble funnet før jul, bak en løs plate på kjøkkenet i den gamle Kafé Dampen. Kafeen lå ved porten til Rossvik Verft og holdt åpent fra 1958 til 1983. De siste fjorten årene het kokken Severin Mansen. Det er alt noen vet om ham. Han lagde maten, og han sa ikke stort.
+Boka ble funnet før jul, bak en løs plate på kjøkkenet i den gamle Kafé Dampen. Kafeen lå ved porten til Rossvik Verft og holdt åpent fra 1958 til 1983. De siste fjorten årene het kokken Severin Mansen, ifølge lønnslista til verftet. På innsiden av permen har han skrevet navnet sitt selv.`,
+    { f: navnetrekk(), t: "Navnetrekket i permen." },
+    `Det er alt noen vet om ham. Han lagde maten, og han sa ikke stort.
 
 I taket på kafeen hang menyen. Den så slik ut:`,
     { f: menykort(), t: "Menyen på Kafé Dampen fra 1971. Nummer 14 ble bare servert på torsdager." },

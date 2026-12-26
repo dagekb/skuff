@@ -61,7 +61,7 @@ return [
     { f: beina(), t: "«Den har bein!» roper Leo. «Den vil gå hjem», sier Omar." }
   ],
   del: [
-  { navn: "Mat med mange navn", ferd: ["mh1-matvarer"], km: "KM13617", antall: [0, 1, 0, 1, 0],
+  { navn: "Mat med mange navn", ferd: ["mh1-matvarer"], km: "KM13617", antall: 0,
     inn: [
       "I hagen vokser det gulrøtter, poteter, purre og hodekål. Dette er **råvarer**. Det er mat slik den er før vi lager noe av den.\n\nNår vi blander råvarer og koker, steker eller rører, får vi en **rett**.",
       { f: blir([[[["gulrot", "gulrot"], ["potet", "potet"], ["purre", "purre"]], "suppe", "suppe"], [[["havregryn", "havregryn"], ["melk", "melk"]], "havregrot", "grøt"], [[["egg", "egg"], ["melk", "melk"], ["hvetemel", "mel"]], "pannekaker", "pannekaker"]]), t: "Råvarene står til venstre. Hvilken rett kan du best?" },
@@ -69,8 +69,6 @@ return [
       "### Mat fra nærheten\n\nNoe mat kommer fra et sted i nærheten. Den er **lokal**. I Norge finner vi mat på fjellet, i skogen, i havet og på åkeren.",
       { f: F.bilde("lokalt", { navn: true, anim: false }), t: "Hva finnes der du bor?" },
       "Andre råvarer trenger mye sol og varme hele året. Bananer, mango og appelsiner har reist langt før de havner i butikken hos oss.",
-      { feil: "All mat i butikken er laget i butikken.", rett: "Butikken **selger** maten. Den har vokst på en åker, svømt i havet eller blitt laget et annet sted først." },
-      "Nå er kurven full. Da vet 1B hva det blir til middag.",
       { f: oppskrift({ tittel: "Høstsuppe", til: 6, tid: "45 min", voksen: "hele veien", bilde: rt("suppe"), ting: [[4, "", "gulrøtter", m("gulrot")], [4, "", "poteter", m("potet")], [1, "", "purre", m("purre")], [1, "ss", "rapsolje", m("rapsolje")], [1, "liter", "vann", F.redskap("litermal")], ["2", "", "buljong&shy;terninger", fig(60, 50, R(6, 16, 24, 24, "#d9a53a", 3) + R(30, 20, 22, 20, "#c98f2c", 3), "Buljong")]], utstyr: [["skreller", k("skreller")], ["skjærefjøl", k("skjaerefjol")], ["stor gryte", k("gryte")], ["øse", k("ose")]], steg: [["Vask grønnsakene. Skrell gulrøttene og potetene.", SUPPE[0]], ["Den voksne hjelper til med å skjære alt i små biter.", SUPPE[1]], ["Den voksne steker purren i olje til den er myk.", SUPPE[2]], ["Ha i resten. La suppa koke med lokk i 20 minutter.", SUPPE[3]], ["La suppa bli kald nok, og smak med en ren skje.", SUPPE[4]]], tips: "Les på pakken til buljongen. Noen slag har selleri eller hvete i seg. Da kan dere bruke litt salt og urter i stedet." }) },
       "Suppa varmer helt ned i støvlene. Den siste porsjonen heller Una i den blå skåla. På med lokket. På med lappen. Inn i kjøleskapet."
     ],
@@ -81,7 +79,7 @@ return [
       { grad: 4, sp: "Tegn en suppe du ville likt. Hvilke fire råvarer har du i? Hva skal suppa hete?", svar: "For eksempel kylling, mais, gulrot og ris. Suppa kan hete Gul fredag.", f: felt(["1", "2", "3", "4"], { h: 240, s: 36 }), linjer: 1, bred: true },
       { grad: 5, sp: "Se i kjøleskapet eller skapet hjemme sammen med en voksen. Finn én mat som kommer fra Norge og én som kommer fra et annet land. Hvordan fant dere det ut?", svar: "Det står ofte på pakken eller på skiltet i butikken hvilket land maten kommer fra. Mye melk, egg og poteter kommer fra Norge. Bananer og ris kommer fra andre land." }
     ] },
-  { navn: "Mat som hører sammen", ferd: ["mh1-grupper"], km: "KM13623", antall: [0, 1, 0, 1, 0],
+  { navn: "Mat som hører sammen", ferd: ["mh1-grupper"], km: "KM13623", antall: 0,
     inn: [
       "«Det har kommet ei til!» roper Una neste morgen.\n\nSkåla står på benken, tom og vasket. Oppi ligger det ei ny skje. Den har en **krøll** øverst.",
       { f: krollskje(), t: "«Den ligner på håret mitt», sier Leo." },
@@ -91,9 +89,10 @@ return [
       { f: F.bilde("matgrupper", { navn: true, anim: false }), t: "Ni matgrupper i matskapet. Hva liker du fra hver hylle?" },
       "Kroppen trenger mat fra mange av gruppene, for de har ulike jobber.\n\n- **Grønnsaker, frukt og bær** hjelper kroppen å holde seg frisk.\n- **Brød, korn og poteter** gir deg krefter til å løpe og tenke.\n- **Fisk, egg, bønner, linser og kjøtt** hjelper deg å vokse.\n- **Melk, yoghurt og ost** er bra for skjelettet og tennene.\n- **Olje og nøtter** har fett som kroppen trenger litt av.",
       { f: tallerken(), t: "Et godt måltid. Hvilken del er størst?" },
+      { f: oppskrift({ tittel: "Havregrøt med bær", til: 2, tid: "10 min", voksen: "ved komfyren", bilde: rt("havregrot"), ting: [[2, "dl", "havregryn", m("havregryn")], [6, "dl", "vann eller melk", m("melk")], ["litt", "", "salt", m("salt")], [1, "dl", "bær", m("blabaer")]], utstyr: [["desilitermål", k("desilitermal")], ["kjele", k("kasserolle")], ["sleiv", k("sleiv")], ["to skåler", k("bolle")]], steg: [["Mål opp havregryn.", grotsteg[0]], ["Hell i vann eller melk.", grotsteg[1]], ["Den voksne koker det opp.", grotsteg[2]], ["Skru ned varmen, og rør i 5 minutter.", grotsteg[3]], ["Ha i litt salt.", grotsteg[4]], ["Ha på bær. La grøten bli litt kaldere før dere spiser.", grotsteg[5]]], tips: "Bruk vann eller havredrikk hvis noen ikke tåler melk. Glutenfrie havregryn finnes i butikken. Er bærene frosne og fra et annet land, må de koke i ett minutt først." }) },
+      "Hvilke matgrupper er det i grøten? Finn minst **to**.",
       { feil: "Kake og godteri er slem mat.", rett: "Mat er ikke snill eller slem. Noe mat er fin å spise **hver dag**, og noe er fint å spise **av og til**, som kake på bursdagen." },
-      { visste: "Noen mennesker spiser ikke kjøtt eller fisk. De kan få det kroppen trenger fra blant annet bønner, linser, egg og melk.", f: m("linser") },
-      { f: oppskrift({ tittel: "Havregrøt med bær", til: 2, tid: "10 min", voksen: "ved komfyren", bilde: rt("havregrot"), ting: [[2, "dl", "havregryn", m("havregryn")], [6, "dl", "vann eller melk", m("melk")], ["litt", "", "salt", m("salt")], [1, "dl", "bær", m("blabaer")]], utstyr: [["desilitermål", k("desilitermal")], ["kjele", k("kasserolle")], ["sleiv", k("sleiv")], ["to skåler", k("bolle")]], steg: [["Mål opp havregryn.", grotsteg[0]], ["Hell i vann eller melk.", grotsteg[1]], ["Den voksne koker det opp.", grotsteg[2]], ["Skru ned varmen, og rør i 5 minutter.", grotsteg[3]], ["Ha i litt salt.", grotsteg[4]], ["Ha på bær. La grøten bli litt kaldere før dere spiser.", grotsteg[5]]], tips: "Bruk vann eller havredrikk hvis noen ikke tåler melk. Glutenfrie havregryn finnes i butikken. Er bærene frosne og fra et annet land, må de koke i ett minutt først." }) }
+      { visste: "Noen mennesker spiser ikke kjøtt eller fisk. De kan få det kroppen trenger fra blant annet bønner, linser, egg og melk.", f: m("linser") }
     ],
     oppg: [
       { grad: 1, sp: "Hvilken passer **ikke** inn i raden? Sett kryss over den.", svar: "Første rad: ost. Andre rad: brød.", f: kort([[m("eple")], [m("paere")], [m("hvitost")], [m("jordbaer")], [m("fisk")], [m("grovbrod")], [m("reke")], [m("laks")]], { kol: 4, h: 170 }) },
@@ -102,14 +101,14 @@ return [
       { grad: 4, sp: "Jonas har pasta og kjøttdeig på tallerkenen. Hva mangler? Gi Jonas to gode forslag.", svar: "Det mangler noe grønt. Jonas kan for eksempel ha i revet gulrot eller spise tomat, erter eller salat til." },
       { grad: 5, sp: "Selma vil spise bare fisk til frokost, lunsj og middag. Hva vil du si til et **barn** som bare vil spise én slags mat?", svar: "At kroppen trenger mat fra flere grupper, for de har ulike jobber. En sel er laget for å leve av fisk, men det er ikke vi." }
     ] },
-  { navn: "Spis en regnbue", ferd: ["mh1-regnbue"], km: "KM13623", antall: [0, 0, 1, 1, 0],
+  { navn: "Spis en regnbue", ferd: ["mh1-regnbue"], km: "KM13623", antall: 0,
     inn: [
       "«I dag skal vi spise en regnbue», sier læreren.\n\n«Det gjør jeg hver dag», sier Selma.",
       { f: orret(), t: "Selma mener regnbue**ørret**." },
       "Læreren mener grønnsaker, frukt og bær. De har mange farger, og fargene forteller at det er litt ulike ting inni dem. Derfor er det lurt å bytte på.",
       { f: buen(), t: "Rødt, oransje og gult, grønt, blått og lilla, hvitt." },
       { regel: "Spis grønnsaker, frukt eller bær **fem ganger om dagen**. Én porsjon er det som får plass i **din egen** hånd.", navn: "Fem om dagen", f: never() },
-      { gjor: "Hvilke farger spiser du i dag? Fargelegg eller tegn i regnbuen hver gang du spiser noe grønt, rødt, gult, lilla eller hvitt fra hagen eller skogen. Det er helt greit om noen farger blir tomme. Da vet du hva du kan se etter i morgen.", navn: "Regnbuen min", f: buen(true) },
+      { gjor: "Hvilke farger spiser du i dag? Tegn i regnbuen hver gang du spiser en grønnsak, en frukt eller et bær. Det er helt greit om noen farger blir tomme.", navn: "Regnbuen min", f: `<div style="max-width:400px;margin:auto">${buen(true)}</div>` },
       { f: oppskrift({ tittel: "Regnbuespyd", til: 8, enhet: "spyd", tid: "20 min", voksen: "med kniven", bilde: fig(170, 170, [-26, 0, 26].map(v => spyd(85 + v * 1.4, 92, .62, v)).join(""), "Tre fruktspyd", 170), ting: [[8, "", "jordbær", m("jordbaer")], [1, "", "appelsin", m("appelsin")], [1, "", "banan", m("banan")], [1, "", "kiwi", m("kiwi")], [8, "", "blå druer", m("drue")]], utstyr: [["dørslag", k("dorslag")], ["skjærefjøl", k("skjaerefjol")], ["kniv til den voksne", k("gronnsakskniv")], ["8 spyd", fig(60, 50, strek("M8 42L48 8M20 46L56 14", "#c98f55", 5), "Trespyd")]], steg: [["Skyll jordbærene og druene.", SPYD[0]], ["Den voksne skreller og skjærer appelsin, banan og kiwi i 8 biter hver.", SPYD[1]], ["Del druene **på langs**, så ingen setter dem i halsen.", SPYD[2]], ["Tre på én av hver farge.", SPYD[3]]], tips: "Tåler noen ikke jordbær eller kiwi, kan dere bruke vannmelon og melon." }) },
       "### Melfella\n\nTo skjeer henger på veggen nå. Den ene har ei flette, og den andre har en krøll. Merket er helt likt.\n\n«Vi må finne ut hvem som kommer hit», sier Mira. «Jeg har en plan.»",
       { f: felle(), t: "Mira drysser mel på gulvet foran kjøleskapet. I morgen er det fotspor der!" },

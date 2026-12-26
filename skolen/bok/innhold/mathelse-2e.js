@@ -21,22 +21,22 @@ return [
   { f: klassen(), t: "Skolen har fått noe nytt. Det sier BONG når maten er klar! **Hva kan det være laget av?**", stor: true },
   "Una og áhkku Elle har hatt gryta hele helga. **Áhkku** er nordsamisk og betyr bestemor. Mandag kommer Una til skolen med gryta på en kjelke med hjul.\n\n«Er det du som har tatt den med, eller er det den som har tatt med deg?» spør læreren. Tiril heter hun, og hun tuller nesten hele tida.\n\nKlassen skal ha **matfest** på fredag. Alle skal fortelle om mat som betyr fest hjemme hos dem."
 ], del: [
-  { navn: "Når det er fest", ferd: ["mh2-festmat"], antall: [0, 1, 1, 0, 0], inn: [
+  { navn: "Når det er fest", ferd: ["mh2-festmat"], antall: [0, 0, 1, 0, 0], inn: [
     { f: prat([["samira", "Dadler! Da\ner det id.", {}], ["arjun", "Laddu. Vi\nfeirer diwali.", {}], ["maja", "Kake! Jeg har\nbursdag.", {}], ["shirin", "Grønne spirer\npå bordet.", {}]], { h: 330, z: 29 }), t: "**Hvilken mat betyr fest for deg?**", stor: true },
     "Lyset blir tent. Det lukter godt fra kjøkkenet, og noen ringer på døra. Festmat sier: Denne dagen er **spesiell**, og vi er **sammen**.\n\nMange oppskrifter er gamle. En bestemor viser et barn hvordan man gjør det. Barnet blir voksent og viser det til noen nye. Slik kan en oppskrift bli eldre enn noe menneske.",
-    { f: festene(), t: "Fire fester. **Finn noe som er likt på alle bordene.**", stor: true },
     { tab: [["Fest", "Når?", "Noe mange spiser"], ["**Id**", "Når fastemåneden ramadan er over", "dadler, ris og søte kaker"], ["**Diwali**", "Om høsten, når det blir mørkt", "laddu og andre søtsaker"], ["**Nouruz**", "Første vårdag, nytt år i Iran og flere land", "ris med urter og fisk"], ["**Jul**", "I desember", "ribbe, pinnekjøtt, fisk eller grøt"], ["**Samefolkets dag**", "6. februar", "bidos og gáhkku"]], t: "Familier feirer på ulike måter. Spør noen du kjenner!" },
+    { f: festene(), t: "Fire fester. **Finn noe som er likt på alle bordene.**", stor: true },
     "### Áhkku kommer på besøk\n\nOnsdag kommer áhkku Elle i klassen. Hun har med en termos og en eske. «Når vi samer skal ha fest, lager mange av oss **bidos**», sier hun. «Det er en suppe med reinkjøtt, poteter og gulrøtter. Den skal småkoke i flere timer. Da rekker man å prate.»",
     { f: F.bilde("festsame", { navn: true }), t: "**Bidos** og **gáhkku** på samefolkets dag. Gáhkku er mykt, rundt brød.", stor: true },
     { les: "Les selv: Áhkkus oppskrift", tekst: "«Hvor står oppskriften på bidos?» sier Una.\n\n«Her», sier áhkku. Hun peker på hodet.\n\n«Og hvis du glemmer den?»\n\n«Da må du huske den», sier áhkku. «Derfor skal du lage den sammen med meg.»" },
     "### Å være gjest\n\nHva som er pent ved bordet, er ikke likt overalt. Noen steder spiser man med pinner, andre steder med hånda eller fra et felles fat. Lurer du på hva du skal gjøre? **Se på den som har invitert**, eller spør.",
     { f: F.bilde("bordskikk", { navn: true }), t: "**Hvilke måter å spise på har du prøvd?**", stor: true },
     { regel: "- Vask hendene, og vent til alle har fått.\n- Smak hvis du har lyst. Si «nei takk» hvis du ikke vil.\n- Spør gjerne: «**Hva er det i denne?**»\n- Si fra hvis du er allergisk.\n- Takk for maten, og hjelp til å rydde.", navn: "Gjestereglene" },
-    "### To kort til festen\n\nNils i klassen tåler ikke melk. Melk gjør at magen til Nils blir syk. «Da lager vi noe **alle** kan spise», sier Samira. Samira og Arjun legger hvert sitt kort i gryta.",
-    { visste: "Bytt kokos med knuste frø. Finn havregryn merket «glutenfri» hvis noen ikke tåler gluten. Skal små barn være med på festen, deler dere druer og bær på langs, så ingen setter dem i halsen.", navn: "Bytt og varier" },
     { f: oppskrift("dadel") },
     { f: oppskrift("spyd") },
-    { regel: "**Dadelkulene** er ferdige når de er faste og ikke klistrer til fingrene. Er røra for klissete til å trille? Ha i mer havregryn. **Spydene** er ferdige når dere har brukt opp frukten.", navn: "Slik vet du at det er ferdig" }
+    "### To kort til festen\n\nNils i klassen tåler ikke melk. Melk gjør at magen til Nils blir syk. «Da lager vi noe **alle** kan spise», sier Samira. Derfor er det ingen melk i kortene fra Samira og Arjun.",
+    { regel: "**Dadelkulene** er ferdige når de er faste og ikke klistrer til fingrene. Er røra for klissete til å trille? Ha i mer havregryn. **Spydene** er ferdige når dere har brukt opp frukten.", navn: "Slik vet du at det er ferdig" },
+    { visste: "Bytt kokos med knuste frø. Finn havregryn merket «glutenfri» hvis noen ikke tåler gluten. Skal små barn være med på festen, deler dere druer og bær på langs, så ingen setter dem i halsen.", navn: "Bytt og varier" }
   ], oppg: [
     O(1, "Hva kan Nils spise? Nils tåler ikke melk. Sett ring rundt to ting.", kanNils(), "Dadelkuler og druer. Yoghurt og ost er laget av melk."),
     O(2, "Hvilken fest hører maten til? Trekk strek. Se i tabellen hvis du trenger hjelp.", kobl([[[RT("bidos", 118), "bidos"], "bursdag"], [[() => G(0, 4, 1, [[-26, 10], [2, 14], [28, 8], [-12, -8], [14, -10]].map(([x, y]) => E(x, y, 15, 9, "#5d3018", 2)).join("")), "dadler"], "samefolkets dag"], [["🎂", "kake med lys"], "id"]], [1, 2, 0]), "Bidos: samefolkets dag. Dadler: id. Kake med lys: bursdag."),
@@ -44,7 +44,7 @@ return [
     O(4, "Hvorfor er det fint å lære en oppskrift av noen som er eldre enn deg?", "", "For eksempel: Da blir den ikke glemt. Man får høre historier, og man er sammen mens man lager mat.", { linjer: 2 }),
     O(5, "Spør noen hjemme eller i nabolaget: «Hvilken mat betyr fest for deg?» Tegn svaret, og skriv navnet på maten.", tegn(400), "Det er ingen fasit. Fortell gjerne klassen om det du fant ut.")
   ] },
-  { navn: "En god matpause", ferd: ["mh2-matpause"], antall: [0, 0, 1, 1, 0], inn: [
+  { navn: "En god matpause", ferd: ["mh2-matpause"], antall: [0, 0, 1, 0, 0], inn: [
     "BONG! Tiril slår på gongongen. Det er matpause. Magen til Leo rumler så høyt at naboen snur seg.",
     { f: F.bilde("skolemaaltid", { navn: true }), t: "**Hva gjør denne matpausen god?** Finn fem ting.", stor: true },
     "### Magen er litt treg\n\nMagen må sende beskjed til hjernen når den er mett. Det tar tid, gjerne **20 minutter**. Spiser du veldig fort, rekker ikke beskjeden fram. Derfor trenger vi ro og nok tid.",
@@ -54,8 +54,8 @@ return [
     { f: pauser(), t: "Nils sitter alene i dag. **Hva tror du skjer nå?**" },
     { les: "Les selv: Plass til en til", tekst: "Nils ser opp. «Ja!» sier Nils.\n\nLeo flytter seg litt. Mira flytter seg litt.\n\nNå er det trangt på benken. Det er bare fint.\n\n«Hva har du på maten?» sier Leo.\n\n«Hummus», sier Nils. «Vil du se?»" },
     { visste: "Noen ganger er matboksen glemt eller tom. Da sier du fra til en voksen på skolen. Det er de **voksne** som skal ordne det, og det er aldri noe å være flau over. Er det ofte lite mat hjemme, eller er det noe annet som er vanskelig? Da kan du ringe Alarmtelefonen for barn og unge på **116 111**. Det er gratis.", navn: "Hvis du ikke har mat med" },
-    "### Unas kort\n\nLomperull er lett å rulle, lett å bære og lett å spise. Den er god kald.",
     { f: oppskrift("lomper") },
+    "### Unas kort\n\nLomperullen er lett å rulle, lett å bære og lett å spise. Den er god kald også.",
     { regel: "Rullen er ferdig når den **holder sammen** hvis du løfter den. Åpner den seg? Legg skjøten ned, så holder maten seg på plass.", navn: "Slik vet du at den er ferdig" },
     { visste: "Bruk hummus og dropp osten hvis noen ikke tåler melk. Mange lomper har hvetemel i seg. Tåler du ikke gluten, finner du noen merket «glutenfri». Prøv også rester av kylling, egg eller linser inni.", navn: "Bytt og varier" },
     { les: "Les selv: Det lille huset", tekst: "Skolen er slutt. Una drar gryta hjemover.\n\nDe går forbi det lille, hvite huset. Det var tomt i hele vinter.\n\nNå er det lys i vinduet.\n\n«Bare en liten titt», sier Leo." },

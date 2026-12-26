@@ -183,7 +183,7 @@ BOKER["mathelse-8"].mer.push(() => [
       ### Hvem hadde skylden?
       Det er fristende å si at det var Rigmor. Hun laget åtti. Men hun hadde en grunn, og ingen hadde spurt om den på femten år. Rektor hadde sett det samme tallet i regnskapet. Elevene hadde båret dunken. Alle hadde en bit av svaret, og ingen hadde lagt bitene ved siden av hverandre før nå.
 
-      Slik er det ofte med matsvinn, både i en kantine og hjemme. Det finnes sjelden en som har gjort noe galt. Det finnes en vane som en gang var fornuftig, og som ingen har sett på siden. Derfor er «hvorfor gjør vi det slik?» et bedre spørsmål enn «hvem gjorde dette?».
+      Slik er det ofte med matsvinn, både i en stor kantine og hjemme på et vanlig kjøkken. Det finnes sjelden en som har gjort noe galt. Det finnes en vane som en gang var fornuftig, og som ingen har sett nøye på siden den gangen. Derfor er «hvorfor gjør vi det slik?» et bedre spørsmål enn «hvem gjorde dette?».
 
       Kontroller at du kan dette før du går videre: Hvilke matvarer har høyest og lavest klimaavtrykk per kilo? Når betyr reisen mye? Hva er forskjellen på matavfall og matsvinn? Og kan du forklare noen hjemme hvorfor kantina på Granholt tapte penger, på under ett minutt?`
     ], oppg: [

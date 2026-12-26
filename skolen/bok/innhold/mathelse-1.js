@@ -200,7 +200,7 @@ return [
     { f: maal(), t: "Disse måler vi med. Den voksne hjelper til." }
   ],
   del: [
-  { navn: "Rene hender", ferd: ["mh1-haandvask"], km: "KM13616", antall: [1, 1, 0, 1, 0],
+  { navn: "Rene hender", ferd: ["mh1-haandvask"], km: "KM13616", antall: [0, 1, 0, 0, 0],
     inn: [
       "Leo har gravd etter meitemark i friminuttet. Leo fant sju. Nå skal Leo lage mat.",
       { f: leograver() },
@@ -220,7 +220,7 @@ return [
       { grad: 4, sp: "Una gnir hendene og teller til tjue. Jonas gnir og teller til fire. Hvem får reneste hender? Forklar hvorfor.", svar: "Una. Såpa trenger litt tid for å få skitten til å slippe." },
       { grad: 5, sp: "Lag en plakat som kan henge ved vasken hjemme. Tegn tre ting alle må huske når de vasker hendene.", svar: "For eksempel: bruk såpe, tell til tjue, husk tommelen, tørk godt.", f: felt(["1", "2", "3"], { h: 380, s: 40 }), bred: true }
     ] },
-  { navn: "Klar på fem fingre", ferd: ["mh1-kledd"], km: "KM13616", antall: [0, 0, 1, 0, 0],
+  { navn: "Klar på fem fingre", ferd: ["mh1-kledd"], km: "KM13616", antall: 0,
     inn: [
       "Før et fly letter, går piloten gjennom ei liste for å se at alt er klart. Kokken har også ei liste. Den sitter på hånda!",
       { f: femhand(), t: "Tell på fingrene før dere lager mat." },
@@ -228,7 +228,6 @@ return [
       { tenk: "Hvorfor er det lurt å vaske hendene **til slutt**, og ikke først?", svar: "Når du tar på håret, ringene og klærne, kan hendene bli skitne igjen." },
       { f: selmaklar(), t: "«Hår? Nei. Ermer? Nei. Ringer? Nei», sier Selma. Men forkleet rekker ikke rundt." },
       { regel: "- Har du et **sår** på fingeren? Sett på plaster.\n- Må du **nyse**? Snu deg bort, nys i albuen, og vask hendene etterpå.\n- Er **benken** rotete? Rydd den, og tørk av med en ren klut.", navn: "Litt til" },
-      "Nå er alle klare. Dagens første oppskrift er en du kan prate med mens du lager den.",
       { f: oppskrift({ tittel: "Fjes på knekkebrød", til: 4, enhet: "fjes", tid: "15 min", bilde: fig(160, 170, fjes(80, 92, 1.16, 3), "Knekkebrød med ansikt av grønnsaker", 160), ting: [[4, "", "knekkebrød", m("knekkebrod")], [4, "ss", "smøreost", m("cottagecheese")], [.5, "", "agurk", m("agurk")], [1, "", "gulrot", m("gulrot")], [1, "", "rød paprika", m("paprika")], [8, "", "blåbær", m("blabaer")]], utstyr: [["skjærefjøl", k("skjaerefjol")], ["kniv til den voksne", k("gronnsakskniv")], ["rivjern", k("rivjern")], ["smørekniv", k("kniv")]], steg: [["Den voksne skjærer agurk og paprika i biter og river gulrota.", FJES[0]], ["Smør ost på knekkebrødet, helt ut til kanten.", FJES[1]], ["Lag øyne, nese og munn.", FJES[2]], ["Lag hår av revet gulrot. Hils på fjeset før du spiser det.", FJES[3]]], tips: "Bruk glutenfritt knekkebrød, eller hummus i stedet for ost, hvis noen trenger det." }) },
       { snakk: "Er fjeset ditt glad, sint, trøtt eller overrasket? Hvordan ser munnen ut da? La de andre gjette." }
     ],
@@ -239,7 +238,7 @@ return [
       { grad: 4, sp: "Una har gjort alle de fem tingene. Så faller en hårlokk ned i øynene, og Una stryker den bort med hånda. Hva må Una gjøre nå?", svar: "Vaske hendene en gang til, for Una tok på håret." },
       { grad: 5, sp: "Selma har verken hår, ermer eller ringer. Lag ei egen liste til Selma. Hva bør en sel gjøre før matlagingen?", svar: "For eksempel: vaske luffene, tørke halen, ta på et stort forkle og ikke slikke på sleiva.", linjer: 3 }
     ] },
-  { navn: "Redskapene våre", ferd: ["mh1-redskap"], km: "KM13621", antall: [1, 1, 0, 1, 0],
+  { navn: "Redskapene våre", ferd: ["mh1-redskap"], km: "KM13621", antall: [1, 0, 0, 0, 0],
     inn: [
       "Selma er først i skuffen.",
       { f: selmahatt(), t: "Hva er det Selma har på hodet?" },
@@ -257,10 +256,10 @@ return [
       { grad: 1, sp: "Hva hører hjemme på kjøkkenet? Sett ring rundt fire ting.", svar: "Rivjern, visp, sleiv og dørslag.", f: kort([[k("rivjern")], ["🪁"], [k("visp")], [k("sleiv")], ["⚽"], [k("dorslag")]], { kol: 3, h: 180 }) },
       { grad: 2, sp: "Hva trenger du? Trekk strek fra maten til redskapet.", svar: "Ost: ostehøvel. Brød: brødkniv. Potet: skreller. Suppe: øse.", f: strekark([[m("hvitost"), k("ostehovel")], [m("grovbrod"), k("brodkniv")], [m("potet"), k("skreller")], [rt("suppe"), k("ose")]], [3, 0, 2, 1]) },
       { grad: 3, sp: "Hvem er jeg? «Jeg har et langt skaft. Jeg skraper den siste røra ut av bollen, så ingenting blir kastet.» Sett ring rundt.", svar: "Slikkepotten.", f: kort([[k("kjevle")], [k("slikkepott")], [k("ostehovel")], [k("sil")]], { h: 190 }) },
-      { grad: 4, sp: "Gå på jakt på kjøkkenet hjemme. Finn ett redskap til hver jobb, og tegn det.", svar: "For eksempel: måle med desilitermål, røre med sleiv, øse med øse og rive med rivjern.", f: felt(["måle", "røre", "øse", "rive"], { kol: 2, h: 270 }), bred: true },
+      { grad: 4, sp: "Gå på jakt på kjøkkenet hjemme. Finn ett redskap til hver jobb, og tegn det.", svar: "For eksempel: måle med desilitermål, røre med sleiv, øse med øse og rive med rivjern.", f: felt(["måle", "røre", "øse", "rive"], { h: 260 }), bred: true },
       { grad: 5, sp: "Finn opp et redskap som ikke finnes. Tegn det. Hva heter det, og hvilken jobb gjør det?", svar: "Her er det bare fantasien som bestemmer. Et godt navn forteller hva redskapet gjør.", f: tegn(400), linjer: 1, bred: true }
     ] },
-  { navn: "Varmt og skarpt", ferd: ["mh1-trygt"], km: "KM13616 KM13621", antall: [0, 1, 0, 1, 0],
+  { navn: "Varmt og skarpt", ferd: ["mh1-trygt"], km: "KM13616 KM13621", antall: 0,
     inn: [
       "Neste morgen er Una først inn på kjøkkenet. Den blå skåla står på benken. Den er tom. Den er **vasket**. Og oppi ligger det ei lita skje.",
       { f: skjefunn(), t: "Una ser på skjea med lupe. Merket er skåret inn i treet." },
@@ -268,9 +267,9 @@ return [
       { snakk: "Hva tror **du** at merket er? Og hvorfor har noen lagt ei skje i skåla? Tegn eller fortell. Husk hva du gjettet!" },
       "### Finn det som er farlig\n\nI dag skal 1B koke egg. Da blir noe varmt, og noe er skarpt. Derfor ser de seg godt rundt først.",
       { tenk: "Her er det **sju ting** som ikke er trygge. Klarer du å finne alle?", f: F.bilde("sikkerkjokken", { anim: false }), svar: "Løst hår. Håndtaket på kjelen stikker ut. Et håndkle ligger ved plata. Det er vann på gulvet. En skuff står åpen. En kniv ligger i oppvaskvannet. En ledning ligger ved vannet." },
-      { regel: "- En plate er varm **lenge** etter at den er slått av.\n- Snu håndtaket **inn over** komfyren.\n- Bruk **tørre** grytekluter.\n- Pass deg for **dampen** når noen løfter på lokket.", navn: "Når noe er varmt", f: kort([[k("komfyr")], [k("grytekluter")], [k("lokk")]], { h: 170 }) },
+      { regel: "- En plate er varm **lenge** etter at den er slått av.\n- Snu håndtaket **inn over** komfyren.\n- Bruk **tørre** grytekluter.\n- Pass deg for **dampen** når noen løfter på lokket.", navn: "Når noe er varmt" },
       { regel: "- Skjær bare når en voksen er ved siden av.\n- Hold i **skaftet**, og ha maten på skjærefjøla.\n- Stå rolig. Se på det du skjærer, ikke på den du prater med.\n- Legg aldri kniven i oppvaskvannet. Der kan ingen se den.", navn: "Når noe er skarpt" },
-      { regel: "1. Rop på en voksen med en gang.\n2. Hold det som er brent, under **lunkent, rennende vann** i 20 minutter.", navn: "Hvis noen brenner seg", f: brent() },
+      { regel: "1. Rop på en voksen med en gang.\n2. Hold det som er brent, under **lunkent, rennende vann** i 20 minutter.", navn: "Hvis noen brenner seg", f: `<div style="max-width:215px;margin:auto">${brent()}</div>` },
       { f: oppskrift({ tittel: "Kokt egg", til: 4, enhet: "egg", tid: "15 min", voksen: "ved komfyren", bilde: m("koktegg"), ting: [[4, "", "egg", m("egg")], ["", "", "vann", m("vann")], ["litt", "", "salt", m("salt")]], utstyr: [["kjele", k("kasserolle")], ["øse", k("ose")], ["klokke", k("minuttur")], ["bolle", k("bakebolle")]], steg: [["Den voksne koker opp vann i en kjele.", EGG[0]], ["Legg eggene forsiktig oppi med øsa, ett om gangen.", EGG[1]], ["La dem koke i 10 minutter. Følg med på klokka.", EGG[2]], ["Den voksne heller av det varme vannet og fyller på med kaldt.", EGG[3]], ["Skrell eggene når de er kalde nok til å holde i.", EGG[4]]], tips: "Den som ikke tåler egg, kan ha hummus eller avokado på brødskiva." }) },
       { rad: [{ f: F.bildesteg("eggkoking", 2, { b: 170 }), t: "6 minutter" }, { f: F.bildesteg("eggkoking", 4, { b: 170 }), t: "10 minutter" }], t: "Klokka bestemmer hvordan plommen blir." },
       "Det blir ett egg til overs. Una ser på skåla. Una ser på knaggene. Det er fem ledige.\n\n«Vi prøver en gang til», sier Una og skriver en ny lapp.",

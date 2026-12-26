@@ -114,7 +114,7 @@ Svaret står i kassaboka. I januar: brød, rundstykker, wienerbrød. I september
   ] },
   { navn: "Det som blir til overs", ferd: ["mh6-matsvinn"], km: "KM13631", antall: [1, 2, 1, 2, 1], inn: [
     `Innerst i kassaboka ligger et ark som er brettet mange ganger. Det er skrevet for hånd, med melfingre.`,
-    { f: ovnsbok("Til den som stenger om kvelden", ["Et brød kastes aldri. Det er fire dager til:", "Dag 1: skiver.   Dag 2: ristet brød.", "Dag 3: arme riddere eller krutonger.", "Dag 4: rasp.   Rasp varer til jul."], { bok: "Huskelapp nr. 4", b: 620 }), stor: true },
+    { f: ovnsbok("Til den som stenger om kvelden", ["Et brød kastes aldri. Det er fire dager til:", "Dag 1 skiver, og dag 2 ristet brød.", "Dag 3 arme riddere eller krutonger.", "Dag 4 rasp. Rasp varer til jul."], { bok: "Huskelapp nr. 4", b: 620 }), stor: true },
     `Bakeren hadde regnet på det. Kastet han fem brød om dagen, var det over 1500 i året. Alt arbeidet, alt melet og all strømmen gikk rett i søpla.
 
 ### 73 kilo

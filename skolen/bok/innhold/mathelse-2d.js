@@ -26,19 +26,19 @@ return [
   { f: gaarden(), t: "Gryta er kommet til gården Bakkely. **Hva dyrker de her?** Hvem har pyntet seg?", stor: true },
   "Bakkely ligger på toppen av bakken. Alle fire barna er med og dytter, og gryta skrangler så det høres over hele jordet.\n\nBonden heter Oddny. Hun har støvler, potetjord på knærne og ei geit som heter **Kaptein**. Kaptein ser på gjestene. Så spiser geita tre av blomstene Una har plukket, både blomst, stilk og blad.\n\n«Kaptein spiser hele planten», sier Oddny. «Vi mennesker er mer kresne. Vi velger **deler**.»"
 ], del: [
-  { navn: "Hvilken del spiser du?", ferd: ["mh2-plantedeler"], antall: [0, 1, 0, 1, 1], inn: [
+  { navn: "Hvilken del spiser du?", ferd: ["mh2-plantedeler"], antall: 0, inn: [
     "Ta tak i det grønne og dra. Plopp! Der kom gulrota. Den er **rota** til en plante. Resten av planten står igjen i hånda di.\n\nHer er en plante som **ikke finnes**. Den har alle delene vi kan spise.",
     { f: superplanta(true), t: "**Pek på delene, og si navnet på maten.** Hva ville du ha kalt denne planten?", stor: true },
     { f: delene(), t: "Hver del har en jobb. **Hvilken del har du spist i dag?**", stor: true },
     "### Matpakka under jorda\n\nHvorfor er gulrota søt? Planten lager mat i bladene, og så sparer den maten i rota. Den er plantens matpakke til neste år. Vi er lure og spiser den først!\n\n**Poteten** er lurest av alle. Den vokser under jorda og ser ut som en rot. Men den er en tykk bit av **stilken**.",
     "### Er tomaten en frukt?\n\nPå kjøkkenet kaller vi tomat, agurk og paprika for grønnsaker. Men **frukten** er den delen som har **frø** inni seg. Del dem i to og se etter!",
     { f: frodeling(), t: "**Finn frøene.** Hva er tomaten for planten?" },
-    { regel: "Du skal bare spise planter og bær når en **voksen** vet hva det er. Noen er giftige. Rabarbra er et eksempel: Stilken er god i grøt, men **bladene er giftige**.", navn: "Spør først" },
-    { gjor: "**Du trenger:** en stilk selleri med blader, et glass vann og konditorfarge, rød eller blå.\n\n1. Ha farge i vannet, så det blir ordentlig mørkt.\n2. La den voksne skjære en tynn bit av enden på stilken.\n3. Sett stilken i vannet til neste dag.\n\n**Hva ser du?** Bladene får farge, og det er kommet striper i stilken. Stilken har tynne rør som bærer vann opp til bladene. Det er de trådene du kan få mellom tennene!", navn: "Prøv selv: stilken som drikker", f: farget() },
-    "### Oddnys kort\n\n«Klarer dere å få **alle seks** delene på ett fat?» spør Oddny.",
+    { gjor: "**Du trenger:** en stilk selleri med blader, et glass vann og konditorfarge, rød eller blå.\n\n1. Ha farge i vannet, så det blir ordentlig mørkt.\n2. La den voksne skjære en tynn bit av enden på stilken.\n3. Sett stilken i vannet til neste dag.\n\n**Hva ser du?** Bladene får farge, og det er kommet striper i stilken. Stilken har tynne rør som bærer vann opp til bladene. Det er de trådene du kan få mellom tennene!", navn: "Prøv selv: stilken som drikker" },
+    { f: farget(), t: "Oddnys selleri. **Hvor har vannet gått?**" },
     { f: oppskrift("fat") },
-    { regel: "Fatet er ferdig når du kan peke på alle seks: rot, stilk, blad, blomst, frukt og frø. La gjestene gjette hva som er hva.", navn: "Slik vet du at det er ferdig" },
-    { visste: "Bytt innen samme del! Gulrot kan bli reddik eller kålrot. Brokkoli kan bli blomkål. Paprika kan bli tomat. Solsikkefrø kan bli erter. Dippen til Leo er god til alt sammen.", navn: "Bytt og varier" }
+    { regel: "«Klarer dere å få **alle seks** delene på ett fat?» spør Oddny. Fatet er ferdig når du kan peke på dem: rot, stilk, blad, blomst, frukt og frø. La gjestene gjette hva som er hva.", navn: "Slik vet du at det er ferdig" },
+    { visste: "Bytt innen samme del! Gulrot kan bli reddik eller kålrot. Brokkoli kan bli blomkål. Paprika kan bli tomat. Solsikkefrø kan bli erter. Dippen til Leo er god til alt sammen.", navn: "Bytt og varier" },
+    { regel: "Du skal bare spise planter og bær når en **voksen** vet hva det er. Noen er giftige. Rabarbra er et eksempel: Stilken er god i grøt, men **bladene er giftige**.", navn: "Spør først" }
   ], oppg: [
     O(1, "Hvilken del av planten er det? Trekk strek.", kobl([[[M("gulrot"), "gulrot"], "blad"], [[M("salat"), "salat"], "rot"], [[M("eple"), "eple"], "frø"], [[M("erter"), "erter"], "frukt"]], [1, 0, 3, 2]), "Gulrot: rot. Salat: blad. Eple: frukt. Erter: frø."),
     O(2, "Sett ring rundt alt som har vokst **under jorda**.", kort([[M("potet"), "potet"], [M("tomat"), "tomat"], [M("reddik"), "reddik"], [M("brokkoli"), "brokkoli"], [M("lok"), "løk"], [M("mais"), "mais"]], { kol: 3, h: 184 }), "Potet, reddik og løk."),
@@ -47,7 +47,7 @@ return [
     O(4, "Omar lager suppe av gulrot, løk, brokkoli og erter. Hvilke deler av planter er med? Løken er blader som ligger tett inni hverandre.", "", "Gulrot er rot, løk er blader, brokkoli er blomst og erter er frø.", { linjer: 2 }),
     O(5, "Finn opp din egen superplante. Tegn den med minst **fire** deler man kan spise. Gi den et navn!", tegn(470), "For eksempel tomatroten: gulrot nederst, asparges som stilk, spinat som blader og tomater på toppen.")
   ] },
-  { navn: "Melka og brødet på reise", ferd: ["mh2-gaard"], antall: [0, 1, 1, 0, 1], inn: [
+  { navn: "Melka og brødet på reise", ferd: ["mh2-gaard"], antall: 0, inn: [
     "I fjøset står Dagros og tygger. Hun er ei ku. «Kan jeg få et glass?» spør Leo.\n\nOddny ler. «Du må vente til i morgen. Melka skal ut på tur først.»",
     { f: F.bilde("melkvei", { navn: true }), t: "**Følg melka med fingeren.** Hvor mange stopp er det før glasset?", stor: true },
     "Kua spiser gress, og i **juret** blir det til melk. Bonden melker kua to eller flere ganger om dagen. Så kommer tankbilen. På **meieriet** blir melka varmet opp i noen sekunder. Da dør bakteriene som kan gjøre oss syke. Hele veien etterpå må melka være kald.",

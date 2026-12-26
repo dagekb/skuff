@@ -32,7 +32,7 @@ return [
   { les: "Les selv: Lappen", tekst: "Mira lukter en gang til.\n\n«Den lukter pepperkake», sier hun. «Og taco. Og litt båt.»\n\nMamma lukter også. «Kanel», sier hun. «Karri. Pepper.»\n\n«Den som skrev lappen, har mye krydder», sier Mira." },
   "Krydder kommer fra planter i mange land. Kanel er bark, pepper er små bær, og karri er mange krydder blandet sammen. Den som eier gryta, har laget mat fra **hele verden**. Det er **spor 3**. Mira skriver det opp."
 ], del: [
-  { navn: "Tunga og nesa", ferd: ["mh2-smakslek"], antall: [0, 1, 1, 0, 0], inn: [
+  { navn: "Tunga og nesa", ferd: ["mh2-smakslek"], antall: 0, inn: [
     "Strekk ut tunga foran et speil. Ser du de små knoppene? I knoppene sitter **smaksløkene**. Du har flere tusen av dem, og de kjenner hva maten smaker.",
     { f: tunga(), t: "Til høyre er knoppene tegnet veldig store. **Finn smaksløkene inni dem.**" },
     { f: smakene(), t: "**Hvilken av disse smakene liker du best?**", stor: true },
@@ -56,7 +56,7 @@ return [
     O(4, "Leo sier: «Fisk er godt.» Una sier: «Fisk er ikke godt.» Hvordan kan begge ha rett?", "", "Vi er født ulike og kjenner smaker ulikt. Vi er også vant til ulik mat. Leo og Una sier hva de selv synes.", { linjer: 2 }),
     O(5, "Smak på fem ting hjemme. Skriv hva det er, og sett kryss for det du kjenner.", ark(1000, 480, [["Hva?", "søtt", "surt", "salt", "bittert"], ...Array(5).fill(["", "", "", "", ""])].map((l, i) => (i ? strek(`M10 ${i * 80}H990`, "#c9cddc", 2.4) : "") + l.map((t, j) => i ? (j ? rute(420 + (j - 1) * 150 + 40, i * 80 + 18, 44) : "") : TX(j ? 420 + (j - 1) * 150 + 62 : 30, 54, t, { s: 34, a: j ? "middle" : "start" })).join("")).join(""), "Skjema med fem rader og fire smaker"), "En ting kan smake flere ting på en gang. Appelsin er både søt og sur.")
   ] },
-  { navn: "God morgen, frokost!", ferd: ["mh2-frokost"], antall: [0, 1, 0, 1, 0], inn: [
+  { navn: "God morgen, frokost!", ferd: ["mh2-frokost"], antall: [0, 1, 0, 0, 0], inn: [
     "Neste morgen er Mira sulten. Mens hun sov, jobbet kroppen hele natta. Hjertet slo, og lungene pustet. Nå er det lenge siden kveldsmaten.\n\n**Frokosten** gir deg krefter til å leke og lære. Er du ikke sulten når du står opp? Da kan du ta med frokosten og spise den litt senere.",
     { f: firedeler(), t: "En fin frokost kan ha **fire deler**. Hva hadde du på bordet i dag?", stor: true },
     "Hvorfor fire? Fordi kroppen trenger ulike ting. Det **grove** metter lenge. **Pålegget** hjelper kroppen med å vokse. **Frukt og grønt** hjelper deg med å holde deg frisk, og **drikken** gir deg vann. Det gjør ikke noe om en del mangler. Du får den kanskje til lunsj.",
@@ -80,7 +80,7 @@ return [
     O(4, "Maja er aldri sulten når hun står opp. Klokka ti er hun skrubbsulten. Hva kan hun gjøre?", "", "Ta med frokosten på skolen, eller spise litt hjemme, for eksempel en banan, og resten senere.", { linjer: 2 }),
     O(5, "Tegn drømmefrokosten din på bordet. Skriv 1, 2, 3 og 4 ved de fire delene.", bordet(), "1 noe grovt, 2 noe pålegg, 3 frukt eller grønt, 4 noe å drikke.")
   ] },
-  { navn: "Når du er tørst", ferd: ["mh2-drikke"], antall: [0, 1, 1, 0, 0], inn: [
+  { navn: "Når du er tørst", ferd: ["mh2-drikke"], antall: [0, 1, 0, 0, 0], inn: [
     "Mira og Una har hoppet tau helt til hjertet banker. Munnen er tørr. **Tørst** er kroppens måte å si fra på: Nå må du fylle på vann!",
     { f: tiglass(), t: "**Tenk deg at kroppen din er ti glass.** Da er omtrent seks av dem fulle av vann. Er det mer eller mindre enn halvparten?" },
     "Du har vann i blodet, i huden og i øynene. Hele dagen forsvinner det litt av det. Hvor blir det av?",
@@ -90,9 +90,9 @@ return [
     "### Vann, melk og brus\n\n**Vann** er best når du er tørst. I Norge er vannet i springen som regel rent og godt. **Melk** passer til maten. Den har byggesteiner til bein og tenner. Tåler du ikke melk, finnes det drikk av havre eller soya.\n\n**Brus og saft** har mye sukker. Bakteriene i munnen elsker sukker. De lager syre av det, og syra kan gi hull i tennene. Derfor er brus noe vi koser oss med av og til.",
     { f: sukkeret(), t: "**Tell sukkerbitene.** Hvor mange blir det i to glass brus?" },
     "### Miras fjerde kort\n\nKan vann bli festlig uten sukker? Mira synes det. Frukten gir både farge og lukt.",
+    { visste: "Prøv appelsin, mynte, eple med kanel, eller agurk. Drikk det samme dag. Frosne bær fra andre land må koke i ett minutt først.", navn: "Bytt og varier" },
     { f: oppskrift("vann") },
     { regel: "Vannet er ferdig når det **lukter av frukten**. Smak på vann rett fra springen og på fruktvannet. Hva er forskjellen?", navn: "Slik vet du at det er ferdig" },
-    { visste: "Prøv appelsin, mynte, eple med kanel, eller agurk. Drikk det samme dag. Frosne bær fra andre land må koke i ett minutt først.", navn: "Bytt og varier" },
     { les: "Les selv: En tur til", tekst: "Fire kort til går opp i gryta.\n\n«Hvem skal ha den nå?» sier mamma.\n\nMira ser på kortene. Gulrot. Agurk. Egg. Korn.\n\n«Den må til en gård!» sier hun. «Det er jo der maten bor!»" }
   ], oppg: [
     O(1, "Hva er best når du er tørst? Sett ring rundt svaret.", kort([[M("brus"), "brus"], [M("vann"), "vann"], [M("saft"), "saft"]], { h: 200, s: 36, bs: 1.3 }), "Vann."),

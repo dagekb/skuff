@@ -22,7 +22,7 @@ const omreg = () => fig(1000, 300, rekt(0, 0, 1000, 300, "#fff") + [[["1 liter",
 return [
 { navn: "Kokken på jobb", f: kapf(), laer: ["hvilket redskap som passer til jobben", "å måle med desiliter, skjeer og gram", "å doble og halvere en oppskrift", "hva som skjer når vi koker og steker", "å planlegge så alt blir ferdig samtidig"],
 del: [
-{ navn: "Riktig redskap", ferd: ["mh4-velge"], km: "KM13621", antall: 1, inn: [
+{ navn: "Riktig redskap", ferd: ["mh4-velge"], km: "KM13621", antall: [1, 1, 1, 0, 0], inn: [
   { les: "Streken på veggen", tekst: "Uke 2. Vogna er ren, og nå skal alt på plass igjen. Over benken henger det redskap på kroker. Rundt hvert redskap har Tordis malt en strek. Da er det lett å se hva som mangler.\n\n«Åtte streker,» teller Omar. «Sju redskaper.»\n\nPå den siste kroken henger bare en lapp." },
   { f: redtavle(), t: "Redskapstavla i vogna. Hva slags redskap hører til den tomme streken?" },
   "Prøv å spise suppe med gaffel. Det går, men middagen varer til i morgen. Slik er det når du lager mat også. **Riktig redskap gjør jobben lettere, tryggere og mer nøyaktig.**",
@@ -48,7 +48,7 @@ del: [
   O(4, "Du er på hyttetur og har glemt fire ting: visp, kjevle, dørslag og potetstapper. Hva kan du bruke i stedet? Finn én ting til hver.", "For eksempel: en gaffel som visp, ei ren flaske som kjevle, et lokk på gløtt som dørslag (sammen med en voksen) og en gaffel til å mose potetene."),
   O(5, "Finn opp et redskap som ikke finnes, til en jobb på kjøkkenet du synes er vanskelig. Tegn det, gi det navn, og forklar hvordan det gjør jobben lettere eller tryggere.", "Her er det mange gode svar. Sjekk at du har skrevet hvilken jobb det skal gjøre, og hvorfor det er bedre enn det vi bruker i dag.", { linjer: 6 })
 ] },
-{ navn: "Måle og regne om", ferd: ["mh4-omregning"], km: "KM13621", antall: 1, inn: [
+{ navn: "Måle og regne om", ferd: ["mh4-omregning"], km: "KM13621", antall: [1, 1, 1, 0, 0], inn: [
   { les: "Den første sconesen", tekst: "Leo har bakt. Tolv gylne scones ligger på rista og ser ut som på et bilde. Selma har stukket hodet opp ved brygga og venter med åpen munn.\n\nLeo kaster en ned til henne. Hun tygger. Så blir øynene store, og hele sconesen kommer ut igjen med et plask.\n\n«Hvor mye salt hadde du i?» spør Mira.\n\n«Én ss,» sier Leo.\n\nMira ser i oppskriften. Der står det **1 ts**." },
   "To bokstaver er hele forskjellen. **ts** betyr teskje, og **ss** betyr spiseskje. Det går **tre teskjeer i én spiseskje**. Leo hadde altså i tre ganger så mye salt som han skulle.",
   { f: F.skjemaal(["1 ss", "1 ts", "1 krm"]), t: "Spiseskje, teskje og kryddermål. Kryddermålet er bare 1 milliliter, omtrent en liten klype." },
@@ -72,7 +72,7 @@ del: [
   O(4, "Sigrid lagde vaffelrøre til dobbelt så mange. Hun doblet mel, melk og egg, men glemte bakepulver og salt. Hvordan blir vaflene, tror du? Hvorfor er det ikke nok å doble det meste?", "De blir flate og tunge, for det er bare halvparten så mye bakepulver som røren trenger. De smaker også lite, for det mangler salt. Alt må dobles, ellers passer ikke delene sammen lenger.", { linjer: 3 }),
   O(5, "4B skal bake scones til 60 kunder, én til hver. Hvor mange oppskrifter må de lage? Hvor mye mel og kefir trenger de? Skriv svaret i liter der du kan.", "60 : 12 = 5 oppskrifter. Mel: 5 · 6 dl = 30 dl = 3 liter. Kefir: 5 · 4 dl = 20 dl = 2 liter.", { linjer: 3 })
 ] },
-{ navn: "Koke og steke", ferd: ["mh4-kokeogsteke"], km: "KM13621", antall: 1, inn: [
+{ navn: "Koke og steke", ferd: ["mh4-kokeogsteke"], km: "KM13621", antall: [1, 1, 1, 0, 0], inn: [
   { les: "To kjeler", tekst: "Omar vil vite noe. Han setter to like kjeler på to like plater og heller én liter kaldt vann i hver. På den ene legger han lokk. Så ser han på klokka.\n\n«Vann er vann,» sier Leo. «Det blir likt.»\n\nEtter sju minutter begynner lokket å danse. I den andre kjelen er det helt stille.\n\n«Hos meg tok det to minutter mer,» skriver Omar i boka. «Lokket holder på varmen.»" },
   "En rå potet er hard og smaker ikke godt. Etter tjue minutter i kokende vann er den myk og deilig. **Varme** gjør maten myk, trygg og god. Det finnes mange måter å varme på.",
   { f: F.bilde("varmemetoder", { navn: true, anim: false }), t: "Sju måter å varme mat på. Hvilke har du prøvd?" },
@@ -100,7 +100,7 @@ del: [
   O(4, "Omar brukte to kjeler i forsøket sitt. Hvilke fire ting måtte være like for at det skulle bli rettferdig? Hva var den ene tingen som var ulik?", "Like: kjelene, platene (og styrken på dem), mengden vann og hvor kaldt vannet var fra starten. Ulik: Bare den ene hadde lokk."),
   O(5, "Du skal koke ett bløtkokt egg (5 min), ett smilende (6 min) og ett hardkokt (10 min) i samme kjele. Alle skal være ferdige klokka 08.00. Når legger du i hvert egg?", "Det hardkokte klokka 07.50, det smilende klokka 07.54 og det bløtkokte klokka 07.55.", { linjer: 3 })
 ] },
-{ navn: "Få alt ferdig samtidig", ferd: ["mh4-planlegge"], km: "KM13621 KM13619", antall: 1, inn: [
+{ navn: "Få alt ferdig samtidig", ferd: ["mh4-planlegge"], km: "KM13621 KM13619", antall: [1, 1, 1, 0, 0], inn: [
   { les: "Prøvemiddagen", tekst: "Tiril har sagt at 4B må øve før markedet. Derfor skal Mira og pappa lage middag til mormor, som kommer klokka fem.\n\nKlokka halv fem ruller Mira opp ermene. De skal ha pizza. Hun leser steg 1. Hun leser steg 2. Så leser hun steg 3 høyt.\n\n«*La deigen heve i 45 minutter.*»\n\nDet blir stille.\n\n«Vi har pasta,» sier pappa." },
   { regel: "**Les hele oppskriften før du begynner.** Spør deg selv:\n\n1. Hva trenger jeg, og har jeg alt?\n2. Hvor mange passer den til?\n3. Hvor lang tid tar det?\n4. Hva tar lengst tid?\n5. Når trenger jeg hjelp av en voksen?", navn: "Kokkens første regel" },
   "### Alt på plass\nVei, mål, skyll og kutt **før** du slår på plata. Kokker bruker et fransk uttrykk om det: *mise en place*. Det sies omtrent «miis ang plass», og det betyr å sette på plass. Da slipper du å lete etter saltet mens løken brenner.",
@@ -119,7 +119,7 @@ del: [
   O(4, "Luka åpner klokka 11.00. Suppa trenger 15 minutter til kutting, 5 til å frese løk og 20 til å koke. 4B vil ha et kvarter ekstra hvis noe går galt. Når må de begynne?", "15 + 5 + 20 + 15 = 55 minutter. De må begynne klokka 10.05.", { linjer: 2 }),
   O(5, "Lag en plan for frokost til familien klokka 09.00: havregrøt (15 min), kokte egg (vannet bruker 6 min, eggene 8 min) og et dekket bord (5 min). Du er alene om jobben, men en voksen er på kjøkkenet. Skriv klokkeslett for alt.", "For eksempel: 08.35 dekke bordet. 08.40 sette på eggevannet. 08.44 begynne på grøten. 08.46 legge eggene i vannet. 08.54 ta opp eggene. 08.59 grøten er ferdig. 09.00 spise. Andre planer er like riktige når alt blir ferdig til rett tid, og du rekker å gjøre én ting om gangen.", { linjer: 6 })
 ] },
-{ navn: "Planlegg et måltid", ferd: ["mh4-maaltid"], km: "KM13619 KM13621", antall: 1, inn: [
+{ navn: "Planlegg et måltid", ferd: ["mh4-maaltid"], km: "KM13619 KM13621", antall: [1, 1, 1, 0, 0], inn: [
   { les: "Hva skal stå på tavla?", tekst: "Forslagene henger på hele veggen i klasserommet. Pizza. Sushi. Vafler. «Is med alt», har Leo skrevet, tre ganger.\n\n«Vi må tenke på hvem som kommer,» sier Omar. Han går rundt med ei liste og spør.\n\nNora tåler ikke melk. Adam spiser halal. Tiril spiser ikke kjøtt. Og Tordis kommer rett fra bussen. Hva var det hun sa at hun ikke tålte?\n\nOmar blar i lista. «Hva kan alle disse spise?»" },
   "Du trenger ikke være kokk for å finne på et godt måltid. Tenk på **tre deler**. Da smaker det godt, og det metter lenge.",
   { f: tredeler(), t: "Tre deler. Protein bygger kroppen, og det finnes i fisk, egg, bønner, linser, melk og kjøtt." },

@@ -65,7 +65,7 @@ const GAH = [
 ];
 const snakkefelt = () => ark(1000, 420, R(310, 20, 660, 250, "#fff", 40, 4) + P("M380 266L270 330L450 266", "#fff", 4) + strek("M384 266H446", "#fff", 8) + G(170, 412, 1.75, person("una", { munn: "ler", h: [40, -92] })) + "", "Una med en tom snakkeboble");
 const DEL2 = () => [
-  { navn: "Sammen om maten", ferd: ["mh1-sammen"], km: "KM13619 KM13624", antall: [0, 1, 0, 1, 0],
+  { navn: "Sammen om maten", ferd: ["mh1-sammen"], km: "KM13619 KM13624", antall: 0,
     inn: [
       "Fredag morgen er Omar først inn døra. Det blir så stille at de andre tror noe er galt.\n\nSå ser de hva Omar har i hånda.",
       { f: hjulskje(), t: "«Den er **veldig** fin», sier Omar til slutt." },
@@ -105,8 +105,8 @@ const DEL2 = () => [
     ],
     oppg: [
       { grad: 1, sp: "Hva er **brød**? Sett ring rundt fire ting.", svar: "Gáhkku, naan, pitabrød og grovbrød.", f: kort([[rt("gahkku")], [m("tomat")], [m("naan")], [m("pita")], [m("fisk")], [m("grovbrod")]], { kol: 3, h: 180 }) },
-      { grad: 2, sp: "Hva sier vi på samefolkets dag? Sett kryss ved det som er riktig.", svar: "Lihkku beivviin!", f: jn([["", "Lihkku beivviin!"], ["", "God jul!"], ["", "Gratulerer med\nbursdagen!"]]) },
-      { grad: 3, sp: "Tegn en rett som er vanlig hjemme hos deg, eller hos noen du kjenner. Hva heter den? Hvem lager den?", svar: "Fortell om retten din. Kanskje du kan lære bort hva den heter på et annet språk.", f: felt([""], { h: 320 }), linjer: 1 },
+      { grad: 2, sp: "Hva sier vi på samefolkets dag? Sett kryss ved det som er riktig.", svar: "Lihkku beivviin!", f: jn([["", "Lihkku beivviin!"], ["", "God jul!"], ["", "Gratulerer med\nbursdagen!"]], { h: 90 }) },
+      { grad: 3, sp: "Tegn en rett som er vanlig hjemme hos deg, eller hos noen du kjenner. Hva heter den? Hvem lager den?", svar: "Fortell om retten din. Kanskje du kan lære bort hva den heter på et annet språk.", f: felt([""], { h: 200 }) },
       { grad: 4, sp: "Noor spiser ris med hånda. Jonas sier: «Må du ikke ha gaffel?» Hva kan Noor svare?", svar: "For eksempel: «Hjemme hos oss spiser vi ofte med hånda. Jeg har vasket den. Vil du prøve?» Folk spiser på mange måter." },
       { grad: 5, sp: "Spør en som er mye eldre enn deg: Hva spiste du til middag da du var seks år? Hva er likt, og hva er annerledes nå?", svar: "Mange vil fortelle om fisk, poteter og grøt, eller om mat fra et annet land. Pizza og taco var ikke så vanlig før.", linjer: 2 }
     ] }
@@ -120,7 +120,7 @@ return [
     "«Kanskje et hjul er vanskelig å lage», sier Leo. Omar nikker. Men det er ikke lett å vente."
   ],
   del: [
-  { navn: "Matpakka mi", ferd: ["mh1-matpakke"], km: "KM13620 KM13623", antall: [0, 1, 0, 1, 0],
+  { navn: "Matpakka mi", ferd: ["mh1-matpakke"], km: "KM13620 KM13623", antall: 0,
     inn: [
       "Una har brødskiver. Leo har stekt ris fra middagen i går. Mira har lomper. Omar har pitabrød med hummus. Selma har fisk, og ingen er overrasket.\n\nMatpakkene er ulike, for hjemmene er ulike. Alle fire er **gode matpakker**.",
       { f: delene(), t: "En god matpakke har gjerne litt fra hver rute." },
@@ -137,12 +137,12 @@ return [
       { grad: 4, sp: "Linh tåler ikke egg. Jonas har eggebrødskive og vil gi Linh halvparten. Jonas mener det godt. Hva bør Jonas gjøre?", svar: "Jonas bør ikke gi bort eggebrødskiva, for Linh kan bli veldig syk. Jonas kan heller spørre om de skal sitte sammen. Det er også godt vasket når Jonas tørker bort smulene og vasker hendene." },
       { grad: 5, sp: "Samme brød tre dager på rad, men tre helt ulike matpakker. Klarer du det? Tegn eller skriv.", svar: "For eksempel ost og paprika på mandag, hummus og gulrot på tirsdag, makrell og agurk på onsdag.", f: felt(["mandag", "tirsdag", "onsdag"], { h: 330 }), bred: true }
     ] },
-  { navn: "Vi dekker bordet", ferd: ["mh1-dekkebord"], km: "KM13619", antall: [0, 1, 0, 1, 0],
+  { navn: "Vi dekker bordet", ferd: ["mh1-dekkebord"], km: "KM13619", antall: 0,
     inn: [
       "«Vi burde be den som lager skjeene, på **mat**», sier Una.\n\nAlle blir stille. Det er jo den beste ideen noen har hatt!\n\n«Da må vi øve på å dekke bordet», sier Mira.",
       { f: selmaduk(), t: "Selma øver." },
       "Å **dekke bordet** er å legge fram det vi trenger når vi skal spise. Da kan alle sette seg samtidig.",
-      { f: duk(RIKTIG, { navn: true }), t: "Tallerkenen er i midten. Glasset står over kniven." },
+      { f: `<div style="max-width:540px;margin:auto">${duk(RIKTIG, { navn: true })}</div>`, t: "Tallerkenen er i midten. Glasset står over kniven." },
       "1. **Tallerkenen** først, midt foran stolen.\n2. **Gaffelen** til venstre.\n3. **Kniven** til høyre. Den skarpe siden vender inn mot tallerkenen.\n4. **Skjea** til høyre for kniven.\n5. **Glasset** over kniven, og **servietten** ved gaffelen.",
       { regel: "Hold hendene opp foran deg, med håndbaken mot ansiktet. Strekk ut tommelen og pekefingeren. Den hånda som lager en riktig **L**, er den **venstre**.", navn: "Hva er venstre?", f: venstre() },
       "### Hvem skal vi be?\n\n«Det må være en voksen», sier Leo. «En som drikker kaffe.»\n\nUna skriver en liste over alle de voksne på skolen. Så går de rundt og spør. Læreren? Nei. Rektor? Nei. Bibliotekaren? Nei. Ingen av dem lager skjeer.\n\n«Da er det ikke flere», sier Leo.",

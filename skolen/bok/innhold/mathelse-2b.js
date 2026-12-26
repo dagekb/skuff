@@ -33,10 +33,9 @@ const viktmaal = dl => () => inni(F.maalebeger({ dl }), -76, -90, 152, 181, 0);
 return [
 { navn: "Kokkens triks", laer: ["Måle med **liter, desiliter, spiseskje** og **teskje**.", "Røre, vispe, skrelle, rive og skjære på en trygg måte.", "Følge en **bildeoppskrift** fra start til slutt."], inn: [
   { f: heisen(), t: "**Hvem er i heisen?** Se ut av vinduet også. Hvem holder seg tørr der ute?", stor: true },
-  "Omar bor øverst i blokka, i femte etasje. Gryta går akkurat inn i heisen. Men da er det ikke plass til noen andre.\n\n«Da får den kjøre alene», sier mor. Hun strekker seg inn, trykker på 5 og smetter ut igjen. Døra lukker seg. Gryta reiser oppover helt for seg selv.\n\nOmar tar den neste heisen. Når han kommer opp, hører han noen le. Det er gryta som ler! Nei, det er lillebroren Adam. Han har stått øverst og ventet, og nå sitter han oppi.\n\n«Jeg er suppa», sier Adam.",
-  { snakk: "Det er regel nummer to: Lag noe godt. Hva kan du lage helt selv? Hva vil du gjerne lære å lage?" }
+  "Omar bor øverst i blokka, i femte etasje. Gryta går akkurat inn i heisen. Men da er det ikke plass til noen andre.\n\n«Da får den kjøre alene», sier mor. Hun strekker seg inn, trykker på 5 og smetter ut igjen. Døra lukker seg. Gryta reiser oppover helt for seg selv.\n\nOmar tar den neste heisen. Når han kommer opp, hører han noen le. Det er gryta som ler! Nei, det er lillebroren Adam. Han har stått øverst og ventet, og nå sitter han oppi.\n\n«Jeg er suppa», sier Adam."
 ], del: [
-  { navn: "Mål opp", ferd: ["mh2-maal"], antall: [0, 1, 0, 1, 0], inn: [
+  { navn: "Mål opp", ferd: ["mh2-maal"], antall: [0, 1, 0, 0, 0], inn: [
     "Omar vil lage grøt, for det er lørdag formiddag og alle er sultne. «Hvor mye salt skal det være?» spør han.\n\n«En hel neve!» roper Adam fra gryta.\n\nDen grøten kan ingen spise. Kokker gjetter ikke. De **måler**. Da blir maten like god hver gang.",
     { f: maalene(), t: "**Fra størst til minst.** I oppskrifter står målene med korte navn: l, dl, ss, ts og krm.", stor: true },
     "### Fyll og stryk\n\nNår du måler mel og gryn, fyller du målet helt opp. Så drar du ryggen av en kniv over kanten. Det kalles å **stryke av toppen**. Hvis du ikke gjør det, får du for mye.",
@@ -49,8 +48,8 @@ return [
     { f: streker(), t: "**Tell strekene.** Det er fem i hver bunt. Hvor mange boller tok gryta?" },
     "Gryta tok **30 boller** vann. Mor regner ut at det er **12 liter**. En vanlig gryte tar 3 eller 4.\n\n«Tretti!» sier Omar. «Det var tallet som sto under gryta!» Han stirrer på mor. «Hvem er det som lager mat til **tretti**?» Det er **spor 2**.\n\nVannet kaster de ikke. Det får blomstene på balkongen.",
     "### Omars kort\n\nNå skal det bli grøt. Grøt er lett å huske: **1 dl gryn og 3 dl vann** til hver person.",
-    { f: dobbelt(), t: "Er dere flere, måler dere opp mer. **Hvor mye trenger dere hjemme hos deg?**" },
     { f: oppskrift("grot") },
+    { f: dobbelt(), t: "Er dere flere, måler dere opp mer. **Hvor mye trenger dere hjemme hos deg?**" },
     { regel: "Grøten er ferdig når den er **tykk og myk**, og når sleiva lager en vei i bunnen som lukker seg sakte.", navn: "Slik vet du at den er ferdig" },
     { visste: "Er grøten for tykk? Rør inn litt vann. Er den for tynn? La den koke ett minutt til. Kok med melk hvis dere vil ha den rundere på smak. Havregryn merket «glutenfri» passer for den som ikke tåler gluten.", navn: "Hvis noe går galt" }
   ], oppg: [
@@ -62,25 +61,25 @@ return [
     O(4, "Adam har skrevet av en oppskrift. Én linje **må** være feil. Sett strek under den, og skriv hva som er riktig.\n\n- 3 dl mel\n- 6 dl melk\n- 3 egg\n- 5 dl salt", "", "5 dl salt er feil. Det skal være ½ ts salt.", { linjer: 1 }),
     O(5, "Mål tre ting hjemme med vann, og skriv opp svarene: en kopp, en skål og en kjele. **Gjett** først!", ark(1000, 330, [["", "Jeg gjetter", "Jeg måler"], ["kopp", "____ dl", "____ dl"], ["skål", "____ dl", "____ dl"], ["kjele", "____ dl", "____ dl"]].map((l, i) => (i ? strek(`M10 ${i * 80}H990`, "#d9dce8", 2) : "") + l.map((t, j) => TX([40, 380, 720][j], i * 80 + 54, t, { s: i ? 38 : 34, a: "start", v: i ? 600 : 700 })).join("")).join(""), "Tabell til å fylle ut"), "En kopp tar ofte 2 dl, en skål 3 til 5 dl og en kjele 15 til 30 dl. Kom du nær?")
   ] },
-  { navn: "Røre, rive og skjære", ferd: ["mh2-teknikker"], antall: [0, 1, 1, 0, 0], inn: [
+  { navn: "Røre, rive og skjære", ferd: ["mh2-teknikker"], antall: [0, 1, 0, 0, 0], inn: [
     "Etter grøten vil Omar lage noe som knaser. Da må han kunne flere triks. Kokker kaller dem **teknikker**. Hvert triks har sitt eget redskap.",
     { f: triks(), t: "**Dekk til ordene.** Vet du hva vi gjør med hvert redskap?", stor: true },
     "### Røre eller vispe?\n\nMed ei **sleiv** rører du. Sleiva flytter på maten, så den ikke brenner seg i bunnen. Med en **visp** lager du bobler. Vispen har mange tråder, og hver tråd drar med seg litt luft.",
-    { gjor: "**Du trenger:** 2 dl kald kremfløte, to boller, en sleiv og en visp.\n\n1. Ha 1 dl fløte i hver bolle.\n2. Rør i den ene med sleiva, og visp i den andre med vispen. Bytt på med en voksen.\n3. Hold på i tre minutter. Se i bollene.\n\n**Hva ser du?** Den vispede fløten blir tykk og høy, for den er full av luft. Den andre er nesten like tynn som før. Spis kremen med bær! Tåler noen ikke melk, kan dere bruke fløte av havre som det står «kan vispes» på.", navn: "Prøv selv: kappløp med fløte", f: flote() },
+    { gjor: "**Du trenger:** 2 dl kald kremfløte, to boller, en sleiv og en visp.\n\n1. Ha 1 dl fløte i hver bolle.\n2. Rør i den ene med sleiva, og visp i den andre med vispen. Bytt på med en voksen.\n3. Hold på i tre minutter. Se i bollene.\n\n**Hva ser du?** Den vispede fløten blir tykk og høy, for den er full av luft. Den andre er nesten like tynn som før. Spis kremen med bær! Tåler noen ikke melk, kan dere bruke fløte av havre som det står «kan vispes» på.", navn: "Prøv selv: kappløp med fløte" },
+    { f: flote(), t: "Etter tre minutter hos Omar. **Hvor er luften?**" },
     "### Skrelle\n\nVask gulrota først, ellers drar skrelleren jorda inn på det rene. Legg gulrota på fjøla. Dra skrelleren **bort fra deg**. Snu gulrota litt, og dra igjen.",
     { f: skrell(), t: "**Hvem skreller trygt?** Se hvor hånda er." },
     "### Rive\n\nEt **rivjern** har mange små, skarpe hull. Hold godt i toppen, og dra gulrota nedover. Når biten er blitt liten, **stopper** du. Den siste biten er for å spise!",
     { f: selmost(), t: "Selma river ost til lunsj. **Hvor mye ost ble det i bollen?**", stor: true },
-    "### Skjære\n\nTil å skjære trenger du en **fjøl**, en kniv som passer til hånda di, og en voksen ved siden av. Legg en våt klut under fjøla, så står den stille. Så lager du en **tunnel** med hånda. Kniven er toget som kjører inn under.",
+    "### Skjære\n\nTil å skjære trenger du en **fjøl**, en kniv som passer til hånda di, og en voksen ved siden av. Legg en våt klut under fjøla, så står den stille. Så lager du en **tunnel** med hånda. Kniven er toget som kjører inn under. Dette heter **tunnelgrep**.",
     { f: F.bilde("tunnelgrep", { navn: true }), t: "Den flate siden ligger ned. Da triller ikke eplet.", stor: true },
     { regel: "- En voksen er med.\n- Den **flate siden** ligger ned.\n- Se på det du gjør.\n- Faller kniven? **Hopp unna**, og la den falle.\n- Legg kniven flatt på bordet når du er ferdig.", navn: "Knivreglene" },
     "### Samme gulrot, mange former",
     { f: F.bilde("kutt", { navn: true }), t: "**Hvilken form passer til dipp?** Hvilken passer i suppe?", stor: true },
     "Når bitene skal kokes, må de være **like store**. Da blir de møre samtidig. Er noen små og andre store, er de små blitt til mos før de store er ferdige.",
     { f: biter(), t: "**Hvilken gryte vil du helst spise av?**" },
-    "### Omars andre kort\n\nI råkosten får du bruk for nesten alle triksene: vaske, skrelle, rive, presse og røre.",
     { f: oppskrift("rakost") },
-    { regel: "Råkosten er ferdig når alt er **blandet og blankt** av saft. Eplet skal fortsatt være lyst. Sitronen gjør at det ikke blir brunt.", navn: "Slik vet du at den er ferdig" },
+    { regel: "I Omars andre kort bruker du nesten alle triksene: vaske, skrelle, rive, presse og røre. Råkosten er ferdig når alt er **blandet og blankt** av saft. Eplet skal fortsatt være lyst. Sitronen gjør at det ikke blir brunt.", navn: "Slik vet du at den er ferdig" },
     { visste: "Bytt eplet med pære, eller sitronen med appelsin. Riv inn litt kålrot. Har du ikke rosiner, kan du dele opp to dadler. Uten rivjern: Lag tynne bånd med skrelleren.", navn: "Bytt og varier" }
   ], oppg: [
     O(1, "Hva gjør vi med redskapet? Trekk strek.", kobl([[[RE("visp", 92), "visp"], "river"], [[RE("rivjern", 92), "rivjern"], "ruller flatt"], [[RE("kjevle", 92), "kjevle"], "visper"], [[RE("potetstapper", 92), "potetstapper"], "moser"]], [2, 0, 1, 3]), "Visp: visper. Rivjern: river. Kjevle: ruller flatt. Potetstapper: moser."),
@@ -90,7 +89,7 @@ return [
     O(4, "Mira koker poteter. Noen er små som egg, og én er stor som en knyttneve. Hva er problemet? Hva kan hun gjøre?", "", "Den store er rå inni når de små er ferdige. Hun kan dele den store, så alle bitene blir like store.", { linjer: 2 }),
     O(5, "Finn tre redskaper hjemme som ikke står i denne boka. Tegn dem. Skriv hva de brukes til.", tegn(430), "For eksempel ostehøvel, brødkniv, tang eller hvitløkspresse.")
   ] },
-  { navn: "En oppskrift uten ord", ferd: ["mh2-bildeoppskrift"], antall: [0, 0, 1, 1, 0], inn: [
+  { navn: "En oppskrift uten ord", ferd: ["mh2-bildeoppskrift"], antall: [0, 0, 1, 0, 0], inn: [
     "Adam er fire år. Han kan ikke lese. Men han vil legge en oppskrift i gryta, han også. «Da **tegner** vi den», sier Omar.\n\nEn oppskrift med bilder kan alle lese. Den som er fire år, kan lese den. Det kan også en som nettopp har flyttet til Norge, og ikke kan norsk ennå.",
     { f: adamsteg([1, 2, 3, 4, 5, 6]), t: "**Les Adams oppskrift høyt.** Hva lager han?", stor: true },
     "### Små tegn som sier mye",
@@ -99,10 +98,10 @@ return [
     "### Rekkefølgen teller\n\nAdam mister kortene i gulvet. Selma plukker dem opp og legger dem på rad. Nesten riktig rad.",
     { f: selmapk(), t: "**Hva har Selma glemt?**", stor: true },
     "Noen steg **må** komme først. Du kan ikke snu ei pannekake som ikke er stekt. Andre steg kan bytte plass. Det går bra å måle melka før melet. Spør deg selv: «Hva må være gjort før jeg kan gjøre dette?»",
-    { snakk: "Røra må **hvile** i en halv time. Da suger melet til seg melka og **sveller**, og pannekakene holder bedre sammen. Hva kan dere gjøre mens røra hviler?" },
     { f: oppskrift("pannekaker") },
     { regel: "Ei pannekake er klar til å snus når **kanten er tørr**, og når den slipper panna hvis du rister litt.", navn: "Slik vet du at den er ferdig" },
     { tab: [["Hva skjedde?", "Hvorfor?", "Neste gang"], ["Den første ble rar.", "Panna var ikke varm nok.", "Vent litt. Den første er til kokken!"], ["Det er klumper i røra.", "All melka kom på en gang.", "Hell i halvparten først, og visp godt."], ["Den gikk i stykker.", "Den ble snudd for tidlig.", "Vent til kanten er tørr."], ["Den er svart under.", "Panna var for varm.", "Skru ned, og ta panna av plata litt."]], t: "Hva gikk galt?" },
+    { snakk: "Røra må **hvile** i en halv time. Da suger melet til seg melka og **sveller**, og pannekakene holder bedre sammen. Hva kan dere gjøre mens røra hviler?" },
     { visste: "Bytt halvparten av hvetemelet med fint sammalt mel. Da metter pannekakene mer. Melk av havre eller soya fungerer like godt. Ha gjerne revet gulrot i røra. Det høres rart ut, men det smaker godt.", navn: "Bytt og varier" },
     { les: "Les selv: Hvem er sulten?", tekst: "Adam spiser fire pannekaker. Omar spiser tre. Mor får en.\n\nEn er igjen på fatet. Den er litt svart.\n\n«Den er til kokken», sier Adam. Han gir den til Omar.\n\nSå legger de tre kort i gryta. Nå skal den til Mira." }
   ], oppg: [
