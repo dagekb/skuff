@@ -489,7 +489,7 @@ ferdighet({
     { t: "**F** er i mellomrom 1, og **G** er på linje 2. G-nøkkelen krøller seg rundt G.", f: F.hor(stk("E4 F4 G4:2", "piano", 90), { b: 330, navn: true, farge: true }) },
     { t: "Etter G begynner vi på nytt i alfabetet. **A** er i mellomrom 2.", f: F.hor(stk("G4 A4 G4:2", "piano", 90), { b: 330, navn: true, farge: true }) },
     { t: "Her er alle seks. Annenhver står på linje, annenhver i mellomrom.", f: linjer([-2, -1, 0, 1, 2, 3], { navn: true, alt: "Tonene C, D, E, F, G og A på notelinjene" }) },
-    { t: "Finn dem på tangentene. C ligger rett til venstre for to svarte tangenter. Trykk og hør!", f: F.klaver({ fra: "C4", til: "C5", farge: true, merk: ["C4", "D4", "E4", "F4", "G4", "A4"], navn: true, spill: true }) },
+    { t: "Finn dem på tangentene. C ligger rett til venstre for to svarte tangenter. Trykk og hør!", f: F.klaver({ fra: "C4", til: "C5", merk: CA, navn: true, spill: true }) },
     { t: "Nå du! Syng tonenavnene opp og ned: C, D, E, F, G, A, G, F, E, D, C.", f: F.hor(stk("C4 D4 E4 F4 | G4 A4 G4 F4 | E4 D4 C4:2", "klokkespill", 88), { takt: "4/4", b: 330, navn: true }) }
   ],
   oppgave: lag({ 1: ["spm", "navn", "navn", "sett", "spill", "sant", "tangent"], 2: ["spm", "navn", "navn", "sett", "spill", "spill", "sant", "par"], 3: ["spm", "navn", "sett", "spill", "tell", "ord", "sant", "hor"], 4: ["spm", "sant", "settl", "spilll", "tell", "ord", "hor", "feil"], 5: ["spm", "spm", "settl", "spilll", "ord", "feil", "hor"] }, {
@@ -557,7 +557,7 @@ ferdighet({
     { t: "Slik ser de ut. Først trinn, så sprang.", f: F.hor(stk("C4 D4 E4:2 | C4 G4 C4:2", "klarinett", 88), { takt: "4/4", b: 330 }) },
     { t: "Let etter takter som er like. Her er takt 1 og takt 3 helt like. Da har du mindre å lære!", f: F.hor(stk("E4 D4 C4:2 | D4 E4 F4:2 | E4 D4 C4:2 | D4 D4 C4:2", "klokkespill", 96), { takt: "4/4", b: 330 }) },
     { t: "Her er hele «Lisa gikk til skolen». Finn stedet der tonene er lysest.", f: F.sang("lisa_gikk", { b: 330, akk: false }) },
-    { t: "Nå du! Les notene, og spill dem på tangentene. Ta én takt om gangen.", f: F.noter("C4 E4 G4:2 | A4 G4 C4:2", { takt: "4/4", b: 330 }) + F.klaver({ fra: "C4", til: "C5", merk: CA, farge: true, navn: true, spill: true }) }
+    { t: "Nå du! Les notene, og spill dem på tangentene. Ta én takt om gangen.", f: F.noter("C4 E4 G4:2 | A4 G4 C4:2", { takt: "4/4", b: 330 }) + F.klaver({ fra: "C4", til: "C5", merk: CA, navn: true, spill: true }) }
   ],
   oppgave: lag({ 1: ["spm", "retn", "trinn", "hvilken", "hvilken", "spill", "sant"], 2: ["spm", "trinn", "hvilken", "spill", "spill", "like", "sant"], 3: ["spm", "hvilken", "spill", "like", "feiltakt", "sant", "rytmelik"], 4: ["spm", "sant", "hvilken", "spill", "feiltakt", "skriv", "rytmelik"], 5: ["spm", "spm", "feiltakt", "feiltakt", "skriv", "spill", "hvilken"] }, {
     spm: (n, r) => spm(LESE_Q, n, r, "Plassen er tonen, og formen er lengden."),

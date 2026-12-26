@@ -30,7 +30,7 @@ BOKER["mathelse-5"].mer = [...(BOKER["mathelse-5"].mer || []), () => [
     "Å **jevne** er å gjøre en saus eller suppe tykkere. Mel er fullt av **stivelse**. I varm væske sveller de små stivelseskornene, og de tar så stor plass at sausen blir tykk. Men de må slippes fra hverandre først. Derfor rører du melet ut i *kaldt* vann før det går i den varme gryta.",
     { f: F.bilde("jevning", { navn: true }), t: "Rett i varmt vann blir melet til klumper: Utsiden sveller og stenger tørt mel inne." },
     "### Ord om luft",
-    "Å **piske** eller **visp**e fort er å slå luft inn i noe. Å **vende inn** er å blande rolig med slikkepott, fra bunnen og opp, så lufta blir værende. Rører du hardt i en luftig eggedosis, sprekker boblene, og kaka blir flat som en lefse.".replace("**visp**e", "**vispe**"),
+    "Å **piske** eller **vispe** fort er å slå luft inn i noe. Å **vende inn** er å blande rolig med slikkepott, fra bunnen og opp, så lufta blir værende. Rører du hardt i en luftig eggedosis, sprekker boblene, og kaka blir flat som en lefse.",
     { feil: "Alva rørte melet rett i den varme suppa, fordi det sto «jevn med mel».", rett: "Rør melet ut i litt kaldt vann først, til det er helt glatt. Hell det så i den varme suppa i en tynn stråle mens du rører, og la det småkoke i 5 minutter, så melsmaken forsvinner." },
     "### De små ordene",
     "Komma kan bety mye i en oppskrift. Les disse to linjene sakte:",

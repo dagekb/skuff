@@ -135,6 +135,12 @@ bok("mathelse-8", {
 
       Den passive tiden er belønningen. Mens langpanna står i ovnen, dekker du bord, lager dressing og vasker opp. Sett på et minuttur hver gang noe passer seg selv, også når du er helt sikker på at du kommer til å huske det. Særlig da.`,
       { rad: [{ f: F.redskap("kjokkenvekt", { b: 120 }), t: "veid" }, { f: F.redskap("skjaerefjol", { b: 120 }), t: "kuttet" }, { f: F.redskap("desilitermal", { b: 120 }), t: "målt" }, { f: F.redskap("minuttur", { b: 120 }), t: "stilt" }], t: "Mise en place, i den rekkefølgen som passer deg" },
+      `### Når dere er flere
+      En plan for én person er en liste. En plan for seks er et puslespill. Uten fordeling skjer det samme hver gang: Fire står rundt komfyren, én vasker en kopp som alt er ren, og ingen har sett på klokka.
+
+      Proffe kjøkken deler arbeidet i **stasjoner**. Hver person har ansvar for sitt sted fra begynnelse til slutt, og bare én har ansvar for tiden. I kantina ble det slik: varm mat, kald mat, brød, servering, oppvask, og en *klokkevakt* som går rundt med planen og sier fra ti minutter før noe skal skje. Klokkevakta lager ikke mat. De første dagene syntes alle det var bortkastet. Etter uke to ville ingen klare seg uten.
+
+      Bytt stasjon fra gang til gang. Ellers blir den som er god til å hakke løk, stående der til sommeren.`,
       `Oppskriften under er laget for å øve på dette. Den tar en time og ti minutter, men nesten alt er passiv tid. Les den, og finn minuttene der du er ledig.`,
       kort({ tittel: "Kyllinglår med rotgrønnsaker", porsjoner: 4, tid: "1 t 10 min", ovn: "180 grader", bilde: F.rett("ovnsgronnsaker"), ting: [[4, "", "kyllinglår"], [6, "", "poteter"], [3, "", "gulrøtter"], [1, "", "løk"], [2, "ss", "rapsolje"], [1, "ts", "salt"], [1, "ts", "tørket timian"], "Dressing", [2, "dl", "yoghurt naturell"], [1, "", "fedd hvitløk"], [1, "krm", "salt"]], utstyr: ["langpanne", "bakepapir", "steketermometer"], steg: ["Sett ovnen på 180 grader over- og undervarme. Legg bakepapir i langpanna.", "Vask, skrell og kutt poteter og gulrøtter i biter på 2 cm. Del løken i båter.", "Vend grønnsakene i olje, timian og halvparten av saltet. Spre dem utover panna.", "Legg kyllingen oppå, og dryss på resten av saltet. Vask hendene og alt den rå kyllingen har vært borti.", "Stek i 45–50 minutter, til termometeret viser 75 grader innerst ved beinet.", "Rør hvitløk og salt i yoghurten. Dekk bordet, og ta oppvasken.", "La kyllingen hvile i 5 minutter før du serverer."], tips: "Uten kjøtt: Bak grønnsakene alene i 35 minutter, og ha på to bokser kikerter de siste 15." }),
       sjekk("Kyllinglår", "termometeret viser 75 grader på det tykkeste, uten å ta borti beinet. Saften er klar, ikke rosa.", "Bytt gulrot med kålrot, pastinakk eller sellerirot. Tåler noen ikke melk, bruker du dressing av olje, sitron og urter.", "Er grønnsakene brune utenpå og harde inni, var bitene for store. Er de bløte og bleke, lå de for tett. Da dampet de i stedet for å steke."),
@@ -154,7 +160,9 @@ bok("mathelse-8", {
       { eks: "Linsesuppa lenger ned er til 4 og bruker 3 dl røde linser. Hvor mye trengs til 60, og hvor mye veier det?", los: ["60 : 4 = 15. Alt skal ganges med 15.", "15 · 3 dl = 45 dl linser, altså 4,5 liter.", "1 dl røde linser veier omtrent 80 gram. 45 · 80 g = 3 600 g = 3,6 kg."] },
       `Legg merke til det siste steget. Når mengdene blir store, er det bedre å **veie** enn å måle. Seksti desiliter mel med litt ulik fart i hånden blir fort en halv kilo feil. Vekta bryr seg ikke om hvor hardt du pakker målet.
 
-      Tre ting kan du likevel ikke gange.
+      `,
+      { tab: [["Vare", "1 dl veier", "1 ss veier"], ["vann, melk", "100 g", "15 g"], ["siktet hvetemel", "60 g", "9 g"], ["havregryn", "40 g", "6 g"], ["ris, tørre linser", "80 g", "12 g"], ["sukker", "90 g", "13 g"], ["rapsolje", "90 g", "14 g"]], t: "En desiliter veier ikke det samme av alt. Flere varer står i kapittel 8." },
+      `Tre ting kan du likevel ikke gange.
 
       - **Tid.** Seksti porsjoner suppe koker ikke femten ganger så lenge. Linsene trenger de samme 15 minuttene. Det som tar lengre tid, er å få en stor gryte til å *begynne* å koke, og å skrelle femten ganger så mange gulrøtter.
       - **Fordamping.** En stor gryte er dypere og har mindre overflate for hver liter. Da damper det bort mindre vann. Hold igjen litt av vannet, og ha i resten til slutt hvis suppa trenger det.
@@ -284,11 +292,15 @@ bok("mathelse-8", {
       kassa(0),
       `Tre hundre i minus. Det er seksti kroner om dagen, på kronen det samme som i høst.
 
+      De ser på tallet alle sammen. Det er rart å ha arbeidet så hardt for å komme til nøyaktig samme sted.
+
       «Men vi gjorde jo alt *riktig*», sier Hedda.
 
       «Ja», sier Rigmor. «Og det var ikke det som var galt.» Hun peker på brynesteinen i utstyrskatalogen. «Trettifem dager igjen. Hva har dere tenkt å gjøre på mandag?»`,
       { f: F.bilde("forstehjelp", { navn: true }), t: "Henger ved vasken: hva du gjør når noe går galt", stor: true },
-      `Før du går videre, bør du kunne svare på dette uten å bla: Hva er forskjellen på aktiv og passiv tid? Hvilke temperaturer ligger faresonen mellom? Hvor skal fingertuppene være når du kutter? Hvordan får du ti liter suppe trygt ned i temperatur?`
+      `Det Rigmor sier, er mer enn en mager trøst. Tryggheten og planen er grunnmuren. Uten dem hjelper det ikke hvor god maten er, eller hvor billig. Men en grunnmur alene er ikke et hus, og den tjener ikke penger.
+
+      Før du går videre, bør du kunne svare på dette uten å bla: Hva er forskjellen på aktiv og passiv tid? Hvilke temperaturer ligger faresonen mellom? Hvor skal fingertuppene være når du kutter? Hvordan får du ti liter suppe trygt ned i temperatur?`
     ], oppg: [
       { grad: 1, sp: "Hvilken temperatur skal kylling og kjøttdeig ha innerst før de er trygge?", svar: "75 grader." },
       { grad: 2, sp: "Er dette aktiv eller passiv tid? a) å hakke løk b) å la deigen heve c) at kyllingen hviler d) å røre i en saus", svar: "a) Aktiv. b) Passiv. c) Passiv. d) Aktiv." },
