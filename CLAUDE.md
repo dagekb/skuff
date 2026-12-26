@@ -148,6 +148,7 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   ellers ser bare de med «Alt» den.
 - Spillene: alt i localStorage som passer med `SPILL` i `konto.js`, lagres i `lager.php?app=spill`. Nytt spill: legg nøkkelen til der. Trading og private planer
   skal ikke med. Bildene i IndexedDB (Tegnebrettet, egne puslespillbilder) ligger foreløpig bare på enheten. Lærespillene for barn flettes fortsatt av `barn/synk.js` (app=barn).
+  Lærebøkene (`LEVENDE`) hentes og flettes også mens noen leser: hvert merke og hver bok for seg, der det som er endret sist, vinner. Siden får beskjed med hendelsen `konto-hentet`.
   Logger en annen inn på samme enhet, legges det som ikke er lagret, til side som `skuff-gjemt-<bruker>-<…>`. To brukeres ting skal aldri blandes.
 - Resultater: et spill sier fra selv når det er slutt: `if (window.KONTO) KONTO.resultat("sjakk", "Sjakk mot …: Du vant!", { detaljer }, id)`,
   der `id` hindrer at samme parti lagres to ganger. Bare for innloggede.
@@ -155,7 +156,7 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 
 ## Pinkode-mur (hele skuff.no)
 - Muren viser innlogging, og pinkoden ligger bak «Bruk pinkode». Eieren kan slå pinkoden av under Innstillinger på `/konto/`. Da må alle ha konto.
-- `/pinmur.js?v=6` lastes rett etter `<meta charset>` på ALLE html-sidene (ikke de rene videresendingene `livsplan/` og `imposter/`,
+- `/pinmur.js?v=7` lastes rett etter `<meta charset>` på ALLE html-sidene (ikke de rene videresendingene `livsplan/` og `imposter/`,
   ikke `konto/`, og ikke `slektstre/`, som har sin egen lås med to koder, se Slektstre).
   Nye sider må også ha den. Uten riktig kode skjules alt i `<body>` (`html.pinmur`), og en tastatur-mur med fire sifre vises.
   Koden sjekkes med PBKDF2-SHA256 (200 000 runder, `SALT`/`HASH` i filen); riktig kode lagres som `skuff_pin` i localStorage,
@@ -638,7 +639,17 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   `motor.js` gjør teksten til sider, `papir.js` gjør oppgavene i `fag/` om til oppgaver som kan løses på papir, med fasit, og `bok.css` er utseendet på skjerm og på A4.
 - Utseendet følger trinnet: `lek` til og med 4., `toff` 5–7 og `ren` fra 8. Skriftene ligger i `fonter/` (åpne lisenser, `LISENS.txt`).
 - `tegn/folk.js` har de faste figurene i bøkene til og med 4. trinn (selen Selma, Leo, Mira, Omar og Una). Bruk dem i nye bøker, og tegn aldri nye barn ved siden av.
-- `bok/index.html`, `hylle.css` og `les.js` er bokhylla og leseren: `#<bok>`, `#<bok>-3`, `#<bok>-3B`, `#<bok>-fasit`, og `#for/<trinn>/<fag>/<kurs>` fra portalen.
+- `bok/index.html`, `hylle.css` og `les.js` er bokhylla og siden om hver bok: `#<bok>`, `#<bok>-3`, `#<bok>-3B`, `#<bok>-fasit`, `#<bok>-videre` (der man var), og
+  `#for/<trinn>/<fag>/<kurs>` fra portalen.
+- **Leseren** (eieren ba om den 26. desember 2026: bøkene «skal leses som en bok på siden», med notater, bokmerker og markering, og siden må «huske hvor du var»):
+  `leser.js` og `leser.css` legger ett kapittel om gangen ut i CSS-spalter, én spalte per side: to sider på iPad liggende og PC, én på mobil. Bladet som snus, er en kopi av siden
+  (`kopi()`), så kopien må bli helt lik. `maal()` får tabeller, modeller og bokser til å passe på siden, og holder figurer samlet i Safari, som ellers deler dem.
+  Bare leseren bruker `leser.css`. `bok.css`, `motor.js` og `papir.js` brukes også av PDF-ene: endres de, må PDF-ene lages på nytt.
+- `merker.js` (`MERKER`) er lagringen: `skuff-boker-v1` = { fag, str, sted: { <bok>: { k, a, p, t } } } og `skuff-bok-<bok>` = liste med { id, t, type: farge/notat/bok, k, a, e, s, f, n }.
+  Stedene er tegn i teksten (kapittel eller del, og tegn nummer a til e), ikke sidetall, så de tåler ny skjermbredde og tekststørrelse. `s` er sitatet, som brukes til å finne
+  stedet igjen når boka er rettet. Et slettet merke blir liggende som `{ id, t, x: 1 }`, ellers kommer det tilbake fra en annen enhet.
+- Prøv leseren med `node skolen/bok/leser-test.js <http://localhost:port>` (blaing, merking, notater, søk, å komme tilbake, og to enheter med konto) og
+  `node skolen/bok/prov-leser.js <http://localhost:port> [bok-id …]` (alle sidene på tre skjermer: kuttede figurer, for brede tabeller og tomme sider).
 - Etter endringer i en bok: `node skolen/bok/test.js <bok-id>` (alle ferdigheter og kompetansemål er med, nok tekst, ingen formfeil), så
   `node skolen/bok/lag-pdf.js <mappe> <bok-id> --ferdig` (lager PDF-en, forsiden i `forsider/` og sidetallet i `pdf.json`) og til slutt
   `node skolen/bok/lag-liste.js`. Uten ny `liste.js` vises ikke endringene.
@@ -651,7 +662,7 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   «alle bøkene for 1. klasse», altså VG1 (norsk, matte 1T og 1P, engelsk, geografi, samfunnskunnskap og naturfag for studieforberedende og yrkesfag), og senere
   samme dag om «resten av bøkene til videregående»: VG2 og VG3. Dermed er alle de 92 bøkene ferdige, kontrollert og lagt ut.
   `bok/FORTSETT.md` har status, fremgangsmåten med forfatter og kontrollør, vanlige feil og verktøyene `luft.py` (halvtomme sider), `prov-side.js` (bokhylla på mobil og iPad)
-  og `se-over.js` (kuttede tabeller på papir, brede overskrifter på mobil og uleselig tekst i mørkt tema).
+  og `se-over.js` (kuttede tabeller på papir og uleselig tekst i mørkt tema).
 - Portalen viser lenken «Lærebok» bare for bøkene i `liste.js`: kjør `lag-indeks.js` etter `lag-liste.js` (`--uten-bok` lager indeksen uten lenkene).
   Tekstene på forsiden av portalen nevner selv fagene som finnes.
 - Bøker som deler ferdigheter (R1/S1 og R2/S2), får ulike automatiske oppgaver med `fro: 2` øverst i den ene boka.

@@ -1,11 +1,11 @@
 // Låsen for hele skuff.no: konto, eller pinkode så lenge eieren tillater det.
-// Last filen øverst i <head> på hver side: <script src="/pinmur.js?v=6"></script>
+// Last filen øverst i <head> på hver side: <script src="/pinmur.js?v=7"></script>
 //
 // Konto: /konto.js (lastes herfra) spør tjenesten hvem som er innlogget og hva de har tilgang til, og husker svaret i
 // localStorage («skuff-konto»). En godkjent bruker slipper inn på områdene eieren har krysset av for på skuff.no/konto/.
 // Pinkode: hver enhet husker riktig kode («skuff_pin»). Eieren kan slå pinkoden helt av på skuff.no/konto/. Byttes koden, får HASH ny
 // verdi og alle enheter må taste den nye. Øk da også ?v= på alle sidene. Noen sider kan åpnes med en egen kode, se EGNE, og merkes med
-// data-kode på skriptet: <script src="/pinmur.js?v=6" data-kode="spill"></script>. Hovedkoden åpner alt, den egne bare de merkede sidene.
+// data-kode på skriptet: <script src="/pinmur.js?v=7" data-kode="spill"></script>. Hovedkoden åpner alt, den egne bare de merkede sidene.
 // Låsen hindrer vanlige besøkende i å se sidene. Filene ligger åpent på GitHub. Det som er lagret på brukerne, er ekte beskyttet på tjeneren.
 (function () {
   var SALT = "25652c92748c557d6083ee3202ca1ade";
@@ -41,7 +41,7 @@
   }
   var P = window.PINMUR = { omraade: omraadeFor(location.pathname), omraadeFor: omraadeFor, avgjor: avgjor, pin: true, boks: null };
   P.svar = avgjor();
-  var kjs = document.createElement("script"); kjs.src = "/konto.js?v=3"; kjs.async = true; kjs.onerror = function () { if (mur) visPin(); };
+  var kjs = document.createElement("script"); kjs.src = "/konto.js?v=4"; kjs.async = true; kjs.onerror = function () { if (mur) visPin(); };
   document.head.appendChild(kjs);
   if (P.svar === "ok") return;
   if (P.svar === "egen") { rot.classList.add("pin-egen"); return; }   // siden kan skjule lenker til det som fortsatt er låst

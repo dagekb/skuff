@@ -147,8 +147,10 @@ window.KONTO = (() => {
   }
 
   /* ---------- spillene lagres på brukeren ---------- */
-  const SPILL = /^(skuff-(sjakk-v1|sjakk-rom|mine-v1|mine-rom|fjell-v1|puslespill-paagar|skrivebok-mine-v1|skrivebok-verk-v1|boker-v1|tegnebrettet)|spill-meg|imp-(brukt|poeng|set)|(hva|panto|reak|sou|skatt|dans|gruppe|par)-set|(gruppe|par)-egne|tilbud-(handleliste|kjeder|slag|sorter)|(kjent|mest|sou|v)-spillere|mest-poeng|panto-lag|v-(bombe|konge|sod|18|krydret)|tegnebrett-(innst|leksjoner|dagens|emne|nivaa)|sr-stil|skolen-trinn|huset-(innst|kval)|slekt-bok-\w+)$/;
+  const SPILL = /^(skuff-(sjakk-v1|sjakk-rom|mine-v1|mine-rom|fjell-v1|puslespill-paagar|skrivebok-mine-v1|skrivebok-verk-v1|boker-v1|tegnebrettet)|spill-meg|imp-(brukt|poeng|set)|(hva|panto|reak|sou|skatt|dans|gruppe|par)-set|(gruppe|par)-egne|tilbud-(handleliste|kjeder|slag|sorter)|(kjent|mest|sou|v)-spillere|mest-poeng|panto-lag|v-(bombe|konge|sod|18|krydret)|tegnebrett-(innst|leksjoner|dagens|emne|nivaa)|sr-stil|skolen-trinn|huset-(innst|kval)|slekt-bok-\w+|skuff-bok-[a-z0-9-]+)$/;
   const BARN = ["skuff-skatt-v1", "skuff-stjernereisen-v1", "skuff-skrivebok-v1", "skuff-pianobok-v1", "skuff-gitarbok-v1", "skuff-floytebok-v1", "skuff-mindag-v1", "skuff-puslespill-v1", "skuff-flagg-v1", "skuff-matte-v1"]; // flettes av barn/synk.js
+  // Lærebøkene leser lageret på nytt for hver endring, så det andre enheter har skrevet, kan legges inn også mens noen leser
+  const LEVENDE = /^skuff-(bok-[a-z0-9-]+|boker-v1)$/, meld = l => l.length && document.dispatchEvent(new CustomEvent("konto-hentet", { detail: l }));
   const META = "skuff-spill-synk", sum = s => { let h = 5381; for (let i = 0; i < s.length; i++) h = (h * 33 ^ s.charCodeAt(i)) >>> 0; return h + "." + s.length; };
   const spillnokler = () => { const u = []; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (SPILL.test(k)) u.push(k); } } catch (e) { } return u; };
   let meta = null, rort = false, spillopptatt = false, sistSendt = 0; const lesMeta = () => { const m = lesJ(META, {}); return { bruker: m.bruker || 0, versjon: m.versjon || 0, ufullt: !!m.ufullt, sum: m.sum || {}, tid: m.tid || {} }; }, skrivMeta = () => sett(META, JSON.stringify(meta));
@@ -165,9 +167,15 @@ window.KONTO = (() => {
     }
     if (byttet) { meta = lesMeta(); if (MUR && (MUR.svar === "ok" || MUR.svar === "egen")) paaNytt(); }
   }
+  // Merker og sted i lærebøkene (skolen/bok/merker.js): for hvert merke og hver bok vinner det som er endret sist. Slettede merker ligger igjen med x: 1
+  function flettBok(k, her, der) {
+    let a, b; try { a = JSON.parse(her); b = JSON.parse(der); } catch (e) { return her; } const nyest = (x, y) => !x || y && (y.t || 0) > (x.t || 0) ? y : x;
+    if (k !== "skuff-boker-v1") { if (!Array.isArray(a)) return der; if (!Array.isArray(b)) return her; const m = {}; for (const x of [...a, ...b]) if (x && x.id) m[x.id] = nyest(m[x.id], x); return JSON.stringify(Object.values(m).sort((x, y) => x.id < y.id ? -1 : 1)); }
+    if (!a || typeof a !== "object") return der; if (!b || typeof b !== "object") return her; const sted = {}; for (const i of [...new Set([...Object.keys(a.sted || {}), ...Object.keys(b.sted || {})])].sort()) sted[i] = nyest((a.sted || {})[i], (b.sted || {})[i]); return JSON.stringify({ ...b, ...a, sted });
+  }
   // Begge er endret siden sist. Rekorder og rom slås sammen, ellers vinner det som er her nå.
   function flett(k, her, der) {
-    let a, b; try { a = JSON.parse(her); b = JSON.parse(der); } catch (e) { return her; } const obj = v => v && typeof v === "object" && !Array.isArray(v);
+    if (LEVENDE.test(k)) return flettBok(k, her, der); let a, b; try { a = JSON.parse(her); b = JSON.parse(der); } catch (e) { return her; } const obj = v => v && typeof v === "object" && !Array.isArray(v);
     if (Array.isArray(a) && Array.isArray(b) && [...a, ...b].every(x => obj(x) && x.id != null)) return JSON.stringify([...a, ...b.filter(x => !a.some(y => y.id === x.id))]); if (!obj(a) || !obj(b)) return her; const ut = { ...b, ...a };
     if (k === "skuff-fjell-v1" && a.v === b.v) { ut.rek = { ...b.rek, ...a.rek }; for (const i in b.rek || {}) if (a.rek && a.rek[i] && b.rek[i].t < a.rek[i].t) ut.rek[i] = b.rek[i]; ut.venner = { ...b.venner, ...a.venner }; }
     if (/-rom$/.test(k)) for (const i in b) if (a[i] && b[i].t > a[i].t) ut[i] = b[i]; return JSON.stringify(ut);
@@ -180,15 +188,18 @@ window.KONTO = (() => {
       for (const k of nye) { let t = hent(k); if (deler[k] && deler[k].tid !== meta.tid[k]) { const f = flett(k, t, deler[k].data); if (f !== t) { t = f; skriv[k] = f; } } deler[k] = { tid: naa, data: t }; ut[k] = t; }
       const body = JSON.stringify({ versjon: fra.versjon, data: { v: 1, deler } }), r = await fetch(LAGER + "&gjor=lagre" + som(), { method: "POST", credentials: "include", cache: "no-store", headers: { "Content-Type": "application/json" }, body, keepalive: document.visibilityState === "hidden" && body.length < 60000 }), d = await r.json().catch(() => ({}));
       if (r.status === 409 && !igjen) { sendSpill.sist = null; meta.versjon = -1; return await sendSpill(true, true); } if (!r.ok || !d.ok) { sistSendt = Date.now() + 3e5; return; }
-      for (const k in ut) { if (skriv[k] && !rort) sett(k, skriv[k]); meta.sum[k] = sum(skriv[k] && rort ? hent(k) || "" : ut[k]); meta.tid[k] = naa; } meta.versjon = d.versjon; meta.ufullt = Object.keys(deler).some(k => SPILL.test(k) && deler[k].tid !== meta.tid[k]); sendSpill.sist = { versjon: d.versjon, deler }; skrivMeta(); document.dispatchEvent(new Event("konto-lagret"));
+      const nytt = []; for (const k in ut) {
+        if (skriv[k] && LEVENDE.test(k)) { const n = hent(k), f = n === null ? skriv[k] : flett(k, n, skriv[k]); if (f !== n && sett(k, f)) nytt.push(k); meta.sum[k] = sum(skriv[k]); meta.tid[k] = naa; continue; }
+        // Er noen midt i et spill, røres ikke lageret deres. Tiden settes ikke, så det som ble slått sammen, hentes eller slås sammen på nytt neste gang
+        if (skriv[k] && !rort) sett(k, skriv[k]); meta.sum[k] = sum(skriv[k] && rort ? hent(k) || "" : ut[k]); if (!(skriv[k] && rort)) meta.tid[k] = naa; } meld(nytt); meta.versjon = d.versjon; meta.ufullt = Object.keys(deler).some(k => SPILL.test(k) && deler[k].tid !== meta.tid[k]); sendSpill.sist = { versjon: d.versjon, deler }; skrivMeta(); document.dispatchEvent(new Event("konto-lagret"));
     } catch (e) { } finally { spillopptatt = false; }
   }
   async function hentNytt(versjon) { // når siden åpnes: er det noe nyere på brukeren enn det som ligger her?
     meta = lesMeta(); if (!meta.bruker) meta.bruker = meg.id; if (meta.bruker !== meg.id) return; if (versjon && (versjon !== meta.versjon || meta.ufullt)) {
       try {
-        const fra = await hentSpill(), nytt = []; meta.ufullt = false; sendSpill.sist = fra; for (const [k, d] of Object.entries(fra.deler)) { if (!SPILL.test(k) || typeof d.data !== "string" || d.tid === meta.tid[k] && hent(k) !== null) continue; const t = hent(k); if (t === d.data) { meta.sum[k] = sum(t); meta.tid[k] = d.tid; continue; } if (t !== null && meta.sum[k] !== undefined && endret(k)) continue; if (rort) { meta.ufullt = true; continue; } // i gang: tas neste gang siden åpnes
+        const fra = await hentSpill(), nytt = [], levende = []; meta.ufullt = false; sendSpill.sist = fra; for (const [k, d] of Object.entries(fra.deler)) { if (!SPILL.test(k) || typeof d.data !== "string" || d.tid === meta.tid[k] && hent(k) !== null) continue; const t = hent(k); if (t === d.data) { meta.sum[k] = sum(t); meta.tid[k] = d.tid; continue; } if (LEVENDE.test(k)) { const f = t === null ? d.data : flett(k, t, d.data); if (f !== t && !sett(k, f)) continue; meta.sum[k] = sum(d.data); meta.tid[k] = d.tid; if (f !== t) levende.push(k); continue; } if (t !== null && meta.sum[k] !== undefined && endret(k)) continue; if (rort) { meta.ufullt = true; continue; } // i gang: tas neste gang siden åpnes
           const ny = t !== null && meta.sum[k] === undefined ? flett(k, d.data, t) : d.data; if (!sett(k, ny)) continue; meta.sum[k] = sum(d.data); meta.tid[k] = d.tid; if (ny !== t) nytt.push(k); }
-        meta.versjon = fra.versjon; skrivMeta(); let sist = 0; try { sist = +sessionStorage.getItem("skuff-spill-lastet") || 0; if (nytt.length && Date.now() - sist > 20000 && OMR !== "konto") { sessionStorage.setItem("skuff-spill-lastet", Date.now()); location.reload(); return; } } catch (e) { }
+        meta.versjon = fra.versjon; skrivMeta(); meld(levende); let sist = 0; try { sist = +sessionStorage.getItem("skuff-spill-lastet") || 0; if (nytt.length && Date.now() - sist > 20000 && OMR !== "konto") { sessionStorage.setItem("skuff-spill-lastet", Date.now()); location.reload(); return; } } catch (e) { }
       } catch (e) { return; }
     } skrivMeta(); sendSpill(true);
   }
