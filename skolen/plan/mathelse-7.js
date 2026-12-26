@@ -17,7 +17,7 @@ plan("mathelse", 7, {
     ["Lage tidsplan for flere retter og flere som jobber på hver sin stasjon", 8],
     ["Forstå faresonen, smitteveier og matforgiftning i dybden", 8],
     ["Vurdere kilder og finne ut hva kostrådene bygger på", 8],
-    ["Kjemien i maten, som gluten, emulsjoner og karamellisering", 9],
+    ["Kjemien i maten, som bruning, stivelse og emulsjoner", 9],
     ["Lover for markedsføring, og hvordan forbrukere påvirker hva som selges", 9]
   ],
   uten: {},

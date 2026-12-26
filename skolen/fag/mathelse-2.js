@@ -611,7 +611,7 @@ Hva er lurt å ha med på tur?;En flaske med vann;En flaske med eddik|En tung fl
 @ synes vann er kjedelig. Hva kan gjøre det friskere uten sukker?;m:sitron;m:sukker|m:honning|m:syltetoy;En skive sitron gir vannet smak.;Hvilken gir frisk smak uten å være søt?;m:vann
 Hvor kommer vannet i springen fra?;Fra en innsjø eller elv;Rett fra havet=Vannet i havet er salt.|Fra en fabrikk som lager vann av luft|Rett fra skyene og ned i springen;Vannet blir hentet i en innsjø, en elv eller i grunnen. Så blir det renset.;Hvor er det mye vann uten salt?;🚰
 @ tåler ikke melk. Hva kan @ drikke til maten?;Vann eller havredrikk;Bare brus til alle måltider|Ingenting|Fløte=Fløte er laget av melk.;Havredrikk er laget av korn. Den har ofte fått byggesteiner til beina.;Hva er ikke laget av melk?;u:glass
-I en flaske brus på en halv liter er det omtrent 27 sukkerbiter. Hvor mange er det i like mye vann?;Ingen;27|10|2;Det er ikke noe sukker i vann.;Smaker vann søtt?;m:vann m:brus
+I en flaske brus på en halv liter er det omtrent 26 sukkerbiter. Hvor mange er det i like mye vann?;Ingen;26|10|2;Det er ikke noe sukker i vann.;Smaker vann søtt?;m:vann m:brus
 Du er på hyttetur. Kan du drikke av alt vann du ser?;Nei, spør en voksen;Ja, alt vann ute er rent=Vann ute kan ha bakterier.|Ja, alltid|Nei, vann er alltid farlig;I vann ute kan det være bakterier. En voksen kan koke det.;Hva kan vi ikke se i vannet?;🏞️`);
 const DPAA = paast(`+Vann er best når vi er tørste.
 -Brus er den beste drikken når vi er tørste.=Vann er best når vi er tørste.

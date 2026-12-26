@@ -601,6 +601,7 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   `tegn/OVERSIKT.md` lages av `node skolen/tegn-test.js --oversikt`. Testen finner navn som overlapper, tekst utenfor, og filer som overskriver figurer fra andre filer.
   Planen sier per kapittel hvilke tegnefiler som lastes (`tegn: ["kropp"]`), og `plan-test.js` sier fra når en mangler eller lastes uten å bli brukt. `trykk`-oppgaver og `alt`-tekster skal aldri røpe svaret.
   Muhammed og andre profeter i islam avbildes aldri. Kroppen tegnes saklig og skjematisk.
+  Navn i bildene som står rett på siden (ikke oppå tegningen), følger temaet: `js/navnute.js` lages av `node skolen/lag-navnute.js`. Kjør den når det er laget nye bilder.
 - Nytt fag: legg det SIST i `FAG` og `FAGLISTE` (rekkefølgen er lagret i `S.start` for de tre første fagene; nye bruker `S.startx`), gi det en farge
   `--fag-<id>` i begge stilfilene, og lag `fag/` og `plan/`. Resten av siden følger med av seg selv.
 - `js/kjerne.js` (tilfeldighet, `T()` for tekst og formler, uttrykk), `js/figurer.js` (`F` figurer som SVG, `A` animasjoner),

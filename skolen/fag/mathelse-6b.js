@@ -101,7 +101,7 @@ lag({
     { t: "Prøv dette: Hold for nesa, lukk øynene, og ta en bit eple. Så en bit pære. Kjenner du forskjell? Slipp nesa. **Det meste vi kaller smak, er lukt.** Derfor smaker maten lite når du er forkjølet.", f: F.bilde("sansene", { navn: true }) },
     { t: "Også øynene og hodet er med. I forsøk har folk fått lik saft i ulike farger, og da mener mange at den røde smaker jordbær. **Forventningen** påvirker smaken. Det gjør også minner: Mat du ble syk av, kan lukte vondt i årevis. Mat fra en god kveld smaker ekstra godt.", f: F.tabell([["Samme eplesaft", "Mange svarer"], ["gul", "eple"], ["rød", "jordbær"], ["grønn", "lime"]]) },
     { t: "**Chili** er ikke en smak. Stoffet i chili lurer nervene som kjenner **varme**, så munnen tror den brenner. Vann hjelper lite, for stoffet løser seg i fett. Drikk **melk** eller ta litt yoghurt. Mynte gjør det motsatte: Den virker på nervene som kjenner kulde.", f: rad([[F.mat("chili", { b: 104 }), "«varmt»"], [F.mat("melk", { b: 104 }), "hjelper"]], 114) },
-    { t: "Vi liker det vi er **vant til**. Barn i Mexico vokser opp med chili, og barn i Norge med brunost. Den gode nyheten er at vi kan **lære** å like nye smaker. Mange må smake 8–10 ganger, noen flere. En liten bit hver gang holder. Ingen skal presses." },
+    { t: "Vi liker det vi er **vant til**. Mange barn i Mexico vokser opp med chili, og mange barn i Norge med brunost. Den gode nyheten er at vi kan **lære** å like nye smaker. Mange må smake 8–10 ganger, noen flere. En liten bit hver gang holder. Ingen skal presses." },
     { t: "Det vi liker, bestemmer hva vi kjøper og spiser. Spiser vi bare det vi kan fra før, blir maten lite variert. Snakk om mat uten å ødelegge for andre. Si heller «den er bitter for meg» enn «æsj». Da kan de andre smake selv." },
     { t: "Lag smakstest på kjøkkenet! Finn fire ting som er trygge for alle, for eksempel eple, agurk, sitron og gulost. Spør om noen har allergi. Bind for øynene på en frivillig, og la dem smake, først med klype på nesa og så uten. Skriv ned svarene, og bytt. Hva gjettet dere feil på?", f: rad([[F.mat("eple", { b: 66 }), "eple"], [F.mat("agurk", { b: 66 }), "agurk"], [F.mat("sitron", { b: 66 }), "sitron"], [F.mat("hvitost", { b: 66 }), "gulost"]], 72) }
   ],
@@ -285,7 +285,7 @@ lag({
 3 # buffé # et bord der alle forsyner seg selv
 4 # komponent # en av delene på tallerkenen`,
   K: `1 # Du skal legge opp en middag. Sett stegene i rekkefølge. # Vask hendene|Legg risen på tallerkenen|Legg fisken på risen|Tørk kanten ren|Server mens maten er varm # Det flate først, så det som skal ligge oppå, og til slutt en ren kant. # Hva gjør du før du tar i maten?
-3 # Du bygger en dessert i glass. Hva er riktig rekkefølge? # bær i bunnen|yoghurt over bærene|müsli på toppen|ett bær som pynt # Müslien må ligge øverst og komme sist, ellers blir den bløt. # Hva må holde seg sprøtt?`,
+3 # Du bygger en dessert i glass. Hva er riktig rekkefølge? # bær i bunnen|yoghurt over bærene|müsli på toppen|ett bær som pynt # Müslien skal på rett før servering, ellers blir den bløt. Pynten kommer helt til slutt. # Hva må holde seg sprøtt?`,
   Y: `1 # En ren [kant|gaffel] rundt maten virker som en ramme. Pynten skal kunne [spises|vaskes].
 2 # Til en [kremet|sprø] suppe passer noe [sprøtt|kremet], for eksempel ristede [frø|bananer].
 3 # Det [flate|lette] legges nederst, og [urtene|risen] øverst.
@@ -455,7 +455,7 @@ lag({
   Q: `1 # Hva er **mineraler**? # Stoffer fra jorda som kroppen trenger # Små dyr som lever i maten vi spiser|En slags sukker fra frukt|Et annet ord for krydder # Plantene suger dem opp av jorda. Jern, kalsium og jod er mineraler. # Hvor kommer jern fra?
 1 # Hvilket mineral bygger bein og tenner? # kalsium # jern|jod|natrium # Melk, yoghurt og ost er gode kilder. # Hva er det mye av i melk?
 1 # Hva gjør jern i blodet? # Frakter oksygen # Gjør blodet kaldt|Bygger tenner|Smaker av sjokolade # Hver rød blodcelle har jern som oksygenet henger seg fast i. # Hva henter blodet i lungene?
-1 # Hvor er det mest jod? # i torsk og sei # i epler og pærer|i sukker og honning|i hvetemel og ris # Jod kommer fra havet. Melk og egg har også jod, fordi det er jod i fôret. # Tenk på havet. # mat:torsk
+1 # Hvor er det mest jod? # i torsk og sei # i epler og pærer|i sukker og honning|i hvetemel og ris # Jod kommer fra havet. Melk og egg har også jod, fordi det er jod i fôret. # Tenk på havet. # mat:eple,honning,torsk,hvetemel
 1 # Hvilken mat gir mest kalsium? # yoghurt # eple|ris|sukkererter # Melk, yoghurt og ost er de viktigste kildene i Norge. # Hva kommer fra meieriet?
 2 # Hva hører sammen med **vitamin D**? # kalsium # jern|sukker|vann # D hjelper kroppen å ta opp kalsium, så beina blir sterke. # Hva skal beina bygges av?
 2 # Hvilken av disse gir jern **og** noe som hjelper opptaket? # linsegryte med paprika # loff med smør og sukker|ris med soyasaus|pasta med olje og salt # Linser har jern, og paprika har vitamin C. # Finn både en belgvekst og noe med vitamin C.
@@ -688,7 +688,7 @@ lag({
 1 # overraske med hemmelig ingrediens` }],
   Q: `1 # Hva reagerer i kroppen når du er **allergisk** mot mat? # immunforsvaret # skjelettet|smaksløkene|hjertet # Immunforsvaret tror at et protein i maten er farlig. # Det skal egentlig passe på mot sykdom.
 1 # Hva betyr det at allergenene er **framhevet** på lista? # De er lette å få øye på # De er skrevet på engelsk|De står på en egen lapp i butikken|De er tatt ut av maten # Loven sier at de 14 allergenene skal skille seg ut, for eksempel med fet skrift. # Hvordan gjør du et ord tydelig?
-1 # En i klassen er allergisk mot egg. Hva må dere passe på? # majones # brus|ris|epler # Majones er laget av eggeplommer og olje. # Hva er laget av egg? # mat:majones
+1 # En i klassen er allergisk mot egg. Hva må dere passe på? # majones # brus|ris|epler # Majones er laget av eggeplommer og olje. # Hva er laget av egg? # mat:egg
 1 # Hvilket nummer ringer du hvis noen får trang hals og tung pust etter maten? # 113 # 110|112|02800 # 113 er ambulanse. Rop på en voksen samtidig. # Nummeret til ambulansen.
 1 # En venn sier: «Jeg tåler ikke nøtter.» Hva gjør du? # Tar det på alvor og spør hva som er trygt # Gir vennen en bitte liten bit for å teste|Sier at alle liker nøtter|Plukker nøttene av kaken # Det er aldri greit å teste. Den det gjelder, vet mest om sin egen allergi. # Hva ville du selv ønsket?
 1 # Hvilket korn har **ikke** gluten? # mais # hvete|rug|bygg # Mais, ris og hirse er uten gluten. # Hva er popkorn laget av?

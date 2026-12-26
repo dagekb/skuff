@@ -546,17 +546,17 @@ I tekster i figurene er _2 og _{ab} senket, og ^+ og ^{2−} hevet.
 Kjøkkenet: redskap, mål, teknikker, hygiene, varme, bildeoppskrifter, oppskriftskortet og modeller (mat og helse).  
 js/bilde.js og js/sim.js forklarer hvordan bilder og modeller er laget. Filen virker alene, uten tegn/mat.js.  
 REDSKAP   F.redskap("visp", { b: 80 })                   ett redskap på gjennomsiktig bunn. snu: true speiler. alt: teksten som leses (sier ikke navnet av seg selv)  
-F.redskap("visp", { b: 80, x: 10, y: 20 })     samme, til bruk inne i en annen SVG  
+F.redskap("visp", { b: 80, x: 10, y: 20 })     samme, til bruk inne i en annen SVG. grader: false gir kjoleskap og fryser uten gradetallet på døra  
 F.REDSKAP.visp = { navn: "visp", bruk: "Piske inn luft", tegn }      alle redskapene, til oppgaver som trekker tilfeldig  
-kniver og skjæring: kokkekniv gronnsakskniv brodkniv spekekniv skjaerefjol skreller rivjern ostehovel pizzahjul  
+kniver og skjæring: kokkekniv gronnsakskniv brodkniv spekekniv smorekniv skjaerefjol skreller rivjern ostehovel pizzahjul  
 røre og løfte: visp spiralvisp slikkepott ose sleiv stekespade tang sil dorslag kjevle pensel potetstapper hvitlokspresse sitronpresse boksapner morter  
 maskiner: handmikser stavmikser foodprosessor brodrister vannkoker mikrobolgeovn komfyr kjoleskap fryser oppvaskmaskin vaffeljern takke  
 boller og mål: bakebolle miksebolle desilitermal litermal spiseskje teskje kryddermal malesett kjokkenvekt steketermometer minuttur  
 gryter og former: kasserolle gryte lokk stekepanne wok langpanne stekebrett brodform kakeform muffinsform ildfastform rist bakepapir  
 rent og trygt: grytekluter forkle kjokkenhandkle oppvaskkost svamp klut sape brannteppe  
-bordet: gaffel kniv skje bestikk tallerken dyptallerken bolle glass kopp serviett matboks termos  
+bordet: gaffel kniv skje bestikk tallerken dyptallerken bolle glass kopp serviett matboks termos syltetoyglass fruktspyd  
 MÅL OG KNOTTER (alt: teksten som leses. Den røper ikke tallet av seg selv)  
-F.maalebeger({ dl: 2.5, stor: true, farge: "#8fcbe9" })        stor: litermål med 10 dl, ellers 5 dl. Strek for hver halve dl. tekst: false tar bort tallene  
+F.maalebeger({ dl: 2.5, stor: true, farge: "#8fcbe9" })        litermål med 10 dl er det vanlige, stor: false gir et mål på 5 dl. Strek for hver halve dl. tekst: false tar bort tallene  
 F.skjemaal(["1 ss", "0,5 ts", "2 krm"])                        måleskjeer med innhold, i riktig forhold (15, 5 og 1 ml). farge på innholdet, tekst: false skjuler målene  
 F.kjokkenvekt({ g: 350, ting: "mel" })                         ting: mel sukker salt havregryn ris kakao linser rosiner (i bolle), en vare under, eller egen SVG. enhet: "kg"  
 F.steketermometer({ grader: 75, ting: "kjott" })               ting: en vare, egen SVG eller "" (bare termometeret)  
@@ -698,8 +698,8 @@ Stjernereisen: illustrasjoner av menneskekroppen (js/bilde.js forklarer hvordan 
 
 ## mat
 Mat og helse: matvarer, retter, smak, næring og merking  
-F.mat("gulrot")  én matvare (163). Navnene står i F.matvarer[id] = { navn: "gulrot", art: "en", flertall: "gulrøtter", gruppe: "gront" }, gruppene i F.matgrupper.  
-F.rett("taco")   én rett på fat, i skål eller i gryte (56). F.retter[id] = { navn, slag }.  
+F.mat("gulrot")  én matvare (183). Navnene står i F.matvarer[id] = { navn: "gulrot", art: "en", flertall: "gulrøtter", gruppe: "gront" }, gruppene i F.matgrupper.  
+F.rett("taco")   én rett på fat, i skål eller i gryte (63). F.retter[id] = { navn, slag }.  
 Valg for begge: b (bredde, ellers 120 og 160), snu: true, skygge: false, alt: "…". Med x og y blir det en indre <svg> som kan legges i en annen tegning.  
 alt må settes når tegningen skal beskrives: uten den står det bare «Tegning av en matvare», så svaret ikke røpes. id-en uten æ, ø og å, men «brødskive» går også.  
 F.merke("nokkelhull")  merker på maten: nokkelhull, okologisk, eublad, norsk, rettferdig, fiske, betegnelse, glutenfri, laktosefri, vegansk, halal, resirkulering,  
@@ -767,9 +767,10 @@ fiskskyll fiskmel fiskpanne fisktallerken
 F.festbord("jul", { navn: true })   et dekket bord til en høytid: jul, id, paske, diwali, same (samefolkets dag), nouruz. Det samme som  
 F.bilde("festjul"), F.bilde("festid") … Bordene er eksempler: folk feirer på ulike måter  
 F.reklame({ slagord, vare, … })     en tenkt annonse, uten ekte merker  
-vare                              brus, sjokolade, yoghurt, chips, frokost, burger, is, eple, vann, juice, brod, melk  
+vare                              brus, sjokolade, yoghurt, chips, frokost, burger, is, eple, vann, juice, brod, melk, energidrikk  
 slag: "plakat"                    eller "post" (i sosiale medier) eller "video"  
-merke: "Sprutt", pris: 19         oppdiktet merke og pris (tall eller tekst). farge: "#e2487a", liten: "liten skrift nederst"  
+merke: "Sprutt", pris: 19         oppdiktet merke og pris (tall eller tekst). farge er bakgrunnen: rosa (vanlig), rød,  
+oransje, gul, grønn, blå, lilla, brun eller "#4a9a46". liten: "liten skrift nederst"  
 triks: ["hast", "kjent"]          det som tegnes inn: hast (bare i dag), kjent (kjent person), figur (figur for barn), sunn («Naturlig»),  
 gratis (kjøp 2, betal 1), glede (hjerter), skjult (liten skrift). slagord, farger og pris får bare tall  
 vis: true                         setter tall ved triksene og forklarer dem under. Uten vis røpes ingenting  
@@ -778,14 +779,15 @@ butikk, dato, betalt              tekster. rabatt: ["Kupong", -10]. sum: false t
 skjul: "sum"                      viser «?» i stedet for summen, eller for prisen på varen med det navnet  
 F.prislapp({ navn: "Havregryn", pris: 23.9, mengde: "1,1 kg", enhetspris: "21,73 kr per kg" })   hyllelapp  
 for: 49.9                         prisen før tilbudet (gul lapp). skjul: "enhetspris" eller "pris" gir «?»  
+enhet: "liter"                    kg, liter eller stk i «? kr per …». Uten valget følger den enhetsprisen eller mengden  
 F.MATTALL                           tallene bak klimamat, vannavtrykk, matsvinn, selvforsyning og mattransport. De står først i koden under,  
 med kilde, og kan rettes der. Alle er anslag. Selvforsyning og matsvinn bør ses over én gang i året  
 Produksjon: kornvei melkvei ostevei fiskevei laksevei potetvei eplevei eggvei kjottvei reinvei kakaovei risvei bananvei gronnsaksvei honningvei  
 Konservering: konservering torkfisk klippfisk rokeri graving raking salting sylting safting hermetikk frysing syrning stabbur samiskmat  
 njalla kokegrop arran  
 Måltider: maltid skolemaaltid frokostverden bordskikk hoytidsmat fest… krydderveien tortillasteg naansteg sushisteg lefsesteg gahkkusteg  
-kjokkenhage sanking fiske  
-Forbruk: matsvinn rester sorteringskjokken sesongvalg mattransport butikken makt matsikkerhet selvforsyning beredskap. Modeller: klimamat  
+kjokkenhage sanking fiske spisepinner (grepet i tre steg)  
+Forbruk: matsvinn rester sorteringskjokken avfallblir sesongvalg mattransport butikken makt matsikkerhet selvforsyning beredskap. Modeller: klimamat  
 vannavtrykk. (Kompost står i en annen fil.)
 - `kornvei` Fra korn til brød: aker (åkeren), tresking (tresking), molle (mølla), bakeri (bakeriet), butikkbrod (butikken), brodmat (brødskiva)
 - `melkvei` Fra ku til glass: kubeite (kua på beite), melking (melking), tankbilen (tankbilen), meieri (meieriet), butikkmelk (kjøledisken), melkeglasset (melkeglasset)
@@ -823,6 +825,7 @@ vannavtrykk. (Kompost står i en annen fil.)
 - `maltid` Et måltid sammen: sende (sende fatet), snakke (prate sammen), smake (smake på nytt), hjelpe (alle hjelper til), felles (felles retter)
 - `skolemaaltid` Skolemåltidet: grovt (grovt brød), gront (grønt og frukt), drikke (vann eller melk), vask (rene hender), tid (nok tid), egen (ulik mat)
 - `frokostverden` Frokost rundt i verden: norge (Norge), japan (Japan), tyrkia (Tyrkia), mexico (Mexico), india (India), etiopia (Etiopia)
+- `spisepinner` Slik holder du spisepinner: ro (nederst: ligger i ro), blyant (øverst: som en blyant), klype (bare den øverste beveger seg)
 - `bordskikk` Ulike måter å spise på: pinner (spisepinner), hender (hendene), bestikk (kniv og gaffel), felles (felles fat)
 - `festjul` Julebord: ribbe (ribbe), poteter (poteter), kaal (surkål), tytte (tyttebær), kaker (pepperkaker), pynt (gran og lys)
 - `festid` Id-bord: dadler (dadler), biryani (biryani), baklava (baklava), maamoul (maamoul), te (te), pynt (lykter)
@@ -842,6 +845,7 @@ vannavtrykk. (Kompost står i en annen fil.)
 - `matsvinn` Hvor kastes maten?: gaard (gård), industri (industri), butikk (butikk), hjemme (hjemme)
 - `rester` Nytt liv til rester: brod (tørt brød), potet (kokte poteter), banan (brune bananer), gront (slappe grønnsaker)
 - `sorteringskjokken` Kildesortering på kjøkkenet: mat (mat), papir (papp og papir), plast (plast), glass (glass og metall), rest (restavfall)
+- `avfallblir` Hva avfallet blir til: mat (biogass og jord), papir (aviser og esker), plast (nye ting av plast), glass (nytt glass og metall), rest (varme i husene)
 - `sesongvalg` Norsk mat i sesong: vaar (vår), sommer (sommer), host (høst), vinter (vinter)
 - `mattransport` Utslipp fra frakt av mat: fly (fly), bil (lastebil), tog (tog), baat (skip)
 - `butikken` Slik selger butikken: oye (øyehøyde), bunn (lave hyller), gavl (endehylle), barn (barnas høyde), kasse (ved kassa), frukt (lukt og farger)

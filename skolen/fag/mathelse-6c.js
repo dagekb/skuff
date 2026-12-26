@@ -344,7 +344,7 @@ lag({
 1 # vind # vinden # blåser vannet ut av fisken
 1 # fisk # torsken # er ikke saltet når den blir tørrfisk`, ikke: ["tall"] }],
   S: [{ n: [1, 3], sp: "Er maten **bare tørket**, eller er den **saltet** også?", k: ["Bare tørket", "Saltet"], hint: "Smaker den salt?", t: `0 # tørrfisk # Den henger usaltet på hjell.
-0 # rosiner # Det er tørkede druer. # 
+0 # rosiner # Det er tørkede druer.
 0 # tørkede epleringer
 0 # tørket oregano
 0 # tørkede linser # # mat:linser
@@ -488,9 +488,9 @@ lag({
 1 # reddiker` }],
   Q: `1 # Hva er syltetøy laget av? # bær og sukker # bær og salt|kål og eddik|melk og bakterier # Ofte er det også litt sitronsaft eller pektin som gjør det tykkere. # Hva er søtt og rødt? # mat:syltetoy
 1 # Hvorfor må syltetøyglassene være helt rene? # Så det ikke vokser mugg # Så de ser fine ut|Så lokket sitter løst|Så syltetøyet blir rødere # Rester og mikrober i glasset kan ødelegge alt sammen. # Hva kan bo i et skittent glass?
-1 # Hvor kaldt skal det være i en fryser? # −18 grader # 0 grader|4 grader|−2 grader # Da stopper mikrobene helt å vokse. Kjøleskapet skal være på 4 grader. # Se på displayet. # frys
+1 # Tallet i fryseren viser hvor kaldt det skal være der. Hva står det? # −18 grader # 0 grader|4 grader|−2 grader # Da stopper mikrobene helt å vokse. Kjøleskapet skal være på 4 grader. # Se på displayet. # frys
 1 # Hva gjør at syltede agurker smaker surt? # eddik # sukker|salt|vann # Eddiken gjør laken sur, og da vokser mikrobene dårlig. # Hva lukter sterkt på flaske?
-1 # Hvilken mat er laget med **melkesyrebakterier**? # yoghurt # honning|syltetøy|juice # Bakteriene lager melkesyre, og melken blir tykk og syrlig. # Se på ordet: melke-syre. # mat:yoghurt
+1 # Hvilken mat er laget med **melkesyrebakterier**? # yoghurt # honning|syltetøy|juice # Bakteriene lager melkesyre, og melken blir tykk og syrlig. # Se på ordet: melke-syre. # mat:melk
 1 # Hva bør stå på boksen du legger i fryseren? # navn og dato # bare navnet ditt|hva den kostet|hvor varmt det er ute # Etter noen uker ser all frossen suppe lik ut. # Hva må du vite om tre måneder?
 2 # Dreper frysing mikrobene? # Nei, de tar bare pause # Ja, alle dør med en gang|Ja, men bare i brød|Nei, de vokser raskere der # Når maten tiner, begynner de å vokse igjen. Tin derfor i kjøleskapet. # Hva skjer når maten tiner?
 2 # Hvorfor må syltetøy med **lite** sukker stå i kjøleskapet? # Det er for lite sukker til å binde vannet # Det blir altfor søtt hvis det står varmt|Det koker i skapet|Sukker må alltid stå kaldt # Med 300 g sukker til 1 kg bær må det stå kaldt eller fryses. # Hva gjør sukkeret med vannet? # glasser
@@ -595,7 +595,7 @@ lag({
 1 # luovvi # Plattform til å oppbevare ting på.` }],
   Q: `1 # Hva er de viktigste ingrediensene i **bidos**? # reinkjøtt, potet og gulrot # laks, ris og litt tang|kylling, mais og revet ost|linser, tomat og løk # Kjøttet koker lenge, og kraften gir den gode smaken. # Hvilket dyr lever på vidda? # rett:bidos
 1 # Når er **Samefolkets dag**? # 6. februar # 17. mai|24. desember|1. juli # Den minnes et stort møte i Trondheim i 1917. # Det er om vinteren. # samefest
-1 # Hva er **gáhkku**? # et flatt, mykt brød # en fiskesuppe|et tørket kjøttstykke|en kaffekopp # Det stekes i tørr panne, på stein eller ved bålet. # Se på bildet. # rett:gahkku
+1 # Bildet viser **gáhkku**. Hva er det? # et flatt, mykt brød # en fiskesuppe|et tørket kjøttstykke|en kaffekopp # Det stekes i tørr panne, på stein eller ved bålet. # Se på bildet. # rett:gahkku
 1 # Hva betyr det at samene er et **urfolk**? # De bodde her før landegrensene kom # De bor bare i de største byene|De kom hit som de aller siste|De har ikke egne språk # Sápmi strekker seg over fire land. Samene har egne språk og en egen kultur. # Hva fantes først, grensene eller folkene?
 1 # Hvorfor står **njálla** på en høy stolpe? # Så dyr ikke når maten # Så det blir varmere|Så utsikten blir fin|Så snøen kan ligge under # En høy og glatt stolpe er vanskelig å klatre i for rovdyr og mus. # Hvem står på bakken og ser opp? # njall
 1 # Hva er **árran**? # ildstedet i lávvuen # døra inn til lávvuen|et slags flatt brød|en stor reinflokk # Ved árran lages maten, og alle sitter rundt. Ordet er nordsamisk. # Hva brenner midt i teltet? # arr

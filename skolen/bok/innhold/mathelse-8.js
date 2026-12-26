@@ -1,0 +1,3 @@
+bok("mathelse-8", { navn: "Mat og helse 8", under: "Førti dager i kantina", fag: ["mathelse"], trinn: 8, sett: ["mathelse-10"], tegn: ["kjokken", "mat", "matvei"], om: "x", ord: {} }, () => [
+ ...["mh8-planlegge mh8-bakterier mh8-redskap","mh8-varmemetoder mh8-deiger","mh8-smakstil mh8-kvalitet","mh8-energigivende mh8-raad mh8-kilder","mh8-landbruk mh8-havet","mh8-klima mh8-svinn","mh8-norsk mh8-samisk mh8-asia mh8-identitet"].map((k, i) => ({ navn: "Kap " + (i + 1), laer: ["x"], sam: ["x"], del: k.split(" ").map(f => ({ navn: f, ferd: [f], antall: 3, inn: ["Tekst.", ...(FERD[f].forklar().filter(s => /fopp/.test(s.f || "")).map(s => ({ f: s.f })))] })) }))
+]);
