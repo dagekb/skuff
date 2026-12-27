@@ -710,6 +710,7 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - Etter endringer i en bok: `node skolen/bok/test.js <bok-id>` (alle ferdigheter og kompetansemål er med, nok tekst, ingen formfeil), så
   `node skolen/bok/lag-pdf.js <mappe> <bok-id> --ferdig` (lager PDF-en, forsiden i `forsider/` og sidetallet i `pdf.json`) og til slutt
   `node skolen/bok/lag-liste.js`. Uten ny `liste.js` vises ikke endringene.
+- Skriften i PDF-ene er 80 % av den opprinnelige (eieren valgte det 27. desember 2026 etter å ha sett eksempler fra 100 til 50 %). Det styres ett sted, i utskriftsdelen av `bok.css`.
 - Eieren sa 23. desember 2026 ja til å legge ut bøkene med PDF etter hvert som de er kontrollert. PDF-ene ligger ikke på `main`, men på grenen `boker` (én lagring uten
   historikk), og siden laster dem ned derfra: `bash skolen/bok/legg-ut-pdf.sh <mappe> [<bok-id> …]`. Når siden publiseres, lages listen med `lag-liste.js --publiser`, som bare tar
   med bøkene som står i `pdf.json`.
