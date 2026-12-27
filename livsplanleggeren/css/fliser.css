@@ -1,0 +1,37 @@
+/* Flisene på dashbordet: flytt, fjern og legg til (js/fliser.js), og de fem flisene man kan legge til */
+.flis-panel h4 { margin: 14px 0 8px; font-size: .95rem; }
+.flis-panel, .flis-linje { grid-column: 1 / -1; }
+.flis-valg { display: flex; flex-wrap: wrap; gap: 8px; }
+.flis-valg button { min-height: 42px; padding: 6px 14px; border: 1.5px dashed rgba(var(--ov), .35); border-radius: 999px; background: rgba(var(--ov), .05); color: var(--fg); font-size: .9rem; font-weight: 600; }
+.flis { position: relative; min-width: 0; border: 2px dashed rgba(var(--ov), .3); border-radius: 22px; background: rgba(var(--ov), .05); }
+.flis-topp { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; padding: 7px 7px 7px 10px; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; }
+.flis-tak { color: var(--muted); font-size: 1.2rem; line-height: 1; }
+.flis-topp b { flex: 1 1 100px; min-width: 0; font-size: .92rem; line-height: 1.2; }
+.flis-kn { display: flex; gap: 4px; margin-left: auto; }
+.flis-kn button { display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border: 0; border-radius: 50%; background: rgba(var(--ov), .1); color: var(--fg); }
+.flis-kn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.flis-kn .vekk { background: var(--db-grad); color: var(--db-grad-tekst); }
+.flis-sone.db-kol .flis-kn button { width: 34px; height: 34px; }
+/* Bare toppen av innholdet vises, så hele dashbordet er lett å ha oversikt over */
+.flis-inni { max-height: 104px; overflow: hidden; padding: 0 6px 6px; pointer-events: none; opacity: .85; -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
+.flis-inni > .db-liten { margin: 4px 8px 12px; }
+.flis.dras { opacity: .35; } .flis.dras * { visibility: hidden; }
+.flis-kopi { position: fixed; z-index: 900; margin: 0; border-style: solid; border-color: var(--db-maaler); background: var(--db-hull); box-shadow: 0 18px 44px rgba(0,0,0,.32); pointer-events: none; }
+.flis-sone { display: flex; flex-direction: column; gap: 14px; min-width: 0; } .flis-sone.bred { grid-column: 1 / -1; min-height: 30px; }
+.flis-sone.db-kol { align-self: stretch; min-height: 130px; padding: 5px; margin: -5px; border-radius: 26px; background: rgba(var(--ov), .05); }
+.flis-linje { position: sticky; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 800; display: flex; justify-content: center; gap: 10px; width: max-content; max-width: 100%; margin: 6px auto 0; padding: 8px; border: 1px solid var(--glass-kant); border-radius: 999px; background: var(--glass); box-shadow: 0 10px 30px rgba(0,0,0,.2); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+@media (max-width: 999px) { .flis-linje { bottom: calc(96px + env(safe-area-inset-bottom)); } }
+@media (min-width: 700px) and (max-width: 999px) { .flis:is([data-flis="vaner"], [data-flis="uke7"], [data-flis="aar"], [data-flis="reise"], [data-flis="husk"], [data-flis="dagen"], [data-flis="hode"], [data-flis="uken"], [data-flis="vaer"]) { grid-column: span 2; } }
+.db-lys .fl-endre { margin-left: 2px; }
+@media (prefers-reduced-motion: no-preference) { .flis.blink { animation: fl-blink 1.1s ease-out; } }
+@keyframes fl-blink { 0% { box-shadow: 0 0 0 5px var(--db-maaler); } 100% { box-shadow: 0 0 0 5px transparent; } }
+
+.dbk-klokke { text-align: center; } .fl-klokke { margin: 0; font-family: var(--serif); font-size: 4.6rem; font-weight: 500; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; } .fl-dato { margin: 8px 0 0; color: var(--muted); }
+.fl-avt { list-style: none; margin: 0; padding: 0; } .fl-avt li { display: flex; align-items: center; gap: 12px; padding: 7px 0; border-top: 1px solid rgba(var(--ov), .1); } .fl-avt li:first-child { border-top: 0; }
+.fl-avt time { flex: 0 0 44px; padding: 4px 0; border-radius: 12px; background: rgba(var(--ov), .08); text-align: center; line-height: 1.1; } .fl-avt time small, .fl-avt span > small { display: block; color: var(--muted); font-size: .74rem; } .fl-avt span { min-width: 0; overflow-wrap: anywhere; font-size: .93rem; } .fl-avt .svak { font-size: .82rem; }
+.fl-mnd { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; text-align: center; font-size: .86rem; } .fl-mnd b { color: var(--muted); font-size: .7rem; }
+.fl-mnd span { position: relative; padding: 6px 0; border-radius: 9px; font-variant-numeric: tabular-nums; } .fl-mnd .ute { opacity: .4; } .fl-mnd .barn { background: var(--barn-lys); } .fl-mnd .borte { background: rgba(var(--ov), .16); } .fl-mnd .besok { background: var(--besok-lys); } .fl-mnd .idag { background: var(--db-grad); color: var(--db-grad-tekst); font-weight: 700; }
+.fl-mnd i { position: absolute; left: 50%; bottom: 2px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: currentColor; }
+.fl-notat { display: block; width: 100%; min-height: 120px; padding: 10px 12px; border: 1px solid rgba(var(--ov), .16); border-radius: 14px; background: rgba(var(--ov), .05); color: var(--fg); font: inherit; font-size: 1rem; line-height: 1.5; resize: vertical; }
+.fl-snar { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; } .fl-snar a { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 4px; border-radius: 14px; background: rgba(var(--ov), .06); color: var(--fg); font-size: .8rem; font-weight: 600; text-decoration: none; } .fl-snar span { font-size: 1.4rem; line-height: 1; }
+@media (max-width: 379px) { .db .db-lys button { width: 31px; } .db .db-lysrad { padding-right: 8px; } }

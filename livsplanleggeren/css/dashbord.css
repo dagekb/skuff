@@ -139,14 +139,10 @@
 .db-oppskrift code i { color: #ffd28a; font-style: normal; }
 
 /* Bunn: fast skjerm */
-.db-bunn { grid-column: 1 / -1; order: 99; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 4px 4px 0; }
+.db-bunn { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 4px 4px 0; }
 .db-bunn p { flex: 1 1 300px; }
 
-/* Spaltene: usynlige på smale skjermer, så kortene ordnes med order */
-.db-kol { display: contents; }
-.db-helt { order: 0; } .dbk-vaner { order: 1; } .db-uke7 { order: 2; } .dbk-reise, .dbk-husk { order: 3; } .dbk-dagen, .dbk-sjekk, .dbk-overlev, .dbk-rutiner { order: 4; } .dbk-topp { order: 5; } .dbk-frem { order: 6; }
-.dbk-vaer { order: 7; } .dbk-kveld { order: 8; } .dbk-vann { order: 9; } .dbk-sovn { order: 10; } .dbk-sovnvann { order: 11; } .dbk-bevegelse { order: 12; } .dbk-uken { order: 13; } .dbk-hode { order: 14; }
-.dbk-mal { order: 15; } .dbk-matpenger { order: 16; } .dbk-rekker { order: 17; } .dbk-aar { order: 18; }
+/* Rekkefølgen på kortene bestemmes i js/fliser.js */
 
 /* Kort fra resten av appen inne i et glasskort */
 .db .db-kort > .kort { background: none; border: 0; padding: 0; margin: 0; box-shadow: none; border-radius: 0; }
@@ -313,15 +309,14 @@ html.scene-stor .tilbake { min-height: 44px; display: inline-flex; align-items: 
 @media (min-width: 1000px) {
   html.scene-stor main { padding: 0 18px 40px 14px; max-width: none; }
   html.scene-stor .topp { top: 18px; right: 18px; }
-  .db { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
+  .db { grid-template-columns: repeat(var(--sp, 3), minmax(0, 1fr)); align-items: start; }
   .db-helt, .dbk-vaner, .db-uke7, .dbk-aar { grid-column: 1 / -1; }
   .db-helt { min-height: 378px; padding-top: 28px; }
   .db-verktoy { margin-top: -10px; }
   .db-verktoy > .db-pillerad { flex-direction: row; margin-right: 54px; }
   .db-hilsen { font-size: 3.7rem; }
-  .db-kol { order: 3; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .db-kol { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
   .db-u7 { grid-template-columns: auto auto; justify-content: center; align-items: center; gap: 10px; padding: 8px 6px; }
-  .db-kol > .db-kort { order: 0; }
   .db-hoderad { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px 16px; }
   .db-humor { grid-row: span 2; }
   .db-uke { grid-template-columns: minmax(0, 1fr); overflow: visible; gap: 5px; margin: 0; padding: 0; }
@@ -334,7 +329,7 @@ html.scene-stor .tilbake { min-height: 44px; display: inline-flex; align-items: 
   .db-figur { flex-basis: 104px; width: 104px; }
   .db-fremdrift { gap: 12px; }
 }
-/* Brede PC-skjermer: hele bredden brukes, med fire eller fem spalter (antallSpalter() i dashbord.js) */
+/* Brede PC-skjermer: hele bredden brukes, med fire eller fem spalter (antallSpalter() i fliser.js) */
 @media (min-width: 1500px) {
   .dv-kort.ant5 { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; } .dv-kort.ant6 { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; }
   .dv-kort.ant9 { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)) !important; }
@@ -344,8 +339,6 @@ html.scene-stor .tilbake { min-height: 44px; display: inline-flex; align-items: 
 @media (min-width: 1500px) and (min-height: 861px) { .db-helt { min-height: 400px; } }
 @media (min-width: 1700px) {
   .db { gap: 16px; }
-  .db.sp4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .db.sp5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .db-kol { gap: 16px; }
   .db-aar i { aspect-ratio: auto; height: 24px; width: 24px; justify-self: center; }
 }

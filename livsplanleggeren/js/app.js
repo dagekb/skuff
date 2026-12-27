@@ -1080,6 +1080,7 @@ const HANDLING = {};   // data-a -> funksjon(knapp, hendelse)
 const ENDRING = {};    // data-c -> funksjon(felt); gir true hvis den har tegnet selv
 
 function render() {
+  if (typeof flisDra !== "undefined" && flisDra) return;   // en flis dras; det tegnes når den slippes (fliser.js)
   if (!FANER[aktivFane]) aktivFane = "idag";
   const t = document.getElementById("fanetittel");
   if (t) t.textContent = TITLER[aktivFane] || "";

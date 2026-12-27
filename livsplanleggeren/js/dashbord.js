@@ -194,17 +194,6 @@ function kurve(verdier, b = 220, h = 46) {
 
 /* ---------------- Fanen ---------------- */
 
-// Hvilke kort som står i hver spalte. Jo bredere skjerm, jo flere spalter, så hele bredden brukes
-const SPALTER = {
-  3: ["dagen sjekk rutiner kveld vann sovnvann bevegelse rekker hode", "reise husk uken mal matpenger", "overlev topp frem vaer sovn"],
-  4: ["dagen sjekk rutiner kveld vann sovnvann rekker", "reise husk uken mal", "overlev topp frem sovn hode", "vaer matpenger bevegelse"],
-  5: ["dagen sjekk rutiner kveld vann hode", "reise husk uken rekker", "overlev topp frem bevegelse", "vaer matpenger", "sovn sovnvann mal"]
-};
-const BREDDER = [matchMedia("(min-width: 1700px)"), matchMedia("(min-width: 2300px)")];
-function antallSpalter() { return 3 + BREDDER.filter(m => m.matches).length; }
-function spalter(n, kort) { return SPALTER[n].map(s => `<div class="db-kol">${s.split(" ").map(id => kort[id]).join("")}</div>`).join(""); }
-BREDDER.forEach(m => m.addEventListener("change", () => { if (document.querySelector("#app .db")) render(); }));
-
 function visDashbord() {
   const plan = lagPlan(), dg = plan.dager[0], idag = dg.iso;
   tegnetDato = idag;
@@ -212,8 +201,7 @@ function visDashbord() {
   // inne i et glasskort; CSS-en i .db gjør dem gjennomsiktige.
   const k = (id, html) => html && html.trim() ? `<section class="db-kort dbk-${id}">${html}</section>` : "";
   const f = (navn, ...a) => typeof window[navn] === "function" ? window[navn](...a) : "";
-  // Tre spalter på liggende iPad, fire og fem på brede PC-skjermer. På smalere skjermer er spaltene «usynlige»
-  // (display: contents), og kortene ordnes med CSS order.
+  // Rekkefølgen og hva som vises, bestemmes i fliser.js.
   poeng = poengPerDag();
   sceneTall = snittAndel(dagensTall(dg)) || 0;
   const kort = {
@@ -222,16 +210,15 @@ function visDashbord() {
     vann: k("vann", dbVann(idag)), sovnvann: k("sovnvann", dbSovnVann()), bevegelse: k("bevegelse", dbBevegelse(idag)),
     rekker: k("rekker", dbRekker()), hode: k("hode", dbHode()), reise: k("reise", f("reiseKort")), husk: k("husk", f("paminnelseKort", plan)),
     uken: k("uken", dbUken(plan)), mal: k("mal", dbMal()), matpenger: k("matpenger", dbMatPenger(dg)), overlev: k("overlev", f("overleveringKort")),
-    topp: k("topp", dbSlik(dg)), frem: k("frem", dbFremdrift(dg)), vaer: k("vaer", vaer.status === "ingen" ? stedKort() : vaerKort()), sovn: k("sovn", dbSovn(idag))
+    topp: k("topp", dbSlik(dg)), frem: k("frem", dbFremdrift(dg)), vaer: k("vaer", vaer.status === "ingen" ? stedKort() : vaerKort()), sovn: k("sovn", dbSovn(idag)),
+    vaner: k("vaner", dbVaner(dg)), uke7: dbUke7(dg), aar: k("aar", dbAar())
   };
-  const antall = antallSpalter();
-  return `<div class="db sp${antall}">
+  for (const id in EKSTRA) if (flisPaa(id)) kort[id] = k(id, EKSTRA[id]());
+  const { antall, html } = flisTegn(kort);
+  return `<div class="db ${flisRed ? "redigerer" : ""}" style="--sp:${antall}">
     ${dbHelt(dg)}
-    ${k("vaner", dbVaner(dg))}
-    ${dbUke7(dg)}
-    ${spalter(antall, kort)}
-    ${k("aar", dbAar())}
-    ${dbBunn()}
+    ${html}
+    ${flisRed ? "" : dbBunn()}
   </div>`;
 }
 // «I dag» er dashbordet. (visIdag i app.js er den gamle utgaven og brukes ikke lenger.)
@@ -307,7 +294,8 @@ function designKort() {
     <div class="designvalg" role="group" aria-label="Design">${Object.entries(DESIGN).map(([id, [navn, om]]) => `<button type="button" data-designvalg="${id}" aria-pressed="${id === naa}">${designBilde(id)}<b>${navn}<i aria-hidden="true">✓</i></b><small>${om}</small></button>`).join("")}</div>
     <h3>Lyset</h3>
     <div class="lysvalg" role="group" aria-label="Lyset">${LYSVALG.map(([id, navn, tegn]) => `<button type="button" data-lysvalg="${id}" aria-pressed="${id === lys}"><svg viewBox="0 0 24 24" aria-hidden="true">${tegn}</svg>${navn}</button>`).join("")}</div>
-    <p class="svak liten">Valgene gjelder denne enheten, så iPaden og PC-en kan se ulike ut.</p></section>`;
+    <p class="svak liten">Valgene gjelder denne enheten, så iPaden og PC-en kan se ulike ut.</p>
+    <h3>Flisene på dashbordet</h3><p class="svak">Flytt dem dit du vil, fjern dem du ikke trenger, og legg til nye.</p><button type="button" class="knapp" data-a="flisRed">🧩 Endre flisene</button></section>`;
 }
 HANDLING.dbDesign = () => { byttFane("innst"); requestAnimationFrame(() => { const k = document.getElementById("design"); if (k) k.scrollIntoView({ block: "start" }); }); };
 
@@ -326,7 +314,7 @@ function dbHelt(dg) {
       </div>
       <div class="db-pille db-lysrad">
         ${av ? `<span class="db-ringtall" style="--p:${Math.round(n / av * 100)}" aria-hidden="true">${n}</span><span>${n} av ${av} gjort</span><i class="skille"></i>` : ""}
-        <span class="db-lys" role="group" aria-label="Lyset på siden">${LYSVALG.map(([id, navn_, tegn]) => `<button type="button" data-lysvalg="${id}" aria-pressed="${id === valgt}" aria-label="${navn_}" title="${navn_}"><svg viewBox="0 0 24 24" aria-hidden="true">${tegn}</svg></button>`).join("")}</span>
+        <span class="db-lys" role="group" aria-label="Lyset på siden">${LYSVALG.map(([id, navn_, tegn]) => `<button type="button" data-lysvalg="${id}" aria-pressed="${id === valgt}" aria-label="${navn_}" title="${navn_}"><svg viewBox="0 0 24 24" aria-hidden="true">${tegn}</svg></button>`).join("")}<button type="button" class="fl-endre" data-a="flisRed" aria-label="Endre flisene" title="Flytt, fjern og legg til fliser"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><path d="M16.5 13.500v6.500M13.200 16.750h6.600"/></svg></button></span>
       </div>
     </div>
     <div class="db-frem" aria-hidden="true"><i style="width:${Math.round(sceneTall * 100)}%"></i></div>
@@ -700,6 +688,7 @@ function dbBunn() {
   return `<div class="db-bunn">
     <button type="button" class="db-knapp ${paa ? "valgt" : ""}" data-a="dbFast">${paa ? "🖥️ Fast skjerm er på · slå av" : "🖥️ Bruk som fast skjerm"}</button>
     <button type="button" class="db-knapp" data-a="dbDesign">🎨 Velg design</button>
+    <button type="button" class="db-knapp" data-a="flisRed">🧩 Endre flisene</button>
     <p class="db-liten">${paa ? "Denne enheten åpner på dashbordet, holder skjermen våken, henter endringer fra de andre enhetene dine og dempes om natten." : "For en iPad som står fast: åpner rett på dashbordet, holder skjermen våken og oppdaterer seg selv."}</p>
     ${paa ? `<p class="db-liten">Tips: Legg siden på Hjem-skjerm (Del-knappen → Legg til på Hjem-skjerm), sett <b>Autolås</b> til <b>Aldri</b> under Innstillinger → Skjerm og lysstyrke, og la iPaden stå i laderen.</p>` : ""}
   </div>`;
