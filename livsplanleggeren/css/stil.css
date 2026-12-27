@@ -346,6 +346,23 @@ label.knapp { cursor: pointer; }
   .dager { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .grid2 { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 0 22px; }
 }
+/* PC: bruk hele bredden, med flere spalter jo bredere skjermen er */
+@media (min-width: 1200px) {
+  main { max-width: none; }
+}
+@media (min-width: 1500px) {
+  .fane-oppgaver, .fane-innst, .fane-mer { columns: 420px auto; }
+  .fane-avtaler, .fane-mal { columns: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 0 18px; align-items: start; }
+  .fane-rutiner { columns: 2; column-gap: 18px; }
+  .fane-rutiner > * { break-inside: avoid; }
+  .fane-mer > .fliser { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+  .dager { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 1800px) {
+  .dager { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  main .dag header { gap: 4px; } main .dag .smaavalg { gap: 2px; } main .dag .smaavalg button { width: 28px; height: 28px; font-size: .8rem; }
+  main .dag-navn .svak { font-size: .82rem; }
+}
 
 @media (max-width: 480px) {
   main { padding: 6px 12px 56px; }

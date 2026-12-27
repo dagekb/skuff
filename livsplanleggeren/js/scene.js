@@ -84,6 +84,9 @@
       <circle cx="1.600" cy="-26.500" r=".95" fill="#2c3157"/><circle cx="5" cy="-26.500" r=".95" fill="#2c3157"/><path d="M1.600 -23.600q1.800 1.600 3.500 0" stroke="#2c3157" stroke-width=".9" fill="none" stroke-linecap="round"/><circle cx="-.3" cy="-24.700" r="1.200" fill="#f5a99b"/>
     </g></g>`;
   }
+  /* Brede skjermer: landskapet fortsetter på hver side, som et speilbilde av det i midten (se bredde()) */
+  const SIDER = { "sc-side-fjell": ["sc-side-fjell"], "sc-side-eng": ["sc-eng1", "sc-skog", "sc-eng2"] };
+  const sider = navn => `<g class="sc-side">${["scale(-1 1)", "translate(2800 0) scale(-1 1)"].map(t => `<g transform="${t}">${SIDER[navn].map(id => `<use href="#${id}"/>`).join("")}</g>`).join("")}</g>`;
   function tegn() {
     const stjerner = Array.from({ length: 70 }, () => `<circle cx="${(r() * 1400).toFixed(0)}" cy="${(r() * 230).toFixed(0)}" r="${(.6 + r() * 1.3).toFixed(1)}" class="b${Math.floor(r() * 3)}"/>`).join("");
     const rad = (n, x0, x1, y, s0, s1) => Array.from({ length: n }, (_, i) => gran(x0 + (x1 - x0) * (i + r() * .7) / n, y + r() * 5, s0 + r() * (s1 - s0))).join("");
@@ -94,27 +97,27 @@
         <radialGradient id="sc-sol"><stop offset="0" style="stop-color:var(--sol)" stop-opacity=".95"/><stop offset=".3" style="stop-color:var(--sol)" stop-opacity=".45"/><stop offset="1" style="stop-color:var(--sol)" stop-opacity="0"/></radialGradient>
         <linearGradient id="sc-straale" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
         <linearGradient id="sc-dis" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--h3)" stop-opacity="0"/><stop offset="1" style="stop-color:var(--h3)" stop-opacity=".9"/></linearGradient></defs>
-      <rect y="-400" width="1400" height="402" style="fill:var(--h1)"/><rect width="1400" height="460" fill="url(#sc-himmel)"/>
-      <g class="sc-stjerner">${stjerner}</g>
+      <rect x="-1400" y="-400" width="4200" height="402" style="fill:var(--h1)"/><rect x="-1400" width="4200" height="460" fill="url(#sc-himmel)"/>
+      <g class="sc-stjerner">${stjerner}</g>${sider("sc-side-fjell")}
       <g class="sc-sol"><circle cx="990" cy="150" r="190" fill="url(#sc-sol)"/><circle cx="990" cy="150" r="27" style="fill:var(--sol)"/></g>
       <g class="sc-maane"><circle cx="1010" cy="112" r="90" fill="url(#sc-sol)" opacity=".45"/><path d="M1024 88a27 27 0 1 0 14 38a22 22 0 0 1 -14 -38z" fill="#fdf8e4"/></g>
       ${skyen(330, 96, 1, "a")}${skyen(905, 70, .8, "b")}${skyen(1210, 128, 1.15, "a")}${skyen(80, 160, .7, "b")}
-      <g opacity=".75">${fjell(60, 190, 190, 230, 352, 1, .24)}${fjell(330, 172, 210, 200, 352, 1, .26)}${fjell(1010, 184, 200, 210, 352, 1, .26)}${fjell(1330, 162, 230, 220, 352, 1, .28)}</g>
+      <g id="sc-side-fjell"><g opacity=".75">${fjell(60, 190, 190, 230, 352, 1, .24)}${fjell(330, 172, 210, 200, 352, 1, .26)}${fjell(1010, 184, 200, 210, 352, 1, .26)}${fjell(1330, 162, 230, 220, 352, 1, .28)}</g>
       <rect y="250" width="1400" height="105" fill="url(#sc-dis)" opacity=".55"/>
       ${fjell(196, 226, 190, 190, 356, 2, .3)}${fjell(1165, 214, 200, 210, 356, 2, .3)}
       ${fjell(520, 178, 230, 190, 358, 2, .34)}${fjell(925, 170, 200, 220, 358, 2, .34)}
-      ${fjell(764, 96, 235, 225, 360, 3, .36)}
+      ${fjell(764, 96, 235, 225, 360, 3, .36)}</g>
       <g class="sc-straaler" fill="url(#sc-straale)"><polygon points="560,-20 640,-20 330,380 170,380"/><polygon points="800,-20 850,-20 640,380 540,380"/><polygon points="1090,-20 1200,-20 960,380 780,380"/></g>
-      <rect y="350" width="1400" height="34" style="fill:var(--vann)"/><g stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".5"><path d="M250 366h46M330 374h26M860 366h52M1000 375h34M1120 365h26M520 372h30"/></g>
+      <rect x="-1400" y="350" width="4200" height="34" style="fill:var(--vann)"/><g stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".5"><path d="M250 366h46M330 374h26M860 366h52M1000 375h34M1120 365h26M520 372h30"/></g>
       <g transform="translate(956 371)"><path d="M-17 0h34l-6 8h-22z" style="fill:var(--vegg)"/><path d="M0 -2v-24l14 22z" fill="#fff" opacity=".92"/><path d="M-2 -4v-16l-10 16z" fill="#fff" opacity=".75"/></g>
-      <path d="M0 372Q160 352 330 366T640 356Q800 350 880 376T1400 364V460H0z" style="fill:var(--eng1)"/>
+      ${sider("sc-side-eng")}<path id="sc-eng1" d="M0 372Q160 352 330 366T640 356Q800 350 880 376T1400 364V460H0z" style="fill:var(--eng1)"/>
       <path d="${STI}" class="sc-sti"/><path d="${STI}" class="sc-sti gaatt"/>
       <g class="sc-flagg" transform="translate(766 97)"><path d="M0 0V-26" stroke="#5a4a63" stroke-width="2" stroke-linecap="round"/><g class="sc-duk"><rect x="1" y="-26" width="19" height="13" fill="#d5463c"/><path d="M8 -26v13M1 -19.500h19" stroke="#fff" stroke-width="4"/><path d="M8 -26v13M1 -19.500h19" stroke="#2b3f7d" stroke-width="1.900"/></g></g>
       <g class="sc-glede">${[[-34, -30], [30, -44], [-20, -56], [46, -18], [-46, -8], [8, -62]].map(([x, y], i) => `<path class="g${i % 3}" transform="translate(${766 + x} ${97 + y})" d="M0 -6L1.600 -1.600L6 0L1.600 1.600L0 6L-1.600 1.600L-6 0L-1.600 -1.600z"/>`).join("")}</g>
       ${vandrer()}
-      ${rad(15, 20, 560, 372, .42, .62)}${rad(17, 850, 1390, 374, .42, .62)}
+      <g id="sc-skog">${rad(15, 20, 560, 372, .42, .62)}${rad(17, 850, 1390, 374, .42, .62)}</g>
       <g class="sc-fugler">${fugl(858, 118, 1)}${fugl(884, 130, .8)}${fugl(836, 134, .7)}</g>
-      <path d="M0 402Q240 372 480 396T960 392T1400 396V460H0z" style="fill:var(--eng2)"/>
+      <path id="sc-eng2" d="M0 402Q240 372 480 396T960 392T1400 396V460H0z" style="fill:var(--eng2)"/>
       ${AAR[aar].lauv ? lauv(470, 398, 1) + lauv(842, 396, .9) + lauv(1140, 400, 1.1) : ""}
       ${hytte(1010, 402)}${telt(560, 398, .9)}${telt(1200, 404, .8)}
       ${gran(420, 412, 1.15)}${gran(510, 404, .9)}${gran(640, 410, 1.1)}${gran(884, 410, 1.2)}${gran(958, 404, .85)}${gran(1132, 412, 1.1)}${gran(230, 408, 1)}${gran(90, 414, 1.2)}${gran(1290, 412, 1.2)}
@@ -167,8 +170,12 @@
     const maske = document.createElementNS("http://www.w3.org/2000/svg", "mask"); maske.id = "sc-maske"; maske.setAttribute("maskUnits", "userSpaceOnUse"); maske.setAttribute("x", 560); maske.setAttribute("y", 60); maske.setAttribute("width", 260); maske.setAttribute("height", 330);
     gaatt.setAttribute("d", STI); gaatt.setAttribute("fill", "none"); gaatt.setAttribute("stroke", "#fff"); gaatt.setAttribute("stroke-width", "12"); gaatt.style.strokeDasharray = lengde; maske.appendChild(gaatt);
     el.querySelector("defs").appendChild(maske); el.querySelector(".gaatt").setAttribute("mask", "url(#sc-maske)");
-    farger(); plasser(0); maal();
+    farger(); bredde(); plasser(0); maal();
   }
+  // Skjermer som er så brede at fjelltoppen ellers ville havnet utenfor: vis hele høyden, og landskapet på sidene
+  const vid = matchMedia("(min-width: 1500px)");
+  function bredde() { if (el) { el.classList.toggle("vid", vid.matches); el.firstElementChild.setAttribute("preserveAspectRatio", "xMidYMax " + (vid.matches ? "meet" : "slice")); } }
+  vid.addEventListener("change", bredde);
   // Ute av syne: stopp animasjonene, så iPaden slipper å tegne dem.
   function maal() { if (el) el.classList.toggle("ute", scrollY > el.offsetHeight || document.hidden); }
   addEventListener("scroll", maal, { passive: true });

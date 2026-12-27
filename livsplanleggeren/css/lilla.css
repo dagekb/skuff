@@ -164,6 +164,8 @@ html:not(.scene-stor) .sc-vandrer, html:not(.scene-stor) .sc-flagg, html:not(.sc
 @keyframes sc-regn { to { transform: translate(-70px, 480px); } }
 @media (min-width: 700px) { html.scene-stor .lpl-scene { height: 430px; } html.scene-stor .lpl-scene svg { height: 410px; } }
 @media (min-width: 1000px) { html.scene-stor .lpl-scene { height: 440px; } html.scene-stor .lpl-scene svg { bottom: 18px; } }
+.sc-side { display: none; } .lpl-scene.vid .sc-side { display: block; }
+@media (min-width: 1500px) { html.scene-stor .lpl-scene { height: 470px; } html.scene-stor .lpl-scene svg { height: 500px; } }
 @media (min-width: 1100px) { .tilbake { display: none !important; } }      /* lenken står i menyen til venstre */
 @media print { .lpl-scene { display: none; } }
 

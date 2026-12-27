@@ -194,6 +194,17 @@ function kurve(verdier, b = 220, h = 46) {
 
 /* ---------------- Fanen ---------------- */
 
+// Hvilke kort som står i hver spalte. Jo bredere skjerm, jo flere spalter, så hele bredden brukes
+const SPALTER = {
+  3: ["dagen sjekk rutiner kveld vann sovnvann bevegelse rekker hode", "reise husk uken mal matpenger", "overlev topp frem vaer sovn"],
+  4: ["dagen sjekk rutiner kveld vann sovnvann rekker", "reise husk uken mal", "overlev topp frem sovn hode", "vaer matpenger bevegelse"],
+  5: ["dagen sjekk rutiner kveld vann hode", "reise husk uken rekker", "overlev topp frem bevegelse", "vaer matpenger", "sovn sovnvann mal"]
+};
+const BREDDER = [matchMedia("(min-width: 1700px)"), matchMedia("(min-width: 2300px)")];
+function antallSpalter() { return 3 + BREDDER.filter(m => m.matches).length; }
+function spalter(n, kort) { return SPALTER[n].map(s => `<div class="db-kol">${s.split(" ").map(id => kort[id]).join("")}</div>`).join(""); }
+BREDDER.forEach(m => m.addEventListener("change", () => { if (document.querySelector("#app .db")) render(); }));
+
 function visDashbord() {
   const plan = lagPlan(), dg = plan.dager[0], idag = dg.iso;
   tegnetDato = idag;
@@ -201,17 +212,24 @@ function visDashbord() {
   // inne i et glasskort; CSS-en i .db gjør dem gjennomsiktige.
   const k = (id, html) => html && html.trim() ? `<section class="db-kort dbk-${id}">${html}</section>` : "";
   const f = (navn, ...a) => typeof window[navn] === "function" ? window[navn](...a) : "";
-  // Tre spalter på liggende iPad og PC. På smalere skjermer er spaltene «usynlige»
+  // Tre spalter på liggende iPad, fire og fem på brede PC-skjermer. På smalere skjermer er spaltene «usynlige»
   // (display: contents), og kortene ordnes med CSS order.
   poeng = poengPerDag();
   sceneTall = snittAndel(dagensTall(dg)) || 0;
-  return `<div class="db">
+  const kort = {
+    dagen: k("dagen", dbDagen(dg, plan)), sjekk: (f("sjekklisteKort") || []).map(h => k("sjekk", h)).join(""),
+    rutiner: k("rutiner", state.rutiner.length ? "" : f("rutineKort", dg)), kveld: k("kveld", f("kveldKort", plan)),
+    vann: k("vann", dbVann(idag)), sovnvann: k("sovnvann", dbSovnVann()), bevegelse: k("bevegelse", dbBevegelse(idag)),
+    rekker: k("rekker", dbRekker()), hode: k("hode", dbHode()), reise: k("reise", f("reiseKort")), husk: k("husk", f("paminnelseKort", plan)),
+    uken: k("uken", dbUken(plan)), mal: k("mal", dbMal()), matpenger: k("matpenger", dbMatPenger(dg)), overlev: k("overlev", f("overleveringKort")),
+    topp: k("topp", dbSlik(dg)), frem: k("frem", dbFremdrift(dg)), vaer: k("vaer", vaer.status === "ingen" ? stedKort() : vaerKort()), sovn: k("sovn", dbSovn(idag))
+  };
+  const antall = antallSpalter();
+  return `<div class="db sp${antall}">
     ${dbHelt(dg)}
     ${k("vaner", dbVaner(dg))}
     ${dbUke7(dg)}
-    <div class="db-kol">${k("dagen", dbDagen(dg, plan))}${(f("sjekklisteKort") || []).map(h => k("sjekk", h)).join("")}${k("rutiner", state.rutiner.length ? "" : f("rutineKort", dg))}${k("kveld", f("kveldKort", plan))}${k("vann", dbVann(idag))}${k("sovnvann", dbSovnVann())}${k("bevegelse", dbBevegelse(idag))}${k("rekker", dbRekker())}${k("hode", dbHode())}</div>
-    <div class="db-kol">${k("reise", f("reiseKort"))}${k("husk", f("paminnelseKort", plan))}${k("uken", dbUken(plan))}${k("mal", dbMal())}${k("matpenger", dbMatPenger(dg))}</div>
-    <div class="db-kol">${k("overlev", f("overleveringKort"))}${k("topp", dbSlik(dg))}${k("frem", dbFremdrift(dg))}${k("vaer", vaer.status === "ingen" ? stedKort() : vaerKort())}${k("sovn", dbSovn(idag))}</div>
+    ${spalter(antall, kort)}
     ${k("aar", dbAar())}
     ${dbBunn()}
   </div>`;

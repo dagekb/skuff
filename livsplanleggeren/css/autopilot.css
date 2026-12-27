@@ -244,7 +244,7 @@
 .ap-bunn { display: flex; gap: 10px; margin-bottom: 14px; } .ap-bunn .knapp { min-height: 50px; } .ap-bunn .primar { flex: 1; }
 
 /* ---------------- Overlevering ---------------- */
-.ov-stor { margin: 0 0 6px !important; font-size: 2.4rem; }
+.ov-stor { max-width: none !important; margin: 0 0 6px !important; font-size: 2.4rem; }
 .ov-stripe { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px 0; margin: 6px 0 8px; text-align: center; }
 .ov-stripe small { color: var(--muted); font-size: .72rem; text-transform: uppercase; }
 .ov-stripe span { display: grid; place-items: center; min-height: 34px; font-size: .88rem; font-weight: 600; }

@@ -301,7 +301,7 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   `state.rekker=[{id,navn,ikon,start,best}]` («dager uten …», medaljer 1/3/7/14/30/…), `innst.vannMaal`, `innst.ukensVane`;
   vaskes ved å pakke inn `migrer`, holdes 400 dager. Tipsene er enkle regler i nettleseren (ingen KI/API-nøkkel).
   Toppen (`dbHelt`) er hilsenen og verktøylinjen rett på landskapet. Så kommer «Dagens vaner» (`dbVaner`): vaner og dagens rutiner som fargede kort. Et trykk krysser av vanen, eller neste
-  steg i rutinen. Ukestripen (`dbUke7`) og «Året i prikker» (`dbAar`) går over hele bredden, og resten står i tre spalter (`.db-kol`) fra 1000 px. Under det er spaltene `display: contents` og kortene ordnes med `order`.
+  steg i rutinen. Ukestripen (`dbUke7`) og «Året i prikker» (`dbAar`) går over hele bredden, og resten står i tre spalter (`.db-kol`) fra 1000 px. Hele bredden brukes på PC (eieren ba om det 27. desember 2026): fire spalter fra 1700 px og fem fra 2300 (`SPALTER` og `antallSpalter()`), og de andre fanene får flere spalter fra 1500 px (`stil.css`). Fra 1500 px fortsetter landskapet speilvendt på sidene (`.sc-side`), så fjelltoppen alltid vises. Under det er spaltene `display: contents` og kortene ordnes med `order`.
   Poeng, nivå og dager på rad regnes ut av det som er krysset av (`poengPerDag()`: 10 for vane, oppgave, vannmål og skrittmål, 5 for et steg i en rutine og for humøret) og lagres ikke.
   `innst.aarsord` = { aar, ord } er årets ord, som også vises i menyen (localStorage `lpl_ord`, slettes ved utlogging). `innst.ukensVane` brukes ikke lenger.
   Apple Watch: en iPhone-snarvei åpner `/livsplanleggeren/?helse&sovn=…&skritt=…&trening=…&kcal=…&puls=…&legg=HH:MM&opp=HH:MM`

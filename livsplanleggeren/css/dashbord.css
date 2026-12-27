@@ -311,7 +311,7 @@ html.scene-stor .tilbake { min-height: 44px; display: inline-flex; align-items: 
 }
 /* Liggende iPad og PC: tre spalter som fylles hver for seg */
 @media (min-width: 1000px) {
-  html.scene-stor main { padding: 0 18px 40px 14px; max-width: 1320px; }
+  html.scene-stor main { padding: 0 18px 40px 14px; max-width: none; }
   html.scene-stor .topp { top: 18px; right: 18px; }
   .db { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
   .db-helt, .dbk-vaner, .db-uke7, .dbk-aar { grid-column: 1 / -1; }
@@ -333,6 +333,21 @@ html.scene-stor .tilbake { min-height: 44px; display: inline-flex; align-items: 
   .db .vk-dager li { grid-template-columns: 66px 26px 44px minmax(0, 1fr); gap: 4px; }
   .db-figur { flex-basis: 104px; width: 104px; }
   .db-fremdrift { gap: 12px; }
+}
+/* Brede PC-skjermer: hele bredden brukes, med fire eller fem spalter (antallSpalter() i dashbord.js) */
+@media (min-width: 1500px) {
+  .dv-kort.ant5 { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; } .dv-kort.ant6 { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; }
+  .dv-kort.ant9 { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)) !important; }
+  html.scene-stor main { padding-right: 24px; padding-left: 18px; }
+  html.scene-stor .topp { right: 24px; }
+}
+@media (min-width: 1500px) and (min-height: 861px) { .db-helt { min-height: 400px; } }
+@media (min-width: 1700px) {
+  .db { gap: 16px; }
+  .db.sp4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .db.sp5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .db-kol { gap: 16px; }
+  .db-aar i { aspect-ratio: auto; height: 24px; width: 24px; justify-self: center; }
 }
 @media (min-width: 1000px) and (max-width: 1250px) {
   .db { gap: 12px; }
