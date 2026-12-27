@@ -27,7 +27,7 @@ function kart(k) {
 
 /* ---------- Tale ---------- */
 const kanSnakke = "speechSynthesis" in window;
-function si(t, alltid) { if (!kanSnakke || !alltid && !(window.STEMME && STEMME.paa())) return; try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t), v = speechSynthesis.getVoices().find(x => /^(nb|no)/i.test(x.lang)); u.lang = "nb-NO"; u.rate = .92; if (v) u.voice = v; speechSynthesis.speak(u); } catch (e) {} }
+function si(t, alltid) { if (!kanSnakke || !alltid && !(window.STEMME && STEMME.paa())) return; try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); STEMME.gi(u, "nb"); u.rate = .92; speechSynthesis.speak(u); } catch (e) {} }
 
 /* ---------- Forsiden ---------- */
 const stjerner = n => `<span class="stj" aria-label="${n} av 3 stjerner">${[1, 2, 3].map(i => `<i class="${i <= n ? "paa" : ""}">★</i>`).join("")}</span>`;
