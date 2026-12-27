@@ -22,7 +22,10 @@ if gjor in ("tomt", "hopp"):  # tomt: hvor stor del av hver av sidene som er tom
             b = Image.open(glob.glob(f"{d}/{n}-*.pgm")[0]); w, h = b.size; topp, bunn = int(h * .075), int(h * .925)
             rader = [y for y in range(topp, bunn) if min(b.crop((int(w * .07), y, int(w * .93), y + 1)).tobytes()) < 225]
             ut[n] = 1 - ((rader[-1] if rader else topp) - topp) / (bunn - topp)
-    print(json.dumps({forst[int(n)]: x for n, x in ut.items()} if gjor == "hopp" else ut)); sys.exit()
+    if gjor == "hopp":  # står overskriften helt alene på siden, har oppgavene også hoppet
+        alene = {m[1] for x in tekst if len(x) == 2 and (m := re.match(r"Oppgaver til (\d+[A-Z])$", x[1]))}
+        ut = {**{forst[int(n)]: x for n, x in ut.items()}, **{k: 1 for k in alene}}
+    print(json.dumps(ut)); sys.exit()
 r = PdfReader(fil)
 side = {k: r.get_destination_page_number(d) + 1 for k, d in r.named_destinations.items()}
 side = {k.lstrip("/"): v for k, v in side.items()}
