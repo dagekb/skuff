@@ -365,7 +365,7 @@ const LESER = (() => {
   /* ---------- lese høyt, og bla når stemmen kommer til neste side ---------- */
   const LESES = "p,li,h2,h3,h4,h5,figcaption,td,th,dt,dd"; let taler = null;
   function tekstTale(t, ferdig) { const en = false, u = new SpeechSynthesisUtterance(t.replace(/\u00ad/g, "").replace(/−/g, " minus ").replace(/·/g, " ganger ")); return stemme(u, en, ferdig); }
-  function stemme(u, en, ferdig) { u.lang = en ? "en-GB" : "nb-NO"; const s = speechSynthesis.getVoices().find(x => en ? /^en[-_]GB/i.test(x.lang) : /^(nb|no)/i.test(x.lang)); if (s) u.voice = s; u.rate = .92; u.onend = ferdig; u.onerror = () => stoppTale(); speechSynthesis.speak(u); }
+  function stemme(u, en, ferdig) { STEMME.gi(u, en ? "en" : "nb"); u.rate = .92; u.onend = ferdig; u.onerror = () => stoppTale(); speechSynthesis.speak(u); }
   function lesHoyt() {
     if (taler) return stoppTale(); const kap = S.naa, s = S.her, d = delMed(kap, s.k), l0 = strom(d).ledd[MERKER.leddVed(strom(d), s.a)], sted = l0 && (l0.n.nodeType === 3 ? l0.n.parentElement : l0.n), iOppg = sted && !!sted.closest(".b-oppgaver");
     const l = [...kap.flyt.querySelectorAll(LESES)].filter(e => !e.closest("svg,.simb,.omer,.slutt") && (iOppg || !e.closest(".b-oppgaver")) && !e.querySelector(LESES) && e.textContent.trim()); let i = l.findIndex(e => e === sted || e.contains(sted) || sted && sted.compareDocumentPosition(e) & 4); if (i < 0) return beskjed("Det er ikke noe mer å lese høyt i dette kapitlet.");
