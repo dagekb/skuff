@@ -553,11 +553,17 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   moped), egne tegninger og egne baner. Ikke hent baner, figurer, navn eller lyder fra det gamle spillet.
 - `motor.js` er fysikken: faste steg på 2 ms med bare + - * / og kvadratrot, så en tur er helt gitt av knappetrykkene. Ikke bruk `Math.sin`, `Math.random` eller klokka der, for da kan
   samme tur gi ulikt svar i to nettlesere. Rekorder, maskinens turer og lenker til venner er knappetrykkene som tekst (`pakk`/`pakkUt`), og tiden regnes ut på nytt når en lenke åpnes.
-- `baner.js` er de tolv banene, lettest først. `turer.js` er maskinens tur på hver bane og lages av `node spill/fjellposten/lag/bot.js`, som også beviser at banen lar seg fullføre.
-  Endres fysikken eller en bane: øk `VERSJON` i `motor.js` (nullstiller rekorder og gamle lenker), kjør boten og testene. Medaljene regnes ut fra maskinens tid (gull 1,5 ganger, sølv 2,2).
-- `tegn.js` tegner alt på et lerret, `spill.js` er siden. Øk `?v=` i `index.html` når filene endres. Ingen tjener: en utfordring er en lenke med hele turen etter `#`.
-- localStorage `skuff-fjell-v1` (navn, valg, rekorder og venners turer). Ingen mynter.
-- `node spill/fjellposten/test.js` prøver alt. `motor` virker uten noe mer, og `tur` kjører alle banene gjennom selve siden og krever samme tid på hundredelen.
+- 26. desember ba eieren om styring mer lik sjangeren, litt roligere fart, minst 100 baner i flere vanskelighetsgrader og et lite minikart. Len er korte vipp, og holdes knappen, kommer
+  det nye vipp. Bakbremsen biter hardt. Brev kan ha en pil (`opp`, `ned`, `venstre`, `hoyre`) som snur tyngden, så taket eller veggen blir vei.
+- De 104 banene står i seks grupper (`ny`, `lett`, `middels`, `vanskelig`, `ekspert`, `mester`). `baner.js` er laget og skal ikke rettes for hånd: rett `lag/bane-liste.js` (banene) eller `lag/bane-hode.js`
+  (ordene banene skrives med, forklart øverst der), og kjør `node spill/fjellposten/lag/bygg.js`. Id-ene er faste, for rekordene ligger på dem.
+- `turer.js` er maskinens tur på hver bane og lages av `node spill/fjellposten/lag/bot.js [bane …]`, som også beviser at banen lar seg fullføre. `--kjapp` gjør ett søk per bane, `--bredde n` leter bredere og
+  `--prov` lagrer ikke. Turer som fortsatt virker og er raskere, beholdes. En bane uten tur krasjer når den åpnes. Finner ikke boten veien, kan banen få `spor`. Etter en sopp trengs det omtrent 20 meter før neste brev.
+- Endres fysikken eller en bane som er publisert: øk `VERSJON` i `motor.js` (nullstiller rekorder og gamle lenker), kjør boten og testene. Medaljene regnes ut fra maskinens tid (gull 1,5 ganger, sølv 2,2).
+- `lag/ark.js <gruppe …>` tegner alle banene i en gruppe på ett bilde i mappen man står i (skal ikke i git), og `lag/vansk.js` måler hvor mye en bane tilgir.
+- `tegn.js` tegner alt på et lerret, også minikartet under pauseknappen. `spill.js` er siden. Øk `?v=` i `index.html` når filene endres. Ingen tjener: en utfordring er en lenke med hele turen etter `#`.
+- localStorage `skuff-fjell-v1` (navn, valg, gruppe, rekorder og venners turer). Ingen mynter.
+- `node spill/fjellposten/test.js` prøver alt. `motor` og `fysikk` virker uten noe mer, og `tur` (en prøve per gruppe, f.eks. `tur-lett`) kjører alle banene gjennom selve siden og krever samme tid på hundredelen.
 
 ## Barnas side (skuff.no/barn/)
 - Barnets eget sted på iPaden (eieren ba om lærespill med belønning og mer struktur 22. desember 2026): Hjem, Min dag, Klokka, Netter og
