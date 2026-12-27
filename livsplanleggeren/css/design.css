@@ -1,0 +1,203 @@
+/* ============================================================
+   Designene til Livsplanleggeren, Matplan og Pengeplan
+
+   Lastes etter lilla.css, som har fargene til «Fjell» (standard).
+   Valget settes som data-design på <html> av js/lilla.js, og gjelder
+   sammen med lyset (data-lys og data-tema). Et design er bare farger
+   og litt form her; bildet øverst tegnes av js/scene.js.
+
+     kyst      sjøgrønt, seilbåt og fyr
+     hage      grønt, et tre som vokser
+     nordlys   lilla
+     papir     krem, som en planlegger av papir (uten bilde)
+     rolig     hvitt og grått, én farge (uten bilde)
+
+   --b1–4 er bakgrunnen i lyst, --n1–4 bakgrunnen om natten.
+   ============================================================ */
+
+/* ---------------- Felles for alle unntatt Fjell ---------------- */
+:root.lilla.lilla[data-design]:not([data-design="fjell"]) {
+  --line: rgba(var(--ov), .14); --kant: rgba(var(--ov), .14); --linje: rgba(var(--ov), .1);
+  --accent-lys: rgba(var(--ov), .1); --borte-lys: rgba(var(--ov), .1); --flate2: rgba(var(--ov), .1); --gronn-lys: rgba(var(--ov), .09);
+  --tekst: var(--fg); --tekst-svak: var(--muted);
+  --db-idag-bg: rgba(var(--ov), .14); --db-tips: rgba(var(--ov), .09); --db-sterk: var(--fg);
+  --db-u7-fyll: var(--db-maaler); --db-u7-spor: rgba(var(--ov), .18); --db-u7-hull: var(--db-hull); --db-u7-idag: var(--db-grad); --db-u7-idag-tekst: var(--db-grad-tekst);
+}
+html.lilla[data-design]:not([data-design="fjell"]) #toast { background: var(--db-maaler); color: var(--toast, #fff); }
+html.lilla[data-design]:not([data-design="fjell"]) button.fane.aktiv { background: var(--db-grad); color: var(--db-grad-tekst); }
+:root[data-design]:not([data-design="fjell"]) .dv-seg button[aria-pressed="true"] { background: var(--db-hull); color: var(--fg); }
+:root[data-design]:not([data-design="fjell"])[data-tema="mork"] .dv-seg button[aria-pressed="true"] { background: var(--db-grad); color: var(--db-grad-tekst); }
+
+:root.lilla.lilla[data-design]:not([data-design="fjell"]) .lpl-meny { --m-bg: var(--glass); --m-linje: var(--glass-kant); --m-tekst: var(--muted); --m-aktiv: var(--fg); --m-topp: var(--fg); }
+:root.lilla.lilla[data-design]:not([data-design="fjell"])[data-tema="lys"] .lpl-meny { --m-aktiv-lys: rgba(255,255,255,.95); }
+:root.lilla.lilla[data-design]:not([data-design="fjell"])[data-tema="mork"] .lpl-meny { --m-aktiv-lys: rgba(255,255,255,.17); }
+:root.lilla.lilla[data-design]:not([data-design="fjell"])[data-tema="lys"] :is(.lpl-laas, .lpl-port) {
+  --l-bg: var(--b1); --l-kort: #fff; --l-fg: var(--fg); --l-muted: var(--muted); --l-line: rgba(var(--ov), .18); --l-aksent: var(--db-maaler); --l-paa: #fff; --l-prikk: rgba(var(--ov), .3);
+  --k-bg: var(--b1); --k-kort: #fff; --k-fg: var(--fg); --k-muted: var(--muted); --k-line: rgba(var(--ov), .18); --k-felt: var(--b1); --k-aksent: var(--db-maaler); --k-lys: rgba(var(--ov), .1); --k-paa: #fff; }
+:root.lilla.lilla[data-design]:not([data-design="fjell"])[data-tema="mork"] :is(.lpl-laas, .lpl-port) {
+  --l-bg: var(--n1); --l-kort: var(--db-hull); --l-fg: var(--fg); --l-muted: var(--muted); --l-aksent: var(--db-maaler); --l-paa: var(--n1); --l-prikk: rgba(255,255,255,.35);
+  --k-bg: var(--n1); --k-kort: var(--db-hull); --k-fg: var(--fg); --k-muted: var(--muted); --k-felt: var(--n1); --k-aksent: var(--db-maaler); --k-lys: rgba(255,255,255,.12); --k-paa: var(--n1); }
+
+html.lilla[data-design]:not([data-design="fjell"])[data-tema="mork"] { background: var(--n1); }
+html.lilla[data-design]:not([data-design="fjell"])[data-tema="mork"] body::before { background:
+  radial-gradient(60% 45% at 8% 30%, var(--n3), transparent 70%),
+  radial-gradient(55% 45% at 100% 45%, var(--n4), transparent 70%),
+  linear-gradient(170deg, var(--n1), var(--n2) 55%, var(--n1)); }
+html.lilla[data-design]:not([data-design="fjell"])[data-tema="mork"] select option { background: var(--db-hull); color: var(--fg); }
+
+/* ---------------- Kyst ---------------- */
+:root.lilla.lilla[data-design="kyst"][data-tema="lys"] {
+  --b1: #e4f1f3; --b2: #bfe1ea; --b3: #fde2cf; --b4: #cfebe0; --ov: 20,84,102;
+  --fg: #12343f; --muted: #466470; --accent: #0c6676; --gronn: #12505f; --gronn-mork: #1c6b58; --regn: #1f6a9c;
+  --db-grad: #114a59; --db-maaler: #114a59; --db-tid: #0c6676; --db-glider: linear-gradient(90deg, #7cc6d3, #14687b);
+  --h1: #d7e8eb; --h2: #b2d8df; --h3: #82c0cb; --h4: #459bad; --h5: #f0906f;
+}
+:root.lilla.lilla[data-design="kyst"][data-lys="morgen"] { --b1: #eaf1f1; --b3: #fddccb; }
+:root.lilla.lilla[data-design="kyst"][data-lys="kveld"] { --b1: #f6eae3; --b2: #c9d9ea; --b3: #ffd0ad; --b4: #f6d3cc; }
+:root.lilla.lilla[data-design="kyst"][data-tema="mork"] {
+  --n1: #082330; --n2: #103a4d; --n3: rgba(38,120,140,.45); --n4: rgba(40,100,160,.36);
+  --fg: #ebf9fd; --muted: #a9cbd6; --accent: #93e2ec; --gronn: #2a7f92; --glass: rgba(16,58,78,.8);
+  --db-kort: linear-gradient(160deg, rgba(76,156,178,.27), rgba(28,86,108,.3)); --db-hull: #14455a; --db-grad: #ebf9fd; --db-grad-tekst: #0a2b3a; --db-maaler: #93e2ec; --toast: #082330;
+  --db-glider: linear-gradient(90deg, #6fd3e6, #a8f0dd); --h1: #235468; --h2: #34788f; --h3: #55a3b8; --h4: #8fd3dc; --h5: #ffb79b;
+}
+:root.lilla[data-design="kyst"] { --k1: 244,146,124; --k2: 243,202,108; --k3: 116,198,178; --k4: 112,184,228; --k5: 150,172,232; --k6: 246,174,164; --k-tekst: #12343f; }
+
+/* ---------------- Hage ---------------- */
+:root.lilla.lilla[data-design="hage"][data-tema="lys"] {
+  --b1: #eff5e6; --b2: #d5ebca; --b3: #fde8c2; --b4: #f8dcd8; --ov: 52,88,48;
+  --fg: #24362a; --muted: #536552; --accent: #35693d; --gronn: #2f5a3a; --gronn-mork: #2f6b3c;
+  --db-grad: #2d5237; --db-maaler: #2d5237; --db-tid: #35693d; --db-glider: linear-gradient(90deg, #a9d08f, #3f7d4a);
+  --h1: #dfe9d5; --h2: #c0d9ad; --h3: #98c286; --h4: #69a363; --h5: #f0a070;
+}
+:root.lilla.lilla[data-design="hage"][data-lys="morgen"] { --b1: #f4f5e8; --b3: #fde0cd; }
+:root.lilla.lilla[data-design="hage"][data-lys="kveld"] { --b1: #f7eedf; --b2: #e6dcc0; --b3: #ffd4ae; --b4: #eed6e2; }
+:root.lilla.lilla[data-design="hage"][data-tema="mork"] {
+  --n1: #11241b; --n2: #1c3b2a; --n3: rgba(70,130,80,.4); --n4: rgba(40,110,110,.34);
+  --fg: #f1faed; --muted: #b6cdb5; --accent: #b9e8a8; --gronn: #4a8a58; --glass: rgba(27,58,41,.82);
+  --db-kort: linear-gradient(160deg, rgba(104,160,110,.25), rgba(44,90,62,.3)); --db-hull: #234a35; --db-grad: #f1faed; --db-grad-tekst: #17301f; --db-maaler: #b9e8a8; --toast: #11241b;
+  --db-glider: linear-gradient(90deg, #8fd68f, #e6e58c); --h1: #2f5540; --h2: #4a7d58; --h3: #6fa676; --h4: #a6d49a; --h5: #ffc08a;
+}
+:root.lilla[data-design="hage"] { --k1: 240,150,140; --k2: 244,204,104; --k3: 140,198,130; --k4: 138,190,222; --k5: 188,166,226; --k6: 240,170,190; --k-tekst: #24362a; }
+
+/* ---------------- Nordlys ---------------- */
+:root.lilla.lilla[data-design="nordlys"][data-tema="lys"] {
+  --b1: #efe9fb; --b2: #d9ccf6; --b3: #fbd6e8; --b4: #d2efe6; --ov: 84,56,150;
+  --fg: #2c2150; --muted: #62568a; --accent: #6440b4; --gronn: #4c3190; --gronn-mork: #2f6f5c;
+  --db-grad: #46308a; --db-maaler: #46308a; --db-tid: #6440b4; --db-glider: linear-gradient(90deg, #b79ff0, #6b46c0);
+  --h1: #e5ddf5; --h2: #cdbcef; --h3: #b096e4; --h4: #8f6bd4; --h5: #ee82b6;
+}
+:root.lilla.lilla[data-design="nordlys"][data-lys="kveld"] { --b1: #f6e4f0; --b2: #cfbdf2; --b3: #ffc9c4; --b4: #f1d0ee; }
+:root.lilla.lilla[data-design="nordlys"][data-tema="mork"] {
+  --n1: #1a1138; --n2: #2c1c58; --n3: rgba(150,80,220,.38); --n4: rgba(50,170,140,.24);
+  --fg: #f5efff; --muted: #c3b5e4; --accent: #d5c1ff; --gronn: #7c5cd6; --glass: rgba(48,33,92,.8);
+  --db-kort: linear-gradient(160deg, rgba(146,106,224,.26), rgba(70,46,140,.3)); --db-hull: #35245f; --db-grad: linear-gradient(135deg, #cdbbff, #f6a6c9); --db-grad-tekst: #24163f; --db-maaler: #d5c1ff; --toast: #1a1138;
+  --db-glider: linear-gradient(90deg, #7ff0c8, #c9b6ff, #f6a6c9); --h1: #4f3f86; --h2: #7a5fc0; --h3: #a488ea; --h4: #d29be6; --h5: #7ff0c8;
+}
+:root.lilla[data-design="nordlys"] { --k1: 246,150,190; --k2: 246,196,140; --k3: 126,208,176; --k4: 142,168,242; --k5: 180,150,242; --k6: 226,150,222; --k-tekst: #2c2150; }
+
+/* ---------------- Papir ---------------- */
+:root.lilla.lilla[data-design="papir"][data-tema="lys"] {
+  --b1: #f4ecdd; --b2: #f4ecdd; --b3: #f4ecdd; --b4: #f4ecdd; --ov: 96,68,36;
+  --fg: #33291f; --muted: #6b5c4c; --accent: #97461f; --accent-lys: rgba(151,70,31,.1); --gronn: #4a3a2a; --gronn-mork: #4c6b3c; --card: #fffdf8; --kort: #fffdf8; --bg: #fffaf0; --flate: #fbf5e9;
+  --glass: #fffdf8; --glass-kant: rgba(96,68,36,.2); --db-kort: #fffdf8; --db-kort-kant: rgba(96,68,36,.17); --db-skygge: 0 1px 0 rgba(96,68,36,.12), 0 3px 9px rgba(96,68,36,.09); --skygge: var(--db-skygge); --radius: 6px;
+  --db-grad: #43331f; --db-maaler: #43331f; --db-tid: #97461f; --db-glider: linear-gradient(90deg, #e0b483, #b0562a);
+  --h1: #ebe1cf; --h2: #e6cda3; --h3: #dbb076; --h4: #c98650; --h5: #b0503a;
+}
+:root.lilla.lilla[data-design="papir"][data-lys="kveld"] { --b1: #f3e2cb; }
+:root.lilla.lilla[data-design="papir"][data-lys="dag"] { --b1: #f6f0e4; }
+:root.lilla.lilla[data-design="papir"][data-tema="mork"] {
+  --n1: #211b15; --n2: #2a231b; --n3: transparent; --n4: transparent;
+  --fg: #f7eddd; --muted: #cbbaa2; --accent: #f1c28d; --gronn: #8a6a44; --glass: #352c22; --glass-kant: rgba(255,240,215,.16);
+  --db-kort: #30281f; --db-kort-kant: rgba(255,240,215,.14); --db-skygge: 0 2px 8px rgba(0,0,0,.25); --skygge: var(--db-skygge); --radius: 6px; --db-hull: #3b3126; --db-grad: #f7eddd; --db-grad-tekst: #2b2118; --db-maaler: #f1c28d; --toast: #211b15;
+  --db-glider: linear-gradient(90deg, #d8a06a, #f3d3a6); --h1: #4b3f31; --h2: #7a6146; --h3: #a98256; --h4: #d9a766; --h5: #ee8f6b;
+}
+:root.lilla[data-design="papir"] { --k1: 233,160,134; --k2: 238,203,122; --k3: 172,196,142; --k4: 154,186,208; --k5: 190,172,208; --k6: 228,172,178; --k-tekst: #33291f; }
+/* Prikket papir og små hjørner */
+html.lilla[data-design="papir"][data-tema="lys"] body::before { background: radial-gradient(circle, rgba(120,90,50,.24) 1px, transparent 1.4px) 0 0 / 22px 22px, var(--b1); }
+html.lilla[data-design="papir"][data-tema="mork"] body::before { background: radial-gradient(circle, rgba(255,235,205,.13) 1px, transparent 1.4px) 0 0 / 22px 22px, var(--n1); }
+html[data-design="papir"] :is(.kort, .db-kort, .lpl-meny, .dag, .flis) { border-radius: 8px; }
+html[data-design="papir"] .dv { border-radius: 4px; box-shadow: 0 2px 5px rgba(80,55,25,.13); } html[data-design="papir"] .dv-ikon { border-radius: 50%; }
+html[data-design="papir"] :is(.db-linje, .db-ukedag, .db-tips, .db-u7, .knapp, .db-hendelse) { border-radius: 5px; }
+html[data-design="papir"] .db-hilsen { font-style: italic; font-weight: 450; }
+html[data-design="papir"] .db-tittel { font-style: italic; }
+/* En strimmel teip over vaner, og en rød marg på dagen */
+html[data-design="papir"] .dbk-vaner::before { content: ""; position: absolute; top: -11px; left: 50%; width: 118px; height: 24px; margin-left: -59px; background: rgba(233,190,120,.62); transform: rotate(-1.5deg); clip-path: polygon(0 0, 3% 20%, 0 40%, 3% 60%, 0 80%, 3% 100%, 97% 100%, 100% 80%, 97% 60%, 100% 40%, 97% 20%, 100% 0); }
+html[data-design="papir"] .dbk-dagen { background-image: linear-gradient(90deg, transparent 9px, rgba(200,80,60,.45) 9px, rgba(200,80,60,.45) 10px, transparent 10px); background-color: var(--db-kort); padding-left: 22px; }
+
+/* ---------------- Rolig ---------------- */
+:root.lilla.lilla[data-design="rolig"] { --serif: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+:root.lilla.lilla[data-design="rolig"][data-tema="lys"] {
+  --b1: #f4f5f7; --ov: 30,36,50;
+  --fg: #1b1d22; --muted: #5d626d; --accent: #2a55c4; --accent-lys: rgba(42,85,196,.09); --gronn: #22252c; --gronn-mork: #2f7048; --card: #fff; --kort: #fff; --bg: #fff; --flate: #f7f8fa;
+  --glass: #fff; --glass-kant: rgba(30,36,50,.1); --db-kort: #fff; --db-kort-kant: rgba(30,36,50,.09); --db-skygge: none; --skygge: none; --radius: 14px;
+  --db-grad: #22252c; --db-maaler: #22252c; --db-tid: #2a55c4; --db-glider: linear-gradient(90deg, #8fa9ea, #2a55c4);
+  --c-oppg: #2a55c4; --c-rutine: #5f82dc; --c-vane: #92abea; --c-bev: #5d626d; --c-vann: #a4a9b5;
+  --h1: #e7e9ee; --h2: #cbd6f3; --h3: #9fb4ea; --h4: #6c8ade; --h5: #2a55c4;
+}
+:root.lilla.lilla[data-design="rolig"][data-lys="morgen"] { --b1: #f7f5f3; } :root.lilla.lilla[data-design="rolig"][data-lys="kveld"] { --b1: #f5f1ec; }
+:root.lilla.lilla[data-design="rolig"][data-tema="mork"] {
+  --n1: #121316; --n2: #121316; --n3: transparent; --n4: transparent;
+  --fg: #f3f4f6; --muted: #a9adb7; --accent: #a3bbff; --gronn: #4a63b4; --glass: #1f2126; --glass-kant: rgba(255,255,255,.1);
+  --db-kort: #1c1e22; --db-kort-kant: rgba(255,255,255,.08); --db-skygge: none; --skygge: none; --radius: 14px; --db-hull: #2a2d33; --db-grad: #f3f4f6; --db-grad-tekst: #17181b; --db-maaler: #a3bbff; --toast: #121316;
+  --c-oppg: #a3bbff; --c-rutine: #7d98ea; --c-vane: #5f7bd0; --c-bev: #a9adb7; --c-vann: #7b808c;
+  --db-glider: linear-gradient(90deg, #5f7bd0, #a3bbff); --h1: #32353d; --h2: #44568e; --h3: #5f7bd0; --h4: #86a1f0; --h5: #c4d3ff;
+}
+:root.lilla[data-design="rolig"] { --k1: 164,186,242; --k2: 164,186,242; --k3: 164,186,242; --k4: 164,186,242; --k5: 164,186,242; --k6: 164,186,242; --k-tekst: #1b1d22; }
+html.lilla[data-design="rolig"][data-tema="lys"] body::before { background: var(--b1); }
+html.lilla[data-design="rolig"][data-tema="mork"] body::before { background: var(--n1); }
+html[data-design="rolig"] :is(.kort, .db-kort, .lpl-meny) { border-radius: 16px; }
+html[data-design="rolig"] .dv { border-radius: 14px; } html[data-design="rolig"] .dv:not(.gjort) { background: rgba(var(--ov), .04); border-color: rgba(var(--ov), .12); }
+html[data-design="rolig"] .dv.gjort { background: rgb(var(--k)); box-shadow: none; }
+html[data-design="rolig"] .db-pille { box-shadow: none; }
+html[data-design="rolig"] :is(.db-hilsen, .db-tittel, .dv b, h1, .fanetittel) { font-weight: 650; }
+html[data-design="rolig"] .db-hilsen { font-weight: 700; letter-spacing: -.035em; }
+
+/* ---------------- Uten bilde: lavere topp, og en strek som viser hvor langt dagen er kommet ---------------- */
+html:is([data-design="papir"], [data-design="rolig"]) .lpl-scene { display: none; }
+html.scene-stor:is([data-design="papir"], [data-design="rolig"]) .db-helt { min-height: 0; padding-bottom: 6px; flex-wrap: wrap; }
+.db-frem { display: none; }
+html:is([data-design="papir"], [data-design="rolig"]) .db-frem { display: block; flex: 1 0 100%; height: 10px; border-radius: 999px; background: rgba(var(--ov), .12); overflow: hidden; }
+.db-frem i { display: block; height: 100%; border-radius: inherit; background: var(--db-glider); }
+
+/* ---------------- Bildene (js/scene.js) ---------------- */
+/* På telefon ligger knappene nederst i bildet. Båten og treet står lavt, så bildet flyttes opp så de synes. */
+@media (max-width: 699px) {
+  html.scene-stor[data-design="kyst"] .lpl-scene { background: var(--sjo3); } html.scene-stor[data-design="hage"] .lpl-scene { background: var(--eng2); }
+  html.scene-stor:is([data-design="kyst"], [data-design="hage"]) .lpl-scene svg { transform: translateY(-74px); }
+}
+.sc-lykt { fill: #dfe8ee; } .sc-glo, .sc-fyrlys { opacity: 0; transition: opacity 1.2s; }
+html:is([data-lys="kveld"], [data-lys="natt"]) .sc-lykt, .paa-toppen .sc-lykt { fill: #ffe48a; }
+html:is([data-lys="kveld"], [data-lys="natt"]) .sc-glo, .paa-toppen .sc-glo { opacity: 1; }
+html[data-lys="natt"] .sc-fyrlys { opacity: .42; } html[data-lys="kveld"] .sc-fyrlys, .paa-toppen .sc-fyrlys { opacity: .5; }
+.sc-pynt { transition: opacity .6s; } .sc-toppstjerne { opacity: 0; transition: opacity .8s; } .paa-toppen .sc-toppstjerne { opacity: 1; }
+.sc-draaper { opacity: 0; } .gaar .sc-draaper { opacity: 1; }
+html:not(.scene-stor) .sc-gartner { display: none; }
+.sc-nordlys { opacity: .3; } html[data-lys="dag"] .sc-nordlys { opacity: .16; } html[data-lys="kveld"] .sc-nordlys { opacity: .5; } html[data-lys="natt"] .sc-nordlys { opacity: .95; }
+@media (prefers-reduced-motion: no-preference) {
+  .sc-baat { animation: sc-dupp 4s ease-in-out infinite !important; transform-origin: 0 4px; }
+  .sc-bolge1 { animation: sc-bolge 9s linear infinite; } .sc-bolge2 { animation: sc-bolge2 7s linear infinite; }
+  .sc-fyrlys { animation: sc-feie 9s ease-in-out infinite; transform-origin: -4px -139px; }
+  .sc-krone { animation: sc-svai 7s ease-in-out infinite; }
+  .sc-vinge { animation: sc-flakse .5s ease-in-out infinite alternate; } .gaar .sc-kanne { animation: sc-helle .8s ease-in-out infinite alternate; transform-origin: 3px -17px; }
+  .sc-nordlys .n1 { animation: sc-nord 17s ease-in-out infinite alternate; } .sc-nordlys .n2 { animation: sc-nord 23s ease-in-out infinite alternate-reverse; }
+}
+@keyframes sc-dupp { 0%, 100% { transform: rotate(-2deg) translateY(0); } 50% { transform: rotate(2.500deg) translateY(-2px); } }
+@keyframes sc-bolge { to { transform: translateX(-90px); } }
+@keyframes sc-bolge2 { to { transform: translateX(120px); } }
+@keyframes sc-feie { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(9deg); } }
+@keyframes sc-svai { 0%, 100% { transform: rotate(-.6deg); } 50% { transform: rotate(.8deg); } }
+@keyframes sc-flakse { to { transform: scaleX(.45); } }
+@keyframes sc-helle { to { transform: rotate(16deg); } }
+@keyframes sc-nord { from { transform: translateX(-70px) skewX(-6deg); } to { transform: translateX(90px) skewX(8deg) scaleY(1.12); } }
+
+/* ---------------- Velgeren i Innstillinger ---------------- */
+.designvalg { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin: 12px 0 20px; }
+.designvalg button { display: flex; flex-direction: column; justify-content: flex-start; min-width: 0; padding: 6px 6px 9px; border: 2px solid rgba(var(--ov), .14); border-radius: 16px; background: rgba(var(--ov), .04); color: var(--fg); text-align: left; }
+.designvalg button[aria-pressed="true"] { border-color: var(--db-maaler); background: rgba(var(--ov), .1); }
+.designvalg svg { display: block; flex: none; width: 100%; height: auto; border-radius: 10px; }
+.designvalg b { display: flex; justify-content: space-between; margin: 8px 4px 0; font-size: .95rem; } .designvalg b i { font-style: normal; visibility: hidden; } .designvalg [aria-pressed="true"] b i { visibility: visible; }
+.designvalg small { display: block; margin: 1px 4px 0; color: var(--muted); font-size: .78rem; line-height: 1.3; }
+.lysvalg { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.lysvalg button { display: inline-flex; align-items: center; gap: 7px; min-height: 42px; padding: 6px 13px; border: 1px solid rgba(var(--ov), .18); border-radius: 999px; background: none; color: var(--fg); font-size: .88rem; font-weight: 600; }
+.lysvalg button[aria-pressed="true"] { background: var(--db-grad); border-color: transparent; color: var(--db-grad-tekst); }
+.lysvalg svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }

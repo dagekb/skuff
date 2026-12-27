@@ -275,6 +275,42 @@ const LYSVALG = [["auto", "Følg klokka", '<circle cx="12" cy="12" r="8.500"/><p
 // De siste dagene i desember handler ordet om året som kommer.
 function ordAar() { const d = iDag(); return d.getFullYear() + (d.getMonth() === 11 && d.getDate() >= 26 ? 1 : 0); }
 function aarsord() { const o = state.innst.aarsord; return o && typeof o.ord === "string" && (o.aar === ordAar() || o.aar === iDag().getFullYear()) ? o : null; }
+/* ---------- Designene. Bildet og fargene bestemmes av data-design (lilla.js, design.css, scene.js) ---------- */
+// id -> navn, forklaring, det hvert kryss gjør, det som skjer når alt er gjort
+const DESIGN = {
+  fjell: ["Fjell", "En fjellvandrer går mot toppen", "hvert kryss tar deg høyere", "Du er på toppen! 🎉"],
+  kyst: ["Kyst", "En seilbåt på vei til fyret", "hvert kryss tar deg nærmere fyret", "Du er framme ved fyret! 🎉"],
+  hage: ["Hage", "Et tre som vokser", "hvert kryss får treet til å vokse", "Treet er ferdig vokst! 🎉"],
+  nordlys: ["Nordlys", "Fjellet i lilla", "hvert kryss tar deg høyere", "Du er på toppen! 🎉"],
+  papir: ["Papir", "Som en planlegger av papir", "", "Godt jobbet! 🎉"],
+  rolig: ["Rolig", "Lyst og enkelt, uten bilde", "", "Godt jobbet! 🎉"]
+};
+function designNaa() { return DESIGN[window.LYS && LYS.design ? LYS.design() : "fjell"] || DESIGN.fjell; }
+// Små bilder til velgeren: [himmel, bakgrunn, kort, tre vanefarger, tegning]
+const DESIGNBILDE = {
+  fjell: ["#bcdcf4", "#e8ecf8", "#fff", ["#f69684", "#f3c45c", "#b4a0ec"], '<path d="M0 50L28 26L48 44L78 10L112 46L134 28L160 48V54H0z" fill="#8297c8"/><path d="M78 10L68 22L76 20L82 25L90 23z" fill="#fff"/><path d="M0 52Q80 44 160 52V58H0z" fill="#eaf0fa"/><path d="M62 47Q84 40 74 30T80 15" fill="none" stroke="#e2574b" stroke-width="1.800" stroke-dasharray=".1 3.500" stroke-linecap="round"/>'],
+  kyst: ["#abdaf0", "#e4f1f3", "#fff", ["#f4927c", "#74c6b2", "#70b8e4"], '<path d="M0 40L22 26L50 40L70 32L96 40z" fill="#8fb2c2"/><rect y="39" width="160" height="19" fill="#62b3c6"/><path d="M108 48l3 -30h8l3 30z" fill="#fffdf8"/><path d="M109.500 34h11l-.800 -8h-9.400zM109 16l6 -6l6 6z" fill="#c4473a"/><path d="M98 50q8 -8 16 -5t20 5z" fill="#a9a7a6"/><path d="M60 47h22l-4 6H64z" fill="#c4473a"/><path d="M71 45V24l12 21zM69 45V28l-8 17z" fill="#fff"/>'],
+  hage: ["#b9e2ee", "#eff5e6", "#fff", ["#f0968c", "#f4cc68", "#8cc682"], '<path d="M0 44Q40 30 80 40T160 38V58H0z" fill="#b5d9a0"/><path d="M76 50h7l-1 -18h-5z" fill="#76563f"/><circle cx="68" cy="26" r="11" fill="#5f9f64"/><circle cx="91" cy="26" r="11" fill="#5f9f64"/><circle cx="79.500" cy="18" r="13" fill="#7fbd78"/><g fill="#d9483b"><circle cx="70" cy="25" r="2.200"/><circle cx="88" cy="21" r="2.200"/><circle cx="79" cy="13" r="2.200"/><circle cx="80" cy="27" r="2.200"/></g><path d="M0 50Q80 42 160 50V58H0z" fill="#9cc887"/>'],
+  nordlys: ["#2a1a5c", "#241748", "#3b2a6c", ["#f696be", "#7ed0b0", "#b496f2"], '<path d="M0 20Q30 4 60 16T120 12T160 16V34Q120 26 80 34T0 34z" fill="#7dffc4" opacity=".42"/><path d="M20 8Q60 0 90 10T160 4V18Q120 12 90 20T20 20z" fill="#d79bff" opacity=".4"/><path d="M0 50L28 30L48 44L78 14L112 46L134 32L160 48V58H0z" fill="#5a46a0"/><path d="M78 14L69 25L77 23L82 28L89 25z" fill="#efe6ff"/>'],
+  papir: ["#f6f0e4", "#f6f0e4", "#fffdf8", ["#e9a086", "#eecb7a", "#acc48e"], '<g fill="#b99a6c" opacity=".5">' + Array.from({ length: 30 }, (_, i) => `<circle cx="${8 + i % 10 * 16}" cy="${10 + Math.floor(i / 10) * 15}" r=".9"/>`).join("") + '</g><path d="M12 24q10 -10 14 0t12 -2t14 2t16 -2" fill="none" stroke="#43331f" stroke-width="2.600" stroke-linecap="round"/><rect x="12" y="42" width="136" height="5" rx="2.500" fill="#e6d9c2"/><rect x="12" y="42" width="74" height="5" rx="2.500" fill="#b0562a"/>'],
+  rolig: ["#f4f5f7", "#f4f5f7", "#fff", ["#a4baf2", "#a4baf2", "#e3e6ed"], '<rect x="12" y="15" width="62" height="9" rx="4" fill="#22252c"/><rect x="12" y="29" width="38" height="5" rx="2.500" fill="#a4a9b5"/><rect x="12" y="43" width="136" height="5" rx="2.500" fill="#dfe2e9"/><rect x="12" y="43" width="74" height="5" rx="2.500" fill="#2a55c4"/>']
+};
+function designBilde(id) {
+  const [topp, bak, kort, farger, tegning] = DESIGNBILDE[id];
+  return `<svg viewBox="0 0 160 100" aria-hidden="true"><rect width="160" height="100" fill="${bak}"/><rect width="160" height="54" fill="${topp}"/>${tegning}
+    ${farger.map((c, i) => `<rect x="${12 + i * 47}" y="60" width="42" height="17" rx="4" fill="${c}"/>`).join("")}<rect x="12" y="82" width="66" height="26" rx="4" fill="${kort}"/><rect x="83" y="82" width="66" height="26" rx="4" fill="${kort}"/></svg>`;
+}
+function designKort() {
+  const naa = window.LYS && LYS.design ? LYS.design() : "fjell", lys = window.LYS ? LYS.valg() : "auto";
+  return `<section class="kort" id="design"><h2>Design</h2>
+    <p class="svak">Velg hvordan Livsplanleggeren, Matplan og Pengeplan skal se ut.</p>
+    <div class="designvalg" role="group" aria-label="Design">${Object.entries(DESIGN).map(([id, [navn, om]]) => `<button type="button" data-designvalg="${id}" aria-pressed="${id === naa}">${designBilde(id)}<b>${navn}<i aria-hidden="true">✓</i></b><small>${om}</small></button>`).join("")}</div>
+    <h3>Lyset</h3>
+    <div class="lysvalg" role="group" aria-label="Lyset">${LYSVALG.map(([id, navn, tegn]) => `<button type="button" data-lysvalg="${id}" aria-pressed="${id === lys}"><svg viewBox="0 0 24 24" aria-hidden="true">${tegn}</svg>${navn}</button>`).join("")}</div>
+    <p class="svak liten">Valgene gjelder denne enheten, så iPaden og PC-en kan se ulike ut.</p></section>`;
+}
+HANDLING.dbDesign = () => { byttFane("innst"); requestAnimationFrame(() => { const k = document.getElementById("design"); if (k) k.scrollIntoView({ block: "start" }); }); };
+
 function dbHelt(dg) {
   const v = dg.v, naa = vaer.naa, sky = typeof SKY !== "undefined" ? SKY.info() : {}, navn = String(sky.navn || "").trim().split(/\s+/)[0];
   const tall = dagensTall(dg).filter(x => x.av != null), n = tall.reduce((s, x) => s + x.n, 0), av = tall.reduce((s, x) => s + x.av, 0);
@@ -293,6 +329,7 @@ function dbHelt(dg) {
         <span class="db-lys" role="group" aria-label="Lyset på siden">${LYSVALG.map(([id, navn_, tegn]) => `<button type="button" data-lysvalg="${id}" aria-pressed="${id === valgt}" aria-label="${navn_}" title="${navn_}"><svg viewBox="0 0 24 24" aria-hidden="true">${tegn}</svg></button>`).join("")}</span>
       </div>
     </div>
+    <div class="db-frem" aria-hidden="true"><i style="width:${Math.round(sceneTall * 100)}%"></i></div>
   </header>`;
 }
 HANDLING.dbOrd = () => {
@@ -342,12 +379,12 @@ function dbVaner(dg) {
   });
   const antall = kort.filter(x => x.gjort).length, vises = kort.map((x, i) => ({ ...x, c: "k" + (i % 6 + 1) })).filter(x => vaneFilter === "alle" || x.gjort === (vaneFilter === "gjort"));
   const forslag = kort.length < 4 && vaneFilter !== "gjort" ? VANE_FORSLAG.filter(([, n]) => !state.vaner.some(v => v.navn.toLowerCase() === n.toLowerCase())).slice(0, 4 - kort.length) : [];
-  return `<div class="dv-hode"><h3 class="db-tittel">Dagens vaner</h3><p class="db-liten">${kort.length ? `${antall} av ${kort.length} gjort · hvert kryss tar deg høyere` : "Velg noe lite du vil gjøre jevnlig. Hvert kryss tar deg høyere opp på fjellet."}</p></div>
+  return `<div class="dv-hode"><h3 class="db-tittel">Dagens vaner</h3><p class="db-liten">${kort.length ? `${antall} av ${kort.length} gjort${designNaa()[2] ? " · " + designNaa()[2] : ""}` : "Velg noe lite du vil gjøre jevnlig. " + (designNaa()[2] ? stor(designNaa()[2]) + "." : "")}</p></div>
     ${kort.length ? `<div class="dv-valg"><div class="dv-seg" role="group" aria-label="Vis">${[["alle", "Alle"], ["igjen", "Gjenstår"], ["gjort", "Gjort"]].map(([id, n]) => `<button type="button" data-a="dbFilter" data-v="${id}" aria-pressed="${id === vaneFilter}">${n}</button>`).join("")}</div>
       <button type="button" class="db-knapp liten" data-a="fane" data-fane="mal">Endre</button></div>` : ""}
     <div class="dv-kort ant${Math.min(9, vises.length + forslag.length)}">${vises.map(x => x.html(x.c)).join("")}${forslag.map(([i, n, m]) => `<button type="button" class="dv forslag" data-a="vaneForslag" data-ikon="${i}" data-navn="${esc(n)}" data-maal="${m}" aria-label="Legg til vanen ${esc(n)}">
       <span class="dv-topp"><span class="dv-ikon">${i}</span><span class="dv-hake">＋</span></span><b>${esc(n)}</b><span class="dv-bunn"><span>Legg til</span></span></button>`).join("")}</div>
-    ${!vises.length && !forslag.length ? `<p class="db-liten">${vaneFilter === "gjort" ? "Ingenting er krysset av ennå i dag." : "Alt er gjort. Du er på toppen! 🎉"}</p>` : ""}`;
+    ${!vises.length && !forslag.length ? `<p class="db-liten">${vaneFilter === "gjort" ? "Ingenting er krysset av ennå i dag." : "Alt er gjort. " + designNaa()[3]}</p>` : ""}`;
 }
 
 /* Søvn og vann side om side, siste sju dager */
@@ -651,7 +688,7 @@ function helseOppskrift() {
 }
 {
   const visInnstUtenHelse = FANER.innst;
-  FANER.innst = () => visInnstUtenHelse() + helseOppskrift();
+  FANER.innst = () => designKort() + visInnstUtenHelse() + helseOppskrift();
 }
 
 /* ---------------- Fast skjerm (iPad som står fast) ---------------- */
@@ -662,6 +699,7 @@ function dbBunn() {
   const paa = erFast();
   return `<div class="db-bunn">
     <button type="button" class="db-knapp ${paa ? "valgt" : ""}" data-a="dbFast">${paa ? "🖥️ Fast skjerm er på · slå av" : "🖥️ Bruk som fast skjerm"}</button>
+    <button type="button" class="db-knapp" data-a="dbDesign">🎨 Velg design</button>
     <p class="db-liten">${paa ? "Denne enheten åpner på dashbordet, holder skjermen våken, henter endringer fra de andre enhetene dine og dempes om natten." : "For en iPad som står fast: åpner rett på dashbordet, holder skjermen våken og oppdaterer seg selv."}</p>
     ${paa ? `<p class="db-liten">Tips: Legg siden på Hjem-skjerm (Del-knappen → Legg til på Hjem-skjerm), sett <b>Autolås</b> til <b>Aldri</b> under Innstillinger → Skjerm og lysstyrke, og la iPaden stå i laderen.</p>` : ""}
   </div>`;

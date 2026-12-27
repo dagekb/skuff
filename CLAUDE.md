@@ -292,6 +292,11 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - Landskapet (`js/scene.js`, `SCENE.sett({andel, vaer})`) ligger i `.lpl-scene` på `<body>`, utenfor `#app`, så det ikke tegnes på nytt. På «I dag» (klassen `scene-stor` på `<html>`) går en
   fjellvandrer oppover stien etter hvor mye av dagen som er gjort, og det snør eller regner når værmeldingen sier det. På de andre sidene er det bare et svakt bakteppe, så teksten er lett å lese.
   Årstiden følger måneden.
+- Design (eieren ba om «forskjellige design på dashbordet» 27. desember 2026): `fjell` (standard), `kyst`, `hage`, `nordlys`, `papir` og `rolig`, valgt i kortet «Design» øverst i Innstillinger (`designKort()` i
+  dashbord.js, også fra «🎨 Velg design» nederst på dashbordet). Per enhet i localStorage `lpl_design`, satt som `data-design` på `<html>` av `lilla.js` på alle tre sidene (`LYS.design()`, hendelsen `lpl-design`).
+  Fargene ligger i `css/design.css` (lastes etter lilla.css), bildene i `scene.js` (`BILDE`, og `EGNE` for farger på himmel og fjell): seilbåt til et fyr, og et tre som vokser (gran med lys om vinteren, blomster
+  om våren, ellers epler). Papir og Rolig har ikke bilde, men en strek (`.db-frem`). Nytt design: legg det i `DESIGN`/`DTOPP` i lilla.js, `DESIGN`/`DESIGNBILDE` i dashbord.js og design.css, og prøv alle
+  fire lysene. «Lyset» (morgen, dag, kveld, natt) velges for seg og gjelder i alle designene. Bruk aldri faste farger i nye kort, bare variablene.
 - Dashbordet ER «I dag» (`dashbord.js` setter `FANER.idag = visDashbord`; `visIdag` i app.js er gammel og ubrukt; `#dashbord` sendes til `#idag`).
   Det gjenbruker paminnelseKort, vaerKort/stedKort, kveldKort, malKort, middagskort, statusKnapper, dagensIde, vaerMelding og (uten rutiner) rutineKort
   inne i glasskort (`.db .db-kort > .kort` gjøres gjennomsiktig). Oppskriften på Apple Watch-snarveien ligger under Innstillinger (`#apple-watch`).
