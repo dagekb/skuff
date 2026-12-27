@@ -266,8 +266,9 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 
 ## Livsplanleggeren (skuff.no/livsplanleggeren/)
 - Livsplanleggeren er hovedsiden, og Matplan (`/matplan/`) og Pengeplanleggeren (`/pengeplan/`) er delene for mat og penger.
-  `js/meny.js` legger samme meny nederst på alle tre (I dag, Uke, Oppgaver, Mat, Penger, Mer) med antall påminnelser
-  (`lpl_merke` i `localStorage`). Felles `manifest.webmanifest` (scope `/`) og ikoner i `ikon/`, så den kan legges på hjemskjermen
+  `js/meny.js` legger samme meny på alle tre, med antall påminnelser (`lpl_merke` i `localStorage`): et svevende glasspanel nederst på mobil og
+  stående iPad (det som er festet), en smal rad til venstre fra 1000 px, og fra 1100 px et panel til venstre med alle sidene, året og årets ord øverst.
+  Tegnene er egne strektegninger (`TEGN`). Felles `manifest.webmanifest` (scope `/`) og ikoner i `ikon/`, så den kan legges på hjemskjermen
   som én app. `/livsplan/` sender videre hit. Ønskeliste, Tilbud og Bokstaver er egne sider, lenket fra «Mer».
   Hva som er festet i menyen (standard I dag, Uke, Oppgaver, Mat, Penger; også Mål, Avtaler, Kalender, Innstillinger; maks 6
   pluss «Mer») velges i kortet `#lpl-meny-valg` under Mer, som meny.js fyller selv, og lagres per enhet i localStorage `lpl_meny`.
@@ -282,26 +283,31 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   med delen av dagen man er i først, og fem fjes for humøret (`state.humor[dato]` = { h 1–5, ord, tekst }) ved siden av energien.
   Humør ≤ 2 foreslår «Lite energi». Fanen har maler, månedskalender og «Hva gjør deg godt?» (snitt med/uten rutine, vane,
   oppgave, barnet, ukedag, ord på tunge dager). `sikreRutiner()` pakker inn `migrer()`. Loggene beholdes i 400 dager.
-- Temaer: Livsplanleggeren, Matplan og Pengeplan har to egne temaer, «lilla» (mørk glass-stil, standard) og «lys» (varm, lys stil
-  med hvite kort og sorte knapper). `livsplanleggeren/js/lilla.js` erstatter /tema.js på de tre sidene: valget ligger i localStorage
-  `lpl_tema` ("lys"/"lilla", per enhet), siden får `data-tema="mork"|"lys"` og klassen `lilla`, og knappen `data-temabryter` bytter
-  (navnet beholdes fordi laas.js legger hengelåsen ved siden av den). `livsplanleggeren/css/lilla.css` lastes SIST og setter alle
-  variablene for begge temaene med `:root.lilla.lilla[data-tema=…]`, også dashbordets `--db-*`, `--c-*` (kategorifarger), `--h1–5`
-  og `--ov` (RGB-tall for overlegg: hvitt i lilla, varm brun i lyst; bruk `rgba(var(--ov), .06)`). Nye farger: legg dem som variabler.
+- Utseendet (eieren ba om det 27. desember 2026, etter mønster av en digital planlegger på iPad; alle tegningene er våre egne): fire stemninger i lyset, morgen, dag, kveld og natt,
+  på Livsplanleggeren, Matplan og Pengeplan. `livsplanleggeren/js/lilla.js` (navnet er fra det forrige utseendet) erstatter /tema.js på de tre sidene. Valget ligger i localStorage
+  `lpl_scene` (`auto` følger klokka og er standard, ellers `morgen`, `dag`, `kveld`, `natt`; per enhet). Siden får `data-lys`, `data-tema` (natt = `mork`, ellers `lys`) og klassen `lilla`.
+  Knapper med `data-lysvalg` velger, og `data-temabryter` bytter mellom lyst og natt (laas.js legger hengelåsen ved siden av den). `window.LYS` har `sett()`, som må kalles når knapper er tegnet på nytt.
+  `css/lilla.css` lastes SIST og setter alle variablene med `:root.lilla.lilla[data-tema=…]`, også `--db-*`, `--c-*` (kategorifarger), `--h1–5`, `--k1–6` (vanekortene, RGB-tall), `--glass`
+  og `--ov` (RGB-tall for overlegg; bruk `rgba(var(--ov), .06)`). Nye farger: legg dem som variabler. Overskriftene bruker `--serif` (Fraunces i `fonter/`, åpen lisens).
+- Landskapet (`js/scene.js`, `SCENE.sett({andel, vaer})`) ligger i `.lpl-scene` på `<body>`, utenfor `#app`, så det ikke tegnes på nytt. På «I dag» (klassen `scene-stor` på `<html>`) går en
+  fjellvandrer oppover stien etter hvor mye av dagen som er gjort, og det snør eller regner når værmeldingen sier det. På de andre sidene er det bare et svakt bakteppe, så teksten er lett å lese.
+  Årstiden følger måneden.
 - Dashbordet ER «I dag» (`dashbord.js` setter `FANER.idag = visDashbord`; `visIdag` i app.js er gammel og ubrukt; `#dashbord` sendes til `#idag`).
   Det gjenbruker paminnelseKort, vaerKort/stedKort, kveldKort, malKort, middagskort, statusKnapper, dagensIde, vaerMelding og (uten rutiner) rutineKort
   inne i glasskort (`.db .db-kort > .kort` gjøres gjennomsiktig). Oppskriften på Apple Watch-snarveien ligger under Innstillinger (`#apple-watch`).
-  Lastes etter rutiner.js: én skjerm i mørk lilla «glass»-stil uansett tema
+  Lastes etter rutiner.js, med egen `css/dashbord.css`: én skjerm
   (`.db` overstyrer CSS-variablene, så gjenbrukte biter som `energiValg`/`humorValg` får riktige farger). Kortene har klassen
   `dbk-<navn>` (ikke `db-`, det kolliderer med indre klasser). Nye data: `state.sovn[dato]={legg,opp}`, `state.vann[dato]=ml`,
   `state.rekker=[{id,navn,ikon,start,best}]` («dager uten …», medaljer 1/3/7/14/30/…), `innst.vannMaal`, `innst.ukensVane`;
   vaskes ved å pakke inn `migrer`, holdes 400 dager. Tipsene er enkle regler i nettleseren (ingen KI/API-nøkkel).
-  Toppen (stor ukedag, klokke, valg og «X % gjort» med ringer i lilla / stablede steiner i lyst) og ukestripen (`dbUke7`, ring per dag fra `dagAndel`)
-  går over hele bredden; under dem tre spalter (`.db-kol`) fra 1000 px; under det er spaltene `display: contents` og kortene ordnes med CSS `order`.
+  Toppen (`dbHelt`) er hilsenen og verktøylinjen rett på landskapet. Så kommer «Dagens vaner» (`dbVaner`): vaner og dagens rutiner som fargede kort. Et trykk krysser av vanen, eller neste
+  steg i rutinen. Ukestripen (`dbUke7`) og «Året i prikker» (`dbAar`) går over hele bredden, og resten står i tre spalter (`.db-kol`) fra 1000 px. Under det er spaltene `display: contents` og kortene ordnes med `order`.
+  Poeng, nivå og dager på rad regnes ut av det som er krysset av (`poengPerDag()`: 10 for vane, oppgave, vannmål og skrittmål, 5 for et steg i en rutine og for humøret) og lagres ikke.
+  `innst.aarsord` = { aar, ord } er årets ord, som også vises i menyen (localStorage `lpl_ord`, slettes ved utlogging). `innst.ukensVane` brukes ikke lenger.
   Apple Watch: en iPhone-snarvei åpner `/livsplanleggeren/?helse&sovn=…&skritt=…&trening=…&kcal=…&puls=…&legg=HH:MM&opp=HH:MM`
   (søvn i timer/min/sek). Tallene venter i localStorage `lpl_helse_vent` i 15 min og flettes inn i hver `migrer`, så et svar
   fra databasen ikke sletter dem før de er lagret. `state.helse[dato]={skritt,trening,kcal,puls}`, søvn som `sovn[dato].timer`.
-  Fast skjerm (localStorage `lpl_fast`, per enhet): åpner på #dashbord, skjuler toppen (CSS `:has(.fane-idag .db)`), Wake Lock,
+  Fast skjerm (localStorage `lpl_fast`, per enhet): åpner på #dashbord, skjuler tilbakelenken og låsen (CSS `:has(.fane-idag .db)`), Wake Lock,
   `SKY.oppdater()` hvert 5. min, vær hvert 30. min, dempes 23–06 og laster siden på nytt kl. 4.
 - Konto er påkrevd: `js/konto.js` lastes på alle tre sidene og legger en innloggingsport (`.lpl-port`, eget CSS) over hele siden
   til man er logget inn. Fanene «Logg inn» (`lager.php?app=livsplan&gjor=inn`) og «Ny bruker» (`gjor=ny`, samme krav og bremser

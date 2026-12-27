@@ -53,7 +53,7 @@ HANDLING.vane = b => {
   if (n >= 0) v.logg.splice(n, 1);
   else {
     v.logg.push(idag);
-    v.logg = v.logg.slice(-200);
+    v.logg = v.logg.slice(-400);
     if (vaneUke(v, iDag()) === v.maal) visToast(`${v.ikon} Ukesmålet er nådd. Bra!`);
   }
   lagre(); render();

@@ -97,11 +97,11 @@ function migrer(st) {
   if (typeof st.gjennomgang !== "string") st.gjennomgang = "";
   st.skjultForslag = (Array.isArray(st.skjultForslag) ? st.skjultForslag : []).filter(x => typeof x === "string").slice(-500);   // aldri foreslå igjen
   for (const k of ["matplanDag", "handledag", "gjennomgangDag", "bursdagVarsel"]) if (!(i[k] >= 0)) i[k] = ny.innst[k];
-  st.logg = st.logg.slice(-400);
+  st.logg = st.logg.slice(-800);
   // Avtaler som var for over to måneder siden og ikke gjentas, trengs ikke.
   const gammel = LIVSPLAN.iso(pluss(iDag(), -60));
   st.avtaler = st.avtaler.filter(a => a && a.dato && (a.gjenta || a.type === "bursdag" || a.dato >= gammel));
-  st.vaner.forEach(v => { if (!Array.isArray(v.logg)) v.logg = []; v.logg = v.logg.slice(-200); });
+  st.vaner.forEach(v => { if (!Array.isArray(v.logg)) v.logg = []; v.logg = v.logg.slice(-400); });
   // Markeringer som er mer enn halvannen måned gamle trengs ikke lenger.
   const grense = LIVSPLAN.iso(pluss(iDag(), -45));
   for (const k in st.dager) if (k < grense) delete st.dager[k];
@@ -1104,7 +1104,7 @@ function ferdig(id) {
   if (o.gjenta > 0) o.neste = iso(pluss(iDag(), o.gjenta));
   else o.ferdig = true;
   state.logg.push({ d: idag, t: o.tekst.slice(0, 60), id: o.id });
-  state.logg = state.logg.slice(-400);
+  state.logg = state.logg.slice(-800);
   lagre(); render();
   visToast(o.gjenta > 0 ? "Bra jobba! Den kommer igjen " + dagTekst(fraIso(o.neste)) + "." : "Bra jobba! ✓");
 }

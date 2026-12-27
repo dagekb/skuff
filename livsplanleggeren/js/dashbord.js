@@ -1,10 +1,11 @@
 /* ============================================================
    Dashbord
 
-   Hele livet på én skjerm, i en mørk, lilla «glass»-stil:
-   dagens ringer, dagen fra morgen til kveld, humør og energi over
-   tid, søvn, vann, ukens vane, «dager uten …», uken og middag og
-   penger. Alt bygger på det som finnes i Livsplanleggeren fra før
+   Hele livet på én skjerm: en hilsen oppå et landskap (scene.js) der
+   en fjellvandrer kommer høyere for hver ting man gjør, dagens vaner
+   som fargede kort, dagen fra morgen til kveld, humør og energi over
+   tid, søvn, vann, «dager uten …», uken, middag og penger, og året i
+   prikker. Eieren ba om stilen 27. desember 2026. Alt bygger på det som finnes i Livsplanleggeren fra før
    (oppgaver, rutiner, vaner, humør, avtaler, Matplan og
    Pengeplanleggeren), pluss tre nye ting som lagres her:
 
@@ -24,6 +25,9 @@
    som står fast. Åpner på dashbordet, skjuler toppen, holder skjermen
    våken, viser klokke, henter endringer fra andre enheter hvert femte
    minutt, demper skjermen om natten og laster siden på nytt kl. 4.
+
+   Poeng, nivå og dager på rad regnes ut av det som er krysset av
+   (poengPerDag), og lagres ikke. state.innst.aarsord = { aar, ord }.
 
    Tipsene i kortene regnes ut her i nettleseren, ut fra tallene.
    ============================================================ */
@@ -139,21 +143,6 @@ function ringer(liste) {
     }).join("")}
   </svg>`;
 }
-function steiner(liste) {
-  // Stablede steiner (lyst tema): nederst den første, øverst den siste. Fargen fyller steinen fra venstre.
-  const sk = [0, -5, 6, -3, 4], h = 27;
-  let y = 150, svg = "";
-  liste.forEach((x, i) => {
-    const rx = 58 - i * 8, ry = 14 - i, cx = 70 + sk[i % 5], a = Math.max(0, Math.min(1, x.andel)), id = "st" + i;
-    svg += `<clipPath id="${id}"><rect x="${cx - rx}" y="${y - ry - 2}" width="${(2 * rx * a).toFixed(1)}" height="${2 * ry + 4}"/></clipPath>
-      <ellipse cx="${cx}" cy="${y}" rx="${rx}" ry="${ry}" style="fill:${x.farge}" opacity=".28"/>
-      <ellipse cx="${cx}" cy="${y}" rx="${rx}" ry="${ry}" style="fill:${x.farge}" clip-path="url(#${id})"/>
-      <ellipse cx="${cx - rx * .3}" cy="${y - ry * .45}" rx="${rx * .45}" ry="${ry * .3}" fill="#fff" opacity=".28"/>`;
-    y -= h - i * 1.5;
-  });
-  return `<svg class="db-steiner" viewBox="0 ${y - 6} 140 ${176 - y}" role="img" aria-label="${liste.map(x => `${x.navn} ${Math.round(Math.min(1, x.andel) * 100)} %`).join(", ")}">
-    <ellipse cx="70" cy="164" rx="56" ry="7" fill="#000" opacity=".06"/>${svg}</svg>`;
-}
 function sovnMaaler(t) {
   // Halvsirkel med streker fra «Dårlig» til «Supert». 4 t til venstre, 10 t til høyre.
   const min = 4, maks = 10, andel = t == null ? 0 : Math.max(0, Math.min(1, (t - min) / (maks - min)));
@@ -171,14 +160,28 @@ function sovnMaaler(t) {
   </svg>`;
 }
 function glass(andel) {
-  const a = Math.max(0, Math.min(1, andel)), topp = 18 + (1 - a) * 96;
-  return `<svg class="db-glass" viewBox="0 0 90 130" role="img" aria-label="${Math.round(a * 100)} % av målet">
-    <defs><clipPath id="db-glass-form"><path d="M10 10 L80 10 L72 122 Q71 126 66 126 L24 126 Q19 126 18 122 Z"/></clipPath>
-      <linearGradient id="db-vann" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fdcff"/><stop offset="1" stop-color="#4f8dff"/></linearGradient></defs>
-    <g clip-path="url(#db-glass-form)"><rect x="0" y="${topp.toFixed(1)}" width="90" height="130" fill="url(#db-vann)" opacity=".9"/>
-      <path d="M0 ${topp.toFixed(1)} Q22 ${(topp - 5).toFixed(1)} 45 ${topp.toFixed(1)} T90 ${topp.toFixed(1)} V0 H0 Z" fill="transparent"/></g>
-    <path d="M10 10 L80 10 L72 122 Q71 126 66 126 L24 126 Q19 126 18 122 Z" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.45)" stroke-width="2"/>
+  const a = Math.max(0, Math.min(1, andel)), topp = 44 + (1 - a) * 92;
+  return `<svg class="db-glass" viewBox="0 0 110 152" role="img" aria-label="${Math.round(a * 100)} % av målet">
+    <defs><clipPath id="db-glass-form"><path d="M14 34 L90 34 L82 140 Q81 146 75 146 L29 146 Q23 146 22 140 Z"/></clipPath>
+      <linearGradient id="db-vann" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9e0fb"/><stop offset="1" stop-color="#6aa9ee"/></linearGradient></defs>
+    <g stroke-width="8" stroke-linecap="round"><path d="M46 132 L64 8" stroke="#fff"/><path d="M46 132 L64 8" stroke="#ee8a76" stroke-dasharray="7 11"/></g>
+    <g clip-path="url(#db-glass-form)"><rect x="0" y="${topp.toFixed(1)}" width="110" height="130" fill="url(#db-vann)" opacity=".86"/>
+      <ellipse cx="52" cy="${topp.toFixed(1)}" rx="40" ry="3.500" fill="#e4f4ff"/>
+      ${a > .2 ? `<g fill="#fff" opacity=".55"><circle cx="38" cy="${(topp + 22).toFixed(1)}" r="2.500"/><circle cx="66" cy="${(topp + 34).toFixed(1)}" r="1.800"/><circle cx="58" cy="${(topp + 14).toFixed(1)}" r="1.500"/></g>` : ""}</g>
+    <path class="db-glasskant" d="M14 34 L90 34 L82 140 Q81 146 75 146 L29 146 Q23 146 22 140 Z"/>
+    <path d="M25 46 L30 122" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".6"/>
+    <g transform="translate(88 34)"><circle r="15" fill="#f3b53c"/><circle r="12" fill="#fff3cf"/><circle r="10.500" fill="#f9cf5f"/><path d="M0 -10.500V10.500M-9.100 -5.200L9.100 5.200M-9.100 5.200L9.100 -5.200" stroke="#fff3cf" stroke-width="1.800"/></g>
   </svg>`;
+}
+/* Sparekrukke: fylles med mynter etter hvor langt man er kommet */
+let krukkeNr = 0;
+function krukke(andel) {
+  const a = Math.max(0, Math.min(1, andel)), id = "kr" + krukkeNr++, topp = 104 - a * 74;
+  return `<svg viewBox="0 0 90 112" role="img" aria-label="${Math.round(a * 100)} % spart"><clipPath id="${id}"><path d="M10 38Q10 24 24 24H66Q80 24 80 38V92Q80 106 66 106H24Q10 106 10 92Z"/></clipPath>
+    <g clip-path="url(#${id})"><rect width="90" height="112" style="fill:rgba(var(--ov),.08)"/><rect y="${topp.toFixed(1)}" width="90" height="90" fill="#f2c457"/><ellipse cx="45" cy="${topp.toFixed(1)}" rx="40" ry="4" fill="#fbe19a"/>
+      <g fill="#fdecc0">${Array.from({ length: 22 }, (_, i) => `<circle cx="${12 + (i * 37) % 70}" cy="${(topp + 9 + (i * 23) % 74).toFixed(1)}" r="3.400"/>`).join("")}</g></g>
+    <path d="M10 38Q10 24 24 24H66Q80 24 80 38V92Q80 106 66 106H24Q10 106 10 92Z" class="db-glasskant" style="fill:none"/>
+    <path d="M18 42V86" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".65"/><rect x="16" y="10" width="58" height="14" rx="6" fill="#ee8a76"/><rect x="36" y="14.500" width="18" height="4" rx="2" fill="#fff" opacity=".9"/></svg>`;
 }
 function kurve(verdier, b = 220, h = 46) {
   const v = verdier.filter(x => x != null);
@@ -200,12 +203,16 @@ function visDashbord() {
   const f = (navn, ...a) => typeof window[navn] === "function" ? window[navn](...a) : "";
   // Tre spalter på liggende iPad og PC. På smalere skjermer er spaltene «usynlige»
   // (display: contents), og kortene ordnes med CSS order.
+  poeng = poengPerDag();
+  sceneTall = snittAndel(dagensTall(dg)) || 0;
   return `<div class="db">
-    ${k("topp", dbTopp(dg))}
+    ${dbHelt(dg)}
+    ${k("vaner", dbVaner(dg))}
     ${dbUke7(dg)}
-    <div class="db-kol">${k("dagen", dbDagen(dg, plan))}${(f("sjekklisteKort") || []).map(h => k("sjekk", h)).join("")}${k("rutiner", state.rutiner.length ? "" : f("rutineKort", dg))}${k("kveld", f("kveldKort", plan))}${k("vann", dbVann(idag))}${k("rekker", dbRekker())}</div>
-    <div class="db-kol">${k("reise", f("reiseKort"))}${k("husk", f("paminnelseKort", plan))}${k("uken", dbUken(plan))}${k("vane", dbVane())}${k("mal", f("malKort"))}${k("matpenger", dbMatPenger(dg))}</div>
-    <div class="db-kol">${k("overlev", f("overleveringKort"))}${k("vaer", vaer.status === "ingen" ? stedKort() : vaerKort())}${k("sovn", dbSovn(idag))}${k("bevegelse", dbBevegelse(idag))}${k("hode", dbHode())}</div>
+    <div class="db-kol">${k("dagen", dbDagen(dg, plan))}${(f("sjekklisteKort") || []).map(h => k("sjekk", h)).join("")}${k("rutiner", state.rutiner.length ? "" : f("rutineKort", dg))}${k("kveld", f("kveldKort", plan))}${k("vann", dbVann(idag))}${k("sovnvann", dbSovnVann())}${k("bevegelse", dbBevegelse(idag))}${k("rekker", dbRekker())}${k("hode", dbHode())}</div>
+    <div class="db-kol">${k("reise", f("reiseKort"))}${k("husk", f("paminnelseKort", plan))}${k("uken", dbUken(plan))}${k("mal", dbMal())}${k("matpenger", dbMatPenger(dg))}</div>
+    <div class="db-kol">${k("overlev", f("overleveringKort"))}${k("topp", dbSlik(dg))}${k("frem", dbFremdrift(dg))}${k("vaer", vaer.status === "ingen" ? stedKort() : vaerKort())}${k("sovn", dbSovn(idag))}</div>
+    ${k("aar", dbAar())}
     ${dbBunn()}
   </div>`;
 }
@@ -217,24 +224,147 @@ let tegnetDato = null;
 function hilsen() { const t = new Date().getHours(); return t < 5 ? "God natt" : t < 10 ? "God morgen" : t < 17 ? "Hei" : "God kveld"; }
 
 function klokke() { const n = new Date(); return String(n.getHours()).padStart(2, "0") + ":" + String(n.getMinutes()).padStart(2, "0"); }
-function dbTopp(dg) {
-  const v = dg.v, naa = vaer.naa;
-  const type = dg.st.borte ? "Bortedag" : dg.st.barn ? "Dag med " + esc(barnNavn()) : [0, 6].includes(dg.d.getDay()) ? "Helg hjemme" : "Hjemmedag";
-  return `<div class="db-dagblokk">
-      <p class="db-liten" data-hilsen>${hilsen()}</p>
-      <h2 class="db-ukedagnavn">${stor(UKEDAG[dg.d.getDay()])}</h2>
-      <p class="db-liten">${dg.d.getDate()}. ${MAANED[dg.d.getMonth()]} · ${type}${dg.st.borte ? "" : " · ca. " + tidTekst(dg.kap) + " til oppgaver"}</p>
+
+/* ---------- Poeng: 10 for en vane, en oppgave, vannmålet og skrittmålet, 5 for et steg i en rutine og for humøret ---------- */
+let poeng = {}, sceneTall = 0;
+function poengPerDag() {
+  const p = {}, gi = (d, n) => { if (d && n) p[d] = (p[d] || 0) + n; };
+  state.vaner.forEach(v => new Set(v.logg).forEach(d => gi(d, 10)));
+  state.logg.forEach(x => gi(x && x.d, 10));
+  for (const d in state.rutineLogg || {}) gi(d, 5 * Object.values(state.rutineLogg[d] || {}).reduce((n, g) => n + (Array.isArray(g) ? g.length : 0), 0));
+  for (const d in state.humor || {}) gi(d, 5);
+  for (const d in state.vann) if (state.vann[d] >= state.innst.vannMaal) gi(d, 10);
+  for (const d in state.helse) if (state.helse[d].skritt >= state.innst.skrittMaal) gi(d, 10);
+  return p;
+}
+function poengIAar() { const a = String(iDag().getFullYear()); return Object.keys(poeng).reduce((s, d) => s + (d.startsWith(a) ? poeng[d] : 0), 0); }
+function nivaa(p) { return 1 + Math.floor(Math.sqrt(p / 170)); }
+// Dager på rad med noe gjort. I dag bryter ikke rekken før dagen er over, og dager man er borte, hoppes over.
+function dagerPaaRad() {
+  let n = 0;
+  for (let i = 0; i < 400; i++) {
+    const d = pluss(iDag(), -i);
+    if (poeng[iso(d)]) n++;
+    else if (i > 0 && !LIVSPLAN.status(d, state).borte) break;
+  }
+  return n;
+}
+
+/* ---------- Toppen, oppå landskapet ---------- */
+const LYSVALG = [["auto", "Følg klokka", '<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/>'], ["morgen", "Morgen", '<path d="M4 18h16M7 14.500a5 5 0 0 1 10 0M12 9V4M9.500 6L12 3.500 14.500 6"/>'],
+  ["dag", "Dag", '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600L7 7M17 17l1.400 1.400M5.600 18.400L7 17M17 7l1.400-1.400"/>'],
+  ["kveld", "Kveld", '<path d="M4 18h16M7 14.500a5 5 0 0 1 10 0M12 3.500v5M9.500 6L12 8.500 14.500 6"/>'], ["natt", "Natt", '<path d="M19.500 14.500A8 8 0 1 1 9.500 4.500a6.500 6.500 0 0 0 10 10z"/>']];
+// De siste dagene i desember handler ordet om året som kommer.
+function ordAar() { const d = iDag(); return d.getFullYear() + (d.getMonth() === 11 && d.getDate() >= 26 ? 1 : 0); }
+function aarsord() { const o = state.innst.aarsord; return o && typeof o.ord === "string" && (o.aar === ordAar() || o.aar === iDag().getFullYear()) ? o : null; }
+function dbHelt(dg) {
+  const v = dg.v, naa = vaer.naa, sky = typeof SKY !== "undefined" ? SKY.info() : {}, navn = String(sky.navn || "").trim().split(/\s+/)[0];
+  const tall = dagensTall(dg).filter(x => x.av != null), n = tall.reduce((s, x) => s + x.n, 0), av = tall.reduce((s, x) => s + x.av, 0);
+  const p = poengIAar(), rad = dagerPaaRad(), o = aarsord(), valgt = window.LYS ? LYS.valg() : "auto";
+  return `<header class="db-helt">
+    <div><p class="db-smaa">${UKEDAG[dg.d.getDay()]} ${dg.d.getDate()}. ${MAANED[dg.d.getMonth()]}<span data-klokke>${klokke()}</span>${v ? `<span title="${vaerOrd(naa ? naa.kode : v.kode)}">${vaerIkon(naa ? naa.kode : v.kode)} ${grader(naa ? naa.temp : v.maks)}</span>` : ""}</p>
+      <h2 class="db-hilsen"><span data-hilsen>${hilsen()}</span>${navn ? `,<br>${esc(navn)}` : ""}</h2>
+      <button type="button" class="db-ord" data-a="dbOrd">${o ? `Ordet mitt for ${o.aar} er <em>${esc(o.ord)}</em>` : `Velg et ord for ${ordAar()} ✎`}</button></div>
+    <div class="db-verktoy">
+      <div class="db-pillerad">
+        ${rad > 1 ? `<span class="db-pille">🔥 <b>${rad}</b> dager<span class="lang"> på rad</span></span>` : ""}
+        <span class="db-pille" title="Poeng i år. 10 for en vane eller en oppgave, 5 for et steg i en rutine.">⭐ <b>${p.toLocaleString("nb-NO")}</b> <span class="lang">poeng</span> <small>nivå ${nivaa(p)}</small></span>
+      </div>
+      <div class="db-pille db-lysrad">
+        ${av ? `<span class="db-ringtall" style="--p:${Math.round(n / av * 100)}" aria-hidden="true">${n}</span><span>${n} av ${av} gjort</span><i class="skille"></i>` : ""}
+        <span class="db-lys" role="group" aria-label="Lyset på siden">${LYSVALG.map(([id, navn_, tegn]) => `<button type="button" data-lysvalg="${id}" aria-pressed="${id === valgt}" aria-label="${navn_}" title="${navn_}"><svg viewBox="0 0 24 24" aria-hidden="true">${tegn}</svg></button>`).join("")}</span>
+      </div>
     </div>
-    <div class="db-klokkeblokk"><p class="db-klokke" data-klokke>${klokke()}</p>
-      ${v ? `<p class="db-vaer"><span>${vaerIkon(naa ? naa.kode : v.kode)}</span><b>${grader(naa ? naa.temp : v.maks)}</b><small>${naa ? "nå · " : ""}${grader(v.min)}–${grader(v.maks)}</small></p>` : ""}</div>
-    <div class="db-kontroll">
+  </header>`;
+}
+HANDLING.dbOrd = () => {
+  const o = aarsord(), aar = ordAar(), svar = prompt(`Velg ett ord som skal følge deg i ${aar}, for eksempel ro, mot, vekst eller leke.`, o ? o.ord : "");
+  if (svar === null) return;
+  const ord = svar.trim().slice(0, 24);
+  if (ord) state.innst.aarsord = { aar, ord }; else delete state.innst.aarsord;
+  lagre(); render();
+};
+// Ordet vises også øverst i menyen, som er felles for tre sider.
+function ordTilMeny() {
+  const o = aarsord(), ny = o ? o.ord : "";
+  try { if ((localStorage.getItem("lpl_ord") || "") !== ny) { localStorage.setItem("lpl_ord", ny); if (window.LPL_MENY) LPL_MENY.bygg(); } } catch (e) {}
+}
+
+function dbSlik(dg) {
+  const type = dg.st.borte ? "Bortedag" : dg.st.barn ? "Dag med " + esc(barnNavn()) : [0, 6].includes(dg.d.getDay()) ? "Helg hjemme" : "Hjemmedag";
+  return `<h3 class="db-tittel">Slik er dagen</h3><div class="db-kontroll">
+      <p class="db-liten">${type}${dg.st.borte ? "" : " · ca. " + tidTekst(dg.kap) + " til oppgaver"}</p>
       ${statusKnapper(dg)}
       ${dg.st.borte ? "" : energiValg(dg)}
       ${typeof humorValg === "function" ? humorValg(dg) : ""}
       ${dagensIde(dg) ? `<p class="db-tips">${dagensIde(dg)}</p>` : ""}
       ${vaer.status === "ingen" ? "" : vaerMelding()}
-    </div>
-    ${dbFremdrift(dg)}`;
+    </div>`;
+}
+
+/* ---------- Dagens vaner og rutiner som kort. Hvert kryss tar vandreren høyere ---------- */
+let vaneFilter = "alle";
+HANDLING.dbFilter = b => { vaneFilter = b.dataset.v; render(); };
+const HAKE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.500 12.500l4.500 4.500 8.500-10"/></svg>';
+function dbVaner(dg) {
+  const idag = dg.iso, mandag = mandagFor(iDag()), lav = (state.dager[idag] || {}).energi === "lav";
+  const uke = Array.from({ length: 7 }, (_, i) => iso(pluss(mandag, i)));
+  const kort = state.vaner.map(v => {
+    const gjort = v.logg.includes(idag), n = vaneUke(v, iDag()), rekke = vaneRekke(v);
+    return { gjort, html: c => `<button type="button" class="dv ${c} ${gjort ? "gjort" : ""}" data-a="vane" data-id="${v.id}" aria-pressed="${gjort}" aria-label="${esc(v.navn)}, ${n} av ${v.maal} denne uken">
+      <span class="dv-topp"><span class="dv-ikon">${esc(v.ikon || "⭐")}</span><span class="dv-hake">${HAKE}</span></span><b>${esc(v.navn)}</b>
+      <span class="dv-bunn"><span>${rekke > 1 ? `🔥 ${rekke} uker` : `${n} av ${v.maal} i uken`}</span><span class="dv-prikker">${uke.map(d => `<i class="${v.logg.includes(d) ? "paa" : ""}"></i>`).join("")}</span></span></button>` };
+  });
+  if (typeof rutinerFor === "function") rutinerFor(dg.d, dg.st).forEach(r => {
+    const g = gjortSteg(r, idag), vis = lav ? viktigeSteg(r) : r.steg, neste = vis.find(s => !g.includes(s.id)), gjort = rutineFullfort(r, idag), rekke = rutineRekke(r), n = vis.filter(s => g.includes(s.id)).length;
+    const hva = neste ? `data-a="rutineSteg" data-r="${r.id}" data-s="${neste.id}" aria-label="${esc(r.navn)}. Kryss av: ${esc(neste.tekst)}"` : `data-a="fane" data-fane="rutiner" aria-label="${esc(r.navn)}, ferdig. Åpne rutinene"`;
+    kort.push({ gjort, html: c => `<button type="button" class="dv ${c} ${gjort ? "gjort" : ""}" ${hva}>
+      <span class="dv-topp"><span class="dv-ikon">${esc(r.ikon || "⭐")}</span><span class="dv-hake">${HAKE}</span></span><b>${esc(r.navn)}</b><span class="dv-neste">${neste ? (gjort ? "Ekstra: " : "Neste: ") + esc(neste.tekst) : "Alt er gjort"}</span>
+      <span class="dv-bunn"><span>${rekke > 1 ? `🔥 ${rekke} dager` : `${n} av ${vis.length} steg`}</span><span class="dv-prikker">${vis.slice(0, 9).map(s => `<i class="${g.includes(s.id) ? "paa" : ""}"></i>`).join("")}</span></span></button>` });
+  });
+  const antall = kort.filter(x => x.gjort).length, vises = kort.map((x, i) => ({ ...x, c: "k" + (i % 6 + 1) })).filter(x => vaneFilter === "alle" || x.gjort === (vaneFilter === "gjort"));
+  const forslag = kort.length < 4 && vaneFilter !== "gjort" ? VANE_FORSLAG.filter(([, n]) => !state.vaner.some(v => v.navn.toLowerCase() === n.toLowerCase())).slice(0, 4 - kort.length) : [];
+  return `<div class="dv-hode"><h3 class="db-tittel">Dagens vaner</h3><p class="db-liten">${kort.length ? `${antall} av ${kort.length} gjort · hvert kryss tar deg høyere` : "Velg noe lite du vil gjøre jevnlig. Hvert kryss tar deg høyere opp på fjellet."}</p></div>
+    ${kort.length ? `<div class="dv-valg"><div class="dv-seg" role="group" aria-label="Vis">${[["alle", "Alle"], ["igjen", "Gjenstår"], ["gjort", "Gjort"]].map(([id, n]) => `<button type="button" data-a="dbFilter" data-v="${id}" aria-pressed="${id === vaneFilter}">${n}</button>`).join("")}</div>
+      <button type="button" class="db-knapp liten" data-a="fane" data-fane="mal">Endre</button></div>` : ""}
+    <div class="dv-kort ant${Math.min(9, vises.length + forslag.length)}">${vises.map(x => x.html(x.c)).join("")}${forslag.map(([i, n, m]) => `<button type="button" class="dv forslag" data-a="vaneForslag" data-ikon="${i}" data-navn="${esc(n)}" data-maal="${m}" aria-label="Legg til vanen ${esc(n)}">
+      <span class="dv-topp"><span class="dv-ikon">${i}</span><span class="dv-hake">＋</span></span><b>${esc(n)}</b><span class="dv-bunn"><span>Legg til</span></span></button>`).join("")}</div>
+    ${!vises.length && !forslag.length ? `<p class="db-liten">${vaneFilter === "gjort" ? "Ingenting er krysset av ennå i dag." : "Alt er gjort. Du er på toppen! 🎉"}</p>` : ""}`;
+}
+
+/* Søvn og vann side om side, siste sju dager */
+function dbSovnVann() {
+  const dager = Array.from({ length: 7 }, (_, i) => { const d = pluss(iDag(), i - 6), k = iso(d); return { d, k, s: sovnTimer(k), v: state.vann[k] || 0 }; });
+  if (!dager.some(x => x.s || x.v)) return "";
+  return `<h3 class="db-tittel">Søvn og vann <span class="db-merke">Siste sju dager</span></h3>
+    <div class="db-roer">${dager.map(x => `<span class="${x.k === iso(iDag()) ? "idag" : ""}" role="img" aria-label="${UKEDAG[x.d.getDay()]}: ${x.s ? timerTekst(x.s) + " timer søvn" : "ingen søvn registrert"}, ${liter(x.v)} liter vann" title="${x.s ? timerTekst(x.s) + " t søvn" : "Ingen søvn registrert"}, ${liter(x.v)} L vann">
+      <i style="--p:${Math.min(100, (x.s || 0) / 9 * 100).toFixed(0)}"></i><i class="v" style="--p:${Math.min(100, x.v / state.innst.vannMaal * 100).toFixed(0)}"></i><small>${UKEDAG_KORT[x.d.getDay()].slice(0, 1)}</small></span>`).join("")}</div>
+    <p class="db-tegnf"><span><i></i>Søvn (full = 9 t)</span><span><i class="v"></i>Vann (full = målet)</span></p>`;
+}
+
+function dbMal() {
+  const aktive = state.mal.filter(m => malFramgang(m).har < m.belop).slice(0, 3);
+  if (!aktive.length) return "";
+  krukkeNr = 0;
+  return `<h3 class="db-tittel">Mål <button type="button" class="db-lenke" data-a="fane" data-fane="mal">Alle →</button></h3>${aktive.map(m => {
+    const a = m.belop > 0 ? Math.min(1, malFramgang(m).har / m.belop) : 0;
+    return `<div class="db-malrad">${m.type === "sparing" ? krukke(a) : `<span class="db-malring" style="--p:${Math.round(a * 100)}">${esc(m.ikon || "🎯")}</span>`}<ul class="malliste">${malLinje(m, false)}</ul></div>`;
+  }).join("")}`;
+}
+
+/* Hele året som prikker: én spalte per uke, jo sterkere farge, jo mer ble gjort */
+function dbAar() {
+  const aar = iDag().getFullYear(), idag = iso(iDag()), forste = new Date(aar, 0, 1), start = (forste.getDay() + 6) % 7;
+  let ut = "", mnd = "", med = 0, dager = 0;
+  for (let d = new Date(forste); d.getFullYear() === aar; d = pluss(d, 1)) {
+    const k = iso(d), p = poeng[k] || 0, plass = start + dager, kol = Math.floor(plass / 7) + 1;
+    if (kol > 53) { dager++; if (p) med++; continue; }      // årets aller siste dag kan havne i en 54. uke
+    if (d.getDate() === 1) mnd += `<small style="grid-column-start:${Math.min(kol + (plass % 7 > 3 ? 1 : 0), 50)}">${MAANED[d.getMonth()].slice(0, 3)}</small>`;
+    ut += `<i class="${k > idag ? "frem" : p >= 70 ? "p4" : p >= 45 ? "p3" : p >= 20 ? "p2" : p ? "p1" : ""} ${k === idag ? "idag" : ""}" style="grid-area:${plass % 7 + 2}/${kol}"${p ? ` title="${d.getDate()}. ${MAANED[d.getMonth()]}: ${p} poeng"` : ""}></i>`;
+    dager++; if (p) med++;
+  }
+  return `<h3 class="db-tittel">${aar} i prikker <span class="db-merke">${med} ${med === 1 ? "dag" : "dager"} med noe gjort</span></h3>
+    <div class="db-aar" role="img" aria-label="Året dag for dag: ${med} dager med noe gjort">${mnd}${ut}</div>`;
 }
 
 function dagensTall(dg) {
@@ -255,14 +385,14 @@ function dagensTall(dg) {
 }
 function snittAndel(tall) { return tall.length ? tall.reduce((s, x) => s + Math.min(1, x.andel), 0) / tall.length : null; }
 
-/* «X % gjort» med ringer (lilla) eller steiner (lyst), som i toppen av «I dag». */
+/* «X % gjort» med ringer. */
 function dbFremdrift(dg) {
   const tall = dagensTall(dg);
   if (!tall.length) return "";
   const snitt = snittAndel(tall), tellbare = tall.filter(x => x.av != null);
   const n = tellbare.reduce((s, x) => s + x.n, 0), av = tellbare.reduce((s, x) => s + x.av, 0);
-  return `<div class="db-fremdrift">
-    <div class="db-figur">${ringer(tall)}${steiner(tall)}</div>
+  return `<h3 class="db-tittel">Dagen i tall</h3><div class="db-fremdrift">
+    <div class="db-figur">${ringer(tall)}</div>
     <div class="db-prosent">
       <p class="db-stortall">${Math.round(snitt * 100)}<span>%</span></p>
       <p class="db-liten">${n} av ${av} gjort${av - n > 0 ? ` · ${av - n} igjen` : ""}</p>
@@ -305,13 +435,6 @@ function dbDagen(dg, plan) {
     const t = a.tid && gyldigTid(a.tid) ? minFra(a.tid) : null;
     const hvor = t == null ? "fri" : t < 720 ? "morgen" : t < 1020 ? "dag" : "kveld";
     del[hvor].push({ t: t ?? 9999, html: `<li class="db-linje"><span class="db-tid">${a.tid ? esc(a.tid) : a.type === "bursdag" ? "🎂" : "📌"}</span><span class="db-tekst">${esc(a.tittel)}${a.varighet ? ` <small>${tidTekst(+a.varighet)}</small>` : ""}</span></li>` });
-  });
-  if (typeof rutinerFor === "function") rutinerFor(dg.d, dg.st).forEach(r => {
-    const g = gjortSteg(r, dg.iso), lav = (state.dager[dg.iso] || {}).energi === "lav", vis = lav ? viktigeSteg(r) : r.steg;
-    const neste = vis.find(s => !g.includes(s.id)), ferdig = rutineFullfort(r, dg.iso);
-    del[r.del].push({ t: -1, html: `<li class="db-linje ${ferdig ? "gjort" : ""}">
-      ${neste ? `<button type="button" class="db-sjekk" data-a="rutineSteg" data-r="${r.id}" data-s="${neste.id}" aria-label="Gjort: ${esc(neste.tekst)}"></button>` : `<span class="db-sjekk paa" aria-hidden="true">✓</span>`}
-      <span class="db-tekst">${esc(r.ikon || "⭐")} ${esc(r.navn)}<small>${neste ? "Neste: " + esc(neste.tekst) : "Ferdig for i dag"} · ${vis.filter(s => g.includes(s.id)).length}/${vis.length}</small></span></li>` });
   });
   dg.oppg.forEach(({ o, tross }) => del.fri.push({ t: 9998, html: `<li class="db-linje">
     <button type="button" class="db-sjekk" data-a="ferdig" data-id="${o.id}" aria-label="Ferdig: ${esc(o.tekst)}"></button>
@@ -398,7 +521,7 @@ ENDRING.dbOpp = el => { const d = iso(iDag()), s = state.sovn[d] = state.sovn[d]
 function dbVann(idag) {
   const ml = state.vann[idag] || 0, maal = state.innst.vannMaal, glass_ = Math.round(ml / 250);
   return `<h3 class="db-tittel">💧 Vann <button type="button" class="db-merke knapp-merke" data-a="dbVannMaal" title="Trykk for å bytte mål">Mål: ${liter(maal)} L</button></h3>
-    <div class="db-vannrad">${glass(ml / maal)}
+    <div class="db-vannrad"><button type="button" class="db-glassknapp" data-a="dbVann" data-ml="250" title="Trykk på glasset når du har drukket et glass" aria-label="Legg til et glass vann">${glass(ml / maal)}</button>
       <div><p class="db-tall">${liter(ml)}<small>L</small></p>
         <p class="db-liten">${glass_} av ${maal / 250} glass</p>
         <div class="db-streker-vann">${Array.from({ length: maal / 250 }, (_, i) => `<i class="${i < glass_ ? "paa" : ""}"></i>`).join("")}</div></div></div>
@@ -415,20 +538,6 @@ HANDLING.dbVann = b => {
   lagre(); render();
 };
 HANDLING.dbVannMaal = () => { const i = VANN_MAAL.indexOf(state.innst.vannMaal); state.innst.vannMaal = VANN_MAAL[(i + 1) % VANN_MAAL.length]; lagre(); render(); };
-
-function dbVane() {
-  if (!state.vaner.length) return `<h3 class="db-tittel">🌱 Vaner</h3>
-    <p class="db-liten">Du har ingen vaner ennå. En vane er noe du vil gjøre noen ganger i uken, som å gå tur eller lese.</p>
-    <p><button type="button" class="db-knapp" data-a="fane" data-fane="mal">➕ Legg til en vane</button></p>`;
-  const mandag = mandagFor(iDag()), idag = iso(iDag());
-  return `<h3 class="db-tittel">🌱 Vaner <button type="button" class="db-lenke" data-a="fane" data-fane="mal">Alle →</button></h3>
-    <ul class="db-vaner">${state.vaner.map(v => { const n = vaneUke(v, iDag()), gjort = v.logg.includes(idag), rekke = vaneRekke(v);
-      return `<li>
-        <button type="button" class="db-vaneknapp ${gjort ? "paa" : ""}" data-a="vane" data-id="${v.id}" aria-pressed="${gjort}" aria-label="${esc(v.navn)}${gjort ? ", gjort i dag" : ""}">${esc(v.ikon || "⭐")}</button>
-        <div class="db-tekst">${esc(v.navn)}<small>${n} av ${v.maal} denne uken${n >= v.maal ? " ✓" : ""}${rekke > 1 ? ` · 🔥 ${rekke} uker` : ""}</small>
-          <span class="db-ukeprikker liten">${Array.from({ length: 7 }, (_, i) => { const d = iso(pluss(mandag, i)); return `<i class="${v.logg.includes(d) ? "paa" : ""} ${d === idag ? "idag" : ""}" title="${UKEDAG_KORT[(i + 1) % 7]}"></i>`; }).join("")}</span></div>
-      </li>`; }).join("")}</ul>`;
-}
 
 function medaljeFor(dager) { let forrige = 0; for (const m of MEDALJER) { if (dager < m) return { neste: m, forrige }; forrige = m; } return { neste: null, forrige }; }
 function dbRekker() {
@@ -581,6 +690,7 @@ let sistHentet = Date.now(), sistVaer = Date.now();
 function dbTikk(tving) {
   if (aktivFane !== "idag" || document.visibilityState !== "visible") return;
   document.querySelectorAll("[data-klokke]").forEach(el => { el.textContent = klokke(); });
+  document.querySelectorAll("[data-hilsen]").forEach(el => { el.textContent = hilsen(); });
   const h = new Date().getHours(), fast = erFast(), rot = document.documentElement;
   if (tegnetDato && tegnetDato !== iso(iDag()) && !opptatt()) { render(); return; }
   if (!fast) return;
@@ -625,3 +735,29 @@ function dbMatPenger(dg) {
   if (!middag && !penger) return "";
   return `${middag}${penger}`;
 }
+
+/* ---------------- Landskapet og «+10» ---------------- */
+
+let sistePoeng = null, sisteTrykk = null;
+document.addEventListener("click", e => { const r = e.target.closest && e.target.closest("button"), b = r && r.getBoundingClientRect(); sisteTrykk = { t: Date.now(), x: e.clientX || (b ? b.left + b.width / 2 : 0), y: e.clientY || (b ? b.top : 0) }; }, true);
+function plussTegn(n) {
+  const s = document.createElement("span");
+  s.className = "db-pluss"; s.textContent = "+" + n; s.setAttribute("aria-hidden", "true");
+  s.style.left = sisteTrykk.x + "px"; s.style.top = sisteTrykk.y + "px";
+  document.body.appendChild(s); setTimeout(() => s.remove(), 1200);
+}
+const renderUtenScene = render;
+render = function () {
+  const app = document.getElementById("app"), aktiv = document.activeElement, idx = aktiv && app.contains(aktiv) && aktiv.matches(".dv") ? [...app.querySelectorAll(".dv")].indexOf(aktiv) : -1;
+  renderUtenScene();
+  const idag = aktivFane === "idag";
+  document.documentElement.classList.toggle("scene-stor", idag);
+  if (idx >= 0) { const ny = app.querySelectorAll(".dv")[idx]; if (ny) ny.focus({ preventScroll: true }); }      // tastaturet blir stående på kortet
+  if (!idag) { if (window.SCENE) SCENE.sett({ vaer: "" }); return; }
+  const kode = vaer.naa ? vaer.naa.kode : null;
+  if (window.SCENE) SCENE.sett({ andel: sceneTall, vaer: kode == null ? "" : erSno(kode) ? "sno" : kode >= 51 ? "regn" : "" });
+  ordTilMeny();
+  const naa = { d: tegnetDato, p: poeng[tegnetDato] || 0 };
+  if (sistePoeng && sistePoeng.d === naa.d && naa.p > sistePoeng.p && sisteTrykk && Date.now() - sisteTrykk.t < 900) plussTegn(naa.p - sistePoeng.p);
+  sistePoeng = naa;
+};
