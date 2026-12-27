@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Passion+One:wght@400;700&display=swap">
-<link rel="stylesheet" href="stil.css?v=1">
+<link rel="stylesheet" href="stil.css?v=2">
 </head>
 <body>
 <div id="meny">
@@ -29,6 +29,8 @@
   <p id="lenkefeil" role="alert" hidden></p>
   <div id="topp"><p id="innledning">Hent brevene med mopeden, og lever dem i postkassen. Hold balansen, for hodet tåler ikke bakken.</p>
   <div id="skyggefelt"><label for="skygge">Kjør om kapp med</label><select id="skygge"></select></div></div>
+  <div id="grupper" role="group" aria-label="Vanskelighetsgrad"></div>
+  <p id="gruppetekst"></p>
   <ol id="ark" aria-label="Banene"></ol>
 </main>
 </div>
@@ -48,12 +50,13 @@
   <p>Kjør innom alle brevene. Da går flagget på postkassen opp, og du kan levere. Turen er over hvis hodet treffer bakken, eller du kjører i en tornebusk.</p>
   <table><tr><th scope="col">Hva</th><th scope="col">Mobil</th><th scope="col">Tastatur</th></tr>
   <tr><th scope="row">Gass</th><td>Gass</td><td>↑ eller W</td></tr><tr><th scope="row">Brems</th><td>Brems</td><td>↓ eller S</td></tr><tr><th scope="row">Len mot venstre</th><td><svg class="ik" viewBox="0 0 24 24" role="img" aria-label="Pil mot venstre"><path d="M5 9a8 8 0 1 1-.6 6M5 3.500V9h5.500"/></svg></td><td>← eller A</td></tr><tr><th scope="row">Len mot høyre</th><td><svg class="ik" viewBox="0 0 24 24" role="img" aria-label="Pil mot høyre"><path d="M19 9a8 8 0 1 0 .6 6M19 3.500V9h-5.500"/></svg></td><td>→ eller D</td></tr><tr><th scope="row">Snu</th><td><svg class="ik" viewBox="0 0 24 24" role="img" aria-label="To piler"><path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4"/></svg></td><td>Mellomrom</td></tr><tr><th scope="row">På nytt</th><td>Pause</td><td>R</td></tr></table>
-  <p>Lene deg virker best i lufta. Der kan du ta hele rundkast. Med full gass i bratte bakker må du lene deg framover.</p>
+  <p><b>Et kort trykk på len gir ett vipp.</b> Hold inne for å snurre videre, og trykk motsatt vei for å stoppe. I bratte bakker må du vippe deg framover, ellers steiler mopeden. Bremsen biter hardt: slipp den før du lander.</p>
+  <p>Brev med pil snur tyngden. Da blir taket eller veggen til vei, og du må vri mopeden rundt mens du faller.</p>
   <form method="dialog"><button class="kn hoved">Skjønner</button></form></dialog>
-<script src="motor.js?v=1"></script>
-<script src="baner.js?v=1"></script>
-<script src="turer.js?v=1"></script>
-<script src="tegn.js?v=1"></script>
-<script src="spill.js?v=2"></script>
+<script src="motor.js?v=2"></script>
+<script src="baner.js?v=2"></script>
+<script src="turer.js?v=2"></script>
+<script src="tegn.js?v=2"></script>
+<script src="spill.js?v=3"></script>
 </body>
 </html>
