@@ -34,4 +34,4 @@
 .fl-mnd i { position: absolute; left: 50%; bottom: 2px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: currentColor; }
 .fl-notat { display: block; width: 100%; min-height: 120px; padding: 10px 12px; border: 1px solid rgba(var(--ov), .16); border-radius: 14px; background: rgba(var(--ov), .05); color: var(--fg); font: inherit; font-size: 1rem; line-height: 1.5; resize: vertical; }
 .fl-snar { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; } .fl-snar a { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 4px; border-radius: 14px; background: rgba(var(--ov), .06); color: var(--fg); font-size: .8rem; font-weight: 600; text-decoration: none; } .fl-snar span { font-size: 1.4rem; line-height: 1; }
-@media (max-width: 379px) { .db .db-lys button { width: 31px; } .db .db-lysrad { padding-right: 8px; } }
+@media (max-width: 379px) { .db .db-lys .fl-endre { display: none; } }   /* ikke plass; knappen står også nederst og i Innstillinger */
