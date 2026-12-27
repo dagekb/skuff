@@ -44,14 +44,16 @@ const LIVSPLAN = (() => {
     return false;
   }
 
-  // { barn, borte, navn } for en dato. En markering i kalenderen går foran den faste ordningen.
+  // { barn, borte, besok, navn } for en dato. På dager med besøk er man hjemme, men planen legger ingen oppgaver der.
+  // En markering i kalenderen går foran den faste ordningen.
   function status(d, st) {
     st = st || les();
-    if (!st) return { barn: false, borte: false, navn: "" };
+    if (!st) return { barn: false, borte: false, besok: false, navn: "" };
     const o = (st.dager || {})[iso(d)] || {};
     return {
       barn: typeof o.barn === "boolean" ? o.barn : etterRegel(st, d),
       borte: !!o.borte,
+      besok: !!o.besok,
       navn: (st.innst.barn || "").trim() || "barnet"
     };
   }

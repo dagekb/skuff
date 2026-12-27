@@ -257,13 +257,13 @@ function poengPerDag() {
 }
 function poengIAar() { const a = String(iDag().getFullYear()); return Object.keys(poeng).reduce((s, d) => s + (d.startsWith(a) ? poeng[d] : 0), 0); }
 function nivaa(p) { return 1 + Math.floor(Math.sqrt(p / 170)); }
-// Dager på rad med noe gjort. I dag bryter ikke rekken før dagen er over, og dager man er borte, hoppes over.
+// Dager på rad med noe gjort. I dag bryter ikke rekken før dagen er over, og dager man er borte eller har besøk, hoppes over.
 function dagerPaaRad() {
   let n = 0;
   for (let i = 0; i < 400; i++) {
     const d = pluss(iDag(), -i);
     if (poeng[iso(d)]) n++;
-    else if (i > 0 && !LIVSPLAN.status(d, state).borte) break;
+    else if (i > 0 && !fri(LIVSPLAN.status(d, state))) break;
   }
   return n;
 }
@@ -309,9 +309,9 @@ function ordTilMeny() {
 }
 
 function dbSlik(dg) {
-  const type = dg.st.borte ? "Bortedag" : dg.st.barn ? "Dag med " + esc(barnNavn()) : [0, 6].includes(dg.d.getDay()) ? "Helg hjemme" : "Hjemmedag";
+  const type = dg.st.borte ? "Bortedag" : dg.st.besok ? "Dag med besøk" : dg.st.barn ? "Dag med " + esc(barnNavn()) : [0, 6].includes(dg.d.getDay()) ? "Helg hjemme" : "Hjemmedag";
   return `<h3 class="db-tittel">Slik er dagen</h3><div class="db-kontroll">
-      <p class="db-liten">${type}${dg.st.borte ? "" : " · ca. " + tidTekst(dg.kap) + " til oppgaver"}</p>
+      <p class="db-liten">${type}${fri(dg.st) ? " · ingen oppgaver" : " · ca. " + tidTekst(dg.kap) + " til oppgaver"}</p>
       ${statusKnapper(dg)}
       ${dg.st.borte ? "" : energiValg(dg)}
       ${typeof humorValg === "function" ? humorValg(dg) : ""}
@@ -442,7 +442,7 @@ function dbUke7(dg) {
     const st = LIVSPLAN.status(d, state);
     return `<button type="button" class="db-u7 ${dIso === idag ? "idag" : ""} ${fremtid ? "fremtid" : ""}" data-a="fane" data-fane="uke"
       aria-label="${stor(UKEDAG[d.getDay()])} ${d.getDate()}.${a != null ? `: ${Math.round(a * 100)} % gjort` : ""}">
-      <small>${UKEDAG_KORT[d.getDay()]}${st.barn ? " 👧" : st.borte ? " 🧳" : ""}</small>
+      <small>${UKEDAG_KORT[d.getDay()]}${st.barn ? " 👧" : st.borte ? " 🧳" : st.besok ? " ☕" : ""}</small>
       <span class="db-u7ring" style="--p:${a == null ? 0 : Math.round(a * 100)}"><b>${d.getDate()}</b></span></button>`;
   }).join("")}</nav>`;
 }
@@ -465,6 +465,7 @@ function dbDagen(dg, plan) {
   let ekstra = "";
   if (!state.oppgaver.length) ekstra = `<p class="db-liten">Du har ingen oppgaver ennå.</p><p><button type="button" class="db-knapp" data-a="fane" data-fane="oppgaver">➕ Legg inn oppgaver</button></p>`;
   else if (dg.st.borte) ekstra = `<p class="db-liten">${dg.oppg.length ? "Du er borte i dag. Dette er bare det som hører til akkurat denne dagen." : "Du er borte i dag, så ingen oppgaver er planlagt."}</p>`;
+  else if (dg.st.besok) ekstra = `<p class="db-liten">☕ Du har besøk i dag, så ingen oppgaver er planlagt. Kos deg!</p>`;
   else {
     if (!dg.oppg.length && !dg.ferdige.length) ekstra = `<p class="db-liten">Ingen oppgaver i dag${dg.kap ? "" : " (du har satt av ingen tid)"}. Kos deg!</p>`;
     const mer = state.oppgaver.filter(o => !o.ferdig && o.gjort !== dg.iso && plan.plassert[o.id] !== 0)
@@ -732,9 +733,9 @@ function dbUken(plan) {
     <div class="db-uke">${Array.from({ length: 7 }, (_, i) => {
       const d = pluss(iDag(), i), dIso = iso(d), st = LIVSPLAN.status(d, state), dag = plan.dager.find(x => x.iso === dIso);
       const avt = typeof avtalerFor === "function" ? avtalerFor(d) : [], v = vaerFor(d);
-      return `<div class="db-ukedag ${dIso === idag ? "idag" : ""} ${st.borte ? "borte" : st.barn ? "barn" : ""}">
+      return `<div class="db-ukedag ${dIso === idag ? "idag" : ""} ${st.borte ? "borte" : st.barn ? "barn" : st.besok ? "besok" : ""}">
         <p class="db-ukehode"><small>${i === 0 ? "I dag" : UKEDAG_KORT[d.getDay()]}</small><b>${d.getDate()}</b>${v ? `<span>${vaerIkon(v.kode)}</span>` : ""}</p>
-        ${st.borte ? `<p class="db-hendelse">🧳 Borte</p>` : st.barn ? `<p class="db-hendelse barn">👧 ${esc(barnNavn())}</p>` : ""}
+        ${st.borte ? `<p class="db-hendelse">🧳 Borte</p>` : st.barn ? `<p class="db-hendelse barn">👧 ${esc(barnNavn())}</p>` : ""}${st.besok ? `<p class="db-hendelse besok">☕ Besøk</p>` : ""}
         ${avt.slice(0, 3).map(a => `<p class="db-hendelse">${a.type === "bursdag" ? "🎂" : a.tid ? `<b>${esc(a.tid)}</b>` : "📌"} ${esc(a.tittel)}</p>`).join("")}
         ${dag && dag.oppg.length ? `<p class="db-hendelse oppg">✅ ${dag.oppg.length} ${dag.oppg.length === 1 ? "oppgave" : "oppgaver"}</p>` : ""}
       </div>`;

@@ -47,10 +47,10 @@ function upApne(mandag, idag, hvorfor) {
   upTimere.forEach(clearTimeout); upTimere = [];
   const plan = lagPlan(), sondag = iso(pluss(mandag, 6));
   const dager = plan.dager.filter(dg => dg.iso >= iso(mandag) && dg.iso <= sondag);
-  const barn = dager.filter(d => d.st.barn).length, borte = dager.filter(d => d.st.borte).length, avt = dager.reduce((s, d) => s + avtalerFor(d.d).length, 0), oppg = dager.reduce((s, d) => s + d.oppg.length, 0);
+  const barn = dager.filter(d => d.st.barn).length, borte = dager.filter(d => d.st.borte).length, besok = dager.filter(d => d.st.besok).length, avt = dager.reduce((s, d) => s + avtalerFor(d.d).length, 0), oppg = dager.reduce((s, d) => s + d.oppg.length, 0);
   const mp = matplan(), harMat = !!(mp && mp.weeks && mp.weeks[ukeNokkel(mandag)]);
   const steg = [
-    ["📅", "Kalenderen", [barn ? `${apFlertall(barn, "dag", "dager")} med ${barnNavn()}` : "", borte ? `borte ${apFlertall(borte, "dag", "dager")}` : ""].filter(Boolean).join(", ") || "hjemme hele uken"],
+    ["📅", "Kalenderen", [barn ? `${apFlertall(barn, "dag", "dager")} med ${barnNavn()}` : "", borte ? `borte ${apFlertall(borte, "dag", "dager")}` : "", besok ? `besøk ${apFlertall(besok, "dag", "dager")}` : ""].filter(Boolean).join(", ") || "hjemme hele uken"],
     ["📌", "Avtalene", avt ? apFlertall(avt, "avtale", "avtaler") : "ingen avtaler"],
     ["✨", "Autopiloten", hvorfor || (upNye.length ? `${apFlertall(upNye.length, "ny ting", "nye ting")} lagt inn` : "alt var på plass fra før")],
     ["✅", "Oppgavene", oppg ? `${apFlertall(oppg, "oppgave", "oppgaver")} fordelt` : "ingen oppgaver denne uken"],
@@ -95,10 +95,10 @@ function upDag(dg, i, maks) {
     ...husk.map(h => `${esc(h.ikon)} ${esc(h.tekst)}`),
     ...rutiner.map(id => { const r = state.rutiner.find(x => x.id === id); return r ? `${esc(r.ikon || "🌅")} ${esc(r.navn)}` : ""; }).filter(Boolean)
   ];
-  return `<article class="up-dag ${dg.st.barn ? "barn" : ""} ${dg.st.borte ? "borte" : ""}">
-    <header><b>${stor(UKEDAG[dg.d.getDay()])}</b><small>${kortDato(dg.d)}</small><span>${dg.st.borte ? "🧳" : ""}${dg.st.barn ? "👧" : ""}${dg.v ? ` ${vaerIkon(dg.v.kode)} ${grader(dg.v.maks)}` : ""}</span></header>
+  return `<article class="up-dag ${dg.st.barn ? "barn" : ""} ${fri(dg.st) ? "borte" : ""}">
+    <header><b>${stor(UKEDAG[dg.d.getDay()])}</b><small>${kortDato(dg.d)}</small><span>${dg.st.borte ? "🧳" : ""}${dg.st.barn ? "👧" : ""}${dg.st.besok ? "☕" : ""}${dg.v ? ` ${vaerIkon(dg.v.kode)} ${grader(dg.v.maks)}` : ""}</span></header>
     <div class="up-stolpe" title="${tidTekst(am)} avtaler, ${tidTekst(min)} oppgaver" aria-hidden="true"><i class="avt" style="width:${Math.round(am / maks * 100)}%"></i><i style="width:${Math.round(min / maks * 100)}%"></i></div>
-    ${punkt.length ? `<ul>${punkt.map(p => `<li>${p}</li>`).join("")}</ul>` : `<p class="svak">${dg.st.borte ? "Borte, ingenting å gjøre hjemme" : "Fri for planer"}</p>`}
+    ${punkt.length ? `<ul>${punkt.map(p => `<li>${p}</li>`).join("")}</ul>` : `<p class="svak">${dg.st.borte ? "Borte, ingenting å gjøre hjemme" : dg.st.besok ? "Besøk, ingen oppgaver" : "Fri for planer"}</p>`}
     <p class="up-middag" data-dag="${dg.iso}"></p>
   </article>`;
 }
@@ -121,13 +121,13 @@ function upRaad(dager, plan, mandag) {
   if (krasj.length) ut.push(["👧", `Du er borte og har ${esc(barnNavn())} ${liste(krasj.map(navn))}. Er ${esc(barnNavn())} med på turen? Si fra under <a href="#reise" data-up="lenke">Reise</a>, eller rett kalenderen.`]);
   const avtB = dager.filter(dg => dg.st.borte).flatMap(dg => avtalerFor(dg.d).filter(a => a.type !== "bursdag").map(a => `${esc(a.tittel)} ${navn(dg)}`));
   if (avtB.length) ut.push(["📌", `Avtaler mens du er borte: ${liste(avtB)}.`]);
-  const fulle = dager.filter(dg => { const min = dg.oppg.reduce((s, x) => s + minutter(x.o), 0); return !dg.st.borte && min > dg.kap * 1.3 && min - dg.kap >= 30; });
+  const fulle = dager.filter(dg => { const min = dg.oppg.reduce((s, x) => s + minutter(x.o), 0); return !fri(dg.st) && min > dg.kap * 1.3 && min - dg.kap >= 30; });
   if (fulle.length) ut.push(["⏳", `${stor(liste(fulle.map(navn)))} er litt full. Flytt noe om du kan.`]);
   const haster = plan.venter.filter(v => v.o.frist && v.o.frist <= dager[dager.length - 1].iso);
   if (haster.length) ut.push(["⚠️", `Fikk ikke plass før fristen: ${liste(haster.slice(0, 4).map(v => esc(v.o.tekst)))}.`]);
   reiser.filter(x => x.fra >= dager[0].iso).forEach(x => { const p = pakkStatus(x); ut.push([reiseIkon(x), `${esc(reiseNavn(x))}: du drar ${UKEDAG[fraIso(x.fra).getDay()]}. ${p.andel >= 1 ? "Kofferten er pakket." : `<a href="#reise" data-up="lenke">Pakklista er klar</a> (${p.ok} av ${p.av}).`}`]); });
   ovHendelser().filter(h => h.dato >= dager[0].iso && h.dato <= dager[dager.length - 1].iso).slice(0, 2).forEach(h => ut.push([h.type === "kommer" ? "👋" : "🎒", `${esc(stor(barnNavn()))} ${h.type === "kommer" ? "kommer" : "drar"} ${UKEDAG[fraIso(h.dato).getDay()]}. <a href="#overlevering" data-up="lenke">Se lista</a>.`]));
-  const rolige = dager.filter(dg => !dg.st.borte && !dg.oppg.length && !avtalerFor(dg.d).length);
+  const rolige = dager.filter(dg => !fri(dg.st) && !dg.oppg.length && !avtalerFor(dg.d).length);
   if (rolige.length && ut.length < 6) ut.push(["🛋️", `${stor(liste(rolige.map(navn)))} er helt fri. Hold gjerne av litt tid til deg selv.`]);
   return ut;
 }

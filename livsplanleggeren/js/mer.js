@@ -22,11 +22,11 @@ function gjennomgangKort(plan) {
     <h3>1. Dagene</h3>
     <div class="gj-dager">${dager.map(d => {
       const st = LIVSPLAN.status(d, state), l = typeof avtalerFor === "function" ? avtalerFor(d) : [];
-      return `<div class="gj-dag ${st.barn ? "barn" : ""} ${st.borte ? "borte" : ""}"><b>${UKEDAG_KORT[d.getDay()]}</b><small>${d.getDate()}.</small>
+      return `<div class="gj-dag ${st.barn ? "barn" : ""} ${st.borte ? "borte" : st.besok ? "besok" : ""}"><b>${UKEDAG_KORT[d.getDay()]}</b><small>${d.getDate()}.</small>
         ${statusKnapper({ iso: iso(d), st }, true)}
         <span class="gj-avt">${l.map(a => a.type === "bursdag" ? "🎂" : "📌").join("")}</span></div>`;
     }).join("")}</div>
-    <p class="svak liten">Trykk 👧 eller 🧳 for dagene som ikke stemmer. <button type="button" class="lenkeknapp" data-a="nyAvtale" data-dato="${mIso}">+ Legg inn en avtale</button></p>
+    <p class="svak liten">Trykk 👧, 🧳 eller ☕ (besøk) for dagene som ikke stemmer. <button type="button" class="lenkeknapp" data-a="nyAvtale" data-dato="${mIso}">+ Legg inn en avtale</button></p>
     <h3>2. Sjekkliste</h3>
     <ul class="sjekkliste">
       ${sjekk(harMat, harMat ? "Matplanen er klar." : `Ingen matplan ennå. <a href="/matplan/?uke=${mIso}">Lag matplan for uke ${ukeNr(uke)}</a>`)}
@@ -131,7 +131,7 @@ function visMerFane() {
     ${flis("#reise", "🧳", "Reise", (x => x ? `${esc(reiseNavn(x))}, ${reiseTidTekst(x)}` : "Pakkliste og huskelister")(reiseNeste()))}
     ${flis("#overlevering", "🎒", "Overlevering", `Når ${esc(barnNavn())} kommer og drar`)}
     ${flis("#rutiner", "🌅", "Rutiner og humør", `${state.rutiner.length} ${state.rutiner.length === 1 ? "rutine" : "rutiner"} · ${Object.keys(state.humor).length} dager med humør`)}
-    ${flis("#kalender", "👧", "Kalender", `Når du har ${esc(barnNavn())} og er borte`)}
+    ${flis("#kalender", "👧", "Kalender", `Når du har ${esc(barnNavn())}, er borte eller har besøk`)}
     ${flis("#innst", "⚙️", "Innstillinger", "Tid, påminnelser og sikkerhetskopi")}
     ${flis("/matplan/", "🍽️", "Matplan", "Ukemeny og handleliste")}
     ${flis("/pengeplan/", "💰", "Penger", "Forbruk, budsjett og sparetips")}

@@ -1307,7 +1307,7 @@ function renderUkeplan() {
     html += `
     <article class="dagkort ${LAGER.iso(dato) === LAGER.iso(LAGER.iDag()) ? "er-idag" : ""}">
       <header class="daghode">
-        <h3>${DAGNAVN[i]} <span class="dato">${datoStr(dato)}</span>${barnILivsplan(i) ? ` <span class="barnchip" title="Du har ${esc(livsplanStatus(i).navn)} denne dagen (fra Livsplan)">👧 ${esc(livsplanStatus(i).navn)}</span>` : ""}</h3>
+        <h3>${DAGNAVN[i]} <span class="dato">${datoStr(dato)}</span>${barnILivsplan(i) ? ` <span class="barnchip" title="Du har ${esc(livsplanStatus(i).navn)} denne dagen (fra Livsplan)">👧 ${esc(livsplanStatus(i).navn)}</span>` : ""}${livsplanStatus(i).besok ? ` <span class="barnchip" title="Du har besøk denne dagen (fra Livsplanleggeren). Trykk på antall personer hvis dere blir flere til bords.">☕ Besøk</span>` : ""}</h3>
         <div class="daghode-hoyre">
           <button class="perschip ${dag.pers ? "egen" : ""}" onclick="visDagPersoner(${i})" title="Antall personer denne dagen. Trykk for å endre." aria-label="${fmtPersoner(pers)} personer, trykk for å endre">👥 ${fmtPersoner(pers)}</button>
           <span class="dagpris">≈ ${fmtPris(dagPris(dag, pers))}</span>

@@ -20,6 +20,7 @@
   --bg: rgba(255,255,255,.08); --card: rgba(255,255,255,.07); --line: rgba(255,255,255,.15);
   --fg: #f2f3ff; --muted: #b9bfe6; --accent: #c3ccff; --accent-lys: rgba(176,188,255,.2); --paa: #171c45;
   --regn: #8fd3ff; --barn: #ffbd8a; --barn-lys: rgba(255,189,138,.18); --borte: #b7c3f5; --borte-lys: rgba(183,195,245,.16);
+  --besok: #9be0c4; --besok-lys: rgba(155,224,196,.17);
   --rod: #ffa3ad; --bra: #9be8b4; --darlig: #ffa3ad;
   /* Matplan */
   --gronn: #5b69c8; --gronn-mork: #9be8b4; --gronn-lys: rgba(176,188,255,.16);
@@ -64,6 +65,7 @@ html.lilla[data-tema="mork"] .kort { border-color: rgba(255,255,255,.15); box-sh
   --bg: rgba(255,255,255,.62); --card: rgba(255,255,255,.7); --line: rgba(45,52,100,.13);
   --fg: #232848; --muted: #5a6084; --accent: #3e4a94; --accent-lys: rgba(94,108,190,.14); --paa: #fff;
   --regn: #2c6ea8; --barn: #a5551b; --barn-lys: #fde9d9; --borte: #555b86; --borte-lys: rgba(94,108,190,.13);
+  --besok: #22705a; --besok-lys: #dcf1e8;
   --rod: #b23a3f; --bra: #3a7a50; --darlig: #b23a3f;
   --gronn: #2f3768; --gronn-mork: #3a7650; --gronn-lys: rgba(94,108,190,.12);
   --bakgrunn: transparent; --kort: rgba(255,255,255,.7); --tekst: #232848; --tekst-svak: #5a6084; --kant: rgba(45,52,100,.13);

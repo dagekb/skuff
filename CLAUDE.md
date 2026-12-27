@@ -338,6 +338,9 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   Oppgaver-fanen viser `forslagFor(sted, 5)` som brikker med ✕ («aldri foreslå» -> `state.skjultForslag`, små bokstaver, gjelder
   også sesongforslagene). «Se flere forslag» åpner en `<dialog>` (`fdApne()`) med søk, inne/ute, avkrysning og tid per valgt
   oppgave, og en liste over skjulte forslag som kan hentes tilbake. Ikke foreslå elektrisk arbeid som krever elektriker.
+- «Har besøk» (`dager[dato].besok`, eieren ba om det 27. desember 2026): en merking på linje med «borte», men man er hjemme. `fri(st)` (borte eller besøk) betyr ingen oppgaver
+  på dagen, heller ikke de som er valgt selv eller hører til akkurat den dagen (`o.dag`). Hindrer besøket en frist, legges oppgaven på første ledige dag etterpå. Rutiner, vaner,
+  avtaler og middag er som før, og besøk blir ikke en reise. Tegnet er ☕, fargene `--besok` og `--besok-lys`, og Matplan viser det i dagkortet.
 - Navnet på barnet og stedet står bare i dataene (nettleseren og databasen), aldri i koden. Stedet lagres avrundet til to desimaler.
 - Været: Open-Meteo (ingen nøkkel), hurtiglagret en time i `livsplan_vaer` (`vaer.dager`, `vaer.timer` for 30 timer, `vaer.naa`).
   Værkortet (`vaerKort()`) på I dag viser nå, time for time, 7 dager og fine dager for uteoppgaver. Uten sted vises `stedKort()`
