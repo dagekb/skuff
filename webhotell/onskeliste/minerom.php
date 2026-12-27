@@ -9,7 +9,7 @@
 //
 // Alt er POST med vanlige skjemafelt, så nettleseren slipper forhåndssjekk. Enhetene spør omtrent én gang i sekundet.
 //
-//   gjor=lag      navn, str (l/s), start (h/j/?)   nytt rom. Gir kode og nøkkel. Den som lager rommet, er «h» (rød), den andre «j» (blå).
+//   gjor=lag      navn, str (a–f), start (h/j/?)   nytt rom. Gir kode og nøkkel. Den som lager rommet, er «h» (rød), den andre «j» (blå).
 //   gjor=med      kode, navn                       sett deg ved brettet. Gir nøkkel, eller rolle «s» (ser på) når begge plassene er tatt.
 //                                                  Samme navn som en som er borte: man får plassen tilbake.
 //   gjor=hent     kode, nokkel, v                  tilstanden nå, eller bare hvem som er her når ingenting er endret siden v.
@@ -29,7 +29,10 @@ const MI_OPPHAV = ['https://skuff.no', 'https://www.skuff.no'];
 const MI_BORTE = 12;              // sekunder uten livstegn før en spiller vises som borte
 const MI_TOMT = 86400;            // rom der ingen ble med
 const MI_GAMMELT = 30 * 86400;
-const MI_STR = ['l' => [16, 51], 's' => [10, 21]];   // ruter bortover og miner. Som STR i motor.js.
+// Ruter bortover, ruter nedover og miner. Som STR i motor.js. «l» og «s» er de første brettene, med flere miner: rom som ble laget
+// med dem, spiller ferdig partiet, og får brettet i MI_ERSTATT ved omkamp.
+const MI_STR = ['a' => [10, 10, 15], 'b' => [16, 16, 39], 'c' => [22, 22, 73], 'd' => [16, 8, 19], 'e' => [24, 12, 43], 'f' => [30, 16, 73], 'l' => [16, 16, 51], 's' => [10, 10, 21]];
+const MI_ERSTATT = ['l' => 'b', 's' => 'a'];
 
 header('X-Content-Type-Options: nosniff');
 header('X-Robots-Tag: noindex, nofollow');
@@ -38,18 +41,20 @@ header('Cache-Control: no-store');
 
 function mi_tabeller(): void {
     try {
-        if ((int)verdi('SELECT v FROM ol_meta WHERE k = "mi_skjema"') >= 1) return;
-    } catch (PDOException $e) { /* ønskelistens tabeller finnes ikke ennå */ }
+        $v = (int)verdi('SELECT v FROM ol_meta WHERE k = "mi_skjema"');
+        if ($v >= 2) return;
+    } catch (PDOException $e) { $v = 0; /* ønskelistens tabeller finnes ikke ennå */ }
     sjekk_skjema();
     db()->exec("CREATE TABLE IF NOT EXISTS mi_rom (
         kode CHAR(5) PRIMARY KEY, str CHAR(1) NOT NULL, v INT UNSIGNED NOT NULL DEFAULT 1,
-        g INT UNSIGNED NOT NULL DEFAULT 1, start CHAR(1) NOT NULL, kart VARCHAR(256) NOT NULL, trekk TEXT NOT NULL,
+        g INT UNSIGNED NOT NULL DEFAULT 1, start CHAR(1) NOT NULL, kart VARCHAR(1000) NOT NULL, trekk TEXT NOT NULL,
         opp CHAR(1) NOT NULL DEFAULT '', omk CHAR(1) NOT NULL DEFAULT '',
         h_navn VARCHAR(20) NOT NULL, j_navn VARCHAR(20) NOT NULL DEFAULT '',
         h_nokkel CHAR(64) NOT NULL, j_nokkel CHAR(64) NOT NULL DEFAULT '',
         h_sist INT UNSIGNED NOT NULL DEFAULT 0, j_sist INT UNSIGNED NOT NULL DEFAULT 0,
         sist INT UNSIGNED NOT NULL, KEY (sist)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
-    q("REPLACE INTO ol_meta (k, v) VALUES ('mi_skjema', '1')");
+    if ($v === 1) db()->exec('ALTER TABLE mi_rom MODIFY kart VARCHAR(1000) NOT NULL');   // større brett
+    q("REPLACE INTO ol_meta (k, v) VALUES ('mi_skjema', '2')");
 }
 
 function mi_feil(string $tekst, int $status = 400, array $mer = []): never {
@@ -73,30 +78,41 @@ function mi_navn(): string {
 
 // ---------- Brettet ----------
 
-function mi_rundt(int $b, int $i, int $r): array {
+function mi_rundt(int $b, int $h, int $i, int $r): array {
     $y = intdiv($i, $b); $x = $i % $b; $ut = [];
-    for ($v = max(0, $y - $r); $v <= min($b - 1, $y + $r); $v++) for ($u = max(0, $x - $r); $u <= min($b - 1, $x + $r); $u++) $ut[] = $v * $b + $u;
+    for ($v = max(0, $y - $r); $v <= min($h - 1, $y + $r); $v++) for ($u = max(0, $x - $r); $u <= min($b - 1, $x + $r); $u++) $ut[] = $v * $b + $u;
     return $ut;
 }
 // Ett tegn per rute: x er en mine, ellers tallet i ruta. Naboen til seg selv er med i rundt(), men en rute uten mine teller ikke seg selv.
 function mi_kart(string $str): string {
-    [$b, $m] = MI_STR[$str];
-    $alle = range(0, $b * $b - 1); $mine = [];
-    for ($i = 0; $i < $m; $i++) { $j = random_int($i, $b * $b - 1); [$alle[$i], $alle[$j]] = [$alle[$j], $alle[$i]]; $mine[$alle[$i]] = true; }
-    $kart = '';
-    for ($i = 0; $i < $b * $b; $i++) $kart .= isset($mine[$i]) ? 'x' : (string)count(array_filter(mi_rundt($b, $i, 1), fn($x) => isset($mine[$x])));
+    [$b, $h, $m] = MI_STR[$str]; $n = $b * $h;
+    $alle = range(0, $n - 1); $mine = [];
+    for ($i = 0; $i < $m; $i++) { $j = random_int($i, $n - 1); [$alle[$i], $alle[$j]] = [$alle[$j], $alle[$i]]; $mine[$alle[$i]] = true; }
+    return mi_tegn($str, $mine);
+}
+function mi_tegn(string $str, array $mine): string {
+    [$b, $h] = MI_STR[$str]; $kart = '';
+    for ($i = 0; $i < $b * $h; $i++) $kart .= isset($mine[$i]) ? 'x' : (string)count(array_filter(mi_rundt($b, $h, $i, 1), fn($x) => isset($mine[$x])));
     return $kart;
 }
+// Det første trykket i et parti treffer aldri en mine: ligger det en der, flyttes den til en tilfeldig ledig rute.
+function mi_trygg_start(string $kart, string $str, int $felt): string {
+    if (($kart[$felt] ?? '') !== 'x') return $kart;
+    $mine = []; $ledig = [];
+    for ($i = 0; $i < strlen($kart); $i++) if ($kart[$i] === 'x') $mine[$i] = true; else $ledig[] = $i;
+    unset($mine[$felt]); $mine[$ledig[random_int(0, count($ledig) - 1)]] = true;
+    return mi_tegn($str, $mine);
+}
 function mi_ny(array $r): array {
-    [$b, $m] = MI_STR[$r['str']];
-    return ['b' => $b, 'kart' => $r['kart'], 'aapen' => [], 'poeng' => ['h' => 0, 'j' => 0], 'bombe' => ['h' => true, 'j' => true], 'tur' => $r['start'], 'nr' => 0, 'maal' => intdiv($m + 1, 2), 'vinner' => ''];
+    [$b, $h, $m] = MI_STR[$r['str']];
+    return ['b' => $b, 'h' => $h, 'kart' => $r['kart'], 'aapen' => [], 'poeng' => ['h' => 0, 'j' => 0], 'bombe' => ['h' => true, 'j' => true], 'tur' => $r['start'], 'nr' => 0, 'maal' => intdiv($m + 1, 2), 'vinner' => ''];
 }
 // Gjør trekket på $s. Usann hvis det ikke er lov.
 function mi_gjor(array &$s, string $t): bool {
-    if (!preg_match('/^(b?)(\d{1,3})$/D', $t, $m) || (int)$m[2] >= $s['b'] ** 2 || $s['vinner'] !== '') return false;
+    if (!preg_match('/^(b?)(\d{1,3})$/D', $t, $m) || (int)$m[2] >= $s['b'] * $s['h'] || $s['vinner'] !== '') return false;
     $hvem = $s['tur']; $andre = $hvem === 'h' ? 'j' : 'h'; $felt = (int)$m[2]; $bombe = $m[1] === 'b';
     if ($bombe && (!$s['bombe'][$hvem] || $s['poeng'][$hvem] >= $s['poeng'][$andre])) return false;
-    $ko = array_filter($bombe ? mi_rundt($s['b'], $felt, 2) : [$felt], fn($i) => !isset($s['aapen'][$i]));
+    $ko = array_filter($bombe ? mi_rundt($s['b'], $s['h'], $felt, 2) : [$felt], fn($i) => !isset($s['aapen'][$i]));
     if (!$ko) return false;
     $funnet = 0;
     while ($ko) {
@@ -104,7 +120,7 @@ function mi_gjor(array &$s, string $t): bool {
         if (isset($s['aapen'][$i])) continue;
         $s['aapen'][$i] = true;
         if ($s['kart'][$i] === 'x') $funnet++;
-        elseif ($s['kart'][$i] === '0') foreach (mi_rundt($s['b'], $i, 1) as $n) if (!isset($s['aapen'][$n])) $ko[] = $n;
+        elseif ($s['kart'][$i] === '0') foreach (mi_rundt($s['b'], $s['h'], $i, 1) as $n) if (!isset($s['aapen'][$n])) $ko[] = $n;
     }
     if ($bombe) $s['bombe'][$hvem] = false;
     $s['poeng'][$hvem] += $funnet; $s['nr']++;
@@ -230,13 +246,15 @@ function mi_handling(string $gjor): never {
         if ($gjor === 'trekk' && $s['vinner'] === '' && post('nr', 4) === (string)$s['nr']) {
             $t = post('t', 4);
             if ($s['tur'] !== $rolle) mi_feil('Det er ikke din tur.', 409);
+            if ($s['nr'] === 0 && ctype_digit($t)) $s['kart'] = mi_trygg_start($s['kart'], $r['str'], (int)$t);
             if (!mi_gjor($s, $t)) mi_feil('Det trekket går ikke.', 409);
-            mi_lagre($r, $rolle, 'trekk = ?', [trim($r['trekk'] . ' ' . $t)]);
+            mi_lagre($r, $rolle, 'trekk = ?, kart = ?', [trim($r['trekk'] . ' ' . $t), $s['kart']]);
         }
         if ($gjor === 'oppgi' && $s['vinner'] === '') mi_lagre($r, $rolle, 'opp = ?', [$rolle]);
         if ($gjor === 'omkamp' && $s['vinner'] !== '' && $r['omk'] !== $rolle) {
             if ($r['omk'] === '') mi_lagre($r, $rolle, 'omk = ?', [$rolle]);
-            mi_lagre($r, $rolle, 'g = g + 1, start = ?, kart = ?, trekk = "", opp = "", omk = ""', [$r['start'] === 'h' ? 'j' : 'h', mi_kart($r['str'])]);
+            $str = MI_ERSTATT[$r['str']] ?? $r['str'];
+            mi_lagre($r, $rolle, 'g = g + 1, str = ?, start = ?, kart = ?, trekk = "", opp = "", omk = ""', [$str, $r['start'] === 'h' ? 'j' : 'h', mi_kart($str)]);
         }
     }
     db()->commit();

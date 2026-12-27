@@ -11,12 +11,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Saira+Stencil+One&display=swap">
-<link rel="stylesheet" href="stil.css?v=1">
+<link rel="stylesheet" href="stil.css?v=2">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <symbol id="f0" viewBox="0 0 24 24"><path d="M7 3.500v17" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"/><path d="M8.500 3.500 20 8.500 8.500 13.500z" fill="currentColor"/></symbol>
   <symbol id="f1" viewBox="0 0 24 24"><path d="M6 3.500v17" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"/><path d="M7.500 4H20l-3.500 4.700L20 13.500H7.500z" fill="currentColor"/></symbol>
+  <symbol id="trygg" viewBox="0 0 24 24"><path d="m5 12.800 4.700 4.700L19 7.500" fill="none" stroke="currentColor" stroke-width="3.400" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="mine" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/><circle cx="12" cy="12" r="6.500" fill="currentColor"/><circle cx="9.800" cy="9.600" r="1.700" fill="var(--glans,#fff)"/></symbol>
   <symbol id="bombe" viewBox="0 0 24 24"><circle cx="10" cy="14.500" r="7.500" fill="currentColor"/><path d="m14.500 8.500 2-2M17 6.500c1-2.500 3-2 4.500-3.500" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/><circle cx="7.500" cy="12" r="1.600" fill="var(--glans,#fff)"/></symbol>
 </defs></svg>
@@ -37,12 +38,13 @@
   <section id="bordet" aria-label="Brettet">
     <div id="tavle">
       <div class="lag l0" id="lag0"><svg class="fl" aria-hidden="true"><use href="#f0"/></svg><div class="hvem"><b></b><small></small></div><svg class="bo" aria-hidden="true"><use href="#bombe"/></svg><strong>0</strong></div>
-      <div class="midt"><svg aria-hidden="true"><use href="#mine"/></svg><strong id="igjen">51</strong><small id="maal">først til 26</small></div>
+      <div class="midt"><svg aria-hidden="true"><use href="#mine"/></svg><strong id="igjen">39</strong><small id="maal">først til 20</small></div>
       <div class="lag l1" id="lag1"><strong>0</strong><svg class="bo" aria-hidden="true"><use href="#bombe"/></svg><div class="hvem"><b></b><small></small></div><svg class="fl" aria-hidden="true"><use href="#f1"/></svg></div>
     </div>
-    <div id="ramme"><div id="brett" role="group" aria-label="Rutene. Bruk piltastene, og Enter for å åpne."></div></div>
+    <div id="ramme"><div id="brett" role="group" aria-label="Rutene. Bruk piltastene, Enter for å åpne, og skift og Enter for å merke som trygg."></div></div>
     <div id="rad">
       <div id="hode"><p id="status" role="status">Din tur</p><p id="under"></p></div>
+      <button class="kn" id="merkKn" aria-pressed="false" aria-label="Merk trygge ruter" title="Merk trygge ruter"><svg aria-hidden="true"><use href="#trygg"/></svg></button>
       <button class="kn" id="bombeKn" aria-pressed="false"><svg aria-hidden="true"><use href="#bombe"/></svg><span>Bombe</span></button>
     </div>
   </section>
@@ -52,7 +54,7 @@
       <hr>
       <h2>Lag et rom</h2>
       <div class="to">
-        <div><span class="lab" id="l1">Brett</span><div class="valg" id="romstr" role="group" aria-labelledby="l1"><button data-v="l">16 × 16</button><button data-v="s">10 × 10</button></div></div>
+        <div><span class="lab" id="l1">Brett</span><div class="valg brettvalg" id="romstr" role="group" aria-labelledby="l1"></div></div>
         <div><span class="lab" id="l2">Hvem begynner?</span><div class="valg" id="romstart" role="group" aria-labelledby="l2"><button data-v="h">Jeg</button><button data-v="j">Den andre</button><button data-v="?">Tilfeldig</button></div></div>
       </div>
       <button class="kn hoved" id="lagRom">Lag rom og få en kode</button>
@@ -69,7 +71,7 @@
     <div id="oppsett" class="blokk">
       <div><label for="nivaa">Motstander</label><select id="nivaa"></select></div>
       <div class="to">
-        <div><span class="lab" id="l3">Brett</span><div class="valg" id="pcstr" role="group" aria-labelledby="l3"><button data-v="l">16 × 16</button><button data-v="s">10 × 10</button></div></div>
+        <div><span class="lab" id="l3">Brett</span><div class="valg brettvalg" id="pcstr" role="group" aria-labelledby="l3"></div></div>
         <div><span class="lab" id="l4">Hvem begynner?</span><div class="valg" id="pcstart" role="group" aria-labelledby="l4"><button data-v="h">Jeg</button><button data-v="j">Maskinen</button><button data-v="?">Tilfeldig</button></div></div>
       </div>
     </div>
@@ -81,16 +83,18 @@
   <h2 id="hj">Slik spiller du</h2>
   <p>Her skal du <b>finne</b> minene, ikke unngå dem. Dere leter på det samme brettet.</p>
   <ul>
+    <li><b>Den aller første ruta</b> i et parti er aldri en mine.</li>
     <li><b>Finner du en mine</b>, får du ett poeng og fortsetter.</li>
     <li><b>Bommer du</b>, åpnes ruta, og turen går til den andre.</li>
     <li><b>Tallet i en rute</b> sier hvor mange av de åtte rutene rundt som har en mine. Det ser dere begge, så en bom kan hjelpe motstanderen.</li>
     <li><b>Bomben</b> åpner 5 × 5 ruter på en gang. Du har én, og kan bare bruke den når du ligger under.</li>
-    <li><b>Det er 51 miner</b> på det store brettet, og den som først har 26, vinner. På det lille er det 21, og først til 11.</li>
+    <li><b>Den som først har over halvparten</b> av minene, vinner. Tallet midt over brettet sier hvor mange som er igjen.</li>
+    <li><b>Er du sikker på at en rute er trygg?</b> Høyreklikk på den, eller hold inne skift og klikk. Da kan du ikke åpne den før du fjerner merket på samme måte. <span class="beror">På mobil og nettbrett trykker du på haken ved siden av bomben først.</span> Bare du ser merkene dine. Bomben åpner også merkede ruter rundt der den faller.</li>
   </ul>
   <p>På mobil: hold fingeren på brettet, så får du en lupe. Skyv til riktig rute og slipp. Vil du angre, skyver du ut av brettet.</p>
   <form method="dialog"><button class="kn hoved">Skjønner</button></form>
 </dialog>
-<script src="motor.js?v=1"></script>
-<script src="spill.js?v=2"></script>
+<script src="motor.js?v=2"></script>
+<script src="spill.js?v=3"></script>
 </body>
 </html>

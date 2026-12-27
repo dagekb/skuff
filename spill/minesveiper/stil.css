@@ -1,12 +1,12 @@
 /* Minesveiper: et sjøkart. Skjulte ruter er vann, tallene er dybdetall, og rammen er gradestokken langs kanten av kartet. */
 :root{color-scheme:light;--bg:#f2dfab;--kyst:#e3c988;--blekk:#0f2f3a;--svak:#4d6166;--papir:#fffdf5;--strek:#d9cfae;--felt:#fff;
---sjo:#3b9bb3;--sjol:#66bccf;--sjom:#2c8199;--bunn:#fbf8ec;--rute:#cfd8cd;--r0:#cf241d;--r1:#1c4fc4;--gul:#ffcf33;--fare:#b3190f;
+--sjo:#3b9bb3;--sjol:#66bccf;--sjom:#2c8199;--bunn:#fbf8ec;--rute:#cfd8cd;--r0:#cf241d;--r1:#1c4fc4;--gul:#ffcf33;--fare:#b3190f;--trygg:#2b7a4b;--tryggl:#57a878;
 --t1:#1f5fd0;--t2:#1f7a3a;--t3:#c8281f;--t4:#2a2a8c;--t5:#8a2a12;--t6:#0c6f7b;--t7:#1b1b1b;--t8:#5f5f5f}
 @media(prefers-color-scheme:dark){:root:not([data-tema="lys"]){color-scheme:dark;--bg:#0a1c24;--kyst:#12303a;--blekk:#eaf3ef;--svak:#a4babb;--papir:#11303b;--strek:#28505d;--felt:#0a1c24;
---sjo:#23708a;--sjol:#3a8da8;--sjom:#195469;--bunn:#0b232c;--rute:#1d4250;--r0:#d63a32;--r1:#3567e6;--fare:#ffa198;
+--sjo:#23708a;--sjol:#3a8da8;--sjom:#195469;--bunn:#0b232c;--rute:#1d4250;--r0:#d63a32;--r1:#3567e6;--fare:#ffa198;--trygg:#2f8a55;--tryggl:#5bb583;
 --t1:#7db4ff;--t2:#7fdc97;--t3:#ff8f86;--t4:#bdb9ff;--t5:#ffb27a;--t6:#6fe0e6;--t7:#f0f0f0;--t8:#b5c1c6}}
 :root[data-tema="mork"]{color-scheme:dark;--bg:#0a1c24;--kyst:#12303a;--blekk:#eaf3ef;--svak:#a4babb;--papir:#11303b;--strek:#28505d;--felt:#0a1c24;
---sjo:#23708a;--sjol:#3a8da8;--sjom:#195469;--bunn:#0b232c;--rute:#1d4250;--r0:#d63a32;--r1:#3567e6;--fare:#ffa198;
+--sjo:#23708a;--sjol:#3a8da8;--sjom:#195469;--bunn:#0b232c;--rute:#1d4250;--r0:#d63a32;--r1:#3567e6;--fare:#ffa198;--trygg:#2f8a55;--tryggl:#5bb583;
 --t1:#7db4ff;--t2:#7fdc97;--t3:#ff8f86;--t4:#bdb9ff;--t5:#ffb27a;--t6:#6fe0e6;--t7:#f0f0f0;--t8:#b5c1c6}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -19,7 +19,7 @@ button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;padding:0;touch-action:manipulation}
 button:disabled{cursor:default}
 :focus-visible{outline:3px solid var(--gul);outline-offset:2px;box-shadow:0 0 0 2px var(--blekk)}
-header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;max-width:1180px;margin:0 auto;padding:12px 16px 6px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;max-width:var(--maks);margin:0 auto;padding:12px 16px 6px}
 .tilbake{color:var(--svak);text-decoration:none;font-weight:700;min-height:44px;display:flex;align-items:center;width:100%;margin-bottom:-14px}
 .tilbake:hover{color:var(--blekk)}
 h1{margin:0;font:400 38px/1 "Saira Stencil One",Barlow,sans-serif}
@@ -33,8 +33,11 @@ h2{margin:0;font-size:19px;line-height:1.2;font-weight:700}
 .ikon:hover{background:var(--kyst)}
 .ik{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.200;stroke-linecap:round;stroke-linejoin:round}
 .tema[aria-pressed="true"] .maane,.tema[aria-pressed="false"] .sol{display:none}
-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,350px);gap:clamp(18px,3vw,40px);max-width:1180px;margin:0 auto;padding:8px 16px 40px;align-items:start}
-#bordet{width:min(100%,max(300px,calc(100vh - 262px)));justify-self:end}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,350px);gap:clamp(18px,3vw,40px);max-width:var(--maks);margin:0 auto;padding:8px 16px 40px;align-items:start}
+/* --n og --m er kolonner og rader slik brettet vises. Brettet fyller høyden på skjermen, men rutene blir aldri under 18 punkter så lenge det er plass i bredden. */
+:root{--n:16;--m:16;--maks:1180px;--utenom:262px;--bb:max(calc(var(--n)*18px),calc((100vh - var(--utenom))*var(--n)/var(--m)))}
+:root.bred{--maks:1640px}
+#bordet{width:min(100%,max(340px,var(--bb)));justify-self:end}
 
 /* poengtavla: den som er i tur, har fylt farge */
 #tavle{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;margin-bottom:10px}
@@ -54,23 +57,24 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,350px);gap:cl
 .midt small{grid-column:1/-1;font-size:14px;font-weight:600;color:var(--svak);margin-top:3px;white-space:nowrap}
 
 /* gradestokken: ett svart og ett hvitt felt per rute */
-#ramme{--n:16;--k:9px;--z:repeating-linear-gradient(90deg,var(--blekk) 0 calc(100%/var(--n)),var(--papir) 0 calc(200%/var(--n)));--zl:repeating-linear-gradient(180deg,var(--blekk) 0 calc(100%/var(--n)),var(--papir) 0 calc(200%/var(--n)));
+#ramme{width:min(100%,var(--bb));margin-inline:auto;--k:9px;--z:repeating-linear-gradient(90deg,var(--blekk) 0 calc(100%/var(--n)),var(--papir) 0 calc(200%/var(--n)));--zl:repeating-linear-gradient(180deg,var(--blekk) 0 calc(100%/var(--m)),var(--papir) 0 calc(200%/var(--m)));
 position:relative;padding:var(--k);border:2px solid var(--blekk);border-radius:3px;background:
 var(--z) var(--k) 0/calc(100% - 2*var(--k)) calc(var(--k) - 3px) no-repeat,var(--z) var(--k) 100%/calc(100% - 2*var(--k)) calc(var(--k) - 3px) no-repeat,
 var(--zl) 0 var(--k)/calc(var(--k) - 3px) calc(100% - 2*var(--k)) no-repeat,var(--zl) 100% var(--k)/calc(var(--k) - 3px) calc(100% - 2*var(--k)) no-repeat,var(--papir)}
-#brett{container-type:inline-size;position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));aspect-ratio:1;outline:2px solid var(--blekk);background:var(--rute);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-#brett.kan{touch-action:none;cursor:crosshair}
-.r{display:grid;place-items:center;aspect-ratio:1;cursor:inherit;border-radius:0;font:700 calc(66cqw/var(--n))/1 Barlow,sans-serif;box-shadow:inset -1px -1px 0 var(--rute);background:var(--bunn);overflow:hidden}
+#brett{container-type:inline-size;position:relative;display:grid;grid-template:repeat(var(--m),minmax(0,1fr))/repeat(var(--n),minmax(0,1fr));aspect-ratio:var(--n)/var(--m);outline:2px solid var(--blekk);background:var(--rute);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#brett:is(.kan,.merker){touch-action:none;cursor:crosshair}
+.r{display:grid;place-items:center;cursor:inherit;border-radius:0;font:700 calc(66cqw/var(--n))/1 Barlow,sans-serif;box-shadow:inset -1px -1px 0 var(--rute);background:var(--bunn);overflow:hidden}
 .r svg{width:80%;height:80%;pointer-events:none}
 .r.sk{background:var(--sjo);box-shadow:inset 0 calc(6cqw/var(--n)) 0 var(--sjol),inset -1px -1px 0 var(--sjom)}
+.r.sk.trygg{background:var(--trygg);color:#fff;box-shadow:inset 0 calc(6cqw/var(--n)) 0 var(--tryggl),inset -1px -1px 0 var(--sjom)}.r.sk.trygg:is(.hint,.venter){color:#0f2f3a}#brett.kan:not(.merker) .r.trygg{cursor:not-allowed}
 .r.t1{color:var(--t1)}.r.t2{color:var(--t2)}.r.t3{color:var(--t3)}.r.t4{color:var(--t4)}.r.t5{color:var(--t5)}.r.t6{color:var(--t6)}.r.t7{color:var(--t7)}.r.t8{color:var(--t8)}
 .r.m0{background:var(--r0);color:#fff}.r.m1{background:var(--r1);color:#fff}
 .r.glemt{color:var(--blekk);--glans:var(--sjo)}
-#brett.kan .r.sk.sikte,#lupe .sikte,.r.sk.omr,#lupe .omr{background:var(--gul);box-shadow:inset 0 0 0 2px var(--blekk)}
+#brett:is(.kan,.merker) .r.sk.sikte,#lupe .sikte,.r.sk.omr,#lupe .omr{background:var(--gul);box-shadow:inset 0 0 0 2px var(--blekk)}
 .r.omr:not(.sk){background:color-mix(in srgb,var(--gul) 45%,var(--bunn))}.r.omr:is(.m0,.m1){background:color-mix(in srgb,var(--gul) 35%,var(--r0))}.r.m1.omr{background:color-mix(in srgb,var(--gul) 25%,var(--r1))}
 .r.venter{background:var(--sjol);animation:puls .7s infinite alternate}
 .r.siste{outline:3px solid var(--gul);outline-offset:-3px;z-index:1}
-.r.hint{background:var(--gul);animation:puls .6s 4 alternate}
+.r.hint,.r.sk.trygg.hint{background:var(--gul);animation:puls .6s 4 alternate}
 .r:focus-visible{outline:3px solid var(--gul);outline-offset:-3px;z-index:2;box-shadow:inset 0 0 0 5px var(--blekk)}
 .r.ny{animation:dukk .24s ease-out backwards}
 .r.fant{animation:fant .38s cubic-bezier(.3,1.600,.5,1) backwards;z-index:1}
@@ -93,7 +97,8 @@ main.lobby #rad{display:none}
 .kn.hoved{background:var(--blekk);color:var(--bg)}.kn.hoved:hover:not(:disabled){background:var(--blekk);opacity:.88}
 .kn:disabled{opacity:.45}
 .kn.sikker{background:var(--fare);border-color:var(--fare);color:var(--papir)}
-#bombeKn svg{width:24px;height:24px;--glans:var(--papir)}
+#bombeKn svg,#merkKn svg{width:24px;height:24px;--glans:var(--papir)}#merkKn{padding:8px 11px;color:var(--trygg)}#merkKn[aria-pressed=true]{background:var(--trygg);color:#fff}#merkKn:hover{color:var(--blekk)}#merkKn[aria-pressed=true]:hover{background:var(--trygg);color:#fff}
+@media not all and (any-pointer:coarse){#merkKn,.beror{display:none!important}} /* med mus: høyreklikk */
 #bombeKn[aria-pressed=true]{background:var(--gul);color:#0f2f3a;border-color:#0f2f3a}#bombeKn[aria-pressed=true] svg{--glans:var(--gul)}
 #ark{display:grid;gap:18px;padding:20px 18px;border:2px solid var(--blekk);border-radius:12px;background:var(--papir)}
 .blokk{display:grid;gap:14px}
@@ -107,6 +112,7 @@ hr{width:100%;margin:4px 0;border:0;border-top:2px solid var(--strek)}
 .valg button+button{border-left:2px solid var(--blekk)}
 .valg button[aria-pressed=true]{background:var(--blekk);color:var(--papir)}
 .valg button:focus-visible{outline-offset:-5px;box-shadow:none}
+.brettvalg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--blekk)}.brettvalg button{display:grid;justify-items:center;align-content:end;gap:5px;min-height:58px;padding:7px 2px 6px;background:var(--papir)}.brettvalg button+button{border-left:0}.brettvalg button i{border:2px solid currentColor;border-radius:2px;background:color-mix(in srgb,var(--sjo) 45%,transparent)}
 .kodefelt{display:flex;gap:10px}
 #kode{flex:1;text-align:center;letter-spacing:.140em;font-size:22px;font-weight:700}
 .knapper{display:flex;flex-wrap:wrap;gap:8px}.knapper .kn{flex:1 1 auto}
@@ -126,7 +132,7 @@ dialog p{margin:10px 0}dialog ul{margin:10px 0;padding-left:20px}dialog li{margi
 dialog h2{font:400 26px/1.100 "Saira Stencil One",Barlow,sans-serif}
 @media(max-width:819px),(max-width:1000px) and (orientation:portrait){
  main{grid-template-columns:minmax(0,1fr);gap:16px;padding-top:2px}
- #bordet{justify-self:center;width:min(100%,max(300px,calc(100vh - 300px)))}
+ :root{--utenom:300px}#bordet{justify-self:center;width:min(100%,max(460px,var(--bb)))}
  main.lobby #ark{order:-1}
  #ark{width:100%;max-width:640px;justify-self:center}
 }
