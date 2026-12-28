@@ -91,11 +91,20 @@ const MUSIKK = (() => {
    Hver tone er to litt ulike svingninger (strengene i et piano er aldri helt like), et filter som gjør klangen mørkere
    mens tonen dør ut, og et lite dunk fra hammeren. Lett nok for en gammel iPad. */
 const PIANO = (() => {
-  let ac = null, ut = null, stoy = null, bolger = null, pedal = false;
+  let ac = null, ut = null, stoy = null, bolger = null, pedal = false, lytter = false, prover = 0;
   const nede = new Map(); let alle = [];
+  // iPad og iPhone: uten «playback» er pianoet stumt når stillebryteren er på. Med mikrofonen på må det være «play-and-record».
+  function okt(mik) { lytter = !!mik; try { if (navigator.audioSession) navigator.audioSession.type = lytter ? "play-and-record" : "playback"; } catch (e) {} }
+  // Safari slår bare på lyden når fingeren slippes (pointerup, touchend, click), ikke når den treffer skjermen. Er lyden
+  // fortsatt stum etterpå, for eksempel etter en telefonsamtale eller skjermlås, lages den på nytt ved neste trykk.
+  function vekk() {
+    if (!start() || ac.state === "running" || lytter || prover) return; const a = ac;
+    prover = setTimeout(() => { prover = 0; if (ac !== a || a.state === "running" || lytter) return; ac = null; nede.clear(); alle = []; try { a.close(); } catch (e) {} }, 700);
+  }
   function start() {
     try {
       if (!ac) {
+        okt(lytter);
         ac = new (window.AudioContext || window.webkitAudioContext)();
         const k = ac.createDynamicsCompressor(); k.threshold.value = -16; k.ratio.value = 5; k.release.value = .2;
         ut = ac.createGain(); ut.gain.value = .95; ut.connect(k); k.connect(ac.destination);
@@ -151,7 +160,7 @@ const PIANO = (() => {
   }
   function stille() { pedal = false; nede.clear(); if (!ac) return; alle.forEach(v => { v.venter = false; v.sluppet = false; v.slipp(naa(), true); }); alle = []; }
   const fanfare = () => [60, 64, 67, 72, 67, 72].forEach((m, i) => spill(m, { lengde: i > 4 ? .9 : .2, naar: i * .13, styrke: .6 }));
-  return { start, ned, opp, spill, pedal: settPedal, erPedal: () => pedal, klikk, tromme, stille, fanfare, naa, ac: () => ac };
+  return { start, vekk, okt, ned, opp, spill, pedal: settPedal, erPedal: () => pedal, klikk, tromme, stille, fanfare, naa, ac: () => ac };
 })();
 
 /* ---------- Les høyt ---------- */
