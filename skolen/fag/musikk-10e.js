@@ -68,7 +68,7 @@ const bred = f => `<div class="ftabb" style="width:100%">${f}</div>`;   // valg 
 const midi = F.mus.midi, ganger = (s, n) => Array(n).fill(s).join(" ");
 // Tonearter: tonene i skalaen, og akkordene på hvert trinn. Besifringen skrives på norsk (H og B), med ♯ og ♭ for de andre
 const TONEART = Object.fromEntries(Object.entries({ C: "C D E F G A H", G: "G A H C D E F#", D: "D E F# G A H C#", A: "A H C# D E F# G#", E: "E F# G# A H C# D#", F: "F G A Bb C D E", Bb: "Bb C D Eb F G A", Eb: "Eb F G Ab Bb C D" }).map(([k, s]) => [k, s.split(" ")]));
-const bsk = n => n === "Bb" ? "B" : n.replace("#", "♯").replace(/b$/, "♭"), ROM = ["I", "ii", "iii", "IV", "V", "vi", "vii°"], ART = ["", "m", "m", "", "", "m", "°"];
+const bsk = n => ({ Bb: "B", Eb: "Ess", Ab: "Ass", Db: "Dess", Gb: "Gess" })[n] || n.replace("#", "♯"), ROM = ["I", "ii", "iii", "IV", "V", "vi", "vii°"], ART = ["", "m", "m", "", "", "m", "°"];
 const akkB = (K, t) => bsk(TONEART[K][t - 1]) + ART[t - 1], akkN = (K, t) => [0, 2, 4].map(i => TONEART[K][(t - 1 + i) % 7]), dur = K => nn(K + "4") + "-dur", nnT = l => l.map(x => nn(x + "4"));
 const opp1 = (n, m) => { for (let o = 1; o < 8; o++) if (midi(n + o) >= m) return n + o; };   // tonen i den første oktaven fra og med m
 const grunnst = (K, t, m = 60) => { const [a, b, c] = akkN(K, t), g = opp1(a, m), h = opp1(b, midi(g)); return [g, h, opp1(c, midi(h))]; };   // grunnstilling
