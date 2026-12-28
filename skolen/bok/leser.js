@@ -216,7 +216,7 @@ const LESER = (() => {
   function nesteMaal(ret) {
     const { per } = S.m, s = S.side + ret * per; if (s >= 0 && s < S.naa.antall) return [S.naa, s]; const i = S.naa.i + ret; if (i < 0 || i >= S.ledd.length) return null; const k = hentKap(i); return [k, ret > 0 ? 0 : k.antall - 1 - (k.antall - 1) % per];
   }
-  let sistBladd = 0;
+  const LEST_ETTER = 1500; let sistBladd = 0;
   function bla(ret, av = "") {
     if (!S) return; if (av !== "tale") stoppTale(); stansBlad(); lukkSmaa(); const m = nesteMaal(ret); if (!m) return dytt(ret); const naa = performance.now(), fort = naa - sistBladd < 260; sistBladd = naa; vis(m[0], m[1], ret > 0, !fort);
   }
@@ -229,8 +229,10 @@ const LESER = (() => {
   function framme(husk = true) {
     const k = S.naa; if (husk) { S.her = forstePaa(k, S.side); S.lest = true; MERKER.settSted(S.B.id, { ...S.her, p: Math.round(andel(k, S.side) * 1000) / 1000 }); } const del = S.her.k.replace(/\.s$/, "");
     try { history.replaceState(null, "", "#" + S.B.id + "-" + del); } catch (e) { } S.tittel.innerHTML = `<b>${escT(S.B.navn)}</b><span>${escT(delnavn(S.her.k))}</span>`; if (settTall(k)) tegnSider(k, S.side); visHvor(); fyllInnhold(S.rot); tellBoka();
-    const forst = !k.i && !S.side, sist = !nesteFinnes(1); S.rot.querySelectorAll("[data-bla='-1']").forEach(e => { e.disabled = forst; }); S.rot.querySelectorAll("[data-bla='1']").forEach(e => { e.disabled = sist; }); knapper(); clearTimeout(S.vent); S.vent = setTimeout(gjorKlar, 350);
+    const forst = !k.i && !S.side, sist = !nesteFinnes(1); S.rot.querySelectorAll("[data-bla='-1']").forEach(e => { e.disabled = forst; }); S.rot.querySelectorAll("[data-bla='1']").forEach(e => { e.disabled = sist; }); knapper(); tellLest(); clearTimeout(S.vent); S.vent = setTimeout(gjorKlar, 350);
   }
+  // En side teller som lest når den har vært framme i halvannet sekund. Forsiden, fasiten og resten bakerst er ikke med
+  function tellLest() { clearTimeout(S.lt); const den = S, k = S.naa, s = S.side; if (!/^\d/.test(k.k)) return; S.lt = setTimeout(() => { if (S !== den || S.naa !== k || S.side !== s) return; if (document.hidden || !S.klarNaa || S.blad) return tellLest(); MERKER.settLest(S.B.id, k.k - 1, s / k.antall, (s + S.m.per) / k.antall); }, LEST_ETTER); }
   const nesteFinnes = ret => ret > 0 ? S.side + S.m.per < S.naa.antall || S.naa.i < S.ledd.length - 1 : S.side > 0 || S.naa.i > 0;
   // Lager kapitlet ved siden av i ledige øyeblikk, så det er klart når man blar dit
   function gjorKlar() { if (!S || S.blad) return; const { per } = S.m, i = S.side + 3 * per >= S.naa.antall ? S.naa.i + 1 : S.side < per ? S.naa.i - 1 : -1; const lag = () => { if (!S || S.blad) return; S.klar = i >= 0 && i < S.ledd.length ? hentKap(i) : null; rydd(); plasser(S.naa, S.side); }; "requestIdleCallback" in window ? requestIdleCallback(lag, { timeout: 1500 }) : setTimeout(lag, 60); }
@@ -381,7 +383,7 @@ const LESER = (() => {
     const D = S.skuff, u = $(".sk-ut", D), l = MERKER.sortert(S.B.id); D.querySelectorAll("[data-fane]").forEach(b => b.setAttribute("aria-pressed", b.dataset.fane === S.fane)); $("[data-fane=merker] i", D).textContent = l.length || ""; $(".sk-sok", D).hidden = S.fane !== "sok"; const her = S.her.k.replace(/\.s$/, "");
     if (S.fane === "innhold") {
       const lenke = (k, nr, n, kl = "") => `<button type="button" class="${kl}" data-til="${k}"${k === her ? ' aria-current="true"' : ""}><b>${nr}</b><span>${n}</span><i data-side="${k}"></i></button>`, med = new Set(l.map(m => m.k.replace(/\.s$/, "")));
-      u.innerHTML = `<nav class="sk-innh" aria-label="Innhold">${S.ledd.map(([k, n]) => /^\d/.test(k) ? `<div>${lenke(k, k, T(n), "kapk")}${bokKap(S.b)[k - 1].del.map((d, j) => { const x = k + String.fromCharCode(65 + j); return lenke(x, x, T(d.navn), med.has(x) ? "med" : ""); }).join("")}</div>` : `<div>${lenke(k, "", escT(k === "innhold" ? "Forsiden og innhold" : n), "kapk")}</div>`).join("")}</nav>`; fyllInnhold(u);
+      const L = MERKER.lestKap(S.B.id, bokKap(S.b).length), P = MERKER.prosent(MERKER.lestAndel(S.B.id, L.length)); u.innerHTML = `<p class="sk-lest"><i class="lest" style="--p:${P / 100}"></i>${P === 100 ? "Hele boka er lest" : P + " % av boka er lest"}</p><nav class="sk-innh" aria-label="Innhold">${S.ledd.map(([k, n]) => /^\d/.test(k) ? `<div>${lenke(k, k, T(n) + lestKapH(L[k - 1]), "kapk")}${bokKap(S.b)[k - 1].del.map((d, j) => { const x = k + String.fromCharCode(65 + j); return lenke(x, x, T(d.navn), med.has(x) ? "med" : ""); }).join("")}</div>` : `<div>${lenke(k, "", escT(k === "innhold" ? "Forsiden og innhold" : n), "kapk")}</div>`).join("")}</nav>`; fyllInnhold(u);
     } else if (S.fane === "merker") {
       if (!l.length) { u.innerHTML = `<div class="sk-tom"><p>Her samles det du merker i boka.</p><ul><li>${IK.tusj}<span><b>Merk</b> gir teksten farge når du drar over den.</span></li><li>${IK.tegn}<span><b>Tegn</b> lar deg skrive og tegne for hånd på siden.</span></li><li>${IK.notat}<span><b>Notat</b> fester du der du trykker på siden, eller til tekst du har valgt.</span></li><li>${IK.bok}<span><b>Bokmerke</b> setter du på sidene du vil finne igjen.</span></li></ul></div>`; return; }
       const vis = l.filter(m => !S.filter || (S.filter === "notat" ? m.n : m.type === S.filter)); let forr = ""; const filt = [["", "Alle"], ["notat", "Notater"], ["farge", "Farger"], ["tegn", "Tegninger"], ["bok", "Bokmerker"]].filter(([f]) => !f || l.some(m => f === "notat" ? m.n : m.type === f));
@@ -475,7 +477,7 @@ const LESER = (() => {
     // Skriftene kan komme litt etter. Da telles sidene på nytt, og boka vises først når de sitter
     const den = S, klar = () => { if (S !== den || den.klarNaa) return; den.klarNaa = true; maal(S.naa); vis1(); S.rot.classList.add("klar"); }; if (document.fonts && document.fonts.status !== "loaded") { document.fonts.ready.then(klar); setTimeout(klar, 1500); } else klar(); return true;
   }
-  function lukk() { if (!S) return; stoppTale(); stansBlad(); S.obs.disconnect(); clearTimeout(S.vent); clearTimeout(S.teller); S.rot.remove(); S = null; document.documentElement.classList.remove("leses-bok"); }
+  function lukk() { if (!S) return; stoppTale(); stansBlad(); S.obs.disconnect(); clearTimeout(S.vent); clearTimeout(S.teller); clearTimeout(S.lt); S.rot.remove(); S = null; document.documentElement.classList.remove("leses-bok"); }
   // Til testene: hva som er åpent, og kopien av en side
   return { aapne, lukk, bla, get S() { return S; }, kopi: (...a) => kopi(...a), hentKap: i => hentKap(i), plasser: (...a) => plasser(...a), vis: (...a) => vis(...a), gaaTil: (...a) => gaaTil(...a), forstePaa: (...a) => forstePaa(...a), sideFor: (...a) => sideFor(...a), lagBlad: (...a) => lagBlad(...a), utvalg: () => utvalg(), delnavn: k => delnavn(k), leddene };
 })();

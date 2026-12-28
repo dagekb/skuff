@@ -1,6 +1,8 @@
 /* Det leseren husker i lærebøkene: hvor du var, bokmerker, fargemerker og notater. Alt ligger på brukeren (SPILL og flett() i /konto.js).
 
-   skuff-boker-v1     { fag, tekst, sted: { "<bok>": { k, a, p, t } } }         stedet der man sluttet i hver bok
+   skuff-boker-v1     { fag, tekst, sted: { "<bok>": { k, a, p, t } }, lest: { "<bok>": { n, k: ["fff0…", …] } } }
+                      sted er der man sluttet i hver bok, og { t, x: 1 } når boka er startet på nytt.
+                      lest er sidene man har sett: hvert kapittel er delt i 48 like deler, ett bit for hver (12 tegn). To enheter legges sammen, og høyeste n (nullstilt) vinner over alt.
    skuff-bok-<bok>    [ { id, t, type: "farge" | "notat" | "bok", k, a, e, s, f, n } | { id, t, x: 1 } ]
 
    { type: "tegn" } er en tegning for hånd: l = [ [farge 0–3, tykkelse 0–2, "x y dx dy …"], … ], målt fra tegnet a, i 1/60 av skriftstørrelsen.
@@ -18,8 +20,31 @@ const MERKER = (() => {
   const felles = () => { const o = les(LAGER, {}); return o && typeof o === "object" && !Array.isArray(o) ? o : {}; };
   const settFelles = o => skriv(LAGER, { ...felles(), ...o });
   // Før bladde man ikke, og bare kapitlet ble husket (sist)
-  const steder = () => { const o = felles(), m = /^(.+)-(\d+[A-Z]?|fasit|ord|maal)$/.exec(o.sist || ""), s = { ...o.sted }; if (m && !s[m[1]]) s[m[1]] = { k: m[2], a: 0, p: 0, t: 1 }; return s; };
-  const settSted = (id, s) => settFelles({ sist: undefined, sted: { ...steder(), [id]: { ...s, t: Date.now() } } });
+  const steder = () => { const o = felles(), m = /^(.+)-(\d+[A-Z]?|fasit|ord|maal)$/.exec(o.sist || ""), s = Object.fromEntries(Object.entries(o.sted || {}).filter(([, x]) => x && !x.x)); if (m && !(o.sted || {})[m[1]]) s[m[1]] = { k: m[2], a: 0, p: 0, t: 1 }; return s; };
+  const settSted = (id, s) => { const o = felles(); return settFelles({ sist: undefined, sted: { ...o.sted, ...steder(), [id]: { ...s, t: Date.now() } }, lest: { ...o.lest, [id]: (o.lest || {})[id] || { n: 0, k: [] } } }); };
+
+  /* ---------- hvor mye av boka som er lest ---------- */
+  const DELER = 48, SIFFER = DELER / 4, hex = (s, i) => parseInt((s || "")[i], 16) || 0, bits = s => { let n = 0; for (let i = 0; i < SIFFER; i++) for (let h = hex(s, i); h; h >>= 1) n += h & 1; return n; };
+  const lagt = (s, fra, til) => { let u = ""; for (let i = 0; i < SIFFER; i++) { let h = hex(s, i); for (let j = 0; j < 4; j++) { const v = (i * 4 + j) / DELER + 1e-9; if (v >= fra && v < til) h |= 8 >> j; } u += h.toString(16); } return u; };
+  const lestI = id => (felles().lest || {})[id] || { n: 0, k: [] };
+  // Andelen av hvert kapittel (0 til 1). En side man bladde fort forbi, skal ikke hindre at kapitlet blir ferdig
+  const lestKap = (id, antall) => { const k = lestI(id).k || []; return Array.from({ length: antall }, (_, i) => { const p = bits(k[i]) / DELER; return p >= .95 ? 1 : p; }); };
+  const lestAndel = (id, antall) => antall ? lestKap(id, antall).reduce((a, b) => a + b, 0) / antall : 0;
+  const prosent = p => p >= 1 ? 100 : p > 0 ? Math.max(1, Math.min(99, Math.floor(p * 100))) : 0;
+  // Kapittel nummer i (fra 0) er lest fra og til (0 til 1)
+  function settLest(id, i, fra, til) { const o = felles(), l = lestI(id), k = [...(l.k || [])]; while (k.length <= i) k.push(""); const ny = lagt(k[i], fra, til); if (ny === k[i]) return false; k[i] = ny; return settFelles({ lest: { ...o.lest, [id]: { n: l.n || 0, k } } }); }
+  // Bøker man leste i før dette ble talt: alt fram til stedet man var, regnes som lest
+  function foerTelling(bokliste) {
+    const o = felles(), s = steder(), lest = { ...o.lest }; let nytt = false;
+    for (const B of bokliste) { const x = s[B.id], m = x && /^(\d+)/.exec(x.k); if (!x || lest[B.id]) continue; const i = m ? m[1] - 1 : 0, ledd = B.kap.length + 2 + (B.harOrd ? 1 : 0) + (B.sett && B.sett.length ? 1 : 0); lest[B.id] = { n: 0, k: m ? B.kap.slice(0, i + 1).map((_, j) => lagt("", 0, j < i ? 1 : Math.max(0, Math.min(1, (x.p || 0) * ledd - i - 1)))) : [] }; nytt = true; }
+    if (nytt) settFelles({ lest });
+  }
+  // Start på nytt. Merkene i boka blir liggende, hvis de ikke også skal bort. Gir en funksjon som angrer
+  function nullstill(ider, ogMerker) {
+    const naa = Date.now(), o = felles(), s = steder(), da = ider.map(id => [id, lestI(id), s[id], ogMerker ? alle(id) : []]), sted = { ...o.sted, ...s }, lest = { ...o.lest };
+    for (const [id, l] of da) { sted[id] = { t: naa, x: 1 }; lest[id] = { n: Math.max(naa, (l.n || 0) + 1), k: [] }; } settFelles({ sist: undefined, sted, lest }); if (ogMerker) for (const [id, , , m] of da) if (m.length) endre(id, [], m.map(x => x.id));
+    return () => { const o = felles(), t = Date.now(), sted = { ...o.sted }, lest = { ...o.lest }; for (const [id, l, x, m] of da) { lest[id] = { n: Math.max(t, ((lest[id] || {}).n || 0) + 1), k: l.k || [] }; if (x) sted[id] = { ...x, t }; if (m.length) endre(id, m); } settFelles({ sted, lest }); };
+  }
 
   /* ---------- merkene i én bok ---------- */
   const raa = id => { const l = les(nokkel(id), []); return Array.isArray(l) ? l.filter(m => m && m.id) : []; };
@@ -72,6 +97,8 @@ const MERKER = (() => {
     return p.filter((_, i) => behold[i]);
   }
   const plassBrukt = () => { let n = 0; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith("skuff-bok-")) n += localStorage.getItem(k).length; } return n; };
-  return { pakkStrek, lesStrek, forenkle, plassBrukt, felles, settFelles, steder, settSted, alle, sortert, endre, angre, plass, strom, leddVed, finn, pen, minus, nyId, nokkel, LAGER };
+  return { lestKap, lestAndel, prosent, settLest, foerTelling, nullstill, pakkStrek, lesStrek, forenkle, plassBrukt, felles, settFelles, steder, settSted, alle, sortert, endre, angre, plass, strom, leddVed, finn, pen, minus, nyId, nokkel, LAGER };
 })();
+// Linja under navnet på et kapittel, i innholdet
+const lestKapH = p => p > 0 ? `<i class="lestk${p >= 1 ? " ferdig" : ""}" style="--p:${p}" role="img" aria-label="${p >= 1 ? "Lest" : MERKER.prosent(p) + " prosent lest"}"></i>` : "";
 if (typeof module !== "undefined") module.exports = MERKER;

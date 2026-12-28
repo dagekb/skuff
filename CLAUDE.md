@@ -723,6 +723,10 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   Sidene i hele boka telles i bakgrunnen (`tellBoka()`), ett kapittel om gangen, og huskes per skjerm og størrelse i `skuff-sidetall` (bare på enheten). Tellingen venter mens noen merker eller tegner.
 - Tegne for hånd («Tegn», samme dag): `type: "tegn"` med streker i `l`, målt fra et tegn i teksten i 1/60 av skriftstørrelsen, så tegningen følger teksten når sidene deles om. Streker nær hverandre blir én
   tegning. Når en penn er brukt, tegner bare pennen, og fingeren blar. Høyst 1,2 MB merker til sammen, for alt går til kontoen (`lager.php` tar 2 MB).
+- Fremdrift (eieren 28. desember 2026: «Trenger progressbar for alle bøkene», og at man kan fjerne den og starte på nytt): linje og prosent på alle bøkene på forsiden av Skolen, i bokhylla, på siden om boka
+  og per kapittel i innholdet. `skuff-boker-v1.lest[<bok>]` = { n nullstilt, k: 48 biter per kapittel }. En side teller når den har vært framme i 1,5 sekund (`tellLest()` i `leser.js`); fasit og sidene foran er ikke med,
+  og alle kapitlene teller likt. `MERKER.lestAndel(id, antall kapitler)` gir andelen. To enheter legges sammen i `flettBok()` i `/konto.js`, og høyeste `n` vinner. «Start på nytt» (én bok, eller flere fra hylla og
+  `bok/#nullstill`) lar notater og merker ligge hvis man ikke krysser av for å slette dem, og kan angres. Et nullstilt sted lagres som `{ t, x: 1 }`.
 - Prøv leseren med `node skolen/bok/leser-test.js <http://localhost:port>` (blaing, merking, notater, søk, å komme tilbake, og to enheter med konto) og
   `node skolen/bok/prov-leser.js <http://localhost:port> [bok-id …]` (alle sidene på tre skjermer: kuttede figurer, for brede tabeller og tomme sider).
 - Etter endringer i en bok: `node skolen/bok/test.js <bok-id>` (alle ferdigheter og kompetansemål er med, nok tekst, ingen formfeil), så

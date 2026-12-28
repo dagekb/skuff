@@ -171,7 +171,11 @@ window.KONTO = (() => {
   function flettBok(k, her, der) {
     let a, b; try { a = JSON.parse(her); b = JSON.parse(der); } catch (e) { return her; } const nyest = (x, y) => !x || y && (y.t || 0) > (x.t || 0) ? y : x;
     if (k !== "skuff-boker-v1") { if (!Array.isArray(a)) return der; if (!Array.isArray(b)) return her; const m = {}; for (const x of [...a, ...b]) if (x && x.id) m[x.id] = nyest(m[x.id], x); return JSON.stringify(Object.values(m).sort((x, y) => x.id < y.id ? -1 : 1)); }
-    if (!a || typeof a !== "object") return der; if (!b || typeof b !== "object") return her; const sted = {}; for (const i of [...new Set([...Object.keys(a.sted || {}), ...Object.keys(b.sted || {})])].sort()) sted[i] = nyest((a.sted || {})[i], (b.sted || {})[i]); return JSON.stringify({ ...b, ...a, sted });
+    if (!a || typeof a !== "object") return der; if (!b || typeof b !== "object") return her; const sted = {}; for (const i of [...new Set([...Object.keys(a.sted || {}), ...Object.keys(b.sted || {})])].sort()) sted[i] = nyest((a.sted || {})[i], (b.sted || {})[i]); if (!a.lest && !b.lest) return JSON.stringify({ ...b, ...a, sted });
+    // Det som er lest på to enheter, legges sammen. Er boka startet på nytt på den ene, gjelder det
+    const lest = {}, sum = (x = "", y = "") => { let u = ""; for (let i = 0; i < Math.max(x.length, y.length); i++) u += ((parseInt(x[i], 16) || 0) | (parseInt(y[i], 16) || 0)).toString(16); return u; };
+    for (const i of [...new Set([...Object.keys(a.lest || {}), ...Object.keys(b.lest || {})])].sort()) { const x = (a.lest || {})[i], y = (b.lest || {})[i], n = (x && x.n || 0) - (y && y.n || 0); lest[i] = !y || x && n > 0 ? x : !x || n < 0 ? y : { n: x.n || 0, k: Array.from({ length: Math.max((x.k || []).length, (y.k || []).length) }, (_, j) => sum((x.k || [])[j], (y.k || [])[j])) }; }
+    return JSON.stringify({ ...b, ...a, sted, lest });
   }
   // Begge er endret siden sist. Rekorder og rom slås sammen, ellers vinner det som er her nå.
   function flett(k, her, der) {
