@@ -18,7 +18,7 @@
   const bokst = m => navn(m).replace(/\d/, "");
   const m_ = l => [].concat(typeof l === "string" ? l.split(" ") : l).map(x => midi(x));
 
-  // Et lite utsnitt av pianoet: tvillinggruppa (C, D, E) eller trillinggruppa (F, G, A, H), med tonen i farge.
+  // Et lite utsnitt av pianoet: tvillinggruppa (C, D, E) eller trillinggruppa (F, G, A, B), med tonen i farge.
   function utsnitt(m) {
     const k = kls(m), tri = k >= 5, hv = tri ? [5, 7, 9, 11] : [0, 2, 4], sv = tri ? [6, 8, 10] : [1, 3], w = 17.3, B = 4 + hv.length * w;
     return `<svg viewBox="0 0 ${B} 44" aria-hidden="true">${hv.map((x, i) => `<rect x="${2 + i * w}" y="2" width="${w}" height="40" rx="3" fill="${x === k ? COL[bokst(x + 60)] : "#fff"}" stroke="${INK}" stroke-width="2"/>`).join("")}${sv.map((x, i) => `<rect x="${2 + (i + 1) * w - 5.5}" y="2" width="11" height="24" rx="2" fill="${x === k ? "#ffd23f" : INK}" stroke="${INK}" stroke-width="2"/>`).join("")}</svg>`;
@@ -172,7 +172,7 @@
     }
     function ferdig() { if (paaTid) { const ny = c.nyRekord && c.nyRekord("noter-" + (ov.navn || "alle"), rett); U.ferdig(3, `${rett} riktige noter på ${paaTid} sekunder!${ny ? " Ny rekord!" : ""}`); } else U.ferdig(karakter(feil, n)); }
     function start() { slutt = performance.now() + paaTid * 1000; const t = () => { const r = Math.ceil((slutt - performance.now()) / 1000); if (r <= 0) { laas = true; ferdig(); return; } U.knapp("start", "⏱️", r + " s"); U.om(250, t); }; U.igang(); neste(); t(); }
-    if (navnSvar) { const d = document.createElement("div"); d.className = "navnrad"; [...new Set((ov.navn_ || toner).map(t => visN(t)))].sort((a, b) => "CDEFGAH".indexOf(a[0]) - "CDEFGAH".indexOf(b[0])).forEach(t => { const x = toner.map(midi).find(q => visN(q) === t) || midi((t === "H" ? "B" : t) + "4"), b = document.createElement("button"); b.type = "button"; b.className = "nb3"; b.style.setProperty("--c", farge(x)); b.textContent = t; b.onclick = () => svar(60 + kls(x), false); d.append(b); }); U.kbs.append(d); }
+    if (navnSvar) { const d = document.createElement("div"); d.className = "navnrad"; [...new Set((ov.navn_ || toner).map(t => visN(t)))].sort((a, b) => "CDEFGAB".indexOf(a[0]) - "CDEFGAB".indexOf(b[0])).forEach(t => { const x = toner.map(midi).find(q => visN(q) === t) || midi(t.replace("♯", "#").replace("♭", "b") + "4"), b = document.createElement("button"); b.type = "button"; b.className = "nb3"; b.style.setProperty("--c", farge(x)); b.textContent = t; b.onclick = () => svar(60 + kls(x), false); d.append(b); }); U.kbs.append(d); }
     U.o = { trykk: (x, q) => svar(x, q.mik), venter: () => (laas || !naa ? [] : [midi(naa)]), _: () => ({ mal: laas || !naa ? [] : [midi(naa)], naa: laas ? null : naa }) };
     U.knapper([paaTid ? ["start", "⏱️", "Start", "teal", () => { if (!slutt) start(); }, "Start"] : ["hjelp", "?", "Hjelp meg", "teal", () => { if (!naa || laas) return; her = 2; U.naaTekst(`Noten heter ${medFarge(naa)}.`); if (U.k) U.k.merk(midi(naa), "finn peker"); }, "Hjelp"], navnSvar ? null : U.mikKnapp(), navnSvar ? null : U.ekteKnapp()]);
     if (paaTid) { U.felt.innerHTML = `<p class="stortall">⏱️ ${paaTid} sekunder</p>`; U.naa(`<span class="nb2">⏱️</span>`, "Hvor mange noter klarer du? Trykk «Start».", null, "Klar?"); } else neste();

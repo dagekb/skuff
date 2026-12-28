@@ -50,10 +50,10 @@ prove("Prøve: Etter noter", [
 kap("k9", { t: "Nye steder for hendene", u: "Hendene flytter på seg", c: "#ff7ab0", m: "Reisemedaljen", mc: "#ffa9cc", pr: "en utflukt barnet velger" });
 lek("k9-midt", "To tomler på samme sted", "", [
   ["Nå flytter bjørnen opp. Begge tomlene møtes ved midterste C.", "klaver", { spill: "C4@1:2 r:2", v: "r:2 B3@1:2", ark: true }],
-  ["Venstre hånd: H med tommelen, så A, G og F nedover.", "klaver", { spill: "B3@1 A3@2 G3@3 F3@4:2", h: "v", ark: true }]
-], { type: "spill", h: "r:4 | C4@1 D4@2 E4@3:2 | r:4 | C4@1 E4@3 D4@2 C4@1 | r:2 D4@2:2 | C4@1:4", v: "G3@3 A3@2 B3@1:2 | r:4 | B3@1 A3@2 G3@3:2 | r:4 | G3@3 B3@1 r:2 | r:4", tempo: 80, si: "Hendene deler på melodien. Tomlene bor side om side på H og C." });
+  ["Venstre hånd: B med tommelen, så A, G og F nedover.", "klaver", { spill: "B3@1 A3@2 G3@3 F3@4:2", h: "v", ark: true }]
+], { type: "spill", h: "r:4 | C4@1 D4@2 E4@3:2 | r:4 | C4@1 E4@3 D4@2 C4@1 | r:2 D4@2:2 | C4@1:4", v: "G3@3 A3@2 B3@1:2 | r:4 | B3@1 A3@2 G3@3:2 | r:4 | G3@3 B3@1 r:2 | r:4", tempo: 80, si: "Hendene deler på melodien. Tomlene bor side om side på B og C." });
 lek("k9-gstilling", "Fuglen flytter til G", "D5 fortegn", [
-  ["Løft hånda, og sett tommelen på G. Nå bor fingrene på G, A, H, C og D.", "klaver", { spill: HG("G A B C D:2"), ark: true }],
+  ["Løft hånda, og sett tommelen på G. Nå bor fingrene på G, A, B, C og D.", "klaver", { spill: HG("G A B C D:2"), ark: true }],
   ettN("D5@5", "h", "Høy D sitter på linje nummer fire."),
   ["Ser du tegnet ♯ ved nøkkelen? Det handler om F. Denne sangen har ingen F, så det lærer du i neste kapittel.", "ark", { h: "G4 A4 B4 C5", toneart: 1, skjul: false }]
 ], spiller("geita-paa-fjellet", { si: "Tommelen bor på G. Klatre opp i fjellet med geita!" }));
@@ -75,9 +75,9 @@ lek("k9-hink", "Hinkerytmen", "1/16 1/8.", [
   ["Sett en prikk på den første, og la den andre være kort. Laang-ko, laang-ko! Som når du hinker.", "verdi", { d: [.75, .25, .75, .25, 1, 1], ord: ["laang", "ko", "laang", "ko", "ta", "ta"], bpm: 62 }]
 ], { type: "rytme", m: ["1 1 .75 .25 1", ".75 .25 .75 .25 1 1", "1 .75 .25 2 | .75 .25 1 .75 .25 1"], bpm: 62, si: "Hink med hånda: lang-kort, lang-kort. Hør først!" });
 lek("k9-kryss", "Pekefinger over tommel", "", [
-  ["Vil du ned til H når tommelen står på C? Legg pekefingeren over tommelen!", "klaver", { spill: "E4@3 D4@2 C4@1 B3@2 C4@1:2", ark: true }],
-  ["H under midterste C skriver vi under hjelpestreken.", "ark", { h: "C4:2 B3:2", skjul: false }]
-], [{ type: "spill", h: "C4@1 B3@2 C4@1:2 | D4@2 C4@1 B3@2:2 | C4@1 D4@2 E4@3 D4@2 | C4@1 B3@2 C4@1:2", tempo: 72, si: "Tommelen blir liggende, og pekefingeren kryper over." }, spiller("kjerringa", { si: "Kjerringa med staven. Pekefingeren går over tommelen når du skal ned til H." })]);
+  ["Vil du ned til B når tommelen står på C? Legg pekefingeren over tommelen!", "klaver", { spill: "E4@3 D4@2 C4@1 B3@2 C4@1:2", ark: true }],
+  ["B under midterste C skriver vi under hjelpestreken.", "ark", { h: "C4:2 B3:2", skjul: false }]
+], [{ type: "spill", h: "C4@1 B3@2 C4@1:2 | D4@2 C4@1 B3@2:2 | C4@1 D4@2 E4@3 D4@2 | C4@1 B3@2 C4@1:2", tempo: 72, si: "Tommelen blir liggende, og pekefingeren kryper over." }, spiller("kjerringa", { si: "Kjerringa med staven. Pekefingeren går over tommelen når du skal ned til B." })]);
 lek("k9-susanna", "Oh! Susanna", "", [
   ["En glad reisesang fra Amerika. Den begynner med en rask opptakt.", "ark", { h: "G4:.5 A4:.5 | B4 D5 D5:1.5 E5:.5", takt: "4/4", opptakt: 1, skjul: false }]
 ], spiller("susanna", { si: "Hånda bor i G og strekker seg opp til E." }));
@@ -111,23 +111,23 @@ lek("k10-fast", "Faste fortegn", "", [
   ["Ett fast kryss betyr at sangen ofte bor i G-dur. Den kommer hjem til G.", "symbol", { l: [["♯", "alle F blir fiss"], ["G", "hjemme"]], toner: ["F#4", "G4"] }]
 ], [{ type: "les", toneart: 1, toner: "D4 F#4 G4 A4 B4", runder: 6, si: "Krysset står ved nøkkelen. Husk det når du ser F!" }, spiller("paal", { si: "Pål sine høner. Husk krysset ved nøkkelen: F er fiss." })]);
 lek("k10-yankee", "Yankee Doodle", "", [["En rask og morsom sang. Finn stedene med fiss før du spiller.", "ark", { h: "G4 F#4 E4 D4", toneart: 1, skjul: false }]], spiller("yankee", { si: "Marsjer av sted! Krysset ved nøkkelen gjelder hele veien." }));
-lek("k10-b", "B-en: et halvt trinn ned", "♭", [
+lek("k10-b", "Bess: et halvt trinn ned", "♭", [
   ["Tegnet ♭ betyr: et halvt trinn ned, til venstre.", "symbol", { l: [["♭", "halvt trinn ned"]] }],
-  ["H med ♭ heter B. Det er den siste av de svarte trillingene.", "klaver", { fra: "B4", til: "Bb4", omr: ["C4", "B4"] }],
-  ettN("Bb4", "h", "B skrives på samme linje som H, men med tegnet foran.")
-], { type: "les", toner: "G4 A4 Bb4 B4 C5", runder: 8, si: "Er det H, eller er det B med tegnet foran?" });
+  ["B med ♭ heter bess. Det er den siste av de svarte trillingene.", "klaver", { fra: "B4", til: "Bb4", omr: ["C4", "B4"] }],
+  ettN("Bb4", "h", "Bess skrives på samme linje som B, men med tegnet foran.")
+], { type: "les", toner: "G4 A4 Bb4 B4 C5", runder: 8, si: "Er det B, eller er det bess med tegnet foran?" });
 lek("k10-hurra", "Hurra for deg", "", [
-  ["Når ♭ står ved nøkkelen, er alle H-er blitt B. Sangen bor i F-dur.", "ark", { h: "F4 G4 A4 Bb4 C5", toneart: -1, skjul: false }],
+  ["Når ♭ står ved nøkkelen, er alle B-er blitt bess. Sangen bor i F-dur.", "ark", { h: "F4 G4 A4 Bb4 C5", toneart: -1, skjul: false }],
   ["Bursdagssangen! Lær den, så kan du spille når noen fyller år.", "dyr", { l: ["katt", "rev", "frosk"], toner: "C4 F4 F4 F4", ms: 350 }]
-], spiller("hurra", { si: "Hurra! Husk at H er blitt til B." }));
+], spiller("hurra", { si: "Hurra! Husk at B er blitt til bess." }));
 lek("k10-giss", "Giss og de andre", "", [
   ["Alle tonene kan få kryss. Vi legger bare til «-iss»: ciss, diss, fiss, giss, aiss.", "klaver", { lys: "C#4 D#4 F#4 G#4 A#4", omr: ["C4", "B4"], ms: 650 }],
-  ["Og med ♭ sier vi dess, ess, gess, ass og B.", "klaver", { lys: "Db4 Eb4 Gb4 Ab4 Bb4", omr: ["C4", "B4"], ms: 650 }]
+  ["Og med ♭ sier vi dess, ess, gess, ass og bess.", "klaver", { lys: "Db4 Eb4 Gb4 Ab4 Bb4", omr: ["C4", "B4"], ms: 650 }]
 ], { type: "navn", toner: "C#4 D#4 F#4 G#4 Eb4 Ab4 Bb4", oktav: false, runder: 9, omr: ["C4", "B4"], navn: true, hint: m => "Finn den hvite først. ♯ er til høyre, ♭ er til venstre.", si: "♯ er til høyre for den hvite. ♭ er til venstre." });
 lek("k10-navn", "Én tangent, to navn", "", [
   ["Fiss og gess er samme tangent! Det kommer an på om du kommer nedenfra eller ovenfra.", "klaver", { fra: "F4", til: "F#4", omr: ["C4", "B4"], gjenta: false }],
   ["Kommer du fra G og går ned, heter den gess.", "klaver", { fra: "G4", til: "Gb4", omr: ["C4", "B4"], gjenta: false }]
-], { type: "par", par: [["♯", "F", "G"], ["♯", "C", "D"], ["♯", "G", "A"], ["♯", "D", "E"], ["♯", "A", "H"]].map(([, a, b]) => [`<span class="ak">${a}♯</span>`, `<span class="ak g">${b}♭</span>`]), si: "Finn de to navnene på samme svarte tangent. F♯ og G♭ hører sammen." });
+], { type: "par", par: [["♯", "F", "G"], ["♯", "C", "D"], ["♯", "G", "A"], ["♯", "D", "E"], ["♯", "A", "B"]].map(([, a, b]) => [`<span class="ak">${a}♯</span>`, `<span class="ak g">${b}♭</span>`]), si: "Finn de to navnene på samme svarte tangent. F♯ og G♭ hører sammen." });
 lek("k10-hvit", "Tilbake til hvit", "♮", [
   ["Tegnet ♮ heter oppløsningstegn. Det tar bort krysset eller ♭-en igjen.", "symbol", { l: [["♯", "opp"], ["♭", "ned"], ["♮", "hvit igjen"]], toner: ["F#4", "Bb4", "F4"] }],
   ["Fiss, og så vanlig F med ♮ foran.", "ark", { h: "F#4 G4 F4 E4", skjul: false, valg: { bokstaver: true } }]
@@ -193,7 +193,7 @@ lek("k12-f", "F-akkorden", "", [
   ["Tonene er C, F og A. Akkorden heter F, for F er sjefen.", "symbol", { l: [["F", "C + F + A"]], toner: [["C3", "F3", "A3"]] }]
 ], { type: "akkord", akk: ak("F", "C", "F", "C", "F") });
 lek("k12-g7", "G7-akkorden", "", [
-  ["Nå blir tommelen på G. Lillefingeren går ned til H, og pekefingeren tar F.", "klaver", { spill: `${kl("C")} ${kl("G7")} ${kl("C")}`, h: "v", ark: true }],
+  ["Nå blir tommelen på G. Lillefingeren går ned til B, og pekefingeren tar F.", "klaver", { spill: `${kl("C")} ${kl("G7")} ${kl("C")}`, h: "v", ark: true }],
   ["G7 vil alltid hjem til C. Hør, så spent den låter!", "symbol", { l: [["G7", "spent"], ["C", "hjemme"]], ms: 1500, toner: [["B2", "F3", "G3"], ["C3", "E3", "G3"]] }]
 ], { type: "akkord", akk: ak("G7", "C", "G7", "C", "G7", "C") });
 lek("k12-bytte", "Hører du byttet?", "", [["Noen ganger bytter akkorden, og noen ganger blir den.", "klaver", { spill: `${kl("C")} ${kl("C")} ${kl("C")} ${kl("G7")}`, h: "v" }]], { type: "hor", sp: "bytte", runder: 6 });
@@ -201,11 +201,11 @@ lek("k12-cfg", "Tre gode venner", "", [
   ["C, F og G7 kan følge nesten alle barnesanger i verden.", "klaver", { spill: `${kl("C")} ${kl("F")} ${kl("G7")} ${kl("C")}`, h: "v", ark: true }],
   ["Bytt så rolig du vil. Finn tonen som blir liggende.", "hand", { h: "v", lys: [5, 1], ms: 700, runder: 2 }]
 ], [{ type: "akkord", akk: ak("C", "F", "C", "G7", "C") }, { type: "spill", v: `${kl("C", 4)} | ${kl("F", 4)} | ${kl("C", 4)} | ${kl("G7", 4)} | ${kl("C", 4)} | ${kl("F", 4)} | ${kl("G7", 4)} | ${kl("C", 4)}`, akk: "C | F | C | G7 | C | F | G7 | C", tempo: 80, si: "Åtte takter med lange akkorder." }]);
-lek("k12-uten", "Uten hjelp", "", [["Nå lyser ikke tangentene. Les akkordnavnet, og husk grepet.", "symbol", { l: [["C", "C E G"], ["F", "C F A"], ["G7", "H F G"]], toner: [["C3", "E3", "G3"], ["C3", "F3", "A3"], ["B2", "F3", "G3"]], ms: 1200 }], ["Se hvor lite hånda flytter seg fra grep til grep.", "klaver", { spill: `${kl("C")} ${kl("F")} ${kl("C")} ${kl("G7")}`, h: "v", ark: true }]], { type: "akkord", hjelp: false, akk: ak("C", "G7", "F", "C", "F", "G7", "C"), hint: "Tenk: C er C, E, G. F er C, F, A. G7 er H, F, G." });
+lek("k12-uten", "Uten hjelp", "", [["Nå lyser ikke tangentene. Les akkordnavnet, og husk grepet.", "symbol", { l: [["C", "C E G"], ["F", "C F A"], ["G7", "B F G"]], toner: [["C3", "E3", "G3"], ["C3", "F3", "A3"], ["B2", "F3", "G3"]], ms: 1200 }], ["Se hvor lite hånda flytter seg fra grep til grep.", "klaver", { spill: `${kl("C")} ${kl("F")} ${kl("C")} ${kl("G7")}`, h: "v", ark: true }]], { type: "akkord", hjelp: false, akk: ak("C", "G7", "F", "C", "F", "G7", "C"), hint: "Tenk: C er C, E, G. F er C, F, A. G7 er B, F, G." });
 lek("k12-lam", "Lille lam med akkorder", "", [["Fuglen synger, og bjørnen spiller hele akkorder. Øv bjørnen først!", "klaver", { spill: H5("E D C D"), v: kl("C", 4), ark: true }]], spiller("lille-lam-akkord", { hender: "v", si: "Start med venstre hånd. Trykk så på begge over tangentene." }));
 lek("k12-flytt", "Samme form, nytt sted", "", [
   ["Behold formen på hånda, og flytt den. 1, 3, 5 fra F gir F-akkorden.", "klaver", { spill: "C4@1+E4@3+G4@5:2 F4@1+A4@3+C5@5:2 G4@1+B4@3+D5@5:2", ark: true }],
-  ["Tonen under tommelen er grunntonen. Den gir akkorden navn.", "symbol", { l: [["C", "C E G"], ["F", "F A C"], ["G", "G H D"]], toner: [["C4", "E4", "G4"], ["F4", "A4", "C5"], ["G4", "B4", "D5"]], ms: 1100 }]
+  ["Tonen under tommelen er grunntonen. Den gir akkorden navn.", "symbol", { l: [["C", "C E G"], ["F", "F A C"], ["G", "G B D"]], toner: [["C4", "E4", "G4"], ["F4", "A4", "C5"], ["G4", "B4", "D5"]], ms: 1100 }]
 ], { type: "akkord", hand: "h", akk: [["C", "C4@1 E4@3 G4@5"], ["F", "F4@1 A4@3 C5@5"], ["G", "G4@1 B4@3 D5@5"], ["F", "F4@1 A4@3 C5@5"], ["C", "C4@1 E4@3 G4@5"]] });
 lek("k12-am", "Am: en mørk akkord", "", [
   ["Flytt tommelen fra G til A. Da blir C til A-moll, som skrives Am.", "klaver", { spill: `${kl("C")} ${kl("Am")} ${kl("C")} ${kl("Am")}`, h: "v", ark: true }],
@@ -246,7 +246,7 @@ lek("k13-dypt", "Helt nederst i bassen", "F2 E2", [
 ], { type: "les", noekkel: "v", toner: "E2 F2 G2 A2 B2 C3", runder: 9, vis: { bokstaver: false, farger: false }, si: "Ned i dypet med bjørnen. Hvilken note er det?" });
 lek("k13-gdur", "Akkorder i G", "", [
   ["I G-dur heter vennene G, C og D7. Se på formen: Den er helt lik!", "klaver", { spill: "G2@5+B2@3+D3@1:2 G2@5+C3@2+E3@1:2 F#2@5+C3@2+D3@1:2 G2@5+B2@3+D3@1:2", h: "v", ark: true }],
-  ["Lillefingeren går ned til fiss på D7.", "symbol", { l: [["G", "G H D"], ["C", "G C E"], ["D7", "Fiss C D"]], toner: [["G2", "B2", "D3"], ["G2", "C3", "E3"], ["F#2", "C3", "D3"]], ms: 1100 }]
+  ["Lillefingeren går ned til fiss på D7.", "symbol", { l: [["G", "G B D"], ["C", "G C E"], ["D7", "Fiss C D"]], toner: [["G2", "B2", "D3"], ["G2", "C3", "E3"], ["F#2", "C3", "D3"]], ms: 1100 }]
 ], { type: "akkord", toneart: 1, akk: [["G", "G2@5 B2@3 D3@1"], ["C", "G2@5 C3@2 E3@1"], ["G", "G2@5 B2@3 D3@1"], ["D7", "F#2@5 C3@2 D3@1"], ["G", "G2@5 B2@3 D3@1"]] });
 lek("k13-old", "Bonden og dyrene med akkorder", "", [["Syng med på dyrelydene mens du spiller!", "dyr", { l: ["sau", "katt", "bjorn"], toner: "G4 G4 G4 D4", ms: 380 }]], { type: "spill", toneart: 1, h: SANGER["old-macdonald"].h, v: "G G | C G | G D | G G | G G | C G | G D | G G | G G | G G | G G | G G | G G | C G | G D | G G".replace(/[GCD]/g, x => ({ G: "G2@5+B2@3+D3@1:2", C: "G2@5+C3@2+E3@1:2", D: "F#2@5+C3@2+D3@1:2" })[x]), akk: "G | C G | G D7 | G | G | C G | G D7 | G | G | G | G | G | G | C G | G D7 | G", tempo: 100, hender: "v", si: "Akkordene G, C og D7. Lær bondens hånd først." });
 lek("k13-bursdag", "Gratulerer med dagen", "", [["Alle kan denne! Spill den i neste bursdag.", "dyr", { l: ["katt", "rev", "fugl"], toner: "C4 C4 D4 C4 F4 E4", ms: 380 }]], spiller("bursdag-akkord", { hender: "v", si: "Bursdagssangen med akkorder. Den har opptakt." }));
@@ -277,10 +277,10 @@ lek("k14-g", "G-dur", "F5 G5", [
 ], [{ type: "skala", toneart: 1, toner: "G4@1 A4@2 B4@3 C5@1 D5@2 E5@3 F#5@4 G5@5", si: "Bygg G-dur etter samme oppskrift." }, { type: "spill", toneart: 1, h: "G4@1 A4@2 B4@3 C5@1 | D5@2 E5@3 F#5@4 G5@5 | G5@5 F#5@4 E5@3 D5@2 | C5@1 B4@3 A4@2 G4@1", tempo: 80, si: "Samme fingre som i C-dur, men med fiss." }]);
 lek("k14-gtog", "Skalatoget i G", "", [["Samme tog, ny stasjon. Husk krysset!", "ark", { h: "G4 A4 B4 C5", toneart: 1, skjul: false }]], spiller("skalatoget-g", { si: "Toget starter på G." }));
 lek("k14-f", "F-dur", "", [
-  ["Starter du på F, må den fjerde tonen være B. Da kommer ♭ ved nøkkelen.", "klaver", { spill: "F4 G4 A4 Bb4 C5 D5 E5 F5", hand: false, buer: true, bpm: 100 }],
+  ["Starter du på F, må den fjerde tonen være bess. Da kommer ♭ ved nøkkelen.", "klaver", { spill: "F4 G4 A4 Bb4 C5 D5 E5 F5", hand: false, buer: true, bpm: 100 }],
   ["Her smyger tommelen under etter ringfingeren: 1, 2, 3, 4, tommel under!", "klaver", { spill: "F4@1 G4@2 A4@3 Bb4@4 C5@1 D5@2 E5@3 F5@4", toneart: -1, ark: true, bpm: 84 }]
 ], [{ type: "skala", toneart: -1, toner: "F4@1 G4@2 A4@3 Bb4@4 C5@1 D5@2 E5@3 F5@4", si: "Bygg F-dur etter oppskriften." }, { type: "spill", toneart: -1, h: "F4@1 G4@2 A4@3 Bb4@4 | C5@1 D5@2 E5@3 F5@4 | F5@4 E5@3 D5@2 C5@1 | Bb4@4 A4@3 G4@2 F4@1", tempo: 80, si: "Fire fingre før tommelen denne gangen." }]);
-lek("k14-ftog", "Skalatoget i F", "", [["Toget kjører over fjellet. B på den svarte tangenten.", "ark", { h: "F4 G4 A4 Bb4 C5", toneart: -1, skjul: false }]], spiller("skalatoget-f", { si: "Toget starter på F. Alle H-er er B." }));
+lek("k14-ftog", "Skalatoget i F", "", [["Toget kjører over fjellet. Bess på den svarte tangenten.", "ark", { h: "F4 G4 A4 Bb4 C5", toneart: -1, skjul: false }]], spiller("skalatoget-f", { si: "Toget starter på F. Alle B-er er bess." }));
 lek("k14-d", "D-dur", "", [
   ["D-dur trenger to kryss: fiss og ciss.", "klaver", { spill: "D4 E4 F#4 G4 A4 B4 C#5 D5", hand: false, buer: true, bpm: 100 }],
   ["De to kryssene står ved nøkkelen. Fingrene er de samme som i C-dur og G-dur.", "ark", { h: "D4 E4 F#4 G4 A4 B4 C#5 D5", toneart: 2 }]
@@ -288,13 +288,13 @@ lek("k14-d", "D-dur", "", [
 lek("k14-dtog", "Skalatoget i D", "", [["Siste stasjon! To kryss, og full fart.", "puls", { bpm: 112 }]], spiller("skalatoget-d", { si: "Toget starter på D. Husk fiss og ciss." }));
 lek("k14-hoyt", "Høyt over linjene", "A5 B5 C6 D6", [
   ["Over linjene får notene egne hjelpestreker, akkurat som C under linjene.", "ark", { h: "F5 G5 A5 B5 C6", bpm: 72 }],
-  ["Høy A sitter på den første streken, og høy C på den andre. H er mellom dem.", "ark", { h: "A5:2 C6:2 B5:2 C6:2", bpm: 84 }]
+  ["Høy A sitter på den første streken, og høy C på den andre. B er mellom dem.", "ark", { h: "A5:2 C6:2 B5:2 C6:2", bpm: 84 }]
 ], { type: "les", noekkel: "h", toner: "F5 G5 A5 B5 C6 D6", runder: 9, vis: { bokstaver: false, farger: false }, si: "Fuglen flyr høyt! Hvilken note er det?" });
 lek("k14-mot", "Hver sin vei", "", [
   ["Når hendene går hver sin vei, bruker de samme finger samtidig. Lurt!", "klaver", { spill: "C4@1 D4@2 E4@3 F4@1", v: "C3@1 B2@2 A2@3 G2@1", ark: true, bpm: 72 }]
 ], { type: "spill", h: "C4@1 D4@2 E4@3 F4@1 | G4@2:4 | G4@2 F4@1 E4@3 D4@2 | C4@1:4", v: "C3@1 B2@2 A2@3 G2@1 | F2@2:4 | F2@2 G2@1 A2@3 B2@2 | C3@1:4", tempo: 66, si: "Tomlene starter på hver sin C. Hendene går ut og inn igjen, som et speil." });
 lek("k14-mangler", "Hva mangler?", "", [["Husk oppskriften, så finner du tonen som mangler i skalaen.", "symbol", { l: [["1", "helt"], ["1", "helt"], ["½", "halvt"], ["1", "helt"], ["1", "helt"], ["1", "helt"], ["½", "halvt"]], ms: 350 }], ["Er det langt mellom to toner, mangler det en imellom.", "klaver", { spill: "C4 D4 E4 G4 A4 B4 C5", hand: false, buer: true, bpm: 110 }]], { type: "quiz", si: "Hvilken tone mangler?", q: [
-  { s: "C, D, E, …, G, A, H, C", v: ["F", "Fiss", "B"], f: "Ja, F. Halvt trinn etter E." }, { s: "G, A, H, C, D, E, …, G", v: ["Fiss", "F", "Giss"], f: "Ja, fiss. G-dur har ett kryss." }, { s: "F, G, A, …, C, D, E, F", v: ["B", "H", "Giss"], f: "Ja, B. F-dur har én ♭." }, { s: "D, E, …, G, A, H, ciss, D", v: ["Fiss", "F", "Diss"], f: "Ja, fiss." },
+  { s: "C, D, E, …, G, A, B, C", v: ["F", "Fiss", "Bess"], f: "Ja, F. Halvt trinn etter E." }, { s: "G, A, B, C, D, E, …, G", v: ["Fiss", "F", "Giss"], f: "Ja, fiss. G-dur har ett kryss." }, { s: "F, G, A, …, C, D, E, F", v: ["Bess", "B", "Giss"], f: "Ja, bess. F-dur har én ♭." }, { s: "D, E, …, G, A, B, ciss, D", v: ["Fiss", "F", "Diss"], f: "Ja, fiss." },
   { s: "Hvor mange kryss har C-dur?", v: ["Ingen", "Ett", "To"], f: "Ja, bare hvite tangenter." }, { s: "Hvilken dur har ett kryss?", v: ["G-dur", "F-dur", "C-dur"], f: "Ja, G-dur." }] });
 lek("k14-takt", "Skala i takt", "", [["Jevne toner, som perler på en snor. Ikke raskere enn du klarer jevnt!", "puls", { bpm: 88 }]], { type: "takt", h: "C4@1 D4@2 E4@3 F4@1 | G4@2 A4@3 B4@4 C5@5 | C5@5 B4@4 A4@3 G4@2 | F4@1 E4@3 D4@2 C4@1", tempo: 92, si: "C-dur opp og ned sammen med metronomen." });
 prove("Prøve: Skalamester", [{ type: "skala", toneart: 1, toner: "G4@1 A4@2 B4@3 C5@1 D5@2 E5@3 F#5@4 G5@5" }, { type: "spill", h: "C4@1 D4@2 E4@3 F4@1 | G4@2 A4@3 B4@4 C5@5 | C5@5 B4@4 A4@3 G4@2 | F4@1 E4@3 D4@2 C4@1", tempo: 84, vis: { farger: false, bokstaver: false, rad: false, finger: false }, si: "C-dur opp og ned, uten fingertall." }]);

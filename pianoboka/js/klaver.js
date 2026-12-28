@@ -4,13 +4,13 @@
      const k = KLAVER.vis(el, { h: [60, 67], v: [48, 55] }, { ved(m, info), slipp(m), navn, gli })
      k.merk(m, "want", { f: 3, h: "h" })   tangenten lyser, med fingertall
      k.rens("want", "hint")                k.blink(m), k.feil(m), k.folg([m, …]), k.tast(m, h)
-   Området utvides til hele grupper av tangenter (C–E og F–H), så de svarte alltid står som tvillinger og trillinger.
+   Området utvides til hele grupper av tangenter (C–E og F–B), så de svarte alltid står som tvillinger og trillinger.
    Er skjermen smal og det trengs to hender, får fuglen og bjørnen hvert sitt klaver, det ene over det andre.
    ============================================================ */
 const KLAVER = (() => {
   const { svart, navn, farge, vis: visN } = MUSIKK;
   const hvite = (a, b) => { let n = 0; for (let m = a; m <= b; m++) if (!svart(m)) n++; return n; };
-  // Ned til nærmeste C eller F, opp til nærmeste E eller H, og minst så mange hvite.
+  // Ned til nærmeste C eller F, opp til nærmeste E eller B, og minst så mange hvite.
   function omraade(min, maks, minst = 7) {
     let a = min, b = maks; while (![0, 5].includes(a % 12)) a--; while (![4, 11].includes(b % 12)) b++;
     while (hvite(a, b) < minst) { if ((b + 1) % 12 === 0 || b % 12 === 4) b += b % 12 === 4 ? 7 : 5; else b += 5; }
@@ -44,7 +44,7 @@ const KLAVER = (() => {
     function merk(m, kl, { f, h } = {}) { const x = { m, kl, f, h }; merker.set(m + kl + (h || ""), x); sett("", x); }
     function rens(...kl) { for (const [k, x] of [...merker]) if (!kl.length || kl.some(q => x.kl.split(" ").includes(q))) merker.delete(k); el.querySelectorAll("[data-m]").forEach(t => { t.classList.remove(...(kl.length ? kl : ["want", "hint", "finn", "peker", "found", "heard", "holdt"])); if (!t.classList.contains("want")) { delete t.dataset.f; delete t.dataset.h; } }); }
     function blink(m, h) { const t = tast(m, h) || naermest(m); if (!t) return; t.classList.add("down"); setTimeout(() => t.classList.remove("down"), 190); }
-    function feil(m) { const t = tast(m); if (!t) return; t.classList.remove("bad"); void t.offsetWidth; t.classList.add("bad"); }
+    function feil(m) { const t = tast(m); if (!t) return; t.classList.remove("bad"); void t.offsetWidth; t.classList.add("bad"); clearTimeout(t._bad); t._bad = setTimeout(() => t.classList.remove("bad"), 450); }
     // Er klaveret bredere enn skjermen, flyttes det så tangentene det gjelder, er midt i. ms: toner som tall eller { m, h }.
     function folg(ms) {
       for (const b of bretter) {

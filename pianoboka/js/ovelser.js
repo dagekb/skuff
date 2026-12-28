@@ -55,14 +55,20 @@ const OVELSE = (() => {
       });
       return U.k;
     };
-    U.knapper = l => { U.acts.innerHTML = ""; l.filter(Boolean).forEach(([id, ik, t, kl, f, kort]) => { const b = document.createElement("button"); b.type = "button"; b.className = "big " + (kl || "alt"); b.dataset.k = id; b.innerHTML = (IKON[ik] || ik || "") + `<span class="lang">${t}</span>${kort ? `<span class="kort">${kort}</span>` : ""}`; if (!kort) b.classList.add("en"); b.onclick = f; U.acts.append(b); }); skjulPiano(); };
+    U.knapper = l => { U.acts.innerHTML = ""; l.filter(Boolean).forEach(([id, ik, t, kl, f, kort]) => { const b = document.createElement("button"); b.type = "button"; b.className = "big " + (kl || "alt"); b.dataset.k = id; b.innerHTML = (IKON[ik] || ik || "") + `<span class="lang">${t}</span>${kort ? `<span class="kort">${kort}</span>` : ""}`; if (!kort) b.classList.add("en"); b.onclick = f; U.acts.append(b); }); skjulPiano(); mikStart(); };
     U.knapp = (id, ik, t) => { const b = U.acts.querySelector(`[data-k="${id}"]`); if (b) { b.innerHTML = (IKON[ik] || ik || "") + `<span class="lang">${t}</span><span class="kort">${t}</span>`; } return b; };
     /* Mikrofonen */
     U.mikKnapp = () => (LYTT.finnes ? ["mik", "mik", "Lytt til pianoet", "alt mik", U.mik, "Lytt"] : null);
     U.mik = async () => {
-      if (LYTT.er()) { LYTT.av(); mikVisning(false); return; }
-      const ok = await LYTT.paa(U.mikMal()); if (U.dod) { LYTT.av(); return; } if (ok) mikVisning(true);
+      if (LYTT.er()) { LYTT.vil(false); LYTT.slukk(); mikVisning(false); return; }
+      const ok = await LYTT.paa(U.mikMal()); if (U.dod || !ok) return; LYTT.vil(true); mikVisning(true);
     };
+    // Har noen slått på lyttingen én gang, begynner øvelsene å lytte selv
+    let proevd = false;
+    async function mikStart() {
+      if (!U.acts.querySelector('[data-k="mik"]')) return; if (LYTT.er()) { mikKnappen(true); return; } if (proevd || !LYTT.finnes || !LYTT.vil()) return; proevd = true;
+      const ok = await LYTT.paa({ ...U.mikMal(), feil: () => {} }); if (ok && !U.dod) mikVisning(true);
+    }
     // Feltet «Jeg hører»: tonene som ble hørt, stort og i sin egen farge, med ✓ eller ✕. Blir svakere når det er en stund siden.
     let hort = [], hortTid = 0; const uten = () => el.classList.contains("utenpiano"), mk = q(".mikNk");
     function visHort(m, ok, med) {
@@ -70,9 +76,11 @@ const OVELSE = (() => {
       mk.style.setProperty("--hc", farge(hort[hort.length - 1])); q(".mikB").innerHTML = hort.map(x => boble({ m: x })).join(""); q(".mikNk .lbl").textContent = "Jeg hører"; q(".mikT").textContent = og(hort.map(medFarge));
       U.avbryt(hortTid); hortTid = U.om(2600, () => { mk.classList.add("gammel"); q(".mikNk .lbl").textContent = "Sist hørte jeg"; });
     }
-    function mikVisning(paa) {
+    function mikKnappen(paa) {
       const b = U.acts.querySelector('[data-k="mik"]'); if (b) { b.classList.toggle("paa", paa); U.knapp("mik", "mik", paa ? "Lytter … Stopp" : "Lytt til pianoet"); b.querySelector(".kort").textContent = paa ? "Stopp" : "Lytt"; }
-      tomtFelt(paa); if (U.o && U.o.mikEndret) U.o.mikEndret(paa);
+    }
+    function mikVisning(paa) {
+      mikKnappen(paa); tomtFelt(paa); if (U.o && U.o.mikEndret) U.o.mikEndret(paa);
     }
     function tomtFelt(paa) {
       mk.hidden = !paa && !uten(); mk.classList.remove("rett", "gal", "gammel", "hort"); mk.classList.toggle("venter", !paa); U.avbryt(hortTid); hort = []; q(".mikB").innerHTML = `<span class="nb2 mikN">${paa ? "?" : IKON.mik}</span>`; q(".mikNk .lbl").textContent = "Jeg hører"; q(".mikT").textContent = paa ? "Spill på pianoet …" : "Trykk her, så lytter jeg";
@@ -86,6 +94,7 @@ const OVELSE = (() => {
       if (skjul && lagre && !LYTT.er()) U.mik(); if (!LYTT.er()) tomtFelt(false); else mk.hidden = false;
     }
     U.mikMal = () => ({
+      lever: () => !U.dod,
       riktig: m => !!(U.o && U.o.venter && U.o.venter().some(x => kls(x) === kls(m))), tone: m => { if (U.o && U.o.trykk) U.o.trykk(m, { mik: true }); },
       mangler: () => (U.o && U.o.mangler ? U.o.mangler() : []), treff: m => { visHort(m, true, true); U.o.akkTreff(m); }, samlet: () => U.o.akkSamlet(), glapp: () => U.o.akkGlapp(),
       opptatt: () => !!(U.o && U.o.opptatt && U.o.opptatt()), nivaa: p => { q(".niva b").style.height = p + "%"; },
@@ -194,7 +203,7 @@ const OVELSE = (() => {
     /* I takt */
     function taktKlar() { ark.naa(0); lys(P.steg[0]); U.prog(""); U.naa(P.steg[0].toner.map(boble).join(""), "Trykk på «Start». Vi teller, og så begynner du her.", null, "Først"); U.knapp("start", "hor", "Start"); }
     function startTakt() {
-      if (motor) { stans(); taktKlar(); return; } stans(); U.igjenKlar(); U.igang(); U.stum = true; TALE.stopp(); const spb = 60 / bpm(), mikr = LYTT.er() ? .09 : 0, w = Math.max(.17, Math.min(.32, .42 * spb)) + mikr / 2; let nr = -1;
+      if (motor) { stans(); taktKlar(); return; } stans(); U.igjenKlar(); U.igang(); U.stum = true; TALE.stopp(); const spb = 60 / bpm(), mikr = LYTT.er() ? .13 : 0, w = Math.max(.17, Math.min(.32, .42 * spb)) + mikr / 2; let nr = -1;
       takt = P.steg.map(s => ({ t: sving(P, s.t), s, hit: new Set(), ok: false, brukt: false, avvik: 0 })); takt.w = w / spb; takt.mikr = mikr / spb; U.knapp("start", "stopp", "Stopp");
       motor = taktmotor(P, { bpm: bpm(), lyd: c.innst.klikk !== false,
         tid: b => { takt.b = b; ark.tid(b); let n = takt.findIndex(x => !x.brukt); while (n >= 0 && b > takt[n].t + takt.w + takt.mikr) { takt[n].brukt = true; if (!takt[n].ok) { ark.feil(n); U.naaTekst("Den glapp. Bare fortsett!", "nei"); } n = takt.findIndex(x => !x.brukt); } if (n < 0) n = P.steg.length; if (n !== nr) { nr = n; ark.naa(n); lys(P.steg[n]); if (P.steg[n]) U.naa(P.steg[n].toner.map(boble).join(""), b < 0 ? "Gjør deg klar …" : naaT(P.steg[n]).split(",")[0]); } },

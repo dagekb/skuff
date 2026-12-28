@@ -7,7 +7,7 @@
      toneart  antall kryss, eller minus antall ♭      opptakt  slag før første taktstrek (alt i fjerdedeler)
      h, v     høyre og venstre hånd: tone@finger:lengde. Uten lengde = 1 slag (en fjerdedel).
               «C3@5+E3@3+G3@1:4» er tre toner samtidig, «r:2» er pause, «|» er taktstrek.
-              Tonene er slik de klinger: C4 er midterste C. B i koden er tonen som heter H på norsk, Bb er B.
+              Tonene er slik de klinger: C4 er midterste C. B er tonen som også kalles H på norsk, Bb er bess.
      ord      én stavelse per tone i melodien (pauser teller ikke), «_» der stavelsen holdes videre
      akk      akkordnavn, én rute per hele takt («C | F C» = halve takten hver). Opptakten har ingen.
      mel      hånda med melodien: "h" eller "v"

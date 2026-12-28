@@ -8,7 +8,7 @@
        øvelse   { type, … } fra ovelser.js og leker.js, eller en liste med flere etter hverandre
      prove(tittel, øvelser)   kapittelprøven, alltid sist. Id-en blir «prove-<kapittel>».
 
-   ID-ENE ER FASTE: endres de, mister barnet stjernene. Toner er skrevet C4@1:2 (tone@finger:slag). B i koden er H på norsk.
+   ID-ENE ER FASTE: endres de, mister barnet stjernene. Toner er skrevet C4@1:2 (tone@finger:slag). B er B (tonen som også kalles H på norsk).
    Tekstene leses høyt. Korte setninger og enkle ord, særlig til og med kapittel 5.
    ============================================================ */
 const BOK = { kap: [], l: [], id: {} };
@@ -95,9 +95,9 @@ finnTone("k1-e", "E på den andre siden", "E", "E er gul. Den bor rett til høyr
 finnTone("k1-f", "F ved trillingene", "F", "F er grønn. Den bor rett til venstre for de svarte trillingene.", "Finn alle F-ene. F er grønn og bor til venstre for trillingene.", "C bor ved tvillingene, F ved trillingene.");
 finnTone("k1-g", "G og første luke", "G", "G er blå. Den sitter i den første luka mellom trillingene.", "Finn alle G-ene. G er blå og sitter i den første luka mellom trillingene.", "Etter F kommer G. Rett ved siden av!");
 finnTone("k1-a", "A og andre luke", "A", "A er lilla. Den sitter i den andre luka mellom trillingene.", "Finn alle A-ene. A er lilla og sitter i den andre luka mellom trillingene.", "G og A sitter side om side.");
-finnTone("k1-h", "H er sist i rekka", "B", "H er rosa. Den bor rett til høyre for trillingene.", "Finn alle H-ene. H er rosa og bor til høyre for trillingene.", "Etter H kommer en ny C. Da begynner rekka på nytt!");
+finnTone("k1-h", "B er sist i rekka", "B", "B er rosa. Den bor rett til høyre for trillingene.", "Finn alle B-ene. B er rosa og bor til høyre for trillingene.", "Etter B kommer en ny C. Da begynner rekka på nytt!");
 lek("k1-rekka", "Hele rekka", "", [
-  ["C, D, E, F, G, A, H. Sju navn. Så starter vi på nytt med C.", "klaver", { lys: "C4 D4 E4 F4 G4 A4 B4 C5", omr: ["C4", "C5"], ms: 600 }],
+  ["C, D, E, F, G, A, B. Sju navn. Så starter vi på nytt med C.", "klaver", { lys: "C4 D4 E4 F4 G4 A4 B4 C5", omr: ["C4", "C5"], ms: 600 }],
   ["Si navnene høyt mens du spiller!", "klaver", { lys: "C4 D4 E4 F4 G4 A4 B4 C5", omr: ["C4", "C5"], ms: 450 }]
 ], { type: "navn", toner: "C4 D4 E4 F4 G4 A4 B4", navn: true, runder: 7, omr: ["C4", "B4"], si: "Finn tangentene. Bokstavene hjelper deg." });
 lek("k1-fingre", "Fingrene har tall", "", [
@@ -124,7 +124,7 @@ lek("k1-lang", "Lang eller kort", "", [
 ], { type: "anslag", h: "C4@1 C4@1 G4@5 G4@5 | C4@1 G4@5 C4@1 G4@5", slag: "llkklklk".split(""), sek: .8, vis: { finger: false }, si: "Hold tangenten til streken er full når den er lang. Slipp fort når den er kort." });
 lek("k1-leken", "Tangentleken", "", [
   ["Nå slukker vi lyset. Husk tvillingene og trillingene!", "klaver", { lys: "C#4 D#4 F#4 G#4 A#4", omr: ["C4", "B4"], ms: 350 }],
-  ["C, D og E bor ved tvillingene. F, G, A og H bor ved trillingene.", "klaver", { lys: "C4 D4 E4 F4 G4 A4 B4", omr: ["C4", "B4"], ms: 420 }]
+  ["C, D og E bor ved tvillingene. F, G, A og B bor ved trillingene.", "klaver", { lys: "C4 D4 E4 F4 G4 A4 B4", omr: ["C4", "B4"], ms: 420 }]
 ], { type: "navn", toner: "C4 D4 E4 F4 G4 A4 B4", runder: 10, si: "Finn tangenten med riktig navn. Trykk «Hjelp» hvis du vil ha et hint." });
 prove("Prøve: Kan du tangentene?", [
   { type: "hor", sp: "hoytlavt", runder: 4 }, { type: "navn", toner: "C4 D4 E4 F4 G4 A4 B4", runder: 7, si: "Finn tangenten med riktig navn." }, { type: "finger", runder: 5 }]);
@@ -392,12 +392,12 @@ lek("k6-a", "A i andre mellomrom", "A4", [
   ettN("A4", "h", "A bor i mellomrommet over G."),
   ["Lillefingeren strekker seg fra G til A, og så hjem igjen.", "klaver", { spill: "G4@5 A4@5 A4@5 G4@4:2" }]
 ], spiller("lisa-skolen", { si: "Lisa gikk til skolen. Lillefingeren strekker seg opp til A." }));
-lek("k6-h", "H midt på", "B4", [
-  ettN("B4", "h", "H sitter på den midterste linjen, akkurat midt på."),
-  ["F, G, A, H. Mellomrom, linje, mellomrom, linje.", "ark", { h: "F4 G4 A4 B4" }]
-], { type: "les", toner: "F4 G4 A4 B4", runder: 8, vis: { bokstaver: false, farger: false }, si: "H er på midten. Hvor er noten i forhold til H?" });
+lek("k6-h", "B midt på", "B4", [
+  ettN("B4", "h", "B sitter på den midterste linjen, akkurat midt på."),
+  ["F, G, A, B. Mellomrom, linje, mellomrom, linje.", "ark", { h: "F4 G4 A4 B4" }]
+], { type: "les", toner: "F4 G4 A4 B4", runder: 8, vis: { bokstaver: false, farger: false }, si: "B er på midten. Hvor er noten i forhold til B?" });
 lek("k6-c5", "Høy C", "C5", [
-  ettN("C5", "h", "Høy C bor i mellomrommet rett over H."),
+  ettN("C5", "h", "Høy C bor i mellomrommet rett over B."),
   ["Lav C og høy C heter det samme, men de bor langt fra hverandre.", "klaver", { spill: "C4 C5 C4 C5", hand: false, ark: true }]
 ], { type: "les", toner: "C4 G4 A4 B4 C5", runder: 9, vis: { bokstaver: false, farger: false }, si: "Er det den lave eller den høye C-en? Se godt etter." });
 lek("k6-rom", "F-A-C-E", "E5", [
@@ -434,9 +434,9 @@ lek("k7-par", "Bjørnens par", "", [["Finn noten og navnet som hører sammen.", 
 lek("k7-danser", "Bjørnen danser", "", [
   ["Bjørnen danser vals. En, to, tre!", "puls", { takt: 3, bpm: 104 }]
 ], spiller("bjornen-danser", { vis: { farger: false }, si: "Bjørnen danser i tre-takt. Les notene i F-nøkkelen." }));
-lek("k7-topp", "A, H og C på toppen", "A3 B3", [
+lek("k7-topp", "A, B og C på toppen", "A3 B3", [
   ettN("A3", "v", "A bor på den øverste linjen."),
-  ettN("B3", "v", "H sitter rett oppå den øverste linjen."),
+  ettN("B3", "v", "B sitter rett oppå den øverste linjen."),
   ettN("C4", "v", "Midterste C bor på en liten strek over linjene.")
 ], { type: "les", noekkel: "v", toner: "F3 G3 A3 B3 C4", runder: 9, vis: { bokstaver: false, farger: false }, si: "Vi klatrer opp mot midterste C." });
 lek("k7-midt", "Midt på pianoet", "", [
@@ -447,7 +447,7 @@ lek("k7-midt", "Midt på pianoet", "", [
   { s: "Er de to notene samme tangent?", b: notebilde({ h: "C4", v: "C4" }), fast: true, v: ["Ja", "Nei"], f: "Ja! Midterste C kan skrives på to måter." }, { s: "Er de to notene samme tangent?", b: notebilde({ h: "G4", v: "G3" }), fast: true, r: 1, v: ["Ja", "Nei"], f: "Riktig. Begge heter G, men fuglens er høyere." },
   { s: "Hvem har F-nøkkel?", v: [{ b: () => TEGN.BJORN(), t: "Bjørnen" }, { b: () => TEGN.FUGL(), t: "Fuglen" }] }] });
 lek("k7-dyp", "Dypere ned", "B2 A2 G2", [
-  ettN("B2", "v", "Under C kommer H, på linje nummer to nedenfra."),
+  ettN("B2", "v", "Under C kommer B, på linje nummer to nedenfra."),
   ettN("A2", "v", "A bor i det nederste mellomrommet."),
   ettN("G2", "v", "G sitter på den nederste linjen. Så dypt!")
 ], { type: "les", toner: "G2 A2 B2 C3 D3", runder: 9, vis: { bokstaver: false, farger: false }, si: "Vi går ned i kjelleren. Hvilken note er det?" });

@@ -878,7 +878,8 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - Leksjonene og sangene har faste id-er: endres de, mistes stjernene. De 17 første leksjonene står i `GAMLE` i `app.js`, som sørger for at
   gammel fremgang fortsatt gjelder. En ny leksjon er `lek(id, tittel, lærer, steg, øvelse)`; «lærer» sier hvilke toner og tegn som er nye, og
   ingenting skal brukes før det er lært. En sang må finnes i `sanger.js`, ellers stopper leksjonen.
-- Toner skrives `C4@1:2` (tone@finger:slag), og B i koden er tonen som heter H på norsk. Nye sanger skal være falt i det fri, med opphav i `o`.
+- Tonen etter A heter B i hele Pianoboka, ikke H (eieren 28. desember 2026: «Legg inn B ja istedenfor H», slik det står på klistremerkene på pianoet). Den svarte ved siden av heter bess (B♭).
+- Toner skrives `C4@1:2` (tone@finger:slag). Nye sanger skal være falt i det fri, med opphav i `o`.
 - Eierens krav: tangentene, «Spill nå» og notene skal være synlige samtidig uten å rulle, og tangentene som skal finnes eller spilles, skal
   lyse tydelig. Noter i G-nøkkel (og F-nøkkel ved to hender) skal alltid være med fra kapittel 2. Notene starter helt til venstre og følger med;
   rullingen styres av `rull()` i `noteark.js`, ikke av nettleseren. På små skjermer skjules fargeraden når et ark med to hender blir for smått.
@@ -888,6 +889,12 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   Tegn omrisset for alle delene først og fargen etterpå, ellers kommer det streker mellom fingrene og hånda.
 - Lytting (skrevet på nytt 28. desember 2026: eieren måtte prøve fire–fem ganger, og den hørte som oftest C): `lytt.js` ser bare på det som er nytt i lyden ved hvert anslag, og har ingen faste lydgrenser, for iPad-mikrofonen
   er svak. Ikke gå tilbake til å lete etter én grunntone i hele lyden: C, E og G som klinger sammen, blir da en C. Prøv endringer med `node pianoboka/lytt-test.js` (pianolyd regnet ut, ikke et ekte piano).
+- Bare pianoet teller, ikke stemmer (eieren, samme dag): `piano()` i `lytt.js` ser om hver deltone kommer brått og ligger helt stille i høyden. Snakk gir nesten ingenting, og pianoet høres selv om noen snakker. En som synger akkurat
+  den riktige tonen, kan av og til lure den. `node pianoboka/lytt-test.js 1 stemme` prøver det (også norsk datastemme hvis `espeak-ng` finnes). Avgjørelsen kommer ca. 0,12 s etter anslaget (`mikr` i `startTakt()` må følge med).
+- Lyttingen starter av seg selv i øvelsene når noen har slått den på én gang (samme dag: «irriterende å måtte trykke på "Lytt til pianoet" hele tiden»). Valget ligger på enheten (`pianobok-lytt`), og «Stopp» slår det av. Mellom øvelsene er
+  mikrofonen på vent (`LYTT.av()`), ikke stoppet, ellers spør Safari på nytt. `LYTT.slukk()` slipper den helt, og det skjer også etter tre minutter på vent.
+- Siden kan ikke zoomes, og leksjonene fyller hele skjermen (`.leksjon` er `position:fixed`; samme dag). Safari ser bort fra `user-scalable=no`, så klypingen stoppes av `touch-action` og hendelsene nederst i `app.js`. Å holde på en tangent
+  skal ikke merke tekst eller åpne menyen med «Kopier». En feil tangent blinker rødt og blir hvit igjen (`feil()` i `klaver.js`).
 - Lyd på iPad: Safari slår bare på lyden når fingeren slippes (`PIANO.vekk()`), og `navigator.audioSession` må være `playback`, ellers er pianoet stumt når stillebryteren er på (`PIANO.okt()`).
 - «Skjul pianoet» (eieren, samme dag: «Greit å skjule det når man spiller på ekte piano. Men det må komme tydelig opp hvilke tone den hører»): klassen `utenpiano`, husket i `innst.skjulPiano`, bare i øvelser som kan lytte.
   «Spill nå» og «Jeg hører» blir da to store felt, og tonen som høres, får ✓ eller ✕ (`visHort()` i `ovelser.js`).

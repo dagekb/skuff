@@ -1,11 +1,11 @@
 /* ============================================================
    Pianoboka: toner, sanger som data, pianolyd og opplesing
 
-   Toner skrives på engelsk i koden (B4 = norsk H, Bb4 = norsk B).
+   Toner skrives på engelsk i koden (B4 = B, Bb4 = bess).
    Inni motoren er en tone et tall (midi, C4 = 60).
 
      MUSIKK.midi("F#4")   MUSIKK.navn(66)      -> 66, "F#4"
-     MUSIKK.vis("Bb4")    MUSIKK.si("F#4")     -> "B", "fiss"
+     MUSIKK.vis("Bb4")    MUSIKK.si("F#4")     -> "B♭", "fiss"
      MUSIKK.tolk(sang)    gjør en sang (se js/sanger.js) om til takter og steg
      PIANO.start()        må kalles i et trykk (iPad)
      PIANO.ned(m, styrke), PIANO.opp(m)        en tangent trykkes og slippes
@@ -25,10 +25,10 @@ const MUSIKK = (() => {
   const navn = m => NN[((m % 12) + 12) % 12] + (Math.floor(m / 12) - 1);
   const tekst = n => typeof n === "number" ? navn(n) : n;
   const svart = m => [1, 3, 6, 8, 10].includes(((midi(m) % 12) + 12) % 12);
-  // Norsk: engelsk B er H, og B♭ er B.
-  function vis(n) { const d = del(tekst(n)); if (d.b === "B" && !d.f) return "H"; if ((d.b === "B" && d.f === "b") || (d.b === "A" && d.f === "#")) return "B"; return d.b + (d.f === "#" ? "♯" : d.f === "b" ? "♭" : ""); }
-  const SI = { "C#": "ciss", "D#": "diss", "E#": "eiss", "F#": "fiss", "G#": "giss", "A#": "B", "B#": "hiss", Db: "dess", Eb: "ess", Fb: "fess", Gb: "gess", Ab: "ass", Bb: "B", Cb: "cess" };
-  const si = n => { const d = del(tekst(n)); return SI[d.b + d.f] || (d.b === "B" ? "H" : d.b); };
+  // Eieren ville ha B i stedet for H (28. desember 2026), slik det står på klistremerkene. Den svarte ved siden av heter bess (B♭).
+  function vis(n) { const d = del(tekst(n)); return d.b + (d.f === "#" ? "♯" : d.f === "b" ? "♭" : ""); }
+  const SI = { "C#": "ciss", "D#": "diss", "E#": "eiss", "F#": "fiss", "G#": "giss", "A#": "aiss", "B#": "biss", Db: "dess", Eb: "ess", Fb: "fess", Gb: "gess", Ab: "ass", Bb: "bess", Cb: "cess" };
+  const si = n => { const d = del(tekst(n)); return SI[d.b + d.f] || d.b; };
   const farge = n => { const d = del(tekst(n)); return svart(n) ? SVART : COL[navn(midi(n))[0]]; };
   // «C (rød)», «fiss (svart)»
   const medFarge = n => svart(n) ? `${si(n)} (svart)` : `${vis(n)} (${CNAVN[navn(midi(n))[0]]})`;
@@ -77,12 +77,12 @@ const MUSIKK = (() => {
   /* ---------- Akkorder ---------- */
   const AKK = { "": [0, 4, 7], m: [0, 3, 7], 7: [0, 4, 7, 10], m7: [0, 3, 7, 10], maj7: [0, 4, 7, 11], dim: [0, 3, 6], sus4: [0, 5, 7], 6: [0, 4, 7, 9] };
   function akkord(navnet) {
-    const m = /^([A-H])(#|b)?(maj7|m7|m|7|dim|sus4|6)?/.exec(navnet); if (!m) return null;
+    const m = /^([A-G])(#|b)?(maj7|m7|m|7|dim|sus4|6)?/.exec(navnet); if (!m) return null;
     const b = m[1] === "H" ? "B" : m[1], g = (HT[b] + (m[2] === "#" ? 1 : m[2] === "b" ? -1 : 0) + 12) % 12;
     return { navn: navnet, grunn: g, slag: m[3] || "", kl: AKK[m[3] || ""].map(x => (g + x) % 12) };
   }
   // Akkorden skrevet på norsk: Bb -> B, B -> H
-  const visAkkord = a => String(a).replace(/^B(?!b)/, "H").replace(/^Bb/, "B").replace("#", "♯").replace(/^([AD-G])b/, "$1♭");
+  const visAkkord = a => String(a).replace("#", "♯").replace(/^([A-G])b/, "$1♭");
 
   return { NN, COL, CNAVN, SVART, midi, navn, svart, vis, si, farge, medFarge, og, trinn, del, tolk, utdrag, alleMidi, akkord, visAkkord, rund, lagSteg };
 })();
@@ -166,7 +166,7 @@ const PIANO = (() => {
 /* ---------- Les høyt ---------- */
 const TALE = (() => {
   const kan = "speechSynthesis" in window; let nr = 0;
-  const rens = t => String(t).replace(/<small>.*?<\/small>/g, "").replace(/<[^>]*>/g, " ").replace(/\b([A-H])m\b/g, "$1 moll").replace(/\b([A-H])7\b/g, "$1 sju").replace(/([A-H])♯/g, (_, b) => MUSIKK.si((b === "H" ? "B" : b) + "#4")).replace(/([A-H])♭/g, (_, b) => MUSIKK.si(b + "b4")).replace(/♯/g, " kryss ").replace(/♭/g, " b ").replace(/♮/g, " oppløsningstegn ").replace(/→/g, ", så ").replace(/½/g, "en halv").replace(/[★☆✓✕▶■↺♪♫]|\p{Extended_Pictographic}/gu, "").replace(/\s+/g, " ").trim();
+  const rens = t => String(t).replace(/<small>.*?<\/small>/g, "").replace(/<[^>]*>/g, " ").replace(/\b([A-G])m\b/g, "$1 moll").replace(/\b([A-G])7\b/g, "$1 sju").replace(/([A-G])♯/g, (_, b) => MUSIKK.si(b + "#4")).replace(/([A-G])♭/g, (_, b) => MUSIKK.si(b + "b4")).replace(/♯/g, " kryss ").replace(/♭/g, " b ").replace(/♮/g, " oppløsningstegn ").replace(/→/g, ", så ").replace(/½/g, "en halv").replace(/[★☆✓✕▶■↺♪♫]|\p{Extended_Pictographic}/gu, "").replace(/\s+/g, " ").trim();
   function les(t, ferdig) {
     const id = ++nr; let brukt = false; const f = () => { if (brukt || id !== nr) return; brukt = true; if (ferdig) ferdig(); }, s = rens(t);
     if (!kan || !s) { f(); return; }

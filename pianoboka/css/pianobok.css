@@ -7,7 +7,10 @@
 html,body{min-height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 "Baloo 2",system-ui,sans-serif;overflow-x:hidden;overflow-x:clip;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 button,input{font:inherit;color:inherit}
-button,a,label{touch-action:manipulation}
+/* Ingen zoom: fingrene kan bare rulle (eieren ba om det 28. desember 2026). Safari trenger også hendelsene i app.js. */
+*{touch-action:pan-x pan-y}
+/* Holder man fingeren på en tangent, skal verken tekst bli merket eller menyen med «Kopier» komme opp. */
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea{-webkit-user-select:text;user-select:text}
 button{cursor:pointer}
 button:disabled{opacity:.45;cursor:default}
 :focus-visible{outline:4px solid var(--teal);outline-offset:3px}
@@ -33,7 +36,7 @@ a{color:inherit}
 [data-temabryter] svg{width:24px;height:24px}
 body.i-leksjon .topp{display:none}
 #side{max-width:1080px;margin:0 auto;padding:10px 14px 40px;display:block}
-#side.full{max-width:1700px;padding:0}
+#side.full{max-width:none;padding:0}
 
 /* ---------- Knapper ---------- */
 .big{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:6px 18px;border:3px solid var(--line);border-radius:18px;background:var(--red);color:#fff;font-size:19px;line-height:1.1;font-weight:800;text-decoration:none;box-shadow:0 5px 0 var(--line);transition:transform .08s}
@@ -95,7 +98,8 @@ body.i-leksjon .topp{display:none}
 .mt{margin:22px 0 10px}
 
 /* ---------- Leksjonen: alt på én skjerm ---------- */
-.leksjon{--luft:8px;height:100vh;height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));min-height:300px;display:flex;flex-direction:column;gap:var(--luft);padding:8px clamp(6px,1.4vw,18px) 10px}
+.leksjon{--luft:8px;position:fixed;inset:0;display:flex;flex-direction:column;gap:var(--luft);padding:calc(8px + env(safe-area-inset-top)) calc(clamp(6px,1vw,14px) + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(clamp(6px,1vw,14px) + env(safe-area-inset-left));overflow:hidden}
+html:has(.i-leksjon){overflow:hidden;overscroll-behavior:none}
 .ltopp{flex:none;display:flex;align-items:center;gap:12px}
 .ltopp .til b{font-size:20px;line-height:1}
 .lt{flex:1}.lt small{display:block;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lt h1{font-size:clamp(20px,3.4vw,30px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.15}

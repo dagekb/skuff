@@ -49,7 +49,7 @@ const VERKTOY = (() => {
   }
 
   /* ---------- Akkordboka ---------- */
-  const ROT = { C: "C", "C#": "Ciss", D: "D", Eb: "Ess", E: "E", F: "F", "F#": "Fiss", G: "G", Ab: "Ass", A: "A", Bb: "B", B: "H" }, SLAG = [["", "Dur"], ["m", "Moll"], ["7", "Sju"], ["m7", "Moll sju"], ["maj7", "Maj sju"], ["sus4", "Sus fire"]], TRINN = { "": [0, 2, 4], m: [0, 2, 4], 7: [0, 2, 4, 6], m7: [0, 2, 4, 6], maj7: [0, 2, 4, 6], sus4: [0, 3, 4] };
+  const ROT = { C: "C", "C#": "Ciss", D: "D", Eb: "Ess", E: "E", F: "F", "F#": "Fiss", G: "G", Ab: "Ass", A: "A", Bb: "Bess", B: "B" }, SLAG = [["", "Dur"], ["m", "Moll"], ["7", "Sju"], ["m7", "Moll sju"], ["maj7", "Maj sju"], ["sus4", "Sus fire"]], TRINN = { "": [0, 2, 4], m: [0, 2, 4], 7: [0, 2, 4, 6], m7: [0, 2, 4, 6], maj7: [0, 2, 4, 6], sus4: [0, 3, 4] };
   // Stavingen: tersen skal hete to bokstaver over grunntonen, og så videre. Er det dobbelt fortegn, brukes det enkle navnet.
   function stav(rot, slag) { const B = "CDEFGAB", HT = [0, 2, 4, 5, 7, 9, 11], a = MUSIKK.akkord(rot + slag), r = MUSIKK.midi(rot + "4"), i0 = B.indexOf(rot[0]); return a.kl.map((k, j) => { const m = r + ((k - a.kl[0]) + 12) % 12, i = i0 + TRINN[slag][j], o = 4 + Math.floor(i / 7), grunn = (o + 1) * 12 + HT[i % 7], d = m - grunn; return { m, n: Math.abs(d) < 2 ? B[i % 7] + (d === 1 ? "#" : d === -1 ? "b" : "") + o : MUSIKK.navn(m) }; }); }
   function akkorder(el) {

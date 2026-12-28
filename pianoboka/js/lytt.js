@@ -6,12 +6,13 @@
      1. Anslaget: lyden får plutselig nye frekvenser. Grensen følger lyden i rommet, så en svak mikrofon går like bra.
      2. Det nye: lydbildet rett etter anslaget minus lydbildet rett før. Da er det som klang fra før, borte.
      3. Tonen: den tangenten som forklarer mest av det nye, med grunntone og overtoner. Bare tonenavnet teller, ikke oktaven.
-   En riktig tone teller så snart den er sikker (ca. 0,1 s). En feil tone må være tydelig og vare, så dunk, prat og
-   etterklang ikke blir til feil. Prøv endringer med node pianoboka/lytt-test.js.
+     4. Piano eller stemme: en pianotone kommer brått og ligger helt stille i høyden. Snakk og sang glir og sveller, og teller ikke.
+   En riktig tone teller så snart den er sikker (ca. 0,12 s). En feil tone må være tydelig og vare, så dunk og etterklang
+   ikke blir til feil. Prøv endringer med node pianoboka/lytt-test.js.
    Lyden blir verken lagret eller sendt noe sted.
 
      LYTT.paa(mal)   mal: { riktig(m), tone(m), mangler(), treff(m), samlet(), glapp(), opptatt(), vis(m), nivaa(0–100), feil(tekst) }
-     LYTT.av(), LYTT.er(), LYTT.stille(ms), LYTT.akkordTil(ms), LYTT.mal(nyttMal)
+     LYTT.av() (på vent), LYTT.slukk() (helt av), LYTT.vil() (skal øvelsene lytte av seg selv?), LYTT.er(), LYTT.stille(ms), LYTT.akkordTil(ms), LYTT.mal(nyttMal)
    ============================================================ */
 const LYTT = (() => {
   const M = { paa: false, stille: 0, akkordTil: 0 };
@@ -36,7 +37,7 @@ const LYTT = (() => {
   function lagHorer(sr) {
     const HOPP = Math.round(sr * .0107), N1 = 1024, N2 = 8192, f1 = lagFft(N1), f2 = lagFft(N2), k0 = Math.ceil(90 * N1 / sr), k1 = Math.floor(5000 * N1 / sr), hz = sr / N2, B1 = Math.ceil(75 / hz), B2 = Math.floor(5200 / hz);
     const bilder = Array.from({ length: 5 }, () => new Float32Array(N1 / 2)), etter = new Float32Array(N2 / 2), foer = new Float32Array(N2 / 2), nytt = new Float32Array(N2 / 2);
-    let neste = 0, nr = 0, stoy = 0, sterk = 0, ansl = null, sist = -1e9, stemt = 0, tak = 0, niva = 0, siste = null;
+    let neste = 0, nr = 0, stoy = 0, sterk = 0, anslag = [], hort = -1e9, sist = -1e9, stemt = 0, tak = 0, niva = 0, siste = null; const VINDU = Float64Array.from({ length: Math.round(sr * .044) }, (_, i, L = Math.round(sr * .044)) => .5 - .5 * Math.cos(2 * Math.PI * (i + .5) / L)), REST = .14, STIG = 4, DEL = .5, DELG = .7, FOER = .8;
     // Hvor mye av toppene i «nytt» som passer med tangenten m
     let topper = [], sum = 0;
     function finnTopper() {
@@ -67,31 +68,49 @@ const LYTT = (() => {
           let flyt = 0, alt = 0; for (let k = k0; k < k1; k++) { const d = x[k] - Math.max(y[k], z[k]); if (d > 0) flyt += d; alt += x[k]; } if (nr < 6) { tak = alt; stoy = flyt; continue; }
           // stoy: hvor mye lyden svinger når ingenting skjer. tak: lyden i rommet når det er stille.
           if (flyt < stoy * 2) stoy += (flyt - stoy) * .05; else stoy *= 1.004; tak = alt < tak ? tak + (alt - tak) * .2 : tak * 1.0008; sterk = Math.max(alt, sterk * .985); niva = Math.max(0, Math.min(1, Math.log10(alt / (tak || 1e-9)) / 1.6));
-          if (flyt > stoy * 3.2 && flyt > sterk * .1 && neste - sist > sr * .085 && (!ansl || neste - ansl.n > sr * .12)) { if (ansl && !ansl.ferdig) avgjor(buf, slutt, ansl, neste, true, riktig, ut); ansl = { n: neste - Math.round(N1 * .55), flyt }; sist = neste; }
-          else if (ansl && !ansl.ferdig && flyt > ansl.flyt * 1.3 && neste - ansl.n < sr * .05) ansl.flyt = flyt;
-          if (ansl && !ansl.ferdig) { const L = neste - ansl.n; if (L >= sr * .075 && (nr & 1)) avgjor(buf, slutt, ansl, neste, L >= sr * .19, riktig, ut); }
+          // Flere anslag kan være under vurdering samtidig: noen kan begynne å snakke rett før eller rett etter at tangenten trykkes.
+          if (flyt > stoy * 3.2 && flyt > sterk * .1) {
+            const n = neste - Math.round(N1 * .55), f = anslag[anslag.length - 1]; if (f && n - f.n < sr * .045) { /* det samme anslaget */ }
+            else if (n - hort > sr * .12) { anslag.push({ n, naar: .11 }); if (anslag.length > 4) anslag.shift(); sist = neste; }
+          }
+          for (const [i, a] of [...anslag].entries()) { const L = neste - a.n, avbrutt = i < anslag.length - 1 && L >= sr * .12; if (L < sr * a.naar) continue; a.naar += .04; avgjor(buf, slutt, a, neste, L >= sr * .19 || avbrutt, riktig, ut); if (siste && siste.a === a) { hort = a.n; anslag = [a]; break; } }
+          anslag = anslag.filter(a => !a.ferdig);
         }
         return ut;
       },
-      niva: () => niva, stopp() { ansl = null; }, siste: () => siste, sist: () => (ansl ? ansl.n : sist),
+      niva: () => niva, stopp() { anslag = []; }, siste: () => siste, sist: () => sist,
       // Er tonen m med i det som kom ved siste anslag? Den må ha sin egen grunntone, ikke bare være overtone av en annen.
       med(buf, slutt, m) {
         if (!siste) return false; const a = siste.a, naa = Math.min(slutt, a.n + Math.round(sr * .2)); if (naa - a.n < sr * .11 || slutt - a.n > sr * .6) return false; const r = maal(buf, slutt, a, naa); if (!r) return false;
         const f = 440 * 2 ** ((m - 69 + stemt / 100) / 12), t = topper.filter(q => Math.abs(1200 * Math.log2(q.f / f)) < 45).sort((x, y) => y.v - x.v)[0]; return !!t && t.v > r.maks * .06;
       }
     };
-    // En pianotone ligger helt stille i høyden og blir svakere. Stemmer glir og sveller, og er derfor ikke en gal tone.
-    function jevn(buf, slutt, a, r) {
-      const t = topper.reduce((x, y) => (y.v * Math.sqrt(y.f) > x.v * Math.sqrt(x.f) ? y : x)).f, H = r.L >> 1, p = buf.length - (slutt - a.n), topp = X => { let j = 0, maks = 0; for (let i = Math.max(2, Math.floor(t * .94 / hz)); i <= t * 1.06 / hz; i++) if (X[i] > maks) { maks = X[i]; j = i; } const d = X[j - 1] + X[j + 1] - 2 * X[j]; return { f: j + (d ? (X[j - 1] - X[j + 1]) / (2 * d) : 0), v: maks }; };
-      const q = topp(f2(buf, p + Math.round(sr * .01), H, etter)), s = topp(f2(buf, p + r.L - H, H, etter)); return Math.abs(1200 * Math.log2(s.f / q.f)) < 22 && s.v < q.v * 1.25;
+    /* Er det et piano? En pianotone kommer brått og ligger helt stille i høyden. En stemme sveller opp og glir, både når den snakker og når den synger.
+       De sterkeste deltonene i tonen m følges i små skritt, fra litt før anslaget: hvor fort de stiger, og hvor jevnt de svinger etterpå (rest, i radianer).
+       Hver deltone måles for seg, for i en akkord kommer tonene aldri helt likt. Svarer med hvor stor del av tonen som er piano (0–1). */
+    function piano(buf, slutt, a, r, m) {
+      const f0 = 440 * 2 ** ((m - 69 + stemt / 100) / 12), W = VINDU.length, hopp = Math.round(sr * .006), p0 = buf.length - (slutt - a.n), start = Math.max(0, p0 - Math.round(W * 1.5)); let alt = 0, ja = 0;
+      const dl = topper.filter(t => { const h = Math.round(t.f / f0); return h >= 1 && h <= 10 && Math.abs(1200 * Math.log2(t.f / (f0 * h))) < 60; }).sort((x, y) => y.v - x.v).slice(0, 5);
+      for (const t of dl) {
+        const w = 2 * Math.PI * t.f / sr, cw = Math.cos(w), sw = Math.sin(w), ph = [], am = []; let forr = 0;
+        for (let s = start; s + W <= p0 + r.L; s += hopp) {
+          let x = 0, y = 0, c = Math.cos(w * (s - start)), z = Math.sin(w * (s - start)); for (let i = 0; i < W; i++) { const g = buf[s + i] * VINDU[i]; x += g * c; y -= g * z; const q = c * cw - z * sw; z = z * cw + c * sw; c = q; }
+          let f = Math.atan2(y, x); if (ph.length) f += 2 * Math.PI * Math.round((forr - f) / (2 * Math.PI)); ph.push(forr = f); am.push(Math.hypot(x, y));
+        }
+        alt += t.v; const topp = Math.max(...am), it = am.indexOf(topp); let bunn = topp; for (let i = 0; i < it; i++) bunn = Math.min(bunn, am[i]); if (bunn > topp * FOER) continue;
+        let i7 = it; while (i7 > 0 && am[i7 - 1] >= bunn + (topp - bunn) * .75) i7--; let i2 = i7; while (i2 > 0 && am[i2 - 1] > bunn + (topp - bunn) * .15) i2--;
+        const P = ph.slice(i7 + 2), n = P.length; if (n < 5 || i7 - i2 > STIG) continue; const mi = (n - 1) / 2, sn = P.reduce((q, v) => q + v, 0) / n, k = P.reduce((q, v, i) => q + (i - mi) * (v - sn), 0) / (n * (n * n - 1) / 12);
+        if (Math.sqrt(P.reduce((q, v, i) => q + (v - sn - k * (i - mi)) ** 2, 0) / n) < REST) ja += t.v;
+      }
+      return alt ? ja / alt : 0;
     }
     function avgjor(buf, slutt, a, naa, siste_, riktig, ut) {
       const r = maal(buf, slutt, a, naa); if (!r) { if (siste_) a.ferdig = true; return; }
       const v = [...r.kl.values()].find(x => riktig(x.m)), sek = r.L / sr; let funn = null;
       // Riktig tone: den må være den beste, eller nesten like god som den beste. Naboen på klaviaturet må være klart bedre for å vinne.
       if (v && v.p > .3 && r.forhold > .1 && (v === r.b || v.p > r.b.p * (sek > .15 ? .84 : .94))) funn = v;
-      else if (siste_ && r.b.p > .42 && r.b.p > r.c.p * 1.22 && r.forhold > .3 && !(v && v.p > r.b.p * .7) && jevn(buf, slutt, a, r)) funn = r.b;
-      if (!funn) { if (siste_) a.ferdig = true; return; }
+      else if (siste_ && r.b.p > .42 && r.b.p > r.c.p * 1.22 && r.forhold > .3 && !(v && v.p > r.b.p * .7)) funn = r.b;
+      if (!funn || piano(buf, slutt, a, r, funn.m) < (funn === v ? DEL : DELG)) { if (siste_) a.ferdig = true; return; }
       a.ferdig = true; siste = { a, m: funn.m };
       // Pianoer er ofte stemt litt lavt eller høyt. Det læres sakte av grunntonen i tonene som høres sikkert.
       const f = 440 * 2 ** ((funn.m - 69) / 12), t = topper.filter(q => Math.abs(1200 * Math.log2(q.f / f) - stemt) < 35).sort((x, y) => y.v - x.v)[0]; if (t && funn.p > .5 && sek > .1) stemt = Math.max(-40, Math.min(40, stemt + (1200 * Math.log2(t.f / f) - stemt) * .15));
@@ -99,21 +118,33 @@ const LYTT = (() => {
     }
   }
 
+  /* Mikrofonen settes på vent mellom øvelsene (av), ikke slås av, ellers spør Safari om lov på nytt hver gang. Etter tre minutter på vent,
+     eller når noen trykker «Stopp» (slukk), slippes den helt. Valget om å lytte huskes på enheten (vil), så neste øvelse begynner å lytte selv. */
+  const NOKKEL = "pianobok-lytt", vil = v => { try { if (v === undefined) return localStorage.getItem(NOKKEL) === "1"; localStorage.setItem(NOKKEL, v ? "1" : "0"); } catch (e) {} return !!v; };
+  const lever = () => !!M.strom && M.strom.getTracks().every(t => t.readyState === "live"), paaVent = v => { if (M.strom) M.strom.getTracks().forEach(t => { t.enabled = !v; }); };
   async function paa(nyttMal) {
-    mal = nyttMal; if (PIANO.okt) PIANO.okt(true); ac = PIANO.start(); if (!ac) return false;
-    try { M.strom = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }); }
-    catch (e) { if (PIANO.okt) PIANO.okt(false); if (mal && mal.feil) mal.feil("Fikk ikke bruke mikrofonen. Gi nettleseren lov (på iPad: Innstillinger › Safari › Mikrofon)."); return false; }
-    ac = PIANO.start(); M.kilde = ac.createMediaStreamSource(M.strom);
-    M.an = ac.createAnalyser(); M.an.fftSize = 32768; M.buf = new Float32Array(32768); M.kilde.connect(M.an);
-    Object.assign(M, { paa: true, hor: lagHorer(ac.sampleRate), t0: performance.now(), akkordTil: 0, skift: 0 });
+    const id = M.nr = (M.nr || 0) + 1; mal = nyttMal; clearTimeout(M.slukk); if (PIANO.okt) PIANO.okt(true); ac = PIANO.start(); if (!ac) return false;
+    if (!lever()) {
+      M.ac = null; M.venter = M.venter || navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }).finally(() => { M.venter = null; });
+      try { M.strom = await M.venter; }
+      catch (e) { if (id !== M.nr) return false; if (PIANO.okt) PIANO.okt(false); if (mal && mal.feil) mal.feil("Fikk ikke bruke mikrofonen. Gi nettleseren lov (på iPad: Innstillinger › Safari › Mikrofon)."); return false; }
+      if (id !== M.nr) { if (!M.paa) hvil(); return false; }
+    }
+    clearTimeout(M.slukk); paaVent(false); ac = PIANO.start();
+    if (M.ac !== ac) { try { if (M.kilde) M.kilde.disconnect(); } catch (e) {} M.ac = ac; M.kilde = ac.createMediaStreamSource(M.strom); M.an = ac.createAnalyser(); M.an.fftSize = 32768; M.buf = new Float32Array(32768); M.kilde.connect(M.an); }
+    cancelAnimationFrame(M.raf); Object.assign(M, { paa: true, hor: lagHorer(ac.sampleRate), t0: performance.now(), akkordTil: 0, skift: 0, stille: Math.max(M.stille, performance.now() + 250) });
     M.raf = requestAnimationFrame(runde);
     return true;
   }
-  function av() {
-    if (!M.paa) return; M.paa = false; cancelAnimationFrame(M.raf); M.akkordTil = 0;
-    try { M.kilde.disconnect(); M.strom.getTracks().forEach(t => t.stop()); } catch (e) {}
-    if (PIANO.okt) PIANO.okt(false);
+  function hvil() { paaVent(true); clearTimeout(M.slukk); M.slukk = setTimeout(slukk, 180000); }
+  function av() { M.nr = (M.nr || 0) + 1; if (!M.paa) return; M.paa = false; cancelAnimationFrame(M.raf); M.akkordTil = 0; hvil(); }
+  function slukk() {
+    av(); clearTimeout(M.slukk); try { if (M.kilde) M.kilde.disconnect(); if (M.strom) M.strom.getTracks().forEach(t => t.stop()); } catch (e) {}
+    M.strom = M.kilde = M.ac = null; if (PIANO.okt) PIANO.okt(false);
   }
+  // Ingen lytting mens siden ligger i bakgrunnen. Er man tilbake i samme øvelse, fortsetter den.
+  document.addEventListener("visibilitychange", () => { if (document.hidden) { if (M.paa) { const m = mal; av(); M.igjen = m; } } else if (M.igjen) { const m = M.igjen; M.igjen = null; if (m === mal && !M.paa && m.lever()) paa(m); } });
+
   function runde() {
     if (!M.paa) return; M.raf = requestAnimationFrame(runde); if (!mal) return;
     const na = performance.now(), slutt = Math.round((ac.currentTime !== undefined ? ac.currentTime : (na - M.t0) / 1000) * ac.sampleRate); if (slutt < 8192) return;
@@ -134,5 +165,5 @@ const LYTT = (() => {
       if (mal.vis) mal.vis(h.m); mal.tone(h.m); if (M.akkordTil) break;
     }
   }
-  return { finnes, paa, av, er: () => M.paa, mal: m => { mal = m; M.akkordTil = 0; }, stille: ms => { M.stille = Math.max(M.stille, performance.now() + ms); }, akkordTil: ms => { M.akkordTil = ms ? performance.now() + ms : 0; }, venterAkkord: () => M.akkordTil > 0, _horer: lagHorer, _M: M };
+  return { finnes, paa, av, slukk, vil, er: () => M.paa, mal: m => { mal = m; M.akkordTil = 0; }, stille: ms => { M.stille = Math.max(M.stille, performance.now() + ms); }, akkordTil: ms => { M.akkordTil = ms ? performance.now() + ms : 0; }, venterAkkord: () => M.akkordTil > 0, _horer: lagHorer, _M: M };
 })();

@@ -1,4 +1,4 @@
-// Prøver lyttingen i Pianoboka: node pianoboka/lytt-test.js [antall serier] [riktig|gal|annet|akkord]. Trenger ingenting annet enn Node.
+// Prøver lyttingen i Pianoboka: node pianoboka/lytt-test.js [antall serier] [riktig|gal|annet|akkord|stemme]. Trenger ingenting annet enn Node.
 // Pianolyden regnes ut her, med svak mikrofon, støy, etterklang og ustemt piano. Det er ikke det samme som et ekte piano på en ekte iPad, men det finner de store feilene.
 const fs = require('fs'), vm = require('vm'), path = require('path');
 // Pianolyd regnet ut: uharmoniske overtoner, to strenger som svever, anslagsdunk, demper, rom, støy, svak mikrofon uten bass
@@ -16,12 +16,12 @@ function serie(k,o){fro=k*7919+13;const S=T[k%2],ok=o.oktav&&rnd()<.5?12:0,n=15,
 const G={stemt:0,ustemt:6,svakGrunn:false,pedal:false,rom:1,bass:120,niva:.1,stoy:.0004,fart:.9,legato:.8,oktav:true};
 const FORHOLD={'god lyd':{},'svak mikrofon':{niva:.012,stoy:.0003},'binder tonene':{legato:1.25},'klinger over (pedal)':{pedal:true},'svak + klinger':{niva:.015,stoy:.0003,pedal:true},'rask':{fart:.45,legato:1},'støy i rommet':{stoy:.004,niva:.06},'liten høyttaler/mik':{svakGrunn:true,bass:350,niva:.02},'ustemt':{ustemt:14}};
 
-const c = { Math, Float32Array, Float64Array, Uint32Array, Map, performance, navigator: {}, console }; vm.createContext(c); vm.runInContext(fs.readFileSync(path.join(__dirname, 'js/lytt.js'), 'utf8') + ';this.L = LYTT;', c);
+const c = { Math, Float32Array, Float64Array, Uint32Array, Map, performance, navigator: {}, document: { addEventListener() {} }, console }; vm.createContext(c); vm.runInContext(fs.readFileSync(path.join(__dirname, 'js/lytt.js'), 'utf8') + ';this.L = LYTT;', c);
 const BUF = 32768, takt = SR / 60; // siden spør 60 ganger i sekundet
 function hor(y, venter, vedTone) { const H = c.L._horer(SR), alt = new Float32Array(y.length + BUF); alt.set(y, BUF); for (let e = 8192; e <= y.length; e += takt) { const s = Math.round(e), b = alt.subarray(s, s + BUF), t = s / SR; for (const h of H.se(b, s, m => venter(t).some(x => (x - m) % 12 === 0))) vedTone(h.m, t, H, b, s); } }
 const like = (a, b) => (a - b) % 12 === 0, pst = (a, b) => Math.round(100 * a / b);
 let feil = 0; const krav = (navn, tekst, ok) => { console.log((ok ? '  ok   ' : '  FEIL ') + navn.padEnd(30) + tekst); if (!ok) feil++; };
-const antall = +process.argv[2] || 6, del = process.argv[3]; // bare en del: riktig, gal, annet eller akkord
+const antall = +process.argv[2] || 6, del = process.argv[3]; // bare en del: riktig, gal, annet, akkord eller stemme
 if (!del || del === 'riktig') { console.log('Riktig tone spilles');
 for (const [navn, o] of Object.entries(FORHOLD)) {
   let r = 0, gale = 0, n = 0; const ms = [];
@@ -39,9 +39,6 @@ for (const [navn, o] of Object.entries(FORHOLD)) {
 if (!del || del === 'annet') { console.log('Ikke piano');
 { fro = 5; const y = new Float32Array(SR * 20); let n = 0;
   for (let t = 1; t < 19; t += .8) for (let i = 0; i < SR * .08; i++) y[Math.round(t * SR) + i] += .5 * nr() * Math.exp(-i / (SR * .012)) + .3 * Math.sin(6.28 * 85 * i / SR) * Math.exp(-i / (SR * .02)); hor(mik(y, G), () => [60], () => n++); krav('dunk i bordet', `${n} toner av 23 dunk`, n <= 1); }
-{ fro = 6; const y = new Float32Array(SR * 24); let n = 0, ord = 0;
-  for (let t = 1; t < 22; t += .35 + rnd() * .5) { ord++; const f0 = 210 + rnd() * 120, gl = (rnd() - .5) * .5, form = [500 + rnd() * 500, 1300 + rnd() * 1200], L = .16 + rnd() * .2; let fase = 0; for (let i = 0; i < SR * L; i++) { const u = i / SR / L, f = f0 * (1 + gl * u + .02 * Math.sin(u * 30)); fase += 6.2832 * f / SR; let v = 0; for (let h = 1; h < 16; h++) v += Math.sin(h * fase) / h * (Math.exp(-(((h * f - form[0]) / 180) ** 2)) + .6 * Math.exp(-(((h * f - form[1]) / 260) ** 2)) + .1); y[Math.round(t * SR) + i] += .35 * v * Math.sin(Math.PI * u); } }
-  hor(mik(y, G), () => [60], () => n++); krav('prat', `${n} toner av ${ord} stavelser`, n <= ord * .2); }
 }
 if (!del || del === 'akkord') { console.log('To og tre toner samtidig');
 for (const [navn, o] of [['god lyd', {}], ['svak + klinger', FORHOLD['svak + klinger']]]) {
@@ -51,5 +48,14 @@ for (const [navn, o] of [['god lyd', {}], ['svak + klinger', FORHOLD['svak + kli
     if (enkel) { falsk += har.size === g.length; } else { n++; alle += har.size === g.length; } }
   krav(navn, `${pst(alle, n)} % av akkordene hørt, ${falsk} enkelttoner tatt for akkord`, alle / n >= .8 && falsk <= 1);
 }
+}
+// Snakk og sang skal ikke telle, og pianoet skal høres selv om noen snakker. Stemmene er regnet ut her. Finnes programmet espeak-ng, prøves også norsk datastemme.
+function prat(y, styrke) { let ord = 0; for (let t = .5; t < y.length / SR - 1; t += .3 + rnd() * .45) { ord++; const f0 = 130 + rnd() * 200, gl = (rnd() - .5) * .5, form = [400 + rnd() * 500, 1200 + rnd() * 1200], L = .14 + rnd() * .22, opp = .01 + rnd() * .04, n0 = Math.round(t * SR); let fase = 0; for (let i = 0; i < SR * L; i++) { const u = i / SR / L, f = f0 * (1 + gl * u + .015 * Math.sin(u * 30)); fase += 6.2832 * f / SR; let v = 0; for (let h = 1; h < 16; h++) v += Math.sin(h * fase) / h * (Math.exp(-(((h * f - form[0]) / 180) ** 2)) + .6 * Math.exp(-(((h * f - form[1]) / 260) ** 2)) + .1); y[n0 + i] += styrke * v * Math.min(1, i / SR / opp) * Math.sqrt(1 - u); } } return ord; }
+function syng(y, m, t0, L) { const f0 = 440 * 2 ** ((m - 69) / 12), gl = 40 + rnd() * 140, vib = 5 + rnd() * 30, vf = 5 + rnd() * 1.5, opp = .02 + rnd() * .07, form = [[700, 1200], [400, 2100], [320, 900]][Math.floor(rnd() * 3)], n0 = Math.round(t0 * SR); let fase = 0; for (let i = 0; i < SR * L; i++) { const t = i / SR, f = f0 * 2 ** ((-gl * Math.exp(-t / .05) + vib * Math.min(1, t / .3) * Math.sin(6.28 * vf * t)) / 1200); fase += 6.2832 * f / SR; let v = 0; for (let h = 1; h < 14; h++) v += Math.sin(h * fase) / h * (Math.exp(-(((h * f - form[0]) / 200) ** 2)) + .6 * Math.exp(-(((h * f - form[1]) / 280) ** 2)) + .15); y[n0 + i] += .35 * v * Math.min(1, t / opp) * Math.min(1, (L - t) / .05); } }
+if (!del || del === 'stemme') { console.log('Stemmer'); const S = [60, 62, 64, 65, 67, 69, 71], v = t => [S[Math.floor(t / 3) % 7]];
+{ fro = 6; const y = new Float32Array(SR * 25), ord = prat(y, .35); let r = 0, n = 0; hor(mik(y, G), v, (m, t) => { n++; r += like(m, v(t)[0]); }); krav('bare snakk', `${n} toner av ${ord} stavelser, ${r} tatt for riktig`, n <= ord * .05 && r <= 1); }
+{ fro = 9; const y = new Float32Array(SR * 25), sp = []; for (let t = 1; t < 24; t += .8) { sp.push([t, S[Math.floor(rnd() * 6)]]); syng(y, sp[sp.length - 1][1], t, .6); } const nu = t => sp.filter(s => s[0] <= t - .03).concat([sp[0]])[Math.max(0, sp.filter(s => s[0] <= t - .03).length - 1)][1]; const tatt = new Set(); hor(mik(y, G), t => [nu(t)], (m, t) => { if (like(m, nu(t))) tatt.add(Math.floor((t - 1) / .8)); }); krav('synger den riktige tonen', `${pst(tatt.size, sp.length)} % tatt for piano`, tatt.size / sp.length <= .4); }
+for (const st of [.1, .25]) { let r = 0, gale = 0, n = 0; for (let k = 0; k < 2; k++) { const { y, spor } = serie(k, { ...G, niva: 1, stoy: 0, rom: 0, bass: 1 }); prat(y, st); const nr = t => { let i = 0; while (i + 1 < spor.length && spor[i + 1].t <= t + .03) i++; return i; }, tatt = new Set(); n += spor.length; hor(mik(y, G), t => [spor[nr(t - .09)].m], (m, t) => { const i = nr(t - .09); if (like(m, spor[i].m)) tatt.add(i); else gale++; }); r += tatt.size; } krav(`piano mens noen snakker (${st})`, `${pst(r, n)} % hørt, ${pst(gale, n)} % gale`, r / n >= .85 && gale / n <= .05); }
+let fil = null; try { fil = path.join(require('os').tmpdir(), `lytt-${process.pid}.wav`); for (const [st, h] of [['nb+m3', 40], ['nb+f2', 55], ['nb+f5', 80]]) { require('child_process').execFileSync('espeak-ng', ['-v', st, '-p', h, '-w', fil, 'Nei, vent litt. Nå skal du spille C med tommelen. Bra! En gang til. Mamma, se på meg da! Jeg klarte det helt selv. Hvilken tone er det? Den ligger mellom to svarte tangenter. Nå tar vi den neste. Skal vi ha taco til middag?'], { stdio: 'ignore' }); const b = fs.readFileSync(fil), sr = b.readUInt32LE(24), N = (b.length - 44) >> 1, y = new Float32Array(Math.floor((N - 1) * SR / sr)); for (let i = 0; i < y.length; i++) { const q = i * sr / SR, j = Math.floor(q), a = b.readInt16LE(44 + 2 * j), z = b.readInt16LE(46 + 2 * j); y[i] = (a + (z - a) * (q - j)) / 40000; } let r = 0, n = 0; hor(mik(y, G), v, (m, t) => { n++; r += like(m, v(t)[0]); }); krav(`datastemme ${st}`, `${n} toner på ${Math.round(y.length / SR)} s, ${r} tatt for riktig`, n <= 3 && r <= 2); } } catch (e) { if (e.code !== 'ENOENT') throw e; console.log('  (espeak-ng finnes ikke, så datastemmene er hoppet over)'); } finally { try { fs.unlinkSync(fil); } catch (e) {} }
 }
 console.log(feil ? `${feil} feil` : 'Alt i orden'); process.exitCode = feil ? 1 : 0;
