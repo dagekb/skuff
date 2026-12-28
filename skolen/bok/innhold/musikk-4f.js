@@ -111,11 +111,11 @@ return [
   ] },
   { navn: "Nummer 8: kort 2", km: "KM13718 KM13717", inn: [
     "Nå kan de ta fram kortet fra Rotterdam igjen. *Navnet mitt er det samme begge veier. Begynn der den slutter, og slutt der den begynner.*\n\n«Baklengs», sier Omar. «Otto spilte den baklengs!»",
+    { visste: "Mange komponister har lekt med baklengs melodier. På 1700-tallet skrev Johann Sebastian Bach et stykke der én spiller notene forfra mens en annen spiller de samme notene bakfra. Det kalles ofte en *krepsekanon*, for folk trodde at kreps går baklengs.", navn: "Krepsekanon" },
     "Her er Nummer 8 uten pynten til Agnes. Den skal leses fra den **siste** tonen til den **første**. Begynn helt nederst til høyre.",
     { f: nummer8(2, { navn: true, maks: 500 }), stor: true, t: "Nummer 8 uten forandring 6, 5, 4 og 3. Nå skal den snus." },
     { eks: "Hva blir de to første taktene når låta snus?", los: ["Den siste takta er F, Ass, C, Ass, F. De fire første er åttedeler, og den siste er en fjerdedel.", "Bakfra blir det: **F** (fjerdedel), så **Ass, C, Ass, F** (åttedeler).", "Takta før er C, C, E, G, E. Bakfra blir det: **E** (fjerdedel), så **G, E, C, C** (åttedeler)."], f: F.noter(NR8[1].split(" | ").slice(0, 2).join(" | "), { takt: "3/4", b: 420, navn: true, farge: true }) },
     "«Se på pausen!» sier Mira. Hun blar tilbake til det hun skrev i januar. «Den stod først. Nå står den *sist*, der man skal puste. Det gir mye mer mening.»\n\nUna nynner linja sakte. Hun stopper. «Jeg *kjenner* den», sier hun. «Men den er så trist. Den jeg tenker på, er ikke trist i det hele tatt.»",
-    { visste: "Mange komponister har lekt med baklengs melodier. På 1700-tallet skrev Johann Sebastian Bach et stykke der én spiller notene forfra mens en annen spiller de samme notene bakfra. Det kalles ofte en *krepsekanon*, for folk trodde at kreps går baklengs.", navn: "Krepsekanon" },
     "### Båndet\nI et skap ved scenen finner Halvor en gammel **båndopptaker**. Den tok opp lyd på et langt bånd. På esken står det «12. juni». Omar kobler den til datamaskinen. Først suser det. Så kommer det en stemme.",
     { f: baand(), stor: true, t: "Slik ser lyden ut på skjermen. Båndet går helt til det er tomt, 40 minutter senere." },
     { tenk: "Båndopptakeren gikk på strøm fra veggen. Hva kan dere stryke nå? Hva kan ha laget de tre smellene?", svar: "Strømmen kan strykes. Båndopptakeren gikk videre etter at konserten stoppet, så strømmen var ikke borte. Smellene var *klask*, som noe vått mot et gulv." },

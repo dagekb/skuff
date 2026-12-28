@@ -458,7 +458,7 @@ Mari Boine # ga ut «Gula Gula» i 1989
 Isak Saba # skrev teksten til samenes nasjonalsang
 Marja Mortensson # tar i bruk sørsamisk joik fra arkivene
 Frode Fjellheim # komponerte «Vuelie», som åpner «Frost»
-Ella Marie Hætta Isaksen # vant «Stjernekamp» i 2018 og synger i ISÁK
+Ella Marie Hætta Isaksen # vant «Stjernekamp» i 2018 og sang i ISÁK til 2023
 Mattis Hætta # joiket i Eurovision i 1980
 Karl Tirén # tok opp joik fra over hundre joikere i 1913–1915
 Sofia Jannok # er en samisk artist fra svensk side av grensen`);

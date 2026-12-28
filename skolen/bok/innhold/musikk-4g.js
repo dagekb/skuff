@@ -65,7 +65,6 @@ return [
     { gjor: "1. Velg en scene: *En katt sniker seg mot en fiskebolle. En romferge lander. To venner sier ha det på kaia.*\n2. Finn tre lyder: stemmen, kroppen eller ting i rommet.\n3. Én spiller scenen uten ord. De andre lager musikken.\n4. Spill den samme scenen igjen med *motsatt* musikk. Hva skjer?", navn: "Prøv selv: filmmusikk på fem minutter" },
     "### Musikk rundt oss\nDet er ikke bare i film at musikk har en jobb.",
     { tab: [["Hvor?", "Hva gjør musikken?"], ["På **kamp**", "Heiarop i takt gjør at tusen mennesker kan rope samtidig."], ["Ved **leggetid**", "Vuggesanger er langsomme og svake. Pusten blir rolig."], ["Når vi **arbeider**", "Sanger med tydelig puls har hjulpet folk å dra og løfte likt."], ["I **reklame**", "En *jingle* er en kort melodi du skal huske, så du husker varen."], ["Ved et **farvel**", "Musikk kan trøste når det er vanskelig å finne ord."]] },
-    { f: F.bilde("syttendemai_korps", { navn: true }), t: "Et korps samler folk. Trommene gjør at alle går i takt." },
     "### Når noen er borte\nPå den gamle esken til båndet står det sju navn. De fleste av dem lever ikke lenger. «I begravelsen til Rolf spilte vi polka», sier Magnhild. «Han ville ha det slik. Vi gråt, og så lo vi litt.»\n\nDet er lov å gråte av musikk, og det er lov å smile av et godt minne.",
     ...sang("auld_lang_syne", { akk: true, b: 640, uttale: true, foran: "Sangen er skotsk og handler om gamle venner. I mange land synger folk den når klokka slår tolv på nyttårsaften, og når de skal skilles.\n\n", gjor: "1. Still dere i ring, og hold hverandre i hendene.\n2. Syng rolig. Tegnet ♭ rett etter nøkkelen gjelder H-ene, som blir til **B**.\n3. I siste linje går alle inn mot midten og ut igjen.\n4. Spiller dere ukulele, kan dere bruke C der det står C7. Akkorden B er ny, så la en voksen ta den, eller syng uten." })
   ], oppg: [
@@ -77,13 +76,14 @@ return [
   ] },
   { navn: "Sanger som betyr noe", ferd: ["mu4-mening"], km: "KM13720", antall: [1, 1, 1, 1, 1], inn: [
     "17. mai går alle i tog forbi Solhall. Utenfor huset stopper korpset og spiller **Ja, vi elsker**. Folk tar av seg luene. Halvor tørker noe fra øyet. «Støv», sier han.",
+    { f: F.bilde("syttendemai_korps", { navn: true }), t: "Et korps samler folk. Trommene gjør at alle går i takt." },
     { les: "Ja, vi elsker, vers 1", dikt: true, tekst: SA.ja_vi_elsker.vers[0], av: "Norges nasjonalsang. Tekst av Bjørnstjerne Bjørnson. Melodi av Rikard Nordraak.", f: F.sang("ja_vi_elsker", { uten: "noter", t: "Hør sangen" }) },
     { tab: [["Gammelt ord", "Hva det betyr"], ["furet", "med dype striper, som sprekkene i et fjell"], ["værbitt", "merket av vind og vær"], ["saganatt", "den gamle tida som sagaene forteller om"], ["senker", "lar noe synke sakte ned"]], t: "Sangen handler om et land med fjell, hav og hus." },
     { f: linje([["1859", "Bjørnson får\nteksten trykt"], ["1864", "Sunget på Eidsvoll\n17. mai"], ["2019", "Stortinget gjør\nden offisiell"]]), stor: true, t: "Folk sang den i over 150 år før Stortinget bestemte at den var landets sang." },
     { eks: "Hvor mange år gikk det fra sangen ble sunget på Eidsvoll, til Stortinget gjorde den offisiell?", los: ["2019 − 1864 = **155 år**."] },
     "### Fra jeg til vi\nNår vi synger sammen, puster vi samtidig og hører etter hverandre. Da blir mange *jeg* til et **vi**. Derfor har land, klubber, skoler og familier sine egne sanger.\n\nSamenes nasjonalsang heter **Sámi soga lávlla**. Una kan både den og «Ja, vi elsker». Omar kan tre nasjonalsanger. «Jeg har plass til alle», sier han.",
     { f: prat([["mira", "Jeg tenker på\nkorpset og is.", { se: 4 }], ["halvor", "Jeg tenker på\nfaren min."], ["omar", "Første gang skjønte\njeg ikke ett ord!", { se: -4 }]], { h: 330, z: 32 }), stor: true, t: "Samme sang, tre ulike minner. Alle er riktige." },
-    { regel: "Vi reiser oss og er stille når et lands nasjonalsang blir spilt. Det gjelder også når det ikke er vår egen. Slik viser vi **respekt** for dem sangen betyr noe for.", navn: "Når andres sang spilles" },
+    { regel: "Vi reiser oss når et lands nasjonalsang blir spilt, også når det ikke er vår egen. Kan du sangen, synger du gjerne med. Ellers står du stille og lytter. Slik viser vi **respekt** for dem sangen betyr noe for.", navn: "Når andres sang spilles" },
     { visste: "Under krigen fra 1940 til 1945 var Norge okkupert. Da betydde «Ja, vi elsker» ekstra mye for mange. Å synge den sammen ga håp.", navn: "En sang i vanskelige tider" },
     { gjor: "1. Spør en voksen: «Hvilken sang betyr mye for deg, og hvorfor?»\n2. Hør sangen sammen. Se på den som forteller.\n3. Skriv eller tegn det du fikk vite. Spør om lov før du viser det til andre.\n4. Fortell om *din* sang.", navn: "Prøv selv: sangintervju" }
   ], oppg: [
