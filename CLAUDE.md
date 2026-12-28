@@ -593,6 +593,7 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - 26. desember ba eieren om styring mer lik sjangeren, litt roligere fart, minst 100 baner i flere vanskelighetsgrader og et lite minikart. Len er korte vipp, og holdes knappen, kommer
   det nye vipp. Bakbremsen biter hardt. Brev kan ha en pil (`opp`, `ned`, `venstre`, `hoyre`) som snur tyngden, så taket eller veggen blir vei.
 - 28. desember ba eieren om 50 baner til, «mye mer avanserte, og lengre»: gruppene `ekspedisjon` (lange turer ute), `gruver` (etasjer) og `legende` (rør der tyngden snur).
+- Samme dag ba eieren om at mopeden må «bevege seg mer» når man lener seg, «slik som i Elma»: hvert vipp er rundt 80 grader i lufta, og holdt knapp snurrer videre (`VIPP` i `motor.js`, `VERSJON` 3).
 - De 154 banene står i ni grupper (`ny`, `lett`, `middels`, `vanskelig`, `ekspert`, `mester` og de tre nye). `baner.js` er laget og skal ikke rettes for hånd: rett `lag/bane-liste.js` (banene) eller `lag/bane-hode.js`
   (byggerne og ordene banene skrives med, forklart der: `vei` ute, `gruve` for etasjer ned eller opp med vind, `ror` og `orm` for rør), og kjør `node spill/fjellposten/lag/bygg.js`. Id-ene er faste, for rekordene ligger på dem.
 - `turer.js` er maskinens tur på hver bane og lages av `node spill/fjellposten/lag/bot.js [bane …]`, som også beviser at banen lar seg fullføre. `--kjapp` gjør ett søk per bane, `--bredde n` leter bredere og

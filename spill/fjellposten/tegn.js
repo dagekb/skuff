@@ -54,7 +54,7 @@ function moped(c, p, vri, F, uten) {
   c.restore();
 }
 function grevling(c, F, len) { // hofta sitter på setet, hendene holder styret, og kroppen følger når man lener seg
-  const s = [-.16 + len * .09, -.62]; c.strokeStyle = F.mork; c.lineWidth = .15; lem(c, [-.36, -.3], [.06, .36], .4, .4, -1); c.fillStyle = F.pels; c.beginPath(); c.moveTo(-.62, -.26); c.bezierCurveTo(-.72, -.6, s[0] - .32, s[1] - .12, s[0], s[1] - .1); c.bezierCurveTo(s[0] + .24, s[1], -.02, -.3, -.12, -.24); c.closePath(); c.fill(); c.lineWidth = .12; lem(c, [s[0] + .02, s[1] + .06], [.24, -.54], .26, .26, 1); hode(c, F, -.1 + len * .05, -.9);
+  const s = [-.16 + len * .2, -.62 + Math.abs(len) * .04]; c.strokeStyle = F.mork; c.lineWidth = .15; lem(c, [-.36, -.3], [.06, .36], .4, .4, -1); c.fillStyle = F.pels; c.beginPath(); c.moveTo(-.62, -.26); c.bezierCurveTo(-.72, -.6, s[0] - .32, s[1] - .12, s[0], s[1] - .1); c.bezierCurveTo(s[0] + .24, s[1], -.02, -.3, -.12, -.24); c.closePath(); c.fill(); c.lineWidth = .12; lem(c, [s[0] + .02, s[1] + .06], [.24, -.54], .26, .26, 1); hode(c, F, -.1 + len * .15, -.9 + Math.abs(len) * .04);
 }
 function hode(c, F, x, y) {
   c.save(); c.translate(x, y); c.fillStyle = F.lys; c.beginPath(); c.moveTo(-.2, -.1); c.bezierCurveTo(-.1, -.3, .2, -.2, .38, .04); c.bezierCurveTo(.42, .12, .36, .15, .3, .15); c.bezierCurveTo(.1, .24, -.16, .24, -.2, .08); c.closePath(); c.fill();

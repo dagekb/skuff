@@ -7,13 +7,13 @@
 // Mål er meter, y peker nedover. Knappene er bit: 1 gass, 2 brems, 4 len bakover mot venstre, 8 len mot høyre, 16 snu.
 (function (rot) {
 'use strict';
-const VERSJON = 2, DT = .002, DEL = 5;           // fem steg i hvert tikk, og ett tikk er et hundredels sekund
+const VERSJON = 3, DT = .002, DEL = 5;           // fem steg i hvert tikk, og ett tikk er et hundredels sekund
 const G = 9.2, M = 3, I = 1.7, HM = .35, HI = .06, R = .42;
 const AX = .88, AY = .62, KX = 620, CX = 15, KY = 185, CY = 9, SLAG = .28, KS = 2400;
 const MOTOR = 9, TOPP = 37, BREMS = [40, 5.5];  // bakhjulet biter hardt, forhjulet mildere, så man ikke går rundt
 // Å lene seg er et kort vipp: farten på dreiningen kommer med en gang, og det meste tas ut igjen etter VIPPTID tikk. Holdes knappen,
 // kommer det et nytt vipp hvert VIPPIGJEN. tikk. Et vipp den andre veien kan komme før, så man kan rette opp.
-const VIPP = 4.4, VIPPUT = 2.9, VIPPTID = 20, VIPPIGJEN = 36, VIPPMOT = 12, VIPPTOPP = 8.5;
+const VIPP = 6.6, VIPPUT = 4.6, VIPPTID = 20, VIPPIGJEN = 30, VIPPMOT = 10, VIPPTOPP = 12;
 const HODE = [-.1, -.9, .25], BREV = .45, MAAL = .75, PIGG = .32;
 const GREP = { jord: 2, is: .05 };
 const TYNGDE = { ned: [0, 1], opp: [0, -1], venstre: [-1, 0], hoyre: [1, 0] }; // noen brev snur tyngden
