@@ -901,7 +901,7 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   nekter å skrive hvis noe ikke stemmer. Id-ene er faste. `bok: 1` = ikke i leksjonene, `slag` styrer valgene i Sangboka.
 - **Vanlig noteark** (samme dag: «det skal være et valg», «valgfri om det skal stå note under eller ikkje»): `js/noteblad.js` (`ARK.blad`) har samme svar som `ARK.lag`, så øvelsene ikke merker forskjell. Taktene fordeles på linjer som strekkes til bredden, med
   sangtekst, og resten av versene under. Valgene ligger i `innst`: `notevis` (Sangboka) og `notevisL` (leksjonene) = `ark`/`linje`, `arkNavn` (notenavn under), `arkOrd`, `arkFarger` og `arkStort` («Stort ark»: tangentene viker). En tone som varer over en
-  taktstrek, tegnes med bindebue (`delTakt()` i `noteark.js`). Halve og hele noter er uten fyll, så notelinjen synes gjennom dem (eieren, samme dag).
+  taktstrek, tegnes med bindebue (`delTakt()` i `noteark.js`). Halve og hele noter er uten fyll, så notelinjen synes gjennom dem (eieren, samme dag). `.ark-naa` (den gule boksen) skal ikke ha `transition` eller animasjon: da får notene et eget lag i Safari og hopper litt for hver tone.
 - «Skjul pianoet» (eieren, samme dag: «Greit å skjule det når man spiller på ekte piano. Men det må komme tydelig opp hvilke tone den hører»): klassen `utenpiano`, husket i `innst.skjulPiano`, bare i øvelser som kan lytte.
   «Spill nå» og «Jeg hører» blir da to store felt, og tonen som høres, får ✓ eller ✕ (`visHort()` i `ovelser.js`).
 - Bare tonenavnet sjekkes, ikke oktaven. «Jeg spilte det på ekte piano»
