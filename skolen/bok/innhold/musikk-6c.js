@@ -10,7 +10,7 @@ return [
   inn: [
     `Høstferien er over. Regnet står inn fra havet, og musikkrommet lukter våte jakker.
 
-– Vi trenger ikke vente på spor 4, sier Teo. – Vi har ti minutter på konserten. Låta varer i tre. Vi må lage noe selv også.
+– Vi trenger ikke vente på spor 4, sier Teo. – Vi har ti minutter på konserten. Låta varer i to. Vi må lage noe selv også.
 
 De henter et sporark til. Eskil har kopiert opp en bunke av de tomme. Seksten ruter, fire takter, ingenting i. Det er ganske mye skumlere enn et ark som er fullt.
 
@@ -35,14 +35,14 @@ Flytt ett klapp fra slaget til rett *etter* slaget, og hele mønsteret våkner. 
     `### Tre mot to
 
 Klapp på hvert andre slag mens du tramper på hvert tredje. De to mønstrene møtes bare hver sjette gang. Slike lag av rytmer heter **polyrytmer**, og du finner mye av det i musikk fra Vest-Afrika og Cuba.`,
-    { f: motes(2, 3, 12, "Tolv ruter: klapp i rute 1, 3, 5, 7, 9 og 11, tramp i rute 1, 4, 7 og 10"), t: "Klapp og tramp treffer samtidig i rute 1 og rute 7. Si «*sam*-men, *hver* for *seg*» mens du prøver." },
+    { f: motes(2, 3, 12, "Tolv ruter: klapp i rute 1, 3, 5, 7, 9 og 11, tramp i rute 1, 4, 7 og 10"), t: "Klapp og tramp treffer samtidig i rute 1 og rute 7. Si «*takk* for i *dag*» mens du prøver: Stavelsene faller i rute 1, 3, 4 og 5, og så begynner du på nytt i rute 7." },
     { eks: "Ett mønster varer i 3 slag og et annet i 4 slag. De begynner likt. Når begynner de likt igjen?", los: ["Mønsteret på 3 begynner etter 3, 6, 9, 12 slag.", "Mønsteret på 4 begynner etter 4, 8, 12 slag.", "12 er det første tallet som er med i begge rekkene. De møtes etter 12 slag."] },
     `### Kroppsrytmer i verden
 
 - **Palmas** er klappingen i flamenco fra Sør-Spania. Klapperne spiller mellom hverandres slag og bruker både harde og hule hender.
 - **Hambone** er en afroamerikansk kunst med slag på lår og bryst. Mange steder i sørstatene fikk ikke folk som var slaver, lov til å ha trommer. Rytmene levde videre i kroppen.
 - **Saman** kommer fra Aceh i Indonesia. En lang rekke sitter på knærne, skulder ved skulder, og klapper, slår og bøyer seg som én kropp, fortere og fortere.`,
-    ...sang("pulsrap", { deler: [[1, 4], [5, 12]], t: "Bare rytmen er skrevet, for her snakker du i takt. Hver note er en stavelse.", gjor: "1. Tramp pulsen med foten hele veien. Den skal være så jevn at du kan glemme den.\n2. Klapp to ganger i pausen etter hvert «Dunk, dunk!».\n3. Verset har fire stavelser på to slag nesten hele tiden. Si det sakte først.\n4. La halve gruppa lage komp med tramp, lår og klapp mens den andre halvdelen rapper." }),
+    ...sang("pulsrap", { deler: [[1, 4], [5, 12]], t: "Bare rytmen er skrevet, for her snakker du i takt. Hver note er en stavelse.", gjor: "1. Tramp pulsen med foten hele veien. Den skal være så jevn at du kan glemme den.\n2. Klapp to ganger i pausen etter hvert «Dunk, dunk!».\n3. I verset er det tre stavelser på hvert slag: én lang og to korte. Bare det siste slaget i hver linje har én. Si det sakte først.\n4. La halve gruppa lage komp med tramp, lår og klapp mens den andre halvdelen rapper." }),
     `### Teori B
 
 Strømmen kommer tilbake. Idris setter seg bak trommene for å prøve teori B: V og H er venstre og høyre hånd.
@@ -98,10 +98,11 @@ Snakker du uten å puste, slutter folk å høre etter. Slik er det med soloer og
 ### Toner som passer til akkorden
 
 Med pentaton skala skurrer det nesten aldri. Vil du ha ekstra ro, lander du på en tone som er med i akkorden. Over F er A og C gode å lande på. Over G er D og G. Treffer du en tone som skurrer, er den nesten alltid ett trinn unna en som passer. Gli dit, og alle tror at det var meningen.`,
+    { eks: "Bygg en solo på fire takter over Am, F, C og G. Bruk bare ett motiv.", f: F.noter("A4:.5 C5:.5 D5 r:2 | A4:.5 C5:.5 D5 C5:2 | C5:.5 D5:.5 E5 r:2 | D5:.5 C5:.5 A4 G4:2", { takt: "4/4", b: 620, maks: 640, navn: true, akk: ["Am", "", "", "", "F", "", "", "", "C", "", "", "", "G"] }), los: ["**Takt 1:** Motivet er A–C–D, kort, kort, lang. Så to slag pause. Det er et spørsmål.", "**Takt 2:** Motivet gjentas. Denne gangen lander det på C, for C er med i akkorden F.", "**Takt 3:** Motivet flyttes opp: C–D–E. E er med i akkorden C. Pause igjen.", "**Takt 4:** Motivet baklengs: D–C–A. Det lander på G, som er grunntonen i akkorden G.", "Tell hvor mange ideer du trengte. Det var én."] },
     { feil: "Jeg spilte feil, så soloen ble ødelagt.", rett: "Spill den «gale» tonen en gang til med vilje, og gå til nabotonen. To ganger er en idé." },
     { gjor: "1. Tre personer spiller verset i «Fire på gulvet» i ring: Am, F, C, G. Rolig tempo.\n2. Runde 1: Alle som vil, spiller bare tonen A, men med hver sin rytme.\n3. Runde 2: A og C.\n4. Runde 3: alle fem tonene. Spill i to takter, ti i to.\n5. Snakk om det etterpå: Hvilken runde var morsomst å høre på? Det er ikke alltid den siste.", navn: "Tre runder" },
-    ...sang("mandagsblues", { t: "I takt 3–4, 7–8 og 11–12 er sangen stille. Der er det plass til et svar.", gjor: "1. Syng verset. Hver linje varer i to takter, og så er det to takter fritt.\n2. Et instrument svarer i det tomme rommet med tonene C, Ess, F, G og B. Det er c-mollpentaton.\n3. La svaret bruke rytmen fra det siste sangeren sang.\n4. Skriv et eget vers: samme linje to ganger, og så en ny linje som rimer." }),
-    { visste: "Improvisasjon finnes i mange slags musikk: i jazz, i indisk raga, i arabisk taksim og i en god del kirkeorgelmusikk. Både Bach og Mozart var berømte for å finne på musikk der og da. Hardingfelespillere endrer gjerne en slått litt hver gang." }
+    ...sang("mandagsblues", { deler: [[1, 4], [5, 8], [9, 12]], t: "I takt 3–4, 7–8 og 11–12 er sangen stille. Der er det plass til et svar.", gjor: "1. Syng verset. Hver linje varer i to takter, og så er det to takter fritt.\n2. Et instrument svarer i det tomme rommet med tonene C, Ess, F, G og B. Det er c-mollpentaton.\n3. La svaret bruke rytmen fra det siste sangeren sang.\n4. Skriv et eget vers: samme linje to ganger, og så en ny linje som rimer." }),
+    { visste: "Improvisasjon finnes i mange slags musikk: i jazz, i indisk raga, i arabisk taqsim og i en god del kirkeorgelmusikk. Både Bach og Mozart var berømte for å finne på musikk der og da. Hardingfelespillere endrer gjerne en slått litt hver gang." }
   ], oppg: [
     O(1, "Hva kan du gjøre med et motiv? Skriv tre måter.", "", "Gjenta det, flytte det, snu det, endre rytmen (tre av disse).", { linjer: 2 }),
     O(2, "Snu motivet baklengs. Skriv tonene: a) A – C – D – E b) G – G – E – A", "", "a) E – D – C – A b) A – E – G – G"),
@@ -139,12 +140,13 @@ Skal vers 1 og vers 2 passe til den samme melodien, må linjene ha omtrent like 
 ### Rim
 
 Skriv en bokstav for hvert rim. **AABB** betyr at linje 1 og 2 rimer, og så linje 3 og 4. **ABAB** betyr at annenhver linje rimer. Rim gjør tekster lettere å huske, men et rim som ikke betyr noe, er verre enn ingen rim.`,
-    { rad: [{ f: `<div class="b-dikt"><p>Regnet slår på taket mitt <b>(A)</b><br>som om det vil inn litt. <b>(A)</b><br>Jeg åpner på gløtt <b>(B)</b><br>og ermet blir bløtt. <b>(B)</b></p></div>`, t: "AABB" }, { f: `<div class="b-dikt"><p>Regnet slår på taket mitt, <b>(A)</b><br>gata er en elv. <b>(B)</b><br>Jeg åpner vinduet mitt litt <b>(A)</b><br>og svarer den selv. <b>(B)</b></p></div>`, t: "ABAB" }] },
+    { rad: [{ f: `<div class="b-dikt"><p>Regnet slår på taket mitt <b>(A)</b><br>som om det vil inn litt. <b>(A)</b><br>Jeg åpner på gløtt <b>(B)</b><br>og ermet blir bløtt. <b>(B)</b></p></div>`, t: "AABB" }, { f: `<div class="b-dikt"><p>Regnet slår på taket mitt, <b>(A)</b><br>gata er en elv. <b>(B)</b><br>Jeg åpner vinduet bare litt <b>(A)</b><br>og svarer den selv. <b>(B)</b></p></div>`, t: "ABAB" }] },
     `### Melodien
 
 En melodi kan komme av seg selv når du sier teksten høyt mange ganger. Hør hvor stemmen går opp. Eller begynn med et motiv og bruk **sekvens**: Spill det samme mønsteret ett trinn høyere. La gjerne refrenget ligge litt høyere enn verset, så det løfter seg.`,
     { f: F.noter("E4 G4 A4 G4 | F4 A4 B4 A4 | G4 B4 C5 B4 | A4:2 r:2", { takt: "4/4", b: 560, maks: 600, navn: true }), t: "Et motiv og to sekvenser. Mønsteret er likt, men begynner ett trinn høyere hver gang." },
     { eks: "Lag et refreng på fire linjer om noe helt vanlig.", los: ["Velg en hook. Hedda tar setningen fra moren sin: «Jeg er ikke sen».", "Skriv den to ganger, og finn ut hva som skal komme imellom: «Jeg er ikke sen, / jeg tok bare en tur med vinden. / Jeg er ikke sen, / klokka har feil i tiden.»", "Klapp stavelsene: 5, 9, 5, 7. Linje 2 er lang. Hun kutter: «jeg tok bare en liten tur».", "Så rimer det ikke lenger: vinden og tiden var nesten-rim. Hun bytter siste linje: «det er klokka som er sur».", "Ferdig, for nå: «Jeg er ikke sen, / jeg tok bare en liten tur. / Jeg er ikke sen, / det er klokka som er sur.» Rimet er ABAB, og A-linjene er like."] },
+    { eks: "Lag melodi til de to første linjene: «Jeg er ikke sen, jeg tok bare en liten tur.»", los: ["Si linjene høyt, og finn de tunge stavelsene: **JEG** er **IK**-ke **SEN**, jeg tok **BA**-re en **LI**-ten **TUR**.", "Sett dem på slag 1 og 3. «Jeg» kommer på 1 og «ik» på 3. «Sen» kommer på 1 i neste takt. De to små ordene «jeg tok» får plass på slag 4, rett før «ba».", "Velg akkorder, én i hver takt: Am, F, C, G.", "Velg en akkordtone til hver tunge stavelse. Hedda tar C og A over Am, C over F, G og E over C, og G over G.", "Syng de lette stavelsene på den samme tonen, eller på en tone ved siden av. Ferdig er det først når det er lett å huske uten ark."], f: F.noter("C5 C5 A4 A4 | C5:3 A4:.5 A4:.5 | G4 G4:.5 G4:.5 E4 E4 | G4:3 r", { takt: "4/4", b: 620, maks: 640, akk: ["Am", "", "", "", "F", "", "", "C", "", "", "", "", "G"], tekst: "Jeg er ik-ke sen, jeg tok ba-re en li-ten tur." }) },
     { gjor: "1. Skriv i ett minutt uten å stoppe om noe du kan se fra stolen din. Ingen viser fram ennå.\n2. Sett ring rundt to bilder du liker.\n3. Lag fire linjer av dem. Tell stavelsene.\n4. Velg fire av akkordene Am, F, C og G, i din egen rekkefølge, fire slag på hver.\n5. Syng teksten over akkordene til en melodi setter seg. Ta den opp med en gang, for den forsvinner.", navn: "Et refreng på tjue minutter" },
     { f: tommelinjer(2, 4), t: "Skriv melodien din her, og akkordene over." },
     { snakk: "Må en låt handle om noe som er sant? Finn et eksempel på en låt der den som synger, er en annen enn den som har opplevd det." }

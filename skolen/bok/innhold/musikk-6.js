@@ -204,14 +204,15 @@ Durskalaen har dette mønsteret: **1 – 1 – ½ – 1 – 1 – 1 – ½**. Be
     { feil: "G-dur er G, A, H, C, D, E, Gess, G.", rett: "Fiss og Gess er samme tangent, men en skala bruker hver bokstav én gang. Etter E kommer en F, altså Fiss." },
     `### Moll
 
-Mollskalaen har mønsteret **1 – ½ – 1 – 1 – ½ – 1 – 1**. Fra A blir det bare hvite tangenter: A, H, C, D, E, F, G, A. Mange synes at moll klinger mørkere eller mer alvorlig enn dur. Men det er ikke en regel. Det finnes glade låter i moll og triste låter i dur. Tempo, rytme og tekst betyr minst like mye.
-
-Har du lagt merke til noe? C-dur og a-moll har akkurat de samme sju tonene. Forskjellen er hvilken tone som kjennes som *hjemme*. Hver durskala har en slik mollskala, og du finner den tre halve trinn under. G-dur hører sammen med e-moll.
-
-### Pentaton: fem toner
+Mollskalaen har mønsteret **1 – ½ – 1 – 1 – ½ – 1 – 1**. Fra A blir det bare hvite tangenter: A, H, C, D, E, F, G, A. Mange synes at moll klinger mørkere eller mer alvorlig enn dur. Men det er ikke en regel. Det finnes glade låter i moll og triste låter i dur. Tempo, rytme og tekst betyr minst like mye.`,
+    { f: trapp(["A", "H", "C", "D", "E", "F", "G", "A"], [2, 1, 2, 2, 1, 2, 2], "A-mollskalaen som trapp. De halve trinnene er mellom H og C og mellom E og F."), t: "A-moll som trapp. Sammenlign med C-dur: De to halve trinnene har flyttet seg." },
+    `Har du lagt merke til noe? C-dur og a-moll har akkurat de samme sju tonene. Forskjellen er hvilken tone som kjennes som *hjemme*. Hver durskala har en slik mollskala, og du finner den tre halve trinn under. G-dur hører sammen med e-moll.`,
+    { eks: "Bygg mollskalaen fra D, og finn ut hvilken durskala den hører sammen med.", los: ["Mønsteret er 1 – ½ – 1 – 1 – ½ – 1 – 1. Et helt trinn fra D er E, og et halvt trinn fra E er F.", "Så to hele: F til G og G til A.", "Så et halvt trinn fra A. Det er den svarte tangenten rett over A. Neste bokstav er H, og en senket H heter B.", "Til slutt to hele: B til C og C til D. D-moll er D, E, F, G, A, B, C, D.", "Durskalaen ligger tre halve trinn over: D–Ess–E–F. D-moll hører sammen med F-dur."], f: F.klaver({ fra: "C4", til: "E5", navn: true, merk: ["D4", "E4", "F4", "G4", "A4", "Bb4", "C5", "D5"] }) },
+    `### Pentaton: fem toner
 
 *Penta* betyr fem på gresk. En **pentaton** skala har fem toner, og ingen av dem ligger et halvt trinn fra hverandre. Derfor skurrer det sjelden, og derfor passer den så godt når du skal finne på noe selv. Slike skalaer brukes over hele verden, i folkesanger, blues, rock og pop.`,
-    { tab: [["Skala", "Toner fra C", "Toner fra A"], ["dur", "C D E F G A H", "A H Ciss D E Fiss Giss"], ["moll", "C D Ess F G Ass B", "A H C D E F G"], ["durpentaton", "C D E G A", "A H Ciss E Fiss"], ["mollpentaton", "C Ess F G B", "A C D E G"]], t: "Ta dur, og stryk tone nummer 4 og 7. Da har du durpentaton." },
+    { tab: [["Skala", "Toner fra C", "Toner fra A"], ["dur", "C D E F G A H", "A H Ciss D E Fiss Giss"], ["moll", "C D Ess F G Ass B", "A H C D E F G"], ["durpentaton", "C D E G A", "A H Ciss E Fiss"], ["mollpentaton", "C Ess F G B", "A C D E G"]], t: "Ta dur, og stryk tone nummer 4 og 7. Da har du durpentaton. Ta moll, og stryk nummer 2 og 6. Da har du mollpentaton." },
+    { eks: "Lag mollpentaton fra D.", los: ["Begynn med hele mollskalaen: 1 D, 2 E, 3 F, 4 G, 5 A, 6 B, 7 C.", "Stryk nummer 2 og nummer 6. E og B går ut.", "Igjen står D, F, G, A, C.", "Sjekk: Ligger noen av dem et halvt trinn fra hverandre? D–F er tre halve, F–G to, G–A to, A–C tre og C–D to. Det stemmer."] },
     `C-durpentaton og a-mollpentaton har også de samme tonene: C, D, E, G og A.
 
 Nå kan Teo lese tallene. 0 er A. Tre halve trinn over A er C. Fem over A er D.`,
@@ -241,8 +242,15 @@ To terser kan være ulikt store. C–E er fire halve trinn, og det er en **stor 
 Kvarten og kvinten kaller vi *rene*. En ren kvart er alltid fem halve trinn, en ren kvint er alltid sju. Mellom F og H er det seks halve trinn. Det kalles tritonus, og det klinger spent og uferdig.`,
     { rad: [{ f: F.klaver({ fra: "C4", til: "G4", navn: true, merk: ["C4", "E4"] }), t: "**Stor ters:** C–E, fire halve trinn." }, { f: F.klaver({ fra: "A4", til: "E5", navn: true, merk: ["A4", "C5"] }), t: "**Liten ters:** A–C, tre halve trinn." }] },
     { eks: "Hva heter intervallet fra D opp til B (norsk B, tonen under H)?", los: ["Tell tonenavnene: D, E, F, G, A, B. B regnes som en H med ♭ foran, så det blir seks navn. Det er en sekst.", "Tell de halve trinnene: D–Ess–E–F–Fiss–G–Ass–A–B. Det er åtte.", "En sekst på åtte halve trinn er en liten sekst."] },
+    { eks: "Hvilken tone ligger en stor ters *under* G?", los: ["En ters er tre tonenavn. Tell nedover: G, F, E. Tonen må hete noe med E.", "En stor ters er fire halve trinn: G–Fiss er ett, Fiss–F er to, F–E er tre, E–Ess er fire.", "Tonen er Ess. Hadde vi stoppet på E, var det en liten ters."] },
     { feil: "Fra C til G er det fire steg, så det er en kvart.", rett: "Tell tonene, ikke mellomrommene: C, D, E, F, G. Det er fem, altså en kvint." },
-    `### Intervaller du kjenner igjen
+    `### Intervallene i riffet
+
+Nå kan vi svare Hedda. Et intervall har det samme navnet enten melodien går opp eller ned.`,
+    { f: F.noter("A4 C5:.5 D5:.5 C5 A4 | C5:2 A4:2", { takt: "4/4", b: 460, maks: 500, navn: true }), t: "Takt 1 og 2 i riffet. A–C er en liten ters opp, C–D en stor sekund opp, D–C en stor sekund ned, og C–A en liten ters ned." },
+    `Riffet er altså bare små steg og små hopp. Det er en av grunnene til at det er lett å huske.
+
+### Intervaller du kjenner igjen
 
 Kvinten er åpen og stødig. Gitaristen bruker den i en **kraftakkord**, som bare er grunntone og kvint. Der er det ingen ters, så akkorden er verken dur eller moll.
 
@@ -251,7 +259,7 @@ Oktaven er så lik at de to tonene har samme navn. Når alle i klassen synger de
 Se på refrenget i spor 2, bassarket. Det spretter mellom to steder på halsen hele tiden. Hvert sprett er en oktav.`,
     { f: F.noter("F2:.5 F3:.5 F2:.5 F3:.5 F2:.5 F3:.5 F2:.5 F3:.5 | G2:.5 G3:.5 G2:.5 G3:.5 G2:.5 G3:.5 G2:.5 G3:.5", { takt: "4/4", nokkel: "f", b: 520, maks: 560, akk: ["F", "", "", "", "", "", "", "", "G"] }), t: "De to første taktene i refrenget: oktaver på F og på G." },
     { gjor: "1. Én synger eller spiller en tone. Den andre skal finne tersen over, så kvinten, så oktaven.\n2. Hjelp øret: Syng begynnelsen av sangen fra tabellen inni deg.\n3. Bytt. Etter fem riktige kan dere prøve nedover.", navn: "Intervallsjakk for to" },
-    ...sang("greensleeves", { t: "Melodien har ingen tekst her. Den begynner med en liten ters, A–C. Noter med prikk er halvannen gang så lange.", gjor: "1. Takten er 6/8: to store gyng i hver takt, og hvert gyng har tre åttedeler. Gyng med kroppen før dere spiller.\n2. Del melodien i to: Takt 1–8 er rolige, takt 9–16 begynner høyt oppe.\n3. Let etter to like hopp: Fra E til C i takt 10–11, og alle stedene melodien går A–C.\n4. Bassgruppa spiller grunntonen i akkorden på det første slaget i hver takt." })
+    ...sang("greensleeves", { deler: [[1, 8], [9, 16]], t: "Melodien har ingen tekst her. Den begynner med en liten ters, A–C. Noter med prikk er halvannen gang så lange.", gjor: "1. Takten er 6/8: to store gyng i hver takt, og hvert gyng har tre åttedeler. Gyng med kroppen før dere spiller.\n2. Del melodien i to: Takt 1–8 er rolige, takt 9–16 begynner høyt oppe.\n3. Let etter terser: A–C opp i begynnelsen og igjen fra takt 4 til takt 5, og D–H og H–G ned i takt 2.\n4. Bassgruppa spiller grunntonen i akkorden på det første slaget i hver takt." })
   ], oppg: [
     O(1, "Tell tonenavnene, og skriv hva intervallet heter: a) C–F b) D–F c) G–A d) A–A en oktav over", "", "a) kvart b) ters c) sekund d) oktav"),
     O(2, "Riffet i takt 3 begynner med E–D–C–E. Hva heter hvert av de tre intervallene?", "", "E–D er en sekund, D–C er en sekund, og C–E er en ters (stor)."),
@@ -280,13 +288,14 @@ Noen ganger står det mer etter bokstaven.
 - **G7** er G, H, D og F. Den vil gjerne til C.
 - **Cmaj7** er C, E, G og H, med stor septim. Den er mykere, og er vanlig i jazz og rolig pop.
 - **C/E** betyr at akkorden er C, men at bassen spiller E. Du leser den «C med E i bassen».`,
+    { eks: "Hvilke toner er i E7?", los: ["Begynn med akkorden E. Fire halve trinn over E er Giss: E–F–Fiss–G–Giss. Tre til er H: Giss–A–B–H.", "Tallet 7 gir en liten septim, ti halve trinn over grunntonen. Snarvei: Gå en oktav opp og to halve trinn ned. Fra E til Ess til D.", "E7 er E, Giss, H, D. Den vil gjerne til A eller Am, og det hører du i «Vinden blåser» i kapittel 2."] },
     { regel: "Bokstaven alene er dur, *m* er moll, *7* er en liten septim til, og tonen etter skråstreken er basstonen.", navn: "Slik leser du besifring" },
-    { visste: "Kommer besifringen fra et engelsk nettsted, betyr **B** det vi kaller H, og **B♭** det vi kaller B. *Bm* på engelsk er altså Hm på norsk. Står det både B og H i den samme sangen, er den norsk. Står det B♭, er den engelsk.", navn: "Pass på B og H" },
+    { visste: "Kommer besifringen fra et engelsk nettsted, betyr **B** det vi kaller H, og **B♭** det vi kaller B. *Bm* på engelsk er altså Hm på norsk. Står det både B og H i den samme sangen, er den skrevet på norsk måte. Står det B♭, er den skrevet på engelsk måte.", navn: "Pass på B og H" },
     `### Hvilken akkord passer?
 
-Når du skal sette akkorder til en melodi, begynner du med tonene på de tunge slagene. Er de A og C, passer Am eller F, for begge har A og C. Prøv dem, og hør hvilken som gir den stemningen du vil ha. Tonene på de lette slagene trenger ikke være med i akkorden.
-
-Mange låter bruker de samme akkordene i den samme rekkefølgen. Am, F, C, G er en av de vanligste i pop. Ingen eier en akkordrekke. Melodien og teksten er det som gjør låta til din.`,
+Når du skal sette akkorder til en melodi, begynner du med tonene på de tunge slagene. Er de A og C, passer Am eller F, for begge har A og C. Prøv dem, og hør hvilken som gir den stemningen du vil ha. Tonene på de lette slagene trenger ikke være med i akkorden.`,
+    { eks: "Sett akkorder til melodien. Velg mellom C, F, G og Am.", f: F.noter("E4 G4 C5 G4 | A4 G4 F4 A4 | B4 A4 G4 D4 | C4:4", { takt: "4/4", b: 560, maks: 600, navn: true }), los: ["Fire slag i takten har de tunge på 1 og 3. I takt 1 er det E og C. Både C (C E G) og Am (A C E) har begge. Melodien har G på 2 og 4 også, og da passer C best.", "Takt 2 har A på slag 1 og F på slag 3. F (F A C) har begge.", "Takt 3 har H og G. G (G H D) har begge. A-en på slag 2 er bare på gjennomreise.", "Takt 4 er en lang C. F, Am og C har den alle, men melodien skal slutte. C er hjemme.", "Svaret er C – F – G – C. Bytter du den siste til Am, får du en slutt som henger litt i lufta."] },
+    `Mange låter bruker de samme akkordene i den samme rekkefølgen. Am, F, C, G er en av de vanligste i pop. Ingen eier en akkordrekke. Melodien og teksten er det som gjør låta til din.`,
     { rad: ["Am", "F", "C", "G"].map(a => ({ f: F.grep("ukulele", a), t: "" })), t: "De samme fire akkordene på ukulele. Tallet på strengen er båndet, og prikken viser hvor fingeren skal stå. Åpen ring er løs streng." },
     { rad: ["Am", "C", "G", "Em"].map(a => ({ f: F.grep("gitar", a), t: "" })), t: "På gitar er F tung å ta i begynnelsen. Alle grepene du trenger i denne boka, står i kapittel 8." },
     { gjor: "1. Del klassen i fire grupper. Hver gruppe får én akkord fra verset: Am, F, C, G.\n2. Bruk det dere har: tangenter, ukulele, klokkespill eller boomwhackers med akkordtonene.\n3. Eskil sier: Fire slag hver, og aldri stopp. Den som dirigerer, peker på neste gruppe på slag 4.\n4. Når det sitter, spiller to elever riffet over. Da er spor 3 levende igjen.", navn: "Spor 3 våkner" },

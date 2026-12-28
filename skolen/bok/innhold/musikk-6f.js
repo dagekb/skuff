@@ -52,7 +52,7 @@ Det vanligste grunntrinnet i Norge er på seks tellinger: *side, side, bak, på 
 
 – Kan alle være helt stille litt, sier hun.`,
     { f: spor4(), stor: true, t: "Spor 4 en gang til." },
-    { tenk: "Sammenlign kartet for swing med spor 4. Hva tror du bokstavene, pilene, prikken og rundingen betyr? Prøv teorien din mot lista i kapittel 4 før du blar om.", svar: "V og H er venstre og høyre *fot*. Pilene viser hvilken vei foten skal, prikken betyr samle føttene, og rundingen betyr snurr. Spor 4 er en dans. Det forklarer at bokstavene alltid bytter (vi går på annenhver fot), at merkene følger basstromma, og at det trengs et tomt gulv.", linjer: 3 },
+    { tenk: "Sammenlign kartet for swing med spor 4. Hva tror du bokstavene, pilene, prikken og rundingen betyr? Legg et ark over resten av siden, og prøv teorien din mot lista i kapittel 4 før du leser videre.", svar: "V og H er venstre og høyre *fot*. Pilene viser hvilken vei foten skal, prikken betyr samle føttene, og rundingen betyr snurr. Spor 4 er en dans. Det forklarer at bokstavene alltid bytter (vi går på annenhver fot), at merkene følger basstromma, og at det trengs et tomt gulv.", linjer: 3 },
     `– Det er *føtter*, sier Hedda.
 
 Det blir veldig stille. Så begynner alle å snakke samtidig.
@@ -100,6 +100,7 @@ Det er det mange som ikke gjør.
 
 I en **skeiv takt** er noen slag lengre enn andre. Mye dansemusikk fra Balkan og Tyrkia er slik. 7/8 kan være 2 + 2 + 3: *kort, kort, lang*. 9/8 kan være 2 + 2 + 2 + 3: *kort, kort, kort, lang*. For dem som har danset til den siden de var små, er den ikke skeiv i det hele tatt.`,
     { f: skeiv(), stor: true, t: "De store prikkene er stegene. Den oransje gruppa er det lange slaget." },
+    { eks: "Du hører noen klappe: **tung**, lett, lett, **tung**, lett, **tung**, lett, og så om igjen. Hvilken takt er det?", los: ["Hver tunge begynner en ny gruppe. Sett en strek foran dem: tung lett lett | tung lett | tung lett.", "Tell i hver gruppe: 3, 2, 2.", "3 + 2 + 2 = 7. Det er 7/8, men det lange slaget kommer først: *lang, kort, kort*.", "Figuren over har 2 + 2 + 3. Begge er 7/8, men de kjennes ulike å danse til."] },
     { gjor: "1. Tramp på den første i hver gruppe, og klapp de andre: **1**-2, **1**-2, **1**-2-3.\n2. Si noe med riktig rytme i stedet for å telle: «*ep*-le, *pæ*-re, *an*-a-nas».\n3. Gå det: to korte skritt og ett langt.\n4. Bytt til 9/8 ved å legge til en «eple» til.", navn: "Eple, pære, ananas" },
     `### India: tala og raga
 
@@ -125,7 +126,7 @@ En tone som klinger hele tida under melodien, heter **bordun**. Den finnes i sek
 
 Flamenco vokste fram i Andalucía i Sør-Spania. **Romfolk** har vært viktigst av alle i historien om den. Sang, gitar, palmas og dans hører sammen, og mye av den går i en ring på tolv slag.`,
     ...sang("arirang", { t: "Sangen er pentaton og går i tre store slag. Det finnes tusenvis av utgaver av den, i både Sør- og Nord-Korea.", deler: [[1, 8], [9, 16]], gjor: "1. Gyng i tre store slag, som et tre i vind.\n2. Øv på uttalen, én linje om gangen: *arirang, arirang, arari-jo / arirang gogæro nåmåganda / narul bårigo gasinun nimun / sjimnido måtgaså balbjångnanda*.\n3. Noen spiller en trommerytme: dypt på slag 1, lyst mellom slagene.\n4. Teksten handler om å bli forlatt. Hvordan synger du den da?" }),
-    ...sang("nkosi_sikelel", { t: "Enoch Sontonga laget sangen i 1897. Under apartheid sang folk den i kampen for frihet. I dag er den første del av nasjonalsangen.", deler: [[1, 5], [6, 10]], gjor: "1. Les uttalen sammen: *Nkåsi sikelel iAfrika / malupakanjisv upåndå lvajå / jizva imitandazå jetu / Nkåsi sikelela / tina lusapå lvajå*. Språket er xhosa.\n2. Stå stille mens dere synger, slik man gjør til en nasjonalsang.\n3. Syng i to grupper: Den ene holder tonene G og D som en bordun på «å».\n4. Finn ut hvor mange språk hele nasjonalsangen til Sør-Afrika har." }),
+    ...sang("nkosi_sikelel", { t: "Enoch Sontonga laget sangen i 1897. Under apartheid sang folk den i kampen for frihet. I dag er den første del av nasjonalsangen.", deler: [[1, 5], [6, 10]], gjor: "1. Les uttalen sammen: *Nkåsi sikelel iAfrika / malupakanjisv upåndå lvajå / jizva imitandazå jetu / Nkåsi sikelela / tina lusapå lvajå*. Språket er xhosa.\n2. Stå stille mens dere synger, slik man gjør til en nasjonalsang.\n3. Syng i to grupper: Den ene holder tonen D som en bordun på «å».\n4. Finn ut hvor mange språk hele nasjonalsangen til Sør-Afrika har." }),
     { snakk: "«Eksotisk» sier hvor langt borte noe er fra den som snakker. Hva kan du si i stedet om musikk du ikke kjenner? Prøv: navnet på stilen, hvor den er fra, hvem som spiller, og hva du hører." }
   ], oppg: [
     O(1, "Hvor hører det hjemme? a) raga b) flamenco c) afrobeat d) «Arirang»", "", "a) India b) Sør-Spania c) Nigeria d) Korea"),

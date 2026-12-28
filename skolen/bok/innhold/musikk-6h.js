@@ -26,7 +26,7 @@ Tell hele (1) og halve (½) trinn fra grunntonen.`,
 
 ### Slik finner du ut hvilken toneart en sang går i
 
-Se på den siste tonen i melodien og den siste akkorden. Som oftest er det grunntonen. Se så på de faste fortegnene ved nøkkelen. Ingen fortegn betyr C-dur eller a-moll. Ett kryss betyr G-dur eller e-moll. To kryss betyr D-dur eller h-moll. Én b betyr F-dur eller d-moll. Slutter sangen på C, er det dur. Slutter den på A, er det moll.
+Se på den siste tonen i melodien og den siste akkorden. Som oftest er det grunntonen. Se så på de faste fortegnene ved nøkkelen. Ingen fortegn betyr C-dur eller a-moll. Ett kryss betyr G-dur eller e-moll. To kryss betyr D-dur eller h-moll. Én b betyr F-dur eller d-moll. Har sangen ingen faste fortegn, og slutter den på C, er det dur. Slutter den på A, er det moll.
 
 ### Slik flytter du en sang
 
@@ -76,13 +76,13 @@ Strengene er E, A, D, G, H og E. Et kryss betyr at strengen ikke skal klinge. En
     O(3, "Hvilken tone er forskjellen på A og Am?", "", "Tersen: Ciss i A og C i Am."),
     O(4, "Hvilken av akkordene Dm, G og Em har tonen F i seg?", "", "Bare Dm (D, F, A).")
   ] },
-  { navn: "Rytmer, bass og steg", antall: 0, inn: [
+  { navn: "Rytmer og bass", antall: 0, inn: [
     `### Slik leser du rutene
 
 Hver rute er en sekstendel, og fire ruter er ett slag. Les én rad om gangen. Begynn med basstromma i foten, legg så på skarptromma, og ta hi-haten til slutt. Går det i surr, tar du bort den siste raden og begynner på nytt derfra. Si gjerne rutene høyt: «*én*-e-og-e, *to*-e-og-e».
 
 I swing og clave leser du litt annerledes. I swing kommer de små slagene egentlig litt seinere enn ruta viser, så det gynger. Claven er tegnet med åttedeler over to takter.`,
-    { rad: [{ f: F.trommer({ hihat: "x.x.x.x.x.x.x.x.", skarptromme: "....x.......x...", basstromme: "x.......x......." }, { spill: true, bpm: 104 }), t: "**Rock**, 100–140 bpm" }, { f: F.trommer(TR.refreng, { spill: true, bpm: 116 }), t: "**Disco**, 110–125 bpm" }] },
+    { rad: [{ f: F.trommer({ hihat: "x.x.x.x.x.x.x.x.", skarptromme: "....x.......x...", basstromme: "x.......x......." }, { spill: true, bpm: 104 }), t: "**Rock**, 100–140 bpm" }, { f: F.trommer(TR.refreng, { spill: true, bpm: 116 }), t: "**Disco**, 110–130 bpm" }] },
     { rad: [{ f: F.trommer({ hihat: "x.x.x.x.x.x.x.x.", kantslag: "........x.......", basstromme: "........x......." }, { spill: true, bpm: 76 }), t: "**Reggae (one drop)**, 60–90 bpm" }, { f: F.trommer({ hihat: "x.x.x.x.x.x.x.x.", skarptromme: "....x.......x...", basstromme: "x......x..x....." }, { spill: true, bpm: 90 }), t: "**Hiphop**, 80–100 bpm" }] },
     { rad: [{ f: F.trommer({ ride: "x...x..xx...x..x", hihat: "....x.......x..." }, { spill: true, bpm: 130 }), t: "**Swing**, 100–200 bpm" }, { f: F.trommer({ claves: "x..x..x...x.x..." }, { spill: true, bpm: 176, puls: 2 }), t: "**Son-clave 3–2**, to takter" }] },
     `Tempoene er omtrentlige. Det finnes låter utenfor alle grensene.
@@ -100,7 +100,7 @@ Klapp på slaget, og tell klappene i 15 sekunder. Gang med fire, så har du bpm.
 
 ### Bassen
 
-Strengene er E, A, D og G, fra tykkest til tynnest. Ett bånd er ett halvt trinn. Skal du finne en bassgang, begynner du med grunntonen i akkorden. Kvinten ligger alltid på strengen over, to bånd lenger opp. Oktaven ligger to strenger over, også to bånd lenger opp. Det mønsteret er likt over hele halsen, så lærer du det ett sted, kan du det overalt.`,
+Strengene er E, A, D og G, fra tykkest til tynnest. Ett bånd er ett halvt trinn. Skal du finne en bassgang, begynner du med grunntonen i akkorden. Kvinten ligger alltid på den neste, tynnere strengen, to bånd lenger opp. Oktaven ligger to strenger bortover, også to bånd lenger opp. Det mønsteret er likt over hele halsen, så lærer du det ett sted, kan du det overalt.`,
     { tab: [["Streng", "løs", "1", "2", "3", "4", "5", "6", "7"], ["G", "G", "Ass", "A", "B", "H", "C", "Ciss", "D"], ["D", "D", "Ess", "E", "F", "Fiss", "G", "Ass", "A"], ["A", "A", "B", "H", "C", "Ciss", "D", "Ess", "E"], ["E", "E", "F", "Fiss", "G", "Ass", "A", "B", "H"]], t: "Hvor tonene er på halsen. Tallene øverst er båndene." },
     `### Steg
 

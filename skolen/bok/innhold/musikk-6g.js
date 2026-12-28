@@ -20,7 +20,7 @@ return [
 
 *Hei Jarle! Vi har funnet spor 4 og danset det. Får vi bruke det lørdag 12. desember? Er det sant at du laget det i en gang med tregulv? Hilsen Hedda og Siste rest.*
 
-Under limer Milan inn et bilde av føttene på teipen, og bak på arket skriver Alma adressen sin og en e-postadresse til Eskil.
+Under limer Milan inn et bilde av føttene på teipen, og bak på arket skriver Alma adressen sin og en e-postadresse til Eskil. Toni tar bilde av begge sidene og sender dem samme kveld. Arket kommer etter i posten.
 
 De har sporene. Alle sammen. Nå har du dem også.`
   ],
@@ -44,7 +44,7 @@ Svaret kommer som e-post, og Eskil skriver det ut. De leser det i ring på gulve
 
 **Norsk tegnspråk** er et eget språk med egen grammatikk. Det er ikke norsk med hendene, og det er ikke likt i alle land. Siden 2022 står det i språkloven at norsk tegnspråk er landets nasjonale tegnspråk, og at det er like mye verdt som norsk.
 
-Slik har det ikke alltid vært. Den første skolen for døve i Norge åpnet i Trondheim i 1825, og den som startet den, Andreas Christian Møller, var selv døv. Men seinere var det i mange år lite tegnspråk i timene. Elevene skulle lære å snakke og lese på munnen. Tegnspråket levde videre på sovesalene og i skolegården, fordi elevene lærte det av hverandre.
+Slik har det ikke alltid vært. Den første skolen for døve i Norge åpnet i Trondheim i 1825, og den som startet den, Andreas Christian Møller, var selv døv. Men seinere var det i mange år lite tegnspråk i timene. Elevene skulle lære å snakke og lese på munnen. Tegnspråket levde videre på sovesalene og i skolegården, fordi elevene lærte det av hverandre. Fra 1980-årene fikk det plass i klasserommene igjen.
 
 ### Musikk på flere måter
 
@@ -76,7 +76,7 @@ For **døve** er tegnspråket og fellesskapet en viktig del av identiteten for m
 En god konsertplan svarer på: *Hva* skal vi spille, *i hvilken rekkefølge*, *hvem* gjør hva, *hva* trenger vi, og *hvordan* får alle med seg det som skjer? Det siste har de aldri tenkt på før. Nå er det det første de tenker på.`,
     { f: scene(), stor: true, t: "Kartet Alma tegnet til vaktmesteren i kulturhuset." },
     { regel: "1. Sett den nest beste låta først og den beste sist.\n2. Veksle mellom raskt og rolig, sterkt og svakt.\n3. Skriv hvem som sier hva mellom låtene. Korte setninger.\n4. Øv på å gå inn, bukke og gå ut.\n5. Øv på hva dere gjør når noe går galt: fortsett, og finn eneren.", navn: "Rekkefølge og rutiner" },
-    { tab: [["Tid", "Hva", "Hvem"], ["0:00", "Velkommen, på norsk og tegnspråk", "Hedda og Lo"], ["0:40", "Mandagsblues", "alle, solo på klokkespill"], ["3:10", "Pulsen i meg", "hele 6A, med kroppen"], ["5:00", "Hedda forteller om kofferten", "Hedda og Lo"], ["6:00", "Fire på gulvet", "alle, og én til"], ["9:30", "Takk", "alle"]], t: "Ti minutter er ikke så lenge. Skriv tidene." },
+    { tab: [["Tid", "Hva", "Hvem"], ["0:00", "Velkommen, på norsk og tegnspråk", "Hedda og Lo"], ["0:40", "Mandagsblues", "alle, solo på klokkespill"], ["3:10", "Pulsen i meg", "hele 6A, med kroppen"], ["5:00", "Hedda forteller om kofferten", "Hedda og Lo"], ["6:00", "Fire på gulvet", "alle, og én til"], ["8:30", "Takk", "alle"]], t: "Ti minutter er ikke så lenge. Skriv tidene." },
     `### Nerver
 
 Raskt hjerte, kalde hender og tørr munn er kroppen som gjør seg klar. Pust ut lenger enn du puster inn. Spill første takt inni deg. Se på noen du liker. Nesten alle på en scene er nervøse, også de som har gjort det i førti år.
@@ -103,7 +103,7 @@ Alle snur seg.
 
 – Jeg trenger ikke stå *på* scenen, sier han. – Bare foran.`,
     { f: F.bilde("konsert", { navn: true }), stor: true, t: "En konsert har mange jobber. Hvor mange av dem ser publikum aldri?" },
-    `Klokka seks minutter over er det bare «Fire på gulvet» igjen.
+    `Etter seks minutter er det bare «Fire på gulvet» igjen.
 
 Kulturhuset er fullt. Jarle står i firkanten med skoene fra posen på. Toni sitter på første rad med hendene på knærne. Kim står bakerst, for hun klarer ikke å sitte. Milan står på gulvet med ryggen til to hundre mennesker og ser på én av dem.
 
@@ -125,7 +125,7 @@ Hvordan forteller du om en konsert til en som ikke var der? «Den var bra» hjel
 2. **Det du hørte og så:** Velg *ett* øyeblikk. Beskriv det med fagord og bilder.
 3. **Det som skjedde med deg:** Hva kjente du, og når skiftet det?
 4. **Vurderingen:** Hva virket, og hva ville du endret? Gi en grunn.`,
-    { les: "Fra klasseavisa", tekst: "**Fire på gulvet, for femte gang**\n\nLørdag spilte Siste rest i kulturhuset. De hadde ti minutter.\n\nDet beste skjedde før siste refreng. Bassen tok pause i to slag, og det ble et hull. I det hullet hørtes bare skoene til danseren. Jeg har aldri tenkt på at sko er et instrument.\n\nJeg ble varm i ansiktet, og jeg vet ikke hvorfor.\n\nStarten var litt rotete. Bluesen gikk for fort, og sangen druknet i første vers. Det ordnet de på miksepulten etterpå.\n\nJeg ville ha spart velkomsttalen til midten. Men jeg ville ikke ha endret ett eneste steg.", av: "Skrevet av en elev i 6B" },
+    { les: "Fra klasseavisa", tekst: "**Fire på gulvet, for første gang**\n\nLørdag spilte Siste rest i kulturhuset. De hadde ti minutter.\n\nDet beste skjedde før siste refreng. Bassen tok pause i to slag, og det ble et hull. I det hullet hørtes bare skoene til danseren. Jeg har aldri tenkt på at sko er et instrument.\n\nJeg ble varm i ansiktet, og jeg vet ikke hvorfor.\n\nStarten var litt rotete. Bluesen gikk for fort, og sangen druknet i første vers. Det ordnet de på miksepulten etterpå.\n\nJeg ville ha spart velkomsttalen til midten. Men jeg ville ikke ha endret ett eneste steg.", av: "Skrevet av en elev i 6B" },
     { f: F.bilde("lytteskjema", { navn: true }), t: "Et lytteskjema gjør det lettere å huske. Skriv stikkord mens det skjer, og setninger etterpå." }
   ], oppg: [
     O(1, "Hvilke av opplysningene hører til rammen i en anmeldelse? a) Lørdag 12. desember b) Jeg fikk gåsehud c) kulturhuset i Lauvsund d) Bassen var for svak", "", "a) og c)"),
@@ -159,7 +159,7 @@ Kvarts 4 hadde bare plass til fire. Det har ikke du. Hva mangler låta? Et rop? 
   ], oppg: [
     O(1, "Hvor mange takter er det i ett vers og ett refreng til sammen i «Fire på gulvet»?", "", "8 + 8 = 16 takter (og en opptakt)."),
     O(2, "Hvilken rolle har akkorden Am i verset og C i slutten av refrenget? Hvor kjennes det mest ferdig?", "", "Am er hjemme i verset, og C er hjemme på slutten av refrenget. Refrenget kjennes ferdig fordi melodien lander på C over C-akkorden. Verset slutter på G og vil videre."),
-    O(3, "Skriv vers 3. Det skal ha 8, 8, 9 og 8 stavelser, og linje 2 og 4 skal rime.", "", "Svarene varierer. For eksempel: «Nå ligger arkene på rad / på hylla ved et vindu her. / Det femte sporet lager resten / av alle dem som kommer nær.» Klapp stavelsene: 8, 8, 9, 8.", { linjer: 4 }),
+    O(3, "Skriv vers 3. Det skal ha 8, 8, 9 og 8 stavelser, og linje 2 og 4 skal rime.", "", "Svarene varierer. For eksempel: «Nå ligger arkene på rad / på hylla ved et vindu her. / Det femte sporet lages siden / av hvem som helst som kommer nær.» Klapp stavelsene: 8, 8, 9, 8.", { linjer: 4 }),
     O(4, "Bytt spor 5 med en annen. Spill eller framfør det *bare* etter arket, uten å spørre. Hva ble annerledes enn du mente? Skriv hva du vil endre på arket.", "", "Svarene varierer. Det som ble misforstått, trenger ofte en tegnforklaring, et tempo eller et eksempel.", { linjer: 4 }),
     O(5, "Lag en helt ny låt på minst 16 takter med vers og refreng. Skriv tekst, akkorder, trommer og en melodi. Bruk arkene i boka, og før logg underveis.", "", "Svarene varierer. Sjekk at refrenget skiller seg fra verset, at teksten har jevne stavelser, at melodien passer til akkordene på 1, og at noen andre kan spille låta etter arket.", { linjer: 3 })
   ] }

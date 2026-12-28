@@ -3,6 +3,8 @@ BOKER["musikk-6"].mer = [...(BOKER["musikk-6"].mer || []), () => { const { S, R,
 const plakat = () => fig(420, 470, flate(0, 0, 420, 470, ["#f3e3c0", "#e6cf9c"], 4) + R(10, 10, 400, 450, "none", 2, 2, "#7a5a34") + TX(210, 52, "KJELLEREN", { s: 34, v: 800, f: "#a3341f" }) + TX(210, 78, "ungdomsklubb · Lauvsund", { s: 16, v: 600 }) + strek("M50 92H370", "#7a5a34", 2) + TX(210, 124, "Lørdag 17. oktober kl. 19", { s: 23, v: 800 }) + TX(210, 154, "Kaker, brus og LIVE MUSIKK", { s: 17, v: 600 })
   + R(34, 172, 352, 104, "#fffaf0", 4, 1.4, "#7a5a34") + TX(48, 198, "«Fire på gulvet»", { s: 20, a: "start", v: 800 }) + ["Toni: spor 1", "Kim: spor 2"].map((t, i) => TX(48, 226 + i * 25, t, { s: 17, a: "start", v: 500 })).join("") + ["Lo: spor 3", "J.: spor 4"].map((t, i) => TX(216, 226 + i * 25, t, { s: 17, a: "start", v: 500 })).join("")
   + TX(34, 306, "Dette trenger vi:", { ...HA, s: 22, a: "start" }) + ["1 høyttaler (på gulvet!)", "1 strømuttak", "FRITT GULV: 4 x 4 meter"].map((t, i) => TX(46, 338 + i * 29, "– " + t, { ...HA, s: 21, a: "start" })).join("") + strek("M70 404H300", "#2c3f8f", 2.4) + strek("M72 409H292", "#2c3f8f", 1.6) + TX(210, 444, "Gratis. Ingen under 13.", { s: 15, v: 600 }), "Programmet fra Kjelleren, lørdag 17. oktober klokka 19. Nederst står det hva bandet trenger: en høyttaler på gulvet, et strømuttak og fritt gulv på fire ganger fire meter.", 400);
+// Tolvtaktersblues i ruter: tolv takter i tre rader
+const tolv = l => { const F2 = { [l[0]]: "#cfe0f4", [l[1]]: "#fbe3b0", [l[8]]: "#f6c9b8" }; return fig(560, 172, l.map((a, i) => { const x = 4 + (i % 4) * 138, y = 4 + Math.floor(i / 4) * 56; return R(x, y, 134, 52, F2[a], 5, 1.6) + TX(x + 8, y + 17, i + 1, { s: 14, a: "start", v: 500 }) + TX(x + 72, y + 36, a, { s: 22, v: 800 }); }).join(""), "Tolv ruter i tre rader: " + l.join(", "), 560); };
 return [
 /* ================= 5 ================= */
 { navn: "Sporene bakover", laer: ["høre hva som kjennetegner musikk fra romantikken", "forklare hvordan jazz er bygd opp, og hvor den kommer fra", "fortelle hvordan rocken vokste fram, og hvem som var med", "finne spor av eldre musikk i det du hører i dag"],
@@ -34,7 +36,7 @@ Mange land i Europa kjempet for å styre seg selv på 1800-tallet. Komponister h
 
 I 1849 tok fiolinisten **Ole Bull** med seg spillemannen **Myllarguten** fra Telemark til hovedstaden, som het Christiania. Folk som aldri hadde hørt hardingfele i en konsertsal, fylte rommet. Samme året kom denne melodien.`,
     { f: F.bilde("nasjonalromantikk", { navn: true }), t: "Hardingfela kom inn i konsertsalen." },
-    ...sang("saeterjentens_soendag", { deler: [[1, 8], [9, 12], [13, 16]], t: "Teksten er fra jentas synspunkt. Hun er alene på setra og tenker på kirkeklokkene hjemme.", gjor: "1. Les teksten høyt. «Lider frem» betyr at tida går. «Skardet i kammen» er et hakk i fjellryggen.\n2. Syng rolig. Prøv rubato: Dra litt på den høyeste tonen i hver linje, og ta igjen tida etterpå.\n3. Takt 9–12 går over i h-moll. Hør hvordan lyset skifter." }),
+    ...sang("saeterjentens_soendag", { deler: [[1, 8], [9, 12], [13, 16]], t: "Teksten er fra jentas synspunkt. Hun er alene på setra og tenker på kirkeklokkene hjemme.", gjor: "1. Les teksten høyt. «Det lider alt frem» betyr at tida går. «Skardet i kammen» er et hakk i fjellryggen.\n2. Syng rolig. Prøv rubato: Dra litt på den høyeste tonen i hver linje, og ta igjen tida etterpå.\n3. Takt 9 begynner i h-moll. Så leder akkordene tilbake mot det lyse. Hør hvordan lyset skifter." }),
     `### De vi nesten glemte
 
 Mange kvinner komponerte, men fikk sjelden lov til å leve av det. **Clara Schumann** var en av Europas største pianister og skrev en klaverkonsert som tenåring. **Fanny Hensel** laget over 400 stykker. Noen av dem ble trykt i navnet til broren hennes, Felix Mendelssohn. I Norge ble **Agathe Backer Grøndahl** kjent både som pianist og komponist.
@@ -49,7 +51,9 @@ Hedda leser det avsnittet to ganger. Hun sier ingenting. Men hun setter en strek
     ...sang("largo_ny_verden", { t: "Antonín Dvořák fra Tsjekkia skrev symfonien mens han bodde i USA. Melodien bruker bare fire ulike toner og mange punkterte rytmer.", gjor: "1. Tempoet er 60, ett slag i sekundet. Det er vanskeligere enn det høres ut.\n2. Spill de to første taktene i ett eneste åndedrag.\n3. La noen spille lange akkorder svakt under: C og G7.\n4. Hvor mange ulike toner har melodien? Er alle med i C-durpentaton?" }),
     `### Hvor er romantikken nå?
 
-Skru på en film. Når skipet seiler inn i soloppgangen, og hornene kommer, hører du romantikken. Filmmusikk og spillmusikk bruker det samme store orkesteret, de samme lange melodiene og den samme måten å vokse på.`
+Skru på en film. Når skipet seiler inn i soloppgangen, og hornene kommer, hører du romantikken. Filmmusikk og spillmusikk bruker det samme store orkesteret, de samme lange melodiene og den samme måten å vokse på.`,
+    { tab: [["", "Klassisismen", "Romantikken"], ["Tid", "ca. 1750–1820", "ca. 1820–1900"], ["Orkester", "ofte 30–40 musikere", "ofte 80 eller flere"], ["Melodier", "korte, jevne fraser", "lange linjer som strekker seg"], ["Styrke", "tydelige skift", "vokser og synker over lang tid"], ["Tempo", "jevn puls", "kan dras og skyndes på"]], t: "Grensene er ikke skarpe. Komponister tok med seg det gamle og prøvde det nye." },
+    { eks: "Du hører et ukjent stykke. Det begynner med to fløyter, så svakt at du nesten ikke hører dem. Strykerne kommer inn med en lang melodi. Tempoet drar seg litt på toppen. Etter fire minutter spiller åtte horn og pauker så sterkt de kan. Hvilken periode gjetter du på?", los: ["**Instrumentene:** Åtte horn trenger et stort orkester. I klassisismen var to horn vanlig.", "**Styrken:** Musikken vokser fra nesten ingenting til et brøl over flere minutter.", "**Tempoet:** Det drar seg på toppen. Det er rubato.", "**Melodien:** Den er lang og bred.", "Fire tegn peker samme vei: romantikken. Men det kan også være ny filmmusikk, for den bruker de samme virkemidlene. For å være sikker må du slå opp."] }
   ], oppg: [
     O(1, "Skriv tre kjennetegn på musikk fra romantikken.", "", "For eksempel: store orkestre, store forskjeller mellom svakt og sterkt, sterke følelser, musikk om natur og eventyr, rubato, folkemusikk som inspirasjon.", { linjer: 3 }),
     O(2, "Hvem er det? a) tok Myllarguten med til Christiania b) skrev om elva Moldau c) skrev nesten bare for klaver d) komponerte i brorens navn", "", "a) Ole Bull b) Bedřich Smetana c) Frédéric Chopin d) Fanny Hensel (Mendelssohn)"),
@@ -75,6 +79,7 @@ Akkordene i ring er det faste. Alt annet kan endres. Derfor kan ti opptak av den
 Trommeslageren spiller et mønster på en stor cymbal: *ting, ting-a, ting, ting-a*. Åttedelene er svingte. Bassisten spiller **walking bass**, én tone på hvert slag, så det høres ut som om bassen går en tur. Den går gjerne gjennom akkordtonene og runder et hjørne på vei til neste.`,
     { f: F.trommer({ ride: "x...x..xx...x..x", hihat: "....x.......x..." }, { spill: true, bpm: 120, navn: { ride: "cymbal", hihat: "hi-hat, fot" } }), t: "Swingkompet i ruter. De små slagene kommer seint, rett før neste slag." },
     { f: tabfig([["A", 3, 0], ["D", 2, 1], ["D", 5, 2], ["D", 2, 3], ["E", 5, 4], ["A", 3, 5], ["D", 2, 6], ["A", 3, 7], ["D", 0, 8], ["D", 3, 9], ["D", 7, 10], ["D", 3, 11], ["E", 3, 12], ["A", 2, 13], ["A", 5, 14], ["A", 2, 15]], ["C", "Am", "Dm", "G"], { alt: "Walking bass over C, Am, Dm og G" }), t: "Walking bass over fire akkorder: grunntone, ters, kvint og ters igjen." },
+    { eks: "Lag walking bass fra Dm til G. Bassen skal runde hjørnet.", los: ["Fire slag trenger fire toner. Slag 1 er grunntonen: D.", "Slag 2 og 3 tar resten av akkorden Dm: F og A.", "Slag 4 er hjørnet. Den tonen skal ligge rett ved siden av G, som er målet. Et halvt trinn over G er Ass. Et halvt trinn under er Fiss.", "Velg Ass, så går linja jevnt ned: A – Ass – G. Takten blir D – F – A – Ass, og så G.", "Ass er verken med i Dm eller G. Den varer bare ett slag, og derfor høres den ut som et skritt på veien og ikke som en feil."], f: tabfig([["A", 5, 0], ["D", 3, 1], ["D", 7, 2], ["D", 6, 3], ["D", 5, 4], ["G", 4, 5], ["G", 7, 6], ["D", 5, 7]], ["Dm", "G"], { takter: 2, b: 440, alt: "Walking bass i to takter: D F A Ass og G H D G" }) },
     `### Mestere
 
 - **Louis Armstrong** spilte trompet og sang. Han gjorde solisten til det viktigste i jazzen. Han var også en av de første som ble kjent for **scat**, sang med stavelser uten betydning.
@@ -82,14 +87,14 @@ Trommeslageren spiller et mønster på en stor cymbal: *ting, ting-a, ting, ting
 - **Ella Fitzgerald** kunne improvisere med stemmen som om den var en saksofon.
 - **Django Reinhardt** var rom og vokste opp i Frankrike og Belgia. Etter en brann hadde han bare to fingre han kunne bruke fullt ut på venstre hånd. Han fant sin egen måte å spille gitar på.
 
-I storbandene, i 1930-årene, spilte ofte rundt 15 musikere til dans. Der spilte svarte og hvite som regel i hvert sitt band. Klarinettisten **Benny Goodman** var en av de første kjente hvite bandlederne som tok svarte musikere med på scenen.`,
-    ...sang("saints", { t: "Den ble sunget i kirken og spilt av korps i New Orleans, også på vei hjem fra begravelser.", gjor: "1. Syng den rett først. Så svinger dere: *Oh-when-the* blir lang–kort.\n2. Spill temaet sammen én gang.\n3. Tre personer får hver sin solo på 16 takter over akkordene, med tonene C, D, E, G og A.\n4. Spill temaet igjen, og avtal hvem som viser slutten." }),
+I storbandene, i 1930-årene, spilte ofte rundt 15 musikere til dans. Der spilte svarte og hvite som regel i hvert sitt band. Klarinettisten **Benny Goodman** var en av de første kjente hvite bandlederne som tok svarte musikere med på scenen.
+
+### Jazz i Norge
+
+Jazzen kom til Norge omkring 1920. **Karin Krog** sang den på sin egen måte fra 1950-årene. Saksofonisten **Jan Garbarek** ble kjent over hele verden for en luftig klang som mange synes minner om norsk fjell. Hver sommer er det jazzfestivaler i blant annet Molde og Kongsberg.`,
+    ...sang("saints", { deler: [[1, 7], [8, 15]], t: "Den ble sunget i kirken og spilt av korps i New Orleans, også på vei hjem fra begravelser.", gjor: "1. Syng melodien rett. Den har bare fjerdedeler og lengre toner, så det er kompet som svinger: Klapp på 2 og 4, og si «ting, ting-a» under.\n2. Spill temaet sammen én gang.\n3. Tre personer får hver sin solo på 16 takter over akkordene, med tonene C, D, E, G og A.\n4. Spill temaet igjen, og avtal hvem som viser slutten." }),
     ...sang("the_entertainer", { t: "Ragtime er en av slektningene til jazzen. Scott Joplin skrev alt ned i noter.", gjor: "1. Klapp melodien mens foten tramper jevnt på slagene. Mange av tonene kommer *mellom* slagene. Det er synkoper.\n2. Spill bare takt 1–4 til de sitter. De kommer igjen.\n3. En annen spiller «um-pa»: basstone på 1 og 3, akkord på 2 og 4.\n4. Scott Joplin advarte selv mot å spille ragtime for fort." }),
-    `### Jazz i Norge
-
-Jazzen kom til Norge omkring 1920. **Karin Krog** sang den på sin egen måte fra 1950-årene. Saksofonisten **Jan Garbarek** ble kjent over hele verden for en luftig klang som mange synes minner om norsk fjell. Hver sommer er det jazzfestivaler i blant annet Molde og Kongsberg.
-
-### Funnet under fôret
+    `### Funnet under fôret
 
 Kofferten er blitt ganske tynnslitt av alle undersøkelsene. Helt nederst, under stoffet som maskinen lå på, finner Alma et papir som har limt seg fast.`,
     { f: plakat(), t: "Programmet fra Kjelleren." },
@@ -104,16 +109,18 @@ Kofferten er blitt ganske tynnslitt av alle undersøkelsene. Helt nederst, under
     O(4, "En låt har et tema på 32 takter. Temaet spilles først og sist, og tre musikere tar en solo på 32 takter hver. Hvor mange takter blir det? Hvor lenge varer det i 160 bpm når hver takt har fire slag?", "", "5 · 32 = 160 takter. Det er 640 slag, og 640 : 160 = 4 minutter."),
     O(5, "Jazzen ble til i et land der mange av musikerne ble behandlet urettferdig. Skriv til en på 4. trinn, og forklar hvordan musikken ble til, og hvorfor det er viktig å vite hvem som laget den.", "", "Svarene varierer. Få med at jazzen kom fra svarte musikere i New Orleans, at musikk fra mange steder møttes, at det fantes lover som skilte svarte og hvite, og at de som skapte musikken, skal få æren.", { linjer: 5 })
   ] },
-  { navn: "Rock", ferd: ["mu6-rock"], km: "KM13725 KM13721", antall: [1, 1, 2, 2, 2], inn: [
+  { navn: "Rock", ferd: ["mu6-rock"], km: "KM13725 KM13721", antall: [1, 1, 1, 2, 2], inn: [
     `Rocken kom ikke ut av ingenting i 1950-årene. Den hadde en mor, en far og flere tanter: **blues**, **rhythm and blues**, **gospel** og country.
 
 ### Bluesen under
 
 Bluesen vokste fram blant svarte amerikanere i sørstatene på slutten av 1800-tallet. En vanlig form er **tolvtaktersbluesen**: tolv takter og tre akkorder, rundt og rundt. I G er det G7, C7 og D7. Teksten har ofte tre linjer, der de to første er like. Toner som ligger litt lavt, kalles **blåtoner**.`,
+    { f: tolv(["G7", "C7", "G7", "G7", "C7", "C7", "G7", "G7", "D7", "C7", "G7", "D7"]), t: "Tolvtaktersblues i G. Les rutene som en tekst, fra venstre mot høyre. Hver rute er én takt med fire slag." },
+    { eks: "Sangeren synes G er for lavt og vil ha bluesen i C. Hvilke tre akkorder trenger bandet?", los: ["Akkordene bygger på tone nummer 1, 4 og 5 i skalaen. I G-dur er de G, C og D. Det stemmer med ruta over.", "Tell i C-dur: 1 C, 2 D, 3 E, 4 F, 5 G.", "De tre akkordene er C7, F7 og G7.", "Bytt dem inn i det samme mønsteret: C7 F7 C7 C7 | F7 F7 C7 C7 | G7 F7 C7 G7. Det er akkordene i «Mandagsblues»."] },
     ...sang("baklysblues", { t: "Tolv takter: Tell dem mens du synger. Akkordene er G7, C7 og D7.", gjor: "1. Lær akkordrekka utenat: G7 – C7 – G7 – G7 – C7 – C7 – G7 – G7 – D7 – C7 – G7 – D7.\n2. La trommene spille svingt, med backbeat på 2 og 4.\n3. Syng begge versene. I de tomme taktene svarer en gitar, et munnspill eller en stemme.\n4. Den siste akkorden, D7, drar dere tilbake til takt 1. På siste runde slutter dere på G7." }),
     `### De som tente gnisten
 
-**Sister Rosetta Tharpe** spilte elgitar i kirken i 1930- og 1940-årene, med vreng og soloer lenge før noen kalte det rock. **Big Mama Thornton** sang inn «Hound Dog» i 1952, flere år før Elvis. **Little Richard** hamret på pianoet så det spratt. **Chuck Berry** skrev om skole og biler og la gitarriffet foran i «Johnny B. Goode» (1958).
+**Sister Rosetta Tharpe** spilte gospel på elgitar fra slutten av 1930-årene, både i kirker og på nattklubber. Hun brukte vreng og soloer lenge før noen kalte det rock. **Big Mama Thornton** sang inn «Hound Dog» i 1952, flere år før Elvis. **Little Richard** hamret på pianoet så det spratt. **Chuck Berry** skrev om skole og biler og la gitarriffet foran i «Johnny B. Goode» (1958).
 
 I USA solgte platebransjen svart og hvit musikk på hver sin liste. Hvite artister som spilte inn svarte artisters låter, tjente ofte mye mer enn dem som hadde laget dem. **Elvis Presley** var en fantastisk sanger, og han fortalte selv hvem han hadde lært av. Men lenge var det han som fikk nesten hele æren.`,
     { f: F.bilde("rocknroll", { navn: true }), t: "Rock 'n' roll i 1950-årene. Klangen: elgitar, piano, saksofon, og backbeat på 2 og 4." },
@@ -121,7 +128,7 @@ I USA solgte platebransjen svart og hvit musikk på hver sin liste. Hvite artist
 
 - **Backbeat** på skarptromma.
 - **Riff**, ofte på vreng gitar.
-- **Kraftakkorder** med bare grunntone og kvint, for eksempel A og E.
+- **Kraftakkorder** med bare grunntone og kvint. De skrives A5, D5 og E5. A5 er A og E, D5 er D og A, og E5 er E og H. Uten ters er de verken dur eller moll, og med mye vreng skurrer de mindre enn hele akkorder.
 - Sang som kan være både skrik og hvisking.`,
     { f: F.noter("A2:.5 A2:.5 C3:.5 D3:.5 r:.5 D3:.5 C3:.5 A2:.5 | A2:.5 A2:.5 C3:.5 D3:.5 E3:.5 D3:.5 C3", { takt: "4/4", nokkel: "f", b: 560, maks: 600, navn: true }), t: "Et rockeriff i a-mollpentaton, laget til denne boka. Spill det på bass eller på de dypeste tangentene." },
     `### Etter 1960
