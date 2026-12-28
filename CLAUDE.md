@@ -149,6 +149,7 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - Klokkeslettene er norsk tid uten tidssone. Plakatene vises rett fra kinoenes og teaterets egne adresser og kopieres ikke. Bare korte utdrag av omtalene.
 - Trailere (eieren ba om at de spilles av rett på siden, 26. desember 2026): YouTube-nøkkelen kommer fra kinoens filmside, ellers fra `RESERVE` i `hent.js` (offisielle
   engelske, merket «engelsk»). De spilles i kortet fra youtube-nocookie.com, som først lastes når noen trykker.
+  «Dag for dag» åpner det samme kortet i en `<dialog>` når man trykker på en rad.
 - Valgene ligger i localStorage `kino-alder`, `kino-barn`, `kino-sted` og `kino-visning`, og lagres på brukeren av `konto.js` (`SPILL`).
 
 ## Konto (skuff.no/konto/)
