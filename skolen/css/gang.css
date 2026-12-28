@@ -25,3 +25,5 @@ body[data-side=laer]>:is(.lagr,.bunn){display:none}body[data-side=laer]:not(.i-o
 .gles .fbkn{justify-content:flex-start}
 @media (max-width:760px){.g-del{grid-template-columns:1fr}.g-del .g-bilde{order:-1}.gvalg{width:100%}.gvalg a{flex:1;justify-content:center;padding:0 8px}.film{min-width:0;max-width:none}.f-lerret{margin-inline:-6px}.f-start .knapp{min-height:44px;font-size:16px;padding:4px 14px}.f-start{gap:7px}.f-slutt{gap:6px}.f-slutt .knapp{min-height:44px;font-size:15px;padding:4px 12px}.f-valg .valgk{min-width:88px;min-height:58px;font-size:22px}.f-tid{gap:3px}.f-bunn{gap:7px}}
 @media print{.f-bunn,.gvalg,.g-hoyt{display:none}.g-del{break-inside:avoid}}
+.f-bilde{scale:1.01}
+.ghode .fi.stor{overflow:visible;white-space:nowrap}.ghode .fi.stor.halv{font-size:26px;letter-spacing:-.06em}
