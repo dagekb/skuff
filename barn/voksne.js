@@ -12,7 +12,7 @@ const VOKSENVIS = {};
 VIS.voksne = sub => {
   if (!voksenAapen()) {
     if (!stykke) stykke = [6 + Math.floor(Math.random() * 4), 6 + Math.floor(Math.random() * 4)];
-    return `<section class="sluse"><span>${strek("laas", 54)}</span><h1>For voksne</h1><form id="sluse"><label for="sluse-inn">Hva er ${stykke[0]} × ${stykke[1]}?</label><input id="sluse-inn" class="felt stort" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off"><button class="knapp">Åpne</button></form><a class="pille" href="#hjem">Tilbake</a></section>`;
+    return `<section class="sluse"><span>${strek("valg", 54)}</span><h1>For voksne</h1><form id="sluse"><label for="sluse-inn">Hva er ${stykke[0]} × ${stykke[1]}?</label><input id="sluse-inn" class="felt stort" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off"><button class="knapp">Åpne</button></form><a class="pille" href="#hjem">Tilbake</a></section>`;
   }
   voksenTil = Date.now() + 5 * 60000;
   const s = VOKSENDELER.some(x => x[0] === sub) ? sub : "oversikt", venter = bestillinger().filter(b => b.status === "venter").length;

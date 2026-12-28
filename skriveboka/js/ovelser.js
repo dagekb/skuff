@@ -1,5 +1,8 @@
 // Øvelsene. Hver øvelse får oppgaven (o) og scenen (K) fra bok.js, og kaller K.ferdig() når barnet er i mål.
-const F = o => S.innst.store ? o.toUpperCase() : o;
+// Store bokstaver i de første kapitlene, små etterpå, hvis ikke en voksen har valgt noe annet. _stor settes når en økt begynner.
+let _stor = true;
+const kanSmaa = () => KAPITLER.some(k => !k.stor && k.id !== "tall" && ferdigeI(k) > (k.id === "smaa" ? 2 : 0));
+const F = o => S.innst.skrift === "store" || (S.innst.skrift === "auto" && _stor) ? o.toUpperCase() : o;
 const skrift = (t, em = 1) => HAND.svg(t, { em });
 const ORDSETT = new Set(ORDLISTE);
 const ROS = ["Bra!", "Kjempefint!", "Der satt den!", "Så flink du er!", "Helt riktig!", "Nydelig skrevet!", "Yes!", "Akkurat sånn!"];

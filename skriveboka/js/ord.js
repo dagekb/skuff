@@ -3,14 +3,13 @@
 // Hver linje er én leksjon: «id|tittel|ord bilde, ord bilde …». Id-en må aldri endres, for stjernene lagres på den.
 // Bildet er valgt så det ikke kan forveksles med et annet ord, og ordet kan alltid høres.
 const KAPITLER = [
-  { id: "bokstaver", navn: "Bokstavene", ikon: "Aa", farge: "#ffd23f", type: "bokstav", om: "Oppvarming. Se, spor og skriv hver bokstav.", merke: "blyant",
+  // Store bokstaver først (eieren 28. desember 2026: «man begynner med små bokstaver ALTFOR tidlig»). stor: ordene skrives med STORE bokstaver.
+  { id: "bokstaver", navn: "Store bokstaver", ikon: "A", farge: "#ffd23f", type: "bokstav", stor: true, om: "Her begynner vi. Se, spor og skriv hver bokstav.", merke: "blyant", forklar: "store",
     leksjoner: [
-      "b1|Runde bokstaver|c o a d g q", "b2|Rette bokstaver|i l t j f k", "b3|Bokstaver med haug|r n m h u y",
-      "b4|Mage, slange og skrå|b p e s v z", "b5|Æ, ø og å|æ ø å", "b6|Sjeldne gjester|w x q z",
       "b7|Store og rette|I L T E F H", "b8|Store og skrå|A V M N K Z", "b9|Store og runde|O C G S U J",
       "b10|Store med mage|D P B R Q", "b11|Store Æ, Ø og Å|Æ Ø Å", "b12|De siste store|W X Y"
     ] },
-  { id: "korte", navn: "Korte ord", ikon: "🐝", farge: "#ff8a3d", type: "ord", om: "Ord med to og tre bokstaver.", merke: "krabbe",
+  { id: "korte", navn: "Korte ord", ikon: "🐝", farge: "#ff8a3d", type: "ord", stor: true, om: "Ord med to og tre STORE bokstaver.", merke: "krabbe",
     leksjoner: [
       "k1|Is til kua|is 🍦, ku 🐄, bi 🐝, sol ☀️, bil 🚗, hus 🏠",
       "k2|Mus og ost|mus 🐭, rev 🦊, ost 🧀, bok 📖, tog 🚂, ape 🐒",
@@ -20,7 +19,7 @@ const KAPITLER = [
       "k6|Smått og godt|kam #kam, gul #gul, bur #bur, sel 🦭, sky ☁️, hav 🌊",
       "k7|Enda flere små|bro 🌉, ark 📄, arm 💪, lim #lim, mur 🧱, ild 🔥"
     ] },
-  { id: "lengre", navn: "Lengre ord", ikon: "🐘", farge: "#3bbf5c", type: "ord", om: "Fire, fem, seks bokstaver og mer.", merke: "skilpadde",
+  { id: "lengre", navn: "Lengre ord", ikon: "🐘", farge: "#3bbf5c", type: "ord", stor: true, om: "Fire, fem, seks STORE bokstaver og mer.", merke: "skilpadde",
     leksjoner: [
       "l1|På gården|hest 🐴, gris 🐷, hund 🐶, hane 🐓, due 🕊️, kost 🧹",
       "l2|Under vann|fisk 🐟, frosk 🐸, hval 🐋, reke 🦐, delfin 🐬, svane 🦢",
@@ -42,6 +41,21 @@ const KAPITLER = [
       "l18|Folk|bonde 👨‍🌾, lege 👩‍⚕️, politi 👮, heks 🧙‍♀️, baby 👶, detektiv 🕵️",
       "l19|Mer mat|popkorn 🍿, paprika 🫑, gulrot 🥕, agurk 🥒, bacon 🥓, hamburger 🍔"
     ] },
+  { id: "smaa", navn: "Små bokstaver", ikon: "a", farge: "#6cc5f5", type: "bokstav", om: "Nå lærer vi de små. De bor i bokstavhuset.", merke: "kraakebolle", forklar: "huset",
+    leksjoner: [
+      "b1|Runde bokstaver|c o a d g q", "b2|Rette bokstaver|i l t j f k", "b3|Bokstaver med haug|r n m h u y",
+      "b4|Mage, slange og skrå|b p e s v z", "b5|Æ, ø og å|æ ø å", "b6|Sjeldne gjester|w x q z"
+    ] },
+  // Kjente ord en gang til, nå med små bokstaver: først bare bokstaver fra stua, så fra loftet, så fra kjelleren.
+  { id: "smaaord", navn: "Ord med små bokstaver", ikon: "🦊", farge: "#a9d34f", type: "ord", om: "Ord du kjenner, med små bokstaver.", merke: "kulefisk",
+    leksjoner: [
+      "m1|Bare i stua|is 🍦, mus 🐭, rev 🦊, sau 🐑, ris 🍚, vei 🛣️",
+      "m2|Opp på loftet|sol ☀️, bil 🚗, hus 🏠, bok 📖, lue #lue, ild 🔥",
+      "m3|Ned i kjelleren|tog 🚂, ape 🐒, gul #gul, pil ➡️, sag 🪚, fly ✈️",
+      "m4|Dyr igjen|hest 🐴, gris 🐷, hund 🐶, fisk 🐟, ugle 🦉, tiger 🐯",
+      "m5|Mat igjen|eple 🍎, banan 🍌, melk 🥛, kake 🎂, tomat 🍅, potet 🥔",
+      "m6|Ting igjen|stol 🪑, lampe #lampe, bord #bord, saks ✂️, brev ✉️, robot 🤖"
+    ] },
   { id: "dobbel", navn: "Dobbel konsonant", ikon: "🐱", farge: "#ff4f7b", type: "ord", om: "Når lyden før er kort, skriver vi to like.", merke: "tvillingfisk", forklar: "dobbel",
     leksjoner: [
       "d1|Katt med hatt|katt 🐱, hatt 🎩, buss 🚌, egg 🥚, ball #ball, munn 👄",
@@ -58,7 +72,7 @@ const KAPITLER = [
   { id: "aeoeaa", navn: "Ord med æ, ø og å", ikon: "Å", farge: "#1fb5a8", type: "ord", om: "De tre siste bokstavene i alfabetet.", merke: "sjostjerne", forklar: "aeoeaa",
     leksjoner: [
       "a1|Øre og øye|øre 👂, øye 👁️, øks 🪓, dør 🚪, løk 🧅, brød 🍞",
-      "a2|Båt og bål|båt ⛵, bål #baal, lås 🔒, nål 🪡, måne 🌙, hånd ✋",
+      "a2|Båt og bål|båt ⛵, bål #baal, måne 🌙, nål 🪡, lås 🔒, hånd ✋",
       "a3|Søtt og godt|pære 🍐, blåbær 🫐, jordbær 🍓, kirsebær 🍒, smør 🧈, pølse 🌭",
       "a4|Store dyr|løve 🦁, bjørn 🐻, ørn 🦅, høne 🐔, påfugl 🦚, øgle 🦎",
       "a5|Farger|rød #roed, blå #blaa, grå #graa, grønn #groenn, rosa #rosa, lilla #lilla",

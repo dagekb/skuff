@@ -15,6 +15,8 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   og ikke i repoet.
 - Sidene har `<meta name="robots" content="noindex">` så de ikke dukker opp i søkemotorer. Behold det.
 - Skriv på norsk (bokmål).
+- **Ingen låser på innhold, noe sted** (eieren 28. desember 2026: «ALLE låser skal oppheves»): alle kapitler, ark, leksjoner, sanger og nivåer kan tas når som helst, og hengelåser
+  brukes ikke som pynt. Innlogging, pinkode, skjermlås og «For voksne» er noe annet og blir stående.
 
 ## Ønskelisten (onskeliste.skuff.no)
 - Ligger i `webhotell/onskeliste/` og kjører på webhotellet hos Domeneshop (PHP + MySQL), ikke på GitHub Pages.
@@ -641,8 +643,12 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - `node skolen/aapen-test.js` prøver alt dette (se toppen av filen).
 - Hele sidebredden brukes (eieren ba om det 28. desember 2026: «bruk hele sidens bredde»). `#app` og toppen har ingen største bredde, bare luft på sidene (`--sm`). Lister og kort får flere spalter,
   og bare selve teksten har en største linjelengde. I øktene står tegningen til venstre og svaret til høyre fra 1100 px. Kartet er fem planeter bortover fra 1000 px. Reglene ligger nederst i `css/stil.css`.
-- Temalisten (`planet()` i `js/sider.js`): kapitlene er fargede felt med store fliser i `lek`. I `toff` og `ren` er de nummererte linjer med overskriften til venstre (eieren samme dag: «litt tett og monotont», og
-  «for de eldre barna må det være en mindre barnslig design»). `toff` har derfor ikke planetnavn, romord eller emojier i fag og meny.
+- Temalisten (`planet()` i `js/sider.js`): kapitlene er fargede felt med store fliser i `lek`. I `toff` og `ren` er hvert kapittel et kort med
+  sin egen farge (`--kc` m.fl. i `css/stil.css`), nummer, beskrivelse og temaene som fliser, og kortene fyller bredden etter hvor mange temaer de har (eieren 28. desember 2026: «litt tett og monotont», «det ble veldig
+  kollisjon og monotont» om linjene som var der før, og «for de eldre barna må det være en mindre barnslig design»). `toff` har derfor ikke planetnavn, romord eller emojier i fag og meny.
+- **Ingenting er låst** (eieren samme dag: «Alt skal være åpent til å kunne tas når som helst»): alle trinn, temaer, grader og prøver kan tas i den rekkefølgen man vil. Ikke legg inn låser igjen.
+- Vanskelighetsgradene (samme dag: «Er ser ikkje at noe endrer seg når eg velger»): temaene er de samme, men oppgavene blir vanskeligere. Knappene har en kort forklaring (`kort` i `GRADER`), flisene sier hvilken grad
+  de gjelder («Ekspert: 0 av 10»), og `eksempel()` i `js/sider.js` viser en ekte oppgave fra graden man velger, både over kapitlene (`toff` og `ren`) og i boksen for hvert tema.
 - Forsiden deler `js/app.js` med øvingsdelen: samme fremgang, navn og utseende. Er ingen elev registrert, følger utseendet trinnet man ser på.
   Sidene i `ov/` og `bok/` bruker filene i `skolen/` med `../` foran (`FAGROT`). Filversjonene (`?v=`) skal være like i alle tre: `lag-indeks.js` og `bok/lag-liste.js` retter
   dem ut fra `ov/index.html`.
@@ -694,17 +700,17 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   Øk `?v=` i `ov/index.html` ved endringer i `js/` og `css/`.
 - **Gjennomgang av temaene** (eieren ba om det 28. desember 2026: «både som tekste, og som animasjon»): først matte på førskolen, alle de 29 temaene. `#laer/<id>` er filmen og `#laer/<id>/les` teksten med bilder.
   `js/gang.js` er sidene og avspilleren, `css/gang.css` stilen, `gang/scene.js` figurene og bakgrunnene (`SC`), og `gang/<fag>-<trinn>.js` innholdet: `gang(id, { film: [scener], les: {inn, del, husk, ord, gjor} })`. En scene er
-  `{ f, t, les, s, valg … }` på 960 x 540, og hver film har ett spørsmål. Nytt trinn: legg filene i `GANGFILER`. Øk `GANGV` når noe i `gang/` endres. Filmen starter aldri av seg selv, og stemmen er bare med når man velger den.
+  `{ f, t, les, s, valg … }` på 960 x 540, og hver film har ett spørsmål. Nytt trinn: legg filene i `GANGFILER`. Øk `GANGV` når noe i `gang/` endres.
+  Tall og bokstaver som skrives, må ha én bane per strek (`strekene()`), ellers tegnes alle strekene samtidig. Filmen starter aldri av seg selv, og stemmen er bare med når man velger den.
   Sett film lagres som `p[id].g = 1`. Prøv med `node skolen/gang/test.js <adresse> [--bilder <mappe>] [id …]` (alle scenene) og `node skolen/gang/spiller-test.js <adresse>` (avspilleren). Se alltid på bildene av nye scener.
 - Utseendet følger trinnet ELEVEN går på (`klasse()`), men aldri yngre enn trinnet man ser på (`visT` i `app.js`: går eleven på 2. trinn og åpner 9., er siden voksen) (eieren: «En 13-åring vil ikkje like det samme designet»): `lek` 0–4
-  (`css/stil.css`, verdensrommet), `toff` 5–7 (kontrollrom) og `ren` 8–VG3 (`css/alder.css`; voksent, uten figurer, konfetti, romvesener og synlige mynter,
-  og alt er åpent). `data-stil` settes på `<html>`, ordene som skiller stilene, står i `STILER` i `app.js` (`O("prove")`), og farger er variabler.
+  (`css/stil.css`, verdensrommet), `toff` 5–7 (kontrollrom) og `ren` 8–VG3 (`css/alder.css`; voksent, uten figurer, konfetti, romvesener og synlige mynter). `data-stil` settes på `<html>`, ordene som skiller stilene, står i `STILER` i `app.js` (`O("prove")`), og farger er variabler.
   Kan velges for hånd i Innstillinger (`S.innst.stil`). Prøv alltid nye sider i alle tre, i lyst og mørkt tema.
 - Fremgang i localStorage `skuff-stjernereisen-v1`: `p[id]` = { o: {"1": 10, "2": 4} riktige per grad, r, f, m rekord i hurtigtrening, h
   «–,boks,sist,neste» repetisjon, s stjerner fra før det ble fem grader (skrives aldri lenger, men grad 1 til s regnes som gjort) }.
-  `prover["matte-5:2"]` er bestått prøve på en grad (åpner neste grad for alt), `mestre["matte-5"]` er grad 3 (Planetmester), og `aapnet[fag]` er
-  høyeste åpnede trinn, som aldri går ned. Tall må bare øke, så `synk.js` kan flette; det som kan gå ned, lagres som tekst. `S.start` må
-  alltid være tre tall. Neste trinn åpner når 60 % av grad 1–3 er gjort, eller med prøven på grad 3.
+  `prover["matte-5:2"]` er bestått prøve på en grad, `mestre["matte-5"]` er grad 3 (Planetmester), og `aapnet[fag]` er
+  fra da trinnene var låst, og brukes ikke. Tall må bare øke, så `synk.js` kan flette; det som kan gå ned, lagres som tekst. `S.start` må
+  alltid være tre tall.
 - Mynter fra `SKATT` med kilden `stjernereisen`: høyst 40 per dag for enkeltsvar, 5–9 per ferdig oppdrag og litt for prøvene.
 - På «For voksne»/«Innstillinger» skriver feltene til `S.innst`, aldri til en kopi: `lesS()` lager et nytt `S` ved hver lagring.
 - Engelsk står i `{en:…}` og leses med engelsk stemme (`SI()`). Alt med `lyd` må kunne løses uten stemme (`lydtekst`).
@@ -799,13 +805,18 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - Barnet skriver for hånd med finger eller Apple Pencil, og siden leser det (eieren ba om det 22. desember 2026). Kapitlene går fra
   bokstaver og korte ord til setninger, tall og klokka. I tillegg finnes Skriv selv (brev, lister, historie) og en tavle.
 - `js/handskrift.js` (`HAND`) er selvstendig og brukes også av Stjernereisen: ikke endre `TEGN`, `vis`, `spor`, `felt` eller `les`.
-  `HAND.TEGN` er malene (streker, rekkefølge). Endres de, må gjenkjenningen måles på nytt. Den er målt på forvrengte og
+  `HAND.TEGN` er malene (streker, rekkefølge). Tallet 1 er én strek rett ned uten hake, her, i øvingen, i filmene og i bøkene (eieren 28. desember 2026), men en 1 med hake godtas fortsatt når barnet skriver. Endres de, må gjenkjenningen måles på nytt. Den er målt på forvrengte og
   egne varianter og på voksen håndskrift, ikke på barneskrift. Sammenhengende skrift kan ikke leses.
 - Klassiske skript i denne rekkefølgen: `handskrift.js`, `bilder.js`, `ord.js` (kapitler, ord og setninger), `figur.js` (Krusedull og
   klistremerker), `tilstand.js` (lagring), `tale.js`, `tastatur.js`, `ovelser.js` (`OVELSER`, én funksjon per type), `bok.js` (kart, økter,
   voksensiden), `skriv.js` (tavle og Skriv selv, starter siden). `/barn/synk.js` lastes sist. Øk `?v=` ved endringer, også i
   `skolen/ov/index.html` når `handskrift.js` endres.
 - Arkene i `KAPITLER` har faste id-er: endres de, mistes stjernene.
+- Store bokstaver først (eieren 28. desember 2026: «man begynner med små bokstaver ALTFOR tidlig»): kapitlene med `stor: true` (Store bokstaver, Korte ord, Lengre ord) skriver ordene med STORE
+  bokstaver, og de små kommer i kapittel 4. `F()` i `ovelser.js` velger ut fra `_stor`, som settes når en økt begynner. En voksen kan velge bare store eller bare små (`innst.skrift`: `auto`, `store`, `smaa`),
+  og hvor «Fortsett» går (`innst.fra`).
+- Alle strekene må være med (samme dag: «liten i godkjennes uten prikken over»): `vurder()` gir `mangler` når bokstaven er begynt på, men ikke ferdig. Det som er skrevet, blir stående, streken som mangler, blinker
+  svakt, og det teller ikke som feil. Gjelder også setninger og håndskriften i Skolen. På E, F, Æ og 5 telles armene (`harArmer()`), for med korte armer ligner en hel E for mye på en med to (eieren samme dag). `HALVE` er halve utgaver av andre skrivemåter. Endres dette, må det måles at hele bokstaver fortsatt godkjennes, og at uferdige ikke gjør det.
 - Lagring i localStorage: `skuff-skrivebok-v1` (fremgang og valg, synkes), `skuff-skrivebok-mine-v1` (navn, egne ord og øvingen på dem) og
   `skuff-skrivebok-verk-v1` (tekstene fra Skriv selv). De to siste skal aldri synkes, for siden lover at navn og egne ord bare
   ligger på enheten. Valg som er tall (`vinkel`, `fart`), lagres som tekst fordi synken velger det høyeste tallet.
@@ -858,8 +869,7 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 ## Pianoboka (skuff.no/pianoboka/)
 - Pianokurs for barn, fra første tone til enkle klassiske stykker. Lagt ut 21. desember 2026 og bygd ut 22. desember 2026 (eieren: «Pianoboka må ha
   masse mere leksjoner. Iværtfall 10 ganger så mange»): 20 kapitler, 287 leksjoner og 150 sangoppslag. Hver leksjon har animerte steg, så øvelse,
-  så stjerner og et eget klistremerke. Kapittelprøven («Kan jeg dette?») har ingen forklaring og er alltid åpen, og to stjerner på den åpner neste
-  kapittel.
+  så stjerner og et eget klistremerke. Kapittelprøven («Kan jeg dette?») har ingen forklaring. Ingenting er låst.
 - Klassiske skript med felles globale navn, i denne rekkefølgen (etter `/barn/skatt.js`): `musikk.js` (`MUSIKK`, `PIANO`, `TALE`), `sanger.js` (`SANGER`),
   `tegn.js` (`TEGN`: figurer, hender, klistremerker), `klaver.js` (`KLAVER`), `noteark.js` (`ARK`), `lytt.js` (`LYTT`, mikrofonen),
   `ovelser.js` (`OVELSE`: spill, takt og rytme), `leker.js` (de andre øvelsene), `scener.js` (`SCENER`, animasjonene), `bok.js`/`bok2.js`/`bok3.js`
@@ -878,10 +888,10 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - Lytting: enkelttoner og to toner høres godt, akkorder bare omtrent. Bare tonenavnet sjekkes, ikke oktaven. «Jeg spilte det på ekte piano»
   finnes alltid. Lyden lagres eller sendes aldri.
 - Lagring i localStorage `skuff-pianobok-v1`: `p[id]` stjerner, `med`, `prem` og `dipl` per kapittel, `sanger`, `rekord`, `tid[dato][enhet]`
-  sekunder øvd, `egne` melodier, `innst`, `all` (alt låst opp). `md`, `rw` og `dd` er fra den gamle siden og leses fortsatt. Tall skal bare øke;
+  sekunder øvd, `egne` melodier, `innst`. `md`, `rw` og `dd` er fra den gamle siden og leses fortsatt. Tall skal bare øke;
   innstillinger som er tall, lagres som tekst fordi synken velger det høyeste tallet. Nullstilling setter `nullstilt`.
 - Mynter (`SKATT`, kilde `piano`): 3 per ny stjerne, med nøkkelen `<id>:<stjerne>`.
-- «For voksne» (bak et regnestykke): premier per kapittel, øvelogg, råd, og «Lås opp alt».
+- «For voksne» (bak et regnestykke): premier per kapittel, øvelogg og råd.
 
 ## Spill 18+ (skuff.no/spill/18-pluss/)
 - Drikkeleker for voksne, med egen portal. Lenkes fra forsiden av skuff.no, men aldri fra barneportalen `/spill/`.

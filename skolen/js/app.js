@@ -14,8 +14,8 @@
                s: stjerner fra før det ble fem grader (1–3). Grad 1 til s regnes som fullført. Skrives aldri lenger
                r: riktige, f: feil i alt, m: rekord i hurtigtrening, h: "–,boks,sist,neste" (repetisjon) }
      mestre["matte-5"] = dagen man ble Planetmester (bestått prøve på grad 3)
-     prover["matte-5:2"] = dagen prøven på grad 2 ble bestått (åpner grad 3 for alt)
-     aapnet["matte"] = høyeste trinn som er åpnet. Det stenges aldri igjen, også om planen får flere ferdigheter
+     prover["matte-5:2"] = dagen prøven på grad 2 ble bestått
+     aapnet["matte"] er fra da trinnene var låst, og brukes ikke lenger
    ============================================================ */
 const NOKKEL = "skuff-stjernereisen-v1";
 const $ = s => document.querySelector(s), app = $("#app");
@@ -94,27 +94,19 @@ function omr(fag, t) {
   for (const f of l) { av += per(f); if (!S.p[f.id]) continue; for (let i = 1; i <= 5; i++) { const n = riktige(f, i); g[i] += n; if (n >= per(f)) stj++; } }
   const sum = g.reduce((a, b) => a + b, 0); return { l, g, av, sum, alt: av * 5, andel: av ? sum / (av * 5) : 0, kjerne: av ? (g[1] + g[2] + g[3]) / (av * 3) : 1, stj };
 }
-// Et trinn åpner seg når 60 % av grad 1–3 på trinnet før er gjort, eller når man er Planetmester der. I den rene stilen er alt åpent.
-function apen(fag, t) {
-  if (S.innst.apent || STIL === "ren" || t <= startTrinn(fag) + 1 || t <= (S.aapnet[fag] || 0)) return true;
-  let vei = false; for (let i = t - 1; i > startTrinn(fag); i--) if (omraade(fag, i).length) { vei = true; if (!mester(fag, i) && omr(fag, i).kjerne < .6) return false; }
-  if (!vei) return false;   // faget begynner lenger oppe (fysikk, kjemi og biologi på VG2): ikke åpent for de yngre
-  S.aapnet[fag] = Math.max(S.aapnet[fag] || 0, t); return true;
-}
-// En grad er åpen når den forrige er gjort, eller når prøven på den forrige er bestått
-const gradApen = (f, g) => g === 1 || S.innst.apent || STIL === "ren" || klart(f, g - 1) || klart(f, g) || riktige(f, g) > 0 || bestaatt(f.fag, f.trinn, g - 1);
+// Ingenting på Skolen er låst (eieren 28. desember 2026: «Alt skal være åpent til å kunne tas når som helst»). Alle trinn, temaer, grader og prøver kan tas i den rekkefølgen man vil
 const ferdigGrad = (fag, t, g) => { const o = omr(fag, t); return o.av > 0 && o.g[g] >= o.av; };
 // Graden man er på: den laveste som ikke er ferdig
 const herGrad = (fag, t) => { const o = omr(fag, t); for (let g = 1; g <= 5; g++) if (o.g[g] < o.av && !bestaatt(fag, t, g)) return g; for (let g = 1; g <= 5; g++) if (o.g[g] < o.av) return g; return 5; };
 // Fagene eleven har nå. Fysikk vises ikke for en seksåring, men er alltid å finne under trinnet sitt, og blir med når man har begynt på det
 const fagHer = f => !!omraade(f, klasse()).length && !(f === "natur" && klasse() > 11) || !klasse() && !!omraade(f, 1).length || S.startx[f] !== undefined || Object.keys(S.p).some(id => FERD[id] && FERD[id].fag === f);
 const mineFag = () => FAGLISTE.filter(f => FAGLISTE.indexOf(f) < 3 ? omraadeFinnes(f) : omraadeFinnes(f) && fagHer(f)), omraadeFinnes = f => FERDIGHETER.some(x => x.fag === f);
-// Trinnet man er på i faget nå: det første åpne der grad 1–3 ikke er ferdig
-function her(fag) { for (let t = startTrinn(fag); t < 14; t++) if (omraade(fag, t).length && apen(fag, t) && !mester(fag, t) && omr(fag, t).kjerne < 1) return t; for (let t = 13; t >= 0; t--) if (omraade(fag, t).length && apen(fag, t)) return t; return 0; }
+// Trinnet man er på i faget nå: det første der grad 1–3 ikke er ferdig
+function her(fag) { for (let t = startTrinn(fag); t < 14; t++) if (omraade(fag, t).length && !mester(fag, t) && omr(fag, t).kjerne < 1) return t; for (let t = 13; t >= 0; t--) if (omraade(fag, t).length) return t; return 0; }
 // Neste oppdrag i faget på trinnet: laveste grad først, i planens rekkefølge. Ett man er i gang med, går foran de andre på samme grad
 function nesteOppdrag(fag, t, utenom = []) {
   const l = omraade(fag, t).filter(f => !utenom.includes(f.id)); const g0 = herGrad(fag, t);
-  for (const g of [g0, 1, 2, 3, 4, 5]) { const k = l.filter(f => !klart(f, g) && gradApen(f, g)); if (k.length) return { f: k.find(f => riktige(f, g) > 0) || k[0], g }; }
+  for (const g of [g0, 1, 2, 3, 4, 5]) { const k = l.filter(f => !klart(f, g)); if (k.length) return { f: k.find(f => riktige(f, g) > 0) || k[0], g }; }
   return null;
 }
 
@@ -130,13 +122,6 @@ const dagsmaal = () => +(S.innst.maal || 10);
 function mynter(n, nokkel) { try { return SKATT.gi(n, "stjernereisen", nokkel); } catch (e) { return 0; } }
 // En mynt per riktige svar på første forsøk, men høyst 40 om dagen herfra.
 function mynterFor() { const k = "sr-mynt-" + DAG(); let n = 0; try { n = +localStorage.getItem(k) || 0; if (n >= 40) return; for (const x of Object.keys(localStorage)) if (x.startsWith("sr-mynt-") && x !== k) localStorage.removeItem(x); localStorage.setItem(k, n + 1); } catch (e) {} mynter(1); }
-
-// Før det ble fem grader, var et trinn ferdig med én stjerne på 60 % av ferdighetene. Det som var åpent da, skal fortsatt være åpent.
-const FOR = { lesing: [12, 16, 15, 11, 12, 8, 7, 7, 6, 7, 8, 13, 7, 10], skriving: [12, 14, 19, 17, 13, 9, 10, 9, 9, 8, 7, 7, 7, 8], matte: [14, 15, 14, 19, 19, 17, 15, 16, 15, 16, 15, 37, 43, 34] };
-function flyttGammelt() {
-  const gamle = Object.keys(S.p).filter(id => S.p[id].s > 0 && FERD[id]); if (!gamle.length) return;
-  for (const fag in FOR) for (let t = startTrinn(fag); t < 13; t++) { const n = gamle.filter(id => FERD[id].fag === fag && FERD[id].trinn === t).length; if (n >= FOR[fag][t] * .6 || S.mestre[fag + "-" + t]) S.aapnet[fag] = Math.max(S.aapnet[fag] || 0, t + 1); else break; }
-}
 
 /* ---------- Boksen ---------- */
 const lesNaa = () => STEMME.paa();   // Leser siden av seg selv? Bryteren for stemmen er felles for hele skuff.no (/stemme.js).
@@ -165,7 +150,7 @@ function rute() {
 function rotluft() { const d = document.createElement("div"); d.style.cssText = "position:absolute;visibility:hidden;font-size:100px"; d.innerHTML = MT("\\sqrt{25}"); document.body.append(d); const r = d.querySelector("msqrt"), n = r && r.querySelector("mn"); if (n) { const x = (r.getBoundingClientRect().right - n.getBoundingClientRect().right) / 100; if (x > .15 && x < 1) document.documentElement.style.setProperty("--rotluft", (.05 - x).toFixed(3) + "em"); } d.remove(); }
 if (document.fonts && document.fonts.load) document.fonts.load('20px "Skuff Matte"').then(rotluft, rotluft);
 const MENY = () => STIL !== "lek" ? [["", LINJE('<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>'), "Hjem"], ["fremgang", LINJE('<path d="M4 20V4M4 20h16M8 16l4-5 3 3 5-7"/>'), "Fremgang"], ["tekster", LINJE('<path d="M4 20l1-4L16 5l3 3L8 19zM13 8l3 3"/>'), "Tekstene"], ["voksen", LINJE('<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>'), STIL === "ren" ? "Innstillinger" : "Voksne"]]
-  : [["", "🪐", "Kart"], ["mannskap", "👾", "Mannskap"], ["rakett", "🚀", "Raketten"], ["tekster", "📓", "Tekstene"], ["voksen", "🔒", "Voksne"]];
+  : [["", "🪐", "Kart"], ["mannskap", "👾", "Mannskap"], ["rakett", "🚀", "Raketten"], ["tekster", "📓", "Tekstene"], ["voksen", "⚙️", "Voksne"]];
 function tegnMeny() { const b = $(".bunn"); if (b) b.innerHTML = MENY().map(([f, i, n]) => `<a href="#${f}" data-f="${f}"><span aria-hidden="true">${i}</span>${n}</a>`).join(""); const h = $(".topp .hjem"); if (h) { h.href = "../"; h.textContent = "← Skolen"; } }
 function toppen() {
   $("#t-stj").innerHTML = STJERNE(true, 20) + " " + alleStjerner(); $("#t-rad").innerHTML = "🔥 " + dagerPaaRad(); $("#t-rad").hidden = !dagerPaaRad(); $("#t-mynt").hidden = STIL === "ren";

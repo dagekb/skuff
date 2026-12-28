@@ -72,7 +72,6 @@ svg.bilde{width:1.15em;height:1.15em;vertical-align:-.15em}
 .oy .nr{flex:none;min-width:66px;height:66px;padding:0 6px;border-radius:22px;border:3px solid var(--line);background:var(--c);display:grid;place-items:center;font-size:28px;font-weight:800;color:#1d1a2f;white-space:nowrap}
 .oy .ot{flex:1;display:grid;gap:2px}.oy b{font-size:21px;font-weight:800;line-height:1.15}.oy small{font-size:15px;color:var(--soft);line-height:1.25}
 .maaler{display:block;height:13px;border:2.5px solid var(--line);border-radius:9px;background:var(--off);overflow:hidden;margin:3px 0}.maaler i{display:block;height:100%;background:var(--c)}
-.oy.laast .nr,.oy.laast .mb{filter:grayscale(1);opacity:.55}.oy.laast b{color:var(--soft)}
 .oy.her{outline:5px solid var(--gul);outline-offset:3px}
 .mb{flex:none;display:grid;justify-items:center;width:84px;text-align:center}.mb svg{width:100%;height:auto;display:block}.mb.liten{width:54px}.mb small{font-size:14px;font-weight:700;line-height:1.15}
 .mb.skjult svg{filter:brightness(0);opacity:.22}:root[data-tema="mork"] .mb.skjult svg{filter:brightness(0) invert(1);opacity:.25}
@@ -84,7 +83,7 @@ svg.bilde{width:1.15em;height:1.15em;vertical-align:-.15em}
 .ark{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:14px;margin-top:20px}
 .arkk{display:grid;justify-items:center;align-content:space-between;gap:8px;min-height:142px;padding:12px 8px;border:3px solid var(--line);border-radius:22px;background:var(--card);box-shadow:0 5px 0 var(--line);line-height:1.15}
 .arkk .smak{font-size:33px;min-height:46px;display:flex;align-items:center;gap:4px}.arkk b{font-size:18px;font-weight:700}
-.arkk .hs{font-size:42px}.arkk.laast{opacity:.62;box-shadow:none}.arkk.neste{outline:5px solid var(--gul);outline-offset:2px;animation:puls 2.2s ease-in-out infinite}
+.arkk .hs{font-size:42px}.arkk.neste{outline:5px solid var(--gul);outline-offset:2px;animation:puls 2.2s ease-in-out infinite}
 .abc{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 .abc .par{display:grid;grid-auto-flow:column;gap:4px;padding:4px;border:3px solid var(--line);border-radius:18px;background:var(--card);align-items:center}
 .abc button{border:0;background:none;min-width:48px;height:66px;font-size:34px;border-radius:12px;padding:0 6px;display:grid;place-items:center}.abc button:hover{background:var(--off)}

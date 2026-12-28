@@ -126,7 +126,7 @@ function haandfelt(el, ord, hemmelig, api, skill = !hemmelig) {
   const h = HAND.felt(el, { ord, hemmelig, storliten: skill ? "skill" : "likt", ved: (t, x) => { r = x; api.endret(); }, ferdig: x => { r = x; api.endret(); if (x.riktig && !sendt) { sendt = true; setTimeout(() => el.isConnected && api.svar(), 350); } } });
   return {
     klar: () => !!r && r.perTegn.some(x => x.lest), tast(k) { if (/^[a-zæøå0-9]$/i.test(k)) h.skriv(k); else if (k === "Backspace") h.slett(); },
-    sjekk() { if (h.ruter.some(q => q.streker.length && !q.status)) h.sjekk(); r = h.resultat(); const hjelp = r.perTegn.some(x => x.forsok > 2); if (r.riktig) return { ok: true, hjelp, gitt: ord }; const feil = r.perTegn.filter(x => x.lest && !x.riktig).length; return { ok: false, nesten: true, gitt: r.tekst, melding: /^\d+$/.test(ord) ? (feil ? "Ett av tallene er ikke riktig ennå. Skriv det en gang til." : "Skriv ett tall i hver rute.") : feil ? "Én av bokstavene er ikke riktig ennå. Skriv den en gang til." : "Skriv én bokstav i hver rute." }; },
+    sjekk() { if (h.ruter.some(q => q.streker.length && !q.status)) h.sjekk(); r = h.resultat(); const hjelp = r.perTegn.some(x => x.forsok > 2); if (r.riktig) return { ok: true, hjelp, gitt: ord }; const feil = r.perTegn.filter(x => x.lest && !x.riktig).length, uferdig = r.perTegn.find(x => x.mangler); return { ok: false, nesten: true, gitt: r.tekst, melding: uferdig ? uferdig.mangler : /^\d+$/.test(ord) ? (feil ? "Ett av tallene er ikke riktig ennå. Skriv det en gang til." : "Skriv ett tall i hver rute.") : feil ? "Én av bokstavene er ikke riktig ennå. Skriv den en gang til." : "Skriv én bokstav i hver rute." }; },
     laas() { h.slutt(); }
   };
 }

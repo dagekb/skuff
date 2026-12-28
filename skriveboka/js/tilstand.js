@@ -4,12 +4,14 @@
 const NOKKEL = "skuff-skrivebok-v1", MINE = "skuff-skrivebok-mine-v1";
 const STANDARD = () => ({
   v: 1, nullstilt: 0, navn: "", egne: "", ord: {}, bokst: {}, okter: {}, ant: 0, riktige: 0, merker: {}, diplom: {}, dager: [], forklart: {}, niva: 1,
+  // skrift: "auto" (store bokstaver først, så små), "smaa" eller "store". fra: hvor «Fortsett» går, "auto" (der barnet var) eller et kapittel.
   // penn: skriv med penn/finger (ellers tastatur). likt: store og små bokstaver teller likt. vinkel: hvor skrått arket ligger.
-  innst: { streng: "vanlig", likt: false, store: false, venstre: false, vinkel: "0", lyd: true, fart: "0.9", start: "korte", alt: false, penn: true, tast: "abc" }
+  innst: { streng: "vanlig", likt: false, skrift: "auto", venstre: false, vinkel: "0", lyd: true, fart: "0.9", fra: "auto", penn: true, tast: "abc" }
 });
 function lesS() {
   const d = STANDARD(), obj = x => !!x && typeof x === "object" && !Array.isArray(x), m = les(MINE, null), l = les(NOKKEL, null);
   if (obj(l)) for (const k in d) if (k !== "v" && k !== "navn" && k !== "egne" && typeof l[k] === typeof d[k] && Array.isArray(l[k]) === Array.isArray(d[k]) && l[k] !== null) { if (k !== "innst") d[k] = l[k]; else for (const i in d.innst) if (typeof l.innst[i] === typeof d.innst[i]) d.innst[i] = l.innst[i]; }
+  if (obj(l) && obj(l.innst) && l.innst.store === true && l.innst.skrift === undefined) d.innst.skrift = "store"; // valgt før det ble tre valg
   if (obj(m)) { if (typeof m.navn === "string") d.navn = m.navn; if (typeof m.egne === "string") d.egne = m.egne; if (obj(m.ord)) d.ord = { ...d.ord, ...m.ord }; }
   return d;
 }

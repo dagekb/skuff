@@ -63,7 +63,6 @@ textarea.stor{font-size:19px;font-weight:600}
 .stopp::before{content:"";position:absolute;top:100%;left:50%;width:6px;height:6px;border-radius:50%;background:#ffffff80;box-shadow:0 -14px 0 #ffffff50}
 .stopp .planet{filter:drop-shadow(0 6px 14px #0007);transition:transform .2s}
 .stopp:hover .planet{transform:scale(1.05)}
-.stopp .planet.laast{filter:grayscale(.85) brightness(.6)}
 .stopp.her .planet{filter:drop-shadow(0 0 18px #ffe9a8)}
 .skilt{margin-top:-10px;padding:4px 14px 7px;border-radius:calc(14px*var(--rk));background:#1d1a2fe6;border:2px solid #ffffff40;text-align:center;line-height:1.2;z-index:1}
 .skilt b{display:block;font-size:17px}.skilt small{font-size:14px;color:#d9d2f3}
@@ -97,7 +96,6 @@ textarea.stor{font-size:19px;font-weight:600}
 .mesterk{display:flex;gap:16px;align-items:center;margin-top:20px;border-color:#ffc83d}.mesterk .vesen{flex:none}
 .vesen.skygge{filter:brightness(0) opacity(.35)}
 :root[data-tema="mork"] .vesen.skygge{filter:brightness(0) invert(1) opacity(.25)}
-.laast p{margin:4px 0 0;font-size:16px}
 
 /* Bokser */
 dialog{width:min(94vw,480px);max-height:90dvh;border:var(--bk) solid var(--kant);border-radius:calc(24px*var(--rk));background:var(--kort);color:var(--ink);padding:18px;overflow:auto}
@@ -395,18 +393,36 @@ mus-spill{display:block;max-width:560px;margin:0 auto;width:100%}.mnoter,.mklave
 [data-stil=lek] .kap .fn{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%}[data-stil=lek] .kap .fn b{padding:0;font-size:19px;line-height:1.2}[data-stil=lek] .kap .fp{margin:0}[data-stil=lek] .kap .fp>i{display:none}[data-stil=lek] .kap .fp small{white-space:normal;font-size:15px}
 .fkfilm{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;text-decoration:none;font-weight:var(--fet);color:var(--ink)}.fkfilm i{font-style:normal;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--gul);color:var(--gult);font-size:12px;line-height:1}
 [data-stil=lek] .fkfilm{margin-top:10px;border-radius:99px;background:var(--kort);box-shadow:0 3px 0 #0000002e}.fkfilm.sett i{background:var(--ok);color:#fff}
-/* De eldre: overskriften til venstre og temaene som nummererte linjer til høyre */
+/* De eldre: hvert kapittel er sitt eget kort med egen farge, så bredt som antall temaer tilsier. Temaene er flater med luft imellom, aldri linjer på bakgrunnen */
 .kaph>i{font-style:normal}
-:root:not([data-stil=lek]) .kaps{display:block}
-:root:not([data-stil=lek]) .kap{padding:26px 0;border-top:1px solid var(--slor2)}
-:root:not([data-stil=lek]) .kaph{display:flex;gap:14px;align-items:baseline;margin-bottom:12px}:root:not([data-stil=lek]) .kaph h2{margin:0;font-size:22px;line-height:1.2}:root:not([data-stil=lek]) .kaph p{margin:6px 0 0;font-size:16px}
-:root:not([data-stil=lek]) .kaph>i{min-width:1.1em;font-size:22px;line-height:1.2;font-weight:var(--fet);color:var(--fk1,var(--paas))}
-:root:not([data-stil=lek]) .kap .ferd{grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:0 clamp(18px,2.4vw,40px)}
-:root:not([data-stil=lek]) .kap .fk{min-height:66px;padding:10px 4px;gap:14px;border:0;border-bottom:1px solid var(--slor2);border-radius:0;background:none;box-shadow:none;color:var(--paa)}:root:not([data-stil=lek]) .kap .fk:active{transform:none}
-@media (hover:hover){:root:not([data-stil=lek]) .kap .fk:hover{background:var(--slor)}:root:not([data-stil=lek]) .kap .fk:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}}
-.fnr{flex:none;width:40px;font-variant-numeric:tabular-nums;font-size:16px;font-weight:600;color:var(--paas)}.fk.klart .fnr{color:var(--fk1,var(--ok));font-weight:800;font-size:19px}
-:root:not([data-stil=lek]) .kap .fp{margin-top:4px}:root:not([data-stil=lek]) .kap .fp>i{max-width:120px;height:5px;background:linear-gradient(90deg,var(--fk1,var(--f)) calc(var(--a)*100%),var(--slor2) 0)}:root:not([data-stil=lek]) .kap .fp small{color:var(--paas)}
-@media (min-width:1000px){:root:not([data-stil=lek]) .kap{display:grid;grid-template-columns:minmax(220px,24%) minmax(0,1fr);gap:10px clamp(28px,4vw,72px);padding:32px 0}:root:not([data-stil=lek]) .kap .ferd{border-top:0;margin-top:-10px}}
+:root:not([data-stil=lek]) .kaps{gap:clamp(14px,1.5vw,24px)}
+:root:not([data-stil=lek]) .kap{flex:var(--n) 1 min(100%,calc(var(--n)*170px + 60px));min-width:0;display:flex;flex-direction:column;overflow:hidden;border:var(--bk) solid var(--kant);border-radius:calc(22px*var(--rk));background:var(--kort);color:var(--ink);box-shadow:var(--sk5)}
+:root:not([data-stil=lek]) .kaph{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center;margin:0;padding:18px 20px;background:var(--kh);color:var(--kt)}
+:root:not([data-stil=lek]) .kaph h2{margin:0;font-size:23px;line-height:1.2;color:inherit}:root:not([data-stil=lek]) .kaph p{margin:4px 0 0;font-size:16px;line-height:1.4;color:inherit}
+:root:not([data-stil=lek]) .kaph>i{align-self:start;display:grid;place-items:center;width:52px;height:52px;border-radius:calc(20px*var(--rk));font-size:27px;line-height:1;font-weight:var(--fet);background:var(--kn);color:var(--knt)}
+.kapf{grid-column:1/-1;display:flex;gap:5px;margin-top:10px}.kapf i{flex:1;max-width:90px;height:6px;border-radius:2px;background:linear-gradient(90deg,var(--ks) calc(var(--a)*100%),var(--kb) 0)}
+:root:not([data-stil=lek]) .kap .ferd{flex:1;display:flex;flex-wrap:wrap;align-content:flex-start;gap:10px;margin:0;padding:14px}:root:not([data-stil=lek]) .kap .fkb{flex:1 1 min(100%,170px)}:root:not([data-stil=lek]) .kap .fkb:first-child:nth-last-child(4),:root:not([data-stil=lek]) .kap .fkb:first-child:nth-last-child(4)~.fkb{flex-basis:max(128px,22%)}:root:not([data-stil=lek]) .kap .fkb:first-child:nth-last-child(5),:root:not([data-stil=lek]) .kap .fkb:first-child:nth-last-child(5)~.fkb{flex-basis:max(150px,30%)}
+:root:not([data-stil=lek]) .kap .fk{flex-direction:column;align-items:stretch;min-height:112px;padding:12px 14px 14px;gap:8px;border:1px solid transparent;border-radius:calc(18px*var(--rk));background:var(--felt);box-shadow:none;color:var(--ink)}:root:not([data-stil=lek]) .kap .fk:active{transform:none}
+@media (hover:hover){:root:not([data-stil=lek]) .kap .fk:hover{border-color:var(--kl)}}
+.fnr{flex:none;align-self:flex-start;min-width:42px;padding:3px 6px;border-radius:6px;text-align:center;font-variant-numeric:tabular-nums;font-size:15px;line-height:1.35;font-weight:700;background:var(--kort);color:var(--kl)}.fk.klart .fnr{background:var(--ok);color:#fff;font-weight:800}
+:root:not([data-stil=lek]) .kap .fn{display:flex;flex-direction:column;hyphenate-limit-chars:12 5 4;-webkit-hyphenate-limit-before:5;-webkit-hyphenate-limit-after:4}:root:not([data-stil=lek]) .kap .fn b{line-height:1.3}
+:root:not([data-stil=lek]) .kap .fp{margin-top:auto;padding-top:10px}:root:not([data-stil=lek]) .kap .fp>i{max-width:none;height:6px;background:linear-gradient(90deg,var(--kl) calc(var(--a)*100%),var(--slorf) 0)}:root:not([data-stil=lek]) .kap .fp small{color:var(--svak)}
+/* Fargene. toff: fylt topp med hvit tekst. ren: en dempet tone av den samme fargen. --kl er fargen på tall og streker inne i kortet */
+:root:not([data-stil=lek]){--slorf:color-mix(in srgb,var(--ink) 16%,transparent)}
+.kap:nth-child(6n+1){--kc:#2f55c8;--kcm:#8fa9ff}.kap:nth-child(6n+2){--kc:#0b756a;--kcm:#59cdbd}.kap:nth-child(6n+3){--kc:#a4460f;--kcm:#ffa36b}.kap:nth-child(6n+4){--kc:#8a3192;--kcm:#e19be8}.kap:nth-child(6n+5){--kc:#56660f;--kcm:#c0d45c}.kap:nth-child(6n){--kc:#ab2852;--kcm:#ff97b6}
+[data-stil=toff] .kap{--kh:var(--kc);--kt:#fff;--kn:#fff;--knt:var(--kc);--ks:#fff;--kb:#ffffff4d;--kl:var(--kc)}
+[data-stil=ren] .kap{--kh:color-mix(in srgb,var(--kc) 11%,var(--kort));--kt:var(--ink);--kn:var(--kc);--knt:#fff;--ks:var(--kc);--kb:color-mix(in srgb,var(--kc) 22%,var(--kort));--kl:var(--kc)}
+:root[data-tema=mork] .kap{--kl:var(--kcm)}:root[data-stil=ren][data-tema=mork] .kap{--kh:color-mix(in srgb,var(--kc) 34%,var(--kort));--ks:var(--kcm);--kb:#ffffff26}
+@media (prefers-color-scheme:dark){:root:not([data-tema=lys]) .kap{--kl:var(--kcm)}:root[data-stil=ren]:not([data-tema=lys]) .kap{--kh:color-mix(in srgb,var(--kc) 34%,var(--kort));--ks:var(--kcm);--kb:#ffffff26}}
+/* Gradene: hva de betyr, og en ekte oppgave fra den som er valgt */
+.grader button>span{text-align:center}.grader button small{display:block;margin-top:2px;font-size:13px;line-height:1.2;font-weight:500;opacity:.85}@media (max-width:480px){.grader button small{font-size:11px;letter-spacing:-.02em;overflow-wrap:anywhere;hyphens:auto}}
+.geks{min-width:0;padding:14px 18px;border:var(--bk) dashed var(--kant);border-radius:calc(20px*var(--rk));background:var(--kort);color:var(--ink);text-align:left}.geks:empty{min-height:140px}.geks p{margin:0;max-width:none}
+.eksh{font-weight:var(--fet);font-size:16px}.eksh span{font-weight:500;color:var(--svak);margin-left:8px}.ekst{margin-top:8px!important;font-size:15px;color:var(--svak)}.eksb{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:10px 0 4px}.eksb>div:last-child{flex:1 1 230px}.ekso{font-size:19px;line-height:1.4;overflow-wrap:anywhere}
+.eksf{flex:0 1 230px;max-width:100%;overflow:hidden}.eksf svg{display:block;max-width:100%;max-height:170px;width:auto;margin:auto}.eksv{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px!important}.eksv span{padding:3px 11px;border-radius:99px;background:var(--felt);font-size:16px}
+.eksn{min-height:44px;padding:0;border:0;background:none;color:inherit;font-size:15px;text-decoration:underline;text-underline-offset:4px}.fb .geks{margin:12px 0}
+.gradinfo{display:grid;gap:14px;margin:0 0 24px}@media (min-width:900px){.gradinfo:has(.nestek){grid-template-columns:minmax(0,1fr) minmax(280px,32%)}}
+/* Neste tema, rett over kapitlene */
+.nestek{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding:10px 12px 10px 20px;border:var(--bk) solid var(--kant);border-radius:calc(20px*var(--rk));background:var(--kort);color:var(--ink);text-decoration:none}.nestek small,.nestek b{display:block;line-height:1.3}.nestek small{font-size:15px;color:var(--svak)}.nestek b{font-size:21px;margin-top:2px}.nestek i{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:calc(20px*var(--rk));background:var(--gul);color:var(--gult);font-style:normal;font-size:26px}
 .phode h1 small{display:inline-block;font-size:.55em;font-weight:600;letter-spacing:0;color:var(--paas);margin-left:.35em}
 /* Film og tekst i boksen om temaet */
 .fbgang{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.fbgang button{display:flex;align-items:center;gap:12px;text-align:left;min-height:74px;padding:10px 14px;border:var(--bk) solid var(--kant);border-radius:calc(20px*var(--rk));background:#fff3c9;color:#1d1a2f}.fbgang button+button{background:#d6eeff}.fbgang i{font-style:normal;font-size:32px;line-height:1}.fbgang b,.fbgang small{display:block;line-height:1.2}.fbgang small{font-size:14px;margin-top:2px}@media (max-width:420px){.fbgang button{flex-direction:column;text-align:center;gap:4px;padding:10px 6px}.fbgang small{display:none}}

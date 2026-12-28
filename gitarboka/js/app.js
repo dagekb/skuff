@@ -26,7 +26,7 @@ const BOK = (() => {
 
   /* ---------- Fremgang ---------- */
   const stj = id => Math.max(0, Math.min(3, +S.p[id] || 0));
-  const apen = i => !!S.innst.alt || i <= 0 || stj(LEKSJONER[i].id) > 0 || stj(LEKSJONER[i - 1].id) > 0;
+  // Ingenting er låst (eieren 28. desember 2026): alle leksjonene kan tas når som helst.
   const kapFerdig = k => k.l.every(l => stj(l.id) > 0);
   const neste = () => LEKSJONER.find(l => !stj(l.id)) || null;
   const sumStj = () => LEKSJONER.reduce((a, l) => a + stj(l.id), 0);
@@ -74,15 +74,14 @@ const BOK = (() => {
         <div class="stats"><span class="stat">★ <b>${sumStj()}</b></span><span class="stat" id="mynter">${mynt}</span>${rad() > 1 ? `<span class="stat">🔥 <b>${rad()}</b> dager på rad</span>` : ""}</div>
         ${n ? `<a class="big fortsett" href="#leksjon/${n.id}"><span>${sumStj() ? "Fortsett" : "Start her"}<small>${n.t}</small></span> ▶</a>` : `<a class="big fortsett" href="#album"><span>Se diplomet<small>Hele boka er ferdig</small></span> ▶</a>`}</div>
         <div class="heroart">${TEGN.spiller({ pynt: ["hatt", "solbriller", "blomst", "krone"][Math.min(3, Math.floor(LEKSJONER.filter(l => stj(l.id)).length / 25))] })}</div></div>
-        <div class="kaps">${KAPITLER.map((k, i) => { const g = k.l.filter(l => stj(l.id)).length, f = g === k.l.length; return `<details class="ch${f ? " ferdig" : ""}" style="--cc:${k.f}"${i === kapN ? " open" : ""}><summary><span class="chm">${TEGN.figur(...k.dyr)}</span><span class="cht"><small>Kapittel ${i + 1}</small><b>${k.t}</b><span class="small">${k.om}</span><span class="chp" role="img" aria-label="${g} av ${k.l.length} leksjoner"><i style="width:${g / k.l.length * 100}%"></i></span></span><span class="chmed">${f ? TEGN.medalje("#ffcf3f") : `<b>${g}/${k.l.length}</b>`}</span></summary>${S.premier[k.id] ? `<p class="premielinje">🎁 Premie: <b>${esc(S.premier[k.id])}</b></p>` : ""}<div class="tiles">${k.l.map(l => { const a = apen(l.i), s = stj(l.id); return `<a class="tile${a ? "" : " locked"}${l === n && a ? " next" : ""}" href="#leksjon/${l.id}" data-i="${l.i}"${a ? "" : ' aria-disabled="true"'}><span class="tn">${a ? (s ? TEGN.merke(l.i).svg : l.nr) : TEGN.LAAS}</span><span class="tt">${l.t}</span>${stjerner(s)}</a>`; }).join("")}</div></details>`; }).join("")}</div>
+        <div class="kaps">${KAPITLER.map((k, i) => { const g = k.l.filter(l => stj(l.id)).length, f = g === k.l.length; return `<details class="ch${f ? " ferdig" : ""}" style="--cc:${k.f}"${i === kapN ? " open" : ""}><summary><span class="chm">${TEGN.figur(...k.dyr)}</span><span class="cht"><small>Kapittel ${i + 1}</small><b>${k.t}</b><span class="small">${k.om}</span><span class="chp" role="img" aria-label="${g} av ${k.l.length} leksjoner"><i style="width:${g / k.l.length * 100}%"></i></span></span><span class="chmed">${f ? TEGN.medalje("#ffcf3f") : `<b>${g}/${k.l.length}</b>`}</span></summary>${S.premier[k.id] ? `<p class="premielinje">🎁 Premie: <b>${esc(S.premier[k.id])}</b></p>` : ""}<div class="tiles">${k.l.map(l => { const s = stj(l.id); return `<a class="tile${l === n ? " next" : ""}" href="#leksjon/${l.id}" data-i="${l.i}"><span class="tn">${s ? TEGN.merke(l.i).svg : l.nr}</span><span class="tt">${l.t}</span>${stjerner(s)}</a>`; }).join("")}</div></details>`; }).join("")}</div>
         <p class="bunn"><a href="#voksne">For voksne</a> · <a href="/barn/">Barnas side</a></p>`;
       if (window.SKATT) SKATT.vis($("mynter"));
-      v.querySelectorAll(".tile.locked").forEach(t => t.addEventListener("click", e => { e.preventDefault(); t.classList.remove("bad"); void t.offsetWidth; t.classList.add("bad"); beskjed("Ta leksjonen før denne først."); }));
     },
 
     /* ---------- En leksjon ---------- */
     leksjon(v, id) {
-      const l = LEKSJONER.find(x => x.id === id); if (!l || !apen(l.i)) { gaa("bok"); return; }
+      const l = LEKSJONER.find(x => x.id === id); if (!l) { gaa("bok"); return; }
       const k = KAPITLER[l.kap], ov = [].concat(l.ov); let st = 0, scene = null, ovR = null, res = [];
       v.style.setProperty("--cc", k.f);
       v.innerHTML = topp("bok", "Boka", `Kapittel ${l.kap + 1} · leksjon ${l.nr}`, l.t, `<button type="button" class="rund" id="lesnaa" aria-label="Les høyt" title="Les høyt">🔊</button>`) + `<ol class="stegprikker" aria-label="Steg">${l.steg.map((_, i) => `<li><button type="button" data-s="${i}" aria-label="Forklaring ${i + 1}"></button></li>`).join("")}${ov.map((_, i) => `<li class="ovp"><button type="button" data-s="${l.steg.length + i}" aria-label="Øvelse${ov.length > 1 ? " " + (i + 1) : ""}">♪</button></li>`).join("")}</ol><div id="innhold"></div>`;
@@ -167,7 +166,7 @@ const BOK = (() => {
     voksne(v) {
       const min = Math.floor(Object.values(S.tid).reduce((a, x) => a + (+x || 0), 0) / 60), n = LEKSJONER.filter(l => stj(l.id)).length;
       v.innerHTML = topp("bok", "Boka", "Innstillinger og tips", "For voksne") + `
-        <div class="box"><h3>Fremgang</h3><p>${n} av ${LEKSJONER.length} leksjoner, ${sumStj()} stjerner, ${min} minutter øving og ${alleGrep().length} akkorder.</p><label class="tog"><input type="checkbox" id="vAlt"> Lås opp alle leksjonene</label><p class="small">Fint for deg som kan litt fra før. Stjernene blir som de er.</p></div>
+        <div class="box"><h3>Fremgang</h3><p>${n} av ${LEKSJONER.length} leksjoner, ${sumStj()} stjerner, ${min} minutter øving og ${alleGrep().length} akkorder.</p><p class="small">Alle leksjonene er åpne og kan tas når som helst.</p></div>
         <div class="box"><h3>Den som spiller</h3><label class="fld"><span>Navn (vises i boka, på plakaten og på diplomet)</span><input id="vNavn" maxlength="30" autocomplete="off"></label><label class="tog"><input type="checkbox" id="vVenstre"> Venstrehendt (alle tegningene speiles)</label><div class="fld"><span>Stemmen som leser høyt. Er den av, leser den bare når noen trykker på 🔊. Valget gjelder alle sidene på denne enheten.</span>${STEMME.knapp()} ${STEMME.velgknapp()}</div></div>
         <div class="box"><h3>Premier</h3><p class="small">Skriv en premie for hvert kapittel. Den vises i boka og sammen med medaljen.</p>${KAPITLER.map((k, i) => `<label class="fld"><span>${i + 1}. ${k.t}</span><input data-p="${k.id}" maxlength="60" placeholder="For eksempel: velge fredagsfilmen"></label>`).join("")}</div>
         <div class="box"><h3>Tips</h3><ul class="tips">
@@ -182,8 +181,8 @@ const BOK = (() => {
           <li>På norsk heter den sjuende tonen <b>H</b>. I engelske sangbøker står det B.</li></ul></div>
         <div class="box"><h3>Start på nytt</h3><p class="small">Sletter stjerner, rekorder, dagbok og innstillinger i Gitarboka. Myntene i skattkista beholdes.</p><button type="button" class="pill" id="vNull">Nullstill Gitarboka</button><p class="small">Alt lagres i denne nettleseren. Er en voksen logget inn på Livsplanleggeren, følger fremgangen med til de andre enhetene.</p></div>
         <p class="bunn"><a href="/">Til forsiden av skuff.no</a></p>`;
-      $("vAlt").checked = !!S.innst.alt; $("vVenstre").checked = !!S.innst.venstre; $("vNavn").value = S.navn;
-      $("vAlt").onchange = e => settInnst("alt", e.target.checked); $("vVenstre").onchange = e => settInnst("venstre", e.target.checked); $("vNavn").oninput = e => { S.navn = e.target.value.trim(); lagre(); };
+      $("vVenstre").checked = !!S.innst.venstre; $("vNavn").value = S.navn;
+      $("vVenstre").onchange = e => settInnst("venstre", e.target.checked); $("vNavn").oninput = e => { S.navn = e.target.value.trim(); lagre(); };
       v.querySelectorAll("[data-p]").forEach(i => { i.value = S.premier[i.dataset.p] || ""; i.oninput = () => { S.premier[i.dataset.p] = i.value.trim(); lagre(); }; });
       let steg = 0; $("vNull").onclick = e => { if (!steg) { steg = 1; e.target.textContent = "Trykk en gang til for å slette alt"; e.target.classList.add("fare"); setTimeout(() => { if (e.target.isConnected && steg) { steg = 0; e.target.textContent = "Nullstill Gitarboka"; e.target.classList.remove("fare"); } }, 5000); return; } localStorage.setItem(NOKKEL, JSON.stringify({ nullstilt: Date.now(), innst: { start: true, venstre: !!S.innst.venstre } })); S = les(); beskjed("Gitarboka er nullstilt."); gaa("bok"); };
     }

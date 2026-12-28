@@ -10,21 +10,22 @@ function gaa(h) { if (location.hash !== "#" + h) history.pushState(null, "", "#"
 function rute() {
   let h = ""; try { h = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
   const k = KAPITLER.find(k => "kap-" + k.id === h), v = h.startsWith("verk-") && VERK.find(v => "verk-" + v.id === h); _side = h;
-  if (k && kapAapent(k)) visKap(k); else if (v) visVerk(v); else if (h === "tavle") visTavle(); else if (h === "skriv") visSkriv(); else if (h === "merker") visMerker();
+  if (k) visKap(k); else if (v) visVerk(v); else if (h === "tavle") visTavle(); else if (h === "skriv") visSkriv(); else if (h === "merker") visMerker();
   else if (h === "voksne" && _voksen) visVoksne(); else if (h.startsWith("diplom-") && S.diplom[h.slice(7)]) visDiplom(h.slice(7));
   else { if (h && h !== "hjem") history.replaceState(null, "", "#hjem"); _side = "hjem"; visHjem(); if (h === "voksne") voksenport(); }
   if (_side !== "voksne") _voksen = false;
 }
 
-// ---------- Hva er åpent? ----------
-const ferdigeI = k => k.leksjoner.filter(l => S.okter[l.id]).length;
-const startNr = () => Math.max(0, KAPITLER.findIndex(k => k.id === S.innst.start));
-const kapAapent = k => S.innst.alt || k.nr <= startNr() || k.id === "tall" || ferdigeI(k) > 0 || ferdigeI(KAPITLER[k.nr - 1]) >= 3;
-const lekAapen = l => S.innst.alt || S.okter[l.id] || (kapAapent(l.kap) && (l.kap.type === "bokstav" || l.nr <= ferdigeI(l.kap) + 1));
+// ---------- Hvor er barnet? ----------
+// Ingenting er låst (eieren 28. desember 2026: «Det skal ikkje være noen låser noen steder»): alle kapitler og ark kan tas når som helst.
+const ferdigeI = k => k.leksjoner.filter(l => S.okter[l.id]).length, ALLEARK = KAPITLER.flatMap(k => k.leksjoner);
+// «Fortsett» går til det første arket som ikke er gjort, etter det barnet gjorde sist (eller fra kapitlet en voksen har valgt).
 function nesteLeksjon() {
-  const ks = KAPITLER.slice(startNr()).concat(KAPITLER.slice(0, startNr()));
-  for (const k of ks) { if (!kapAapent(k)) continue; const l = k.leksjoner.find(l => !S.okter[l.id]); if (l) return l; }
-  return null;
+  let i = ALLEARK.findIndex(l => l.kap.id === S.innst.fra);
+  if (i < 0) { i = 0; let sist = ""; ALLEARK.forEach((l, n) => { const o = S.okter[l.id]; if (o && (o.t || "") >= sist) { sist = o.t || ""; i = n; } }); }
+  // Har barnet bare gjort ark med små bokstaver (de kom først før), begynner vi med de store.
+  if (S.innst.fra === "auto" && ALLEARK[i].kap.nr > 2 && ALLEARK[i].kap.id !== "tall" && !KAPITLER.some(k => k.stor && ferdigeI(k))) i = 0;
+  return ALLEARK.slice(i).find(l => !S.okter[l.id]) || ALLEARK.find(l => !S.okter[l.id]) || null;
 }
 const merkeBrikke = (id, liten) => `<span class="mb${liten ? " liten" : ""}${S.merker[id] ? "" : " skjult"}">${KLISTRE.svg(id)}</span>`;
 const stj = (n, av = 3) => `<span class="stj" role="img" aria-label="${n} av ${av} stjerner">${"★".repeat(n)}<i>${"★".repeat(av - n)}</i></span>`;
@@ -51,20 +52,20 @@ function visHjem() {
     ${v.length > 2 ? `<button class="ekstra" data-ov><span class="fig">${FIGUR.svg("tenk", false)}</span><span><b>Krusedull husker</b><br>${v.slice(0, 5).map(esc).join(", ")} vil øves en gang til.</span><span class="pil">▶</span></button>` : ""}
     ${egne().length ? `<button class="ekstra egne" data-egne><span class="fig stor">⭐</span><span><b>Mine ord</b><br>${egne().slice(0, 6).map(esc).join(", ")}</span><span class="pil">▶</span></button>` : ""}
     <h2 class="kartt">Kartet</h2>
-    <div class="kart">${KAPITLER.map(k => { const a = kapAapent(k), f = ferdigeI(k), s = k.leksjoner.reduce((x, l) => x + ((S.okter[l.id] || {}).stj || 0), 0), m = k.leksjoner.length * 3;
-      return `<button class="oy${a ? "" : " laast"}${n && n.kap === k ? " her" : ""}" data-kap="${k.id}" style="--c:${k.farge}"><span class="nr">${k.ikon}</span><span class="ot"><b>${k.nr + 1}. ${k.navn}</b><small>${a ? k.om : `Gjør tre ark i «${KAPITLER[k.nr - 1].navn}» først.`}</small><span class="maaler"><i style="width:${s / m * 100}%"></i></span><small>${f} av ${k.leksjoner.length} ark · ★ ${s}</small></span>${merkeBrikke(k.merke, true)}</button>`; }).join("")}</div>`);
+    <div class="kart">${KAPITLER.map(k => { const f = ferdigeI(k), s = k.leksjoner.reduce((x, l) => x + ((S.okter[l.id] || {}).stj || 0), 0), m = k.leksjoner.length * 3;
+      return `<button class="oy${n && n.kap === k ? " her" : ""}" data-kap="${k.id}" style="--c:${k.farge}"><span class="nr">${k.ikon}</span><span class="ot"><b>${k.nr + 1}. ${k.navn}</b><small>${k.om}</small><span class="maaler"><i style="width:${s / m * 100}%"></i></span><small>${f} av ${k.leksjoner.length} ark · ★ ${s}</small></span>${merkeBrikke(k.merke, true)}</button>`; }).join("")}</div>`);
 }
 
 // ---------- Et kapittel ----------
 function visKap(k) {
-  const n = k.leksjoner.find(l => !S.okter[l.id] && lekAapen(l));
+  const n = k.leksjoner.find(l => !S.okter[l.id]);
   skjerm("kap", `
     <div class="linjetopp"><button class="pill" data-ga="hjem">← Kartet</button><button class="pill" data-forklar="${k.forklar || (k.type === "bokstav" ? "huset" : k.type === "lyd" ? "lyder" : "skrive")}">💡 Forklaring</button></div>
     <section class="kh" style="--c:${k.farge}"><span class="nr">${k.ikon}</span><div><h1>${k.navn}</h1><p>${k.om}</p></div>${merkeBrikke(k.merke)}</section>
-    <div class="ark">${k.leksjoner.map(l => { const o = S.okter[l.id], a = lekAapen(l);
+    <div class="ark">${k.leksjoner.map(l => { const o = S.okter[l.id];
       const smak = l.ord ? l.ord.slice(0, 3).map(x => bildeHtml(x.bilde)).join("") : l.tegn ? `<span class="hs">${skrift(l.tegn.slice(0, 3).join(""), .9)}</span>` : `<span class="hs">${ARKIKON[l.type] || ""}</span>`;
-      return `<button class="arkk${a ? "" : " laast"}${l === n ? " neste" : ""}" data-lek="${l.id}" style="--c:${k.farge}" ${a ? "" : 'aria-disabled="true"'}><span class="smak">${a ? smak : "🔒"}</span><b>${esc(l.tittel)}</b>${stj(o ? o.stj : 0)}</button>`; }).join("")}</div>
-    ${k.type === "bokstav" ? `<h2>Øv på én bokstav</h2><p class="lead">Trykk på en bokstav for å se, spore og skrive den.</p><div class="abc">${"aAbBcCdDeEfFgGhHiIjJkKlLmMnNoOpPqQrRsStTuUvVwWxXyYzZæÆøØåÅ".match(/../g).map(p => `<span class="par">${[...p].map(c => `<button data-bokstav="${c}" aria-label="${c === c.toLowerCase() ? "liten" : "stor"} ${c}">${skrift(c, .95)}</button>`).join("")}</span>`).join("")}</div>` : ""}
+      return `<button class="arkk${l === n ? " neste" : ""}" data-lek="${l.id}" style="--c:${k.farge}"><span class="smak">${smak}</span><b>${esc(l.tittel)}</b>${stj(o ? o.stj : 0)}</button>`; }).join("")}</div>
+    ${k.type === "bokstav" ? `<h2>Øv på én bokstav</h2><p class="lead">Trykk på en bokstav for å se, spore og skrive den.</p><div class="abc">${[..."ABCDEFGHIJKLMNOPQRSTUVWXYZÆØÅ"].map(c => k.stor ? c : c + c.toLowerCase()).map(p => `<span class="par">${[...p].map(c => `<button data-bokstav="${c}" aria-label="${c === c.toLowerCase() ? "liten" : "stor"} ${c}">${skrift(c, .95)}</button>`).join("")}</span>`).join("")}</div>` : ""}
     ${k.type === "tall" ? `<h2>Øv på ett tall</h2><div class="abc">${[..."0123456789"].map(c => `<span class="par"><button data-bokstav="${c}">${skrift(c, .95)}</button></span>`).join("")}</div>` : ""}`);
 }
 const ARKIKON = { storbokstav: skrift("Aa", .9), mellomrom: "↔️", skriv: "📝", stokk: "🔀", fyll: "❓", sporsmal: skrift("?", 1), utrop: skrift("!", 1), diktat: "👂", blandet: "🧹", siffer: skrift("12", .9), tell: "🐟", tallord: "🔤", talldiktat: "👂", klokke: "🕒" };
@@ -80,7 +81,7 @@ function byggOrd(ordene, lek) {
   const lyd = lek && LYDER[lek.id];
   if (lyd) bland(ordene).slice(0, 3).forEach(o => ut.push({ type: "lydvalg", ord: o.ord, bilde: o.bilde, lyd }));
   ordene.forEach((o, i) => {
-    const m = mestring(o.ord), b = { ord: o.ord, bilde: o.bilde }; let t;
+    const m = lek && lek.kap.id === "smaaord" && !S.okter[lek.id] ? 0 : mestring(o.ord), b = { ord: o.ord, bilde: o.bilde }; let t;
     if (m === 0) t = n < 0.6 ? "vink" : n < 1.6 ? (i < 2 ? "vink" : "bilde") : trekk(["bilde", "bilde", "diktat", "stokk"]);
     else t = m < 2 ? "bilde" : trekk(["bilde", "diktat", "stokk"]);
     if (m === 0 && (n < 0.6 ? i < 3 : n < 1.6 && i === 0)) ut.push({ type: "spor", ...b });
@@ -128,15 +129,15 @@ function byggTall(l) {
 const bygg = l => l.ord ? byggOrd(l.ord, l) : l.tegn ? l.tegn.map(c => ({ type: "bokstav", ord: c })) : l.kap.type === "setning" ? byggSetning(l) : byggTall(l);
 
 function startLek(id) {
-  const l = KAPITLER.flatMap(k => k.leksjoner).find(x => x.id === id); if (!l || !lekAapen(l)) return;
+  const l = KAPITLER.flatMap(k => k.leksjoner).find(x => x.id === id); if (!l) return;
   const gaa = () => okt({ id: l.id, tittel: l.tittel, lek: l, liste: bygg(l) });
-  const f = LEKFORKLAR[l.id] || (l.nr === 0 && (l.kap.forklar || { bokstav: "huset", ord: l.kap.nr === startNr() ? "skrive" : "" }[l.kap.type])) || (l.kap.type === "ord" && !S.forklart.skrive ? "skrive" : "");
+  const f = LEKFORKLAR[l.id] || (l.nr === 0 && l.kap.forklar) || (l.kap.type === "ord" && !S.forklart.skrive ? "skrive" : "");
   if (f && !S.forklart[f]) forklar(f, gaa); else gaa();
 }
 
 // ---------- Økten ----------
 function okt({ id, tittel, lek, liste }) {
-  const farge = lek ? lek.kap.farge : "#ffd23f"; let nr = -1, medFeil = 0, paaRad = 0, felt = null, tast = null, K = null, omLever = 0, bytt = null; const antall = () => liste.length, skrevet = new Set(), vansk = new Set();
+  _stor = lek && lek.kap.id !== "tall" ? !!lek.kap.stor : !kanSmaa(); const farge = lek ? lek.kap.farge : "#ffd23f"; let nr = -1, medFeil = 0, paaRad = 0, felt = null, tast = null, K = null, omLever = 0, bytt = null; const antall = () => liste.length, skrevet = new Set(), vansk = new Set();
   skjerm("okt", `
     <div class="ot1"><button class="rund" id="oSlutt" aria-label="Avslutt">✕</button><div class="frem" role="progressbar" aria-label="Fremgang"><i id="oFrem" style="background:${farge}"></i></div>
       ${STEMME.knapp("ikon")}<button class="rund" id="oBytt" aria-label="Bytt mellom penn og tastatur"></button></div>
@@ -176,18 +177,20 @@ function okt({ id, tittel, lek, liste }) {
       // Ruter å skrive i, med penn, finger eller tastatur
       felt(ord, v = {}) {
         let feil = v.bom || 0, hjelp = 0, n = 0; const boks = el("div", "", A);
+        const store = ord === ord.toUpperCase();
         const lag = () => {
           if (tast) { tast.slutt(); tast = null; }
-          if (!S.innst.penn) tast = tastatur(E("oTast"), { tall: v.tall || /^[0-9:]+$/.test(ord), store: S.innst.store && !v.alltidLiten, tegn: c => felt && felt.skriv(c), slett: () => felt && felt.slett() });
-          else { E("oTast").innerHTML = ""; tast = tastatur(el("div", "", null), { tegn: c => felt && felt.skriv(c), slett: () => felt && felt.slett(), tall: v.tall || /^[0-9:]+$/.test(ord), store: S.innst.store && !v.alltidLiten }); }
+          if (!S.innst.penn) tast = tastatur(E("oTast"), { tall: v.tall || /^[0-9:]+$/.test(ord), store, tegn: c => felt && felt.skriv(c), slett: () => felt && felt.slett() });
+          else { E("oTast").innerHTML = ""; tast = tastatur(el("div", "", null), { tegn: c => felt && felt.skriv(c), slett: () => felt && felt.slett(), tall: v.tall || /^[0-9:]+$/.test(ord), store }); }
           document.body.classList.toggle("med-tast", !S.innst.penn);
         };
         K.verktoy({ angre: () => felt.angre(), visk: () => { felt.tom(); if (v.tom) v.tom(); }, vis: () => { hjelp++; felt.hvordan(); } }); lag();
         felt = HAND.felt(boks, {
           ord, vink: v.vink, fast: v.fast, hemmelig: v.hemmelig, streng: S.innst.streng, storliten: S.innst.likt ? "likt" : "skill", verktoy: false, melding: false, vinkel: +S.innst.vinkel, hoyde: () => K.hoyde(),
           hendelse(t, i) {
-            if (t === "ok") { LYD.bokstav(n++); const b = S.bokst[i.tegn] = S.bokst[i.tegn] || { r: 0, f: 0 }; b.r++; if (i.res && i.res.utenPrikk) K.boble("Fint! Husk prikken over " + i.tegn + "-en."); if (v.ok) v.ok(i); humor("jubel", 600); }
+            if (t === "ok") { LYD.bokstav(n++); const b = S.bokst[i.tegn] = S.bokst[i.tegn] || { r: 0, f: 0 }; b.r++; if (v.ok) v.ok(i); humor("jubel", 600); }
             if (t === "feil") { feil++; const b = S.bokst[i.ventet] = S.bokst[i.ventet] || { r: 0, f: 0 }; b.f++; LYD.nesten(); humor(i.res.speilvendt ? "oi" : "tenk", 1600); K.boble(i.tekst, { tale: i.tale }); }
+            if (t === "mangler") { humor("tenk", 1600); K.boble(i.tekst, { tale: i.tale }); } // teller ikke som feil: barnet legger bare til streken
             if (t === "vis") E("oSi").textContent = i.slik || "";
           },
           ferdig() { K.ferdig({ feil, hjelp, etter: v.etter, tekst: v.tekst, bokstav: v.bokstav }); }
@@ -242,13 +245,13 @@ function okt({ id, tittel, lek, liste }) {
     // Mynter til skattkista (/barn/skatt.js): én per ny stjerne, og litt ekstra for et helt kapittel. Nøkkelen gjør at de bare gis én gang.
     if (window.SKATT && SKATT.gi) { try { if (id) for (let i = for0 + 1; i <= n; i++) SKATT.gi(2, "Skriveboka", `skrivebok-${id}-${i}`); else SKATT.gi(1, "Skriveboka", `skrivebok-ov-${iDag()}`); if (nyttDiplom) SKATT.gi(15, "Skriveboka", `skrivebok-kap-${kap.id}`); } catch (e) {} }
     history.replaceState(null, "", lek ? "#kap-" + kap.id : "#hjem");
-    const nesteL = lek && kap.leksjoner[lek.nr + 1];
+    const nesteL = lek && ALLEARK[ALLEARK.indexOf(lek) + 1];
     skjerm("resultat", `<div class="rf">${FIGUR.svg("jubel")}</div><h1>${n === 3 ? "Fantastisk!" : n === 2 ? "Veldig bra!" : "Godt jobbet!"}</h1><p class="lead">${esc(tittel)}</p>
       <div class="rst" role="img" aria-label="${n} av 3 stjerner">${[1, 2, 3].map(i => `<span class="${i <= n ? "paa" : ""}" style="animation-delay:${i * .25}s">★</span>`).join("")}</div>
       ${skrevet.size ? `<div class="rord">${[...skrevet].slice(0, 14).map(w => `<span class="${vansk.has(w) ? "v" : ""}">${skrift(F(w), .62)}</span>`).join("")}</div>` : ""}
       ${vansk.size ? `<p class="small">${vansk.size === 1 ? "Det merkede ordet kommer" : "De merkede ordene kommer"} igjen senere, så blir de lettere og lettere.</p>` : ""}
       ${nye.length ? `<div class="nye"><b>Nytt klistremerke!</b><div>${nye.map(k => `<span class="mb">${KLISTRE.svg(k)}<small>${KLISTRE.NAVN[k]}</small></span>`).join("")}</div></div>` : ""}
-      <div class="rad midt">${nyttDiplom ? `<button class="big" data-diplom="${kap.id}">🏅 Se diplomet</button>` : ""}${nesteL && lekAapen(nesteL) ? `<button class="big gronn" data-lek="${nesteL.id}">Neste: ${esc(nesteL.tittel)}</button>` : ""}<button class="big alt" ${lek ? `data-kap="${kap.id}"` : 'data-ga="hjem"'}>${lek ? "Til kapitlet" : "Til kartet"}</button></div>`);
+      <div class="rad midt">${nyttDiplom ? `<button class="big" data-diplom="${kap.id}">🏅 Se diplomet</button>` : ""}${nesteL ? `<button class="big gronn" data-lek="${nesteL.id}">Neste: ${esc(nesteL.tittel)}</button>` : ""}<button class="big alt" ${lek ? `data-kap="${kap.id}"` : 'data-ga="hjem"'}>${lek ? "Til kapitlet" : "Til kartet"}</button></div>`);
     LYD.seier(); konfetti(); TALE.si(n === 3 ? "Fantastisk!" : n === 2 ? "Veldig bra!" : "Godt jobbet!");
   }
   neste();
@@ -279,15 +282,15 @@ function visDiplom(id) {
 }
 
 // ---------- Forklaringer ----------
-const LEKFORKLAR = { s1: "setning", s2: "mellomrom", s6: "sporsmal", s7: "utrop", t1: "tallene", t9: "klokke", t10: "halv", t11: "kvart", t12: "digital", b5: "aeoeaa", b7: "store" };
+const LEKFORKLAR = { s1: "setning", s2: "mellomrom", s6: "sporsmal", s7: "utrop", t1: "tallene", t9: "klokke", t10: "halv", t11: "kvart", t12: "digital", b5: "aeoeaa" };
 Object.keys(LYDER).forEach(y => LEKFORKLAR[y] = y);
 const ANIM = t => e => HAND.vis(e, t, { hoyde: 190, tall: false, piler: false, fart: 1.2 });
 const KLOKKEANIM = (h, m0, m1) => e => { e.innerHTML = `<div class="klokkeboks">${klokkeSvg(h, m0)}</div>`; const v = e.querySelectorAll(".viser"); const t = setTimeout(() => { v[0].style.transform = `rotate(${(h % 12) * 30 + m1 * .5}deg)`; v[1].style.transform = `rotate(${m1 * 6}deg)`; }, 900); return { stopp: () => clearTimeout(t) }; };
 const HUS = e => { e.innerHTML = '<div class="hus"><div></div><span style="top:29%">Loftet</span><span style="top:56%">Stua</span><span style="top:82%">Kjelleren</span></div>'; return HAND.vis(e.querySelector(".hus>div"), "abg", { hoyde: 230, tall: false, piler: false, fart: 0.9 }); };
 const FORKLAR = {
-  skrive: ["Slik skriver vi", ["Skriv én bokstav i hver rute, med blyanten eller fingeren.", "Jeg leser det du skriver. Blir ruten grønn, er bokstaven riktig.", "Blir den oransje, prøver vi en gang til. Det er helt greit! Trykk på lyspæra, så viser jeg deg hvordan."], ANIM("hei")],
-  huset: ["Bokstavhuset", ["Alle bokstavene bor i et hus med tre etasjer: loftet, stua og kjelleren.", "a bor bare i stua. b strekker seg helt opp på loftet. g går ned i kjelleren.", "De fleste bokstavene starter oppe. Følg pilene og tallene."], HUS],
-  store: ["Store bokstaver", ["Store bokstaver fyller både stua og loftet. De går aldri ned i kjelleren.", "Vi bruker stor bokstav først i navn og først i setninger."], ANIM("Aa")],
+  skrive: ["Slik skriver vi", ["Skriv én bokstav i hver rute, med blyanten eller fingeren.", "Jeg leser det du skriver. Blir ruten grønn, er bokstaven riktig.", "Blir den oransje, prøver vi en gang til. Det er helt greit! Trykk på lyspæra, så viser jeg deg hvordan."], e => ANIM(F("hei"))(e)],
+  huset: ["Bokstavhuset", ["De små bokstavene bor i et hus med tre etasjer: loftet, stua og kjelleren.", "a bor bare i stua. b strekker seg helt opp på loftet. g går ned i kjelleren.", "De fleste bokstavene starter oppe. Følg pilene og tallene."], HUS],
+  store: ["Store bokstaver", ["Vi begynner med de store bokstavene. De er lettest å skrive.", "Alle er like høye. De går fra linjen øverst og helt ned til den tykke linjen.", "Følg pilene og tallene, så går det fint."], ANIM("ABC")],
   tallene: ["Tallene", ["Tallene er like høye som store bokstaver.", "De fleste tallene starter øverst. Se på pilene, og følg etter."], ANIM("123")],
   dobbel: ["To like bokstaver", ["Hør på «tak» og «takk». I «tak» er a-en lang: taaak. I «takk» er a-en kort.", "Når vokalen er kort, skriver vi ofte to like bokstaver etter den.", "Prøv: Kan du dra ut vokalen? Da er det én. Er den kort? Da er det to."], ANIM("tak takk")],
   aeoeaa: ["Æ, ø og å", ["Disse tre bokstavene står helt til slutt i alfabetet vårt.", "Æ er en a og en e som holder hender. Ø er en o med en strek. Å er en a med en ring.", "Uten streken og ringen blir det andre ord. «Hår» blir til «har»!"], ANIM("æ ø å")],
@@ -333,8 +336,8 @@ function visVoksne() {
   skjerm("voksne", `<div class="linjetopp"><button class="pill" data-ga="hjem">← Kartet</button></div><h1>For voksne</h1>
     <section class="box"><h2>Barnet</h2><label>Navn (brukes på forsiden og diplomet)<input class="felt" id="vNavn" maxlength="24" value="${esc(S.navn)}" autocomplete="off"></label>
       <label>Egne ord, ett per linje (ukens ord fra skolen, navn på familien …)<textarea class="felt" id="vOrd" rows="6" autocapitalize="off" spellcheck="false">${esc(S.egne)}</textarea></label><p class="small" id="vOrdOm">Ordene kommer som «Mine ord» på forsiden, og hjelper tavla å lese. Bare bokstaver, høyst 14 per ord og 40 ord. Navnet og ordene ligger bare på denne enheten.</p></section>
-    <section class="box"><h2>Hvor starter vi?</h2>${vg("Startkapittel", "start", KAPITLER.map(k => [k.id, k.navn]), "Kapitlene til og med dette er åpne. De neste åpner seg når tre ark er gjort i kapitlet før.")}${vg("Lås opp alt", "alt", [[false, "Steg for steg"], [true, "Alt er åpent"]])}</section>
-    <section class="box"><h2>Skriving</h2>${vg("Retting", "streng", [["snill", "Snill"], ["vanlig", "Vanlig"], ["streng", "Streng"]], "Snill godtar det meste som ligner. Streng krever tydelige bokstaver.")}${vg("Store og små bokstaver", "likt", [[false, "Må være riktig"], [true, "Teller likt"]])}${vg("Ordene skrives med", "store", [[false, "små bokstaver"], [true, "STORE bokstaver"]])}
+    <section class="box"><h2>Hvor fortsetter vi?</h2>${vg("«Fortsett» på forsiden går til", "fra", [["auto", "Der barnet var sist"]].concat(KAPITLER.map(k => [k.id, k.navn])), "Alle kapitler og ark er åpne og kan tas når som helst.")}</section>
+    <section class="box"><h2>Skriving</h2>${vg("Retting", "streng", [["snill", "Snill"], ["vanlig", "Vanlig"], ["streng", "Streng"]], "Snill godtar det meste som ligner. Streng krever tydelige bokstaver.")}${vg("Store og små bokstaver", "likt", [[false, "Må være riktig"], [true, "Teller likt"]])}${vg("Ordene skrives med", "skrift", [["auto", "Store først, så små"], ["store", "Bare STORE"], ["smaa", "Bare små"]], "De første kapitlene har store bokstaver. De små kommer i kapittel 4. Setningene har alltid begge deler.")}
       ${vg("Skrivehånd", "venstre", [[false, "Høyre"], [true, "Venstre"]], "Venstre flytter knapper og bilder til den andre siden, så hånden ikke dekker dem. Bokstavene står rett opp, og tverrstreker kan dras begge veier.")}${vg("Skrått ark", "vinkel", [["-5", "Mot venstre"], ["0", "Rett"], ["5", "Mot høyre"]], "Mange høyrehendte liker å skrå arket litt mot venstre, og venstrehendte litt mot høyre. Dere kan også vri på selve nettbrettet.")}${vg("Skriv med", "penn", [[true, "Penn eller finger"], [false, "Tastatur"]])}${vg("Tastaturet", "tast", [["abc", "Alfabetisk"], ["qwerty", "Som på PC"]])}</section>
     <section class="box"><h2>Lyd</h2><fieldset><legend>Stemmen som leser høyt</legend><div class="chips">${STEMME.knapp()}${STEMME.velgknapp()}</div><p class="small">Når den er av, leser den bare når noen trykker på 🔊. Valget gjelder alle sidene på denne enheten. Skriveboka bruker bare stemmer som ligger på enheten.${TALE.kan() ? "" : " Denne enheten har ingen norsk stemme, så diktater byttes ut med bilder."}</p></fieldset>${vg("Fart", "fart", [["0.7", "Rolig"], ["0.9", "Vanlig"], ["1.05", "Rask"]])}${vg("Lydeffekter", "lyd", [[true, "På"], [false, "Av"]])}</section>
     <section class="box"><h2>Slik går det</h2><p>${S.ant} ark gjort · ${stjerner()} stjerner · ${S.riktige} ord skrevet riktig · øvd på ${S.dager.length} ${S.dager.length === 1 ? "dag" : "ulike dager"}</p>
@@ -350,8 +353,8 @@ function visVoksne() {
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-ga],[data-kap],[data-lek],[data-bokstav],[data-forklar],[data-ov],[data-egne],[data-diplom],[data-om],[data-set]"); if (!b || b.disabled) return; const d = b.dataset;
   if (d.ga === "voksne") voksenport(); else if (d.ga) gaa(d.ga);
-  else if (d.lek) { const l = KAPITLER.flatMap(k => k.leksjoner).find(x => x.id === d.lek); if (lekAapen(l)) startLek(d.lek); else { LYD.nesten(); b.classList.remove("rist"); void b.offsetWidth; b.classList.add("rist"); } }
-  else if (d.kap) { const k = KAPITLER.find(k => k.id === d.kap); if (kapAapent(k)) gaa("kap-" + k.id); else { LYD.nesten(); TALE.si(`Gjør tre ark i ${KAPITLER[k.nr - 1].navn} først.`); b.classList.remove("rist"); void b.offsetWidth; b.classList.add("rist"); } }
+  else if (d.lek) { const l = KAPITLER.flatMap(k => k.leksjoner).find(x => x.id === d.lek); if (l) startLek(d.lek); }
+  else if (d.kap) { const k = KAPITLER.find(k => k.id === d.kap); if (k) gaa("kap-" + k.id); }
   else if (d.bokstav) okt({ id: "", tittel: "Bokstaven " + d.bokstav, lek: null, liste: [{ type: /\d/.test(d.bokstav) ? "siffer" : "bokstav", ord: d.bokstav }] });
   else if (d.forklar) forklar(d.forklar); else if ("ov" in d) ovVanskelige(); else if ("egne" in d) okt({ id: "", tittel: "Mine ord", liste: byggEgne(egne()) });
   else if (d.diplom) gaa("diplom-" + d.diplom); else if (d.om) TALE.si(d.om, { tving: true });

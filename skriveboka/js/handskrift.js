@@ -80,7 +80,7 @@
     "å": [62, "O28 75 23 25 -38 -346 L51 52 L51 88 Q51 101 61 97", "O30 27 9 9 -90 -450"],
 
     0: [60, "O30 50 25 50 -80 -440"],
-    1: [40, "M6 24 L30 0 L30 100"],
+    1: [16, "M8 0 L8 100"],
     2: [64, "M7 24 C10 -8 58 -8 56 28 C54 54 24 72 6 100 L60 100"],
     3: [64, "M8 15 C18 -6 56 -5 54 23 C52 44 36 48 24 48 C44 48 61 55 60 76 C58 108 12 107 5 84"],
     4: [66, "M36 0 L5 66 L62 66", "M47 36 L47 100"],
@@ -158,7 +158,7 @@
     "ø": "En liten o. Så en skrå strek fra toppen til høyre.",
     "å": "En liten a. Så en liten ring på loftet.",
     0: "Start på toppen. Rundt mot venstre, høy og smal.",
-    1: "Litt skrått opp, og rett ned.",
+    1: "Én strek rett ned.",
     2: "En bue på toppen, skrått ned, og rett bort.",
     3: "Én bue, og så én bue til.",
     4: "Skrått ned, og rett bort. Så en strek rett ned.",
@@ -235,7 +235,7 @@
     "ø": ["O29 75 23 25 -80 -440|M44 58 L14 92", "O29 75 23 25 -80 -440|M5 105 L53 45", "O29 75 20 25 -80 -440|M60 38 L-4 112"],
     "å": ["O28 75 23 25 -80 -440|M51 50 L51 100|O34 28 9 9 -90 -450", "O28 75 23 25 -38 -346 L51 52 L51 100|O30 30 7 7 -90 -450", "M10 58 C18 44 46 44 46 66 L46 100|M46 74 C30 70 8 72 8 86 C8 104 40 104 46 88|O28 26 9 9 -90 -450", "O28 75 23 25 -38 -346 L51 52 L51 98|M30 28 L30.6 29", "O28 75 23 25 -38 -346 L51 52 L51 88 Q51 101 61 97|O30 34 14 12 -90 -450"],
     0: ["O30 50 30 50 -80 -440", "O24 50 19 50 -80 -440"],
-    1: ["M4 40 L30 2 L24 100", "M8 0 L8 100", "M6 24 L30 0 L30 100|M10 100 L50 100", "M2 40 L30 0 L30 100", "M22 6 L30 0 L28 100"],
+    1: ["M6 24 L30 0 L30 100", "M4 40 L30 2 L24 100", "M6 24 L30 0 L30 100|M10 100 L50 100", "M2 40 L30 0 L30 100", "M22 6 L30 0 L28 100"],
     2: ["M6 20 C14 -8 60 -4 54 30 L6 98 L58 98", "M8 24 C14 -6 54 -6 52 26 C50 52 20 80 8 94 C-2 104 18 82 26 90 Q40 104 60 94", "M10 8 L48 6 L46 40 L8 98 L56 98"],
     3: ["M8 0 L52 0 L26 40 C62 38 66 78 48 94 Q26 106 6 92", "M10 6 C50 -8 60 38 22 46 C66 46 62 104 8 96", "M8 4 L48 6 L20 46 L52 70 L40 96 L6 98"],
     4: ["M30 0 C20 30 10 50 4 60 L58 58|M44 30 L38 100", "M36 0 L5 66 L62 66|M36 0 L36 100", "M12 0 L10 50 L52 50|M52 0 L52 100", "M44 100 L44 0 L4 66 L62 66", "M10 4 L8 46 Q26 54 48 46|M50 4 L46 100"],
@@ -459,8 +459,8 @@
   }
 
   // Avstanden til hvert tegn (lav er bra). «streker» er i enheter der grunnlinjen er 100 og taket er 0 når «linjer» er med.
-  function avstander(streker, tegn, linjer) {
-    var k = beskriv(streker), liste = maler(), ut = {}, i, m;
+  function avstander(streker, tegn, linjer, egne) {
+    var k = beskriv(streker), liste = egne || maler(), ut = {}, i, m;
     var med = null; if (tegn) { med = {}; tegn.forEach(function (t) { med[t] = 1; }); }
     function samlet(kk, m, ekstra) {
       return skyAvstand(kk, m) + V.rekke * rekkeAvstand(kk, m) + V.bredde * klem((k.forhold - m.forhold) * (k.forhold - m.forhold), 2) +
@@ -527,12 +527,90 @@
     return Array.from(BOKSTAVER);
   }
 
+  // ---------- Er alle strekene med? ----------
+  // En i uten prikk eller en H uten tverrstrek skal ikke godkjennes (eieren 28. desember 2026). Det som er skrevet, sammenlignes med
+  // uferdige utgaver av tegnet: uten én av strekene, og med bare de første. Ligner det mest på en av dem, mangler det en strek.
+  var UFERDIG = {}, UFERDIG_KRAV = 0.03;
+  // Halve utgaver av andre vanlige skrivemåter: [nummeret på streken som mangler, det som står der]
+  var HALVE = {
+    K: [[1, "M8 0 L8 100|M56 4 L10 50"], [1, "M8 0 L8 100|M22 42 L60 100"]],
+    k: [[1, "M8 0 L8 100|M42 52 L10 76"], [1, "M8 0 L8 100|M20 70 L46 100"]],
+    N: [[1, "M8 0 L8 100|M8 0 L64 100"]],
+    f: [[1, "M44 4 C30 -4 24 6 24 20 L20 130 C18 148 6 148 0 140"]],
+    "å": [[0, "O28 75 23 25 -80 -440|O34 28 9 9 -90 -450"]]
+  };
+  function uferdige(tegn) {
+    if (UFERDIG[tegn]) return UFERDIG[tegn];
+    var st = TEGN[tegn] ? TEGN[tegn].streker : [], ut = [], sett = {};
+    function ny(med, mangler) { var id = med.join(); if (!med.length || sett[id]) return; sett[id] = 1; var s = med.map(function (i) { return st[i]; }), k = beskriv(s); k.tegn = "u" + ut.length; k.mangler = mangler; k.streker = s; ut.push(k); }
+    var alle = st.map(function (_, i) { return i; });
+    if (st.length > 1) { alle.forEach(function (i) { ny(alle.filter(function (j) { return j !== i; }), i); }); for (var n = st.length - 2; n > 0; n--) ny(alle.slice(0, n), n); }
+    (HALVE[tegn] || []).forEach(function (h) { var s = h[1].split("|").map(bane), k = beskriv(s); k.tegn = "u" + ut.length; k.mangler = h[0]; k.streker = TEGN[tegn].streker.filter(function (_, i) { return i !== h[0]; }); ut.push(k); });
+    return UFERDIG[tegn] = ut;
+  }
+  // En liten strek, prikk eller ring over (eller under) resten av bokstaven. Barn lager gjerne prikken som en kort strek.
+  function harMerke(streker, under, naboer) {
+    var andre = streker.length > 1 ? streker.slice().sort(function (a, b) { return lengde(b) - lengde(a); }) : streker, kropp = ramme([andre[0]]), H = Math.max(kropp.h, 30);
+    return streker.concat(naboer || []).some(function (s) {
+      if (s === andre[0]) return false;
+      var r = ramme([s]); if (Math.max(r.b, r.h) > H * 0.65 || r.cx < kropp.x0 - 24 || r.cx > kropp.x1 + 24) return false;
+      return under ? r.cy > kropp.y1 - H * 0.02 : r.cy < kropp.y0 + H * 0.2;
+    });
+  }
+  // Armene på E, F, Æ og 5 telles for seg: barn lager dem gjerne korte, og da ligner en hel E mye på en med bare to.
+  // Høyrekanten av bokstaven måles i 24 høyder. Ryggen er den rette linjen de fleste ligger på, og armene er det som stikker ut.
+  var ARMER = { E: 3, F: 2, "Æ": 3, 5: 1 };
+  function harArmer(s, tegn) {
+    var B = 24, r = ramme(s), H = Math.max(r.h, 20), V0 = [], H0 = [], i, j, q;
+    for (i = 0; i < B; i++) { V0.push(1e9); H0.push(-1e9); }
+    function sett(x, y) { var b = Math.max(0, Math.min(B - 1, Math.floor((y - r.y0) / H * B))); if (x < V0[b]) V0[b] = x; if (x > H0[b]) H0[b] = x; }
+    s.forEach(function (st) { st.forEach(function (p, n) { var a = st[n - 1] || p, ant = Math.ceil(Math.hypot(p[0] - a[0], p[1] - a[1]) / 2) || 1; for (q = 0; q <= ant; q++) sett(a[0] + (p[0] - a[0]) * q / ant, a[1] + (p[1] - a[1]) * q / ant); }); });
+    if (tegn === "5") { for (i = 0; i < B * 0.25; i++) if (H0[i] - V0[i] > H * 0.13) return true; return false; }
+    var best = -1, rygg = null;
+    for (i = 0; i < B; i++) for (j = i + 4; j < B; j++) {
+      if (H0[i] < -1e8 || H0[j] < -1e8) continue; var k = (H0[j] - H0[i]) / (j - i), n = 0; if (Math.abs(k) * B > H * 0.5) continue;
+      for (q = 0; q < B; q++) { var d = H0[q] - H0[i] - k * (q - i); if (Math.abs(d) < H * 0.05) n++; else if (d < 0 && H0[q] > -1e8) n -= 0.5; }
+      if (n > best) { best = n; rygg = function (y) { return this.a + this.k * y; }.bind({ a: H0[i] - k * i, k: k }); }
+    }
+    if (!rygg) return false;
+    var antall = 0, inne = false; for (i = 0; i < B; i++) { var ut = H0[i] - rygg(i) > H * 0.1; if (ut && !inne) antall++; inne = ut; }
+    return antall >= ARMER[tegn];
+  }
+  function manglerStrek(s, tegn, dHel, linjer, naboer) {
+    if (tegn === "i" || tegn === "j") return harMerke(s, false, naboer) ? null : { strek: 1, av: 0 };
+    if (tegn === "!" || tegn === "?") return harMerke(s, true, naboer) ? null : { strek: 1, av: 0 };
+    if (tegn === ":") return s.length > 1 ? null : { strek: 1, av: 0 };
+    var u = uferdige(tegn), krav = UFERDIG_KRAV, sikkert = false; if (!u.length) return null;
+    if (ARMER[tegn]) {
+      if (!harArmer(s, tegn)) { sikkert = true; u = u.filter(function (x) { return x.mangler > 0; }); }
+      else if (tegn === "Æ") { u = u.filter(function (x) { return x.mangler < 2; }); krav = 0.06; } // armene er der, men ryggen eller skråstreken kan mangle
+      else return null;
+    }
+    var d = avstander(s, null, linjer, u), best = u.slice().sort(function (a, b) { return d[a.tegn] - d[b.tegn]; })[0];
+    return sikkert || d[best.tegn] < dHel - krav ? { strek: best.mangler, av: d[best.tegn], mal: best.streker } : null;
+  }
+  function mangelTekst(c, i) {
+    if (c === "i" || c === "j") return "Husk prikken over " + c + "-en!";
+    if (c === "å") return i === 1 ? "Husk ringen over å-en!" : "Nesten ferdig! Det mangler en strek.";
+    if (c === "Å" && i === 3) return "Husk ringen på toppen!";
+    if (c === "!" || c === "?") return "Husk prikken under!";
+    if (c === ":") return "Husk begge prikkene!";
+    if ((/[ft]/.test(c) && i === 1) || (/[AHÅ]/.test(c) && i === 2)) return "Husk streken på tvers!";
+    if (/[øØ]/.test(c) && i === 1) return "Husk den skrå streken!";
+    if (c === "Q" && i === 1) return "Husk den lille halen!";
+    if (/[T5]/.test(c) && i === 1) return "Husk taket på toppen!";
+    if (c === "E" && i > 0) return "E skal ha tre armer!";
+    if (c === "F" && i > 0) return "F skal ha to armer!";
+    return "Nesten ferdig! Det mangler en strek.";
+  }
+
   // Er dette bokstaven vi venter? Svaret forteller også hva det ligner på, og hva som skiller.
-  //   {riktig, lest, sikker 0–1, speilvendt, storliten, utenPrikk, liste}
+  //   {riktig, lest, sikker 0–1, speilvendt, storliten, mangler, liste}
+  //   mangler: null, eller {strek (nummer fra 0), tekst, form (resten ligner på bokstaven)} når bokstaven er begynt på, men ikke ferdig
   // valg: {linjer:{topp, grunn}, streng: "snill"|"vanlig"|"streng", storliten: "skill"|"likt", kandidater}
   function vurder(streker, tegn, valg) {
     valg = valg || {};
-    var ut = { riktig: false, ventet: tegn, lest: "", sikker: 0, speilvendt: false, storliten: false, utenPrikk: false, liste: [] };
+    var ut = { riktig: false, ventet: tegn, lest: "", sikker: 0, speilvendt: false, storliten: false, mangler: null, liste: [] };
     var s = rensStreker(streker); if (!s.length) return ut;
     s = iLinjer(s, valg.linjer);
     // En liten klatt ved grunnlinjen er et punktum, uansett form.
@@ -579,7 +657,10 @@
         if (ok) { ok = false; ut.lest = ut.liste[0].tegn; }
       }
     }
-    ut.utenPrikk = ok && "ij".indexOf(tegn) >= 0 && !merker(s).over;
+    if (!ut.speilvendt && !ut.storliten) {
+      var m = manglerStrek(s, tegn, dE, valg.linjer, valg.naboer && iLinjer(rensStreker(valg.naboer), valg.linjer));
+      if (m && (ok || (m.mal && m.av < krav.tak * 0.6 && (best === null || m.av < d[best] + 0.05)) || (m.mal && ut.liste[0].tegn === tegn && m.av < krav.tak))) { ut.mangler = { strek: m.strek, tekst: mangelTekst(tegn, m.strek), form: ok, mal: m.mal || null }; ok = false; ut.lest = tegn; }
+    }
     ut.riktig = ok;
     ut.sikker = Math.max(0, Math.min(1, 0.5 + (ok ? 1 : -1) * ((best === null ? 0.5 : d[best]) - dE) * 1.6));
     if (!ok) ut.sikker = Math.max(ut.sikker, 1 - ut.sikker);
@@ -781,10 +862,11 @@
       ".hand-glid{transition:transform .35s ease}",
       ".hand-ruter{position:relative}",
       ".hand-rute{position:absolute;border:3px solid var(--ht);border-radius:16px;background:var(--hk);box-sizing:border-box;overflow:hidden;transition:background .2s,border-color .2s}",
-      ".hand-rute svg{position:absolute;inset:0;width:100%;height:100%}",
+      ".hand-rute>svg{position:absolute;inset:0;width:100%;height:100%}",
       ".hand-rute.fast{background:transparent;border-style:dashed;border-color:var(--hl)}",
       ".hand-rute.ok{border-color:var(--ho);background:color-mix(in srgb,var(--ho) 14%,var(--hk))}",
       ".hand-rute.feil{border-color:var(--hf);background:color-mix(in srgb,var(--hf) 12%,var(--hk))}",
+      ".hand-rute.mangler{border-color:var(--hf);border-style:dashed}.hand .hmangler{stroke:var(--hf);opacity:.55;animation:handmangler 1s ease-in-out infinite}@keyframes handmangler{50%{opacity:.15}}",
       ".hand-rute.na{box-shadow:0 0 0 4px color-mix(in srgb,var(--hb) 35%,transparent)}",
       ".hand-lest{position:absolute;display:grid;place-items:center;min-width:34px;height:34px;padding:0 6px;border-radius:17px;border:2.5px solid var(--ht);background:var(--hk);color:var(--ht);font-size:15px;z-index:3;transform:translate(-50%,-50%);box-sizing:border-box}",
       ".hand-lest.ok{background:var(--ho);color:#fff}.hand-lest.feil{background:var(--hf);color:#fff}",
@@ -1104,8 +1186,8 @@
   //   hemmelig    ikke røp riktig bokstav før andre feil (diktat)
   //   verktoy     false skjuler knappene, melding: false skjuler beskjedene (bruk «hendelse» i stedet)
   //   hoyde       høyeste høyde i px (tall eller funksjon),  vinkel: skrått ark i grader
-  //   ved(tekst, res), ferdig(res), hendelse(type, info): "ok" | "feil" | "strek" | "vis"
-  // res: {tekst, riktig, perTegn: [{ventet, lest, sikker, riktig, speilvendt, storliten, forsok}]}
+  //   ved(tekst, res), ferdig(res), hendelse(type, info): "ok" | "feil" | "mangler" | "strek" | "vis"
+  // res: {tekst, riktig, perTegn: [{ventet, lest, sikker, riktig, speilvendt, storliten, mangler (teksten), forsok}]}
   function felt(el, valg) {
     valg = valg || {};
     if (valg.linje) return linjefelt(el, valg);
@@ -1166,11 +1248,12 @@
         var o = oppsett(q.ventet)[0].streker; o.forEach(function (st) { ns("path", { d: sti(st), "class": "hvei" }, g); }); o.forEach(function (st) { pilerSvg(g, st); });
         ns("circle", { r: 7, cx: o[0][0][0], cy: o[0][0][1], "class": "hstart" }, g);
       } else if (t && q.status !== "ok" && vink === "start") { var p = oppsett(q.ventet)[0].streker[0][0]; ns("circle", { r: 7, cx: p[0], cy: p[1], "class": "hstart" }, g); }
-      q.el.className = "hand-rute" + (q.fast ? " fast" : "") + (q.status ? " " + q.status : "");
+      if (q.status === "mangler") manglende(q);
+      q.el.className = "hand-rute" + (q.fast ? " fast" : "") + (q.status ? " " + q.status : "") + (na === q.i ? " na" : "");
     }
     function merke(q) {
       if (q.tag) { q.tag.remove(); q.tag = null; }
-      if (!q.lest || q.fast || (ord && !q.status)) return;
+      if (!q.lest || q.fast || (ord && (!q.status || q.status === "mangler"))) return;
       var knapp = !ord && !q.skrevet, t = lag(knapp ? "button" : "div", "hand-lest " + (ord ? q.status : ""), ark); q.tag = t;
       if (knapp) { t.type = "button"; t.title = "Trykk for å bytte"; t.setAttribute("aria-label", "Jeg leste " + q.lest + ". Trykk for å bytte."); t.addEventListener("click", function () { bytt(q); }); }
       t.innerHTML = q.status === "ok" ? "✓" : svg(q.lest, { em: 1.15, tykk: 13 });
@@ -1196,7 +1279,7 @@
       vinkel: valg.vinkel,
       start: function (p) {
         strek = [p]; var q = ruteFor(p); if (!q) return;
-        if (na !== q.i) { if (na >= 0 && ruter[na].streker.length && ruter[na].status !== "ok") { clearTimeout(tid[na]); vurderRute(ruter[na], true); } sett(q.i); }
+        if (na !== q.i) { if (na >= 0 && ruter[na].streker.length && ruter[na].status !== "ok" && ruter[na].status !== "mangler") { clearTimeout(tid[na]); vurderRute(ruter[na], true); } sett(q.i); }
         else clearTimeout(tid[na]);
         if (q.status === "feil" || q.skrevet) tomRute(q);
         ctx = cv.getContext("2d"); fargeNa = farge(boks, "--hand-blekk", "#2563eb");
@@ -1216,7 +1299,7 @@
         var q = ruter[best]; if (q0 && q !== q0 && q.status === "ok") q = q0;
         var e = s.map(function (p) { return tilEnhet(q, p); });
         if (q.status === "ok" && lengde(e) < 12) return tegn(); // et hvilende håndledd skal ikke ødelegge en ferdig bokstav
-        if (q.status) { q.status = ""; q.el.className = "hand-rute"; merke(q); }
+        if (q.status) { q.status = ""; bakgrunn(q); merke(q); }
         q.streker.push(e); if (na !== q.i) sett(q.i); tegn();
         if (valg.hendelse) valg.hendelse("strek", { i: q.i });
         planlegg(q);
@@ -1230,6 +1313,19 @@
       tid[q.i] = setTimeout(function () { vurderRute(q, false); if (q.status !== "ok" && lever) tid[q.i] = setTimeout(function () { vurderRute(q, true); }, valg.pause || 1300); }, 420);
     }
 
+    // Begynt på riktig bokstav, men en strek mangler. Det som er skrevet, blir stående, og barnet legger bare til resten.
+    function mangler(q, r) {
+      q.res = r; q.lest = q.ventet; q.status = "mangler"; bakgrunn(q); merke(q); tegn(); minn(q); meld();
+    }
+    function minn(q) { var t = q.res.mangler.tekst; si(t); if (valg.hendelse) valg.hendelse("mangler", { i: q.i, tegn: q.ventet, res: q.res, tekst: t, tale: t }); }
+    // Streken som mangler, vises svakt der den skal være i forhold til det barnet har skrevet.
+    function manglende(q) {
+      var m = q.res.mangler, st = TEGN[q.ventet].streker, s = st[m.strek], a = ramme(m.mal || st.filter(function (_, i) { return i !== m.strek; })), b = ramme(q.streker), fy = b.h > 12 && a.h > 12 ? b.h / a.h : 1, fx = b.b > 12 && a.b > 24 ? b.b / a.b : fy;
+      var p = s.map(function (z) { return [b.cx + (z[0] - a.cx) * fx, b.cy + (z[1] - a.cy) * fy]; });
+      if ("ij".indexOf(q.ventet) >= 0) { var topp = q.streker.map(function (z) { return z[0]; }).sort(function (x, y) { return x[1] - y[1]; })[0]; p = [[topp[0], topp[1] - 23], [topp[0] + 0.6, topp[1] - 22]]; }
+      ns("path", { d: sti(p), "class": "hvei hmangler" }, q.svg);
+    }
+
     function vurderRute(q, siste) {
       if (!lever || q.fast || (!q.streker.length && !q.skrevet)) return;
       if (!ord) {
@@ -1240,13 +1336,17 @@
       if (q.skrevet) { var lik = q.skrevet === q.ventet || (q.skrevet.toLowerCase() === q.ventet.toLowerCase()); r = { riktig: q.skrevet === q.ventet || (lik && valg.storliten === "likt"), lest: q.skrevet, sikker: 1, storliten: lik && q.skrevet !== q.ventet, speilvendt: false }; }
       else r = vurder(q.streker, q.ventet, { linjer: { topp: 0, grunn: 100 }, streng: valg.streng, storliten: valg.storliten });
       if (!r.riktig && !siste) return;
+      if (r.mangler && valg.hemmelig && !r.mangler.form && "ijtf".indexOf(q.ventet) < 0) r.mangler = null; // a i stedet for å i en diktat er en feil bokstav, og det skal ikke røpes
+      if (r.mangler) return mangler(q, r);
       var forrige = q.status; q.res = r; q.lest = r.lest; q.status = r.riktig ? "ok" : "feil";
       if (!r.riktig) { q.feil++; q.forst = q.forst || r.lest; }
       bakgrunn(q); merke(q); tegn();
       if (r.riktig) {
         if (forrige !== "ok" && valg.hendelse) valg.hendelse("ok", { i: q.i, tegn: q.ventet, res: r });
-        si(r.utenPrikk ? "Fint! Husk prikken over " + q.ventet + "-en." : "");
+        si("");
         var neste = ruter.filter(function (z) { return !z.fast && z.status !== "ok"; });
+        // Er bare de uferdige igjen, minner vi om dem: mange setter alle prikkene til slutt.
+        if (neste.length && neste.every(function (z) { return z.status === "mangler"; })) minn(neste[0]);
         if (!neste.length) fullfor(); else if (na === q.i || q.skrevet) { var et = neste.filter(function (z) { return z.i > q.i; })[0] || neste[0]; if (q.skrevet) sett(et.i); }
       } else {
         q.el.classList.remove("rist"); q.el.getBoundingClientRect(); q.el.classList.add("rist");
@@ -1265,6 +1365,7 @@
         return { tekst: t, tale: t };
       }
       if (rop) return { tekst: (r.sikker > 0.62 && r.lest !== v ? "Jeg leste «" + r.lest + "». " : "Den var vanskelig å lese. ") + "Her skal det være " + (v === l ? "«" + v + "»." : "stor «" + v + "»."), tale: "Her skal det være " + navn(v) + ". " + ((tegnFor(v) || {}).slik || "") };
+      if (r.lest === v) return { tekst: "Den var vanskelig å lese. Prøv en gang til.", tale: "Prøv en gang til." };
       return { tekst: "Jeg leste «" + r.lest + "». Si ordet sakte, og prøv igjen.", tale: "Si ordet sakte, og prøv igjen." };
     }
     function si(tekst, q) {
@@ -1298,7 +1399,7 @@
     function tekst() { return ruter.map(function (q) { return q.fast ? q.ventet : (q.lest || ""); }).join(""); }
     function resultat() {
       return { tekst: tekst(), riktig: !!ord && ruter.every(function (q) { return q.fast || q.status === "ok"; }),
-        perTegn: ruter.filter(function (q) { return !q.fast; }).map(function (q) { var r = q.res || {}; return { ventet: q.ventet, lest: q.lest, sikker: ord ? (r.sikker || 0) : (q.liste && q.liste[0] ? q.liste[0].score : 0), riktig: q.status === "ok", speilvendt: !!r.speilvendt, storliten: !!r.storliten, forsok: q.feil + 1, forst: q.forst || q.lest }; }) };
+        perTegn: ruter.filter(function (q) { return !q.fast; }).map(function (q) { var r = q.res || {}; return { ventet: q.ventet, lest: q.lest, sikker: ord ? (r.sikker || 0) : (q.liste && q.liste[0] ? q.liste[0].score : 0), riktig: q.status === "ok", speilvendt: !!r.speilvendt, mangler: q.status === "mangler" ? r.mangler.tekst : "", storliten: !!r.storliten, forsok: q.feil + 1, forst: q.forst || q.lest }; }) };
     }
     function meld() { if (valg.ved) valg.ved(tekst(), resultat()); }
     function fullfor() { if (ferdigMeldt) return; ferdigMeldt = true; sett(-1); if (valg.ferdig) setTimeout(function () { if (lever) valg.ferdig(resultat()); }, 250); }
@@ -1441,8 +1542,8 @@
       if (!b[3]) { res.ekstra++; var e = grupper[b[0]]; res.felt.push({ x0: e.x0, x1: e.x1, y0: e.linje * RAD + OVER - 20, y1: e.linje * RAD + OVER + 150, ok: false }); res.riktig = false; return; }
       var c = kost(b[0], b[1], b[2], b[3]); if (b[3] > 1) { res.mellomrom = true; res.riktig = false; }
       c.o.forEach(function (tegn, n) {
-        var v = vurder(c.d[n], tegn, { linjer: L, streng: valg.streng, storliten: valg.storliten }), r = ramme(c.d[n]);
-        res.perTegn.push({ ventet: tegn, lest: v.lest, sikker: v.sikker, riktig: v.riktig, speilvendt: v.speilvendt, storliten: v.storliten });
+        var naboer = c.d.reduce(function (x, y, z) { return z === n ? x : x.concat(y); }, []), v = vurder(c.d[n], tegn, { naboer: naboer, linjer: L, streng: valg.streng, storliten: valg.storliten }), r = ramme(c.d[n]);
+        res.perTegn.push({ ventet: tegn, lest: v.lest, sikker: v.sikker, riktig: v.riktig, speilvendt: v.speilvendt, storliten: v.storliten, mangler: v.mangler ? v.mangler.tekst : "" });
         if (!v.riktig) { res.riktig = false; res.felt.push({ x0: r.x0, x1: r.x1, y0: c.linje * RAD + OVER - 20, y1: c.linje * RAD + OVER + 150, ok: false }); }
       });
     });
@@ -1476,6 +1577,7 @@
       var g = r.perTegn.filter(function (p) { return !p.riktig && p.lest; })[0], t;
       if (r.mangler.length) t = "Ordet «" + r.mangler[0] + "» mangler, eller er vanskelig å lese.";
       else if (r.mellomrom) t = "Husk mellomrom mellom ordene. En finger bred holder.";
+      else if (g && g.mangler) t = g.mangler;
       else if (g && g.speilvendt) t = "Oi, " + g.ventet + "-en ble speilvendt! Snu den andre veien.";
       else if (g && g.storliten) t = g.ventet === g.ventet.toLowerCase() ? "«" + g.ventet + "» skal være liten her." : "Her skal det være stor «" + g.ventet + "».";
       else if (g) t = "Se på den merkede bokstaven. Her skal det være «" + g.ventet + "».";

@@ -43,11 +43,11 @@
   function rekke() { let n = 0; const d = new Date(); if (sekDag(iso(d)) < 60) d.setDate(d.getDate() - 1); while (sekDag(iso(d)) >= 60) { n++; d.setDate(d.getDate() - 1); } return n; }
 
   /* ---------- Fremgang ---------- */
-  const st = id => Math.min(3, +S.p[id] || 0), apen = i => i === 0 || S.alle === true || st(BOK.alle[i].id) > 0 || st(BOK.alle[i - 1].id) > 0;
+  const st = id => Math.min(3, +S.p[id] || 0); // ingenting er låst (eieren 28. desember 2026): alle leksjoner og sanger kan tas når som helst
   const kapFerdig = k => BOK.kap[k].l.every(l => st(l.id) > 0), antFerdig = () => BOK.alle.filter(l => st(l.id)).length, neste = () => { const i = BOK.alle.findIndex(l => !st(l.id)); return i < 0 ? BOK.alle.length - 1 : i; };
   const sangLeksjon = {}; BOK.alle.forEach(l => { if (l.ov.s && !sangLeksjon[l.ov.s]) sangLeksjon[l.ov.s] = l; });
-  // Tonene barnet har møtt. Voksne som har låst opp alt, får alle fra boka.
-  const kan = () => { let m = 0; BOK.alle.forEach((l, i) => { if (st(l.id)) m = i; }); const t = BOK.laert(S.alle === true ? BOK.alle.length - 1 : m); return (t.length >= 3 ? t : ["B4", "A4", "G4"]).sort((a, b) => LYD.midi(a) - LYD.midi(b)); };
+  // Tonene barnet har møtt: til og med den siste leksjonen med stjerner.
+  const kan = () => { let m = 0; BOK.alle.forEach((l, i) => { if (st(l.id)) m = i; }); const t = BOK.laert(m); return (t.length >= 3 ? t : ["B4", "A4", "G4"]).sort((a, b) => LYD.midi(a) - LYD.midi(b)); };
 
   /* ---------- Opplesing ---------- */
   const auto = () => STEMME.paa();   // felles bryter for alle sidene (/stemme.js). tving = noen trykket på en lytteknapp
@@ -112,14 +112,14 @@
       <div class="kunst">${helten()}</div></div>
       <div class="verk">${VERKTOY.map(([k, t]) => `<a class="vk" href="#v/${k}" style="text-decoration:none;color:var(--ink)">${vik(k)}<span>${t}</span></a>`).join("")}</div>
       ${BOK.kap.map((k, ki) => `<section class="kap" style="--kf:${TEGN.KFARGE[ki]}"><div class="kaph">${TEGN.medalje(ki, !!S.medalje[ki])}<div><h2>${ki + 1}. ${k.t}</h2><p class="small">${k.u}${S.premier[ki] ? ` · Premie: ${esc(S.premier[ki])}` : ""}</p></div></div><div class="tiles">${k.l.map(l => {
-        const a = apen(l.i), s = st(l.id), n = (l.lar || [])[0];
-        return `<button type="button" class="tile ${a ? "" : "laast"} ${l.i === i && !alt ? "neste" : ""}" data-l="${l.i}" aria-label="${l.t}${a ? s ? `, ${s} stjerner` : "" : ", låst"}"><span class="tn">${!a ? IKON.laas : n ? GREP.tekst(n) : l.li + 1}</span><span class="tt">${l.t.replace("genstem", "gen&shy;stem")}</span><span class="ts">${[1, 2, 3].map(x => TEGN.stjerne(x <= s, 19)).join("")}</span></button>`;
+        const s = st(l.id), n = (l.lar || [])[0];
+        return `<button type="button" class="tile ${l.i === i && !alt ? "neste" : ""}" data-l="${l.i}" aria-label="${l.t}${s ? `, ${s} stjerner` : ""}"><span class="tn">${n ? GREP.tekst(n) : l.li + 1}</span><span class="tt">${l.t.replace("genstem", "gen&shy;stem")}</span><span class="ts">${[1, 2, 3].map(x => TEGN.stjerne(x <= s, 19)).join("")}</span></button>`;
       }).join("")}</div></section>`).join("")}
       <p class="small" style="text-align:center">Lyden fra mikrofonen blir på denne enheten. Den lagres ikke og sendes ikke noe sted.</p>`;
     try { SKATT.vis($("#mynt")); } catch (e) { $("#mynt").remove(); }
   }
   rot.addEventListener("click", e => {
-    const t = e.target.closest("[data-l]"); if (t) { LYD.start(); const i = +t.dataset.l; if (!apen(i)) { t.classList.remove("bad"); void t.offsetWidth; t.classList.add("bad"); si("Den er låst ennå. Gjør den forrige først."); return; } location.hash = "l/" + BOK.alle[i].id; return; }
+    const t = e.target.closest("[data-l]"); if (t) { LYD.start(); location.hash = "l/" + BOK.alle[+t.dataset.l].id; return; }
     const s = e.target.closest("[data-sys]"); if (s) { S.system = s.dataset.sys; lagre(); vis(); return; }
     if (e.target.closest("[data-voksne]")) return port(); if (e.target.closest("[data-les]")) { LYD.start(); return lesSiden(); }
   });
@@ -172,8 +172,8 @@
   const V = {};
   V.sanger = () => {
     const l = Object.keys(sangLeksjon).map(s => ({ s, l: sangLeksjon[s], egen: /^Egen/.test(SANG[s].o) }));
-    const tegn = q => { const rad = x => { const a = apen(x.l.i), n = st(x.l.id); return `<a class="lr ${a ? "" : "laast"}" ${a ? `href="#s/${x.s}"` : 'aria-disabled="true"'} style="--kf:${TEGN.KFARGE[x.l.ki]};text-decoration:none;color:var(--ink)"><span class="nr">${a ? x.l.ki + 1 : IKON.laas}</span><span style="flex:1">${esc(SANG[x.s].t)}<small>${esc(SANG[x.s].o)}</small></span><span class="ts">${n ? TEGN.stjerne(true, 19) + n : ""}</span></a>`; }; $(".sl").innerHTML = `<h3 style="margin:14px 0 8px">Sanger og stykker</h3><div class="liste">${l.filter(x => !x.egen).map(rad).join("")}</div><h3 style="margin:18px 0 8px">Øvelser</h3><div class="liste">${l.filter(x => x.egen).map(rad).join("")}</div>`; };
-    rot.innerHTML = topp("Sangbok") + `<p class="small">${l.filter(x => !x.egen).length} sanger og ${l.filter(x => x.egen).length} øvelser. En sang låses opp når du kommer til den i boka. Tallet viser kapittelet.</p><div class="sl"></div>`; tegn();
+    const tegn = q => { const rad = x => { const n = st(x.l.id); return `<a class="lr" href="#s/${x.s}" style="--kf:${TEGN.KFARGE[x.l.ki]};text-decoration:none;color:var(--ink)"><span class="nr">${x.l.ki + 1}</span><span style="flex:1">${esc(SANG[x.s].t)}<small>${esc(SANG[x.s].o)}</small></span><span class="ts">${n ? TEGN.stjerne(true, 19) + n : ""}</span></a>`; }; $(".sl").innerHTML = `<h3 style="margin:14px 0 8px">Sanger og stykker</h3><div class="liste">${l.filter(x => !x.egen).map(rad).join("")}</div><h3 style="margin:18px 0 8px">Øvelser</h3><div class="liste">${l.filter(x => x.egen).map(rad).join("")}</div>`; };
+    rot.innerHTML = topp("Sangbok") + `<p class="small">${l.filter(x => !x.egen).length} sanger og ${l.filter(x => x.egen).length} øvelser. Tallet viser hvilket kapittel sangen hører til.</p><div class="sl"></div>`; tegn();
   };
   V.grep = () => {
     let n = kan()[kan().length - 1], mot = null, modus = false, fl = null, sc = null, alt = null, trT = null;
@@ -282,21 +282,21 @@
     let arm = false;
     rot.innerHTML = topp("For voksne") + `<div class="kort"><label class="felt">Navn (vises på forsiden og diplomet)<input id="fNavn" maxlength="30" autocomplete="off" value="${esc(S.navn || "")}"></label>
       <p style="font-weight:700;margin-bottom:6px">Hvilken fløyte?</p><div class="rad">${["barokk", "tysk"].map(s => `<button type="button" class="pill" data-s="${s}" aria-pressed="${S.system === s}">${s === "tysk" ? "Tysk (G)" : "Barokk, engelsk (B)"}</button>`).join("")}</div><p class="small" style="margin:8px 0 12px">Tell hullene foran, ovenfra. Er hull 4 mindre enn hull 5, er fløyta barokk. Er hull 5 minst, er den tysk. Forskjellen er bare noen få grep, mest F og Fiss.</p>
-      <label class="hake"><input type="checkbox" id="fAlle" ${S.alle === true ? "checked" : ""}> Lås opp alle leksjonene</label><p style="font-weight:700;margin:12px 0 6px">Stemmen som leser høyt</p><div class="rad">${STEMME.velgknapp()}</div></div>
+      <p class="small">Alle leksjoner og sanger er åpne og kan tas når som helst.</p><p style="font-weight:700;margin:12px 0 6px">Stemmen som leser høyt</p><div class="rad">${STEMME.velgknapp()}</div></div>
       <div class="kort"><h3>Premier</h3><p class="small" style="margin:4px 0 12px">Skriv inn en premie for hvert kapittel, om du vil. Den vises på forsiden, og når medaljen er tatt.</p>${BOK.kap.map((k, i) => `<label class="felt">${i + 1}. ${k.t}<input data-pr="${i}" maxlength="60" autocomplete="off" placeholder="For eksempel: velge fredagsfilm" value="${esc(S.premier[i] || "")}"></label>`).join("")}</div>
       <div class="kort"><h3>Godt å vite</h3><ul style="margin:8px 0 0;padding-left:20px;display:grid;gap:8px"><li>Barnet kan bruke en ekte fløyte med mikrofonen, spille sammen med siden, eller bruke skjermfløyta. Alt kan også fullføres med «Jeg klarte det».</li><li>Bruker dere mikrofonen: sett nettbrettet en halv meter unna, og skru av annen musikk. Lyden lagres ikke og sendes ikke noe sted.</li><li>Ikke alle fløyter er stemt helt likt. Siden lærer det underveis, så pila viser pusten og ikke fløyta.</li><li>Skal barnet holde mange fingre på skjermfløyta på iPad, bør dere slå av fleringersbevegelsene: Innstillinger, så «Multitasking og bevegelser». Ellers kan iPaden bytte app.</li><li>Litt hver dag er bedre enn mye på en gang. Fem til ti minutter er nok.</li><li>Mynter: 5 for en ny leksjon, 1 for hver ny stjerne, 10 for en medalje og 3 for ti minutter øving på en dag. De brukes på Barnas side.</li></ul></div>
       <div class="kort"><h3>Begynn på nytt</h3><p class="small" style="margin:4px 0 12px">Sletter stjerner, klistremerker, medaljer og øvedagboka. Navn, premier og myntene beholdes.</p><button type="button" class="big alt" data-null>Nullstill fremgangen</button></div><p class="small" style="text-align:center"><a href="/">Til forsiden av skuff.no</a></p>`;
-    $("#fNavn").oninput = e => { S.navn = e.target.value.slice(0, 30); lagre(); }; $("#fAlle").onchange = e => { S.alle = e.target.checked; lagre(); };
+    $("#fNavn").oninput = e => { S.navn = e.target.value.slice(0, 30); lagre(); };
     rot.querySelectorAll("[data-pr]").forEach(x => x.oninput = () => { S.premier[x.dataset.pr] = x.value.slice(0, 60); lagre(); });
     rot.querySelectorAll("[data-s]").forEach(b => b.onclick = () => { S.system = b.dataset.s; lagre(); rot.querySelectorAll("[data-s]").forEach(x => x.setAttribute("aria-pressed", x === b)); });
-    $("[data-null]").onclick = e => { if (!arm) { arm = true; e.target.textContent = "Trykk en gang til for å slette"; setTimeout(() => { arm = false; if (document.contains(e.target)) e.target.textContent = "Nullstill fremgangen"; }, 5000); return; } S = { navn: S.navn || "", system: S.system, premier: S.premier, vis: S.vis, alle: S.alle === true, p: {}, medalje: {}, ovd: {}, best: {}, diplom: "", nullstilt: Date.now() }; lagre(); arm = false; e.target.textContent = "Fremgangen er nullstilt"; e.target.disabled = true; };
+    $("[data-null]").onclick = e => { if (!arm) { arm = true; e.target.textContent = "Trykk en gang til for å slette"; setTimeout(() => { arm = false; if (document.contains(e.target)) e.target.textContent = "Nullstill fremgangen"; }, 5000); return; } S = { navn: S.navn || "", system: S.system, premier: S.premier, vis: S.vis, p: {}, medalje: {}, ovd: {}, best: {}, diplom: "", nullstilt: Date.now() }; lagre(); arm = false; e.target.textContent = "Fremgangen er nullstilt"; e.target.disabled = true; };
   };
 
   /* ---------- Adressene ---------- */
   function vis() {
     rens(); const [a, b] = location.hash.slice(1).split("/"); side = a || "hjem"; document.body.dataset.side = side; scrollTo(0, 0);
-    if (a === "l") { const l = BOK.alle.find(x => x.id === b); if (l && (apen(l.i) || l.id === "k1-system")) { document.title = l.t + " – Fløyteboka"; return leksjon(l); } return gaaTil(""); }
-    if (a === "s") { const l = Object.hasOwn(sangLeksjon, b || "") && sangLeksjon[b]; if (l && apen(l.i)) { document.title = SANG[b].t + " – Fløyteboka"; return oving(l); } return gaaTil("v/sanger"); }
+    if (a === "l") { const l = BOK.alle.find(x => x.id === b); if (l) { document.title = l.t + " – Fløyteboka"; return leksjon(l); } return gaaTil(""); }
+    if (a === "s") { const l = Object.hasOwn(sangLeksjon, b || "") && sangLeksjon[b]; if (l) { document.title = SANG[b].t + " – Fløyteboka"; return oving(l); } return gaaTil("v/sanger"); }
     if (a === "v" && Object.hasOwn(V, b || "")) { document.title = "Fløyteboka"; const f = V[b](); if (typeof f === "function") stopp = f; return; }
     document.title = "Fløyteboka"; forside();
   }

@@ -20,11 +20,11 @@
    De fem vanskelighetsgradene: hver ferdighet har fem oppdrag med like mange oppgaver, ett per nivå n i oppgave(n, r).
    ============================================================ */
 const GRADER = [
-  { n: 1, navn: "Start", om: "Rett etter forklaringen" },
-  { n: 2, navn: "Øve", om: "Vanlige oppgaver" },
-  { n: 3, navn: "Trygg", om: "Dette skal man kunne på trinnet" },
-  { n: 4, navn: "Sterk", om: "Sammensatte oppgaver" },
-  { n: 5, navn: "Ekspert", om: "Tenk selv og finn veien" }
+  { n: 1, navn: "Start", kort: "Lettest", om: "De letteste oppgavene, rett etter forklaringen" },
+  { n: 2, navn: "Øve", kort: "Vanlige", om: "Vanlige oppgaver, så det sitter" },
+  { n: 3, navn: "Trygg", kort: "Trinnets mål", om: "Dette skal man kunne på trinnet" },
+  { n: 4, navn: "Sterk", kort: "Flere steg", om: "Sammensatte oppgaver med flere ting å tenke på" },
+  { n: 5, navn: "Ekspert", kort: "Vanskeligst", om: "De vanskeligste oppgavene. Tenk selv og finn veien" }
 ];
 const PER_OPPDRAG = 10;   // oppgaver i hvert oppdrag, likt for alle ferdigheter og grader
 
