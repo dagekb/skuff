@@ -889,6 +889,8 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - Lytting (skrevet på nytt 28. desember 2026: eieren måtte prøve fire–fem ganger, og den hørte som oftest C): `lytt.js` ser bare på det som er nytt i lyden ved hvert anslag, og har ingen faste lydgrenser, for iPad-mikrofonen
   er svak. Ikke gå tilbake til å lete etter én grunntone i hele lyden: C, E og G som klinger sammen, blir da en C. Prøv endringer med `node pianoboka/lytt-test.js` (pianolyd regnet ut, ikke et ekte piano).
 - Lyd på iPad: Safari slår bare på lyden når fingeren slippes (`PIANO.vekk()`), og `navigator.audioSession` må være `playback`, ellers er pianoet stumt når stillebryteren er på (`PIANO.okt()`).
+- «Skjul pianoet» (eieren, samme dag: «Greit å skjule det når man spiller på ekte piano. Men det må komme tydelig opp hvilke tone den hører»): klassen `utenpiano`, husket i `innst.skjulPiano`, bare i øvelser som kan lytte.
+  «Spill nå» og «Jeg hører» blir da to store felt, og tonen som høres, får ✓ eller ✕ (`visHort()` i `ovelser.js`).
 - Bare tonenavnet sjekkes, ikke oktaven. «Jeg spilte det på ekte piano»
   finnes alltid. Lyden lagres eller sendes aldri.
 - Lagring i localStorage `skuff-pianobok-v1`: `p[id]` stjerner, `med`, `prem` og `dipl` per kapittel, `sanger`, `rekord`, `tid[dato][enhet]`
