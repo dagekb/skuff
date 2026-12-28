@@ -13,7 +13,7 @@
    resten av uken og de to neste hele ukene:
      - uteoppgaver havner på dager med opphold og plussgrader
      - dager med barnet får bare små oppgaver, og få av dem
-     - bortedager får ingenting
+     - bortedager og dager med besøk får ingenting
    I tillegg viser den middagen fra Matplan, eller foreslår en middag
    bygget på det som er på tilbud i butikkene man har valgt.
 
@@ -68,7 +68,7 @@ function nyTilstand() {
       gjennomgangDag: 0,    // ukesgjennomgang (søndag)
       bursdagVarsel: 7      // dager før en bursdag man minnes på den
     },
-    dager: {},        // "YYYY-MM-DD" -> { barn, borte, hoppet: [id], ekstra: [id], middag: n, energi, notat }
+    dager: {},        // "YYYY-MM-DD" -> { barn, borte, besok, hoppet: [id], ekstra: [id], middag: n, energi, notat }
     oppgaver: [],
     avtaler: [],      // { id, tittel, dato, tid, varighet, gjenta: "" | "uke" | "aar", type: "avtale" | "bursdag" }
     vaner: [],        // { id, navn, ikon, maal (ganger per uke), logg: [dato] }
@@ -97,11 +97,11 @@ function migrer(st) {
   if (typeof st.gjennomgang !== "string") st.gjennomgang = "";
   st.skjultForslag = (Array.isArray(st.skjultForslag) ? st.skjultForslag : []).filter(x => typeof x === "string").slice(-500);   // aldri foreslå igjen
   for (const k of ["matplanDag", "handledag", "gjennomgangDag", "bursdagVarsel"]) if (!(i[k] >= 0)) i[k] = ny.innst[k];
-  st.logg = st.logg.slice(-400);
+  st.logg = st.logg.slice(-800);
   // Avtaler som var for over to måneder siden og ikke gjentas, trengs ikke.
   const gammel = LIVSPLAN.iso(pluss(iDag(), -60));
   st.avtaler = st.avtaler.filter(a => a && a.dato && (a.gjenta || a.type === "bursdag" || a.dato >= gammel));
-  st.vaner.forEach(v => { if (!Array.isArray(v.logg)) v.logg = []; v.logg = v.logg.slice(-200); });
+  st.vaner.forEach(v => { if (!Array.isArray(v.logg)) v.logg = []; v.logg = v.logg.slice(-400); });
   // Markeringer som er mer enn halvannen måned gamle trengs ikke lenger.
   const grense = LIVSPLAN.iso(pluss(iDag(), -45));
   for (const k in st.dager) if (k < grense) delete st.dager[k];
@@ -248,8 +248,10 @@ function kortVaer(v) { return v ? `${vaerIkon(v.kode)} ${grader(v.maks)}` : ""; 
 
 // Minutter til oppgaver en dag: grunntiden for dagen, justert for energien man har meldt og tiden avtaler tar.
 const ENERGI = { lav: { navn: "Lite energi", ikon: "😴", faktor: 0.5 }, normal: { navn: "Vanlig", ikon: "🙂", faktor: 1 }, mye: { navn: "Mye energi", ikon: "⚡", faktor: 1.4 } };
+// Dager uten oppgaver: man er borte eller har besøk
+function fri(st) { return st.borte || st.besok; }
 function kapasitet(d, st) {
-  if (st.borte) return 0;
+  if (fri(st)) return 0;
   const k = state.innst.kap, m = state.dager[iso(d)] || {};
   let min = st.barn ? k.barn : d.getDay() === 0 || d.getDay() === 6 ? k.helg : k.hverdag;
   if (ENERGI[m.energi]) min *= ENERGI[m.energi].faktor;
@@ -279,7 +281,7 @@ function lagPlan() {
   const plassert = {};
 
   function kan(o, dg, tvang) {
-    if (dg.st.borte || dg.hoppet.includes(o.id)) return false;
+    if (fri(dg.st) || dg.hoppet.includes(o.id)) return false;
     if (o.neste && dg.iso < o.neste) return false;
     if (dg.st.barn && !kortOppgave(o)) return false;
     if (o.sted === "ute" && harVaer && dg.fint !== true) return false;
@@ -298,11 +300,12 @@ function lagPlan() {
   // Det man selv har valgt å gjøre en dag, står der.
   dager.forEach((dg, i) => dg.ekstra.forEach(id => {
     const o = aktive.find(x => x.id === id);
-    if (o && plassert[o.id] === undefined && !dg.st.borte) sett(o, i);
+    if (o && plassert[o.id] === undefined && !fri(dg.st)) sett(o, i);
   }));
-  // Oppgaver som hører til én bestemt dag (o.dag, fra autopiloten), står der, også på reisedager og dager med barnet.
+  // Oppgaver som hører til én bestemt dag (o.dag, fra autopiloten), står der, også på reisedager og dager med barnet,
+  // men ikke når man har besøk. Da finner den en annen dag.
   const dagNr = o => o.dag ? LIVSPLAN.dagerMellom(start, fraIso(o.dag)) : -1;
-  const hoppetDag = o => { const i = dagNr(o); return i >= 0 && i < ANTALL_DAGER && dager[i].hoppet.includes(o.id); };
+  const hoppetDag = o => { const i = dagNr(o); return i >= 0 && i < ANTALL_DAGER && (dager[i].hoppet.includes(o.id) || dager[i].st.besok); };
   aktive.forEach(o => {
     const i = dagNr(o);
     if (i >= 0 && i < ANTALL_DAGER && plassert[o.id] === undefined && !hoppetDag(o)) sett(o, i);
@@ -334,13 +337,15 @@ function lagPlan() {
         let best = Infinity;
         for (let i = 0; i <= sist; i++) {
           const dg = dager[i];
-          if (dg.st.borte || dg.hoppet.includes(o.id) || (o.neste && dg.iso < o.neste)) continue;
+          if (fri(dg.st) || dg.hoppet.includes(o.id) || (o.neste && dg.iso < o.neste)) continue;
           const nedbor = dg.v ? dg.v.nedbor : 99;   // dager uten værmelding velges sist
           if (nedbor < best) { best = nedbor; valgt = i; }
         }
         tross = valgt >= 0;
       }
     }
+    // Kom besøket i veien for fristen, tas oppgaven så snart de har dratt.
+    if (valgt < 0 && dager.slice(0, sist + 1).some(dg => dg.st.besok)) for (let i = sist + 1; i < ANTALL_DAGER && valgt < 0; i++) if (kan(o, dager[i], true)) valgt = i;
     if (valgt >= 0) sett(o, valgt, tross);
     else venter.push({ o, grunn: grunnFor(o, dager, harVaer) });
   }
@@ -352,7 +357,7 @@ function grunnFor(o, dager, harVaer) {
   if (o.dag && o.dag > sist) return "Kommer " + dagTekst(fraIso(o.dag));
   if (o.neste && o.neste > sist) return "Neste gang " + dagTekst(fraIso(o.neste));
   if (o.sted === "ute" && harVaer) return "Venter på fint vær";
-  if (!kortOppgave(o) && dager.every(dg => dg.st.borte || dg.st.barn)) return "Venter på en dag uten " + barnNavn();
+  if (!kortOppgave(o) && dager.every(dg => fri(dg.st) || dg.st.barn)) return "Venter på en dag uten " + barnNavn();
   return "Ikke plass de neste to ukene";
 }
 
@@ -554,10 +559,12 @@ function statusKnapper(dg, kompakt) {
   if (kompakt) return `<div class="smaavalg">
     <button type="button" data-a="barn" data-dato="${dg.iso}" aria-pressed="${st.barn}" aria-label="Har ${esc(barnNavn())}" title="Har ${esc(barnNavn())}">👧</button>
     <button type="button" data-a="borte" data-dato="${dg.iso}" aria-pressed="${st.borte}" aria-label="Borte" title="Borte">🧳</button>
+    <button type="button" data-a="besok" data-dato="${dg.iso}" aria-pressed="${st.besok}" aria-label="Har besøk" title="Har besøk">☕</button>
   </div>`;
   return `<div class="statusvalg">
     <button type="button" data-a="barn" data-dato="${dg.iso}" aria-pressed="${st.barn}">👧 ${esc(barnNavn())}</button>
     <button type="button" data-a="borte" data-dato="${dg.iso}" aria-pressed="${st.borte}">🧳 Borte</button>
+    <button type="button" data-a="besok" data-dato="${dg.iso}" aria-pressed="${st.besok}" title="Har besøk: ingen oppgaver denne dagen">☕ Besøk</button>
   </div>`;
 }
 
@@ -581,6 +588,7 @@ function dagensIde(dg) {
   const v = dg.v, fint = dg.fint;
   let valg;
   if (dg.st.borte) valg = ["🧳 Du er borte. Ingen oppgaver i dag."];
+  else if (dg.st.besok) valg = ["☕ Du har besøk. Ingen oppgaver i dag, bare kos."];
   else if (dg.st.barn && v && erSno(v.kode) && v.maks <= 1) valg = [`❄️ Snø: ake eller lage snømann med ${navn}.`, `❄️ En snøtur med ${navn}, og varm kakao etterpå.`];
   else if (dg.st.barn && fint) valg = [`🌳 Fint vær: ta med ${navn} ut på tur eller til lekeplassen.`, `🚲 God dag for å sykle eller gå tur med ${navn}.`, `🌲 Ta med ${navn} på tur i skogen.`];
   else if (dg.st.barn && v) valg = [`🏠 Innedag med ${navn}: bake, spille spill eller tegne.`, `📚 En tur på biblioteket eller i svømmehallen med ${navn}?`, `🧩 Kos inne med ${navn}: puslespill, lego eller en film.`];
@@ -750,7 +758,7 @@ function visUke() {
   const mp = mat.status === "klar" ? matplan() : null;
   lastMat();
   let html = ukeValg("uke") + (typeof planleggKnapp === "function" ? planleggKnapp() : "") + (typeof gjennomgangKort === "function" ? gjennomgangKort(plan) : "") +
-    `<p class="ingress">Planen til og med søndag ${kortDato(plan.dager[plan.dager.length - 1].d)}. Den endrer seg når været, oppgavene, avtalene eller dagene dine endrer seg. Trykk 👧 eller 🧳 for å markere en dag.</p>${vaerMelding()}<div class="dager">`;
+    `<p class="ingress">Planen til og med søndag ${kortDato(plan.dager[plan.dager.length - 1].d)}. Den endrer seg når været, oppgavene, avtalene eller dagene dine endrer seg. Trykk 👧, 🧳 (borte) eller ☕ (besøk) for å markere en dag.</p>${vaerMelding()}<div class="dager">`;
   plan.dager.forEach((dg, i) => {
     const fra = mp ? matplanDag(dg.d, mp) : null;
     const middag = fra ? middagFraMatplan(fra.dag, mp) : null;
@@ -759,7 +767,7 @@ function visUke() {
     const energi = ENERGI[(state.dager[dg.iso] || {}).energi];
     if (i === 0 || dg.d.getDay() === 1) html += `<h3 class="ukeskille">${i === 0 ? "Denne uken" : "Uke " + ukeNokkel(dg.d).slice(-2)}</h3>`;
     html += `
-    <article class="dag ${dg.st.borte ? "borte" : ""} ${dg.st.barn ? "barn" : ""} ${helg ? "helg" : ""}">
+    <article class="dag ${dg.st.borte ? "borte" : dg.st.besok ? "besok" : ""} ${dg.st.barn ? "barn" : ""} ${helg ? "helg" : ""}">
       <header>
         <div class="dag-navn"><b>${stor(i < 2 ? dagTekst(dg.d) : UKEDAG[dg.d.getDay()])}</b> <span class="svak">${kortDato(dg.d)}</span></div>
         ${statusKnapper(dg, true)}
@@ -767,7 +775,7 @@ function visUke() {
       ${dg.v ? `<p class="dag-vaer ${dg.fint ? "fint" : ""}" title="${vaerOrd(dg.v.kode)}">${vaerIkon(dg.v.kode)} ${grader(dg.v.maks)}${dg.v.nedbor >= 1 ? ` · ${Math.round(dg.v.nedbor)} mm` : ""}${dg.fint ? " · fint for ute" : ""}</p>` : ""}
       ${avt.length ? `<ul class="smaa avt">${avt.map(a => `<li>${avtaleLinje(a, dg.d)}</li>`).join("")}</ul>` : ""}
       ${energi && energi.faktor !== 1 && !dg.st.borte ? `<p class="liten svak">${energi.ikon} ${energi.navn.toLowerCase()}</p>` : ""}
-      ${dg.st.borte && !dg.oppg.length ? "" : dg.oppg.length || dg.ferdige.length ? `<ul class="smaa">${dg.ferdige.map(o => `<li class="gjort">✓ ${esc(o.tekst)}</li>`).join("")}${dg.oppg.map(({ o }) => `<li>${o.sted === "ute" ? "🌳" : "🏠"} ${esc(o.tekst)}</li>`).join("")}</ul>` : `<p class="svak liten">Ingen oppgaver</p>`}
+      ${dg.st.borte && !dg.oppg.length ? "" : dg.oppg.length || dg.ferdige.length ? `<ul class="smaa">${dg.ferdige.map(o => `<li class="gjort">✓ ${esc(o.tekst)}</li>`).join("")}${dg.oppg.map(({ o }) => `<li>${o.sted === "ute" ? "🌳" : "🏠"} ${esc(o.tekst)}</li>`).join("")}</ul>` : `<p class="svak liten">${dg.st.besok ? "☕ Besøk, ingen oppgaver" : "Ingen oppgaver"}</p>`}
       ${middag && !dg.st.borte ? `<p class="liten">🍽️ ${esc(middag.navn)}</p>` : ""}
     </article>`;
   });
@@ -949,9 +957,9 @@ function visKalender() {
     const utenfor = d.getMonth() !== forste.getMonth();
     const st = LIVSPLAN.status(d, state), m = state.dager[iso(d)] || {};
     const egen = typeof m.barn === "boolean";
-    celler += `<button type="button" class="kdag ${utenfor ? "utenfor" : ""} ${st.barn ? "barn" : ""} ${st.borte ? "borte" : ""} ${egen ? "egen" : ""} ${iso(d) === idag ? "idag" : ""}"
-      data-a="merk" data-dato="${iso(d)}" aria-label="${UKEDAG[d.getDay()]} ${datoTekst(d)}${st.barn ? ", " + navn : ""}${st.borte ? ", borte" : ""}">
-      <span>${d.getDate()}</span><i>${st.borte ? "🧳" : ""}${st.barn ? "👧" : ""}${typeof avtaleMerke === "function" ? avtaleMerke(d) : ""}</i></button>`;
+    celler += `<button type="button" class="kdag ${utenfor ? "utenfor" : ""} ${st.barn ? "barn" : ""} ${st.borte ? "borte" : ""} ${st.besok ? "besok" : ""} ${egen ? "egen" : ""} ${iso(d) === idag ? "idag" : ""}"
+      data-a="merk" data-dato="${iso(d)}" aria-label="${UKEDAG[d.getDay()]} ${datoTekst(d)}${st.barn ? ", " + navn : ""}${st.borte ? ", borte" : ""}${st.besok ? ", har besøk" : ""}">
+      <span>${d.getDate()}</span><i>${st.borte ? "🧳" : ""}${st.barn ? "👧" : ""}${st.besok ? "☕" : ""}${typeof avtaleMerke === "function" ? avtaleMerke(d) : ""}</i></button>`;
   }
   const dagvalg = (r.ukedager || []).map((p, i) => `<label class="seg liten-seg"><input type="checkbox" data-c="regeldag" data-i="${i}" ${p ? "checked" : ""}><span>${UKEDAG_KORT[(i + 1) % 7]}</span></label>`).join("");
   return ukeValg("kalender") + `
@@ -964,9 +972,10 @@ function visKalender() {
     <div class="rad merkvalg">
       <label class="seg"><input type="radio" name="merk" data-c="merk" value="barn" ${merkMed === "barn" ? "checked" : ""}><span>👧 ${navn}</span></label>
       <label class="seg"><input type="radio" name="merk" data-c="merk" value="borte" ${merkMed === "borte" ? "checked" : ""}><span>🧳 Borte</span></label>
+      <label class="seg"><input type="radio" name="merk" data-c="merk" value="besok" ${merkMed === "besok" ? "checked" : ""}><span>☕ Besøk</span></label>
       <label class="seg"><input type="radio" name="merk" data-c="merk" value="avtale" ${merkMed === "avtale" ? "checked" : ""}><span>📌 Avtale</span></label>
     </div>
-    <p class="svak liten">${merkMed === "avtale" ? "Trykk på en dag for å legge inn en avtale den dagen." : `Trykk på dagene for å markere ${merkMed === "barn" ? "når du har " + navn : "når du er borte"}. Trykk igjen for å fjerne.`}</p>
+    <p class="svak liten">${merkMed === "avtale" ? "Trykk på en dag for å legge inn en avtale den dagen." : `Trykk på dagene for å markere ${merkMed === "barn" ? "når du har " + navn : merkMed === "besok" ? "når du har besøk. Da får du ingen oppgaver" : "når du er borte"}. Trykk igjen for å fjerne.`}</p>
     <div class="kalender">${["man", "tir", "ons", "tor", "fre", "lør", "søn"].map(d => `<b>${d}</b>`).join("")}${celler}</div>
   </section>
   <section class="kort">
@@ -992,14 +1001,14 @@ function merk(dIso, hva) {
   if (hva === "barn") {
     const ny = !LIVSPLAN.status(d, state).barn;
     if (ny === LIVSPLAN.etterRegel(state, d)) delete m.barn; else m.barn = ny;
-  } else if (m.borte) delete m.borte;
-  else m.borte = true;
+  } else if (m[hva]) delete m[hva];
+  else m[hva] = true;   // «borte» eller «besok»
   ryddDag(dIso);
   lagre(); render();
 }
 function ryddDag(dIso) {
   const m = state.dager[dIso];
-  if (m && Object.keys(m).every(k => m[k] === undefined || m[k] === false && k === "borte" || Array.isArray(m[k]) && !m[k].length || m[k] === 0)) delete state.dager[dIso];
+  if (m && Object.keys(m).every(k => m[k] === undefined || m[k] === false && (k === "borte" || k === "besok") || Array.isArray(m[k]) && !m[k].length || m[k] === 0)) delete state.dager[dIso];
 }
 
 /* ---------------- Fane: Innstillinger ---------------- */
@@ -1071,6 +1080,7 @@ const HANDLING = {};   // data-a -> funksjon(knapp, hendelse)
 const ENDRING = {};    // data-c -> funksjon(felt); gir true hvis den har tegnet selv
 
 function render() {
+  if (typeof flisDra !== "undefined" && flisDra) return;   // en flis dras; det tegnes når den slippes (fliser.js)
   if (!FANER[aktivFane]) aktivFane = "idag";
   const t = document.getElementById("fanetittel");
   if (t) t.textContent = TITLER[aktivFane] || "";
@@ -1104,7 +1114,7 @@ function ferdig(id) {
   if (o.gjenta > 0) o.neste = iso(pluss(iDag(), o.gjenta));
   else o.ferdig = true;
   state.logg.push({ d: idag, t: o.tekst.slice(0, 60), id: o.id });
-  state.logg = state.logg.slice(-400);
+  state.logg = state.logg.slice(-800);
   lagre(); render();
   visToast(o.gjenta > 0 ? "Bra jobba! Den kommer igjen " + dagTekst(fraIso(o.neste)) + "." : "Bra jobba! ✓");
 }
@@ -1126,7 +1136,7 @@ document.getElementById("app").addEventListener("click", e => {
   if (HANDLING[a]) { HANDLING[a](b, e); return; }
   switch (a) {
     case "fane": byttFane(b.dataset.fane); break;
-    case "barn": case "borte": merk(dato, a); break;
+    case "barn": case "borte": case "besok": merk(dato, a); break;
     case "merk":
       if (merkMed === "avtale") HANDLING.nyAvtale({ dataset: { dato } });
       else merk(dato, merkMed);

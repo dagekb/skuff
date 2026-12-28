@@ -19,16 +19,12 @@ const lagreInnst = () => skriv("tegnebrett-innst", INNST);
 
 // ---------- Opplesing ----------
 const TALE = {
-  stemme: null,
-  velg() { try { const v = speechSynthesis.getVoices().filter(s => /^(nb|no|nn)/i.test(s.lang)); this.stemme = v.find(s => /^nb/i.test(s.lang)) || v[0] || null; } catch (e) {} },
   si(t, ferdig) {
     if (!("speechSynthesis" in window) || !t) { ferdig && ferdig(); return; }
     try {
       speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(t);
-      if (!this.stemme) this.velg();
-      if (this.stemme) u.voice = this.stemme;
-      u.lang = "nb-NO"; u.rate = .92; u.pitch = 1.05;
+      STEMME.gi(u, "nb"); u.rate = .92; u.pitch = 1.05;
       if (ferdig) { u.onend = ferdig; u.onerror = ferdig; }
       this.siste = u; // Safari kan ellers rydde den bort før den er ferdig
       speechSynthesis.speak(u);
@@ -36,7 +32,6 @@ const TALE = {
   },
   stopp() { try { speechSynthesis.cancel(); } catch (e) {} }
 };
-if ("speechSynthesis" in window) { TALE.velg(); try { speechSynthesis.addEventListener("voiceschanged", () => TALE.velg()); } catch (e) {} }
 
 // ---------- Lyder ----------
 const LYD = (() => {

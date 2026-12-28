@@ -401,9 +401,7 @@ const KOKK = (() => {
       : n > steg.length ? "Ferdig. Vel bekomme!" : `Steg ${n}. ` + skaler(steg[n - 1], k.pers);
     stille();
     const u = new SpeechSynthesisUtterance(taletekst(t));
-    u.lang = "nb-NO"; u.rate = 0.95;
-    const st = speechSynthesis.getVoices().find(v => /^(nb|no)/i.test(v.lang));
-    if (st) u.voice = st;
+    STEMME.gi(u, "nb"); u.rate = 0.95;
     speechSynthesis.speak(u);
   }
 
@@ -433,7 +431,7 @@ const KOKK = (() => {
     let ringer = false;
     tider.forEach(t => {
       if (naa < t.slutt) return;
-      if (!t.ringt) { t.ringt = true; t.sist = 0; lagreTider(); tegnTider(); if (k && STEMME.paa() && "speechSynthesis" in window) { const u = new SpeechSynthesisUtterance(`${t.navn}. Tiden er ute.`); u.lang = "nb-NO"; speechSynthesis.speak(u); } }
+      if (!t.ringt) { t.ringt = true; t.sist = 0; lagreTider(); tegnTider(); if (k && STEMME.paa() && "speechSynthesis" in window) { const u = new SpeechSynthesisUtterance(`${t.navn}. Tiden er ute.`); STEMME.gi(u, "nb"); speechSynthesis.speak(u); } }
       // Ringer hvert tredje sekund, men gir seg etter to minutter.
       if (naa - t.slutt < 12e4) ringer = true;
     });

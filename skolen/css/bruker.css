@@ -1,0 +1,14 @@
+/* Beskjeden om hvor fremdriften lagres, og skjemaet for å lage bruker (js/bruker.js). Forsiden, øvingen og bokhylla bruker de samme navnene på fargene */
+.lagr{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px;margin:4px clamp(14px,3vw,56px) 10px;padding:10px 16px;background:var(--kort);color:var(--ink);border:1px solid var(--svak);border-left:6px solid var(--gul,#ffd23f);border-radius:12px;font-size:16px;line-height:1.4}
+.lagr p{margin:0}.lagr>:first-child{flex:1 1 280px}.lagr>div:last-child{display:flex;flex-wrap:wrap;gap:8px}
+.lagr-kn{min-height:44px;padding:6px 16px;border:1.5px solid var(--ink);border-radius:10px;background:var(--ink);color:var(--kort);font:inherit;font-weight:700;cursor:pointer}.lagr-kn.svak{background:none;color:var(--ink)}
+.lagr.stor{max-width:none;margin:0 0 16px;padding:16px 18px;border:var(--bk) solid var(--kant);border-left:8px solid var(--gul);border-radius:var(--rad);box-shadow:var(--sk4)}.lagr.stor h2{font-size:22px;margin:0 0 4px}.lagr.stor .lagr-t{flex:1 1 380px}.lagr.stor .lagr-t p{max-width:44em;font-size:17px}
+.lagr.stor.inne{padding:8px 16px;border-left-width:var(--bk);box-shadow:none}
+/* Hos de yngste står det i kortet øverst, for kartet ruller rett til planeten man er på */
+.reisekort .lagr-k{flex:1 1 100%;font-size:15px;margin:-6px 0 -8px}[data-stil=lek] body[data-side=kart]>.lagr{display:none}
+.i-okt .lagr,.leses-bok .lagr{display:none}
+@media print{.lagr{display:none!important}}
+.ko-ark{--pm-bg:var(--kort);--pm-fg:var(--ink);--pm-dempet:var(--svak);--pm-linje:var(--felt);--pm-kort:var(--kort);--pm-aksent:var(--bla,#1d5fd6);--pm-knapp:var(--ink);--pm-paa:var(--kort);--pm-feil:var(--rod,#d92d1c)}
+.ko-ark h2{text-align:left}
+/* I innstillingene og på velkomstsiden */
+.lagr-l{padding:0;border:0;background:none;color:inherit;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px}

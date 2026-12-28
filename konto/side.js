@@ -2,7 +2,7 @@
 // Alt som vises, settes med textContent, for navn og tekster er skrevet av andre.
 (() => {
   "use strict";
-  const { el, knapp, kall, NAVN, API } = KONTO, $ = id => document.getElementById(id), felt = $("innhold"), KN = "kn";
+  const { el, knapp, kall, NAVN, API, AAPNE } = KONTO, LUKKEDE = Object.keys(NAVN).filter(o => !AAPNE.includes(o)) /* de åpne trenger man ikke tilgang til */, $ = id => document.getElementById(id), felt = $("innhold"), KN = "kn";
   const BARN = ["spill", "barn", "skolen", "skriveboka", "tegnebrettet", "pianoboka", "gitarboka", "floyteboka", "bokstaver"], FAMILIE = [...BARN, "tilbud", "kino", "livsplanleggeren", "matplan", "huset", "slektstre"];
   const STATUS = { ny: "Ikke spurt", venter: "Venter", aktiv: "Har tilgang", sperret: "Stengt ute" };
   let meg = null, fane = "", nr = 0, skjult = [];
@@ -31,9 +31,9 @@
     const ut = []; const status = el("div", "kort");
     if (meg.admin) status.append(el("p", "", "Du er admin og har tilgang til alt."));
     else if (meg.eier) { const k = knapp("Send meg lenken", KN + " hoved", () => gjor(k, async () => { await kall("eier", {}); meld("Lenken er sendt. Åpne e-posten på denne enheten, og velg et passord."); })); status.append(el("p", "", `Du står som eier av skuff.no. For å bli admin må du bekrefte at ${meg.epost} er din: vi sender en lenke dit, og du velger et passord. Ser du den ikke, så sjekk søppelposten.`), k); }
-    else if (meg.status === "aktiv") { status.append(el("p", "", "Du har tilgang til " + (meg.omraader.length ? "disse sidene:" : "ingenting ennå. Eieren kan gi deg mer."))); const s = el("div", "steder"); for (const o of (meg.omraader.includes("alt") ? ["spill", "barn", "skolen", "livsplanleggeren"] : meg.omraader).filter(o => !meg.skjult.includes(o))) { const a = el("a", KN, NAVN[o] || o); a.href = o === "voksenspill" ? "/spill/18-pluss/" : `/${o}/`; s.append(a); } if (meg.omraader.includes("alt")) { const a = el("a", KN, "Alle sidene"); a.href = "/"; s.append(a); } status.append(s); }
+    else if (meg.status === "aktiv") { status.append(el("p", "", "Du har tilgang til " + "disse sidene:")); const s = el("div", "steder"); for (const o of (meg.omraader.includes("alt") ? ["spill", "barn", "skolen", "livsplanleggeren"] : [...new Set([...meg.omraader, ...AAPNE])]).filter(o => AAPNE.includes(o) || !meg.skjult.includes(o))) { const a = el("a", KN, NAVN[o] || o); a.href = o === "voksenspill" ? "/spill/18-pluss/" : `/${o}/`; s.append(a); } if (meg.omraader.includes("alt")) { const a = el("a", KN, "Alle sidene"); a.href = "/"; s.append(a); } status.append(s); }
     else if (meg.status === "sperret") status.append(el("p", "", "Kontoen er stengt ute av skuff.no. Snakk med eieren hvis det er feil."));
-    else { const k = knapp("Be om tilgang", KN + " hoved", () => gjor(k, async () => { await kall("be", {}); await hentMeg(); })); status.append(el("p", "", meg.status === "venter" ? "Eieren har fått beskjed, og må slippe deg inn. Spillene dine lagres på kontoen så lenge." : "Eieren må slippe deg inn på skuff.no.")); if (meg.status === "ny") status.append(k); }
+    else { const k = knapp("Be om tilgang", KN + " hoved", () => gjor(k, async () => { await kall("be", {}); await hentMeg(); })); status.append(el("p", "", "Skolen er åpen for alle, og det du gjør der, lagres på brukeren din. " + (meg.status === "venter" ? "Eieren har fått beskjed om at du vil inn på resten av skuff.no, og må slippe deg inn." : "Vil du inn på resten av skuff.no, må eieren slippe deg inn.")), lag("div", "steder", Object.assign(el("a", KN, "Gå til Skolen"), { href: "/skolen/" }))); if (meg.status === "ny") status.append(k); }
     if (meg.mangler) { const d = el("div", "kort ko"); d.append(el("p", "", "Legg inn fødselsdatoen din. Noen sider er bare for dem over 18 år." + (meg.admin ? "" : " Du kan ikke endre den selv etterpå.")), KONTO.fodtskjema(async () => { await hentMeg(); meld("Lagret."); })); ut.push(d); }
     ut.push(status);
     const a = el("a", KN, "Navn, e-post og passord"), lu = knapp("Bytt konto eller logg ut", KN, () => KONTO.velger()); a.href = API.replace("brukerkonto.php", "konto/"); ut.push(lag("div", "rad", a, lu)); if (meg.fodt) ut.push(el("p", "dempet fodt", `Født ${fodtdato(meg.fodt)}.` + (meg.admin ? "" : " Er det feil, må eieren rette det.")));
@@ -44,12 +44,12 @@
 
   /* ---------- Brukere ---------- */
   function omraadevelger(valgte) {
-    const f = el("fieldset"), alle = Object.keys(NAVN), kryss = {}, rute = el("div", "kryss"), alt = inn("checkbox", "alt"); alt.checked = valgte.includes("alt"); const l = lag("label", "bryter", alt, "Alt, også nye sider");
+    const f = el("fieldset"), alle = LUKKEDE, kryss = {}, rute = el("div", "kryss"), alt = inn("checkbox", "alt"); alt.checked = valgte.includes("alt"); const l = lag("label", "bryter", alt, "Alt, også nye sider");
     const under = el("p", "dempet"), linjer = {}; for (const o of alle) { const c = kryss[o] = inn("checkbox", o); c.checked = valgte.includes(o); rute.append(linjer[o] = lag("label", "", c, NAVN[o])); }
     const vis = () => { rute.hidden = alt.checked; }, sett = liste => { alt.checked = false; for (const o of alle) kryss[o].checked = liste.includes(o); vis(); }; alt.onchange = vis; vis();
-    f.append(el("legend", "", "Tilgang til"), lag("div", "rad", knapp("Barn", KN, () => sett(BARN)), knapp("Familie", KN, () => sett(FAMILIE)), knapp("Ingen", KN, () => sett([])), l), rute, under);
+    f.append(el("legend", "", "Tilgang til"), lag("div", "rad", knapp("Barn", KN, () => sett(BARN)), knapp("Familie", KN, () => sett(FAMILIE)), knapp("Ingen", KN, () => sett([])), l), rute, el("p", "dempet", "Skolen er åpen for alle, og står ikke her."), under);
     // under 18: det som er skjult, står ikke i listen, og tjenesten stopper det uansett
-    const alder = d => { const ung = under18(d); under.hidden = !ung; under.textContent = "Skjult til 18 år: " + skjult.map(o => NAVN[o]).join(", ") + "."; for (const o of alle) linjer[o].hidden = ung && skjult.includes(o); };
+    const alder = d => { const ung = under18(d); under.hidden = !ung; under.textContent = "Skjult til 18 år: " + skjult.filter(o => alle.includes(o)).map(o => NAVN[o]).join(", ") + "."; for (const o of alle) linjer[o].hidden = ung && skjult.includes(o); };
     return { f, alder, hent: () => alt.checked ? ["alt"] : alle.filter(o => kryss[o].checked) };
   }
   function brukerkort(b, aapen) {
@@ -76,7 +76,7 @@
   async function visInnst() {
     const min = ++nr, d = await kall("brukere"); if (min !== nr) return; skjult = d.skjult; const pin = inn("checkbox", "pin", { checked: d.pin }), med = d.brukere.filter(b => b.status === "aktiv" && !b.admin).length;
     pin.onchange = () => gjor(pin, async () => { if (!pin.checked && !confirm(`Slå av pinkoden? Da slipper bare de med konto inn. ${med === 1 ? "Én bruker" : med + " brukere"} har tilgang i tillegg til deg.`)) { pin.checked = true; return; } const v = pin.checked; try { await kall("innstilling", { pin: v }); } catch (e) { pin.checked = !v; throw e; } meld(v ? "Pinkoden er på." : "Pinkoden er av. Alle må logge inn."); });
-    const ung = el("fieldset"), rute = el("div", "kryss"), alle = Object.keys(NAVN), valg = alle.map(o => { const c = inn("checkbox", o, { checked: skjult.includes(o), disabled: o === "voksenspill" }); c.onchange = () => gjor(null, async () => { const ny = alle.filter((x, i) => valg[i].checked); try { await kall("innstilling", { skjult: ny }); } catch (e) { c.checked = !c.checked; throw e; } skjult = ny; meld(`${NAVN[o]} ${c.checked ? "er skjult for" : "vises for"} dem under 18.`); }); rute.append(lag("label", "", c, NAVN[o])); return c; });
+    const ung = el("fieldset"), rute = el("div", "kryss"), alle = LUKKEDE, valg = alle.map(o => { const c = inn("checkbox", o, { checked: skjult.includes(o), disabled: o === "voksenspill" }); c.onchange = () => gjor(null, async () => { const ny = alle.filter((x, i) => valg[i].checked); try { await kall("innstilling", { skjult: ny }); } catch (e) { c.checked = !c.checked; throw e; } skjult = ny; meld(`${NAVN[o]} ${c.checked ? "er skjult for" : "vises for"} dem under 18.`); }); rute.append(lag("label", "", c, NAVN[o])); return c; });
     ung.style.margin = "0"; ung.append(el("legend", "", "Skjult for dem under 18"), el("p", "dempet", "Gjelder uansett hva brukeren ellers har tilgang til. Spill 18+ er alltid skjult."), rute);
     felt.replaceChildren(lag("div", "kort", lag("label", "bryter", pin, "Pinkoden slipper inn uten konto"), el("p", "dempet", "Så lenge den er på, kommer alle som kan koden, inn på alt, uansett alder og hva du har krysset av på brukerne. Gi familien brukere først, og slå den av etterpå.")), lag("div", "kort", ung));
   }

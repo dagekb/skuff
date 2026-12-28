@@ -21,7 +21,7 @@ p.lys,.paa{color:var(--paa)}.paa2{color:var(--paas)}
 .midt{text-align:center}.midtk{display:block;margin:16px auto}
 .paa2 a{color:var(--paal)}
 .gr{color:var(--gronn)}
-#app{max-width:900px;margin:0 auto;padding:8px 14px calc(104px + env(safe-area-inset-bottom))}
+#app{--sm:clamp(14px,3vw,56px);margin:0 auto;padding:8px var(--sm) calc(104px + env(safe-area-inset-bottom))}
 .kort{background:var(--kort);border:var(--bk) solid var(--kant);border-radius:calc(22px*var(--rk));padding:16px;margin:0 0 14px;box-shadow:var(--sk5)}
 .kort.smal{max-width:420px;margin:30px auto}
 .knapp{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:8px 20px;border:var(--bk) solid var(--kant);border-radius:calc(16px*var(--rk));background:var(--f);color:#fff;font-weight:var(--fet);font-size:19px;text-decoration:none;box-shadow:var(--sk4);transition:transform .08s,opacity .2s;text-align:center;line-height:1.2}
@@ -39,7 +39,7 @@ textarea.stor{font-size:19px;font-weight:600}
 .skrivefelt::placeholder{color:var(--svak);opacity:.8;font-weight:600}
 
 /* Topp og bunn */
-.topp{max-width:900px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:8px 14px;color:var(--paa)}
+.topp{margin:0 auto;display:flex;align-items:center;gap:8px;padding:8px clamp(14px,3vw,56px);color:var(--paa)}
 .topp a.hjem{white-space:nowrap;color:var(--paa);text-decoration:none;font-weight:var(--fet);min-height:44px;display:flex;align-items:center;margin-right:auto}
 .pille{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border-radius:99px;background:var(--slor);font-weight:var(--fet);white-space:nowrap}
 .pille svg{flex:none}
@@ -376,3 +376,53 @@ mus-spill{display:block;max-width:560px;margin:0 auto;width:100%}.mnoter,.mklave
 .fopp-tips{padding:11px 18px;border-top:2px dashed color-mix(in srgb,var(--f) 45%,var(--kort));font-size:.96em}
 @container (max-width:460px){.fopp-k{grid-template-columns:1fr}.fopp-t{padding:12px 14px;gap:12px}.fopp-i,.fopp-g{padding:12px 14px}.fopp-h{font-size:1.25em}.fopp:has(.fopp-bs) .fopp-g{padding-left:14px}.fopp:has(.fopp-bs) .fopp-i ul{columns:1}.fopp-bs{grid-template-columns:1fr 1fr;gap:12px}.fopp-bs .fopp-l{gap:6px}.fopp-bs .fopp-l em{flex-basis:23px;height:23px;margin-top:6px}.fopp-bs .fopp-r{gap:5px}.fopp-tips{padding:10px 14px}.fopp:not(:has(.fopp-g)) .fopp-i ul{grid-template-columns:1fr}}
 @media print{.fopp{break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}.fopp-r>i{background:none!important;border-color:var(--ink)!important}.fopp-r>i::after{display:none!important}.fopp-r input:checked~span{color:inherit;text-decoration:none}}
+/* Skiltene på planetkartet har én strek per fag, og må ikke bli bredere enn mobilen */
+@media (max-width:480px){.stopp,.skilt{width:200px}.skilt{width:100%}.streker{display:flex;gap:4px}.streker i{flex:1;width:auto}}
+
+/* ---------- Hele bredden (eieren ba om det 28. desember 2026) ----------  Sidene fyller skjermen, men linjene med tekst blir aldri lange */
+.kort>p,.kap p,.phode p,.gradtekst,.paa2,.mesterk p,.ingress,.maalsett li p{max-width:46em}.midt>p,p.midt{max-width:none}
+/* Temaene: hvert kapittel er sitt eget felt, så bredt som det trenger. Hos de yngste er temaene store fliser */
+.kaps{display:flex;flex-wrap:wrap;gap:clamp(14px,1.6vw,26px)}
+[data-stil=lek] .kap{flex:var(--n) 1 min(100%,calc(var(--n)*196px + 40px));min-width:0;padding:clamp(14px,1.5vw,24px);border-radius:32px;background:var(--kf);color:var(--ink);box-shadow:0 6px 0 #0003}
+[data-stil=lek] .kap h2{color:inherit;margin:0;font-size:clamp(24px,2vw,30px)}[data-stil=lek] .kap p{color:inherit;opacity:.82;margin:0;font-size:17px}[data-stil=lek] .kaph{margin:0 4px 16px}
+[data-stil=lek] .kap:nth-child(6n+1){--kf:#ffe39a;--kd:#6b5113}[data-stil=lek] .kap:nth-child(6n+2){--kf:#bfe6ff;--kd:#1d4c75}[data-stil=lek] .kap:nth-child(6n+3){--kf:#ffd0dd;--kd:#702f4c}[data-stil=lek] .kap:nth-child(6n+4){--kf:#c9f0c4;--kd:#235535}[data-stil=lek] .kap:nth-child(6n+5){--kf:#dfd2ff;--kd:#4b3688}[data-stil=lek] .kap:nth-child(6n){--kf:#ffd6b0;--kd:#74401c}
+:root[data-stil=lek][data-tema=mork] .kap{background:var(--kd);color:#fff}@media (prefers-color-scheme:dark){:root[data-stil=lek]:not([data-tema=lys]) .kap{background:var(--kd);color:#fff}}
+[data-stil=lek] .kap .ferd{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:14px}
+.fkb{position:relative;display:flex;flex-direction:column;min-width:0}.fkb>.fk{flex:1;width:100%}
+[data-stil=lek] .kap .fk{flex-direction:column;justify-content:flex-start;text-align:center;gap:10px;padding:18px 10px 14px;border:0;border-radius:26px;box-shadow:0 5px 0 #0000002e;transition:transform .15s}@media (hover:hover){[data-stil=lek] .kap .fk:hover{transform:translateY(-4px)}}
+[data-stil=lek] .kap .fk .fi{position:relative;overflow:visible;white-space:nowrap;letter-spacing:-.06em;width:88px;height:88px;font-size:44px;border:0;border-radius:50%;background:radial-gradient(closest-side,var(--l) 84%,transparent 85.5%),conic-gradient(var(--f) calc(var(--a)*360deg),var(--felt) 0);color:#1d1a2f}[data-stil=lek] .kap .fk .fi.halv{font-size:26px}[data-stil=lek] .kap .fk .fi.smaa{font-size:20px}[data-stil=lek] .kap .fk .fi.mini{font-size:16px}
+[data-stil=lek] .kap .fk.klart .fi{color:#1d1a2f}[data-stil=lek] .kap .fk.klart .fi::after{content:"✓";position:absolute;right:-4px;bottom:-2px;width:32px;height:32px;border-radius:50%;background:var(--ok);color:#fff;font-size:20px;display:grid;place-items:center}
+[data-stil=lek] .kap .fn{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%}[data-stil=lek] .kap .fn b{padding:0;font-size:19px;line-height:1.2}[data-stil=lek] .kap .fp{margin:0}[data-stil=lek] .kap .fp>i{display:none}[data-stil=lek] .kap .fp small{white-space:normal;font-size:15px}
+.fkfilm{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;text-decoration:none;font-weight:var(--fet);color:var(--ink)}.fkfilm i{font-style:normal;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--gul);color:var(--gult);font-size:12px;line-height:1}
+[data-stil=lek] .fkfilm{margin-top:10px;border-radius:99px;background:var(--kort);box-shadow:0 3px 0 #0000002e}.fkfilm.sett i{background:var(--ok);color:#fff}
+/* De eldre: overskriften til venstre og temaene som nummererte linjer til høyre */
+.kaph>i{font-style:normal}
+:root:not([data-stil=lek]) .kaps{display:block}
+:root:not([data-stil=lek]) .kap{padding:26px 0;border-top:1px solid var(--slor2)}
+:root:not([data-stil=lek]) .kaph{display:flex;gap:14px;align-items:baseline;margin-bottom:12px}:root:not([data-stil=lek]) .kaph h2{margin:0;font-size:22px;line-height:1.2}:root:not([data-stil=lek]) .kaph p{margin:6px 0 0;font-size:16px}
+:root:not([data-stil=lek]) .kaph>i{min-width:1.1em;font-size:22px;line-height:1.2;font-weight:var(--fet);color:var(--fk1,var(--paas))}
+:root:not([data-stil=lek]) .kap .ferd{grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:0 clamp(18px,2.4vw,40px)}
+:root:not([data-stil=lek]) .kap .fk{min-height:66px;padding:10px 4px;gap:14px;border:0;border-bottom:1px solid var(--slor2);border-radius:0;background:none;box-shadow:none;color:var(--paa)}:root:not([data-stil=lek]) .kap .fk:active{transform:none}
+@media (hover:hover){:root:not([data-stil=lek]) .kap .fk:hover{background:var(--slor)}:root:not([data-stil=lek]) .kap .fk:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}}
+.fnr{flex:none;width:40px;font-variant-numeric:tabular-nums;font-size:16px;font-weight:600;color:var(--paas)}.fk.klart .fnr{color:var(--fk1,var(--ok));font-weight:800;font-size:19px}
+:root:not([data-stil=lek]) .kap .fp{margin-top:4px}:root:not([data-stil=lek]) .kap .fp>i{max-width:120px;height:5px;background:linear-gradient(90deg,var(--fk1,var(--f)) calc(var(--a)*100%),var(--slor2) 0)}:root:not([data-stil=lek]) .kap .fp small{color:var(--paas)}
+@media (min-width:1000px){:root:not([data-stil=lek]) .kap{display:grid;grid-template-columns:minmax(220px,24%) minmax(0,1fr);gap:10px clamp(28px,4vw,72px);padding:32px 0}:root:not([data-stil=lek]) .kap .ferd{border-top:0;margin-top:-10px}}
+.phode h1 small{display:inline-block;font-size:.55em;font-weight:600;letter-spacing:0;color:var(--paas);margin-left:.35em}
+/* Film og tekst i boksen om temaet */
+.fbgang{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.fbgang button{display:flex;align-items:center;gap:12px;text-align:left;min-height:74px;padding:10px 14px;border:var(--bk) solid var(--kant);border-radius:calc(20px*var(--rk));background:#fff3c9;color:#1d1a2f}.fbgang button+button{background:#d6eeff}.fbgang i{font-style:normal;font-size:32px;line-height:1}.fbgang b,.fbgang small{display:block;line-height:1.2}.fbgang small{font-size:14px;margin-top:2px}@media (max-width:420px){.fbgang button{flex-direction:column;text-align:center;gap:4px;padding:10px 6px}.fbgang small{display:none}}
+/* Lister og kort i flere spalter når det er plass */
+@media (min-width:1100px){body:is([data-side=voksen],[data-side=fremgang],[data-side=tekster]) #app:not(:has(#v-port)){columns:2;column-gap:20px}body:is([data-side=voksen],[data-side=fremgang],[data-side=tekster]) #app:not(:has(#v-port))>:is(h1,.boklenke){column-span:all}body:is([data-side=voksen],[data-side=fremgang],[data-side=tekster]) #app>.kort{break-inside:avoid}.trinnliste{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}.trinnliste>a:nth-child(2){border:0}}
+.smal{max-width:560px;margin-inline:auto}.velk{max-width:1100px;margin-inline:auto}
+.boklenke a+a{margin-left:22px}
+@media (max-width:480px){[data-stil=lek] .kap .fkb:last-child:nth-child(odd){grid-column:1/-1}}
+/* Øktene på store skjermer: tegningen til venstre og svaret til høyre, og større tekst */
+@media (min-width:1100px){.okt,.okt.todelt{max-width:1560px}.i-okt #app:has(.todelt){max-width:none}
+.okt:not(.todelt) .opg:has(>.ofig){display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:clamp(24px,3vw,56px);align-content:center;align-items:center}.okt:not(.todelt) .opg:has(>.ofig)>*{grid-column:2;min-width:0}.okt:not(.todelt) .opg:has(>.ofig)>.ofig{grid-column:1;grid-row:1/span 6}.okt:not(.todelt) .opg:has(>.ofig)>.sprad{align-self:end}
+.okt:not(.todelt) .opg:not(:has(>.ofig))>.svar:not(:has(>.valg)){width:100%;max-width:960px;margin-inline:auto}
+.okt .nyf{width:100%;max-width:1200px;margin-inline:auto}.okt .fork-t{max-width:46em;margin-inline:auto}}
+@media (min-width:1400px) and (min-height:760px){.okt .opg{padding:34px 40px}.okt .sp{font-size:31px}.okt .valgk{font-size:26px;min-height:76px}.okt .fork-t{font-size:28px}.okt .nyf .fork-fig{zoom:1.75}}
+/* Kartet på store skjermer: planetene i bølger bortover, så hele reisen synes på én gang */
+@media (min-width:1000px){.kart{display:grid;grid-template-columns:repeat(5,1fr);justify-items:center;gap:34px 8px;padding:34px 0 60px}.kart .stopp{transform:translateY(calc(sin(var(--i)*1.257)*22px))}.kart .stopp::before{top:58px;left:calc(100% + 1vw);width:8px;height:8px;box-shadow:-16px 0 0 #ffffff50,16px 0 0 #ffffff50}.kart .stopp:nth-child(5n)::before,.kart .stopp:last-child::before{display:none}}
+@media (min-width:1000px) and (max-width:1300px){.kart .stopp,.kart .skilt{width:190px}}
+@media (min-width:900px){.ofot{clip-path:inset(0 -100vmax)}.ofot:not(.ok,.ikke){background:none}.ofot.ok{box-shadow:0 0 0 100vmax var(--okl);border-radius:0}.ofot.ikke{box-shadow:0 0 0 100vmax var(--ikkel);border-radius:0}[data-stil=toff] .ofot:not(.ok,.ikke){background:none}}
+@media (min-width:1100px){.opg:not(:has(>.ofig))>.svar>.valg.kort:not(.fig):has(>.valgk:nth-child(3):last-child){grid-template-columns:repeat(3,1fr)}}

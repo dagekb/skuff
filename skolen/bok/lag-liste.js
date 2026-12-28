@@ -24,5 +24,5 @@ v("liste.js", hash(her("liste.js"))); for (const f of ["papir.js", "motor.js", "
 // De felles filene skal ha samme versjon som i ../ov/index.html, også på forsiden av Skolen
 const mor = fs.readFileSync(her("../ov/index.html"), "utf8"); for (const m of mor.matchAll(/((?:js|css|plan)\/[\w-]+\.(?:js|css))\?v=(\w+)/g)) v("../" + m[1], m[2]);
 fs.writeFileSync(her("index.html"), h);
-h = fs.readFileSync(her("../index.html"), "utf8"); v("bok/liste.js", hash(her("liste.js"))); for (const m of mor.matchAll(/((?:js|css|plan)\/[\w-]+\.(?:js|css))\?v=(\w+)/g)) v(m[1], m[2]); fs.writeFileSync(her("../index.html"), h);
+h = fs.readFileSync(her("../index.html"), "utf8"); v("bok/liste.js", hash(her("liste.js"))); v("bok/merker.js", hash(her("merker.js"))); for (const m of mor.matchAll(/((?:js|css|plan)\/[\w-]+\.(?:js|css))\?v=(\w+)/g)) v(m[1], m[2]); fs.writeFileSync(her("../index.html"), h);
 console.log(`${ut.length} bøker, ${Math.round(s.length / 1000)} kB`);

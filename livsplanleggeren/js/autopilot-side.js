@@ -152,7 +152,7 @@ function apOversikt(paa) {
     <li>🧾 <b>Alt står i loggen,</b> med grunnen, og kan angres.</li></ul></details>`;
   return html;
 }
-function apDagMerker(d) { const st = LIVSPLAN.status(fraIso(d), state); return st.borte || st.barn ? `<i>${st.borte ? "🧳" : ""}${st.barn ? "👧" : ""}</i>` : ""; }
+function apDagMerker(d) { const st = LIVSPLAN.status(fraIso(d), state); return st.borte || st.barn || st.besok ? `<i>${st.borte ? "🧳" : ""}${st.barn ? "👧" : ""}${st.besok ? "☕" : ""}</i>` : ""; }
 
 // Regler fra biblioteket som hadde slått til snart med kalenderen slik den er.
 function apProeve(m) { return { id: "proeve-" + m.id, fra: iso(iDag()), naar: m.naar, vilkar: m.vilkar, gjor: m.gjor, ikon: m.ikon }; }

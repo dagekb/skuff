@@ -85,21 +85,14 @@ const ENHET = (() => {
 const navnet = () => { const n = SKATT.profil().navn; return typeof n === "string" ? n.trim().slice(0, 30) : ""; };
 
 /* ---------------- Les høyt ---------------- */
-let stemme = null;
-function finnStemme() {
-  try {
-    const alle = speechSynthesis.getVoices().filter(v => /^(nb|no|nn)/i.test(v.lang));
-    stemme = alle.find(v => /nora|henrik|premium|enhanced|natural/i.test(v.name)) || alle[0] || null;
-  } catch (e) {}
-}
-if ("speechSynthesis" in window) { finnStemme(); try { speechSynthesis.addEventListener("voiceschanged", finnStemme); } catch (e) {} }
 // Av seg selv bare når stemmen er på (/stemme.js). Lytteknappene leser alltid.
+// Navn kan bli lest, så en stemme på enheten går foran en som leser på nettet.
 function si(tekst, alltid) {
   if (!("speechSynthesis" in window) || (!STEMME.paa() && !alltid) || !tekst) return;
   try {
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(String(tekst));
-    u.lang = "nb-NO"; u.rate = .88; if (stemme) u.voice = stemme;
+    STEMME.gi(u, "nb", true); u.rate = .88;
     speechSynthesis.speak(u);
   } catch (e) {}
 }

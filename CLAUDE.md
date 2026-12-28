@@ -47,9 +47,17 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   localStorage `skuff-stemme` (`paa`/`av`, per enhet) og er AV fra start.
 - Regelen: alt som leses uten at noen har bedt om det (oppgaver, forklaringer, ros, diktat, ord når man velger et bilde), leses bare når
   `STEMME.paa()` er sann. Trykk på en lytteknapp leser alltid. Lag aldri en egen innstilling for dette på en side.
-- Nye sider som snakker: last `/stemme.js?v=1` i `<head>` etter `/tema.js`. Knappen legger seg foran temaknappen. Er toppen skjult i
+- Nye sider som snakker: last `/stemme.js?v=2` i `<head>` etter `/tema.js`. Knappen legger seg foran temaknappen. Er toppen skjult i
   en økt, legges `STEMME.knapp("ikon")` i toppen av økta. Matplan har den bare i kokkemodus (`data-uten-knapp` på skriptet).
   Hendelsen `stemme` på `document` sier fra når valget endres. Animasjoner må ikke vente på stemmen når den er av.
+- Hvilken stemme som leser, velges også i `stemme.js` (eieren ba om en mer naturlig stemme 26. desember 2026). Sidene kaller `STEMME.gi(ytring, "nb")`
+  (eller `"en"`) på hver `SpeechSynthesisUtterance` og velger aldri stemme selv. `STEMME.har("nb")` sier om det finnes en. Standard er den mest naturlige på
+  enheten (`klasse()`: naturlig, premium, forbedret, enkel, robot). Eget valg ligger i localStorage `skuff-stemme-valg` (`{nb, en}` med `voiceURI`, eller
+  `standard`), per enhet. Leseren i lærebøkene (`skolen/bok/leser.js`) velger fortsatt selv til den er lagt om.
+- Velgeren (`STEMME.velger()`) har «Hør» og hjelp per enhet. Den åpnes fra bobla som kommer når stemmen slås på, og fra `STEMME.velgknapp()` i innstillingene.
+- Stemmer med `localService: false` sender teksten til den som lager nettleseren. Der navn eller egne ord kan bli lest (Barnas side, Skriveboka), brukes
+  `STEMME.gi(u, "nb", true)` og `STEMME.har("nb", true)`, som bare tar stemmer på enheten. Finnes ingen, er Skriveboka stille.
+- Safari viser med vilje bare stemmene som fulgte med (WebKit-feil 203689), så nedlastede stemmer hjelper trolig ikke på iPhone og iPad. Ikke lov noe annet.
 
 ## Bokstaver (skuff.no/bokstaver/)
 - Navnevelger for puffete 3D-bokstaver i fire skrifter. `bokstavnavn.js`, `stiler.json` og mappene `<stil>/`
@@ -141,6 +149,7 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - Klokkeslettene er norsk tid uten tidssone. Plakatene vises rett fra kinoenes og teaterets egne adresser og kopieres ikke. Bare korte utdrag av omtalene.
 - Trailere (eieren ba om at de spilles av rett på siden, 26. desember 2026): YouTube-nøkkelen kommer fra kinoens filmside, ellers fra `RESERVE` i `hent.js` (offisielle
   engelske, merket «engelsk»). De spilles i kortet fra youtube-nocookie.com, som først lastes når noen trykker.
+  «Dag for dag» åpner det samme kortet i en `<dialog>` når man trykker på en rad.
 - Valgene ligger i localStorage `kino-alder`, `kino-barn`, `kino-sted` og `kino-visning`, og lagres på brukeren av `konto.js` (`SPILL`).
 
 ## Konto (skuff.no/konto/)
@@ -173,6 +182,8 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - `node konto/test.js` prøver alt mot en tom lokal database (se toppen av filen). Lokalt er kontoen av til `skuff-konto-lokal` = `1` i localStorage.
 
 ## Pinkode-mur (hele skuff.no)
+- **Skolen er åpen for alle** (eieren ba om det 28. desember 2026: «100% åpen», men «det må komme tydelig fram at fremdriften som skjer der forblir kun i nettleseren»).
+  Åpne områder står i `AAPNE` i `pinmur.js` og `KO_AAPNE` i `app/konto.php`, som må være like. `PINMUR.kan(omraade)` sier om noen slipper inn på et område.
 - Muren viser innlogging, og pinkoden ligger bak «Bruk pinkode». Eieren kan slå pinkoden av under Innstillinger på `/konto/`. Da må alle ha konto.
 - `/pinmur.js?v=7` lastes rett etter `<meta charset>` på ALLE html-sidene (ikke de rene videresendingene `livsplan/` og `imposter/`,
   ikke `konto/`, og ikke `slektstre/`, som har sin egen lås med to koder, se Slektstre).
@@ -258,8 +269,9 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 
 ## Livsplanleggeren (skuff.no/livsplanleggeren/)
 - Livsplanleggeren er hovedsiden, og Matplan (`/matplan/`) og Pengeplanleggeren (`/pengeplan/`) er delene for mat og penger.
-  `js/meny.js` legger samme meny nederst på alle tre (I dag, Uke, Oppgaver, Mat, Penger, Mer) med antall påminnelser
-  (`lpl_merke` i `localStorage`). Felles `manifest.webmanifest` (scope `/`) og ikoner i `ikon/`, så den kan legges på hjemskjermen
+  `js/meny.js` legger samme meny på alle tre, med antall påminnelser (`lpl_merke` i `localStorage`): et svevende glasspanel nederst på mobil og
+  stående iPad (det som er festet), en smal rad til venstre fra 1000 px, og fra 1100 px et panel til venstre med alle sidene, året og årets ord øverst.
+  Tegnene er egne strektegninger (`TEGN`). Felles `manifest.webmanifest` (scope `/`) og ikoner i `ikon/`, så den kan legges på hjemskjermen
   som én app. `/livsplan/` sender videre hit. Ønskeliste, Tilbud og Bokstaver er egne sider, lenket fra «Mer».
   Hva som er festet i menyen (standard I dag, Uke, Oppgaver, Mat, Penger; også Mål, Avtaler, Kalender, Innstillinger; maks 6
   pluss «Mer») velges i kortet `#lpl-meny-valg` under Mer, som meny.js fyller selv, og lagres per enhet i localStorage `lpl_meny`.
@@ -274,26 +286,40 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   med delen av dagen man er i først, og fem fjes for humøret (`state.humor[dato]` = { h 1–5, ord, tekst }) ved siden av energien.
   Humør ≤ 2 foreslår «Lite energi». Fanen har maler, månedskalender og «Hva gjør deg godt?» (snitt med/uten rutine, vane,
   oppgave, barnet, ukedag, ord på tunge dager). `sikreRutiner()` pakker inn `migrer()`. Loggene beholdes i 400 dager.
-- Temaer: Livsplanleggeren, Matplan og Pengeplan har to egne temaer, «lilla» (mørk glass-stil, standard) og «lys» (varm, lys stil
-  med hvite kort og sorte knapper). `livsplanleggeren/js/lilla.js` erstatter /tema.js på de tre sidene: valget ligger i localStorage
-  `lpl_tema` ("lys"/"lilla", per enhet), siden får `data-tema="mork"|"lys"` og klassen `lilla`, og knappen `data-temabryter` bytter
-  (navnet beholdes fordi laas.js legger hengelåsen ved siden av den). `livsplanleggeren/css/lilla.css` lastes SIST og setter alle
-  variablene for begge temaene med `:root.lilla.lilla[data-tema=…]`, også dashbordets `--db-*`, `--c-*` (kategorifarger), `--h1–5`
-  og `--ov` (RGB-tall for overlegg: hvitt i lilla, varm brun i lyst; bruk `rgba(var(--ov), .06)`). Nye farger: legg dem som variabler.
+- Utseendet (eieren ba om det 27. desember 2026, etter mønster av en digital planlegger på iPad; alle tegningene er våre egne): fire stemninger i lyset, morgen, dag, kveld og natt,
+  på Livsplanleggeren, Matplan og Pengeplan. `livsplanleggeren/js/lilla.js` (navnet er fra det forrige utseendet) erstatter /tema.js på de tre sidene. Valget ligger i localStorage
+  `lpl_scene` (`auto` følger klokka og er standard, ellers `morgen`, `dag`, `kveld`, `natt`; per enhet). Siden får `data-lys`, `data-tema` (natt = `mork`, ellers `lys`) og klassen `lilla`.
+  Knapper med `data-lysvalg` velger, og `data-temabryter` bytter mellom lyst og natt (laas.js legger hengelåsen ved siden av den). `window.LYS` har `sett()`, som må kalles når knapper er tegnet på nytt.
+  `css/lilla.css` lastes SIST og setter alle variablene med `:root.lilla.lilla[data-tema=…]`, også `--db-*`, `--c-*` (kategorifarger), `--h1–5`, `--k1–6` (vanekortene, RGB-tall), `--glass`
+  og `--ov` (RGB-tall for overlegg; bruk `rgba(var(--ov), .06)`). Nye farger: legg dem som variabler. Overskriftene bruker `--serif` (Fraunces i `fonter/`, åpen lisens).
+- Landskapet (`js/scene.js`, `SCENE.sett({andel, vaer})`) ligger i `.lpl-scene` på `<body>`, utenfor `#app`, så det ikke tegnes på nytt. På «I dag» (klassen `scene-stor` på `<html>`) går en
+  fjellvandrer oppover stien etter hvor mye av dagen som er gjort, og det snør eller regner når værmeldingen sier det. På de andre sidene er det bare et svakt bakteppe, så teksten er lett å lese.
+  Årstiden følger måneden.
+- Design (eieren ba om «forskjellige design på dashbordet» 27. desember 2026): `fjell` (standard), `kyst`, `hage`, `nordlys`, `papir` og `rolig`, valgt i kortet «Design» øverst i Innstillinger (`designKort()` i
+  dashbord.js, også fra «🎨 Velg design» nederst på dashbordet). Per enhet i localStorage `lpl_design`, satt som `data-design` på `<html>` av `lilla.js` på alle tre sidene (`LYS.design()`, hendelsen `lpl-design`).
+  Fargene ligger i `css/design.css` (lastes etter lilla.css), bildene i `scene.js` (`BILDE`, og `EGNE` for farger på himmel og fjell): seilbåt til et fyr, og et tre som vokser (gran med lys om vinteren, blomster
+  om våren, ellers epler). Papir og Rolig har ikke bilde, men en strek (`.db-frem`). Nytt design: legg det i `DESIGN`/`DTOPP` i lilla.js, `DESIGN`/`DESIGNBILDE` i dashbord.js og design.css, og prøv alle
+  fire lysene. «Lyset» (morgen, dag, kveld, natt) velges for seg og gjelder i alle designene. Bruk aldri faste farger i nye kort, bare variablene.
+- Fliser (`js/fliser.js`, `css/fliser.css`; eieren 27. desember 2026: «Eg må kunne flytte på flisene på dashbordet, fjerne og legge til»): «Endre flisene» (knapp øverst, nederst og i Innstillinger) gir
+  dra og slipp (musen hele flisen, finger og penn linjen øverst), piler, ✕ og «Legg til». Lagres på kontoen i `innst.fliser` = { av: {id: true fjernet / false lagt til}, plass: {antall spalter: rekkefølge} }: det som er
+  fjernet, gjelder alle enhetene, plasseringen gjelder per antall spalter (`antallSpalter()`: 1 til 5). `FLISER` er alle flisene, `STANDARD` oppsettet, `BREDE` de som går over hele bredden, og `EKSTRA` de fem som er av
+  fra start (klokke, avtaler, måneden, notat i `state.notat`, snarveier). Ny flis: legg den i `FLISER` og i alle `STANDARD`, og innholdet i `kort` i `visDashbord()` eller i `EKSTRA`. `render()` gjør ingenting mens en flis dras.
 - Dashbordet ER «I dag» (`dashbord.js` setter `FANER.idag = visDashbord`; `visIdag` i app.js er gammel og ubrukt; `#dashbord` sendes til `#idag`).
   Det gjenbruker paminnelseKort, vaerKort/stedKort, kveldKort, malKort, middagskort, statusKnapper, dagensIde, vaerMelding og (uten rutiner) rutineKort
   inne i glasskort (`.db .db-kort > .kort` gjøres gjennomsiktig). Oppskriften på Apple Watch-snarveien ligger under Innstillinger (`#apple-watch`).
-  Lastes etter rutiner.js: én skjerm i mørk lilla «glass»-stil uansett tema
+  Lastes etter rutiner.js, med egen `css/dashbord.css`: én skjerm
   (`.db` overstyrer CSS-variablene, så gjenbrukte biter som `energiValg`/`humorValg` får riktige farger). Kortene har klassen
   `dbk-<navn>` (ikke `db-`, det kolliderer med indre klasser). Nye data: `state.sovn[dato]={legg,opp}`, `state.vann[dato]=ml`,
   `state.rekker=[{id,navn,ikon,start,best}]` («dager uten …», medaljer 1/3/7/14/30/…), `innst.vannMaal`, `innst.ukensVane`;
   vaskes ved å pakke inn `migrer`, holdes 400 dager. Tipsene er enkle regler i nettleseren (ingen KI/API-nøkkel).
-  Toppen (stor ukedag, klokke, valg og «X % gjort» med ringer i lilla / stablede steiner i lyst) og ukestripen (`dbUke7`, ring per dag fra `dagAndel`)
-  går over hele bredden; under dem tre spalter (`.db-kol`) fra 1000 px; under det er spaltene `display: contents` og kortene ordnes med CSS `order`.
+  Toppen (`dbHelt`) er hilsenen og verktøylinjen rett på landskapet. Så kommer «Dagens vaner» (`dbVaner`): vaner og dagens rutiner som fargede kort. Et trykk krysser av vanen, eller neste
+  steg i rutinen. Ukestripen (`dbUke7`) og «Året i prikker» (`dbAar`) går over hele bredden, og resten står i tre spalter (`.db-kol`) fra 1000 px. Hele bredden brukes på PC (eieren ba om det 27. desember 2026): fire spalter fra 1700 px og fem fra 2300 (`STANDARD` og `antallSpalter()` i `fliser.js`), og de andre fanene får flere spalter fra 1500 px (`stil.css`). Fra 1500 px fortsetter landskapet speilvendt på sidene (`.sc-side`), så fjelltoppen alltid vises. Under 1000 px er det én liste uten spalter, også den fra `fliser.js`.
+  Poeng, nivå og dager på rad regnes ut av det som er krysset av (`poengPerDag()`: 10 for vane, oppgave, vannmål og skrittmål, 5 for et steg i en rutine og for humøret) og lagres ikke.
+  `innst.aarsord` = { aar, ord } er årets ord, som også vises i menyen (localStorage `lpl_ord`, slettes ved utlogging). `innst.ukensVane` brukes ikke lenger.
   Apple Watch: en iPhone-snarvei åpner `/livsplanleggeren/?helse&sovn=…&skritt=…&trening=…&kcal=…&puls=…&legg=HH:MM&opp=HH:MM`
   (søvn i timer/min/sek). Tallene venter i localStorage `lpl_helse_vent` i 15 min og flettes inn i hver `migrer`, så et svar
   fra databasen ikke sletter dem før de er lagret. `state.helse[dato]={skritt,trening,kcal,puls}`, søvn som `sovn[dato].timer`.
-  Fast skjerm (localStorage `lpl_fast`, per enhet): åpner på #dashbord, skjuler toppen (CSS `:has(.fane-idag .db)`), Wake Lock,
+  Fast skjerm (localStorage `lpl_fast`, per enhet): åpner på #dashbord, skjuler tilbakelenken og låsen (CSS `:has(.fane-idag .db)`), Wake Lock,
   `SKY.oppdater()` hvert 5. min, vær hvert 30. min, dempes 23–06 og laster siden på nytt kl. 4.
 - Konto er påkrevd: `js/konto.js` lastes på alle tre sidene og legger en innloggingsport (`.lpl-port`, eget CSS) over hele siden
   til man er logget inn. Fanene «Logg inn» (`lager.php?app=livsplan&gjor=inn`) og «Ny bruker» (`gjor=ny`, samme krav og bremser
@@ -324,6 +350,9 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   Oppgaver-fanen viser `forslagFor(sted, 5)` som brikker med ✕ («aldri foreslå» -> `state.skjultForslag`, små bokstaver, gjelder
   også sesongforslagene). «Se flere forslag» åpner en `<dialog>` (`fdApne()`) med søk, inne/ute, avkrysning og tid per valgt
   oppgave, og en liste over skjulte forslag som kan hentes tilbake. Ikke foreslå elektrisk arbeid som krever elektriker.
+- «Har besøk» (`dager[dato].besok`, eieren ba om det 27. desember 2026): en merking på linje med «borte», men man er hjemme. `fri(st)` (borte eller besøk) betyr ingen oppgaver
+  på dagen, heller ikke de som er valgt selv eller hører til akkurat den dagen (`o.dag`). Hindrer besøket en frist, legges oppgaven på første ledige dag etterpå. Rutiner, vaner,
+  avtaler og middag er som før, og besøk blir ikke en reise. Tegnet er ☕, fargene `--besok` og `--besok-lys`, og Matplan viser det i dagkortet.
 - Navnet på barnet og stedet står bare i dataene (nettleseren og databasen), aldri i koden. Stedet lagres avrundet til to desimaler.
 - Været: Open-Meteo (ingen nøkkel), hurtiglagret en time i `livsplan_vaer` (`vaer.dager`, `vaer.timer` for 30 timer, `vaer.naa`).
   Værkortet (`vaerKort()`) på I dag viser nå, time for time, 7 dager og fine dager for uteoppgaver. Uten sted vises `stedKort()`
@@ -602,6 +631,15 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - Eieren ba om det 23. desember 2026: «Alt dette skolemateriale må legges under ny side som skal hete "Skolen"». `index.html` er forsiden (`css/skolen.css`,
   `js/skolen.js`, tegningen for de yngste i `js/forside.js`): linjalen er trinnvelger, og hvert fag på trinnet er ett kort med øving, lærebok og PDF.
   Norsk er ett kort (lesing og skriving), og på videregående er hvert kurs for seg. `ov/` er øvingsdelen (Stjernereisen) og `bok/` er lærebøkene.
+- **Åpen for alle**, se Pinkode-mur. `js/bruker.js` (`BRUKER`) og `css/bruker.css` gir beskjeden om at fremdriften bare lagres i nettleseren, og skjemaet «Lag bruker» (`KONTO.skjema()` med
+  `ny` og `ord`). Beskjeden skal stå på forsiden, i øvingen, i bokhylla og i innholdet i leseren til man er logget inn. Det man alt har gjort, følger med til den nye brukeren.
+  Den som lager bruker på en åpen side, kommer ikke på ventelisten, og eieren får ikke e-post før de prøver å åpne noe som er låst.
+- Skolen skal ikke lenke til Barnas side (eieren, samme dag). Lenker til andre låste sider (Skriveboka) vises bare når `PINMUR.kan()` sier ja.
+- `node skolen/aapen-test.js` prøver alt dette (se toppen av filen).
+- Hele sidebredden brukes (eieren ba om det 28. desember 2026: «bruk hele sidens bredde»). `#app` og toppen har ingen største bredde, bare luft på sidene (`--sm`). Lister og kort får flere spalter,
+  og bare selve teksten har en største linjelengde. I øktene står tegningen til venstre og svaret til høyre fra 1100 px. Kartet er fem planeter bortover fra 1000 px. Reglene ligger nederst i `css/stil.css`.
+- Temalisten (`planet()` i `js/sider.js`): kapitlene er fargede felt med store fliser i `lek`. I `toff` og `ren` er de nummererte linjer med overskriften til venstre (eieren samme dag: «litt tett og monotont», og
+  «for de eldre barna må det være en mindre barnslig design»). `toff` har derfor ikke planetnavn, romord eller emojier i fag og meny.
 - Forsiden deler `js/app.js` med øvingsdelen: samme fremgang, navn og utseende. Er ingen elev registrert, følger utseendet trinnet man ser på.
   Sidene i `ov/` og `bok/` bruker filene i `skolen/` med `../` foran (`FAGROT`). Filversjonene (`?v=`) skal være like i alle tre: `lag-indeks.js` og `bok/lag-liste.js` retter
   dem ut fra `ov/index.html`.
@@ -651,7 +689,11 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   det for de yngste, men ikke når ordet skal leses), `js/forklar.js` (forklaringsspilleren, lyd, opplesing med norsk og engelsk stemme),
   `js/tegninger.js` (planeter, rakett, mannskap), `js/app.js` (tilstand, fremgang, utseende, ruten), `js/okt.js` (øktene) og `js/sider.js` (sidene).
   Øk `?v=` i `ov/index.html` ved endringer i `js/` og `css/`.
-- Utseendet følger trinnet ELEVEN går på (`klasse()`), ikke trinnet det øves på (eieren: «En 13-åring vil ikkje like det samme designet»): `lek` 0–4
+- **Gjennomgang av temaene** (eieren ba om det 28. desember 2026: «både som tekste, og som animasjon»): først matte på førskolen, alle de 29 temaene. `#laer/<id>` er filmen og `#laer/<id>/les` teksten med bilder.
+  `js/gang.js` er sidene og avspilleren, `css/gang.css` stilen, `gang/scene.js` figurene og bakgrunnene (`SC`), og `gang/<fag>-<trinn>.js` innholdet: `gang(id, { film: [scener], les: {inn, del, husk, ord, gjor} })`. En scene er
+  `{ f, t, les, s, valg … }` på 960 x 540, og hver film har ett spørsmål. Nytt trinn: legg filene i `GANGFILER`. Øk `GANGV` når noe i `gang/` endres. Filmen starter aldri av seg selv, og stemmen er bare med når man velger den.
+  Sett film lagres som `p[id].g = 1`. Prøv med `node skolen/gang/test.js <adresse> [--bilder <mappe>] [id …]` (alle scenene) og `node skolen/gang/spiller-test.js <adresse>` (avspilleren). Se alltid på bildene av nye scener.
+- Utseendet følger trinnet ELEVEN går på (`klasse()`), men aldri yngre enn trinnet man ser på (`visT` i `app.js`: går eleven på 2. trinn og åpner 9., er siden voksen) (eieren: «En 13-åring vil ikkje like det samme designet»): `lek` 0–4
   (`css/stil.css`, verdensrommet), `toff` 5–7 (kontrollrom) og `ren` 8–VG3 (`css/alder.css`; voksent, uten figurer, konfetti, romvesener og synlige mynter,
   og alt er åpent). `data-stil` settes på `<html>`, ordene som skiller stilene, står i `STILER` i `app.js` (`O("prove")`), og farger er variabler.
   Kan velges for hånd i Innstillinger (`S.innst.stil`). Prøv alltid nye sider i alle tre, i lyst og mørkt tema.
@@ -689,14 +731,24 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   (`kopi()`), så kopien må bli helt lik. `maal()` får tabeller, modeller og bokser til å passe på siden, og holder figurer samlet i Safari, som ellers deler dem.
   En ramme med `overflow:hidden` kan ikke deles mellom to sider, og da forsvinner teksten under kanten. `leser.css` gjør den om til `clip`; det gjelder bare rammer i figurer.
   Bare leseren bruker `leser.css`. `bok.css`, `motor.js` og `papir.js` brukes også av PDF-ene: endres de, må PDF-ene lages på nytt.
-- `merker.js` (`MERKER`) er lagringen: `skuff-boker-v1` = { fag, str, sted: { <bok>: { k, a, p, t } } } og `skuff-bok-<bok>` = liste med { id, t, type: farge/notat/bok, k, a, e, s, f, n }.
+- `merker.js` (`MERKER`) er lagringen: `skuff-boker-v1` = { fag, tekst, sted: { <bok>: { k, a, p, t } } } og `skuff-bok-<bok>` = liste med { id, t, type: farge/notat/bok/tegn, k, a, e, s, f, n, l }.
   Stedene er tegn i teksten (kapittel eller del, og tegn nummer a til e), ikke sidetall, så de tåler ny skjermbredde og tekststørrelse. `s` er sitatet, som brukes til å finne
   stedet igjen når boka er rettet. Et slettet merke blir liggende som `{ id, t, x: 1 }`, ellers kommer det tilbake fra en annen enhet.
+- Ønsker fra eieren 26. desember 2026 om leseren: mindre tekst som standard («litt lite tekst på hver side») og valg fra 50 til 175 % (`STR`, lagret som `tekst`), notat som festes der man
+  trykker, oppgavene i «Øv mer på Skolen» i en stor boks (`visOving()`, øvingssiden i en ramme; går man ut av øvingen, lukkes boksen), «side X av hele boka» og sidetall i innholdet.
+  Sidene i hele boka telles i bakgrunnen (`tellBoka()`), ett kapittel om gangen, og huskes per skjerm og størrelse i `skuff-sidetall` (bare på enheten). Tellingen venter mens noen merker eller tegner.
+- Tegne for hånd («Tegn», samme dag): `type: "tegn"` med streker i `l`, målt fra et tegn i teksten i 1/60 av skriftstørrelsen, så tegningen følger teksten når sidene deles om. Streker nær hverandre blir én
+  tegning. Når en penn er brukt, tegner bare pennen, og fingeren blar. Høyst 1,2 MB merker til sammen, for alt går til kontoen (`lager.php` tar 2 MB).
+- Fremdrift (eieren 28. desember 2026: «Trenger progressbar for alle bøkene», og at man kan fjerne den og starte på nytt): linje og prosent på alle bøkene på forsiden av Skolen, i bokhylla, på siden om boka
+  og per kapittel i innholdet. `skuff-boker-v1.lest[<bok>]` = { n nullstilt, k: 48 biter per kapittel }. En side teller når den har vært framme i 1,5 sekund (`tellLest()` i `leser.js`); fasit og sidene foran er ikke med,
+  og alle kapitlene teller likt. `MERKER.lestAndel(id, antall kapitler)` gir andelen. To enheter legges sammen i `flettBok()` i `/konto.js`, og høyeste `n` vinner. «Start på nytt» (én bok, eller flere fra hylla og
+  `bok/#nullstill`) lar notater og merker ligge hvis man ikke krysser av for å slette dem, og kan angres. Et nullstilt sted lagres som `{ t, x: 1 }`.
 - Prøv leseren med `node skolen/bok/leser-test.js <http://localhost:port>` (blaing, merking, notater, søk, å komme tilbake, og to enheter med konto) og
   `node skolen/bok/prov-leser.js <http://localhost:port> [bok-id …]` (alle sidene på tre skjermer: kuttede figurer, for brede tabeller og tomme sider).
 - Etter endringer i en bok: `node skolen/bok/test.js <bok-id>` (alle ferdigheter og kompetansemål er med, nok tekst, ingen formfeil), så
   `node skolen/bok/lag-pdf.js <mappe> <bok-id> --ferdig` (lager PDF-en, forsiden i `forsider/` og sidetallet i `pdf.json`) og til slutt
   `node skolen/bok/lag-liste.js`. Uten ny `liste.js` vises ikke endringene.
+- Skriften i PDF-ene er 80 % av den opprinnelige (eieren valgte det 27. desember 2026 etter å ha sett eksempler fra 100 til 50 %). Det styres ett sted, i utskriftsdelen av `bok.css`.
 - Eieren sa 23. desember 2026 ja til å legge ut bøkene med PDF etter hvert som de er kontrollert. PDF-ene ligger ikke på `main`, men på grenen `boker` (én lagring uten
   historikk), og siden laster dem ned derfra: `bash skolen/bok/legg-ut-pdf.sh <mappe> [<bok-id> …]`. Når siden publiseres, lages listen med `lag-liste.js --publiser`, som bare tar
   med bøkene som står i `pdf.json`.

@@ -237,14 +237,11 @@ const LYD = (() => {
   }
 
   /* ---------- Les høyt ---------- */
-  let stemme = null;
-  function finnStemme() { try { const s = speechSynthesis.getVoices(); stemme = s.find(v => /^(nb|no)/i.test(v.lang)) || s.find(v => /^nn/i.test(v.lang)) || null; } catch (e) {} }
-  if ("speechSynthesis" in window) { finnStemme(); try { speechSynthesis.addEventListener("voiceschanged", finnStemme); } catch (e) {} }
   function les(tekst, { fart = .95, ferdig } = {}) {
     try {
       speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(String(tekst).replace(/♯/g, "iss").replace(/<[^>]*>/g, ""));
-      u.lang = "nb-NO"; if (stemme) u.voice = stemme; u.rate = fart; if (ferdig) u.onend = ferdig;
+      STEMME.gi(u, "nb"); u.rate = fart; if (ferdig) u.onend = ferdig;
       speechSynthesis.speak(u);
     } catch (e) { if (ferdig) ferdig(); }
   }

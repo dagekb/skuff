@@ -156,18 +156,16 @@ const PIANO = (() => {
 
 /* ---------- Les høyt ---------- */
 const TALE = (() => {
-  const kan = "speechSynthesis" in window; let stemme = null, nr = 0;
-  function finn() { try { const s = speechSynthesis.getVoices(); stemme = s.find(v => /^(nb|no)/i.test(v.lang)) || s.find(v => /^nn/i.test(v.lang)) || null; } catch (e) {} }
-  if (kan) { finn(); try { speechSynthesis.addEventListener("voiceschanged", finn); } catch (e) {} }
+  const kan = "speechSynthesis" in window; let nr = 0;
   const rens = t => String(t).replace(/<small>.*?<\/small>/g, "").replace(/<[^>]*>/g, " ").replace(/\b([A-H])m\b/g, "$1 moll").replace(/\b([A-H])7\b/g, "$1 sju").replace(/([A-H])♯/g, (_, b) => MUSIKK.si((b === "H" ? "B" : b) + "#4")).replace(/([A-H])♭/g, (_, b) => MUSIKK.si(b + "b4")).replace(/♯/g, " kryss ").replace(/♭/g, " b ").replace(/♮/g, " oppløsningstegn ").replace(/→/g, ", så ").replace(/½/g, "en halv").replace(/[★☆✓✕▶■↺♪♫]|\p{Extended_Pictographic}/gu, "").replace(/\s+/g, " ").trim();
   function les(t, ferdig) {
     const id = ++nr; let brukt = false; const f = () => { if (brukt || id !== nr) return; brukt = true; if (ferdig) ferdig(); }, s = rens(t);
     if (!kan || !s) { f(); return; }
-    try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(s); u.lang = "nb-NO"; if (stemme) u.voice = stemme; u.rate = .92; u.onend = f; u.onerror = f; speechSynthesis.speak(u); } catch (e) { f(); return; }
+    try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(s); STEMME.gi(u, "nb"); u.rate = .92; u.onend = f; u.onerror = f; speechSynthesis.speak(u); } catch (e) { f(); return; }
     if (ferdig) setTimeout(f, 2200 + s.length * 95);   // noen nettlesere sier aldri fra når de er ferdige
   }
   function stopp() { nr++; if (kan) try { speechSynthesis.cancel(); } catch (e) {} }
   // Det ingen har bedt om å få lest: bare når stemmen er slått på (/stemme.js), og aldri mens mikrofonen lytter. Svarer om det leses.
-  function selv(t, ferdig) { if (!kan || !stemme || !window.STEMME || !STEMME.paa() || LYTT.er() || (navigator.userActivation && !navigator.userActivation.hasBeenActive)) return false; les(t, ferdig); return true; }
+  function selv(t, ferdig) { if (!kan || !STEMME.paa() || !STEMME.har("nb") || LYTT.er() || (navigator.userActivation && !navigator.userActivation.hasBeenActive)) return false; les(t, ferdig); return true; }
   return { kan, les, selv, stopp, norsk: () => !!stemme, rens };
 })();

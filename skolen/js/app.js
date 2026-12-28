@@ -35,12 +35,14 @@ function lagre() { try { localStorage.setItem(NOKKEL, JSON.stringify(S)); } catc
 const navn = () => { try { return SKATT.profil().navn || ""; } catch (e) { return ""; } };
 
 /* ---------- Trinn og utseende ----------
-   Utseendet følger trinnet eleven går på, ikke trinnet det øves på: en 13-åring som repeterer 4. trinn, skal ikke få planeter og romvesener. */
+   Utseendet følger det høyeste av trinnet eleven går på og trinnet som vises: en 13-åring som repeterer 4. trinn, skal ikke få planeter og romvesener,
+   og ingen skal få dem på sidene for 8. trinn (eieren ba om det 28. desember 2026). visT er trinnet som vises, 0 på sidene som ikke hører til et trinn. */
+let visT = 0;
 const STILER = {
   lek: { navn: "Leken (0–4)", ros: ["Riktig!", "Bra!", "Flott!", "Akkurat!", "Kjempebra!", "Der satt den!", "Helt riktig!", "Supert!", "Strålende!", "Knallbra!"], trost: ["Ikke helt. Prøv én gang til.", "Nesten der. Se en gang til.", "Ikke denne gangen. Prøv igjen!"], rettet: "Ja, nå ble det riktig!", losning: "Sånn gjør vi det:",
     app: "Stjernereisen", hjem: "Kartet", tilHjem: "Til kartet", dagens: "Dagens reise", dagensFerdig: "Dagens reise er ferdig!", prove: "Planetprøven", hurtig: "Meteorregn", hurtigIkon: "☄️", sted: t => TRINN[t].planet, stedU: t => TRINN[t].navn },
   toff: { navn: "Tøff (5–7)", ros: ["Riktig!", "Treff!", "Sterkt!", "Der satt den!", "Presist!", "Helt riktig!", "Skarpt!"], trost: ["Ikke helt. Ett forsøk til.", "Nær. Se en gang til.", "Ikke den. Prøv igjen."], rettet: "Nå sitter den!", losning: "Slik løses den:",
-    app: "Stjernereisen", hjem: "Basen", tilHjem: "Til basen", dagens: "Dagens oppdrag", dagensFerdig: "Dagens oppdrag er utført", prove: "Sluttprøven", hurtig: "Meteorregn", hurtigIkon: "☄️", sted: t => TRINN[t].navn, stedU: t => TRINN[t].planet },
+    app: "Skolen", hjem: "Hjem", tilHjem: "Til forsiden", dagens: "Dagens oppdrag", dagensFerdig: "Dagens oppdrag er utført", prove: "Sluttprøven", hurtig: "Hurtigtrening", hurtigIkon: "⏱", sted: t => TRINN[t].navn, stedU: () => "" },
   ren: { navn: "Ren (8–VG3)", ros: ["Riktig.", "Riktig.", "Helt riktig.", "Stemmer."], trost: ["Ikke riktig. Du har ett forsøk til.", "Ikke helt. Se over én gang til."], rettet: "Riktig på andre forsøk.", losning: "Løsning:",
     app: "Skolen", hjem: "Hjem", tilHjem: "Til forsiden", dagens: "Dagens økt", dagensFerdig: "Dagens økt er ferdig", prove: "Nivåprøven", hurtig: "Hurtigtrening", hurtigIkon: "⏱", sted: t => TRINN[t].navn, stedU: () => "" }
 };
@@ -50,7 +52,7 @@ let STIL = "lek"; const O = k => STILER[STIL][k];
 const klasse = () => { const k = parseInt(S.innst.klasse, 10); if (k >= 0 && k <= 13) return k; const l = (S.start || "1,1,1").split(",").map(Number).sort((a, b) => a - b); return klem(l[1] || 0, 0, 13); };
 const stilFor = k => k <= 4 ? "lek" : k <= 7 ? "toff" : "ren";
 function settStil() {
-  STIL = STILER[S.innst.stil] ? S.innst.stil : stilFor(klasse()); const h = document.documentElement; if (h.dataset.stil !== STIL) { h.dataset.stil = STIL; tegnMeny(); }
+  STIL = STILER[S.innst.stil] ? S.innst.stil : stilFor(Math.max(klasse(), visT)); const h = document.documentElement; if (h.dataset.stil !== STIL) { h.dataset.stil = STIL; tegnMeny(); }
   h.classList.toggle("minst", STIL === "lek" && klasse() <= 1); try { localStorage.setItem("sr-stil", STIL); } catch (e) {} document.title = O("app"); const m = $("meta[name=theme-color]"); if (m) m.content = getComputedStyle(h).getPropertyValue("--rom").trim() || "#1b1740";
 }
 
@@ -150,10 +152,11 @@ const nettfeil = () => `<div class="midt"><h2>Får ikke hentet oppgavene</h2><p>
 let forrigeRute = null;
 function gaa(h) { if (location.hash === "#" + h) rute(); else location.hash = h; }
 function rute() {
-  TI(); if (okt) { okt.stopp(); okt = null; }
+  TI(); if (okt) { okt.stopp(); okt = null; } if (window.film0) film0();
   const [a, b, c, e] = decodeURIComponent(location.hash.slice(1)).split("/"), D = document.body; D.dataset.side = a || "kart"; D.classList.toggle("i-okt", ["ov", "reise", "prove", "mester", "start", "meteor"].includes(a));
+  visT = klem(["planet", "om"].includes(a) ? +b || 0 : ["ov", "laer"].includes(a) && FERD[b] ? FERD[b].trinn : ["prove", "mester"].includes(a) ? +c || 0 : 0, 0, 13); settStil();
   document.querySelectorAll(".bunn a").forEach(x => x.classList.toggle("pa", x.dataset.f === (MENY().some(m => m[0] === a) ? a : "")));
-  const sider = { "": hjem, kart: hjem, planet: () => planet(+b, c, +e), om: () => omTrinnet(+b, c), ov: () => ov(b, +c), reise, prove: () => mesterproven(b, +c, +e || 3), mester: () => mesterproven(b, +c, 3), start: () => b ? plassering(b) : velkommen(), meteor: () => meteor(b), mannskap, rakett: verksted, tekster, fremgang, voksen, diplom: () => diplom(+b) };
+  const sider = { "": hjem, kart: hjem, planet: () => planet(+b, c, +e), om: () => omTrinnet(+b, c), laer: () => gangside(b, c), ov: () => ov(b, +c), reise, prove: () => mesterproven(b, +c, +e || 3), mester: () => mesterproven(b, +c, 3), start: () => b ? plassering(b) : velkommen(), meteor: () => meteor(b), mannskap, rakett: verksted, tekster, fremgang, voksen, diplom: () => diplom(+b) };
   if (!S.start && !["start", "voksen"].includes(a)) { velkommen(); return; }
   try { (sider[a] || hjem)(); } catch (x) { console.error(x); app.innerHTML = `<div class="kort midt"><h2>Oi, noe gikk galt</h2><p>Trykk for å gå tilbake.</p><a class="knapp" href="#">Til forsiden</a></div>`; }
   if (forrigeRute !== location.hash) { if (a && a !== "kart") scrollTo(0, 0); forrigeRute = location.hash; }
@@ -161,8 +164,8 @@ function rute() {
 // Noen nettlesere legger for mye luft etter rottegnet. Den måles én gang når matteskriften er lastet, og trekkes fra i stilen (msqrt).
 function rotluft() { const d = document.createElement("div"); d.style.cssText = "position:absolute;visibility:hidden;font-size:100px"; d.innerHTML = MT("\\sqrt{25}"); document.body.append(d); const r = d.querySelector("msqrt"), n = r && r.querySelector("mn"); if (n) { const x = (r.getBoundingClientRect().right - n.getBoundingClientRect().right) / 100; if (x > .15 && x < 1) document.documentElement.style.setProperty("--rotluft", (.05 - x).toFixed(3) + "em"); } d.remove(); }
 if (document.fonts && document.fonts.load) document.fonts.load('20px "Skuff Matte"').then(rotluft, rotluft);
-const MENY = () => STIL === "ren" ? [["", LINJE('<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>'), "Hjem"], ["fremgang", LINJE('<path d="M4 20V4M4 20h16M8 16l4-5 3 3 5-7"/>'), "Fremgang"], ["tekster", LINJE('<path d="M4 20l1-4L16 5l3 3L8 19zM13 8l3 3"/>'), "Tekstene"], ["voksen", LINJE('<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>'), "Innstillinger"]]
-  : [["", STIL === "toff" ? "🛰️" : "🪐", STIL === "toff" ? "Basen" : "Kart"], ["mannskap", "👾", "Mannskap"], ["rakett", "🚀", "Raketten"], ["tekster", "📓", "Tekstene"], ["voksen", "🔒", "Voksne"]];
+const MENY = () => STIL !== "lek" ? [["", LINJE('<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>'), "Hjem"], ["fremgang", LINJE('<path d="M4 20V4M4 20h16M8 16l4-5 3 3 5-7"/>'), "Fremgang"], ["tekster", LINJE('<path d="M4 20l1-4L16 5l3 3L8 19zM13 8l3 3"/>'), "Tekstene"], ["voksen", LINJE('<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>'), STIL === "ren" ? "Innstillinger" : "Voksne"]]
+  : [["", "🪐", "Kart"], ["mannskap", "👾", "Mannskap"], ["rakett", "🚀", "Raketten"], ["tekster", "📓", "Tekstene"], ["voksen", "🔒", "Voksne"]];
 function tegnMeny() { const b = $(".bunn"); if (b) b.innerHTML = MENY().map(([f, i, n]) => `<a href="#${f}" data-f="${f}"><span aria-hidden="true">${i}</span>${n}</a>`).join(""); const h = $(".topp .hjem"); if (h) { h.href = "../"; h.textContent = "← Skolen"; } }
 function toppen() {
   $("#t-stj").innerHTML = STJERNE(true, 20) + " " + alleStjerner(); $("#t-rad").innerHTML = "🔥 " + dagerPaaRad(); $("#t-rad").hidden = !dagerPaaRad(); $("#t-mynt").hidden = STIL === "ren";

@@ -9,15 +9,13 @@
 const VALG = { les: "auto", lyd: true };          // settes av app.js fra innstillingene
 
 // Norske og engelske biter leses etter hverandre med hver sin stemme. SI("Hva betyr {en:cat}?"), eller SI(tekst, ferdig, true) når alt er engelsk.
-const STEMMER = {}; const finnStemmer = () => { try { const l = speechSynthesis.getVoices(), f = (...r) => r.reduce((v, x) => v || l.find(s => x.test(s.lang)), null) || null; STEMMER.nb = f(/^(nb|no)/i, /^nn/i); STEMMER.en = f(/^en[-_]GB/i, /^en[-_](US|IE|AU)/i, /^en/i); } catch (e) {} };
-if (typeof window !== "undefined" && "speechSynthesis" in window) { finnStemmer(); try { speechSynthesis.addEventListener("voiceschanged", finnStemmer); } catch (e) {} }
 let siNr = 0;
 const SI = (tekst, ferdig, en = false) => {
   const nr = ++siNr; if (!window.LYD || !LYD.kanLese) { if (ferdig) ferdig(); return; }
   const d = taleDeler(tekst, en).map(x => ({ ...x, t: x.t.replace(/^[\s.,;:!?)»]+/, "") })).filter(x => /[\p{L}\p{N}]/u.test(x.t)); if (!d.length) { if (ferdig) ferdig(); return; }
   try {
-    speechSynthesis.cancel(); finnStemmer();
-    d.forEach((x, i) => { const u = new SpeechSynthesisUtterance(x.t), v = STEMMER[x.en ? "en" : "nb"]; u.lang = x.en ? "en-GB" : "nb-NO"; if (v) u.voice = v; u.rate = x.en ? .85 : .92; if (i === d.length - 1 && ferdig) u.onend = () => { if (nr === siNr) ferdig(); }; speechSynthesis.speak(u); });
+    speechSynthesis.cancel();
+    d.forEach((x, i) => { const u = new SpeechSynthesisUtterance(x.t); STEMME.gi(u, x.en ? "en" : "nb"); u.rate = x.en ? .85 : .92; if (i === d.length - 1 && ferdig) u.onend = () => { if (nr === siNr) ferdig(); }; speechSynthesis.speak(u); });
   } catch (e) { if (ferdig) ferdig(); }
 };
 // Engelske ord i teksten kan trykkes på og høres
