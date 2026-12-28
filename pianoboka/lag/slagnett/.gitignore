@@ -1,0 +1,5 @@
+data/
+tale/
+*.pt
+*.json
+*.wav

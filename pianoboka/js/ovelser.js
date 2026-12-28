@@ -98,6 +98,7 @@ const OVELSE = (() => {
     U.mikMal = () => ({
       lever: () => !U.dod,
       riktig: m => !!(U.o && U.o.venter && U.o.venter().some(x => kls(x) === kls(m))), tone: m => { if (U.o && U.o.trykk) U.o.trykk(m, { mik: true }); },
+      venter: () => (U.o && U.o.venter ? [...U.o.venter()] : []),
       mangler: () => (U.o && U.o.mangler ? U.o.mangler() : []), treff: m => { visHort(m, true, true); U.o.akkTreff(m); }, samlet: () => U.o.akkSamlet(), glapp: () => U.o.akkGlapp(),
       opptatt: () => !!(U.o && U.o.opptatt && U.o.opptatt()), nivaa: p => { q(".niva b").style.height = p + "%"; },
       feil: t => { mk.hidden = false; q(".mikT").textContent = t; },
