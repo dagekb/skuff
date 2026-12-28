@@ -4,7 +4,7 @@
    ============================================================ */
 const STREK = "#1d1a2f";
 
-function planetSvg(i, { s = 120, laast = false, vri = true } = {}) {
+function planetSvg(i, { s = 120, vri = true } = {}) {
   const t = TRINN[i], [a, b, c] = t.f, r = tilfeldig(i * 97 + 5), id = "pl" + i + "s" + s; let inni = "";
   if (t.form === "krater") for (let k = 0; k < 9; k++) { const x = r.hel(12, 88), y = r.hel(14, 86), q = r.hel(4, 11); inni += `<circle cx="${x}" cy="${y}" r="${q}" fill="${b}"/><circle cx="${x + 1.5}" cy="${y + 1.5}" r="${q * .7}" fill="${a}" opacity=".45"/>`; }
   else if (t.form === "flekk") for (let k = 0; k < 7; k++) { const x = r.hel(5, 95), y = r.hel(10, 90); inni += `<path d="M${x} ${y}q${r.hel(6, 14)} ${-r.hel(8, 16)} ${r.hel(16, 26)} ${-r.hel(0, 5)}t${r.hel(-4, 8)} ${r.hel(10, 20)}q${-r.hel(8, 16)} ${r.hel(6, 14)} ${-r.hel(18, 28)} ${r.hel(0, 4)}z" fill="${b}"/>`; }
@@ -13,7 +13,7 @@ function planetSvg(i, { s = 120, laast = false, vri = true } = {}) {
   else if (t.form === "sprekk") for (let k = 0; k < 6; k++) { let x = r.hel(8, 80), y = r.hel(8, 70), p = `M${x} ${y}`; for (let j = 0; j < 4; j++) { x += r.hel(-9, 16); y += r.hel(3, 14); p += `L${x} ${y}`; } inni += `<path d="${p}" fill="none" stroke="${k % 3 ? b : c}" stroke-width="4" stroke-linejoin="round"/>`; }
   else for (let k = 0; k < 4; k++) inni += `<ellipse cx="50" cy="${18 + k * 22}" rx="60" ry="6" fill="${b}" opacity=".55"/>`;
   const ring = t.form === "ring", bak = ring ? `<ellipse cx="60" cy="60" rx="58" ry="15" transform="rotate(-18 60 60)" fill="none" stroke="${STREK}" stroke-width="13"/><ellipse cx="60" cy="60" rx="58" ry="15" transform="rotate(-18 60 60)" fill="none" stroke="${c}" stroke-width="8"/>` : "", foran = ring ? `<clipPath id="${id}r"><path d="M-6 78L126 36v90h-132z"/></clipPath><g clip-path="url(#${id}r)">${bak}</g>` : "", R = ring ? 40 : 48;
-  return `<svg viewBox="-4 -4 128 128" width="${s}" height="${s}" class="planet${laast ? " laast" : ""}" aria-hidden="true">${bak}<clipPath id="${id}"><circle cx="60" cy="60" r="${R}"/></clipPath><circle cx="60" cy="60" r="${R}" fill="${a}"/><g clip-path="url(#${id})"><g class="${vri ? "vri" : ""}" transform="translate(${60 - R} ${60 - R}) scale(${R / 50})">${inni}</g><path d="M60 ${60 + R}A${R} ${R} 0 0 0 ${60 + R} 60A${R} ${R} 0 0 0 ${60 + R * .55} ${60 - R * .83}A${R * 1.15} ${R * 1.15} 0 0 1 ${60 - R * .5} ${60 + R * .86}A${R} ${R} 0 0 0 60 ${60 + R}z" fill="${STREK}" opacity=".2"/></g><circle cx="60" cy="60" r="${R}" fill="none" stroke="${STREK}" stroke-width="4"/>${foran}</svg>`;
+  return `<svg viewBox="-4 -4 128 128" width="${s}" height="${s}" class="planet" aria-hidden="true">${bak}<clipPath id="${id}"><circle cx="60" cy="60" r="${R}"/></clipPath><circle cx="60" cy="60" r="${R}" fill="${a}"/><g clip-path="url(#${id})"><g class="${vri ? "vri" : ""}" transform="translate(${60 - R} ${60 - R}) scale(${R / 50})">${inni}</g><path d="M60 ${60 + R}A${R} ${R} 0 0 0 ${60 + R} 60A${R} ${R} 0 0 0 ${60 + R * .55} ${60 - R * .83}A${R * 1.15} ${R * 1.15} 0 0 1 ${60 - R * .5} ${60 + R * .86}A${R} ${R} 0 0 0 60 ${60 + R}z" fill="${STREK}" opacity=".2"/></g><circle cx="60" cy="60" r="${R}" fill="none" stroke="${STREK}" stroke-width="4"/>${foran}</svg>`;
 }
 
 /* ---------- Raketten ---------- */

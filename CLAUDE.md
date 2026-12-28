@@ -638,8 +638,12 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - `node skolen/aapen-test.js` prøver alt dette (se toppen av filen).
 - Hele sidebredden brukes (eieren ba om det 28. desember 2026: «bruk hele sidens bredde»). `#app` og toppen har ingen største bredde, bare luft på sidene (`--sm`). Lister og kort får flere spalter,
   og bare selve teksten har en største linjelengde. I øktene står tegningen til venstre og svaret til høyre fra 1100 px. Kartet er fem planeter bortover fra 1000 px. Reglene ligger nederst i `css/stil.css`.
-- Temalisten (`planet()` i `js/sider.js`): kapitlene er fargede felt med store fliser i `lek`. I `toff` og `ren` er de nummererte linjer med overskriften til venstre (eieren samme dag: «litt tett og monotont», og
-  «for de eldre barna må det være en mindre barnslig design»). `toff` har derfor ikke planetnavn, romord eller emojier i fag og meny.
+- Temalisten (`planet()` i `js/sider.js`): kapitlene er fargede felt med store fliser i `lek`. I `toff` og `ren` er hvert kapittel et kort med
+  sin egen farge (`--kc` m.fl. i `css/stil.css`), nummer, beskrivelse og temaene som fliser, og kortene fyller bredden etter hvor mange temaer de har (eieren 28. desember 2026: «litt tett og monotont», «det ble veldig
+  kollisjon og monotont» om linjene som var der før, og «for de eldre barna må det være en mindre barnslig design»). `toff` har derfor ikke planetnavn, romord eller emojier i fag og meny.
+- **Ingenting er låst** (eieren samme dag: «Alt skal være åpent til å kunne tas når som helst»): alle trinn, temaer, grader og prøver kan tas i den rekkefølgen man vil. Ikke legg inn låser igjen.
+- Vanskelighetsgradene (samme dag: «Er ser ikkje at noe endrer seg når eg velger»): temaene er de samme, men oppgavene blir vanskeligere. Knappene har en kort forklaring (`kort` i `GRADER`), flisene sier hvilken grad
+  de gjelder («Ekspert: 0 av 10»), og `eksempel()` i `js/sider.js` viser en ekte oppgave fra graden man velger, både over kapitlene (`toff` og `ren`) og i boksen for hvert tema.
 - Forsiden deler `js/app.js` med øvingsdelen: samme fremgang, navn og utseende. Er ingen elev registrert, følger utseendet trinnet man ser på.
   Sidene i `ov/` og `bok/` bruker filene i `skolen/` med `../` foran (`FAGROT`). Filversjonene (`?v=`) skal være like i alle tre: `lag-indeks.js` og `bok/lag-liste.js` retter
   dem ut fra `ov/index.html`.
@@ -691,17 +695,17 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   Øk `?v=` i `ov/index.html` ved endringer i `js/` og `css/`.
 - **Gjennomgang av temaene** (eieren ba om det 28. desember 2026: «både som tekste, og som animasjon»): først matte på førskolen, alle de 29 temaene. `#laer/<id>` er filmen og `#laer/<id>/les` teksten med bilder.
   `js/gang.js` er sidene og avspilleren, `css/gang.css` stilen, `gang/scene.js` figurene og bakgrunnene (`SC`), og `gang/<fag>-<trinn>.js` innholdet: `gang(id, { film: [scener], les: {inn, del, husk, ord, gjor} })`. En scene er
-  `{ f, t, les, s, valg … }` på 960 x 540, og hver film har ett spørsmål. Nytt trinn: legg filene i `GANGFILER`. Øk `GANGV` når noe i `gang/` endres. Filmen starter aldri av seg selv, og stemmen er bare med når man velger den.
+  `{ f, t, les, s, valg … }` på 960 x 540, og hver film har ett spørsmål. Nytt trinn: legg filene i `GANGFILER`. Øk `GANGV` når noe i `gang/` endres.
+  Tall og bokstaver som skrives, må ha én bane per strek (`strekene()`), ellers tegnes alle strekene samtidig. Filmen starter aldri av seg selv, og stemmen er bare med når man velger den.
   Sett film lagres som `p[id].g = 1`. Prøv med `node skolen/gang/test.js <adresse> [--bilder <mappe>] [id …]` (alle scenene) og `node skolen/gang/spiller-test.js <adresse>` (avspilleren). Se alltid på bildene av nye scener.
 - Utseendet følger trinnet ELEVEN går på (`klasse()`), men aldri yngre enn trinnet man ser på (`visT` i `app.js`: går eleven på 2. trinn og åpner 9., er siden voksen) (eieren: «En 13-åring vil ikkje like det samme designet»): `lek` 0–4
-  (`css/stil.css`, verdensrommet), `toff` 5–7 (kontrollrom) og `ren` 8–VG3 (`css/alder.css`; voksent, uten figurer, konfetti, romvesener og synlige mynter,
-  og alt er åpent). `data-stil` settes på `<html>`, ordene som skiller stilene, står i `STILER` i `app.js` (`O("prove")`), og farger er variabler.
+  (`css/stil.css`, verdensrommet), `toff` 5–7 (kontrollrom) og `ren` 8–VG3 (`css/alder.css`; voksent, uten figurer, konfetti, romvesener og synlige mynter). `data-stil` settes på `<html>`, ordene som skiller stilene, står i `STILER` i `app.js` (`O("prove")`), og farger er variabler.
   Kan velges for hånd i Innstillinger (`S.innst.stil`). Prøv alltid nye sider i alle tre, i lyst og mørkt tema.
 - Fremgang i localStorage `skuff-stjernereisen-v1`: `p[id]` = { o: {"1": 10, "2": 4} riktige per grad, r, f, m rekord i hurtigtrening, h
   «–,boks,sist,neste» repetisjon, s stjerner fra før det ble fem grader (skrives aldri lenger, men grad 1 til s regnes som gjort) }.
-  `prover["matte-5:2"]` er bestått prøve på en grad (åpner neste grad for alt), `mestre["matte-5"]` er grad 3 (Planetmester), og `aapnet[fag]` er
-  høyeste åpnede trinn, som aldri går ned. Tall må bare øke, så `synk.js` kan flette; det som kan gå ned, lagres som tekst. `S.start` må
-  alltid være tre tall. Neste trinn åpner når 60 % av grad 1–3 er gjort, eller med prøven på grad 3.
+  `prover["matte-5:2"]` er bestått prøve på en grad, `mestre["matte-5"]` er grad 3 (Planetmester), og `aapnet[fag]` er
+  fra da trinnene var låst, og brukes ikke. Tall må bare øke, så `synk.js` kan flette; det som kan gå ned, lagres som tekst. `S.start` må
+  alltid være tre tall.
 - Mynter fra `SKATT` med kilden `stjernereisen`: høyst 40 per dag for enkeltsvar, 5–9 per ferdig oppdrag og litt for prøvene.
 - På «For voksne»/«Innstillinger» skriver feltene til `S.innst`, aldri til en kopi: `lesS()` lager et nytt `S` ved hver lagring.
 - Engelsk står i `{en:…}` og leses med engelsk stemme (`SI()`). Alt med `lyd` må kunne løses uten stemme (`lydtekst`).
@@ -796,7 +800,7 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - Barnet skriver for hånd med finger eller Apple Pencil, og siden leser det (eieren ba om det 22. desember 2026). Kapitlene går fra
   bokstaver og korte ord til setninger, tall og klokka. I tillegg finnes Skriv selv (brev, lister, historie) og en tavle.
 - `js/handskrift.js` (`HAND`) er selvstendig og brukes også av Stjernereisen: ikke endre `TEGN`, `vis`, `spor`, `felt` eller `les`.
-  `HAND.TEGN` er malene (streker, rekkefølge). Endres de, må gjenkjenningen måles på nytt. Den er målt på forvrengte og
+  `HAND.TEGN` er malene (streker, rekkefølge). Tallet 1 er én strek rett ned uten hake, her, i øvingen, i filmene og i bøkene (eieren 28. desember 2026), men en 1 med hake godtas fortsatt når barnet skriver. Endres de, må gjenkjenningen måles på nytt. Den er målt på forvrengte og
   egne varianter og på voksen håndskrift, ikke på barneskrift. Sammenhengende skrift kan ikke leses.
 - Klassiske skript i denne rekkefølgen: `handskrift.js`, `bilder.js`, `ord.js` (kapitler, ord og setninger), `figur.js` (Krusedull og
   klistremerker), `tilstand.js` (lagring), `tale.js`, `tastatur.js`, `ovelser.js` (`OVELSER`, én funksjon per type), `bok.js` (kart, økter,

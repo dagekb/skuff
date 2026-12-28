@@ -6,7 +6,7 @@
    harGang(f)          om temaet har en gjennomgang
    Filmen er scener etter hverandre. Animasjonene i en scene er vanlig CSS, og avspilleren stopper og starter dem.
    ============================================================ */
-const GANGFILER = { "matte-0": ["gang/matte-0.js", "gang/matte-0b.js", "gang/matte-0c.js"] }, GANGV = 1;   // øk GANGV når noe i gang/ endres
+const GANGFILER = { "matte-0": ["gang/matte-0.js", "gang/matte-0b.js", "gang/matte-0c.js"] }, GANGV = 2;   // øk GANGV når noe i gang/ endres
 const harGang = f => !!(f && GANGFILER[f.fag + "-" + f.trinn]), gangSett = f => !!P(f.id).g;
 const gangHentet = {};
 const lastSkript = src => gangHentet[src] || (gangHentet[src] = new Promise((ok, nei) => { const s = document.createElement("script"); s.src = (window.FAGROT || "") + src; s.async = false; s.onload = ok; s.onerror = () => { delete gangHentet[src]; s.remove(); nei(new Error("Får ikke hentet " + src)); }; document.head.append(s); }));
