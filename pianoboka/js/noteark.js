@@ -171,10 +171,11 @@ const ARK = (() => {
         let fx = 0;
         e.q.forEach(n => {
           const nx = cx + n.dx, ny = ry ? m.y + 20 : Y(h, n.p), full = e.v.hode === "full", c = v.farger && !ry ? COL[n.b] : null, skra = e.v.hode === "hel" ? "" : ` transform="rotate(-16 ${nx} ${ny})"`, a = e.v.hode === "hel" ? rx + .9 : rx;
+          // Halve og hele noter er åpne: notelinjen skal synes gjennom dem
           s += full ? `<ellipse class="hode" cx="${nx}" cy="${ny}" rx="${a}" ry="${ryy}"${skra} fill="${c || INK}" stroke="${INK}" stroke-width="1.500"/>`
-            : c ? `<ellipse class="hode" cx="${nx}" cy="${ny}" rx="${a - .6}" ry="${ryy - .6}"${skra} fill="#fff" stroke="${INK}" stroke-width="5.400"/><ellipse cx="${nx}" cy="${ny}" rx="${a - .6}" ry="${ryy - .6}"${skra} fill="#fff" stroke="${c}" stroke-width="3"/>`
-              : `<ellipse class="hode" cx="${nx}" cy="${ny}" rx="${a - .8}" ry="${ryy - .8}"${skra} fill="#fffdf7" stroke="${INK}" stroke-width="2.700"/>`;
-          if (B && !ry) s += `<text x="${nx}" y="${ny + 3.5}" font-size="${full ? 10 : 8.6}" font-weight="800" text-anchor="middle" fill="${full && !c ? "#fff" : INK}">${visN(n.x.n)[0]}</text>`;
+            : c ? `<ellipse class="hode" cx="${nx}" cy="${ny}" rx="${a - .6}" ry="${ryy - .6}"${skra} fill="none" pointer-events="all" stroke="${INK}" stroke-width="5.400"/><ellipse cx="${nx}" cy="${ny}" rx="${a - .6}" ry="${ryy - .6}"${skra} fill="none" stroke="${c}" stroke-width="3"/>`
+              : `<ellipse class="hode" cx="${nx}" cy="${ny}" rx="${a - .8}" ry="${ryy - .8}"${skra} fill="none" pointer-events="all" stroke="${INK}" stroke-width="2.700"/>`;
+          if (B && !ry) s += `<text x="${nx}" y="${ny + 3.5}" font-size="${full ? 10 : 8.6}" font-weight="800" text-anchor="middle" fill="${full && !c ? "#fff" : INK}"${full ? "" : ` stroke="#fffdf7" stroke-width="2.200" paint-order="stroke"`}>${visN(n.x.n)[0]}</text>`;
           if (n.f) { s += `<text x="${cx - rx - 7 - (fx % 2) * 8}" y="${ny + (n.f === "b" ? 4.8 : 6.300)}" font-size="19" text-anchor="middle" fill="${INK}">${n.f === "#" ? "♯" : n.f === "b" ? "♭" : "♮"}</text>`; fx++; }
           if (X.stak && (X.stak === true || X.stak.includes(e.t)) && n === e.q[opp ? 0 : e.q.length - 1]) s += `<circle cx="${cx}" cy="${ny + (opp ? 11 : -11)}" r="2.300" fill="${INK}"/>`;
           if (e.v.prikk) s += `<circle cx="${cx + rx + 5 + (e.sek && opp ? rx * 2 : 0)}" cy="${ny - (!ry && (n.p - BUNN[h]) % 2 === 0 ? 5 : 0)}" r="2.200" fill="${INK}"/>`;
