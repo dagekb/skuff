@@ -3,7 +3,7 @@
    ============================================================ */
 SKATT.vis($("saldo"));
 $("les").innerHTML = strek("hoyt", 28);
-$("til-voksne").innerHTML = strek("laas", 24);
+$("til-voksne").innerHTML = strek("valg", 24);
 // Menyen har de samme tegningene som kortene, og klokka har sin egen.
 const KLOKKEIKON = '<svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="#1d1a2f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M16 56L12 61M48 56L52 61" fill="none"/><circle cx="14" cy="14" r="8" fill="#ff4f3b"/><circle cx="50" cy="14" r="8" fill="#ff4f3b"/><circle cx="32" cy="36" r="24" fill="#ffd23f"/><circle cx="32" cy="36" r="17.500" fill="#fff"/><path d="M32 36V24M32 36L40 41" fill="none" stroke-width="3.500"/></g></svg>';
 document.querySelectorAll("#nav a").forEach(a => a.insertAdjacentHTML("afterbegin", a.dataset.ikon === "tid" ? KLOKKEIKON : IKON.svg(a.dataset.ikon)));

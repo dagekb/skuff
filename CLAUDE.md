@@ -15,6 +15,8 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   og ikke i repoet.
 - Sidene har `<meta name="robots" content="noindex">` så de ikke dukker opp i søkemotorer. Behold det.
 - Skriv på norsk (bokmål).
+- **Ingen låser på innhold, noe sted** (eieren 28. desember 2026: «ALLE låser skal oppheves»): alle kapitler, ark, leksjoner, sanger og nivåer kan tas når som helst, og hengelåser
+  brukes ikke som pynt. Innlogging, pinkode, skjermlås og «For voksne» er noe annet og blir stående.
 
 ## Ønskelisten (onskeliste.skuff.no)
 - Ligger i `webhotell/onskeliste/` og kjører på webhotellet hos Domeneshop (PHP + MySQL), ikke på GitHub Pages.
@@ -807,6 +809,11 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   voksensiden), `skriv.js` (tavle og Skriv selv, starter siden). `/barn/synk.js` lastes sist. Øk `?v=` ved endringer, også i
   `skolen/ov/index.html` når `handskrift.js` endres.
 - Arkene i `KAPITLER` har faste id-er: endres de, mistes stjernene.
+- Store bokstaver først (eieren 28. desember 2026: «man begynner med små bokstaver ALTFOR tidlig»): kapitlene med `stor: true` (Store bokstaver, Korte ord, Lengre ord) skriver ordene med STORE
+  bokstaver, og de små kommer i kapittel 4. `F()` i `ovelser.js` velger ut fra `_stor`, som settes når en økt begynner. En voksen kan velge bare store eller bare små (`innst.skrift`: `auto`, `store`, `smaa`),
+  og hvor «Fortsett» går (`innst.fra`).
+- Alle strekene må være med (samme dag: «liten i godkjennes uten prikken over»): `vurder()` gir `mangler` når bokstaven er begynt på, men ikke ferdig. Det som er skrevet, blir stående, streken som mangler, blinker
+  svakt, og det teller ikke som feil. Gjelder også setninger og håndskriften i Skolen. Endres dette, må det måles at hele bokstaver fortsatt godkjennes, og at uferdige ikke gjør det.
 - Lagring i localStorage: `skuff-skrivebok-v1` (fremgang og valg, synkes), `skuff-skrivebok-mine-v1` (navn, egne ord og øvingen på dem) og
   `skuff-skrivebok-verk-v1` (tekstene fra Skriv selv). De to siste skal aldri synkes, for siden lover at navn og egne ord bare
   ligger på enheten. Valg som er tall (`vinkel`, `fart`), lagres som tekst fordi synken velger det høyeste tallet.
@@ -859,8 +866,7 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 ## Pianoboka (skuff.no/pianoboka/)
 - Pianokurs for barn, fra første tone til enkle klassiske stykker. Lagt ut 21. desember 2026 og bygd ut 22. desember 2026 (eieren: «Pianoboka må ha
   masse mere leksjoner. Iværtfall 10 ganger så mange»): 20 kapitler, 287 leksjoner og 150 sangoppslag. Hver leksjon har animerte steg, så øvelse,
-  så stjerner og et eget klistremerke. Kapittelprøven («Kan jeg dette?») har ingen forklaring og er alltid åpen, og to stjerner på den åpner neste
-  kapittel.
+  så stjerner og et eget klistremerke. Kapittelprøven («Kan jeg dette?») har ingen forklaring. Ingenting er låst.
 - Klassiske skript med felles globale navn, i denne rekkefølgen (etter `/barn/skatt.js`): `musikk.js` (`MUSIKK`, `PIANO`, `TALE`), `sanger.js` (`SANGER`),
   `tegn.js` (`TEGN`: figurer, hender, klistremerker), `klaver.js` (`KLAVER`), `noteark.js` (`ARK`), `lytt.js` (`LYTT`, mikrofonen),
   `ovelser.js` (`OVELSE`: spill, takt og rytme), `leker.js` (de andre øvelsene), `scener.js` (`SCENER`, animasjonene), `bok.js`/`bok2.js`/`bok3.js`
@@ -879,10 +885,10 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - Lytting: enkelttoner og to toner høres godt, akkorder bare omtrent. Bare tonenavnet sjekkes, ikke oktaven. «Jeg spilte det på ekte piano»
   finnes alltid. Lyden lagres eller sendes aldri.
 - Lagring i localStorage `skuff-pianobok-v1`: `p[id]` stjerner, `med`, `prem` og `dipl` per kapittel, `sanger`, `rekord`, `tid[dato][enhet]`
-  sekunder øvd, `egne` melodier, `innst`, `all` (alt låst opp). `md`, `rw` og `dd` er fra den gamle siden og leses fortsatt. Tall skal bare øke;
+  sekunder øvd, `egne` melodier, `innst`. `md`, `rw` og `dd` er fra den gamle siden og leses fortsatt. Tall skal bare øke;
   innstillinger som er tall, lagres som tekst fordi synken velger det høyeste tallet. Nullstilling setter `nullstilt`.
 - Mynter (`SKATT`, kilde `piano`): 3 per ny stjerne, med nøkkelen `<id>:<stjerne>`.
-- «For voksne» (bak et regnestykke): premier per kapittel, øvelogg, råd, og «Lås opp alt».
+- «For voksne» (bak et regnestykke): premier per kapittel, øvelogg og råd.
 
 ## Spill 18+ (skuff.no/spill/18-pluss/)
 - Drikkeleker for voksne, med egen portal. Lenkes fra forsiden av skuff.no, men aldri fra barneportalen `/spill/`.

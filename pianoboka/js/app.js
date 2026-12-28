@@ -38,21 +38,16 @@ const APP = (() => {
   // Leses på nytt før hver endring, så to faner ikke skriver over hverandre
   const endre = f => { S = les(); f(S); skriv(); };
 
-  /* ---------- Hva er åpent? ---------- */
+  /* ---------- Hvor langt er barnet kommet? Ingenting er låst (eieren 28. desember 2026): alle leksjoner, prøver og sanger kan tas når som helst. ---------- */
   const L = BOK.l, K = BOK.kap, gjort = l => S.p[l.id] > 0, bestatt = k => S.p[k.prove.id] >= 2, ferdigKap = k => k.l.every(gjort);
-  const kapApen = k => S.all || k.nr === 0 || !!S.med[k.id] || !!S.med[K[k.nr - 1].id] || bestatt(K[k.nr - 1]) || k.l.some(l => !l.prove && gjort(l));
+  const kapNaadd = k => k.nr === 0 || !!S.med[k.id] || !!S.med[K[k.nr - 1].id] || bestatt(K[k.nr - 1]) || k.l.some(l => !l.prove && gjort(l));
   const gammelApen = l => { if (!S.fra1) return false; const i = GAMLE.indexOf(l.id); return i === 0 || (i > 0 && S.p[GAMLE[i - 1]] > 0); };
-  function apen(l) {
-    if (S.all || gjort(l) || l.prove || gammelApen(l)) return true; const r = l.kap.l.filter(x => !x.prove);
-    if (l.nr === 0) return kapApen(l.kap) || r.some(x => x !== l && (gjort(x) || gammelApen(x)));
-    return gjort(r[l.nr - 1]) || r.slice(l.nr + 1).some(x => gjort(x) || gammelApen(x));
-  }
-  const klar = l => !gjort(l) && apen(l) && (!l.prove || l.kap.l.every(x => x.prove || gjort(x)));
+  const klar = l => !gjort(l) && (!l.prove || l.kap.l.every(x => x.prove || gjort(x)));
   function neste(etter) {
     let i = etter ? etter.i : BOK.id[S.siste] ? BOK.id[S.siste].i : L.reduce((a, l) => (gjort(l) ? l.i : a), -1);
     return L.slice(i + 1).find(klar) || L.find(klar) || null;
   }
-  const barnetsKap = () => K.reduce((a, k) => (kapApen(k) && (k.l.some(gjort) || k.nr === 0 || S.med[K[k.nr - 1].id] || bestatt(K[k.nr - 1])) ? k.nr + 1 : a), 1);
+  const barnetsKap = () => K.reduce((a, k) => (kapNaadd(k) ? k.nr + 1 : a), 1);
   const stjerner = () => L.reduce((a, l) => a + (S.p[l.id] || 0), 0), antGjort = () => L.filter(gjort).length;
   const NIVAA = [1, 1, 2, 3, 3, 4, 4, 5, 5, 6, 6, 6, 7, 7, 7, 8, 8, 9, 10, 10], nivaa = () => NIVAA[barnetsKap() - 1];
   const merke = l => { const i = GAMLE.indexOf(l.id); return i >= 0 ? TEGN.gammelt(i) : TEGN.klistremerke(l.i); };
@@ -88,20 +83,17 @@ const APP = (() => {
   const stj = (n, maks = 3) => `<span class="ts" aria-label="${n} av ${maks} stjerner">${Array.from({ length: maks }, (_, i) => `<b class="${i < n ? "on" : ""}">★</b>`).join("")}</span>`;
   const IKONTYPE = { spill: "🎹", takt: "⏱️", rytme: "🥁", hor: "👂", herm: "👂", les: "🎼", par: "🃏", regn: "☔", quiz: "❓", lag: "✏️", velgakk: "✏️", akkord: "🎶", skala: "🪜", finn: "🔍", navn: "🔍", utforsk: "✨", finger: "🖐", styrke: "🦁", anslag: "🐸", pedal: "👟", konsert: "🎤" };
   function flis(l, nx) {
-    const aa = apen(l), s = S.p[l.id] || 0, ny = S.fra1 && !s && aa && S.med[l.kap.id] && !GAMLE.includes(l.id);
-    return `<a class="tile${aa ? "" : " locked"}${l === nx ? " next" : ""}${l.prove ? " prove" : ""}${s ? " gjort" : ""}" href="#l/${l.id}" data-id="${l.id}"${aa ? "" : ' aria-disabled="true"'}>${ny ? '<em class="ny">Ny!</em>' : ""}<span class="tn">${!aa ? TEGN.LAAS : s ? merke(l).svg : l.prove ? "★" : l.nr + 1}</span><span class="tt">${esc(l.t.replace(/^Prøve: /, "Prøve: "))}</span><span class="tb"><i aria-hidden="true">${IKONTYPE[l.ov[0].type] || ""}</i>${stj(s)}</span></a>`;
+    const s = S.p[l.id] || 0, ny = S.fra1 && !s && S.med[l.kap.id] && !GAMLE.includes(l.id);
+    return `<a class="tile${l === nx ? " next" : ""}${l.prove ? " prove" : ""}${s ? " gjort" : ""}" href="#l/${l.id}" data-id="${l.id}">${ny ? '<em class="ny">Ny!</em>' : ""}<span class="tn">${s ? merke(l).svg : l.prove ? "★" : l.nr + 1}</span><span class="tt">${esc(l.t.replace(/^Prøve: /, "Prøve: "))}</span><span class="tb"><i aria-hidden="true">${IKONTYPE[l.ov[0].type] || ""}</i>${stj(s)}</span></a>`;
   }
-  function kapInnhold(k, nx) {
-    const aa = kapApen(k), forrige = K[k.nr - 1];
-    return `${!aa ? `<div class="hoppe"><p>Dette kapittelet åpner når «${esc(forrige.t)}» er ferdig. Kan du det fra før?</p><a class="big teal" href="#l/${forrige.prove.id}">Kan jeg dette? Ta prøven</a></div>` : ""}<div class="tiles">${k.l.map(l => flis(l, nx)).join("")}</div>`;
-  }
+  const kapInnhold = (k, nx) => `<div class="tiles">${k.l.map(l => flis(l, nx)).join("")}</div>`;
   function kart() {
     const nx = neste(), n = antGjort(), kn = nx ? nx.kap : K[K.length - 1]; if (forsteKart) { aapne.add(kn.id); forsteKart = false; }
     side.innerHTML = `<div class="hero"><div><h1>Pianoboka</h1><p class="lead">${S.name ? "til " + esc(S.name) : "Lær piano med fuglen og bjørnen"}</p>
       <div class="stats"><span class="stat"><b>★</b> ${stjerner()}</span><span class="stat">${n} av ${L.length} leksjoner</span></div>
       ${nx ? `<a class="fortsett" href="#l/${nx.id}" style="--cc:${kn.c}"><span class="ft"><small>${n ? "Fortsett her" : "Start her"} · Kapittel ${kn.nr + 1}</small><b>${esc(nx.t)}</b></span><span class="fp">${OVELSE.IKON.hor}</span></a>` : `<a class="fortsett" href="#sanger" style="--cc:#ffcf3f"><span class="ft"><small>Du har gjort hele boka!</small><b>Spill en sang</b></span><span class="fp">${OVELSE.IKON.hor}</span></a>`}
       </div><div class="ha">${TEGN.forside()}</div></div>${dagens(nx)}
-      <div class="kapliste">${K.map(k => { const d = k.l.filter(gjort).length, aa = kapApen(k); return `<details class="ch${aa ? "" : " laast"}" data-k="${k.id}" style="--cc:${k.c}"${aapne.has(k.id) ? " open" : ""}><summary><span class="chm">${TEGN.medalje(S.med[k.id] ? k.mc : "var(--off)", String(k.nr + 1))}</span><span class="cht"><small>Kapittel ${k.nr + 1}${aa ? "" : " · låst"}</small><h2>${esc(k.t)}</h2><small>${esc(k.u)}</small></span><span class="chn">${d} av ${k.l.length}<i style="--p:${Math.round(d / k.l.length * 100)}%"></i></span></summary><div class="chi">${aapne.has(k.id) ? kapInnhold(k, nx) : ""}</div></details>`; }).join("")}</div>
+      <div class="kapliste">${K.map(k => { const d = k.l.filter(gjort).length; return `<details class="ch" data-k="${k.id}" style="--cc:${k.c}"${aapne.has(k.id) ? " open" : ""}><summary><span class="chm">${TEGN.medalje(S.med[k.id] ? k.mc : "var(--off)", String(k.nr + 1))}</span><span class="cht"><small>Kapittel ${k.nr + 1}</small><h2>${esc(k.t)}</h2><small>${esc(k.u)}</small></span><span class="chn">${d} av ${k.l.length}<i style="--p:${Math.round(d / k.l.length * 100)}%"></i></span></summary><div class="chi">${aapne.has(k.id) ? kapInnhold(k, nx) : ""}</div></details>`; }).join("")}</div>
       <p class="bunn"><a class="pill" href="#voksne">For voksne</a></p>`;
     side.querySelectorAll("details").forEach(d => d.addEventListener("toggle", () => { const k = K.find(x => x.id === d.dataset.k), i = d.querySelector(".chi"); if (d.open) { aapne.add(k.id); if (!i.innerHTML) i.innerHTML = kapInnhold(k, nx); } else { aapne.delete(k.id); i.innerHTML = ""; } }));
   }
@@ -124,7 +116,7 @@ const APP = (() => {
     return { kap: kapNr, get innst() { return S.innst; }, settInnst: (n, v) => endre(d => { d.innst[n] = typeof v === "number" ? String(v) : v; }), modal, ferdig, nyRekord: (n, v) => { const ny = v > (S.rekord[n] || 0); if (ny) endre(d => { d.rekord[n] = v; }); return ny && v > 0; }, lagreMelodi, sanger: kanSanger, deler: () => {}, ...mer };
   }
   function leksjon(id) {
-    const l = BOK.id[id]; if (!l) { location.hash = "#kart"; return; } if (!apen(l)) { beskjed("Den er låst. Gjør leksjonen foran først."); aapne.add(l.kap.id); location.replace("#kart"); return; }
+    const l = BOK.id[id]; if (!l) { location.hash = "#kart"; return; }
     let stopp = null, nr = 0, res = [], ov_ = l.ov, slags = ""; const kjent = gjort(l);
     const b = ramme(l.t, `Kapittel ${l.kap.nr + 1}${l.prove ? "" : ` · ${l.nr + 1} av ${l.kap.l.length}`}`, "#kart", l.steg.length ? `<button type="button" class="pill forklar" hidden aria-label="Se forklaringen"><b aria-hidden="true">💡</b><span> Forklaring</span></button>` : ""), fk = side.querySelector(".forklar"); side.firstChild.style.setProperty("--cc", l.kap.c);
     ryddes = () => { if (stopp) stopp(); stopp = null; };
@@ -156,12 +148,12 @@ const APP = (() => {
 
   /* ---------- Ferdig: stjerner, klistremerke, medalje og diplom ---------- */
   function ferdig(l, st, tekst, igjen, slags) {
-    const for_ = S.p[l.id] || 0, k = l.kap, haddeMed = !!S.med[k.id], varApen = K[k.nr + 1] ? kapApen(K[k.nr + 1]) : true; let dipl = null;
+    const for_ = S.p[l.id] || 0, k = l.kap, haddeMed = !!S.med[k.id]; let dipl = null;
     endre(d => { d.p[l.id] = Math.max(d.p[l.id] || 0, st); d.siste = l.id; d.sist[l.id] = dagNr(); if (!d.med[k.id] && k.l.every(x => d.p[x.id] > 0)) { d.med[k.id] = 1; if (k.nr < 4 && !d.md.includes(k.nr)) d.md.push(k.nr); } const x = DIPLOM.find(q => q[0] === k.id); if (x && d.med[k.id] && !d.dipl[k.id] && K.slice(x[1], k.nr + 1).every(y => d.med[y.id])) { d.dipl[k.id] = datoTekst(); if (k.id === "k4") d.dd = d.dipl.k4; dipl = x; } });
-    mynter(); PIANO.fanfare(); konfetti(); const m = merke(l), nx = neste(l), nyKap = K[k.nr + 1] && !varApen && kapApen(K[k.nr + 1]), nyMed = !haddeMed && S.med[k.id];
+    mynter(); PIANO.fanfare(); konfetti(); const m = merke(l), nx = neste(l), nyMed = !haddeMed && S.med[k.id];
     const gaa = h => { if (location.hash === h) rute(); else location.hash = h; }, etter = f => () => { if (nyMed) visMedalje(k, dipl, f); else f(); };
     const topp = slags === "konsert" ? `<div class="wsc"></div><h2>Bravo! Bravo!</h2><p>Publikum reiser seg og klapper!</p>` : `<h2>${l.prove && st < 2 ? "Nesten!" : tilf(ROS)}</h2>`;
-    modal(`${topp}${stor(st)}${tekst ? `<p>${tekst}</p>` : ""}${l.prove ? `<p>${st >= 2 ? (nyKap ? `<b>Bestått!</b> Kapittel ${k.nr + 2}, «${esc(K[k.nr + 1].t)}», er åpent.` : "<b>Bestått!</b>") : "Øv litt til på kapittelet, og prøv igjen."}</p>` : ""}${!for_ ? `<p class="small">Nytt klistremerke!</p><div class="wsk">${m.svg}</div><p class="wsn">${esc(m.navn)}</p>` : st > for_ ? '<p class="small">Flere stjerner enn sist!</p>' : ""}`,
+    modal(`${topp}${stor(st)}${tekst ? `<p>${tekst}</p>` : ""}${l.prove ? `<p>${st >= 2 ? "<b>Bestått!</b>" : "Øv litt til på kapittelet, og prøv igjen."}</p>` : ""}${!for_ ? `<p class="small">Nytt klistremerke!</p><div class="wsk">${m.svg}</div><p class="wsn">${esc(m.navn)}</p>` : st > for_ ? '<p class="small">Flere stjerner enn sist!</p>' : ""}`,
       [nx && !(l.prove && st < 2) ? [`${nx.kap === k ? "Neste" : "Neste kapittel"} →`, "", etter(() => { aapne.add(nx.kap.id); gaa("#l/" + nx.id); })] : null, [l.prove && st < 2 ? "Prøv igjen" : "En gang til", l.prove && st < 2 ? "" : "alt", etter(igjen)], ["Til boka", "alt", etter(() => gaa("#kart"))]].filter(Boolean));
     const ws = ovc.querySelector(".wsc"); if (ws) SCENER.kjor(ws, ["konsert", {}], { lyd: false });
   }
@@ -180,14 +172,14 @@ const APP = (() => {
   let sok = "";
   function sanger() {
     const maks = nivaa(), g = {}; SANGER_LISTE.forEach(s => { (g[s.grunn] = g[s.grunn] || []).push(s); }); const l = Object.values(g).map(v => v.sort((a, b) => a.niva - b.niva)).sort((a, b) => a[0].niva - b[0].niva);
-    side.innerHTML = `<h1 class="sidet">Sangboka</h1><p class="lead">${l.length} sanger i ${SANGER_LISTE.length} utgaver</p><div class="sokrad"><input type="search" id="sok" placeholder="Finn en sang" aria-label="Finn en sang" value="${esc(sok)}"><label class="tog"><input type="checkbox" id="fri"${S.fri ? " checked" : ""}> Velg fritt</label></div><div id="sliste"></div>`;
+    side.innerHTML = `<h1 class="sidet">Sangboka</h1><p class="lead">${l.length} sanger i ${SANGER_LISTE.length} utgaver</p><div class="sokrad"><input type="search" id="sok" placeholder="Finn en sang" aria-label="Finn en sang" value="${esc(sok)}"></div><div id="sliste"></div>`;
     function tegn() {
-      const q = sok.trim().toLowerCase(), tr = l.filter(v => !q || (v[0].t + " " + v[0].o).toLowerCase().includes(q)), apent = Math.max(1, Math.min(maks, 10)); $("sliste").innerHTML = tr.length ? Array.from({ length: 10 }, (_, i) => i + 1).map(n => { const her = tr.filter(v => v[0].niva === n); if (!her.length) return ""; const aa = S.fri || S.all || n <= maks; return `<details class="ch"${q || n === apent || (n < apent && n > apent - 2) ? " open" : ""} style="--cc:${K[(n * 2 - 1) % 20].c}"><summary><span class="cht"><small>Nivå ${n}${aa ? "" : " · låst"}</small><h2>${NNAVN[n]}</h2></span><span class="chn">${her.length} sanger</span></summary><div class="sangl">${her.map(v => `<div class="sang"><b>${esc(v[0].t)}</b><small>${esc(v[0].o)}</small><div class="sv">${v.map(s => { const a = S.fri || S.all || s.niva <= maks; return `<a href="#sang/${s.id}" class="${a ? "" : "locked"}" data-s="${s.id}"${a ? "" : ' aria-disabled="true"'}>${a ? "" : `<i class="las">${TEGN.LAAS}</i>`}<span>${versjon(s)}</span>${S.sanger[s.id] ? stj(S.sanger[s.id]) : ""}</a>`; }).join("")}</div></div>`).join("")}</div></details>`; }).join("") : `<p class="tom">Fant ingen sanger med «${esc(sok)}».</p>`;
+      const q = sok.trim().toLowerCase(), tr = l.filter(v => !q || (v[0].t + " " + v[0].o).toLowerCase().includes(q)), apent = Math.max(1, Math.min(maks, 10)); $("sliste").innerHTML = tr.length ? Array.from({ length: 10 }, (_, i) => i + 1).map(n => { const her = tr.filter(v => v[0].niva === n); if (!her.length) return ""; return `<details class="ch"${q || n === apent || (n < apent && n > apent - 2) ? " open" : ""} style="--cc:${K[(n * 2 - 1) % 20].c}"><summary><span class="cht"><small>Nivå ${n}</small><h2>${NNAVN[n]}</h2></span><span class="chn">${her.length} sanger</span></summary><div class="sangl">${her.map(v => `<div class="sang"><b>${esc(v[0].t)}</b><small>${esc(v[0].o)}</small><div class="sv">${v.map(s => `<a href="#sang/${s.id}" data-s="${s.id}"><span>${versjon(s)}</span>${S.sanger[s.id] ? stj(S.sanger[s.id]) : ""}</a>`).join("")}</div></div>`).join("")}</div></details>`; }).join("") : `<p class="tom">Fant ingen sanger med «${esc(sok)}».</p>`;
     }
-    tegn(); $("sok").oninput = e => { sok = e.target.value; tegn(); }; $("fri").onchange = e => { endre(d => { d.fri = e.target.checked; }); tegn(); };
+    tegn(); $("sok").oninput = e => { sok = e.target.value; tegn(); };
   }
   function enSang(id) {
-    const s = SANGER[id]; if (!s) { location.hash = "#sanger"; return; } if (!(S.fri || S.all || s.niva <= nivaa())) { beskjed("Sangen er låst ennå. Slå på «Velg fritt» for å spille den nå."); location.replace("#sanger"); return; }
+    const s = SANGER[id]; if (!s) { location.hash = "#sanger"; return; }
     const b = ramme(s.t, `${versjon(s)} · Nivå ${s.niva}`, "#sanger"); let stopp; ryddes = () => stopp && stopp();
     const start = () => { if (stopp) stopp(); b.innerHTML = "<div></div>"; stopp = OVELSE.start(b.firstChild, { type: "spill", s: id, si: esc(s.o) + (/[.!?]$/.test(s.o) ? "" : ".") }, ctx(barnetsKap(), (st, t) => { const f = S.sanger[id] || 0; endre(d => { d.sanger[id] = Math.max(f, st); }); PIANO.fanfare(); konfetti(); modal(`<h2>${tilf(ROS)}</h2>${stor(st)}${t ? `<p>${t}</p>` : ""}<p>«${esc(s.t)}» er spilt!</p>`, [["Flere sanger", "", () => { location.hash = "#sanger"; }], ["En gang til", "alt", start]]); })); };
     start();
@@ -222,7 +214,7 @@ const APP = (() => {
       <section class="kort"><h2>Øvelogg</h2><p>${uke ? `${uke} minutter de siste sju dagene.` : "Ingen øving registrert den siste uken."} ${antGjort()} av ${L.length} leksjoner er gjort.</p><div class="logg" role="img" aria-label="Minutter øvd per dag de siste 14 dagene: ${dager.map(d => d[1]).join(", ")}">${dager.map(([, m, u]) => `<div><b>${m || ""}</b><i style="height:${Math.round(m / topp * 70) + 2}px"></i><small>${u}</small></div>`).join("")}</div></section>
       <section class="kort"><h2>Premier</h2><p>Skriv en premie for hvert kapittel. Den vises sammen med medaljen når kapittelet er ferdig.</p><div class="prem">${K.map((k, i) => `<label class="fld"><span>${i + 1}. ${esc(k.t)}${S.med[k.id] ? " ✓" : ""}</span><input data-pr="${k.id}" autocomplete="off" maxlength="120" value="${esc(S.prem[k.id] || "")}" placeholder="F.eks. ${esc(k.pr)}"></label>`).join("")}</div></section>
       <section class="kort"><h2>Slik vises notene</h2><p>Notene er med i alle sangene. Fra kapittel 8 er fargeraden av, og fra kapittel 9 er notene svarte. Her kan du bestemme selv.</p>${bry("tast", "Bokstaver på tangentene", true)}<div class="vr"><span>Fargerad, farger og bokstaver i notene</span><div class="seg" id="visn">${[["", "Følg boka"], ["1", "Alltid"], ["0", "Aldri"]].map(([v, t]) => `<button type="button" data-v="${v}" aria-pressed="${v === (S.innst.farger === undefined && S.innst.rad === undefined && S.innst.bokstaver === undefined ? "" : S.innst.farger && S.innst.rad && S.innst.bokstaver ? "1" : S.innst.farger === false && S.innst.rad === false && S.innst.bokstaver === false ? "0" : "x")}">${t}</button>`).join("")}</div></div></section>
-      <section class="kort"><h2>Fremgang</h2><label class="tog"><input type="checkbox" id="pAll"${S.all ? " checked" : ""}> Lås opp alle leksjoner og sanger</label><p class="small">Kan barnet noe fra før? Prøven i hvert kapittel er alltid åpen, og den som består, får åpnet neste kapittel.</p><button type="button" class="pill" id="pReset">Nullstill all fremgang</button><p class="small">Navn, premier og stjerner lagres i nettleseren. Er en voksen logget inn med ønskeliste-brukeren, følger de med til de andre enhetene. Mynter som er tjent, beholdes.</p></section>
+      <section class="kort"><h2>Fremgang</h2><p class="small">Alle leksjoner, prøver og sanger er åpne og kan tas når som helst. Kan barnet noe fra før, kan dere begynne med prøven i kapittelet.</p><button type="button" class="pill" id="pReset">Nullstill all fremgang</button><p class="small">Navn, premier og stjerner lagres i nettleseren. Er en voksen logget inn med ønskeliste-brukeren, følger de med til de andre enhetene. Mynter som er tjent, beholdes.</p></section>
       <section class="kort"><h2>Mikrofonen</h2><ul class="tips"><li>Trykk «Lytt til pianoet» i en leksjon, så hører siden på et ekte piano og går videre når riktig tone er spilt. Hold enheten nær pianoet, og ha det stille rundt.</li><li>Én tone om gangen går bra. To toner samtidig går som regel bra. Hele akkorder kan den bare høre omtrent, og den kan ta feil.</li><li>Den hører hvilken tone det er (C, D, E …), men ikke om den er høy eller lav på pianoet. Den hører heller ikke hvilken finger som ble brukt.</li><li>I taktøvelser må pianoet være nær. Rytme, styrke, pedal og korte og lange toner sjekkes best på skjermen.</li><li>Lyden lagres eller sendes aldri noe sted.</li><li>Dere kan alltid trykke «Jeg spilte det på ekte piano» og ta stjernene.</li></ul></section>
       <section class="kort"><h2>Råd</h2><ul class="tips"><li>5–10 minutter om dagen er nok. Stopp mens det ennå er gøy.</li><li>Sett fargede klistremerker på de ekte tangentene, så kjenner barnet igjen fargene fra boka:<div class="cols">${["C", "D", "E", "F", "G", "A", "B"].map(x => `<span style="--c:${MUSIKK.COL[x]}">${MUSIKK.vis(x + "4")} ${MUSIKK.CNAVN[x]}</span>`).join("")}</div></li><li>Fingrene har nummer: tommelen er 1 og lillefingeren er 5, på begge hender.</li><li>Hånda skal være rund, som om den holder en liten ball.</li><li>Trykk «Hør» først, og syng gjerne med.</li><li>Kan ikke barnet lese ennå? Slå på stemmen med knappen øverst, så leses forklaringene og oppgavene høyt. Er den av, leses bare det dere trykker 🔊 på.</li><li>Tre stjerner betyr nesten ingen bom. Bom er helt greit, og det går alltid an å prøve igjen.</li><li>Er en sang vanskelig, åpne «Valg»: Ta én hånd om gangen, sakte, eller bare noen takter.</li><li>La øvingen starte med noe barnet kan. «Dagens øving» på forsiden foreslår noe.</li><li>På norsk heter den sjuende tonen H. B er den svarte tangenten rett til venstre for H.</li></ul></section>
       <p class="bunn"><a href="/">Til forsiden av skuff.no</a></p>`;
@@ -230,7 +222,6 @@ const APP = (() => {
     side.querySelector(".prem").oninput = e => { const k = e.target.dataset.pr; if (k) endre(d => { d.prem[k] = e.target.value; const i = K.findIndex(x => x.id === k); if (i < 4) d.rw[i] = e.target.value; }); };
     side.querySelectorAll("[data-in]").forEach(x => { x.onchange = () => endre(d => { d.innst[x.dataset.in] = x.checked; }); });
     $("visn").onclick = e => { const b = e.target.closest("button"); if (!b) return; endre(d => { for (const k of ["farger", "rad", "bokstaver"]) { if (b.dataset.v === "") delete d.innst[k]; else d.innst[k] = b.dataset.v === "1"; } }); $("visn").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); };
-    $("pAll").onchange = e => endre(d => { d.all = e.target.checked; });
     $("pReset").onclick = () => modal("<h2>Nullstille?</h2><p>Alle stjerner, medaljer, klistremerker og rekorder slettes, på alle enhetene. Navn, premier, melodier og øvelogg beholdes.</p>", [["Avbryt", "alt", () => {}], ["Slett fremgangen", "", () => { endre(d => { const n = Date.now(); Object.assign(d, { p: {}, md: [], med: {}, dipl: {}, dd: "", sanger: {}, sist: {}, siste: "", rekord: {}, fra1: 0, nullstilt: n, nv: n }); }); aapne.clear(); forsteKart = true; beskjed("Fremgangen er nullstilt."); voksne(); }]]);
   }
 
@@ -243,7 +234,6 @@ const APP = (() => {
     document.title = del === "l" && BOK.id[id] ? BOK.id[id].t + " – Pianoboka" : "Pianoboka";
     scrollTo(0, 0); if ((!del || del === "kart") && kom && kom[0] === "l" && BOK.id[kom[1]]) { const t = side.querySelector(`[data-id="${CSS.escape(kom[1])}"]`); if (t) t.scrollIntoView({ block: "center" }); }
   }
-  side.addEventListener("click", e => { const t = e.target.closest(".locked"); if (!t) return; e.preventDefault(); t.classList.remove("bad"); void t.offsetWidth; t.classList.add("bad"); beskjed(t.dataset.s ? "Låst ennå. Slå på «Velg fritt» for å spille den nå." : "Låst ennå. Gjør leksjonen foran først."); });
   const api = { get S() { return S; }, endre, modal, beskjed, konfetti, ctx, ramme, stor, esc, rute, barnetsKap, iso };
   addEventListener("hashchange", rute);
   // Første trykk på siden vekker lyden (iPad krever det)
@@ -251,5 +241,5 @@ const APP = (() => {
   skriv(); rute(); mynter();
   // Nye tall fra en annen enhet: tegn forsiden på nytt, men avbryt aldri en leksjon.
   window.SYNK_NYTT = n => { if (!n.includes(NOKKEL)) return; S = les(); skriv(); const d = location.hash.slice(1).split("/")[0]; if (["", "kart", "album", "sanger"].includes(d) && ov.hidden) rute(); };
-  return Object.assign(api, { _: { apen, kapApen, neste, gjort, les, L, K, GAMLE, barnetsKap, nivaa } });
+  return Object.assign(api, { _: { neste, gjort, les, L, K, GAMLE, barnetsKap, nivaa } });
 })();

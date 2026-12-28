@@ -235,7 +235,7 @@ document.addEventListener("change", e => { const k = e.target.closest("[data-c]"
 const STREK = {
   hoyt: '<path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.500 8.500a5 5 0 0 1 0 7M19 6a8.500 8.500 0 0 1 0 12"/>',
   stille: '<path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M17 9.500l5 5M22 9.500l-5 5"/>',
-  laas: '<rect x="5" y="11" width="14" height="9" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  valg: '<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6" fill="currentColor"/><circle cx="8" cy="17" r="2.6" fill="currentColor"/>',
   pil: '<path d="M15 5l-7 7 7 7"/>', hoyre: '<path d="M9 5l7 7-7 7"/>', kryss: '<path d="M6 6l12 12M18 6L6 18"/>', hake: '<path d="M5 13l5 5L19 7"/>',
   klokke: '<circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/>', spill: '<path d="M8 5l11 7-11 7z" fill="currentColor"/>', pause: '<path d="M8 5v14M16 5v14"/>',
   opp: '<path d="M5 15l7-7 7 7"/>', ned: '<path d="M5 9l7 7 7-7"/>', soppel: '<path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13"/>', blyant: '<path d="M5 19l1-4L16 5l3 3L9 18z"/>',
