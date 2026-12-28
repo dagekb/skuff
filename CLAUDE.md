@@ -636,6 +636,10 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   Den som lager bruker på en åpen side, kommer ikke på ventelisten, og eieren får ikke e-post før de prøver å åpne noe som er låst.
 - Skolen skal ikke lenke til Barnas side (eieren, samme dag). Lenker til andre låste sider (Skriveboka) vises bare når `PINMUR.kan()` sier ja.
 - `node skolen/aapen-test.js` prøver alt dette (se toppen av filen).
+- Hele sidebredden brukes (eieren ba om det 28. desember 2026: «bruk hele sidens bredde»). `#app` og toppen har ingen største bredde, bare luft på sidene (`--sm`). Lister og kort får flere spalter,
+  og bare selve teksten har en største linjelengde. I øktene står tegningen til venstre og svaret til høyre fra 1100 px. Kartet er fem planeter bortover fra 1000 px. Reglene ligger nederst i `css/stil.css`.
+- Temalisten (`planet()` i `js/sider.js`): kapitlene er fargede felt med store fliser i `lek`. I `toff` og `ren` er de nummererte linjer med overskriften til venstre (eieren samme dag: «litt tett og monotont», og
+  «for de eldre barna må det være en mindre barnslig design»). `toff` har derfor ikke planetnavn, romord eller emojier i fag og meny.
 - Forsiden deler `js/app.js` med øvingsdelen: samme fremgang, navn og utseende. Er ingen elev registrert, følger utseendet trinnet man ser på.
   Sidene i `ov/` og `bok/` bruker filene i `skolen/` med `../` foran (`FAGROT`). Filversjonene (`?v=`) skal være like i alle tre: `lag-indeks.js` og `bok/lag-liste.js` retter
   dem ut fra `ov/index.html`.
@@ -685,7 +689,11 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   det for de yngste, men ikke når ordet skal leses), `js/forklar.js` (forklaringsspilleren, lyd, opplesing med norsk og engelsk stemme),
   `js/tegninger.js` (planeter, rakett, mannskap), `js/app.js` (tilstand, fremgang, utseende, ruten), `js/okt.js` (øktene) og `js/sider.js` (sidene).
   Øk `?v=` i `ov/index.html` ved endringer i `js/` og `css/`.
-- Utseendet følger trinnet ELEVEN går på (`klasse()`), ikke trinnet det øves på (eieren: «En 13-åring vil ikkje like det samme designet»): `lek` 0–4
+- **Gjennomgang av temaene** (eieren ba om det 28. desember 2026: «både som tekste, og som animasjon»): først matte på førskolen, alle de 29 temaene. `#laer/<id>` er filmen og `#laer/<id>/les` teksten med bilder.
+  `js/gang.js` er sidene og avspilleren, `css/gang.css` stilen, `gang/scene.js` figurene og bakgrunnene (`SC`), og `gang/<fag>-<trinn>.js` innholdet: `gang(id, { film: [scener], les: {inn, del, husk, ord, gjor} })`. En scene er
+  `{ f, t, les, s, valg … }` på 960 x 540, og hver film har ett spørsmål. Nytt trinn: legg filene i `GANGFILER`. Øk `GANGV` når noe i `gang/` endres. Filmen starter aldri av seg selv, og stemmen er bare med når man velger den.
+  Sett film lagres som `p[id].g = 1`. Prøv med `node skolen/gang/test.js <adresse> [--bilder <mappe>] [id …]` (alle scenene) og `node skolen/gang/spiller-test.js <adresse>` (avspilleren). Se alltid på bildene av nye scener.
+- Utseendet følger trinnet ELEVEN går på (`klasse()`), men aldri yngre enn trinnet man ser på (`visT` i `app.js`: går eleven på 2. trinn og åpner 9., er siden voksen) (eieren: «En 13-åring vil ikkje like det samme designet»): `lek` 0–4
   (`css/stil.css`, verdensrommet), `toff` 5–7 (kontrollrom) og `ren` 8–VG3 (`css/alder.css`; voksent, uten figurer, konfetti, romvesener og synlige mynter,
   og alt er åpent). `data-stil` settes på `<html>`, ordene som skiller stilene, står i `STILER` i `app.js` (`O("prove")`), og farger er variabler.
   Kan velges for hånd i Innstillinger (`S.innst.stil`). Prøv alltid nye sider i alle tre, i lyst og mørkt tema.

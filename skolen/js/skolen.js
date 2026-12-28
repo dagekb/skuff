@@ -13,7 +13,7 @@ const kortnavn = i => i === 0 ? "Før" : i > 10 ? "VG" + (i - 10) : String(i);
 let t = 0, sok = "";
 const elev = () => !!S.start;
 const startT = () => { const h = /^#(\d+)$/.exec(location.hash); if (h && TRINN[+h[1]]) return +h[1]; const l = lager(); if (elev()) return klasse(); return l !== null && TRINN[+l] ? +l : 1; };
-function stil() { if (!elev()) { const v = S.innst.stil; S.innst.stil = v || stilFor(t); settStil(); S.innst.stil = v; } else settStil(); document.title = "Skolen"; const m = $("meta[name=theme-color]"); if (m) m.content = getComputedStyle(document.body).getPropertyValue("--sk-himmel").trim() || "#fff"; }
+function stil() { visT = t; settStil(); document.title = "Skolen"; const m = $("meta[name=theme-color]"); if (m) m.content = getComputedStyle(document.body).getPropertyValue("--sk-himmel").trim() || "#fff"; }
 
 /* ---------- Fagene på ett trinn ----------  Norsk er ett fag her: lesing og skriving i øvingsdelen, én bok. På videregående er hvert kurs for seg */
 function fagene(t) {
@@ -72,7 +72,7 @@ function fagdel() {
 let gaardLastet = null;
 function gaard() {
   const e = $("#sk-gaard"); if (!e) return; const mork = getComputedStyle(document.documentElement).colorScheme.includes("dark");
-  (gaardLastet || (gaardLastet = ["tegn/folk.js?v=1", "js/forside.js?v=1"].reduce((p, src) => p.then(() => new Promise((ok, nei) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = nei; document.head.append(s); })), Promise.resolve()))).then(() => { if (e.isConnected) e.innerHTML = SKOLEGAARD(mork); }).catch(() => e.remove());
+  (gaardLastet || (gaardLastet = ["tegn/folk.js?v=1", "js/forside.js?v=2"].reduce((p, src) => p.then(() => new Promise((ok, nei) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = nei; document.head.append(s); })), Promise.resolve()))).then(() => { if (e.isConnected) e.innerHTML = SKOLEGAARD(mork); }).catch(() => e.remove());
 }
 function tegn() {
   stil(); const lek = STIL === "lek"; document.body.dataset.stil = STIL;
