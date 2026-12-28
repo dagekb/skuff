@@ -13,16 +13,16 @@ const VERKTOY = (() => {
     ore: ["👂", "Øreleken", "Høyt, lavt, lyst, mørkt, opp og ned", k => ({ type: "hor", sp: ["hoytlavt", "oppned", "langkort", ...(k > 10 ? ["tre", "skritthopp", "intervall"] : ["tre"]), ...(k > 11 ? ["enflere", "bytte"] : []), ...(k > 14 ? ["durmoll", "legstac"] : [])], runder: 10 })],
     herm: ["🪿", "Hermegåsa", "Hør og spill det samme", k => ({ type: "herm", toner: k > 1 ? "C4 D4 E4 F4 G4" : "C4 D4 E4", hopp: k > 10, lengder: k > 10 ? [3, 4, 4, 5, 5, 6] : [2, 3, 3, 4, 4], vis: 0, vis_: 0 })]
   };
-  const EGNE = { metronom: ["⏱️", "Metronomen", "Tikker jevnt mens du øver"], akkorder: ["🎶", "Akkordboka", "Finn grepet for alle akkordene"], mine: ["💾", "Mine melodier", "Det du har laget selv"] };
+  const EGNE = { metronom: ["⏱️", "Metronomen", "Tikker jevnt mens du øver"], akkorder: ["🎶", "Akkordboka", "Finn grepet for alle akkordene"], mine: ["💾", "Mine melodier", "Det du har laget selv"], laer: ["🎤", "Lær siden pianoet ditt", "Så den hører akkurat ditt piano bedre"] };
   function meny(el, app) {
     const n = Object.values(app.S.egne).filter(m => !m.slettet).length;
-    el.innerHTML = `<h1 class="sidet">Verktøy</h1><p class="lead">Lek, øv og finn på</p><div class="verk">${["fri", "metronom", "akkorder", "noter", "ore", "herm", "mine"].map((k, i) => { const [e, t, u] = LEKER[k] || EGNE[k]; return `<a href="#v/${k}" style="--cc:${BOK.kap[i + 1].c}"><span>${e}</span><b>${t}</b><small>${k === "mine" ? (n ? `${n} ${n === 1 ? "melodi" : "melodier"}` : u) : k === "noter" && rek(app) ? `Rekord: ${rek(app)} noter` : u}</small></a>`; }).join("")}</div>`;
+    el.innerHTML = `<h1 class="sidet">Verktøy</h1><p class="lead">Lek, øv og finn på</p><div class="verk">${["fri", "laer", "metronom", "akkorder", "noter", "ore", "herm", "mine"].map((k, i) => { const [e, t, u] = LEKER[k] || EGNE[k]; return `<a href="#v/${k}" style="--cc:${BOK.kap[i + 1].c}"><span>${e}</span><b>${t}</b><small>${k === "mine" ? (n ? `${n} ${n === 1 ? "melodi" : "melodier"}` : u) : k === "noter" && rek(app) ? `Rekord: ${rek(app)} noter` : u}</small></a>`; }).join("")}</div>`;
   }
   const rek = app => Math.max(0, ...Object.keys(app.S.rekord).filter(k => k.startsWith("noter-")).map(k => app.S.rekord[k]));
 
   function vis(navn, app, ramme) {
     const v = LEKER[navn] || EGNE[navn]; if (!v) { location.hash = "#verktoy"; return null; }
-    const b = ramme(v[1], "Verktøy", "#verktoy"); if (EGNE[navn]) { const boks = document.createElement("div"); boks.className = "verktoy v-" + navn; b.append(boks); return { metronom, akkorder, mine }[navn](boks, app); }
+    const b = ramme(v[1], "Verktøy", "#verktoy"); if (EGNE[navn]) { const boks = document.createElement("div"); boks.className = "verktoy v-" + navn; b.append(boks); return { metronom, akkorder, mine, laer }[navn](boks, app); }
     let stopp = null; const kap = app.barnetsKap();
     const kjor = ov => { if (stopp) stopp(); b.innerHTML = "<div></div>"; stopp = OVELSE.start(b.firstChild, ov, app.ctx(kap, (st, t) => { PIANO.fanfare(); app.konfetti(); app.modal(`<h2>Så bra!</h2>${ov.sek ? "" : app.stor(st)}${t ? `<p>${t}</p>` : ""}`, [["En gang til", "", () => kjor(ov)], ["Ferdig", "alt", () => { location.hash = "#verktoy"; }]]); })); };
     if (navn === "noter") noteValg(b, app, kjor); else kjor(v[3](kap));
@@ -33,6 +33,35 @@ const VERKTOY = (() => {
     let n = app.barnetsKap() > 6 ? "b" : "h", s = 60; const N = { h: ["Fuglen (G)", alleH], v: ["Bjørnen (F)", alleV], b: ["Begge", "C3 D3 E3 F3 G3 A3 B3 C4 D4 E4 F4 G4 A4 B4 C5"] }, boks = document.createElement("div"); boks.className = "verktoy v-noter"; b.append(boks);
     const tegn = () => { const r = app.S.rekord[`noter-${n}${s}`] || 0; boks.innerHTML = `<div class="kort"><div class="vr"><span>Hvem leser?</span><div class="seg">${Object.keys(N).map(k => `<button type="button" data-n="${k}" aria-pressed="${k === n}">${N[k][0]}</button>`).join("")}</div></div><div class="vr"><span>Hvor lenge?</span><div class="seg">${[30, 60, 120].map(k => `<button type="button" data-s="${k}" aria-pressed="${k === s}">${k} s</button>`).join("")}</div></div><p class="rekord">${r ? `Rekorden din: <b>${r}</b> noter` : "Ingen rekord ennå. Bli den første!"}</p><button type="button" class="big" data-go>Klar!</button></div>`; };
     boks.onclick = e => { const k = e.target.closest("button"); if (!k) return; if (k.dataset.n) n = k.dataset.n; else if (k.dataset.s) s = +k.dataset.s; else { PIANO.start(); kjor({ type: "les", noekkel: n, toner: N[n][1], sek: s, navn: n + s, si: "Trykk «Start», og finn så mange noter du kan.", vis: { bokstaver: false } }); return; } tegn(); }; tegn();
+  }
+
+  /* ---------- Lær siden pianoet ditt: hver tone spilles tre ganger, og LYTT merker seg klangen ---------- */
+  function laer(el, app) {
+    const TONER = { h: [60, 62, 64, 65, 67, 69, 71, 72], v: [48, 50, 52, 53, 55, 57, 59] }, GANGER = 3; let l = TONER.h, i = -1, k = null, dod = false, vent = 0;
+    const kan = () => new Set(Object.keys(LYTT.laert()).filter(m => LYTT.laert()[m].n >= 1).map(m => m % 12)), hvite = () => [0, 2, 4, 5, 7, 9, 11].filter(x => kan().has(x));
+    const stopp = () => { clearTimeout(vent); LYTT.laer(null); LYTT.av(); };
+    function start(tekst = "") {
+      stopp(); i = -1; k = null; const n = hvite();
+      el.innerHTML = `<div class="kort laerkort"><h2>Lær siden pianoet ditt</h2><p>Hvert piano og hvert rom har sin egen klang. Spill hver tone tre ganger på det ekte pianoet, så merker siden seg hvordan akkurat dine tangenter høres ut.</p><p>Sett enheten der den pleier å stå, og prøv å ha det stille rundt deg. Det tar omtrent ett minutt.</p>${tekst}
+        <p class="laerstatus">${n.length ? `Siden kjenner nå: ${n.map(x => `<b style="--c:${MUSIKK.farge(60 + x)}">${esc(MUSIKK.vis(60 + x))}</b>`).join(" ")}` : "Siden har ikke lært noen toner ennå."}</p>
+        <div class="laerrad"><button type="button" class="big" data-k="h">${n.length ? "Lær tonene på nytt" : "Start"}</button><button type="button" class="big alt" data-k="v">Dype toner (bjørnen)</button>${n.length ? '<button type="button" class="big alt" data-k="glem">Glem alt</button>' : ""}</div><p class="liten">Det siden lærer, ligger bare på denne enheten. Lyden lagres ikke. Siden lærer også litt av hver tone den hører i øvelsene.</p></div>`;
+    }
+    async function gaa(hva) {
+      l = TONER[hva]; el.innerHTML = `<div class="kort laerkort"><p class="lbl">Spill denne på pianoet ditt</p><div class="laertone"></div><p class="laerprikk" aria-live="polite"></p><p class="laertekst"></p></div><div class="kbs"></div><div class="laerrad"><button type="button" class="big alt" data-k="hopp">Hopp over</button><button type="button" class="big alt" data-k="stopp">Stopp</button></div>`;
+      k = KLAVER.vis(el.querySelector(".kbs"), { alle: hva === "h" ? [60, 76] : [48, 64] }, {}); const ok = await LYTT.paa({ lever: () => !dod, riktig: () => true, tone() {}, feil: t => { if (!dod) start(`<p class="laerfeil">${esc(t)}</p>`); } });
+      if (dod) { stopp(); return; } if (ok) { LYTT.vil(true); i = 0; vis(); }
+    }
+    function vis() {
+      if (i >= l.length) { stopp(); app.konfetti(); PIANO.fanfare(); start('<p class="laerbra">Ferdig! Nå kjenner siden pianoet ditt bedre.</p>'); return; }
+      const m = l[i], p = n => { el.querySelector(".laerprikk").innerHTML = Array.from({ length: GANGER }, (_, x) => `<i class="${x < n ? "paa" : ""}"></i>`).join(""); el.querySelector(".laerprikk").setAttribute("aria-label", `${n} av ${GANGER}`); };
+      el.querySelector(".laertone").innerHTML = `<b style="--c:${MUSIKK.farge(m)}">${esc(MUSIKK.vis(m))}</b>`; el.querySelector(".laertekst").textContent = "Tre ganger, og slipp tangenten mellom hver gang."; p(0); k.rens(); k.merk(m, "want"); k.folg([m]);
+      LYTT.laer(m, n => { p(n); k.blink(m); if (n >= GANGER) { LYTT.laer(null); el.querySelector(".laertekst").textContent = "Flott, den kan jeg nå!"; clearTimeout(vent); vent = setTimeout(() => { if (!dod && i >= 0) { i++; vis(); } }, 900); } });
+    }
+    el.onclick = e => {
+      const b = e.target.closest("button"); if (!b) return; const h = b.dataset.k; PIANO.start(); if (h === "h" || h === "v") gaa(h); else if (h === "stopp") start(); else if (h === "hopp") { if (i >= 0) { clearTimeout(vent); i++; vis(); } }
+      else if (h === "glem") app.modal("<h2>Glemme pianoet?</h2><p>Da begynner siden på nytt med å lære hvordan pianoet ditt høres ut.</p>", [["Glem alt", "", () => { LYTT.glem(); start(); }], ["Avbryt", "alt", () => {}]]);
+    };
+    if (LYTT.finnes) start(); else el.innerHTML = '<div class="kort laerkort"><p>Denne nettleseren gir ikke siden lov til å bruke mikrofonen.</p></div>'; return () => { dod = true; stopp(); };
   }
 
   /* ---------- Metronom ---------- */

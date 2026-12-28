@@ -1,4 +1,4 @@
-// Prøver lyttingen i Pianoboka: node pianoboka/lytt-test.js [antall serier] [riktig|gal|annet|akkord|stemme]. Trenger ingenting annet enn Node.
+// Prøver lyttingen i Pianoboka: node pianoboka/lytt-test.js [antall serier] [riktig|gjenta|gal|annet|akkord|stemme]. Trenger ingenting annet enn Node.
 // Pianolyden regnes ut her, med svak mikrofon, støy, etterklang og ustemt piano. Det er ikke det samme som et ekte piano på en ekte iPad, men det finner de store feilene.
 const fs = require('fs'), vm = require('vm'), path = require('path');
 // Pianolyd regnet ut: uharmoniske overtoner, to strenger som svever, anslagsdunk, demper, rom, støy, svak mikrofon uten bass
@@ -11,22 +11,22 @@ function tone(ut,m,t0,hold,styrke,o){const f0=440*2**((m-69+o.stemt/100)/12),B=.
 function mik(x,o){const L=x.length,y=new Float32Array(L);const ek=[[.013,.35],[.029,.3],[.047,.22],[.071,.17],[.11,.12]].map(([t,a])=>[Math.round(t*SR),a*o.rom]);for(let i=0;i<L;i++){let v=x[i];for(const[d,a]of ek)if(i>=d)v+=a*x[i-d];y[i]=v;}
  let p=0,q=0;const a=Math.exp(-6.2832*o.bass/SR);let br=0;for(let i=0;i<L;i++){const v=y[i];q=a*(q+v-p);p=v;br=.98*br+.02*nr();y[i]=q*o.niva+nr()*o.stoy+br*o.stoy*4;}return y;}
 const T=[[60,62,64,65,67],[60,62,64,65,67,69,71,72]];
-function serie(k,o){fro=k*7919+13;const S=T[k%2],ok=o.oktav&&rnd()<.5?12:0,n=15,spor=[];let t=1.2,m=60;for(let i=0;i<n;i++){m=S[Math.floor(rnd()*S.length)]+ok;const dt=o.fart*(.7+rnd()*.7);spor.push({m,t,hold:dt*o.legato,s:.25+rnd()*.5});t+=dt;}
+function serie(k,o){fro=k*7919+13;const S=T[k%2],ok=o.oktav&&rnd()<.5?12:0,n=15,spor=[];let t=1.2,m=60;for(let i=0;i<n;i++){if(!(i&&o.gjenta&&rnd()<o.gjenta))m=S[Math.floor(rnd()*S.length)]+ok;const dt=o.fart*(.7+rnd()*.7);spor.push({m,t,hold:dt*o.legato,s:(o.smin||.25)+rnd()*(o.sspenn||.5)});t+=dt;}
  const x=new Float32Array(Math.ceil((t+1.5)*SR));const oo={...o,stemt:(k%5-2)*o.ustemt};for(const q of spor)tone(x,q.m,q.t,q.hold,q.s,oo);return{y:mik(x,o),spor};}
 const G={stemt:0,ustemt:6,svakGrunn:false,pedal:false,rom:1,bass:120,niva:.1,stoy:.0004,fart:.9,legato:.8,oktav:true};
-const FORHOLD={'god lyd':{},'svak mikrofon':{niva:.012,stoy:.0003},'binder tonene':{legato:1.25},'klinger over (pedal)':{pedal:true},'svak + klinger':{niva:.015,stoy:.0003,pedal:true},'rask':{fart:.45,legato:1},'støy i rommet':{stoy:.004,niva:.06},'liten høyttaler/mik':{svakGrunn:true,bass:350,niva:.02},'ustemt':{ustemt:14}};
+const FORHOLD={'god lyd':{},'svak mikrofon':{niva:.012,stoy:.0003},'binder tonene':{legato:1.25},'klinger over (pedal)':{pedal:true},'svak + klinger':{niva:.015,stoy:.0003,pedal:true},'rask':{fart:.45,legato:1},'støy i rommet':{stoy:.004,niva:.06},'liten høyttaler/mik':{svakGrunn:true,bass:350,niva:.02},'ustemt':{ustemt:14},'mye klang i rommet':{rom:2.2},'svak + mye klang':{rom:2,niva:.02,smin:.1,sspenn:.8,stoy:.0005,bass:250,gjenta:.3}};
 
 const c = { Math, Float32Array, Float64Array, Uint32Array, Map, performance, navigator: {}, document: { addEventListener() {} }, console }; vm.createContext(c); vm.runInContext(fs.readFileSync(path.join(__dirname, 'js/lytt.js'), 'utf8') + ';this.L = LYTT;', c);
 const BUF = 32768, takt = SR / 60; // siden spør 60 ganger i sekundet
 function hor(y, venter, vedTone) { const H = c.L._horer(SR), alt = new Float32Array(y.length + BUF); alt.set(y, BUF); for (let e = 8192; e <= y.length; e += takt) { const s = Math.round(e), b = alt.subarray(s, s + BUF), t = s / SR; for (const h of H.se(b, s, m => venter(t).some(x => (x - m) % 12 === 0))) vedTone(h.m, t, H, b, s); } }
 const like = (a, b) => (a - b) % 12 === 0, pst = (a, b) => Math.round(100 * a / b);
 let feil = 0; const krav = (navn, tekst, ok) => { console.log((ok ? '  ok   ' : '  FEIL ') + navn.padEnd(30) + tekst); if (!ok) feil++; };
-const antall = +process.argv[2] || 6, del = process.argv[3]; // bare en del: riktig, gal, annet, akkord eller stemme
+const antall = +process.argv[2] || 6, del = process.argv[3]; // bare en del: riktig, gjenta, gal, annet, akkord eller stemme
 if (!del || del === 'riktig') { console.log('Riktig tone spilles');
 for (const [navn, o] of Object.entries(FORHOLD)) {
   let r = 0, gale = 0, n = 0; const ms = [];
   for (let k = 0; k < antall; k++) { const { y, spor } = serie(k, { ...G, ...o }), nr = t => { let i = 0; while (i + 1 < spor.length && spor[i + 1].t <= t + .03) i++; return i; }, tatt = new Set(); n += spor.length; hor(y, t => [spor[nr(t - .06)].m], (m, t) => { const i = nr(t - .06); if (like(m, spor[i].m)) { if (!tatt.has(i)) { tatt.add(i); r++; ms.push(t - spor[i].t); } } else gale++; }); }
-  ms.sort((a, b) => a - b); krav(navn, `${pst(r, n)} % hørt, ${pst(gale, n)} % gale, ${Math.round(1000 * ms[ms.length >> 1])} ms`, r / n >= (navn === 'ustemt' || navn === 'rask' ? .93 : .97) && gale / n <= .02);
+  ms.sort((a, b) => a - b); krav(navn, `${pst(r, n)} % hørt, ${pst(gale, n)} % gale, ${Math.round(1000 * ms[ms.length >> 1])} ms`, r / n >= (/^(ustemt|rask|svak \+ mye klang)$/.test(navn) ? .93 : .97) && gale / n <= .02);
 }
 }
 if (!del || del === 'gal') { console.log('Gal tone spilles (arket venter på en annen)');
@@ -35,6 +35,12 @@ for (const [navn, o] of Object.entries(FORHOLD)) {
   for (let k = 0; k < antall; k++) { const { y, spor } = serie(k + 50, { ...G, ...o }); n += spor.length; const v = spor.map(s => { let x; do x = T[1][Math.floor(rnd() * 8)]; while (like(x, s.m)); return x; }), nr = t => { let i = 0; while (i + 1 < spor.length && spor[i + 1].t <= t) i++; return i; }; hor(y, t => [v[nr(t - .06)]], (m, t) => { const i = nr(t - .06); if (like(m, v[i])) { godtatt++; const d = ((v[i] - spor[i].m) % 12 + 12) % 12; hva[d] = (hva[d] || 0) + 1; } else if (like(m, spor[i].m)) sagt++; }); }
   krav(navn, `${pst(godtatt, n)} % godtatt ved en feil, ${pst(sagt, n)} % sagt hvilken det var ${JSON.stringify(hva)}`, godtatt / n <= .04);
 }
+}
+if (!del || del === 'gjenta') { console.log('Samme tone flere ganger på rad, annenhver svak');
+for (const [navn, o, min] of [['god lyd', {}, .9], ['mye klang i rommet', { rom: 2 }, .78]]) { let r = 0, n = 0;
+  for (const m of [60, 64, 65, 69, 57, 77]) { fro = m * 3 + 7; const x = new Float32Array(SR * 7), sp = [], oo = { ...G, ...o, stemt: 3 }; let t = 1; for (let i = 0; i < 8; i++) { tone(x, m, t, .45 * .97, i % 2 ? .18 + rnd() * .2 : .5 + rnd() * .4, oo); sp.push(t); t += .45 * (.9 + rnd() * .2); }
+    const l = []; hor(mik(x, oo), () => [m], (h, t) => { if (like(h, m)) l.push(t); }); n += sp.length; r += sp.filter(q => l.some(t => t > q && t < q + .42)).length; }
+  krav(navn, `${pst(r, n)} % hørt`, r / n >= min); }
 }
 if (!del || del === 'annet') { console.log('Ikke piano');
 { fro = 5; const y = new Float32Array(SR * 20); let n = 0;

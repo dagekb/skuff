@@ -396,3 +396,8 @@ html:has(.i-leksjon){overflow:hidden;overscroll-behavior:none}
   .utenpiano .nt2{flex:1}.utenpiano .dom{position:static;font-size:36px}.utenpiano .niva{position:static;align-self:stretch;width:12px}
   .utenpiano .nk:has(.nb2+.nb2){--stor:min(15vh,56px)}.utenpiano .nk .nb2+.nb2,.utenpiano .nk .nb2:has(+.nb2){width:var(--stor);height:var(--stor);font-size:calc(var(--stor)*.5)}
 }
+
+/* Lær siden pianoet ditt */
+.laerkort{text-align:center}.laerkort h2{margin:0 0 6px}.laerkort p{margin:6px auto;max-width:640px}.laerkort .liten{font-size:14px;opacity:.8}.laerstatus b{display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 6px;border-radius:17px;background:var(--c);color:#1d1a2f}.laertone b{display:inline-grid;place-items:center;min-width:128px;height:128px;padding:0 14px;border-radius:64px;background:var(--c);color:#1d1a2f;font-size:76px;line-height:1;border:4px solid #1d1a2f}
+.laerprikk i{display:inline-block;width:24px;height:24px;border-radius:50%;border:3px solid currentColor;margin:0 6px}.laerprikk i.paa{background:#3cc468}.laerbra{font-weight:800;font-size:20px}.laerfeil{color:#ff9c8c;font-weight:700}.v-laer .kbs{height:clamp(150px,26vh,260px);margin:10px 0}
+.laerrad{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:14px 0 8px}.laerrad .big{padding:10px 22px;font-size:19px}

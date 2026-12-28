@@ -7,6 +7,9 @@
             vals, marsj, brutt (åttedeler), bolge (brede bølger), oktav (som høyre hånd, en oktav ned). Mangler den, er sangen bare for høyre hånd.
    slag     barn, norsk, jul, verden, dans, klassisk */
 const S = require("./stykker.js"), av = (id, x) => ({ id, ...S[id], ...x }), M = "Ryan’s Mammoth Collection, 1883";
+const ABC = { id: "abc", t: "ABC-sangen", o: "Fransk melodi fra 1700-tallet. Slutten på teksten er laget til boka", takt: "4/4", tempo: 92, niva: 2, slag: "barn", akk: "C | F C | F C | G7 C | C | F C | C | F C | C | F C | F C | G7 C",
+    h: "C4 C4 G4 G4 | A4 A4 G4:2 | F4 F4 E4 E4 | D4:.5 D4:.5 D4:.5 D4:.5 C4:2 | G4 G4 F4:2 | E4 E4 D4:2 | G4 G4 F4 F4 | E4 E4 D4:2 | C4 C4 G4 G4 | A4 A4 G4:2 | F4 F4 E4 E4 | D4 D4 C4:2",
+    ord: "A B C D E F G, H I J K L M N O P, Q R S, T U V, W X Y Z Æ Ø Å. Al- fa- be- tet kan jeg nå, he- le vei- en frem til Å!" };
 module.exports = [
   /* ---------- Bare høyre hånd: lett ---------- */
   { fra: "sju_sjoelover", niva: 1, slag: "barn" },
@@ -20,6 +23,7 @@ module.exports = [
   { id: "andunger", t: "Alle små andunger", o: "Tysk barnesang (Alle meine Entchen), oversatt til boka", takt: "4/4", tempo: 88, niva: 2, slag: "barn", akk: "C | F C | F C | G C | G C",
     h: "C4:.5 D4:.5 E4:.5 F4:.5 G4 G4 | A4:.5 A4:.5 A4:.5 A4:.5 G4:2 | A4:.5 A4:.5 A4:.5 A4:.5 G4:2 | F4:.5 F4:.5 F4:.5 F4:.5 E4 E4 | D4:.5 D4:.5 D4:.5 D4:.5 C4:2",
     ord: "Al- le små an- dun- ger svøm- mer på en rad, svøm- mer på en rad. Ho- det ned i van- net, ha- len rett i vær." },
+  ABC,
   { fra: "naa_gaar_en", niva: 3, slag: "barn" },
   { fra: "takk_for_sang", niva: 3, slag: "barn" },
   { fra: "sola_staar_opp", niva: 3, slag: "barn" },
@@ -95,6 +99,7 @@ module.exports = [
 
   /* ---------- Begge hender: lett ---------- */
   { fra: "klappe_kake", niva: 3, venstre: "bass", slag: "barn" },
+  { ...ABC, id: "abc-begge", t: "ABC-sangen med to hender", niva: 3, venstre: "bass" },
   { fra: "tyven_tyven", niva: 3, venstre: "bass", slag: "barn" },
   { fra: "bro_bro_brille", niva: 3, venstre: "bass", slag: "barn" },
   { fra: "reven_rasker", niva: 3, venstre: "bass", slag: "barn" },
