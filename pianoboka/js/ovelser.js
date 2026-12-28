@@ -19,7 +19,8 @@ const OVELSE = (() => {
   const IKON = {
     hor: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8Z"/></svg>`, stopp: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12v12H6Z"/></svg>`,
     igjen: `<svg viewBox="0 0 24 24" aria-hidden="true" class="strek"><path d="M5 9a8 8 0 1 1-1 6M5 3v6h6"/></svg>`, mik: `<svg viewBox="0 0 24 24" aria-hidden="true" class="strek"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>`,
-    ekte: `<svg viewBox="0 0 24 24" aria-hidden="true" class="strek"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M9 5v14M15 5v14M9 5v8M15 5v8" /></svg>`, valg: `<svg viewBox="0 0 24 24" aria-hidden="true" class="strek"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.500"/><circle cx="9" cy="17" r="2.500"/></svg>`
+    ekte: `<svg viewBox="0 0 24 24" aria-hidden="true" class="strek"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M9 5v14M15 5v14M9 5v8M15 5v8" /></svg>`, tast: `<svg viewBox="0 0 24 24" aria-hidden="true" class="strek"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M8 6v7M12 6v7M16 6v7"/></svg>`, skjul: `<svg viewBox="0 0 24 24" aria-hidden="true" class="strek"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M8 6v7M12 6v7M16 6v7M3 21 21 3"/></svg>`,
+    valg: `<svg viewBox="0 0 24 24" aria-hidden="true" class="strek"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.500"/><circle cx="9" cy="17" r="2.500"/></svg>`
   };
 
   /* ---------- Rammen ---------- */
@@ -27,7 +28,7 @@ const OVELSE = (() => {
     el.innerHTML = `<div class="ov-say"><span class="face"></span><p></p><button type="button" class="rund les" aria-label="Les høyt" title="Les høyt">🔊</button></div>
       <div class="felt"></div>
       <div class="naa"><button type="button" class="nk naaNk" title="Trykk for å høre teksten"><span class="nn"></span><span class="nt2"><span class="lbl">Spill nå</span><span class="txt"></span></span></button>
-        <div class="nk mikNk" hidden><span class="nb2 mikN">?</span><span class="nt2"><span class="lbl">Jeg hører</span><span class="txt mikT">Spill på pianoet …</span></span><span class="niva"><b></b></span></div></div>
+        <button type="button" class="nk mikNk" hidden aria-live="polite"><span class="nn mikB"></span><span class="nt2"><span class="lbl">Jeg hører</span><span class="txt mikT"></span></span><span class="dom" aria-hidden="true"></span><span class="niva"><b></b></span></button></div>
       <div class="kbl"><span class="kbv"></span><span class="hv" role="group" aria-label="Hvilke hender"></span><span class="prog"></span><span class="kbh"></span></div>
       <div class="kbs"></div><div class="acts"></div>`;
     const q = s => el.querySelector(s), U = { el, felt: q(".felt"), kbs: q(".kbs"), acts: q(".acts"), hv: q(".hv"), k: null, o: null, dod: false, tider: new Set() };
@@ -54,7 +55,7 @@ const OVELSE = (() => {
       });
       return U.k;
     };
-    U.knapper = l => { U.acts.innerHTML = ""; l.filter(Boolean).forEach(([id, ik, t, kl, f, kort]) => { const b = document.createElement("button"); b.type = "button"; b.className = "big " + (kl || "alt"); b.dataset.k = id; b.innerHTML = (IKON[ik] || ik || "") + `<span class="lang">${t}</span>${kort ? `<span class="kort">${kort}</span>` : ""}`; if (!kort) b.classList.add("en"); b.onclick = f; U.acts.append(b); }); };
+    U.knapper = l => { U.acts.innerHTML = ""; l.filter(Boolean).forEach(([id, ik, t, kl, f, kort]) => { const b = document.createElement("button"); b.type = "button"; b.className = "big " + (kl || "alt"); b.dataset.k = id; b.innerHTML = (IKON[ik] || ik || "") + `<span class="lang">${t}</span>${kort ? `<span class="kort">${kort}</span>` : ""}`; if (!kort) b.classList.add("en"); b.onclick = f; U.acts.append(b); }); skjulPiano(); };
     U.knapp = (id, ik, t) => { const b = U.acts.querySelector(`[data-k="${id}"]`); if (b) { b.innerHTML = (IKON[ik] || ik || "") + `<span class="lang">${t}</span><span class="kort">${t}</span>`; } return b; };
     /* Mikrofonen */
     U.mikKnapp = () => (LYTT.finnes ? ["mik", "mik", "Lytt til pianoet", "alt mik", U.mik, "Lytt"] : null);
@@ -62,13 +63,34 @@ const OVELSE = (() => {
       if (LYTT.er()) { LYTT.av(); mikVisning(false); return; }
       const ok = await LYTT.paa(U.mikMal()); if (U.dod) { LYTT.av(); return; } if (ok) mikVisning(true);
     };
-    function mikVisning(paa) { const b = U.acts.querySelector('[data-k="mik"]'); if (b) { b.classList.toggle("paa", paa); U.knapp("mik", "mik", paa ? "Lytter … Stopp" : "Lytt til pianoet"); b.querySelector(".kort").textContent = paa ? "Stopp" : "Lytt"; } q(".mikNk").hidden = !paa; if (paa) { q(".mikN").textContent = "?"; q(".mikN").className = "nb2 mikN"; q(".mikN").style.removeProperty("--c"); q(".mikT").textContent = "Spill på pianoet …"; } if (U.o && U.o.mikEndret) U.o.mikEndret(paa); }
+    // Feltet «Jeg hører»: tonene som ble hørt, stort og i sin egen farge, med ✓ eller ✕. Blir svakere når det er en stund siden.
+    let hort = [], hortTid = 0; const uten = () => el.classList.contains("utenpiano"), mk = q(".mikNk");
+    function visHort(m, ok, med) {
+      hort = med ? [...hort.filter(x => x !== m), m] : [m]; mk.classList.remove("rett", "gal", "gammel", "venter"); void mk.offsetWidth; mk.classList.add("hort"); if (ok !== undefined) mk.classList.add(ok ? "rett" : "gal");
+      mk.style.setProperty("--hc", farge(hort[hort.length - 1])); q(".mikB").innerHTML = hort.map(x => boble({ m: x })).join(""); q(".mikNk .lbl").textContent = "Jeg hører"; q(".mikT").textContent = og(hort.map(medFarge));
+      U.avbryt(hortTid); hortTid = U.om(2600, () => { mk.classList.add("gammel"); q(".mikNk .lbl").textContent = "Sist hørte jeg"; });
+    }
+    function mikVisning(paa) {
+      const b = U.acts.querySelector('[data-k="mik"]'); if (b) { b.classList.toggle("paa", paa); U.knapp("mik", "mik", paa ? "Lytter … Stopp" : "Lytt til pianoet"); b.querySelector(".kort").textContent = paa ? "Stopp" : "Lytt"; }
+      tomtFelt(paa); if (U.o && U.o.mikEndret) U.o.mikEndret(paa);
+    }
+    function tomtFelt(paa) {
+      mk.hidden = !paa && !uten(); mk.classList.remove("rett", "gal", "gammel", "hort"); mk.classList.toggle("venter", !paa); U.avbryt(hortTid); hort = []; q(".mikB").innerHTML = `<span class="nb2 mikN">${paa ? "?" : IKON.mik}</span>`; q(".mikNk .lbl").textContent = "Jeg hører"; q(".mikT").textContent = paa ? "Spill på pianoet …" : "Trykk her, så lytter jeg";
+    }
+    mk.onclick = () => { if (!LYTT.er()) U.mik(); };
+    /* Skjul pianoet på skjermen når man spiller på et ekte. Bare i øvelser som kan lytte, og valget huskes. */
+    function skjulPiano(lagre) {
+      const kn = U.acts.querySelector('[data-k="mik"]'), skjul = !!kn && c.innst.skjulPiano === true; el.classList.toggle("utenpiano", skjul); if (!kn) return;
+      let b = U.acts.querySelector('[data-k="skjul"]'); if (!b) { b = document.createElement("button"); b.type = "button"; b.className = "big alt"; b.dataset.k = "skjul"; kn.after(b); b.onclick = () => { c.settInnst("skjulPiano", c.innst.skjulPiano !== true); skjulPiano(true); }; }
+      b.innerHTML = (skjul ? IKON.tast : IKON.skjul) + `<span class="lang">${skjul ? "Vis" : "Skjul"} pianoet</span><span class="kort">${skjul ? "Vis" : "Skjul"}</span>`;
+      if (skjul && lagre && !LYTT.er()) U.mik(); if (!LYTT.er()) tomtFelt(false); else mk.hidden = false;
+    }
     U.mikMal = () => ({
       riktig: m => !!(U.o && U.o.venter && U.o.venter().some(x => kls(x) === kls(m))), tone: m => { if (U.o && U.o.trykk) U.o.trykk(m, { mik: true }); },
-      mangler: () => (U.o && U.o.mangler ? U.o.mangler() : []), treff: m => U.o.akkTreff(m), samlet: () => U.o.akkSamlet(), glapp: () => U.o.akkGlapp(),
+      mangler: () => (U.o && U.o.mangler ? U.o.mangler() : []), treff: m => { visHort(m, true, true); U.o.akkTreff(m); }, samlet: () => U.o.akkSamlet(), glapp: () => U.o.akkGlapp(),
       opptatt: () => !!(U.o && U.o.opptatt && U.o.opptatt()), nivaa: p => { q(".niva b").style.height = p + "%"; },
-      feil: t => { q(".mikNk").hidden = false; q(".mikT").textContent = t; },
-      vis: m => { const n = q(".mikN"); n.className = "nb2 mikN" + (svart(m) ? " blk" : ""); n.style.setProperty("--c", farge(m)); n.textContent = visN(m); q(".mikT").textContent = medFarge(m); if (U.k) { U.k.rens("heard"); const t = U.k.naermest(m); if (t) { t.classList.add("heard"); setTimeout(() => t.classList.remove("heard"), 900); } } }
+      feil: t => { mk.hidden = false; q(".mikT").textContent = t; },
+      vis: m => { visHort(m, U.o && U.o.venter ? U.o.venter().some(x => kls(x) === kls(m)) : undefined); if (U.k) { U.k.rens("heard"); const t = U.k.naermest(m); if (t) { t.classList.add("heard"); setTimeout(() => t.classList.remove("heard"), 900); } } }
     });
     U.ekteKnapp = () => ["ekte", "ekte", "Jeg spilte det på ekte piano", "alt", () => { if (U.o && U.o.ekte) U.o.ekte(); else U.ferdig(3); }, "Ekte piano"];
     let slutt = false;

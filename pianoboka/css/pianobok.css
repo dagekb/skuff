@@ -119,7 +119,17 @@ body.i-leksjon .topp{display:none}
 .fi-h{background:#bfe1ff}.fi-v{background:#ecc9a2}
 .nn .nb2:nth-child(n+4){margin-left:-6px}
 .tell{font-size:28px}
-.mikN{--c:var(--off)}
+.mikN{--c:var(--off)}.mikN svg{width:62%;height:62%}
+/* Det som høres på det ekte pianoet: tonens farge rundt feltet, og et merke som sier om den var riktig */
+.dom{flex:none;font-weight:800;font-size:30px;line-height:1;min-width:30px;text-align:center}.rett .dom::before{content:"✓"}.gal .dom::before{content:"✕"}
+.mikNk.hort{border-color:var(--hc);box-shadow:0 0 0 3px var(--hc);animation:hort .28s}.mikNk.rett{background:var(--ja)}.mikNk.gal{background:var(--nei)}.mikNk.gammel{background:var(--card);box-shadow:none;border-color:var(--line)}.mikNk.gammel .nn,.mikNk.gammel .txt,.mikNk.gammel .dom{opacity:.5}
+@keyframes hort{0%{transform:scale(.97)}50%{transform:scale(1.025)}}
+/* Pianoet er skjult: to store felt i stedet */
+.utenpiano>.kbs,.utenpiano .kbv,.utenpiano .kbh{display:none}.utenpiano>.kbl{justify-content:center}
+.utenpiano>.naa{flex:0 1 clamp(150px,36vh,330px);--stor:clamp(76px,17vh,150px)}.utenpiano .nk{flex-direction:column;justify-content:center;text-align:center;gap:10px;position:relative;padding:12px}.utenpiano .nt2{flex:none}
+.utenpiano .nk .lbl{font-size:18px}.utenpiano .nk .txt{font-size:clamp(18px,2.6vw,27px)}.utenpiano .nn{flex-wrap:wrap;justify-content:center}
+.utenpiano .nk .nb2{width:var(--stor);height:var(--stor);font-size:calc(var(--stor)*.5);border-width:4px}.utenpiano .nk .nb2 i{width:calc(var(--stor)*.36);height:calc(var(--stor)*.36);font-size:calc(var(--stor)*.2);line-height:calc(var(--stor)*.36 - 5px)}.utenpiano .nk:has(.nb2+.nb2){--stor:clamp(54px,11vh,96px)}
+.utenpiano .dom{position:absolute;top:10px;right:44px;font-size:44px}.utenpiano .niva{position:absolute;right:14px;top:14px;bottom:14px;height:auto;width:16px}
 .niva{flex:none;width:12px;height:46px;border:2px solid var(--line);border-radius:6px;display:flex;align-items:flex-end;overflow:hidden;background:var(--off)}.niva b{display:block;width:100%;background:#1fb5a8;height:0}
 .kbl{flex:none;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0 4px;min-height:32px}
 .kbv,.kbh{display:flex;align-items:center;gap:5px;font-weight:800;font-size:14px;flex:1}.kbh{justify-content:flex-end}
@@ -356,3 +366,12 @@ body.i-leksjon .topp{display:none}
 @media (max-height:520px) and (min-width:560px){.leksjon:has(.kb~.kb) .acts .big{min-height:36px;font-size:12px}.leksjon:has(.kb~.kb) .acts .big svg{width:15px;height:15px}}
 @media (max-width:360px){.nk:has(.nb2:nth-child(3)) .nn{flex-wrap:nowrap;max-width:none}.nk:has(.nb2:nth-child(3)) .nb2{width:30px;height:30px;font-size:15px;border-width:2px}.nk:has(.nb2:nth-child(3)) .nb2 i{width:17px;height:17px;font-size:10.5px;line-height:14px;top:-6px;right:-6px;border-width:1.5px}.nk:has(.nb2:nth-child(5)) .nb2{width:26px;height:26px;font-size:13px}}
 @media (max-height:620px) and (max-width:640px){.storbokstav{font-size:46px;border-width:4px;min-height:0;overflow:hidden}.sc-symbol{gap:6px}.sc-symbol .sy{padding:4px 3px}.sc-symbol .sy b{font-size:13px;line-height:1.1}.sc-symbol .sy span,.sc-symbol[data-n] .sy span{font-size:21px!important;min-height:36px}}
+/* Skjult piano på små skjermer */
+.mikN svg{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.mikNk.venter .niva{display:none}
+@media (max-width:900px){.acts [data-k="ekte"] .lang{display:none}.acts [data-k="ekte"] .kort{display:block}}
+@media (max-width:640px){.utenpiano>.naa{--stor:min(15vh,22vw)}.utenpiano .dom{top:6px;right:auto;left:10px;font-size:30px;min-width:0}.utenpiano .niva{width:10px;right:7px;top:10px;bottom:10px}.utenpiano .mikNk{padding-right:20px}.utenpiano .nk .lbl{font-size:15px}.utenpiano .nk .txt{font-size:17px}}
+@media (max-height:520px) and (min-width:560px){
+  .utenpiano>.naa{grid-column:1/3;grid-row:3;flex:none;flex-direction:row;height:31vh;--stor:min(22vh,84px)}.utenpiano>.acts{grid-row:1/3}.utenpiano .nk{flex-direction:row;justify-content:flex-start;text-align:left;padding:6px 14px;gap:16px}.utenpiano .nk .lbl{display:block;font-size:14px}.utenpiano .nk .txt{font-size:19px}
+  .utenpiano .nt2{flex:1}.utenpiano .dom{position:static;font-size:36px}.utenpiano .niva{position:static;align-self:stretch;width:12px}
+  .utenpiano .nk:has(.nb2+.nb2){--stor:min(15vh,56px)}.utenpiano .nk .nb2+.nb2,.utenpiano .nk .nb2:has(+.nb2){width:var(--stor);height:var(--stor);font-size:calc(var(--stor)*.5)}
+}
