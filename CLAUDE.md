@@ -590,10 +590,13 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   samme tur gi ulikt svar i to nettlesere. Rekorder, maskinens turer og lenker til venner er knappetrykkene som tekst (`pakk`/`pakkUt`), og tiden regnes ut på nytt når en lenke åpnes.
 - 26. desember ba eieren om styring mer lik sjangeren, litt roligere fart, minst 100 baner i flere vanskelighetsgrader og et lite minikart. Len er korte vipp, og holdes knappen, kommer
   det nye vipp. Bakbremsen biter hardt. Brev kan ha en pil (`opp`, `ned`, `venstre`, `hoyre`) som snur tyngden, så taket eller veggen blir vei.
-- De 104 banene står i seks grupper (`ny`, `lett`, `middels`, `vanskelig`, `ekspert`, `mester`). `baner.js` er laget og skal ikke rettes for hånd: rett `lag/bane-liste.js` (banene) eller `lag/bane-hode.js`
-  (ordene banene skrives med, forklart øverst der), og kjør `node spill/fjellposten/lag/bygg.js`. Id-ene er faste, for rekordene ligger på dem.
+- 28. desember ba eieren om 50 baner til, «mye mer avanserte, og lengre»: gruppene `ekspedisjon` (lange turer ute), `gruver` (etasjer) og `legende` (rør der tyngden snur).
+- De 154 banene står i ni grupper (`ny`, `lett`, `middels`, `vanskelig`, `ekspert`, `mester` og de tre nye). `baner.js` er laget og skal ikke rettes for hånd: rett `lag/bane-liste.js` (banene) eller `lag/bane-hode.js`
+  (byggerne og ordene banene skrives med, forklart der: `vei` ute, `gruve` for etasjer ned eller opp med vind, `ror` og `orm` for rør), og kjør `node spill/fjellposten/lag/bygg.js`. Id-ene er faste, for rekordene ligger på dem.
 - `turer.js` er maskinens tur på hver bane og lages av `node spill/fjellposten/lag/bot.js [bane …]`, som også beviser at banen lar seg fullføre. `--kjapp` gjør ett søk per bane, `--bredde n` leter bredere og
   `--prov` lagrer ikke. Turer som fortsatt virker og er raskere, beholdes. En bane uten tur krasjer når den åpnes. Finner ikke boten veien, kan banen få `spor`. Etter en sopp trengs det omtrent 20 meter før neste brev.
+  I `orm` må svingene krumme mot veggen man kjører på (V når gulvet er på høyre hånd, H når det er på venstre): snu tyngden med `x` først, ellers mister mopeden taket.
+- Nye baner legges til uten å øke `VERSJON`, så rekordene består.
 - Endres fysikken eller en bane som er publisert: øk `VERSJON` i `motor.js` (nullstiller rekorder og gamle lenker), kjør boten og testene. Medaljene regnes ut fra maskinens tid (gull 1,5 ganger, sølv 2,2).
 - `lag/ark.js <gruppe …>` tegner alle banene i en gruppe på ett bilde i mappen man står i (skal ikke i git), og `lag/vansk.js` måler hvor mye en bane tilgir.
 - `tegn.js` tegner alt på et lerret, også minikartet under pauseknappen. `spill.js` er siden. Øk `?v=` i `index.html` når filene endres. Ingen tjener: en utfordring er en lenke med hele turen etter `#`.
