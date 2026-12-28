@@ -41,7 +41,7 @@ Tonehøyde måles i **hertz** (Hz), svingninger i sekundet. Et ungt øre hører 
 
 Dawit åpner opplysningene om filen.`,
     { tab: [["Felt", "Innhold"], ["Filnavn", "vent_ny_2.wav"], ["Endret", "14.06.2011"], ["Lengde", "0:32"], ["Merknad", "Renset for støy. Rettet skurrende tone i takt 1."]], t: "Opplysningene som lå lagret i filen." },
-    { tenk: "Hva kan ha skjedd i juni 2011? Bruk det du vet om telefonlyd til å forklare hvorfor den som rettet, ikke merket at det ble verre.", linjer: 3, svar: "Noen syntes en tone i takt 1 skurret og byttet den ut. Hen hørte trolig på det i telefonen eller en liten høyttaler, der bassen ikke er med. Da hørte hen ikke at melodien passet med bassen fra før, og heller ikke at den nye tonen ikke gjør det." },
+    { tenk: "Hva kan ha skjedd i juni 2011? Bruk det du vet om telefonlyd til å forklare hvorfor den som rettet, ikke merket at det ble verre.", svar: "Noen syntes en tone i takt 1 skurret og byttet den ut. Hen hørte trolig på det i telefonen eller en liten høyttaler, der bassen ikke er med. Da hørte hen ikke at melodien passet med bassen fra før, og heller ikke at den nye tonen ikke gjør det." },
     `### Når lyder slåss om plassen
 
 To lyder i det samme området dekker hverandre. Det heter **maskering**. Sang og elgitar er det vanlige eksemplet: Begge bruker mye av området rundt 1000 til 4000 Hz, der ordene blir tydelige. Du har tre løsninger, og de bør prøves i denne rekkefølgen:
@@ -107,6 +107,13 @@ Når lydene ikke er toner, trenger du et annet kart. I et **grafisk partitur** g
 Du kan bestemme reglene og la resultatet bli til av seg selv. **Faseforskyvning** er en slik regel: To like mønstre glir fra hverandre til de er sammen igjen.`,
     { f: F.tabell([["Rute", "1", "2", "3", "4", "5", "6", "7", "8"], ["A hele tiden", "x", "x", "", "x", "", "x", "x", ""], ["B først", "x", "x", "", "x", "", "x", "x", ""], ["B etter ett skift", "x", "", "x", "", "x", "x", "", "x"], ["B etter to skift", "", "x", "", "x", "x", "", "x", "x"]]), t: "Person A klapper det samme hele tiden. Etter fire ganger flytter B mønsteret én rute mot venstre. Klapp det før du leser det neste eksemplet. Mønsteret er laget til denne boka." },
     { eks: "Hvor lenge varer klappestykket hvis hvert mønster klappes fire ganger, og B skifter til de er sammen igjen? Tempoet er 120 slag i minuttet, med to ruter per slag.", los: ["Mønsteret har 8 ruter. Etter **8 skift** er B tilbake der hen begynte.", "Det gir 9 stillinger når vi teller med både den første og den siste.", "Ett mønster er 8 ruter = 4 slag = 4 · 0,5 = 2 sekunder. Fire ganger blir 8 sekunder.", "9 · 8 = **72 sekunder**, av åtte ruter og én regel."] },
+    `### Regelen som program
+
+En regel som er så tydelig, kan en maskin følge. Her er klappestykket skrevet i Python. Et x er et klapp, og et punktum er en pause.`,
+    { f: F.kode(['monster = "xx.x.xx."', "for skift in range(9):", "    s = skift % 8", "    b = monster[s:] + monster[:s]", "    for gang in range(4):", "        spill(monster, b)"]), t: "**monster[s:]** er alt fra rute s og utover, og **monster[:s]** er det som sto foran. Sammen flytter de mønsteret mot venstre. **spill** er en funksjon du må lage selv. Bytt den ut med **print**, så ser du mønstrene i stedet." },
+    `Seks linjer blir 36 mønstre og 72 sekunder musikk. Bytter du ut én ting, får du et nytt stykke: et annet mønster, færre gjentakelser, eller en lyd fra kopimaskinen i stedet for klapp. Det er dette som skiller et program fra et opptak. Opptaket husker *resultatet*, og programmet husker *regelen*.
+
+Bruker du et musikkprogram med blokker eller spor i stedet, er tanken den samme: Lag to like spor, og kutt én rute av det ene for hver fjerde gang.`,
     `Det samme skjer med to telefoner som ikke går helt likt. Spiller den ene ventemusikken i 60 slag i minuttet og den andre i 61, er den raskeste ett slag foran etter ett minutt. Loopen er på 32 slag. Etter 32 minutter er de sammen igjen. Vetle regner det ut på tavla og ser lenge på det. «Vi trenger flere telefoner», sier han.
 
 ### Tilfeldigheten som medspiller
@@ -118,6 +125,7 @@ Cage kastet mynter og brukte tilfeldigheten til å velge toner. Det høres latt 
     O(1, "Hva er forskjellen på et signal og et lydmerke i et lydlandskap?", "Et signal vil ha oppmerksomhet, som en alarm. Et lydmerke er en lyd som er spesiell for akkurat det stedet."),
     O(2, "En lyd på 2 sekunder med tonen 200 Hz spilles i halv fart. Hva skjer med lengden og tonen?", "Den varer 4 sekunder og klinger på 100 Hz, en oktav dypere."),
     O(3, "To klapper et mønster på 12 ruter, og den ene skifter én rute om gangen. Hvor mange skift må til før de er sammen igjen, hvis mønsteret ikke gjentar seg selv underveis?", "12 skift."),
+    O(3, "Se på programmet for klappestykket. Hva må du endre for at stykket skal bruke mønsteret «x.xx.» på fem ruter og likevel ende med at de er sammen? Hvor mange mønstre blir det?", "Mønsteret byttes til «x.xx.», «% 8» blir «% 5», og «range(9)» blir «range(6)»: begynnelsen og fem skift. Det blir 6 · 4 = 24 mønstre."),
     O(4, "To telefoner spiller den samme loopen på 32 slag i 60 og 64 slag i minuttet. Hvor lang tid tar det før de er sammen igjen?", "Den raskeste vinner 4 slag i minuttet. 32 : 4 = 8 minutter."),
     O(5, "«4′33″ er ikke musikk.» Skriv ett godt argument for og ett mot påstanden, og si hva du selv mener. Bruk en presis forklaring på hva du mener med musikk.", "For eksempel: For påstanden: Musikk må være formet av noen, og her er lydene tilfeldige. Mot: Cage har bestemt rammen, lengden og hvordan vi skal lytte, og det er å forme en opplevelse. Et godt svar viser at uenigheten handler om hva ordet musikk skal bety.")
   ] },
@@ -174,7 +182,7 @@ Her er resultatet. Verset hviler på én lånt akkord, og refrenget åpner med s
 
 **1. Finn hjemme.** Første akkord er C, og siste er G7, som peker tilbake på C. Tonearten er C-dur. Låta er bygd for å gå rundt.
 
-**2. Se på bassen for seg.** C – H – A – G – F – F – G – G. Den går trinnvis ned fem trinn og blir så liggende. Da vet bassisten hva som er viktig: linja, ikke pynten.
+**2. Se på bassen for seg.** C – H – A – G – F – F – G – G. Den går trinnvis ned fra C til F og så ett trinn opp igjen. Da vet bassisten hva som er viktig: linja, ikke pynten.
 
 **3. Finn det som ikke hører til.** Tonen Ass finnes ikke i C-dur, så Fm er lånt. Den står i takt 6 av 8. Det er et vanlig sted for en overraskelse: sent nok til at øret har vent seg til noe, tidlig nok til at det rekker å komme hjem.
 

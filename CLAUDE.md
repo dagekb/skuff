@@ -779,7 +779,7 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   «alle bøkene for 1. klasse», altså VG1 (norsk, matte 1T og 1P, engelsk, geografi, samfunnskunnskap og naturfag for studieforberedende og yrkesfag), og senere
   samme dag om «resten av bøkene til videregående»: VG2 og VG3. Dermed var de 92 bøkene i de første fagene ferdige, kontrollert og lagt ut.
   26. desember kom mat og helse for 1.–10. trinn i tillegg, og bøkene legges ut etter hvert som de er kontrollert. `bok/pdf.json` viser alltid hvilke bøker som er ferdige.
-  Musikkbøkene for 1.–3. trinn kom samme dag, og 28. desember ba eieren om resten (4.–10. trinn). De legges ut etter hvert som de er kontrollert.
+  Musikkbøkene for 1.–3. trinn kom samme dag, og 28. desember ba eieren om resten (4.–10. trinn). De ble lagt ut samme kveld, og dermed er alle de 112 bøkene ferdige.
   `bok/FORTSETT.md` har status, fremgangsmåten med forfatter og kontrollør, vanlige feil og verktøyene `luft.py` (halvtomme sider), `prov-side.js` (bokhylla på mobil og iPad)
   og `se-over.js` (kuttede tabeller på papir og uleselig tekst i mørkt tema).
 - Portalen viser lenken «Lærebok» bare for bøkene i `liste.js`: kjør `lag-indeks.js` etter `lag-liste.js` (`--uten-bok` lager indeksen uten lenkene).

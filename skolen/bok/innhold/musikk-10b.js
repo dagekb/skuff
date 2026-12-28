@@ -6,7 +6,7 @@ BOKER["musikk-10"].mer = [...(BOKER["musikk-10"].mer || []), () => { const { S, 
     `I februar går 10B i to retninger. Vetle leter i kommunens arkiv på nett og finner ingenting. De andre lager musikk. «Vi kan ikke finne ut hvem som har laget den uten å vite hvordan den er laget», sier Risten. Det er det kapitlet handler om: å ta musikk fra hverandre, og å sette den sammen selv.
 
 På kommunens nettsider er det allerede ett svar. Under «Ofte stilte spørsmål» står det: *Hva er musikken dere spiller i telefonen? Svar: Klassisk, trolig Bach.*`,
-    { tenk: "Hør på ventemusikken en gang til, eller spill den. Er det noe i den som tyder på Bach? Er det noe som tyder på noe annet? Skriv to stikkord om hver.", linjer: 2, svar: "For eksempel: Rolig og ordnet kan ligne kirkemusikk. Men melodien er enkel og sangbar over korte firetakters fraser, uten de mange selvstendige stemmene Bach er kjent for. Det er lov å være usikker." }
+    { tenk: "Hør på ventemusikken en gang til, eller spill den. Er det noe i den som tyder på Bach? Er det noe som tyder på noe annet? Skriv to stikkord om hver.", svar: "For eksempel: Rolig og ordnet kan ligne kirkemusikk. Men melodien er enkel og sangbar over korte firetakters fraser, uten de mange selvstendige stemmene Bach er kjent for. Det er lov å være usikker." }
   ],
   del: [
   { navn: "Akkorder som overrasker", ferd: ["mu10-harmonikk"], antall: [1, 1, 1, 1, 1], inn: [
@@ -45,7 +45,7 @@ Bassen trenger ikke spille grunntonen. Skriver du **C/H**, betyr det C-dur med t
     `### Bach som akkordrekke
 
 Johann Sebastian Bach lot akkordene være selve stykket. **Preludium i C-dur** har ingen vanlig melodi. Hver takt er én akkord, brutt opp i åtte toner som spilles to ganger. Derfor kan du lese stykket som et besifringsark med pynt.`,
-    ...sang("preludium_c", { noter: { takter: [1, 4], akk: true }, deler: [[1, 4]], t: "De fire første taktene. Tonene i hver takt er brutte akkorder: C, Dm med C i bassen, G7 med H i bassen, og C igjen.", gjor: "1. Spill hver takt som én blokk først: alle tonene samtidig.\n2. Spill bare bassen: C – C – H – C. Den flytter seg nesten ikke.\n3. Bryt akkordene opp i Bachs rekkefølge.\n4. Lag ditt eget preludium: Velg fire akkorder, lag ett mønster på åtte toner, og bruk det samme mønsteret på alle fire." }),
+    ...sang("preludium_c", { opph: "Johann Sebastian Bach, 1722 (død 1750). De fire første taktene.", noter: { takter: [1, 4], akk: true }, deler: [[1, 4]], t: "De fire første taktene. Tonene i hver takt er brutte akkorder: C, Dm med C i bassen, G7 med H i bassen, og C igjen.", gjor: "1. Spill hver takt som én blokk først: alle tonene samtidig.\n2. Spill bare bassen: C – C – H – C. Den flytter seg nesten ikke.\n3. Bryt akkordene opp i Bachs rekkefølge.\n4. Lag ditt eget preludium: Velg fire akkorder, lag ett mønster på åtte toner, og bruk det samme mønsteret på alle fire." }),
     `Dette avgjør også saken om nettsiden. Bachs preludium har bevegelse i hver eneste takt, og harmoniene drar i hverandre. Ventemusikken har én melodi over én akkord per takt. «Ikke Bach», skriver Dawit. «Noen som har sunget.»
 
 ### Flytt hjemmet
@@ -62,7 +62,7 @@ Spill bare hvite tangenter, men begynn et annet sted. Fra D til D får du **dori
     O(1, "Hvilken akkord er dominanten i F-dur? Hva er dominanten i D-dur?", "C i F-dur, og A i D-dur."),
     O(2, "Skriv tonene i Gmaj7 og G7.", "Gmaj7 = G – H – D – F♯. G7 = G – H – D – F."),
     O(3, "En låt i G-dur bruker en lånt mollsubdominant. Hvilken akkord er det, og hvilken tone er ny?", "Cm (C – Ess – G). Den nye tonen er Ess."),
-    O(4, "Lag en basslinje som går trinnvis ned fra G til D i G-dur, med akkordene G, Em og C. Skriv akkordene med skråstrek der det trengs.", "For eksempel G – G/F♯ – Em – Em/D – C. Bassen går G – F♯ – E – D – C. Vil du stoppe på D, slutter du etter Em/D."),
+    O(4, "Lag en basslinje som går trinnvis ned fra G til C i G-dur, med akkordene G, Em og C. Skriv akkordene med skråstrek der det trengs.", "For eksempel G – G/F♯ – Em – Em/D – C. Bassen går G – F♯ – E – D – C."),
     O(5, "Ventemusikken begynner på V7. Foreslå en annen første akkord, og forklar hvordan den passer med melodien H – A – F i takt 1.", "For eksempel Hdim (H – D – F), som har to av tonene, eller Dm, som har A og F. G7 har H og F. Legg merke til at H er den tonen som låser valget: Var den en annen, kunne akkorden også vært en annen.")
   ] },
 

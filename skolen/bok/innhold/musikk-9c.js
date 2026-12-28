@@ -35,7 +35,7 @@ En **synthesizer** bygger lyd fra bunnen av. Det heter **syntese**. Nesten alle 
 
 **Oscillatoren** lager en svingning. Hvor fort den svinger, bestemmer tonehøyden. Hvilken **form** svingningen har, bestemmer klangen.`,
     { rad: [{ f: boelge("sinusbølge", v => Math.sin(v), BLA), t: "**Sinus:** rund. Bare grunntonen." }, { f: boelge("firkantbølge", v => Math.sin(v) >= 0 ? .9 : -.9, GRONN), t: "**Firkant:** hul. Litt som en klarinett." }, { f: boelge("sagtannbølge", saw, ROD), t: "**Sagtann:** skarp og fyldig." }] },
-`Hvorfor klinger de så ulikt? Fordi nesten alle toner egentlig er flere toner på en gang. Over **grunntonen**, den du hører som tonehøyden, ligger det svakere **overtoner**. De svinger to, tre, fire ganger så fort. Sinusen har ingen. Sagtannen har alle.
+`Hvorfor klinger de så ulikt? Fordi nesten alle toner egentlig er flere toner på en gang. Over **grunntonen**, den du hører som tonehøyden, ligger det svakere **overtoner**. De svinger to, tre, fire ganger så fort, og enda fortere. Sinusen har ingen overtoner. Sagtannen har alle. Firkanten har bare annenhver: den tredobbelte, den femdobbelte, den sjudobbelte og så videre. Hullene i rekka er det du hører som hult.
 
 En lyd med mange overtoner er som en stor stein for en billedhugger: Det er mye å ta av. Derfor begynner folk ofte med sagtann.
 
@@ -44,6 +44,7 @@ En lyd med mange overtoner er som en stor stein for en billedhugger: Det er mye 
 Et **lavpassfilter** slipper det mørke gjennom og stopper det lyse. Du har hørt det mange ganger: Når naboen har fest, er det bare bassen som kommer gjennom veggen. Et **høypassfilter** gjør det motsatte. Det høres ut som en billig liten høyttaler.`,
     { f: filter(), t: "Overtonene i en sagtann. Filteret slipper gjennom de blå. Flyttes den røde kurven til venstre, blir lyden mørkere." },
     { eks: "Grunntonen er A med 220 svingninger i sekundet (220 Hz). Filteret stopper alt over 1000 Hz. Hvilke overtoner slipper gjennom?", los: ["Overtonene er 2, 3, 4, 5 … ganger grunntonen: 440, 660, 880, 1100 Hz.", "440, 660 og 880 er under 1000. De slipper gjennom.", "1100 er over og blir stoppet.", "Igjen er grunntonen og **tre overtoner**. I virkeligheten kutter ikke et filter rett av. Kurven skrår, så 1100 blir svakt og ikke helt borte."] },
+    { eks: "En synth spiller en tone på 200 Hz, først med firkantbølge og så med sagtann. Hva klinger under 1100 Hz i de to?", los: ["**Sagtann:** alle ganger grunntonen: 200, 400, 600, 800 og 1000 Hz. Det er fem.", "**Firkant:** bare 1, 3 og 5 ganger grunntonen: 200, 600 og 1000 Hz. Det er tre.", "Tonehøyden er den samme, for grunntonen er 200 Hz i begge.", "Vil du ha firkanten til å likne mer på en sinus, setter du filteret under 600 Hz. Da er bare grunntonen igjen."] },
 `### Omhyllingen: lydens liv
 
 En pianotone er sterkest med en gang og dør langsomt. En fiolintone kan begynne nesten umerkelig. Den forskjellen har ikke med klangen å gjøre, men med hvordan **styrken** endrer seg over tid. Det heter **omhylling**, og den har fire deler.`,
@@ -51,6 +52,15 @@ En pianotone er sterkest med en gang og dør langsomt. En fiolintone kan begynne
     { rad: [{ f: adsr(10, 10, .95, 14, { b: 300, maks: 300, alt: "Kurve med bratt start, jevn styrke og brå slutt" }), t: "Orgel: på og av." }, { f: adsr(8, 120, .02, 30, { b: 300, maks: 300, slipp: 200, alt: "Kurve med bratt start som faller fort mot null" }), t: "Knipset streng: smell og borte." }, { f: adsr(230, 30, .85, 180, { b: 300, maks: 300, alt: "Kurve som stiger langsomt, holder seg sterk og dør langsomt ut" }), t: "Myk flate: svulmer opp og henger igjen." }] },
     { regel: "**Bølgeform** bestemmer råstoffet. **Filter** bestemmer hvor lyst det er. **Omhylling** bestemmer om det smeller eller svulmer. Skru på én av dem om gangen, ellers vet du ikke hva som gjorde hva.", navn: "Tre skruer" },
     { feil: "S i ADSR er tida lyden varer.", rett: "Sustain er en **styrke**, ikke en tid. A, D og R måles i tid. Hvor lenge S varer, bestemmer fingeren." },
+`### Langsomme bølger
+
+En lyd som står helt stille, blir fort kjedelig. Derfor har synther en ekstra oscillator som svinger så langsomt at du ikke hører den som en tone, bare noen få ganger i sekundet. Den heter **LFO** og brukes til å skru på noe for deg.
+
+- Styrer den tonehøyden, får du **vibrato**, som når en sanger lar tonen dirre.
+- Styrer den styrken, får du **tremolo**, en jevn bølging mellom sterkt og svakt.
+- Styrer den filteret, åpner og lukker klangen seg, som når noen sier «wah-wah».`,
+    { eks: "LFO-en skal få en basslyd til å pumpe én gang per slag i tempo 120. Hvor mange svingninger i sekundet må den ha?", los: ["120 slag i minuttet er 120 : 60 = 2 slag i sekundet.", "Én svingning per slag gir altså **2 svingninger i sekundet** (2 Hz).", "Skal den pumpe to ganger per slag, må den ha 4 Hz.", "Stiller du den på 2,3 Hz, glir pumpingen sakte bort fra trommene. Noen ganger er det fint. Som regel høres det ut som en feil."] },
+    { tab: [["Lyd", "Bølge", "Filter", "Omhylling"], ["dyp bass", "sagtann", "lavt", "kort A, høy S, kort R"], ["klokke", "sinus", "åpent", "kort A, lang D, lav S"], ["myk flate", "to sagtenner", "middels", "lang A, høy S, lang R"], ["korte stikk", "firkant", "høyt", "kort A, kort D, S null"]], t: "Fire oppskrifter å begynne med. Lag dem først, og skru etterpå." },
 `Malik endte med to sagtannbølger, et lavpassfilter som åpner seg langsomt, og en attack på halvannet sekund. Lyden begynner før klokkene og blir sterkest rett etter dem.`,
     { visste: "I 1963 satte Delia Derbyshire sammen kjenningsmelodien til den britiske tv-serien «Doctor Who» av lyder fra lydgeneratorer og en strammet streng, klippet ut på lydbånd, tone for tone. Melodien var skrevet av Ron Grainer. Grainer syntes Derbyshire burde stå som medkomponist, men BBC sa nei. Derbyshire døde i 2001. Navnet kom på rulleteksten i 2013." },
     { gjor: "Lag tre lyder med stemmen på samme tone, og tegn omhyllingen til hver av dem etterpå:\n\n- én som smeller\n- én som svulmer\n- én som er på og så av.\n\nLa en annen høre lydene i tilfeldig rekkefølge og peke på riktig kurve.", navn: "ADSR uten strøm" },
@@ -58,8 +68,10 @@ En pianotone er sterkest med en gang og dør langsomt. En fiolintone kan begynne
   ], oppg: [
     O(1, "Hva gjør oscillatoren i en synthesizer?", "Den lager svingningen, altså tonen med en bestemt bølgeform."),
     O(1, "Hvilket filter hører du når musikk kommer gjennom en vegg?", "Lavpass. Det mørke slipper gjennom."),
+    O(2, "Hva er forskjellen på vibrato og tremolo?", "Vibrato endrer tonehøyden fram og tilbake. Tremolo endrer styrken."),
     O(2, "Hva er forskjellen på en sinusbølge og en sagtannbølge når det gjelder overtoner?", "Sinusbølgen har bare grunntonen. Sagtannen har alle overtonene."),
     O(3, "Grunntonen er 110 Hz. Skriv de fire første overtonene.", "220, 330, 440 og 550 Hz."),
+    O(3, "En firkantbølge har grunntonen 300 Hz. Hvilke to overtoner er de nærmeste over den?", "900 Hz og 1500 Hz (3 og 5 ganger grunntonen)."),
     O(3, "Du vil at en lyd skal bli kortere etter at tangenten er sluppet. Hvilken del av omhyllingen endrer du?", "R (release)."),
     O(4, "En basslyd høres skarp ut og kommer for sent på hvert slag. Hvilke to innstillinger bør du endre, og i hvilken retning?", "Gjør filteret lavere (lavpass som kutter mer av det lyse), og gjør attack kortere så tonen er der med en gang.", { linjer: 4 }),
     O(4, "Tegn omhyllingen til en fløyte og en gong. Forklar forskjellen med alle fire bokstavene.", "Fløyta: kort til middels A, liten D, høy S så lenge du blåser, kort R. Gongen: kort A (eller litt svulmende på store gonger), svært lang D, S nær null, lang R. Hovedforskjellen er at fløyta kan holdes i gang, og gongen ikke.", { linjer: 6 }),
@@ -87,13 +99,16 @@ Mye musikk er gjentakelse, og det er noe datamaskiner er gode til. En **løkke**
 
 Skriver du 96 på førti steder og så vil ha tempoet 100, har du en lang kveld foran deg. Legg heller tallet i en **variabel**, og bruk navnet.`,
     { f: F.kode(["grunntone = 67", "tempo = 96", "", "spill(grunntone)", "spill(grunntone + 4)", "spill(grunntone + 7)"]), t: "En G-durakkord, brutt opp. Bytt 67 med 65, så er det F-dur. De tre siste linjene er uendret." },
+    { eks: "Skriv verset, Em – C – G – D, som kode med én løkke.", f: F.kode(["rekke = [[64, 3], [60, 4], [55, 4], [62, 4]]", "", "for tone, ters i rekke:", "    spill_samtidig(tone, tone + ters, tone + 7)", "    vent(4 slag)"]), los: ["En akkord trenger to opplysninger: grunntonen og hvor stor tersen er. Kvinten er alltid +7.", "Moll har ters +3, dur har +4. Bare Em er moll, så bare den første får 3.", "Første runde i løkka: 64, 64 + 3 og 64 + 7 blir 64, 67 og 71, altså **E – G – H**.", "Andre runde: 60, 64 og 67, altså **C – E – G**. Sjekk de to siste selv.", "Skal alt en hel tone opp, holder det å endre de fire grunntonene, eller aller helst å legge på en variabel som heter *flytt*."] },
 `### Vilkår og tilfeldighet
 
 Et **vilkår** gjør at noe bare skjer noen ganger. Koden under legger på et crash-slag i hver fjerde takt. Tegnet % gir **resten** når du deler. Takt 8 delt på 4 gir rest 0, og da slår det til.`,
     { f: F.kode(["for takt i 1 til 16:", "    spill_beat()", "    hvis takt % 4 == 0:", "        spill_crash()", "    hvis tilfeldig(1, 10) > 7:", "        spill(velg_fra([64, 67, 69, 71, 74]))"]), t: "De to siste linjene legger på en tilfeldig tone i omtrent tre av ti takter. Utvalget er e-mollpentaton, og derfor passer alle." },
 `Musikk der tilfeldigheter eller regler får bestemme, er eldre enn datamaskinen. På 1700-tallet kunne man kjøpe terningspill som satte sammen en menuett. Noen måtte ha skrevet taktene slik at alle passet sammen. Det er fortsatt den delen av jobben som krever et menneske med ører.`,
+    { eks: "Hvor mange hi-hat-slag og klapp gir koden til sammen?", f: F.kode(["gjenta 4 ganger:", "    gjenta 2 ganger:", "        spill(hihat, 1 slag)", "        spill(hihat, 1 slag)", "    spill(klapp, 0 slag)"]), los: ["Den innerste løkka har to hi-hat og går to ganger: 2 · 2 = 4 slag. Det er en takt i 4/4.", "Den ytterste går fire ganger: 4 · 4 = **16 hi-hat**.", "Klappet står i den ytterste løkka, men utenfor den innerste. Det kommer én gang per runde: **4 klapp**.", "Innrykket avgjør alt. Var klappet rykket ett hakk til inn, hadde det blitt åtte."] },
     { feil: "Programmet virker ikke, så jeg skriver alt på nytt.", rett: "Endre én linje, kjør, og hør. Virker det fortsatt ikke, er feilen i den linja eller i det du trodde om den. Slik arbeider også folk som lever av det." },
     { gjor: "Skriv en beat på seksten ruter som kode, med minst to løkker og ett vilkår. Bytt med en annen. Den andre skal fylle ut rutene etter koden uten å spørre deg. Stemmer ikke rutene med det du hadde tenkt, er det koden som er uklar.", navn: "Papirmaskinen", f: F.trommer({ hihat: "................", skarptromme: "................", basstromme: "................" }, { tall: true }) },
+`Vil du prøve med ekte lyd, finnes det gratis programmer der du skriver kode og hører den med en gang. **Sonic Pi** er laget for skolebruk. Språket har andre ord enn her, men løkkene, variablene og vilkårene er de samme.`,
 `### Fila i tårnet
 
 Birger Aune fikk lov til å vise fram styreprogrammet til klokkespillet. Det er fra 1988 og er flyttet fra maskin til maskin siden. Fila heter TIME.MID.`,
@@ -113,6 +128,7 @@ Malik tok et bilde av hele rullen, også av den revne biten. Det var mest av van
     O(1, "Hva gjør en løkke?", "Den gjentar det som står i den, et bestemt antall ganger eller så lenge noe er sant."),
     O(2, "Hvilke toner gir 65, 69 og 72? Hvilken akkord blir det?", "F, A og C. Det er F-dur."),
     O(2, "Skriv 3x(C4 D4) E4:2 som vanlige tonenavn.", "C D C D C D E."),
+    O(3, "Hvor mange toner blir det av 3x(G4 2x(A4 H4) D5)?", "Innerst 2 · 2 = 4 toner, pluss G og D gir 6. Alt tre ganger: 18 toner."),
     O(3, "Skriv MIDI-tallene til akkorden Em med E = 64. Hvordan blir tallene hvis akkorden skal opp til Gm?", "64, 67, 71. Gm er tre halvtoner høyere: 67, 70, 74."),
     O(4, "Et program spiller crash i takt 3, 6, 9 og 12. Skriv vilkåret, og forklar hva % gjør.", "hvis takt % 3 == 0. Tegnet % gir resten når takt deles på 3. Resten er 0 i taktene 3, 6, 9 og 12.", { linjer: 3 }),
     O(4, "Koden er: gjenta 4 ganger: spill(60), spill(62). Etterpå: spill(64). En elev ville ha tonene C D E fire ganger, men får noe annet. Hva kommer ut, og hvordan rettes koden?", "Ut kommer C D C D C D C D E, fordi E står utenfor løkka. Flytt spill(64) inn i løkka (med innrykk).", { linjer: 4 }),
@@ -133,9 +149,13 @@ En loop må vare et helt antall slag. Er den en tidel for lang, hinker låta mer
 
 Måka ble tatt med et høypassfilter? Nei. En måke er lys. Malik klippet ut det halve slaget den skrek i, og hentet det samme slaget fra klokka 19 i stedet.`,
     { f: fig(640, 172, ["Opptak i tårnet, tempo 80", "Tempo 96, tre halvtoner ned"].map((t, i) => { const w = i ? 500 : 600, y = 30 + i * 80; return TX(6, y - 8, t, { s: 18, a: "start" }) + R(6, y, w, 44, i ? "#cfe6d6" : "#d9e4f5", 6, 2) + [2, 1, .5, .5, 1, 1, 1, 1].reduce(([u, x], l, k) => [u + (x ? strek(`M${rd(6 + x * w / 8)} ${y}v44`, S, 1.6) : "") + P(`M${rd(10 + x * w / 8)} ${y + 22}L${rd(14 + x * w / 8)} ${y + 6}L${rd(2 + (x + l) * w / 8)} ${y + 20}V${y + 24}L${rd(14 + x * w / 8)} ${y + 38}Z`, i ? GRONN : BLA, 0), x + l], ["", 0])[0] + TX(6 + w + (i ? 12 : -8), y + (i ? 29 : -8), i ? "5 s" : "6 s", { s: 19, a: i ? "start" : "end" }); }).join(""), "To lydklipp med de samme åtte tonene. Det øverste varer 6 sekunder, det nederste 5 sekunder"), t: "Samme åtte slag før og etter timestretch." },
+    { eks: "Et trommeopptak på to takter i 4/4 varer 5 sekunder. Låta går i tempo 100. Hva må gjøres?", los: ["To takter er 8 slag. Tempoet i opptaket er 8 · 60 : 5 = **96**.", "I tempo 100 skal 8 slag vare 8 · 60 : 100 = **4,8 sekunder**.", "Biten skal altså bli 0,2 sekunder kortere. Det er 4 prosent, og så lite merkes ikke.", "Trommer har sjelden en tone som må stemme. Her kan du velge: timestretch, eller bare spille biten litt fortere. Det siste gir et litt lysere trommesett."] },
+`Hører du et lite **klikk** hver gang loopen begynner på nytt, er bølgen kuttet midt i en svingning. Legg på en liten inntoning og uttoning (**fade**) i skjøten, noen tusendeler av et sekund, så er det borte.`,
 `### Chop
 
 Del en bit i fire like deler og nummerer dem. Rekkefølgen 1-2-3-4 er originalen. Prøv 1-1-3-2 eller 4-3-1-1. Rytmen blir ny, men klangen og stemningen fra opptaket følger med. Det er mye av grunnen til at folk sampler i stedet for å spille selv: De vil ha rommet, sprakingen og måten akkurat den trommeslageren slo på.
+
+Ideen er eldre enn datamaskinen. I 1948 laget **Pierre Schaeffer** i fransk radio et stykke av opptak fra en jernbanestasjon. Tog, damp og skinner ble klippet ut, gjentatt og satt sammen til musikk. Snart arbeidet folk med lydbånd, saks og tape på samme måte. En loop var da bokstavelig talt en løkke: en båndbit limt sammen i endene, som gikk rundt og rundt i maskinen.
 
 Den mest brukte trommebiten av alle kommer fra «Amen, Brother» med The Winstons, fra 1969. Trommesoloen til Gregory Coleman varer omtrent sju sekunder og er brukt i flere tusen låter. Den kalles **Amen break** og er grunnlaget for hele sjangrer, som jungle og drum and bass. Coleman døde i 2006 og fikk så vidt vi vet aldri betalt for det.
 
@@ -146,6 +166,7 @@ Et opptak har **to** sett med rettigheter:
 - **Låta:** de som skrev musikken og teksten.
 - **Innspillingen:** de som spilte, og de som ga den ut.`,
     { tab: [["Du vil", "Du må spørre"], ["bruke en bit av opptaket", "låtskriverne og eieren av opptaket"], ["spille inn biten på nytt og bruke den i din egen låt", "låtskriverne"], ["bruke et eget opptak av noe som er fritt", "ingen"], ["ta opp en person", "personen, før du tar opp"]], t: "Er låtskriveren død for mindre enn 70 år siden, må du spørre arvingene." },
+`Mange legger ut lyder som andre kan bruke fritt. Les **lisensen** først. Noen sier at du kan gjøre hva du vil. Andre sier at du må oppgi navnet til den som laget lyden, og noen forbyr at du tjener penger på den. Skriv ned hvor du fant hver lyd, og hva lisensen sa, samme dag. Om et halvt år husker du det ikke.`,
     { feil: "Under tre sekunder er lov uten å spørre.", rett: "Det finnes ingen gratis sekunder i norsk lov. Spørsmålet er om det du har tatt, er beskyttet, og det kan også en kort bit være." },
 `For bandet var saken delt i to. **Opptaket** er deres eget. Samira trykket selv på knappen. Men **melodien** har noen laget. Er den personen ukjent, eller død for lenge siden, eller vernet i femti år til? Det er stor forskjell på de tre svarene.`,
     { snakk: "En beatmaker sier: «Amen break er brukt i tusenvis av låter. Da er den alles.» En annen sier: «Da skylder tusenvis av folk én trommeslager penger.» Finn det beste argumentet for begge, også det du er uenig i." },
@@ -154,6 +175,7 @@ Et opptak har **to** sett med rettigheter:
     O(1, "Hva er forskjellen på å loope og å choppe et sample?", "Loope er å gjenta hele biten. Choppe er å dele den opp og sette bitene sammen på nytt."),
     O(1, "Hvilke to sett rettigheter har et opptak?", "Rettighetene til låta og rettighetene til innspillingen."),
     O(2, "Hva skjer med tonehøyden hvis du spiller et sample dobbelt så fort uten timestretch?", "Den stiger en oktav."),
+    O(2, "Hvor kan et klikk i skjøten på en loop komme fra, og hva hjelper?", "Bølgen er kuttet midt i en svingning. En svært kort fade inn og ut fjerner det."),
     O(3, "En loop skal være fire takter i 4/4 i tempo 120. Hvor lang er den?", "16 slag · 60 : 120 = 8 sekunder."),
     O(3, "Et sample på 8 slag varer 4 sekunder. Hva er tempoet?", "8 slag på 4 sekunder er 2 slag i sekundet, altså 120."),
     O(4, "Du finner et opptak av Beethovens femte symfoni fra 2015 på nettet og vil sample åtte sekunder. Beethoven døde i 1827. Hvem må du spørre, og hvorfor?", "Musikken er fri, men innspillingen er ny. Du må spørre den som eier opptaket, vanligvis orkesteret eller plateselskapet. Du kan også spille inn tonene selv, og da trenger du ikke spørre noen.", { linjer: 5 }),
@@ -169,12 +191,21 @@ Et opptak har **to** sett med rettigheter:
 Når du synger, svinger lufta. Inni mikrofonen svinger en tynn **membran** med. Den er festet til en spole i et magnetfelt, og bevegelsen blir til en svak strøm.`,
     { f: F.bilde("mikrofon_deler", { navn: true, anim: false }), t: "Inni en dynamisk mikrofon. Hold i håndtaket. Hånda rundt gitteret gjør lyden grumsete og kan få det til å hyle." },
     { f: F.bilde("lydkort", { navn: true, anim: false }), t: "Lydkortet måler signalet og gjør det til tall. På cd-kvalitet er det 44 100 målinger i sekundet." },
+`Mikrofonen som er skåret opp på det første bildet, er **dynamisk**. Den tåler støt og sterk lyd og tar opp mest av det som er rett foran. Derfor brukes den på scenen. I studio brukes ofte en **kondensatormikrofon**. Den er mer følsom og får med flere detaljer, men den hører også kjøleskapet. Den trenger dessuten strøm, og derfor har mange lydkort en knapp merket 48 V. Begge misliker P og B, som sender et lite vindkast rett i membranen. Et **popfilter**, en strømpebukse strukket over en henger, stopper vinden og lar lyden gå gjennom.
+
+Mikrofonen i en telefon er liten, men god nok. Avstand og rom betyr mer enn pris.`,
 `### Gain først
 
 **Gain** er hvor mye signalet forsterkes *før* det tas opp. Er det for lavt, blir opptaket svakt og suset sterkt. Er det for høyt, blir toppene kuttet. Det heter **klipping**, og det du har mistet, kommer ikke tilbake.`,
     { rad: [{ f: bolgeklipp(false), t: "Passe. Luft over de sterkeste toppene." }, { f: bolgeklipp(true), t: "Klipping. Toppene er kuttet." }] },
     { regel: "- Be den som synger, om å synge det **sterkeste** stedet. Still gain etter det.\n- Stå en håndsbredd fra mikrofonen.\n- Slå av vifter og varsler, og lukk døra.\n- Små rom med tepper, senger og klær er bedre enn store, tomme rom.\n- Ta opp en prøve på ti sekunder, og **hør på den** før dere fortsetter.", navn: "Før dere tar opp" },
 `Samira sang inn vokalen i et klesskap. Det var ikke for moro skyld. Jakker demper ekko like godt som dyre plater.
+
+### Lag på lag
+
+I et studio trenger ikke alle spille samtidig. Man tar opp ett spor, hører på det i hodetelefoner og legger det neste oppå. Slik kan én person være et helt kor. Et **klikk** (metronom i øret) holder sporene sammen, for det første opptaket vet ikke at det skal komme flere.
+
+Samira sang refrenget to ganger på eget spor, så likt som mulig. De små forskjellene gjør at stemmen høres bredere ut. Hadde Malik kopiert det samme opptaket, ville det bare blitt sterkere.
 
 ### Fire verktøy
 
@@ -184,11 +215,12 @@ Når du synger, svinger lufta. Inni mikrofonen svinger en tynn **membran** med. 
 - **Panorering:** hvor mellom venstre og høyre.
 - **EQ:** hvilke områder av klangen som skrus opp eller ned.
 - **Klang:** hvor stort rommet virker.`,
-    { f: mikser([["Trommer", 74, 0, GRONN], ["Bass", 68, 0, TURKIS], ["Gitar", 46, -.6, BLA], ["Klokker", 42, .6, GUL], ["Sang", 84, 0, ROD]]), t: "Miksen av refrenget. Basstromme, bass og sang ligger i midten. Gitar og klokker har hver sin side." },
+    { f: mikser([["Trommer", 74, 0, GRONN], ["Bass", 68, 0, TURKIS], ["Gitar", 46, -.6, BLA], ["Klokker", 42, .6, GUL], ["Sang", 84, 0, ROD]]), t: "Miksen av låta. Basstromme, bass og sang ligger i midten. Gitar og klokker har hver sin side." },
 `Bass og sang ligger nesten alltid i midten. Det er det viktigste, og lyttere med én propp i øret skal også få det med seg.
 
 EQ brukes mest til å **ta bort**. Gitaren til Vetle hadde mye dyp klang som ingen hørte, men som gjorde bassen utydelig. Malik fjernet det med et høypassfilter. Alene hørtes gitaren tynnere ut. Sammen med de andre hørtes alt bedre ut.`,
     { eks: "Du hører ikke ordene i refrenget. Hva gjør du, i hvilken rekkefølge?", los: ["**Skru ned** det som ligger i samme leie som sangen, her gitaren.", "Hører du fortsatt ikke ordene, flytt gitaren litt ut til siden med panorering.", "Ta bort litt av gitaren med EQ i området der stemmen ligger.", "Først til slutt skrur du opp sangen. Begynner du der, ender alt på maks."] },
+    { eks: "Hvor begynner man når fem spor skal mikses fra null?", los: ["Trekk alle volumene helt ned. En tom miks er et ærlig sted å starte.", "Ta opp **sangen** til den ligger godt under maks. Alt annet skal måles mot den.", "Legg inn **bass og basstromme** til foten vil være med, men ordene fortsatt er tydelige.", "Legg inn **gitaren** til du hører den, og trekk den så litt tilbake. Flytt den til venstre.", "Legg inn **klokkene** til høyre. Hør på hele låta, og la ørene hvile før du endrer noe mer.", "Klang kommer til slutt. Skru opp til du merker den, og så et hakk ned igjen."] },
     { feil: "Jeg mikser til det låter best mulig på høy styrke.", rett: "Alt høres imponerende ut når det er høyt. Miks på lav styrke, og ta en pause hvert kvarter. Ørene blir fort vant til en skjev miks, og de tåler ikke høy lyd time etter time." },
     { f: F.lyd(laatLyd(["vers", "refr", "bro", "signal", "refr"], { bpm: 96 }), { t: "Hør «Kvart over» i kortversjon: vers, refreng, bro, signal, refreng" }), t: "På nettsiden kan du høre en enkel utgave av låta, spilt av klarinett i stedet for sang." },
 `### Prøv den andre steder
@@ -199,6 +231,7 @@ Da miksen var ferdig, sto skjemaet fortsatt på pulten med det samme tomme felte
     { gjor: "Spill inn det samme verset i to rom: ett stort og tomt, og ett lite med mye tøy. Bruk samme avstand og samme gain. Spill dem for noen som ikke vet hvilket som er hvilket. Hva hører de? Hvilket ville dere brukt til en ballade, og hvilket til en rask låt?", navn: "To rom" }
   ], oppg: [
     O(1, "Hva kalles det når signalet er for sterkt og toppene blir kuttet?", "Klipping."),
+    O(1, "Hva gjør et popfilter?", "Det stopper vindkastene fra lyder som P og B, så de ikke smeller i mikrofonen."),
     O(1, "Nevn de fire verktøyene i en miks.", "Volum, panorering, EQ og klang."),
     O(2, "Hvorfor bør bass og sang ligge i midten?", "De er det viktigste i låta og skal høres likt i begge ører, også når man bare har én propp eller én høyttaler."),
     O(2, "Hvorfor stiller man gain etter det sterkeste stedet i låta?", "Fordi det er der det kan klippe. Går det sterkeste bra, går resten også bra."),

@@ -20,7 +20,7 @@ return [
   { navn: "Hvem bestemmer hva som blir hørt?", ferd: ["mu10-ytring"], antall: [1, 1, 1, 0, 0], inn: [
     `### Friheten først
 
-Grunnloven § 100 begynner med fem ord: **«Ytringsfridom skal det vere.»** Det gjelder også musikk. I Norge kan ikke staten kreve å godkjenne sangtekster før du framfører dem. Du kan gjøre narr av statsministeren, banne, synge at Gud ikke finnes, eller at han gjør det. Politiske ytringer har det sterkeste vernet av alle, fordi et demokrati ikke virker hvis makten bestemmer hva som kan sies om den.
+Grunnloven § 100 begynner med fire ord: **«Ytringsfridom skal det vere.»** Det gjelder også musikk. I Norge kan ikke staten kreve å godkjenne sangtekster før du framfører dem. Du kan gjøre narr av statsministeren, banne, synge at Gud ikke finnes, eller at han gjør det. Politiske ytringer har det sterkeste vernet av alle, fordi et demokrati ikke virker hvis makten bestemmer hva som kan sies om den.
 
 ### Så grensene
 
@@ -71,7 +71,7 @@ De fleste valgene du kommer til å ta som musiker, handler ikke om loven. De han
     `Vernet varer i opphaverens levetid og **70 år etter dødsåret**. Edvard Grieg døde i 1907, så notene hans er frie. Men et opptak av en pianist fra i fjor er ikke det.
 
 Opphaveren har også rett til å bli **navngitt**, slik god skikk tilsier (§ 5). Det gjelder også når bruken ellers er lov. Og verket skal ikke endres eller brukes på en måte som krenker den som laget det.`,
-    { tab: [["Hva vil du?", "Hva må du?"], ["Synge andres sang på konsert", "Det er lov, men arrangøren trenger avtale med TONO"], ["Gi ut en cover som er tro mot originalen", "Det er lov når låta er utgitt fra før. Navngi opphaverne"], ["Skrive ny tekst, oversette eller endre", "Spør opphaveren"], ["Sample et opptak", "Spør både opphaveren og den som eier opptaket"], ["Framføre i klasserommet", "Det er lov i undervisningen (§ 43)"]], t: "Dagens regler. 18. desember 2026 ble det vedtatt endringer i loven, blant annet om parodi og om ansvaret til store plattformer. De var ikke trådt i kraft da boka ble skrevet. Slå opp hva som gjelder nå." },
+    { tab: [["Hva vil du?", "Hva må du?"], ["Synge andres sang på konsert", "Det er lov, men arrangøren trenger avtale med TONO"], ["Gi ut en cover som er tro mot originalen", "Det er lov når låta er utgitt fra før. Navngi opphaverne, og meld fra, så de får betalt"], ["Skrive ny tekst, oversette eller endre", "Spør opphaveren"], ["Sample et opptak", "Spør både opphaveren og den som eier opptaket"], ["Framføre i klasserommet", "Det er lov i undervisningen (§ 43)"]], t: "Dagens regler. 18. desember 2026 ble det vedtatt endringer i loven, blant annet om ansvaret til store delingsplattformer og om parodi på dem. Endringene var ikke trådt i kraft da boka ble skrevet. Slå opp hva som gjelder nå." },
     `TONO og Gramo er lette å blande. **TONO** samler inn penger til dem som *skrev* musikken. **Gramo** samler inn til dem som *spiller på opptaket* og dem som ga det ut.
 
 ### Når to låter ligner
@@ -104,7 +104,7 @@ Ingebjørg har funnet ett ark til. Det lå arkivert under «Tekniske anlegg».`,
 «Og ingen kan bare si at navnet ditt skal bort for alltid», sier Dawit. Loven sier at retten til å bli navngitt normalt bare kan gis fra seg for bruk som er avgrenset. Jurister kunne sikkert vært uenige om hvor avgrenset 32 år i en telefon er. Klassen er enig om noe annet: De må finne den som laget den, og de må spørre.
 
 I samme mappe ligger den interne telefonlista fra oktober 1994. Under «Sentralbord» står det tre navn: **Karin Aune, Bea Hegge** og **Tor Ivar Moen**.`,
-    { tenk: "Nå har du alt du trenger for å løse gåten: lappen, notene slik de var i 1998, det du lærte i 4A, og tre navn. Prøv nå. Skriv ned hvordan du tenkte.", linjer: 5, svar: "Hele løsningen kommer i del 6C. Kontroller deg selv: Du skal kunne peke på åtte bestemte toner i melodien og forklare hvorfor nettopp de." },
+    { tenk: "Nå har du alt du trenger for å løse gåten: lappen, notene slik de var i 1998, det du lærte i 4A, og tre navn. Prøv nå. Skriv ned hvordan du tenkte.", svar: "Hele løsningen kommer i del 6C. Kontroller deg selv: Du skal kunne peke på åtte bestemte toner i melodien og forklare hvorfor nettopp de." },
     { eks: "Lag en krediteringstekst til 10Bs bluesutgave av ventemusikken. De har skrevet egen tekst, brukt et opptak av kopimaskinen på rådhuset og en gratis trommelyd fra et bibliotek.", los: ["**Melodi:** Laget av en annen, så det må stå først. Navnet er ukjent ennå: «Melodi: opphav undersøkes. Brukt med forbehold om tillatelse.»", "**Tekst:** Samira har skrevet den: «Tekst: Samira, 10B».", "**Arrangement:** Dawit har gjort det om til blues: «Arrangement: Dawit, 10B». Det krever også ja fra den som eier melodien.", "**Lyder:** «Kopimaskin tatt opp på Lomvær rådhus, mars 2027» og «Trommelyd fra (navnet på biblioteket), lisens CC BY». BY betyr at opphaveren skal navngis.", "**Medvirkende:** De som spiller på opptaket, for det er de som har rettene til framføringen.", "**Kontroll:** Kunne en fremmed funnet fram til alle delene med denne teksten? Da er den god."] },
     { gjor: "1. Velg en låt som bygger på en eldre: en sample, en cover eller en ny tekst.\n2. Finn begge, og hør dem etter hverandre.\n3. Lag en tabell: Hva er lånt? Hva er nytt? Hvem er navngitt?\n4. Bruk de seks spørsmålene. Finner dere ikke svar på alle, så skriv hva dere mangler.\n5. Skriv en krediteringstekst til en av deres egne låter: hvem som har laget melodi, tekst, beat og opptak, og hvor alle lydene kommer fra.", navn: "Følg lånet" },
     { feil: "«Under sju sekunder er gratis.»", rett: "Det finnes ingen slik regel. Er det kjennelig, må du spørre, uansett hvor kort det er. Skriv ned kildene mens du lager låta, så er krediteringen ferdig når du er det." }
@@ -135,7 +135,7 @@ De store modellene er langt mer avanserte. De ser ikke bare på forrige tone, me
 
 ### Tre spørsmål som ikke er avgjort
 
-**1. Var det lov å trene på musikken?** I juli 2026 kom en domstol i München til at musikktjenesten Suno hadde brukt musikk uten lov. Dommen kunne ankes. I USA har noen plateselskaper inngått avtaler, mens andre går til sak. Mye er altså uavklart, og det kan være avgjort når du leser dette.
+**1. Var det lov å trene på musikken?** I juli 2026 kom en domstol i München til at musikktjenesten Suno hadde brukt musikk uten lov. Dommen var ikke endelig. I USA hadde ett av de tre største plateselskapene inngått en avtale med Suno, mens de to andre fortsatt var i rettssak ved slutten av 2026. Mye er altså uavklart, og det kan være avgjort når du leser dette.
 
 **2. Hvem eier det som kommer ut?** Opphavsretten krever et menneske som skaper. Musikk som er laget *bare* av en maskin, har ingen opphavsrett og kan ikke meldes til TONO. Bruker et menneske KI som verktøy og bidrar skapende selv, er den menneskelige delen vernet.
 
@@ -146,7 +146,7 @@ De store modellene er langt mer avanserte. De ser ikke bare på forrige tone, me
     { f: F.soyler([["Låtskriveren bestemmer", 75], ["Kunne filtrere bort KI", 74]], { maks: 100, b: 560 }), t: "Fra en undersøkelse i Norge i 2026, i prosent: Tre av fire mener låtskriverne selv bør bestemme om musikken deres kan brukes til trening. Omtrent like mange vil kunne velge bort KI-musikk når de hører på musikk. Undersøkelsen ble laget for organisasjoner som representerer låtskrivere." },
     `De to snakker om hver sin ting. Den ene om hva verktøyet *kan gi*, og den andre om hva det *er laget av*. Det går an å mene at begge har rett, og likevel være uenig om hva som bør være lov.
 
-I EU skal KI-innhold merkes etter nye regler fra 2026. De gjaldt ikke i Norge da boka ble skrevet. Du kan likevel merke selv. Det koster én setning.
+I EU begynte nye regler å gjelde i 2026: Det KI-verktøyene lager, skal ha et merke som maskiner kan lese, og den som sprer kunstig lyd som høres ut som en ekte person, skal si fra. Reglene gjaldt ikke i Norge ved slutten av 2026, men regjeringen arbeidet med en norsk KI-lov. Du kan likevel merke selv. Det koster én setning.
 
 ### Var det en maskin i 1994?
 
@@ -235,7 +235,7 @@ Oppgaven: *En skoleklasse har lagt ut en video der de synger en ny tekst til en 
 
 Rettferdig? Klassen tjener ikke penger, og ingen blir trolig skadet. Men låtskriveren kan ha en grunn til å si nei, for eksempel hvis teksten handler om noe hen ikke vil bli knyttet til. Det kan vi ikke vite uten å spørre.
 
-Hvis teksten er en parodi, kan reglene være litt annerledes. Det er vedtatt nye regler om dette, og jeg måtte ha sjekket om de gjelder nå. Mitt råd er å ta ned videoen, sende en e-post og legge den ut igjen hvis svaret er ja.»
+Hvis teksten er en parodi, kan reglene være litt annerledes. Det er vedtatt nye regler om parodi på store delingsplattformer, og jeg måtte ha sjekket om de gjelder nå. Mitt råd er å ta ned videoen, sende en e-post og legge den ut igjen hvis svaret er ja.»
 
 **Hvorfor det er godt:** Hen skiller mellom klasserom og nett. Hen sier hva hen *ikke* vet, og hvordan hen ville funnet det ut. Og hen gir et råd som noen kan følge på mandag.`,
 { eks: "Et band på fire deler inntekten fra en låt. Én skrev teksten, to laget melodien sammen, og alle fire spiller på opptaket. Hvem får penger gjennom TONO, og hvem gjennom Gramo?", los: ["**TONO gjelder låta:** de som skrev. Det er tekstforfatteren og de to som laget melodien, altså tre personer.", "**Gramo gjelder opptaket:** de som spiller. Det er alle fire, og i tillegg den som eier opptaket.", "**Trommeslageren** som bare spiller, får altså ikke noe når andre framfører låta på en konsert, men får når *opptaket* blir spilt på radio.", "**Råd:** Bli enige om fordelingen og skriv den ned den dagen låta er ferdig. Mens alle er venner, tar det fem minutter."] },

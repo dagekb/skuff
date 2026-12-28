@@ -40,6 +40,15 @@ Det er prøvd ut. I et forsøk så 118 personer den samme scenen fra en ukjent f
 Et **ledemotiv** er noen få toner som hører til en person, et sted eller en idé. Komponisten Richard Wagner gjorde dette til et system i operaene sine på 1800-tallet, og filmen overtok det. Poenget er ikke at motivet kommer igjen, men at det kommer igjen **forandret**. Da skjønner vi at noe har hendt, før noen har sagt det.`,
     { rad: [{ f: F.hor({ n: "G4:.5 A4:.5 B4 D5:2 | G5:4", i: "trompet", bpm: 116 }, { takt: "4/4", toneart: 1, b: 300, alt: "Motivet G, A, H, D i dur, som ender på høy G" }), t: "**Seier:** dur, trompet, raskt og oppover." }, { f: F.hor({ n: "G4:1 A4:1 Bb4:2 | A4:4", i: "cello", bpm: 58 }, { takt: "4/4", toneart: -2, b: 300, alt: "Motivet i moll med lange toner, som ender på A" }), t: "**Sorg:** moll, cello, langsomt og uten å lande." }] },
     { eks: "Hva er endret fra det første motivet til det andre?", los: ["**Skala:** H er blitt til B. Tersen er liten, og dur er blitt moll.", "**Tempo og rytme:** 116 er blitt 58, og tonene er dobbelt så lange (forstørring).", "**Instrument:** trompet er byttet med cello.", "**Slutt:** Den første lander på grunntonen en oktav opp. Den andre stopper på trinn 2.", "Det som er igjen, er formen: to trinn oppover. Det er nok til at vi kjenner motivet igjen."] },
+`### Slik lages spenning
+
+Skumle scener bruker ofte de samme få grepene, for de virker på noe gammelt i oss: Vi følger med når noe nærmer seg.
+
+- **En liten figur som gjentas** (ostinat). Så lenge den går, er det ikke over.
+- **To nabotoner samtidig,** en halvtone fra hverandre. De skurrer, og øret vil ha dem fra hverandre.
+- **En dyp tone som blir liggende.** Du merker den knapt før den forsvinner.
+- **Tempoet øker,** men så langsomt at ingen kan si når det begynte.
+- **Alt stopper.** Nå venter vi på det som kommer, og fantasien gjør resten av jobben.`,
 `### Fra dur til moll
 
 Å bytte skala er det raskeste grepet av alle. Her er «When the Saints», som du sikkert har sunget i dur, i moll.`,
@@ -58,6 +67,7 @@ Skalaen kan byttes begge veier. «Greensleeves» er egentlig i moll. Slik blir d
 Et **treffpunkt** er et øyeblikk der bilde og musikk møtes. Døra smeller, og akkurat da kommer slaget.`,
     { f: trefflinje(), t: "Tempo 120 gir to slag i sekundet. 8 sekunder er 16 slag, altså fire hele takter. Smellet kommer på eneren i takt 5." },
     { eks: "Smellet kommer etter 10 sekunder. Du vil ha seks hele takter i 4/4 før det. Hvilket tempo må musikken ha?", los: ["Seks takter er 24 slag.", "24 slag på 10 sekunder er 2,4 slag i sekundet.", "2,4 · 60 = **144** slag i minuttet.", "Kontroll: 24 · 60 : 144 = 10 sekunder. Er 144 for hektisk til scenen, velg tre takter. Da blir tempoet 72."] },
+    { eks: "Tempoet er låst til 90 fordi scenen før bruker det. Smellet kommer etter 10 sekunder. Hvor i takten treffer det i 4/4?", los: ["På 10 sekunder går det 10 · 90 : 60 = 15 slag.", "15 slag er tre hele takter (12 slag) og 3 slag til.", "Smellet kommer når slag 16 begynner, altså på **slag 4 i takt 4**.", "Et smell på fireren høres ut som et uhell. Du kan legge inn én takt i 3/4, så smellet kommer på eneren i takt 5: 4 + 4 + 4 + 3 = 15. Slike skjeve takter finnes det mye av i filmmusikk, og nesten ingen legger merke til dem."] },
     { feil: "Skummel scene, altså skummel musikk hele veien.", rett: "Da vet vi alt fra første sekund. **Stillhet** er ofte det sterkeste virkemidlet. Spør hva musikken kan fortelle som bildet *ikke* viser." },
     sang("riff_kjellertrappa", { om: "Laget til filmer der noen burde latt være å gå ned i kjelleren. Spill det langsomt og dypt. Prøv så å spille det dobbelt så fort og høyt oppe. Skifter det sjanger?" }),
     { gjor: "Lag lyd til de fire filmrutene øverst. Dere har åtte sekunder. Lag **to** utgaver som gir to ulike historier. Bruk stemmer, bord, instrumenter eller et musikkprogram. Skriv opp treffpunktet først, og velg tempo etter det. La en annen gruppe se rutene mens dere spiller, og spør hva som skjedde bak døra.", navn: "Åtte sekunder" }
@@ -66,6 +76,7 @@ Et **treffpunkt** er et øyeblikk der bilde og musikk møtes. Døra smeller, og 
     O(1, "En person i filmen skrur på bilradioen, og vi hører en låt. Er musikken diegetisk?", "Ja. Personen kan høre den selv."),
     O(2, "Nevn tre ting man kan endre i et ledemotiv uten at det blir borte.", "For eksempel tempo, skala (dur eller moll), instrument, styrke eller høyde."),
     O(2, "En eksplosjon kommer 12 sekunder ut i scenen, og tempoet er 80. På hvilket slag treffer den?", "12 · 80 : 60 = 16 slag er gått, så den treffer på slag 17, eneren i takt 5."),
+    O(2, "Nevn tre grep som skaper spenning i en skummel scene.", "For eksempel en figur som gjentas, to nabotoner samtidig, en dyp liggende tone, økende tempo eller plutselig stillhet."),
     O(3, "Hvilket tempo gir nøyaktig fem takter i 4/4 på 10 sekunder?", "20 slag på 10 sekunder er 2 i sekundet, altså 120."),
     O(4, "En komedie viser en person som sklir på et bananskall. Komponisten bruker langsom, sørgelig fiolinmusikk. Hva kan være tanken?", "Musikken gjør motsatt av det bildet viser. Kontrasten kan gjøre det morsommere, fordi et lite uhell får musikk som passer til en tragedie. Den kan også få oss til å føle med personen.", { linjer: 4 }),
     O(4, "Hvorfor kan samme film oppleves forskjellig i to land, selv om musikken er den samme?", "Musikk får mye av betydningen sin fra det vi er vant til. Moll, bestemte instrumenter eller kjente melodier kan bety ulike ting for folk med ulik musikkbakgrunn.", { linjer: 4 }),
@@ -79,6 +90,11 @@ En analyse har tre lag. Bland dem ikke.`,
     { tab: [["Lag", "Spørsmål", "Eksempel"], ["Beskrive", "Hva hører jeg?", "En cello spiller i tretakt, i moll."], ["Tolke", "Hva uttrykker det?", "Det høres ensomt ut, fordi celloen er alene og frasene synker."], ["Vurdere", "Hvor godt virker det?", "Slutten er sterk, fordi den stopper før vi er klare."]], t: "Beskrivelsen kan alle kontrollere, også den som ikke liker stykket. Tolkning og vurdering trenger et *fordi*." },
     { regel: "**Form:** Hva kommer igjen? Gi like deler samme bokstav.\n\n**Melodi:** trinn eller sprang, toppunkt, fraser.\n\n**Harmoni:** dur eller moll, hvor er tonika?\n\n**Rytme:** takt, tempo, synkoper.\n\n**Klang:** hvilke instrumenter, hvilket leie?\n\n**Tekstur:** én stemme, melodi med komp eller flere melodier?\n\n**Dynamikk:** hvor er det svakest og sterkest?", navn: "Sju ting å lytte etter" },
 `Lytt etter **én** av dem om gangen. Første gang du hører noe, bør du ikke lytte etter noe som helst.`,
+    { eks: "Finn formen på «Kvart over»: vers, refreng, vers, refreng, bro, signal, refreng.", los: ["Gi den første delen bokstaven **A** (vers) og den neste, som er ny, **B** (refreng).", "Neste del er et vers igjen. Teksten er ny, men musikken er den samme, så den er også A.", "Broen er ny: **C**. Signalet er nytt: **D**. Så kommer B.", "Formen er **A B A B C D B**.", "Nå kan du si noe om den: B kommer tre ganger, og ventetida før den siste er lengst. Det er derfor den siste føles størst, selv om tonene er de samme."] },
+`### Samme låt, to versjoner
+
+En god måte å øve på er å høre to utgaver av samme låt. Da er melodien lik, og alt du hører av forskjeller, er valg noen har tatt.`,
+    { tab: [["Spør om", "Demoen", "Ferdig utgave"], ["tempo", "88", "96"], ["første lyd", "gitar", "klokker alene"], ["tekstur", "sang og gitar", "opptil fem lag"], ["virkning", "nær, litt usikker", "større, mer bestemt"]], t: "«Kvart over» på telefonen i februar og på albumet i juni. Den ene er ikke mer riktig enn den andre. De passer til hver sin situasjon." },
 `### Å sammenligne melodier
 
 To melodier kan være like uten å ligne på papiret. Står de i hver sin toneart, er alle notene forskjellige. Det som er likt, er **avstandene**. Slik gjør du det:
@@ -89,16 +105,16 @@ To melodier kan være like uten å ligne på papiret. Står de i hver sin tonear
 4. Sammenlign rekkene med tall, ikke tonenavnene.`,
     { eks: "Er C – E – G – E og G – H – D – H samme melodi i to tonearter?", los: ["C til E er 4 opp, E til G er 3 opp, G til E er 3 ned: **+4 +3 −3**.", "G til H er 4 opp, H til D er 3 opp, D til H er 3 ned: **+4 +3 −3**.", "Tallene er like. Har de også samme rytme, er det samme melodi, flyttet en kvint."] },
     { tenk: "Skriv stegene i timesignalet slik det klinger i dag: B – C – D – F – D – C – B – F.", svar: "+2 +2 +3 −3 −2 −2 −5." },
-`### Et eksempel, gjort ferdig`,
+{ feil: "Refrenget er kult og får god stemning.", rett: "Pek på noe andre kan høre: «Refrenget løfter seg fordi melodien ligger en kvart høyere og trommene kommer inn.» Er dere uenige etter det, er dere i hvert fall uenige om det samme." },
+    `### Et eksempel, gjort ferdig`,
     sang("uti_vaar_hage", { b: 740, om: "En svensk folkevise fra Gotland. Blomstene i teksten er også legeplanter, og noen mener at den er en gammel oppskrift. Det er en tolkning, og den er ikke bevist.", oversatt: true }),
-`**Beskrivelse.** Visa går i 3/4 og i e-moll. Melodien begynner nede på E og beveger seg mest trinnvis. Første del spør og lokker i lange toner. I andre del, fra «Kom liljor», blir rytmen punktert og lettere. Den samme linja, «kom, hjärtans fröjd», kommer både midt i og helt til slutt. Første gang ender den på H, siste gang på E.
+`**Beskrivelse.** Visa går i 3/4 og i e-moll. Melodien begynner nede på E og beveger seg mest trinnvis. Første del spør og lokker i lange toner. I andre del, fra «Kom liljor», blir rytmen punktert og lettere. Den samme linja, «kom, hjärtans fröjd», kommer både tidlig i visa og helt til slutt. Første gang ender den på H, siste gang på E.
 
 **Tolkning.** Den første «hjärtans fröjd» er åpen, for H er trinn 5. Den er en invitasjon. Den siste lander på grunntonen, og da er avtalen på en måte gjort. At blomstene ramses opp i en rytme som nesten danser, gjør lista til noe annet enn en liste.
 
 **Vurdering.** Visa virker sterkt fordi den sier lite. Den nevner aldri kjærlighet, og alle skjønner det likevel.
 
 Legg merke til at de to første avsnittene bruker fagordene til noe. De er ikke pynt.`,
-    { feil: "Refrenget er kult og får god stemning.", rett: "Pek på noe andre kan høre: «Refrenget løfter seg fordi melodien ligger en kvart høyere og trommene kommer inn.» Er dere uenige etter det, er dere i hvert fall uenige om det samme." },
 `### Fire noteark
 
 En dame på biblioteket i Sundvær hadde gått gjennom det som var igjen etter byorkesteret. Hun fant ingenting som het «Timesignal». Men hun fant noe fra hver av de fire på tavla, og kopierte begynnelsen.`,
@@ -112,6 +128,7 @@ Ebba sa ingenting. Hun hadde funnet fram bildet av rullen på telefonen til Mali
     O(1, "Hvilke tre lag har en analyse?", "Beskrive, tolke og vurdere."),
     O(1, "«Stykket går i 6/8 og blir sterkere mot slutten.» Er dette beskrivelse, tolkning eller vurdering?", "Beskrivelse."),
     O(2, "En sang har delene vers, vers, bro, vers. Hvilke bokstaver får formen?", "A A B A."),
+    O(3, "Du hører en låt i to utgaver: én med bare stemme og piano og én med fullt band. Skriv én beskrivelse og én tolkning av forskjellen.", "For eksempel: Pianoutgaven har få lag og svakere dynamikk (beskrivelse). Derfor virker teksten mer personlig, som om den blir sagt til én person (tolkning).", { linjer: 3 }),
     O(2, "Gjør dommen «gitarsoloen er dårlig» om til en setning som kan diskuteres.", "For eksempel: «Gitarsoloen mister meg fordi den spiller like raske toner hele veien uten pauser.»", { linjer: 2 }),
     O(3, "Skriv stegene i halvtoner for D – F – A – G.", "+3 +4 −2."),
     O(3, "En melodi har stegene +2 +2 −4 og begynner på F. Hvilke toner er det?", "F – G – A – F."),

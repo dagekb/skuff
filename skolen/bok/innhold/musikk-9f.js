@@ -45,10 +45,13 @@ Diktaturer nøyer seg ikke med å bestemme hva som skal spilles. De bestemmer og
 
 Under krigen begynte sendingene fra BBC med fire toner av Beethoven: kort, kort, kort, lang. Det er bokstaven **V** på morsespråket, som i *victory*. At komponisten var tysk, var en del av poenget.
 
-I Norge gikk en vise om landet og fargene i flagget fra hånd til hånd i det skjulte. Den het «Norge i rødt, hvitt og blått». Lalla Carlsen sang den på Chat Noir i Oslo kvelden 7. mai 1945. I USA sang borgerrettsbevegelsen «We Shall Overcome». I Estland samlet enorme folkemengder seg i 1988 for å synge sanger som var forbudt, og veien ut av Sovjetunionen kalles siden **den syngende revolusjonen**.
+I Norge gikk en vise om landet og fargene i flagget fra hånd til hånd i det skjulte. Den het «Norge i rødt, hvitt og blått». Lalla Carlsen sang den på Chat Noir i Oslo kvelden 7. mai 1945. **Harald Sæverud** skrev «Kjempeviseslåtten» i 1943, i sinne over okkupasjonen. Den ble først framført etter krigen, tilegnet folkene på hjemmefronten. I USA sang borgerrettsbevegelsen «We Shall Overcome». I Estland samlet enorme folkemengder seg i 1988 for å synge sanger som var forbudt, og veien ut av Sovjetunionen kalles siden **den syngende revolusjonen**.
+
+**Miriam Makeba** sang om livet for svarte i Sør-Afrika. Styret der forbød musikken, og Makeba måtte leve i eksil fra 1960 til apartheid gikk mot slutten rundt 1990. Platene ble hørt over hele verden imens.
 
 Noen har betalt med livet. **Victor Jara** var visesanger i Chile. Etter militærkuppet i september 1973 ble Jara fengslet på et stadion i Santiago sammen med tusenvis av andre, torturert og drept. Stadionet har i dag navnet hans.`,
     { eks: "En politiker går på scenen til en låt fulle av trommer og messing i 120 slag i minuttet. Hva gjør musikken?", los: ["**Beskriv:** jevn puls i gangtempo, dur, sterk lyd, lyse blåsere.", "**Virkning:** Pulsen får folk til å klappe i takt. Når tusen klapper likt, føles det som enighet.", "**Spør:** Hvem valgte låta? Hva vil de at jeg skal gjøre? Hva ble jeg *ikke* fortalt?", "**Husk:** Alle partier bruker musikk. At det virker, betyr ikke at budskapet er galt. Det betyr bare at du bør høre på ordene også."] },
+    { tab: [["Grep", "Hva du hører", "Hva det gjør"], ["Marsjpuls", "jevne slag, 110–120", "kroppen vil følge med"], ["Unisont kor", "mange på samme tone", "vi høres ut som én"], ["Kjent melodi", "ny tekst på noe gammelt", "den nye meningen låner tilliten"], ["Slagord i refrenget", "få ord, mange ganger", "vi husker det uten å ville"]], t: "Fire grep som går igjen i kampsanger, reklame og propaganda. Grepene er de samme. Det er bruken som skiller dem." },
     { feil: "Propaganda virker bare på dumme folk.", rett: "Den virker på følelsene, og dem har alle. Får du gåsehud av noe, er det et godt tidspunkt å spørre hvem som har laget det." },
 `### Når artister sier fra
 
@@ -59,6 +62,7 @@ Mange artister synger om urett i dag også, i Norge og andre steder. Noen får r
     O(1, "Hvilken bokstav i morse er kort, kort, kort, lang?", "V."),
     O(2, "Nevn to grunner til at musikk egner seg til å påvirke.", "For eksempel at vi synger sammen, at vi husker melodier lenge, og at vi sjelden tenker kritisk mens vi synger."),
     O(2, "Hva skjedde med svensk musikk i Norge sommeren 1942?", "Det ble forbudt å framføre den."),
+    O(3, "En reklame bruker en folkemelodi alle kjenner, med ny tekst om en bank. Hvilket grep er det, og hva håper banken på?", "En kjent melodi med ny tekst. Banken håper at de gode minnene og tryggheten vi knytter til melodien, smitter over på banken.", { linjer: 3 }),
     O(3, "Hvorfor var det et poeng at V-signalet kom fra en tysk komponist?", "Det viste at Beethoven og tysk kultur ikke tilhørte nazistene. De som kjempet mot Nazi-Tyskland, kunne også bruke den.", { linjer: 3 }),
     O(3, "Hva er likheten og forskjellen mellom en reklamejingle og en kampsang?", "Begge er korte, lette å huske og skal få deg til å gjøre noe. Jingelen selger en vare og skal være merket som reklame. Kampsangen skal samle folk om en sak og synges av dem selv.", { linjer: 3 }),
     O(4, "Noen mener at musikk og politikk ikke bør blandes. Finn ett godt argument for og ett mot, og bruk et eksempel fra kapitlet i minst ett av dem.", "For: Musikk kan være et fristed der folk med ulike meninger møtes. Mot: Musikk har alltid handlet om samfunnet, og «We Shall Overcome» eller Victor Jara viser at sanger kan gi mot til dem som mangler makt. Også å tie kan være et valg.", { linjer: 6 }),
@@ -78,6 +82,8 @@ De fleste får et bilde i hodet uten å ha bedt om det. Bildet er laget av det v
 
 Et tall svarer bare på det spørsmålet noen har stilt. Spør alltid: Prosent av **hva**? Hvilket **år**? Hvem er **ikke** med? Statistikken over teller for eksempel bare kvinner og menn. Folk som ikke er noen av delene, finnes ikke i tallene, men de finnes i musikken.`,
     { eks: "En plakat for en festival har 20 navn. 6 av dem er kvinner eller band ledet av kvinner. Avisa skriver: «Bare 30 prosent kvinner på scenen.» Stemmer det?", los: ["6 av 20 navn er 6 : 20 = 0,30 = **30 prosent av navnene**.", "Men et navn kan være én artist eller et band på ti.", "Har de 14 andre navnene fire musikere hver, og de seks er soloartister med band, kan andelen personer på scenen være en helt annen.", "Avisa må skrive «30 prosent av navnene på plakaten». Tallet er riktig, men setningen er feil."] },
+    { eks: "På plakaten til festivalen er 6 navn soloartister, og hver av dem har med tre menn i bandet. De andre 14 navnene er band med fire menn. Hvor stor andel av folkene på scenen er kvinner?", los: ["De seks: 6 kvinner og 6 · 3 = 18 menn.", "De fjorten: 14 · 4 = 56 menn.", "Til sammen 6 + 18 + 56 = 80 personer.", "6 : 80 = 0,075, altså **7,5 prosent av personene**.", "Begge tallene er sanne: 30 prosent av navnene og 7,5 prosent av personene. Den som bare oppgir det ene, bør si hvilket."] },
+`Et tall blir mest interessant når du kan sammenligne det med et eldre. Av studentene i høyere jazzutdanning i Norge er 36 prosent kvinner. For tjue år siden var det 16 prosent. Utviklingen kom ikke av seg selv. Skoler, festivaler og musikere har arbeidet for den. Foreningen **Balansekunst** hjelper festivaler, orkestre og andre med å få til et mer likestilt kulturliv.`,
     { gjor: "Velg noe du kan telle i musikken rundt deg: hvem som har skrevet de ti mest spilte låtene på en liste, hvem som spiller hvilke instrumenter i kulturskolen, eller hvem som har laget sangene i denne boka. Skriv først hva du teller, hvor og når. Tell. Lag et søylediagram og én setning om hva tallet **ikke** kan fortelle.", navn: "Tell selv" },
 `### Hvem fikk lov?
 
@@ -150,11 +156,19 @@ En **algoritme** foreslår nye låter ut fra hva du og andre har hørt på. Den 
 De store tjenestene teller en avspilling først etter **30 sekunder** (2026). Det er én grunn til at mange låter går rett på sak. Hos Spotify må en låt dessuten ha minst 1000 avspillinger på tolv måneder før det blir betalt for innspillingen. Det finnes ingen fast pris per avspilling. Pengene deles.`,
     { sim: "strommepenger", o: { ada: 10, bo: 90, maate: "samlet" }, t: "Et tenkt eksempel. Ada og Bo betaler 100 kroner hver. I én felles pott får X 20 kroner og Y 180, enda Ada bare har hørt på X." },
     { tenk: "Hva får X og Y hvis pengene til hver lytter bare deles på artistene den lytteren har hørt på?", svar: "100 kroner hver. Ada hørte bare på X, så hele Adas hundrelapp går dit. Bos går til Y." },
+    { eks: "«Kvart over» blir spilt på radio og strømmet. En dag kommer det 900 kroner til låta og 600 kroner til innspillingen. Hvem får hva?", los: ["**Låta:** Fem opphavere med 20 prosent hver. 900 : 5 = 180 kroner til hver.", "**Innspillingen:** De fire i bandet spiller på opptaket og har laget det selv. 600 : 4 = 150 kroner til hver.", "Samira, Vetle, Ebba og Malik får 180 + 150 = **330 kroner** hver.", "Runa Strand, som har arvet rettighetene til musikken, får **180 kroner**.", "Hadde bandet hatt et plateselskap, ville en stor del av pengene for innspillingen gått dit. Tallene er funnet på, men delingen er slik den er."] },
 `### Verdens mest sungne rettssak
 
 Hvem som eier en melodi, kan være verdt mye. Søstrene Mildred og Patty Hill laget en sang til barnehagen sin i USA i 1893. Den ble til bursdagssangen. I flere tiår krevde et forlag penger hver gang den ble sunget i film og på tv, og derfor sang folk i filmer ofte noe annet. I 2015 slo en domstol i USA fast at forlaget ikke hadde rett til teksten. I Norge ble sangen fri 1. januar 2017, sytti år etter utløpet av året Patty Hill døde.`,
     sang("happy_birthday", { om: "Endelig kan den stå i en lærebok. Harmoniser den med G, D7 og C, og finn subdominanten: Den kommer på toppen." }),
     { feil: "Jeg fant det på nettet uten navn. Da er det fritt.", rett: "At navnet mangler, betyr bare at noen ikke har skrevet det. Let, spør, og bruk noe annet hvis du ikke finner ut av det." },
+`### Slik finner du ut hvem du skal spørre
+
+1. **Finn hele navnet** på dem som har laget musikken og teksten. Det står ofte i albuminformasjonen eller nederst på notene. En artist er ikke alltid låtskriveren.
+2. **Finn dødsårene.** Er den siste av dem død for mer enn 70 år siden, er låta fri. Sjekk om det du har, er en nyere bearbeidelse. Den kan ha sitt eget vern.
+3. **Finn forlaget eller TONO** hvis låta er vernet. For opptaket er det plateselskapet du skal ha tak i.
+4. **Spør skriftlig.** Si hvem du er, hvilke takter eller sekunder det gjelder, og hvor det skal brukes.
+5. **Ta vare på svaret.** Får du ikke svar, er det et nei.`,
 `### Nye regler på vei
 
 Åndsverkloven ble endret med en ny lov 18. desember 2026. Den gir store plattformer mer ansvar for det brukerne laster opp, og sier tydelig at brukere kan lage parodier. Da denne boka ble skrevet, hadde endringene ikke begynt å gjelde. Sjekk hva som gjelder nå.
@@ -171,6 +185,7 @@ De prøvde. Så lot de det være. Feilen var jo grunnen til at noen begynte å h
     O(1, "Hva er forskjellen på TONO og Gramo?", "TONO krever inn for dem som har skrevet musikken og teksten. Gramo krever inn for dem som spiller på opptaket, og for plateselskapet."),
     O(1, "Hvor lenge er et verk vernet i Norge?", "Hele opphaverens liv og 70 år etter utløpet av dødsåret."),
     O(2, "En komponist døde 3. mars 1960. Når blir verkene fri?", "1. januar 2031 (1960 + 70 = 2030)."),
+    O(3, "Tre personer har skrevet en låt og deler likt. Én av dem spiller også alene på opptaket. Det kommer 600 kroner til låta og 400 til innspillingen. Hva får hver av dem?", "600 : 3 = 200 kroner til hver for låta. Den som spiller, får 400 kroner i tillegg, altså 600 kroner."),
     O(2, "Hvorfor har mange nye låter kort intro?", "Blant annet fordi en avspilling først teller etter 30 sekunder, så det gjelder å holde på lytteren."),
     O(3, "I én felles pott ligger det 300 kr fra tre lyttere. Artist A har 150 av 1000 avspillinger. Hvor mye får A?", "150 : 1000 = 15 prosent. 15 prosent av 300 kr er 45 kr."),
     O(3, "To personer skriver en sang sammen. Den ene dør i 1980, den andre i 2005. Når blir den fri?", "Vernet regnes fra den som levde lengst. 2005 + 70 = 2075, altså fri fra 1. januar 2076."),

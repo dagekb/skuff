@@ -11,7 +11,7 @@ return [
 «Det er jo ikke lokal musikk», sier Birk, som er kommunikasjonsrådgiver. «Det er bare noe som var der.»
 
 «Hvor lenge må noe være der før det er vårt?» spør Samira.`,
-    { tenk: "Hva svarer du Samira? Bruk et eksempel på musikk eller mat som mange regner som norsk, men som har kommet utenfra.", linjer: 3, svar: "For eksempel: Trekkspillet og valsen kom utenfra på 1800-tallet, men regnes nå som en del av norsk dansemusikk. Tid er ikke nok alene. Det avgjørende ser ut til å være at folk tar det i bruk og gir det mening." }
+    { tenk: "Hva svarer du Samira? Bruk et eksempel på musikk eller mat som mange regner som norsk, men som har kommet utenfra.", svar: "For eksempel: Trekkspillet og valsen kom utenfra på 1800-tallet, men regnes nå som en del av norsk dansemusikk. Tid er ikke nok alene. Det avgjørende ser ut til å være at folk tar det i bruk og gir det mening." }
   ],
   del: [
   { navn: "Hvem er «vi»?", ferd: ["mu10-norsk"], antall: [1, 1, 1, 1, 0], inn: [
@@ -41,7 +41,7 @@ Derfor er dette det nyttigste spørsmålet du kan stille til en musikkhistorie: 
 
 **Hun som ble glemt.** Agathe Backer Grøndahl (1847–1907) var konsertpianist i Europa og skrev flere hundre stykker og sanger. Grieg beundret henne. Likevel nevner mange oversikter bare Grieg. Verkene hennes er blitt tatt fram igjen de siste tiårene, fordi noen lette.
 
-**Han som valgte feil side.** Christian Sinding var en av landets mest kjente komponister. Få uker før han døde i 1941, ble han medlem av det norske nazipartiet. Etter krigen ble musikken hans nesten ikke spilt. Fagfolk er fortsatt uenige om hvor mye han forsto, for han var gammel og syk. Musikken er den samme som før. Hva skal vi gjøre med den?
+**Han som valgte feil side.** Christian Sinding var en av landets mest kjente komponister. Omtrent åtte uker før han døde i 1941, ble han medlem av det norske nazipartiet, Nasjonal Samling. Skjemaet hadde andre fylt ut. Etter krigen ble musikken hans nesten ikke spilt. Fagfolk er fortsatt uenige om hvor mye han forsto, for han var 85 år og hadde dårlig helse. Musikken er den samme som før. Hva skal vi gjøre med den?
 
 **Lyden som ble eksport.** På begynnelsen av 1990-tallet lagde noen få unge band i Norge en rå og kald form for metal. **Black metal** er i dag noe av det utlendinger oftest kobler til norsk musikk. Historien har en alvorlig side: Enkelte i miljøet brente kirker, og det ble begått drap. De ble dømt. De aller fleste som spiller og hører på sjangeren i dag, tar avstand fra det. En ærlig musikkhistorie forteller begge deler.`,
     `### «Norsk» fortsetter å endre seg`,
@@ -73,9 +73,9 @@ I dag lages det rock, rap, jazz, pop, elektronika og kunstmusikk på samisk. Noe
     { f: F.bilde("samisk_konsert", { navn: true, anim: false }), t: "En samisk konsert i dag. Hør samiske utøvere selv, med navn på artisten og språket. Boka har verken noter eller lyd til joik, for den hører til hos dem som bruker den." },
     `### Hvorfor den ble stille
 
-På 1600- og 1700-tallet kalte misjonærer og prester joiken for synd og trolldom. Samiske trommer ble samlet inn og brent, eller sendt til museer ute i Europa. Mellom 80 og 90 finnes fortsatt.
+På 1600- og 1700-tallet kalte misjonærer og prester joiken for synd og trolldom. Samiske trommer ble samlet inn og brent, eller sendt til museer ute i Europa. Mellom 70 og 80 av de gamle trommene er kjent i dag.
 
-Fra midten av 1800-tallet førte den norske staten en politikk som kalles **fornorsking**. Samiske og kvenske barn skulle lære norsk og slutte å bruke sitt eget språk. Joik ble mange steder forbudt i kirke og skole. I 2023 la **Sannhets- og forsoningskommisjonen** fram en rapport om hva dette hadde gjort med folk. I november 2024 beklaget Stortinget fornorskingen.
+Fra midten av 1800-tallet førte den norske staten en politikk som kalles **fornorsking**. Samiske og kvenske barn skulle lære norsk og slutte å bruke sitt eget språk. Joik ble mange steder forbudt i kirke og skole. I 2023 la **Sannhets- og forsoningskommisjonen** fram en rapport om hva dette hadde gjort med folk. 12. november 2024 beklaget Stortinget overgrepene mot samer, kvener, norskfinner og skogfinner.
 
 En sang som ingen tør å synge høyt, kan bli borte på to generasjoner. Langs kysten i nord forsvant joiken nesten helt. I innlandet i Finnmark levde den videre.
 
@@ -194,6 +194,12 @@ Uenigheten handler altså ikke om fakta. Alle er enige om hva de tre gruppene gj
 Se hva som skjedde her: Spørsmålet ble ikke mindre av å bli delt opp. Det ble mulig å svare på.`,
 { eks: "Hvor sikre kan vi være? Sorter disse opplysningene om en slått: a) Et opptak fra 1938 i et arkiv. b) Bestemor sier at oldefar laget den. c) Et notehefte fra 1910 kaller den «etter Lars i Lia». d) En video på nettet kaller den «eldgammel vikingslått».", los: ["**a) Sterkest på lyd.** Opptaket viser hvordan den lød i 1938. Det sier ikke hvem som laget den.", "**c) Sterk på vei videre.** «Etter Lars» forteller hvem spelemannen hadde den fra. Det betyr ikke at Lars laget den.", "**b) Verdifull, men usikker.** Familien husker noe ekte. Kanskje spilte oldefar den så ofte at alle trodde det var hans. Undersøk om han kan ha lært den av Lars.", "**d) Svakest.** Ingen kilde, ingen tid, ingen navn. «Eldgammel» er en følelse og ikke en opplysning.", "**Skriv det du kan stå for:** «Slåtten var kjent i 1910, da den ble skrevet ned etter Lars i Lia. Et opptak fra 1938 viser en litt annen utgave. Familien forteller at oldefar laget den, men det har vi ikke funnet andre kilder på.»"] },
     { feil: "«Jeg skriver ikke at det er usikkert, for da virker det som jeg ikke har gjort jobben.»", rett: "Det er omvendt. Den som skriver hva hen ikke vet, og hvorfor, viser at hen har lett. Leseren stoler mer på resten." },
+    `### Et ferdig svar
+Slik kan svaret til festivalkomiteen bli når alle fem stegene er med:`,
+    { f: F.kilde("Ordet «ekte» brukes her om to ting: at noe er gammelt, og at noe er lært av folk som kunne det. Kvederen har det beste argumentet for det første. Tonen er skrevet ned på 1840-tallet, og kveding uten instrumenter ligger nærmest det vi vet om hvordan den lød.\n\nMen teknogruppa har også et godt argument. Folk som førte kvadet videre, endret det underveis. Hadde ingen gjort det, ville det bare vært papir.\n\nJeg mener komiteen bør åpne med kvederen og la teknogruppa følge rett etter. Da hører publikum både hva som er tatt vare på, og hva som er nytt. Får vi vite at gruppa bare har klippet fra et opptak uten å spørre, hadde jeg ombestemt meg.", { slag: "Svar", tittel: "Først gammelt, så nytt", tenkt: true }), t: "Finn de fem stegene i teksten. Hvilken setning gir motparten rett i noe?" },
+    `Svaret er kort, men det går ikke an å bytte ut «Draumkvedet» med en annen sang uten å skrive det om. Det er et godt tegn. Drøftinger som kunne handlet om hva som helst, handler som regel om ingenting.
+
+Prøv det samme på ventemusikken: Er den tradisjon i Lomvær? Hva betyr ordet, hvem har rett i hva, og hva ville fått deg til å skifte mening?`,
   ], oppg: [
     O(1, "Sett i riktig rekkefølge: «Joikuja», Sametinget åpner, «Slåtter» av Grieg, «Ja, vi elsker» synges offentlig, «Vuelie» i «Frost».", "«Ja, vi elsker» (1864), «Slåtter» (1903), «Joikuja» (1968), Sametinget (1989), «Vuelie» i «Frost» (2013)."),
     O(2, "Forklar forskjellen på et arkivopptak og en læremester som kilde til en slått.", "Opptaket viser nøyaktig hvordan det lød én gang, og kan spilles om igjen. Læremesteren kan vise hvorfor, rette deg og vise flere måter å gjøre det på, men er ikke der for alltid."),

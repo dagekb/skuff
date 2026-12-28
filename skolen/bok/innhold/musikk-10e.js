@@ -56,7 +56,7 @@ Vetle skriver opp de åtte første tonene i ventemusikken fra 1998: B – A – 
 «Bafefgag», leser Dawit.
 
 «Kanskje det er et etternavn», sier Vetle. Ingen svarer på det.`,
-    { tenk: "Vetle er på sporet, men leter på feil sted. Les lappen i begynnelsen av kapittel 1 en gang til, og se på notene til ventemusikken. Husk at første tone egentlig var en B. Skriv ned ideene dine.", linjer: 4, svar: "Løsningen står ikke her, men i del 6C. Et hint: Hva betyr ordet «eneren» når en musiker sier det?" }
+    { tenk: "Vetle er på sporet, men leter på feil sted. Les lappen i begynnelsen av kapittel 1 en gang til, og se på notene til ventemusikken. Husk at første tone egentlig var en B. Skriv ned ideene dine.", svar: "Løsningen står ikke her, men i del 6C. Et hint: Hva betyr ordet «eneren» når en musiker sier det?" }
   ], oppg: [
     O(1, "Hva er forskjellen på en sekvens og et ostinat?", "En sekvens flytter motivet opp eller ned. Et ostinat gjentar det uendret."),
     O(2, "Skriv motivet C – D – E – C som en sekvens som begynner ett trinn høyere for hver gang. Lag tre ledd i C-dur.", "C – D – E – C, D – E – F – D, E – F – G – E."),
@@ -122,7 +122,7 @@ De sterkeste gjør mer enn én av delene.
 
 ### Stille kan være sterkest
 
-I 1939 sto **Billie Holiday** på en liten klubb i New York og avsluttet konserten med *Strange Fruit*. Lyset ble slukket, unntatt på ansiktet hennes. Sangen er langsom. Den beskriver et tre i Sørstatene med noe hengende i greinene, og det går opp for deg litt etter litt at det er mennesker som er lynsjet. Hun hevet ikke stemmen. Teksten og melodien var skrevet av en lærer, Abel Meeropol. Plateselskapet hennes ville ikke gi den ut, så hun gjorde det hos et mindre.
+I 1939 sto **Billie Holiday** på en liten klubb i New York og avsluttet konserten med *Strange Fruit*. Lyset ble slukket, unntatt på ansiktet hennes. Sangen er langsom. Den beskriver et tre i Sørstatene med noe hengende i greinene, og det går opp for deg litt etter litt at det er mennesker som er lynsjet. Hun begynner stille og nesten uten pynt, så hvert ord må høres. Teksten og melodien var skrevet av en lærer, Abel Meeropol. Plateselskapet hennes ville ikke gi den ut, så hun gjorde det hos et mindre.
 
 Det er et valg du kan lære av: Når saken er forferdelig nok, trenger ikke musikken å rope. Den kan la lytteren gjøre jobben.
 
@@ -150,7 +150,7 @@ Musikk virker like godt for dem du er uenig med. Sanger har samlet folk om hat o
   ], oppg: [
     O(1, "Hvilke tre ting kan en protestsang gjøre?", "Samle folk, avsløre urett og sørge over noe eller noen."),
     O(2, "Hvorfor egner rop og svar seg godt når mange skal synge uten å ha øvd?", "De som svarer, trenger bare å kunne noen få ord eller gjenta det de nettopp har hørt. Forsangeren viser når det er deres tur."),
-    O(3, "Hva gjorde Billie Holiday i framføringen av «Strange Fruit» som støttet teksten? Nevn to ting.", "For eksempel: Hun sang langsomt og uten å heve stemmen, og lyset var slukket unntatt på ansiktet. Det tvang publikum til å høre etter."),
+    O(3, "Hva gjorde Billie Holiday i framføringen av «Strange Fruit» som støttet teksten? Nevn to ting.", "For eksempel: Hun sang langsomt og nesten uten pynt, og lyset var slukket unntatt på ansiktet. Det tvang publikum til å høre etter."),
     O(4, "Skriv om dette refrenget så det har én tanke og et konkret bilde: «Vi vil ha mindre stress og bedre skole og mer respekt og fred på jorda.»", "For eksempel: «Lyset er på i alle vinduer, / klokka er halv ett.» Nå er temaet bare presset, og lytteren ser det."),
     O(5, "«Artister bør holde seg unna politikk.» Finn det beste argumentet for påstanden og det beste mot. Hvilket ville du selv vektlagt mest hvis det var din egen konsert?", "For: Publikum har kommet for musikken, mange kan føle seg presset, og artister har makt uten å ha mer kunnskap enn andre. Mot: Artister har ytringsfrihet som alle andre, musikk har alltid handlet om samfunnet, og taushet kan også være et standpunkt. Et godt svar begrunner vektleggingen.")
   ] },
