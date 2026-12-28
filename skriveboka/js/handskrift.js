@@ -531,12 +531,21 @@
   // En i uten prikk eller en H uten tverrstrek skal ikke godkjennes (eieren 28. desember 2026). Det som er skrevet, sammenlignes med
   // uferdige utgaver av tegnet: uten én av strekene, og med bare de første. Ligner det mest på en av dem, mangler det en strek.
   var UFERDIG = {}, UFERDIG_KRAV = 0.03;
+  // Halve utgaver av andre vanlige skrivemåter: [nummeret på streken som mangler, det som står der]
+  var HALVE = {
+    K: [[1, "M8 0 L8 100|M56 4 L10 50"], [1, "M8 0 L8 100|M22 42 L60 100"]],
+    k: [[1, "M8 0 L8 100|M42 52 L10 76"], [1, "M8 0 L8 100|M20 70 L46 100"]],
+    N: [[1, "M8 0 L8 100|M8 0 L64 100"]],
+    f: [[1, "M44 4 C30 -4 24 6 24 20 L20 130 C18 148 6 148 0 140"]],
+    "å": [[0, "O28 75 23 25 -80 -440|O34 28 9 9 -90 -450"]]
+  };
   function uferdige(tegn) {
     if (UFERDIG[tegn]) return UFERDIG[tegn];
     var st = TEGN[tegn] ? TEGN[tegn].streker : [], ut = [], sett = {};
     function ny(med, mangler) { var id = med.join(); if (!med.length || sett[id]) return; sett[id] = 1; var s = med.map(function (i) { return st[i]; }), k = beskriv(s); k.tegn = "u" + ut.length; k.mangler = mangler; k.streker = s; ut.push(k); }
     var alle = st.map(function (_, i) { return i; });
     if (st.length > 1) { alle.forEach(function (i) { ny(alle.filter(function (j) { return j !== i; }), i); }); for (var n = st.length - 2; n > 0; n--) ny(alle.slice(0, n), n); }
+    (HALVE[tegn] || []).forEach(function (h) { var s = h[1].split("|").map(bane), k = beskriv(s); k.tegn = "u" + ut.length; k.mangler = h[0]; k.streker = TEGN[tegn].streker.filter(function (_, i) { return i !== h[0]; }); ut.push(k); });
     return UFERDIG[tegn] = ut;
   }
   // En liten strek, prikk eller ring over (eller under) resten av bokstaven. Barn lager gjerne prikken som en kort strek.
@@ -548,13 +557,37 @@
       return under ? r.cy > kropp.y1 - H * 0.02 : r.cy < kropp.y0 + H * 0.2;
     });
   }
+  // Armene på E, F, Æ og 5 telles for seg: barn lager dem gjerne korte, og da ligner en hel E mye på en med bare to.
+  // Høyrekanten av bokstaven måles i 24 høyder. Ryggen er den rette linjen de fleste ligger på, og armene er det som stikker ut.
+  var ARMER = { E: 3, F: 2, "Æ": 3, 5: 1 };
+  function harArmer(s, tegn) {
+    var B = 24, r = ramme(s), H = Math.max(r.h, 20), V0 = [], H0 = [], i, j, q;
+    for (i = 0; i < B; i++) { V0.push(1e9); H0.push(-1e9); }
+    function sett(x, y) { var b = Math.max(0, Math.min(B - 1, Math.floor((y - r.y0) / H * B))); if (x < V0[b]) V0[b] = x; if (x > H0[b]) H0[b] = x; }
+    s.forEach(function (st) { st.forEach(function (p, n) { var a = st[n - 1] || p, ant = Math.ceil(Math.hypot(p[0] - a[0], p[1] - a[1]) / 2) || 1; for (q = 0; q <= ant; q++) sett(a[0] + (p[0] - a[0]) * q / ant, a[1] + (p[1] - a[1]) * q / ant); }); });
+    if (tegn === "5") { for (i = 0; i < B * 0.25; i++) if (H0[i] - V0[i] > H * 0.13) return true; return false; }
+    var best = -1, rygg = null;
+    for (i = 0; i < B; i++) for (j = i + 4; j < B; j++) {
+      if (H0[i] < -1e8 || H0[j] < -1e8) continue; var k = (H0[j] - H0[i]) / (j - i), n = 0; if (Math.abs(k) * B > H * 0.5) continue;
+      for (q = 0; q < B; q++) { var d = H0[q] - H0[i] - k * (q - i); if (Math.abs(d) < H * 0.05) n++; else if (d < 0 && H0[q] > -1e8) n -= 0.5; }
+      if (n > best) { best = n; rygg = function (y) { return this.a + this.k * y; }.bind({ a: H0[i] - k * i, k: k }); }
+    }
+    if (!rygg) return false;
+    var antall = 0, inne = false; for (i = 0; i < B; i++) { var ut = H0[i] - rygg(i) > H * 0.1; if (ut && !inne) antall++; inne = ut; }
+    return antall >= ARMER[tegn];
+  }
   function manglerStrek(s, tegn, dHel, linjer, naboer) {
     if (tegn === "i" || tegn === "j") return harMerke(s, false, naboer) ? null : { strek: 1, av: 0 };
     if (tegn === "!" || tegn === "?") return harMerke(s, true, naboer) ? null : { strek: 1, av: 0 };
     if (tegn === ":") return s.length > 1 ? null : { strek: 1, av: 0 };
-    var u = uferdige(tegn); if (!u.length) return null;
+    var u = uferdige(tegn), krav = UFERDIG_KRAV, sikkert = false; if (!u.length) return null;
+    if (ARMER[tegn]) {
+      if (!harArmer(s, tegn)) { sikkert = true; u = u.filter(function (x) { return x.mangler > 0; }); }
+      else if (tegn === "Æ") { u = u.filter(function (x) { return x.mangler < 2; }); krav = 0.06; } // armene er der, men ryggen eller skråstreken kan mangle
+      else return null;
+    }
     var d = avstander(s, null, linjer, u), best = u.slice().sort(function (a, b) { return d[a.tegn] - d[b.tegn]; })[0];
-    return d[best.tegn] < dHel - UFERDIG_KRAV ? { strek: best.mangler, av: d[best.tegn], mal: best.streker } : null;
+    return sikkert || d[best.tegn] < dHel - krav ? { strek: best.mangler, av: d[best.tegn], mal: best.streker } : null;
   }
   function mangelTekst(c, i) {
     if (c === "i" || c === "j") return "Husk prikken over " + c + "-en!";
@@ -566,6 +599,8 @@
     if (/[øØ]/.test(c) && i === 1) return "Husk den skrå streken!";
     if (c === "Q" && i === 1) return "Husk den lille halen!";
     if (/[T5]/.test(c) && i === 1) return "Husk taket på toppen!";
+    if (c === "E" && i > 0) return "E skal ha tre armer!";
+    if (c === "F" && i > 0) return "F skal ha to armer!";
     return "Nesten ferdig! Det mangler en strek.";
   }
 

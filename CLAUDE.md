@@ -813,7 +813,7 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   bokstaver, og de små kommer i kapittel 4. `F()` i `ovelser.js` velger ut fra `_stor`, som settes når en økt begynner. En voksen kan velge bare store eller bare små (`innst.skrift`: `auto`, `store`, `smaa`),
   og hvor «Fortsett» går (`innst.fra`).
 - Alle strekene må være med (samme dag: «liten i godkjennes uten prikken over»): `vurder()` gir `mangler` når bokstaven er begynt på, men ikke ferdig. Det som er skrevet, blir stående, streken som mangler, blinker
-  svakt, og det teller ikke som feil. Gjelder også setninger og håndskriften i Skolen. Endres dette, må det måles at hele bokstaver fortsatt godkjennes, og at uferdige ikke gjør det.
+  svakt, og det teller ikke som feil. Gjelder også setninger og håndskriften i Skolen. På E, F, Æ og 5 telles armene (`harArmer()`), for med korte armer ligner en hel E for mye på en med to (eieren samme dag). `HALVE` er halve utgaver av andre skrivemåter. Endres dette, må det måles at hele bokstaver fortsatt godkjennes, og at uferdige ikke gjør det.
 - Lagring i localStorage: `skuff-skrivebok-v1` (fremgang og valg, synkes), `skuff-skrivebok-mine-v1` (navn, egne ord og øvingen på dem) og
   `skuff-skrivebok-verk-v1` (tekstene fra Skriv selv). De to siste skal aldri synkes, for siden lover at navn og egne ord bare
   ligger på enheten. Valg som er tall (`vinkel`, `fart`), lagres som tekst fordi synken velger det høyeste tallet.
