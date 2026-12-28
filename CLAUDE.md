@@ -182,6 +182,8 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - `node konto/test.js` prøver alt mot en tom lokal database (se toppen av filen). Lokalt er kontoen av til `skuff-konto-lokal` = `1` i localStorage.
 
 ## Pinkode-mur (hele skuff.no)
+- **Skolen er åpen for alle** (eieren ba om det 28. desember 2026: «100% åpen», men «det må komme tydelig fram at fremdriften som skjer der forblir kun i nettleseren»).
+  Åpne områder står i `AAPNE` i `pinmur.js` og `KO_AAPNE` i `app/konto.php`, som må være like. `PINMUR.kan(omraade)` sier om noen slipper inn på et område.
 - Muren viser innlogging, og pinkoden ligger bak «Bruk pinkode». Eieren kan slå pinkoden av under Innstillinger på `/konto/`. Da må alle ha konto.
 - `/pinmur.js?v=7` lastes rett etter `<meta charset>` på ALLE html-sidene (ikke de rene videresendingene `livsplan/` og `imposter/`,
   ikke `konto/`, og ikke `slektstre/`, som har sin egen lås med to koder, se Slektstre).
@@ -629,6 +631,11 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - Eieren ba om det 23. desember 2026: «Alt dette skolemateriale må legges under ny side som skal hete "Skolen"». `index.html` er forsiden (`css/skolen.css`,
   `js/skolen.js`, tegningen for de yngste i `js/forside.js`): linjalen er trinnvelger, og hvert fag på trinnet er ett kort med øving, lærebok og PDF.
   Norsk er ett kort (lesing og skriving), og på videregående er hvert kurs for seg. `ov/` er øvingsdelen (Stjernereisen) og `bok/` er lærebøkene.
+- **Åpen for alle**, se Pinkode-mur. `js/bruker.js` (`BRUKER`) og `css/bruker.css` gir beskjeden om at fremdriften bare lagres i nettleseren, og skjemaet «Lag bruker» (`KONTO.skjema()` med
+  `ny` og `ord`). Beskjeden skal stå på forsiden, i øvingen, i bokhylla og i innholdet i leseren til man er logget inn. Det man alt har gjort, følger med til den nye brukeren.
+  Den som lager bruker på en åpen side, kommer ikke på ventelisten, og eieren får ikke e-post før de prøver å åpne noe som er låst.
+- Skolen skal ikke lenke til Barnas side (eieren, samme dag). Lenker til andre låste sider (Skriveboka) vises bare når `PINMUR.kan()` sier ja.
+- `node skolen/aapen-test.js` prøver alt dette (se toppen av filen).
 - Forsiden deler `js/app.js` med øvingsdelen: samme fremgang, navn og utseende. Er ingen elev registrert, følger utseendet trinnet man ser på.
   Sidene i `ov/` og `bok/` bruker filene i `skolen/` med `../` foran (`FAGROT`). Filversjonene (`?v=`) skal være like i alle tre: `lag-indeks.js` og `bok/lag-liste.js` retter
   dem ut fra `ov/index.html`.

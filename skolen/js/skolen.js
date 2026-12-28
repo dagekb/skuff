@@ -46,10 +46,11 @@ const LINJ = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
 // Bildene på de store knappene: planet og rakett, bokstabel, og en blyant på skrivelinjer
 const BOKSTABEL = `<svg viewBox="0 0 120 80" aria-hidden="true"><g stroke="#1d1a2f" stroke-width="3" stroke-linejoin="round"><rect x="16" y="56" width="88" height="18" rx="3" fill="#5b4be0"/><rect x="24" y="38" width="80" height="18" rx="3" fill="#d4481f"/><rect x="14" y="20" width="78" height="18" rx="3" fill="#2a7d33"/><path d="M26 56v18M36 38v18M26 20v18" /><path d="M84 38v24l6-6 6 6V38" fill="#ffd23f"/></g></svg>`;
 const SKRIVEARK = `<svg viewBox="0 0 120 80" aria-hidden="true"><rect x="8" y="10" width="104" height="62" rx="8" fill="#fffdf5" stroke="#1d1a2f" stroke-width="3"/><path d="M18 28H102M18 58H102" stroke="#8fc4ff" stroke-width="2.500"/><path d="M18 43H102" stroke="#ffb3b3" stroke-width="2" stroke-dasharray="6 6"/><path d="M28 58c0-14 16-14 16-2v-13 15M58 28v30c0-18 16-16 16-6 0 8-16 8-16-2" fill="none" stroke="#1d5fd6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(88 52) rotate(35)" stroke="#1d1a2f" stroke-width="2.600" stroke-linejoin="round"><path d="M-6 -44H6V-6L0 8L-6 -6Z" fill="#ffd23f"/><path d="M-6 -6H6L0 8Z" fill="#ffe0b8"/><rect x="-6" y="-52" width="12" height="9" rx="2" fill="#ff8fc4"/></g></svg>`;
+// Skriveboka hører ikke til Skolen, så lenken dit vises bare for dem som slipper inn der
 function steder() {
   const lek = STIL === "lek", b = BOKER_.length, l = [["ov/", lek || STIL === "toff" ? "Stjernereisen" : "Øving", lek ? "Lek og lær på planetene" : STIL === "toff" ? "Oppdrag i alle fagene" : "Oppgaver på fem nivåer i alle fag", `<svg viewBox="0 0 120 80" aria-hidden="true"><svg x="4" y="4" width="72" height="72" viewBox="0 0 120 120">${planetSvg(5, { s: 100, vri: false })}</svg><svg x="66" y="0" width="50" height="70">${rakettSvg(S.rakett, { s: 70 })}</svg></svg>`, '<path d="M4 20l1-4L16 5l3 3L8 19zM13 8l3 3"/>'],
     ...(b ? [["bok/", "Lærebøkene", lek ? "Les sammen, og skriv i boka" : "Les her, eller last ned som PDF", BOKSTABEL, '<path d="M12 6c-2-1.500-5-2-8-2v14c3 0 6 .5 8 2 2-1.500 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/>']] : []),
-    ...(lek ? [["/skriveboka/", "Skriveboka", "Skriv bokstaver og ord for hånd", SKRIVEARK, ""]] : [["ov/#fremgang", "Fremgang", "Se hva du kan, og hva du bør øve mer på", "", '<path d="M4 20V4M4 20h16M8 16l4-5 3 3 5-7"/>']])];
+    ...(lek ? !window.PINMUR || !PINMUR.kan || PINMUR.kan("skriveboka") ? [["/skriveboka/", "Skriveboka", "Skriv bokstaver og ord for hånd", SKRIVEARK, ""]] : [] : [["ov/#fremgang", "Fremgang", "Se hva du kan, og hva du bør øve mer på", "", '<path d="M4 20V4M4 20h16M8 16l4-5 3 3 5-7"/>']])];
   return `<nav class="steder" aria-label="Deler av Skolen">${l.map(([h, n, om, bilde, ik]) => `<a href="${h}">${lek ? bilde : LINJ(ik)}<span><b>${n}</b><small>${om}</small></span></a>`).join("")}</nav>`;
 }
 function dagen() {
@@ -74,15 +75,15 @@ function gaard() {
   (gaardLastet || (gaardLastet = ["tegn/folk.js?v=1", "js/forside.js?v=1"].reduce((p, src) => p.then(() => new Promise((ok, nei) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = nei; document.head.append(s); })), Promise.resolve()))).then(() => { if (e.isConnected) e.innerHTML = SKOLEGAARD(mork); }).catch(() => e.remove());
 }
 function tegn() {
-  stil(); const lek = STIL === "lek", h = $("#sk-tilbake"); h.hidden = STIL === "ren"; document.body.dataset.stil = STIL;
+  stil(); const lek = STIL === "lek"; document.body.dataset.stil = STIL;
   const antB = BOKER_.length, tem = FERDIGHETER.length;
   app.innerHTML = `<header class="skh"><div><h1>Skolen</h1><p>${lek ? "Øv, les og skriv i alle fagene." : "Alle fagene fra førskole til VG3. " + (antB ? "Øv på nettet, les i lærebøkene, eller skriv dem ut." : "Få alt forklart steg for steg, og øv til du kan det.")}</p></div>${lek ? `<div id="sk-gaard"></div>` : ""}</header>
-    ${dagen()}${steder()}
+    <div data-lagring="stor" hidden></div>${dagen()}${steder()}
     <section class="velg"><h2 id="velg-t">${elev() ? "Fagene" : "Hvilket trinn går du på?"}</h2>${linjal()}</section>
     <label class="sksok"><span class="skjult">Søk i alle fagene</span><input id="sk-sok" type="search" autocomplete="off" placeholder="Søk i alle fag: ${lek ? "dyr, klokka, rim" : "brøk, celle, klima"} …" value="${escT(sok)}"></label>
     <div id="sk-ut"></div>
     <footer class="skf"><p>Skolen følger læreplanene fra Utdanningsdirektoratet (LK20) og har ${tall(tem)} temaer på fem vanskelighetsgrader${antB > 1 ? `, og ${antB} lærebøker` : ""}.</p><p><a href="ov/#voksen">${STIL === "ren" ? "Innstillinger" : "For voksne: innstillinger og fremgang"}</a></p>${BOKER_.length ? `<p><a href="bok/#nullstill">Start lærebøker på nytt</a></p>` : ""}</footer>`;
-  vis(); if (lek) gaard();
+  BRUKER.tegn(); vis(); if (lek) gaard();
   $("#sk-sok").oninput = e => { sok = e.target.value; vis(); };
 }
 const vis = () => { $("#sk-ut").innerHTML = sok.trim().length > 1 ? treff() : fagdel(); $(".velg").hidden = sok.trim().length > 1; };

@@ -160,7 +160,7 @@ try {
     start_okt(); ko_tabeller();
     db()->exec('CREATE TABLE IF NOT EXISTS sk_lager (bruker_id INT UNSIGNED NOT NULL, app VARCHAR(20) NOT NULL, data MEDIUMTEXT NOT NULL, versjon INT UNSIGNED NOT NULL, endret INT UNSIGNED NOT NULL, PRIMARY KEY (bruker_id, app)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci');
     if (er_post()) {
-        if ($gjor === 'inn' || $gjor === 'ny') { $d = kropp(); [$status, $feil, $b] = $gjor === 'inn' ? ko_prov_inn($d) : ko_ny_bruker($d + ['fodt' => '']); if (!$b) nei($feil, $status); ko_be($b); svar_konto($b); }
+        if ($gjor === 'inn' || $gjor === 'ny') { $d = kropp(); [$status, $feil, $b] = $gjor === 'inn' ? ko_prov_inn($d) : ko_ny_bruker($d + ['fodt' => '']); if (!$b) nei($feil, $status); if (!in_array($d['omraade'] ?? '', KO_AAPNE, true)) ko_be($b); svar_konto($b); }
         if ($gjor === 'ut') { $d = kropp(100); logg_ut(!empty($d['alle'])); json_ut(['ok' => true, 'innlogget' => false, 'kontoer' => kontoer(0, false)]); }
         if ($gjor === 'bytt') bytt();
         if ($gjor === 'fodt') fodt();
