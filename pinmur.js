@@ -47,7 +47,7 @@
   }
   var P = window.PINMUR = { omraade: omraadeFor(location.pathname), omraadeFor: omraadeFor, avgjor: avgjor, aapne: AAPNE, inne: function (s) { return s === "ok" || s === "egen" || s === "aapen"; }, kan: function (o) { return P.inne(avgjor(o)); }, pin: true, boks: null };
   P.svar = avgjor();
-  var kjs = document.createElement("script"); kjs.src = "/konto.js?v=8"; kjs.async = true; kjs.onerror = function () { if (mur) visPin(); };
+  var kjs = document.createElement("script"); kjs.src = "/konto.js?v=9"; kjs.async = true; kjs.onerror = function () { if (mur) visPin(); };
   document.head.appendChild(kjs);
   if (P.svar === "ok" || P.svar === "aapen") return;
   if (P.svar === "egen") { rot.classList.add("pin-egen"); return; }   // siden kan skjule lenker til det som fortsatt er låst

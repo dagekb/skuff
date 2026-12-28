@@ -633,6 +633,17 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - All tekst fra bruker eller lagring escapes. Nye tekster til barnet: korte, enkle ord og alltid en «les høyt»-knapp. `/spill/?fra=barn` gjør at
   Spill fører tilbake hit.
 
+## Barnas kokebok (skuff.no/oppskrifter/)
+- Eieren ba om den 28. desember 2026: «oppskriftsside med oppskrifter for barn», med vanskelighetsgrad og innkjøpsliste, frokoster, middager og desserter, og «så fine illustrasjoner som mulig». 32 oppskrifter
+  (10, 12 og 10) med eget bilde til hvert av de 202 stegene. Lenkes fra forsiden og fra Barnas side (`?fra=barn` gir «← Barnas side» så lenge fanen er åpen).
+- `js/oppskrifter.js` er innholdet (formatet er forklart øverst), `js/varer.js` varene med avdeling, allergener og pakkestørrelse, `js/app.js` sidene. Adresser: `#<oppskrift>`, `#<oppskrift>/lag/<steg>`
+  (kokkemodus, 0 er «Før du begynner») og `#liste`. `{3|dl}` i et steg er en mengde som følger antallet man lager til.
+- Bildene i `bilder/` lages av `node oppskrifter/lag/lag.js [oppskrift …]` (`--varer` for de små bildene, `forside` for toppen, `--ark <fil>` gir ett oversiktsbilde uten å lagre) og skal ikke redigeres for hånd. Tegningene bruker maten og redskapene i
+  `skolen/tegn/mat.js` og `kjokken.js`: `lag/scener.js` er bordene, `lag/retter.js` rettene som bare finnes her, og `lag/steg.js` stegene. Siden laster aldri `lag/`. Endres et bilde, må `?v=` i `bilde()` i `app.js` økes.
+- Kjør `node oppskrifter/lag/test.js` etter endringer: varer, enheter, bilder som mangler, klokke på alt som har minutter, og «En voksen hjelper» (`v: 1`) på alt med varme eller skarp kniv. Uten `v` ligger det en bordkniv på fjøla.
+- Samme regler for mat som i Mat og helse på Skolen: ikke noe om vekt, kalorier eller slanking, ingen merkevarer, og rådene om trygg mat følger Mattilsynet.
+- Innkjøpslisten legger sammen samme vare fra flere retter og runder opp til hele. Alt ligger i localStorage `skuff-oppskrifter-v1` og lagres på brukeren av `konto.js` (`SPILL`). Tidtakerne ligger i sessionStorage og ringer bare mens siden er åpen.
+
 ## Skolen (skuff.no/skolen/)
 - Eieren ba om det 23. desember 2026: «Alt dette skolemateriale må legges under ny side som skal hete "Skolen"». `index.html` er forsiden (`css/skolen.css`,
   `js/skolen.js`, tegningen for de yngste i `js/forside.js`): linjalen er trinnvelger, og hvert fag på trinnet er ett kort med øving, lærebok og PDF.

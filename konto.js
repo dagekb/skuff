@@ -20,7 +20,7 @@ window.KONTO = (() => {
   const PAA = EGEN || hent("skuff-konto-lokal") === "1";   // lokalt må tjenesten kjøre på port 8099, og bryteren være satt
   const ROT = EGEN ? "https://onskeliste.skuff.no" : "http://" + location.hostname + ":8099", API = ROT + "/brukerkonto.php", LAGER = ROT + "/lager.php?app=spill";
   const MUR = window.PINMUR || null, OMR = MUR ? MUR.omraade : location.pathname.split("/")[1] || "";
-  const NAVN = { spill: "Spill", voksenspill: "Spill 18+", barn: "Barnas side", skolen: "Skolen", skriveboka: "Skriveboka", tegnebrettet: "Tegnebrettet", pianoboka: "Pianoboka", gitarboka: "Gitarboka", floyteboka: "Fløyteboka",
+  const NAVN = { spill: "Spill", voksenspill: "Spill 18+", barn: "Barnas side", skolen: "Skolen", skriveboka: "Skriveboka", tegnebrettet: "Tegnebrettet", oppskrifter: "Barnas kokebok", pianoboka: "Pianoboka", gitarboka: "Gitarboka", floyteboka: "Fløyteboka",
     bokstaver: "Bokstaver", tilbud: "Tilbud", kino: "Kino og teater", livsplanleggeren: "Livsplanleggeren", matplan: "Matplan", pengeplan: "Pengeplan", huset: "Huset", slektstre: "Slektstre", trading: "Trading" };
   const el = (tagg, klasse, tekst) => { const e = document.createElement(tagg); if (klasse) e.className = klasse; if (tekst != null) e.textContent = tekst; return e; };
 
@@ -148,7 +148,7 @@ window.KONTO = (() => {
   }
 
   /* ---------- spillene lagres på brukeren ---------- */
-  const SPILL = /^(skuff-(sjakk-v1|sjakk-rom|mine-v1|mine-rom|fjell-v1|puslespill-paagar|skrivebok-mine-v1|skrivebok-verk-v1|boker-v1|tegnebrettet)|spill-meg|imp-(brukt|poeng|set)|(hva|panto|reak|sou|skatt|dans|gruppe|par)-set|(gruppe|par)-egne|tilbud-(handleliste|kjeder|slag|sorter)|kino-(alder|barn|sted|visning)|(kjent|mest|sou|v)-spillere|mest-poeng|panto-lag|v-(bombe|konge|sod|18|krydret)|tegnebrett-(innst|leksjoner|dagens|emne|nivaa)|sr-stil|skolen-trinn|huset-(innst|kval)|slekt-bok-\w+|skuff-bok-[a-z0-9-]+)$/;
+  const SPILL = /^(skuff-(sjakk-v1|sjakk-rom|mine-v1|mine-rom|fjell-v1|puslespill-paagar|skrivebok-mine-v1|skrivebok-verk-v1|boker-v1|oppskrifter-v1|tegnebrettet)|spill-meg|imp-(brukt|poeng|set)|(hva|panto|reak|sou|skatt|dans|gruppe|par)-set|(gruppe|par)-egne|tilbud-(handleliste|kjeder|slag|sorter)|kino-(alder|barn|sted|visning)|(kjent|mest|sou|v)-spillere|mest-poeng|panto-lag|v-(bombe|konge|sod|18|krydret)|tegnebrett-(innst|leksjoner|dagens|emne|nivaa)|sr-stil|skolen-trinn|huset-(innst|kval)|slekt-bok-\w+|skuff-bok-[a-z0-9-]+)$/;
   const BARN = ["skuff-skatt-v1", "skuff-stjernereisen-v1", "skuff-skrivebok-v1", "skuff-pianobok-v1", "skuff-gitarbok-v1", "skuff-floytebok-v1", "skuff-mindag-v1", "skuff-puslespill-v1", "skuff-flagg-v1", "skuff-matte-v1"]; // flettes av barn/synk.js
   // Lærebøkene leser lageret på nytt for hver endring, så det andre enheter har skrevet, kan legges inn også mens noen leser
   const LEVENDE = /^skuff-(bok-[a-z0-9-]+|boker-v1)$/, meld = l => l.length && document.dispatchEvent(new CustomEvent("konto-hentet", { detail: l }));

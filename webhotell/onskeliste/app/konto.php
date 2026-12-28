@@ -9,7 +9,7 @@ declare(strict_types=1);
 defined('OL') or exit;
 
 // Områdene man kan gi tilgang til. Nøkkelen er mappen på skuff.no, og «voksenspill» er /spill/18-pluss/.
-const KO_OMRAADER = ['spill', 'voksenspill', 'barn', 'skolen', 'skriveboka', 'tegnebrettet', 'pianoboka', 'gitarboka', 'floyteboka', 'bokstaver',
+const KO_OMRAADER = ['spill', 'voksenspill', 'barn', 'skolen', 'skriveboka', 'tegnebrettet', 'oppskrifter', 'pianoboka', 'gitarboka', 'floyteboka', 'bokstaver',
     'tilbud', 'kino', 'livsplanleggeren', 'matplan', 'pengeplan', 'huset', 'slektstre', 'trading'];
 // Åpne for alle, også uten konto. Må være lik AAPNE i pinmur.js. Den som lager konto her, vil bare lagre det de gjør: eieren får ikke
 // e-post, og de kommer ikke på ventelisten før de åpner en side som er låst (da spør konto.js for dem).

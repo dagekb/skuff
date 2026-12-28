@@ -3,7 +3,7 @@
 (() => {
   "use strict";
   const { el, knapp, kall, NAVN, API, AAPNE } = KONTO, LUKKEDE = Object.keys(NAVN).filter(o => !AAPNE.includes(o)) /* de åpne trenger man ikke tilgang til */, $ = id => document.getElementById(id), felt = $("innhold"), KN = "kn";
-  const BARN = ["spill", "barn", "skolen", "skriveboka", "tegnebrettet", "pianoboka", "gitarboka", "floyteboka", "bokstaver"], FAMILIE = [...BARN, "tilbud", "kino", "livsplanleggeren", "matplan", "huset", "slektstre"];
+  const BARN = ["spill", "barn", "skolen", "skriveboka", "tegnebrettet", "oppskrifter", "pianoboka", "gitarboka", "floyteboka", "bokstaver"], FAMILIE = [...BARN, "tilbud", "kino", "livsplanleggeren", "matplan", "huset", "slektstre"];
   const STATUS = { ny: "Ikke spurt", venter: "Venter", aktiv: "Har tilgang", sperret: "Stengt ute" };
   let meg = null, fane = "", nr = 0, skjult = [];
   const under18 = d => { if (!d) return false; const [a, m, dag] = d.split("-").map(Number), n = new Date(), i = new Date(a + 18, m - 1, dag); return i > n; }, fodtdato = d => new Date(d + "T12:00").toLocaleDateString("nb-NO", { day: "numeric", month: "long", year: "numeric" });
