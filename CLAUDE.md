@@ -885,7 +885,10 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - Hånda (`TEGN.hand` i `tegn.js`, eieren ba om en langt bedre 22. desember 2026) er i hudfarge med negler, blått erme for høyre og brunt for
   venstre. Den regnes ut av de fem fingertuppene, så den virker i alle grep. Håndflaten har fast størrelse, og fingeren som spiller, blir gul.
   Tegn omrisset for alle delene først og fargen etterpå, ellers kommer det streker mellom fingrene og hånda.
-- Lytting: enkelttoner og to toner høres godt, akkorder bare omtrent. Bare tonenavnet sjekkes, ikke oktaven. «Jeg spilte det på ekte piano»
+- Lytting (skrevet på nytt 28. desember 2026: eieren måtte prøve fire–fem ganger, og den hørte som oftest C): `lytt.js` ser bare på det som er nytt i lyden ved hvert anslag, og har ingen faste lydgrenser, for iPad-mikrofonen
+  er svak. Ikke gå tilbake til å lete etter én grunntone i hele lyden: C, E og G som klinger sammen, blir da en C. Prøv endringer med `node pianoboka/lytt-test.js` (pianolyd regnet ut, ikke et ekte piano).
+- Lyd på iPad: Safari slår bare på lyden når fingeren slippes (`PIANO.vekk()`), og `navigator.audioSession` må være `playback`, ellers er pianoet stumt når stillebryteren er på (`PIANO.okt()`).
+- Bare tonenavnet sjekkes, ikke oktaven. «Jeg spilte det på ekte piano»
   finnes alltid. Lyden lagres eller sendes aldri.
 - Lagring i localStorage `skuff-pianobok-v1`: `p[id]` stjerner, `med`, `prem` og `dipl` per kapittel, `sanger`, `rekord`, `tid[dato][enhet]`
   sekunder øvd, `egne` melodier, `innst`. `md`, `rw` og `dd` er fra den gamle siden og leses fortsatt. Tall skal bare øke;

@@ -237,7 +237,7 @@ const APP = (() => {
   const api = { get S() { return S; }, endre, modal, beskjed, konfetti, ctx, ramme, stor, esc, rute, barnetsKap, iso };
   addEventListener("hashchange", rute);
   // Første trykk på siden vekker lyden (iPad krever det)
-  addEventListener("pointerdown", () => PIANO.start(), { capture: true, passive: true });
+  ["pointerdown", "pointerup", "touchend", "click"].forEach(h => addEventListener(h, h === "pointerdown" ? () => PIANO.start() : () => PIANO.vekk(), { capture: true, passive: true }));
   skriv(); rute(); mynter();
   // Nye tall fra en annen enhet: tegn forsiden på nytt, men avbryt aldri en leksjon.
   window.SYNK_NYTT = n => { if (!n.includes(NOKKEL)) return; S = les(); skriv(); const d = location.hash.slice(1).split("/")[0]; if (["", "kart", "album", "sanger"].includes(d) && ov.hidden) rute(); };
