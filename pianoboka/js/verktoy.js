@@ -35,14 +35,14 @@ const VERKTOY = (() => {
     boks.onclick = e => { const k = e.target.closest("button"); if (!k) return; if (k.dataset.n) n = k.dataset.n; else if (k.dataset.s) s = +k.dataset.s; else { PIANO.start(); kjor({ type: "les", noekkel: n, toner: N[n][1], sek: s, navn: n + s, si: "Trykk «Start», og finn så mange noter du kan.", vis: { bokstaver: false } }); return; } tegn(); }; tegn();
   }
 
-  /* ---------- Lær siden pianoet ditt: hver tone spilles tre ganger, og LYTT merker seg klangen ---------- */
+  /* ---------- Lær siden pianoet ditt: hver tone spilles fem ganger, fra svakt til hardt (barn spiller med svært ulik styrke), og LYTT merker seg klangen i hvert anslag ---------- */
   function laer(el, app) {
-    const TONER = { h: [60, 62, 64, 65, 67, 69, 71, 72], v: [48, 50, 52, 53, 55, 57, 59] }, GANGER = 3; let l = TONER.h, i = -1, k = null, dod = false, vent = 0;
+    const TONER = { h: [60, 62, 64, 65, 67, 69, 71, 72], v: [48, 50, 52, 53, 55, 57, 59] }, STYRKE = ["svakt", "svakt", "vanlig", "vanlig", "hardt"], GANGER = STYRKE.length; let l = TONER.h, i = -1, k = null, dod = false, vent = 0;
     const kan = () => new Set(Object.keys(LYTT.laert()).filter(m => LYTT.laert()[m].n >= 1).map(m => m % 12)), hvite = () => [0, 2, 4, 5, 7, 9, 11].filter(x => kan().has(x));
     const stopp = () => { clearTimeout(vent); LYTT.laer(null); LYTT.av(); };
     function start(tekst = "") {
       stopp(); i = -1; k = null; const n = hvite();
-      el.innerHTML = `<div class="kort laerkort"><h2>Lær siden pianoet ditt</h2><p>Hvert piano og hvert rom har sin egen klang. Spill hver tone tre ganger på det ekte pianoet, så merker siden seg hvordan akkurat dine tangenter høres ut.</p><p>Sett enheten der den pleier å stå, og prøv å ha det stille rundt deg. Det tar omtrent ett minutt.</p>${tekst}
+      el.innerHTML = `<div class="kort laerkort"><h2>Lær siden pianoet ditt</h2><p>Hvert piano og hvert rom har sin egen klang. Spill hver tone fem ganger på det ekte pianoet: først svakt, så vanlig og til slutt hardt. Da merker siden seg hvordan akkurat dine tangenter høres ut, også når styrken varierer.</p><p>Sett enheten der den pleier å stå, og prøv å ha det stille rundt deg. Det tar omtrent to minutter.</p>${tekst}
         <p class="laerstatus">${n.length ? `Siden kjenner nå: ${n.map(x => `<b style="--c:${MUSIKK.farge(60 + x)}">${esc(MUSIKK.vis(60 + x))}</b>`).join(" ")}` : "Siden har ikke lært noen toner ennå."}</p>
         <div class="laerrad"><button type="button" class="big" data-k="h">${n.length ? "Lær tonene på nytt" : "Start"}</button><button type="button" class="big alt" data-k="v">Dype toner (bjørnen)</button>${n.length ? '<button type="button" class="big alt" data-k="glem">Glem alt</button>' : ""}</div><p class="liten">Det siden lærer, ligger bare på denne enheten. Lyden lagres ikke. Siden lærer også litt av hver tone den hører i øvelsene.</p></div>`;
     }
@@ -53,8 +53,8 @@ const VERKTOY = (() => {
     }
     function vis() {
       if (i >= l.length) { stopp(); app.konfetti(); PIANO.fanfare(); start('<p class="laerbra">Ferdig! Nå kjenner siden pianoet ditt bedre.</p>'); return; }
-      const m = l[i], p = n => { el.querySelector(".laerprikk").innerHTML = Array.from({ length: GANGER }, (_, x) => `<i class="${x < n ? "paa" : ""}"></i>`).join(""); el.querySelector(".laerprikk").setAttribute("aria-label", `${n} av ${GANGER}`); };
-      el.querySelector(".laertone").innerHTML = `<b style="--c:${MUSIKK.farge(m)}">${esc(MUSIKK.vis(m))}</b>`; el.querySelector(".laertekst").textContent = "Tre ganger, og slipp tangenten mellom hver gang."; p(0); k.rens(); k.merk(m, "want"); k.folg([m]);
+      const m = l[i], p = n => { el.querySelector(".laerprikk").innerHTML = Array.from({ length: GANGER }, (_, x) => `<i class="${STYRKE[x]}${x < n ? " paa" : x === n ? " naa" : ""}"></i>`).join(""); el.querySelector(".laerprikk").setAttribute("aria-label", `${n} av ${GANGER}`); if (n < GANGER) el.querySelector(".laertekst").innerHTML = `Spill <b>${STYRKE[n]}</b>, og slipp tangenten etterpå`; };
+      el.querySelector(".laertone").innerHTML = `<b style="--c:${MUSIKK.farge(m)}">${esc(MUSIKK.vis(m))}</b>`; p(0); k.rens(); k.merk(m, "want"); k.folg([m]);
       LYTT.laer(m, n => { p(n); k.blink(m); if (n >= GANGER) { LYTT.laer(null); el.querySelector(".laertekst").textContent = "Flott, den kan jeg nå!"; clearTimeout(vent); vent = setTimeout(() => { if (!dod && i >= 0) { i++; vis(); } }, 900); } });
     }
     el.onclick = e => {

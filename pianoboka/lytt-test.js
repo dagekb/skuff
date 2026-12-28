@@ -1,4 +1,4 @@
-// Prøver lyttingen i Pianoboka: node pianoboka/lytt-test.js [antall serier] [riktig|gjenta|gal|annet|akkord|stemme|synger]. Trenger ingenting annet enn Node.
+// Prøver lyttingen i Pianoboka: node pianoboka/lytt-test.js [antall serier] [riktig|gjenta|gal|annet|akkord|stemme|synger|barn|laer]. Trenger ingenting annet enn Node.
 // Pianolyden regnes ut her, med svak mikrofon, støy, etterklang og ustemt piano. Det er ikke det samme som et ekte piano på en ekte iPad, men det finner de store feilene.
 const fs = require('fs'), vm = require('vm'), path = require('path');
 // Pianolyd regnet ut: uharmoniske overtoner, to strenger som svever, anslagsdunk, demper, rom, støy, svak mikrofon uten bass
@@ -21,7 +21,7 @@ const BUF = 32768, takt = SR / 60; // siden spør 60 ganger i sekundet
 function hor(y, venter, vedTone) { const H = c.L._horer(SR), alt = new Float32Array(y.length + BUF); alt.set(y, BUF); for (let e = 8192; e <= y.length; e += takt) { const s = Math.round(e), b = alt.subarray(s, s + BUF), t = s / SR; for (const h of H.se(b, s, m => venter(t).some(x => (x - m) % 12 === 0), venter(t))) vedTone(h.m, t, H, b, s); } }
 const like = (a, b) => (a - b) % 12 === 0, pst = (a, b) => Math.round(100 * a / b);
 let feil = 0; const krav = (navn, tekst, ok) => { console.log((ok ? '  ok   ' : '  FEIL ') + navn.padEnd(30) + tekst); if (!ok) feil++; };
-const antall = +process.argv[2] || 6, del = process.argv[3]; // bare en del: riktig, gjenta, gal, annet, akkord, stemme eller synger
+const antall = +process.argv[2] || 6, del = process.argv[3]; // bare en del: riktig, gjenta, gal, annet, akkord, stemme, synger, barn eller laer
 if (!del || del === 'riktig') { console.log('Riktig tone spilles');
 for (const [navn, o] of Object.entries(FORHOLD)) {
   let r = 0, gale = 0, n = 0; const ms = [];
@@ -86,5 +86,19 @@ if (!del || del === 'synger') { console.log('Barnet synger med mens det spilles 
 for (const [navn, hva, db, krav_] of [['bare piano', 'uten', 0, r => r >= .98], ['synger svakt', 'med', -8, r => r >= .96], ['synger nesten like høyt', 'med', -2, r => r >= .95], ['synger høyere enn pianoet', 'med', 3, r => r >= .9], ['synger en annen tone', 'annen', -2, r => r >= .93], ['synger uten å spille', 'bare', -2, r => r <= .15], ['synger riktig, spiller galt', 'gal', -2, r => r <= .1]]) { let r = 0, n = 0;
   for (let k = 0; k < Math.max(2, antall >> 1); k++) { const { y, spor } = sang(k, { db, hva }), tatt = new Set(), nr = t => { let i = 0; while (i + 1 < spor.length && spor[i + 1].t - .12 <= t) i++; return i; }; n += spor.length; let i = 0; y.fill(0, 0, 1); hor(y, t => { const q = nr(t - .13); if (q > i) i = q; return t < .6 || tatt.has(i) ? [] : [spor[i].m]; }, m => { if (like(m, spor[i].m) && !tatt.has(i)) { tatt.add(i); r++; } }); }
   krav(navn, `${pst(r, n)} % av ${n} toner godtatt`, krav_(r / n)); }
+}
+if (!del || del === 'barn') { console.log('Et barn spiller: hvert anslag har helt ulik styrke (1 til 24), og halvparten er samme tangent som sist. De som er mye svakere enn anslaget før, drukner av og til i klangen fra det');
+for (const [navn, db, min, minst] of [['bare piano', null, .98, .7], ['synger like høyt', 0, .97, .65]]) { const R = { nytt: [0, 0], 'samme tangent': [0, 0], 'samme, mye svakere': [0, 0] };
+  for (let k = 0; k < Math.max(3, antall); k++) { fro = k * 104729 + 5; const oo = { ...G, rom: 1.4, niva: .05, stoy: .0005, stemt: (k % 5 - 2) * 6 }, spor = []; let t = 1, m = 60;
+    for (let i = 0; i < 30; i++) { if (!i || rnd() > .5) m = T[1][Math.floor(rnd() * 8)]; const dt = .4 + rnd() * .4; spor.push({ m, t, dt, s: .05 * 24 ** rnd() }); t += dt; }
+    const x = new Float32Array(Math.ceil((t + .8) * SR)); for (const q of spor) tone(x, q.m, q.t, q.dt * (.7 + rnd() * .25), q.s, oo); if (db !== null) for (const q of spor) stemme(x, q.m, q.t + (rnd() - .5) * .2, q.dt * .85, .06 * 10 ** (db / 20));
+    spor.forEach((q, i) => { const f = spor[i - 1]; q.k = !f || f.m !== q.m ? 'nytt' : q.s > f.s * .35 ? 'samme tangent' : 'samme, mye svakere'; R[q.k][1]++; });
+    const tatt = new Set(); let i = 0; hor(mik(x, oo), t => { while (i + 1 < spor.length && spor[i + 1].t - .12 <= t - .13) i++; return t < .6 || tatt.has(i) ? [] : [spor[i].m]; }, m => { if (like(m, spor[i].m) && !tatt.has(i)) { tatt.add(i); R[spor[i].k][0]++; } }); }
+  const alt = Object.values(R).reduce((a, r) => [a[0] + r[0], a[1] + r[1]], [0, 0]), sv = R['samme, mye svakere']; krav(navn, Object.entries(R).map(([k, r]) => `${k} ${pst(...r)} % av ${r[1]}`).join(', '), alt[0] / alt[1] >= min - .03 && sv[0] / sv[1] >= minst); }
+}
+if (!del || del === 'laer') { console.log('Lær siden pianoet ditt: hver tone fem ganger, fra svakt til hardt, på pianoer som er stemt feil');
+for (const skjev of [-25, 0, 18, 30]) { const L = {}; let hort = 0, verst = 0; const TON = [48, 55, 60, 64, 69, 72];
+  for (const m of TON) { fro = m * 31 + skjev + 40; const x = new Float32Array(SR * 6), oo = { ...G, rom: 1.4, niva: .05, stoy: .0005, stemt: skjev }; [.08, .12, .4, .5, 1.1].forEach((s, i) => tone(x, m, 1 + i * .9, .6, s, oo)); const y = mik(x, oo), H = c.L._horer(SR, L), alt = new Float32Array(y.length + BUF); alt.set(y, BUF); H.laer(m); for (let e = 8192; e <= y.length; e += takt) { const s = Math.round(e); hort += H.se(alt.subarray(s, s + BUF), s, () => true, []).length; } const q = L[m]; verst = Math.max(verst, q && q.c !== undefined ? Math.abs(q.c - skjev) : 99); }
+  krav(`${skjev} hundredeler`, `${hort} av ${TON.length * 5} anslag hørt, stemmingen målt innenfor ${verst.toFixed(1)}`, hort === TON.length * 5 && verst <= 6); }
 }
 console.log(feil ? `${feil} feil` : 'Alt i orden'); process.exitCode = feil ? 1 : 0;

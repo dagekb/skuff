@@ -2,7 +2,8 @@
 #   pip install numpy scipy torch, og programmet espeak-ng til snakket
 #   python tale.py                    norsk datastemme til tale/
 #   python lyder.py <nr> <sekunder>   korte lydbiter regnet ut her (pianoer, rom, mikrofoner, sang, snakk, dunk) til data/. Med «v» til slutt: bare vanskelige, der
-#                                     tonen klinger fortsatt og en stemme begynner på samme tone
+#                                     tonen klinger fortsatt og en stemme begynner på samme tone. Med «igjen» til slutt: samme tangent to ganger på rad, der den
+#                                     andre ofte er mye svakere (slik barn spiller)
 #   python tren.py <sekunder> <navn>  trener på alt i data/ og skriver <navn>.json, som limes inn i js/slagnett.js (tren.py --js)
 # Hvert eksempel: 4 kanaler x 10 deltoner x 21 vinduer (44 ms, hvert 8. ms, fra 64 ms før til 96 ms etter). Svaret er om akkurat den tangenten ble slått an da.
 # Ingen lydopptak er brukt. Endres vinduene, deltonene eller formen på nettet, må lagSlag() i js/lytt.js endres likt.
@@ -87,11 +88,14 @@ def scene(r):
     # toner før: klinger fortsatt, ofte den samme tonen
     for _ in range(r.choice([0,1,2,3],p=[.25,.4,.25,.1])):
         a=t0-r.uniform(.13,.6); m=m0 if r.random()<.35 else m0+int(r.choice([-7,-5,-4,-3,-2,-1,1,2,3,4,5,7,12,-12])); sl.append((m,a,10**r.uniform(-1.1,0),r.uniform(.1,1.2) if r.random()<.75 else 9))
-    vrien=VRIEN and r.random()<.6
-    if vrien: sl=[q for q in sl if q[0]!=m0]; sl+=[(m0,t0-r.uniform(.17,.6),10**r.uniform(-1.1,0),9 if r.random()<.6 else r.uniform(.2,.7))] if r.random()<.75 else []
-    hoved=(not vrien) and r.random()<.78
+    igjen=IGJEN and r.random()<.8; svak=None
+    if igjen: # samme tangent to ganger på rad, som når et barn spiller: den andre er ofte mye svakere. Tangenten slippes som regel før den slås an igjen
+        d=r.uniform(.17,.6); f=10**r.uniform(-.7,0); sl=[q for q in sl if q[0]!=m0][:1]+[(m0,t0-d,f,d-r.uniform(.01,.16) if r.random()<.75 else 9)]; svak=max(.012,f*10**-r.uniform(.1,1.35))
+    vrien=(IGJEN and r.random()<(.4 if igjen else .6)) or (VRIEN and r.random()<.6)
+    if vrien and not igjen: sl=[q for q in sl if q[0]!=m0]; sl+=[(m0,t0-r.uniform(.17,.6),10**r.uniform(-1.1,0),9 if r.random()<.6 else r.uniform(.2,.7))] if r.random()<.75 else []
+    hoved=(not vrien) and (igjen or r.random()<.78)
     if hoved:
-        sl.append((m0,t0,10**r.uniform(-1.1,0),r.uniform(.1,.6) if r.random()<.8 else 9))
+        sl.append((m0,t0,svak or 10**r.uniform(-1.4,.1),r.uniform(.1,.6) if r.random()<.8 else 9))
         if r.random()<.22:
             for _ in range(r.integers(1,3)): sl.append((m0+int(r.choice([-24,-20,-17,-15,-12,-8,-5,-4,-3,3,4,5,7,8,9])),t0+r.normal(0,.012),10**r.uniform(-1,0),9))
     y=np.zeros(LEN)
@@ -128,7 +132,7 @@ def scene(r):
         for _ in range(8 if vrien else 3): legg(m0,t0+r.uniform(-.15,.25))
     for m,a,b in vn[-3:]: legg(int(round(m)),a+r.uniform(-.03,.1)); legg(int(round(m)),a+r.uniform(0,.05))
     legg(int(r.integers(55,80)),r.uniform(.45,.85)); return X,Y,M,K
-VRIEN=len(sys.argv)>3
+VRIEN=len(sys.argv)>3 and sys.argv[3]!='igjen'; IGJEN=len(sys.argv)>3 and sys.argv[3]=='igjen'
 if __name__=='__main__':
     nr,sek=int(sys.argv[1]),float(sys.argv[2]); r=np.random.default_rng(1000+nr); X=[];Y=[];M=[];K=[];t=time.time();n=0
     while time.time()-t<sek:
