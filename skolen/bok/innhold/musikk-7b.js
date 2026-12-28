@@ -27,7 +27,7 @@ Når vi deler musikkhistorien i Europa inn i perioder, gjør vi det for å holde
 
 I kirkene sang munker og nonner **gregoriansk sang**: én melodi, ingen akkorder, ingen fast puls. Rundt år 1000 begynte de å skrive notene på linjer. Det var en stor oppfinnelse. Nå kunne en sang reise uten at noen måtte synge den for deg.
 
-Abbedissen **Hildegard av Bingen** (1098–1179) skrev 77 sanger som fortsatt blir sunget. Utenfor kirken fantes det spillemenn med fløyte, fele, harpe og sekkepipe, og folk danset i ring til lange fortellinger, **ballader**.
+Abbedissen **Hildegard av Bingen** (1098–1179) skrev 77 sanger som fortsatt blir sunget. Utenfor kirken fantes det spillemenn med fløyte, fele, harpe og sekkepipe, og folk danset trolig i ring til lange fortellinger, **ballader**.
 
 ### Renessansen, ca. 1430–1600
 
@@ -100,7 +100,7 @@ For arven har også en vond side. Mye av den musikken vi hører mest i dag, bygg
 «I opera synger de også når de ber om saltet», sier Gudveig.
 
 Alle tre formene forteller historier på en scene med musikk. De er bare vokst fram på hvert sitt sted.`,
-    { tab: [["", "Opera", "Ballett", "Musikal"], ["Forteller med", "sang nesten hele veien", "dans, uten ord", "sang, dans og snakk"], ["Begynte", "i Italia rundt 1600", "ved hoffet i Italia og Frankrike", "i USA og England rundt 1900"], ["Lyden", "store stemmer uten mikrofon", "orkester", "band eller orkester, mikrofoner"], ["Kjent eksempel", "«Carmen» (1875)", "«Svanesjøen» (1877)", "«West Side Story» (1957)"]] },
+    { tab: [["", "Opera", "Ballett", "Musikal"], ["Forteller med", "sang nesten hele veien", "dans, uten ord", "sang, dans og snakk"], ["Begynte", "i Italia rundt 1600", "ved hoffet i Italia og Frankrike", "i USA og England fra slutten av 1800-tallet"], ["Lyden", "store stemmer uten mikrofon", "orkester", "band eller orkester, mikrofoner"], ["Kjent eksempel", "«Carmen» (1875)", "«Svanesjøen» (1877)", "«West Side Story» (1957)"]] },
     `I alle tre har musikken faste oppgaver:
 
 - **Ouverturen** spilles før teppet går opp. Den lar oss høre litt av melodiene som kommer.
@@ -146,7 +146,7 @@ Tobias er ferdig med refrenget. I tabellen er hver linje en takt, og hver kolonn
     { tab: raptab(), t: "Nr. 5: En dør bort i dag. Akkorder: Am, F, C, G, to ganger. Laget til Skolen." },
     { f: F.lyd(stykke(5).st, { t: "Hør beaten", sakte: true }) },
     { gjor: "1. Tramp pulsen. Si bare de tykke stavelsene, én på hvert slag.\n2. Legg til resten av ordene uten å endre tempo.\n3. Øv i 70, så i 80, så i 90.\n4. Én rapper. To beatbokser: «boots» for basstromma og «katt» for skarptromma. Én gjentar det siste ordet på hver linje. Det heter {en:ad-lib}.\n5. Bytt ut to av linjene med deres egne. Tell slagene: Det må være fire i hver linje.", navn: "Slik gjør dere" },
-    { eks: "Linja «Jeg har egentlig ikke noen ide om hva jeg skal si nå» er for lang til fire slag. Gjør den kortere uten å miste meningen.", los: ["**Finn ordene som bærer meningen:** *ikke, idé, si*.", "**Stryk fyllord:** egentlig, noen, nå.", "**Prøv på slagene:** *Jeg **har** ikke **peil** på hva **jeg** skal **si**.* Det er fire slag.", "**Les høyt i takt.** Må du skynde deg, stryker du ett ord til."] },
+    { eks: "Linja «Jeg har egentlig ikke noen idé om hva jeg skal si nå» er for lang til fire slag. Gjør den kortere uten å miste meningen.", los: ["**Finn ordene som bærer meningen:** *ikke, idé, si*.", "**Stryk fyllord:** egentlig, noen, nå.", "**Prøv på slagene:** *Jeg **har** ikke **peil** på hva **jeg** skal **si**.* Det er fire slag.", "**Les høyt i takt.** Må du skynde deg, stryker du ett ord til."] },
     `### Dansen
 
 **Breaking** begynner ofte stående med **toprock**, går ned på gulvet i **footwork**, eksploderer i **power moves** der kroppen roterer, og ender i en **freeze**. To dansere utfordrer hverandre i en **battle**. Man svarer med dans. Sommeren 2024 var breaking med i OL i Paris, der **Ami** fra Japan og **Phil Wizard** fra Canada vant gull.

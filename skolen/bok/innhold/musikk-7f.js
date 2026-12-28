@@ -173,7 +173,7 @@ På premieren skal det sitte to døve på rad fire. Derfor lager Linnea og Mio p
 Mio sitter med telefonen. For å høre om numrene ligner, har hen lagt alle seks inn i det samme prosjektet, ett spor for hvert nummer. Alle er flyttet til C-dur. Alle har samme tempo.
 
 «Vent», sier Sverre. «Ikke spill dem etter hverandre.»`,
-    { tenk: "Stopp her hvis du vil finne finalen selv. Du trenger tre ting: akkordene til alle seks i C-dur (kapittel 1 og 4), ringen fra 2E og ordene med taktnumrene fra 3C. Skriv løsningen din før du blar om.", linjer: 7, svar: "Løsningen står rett etter denne oppgaven, steg for steg." },
+    { tenk: "Stopp her hvis du vil finne finalen selv. Du trenger tre ting: akkordene til alle seks i C-dur (kapittel 1 og 4), ringen fra 2E og ordene med taktnumrene fra 3C. Samle alt i tabellen, og skriv løsningen din før du leser videre.", f: skjema([["Nr.", "Akkordene i C-dur", "Ordet", "Takt på kortet"], ["1", "", "", ""], ["2", "", "", ""], ["3", "", "", ""], ["4", "", "", ""], ["5", "", "", ""], ["6", "", "", ""]], 30), linjer: 5, svar: "Løsningen står rett etter denne oppgaven, steg for steg." },
     `### Alle samtidig
 
 Mio slår på spor 1 og 2. Balladen og barokken klinger sammen, som om de var skrevet for hverandre. Så spor 3. Så 4.
@@ -219,7 +219,19 @@ Det ligger en liten lapp i den.
 
 *Her er det ingenting. Jeg stolte på dere.*
 
-### Lørdag 12. desember
+### Fredag: generalprøve
+
+En **generalprøve** er hele forestillingen fra start til slutt, med lys, klær og bytter. Ingen får stoppe. Går noe galt, må de løse det mens de spiller, akkurat som på premieren.
+
+I andre etasje faller parykken til Sverre av. Han fanger den, bukker og setter den på igjen. Salen er tom, bortsett fra Gudveig. Hun klapper.
+
+«Den må dere beholde», sier hun.
+
+På veggen bak scenen henger **kjøreplanen**. Den viser hvem som er på, og hvem som må stå klar.`,
+    { tab: [["Når", "På scenen", "Klar på siden", "Lyd og lys"], ["Åpning", "heisføreren", "gruppe 1", "brumming, klikk, rykk"], ["1. etasje", "gruppe 1", "gruppe 2", "varmt lys"], ["2. etasje", "gruppe 2", "gruppe 3", "cembaloet svakere enn sangen"], ["3.–6. etasje", "gruppe 3, 4, 5 og 6", "den neste gruppa", "stille før hver dør"], ["Finale", "alle", "ingen", "lys i hele salen"]], t: "Kjøreplanen til 7A." },
+    { regel: "1. **Gå inn rolig,** finn plassen din, og se på dem du spiller med.\n2. **Vent** til det er stille. Tenk de to første taktene inni deg. Så teller én inn.\n3. **Bommer du, så fortsett.** Hopp til neste ener. De fleste i salen merker det ikke, med mindre du viser det med ansiktet.\n4. **Hold slutten.** Stå stille til den siste lyden er borte. Så bukker dere sammen.\n5. **Er du nervøs?** Det er vanlig, og det går som regel over når du har begynt. Pust langsomt ut, kjenn begge føttene i gulvet, og øv ekstra på de fire første taktene.", navn: "Når du står på scenen" },
+    { gjor: "Velg noe dere kan godt, og hold en generalprøve for én annen gruppe.\n\n1. Skriv kjøreplan: Hvem går inn, hvem teller inn, hvem sier hva stykket heter?\n2. Spill uten å stoppe, samme hva som skjer.\n3. Tilhørerne skriver to ting: ett sted de ble grepet, og ett sted der de ikke hørte alt.\n4. Forandre én ting, og spill en gang til.", navn: "Hold din egen generalprøve" },
+    `### Lørdag 12. desember
 
 Hver plass er tatt. På rad to sitter áhkku. På rad fire har to stykker tatt av seg skoene.
 
@@ -241,6 +253,7 @@ En forestilling er ikke ferdig når applausen slutter. Mandag setter 7A seg ned 
     O(2, "Hvilken etasje kommer inn i runde 3? Hvor mange stemmer hører du da?", "Jazzen. Da er det tre stemmer.", { linjer: 1 }),
     O(3, "En ny gruppe har akkordene G – Am – F – C. Hvor mange takter etter de andre må den begynne?", "Én takt. G er den andre akkorden i ringen.", { linjer: 2 }),
     O(4, "Hvorfor kan ikke jazzgruppa spille med swing i finalen?", "Åttedelene i swing er lange og korte annenhver gang. Da treffer de ikke de rette åttedelene i de andre stemmene, og det låter upresist.", { linjer: 3 }),
+    O(5, "Akkordene til nr. 5 passer også hvis gruppa venter *seks* takter, og nr. 6 passer hvis gruppa venter *sju*. Vis hvorfor. Hvorfor er det likevel ikke løsningen?", "Runden er åtte takter, men akkordene gjentas etter fire. Da passer akkordene både etter 2 og 6 takter, og etter 3 og 7. Men ordene må også passe: 4 + 6 = 10, altså takt 2, der *synger* alt står. 8 + 7 = 15, altså takt 7, der *sammen* alt står.", { linjer: 6 }),
     O(5, "Hvor lang blir finalen i 120 slag i minuttet? Hva annet forandrer seg enn lengden?", "228 : 120 = 1,9 minutter, altså 1 minutt og 54 sekunder. Ordene blir vanskeligere å uttale, de korte tonene blir tettere, og stemningen blir mer hektisk.", { linjer: 4 })
   ] }
   ], sam: ["Musikk kan være en del av identiteten vår. En subkultur deler lyd, stil, steder og verdier.", "Joik er levende musikk. Man joiker noen, og en personjoik hører til den som blir joiket.", "Hårceller vokser ikke ut igjen. Både styrke og tid teller.", "Melodier med de samme akkordene i samme rekkefølge kan klinge sammen.", "Se tilbake på arbeidet, så blir det neste bedre."] }

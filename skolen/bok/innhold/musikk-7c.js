@@ -99,7 +99,7 @@ Lyd går omtrent 340 meter i sekundet. Roper du mot en fjellvegg 170 meter unna,
 
 Noter passer dårlig til hvin og brumming. Da kan du tegne et **grafisk partitur**. Tiden går fra venstre mot høyre, og lyse lyder står høyt. Resten bestemmer du. Lag en liste over hva tegnene betyr, så andre kan spille det.`,
     { f: heislyd(), t: "Mios partitur for heisen: brumming (bølger), knapp (prikker), hvin (strek som stiger), rykk (takker), stille (tomt) og bjella når døra går opp (sirkler)." },
-    { gjor: "Dette skal dere bruke:\n\n- **Brumming:** summ med lukket munn, eller snurr en vifte eller et kjøkkenredskap av plast mot bordet.\n- **Knapp:** en penn med klikk.\n- **Hvin:** en våt finger på et glass, eller en stemme som glir oppover.\n- **Rykk:** nøkler i en metallboks.\n- **Bjelle:** en gaffel i en snor mot en skje.\n\nFordel lydene, følg partituret og bruk en klokke med sekunder. Spill det med lukkede øyne for noen etterpå. Hva ser de for seg?", navn: "Framfør heisen" },
+    { gjor: "Dette skal dere bruke:\n\n- **Brumming:** summ med lukket munn, eller legg en telefon som vibrerer, på en tom eske.\n- **Knapp:** en penn med klikk.\n- **Hvin:** en våt finger på et glass, eller en stemme som glir oppover.\n- **Rykk:** nøkler i en metallboks.\n- **Bjelle:** en gaffel i en snor mot en skje.\n\nFordel lydene, følg partituret og bruk en klokke med sekunder. Spill det med lukkede øyne for noen etterpå. Hva ser de for seg?", navn: "Framfør heisen" },
     `### Samme lyd, ny betydning
 
 Et opptak kan bli til mye annet. I **halv fart** blir lyden dypere og større, så en katt kan bli en løve. I **dobbel fart** blir den lys og liten. **Baklengs** høres den ofte uhyggelig ut, for lyden vokser i stedet for å dø ut.`,
