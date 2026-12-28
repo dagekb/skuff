@@ -896,6 +896,12 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - Siden kan ikke zoomes, og leksjonene fyller hele skjermen (`.leksjon` er `position:fixed`; samme dag). Safari ser bort fra `user-scalable=no`, så klypingen stoppes av `touch-action` og hendelsene nederst i `app.js`. Å holde på en tangent
   skal ikke merke tekst eller åpne menyen med «Kopier». En feil tangent blinker rødt og blir hvit igjen (`feil()` i `klaver.js`).
 - Lyd på iPad: Safari slår bare på lyden når fingeren slippes (`PIANO.vekk()`), og `navigator.audioSession` må være `playback`, ellers er pianoet stumt når stillebryteren er på (`PIANO.okt()`).
+- **Sangboka** (`#sanger`; eieren ba 28. desember 2026 om «masse sanger som ikkje er i leksjoner», minst 60 for høyre hånd og 40 for begge): 118 sanger ligger i `js/sangbok.js`, som er laget. Rett i `lag/sangkilder.js` (listen, nivå 1–3 lett,
+  4–7 middels, 8–10 vanskelig, og hva venstre hånd gjør) eller `lag/stykker.js` (utskrevne stykker), og kjør `node pianoboka/lag/sangbok.js`. Den henter melodi, tekst og akkorder fra `skolen/tegn/sanger.js`, lager venstre hånd, regner ut fingrene og
+  nekter å skrive hvis noe ikke stemmer. Id-ene er faste. `bok: 1` = ikke i leksjonene, `slag` styrer valgene i Sangboka.
+- **Vanlig noteark** (samme dag: «det skal være et valg», «valgfri om det skal stå note under eller ikkje»): `js/noteblad.js` (`ARK.blad`) har samme svar som `ARK.lag`, så øvelsene ikke merker forskjell. Taktene fordeles på linjer som strekkes til bredden, med
+  sangtekst, og resten av versene under. Valgene ligger i `innst`: `notevis` (Sangboka) og `notevisL` (leksjonene) = `ark`/`linje`, `arkNavn` (notenavn under), `arkOrd`, `arkFarger` og `arkStort` («Stort ark»: tangentene viker). En tone som varer over en
+  taktstrek, tegnes med bindebue (`delTakt()` i `noteark.js`).
 - «Skjul pianoet» (eieren, samme dag: «Greit å skjule det når man spiller på ekte piano. Men det må komme tydelig opp hvilke tone den hører»): klassen `utenpiano`, husket i `innst.skjulPiano`, bare i øvelser som kan lytte.
   «Spill nå» og «Jeg hører» blir da to store felt, og tonen som høres, får ✓ eller ✕ (`visHort()` i `ovelser.js`).
 - Bare tonenavnet sjekkes, ikke oktaven. «Jeg spilte det på ekte piano»

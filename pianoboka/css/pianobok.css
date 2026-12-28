@@ -110,7 +110,7 @@ html:has(.i-leksjon){overflow:hidden;overscroll-behavior:none}
 .ov-say,.fsay{flex:none;display:flex;align-items:center;gap:10px;background:var(--card);border:3px solid var(--line);border-radius:20px;padding:5px 10px}
 .ov-say p,.fsay p{flex:1;font-size:18px;line-height:1.22;font-weight:600}
 .face{flex:none;display:block}.face svg{display:block;width:46px;height:46px}
-.felt{flex:1 1 0;min-height:120px;max-height:560px;position:relative;background:var(--papir);color:var(--blekk);border:3px solid var(--line);border-radius:20px;overflow:hidden}
+.felt{flex:1 1 0;min-height:120px;position:relative;background:var(--papir);color:var(--blekk);border:3px solid var(--line);border-radius:20px;overflow:hidden}
 .naa{flex:none;display:flex;gap:var(--luft)}
 .nk{flex:1 1 0;display:flex;align-items:center;gap:12px;text-align:left;background:var(--card);border:3px solid var(--line);border-radius:20px;padding:5px 12px;min-height:66px;color:var(--ink)}
 .nt2{display:flex;flex-direction:column;flex:1}
@@ -187,6 +187,22 @@ html:has(.i-leksjon){overflow:hidden;overscroll-behavior:none}
 .ark-tid{position:absolute;top:-4px;bottom:-4px;left:-2px;width:5px;border-radius:3px;background:#e8402d;z-index:2;opacity:.85}
 .nt[data-i]{cursor:pointer}.gj{display:none}.skjult .syn{visibility:hidden}.skjult .gj{display:inline}svg .gjort{opacity:.38}.nt.bad{animation:risting .25s}
 .bjelke.skjult{visibility:hidden}
+
+/* Vanlig noteark: mange linjer nedover, på hvitt papir */
+.ark.blad{display:block;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain}
+.bladark{padding:10px 13px 60px;position:relative}
+.bladhode{position:relative;text-align:center;padding:4px 0 8px;min-height:52px}.bladhode h2{font-size:clamp(22px,3vw,34px);line-height:1.1;margin:0;color:var(--blekk)}.bladhode p{margin:0;font-size:14px;line-height:1.25;color:#46436a}.bladhode .bo1{text-align:right;margin:6px 0 0 auto;max-width:calc(100% - 92px)}.bo2 b{font-size:19px;line-height:1}.bo2{text-align:left;position:absolute;left:0;bottom:4px;font-weight:700}
+.linje{position:relative;margin-bottom:8px}.linje svg{display:block;max-width:100%;height:auto;position:relative}.linje .ark-naa{top:0;bottom:0}.linje .ark-tid{z-index:3}
+.bladvers{columns:260px;column-gap:28px;padding:14px 6px 0;color:var(--blekk);font-size:17px;line-height:1.35}.bladvers p{break-inside:avoid;margin:0 0 12px}
+.bladvis>.ov-say{display:none}.bladvis>.kbs{height:clamp(118px,21vh,210px)}.bladvis>.kbs.delt{height:clamp(150px,26vh,280px)}.bladvis .nk{min-height:50px}
+.bladvis.utenpiano>.naa{flex:0 0 auto;--stor:clamp(46px,8vh,64px)}.bladvis.utenpiano .nk{flex-direction:row;justify-content:flex-start;text-align:left;padding:8px 16px;gap:16px}.bladvis.utenpiano .nt2{flex:1}.bladvis.utenpiano .dom{position:static;font-size:34px}.bladvis.utenpiano .niva{position:static;align-self:stretch;width:12px}.bladvis.utenpiano .nk .lbl{font-size:14px}.bladvis.utenpiano .nk .txt{font-size:clamp(16px,2vw,21px)}
+.hv .arkkn{font-weight:800;font-size:15px;padding:2px 12px;gap:7px;white-space:nowrap}.arkkn svg{width:22px!important;height:22px!important;margin:0!important;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}.cde{font-size:13px;letter-spacing:.5px}
+/* «Stort ark»: bare notene og knappene. Det som høres, vises i en liten boble nederst til høyre. */
+.storrad{position:sticky;top:0;height:0;z-index:4;text-align:right}.storkn{margin:7px 8px 0 0;display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:2px 13px;border:2.500px solid #1d1a2f;border-radius:13px;background:#fffdf7;color:#1d1a2f;font-weight:800;font-size:14px;opacity:.94}.storkn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.500;stroke-linecap:round;stroke-linejoin:round}
+.blad .bladhode h2{padding:0 136px}.storark [data-k="skjul"]{display:none}.storark{position:relative}.storark>.kbl,.storark>.kbs,.storark>.naa>.naaNk{display:none!important}
+.storark>.naa{position:absolute;right:14px;bottom:76px;z-index:6;display:block;width:auto;height:auto}.storark .mikNk{min-height:0!important;padding:6px 12px!important;gap:10px!important;box-shadow:0 4px 14px rgba(0,0,0,.28)}.storark .mikNk .nt2{flex:none;max-width:210px}.storark .mikNk .txt{font-size:15px!important}.storark .mikNk .nb2{--stor:42px;width:42px!important;height:42px!important;font-size:20px!important}.storark .mikNk .dom{font-size:28px!important;position:static}
+@media (max-width:640px),(max-height:520px){.storkn span,.arkkn .lang{display:none}.storkn{padding:2px 9px;min-height:36px}.blad .bladhode h2{padding:0 48px}.hv .arkkn{padding:2px 9px;min-width:44px}.bladhode .bo1{font-size:12.500px}}
+.vb>span{display:contents}.vb>span[hidden]{display:none!important}
 
 /* ---------- Andre øvelser ---------- */
 .finnfelt,.kortfelt,.quizfelt,.handfelt,.akkfelt,.skalafelt,.lagfelt,.velgakk{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:8px}
@@ -314,6 +330,7 @@ html:has(.i-leksjon){overflow:hidden;overscroll-behavior:none}
 #conf{position:fixed;inset:0;pointer-events:none;z-index:70;overflow:hidden}.cf{position:absolute;top:-20px;width:12px;height:18px;border-radius:3px;animation:fall 2.4s linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(640deg)}}
 
 /* ---------- Sangbok, verktøy, album, voksne ---------- */
+.sfilter{display:grid;gap:10px;margin-bottom:12px}.fr{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 12px;align-items:center}.fr>span{font-weight:800}.fr .seg{flex-wrap:wrap;justify-content:flex-start}@media (max-width:640px){.fr{grid-template-columns:minmax(0,1fr)}}.sfilter .seg button{min-height:40px;padding:2px 12px;font-size:16px}.sfilter .tog{min-height:36px}.antall{margin:0 0 8px;font-weight:700;min-height:1.4em}.gradt{margin:18px 2px 8px;font-size:26px}
 .sokrad{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-bottom:14px}#sok{flex:1 1 240px;background:var(--card)}
 .sangl{padding:0 14px 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:10px}
 .sang{border:3px solid var(--line);border-radius:18px;background:var(--bg);padding:10px 12px;display:flex;flex-direction:column}.sang>b{font-size:20px;line-height:1.1}.sang>small{flex:1}

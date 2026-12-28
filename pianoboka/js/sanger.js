@@ -9,11 +9,13 @@
               «C3@5+E3@3+G3@1:4» er tre toner samtidig, «r:2» er pause, «|» er taktstrek.
               Tonene er slik de klinger: C4 er midterste C. B er tonen som også kalles H på norsk, Bb er bess.
      ord      én stavelse per tone i melodien (pauser teller ikke), «_» der stavelsen holdes videre
-     akk      akkordnavn, én rute per hele takt («C | F C» = halve takten hver). Opptakten har ingen.
+     akk      akkordnavn, én rute per hele takt («C | F C» = halve takten hver, «G:2 D7:1» = så mange slag). Opptakten har ingen. N = ingen akkord.
      mel      hånda med melodien: "h" eller "v"
      versjon  melodi | bass (én basstone om gangen) | akkord | full. Endelsen på id-en sier det samme;
               «-bjorn» er melodien i venstre hånd.
      kap      kapitlene i boka sangen passer til
+     bok      1 = bare i Sangboka, ikke i leksjonene (js/sangbok.js, laget av lag/sangbok.js)
+     vers     resten av versene, [[nummer, tekst], …]. Vises under notearket.
      swing    1 = åttedelene kan spilles langt–kort
    En sang med «av» arver alt den ikke sier selv, så høyre hånd står bare ett sted.
    Ferdig oppslag: SANGER["fader-jakob-bass"], og SANGER_LISTE er alle i rekkefølge.
@@ -626,3 +628,12 @@ sang({ id: "boogierakett", t: "Boogieraketten", o: "Laget til Pianoboka. Akkorde
   v: "G2@5:.5 B2@4:.5 D3@3:.5 E3@2:.5 F3@1:.5 E3@2:.5 D3@3:.5 B2@4:.5 | G2@5:.5 B2@4:.5 D3@3:.5 E3@2:.5 F3@1:.5 E3@2:.5 D3@3:.5 B2@4:.5 | G2@5:.5 B2@4:.5 D3@3:.5 E3@2:.5 F3@1:.5 E3@2:.5 D3@3:.5 B2@4:.5 | G2@5:.5 B2@4:.5 D3@3:.5 E3@2:.5 F3@1:.5 E3@2:.5 D3@3:.5 B2@4:.5 | C3@5:.5 E3@4:.5 G3@3:.5 A3@2:.5 Bb3@1:.5 A3@2:.5 G3@3:.5 E3@4:.5 | C3@5:.5 E3@4:.5 G3@3:.5 A3@2:.5 Bb3@1:.5 A3@2:.5 G3@3:.5 E3@4:.5 | G2@5:.5 B2@4:.5 D3@3:.5 E3@2:.5 F3@1:.5 E3@2:.5 D3@3:.5 B2@4:.5 | G2@5:.5 B2@4:.5 D3@3:.5 E3@2:.5 F3@1:.5 E3@2:.5 D3@3:.5 B2@4:.5 | D3@5:.5 F#3@4:.5 A3@3:.5 B3@2:.5 C4@1:.5 B3@2:.5 A3@3:.5 F#3@4:.5 | C3@5:.5 E3@4:.5 G3@3:.5 A3@2:.5 Bb3@1:.5 A3@2:.5 G3@3:.5 E3@4:.5 | G2@5:.5 B2@4:.5 D3@3:.5 E3@2:.5 F3@1:.5 E3@2:.5 D3@3:.5 B2@4:.5 | G2@5:.5 B2@4:.5 D3@3:.5 E3@2:.5 F3@1:.5 E3@2:.5 D3@3:.5 B2@4:.5 | G2@5:.5 B2@4:.5 D3@3:.5 E3@2:.5 F3@1:.5 E3@2:.5 D3@3:.5 B2@4:.5 | G2@5:.5 B2@4:.5 D3@3:.5 E3@2:.5 F3@1:.5 E3@2:.5 D3@3:.5 B2@4:.5 | G2@5:.5 B2@4:.5 D3@3:.5 E3@2:.5 F3@1:.5 E3@2:.5 D3@3:.5 B2@4:.5 | G2@5:.5 B2@4:.5 D3@3:.5 E3@2:.5 F3@1:.5 E3@2:.5 D3@3:.5 B2@4:.5 | C3@5:.5 E3@4:.5 G3@3:.5 A3@2:.5 Bb3@1:.5 A3@2:.5 G3@3:.5 E3@4:.5 | C3@5:.5 E3@4:.5 G3@3:.5 A3@2:.5 Bb3@1:.5 A3@2:.5 G3@3:.5 E3@4:.5 | G2@5:.5 B2@4:.5 D3@3:.5 E3@2:.5 F3@1:.5 E3@2:.5 D3@3:.5 B2@4:.5 | G2@5:.5 B2@4:.5 D3@3:.5 E3@2:.5 F3@1:.5 E3@2:.5 D3@3:.5 B2@4:.5 | D3@5:.5 F#3@4:.5 A3@3:.5 B3@2:.5 C4@1:.5 B3@2:.5 A3@3:.5 F#3@4:.5 | C3@5:.5 E3@4:.5 G3@3:.5 A3@2:.5 Bb3@1:.5 A3@2:.5 G3@3:.5 E3@4:.5 | G2@5:.5 B2@4:.5 D3@3:.5 E3@2:.5 F3@1:.5 E3@2:.5 D3@3:.5 B2@4:.5 | G2@5 D3@1 G2@5 r" });
 
 SANGER_LISTE.sort((a, b) => a.niva - b.niva); // etter nivå, ellers i rekkefølgen over
+
+/* Hva slags sang det er, til valgene i Sangboka. De som ikke står her, er barnesanger. */
+Object.entries({
+  norsk: "paal kjerringa per-spelmann fola-blakken fyrste-song fiskeskjaer",
+  jul: "jingle glade-jul enebaer joy julekveld onske ojul tannenbaum hall juligjen deilig-jorden himmel snoen-daler",
+  verden: "saints susanna aura-lee amazing alouette yankee bjorketreet scarborough greensleeves kalinka",
+  dans: "forste-boogie froskeblues swingkatten togboogie midnattsblues boogierakett entertainer cancan donau trollhagen maurmarsjen",
+  klassisk: "ode largo haydn dovre morgen brahms svanesjoen elise kanon menuett vaaren nachtmusik pomp gammel-fransk jesu preludium gymnopedie clementi arabesque mozart maaneskinnssonaten chopin ballade rondo vinterstorm havet stjerneskudd fyrverkeri"
+}).forEach(([k, l]) => l.split(" ").forEach(g => SANGER_LISTE.forEach(s => { if (s.grunn === g) s.slag = k; })));

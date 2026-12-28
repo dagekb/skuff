@@ -20,7 +20,9 @@ const OVELSE = (() => {
     hor: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8Z"/></svg>`, stopp: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12v12H6Z"/></svg>`,
     igjen: `<svg viewBox="0 0 24 24" aria-hidden="true" class="strek"><path d="M5 9a8 8 0 1 1-1 6M5 3v6h6"/></svg>`, mik: `<svg viewBox="0 0 24 24" aria-hidden="true" class="strek"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>`,
     ekte: `<svg viewBox="0 0 24 24" aria-hidden="true" class="strek"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M9 5v14M15 5v14M9 5v8M15 5v8" /></svg>`, tast: `<svg viewBox="0 0 24 24" aria-hidden="true" class="strek"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M8 6v7M12 6v7M16 6v7"/></svg>`, skjul: `<svg viewBox="0 0 24 24" aria-hidden="true" class="strek"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M8 6v7M12 6v7M16 6v7M3 21 21 3"/></svg>`,
-    valg: `<svg viewBox="0 0 24 24" aria-hidden="true" class="strek"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.500"/><circle cx="9" cy="17" r="2.500"/></svg>`
+    valg: `<svg viewBox="0 0 24 24" aria-hidden="true" class="strek"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.500"/><circle cx="9" cy="17" r="2.500"/></svg>`,
+    storre: `<svg viewBox="0 0 24 24" aria-hidden="true" class="strek"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>`, mindre: `<svg viewBox="0 0 24 24" aria-hidden="true" class="strek"><path d="M20 10h-6V4M4 14h6v6M14 10l7-7M10 14l-7 7"/></svg>`,
+    blad: `<svg viewBox="0 0 24 24" aria-hidden="true" class="strek"><rect x="4" y="2.500" width="16" height="19" rx="2"/><path d="M7.500 7h9M7.500 10h9M7.500 14.500h9M7.500 17.500h9"/></svg>`, linje: `<svg viewBox="0 0 24 24" aria-hidden="true" class="strek"><path d="M2 9h17M2 12h17M2 15h17M17 6l5 6-5 6"/></svg>`
   };
 
   /* ---------- Rammen ---------- */
@@ -153,8 +155,13 @@ const OVELSE = (() => {
      Vent på meg: siden går ikke videre før riktig tone er spilt. I takt: metronomen går, og siden sier fra om det er tidlig eller sent. */
   TYPER.spill = (U, ov, c) => {
     const sang = sangFor(ov), P0 = tolk(sang), to = P0.h.length > 0 && P0.v.length > 0, antDel = P0.takter - (P0.op ? 1 : 0), prDel = ov.prDel || (antDel <= 24 ? 4 : 8), deler = antDel > (ov.prDel ? ov.prDel : 9) ? Math.ceil(antDel / prDel) : 1;
-    let hender = to ? ov.hender || "b" : P0.h.length ? "h" : "v", modus = ov.modus || "vent", fart = +c.innst.fart || ov.fart || .8, lang = deler > 1 && P0.steg.length > 72 && !c.kjent && modus === "vent", del = deler < 2 ? -1 : ov.del !== undefined ? ov.del : lang ? 0 : -1;
+    let hender = to ? ov.hender || "b" : P0.h.length ? "h" : "v", modus = ov.modus || "vent", fart = +c.innst.fart || ov.fart || .8, lang = deler > 1 && P0.steg.length > 72 && !c.kjent && modus === "vent", del = deler < 2 ? -1 : ov.del !== undefined ? ov.del : lang ? 0 : -1, delValgt = false;
     let P, ark, cur = 0, hit = new Set(), bom = 0, bomHer = 0, demo = null, motor = null, takt = null; const gjortDel = new Set(), V = visning(ov, c), alt = ov.hender || "b";
+    // Vanlig noteark med mange linjer, eller én linje som ruller. Sangene i Sangboka og øvelsene i leksjonene husker hvert sitt valg.
+    const VK = c.sang ? "notevis" : "notevisL", bi = (k, std) => (typeof c.innst[k] === "boolean" ? c.innst[k] : std); let blad = c.innst[VK] === "ark"; if (blad && ov.del === undefined) { del = -1; lang = false; }
+    const bladvalg = () => ({ farger: bi("arkFarger", false), navn: bi("arkNavn", false), ord: bi("arkOrd", true), finger: V.finger, tittel: ov.s ? sang.t : "", opphav: sang.o, tempo: sang.tempo, vers: del < 0 ? sang.vers : null });
+    const settBlad = v => { blad = v; if (v && !delValgt && !gjortDel.size) del = -1; // et noteark viser hele sangen
+      c.settInnst(VK, v ? "ark" : "linje"); bygg(); };
     const bpm = () => Math.max(30, (sang.tempo || 84) * fart);
     const heltP = () => utdrag(P0, delGrense());
     const delGrense = () => (del < 0 ? {} : { fra: del * prDel + (P0.op && del ? 1 : 0), til: (del + 1) * prDel + (P0.op ? 1 : 0) });
@@ -163,13 +170,24 @@ const OVELSE = (() => {
     const omr0 = omrFor(P0); U.klaver(omr0);
     function bygg() {
       stans(); P = utdrag(P0, { hender, ...delGrense() }); if (ark) ark.stopp();
-      ark = ARK.lag(U.felt, P, { ...V, vedTrykk: i => { const s = P.steg[i]; if (!s || motor) return; LYTT.stille(700); s.toner.forEach(x => { PIANO.spill(x.m, { lengde: .7 }); U.k.blink(x.m, x.h); }); } });
-      tegnHender(); restart();
+      U.el.classList.toggle("bladvis", blad);
+      ark = (blad ? ARK.blad : ARK.lag)(U.felt, P, { ...V, ...(blad ? bladvalg() : {}), vedTrykk: i => { const s = P.steg[i]; if (!s || motor) return; LYTT.stille(700); s.toner.forEach(x => { PIANO.spill(x.m, { lengde: .7 }); U.k.blink(x.m, x.h); }); } });
+      storArk(); tegnHender(); restart();
+    }
+    // «Stort ark»: tangentene og feltet «Spill nå» viker, så notearket får nesten hele skjermen. Mikrofonen kan fortsatt lytte.
+    function storArk() {
+      const stort = blad && bi("arkStort", false); U.el.classList.toggle("storark", stort); if (!blad) return; const r = document.createElement("div"); r.className = "storrad";
+      r.innerHTML = `<button type="button" class="storkn">${stort ? IKON.mindre : IKON.storre}<span>${stort ? "Vis tangentene" : "Stort ark"}</span></button>`; U.felt.prepend(r); r.firstChild.onclick = e => { e.stopPropagation(); c.settInnst("arkStort", !stort); r.remove(); storArk(); ark.bygg(); };
     }
     function tegnHender() {
+      tegnHv(); const kn = (t, kort, navn, paa, f) => { const b = document.createElement("button"); b.type = "button"; b.className = "arkkn"; b.innerHTML = `${t}<span class="lang">${kort}</span>`; b.setAttribute("aria-label", navn); b.title = navn; if (paa !== null) b.setAttribute("aria-pressed", paa); b.onclick = f; U.hv.append(b); };
+      kn(blad ? IKON.linje : IKON.blad, blad ? "Én linje" : "Noteark", blad ? "Vis notene på én linje" : "Vis hele sangen som et vanlig noteark", null, () => settBlad(!blad));
+      if (blad) kn('<b class="cde">CDE</b>', "Notenavn", "Notenavn under notene", bi("arkNavn", false), () => { c.settInnst("arkNavn", !bi("arkNavn", false)); bygg(); });
+    }
+    function tegnHv() {
       U.hv.innerHTML = ""; if (to) [["v", "Venstre hånd", TEGN.BJORN()], ["h", "Høyre hånd", TEGN.FUGL()], ["b", "Begge hender", TEGN.BJORN() + TEGN.FUGL()]].forEach(([k, t, b]) => { const x = document.createElement("button"); x.type = "button"; x.innerHTML = b; x.title = t; x.setAttribute("aria-label", t); x.setAttribute("aria-pressed", k === hender); x.onclick = () => { hender = k; bygg(); }; U.hv.append(x); });
       if (deler < 2) return; const d = document.createElement("button"); d.type = "button"; d.className = "delkn"; d.innerHTML = `${del < 0 ? "Hele" : `Del ${del + 1} av ${deler}`} <span aria-hidden="true">▾</span>`; d.setAttribute("aria-label", `Velg del. Nå: ${del < 0 ? "hele sangen" : `del ${del + 1} av ${deler}`}`); d.setAttribute("aria-pressed", del >= 0); U.hv.append(d);
-      d.onclick = () => { stans(); c.modal(`<h2>Hva vil du øve på?</h2>`, [["Hele sangen", del < 0 ? "" : "alt", () => { del = -1; bygg(); }], ...Array.from({ length: deler }, (_, i) => [`Del ${i + 1}${gjortDel.has(i) ? " ✓" : ""}`, i === del ? "" : "alt", () => { del = i; bygg(); }])], m => m.classList.add("delvalg")); };
+      d.onclick = () => { stans(); c.modal(`<h2>Hva vil du øve på?</h2>`, [["Hele sangen", del < 0 ? "" : "alt", () => { del = -1; delValgt = true; bygg(); }], ...Array.from({ length: deler }, (_, i) => [`Del ${i + 1}${gjortDel.has(i) ? " ✓" : ""}`, i === del ? "" : "alt", () => { del = i; delValgt = true; bygg(); }])], m => m.classList.add("delvalg")); };
     }
     function restart() { stans(); cur = 0; hit.clear(); bom = 0; bomHer = 0; U.igjenKlar(); if (modus === "takt") taktKlar(); else vis(); }
     const naaT = s => s.toner.length > 1 ? (s.toner.length > 2 ? og(s.toner.map(x => visN(x.n))) : og(s.toner.map(x => medFarge(x.n)))) + " samtidig" : `${medFarge(s.toner[0].n)}${s.toner[0].f ? `, finger ${s.toner[0].f}` : ""}, ${s.toner[0].h === "v" ? "venstre" : "høyre"} hånd`;
@@ -242,9 +260,9 @@ const OVELSE = (() => {
     function valg() {
       stans(); const seg = (n, l, v) => `<div class="vr"><span>${n}</span><div class="seg">${l.map(([k, t]) => `<button type="button" data-n="${n}" data-v="${k}" aria-pressed="${String(k) === String(v)}">${t}</button>`).join("")}</div></div>`;
       const bry = (k, t, p) => `<label class="tog"><input type="checkbox" data-b="${k}"${p ? " checked" : ""}> ${t}</label>`;
-      c.modal(`<h2>Valg</h2><div class="valg">${to ? seg("Hender", [["v", "Venstre"], ["h", "Høyre"], ["b", "Begge"]], hender) : ""}${deler > 1 ? seg("Øv på", [[-1, "Alt"], ...Array.from({ length: deler }, (_, i) => [i, "Del " + (i + 1)])], del) : ""}${seg("Fart", [[.6, "Sakte"], [.8, "Litt sakte"], [1, "Vanlig"]], fart)}${seg("Slik øver du", [["vent", "Vent på meg"], ["takt", "I takt"]], modus)}
-        <div class="vb">${bry("rad", "Fargerad under notene", V.rad)}${bry("farger", "Farger i notene", V.farger)}${bry("bokstaver", "Bokstaver i notene", V.bokstaver)}${bry("finger", "Fingertall", V.finger)}${bry("tast", "Bokstaver på tangentene", c.innst.tast !== false)}${to ? bry("folge", "Siden spiller den andre hånda", c.innst.folge !== false) : ""}</div></div>`, [["Ferdig", "", () => { knapper(); bygg(); }]],
-        m => { m.addEventListener("click", e => { const b = e.target.closest(".seg button"); if (!b) return; b.parentNode.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); const v = b.dataset.v; if (b.dataset.n === "Hender") hender = v; if (b.dataset.n === "Øv på") del = +v; if (b.dataset.n === "Fart") { fart = +v; c.settInnst("fart", fart); } if (b.dataset.n === "Slik øver du") modus = v; });
+      c.modal(`<h2>Valg</h2><div class="valg">${to ? seg("Hender", [["v", "Venstre"], ["h", "Høyre"], ["b", "Begge"]], hender) : ""}${deler > 1 ? seg("Øv på", [[-1, "Alt"], ...Array.from({ length: deler }, (_, i) => [i, "Del " + (i + 1)])], del) : ""}${seg("Fart", [[.6, "Sakte"], [.8, "Litt sakte"], [1, "Vanlig"]], fart)}${seg("Slik øver du", [["vent", "Vent på meg"], ["takt", "I takt"]], modus)}${seg("Notene", [["linje", "Én linje"], ["ark", "Vanlig noteark"]], blad ? "ark" : "linje")}
+        <div class="vb"><span class="vlinje"${blad ? " hidden" : ""}>${bry("rad", "Fargerad under notene", V.rad)}${bry("farger", "Farger i notene", V.farger)}${bry("bokstaver", "Bokstaver i notene", V.bokstaver)}</span><span class="vark"${blad ? "" : " hidden"}>${bry("arkNavn", "Notenavn under notene", bi("arkNavn", false))}${bry("arkOrd", "Teksten til sangen", bi("arkOrd", true))}${bry("arkFarger", "Farger i notene", bi("arkFarger", false))}</span>${bry("finger", "Fingertall", V.finger)}${bry("tast", "Bokstaver på tangentene", c.innst.tast !== false)}${to ? bry("folge", "Siden spiller den andre hånda", c.innst.folge !== false) : ""}</div></div>`, [["Ferdig", "", () => { knapper(); bygg(); }]],
+        m => { m.addEventListener("click", e => { const b = e.target.closest(".seg button"); if (!b) return; b.parentNode.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); const v = b.dataset.v; if (b.dataset.n === "Hender") hender = v; if (b.dataset.n === "Øv på") del = +v; if (b.dataset.n === "Fart") { fart = +v; c.settInnst("fart", fart); } if (b.dataset.n === "Slik øver du") modus = v; if (b.dataset.n === "Notene") { blad = v === "ark"; c.settInnst(VK, v); m.querySelector(".vlinje").hidden = blad; m.querySelector(".vark").hidden = !blad; } });
           m.addEventListener("change", e => { const k = e.target.dataset.b; if (!k) return; const p = e.target.checked; c.settInnst(k, p); if (k in V) V[k] = p; if (k === "tast") U.kbs.classList.toggle("utennavn", !p); }); });
     }
     U.o = {

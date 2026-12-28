@@ -75,9 +75,9 @@ const MUSIKK = (() => {
   const alleMidi = P => P.steg.flatMap(s => s.toner.map(x => x.m));
 
   /* ---------- Akkorder ---------- */
-  const AKK = { "": [0, 4, 7], m: [0, 3, 7], 7: [0, 4, 7, 10], m7: [0, 3, 7, 10], maj7: [0, 4, 7, 11], dim: [0, 3, 6], sus4: [0, 5, 7], 6: [0, 4, 7, 9] };
+  const AKK = { "": [0, 4, 7], m: [0, 3, 7], 7: [0, 4, 7, 10], m7b5: [0, 3, 6, 10], m7: [0, 3, 7, 10], maj7: [0, 4, 7, 11], dim: [0, 3, 6], sus4: [0, 5, 7], 6: [0, 4, 7, 9] };
   function akkord(navnet) {
-    const m = /^([A-G])(#|b)?(maj7|m7|m|7|dim|sus4|6)?/.exec(navnet); if (!m) return null;
+    const m = /^([A-G])(#|b)?(maj7|m7b5|m7|m|7|dim|sus4|6)?/.exec(navnet); if (!m) return null;
     const b = m[1] === "H" ? "B" : m[1], g = (HT[b] + (m[2] === "#" ? 1 : m[2] === "b" ? -1 : 0) + 12) % 12;
     return { navn: navnet, grunn: g, slag: m[3] || "", kl: AKK[m[3] || ""].map(x => (g + x) % 12) };
   }

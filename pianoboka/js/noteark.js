@@ -9,7 +9,8 @@
      a.feil(i), a.vis(i) (viser en skjult note), a.tid(slag) (flytter streken i takt), a.x(i), a.stopp()
      ARK.bilde(P, valg)     samme tegning som én SVG, til kort og forklaringer
    valg: farger, bokstaver, finger, rad, ord, akk (akkordnavn), rytme (én linje), skjul (notene er «?» til de er spilt),
-         vedTrykk(steg), maks (største forstørrelse)
+         vedTrykk(steg), maks (største forstørrelse), navn (navnet på noten under systemet)
+   Vanlig noteark med mange linjer ligger i js/noteblad.js og bruker tegn() herfra, én gang per linje (bredde, linje, linjeslutt).
 
    Trinn telles fra C0 (C4 = 28). G-nøkkel: E4 = 30 er nederste linje. F-nøkkel: G2 = 18 er nederste linje.
    ============================================================ */
@@ -35,6 +36,12 @@ const ARK = (() => {
     if (!a) a = (e.pause && !er(inn % 1, 0) ? [.5, .25, 1] : [4, 3, 2, 1.5, 1, .5]).find(x => x < e.d && verdi(e.d - x).ok); if (!a) return [e];
     return [{ ...e, d: a, hele: e.d }, { ...e, t: MUSIKK.rund(e.t + a), d: e.d - a, bind: true, ord: "", fra: e.t }];
   }
+  // En tone som varer over taktstreken, skrives som to noter med bindebue. Den andre har «bind» og «fra» (der tonen begynte).
+  function delTakt(e, P) {
+    const st = k => (k <= 0 ? 0 : P.op ? P.op + (k - 1) * P.L : k * P.L), ut = []; let t = e.t, d = e.d, k = e.takt;
+    while (t + d > st(k + 1) + .02 && ut.length < 12) { const a = MUSIKK.rund(st(k + 1) - t); ut.push(ut.length ? { ...e, t, d: a, takt: k, bind: true, ord: "", fra: e.t, over: true } : { ...e, d: a, hele: e.d, over: true }); t = MUSIKK.rund(st(k + 1)); d = MUSIKK.rund(d - a); k++; }
+    ut.push(ut.length ? { ...e, t, d, takt: k, bind: !e.pause, ord: "", fra: e.t } : e); return ut;
+  }
   function pause(x, y, d) {   // y = midtlinjen
     if (d >= 4) return `<rect x="${x - 7}" y="${y - 10}" width="14" height="5.500" fill="${INK}"/>`;
     if (d >= 2) return `<rect x="${x - 7}" y="${y - 5.5}" width="14" height="5.500" fill="${INK}"/>` + (er(d, 3) ? `<circle cx="${x + 12}" cy="${y - 5}" r="2" fill="${INK}"/>` : "");
@@ -48,7 +55,7 @@ const ARK = (() => {
     const hender = ry ? ["h"] : v.system ? ["h", "v"] : [P.h.length ? "h" : null, P.v.length ? "v" : null].filter(Boolean); if (!hender.length) hender.push("h");
     const fort = ry ? 0 : (P.s && P.s.toneart) || 0, faste = {};
     (fort > 0 ? KRYSS.slice(0, fort) : BESS.slice(0, -fort)).forEach(b => { faste[b] = fort > 0 ? "#" : "b"; });
-    const steg = new Map(P.steg.map(s => [s.t, s.i])), ev = { h: P.h.flatMap(e => delOpp(e, P)), v: P.v.flatMap(e => delOpp(e, P)) }, akkord = {}; let harOrd = false;
+    const steg = new Map(P.steg.map(s => [s.t, s.i])), del = e => (ry || e.delt ? [e] : delTakt(e, P)).flatMap(x => delOpp(x, P)), ev = { h: P.h.flatMap(del), v: P.v.flatMap(del) }, akkord = {}; let harOrd = false;
     for (const h of hender) akkord[h] = Math.max(1, ...ev[h].map(e => e.toner.length));
     // Trinn, fortegn og retning på halsen
     for (const h of hender) {
@@ -56,7 +63,7 @@ const ARK = (() => {
       for (const e of ev[h]) {
         if (e.takt !== takt) { takt = e.takt; loep = {}; }
         if (e.ord) harOrd = true;
-        e.v = verdi(e.d); e.i = steg.get(e.bind ? e.fra : e.t);
+        e.v = verdi(e.d); e.i = e.si !== undefined ? e.si : steg.get(e.bind ? e.fra : e.t);
         e.q = e.toner.map(x => { const p = ry ? 34 : trinn(x.n), d = MUSIKK.del(x.n), gj = loep[p] !== undefined ? loep[p] : faste[d.b] || ""; let f = ""; if (!ry && gj !== d.f) { loep[p] = d.f; f = d.f || "n"; } return { x, p, f, b: d.b }; });
         if (e.pause) continue;
         const ps = e.q.map(q => q.p), mid = BUNN[h] + 4; e.hoy = Math.max(...ps); e.lav = Math.min(...ps);
@@ -65,22 +72,22 @@ const ARK = (() => {
     }
     const B = v.bokstaver ? 1 : 0, rx = B ? 7.8 : 6.7, ryy = B ? 6.1 : 5;
     /* ---- Vannrett: én kolonne for hvert tidspunkt i hver takt ---- */
-    const antT = Math.max(1, P.takter), takter = Array.from({ length: antT }, () => new Set());
+    const antT = Math.max(1, P.takter, ...hender.flatMap(h => ev[h].map(e => e.takt + 1))), takter = Array.from({ length: antT }, () => new Set());
     for (const h of hender) for (const e of ev[h]) takter[e.takt] && takter[e.takt].add(e.t);
-    const kx = new Map(), streker = []; let x = v.luft === undefined ? 6 : v.luft; const start = k => k <= 0 ? 0 : P.op ? P.op + (k - 1) * L : k * L;
+    const kx = new Map(), streker = [], luft = v.luft === undefined ? 6 : v.luft; const start = k => k <= 0 ? 0 : P.op ? P.op + (k - 1) * L : k * L;
     const paa = (h, t) => ev[h].find(e => e.t === t);
-    const forsteK = [];
-    takter.forEach((s, k) => {
-      const ts = [...s].sort((a, b) => a - b), slutt = Math.min(P.slutt, start(k + 1)); x += 8; forsteK.push(x);
-      ts.forEach((t, i) => {
+    const forsteK = [], kol = takter.map((s, k) => {
+      const ts = [...s].sort((a, b) => a - b), slutt = Math.min(P.slutt, start(k + 1));
+      return ts.map((t, i) => {
         const d = (i + 1 < ts.length ? ts[i + 1] : slutt) - t, es = hender.map(h => paa(h, t)).filter(Boolean);
         const f = Math.max(0, ...es.map(e => e.fort || 0)), sek = es.some(e => e.sek), foran = (f ? 11 + (f > 1 ? 7 : 0) : 0) + (sek ? 4 : 0);
         const ord = Math.max(0, ...es.map(e => (v.ord && e.ord ? e.ord.length * 7.4 + 8 : 0))), bas = 25 + 15 * Math.log2(1 + Math.max(.2, d) * 2) - (d < .5 ? 4 : 0);
-        const w = Math.max(bas + foran + (sek ? 8 : 0), ord);
-        kx.set(t, x + foran + (ord > bas + foran ? ord / 2 - 6 : 14)); x += w;
+        return { t, w: Math.max(bas + foran + (sek ? 8 : 0), ord), inn: foran + (ord > bas + foran ? ord / 2 - 6 : 14) };
       });
-      x += 4; streker.push(x);
     });
+    // På et noteark med flere linjer strekkes takten så linjen fyller bredden (v.bredde)
+    const sumW = kol.flat().reduce((a, q) => a + q.w, 0), strekk = v.bredde ? Math.max(.8, (v.bredde - luft - 4 - antT * 12) / sumW) : 1; let x = luft;
+    kol.forEach(l => { x += 8; forsteK.push(x); l.forEach(q => { kx.set(q.t, x + q.inn); x += q.w * strekk; }); x += 4; streker.push(x); });
     const W = x + 4, tider = [...kx.keys()].sort((a, b) => a - b);
     const xt = t => { if (kx.has(t)) return kx.get(t); let i = 0; while (i < tider.length && tider[i] < t) i++; const a = i ? tider[i - 1] : 0, b = i < tider.length ? tider[i] : P.slutt, xa = i ? kx.get(a) : 6, xb = i < tider.length ? kx.get(b) : W - 4; return b > a ? xa + (xb - xa) * (t - a) / (b - a) : xb; };
     const slagL = P.slagN === 8 && P.slagT % 3 === 0 ? 1.5 : 1, bjelker = {};
@@ -104,6 +111,7 @@ const ARK = (() => {
       m.y = y + (ry ? 34 : -topp) + 2; y = m.y + (ry ? 44 : bunn) + 4;
       if (h === "v" && fing) { m.f = y; y += fh; }
       if (v.rad && !ry) { m.rb = 27; m.r = y + 2; y += (m.rb + 3) * akkord[h] + 3; }
+      if (v.navn && !v.rad && !ry) { m.navn = y + 13; y += 15 * akkord[h] + 3; }
       if (v.ord && ev[h].some(e => e.ord)) { m.ord = y + 12; y += 17; }
       if (h === hender[0] && P.s && (P.s.dyn || P.s.kile)) { m.dyn = y + 13; y += 18; }
       if (h === hender[hender.length - 1] && P.s && P.s.ped) { m.ped = y + 13; y += 18; }
@@ -113,7 +121,7 @@ const ARK = (() => {
     const H = Math.max(y + 3, ry ? 0 : mål[hender[hender.length - 1]].y + (hender[hender.length - 1] === "h" ? 60 : 44));
     const Y = (h, p) => mål[h].y + 40 - (p - BUNN[h]) * 5;
     /* ---- Den faste delen til venstre: nøkkel, fortegn og taktart ---- */
-    const fb = ry ? 24 : 40 + Math.abs(fort) * 8.5 + (fort ? 6 : 0) + 20 + (hender.length > 1 ? 8 : 0), x0 = hender.length > 1 ? 11 : 3; let fast = "";
+    const fb = ry ? 24 : 40 + Math.abs(fort) * 8.5 + (fort ? 6 : 0) + (v.linje && v.utenTakt ? 2 : 20) + (hender.length > 1 ? 8 : 0), x0 = hender.length > 1 ? 11 : 3; let fast = "";
     const linjer = (h, a, b) => (ry ? [2] : [0, 1, 2, 3, 4]).map(k => `<path d="M${a} ${mål[h].y + k * 10}H${b}" stroke="${INK}" stroke-width="1.100" opacity=".7"/>`).join("");
     for (const h of hender) {
       const m = mål[h]; fast += linjer(h, x0, fb);
@@ -133,9 +141,9 @@ const ARK = (() => {
     let ut = hender.map(h => linjer(h, 0, W)).join("");
     const fraY = mål[hender[0]].y, til = hender[hender.length - 1], tilY = mål[til].y + 40;
     streker.forEach((sx, k) => {
-      const s = k === streker.length - 1 && !v.utenSlutt;
+      const s = k === streker.length - 1 && !v.utenSlutt && !v.linjeslutt;
       const [a, b] = ry ? [fraY + 4, fraY + 36] : [fraY, tilY];
-      if (k < streker.length - 1 || s) ut += s ? `<path d="M${sx - 5} ${a}V${b}" stroke="${INK}" stroke-width="1.500"/><path d="M${sx} ${a}V${b}" stroke="${INK}" stroke-width="4"/>` : `<path d="M${sx} ${a}V${b}" stroke="${INK}" stroke-width="1.500"/>`;
+      if (k < streker.length - 1 || s || v.linjeslutt) ut += s ? `<path d="M${sx - 5} ${a}V${b}" stroke="${INK}" stroke-width="1.500"/><path d="M${sx} ${a}V${b}" stroke="${INK}" stroke-width="4"/>` : `<path d="M${sx} ${a}V${b}" stroke="${INK}" stroke-width="1.500"/>`;
     });
     // Uttrykk: dyn [[slag, "p"]], kile [[fra, til, "opp"|"ned"]], bue [[fra, til]], ped [[slag, "ned"|"opp"]]
     const X = P.s || {}, mh = mål[hender[0]];
@@ -143,7 +151,7 @@ const ARK = (() => {
     (X.kile || []).forEach(([a, b, r]) => { const xa = xt(a) + 10, xb = xt(b) - 6, c = mh.dyn - 5, [o, u] = r === "opp" ? [0, 6] : [6, 0]; ut += `<path d="M${xa} ${c - o}L${xb} ${c - u}M${xa} ${c + o}L${xb} ${c + u}" stroke="${INK}" stroke-width="2" stroke-linecap="round" fill="none"/>`; });
     (X.bue || []).forEach(([a, b]) => { const h = hender[0], l = ev[h].filter(e => !e.pause && e.t >= a && e.t <= b); if (!l.length) return; const xa = xt(a), xb = xt(l[l.length - 1].t), yb = Math.min(...l.map(e => (e.v.hals && e.opp ? Y(h, e.hoy) - 34 : Y(h, e.hoy) - 9))) - 2; ut += `<path d="M${xa} ${yb}Q${(xa + xb) / 2} ${yb - 11} ${xb} ${yb}Q${(xa + xb) / 2} ${yb - 7.5} ${xa} ${yb}Z" fill="${INK}" stroke="${INK}" stroke-width="1"/>`; });
     (X.ped || []).forEach(([t, a]) => { const m = mål[hender[hender.length - 1]]; ut += a === "ned" ? `<text x="${xt(t) - 8}" y="${m.ped}" font-size="15" font-weight="800" font-style="italic" font-family="Georgia,serif" fill="${INK}">Ped.</text>` : `<text x="${xt(t) - (X.ped.some(q => q[0] === t && q[1] === "ned") ? 27 : 8)}" y="${m.ped + 3}" font-size="18" fill="${INK}">✱</text>`; });
-    if (akk) takter.forEach((_, k) => { const nr = (P.fra || 0) + k - (P.s.opptakt ? 1 : 0), a = nr >= 0 ? akk[nr] : null; if (!a) return; a.forEach((n, i) => { const t = start(k) + i * L / a.length; ut += `<text class="akk" x="${xt(MUSIKK.rund(t)) - 9}" y="${mål.akk}" font-size="16" font-weight="800" fill="#7a1fd0">${esc(MUSIKK.visAkkord(n))}</text>`; }); });
+    if (akk) takter.forEach((_, k) => { const nr = (P.fra || 0) + k - (P.s.opptakt ? 1 : 0), a = nr >= 0 ? akk[nr] : null; if (!a) return; let t = start(k); a.forEach(x => { const [n, d] = x.split(":"), t0 = t; t += d ? +d : L / a.length; if (n === "N") return; ut += `<text class="akk" x="${xt(MUSIKK.rund(t0)) - 9}" y="${mål.akk}" font-size="16" font-weight="800" fill="#7a1fd0">${esc(MUSIKK.visAkkord(n))}</text>`; }); });
     for (const h of hender) {
       const m = mål[h];
       const { gr, grupper } = bjelker[h];
@@ -173,7 +181,10 @@ const ARK = (() => {
         });
         if (m.f !== undefined) e.q.slice().reverse().forEach((n, i) => { if (n.x.f && !e.bind) s += `<text x="${cx}" y="${m.f + 11 + i * 13}" font-size="13" font-weight="800" text-anchor="middle" fill="${INK}">${n.x.f}</text>`; });
         let boble = "";
-        if (e.bind && !e.pause) { const xa = kx.get(e.fra); e.q.forEach((n, i) => { const o = e.q.length > 1 ? (i ? -1 : 1) : opp ? 1 : -1, ny = (ry ? m.y + 20 : Y(h, n.p)) + o * (ryy + 3); s += `<path class="bind" d="M${xa + 4} ${ny}Q${(xa + cx) / 2} ${ny + o * 9} ${cx - 4} ${ny}Q${(xa + cx) / 2} ${ny + o * 5.5} ${xa + 4} ${ny}Z" fill="${INK}" stroke="${INK}" stroke-width="1"/>`; }); }
+        if (e.bind && !e.pause) { const xa = kx.has(e.fra) ? kx.get(e.fra) : cx - 30; e.q.forEach((n, i) => { const o = e.q.length > 1 ? (i ? -1 : 1) : opp ? 1 : -1, ny = (ry ? m.y + 20 : Y(h, n.p)) + o * (ryy + 3); s += `<path class="bind" d="M${xa + 4} ${ny}Q${(xa + cx) / 2} ${ny + o * 9} ${cx - 4} ${ny}Q${(xa + cx) / 2} ${ny + o * 5.5} ${xa + 4} ${ny}Z" fill="${INK}" stroke="${INK}" stroke-width="1"/>`; }); }
+        // Holdes tonen over til neste linje på notearket, begynner buen her og fortsetter der
+        if (v.linjeslutt && e.over && e.takt === antT - 1 && !e.pause) e.q.forEach((n, i) => { const o = e.q.length > 1 ? (i ? -1 : 1) : opp ? 1 : -1, ny = Y(h, n.p) + o * (ryy + 3); s += `<path d="M${cx + 4} ${ny}Q${(cx + W) / 2} ${ny + o * 8} ${W - 2} ${ny + o * 3}" fill="none" stroke="${INK}" stroke-width="1.700"/>`; });
+        if (m.navn !== undefined && !e.bind) e.q.slice().reverse().forEach((n, i) => { boble += `<text x="${cx}" y="${m.navn + i * 15}" font-size="14.500" font-weight="800" text-anchor="middle" fill="${INK}">${visN(n.x.n)}</text>`; });
         if (m.r !== undefined && !e.bind) {
           const bx = cx - 14, bw = Math.max(27, xt(MUSIKK.rund(e.t + (e.hele || e.d))) - 14 - bx - 4);
           e.q.slice().reverse().forEach((n, i) => {
@@ -192,7 +203,7 @@ const ARK = (() => {
         ut += `<g class="bjelke" data-i="${q.e.map(e => e.i).join(" ")}">${s}</g>`;
       });
     }
-    return { fast, ut, W, H, fb, kx, xt, mål, hender };
+    return { fast, ut, W, H, fb, kx, xt, mål, hender, streker };
   }
 
   const FONT = `font-family="'Baloo 2',system-ui,sans-serif"`;
@@ -248,5 +259,5 @@ const ARK = (() => {
     bygg(); if (ro) ro.observe(el); el.scrollLeft = 0;
     return { naa, feil, vis: visNote, tid, x, bygg, valg: v => { Object.assign(valg, v); bygg(); }, i: () => naaI, stopp() { stoppRull(); if (ro) ro.disconnect(); el.removeEventListener("click", klikk); ["pointerdown", "wheel", "touchstart"].forEach(h => el.removeEventListener(h, stoppRull)); el.classList.remove("ark", "ark-to"); el.innerHTML = ""; } };
   }
-  return { lag, bilde, verdi, tegn, BUNN };
+  return { lag, bilde, verdi, tegn, delTakt, BUNN, FONT };
 })();
