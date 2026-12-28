@@ -9,7 +9,8 @@
      4. Piano eller stemme: en pianotone kommer brått og ligger helt stille i høyden. Snakk og sang glir og sveller, og teller ikke.
         Klang i rommet får noen overtoner til å skjelve, og det rammer noen tangenter mer enn andre. Derfor er kravet mildt når tonen
         passer svært godt med tangenten (det gjør stemmer nesten aldri), og strengt når den ikke gjør det (krav()).
-     5. Læring: hvordan hver tangent klinger på akkurat dette pianoet, i dette rommet, huskes på enheten (laert). Det læres litt av hver tone
+     5. Hammerslaget: et lite nettverk følger tangenten øvelsen venter på (lagSlag). Det er det som hører pianoet når noen synger med.
+     6. Læring: hvordan hver tangent klinger på akkurat dette pianoet, i dette rommet, huskes på enheten (laert). Det læres litt av hver tone
         som høres sikkert, og på siden «Lær siden pianoet ditt» (laer). Ligner lyden på det som er lært, slipper en svak tone lettere gjennom.
    En riktig tone teller så snart den er sikker (ca. 0,12 s). En feil tone må være tydelig og vare, så dunk og etterklang
    ikke blir til feil. Prøv endringer med node pianoboka/lytt-test.js.
@@ -37,12 +38,67 @@ const LYTT = (() => {
     };
   }
 
+  /* Hammerslaget: et lite nettverk (slagnett.js) som følger tangenten øvelsen venter på, og svarer på ett spørsmål: ble akkurat den slått an nå?
+     Det ser på de ti første deltonene og mellomrommene mellom dem, fra 64 ms før til 96 ms etter, og har øvd på pianolyd med sang i samme tone,
+     snakk, andre tangenter, dunk og klang i rommet. Slik høres pianoet også når barnet synger med. Se lag/slagnett/. */
+  function lagSlag(sr) {
+    if (typeof SLAGNETT === "undefined") return null;
+    const PRE = 8, POST = 13, T = 21, H = 10, W2 = Math.round(.022 * sr), W = W2 * 2, HOPP = Math.round(.008 * sr), V = {}, bin = atob(SLAGNETT.v), vindu = new Float64Array(W2); let p = 0, sv = 0;
+    for (const [k, form, s] of SLAGNETT.lag) { const n = form.reduce((a, x) => a * x, 1), l = V[k] = new Float32Array(n); for (let i = 0; i < n; i++) { const q = bin.charCodeAt(p++); l[i] = (q > 127 ? q - 256 : q) * s; } }
+    for (let i = 0; i < W2; i++) sv += vindu[i] = .5 - .5 * Math.cos(2 * Math.PI * (i + .5) / W2); // to og to lydprøver slås sammen: halve arbeidet, og ingenting av pianoet ligger så høyt
+    const A = V["c1.bias"].length, B = V["c2.bias"].length, D = V["f1.bias"].length, o1 = new Float32Array(A * 72), o2 = new Float32Array(B * 21), x = new Float32Array(4 * H * T), tabeller = new Map(), spor = new Map();
+    function nett(m) {
+      const w1 = V["c1.weight"], w2 = V["c2.weight"], f = V["f1.weight"], g = V["f2.weight"], b1 = V["c1.bias"], b2 = V["c2.bias"], n = o2.length; let q = 0;
+      for (let a = 0; a < A; a++) for (let h = 0; h < 8; h++) for (let t = 0; t < 9; t++) { let s = b1[a], w = a * 60; for (let c = 0; c < 4; c++) for (let i = 0; i < 3; i++) { const e = (c * H + h + i) * T + t * 2; s += w1[w] * x[e] + w1[w + 1] * x[e + 1] + w1[w + 2] * x[e + 2] + w1[w + 3] * x[e + 3] + w1[w + 4] * x[e + 4]; w += 5; } o1[q++] = s > 0 ? s : 0; }
+      q = 0; for (let k = 0; k < B; k++) for (let h = 0; h < 3; h++) for (let t = 0; t < 7; t++) { let s = b2[k], w = k * A * 9; for (let c = 0; c < A; c++) for (let i = 0; i < 3; i++) { const e = (c * 8 + h * 2 + i) * 9 + t; s += w2[w] * o1[e] + w2[w + 1] * o1[e + 1] + w2[w + 2] * o1[e + 2]; w += 3; } o2[q++] = s > 0 ? s : 0; }
+      let ut = V["f2.bias"][0]; for (let d = 0; d < D; d++) { const r = d * (n + 1); let s = V["f1.bias"][d] + f[r + n] * (m - 66) / 12; for (let i = 0; i < n; i++) s += f[r + i] * o2[i]; if (s > 0) ut += s * g[d]; } return ut;
+    }
+    // Bølgene som lyden måles mot: ti deltoner og ti mellomrom for tangenten m, stemt som pianoet er
+    function tabell(m, st) {
+      const k = m + "|" + st; let q = tabeller.get(k); if (q) return q; const f0 = 440 * 2 ** ((m - 69 + st / 100) / 12), B0 = .0003 * 2 ** ((m - 60) / 10); q = [];
+      for (let h = 1; h <= 2 * H; h++) { const F = h <= H ? f0 * h * Math.sqrt(1 + B0 * h * h) : f0 * (h - H - .5); if (F >= 5300) { q.push(null); continue; } const w = 2 * Math.PI * F / sr, c = new Float32Array(W2), s = new Float32Array(W2); for (let i = 0; i < W2; i++) { c[i] = Math.cos(w * (2 * i + .5)) * vindu[i] / sv; s[i] = -Math.sin(w * (2 * i + .5)) * vindu[i] / sv; } q.push({ c, s, r: Math.cos(w * HOPP), i: -Math.sin(w * HOPP) }); }
+      if (tabeller.size > 24) tabeller.delete(tabeller.keys().next().value); tabeller.set(k, q); return q;
+    }
+    const nyttSpor = (m, st) => ({ m, st, tab: tabell(m, st), j: 0, n: 0, a: new Float32Array(2 * H * T), c: new Float32Array(H * T), s: new Float32Array(H * T), pr: new Float64Array(H), pi: new Float64Array(H), g: [-99, -99] });
+    function kolonne(q, buf, o) {
+      q.a.copyWithin(0, 1); q.c.copyWithin(0, 1); q.s.copyWithin(0, 1); q.n++;
+      for (let k = 0; k < 2 * H; k++) {
+        const t = q.tab[k], e = k * T + T - 1; if (!t) { q.a[e] = 0; if (k < H) q.c[e] = q.s[e] = 0; continue; } let x0 = 0, y0 = 0; const c = t.c, s = t.s; for (let i = 0, e2 = o; i < W2; i++, e2 += 2) { const v = buf[e2] + buf[e2 + 1]; x0 += v * c[i]; y0 += v * s[i]; }
+        q.a[e] = Math.hypot(x0, y0); if (k < H) { const xr = x0 * q.pr[k] + y0 * q.pi[k], xi = y0 * q.pr[k] - x0 * q.pi[k], ur = xr * t.r - xi * t.i, ui = xr * t.i + xi * t.r, d = Math.hypot(ur, ui) + 1e-20; q.c[e] = ur / d; q.s[e] = ui / d; q.pr[k] = x0; q.pi[k] = y0; }
+      }
+    }
+    function svar(q) {
+      let ref = 1e-12, stiger = 0; for (let i = 0; i < H * T; i++) if (q.a[i] > ref) ref = q.a[i];
+      // Uten at minst to deltoner øker nå, er det ikke noe slag, og da trengs ikke nettet
+      for (let h = 0; h < H; h++) { const e = h * T, etter = Math.max(q.a[e + 10], q.a[e + 11], q.a[e + 12]); if (etter > ref * .03 && etter > 1.12 * Math.min(q.a[e + 4], q.a[e + 5], q.a[e + 6])) stiger++; } if (stiger < 2) return -20;
+      for (let c = 0; c < 2 * H; c++) for (let k = 0, e = c * T; k < T; k++, e++) x[e] = q.tab[c] ? Math.max(-7, Math.min(0, Math.log(q.a[e] / ref + 1e-6))) / 3.5 + 1 : -1;
+      for (let h = 0; h < H; h++) for (let k = 0; k < T; k++) { const e = h * T + Math.max(k, 1); x[(2 * H + h) * T + k] = q.tab[h] ? q.c[e] : 0; x[(3 * H + h) * T + k] = q.tab[h] ? q.s[e] : 0; } return nett(q.m);
+    }
+    return {
+      // Følger tangentene i «nokler» til og med siste lydprøve. Svarer med [{ m, n, g }]: slaget kom ved lydprøve n, og g sier hvor sikkert det er (over 0 er mer sannsynlig enn ikke)
+      se(buf, slutt, nokler, stemt) {
+        const ut = [], st = Math.round(stemt / 6) * 6, siste = Math.floor((slutt - W) / HOPP), start = slutt - buf.length; for (const m of [...spor.keys()]) if (!nokler.includes(m)) spor.delete(m);
+        for (const m of nokler) {
+          let q = spor.get(m); if (!q || q.st !== st || siste - q.j > 60) { q = nyttSpor(m, st); q.j = siste - T - 3; spor.set(m, q); }
+          while (q.j < siste) { q.j++; const o = q.j * HOPP - start; if (o < 0) continue; kolonne(q, buf, o); if (q.n < T + 1) continue; q.g = [q.g[1], svar(q)]; ut.push({ m, n: (q.j - POST + 1) * HOPP + W / 2, g: Math.min(q.g[0] === -99 ? q.g[1] : q.g[0], q.g[1]) }); }
+        }
+        return ut;
+      },
+      // Ble tangenten m slått an ved lydprøve n? Null hvis lyden ikke rekker langt nok ennå.
+      sjekk(buf, slutt, m, n, stemt) {
+        if (m < 43 || m > 90) return null; const st = Math.round(stemt / 6) * 6, midt = Math.round((n - W / 2) / HOPP), start = slutt - buf.length, q = nyttSpor(m, st); let maks = -99; if ((midt + POST) * HOPP + W > slutt) return null;
+        for (let j = midt - PRE - 4; j <= midt + POST + 1; j++) { const o = j * HOPP - start; if (o < 0 || o + W > buf.length) continue; kolonne(q, buf, o); if (q.n > T) maks = Math.max(maks, svar(q)); } return maks;
+      }
+    };
+  }
+
   /* Hører på en strøm av lyd. se(buf, slutt): buf er de siste lydprøvene, og slutt er nummeret på den siste. Svarer med
-     det som er hørt siden sist: [{ m, sikker }], der m er tangenten. riktig(m) sier om en tone er en av dem vi venter på. */
+     det som er hørt siden sist: [{ m, sikker }], der m er tangenten. riktig(m) sier om en tone er en av dem vi venter på, og venter er de samme
+     tonene som tall (høyst fire, ellers brukes ikke nettet til å lete). */
   function lagHorer(sr, laert = {}) {
     const HOPP = Math.round(sr * .0107), N1 = 1024, N2 = 8192, f1 = lagFft(N1), f2 = lagFft(N2), k0 = Math.ceil(90 * N1 / sr), k1 = Math.floor(5000 * N1 / sr), hz = sr / N2, B1 = Math.ceil(75 / hz), B2 = Math.floor(5200 / hz);
     const bilder = Array.from({ length: 5 }, () => new Float32Array(N1 / 2)), etter = new Float32Array(N2 / 2), foer = new Float32Array(N2 / 2), nytt = new Float32Array(N2 / 2);
-    let neste = 0, nr = 0, stoy = 0, sterk = 0, anslag = [], hort = -1e9, sist = -1e9, stemt = 0, tak = 0, niva = 0, siste = null; let laerer = null; const VINDU = Float64Array.from({ length: Math.round(sr * .044) }, (_, i, L = Math.round(sr * .044)) => .5 - .5 * Math.cos(2 * Math.PI * (i + .5) / L)), REST = .14, STIG = 4, FOER = .8, TID = .36;
+    let neste = 0, nr = 0, stoy = 0, sterk = 0, anslag = [], hort = -1e9, sist = -1e9, stemt = 0, tak = 0, niva = 0, siste = null; let laerer = null, okt = 0; const slag = lagSlag(sr), OKT = [0, 0, 0], VINDU = Float64Array.from({ length: Math.round(sr * .044) }, (_, i, L = Math.round(sr * .044)) => .5 - .5 * Math.cos(2 * Math.PI * (i + .5) / L)), REST = .14, STIG = 4, FOER = .8, TID = .36, GRENSE = 2, slagSist = new Map();
     // Hvor mye av toppene i «nytt» som passer med tangenten m
     let topper = [], sum = 0;
     function finnTopper() {
@@ -66,8 +122,19 @@ const LYTT = (() => {
       return { L, H: naa - a.n, b, c, kl, forhold: maks / (fm || 1e-9), maks };
     }
     return {
-      se(buf, slutt, riktig = () => false) {
-        const ut = []; if (!neste || slutt - neste > buf.length / 2) neste = slutt - HOPP;
+      se(buf, slutt, riktig = () => false, venter = []) {
+        const ut = [];
+        // Først nettet: tangentene vi venter på, og de samme en oktav opp og ned (noen spiller et annet sted på pianoet)
+        if (slag && venter.length && venter.length <= 4) {
+          const nokler = [...new Set(OKT[okt] >= 8 ? venter.map(m => m + [0, 12, -12][okt]) : venter.flatMap(m => [m, m + 12, m - 12]))].filter(m => m >= 45 && m <= 88); let best = null;
+          for (const h of slag.se(buf, slutt, nokler, stemt)) {
+            const o = venter.includes(h.m) ? 0 : venter.includes(h.m - 12) ? 1 : 2, q = laert[h.m], krav_ = (q && q.g > 0 && q.n >= 3 ? Math.max(1, Math.min(GRENSE, q.g * .45)) : GRENSE) + (o === okt ? 0 : 1), f = slagSist.get(h.m % 12), siden = f === undefined ? 9 : (h.n - f) / sr;
+            if (siden < .16 || h.g < krav_ + (siden < .3 ? 1 : 0)) continue; // det samme slaget skal ikke telle to ganger
+            slagSist.set(h.m % 12, h.n); best = { m: h.m, p: 1, n: h.n, g: h.g }; OKT[o]++; if (OKT[o] > OKT[okt] + 2) okt = o; // spilles det hele tiden i samme oktav, følges bare den
+            const g = laert[h.m]; if (g) g.g = +((g.g || h.g) * .85 + h.g * .15).toFixed(2); siste = { a: { n: h.n }, m: h.m }; hort = Math.max(hort, h.n); sist = slutt; ut.push(best);
+          }
+          if (best) anslag = anslag.filter(a => a.n > best.n + sr * .09);
+        } if (!neste || slutt - neste > buf.length / 2) neste = slutt - HOPP;
         for (; neste <= slutt; neste += HOPP) {
           const p = buf.length - (slutt - neste) - N1; if (p < 0) continue; const x = bilder[nr % 5], y = bilder[(nr + 3) % 5], z = bilder[(nr + 2) % 5]; nr++; f1(buf, p, N1, x);
           let flyt = 0, alt = 0; for (let k = k0; k < k1; k++) { const d = x[k] - Math.max(y[k], z[k]); if (d > 0) flyt += d; alt += x[k]; } if (nr < 6) { tak = alt; stoy = flyt; continue; }
@@ -83,7 +150,7 @@ const LYTT = (() => {
         }
         return ut;
       },
-      laer(m) { laerer = m; anslag = []; }, niva: () => niva, stopp() { anslag = []; }, siste: () => siste, sist: () => sist,
+      laer(m) { laerer = m; anslag = []; slagSist.clear(); }, slag: () => slag, niva: () => niva, stopp() { anslag = []; }, siste: () => siste, sist: () => sist,
       // Er tonen m med i det som kom ved siste anslag? Den må ha sin egen grunntone, ikke bare være overtone av en annen.
       med(buf, slutt, m) {
         if (!siste) return false; const a = siste.a, naa = Math.min(slutt, a.n + Math.round(sr * .2)); if (naa - a.n < sr * .11 || slutt - a.n > sr * .6) return false; const r = maal(buf, slutt, a, naa); if (!r) return false;
@@ -137,10 +204,13 @@ const LYTT = (() => {
       }
       if (!funn && siste_ && !a.svakt && r.b !== v && r.b.p > .5 && r.b.p > r.c.p * 1.22 && r.forhold > .3 && !(v && v.p > r.b.p * .7) && piano(buf, slutt, a, r, r.b.m) >= (r.b.p > .76 ? .4 : .7)) funn = r.b;
       // Et svakt anslag midt i en sterk klang (svakt) teller bare når det er samme tone en gang til.
+      // Nettet har siste ord: en gal tone må være et tydelig slag, og en riktig må i hvert fall ikke være sang
+      if (funn && slag) { const g = Math.max(...[funn.m, funn.m - 12, funn.m + 12].map(m => slag.sjekk(buf, slutt, m, a.n, stemt)).map(q => (q === null ? -99 : q))); if (g > -99 && g < (riktig(funn.m) ? .5 : 1.5)) funn = null; }
       // Får ingen ja, prøves det igjen med litt mer lyd. Etter en stund er dunket og de første ekkoene over.
       if (!funn) { if (helt || (siste_ && !(v && v.p > r.b.p * .7))) a.ferdig = true; return; }
+      if (funn === v && slag && OKT[okt] >= 8) OKT.fill(0); // nettet hørte det ikke: kanskje det spilles i en annen oktav nå
       if (funn === v && v.p > .62) husk(v.m, v.p, j, avtrykk(v.m));
-      a.ferdig = true; siste = { a, m: funn.m };
+      a.ferdig = true; siste = { a, m: funn.m }; const forrS = slagSist.get(funn.m % 12); if (forrS !== undefined && Math.abs(a.n - forrS) < sr * .12) return; slagSist.set(funn.m % 12, a.n);
       // Pianoer er ofte stemt litt lavt eller høyt. Det læres sakte av grunntonen i tonene som høres sikkert.
       const f = 440 * 2 ** ((funn.m - 69) / 12), t = topper.filter(q => Math.abs(1200 * Math.log2(q.f / f) - stemt) < 35).sort((x, y) => y.v - x.v)[0]; if (t && funn.p > .5 && sek > .1) stemt = Math.max(-40, Math.min(40, stemt + (1200 * Math.log2(t.f / f) - stemt) * .15));
       ut.push({ m: funn.m, p: funn.p });
@@ -161,7 +231,10 @@ const LYTT = (() => {
     const id = M.nr = (M.nr || 0) + 1; mal = nyttMal; clearTimeout(M.slukk); if (PIANO.okt) PIANO.okt(true); ac = PIANO.start(); if (!ac) return false;
     if (!lever()) {
       M.ac = null; M.venter = M.venter || navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }).finally(() => { M.venter = null; });
-      try { M.strom = await M.venter; }
+      try {
+        M.strom = await M.venter; // noen nettlesere slår på støyfjerning for stemmer likevel, og den demper pianoet: be om å få den av
+        const sp = M.strom.getAudioTracks()[0], inn = sp && sp.getSettings ? sp.getSettings() : {}; if (inn.echoCancellation || inn.noiseSuppression || inn.autoGainControl) await sp.applyConstraints({ echoCancellation: false, noiseSuppression: false, autoGainControl: false }).catch(() => {});
+      }
       catch (e) { if (id !== M.nr) return false; if (PIANO.okt) PIANO.okt(false); if (mal && mal.feil) mal.feil("Fikk ikke bruke mikrofonen. Gi nettleseren lov (på iPad: Innstillinger › Safari › Mikrofon)."); return false; }
       if (id !== M.nr) { if (!M.paa) hvil(); return false; }
     }
@@ -185,7 +258,7 @@ const LYTT = (() => {
     if (!M.paa) return; M.raf = requestAnimationFrame(runde); if (!mal) return;
     const na = performance.now(), slutt = Math.round((ac.currentTime !== undefined ? ac.currentTime : (na - M.t0) / 1000) * ac.sampleRate); if (slutt < 8192) return;
     M.an.getFloatTimeDomainData(M.buf);
-    const rett = m => !!mal.riktig(m), l = M.hor.se(M.buf, slutt, rett); if (mal.nivaa) mal.nivaa(Math.round(100 * M.hor.niva()));
+    const rett = m => !!mal.riktig(m), l = M.hor.se(M.buf, slutt, rett, M.laer ? [] : M.akkordTil && mal.mangler ? mal.mangler() : mal.venter ? mal.venter() : []); if (mal.nivaa) mal.nivaa(Math.round(100 * M.hor.niva()));
     if (l.length && !lagreT) lagreT = setTimeout(lagreLaert, 4000);
     // Siden spiller selv, eller øvelsen er opptatt: det som høres nå, teller ikke
     if ((mal.opptatt && mal.opptatt()) || na < M.stille) { M.hor.stopp(); return; }
@@ -200,7 +273,8 @@ const LYTT = (() => {
     for (const h of l) {
       // Spilles det i en annen oktav enn i arket, letes de andre tonene i akkorden opp i den samme oktaven
       const ventet = mal.mangler ? mal.mangler().filter(x => (x - h.m) % 12 === 0) : []; M.skift = ventet.length ? h.m - ventet.reduce((a, x) => (Math.abs(x - h.m) < Math.abs(a - h.m) ? x : a)) : 0;
-      if (mal.vis) mal.vis(h.m); mal.tone(h.m); if (M.akkordTil) break;
+      if (M.akkordTil) { (mal.mangler ? mal.mangler() : []).forEach(x => { if ((x - h.m) % 12 === 0) mal.treff(x); }); if (mal.mangler && !mal.mangler().length) { M.akkordTil = 0; mal.samlet(); } continue; }
+      if (mal.vis) mal.vis(h.m); mal.tone(h.m);
     }
   }
   return { finnes, paa, av, slukk, vil, laer, laert: () => laert, glem, er: () => M.paa, mal: m => { mal = m; M.akkordTil = 0; }, stille: ms => { M.stille = Math.max(M.stille, performance.now() + ms); }, akkordTil: ms => { M.akkordTil = ms ? performance.now() + ms : 0; }, venterAkkord: () => M.akkordTil > 0, _horer: lagHorer, _M: M };
