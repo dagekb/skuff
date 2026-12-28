@@ -640,7 +640,7 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - **Åpen for alle**, se Pinkode-mur. `js/bruker.js` (`BRUKER`) og `css/bruker.css` gir beskjeden om at fremdriften bare lagres i nettleseren, og skjemaet «Lag bruker» (`KONTO.skjema()` med
   `ny` og `ord`). Beskjeden skal stå på forsiden, i øvingen, i bokhylla og i innholdet i leseren til man er logget inn. Det man alt har gjort, følger med til den nye brukeren.
   Den som lager bruker på en åpen side, kommer ikke på ventelisten, og eieren får ikke e-post før de prøver å åpne noe som er låst.
-- Skolen skal ikke lenke til Barnas side (eieren, samme dag). Lenker til andre låste sider (Skriveboka) vises bare når `PINMUR.kan()` sier ja.
+- Skolen skal ikke lenke til Barnas side (eieren, samme dag), unntatt når man kom derfra: Barnas side lenker til `/skolen/?fra=barn`, og da står «← Barnas side» øverst på forsiden av Skolen så lenge fanen er åpen (`skolen-fra-barn` i sessionStorage). Lenker til andre låste sider (Skriveboka) vises bare når `PINMUR.kan()` sier ja.
 - `node skolen/aapen-test.js` prøver alt dette (se toppen av filen).
 - Hele sidebredden brukes (eieren ba om det 28. desember 2026: «bruk hele sidens bredde»). `#app` og toppen har ingen største bredde, bare luft på sidene (`--sm`). Lister og kort får flere spalter,
   og bare selve teksten har en største linjelengde. I øktene står tegningen til venstre og svaret til høyre fra 1100 px. Kartet er fem planeter bortover fra 1000 px. Reglene ligger nederst i `css/stil.css`.

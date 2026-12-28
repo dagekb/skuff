@@ -6,6 +6,11 @@
    Adresse: #3 er 3. trinn. Uten adresse vises trinnet eleven går på, eller det man så på sist (localStorage «skolen-trinn»).
    ============================================================ */
 (() => {
+// Kommer barnet fra Barnas side (/skolen/?fra=barn), står det en lenke tilbake dit øverst, så lenge fanen er åpen. Ellers lenker ikke Skolen dit.
+{
+  let fra = /[?&]fra=barn\b/.test(location.search); try { if (fra) { sessionStorage.setItem("skolen-fra-barn", "1"); history.replaceState(null, "", location.pathname + location.hash); } else fra = !!sessionStorage.getItem("skolen-fra-barn"); } catch (e) {}
+  if (fra) { const a = document.createElement("a"); a.className = "hjem"; a.href = "/barn/"; a.textContent = "← Barnas side"; document.querySelector(".topp").prepend(a); }
+}
 const BOKER_ = typeof BOKLISTE === "undefined" ? [] : BOKLISTE;
 const stor = s => s.charAt(0).toUpperCase() + s.slice(1);
 const lager = v => { try { if (v === undefined) return localStorage.getItem("skolen-trinn"); localStorage.setItem("skolen-trinn", v); } catch (e) {} return null; };

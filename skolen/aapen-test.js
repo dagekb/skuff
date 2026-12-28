@@ -15,6 +15,7 @@ let n = 0, feil = 0; const ok = (v, t, m) => { n++; if (!v) { feil++; console.lo
     const p = await enhet(); for (const s of ["/skolen/", "/skolen/#9", "/skolen/ov/", "/skolen/ov/#planet/5/matte", "/skolen/bok/", "/skolen/bok/#matte-5"]) {
       await p.til(s); ok(!(await mur(p)), s + " er åpen"); ok(!(await p.locator('a[href*="/barn/"]').count()), s + " lenker ikke til Barnas side"); if (s !== "/skolen/ov/" && !/planet/.test(s)) ok(/bare i denne nettleseren/.test(await boks(p)), s + " sier hvor fremdriften ligger", await boks(p));
     }
+    { const b = await enhet(); await b.til("/skolen/?fra=barn"); ok(await b.locator('.topp a[href="/barn/"]').innerText() === "← Barnas side", "fra Barnas side: lenke tilbake"); await b.til("/skolen/ov/"); await b.til("/skolen/"); ok(await b.locator('.topp a[href="/barn/"]').count() === 1, "lenken er der når man kommer tilbake til forsiden av Skolen"); }
     await p.til("/skolen/ov/"); ok(/bare i denne nettleseren/.test(await p.locator("#app").innerText()), "velkomstsiden sier det også"); await p.til("/skolen/#1"); ok(!(await p.locator('a[href^="/skriveboka"]').count()), "ingen lenke til låste Skriveboka");
     await p.til("/skolen/bok/#matte-5-1"); await p.waitForSelector("html.leses-bok"); ok((await boks(p)) === "", "ikke i veien når man leser");
     for (const s of ["/", "/spill/", "/barn/", "/skriveboka/", "/livsplanleggeren/", "/trading/"]) { await p.til(s); ok(await mur(p), s + " er fortsatt låst"); }
