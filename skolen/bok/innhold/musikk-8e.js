@@ -9,11 +9,11 @@ BOKER["musikk-8"].k5 = () => [
 
 Så skjedde det noe. Etter andre verdenskrig vokste økonomien. Flere gikk lenger på skole. Tenåringer fikk **fritid** og **egne penger**, og platespillere og plater ble billigere. For første gang fantes det en stor gruppe som verken var barn eller voksne, og bransjen begynte å lage musikk til dem.
 
-En **ungdomskultur** er lyd, klær, ord og steder som unge deler, gjerne på en måte som får voksne til å spørre om det *må* være så høyt.
+En **ungdomskultur** er lyd, klær, ord og steder som unge deler, gjerne på en måte som får voksne til å spørre om det *må* være så høyt. En mindre gruppe med sin helt egen stil, litt på siden av resten, kalles en **subkultur**. Punkerne ble en av dem.
 
 ### 1950-tallet: rock 'n' roll
 
-I september 1956 gikk en amerikansk rockefilm på kino i Oslo. Etterpå var det bråk i gatene flere kvelder på rad. Avisene skrev om ville tilstander. Musikken ble kalt farlig, og noen mente den burde forbys. To år senere kom den første norske rockeinnspillingen, med **Rocke-Pelle**.
+I september 1956 gikk en amerikansk rockefilm på kino i Oslo. Etterpå var det bråk i gatene flere kvelder på rad. Avisene skrev om ville tilstander. Musikken ble kalt farlig, og noen mente den burde forbys. To år senere kom noen av de første norske rockeplatene. En av artistene kalte seg **Rocke-Pelle**.
 
 ### 1960-tallet: viser og protest
 
@@ -36,6 +36,7 @@ Bandene begynte også å skrive låtene selv. Tekstene handlet om livet deres, i
 
 I 1963 kom **kompaktkassetten**. Nå kunne du ta opp selv, kopiere fra en venn og lage din egen rekkefølge. Bransjen var redd for at ingen ville kjøpe plater. Den samme redselen kom igjen med CD-brenneren, fildelingen og nettet. Hver gang ble musikken værende, mens måten å tjene penger på måtte byttes ut.`,
     { regel: "Når du forklarer en ungdomskultur, spør du:\n1. **Hvem** laget den, og for hvem?\n2. **Hvor** møttes de?\n3. **Hva** var de for eller imot?\n4. **Hvilken teknologi** gjorde det mulig?", navn: "Fire spørsmål" },
+    { eks: "Bruk de fire spørsmålene på hiphopen i Bronx på 1970-tallet.", los: ["**Hvem?** Unge i bydelen, mange av dem svarte og latinamerikanere, laget den for hverandre.", "**Hvor?** På fester i fellesrom, skolegårder og parker. Klubbene inne i byen var dyre og langt unna.", "**For eller imot?** Mest *for*: å få plass, å bli sett og å konkurrere med dans og rim i stedet for å slåss.", "**Teknologi?** To platespillere og en mikser. Da kunne trommestedet gjentas så lenge folk ville danse.", "**Samlet:** Hiphopen ble til fordi unge uten penger til klubber og instrumenter hadde plater, et rom og noen å imponere."] },
     { feil: "Å tro at hvert tiår hadde én lyd. Det er de kjente låtene som blir husket. I 1977 hørte de fleste i Norge på helt andre ting enn punk, og mange punkere ble kjent for ettertida fordi noen tok bilder." }
   ], oppg: [
     O(1, "Hva betyr «gjør det selv» i punken?", "Du trenger ikke å være ekspert eller vente på et plateselskap. Lag musikk, plakater og blader med det du har."),
@@ -51,7 +52,7 @@ I 1963 kom **kompaktkassetten**. Nå kunne du ta opp selv, kopiere fra en venn o
 
 **Firetakt** passer til to bein. Høyre, venstre, høyre, venstre, og du er tilbake der du begynte. **Tretakt** gjør ikke det. Du begynner annenhver takt med motsatt fot, og derfor *snurrer* så mange danser i tre.`,
     { f: F.dansetrinn("vals", { rolle: "forer" }), t: "Grunntrinnet i vals: fram, side, samle – bak, side, samle. Eneren er tyngst. Den som følger, gjør det samme speilvendt." },
-    `Fire ting gjelder i nesten all pardans: Den ene **foreslår** retningen, og den andre **svarer**. Det er ikke bestemt hvem som skal gjøre hva. Hold armene spenstige, ikke stive. Se på partneren, ikke på gulvet.
+    `Noen ting gjelder i nesten all pardans: Den ene **foreslår** retningen, og den andre **svarer**. Det er ikke bestemt hvem som skal gjøre hva. Hold armene spenstige, ikke stive. Se på partneren, ikke på gulvet. Bøy og strekk knærne i takt, så hele kroppen går mykt opp og ned. Det kalles **svikt**.
 
 Og **spør før du tar på noen**. Et nei trenger ingen forklaring. Alle pardanser kan danses side om side uten å holde i hverandre.
 
@@ -76,6 +77,7 @@ Dansere teller til åtte, altså to takter i 4/4. En **åtter** er en setning. T
 
 Her er en åtter vi har laget til boka. Den er ikke gammel, og den har ikke noe navn ennå.`,
     { f: F.koreografi(["steg", "steg", "klapp", "snurr", "lav", "lav", "hopp", "frys"], { takt: "4/4" }), t: "To takter: steg, steg, klapp, snurr – ned, vent, hopp, frys. Laget til boka." },
+    { eks: "Et refreng er på 8 takter i 4/4 og går i 100 bpm. Hvor mange åttere trenger dere, og hvor lenge varer det?", los: ["Tellinger: 8 · 4 = 32.", "Åttere: 32 : 8 = **4**. Det passer nøyaktig til ABAB, så dere trenger bare å lære to ulike.", "Ett slag varer 60 : 100 = 0,6 sekunder. 32 · 0,6 = **19 sekunder**.", "Kommer refrenget tre ganger, danser dere i nesten ett minutt med bare to åttere. Endre slutten den siste gangen, så ingen kjeder seg."] },
     { gjor: "1. Lær åtteren sakte uten musikk. Tell høyt.\n2. Gjør den til 80 bpm, så til 100.\n3. Lag en B-del i gruppa. Den skal være *ulik*: Er A høy og rask, er B lav og langsom.\n4. Sett sammen ABAB. Bestem hvor dere står, og hvem som begynner.\n5. Ta bort **én** bevegelse i hver åtter, og stå stille i stedet. Se på en film av dere selv, hvis alle vil være med på den. Slett den etterpå.\n6. Vis den for en annen gruppe, og få én ting som virket og én ting å prøve.", navn: "Slik gjør dere" },
     `Alle kan ha en rolle. Sitter noen i rullestol, er hjulene bein og armene resten, og en åtter kan lages derfra. Vil noen ikke bli sett på, trengs det folk til å telle inn, styre lyden og bestemme formasjonene. En dans med noen som *måtte* være med, ser akkurat slik ut.`,
     { feil: "Å fylle alle tellingene. En pause på 8 gjør at publikum ser det du gjorde på 7. En frys er det folk husker når de går hjem." }

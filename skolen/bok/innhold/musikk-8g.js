@@ -27,12 +27,13 @@ BOKER["musikk-8"].mer = [...(BOKER["musikk-8"].mer || []), () => [
 
 **Spor 3: Målingen.** 41, 55, 73 og 98 Hz er E, A, D og G: Noen stemte en bass klokka 22.03. Samtidig gikk vifta på 120 Hz uten et eneste hull. Vifta stopper når man slipper sveiva, og den krever begge hender. *Reidar Moen er ute.*
 
-**Spor 4: Kurven.** Ni deler med de rette lengdene er formen til «Under gata»: 80 takter i 80 slag i minuttet er fire minutter. Lyden begynte 22.06 og sluttet 22.10. Fem minutter til holdeplassen gir 22.15. Bussen gikk 22.12, og Gunnhild var med. *Gunnhild Berge er ute.*
+**Spor 4: Kurven.** Ni deler med de rette lengdene er formen til «Under gata»: 80 takter i 80 slag i minuttet er fire minutter. Lyden begynte 22.06 og sluttet 22.10. Fem minutter til holdeplassen gir 22.15. Bussen gikk 22.12, og lappen fra hittegodset viser at trekkspillet til Gunnhild var med den. *Gunnhild Berge er ute.*
 
-**Spor 5: Låtlista.** Samme håndskrift og samme låt. Den nyeste låta er fra 1980, og hylla ble satt opp i september 1986. Lista er altså skrevet mellom 1980 og 1986. Synne ble født i 1983. Hun var tre år da rommet ble stengt. *Synne Dahl er ute.*
+**Spor 5: Låtlista.** Samme håndskrift og samme låt. Den nyeste låta er fra 1980, og hylla ble satt opp i september 1986. Lista er altså skrevet mellom 1980 og 1986. Synne ble født i 1983. Hun var to eller tre år da rommet ble stengt. *Synne Dahl er ute.*
 
-**Spor 6: Klagene.** Igjen står én. Hun klager på 41, 42 og 43 desibel, men ikke på 46. De to kveldene det var sterkest hjemme hos henne, var torsdager klokka ti. Den enkleste forklaringen er at hun ikke var hjemme akkurat da. Hun var en etasje ned.`,
+**Spor 6: Klagene.** Igjen står én. Hun klager på 41, 42 og 43 desibel, men ikke på 46. De to kveldene det var sterkest hjemme hos henne, var torsdager klokka ti. At noen er stille om noe, beviser ingenting alene. Men skrev hun ikke om lyden fordi hun ikke var hjemme akkurat da, passer alt sammen. Hun var en etasje ned.`,
     { f: fig(640, 214, NOKLER.map((k, i) => { const x = 58 + i * 105, sist = k[0].startsWith("Wen"); return strek(`M${x} 30V46`, S, 3) + nokkel(x, 66, 1, sist ? "#e6554a" : "#c9cdd6", 90) + TX(x, 164, k[0].split(" ")[0], { s: 18, f: "var(--ink)" }) + TX(x, 188, sist ? "spor 6" : "spor " + { Rei: 3, Odd: 1, Far: 2, Gun: 4, Syn: 5 }[k[0].slice(0, 3)], { s: 17, v: 500, f: "var(--ink)" }) + (sist ? "" : strek(`M${x - 44} 158H${x + 44}`, ROD, 3)); }).join("") + R(10, 16, 620, 14, "#7d5a36", 4, 2), "Seks nøkler på rad. Fem navn er strøket over: Reidar, Oddvar, Farid, Gunnhild og Synne. Den røde nøkkelen til Wenche henger igjen"), t: "Fem er strøket. Én nøkkel er igjen." },
+    { eks: "Hvor stor feil tåler spor 4? Sett at klokka i måleren gikk ett minutt for fort, og at Gunnhild går til bussen på fire minutter i stedet for fem.", los: ["Lyden begynte da egentlig 22.05 og sluttet 22.09.", "Fire minutters gange: 22.09 + 4 = **22.13**.", "Bussen gikk 22.12. Hun hadde fortsatt kommet for sent, men bare så vidt.", "Sporet tåler begge feilene på en gang. Hadde det bare holdt når *alt* var nøyaktig, burde komiteen ha funnet et spor til."] },
     `### Så spør dere, høflig
 
 Det ville vært lett å stå klare med lommelykt klokka ti. Eirik foreslo det. Borghild så på ham til han sluttet.
@@ -158,12 +159,12 @@ Nederst har noen føyd til med blyant: *Bandet søker ny trommis. Erfaring med k
 
 ### Fra svakt til vilt
 
-Edvard Grieg skrev «I Dovregubbens hall» til et teaterstykke der hovedpersonen blir jaget av troll. Han brukte nesten bare ett virkemiddel om gangen. Melodien er den samme hele tida, men den blir sterkere, raskere og høyere for hver runde. Grieg skal ha blitt så lei av stykket at han knapt orket å høre det. Publikum har aldri vært enige.`,
-    ...sang("dovregubbens_hall", { deler: [[1, 8]], akk: false, av: "Edvard Grieg, fra «Peer Gynt», 1875 (død 1907). Begynnelsen av temaet, flyttet til a-moll.", t: "♪ Hør på nettsiden. Diss og B glir ned mot D. Det er det som gjør det trollsk.", gjor: "1. Lær de fire første taktene i 60 bpm. Tonene ligger tett, så bruk de samme fingrene hver gang.\n2. Spill hele tre ganger etter hverandre: pp i 80, mf i 120 og ff så fort dere klarer *sammen*.\n3. La ett instrument komme til for hver runde.\n4. Bestem hvem som styrer tempoet. Det kan bare være én." }),
+Edvard Grieg skrev «I Dovregubbens hall» til et teaterstykke der hovedpersonen blir jaget av troll. Han brukte nesten bare ett virkemiddel om gangen. Melodien er den samme hele tida, men den blir sterkere, raskere og høyere for hver runde. I et brev fra 1874 klaget Grieg over sin egen musikk til scenen. Den luktet sånn av kukaker og overdreven norskhet, skrev han, at han nesten ikke orket å høre den. Publikum har aldri vært enige.`,
+    ...sang("dovregubbens_hall", { deler: [[1, 8]], akk: false, av: "Edvard Grieg, fra «Peer Gynt», 1875 (død 1907). Begynnelsen av temaet, flyttet til a-moll.", t: "♪ Hør på nettsiden. Den øverste tonen glir E – Diss – D, en halvtone om gangen. Det er det som gjør det trollsk.", gjor: "1. Lær de fire første taktene i 60 bpm. Tonene ligger tett, så bruk de samme fingrene hver gang.\n2. Spill hele tre ganger etter hverandre: pp i 80, mf i 120 og ff så fort dere klarer *sammen*.\n3. La ett instrument komme til for hver runde.\n4. Bestem hvem som styrer tempoet. Det kan bare være én." }),
     `### Alle på en gang
 
 «When the Saints Go Marching In» var en spiritual før den ble jazz. I New Orleans spilte band den på vei hjem fra begravelser. Melodien har mye pause på slutten av hver linje, og der er det plass til svar. Det heter **rop og svar**.`,
-    ...sang("saints", { t: "♪ Hør på nettsiden. Den har bare fem toner, C, D, E, F og G, og kan spilles uten å flytte hånda.", vers: false, gjor: "1. Halve gruppa spiller melodien. Den andre halvdelen svarer i de lange tonene med C–E–G.\n2. Spill åttedelene i svaret med sving: lang–kort.\n3. Bytt roller i andre runde.\n4. La én om gangen finne på noe eget over fire takter med de samme fem tonene. Ingen teller feil." }),
+    ...sang("saints", { t: "♪ Hør på nettsiden. Den har bare fem toner, C, D, E, F og G, og kan spilles uten å flytte hånda.", vers: false, gjor: "1. Halve gruppa spiller melodien. Den andre halvdelen svarer i de lange tonene med tonene i akkorden, for eksempel C–E–G når det står C.\n2. Spill åttedelene i svaret med sving: lang–kort.\n3. Bytt roller i andre runde.\n4. La én om gangen finne på noe eget over fire takter med de samme fem tonene. Ingen teller feil." }),
     `### Når det skal bli stille
 
 «Scarborough Fair» er en gammel engelsk vise der to tidligere kjærester gir hverandre umulige oppgaver. Den ligger i en gammel skala, dorisk, som ligner på moll, men har en lysere sjette tone. Det er tonen **H** i takt 7 som gir den rare, åpne lyden.`,
@@ -172,11 +173,15 @@ Edvard Grieg skrev «I Dovregubbens hall» til et teaterstykke der hovedpersonen
 
 «Korobeiniki» er en russisk vise om en omreisende selger. Mange kjenner den igjen fra et dataspill med klosser som faller. Den passer til å øve på å øke farten uten å miste taket.`,
     ...sang("korobeiniki", { deler: [[1, 8]], t: "♪ Hør på nettsiden. Bytt mellom to akkorder i begynnelsen: E7 og Am.", gjor: "1. Del melodien i fire biter på to takter. Fire spillere tar én hver, og bitene skal henge sammen som én stemme.\n2. Øk med 10 bpm for hver runde. Den som bommer, begynner neste runde.\n3. Slutt på samme tone, samtidig, på en avtalt lyd." }),
+    `### Sett sammen et program
+
+Nå har dere stykker nok til en konsert. Rekkefølgen og tida må også planlegges.`,
+    { regel: "- Velg etter **hvem dere er**, ikke etter hva som er vanskeligst.\n- Begynn med noe som sitter. Slutt med det dere er tryggest på.\n- Regn ett minutt mellom låtene. Noen skal alltid flytte en stol.\n- Ha ett stykke i reserve. Det er det dere kommer til å trenge.", navn: "Slik setter du sammen et program" },
+    { eks: "8B vil ha masurka (24 takter i 3/4, tre ganger, 138 bpm), to vers av «Scarborough Fair» (17 takter i 3/4, 108 bpm), «Saints» (16 takter i 4/4, tre ganger, 132 bpm) og «Under gata». Hvor lenge varer det?", los: ["**Masurka:** 24 · 3 · 3 = 216 slag. 216 : 138 = 1,57 minutter, omtrent 1 min 34 s.", "**Scarborough Fair:** 17 · 3 · 2 = 102 slag. 102 : 108 = 0,94 minutter, omtrent 57 s.", "**Saints:** 16 · 4 · 3 = 192 slag. 192 : 132 = 1,45 minutter, omtrent 1 min 27 s.", "**Under gata:** 4 minutter, som vi fant i 4B. Musikken varer til sammen omtrent 8 minutter.", "Tre bytter på ett minutt hver gir **11 minutter**. Mer enn en firedel av tida går altså til å flytte seg."] },
     `### Til slutt
 
 «Auld Lang Syne» synges ved nyttår og ved avskjeder i store deler av verden. Tittelen er skotsk og betyr omtrent «for lenge siden». Den passer når noe er over, og ingen har lyst til å gå.`,
-    ...sang("auld_lang_syne", { vers: false, b: 760, t: "♪ Hør på nettsiden. Melodien bruker bare fem ulike tonenavn: F, G, A, C og D.", gjor: "1. Syng eller spill første halvdel med bare én stemme og ett instrument.\n2. La alle komme inn i «For auld lang syne».\n3. Finn en annenstemme: Begynn en ters over melodien, og juster der det gnisser.\n4. Hold den siste tonen til den som styrer, lukker hånda." }),
-    { regel: "- Velg etter **hvem dere er**, ikke etter hva som er vanskeligst.\n- Begynn med noe som sitter. Slutt med det dere er tryggest på.\n- Regn ett minutt mellom låtene. Noen skal alltid flytte en stol.\n- Ha ett stykke i reserve. Det er det dere kommer til å trenge.", navn: "Slik setter du sammen et program" }
+    ...sang("auld_lang_syne", { vers: false, b: 760, t: "♪ Hør på nettsiden. Melodien bruker bare fem ulike tonenavn: F, G, A, C og D.", gjor: "1. Syng eller spill første halvdel med bare én stemme og ett instrument.\n2. La alle komme inn i «For auld lang syne».\n3. Finn en annenstemme: Begynn en ters over melodien, og juster der det gnisser.\n4. Hold den siste tonen til den som styrer, lukker hånda." })
   ] },
   { navn: "Å slå opp i", km: "KM13738", oppg: [
     O(1, "Hvilke toner er det i Dm?", "D, F og A."),
@@ -190,16 +195,16 @@ Edvard Grieg skrev «I Dovregubbens hall» til et teaterstykke der hovedpersonen
 ### Tonene
 
 **G-nøkkel.** Linjene nedenfra: E, G, H, D, F. Mellomrommene: F, A, C, E. **F-nøkkel.** Linjene nedenfra: G, H, D, F, A. Mellomrommene: A, C, E, G.`,
-    { f: stabel(F.noter("C4 D4 E4 F4 G4 A4 B4 C5 D5 E5 F5 G5", { navn: true, b: 560 }), F.noter("E2 F2 G2 A2 B2 C3 D3 E3 F3 G3 A3 B3", { nokkel: "f", navn: true, b: 560 })), t: "Øverst G-nøkkel fra C til G. Nederst F-nøkkel fra bassens dypeste E. Bassen skrives en oktav høyere enn den klinger på ordentlige bassnoter. I denne boka står tonene der de klinger." },
+    { f: stabel(F.noter("C4 D4 E4 F4 G4 A4 B4 C5 D5 E5 F5 G5", { navn: true, b: 560 }), F.noter("E2 F2 G2 A2 B2 C3 D3 E3 F3 G3 A3 B3", { nokkel: "f", navn: true, b: 560 })), t: "Øverst G-nøkkel fra C til G. Nederst F-nøkkel fra bassens dypeste E. En elbass klinger en oktav dypere enn den skrives. Slik er det på vanlige bassnoter, og slik er det i denne boka." },
     `### Fortegn og akkorder
 
 De tre viktigste akkordene i en durtoneart er på første, fjerde og femte trinn. Den femte er dominanten. Mollakkorden på sjette trinn er nesten alltid med.`,
     { tab: [["Dur", "Fortegn", "1., 4. og 5. trinn", "Moll"], ["C", "ingen", "C F G", "Am"], ["G", "Fiss", "G C D", "Em"], ["D", "Fiss, Ciss", "D G A", "Hm"], ["A", "Fiss, Ciss, Giss", "A D E", "Fissm"], ["F", "B", "F B C", "Dm"], ["B", "B, Ess", "B Ess F", "Gm"], ["Ess", "B, Ess, Ass", "Ess Ass B", "Cm"]], t: "Molltonearten i siste kolonne har de samme faste fortegnene som durtonearten i den første." },
     `**Slik bygger du en akkord.** Tell halvtoner fra grunntonen. Dur: 4 opp og så 3 til. Moll: 3 opp og så 4 til. Powerakkord: 7 opp. Septimakkord (som G7): dur og så 3 til. Er E den dypeste tonen i en C-akkord, er den i 1. omvending. Er G dypest, er den i 2. omvending.
 
-**Slik flytter du en låt.** Finn hvor mange halvtoner det er fra den gamle grunntonen til den nye. Flytt *alle* akkordene like langt. Dur forblir dur, og moll forblir moll. Sjekk den siste akkorden: Den skal ha samme navn som den nye tonearten.
-
-### Grep på gitar`,
+**Slik flytter du en låt.** Finn hvor mange halvtoner det er fra den gamle grunntonen til den nye. Flytt *alle* akkordene like langt. Dur forblir dur, og moll forblir moll. Sjekk den siste akkorden: Den skal ha samme navn som den nye tonearten.`,
+    { eks: "Flytt Am – F – C – G slik at den begynner på Em.", los: ["Fra A opp til E: B, H, C, Ciss, D, Diss, E. Det er 7 halvtoner.", "F opp 7: Fiss, G, Giss, A, B, H, **C**. C opp 7 er **G**. G opp 7 er **D**.", "Svaret er **Em – C – G – D**. Moll er fortsatt moll, og resten er dur.", "Sjekk i tabellen: Am hører til C-dur, og Em hører til G-dur. Fra C til G er det også 7 opp."] },
+    `### Grep på gitar`,
     { f: grepene("gitar", ["C", "G", "D", "A", "E", "F", "Am", "Em", "Dm", "G7", "E7", "A7"], 96), t: "Ring er åpen streng. Kryss betyr at strengen ikke skal klinge." },
     `### Grep på ukulele`,
     { f: grepene("ukulele", ["C", "G", "D", "A", "F", "Am", "Em", "Dm", "G7"], 82), t: "Ukulelen stemmes G – C – E – A." },

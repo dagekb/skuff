@@ -47,7 +47,7 @@ Beethoven kalte ikke stykket «Måneskinnssonaten». Navnet kom etter hans død.
 
 **Tekstur** er hvor mange lag musikken har, og hvordan de henger sammen. Fire vanlige slag:`,
     { f: to([fig(300, 92, R(0, 0, 300, 92, "#f4f6fa", 6, 1) + strek("M14 50C50 20 80 70 120 44S200 20 286 48", BLA, 5), "Én linje"), 300], [fig(300, 92, R(0, 0, 300, 92, "#f4f6fa", 6, 1) + strek("M14 34C50 10 80 50 120 28S200 10 286 32", BLA, 5) + seri(6, i => R(18 + i * 46, 62, 34, 16, "#d9b45a", 3, 1.4)), "Én linje over en rad med klosser"), 300], [fig(300, 92, R(0, 0, 300, 92, "#f4f6fa", 6, 1) + strek("M14 34C50 8 80 40 130 24S220 40 286 20", BLA, 5) + strek("M14 66C60 86 90 48 140 70S230 50 286 74", ROD, 5), "To linjer som går hver sin vei"), 300], [fig(300, 92, R(0, 0, 300, 92, "#f4f6fa", 6, 1) + ["#3d6fa8", "#4b8063", "#c8483a"].map((c, i) => strek(`M14 ${28 + i * 20}C50 ${8 + i * 20} 80 ${48 + i * 20} 120 ${26 + i * 20}S200 ${8 + i * 20} 286 ${30 + i * 20}`, c, 5)).join(""), "Tre linjer som beveger seg likt"), 300]), t: "Øverst: én stemme alene, og melodi med akkorder. Nederst: to selvstendige melodier (**polyfoni**), og stemmer som følger hverandre i samme rytme." },
-    `Å gå fra tykt til tynt er ofte sterkere enn å gå fra tynt til tykt. Når hele bandet stopper og bare stemmen er igjen, lener alle seg framover.
+    `Synger eller spiller alle den samme melodien samtidig, er det **unisont**: mange folk, men bare ett lag. Å gå fra tykt til tynt er ofte sterkere enn å gå fra tynt til tykt. Når hele bandet stopper og bare stemmen er igjen, lener alle seg framover.
 
 ### Gnissing og hvile
 
@@ -146,6 +146,7 @@ Her er Sannas utkast og den teksten som ble sendt:
 *Sendt:* «Under gata begynner med bare gitar og stemme. I vers 2 kommer en bass som følger basstromma, og da merker man for første gang at rommet er av betong: Det brummer i setet. I broa stopper trommene. Broa har ingen ord ennå, for den som skrev låta, ble ikke ferdig.»
 
 Den første teksten kunne handlet om hva som helst. Den andre kan bare handle om én låt i ett rom.`,
+    { eks: "Ravi har disse stikkordene fra en låt: *1.52 – stopp – bare stemme – så smell – kult*. Gjør dem om til to setninger.", los: ["**Hvor?** 1.52 sier ikke leseren noe. Formen gjør det: Stedet er rett før det siste refrenget.", "**Hva?** «Stopp» er alle instrumentene. «Smell» er trommer og bass sammen på eneren.", "**Hva gjør det?** «Kult» er en mening uten grunn. Hvorfor? Fordi stillheten får deg til å vente.", "**Beskrivelse:** «Rett før det siste refrenget stopper alle instrumentene, og stemmen står alene i én takt.»", "**Vurdering:** «Den takten er det beste i låta, for når trommer og bass kommer tilbake på eneren, kjennes de tyngre enn før.»"] },
     { regel: "- Skriv det **bare du** kan ha hørt.\n- Bruk et fagord når det er det **korteste** ordet, ikke for å virke flink.\n- Skriv *jeg* når det er en mening, og *låta* når det er et faktum.\n- Vær ærlig, men skriv om musikken, ikke om hvordan folk ser ut.", navn: "Når du skriver om musikk" },
     `Skal du skrive om noen du kjenner, eller noen i klassen, er det siste punktet ekstra viktig. En tilbakemelding skal kunne brukes til noe på neste øving. «Du kom inn for tidlig etter broa» kan brukes. «Du er alltid for tidlig» kan ikke.
 
@@ -165,7 +166,13 @@ Fredag 9. april finner Ravi en ny kurve i loggen. Den er fra kvelden før.`,
 
 Juni har telt hopp på kurven. Hun legger arket fra gitarkassa ved siden av, det med *Rolig* og ♩ = 80 øverst.
 
-Borghild har på sin side snakket med sjåføren på 22.12-bussen. Holdeplassen ligger fem minutters gange fra Torgveien. Bussen var i rute den kvelden, og alle de faste passasjerene var med, sier sjåføren. Det er tre stykker. En av dem har alltid et trekkspill på fanget.`,
+Samme ettermiddag kommer Gunnhild innom for å låne stoler. Hun har trekkspillet på ryggen og er både flau og lettet. «Jeg glemte det på bussen i går», sier hun. På veska henger det fortsatt en lapp fra hittegodset: *Funnet på 22.12-bussen fra Torgveien, torsdag 8. april.*
+
+«Var den i rute?» spør Juni.
+
+«På minuttet», sier Gunnhild. «Som alltid.»
+
+Holdeplassen ligger fem minutters gange fra rommet.`,
     { tenk: "**Spor 4.** Hvilken låt viser kurven, og hvordan ser du det? Regn ut når lyden tok slutt. Rekker den som spilte, bussen? Stryk ett navn, og skriv regnestykket ved siden av.", svar: "Tell delene på kurven, og sammenlign med formkartet i 4B. Bruk takter · 4 : 80 for å finne lengden. Legg den til 22.06, og legg så til gangtida. Sammenlign med 22.12 og med nøkkelkortene. Komiteens svar kommer i kapittel 7." }
   ] }
   ],

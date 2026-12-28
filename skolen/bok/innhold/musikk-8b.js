@@ -1,7 +1,7 @@
 /* Musikk 8, kapittel 2 (noter og gehør) og 3 (lyd og musikkprogram). Hjelperne ligger i musikk-8.js. */
 {
 const { S, NATT, PAPIR, GUL, ROD, BLA, GRONN, ORA, LILLA, GRA, P, C, E, R, G, TX, strek, fig, seri, inn, instr, rommet, kasse, sofa, UG, akkL, under, sang, O, to, stabel, tomme, skjema, ark, SKRIFT, MIDI, rull, vei, romgrunn, lampe } = BOKER["musikk-8"].v();
-const bassark = () => ark(640, 380, `<g ${SKRIFT}>` + TX(56, 72, "Refreng, bass", { s: 28, a: "start" }) + "</g>" + inn(F.noter(UG.bassRef.split(" | ").slice(0, 4).join(" | "), { takt: "4/4", nokkel: "f", toneart: -2, b: 760 }), 44, 84, 540, 118) + inn(F.noter(UG.bassRef.split(" | ").slice(4).join(" | "), { nokkel: "f", toneart: -2, b: 760 }), 44, 214, 540, 118) + `<g ${SKRIFT}>` + TX(560, 350, "NB takt 4: Ess, ikke E! Husk b-ene.", { s: 21, a: "end", v: 500, f: "#8a3a2e" }) + "</g>", "Et håndskrevet noteark med en basslinje på åtte takter i F-nøkkel med to faste b-er. Nederst står det: NB takt 4: Ess, ikke E! Husk b-ene");
+const bassark = () => ark(640, 330, `<g ${SKRIFT}>` + TX(56, 66, "Refreng, bass", { s: 28, a: "start" }) + "</g>" + inn(F.noter(UG.bassRef.split(" | ").slice(0, 4).join(" | "), { takt: "4/4", nokkel: "f", toneart: -2, b: 760 }), 44, 74, 540, 118) + inn(F.noter(UG.bassRef.split(" | ").slice(4).join(" | "), { nokkel: "f", toneart: -2, b: 760 }), 44, 176, 540, 118) + `<g ${SKRIFT}>` + TX(560, 304, "NB takt 4: Ess, ikke E! Husk b-ene.", { s: 21, a: "end", v: 500, f: "#8a3a2e" }) + "</g>", "Et håndskrevet noteark med en basslinje på åtte takter i F-nøkkel med to faste b-er. Nederst står det: NB takt 4: Ess, ikke E! Husk b-ene");
 BOKER["musikk-8"].mer = [...(BOKER["musikk-8"].mer || []), () => [
 /* ============================== Kapittel 2 ============================== */
 { navn: "Noter og gehør", f: rommet({ lamper: [[200, 60], [470, 60]], i: [["forsterker", 214, 172, 80], ["elbass", 290, 96, 96, 150], ["notestativ", 400, 120, 90, 140], ["hihat", 520, 130, 90, 130]], alt: "Rommet med en forsterker, en bass, et notestativ og en hi-hat" }),
@@ -24,6 +24,7 @@ De kommer alltid i samme rekkefølge. Kryssene: **Fiss, Ciss, Giss**. B-ene: **B
     { f: to([F.noter("G4 A4 B4 G4", { toneart: 1, takt: "4/4", b: 260 }), 200], [F.noter("D4 E4 F#4 D4", { toneart: 2, takt: "4/4", b: 260 }), 200], [F.noter("A4 B4 C#5 A4", { toneart: 3, takt: "4/4", b: 260 }), 200], [F.noter("F4 G4 A4 F4", { toneart: -1, takt: "4/4", b: 260 }), 200], [F.noter("Bb4 C5 D5 Bb4", { toneart: -2, takt: "4/4", b: 260 }), 200], [F.noter("Eb4 F4 G4 Eb4", { toneart: -3, takt: "4/4", b: 260 }), 200]), t: "Øverst: G-dur, D-dur og A-dur. Nederst: F-dur, B-dur og Ess-dur. Hver takt begynner på grunntonen, men ta aldri den første noten som bevis." },
     { regel: "- **Kryss:** Gå en halvtone *opp* fra det siste krysset. Siste er Ciss, altså D-dur.\n- **B-er:** Den *nest siste* b-en er grunntonen. B-ene er B og Ess, altså B-dur.\n- **Én b** er F-dur. Den må du huske.\n- Ingen fortegn er C-dur.", navn: "Slik finner du durtonearten" },
     `Hver durtoneart deler fortegn med en molltoneart som ligger tre halvtoner lavere. Ett kryss kan være G-dur eller e-moll. Én b kan være F-dur eller d-moll. Se på den siste tonen og den siste akkorden for å avgjøre hvilken.`,
+    { eks: "Et stykke har tre b-er. Melodien begynner på Ess og slutter på C, og den siste akkorden er Cm. Hvilken toneart er det?", los: ["B-ene kommer i rekkefølgen B, Ess, Ass.", "Den nest siste er Ess. *Dur* ville altså vært **Ess-dur**.", "Molltonearten med de samme fortegnene ligger tre halvtoner lavere: D, Dess, C. Det er **c-moll**.", "Slutten avgjør: Tonen C og akkorden Cm hører hjemme i **c-moll**.", "At melodien begynte på Ess, lurte deg kanskje. Begynnelsen er ikke noe bevis."] },
     `### F-nøkkelen
 
 Dype toner ville trengt en skog av hjelpelinjer i G-nøkkel. Derfor brukes **F-nøkkelen** til bass, trombone, cello og venstre hånd på piano. De to prikkene ligger på hver side av linja for **F**.`,
@@ -40,7 +41,7 @@ Mozarts «Rondo alla turca» går i a-moll og har ingen faste fortegn. Likevel e
 **Synkope** er når trykket flytter seg bort fra det tunge slaget. Den vanligste er *kort–lang–kort*. Den lange kommer på «og» og blir liggende over slaget der du ventet noe. Det er synkopen som gjør at du nikker *mellom* slagene.
 
 En **triol** er tre like lange toner der det ellers er plass til to. På ett slag teller du «tri-o-len».`,
-    { f: to([F.hor({ n: "x:.5 x:1 x:.5 x:1 x:1", i: "klapp", bpm: 84 }, { t: "Synkope", takt: "4/4", nokkel: "slag", b: 300, tekst: "kort lang kort tre fi-re" }), 300], [F.hor({ n: "C5:t D5:t E5:t D5:1 C5:t B4:t A4:t G4:1", i: "piano", bpm: 84 }, { t: "Triol", takt: "4/4", b: 300 }), 300]), t: "♪ Hør på nettsiden, og bank pulsen med foten. I synkopen er det stille i hendene når foten slår 2." },
+    { f: to([F.hor({ n: "x:.5 x:1 x:.5 x:1 x:1", i: "klapp", bpm: 84 }, { t: "Synkope", takt: "4/4", nokkel: "slag", b: 300, tekst: "kort lang kort tre fire" }), 300], [F.hor({ n: "C5:t D5:t E5:t D5:1 C5:t B4:t A4:t G4:1", i: "piano", bpm: 84 }, { t: "Triol", takt: "4/4", b: 300 }), 300]), t: "♪ Hør på nettsiden, og bank pulsen med foten. I synkopen er det stille i hendene når foten slår 2." },
     ...sang("den_fyrste_song", { t: "♪ Hør på nettsiden. To kryss: D-dur. 6/8 betyr seks åttedeler i takten, men du kjenner to store slag, som en vugge.", gjor: "1. Finn de to faste kryssene, og marker alle Fiss og Ciss i melodien med fingeren.\n2. Tell «**en**-to-tre-**fi**-re-fem», og rugg på en og fire.\n3. Syng første vers. Buene betyr at én stavelse får to toner.\n4. Teksten er nynorsk fra 1877 av Per Sivle, som mistet moren sin da han var to år. Syng den uten å skynde på." }),
     `### Et noteark er et kart
 
@@ -131,10 +132,10 @@ Når tersen i skalaen senkes, skifter hele melodien farge. Her er «Til gleden»
 6. Gi arket til noen som ikke har hørt melodien. Blir det riktig, er du ferdig. Blir det feil, er det *arket* som skal rettes.
 
 Ta deg tid til punkt 3. De aller fleste feil i egne noter er rytmefeil, og de er vanskelige å finne når tonene allerede står der.`,
+    `Mange bruker et program som skriver noter mens de spiller på tangenter. Det er nyttig, men programmet skriver akkurat det du gjorde, ikke det du *mente*. Kommer du et hårsbredd for sent, blir en enkel fjerdedel til en sekstendedelspause og en rar bue. Den som kan lese noter, ser feilen på et sekund. Den som ikke kan det, sender arket videre.`,
+    { eks: "Skriv ned «Under gata, under gata» på gehør.", los: ["**Puls:** Bank mens du synger. *Un* og *der* deler slag 1, *ga* kommer på 2, og *ta* kommer på 3 og blir liggende.", "**Rytme:** åttedel, åttedel, fjerdedel, halvnote. ½ + ½ + 1 + 2 = 4. Takten går opp, og neste takt har samme rytme.", "**Grunntone:** Refrenget lander på G. Altså G-dur, ett fast kryss.", "**Takt 1:** opp, opp, lik. Første tone er G. Så et hopp til H og ett til D: en brutt G-akkord.", "**Takt 2:** Slutten er den samme D-en, men begynnelsen ligger en halvtone under G: Fiss, A, D. Det er en brutt D-akkord, så besifringen er G og D."], f: F.noter("G4:.5 B4:.5 D5 D5:2 | F#4:.5 A4:.5 D5 D5:2", { takt: "4/4", toneart: 1, akk: ["G", "", "", "", "D"], tekst: "Un-der ga-ta, un-der ga-ta", b: 480 }) },
     { gjor: "Lytt til en kort jingle, et varselssignal eller en melodi du har i hodet. Skriv den ned på fire takter etter oppskriften. Bytt ark med en annen, og syng hverandres uten å si hva det er.", navn: "Prøv selv", f: tomme(1) },
-    `Mange bruker et program som skriver noter mens de spiller på tangenter. Det er nyttig, men programmet skriver akkurat det du gjorde, ikke det du *mente*. Kommer du et hårsbredd for sent, blir en enkel fjerdedel til en sekstendedelspause og en rar bue. Den som kan lese noter, ser feilen på et sekund. Den som ikke kan det, sender arket videre.
-
-### Spor 2
+    `### Spor 2
 
 Fredag 12. februar står det et nytt ark på notestativet. Blyanten er den samme. Skriften er den samme.`,
     { f: bassark(), t: "Bassnotene. Åtte takter, blyant. Merknaden i hjørnet er skrevet etterpå, med en rødere blyant." },
@@ -159,7 +160,7 @@ Sanna leser linja takt for takt. Så ser hun på merknaden nederst. Noen har spi
 «Den hører mer enn du tror», sier Ravi. «Du må bare vite hva tallene betyr.»
 
 Dette kapitlet handler om hva lyd er, hvordan en datamaskin holder styr på den, og hvordan seksten ruter kan bli til en låt.`,
-    { visste: "En lydmåler av den typen kommunen bruker, er laget for å passe på støy uten å overvåke folk. Tall om styrke er ikke hemmelige. Et opptak av en samtale er noe helt annet: Da må de som snakker, få vite om det." }
+    { visste: "En lydmåler av den typen kommunen bruker, er laget for å passe på støy uten å overvåke folk. Tall om styrke er ikke hemmelige. Opptak er noe helt annet. Å ta opp andres samtaler i skjul er forbudt i Norge." }
   ],
   del: [
   { navn: "Lydlære: frekvens, styrke og klang", ferd: ["mu8-lydlaere"], km: "KM13731 KM13734", antall: [2, 2, 2, 1, 2], inn: [
@@ -181,9 +182,9 @@ Norsk er litt upresist her. «Høy lyd» kan bety både *lys* og *sterk*. En mod
 ### Overtoner er klang
 
 En streng nøyer seg ikke med å svinge på én måte. Samtidig som hele strengen svinger, svinger halvdelene, tredelene og firedelene for seg. Den laveste frekvensen er **grunntonen**, og det er den vi hører som tonehøyden. De andre er **overtoner**: 2, 3, 4 og 5 ganger så mange svingninger i sekundet.`,
-    { sim: "overtoner", t: "Grunntonen og overtonene til samme streng. På nettsiden kan du skru dem av og på og høre at tonen er den samme, mens klangen skifter." },
     { eks: "A-strengen på bassen svinger 55 ganger i sekundet. Finn de fire neste frekvensene i klangen.", los: ["2 · 55 = 110 Hz: A, en oktav over", "3 · 55 = 165 Hz: E", "4 · 55 = 220 Hz: A, to oktaver over", "5 · 55 = 275 Hz: Ciss", "Tonene er A, A, E, A og Ciss. Det er en A-durakkord, gjemt inne i én eneste streng."] },
     `Blandingen av overtoner er **klangfargen**. Fløyta har få og svake overtoner og låter rundt. Fiolinen har mange og låter skarpt. Derfor hører du forskjell selv om begge spiller den samme A-en. Begynnelsen på tonen, **anslaget**, betyr også mye. Klipper du bort det første tidelssekundet av et piano, er det vanskelig å si hva det er.`,
+    { sim: "overtoner", t: "Grunntonen og overtonene til samme streng. På nettsiden kan du skru dem av og på og høre at tonen er den samme, mens klangen skifter." },
     { f: to([F.bolge({ hz: 220, ms: 14, form: "sine", b: 300, h: 96 }), 300], [F.bolge({ hz: 220, ms: 14, form: "sawtooth", b: 300, h: 96 }), 300]) + F.lyder([{ n: "A4:3", i: "floyte", bpm: 80 }, { n: "A4:3", i: "fiolin", bpm: 80 }, { n: "A4:3", i: "trompet", bpm: 80 }], { navn: ["Fløyte", "Fiolin", "Trompet"] }), t: "Samme tone og samme styrke. Den runde bølgen har ingen overtoner. Den taggete har mange. ♪ Hør på nettsiden: tre instrumenter på samme A." },
     { regel: "- **Tett eller spredt?** Det er tonehøyden (frekvens).\n- **Høy eller lav?** Det er styrken (amplitude).\n- **Rund eller taggete?** Det er klangen (overtoner).", navn: "Slik leser du en lydbølge" },
     `### Rommet spiller med
@@ -195,7 +196,9 @@ Teppe, sofa og gardiner tar opp lyden, men mest den **lyse**. Den korte bølgen 
 De dype tonene har en ubehagelig egenskap til. De går lettere **gjennom vegger og gulv** enn de lyse. Når naboen spiller høyt, hører du bassen, ikke sangen.`,
     { eks: "Hvor lang er lydbølgen fra den dypeste bass-strengen? Lyden går omtrent 340 meter i sekundet.", los: ["Strengen svinger 41 ganger i sekundet.", "På ett sekund rekker det å komme 41 bølger på 340 meter.", "340 : 41 = 8,3 meter", "Bølgen er litt lengre enn hele rommet, som er åtte meter."] },
     { feil: "Å blande høy tone og høy lyd. «Skru ned lyden» handler om amplitude. «Syng dypere» handler om frekvens. En svak, lys tone og en sterk, mørk tone er begge fullt mulige." },
-    `Når noe begynner å svinge med fordi en tone treffer akkurat dets egen frekvens, heter det **resonans**. I rommet er det skarptromma som avslører det: Spiller Sanna en bestemt tone på bassen, begynner seidene under tromma å rasle helt av seg selv. Løsningen er å slå av seidene når trommene har pause. Alle band lærer det etter hvert. De fleste lærer det midt i den stille delen.`
+    `Når noe begynner å svinge med fordi en tone treffer akkurat dets egen frekvens, heter det **resonans**. I rommet er det skarptromma som avslører det: Spiller Sanna en bestemt tone på bassen, begynner seidene under tromma å rasle helt av seg selv. Løsningen er å slå av seidene når trommene har pause. Alle band lærer det etter hvert. De fleste lærer det midt i den stille delen.
+
+To toner som *nesten* er like, gir en annen lyd: De dirrer mot hverandre. Det kalles **svevninger**, og antallet i sekundet er forskjellen i hertz. Spiller to strenger 110 og 112 Hz, dirrer lyden to ganger i sekundet. Når du stemmer, skrur du til dirringen blir langsom og forsvinner.`
   ], oppg: [
     O(1, "Hva måles i hertz, og hva måles i desibel?", "Hertz: frekvens, antall svingninger i sekundet. Desibel: styrke."),
     O(2, "Den åpne G-strengen på bassen har 98 Hz. Hvilken frekvens har G en oktav over og en oktav under?", "196 Hz og 49 Hz."),
@@ -220,7 +223,9 @@ I **pianorullen** går tida mot høyre, og lyse toner ligger øverst. En lang st
     { f: rull("A4:.25 E4:.25 C5:.25 E4:.25 B4:.25 E4:.25 C5:.25 E4:.25 A4:.25 E4:.25 C5:.25 E4:.25 D5:.25 C5:.25 B4:.25 G4:.25", 64, 74, { slag: 2, rute: .25, alt: "En pianorull med seksten korte toner mellom E og D" }) + F.sang("riff_neonlys", { b: 460, maks: 560 }), t: "«Neonlys», laget til Skolen. Øverst de to første taktene som pianorull, og under hele riffet som noter. ♪ Hør på nettsiden: Tonen E kommer tilbake på annenhver rute og holder det hele sammen." },
     `Se på mønsteret før du leser navnene. E-en ligger nederst som en stiplet strek. Over den går en liten bølge: A, C, H, C. Slike former ser du lettere i en pianorull enn på et noteark. På notearket ser du til gjengjeld takten og tonearten med en gang. Bruk det som passer.
 
-### Kvantisering
+`,
+    { eks: "Du har et opptak av regn på seks sekunder og vil ha det over introen. Låta går i 80 bpm i 4/4. Hvor mange takter dekker regnet?", los: ["Ett minutt er 60 sekunder og har 80 slag. Ett slag varer 60 : 80 = 0,75 sekunder.", "En takt har fire slag: 4 · 0,75 = 3 sekunder.", "6 : 3 = **2 takter**.", "Skal introen vare fire takter, kan du kopiere klippet én gang og la de to gli litt over i hverandre."] },
+    `### Kvantisering
 
 Spiller du inn på tangenter, treffer du aldri helt på slaget. **Kvantisering** flytter hver tone til nærmeste rute.`,
     { f: stabel(rull("C4:.4 r:.16 E4:.4 r:.12 G4:.42 r:.04 E4:.4 r:.1 C5:.45 r:.1 G4:.4 r:.04 E4:.45 r:.02 C4:.5", 60, 72, { slag: 4, rute: .5, f: "#c8705f", alt: "Åtte toner i en pianorull. De ligger litt ved siden av rutene" }), rull("C4:.45 r:.05 E4:.45 r:.05 G4:.45 r:.05 E4:.45 r:.05 C5:.45 r:.05 G4:.45 r:.05 E4:.45 r:.05 C4:.5", 60, 72, { slag: 4, rute: .5, f: "#5f9a78", alt: "De samme åtte tonene. Nå begynner alle nøyaktig på en rute" })), t: "Øverst slik det ble spilt. Nederst etter kvantisering til åttedeler." },
@@ -236,6 +241,7 @@ Når du tar opp lyd, viser en måler hvor sterkt signalet er. Går den i rødt, 
 Mikrofonen gjør svingningene i lufta om til svingninger i strøm. **Lydkortet** måler strømmen mange tusen ganger i sekundet, ofte 44 100 eller 48 000, og skriver ned tallene. Det er alt en lydfil er: en svært lang liste med tall. Når du spiller av, går det motsatt vei.
 
 Når låta er ferdig, lager du én fil av alle sporene. Det heter å **eksportere**. *WAV* beholder alt og er stor. *MP3* kaster det øret merker minst, og er liten. Skal noen mikse videre, sender du hvert spor som egen WAV-fil.`,
+    { eks: "Hvor stor blir en låt på fire minutter som WAV, og hvor mye sparer du med MP3?", los: ["Vanlig kvalitet er 44 100 målinger i sekundet. Hver måling tar 2 byte, og stereo betyr to kanaler: 44 100 · 2 · 2 = 176 400 byte i sekundet.", "Fire minutter er 240 sekunder: 176 400 · 240 ≈ 42 millioner byte, altså **42 MB**.", "En MP3 av god kvalitet (256 kbit/s) bruker 32 000 byte i sekundet: 32 000 · 240 ≈ **7,7 MB**, under en femdel.", "MIDI-klippene i den samme låta er bare beskjeder. De tar noen få tusen byte til sammen."] },
     { gjor: "1. Åpne et musikkprogram. Bruk det skolen har, et gratis på mobilen eller ett i nettleseren.\n2. Sett tempoet til 80. Legg grooven fra «Under gata» på ett MIDI-spor.\n3. Legg grunntonene G – D – Em – C på et nytt spor, én per takt.\n4. Bytt instrument på bassporet tre ganger. Hva skjer med stemningen?\n5. Bruk mute og solo, og forklar for en annen hva hvert spor gjør.\n\n**Uten program:** Legg telefonen på bordet og ta opp trampet. Spill det av på én telefon mens en annen tar opp det *og* bassen. Slik laget folk musikk lag på lag før datamaskinen.", navn: "Slik gjør dere" },
     { feil: "Å ta opp for sterkt for å være «på den sikre siden». Det er omvendt. Er opptaket litt svakt, kan du skru det opp. Er det klippet, er det klippet." }
   ], oppg: [
@@ -288,7 +294,7 @@ Du trenger ikke lydene som følger med programmet. En nøkkel mot et rør, en sk
 3. Velg en dyp lyd til basstromme, en skarp til skarptromme og en kort og lys til hi-hat.
 4. Senk tonehøyden på den dype. En pappeske blir et kjempestort trommesett når den spilles en oktav ned.
 
-Det finnes en rekke ferdige trommebrekk fra kjente plater på nettet. De er **ikke** frie, selv om de er korte. Mer om det i kapittel 6. Nøkkelen og skuffen er derimot dine.`,
+Det finnes en rekke ferdige trommebrekk fra kjente plater på nettet. De er **ikke** frie, selv om de er korte (mer i kapittel 6).`,
     { gjor: "1. Tegn 16 ruter bortover og tre rader. Lag en beat med høyst sju slag på basstromme og skarptromme til sammen.\n2. Gi arket til en annen. Hen skal klappe eller spille den uten å høre den først.\n3. Bytt ut **ett** slag i hverandres beat, og forklar hva som skjedde.\n4. Lag en tynnere utgave til verset og en tettere til refrenget. Behold tempoet.", navn: "Beat på papir", f: F.trommer({ basstromme: "................", skarptromme: "................", hihat: "................" }, {}) },
     { feil: "Å legge på flere lyder når beaten ikke svinger. Svinger den ikke med tre, svinger den ikke med fjorten. Ta bort til den gjør det, og bygg derfra." }
   ], oppg: [
@@ -326,6 +332,7 @@ Lydmåleren gir to slags utskrifter. Den ene viser styrken gjennom kvelden. Den 
 
 Klassen har allerede lært seg noen kjenninger:`,
     { tab: [["Lyd", "Slik ser den ut"], ["Vifta", "bred strek på 120 Hz så lenge noen sveiver"], ["Eirik på gitar", "topper fra 82 Hz og oppover"], ["Juni", "loddrette skygger over alt"]] },
+    { eks: "En tirsdag viser utskriften streker på 110, 131 og 165 Hz, én om gangen. Over hver av dem ligger en svakere strek på 220, 262 og 330 Hz. Loddrette skygger kommer hvert 0,75 sekund. Hva skjedde i rommet?", los: ["220 er 2 · 110, 262 er 2 · 131, og 330 er 2 · 165. De øverste er **overtoner**. Det er tre toner, ikke seks.", "110 Hz er den åpne A-strengen på gitar (tabellen i 3A). 131 er tre halvtoner over, altså C, og 165 er E.", "A – C – E, én om gangen: en brutt **Am**.", "Skygger er slag. Ett slag hvert 0,75 sekund er 60 : 0,75 = **80 slag i minuttet**.", "Noen spilte en rolig melodi på gitar, og en annen holdt takten. Den brede streken på 120 Hz mangler, så vifta sto stille."] },
     `Vifta må forklares. I et eget lite kammer ved siden av rommet står en gammel ventilasjonsvifte. Den kan drives for hånd, slik at folk kan puste selv om strømmen går. Reidar sveiver den i tjue minutter hver torsdag klokka 22, så den ikke ruster fast. Han har egen inngang fra gården, og han bruker øreklokker. Sveiva er tung og krever begge hender. Slipper han den, stopper vifta etter få sekunder.
 
 «Så han er der hver torsdag?» sier Sanna.
@@ -335,8 +342,8 @@ Klassen har allerede lært seg noen kjenninger:`,
 ### Spor 3
 
 Ravi skriver ut målingen fra torsdag 4. mars.`,
-    { f: fig(640, 330, (() => { const x0 = 74, X = m => x0 + m * 27.2, Y = hz => 282 - hz * 1.42; return R(x0, 20, 546, 262, "#f4f6fa", 0, 1.4) + [0, 50, 100, 150].map(h => strek(`M${x0} ${Y(h)}H620`, "#c9cfda", 1) + TX(x0 - 8, Y(h) + 6, h, { s: 17, a: "end", f: "var(--ink)", v: 600 })).join("") + TX(x0 - 8, 16, "Hz", { s: 17, a: "end", f: "var(--ink)" }) + [0, 5, 10, 15, 20].map(m => strek(`M${X(m)} 282V290`, "var(--ink)", 1.6) + TX(X(m), 312, "22." + String(m).padStart(2, "0"), { s: 17, f: "var(--ink)", v: 600, a: m === 20 ? "end" : "middle" })).join("")
-      + `<rect x="${x0}" y="${Y(126)}" width="546" height="17" fill="#d99a5b" opacity=".85"/>` + [[3, 41], [3.5, 41], [4, 55], [4.5, 55], [5, 73], [5.5, 73], [6, 98], [6.5, 98]].map(([m, h]) => strek(`M${X(m)} ${Y(h)}H${X(m + .36)}`, "#2f5d94", 6)).join("") + [[8, 58], [8.6, 58], [9.2, 87], [9.8, 87], [10.4, 49], [11, 49], [11.6, 78], [12.2, 78], [12.8, 58], [13.4, 58], [14, 87], [14.6, 87], [15.2, 78], [15.8, 87], [16.4, 58]].map(([m, h]) => strek(`M${X(m)} ${Y(h)}H${X(m + .42)}`, "#2f5d94", 6)).join(""); })(), "Måling fra 22.00 til 22.20. En bred strek på 120 hertz går uten avbrudd hele tida. Fra 22.03 kommer korte streker på 41, 55, 73 og 98 hertz, og fra 22.08 en rekke andre korte, dype streker"), t: "Lydmåleren, torsdag 4. mars. De korte strekene fra 22.03 ligger på 41, 55, 73 og 98 Hz, to av hver." },
+    { f: fig(640, 288, (() => { const x0 = 74, X = m => x0 + m * 27.2, Y = hz => 240 - hz * 1.2; return R(x0, 20, 546, 220, "#f4f6fa", 0, 1.4) + [0, 50, 100, 150].map(h => strek(`M${x0} ${Y(h)}H620`, "#c9cfda", 1) + TX(x0 - 8, Y(h) + 6, h, { s: 17, a: "end", f: "var(--ink)", v: 600 })).join("") + TX(x0 - 8, 16, "Hz", { s: 17, a: "end", f: "var(--ink)" }) + [0, 5, 10, 15, 20].map(m => strek(`M${X(m)} 240V248`, "var(--ink)", 1.6) + TX(X(m), 270, "22." + String(m).padStart(2, "0"), { s: 17, f: "var(--ink)", v: 600, a: m === 20 ? "end" : "middle" })).join("")
+      + `<rect x="${x0}" y="${Y(126)}" width="546" height="14" fill="#d99a5b" opacity=".85"/>` + [[3, 41], [3.5, 41], [4, 55], [4.5, 55], [5, 73], [5.5, 73], [6, 98], [6.5, 98]].map(([m, h]) => strek(`M${X(m)} ${Y(h)}H${X(m + .36)}`, "#2f5d94", 6)).join("") + [[8, 58], [8.6, 58], [9.2, 87], [9.8, 87], [10.4, 49], [11, 49], [11.6, 78], [12.2, 78], [12.8, 58], [13.4, 58], [14, 87], [14.6, 87], [15.2, 78], [15.8, 87], [16.4, 58]].map(([m, h]) => strek(`M${X(m)} ${Y(h)}H${X(m + .42)}`, "#2f5d94", 6)).join(""); })(), "Måling fra 22.00 til 22.20. En bred strek på 120 hertz går uten avbrudd hele tida. Fra 22.03 kommer korte streker på 41, 55, 73 og 98 hertz, og fra 22.08 en rekke andre korte, dype streker"), t: "Lydmåleren, torsdag 4. mars. De korte strekene fra 22.03 ligger på 41, 55, 73 og 98 Hz, to av hver." },
     `De fire første tallene får Sanna til å reise seg. «Det er jo *meg*», sier hun. «Det er det første jeg gjør hver gang.»`,
     { tenk: "**Spor 3.** Finn de fire frekvensene i tabellen i 3A. Hvilket instrument er det, og hva holder personen på med fra 22.03 til 22.07? Se så på den brede streken. Hva forteller den om samme tidsrom? Stryk ett navn til, og skriv hvorfor.", svar: "41, 55, 73 og 98 Hz er de åpne strengene på en bass: E, A, D og G. Noen stemmer. Den brede streken er vifta, og den har ikke et eneste hull. Finn den som ikke kan ha gjort begge deler på en gang. Komiteens svar kommer i kapittel 7." }
   ] }

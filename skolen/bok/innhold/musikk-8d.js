@@ -29,6 +29,7 @@ Du får se det mot slutten av kapitlet. Først trenger du historien, for arket h
 
 Det er folkemusikk i ett bilde. Den går fra person til person, på **gehør**, og alle legger til noe. Derfor finnes den samme **slåtten** i mange utgaver, og ingen av dem er feil. En slått er et stykke som er laget for dans.`,
     ...sang("masurka", { deler: [[1, 8]], t: "De åtte første taktene av en norsk masurka. ♪ Hør på nettsiden. Trykket ligger på slag 2, ikke på 1.", gjor: "1. Klapp én – **TO** – tre til det sitter.\n2. Spill melodien slik den står.\n3. Endre **to** toner eller én rytme. Skriv din utgave under, med navnet ditt.\n4. Hør to utgaver etter hverandre. Er det samme slått?" }),
+    { eks: "Her er to utgaver av begynnelsen på masurkaen. Den øverste er notene over. Den nederste er slik en annen kunne ha husket den. Er det samme slått?", los: ["**Finn det som er likt:** Begge begynner på G, klatrer til D i takt 1 og lander på E i takt 2. Akkordene G og C passer til begge.", "**Finn det som er ulikt:** Den nederste har færre toner i takt 1 og en liten sving innom Fiss i takt 2.", "**Hva betyr mest?** De tunge tonene og retningen er de samme. Forskjellen er pynt og rytme.", "**Svar:** Samme slått, to utgaver. Hadde den nederste gått et annet sted i takt 2, ville vi begynt å tvile.", "Slik arbeider også de som gransker folkemusikk: først de tunge tonene, så pynten."], f: stabel(F.noter("G4:.5 B4:.5 D5:.5 B4:.5 G4:.5 B4:.5 | E5:.5 E5:.5 E5 E5", { takt: "3/4", toneart: 1, b: 440, akk: ["G", "", "", "", "", "", "C"] }), F.noter("G4 B4:.5 D5:.5 B4 | E5:.5 F#5:.5 E5 D5", { takt: "3/4", toneart: 1, b: 440, akk: ["G", "", "", "", "C"] })) },
     `### Å synge på gammelt vis
 
 **Kveding** er å synge uten instrumenter, ofte på dialekt og med små snirkler på tonene. Man kveder mest i Telemark og Setesdal. Et **stev** er én strofe på fire linjer, og stev kan også brukes som en slags samtale: Den ene kveder, den andre svarer med et nytt. En **ballade** er en lang vise som forteller en historie, som «Draumkvedet».`,
@@ -51,7 +52,7 @@ I springar og pols er det tre slag i takten. Noen steder er de like lange. Andre
     { f: F.bilde("hardingfele_deler", { navn: true, anim: false, maks: 520 }), t: "Hardingfela har fire strenger som spilles, og fire eller fem under som bare klinger med. Det gir den sirklende, skimrende lyden." },
     `### Slik blir den ny
 
-I 2024 sto bandet **Gåte** på scenen i Eurovision med «Ulveham». Låta bygger på en gammel kulokk og ble spilt med elgitarer og trommer. Noen jublet, og noen ristet på hodet. Slik har det vært hver gang. Da trekkspillet kom til bygdene på slutten av 1800-tallet, mente mange at det ville ta livet av fela.`,
+I 2024 sto bandet **Gåte** på scenen i Eurovision med «Ulveham». Låta bygger på en ballade fra middelalderen og har med en gammel kulokk, og den ble spilt med elgitarer og trommer. Noen jublet, og noen ristet på hodet. Slik har det vært hver gang. Da trekkspillet kom til bygdene på slutten av 1800-tallet, mente mange at det ville ta livet av fela.`,
     { regel: "- Hva må være likt for at det fortsatt skal være den samme låta: melodien, rytmen, språket, måten å spille på?\n- Hvem har lært den bort, og hva ville de sagt?\n- Får nye folk lyst til å høre originalen etterpå?", navn: "Spør når noe gammelt blir nytt" },
     ...sang("rolandskvadet", { akk: true, vers: false, b: 680, t: "♪ Hør på nettsiden. Visa er norsk, men handler om et slag i Pyreneene i år 778. Slik reiste nyheter: sakte, og på rim.", gjor: "1. Syng verset slik det står, med tramp på 1 og 3.\n2. Lag en ny utgave der **én** ting er endret: instrument, tempo, taktart eller språk.\n3. Forklar hva dere tok vare på." }),
     { feil: "Å tro at tradisjon er det motsatte av nytt. Tradisjon er det hver generasjon *velger* å ta med seg. Det som aldri endrer seg, står på museum. Det kan også være fint, men ingen danser til det." }
@@ -71,7 +72,7 @@ Dette er det viktigste å forstå. En vise handler *om* en person. En joik **er*
 
 En joik er ofte kort og har få ord, eller bare stavelser. Den går i ring og trenger verken begynnelse eller slutt. Derfor passer det dårlig å spørre om vers og refreng.
 
-En **personjoik** hører til den som blir joiket, ikke til den som laget den. Du kan ikke joike deg selv til oppmerksomhet, og du bruker ikke andres personjoik uten å ha lov.`,
+En **personjoik** hører til den som blir joiket, ikke til den som laget den. Tradisjonelt får du joiken din av en annen, og ingen bruker en personjoik uten å ha lov.`,
     { f: F.bilde("samisk_konsert", { navn: false, anim: false, maks: 560 }), t: "Konsert med joik, trommer og elektriske instrumenter. Joik er musikk som lages nå." },
     `### Kalt synd, og mange steder forbudt
 
@@ -93,6 +94,7 @@ I 1980 deltok Norge i Eurovision med **«Sámiid ædnan»**, sunget av Sverre Kj
 
 De eldste opptakene av joik er fra 1905. For noen familier er de en gave: En oldemor som ble tvunget til å tie, kan høres igjen. Men arkivet eier ikke personen i joiken. Loven om opphavsrett tenker på *den som laget* noe. Joiketradisjonen tenker på *den det er*. De to passer ikke helt sammen, og derfor er regelen enkel:`,
     { regel: "- **Spør** før du bruker en joik til noe som helst.\n- Si hvem som joiker, og hvilket språkområde det er.\n- Lytt til hva samiske utøvere selv sier om musikken sin.\n- Herm ikke for moro, og snakk ikke om joik som noe som *var*.", navn: "Når du møter joik" },
+    { eks: "En klasse vil bruke en joik fra et opptak i et teaterstykke. Hva bør de gjøre?", los: ["**Finn ut hva det er.** Hvem joiker, hvilket språkområde er det, og er det en personjoik? Står det ikke noe sted, er det et tegn på at de bør la den være.", "**Spør.** De må spørre utøveren og den som eier opptaket. Er det en personjoik, må de også spørre den det gjelder, eller familien.", "**Si hva den skal brukes til.** Et ja til en konsert er ikke et ja til en scene der noen ler.", "**Finnes det en bedre løsning?** De kan invitere en samisk utøver eller velge en utgitt låt der artisten selv har sagt ja.", "Blir svaret nei, er saken avgjort. Stykket kan skrives om."] },
     { gjor: "1. Finn en samisk artist du ikke kjente fra før. Hør én låt to ganger.\n2. Første gang: Bare lytt.\n3. Andre gang: Hvilke instrumenter er med? Er det sang, joik eller begge deler? Hvilket språk?\n4. Finn et intervju der artisten selv forteller. Skriv én setning om hva hen sier musikken betyr.\n5. Presenter artisten for en annen på ett minutt. Si hvor du har opplysningene fra.", navn: "Lytt og lær" },
     `Hvorfor er det ingen joik med noter i denne boka? Fordi noter tar med tonene, men mister det meste av det som gjør joiken til joik: klangen, ordene som ikke er ord, og hvem den er. Og fordi det ikke er vårt å trykke.`
   ], oppg: [
@@ -117,6 +119,7 @@ Det er tolv i begge. Akkordene er de samme.
 
 **Bluesen** vokste fram blant svarte i sørstatene i USA rundt 1900. Foreldrene eller besteforeldrene deres hadde vært slaver. Musikken bygger på arbeidssanger og rop fra åkrene, og på religiøse sanger. Formen er blitt en av de mest brukte i verden:`,
     { f: tolv(), t: "Tolv takter med tre akkorder. De to første linjene i teksten er like (A A). Den tredje er svaret (B)." },
+    { eks: "Bandet vil spille bluesen i A, som er enkel på gitar. Hvilke akkorder trenger de?", los: ["I C er akkordene C7, F7 og G7. De står på første, fjerde og femte trinn i C-dur.", "Tell trinn fra A: **A**, H, Ciss, **D**, **E**. Første, fjerde og femte er A, D og E.", "Bytt ut C7 med **A7**, F7 med **D7** og G7 med **E7**.", "Linje 1: A7 A7 A7 A7. Linje 2: D7 D7 A7 A7. Linje 3: E7 D7 A7 E7.", "Sjekk: Fra C til A er det tre halvtoner ned. F ned tre er D, og G ned tre er E. Det stemmer."] },
     `Tre ting gjør det til blues:
 
 - **AAB:** Du sier noe. Du sier det igjen, så du får tid til å finne på slutten. Så kommer poenget.
@@ -140,7 +143,7 @@ Mange kom til Chicago. I bråkete klubber druknet kassegitaren. **Muddy Waters**
 
 **Sister Rosetta Tharpe** hadde alt rundt 1940 stått med elgitar og spilt gospel så publikum reiste seg. Mange av rockens første gitarister hørte på henne. I lang tid stod hun knapt i historiebøkene.
 
-På 1950-tallet ble den raske bluesen kalt **rock 'n' roll**. **Chuck Berry** skrev om skole, biler og gitarer, som i «Johnny B. Goode» (1958). **Little Richard** hamret på pianoet. I 1977 sendte NASA «Johnny B. Goode» ut i rommet på en gullplate med romsonden Voyager. Den er på vei bort fra solsystemet med under tre minutter rock og en hilsen fra jorda.
+På 1940-tallet ble bluesen raskere og laget for dansegulvet. Den fikk navnet **rhythm and blues (R&B)**. På 1950-tallet ble den blandet med country og kalt **rock 'n' roll**. **Chuck Berry** skrev om skole, biler og gitarer, som i «Johnny B. Goode» (1958). **Little Richard** hamret på pianoet. I 1977 sendte NASA «Johnny B. Goode» ut i rommet på en gullplate med romsonden Voyager. Den er på vei bort fra solsystemet med under tre minutter rock og en hilsen fra jorda.
 
 ### Hvem laget den, og hvem tjente på den?
 

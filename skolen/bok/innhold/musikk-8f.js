@@ -43,7 +43,7 @@ Mozart har vært død siden 1791. Notene hans er frie. Men orkesteret som spilte
     ...sang("nachtmusik", { t: "Notene er frie, så du kan spille, endre, ta opp og gi ut. ♪ Hør på nettsiden." }),
     `### Hva kan du gjøre?`,
     { tab: [["Du vil …", "Lov?"], ["spille en kjent låt hjemme eller i musikktimen", "Ja."], ["spille den på en åpen konsert", "Ja. Arrangøren må ha avtale med TONO og sende inn låtlista."], ["gi ut en **cover** som er tro mot en utgitt låt", "Ja, uten å spørre. Låtskriveren får betalt."], ["lage ny tekst, oversette eller lage nytt arrangement", "Spør låtskriveren."], ["bruke låta i en film eller reklame", "Spør."], ["bruke et **sample**", "Spør både låtskriveren og den som eier opptaket."], ["ha et kort **sitat** i en omtale", "Ja, når det trengs, og du sier hvor det er fra."]], t: "Dagens regler, kort sagt. Nye regler om blant annet nettplattformer ble vedtatt i desember 2026, men de gjelder ikke ennå når boka lages." },
-    { feil: "«Under sju sekunder er gratis.» Nei. Det finnes ingen grense i sekunder. Det avgjørende er om du har tatt noe eget som kan kjennes igjen. «Amen break», et trommebrekk fra 1969, varer rundt sju sekunder og er brukt i tusenvis av låter. Trommeslageren fikk aldri betalt." },
+    { feil: "«Under sju sekunder er gratis.» Nei. Det finnes ingen grense i sekunder. Det avgjørende er om du har tatt noe eget som kan kjennes igjen. «Amen break», et trommebrekk fra 1969, varer rundt sju sekunder og er brukt i tusenvis av låter. Trommeslageren, Gregory Coleman i The Winstons, fikk aldri betalt for den bruken." },
     `### Likt, eller stjålet?
 
 Noen ganger ligner to låter så mye at det blir rettssak. Da ser dommerne på *melodien*, hvor lang likheten er, og om det finnes noe eldre som ligner på begge. Det siste er ofte svaret. Mange melodier er i slekt gjennom en gammel folketone ingen eier.
@@ -157,7 +157,9 @@ Et tall viser en forskjell. Det sier ikke *hvorfor*. Det kan handle om forbilder
     { tab: [["Inn", "kr", "Ut", "kr"], ["Støtte fra kommunen", "1 500", "Avtale med TONO", "700"], ["Kaffe og kaker", "1 800", "Kabler og strenger", "1 250"], ["Loddsalg", "900", "Ørepropper", "400"], ["", "", "Kaffe, melk, mel", "650"], ["", "", "Plakater", "300"], ["", "", "Reserve", "330"], ["**Sum**", "**4 200**", "**Sum**", "**3 630**"]], t: "Budsjettet til 8B. Beløpene er funnet på. Sjekk alltid hva ting koster der du er." },
     `Regelen er å være pessimist på inntekter og realist på utgifter. Skriv heller 30 solgte kaker enn 60. **Reserven** er til det du ikke har tenkt på, og det er alltid noe.
 
-### Avtaler på ett ark
+`,
+    { eks: "Klassen vil vite om budsjettet tåler en dårlig kveld. Hva skjer hvis kakene gir 1 200 kr og loddene 400?", los: ["**Inn:** 1 500 + 1 200 + 400 = 3 100 kr.", "**Ut uten reserven:** 3 630 − 330 = 3 300 kr.", "De mangler 200 kr, selv når reserven er brukt.", "**Hva kan kuttes?** Ikke TONO og ikke ørepropper. Plakatene til 300 kr kan tegnes for hånd. Da er utgiftene 3 000 kr.", "3 100 − 3 000 = **100 kr til overs**. Budsjettet tåler det, men bare fordi de har bestemt på forhånd hva som ryker først."] },
+    `### Avtaler på ett ark
 
 En avtale trenger ikke å være lang. Den må svare på *hvem, hva, når, hvor mye* og *hva hvis*. Det siste er det viktigste, og det alle glemmer. «Hva hvis Juni blir syk?» er hyggeligere å snakke om i mai enn klokka 18.45 den fjerde juni.
 
@@ -177,7 +179,7 @@ Lyd som er gøy for den som lager den, kan være slitsom for den som ikke kan sl
 
 ### Spor 6
 
-Onsdag 12. mai legger Ravi to lister oppå hverandre. Den ene er fra måleren. Den andre er Wenche Holms egen.`,
+Onsdag 12. mai legger Ravi to lister oppå hverandre. Den ene er fra måleren. Den andre har Wenche Holm sendt på e-post.`,
     { tab: [["Dato", "Tid", "Hos Wenche", "Klage?"], ["man 19. april", "17.40", "41 dB", "ja"], ["tir 20. april", "18.15", "43 dB", "ja"], ["tor 22. april", "22.07", "46 dB", ""], ["man 3. mai", "17.55", "38 dB", ""], ["tir 4. mai", "18.20", "42 dB", "ja"], ["tor 6. mai", "22.05", "46 dB", ""], ["man 10. mai", "17.45", "36 dB", ""]], t: "De dype tonene ved veggen hennes, og hva hun skrev. Ved tirsdag 20. april står det: «Bassen igjen. Hele glasskapet synger.»" },
     `Listen er nøyaktig. Hun har skrevet klokkeslett med minutter.
 
@@ -187,9 +189,13 @@ Onsdag 12. mai legger Ravi to lister oppå hverandre. Den ene er fra måleren. D
 
 De ser på tabellen en gang til. Så sier Ravi det alle tenker på: «Er hun hjemme på torsdager?»
 
-Det står på kortet hennes. Reidar har dessuten skrevet nederst i vaktboka, for tre uker siden: *Lys på kjøkkenet over rommet kl. 21.50. Slukket kl. 22.*
+På kortet står det bare at hun ikke har noen faste avtaler. Nederst i e-posten har hun lagt til en linje som ingen hadde spurt om: *Torsdager: ingenting å melde.*
 
-Ravi har også funnet noe i loggen fra selve rommet. Når klassen øver, ligger måleren der på rundt 92 dB. Torsdagene går den aldri over 78. Den som spiller da, har skrudd ned toppen på forsterkeren, spiller bare så høyt som nødvendig og har *pause i fem minutter* hvis det går mer enn tjue. «Det er en som passer på ørene sine», sier Ravi. «Mer enn vi gjør.»`,
+Ravi har også funnet noe i loggen fra selve rommet. Når klassen øver, ligger måleren der på rundt 92 dB. Torsdagene går den aldri over 78. Den som spiller da, har skrudd ned toppen på forsterkeren, spiller bare så høyt som nødvendig og har *pause i fem minutter* hvis det går mer enn tjue. «Det er en som passer på ørene sine», sier Ravi. «Mer enn vi gjør.»
+
+«Hvordan kan det være svakere her nede og sterkere der oppe?» spør Eirik.
+
+Sanna peker på bassforsterkeren. Skumplata den pleier å stå på, ligger ved siden av. Slik er det hver fredag. «Rett på betongen», sier hun. «Da går bassen inn i gulvet og opp i hele huset.»`,
     { tenk: "**Spor 6.** Hva er merkelig med tabellen? Hvilke dager burde det ha stått *ja*? Finn to mulige forklaringer, og si hvilken som passer best med de andre sporene. Du har nå brukt alle seks. Skriv ned navnet, og skriv én setning om hvert av de fem du strøk.", svar: "Sammenlign dagene med over 40 dB med dagene det ble klaget. Tenk så på hvem som *ikke* klager på en lyd, og hvorfor. Sjekk svaret mot nøkkelkortene. Komiteens svar står rett etter: først i kapittel 7." }
   ] }
   ],

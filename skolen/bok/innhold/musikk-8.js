@@ -9,11 +9,11 @@
      Farid Aziz    f. 1968  DJ           leser ikke noter  C3–A4  21           fri
      Gunnhild Berge f. 1969 danselaget   leser noter    F3–C5  19             danser i salen over til 21.45, tar bussen 22.12
      Synne Dahl    f. 1983  bandlærer    leser noter    E3–C5  20             underviser til 21.30
-     Wenche Holm   f. 1967  nabo         leser noter    E3–A4  17             hjemme. Spiller: «Ingenting lenger.»
+     Wenche Holm   f. 1967  nabo         leser noter    E3–A4  17             ingen faste avtaler. Spiller: «Ingenting lenger.»
    LØSNINGEN (kommer i 7A, og skal ikke røpes i ordliste, alt-tekster, kapittelnavn, bakside, oppslag eller fasit før det): Wenche Holm. Hvert spor stryker én:
      1 melodien spenner over D–E, 14 halvtoner (klinger F–G med capo i 3. bånd). Oddvar har 11, og det hjelper ikke å flytte tonearten. De fem andre kan synge F–G i en eller annen oktav.   2 bassnotene er skrevet for hånd og rettet i F-nøkkel. Farid leser ikke noter.
-     3 måleren viser vifta (jevn, 120 Hz) SAMTIDIG med løse strenger på en elbass (41, 55, 73, 98 Hz). Reidar sveiver.   4 låta er 80 takter i 80 slag i minuttet = 4 minutter. Start 22.06 gir slutt 22.10, og det er fem minutter å gå til bussen 22.12. Gunnhild var på bussen.
-     5 låtlista har samme håndskrift og «Under gata». Nyeste låt er fra 1980, og bandene måtte ut 1. september 1986. Synne var tre år.   6 Wenche klager på alt unntatt torsdagene, da lyden hos henne er sterkere enn på en kveld hun klaget på.
+     3 måleren viser vifta (jevn, 120 Hz) SAMTIDIG med løse strenger på en elbass (41, 55, 73, 98 Hz). Reidar sveiver.   4 låta er 80 takter i 80 slag i minuttet = 4 minutter. Start 22.06 gir slutt 22.10, og det er fem minutter å gå til bussen 22.12. Gunnhild har en hittegodslapp som viser at hun var på bussen.
+     5 låtlista har samme håndskrift og «Under gata». Nyeste låt er fra 1980, og bandene måtte ut 1. september 1986. Synne var to eller tre år.   6 Wenche klager på alt unntatt torsdagene, da bassen hos henne er sterkere enn på en kveld hun klaget på (forsterkeren sto rett på betongen).
    Kapittel 1 står her, resten i musikk-8b.js … Hjelperne deles gjennom BOKER["musikk-8"].v(). */
 {
 const S = "#1d2433", NATT = "#262d42", PAPIR = "#fbf8f0", GUL = "#f2c14e", ROD = "#c8483a", BLA = "#3d6fa8", GRONN = "#4b8063", ORA = "#dd8b3b", LILLA = "#7460a8", GRA = "#8b93a5", LYS = "#eef1f6", BET = ["#b9bdc6", "#a3a8b3", "#8d929f"];
@@ -43,7 +43,7 @@ const kasse = (x, y, b, h, f = "#b98a5a") => R(x, y, b, h, f, 2) + strek(`M${x} 
 const sofa = (x, y, s = 1, f = "#8a5a6b") => G(x, y, s, R(0, 0, 150, 56, f, 12) + R(-12, 18, 26, 52, f, 9) + R(136, 18, 26, 52, f, 9) + R(12, 34, 62, 30, "#a06f80", 6) + R(76, 34, 62, 30, "#a06f80", 6) + strek("M4 70V80M146 70V80", S, 5));
 
 /* ---------- Nøkkelkortene ---------- vanlig tekst i ruter, så de kan leses på mobil og papir */
-const NOKLER = [["Reidar Moen", "1963", "Vaktmester", "Passer dørene og vifta", "Trombone i korpset", "Ja", "F2", "C4", "Sveiver vifta fra 22.00 til 22.20"], ["Oddvar Lie", "1965", "Korleder", "Koret har notene sine i boden", "Piano", "Ja", "F2", "E3", "Korøvelse på skolen til 21.30"], ["Farid Aziz", "1968", "DJ", "Har lydutstyr stående", "Plater og miksebord", "Nei, alt på gehør", "C3", "A4", "Fri"], ["Gunnhild Berge", "1969", "Leder i danselaget", "Låner strøm og stoler", "Trekkspill", "Ja", "F3", "C5", "Danser i salen over til 21.45. Bussen hjem går 22.12"], ["Synne Dahl", "1983", "Bandlærer i kulturskolen", "Skal hjelpe klassen", "Gitar", "Ja", "E3", "C5", "Underviser til 21.30"], ["Wenche Holm", "1967", "Bor rett over rommet", "Naboenes kontakt", "«Ingenting lenger»", "Ja", "E3", "A4", "Hjemme"]];
+const NOKLER = [["Farid Aziz", "1968", "DJ", "Har lydutstyr stående", "Plater og miksebord", "Nei, alt på gehør", "C3", "A4", "Fri"], ["Gunnhild Berge", "1969", "Leder i danselaget", "Låner strøm og stoler", "Trekkspill", "Ja", "F3", "C5", "Danser i salen over til 21.45. Bussen hjem går 22.12"], ["Synne Dahl", "1983", "Bandlærer i kulturskolen", "Skal hjelpe klassen", "Gitar", "Ja", "E3", "C5", "Underviser til 21.30"], ["Wenche Holm", "1967", "Bor rett over rommet", "Naboenes kontakt", "«Ingenting lenger»", "Ja", "E3", "A4", "Ingen faste avtaler"], ["Oddvar Lie", "1965", "Korleder", "Koret har notene sine i boden", "Piano", "Ja", "F2", "E3", "Korøvelse på skolen til 21.30"], ["Reidar Moen", "1963", "Vaktmester", "Passer dørene og vifta", "Trombone i korpset", "Ja", "F2", "C4", "Sveiver vifta fra 22.00 til 22.20"]];
 const nokkelkort = () => `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(15.5em,1fr));gap:.7em;width:100%;max-height:none;text-align:left">${NOKLER.map(k => `<div style="background:#fdfaf2;color:#1d2433;border:1.5px solid #1d2433;border-left:.5em solid #dcae3c;border-radius:.4em;padding:.55em .8em;break-inside:avoid;font-size:.92em;line-height:1.4"><b style="font-size:1.12em">${k[0]}</b>, født ${k[1]}<br>${k[2]}<br><b>Nøkkel:</b> ${k[3]}<br><b>Spiller:</b> ${k[4]}<br><b>Leser noter:</b> ${k[5]}<br><b>Torsdager:</b> ${k[8]}</div>`).join("")}</div>`;
 // Tangentene fra C2 til E5 med et felt for hver stemme over. Hvite tangenter er 25 brede
 const MIDI = t => { const m = /^([A-H])(#|b)?(\d)$/.exec(t); return { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11, H: 11 }[m[1]] + (m[2] === "#" ? 1 : m[2] === "b" ? -1 : 0) + 12 * (+m[3] + 1); };
@@ -100,7 +100,7 @@ const V8 = { S, NATT, PAPIR, GUL, ROD, BLA, GRONN, ORA, LILLA, GRA, LYS, P, C, E
 
 /* ---------- Forsiden ---------- */
 const forsida = () => fig(1000, 880, klipp('<rect width="1000" height="880" rx="22"/>', flate(0, 0, 1000, 220, ["#26345a", "#4c5d86"]) + seri(9, i => { const x = i * 118 - 20, h = [92, 130, 76, 150, 108, 140, 84, 126, 98][i]; return R(x, 176 - h, 112, h + 6, ["#33405f", "#3c4a6d", "#2d3957"][i % 3], 2, 0) + seri(6, k => R(x + 16 + k % 3 * 30, 176 - h + 18 + Math.floor(k / 3) * 34, 16, 20, (i * 5 + k) % 4 === 0 ? "#ffd98a" : "#46557a", 1, 0)); }) + R(0, 176, 1000, 26, "#2a2f3c", 0, 0) + strek("M30 189H970", "#dfe3ea", 4, 'stroke-dasharray="44 34"') + R(0, 202, 1000, 26, "#6b4f3d", 0, 0)
-  + G(0, 226, 1, romgrunn(1000, 660, 1)) + staaldor(150, 716, 1.75, 1) + lampe(400, 316, 1.5) + lampe(720, 316, 1.5) + seri(6, i => strek(`M${330 + i * 104} 390V404`, S, 3) + nokkel(330 + i * 104, 424, 1.15, i === 5 ? "#e6554a" : GUL, 90)) + R(296, 374, 588, 18, "#7d5a36", 4, 2.4)
+  + G(0, 226, 1, romgrunn(1000, 660, 1)) + staaldor(150, 716, 1.75, 1) + lampe(400, 316, 1.5) + lampe(720, 316, 1.5) + seri(6, i => strek(`M${330 + i * 104} 390V404`, S, 3) + nokkel(330 + i * 104, 424, 1.15, GUL, 90)) + R(296, 374, 588, 18, "#7d5a36", 4, 2.4)
   + instr("trommesett", 540, 480, 330, 260) + instr("forsterker", 330, 600, 130) + instr("elbass", 418, 470, 230, 270) + instr("elgitar", 850, 540, 180, 200) + instr("notestativ", 250, 540, 130, 210)), "En by om kvelden med et rom i betong under gata. I rommet står trommer, bass, gitar og forsterker. På veggen henger seks nøkler på rad");
 
 /* ---------- Boka ---------- */
@@ -186,8 +186,8 @@ Rommet er åtte meter langt. Det er kaldt, tomt og uvanlig stille. Klassen har s
     { regel: "- Alt klassen setter inn, må kunne bæres ut igjen. I en krise skal et tilfluktsrom kunne gjøres klart på **72 timer**.\n- Ingen spiller etter klokka 21.30.\n- Kommunen henger opp en **lydmåler**. Den lagrer hvor sterk lyden er, og hvilke frekvenser som er sterkest. Den tar ikke opp lyd.\n- Fredag 4. juni er det åpen kveld for naboene. Da avgjøres det om klassen får beholde rommet.", navn: "Vilkårene" },
     `Læreren Borghild setter sammen en romkomité på fire. **Sanna** spiller bass. **Ravi** lager beater og kan mest om lyd. **Eirik** spiller gitar og synger, hvis stemmen vil. **Juni** spiller trommer og danser.
 
-Det finnes seks nøkler til rommet, og alle er i bruk. Reidar har skrevet et kort for hver av dem.`,
-    { f: nokkelkort(), t: "De seks nøkkelkortene. Alt som står på dem, stemmer.", bred: true },
+Det finnes seks nøkler til rommet, og alle er i bruk. Klassen får derfor ingen egen: Reidar eller Synne låser opp når de skal øve, og låser etter dem. Reidar har skrevet et kort for hver nøkkel.`,
+    { f: nokkelkort(), t: "De seks nøkkelkortene. Alle svarte ærlig den dagen kortene ble skrevet.", bred: true },
     `Etter tre uker har klassen satt inn trommer, to forsterkere og en gitar. Da oppdager Ravi noe i loggen fra lydmåleren. Hver torsdag rett etter klokka 22 er det lyd i rommet. Døra er ikke brutt opp. Noen har låst seg inn.
 
 «Vi kan henge opp et kamera», sier Eirik.
@@ -249,15 +249,15 @@ En økt på femten minutter kan se slik ut:`,
 
 ### Hva som skjer
 
-Øverst i luftrøret sitter **strupehodet**, et lite rom av brusk. Inne i det ligger to **stemmelepper** (mange sier stemmebånd). Når du puster, er de åpne. Når du synger, ligger de inntil hverandre, og lufta fra lungene får dem til å svinge.`,
-    { f: F.bilde("stemmen", { navn: true, anim: false, maks: 380 }), t: "Stemmen er et blåseinstrument: Lungene gir luft, stemmeleppene lager tonen, og hals, munn og nese gir den klang." },
-    `I puberteten vokser strupehodet, og stemmeleppene blir lengre og tykkere. En lang og tykk streng svinger saktere enn en kort og tynn, og tonen blir dypere. Det samme gjelder her.
+Øverst i luftrøret sitter **strupehodet**, et lite rom av brusk. Inne i det ligger to **stemmelepper** (mange sier stemmebånd). Når du puster, er de åpne. Når du synger, ligger de inntil hverandre, og lufta fra lungene får dem til å svinge.
+
+I puberteten vokser strupehodet, og stemmeleppene blir lengre og tykkere. En lang og tykk streng svinger saktere enn en kort og tynn, og tonen blir dypere. Det samme gjelder her.
 
 **Stemmeskiftet skjer hos alle.** Hos mange gutter synker stemmen mye, i snitt omtrent åtte halvtoner. Hos jenter er forandringen mindre, men den er der, og klangen blir ofte luftigere en periode. Mye av det skjer på ti til fjorten måneder. Hos noen begynner det i sjette klasse, hos andre i tiende.
 
-Når stemmen sprekker, er det ikke fordi noe er ødelagt. Musklene skal styre et instrument som har byttet størrelse uten å si fra. De trenger tid og øving. Du skal altså ikke slutte å synge. Du skal synge **der det er behagelig**, og bytte oktav når du vil.
-
-### Pusten
+Når stemmen sprekker, er det ikke fordi noe er ødelagt. Musklene skal styre et instrument som har byttet størrelse uten å si fra. De trenger tid og øving. Du skal altså ikke slutte å synge. Du skal synge **der det er behagelig**, og bytte oktav når du vil.`,
+    { f: F.bilde("stemmen", { navn: true, anim: false, maks: 380 }), t: "Stemmen er et blåseinstrument: Lungene gir luft, stemmeleppene lager tonen, og hals, munn og nese gir den klang." },
+    `### Pusten
 
 Pusten er motoren. Når du er nervøs, løfter skuldrene seg, og lufta tar slutt midt i linja. Prøv dette:
 
@@ -272,10 +272,10 @@ Pusten er motoren. Når du er nervøs, løfter skuldrene seg, og lufta tar slutt
 Avstanden fra den dypeste til den lyseste tonen du kan synge uten å presse, kalles **omfanget**. Det måles i halvtoner. En sang har også et omfang: fra den dypeste til den lyseste tonen i melodien.
 
 Regelen er enkel. **Omfanget til sangen må være like stort som ditt eller mindre.** Er sangen for høy, kan du flytte den ned. Er sangen *for vid*, hjelper det ikke å flytte den. Da stikker den ut i en av endene uansett.`,
-    { eks: "Klassen skal synge «Michael, Row the Boat Ashore» i D-dur. Melodien går fra D til H.", los: ["Tell halvtoner fra D til H: Diss, E, F, Fiss, G, Giss, A, B, H. Det er 9.", "En stemme med et omfang på 11 halvtoner har plass til sangen.", "Hvis den stemmen går fra lav F til E, må sangen flyttes ned: D blir til F, 9 halvtoner lavere. Da går den fra F til D.", "Sangen passer, men i en annen toneart. Forskjellen på *for høy* og *for vid* er viktig."] },
+    { eks: "Klassen skal synge «Michael, Row the Boat Ashore» i D-dur. Melodien går fra D til H.", los: ["Tell halvtoner fra D til H: Diss, E, F, Fiss, G, Giss, A, B, H. Det er 9.", "En stemme med et omfang på 11 halvtoner har plass til sangen.", "Hvis den stemmen går fra lav F til E, må sangen flyttes ned: D blir til F, 9 halvtoner lavere (eller 9 pluss en hel oktav for en dyp stemme). Da går den fra F til D.", "Sangen passer, men i en annen toneart. Forskjellen på *for høy* og *for vid* er viktig."] },
     { f: omfang(NOKLER.map((k, i) => [k[0].split(" ")[0] + ": " + (MIDI(k[7]) - MIDI(k[6])), k[6], k[7], ["#7fa3cf", "#d99a8f", "#9fc3a8", "#e3c37a", "#b7a5d6", "#93b8c4"][i]])), t: "På den første samlingen for alle med nøkkel fant Borghild omfanget til hver av dem. Tallet er antall halvtoner. Oddvar ble hes av sykdom for mange år siden og leder koret fra pianoet." },
     ...sang("michael_row", { t: "♪ Hør på nettsiden. En forsanger tar linja om båten, og alle svarer *hallelujah*. I linja «Michael, row the boat ashore» er tonene D–Fiss–A en brutt D-akkord.", over: true, gjor: "1. Syng refrenget i den oktaven som passer deg. Halve gruppa kan synge en oktav under den andre.\n2. Bytt på å være forsanger. Forsangeren velger tempo, og de andre må følge årene.\n3. Flytt sangen ned til C-dur (akkordene blir C, F, Dm, G7) og syng den en gang til. Hvem fikk det lettere, og hvem fikk det verre?" }),
-    { visste: "Sangen ble skrevet ned av nordstatsfolk som hørte svarte roere på øyene utenfor Sør-Carolina under borgerkrigen, og den ble trykt i 1867. Roerne hadde nettopp vært slaver. Ingen spurte hvem som hadde laget den, og derfor vet vi det ikke." },
+    { visste: "Sangen ble skrevet ned av nordstatsfolk som hørte svarte roere på øyene utenfor Sør-Carolina under borgerkrigen, og den ble trykt i 1867. Roerne hadde nettopp vært slaver. Navnene på dem som hadde laget den, ble ikke skrevet ned, og derfor vet vi dem ikke." },
     { feil: "Å hviske eller kremte når du er hes. Begge deler sliter på stemmeleppene. Drikk vann, svelg i stedet for å kremte, og la stemmen hvile. Er du hes i flere uker, bør en lege se på det." },
     `### Å treffe tonen
 
@@ -302,18 +302,18 @@ Gitaren har seks strenger. Fra tykk til tynn heter de E, A, D, G, H og E. Metall
     { f: to([F.grep("gitar", "G"), 116], [F.grep("gitar", "Em"), 116], [F.grep("gitar", "C"), 116], [F.grep("gitar", "D"), 116], [F.grep("gitar", "Am"), 116]), t: "Grepene i «Under gata». Ring over strengen betyr åpen, kryss betyr at den ikke skal klinge." },
     `En **capo** er en klemme som du setter over alle strengene. Da blir hele gitaren kortere, og alt klinger lysere. Grepene er de samme, men akkordene får nye navn. Med capo i 2. bånd klinger grepet G som A, fordi A ligger to halvtoner over G: *G – Giss – A*.`,
     { tab: [["Grep", "Capo 1", "Capo 2", "Capo 3"], ["G", "Giss", "A", "B"], ["C", "Ciss", "D", "Ess"], ["D", "Diss", "E", "F"], ["Em", "Fm", "Fissm", "Gm"], ["Am", "Bm", "Hm", "Cm"]], t: "Hva du griper, og hva som klinger. (Giss og Ass er samme tangent. Det samme er Diss og Ess.)" },
-    { regel: "Capo eller barré **flytter** alle tonene like langt. Tonearten blir ny, men avstanden mellom tonene i melodien er nøyaktig den samme.", navn: "Å flytte" },
-    { les: "Under gata", dikt: true, tekst: VERS.map((v, i) => i === 1 ? v : `**${i ? 2 : 1}.** ${v}`).join("\n\n"), av: "Tekst og musikk er laget til boka.", f: under("vers", { noter: { b: 740 } }) + under("ref", { noter: { b: 740 } }) + VERSSTIL, t: "♪ Hør på nettsiden. Skrevet med grepene, altså i G-dur. Med capo i 3. bånd klinger alt i B-dur. Verset holder seg for det meste mellom E og D. Refrenget hopper opp til den lyseste tonen, E." },
-    { gjor: "1. Spill grepene G – Em – C – D, fire slag på hver, i 60 bpm. Bytt på eneren selv om grepet ikke er ferdig.\n2. Legg på et slag ned på hvert taktslag. Så ned–ned–opp–opp–ned–opp.\n3. Syng verset. Én spiller, resten synger. Setningene begynner på eneren.\n4. Bytt oktav der det trengs. Arket sier ingenting om hvem som skal synge hva.", navn: "Slik gjør dere" },
     `### Barré: fingeren som capo
 
 I et **barrégrep** ligger pekefingeren flatt over flere strenger. Den gjør samme jobb som capoen, bare at den kan flyttes midt i låta. F er det første de fleste lærer: E-grepet, skjøvet ett bånd opp, med pekefingeren som ny kant.`,
     { f: to([F.grep("gitar", "F"), 130], [F.grep("gitar", "Fmaj7"), 130]), t: "F med barré, og Fmaj7, som er lettere og passer nesten overalt der det står F." },
     `Alle som har lært gitar, husker den uka de hatet F. Tre ting hjelper: Rull pekefingeren litt over på siden, hold tommelen midt bak halsen, og flytt fingeren helt inntil båndet. Bruk Fmaj7 så lenge F skurrer. Det er ikke juks.
 
-Belønningen er at samme form gir nye akkorder når du flytter den: **F** i 1. bånd, **Fiss** i 2., **G** i 3. og **A** i 5. bånd.
-
-### Tab
+Belønningen er at samme form gir nye akkorder når du flytter den: **F** i 1. bånd, **Fiss** i 2., **G** i 3. og **A** i 5. bånd.`,
+    { regel: "Capo eller barré **flytter** alle tonene like langt. Tonearten blir ny, men avstanden mellom tonene i melodien er nøyaktig den samme.", navn: "Å flytte" },
+    { eks: "En låt går A – E – Fissm – D. Fissm er vanskelig å gripe. Finn lettere grep.", los: ["Prøv capo i 2. bånd. Da klinger alt to halvtoner lysere enn grepet, så grepene må være to halvtoner *lavere* enn akkordene.", "A ned to: Giss, **G**. E ned to: Diss, **D**.", "Fissm ned to: F, E, altså **Em**. Moll blir moll. D ned to: Ciss, **C**.", "Grepene blir G – D – Em – C, de samme som i refrenget på «Under gata».", "Sjekk én vei tilbake: Grepet Em og to bånd opp gir F, Fiss, altså Fissm. Det stemmer."] },
+    { les: "Under gata", dikt: true, tekst: VERS.map((v, i) => i === 1 ? v : `**${i ? 2 : 1}.** ${v}`).join("\n\n"), av: "Tekst og musikk er laget til boka.", f: under("vers", { noter: { b: 740 } }) + under("ref", { noter: { b: 740 } }) + VERSSTIL, t: "♪ Hør på nettsiden. Skrevet med grepene, altså i G-dur. Med capo i 3. bånd klinger alt i B-dur. Verset holder seg for det meste mellom E og D. Refrenget hopper opp til den lyseste tonen, E." },
+    { gjor: "1. Spill grepene G – Em – C – D, fire slag på hver, i 60 bpm. Bytt på eneren selv om grepet ikke er ferdig.\n2. Legg på et slag ned på hvert taktslag. Så ned–ned–opp–opp–ned–opp.\n3. Syng verset. Én spiller, resten synger. Setningene begynner på eneren.\n4. Bytt oktav der det trengs. Arket sier ingenting om hvem som skal synge hva.", navn: "Slik gjør dere" },
+    `### Tab
 
 **Tab** (tabulatur) viser hvor fingrene skal, ikke hva tonene heter. De seks linjene er strengene. Tallet er båndet, og 0 er åpen streng. Den **tynneste** strengen står **øverst**, fordi lyse toner står høyt på papiret.`,
     { f: tab([[[5, 0, .5], [5, 0, .5], [5, 3, .5], [5, 0, .5], [4, 1, .5], [4, 0, .5], [5, 3, 1]], [[5, 0, .5], [5, 0, .5], [5, 3, .5], [5, 0, .5], [6, 3, 1], [0, 0, 1]], [[5, 0, .5], [5, 0, .5], [5, 3, .5], [5, 0, .5], [4, 1, .5], [4, 0, .5], [5, 3, 1]], [[4, 2, .5], [4, 0, .5], [5, 3, .5], [6, 3, .5], [5, 0, 2]]]) + F.sang("riff_rusten_port", { b: 600, maks: 640 }), t: "«Rusten port», laget til Skolen, først som tab og så som noter. ♪ Hør på nettsiden: gitar med vreng, og en liten halvtone (Ess til D) som gjør riffet surt på en god måte." },
@@ -403,7 +403,9 @@ Holder du deg på grunntonen, kan ingenting gå galt. Det kan heller ingenting s
 
 Alt annet er krydder. Skriver låta en skråstrek i besifringen, er det likevel den tonen du skal ha, og ikke grunntonen.
 
-### Energi uten å øke tempoet
+`,
+    { eks: "Lag en basslinje til G – Em – C – D som låser med basstromma i rute 1, 7 og 9.", los: ["**Grunntonene først:** G (E-strengen, 3. bånd), E (åpen), C (A-strengen, 3. bånd) og D (åpen).", "**Rytmen:** Rute 1, 7 og 9 er slag 1, «og» etter 2 og slag 3. Tonene varer 1½, ½ og 1 slag. Da er det ett slag igjen i takten.", "**Ledetonen på slag 4:** Til E går du fra tonen rett over eller under. Fiss passer. Til C: H. Til D: Ciss. Til G igjen: Fiss.", "**Tell:** 1½ + ½ + 1 + 1 = 4. Takten går opp.", "Spill den først uten det siste slaget, så med. Forskjellen er at linja nå har en retning."], f: F.noter("G2:1.5 G2:.5 G2 F#2 | E2:1.5 E2:.5 E2 B2 | C3:1.5 C3:.5 C3 C#3 | D3:1.5 D3:.5 D3 F#2", { takt: "4/4", nokkel: "f", toneart: 1, akk: ["G", "", "", "", "Em", "", "", "", "C", "", "", "", "D"], b: 640, navn: true }) },
+    `### Energi uten å øke tempoet
 
 Refrenget skal løfte seg, men pulsen skal være den samme. Trommisen har andre midler enn fart:
 
@@ -435,7 +437,9 @@ Mange band øker farten i brekket uten å merke det. Ta opp en øving på telefo
 
 Syng refrenget før noen spiller. Er toppen anstrengt, flytter dere låta ned med capo eller nye grep. Gjør det **først**. Ingenting er kjedeligere enn å lære tolv akkorder og så bytte toneart.
 
-### Steg 2: Fordel plassen
+`,
+    { eks: "Refrenget i «Under gata» går opp til høy E uten capo. Eirik når behagelig til høy C. Hvilken toneart bør de velge?", los: ["Fra E ned til C er det fire halvtoner. Låta må altså ned minst fire.", "G ned fire: Fiss, F, E, **Ess**. Akkordene blir Ess – B – Cm – Ass. Det er barrégrep nesten hele veien.", "G ned fem blir **D**. Akkordene blir D – A – Hm – G. Bare Hm er barré.", "Toppen blir H, og bunnen, som var D, blir A. Eirik må prøve om han når så dypt.", "Gjør han det, er D-dur svaret. Gjør han det ikke, er låta for vid for ham, og en annen tar de dypeste linjene."] },
+    `### Steg 2: Fordel plassen
 
 Lyd har plass i dypet, i midten og i toppen. Ligger alle i midten, hører ingen seg selv, og alle skrur opp. Gi hver sin plass:`,
     { tab: [["Hvem", "Plass", "Oppgave"], ["Basstromme og bass", "dypt", "puls og grunntone"], ["Gitar", "midten", "akkorder i jevn rytme"], ["Piano", "litt over", "omvendinger, lange toner"], ["Sang", "øverst i lydbildet", "melodi og tekst"], ["Hi-hat", "lysest", "åttedelene"]] },
