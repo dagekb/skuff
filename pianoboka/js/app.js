@@ -1,7 +1,7 @@
 /* ============================================================
    Pianoboka: sidene, fremgangen og belønningene
 
-   Adresser: #kart, #l/<leksjon>, #sanger, #sang/<sang>, #verktoy, #v/<verktøy>, #album, #voksne
+   Adresser: #kart, #l/<leksjon>, #sanger, #sang/<sang>, #skriv/<sang>, #verktoy, #v/<verktøy>, #album, #voksne
 
    Fremgangen ligger i localStorage «skuff-pianobok-v1», og /barn/synk.js fletter den mellom enhetene.
    Tall skal bare øke, noe som slettes, merkes ({ slettet: true }), og valg som er tall (fart), lagres som tekst. Feltene:
@@ -210,9 +210,13 @@ const APP = (() => {
   function enSang(id) {
     const s = SANGER[id]; if (!s) { location.hash = "#sanger"; return; }
     const b = ramme(s.t, `${versjon(s)} · ${GRAD[grad(s)]}, nivå ${s.niva}`, "#sanger", favKnapp(s.grunn, s.t, "pill favv", "<span>Favoritt</span>")); let stopp; side.querySelector("[data-fav]").onclick = e => favTrykk(e.currentTarget); ryddes = () => stopp && stopp();
-    const start = () => { if (stopp) stopp(); b.innerHTML = "<div></div>"; stopp = OVELSE.start(b.firstChild, { type: "spill", s: id, si: esc(s.o) + (/[.!?]$/.test(s.o) ? "" : ".") }, ctx(barnetsKap(), (st, t) => { const f = S.sanger[id] || 0; endre(d => { d.sanger[id] = Math.max(f, st); }); PIANO.fanfare(); konfetti(); modal(`<h2>${tilf(ROS)}</h2>${stor(st)}${t ? `<p>${t}</p>` : ""}<p>«${esc(s.t)}» er spilt!</p>`, [["Flere sanger", "", () => { location.hash = "#sanger"; }], ["En gang til", "alt", start]]); }, { sang: true })); };
+    const start = () => { if (stopp) stopp(); b.innerHTML = "<div></div>"; stopp = OVELSE.start(b.firstChild, { type: "spill", s: id, si: esc(s.o) + (/[.!?]$/.test(s.o) ? "" : ".") }, ctx(barnetsKap(), (st, t) => { const f = S.sanger[id] || 0; endre(d => { d.sanger[id] = Math.max(f, st); }); PIANO.fanfare(); konfetti(); modal(`<h2>${tilf(ROS)}</h2>${stor(st)}${t ? `<p>${t}</p>` : ""}<p>«${esc(s.t)}» er spilt!</p>`, [["Flere sanger", "", () => { location.hash = "#sanger"; }], ["En gang til", "alt", start]]); }, { sang: true, skrivUt: () => { location.hash = "#skriv/" + id; } })); };
     start();
   }
+
+  // Alle måtene en sang kan spilles på: [[id, navn]], i samme rekkefølge som på kortet
+  const utgaver = s => { const v = SANGER_LISTE.filter(x => x.grunn === s.grunn); return v.sort((a, b) => mnr(a) - mnr(b) || a.niva - b.niva).map(x => [x.id, knappe(x, v)]); };
+  function skrivUt(id) { if (!SANGER[id]) { location.hash = "#sanger"; return; } UTSKRIFT.vis(side, api, { sanger: [id], tilbake: "#sang/" + id }); }
 
   /* ---------- Egne melodier ---------- */
   function lagreMelodi({ navn, n }) { if (Object.values(S.egne).filter(m => !m.slettet).length >= 40) { beskjed("Melodiboka er full. Slett en gammel melodi først."); return false; } endre(d => { d.egne["m" + Date.now().toString(36)] = { navn: String(navn).slice(0, 40), n: n.slice(0, 200), dato: iso() }; }); return true; }
@@ -260,11 +264,11 @@ const APP = (() => {
     rydd(); if (!ov.hidden) lukk(); const [del, id] = decodeURIComponent(location.hash.slice(1)).split("/"), full = ["l", "sang", "v"].includes(del); document.body.classList.toggle("i-leksjon", full);
     document.querySelectorAll("#meny a").forEach(a => { const p = a.getAttribute("href").slice(1) === (del || "kart"); if (p) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     const kom = rute.sist; rute.sist = [del, id]; side.className = full ? "full" : "";
-    if (del === "l") leksjon(id); else if (del === "sanger") sanger(); else if (del === "sang") enSang(id); else if (del === "verktoy") VERKTOY.meny(side, api); else if (del === "v") { const x = VERKTOY.vis(id, api, ramme); if (x) ryddes = x; } else if (del === "album") album(); else if (del === "voksne") voksne(); else kart();
-    document.title = del === "l" && BOK.id[id] ? BOK.id[id].t + " – Pianoboka" : "Pianoboka";
+    if (del === "l") leksjon(id); else if (del === "sanger") sanger(); else if (del === "sang") enSang(id); else if (del === "skriv") skrivUt(id); else if (del === "verktoy") VERKTOY.meny(side, api); else if (del === "v") { const x = VERKTOY.vis(id, api, ramme); if (x) ryddes = x; } else if (del === "album") album(); else if (del === "voksne") voksne(); else kart();
+    if (del !== "skriv") document.title = del === "l" && BOK.id[id] ? BOK.id[id].t + " – Pianoboka" : "Pianoboka";
     scrollTo(0, del === "sanger" && (!kom || kom[0] === "sang") ? vv.y : 0); if ((!del || del === "kart") && kom && kom[0] === "l" && BOK.id[kom[1]]) { const t = side.querySelector(`[data-id="${CSS.escape(kom[1])}"]`); if (t) t.scrollIntoView({ block: "center" }); }
   }
-  const api = { get S() { return S; }, endre, modal, beskjed, konfetti, ctx, ramme, stor, esc, rute, barnetsKap, iso };
+  const api = { utgaver, maate: s => knappe(s, SANGER_LISTE.filter(x => x.grunn === s.grunn)), get S() { return S; }, endre, modal, beskjed, konfetti, ctx, ramme, stor, esc, rute, barnetsKap, iso };
   addEventListener("hashchange", rute);
   // Første trykk på siden vekker lyden (iPad krever det)
   ["pointerdown", "pointerup", "touchend", "click"].forEach(h => addEventListener(h, h === "pointerdown" ? () => PIANO.start() : () => PIANO.vekk(), { capture: true, passive: true }));

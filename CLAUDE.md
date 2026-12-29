@@ -885,7 +885,7 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - Klassiske skript med felles globale navn, i denne rekkefølgen (etter `/barn/skatt.js`): `musikk.js` (`MUSIKK`, `PIANO`, `TALE`), `sanger.js` (`SANGER`),
   `tegn.js` (`TEGN`: figurer, hender, klistremerker), `klaver.js` (`KLAVER`), `noteark.js` (`ARK`), `lytt.js` (`LYTT`, mikrofonen),
   `ovelser.js` (`OVELSE`: spill, takt og rytme), `leker.js` (de andre øvelsene), `scener.js` (`SCENER`, animasjonene), `bok.js`/`bok2.js`/`bok3.js`
-  (`BOK`, leksjonene), `verktoy.js` og `app.js` (sider, lagring, belønning). `/barn/synk.js` sist. Øk `?v=` i `index.html` ved endringer.
+  (`BOK`, leksjonene), `verktoy.js`, `utskrift.js` og `app.js` (sider, lagring, belønning). `/barn/synk.js` sist. Øk `?v=` i `index.html` ved endringer.
 - Leksjonene og sangene har faste id-er: endres de, mistes stjernene. De 17 første leksjonene står i `GAMLE` i `app.js`, som sørger for at
   gammel fremgang fortsatt gjelder. En ny leksjon er `lek(id, tittel, lærer, steg, øvelse)`; «lærer» sier hvilke toner og tegn som er nye, og
   ingenting skal brukes før det er lært. En sang må finnes i `sanger.js`, ellers stopper leksjonen.
@@ -929,6 +929,8 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - **Vanlig noteark** (samme dag: «det skal være et valg», «valgfri om det skal stå note under eller ikkje»): `js/noteblad.js` (`ARK.blad`) har samme svar som `ARK.lag`, så øvelsene ikke merker forskjell. Taktene fordeles på linjer som strekkes til bredden, med
   sangtekst, og resten av versene under. Valgene ligger i `innst`: `notevis` (Sangboka) og `notevisL` (leksjonene) = `ark`/`linje`, `arkNavn` (notenavn under), `arkOrd`, `arkFarger` og `arkStort` («Stort ark»: tangentene viker). En tone som varer over en
   taktstrek, tegnes med bindebue (`delTakt()` i `noteark.js`). Halve og hele noter er uten fyll, så notelinjen synes gjennom dem (eieren, samme dag). `.ark-naa` (den gule boksen) skal ikke ha `transition` eller animasjon: da får notene et eget lag i Safari og hopper litt for hver tone.
+- **Skriv ut** (`#skriv/<sang>`, eieren 29. desember 2026): `js/utskrift.js` (`UTSKRIFT.vis`) viser arkene som de blir på A4, med måte å spille på, størrelse, notenavn, fingertall, tekst, akkorder og farger, og skriver ut med `print()` (der kan man også lagre PDF).
+  Linjene kommer fra `ARK.papir()` i `noteblad.js`. Alt på papiret måles i `cqw`, og `@media print` skjuler alt annet enn `.papirer`. Antall ark regnes ut på siden. Valgene ligger i `innst` med `ut` foran. Åpnes fra knapperaden i sangen, på små skjermer bare fra «Valg».
 - «Skjul pianoet» (eieren, samme dag: «Greit å skjule det når man spiller på ekte piano. Men det må komme tydelig opp hvilke tone den hører»): klassen `utenpiano`, husket i `innst.skjulPiano`, bare i øvelser som kan lytte.
   «Spill nå» og «Jeg hører» blir da to store felt, og tonen som høres, får ✓ eller ✕ (`visHort()` i `ovelser.js`).
 - Bare tonenavnet sjekkes, ikke oktaven. «Jeg spilte det på ekte piano»
