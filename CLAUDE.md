@@ -924,6 +924,8 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   kjøres (id `<sang>-<måte>`, `av` = sangen den bygger på). Akkorder til sanger som mangler det, og unntak, står i `lag/utgavevalg.js`. 18 klassiske stykker har ikke bass og akkorder, for der passer det ikke. Kjør skriptet også når `js/sanger.js` endres.
 - **Favoritter** (eieren 29. desember 2026): hjertet på sangkortet og i toppen av sangen, og knappen «Favoritter» ved siden av søket. Gjelder sangen (`grunn`), uansett måte å spille på. Lagres som `fav[grunn]`, et tall som øker for hvert trykk, der oddetall
   er favoritt, så to enheter kan flettes. Beholdes når fremgangen nullstilles. Et kort man tar hjertet av, blir stående til oversikten tegnes på nytt.
+- «Spilt sist», «Overrask meg» og «Filtre» (samme dag; forslag eieren sa ja til): `spilt[<utgave>]` er tidspunktet sangen sist ble spilt (første tone eller ferdig, ikke bare åpnet), de 30 siste, og de fem nyeste sangene vises når ingen filtre er valgt.
+  `overrask()` trekker en sang som passer med valgene, ellers rundt `sangnivaa()`. Under 640 px (og på liggende mobil) ligger filtrene bak knappen «Filtre», og den husker om den er åpen i `vv.vis`.
 - 115 av sangene (56 til jul) kom samme dag og står i `lag/flere.js`. Melodier skal leses av åpne notekilder, aldri skrives etter hukommelsen. Både melodi og tekst må være falt i det fri (opphavsmannen død for mer enn 70 år siden): er bare teksten vernet, tas sangen med uten tekst.
   Ikke funnet noter til: På låven sitter nissen, Nå tennes tusen julelys, Raska fötter, Kimer, I klokker og Mitt hjerte alltid vanker.
 - **Vanlig noteark** (samme dag: «det skal være et valg», «valgfri om det skal stå note under eller ikkje»): `js/noteblad.js` (`ARK.blad`) har samme svar som `ARK.lag`, så øvelsene ikke merker forskjell. Taktene fordeles på linjer som strekkes til bredden, med
@@ -935,7 +937,7 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   «Spill nå» og «Jeg hører» blir da to store felt, og tonen som høres, får ✓ eller ✕ (`visHort()` i `ovelser.js`).
 - Bare tonenavnet sjekkes, ikke oktaven. «Jeg spilte det på ekte piano»
   finnes alltid. Lyden lagres eller sendes aldri.
-- Lagring i localStorage `skuff-pianobok-v1`: `p[id]` stjerner, `med`, `prem` og `dipl` per kapittel, `sanger`, `fav`, `rekord`, `tid[dato][enhet]`
+- Lagring i localStorage `skuff-pianobok-v1`: `p[id]` stjerner, `med`, `prem` og `dipl` per kapittel, `sanger`, `fav`, `spilt`, `rekord`, `tid[dato][enhet]`
   sekunder øvd, `egne` melodier, `innst`. `md`, `rw` og `dd` er fra den gamle siden og leses fortsatt. Tall skal bare øke;
   innstillinger som er tall, lagres som tekst fordi synken velger det høyeste tallet. Nullstilling setter `nullstilt`.
 - Mynter (`SKATT`, kilde `piano`): 3 per ny stjerne, med nøkkelen `<id>:<stjerne>`.

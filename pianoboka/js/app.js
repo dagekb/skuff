@@ -7,6 +7,7 @@
    Tall skal bare øke, noe som slettes, merkes ({ slettet: true }), og valg som er tall (fart), lagres som tekst. Feltene:
      p[id] stjerner · med[kapittel] · prem[kapittel] premie · dipl[kapittel] dato · sanger[id] stjerner · rekord[navn]
      fav[sang] oddetall = favoritt (telles opp for hvert trykk, så to enheter kan flettes)
+     spilt[utgave] tidspunktet en sang i Sangboka sist ble spilt (de 30 siste, til «Spilt sist»)
      sist[id] dagnummer · siste leksjon · tid[dato][enhet] sekunder · egne[id] melodier · innst valg · name · all · fri
      nullstilt · nv (den nullstillingen denne utgaven kjenner) · fra1 (barnet begynte i den gamle boka med 17 leksjoner)
    Den gamle boka brukte md (kapittelnumre) og rw (premier etter nummer). De holdes ved like for kapittel 1–4, så en enhet
@@ -25,7 +26,7 @@ const APP = (() => {
   /* ---------- Lagring ---------- */
   function les() {
     let d = {}; try { d = obj(JSON.parse(localStorage.getItem(NOKKEL))); } catch (e) {}
-    for (const k of ["p", "med", "prem", "dipl", "tid", "rekord", "sanger", "sist", "egne", "innst", "fav"]) d[k] = obj(d[k]);
+    for (const k of ["p", "med", "prem", "dipl", "tid", "rekord", "sanger", "sist", "egne", "innst", "fav", "spilt"]) d[k] = obj(d[k]);
     d.name = typeof d.name === "string" ? d.name : ""; d.md = Array.isArray(d.md) ? d.md : []; d.rw = Array.isArray(d.rw) ? d.rw.slice(0, 4) : []; while (d.rw.length < 4) d.rw.push("");
     if ((+d.nullstilt || 0) > (+d.nv || 0)) { d.nv = +d.nullstilt; if (d.v) { d.med = {}; d.sanger = {}; d.sist = {}; d.dipl = {}; d.rekord = {}; d.siste = ""; d.fra1 = 0; } }   // en gammel side har nullstilt
     if (!d.v) { d.v = 2; if (GAMLE.some(i => d.p[i] > 0)) d.fra1 = 1; }
@@ -170,9 +171,15 @@ const APP = (() => {
   }
   // Favoritter (eieren 29. desember 2026): én per sang, uansett hvordan den spilles
   const erFav = g => (S.fav[g] || 0) % 2 === 1, antFav = () => new Set(SANGER_LISTE.filter(s => erFav(s.grunn)).map(s => s.grunn)).size;
+  const TERNING = '<svg viewBox="0 0 24 24" aria-hidden="true" class="strek"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M8.500 8.500h.01M15.500 8.500h.01M12 12h.01M8.500 15.500h.01M15.500 15.500h.01" stroke-width="3.200"/></svg>';
   const HJERTE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3.2 15.2 3.2 8.9A4.7 4.7 0 0 1 12 6.6a4.7 4.7 0 0 1 8.8 2.3c0 6.3-8.8 11.6-8.8 11.6z"/></svg>';
   const favKnapp = (g, t, kl, ord = "") => `<button type="button" class="${kl}" data-fav="${g}" aria-pressed="${erFav(g)}" aria-label="Favoritt: ${esc(t)}">${HJERTE}${ord}</button>`;
   const favTrykk = b => { const g = b.dataset.fav; endre(d => { d.fav[g] = (d.fav[g] || 0) + 1; }); b.setAttribute("aria-pressed", erFav(g)); };
+  // «Spilt sist»: den siste utgaven av hver sang, nyeste først
+  const merkSpilt = id => endre(d => { d.spilt[id] = Date.now(); Object.entries(d.spilt).sort((a, b) => b[1] - a[1]).slice(30).forEach(([k]) => { delete d.spilt[k]; }); });
+  const spiltSist = n => { const sett = new Set(); return Object.entries(S.spilt).filter(([i, t]) => SANGER[i] && t > 0).sort((a, b) => b[1] - a[1]).map(([i]) => SANGER[i]).filter(s => !sett.has(s.grunn) && sett.add(s.grunn)).slice(0, n); };
+  // Hvor vanskelige sanger barnet spiller: kapitlet i boka, eller sangene som er spilt med to stjerner eller mer (den nest vanskeligste, så ett blaff ikke teller)
+  const sangnivaa = () => { const l = Object.keys(S.sanger).filter(i => S.sanger[i] > 1 && SANGER[i]).map(i => SANGER[i].niva).sort((a, b) => b - a); return Math.min(10, Math.max(1, nivaa(), l[1] || 0)); };
   // Måtene en sang kan spilles på (eieren 29. desember 2026). Hver sang har så mange av dem som den har akkorder til, se lag/utgaver.js
   const MAATER = [["melodi", "Melodi (høyre hånd)", "Melodi"], ["venstre", "Venstre hånd", "Venstre hånd"], ["bass", "Med bass", "Med bass"], ["akkord", "Med akkorder", "Med akkorder"], ["full", "To hender", "To hender"]];
   const maate = s => (!s.h ? "venstre" : !s.v ? "melodi" : s.versjon === "melodi" ? "full" : s.versjon), mnr = s => MAATER.findIndex(m => m[0] === maate(s)), versjon = s => (MAATER[mnr(s)] || MAATER[4])[2];
@@ -180,29 +187,41 @@ const APP = (() => {
   const knappe = (s, v) => (v.some(x => x !== s && x.t !== s.t && maate(x) === maate(s)) && s.t !== tittel(v) ? s.t.replace(tittel(v), "").replace(/^[ ,(]+|\)$/g, "").replace(/^./, c => c.toUpperCase()) || versjon(s) : versjon(s));
   const NNAVN = ["", "Helt i starten", "Fem toner", "Flere toner", "Litt lenger", "Større hopp", "Litt raskere", "Nå svinger det", "For viderekomne", "Vanskelig", "Mester"], GRAD = ["", "Lett", "Middels", "Vanskelig"], grad = s => (s.niva <= 3 ? 1 : s.niva <= 7 ? 2 : 3);
   // Valgene i Sangboka: måte å spille på (m), grad 1–3 (g), slag (s), og bare sanger som ikke er i leksjonene (nye)
-  const SLAG = [["", "Alle"], ["barn", "Barnesanger"], ["norsk", "Norske viser"], ["jul", "Jul"], ["verden", "Fra hele verden"], ["dans", "Dans og jazz"], ["klassisk", "Klassisk"]], vv = { sok: "", m: "", g: "", s: "", nye: false, fav: false, ap: {}, y: 0 };
+  const SLAG = [["", "Alle"], ["barn", "Barnesanger"], ["norsk", "Norske viser"], ["jul", "Jul"], ["verden", "Fra hele verden"], ["dans", "Dans og jazz"], ["klassisk", "Klassisk"]], vv = { sok: "", m: "", g: "", s: "", nye: false, fav: false, vis: false, ap: {}, y: 0 };
   // Valgene i Sangboka, nivåene som er åpne (ap) og hvor langt ned man var (y), huskes til fanen lukkes, så man kommer tilbake til det samme fra en sang
   try { Object.assign(vv, JSON.parse(sessionStorage.getItem("pianobok-sangbok") || "{}")); } catch (e) {}
   const huskVv = () => { try { sessionStorage.setItem("pianobok-sangbok", JSON.stringify(vv)); } catch (e) {} };
   function sanger() {
     const maks = nivaa(), g = {}; SANGER_LISTE.forEach(s => { (g[s.grunn] = g[s.grunn] || []).push(s); }); const l = Object.values(g).map(v => v.sort((a, b) => a.niva - b.niva)), nye = new Set(l.filter(v => v.every(s => s.bok)).map(v => v[0].grunn));
     const rad = (n, navn, valg, nu) => `<div class="fr"><span id="f-${n}">${navn}</span><div class="seg" role="group" aria-labelledby="f-${n}" data-n="${n}">${valg.map(([v, t]) => `<button type="button" data-v="${v}" aria-pressed="${String(v) === String(nu)}">${t}</button>`).join("")}</div></div>`;
-    side.innerHTML = `<h1 class="sidet">Sangboka</h1><p class="lead">${l.length} sanger, og nesten alle kan spilles på fem måter</p><div class="sokrad"><div class="sokb"><input type="search" id="sok" placeholder="Finn en sang" aria-label="Finn en sang" value="${esc(vv.sok)}" enterkeyhint="search" autocomplete="off"><button type="button" id="sokx" aria-label="Tøm søket"${vv.sok ? "" : " hidden"}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Tøm</span></button></div><button type="button" class="pill favv" id="bFav" aria-pressed="${vv.fav}">${HJERTE}<span>Favoritter</span><b id="nFav"></b></button></div>
-      <section class="kort sfilter">${rad("m", "Hvordan", [["", "Alle"], ...MAATER], vv.m)}${rad("g", "Hvor vanskelig", [["", "Alle"], [1, "Lett"], [2, "Middels"], [3, "Vanskelig"]], vv.g)}${rad("s", "Hva slags sang", SLAG, vv.s)}
+    side.innerHTML = `<h1 class="sidet">Sangboka</h1><p class="lead">${l.length} sanger, og nesten alle kan spilles på fem måter</p><div class="sokrad"><div class="sokb"><input type="search" id="sok" placeholder="Finn en sang" aria-label="Finn en sang" value="${esc(vv.sok)}" enterkeyhint="search" autocomplete="off"><button type="button" id="sokx" aria-label="Tøm søket"${vv.sok ? "" : " hidden"}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Tøm</span></button></div><div class="sokkn"><button type="button" class="pill favv" id="bFav" aria-pressed="${vv.fav}">${HJERTE}<span>Favoritter</span><b id="nFav"></b></button><button type="button" class="pill" id="bOver">${TERNING}<span>Overrask<i> meg</i></span></button><button type="button" class="pill" id="bFilter" aria-expanded="${!!vv.vis}" aria-controls="sfilter">${OVELSE.IKON.valg}<span>Filtre</span><b id="nFilter"></b></button></div></div><div id="ssist"></div>
+      <section class="kort sfilter${vv.vis ? "" : " lukket"}" id="sfilter">${rad("m", "Hvordan", [["", "Alle"], ...MAATER], vv.m)}${rad("g", "Hvor vanskelig", [["", "Alle"], [1, "Lett"], [2, "Middels"], [3, "Vanskelig"]], vv.g)}${rad("s", "Hva slags sang", SLAG, vv.s)}
         <label class="tog"><input type="checkbox" id="bNye"${vv.nye ? " checked" : ""}> Bare sanger som ikke er i leksjonene</label>
         ${rad("vis", "Notene vises som", [["linje", "Én linje som ruller"], ["ark", "Vanlig noteark"]], S.innst.notevis === "ark" ? "ark" : "linje")}<label class="tog" id="tNavn"${S.innst.notevis === "ark" ? "" : " hidden"}><input type="checkbox" id="bNavn"${S.innst.arkNavn === true ? " checked" : ""}> Notenavn (C, D, E …) under notene</label></section><p class="antall" id="santall" role="status"></p><div id="sliste"></div>`;
+    // Det barnet spilte sist, øverst så lenge ingen valg er gjort
+    const visSist = filter => { const l = filter ? [] : spiltSist(5); $("ssist").innerHTML = l.length ? `<section class="ssist" aria-label="Spilt sist"><h2>Spilt sist</h2><div>${l.map(s => `<a href="#sang/${s.id}"><b>${esc(tittel(g[s.grunn]))}</b><small>${esc(knappe(s, g[s.grunn]))}</small>${S.sanger[s.id] ? stj(S.sanger[s.id]) : ""}</a>`).join("")}</div></section>` : ""; };
     const visAnt = () => { const n = antFav(); $("nFav").textContent = n || ""; };
     const kort = v => `<div class="sang"><div class="sangt"><b>${esc(tittel(g[v[0].grunn]))}</b>${favKnapp(v[0].grunn, tittel(g[v[0].grunn]), "hj")}</div><small>${esc(v[0].o)}</small><div class="sv">${v.slice().sort((a, b) => mnr(a) - mnr(b) || a.niva - b.niva).map(s => `<a href="#sang/${s.id}" data-s="${s.id}"><span>${esc(knappe(s, g[s.grunn]))}</span>${S.sanger[s.id] ? stj(S.sanger[s.id]) : `<small>nivå ${s.niva}</small>`}</a>`).join("")}</div></div>`;
+    const passerer = () => { const q = vv.sok.trim().toLowerCase(); return s => (!vv.m || maate(s) === vv.m) && (!vv.g || grad(s) === +vv.g) && (!vv.s || (s.slag || "barn") === vv.s) && (!vv.nye || nye.has(s.grunn)) && (!vv.fav || erFav(s.grunn)) && (!q || (s.t + " " + s.o).toLowerCase().includes(q)); };
     function tegn() {
-      const q = vv.sok.trim().toLowerCase(), passer = s => (!vv.m || maate(s) === vv.m) && (!vv.g || grad(s) === +vv.g) && (!vv.s || (s.slag || "barn") === vv.s) && (!vv.nye || nye.has(s.grunn)) && (!vv.fav || erFav(s.grunn)) && (!q || (s.t + " " + s.o).toLowerCase().includes(q));
+      const q = vv.sok.trim(), passer = passerer();
       const tr = l.map(v => v.filter(passer)).filter(v => v.length).sort((a, b) => a[0].niva - b[0].niva || a[0].t.localeCompare(b[0].t, "nb")), filter = !!(q || vv.m || vv.g || vv.s || vv.nye || vv.fav), apent = Math.max(1, Math.min(maks, 10)); let forr = 0;
-      $("santall").innerHTML = filter ? `<span>${tr.length} ${tr.length === 1 ? "sang" : "sanger"} passer</span><button type="button" id="visalle">Vis alle sangene</button>` : ""; $("sokx").hidden = !vv.sok; visAnt(); huskVv();
+      $("santall").innerHTML = filter ? `<span>${tr.length} ${tr.length === 1 ? "sang" : "sanger"} passer</span><button type="button" id="visalle">Vis alle sangene</button>` : ""; $("sokx").hidden = !vv.sok; visAnt(); visSist(filter); const av = [vv.m, vv.g, vv.s, vv.nye].filter(Boolean).length; $("nFilter").textContent = av || ""; $("bFilter").classList.toggle("paa", !!av); huskVv();
       $("sliste").innerHTML = tr.length && vv.fav ? `<div class="sangl favl">${tr.map(kort).join("")}</div>` : tr.length ? Array.from({ length: 10 }, (_, i) => i + 1).map(n => { const her = tr.filter(v => v[0].niva === n); if (!her.length) return ""; const gr = grad(her[0][0]), topp = gr !== forr ? `<h2 class="gradt">${GRAD[gr]}</h2>` : ""; forr = gr; return `${topp}<details class="ch"${(vv.ap[n] === undefined ? filter || n === apent || (n < apent && n > apent - 2) : vv.ap[n]) ? " open" : ""} data-n="${n}" style="--cc:${K[(n * 2 - 1) % 20].c}"><summary><span class="cht"><small>Nivå ${n}</small><h2>${NNAVN[n]}</h2></span><span class="chn">${her.length} ${her.length === 1 ? "sang" : "sanger"}</span></summary><div class="sangl">${her.map(kort).join("")}</div></details>`; }).join("") : vv.fav && !antFav() ? `<p class="tom">Ingen favoritter ennå. Trykk på hjertet på en sang, så ligger den her neste gang.</p>` : `<p class="tom">Fant ingen ${vv.fav ? "favoritter" : "sanger"}${q ? ` med «${esc(vv.sok)}»` : ""}. Prøv et annet valg.</p>`;
     }
     const nytt = () => { vv.ap = {}; tegn(); }; // nye valg: nivåene åpnes og lukkes på nytt
     tegn(); $("sok").oninput = e => { vv.sok = e.target.value; nytt(); }; $("bNye").onchange = e => { vv.nye = e.target.checked; nytt(); };
     $("sokx").onclick = () => { vv.sok = $("sok").value = ""; nytt(); $("sok").focus(); };
     $("santall").onclick = e => { if (!e.target.closest("#visalle")) return; Object.assign(vv, { sok: "", m: "", g: "", s: "", nye: false, fav: false, ap: {} }); sanger(); };
+    $("bFilter").onclick = () => { vv.vis = !vv.vis; $("bFilter").setAttribute("aria-expanded", vv.vis); $("sfilter").classList.toggle("lukket", !vv.vis); huskVv(); };
+    // «Overrask meg»: en tilfeldig sang som passer med valgene. Uten valg av vanskelighet, favoritter eller søk: omtrent på nivået barnet er på.
+    let forrige = ""; const overrask = () => {
+      const n = sangnivaa(), nylig = new Set(spiltSist(5).map(s => s.grunn).concat(forrige)); let l = SANGER_LISTE.filter(passerer()); if (!vv.g && !vv.fav && !vv.sok.trim()) for (const d of [1, 2, 4, 9]) { const m = l.filter(s => s.niva >= n - d && s.niva <= n + Math.min(d, 2)); if (new Set(m.map(s => s.grunn)).size > 5 || d === 9) { l = m.length ? m : l; break; } }
+      if (l.some(s => !nylig.has(s.grunn))) l = l.filter(s => !nylig.has(s.grunn)); if (!l.length) { beskjed("Ingen sanger passer med valgene."); return; }
+      const gr = [...new Set(l.map(s => s.grunn))], v = gr[Math.floor(Math.random() * gr.length)], u = l.filter(s => s.grunn === v), s = u[Math.floor(Math.random() * u.length)]; forrige = v;
+      modal(`<div class="overr">${TEGN.FUGL()}</div><p>Hva med denne?</p><h2>${esc(tittel(g[v]))}</h2><p>${esc(knappe(s, g[v]))} · nivå ${s.niva}</p>`, [["Spill den!", "", () => { location.hash = "#sang/" + s.id; }], ["En annen", "alt", () => { setTimeout(overrask, 0); }], ["Avbryt", "alt", () => {}]]);
+    };
+    $("bOver").onclick = overrask;
     $("bFav").onclick = () => { vv.fav = !vv.fav; $("bFav").setAttribute("aria-pressed", vv.fav); nytt(); if (vv.fav && $("sliste").getBoundingClientRect().top > innerHeight * .75) $("santall").scrollIntoView({ behavior: rolig() ? "auto" : "smooth" }); };
     $("sliste").addEventListener("click", e => { const h = e.target.closest("[data-fav]"); if (h) { favTrykk(h); visAnt(); return; } const d = e.target.closest("summary") && e.target.closest("details"); if (d) { vv.ap[d.dataset.n] = !d.open; huskVv(); } }); $("bNavn").onchange = e => endre(d => { d.innst.arkNavn = e.target.checked; });
     side.querySelector(".sfilter").onclick = e => { const b = e.target.closest(".seg button"); if (!b) return; const n = b.parentNode.dataset.n; b.parentNode.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); if (n === "vis") { endre(d => { d.innst.notevis = b.dataset.v; }); $("tNavn").hidden = b.dataset.v !== "ark"; } else { vv[n] = b.dataset.v; nytt(); } };
@@ -210,7 +229,7 @@ const APP = (() => {
   function enSang(id) {
     const s = SANGER[id]; if (!s) { location.hash = "#sanger"; return; }
     const b = ramme(s.t, `${versjon(s)} · ${GRAD[grad(s)]}, nivå ${s.niva}`, "#sanger", favKnapp(s.grunn, s.t, "pill favv", "<span>Favoritt</span>")); let stopp; side.querySelector("[data-fav]").onclick = e => favTrykk(e.currentTarget); ryddes = () => stopp && stopp();
-    const start = () => { if (stopp) stopp(); b.innerHTML = "<div></div>"; stopp = OVELSE.start(b.firstChild, { type: "spill", s: id, si: esc(s.o) + (/[.!?]$/.test(s.o) ? "" : ".") }, ctx(barnetsKap(), (st, t) => { const f = S.sanger[id] || 0; endre(d => { d.sanger[id] = Math.max(f, st); }); PIANO.fanfare(); konfetti(); modal(`<h2>${tilf(ROS)}</h2>${stor(st)}${t ? `<p>${t}</p>` : ""}<p>«${esc(s.t)}» er spilt!</p>`, [["Flere sanger", "", () => { location.hash = "#sanger"; }], ["En gang til", "alt", start]]); }, { sang: true, skrivUt: () => { location.hash = "#skriv/" + id; } })); };
+    const start = () => { if (stopp) stopp(); b.innerHTML = "<div></div>"; stopp = OVELSE.start(b.firstChild, { type: "spill", s: id, si: esc(s.o) + (/[.!?]$/.test(s.o) ? "" : ".") }, ctx(barnetsKap(), (st, t) => { const f = S.sanger[id] || 0; endre(d => { d.sanger[id] = Math.max(f, st); }); merkSpilt(id); PIANO.fanfare(); konfetti(); modal(`<h2>${tilf(ROS)}</h2>${stor(st)}${t ? `<p>${t}</p>` : ""}<p>«${esc(s.t)}» er spilt!</p>`, [["Flere sanger", "", () => { location.hash = "#sanger"; }], ["En gang til", "alt", start]]); }, { sang: true, igang: () => merkSpilt(id), skrivUt: () => { location.hash = "#skriv/" + id; } })); };
     start();
   }
 
@@ -255,7 +274,7 @@ const APP = (() => {
     side.querySelector(".prem").oninput = e => { const k = e.target.dataset.pr; if (k) endre(d => { d.prem[k] = e.target.value; const i = K.findIndex(x => x.id === k); if (i < 4) d.rw[i] = e.target.value; }); };
     side.querySelectorAll("[data-in]").forEach(x => { x.onchange = () => endre(d => { d.innst[x.dataset.in] = x.checked; }); });
     $("visn").onclick = e => { const b = e.target.closest("button"); if (!b) return; endre(d => { for (const k of ["farger", "rad", "bokstaver"]) { if (b.dataset.v === "") delete d.innst[k]; else d.innst[k] = b.dataset.v === "1"; } }); $("visn").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); };
-    $("pReset").onclick = () => modal("<h2>Nullstille?</h2><p>Alle stjerner, medaljer, klistremerker og rekorder slettes, på alle enhetene. Navn, premier, favoritter, melodier og øvelogg beholdes.</p>", [["Avbryt", "alt", () => {}], ["Slett fremgangen", "", () => { endre(d => { const n = Date.now(); Object.assign(d, { p: {}, md: [], med: {}, dipl: {}, dd: "", sanger: {}, sist: {}, siste: "", rekord: {}, fra1: 0, nullstilt: n, nv: n }); }); aapne.clear(); forsteKart = true; beskjed("Fremgangen er nullstilt."); voksne(); }]]);
+    $("pReset").onclick = () => modal("<h2>Nullstille?</h2><p>Alle stjerner, medaljer, klistremerker og rekorder slettes, på alle enhetene. Navn, premier, favoritter, melodier og øvelogg beholdes.</p>", [["Avbryt", "alt", () => {}], ["Slett fremgangen", "", () => { endre(d => { const n = Date.now(); Object.assign(d, { p: {}, md: [], med: {}, dipl: {}, dd: "", sanger: {}, spilt: {}, sist: {}, siste: "", rekord: {}, fra1: 0, nullstilt: n, nv: n }); }); aapne.clear(); forsteKart = true; beskjed("Fremgangen er nullstilt."); voksne(); }]]);
   }
 
   /* ---------- Ruter ---------- */

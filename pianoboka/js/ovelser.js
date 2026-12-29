@@ -46,7 +46,7 @@ const OVELSE = (() => {
     U.uten = (...l) => l.forEach(x => { const e = { naa: ".naa", kb: ".kbs", kbl: ".kbl", say: ".ov-say" }[x]; q(e).hidden = true; });
     U.om = (ms, f) => { const id = setTimeout(() => { U.tider.delete(id); if (!U.dod) f(); }, ms); U.tider.add(id); return id; };
     U.avbryt = id => { clearTimeout(id); U.tider.delete(id); };
-    U.igang = () => el.classList.add("igang");
+    U.igang = () => { if (el.classList.contains("igang")) return; el.classList.add("igang"); if (c.igang) c.igang(); };
     // Klaveret. Lyden kommer her, så øvelsene bare trenger å se på hva som ble trykket.
     U.klaver = (omr, valg = {}) => {
       if (U.k) U.k.stopp(); el.classList.toggle("harkb", true);
