@@ -27,7 +27,7 @@ const SANGER = {}, SANGER_LISTE = [];
 function sang(s) {
   const x = Object.assign({}, s.av ? SANGER[s.av] : null, s);
   delete x.av;
-  const m = /^(.*)-(bjorn|bass|akkord|full)$/.exec(x.id);
+  const m = /^(.*)-(bjorn|venstre|melodi|bass|akkord|full)$/.exec(x.id);
   x.grunn = s.grunn || (m ? m[1] : x.id);
   x.versjon = s.versjon || (m && m[2] !== "bjorn" ? m[2] : "melodi");
   x.mel = s.mel || (x.h ? "h" : "v");

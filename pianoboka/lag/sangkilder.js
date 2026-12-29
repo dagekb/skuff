@@ -99,7 +99,7 @@ module.exports = [
 
   /* ---------- Begge hender: lett ---------- */
   { fra: "klappe_kake", niva: 3, venstre: "bass", slag: "barn" },
-  { ...ABC, id: "abc-begge", t: "ABC-sangen med to hender", niva: 3, venstre: "bass" },
+  { ...ABC, id: "abc-begge", grunn: "abc", niva: 3, venstre: "bass" },
   { fra: "tyven_tyven", niva: 3, venstre: "bass", slag: "barn" },
   { fra: "bro_bro_brille", niva: 3, venstre: "bass", slag: "barn" },
   { fra: "reven_rasker", niva: 3, venstre: "bass", slag: "barn" },
@@ -158,5 +158,7 @@ module.exports = [
   av("chopin-cmoll", { t: "Preludium i c-moll", o: "Frédéric Chopin, op. 28 nr. 20, 1839", tempo: 40, niva: 10, slag: "klassisk" }),
   av("invensjon-4", { t: "Invensjon nr. 4 i d-moll", o: "Johann Sebastian Bach, BWV 775, 1723. Uten triller", tempo: 126, niva: 10, slag: "klassisk" }),
   av("invensjon-8", { t: "Invensjon nr. 8 i F", o: "Johann Sebastian Bach, BWV 779, 1723", tempo: 84, niva: 10, slag: "klassisk" }),
-  av("maple-leaf", { t: "Maple Leaf Rag", o: "Scott Joplin, 1899. Første del", tempo: 72, niva: 10, slag: "dans" })
+  av("maple-leaf", { t: "Maple Leaf Rag", o: "Scott Joplin, 1899. Første del", tempo: 72, niva: 10, slag: "dans" }),
+  /* ---------- Sangene fra åpne notekilder ---------- */
+  ...require("./flere.js")
 ];

@@ -334,8 +334,9 @@ html:has(.i-leksjon){overflow:hidden;overscroll-behavior:none}
 .sokrad{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-bottom:14px}#sok{flex:1 1 240px;background:var(--card)}
 .sangl{padding:0 14px 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:10px}
 .sang{border:3px solid var(--line);border-radius:18px;background:var(--bg);padding:10px 12px;display:flex;flex-direction:column}.sang>b{font-size:20px;line-height:1.1}.sang>small{flex:1}
-.sang .sv{all:unset;display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.sang .sv a{display:inline-flex;align-items:center;gap:6px;min-height:46px;padding:2px 14px;border:3px solid var(--line);border-radius:14px;background:var(--card);font-weight:700;text-decoration:none}.sang .sv a.locked{opacity:.6;border-style:dashed}.las svg{width:16px;height:16px;display:block}
+.sang .sv{all:unset;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}
+.sang .sv a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:50px;padding:3px 6px;border:3px solid var(--line);border-radius:14px;background:var(--card);font-weight:700;line-height:1.15;text-align:center;text-decoration:none}.sang .sv a:first-child:nth-last-child(odd){grid-column:1/-1}.sang .sv a small{font-size:13px}
+.las svg{width:16px;height:16px;display:block}
 .tom{font-weight:600}
 .verk{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
 .verk a{display:flex;flex-direction:column;gap:2px;padding:16px;border:3px solid var(--line);border-top:14px solid var(--cc);border-radius:24px;background:var(--card);text-decoration:none;box-shadow:0 5px 0 var(--line);min-height:150px}.verk span{align-self:flex-start;font-size:36px;line-height:1.1;margin-bottom:4px}:root[data-tema="mork"] .verk span{background:#dfe6ff;border-radius:14px;padding:3px 9px}.verk b{font-size:22px;line-height:1.1}

@@ -3,7 +3,8 @@
    Kildene er sangkilder.js (listen, med nivå og hva venstre hånd gjør) og stykker.js (klaverstykker og slåtter med begge
    hender skrevet ut). Mange melodier hentes fra skolen/tegn/sanger.js, der de alt er kontrollert, med tekst og akkorder.
    Skriptet flytter sangen til riktig toneart, lager venstre hånd av akkordene, regner ut fingrene og kontrollerer alt.
-   Id-ene er faste: endres de, mister barnet stjernene. */
+   Id-ene er faste: endres de, mister barnet stjernene.
+   Etterpå lager utgaver.js de andre utgavene av hver sang (js/utgaver.js): melodi, venstre hånd, med bass, med akkorder og to hender. */
 const fs = require("fs"), path = require("path"), vm = require("vm"), R = path.join(__dirname, "..", "..");
 const LK = ["F", "C", "G", "D", "A", "E", "B"], HT = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }, rund = x => Math.round(x * 960) / 960;
 const del = n => { const m = /^([A-G])(##|bb|#|b)?(-?\d)$/.exec(n); if (!m) throw new Error("Ukjent tone " + n); return m; };
@@ -99,7 +100,12 @@ function medFingre(takter, h) {
 }
 const skriv = t => t.map(l => l.map(e => (e.toner.length ? e.toner.map((n, i) => n + "@" + e.f[i]).join("+") : "r") + tall(e.d)).join(" ")).join(" | ");
 
+module.exports = { les, midi, del, venstre, medFingre, skriv, bindSammen, rund, flyttTone, kvint, fraKvint, LK, HT };
+if (require.main !== module) return;
+
 /* ---------- Bygg ---------- */
+// Hva slags utgave det er: følger av hva venstre hånd gjør
+const UTGAVE = { bass: "bass", bass2: "bass", kvint: "bass", akkord: "akkord", akkord2: "akkord" };
 const Fs = {}, ctx = { F: Fs, window: {}, console, A: {}, SC: {}, TYPER: {}, bilde() {}, sim() {}, Math }; vm.createContext(ctx); try { vm.runInContext(fs.readFileSync(path.join(R, "skolen/tegn/sanger.js"), "utf8"), ctx); } catch (e) { if (!Fs.SANGER) throw e; } const SKOLE = Fs.SANGER;
 const g = { console, MUSIKK: {} }; vm.createContext(g); const gml = fs.readFileSync(path.join(R, "pianoboka/js/sanger.js"), "utf8"); vm.runInContext(gml + ";this.S=SANGER;", g); const GAMLE = g.S;
 const stavelser = tx => tx.split(/\s+/).filter(Boolean).flatMap(o => { const d = o.split("-").filter(x => x !== ""); return d.length ? d.map((x, i) => (i < d.length - 1 || /-$/.test(o) ? x + "-" : x)) : []; }).join(" ");
@@ -107,7 +113,7 @@ const KILDER = require("./sangkilder.js"), STYKKER = require("./stykker.js"), fe
 const klag = (s, t) => feil.push(s.id + ": " + t);
 for (const k of KILDER) {
   const f = k.fra ? SKOLE[k.fra] : {}; if (k.fra && !f) { feil.push("Mangler i Skolen: " + k.fra); continue; }
-  const s = { id: k.id || k.fra.replace(/_/g, "-"), t: k.t || f.t, o: k.o || (f.o || "").replace(/ ?\((død|skrevet) [^)]*\)/g, "").replace(/\s*Opphav ukjent \(folketone\)\./, " Folketone.").replace(/^Folketone\. /, "").replace("Laget til Skolen.", "Laget til Skolen"), takt: k.takt || f.takt, tempo: k.tempo || f.bpm, toneart: k.toneart !== undefined ? k.toneart : f.toneart || 0, niva: k.niva, slag: k.slag, venstre: k.venstre, bass: k.bass, puls: k.puls };
+  const s = { id: k.id || k.fra.replace(/_/g, "-"), t: k.t || f.t, o: k.o || (f.o || "").replace(/ ?\((død|skrevet) [^)]*\)/g, "").replace(/\s*Opphav ukjent \(folketone\)\./, " Folketone.").replace(/^Folketone\. /, "").replace("Laget til Skolen.", "Laget til Skolen"), takt: k.takt || f.takt, tempo: k.tempo || f.bpm, toneart: k.toneart !== undefined ? k.toneart : f.toneart || 0, niva: k.niva, slag: k.slag, venstre: k.venstre, bass: k.bass, puls: k.puls, grunn: k.grunn };
   if (!k.fra) s.o = k.o; [s.slagT, s.slagN] = s.takt.split("/").map(Number); s.L = s.slagT * 4 / s.slagN;
   try {
     const halve = k.flytt || 0, kv = halve ? [...Array(15)].map((_, i) => i - 7).filter(q => ((q * 7 - halve) % 12 + 12) % 12 === 0 && Math.abs(s.toneart + q) <= 5).sort((a, b) => Math.abs(s.toneart + a) - Math.abs(s.toneart + b))[0] : 0;
@@ -128,10 +134,13 @@ for (const k of KILDER) {
     s.akk = s.akk && s.akk.map(x => { const l = x.split(" "), d = l.map(y => y.split(":")[1]); return d.every(y => y === d[0]) ? l.map(y => y.split(":")[0]).join(" ") : x; }).join(" | ");
     if (s.akk && h) { const n = s.akk.split("|").length, m = h.length - (s.opptakt ? 1 : 0); if (n !== m) klag(s, `${n} akkordruter til ${m} takter`); }
   } catch (e) { klag(s, String(e.message || e)); }
-  if (GAMLE[s.id] || sett.has(s.id)) klag(s, "id-en finnes fra før"); sett.add(s.id); if (titler.has(s.t)) klag(s, "tittelen finnes to ganger"); titler.set(s.t, 1); Object.values(GAMLE).some(x => x.t === s.t) && klag(s, "tittelen er i leksjonene fra før: " + s.t);
-  if (!s.o) klag(s, "mangler opphav"); if (!s.tempo) klag(s, "mangler tempo"); if (!s.niva) klag(s, "mangler nivå"); ut.push(s);
+  if (GAMLE[s.id] || sett.has(s.id)) klag(s, "id-en finnes fra før"); sett.add(s.id); if (titler.has(s.t) && !s.grunn) klag(s, "tittelen finnes to ganger"); titler.set(s.t, 1); Object.values(GAMLE).some(x => x.t === s.t) && klag(s, "tittelen er i leksjonene fra før: " + s.t);
+  if (!s.o) klag(s, "mangler opphav"); if (!s.tempo) klag(s, "mangler tempo");  ut.push(s);
 }
+// Nivået regnes ut av melodien når det ikke er satt for hånd
+require("./utgaver.js").settNivaa(ut, Object.values(GAMLE));
 if (feil.length) { console.log(feil.join("\n")); console.log(`\n${feil.length} feil. Ingenting er skrevet.`); if (!process.argv.includes("--likevel")) process.exit(1); }
-const q = JSON.stringify, linje = s => `sang({ id: ${q(s.id)}, t: ${q(s.t)}, o: ${q(s.o)}, takt: ${q(s.takt)}${s.toneart ? `, toneart: ${s.toneart}` : ""}${s.opptakt ? `, opptakt: ${+s.opptakt.toFixed(4)}` : ""}, tempo: ${s.tempo}, niva: ${s.niva}, bok: 1, slag: ${q(s.slag)}${s.v && s.h ? ', versjon: "full"' : ""}${s.akk ? `, akk: ${q(s.akk)}` : ""}${s.h ? `,\n  h: ${q(s.h)}` : ""}${s.v ? `,\n  v: ${q(s.v)}` : ""}${s.ord ? `,\n  ord: ${q(s.ord)}` : ""}${s.vers ? `,\n  vers: ${q(s.vers)}` : ""} });`;
+const q = JSON.stringify, linje = s => `sang({ id: ${q(s.id)}, t: ${q(s.t)}, o: ${q(s.o)}, takt: ${q(s.takt)}${s.toneart ? `, toneart: ${s.toneart}` : ""}${s.opptakt ? `, opptakt: ${+s.opptakt.toFixed(4)}` : ""}, tempo: ${s.tempo}, niva: ${s.niva}, bok: 1, slag: ${q(s.slag)}${s.grunn ? `, grunn: ${q(s.grunn)}` : ""}${s.v && s.h ? `, versjon: ${q(UTGAVE[s.venstre] || "full")}` : ""}${s.akk ? `, akk: ${q(s.akk)}` : ""}${s.h ? `,\n  h: ${q(s.h)}` : ""}${s.v ? `,\n  v: ${q(s.v)}` : ""}${s.ord ? `,\n  ord: ${q(s.ord)}` : ""}${s.vers ? `,\n  vers: ${q(s.vers)}` : ""} });`;
 fs.writeFileSync(path.join(R, "pianoboka/js/sangbok.js"), `/* Sangene i Sangboka som ikke er i leksjonene. LAGET av pianoboka/lag/sangbok.js: rett i lag/sangkilder.js eller lag/stykker.js, ikke her.\n   bok: 1 = bare i Sangboka. slag = barn, norsk, jul, verden, dans eller klassisk. Alt er falt i det fri eller laget til boka. */\n${ut.map(linje).join("\n")}\nSANGER_LISTE.sort((a, b) => a.niva - b.niva);\n`);
 const tel = (a, b, to) => ut.filter(s => s.niva >= a && s.niva <= b && !!(s.v && s.h) === to).length; console.log(`${ut.length} sanger. Høyre hånd: ${tel(1, 3, false)} lette, ${tel(4, 7, false)} middels, ${tel(8, 10, false)} vanskelige. Begge hender: ${tel(1, 3, true)} lette, ${tel(4, 7, true)} middels, ${tel(8, 10, true)} vanskelige.`);
+require("./utgaver.js").bygg(R);
