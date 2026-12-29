@@ -333,7 +333,7 @@ html:has(.i-leksjon){overflow:hidden;overscroll-behavior:none}
 .sfilter{display:grid;gap:10px;margin-bottom:12px}.fr{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 12px;align-items:center}.fr>span{font-weight:800}.fr .seg{flex-wrap:wrap;justify-content:flex-start}@media (max-width:640px){.fr{grid-template-columns:minmax(0,1fr)}}.sfilter .seg button{min-height:40px;padding:2px 12px;font-size:16px}.sfilter .tog{min-height:36px}.antall{margin:0 0 8px;font-weight:700;min-height:1.4em}.gradt{margin:18px 2px 8px;font-size:26px}
 .sokrad{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-bottom:14px}#sok{flex:1 1 240px;background:var(--card)}
 .sangl{padding:0 14px 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:10px}
-.sang{border:3px solid var(--line);border-radius:18px;background:var(--bg);padding:10px 12px;display:flex;flex-direction:column}.sang>b{font-size:20px;line-height:1.1}.sang>small{flex:1}
+.sang{border:3px solid var(--line);border-radius:18px;background:var(--bg);padding:10px 12px;display:flex;flex-direction:column}.sangt{display:flex;align-items:flex-start;gap:8px}.sangt b{flex:1;font-size:20px;line-height:1.15}.sang>small{flex:1}
 .sang .sv{all:unset;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}
 .sang .sv a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:50px;padding:3px 6px;border:3px solid var(--line);border-radius:14px;background:var(--card);font-weight:700;line-height:1.15;text-align:center;text-decoration:none}.sang .sv a:first-child:nth-last-child(odd){grid-column:1/-1}.sang .sv a small{font-size:13px}
 .las svg{width:16px;height:16px;display:block}
@@ -405,3 +405,12 @@ html:has(.i-leksjon){overflow:hidden;overscroll-behavior:none}
 /* Søket i Sangboka: tydelig knapp for å tømme feltet */
 .sokb{position:relative;flex:1 1 240px}.sokb #sok{padding-right:112px;-webkit-appearance:none;appearance:none}#sok::-webkit-search-cancel-button{display:none}#sokx{position:absolute;right:7px;top:50%;transform:translateY(-50%);height:40px;display:flex;align-items:center;gap:6px;padding:0 14px 0 10px;border-radius:20px;border:0;background:var(--ink);color:var(--card);font:800 17px/1 inherit;font-family:inherit;cursor:pointer}#sokx[hidden]{display:none}#sokx svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round}
 #santall:not(:empty){display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}#visalle{border:3px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;min-height:42px;padding:0 16px;font:inherit;font-weight:800;cursor:pointer}
+
+/* ---------- Favoritter ---------- */
+.hj{flex:none;width:46px;height:46px;margin:-8px -9px -4px 0;padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer;border-radius:50%;touch-action:manipulation}
+.hj svg,.favv svg{width:30px;height:30px;flex:none;fill:var(--card);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round}.favv svg{width:24px;height:24px}
+.hj[aria-pressed="true"] svg,.favv[aria-pressed="true"] svg{fill:#f0476c}
+.hj:active svg{transform:scale(1.2)}
+.favv{cursor:pointer}.sokrad .favv{min-height:52px;border-radius:18px}#bFav[aria-pressed="true"]{background:var(--gul);color:#1d1a2f}#bFav[aria-pressed="true"] svg{stroke:#1d1a2f}
+.favl{padding:0}.favl .sang{background:var(--card)}.favl .sang .sv a{background:var(--bg)}
+@media (max-width:760px){.ltopp .favv span{display:none}}
