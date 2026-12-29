@@ -885,7 +885,7 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - Klassiske skript med felles globale navn, i denne rekkefølgen (etter `/barn/skatt.js`): `musikk.js` (`MUSIKK`, `PIANO`, `TALE`), `sanger.js` (`SANGER`),
   `tegn.js` (`TEGN`: figurer, hender, klistremerker), `klaver.js` (`KLAVER`), `noteark.js` (`ARK`), `lytt.js` (`LYTT`, mikrofonen),
   `ovelser.js` (`OVELSE`: spill, takt og rytme), `leker.js` (de andre øvelsene), `scener.js` (`SCENER`, animasjonene), `bok.js`/`bok2.js`/`bok3.js`
-  (`BOK`, leksjonene), `verktoy.js`, `utskrift.js` og `app.js` (sider, lagring, belønning). `/barn/synk.js` sist. Øk `?v=` i `index.html` ved endringer.
+  (`BOK`, leksjonene), `verktoy.js`, `utskrift.js`, `konsert.js` og `app.js` (sider, lagring, belønning). `/barn/synk.js` sist. Øk `?v=` i `index.html` ved endringer.
 - Leksjonene og sangene har faste id-er: endres de, mistes stjernene. De 17 første leksjonene står i `GAMLE` i `app.js`, som sørger for at
   gammel fremgang fortsatt gjelder. En ny leksjon er `lek(id, tittel, lærer, steg, øvelse)`; «lærer» sier hvilke toner og tegn som er nye, og
   ingenting skal brukes før det er lært. En sang må finnes i `sanger.js`, ellers stopper leksjonen.
@@ -926,6 +926,9 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   er favoritt, så to enheter kan flettes. Beholdes når fremgangen nullstilles. Et kort man tar hjertet av, blir stående til oversikten tegnes på nytt.
 - «Spilt sist», «Overrask meg» og «Filtre» (samme dag; forslag eieren sa ja til): `spilt[<utgave>]` er tidspunktet sangen sist ble spilt (første tone eller ferdig, ikke bare åpnet), de 30 siste, og de fem nyeste sangene vises når ingen filtre er valgt.
   `overrask()` trekker en sang som passer med valgene, ellers rundt `sangnivaa()`. Under 640 px (og på liggende mobil) ligger filtrene bak knappen «Filtre», og den husker om den er åpen i `vv.vis`.
+- **Konsert** (`#konsert`, samme dag; forslag eieren sa ja til): `js/konsert.js`. Man velger høyst 12 sanger og måten hver skal spilles på, og `#konsert/spill` er en scene med teppe og dyr i salen: plakaten, hver sang («Vent på meg», som i Sangboka, og stjernene teller der),
+  applaus etter hver sang og en avslutning. `#konsert/program` og `#konsert/noter` skriver ut plakaten og notene med `UTSKRIFT`. Lagres i `konsert` = { l: "id id id", navn, hvem, naar }, bare tekst, så det som er endret sist, vinner. Applausen (`PIANO.applaus`) er regnet ut, ikke et opptak.
+  Åpnes fra Verktøy og fra favorittene i Sangboka.
 - 115 av sangene (56 til jul) kom samme dag og står i `lag/flere.js`. Melodier skal leses av åpne notekilder, aldri skrives etter hukommelsen. Både melodi og tekst må være falt i det fri (opphavsmannen død for mer enn 70 år siden): er bare teksten vernet, tas sangen med uten tekst.
   Ikke funnet noter til: På låven sitter nissen, Nå tennes tusen julelys, Raska fötter, Kimer, I klokker og Mitt hjerte alltid vanker.
 - **Vanlig noteark** (samme dag: «det skal være et valg», «valgfri om det skal stå note under eller ikkje»): `js/noteblad.js` (`ARK.blad`) har samme svar som `ARK.lag`, så øvelsene ikke merker forskjell. Taktene fordeles på linjer som strekkes til bredden, med
@@ -937,7 +940,7 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   «Spill nå» og «Jeg hører» blir da to store felt, og tonen som høres, får ✓ eller ✕ (`visHort()` i `ovelser.js`).
 - Bare tonenavnet sjekkes, ikke oktaven. «Jeg spilte det på ekte piano»
   finnes alltid. Lyden lagres eller sendes aldri.
-- Lagring i localStorage `skuff-pianobok-v1`: `p[id]` stjerner, `med`, `prem` og `dipl` per kapittel, `sanger`, `fav`, `spilt`, `rekord`, `tid[dato][enhet]`
+- Lagring i localStorage `skuff-pianobok-v1`: `p[id]` stjerner, `med`, `prem` og `dipl` per kapittel, `sanger`, `fav`, `spilt`, `konsert`, `rekord`, `tid[dato][enhet]`
   sekunder øvd, `egne` melodier, `innst`. `md`, `rw` og `dd` er fra den gamle siden og leses fortsatt. Tall skal bare øke;
   innstillinger som er tall, lagres som tekst fordi synken velger det høyeste tallet. Nullstilling setter `nullstilt`.
 - Mynter (`SKATT`, kilde `piano`): 3 per ny stjerne, med nøkkelen `<id>:<stjerne>`.

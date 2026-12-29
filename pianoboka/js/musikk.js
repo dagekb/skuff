@@ -158,9 +158,23 @@ const PIANO = (() => {
     o.frequency.setValueAtTime(190, t); o.frequency.exponentialRampToValueAtTime(70, t + .12); g.gain.setValueAtTime(styrke * .8, t); g.gain.exponentialRampToValueAtTime(.001, t + .22);
     o.connect(g); g.connect(ut); o.start(t); o.stop(t + .25); klikk(false, naar);
   }
+  // Applaus i så mange sekunder: 34 som klapper hver i sin takt. Regnet ut her, ikke et opptak. Svarer med en funksjon som stopper den.
+  function applaus(sek = 4) {
+    if (!start()) return () => {}; const sr = 24000, n = Math.floor(sek * sr), b = ac.createBuffer(2, n, sr), k = [b.getChannelData(0), b.getChannelData(1)], r = Math.random;
+    const styrke = t => Math.min(1, t / .45) * (t > sek * .55 ? Math.max(0, 1 - (t - sek * .55) / (sek * .45)) ** 1.4 : 1);
+    for (let p = 0; p < 34; p++) {
+      const takt = 1 / (3.4 + r() * 2.2), lyd = .35 + r() * .65, h = r(), f = 2 * Math.PI * (900 + r() * 1900) / sr, q = .8 + r() * .1, c1 = 2 * q * Math.cos(f), c2 = -q * q, slutt = sek * (.72 + r() * .28);
+      for (let t = r() * .5; t < slutt; t += takt * (.92 + r() * .16)) {
+        const a = Math.floor(t * sr), lang = Math.floor(sr * (.018 + r() * .014)), s = lyd * styrke(t) * (.75 + r() * .25); let y1 = 0, y2 = 0;
+        for (let i = 0; i < lang && a + i < n; i++) { const x = (r() * 2 - 1) * Math.exp(-i / (lang * .22)), y = x + c1 * y1 + c2 * y2; y2 = y1; y1 = y; const v = (y + x * 1.3) * s; k[0][a + i] += v * (1 - h * .7); k[1][a + i] += v * (.3 + h * .7); const e = a + i + 700; if (e < n) { k[0][e] += v * .22; k[1][e] += v * .22; } }
+      }
+    }
+    let topp = .01; for (const d of k) for (let i = 0; i < n; i++) topp = Math.max(topp, Math.abs(d[i])); const kilde = ac.createBufferSource(), g = ac.createGain(); kilde.buffer = b; g.gain.value = .85 / topp; kilde.connect(g); g.connect(ut); kilde.start();
+    return () => { try { g.gain.setTargetAtTime(0, naa(), .06); kilde.stop(naa() + .4); } catch (e) {} };
+  }
   function stille() { pedal = false; nede.clear(); if (!ac) return; alle.forEach(v => { v.venter = false; v.sluppet = false; v.slipp(naa(), true); }); alle = []; }
   const fanfare = () => [60, 64, 67, 72, 67, 72].forEach((m, i) => spill(m, { lengde: i > 4 ? .9 : .2, naar: i * .13, styrke: .6 }));
-  return { start, vekk, okt, ned, opp, spill, pedal: settPedal, erPedal: () => pedal, klikk, tromme, stille, fanfare, naa, ac: () => ac };
+  return { start, vekk, okt, ned, opp, spill, pedal: settPedal, erPedal: () => pedal, klikk, tromme, applaus, stille, fanfare, naa, ac: () => ac };
 })();
 
 /* ---------- Les høyt ---------- */

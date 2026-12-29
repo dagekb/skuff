@@ -13,15 +13,15 @@ const VERKTOY = (() => {
     ore: ["👂", "Øreleken", "Høyt, lavt, lyst, mørkt, opp og ned", k => ({ type: "hor", sp: ["hoytlavt", "oppned", "langkort", ...(k > 10 ? ["tre", "skritthopp", "intervall"] : ["tre"]), ...(k > 11 ? ["enflere", "bytte"] : []), ...(k > 14 ? ["durmoll", "legstac"] : [])], runder: 10 })],
     herm: ["🪿", "Hermegåsa", "Hør og spill det samme", k => ({ type: "herm", toner: k > 1 ? "C4 D4 E4 F4 G4" : "C4 D4 E4", hopp: k > 10, lengder: k > 10 ? [3, 4, 4, 5, 5, 6] : [2, 3, 3, 4, 4], vis: 0, vis_: 0 })]
   };
-  const EGNE = { metronom: ["⏱️", "Metronomen", "Tikker jevnt mens du øver"], akkorder: ["🎶", "Akkordboka", "Finn grepet for alle akkordene"], mine: ["💾", "Mine melodier", "Det du har laget selv"], laer: ["🎤", "Lær siden pianoet ditt", "Så den hører akkurat ditt piano bedre"] };
+  const EGNE = { metronom: ["⏱️", "Metronomen", "Tikker jevnt mens du øver"], akkorder: ["🎶", "Akkordboka", "Finn grepet for alle akkordene"], mine: ["💾", "Mine melodier", "Det du har laget selv"], konsert: ["🎪", "Konsert", "Spill flere sanger for familien, med applaus"], laer: ["🎤", "Lær siden pianoet ditt", "Så den hører akkurat ditt piano bedre"] };
   function meny(el, app) {
     const n = Object.values(app.S.egne).filter(m => !m.slettet).length;
-    el.innerHTML = `<h1 class="sidet">Verktøy</h1><p class="lead">Lek, øv og finn på</p><div class="verk">${["fri", "laer", "metronom", "akkorder", "noter", "ore", "herm", "mine"].map((k, i) => { const [e, t, u] = LEKER[k] || EGNE[k]; return `<a href="#v/${k}" style="--cc:${BOK.kap[i + 1].c}"><span>${e}</span><b>${t}</b><small>${k === "mine" ? (n ? `${n} ${n === 1 ? "melodi" : "melodier"}` : u) : k === "noter" && rek(app) ? `Rekord: ${rek(app)} noter` : u}</small></a>`; }).join("")}</div>`;
+    el.innerHTML = `<h1 class="sidet">Verktøy</h1><p class="lead">Lek, øv og finn på</p><div class="verk">${["fri", "konsert", "laer", "metronom", "akkorder", "noter", "ore", "herm", "mine"].map((k, i) => { const [e, t, u] = LEKER[k] || EGNE[k]; return `<a href="${k === "konsert" ? "#konsert" : "#v/" + k}" style="--cc:${BOK.kap[i + 1].c}"><span>${e}</span><b>${t}</b><small>${k === "mine" ? (n ? `${n} ${n === 1 ? "melodi" : "melodier"}` : u) : k === "noter" && rek(app) ? `Rekord: ${rek(app)} noter` : u}</small></a>`; }).join("")}</div>`;
   }
   const rek = app => Math.max(0, ...Object.keys(app.S.rekord).filter(k => k.startsWith("noter-")).map(k => app.S.rekord[k]));
 
   function vis(navn, app, ramme) {
-    const v = LEKER[navn] || EGNE[navn]; if (!v) { location.hash = "#verktoy"; return null; }
+    const v = LEKER[navn] || EGNE[navn]; if (!v) { location.hash = "#verktoy"; return null; } if (navn === "konsert") { location.replace("#konsert"); return null; }
     const b = ramme(v[1], "Verktøy", "#verktoy"); if (EGNE[navn]) { const boks = document.createElement("div"); boks.className = "verktoy v-" + navn; b.append(boks); return { metronom, akkorder, mine, laer }[navn](boks, app); }
     let stopp = null; const kap = app.barnetsKap();
     const kjor = ov => { if (stopp) stopp(); b.innerHTML = "<div></div>"; stopp = OVELSE.start(b.firstChild, ov, app.ctx(kap, (st, t) => { PIANO.fanfare(); app.konfetti(); app.modal(`<h2>Så bra!</h2>${ov.sek ? "" : app.stor(st)}${t ? `<p>${t}</p>` : ""}`, [["En gang til", "", () => kjor(ov)], ["Ferdig", "alt", () => { location.hash = "#verktoy"; }]]); })); };

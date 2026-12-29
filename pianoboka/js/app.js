@@ -1,7 +1,7 @@
 /* ============================================================
    Pianoboka: sidene, fremgangen og belønningene
 
-   Adresser: #kart, #l/<leksjon>, #sanger, #sang/<sang>, #skriv/<sang>, #verktoy, #v/<verktøy>, #album, #voksne
+   Adresser: #kart, #l/<leksjon>, #sanger, #sang/<sang>, #skriv/<sang>, #konsert, #konsert/spill, #verktoy, #v/<verktøy>, #album, #voksne
 
    Fremgangen ligger i localStorage «skuff-pianobok-v1», og /barn/synk.js fletter den mellom enhetene.
    Tall skal bare øke, noe som slettes, merkes ({ slettet: true }), og valg som er tall (fart), lagres som tekst. Feltene:
@@ -9,6 +9,7 @@
      fav[sang] oddetall = favoritt (telles opp for hvert trykk, så to enheter kan flettes)
      spilt[utgave] tidspunktet en sang i Sangboka sist ble spilt (de 30 siste, til «Spilt sist»)
      sist[id] dagnummer · siste leksjon · tid[dato][enhet] sekunder · egne[id] melodier · innst valg · name · all · fri
+     konsert { l, navn, hvem, naar } programmet (konsert.js), bare tekst
      nullstilt · nv (den nullstillingen denne utgaven kjenner) · fra1 (barnet begynte i den gamle boka med 17 leksjoner)
    Den gamle boka brukte md (kapittelnumre) og rw (premier etter nummer). De holdes ved like for kapittel 1–4, så en enhet
    med gammel side i hurtiglageret fortsatt virker.
@@ -26,7 +27,7 @@ const APP = (() => {
   /* ---------- Lagring ---------- */
   function les() {
     let d = {}; try { d = obj(JSON.parse(localStorage.getItem(NOKKEL))); } catch (e) {}
-    for (const k of ["p", "med", "prem", "dipl", "tid", "rekord", "sanger", "sist", "egne", "innst", "fav", "spilt"]) d[k] = obj(d[k]);
+    for (const k of ["konsert", "p", "med", "prem", "dipl", "tid", "rekord", "sanger", "sist", "egne", "innst", "fav", "spilt"]) d[k] = obj(d[k]);
     d.name = typeof d.name === "string" ? d.name : ""; d.md = Array.isArray(d.md) ? d.md : []; d.rw = Array.isArray(d.rw) ? d.rw.slice(0, 4) : []; while (d.rw.length < 4) d.rw.push("");
     if ((+d.nullstilt || 0) > (+d.nv || 0)) { d.nv = +d.nullstilt; if (d.v) { d.med = {}; d.sanger = {}; d.sist = {}; d.dipl = {}; d.rekord = {}; d.siste = ""; d.fra1 = 0; } }   // en gammel side har nullstilt
     if (!d.v) { d.v = 2; if (GAMLE.some(i => d.p[i] > 0)) d.fra1 = 1; }
@@ -177,6 +178,7 @@ const APP = (() => {
   const favTrykk = b => { const g = b.dataset.fav; endre(d => { d.fav[g] = (d.fav[g] || 0) + 1; }); b.setAttribute("aria-pressed", erFav(g)); };
   // «Spilt sist»: den siste utgaven av hver sang, nyeste først
   const merkSpilt = id => endre(d => { d.spilt[id] = Date.now(); Object.entries(d.spilt).sort((a, b) => b[1] - a[1]).slice(30).forEach(([k]) => { delete d.spilt[k]; }); });
+  const sangFerdig = (id, st) => { const f = S.sanger[id] || 0; endre(d => { d.sanger[id] = Math.max(f, st); }); merkSpilt(id); };
   const spiltSist = n => { const sett = new Set(); return Object.entries(S.spilt).filter(([i, t]) => SANGER[i] && t > 0).sort((a, b) => b[1] - a[1]).map(([i]) => SANGER[i]).filter(s => !sett.has(s.grunn) && sett.add(s.grunn)).slice(0, n); };
   // Hvor vanskelige sanger barnet spiller: kapitlet i boka, eller sangene som er spilt med to stjerner eller mer (den nest vanskeligste, så ett blaff ikke teller)
   const sangnivaa = () => { const l = Object.keys(S.sanger).filter(i => S.sanger[i] > 1 && SANGER[i]).map(i => SANGER[i].niva).sort((a, b) => b - a); return Math.min(10, Math.max(1, nivaa(), l[1] || 0)); };
@@ -206,7 +208,7 @@ const APP = (() => {
     function tegn() {
       const q = vv.sok.trim(), passer = passerer();
       const tr = l.map(v => v.filter(passer)).filter(v => v.length).sort((a, b) => a[0].niva - b[0].niva || a[0].t.localeCompare(b[0].t, "nb")), filter = !!(q || vv.m || vv.g || vv.s || vv.nye || vv.fav), apent = Math.max(1, Math.min(maks, 10)); let forr = 0;
-      $("santall").innerHTML = filter ? `<span>${tr.length} ${tr.length === 1 ? "sang" : "sanger"} passer</span><button type="button" id="visalle">Vis alle sangene</button>` : ""; $("sokx").hidden = !vv.sok; visAnt(); visSist(filter); const av = [vv.m, vv.g, vv.s, vv.nye].filter(Boolean).length; $("nFilter").textContent = av || ""; $("bFilter").classList.toggle("paa", !!av); huskVv();
+      $("santall").innerHTML = filter ? `<span>${tr.length} ${tr.length === 1 ? "sang" : "sanger"} passer</span><button type="button" id="visalle">Vis alle sangene</button>${vv.fav && antFav() ? '<a class="pill kfra" href="#konsert">Lag konsert</a>' : ""}` : ""; $("sokx").hidden = !vv.sok; visAnt(); visSist(filter); const av = [vv.m, vv.g, vv.s, vv.nye].filter(Boolean).length; $("nFilter").textContent = av || ""; $("bFilter").classList.toggle("paa", !!av); huskVv();
       $("sliste").innerHTML = tr.length && vv.fav ? `<div class="sangl favl">${tr.map(kort).join("")}</div>` : tr.length ? Array.from({ length: 10 }, (_, i) => i + 1).map(n => { const her = tr.filter(v => v[0].niva === n); if (!her.length) return ""; const gr = grad(her[0][0]), topp = gr !== forr ? `<h2 class="gradt">${GRAD[gr]}</h2>` : ""; forr = gr; return `${topp}<details class="ch"${(vv.ap[n] === undefined ? filter || n === apent || (n < apent && n > apent - 2) : vv.ap[n]) ? " open" : ""} data-n="${n}" style="--cc:${K[(n * 2 - 1) % 20].c}"><summary><span class="cht"><small>Nivå ${n}</small><h2>${NNAVN[n]}</h2></span><span class="chn">${her.length} ${her.length === 1 ? "sang" : "sanger"}</span></summary><div class="sangl">${her.map(kort).join("")}</div></details>`; }).join("") : vv.fav && !antFav() ? `<p class="tom">Ingen favoritter ennå. Trykk på hjertet på en sang, så ligger den her neste gang.</p>` : `<p class="tom">Fant ingen ${vv.fav ? "favoritter" : "sanger"}${q ? ` med «${esc(vv.sok)}»` : ""}. Prøv et annet valg.</p>`;
     }
     const nytt = () => { vv.ap = {}; tegn(); }; // nye valg: nivåene åpnes og lukkes på nytt
@@ -229,7 +231,7 @@ const APP = (() => {
   function enSang(id) {
     const s = SANGER[id]; if (!s) { location.hash = "#sanger"; return; }
     const b = ramme(s.t, `${versjon(s)} · ${GRAD[grad(s)]}, nivå ${s.niva}`, "#sanger", favKnapp(s.grunn, s.t, "pill favv", "<span>Favoritt</span>")); let stopp; side.querySelector("[data-fav]").onclick = e => favTrykk(e.currentTarget); ryddes = () => stopp && stopp();
-    const start = () => { if (stopp) stopp(); b.innerHTML = "<div></div>"; stopp = OVELSE.start(b.firstChild, { type: "spill", s: id, si: esc(s.o) + (/[.!?]$/.test(s.o) ? "" : ".") }, ctx(barnetsKap(), (st, t) => { const f = S.sanger[id] || 0; endre(d => { d.sanger[id] = Math.max(f, st); }); merkSpilt(id); PIANO.fanfare(); konfetti(); modal(`<h2>${tilf(ROS)}</h2>${stor(st)}${t ? `<p>${t}</p>` : ""}<p>«${esc(s.t)}» er spilt!</p>`, [["Flere sanger", "", () => { location.hash = "#sanger"; }], ["En gang til", "alt", start]]); }, { sang: true, igang: () => merkSpilt(id), skrivUt: () => { location.hash = "#skriv/" + id; } })); };
+    const start = () => { if (stopp) stopp(); b.innerHTML = "<div></div>"; stopp = OVELSE.start(b.firstChild, { type: "spill", s: id, si: esc(s.o) + (/[.!?]$/.test(s.o) ? "" : ".") }, ctx(barnetsKap(), (st, t) => { sangFerdig(id, st); PIANO.fanfare(); konfetti(); modal(`<h2>${tilf(ROS)}</h2>${stor(st)}${t ? `<p>${t}</p>` : ""}<p>«${esc(s.t)}» er spilt!</p>`, [["Flere sanger", "", () => { location.hash = "#sanger"; }], ["En gang til", "alt", start]]); }, { sang: true, igang: () => merkSpilt(id), skrivUt: () => { location.hash = "#skriv/" + id; } })); };
     start();
   }
 
@@ -280,14 +282,16 @@ const APP = (() => {
   /* ---------- Ruter ---------- */
   function rute() {
     if (rute.sist && rute.sist[0] === "sanger" && !/^#sanger\b/.test(location.hash)) { vv.y = scrollY; huskVv(); } // før toppen skjules og siden blir kortere
-    rydd(); if (!ov.hidden) lukk(); const [del, id] = decodeURIComponent(location.hash.slice(1)).split("/"), full = ["l", "sang", "v"].includes(del); document.body.classList.toggle("i-leksjon", full);
+    rydd(); if (!ov.hidden) lukk(); const [del, id] = decodeURIComponent(location.hash.slice(1)).split("/"), full = ["l", "sang", "v"].includes(del) || del === "konsert" && id === "spill"; document.body.classList.toggle("i-leksjon", full);
     document.querySelectorAll("#meny a").forEach(a => { const p = a.getAttribute("href").slice(1) === (del || "kart"); if (p) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     const kom = rute.sist; rute.sist = [del, id]; side.className = full ? "full" : "";
-    if (del === "l") leksjon(id); else if (del === "sanger") sanger(); else if (del === "sang") enSang(id); else if (del === "skriv") skrivUt(id); else if (del === "verktoy") VERKTOY.meny(side, api); else if (del === "v") { const x = VERKTOY.vis(id, api, ramme); if (x) ryddes = x; } else if (del === "album") album(); else if (del === "voksne") voksne(); else kart();
-    if (del !== "skriv") document.title = del === "l" && BOK.id[id] ? BOK.id[id].t + " – Pianoboka" : "Pianoboka";
+    if (del === "l") leksjon(id); else if (del === "sanger") sanger(); else if (del === "sang") enSang(id); else if (del === "skriv") skrivUt(id); else if (del === "konsert") { const x = (KONSERT[id] || KONSERT.lag)(side, api); if (typeof x === "function") ryddes = x; } else if (del === "verktoy") VERKTOY.meny(side, api); else if (del === "v") { const x = VERKTOY.vis(id, api, ramme); if (x) ryddes = x; } else if (del === "album") album(); else if (del === "voksne") voksne(); else kart();
+    if (del !== "skriv" && !(del === "konsert" && ["program", "noter"].includes(id))) document.title = del === "l" && BOK.id[id] ? BOK.id[id].t + " – Pianoboka" : "Pianoboka";
     scrollTo(0, del === "sanger" && (!kom || kom[0] === "sang") ? vv.y : 0); if ((!del || del === "kart") && kom && kom[0] === "l" && BOK.id[kom[1]]) { const t = side.querySelector(`[data-id="${CSS.escape(kom[1])}"]`); if (t) t.scrollIntoView({ block: "center" }); }
   }
-  const api = { utgaver, maate: s => knappe(s, SANGER_LISTE.filter(x => x.grunn === s.grunn)), get S() { return S; }, endre, modal, beskjed, konfetti, ctx, ramme, stor, esc, rute, barnetsKap, iso };
+  // Skjermen skal ikke slukke midt i en konsert
+  let vk = null; const sov = () => { if (vk) { const v = vk; vk = null; v.release().catch(() => {}); } }, vaaken = async () => { try { if (!vk && navigator.wakeLock) { vk = await navigator.wakeLock.request("screen"); vk.addEventListener("release", () => { vk = null; }); } } catch (e) {} };
+  const api = { utgaver, tittel: g => tittel(SANGER_LISTE.filter(x => x.grunn === g)), sanger: () => [...new Set(SANGER_LISTE.map(x => x.grunn))].sort((a, b) => api.tittel(a).localeCompare(api.tittel(b), "nb")), erFav, spiltSist, merkSpilt, sangFerdig, vaaken, sov, maate: s => knappe(s, SANGER_LISTE.filter(x => x.grunn === s.grunn)), get S() { return S; }, endre, modal, beskjed, konfetti, ctx, ramme, stor, esc, rute, barnetsKap, iso };
   addEventListener("hashchange", rute);
   // Første trykk på siden vekker lyden (iPad krever det)
   ["pointerdown", "pointerup", "touchend", "click"].forEach(h => addEventListener(h, h === "pointerdown" ? () => PIANO.start() : () => PIANO.vekk(), { capture: true, passive: true }));
