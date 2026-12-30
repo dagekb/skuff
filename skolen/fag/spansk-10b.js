@@ -1379,7 +1379,7 @@ tema("es10-jobb", "Temaer", "Yrker og framtid", "💼", "Yrker, sommerjobb og in
   { t: "Yrker har ofte to former. <-o> blir <-a>, og <-or> blir <-ora>. Ord på <-ista> og <-ante> er gjerne like for begge.", f: tab([["Han", "Hun"], ["<el cocinero>", "<la cocinera>"], ["<el profesor>", "<la profesora>"], ["<el periodista>", "<la periodista>"], ["<el actor>", "<la actriz>"]]) },
   { t: "Når du sier hva noen jobber som, er det ingen artikkel:", f: feilrett([["Mi madre es una abogada.", "Mi madre es abogada."]]) },
   { t: "Ord rundt selve jobben:", f: bordL(GJO, 0, 10) },
-  { t: "Slik spør du hva noen jobber med. Ord for ord: «Hva vier du deg til?»", f: prat([["Jonas", "¿A qué se dedica tu madre?"], ["Camila", "Es ingeniera. Diseña puentes."]], ["Hva jobber moren din med?", "Hun er ingeniør. Hun tegner bruer."]) },
+  { t: "Slik spør du hva noen jobber med. Ord for ord: «Hva vier hun seg til?»", f: prat([["Jonas", "¿A qué se dedica tu madre?"], ["Camila", "Es ingeniera. Diseña puentes."]], ["Hva jobber moren din med?", "Hun er ingeniør. Hun tegner bruer."]) },
   { t: "På et intervju holder det langt med tre setninger: hvem du er, hva du kan, og når du kan jobbe. <Soy responsable. Hablo tres idiomas. Puedo trabajar los fines de semana.> (Jeg er ansvarsfull. Jeg snakker tre språk. Jeg kan jobbe i helgene.)" }
 ], [[JOP.par(4), replikk(JOS), forst(JOQ, 0, 6)], [JOP.par(5), JOP.b, replikk(JOS), forst(JOQ, 0, 11)], [JOP.a, replikk(JOS), av(JOQ), JOO.bygg], [replikk(JOS), JOO.bygg, av(JOQ), JOO.skriv], [JOO.skriv, av(JOQ), JOO.bygg]]);
 }

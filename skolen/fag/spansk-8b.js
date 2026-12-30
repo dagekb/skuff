@@ -166,14 +166,14 @@ const KLASI = BI("es-clase", "pizarra mesa silla mochila libro cuaderno boligraf
 23 mochila | Llevas los libros aquí. | Du har bøkene her. | llevas = du bærer ; aquí = her
 234 regla | Mide treinta centímetros. | Den er tretti centimeter lang. | mide = måler ; treinta = tretti
 234 tijeras | Son para cortar papel. | De er til å klippe papir med. | cortar = å klippe
-234 estuche | El lápiz y el bolígrafo están aquí. | Blyanten og pennen ligger her. | aquí = her
+234 estuche | Es pequeño y es para los lápices. | Det er lite og er til blyantene.
 345 papelera | El papel viejo va aquí. | Det gamle papiret skal hit. | viejo = gammelt ; va aquí = skal hit
 345 lapiz | Es para escribir y dibujar, pero no es un bolígrafo. | Den er til å skrive og tegne med, men er ikke en penn. | dibujar = å tegne
 45 cuaderno | No es un libro, pero tiene hojas para escribir. | Det er ikke en bok, men har sider til å skrive på. | hojas = ark
 45 libro | Tiene muchas páginas para leer. | Den har mange sider å lese. | páginas = sider ; leer = å lese`);
 const PLAN8 = [["lunes", ["noruego", "matemáticas", "inglés", "música"]], ["martes", ["español", "historia", "educación física", "ciencias"]], ["miércoles", ["matemáticas", "arte", "noruego", "inglés"]], ["jueves", ["ciencias", "español", "geografía", "matemáticas"]], ["viernes", ["inglés", "noruego", "historia", "arte"]]], TIMER = ["8:30", "9:30", "11:00", "12:00"], FAGNB = { noruego: "norsk", "matemáticas": "matematikk", "inglés": "engelsk", "música": "musikk", "español": "spansk", historia: "historie", "educación física": "kroppsøving", ciencias: "naturfag", arte: "kunst", "geografía": "geografi" }, KLT = ["ocho y media", "nueve y media", "once", "doce"];
 const MYK = { "matemáticas": "mate\u00admáticas", "educación física": "educa\u00adción física", "geografía": "geo\u00adgrafía", "miércoles": "miér\u00adcoles" }, myk = o => `{es:${MYK[o] || o}}`;   // myk bindestrek, så hele planen får plass
-const timeplan = () => F.tabell([["", ...TIMER], ...PLAN8.map(d => [`**${myk(d[0])}**`, ...d[1].map(myk)])]);
+const timeplan = () => F.tabell([["", ...TIMER], ...PLAN8.map(d => [`**${myk(d[0])}**`, ...d[1].map(myk)])]).replace("<table", '<table style="-webkit-hyphens:manual;hyphens:manual"');
 const TP = {
   naar: r => { const d = r.av(PLAN8), i = r.hel(0, 3), u = PLAN8.map(x => x[0]), f = d[1][i], riktige = PLAN8.filter(x => x[1].includes(f)).map(x => x[0]), feil = u.filter(x => !riktige.includes(x)); return riktige.length > 1 ? { type: "flervalg", ...ES, sp: `Se på timeplanen til Amina. <¿Qué días tiene ${f}?>`, fig: timeplan(), riktige, feil, losning: `${stor(FAGNB[f])} (<${f}>) står på <${riktige.join(" y ")}>.` } : { type: "valg", ...ES, sp: `Se på timeplanen til Amina. <¿Qué día tiene ${f}?>`, fig: timeplan(), svar: riktige[0], feil: feil.slice(0, 3), losning: `${stor(FAGNB[f])} (<${f}>) står på <${riktige[0]}>.` }; },
   hva: r => { const d = r.av(PLAN8), i = r.hel(0, 3); return { type: "valg", ...ES, sp: `Se på timeplanen til Amina. <¿Qué clase tiene el ${d[0]} a las ${KLT[i]}?>`, fig: timeplan(), svar: d[1][i], feil: r.trekk(Object.keys(FAGNB).filter(x => x !== d[1][i]), 3), losning: `<El ${d[0]} a las ${KLT[i]}> (${TIMER[i].replace(":", ".")}) har hun <${d[1][i]}>, altså ${FAGNB[d[1][i]]}.` }; },
@@ -272,7 +272,7 @@ descansar | hvile|slappe av | El domingo quiero [descansar]. | På søndag vil j
 siempre | alltid | Hugo [siempre] gana. | Hugo vinner alltid.
 a veces | noen ganger|av og til | [A veces] juego al ajedrez. | Noen ganger spiller jeg sjakk.
 nunca | aldri | [Nunca] veo la tele. | Jeg ser aldri på TV.`);
-const DEPI = BI("es-deportes", "futbol baloncesto natacion tenis ciclismo esqui baile guitarra", [...FRI, ["el ciclismo", "sykling"], ["el esquí", "skisport"], ["el baile", "dans"], ["la danza", "dans"]]), DEPSAGT = DEPI.sagt(`12 futbol | Hay once jugadores en el equipo. | Det er elleve spillere på laget.
+const DEPI = BI("es-deportes", "futbol baloncesto natacion tenis ciclismo esqui baile guitarra", [...FRI, ["el ciclismo", "sykling"], ["el esquí", "skisport"], ["el baile", "dans"], ["la danza", "dans"]]), DEPSAGT = DEPI.sagt(`12 futbol | Hay once jugadores en el equipo. | Det er elleve spillere på laget. | jugadores = spillere ; el equipo = laget
 12 guitarra | No es un deporte. Es para tocar música. | Det er ikke en idrett. Den er til å spille musikk på. | es para tocar = er til å spille på
 12 natacion | Necesitas agua. | Du trenger vann. | necesitas = du trenger
 123 ciclismo | Necesitas una bicicleta. | Du trenger en sykkel. | necesitas = du trenger
