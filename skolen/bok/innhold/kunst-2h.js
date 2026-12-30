@@ -49,7 +49,7 @@ return [
   ], oppg: [
     O(1, "Hvilket av kunstverkene ville du hatt på rommet ditt? Skriv navnet.", "", "Det bestemmer du.", { linjer: 1 }),
     O(2, "Finn et kunstverk av et **dyr** i boka. Hva heter det, og hvor er det i boka?", "", "For eksempel *Neshornet*, *Hestemarkedet* eller hesten av leire fra Kina.", { linjer: 1 }),
-    O(3, "Finn tre ting i lista som **ikke** er malerier. Hva er de?", "", "For eksempel kista, sølja, teppet, krukka, fatet, tunikaen og esken for skatter.", { linjer: 2 }),
+    O(3, "Finn tre ting i lista som **ikke** er malerier. Hva er de?", "", "For eksempel kista, sølja, teppet, krukka, tunikaen, flisene og esken for skatter.", { linjer: 2 }),
     O(4, "Hvorfor skriver vi navnet på den som har laget bildet?", "", "Fordi den som har laget noe, skal få ære for det. Da kan også andre finne fram til mer av den samme kunstneren.", { linjer: 2 }),
     O(5, "Lag en side som kunne stått i denne boka om **ditt** eget verk. Husk bilde, navn, årstall og materiale.", ark(1000, 520, R(6, 6, 988, 508, "#fff", 16, 3) + R(60, 40, 880, 330, "#fff", 4, 2.6) + strek("M60 420H640M690 420H940M60 480H940", "#9aa0b5", 2.6), "En tom side med ramme og linjer"), "Nå er du med i samlingen!", { bred: true })
   ] }

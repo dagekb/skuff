@@ -42,7 +42,7 @@ return [
     "### Kroppen kan bøye seg\n\nNår vi tegner folk, blir de lett stive som planker. Da hjelper det å huske hvor kroppen bøyer seg. Det kaller vi **ledd**.",
     { f: ledd(), t: "De røde prikkene er ledd. **Finn dem på deg selv.** Bøy dem ett om gangen.", stor: true },
     "Et lite barn har stort hode og kort kropp. Når vi vokser, blir beina lange. Derfor er hodet til en voksen lite når vi sammenligner det med resten av kroppen.",
-    KS("danseklassen", "Finn en danser som strekker armene opp. Finn en som klør seg på ryggen. Hvor bøyer kroppen seg? Prøv å stå på samme måte!"),
+    KS("danseklassen", "Finn en danser som strekker armene opp. Finn en som har hånda ved munnen. Hvor bøyer kroppen seg? Prøv å stå på samme måte!"),
     arbeid({ nr: 4, tittel: "Portrett av et kosedyr", blir: "Ei rute med et dyr du kjenner godt, tegnet slik det sitter akkurat nå.", tid: "40 minutter", hjelp: "gjør du selv", bilde: bamsesteg(4),
       trenger: [["papir **20 x 20 cm**", () => R(-34, -34, 68, 68, "#fffef8", 3, 2.6)], ["et kosedyr eller en leke", () => G(0, 42, .5, bamse())], ["blyant", vk("blyant")], ["viskelær", vk("viskelaer")], ["fargestifter", () => [["#cf3f2e", -16], ["#ffc93c", 0], ["#2f6fb8", 16]].map(([f, x]) => R(x - 6, -26, 12, 50, f, 2, 2.2) + P(`M${x - 6} -26L${x} -42L${x + 6} -26Z`, "#f3d9b0", 2.2) + P(`M${x - 2.4} -35.5L${x} -42L${x + 2.4} -35.5Z`, f, 1)).join("")]],
       bytt: "Tegn ei frukt, en sko eller en hånd. Det viktige er at du ser på en ekte ting.",

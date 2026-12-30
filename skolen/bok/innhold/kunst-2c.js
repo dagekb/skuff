@@ -52,7 +52,7 @@ return [
     O(2, "Hva passer best: **nært** eller **langt borte**? Skriv.", rader([["🐞", "prikkene på ei marihøne   ……………………"], ["🏔️", "et helt fjell   ……………………"], ["🌼", "midten av en blomst   ……………………"]], { h: 104 }), "Marihøna: nært. Fjellet: langt borte. Blomsten: nært."),
     O(3, "Riktig eller galt? Skriv R eller G.", VG(["Jeg spør før jeg tar bilde av noen.", "Sola bør stå bak den jeg tar bilde av.", "Den som sa ja, kan ombestemme seg.", "Et bilde tatt nedenfra gjør ting større."]), "R, G, R, R. Står sola bak den du tar bilde av, blir ansiktet mørkt."),
     O(4, "Omar har tatt **ti** bilder av katten sin. Han skal vise fram ett. Hva bør han se etter når han velger?", "", "For eksempel: Er det klart? Er lyset godt? Synes hele katten, eller det han ville vise? Forteller bildet noe om katten?", { linjer: 2 }),
-    O(5, "Tegn det samme treet to ganger: slik ei **maur** ser det, og slik en **fugl** ser det.", felt(["mauren ser", "fuglen ser"], { h: 420 }), "Mauren ser en tykk stamme som går opp og blir smalere. Fuglen ser ned på en rund krone, og stammen er nesten borte.", { bred: true })
+    O(5, "Tegn det samme treet to ganger: slik en **maur** ser det, og slik en **fugl** ser det.", felt(["mauren ser", "fuglen ser"], { h: 420 }), "Mauren ser en tykk stamme som går opp og blir smalere. Fuglen ser ned på en rund krone, og stammen er nesten borte.", { bred: true })
   ] },
   { navn: "Bilder som beveger seg", ferd: ["kh2-fotofilm"], km: "KM13522", antall: 0, inn: [
     "«Tenk om de sju barna kunne ha **beveget seg**», sier Una og ser på det gamle bildet.\n\nDet kan bilder! En film er bare mange bilder som er nesten like. Når vi ser dem fort etter hverandre, tror øynene at noe beveger seg.",
