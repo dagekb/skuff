@@ -23,7 +23,7 @@ const midten = () => ark(1000, 360, [0, 1, 2].map(i => ramme(5 + i * 333, 5, 322
 const bokside = (x, y, b, h, f = "#fffef8", inni = "") => G(x, y, 1, R(0, 0, b, h, f, 2, 3) + inni);
 const BRETT = [
   steg("", {}, "", bokside(40, 66, 170, 120) + strek("M125 66V186", "#5b6078", 3, 'stroke-dasharray="8 7"') + pil("M196 50Q150 26 104 48") + bokside(236, 86, 44, 80, "#f3ead2"), { benk: 40, farge: "gul", alt: "Arket brettes på midten" }),
-  steg("", {}, "", bokside(50, 50, 100, 142, "#f3ead2") + strek("M50 121H150", "#5b6078", 3, 'stroke-dasharray="8 7"') + pil("M170 180Q196 130 172 76") + bokside(210, 86, 66, 72, "#e9dcbb"), { benk: 40, farge: "blaa", alt: "Arket brettes en gang til" }),
+  steg("", {}, "", bokside(50, 50, 100, 142, "#f3ead2") + strek("M50 121H150", "#5b6078", 3, 'stroke-dasharray="8 7"') + pil("M170 180Q196 130 172 76") + bokside(204, 94, 82, 58, "#e9dcbb"), { benk: 40, farge: "blaa", alt: "Arket brettes en gang til" }),
   steg("", {}, "", [["1", "forside"], ["2", "start"], ["3", "midt"], ["4", "slutt"]].map(([n, t], i) => bokside(14 + i * 70, 66, 62, 88, i === 0 ? "#ffe9a8" : "#fffef8", TX(31, 48, n, { s: 34 })) + TX(45 + i * 70, 182, t, { s: 17 })).join(""), { benk: 40, farge: "gronn", alt: "Fire sider: forside, start, midt og slutt" }),
   steg("mira", { oye: "ned", munn: "smil", v: [-34, 14], h: [34, 2] }, arkpaa(150, 204, 190, 64) + strek("M150 172V236", S, 2.6) + G(104, 214, .22, person("mira")) + C(190, 200, 8, GUL, 2), vt("blyant", 208, 170, 50, { snu: -20 }), { farge: "rosa", alt: "Mira tegner i den åpne boka" }),
   steg("mira", { munn: "ler", v: [-44, -20], h: [44, -20] }, "", bokside(108, 96, 84, 104, "#ffe9a8", TX(42, 34, "Mira og", { s: 15 }) + TX(42, 52, "døra", { s: 15 }) + G(42, 96, .17, doren("graa"))), { farge: "lilla", alt: "Mira holder opp en ferdig bok" }),
@@ -43,7 +43,7 @@ const UTST = [
   steg("", {}, "", merkelapp(44, 70, 212, ["Regn", "Leo, 1B", "maling"]), { benk: 40, farge: "gronn", alt: "En merkelapp: Regn, Leo, 1B, maling" }),
   steg("", {}, "", G(0, 20, .62, veggen(0)) + strek("M20 48H280", BL, 2.6, 'stroke-dasharray="8 7"'), { benk: 210, farge: "rosa", alt: "Tre bilder på rett linje med luft mellom og lapper under" }),
   steg("omar", { munn: "ler", v: [-30, 0], h: [54, -40] }, "", R(14, 164, 104, 62, "#fffef8", 4, 3) + TX(66, 206, "KOM!", { s: 32 }), { farge: "lilla", alt: "Omar har laget en innbydelse" }),
-  steg("", {}, "", G(80, 226, .78, person("mira", { munn: "ler", h: [44, -90] })) + G(210, 226, .84, yrsa({ gips: false, munn: "smil", se: -4 })) + N(pynt[1], 112, 40, 80) + R(110, 38, 84, 68, "none", 1, 3), { benk: 190, farge: "gul", alt: "Mira viser bildet sitt til Yrsa" })
+  steg("", {}, "", G(80, 226, .78, person("mira", { munn: "ler", h: [44, -90] })) + G(210, 226, .84, yrsa({ munn: "smil", se: -4 })) + N(pynt[1], 112, 40, 80) + R(110, 38, 84, 68, "none", 1, 3), { benk: 190, farge: "gul", alt: "Mira viser bildet sitt til Yrsa" })
 ];
 const vimpelgate = () => strek("M150 214Q250 268 380 222M620 222Q750 268 850 214", S, 4) + [170, 215, 260, 305, 350, 650, 695, 740, 785, 830].map((x, i) => vimpel(x, 230 + 16 * Math.sin(Math.PI * ((x > 500 ? x - 620 : x - 150) / 230)), 30, ["#ffd23f", "#fffef8", "#ff8fb3"][i % 3], VMON[i % 2](30, 43))).join("");
 const slutten = () => gata({ kul: "ferdig", l: ORDET, stige: false, folka: E(472, 380, 9, 5, "#a9afb9", 2) + vimpelgate() + G(120, 470, 1.05, person(U.noor, { munn: "smil" })) + G(230, 500, 1.2, person("leo", { munn: "ler", v: [-44, -104], h: [44, -104] })) + G(330, 512, 1.2, person("una", { munn: "ler", h: [40, -100] })) + G(620, 506, 1.34, yrsa({ gips: false, munn: "ler", v: [-48, -118], h: [48, -118] })) + G(730, 520, 1.2, person("mira", { munn: "ler", v: [-40, -100] })) + G(836, 526, 1.2, person("omar", { rullestol: true, munn: "ler", h: [42, -92] })) + G(462, 540, .96, selma({ lue: null, munn: "ler", v: [-58, -86], h: [56, -36] })), foran: "", alt: "Døra er malt i sterke farger. Over den står det LAGEHUS med sju ulike bokstaver. Alle i gata er ute, og Yrsa vinker med begge armene." });
@@ -69,7 +69,7 @@ return [
       "### Nå ser vi på sporene\n\nBarna legger bildene av bokstavene på rad, slik de så ut da de kom.",
       { f: spormappe(), t: "Se lenge. Hva kan sporene ha **til felles**?" },
       "«Teip i hjørnene, for arket måtte **ligge stille**», sier Mira. «Koppen også. Og tvinga.»\n\n«Vi andre holder jo med den ene hånda og tegner med den andre», sier Leo.",
-      { tenk: "Prøv å tegne, klippe eller knyte med **bare én hånd**. Hva er vanskelig? Hvem tror du har laget bokstavene?", svar: "Med én hånd får du ikke holdt arket, klippet eller knyttet. Den som laget bokstavene, kunne bare bruke én hånd. Derfor er lappene skjeve også." },
+      { tenk: "Prøv å tegne, klippe eller knyte med **bare én hånd**. Hva er vanskelig? Hvem tror du har laget bokstavene?", svar: "Med én hånd er det vanskelig å holde arket, klippe og knytte. Den som laget bokstavene, kunne bare bruke én hånd. Derfor er lappene skjeve også." },
       { f: naer({ nr: true }), t: "Se på døra. Hva finner du ved 1, 2, 3 og 4?" },
       "«Det er maling **tvers over sprekken**», sier Una. «Døra er malt fast! Den går ikke an å åpne.»\n\n«Og se på stigen», sier Omar. «Et trinn er knekt.»\n\nDa blir alle stille. Så banker de på. Skrittene går bort, som alltid. Men denne gangen går ikke barna. De **venter**.",
       { f: venter(), t: "Rundt hjørnet kommer det noen." },
@@ -95,7 +95,7 @@ return [
       { f: bobler() },
       "Ett bilde kan også fortelle. Da må vi tenke ut resten selv.",
       { f: kunst("nokken", { h: 275 }) },
-      { snakk: "Dette er nøkken, et vesen fra gamle eventyr. Hvor mye av nøkken ser du? Hva skjedde rett **før**? Hva skjer **etterpå**?", navn: "Se etter" },
+      { snakk: "Dette er nøkken, et vesen fra gamle sagn. Hvor mye av nøkken ser du? Hva skjedde rett **før**? Hva skjer **etterpå**?", navn: "Se etter" },
       { f: kunst("bolgen", { h: 265 }) },
       { snakk: "Finn båtene. Finn menneskene. Finn det lille fjellet. Hva skjer i neste bilde, hvis dette er en tegneserie?", navn: "Se etter" },
       { f: arbeid({ tittel: "Brettboka", blir: "ei bok med fire sider", tid: "45 min", bilde: fig(150, 160, bokside(30, 14, 94, 132, "#ffe9a8", TX(47, 44, "Min", { s: 26 }) + TX(47, 72, "bok", { s: 26 }) + G(47, 102, .5, C(0, 0, 30, RO, 4))), "Ei lita bok", 160),
