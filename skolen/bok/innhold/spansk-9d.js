@@ -1,0 +1,233 @@
+/* Spansk 9, kapittel 3: tirsdag. Byen, hay og estar, veien, transport, klær og priser. */
+BOKER["spansk-9"].mer = [...(BOKER["spansk-9"].mer || []), () => {
+  const { ut, gloser, skjema, boy, Sam, D, lapp, lista, O, W, Les, Feil, Regel, Tenk, Snakk, Visste, Eks, B } = BOKER["spansk-9"].verktoy();
+  const kart = t => B("es-ciudad", { navn: true, maks: 620 }, t);
+  return ut([{
+    navn: "Martes: ut i byen", laer: ["ordene for steder i byen, og å si hvor du skal", "forskjellen på <hay> og <está>", "å spørre om veien og forstå svaret", "å reise med buss, trikk og tog, og kjøpe billett", "å handle klær og snakke om priser og store tall"],
+    inn: [Les("Martes 23 de febrero, 15.10", "Triana, Sevilla. 18 grader, litt skyer.", `Hittegodskontoret på Santa Justa har én luke, én stol og en mann som heter Rafael. Han skriver med to fingre.
+
+– <Maleta azul, pequeña>, sier han og trykker på en tast. – Nei. Ingen har levert inn den. Og ingen spør etter en som likner på den dere har.
+
+– Er du sikker? spør Lucía.
+
+– Maskinen er sikker, sier Rafael. – Jeg søker på **maleta** og **azul**. Null treff.
+
+Han skriver opp navnet til Jonas og sier at de skal beholde kofferten til noen spør etter den. Det er regelen: Eieren må ta kontakt selv. Mens de venter, tar Amina bilde av ei liste som henger på veggen, mest fordi hun liker å øve på gloser.
+
+Utenfor blir Jonas stående. Han har på seg den samme genseren for andre dag på rad. Under den har han en T-skjorte som tilhører Hugo, og Hugo er elleve.
+
+– Det første vi må finne, sier Amina, – er ikke eieren. Det er noen klær.`),
+      { f: lapp("OBJETOS BUSCADOS · 22 y 23 de febrero", ["paraguas negro, grande", "móvil con funda roja", "gafas (no sé dónde)", "valija celeste, chica", "un guante, solo uno", "libro de matemáticas (no hay prisa)"], { b: 520 }), t: "Bildet til Amina: ting som folk har meldt savnet. <La funda> = deksel." }],
+    del: [
+      { navn: "Byen", ferd: ["es9-by"], km: "KM12610 KM12611", inn: [
+        gloser("by"),
+        kart("Et bykart. Vi bruker det samme kartet i 3B og 3C."),
+        `Uttalen: <Ayuntamiento> er lang, så ta den i biter: a-yun-ta-**mien**-to. <Iglesia> har g som i «gate», for det står en l etter. <Panadería> og <librería> har trykk på i-en.
+
+### Hvor skal du? Ir a
+
+<Ir> (å gå, å dra) er helt uregelmessig: <voy, vas, va, vamos, vais, van>. Etter verbet kommer <a>, og så stedet. <A> og <el> smelter sammen til <al>. Med <la>, <los> og <las> skjer det ingenting.`,
+        { tab: [["Spansk", "Norsk"], ["<Voy al mercado.>", "Jeg skal på markedet."], ["<¿Vas a la biblioteca?>", "Skal du på biblioteket?"], ["<Vamos al centro a pie.>", "Vi går til sentrum."], ["<Van a los bares del barrio.>", "De går på barene i strøket."]], t: "<a + el = al>, og på samme måte <de + el = del>." },
+        `**Er** du på stedet, bytter <a> plass med <en>: <Voy al cine>, men <Estoy en el cine>. Spansk skiller alltid mellom veien dit og det å være der. Norsk gjør det av og til: «Jeg drar **til** byen», «Jeg er **i** byen».
+
+<Cerca de> (nær) og <lejos de> (langt fra) er nyttige: <El instituto está cerca del río>. Uten sted etter trenger de ikke <de>: <Está muy cerca.>`,
+        Les("Mi barrio", "Lucía om Triana.", `<Vivo en Triana. Está al otro lado del río, y por eso los vecinos dicen: «Voy a Sevilla» cuando cruzan el puente. Sí, Triana es Sevilla. Pero no es lo mismo.>
+
+<En mi calle hay una panadería, una farmacia y tres bares. No hay cine y no hay centro comercial, pero hay un mercado al lado del puente. Los sábados voy con mi abuela. Ella conoce a todo el mundo, y por eso comprar tres tomates es un trabajo de dos horas.>
+
+<En Triana también hay talleres de cerámica. Los azulejos de muchos edificios de Sevilla son de aquí.>
+
+<Es un barrio antiguo y ruidoso. Me gusta mucho. Para estar tranquila voy al parque.>`, "<al otro lado> = på den andre siden · <cruzar> = krysse · <lo mismo> = det samme · <todo el mundo> = alle · <el taller> = verksted · <la cerámica> = keramikk · <el azulejo> = malt flis"),
+        `### Falske venner i gata
+
+Noen ord ser kjente ut, men lurer deg. <La librería> er en **bokhandel**, og låner du bøker, går du til <la biblioteca>. <El instituto> er en skole. Og noen spanske ord har to betydninger, som ikke er i slekt på norsk: <la planta> er en plante, men også en etasje, <el tiempo> er både vær og tid, og <el banco> er både en bank og en benk. Bare resten av setningen kan fortelle deg hvilken det er.`,
+        Eks("Skriv «Jeg er på torget og skal til bokhandelen i nærheten av parken».", "«Er på»: <estar en>. Torget er <la plaza>: <Estoy en la plaza>.", "«Skal til»: <ir a>. Bokhandel er <la librería>: <voy a la librería>.", "«I nærheten av parken»: <cerca de> + <el parque> blir <cerca del parque>.", "Samlet: <Estoy en la plaza y voy a la librería que está cerca del parque.>"),
+        Feil("Mange tror at <en> kan brukes om alt som er «på» på norsk, og skriver <Voy en el cine>.", "<Voy al cine.> <Voy en …> betyr at du sitter inni det og reiser: <Voy en tren>. Kinoer kjører sjelden."),
+        Tenk("Folk i Triana sier <Voy a Sevilla> når de går over brua. Hva forteller det om hvordan de ser på bydelen sin? Finnes det noe liknende der du bor?", "At de regner Triana som et eget sted, ikke bare en del av byen. Fra Norge: Mange i bydeler på den andre siden av en fjord eller elv sier at de skal «til byen», selv om de bor i den."),
+        Snakk("Den ene tenker på et sted i byen og svarer bare <sí> eller <no>. Den andre spør: <¿Hay libros? ¿Está cerrado los domingos? ¿Voy allí cuando estoy enfermo?> Høyst åtte spørsmål.")
+      ], oppg: [
+        O(1, "<al> eller <a la>? a) Voy ____ museo. b) Vamos ____ piscina. c) ¿Vas ____ supermercado? d) Van ____ iglesia.", "a) <al> b) <a la> c) <al> d) <a la>"),
+        O(3, "Hvor går du? Svar med en setning som begynner med <Voy>: a) <Necesito pastillas.> b) <Quiero comprar una novela.> c) <Quiero ver un partido de baloncesto.>", "a) <Voy a la farmacia.> b) <Voy a la librería.> c) <Voy al polideportivo.>"),
+        O(4, "Er det bank eller benk? a) <Mi abuelo se sienta en el banco.> b) <El banco cierra a las dos.> c) <Voy al banco.> Forklar hvordan du vet det, eller hvorfor du ikke kan vite det.", "a) Benk, for han setter seg på den. b) Bank, for den har åpningstid. c) Det kan være begge deler. Setningen sier ikke nok, og man må vite mer om situasjonen."),
+        W(5, "Skriv om strøket ditt etter mønster av *Mi barrio*: hva som finnes, hva som mangler, hva som er spesielt, og hvor du går når du vil ha fred. Minst åtte setninger.", "<Vivo en un barrio pequeño, lejos del centro. Hay una tienda, una escuela y un campo de fútbol. No hay cine y no hay cafetería. La tienda es también oficina de correos. Los sábados todo está cerrado a las seis. En invierno el campo de fútbol es una pista de hielo. Conozco a todos los perros, pero no a todos los vecinos. Para estar tranquilo voy al bosque.>")
+      ] },
+      { navn: "Hay eller está", ferd: ["es9-hay"], km: "KM12614", inn: [
+        `På norsk klarer vi oss med «er»: Det **er** et apotek på torget, og apoteket **er** på torget. På spansk er det to helt ulike setninger, med to ulike verb.
+
+- <Hay> forteller at noe **finnes**. Den som hører på, visste det ikke.
+- <Está> og <están> forteller **hvor** noe er. Den som hører på, vet allerede at det finnes.`,
+        { tab: [["Det finnes", "Hvor det er"], ["<Hay un museo en la calle.>", "<El museo está en la calle.>"], ["<Hay tres tiendas aquí.>", "<Las tiendas están aquí.>"], ["<Hay mucha gente.>", "<Mi familia está en la plaza.>"], ["<¿Hay un baño?>", "<¿Dónde está el baño?>"], ["<No hay leche.>", "<La leche está en la nevera.>"]], t: "Samme ting, to spørsmål." },
+        `### Se på ordet etter
+
+Du trenger ikke tenke på betydningen hver gang. Ordet som kommer etterpå, eller foran, avslører det:
+
+- <un, una, dos, tres, mucho, muchos>, eller ingenting i det hele tatt: <hay>.
+- <el, la, los, las, mi, este>, eller et navn: <está> eller <están>.
+
+<Hay> bøyes aldri. Det er likt om det er én maur eller en million: <Hay un problema. Hay mil problemas.> <Está> må derimot bøyes: <El problema está aquí. Los problemas están aquí.>`,
+        kart("Si høyt: hva som finnes (<hay>), og hvor det er (<está>)."),
+        { tab: [["Spansk", "Norsk"], ["<al lado de>", "ved siden av"], ["<enfrente de>", "rett overfor"], ["<entre>", "mellom"], ["<a la derecha de>", "til høyre for"], ["<a la izquierda de>", "til venstre for"], ["<al final de>", "i enden av"], ["<en la esquina>", "på hjørnet"]], t: "Stedsuttrykkene du trenger ute. De andre står i 2E." },
+        Eks("Beskriv hvor kinoen er på kartet, og si om det er noe apotek i byen.", "Kinoen er bestemt, så den får <está>: <El cine está …>", "Den ligger ved siden av apoteket: <… al lado de la farmacia>. Den ligger også rett overfor busstoppet: <enfrente de la parada>.", "«Er det noe apotek» er et spørsmål om det finnes: <¿Hay una farmacia?>", "Svaret: <Sí, hay una. Está al lado del cine.> Her brukes begge verbene, i den rekkefølgen man trenger dem."),
+        Sam([["Jonas", "Perdona, ¿hay una tienda de ropa por aquí?"], ["Dependiente", "Sí, hay dos. La barata está cerrada."], ["Jonas", "¿Y dónde está la cara?"], ["Dependiente", "Está aquí. Soy yo."]], ["Unnskyld, er det en klesbutikk her i nærheten?", "Ja, det er to. Den billige er stengt.", "Og hvor er den dyre?", "Den er her. Det er meg."]),
+        `### Når tingen flytter seg inn i samtalen
+
+Se på dialogen en gang til. Først vet ikke Jonas om det finnes noen butikk, og da er det <hay>. Så snart butikkene er nevnt, er de kjent for begge to, og da skifter det til <está>. Slik går de fleste samtaler om steder: ett <hay>, og deretter bare <está>. Det likner på norsk, der vi først sier «en butikk» og så «butikken».`,
+        Feil("Mange tror at <hay> og <está> kan byttes når det høres bedre ut, og spør <¿Dónde hay el baño?>", "<¿Dónde está el baño?> Med <el> etter seg kan det ikke være <hay>. Vet du ikke om det finnes noe bad i det hele tatt, spør du <¿Hay un baño por aquí?>"),
+        Les("La lista de la pared", "Amina leser bildet sitt om igjen på bussen.", `<En la pared de la oficina hay una lista. En la lista hay seis cosas. No hay nombres y no hay números de teléfono, porque Rafael dice que eso es privado.>
+
+<Hay un paraguas, un móvil y unas gafas. Hay un guante. Hay un libro de matemáticas, pero la persona no tiene prisa. Y hay una palabra que no conozco.>
+
+<No está en mi libro de español. Mi libro está en la mochila, la mochila está en casa de Nerea, y mi diccionario está en mi mesa, en Oslo.>`, "<la pared> = vegg · <la palabra> = ord · <el diccionario> = ordbok"),
+        Tenk("Hvilket ord på lista kan Amina ha ment? Skriv ned hva du tror det betyr, før du slår det opp. Hva på lista kan hjelpe deg å gjette?", "Det kan være flere, men <valija> er det minst vanlige i Spania. Lista har bare ting folk mister, og ordene etter sier at tingen er <celeste> og <chica>. Skriv ned hva du fant, og ta det med videre."),
+        Snakk("Beskriv kartet uten å se på det. Den andre ser på og retter: <No, el cine no está al lado de la iglesia.> Bytt etter fem setninger.")
+      ], oppg: [
+        O(1, "<hay> eller <está>? a) ____ un gato en el sofá. b) El gato ____ en el sofá. c) ¿Dónde ____ mi móvil? d) ____ mucha gente.", "a) <Hay> b) <está> c) <está> d) <Hay>"),
+        O(2, "Svar etter kartet i hele setninger: a) <¿Dónde está la iglesia?> b) <¿Hay un hospital?> c) <¿Qué hay enfrente del parque?> ", "a) For eksempel: <La iglesia está entre la estación y el parque.> Eller: <Está a la izquierda de la plaza.> b) <Sí, hay uno.> c) <Hay un supermercado y una cafetería.> (Også riktig: <Hay una iglesia.>)"),
+        O(4, "Rett teksten: <En mi calle está una farmacia. Hay la farmacia al lado del cine. Están muchos coches.>", "<En mi calle hay una farmacia. La farmacia está al lado del cine. Hay muchos coches.>"),
+        W(5, "Tegn et lite kart over et oppdiktet sted med åtte bygninger. Skriv en tekst som beskriver det så nøye at en annen kan tegne det uten å se kartet ditt.", "<En el centro hay una plaza redonda. En la plaza hay una estatua de un perro. Al norte de la plaza está el ayuntamiento, y a su derecha hay una panadería. Enfrente del ayuntamiento, al otro lado de la plaza, están el cine y la farmacia. La farmacia está a la izquierda del cine. Detrás del cine hay un río. No hay puente.>")
+      ] },
+      { navn: "Finne veien", ferd: ["es9-vei"], km: "KM12609 KM12610", inn: [
+        `Rafael på hittegodskontoret kunne ikke hjelpe med kofferten, men han forklarte veien til bussen på fire sekunder. Lucía skjønte det. Jonas og Amina skjønte <derecha>, som han sa to ganger, og kom fram til at det var viktig.
+
+### Å spørre
+
+Begynn alltid med en unnskyldning. <Perdone> brukes til en voksen du ikke kjenner, <perdona> til en på din alder.`,
+        { tab: [["Spansk", "Norsk"], ["<Perdone, ¿dónde está el museo?>", "Unnskyld, hvor er museet?"], ["<¿Cómo se va a la estación?>", "Hvordan kommer man til stasjonen?"], ["<¿Hay una farmacia por aquí?>", "Er det et apotek i nærheten?"], ["<¿Está lejos?>", "Er det langt?"], ["<¿Puede repetir, por favor?>", "Kan De gjenta det?"], ["<Más despacio, por favor.>", "Litt saktere, takk."]], t: "De to siste er de viktigste." },
+        `### Å forstå svaret
+
+Når noen forklarer deg veien, får du beskjeder. Verbet får da en egen form, imperativ. Du skal lære å lage alle formene på 10. trinn. Nå holder det å kjenne igjen disse. En på din egen alder bruker den første kolonnen, og en voksen som er høflig, den andre.`,
+        { tab: [["Til en venn", "Høflig", "Norsk"], ["<sigue>", "<siga>", "fortsett"], ["<gira>", "<gire>", "sving"], ["<toma, coge>", "<tome, coja>", "ta"], ["<cruza>", "<cruce>", "gå over"], ["<sube>", "<suba>", "gå opp, gå på"], ["<baja>", "<baje>", "gå ned, gå av"]], t: "Verbene du kommer til å høre." },
+        { tab: [["Spansk", "Norsk"], ["<todo recto>", "rett fram"], ["<a la derecha>", "til høyre"], ["<a la izquierda>", "til venstre"], ["<la primera calle>", "første gate"], ["<la segunda calle>", "andre gate"], ["<hasta el semáforo>", "fram til trafikklyset"], ["<al final de la calle>", "i enden av gata"]], t: "Resten av svaret." },
+        kart("Du står ved <aquí> nederst og ser oppover i gata."),
+        Eks("Du står ved <aquí>. En dame sier: <Sigue todo recto y toma la primera calle a la derecha. Está a la derecha, enfrente de la plaza.> Hvor havner du?", "<Todo recto>: opp gata, med parken til venstre og kafeen til høyre.", "<La primera calle a la derecha>: Den første gata går mellom supermarkedet og torget. Sving inn i den.", "Nå har du torget til venstre og supermarkedet til høyre.", "<Está a la derecha, enfrente de la plaza>: Det er supermarkedet."),
+        `### Høyre og venstre på papir
+
+Høyre og venstre skifter etter hvilken vei du går. Følger du et kart, må du snu det i hodet for hver sving. Det enkleste er å snu selve boka, slik at retningen du går i, alltid peker fra deg. Det ser dumt ut, og det virker.`,
+        Sam([["Amina", "Perdone, ¿cómo se va al puente de Triana?"], ["Abuela", "Siga todo recto hasta el río, hija."], ["Amina", "¿Está lejos?"], ["Abuela", "No, está muy cerca. Media hora."]], ["Unnskyld, hvordan kommer man til Triana-brua?", "Fortsett rett fram til elva, jenta mi.", "Er det langt?", "Nei, det er veldig nær. En halvtime."], "<Hija> (datter) sier mange eldre til unge de ikke kjenner. Det er vennlig ment."),
+        Feil("Mange tror at <derecho> og <derecha> er samme ord.", "<A la derecha> er til høyre. <Derecho> er rett fram, og brukes mye i Latin-Amerika i stedet for <recto>. Følger du feil bokstav, havner du i feil gate."),
+        Visste("Brua som alle kaller <el puente de Triana>, heter egentlig <Puente de Isabel II>. Den ble åpnet 23. februar 1852, på dagen 175 år før Amina spør om veien dit, og var den første faste brua i byen. Før det gikk man over på båter som var bundet sammen."),
+        Tenk("Damen i dialogen sier <Siga>, men kaller samtidig Amina for <hija>. Hva forteller <siga> om forholdet mellom dem, og hva forteller <hija>?", "<Siga> er den høflige formen, og viser at de ikke kjenner hverandre. <Hija> er varmt og nært. Hun er altså høflig og vennlig på en gang."),
+        Snakk("Den ene velger et sted på kartet og forklarer veien fra <aquí>, uten å si hva stedet heter. Den andre følger med fingeren. Ta minst fire turer, og bruk <Más despacio, por favor> minst én gang, også om du forstår.")
+      ], oppg: [
+        O(1, "Hva betyr det? a) <Gira a la izquierda.> b) <Sigue todo recto.> c) <Cruza la plaza.>", "a) Sving til venstre. b) Fortsett rett fram. c) Gå over torget."),
+        O(3, "Du står ved <aquí> på kartet. Hvor kommer du? a) <Sigue todo recto hasta la segunda calle y gira a la derecha. Está a la izquierda, al lado del museo.> b) <Toma la primera a la izquierda. Está a la derecha.>", "a) Til banken (<el banco>). b) Til kirken (<la iglesia>)."),
+        O(4, "Skriv veien fra <aquí> til apoteket (<la farmacia>). Skriv den først til en venn og så høflig til en voksen.", "Til en venn: <Sigue todo recto y toma la primera calle a la derecha. Sigue recto y cruza la calle. La farmacia está a la izquierda, al lado del cine.> Høflig: <Siga todo recto y tome la primera calle a la derecha. Siga recto y cruce la calle. La farmacia está a la izquierda, al lado del cine.>"),
+        W(5, "Skriv en dialog der en turist spør om veien til et sted på hjemstedet ditt, og får en forklaring som er høflig, lang og helt ubrukelig.", "<– Perdone, ¿dónde está la estación? – ¿La estación? Muy fácil. Siga todo recto hasta la casa de mi hermano. – No conozco la casa de su hermano. – Es blanca. Después gire a la derecha donde está siempre el perro. – ¿Y si no está el perro? – Entonces es domingo, y no hay trenes.>")
+      ] },
+      { navn: "Buss, trikk og tog", ferd: ["es9-transport"], km: "KM12609 KM12612", inn: [
+        gloser("transport"),
+        B("es-calle", { navn: true, maks: 600 }, "Alt på en gang. Slik ser det ut når man er sen."),
+        `Uttalen: <Autobús> har trykk på slutten, og <tráfico> på starten. I <viajar> er j-en en h bak i halsen: «viahar».
+
+### Med hva?
+
+Alt som kjører, flyr eller flyter, får <en> uten artikkel: <Voy en autobús, en tren, en bici>. Går du, heter det <a pie>. Skal du si hvilken buss, får du artikkel likevel: <Voy en el autobús de las ocho>.
+
+### Å ta bussen
+
+I Spania **tar** man bussen med verbet <coger>: <Cojo el autobús>. Skriv <cojo> med j, ellers blir lyden feil. I Mexico, Argentina og flere andre land er <coger> et grovt ord, og der sier man <tomar>. <Tomar> blir forstått overalt.
+
+<Subir> er å gå på, <bajar> er å gå av, og <esperar> er å vente. Spansk venter ikke **på** noe: <Espero el tren>.`,
+        Sam([["Amina", "Dos billetes a Córdoba, por favor."], ["Dependiente", "¿Solo ida o ida y vuelta?"], ["Amina", "Ida y vuelta. ¿A qué hora sale el próximo tren?"], ["Dependiente", "A las doce y diez, del andén cuatro."], ["Amina", "¿Y a qué hora llega?"]], ["To billetter til Córdoba, takk.", "Bare en vei eller tur-retur?", "Tur-retur. Når går neste tog?", "Ti over tolv, fra perrong fire.", "Og når er det framme?"], "Øving hjemme ved kjøkkenbordet. De skal ingen steder."),
+        { f: lapp("SALIDAS · Santa Justa", [["12:10  Córdoba", "vía 4"], ["12:25  Cádiz", "vía 9"], ["12:45  Madrid", "vía 1"], ["13:05  Málaga", "retraso 20 min"], ["13:30  Huelva", "cancelado"]], { b: 480 }), t: "Oppdiktet avgangstavle. <La vía> = spor, <el retraso> = forsinkelse, <cancelado> = innstilt." },
+        Les("Cómo moverse por Sevilla", "Fra et hefte skolen har laget til gjestene.", `<Sevilla es una ciudad plana. No hay montañas, y por eso la bici es muy práctica. Hay carriles bici en casi todos los barrios.>
+
+<El tranvía va por el centro. El metro tiene una línea y cruza el río por debajo. Los autobuses van a todas partes, pero a las ocho de la mañana están llenos.>
+
+<En verano no recomendamos ir a pie entre las dos y las seis. En febrero no hay problema.>
+
+<Para ir de Madrid a Sevilla, lo más cómodo es el tren rápido. Tarda unas dos horas y cuarenta minutos. En coche son más de cinco horas.>
+
+<Un consejo: la persona más lenta del grupo decide la hora de salida.>`, "<plano> = flat · <el carril bici> = sykkelfelt · <por debajo> = under · <a todas partes> = overalt · <tardar> = bruke (tid) · <unas dos horas> = omtrent to timer · <la más lenta> = den tregeste · <decidir> = bestemme"),
+        Eks("Toget fra Madrid kom fram 16.40 og bruker 2 timer og 40 minutter. Skriv avgangen på spansk.", "16.40 minus 2 timer er 14.40. Minus 40 minutter til er 14.00.", "«Toget går»: <El tren sale>.", "Klokka to om ettermiddagen: <a las dos de la tarde>. I rutetabeller skrives det 14:00.", "Samlet: <El tren sale de Madrid a las dos de la tarde y llega a Sevilla a las cinco menos veinte.>"),
+        Feil("Mange tror at <perder el tren> betyr at man har mistet toget og må lete etter det.", "Det er det samme verbet, men <perder el tren> er å komme for sent til toget. <Perder la maleta> er å miste kofferten. Jonas har altså nådd toget og mistet kofferten: <No pierde el tren, pierde la maleta.>"),
+        Visste("Den første spanske strekningen for høyhastighetstog åpnet i april 1992, mellom Madrid og Sevilla. Det var samme år som verdensutstillingen i byen. I dag har Spania ett av verdens lengste nett av slike baner."),
+        Tenk("Tenk deg at klassen skal til Cádiz med toget klokka 12.25 på avgangstavla. Det tar 35 minutter å komme til stasjonen, og de vil ha 20 minutter å gå på. Når må de dra, og hva sier de til Hugo som vil være med?", "12.25 minus 55 minutter er 11.30: <Tenemos que salir a las once y media.> Til Hugo kan de for eksempel si <Lo siento, Hugo, tienes clase.>"),
+        Snakk("Spill dialogen i billettluka tre ganger med ulike byer, tider og perronger. Den som selger, snakker for fort. Den som kjøper, må gjenta alt før betalingen: <A las doce y diez, andén cuatro.>")
+      ], oppg: [
+        O(1, "Fyll inn <en> eller <a>: a) Voy ____ bici. b) Vamos ____ pie. c) Viajan ____ avión.", "a) <en> b) <a> c) <en>"),
+        O(2, "Svar etter avgangstavla: a) <¿A qué hora sale el tren a Madrid?> b) <¿Qué tren llega tarde?> c) <¿Hay tren a Huelva?>", "a) <A la una menos cuarto.> (12.45) b) <El tren de Málaga.> c) <No, está cancelado.>"),
+        O(3, "Hva betyr ordet i setningen? a) <Bajo en la próxima parada.> b) <Subimos al autobús.> c) <Espero a Nerea.>", "a) Jeg går av på neste stopp. b) Vi går på bussen. c) Jeg venter på Nerea. (<a> fordi hun er en person)"),
+        O(4, "Skriv tre råd til en som skal reise kollektivt der du bor, på spansk. Bruk <hay que>, <no hay que> og <es mejor>.", "For eksempel: <Hay que comprar el billete antes de subir. No hay que hablar con el conductor. Es mejor coger el autobús de las siete, porque el de las siete y media está siempre lleno.>"),
+        W(5, "Skriv om en reise der alt går galt, i nåtid. Bruk minst seks av glosene og minst tre klokkeslett.", "<El tren sale a las nueve. Llego a la estación a las nueve y dos. Espero el próximo tren en el andén siete. A las diez y cuarto dicen que sale del andén uno. Subo al tren y encuentro mi asiento. Hay un señor en mi asiento. Tiene el mismo billete, pero para mañana. No: yo tengo el billete para mañana.>")
+      ] },
+      { navn: "Klær og butikk", ferd: ["es9-klaer"], km: "KM12610 KM12613", inn: [
+        gloser("klaer"),
+        B("es-ropa", { navn: true, maks: 560 }, "Et klesskap. Si hvert plagg med en farge."),
+        `Uttalen: <Zapatillas> og <calcetines> har den myke th-lyden, eller s i Sevilla. I <jersey> er den første lyden h, og de fleste sier «hersei». <Vaqueros> har k-lyd: «bakeros».
+
+### Fargen kommer sist
+
+<Unos pantalones negros, una camiseta blanca, unas zapatillas azules>: Fargen står etter plagget og bøyes etter det. <Naranja, rosa> og <violeta> er opprinnelig navn på ting, og mange lar dem stå uendret i flertall: <unos calcetines rosa>. <Rosas> er også greit.
+
+Lys og mørk settes bak fargen, og da bøyes ingenting: <una maleta azul claro> (lyseblå), <unos pantalones azul oscuro> (mørkeblå).
+
+### Tre verb til klær`,
+        { tab: [["Verb", "Betyr", "Eksempel"], ["<llevar>", "ha på seg", "<Llevo la misma camiseta.>"], ["<ponerse>", "ta på seg", "<Me pongo un jersey.>"], ["<quitarse>", "ta av seg", "<Se quita los zapatos.>"], ["<probarse>", "prøve", "<¿Me la puedo probar?>"]], t: "<Me la puedo probar> er et fast uttrykk. <La> er tingen, her et hunkjønnsord. Om en genser: <¿Me lo puedo probar?>" },
+        `### I butikken
+
+Når du prøver noe, spør folk <¿Cómo te queda?>, hvordan sitter den? Svaret virker som <me gusta>: <Me queda bien> om én ting, <Me quedan bien> om flere.`,
+        Sam([["Dependienta", "Hola, ¿qué buscas?"], ["Jonas", "Busco unos pantalones y dos camisetas."], ["Dependienta", "¿Qué talla tienes?"], ["Jonas", "No sé. En Noruega tengo la M."], ["Dependienta", "El probador está al fondo. ¿Qué tal?"], ["Jonas", "Me quedan cortos."], ["Dependienta", "Son de niño."]], ["Hei, hva ser du etter?", "Jeg ser etter ei bukse og to T-skjorter.", "Hvilken størrelse har du?", "Jeg vet ikke. I Norge har jeg M.", "Prøverommet er innerst. Hvordan går det?", "Den er for kort.", "Den er i barnestørrelse."]),
+        Eks("Skriv «Hun har på seg en gul genser og mørkeblå sko».", "«Har på seg»: <Lleva>.", "Gul genser: <un jersey amarillo>, hankjønn entall.", "Mørkeblå sko: <unos zapatos azul oscuro>. Når <oscuro> kommer til, står <azul> uten endelse.", "Samlet: <Lleva un jersey amarillo y unos zapatos azul oscuro.>"),
+        Feil("Mange tror at <los pantalones> må bety flere bukser, siden det er flertall.", "Det kan være én. Norsk har også hatt «et par bukser» om én bukse, og engelsk har fortsatt {en:trousers}. <Unos pantalones> er ei bukse, <dos pantalones> er to. Entallet <el pantalón> brukes også."),
+        `### Samme plagg, andre ord
+
+Klær er det temaet der spansken skifter mest fra land til land. Ei T-skjorte heter <camiseta> i Spania, <playera> i Mexico og <remera> i Argentina. Ei jakke er <chaqueta>, <chamarra> eller <campera>. Alle er riktig spansk. Man lærer de ordene man vokser opp med, og kjenner igjen resten når man har møtt dem noen ganger.
+
+I denne boka brukes ordene fra Spania, for det er der dere er denne uka. Når noen fra Mexico, Colombia eller Argentina tar ordet, bruker de sine egne. Legg merke til dem. De sier noe om hvem som snakker, omtrent som ordet for potetgull eller brødskalk gjør i Norge.`,
+        Tenk("Se en gang til på lista som Amina tok bilde av. Hvilke ting der kunne ha hett noe annet i et annet land?", "<Gafas> heter <lentes> eller <anteojos> mange steder, og <móvil> heter <celular>. Ett av ordene på lista er dessuten ikke det man vanligvis sier i Spania."),
+        Snakk("Beskriv klærne til en i rommet eller på et bilde, uten å se på personen mens du snakker. De andre gjetter hvem det er. <Lleva …, no lleva …>")
+      ], oppg: [
+        O(1, "Sett fargen i riktig form: a) una falda (rojo) b) unos zapatos (negro) c) unas gafas (verde) d) un abrigo (azul)", "a) <roja> b) <negros> c) <verdes> d) <azul>"),
+        O(2, "Hva sier du i butikken? a) Du ser etter en genser. b) Du vil prøve den. c) Den er for stor.", "a) <Busco un jersey.> b) <¿Me lo puedo probar?> c) <Me queda grande.>"),
+        O(4, "Skriv en melding fra Jonas til moren hans på spansk, der han forklarer hvorfor han trenger penger. Minst fem setninger.", "For eksempel: <Hola, mamá: No tengo mi maleta. Tengo la maleta de otra persona. Llevo la camiseta de Hugo, y Hugo tiene once años. Necesito ropa y un cepillo de dientes. ¿Me puedes mandar dinero? Estoy bien. Un beso.>"),
+        W(5, "Skriv en dialog i en klesbutikk der den som selger, er litt for ærlig.", "<– ¿Cómo me queda el abrigo? – ¿Quiere la verdad? – Sí, claro. – Parece una alfombra. – ¿Y el azul? – El azul es mejor. Parece una alfombra nueva. – ¿Cuánto cuesta? – Noventa euros. – Es caro para una alfombra. – Por eso le digo la verdad: el bonito está en la tienda de enfrente.>")
+      ] },
+      { navn: "Tall og penger", ferd: ["es9-pris"], km: "KM12609 KM12610", inn: [
+        `Jonas betaler 47,50 for ei bukse, to T-skjorter og en pakke sokker. Han forstod tallet først tredje gang, og da hadde ekspeditrisen skrevet det på en lapp.
+
+### Fra hundre til en million`,
+        { tab: [["Tall", "Spansk", "Tall", "Spansk"], ...[[100, 600], [200, 700], [300, 800], [400, 900], [500, 1000]].map(([a, b]) => [String(a), `<${F.es.tall(a, "m")}>`, String(b), `<${F.es.tall(b, "m")}>`])], t: "Tre av dem går sine egne veier: 500, 700 og 900." },
+        `- <Cien> er akkurat hundre. Kommer det noe etter, heter det <ciento>: <ciento uno, ciento cincuenta>.
+- <Y> står bare mellom tiere og enere: <doscientos cuarenta y cinco>. Aldri rett etter hundre.
+- <Mil> bøyes ikke, og ingen sier <un mil>: <mil, dos mil, diez mil>.
+- En million er et substantiv: <un millón de habitantes, dos millones de euros>.
+
+Fra 200 til 900 bøyes hundrene etter det du teller: <doscientos euros>, men <doscientas personas>. Glemmer du det, blir du forstått likevel, men skriv det riktig.
+
+I Spania skrives desimaler med komma, som i Norge: 1,50 €. Det leses <uno con cincuenta> eller <un euro con cincuenta>.`,
+        Eks("Skriv 2027, 1852 og 583 med bokstaver.", `2027: <${F.es.tall(2027, "m")}>. Årstall leses som vanlige tall, ikke delt i to slik som på norsk.`, `1852: <${F.es.tall(1852, "m")}>. <Mil> først, så hundrene, så tier og ener med <y>.`, `583: <${F.es.tall(583, "m")}>. 500 er <quinientos>, ikke <cincocientos>.`),
+        `### Å spørre om prisen
+
+<¿Cuánto cuesta?> brukes om én ting, <¿Cuánto cuestan?> om flere. <Costar> er et støvelverb. I kassa sier man <¿Cuánto es?>, hva blir det til sammen?`,
+        Sam([["Jonas", "¿Cuánto cuestan estos calcetines?"], ["Dependienta", "Tres con cincuenta el paquete."], ["Jonas", "Vale, me los llevo. ¿Puedo pagar con tarjeta?"], ["Dependienta", "Claro. Son cuarenta y siete con cincuenta."], ["Jonas", "¿Puede repetir, por favor?"]], ["Hva koster disse sokkene?", "Tre og femti for pakken.", "Greit, jeg tar dem. Kan jeg betale med kort?", "Selvfølgelig. Det blir førtisju og femti.", "Kan De gjenta det, er De snill?"], "<Me los llevo> = jeg tar dem. Et fast uttrykk, akkurat som <me la puedo probar>."),
+        { f: lapp("TIQUE", [["pantalones", "24,00"], ["camiseta blanca", "10,00"], ["camiseta gris", "10,00"], ["calcetines (3)", "3,50"], ["TOTAL", "47,50 €"]], { b: 380 }), t: "Kvitteringen. Bruk den til oppgavene." },
+        Feil("Mange tror at <sesenta> og <setenta> er så ulike at man alltid hører forskjell.", "Det er bare s mot t inni ordet som skiller 60 og 70. Gjenta tallet når det er viktig, eller si sifrene hver for seg: <siete, cero>. Det har spart mange for mye bry."),
+        `### Telefonnumre
+
+Spanske telefonnumre har ni sifre. Folk sier dem på ulike måter, ofte først tre og så to og to: <seis, uno, dos – treinta y cuatro – …> Det er altså vanlige tall, ikke siffer for siffer. Skriver du ned et nummer, så les det opp igjen etterpå.`,
+        Les("Cuaderno azul, página 2", "Martes. Skrevet av Jonas.", `<Hoy no encontramos a la persona de la maleta. Encontramos unos pantalones. Cuestan veinticuatro euros y son azul oscuro.>
+
+<Lo que sabemos: nadie busca una maleta azul. Eso es muy raro. Si pierdo mi maleta, voy a la estación y pregunto. Yo pierdo mi maleta y voy a la estación y pregunto. ¿Por qué esta persona no pregunta?>
+
+<Lucía dice que hoy la persona está en Cádiz, según la lista. Cádiz está a una hora y media en tren. Pero la maleta está aquí.>
+
+<Amina mira la lista de ciudades otra vez. Dice que hay algo raro en el orden. Barcelona, Cádiz, Cuenca, Huesca, León, Málaga, Segovia. Yo no veo nada. Son ciudades.>`, "<lo que sabemos> = det vi vet · <nadie> = ingen · <si> = hvis · <según> = ifølge · <algo> = noe · <el orden> = rekkefølgen"),
+        { f: F.kart("europa", { utsnitt: [35.6, -10, 44, 4], punkt: [["Barcelona", 41.39, 2.17, "rod", "v"], ["Cádiz", 36.53, -6.29, "rod", "v"], ["Cuenca", 40.07, -2.14, "rod", "h"], ["Huesca", 42.14, -.41, "rod", "o"], ["León", 42.6, -5.57, "rod", "v"], ["Málaga", 36.72, -4.42, "rod", "h"], ["Segovia", 40.95, -4.12, "rod", "v"], ["Sevilla", 37.39, -5.99, "bla", "h"]], linje: [{ p: [[41.39, 2.17], [36.53, -6.29], [40.07, -2.14], [42.14, -.41], [42.6, -5.57], [36.72, -4.42], [40.95, -4.12]], farge: "rod", stiplet: true }], navn: false }), t: "Reisen etter lista, i den rekkefølgen den står. Lucía tegnet den. Så så hun lenge på den." },
+        Tenk("Amina sier at det er noe rart med rekkefølgen. Ville du ha reist slik? Finn minst to ting som er merkelige med lista og kartet.", "Ingen ville ha reist så mye fram og tilbake. En som skulle innom alle, ville tatt Cádiz og Málaga etter hverandre, og León og Segovia. Se også på hva som skjer med den første bokstaven i navnene nedover."),
+        { navn: "Test deg selv", gjor: `- Si hvor du skal nå, og hvor du er: <Voy a …, estoy en …>
+- <Hay> eller <está>? Lag én setning med hvert om rommet du er i.
+- Forklar veien fra døra di til nærmeste busstopp.
+- Kjøp en tur-returbillett. Hva sier du?
+- Les høyt: 145, 700, 1500, 2027.` }
+      ], oppg: [
+        O(1, "Skriv med siffer: a) <ciento doce> b) <quinientos cuarenta> c) <mil novecientos> d) <tres mil setecientos>", "a) 112 b) 540 c) 1900 d) 3700"),
+        O(2, "Svar etter kvitteringen i hele setninger: a) <¿Cuánto cuestan los pantalones?> b) <¿Cuánto cuestan las dos camisetas?> c) <¿Qué cuesta menos de cinco euros?>", "a) <Cuestan veinticuatro euros.> b) <Cuestan veinte euros.> c) <Los calcetines cuestan menos de cinco euros. Cuestan tres con cincuenta.>"),
+        O(3, "Skriv med bokstaver: a) 250 euros b) 300 personas c) 1 000 000 habitantes", "a) <doscientos cincuenta euros> b) <trescientas personas> c) <un millón de habitantes>"),
+        O(4, "Jonas leser opp et pristilbud: «sesenta y seis». Ekspeditrisen skriver 76. Hva har skjedd, og hva skulle en av dem ha gjort?", "Hun har hørt <setenta> i stedet for <sesenta>. En av dem skulle ha gjentatt tallet på en annen måte, for eksempel <seis, seis>, eller vist det skriftlig."),
+        W(5, "Du har 100 euro og skal kle opp en som har mistet alt. Skriv handlelista med priser i bokstaver, og forklar valgene dine på spansk.", "<Necesita unos pantalones, dos camisetas y un jersey, porque por la noche hace frío. Los pantalones cuestan veinticuatro euros, las camisetas veinte y el jersey treinta. Son setenta y cuatro euros. Con el resto compramos calcetines y un cepillo de dientes. No compramos zapatos, porque ya tiene unos.>")
+      ] }
+    ],
+    sam: ["<Voy al mercado, pero estoy en la plaza.> Jeg vet når det skal være <a>, og når det skal være <en>.", "<Hay una farmacia. La farmacia está al lado del cine.> Jeg vet hvorfor verbet skifter.", "<Perdone, ¿cómo se va al puente?> Jeg kan spørre, og jeg kan følge svaret på et kart.", "<Ida y vuelta, por favor.> Jeg kan kjøpe billett og lese en avgangstavle.", "<¿Me lo puedo probar? ¿Cuánto cuesta?> Jeg kan handle klær og forstå prisen."]
+  }]);
+}];

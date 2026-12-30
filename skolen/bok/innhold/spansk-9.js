@@ -1,0 +1,102 @@
+/* Spansk 9: «Siete días en Sevilla». Skrevet etter bok/OPPSKRIFT.md. Hvert kapittel ligger i sin egen fil (b, c, d …).
+   ============================================================
+   TRÅDEN (ikke røp den i ordliste, kapittelnavn, figurer eller oppgaver før 8C)
+   Uke 8 i 2027, vinterferie i Oslo: mandag 22. til søndag 28. februar. Sola står opp litt over åtte og går ned litt etter sju i Sevilla.
+   Ma 22  Jonas bytter ved et uhell koffert på toget Madrid–Sevilla (framme 16.40). I kofferten ligger ei liste:
+          lu 22 Barcelona 17.30 · ma 23 Cádiz · mi 24 Cuenca · ju 25 Huesca · vi 26 León · sá 27 Málaga · do 28 Segovia (alle de andre 11.00), tolv fargeblyanter, en pute, en solhatt.
+   Ti 23  Hittegodskontoret: «maleta azul» finnes ikke på lista over savnede ting, men der står «valija celeste, chica». Jonas må kjøpe klær.
+   On 24  Baren (oppdiktet): ei dame er der hver dag klokka ti, ber om to glass vann og drikker ett, tar med seg avisa uten å lese den, har med seg en liten koffert og «må i el banco».
+          Jonas er hes og sier setenta. Kelneren skriver 60.
+   To 25  Regn hele dagen. Baren er stengt på torsdager. Thiago kjenner igjen ordet campera på pakkelista: hun er fra Argentina eller Uruguay.
+   Fr 26  Desayuno andaluz på skolen. Servitøren: damen ringer og ringer, og en mann svarer på et språk hun ikke skjønner. «Hoy me toca Huesca.»
+   Lø 27  Kampen til Lucía. El banco på en lørdag? Banken er stengt. De skjønner det om kvelden: Plaza de España, én benk for hver provins, i alfabetisk rekkefølge.
+   Sø 28  Benken til Segovia er tom, for regnet flyttet alt én dag. Elvira Sosa (68, Buenos Aires) sitter ved Málaga, på kofferten til Jonas. Hun maler benkene til seks venninner med besteforeldre fra provinsene, og én til seg selv (Segovia).
+          Hjem med toget 18.10, etter middag hos mormoren til Lucía.
+   Ekte: Plaza de España (48 benker, 1929), toget Madrid–Sevilla (2 t 40 min), været i snitt, Patio Andaluz i Buenos Aires (1929), 28. februar. Oppdiktet: alle folk, baren, butikkene, skolen, hittegodslista og været den uka.
+   ============================================================ */
+{
+const GLOS = {
+  dagen: "despertarse=å våkne; levantarse=å stå opp; ducharse=å dusje; lavarse=å vaske seg; peinarse=å gre seg; vestirse=å kle på seg; desayunar=å spise frokost; salir de casa=å gå hjemmefra; llegar=å komme fram; volver a casa=å komme hjem igjen; hacer los deberes=å gjøre lekser; descansar=å hvile; merendar=å spise et mellommåltid; cenar=å spise middag om kvelden; acostarse=å legge seg; dormir=å sove; quedarse en casa=å bli hjemme; la mañana=morgen; la tarde=ettermiddag; la noche=kveld, natt; el despertador=vekkerklokke; el instituto=ungdomsskole; temprano=tidlig; tarde=sent; siempre=alltid; nunca=aldri; a veces=av og til; todos los días=hver dag; el fin de semana=helg; primero=først; después=etterpå; antes de=før; el sueño=søvn; la rutina=rutine",
+  hus: "la casa=hus; el piso=leilighet; la habitación=rom; la cocina=kjøkken; el salón=stue; el dormitorio=soverom; el baño=bad; el pasillo=gang; la escalera=trapp; el jardín=hage; el garaje=garasje; el balcón=balkong; el tejado=tak (utvendig); la puerta=dør; la ventana=vindu; la pared=vegg; el suelo=gulv; la cama=seng; el armario=skap; el escritorio=skrivebord; la mesa=bord; la silla=stol; el sofá=sofa; el sillón=lenestol; la lámpara=lampe; la estantería=hylle; la alfombra=teppe (på gulvet); el espejo=speil; la nevera=kjøleskap; el horno=stekeovn; la ducha=dusj; el vecino=nabo; la llave=nøkkel; cómodo=behagelig; limpio=ren; sucio=skitten",
+  hjelpe: "ayudar en casa=å hjelpe til hjemme; limpiar=å vaske; ordenar=å rydde; fregar los platos=å vaske opp; poner la mesa=å dekke bordet; quitar la mesa=å rydde av bordet; hacer la cama=å re opp senga; hacer la compra=å handle mat; cocinar=å lage mat; sacar la basura=å gå ut med søppelet; pasear al perro=å gå tur med hunden; planchar=å stryke (klær); barrer=å feie; pasar la aspiradora=å støvsuge; cuidar=å passe; regar las plantas=å vanne plantene; poner la lavadora=å sette på en vaskemaskin; las tareas de casa=husarbeid; la basura=søppel; la lavadora=vaskemaskin (til klær); el lavavajillas=oppvaskmaskin; el desorden=rot; lleno=full; vacío=tom; el turno=tur (når det er ens tur); tener que=å måtte; hay que=man må; necesitar=å trenge; la paga=ukepenger; justo=rettferdig",
+  by: "la ciudad=by; el pueblo=landsby; el barrio=bydel; la calle=gate; la plaza=torg; el edificio=bygning; la estación=stasjon; la parada de autobús=busstopp; la iglesia=kirke; la farmacia=apotek; el supermercado=supermarked; la tienda=butikk; el mercado=marked; la panadería=bakeri; la librería=bokhandel; la biblioteca=bibliotek; el museo=museum; el parque=park; el hospital=sykehus; el banco=bank, benk; el cine=kino; la cafetería=kafé; el ayuntamiento=rådhus; la piscina=svømmebasseng; el polideportivo=idrettshall; el puente=bro; el río=elv; el centro comercial=kjøpesenter; el semáforo=trafikklys; el centro=sentrum; abierto=åpen; cerrado=stengt; tranquilo=rolig; ruidoso=bråkete; antiguo=gammel (om bygninger og ting); cerca de=i nærheten av; lejos de=langt fra",
+  transport: "el coche=bil; el autobús=buss; la bicicleta=sykkel; la moto=motorsykkel; el tren=tog; el avión=fly; el barco=båt; el metro=T-bane; el tranvía=trikk; el taxi=drosje; el patinete eléctrico=elsparkesykkel; a pie=til fots; el billete=billett (til buss, tog og fly); ida y vuelta=tur-retur; el andén=perrong; la salida=avgang; la llegada=ankomst; el horario=rutetabell; el aeropuerto=flyplass; el conductor=sjåfør; el pasajero=passasjer; el asiento=sete; la maleta=koffert; el tráfico=trafikk; el atasco=trafikkork; coger=å ta (buss, tog); subir=å gå på (buss, tog); bajar=å gå av (buss, tog); conducir=å kjøre (bil); esperar=å vente; viajar=å reise; rápido=rask; lento=treg; caro=dyr; barato=billig; próximo=neste",
+  klaer: "la ropa=klær; la camiseta=T-skjorte; los pantalones=bukse; los vaqueros=olabukse; la falda=skjørt; el vestido=kjole; los zapatos=sko; las zapatillas=joggesko; la chaqueta=jakke; el jersey=genser; la sudadera=hettegenser; la gorra=caps; los calcetines=sokker; la bufanda=skjerf; el abrigo=frakk; los guantes=hansker; la camisa=skjorte; el bañador=badetøy; las gafas=briller; la talla=størrelse; el probador=prøverom; la caja=kasse; las rebajas=salg (nedsatte priser); el dependiente=butikkmedarbeider (han); llevar=å ha på seg, å ta med; ponerse=å ta på seg; quitarse=å ta av seg; probarse=å prøve på seg; cambiar=å bytte; grande=stor; estrecho=trang; corto=kort; largo=lang; de rayas=stripete; de algodón=av bomull",
+  restaurant: "el restaurante=restaurant; la carta=meny; el menú del día=dagens meny (flere retter til fast pris); el camarero=kelner; el primer plato=forrett (første rett); el segundo plato=hovedrett (andre rett); el postre=dessert; la bebida=drikke; la cuenta=regning; la propina=driks; la reserva=reservasjon; el cliente=gjest; el tenedor=gaffel; el cuchillo=kniv; la cuchara=skje; la servilleta=serviett; el vaso=glass; la botella=flaske; la sopa=suppe; la ensalada=salat; la carne=kjøtt; el pescado=fisk (som mat); el pollo=kylling; el arroz=ris; las patatas fritas=pommes frites; el marisco=sjømat; pedir=å bestille; traer=å komme med; recomendar=å anbefale; probar=å smake på; picante=sterk (krydret); salado=salt (for eksempel om suppe); dulce=søt; rico=god (om mat); frío=kald; caliente=varm (for eksempel om mat); vegetariano=vegetarisk; la mesa=bord",
+  kropp: "la cabeza=hode; la espalda=rygg; el brazo=arm; la mano=hånd; el dedo=finger; la pierna=bein (hele beinet); la rodilla=kne; el pie=fot; el estómago=mage; el cuello=nakke; la garganta=hals (inni); el hombro=skulder; el ojo=øye; la oreja=øre (utenpå); el oído=øre (inni); la nariz=nese; la boca=munn; el diente=tann; el pelo=hår; la fiebre=feber; la tos=hoste; el resfriado=forkjølelse; la gripe=influensa; el dolor=smerte; el médico=lege; la enfermera=sykepleier (kvinne); la pastilla=tablett; el jarabe=hostesaft; la receta=resept; la cita=time (for eksempel hos legen); enfermo=syk; sano=frisk; cansado=sliten; mareado=svimmel; descansar=å hvile; sentirse=å føle seg",
+  vaer: "el tiempo=vær, tid; el sol=sol; la lluvia=regn; la nieve=snø; el viento=vind; la nube=sky; la tormenta=tordenvær; la niebla=tåke; el hielo=is (frosset vann); el arcoíris=regnbue; el cielo=himmel; el grado=grad; la temperatura=temperatur; el paraguas=paraply; la primavera=vår; el verano=sommer; el otoño=høst; el invierno=vinter; hace calor=det er varmt; hace frío=det er kaldt; hace buen tiempo=det er fint vær; hace mal tiempo=det er dårlig vær; llueve=det regner; nieva=det snør; está nublado=det er overskyet; seco=tørr; húmedo=fuktig; el clima=klima; la montaña=fjell; la playa=strand; el pronóstico=værmelding; mañana=i morgen; fuerte=sterk",
+  planer: "quedar=å avtale å møtes; salir=å gå ut; ir al cine=å gå på kino; ir de compras=å shoppe; dar un paseo=å gå en tur; la fiesta=fest; el concierto=konsert; el partido=kamp; la película=film; la entrada=billett (til kino, konsert, kamp); la cita=avtale; el cumpleaños=bursdag; el regalo=gave; las vacaciones=ferie; el entrenamiento=trening; libre=ledig; ocupado=opptatt; invitar=å invitere; poder=å kunne; querer=å ville; venir=å komme; claro=selvfølgelig; vale=greit; qué pena=så synd; lo siento=jeg beklager; quizás=kanskje; mejor=bedre; juntos=sammen; conmigo=med meg; contigo=med deg; esta tarde=i ettermiddag; esta noche=i kveld; pasado mañana=i overmorgen; la próxima semana=neste uke; en punto=presis; llegar tarde=å komme for sent",
+  latin: "el país=land; la montaña=fjell; la isla=øy; el volcán=vulkan; el desierto=ørken; la selva=jungel; el río=elv; el lago=innsjø; la costa=kyst; el mar=hav; el bosque=skog; la catarata=foss; el glaciar=isbre; el hielo=is; la frontera=grense; el terremoto=jordskjelv; el puente=bro; la llanura=slette; la sal=salt; la altura=høyde; el habitante=innbygger; la tortuga=skilpadde; la llama=lama; el cóndor=kondor; el norte=nord; el sur=sør; el este=øst; el oeste=vest",
+  mexico: "el pueblo=landsby; la pirámide=pyramide; el templo=tempel; la bandera=flagg; el águila=ørn; la serpiente=slange; el cactus=kaktus; la vela=stearinlys; el altar=alter; la calavera=hodeskalle; el azúcar=sukker; la flor=blomst; el cementerio=kirkegård; los muertos=de døde; el antepasado=forfader; el mercado=marked; el maíz=mais; el pan=brød; el globo=ballong; los dulces=godteri; el palo=kjepp; romper=slå i stykker; recordar=huske; la bisabuela=oldemor; la independencia=uavhengighet; el idioma=språk; gritar=rope; la mariposa=sommerfugl",
+  musikk: "la música=musikk; la canción=sang; el baile=dans; bailar=danse; cantar=synge; tocar=spille (et instrument); el ritmo=rytme; la guitarra=gitar; el tambor=tromme; la trompeta=trompet; la flauta=fløyte; el violín=fiolin; el acordeón=trekkspill; las maracas=maracas; las palmas=klapping (med hendene); la voz=stemme; el cantante=sanger; el bailarín=danser; la pareja=par; el paso=skritt; el concierto=konsert; el escenario=scene; el grupo=gruppe; la letra=sangtekst; el vestido=kjole; los zapatos=sko; ensayar=øve; el instrumento=instrument",
+  mat: "la comida=mat; el plato=rett; la receta=oppskrift; el arroz=ris; el maíz=mais; los frijoles=bønner; el aguacate=avokado; el tomate=tomat; la patata=potet; el chile=chili; el limón=sitron; el pescado=fisk (til mat); el marisco=skalldyr; el jamón=skinke; el aceite de oliva=olivenolje; la aceituna=oliven; la cebolla=løk; el ajo=hvitløk; picante=sterk (om mat); dulce=søt; salado=salt (om mat); crudo=rå; probar=smake; compartir=dele; cocinar=lage mat; la merienda=mellommåltid om ettermiddagen; la uva=drue; la harina=mel"
+};
+const V = {};
+const verktoy = () => {
+  if (V.klar) return V;
+  // <spansk> blir {es:spansk}, og i kursiv når det står inne i en norsk linje. Navn i fet skrift først på linja (hvem som snakker) teller ikke som norsk
+  const eLinje = l => l.split(/(?=(?:^|\s)[a-h]\) )/).map(d => { const norsk = /[a-zæøå]{2}/i.test(d.replace(/<[^<>]+>|For eksempel:/g, "").replace(/^\s*\*\*[^*]+\*\*(?: \([^)]+\))?:?/, "").replace(/^\s*(?:[a-h]\)|- |\d+\. )/, "")); return d.replace(/<([^<>]+)>/g, (m, t, i) => { const fet = (d.slice(0, i).match(/\*\*/g) || []).length % 2, sitat = /[«“]$/.test(d.slice(0, i)); return norsk && !fet && !sitat ? `*{es:${t}}*` : `{es:${t}}`; }); }).join("");
+  const e = s => String(s).split("\n").map(eLinje).join("\n");
+  const ut = x => typeof x === "string" ? e(x) : Array.isArray(x) ? x.map(ut) : x && typeof x === "object" ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, /^(f|samf|ferd|km)$/.test(k) ? v : k === "rad" ? v.map(q => ({ ...q, t: e(q.t || "") })) : ut(v)])) : x;
+  const TX = s => T(e(s));
+  // Gloser i to spalter
+  const gloser = (navn, t) => { const l = GLOS[navn].split("; ").map(x => x.split("=")), h = Math.ceil(l.length / 2), c = q => q ? `<td>${TX(`<${q[0]}>`)}</td><td>${q[1]}</td>` : "<td></td><td></td>"; return { f: `<table class="b-tab"><tr><th>Spansk</th><th>Norsk</th><th>Spansk</th><th>Norsk</th></tr>${l.slice(0, h).map((q, i) => `<tr>${c(q)}${c(l[h + i])}</tr>`).join("")}</table>`, t: t || "Gloser. Lær substantivene med artikkelen." }; };
+  const skjema = (v, tid) => F.es.skjema(v, tid || "presente");
+  // Bøyningen av to eller tre verb ved siden av hverandre, regnet ut
+  const boy = (vl, t) => ({ tab: [["", ...vl.map(v => `<${v}>`)], ...["yo", "tú", "él, ella", "nosotros", "vosotros", "ellos, ellas"].map((p, i) => [`<${p}>`, ...vl.map(v => `<${F.es.verb(v, i, "presente")}>`)])], t });
+  const D = (l, nb, o = {}) => F.esDialog(l, { ...(nb ? { nb } : {}), ...o });
+  const Sam = (l, nb, t) => ({ f: D(l, nb), t: t || "" });
+  // En lapp med tekst: lister, skilt og kvitteringer. l: [[venstre, høyre], …] eller tekst
+  const P = { ink: "var(--ink)", linje: "var(--linje, #b9c2c6)" };
+  const lapp = (tittel, l, { b = 420, alt, farge = "#fffdf4", s = 21 } = {}) => { const h = 74 + l.length * 36 + 18, q = t => String(t).replace(/&/g, "&amp;"); return F.svg(b, h, `<rect x="4" y="4" width="${b - 8}" height="${h - 8}" rx="8" fill="${farge}" stroke="#8a7f66" stroke-width="2"/><text x="24" y="42" font-size="23" font-weight="800" fill="#2b2620">${q(tittel)}</text><path d="M24 56H${b - 24}" stroke="#8a7f66" stroke-width="2"/>` + l.map((x, i) => { const [a, c] = [].concat(x), y = 90 + i * 36; return `<text x="24" y="${y}" font-size="${s}" fill="#2b2620">${q(a)}</text>` + (c ? `<text x="${b - 24}" y="${y}" font-size="${s}" text-anchor="end" fill="#2b2620">${q(c)}</text>` : ""); }).join(""), { alt: alt || tittel + ": " + l.map(x => [].concat(x).join(" ")).join(", "), maks: b }); };
+  const LISTA = [["lu 22", "Barcelona 17:30"], ["ma 23", "Cádiz 11:00"], ["mi 24", "Cuenca 11:00"], ["ju 25", "Huesca 11:00"], ["vi 26", "León 11:00"], ["sá 27", "Málaga 11:00"], ["do 28", "Segovia 11:00"]];
+  const lista = () => lapp("Febrero 2027", LISTA, { b: 340, alt: "Lista fra kofferten: mandag 22 Barcelona 17.30, tirsdag 23 Cádiz, onsdag 24 Cuenca, torsdag 25 Huesca, fredag 26 León, lørdag 27 Málaga, søndag 28 Segovia, alle de seks siste klokka 11" });
+  const O = (grad, sp, svar, x = {}) => ({ grad, sp, svar, ...x });
+  const W = (grad, sp, eks, x = {}) => ({ grad, sp, svar: "For eksempel: " + eks, ...x });
+  const Les = (les, av, tekst, hjelp, x = {}) => ({ les, av, tekst: tekst.trim() + (hjelp ? "\n\n**Ordhjelp:** " + hjelp : ""), ...x });
+  const Feil = (feil, rett) => ({ feil, rett }), Regel = (navn, regel, x = {}) => ({ navn, regel, ...x }), Tenk = (tenk, svar, x = {}) => ({ tenk, svar, ...x }), Snakk = (snakk, x = {}) => ({ snakk, ...x }), Visste = visste => ({ visste });
+  const Eks = (eks, ...los) => ({ eks, los });
+  const B = (id, o = {}, t = "") => ({ f: F.bilde(id, { anim: false, ...o }), t });
+  return Object.assign(V, { klar: 1, e, ut, TX, gloser, skjema, boy, D, Sam, lapp, lista, O, W, Les, Feil, Regel, Tenk, Snakk, Visste, Eks, B });
+};
+/* ---------- Ordlista ---------- */
+const ORD = Object.fromEntries(`adjektiv = ord som beskriver noe: <alto>, <azul>. Retter seg etter ordet det hører til
+aksent = streken over en vokal (á, é, í, ó, ú). Den viser hvor trykket ligger
+artikkel = <el, la, los, las> (bestemt) og <un, una, unos, unas> (ubestemt)
+azulejo = <el azulejo>: malt og glasert keramikkflis
+bestemt = når det er klart hvilken ting det gjelder: <el tren>
+bindeord = ord som kobler setninger: <y>, <pero>, <porque>, <por eso>
+bøyning = at et ord får ulike former etter person, kjønn eller tall
+eiendomsord = <mi>, <tu>, <su>, <nuestro>, <vuestro>
+endelse = det siste stykket av ordet, som sier hvem eller hvor mange
+falsk venn = ord som likner et norsk eller engelsk ord, men betyr noe annet
+flertall = mer enn én. Får <-s> etter vokal og <-es> etter konsonant
+framtid = <ir a> + infinitiv: <voy a comer>
+gerundio = formen på <-ando> eller <-iendo>, som brukes om det som skjer nå
+hankjønn = ord med <el> og <un>
+hunkjønn = ord med <la> og <una>
+infinitiv = grunnformen av verbet, som ender på <-ar>, <-er> eller <-ir>
+konsonant = alle bokstavene som ikke er vokaler
+náhuatl = språket til aztekerne, som fortsatt snakkes i Mexico
+personord = <yo>, <tú>, <él>, <ella>, <nosotros>, <vosotros>, <ellos>
+presens = nåtid: det som skjer nå, eller pleier å skje
+refleksivt verb = verb med <me, te, se, nos, os, se>: <me levanto>
+rutetabell = <el horario>: oversikt over når noe går
+stamme = det som er igjen av verbet når endelsen er borte: <habl-> i <hablar>
+stavelse = en del av et ord med én vokallyd: <ca-sa> har to
+støvelverb = verb som skifter vokal i alle former unntatt <nosotros> og <vosotros>
+substantiv = navn på ting, folk og steder. Har alltid kjønn på spansk
+superlativ = den høyeste graden: <la más alta de la clase>
+tapas = <las tapas>: små retter som deles
+trykk = stavelsen som sies sterkest
+urfolk = de som bodde i landet før koloniseringen, og etterkommerne deres
+usted = høflig «du», brukes med samme verbform som <él> og <ella>
+vokal = a, e, i, o og u
+vosotros = «dere» til venner i Spania. I Latin-Amerika sier man <ustedes>`.split("\n").map(l => { const i = l.indexOf(" = "); return [l.slice(0, i), l.slice(i + 3).replace(/<([^<>]+)>/g, "{es:$1}")]; }));
+bok("spansk-9", {
+  navn: "Spansk 9", under: "Siete días en Sevilla", fag: ["spansk"], trinn: 9, sett: ["spansk-10"], tegn: ["spansk", "esbilder", "musikkliv"],
+  om: "Mandag 22. februar 2027, tjue på fem om ettermiddagen. Toget fra Madrid ruller inn på stasjonen i Sevilla, og Jonas løfter ned en liten, blå koffert. Den er ikke hans.\n\nI kofferten ligger en pute, en solhatt, et etui med fargeblyanter og ei liste med sju byer på sju dager. Den som eier den, skal etter lista være i Barcelona om femti minutter. Det er tusen kilometer dit.\n\nJonas og Amina har ei uke hos klassen til Lucía. De skal finne veien, bestille mat, kjøpe klær, få noe for halsen og forstå hva folk sier. Og før toget går hjem søndag kveld, må de finne et menneske de ikke vet navnet på.\n\nSpansk 9 begynner med alt det viktigste fra 8. trinn, så boka kan brukes alene. Den har gloser, dialoger, lesetekster, all grammatikken med tabeller og eksempler, og fasit til alt.",
+  bruk: "**Fortellingen.** Kapittel 2 til 8 følger ei uke i Sevilla, én dag i hvert kapittel. Hver dag begynner med en tekst på norsk og slutter med ei side fra *Cuaderno azul*, notatboka de skriver i sammen. Den er på spansk. Alt du trenger for å finne ut hvem som eier kofferten, står i boka før svaret kommer.\n\n**Hva er funnet på?** Alle personene er oppdiktet, og det er skolen, baren, butikkene, hittegodskontoret slik det er her, og været den uka også. Stedene i byen er ekte: Santa Justa, Triana, Giralda, Parque de María Luisa og flere. Datoene stemmer med kalenderen for 2027, og tall som endrer seg, har årstall.\n\n**Gloser og ordhjelp.** Hvert tema har ei liste med ord. Under tekstene står ordene du neppe kan. Les hele teksten før du ser på dem.\n\n**Uttale.** Regler for uttalen står i 1A, og ved ord som er vrine. Hvordan det høres ut, må du høre: I øvingene på Skolen kan alle glosene og setningene leses opp på spansk.\n\n**Snakk.** Oppgavene som er merket slik, må sies høyt. Bruk opptakeren på mobilen, hør på deg selv og ta det en gang til. Er du alene, spiller du begge rollene.\n\n**Fasiten.** Der flere svar er riktige, står de vanligste. Oppgaver der du skriver fritt, har et eksempel. Ditt svar kan være helt annerledes og like bra. Glemte du bare en aksent, har du forstått oppgaven, men skriv ordet en gang til med aksenten på plass.",
+  ord: ORD, verktoy
+}, () => []);
+}
