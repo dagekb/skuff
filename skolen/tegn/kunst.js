@@ -800,6 +800,8 @@ kh-film{display:block;text-align:center}.kh-film-ruter{display:grid;grid-templat
 .kh-hjelp{text-align:center;margin:8px 0;min-height:1.4em}
 @media print{.kh-rad,.kh-verk{display:none!important}.kh-film-ruter.paa{display:grid;grid-template-columns:repeat(4,1fr);max-width:640px}.kh-film-ruter.paa .kh-film-r{display:block}.kh-red .kh-ord{min-height:32px}.kh-blokk.valgt>.kh-ord{outline:0}
 .bok .kh-kode{font-size:14px;line-height:1.2;gap:3px}.bok .kh-ord{min-height:24px;padding:2px 10px}.bok .kh-inni{border-left-width:10px;border-bottom-width:7px;padding:4px 0 4px 6px;gap:3px}}`;
+// Rammen ligger helt i kanten av disse tegningene. Uten «utsnitt» blir halve streken liggende igjen nederst på siden før i lærebøkene
+["infografikk", "kodebilde"].forEach(n => { const f = F[n]; F[n] = (...a) => f(...a).replace(/class="fig fbilde/g, 'class="fig utsnitt fbilde'); });
 // Lærebøkene settes som PDF uten nettleserens skript, så bok/lag-pdf.js og bok/se-over.js legger inn F.stilark selv
 F.stilark = (F.stilark || "") + KHSTIL; if (nett && !document.getElementById("kh-stil")) { const s = document.createElement("style"); s.id = "kh-stil"; s.textContent = KHSTIL; document.head.append(s); }
 const Kn = (t, f, kl = "", navn) => { const b = El("button", "kh-k " + kl, t); if (navn) b.setAttribute("aria-label", navn); b.onclick = f; return b; }, Rad = (...l) => { const d = El("div", "kh-rad"); d.append(...l); return d; }, trykt = (b, v) => b.setAttribute("aria-pressed", !!v);
