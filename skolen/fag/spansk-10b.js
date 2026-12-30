@@ -135,8 +135,8 @@ const PAR = (l, q, norsk = "b", hint) => {   // q: { par, a, b }. «a» spør et
 /* ---------- Grupper ----------  «navn | ting ; ting ; ting || forklaring». Sorter, og «hvilke hører til …». nb: tingene er norske */
 const gruppebank = tekst => L(tekst).map(x => { const [p, h = ""] = del(x, "||"), [navn, l] = del(p); return { navn, o: l.split(" ; ").map(y => y.trim()), h }; });
 const GR = (g, q, hint, nb) => { const M = s => nb ? s : `<${s}>`, S = nb ? {} : ES; return {   // q: { sorter, hvilke }, «hvilke» med # der navnet skal stå
-  sorter: (k = 2, m = 3) => (r, n) => { const v = r.trekk(g, Math.min(k, g.length)), t = r.bland(v.flatMap((x, i) => r.trekk(vindu(x.o, n, 6), m).map(w => [w, i]))); return SO(q.sorter, v.map(x => x.navn), t, v.map((x, i) => ({ t: `**${x.navn}:** ${M(t.filter(z => z[1] === i).map(z => z[0]).join(", "))}. ${x.h}` })), { ...S, hint: hint || HINT.C }); },
-  hvilke: (r, n) => { const x = r.av(g), a = r.trekk(vindu(x.o, n, 6), r.hel(2, 3)), b = r.trekk(g.filter(y => y !== x).flatMap(y => vindu(y.o, n, 6)).filter(y => !x.o.includes(y)), 5 - a.length); return FV(q.hvilke.replace("#", x.navn), a, b, [{ t: `**${x.navn}:** ${M(a.join(", "))}. ${x.h}` }], { ...S, hint: hint || HINT.F }); }
+  sorter: (k = 2, m = 3) => (r, n) => { const v = r.trekk(g, Math.min(k, g.length)), t = r.bland(v.flatMap((x, i) => r.trekk(vindu(x.o, n, 6), m).map(w => [w, i]))); return SO(q.sorter, v.map(x => x.navn), t, v.map((x, i) => ({ t: `**${x.navn}:** ${M(t.filter(z => z[1] === i).map(z => z[0].replace(/\.$/, "")).join(", "))}. ${x.h}` })), { ...S, hint: hint || HINT.C }); },
+  hvilke: (r, n) => { const x = r.av(g), a = r.trekk(vindu(x.o, n, 6), r.hel(2, 3)), b = r.trekk(g.filter(y => y !== x).flatMap(y => vindu(y.o, n, 6)).filter(y => !x.o.includes(y)), 5 - a.length); return FV(q.hvilke.replace("#", x.navn), a, b, [{ t: `**${x.navn}:** ${M(a.map(y => y.replace(/\.$/, "")).join(", "))}. ${x.h}` }], { ...S, hint: hint || HINT.F }); }
 }; };
 /* ---------- Snakke og skrive fritt ---------- */
 const snakk = tekst => { const l = L(tekst).map(x => { const [q, svar, betyr, s] = del(x); if (!s) throw new Error("Snakk: " + x); return { q, svar, betyr, s: s.split(" ; ") }; }); return skjul => (r, n) => { const x = r.av(vindu(l, n)); return { type: "snakk", sp: x.q, svar: x.svar, betyr: x.betyr, sjekk: x.s, ...(skjul ? { skjul: true } : {}), ...ES, losning: `<${x.svar}> (${x.betyr})`, hint: skjul ? "Si det først med dine egne ord. Se på eksempelet etterpå." : "Hør hele setningen først, og ta så ett ledd om gangen." }; }; };
@@ -191,7 +191,7 @@ A mis primos [les|los|le] encanta el mar. | Fetterne mine elsker havet. | les |
 ¿Las entradas? [Las|Los|Les] compré ayer por internet. | Billettene? Jeg kjøpte dem på nettet i går. | las |
 [No lo|Lo no|No le] entiendo. ¿Puedes repetir la pregunta? | Jeg forstår det ikke. Kan du gjenta spørsmålet? | plass |
 El profesor [les|los|se] explicó el problema a los alumnos. | Læreren forklarte problemet for elevene. | les |
-Quiero [verlo|ver lo|verle a él lo] otra vez. | Jeg vil se den igjen. | inf |
+El vídeo es muy bueno. Quiero [verlo|ver lo|verle a él lo] otra vez. | Videoen er veldig god. Jeg vil se den igjen. | inf |
 La paella está buenísima. ¿Quieres [probarla|probarlo|la probar]? | Paellaen er kjempegod. Vil du smake på den? | inf |
 Este jersey es muy bonito. Voy a [comprarlo|comprarla|lo comprar]. | Denne genseren er veldig fin. Jeg skal kjøpe den. | inf |
 ¿La canción? ¡[Escúchala|La escucha|Escúchalo]! Es buenísima. | Sangen? Hør på den! Den er kjempebra. | imp |
@@ -395,7 +395,7 @@ No [olvides|olvidas|olvida] las llaves, Marta. | Ikke glem nøklene, Marta. | ne
 Chicos, [abrid|abres|abra] los libros por la página diez. | Gutter, åpne bøkene på side ti. | vos | abrir, vosotros
 [Sé|Ser|Eres] amable con tu hermano. | Vær grei mot broren din. | uten | ser, tú
 [Ve|Va|Vete a] al médico si te duele tanto, hermano. | Gå til legen hvis det gjør så vondt, bror. | uten | ir, tú
-No [digas|dices|di] nada a mamá. Es una sorpresa, Hugo. | Ikke si noe til mamma. Det er en overraskelse, Hugo. | nei |
+No le [digas|dices|di] nada a mamá. Es una sorpresa, Hugo. | Ikke si noe til mamma. Det er en overraskelse, Hugo. | nei |
 Perdone, [siga|sigue|sigues] todo recto y gire a la izquierda. | Unnskyld, gå rett fram og sving til venstre. | usted | seguir, usted
 No me [mires|miras|mira] así, por favor, Sara. | Ikke se på meg sånn, vær så snill, Sara. | nei |`, RIP, "Er det <tú> eller <usted>? Er det <no> foran? Se hvem som får beskjeden.").map(x => ({ ...x, nb: `<${x.k === "usted" ? "usted" : x.k === "vos" ? "vosotros" : "tú"}>: ${x.nb}` }));   // familie og venner kan også være <usted>, for eksempel i Colombia
 const IPAR = PAR(parbank(`di = decir

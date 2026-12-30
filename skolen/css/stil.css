@@ -212,6 +212,8 @@ dialog::backdrop{background:#0b0820b3}
 .fork-t{font-size:20px;line-height:1.5;min-height:3em;text-align:center;margin:6px 0 12px;overflow-wrap:anywhere}.fork-t.inn{animation:opp .3s}
 .fork-bunn{display:flex;align-items:center;gap:8px}.fork-prikker{flex:1;display:flex;flex-wrap:wrap;gap:5px;justify-content:center}.fork-prikker i{width:9px;height:9px;border-radius:50%;background:var(--svak);opacity:.35}.fork-prikker i.pa{opacity:1;background:var(--f)}
 .fork-bunn .knapp{min-width:104px}
+dialog .fork-bunn{position:sticky;bottom:-18px;margin:0 -18px -18px;padding:8px 18px 18px;background:var(--kort)}
+@media (min-width:700px){dialog .fork-fig .fig{max-height:36dvh}}
 .ftabb{overflow-x:auto}
 .ftab{border-collapse:collapse;margin:6px auto;font-weight:700}.ftab td,.ftab th{border:2px solid var(--kant);padding:6px 12px;text-align:center}.ftab th{background:color-mix(in srgb,var(--l) 42%,var(--kort))}.ftab td{background:var(--felt)}:root[data-tema="mork"] .ftab:not(.fark) th{background:color-mix(in srgb,var(--l) 28%,var(--kort))}
 @media(max-width:480px){.valg.kort.trang .valgk{font-size:17px;padding:8px}.ftab{font-size:.88em;-webkit-hyphens:auto;hyphens:auto}.ftab td,.ftab th{padding:5px 7px}}
