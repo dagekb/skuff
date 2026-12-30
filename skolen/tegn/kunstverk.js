@@ -340,7 +340,7 @@ for (const id in VERK) {
 }
 const verk = id => { const v = F.KUNST[id]; if (!v) throw new Error("Ukjent kunstverk: " + id); return v; };
 const by = v => /^CC BY/.test(v.lisens), kred = v => `Foto: ${v.foto} (${/^Public/.test(v.lisens) ? "offentlig eie" : v.lisens})${v.fotograf && v.slag === "bygg" ? `. Fotograf: ${v.fotograf}` : ""}`;
-const tittelen = v => `<i>${e(v.t)}</i>${v.k ? ", " + e(v.k) : ""}, ${e(v.ar)}`;
+const tittelen = v => `<i>${e(v.t)}</i>${v.k ? ", " + e(v.k) : ""}, <span style="white-space:nowrap">${e(v.ar)}</span>`;
 const undertekst = (v, o) => { const d = [o.tittel ? `<span style="display:block">${tittelen(v)}</span>` : "", o.kred !== false && !o.liten && (o.tittel || by(v)) ? `<small style="display:block;font-size:13px;line-height:1.3;opacity:.72">${e(kred(v))}</small>` : ""].join(""); return d && `<figcaption style="text-align:center;font-size:max(14px,.86em);line-height:1.35;margin:.35em auto 0;max-width:40em">${d}</figcaption>`; };
 const RUTER = {
   tredel: () => [1, 2].map(i => `M${100 * i / 3} 0V100M0 ${100 * i / 3}H100`).join(""), midt: () => "M50 0V100M0 50H100", diagonal: () => "M0 0L100 100M100 0L0 100"
