@@ -135,14 +135,13 @@ El baño [está|es|hay] al final del pasillo. | Badet er i enden av gangen. | st
 [Estoy|Soy|Está] de acuerdo contigo. | Jeg er enig med deg. | <Estar de acuerdo> er et fast uttrykk. | (Yo) estoy de acuerdo contigo
 Mateo [está|es|son] listo para salir. | Mateo er klar til å gå. | <Estar listo> = være klar. <Ser listo> = være smart.
 Mi prima [es|está|son] muy lista: saca buenas notas. | Kusina mi er veldig smart: hun får gode karakterer. | <Ser listo> = være smart. <Estar listo> = være klar.
-La clase [es|está|son] aburrida, y por eso los alumnos se duermen. | Timen er kjedelig, og derfor sovner elevene. | <Ser aburrido> = være kjedelig. <Estar aburrido> = kjede seg.
+[Es|Está|Eres] un libro muy aburrido. | Det er en veldig kjedelig bok. | <Ser aburrido> = være kjedelig. <Estar aburrido> = kjede seg.
 [Estoy|Soy|Está] aburrido, no tengo nada que hacer. | Jeg kjeder meg, jeg har ingenting å gjøre. (Hugo snakker) | <Estar aburrido> = kjede seg. <Ser aburrido> = være kjedelig.
 Los plátanos [están|son|está] verdes, todavía no se pueden comer. | Bananene er umodne, de kan ikke spises ennå. | <Estar verde> = være umoden. <Ser verde> = være grønn.
 ¡Qué guapa [estás|eres|es] hoy con ese vestido! | Så fin du er i dag i den kjolen! | Noe som er spesielt for i dag, sies med <estar>. <Eres guapa> = du er pen (til vanlig).
 El examen [es|está|son] en el aula tres. | Prøven er i rom tre. | arr
 Mis abuelos [están|son|es] sentados en el sofá. | Besteforeldrene mine sitter i sofaen. | Stillinger sies med <estar>: <estar sentado, estar de pie>. | =
-Bogotá [está|es|hay] a dos mil seiscientos metros de altura. | Bogotá ligger 2600 meter over havet. | sted
-Hoy [es|está|son] mi cumpleaños y [estoy] muy contento. | I dag er det bursdagen min, og jeg er veldig glad. (Jonas snakker) | tid`.replace(/\nHoy \[es.*$/, ""), SEK, "Er det hva eller hvem noe er, hvor det er, eller hvordan det er akkurat nå?");
+Bogotá [está|es|hay] a dos mil seiscientos metros de altura. | Bogotá ligger 2600 meter over havet. | sted`, SEK, "Er det hva eller hvem noe er, hvor det er, eller hvordan det er akkurat nå?");
 const serSort = SO("ser: de México ; estudiante ; alto y rubio ; las tres y cuarto ; de plástico ; mi mejor amiga ; lunes / estar: en casa ; enfermo ; comiendo ; cansados ; al lado del cine ; de pie ; de acuerdo", "Hører det sammen med <ser> eller <estar>?", "<Ser> om hvem, hva, hvorfra og klokka. <Estar> om hvor, hvordan det går akkurat nå, og foran gerundio.", 4);
 const serHvorfor = SO("Hvem eller hva (ser): Soy Jonas. ; Mi tío es cocinero. ; Es una serie mexicana. / Hvor (estar): Estamos en el tren. ; Mis llaves están en la mochila. ; La Paz está en los Andes. / Hvordan akkurat nå (estar): Estás muy pálido. ; El café está caliente. ; Los niños están contentos.", "Hvorfor brukes dette verbet?", "<Estar> har to hovedjobber: å si hvor noe er, og hvordan det er akkurat nå.");
 const serMen = parbank(`Es listo. = Han er smart.
@@ -177,7 +176,7 @@ Las llaves [están|hay|está] en la mesa. | Nøklene ligger på bordet. | flere 
 El gato está [debajo de|encima de|dentro de] la cama. | Katten er under senga. | <Debajo de> = under. <Encima de> = oppå. <Dentro de> = inni. | =
 No [hay|está|es] leche en la nevera. | Det er ikke melk i kjøleskapet. | hay | En {la nevera/el frigorífico/el refrigerador} no hay leche ; No hay leche en {el frigorífico/el refrigerador/la heladera}
 El parque está [al lado del|al lado de|al lado el] instituto. | Parken er ved siden av skolen. | de | =
-Los zapatos están [delante de|detrás de|encima de] la puerta. | Skoene står foran døra. | <Delante de> = foran. <Detrás de> = bak. | =
+Los zapatos están [delante de=enfrente de|detrás de|encima de] la puerta. | Skoene står foran døra. | <Delante de> = foran. <Detrás de> = bak. | =
 [Hay|Están|Son] muchos turistas en Barcelona. | Det er mange turister i Barcelona. | hay | En Barcelona hay muchos turistas
 La lámpara está [encima de|debajo de|detrás de] la mesa. | Lampa står på bordet. | <Encima de> = oppå. Man kan også si <en la mesa>. | La lámpara está {encima de/en/sobre} la mesa
 Mi móvil [está|hay|es] en la mochila. | Mobilen min er i sekken. | esta | Mi {móvil/celular/teléfono} está {en/dentro de} la mochila
@@ -191,14 +190,14 @@ Mi casa está [lejos del|lejos el|lejos de] centro. | Huset mitt er langt fra se
 [Hay|Está|Es] mucho tráfico hoy. | Det er mye trafikk i dag. | hay | Hoy hay mucho tráfico
 Lucía y Hugo [están|hay|son] en la cocina. | Lucía og Hugo er på kjøkkenet. | flere | =
 Enfrente de mi casa [hay|está|es] una panadería. | Rett overfor huset mitt er det et bakeri. | hay | Hay una panadería enfrente de mi casa
-La panadería [está|hay|es] enfrente de mi casa. | Bakeriet er rett overfor huset mitt. | esta | La panadería está {enfrente/frente a/en frente} de mi casa
+La panadería [está|hay|es] enfrente de mi casa. | Bakeriet er rett overfor huset mitt. | esta | La panadería está {enfrente de/frente a/en frente de} mi casa
 El cuadro está [a la izquierda de|a la derecha de|debajo de] la ventana. | Bildet henger til venstre for vinduet. | <A la izquierda de> = til venstre for. <A la derecha de> = til høyre for. | =
-¿Qué [hay|está|es] en esa caja? | Hva er det i den esken? | <¿Qué hay?> spør om hva som finnes et sted. | ¿Qué {hay/tienes} en esa caja?
-[Hay|Están|Está] que comprar pan. | Vi må kjøpe brød. (noen må gjøre det) | <Hay que> + infinitiv = man må. Her betyr <hay> ikke at noe finnes. | Hay que comprar pan
+¿Qué [hay|está|es] en esa caja? | Hva er det i den esken? | <¿Qué hay?> spør om hva som finnes et sted. | ¿Qué hay dentro de esa caja?
+[Hay|Están|Está] que comprar pan. | Det må kjøpes brød. (noen må gjøre det) | <Hay que> + infinitiv = man må. Her betyr <hay> ikke at noe finnes. | Hay que comprar pan
 Hugo se esconde [detrás de la|detrás la|detrás del] puerta. | Hugo gjemmer seg bak døra. | de | =
 En la plaza [hay|están|está] una fuente y muchos bancos. | På torget er det en fontene og mange benker. | en | Hay una fuente y muchos bancos en la plaza
 ¿[Están|Hay|Está] mis gafas aquí? | Er brillene mine her? | <Mis gafas> er noe bestemt, og det er flertall. | ¿Están aquí mis {gafas/lentes/anteojos}?
-La clase está [en el|en la|a el] segundo piso. | Klasserommet er i tredje etasje. | <Piso> er hankjønn. Første etasje på norsk er <la planta baja>, så <el segundo piso> er to trapper opp.
+La clase está [en el|en la|a el] segundo piso. | Klasserommet er i tredje etasje. | <Piso> er hankjønn. I Spania heter bakkeplanet <la planta baja>, så <el segundo piso> er to trapper opp, altså tredje etasje på norsk.
 Aquí no [hay|está|están] nadie. | Her er det ingen. | hay | No hay nadie aquí
 Colombia está [entre|en|dentro de] Panamá y Venezuela. | Colombia ligger mellom Panama og Venezuela. | <Entre … y …> = mellom … og …
 [Hay|Está|Son] una araña encima de tu cabeza. | Det er en edderkopp over hodet ditt. | hay | Encima de tu cabeza hay una araña ; Hay una araña sobre tu cabeza`, HAK, "Snakker vi om noe bestemt (el, la, mi), eller sier vi bare at det finnes?");
@@ -210,7 +209,7 @@ const posFig = k => { const g = `<path d="M10 176H310" stroke="var(--svak)" stro
 const posSet = k => k === "entre" ? "La pelota está entre las cajas." : `La pelota está ${POS[k][0]} la caja.`;
 const posVelg = (r, n) => { const k = r.av(Object.keys(POS)), ute = Object.keys(POS).filter(x => x !== k && !(k === "encima" && x === "detras") && !(k === "detras" && x === "encima")), s = posSet(k); return n < 3 ? V("Hvor er ballen?", s, r.trekk(ute, 3).map(posSet), `<${stor(POS[k][0])}> betyr ${POS[k][1]}.`, { ...ES, fig: posFig(k), hint: "<La pelota> er ballen, og <la caja> er kassen." }) : { type: "fyll", ...ES, sp: `Hvor er ballen? Skriv ${POS[k][0].split(" ").length === 1 ? "ordet" : "ordene"} som mangler, også <de> hvis det skal være med.`, fig: posFig(k), tekst: k === "entre" ? "La pelota está [entre] las cajas." : `La pelota está [${POS[k][0]}] la caja.`, godta: [{ encima: ["sobre", "encima", "en"], dentro: ["en"], izquierda: ["al lado de", "junto a", "a la izquierda"], derecha: ["al lado de", "junto a", "a la derecha"], debajo: ["bajo"], delante: ["enfrente de"] }[k] || []].map(l => l.filter(x => !/^(encima|a la izquierda|a la derecha)$/.test(x))), hint: `På norsk er ballen ${POS[k][1]} kassen.`, losning: `<${s}> <${stor(POS[k][0])}> betyr ${POS[k][1]}.` }; };
 const posHor = (r, n) => { const v = r.trekk(Object.keys(POS).filter(k => k !== "encima"), 4), k = v[0], z = r.bland(v), b = "ABCD".split(""); return V("Hør setningen. Hvor er ballen?", `Ballen er ${POS[k][1]} ${k === "entre" ? "kassene" : "kassen"}.`, v.slice(1).map(x => `Ballen er ${POS[x][1]} ${x === "entre" ? "kassene" : "kassen"}.`), `<${posSet(k)}>`, { ...hor(posSet(k)), hint: "Hør etter ordene rett etter <está>." }); };
-const hayVelg = SO("hay …: una piscina ; dos cafeterías ; mucha gente ; leche ; un problema ; algo raro / está …: la piscina ; mi hermano ; el museo de arte ; Lucía ; tu chaqueta ; la leche", "Skal det være <hay> eller <está>?", "<Hay> + noe nytt eller ubestemt (<un, una>, tall, <mucho>). <Está> + noe bestemt (<el, la, mi>, navn).", 4);
+const hayVelg = SO("hay …: una piscina ; dos cafeterías ; mucha gente ; leche ; un problema ; tres perros / está …: la piscina ; mi hermano ; el museo de arte ; Lucía ; tu chaqueta ; la leche", "Skal det være <hay> eller <está>?", "<Hay> + noe nytt eller ubestemt (<un, una>, tall, <mucho>). <Está> + noe bestemt (<el, la, mi>, navn).", 4);
 gramtema({ id: "es9-hay", kap: "Slik virker språket", navn: "Hay eller está", ikon: "hay", om: "Si at noe finnes, og hvor det er.",
   forklar: () => [
     { t: "Norsk «det er» og «er» deles i to. <Hay> sier at noe **finnes**. <Está> sier **hvor** noe bestemt er.", f: tab([["Spansk", "Norsk"], ["<Hay un banco en la plaza.>", "Det er en bank på torget."], ["<El banco está en la plaza.>", "Banken er på torget."]]) },
@@ -225,7 +224,7 @@ const EIK = { mi: "<Mi> og <tu> blir <mis> og <tus> når det er flere **ting**. 
 const EIE = bank(`[Mi|Mis|Mí] hermano tiene seis años. | Broren min er seks år. | mi | Mi hermano tiene {seis/6} años
 [Mis|Mi|Mías] padres son médicos. | Foreldrene mine er leger. | mi | Mis padres son {médicos/doctores}
 ¿Dónde está [tu|tú|tus] casa? | Hvor er huset ditt? (til en venn) | aks | =
-[Este|Esta|Esto] libro es muy bueno. | Denne boka er veldig bra. | este | Este libro {es/está} muy {bueno/bien}
+[Este|Esta|Esto] libro es muy bueno. | Denne boka er veldig bra. | este | Este libro es muy bueno ; Este libro está muy {bien/bueno}
 [Esta|Este|Estas] camiseta es nueva. | Denne T-skjorta er ny. | este | Esta {camiseta/playera/remera} es nueva
 Lucía juega con [su|sus|suyo] perro. | Lucía leker med hunden sin. | su | =
 Mateo quiere mucho a [sus|su|suyos] abuelos. | Mateo er veldig glad i besteforeldrene sine. | su | =
@@ -236,7 +235,7 @@ Mateo quiere mucho a [sus|su|suyos] abuelos. | Mateo er veldig glad i besteforel
 ¿Me das [ese|esa|eso] vaso, por favor? | Kan du gi meg det glasset der? (til en venn) | ese
 [Esa|Ese|Esas] chica es mi prima. | Den jenta der er kusina mi. | ese | Esa {chica/muchacha/niña} es mi prima
 Thiago y [su|sus|sú] madre viven en un piso. | Thiago og moren hans bor i en leilighet. | su | Thiago y su {madre/mamá} viven en un {piso/apartamento/departamento}
-Mis hermanos y [sus|su|suyos] amigos juegan al fútbol. | Brødrene mine og vennene deres spiller fotball. | <Su> og <sus> kan også bety «deres». Det følger tingen eller personene som eies, ikke hvem som eier. | =
+Mis hermanos y [sus|su|suyos] amigos juegan al fútbol. | Brødrene mine og vennene deres spiller fotball. | <Su> og <sus> kan også bety «deres». Det følger tingen eller personene det gjelder, ikke hvem de hører til. | Mis hermanos y sus amigos juegan {al fútbol/fútbol}
 [Nuestras|Nuestros|Nuestra] clases empiezan a las ocho. | Timene våre begynner klokka åtte. | nues | Nuestras clases {empiezan/comienzan} a las ocho
 ¿Cómo se llama [vuestro|vuestra|vosotros] perro? | Hva heter hunden deres? (til venner i Spania) | vues | =
 ¿Dónde están [vuestras|vuestros|vuestra] mochilas? | Hvor er sekkene deres? (til venner i Spania) | vues | =
@@ -245,21 +244,20 @@ Mis hermanos y [sus|su|suyos] amigos juegan al fútbol. | Brødrene mine og venn
 [Aquella|Aquel|Aquello] montaña es muy alta. | Det fjellet der borte er veldig høyt. | aquel | =
 Los libros son [míos|mis|mío]. | Bøkene er mine. | Når ordet står alene etter <ser>, heter det <mío, mía, míos, mías>. Her: <los libros> er hankjønn flertall. | =
 ¿Qué es [esto|este|esta]? | Hva er dette? | <Esto> og <eso> brukes når vi ikke vet hva tingen er. Foran et substantiv brukes de aldri. | =
-Camila habla con [sus|su|suyas] amigas en [español]. | Camila snakker med venninnene sine på spansk. | su
+Camila habla con [sus|su|suyas] amigas. | Camila snakker med venninnene sine. | su
 [Tus|Tu|Tuyo] calcetines están debajo de la cama. | Sokkene dine er under senga. (til en venn) | mi | Tus calcetines están {debajo de/bajo} la cama
 Prefiero esta chaqueta a [esa|ese|eso]. | Jeg liker denne jakka bedre enn den der. | <Esa> viser til <la chaqueta>, som er hunkjønn. | (Yo) prefiero esta {chaqueta/chamarra/campera} a esa
 [Estas|Estos|Esta] naranjas son de Valencia. | Disse appelsinene er fra Valencia. | este | =
-Lucía y Hugo pasean con [su|sus|suyos] perro. | Lucía og Hugo går tur med hunden sin. | De er to, men det er én hund: <su perro>. Ordet følger tingen, ikke eierne. | =
+Lucía y Hugo pasean con [su|sus|suyos] perro. | Lucía og Hugo går tur med hunden sin. | De er to, men det er én hund: <su perro>. Ordet følger tingen, ikke eierne. | Lucía y Hugo pasean (a/con) su perro
 [Aquellos|Aquellas|Aquel] edificios son muy antiguos. | De bygningene der borte er veldig gamle. | aquel | =
 Mi clase es más grande que la [tuya|tu|tuyo]. | Klassen min er større enn din. | Uten substantiv etter: <la tuya> (din), fordi <clase> er hunkjønn.
-[Nuestro|Nuestra|Nuestros] profesor es de Chile. | Læreren vår er fra Chile. | nues | {Nuestro profesor/Nuestra profesora/Nuestro maestro} es {de Chile/chileno/chilena}
+[Nuestro|Nuestra|Nuestros] profesor es de Chile. | Læreren vår er fra Chile. | nues | Nuestro {profesor/maestro} es {de Chile/chileno} ; Nuestra {profesora/maestra} es {de Chile/chilena}
 ¿Quién es [ese|esa|eso] chico de la gorra? | Hvem er den gutten der med capsen? | ese | ¿Quién es ese {chico/muchacho/niño} {de/con} la gorra?
-[Mis|Mi|Mías] gafas están rotas. | Brillene mine er ødelagt. | mi | Mis {gafas/lentes} están {rotas/rotos}
-[Esto|Este|Esta] no me gusta nada. | Dette liker jeg ikke i det hele tatt. | <Esto> viser til en situasjon eller noe uten navn. | No me gusta nada esto`.replace(" en [español]", ""), EIK, "Hvilket kjønn og tall har tingen? Det er tingen som bestemmer, ikke eieren.");
-EIE.find(x => /gafas están rotas/.test(x.s)).alt = ["Mis gafas están rotas"];
+[Mis|Mi|Mías] gafas están rotas. | Brillene mine er ødelagt. | mi | Mis gafas están rotas ; Mis {lentes/anteojos} están rotos
+[Esto|Este|Esta] no me gusta nada. | Dette liker jeg ikke i det hele tatt. (om det som skjer) | <Esto> viser til en situasjon eller noe uten navn. | No me gusta nada esto`, EIK, "Hvilket kjønn og tall har tingen? Det er tingen som bestemmer, ikke eieren.");
 const EIT = [["casa", "f", "e", "huset", "n"], ["perro", "m", "e", "hunden", "f"], ["amigos", "m", "f", "vennene", "p"], ["hermanas", "f", "f", "søstrene", "p"], ["habitación", "f", "e", "rommet", "n"], ["libros", "m", "f", "bøkene", "p"], ["bicicleta", "f", "e", "sykkelen", "f"], ["abuelos", "m", "f", "besteforeldrene", "p"], ["gato", "m", "e", "katten", "f"], ["clases", "f", "f", "timene", "p"]], EIP = [["mi", "min", "mitt", "mine"], ["tu", "din", "ditt", "dine"], ["su", "hans", "hans", "hans"], ["su", "hennes", "hennes", "hennes"], ["nuestro", "vår", "vårt", "våre"], ["su", "deres", "deres", "deres"]];
 const eiForm = (p, k, t) => p === "nuestro" ? "nuestr" + (k === "f" ? "a" : "o") + (t === "f" ? "s" : "") : p + (t === "f" ? "s" : "");
-const eiTing = (r, n) => { const [w, k, t, nb, g] = r.av(EIT), [p, ...nbp] = r.av(EIP), sv = eiForm(p, k, t), deres = nbp[0] === "deres", q = `${nb} ${nbp[g === "f" ? 0 : g === "n" ? 1 : 2]}${deres ? " (huset, venner osv. som tilhører Lucía og Hugo)" : ""}`.replace("(huset, venner osv. som tilhører Lucía og Hugo)", "(til Lucía og Hugo)"), alle4 = p === "nuestro" ? ["nuestro", "nuestra", "nuestros", "nuestras"] : [p, p + "s", ...r.trekk(["mi", "tu", "su", "mis", "tus", "sus", "nuestro"].filter(x => x !== p && x !== p + "s"), 2)], los = `<${sv} ${w}>. ${p === "nuestro" ? EIK.nues : p === "su" ? EIK.su : EIK.mi}`; return n < 4 ? V(`Hvordan sier du «${q}»?`, `${sv} ${w}`, alle4.filter(x => x !== sv).map(x => `${x} ${w}`), los, { ...ES, hint: "Er det én ting eller flere? For <nuestro> må du også se på kjønnet." }) : TE(`Skriv på spansk: «${q}» Bruk ordet <${w}>.`, [`${sv} ${w}`, ...(p === "su" ? [`${{ mf: "los", ff: "las", me: "el", fe: "la" }[k + t]} ${w} de ${nbp[0] === "hans" ? "él" : nbp[0] === "hennes" ? "ella" : "ellos"}`] : [])], los, { hint: "Er det én ting eller flere? For <nuestro> må du også se på kjønnet." }); };
+const eiTing = (r, n) => { const [w, k, t, nb, g] = r.av(EIT), [p, ...nbp] = r.av(EIP), sv = eiForm(p, k, t), q = `${nb} ${nbp[g === "f" ? 0 : g === "n" ? 1 : 2]}${nbp[0] === "deres" ? " (til Lucía og Hugo)" : ""}`, alle4 = p === "nuestro" ? ["nuestro", "nuestra", "nuestros", "nuestras"] : [p, p + "s", ...r.trekk(["mi", "tu", "su", "mis", "tus", "sus", "nuestro"].filter(x => x !== p && x !== p + "s"), 2)], los = `<${sv} ${w}>. ${p === "nuestro" ? EIK.nues : p === "su" ? EIK.su : EIK.mi}`; return n < 4 ? V(`Hvordan sier du «${q}»?`, `${sv} ${w}`, alle4.filter(x => x !== sv).map(x => `${x} ${w}`), los, { ...ES, hint: "Er det én ting eller flere? For <nuestro> må du også se på kjønnet." }) : TE(`Skriv på spansk: «${q}» Bruk ordet <${w}>.`, [`${sv} ${w}`, ...(p === "su" ? [`${{ mf: "los", ff: "las", me: "el", fe: "la" }[k + t]} ${w} de ${nbp[0] === "hans" ? "él" : nbp[0] === "hennes" ? "ella" : "ellos"}`] : [])], los, { hint: "Er det én ting eller flere? For <nuestro> må du også se på kjønnet." }); };
 const PEK = [["libro", "m", "e"], ["gorra", "f", "e"], ["zapatos", "m", "f"], ["gafas", "f", "f"], ["jersey", "m", "e"], ["mochila", "f", "e"], ["pantalones", "m", "f"], ["botas", "f", "f"], ["reloj", "m", "e"], ["revistas", "f", "f"]], PEN = { me: ["este", "ese", "aquel"], fe: ["esta", "esa", "aquella"], mf: ["estos", "esos", "aquellos"], ff: ["estas", "esas", "aquellas"] }, PEH = ["i hånda di", "ved siden av vennen din", "langt borte på den andre siden av gata"];
 const pekVelg = (r, n) => { const [w, k, t] = r.av(PEK), a = r.hel(0, 2), sv = PEN[k + t][a], alt = [PEN[k + t][(a + 1) % 3], PEN[(k === "m" ? "f" : "m") + t][a], PEN[k + (t === "e" ? "f" : "e")][a]]; return { type: "fyll", ...ES, sp: `Du peker på noe som er ${PEH[a]}. Hva sier du?`, tekst: `¿Te gusta${t === "f" ? "n" : ""} [${n < 5 ? [sv, ...alt].join("|") : sv}] ${w}?`, hint: "<Este> er nær deg, <ese> er litt unna, og <aquel> er langt borte. Så må du se på kjønn og tall.", losning: `<${stor(w)}> er ${k === "m" ? "hankjønn" : "hunkjønn"} ${t === "e" ? "entall" : "flertall"}, så det heter <${sv}>. ${[EIK.este, EIK.ese, EIK.aquel][a]}` }; };
 gramtema({ id: "es9-eie", kap: "Slik virker språket", navn: "Min, din, denne, den der", ikon: "mi/tu", om: "Mi, tu, su, nuestro og este, ese, aquel.",
@@ -267,7 +265,7 @@ gramtema({ id: "es9-eie", kap: "Slik virker språket", navn: "Min, din, denne, d
     { t: "Eiendomsordet står foran, og det følger **tingen**, ikke eieren. Er det flere ting, får ordet <-s>.", f: tab([["", "Én ting", "Flere ting"], ["min, mine", "<mi libro>", "<mis libros>"], ["din, dine", "<tu libro>", "<tus libros>"], ["hans, hennes, deres, sin", "<su libro>", "<sus libros>"]]) },
     { t: "<Nuestro> (vår) og <vuestro> (deres, til flere venner i Spania) bøyes også etter kjønn.", f: tab([["Hankjønn", "Hunkjønn"], ["<nuestro perro>", "<nuestra casa>"], ["<nuestros amigos>", "<nuestras clases>"]]) },
     { t: "<Su> er litt ullent: <su madre> kan være moren hans, moren hennes, moren deres og moren Deres. Blir det uklart, kan man si <la madre de Hugo> eller <la madre de ella>." },
-    { t: "**Denne, den der og den der borte.** Spansk har tre avstander.", f: tab([["Nær meg", "Litt unna", "Langt borte"], ["<este libro>", "<ese libro>", "<aquel libro>"], ["<esta casa>", "<esa casa>", "<aquella casa>"], ["<estos libros>", "<esos libros>", "<aquellos libros>"], ["<estas casas>", "<esas casas>", "<aquellas casas>"]]) },
+    { t: "**Denne, den der og den der borte.** Spansk har tre avstander. I Latin-Amerika sier mange <ese> også om det som er langt borte.", f: tab([["Nær meg", "Litt unna", "Langt borte"], ["<este libro>", "<ese libro>", "<aquel libro>"], ["<esta casa>", "<esa casa>", "<aquella casa>"], ["<estos libros>", "<esos libros>", "<aquellos libros>"], ["<estas casas>", "<esas casas>", "<aquellas casas>"]]) },
     { t: "Huskeregel for <este> og <ese>: den med t er **tett** på deg. <Este, esta, estos, estas> har t og er nærmest." },
     { t: "Vet du ikke hva tingen er, sier du <esto> eller <eso>: <¿Qué es esto?> De brukes aldri foran et substantiv." }
   ] }, EIE, [null, [eiTing, pekVelg], [eiTing, pekVelg]]);
@@ -279,7 +277,7 @@ Lucía es [más|muy|mucho] alta que Hugo. | Lucía er høyere enn Hugo. | mas | 
 El metro es [menos|más|tan] caro que el taxi. | T-banen er mindre dyr enn drosjen. | mas | El metro es {menos caro/más barato} que el taxi
 Mi hermano es [tan|tanto|más] alto como yo. | Broren min er like høy som meg. | tan | =
 Este libro es [mejor|más bueno|bueno] que la película. | Denne boka er bedre enn filmen. | ureg | =
-Mi hermana [mayor|más grande que|más vieja] se llama Ana. | Storesøsteren min heter Ana. | ureg | Mi hermana mayor se llama Ana
+Mi hermana [mayor|más mayor|mejor] se llama Ana. | Storesøsteren min heter Ana. | ureg | Mi hermana mayor se llama Ana
 Camila es más [baja|bajo|bajas] que Amina. | Camila er lavere enn Amina. | boy | =
 Hoy hace [más|muy|tan] frío que ayer. | I dag er det kaldere enn i går. | mas | Hace más frío hoy que ayer
 Bogotá es más grande [que|como|de] Medellín. | Bogotá er større enn Medellín. | mas | =
@@ -314,7 +312,7 @@ const smTab = (r, n) => { const p = r.trekk(SMP, 3), h = r.trekk([152, 155, 158,
   const R = [adj(1, 2), adj(0, 1), li(0, 2), li(1, 0)], G = [feilAdj(1, 2), feilAdj(0, 1), feilAdj(2, 0), liF(0, 2), liF(2, 1), liF(1, 0)]; const los = [{ t: "<Altura> er høyde. Sammenlikn tallene to og to." }, { t: SMK.mas + " " + SMK.tan }]; return n < 4 ? V("Hvilken setning stemmer med tabellen?", r.av(R), r.trekk(G, 3), los, { ...ES, fig, hint: "Ta én setning om gangen, og finn de to tallene den handler om." }) : FV("Hvilke setninger stemmer med tabellen?", r.trekk(R, 2), r.trekk(G, 2), los, { ...ES, fig, hint: "Ta én setning om gangen, og finn de to tallene den handler om." }); };
 const SMF = [["El león", "el gato", "grande", "Løven er større enn katten."], ["El avión", "el barco", "rápido", "Flyet er raskere enn båten."], ["La tortuga", "el caballo", "lenta", "Skilpadda er tregere enn hesten."], ["El elefante", "el perro", "pesado", "Elefanten er tyngre enn hunden."], ["La luna", "la Tierra", "pequeña", "Månen er mindre enn jorda."], ["El verano", "el invierno", "caluroso", "Sommeren er varmere enn vinteren."], ["Julio", "febrero", "largo", "Juli er lengre enn februar."], ["Rusia", "España", "grande", "Russland er større enn Spania."], ["El limón", "la naranja", "ácido", "Sitronen er surere enn appelsinen."]];
 const smLag = (r, n) => { const [a, b, adj, nb] = r.av(SMF), s = `${a} es más ${adj} que ${b}.`, ek = n > 3 ? ["como", "muy"] : ["como"]; return { type: "bygg", ...ES, skille: " ", sp: `Sett sammen setningen: «${nb}»`, svar: s.split(" "), ekstra: ek, losning: `<${s}> ${SMK.mas}`, hint: `Setningen begynner med <${a}>.` }; };
-const smSort = SO("Forskjell: más alto que ; menos caro que ; mejor que ; más libros que ; peor que / Likt: tan alto como ; tantos libros como ; igual de rápido que ; tan caro como ; tanta gente como / Aller mest: el más alto de ; la mejor de ; los más caros de ; el peor de ; la menos difícil de", "Hva sier uttrykket?", "<Que> hører til forskjell, <como> til likhet, og <el, la> … <de> peker ut én av mange.");
+const smSort = SO("Forskjell: más alto que ; menos caro que ; mejor que ; más libros que ; peor que / Likt: tan alto como ; tantos libros como ; igual de rápido que ; tan caro como ; tanta gente como / Aller mest: el más alto de ; la mejor de ; los más caros de ; el peor de ; la menos difícil de", "Hva sier uttrykket?", "<Más, menos, mejor> og <peor> + <que> er forskjell. <Tan, tanto> + <como> er likt, og det er <igual de … que> også. <El, la> … <de> peker ut én av mange.");
 gramtema({ id: "es9-sammenlign", kap: "Slik virker språket", navn: "Sammenlikne", ikon: "más", om: "Más que, menos que, tan … como og el más.",
   forklar: () => [
     { t: "Spansk har ingen endelser som «-ere» og «-est». Det heter alltid «mer høy»: <más alto>.", f: tab([["Spansk", "Norsk"], ["<Lucía es más alta que Hugo.>", "Lucía er høyere enn Hugo."], ["<El metro es menos caro que el taxi.>", "T-banen er mindre dyr enn drosjen."], ["<Soy tan alta como tú.>", "Jeg er like høy som deg."]]) },
@@ -329,17 +327,17 @@ gramtema({ id: "es9-sammenlign", kap: "Slik virker språket", navn: "Sammenlikne
 
 /* ---------- Lytte ----------  de samme formatene som lesetekstene, men teksten høres */
 const LYTT = tekster(`# Una llamada
-Hola, Mateo, soy Camila. No puedo ir al cine a las seis porque tengo clase de guitarra. ¿Quedamos a las siete y media? Llámame. ¡Hasta luego!
-N Hvorfor kan ikke Camila komme klokka seks? | Hun har gitartime | Hun må passe broren sin | Hun er syk | Hun rekker ikke bussen || <Tengo clase de guitarra.>
+Hola, Pablo, soy Elena. No puedo ir al cine a las seis porque tengo clase de guitarra. ¿Quedamos a las siete y media? Llámame. ¡Hasta luego!
+N Hvorfor kan ikke Elena komme klokka seks? | Hun har gitartime | Hun må passe broren sin | Hun er syk | Hun rekker ikke bussen || <Tengo clase de guitarra.>
 N Når vil hun møtes? | 19.30 | 18.00 | 17.30 | 20.30 || <A las siete y media> = halv åtte, altså 19.30.
-N Hvem er beskjeden til? | Mateo | Camila | Andrés | Læreren || Hun begynner med <Hola, Mateo>.
+N Hvem er beskjeden til? | Pablo | Elena | Daniel | Læreren || Hun begynner med <Hola, Pablo>.
 N Hva vil hun at han skal gjøre? | Ringe henne | Vente på henne | Kjøpe billetter | Komme alene || <Llámame> = ring meg.
 # En la estación
 Atención, por favor. El tren con destino a Granada sale a las diez y cuarto del andén número cuatro. El tren a Málaga lleva veinte minutos de retraso.
 N Hvor går toget klokka kvart over ti? | Granada | Málaga | Madrid | Sevilla || <El tren con destino a Granada sale a las diez y cuarto.>
 +Hvilken perrong går toget til Granada fra? | 4 || <Del andén número cuatro.>
 +Hvor mange minutter er toget til Málaga forsinket? | 20 || <Lleva veinte minutos de retraso.>
-N Hvor hører du en slik beskjed? | På en jernbanestasjon | På en flyplass i Spania eller Mexico | I en butikk | På en skole || <El tren> og <el andén> hører hjemme på jernbanestasjonen.
+N Hvor hører du en slik beskjed? | På en jernbanestasjon | På en flyplass | På et stort kjøpesenter | På en skole || <El tren> og <el andén> hører hjemme på jernbanestasjonen.
 # El tiempo para mañana
 Mañana va a llover en el norte. En el centro va a estar nublado, con doce grados. En el sur, sol y mucho calor: treinta y dos grados.
 N Hvor skal det regne? | I nord | I sør | I midten av landet | Ved kysten i øst || <Va a llover en el norte.>
@@ -350,7 +348,7 @@ N Hvilken dag handler værmeldingen om? | I morgen | I dag | Søndag | Neste uke
 Buenas tardes. Para mí, un chocolate con churros, y para mi amiga, un zumo de naranja y un bocadillo de queso. No, nada más. ¿Cuánto es?
 N Hva skal venninnen drikke? | Appelsinjuice | Sjokolade | Vann | Kaffe || <Para mi amiga, un zumo de naranja.>
 N Hva er det på baguetten? | Ost | Skinke | Tunfisk | Omelett || <Un bocadillo de queso.>
-N Hva spør kunden om til slutt? | Hva det koster | Hvor doen er | Når de stenger | Om de har is || <¿Cuánto es?> = hvor mye blir det?
+N Hva spør kunden om til slutt? | Hva det koster | Hvor toalettet er | Når de stenger | Om de har is || <¿Cuánto es?> = hvor mye blir det?
 F Hva bestiller kunden til seg selv? | varm sjokolade ; churros | juice ; baguett || <Para mí, un chocolate con churros.>
 # Mi habitación
 Mi habitación es pequeña, pero me gusta. Hay una cama debajo de la ventana y un escritorio al lado de la puerta. Mi guitarra está encima de la cama, y los libros están en el suelo.
@@ -383,7 +381,7 @@ N Hva er billigere i dag? | Jakkene | Buksene | Skoene | Skjørtene || <Todas la
 N Hva får du hvis du kjøper to T-skjorter? | En T-skjorte gratis | Halv pris på en jakke | En handlenett | Ti euro tilbake || <La tercera es gratis> = den tredje er gratis.
 N Når stenger butikken? | 21.30 | 20.30 | 19.30 | 21.00 || <A las nueve y media> om kvelden = 21.30.
 # ¿Quién es?
-Es una chica alta y morena. Lleva el pelo corto y gafas rojas. Hoy tiene una camiseta verde y unos vaqueros. Es muy graciosa, pero en clase casi no habla.
+Es una chica alta y morena. Lleva el pelo corto y gafas rojas. Hoy lleva una camiseta verde y unos vaqueros. Es muy graciosa, pero en clase casi no habla.
 F Hvordan ser jenta ut? | høy ; kort hår ; røde briller | lyst hår ; rød T-skjorte || <Alta, el pelo corto, gafas rojas.> T-skjorta er grønn, og hun er mørk.
 N Hvordan er hun? | Morsom | Sint | Lat | Streng || <Graciosa> = morsom.
 N Hvordan er hun i timen? | Hun sier nesten ingenting | Hun svarer på alle spørsmål | Hun sovner | Hun kommer for sent || <En clase casi no habla.>
@@ -398,7 +396,7 @@ N Hva prøver Lucía på? | Å lese lekser | Å sove | Å spille | Å lage mat |
 Os presento a Valeria. Viene de Chile y tiene catorce años. Vive en Sevilla desde septiembre con sus padres y sus dos hermanos mayores. Le gustan los caballos y toca la batería. No le gusta mucho el calor de Sevilla.
 N Hvor kommer Valeria fra? | Chile | Peru | Spania | Mexico || <Viene de Chile.>
 N Hvilket instrument spiller hun? | Trommer | Gitar | Piano | Fiolin || <La batería> = trommesett.
-N Hva sies om brødrene? | De er eldre enn henne | De er yngre enn henne | De bor i Chile | De spiller i band || <Sus dos hermanos mayores> = de to eldre brødrene (eller søsknene) hennes.
+N Hva sies om de to søsknene? | De er eldre enn henne | De er yngre enn henne | De bor i Chile | De spiller i band || <Sus dos hermanos mayores> = de to eldre søsknene hennes. <Hermanos> kan være to brødre, eller en bror og en søster.
 N Hva liker hun ikke så godt? | Varmen | Hester | Skolen | Musikken || <No le gusta mucho el calor.>`);
 const lyttOpp = (r, n) => { const x = r.av(vindu(LYTT, n, 8, .6)), s = r.av(x.sp); return { ...s, sp: `Hør opptaket. ${s.sp}`, ...hor(x.tekst), hint: s.type === "tall" ? "Hør en gang til, og skriv ned tallene du hører." : "Hør en gang til. Du trenger ikke å forstå alt, bare det det blir spurt om." }; };
 // Ord som likner: hør forskjellen
@@ -409,16 +407,11 @@ pelo = perro
 peso = beso
 dos = doce
 sesenta = setenta
-casa = caza
 cuatro = cuarto
 niño = nido
 mesa = misa
 ojo = oro
-cama = camisa
-cena = arena
-hoy = oye
 jugo = juego
-año = mano
 tres = trece
 sueño = suelo
 coche = noche
@@ -429,13 +422,13 @@ viaje = viejo
 puerta = puerto
 nuevo = nueve
 calor = color
-lluvia = llave`).filter(x => !["casa", "año", "cama", "cena", "hoy"].includes(x[0]));
+lluvia = llave`);
 const LNB = { pero: "men", perro: "hund", caro: "dyr", carro: "bil eller vogn", hambre: "sult", hombre: "mann", pelo: "hår", peso: "vekt", beso: "kyss", dos: "to", doce: "tolv", sesenta: "seksti", setenta: "sytti", cuatro: "fire", cuarto: "rom eller fjerdedel", niño: "gutt", nido: "reir", vino: "vin", vine: "jeg kom", mesa: "bord", misa: "messe", ojo: "øye", oro: "gull", pollo: "kylling", polo: "pol", jugo: "juice", juego: "spill", tres: "tre", trece: "tretten", sueño: "drøm", suelo: "gulv", coche: "bil", noche: "natt", cocina: "kjøkken", vecina: "nabo (kvinne)", libre: "ledig", libro: "bok", ciudad: "by", cuidado: "forsiktighet", viaje: "reise", viejo: "gammel", puerta: "dør", puerto: "havn", nuevo: "ny", nueve: "ni", calor: "varme", color: "farge", lluvia: "regn", llave: "nøkkel" };
 const likt = (r, n) => { const p = r.bland(r.av(vindu(LIKT, n, 14))), [a, b] = p; return V("Hør ordet. Hva betyr det?", LNB[a], [LNB[b], ...andre(r, Object.values(LNB), [LNB[a], LNB[b]], 1)], `Du hørte <${a}> (${LNB[a]}). Det likner på <${b}> (${LNB[b]}).`, { ...hor(a), hint: "Spill ordet sakte, og hør på hver stavelse." }); };
 const likSkriv = (r, n) => { const p = r.bland(r.av(vindu(LIKT, n, 14))), [a, b] = p; return TE("Hør ordet, og skriv det.", [a], `<${stor(a)}> betyr ${LNB[a]}. Ikke forveksle det med <${b}> (${LNB[b]}).`, { ...hor(a, `Skriv det spanske ordet for «${LNB[a]}».`), hint: `Det betyr «${LNB[a]}».` }); };
-const tlfSi = t => t.split(" ").map(x => T_(+x)).join(", "), tlf = (r, n) => { const nr = () => `6${r.hel(0, 9)}${r.hel(0, 9)} ${r.hel(10, 99)} ${r.hel(10, 99)} ${r.hel(10, 99)}`, a = nr(), [p, q, s, t] = a.split(" "), siffer = p.split("").map(x => T_(+x)).join(", "), tekst = `${siffer}, ${[q, s, t].map(x => T_(+x)).join(", ")}`, bytt = x => x[0] === x[1] ? String((+x + 10 - 10) % 90 + 10) : x[1] === "0" ? String(+x + 1) : x[1] + x[0]; const f = [`${p} ${bytt(q)} ${s} ${t}`, `${p} ${q} ${bytt(s)} ${t}`, `${p} ${q} ${s} ${bytt(t)}`].filter((x, i, l) => x !== a && l.indexOf(x) === i); return n < 4 ? V("Hør telefonnummeret. Hvilket er det?", a, f, `<${tekst}> = ${a}`, { ...hor(tekst), hint: "De tre første leses ett og ett, resten to og to." }) : { type: "tekst", sp: "Hør telefonnummeret, og skriv det med sifre.", ...hor(tekst), haand: false, svar: [a, a.replace(/ /g, "")], losning: `<${tekst}> = ${a}`, hint: "De tre første leses ett og ett, resten to og to. Skriv mens du hører." }; };
+const tlfSi = t => t.split(" ").map(x => T_(+x)).join(", "), tlf = (r, n) => { const nr = () => `6${r.hel(0, 9)}${r.hel(0, 9)} ${r.hel(10, 99)} ${r.hel(10, 99)} ${r.hel(10, 99)}`, a = nr(), [p, q, s, t] = a.split(" "), siffer = p.split("").map(x => T_(+x)).join(", "), tekst = `${siffer}, ${[q, s, t].map(x => T_(+x)).join(", ")}`, bytt = x => x[0] === x[1] ? String((+x + 10 - 10) % 90 + 10) : x[1] === "0" ? String(+x + 1) : x[1] + x[0]; const f = [`${p} ${bytt(q)} ${s} ${t}`, `${p} ${q} ${bytt(s)} ${t}`, `${p} ${q} ${s} ${bytt(t)}`].filter((x, i, l) => x !== a && l.indexOf(x) === i); return n < 4 ? V("Hør telefonnummeret. Hvilket er det?", a, f, `<${tekst}> = ${a}`, { ...hor(tekst), hint: "De tre første leses ett og ett, resten to og to." }) : { type: "tekst", sp: "Hør telefonnummeret, og skriv det med sifre.", ...hor(tekst), haand: false, svar: [a, a.replace(/ /g, ""), a.replace(/ /g, "").replace(/(\d{3})(?=\d)/g, "$1 ")], losning: `<${tekst}> = ${a}`, hint: "De tre første leses ett og ett, resten to og to. Skriv mens du hører." }; };
 const klHor = (r, n) => { const h = r.hel(1, 12), m = r.av(n < 3 ? [0, 15, 30, 45] : [5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55]), s = F.es.klokka(h, m) + ".", kl = (a, b) => `${a}.${String(b).padStart(2, "0")}`, f = [...new Set([kl(h % 12 + 1, m), kl(h, (60 - m) % 60 || 30), kl((h + 10) % 12 + 1, m)])].filter(x => x !== kl(h, m)); return V("Hør. Hva er klokka?", kl(h, m), f, `<${s}> = ${kl(h, m)}. ${m === 30 ? "<Y media> er halv **etter** den hele timen. <Las dos y media> er halv tre." : m > 30 ? "<Menos> trekkes fra den neste hele timen." : ""}`, { ...hor(s), hint: "<Y> legger til, <menos> trekker fra." }); };
-const LYB = bank(`¿Puedes hablar más [despacio|rápido|alto], por favor? | Kan du snakke litt saktere? (til en venn) | <Despacio> = sakte. <Más despacio> = saktere.
+const LYB = bank(`¿Puedes hablar más [despacio|rápido|alto], por favor? | Kan du snakke saktere? (til en venn) | <Despacio> = sakte. <Más despacio> = saktere.
 No [oigo|como|abro]@oír bien. | Jeg hører ikke godt. | <Oír> (høre): <yo oigo>.
 El concierto empieza a las [nueve|nuevo|noche]. | Konserten begynner klokka ni. | <Nueve> = ni. <Nuevo> = ny. <Noche> = natt.
 Mi número es el [seis|sesenta|siete], cero, tres. | Nummeret mitt er seks, null, tre. | <Seis> = 6, <siete> = 7, <sesenta> = 60.
@@ -447,7 +440,7 @@ El museo está [cerrado|cerrada|cerca] los lunes. | Museet er stengt på mandage
 La farmacia está en el número [quince|cinco|cincuenta]. | Apoteket er i nummer femten. | <Cinco> = 5, <quince> = 15, <cincuenta> = 50.
 Perdona, no te [entiendo|entiende|enciendo]. | Beklager, jeg forstår deg ikke. | <Entender>: <yo entiendo>. <Enciendo> = jeg slår på.
 Hay que [cruzar|cruzan|crucero] el puente. | Man må gå over broa. | Etter <hay que> står infinitiv.
-Vivo en el [tercer|tres|tercero] piso. | Jeg bor i fjerde etasje. | <Tercero> mister <-o> foran et hankjønnsord. Bakkeplan er <la planta baja>, så <tercer piso> er tre trapper opp.
+Vivo en el [tercer|tres|tercero] piso. | Jeg bor i fjerde etasje. | <Tercero> mister <-o> foran et hankjønnsord. I Spania heter bakkeplanet <la planta baja>, så <el tercer piso> er tre trapper opp.
 Mi cumpleaños es el [doce|dos|diez] de mayo. | Bursdagen min er 12. mai. | <Dos> = 2, <doce> = 12, <diez> = 10.`, {}, "Hør setningen i hodet, og se hva som gir mening.");
 ferd({ id: "es9-lytt", kap: "Lese, lytte, snakke og skrive", navn: "Lytte", ikon: "🎧", om: "Beskjeder, tall, klokkeslett og ord som likner.",
   rask: (r, n) => { const [a, b] = r.bland(r.av(vindu(LIKT, n, 14))); return { q: `<${a}>`, svar: LNB[a], feil: [LNB[b], ...andre(r, Object.values(LNB), [LNB[a], LNB[b]], 2)] }; },
@@ -456,29 +449,29 @@ ferd({ id: "es9-lytt", kap: "Lese, lytte, snakke og skrive", navn: "Lytte", ikon
     { t: "**Før du lytter:** les spørsmålet. Da vet du om du skal vente på et tall, et sted eller et navn.", f: tab([["Spørsmålet", "Lytt etter"], ["¿Cuándo?", "<a las …, el lunes, mañana>"], ["¿Dónde?", "<en, cerca de, al lado de>"], ["¿Cuánto?", "tall og <euros, pesos>"], ["¿Por qué?", "<porque …>"]].map((x, i) => i ? [`<${x[0]}>`, x[1]] : x)) },
     { t: "**Mens du lytter:** ikke stopp ved ordet du ikke kjenner. Mens du grubler på det, går tre andre forbi. Første gang hører du hva det handler om. Andre gang finner du svaret." },
     { t: "Noen lyder skiller ord. Lang, rullende <rr> eller kort <r>: <perro> (hund) og <pero> (men). Hold også øye med tallene: <sesenta> er 60, <setenta> er 70.", f: tab([["Hør", "Betyr", "Ikke forveksle med"], ["<pero>", "men", "<perro> (hund)"], ["<hambre>", "sult", "<hombre> (mann)"], ["<doce>", "tolv", "<dos> (to)"], ["<nueve>", "ni", "<nuevo> (ny)"]]) },
-    { t: "I Sør-Spania og store deler av Latin-Amerika høres <c> foran e og i, og <z>, ut som <s>. I Argentina høres <ll> og <y> ut omtrent som «sj». Det er helt vanlig spansk, bare fra et annet sted." }
+    { t: "I Latin-Amerika og deler av Sør-Spania uttales <c> foran e og i, og <z>, som <s>. I Buenos Aires og området rundt høres <ll> og <y> ut omtrent som «sj». Det er helt vanlig spansk, bare fra et annet sted." }
   ],
   oppgave: grader([[lyttOpp, lyttOpp, likt, klHor, tlf], [lyttOpp, lyttOpp, likt, klHor, tlf], [lyttOpp, lyttOpp, likt, klHor, B.diktat(LYB), tlf], [lyttOpp, lyttOpp, likSkriv, klHor, B.diktat(LYB), tlf], [lyttOpp, lyttOpp, likSkriv, B.diktat(LYB), B.diktat(LYB), tlf]]) });
 
 /* ---------- Samtale ---------- */
 const SA_S = samtaler(`Lucía treffer Jonas på gata. :: Lucía: ¡Hola! ¿Qué tal? / Jonas: … || Bien, ¿y tú? | Soy de Oslo, ¿y tú? | Tengo quince, ¿y tú? || <¿Qué tal?> = hvordan går det?
 Læreren til moren til Hugo. :: Profesora: Buenos días. ¿Es usted la madre de Hugo? / Madre: … || Sí, encantada. | Sí, buenas noches. | Sí, tú eres Hugo. || <Encantada> = hyggelig å møte deg, sagt av en kvinne.
-Du skjønte ikke et ord. :: Señor: Coja la segunda a la derecha y siga hasta la rotonda. / Du: … || Perdone, no le he entendido. | Perdone, no tengo hambre. | Muchas gracias, igualmente. || <No le he entendido> = jeg forstod Dem ikke. Lær det som et fast uttrykk nå.
+Du skjønte ikke et ord. :: Señor: Tome la segunda a la derecha y siga hasta la rotonda. / Du: … || Perdone, no le he entendido. | Perdone, no tengo hambre. | Muchas gracias, igualmente. || <No le he entendido> = jeg forstod Dem ikke. Lær det som et fast uttrykk nå.
 Du vet ikke hva noe heter. :: Du: ¿Cómo se dice «skrue» en español? / Lucía: … || Se dice «tornillo». | Se llama Lucía. | Se dice todos los días. || <¿Cómo se dice …?> spør om et ord. <Tornillo> er en skrue.
 Du husker ikke ordet for åpner. :: Du: Necesito la cosa para abrir la lata. / Amina: … || ¡Ah, el abrelatas! | ¡Ah, la lata está abierta ya! | ¡Ah, una cosa muy buena! || Når du ikke kan ordet, forklarer du det: <la cosa para …> = tingen til å … <El abrelatas> er boksåpneren.
 Mateo forteller om helga. :: Mateo: Este fin de semana voy a escalar una montaña. / Camila: … || ¿De verdad? ¿Con quién? | ¿De nada? ¿Con quién? | ¿De Mateo? ¿Por quién? || <¿De verdad?> = virkelig? Den holder samtalen i gang, og et spørsmål gjør det enda bedre.
 Thiago har dårlige nyheter. :: Thiago: Mi gato está muy enfermo. / Lucía: … || Vaya, lo siento mucho. | ¡Enhorabuena! | ¡Que aproveche! || <Lo siento mucho> = så leit. <Enhorabuena> = gratulerer.
 Camila har gode nyheter. :: Camila: ¡Voy a tocar en un concierto! / Andrés: … || ¡Qué bien! ¿Cuándo es? | ¡Qué pena! ¿Cuándo es? | ¡Qué asco! ¿Dónde está? || <¡Qué bien!> = så bra! <¡Qué pena!> = så synd! <¡Qué asco!> = æsj!
 Jonas er uenig. :: Hugo: El fútbol es el mejor deporte del mundo. / Jonas: … || No estoy de acuerdo. Prefiero el esquí. | No soy de acuerdo. Prefiero el fútbol. | Estoy de acuerdo. Es el peor deporte. || <Estar de acuerdo> = være enig. Den siste sier at han er enig, men mener det motsatte.
-På telefonen. :: Señora: ¿Diga? / Mateo: … || Buenas tardes, ¿está Camila? | Buenas tardes, ¿es Camila? Soy su casa. | Digo que buenas tardes a la mesa. || I Spania svarer mange <¿Diga?> eller <¿Sí?> I Mexico sier man <¿Bueno?>. <¿Está …?> = er … der?
-Hun er ikke hjemme. :: Señora: No, no está. ¿Quieres dejar un mensaje? / Mateo: … || No, gracias. Llamo más tarde. | Sí, gracias. No está. | No, gracias. El mensaje es una carta larga. || <Dejar un mensaje> = legge igjen en beskjed. <Llamo más tarde> = jeg ringer senere.
+På telefonen. :: Señora: ¿Diga? / Jonas: … || Buenas tardes, ¿está Lucía? | Buenas tardes, ¿es Lucía? Soy su casa. | Digo que buenas tardes a la mesa. || I Spania svarer mange <¿Diga?> eller <¿Sí?> I Mexico sier man <¿Bueno?>. <¿Está …?> = er … der?
+Hun er ikke hjemme. :: Señora: No, no está. ¿Quieres dejar un mensaje? / Jonas: … || No, gracias. Llamo más tarde. | Sí, gracias. No está. | No, gracias. El mensaje es una carta larga. || <Dejar un mensaje> = legge igjen en beskjed. <Llamo más tarde> = jeg ringer senere.
 En eldre mann på bussen. :: Du: … / Señor: Muchas gracias, muy amable. || ¿Quiere sentarse, señor? | ¿Qué quieres, tío? | ¡Siéntate ahí! || Du tilbyr plassen din, og da er <usted> høflig: <quiere>.
 Amina vil inn i samtalen. :: Lucía: … y por eso no me gusta el invierno. / Amina: … || Pues a mí me encanta. ¿Por qué no te gusta el frío? | Pues a mí me llamo Amina. ¿Y tú? | Pues por eso, a las tres y media. || <Pues …> er et lite fyllord: «vel, …». Hun sier hva hun mener og spør videre.
 Du trenger tid til å tenke. :: Profesora: ¿Qué opinas del texto? / Du: … || A ver… Creo que es interesante. | A ver… Son las dos y cuarto. | A ver… Me gusta el texto porque no me gusta. || <A ver …> = la meg se … Slike ord gir deg tid. <Creo que …> = jeg synes at …
-Jonas sier noe rart. :: Jonas: Estoy muy caliente. / Lucía: … || ¿Quieres decir que tienes calor? | ¿Quieres decir que tienes quince años? | ¿Quieres comer algo caliente con años? || Om at man er varm, sier man <Tengo calor>. <¿Quieres decir que …?> = mener du at …?
+Jonas sier noe rart. :: Jonas: ¡Brrr! Soy muy frío. / Lucía: … || ¿Quieres decir que tienes frío? | ¿Quieres decir que tienes catorce años? | ¿Quieres decir que hace mucho calor? || Når man fryser, sier man <Tengo frío>. <Soy frío> betyr at man er kald og lite vennlig. <¿Quieres decir que …?> = mener du at …?
 Dere skal slutte. :: Camila: Bueno, me tengo que ir. / Du: … || Vale, ¡hasta mañana! | Vale, ¿cómo te llamas? | Vale, ¡bienvenida! || <Me tengo que ir> = jeg må gå. Da sier man ha det.
-Lucía ber om en tjeneste. :: Lucía: ¿Me dejas tu cargador? / Mateo: … || Claro, toma. | Claro, dame tu cargador. | No, gracias. No quiero nada. || <¿Me dejas …?> = kan jeg låne …? <Toma> = vær så god, her.
-Thiago ber om unnskyldning. :: Thiago: Perdona, llego tarde. / Amina: … || No pasa nada. | De nada, gracias. | Buen provecho. || <No pasa nada> = det gjør ingenting.
+Lucía ber om en tjeneste. :: Lucía: ¿Me dejas tu cargador? / Jonas: … || Claro, toma. | Claro, dame tu cargador. | No, gracias. No quiero nada. || <¿Me dejas …?> = kan jeg låne …? <Toma> = vær så god, her.
+Hugo ber om unnskyldning. :: Hugo: Perdona, llego tarde. / Amina: … || No pasa nada. | De nada, gracias. | Buen provecho. || <No pasa nada> = det gjør ingenting.
 Moren er skeptisk. :: Madre: ¿Vas a salir así, con este frío? / Hugo: … || Tranquila, mamá, llevo la chaqueta en la mochila. | Tranquila, mamá, el frío va a salir conmigo. | Sí, mamá, la chaqueta tiene mucho frío. || <Así> = sånn, altså kledd på den måten.
 Du møter noen fra Argentina. :: Thiago: ¿Vos de dónde sos? / Du: … || Soy de Noruega. | Son dos, gracias. | Voy a Noruega mañana. || <Vos sos> er det samme som <tú eres>. Slik sier man det i Argentina og Uruguay.
 Kelneren er travel. :: Camarero: ¿Ya saben qué van a tomar? / Amina: … || Todavía no. Un momento, por favor. | Todavía no. Son las seis de la tarde. | Sí, no sabemos nada de la carta. || <Todavía no> = ikke ennå.
@@ -505,7 +498,7 @@ Tienes razón. = Du har rett.
 Estoy de acuerdo. = Jeg er enig.
 Por cierto, … = Forresten, …
 O sea, … = Altså, …`);
-const STSORT = SO("Når du ikke forstår: ¿Puedes repetir? ; Más despacio, por favor. ; ¿Qué significa eso? ; Perdona, no entiendo. ; ¿Cómo has dicho? / Når du trenger tid: A ver … ; Pues … ; Es que … ; Un momento … ; Buena pregunta … / Når du vil vise interesse: ¿De verdad? ; ¡Qué bien! ; ¿Y qué más? ; ¡No me digas! ; ¿Y tú qué haces?", "Når passer uttrykket?", "Med disse uttrykkene klarer man en samtale selv om man mangler mange ord.");
+const STSORT = SO("Når du ikke forstår: ¿Puedes repetir? ; Más despacio, por favor. ; ¿Qué significa eso? ; Perdona, no entiendo. ; ¿Cómo dices? / Når du trenger tid: A ver … ; Pues … ; Es que … ; Un momento … ; Buena pregunta … / Når du vil vise interesse: ¿De verdad? ; ¡Qué bien! ; ¿Y qué más? ; ¡No me digas! ; ¿Y tú qué haces?", "Når passer uttrykket?", "Med disse uttrykkene klarer man en samtale selv om man mangler mange ord.");
 const TUUS = SO("Til en venn (tú): ¿Cómo estás? ; ¿Quieres un café? ; ¿Qué piensas? ; Perdona. ; ¿Me ayudas? ; ¿Dónde vives? / Til en eldre fremmed (usted): ¿Cómo está? ; ¿Quiere un café? ; ¿Qué piensa? ; Perdone. ; ¿Me ayuda? ; ¿Dónde vive?", "Hvem snakker du til?", "<Tú>-formene slutter på <-s>. <Usted> bruker samme form som <él> og <ella>. (<Perdona> og <perdone> er omvendt: <perdone> er til <usted>.)", 4);
 const SAD = dialoger(`@ To som ikke kjenner hverandre.
 Chico: Hola, ¿eres nueva aquí?
@@ -542,18 +535,18 @@ Thiago: ¡Sí, es esa! Muchísimas gracias.
 Señora: De nada. Hasta luego.
 @ Hva skal vi spise?
 Mateo: Tengo hambre. ¿Y tú?
-Andrés: Yo también. ¿Qué te apetece?
+Diego: Yo también. ¿Qué te apetece?
 Mateo: No sé, algo rápido.
-Andrés: ¿Unos tacos?
+Diego: ¿Unos tacos?
 Mateo: ¡Perfecto! Conozco un sitio muy bueno.
-Andrés: Pues vamos.`);
-const SAB = bank(`¿Puedes [repetir|repites|repite]@repetir, por favor? | Kan du gjenta det? (til en venn) | <Poder> + infinitiv. | ¿Puedes repetirlo(,) por favor? ; ¿Lo puedes repetir(,) por favor? ; ¿Me lo repites(,) por favor?
+Diego: Pues vamos.`);
+const SAB = bank(`¿Puedes [repetir|repites|repite]@repetir, por favor? | Kan du gjenta det? (til en venn) | <Poder> + infinitiv. | ¿Puedes repetirlo(,) por favor? ; ¿Lo puedes repetir(,) por favor? ; ¿Me lo repites(,) por favor? ; ¿Puedes repetir eso(,) por favor?
 ¿Qué [significa|dice|llama] esta palabra? | Hva betyr dette ordet? | <¿Qué significa …?> spør om betydningen. | ¿Qué quiere decir esta palabra?
 ¿Cómo se [dice|dices|significa] «fjell» en español? | Hva heter «fjell» på spansk? | <¿Cómo se dice …?> = hvordan sier man …? <Fjell> er <montaña>.
-[Creo|Creer|Crees]@creer que es una buena idea. | Jeg synes det er en god idé. | <Creo que …> = jeg tror eller synes at … | {Creo/Pienso} que es una buena idea ; Me parece una buena idea
+[Creo|Creer|Crees]@creer que es una buena idea. | Jeg synes det er en god idé. | <Creo que …> = jeg tror eller synes at … | (Yo) {creo/pienso} que es una buena idea ; Me parece (que es) una buena idea
 No [estoy|soy|tengo] de acuerdo contigo. | Jeg er ikke enig med deg. | <Estar de acuerdo> = være enig. | (Yo) no estoy de acuerdo contigo
-A mí [también|tampoco|además] me gusta. | Jeg liker det også. | <También> = også. <Tampoco> = heller ikke. | También me gusta a mí ; A mí también
-A mí [tampoco|también|nunca] me gusta. | Jeg liker det heller ikke. | <Tampoco> = heller ikke. Det står i stedet for <no>. | A mí tampoco ; No me gusta tampoco
+A mí [también|tampoco|además] me gusta. | Jeg liker det også. | <También> = også. <Tampoco> = heller ikke. | (A mí) también me gusta ; También me gusta a mí
+A mí [tampoco|también|nunca] me gusta. | Jeg liker det heller ikke. | <Tampoco> = heller ikke. Det står i stedet for <no>. | (A mí) tampoco me gusta ; (A mí) no me gusta tampoco
 ¿Quieres [dejar|dejas|deja]@dejar un mensaje? | Vil du legge igjen en beskjed? (til en venn) | <Querer> + infinitiv.
 Perdone, ¿[tiene|tienes|tengo]@tener hora? | Unnskyld, har De klokka? (til en voksen du ikke kjenner) | <Perdone> viser at vi bruker <usted>: <tiene>. | Perdone, ¿qué hora es?
 ¿Me [dejas|dejo|dejar]@dejar tu lápiz? | Kan jeg låne blyanten din? (til en venn) | <¿Me dejas …?> = ordrett «lar du meg …?» I Latin-Amerika sier man oftere <¿Me prestas …?> | ¿Me {dejas/prestas} {tu/el} lápiz?
@@ -576,19 +569,19 @@ ferd({ id: "es9-samtale", kap: "Lese, lytte, snakke og skrive", navn: "Samtaler"
 /* ---------- Snakke ----------  «oppgave | det som sies | norsk | ting å høre etter ; …». ! foran: teksten er skjult til eleven har prøvd selv */
 const SNK = L(`Hør, og si det høyt. | Me levanto a las siete y me ducho. | Jeg står opp klokka sju og dusjer. | Trykket ligger på <van> i <levanto> ; <Y> høres ut som i ; Du sier <ducho> med «tsj»
 Hør, og si det høyt. | Quiero una botella de agua, por favor. | Jeg vil ha en flaske vann, takk. | <Quiero> begynner med k-lyd ; <Botella> har j-lyd, ikke l ; Stemmen går ned til slutt
-Hør, og si det høyt. | ¿Dónde está la estación de tren? | Hvor er jernbanestasjonen? | Trykket ligger på siste stavelse i <está> og <estación> ; <Estación> begynner med e, ikke rett på st ; Det høres ut som et spørsmål
-Hør, og si det høyt. | El perro de Roberto corre por el parque. | Hunden til Roberto løper i parken. | <Rr> i <perro> og <corre> ruller ; Den første r-en i <Roberto> ruller også ; <Pero> og <perro> høres ulike ut
+Hør, og si det høyt. | ¿Dónde está la estación de tren? | Hvor er jernbanestasjonen? | Trykket ligger på siste stavelse i <está> og <estación> ; <Estación> begynner med e, ikke rett på st ; Første stavelse i <dónde> er sterkest
+Hør, og si det høyt. | El perro de Roberto corre por el parque. | Hunden til Roberto løper i parken. | <Rr> i <perro> og <corre> ruller ; Den første r-en i <Roberto> ruller også ; R-en i <por> og <parque> er kort og ruller ikke
 Hør, og si det høyt. | Hoy hace mucho calor en Sevilla. | I dag er det veldig varmt i Sevilla. | H er stum i <hoy> og <hace> ; <Sevilla> har j-lyd ; <Mucho> har «tsj»
-Hør, og si det høyt. | Me duele la garganta y tengo fiebre. | Jeg har vondt i halsen og har feber. | <Duele> har to stavelser: due-le ; G i <garganta> er myk, som i norsk «gå» ; Du trekker ikke pusten midt i setningen
-Hør, og si det høyt. | Gira a la izquierda y sigue todo recto. | Sving til venstre og gå rett fram. | <Gira> begynner med ach-lyd ; <Izquierda> har k-lyd og ie ; <Sigue> uttales uten u
-Hør, og si det høyt. | La jirafa bebe jugo de naranja en julio. | Sjiraffen drikker appelsinjuice i juli. | J er en ach-lyd bakerst i munnen ; Lyden er lik i alle fire ordene ; Vokalene er korte og klare
-Hør, og si det høyt. | ¿Puedo pagar con tarjeta? | Kan jeg betale med kort? | <Puedo> har to stavelser: pue-do ; J i <tarjeta> er en ach-lyd ; Stemmen går opp til slutt
-Hør, og si det høyt. | Nos vemos a las ocho en la plaza. | Vi sees klokka åtte på torget. | V i <vemos> høres nesten ut som b ; H er stum i <ocho>, nei: det finnes ingen h-lyd der, bare «tsj» ; Z i <plaza> er lespelyd eller s, begge er riktige
+Hør, og si det høyt. | Me duele la garganta y tengo fiebre. | Jeg har vondt i halsen og har feber. | <Duele> har to stavelser: due-le ; G i <garganta> er som i norsk «gå», ikke som j ; Du trekker ikke pusten midt i setningen
+Hør, og si det høyt. | Gira a la izquierda y sigue todo recto. | Sving til venstre og gå rett fram. | <Gira> begynner med hveselyden i <j>, som ch i tysk «ach» (en h godtas også) ; <Izquierda> har k-lyd og ie ; <Sigue> uttales «sige», med hard g
+Hør, og si det høyt. | La jirafa bebe jugo de naranja en julio. | Sjiraffen drikker appelsinjuice i juli. | J er en hveselyd bakerst i munnen, som ch i tysk «ach» ; Lyden er lik i <jirafa, jugo, naranja> og <julio> ; Vokalene er korte og klare
+Hør, og si det høyt. | ¿Puedo pagar con tarjeta? | Kan jeg betale med kort? | <Puedo> har to stavelser: pue-do ; J i <tarjeta> er en hveselyd bakerst i munnen, ikke norsk j ; Stemmen går opp til slutt
+Hør, og si det høyt. | Nos vemos a las ocho en la plaza. | Vi sees klokka åtte på torget. | V i <vemos> høres nesten ut som b ; <Ch> i <ocho> høres ut som «tsj» ; Z i <plaza> er lespelyd eller s, begge er riktige
 Hør, og si det høyt. | Llueve mucho y no llevo paraguas. | Det regner mye, og jeg har ikke med paraply. | <Llueve> og <llevo> begynner med j-lyd ; Trykket ligger på gua i <paraguas> ; V høres nesten ut som b
 Hør, og si det høyt. | Mañana voy a comprar una camiseta verde. | I morgen skal jeg kjøpe en grønn T-skjorte. | Ñ i <mañana> er som «nj» ; <Voy a> glir sammen ; <Verde> begynner nesten med b
 Hør, og si det høyt. | Estoy buscando una chaqueta azul. | Jeg ser etter en blå jakke. | <Estoy> begynner med e ; <Chaqueta> har «tsj» først og k-lyd i midten ; Trykket ligger på siste stavelse i <azul>
 Hør, og si det høyt. | Mi hermano es más alto que yo. | Broren min er høyere enn meg. | H er stum i <hermano> ; <Que> er k + e, uten u ; Ordene henger sammen
-Hør, og si det høyt. | Tres tristes tigres tragan trigo en un trigal. | Tre triste tigre sluker hvete på en hveteåker. (en spansk tungekrøll) | T og r kommer rett etter hverandre ; Du klarer det sakte før du prøver fort ; Vokalene er like korte hele veien
+Hør, og si det høyt. | Tres tristes tigres tragan trigo en un trigal. | Tre triste tigere sluker hvete på en hveteåker. (en spansk tungekrøll) | T og r kommer rett etter hverandre ; Du klarer det sakte før du prøver fort ; Vokalene er like korte hele veien
 Hør, og si det høyt. | Perdone, ¿puede repetir más despacio? | Unnskyld, kan De gjenta saktere? | <Perdone> og <puede> er til <usted> ; <Despacio> har lespelyd eller s ; Stemmen går opp til slutt
 ! Hva ville du sagt? Du er på kafé og vil ha noe å drikke og noe å spise. | Quisiera un zumo de naranja y un bocadillo, por favor. | Jeg vil gjerne ha en appelsinjuice og en baguett, takk. | Jeg brukte <quisiera>, <quiero> eller <para mí> ; Jeg sa både drikke og mat ; Jeg var høflig
 ! Du har gått deg bort. Spør en voksen om veien til museet. | Perdone, ¿cómo se va al museo? | Unnskyld, hvordan kommer man til museet? | Jeg begynte høflig, for eksempel med <perdone> ; Jeg sa <al museo> eller <el museo> ; Det hørtes ut som et spørsmål
@@ -596,7 +589,7 @@ Hør, og si det høyt. | Perdone, ¿puede repetir más despacio? | Unnskyld, kan
 ! Ring og avbestill treningen fordi du er syk. | Hola, soy Amina. No puedo ir hoy. Estoy enferma y tengo fiebre. | Hei, det er Amina. Jeg kan ikke komme i dag. Jeg er syk og har feber. | Jeg sa hvem jeg er ; Jeg sa at jeg ikke kan komme ; Jeg ga en grunn med <estoy> eller <tengo>
 ! Fortell hva du skal gjøre i helga. | El sábado voy a jugar un partido y el domingo voy a descansar. | På lørdag skal jeg spille en kamp, og på søndag skal jeg hvile. | Jeg brukte <voy a> + infinitiv ; Jeg nevnte to dager ; Jeg sa <el sábado>, ikke «en sábado»
 ! Beskriv hva du har på deg akkurat nå. | Llevo unos vaqueros azules y una sudadera gris. | Jeg har på meg en blå olabukse og en grå hettegenser. | Jeg brukte <llevo> ; Fargen kom etter plagget ; Fargen passet til kjønn og tall
-! Fortell om været der du bor i dag. | Hoy está nublado y hace viento, pero no llueve. | I dag er det overskyet og det blåser, men det regner ikke. | Jeg brukte <hace>, <hay> eller <está> riktig ; Jeg sa minst to ting om været ; Jeg begynte ikke med «es»
+! Fortell om været der du bor i dag. | Hoy está nublado y hace viento, pero no llueve. | I dag er det overskyet og det blåser, men det regner ikke. | Jeg brukte <hace>, <hay> eller <está> riktig ; Jeg sa minst to ting om været ; Jeg sa <hace>, ikke <es>, om kulde og varme
 ! Inviter en venn på kino, og foreslå et klokkeslett. | ¿Quieres ir al cine el viernes? La película empieza a las ocho. | Vil du gå på kino på fredag? Filmen begynner klokka åtte. | Jeg brukte <¿quieres …?> eller <¿vamos …?> ; Jeg sa <al cine> ; Jeg sa dag og klokkeslett
 ! Si nei til en invitasjon på en hyggelig måte. | Lo siento, no puedo. Tengo que estudiar. ¿Quedamos el sábado? | Beklager, jeg kan ikke. Jeg må lese. Skal vi møtes på lørdag? | Jeg beklaget ; Jeg ga en grunn ; Jeg foreslo noe annet
 ! Fortell om rommet ditt: hva er det der, og hvor er tingene? | En mi habitación hay una cama y un escritorio. El ordenador está encima del escritorio. | På rommet mitt er det en seng og et skrivebord. PC-en står på skrivebordet. | Jeg brukte <hay> om det som finnes ; Jeg brukte <está> om hvor noe er ; Jeg brukte en stedspreposisjon
@@ -606,13 +599,12 @@ Hør, og si det høyt. | Perdone, ¿puede repetir más despacio? | Unnskyld, kan
 ! Presenter en venn: navn, alder, hvor personen bor og hva hen liker. | Esta es mi amiga Camila. Tiene catorce años, vive en Bogotá y le gusta la bici. | Dette er venninnen min Camila. Hun er fjorten år, bor i Bogotá og liker å sykle. | Jeg brukte <este es> eller <esta es> ; Jeg brukte <tiene>, <vive> og <le gusta> ; Jeg sa minst tre ting
 ! Fortell hva folk rundt deg holder på med akkurat nå. | Mi hermano está jugando y mi padre está cocinando. | Broren min spiller, og faren min lager mat. | Jeg brukte <está> + <-ando> eller <-iendo> ; Jeg fortalte om minst to personer ; Vokalene var tydelige
 ! Kjøp en tur-retur-billett til Sevilla, og spør når toget går. | Un billete de ida y vuelta a Sevilla, por favor. ¿A qué hora sale el tren? | En tur-retur-billett til Sevilla, takk. Når går toget? | Jeg sa <ida y vuelta> ; Jeg sa <por favor> ; Jeg spurte med <¿a qué hora?> eller <¿cuándo?>`).map(x => { const [sp, svar, betyr, s] = del(x), skjul = sp[0] === "!"; return { sp: skjul ? sp.slice(1).trim() : sp, svar, betyr, s: s.split(" ; ").map(y => y.trim()), skjul }; });
-SNK.find(x => /ocho en la plaza/.test(x.svar)).s[1] = "<Ch> i <ocho> høres ut som «tsj»";
 const SNH = SNK.filter(x => !x.skjul), SNE = SNK.filter(x => x.skjul), sno = x => ({ type: "snakk", sp: x.sp, svar: x.svar, betyr: x.betyr, sjekk: x.s, ...(x.skjul ? { skjul: true } : {}), losning: `<${x.svar}> = ${x.betyr}` });
 const siDet = (r, n) => sno(r.av(vindu(SNH, n, 12))), siEget = (r, n) => sno(r.av(vindu(SNE, n, 11)));
 const siTall = (r, n) => { const x = tallNaa(r, n); return { type: "snakk", sp: `Si tallet høyt på spansk: ${tall(x)}`, svar: T_(x), skjul: true, sjekk: ["Jeg sa tallet uten å stoppe midt i", "Alle delene var med: tusener, hundrere, tiere og enere", "<Y> kom bare mellom tiere og enere"], losning: `${tall(x)} = <${T_(x)}>` }; };
 const tallNaa = (r, n) => n < 3 ? r.hel(31, 199) : n < 5 ? r.hel(200, 999) : r.hel(1001, 9999);
-const siKlokka = (r, n) => { const h = r.hel(1, 12), m = r.av(n < 3 ? [0, 15, 30, 45] : [5, 10, 20, 25, 35, 40, 50, 55]), s = F.es.klokka(h, m) + "."; return { type: "snakk", sp: "Hva er klokka? Si det høyt på spansk.", fig: F.klokke(h % 12 || 12, m), svar: s, skjul: true, sjekk: ["Jeg brukte <es la una> eller <son las …>", "Jeg brukte <y> før halv og <menos> etter halv", "Det gikk uten å telle på fingrene"], losning: `<${s}> I Latin-Amerika kan man også si det med <para>, for eksempel <diez para las tres>.` }; };
-const svarHoyt = (r, n) => { const x = r.av(vindu(SA_S.filter(y => y.l[1][1] === "…"), n, 14)), [hvem, rep1] = x.l[0]; return { type: "snakk", sp: `${x.om} ${/^Du$/.test(hvem) ? "Du" : hvem} sier: <${rep1}> Svar høyt, med dine egne ord.`, svar: x.svar, betyr: `slik svarte ${x.l[1][0] === "Du" ? "vi" : x.l[1][0]}`, skjul: true, sjekk: ["Svaret passer til det som ble sagt", "Jeg svarte med mer enn ett ord", "Jeg sa det uten å lese opp fra skjermen"], losning: [{ t: `Et mulig svar: <${x.svar}>` }, { t: x.h }] }; };
+const siKlokka = (r, n) => { const h = r.hel(1, 12), m = r.av(n < 3 ? [0, 15, 30, 45] : [5, 10, 20, 25, 35, 40, 50, 55]), s = F.es.klokka(h, m) + "."; return { type: "snakk", sp: "Hva er klokka? Si det høyt på spansk.", fig: F.klokke(h % 12 || 12, m), svar: s, skjul: true, sjekk: ["Jeg brukte <es la una> eller <son las …>", "Jeg brukte <y> til og med halv, og <menos> etter halv", "Det gikk uten å telle på fingrene"], losning: `<${s}>${m > 30 ? " I Latin-Amerika sier mange det med <para> i stedet for <menos>, for eksempel <diez para las tres>." : ""}` }; };
+const svarHoyt = (r, n) => { const x = r.av(vindu(SA_S.filter(y => y.l[1][1] === "…"), n, 14)), [hvem, rep1] = x.l[0]; return { type: "snakk", sp: `${x.om} ${/^Du$/.test(hvem) ? "Du" : hvem} sier: <${rep1}> Svar høyt, med dine egne ord.`, svar: x.svar, betyr: "et mulig svar", skjul: true, sjekk: ["Svaret passer til det som ble sagt", "Jeg svarte med mer enn ett ord", "Jeg sa det uten å lese opp fra skjermen"], losning: [{ t: `Et mulig svar: <${x.svar}>` }, { t: x.h }] }; };
 ferd({ id: "es9-snakk", kap: "Lese, lytte, snakke og skrive", navn: "Snakke", ikon: "🗣️", uprovd: true, om: "Si det høyt, ta opp deg selv og sammenlikn.",
   forklar: () => [
     { t: "Man lærer å snakke ved å snakke, også alene på rommet med døra igjen. Opptaket blir bare her på siden og forsvinner når du går videre." },

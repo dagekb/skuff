@@ -35,7 +35,7 @@ const hor = (s, tekst) => ({ lyd: `<${s}>`, lydtekst: tekst || `<${s}>` });     
 /* ---------- Setninger som kan sies på flere måter ----------
    (Yo) = kan være med eller ikke, [a/b] = begge er riktige, « = » mellom to hele setninger. Tidsuttrykk kan stå først eller sist. */
 const utvid = s => { const m = /\(([^()]*)\)|\[([^\[\]]*)\]/.exec(s); if (!m) return [s.replace(/\s+/g, " ").replace(/ ([.,?!])/g, "$1").trim().replace(/^([¿¡]*)(\p{L})/u, (m, a, b) => a + b.toUpperCase())]; return (m[2] !== undefined ? m[2].split("/") : ["", m[1]]).flatMap(x => utvid(s.slice(0, m.index) + x + s.slice(m.index + m[0].length))); };
-const DAG = "lunes|martes|miércoles|jueves|viernes|sábado|domingo", TIDSL = `(?:ayer|anoche|anteayer|hoy(?! en)|mañana|esta (?:mañana|tarde|noche|semana)|este (?:año|mes|fin de semana|verano)|el (?:año|mes|fin de semana|verano|invierno|${DAG})(?: pasado| próximo)?|(?:la semana|el mes|el año) que viene|la semana pasada|los (?:${DAG}|sábados|domingos|fines de semana)|en (?:verano|invierno|20\\d\\d|19\\d\\d)|de (?:pequeñ[oa]|niñ[oa])|hace [a-záéíóú]+ (?:años?|días?|mes(?:es)?|semanas?|horas?)|todos los (?:días|veranos|años|sábados|domingos)|normalmente|a veces|por la (?:mañana|tarde|noche)|después(?! de)|luego)`;
+const DAG = "lunes|martes|miércoles|jueves|viernes|sábado|domingo", TIDSL = `(?:ayer|anoche|anteayer|hoy(?! en)|mañana|esta (?:mañana|tarde|noche|semana)|este (?:año|mes|fin de semana|verano)|el (?:año|mes|fin de semana|verano|invierno|${DAG})(?: pasado| próximo)?|(?:la semana|el mes|el año) que viene|la semana pasada|los (?:${DAG}|sábados|domingos|fines de semana)|en (?:verano|invierno|20\\d\\d|19\\d\\d)|de (?:pequeñ[oa]|niñ[oa])|(?<!desde )hace [a-záéíóú]+ (?:años?|días?|mes(?:es)?|semanas?|horas?)|todos los (?:días|veranos|años|sábados|domingos)|normalmente|a veces|por la (?:mañana|tarde|noche)|después(?! de)|luego)`;
 const T1 = new RegExp(`^(${TIDSL}),? (.+)$`, "i"), T2 = new RegExp(`^(.+?),? (${TIDSL})$`, "i"), ordrens = s => s.replace(/[¿?¡!.,;:«»"]/g, "").replace(/\s+/g, " ").trim();
 const flytt = s => { if (/[¿?]| (pero|cuando|porque|aunque|si|que|y|mientras) /i.test(s)) return [s]; const t = ordrens(s), a = T1.exec(t), b = T2.exec(t); return [s, ...(a ? [snu(a[2], a[1])] : []), ...(b ? [snu(b[2], b[1])] : [])]; };
 const snu = (a, b) => { const l = EGNE.test(b.split(" ")[0]) ? b : b[0].toLowerCase() + b.slice(1); return a[0].toUpperCase() + a.slice(1) + " " + l; };
@@ -120,6 +120,8 @@ const leseopp = (l, ekstra, vb = 5) => (n, r) => { if (ekstra && r.sjanse(.25)) 
 const lesing = (o, l, ekstra, vb) => ferd({ lang: true, ...o, oppgave: leseopp(l, ekstra, vb) });
 /* ---------- Lytting ----------  «det som sies | spørsmål | riktig | feil | feil || forklaring» */
 const lytt = tekst => { const l = L(tekst).map(x => { const [a, h] = del(x, "||"), [s, q, svar, ...feil] = del(a); if (!h || !feil.length) throw new Error("Lytt: " + x); return { s, q, svar, feil, h }; }); return (r, n) => { const x = r.av(vindu(l, n)), es = /^¿/.test(x.q); return V(es ? `<${x.q}>` : x.q, x.svar, x.feil, [{ t: `<${x.s}>` }, { t: x.h }], { ...(es ? ES : {}), ...hor(x.s), hint: "Les spørsmålet først, og hør så en gang til. Lytt bare etter det du trenger." }); }; };
+/* ---------- Trykk i bildet ----------  «delen | setningen | på norsk || hvorfor». hort: setningen leses, og står bare i lydteksten */
+const ibilde = (bilde, tekst, hort) => { const l = L(tekst).map(x => { const [a, h] = del(x, "||"); return [...del(a), h]; }); return (r, n) => { const [k, s, nb, h] = r.av(vindu(l, n)); return { type: "trykk", bilde, svar: k, blant: [...new Set(l.map(x => x[0]))], sp: hort ? "Hør, og trykk på det som passer." : `Les, og trykk på det som passer.\n\n<${s}>`, ...(hort ? hor(s) : {}), losning: [{ t: `<${s}> (${nb})` }, { t: h }], hint: "Let etter ett eller to ord du kjenner. De holder ofte." }; }; };
 const diktat = tekst => { const l = L(tekst).map(x => del(x)); return (r, n) => { const [s, nb] = r.av(vindu(l, n)); return TE(sp("diktat", n), s, `<${s}> (${nb})`, { ...ES, ...hor(s, `Skriv denne setningen på spansk: «${nb}» Ordene, i tilfeldig rekkefølge: <${tilfeldig(s.length * 7).bland(ordrens(s).toLowerCase().split(" ")).join(" / ")}>`), hint: hj("diktat", n, "Hør én gang for å forstå, og én gang til mens du skriver.") }); }; };
 /* ---------- Par som kan blandes fritt ----------  «a = b || forklaring». norsk: siden som er på norsk ("a", "b" eller "ab") */
 const parbank = tekst => L(tekst).map(x => { const [p, h = ""] = del(x, "||"), i = p.indexOf(" = "); if (i < 0) throw new Error("Par: " + x); return { a: p.slice(0, i).trim(), b: p.slice(i + 3).trim(), h }; });
@@ -349,7 +351,7 @@ const MER = spm(`C Enig eller uenig? | enig: Tienes razón. ; Pienso lo mismo. ;
 C Enig eller uenig? | enig: Estoy de acuerdo. ; Exacto. ; A mí también me lo parece. / uenig: ¡Qué va! ; No es verdad. ; No lo veo así. || <¡Qué va!> = overhodet ikke.
 R Fra det du liker minst til det du liker best. | Lo odio. / No me gusta mucho. / Me gusta. / Me gusta mucho. / Me encanta. || <Odiar> er sterkest negativt, <encantar> sterkest positivt.
 R Sett meningen sammen til et godt lite innlegg. | Creo que los animales no deben estar en el circo. / En primer lugar, viven en espacios muy pequeños. / Además, viajan mucho y sufren estrés. / Por eso prefiero los circos sin animales. || Mening, første grunn, ny grunn, konklusjon.
-F ¿Qué frases expresan una opinión? | Creo que es injusto. ; Me parece genial. ; Para mí, es lo más importante. | El tren sale a las dos. ; Madrid es la capital de España. || De to siste er fakta som kan sjekkes.
+F ¿Qué frases expresan una opinión? | Creo que es injusto. ; Me parece genial. ; Para mí, es lo más importante. | El tren sale a las dos. ; Madrid es la capital de España. || Når toget går, og hva hovedstaden heter, er fakta som kan sjekkes.
 F ¿Qué frases expresan una opinión? | En mi opinión, es caro. ; Es el mejor libro del mundo. | Cuesta veinte euros. ; Tiene doscientas páginas. ; Se publicó en 2015. || Pris, sidetall og år kan sjekkes. «Best i verden» er en mening.`);
 ferd({ id: "es10-mening", kap: "Mer å si noe med", navn: "Si hva du mener", ikon: "creo", om: "Mene, begrunne, være enig og være uenig på en god måte.",
   forklar: () => [
@@ -622,7 +624,7 @@ T Bind sammen med to ord: <Perdí el tren. Llegué tarde.> → <Perdí el tren, 
 G Fyll ut. | Me gusta mi barrio [porque|pero|sino] es tranquilo, [pero|porque|e] a veces es aburrido. [Por eso|Porque|Aunque] los sábados voy al centro. || Grunn, motsetning, følge.
 G Fyll ut. | [Aunque|Porque|Si] Thiago vive en Buenos Aires, no le gusta el tango. [En cambio|Es decir|Por eso], le encanta el rock argentino. || Uventet, og så en motsetning.
 G Fyll ut. | [Cuando|Si|Aunque] era pequeña, vivía en un pueblo. [Como|Pero|Así que] no había cine, veíamos películas en la plaza. || <Cuando> = da. <Como> først i setningen = siden.
-G Fyll ut. | Quiero aprender español [e|y|o] inglés, [no solo|ni|si] para viajar, [sino también|pero|además que] para trabajar. || <E> foran i-lyd, og <no solo … sino también>.
+G Fyll ut. | Quiero aprender español [e|y|u] inglés, [no solo|ni|si] para viajar, [sino también|pero|además que] para trabajar. || <E> foran i-lyd, og <no solo … sino también>.
 M Trykk på setningen som er feil. | Creo que viene mañana. / Creo viene mañana. / Dice que viene mañana. / Sé que viene mañana. | 1 || <Que> kan ikke sløyfes, slik «at» kan på norsk.
 s <Por que>, <porque> og <¿por qué?> skrives forskjellig og brukes forskjellig. | V || <¿Por qué?> spør, <porque> svarer. <Por que> i to ord uten aksent er sjeldent.`);
 const PPU_L = parbank(`por favor = vær så snill
@@ -979,13 +981,22 @@ Er frokosten inkludert? | ¿Está incluido el desayuno? = ¿El desayuno está in
 Toget er en time forsinket. | El tren tiene una hora de retraso. = El tren lleva una hora de retraso. = El tren viene con una hora de retraso. | está/tarde
 Når må vi forlate rommet? | ¿A qué hora tenemos que dejar la habitación? = ¿Cuándo tenemos que dejar la habitación? = ¿A qué hora hay que dejar la habitación? = ¿Cuándo hay que dejar la habitación? | salir/es`));
 const tema = (id, kap, navn, ikon, om, G, forklar, egne) => ferd({ id, kap, navn, ikon, om, forklar, oppgave: glose(G, egne, .42), rask: (r, n) => F.es.raskGlose(G, r, n) });
+const RSB = ibilde("es-calle", `tren | Salió de la estación a las nueve y paró en Toledo. | Det dro fra stasjonen klokka ni og stoppet i Toledo. || <La estación> og et stopp i en annen by: toget.
+avion | Tuvimos que estar en el aeropuerto dos horas antes. | Vi måtte være på flyplassen to timer før. || <El aeropuerto> = flyplassen.
+barco | El mar estaba tranquilo y vimos delfines. | Sjøen var rolig, og vi så delfiner. || Bare fra båten er man midt på sjøen (<el mar>).
+bicicleta | Fui sin pagar, sin gasolina y con casco. | Jeg dro uten å betale, uten bensin og med hjelm. || Ingen bensin, men hjelm (<casco>): sykkelen.
+metro | Va por debajo de la ciudad y nunca hay atascos. | Den går under byen, og det er aldri kø. || <Por debajo de> = under. T-banen.
+taxi | Le dije la dirección al conductor y me llevó hasta la puerta. | Jeg sa adressen til sjåføren, og han kjørte meg helt til døra. || Du forteller sjåføren hvor du skal.
+autobus | Estuvimos veinte minutos en la parada y al final llegaron dos juntos. | Vi stod tjue minutter på holdeplassen, og til slutt kom det to samtidig. || <La parada> = holdeplassen.
+semaforo | Estaba en rojo, así que esperamos. | Det var rødt, så vi ventet. || <En rojo> = på rødt: trafikklyset.`);
 tema("es10-reise", "Temaer", "Reise og overnatting", "🧳", "Billetter, forsinkelser og hotell: ordene du trenger når noe skal bestilles eller har gått galt.", GRS, () => [
-  { t: "Først transporten. Du kjenner mange av kjøretøyene fra før. Dette er ordene rundt:", f: bordL(GRS, 0, 11) },
+  { t: "Først transporten. Du kjenner mange av kjøretøyene fra før. Trykk på dem for å høre ordene.", f: F.bilde("es-calle", { utforsk: true, alt: "En gate med biler, buss, sykkel og andre kjøretøy" }) },
+  { t: "Dette er ordene rundt:", f: bordL(GRS, 0, 11) },
   { t: "<Un billete de ida> er en vei, <de ida y vuelta> er tur-retur. I Latin-Amerika heter billetten ofte <el boleto> eller <el pasaje>.", f: prat([["Amina", "Dos billetes para Granada, por favor."], ["Empleado", "¿Ida y vuelta?"], ["Amina", "No, solo ida."]], ["To billetter til Granada, takk.", "Tur-retur?", "Nei, bare én vei."]) },
   { t: "Så stedet du skal sove:", f: bordL(GRS, 11, 16) },
   { t: "Merk at <perder> både er å miste noe og å komme for sent til noe: <He perdido el billete. He perdido el tren.>" },
   { t: "Tre setninger som redder deg når noe går galt:", f: bokser([["<Mi maleta no ha llegado.>", "Kofferten min har ikke kommet.", "rod"], ["<¿Hay otro tren hoy?>", "Går det et annet tog i dag?", "bla"], ["<Tengo una reserva a nombre de …>", "Jeg har en bestilling i navnet …", "gronn"]]) }
-], [[replikk(RSM), forst(RSQ, 0, 6)], [replikk(RSM), forst(RSQ, 0, 9)], [replikk(RSM), av(RSQ), RSO.bygg], [replikk(RSM), RSO.bygg, av(RSQ), RSO.skriv], [RSO.skriv, av(RSQ), RSO.bygg]]);
+], [[replikk(RSM), forst(RSQ, 0, 6), RSB], [replikk(RSM), forst(RSQ, 0, 9), RSB], [replikk(RSM), av(RSQ), RSO.bygg, RSB], [replikk(RSM), RSO.bygg, av(RSQ), RSO.skriv], [RSO.skriv, av(RSQ), RSO.bygg]]);
 
 const GVE = glos(`la amistad # vennskap # La [amistad] es muy importante. # Vennskap er veldig viktig.
 el mejor amigo # bestevenn # Diego es mi [mejor amigo]. # Diego er bestevennen min.
@@ -1070,13 +1081,21 @@ Skal vi møtes klokka seks? | ¿Quedamos a las seis? = ¿Nos vemos a las seis? =
 Hun ble forelsket i en musiker. | (Ella) se enamoró de un músico. = (Ella) se enamoró de una música. | en/con || <Enamorarse de>, ikke <en>.
 Kan du gi meg et råd? | ¿Me das un consejo? = ¿Me puedes dar un consejo? = ¿Puedes darme un consejo? | yo/a
 En god venn hører på deg og dømmer deg ikke. | Un buen amigo te escucha y no te juzga. = Una buena amiga te escucha y no te juzga. | bueno/oye || <Juzgar> = dømme. <Bueno> blir <buen> foran hankjønn entall.`));
+const VEB = ibilde("es-emociones", `triste | Mi mejor amigo se mudó a otra ciudad y lo echo mucho de menos. | Bestevennen min flyttet til en annen by, og jeg savner ham mye. || Savn: <triste>.
+enfadado | Leyó mis mensajes sin permiso. ¡No me lo puedo creer! | Hen leste meldingene mine uten lov. Det er ikke til å tro! || <Sin permiso> = uten lov. <Enfadado> = sint.
+cansado | Hablamos hasta las tres de la mañana y hoy me duermo en clase. | Vi snakket til klokka tre om natta, og i dag sovner jeg i timen. || Lite søvn: <cansado>.
+nervioso | Voy a pedirle perdón y no sé qué decir. Me tiemblan las manos. | Jeg skal be om unnskyldning og vet ikke hva jeg skal si. Hendene mine skjelver. || <Temblar> = skjelve. <Nervioso>.
+sorprendido | ¿Una fiesta para mí? ¡No sabía nada! | En fest for meg? Jeg visste ingenting! || <¡No sabía nada!> viser at det kom brått på.
+enamorado | Sonríe cada vez que recibe un mensaje de ella. | Han smiler hver gang han får en melding fra henne. || Smilet kommer bare av meldingene fra **henne**: <enamorado>, forelsket.
+aburrido | Son las cuatro, nadie contesta y ya he contado las baldosas del suelo. | Klokka er fire, ingen svarer, og jeg har alt telt flisene på gulvet. || Den som teller fliser, har ingenting å gjøre: <aburrido>.`);
 tema("es10-venner", "Temaer", "Vennskap og forhold", "🤝", "Bli kjent, bli uvenner, bli venner igjen, og snakke om hva som betyr noe.", GVE, () => [
+  { t: "Følelser først. Trykk på ansiktene for å høre ordene. Jenter sier <contenta, enfadada, cansada>, men <triste> er likt for alle.", f: F.bilde("es-emociones", { utforsk: true, alt: "Ansikter med ulike følelser" }) },
   { t: "Ord for folk og det som er mellom dem:", f: bordL(GVE, 0, 9) },
   { t: "Et vennskap har opp- og nedturer. Verbene følger ofte dette mønsteret:", f: tab([["Spansk", "Norsk"], ["<conocerse>", "bli kjent"], ["<llevarse bien>", "komme godt overens"], ["<discutir>", "krangle"], ["<pedir perdón>", "be om unnskyldning"], ["<hacer las paces>", "bli venner igjen"]]) },
   { t: "<Quedar con> bruker du hele tiden i Spania: avtale å møtes.", f: prat([["Lucía", "¿Quedamos el sábado?"], ["Andrés", "Vale. ¿A qué hora?"], ["Lucía", "A las cinco, en la plaza."]], ["Skal vi møtes på lørdag?", "Greit. Når da?", "Klokka fem, på torget."]) },
   { t: "Vær forsiktig med <discutir>. Det ligner på «diskutere», men betyr oftest å krangle.", f: feilrett([["Me enamoré en Pablo.", "Me enamoré de Pablo."], ["Confío a ti.", "Confío en ti."]]) },
   { t: "Savne heter <echar de menos> i Spania og <extrañar> i Latin-Amerika. Skal du gi råd, kan du begynne med <¿Por qué no …?> (hvorfor ikke …) eller <Puedes …> (du kan …)." }
-], [[replikk(VEM), forst(VEQ, 0, 6)], [replikk(VEM), forst(VEQ, 0, 10)], [replikk(VEM), av(VEQ), VEO.bygg], [replikk(VEM), VEO.bygg, av(VEQ), VEO.skriv], [VEO.skriv, av(VEQ), VEO.bygg]]);
+], [[replikk(VEM), forst(VEQ, 0, 6), VEB], [replikk(VEM), forst(VEQ, 0, 10), VEB], [replikk(VEM), av(VEQ), VEO.bygg, VEB], [replikk(VEM), VEO.bygg, av(VEQ), VEO.skriv], [VEO.skriv, av(VEQ), VEO.bygg]]);
 
 const GME = glos(`la red social # sosialt medium|sosialt nettverk # Es una [red social] nueva. # Det er et nytt sosialt medium.
 el móvil|el celular # mobil|mobiltelefon # Mi [móvil] no tiene batería. # Mobilen min er tom for strøm.
@@ -1234,7 +1253,7 @@ V No llueve durante muchos meses. ¿Cómo se llama eso? | una sequía | una inun
 V Llueve muchísimo y el agua entra en las casas. ¿Cómo se llama eso? | una inundación | una sequía | una selva | un humo || <La inundación> = oversvømmelse.
 V ¿Qué energía es renovable? | la energía solar | el petróleo | el carbón | el gas natural || Sola tar ikke slutt. <Petróleo> = olje, <carbón> = kull.
 V Ya no usas tu bolsa vieja como bolsa, sino para guardar zapatos. ¿Qué has hecho? | La he reutilizado. | La he contaminado. | La he apagado. | La he plantado. || Du bruker den om igjen: <reutilizar>.
-F ¿Qué puedes hacer en casa por el medio ambiente? | apagar la luz ; separar la basura ; comer las sobras | tirar aceite al río ; dejar el agua abierta || <Las sobras> = restene.
+F ¿Qué puedes hacer en casa por el medio ambiente? | apagar la luz ; separar la basura ; comer las sobras | tirar aceite al río ; dejar el grifo abierto || <Las sobras> = restene.
 v <Separar la basura> – hva betyr det? | Å kildesortere | Å gå ut med søpla | Å kaste søppel på gata | Å brenne søppel || Ord for ord: skille søpla.
 v På flaska står det <Retornable>. Hva betyr det? | Den kan leveres tilbake | Den er av plast | Den er tom | Den må ikke åpnes || <Retornar> = returnere.
 S El Amazonas es una selva y también un río. | V || Elva heter <el (río) Amazonas>, og regnskogen kalles <la Amazonia> eller <la selva amazónica>. Navnet brukes om begge.

@@ -70,7 +70,7 @@ const FIGUR = {}, lesSp = linje => {
     case "W": return { type: "bygg", svar: D(x[0], " / "), ekstra: x[1] ? D(x[1], " / ") : [], ...(x[2] ? { ogsaa: D(x[2], " ; ") } : {}), skille: " ", ...ES, ...mer };
     case "M": return { type: "merk", tekst: x[0], ...ES, ...mer };
     case "m": return { type: "merk", biter: D(x[0], " / "), svar: x[1].split(",").map(Number), ...mer };
-    case "D": return { type: "tekst", ...ES, ...mer, sp: "Hør, og skriv det du hører.", lyd: w(D(x[0], " / ")[0]), lydtekst: `Skriv på spansk: «${sp}»`, svar: D(x[0], " / ") };
+    case "D": return { type: "tekst", ...ES, ...mer, sp: "Hør, og skriv det du hører.", lyd: w(D(x[0], " / ")[0]), lydtekst: `Skriv denne setningen på spansk: «${sp}» Ordene er, i alfabetisk rekkefølge: ${w(D(x[0], " / ")[0].replace(/[¿?¡!.,]/g, "").toLowerCase().split(/\s+/).sort((a, b) => a.localeCompare(b, "es")).join(", "))}`, svar: D(x[0], " / ") };
     case "L": case "l": return { type: "valg", ...mer, sp: x[0], lyd: w(sp), lydtekst: w(sp), svar: x[1], feil: x.slice(2), ...(k === "l" ? ES : {}) };
     case "O": return { type: "valg", ...ES, ...mer, sp: "Hør ordet. Hvordan skrives det?", lyd: w(x[0]), lydtekst: `Det høres omtrent ut som «${sp}».`, svar: x[0], feil: x.slice(1) };
   } throw new Error("Ukjent kode: " + linje); };
@@ -105,13 +105,14 @@ const bøy = v => (r, n) => { const o = F.es.boying(v, "presente", n, r); return
 const snakk = t => { const l = L(t).map(x => { const [q, svar, betyr, s] = del(x.replace(/^\d+ /, "")), g = x.split(" ")[0]; if (!s) throw new Error("Snakk: " + x); return { g, q, svar, betyr, s: s.split(" ; ") }; }); return (r, n) => { const x = r.av(G5(l, n)), skjul = x.q[0] === "!"; return { type: "snakk", sp: skjul ? x.q.slice(1).trim() : x.q, svar: x.svar, betyr: x.betyr, sjekk: x.s, ...(skjul ? { skjul: true } : {}), losning: `<${x.svar}> (${x.betyr})` }; }; };
 const fri = t => { const l = L(t).map(x => { const [q, min, s, eks, nb] = del(x.replace(/^\d+ /, "")), g = x.split(" ")[0]; if (!nb) throw new Error("Fri: " + x); return { g, q, min: +min, s: s.split(" ; "), eks, nb }; }); return (r, n) => { const x = r.av(G5(l, n)); return { type: "fri", ...ES, sp: x.q, min: x.min, sjekk: x.s, eksempel: `<${x.eks}>`, losning: `Eksempelet på norsk: ${x.nb}`, hint: "Bruk setninger du kan fra før. Korte og riktige setninger er bedre enn lange og uklare." }; }; };
 
-/* ---------- Tekster å lese og høre ----------  «#123 Tittel», avsnitt, så spørsmålene */
-const tekster = t => t.trim().split(/\n(?=#[1-5]+ )/).map(b => { const l = b.trim().split("\n").map(x => x.trim()), m = /^#([1-5]+) (.+)$/.exec(l[0]), i = l.findIndex(x => /^[1-5]+[A-Za-z] /.test(x)); return { g: m[1], tittel: m[2], x: l.slice(1, i).join("\n").trim(), q: l.slice(i).filter(Boolean).map(lesSp) }; });
-const lesing = l => (r, n) => { const x = r.av(G5(l, n)), q = G5(x.q, n), v = r.trekk(q.map((_, i) => i), Math.min(4, q.length)); return { passasje: { tittel: x.tittel, tekst: x.x, ...ES }, deler: q.filter((_, i) => v.includes(i)).map(y => y.o) }; };
+/* ---------- Tekster å lese og høre ----------  «#123 Tittel», avsnitt, «* nytt ord = betydning ; …» når teksten har ord som ikke er lært, så spørsmålene */
+const nyeOrd = l => l.filter(x => x.startsWith("* ")).flatMap(x => x.slice(2).split(" ; ")).map(x => x.split(" = ")).map(([a, b]) => `<${a}> = ${b}`).join(", ");
+const tekster = t => t.trim().split(/\n(?=#[1-5]+ )/).map(b => { const l = b.trim().split("\n").map(x => x.trim()), m = /^#([1-5]+) (.+)$/.exec(l[0]), i = l.findIndex(x => /^[1-5]+[A-Za-z] /.test(x)); return { g: m[1], tittel: m[2], x: l.slice(1, i).filter(x => !x.startsWith("* ")).join("\n").trim(), ny: nyeOrd(l), q: l.slice(i).filter(Boolean).map(lesSp) }; });
+const lesing = l => (r, n) => { const x = r.av(G5(l, n)), q = G5(x.q, n), v = r.trekk(q.map((_, i) => i), Math.min(4, q.length)); return { passasje: { tittel: x.tittel, tekst: x.x, ...(x.ny ? { fig: `<p lang="nb" style="font-size:.88em;line-height:1.5;margin:0 0 10px;padding:6px 10px;border-left:4px solid var(--kant)"><b>Nye ord:</b> ${T(e(x.ny))}</p>` } : {}), ...ES }, deler: q.filter((_, i) => v.includes(i)).map(y => y.o) }; };
 
-// Det man hører: «#12 Hvem og hva», det som sies, «= på norsk», så spørsmålene
-const opptak = t => t.trim().split(/\n(?=#[1-5]+ )/).map(b => { const l = L(b), m = /^#([1-5]+) (.+)$/.exec(l[0]); if (l[2][0] !== "=") throw new Error("Opptak: " + l[0]); return { g: m[1], om: m[2], s: l[1], nb: l[2].slice(1).trim(), q: l.slice(3).map(lesSp) }; });
-const lytting = l => (r, n) => { const x = r.av(l.filter(y => G5(y.q, n).length && y.g.includes(String(n)))), q = r.av(G5(x.q, n)).o; return { ...q, sp: `${x.om}\n\n${q.sp}`, lyd: `<${x.s}>`, lydtekst: `<${x.s}>`, losning: `${[].concat(q.losning)[0]} Du hørte: <${x.s}> (${x.nb})` }; };
+// Det man hører: «#12 Hvem og hva», det som sies, «= på norsk», kanskje «* nytt ord = betydning», så spørsmålene
+const opptak = t => t.trim().split(/\n(?=#[1-5]+ )/).map(b => { const l = L(b), m = /^#([1-5]+) (.+)$/.exec(l[0]); if (l[2][0] !== "=") throw new Error("Opptak: " + l[0]); return { g: m[1], om: m[2], s: l[1], nb: l[2].slice(1).trim(), ny: nyeOrd(l), q: l.slice(3).filter(x => !x.startsWith("* ")).map(lesSp) }; });
+const lytting = l => (r, n) => { const x = r.av(l.filter(y => G5(y.q, n).length && y.g.includes(String(n)))), q = r.av(G5(x.q, n)).o; return { ...q, sp: `${x.om}${x.ny ? ` Nye ord: ${x.ny}.` : ""}\n\n${q.sp}`, lyd: `<${x.s}>`, lydtekst: `<${x.s}>`, losning: `${[].concat(q.losning)[0]} Du hørte: <${x.s}> (${x.nb})` }; };
 
 /* ---------- Figurer til forklaringene ---------- */
 const TT = s => T(e(s)), hx = f => FARGE[f] || f, an = (k, d, v = .5) => `class="a-${k}" style="--d:${rd(d)}s;--v:${v}s;`, tab = (l, o) => F.tabell(l.map(r => r.map(e)), o);
@@ -129,7 +130,7 @@ Lucía [baila|bailo|bailas] flamenco. | Lucía danser flamenco. | el | (bailar)
 Tú [cantas|canto|canta] muy bien. | Du synger veldig bra. | tu | (cantar) | = Cantás muy bien.
 Mi padre [trabaja|trabajo|trabajan] en un hospital. | Faren min jobber på et sykehus. | el | (trabajar)
 Yo [escucho|escucha|escuchan] música. | Jeg hører på musikk. | yo | (escuchar)
-¿[Estudias|Estudio|Estudia] inglés? | Lærer du engelsk på skolen? | tu | (estudiar)
+¿[Estudias|Estudio|Estudian] inglés? | Lærer du engelsk på skolen? | tu | (estudiar)
 Camila [monta|monto|montan] en bici. | Camila sykler. | el | (montar) | = Camila anda en bici.
 Nosotros [cocinamos|cocinan|cocináis] pasta. | Vi lager pasta. | nos | (cocinar)
 Mis abuelos [viajan|viajamos|viaja] a Chile. | Besteforeldrene mine reiser til Chile. | ellos | (viajar)
@@ -138,7 +139,7 @@ Mateo y yo [dibujamos|dibujan|dibujo] un gato. | Mateo og jeg tegner en katt. | 
 Los chicos [nadan|nada|nadamos] en el mar. | Guttene svømmer i havet. | ellos | (nadar)
 Yo no [compro|compra|compras] café. | Jeg kjøper ikke kaffe. | yo | (comprar)
 Thiago y Camila [hablan|hablamos|habla] por teléfono. | Thiago og Camila snakker i telefonen. | ellos | (hablar) | = Camila y Thiago hablan por teléfono.
-¿[Tomas|Toma|Tomo] el autobús? | Tar du bussen? | tu | (tomar) | = ¿Coges el autobús?
+¿[Tomas|Toman|Tomo] el autobús? | Tar du bussen? | tu | (tomar) | = ¿Coges el autobús?
 Mi equipo [gana|gano|ganan] el partido. | Laget mitt vinner kampen. | el2 | (ganar)
 Lucía y tú [bailáis|bailan|bailas] muy bien. | Du og Lucía danser veldig bra. | vos | (bailar) | = Tú y Lucía bailáis muy bien. / Tú y Lucía bailan muy bien. / Lucía y tú bailan muy bien.
 Hoy [cenamos|cena|cenáis] a las nueve. | I dag spiser vi kveldsmat klokka ni. | nos | (cenar) | = Cenamos a las nueve hoy.
@@ -147,7 +148,7 @@ Mis amigos [estudian|estudia|estudiamos] en Madrid. | Vennene mine studerer i Ma
 ["¿Vosotros", "Lucía y tú"].forEach(q => { const x = ARSET.find(y => y.s.startsWith(q)); if (q[0] === "L") { x.s = x.s.replace("|bailan|", "|bailamos|"); x.pluss.push("bailan"); } });
 const VEND = (rot, l) => l.map((x, i) => [F.es.PRON[i].split(",")[0], `<${rot}><**${x}**>`]);
 const slutt = (v, navn) => tab([["Hvem", `<${v}>`, "Endelse"], ...[0, 1, 2, 3, 4, 5].map(i => { const f = F.es.verb(v, i, "presente"), rot = v.slice(0, -2); return [`<${F.es.PRON[i].split(",")[0]}> (${["jeg", "du", "han", "vi", "dere", "de"][i]})`, `<${f}>`, `**-${f.slice(rot.length)}**`]; })]);
-const hvemEr = V => (r, n) => { const v = r.av(V), i = r.hel(0, 5), f = F.es.verb(v, i, "presente"), H = ["Jeg", "Du", "Han eller hun", "Vi", "Dere", "De"]; return { type: "valg", sp: `Hvem gjør det? <${stor(f)}.> (<${v}> = ${F.es.betyr(v).split(/[,(]/)[0].trim()})`, svar: H[i], feil: r.trekk(H.filter((_, k) => k !== i), 3), losning: `Endelsen **-${f.slice(v.length - 2)}** viser hvem det er: ${H[i].toLowerCase()}.${i === 5 ? " Formen brukes også med <ustedes>." : ""}` }; };
+const hvemEr = V => (r, n) => { const v = r.av(V), i = r.hel(0, 5), f = F.es.verb(v, i, "presente"), H = ["Jeg", "Du", "Han eller hun", "Vi", "Dere", "De"]; return { type: "valg", sp: `Hvem gjør det? <${stor(f)}.> (<${v}> = ${F.es.betyr(v).split(/[,(]/)[0].trim()})`, svar: H[i], feil: r.trekk(H.filter((_, k) => k !== i && !(i === 4 && k === 1)), 3), losning: `Endelsen **-${f.slice(v.length - 2)}** viser hvem det er: ${H[i].toLowerCase()}.${i === 5 ? " Formen brukes også med <ustedes>." : ""}` }; };
 const endelse = V => (r, n) => { const v = r.av(V), i = r.hel(0, 5), P = ["yo", "tú", "ella", "nosotros", "vosotros", "ellos"], ok = F.es.verb(v, i, "presente"), rot = v.slice(0, -2), f = [0, 1, 2, 3, 4, 5].filter(k => k !== i).map(k => F.es.verb(v, k, "presente").slice(rot.length)); return { type: "fyll", ...ES, sp: `Velg riktig endelse av <${v}> (${F.es.betyr(v).split(/[,(]/)[0].trim()}).`, tekst: `${P[i]} ${rot}-[${[ok.slice(rot.length), ...r.trekk(f, 3)].join("|")}]`, losning: `<${P[i]} ${ok}>: ta bort **-${v.slice(-2)}**, og legg til **-${ok.slice(rot.length)}**.` }; };
 const ARSP = sp(`12N Hva gjør du for å bøye <hablar> i nåtid? | Tar bort -ar og legger til en endelse | Legger endelsen etter hele verbet | Bytter ut det første ordet i setningen || <Hablar> uten -ar er <habl->. Så legger du til <-o, -as, -a …>
 12N Norsk sier «jeg snakker, du snakker, vi snakker». Hva er annerledes på spansk? | Verbet får ny endelse for hver person | Verbet står alltid sist i setningen | Verbet får bare endelse i spørsmål || <Hablo, hablas, hablamos>: seks personer, seks former.
@@ -177,19 +178,19 @@ const EISET = setninger(`Yo [vivo|vives|vive] en Oslo. | Jeg bor i Oslo. | yo | 
 Yo [como|comes|come] pan con queso. | Jeg spiser brød med ost. | yo | (comer)
 Thiago [lee|leo|lees] un libro. | Thiago leser ei bok. | el | (leer)
 Mateo [vive|vivo|vives] en México. | Mateo bor i Mexico. | el | (vivir)
-¿[Bebes|Bebe|Bebo] café? | Drikker du kaffe? | tu | (beber)
+¿[Bebes|Beben|Bebo] café? | Drikker du kaffe? | tu | (beber)
 Nosotros [comemos|comimos|coméis] a las dos. | Vi spiser klokka to. | nosE | (comer)
 Nosotros [vivimos|vivemos|viven] en una casa pequeña. | Vi bor i et lite hus. | nosI | (vivir)
-Mis primos [viven|vive|vivimos] en Bergen. | Søskenbarna mine bor i Bergen. | ellos | (vivir)
+Mis primos [viven|vive|vivimos] en Bergen. | Søskenbarna mine bor i Bergen. | ellos | (vivir) | = Mis primas viven en Bergen.
 ¿Dónde [vives|vivo|vive] tú? | Hvor bor du? | tu | (vivir)
-Camila [escribe|escribo|escriba] un mensaje. | Camila skriver en melding. | el | (escribir)
+Camila [escribe|escribo|escribes] un mensaje. | Camila skriver en melding. | el | (escribir)
 Los alumnos [aprenden|aprende|aprendemos] español. | Elevene lærer spansk. | ellos | (aprender)
 Yo no [comprendo|comprende|comprendes] la pregunta. | Jeg forstår ikke spørsmålet. | yo | (comprender) | = No entiendo la pregunta.
 Hugo y yo [compartimos|compartemos|comparten] la habitación. | Hugo og jeg deler rom. | nosI | (compartir) | = Yo y Hugo compartimos la habitación. / Hugo y yo compartimos habitación.
-¿Vosotros [corréis|corrís|corren] en el parque? | Løper dere i parken? | vosE | (correr) | = ¿Ustedes corren en el parque?
+¿Vosotros [corréis|corrís|corren] en el parque? | Løper dere i parken? | vosE | (correr) | = ¿Ustedes corren en el parque? / ¿Vosotros corréis por el parque?
 ¿Vosotros [vivís|vivéis|viven] cerca? | Bor dere i nærheten? | vosI | (vivir) | = ¿Ustedes viven cerca?
 La tienda [abre|abro|abren] a las diez. | Butikken åpner klokka ti. | el | (abrir)
-Mis abuelos [leen|lee|leemos] el periódico. | Besteforeldrene mine leser avisen. | ellos | (leer)
+Mis abuelos [leen|lee|leemos] el periódico. | Besteforeldrene mine leser avisen. | ellos | (leer) | = Mis abuelos leen el diario.
 Nosotras [escribimos|escribemos|escriben] en español. | Vi (bare jenter) skriver på spansk. | nosI | (escribir)`, {
   yo: "Jeg-formen slutter på **-o**, akkurat som ved -ar-verbene.", tu: "Du-formen slutter på **-es**.", el: "Han- og hun-formen slutter på **-e**.", nosE: "Vi-formen av -er-verb slutter på **-emos**.", nosI: "Vi-formen av -ir-verb slutter på **-imos**.", vosE: "Dere-formen av -er-verb slutter på **-éis**.", vosI: "Dere-formen av -ir-verb slutter på **-ís**.", ellos: "De-formen slutter på **-en**." });
 const EISP = sp(`12N Hvor er -er-verb og -ir-verb ulike i nåtid? | Bare i «vi» og «dere» | I alle de seks formene | Bare i «jeg» || <Comemos, coméis> og <vivimos, vivís>. De andre endelsene er like.
@@ -198,7 +199,7 @@ const EISP = sp(`12N Hvor er -er-verb og -ir-verb ulike i nåtid? | Bare i «vi�
 23C Hvilken vokal får du-formen? | -as: hablar ; bailar ; comprar / -es: comer ; vivir ; leer || -ar-verb har a i endelsen: <hablas>. De to andre gruppene har e: <comes, vives>.
 23P Koble spørsmål og svar. | ¿Dónde vives? = Vivo en Oslo. / ¿Qué comes? = Como una manzana. / ¿Qué lees? = Leo un libro. / ¿Qué bebéis? = Bebemos agua. || Du spør med -es, og svarer med -o. «Dere» blir «vi» i svaret.
 34N <Comemos pescado.> Hvem spiser fisk? | Vi | De | Dere | Du || -emos er alltid «vi».
-34N Lucía sier <vivís>, og Camila sier <viven> om det samme. Hvem snakker de til? | Flere venner | Én venn | Foreldrene sine | Seg selv || «Dere» er <vosotros vivís> i Spania og <ustedes viven> i Latin-Amerika.
+34N Lucía sier <vivís>, og Camila sier <viven> om det samme. Hvem snakker de til? | Flere venner | Én venn | En ukjent voksen | Seg selv || «Dere» er <vosotros vivís> i Spania og <ustedes viven> i Latin-Amerika.
 34R Sett formene av <vivir> i rekkefølge: jeg, du, hun, vi, dere, de. | vivo / vives / vive / vivimos / vivís / viven || Bare <vivimos> og <vivís> har i i endelsen.
 45G Skriv riktig form av verbene. (<vivir, leer, beber>) | Mi abuela [vive] en un pueblo. Por la mañana [lee] el periódico y [bebe] café. | ;;toma || Bestemoren min bor i en landsby. Om morgenen leser hun avisen og drikker kaffe. || Hun: -e.
 45G Skriv riktig form av verbene. (<comer, aprender, escribir>) | En el instituto [comemos] a las once y media. [Aprendemos] español y [escribimos] textos cortos. || På skolen spiser vi halv tolv. Vi lærer spansk og skriver korte tekster. || Alt handler om «vi»: -emos og -imos.
@@ -206,7 +207,7 @@ const EISP = sp(`12N Hvor er -er-verb og -ir-verb ulike i nåtid? | Bare i «vi�
 45T Skriv på spansk: Broren min forstår ikke. | Mi hermano no comprende. / Mi hermano no entiende. || <No> står rett foran verbet.
 45T Rett setningen: <Mis padres vive en Madrid.> | Mis padres viven en Madrid. || To personer: -en.
 5T Rett setningen: <Nosotros vivemos en Noruega.> | Nosotros vivimos en Noruega. / Vivimos en Noruega. || -ir-verb har -imos i vi-formen.
-5T Skriv på spansk: Hva spiser du til frokost? (Bruk <para el desayuno>.) | ¿Qué comes para el desayuno? / ¿Para el desayuno qué comes? / ¿Qué comés para el desayuno? / ¿Tú qué comes para el desayuno? / ¿Qué desayunas? || Mange sier bare <¿Qué desayunas?>
+5T Skriv på spansk: Hva spiser du til frokost? (Bruk <para el desayuno>.) | ¿Qué comes para el desayuno? / ¿Para el desayuno qué comes? / ¿Qué comés para el desayuno? / ¿Tú qué comes para el desayuno? / ¿Qué comes en el desayuno? / ¿Qué comes de desayuno? / ¿Qué tomas para el desayuno? / ¿Qué desayunas? / ¿Qué desayunás? || Mange sier bare <¿Qué desayunas?>
 5N Hvilken setning kan bare handle om nåtid? | <Comemos a las dos.> | <Vivimos en Oslo.> | <Hablamos español.> || <Vivimos> og <hablamos> er like i nåtid og fortid. <Comemos> er nåtid, fortid er <comimos>.`);
 ferd({ id: "es8-erir", kap: "Slik virker språket", navn: "Verb på -er og -ir i nåtid", ikon: "-er", om: "Comer og vivir, og hvor de er ulike.",
   forklar: () => [
@@ -249,21 +250,21 @@ const GU = {
   gustan: (r, n) => { const x = gvelgT(r, n), p = gpers(r, n); return { type: "fyll", ...ES, sp: `Hvilken form er riktig? «${gnb(p, x)}.»`, tekst: `${stor(gset(p, x)).replace(/gustan?/, `[${gform(x.k)}|${x.k === "f" ? "gusta" : "gustan"}|gusto]`)}.`, losning: `<${stor(gset(p, x))}.> ${GFOR(x)}` }; },
   velg: (r, n) => { const x = gvelgT(r, n), p = gpers(r, n), g = gform(x.k); return { type: "valg", ...ES, sp: `Hvordan sier du «${gnb(p, x)}»?`, svar: `${stor(gset(p, x))}.`, feil: [stor(gset(p, x)).replace(g, g === "gusta" ? "gustan" : "gusta") + ".", `Yo gusto ${x.s}.`, `${stor(p[0])} gusto ${x.s}.`], losning: `<${stor(gset(p, x))}.> ${GFOR(x)}` }; },
   person: (r, n) => { const x = gvelgT(r, n), i = n < 3 ? r.hel(0, 1) : r.hel(0, 5), p = GP[i], f = r.trekk(GP.filter((q, k) => k !== i && !(i === 2 && k === 5) && !(i === 5 && k === 2)), 3); return { type: "fyll", ...ES, sp: `Hvilket ord mangler? «${gnb(p, x)}.»`, tekst: `${i === 2 || i === 5 ? p[3] + " " : ""}[${[p[0], ...f.map(q => q[0])].map(w => i === 2 || i === 5 ? w : stor(w)).join("|")}] ${gform(x.k)} ${x.s}.`, losning: `<${stor(gset(p, x))}.> <${stor(p[0])}> viser at det er ${p[1]}.` }; },
-  skriv: (r, n) => { const x = gvelgT(r, n), p = gpers(r, n), nei = r.sjanse(.4), s = gset(p, x, nei), uten = x.s.replace(/^(el|la|los|las) /, ""); return { type: "tekst", ...ES, sp: `Skriv på spansk: «${gnb(p, x, nei)}.»`, svar: [s, `${p[3]} ${s.replace(p[3] + " ", "")}`, s.replace(p[3] + " ", ""), ...(p[0] === "os" ? [s.replace("os ", "les "), "A ustedes " + s.replace("os ", "les ")] : p[0] === "nos" ? ["A nosotras " + s] : p[0] === "te" ? ["A vos " + s] : []), ...(nei ? [] : [s.replace(/gustan?/, x.k === "f" ? "encantan" : "encanta")].slice(0, 0))].map(y => stor(y) + "."), hint: `${x.k === "f" ? "Det er flertall." : "Det er entall eller et verb."} «${stor(x.nb)}» er <${x.s}>.`, losning: `<${stor(s)}.> ${GFOR(x)}${nei ? " <No> står foran <me, te, le …>" : ""}` }; },
+  skriv: (r, n) => { const x = gvelgT(r, n), p = gpers(r, n), nei = r.sjanse(.4), s = gset(p, x, nei), uten = x.s.replace(/^(el|la|los|las) /, ""); return { type: "tekst", ...ES, sp: `Skriv på spansk: «${gnb(p, x, nei)}.»`, svar: [s, `${p[3]} ${s.replace(p[3] + " ", "")}`, s.replace(p[3] + " ", ""), ...(p[0] === "le" || p[0] === "les" ? [`${nei ? "no " : ""}${p[0]} ${gform(x.k)} ${x.s} ${liten(p[3])}`, `${nei ? "no " : ""}${p[0]} ${gform(x.k)} ${liten(p[3])} ${x.s}`] : []), ...(x.s === "los deportes" ? [s.replace("gustan los deportes", "gusta el deporte")] : x.s === "jugar al fútbol" ? [s.replace("al fútbol", "fútbol")] : x.s === "el español" ? [s.replace("español", "castellano")] : []), ...(p[0] === "os" ? [s.replace("os ", "les "), "A ustedes " + s.replace("os ", "les ")] : p[0] === "nos" ? ["A nosotras " + s] : p[0] === "te" ? ["A vos " + s] : [])].map(y => stor(y) + "."), hint: `${x.k === "f" ? "Det er flertall." : "Det er entall eller et verb."} «${stor(x.nb)}» er <${x.s}>.`, losning: `<${stor(s)}.> ${GFOR(x)}${nei ? " <No> står foran <me, te, le …>" : ""}` }; },
   sorter: r => { const a = r.trekk(GTING.filter(x => x.k !== "f"), 4), b = r.trekk(GTING.filter(x => x.k === "f"), 3); return { type: "sorter", sp: "<Me gusta> eller <me gustan>?", kurver: ["<Me gusta …>", "<Me gustan …>"], ting: r.bland([...a.map(x => [`<${x.s}>`, 0]), ...b.map(x => [`<${x.s}>`, 1])]), losning: `Entall og verb: <me gusta>. Flertall: <me gustan ${b.map(x => x.s).join(", ")}>.` }; },
-  bygg: (r, n) => { const x = gvelgT(r, n), p = gpers(r, n), nei = r.sjanse(.4), s = gset(p, x, nei); return { type: "bygg", ...ES, skille: " ", sp: `Sett sammen setningen på spansk: «${gnb(p, x, nei)}»`, svar: s.split(" "), ekstra: [x.k === "f" ? "gusta" : "gustan", ...(n > 3 ? ["gusto"] : [])], losning: `<${stor(s)}.> ${GFOR(x)}` }; },
+  bygg: (r, n) => { const x = gvelgT(r, n), p = gpers(r, n), nei = r.sjanse(.4), s = gset(p, x, nei); return { type: "bygg", ...ES, skille: " ", sp: `Sett sammen setningen på spansk: «${gnb(p, x, nei)}»`, svar: s.split(" "), ekstra: [x.k === "f" ? "gusta" : "gustan", ...(n > 3 ? ["gusto"] : [])], ...(p[0] === "le" || p[0] === "les" ? { ogsaa: [`${nei ? "no " : ""}${p[0]} ${gform(x.k)} ${x.s} ${p[3]}`, `${nei ? "no " : ""}${p[0]} ${gform(x.k)} ${p[3]} ${x.s}`] } : {}), losning: `<${stor(s)}.> ${GFOR(x)}` }; },
   hor: (r, n) => { const x = gvelgT(r, n), p = gpers(r, n), nei = r.sjanse(.5), a = GTING.filter(y => y !== x), y = r.av(a); return { type: "valg", sp: "Hør setningen. Hva betyr den?", lyd: `<${stor(gset(p, x, nei))}.>`, lydtekst: `<${stor(gset(p, x, nei))}.>`, svar: gnb(p, x, nei), feil: [gnb(p, x, !nei), gnb(p, y, nei), gnb(p, y, !nei)], losning: `<${stor(gset(p, x, nei))}.> ${nei ? "<No> foran <me, te, le> gjør setningen nektende." : "Uten <no> er det noe man liker."}` }; }
 };
 const GUSP = sp(`12N Hva betyr <me gusta el chocolate> ordrett? | «Sjokolade behager meg» | «Jeg har sjokolade» | «Min sjokolade er god» | «Gi meg sjokolade» || Sjokoladen er den som gjør noe: den behager deg. Derfor retter verbet seg etter sjokoladen.
 12N Når bruker du <gustan> og ikke <gusta>? | Når det du liker, er flertall | Når det er flere som liker noe | Når du liker noe veldig godt || <Me gustan los gatos>: kattene er flertall. <Nos gusta el fútbol>: fotball er entall, selv om vi er flere.
-23G Velg riktig ord. | – Me [gusta|gustan] bailar. ¿Y a [ti|tú|te]?¶– A mí [también|no|muy]. || Jeg liker å danse. Og du? Jeg også. || «Jeg også» er <a mí también>.
+23G Velg riktig ord: «Jeg liker å danse. Og du?» «Jeg også.» | – Me [gusta|gustan] bailar. ¿Y a [ti|tú|te]?¶– A mí [también|tampoco|muy]. || «Jeg også» er <a mí también>.
 23N Noen sier <Me gusta la pizza>, og du er enig. Hva svarer du? | <A mí también.> | <A mí no.> | <Yo soy pizza.> | <A mí tampoco.> || <También> er «også». <A mí no> er «ikke jeg».
 34N Noen sier <No me gusta el café>, og du er enig. Hva svarer du? | <A mí tampoco.> | <A mí también.> | <Sí, me gusta.> | <Yo no.> || <Tampoco> er «heller ikke».
 34N Hvor sterkt er det? Hvilket uttrykk er sterkest? | <Me encanta el fútbol.> | <Me gusta el fútbol.> | <Me gusta mucho el fútbol.> | <Me gusta un poco el fútbol.> || <Me encanta> er «jeg elsker». Det følger samme mønster: <me encantan los gatos>.
 34R Sett dem i rekkefølge, fra liker minst til liker best. | no me gusta nada / no me gusta mucho / me gusta / me encanta || <Nada> er «ikke i det hele tatt».
 34N Hvem liker flamenco? <A Lucía le gusta el flamenco.> | Lucía | Jeg | Flamencoen | Alle || <A Lucía> og <le> viser til den samme personen.
-45T Svar på spansk med hel setning: <¿Te gusta el queso?> Ja. | Sí, me gusta el queso. / Me gusta el queso. / Sí, me gusta. / Sí, me gusta mucho. / Sí, me gusta mucho el queso. / Sí, me encanta el queso. / Sí, a mí me gusta el queso. || <Te> i spørsmålet blir <me> i svaret.
-45T Skriv spørsmålet på spansk: Liker du katter? | ¿Te gustan los gatos? / ¿A ti te gustan los gatos? / ¿Te gustan los gatos a ti? / ¿A vos te gustan los gatos? || Kattene er flertall: <gustan>. Artikkelen må være med på spansk.
+45T Svar på spansk med hel setning: <¿Te gusta el queso?> Ja. | Sí, me gusta el queso. / Me gusta el queso. / Sí, me gusta. / Sí, me gusta mucho. / Sí, me gusta mucho el queso. / Sí, me encanta el queso. / Sí, me encanta. / Sí, el queso me gusta. / Sí, a mí me gusta el queso. || <Te> i spørsmålet blir <me> i svaret.
+45T Skriv spørsmålet på spansk: Liker du katter? | ¿Te gustan los gatos? / ¿A ti te gustan los gatos? / ¿Te gustan los gatos a ti? / ¿A vos te gustan los gatos? / ¿Le gustan los gatos? / ¿A usted le gustan los gatos? || Kattene er flertall: <gustan>. Artikkelen må være med på spansk.
 45T Rett setningen: <Me gusta los perros.> | Me gustan los perros. / A mí me gustan los perros. || Flertall: <gustan>.
 45T Rett setningen: <Yo gusto la música.> | Me gusta la música. / A mí me gusta la música. || Det er musikken som «behager»: <me gusta>.
 5T Rett setningen: <Me gusta fútbol.> | Me gusta el fútbol. / A mí me gusta el fútbol. || Når du snakker om det du liker, må artikkelen være med: <el fútbol>.
@@ -284,7 +285,7 @@ const SPO = ord(`¿Qué? | Hva?
 ¿Quién? | Hvem? (én person)|Hvem?
 ¿Quiénes? | Hvem? (flere)|Hvem?
 ¿Dónde? | Hvor?
-¿Adónde? | Hvor hen?
+¿Adónde? | Hvor hen?|Hvor?
 ¿De dónde? | Hvor fra?|Hvorfra?
 ¿Cuándo? | Når?
 ¿Cómo? | Hvordan?
@@ -306,13 +307,13 @@ Quiénes | son ellos | Son mis primos. | Hvem er de? | 2
 Cómo | es tu profesora | Es muy simpática. | Hvordan er læreren din? | 2
 Cuántas | hermanas tienes | Tengo dos. | Hvor mange søstre har du? | 2
 Dónde | está mi mochila | Está en la silla. | Hvor er sekken min? | 2
-Cuándo | empieza la clase | A las ocho. | Når begynner timen? | 2`).map(x => { const [q, rest, svar, nb, k] = del(x); return { q, rest, svar, nb, k: +k }; }), SPALLE = ["Qué", "Quién", "Dónde", "De dónde", "Cuándo", "Cómo", "Por qué", "Cuánto", "Cuántos", "Cuál"], spUt = { "Cuál": ["Qué"], "Qué": ["Cuál"], "Quiénes": ["Quién"], "Cuántas": ["Cuántos", "Cuánto"], "Cuántos": ["Cuánto"], "Cuánto": ["Cuántos"], "Dónde": ["De dónde"], "De dónde": ["Dónde"], "Cómo": [] };
+Cuándo | empieza la clase | A las ocho. | Når begynner timen? | 2`).map(x => { const [q, rest, svar, nb, k] = del(x); return { q, rest, svar, nb, k: +k }; }), SPALLE = ["Qué", "Quién", "Dónde", "De dónde", "Cuándo", "Cómo", "Por qué", "Cuánto", "Cuántos", "Cuál"];
 const spk = n => SPQ.filter(x => n > 1 || x.k === 1), SQ = {
   ord: (r, n) => { const x = r.av(spk(n)), f = r.trekk(SPALLE.filter(q => q !== x.q && !(x.rest === "te llamas" && q === "Por qué") && !(x.q === "Cuándo" && ["Cómo", "Por qué", "Dónde"].includes(q)) && !(x.rest === "vives" && ["Cómo", "Por qué"].includes(q))), 3); return { type: "fyll", ...ES, sp: `Hvilket spørreord passer? «${x.nb}»`, tekst: `– ¿[${[x.q, ...f].join("|")}] ${x.rest}?\n– ${x.svar}`, losning: `<¿${x.q} ${x.rest}?> ${x.nb} Svaret er <${x.svar}>` }; },
   svar: (r, n) => { const x = r.av(spk(n)), f = r.trekk(SPQ.filter(y => y.svar !== x.svar && y.q !== x.q && !(x.q + y.q).match(/Cuánt[oa]sCuánt[oa]s/)), 3); return { type: "valg", ...ES, sp: `Hvilket svar passer til spørsmålet? <¿${x.q} ${x.rest}?>`, svar: x.svar, feil: f.map(y => y.svar), losning: `<¿${x.q} ${x.rest}?> betyr «${x.nb}» Svaret er <${x.svar}>` }; },
   spm: (r, n) => { const x = r.av(spk(n)), f = r.trekk(SPQ.filter(y => y !== x && y.q !== x.q && !(x.q + y.q).match(/Cuánt[oa]sCuánt[oa]s/)), 3); return { type: "valg", ...ES, sp: `Svaret er <${x.svar}> Hva var spørsmålet?`, svar: `¿${x.q} ${x.rest}?`, feil: f.map(y => `¿${y.q} ${y.rest}?`), losning: `<¿${x.q} ${x.rest}?> ${x.nb}` }; },
   par: (r, n) => { const l = []; for (const x of r.bland(spk(n))) if (l.length < 4 && !l.some(y => y.q === x.q)) l.push(x); return { type: "par", ...ES, sp: "Koble spørsmål og svar.", par: l.map(x => [`¿${x.q} ${x.rest}?`, x.svar]), losning: l.map(x => ({ t: `<¿${x.q} ${x.rest}?> ${x.nb} <${x.svar}>` })) }; },
-  skriv: (r, n) => { const x = r.av(spk(n)), s = `¿${x.q} ${x.rest}?`; return { type: "tekst", ...ES, sp: `Skriv spørsmålet på spansk: «${x.nb}»`, svar: utgaver(s, { "te llamas": ["¿Cuál es tu nombre?"], "años tienes": ["¿Qué edad tienes?"], "cuesta": ["¿Cuánto es?", "¿Cuánto vale?"], "es tu color favorito": ["¿Qué color es tu favorito?", "¿Cuál es tu favorito color?"].slice(0, 1), "es tu cumpleaños": ["¿Cuándo cumples años?"], "estudias español": ["¿Por qué aprendes español?"], "empieza la clase": ["¿Cuándo comienza la clase?", "¿A qué hora empieza la clase?"], "son ellos": ["¿Quiénes son?"], "es ella": ["¿Quién es?"], "hora es": ["¿Qué hora es?"] }[x.rest] || []), hint: `Spørreordet er <${x.q.toLowerCase()}>.`, losning: `<${s}> Mulig svar: <${x.svar}>` }; }
+  skriv: (r, n) => { const x = r.av(spk(n)), s = `¿${x.q} ${x.rest}?`; return { type: "tekst", ...ES, sp: `Skriv spørsmålet på spansk: «${x.nb}»`, svar: utgaver(s, { "te llamas": ["¿Cuál es tu nombre?"], "años tienes": ["¿Qué edad tienes?"], "cuesta": ["¿Cuánto es?", "¿Cuánto vale?", "¿Qué precio tiene?"], "es tu color favorito": ["¿Qué color es tu favorito?", "¿Cuál es tu color preferido?"], "es tu cumpleaños": ["¿Cuándo cumples años?"], "estudias español": ["¿Por qué aprendes español?"], "empieza la clase": ["¿Cuándo comienza la clase?", "¿A qué hora empieza la clase?"], "son ellos": ["¿Quiénes son?"], "es ella": ["¿Quién es?"], "hora es": ["¿Qué horas son?"], "es tu profesora": ["¿Cómo es tu profesor?", "¿Cómo es tu maestra?", "¿Cómo es tu maestro?"] }[x.rest] || []), hint: `Spørreordet er <${x.q.toLowerCase()}>.`, losning: `<${s}> Mulig svar: <${x.svar}>` }; }
 };
 const NEI = setninger(`[No|Nada] tengo gato. | Jeg har ikke katt. | no |  | = No tengo un gato. / No tengo gatos. / No tengo ningún gato.
 Mateo [no|nada] come carne. | Mateo spiser ikke kjøtt. | no | 
@@ -334,7 +335,7 @@ const SPSP = sp(`12N Hva er spesielt med spørsmålstegn på spansk? | Det står
 34N Hvorfor har spørreordene aksent, <qué, dónde, cómo>? | For å skille dem fra samme ord uten spørsmål, som <que> (som, at) | Fordi trykket alltid er på siste stavelse | For at de skal se penere ut || <Donde>, <como> og <que> finnes også uten aksent, med andre betydninger.
 34G Velg riktig form. | ¿[Cuántos|Cuántas|Cuánto] libros tienes? ¿Y [cuántas|cuántos|cuánto] sillas hay? || <Cuánto> retter seg etter det som kommer etter: <libros> er hankjønn flertall, <sillas> hunkjønn flertall.
 45T Svar nektende på spansk med hel setning: <¿Hablas italiano?> | No, no hablo italiano. / No hablo italiano. / No, yo no hablo italiano. || To ganger <no>: «nei» og «ikke».
-45T Svar nektende på spansk med hel setning: <¿Eres de España?> | No, no soy de España. / No soy de España. / No, yo no soy de España. / No, soy de Noruega. / No, no soy español. / No, no soy española. || To ganger <no>: «nei» og «ikke».
+45T Svar nektende på spansk med hel setning: <¿Eres de España?> | No, no soy de España. / No soy de España. / No, yo no soy de España. / No, soy de Noruega. / No, no soy de España, soy de Noruega. / No, soy noruego. / No, soy noruega. / No, no soy español. / No, no soy española. || To ganger <no>: «nei» og «ikke».
 45T Gjør om til et spørsmål: <Lucía juega al fútbol.> | ¿Lucía juega al fútbol? / ¿Juega Lucía al fútbol? / ¿Juega al fútbol Lucía? || Rekkefølgen kan være den samme. Husk <¿> foran.
 5T Rett setningen: <Yo como no carne.> | Yo no como carne. / No como carne. || <No> står foran verbet, ikke etter som på norsk.
 5G Skriv spørreordene som mangler. | – ¿[Dónde] vives?¶– En Bogotá.¶– ¿Con [quién] vives?¶– Con mis padres.¶– ¿[Cuántos] años tienes?¶– Trece. | ;quiénes; || Hvor bor du, hvem bor du sammen med, og hvor gammel er du? || Sted, person og antall.
@@ -371,7 +372,8 @@ Vivo con mi madre y mi abuela. No tengo hermanos, pero tengo un gato. Se llama T
 23r Sett det som skjer, i rekkefølge. | Servitøren hilser / Gjesten bestiller / Servitøren sier prisen || <Buenos días>, så bestillingen, så <son tres euros …>
 #234 Camila legger igjen en talemelding.
 Hola, Amina. ¿Quieres ir al cine el sábado? La película empieza a las seis y media. Mi hermano viene también. ¡Hasta luego!
-= Hei, Amina. Vil du gå på kino på lørdag? Filmen begynner halv sju. Broren min blir også med. Vi ses!
+= Hei, Amina. Vil du gå på kino på lørdag? Filmen begynner halv sju. Broren min kommer også. Vi ses!
+* viene = han kommer
 234N Når begynner filmen? | Halv sju (18.30) | Halv seks (17.30) | Seks (18.00) | Kvart på sju (18.45) || <Las seis y media> er «seks og en halv», altså halv sju.
 234N Hvilken dag? | Lørdag | Søndag | Fredag | Torsdag || <El sábado> er på lørdag.
 34N Hvem skal være med? | Camila, broren hennes og kanskje Amina | Camila og foreldrene | Bare Amina og broren | Hele klassen || <Mi hermano viene también>: broren min kommer også.
@@ -379,30 +381,35 @@ Hola, Amina. ¿Quieres ir al cine el sábado? La película empieza a las seis y 
 #234 Thiago forteller om uka si.
 Los lunes y los miércoles juego al baloncesto. Los viernes toco la guitarra con un amigo. Los domingos no hago nada: leo en la cama.
 = På mandager og onsdager spiller jeg basketball. På fredager spiller jeg gitar med en venn. På søndager gjør jeg ingenting: jeg leser i senga.
+* la cama = senga
 234N Hva gjør Thiago på fredager? | Spiller gitar | Spiller basketball | Leser i senga | Er på kino || <Los viernes toco la guitarra>.
 234f Hvilke dager spiller han basketball? | mandag ; onsdag | fredag ; søndag ; tirsdag || <Los lunes y los miércoles>.
 34c Koble dagen til det han gjør. | basketball: mandag ; onsdag / gitar: fredag / leser: søndag || <Juego al baloncesto, toco la guitarra, leo en la cama>.
 #345 Beskjed på en skole i Spania.
 Atención, por favor. Hoy la clase de música no es en el aula cinco, es en el aula doce. El examen de inglés es mañana a las diez menos cuarto.
 = Hør etter, vær så snill. I dag er musikktimen ikke i rom fem, den er i rom tolv. Engelskprøven er i morgen kvart på ti.
+* el aula = klasserommet
 345N Hvor er musikktimen i dag? | I rom 12 | I rom 5 | I rom 2 | I rom 10 || <No es en el aula cinco, es en el aula doce>.
 345N Når er engelskprøven? | I morgen klokka 9.45 | I dag klokka 9.45 | I morgen klokka 10.15 | I dag klokka 10.45 || <Mañana a las diez menos cuarto>: kvart på ti.
 45r Hvilken rekkefølge kommer opplysningene i? | Rommet timen ikke er i / Rommet timen er i / Når prøven er || Først rom fem, så rom tolv, til slutt prøven.
 #345 Amina ringer vertsfamilien i Málaga.
 Hola, soy Amina, de Noruega. Soy vegetariana: no como carne, pero como pescado y huevos. No me gustan las aceitunas. Llego el martes a las siete de la tarde.
 = Hei, dette er Amina, fra Norge. Jeg er vegetarianer: jeg spiser ikke kjøtt, men jeg spiser fisk og egg. Jeg liker ikke oliven. Jeg kommer på tirsdag klokka sju om kvelden.
+* llego = jeg kommer fram
 345f Hva kan familien servere Amina? | fisk ; egg | kjøtt ; oliven || <Como pescado y huevos>, men ikke <carne> og ikke <aceitunas> (oliven).
 345N Når kommer hun? | Tirsdag kl. 19 | Torsdag kl. 19 | Tirsdag kl. 17 | Tirsdag kl. 7 || <El martes a las siete de la tarde>. <De la tarde> sier at det er ettermiddag eller kveld.
-45t Hva heter oliven på spansk i det Amina sier? Skriv ordet. | aceitunas / las aceitunas / aceituna / la aceituna || <Las aceitunas>. Ordet kommer fra arabisk, som mange andre matord.
+45T Hva heter oliven på spansk? Skriv ordet slik Amina sier det. | aceitunas / las aceitunas / aceituna / la aceituna || <Las aceitunas>. Ordet kommer fra arabisk, som mange andre matord.
 #45 Værmeldingen på radio.
-Buenos días. Hoy en Madrid hace sol y veintiocho grados. En Bilbao llueve y hay dieciséis grados. En Sevilla hace mucho calor: treinta y nueve grados.
+Buenos días. Hoy en Madrid hace sol y hay veintiocho grados. En Bilbao llueve y hay dieciséis grados. En Sevilla hace mucho calor: treinta y nueve grados.
 = God morgen. I dag er det sol og 28 grader i Madrid. I Bilbao regner det, og det er 16 grader. I Sevilla er det veldig varmt: 39 grader.
+* hace sol = det er sol ; llueve = det regner ; hace calor = det er varmt ; grados = grader
 45N Hvor regner det? | I Bilbao | I Madrid | I Sevilla | Ingen steder || <En Bilbao llueve>: i Bilbao regner det.
 45N Hvor varmt er det i Sevilla? | 39 grader | 29 grader | 28 grader | 36 grader || <Treinta y nueve> er 39.
 45r Sett byene i rekkefølge, kaldest først. | Bilbao / Madrid / Sevilla || 16, 28 og 39 grader.
 #45 Hugo beskriver kjæledyrene hos besteforeldrene.
 Mis abuelos viven en el campo. Tienen dos perros, tres gatos y una tortuga muy vieja. La tortuga se llama Velocidad, pero es muy lenta.
 = Besteforeldrene mine bor på landet. De har to hunder, tre katter og en veldig gammel skilpadde. Skilpadda heter Fart, men er veldig langsom.
+* el campo = landet (ikke byen) ; la velocidad = farten ; lento, lenta = langsom
 45N Hvor mange dyr har besteforeldrene til sammen? | Seks | Fem | Tre | Sju || <Dos perros, tres gatos y una tortuga>: 2 + 3 + 1.
 45N Hvorfor er navnet på skilpadda morsomt? | Hun heter «Fart», men er langsom | Hun heter «Gammel», men er ung | Hun heter det samme som Hugo | Hun har samme navn som en by || <Velocidad> betyr fart, og <lenta> er langsom.
 45f Hvilke dyr har de? | hunder ; katter ; ei skilpadde | hester ; kaniner || <Perros, gatos, una tortuga>.`);
@@ -414,12 +421,12 @@ const LYSP = sp(`12L ¿Cómo te llamas? | Hør spørsmålet. Hva spør personen 
 123l ¿Tienes hermanos? | Hør spørsmålet. Hva kan du svare? | Sí, una hermana. | Sí, son las tres. | No, soy Mateo. | Sí, en Madrid. || <¿Tienes hermanos?> er «har du søsken?»
 234l ¿Cuándo es tu cumpleaños? | Hør spørsmålet. Hva kan du svare? | El cinco de junio. | Tengo catorce años. | A las cinco. | En Bergen. || <¿Cuándo es tu cumpleaños?> er «når har du bursdag?»
 234l ¿Qué te gusta hacer? | Hør spørsmålet. Hva kan du svare? | Me gusta nadar. | Me llamo Andrés. | Es muy alto. | Son dos euros. || <¿Qué te gusta hacer?> er «hva liker du å gjøre?»
-345l ¿Por qué no comes? | Hør spørsmålet. Hva kan du svare? | Porque no tengo hambre. | Porque son mis hermanos. | Como dos veces. | En la cocina. || <¿Por qué no comes?> er «hvorfor spiser du ikke?» Svaret begynner gjerne med <porque>.
-345l ¿A qué hora empieza el partido? | Hør spørsmålet. Hva kan du svare? | A las cinco y cuarto. | El domingo pasado. | Son cinco. | En el parque. || <¿A qué hora …?> spør om klokkeslett: <a las …>
+345l ¿Por qué no comes? | Hør spørsmålet. Hva kan du svare? | Porque no tengo hambre. | Porque son mis hermanos. | Sí, dos manzanas. | En la cocina. || <¿Por qué no comes?> er «hvorfor spiser du ikke?» Svaret begynner gjerne med <porque>.
+345l ¿A qué hora empieza el partido? | Hør spørsmålet. Hva kan du svare? | A las cinco y cuarto. | El domingo. | Son cinco. | En el parque. || <¿A qué hora …?> spør om klokkeslett: <a las …>
 2D Jeg heter Camila. | Me llamo Camila. || <Me llamo Camila.> Dobbel l uttales omtrent som norsk j.
 3D Jeg har en svart katt. | Tengo un gato negro. || <Tengo un gato negro.>
 3D Hvor er boka? | ¿Dónde está el libro? || <¿Dónde está el libro?> Aksent på <dónde> og <está>.
-34D Broren min spiller gitar. | Mi hermano toca la guitarra. || <Mi hermano toca la guitarra.> h høres ikke, og <gui> uttales «gi».
+34D Broren min spiller gitar. | Mi hermano toca la guitarra. || <Mi hermano toca la guitarra.> H-en er stum, og <gui> uttales med hard g og uten u-lyd.
 4D Vi bor i et lite hus. | Vivimos en una casa pequeña. || <Vivimos en una casa pequeña.> v og b høres like ut på spansk.
 45D Klokka er kvart over to. | Son las dos y cuarto. || <Son las dos y cuarto.>
 45D Jeg liker ikke matematikk. | No me gustan las matemáticas. || <No me gustan las matemáticas.> Flertall: <gustan>.
@@ -434,8 +441,8 @@ const LFYLL = L(`2 Hola, me llamo [Lucía|Mateo] y soy de [España|México]. | H
 45 Son las [nueve|nueva] menos [cuarto|cuatro]. | Klokka er kvart på ni.
 45 Mis primos [viven|vivimos] en una casa [pequeña|pequeño] y [blanca|blanco]. | Søskenbarna mine bor i et lite, hvitt hus.`).map(x => { const [g, ...o] = x.split(" "), [s, nb] = del(o.join(" ")); return { g, s, nb }; });
 const lfyll = (r, n) => { const x = r.av(G5(LFYLL, n)), h = hel(x.s); return { type: "fyll", ...ES, sp: "Hør setningen, og velg ordene du hører.", lyd: `<${h}>`, lydtekst: `Setningen betyr: «${x.nb}»`, tekst: x.s, losning: `<${h}> (${x.nb})` }; };
-const TLH = (r, n) => { const m = [15, 30, 60, 99, 99][n - 1], x = r.hel(1, m), f = [...new Set([x + 1, x - 1, x + 10, x - 10, { 2: 12, 12: 2, 3: 13, 13: 3, 6: 7, 7: 6, 16: 60, 60: 70, 17: 7 }[x], x + 2].filter(y => y > 0 && y !== x))]; return { ...(n < 4 ? { type: "valg", svar: String(x), feil: r.trekk(f, 3).map(String) } : { type: "tall", svar: x }), sp: n < 4 ? "Hør setningen. Hvilket tall er med?" : "Hør setningen, og skriv tallet du hører, med sifre.", ...(s => ({ lyd: `<${s}>`, lydtekst: `<${s}>`, losning: `<${s}> ${x} heter <${TO(x)}>.` }))(r.av([`Tengo ${F.es.tall(x, "m")} libros.`, `Son ${F.es.tall(x, "m")} euros.`, `Hay ${F.es.tall(x, "m")} alumnos.`]).replace("un libros", "un libro").replace("Son un euros", "Es un euro").replace("un alumnos", "un alumno")) }; };
-const KLH = (r, n) => { const h = r.hel(1, 12), m = r.av([[0], [0, 30], [0, 15, 30, 45], [10, 15, 30, 45, 50], [5, 10, 20, 35, 45, 50, 55]][n - 1]), k = F.es.klokka(h, m), en = /^Es/.test(k), kort = k.replace(/^(Es|Son) /, ""), s = r.av([`La clase es a ${kort}.`, `El partido empieza a ${kort}.`, `Ya ${k.toLowerCase()}.`, `Comemos a ${kort}.`]); return { type: "klokke", sp: "Hør setningen, og still klokka på tidspunktet du hører.", lyd: `<${s}>`, lydtekst: `<${s}>`, svar: [h, m], losning: `<${s}> Klokka er ${h}.${String(m).padStart(2, "0")}${m === 30 ? ", for <y media> er en halv time over" : m > 30 ? ", for <menos> trekker minuttene fra neste time" : ""}.` }; };
+const TLH = (r, n) => { const m = [15, 30, 60, 99, 99][n - 1], x = r.hel(1, m), f = [...new Set([x + 1, x - 1, x + 10, x - 10, { 2: 12, 12: 2, 3: 13, 13: 3, 6: 7, 7: 6, 16: 60, 60: 70, 17: 7 }[x], x + 2].filter(y => y > 0 && y !== x))]; return { ...(n < 4 ? { type: "valg", svar: String(x), feil: r.trekk(f, 3).map(String) } : { type: "tall", svar: x }), sp: n < 4 ? "Hør setningen. Hvilket tall er med?" : "Hør setningen, og skriv tallet du hører, med sifre.", ...(s => ({ lyd: `<${s}>`, lydtekst: `<${s}>`, losning: `<${s}> ${x} heter <${TO(x)}>.` }))(r.av([`Tengo ${F.es.tall(x, "m")} libros.`, `Son ${F.es.tall(x, "m")} euros.`, `Hay ${F.es.tall(x, "m")} alumnos.`]).replace(/^Tengo un libros/, "Tengo un libro").replace(/^Son un euros/, "Es un euro").replace(/^Hay un alumnos/, "Hay un alumno")) }; };
+const KLH = (r, n) => { const h = r.hel(1, 12), m = r.av([[0], [0, 30], [0, 15, 30, 45], [10, 15, 30, 45, 50], [5, 10, 20, 35, 45, 50, 55]][n - 1]), k = F.es.klokka(h, m), kort = k.replace(/^(Es|Son) /, ""), s = r.av([`La clase es a ${kort}.`, `El partido empieza a ${kort}.`, `Ya ${k.toLowerCase()}.`, `Comemos a ${kort}.`]); return { type: "klokke", sp: "Hør setningen, og still klokka på tidspunktet du hører.", lyd: `<${s}>`, lydtekst: `<${s}>`, svar: [h, m], losning: `<${s}> Klokka er ${h}.${String(m).padStart(2, "0")}${m === 30 ? ", for <y media> er en halv time over" : m > 30 ? ", for <menos> trekker minuttene fra neste time" : ""}.` }; };
 ferd({ id: "es8-lytt", kap: "Lese, lytte og skrive", navn: "Lytte etter det viktigste", ikon: "🎧", om: "Talemeldinger, kafeer og beskjeder.",
   forklar: () => [
     { t: "Du trenger ikke forstå alt. Les spørsmålet først, så vet du hva du skal lytte etter: et tall, en dag eller et sted.", f: bokser([["1. Før", "Hva spør de om? Hvilke ord venter du?", "bla"], ["2. Første gang", "Hva handler det om?", "oransje"], ["3. Andre gang", "Finn akkurat det du trenger.", "gronn"]]) },

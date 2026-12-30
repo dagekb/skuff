@@ -35,7 +35,7 @@ const hor = (s, tekst) => ({ lyd: `<${s}>`, lydtekst: tekst || `<${s}>` });     
 /* ---------- Setninger som kan sies på flere måter ----------
    (Yo) = kan være med eller ikke, [a/b] = begge er riktige, « = » mellom to hele setninger. Tidsuttrykk kan stå først eller sist. */
 const utvid = s => { const m = /\(([^()]*)\)|\[([^\[\]]*)\]/.exec(s); if (!m) return [s.replace(/\s+/g, " ").replace(/ ([.,?!])/g, "$1").trim().replace(/^([¿¡]*)(\p{L})/u, (m, a, b) => a + b.toUpperCase())]; return (m[2] !== undefined ? m[2].split("/") : ["", m[1]]).flatMap(x => utvid(s.slice(0, m.index) + x + s.slice(m.index + m[0].length))); };
-const DAG = "lunes|martes|miércoles|jueves|viernes|sábado|domingo", TIDSL = `(?:ayer|anoche|anteayer|hoy(?! en)|mañana|esta (?:mañana|tarde|noche|semana)|este (?:año|mes|fin de semana|verano)|el (?:año|mes|fin de semana|verano|invierno|${DAG})(?: pasado| próximo)?|(?:la semana|el mes|el año) que viene|la semana pasada|los (?:${DAG}|sábados|domingos|fines de semana)|en (?:verano|invierno|20\\d\\d|19\\d\\d)|de (?:pequeñ[oa]|niñ[oa])|hace [a-záéíóú]+ (?:años?|días?|mes(?:es)?|semanas?|horas?)|todos los (?:días|veranos|años|sábados|domingos)|normalmente|a veces|por la (?:mañana|tarde|noche)|después(?! de)|luego)`;
+const DAG = "lunes|martes|miércoles|jueves|viernes|sábado|domingo", TIDSL = `(?:ayer|anoche|anteayer|hoy(?! en)|mañana|esta (?:mañana|tarde|noche|semana)|este (?:año|mes|fin de semana|verano)|el (?:año|mes|fin de semana|verano|invierno|${DAG})(?: pasado| próximo)?|(?:la semana|el mes|el año) que viene|la semana pasada|los (?:${DAG}|sábados|domingos|fines de semana)|en (?:verano|invierno|20\\d\\d|19\\d\\d)|de (?:pequeñ[oa]|niñ[oa])|(?<!desde )hace [a-záéíóú]+ (?:años?|días?|mes(?:es)?|semanas?|horas?)|todos los (?:días|veranos|años|sábados|domingos)|normalmente|a veces|por la (?:mañana|tarde|noche)|después(?! de)|luego)`;
 const T1 = new RegExp(`^(${TIDSL}),? (.+)$`, "i"), T2 = new RegExp(`^(.+?),? (${TIDSL})$`, "i"), ordrens = s => s.replace(/[¿?¡!.,;:«»"]/g, "").replace(/\s+/g, " ").trim();
 const flytt = s => { if (/[¿?]| (pero|cuando|porque|aunque|si|que|y|mientras) /i.test(s)) return [s]; const t = ordrens(s), a = T1.exec(t), b = T2.exec(t); return [s, ...(a ? [snu(a[2], a[1])] : []), ...(b ? [snu(b[2], b[1])] : [])]; };
 const snu = (a, b) => { const l = EGNE.test(b.split(" ")[0]) ? b : b[0].toLowerCase() + b.slice(1); return a[0].toUpperCase() + a.slice(1) + " " + l; };
@@ -120,6 +120,8 @@ const leseopp = (l, ekstra, vb = 5) => (n, r) => { if (ekstra && r.sjanse(.25)) 
 const lesing = (o, l, ekstra, vb) => ferd({ lang: true, ...o, oppgave: leseopp(l, ekstra, vb) });
 /* ---------- Lytting ----------  «det som sies | spørsmål | riktig | feil | feil || forklaring» */
 const lytt = tekst => { const l = L(tekst).map(x => { const [a, h] = del(x, "||"), [s, q, svar, ...feil] = del(a); if (!h || !feil.length) throw new Error("Lytt: " + x); return { s, q, svar, feil, h }; }); return (r, n) => { const x = r.av(vindu(l, n)), es = /^¿/.test(x.q); return V(es ? `<${x.q}>` : x.q, x.svar, x.feil, [{ t: `<${x.s}>` }, { t: x.h }], { ...(es ? ES : {}), ...hor(x.s), hint: "Les spørsmålet først, og hør så en gang til. Lytt bare etter det du trenger." }); }; };
+/* ---------- Trykk i bildet ----------  «delen | setningen | på norsk || hvorfor». hort: setningen leses, og står bare i lydteksten */
+const ibilde = (bilde, tekst, hort) => { const l = L(tekst).map(x => { const [a, h] = del(x, "||"); return [...del(a), h]; }); return (r, n) => { const [k, s, nb, h] = r.av(vindu(l, n)); return { type: "trykk", bilde, svar: k, blant: [...new Set(l.map(x => x[0]))], sp: hort ? "Hør, og trykk på det som passer." : `Les, og trykk på det som passer.\n\n<${s}>`, ...(hort ? hor(s) : {}), losning: [{ t: `<${s}> (${nb})` }, { t: h }], hint: "Let etter ett eller to ord du kjenner. De holder ofte." }; }; };
 const diktat = tekst => { const l = L(tekst).map(x => del(x)); return (r, n) => { const [s, nb] = r.av(vindu(l, n)); return TE(sp("diktat", n), s, `<${s}> (${nb})`, { ...ES, ...hor(s, `Skriv denne setningen på spansk: «${nb}» Ordene, i tilfeldig rekkefølge: <${tilfeldig(s.length * 7).bland(ordrens(s).toLowerCase().split(" ")).join(" / ")}>`), hint: hj("diktat", n, "Hør én gang for å forstå, og én gang til mens du skriver.") }); }; };
 /* ---------- Par som kan blandes fritt ----------  «a = b || forklaring». norsk: siden som er på norsk ("a", "b" eller "ab") */
 const parbank = tekst => L(tekst).map(x => { const [p, h = ""] = del(x, "||"), i = p.indexOf(" = "); if (i < 0) throw new Error("Par: " + x); return { a: p.slice(0, i).trim(), b: p.slice(i + 3).trim(), h }; });
@@ -166,7 +168,7 @@ Quiero dos cafés con leche y un zumo de naranja, por favor. | ¿Cuántas bebida
 Me gusta mucho el fútbol, pero no soporto verlo en la tele. Prefiero jugar. | ¿Qué prefiere? | jugar al fútbol | ver fútbol en la tele | no hacer deporte || <No soporto> = jeg orker ikke.
 La farmacia está cerrada los domingos. Hay otra abierta en la calle Mayor. | ¿Qué pasa los domingos? | La farmacia está cerrada. | La farmacia abre más tarde. | La calle Mayor está cerrada. || <Cerrada> = stengt. Det finnes en annen som er åpen.
 Son doce euros con cincuenta. ¿Va a pagar en efectivo o con tarjeta? | ¿Cuánto cuesta? | 12,50 € | 2,50 € | 12,15 € || <Doce con cincuenta> = 12,50. <En efectivo> = kontant.
-Ayer no fui al entrenamiento porque me dolía la rodilla. | ¿Por qué no fue al entrenamiento? | Le dolía la rodilla. | No tenía tiempo. | Llovía mucho. || <Me dolía la rodilla> = jeg hadde vondt i kneet.
+Ayer no fui al entrenamiento porque me dolía la rodilla. | ¿Por qué no fue al entrenamiento? | Le dolía la rodilla. | No tenía tiempo para ir. | Llovía mucho. || <Me dolía la rodilla> = jeg hadde vondt i kneet.
 Mi hermano mayor tiene veinte años y mi hermana pequeña, doce. Yo tengo quince. | ¿Cuántos años tiene su hermana? | 12 | 15 | 20 || Hør etter <hermana>, ikke <hermano>.
 Atención: el vuelo a Lima tiene dos horas de retraso. | ¿Qué le pasa al vuelo? | Sale más tarde. | Está cancelado. | Ya ha salido. || <Retraso> = forsinkelse.
 Primero fuimos al museo, después comimos algo y al final vimos una película. | ¿Qué hicieron primero? | Fueron al museo. | Comieron. | Vieron una película. || <Primero … después … al final.>
@@ -178,7 +180,7 @@ La clase de Matemáticas es en el aula veintitrés, no en la trece. | ¿En qué 
 Perdona, no puedo ir a tu fiesta. El sábado es la boda de mi prima. | ¿Por qué no puede ir a la fiesta? | Tiene una boda. | Está enfermo. | Tiene que estudiar. || <La boda> = bryllup.
 He perdido las gafas. Las tenía en la mano cuando salí del autobús. | ¿Qué ha perdido? | las gafas | el bolso | el billete || <Las gafas> = brillene.
 Al principio no me caía bien, pero ahora es mi mejor amigo. | ¿Cómo es su relación ahora? | Son muy buenos amigos. | No se hablan. | No se conocen. || <Caer bien> = like noen. <Al principio> = i begynnelsen.
-Buenos días, llamo porque mi hija está enferma y hoy no puede ir al colegio. | ¿Quién llama? | la madre o el padre de una alumna | una alumna enferma | una profesora || <Mi hija> = datteren min.
+Buenos días, llamo porque mi hija está enferma y hoy no puede ir al colegio. | ¿Quién llama? | la madre o el padre de una alumna | una alumna que está enferma | una profesora || <Mi hija> = datteren min.
 Este restaurante es bueno, pero carísimo. La última vez pagamos cien euros. | ¿Qué piensa del restaurante? | Es bueno, pero muy caro. | Es malo y caro. | Es bueno y barato. || <Carísimo> = kjempedyrt.
 Mi abuela nació en Galicia, pero emigró a Argentina cuando tenía dieciocho años. | ¿Dónde nació su abuela? | en Galicia | en Argentina | en Colombia || <Nació> = ble født. <Emigrar> = utvandre.
 No es que no me guste la película, es que ya la he visto tres veces. | ¿Por qué no quiere verla? | Ya la ha visto. | No le gusta. | No tiene entrada. || <Ya la he visto tres veces> er den egentlige grunnen.
@@ -241,13 +243,25 @@ cena | middag | escena | scene
 pasó | det skjedde | paso | skritt
 llegó | han kom fram | llego | jeg kommer fram`).map(x => del(x));
 const lydpar = (r, n) => { const [a, an, b, bn] = r.av(vindu(LYDP, n, 14)); return V("Hvilket ord hører du?", a, [b, ...andre(r, LYDP.map(x => x[0]), [a, b], n > 2 ? 2 : 1)], [{ t: `<${a}> = ${an}. <${b}> = ${bn}.` }, { t: /rr/.test(a + b) ? "Den rullede <rr> skiller ordene. <r> mellom to vokaler er bare ett kort slag." : /[áéíóú]/.test(a + b) ? "Lytt etter hvilken stavelse som har trykket." : "Bare én eller to lyder er ulike, så sammenhengen hjelper deg i en ekte samtale." }], { ...ES, ...hor(a, `Ordet betyr «${an}».`), hint: "Hør det flere ganger, og si begge ordene høyt selv." }); };
-const LYS = spm(`v Du forstår bare halvparten av en beskjed. Hva er lurest å gjøre først? | Holde fast ved ordene du kjente igjen, og gjette på resten | Slutte å lytte | Oversette hvert eneste ord | Late som du har forstått alt || Navn, tall, steder og verb gir deg som regel hovedsaken.
-v Du skal høre en kort beskjed og svare på et spørsmål. Hva gjør du før du trykker på lyden? | Leser spørsmålet, så du vet hva du skal lytte etter | Skriver ned alle ordene du kan | Slår opp ord tilfeldig | Hopper over spørsmålet || Når du vet at svaret er et klokkeslett, kan du slippe resten.
-v Hvorfor kan det være vanskeligere å forstå folk fra Andalucía enn en nyhetsoppleser? | De utelater ofte s-en sist i stavelsen | De snakker et annet språk | De bruker ikke verb | De snakker alltid langsommere || <Los amigos> kan høres ut som «lo amigo». Det er helt vanlig i Andalucía, Karibia og flere andre steder.
+const LYS = spm(`v Du forstår bare halvparten av en beskjed. Hva er lurest å gjøre først? | Holde fast ved ordene du kjente igjen, og gjette på resten | Slutte å lytte, og be noen andre forklare det etterpå | Oversette hvert eneste ord | Late som du har forstått alt || Navn, tall, steder og verb gir deg som regel hovedsaken.
+v Du skal høre en kort beskjed og svare på et spørsmål. Hva gjør du før du trykker på lyden? | Leser spørsmålet, så du vet hva du skal lytte etter | Skriver ned alle ordene du kan | Slår opp ord tilfeldig i ordboka mens du venter | Hopper over spørsmålet || Når du vet at svaret er et klokkeslett, kan du slippe resten.
+v Hvorfor kan det være vanskeligere å forstå folk fra Andalucía enn en nyhetsoppleser? | De utelater ofte s-en sist i stavelsen | De snakker et helt annet språk enn spansk | De bruker ikke verb | De snakker alltid langsommere || <Los amigos> kan høres ut som «lo amigo». Det er helt vanlig i Andalucía, Karibia og flere andre steder.
 v En person fra Buenos Aires sier <yo> og <calle>. Hvordan høres y og ll ut der? | Omtrent som sj | Som en norsk l | Som en k | De er stumme || <Yo> blir omtrent «sjo», og <calle> «kasje».
 v Hvordan sier de fleste i Latin-Amerika c-en i <gracias>? | Som en s | Som en th-lyd | Som en k | Den er stum || I det meste av Spania er det en th-lyd (som i engelsk «think»). I Latin-Amerika er det en s.
 s Når du har hørt en beskjed én gang, er det juks å be om å få høre den igjen. | F || <¿Puede repetir, por favor?> er en god strategi, også på eksamen.
 s Tonen i stemmen kan vise om noe er et spørsmål. | V || På spansk er det ofte bare tonen som skiller <Vienes mañana.> og <¿Vienes mañana?>`);
+const LYB = ibilde("es-tiempo", `lluvia | Lleva el paraguas, que está todo mojado. | Ta med paraplyen, for alt er vått. || <El paraguas> og <mojado> (våt): regn.
+nieve | Esta mañana no pudimos abrir la puerta. ¡Todo está blanco! | I morges fikk vi ikke opp døra. Alt er hvitt! || <Todo está blanco>: snø.
+viento | Se me ha volado el sombrero y no puedo ni abrir el paraguas. | Hatten min har blåst av, og jeg får ikke engang åpnet paraplyen. || <Volarse> = fly av gårde. Det er vinden, selv om en paraply er nevnt.
+tormenta | El perro se ha metido debajo de la cama por los truenos. | Hunden har krøpet under senga på grunn av tordenen. || <Los truenos> = tordenen.
+calor | Estamos a treinta y nueve grados y nadie sale antes de las ocho. | Det er trettini grader, og ingen går ut før klokka åtte. || 39 grader: <hace calor>.
+frio | Estamos a tres grados bajo cero. Ponte los guantes. | Det er tre minusgrader. Ta på deg vottene. || <Bajo cero> = under null.`, true);
+const LYD = ibilde("es-deportes", `futbol | Perdimos dos a uno, pero yo marqué el gol. | Vi tapte to–én, men jeg scoret målet. || <Marcar un gol> = score et mål.
+natacion | Entreno por la mañana, así que llego al instituto con el pelo mojado. | Jeg trener om morgenen, så jeg kommer på skolen med vått hår. || <El pelo mojado> = vått hår: svømming.
+ciclismo | Subimos hasta arriba en dos horas y bajamos en veinte minutos, sin tocar los pedales. | Vi kom helt opp på to timer og ned på tjue minutter, uten å tråkke. || <Los pedales> avslører det.
+guitarra | He roto una cuerda y el concierto es esta noche. | En streng har røket, og konserten er i kveld. || <La cuerda> = strengen, <el concierto> = konserten.
+esqui | Me caí tres veces, pero la nieve estaba perfecta. | Jeg falt tre ganger, men snøen var perfekt. || <La nieve> = snøen.
+baloncesto | Mi hermano mide casi dos metros y no necesita saltar mucho. | Broren min er nesten to meter høy og trenger ikke hoppe så mye. || En idrett der høyden hjelper: basketball.`, true);
 ferd({ id: "es10-lytt", kap: "Kunne bruke det", navn: "Lytt og forstå", ikon: "🎧", om: "Beskjeder, telefoner og samtaler i vanlig fart, og ord som ligner.",
   forklar: () => [
     { t: "Du trenger ikke forstå hvert ord. Du trenger å finne det du er ute etter. **Les spørsmålet først.**", f: bokser([["Før", "Hva spør de om? Et tall, et sted, en person?", "bla"], ["Mens", "Hold deg til det. La resten passere.", "gronn"], ["Etter", "Passer svaret med alt du hørte? Se opp for <pero> og <mejor>.", "oransje"]]) },
@@ -256,7 +270,7 @@ ferd({ id: "es10-lytt", kap: "Kunne bruke det", navn: "Lytt og forstå", ikon: "
     { t: "Spansk høres raskt ut fordi ordene glir sammen: <mi amigo> blir «miamigo», <los otros> blir «losotros». Hør etter ordene som har trykk." },
     { t: "Folk snakker ulikt. I Spania har <gracias> en th-lyd, i Latin-Amerika en s-lyd. I Buenos Aires høres <calle> ut som «kasje», og i Andalucía forsvinner ofte s-en sist i stavelsen: <los amigos> → «lo amigo»." }
   ],
-  oppgave: grader([[LY, LY, lydpar, DIK], [LY, LY, lydpar, DIK], [LY, LY, DIK, lydpar, av(LYS)], [LY, LY, DIK, av(LYS)], [LY, DIK, DIK, LY, av(LYS)]]) });
+  oppgave: grader([[LY, LY, lydpar, DIK, LYB], [LY, LY, lydpar, DIK, LYB, LYD], [LY, LY, DIK, lydpar, av(LYS), LYB, LYD], [LY, LY, DIK, av(LYS), LYD], [LY, DIK, DIK, LY, av(LYS)]]) });
 
 /* ==================== Samtaler ==================== */
 const SAM = samtaler(`@ Du møter noen på en internasjonal leir.
@@ -395,9 +409,9 @@ Por cierto, … = Forresten, …
 ¿De verdad? = Er det sant?
 ¡Qué rabia! = Så ergerlig!
 Perdona, te he interrumpido. = Unnskyld, jeg avbrøt deg.`), { par: "Koble uttrykket til betydningen.", a: "Hva sier du?", b: "Hva betyr det?" });
-const REAK = GR(gruppebank(`Gode nyheter | ¡Qué bien! ; ¡Enhorabuena! ; ¡Me alegro mucho! ; ¡Qué suerte! ; ¡Genial! ; ¡Qué guay! || <¡Qué guay!> hører du i Spania. I Mexico: <¡Qué padre!> I Colombia: <¡Qué chévere!>
-Dårlige nyheter | ¡Qué pena! ; Lo siento mucho. ; ¡Qué rabia! ; ¡Qué mala suerte! ; ¡Pobre! ; ¡Qué horror! || <Lo siento> = det var leit.
-Overraskelse | ¡No me digas! ; ¿De verdad? ; ¡Anda! ; ¿En serio? ; ¡No me lo puedo creer! ; ¡Qué sorpresa! || <¿En serio?> = seriøst?`), { sorter: "Når sier man dette? Sorter.", hvilke: "Hva kan du si til **#**?" }, "<Qué> + ord = så …! <¡Qué pena!> = Så synd!");
+const REAK = GR(gruppebank(`glede | ¡Qué bien! ; ¡Enhorabuena! ; ¡Me alegro mucho! ; ¡Qué suerte! ; ¡Genial! ; ¡Qué guay! || <¡Qué guay!> hører du i Spania. I Mexico: <¡Qué padre!> I Colombia: <¡Qué chévere!>
+medfølelse | ¡Qué pena! ; Lo siento mucho. ; ¡Qué rabia! ; ¡Qué mala suerte! ; ¡Pobre! ; ¡Qué horror! || <Lo siento> = det var leit.
+overraskelse | ¡No me digas! ; ¿De verdad? ; ¡Anda! ; ¿En serio? ; ¡No me lo puedo creer! ; ¡Qué sorpresa! || <¿En serio?> = seriøst?`), { sorter: "Hva viser uttrykket? Sorter.", hvilke: "Hvilke uttrykk viser **#**?" }, "<Qué> + ord = så …! <¡Qué pena!> = Så synd!");
 const SNS = snakk(`Hils, si navnet ditt og spør hvordan det går. | ¡Hola! Me llamo Jonas. ¿Qué tal? | Hei! Jeg heter Jonas. Hvordan går det? | hilste ; sa navnet mitt ; stilte et spørsmål
 Be om at noe blir sagt en gang til, saktere. | Perdona, ¿puedes repetir más despacio? | Unnskyld, kan du gjenta saktere? | brukte perdona eller perdone ; sa más despacio
 Inviter en venn på kino på fredag. | ¿Quieres ir al cine conmigo el viernes? | Vil du bli med meg på kino på fredag? | sa conmigo som ett ord ; stemmen gikk opp til slutt
@@ -462,7 +476,7 @@ ferd({ id: "es10-fortelle", kap: "Kunne bruke det", navn: "Fortell med dine egne
 
 /* ==================== Lesetekster ==================== */
 const LES = tekster(`# Churro no está
-~ desaparecer = forsvinne · asustado = redd · la verja = porten · olor a = lukt av
+~ desaparecer = forsvinne · asustado = redd · la verja = porten · la croqueta = kroketten · mover la cola = logre
 El martes por la tarde, Churro desapareció. Lucía estaba haciendo los deberes en el salón y Hugo jugaba en su cuarto. La puerta de la calle estaba abierta, pero nadie sabía por qué.
 
 Lucía salió corriendo. Preguntó a los vecinos, miró en el parque y gritó su nombre por todo el barrio. Nada. Empezaba a llover y ya eran las ocho.
@@ -500,7 +514,7 @@ S El señor mayor es el abuelo de Camila. | N || Teksten sier bare <un señor ma
 V ¿Qué quiere mostrar el texto sobre todo? | que una ciudad puede ser diferente sin coches | que ir en bici es peligroso | que Bogotá es una ciudad pequeña | que los abuelos no hacen deporte || Kontrasten mellom ukedagene og søndagen er hovedpoenget.
 
 # El árbol de la abuela Carmen
-~ la azotea = takterrassen · el limonero = sitrontreet · sembrar = så · la semilla = frøet · seco = tørr
+~ la azotea = takterrassen · el limonero = sitrontreet · sembrar = så · la rodaja = skiven · seco = tørr
 En la Ciudad de México, Mateo vive en un edificio de cinco pisos. No tiene jardín, pero tiene algo mejor: la azotea.
 
 Cuando la abuela Carmen llegó del pueblo, hace diez años, traía una maleta y una planta pequeña. Era un limonero. Todos se rieron: «Aquí no va a crecer nada», decían los vecinos. Ella no contestaba. Cada mañana subía con un cubo de agua.
@@ -518,7 +532,7 @@ V ¿Qué significa el árbol para Mateo? | Que con paciencia se puede conseguir 
 S La abuela Carmen era jardinera de profesión. | N || Vi får ikke vite hva hun jobbet med.
 
 # Doce horas sin móvil
-~ apagar = slå av · la apuesta = veddemålet · el despertador = vekkerklokka · aburrirse = kjede seg
+~ la apuesta = veddemålet · la receta = oppskriften · temblar = skjelve · aburrirse = kjede seg
 Mi hermano y yo hicimos una apuesta: doce horas sin móvil. El que perdía, limpiaba el baño durante un mes. Empezamos a las nueve de la mañana.
 
 9:30. Quiero saber qué tiempo hace. Miro por la ventana. Funciona.
@@ -542,7 +556,7 @@ V ¿Cuál es el tono del texto? | irónico y divertido | triste | enfadado | cie
 V ¿Qué chiste hay en los últimos mensajes? | Pensaba que se perdía algo importante, y casi nadie había escrito. | Su abuela no sabe escribir. | El móvil estaba roto. | Diego le escribió tres veces para contarle algo muy importante. || Klokka 13.15 var han sikker på at det var viktig.
 
 # ¿Móviles en el instituto?
-~ prohibir = forby · distraerse = bli distrahert · la calculadora = kalkulatoren · el recreo = friminuttet · la norma = regelen
+~ prohibir = forby · distraerse = bli distrahert · la calculadora = kalkulatoren · el recreo = friminuttet · hasta = her: til og med
 **Sí a la prohibición. Elena, 16 años.** En mi instituto los móviles están prohibidos desde septiembre. Al principio me parecía una tontería. Ahora pienso que fue una buena decisión. En clase me distraigo menos, y en el recreo la gente habla. ¡Hasta jugamos a las cartas! Además, nadie te hace fotos sin permiso.
 
 **No a la prohibición. Pablo, 15 años.** Yo uso el móvil para aprender: es mi diccionario, mi calculadora y mi agenda. En la vida real vamos a tener el móvil siempre, así que tenemos que aprender a usarlo bien. Si lo prohíben, no aprendemos nada. Es verdad que algunos juegan en clase, pero antes dibujaban en el cuaderno. Creo que cada profesor debe decidir.
@@ -559,7 +573,7 @@ V «Antes dibujaban en el cuaderno.» ¿Qué quiere decir Pablo? | Los alumnos s
 ~ la isla = øya · el habitante = innbyggeren · la papa = poteten (Kanariøyene og Latin-Amerika) · el silbo = plystrespråket · el barranco = kløfta
 En las islas Canarias, todo el mundo conoce Tenerife y Gran Canaria. Pocos turistas llegan a La Gomera, una isla pequeña y verde, con montañas y barrancos muy profundos.
 
-Los barrancos eran un problema: para hablar con un vecino que vivía enfrente, había que caminar horas. Por eso los habitantes inventaron una solución genial, el silbo gomero. No es un código con pocas señales, sino una forma de «silbar» el español: cada palabra se transforma en sonidos altos y bajos. Con viento favorable se oye a varios kilómetros.
+Los barrancos eran un problema: para hablar con un vecino que vivía enfrente, había que caminar horas. Por eso los habitantes inventaron una solución genial, el silbo gomero. No es un código con pocas señales, sino una forma de «silbar» el español: cada palabra se transforma en sonidos altos y bajos. Con viento favorable se oye desde muy lejos.
 
 En el siglo XX casi desapareció. Llegaron las carreteras y los teléfonos, y muchos jóvenes se fueron. Pero en 1999 el silbo entró en las escuelas de la isla como asignatura, y en 2009 la UNESCO lo declaró patrimonio de la humanidad. Hoy los niños de La Gomera aprenden a silbar «ven a comer» antes que muchos otros niños aprenden a escribirlo.
 V ¿Dónde está La Gomera? | en las islas Canarias | en el Caribe | cerca de Mallorca | en Colombia || <En las islas Canarias>, utenfor Afrika.
@@ -612,7 +626,7 @@ v Hva betyr <mi viejo> og <mi vieja> her? | faren min og moren min | bestefaren 
 V ¿Qué chiste hace Thiago al final? | Dice que sus padres se separaron por el azúcar. | Dice que su primo no sabe español. | Dice que el mate es malo. | Dice que Oslo es muy frío. || En spøk om bitter og søt mate.
 
 # Las palabras viajan
-~ la lengua = språket · el maíz = maisen · prestar = låne bort · el conquistador = erobreren · el tesoro = skatten
+~ la lengua = språket · la mezcla = blandingen · el oro = gullet · la conquista = erobringen
 Cuando desayunas un cacao, hablas náhuatl sin saberlo. *Chocolate*, *tomate*, *aguacate* y *chile* son palabras que el español tomó de esta lengua, la de los aztecas. Todavía hoy la hablan más de un millón y medio de personas en México.
 
 *Papa*, *cóndor* y *llama* vienen del quechua, y *huracán*, *hamaca* y *canoa*, de las lenguas del Caribe. Muchas llegaron después a otros idiomas europeos, también al noruego.
@@ -668,7 +682,7 @@ S Puedes comer el menú a las cinco de la tarde. | F || Bare til klokka fire.
 V ¿Dónde es más caro comer? | en la terraza | en el comedor | en la barra | cuesta igual en todas partes || <Terraza: +10 %.>
 
 # Salidas – Estación de Atocha
-~ el destino = bestemmelsesstedet · la vía = sporet · procedente de = fra · puntual = i rute
+~ el destino = bestemmelsesstedet · la vía = sporet · puntual = i rute
 + Hora ; Destino ; Tren ; Vía ; Observaciones
 + 10:00 ; Sevilla ; AVE 2100 ; 5 ; puntual
 + 10:15 ; Toledo ; AVANT 8102 ; 11 ; puntual
@@ -700,7 +714,7 @@ F ¿Qué hay en la habitación? | una cama ; un armario | un baño ; un balcón 
 V ¿Para quién es un problema este piso? | para alguien con alergia a los gatos | para alguien que no fuma en casa | para alguien que estudia y trabaja | para alguien limpio || Katten Lola bor der. <La alergia> = allergi.
 V ¿Por qué no debes llamar a Irene? | Porque duerme de día. | Porque no tiene móvil. | Porque no habla español. | Porque está de vacaciones. || <Trabajo de noche y duermo de día.>
 S Para llegar a la habitación hay que subir escaleras. | V || Tredje etasje <sin ascensor>, uten heis.
-V «Se cree la dueña del piso.» ¿Qué quiere decir de la gata? | Se comporta como si mandara. | Paga el alquiler todos los meses. | Es muy tímida. | Tiene un piso propio. || En spøk: Katten oppfører seg som om hun eier leiligheten.
+V «Se cree la dueña del piso.» ¿Qué quiere decir de la gata? | Se comporta como la jefa. | Paga el alquiler todos los meses. | Es muy tímida. | Tiene un piso propio. || En spøk: Katten oppfører seg som om hun eier leiligheten.
 
 # Museo de Arte Moderno
 ~ la entrada = billetten, inngangen · gratuito = gratis · menor = yngre person · la consigna = oppbevaring · el flash = blitsen
@@ -721,12 +735,12 @@ V ¿Qué haces con una mochila grande? | La dejo en la consigna. | La llevo siem
 V ¿Por qué hay una frase entre paréntesis? | Porque algunas obras de arte parecen muebles. | Porque en el museo no hay sillas para nadie. | Porque el museo vende sillas. | Porque está prohibido sentarse en el parque. || En vennlig spøk om moderne kunst.
 
 # El tiempo para mañana
-~ el cielo = himmelen · cubierto = overskyet · la costa = kysten · la máxima / la mínima = høyeste / laveste temperatur · el riesgo = faren
+~ el cielo = himmelen · la costa = kysten · la máxima / la mínima = høyeste / laveste temperatur
 + Zona ; Cielo ; Mín. ; Máx.
 + Galicia ; lluvia ; 9° ; 14°
 + Madrid ; nubes por la mañana, sol por la tarde ; 6° ; 19°
 + Andalucía ; sol ; 12° ; 26°
-+ Pirineos ; nieve desde 1 500 m ; -3° ; 5°
++ Pirineos ; nieve desde 1500 m ; −3° ; 5°
 + Islas Baleares ; viento fuerte ; 13° ; 18°
 Aviso amarillo por viento en la costa de Mallorca y Menorca. No se recomienda salir al mar en barcos pequeños.
 V ¿Dónde hace más calor? | en Andalucía | en Madrid | en Galicia | en las Islas Baleares || 26 grader.
@@ -737,7 +751,7 @@ V Quieres esquiar. ¿Adónde vas? | a los Pirineos | a Andalucía | a Menorca | 
 A Hvor mange grader er det mellom den laveste og den høyeste temperaturen i Madrid? | 13 | grader || Fra 6 til 19.
 
 # Taller de cocina mexicana
-~ el taller = kurset · el principiante = nybegynneren · la inscripción = påmeldingen · la plaza = plassen · el delantal = forkleet
+~ el taller = kurset · la inscripción = påmeldingen · la plaza = plassen · el delantal = forkleet
 **¿Te gustan los tacos? ¡Aprende a hacerlos tú!**
 
 Taller para jóvenes de 13 a 18 años. No necesitas experiencia.
@@ -874,7 +888,7 @@ F ¿Qué tiene que contestar Amina? | a qué hora llega ; si come de todo | cuá
 V ¿Qué frase es la mejor respuesta? | Llego a las seis y como de todo, menos pescado. | Estimada señora: No me gusta su ciudad. | Vale. | Bogotá es la capital de Colombia. || Den svarer på begge spørsmålene.
 
 # De: Hotel Miramar · Asunto: Su reserva
-~ confirmar = bekrefte · la planta = etasjen · la cuna = barneseng · anular = avbestille · el cargo = gebyret
+~ confirmar = bekrefte · la planta = etasjen · anular = avbestille · el cargo = gebyret
 Estimado señor Hansen:
 
 Muchas gracias por su mensaje. Le confirmamos la reserva de una habitación doble del 3 al 6 de julio (tres noches), con desayuno. El precio total es de 270 euros.
@@ -1007,7 +1021,7 @@ v Du skal snakke om et bilde. Hva sier du først? | Hva slags bilde det er, og h
 v Hvor lenge bør du øve høyt på presentasjonen før eksamen? | Flere ganger, helst for noen andre | Aldri, det holder å lese den | Bare kvelden før | Til du kan den på norsk || Munnen må øve like mye som hodet. Ta tida også.
 R Sett presentasjonen i rekkefølge. | Buenos días. Hoy voy a hablar del Día de Muertos. / He elegido este tema porque me gustan las tradiciones. / Primero voy a explicar qué es. / En segundo lugar voy a compararlo con Noruega. / Para terminar, voy a decir qué pienso yo. || Hilsen og tema, grunn, første del, andre del, avslutning.
 R Beskriv et bilde i en lur rekkefølge. | En esta foto se ve un mercado. / En el centro hay una mujer que vende fruta. / A la derecha dos niños comen mango. / Creo que es verano, porque llevan ropa ligera. / Me gusta la foto porque está llena de vida. || Helhet, midten, siden, hva du tror, hva du mener.
-F ¿Qué puedes decir si no entiendes? | ¿Puede repetir, por favor? ; ¿Qué significa esa palabra? ; Más despacio, por favor. | Eso es todo. ; Gracias por su atención. || De to siste hører til avslutningen.
+F ¿Qué puedes decir si no entiendes? | ¿Puede repetir, por favor? ; ¿Qué significa esa palabra? ; Más despacio, por favor. | Eso es todo. ; Gracias por su atención. || <Eso es todo> og <Gracias por su atención> hører til avslutningen.
 F ¿Qué frases ayudan a ganar tiempo? | Buena pregunta… ; A ver… ; Déjeme pensar un momento. | No quiero contestar. ; ¡Adiós! || Pauser er helt greit når du fyller dem på spansk.
 s Alle muntlige eksamener foregår på nøyaktig samme måte på alle skoler. | F || Formen kan variere. Spør læreren din om tid, hjelpemidler og hva slags forberedelse dere får.
 s Det er lov å rette seg selv midt i en setning. | V || Det viser at du hører dine egne feil. <Perdón, quería decir …>
