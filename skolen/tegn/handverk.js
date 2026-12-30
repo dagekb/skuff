@@ -1106,9 +1106,11 @@ const maskfig = (o, { valgt = [], vis = false, kn = false } = {}) => { const h =
   s += P_.map(([x, y], i) => knapp(i, `Hull ${i + 1}`, C(x, y, 24, "#fff", "", 0, `fill-opacity="0"`), (kl(i) ? C(x, y, 14, kl(i) === " gal" ? "#f3a89d" : kl(i) === " ok" ? "#8fdba4" : "#ffd23f", INK, 2.200) : "") + O(x, y, 5, 4, "#26324a", "#fff", 1.200))).join("") + etikett(192, y1 + 56, oppe ? "Nåla er oppå stoffet" : "Nåla er under stoffet", "middle", 14);
   return svgm(h, y1 + 66, s, o.alt || "Stoff med hull og en søm som ikke er ferdig"); };
 const svgm = (h, hh, s, alt) => `<svg viewBox="0 0 384 ${hh}" class="fig fbilde flate" style="max-width:520px" role="group" aria-label="${escT(alt)}"><defs>${h.defs.join("")}</defs>${R(0, 0, 384, hh, 0, "#f3f0fa", "")}${s}</svg>`;
-F.mask = (o, vis = false) => maskfig(o, { vis });
+// Hvor langt sømmen kan være kommet. Med fasit må det finnes ett hull til å gå i
+const syddfeil = (o, maks) => { const n = o.sting === "forsting" ? 2 : 3; return Number.isInteger(o.sydd) && o.sydd >= n && o.sydd <= maks ? "" : `sydd må være et helt tall fra ${n} til ${maks} for ${MNAVN[o.sting]} (fikk ${o.sydd}). Tegningen har bare ${mhull(o.sting).length} hull, og sydd er hvor mange ganger nåla har gått gjennom stoffet`; };
+F.mask = (o, vis = false) => { if (o.vev ? !BIND[o.vev] : !MSK[o.sting]) throw new Error(`F.mask: ukjent ${o.vev ? "vev" : "sting"}: ${o.vev || o.sting}. Lovlige: ${Object.keys(o.vev ? BIND : MSK).join(", ")}`); if (!o.vev) { const n = MSK[o.sting].length; if (!Number.isInteger(o.sydd) || o.sydd < 1 || o.sydd > n - (vis ? 1 : 0)) throw new Error("F.mask: " + syddfeil(o, n - 1)); } return maskfig(o, { vis }); };
 if (typeof TYPER !== "undefined") TYPER.mask = {
-  gyldig: o => { const f = []; if (o.vev ? !BIND[o.vev] : !MSK[o.sting]) return ["ukjent sting eller vev"]; if (o.vev) { if (!Number.isInteger(o.rad || 0) || (o.rad || 0) < 0) f.push("rad skal være 0 eller mer"); } else if (!Number.isInteger(o.sydd) || o.sydd < (o.sting === "forsting" ? 2 : 3) || o.sydd >= MSK[o.sting].length) f.push(`sydd skal være fra ${o.sting === "forsting" ? 2 : 3} til ${MSK[o.sting].length - 1}`); return f; },
+  gyldig: o => { const f = []; if (o.vev ? !BIND[o.vev] : !MSK[o.sting]) return ["ukjent sting eller vev"]; if (o.vev) { if (!Number.isInteger(o.rad || 0) || (o.rad || 0) < 0) f.push("rad skal være 0 eller mer"); } else { const g = syddfeil(o, MSK[o.sting].length - 1); if (g) f.push(g); } return f; },
   fasit: o => F.mask(o, true),
   bygg(el, o, api) {
     const sv = msvar(o), pa = new Set(); let laast = false; const d = E("div", "trykkb"), ned = !o.vev && o.sydd % 2 === 1, tegn = v => { const a = document.activeElement, i = a && d.contains(a) && a.dataset.i; d.innerHTML = maskfig(o, { valgt: [...pa], vis: v, kn: true }); if (i && !v) d.querySelector(`[data-i="${i}"]`).focus({ preventScroll: true }); };
@@ -1124,10 +1126,10 @@ const rutetegn = (T, i) => h => { const s = T.steg[i][1](h); return h.klipp(`<re
 F.TEKNIKK = {}; for (const [k, T] of Object.entries(TEKN)) F.TEKNIKK[k] = { navn: T.navn, gruppe: T.gruppe, husk: T.husk, steg: T.steg.map(s => s[0]) };
 F.teknikk = (id, steg, { b = 320, alt, nr: visNr = false } = {}) => {
   const T = TEKN[id]; if (!T) throw new Error("Ukjent teknikk: " + id); if (steg === undefined) return F.teknikkark(id); if (!T.steg[steg - 1]) throw new Error(`${id} har ikke steg ${steg}`);
-  return enkel("0 0 320 240", b, h => rutetegn(T, steg - 1)(h) + (visNr ? C(22, 22, 14, "#fff", INK, 1.800) + TX(22, 28, steg, 17, INK, "middle", 800) : ""), alt || T.steg[steg - 1][0], id.length * 9 + steg * 3 + id.charCodeAt(0));
+  return enkel("0 0 320 240", b, h => rutetegn(T, steg - 1)(h) + (visNr ? C(22, 22, 14, "#fff", INK, 1.800) + TX(22, 28, visNr === true ? steg : visNr, 17, INK, "middle", 800) : ""), alt || T.steg[steg - 1][0], id.length * 9 + steg * 3 + id.charCodeAt(0));
 };
 F.teknikkark = (id, { fra = 1, til, tekst = true, min = 230 } = {}) => {
   const T = TEKN[id]; if (!T) throw new Error("Ukjent teknikk: " + id);
-  return `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,${min}px),1fr));gap:14px;text-align:left">` + T.steg.slice(fra - 1, til).map((s, i) => `<div style="break-inside:avoid">${F.teknikk(id, fra + i, { b: 420, nr: true, alt: tekst ? `Tegning av steg ${fra + i}` : s[0] })}${tekst ? `<p style="margin:6px 2px 0;font-size:max(15px,.92em);line-height:1.4"><b>${fra + i}.</b> ${escT(s[0])}</p>` : ""}</div>`).join("") + "</div>";
+  return `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,${min}px),1fr));gap:14px;text-align:left">` + T.steg.slice(fra - 1, til).map((s, i) => `<div style="break-inside:avoid">${F.teknikk(id, fra + i, { b: 420, nr: tekst ? true : i + 1, alt: tekst ? `Tegning av steg ${fra + i}` : s[0] })}${tekst ? `<p style="margin:6px 2px 0;font-size:max(15px,.92em);line-height:1.4"><b>${fra + i}.</b> ${escT(s[0])}</p>` : ""}</div>`).join("") + "</div>";
 };
 })();

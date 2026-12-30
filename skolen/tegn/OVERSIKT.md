@@ -177,6 +177,113 @@ F.gel({ spor: [[1000, 750, 500], [800, 300]], navn: ["stige", "A"], stige: 0, me
 - modell `proteinbygging` Fra RNA til protein, og hva en mutasjon gjør. Stilles: endring = Endring i genet nei/punkt/stopp/borte. Tall: antall. Kan spilles av
 - funksjoner: `F.dna`, `F.krysning`, `F.slektstavle`, `F.gel` (se forklaringen øverst i filen)
 
+## design
+Kunst og håndverk: bygg, rom, konstruksjon, klær, tradisjon, design, sted og digitale verktøy (js/bilde.js og js/sim.js forklarer bildene og modellene)  
+Alle funksjonene gir en figur (SVG) til teksten. En ukjent id gir en feil som sier hvilke som finnes. b eller maks er bredden på siden,  
+navn: true setter navnet under, og alt er teksten for skjermlesere. alt-teksten nevner navnet på tingen: i oppgaver der navnet er svaret,  
+må du skrive en egen, f.eks. { alt: "Et bygg" }.  
+BYGNINGER  
+F.bygg("lavvo", { b: 240, folk: true, navn })   folk: et menneske ved siden av, i riktig størrelse  
+F.BYGG.lavvo                        { navn, hvor, nar, materialer, hvorfor }. Id-ene:  
+lavvo gamme njalla stabbur laftehus roykstove langhus stavkirke rorbu sjobod naust fyr lave sveitserhus bryggegard bygard funkishus  
+blokk rekkehus tun trehus konserthus iglo jurte tipi leirhus pelehus tehus vindtarn gardsromshus insula tempel katedral pyramide  
+trappepyramide pagode skyskraper containerhus jordhus trehytte rundhytte bindingsverkshus borg vindmolle drivhus husbat fjellhytte  
+kuppelbygg ishotell bambushus  
+F.innside("gamme", { navn, tall, spor })   snitt med navn på delene: gamme, lavvo, laftehus, stavkirke, vegg (moderne yttervegg).  
+tall: true (alle delene) eller ["torv", …]. Det samme som F.bilde("snitt_gamme") osv.  
+F.bygningsdel("tak_sal", { b: 160, navn })  
+F.BYGNINGSDEL.tak_sal               { navn, gruppe, om }. Id-ene: tak_sal tak_valm tak_pult tak_flatt tak_mansard tak_torv vindu_kryss  
+vindu_smaa vindu_funkis vindu_spiss vindu_rose vindu_tak soyle_dorisk soyle_jonisk soyle_korintisk bue_rund bue_spiss bue_hestesko  
+laft grindverk stav bindingsverk betongskjelett  
+F.bilde("lafteknute", { navn: true })   slik låser stokkene hverandre  
+ROM OG ARBEIDSTEGNINGER  
+F.plantegning({ rom, dor, vindu, mobler, mal: "1:100", maalsett, nord, navn, spor })   alt i meter fra øverste venstre hjørne  
+rom: [{ x: 0, y: 0, b: 5, h: 4, navn: "Stue" }]  
+dor: [{ x: 4, y: 4, vei: "opp", b: .9, heng: "h" }]   x, y er midten av døra på veggen. vei: opp, ned, hoyre, venstre (dit den slår)  
+vindu: [{ x: 2.5, y: 0, l: 2 }]   st: true når veggen er loddrett  
+mobler: [{ t: "sofa", x: .6, y: 2, r: 270 }]   x, y er midten, r er 0, 90, 180 eller 270. Uten kontroll av om møblene får plass  
+spor: "Stue"                      navnet på rommet byttes ut med «?»  
+F.plantegn("dor", { navn })         ett tegn alene: dor skyvedor vindu yttervegg innervegg apning nord, og alle møblene  
+F.MOBLER                            { navn, b, d } i meter: seng dobbeltseng bord rundtbord stol spisebord sofa skap hylle pult kjokken  
+kjoleskap do vask dusj badekar vaskemaskin peis plante teppe trapp  
+F.fasade({ b: 9, h: 2.7, etasjer: 1, tak: "sal", takh, vinduer: 3, dor: 1, retning: "sør", maalsett, mal })   tak: sal gavl pult flatt valm  
+F.snitt({ b, etasjer, takh, romnavn: ["Stue", "Soverom"], loft, kjeller, trapp, maalsett, folk })  
+F.projeksjon("stol", { vis: ["k", "f", "s", "o"], sett, spor, navn })   k skråbilde, f forfra, s fra siden (venstre), o ovenfra  
+sett: "o"                         bare ett riss, uten tekst: til «hvilken hører sammen»  
+spor: "o"                         risset byttes ut med «?»  
+F.PROJEKSJON                        navnene: terning murstein tarn trapp lform tform uform pall kryss bord stol hjorne podium port hus rampe  
+prisme tunnel sylinder kjegle kopp pyramide kule. Kuben og noen andre er like fra flere sider  
+F.arbeidstegning("krakk", { mal: true, skjul: ["b"], riss: true })   tre riss med mål i mm. skjul: b, h, d, t, hull gir «?»  
+F.sammenstilling("krakk", { ut: 1, nr: true })   delene fra hverandre: ut er 0 (satt sammen) til 1  
+F.kuttliste("krakk", { material: "furu", skjul: ["antall", "mal"] })   tabell med de samme tallene som arbeidstegningen  
+F.ARBEID                            { navn, b, d, h, tykk, deler: [{ navn, antall, lengde, bredde, tykkelse }] }: kasse krakk skrin fuglekasse  
+KLÆR, GJENSTANDER OG MØNSTRE  
+F.drakt("karasjok", { b: 170, navn })  
+F.DRAKT.karasjok                    { navn, hvor, om }. Bunader: hardanger nordland setesdal beltestakk gudbrandsdal trondelag. Gákti (samiske  
+klær i bruk, ikke kostymer): kautokeino karasjok lulesamisk sorsamisk. Andre: sari kimono kente kilt hanbok salwar vysjyvanka dirac.  
+Tegningene er forenklet, og båndene er nøytrale: ekte bånd og søm hører til steder og familier. Bruk dem ikke som mønster å sy etter  
+F.gjenstand("guksi", { b: 170, navn })  
+F.GJENSTAND.guksi                   { navn, samisk (nordsamisk, eller tomt), materialer, bruk }: guksi nahppi komse niibi komager band kiste tine  
+olbolle mangletre tvare rokk primstav solje neverkont kurv hardangerduk korssting selbuvott lusekofte  
+F.ornament("ranke", { regel: true, navn })   regel: grunnformen, hva som gjøres med den, og mønsteret som blir til  
+F.ORNAMENT.ranke                    { navn, sted, om, op }. op: speil, speil4 (to ganger), drei, glid (skyv og speil), halv (snu på hodet), skyv  
+ranke akantus drage karveskurd trekantsnitt rosemaling selburose islamsk seksstjerne keltisk flettebaand gresk lopendehund seigaiha  
+asanoha shippo dwennimmen sankofa akoma boteh lotus kawung trapp sikksakk sankthans grindvev arabesk  
+DESIGN OG TING  
+F.stol("pinnestol", { b: 140, navn })   typer, ikke bestemte stoler. F.STOL.pinnestol = { navn, om }: krakk trebeint pinnestol lenestol  
+gyngestol spisestol sofa benk kontorstol barkrakk klappstol barnestol kubbestol sekkestol parkbenk fluktstol  
+F.designsteg({ her: "skisse", spor: "prove", navn, midt })   sirkelen. her: ring rundt steget, spor: steget blir «?»  
+F.DESIGNSTEG                        { navn, om }: forsta ide skisse lage prove forbedre  
+F.skisse("lampe", 1, { b: 200, navn })   lampe, ryggsekk, krakk, flaske. Runde 1 rask skisse, 2 med notater, 3 ren strek og mål, 4 ferdig  
+F.ergonomi("hand", { valg: "passe", navn })   hand (hånd og håndtak) eller sitte (sittehøyde). valg: liten, passe, stor.  
+Haken og krysset vises alltid: til spørsmål brukes navn: false og en alt som ikke røper svaret  
+F.livslop({ ting: "tskjorte", avfall: true, spor: "reparer" })   tskjorte, krakk, flaske, mobil.  
+Steg: ravare lage frakt bruk reparer gjenvinn. avfall: false tar bort søpla.  
+For flaska heter reparer «Ombruk»  
+F.reparasjon("sokk", "begge", { navn })   "for", "etter" eller "begge": jakke krus knapp sokk fjol. F.REPARASJON.sokk = { navn, hvordan }  
+F.oppsirkulert("jeans", { vis: "begge", navn })   vis: "fra", "til" eller "begge". F.OPPSIRKULERT.jeans = { fra, til }: blikkboks jeans pall  
+glass melkekartong tskjorte stige sykkelslange skuff sokk dekk  
+F.vaskemerke("vask30", { b: 90, navn })   F.VASKEMERKE.vask30 er forklaringen: vask30 vask40 vask60 skansom30 handvask ikkevask blek  
+ikkeblek trommellav trommel ikketrommel heng ligg strykkald strykmiddels strykvarm ikkestryk rens ikkerens  
+STED OG UTSTILLING  
+F.byrom({ etter: true })            et torg. Uten valg er det tomt («før»). Slå på hver for seg: benk, rampe, lys, traer, ledelinjer, folk  
+F.utstilling({ hoyde: "passe", lys, merkelapp, jevnt, luft, maal })   hoyde: passe, hoy, lav. De andre er true: sett false for å gjøre den  
+svakere. maal: true viser øyehøyden  
+F.gatekunst({ ferdig: 1, folk })    et oppdiktet veggmaleri på en lovlig vegg. ferdig: 0 til 1, resten er skisse  
+F.bilde("verksted"), F.bilde("galleri"), F.bilde("museum")  
+DIGITALE VERKTØY  
+F.bilde("skriver3d"), F.bilde("laserkutter"), F.bilde("broderimaskin"), F.bilde("mikrokort")  
+F.krets_tekstil({ paa: true, feil: "", navn })   sydd krets. paa: bryteren. feil: "kort" (kortslutning) eller "snudd" (lyset feil vei)  
+MODELLER (F.sim)  
+sammenstilling  ting (kasse krakk skrin fuglekasse), ut 0–100 %  
+fagverk         form (uten, med, kryss), kraft 0–10: firkanten blir skeiv, trekanten står  
+bru             type (bjelke bue fagverk henge), last 0–6 biler. Rødt er trykk, blått er strekk. Forenklet  
+taarn           fot 2–12 cm, vekt (nede midt oppe), vind 0–20 m/s: står det?  
+papirprofil     form (flat kant bue brettet ror), last 0–30 klosser på 10 g. Tallene er eksempler, ikke målinger  
+utstillingsrom  hoyde 80–230 cm (midten av bildet), avstand 50–400 cm, hvem (voksen barn rullestol)  
+lagvis          lag .1–.4 mm, overheng 0–90°, stotte (uten, med)
+- `snitt_gamme` Inne i en torvgamme: torv (torv), never (never), bjelker (buede bjelker), tverr (tverrbjelke), rokhull (røykhull), ild (ildsted (árran)), skinn (skinn og kvister), stein (steiner), raft (raftestenger)
+- `snitt_lavvo` Inne i en lavvo: stenger (stenger), duk (duken), rokhull (røykhull), ild (ildsted (árran)), kjele (kjele), skinn (reinskinn på ris), boassu (boaššu), luft (trekk)
+- `snitt_laftehus` Et laftet hus skåret gjennom: torv (torv), never (never), torvhald (torvhald), as (åser), stokk (tømmerstokk), mose (mose), medfar (medfar), svill (svillstokk), golv (gulv), stein (grunnmur)
+- `snitt_stavkirke` Stavkirke skåret gjennom: stav (stav), svill (svill), stein (steiner), kors (andreaskors), knaer (bueknær), sperrer (takstol), spon (takspon), sideskip (sideskip), sval (svalgang)
+- `snitt_vegg` En moderne yttervegg i lag: kledning (kledning), luft (lekter og luft), vind (vindsperre), iso (isolasjon), stender (stender), damp (dampsperre), plate (innvendig plate)
+- `lafteknute` Slik låser stokkene i en laft hverandre: hode (novhode), hakk (hakk), hals (novhals), medfar (medfar med mose), stokk (stokk på vei ned), tyngde (tyngden)
+- `galleri` I galleriet: verk (kunstverk), lys (lyskaster), merke (merkelapp), skulptur (skulptur på sokkel), publikum (publikum)
+- `museum` På museet: monter (monter), gjenstand (gjenstand), tekst (skilt med tekst), maaler (måler), drakt (drakt i svakt lys), guide (formidler)
+- `verksted` I verkstedet: tavle (verktøytavle), benk (høvelbenk), tvinge (tvinge), briller (vernebriller), forstehjelp (førstehjelp), avsug (avsug), gulv (ryddig gulv)
+- `skriver3d` 3D-skriver: spole (spole med tråd), dyse (varm dyse), lag (lag på lag), plate (byggeplate), skinne (skinner), skjerm (skjerm)
+- `laserkutter` Laserkutter: lokk (lokk med vernefilter), hode (hode med linse), strale (laserstråle), plate (plate), avsug (avsug), stopp (nødstopp)
+- `broderimaskin` Digital symaskin til broderi: ramme (broderiramme), naal (nål), traad (tråd), skjerm (skjerm), stoff (stoff med vlies under)
+- `mikrokort` Kretskort med lys og sensor: lys (lysdioder), knapp (knapp), sensor (sensor), hjerne (mikrokontroller), pinner (tilkobling), strom (strøm)
+- modell `sammenstilling` Delene glir fra hverandre. Stilles: ting = Ting kasse/krakk/skrin/fuglekasse, ut = Fra hverandre 0–100 %. Tall: deler
+- modell `fagverk` Firkant eller trekant?. Stilles: form = Ramme uten/med/kryss, kraft = Dytt 0–10. Tall: skjevhet
+- modell `bru` Fire slags bruer. Stilles: type = Bru bjelke/bue/fagverk/henge, last = Biler 0–6. Tall: last
+- modell `taarn` Står tårnet?. Stilles: fot = Bredde på foten 2–12 cm, vekt = Tyngst nede/midt/oppe, vind = Vindkast 0–20 m/s. Tall: vinkel, faller. Kan spilles av
+- modell `papirprofil` Hva bærer papiret?. Stilles: form = Form flat/kant/bue/brettet/ror, last = Klosser på 10 g 0–30. Tall: vekt
+- modell `utstillingsrom` Heng opp et bilde. Stilles: hoyde = Midten av bildet 80–230 cm, avstand = Avstand 50–400 cm, hvem = Den som ser voksen/barn/rullestol. Tall: vinkel, hoyde
+- modell `lagvis` 3D-utskrift lag på lag. Stilles: lag = Laghøyde 0.1–0.4 mm, overheng = Overheng 0–90 °, stotte = Støtte uten/med. Tall: lag. Kan spilles av
+- funksjoner: `F.BYGG`, `F.bygg`, `F.innside`, `F.BYGNINGSDEL`, `F.bygningsdel`, `F.plantegning`, `F.MOBLER`, `F.plantegn`, `F.fasade`, `F.snitt`, `F.PROJEKSJON`, `F.projeksjon`, `F.sammenstilling`, `F.kuttliste`, `F.ARBEID`, `F.arbeidstegning`, `F.DRAKT`, `F.drakt`, `F.GJENSTAND`, `F.gjenstand`, `F.ornament`, `F.ORNAMENT`, `F.STOL`, `F.stol`, `F.DESIGNSTEG`, `F.designsteg`, `F.SKISSE`, `F.skisse`, `F.ergonomi`, `F.livslop`, `F.REPARASJON`, `F.reparasjon`, `F.OPPSIRKULERT`, `F.oppsirkulert`, `F.VASKEMERKE`, `F.vaskemerke`, `F.utstilling`, `F.byrom`, `F.gatekunst`, `F.krets_tekstil` (se forklaringen øverst i filen)
+
 ## dyr
 Stjernereisen: dyrene (js/bilde.js forklarer hvordan bildene er laget)  
 F.dyr("rev", { b: 120 })            én art, fra siden, med hodet mot venstre. b er bredden i piksler. Alle er tegnet i en ramme på 240 x 200  
@@ -380,6 +487,80 @@ F.forsoksgraf({ punkter: [[1, 2.1], [2, 3.9]], feil: 0.3 })        målepunkter 
 - modell `vindkraft` Hvor mye strøm gir vinden?. Stilles: v = Vindfart 0–24 m/s, D = Diameter på rotoren 40–160 m. Tall: areal, effekt, megawatt, boliger. Kan spilles av
 - modell `termolov` Termofysikkens første lov: varme og arbeid på en gass. Stilles: Q = Varme tilført Q -300–300 J, W = Arbeid på gassen W -300–300 J. Tall: endring. Kan spilles av
 - funksjoner: `F.krefter`, `F.fartsgraf`, `F.bro`, `F.termometer`, `F.energiting`, `F.energikjede`, `F.sankey`, `F.maaler`, `F.usikkerhetTall`, `F.usikkerhet`, `F.lineaer`, `F.forsoksgraf` (se forklaringen øverst i filen)
+
+## handverk
+Kunst og håndverk: verktøy, materialer, teknikker i steg, skjøter, trygt arbeid, bilder med deler, modeller og oppgavetypen «mask»  
+F.verktoy("fuksvans", { b: 120, x, y, snu, rett, alt })   ett verktøy (108 stykker). b = bredde. Med x og y kommer det som <svg> inne i en annen tegning.  
+snu: true speilvender. rett: true gir det vannrett eller loddrett i stedet for på skrå. alt: teksten for skjermlesere (standard røper ikke navnet; bruk navnet når det ikke er svaret)  
+F.VERKTOY.fuksvans = { navn, flertall, gruppe, til (hva det brukes til), husk (råd om sikkerhet eller stell), farlig: 0 nei, 1 vær forsiktig, 2 sammen med en voksen eller læreren }  
+maal: tommestokk meterstokk vinkel smygvinkel vater blyant linjal  
+tekstil: maalebaand synaal stoppenaal naalepute knappenaal sytraad fingerbol stoffsaks sprettekniv strikkepinner rundpinne heklenaal garnnoste vevramme grind  
+skyttel karder haandtein tovenaal broderramme sykritt  
+tre: fuksvans ryggsag lovsag gjaeringskasse sveiv handbor skrutrekker stjerneskrutrekker hammer klubbe knipetang hovel stemjern huljern rasp sandpapir spikkekniv  
+skrustikke tvinge limflaske spiker skrue treplugg syl benkhake  
+metall: avbitertang nebbtang fil metallsag blikksaks staltrad kombinasjonstang  
+elektrisk: drill stikksag bordbor pussemaskin limpistol loddebolt symaskin strykejern printer3d laserkutter brennpenn  
+leire: modellerpinner leireskjaerer kjevle svamp dreieskive slikker keramikkovn glasurpensel  
+papir: saks papirkniv falsebein limstift  
+bilde: penselflat penselrund penselvifte palett staffeli blyanthard blyantmyk kull viskelaer knetgummi passer linokniv valse presse silkeramme kamera stativ  
+tegnebrett  
+vern: vernebriller horselsvern stovmaske forkle hansker skjaerehanske brannteppe  
+F.stoffprove("bjork", { b: 130, blad: true, alt })   en materialprøve (47 stykker). blad: false skjuler bladet eller kvisten på treprøvene, så treslaget må kjennes på veden  
+F.STOFF.bjork = { navn, gruppe, fra (hva det kommer fra), fornybar, egenskaper: [korte tekster] }  
+tre: gran furu bjork eik osp bok einer rogn finer spon mdf  
+natur: never horn bein skinn voks kongle stein skjell siv vier  
+ull: raaull kardet garn tovet  
+tekstil: bomull lin silke polyester denim filt strikket vevd  
+leire: leirevaat leirelaer leirebrent leireglasert gips  
+papir: papir papp bolgepapp  
+metall: metalltraad kobber aluminium staal  
+plast: plast  
+glass: glass  
+F.teknikk("attersting", 2)   steg 2 som bilde (320 x 240). Valg: { b: 320, alt, nr: false } (nr er tallet i hjørnet)  
+F.teknikk("attersting")      hele framgangsmåten med tekst. F.teknikkark("attersting", { fra: 2, til: 4, tekst: true, min: 230 }) er et utvalg (min = minste bredde på hver rute)  
+F.TEKNIKK.attersting = { navn, gruppe, husk, steg: [teksten til hvert steg] }  
+tekstil: forsting attersting stilkesting kastesting tungesting knappehullsting korssting kjedesting knute trenaal knapp knapphals fald somrom glidelaas lapp stoppe  
+legge_opp rett vrang felle luftmasker fingerhekling fastmasker veve grindvev flette3 flette4 makrame halvstikk symaskin_tre symaskin_sy klippe tove spinne  
+leire: klypekopp polse plate skjote_leire hulform relieff dreie glasere  
+tre: maale_merke sage bore spikre skru_tre pusse spikke lime karveskurd overflate  
+metall: staaltraad folie lodde  
+papir: brette rette_papir spiral collage papirmasje  
+bilde: linotrykk papptrykk stempeltrykk sjablong monotypi maleteknikk vaske_pensel  
+farge: batikk knytebatikk plantefarging  
+F.treskjot("tapp", { b: 380, vis: "begge" })   "fra" = delene fra hverandre, "sammen" = satt sammen. F.TRESKJOT.tapp = { navn, om }  
+butt plugg tapp blad kryss gjaering finger sink  
+F.trygg("kniv", true)   true = slik, false = ikke slik. Uten true eller false: begge side om side med tekst. F.TRYGG.kniv = { navn, rett, feil }  
+F.trygg("kniv", false, { merke: false })   uten hake, kryss, rød ring og farget bakgrunn, og alt sier bare hva man ser. Til spørsmålet «Er dette trygt?». Vis bildet med merke i svaret.  
+kniv sag hammer limpistol har erme saks strykejern symaskin papirkniv  
+F.bilde(id, …)   symaskin_deler, sag_deler, drill_deler, kniv_deler, hovel_deler, pensel_deler, strikketoy, vev_deler, keramikkovn, stamme, planker, tradretning, sloydsal, tekstilrom, arbeidsstilling, leire_brent  
+F.sim(id, …)     stingbane, vevtrykk, trykkspeil, fibre, krymp  
+Oppgavetypen «mask» (neste sting eller neste innslag):  
+{ type: "mask", sp: "Du syr attersting. Hvor går nåla nå?", sting: "attersting", sydd: 6, hint, losning }  
+sting: forsting, attersting, stilkesting eller korssting. sydd = hvor mange ganger nåla har gått gjennom stoffet (minst 3, forsting 2; høyst 6 for forsting, 11 attersting, 9 stilkesting, 15 korssting)  
+{ type: "mask", sp: "Hvilke tråder skal innslaget under?", vev: "toskaft", rad: 0 }   vev: toskaft, kypert eller panama. rad (0, 1, 2 …) flytter mønsteret  
+Riktig svar regnes ut. F.mask({ sting: "attersting", sydd: 6 }) er tegningen alene (til bøkene), F.mask(o, true) er fasiten.
+- `symaskin_deler` Symaskinen: spoletapp (snelleholder), tradgiver (trådgiver), tradstrammer (tråd- strammer), hjul (håndhjul), velger (stingvelger), lengde (stinglengde), tilbake (tilbakeknapp), nal (nål), fot (trykkfot), undertrad (undertråd)
+- `sag_deler` Saga: handtak (håndtak), skruer (skruer), rygg (rygg), blad (sagblad), tenner (tenner), vikk (vikkede tenner)
+- `drill_deler` Drillen: bor (bor), chuck (chuck), moment (momentring), motor (motor), bryter (bryter), retning (høyre eller venstre), grep (håndtak), batteri (batteri)
+- `kniv_deler` Spikkekniven: spiss (spiss), egg (egg), rygg (rygg), vern (parerplate), skaft (skaft), slire (slire)
+- `hovel_deler` Høvelen: kropp (høvelkropp), saale (såle), jern (høveljern), kile (kile), nese (horn), grep (håndtak), spon (spon)
+- `pensel_deler` Penselen: tupp (tupp), har (hår), hylse (hylse), skaft (skaft), nummer (størrelse)
+- `strikketoy` Strikketøyet: venstre (venstre pinne), hoyre (høyre pinne), maske (maske), rad (omgang eller pinne), kant (oppleggskant), trad (arbeids- tråd), noste (nøste)
+- `vev_deler` Bordveven: varpbom (garnbom), renning (renning), skaft (skaft med hoveler), skille (skille), vevskje (vevskje), skyttel (skyttel), innslag (innslag), jarekant (jarekant), toybom (tøybom)
+- `keramikkovn` Keramikkovnen: lokk (lokk), stein (ildfast stein), element (varme- element), plate (ovnsplate), stotte (støtte), gods (leirting), styring (styring), kikk (kikkehull)
+- `stamme` Trestammen på tvers: bark (bark), yteved (yteved), kjerneved (kjerneved), marg (marg), aarringer (årringer), sprekk (tørkesprekk)
+- `planker` Slik slår plankene seg: midt (midtplanke), side (sideplanke), rett (nesten rett), buet (kuver)
+- `tradretning` Trådretningen i stoffet: renning (renning), innslag (innslag), jare (jarekant), retning (tråd- retning), skraa (på skrå)
+- `sloydsal` En trygg og ryddig sløydsal: tavle (verktøytavle), hjelp (førstehjelp), slukker (brannslukker), avsug (avsug), stopp (nødstopp), briller (vernebriller), benk (høvelbenk), kost (kost), gulv (fritt gulv)
+- `tekstilrom` Et trygt og ryddig tekstilrom: garn (garn og stoff), maskin (symaskin), pedal (pedal), ledning (ledning), nalepute (nålepute), saks (saks), jern (strykejern), lys (lampe), kurv (restekurv)
+- `arbeidsstilling` En god arbeidsstilling: lys (godt lys), blikk (blikket), rygg (rygg), arm (sagarmen), stotte (støttehånd), benk (benken), fot (føttene)
+- `leire_brent` Fra leire til brent: myk (1 myk leire), laer (2 lærhard), torr (3 helt tørr), raa (4 råbrent), glasur (5 glasert), ferdig (6 ferdig)
+- modell `stingbane` Slik går tråden i sømmen. Stilles: sting = Sting forsting/attersting/stilkesting/maskin, p = Hvor langt du har sydd 0–100 %. Tall: traad
+- modell `vevtrykk` Bindinger i veven. Stilles: bind = Binding toskaft/kypert/panama, rad = Innslag du har vevd 0–10, farge = Garn to/en. Tall: rad
+- modell `trykkspeil` Speilvendt eller ikke?. Stilles: motiv = Motiv fugl/r/pil, maate = Teknikk lino/mono/sjablong/silke, vri = Vri motivet -180–180 °. Tall: speilvendt
+- modell `fibre` Med og mot fibrene. Stilles: fiber = Fibrene går langs/tvers, last = Trykk midt på 0–100 %. Tall: knakk
+- modell `krymp` Leira krymper. Stilles: leire = Leire leirgods/steingods/porselen, cm = Bredde når den er myk 5–20 cm. Tall: krymp, ferdig. Kan spilles av
+- funksjoner: `F.VERKTOY`, `F.verktoy`, `F.STOFF`, `F.stoffprove`, `F.TRESKJOT`, `F.treskjot`, `F.TRYGG`, `F.trygg`, `F.mask`, `F.TEKNIKK`, `F.teknikk`, `F.teknikkark` (se forklaringen øverst i filen)
 
 ## instrumenter
 Skolen: instrumentene, folk som spiller, delene deres, stemmen og øret, musikkscener og lydmodeller (musikkfaget)  
@@ -763,6 +944,147 @@ Stjernereisen: illustrasjoner av menneskekroppen (js/bilde.js forklarer hvordan 
 - modell `blodsukker` Blodsukkeret etter et måltid. Stilles: k = Karbohydrater 10–120 g, v = Kroppen frisk/uten/med. Tall: topp, etterTo. Kan spilles av
 - modell `puls` Pulsen fra hvile til løping. Stilles: i = Hvor hardt 0–100 %, a = Alder 6–80 år. Tall: puls, maks, hvile. Kan spilles av
 - funksjoner: `F.matvare` (se forklaringen øverst i filen)
+
+## kunst
+Kunst og håndverk: farge, form, tegning, rom, foto, mønster, grafisk formgiving, film og tegneserie  
+LISTENE med lovlige navn ligger på F: F.FARGENAVN, F.PALETT, F.STREK, F.SKRAVERING, F.STRUKTUR, F.GRUNNFORM, F.BYGDAV, F.ANSIKTSUTTRYKK, F.ALDER, F.UTSNITT, F.KOMPOSISJON, F.TEGNESTEG, F.MOTIV,  
+F.MONSTERREGEL, F.RUTEFARGER, F.SKRIFT, F.PLAKATSLAG, F.PLAKATTEMA, F.PIKTOGRAM, F.TING, F.BILDEREKKE, F.SERIER, F.UTTRYKK. Et ukjent navn gir en feil som lister opp de lovlige. navn: true skriver navnet på bildet (røper svaret i en oppgave).  
+FARGE  (pigment = maling, lys = skjerm. Malingen regnes med hvordan fargestoffer slipper lys gjennom; det er et anslag, og ekte maling varierer)  
+F.fargesirkel({ deler: 12 | 6, navn, merk: ["gul", "fiolett"], slag: "primær" | "sekundær" | "tertiær" | "varm" | "kald", skjul: ["oransje"], tall, system: "maling" | "trykk" | "lys" (se F.fargesirkel.system) })  
+F.farge("rødoransje") | F.farge(["gul", ["min farge", "#12aa88"]], { navn: false, tall, slag: "strok" | "klatt" })   F.farge.hex(navn), .bland({ gul: 2, cyan: 1 }) og .avstand(a, b) (under 2 knapt synlig, 6 nær)  
+F.blanding(["gul", "blå"], { skjul: true (viser ?), deler: [2, 1], svar: "grønn" (teksten under) })   tuber: gul magenta cyan rød blå grønn hvit svart oker brun  
+F.fargetrapp("blå", { slag: "lyshet" | "metning" | "kulør" | "hvit" | "svart" | "grå", n: 7, merk, tall })   F.palett("varm", { n, navn })   F.fargemotiv("landskap" | "stilleben" | "by", paletten eller fem farger, { navn })  
+STREK, FORM, STRUKTUR  
+F.strekslag("tynn")  (F.strek finnes i kjemi)   F.skravering("kryss", tone 0–1, { trapp: 6 (lys til mørk), tall })   F.struktur("bark")   F.grunnform("trekant", { farge, fyll: false })  
+F.bygdav("katt", { steg: 1 (formene løse) | 2 (satt sammen) | 3 (ferdig tegning) | "alle" })  
+LYS OG ROM  
+F.kroppsform("kule" | "terning" | "sylinder" | "kjegle", { lys: "venstre" | "høyre" | "bak" | "foran" | "over" | "lavt", stil: "tone" | "blyant", farge })  
+F.perspektiv("rom" | "gate" | "kasser", { x, y (forsvinningspunktet), linjer: true })   F.topunkt({ avstand, horisont, hoyde, linjer })  
+F.scene("fjell" | "strand", { forgrunn, mellom, bak, horisont, storrelse, overlapp, luft (alle true/false), navn, tall, linje })   F.overlapping({ paa, forminsk, navn })  
+MENNESKER  (målene er gjennomsnitt; folk er ulike)  
+F.ansiktsuttrykk("glad", { person: 0–7, strek: true })   F.ansiktmaal({ vis: "linjer" | "midt" | "ore" | "bredde" | "ingen", retning: "forfra" | "profil", person, navn, strek })  
+F.kroppmaal({ alder: "voksen" eller ["baby", "seks", "voksen"], linjer, navn, tall, lik: true (like høye) })  
+FOTO  
+F.utsnitt("hund", { linjer })   F.kameravinkel("frosk" | "normal" | "fugl")   F.foto({ blender: 0 (f/2) | 2 | 4 | 6 (f/16), tid: 1 | 3 | 5 | 7, iso: 1 | 3 | 5 })   F.komposisjon("tredel", "fyr" | "tre" | "person" | "båt", { linjer })  
+TEGNE I STEG  
+F.tegnesteg("kopp", 3 | "alle" | "ferdig", { tekst: true (forklaring til hvert steg), hjelp: false, nr: false, kol })   F.tegnesteg.tekst("kopp", 3)   F.TEGNESTEG[id] = { navn, vansk: 1–5, antall, tekst }  
+F.tegnefelt({ format, rute: 4, steg: "kopp" (hjelpestreken i steg 1), bunn })   tomt ark til papir  
+MØNSTER OG KODE  
+F.monster({ motiv: "blad" eller flere, regel: "speil", kol, rad, farger: [3], skjul: 5 (den ruta blir ?, telt fra 0), linjer, vinkel })   F.motiv("fugl", { snu, speil, farger })  
+F.monsterrute(["rggr", "r..r"], { akse: "loddrett" | "vannrett" | "begge" | "skrå", vev: true, bokstaver: true })   én bokstav per rute, se F.RUTEFARGER, . er tom  
+F.kodebilde({ start: "farge rød; gjenta 4 { gå 80; snu 90 }", vis: "begge" (verktøy man endrer på) | "kode" | "bilde", endre, rute, fro })  
+ordene: gå 60 · hopp 40 (uten strek) · snu 90 (med klokka, -90 mot) · farge blå · tykk 4 · sirkel 30 · firkant 30 · trekant 30 · stjerne 30 · til midten · til finger · gjenta 6 { … } · hvis kant { … } · hvis berørt { … }  
+Mønster av sirkler: gjenta 6 { hopp 60; sirkel 40; hopp -60; snu 60 }   (flytt ut, tegn, tilbake, snu). «gjenta 6 { sirkel 40; snu 60 }» tegner seks like sirkler oppå hverandre, for pennen flytter seg ikke.  
+Et tall kan være «tilfeldig 10 50», og en farge kan være «tilfeldig». Pennen starter midt på arket (300 x 300) og peker oppover.  
+GRAFISK  
+F.skrift("antikva", "Hei", { storrelse, farge })   grotesk (uten seriffer), antikva (seriffer), blokk (blokkseriffer), hand, plakat (smal og fet), pynt. Ekte skrifter med kerning  
+F.plakat("konsert" | "loppemarked" | "rydding", "god" | "kontrast" | "hierarki" | "trang" | "rotete" | "bunnrot", { linjer: true (leserekkefølge og marg) })   de fem siste er svake utgaver av den samme plakaten  
+F.piktogram(["person", "buss"], { slag: "skilt" | "forbud" | "enkel", farge })  
+F.infografikk({ slag, data: [["4A", 35], …], tittel, feil })   slag og feil (villedende utgaver):  bilder (ting: "eple", per: 10, enhet: "bøker"; feil "ulik") · stor (én tegning per tall; feil "areal": dobbelt så høy er fire ganger så stor)  
+soyler (feil "akse": starter ikke på 0, "utenakse") · andeler (100 prikker; feil "3d", "kake" er en vanlig sirkel) · kart (fem områder på en oppdiktet øy; feil "tilfeldig") · tidslinje (data: [["kamera", 1839], …]; feil "avstand")  
+FILM OG TEGNESERIE  
+F.bilderekke("ball" | "gaa" | "blomst" | "ansikt" | "fugl" | "fisk", { spill: true (film med knapper), n: 8, rekke: [3, 1, 2] (stokket), skjul: 2, nr: false }) eller F.bilderekke([egne SVG-er], …)   Til «sett i rekkefølge» passer blomst best: de andre går rundt  
+F.tegneserie("is" | "lyd" | "tegning", { rekke: [2, 1, 4, 3], bobler: false, nr: true | "bokstav" }) eller egne ruter:  
+[{ bak: "ute" | "inne" | "natt" | "skog" | "fart" | "tom", folk: [{ x: 60, hvem: 0–3, gjor: "staar" | "peker" | "jubel" | "loper" | "sitter" | "overrasket" | "trist" | "sint" | "baerer", ting: "is" | "ballong" | "bok" | "blyant" | "gave", speil, munn }], hund: 150,  
+boble: { t: "Hei!", slag: "tale" | "tanke" | "rop" | "hvisk", x, y, til: [x, y] }, lyd: ["PANG!", x, y, størrelse, vinkel], tekst: "Neste dag …" }]   En rute er 200 x 200  
+F.lydord("Pang!", { farge })   F.boble("Kom!", "rop")   F.uttrykk("sint" | "rolig" | "trist" | "glad" | "redd" | "energisk", { fro: 1, 2, 3 … (nytt bilde) })   abstrakt, bare form og farge  
+BILDER med navn (F.bilde): lysogskygge, perspektivrom, dybdebilde, ansiktdeler, skriftdeler, plakatdeler, tegneseriedeler  
+MODELLER (F.sim): malingsbland, lysbland, fargekontrast, lyskilde, perspektiv1, perspektiv2, utsnitt, kameravinkel, kamera, mellomtegning  
+OPPGAVETYPER (alle trenger sp og losning)  
+fargebland   { svar: { gul: 2, cyan: 1 }, tuber: ["gul", "magenta", "cyan", "hvit", "svart"], tol: 6 (4 strengt, 9 romslig) }     { enkel: true, svar: ["gul", "blå"], tuber: ["gul", "rød", "blå"] } velg to klatter  
+monsterrute  { svar: ["rggr", "brrb"], start: ["rg..", "br.."], akse, vev, ekstra: "n" (flere farger å velge i) }   høyst 8 ruter bortover og 10 rader  
+kodebilde    { slag: "velg", svar: kode, feil: [koder], omvendt: true (velg bildet) }   { slag: "feil", kode: med én feil blokk, svar: riktig kode }   { slag: "lag", start: kode, svar: kode }  
+tegnfelt     { sjekk: ["…", "…"], steg: "kopp", under: false, forlegg: "kopp" eller SVG, rute: 4, format: "kvadrat" | "liggende" | "staaende", farger: ["svart", "rød"], bunn: SVG }  
+Eleven tegner, ser tegningen ved siden av forlegget og krysser av selv, så den blir alltid riktig. Skriv sjekk som noe man kan se («Den har en ellipse øverst»), aldri om den er fin. Tegningen lagres ikke.  
+På papir: F.tegnefelt, F.monsterrute(start), F.kodebilde({ start, vis: "kode" | "bilde" }) og F.farge(F.farge.bland(…)) viser det samme uten knapper.  
+SKRIFTENE er baner laget av åpne skrifter, alle under SIL Open Font License 1.1 (navn, opphav og hele lisensen: LISENS-skrift.txt):  
+grotesk: Work Sans · antikva: Libre Baskerville · blokk: Arvo · hand: Patrick Hand · plakat: Anton · pynt: Lilita One
+- `lysogskygge` Lys og skygge på en kule: hoylys (høylys), lysside (lysside), halvtone (halvtone), kjerneskygge (kjerneskygge), refleks (reflekslys), slagskygge (slagskygge), lyskilde (lyskilden)
+- `perspektivrom` Rom i perspektiv: horisont (horisontlinjen), punkt (forsvinningspunktet), dybde (dybdelinjer), loddrett (loddrette linjer)
+- `dybdebilde` Forgrunn, mellomgrunn og bakgrunn: bak (bakgrunn), hor (horisonten), mellom (mellomgrunn), for (forgrunn)
+- `ansiktdeler` Målene i et ansikt: topp (toppen av hodet), oye (øyelinjen), nese (neselinjen), munn (munnlinjen), hake (haken)
+- `skriftdeler` Delene i en skrift: stamme (stamme), seriff (seriff), under (underlengde), grunnlinje (grunnlinje), over (overlengde), xhoyde (x-høyde)
+- `plakatdeler` Delene i en plakat: tittel (overskrift), ingress (undertittel), bilde (blikkfang), fakta (fakta), liten (liten tekst)
+- `tegneseriedeler` Delene i en tegneserie: rute (rute), boble (snakkeboble), tanke (tankeboble), lyd (lydord), tekst (tekstboks), mellom (mellomrommet)
+- modell `malingsbland` Bland maling. Stilles: gul = Gul 0–6 deler, magenta = Magenta 0–6 deler, cyan = Cyan 0–6 deler, hvit = Hvit 0–6 deler, svart = Svart 0–6 deler. Tall: lyshet, metning, deler
+- modell `lysbland` Bland lys. Stilles: r = Rødt lys 0–100 %, g = Grønt lys 0–100 %, bl = Blått lys 0–100 %. Tall: rod, gronn, bla
+- modell `fargekontrast` Samme farge, ulik bakgrunn. Stilles: par = Bakgrunn lys/varm/komp/metning, str = Størrelse på firkantene 30–110, bro = Bro mellom dem nei/ja. Tall: ingen
+- modell `lyskilde` Flytt lyset. Stilles: form = Form alle/kule/terning/sylinder/kjegle, ret = Retning 0–345 °, hoy = Høyde på lyset 20–85 °, stil = Tegnemåte tone/blyant. Tall: retning, hoyde, skyggelengde
+- modell `perspektiv1` Perspektiv med ett forsvinningspunkt. Stilles: motiv = Motiv rom/gate/kasser, vx = Forsvinningspunktet 60–320, vy = Horisonten 60–200, linjer = Hjelpelinjer ja/nei. Tall: x, y
+- modell `perspektiv2` Perspektiv med to forsvinningspunkter. Stilles: d = Avstand mellom punktene 360–1000, vy = Horisonten 90–200, hoy = Høyde på huset 60–190, linjer = Hjelpelinjer ja/nei. Tall: avstand, horisont
+- modell `utsnitt` Velg utsnitt. Stilles: x = Sidelengs 0–100 %, y = Opp og ned 0–100 %, z = Størrelse på rammen 24–100 %, linjer = Hjelpelinjer (tredeling) nei/ja. Tall: storrelse
+- modell `kameravinkel` Høyden på kameraet. Stilles: hoy = Høyde på kameraet 0.1–4 m. Tall: hoyde
+- modell `kamera` Prøv innstillingene på et kamera. Stilles: bl = Blender 0/2/4/6, ti = Lukkertid (sekund) 1/3/5/7, iso = ISO 1/3/5. Tall: blender, tid, iso, lys
+- modell `mellomtegning` Mellomtegninger mellom to hovedtegninger. Stilles: motiv = Motiv ball/figur, n = Mellomtegninger 0–9, fart = Fordeling jevn/myk/opp/ned, ps = Bilder i sekundet 2–24. Tall: antall, tid. Kan spilles av
+- funksjoner: `F.fargesirkel`, `F.FARGENAVN`, `F.farge`, `F.blanding`, `F.fargetrapp`, `F.PALETT`, `F.palett`, `F.fargemotiv`, `F.STREK`, `F.strekslag`, `F.SKRAVERING`, `F.skravering`, `F.STRUKTUR`, `F.struktur`, `F.GRUNNFORM`, `F.grunnform`, `F.BYGDAV`, `F.bygdav`, `F.kroppsform`, `F.perspektiv`, `F.topunkt`, `F.ANSIKTSUTTRYKK`, `F.ansiktsuttrykk`, `F.ansiktmaal`, `F.ALDER`, `F.kroppmaal`, `F.scene`, `F.overlapping`, `F.utsnitt`, `F.UTSNITT`, `F.kameravinkel`, `F.foto`, `F.KOMPOSISJON`, `F.komposisjon`, `F.TEGNESTEG`, `F.tegnesteg`, `F.MOTIV`, `F.MONSTERREGEL`, `F.monster`, `F.motiv`, `F.RUTEFARGER`, `F.monsterrute`, `F.kodebilde`, `F.SKRIFT`, `F.skrift`, `F.PLAKATSLAG`, `F.PLAKATTEMA`, `F.plakat`, `F.PIKTOGRAM`, `F.piktogram`, `F.TING`, `F.infografikk`, `F.BILDEREKKE`, `F.bilderekke`, `F.lydord`, `F.boble`, `F.SERIER`, `F.tegneserie`, `F.UTTRYKK`, `F.uttrykk`, `F.tegnefelt` (se forklaringen øverst i filen)
+
+## kunstverk
+Stjernereisen: ekte kunstverk (kunst og håndverk)  
+Bildene ligger i skolen/kunst/<id>.webp (lengste side 1100) og skolen/kunst/s/<id>.webp (360). Alle verkene er falt i det fri, og fotografiene er CC0, merket  
+som offentlig eie eller CC BY / CC BY-SA. Kilde, lisens og kreditering for hvert bilde står i skolen/kunst/KILDER.md og i tabellen under.  
+Id-ene er faste. Nytt verk: legg inn bildene, en linje i KUNST og en linje i KILDER.md.  
+TABELLENE  
+F.KUNST[id] = { t tittel, k kunstner (tom når den er ukjent), kn nøkkelen i F.KUNSTNERE, fodt, dod, ar årstall som tekst, n årstallet som tall (minus er før vår  
+tidsregning, bare til sortering), land, teknikk, sted museet eller stedet, b, h bildet i piksler, cm [høyde, bredde] når den er kjent, stil, slag, motiv: […],  
+alt: "…", om: "…", se: [det er verdt å se etter], virk: [virkemidler], trinn (yngste trinnet verket er tenkt for), kilde, lisens, foto (krediteres), fotograf (gamle bilder av bygg) }  
+slag: maleri, grafikk (også tegning), skulptur, tekstil, keramikk, foto, bygg, plakat, bok, gjenstand  
+F.KUNSTNERE[nøkkel] = { navn, fodt, dod, land, om }  
+BILDER  
+F.kunstverk("skrik", {…})     bildet. Valg:  
+tittel: true              tittel, kunstner og år under. Røper svaret i «hvem laget det?»  
+alt: "…"                  egen tekst for skjermlesere (må brukes når den vanlige røper svaret)  
+liten: true               den lille utgaven, til svar å velge i (krediteringen ligger i title)  
+utsnitt: [x, y, b, h]     bare et utsnitt, i prosent av bildet  
+rute: "tredel"            linjer oppå: "tredel", "midt", "diagonal", eller et tall (4 gir 4 ruter bortover, til å tegne av i rutenett)  
+graa: true                bare gråtoner (valører)          speil: true   speilvendt  
+kred: false               uten krediteringen. Bare når den står et annet sted på siden  
+maks: 300                 største bredde i piksler  
+Fotografier med CC BY og CC BY-SA krediteres alltid under bildet.  
+F.sammenlign("borgund", "baade_borgund", { tittel: true })      to verk side om side med samme høyde (merket A og B når tittel ikke er med)  
+F.detalj("skrik", [[55, 56, 9, "Hendene mot ansiktet"], …])      en til seks detaljer forstørret, med strek. x, y og radius r i prosent av bredden og høyden (r av bredden)  
+F.kunsttid({ fra: 1800, til: 1900, ider: [...] })               tidslinje med små bilder. Uten ider tas verkene mellom fra og til (høyst antall: 8). tittel: false gir bare år, aar: false gir «?»  
+F.kunstmaal(["skrik", "bjorn"])                                  verkene i riktig størrelse ved siden av et barn på 130 cm (bare verk med cm)  
+F.kunst({ land, stil, slag, motiv, virk, k, fra, til, trinn })   id-ene som passer, sortert etter alder. Tekst passer når den finnes i feltet; trinn: 3 gir verk til og med 3. trinn  
+F.kunstkilder()                                                  liste med kreditering for alle bildene (til siden med kilder)  
+F.kunstkilder(["skrik", …])                                      bare disse, sortert etter tittel (bakerst i lærebøkene)  
+BILDER MED DELER (F.bilde og oppgavetypen trykk)  
+verk_skrik (himmel, folk, vann, bro, figur) · verk_livets_dans (maane, hvit, rod, svart) · verk_pikene_broen (maane, tre, hus, bro, jenter) ·  
+verk_brudeferd (fjell, kirke, spillemann, speiling, brud) · verk_vinternatt (stjerne, fjell, traer) · verk_kampen (lykt, brod, gate, barn, spann) ·  
+verk_nokken (ringer, hode, oyne, skog, liljer) · verk_baldishol (hest, april, mai, fugler, kant) · verk_savio_sarvvis (fjell, hjelper, rein, tau, mann) ·  
+verk_borgund (spir, drager, tak, sval) · verk_bolgen (bolge, skum, fuji, baater) · verk_neshorn (tekst, ekstra, navn, plater, horn) ·  
+verk_innhostning (landskap, tre, korn, arbeid, hvile) · verk_fire_aarstider (vinter, host, sommer, vaar) ·  
+verk_nattevakten (flagg, tromme, jente, kaptein, loytnant) · verk_melkepiken (vindu, melk, brod, forkle) · verk_merian (svermer, blomst, larve, puppe) ·  
+verk_manuel (drakt, bur, katter, skjaere) · verk_danseklassen (speil, laerer, danser, gulv) · verk_paris_regn (hus, stolpe, par, brostein) ·  
+verk_eplekurv (kurv, flaske, kjeks, duk) · verk_grande_jatte (skygge, vann, parasoll, hund, ape) · verk_soverommet (vindu, bilder, stoler, seng) ·  
+verk_mondrian_rute (gul, linje, svart, rod, blaa) · verk_notre_dame (taarn, spir, rose, statuer, portal) · verk_nauny (vekt, skrift, anubis, osiris)  
+F.bilde("verk_skrik", { navn: true }) o.l. Når en del fremheves (lys, utforsk), vises den i sterk farge mens resten av bildet dempes.
+- `verk_skrik` Skrik: himmel (himmelen), folk (to personer), vann (fjorden), bro (broa), figur (figuren)
+- `verk_livets_dans` Livets dans: maane (månen og speilingen), hvit (kvinnen i hvitt), rod (kvinnen i rødt), svart (kvinnen i svart)
+- `verk_pikene_broen` Pikene på broen: maane (månen), tre (treet), hus (huset), bro (rekkverket), jenter (jentene)
+- `verk_brudeferd` Brudeferd i Hardanger: fjell (fjellene), kirke (stavkirken), spillemann (spillemannen), speiling (speilingen), brud (bruden)
+- `verk_vinternatt` Vinternatt i Rondane: stjerne (stjernen), fjell (fjellene), traer (trærne)
+- `verk_kampen` Kampen for tilværelsen: lykt (gatelykta), brod (brødet), gate (den tomme gata), barn (barna), spann (spannene)
+- `verk_nokken` Nøkken: ringer (ringene), hode (hodet), oyne (øynene), skog (skogen i speilbilde), liljer (vannliljene)
+- `verk_baldishol` Baldisholteppet: hest (hesten), april (mannen i april), mai (rytteren i mai), fugler (fuglene), kant (kanten)
+- `verk_savio_sarvvis` Sarvvis (Ung reinokse): fjell (fjellene), hjelper (den andre mannen), rein (reinen), tau (tauet), mann (mannen)
+- `verk_borgund` Borgund stavkirke: spir (spiret), drager (drage- hodene), tak (taket av spon), sval (sval- gangen)
+- `verk_bolgen` Den store bølgen utenfor Kanagawa: bolge (bølgen), skum (skummet), fuji (fjellet Fuji), baater (båtene)
+- `verk_neshorn` Neshornet: tekst (teksten), ekstra (et horn som ikke finnes), navn (årstall og signatur), plater (platene), horn (hornet på nesen)
+- `verk_innhostning` Innhøstingen: landskap (landskapet), tre (treet), korn (kornet), arbeid (de som arbeider), hvile (de som hviler)
+- `verk_fire_aarstider` Fire årstider i ett hode: vinter (vinter: stammen), host (høst: epler og druer), sommer (sommer: korn og kirsebær), vaar (vår: blomster)
+- `verk_nattevakten` Nattevakten: flagg (flagget), tromme (trommen), jente (jenta i gult), kaptein (kapteinen), loytnant (løytnanten)
+- `verk_melkepiken` Melkepiken: vindu (vinduet), melk (melka), brod (brødet), forkle (det blå forkleet)
+- `verk_merian` Vindel og vindelsvermer: svermer (svermeren), blomst (blomstene), larve (larven), puppe (puppen)
+- `verk_manuel` Manuel Osorio Manrique de Zúñiga: drakt (den røde drakten), bur (buret), katter (kattene), skjaere (skjæra)
+- `verk_danseklassen` Danseklassen: speil (speilet), laerer (læreren), danser (danseren foran), gulv (det tomme gulvet)
+- `verk_paris_regn` Gate i Paris, regnvær: hus (husene), stolpe (lyktestolpen), par (paret), brostein (brosteinene)
+- `verk_eplekurv` Eplekurven: kurv (kurven), flaske (flaska), kjeks (kjeksene), duk (duken)
+- `verk_grande_jatte` En søndag på La Grande Jatte: skygge (skyggen), vann (vannet), parasoll (parasollene), hund (hunden), ape (apen)
+- `verk_soverommet` Soverommet: vindu (vinduet), bilder (bildene), stoler (stolene), seng (senga)
+- `verk_mondrian_rute` Ruteformet komposisjon: gul (gult), linje (linjene), svart (svart), rod (rødt), blaa (blått)
+- `verk_notre_dame` Notre-Dame i Paris: taarn (tårnene), spir (spiret), rose (rose- vinduet), statuer (statuene), portal (portalen)
+- `verk_nauny` Hjertet veies: vekt (vekten), skrift (skriften), anubis (Anubis), osiris (Osiris)
+- funksjoner: `F.KUNSTNERE`, `F.KUNST`, `F.kunstverk`, `F.sammenlign`, `F.kunst`, `F.kunstkilder`, `F.kunsttid`, `F.detalj`, `F.kunstmaal` (se forklaringen øverst i filen)
 
 ## mat
 Mat og helse: matvarer, retter, smak, næring og merking  
