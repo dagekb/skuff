@@ -774,7 +774,7 @@ F.UTTRYKK = Object.fromEntries(Object.entries(UTTRYKK).map(([k, v]) => [k, v[0]]
 F.uttrykk = (u, { navn = false, fro = 4, ramme = true, maks = 400 } = {}) => { const U = uord("uttrykk", u, UTTRYKK); return lag(300, navn ? 250 : 220, h => h.klipp(`<rect width="300" height="220" rx="${ramme ? 8 : 0}"/>`, U[1](h, tilfeldig(fro))) + (navn ? TX(150, 243, U[0], { s: 18 }) : ""), { alt: "Et bilde med bare former og farger" + (navn ? ": " + U[0] : ""), maks }); };
 
 /* ---------- Utseendet på det som kan trykkes på ---------- */
-if (nett && !document.getElementById("kh-stil")) { const s = document.createElement("style"); s.id = "kh-stil"; s.textContent = `
+const KHSTIL = `
 .kh-steg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.kh-steg p{margin:6px 2px 0;font-size:.94em;line-height:1.35}.kh-steg svg{max-width:100%!important}
 .kh-rekke{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;text-align:center}.kh-rekke b{display:block}
 .kh-rad{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:10px 0}
@@ -797,7 +797,10 @@ if (nett && !document.getElementById("kh-stil")) { const s = document.createElem
 kh-film{display:block;text-align:center}.kh-film-ruter{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:640px;margin:0 auto}.kh-film-ruter.paa{display:block;max-width:360px}.kh-film-ruter.paa .kh-film-r{display:none}.kh-film-ruter.paa .kh-film-r.naa{display:block}.kh-film-ruter svg{width:100%;max-width:none!important}
 .kh-fart{display:inline-flex;align-items:center;gap:8px;font-weight:700}.kh-fart input{width:140px;height:40px;accent-color:var(--f,#1c62b8)}
 .kh-hjelp{text-align:center;margin:8px 0;min-height:1.4em}
-@media print{.kh-rad,.kh-verk{display:none!important}.kh-film-ruter.paa{display:grid;grid-template-columns:repeat(4,1fr);max-width:640px}.kh-film-ruter.paa .kh-film-r{display:block}.kh-red .kh-ord{min-height:32px}.kh-blokk.valgt>.kh-ord{outline:0}}`; document.head.append(s); }
+@media print{.kh-rad,.kh-verk{display:none!important}.kh-film-ruter.paa{display:grid;grid-template-columns:repeat(4,1fr);max-width:640px}.kh-film-ruter.paa .kh-film-r{display:block}.kh-red .kh-ord{min-height:32px}.kh-blokk.valgt>.kh-ord{outline:0}
+.bok .kh-kode{font-size:14px;line-height:1.2;gap:3px}.bok .kh-ord{min-height:24px;padding:2px 10px;font-family:var(--bhode)}.bok .kh-inni{border-left-width:10px;border-bottom-width:7px;padding:4px 0 4px 6px;gap:3px}}`;
+// Lærebøkene settes som PDF uten nettleserens skript, så bok/lag-pdf.js og bok/se-over.js legger inn F.stilark selv
+F.stilark = (F.stilark || "") + KHSTIL; if (nett && !document.getElementById("kh-stil")) { const s = document.createElement("style"); s.id = "kh-stil"; s.textContent = KHSTIL; document.head.append(s); }
 const Kn = (t, f, kl = "", navn) => { const b = El("button", "kh-k " + kl, t); if (navn) b.setAttribute("aria-label", navn); b.onclick = f; return b; }, Rad = (...l) => { const d = El("div", "kh-rad"); d.append(...l); return d; }, trykt = (b, v) => b.setAttribute("aria-pressed", !!v);
 const rolig = () => nett && matchMedia("(prefers-reduced-motion:reduce)").matches;
 

@@ -11,7 +11,7 @@ const sider = b => { const hode = "font:600 8.2pt 'Schibsted Bok',sans-serif;col
 (async () => {
   fs.mkdirSync(ut, { recursive: true }); const nett = await chromium.launch(); let feil = 0;
   for (const id of ider) {
-    const start = Date.now(), b = last(id), html = `<!doctype html><html lang="nb" data-tema="lys"><head><meta charset="utf-8"><title>${esc(b.navn)}</title><link rel="stylesheet" href="${fil("css/stil.css")}"><link rel="stylesheet" href="${fil("bok/bok.css")}"><style>${sider(b)}</style></head><body>${bokHele(b).replace('<main class="bok', `<main data-trinn="${b.trinn}" class="bok`)}</body></html>`;
+    const start = Date.now(), b = last(id), html = `<!doctype html><html lang="nb" data-tema="lys"><head><meta charset="utf-8"><title>${esc(b.navn)}</title><link rel="stylesheet" href="${fil("css/stil.css")}"><link rel="stylesheet" href="${fil("bok/bok.css")}"><style>${F.stilark || ""}</style><style>${sider(b)}</style></head><body>${bokHele(b).replace('<main class="bok', `<main data-trinn="${b.trinn}" class="bok`)}</body></html>`;
     const tmp = path.join(ut, "." + id + ".html"), pdf = path.join(ut, id + ".pdf"); fs.writeFileSync(tmp, html);
     const s = await nett.newPage(); s.on("pageerror", e => { feil++; console.log("FEIL", e); }); await s.goto("file://" + tmp, { waitUntil: "load" }); await s.emulateMedia({ media: "print", reducedMotion: "reduce" }); await s.evaluate(() => document.fonts.ready);
     // Gjennomsiktige streker og flater blir ellers hvert sitt lag i PDF-en (over 25 000 i en bok for de yngste). Med gjennomsiktigheten i selve fargen blir filen mye mindre og raskere å bla i, og ser lik ut
