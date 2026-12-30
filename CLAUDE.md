@@ -705,7 +705,7 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - Spansk (eieren ba om det 29. desember 2026: «Begynn på spansk»): nivå I på 8.–10. trinn først, så nivå II på VG1 og VG2. Målene er `spansk-10` og `spansk-12` (FSP01-04). `tegn/spansk.js` (`F.es`) bøyer verb, skriver tall og klokka, lager
   glosetrening og har oppgavetypen `snakk` (høre, si høyt, ta opp og sammenlikne; opptaket blir bare på siden og lagres aldri). Bøyningen prøves med `node skolen/spansk-test.js`. `tegn/esbilder.js` har bildene.
   Spansk står i `{es:…}` og leses med spansk stemme (`STEMME.har("es")`); finnes ingen, er det spanske stille og teksten vises. Mangler bare aksenten i et svar, får eleven prøve igjen gratis. Gloser man bommer på, kommer oftere (`S.gloser`, tekst «riktig på rad,dag»).
-  Spansk er et valgfag (`VALGFAG` i `js/kjerne.js`): det er ikke med i «Dagens reise» før eleven har begynt på det. Tysk og fransk kan bygges på samme måte (`SPRAAKFAG`).
+  Spansk er et valgfag (`VALGFAG` i `js/kjerne.js`): det er ikke med i «Dagens reise» før eleven har begynt på det. Tysk og fransk kan bygges på samme måte (`SPRAAKFAG`). Øvingen og de tre lærebøkene for 8.–10. trinn ble lagt ut 30. desember 2026.
 - Bilder leses høyt med teksten under når barnet trykker på dem (1. og 2. trinn). I språkfagene og matte (`LESFAG` i `js/bildeord.js`) skjer det ikke når ordet er det som skal leses.
 - Nytt fag: legg det SIST i `FAG` og `FAGLISTE` (rekkefølgen er lagret i `S.start` for de tre første fagene; nye bruker `S.startx`), gi det en farge
   `--fag-<id>` i begge stilfilene, og lag `fag/` og `plan/`. Resten av siden følger med av seg selv.
@@ -783,7 +783,7 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   «alle bøkene for 1. klasse», altså VG1 (norsk, matte 1T og 1P, engelsk, geografi, samfunnskunnskap og naturfag for studieforberedende og yrkesfag), og senere
   samme dag om «resten av bøkene til videregående»: VG2 og VG3. Dermed var de 92 bøkene i de første fagene ferdige, kontrollert og lagt ut.
   26. desember kom mat og helse for 1.–10. trinn i tillegg, og bøkene legges ut etter hvert som de er kontrollert. `bok/pdf.json` viser alltid hvilke bøker som er ferdige.
-  Musikkbøkene for 1.–3. trinn kom samme dag, og 28. desember ba eieren om resten (4.–10. trinn). De ble lagt ut samme kveld, og dermed er alle de 112 bøkene ferdige.
+  Musikkbøkene for 1.–3. trinn kom samme dag, og 28. desember ba eieren om resten (4.–10. trinn). De ble lagt ut samme kveld, og dermed er alle de 112 bøkene ferdige. 30. desember kom spansk for 8.–10. trinn i tillegg.
   `bok/FORTSETT.md` har status, fremgangsmåten med forfatter og kontrollør, vanlige feil og verktøyene `luft.py` (halvtomme sider), `prov-side.js` (bokhylla på mobil og iPad)
   og `se-over.js` (kuttede tabeller på papir og uleselig tekst i mørkt tema).
 - Portalen viser lenken «Lærebok» bare for bøkene i `liste.js`: kjør `lag-indeks.js` etter `lag-liste.js` (`--uten-bok` lager indeksen uten lenkene).
