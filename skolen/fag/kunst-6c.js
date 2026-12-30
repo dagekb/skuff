@@ -414,7 +414,7 @@ const SAMISK = R(`
 kopp av tre # guksi # gukse # guksie
 kniv # niibi # nijbbe # nejpie
 belte # boagán # avve # svætnoe
-kofte # gákti # gáppte # gaeptie
+kofte # gákti # gáppte # gapta
 horn # čoarvi # tjoarvve # tjåervie
 tre # muorra # muorra # moere
 ull # ullu # hullo # ålloe
