@@ -125,9 +125,9 @@ DO | mellomamerika | República Dominicana | Den dominikanske republikk | Santo 
 HN | mellomamerika | Honduras | Honduras | Tegucigalpa
 NI | mellomamerika | Nicaragua | Nicaragua | Managua
 SV | mellomamerika | El Salvador | El Salvador | San Salvador`).map(x => { const [k, kart, es, nb, hs] = x.split("|").map(y => y.trim()); return { k, kart, es, nb, hs }; });
-const hvor = x => x.kart === "soramerika" ? "Sør-Amerika" : "Nord- og Mellom-Amerika", LMH = LATIN.filter(x => x.hs && !x.hs.startsWith("Ciudad")), skille = (r, x, l, f) => { const sm = l.filter(y => y.kart === x.kart).map(f), a = r.trekk(sm.filter(y => y !== f(x)), 3); return a.length === 3 ? a : andre(r, l.map(f), f(x)); };
+const hvor = x => x.kart === "soramerika" ? "Sør-Amerika" : x.k === "MX" ? "Nord-Amerika" : x.k === "CU" || x.k === "DO" ? "Karibia" : "Mellom-Amerika", LMH = LATIN.filter(x => x.hs && !x.hs.startsWith("Ciudad")), skille = (r, x, l, f) => { const sm = l.filter(y => y.kart === x.kart).map(f), a = r.trekk(sm.filter(y => y !== f(x)), 3); return a.length === 3 ? a : andre(r, l.map(f), f(x)); };
 const landTrykk = (r, n) => { const x = r.av(vindu(LATIN, n, 9)); return { type: "kart", kart: x.kart, sp: `Trykk på <${x.es}>.`, svar: x.k, losning: `<${x.es}> ligger i ${hvor(x)}.${x.hs ? ` Hovedstaden er <${x.hs}>.` : ""}`, hint: "Begynn med landene du er sikker på, og utelukk dem." }; };
-const landMerk = (r, n) => { const x = r.av(vindu(LATIN, n, 9)), fig = F.kart(x.kart, { merk: x.k, farg: [x.k] }); return n < 4 ? V("<¿Qué país es?>", x.es, skille(r, x, LATIN, y => y.es), `Det er <${x.es}>${x.hs ? `, og hovedstaden er <${x.hs}>` : ""}.`, { ...ES, fig, hint: "Se på hvilke land som ligger rundt." }) : TE("<¿Qué país es?> Skriv navnet på spansk.", [x.es], `Det er <${x.es}>${x.hs ? `, og hovedstaden er <${x.hs}>` : ""}.`, { fig, hint: `Navnet begynner på «${x.es[0]}».` }); };
+const landMerk = (r, n) => { const x = r.av(vindu(LATIN, n, 9)), fig = F.kart(x.kart, { merk: x.k, farg: [x.k] }); return n < 4 ? V("<¿Qué país es?>", x.es, skille(r, x, LATIN, y => y.es), `Det er <${x.es}>${x.hs ? `, og hovedstaden er <${x.hs}>` : ""}.`, { ...ES, fig, hint: "Se på hvilke land som ligger rundt." }) : TE("<¿Qué país es?> Skriv navnet på spansk.", [x.es, `Es ${x.es}`, ...(x.k === "DO" ? ["la República Dominicana", "Es la República Dominicana"] : [])], `Det er <${x.es}>${x.hs ? `, og hovedstaden er <${x.hs}>` : ""}.`, { fig, hint: `Navnet begynner på «${x.es[0]}».` }); };
 const landBy = (r, n) => { const x = r.av(vindu(LMH, n, 8)); return n < 4 ? V(`<¿Cuál es la capital de ${x.k === "DO" ? "la República Dominicana" : x.es}?>`, x.hs, andre(r, LMH.map(y => y.hs), x.hs), `Hovedstaden i ${x.nb} er <${x.hs}>.`, { ...ES, hint: "Stryk først de byene du vet hvor ligger." }) : TE(`Skriv svaret: <¿Cuál es la capital de ${x.k === "DO" ? "la República Dominicana" : x.es}?>`, [x.hs, `Es ${x.hs}`, `La capital es ${x.hs}`, `La capital de ${x.k === "DO" ? "la República Dominicana" : x.es} es ${x.hs}`, ...(x.k === "CL" ? ["Santiago de Chile"] : [])], `Hovedstaden i ${x.nb} er <${x.hs}>.`, { hint: `Byen begynner på «${x.hs.replace(/^La /, "")[0]}».` }); };
 
 /* ---------- Latin-Amerika ---------- */
@@ -136,13 +136,13 @@ la montaña = el monte | fjell | Los Andes son [montañas] muy altas. | Andes er
 la isla | øy | Cuba es una [isla] del Caribe. | Cuba er en øy i Karibia.
 el volcán | vulkan | Hay un [volcán] activo cerca de la ciudad. | Det er en aktiv vulkan i nærheten av byen.
 el desierto | ørken | En el [desierto] casi nunca llueve. | I ørkenen regner det nesten aldri.
-la selva | jungel = regnskog | En la [selva] viven muchos animales. | Det lever mange dyr i regnskogen.
+la selva = la jungla | jungel = regnskog | En la [selva] viven muchos animales. | Det lever mange dyr i regnskogen.
 el río | elv | El Amazonas es un [río] muy largo. | Amazonas er en veldig lang elv.
 el lago | innsjø | El [lago] Titicaca está a gran altura. | Titicacasjøen ligger høyt over havet.
 la costa | kyst | La [costa] de Chile es muy larga. | Kysten av Chile er veldig lang.
-el mar | hav | Bolivia no tiene [mar]. | Bolivia har ikke kyst.
+el mar | hav | El [mar] está muy tranquilo hoy. | Havet er veldig rolig i dag.
 el bosque | skog | Caminamos por el [bosque]. | Vi går i skogen.
-la catarata | foss | Las [cataratas] de Iguazú están entre Argentina y Brasil. | Iguazúfossene ligger mellom Argentina og Brasil.
+la catarata = la cascada | foss | Las [cataratas] de Iguazú están entre Argentina y Brasil. | Iguazúfossene ligger mellom Argentina og Brasil.
 el glaciar | isbre | En el sur de Argentina hay [glaciares] enormes. | Sør i Argentina er det enorme isbreer.
 el hielo | is | El [hielo] es azul en algunos lugares. | Isen er blå noen steder.
 la frontera | grense | Los Andes forman la [frontera] entre Chile y Argentina. | Andes danner grensa mellom Chile og Argentina.
@@ -232,17 +232,17 @@ Es un país [tan|más|tanto] bonito como España. | Det er et like fint land som
 const LAT = tekster(`# Las islas del señor Darwin
 Las islas Galápagos están en el océano Pacífico, a unos mil kilómetros de la costa de Ecuador. Son islas de volcanes. Allí viven animales que no existen en ningún otro lugar.
 
-Las tortugas gigantes pueden pesar más de doscientos kilos y vivir más de cien años. Comen hierba y duermen mucho: unas dieciséis horas al día. También hay iguanas que nadan en el mar y pingüinos que viven casi en el ecuador.
+Las tortugas gigantes pueden pesar más de doscientos kilos y vivir más de cien años. Comen hierba y descansan mucho: unas dieciséis horas al día. También hay iguanas que nadan en el mar y pingüinos que viven casi en el ecuador.
 
 Los animales no tienen miedo de las personas. Por eso hay muchas reglas para los turistas: hay que estar a dos metros de los animales, y no se puede llevar nada a casa. Ni una piedra.
-% existen = finnes, ningún otro lugar = ikke noe annet sted, pesar = veie, la hierba = gress, una piedra = en stein
+% existen = finnes, ningún otro lugar = ikke noe annet sted, pesar = veie, la hierba = gress, descansan = hviler, una piedra = en stein
 N Hvor ligger Galápagos? | I Stillehavet, langt fra kysten | I Karibia, nær Cuba | I en innsjø høyt oppe i Andes | I Atlanterhavet || <En el océano Pacífico, a unos mil kilómetros de la costa de Ecuador.>
-N Hva gjør skilpaddene mye? | Sover | Svømmer | Løper | Slåss || <Duermen mucho.>
+N Hva gjør skilpaddene mye av dagen? | Hviler | Svømmer | Løper | Slåss || <Descansan mucho: unas dieciséis horas al día.>
 +Hvor mange meter unna dyrene må turistene holde seg? | 2 || <Hay que estar a dos metros de los animales.>
 N Hvorfor er det så mange regler? | Dyrene er ikke redde for folk | Dyrene er farlige og kan bite folk | Øyene er private | Det er for få båter || <Los animales no tienen miedo de las personas. Por eso …>
 S Los turistas pueden llevar piedras a casa. | Galt || <No se puede llevar nada a casa. Ni una piedra.>
 F Hvilke dyr nevnes? | skilpadder ; iguaner ; pingviner | lamaer ; aper || <Tortugas, iguanas, pingüinos.>
-# Donde nunca llueve
+# Donde casi nunca llueve
 En el norte de Chile está el desierto de Atacama. Es uno de los lugares más secos del planeta. En algunas partes no llueve durante años.
 
 El cielo está casi siempre limpio y no hay luz de ciudades. Por eso los astrónomos construyen allí telescopios enormes. De día, los turistas tienen que beber mucha agua. De noche hace tanto frío que necesitan gorro y guantes.
@@ -257,10 +257,10 @@ N Hvor i Chile ligger ørkenen? | I nord | I sør | Ved hovedstaden | På ei øy
 # Un país sin ejército
 Costa Rica es un país pequeño de Centroamérica, entre Nicaragua y Panamá. Tiene costa en dos mares y más de cinco millones de habitantes.
 
-No tiene ejército desde 1948. En lugar de soldados, el país paga escuelas y hospitales. Otra cosa importante es la naturaleza: alrededor de una cuarta parte del país está protegida, y hay perezosos, monos y ranas de todos los colores.
+No tiene ejército desde 1948. En lugar de pagar soldados, el país gasta más dinero en escuelas y hospitales. Otra cosa importante es la naturaleza: alrededor de una cuarta parte del país está protegida, y hay perezosos, monos y ranas de todos los colores.
 
-Los costarricenses se llaman a sí mismos «ticos». Cuando los saludas, no dicen «bien, gracias». Dicen «¡pura vida!», que significa «bien», «gracias», «de nada», «hola» y «no pasa nada». Es un idioma muy práctico.
-% el ejército = hæren, los soldados = soldatene, protegida = vernet, los perezosos = dovendyrene, las ranas = froskene, saludar = hilse
+Los costarricenses se llaman a sí mismos «ticos». Cuando preguntas «¿cómo estás?», muchas veces no dicen «bien, gracias». Dicen «¡pura vida!», que significa «bien», «gracias», «de nada», «hola» y «no pasa nada». Es un idioma muy práctico.
+% el ejército = hæren, los soldados = soldatene, gastar = bruke (penger), protegida = vernet, los perezosos = dovendyrene, las ranas = froskene
 N Hva har Costa Rica vært uten siden 1948? | En hær | Et sykehus | En president | Skoler || <No tiene ejército desde 1948.>
 N Hvor stor del av landet er vernet natur? | Rundt en fjerdedel | Rundt halvparten | Nesten ingenting | Alt || <Una cuarta parte> = en fjerdedel.
 N Hva betyr <pura vida> ifølge teksten? | Mye forskjellig, for eksempel «bra» og «takk» | Bare «hei» | Bare «jeg er sliten og vil hjem nå» | «Ha det» || Det brukes som <bien, gracias, de nada, hola> og <no pasa nada>.
@@ -295,36 +295,36 @@ glosetema({ id: "es9-latin", kap: "Der de snakker spansk", navn: "Latin-Amerika"
     [LAK, LAQ, LAP, landMerk, landBy, B.hull(LAB), lesing(LAT)], [LAK, LAQ, LAP, landMerk, landBy, B.rett(LAB), B.bygg(LAB), lesing(LAT)], [LAQ, LAP, landMerk, landBy, B.skriv(LAB), B.diktat(LAB), lesing(LAT)]], .3);
 
 /* ---------- Mexico ---------- */
-const MX_G = G(`el pueblo | folk = landsby | El [pueblo] celebra la fiesta en la plaza. | Folket feirer festen på torget.
+const MX_G = G(`el pueblo | landsby = folk | El [pueblo] celebra la fiesta en la plaza. | Landsbyen feirer festen på torget.
 la pirámide | pyramide | Los mayas construyen una [pirámide]. | Mayaene bygger en pyramide.
 el templo | tempel | Debajo de la plaza hay un [templo] antiguo. | Under plassen er det et gammelt tempel.
 la bandera | flagg | En la [bandera] de México hay un águila. | I flagget til Mexico er det en ørn.
 el águila | ørn | El [águila] come una serpiente. | Ørnen spiser en slange.
-la serpiente | slange | La [serpiente] duerme al sol. | Slangen sover i sola.
+la serpiente = la culebra | slange | La [serpiente] duerme al sol. | Slangen sover i sola.
 el cactus | kaktus | El [cactus] necesita poca agua. | Kaktusen trenger lite vann.
 la vela | stearinlys | Ponemos una [vela] en el altar. | Vi setter et stearinlys på alteret.
 el altar | alter | Hay fotos y flores en el [altar]. | Det er bilder og blomster på alteret.
 la calavera | hodeskalle | Mateo compra una [calavera] de azúcar. | Mateo kjøper en hodeskalle av sukker.
 el azúcar | sukker | La calavera es de [azúcar]. | Hodeskallen er av sukker.
 la flor | blomst | Llevamos [flores] naranjas al cementerio. | Vi tar med oransje blomster til kirkegården.
-el cementerio | kirkegård = gravlund | La familia come en el [cementerio]. | Familien spiser på kirkegården.
+el cementerio = el panteón | kirkegård = gravlund | La familia come en el [cementerio]. | Familien spiser på kirkegården.
 los muertos = los difuntos | de døde | Recordamos a los [muertos] con comida y música. | Vi minnes de døde med mat og musikk.
 el antepasado | forfader | Mis [antepasados] son de Oaxaca. | Forfedrene mine er fra Oaxaca.
 el mercado | marked | En el [mercado] hay frutas y flores. | På markedet er det frukt og blomster.
 el maíz | mais | Las tortillas son de [maíz]. | Tortillaene er av mais.
 el pan | brød | El [pan] de muerto es dulce. | De dødes brød er søtt.
 el globo | ballong | Los niños juegan con un [globo]. | Barna leker med en ballong.
-los dulces | godteri = søtsaker | La piñata está llena de [dulces]. | Piñataen er full av godteri.
+los dulces = los caramelos = las golosinas | godteri = søtsaker | La piñata está llena de [dulces]. | Piñataen er full av godteri.
 el palo | kjepp = pinne | Rompe la piñata con un [palo]. | Hun slår i stykker piñataen med en kjepp.
 romper = quebrar | slå i stykker = knuse | Los niños quieren [romper] la piñata. | Barna vil slå i stykker piñataen.
-recordar | huske = minnes | Quiero [recordar] a mi bisabuela. | Jeg vil minnes oldemoren min.
+recordar = acordarse | huske = minnes | Quiero [recordar] a mi bisabuela. | Jeg vil minnes oldemoren min.
 la bisabuela | oldemor | Mi [bisabuela] está en la foto. | Oldemoren min er på bildet.
 la independencia | uavhengighet | El 16 de septiembre es el día de la [independencia]. | 16. september er uavhengighetsdagen.
 el idioma = la lengua | språk | En México se hablan muchos [idiomas]. | I Mexico snakkes det mange språk.
 gritar | rope | Todos van a [gritar] «¡Viva México!» | Alle skal rope «Leve Mexico!»
 la mariposa | sommerfugl | Las [mariposas] llegan en noviembre. | Sommerfuglene kommer i november.`);
 const MXQ = quiz(`N Hva heter hovedstaden i Mexico? | Mexico by | Guadalajara | Cancún | Monterrey || <Ciudad de México> er en av verdens største byer.
-N Når feires de dødes dag i Mexico? | 1. og 2. november | 31. desember | 24. juni | 5. mai || <El Día de Muertos.> Festen er blanding av gamle, lokale skikker og katolske helligdager.
+N Når feires de dødes dag i Mexico? | 1. og 2. november | 31. desember | 24. juni | 5. mai || <El Día de Muertos.> Festen er en blanding av gamle, lokale skikker og katolske helligdager.
 N Hva fyller man en <piñata> med? | Godteri | Vann | Blomster | Mais || Barna får bind for øynene og prøver å slå den i stykker.
 N Hvilket verdenshjørne har Mexico grense mot USA i? | Nord | Sør | Øst | Vest || <México está al sur de Estados Unidos.>
 F Hva kan stå på et <altar de muertos>? | bilder av de døde ; stearinlys ; mat de likte | juletre ; påskeegg || Man setter fram det personen var glad i.
@@ -337,12 +337,12 @@ N Når feirer Mexico uavhengighetsdagen? | 16. september | 5. mai | 12. oktober 
 N Hva er <pan de muerto>? | Et søtt brød til de dødes dag | Gammelt brød | En suppe | En kake til bursdager || Brødet er pyntet med biter som likner knokler.
 N Hva er en <quinceañera>? | En jente som fyller femten, og festen hennes | En lærer på videregående | En gammel dans der femten par danser i ring | En matrett || Femtenårsdagen feires stort mange steder i Latin-Amerika.
 F Hvilke land grenser til Mexico? | USA ; Guatemala ; Belize | Cuba ; Colombia || Mexico har USA i nord og Guatemala og Belize i sør.
-N Hva er spesielt med akkurat Mexico blant landene der de snakker spansk? | Det har flest innbyggere | Det er minst | Det ligger lengst sør | Det er det eneste med kongehus || Mexico har rundt 130 millioner innbyggere (2024), langt flere enn Spania.
+N Hva er spesielt med akkurat Mexico blant landene der de snakker spansk? | Det har flest innbyggere | Det er minst | Det ligger lengst sør | Det er det eneste med kongehus || Mexico har rundt 130 millioner innbyggere (2025), langt flere enn Spania.
 N Hva sier man i Mexico når man tar telefonen? | ¿Bueno? | ¿Diga? | ¿Aló? | ¿Qué? || I Spania sier man <¿Diga?> eller <¿Sí?>, og mange steder i Sør-Amerika <¿Aló?>
 B Hvilket ord bruker man i Mexico for PC? | computadora | ordenador | teléfono | pantalla || I Spania sier man <ordenador>. Begge er riktige.
 N Hva er <papel picado>? | Fargerikt papir med utklipte mønstre | Et krydder | En avis | En slags tortilla som fylles med grønnsaker || Det henges opp på tvers av gata til fester.
-#Hvor mange urfolksspråk regner Mexico som egne nasjonale språk? | 68 || Språkinstituttet INALI regner 68, og náhuatl er det største. Over sju millioner snakket et av språkene i 2020.
-N Hva kalles dyret <ajolote>, som lever i kanalene sør i Mexico by? | Axolotl | Leguan | Beltedyr | Kolibri || Axolotlen er en salamander som er sterkt truet i naturen. Navnet er fra náhuatl.`.replace(/^#H/m, "# H"));
+N Hvor mange urfolksspråk regner Mexico som nasjonale språk, ved siden av spansk? | 68 | 5 | 21 | 900 || Tallet 68 kommer fra språkinstituttet INALI, og náhuatl er det største. Over sju millioner snakket et av språkene i 2020.
+N Hva kalles dyret <ajolote>, som lever i kanalene sør i Mexico by? | Axolotl | Leguan | Beltedyr | Kolibri || Axolotlen er en salamander som er sterkt truet i naturen. Navnet er fra náhuatl.`);
 const MXP = pastand(`En México se habla español. | Sant || Spansk er det største språket, men mange snakker også et urfolksspråk.
 El Día de Muertos es en julio. | Galt || Det er 1. og 2. november.
 La piñata tiene dulces dentro. | Sant || <Dentro> = inni.
@@ -352,7 +352,7 @@ En la bandera de México hay un águila. | Sant || Ørnen sitter på en kaktus m
 La capital de México está al lado del mar. | Galt || Mexico by ligger inne i landet, ca. 2240 meter over havet.
 En el Día de Muertos la gente recuerda a su familia. | Sant || <Recordar> = huske, minnes.
 Todavía hay mayas hoy. | Sant || <Todavía> = fortsatt. Flere millioner mennesker er mayaer og snakker mayaspråk i dag.
-Las tortillas mexicanas llevan huevo y patata. | Galt || Det er den spanske. Den mexicanske er et flatbrød av mais eller hvete.
+Las tortillas mexicanas llevan huevo y patata. | Galt || Det er den spanske. Den meksikanske er et flatbrød av mais eller hvete.
 El día de la independencia de México es el cinco de mayo. | Galt || Det er 16. september.
 Halloween y el Día de Muertos son la misma fiesta. | Galt || De ligger nær hverandre i kalenderen, men har ulik historie og ulikt innhold.
 En México hay volcanes activos. | Sant || Popocatépetl, ikke langt fra Mexico by, er en av dem.
@@ -364,7 +364,7 @@ La familia [pone|ponen|poner]@poner una foto de la abuela. | Familien setter fra
 Los niños [quieren|queren|quiere]@querer romper la piñata. | Barna vil slå i stykker piñataen. | <Querer>: <e> blir <ie> i <quieren>.
 Mateo [está|es|hay]@estar dibujando una calavera. | Mateo holder på å tegne en hodeskalle. | <Estar> + <-ando> = holde på med noe.
 Mañana [vamos a|vamos|ir a] visitar el cementerio. | I morgen skal vi besøke kirkegården. | <Vamos a> + infinitiv om planer. | Vamos a visitar el cementerio mañana
-El pan de muerto [está|es]@estar buenísimo. | De dødes brød smaker kjempegodt. | Om smaken på maten: <estar>.
+Este pan de muerto [está|están|estoy]@estar buenísimo. | Dette brødet smaker kjempegodt. (du spiser det nå) | Om smaken på det du spiser nå: <estar>.
 La pirámide es más [antigua|antiguo|antiguas] que la iglesia. | Pyramiden er eldre enn kirka. | <Pirámide> er hunkjønn: <antigua>. | La pirámide es más vieja que la iglesia
 La fiesta [empieza|empeza|empiezan]@empezar a las seis. | Festen begynner klokka seks. | <Empezar>: <e> blir <ie>. | La fiesta {empieza/comienza} a las seis
 Mi abuela [hace|haze|hago]@hacer tamales para todos. | Bestemoren min lager tamales til alle. | <Hacer>: <ella hace>. | Mi abuela {hace/prepara} tamales para todos
@@ -411,7 +411,7 @@ Hoy la ciudad está sobre barro. Hay iglesias inclinadas y escaleras con más pe
 N Hvilket problem har Mexico by? | Den synker | Den brenner | Den mangler folk | Den har ingen T-bane || <Se hunde.>
 N Hvor bygde aztekerne byen sin? | På ei øy i en innsjø | På toppen av en vulkan | Ved havet | I ørkenen || <En una isla en medio de un lago.>
 +Hvilket år tok spanjolene byen? | 1521 || <En 1521 los españoles la conquistan.> Teksten forteller om fortida i nåtid. Det kalles historisk presens.
-N Hvorfor synker byen? | Den står på leire der det var en innsjø | Den er bygd av salt | Det er for mange turister | Vulkanen i nærheten dytter den nedover || <Hoy la ciudad está sobre barro.>
+N Hvorfor synker byen? | Den står på leire der det var en innsjø | Den er bygd av salt | Det er for mange turister | Vulkanen i nærheten dytter den nedover || <Hoy la ciudad está sobre barro.> Byen pumper også opp vann fra bakken, og da synker leira sammen.
 N Hva finner de når de graver T-bane? | Templer | Gull og sølv | Dinosaurer | Vannrør || <Encuentran templos.>
 S Tenochtitlan es una ciudad pequeña. | Galt || Den var større enn nesten alle byene i Europa.
 # Las mariposas que vuelven
@@ -430,7 +430,7 @@ N Hva betyr <pesan medio gramo>? | De veier et halvt gram | De flyr et halvt dø
 const mxFigur = (r, n) => { const f = r.av([["trompet", "la trompeta", "trompeten"], ["fiolin", "el violín", "fiolinen"], ["vihuela", "la vihuela, una guitarra pequeña", "den lille gitaren"], ["guitarron", "el guitarrón, una guitarra muy grande", "den store, dype gitaren"]]); return { type: "trykk", bilde: "verden_mexico", sp: `Dette er et mariachiband. Trykk på den som spiller <${f[1]}>.`, svar: f[0], blant: ["trompet", "fiolin", "vihuela", "guitarron"], losning: `<${stor(f[1])}> er ${f[2]}.`, hint: "Se på størrelsen og hvordan instrumentet holdes." }; };
 glosetema({ id: "es9-mexico", kap: "Der de snakker spansk", navn: "Mexico", ikon: "🌵", om: "Historie, de dødes dag, språk og hverdag.",
   forklar: () => [
-    { t: "Mexico er landet med **flest spansktalende** i verden, rundt 130 millioner innbyggere (2024). Det ligger i Nord-Amerika, sør for USA.", f: F.kart("mellomamerika", { farg: { MX: "gronn" }, navn: ["MX", "GT", "CU"] }) },
+    { t: "Mexico er landet med **flest spansktalende** i verden. Det har rundt 130 millioner innbyggere (2025) og ligger i Nord-Amerika, sør for USA.", f: F.kart("mellomamerika", { farg: { MX: "gronn" }, navn: ["MX", "GT", "CU"] }) },
     { t: "Før spanjolene kom i 1519, fantes det store byer her. **Mayaene** bygde blant annet Chichén Itzá. **Aztekerne**, eller mexicaene, bygde Tenochtitlan, der Mexico by ligger i dag.", f: F.bilde("es-chichen") },
     { t: "Folkene ble ikke borte. Mexico regner **68 urfolksspråk** som nasjonale språk, og over sju millioner snakker et av dem. Flere ord har vandret helt til norsk: tomat, sjokolade, avokado og chili kommer fra **náhuatl**." },
     { t: "<El Día de Muertos> er 1. og 2. november. Familien pynter et alter for dem som er døde, med bilder, blomster og det de likte å spise. Det er en minnefest, ikke en skrekkfest. Trykk på bildet og les.", f: F.bilde("es-muertos", { utforsk: true }) },
@@ -457,7 +457,7 @@ las maracas | maracas | Las [maracas] tienen semillas dentro. | Maracas har frø
 las palmas | klapping (med hendene) = klapping | En el flamenco las [palmas] marcan el ritmo. | I flamenco markerer klappingen rytmen.
 la voz | stemme | La cantante tiene una [voz] muy profunda. | Sangeren har en veldig dyp stemme.
 el cantante = la cantante | sanger = vokalist | El [cantante] llega tarde al concierto. | Sangeren kommer for sent til konserten.
-el bailarín = el bailaor | danser | El [bailarín] practica cinco horas al día. | Danseren øver fem timer om dagen.
+el bailarín = la bailarina = el bailaor = la bailaora | danser | El [bailarín] practica cinco horas al día. | Danseren øver fem timer om dagen.
 la pareja | par | Una [pareja] baila en la calle. | Et par danser på gata.
 el paso | skritt = trinn | El primer [paso] es fácil. | Det første trinnet er lett.
 el concierto | konsert | El [concierto] empieza a las diez. | Konserten begynner klokka ti.
@@ -466,7 +466,7 @@ el grupo | gruppe = band | Mi [grupo] ensaya en el garaje. | Bandet mitt øver i
 la letra | sangtekst = tekst | No entiendo la [letra] de la canción. | Jeg forstår ikke teksten til sangen.
 el vestido | kjole | La bailaora lleva un [vestido] rojo. | Danseren har på seg en rød kjole.
 los zapatos | sko | Los [zapatos] de flamenco hacen mucho ruido. | Flamencosko bråker mye.
-ensayar | øve | Tenemos que [ensayar] más. | Vi må øve mer.
+ensayar = practicar | øve | Tenemos que [ensayar] más. | Vi må øve mer.
 el instrumento | instrument | ¿Qué [instrumento] tocas? | Hvilket instrument spiller du?`);
 const MUQ = quiz(`N Hvilket land kommer flamenco fra? | Spania | Mexico | Cuba | Argentina || Flamenco kommer fra Andalucía, sør i Spania.
 N Hvilken by forbinder vi mest med tango? | Buenos Aires | Madrid | Lima | Havanna || Tangoen vokste fram ved Río de la Plata, i Buenos Aires og Montevideo, sent på 1800-tallet.
@@ -476,10 +476,10 @@ N Hvilket land kommer son fra? | Cuba | Peru | Spania | Uruguay || <El son cuban
 F Hvilke tre deler er flamenco satt sammen av? | sang ; dans ; gitar | trompet ; fløyte || <Cante, baile y toque.> <El toque> er gitarspillet.
 N I hvilken by ble musikken vi kaller salsa, for alvor til? | New York | Havanna | Sevilla | Mexico by || Det skjedde på 1960- og 70-tallet, blant musikere med bakgrunn fra særlig Cuba og Puerto Rico.
 B Hvilket instrument er typisk for tango? | el bandoneón | la trompeta | las maracas | la flauta || <El bandoneón> likner et trekkspill. Det ble laget i Tyskland og kom med innvandrere til Buenos Aires.
-N Hvem spiller <un mariachi>? | Et mexicansk band med trompeter, fioliner og gitarer | En spansk gitarist | Et kor fra Peru | En cubansk trommeslager som går fra bord til bord || Musikerne har på seg drakter som kommer fra hesteryttere (<charros>).
+N Hva er <un mariachi>? | Et meksikansk band med trompeter, fioliner og gitarer | En spansk gitarist | Et kor fra Peru | En cubansk trommeslager som går fra bord til bord || Musikerne har på seg drakter som kommer fra hesteryttere (<charros>).
 N Hvilke tre røtter har cumbiaen? | Urfolk, afrikanere og spanjoler | Tyskere, italienere og franskmenn | Inkaer, mayaer og aztekere | Englendere, arabere og spanjoler || Fløyter fra urfolk, trommer fra afrikanere og språk og klær fra Spania.
 N Hva betyr <salsa> ellers? | Saus | Salt | Skjorte | Sol || Musikken fikk navn etter sausen. Den er en blanding, og den skal ha litt futt.
-N Hva er <un cajón>? | En kasse man sitter på og slår på | En stor gitar med bare fire strenger | En dansesko | En lys trommestikke || <El cajón> kommer fra afroperuansk musikk, og ble tatt i bruk i flamenco på 1970-tallet.
+N Hva er <un cajón>? | En kasse man sitter på og slår på | En stor gitar med bare fire strenger | En dansesko | En lys trommestikke || <El cajón> kommer fra afroperuansk musikk, og ble tatt i bruk i flamenco på slutten av 1970-tallet.
 N Hvilken folkegruppe har hatt mye å si for flamencoen? | Romfolket i Andalucía (<los gitanos>) | Inkaene | Vikinger som slo seg ned i sør | Mayaene || Flamencoen bygger på flere kulturer i Andalucía, og <los gitanos> har vært helt sentrale.
 F Hvilke av disse står på Unescos liste over immateriell kulturarv? | flamenco ; tango ; son cubano | reguetón ; rock || Tango kom på lista i 2009, flamenco i 2010 og son i 2025.
 N Hvor kommer bachata og merengue fra? | Den dominikanske republikk | Bolivia | Spania | Uruguay || Begge er danser og musikkformer fra <la República Dominicana>.
@@ -489,7 +489,7 @@ N Hvor vokste reguetón fram? | Panama og Puerto Rico | Spania og Marokko | Chil
 const MUPAR = parbank(`el flamenco = España
 el tango = Argentina y Uruguay
 la cumbia = Colombia
-el son = Cuba
+el son cubano = Cuba
 el mariachi = México
 la bachata = República Dominicana`);
 const MUDEF = parbank(`el cantante = canta
@@ -522,7 +522,7 @@ Me [gustan|gusta|gusto]@gustar las canciones tristes. | Jeg liker triste sanger.
 Ella [baila|toca|juega]@bailar flamenco desde los seis años. | Hun har danset flamenco siden hun var seks. | <Bailar> = danse. Spansk bruker nåtid når noe fortsatt pågår.
 El grupo [está|es]@estar ensayando en el garaje. | Bandet holder på å øve i garasjen. | <Estar> + <-ando>.
 Vamos a [escuchar|escuchamos|escuchando]@escuchar un concierto. | Vi skal høre på en konsert. | <Ir a> + infinitiv.
-El tango es más [lento|lenta|lentos] que la salsa. | Tango er roligere enn salsa. | <El tango> er hankjønn: <lento>.
+El tango es más [lento|lenta|lentos] que la salsa. | Tango er langsommere enn salsa. | <El tango> er hankjønn: <lento>.
 ¿Qué instrumento [tocas|juegas|toca]@tocar tú? | Hvilket instrument spiller du? (til en venn) | <Tú tocas>. | ¿Qué instrumento tocas?
 El concierto [empieza|empeza|empiezo]@empezar a las nueve. | Konserten begynner klokka ni. | <Empezar>: <e> blir <ie>. | El concierto comienza a las nueve
 No sé [bailar|bailo|bailando]@bailar salsa. | Jeg kan ikke danse salsa. | <Saber> + infinitiv = kunne noe man har lært. | Yo no sé bailar salsa
@@ -545,9 +545,9 @@ N Hvor går det galt for Jonas? | På slag sju | Når han skal synge | På det f
 N Hvorfor slutter Jonas å telle til slutt? | Han blir helt fanget av dansen | Han må dra hjem | Han blir sint | Musikken stopper || Ingen snakker, og han glemmer tellingen når Rocío danser.
 S Rocío es una chica joven. | Galt || Hun er sytti år.
 # El instrumento que viene de Alemania
-Thiago vive en Buenos Aires, y su abuelo toca el bandoneón. Es una caja con botones que se abre y se cierra, como un pulmón. Pesa unos seis kilos y es difícil: tiene más de setenta botones, y muchos cambian de nota cuando abres o cierras.
+Thiago vive en Buenos Aires, y su abuelo toca el bandoneón. Es una caja con botones que se abre y se cierra, como un pulmón. Es difícil: tiene más de setenta botones, y muchos cambian de nota cuando abres o cierras.
 
-El bandoneón no es de Argentina. Es de Alemania. En el siglo XIX, muchos emigrantes de Europa llegan en barco a Buenos Aires y a Montevideo. Viven juntos en casas pequeñas y echan de menos su país. De esa mezcla sale el tango.
+El bandoneón no es de Argentina. Es de Alemania. En el siglo XIX, muchos emigrantes de Europa llegan en barco a Buenos Aires y a Montevideo. Muchas familias viven juntas en la misma casa y echan de menos su país. De esa mezcla sale el tango.
 
 «Una guitarra puede estar contenta», dice el abuelo. «Un bandoneón, no.» Y toca otra canción triste, muy contento.
 % una caja = en kasse, los botones = knappene, un pulmón = en lunge, el siglo XIX = 1800-tallet, echar de menos = savne, la mezcla = blandingen
@@ -585,7 +585,7 @@ glosetema({ id: "es9-musikk", kap: "Der de snakker spansk", navn: "Musikk og dan
     [MUQ, MUP, muFigur, PA(MUDEF, "Koble ordet til forklaringen.", 5, true), B.hull(MUB), lesing(MUT)], [MUQ, MUP, B.rett(MUB), B.hull(MUB), B.bygg(MUB), lesing(MUT)], [MUQ, B.skriv(MUB), B.rett(MUB), B.diktat(MUB), lesing(MUT)]], .35);
 
 /* ---------- Matkultur ---------- */
-const MK_G = G(`la comida | mat = måltid | La [comida] mexicana es picante. | Meksikansk mat er sterk.
+const MK_G = G(`la comida | mat = måltid | La [comida] ya está en la mesa. | Maten står på bordet allerede.
 el plato | rett = tallerken | La paella es un [plato] de arroz. | Paella er en risrett.
 la receta | oppskrift | Es una [receta] de mi abuela. | Det er en oppskrift fra bestemoren min.
 el arroz | ris | Hay [arroz] con pollo para cenar. | Det er ris med kylling til middag.
@@ -597,7 +597,7 @@ la patata = la papa | potet | La [patata] viene de los Andes. | Poteten kommer f
 el chile = el ají | chili | Este [chile] es muy picante. | Denne chilien er veldig sterk.
 el limón | sitron | El ceviche lleva pescado y [limón]. | Det er fisk og sitron i ceviche.
 el pescado | fisk (til mat) = fisk | En la costa comen mucho [pescado]. | På kysten spiser de mye fisk.
-el marisco | skalldyr | No puedo comer [marisco]. | Jeg kan ikke spise skalldyr.
+el marisco = los mariscos | skalldyr | No puedo comer [marisco]. | Jeg kan ikke spise skalldyr.
 el jamón | skinke | El [jamón] está colgado en la tienda. | Skinka henger i butikken.
 el aceite de oliva | olivenolje | En España se cocina con [aceite de oliva]. | I Spania lager man mat med olivenolje.
 la aceituna | oliven | Pedimos unas [aceitunas] antes de comer. | Vi bestiller noen oliven før vi spiser.
@@ -619,7 +619,7 @@ N Hva er en spansk <tortilla>? | En omelett med egg og poteter | Et tynt flatbr�
 N Når spiser mange i Spania lunsj? | Klokka to–tre | Klokka elleve | Klokka fem | Klokka tolv || <La comida> er dagens største måltid, og middagen (<la cena>) kommer rundt klokka ni.
 N Hva er guacamole laget av? | Avokado | Erter | Agurk | Brokkoli || <El aguacate> = avokado. Ordet guacamole kommer fra náhuatl.
 N Hvor kommer poteten opprinnelig fra? | Andes | Irland | Spania | Norge || Folk i Andes har dyrket poteter i flere tusen år. Den kom til Europa på 1500-tallet.
-F Hvilke av disse kommer opprinnelig fra Amerika? | tomat ; mais ; kakao | ris ; appelsin || Ris og appelsiner kom til Spania med araberne. Tomat, mais og kakao fantes ikke i Europa før etter 1492.
+F Hvilke av disse kommer opprinnelig fra Amerika? | tomat ; mais ; kakao | ris ; appelsin || Ris og de første appelsinene kom til Spania med araberne. Tomat, mais og kakao fantes ikke i Europa før etter 1492.
 N Hvilket land er ceviche mest kjent fra? | Peru | Spania | Cuba | Paraguay || <El ceviche> er rå fisk i sitronsaft eller limesaft med løk og chili. Tradisjonen i Peru kom på Unescos liste i 2023.
 N Hva er gazpacho? | En kald suppe av tomat | En varm fiskesuppe | En kake med sjokolade | En pølse || Den kommer fra Andalucía, der det er varmt nok til at man vil ha kald suppe.
 N Hva spiser mange i Spania ved midnatt på nyttårsaften? | Tolv druer | Tolv oliven | En hel kylling | Risengrynsgrøt || Én drue for hvert klokkeslag. Det går fortere enn man tror.
@@ -659,7 +659,7 @@ const MKP = pastand(`La paella lleva arroz. | Sant || <El arroz> = ris.
 El gazpacho es una sopa caliente. | Galt || Gazpacho serveres kald.
 El guacamole es de aguacate. | Sant || Avokado, lime, løk, koriander og chili.
 La patata viene de España. | Galt || Poteten kommer fra Andes i Sør-Amerika.
-En España la cena es a las cinco de la tarde. | Galt || De fleste spiser kveldsmat rundt klokka ni eller ti.
+En España la cena es a las cinco de la tarde. | Galt || De fleste spiser middag rundt klokka ni eller ti.
 Las tapas son para compartir. | Sant || <Compartir> = dele.
 Toda la comida de Latinoamérica es picante. | Galt || Maten er veldig forskjellig. I Argentina og Uruguay bruker de lite chili.
 El chocolate viene de América. | Sant || Kakao ble dyrket i Mellom-Amerika lenge før europeerne kom.
@@ -669,27 +669,27 @@ El ceviche lleva pescado. | Sant || Rå fisk som trekker i sitronsaft eller lime
 La papa es una fruta. | Galt || <La papa> = potet i Latin-Amerika.
 En España muchas personas cenan más tarde que en Noruega. | Sant || <Más tarde que> = senere enn.
 Las aceitunas son dulces. | Galt || Oliven er salte (<saladas>) og litt bitre.`);
-const MKB = bank(`La paella [lleva|come|es]@llevar arroz y pollo. | Det er ris og kylling i paellaen. | <Llevar> brukes om det som er i en rett. | La paella tiene arroz y pollo
+const MKB = bank(`La paella [lleva|come|es]@llevar arroz y pollo. | Det er ris og kylling i paellaen. | <Llevar> brukes om det som er i en rett. | La paella tiene arroz y pollo ; En la paella hay arroz y pollo
 En España se [come|comen|comer]@comer a las dos. | I Spania spiser man klokka to. | <Se> + <él>-form = man gjør noe. | En España comen a las dos
-Me [gusta|gustan|gusto]@gustar mucho el gazpacho. | Jeg liker gazpacho veldig godt. | <El gazpacho> er entall: <gusta>.
-Los tacos [están|son|está]@estar buenísimos. | Tacoene smaker kjempegodt. | Om smaken på det du spiser nå: <estar>.
+Me [gusta|gustan|gusto]@gustar mucho el gazpacho. | Jeg liker gazpacho veldig godt. | <El gazpacho> er entall: <gusta>. | El gazpacho me gusta mucho
+Estos tacos [están|está|estamos]@estar buenísimos. | Disse tacoene smaker kjempegodt. (du spiser dem nå) | Om smaken på det du spiser nå: <estar>.
 Esta salsa es [más|muy|tan] picante que la otra. | Denne sausen er sterkere enn den andre. | <Más … que> = mer … enn.
 ¿Quieres [probar|pruebas|prueba]@probar el ceviche? | Vil du smake på cevichen? (til en venn) | <Querer> + infinitiv.
 Yo no [puedo|poder|podo]@poder comer marisco. | Jeg kan ikke spise skalldyr. | <Poder>: <o> blir <ue> i <puedo>. | No puedo comer marisco
 Hay que [cortar|corta|cortan]@cortar la cebolla. | Man må kutte løken. | <Hay que> + infinitiv.
-La sopa [está|es]@estar fría, pero es gazpacho. | Suppa er kald, men det er gazpacho. | <Estar> om tilstanden akkurat nå. | La sopa está fría(,) pero es gazpacho
+La sopa [está|están|estás]@estar fría, pero es gazpacho. | Suppa er kald, men det er gazpacho. | <Estar> om tilstanden akkurat nå. | La sopa está fría(,) pero es gazpacho
 Mi abuela [cocina|cocinan|cocinar]@cocinar mejor que nadie. | Bestemoren min lager bedre mat enn noen andre. | <Mejor que> = bedre enn. <Nadie> = ingen.
 La patata [viene|vene|vengo]@venir de los Andes. | Poteten kommer fra Andes. | <Venir>: <ella viene>. | La papa viene de los Andes
 Vamos a [compartir|compartimos|compartiendo]@compartir unas tapas. | Vi skal dele noen tapas. | <Vamos a> + infinitiv.
 Mi padre [está|es]@estar haciendo tortilla. | Faren min holder på å lage omelett. | <Estar> + gerundio. | Mi padre está {haciendo/preparando} (una) tortilla
 Este postre es [demasiado|demasiada|muchos] dulce. | Denne desserten er for søt. | <Demasiado> foran adjektiv bøyes ikke. | El postre es demasiado dulce
-En Navidad [comemos|comen|come]@comer turrón. | I jula spiser vi turrón. (nougat) | <Nosotros comemos>. | Comemos turrón en Navidad`, {}, "Se etter om det handler om hva maten er, eller hvordan den smaker nå.");
+En Navidad [comemos|comen|come]@comer turrón. | I jula spiser vi turrón. (nougat) | <Nosotros comemos>. | Comemos turrón en Navidad`, {}, "Les den norske setningen, og finn ut hvem eller hva verbet hører til.");
 const MKSM = SO("De Europa, Asia o África: el arroz ; la naranja ; el trigo ; la aceituna ; el ajo ; la cebolla / De América: la patata ; el tomate ; el maíz ; el cacao ; el aguacate ; el chile ; la piña", "Hvor kommer maten opprinnelig fra?", "Før 1492 fantes det ingen tomater i Spania og ingen appelsiner i Mexico.", 4);
 const MKSS = SO("dulce: el turrón ; los churros con chocolate ; el dulce de leche ; el flan ; la miel / salado: el jamón ; las aceitunas ; el queso ; las patatas fritas ; el gazpacho", "Søtt eller salt?", "<Dulce> = søt, <salado> = salt.", 4);
 const MKT = tekster(`# Dos tortillas
 Jonas está en Sevilla y tiene hambre. En la carta del bar pone «tortilla». ¡Perfecto! En casa come tacos todos los viernes, y sabe qué es una tortilla.
 
-El camarero trae un plato con algo amarillo, redondo y muy gordo.
+El camarero trae un plato con algo amarillo, redondo y muy grueso.
 —Perdone —dice Jonas—. ¿Dónde está la carne?
 —¿Qué carne? Es una tortilla.
 —¿Y dónde está la tortilla?
@@ -697,7 +697,7 @@ El camarero mira a Lucía. Lucía mira el techo.
 
 —En España, la tortilla es de huevos y patatas —explica ella—. En México es un pan plano de maíz.
 Jonas prueba un trozo. Después prueba otro. Después pide otra tortilla.
-% la carta = menyen, pone = står det, redondo = rund, el techo = taket, plano = flat, un trozo = en bit
+% la carta = menyen, pone = står det, redondo = rund, grueso = tykk, el techo = taket, plano = flat, un trozo = en bit
 N Hva ventet Jonas seg? | Noe som i taco | En suppe | En omelett | En dessert || Hjemme spiser han taco hver fredag, og der er tortillaen et flatbrød.
 N Hva er en spansk tortilla laget av? | Egg og poteter | Mais og vann | Kjøtt og ost | Mel og sukker || <La tortilla es de huevos y patatas.>
 N Hvorfor ser Lucía i taket? | Hun synes det er litt flaut og morsomt | Det drypper vann | Hun leter etter lampa over bordet | Hun er sint på kelneren || Hun skjønner misforståelsen før de andre.
@@ -709,7 +709,7 @@ Si quieres enfadar a alguien de Valencia, es fácil: pon chorizo en la paella.
 La paella es de los alrededores de Valencia, donde hay muchos campos de arroz. En la receta tradicional hay arroz, pollo, conejo y dos tipos de judías, y se cocina sobre fuego de leña. No hay pescado, no hay cebolla y, desde luego, no hay chorizo.
 
 En la costa también se come arroz con marisco, y a los turistas les encanta. Los valencianos aceptan esa paella. Las otras no tienen nombre de plato. Se llaman, con mucho desprecio, «arroz con cosas».
-% enfadar = gjøre sint, los alrededores = området rundt, el conejo = kaninen, la leña = veden, desde luego = selvsagt, el desprecio = forakt
+% enfadar = gjøre sint, pon = ha i, los alrededores = området rundt, el conejo = kaninen, la leña = veden, desde luego = selvsagt, el desprecio = forakt
 N Hva gjør folk fra Valencia sinte? | Chorizo i paellaen | Kylling og kanin i paellaen | Kald paella | For mye ris || <Pon chorizo en la paella.>
 F Hva er i den tradisjonelle paellaen? | ris ; kylling ; bønner | fisk ; løk || <Arroz, pollo, conejo y dos tipos de judías.>
 N Hvorfor kommer retten akkurat fra dette området? | Det dyrkes mye ris der | Det bor mange turister der | Det er kaldt der | Det er ingen kyst der || <Donde hay muchos campos de arroz.>

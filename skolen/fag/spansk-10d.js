@@ -169,15 +169,15 @@ K Trykk på landet der inkaene hadde hovedstaden sin. | soramerika | PE || Cusco
 K Trykk på landet der aztekerne holdt til. | mellomamerika | MX || Hovedstaden Tenochtitlan lå der Mexico by ligger i dag.
 A Hvilket år kom Columbus (<Cristóbal Colón>) til Amerika? | 1492 || 12. oktober 1492 kom han til en øy i Bahamas. Der bodde det folk fra før.
 v Hvor lenge fantes det muslimske riker på Den iberiske halvøya? | nesten 800 år | omtrent 50 år | omtrent 200 år | over 2000 år || Fra 711 til 1492. Området under muslimsk styre ble kalt al-Andalus.
-v Hva skjedde i Granada i januar 1492? | Det siste muslimske riket i Spania overga seg | Alhambra ble bygd ferdig av de kristne | Columbus kom hjem | Spania ble en republikk || De kristne kongene Isabel og Fernando tok over byen.
+v Hva skjedde i Granada i januar 1492? | Det siste muslimske riket i Spania overga seg | Alhambra ble bygd ferdig av de kristne | Columbus kom hjem | Spania ble en republikk || Det kristne kongeparet Isabel og Fernando tok over byen.
 v Hva ble jødene i Spania tvunget til i 1492? | å bli kristne eller forlate landet | å reise med Columbus over havet | å flytte til Granada | å lære arabisk || Titusener måtte dra. Noen av etterkommerne snakker fremdeles <ladino>, et språk som bygger på spansk fra den tida.
 F ¿Qué palabras españolas vienen del árabe? | azúcar ; aceite ; almohada | perro ; libro ; mesa || Mange arabiske lånord begynner på <a-> eller <al->, fra den arabiske artikkelen. <La almohada> = puta.
 v Hva sikter ordet «mexica» til? | folket vi ofte kaller aztekerne | alle som bor i Mexico i dag | et språk i Peru | spanske soldater || De kalte seg selv <mexicas>. Landet Mexico har navnet sitt etter dem.
 v Hva var en <quipu>? | snorer med knuter som inkaene brukte til å huske tall | en båt av siv som inkaene brukte til å frakte varer | en gullmaske | et ballspill || Farge, type knute og plassering fortalte noe. Inkaene hadde ikke skrift slik vi tenker på det.
-R Sett hendelsene i rekkefølge, den eldste først. | Muslimske hærer kommer til Spania (711) / Columbus kommer til Amerika (1492) / Mexico blir selvstendig (1821) / Den spanske borgerkrigen begynner (1936) || Årstallene hjelper deg.
+R Sett hendelsene i rekkefølge, den eldste først. | Muslimske hærer kommer til Den iberiske halvøya / Columbus kommer til Amerika / Mexico blir selvstendig / Den spanske borgerkrigen begynner || 711, 1492, 1821 og 1936.
 S Antes de 1492 no vivía nadie en América. | F || Millioner av mennesker bodde der, i store byer og i små samfunn. Derfor er «oppdaget Amerika» et dårlig uttrykk.
 S Los aztecas y los incas hablaban la misma lengua. | F || Aztekerne snakket náhuatl og inkaene quechua. De bodde flere tusen kilometer fra hverandre.
-v Hvorfor døde så mange av de som bodde i Amerika, på 1500-tallet? | Sykdommer fra Europa, krig og tvangsarbeid | Et stort jordskjelv og en vulkan | De utvandret til Europa | Uår i Andesfjellene || Folk hadde ingen motstandskraft mot for eksempel kopper. Forskerne er uenige om tallene, men ikke om at det var en katastrofe.
+v Hvorfor døde så mange av dem som bodde i Amerika på 1500-tallet? | Sykdommer fra Europa, krig og tvangsarbeid | Et stort jordskjelv og en vulkan | De utvandret til Europa | Uår i Andesfjellene || Folk hadde ingen motstandskraft mot for eksempel kopper. Forskerne er uenige om tallene, men ikke om at det var en katastrofe.
 v Hvem hjalp Hernán Cortés med å beseire aztekerne i 1521? | tusenvis av krigere fra andre folk i området | inkaenes hær, som kom marsjerende fra Cusco | Simón Bolívar | den engelske kongen || Blant annet tlaxcaltekerne, som var fiender av aztekerne. De få hundre spanjolene klarte det ikke alene.
 v Hvem tok inkakongen Atahualpa til fange i 1532? | <Francisco Pizarro> | <Hernán Cortés> | <Cristóbal Colón> | <José de San Martín> || Inkaene betalte en enorm løsesum i gull og sølv, men Atahualpa ble henrettet i 1533 likevel.
 v Hvorfor var Potosí i dagens Bolivia viktig for Spania? | Der var det store sølvgruver | Der ble Columbus født | Der møttes alle handelsskipene | Der bodde kongen || Urfolk ble tvunget til å arbeide i gruvene under livsfarlige forhold.
@@ -222,11 +222,11 @@ el siglo = århundret
 el poder = makten`), { par: "Koble ordene.", a: "Hva heter dette på spansk?", b: "Hva betyr ordet?" });
 const HIT = tekster(`# La ciudad en el lago
 ~ el lago = innsjøen · el canal = kanalen · el asedio = beleiringen · el aliado = den allierte · excavar = grave ut
-Tenochtitlan estaba en una isla en medio de un lago. Tenía más de cien mil habitantes, más que casi todas las ciudades de Europa. La gente iba en canoa por los canales, y en el gran mercado se vendían maíz, cacao, plumas y perros.
+Tenochtitlan estaba en una isla en medio de un lago. Según muchos historiadores, tenía más de cien mil habitantes, más que casi todas las ciudades de Europa. La gente iba en canoa por los canales, y en el gran mercado se vendían maíz, cacao, plumas y perros.
 
 En 1521, después de un largo asedio, los españoles y sus aliados indígenas destruyeron la ciudad. Los españoles construyeron la suya encima, con las mismas piedras.
 
-En 1978 unos trabajadores de la compañía de electricidad encontraron una piedra enorme en el centro. Era parte del Templo Mayor. Hoy, si excavas en Ciudad de México, no sabes nunca qué vas a encontrar.
+En 1978 unos trabajadores de la compañía de electricidad encontraron una piedra enorme en el centro. Era parte del Templo Mayor. Hoy, si excavas en Ciudad de México, nunca sabes qué vas a encontrar.
 V ¿Dónde estaba Tenochtitlan? | en una isla | en la costa | en una montaña | en España || <En una isla en medio de un lago.>
 V ¿Cómo se movía la gente por la ciudad? | en canoa | a caballo | en metro | en carro || Hestene kom med spanjolene.
 S Los españoles destruyeron la ciudad sin ayuda. | F || <Los españoles y sus aliados indígenas.>
@@ -234,15 +234,15 @@ V ¿Con qué piedras construyeron los españoles? | con las de la ciudad antigua
 V ¿Quién encontró la piedra en 1978? | unos trabajadores | unos arqueólogos | unos turistas | unos estudiantes || De skulle egentlig legge strømkabler.
 S La piedra está hoy en un museo de Madrid. | N || Teksten sier ikke hvor steinen er. (Den er på museet ved siden av tempelet i Mexico by.)
 
-# Dos palabras para un mismo día
+# Dos nombres para un mismo día
 ~ la fiesta nacional = nasjonaldagen · el desfile = paraden · la resistencia = motstanden · celebrar = feire
 El 12 de octubre es la fiesta nacional de España. Hay un desfile en Madrid y no hay clase. Es el día en que Colón llegó a América.
 
-En muchos países de América Latina el mismo día tiene otro nombre. En Argentina se llama Día del Respeto a la Diversidad Cultural. En otros lugares se habla de la resistencia de los pueblos indígenas.
+En muchos países de América Latina el mismo día tiene otro nombre. En 2010, por ejemplo, Argentina lo llamó Día del Respeto a la Diversidad Cultural. En otros lugares se habla de la resistencia de los pueblos indígenas.
 
 En la clase de Lucía hablaron del tema. «Yo solo pensaba en el día libre», dijo un compañero. La profesora contestó: «Claro. Pero alguien decidió que ese día es libre. ¿Quién, y por qué ese día?». Nadie respondió. Fue un buen silencio.
 V ¿Qué pasó un 12 de octubre? | Colón llegó a América. | Lucía empezó las clases. | México ganó una guerra. | Franco murió. || <Es el día en que Colón llegó a América.>
-S En Argentina el día tiene el mismo nombre que en España. | F || <Día del Respeto a la Diversidad Cultural.>
+S En 2010 Argentina eligió el mismo nombre que España. | F || Navnet ble <Día del Respeto a la Diversidad Cultural>, dagen for respekt for kulturelt mangfold. Hva dagen bør hete, er det fremdeles uenighet om.
 V ¿Qué hacen en Madrid? | un desfile | una huelga | una carrera | un mercado || <Hay un desfile en Madrid.>
 V ¿Por qué no todos celebran el día de la misma manera? | Porque para muchos pueblos empezó algo muy malo. | Porque Colón no era español y no le gustaban nada las fiestas. | Porque hace frío. | Porque no conocen la fecha. || For urfolk ble 1492 starten på erobring, sykdom og tvang.
 V «Fue un buen silencio.» ¿Qué quiere decir? | Los alumnos estaban pensando. | Los alumnos dormían. | La profesora estaba enfadada. | La clase terminó antes. || Stillheten var god fordi spørsmålet virket.`);
@@ -252,7 +252,7 @@ ferd({ id: "es10-historie", kap: "Den spansktalende verden", navn: "Historien", 
     { t: "Spor i språket: Flere tusen spanske ord kommer fra arabisk.", f: tab([["Spansk", "Norsk"], ["<el azúcar>", "sukker"], ["<el aceite>", "olje"], ["<la almohada>", "pute"], ["<ojalá>", "forhåpentligvis, måtte det skje"]]) },
     { t: "I Amerika fantes det store samfunn lenge før 1492. **Mayaene** hadde byer, skrift og kalender, **aztekerne** (<los mexicas>) styrte fra Tenochtitlan, og **inkaene** hadde et rike med veier gjennom hele Andesfjellene.", f: F.bilde("es-machu", { alt: "Ruinbyen Machu Picchu" }) },
     { t: "Erobringen var brutal. Krig, tvangsarbeid og først og fremst sykdommer fra Europa tok livet av millioner. Mennesker fra Afrika ble gjort til slaver og fraktet til koloniene.", f: F.tidslinje([[1492, "Columbus kommer til Karibia"], [1521, "Tenochtitlan faller"], [1533, "Atahualpa henrettes"], [1821, "Mexico er fritt"], [1898, "Spania mister Cuba"]], { perioder: [[1521, 1821, "spanske kolonier", "oransje"]] }) },
-    { t: "Mellom 1810 og 1825 ble de fleste landene selvstendige. **Simón Bolívar** og **José de San Martín** ledet hver sin hær.", f: F.kart("soramerika", { farg: { VE: "bla", CO: "bla", EC: "bla", BO: "bla", PE: "lilla", AR: "gronn", CL: "gronn" }, navn: ["VE", "CO", "PE", "AR", "CL", "BO"], alt: "Kart over Sør-Amerika" }) },
+    { t: "Mellom 1810 og 1825 ble de fleste landene selvstendige. **Simón Bolívar** (blått på kartet) og **José de San Martín** (grønt) ledet hver sin hær. I Peru (lilla) var begge med.", f: F.kart("soramerika", { farg: { VE: "bla", CO: "bla", EC: "bla", BO: "bla", PE: "lilla", AR: "gronn", CL: "gronn" }, navn: ["VE", "CO", "PE", "AR", "CL", "BO"], alt: "Kart over Sør-Amerika" }) },
     { t: "Når du forteller om dette på spansk, trenger du indefinido om hendelsene (<Colón llegó en 1492>) og imperfecto om hvordan det var (<vivían en ciudades grandes>). Velg ord med omtanke: <llegó a América>, ikke <descubrió América>." }
   ],
   oppgave: grader([[forst(HIS, 0, 14), HIO.par(4), forst(HIS, 0, 14), HIO.b], [av(HIS), HIO.par(5), HIP.par(4), medArk(HIT)], [av(HIS), HIP.b, HIO.a, medArk(HIT)], [av(HIS), av(HIS), HIP.a, medArk(HIT)], [av(HIS), av(HIS), HIP.par(6), medArk(HIT)]]) });
@@ -267,7 +267,7 @@ v Hva handler Picassos <Guernica> om? | bombingen av en by under borgerkrigen | 
 v Hvilke farger er <Guernica> malt i? | svart, hvitt og grått | rødt og gult | blått og grønt | alle regnbuens farger || Det kan minne om et avisfoto. Bildet er nesten åtte meter bredt.
 v Hvor henger <Guernica>? | i Museo Reina Sofía i Madrid | i Louvre-museet i Paris | i Bilbao | i Gernika || Det var lenge i New York. Picasso ville ikke at det skulle til Spania før det var demokrati, og det kom i 1981.
 v Hvem malte <Las Meninas>? | <Diego Velázquez> | <Pablo Picasso> | <Salvador Dalí> | <Joan Miró> || Malt i 1656. Det henger i Prado-museet i Madrid.
-v Hvem ser vi med pensel i hånda i <Las Meninas>? | maleren selv | kongen | Picasso | prinsessens far || Velázquez malte seg selv inn i bildet, foran et stort lerret. Kongen og dronningen ser vi bare i speilet.
+v Hvem ser vi med pensel i hånda i <Las Meninas>? | maleren selv | kongen | prinsessen | en av hoffdamene || Velázquez malte seg selv inn i bildet, foran et stort lerret. Kongen og dronningen ser vi bare i speilet.
 v Hva heter kunstretningen Picasso var med på å starte? | kubismen | impresjonismen | barokken | surrealismen || Sammen med Georges Braque, rundt 1907. Tingene vises fra flere sider på én gang.
 v Salvador Dalí malte klokker som smelter. Hvilken retning tilhørte han? | surrealismen | kubismen | realismen | barokken || Surrealistene hentet bilder fra drømmer. Dalí ble født i Figueres i Katalonia i 1904.
 v Hva skildrer Goyas <El tres de mayo en Madrid>? | soldater som henretter spanjoler | en vårfest på torget i Madrid | en bryllupsfrokost | et tyreløp || Napoleons soldater skjøt opprørere i 1808. Goya malte bildet i 1814.
@@ -286,11 +286,11 @@ V ¿Qué significa «naturaleza muerta»? | un cuadro de cosas, por ejemplo frut
 V Quieres describir un cuadro. ¿Cómo empiezas? | En el cuadro se ve a una mujer. | El cuadro come una mujer en la mesa. | Me duele el cuadro. | La mujer vende el museo. || <Se ve> = man ser.
 V «Al fondo hay una puerta abierta.» ¿Dónde está la puerta? | detrás de todo | delante de todo | a la izquierda | en el suelo || <Al fondo> = i bakgrunnen. <En primer plano> = i forgrunnen.
 G Beskriv et maleri. | En primer [plano|piso|plan] hay dos niños. Al [fondo|final de|suelo] se ven las montañas. Los colores [son|están|hay] fríos. || <En primer plano, al fondo>, og <ser> om egenskaper.
-G Fyll ut om Frida Kahlo. | Frida Kahlo [nació|nacía|nace en] en 1907. De niña [quería|quiso a|quiere] ser médica. En 1925 [sufrió|sufría|sufre] un accidente de autobús. || Hendelsene står i indefinido, bakgrunnen (<quería>) i imperfecto.
-G Fyll ut om Picasso. | Picasso [pintó|pintaba|pinta] el *Guernica* en 1937. En aquella época [vivía|vivió a|vive] en París. || Fullført verk: <pintó>. Bakgrunn: <vivía>.
+G Fyll ut om Frida Kahlo. Bruk fortid. | Frida Kahlo [nació|nacía|nace en] en 1907. De niña [quería|quiso a|quiere] ser médica. En 1925 [sufrió|sufría|sufre] un accidente de autobús. || Hendelsene står i indefinido, bakgrunnen (<quería>) i imperfecto.
+G Fyll ut om Picasso. Bruk fortid. | Picasso [pintó|pintaba|pinta] el *Guernica* en 1937. En aquella época [vivía|vivió a|vive] en París. || Fullført verk: <pintó>. Bakgrunn: <vivía>.
 W Bygg setningen: «Jeg liker fargene i dette maleriet.» | Me gustan los colores de este cuadro. | gusta || <Los colores> er flertall, derfor <gustan>.
 W Bygg setningen: «Maleriet ble malt i Madrid.» | El cuadro fue pintado en Madrid. / El cuadro se pintó en Madrid. | pintaba || <Fue pintado> = ble malt.
-T Oversett: «Jeg synes maleriet er trist.» | Creo que el cuadro es triste. / Pienso que el cuadro es triste. / Me parece que el cuadro es triste. / El cuadro me parece triste. / Me parece triste el cuadro. / Me parece un cuadro triste. || <Me parece triste> er den vanligste måten å si hva man synes på.
+T Oversett: «Jeg synes maleriet er trist.» | Creo que el cuadro es triste. / Pienso que el cuadro es triste. / Me parece que el cuadro es triste. / El cuadro me parece triste. / Me parece triste el cuadro. / Me parece un cuadro triste. / Opino que el cuadro es triste. / Para mí, el cuadro es triste. / En mi opinión, el cuadro es triste. / Encuentro triste el cuadro. / Creo que la pintura es triste. / Pienso que la pintura es triste. / Me parece que la pintura es triste. / La pintura me parece triste. / Me parece triste la pintura. / Creo que es un cuadro triste. || <Me parece triste> er den vanligste måten å si hva man synes på.
 M Trykk på setningen som er en **mening**. | Goya nació en 1746. / El cuadro está en el Prado. / Es el cuadro más triste del mundo. / Velázquez pintó a la familia real. | 2 || Du får gjerne mene det, men da bør det stå <para mí> foran.`).map(x => x.replace(/\*Guernica\*/g, "Guernica"));
 const KUO = PAR(parbank(`el cuadro = maleriet
 el pintor, la pintora = maleren
@@ -381,11 +381,11 @@ V ¿Quién dirige una película? | el director | el dibujante | el lector | el c
 V «La película está basada en una novela.» ¿Qué fue primero? | el libro | la película | la música | el premio || <Estar basado en> = være basert på.
 V Te preguntan: «¿De qué trata el libro?» ¿Qué contestas? | Trata de una familia de Chile. | Trata muy bien a sus hijos. | Tiene doscientas páginas y una portada roja. | Es de mi hermana mayor. || <Tratar de> = handle om.
 G Fyll ut omtalen. | La novela [trata|se trata a|trato] de un hombre que lee demasiado. Los personajes [son|están|hay] divertidos y el final me [gustó|gusté|gustaron] mucho. || <Tratar de>, <ser> om egenskaper, og <me gustó> fordi <el final> er entall.
-G Fyll ut om Cervantes. | Cervantes [escribió|escribía|escribe] la primera parte en 1605. Antes [había sido|fue siendo|es] soldado y [tenía|tuvo que|tiene] una mano herida. || Hendelsen i indefinido. <Había sido> = hadde vært.
+G Fyll ut om Cervantes. Bruk fortid. | Cervantes [escribió|escribía|escribe] la primera parte en 1605. Antes [había sido|fue siendo|es] soldado y [tenía|tuvo que|tiene] una mano herida. || Hendelsen i indefinido. <Había sido> = hadde vært.
 R Skriv en omtale. Sett delene i rekkefølge. | He visto una película mexicana que se llama «Roma». / Trata de una mujer que trabaja en casa de una familia. / Lo que más me gustó fueron las imágenes. / Pero el principio es un poco lento. / La recomiendo a todos los que tienen paciencia. || Tittel, handling, det gode, det mindre gode, anbefaling.
 M Trykk på setningen som **røper slutten**. Den bør ikke være med i en omtale. | La historia tiene lugar en México. / La actriz principal es fantástica. / Al final el hermano es el ladrón. / Me gustó mucho la música. | 2 || <El ladrón> = tyven. Skriv heller: <El final es una sorpresa.>
-T Oversett: «Boka handler om en familie.» | El libro trata de una familia. / El libro trata sobre una familia. / La novela trata de una familia. / El libro habla de una familia. / El libro es sobre una familia. || <Tratar de> eller <tratar sobre>.
-T Oversett: «Jeg likte filmen.» | Me gustó la película. / La película me gustó. / Me ha gustado la película. / La película me ha gustado. || <Me gustó>: Det er filmen som er subjekt.
+T Oversett: «Boka handler om en familie.» | El libro trata de una familia. / El libro trata sobre una familia. / La novela trata de una familia. / El libro habla de una familia. / El libro es sobre una familia. / La novela trata sobre una familia. / El libro cuenta la historia de una familia. / El libro va de una familia. / El libro va sobre una familia. || <Tratar de> eller <tratar sobre>.
+T Oversett: «Jeg likte filmen.» | Me gustó la película. / La película me gustó. / Me ha gustado la película. / La película me ha gustado. / Me gustó la peli. / Me gustó el film. || <Me gustó>: Det er filmen som er subjekt.
 W Bygg: «Det jeg likte best, var musikken.» | Lo que más me gustó fue la música. | gusté || <Lo que más me gustó> er et uttrykk du kan bruke i alle omtaler.`);
 const KLO = PAR(parbank(`la novela = romanen
 el cuento = novellen, eventyret
@@ -416,10 +416,10 @@ Pedro Almodóvar = <Volver> || Film, 2006.
 Guillermo del Toro = <El laberinto del fauno> || Film, 2006.
 Alfonso Cuarón = <Roma> || Film, 2018.`), { par: "Koble kunstneren til verket.", a: "Hvem står bak dette verket?", b: "Hva har denne personen laget?" }, "ab", "Ta dem du er sikker på først, og bruk det som blir igjen.");
 const KLX = tekster(`# El caballero y los gigantes
-~ el caballero = ridderen · el gigante = kjempen · el molino de viento = vindmøllen · la lanza = lansen · el ala, las alas = vingen, vingene
+~ el caballero = ridderen · el gigante = kjempen · el molino de viento = vindmøllen · la lanza = lansen · las aspas = møllevingene
 Don Quijote ha leído tantos libros de caballeros que ya no distingue la fantasía de la realidad. Un día ve treinta o cuarenta molinos de viento y grita: «¡Gigantes!».
 
-Sancho Panza, que va detrás en su burro, le dice que son molinos. Don Quijote no escucha. Ataca con su lanza, el viento mueve las alas, y caballero y caballo acaban en el suelo.
+Sancho Panza, que va detrás en su burro, le dice que son molinos. Don Quijote no escucha. Ataca con su lanza, el viento mueve las aspas, y caballero y caballo acaban en el suelo.
 
 Más de cuatrocientos años después, en español se dice «luchar contra molinos de viento» cuando alguien lucha contra un enemigo que no existe. Sancho, por cierto, tenía razón. Sancho tiene razón muchas veces, pero su nombre no está en la portada.
 V ¿Por qué cree Don Quijote que ve gigantes? | Porque ha leído demasiados libros. | Porque es de noche. | Porque Sancho se lo dice. | Porque los molinos hablan. || <Ha leído tantos libros … que ya no distingue …>
@@ -454,14 +454,14 @@ ferd({ id: "es10-kultur", kap: "Den spansktalende verden", navn: "Litteratur, fi
 /* ==================== Språkene ==================== */
 const SPR = spm(`K Trykk på landet der guaraní er offisielt språk ved siden av spansk. | soramerika | PY || I Paraguay snakker de fleste guaraní, mange sammen med spansk.
 K Trykk på landet i Sør-Amerika der portugisisk er hovedspråket. | soramerika | BR || Brasil. Derfor er ikke hele Sør-Amerika spansktalende.
-v Hvor snakkes quechua? | i Andesfjellene | på Cuba | i Baskerland | i Uruguay || Særlig i Peru, Bolivia og Ecuador. I Peru oppga 3,7 millioner i 2017 at det var førstespråket deres.
+v Hvor snakkes quechua? | i Andesfjellene | på Cuba | i Baskerland | i Uruguay || Særlig i Peru, Bolivia og Ecuador. I Peru oppga over 3,7 millioner i 2017 at det var førstespråket deres.
 v Hvor snakkes náhuatl? | i Mexico | i Peru | i Argentina | i Galicia || Det var aztekernes språk. Over halvannen million snakket det i 2020.
 v I hvilket område snakker folk <euskera>? | Baskerland og deler av Navarra | Galicia og deler av Asturias | Katalonia | Kanariøyene || Også i den franske delen av Baskerland.
 v Hvilket språk er ikke i slekt med noe annet kjent språk? | baskisk (<euskera>) | katalansk (<catalán>) | galisisk (<gallego>) | spansk || Ingen har klart å vise at baskisk er i slekt med noe annet levende språk. Det var der før romerne kom.
 v Hvilket språk ligner mest på galisisk? | portugisisk | baskisk | arabisk | quechua || Galisisk og portugisisk var ett språk i middelalderen.
 v Hvilket språk snakkes i Katalonia ved siden av spansk? | katalansk | baskisk | galisisk | guaraní || Det snakkes også på Balearene og i Valencia, der det kalles <valenciano>.
 v Hvor kommer spansk, katalansk og galisisk fra? | latin | arabisk | gresk | baskisk || Romerne tok med seg latin. Slik ble også fransk, italiensk og portugisisk til.
-v Hva betyr <castellano>? | spansk | slottsherre | katalansk | latin || Språket kommer fra kongeriket <Castilla>. I Spania og flere land i Sør-Amerika sier mange <castellano> i stedet for <español>.
+v Hva betyr <castellano>? | spansk | kastanje | katalansk | latin || Språket kommer fra kongeriket <Castilla>. I Spania og flere land i Sør-Amerika sier mange <castellano> i stedet for <español>.
 v «Kaixo» betyr «hei». På hvilket språk? | baskisk | katalansk | galisisk | guaraní || X uttales som «sj». Takk heter «eskerrik asko».
 v «Bon dia» betyr «god dag». På hvilket språk? | katalansk | baskisk | quechua | náhuatl || På spansk: <buenos días>. Du ser slektskapet.
 v Hvilket språk kommer ordene <chocolate>, <tomate> og <aguacate> fra? | náhuatl | quechua | arabisk | baskisk || Vi bruker flere av dem på norsk også. <Aguacate> = avokado.
@@ -469,7 +469,7 @@ v Hvilket språk kommer <papa>, <cóndor> og <llama> fra? | quechua | náhuatl |
 v Orkan, hengekøye og kano: <huracán, hamaca, canoa>. Hvem lånte spanjolene ordene fra? | taínoene i Karibia | mayaene i Mexico | inkaene i Peru | araberne i Spania || Taínoene var blant de første Columbus møtte.
 F Hva er offisielle språk i deler av Spania, i tillegg til spansk? | katalansk ; galisisk ; baskisk | portugisisk ; quechua || Grunnloven fra 1978 åpner for det. Aranesisk er også offisielt i Katalonia.
 A Omtrent hvor mange millioner hadde spansk som morsmål i 2025? Rund av til nærmeste hundre millioner. | 500 | millioner || Instituto Cervantes regnet med omtrent 520 millioner.
-v Hvor mange snakket spansk hjemme i USA i 2016? | over 40 millioner | under en million | rundt ti millioner | 300 millioner || Omtrent 13 prosent av dem over fem år (US Census Bureau).
+v Omtrent hvor mange snakker spansk hjemme i USA? | 45 millioner | en halv million | ti millioner | 300 millioner || Tallet er fra 2024. Det er omtrent én av sju innbyggere.
 v Hvorfor finnes det så mange spanske stedsnavn i USA, som <Los Ángeles> og <Las Vegas>? | Store områder var først spanske og så meksikanske | Navnene ble valgt fordi de høres vakre ut på engelsk | De ble valgt på nettet | Kongen av Spania kjøpte byene || California, Texas og flere andre områder var en del av Mexico til midten av 1800-tallet.
 P Koble det amerikanske stedsnavnet til betydningen. | Nevada = snødekt / Florida = med blomster / Colorado = rødlig / Los Ángeles = englene || Se etter ord du kan: <nieve, flor, ángel>.
 v Hva er <espanglish>? | en blanding av spansk og engelsk | et språk i Baskerland | dårlig engelsk uttale | engelsk skrevet baklengs || Mange tospråklige i USA veksler mellom språkene, ofte midt i en setning.
@@ -486,7 +486,7 @@ V ¿Por qué es importante conservar una lengua? | Porque una lengua guarda una 
 V «Es bilingüe.» ¿Qué quiere decir? | que habla dos lenguas | que tiene dos casas | que viaja mucho | que no habla || <Bilingüe> = tospråklig. Prikkene over u viser at den skal uttales.
 G Fyll ut. | En Paraguay mucha gente [habla|hablan|hablamos] dos lenguas. En Galicia los carteles [están|son|hay] en gallego y en castellano. || <La gente> er entall på spansk.
 M Trykk på setningen som er **feil**. | El catalán viene del latín. / El euskera se habla en el norte de España. / El guaraní es la lengua de los aztecas. / En Brasil se habla portugués. | 2 || Aztekerne snakket náhuatl. Guaraní hører til i Paraguay og områdene rundt.
-T Oversett: «I Paraguay snakker de guaraní.» | En Paraguay hablan guaraní. / En Paraguay se habla guaraní. / En Paraguay la gente habla guaraní. / Hablan guaraní en Paraguay. / Se habla guaraní en Paraguay. || <Se habla> = man snakker, det snakkes.`);
+T Oversett: «I Paraguay snakker de guaraní.» | En Paraguay hablan guaraní. / En Paraguay se habla guaraní. / En Paraguay la gente habla guaraní. / Hablan guaraní en Paraguay. / La gente habla guaraní en Paraguay. / Se habla guaraní en Paraguay. || <Se habla> = man snakker, det snakkes.`);
 const SPO = PAR(parbank(`la lengua = språket (og tunga)
 la lengua materna = morsmålet
 el idioma = språket (hankjønn)
@@ -508,7 +508,7 @@ quechua | <papa> (potet) ; <cóndor> ; <puma> ; <llama> || Fra Andesfjellene.
 arabisk | <azúcar> ; <aceite> ; <almohada> ; <ojalá> || Fra tida med al-Andalus, 711–1492.
 engelsk | <champú> ; <fútbol> ; <líder> ; <internet> || Nyere lånord, ofte med spansk skrivemåte.`), { sorter: "Hvilket språk har spansk lånt ordene fra? Sorter.", hvilke: "Hvilke ord kommer fra **#**?" }, "Hvor vokste planten, eller hvor levde dyret?", true);
 const SPT = tekster(`# Dos lenguas en una casa
-~ castigar = straffe · regañar = kjefte · las cartas = her: kortspill · el seguidor = følgeren · la crítica = kritikken
+~ castigar = straffe · regañar = kjefte · las cartas = her: kortspill · el seguidor = følgeren · la crítica = her: kritikeren
 En casa de Rosa, en Cusco, se hablan dos lenguas. Sus padres le hablan en español, pero su abuela solo le habla en quechua. Cuando la abuela era niña, los profesores castigaban a los alumnos que hablaban quechua. Por eso no se lo enseñó a sus hijos.
 
 Con Rosa es diferente. «Me regaña en quechua, me cuenta historias en quechua y me gana a las cartas en quechua», dice Rosa.
@@ -546,7 +546,7 @@ ferd({ id: "es10-sprakene", kap: "Den spansktalende verden", navn: "Språkene i 
 /* ==================== Ungdom, skole og hverdag ==================== */
 const SAM = spm(`v Hva kalles den obligatoriske ungdomsskolen i Spania? | <la ESO> | <la primaria> | <el bachillerato> | <la guardería> || <Educación Secundaria Obligatoria>, vanligvis fra 12 til 16 år.
 v Hva kan spanske elever velge etter ESO, i tillegg til yrkesfag? | <el bachillerato> | <la primaria> | <la universidad> | <el recreo> || To år, vanligvis fra 16 til 18, og så eventuelt universitetet. Yrkesfag heter <Formación Profesional> (FP).
-v Karakterene i Spania går fra 0 til 10. Hva må du ha for å stå? | 5 | 1 | 7 | 10 || <Un cinco> er nok: <un aprobado>. <Un suspenso> er stryk.
+v På en prøve i Spania får man vanligvis fra 0 til 10. Hva må du ha for å stå? | 5 | 1 | 7 | 10 || <Un cinco> er nok: <un aprobado>. <Un suspenso> er stryk. I karakterboka på ESO står det ord, fra <insuficiente> (stryk) til <sobresaliente> (framragende).
 v Når spiser mange familier i Spania den store lunsjen, <la comida>? | mellom klokka 14 og 15.30 | mellom klokka 10 og 11 | klokka 17 | klokka 12 || Middagen, <la cena>, kommer ofte først klokka 21 eller senere.
 v Hva er <la sobremesa>? | tida man blir sittende og prate etter maten | den aller siste desserten på festen | en duk | en høflig unnskyldning || Vi har ikke noe eget norsk ord for det. Den kan vare lenger enn måltidet.
 E es-pinata | Hva heter figuren barna slår i stykker på bursdager i Mexico? | <la piñata> | <la tarta> | <la maraca> | <la muñeca> || Den er full av godteri. Den som slår, har bind for øynene.
@@ -576,8 +576,8 @@ M Trykk på setningen som er en **stereotypi**. | En España se cena tarde. / Lo
 G Sammenlign. | En Noruega se cena [más|muy|mucho] temprano [que|como|de] en España. En España las vacaciones de verano son más [largas|largo|largos]. || <Más … que> = mer … enn. <Las vacaciones> er hunkjønn flertall.
 G Sammenlign. | Mi instituto no es [tan|tanto|más] grande [como|que|de] el tuyo. En mi clase hay [menos|poco|tan] alumnos. || <No tan … como> = ikke så … som.
 R Sett skoledagen til Lucía i rekkefølge. | Desayuna a las siete y media. / Entra en clase a las ocho y cuarto. / Sale al recreo a las once. / Come en casa a las tres. / Merienda a las seis y hace los deberes. / Cena a las nueve y media. || Mange <institutos> i Spania slutter mellom klokka 14 og 15, og så spiser elevene hjemme.
-T Oversett: «Hos meg spiser vi middag klokka fem.» | En mi casa cenamos a las cinco. / En casa cenamos a las cinco. / Cenamos a las cinco en mi casa. / Cenamos a las cinco en casa. / En mi casa cenamos a las cinco de la tarde. || <En mi casa> = hos meg. <Cenar> = spise middag om kvelden.
-T Oversett: «I Norge er det annerledes.» | En Noruega es diferente. / En Noruega es distinto. / Es diferente en Noruega. / Es distinto en Noruega. || Denne setningen får du bruk for på eksamen.
+T Oversett: «Hos meg spiser vi middag klokka fem.» | En mi casa cenamos a las cinco. / En casa cenamos a las cinco. / Cenamos a las cinco en mi casa. / Cenamos a las cinco en casa. / En mi casa cenamos a las cinco de la tarde. / En mi casa comemos a las cinco. / En casa comemos a las cinco. || <En mi casa> = hos meg. <Cenar> = spise middag om kvelden.
+T Oversett: «I Norge er det annerledes.» | En Noruega es diferente. / En Noruega es distinto. / Es diferente en Noruega. / Es distinto en Noruega. / Noruega es diferente. / Noruega es distinta. / En Noruega las cosas son diferentes. || Denne setningen får du bruk for på eksamen.
 W Bygg: «Lucía spiser senere enn Jonas.» | Lucía come más tarde que Jonas. | como || <Más tarde que> = senere enn.`);
 const SAO = PAR(parbank(`el instituto = skolen for ungdom (ca. 12–18 år)
 aprobar = bestå

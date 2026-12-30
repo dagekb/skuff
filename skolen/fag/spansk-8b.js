@@ -22,13 +22,14 @@ const BYTT = [["el ordenador", "la computadora"], ["un ordenador", "una computad
 let FORMER = null; const formene = () => { if (FORMER) return FORMER; FORMER = {}; for (const v of Object.keys(FE().VERB)) for (const p of [0, 1, 3, 4]) { const f = FE().verb(v, p); (FORMER[f] = FORMER[f] || new Set()).add(p); } return FORMER; };
 const JEGDU = [["yo"], ["tú"], [], ["nosotros", "nosotras"], ["vosotros", "vosotras"]], VOS = v => v === "ser" ? "sos" : v === "ir" || v === "estar" || v === "dar" || v === "ver" ? null : v.slice(0, -2) + { a: "á", e: "é", i: "í" }[FE().uten(v).slice(-2, -1)] + "s";
 let TUVOS = null; const tuvos = w => { if (!TUVOS) { TUVOS = {}; for (const v of Object.keys(FE().VERB)) { const x = VOS(v); if (x) TUVOS[FE().verb(v, 1)] = x; } } return TUVOS[w]; };
+const ARTORD = /^(el|la|los|las|un|una|unos|unas|mis?|tus?|sus?|dos|tres)$/i;   // etter disse er ordet ikke et verb (las casas)
 // Med og uten personord, de to bitene i motsatt rekkefølge, og ordene de bruker i Latin-Amerika
 const utgaver = (s, alt = []) => {
   const ut = []; for (const x of [s, ...alt]) { const h = hel(x); ut.push(h); const m = /^([¿¡]?)(.+?)\s*~\s*(.+?)([.?!]*)$/.exec(x.replace(/\[([^|\]]+)[^\]]*\]/g, "$1")); if (m) ut.push(m[1] + stor(m[3]) + " " + liten(m[2]).replace(/,$/, "") + m[4]); }
   for (const x of [...ut]) { const u = x.replace(/^([¿¡]?)(Yo|Tú|Él|Ella|Nosotros|Nosotras|Vosotros|Vosotras|Ellos|Ellas) (?!y )/, "$1"); if (u !== x) ut.push(stor(u));
-    const o = u.replace(/[¿¡]/g, "").split(" "), i = o.findIndex((w, k) => k < 4 && formene()[w.toLowerCase().replace(/[^\p{L}]/gu, "")]); if (i >= 0 && !/ (yo|tú|nosotr|vosotr)/i.test(x)) for (const p of formene()[o[i].toLowerCase().replace(/[^\p{L}]/gu, "")]) for (const pr of JEGDU[p]) { const for0 = /^no, no$/i.test(o.slice(0, i).join(" ")) ? 1 : /^¿/.test(x) ? i : /^(no|me|te|nos|os)( (me|te|nos|os))?$/i.test(o.slice(0, i).join(" ")) || !i ? 0 : i, rein = o[i].replace(/[^\p{L}]/gu, ""), tegn = o[i].slice(rein.length); ut.push([...o.slice(0, for0), pr, ...o.slice(for0)].join(" "), [...o.slice(0, i), rein, pr + tegn, ...o.slice(i + 1)].join(" "), u.replace(/([.?!]*)$/, " " + pr + "$1")); } }
+    const o = u.replace(/[¿¡]/g, "").split(" "), i = o.findIndex((w, k) => k < 4 && !(k && ARTORD.test(o[k - 1])) && formene()[w.toLowerCase().replace(/[^\p{L}]/gu, "")]); if (i >= 0 && !/ (yo|tú|nosotr|vosotr)/i.test(x)) for (const p of formene()[o[i].toLowerCase().replace(/[^\p{L}]/gu, "")]) for (const pr of JEGDU[p]) { let for0 = i; while (for0 && /^(no|me|te|se|nos|os)$/i.test(o[for0 - 1])) for0--; const rein = o[i].replace(/[^\p{L}]/gu, ""), tegn = o[i].slice(rein.length); ut.push([...o.slice(0, for0), pr, ...o.slice(for0)].join(" "), [...o.slice(0, i), rein, pr + tegn, ...o.slice(i + 1)].join(" ")); if (o.length < 6 && !/,/.test(u)) ut.push(u.replace(/([.?!]*)$/, " " + pr + "$1")); } }
   for (const x of [...ut]) for (const [a, b] of BYTT) for (const [c, d] of [[a, b], [b, a]]) { const y = x.replace(new RegExp(`(^|[ ¿¡])${c}(?=[ ,.?!]|$)`, "gi"), (m, f) => f + d); if (y !== x) ut.push(y); }
-  for (const x of [...ut]) { const y = x.replace(/[\p{L}]+/gu, w => tuvos(w) || w).replace(/(^|[ ¿])tú(?=[ ?.]|$)/gi, "$1vos"); if (y !== x) ut.push(y); }
+  for (const x of [...ut]) { const y = x.split(" ").map((d, k, a) => k && ARTORD.test(a[k - 1]) ? d : d.replace(/\p{L}+/gu, w => tuvos(w) || w)).join(" ").replace(/(^|[ ¿])tú(?=[ ?.]|$)/gi, "$1vos"); if (y !== x) ut.push(y); }
   const sett = new Set(), nk1 = s => s.toLowerCase().replace(/[¿¡.?!,]/g, ""); return ut.filter(x => !sett.has(nk1(x)) && sett.add(nk1(x))).slice(0, 80);
 };
 
@@ -70,7 +71,7 @@ const FIGUR = {}, lesSp = linje => {
     case "W": return { type: "bygg", svar: D(x[0], " / "), ekstra: x[1] ? D(x[1], " / ") : [], ...(x[2] ? { ogsaa: D(x[2], " ; ") } : {}), skille: " ", ...ES, ...mer };
     case "M": return { type: "merk", tekst: x[0], ...ES, ...mer };
     case "m": return { type: "merk", biter: D(x[0], " / "), svar: x[1].split(",").map(Number), ...mer };
-    case "D": return { type: "tekst", ...ES, ...mer, sp: "Hør, og skriv det du hører.", lyd: w(D(x[0], " / ")[0]), lydtekst: `Skriv på spansk: «${sp}»`, svar: D(x[0], " / ") };
+    case "D": return { type: "tekst", ...ES, ...mer, sp: "Hør, og skriv det du hører.", lyd: w(D(x[0], " / ")[0]), lydtekst: `Skriv denne setningen på spansk: «${sp}» Ordene er, i alfabetisk rekkefølge: ${w(D(x[0], " / ")[0].replace(/[¿?¡!.,]/g, "").toLowerCase().split(/\s+/).sort((a, b) => a.localeCompare(b, "es")).join(", "))}`, svar: D(x[0], " / ") };
     case "L": case "l": return { type: "valg", ...mer, sp: x[0], lyd: w(sp), lydtekst: w(sp), svar: x[1], feil: x.slice(2), ...(k === "l" ? ES : {}) };
     case "O": return { type: "valg", ...ES, ...mer, sp: "Hør ordet. Hvordan skrives det?", lyd: w(x[0]), lydtekst: `Det høres omtrent ut som «${sp}».`, svar: x[0], feil: x.slice(1) };
   } throw new Error("Ukjent kode: " + linje); };

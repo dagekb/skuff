@@ -154,7 +154,7 @@ const ARSP = sp(`12N Hva gjør du for å bøye <hablar> i nåtid? | Tar bort -ar
 12N Norsk sier «jeg snakker, du snakker, vi snakker». Hva er annerledes på spansk? | Verbet får ny endelse for hver person | Verbet står alltid sist i setningen | Verbet får bare endelse i spørsmål || <Hablo, hablas, hablamos>: seks personer, seks former.
 12P Hvilken endelse hører til hvem? | -o = jeg / -as = du / -amos = vi / -an = de || <Hablo, hablas, hablamos, hablan>.
 23N Lucía skriver <Bailo flamenco>, uten <yo>. Er det riktig? | Ja, -o viser at det er «jeg» | Nei, <yo> må alltid være med | Ja, men bare i sanger og dikt || Personordet sløyfes til vanlig. Det tas med når man vil understreke hvem.
-34N Hva er forskjellen på <canto> og <cantó>? | <Canto> er «jeg synger», <cantó> er «han sang» | De betyr det samme, men trykket er ulikt | <Canto> er «han synger», <cantó> er «jeg sang» || Aksenten skiller nåtid fra fortid. Fortid lærer du på 10. trinn.
+34N Hva er forskjellen på <canto> og <cantó>? | <Canto> er «jeg synger», <cantó> er «han eller hun sang» | De betyr det samme, men trykket er ulikt | <Canto> er «han eller hun synger», <cantó> er «jeg sang» || Aksenten skiller nåtid fra fortid. Fortid lærer du på 10. trinn.
 34R Sett formene av <hablar> i rekkefølge: jeg, du, han, vi, dere, de. | hablo / hablas / habla / hablamos / habláis / hablan || Slik står de alltid i lærebøker og ordbøker.
 45G Skriv riktig form av verbene. (<estudiar, escuchar, bailar>) | Por la tarde yo [estudio], mi hermana [escucha] música y mis padres [bailan] salsa. || Om ettermiddagen lærer jeg lekser, søsteren min hører på musikk, og foreldrene mine danser salsa. || Jeg: -o. Hun: -a. De: -an.
 45G Skriv riktig form av verbene. (<viajar, visitar, nadar>) | En verano mi familia y yo [viajamos] a Málaga, [visitamos] a mis primos y [nadamos] en el mar. || Om sommeren reiser familien min og jeg til Málaga, besøker søskenbarna mine og svømmer i havet. || <Mi familia y yo> er «vi».
@@ -460,6 +460,7 @@ const LES = tekster(`#1 Fire korte hilsener
 ¡Hola! Me llamo Carmen. Soy la abuela de Mateo. Tengo setenta años.
 
 ¡Guau! Me llamo Churro. Soy un perro. Tengo cuatro años.
+* guau = voff ; la abuela = bestemoren
 1N Hvem er fra Norge? | Amina | Thiago | Carmen | Churro || <Soy de Noruega>: jeg er fra Norge.
 1N Hvem er eldst? | Carmen | Thiago | Amina | Churro || <Setenta> er 70.
 1N Hvem er et dyr? | Churro | Carmen | Amina | Thiago || <Soy un perro>: jeg er en hund.
@@ -469,19 +470,21 @@ const LES = tekster(`#1 Fire korte hilsener
 1f Hvem er tretten år? | Amina ; Thiago | Carmen ; Churro || <Tengo trece años> står i to av hilsenene.
 #12 Rommet til Hugo
 Me llamo Hugo y esta es mi habitación. Hay una cama, una mesa y una silla azul. En la mesa hay un ordenador y tres libros. Mi perro está en la cama. ¡No es su cama!
+* la cama = senga ; esta es = dette er
 12N Hvem ligger i senga? | Hunden | Hugo | Katten | Ingen || <Mi perro está en la cama>.
 12N Hvilken farge har stolen? | Blå | Rød | Hvit | Grønn || <Una silla azul>.
 12f Hva er på bordet? | en datamaskin ; bøker | en hund ; en stol || <En la mesa hay un ordenador y tres libros>.
 2N Hva betyr den siste setningen, <¡No es su cama!>? | Det er ikke hundens seng! | Det er ikke Hugos egen hund! | Det er ingen seng på rommet! || <Su> er «hans, hennes, dens». Hugo synes hunden skal ligge et annet sted.
-12T Hvor mange bøker er det på bordet? Skriv tallet på spansk. | tres / 3 / tres libros || <Tres libros>.
+12T Hvor mange bøker er det på bordet? Skriv tallet på spansk. | tres / tres libros || <Tres libros>.
 2G Velg ordet som passer med teksten. | En la habitación hay una [silla|puerta|pizarra] azul. || <Una silla azul> er en blå stol.
 #12 Klassen til Lucía
 En mi clase hay veintiséis alumnos: catorce chicas y doce chicos. El profesor de música se llama Pablo. Es muy simpático. Mi mejor amiga es Elena. Es alta y tiene el pelo rubio.
+* los alumnos = elevene ; mejor amiga = beste venninne
 12N Hvor mange elever er det i klassen? | 26 | 14 | 12 | 36 || <Veintiséis> er 26: 14 jenter og 12 gutter.
 12N Hvem er Elena? | Venninnen til Lucía | Den nye musikklæreren | Søsteren til Pablo | Moren til Lucía || <Mi mejor amiga es Elena>.
 12N Hvordan er Pablo? | Hyggelig | Streng | Høy | Blond || <Es muy simpático>.
 12f Hvordan ser Elena ut? | høy ; blond | lav ; svarthåret || <Es alta y tiene el pelo rubio>.
-2T Hvilket fag har Pablo? Skriv det på spansk. | música / la música / de música || <El profesor de música>.
+2T Hvilket fag underviser Pablo i? Skriv det på spansk. | música / la música / de música || <El profesor de música>.
 2G Velg ordet som passer med teksten. | En la clase hay [catorce|doce|cuarenta] chicas. || <Catorce chicas y doce chicos>: 14 og 12.
 #12 Fire lapper på kjøkkenbordet
 Mamá: estoy en el parque con Churro. Hugo
@@ -491,13 +494,21 @@ Hugo: la comida está en el horno. Papá
 Lucía: ¿dónde están mis zapatillas? Hugo
 
 Hugo: tus zapatillas están debajo de tu cama. ¡Siempre! Lucía
+* el horno = ovnen ; las zapatillas = joggeskoene ; debajo de = under ; la cama = senga
 12N Hvor er Hugo når han skriver til mamma? | I parken | På skolen | I senga | På kjøkkenet || <Estoy en el parque>.
 12N Hvor er maten? | I ovnen | I kjøleskapet | På bordet | I parken || <En el horno> er «i ovnen».
 12N Hva leter Hugo etter? | Joggeskoene | Hunden | Maten | Senga || <¿Dónde están mis zapatillas?>
 12P Hvem har skrevet hva? | At maten er i ovnen = Papá / At han er i parken = Hugo / Hvor skoene er = Lucía || Navnet til slutt er den som skriver.
 2N Hvorfor skriver Lucía <¡Siempre!>? | Skoene ligger alltid der | Hun er alltid sulten | Hugo er alltid i parken || <Siempre> er «alltid».
 #23 Uka til Thiago
-Lunes: baloncesto a las seis. Martes: examen de historia. Miércoles: baloncesto a las seis. Jueves: cine con papá. Viernes: guitarra con Nico. Sábado: partido de baloncesto a las once. Domingo: ¡nada!
+Lunes: baloncesto a las seis.
+Martes: examen de historia.
+Miércoles: baloncesto a las seis.
+Jueves: cine con papá.
+Viernes: guitarra con Nico.
+Sábado: partido de baloncesto a las once.
+Domingo: ¡nada!
+* el partido = kampen
 23N Når på dagen er kampen? | Om formiddagen | Om ettermiddagen | Om kvelden || <A las once> er klokka elleve.
 23N Hvem skal han på kino med? | Faren sin | Nico | Laget | Ingen || <Cine con papá>.
 23f Hvilke dager er det noe med basketball? | mandag ; onsdag ; lørdag | tirsdag ; torsdag || Trening mandag og onsdag, kamp lørdag.
@@ -511,25 +522,28 @@ Elena: ¡Gracias, Lucía! ¿Estudiamos juntas en la biblioteca?
 Lucía: Vale. ¿A las cinco?
 Pablo: ¿Y yo?
 Lucía: Tú también, pero sin guitarra, por favor.
+* la página = siden ; los ejercicios = oppgavene ; juntas = sammen (om jenter) ; sin = uten
 34N Hva er leksa? | Side 22, oppgave 3 og 4 | Side 12, oppgave 3 og 4 | Side 34, oppgave 2 | Side 22, alle oppgavene || <La página veintidós, los ejercicios tres y cuatro>.
 34N Hvor skal de møtes? | På biblioteket | På skolen | Hjemme hos Lucía | På en kafé || <En la biblioteca>. Obs: <la librería> er en bokhandel.
 34N Hvem visste ikke at de hadde lekse? | Pablo | Elena | Lucía | Ingen || <¿Hay deberes?>
-34N Hva må Pablo la være hjemme? | Gitaren | Mobilen | Lekseboka | Søsteren || <Sin guitarra>: uten gitar.
+34N Hva må Pablo la ligge hjemme? | Gitaren | Mobilen | Lekseboka | Søsteren || <Sin guitarra>: uten gitar.
 34T Hvilket ord bruker Lucía for «ok»? | vale || <Vale> brukes hele tiden i Spania. I Latin-Amerika sier man heller <bueno, dale> eller <está bien>.
 #45 Camila på sykkel
 Los domingos por la mañana, en Bogotá no hay coches en muchas calles grandes. Las calles son para las bicis y para las personas que corren o caminan. Se llama la Ciclovía. Camila y su padre salen a las ocho, porque a las diez hay mucha gente. En el parque compran una arepa y un jugo de mango. Andrés no va con ellos: ¡duerme hasta las once!
-45N Hva er <la Ciclovía>? | Gater uten biler på søndager | En sykkelbutikk i et stort kjøpesenter | Et sykkelritt for proffer | En park || <No hay coches en muchas calles grandes. Las calles son para las bicis …>
+* las calles = gatene ; corren = løper ; caminan = går til fots ; salen = drar av gårde ; mucha gente = mange folk ; no va con ellos = blir ikke med ; duerme hasta = sover til
+45N Hva er <la Ciclovía>? | Gater som er stengt for biler på søndager | En sykkelbutikk i et kjøpesenter | Et sykkelritt for proffer | En park || <No hay coches en muchas calles grandes. Las calles son para las bicis …>
 45N Hvorfor drar de klokka åtte? | Fordi det blir folksomt klokka ti | Fordi Andrés våkner og vil bli med klokka ti | Fordi butikken åpner da | Fordi bilene kommer klokka ti || <Porque a las diez hay mucha gente>: mye folk.
 45N Hva gjør Andrés? | Sover til klokka elleve | Sykler alene en annen vei | Kjøper mat | Løper i parken || <Duerme hasta las once>.
 45f Hvem kan bruke gatene da? | syklister ; de som løper ; de som går | bilister || <Las bicis … las personas que corren o caminan>.
 45T Hva drikker de? Skriv det på spansk. | jugo de mango / un jugo de mango / jugo / el jugo de mango / zumo de mango / un zumo de mango || I Colombia sier man <jugo>, i Spania <zumo>.
-45N <Una arepa> er mat. Hva slags mat er det mest sannsynlig? | Et flatt maisbrød | En kald drikk med is og sitron | En type sykkel || Teksten sier at de kjøper den i parken sammen med jus. <Arepas> av mais er vanlige i Colombia og Venezuela.
+45N <Una arepa> er mat. Hva slags mat er det mest sannsynlig? | Et flatt, varmt brød av mais | En kald drikk med is | En type sykkel || Teksten sier at de kjøper den i parken sammen med jus. <Arepas> av mais er vanlige i Colombia og Venezuela.
 #5 Annonsen
-Se busca gato. Es gris y blanco, muy gordo y un poco antipático. Se llama Capitán. Tiene un ojo verde y un ojo azul. No le gustan los perros, los niños, los vecinos ni la música. Le encanta el jamón. Si lo ves, no lo toques: llama al 600 123 456. Mi abuela está muy triste. Yo, no tanto.
+Se busca gato. Es gris y blanco, muy gordo y un poco antipático. Se llama Capitán. Tiene un ojo verde y un ojo azul. No le gustan los perros, los niños, los vecinos ni la música. Le encanta el jamón. Si lo ves, no lo toques: llama a mi abuela. Está muy triste. Yo, no tanto.
+* gordo = tjukk ; un ojo = et øye ; si lo ves = hvis du ser ham ; tocar = ta på ; llamar a = ringe til ; no tanto = ikke så veldig
 5N Hva slags tekst er det? | En etterlysning | En matoppskrift | Et bursdagskort | En reklame for skinke || <Se busca gato> betyr «katt etterlyses».
 5N Hva er spesielt med øynene til katten? | De har ulik farge | De er begge to grønne | Han har bare ett | De er grå || <Un ojo verde y un ojo azul>.
-5N Hva skal du gjøre hvis du ser katten? | Ringe, og ikke ta på den | Gi den til en nabo | Ta den med hjem og gi den mat | Rope navnet til bestemoren || <No lo toques: llama …>: ikke rør den, ring.
-5N Hva mener den som skriver, med <Yo, no tanto>? | At hen ikke er så lei seg | At hen er enda mer lei seg enn bestemoren | At hen eier katten | At hen ikke liker bestemoren || <Mi abuela está muy triste. Yo, no tanto>: ikke jeg, i hvert fall ikke så mye.
+5N Hva skal du gjøre hvis du ser katten? | Ringe bestemoren, og ikke ta på katten | Gi katten til en nabo | Ta katten med hjem og gi den mat | Lokke katten med musikk || <No lo toques: llama a mi abuela>: ikke rør den, ring til bestemoren min.
+5N Hva mener den som skriver, med <Yo, no tanto>? | At hen ikke er så lei seg | At hen er enda mer lei seg enn bestemoren | At hen eier katten | At hen ikke liker bestemoren || Bestemoren <está muy triste>, veldig lei seg. <Yo, no tanto>: jeg, ikke så mye.
 5T Hva kan du lokke katten med? Skriv ordet på spansk. | jamón / el jamón / con jamón || <Le encanta el jamón>: han elsker skinke.
 5f Hva liker katten ikke? | hunder ; barn ; musikk | skinke || <No le gustan los perros, los niños, los vecinos ni la música>.
 #2 Lucía skriver til Amina
@@ -537,6 +551,7 @@ Hola, Amina:
 ¿Qué tal? Hoy es sábado y no hay clase. Por la mañana juego al fútbol con mi equipo. A las dos como con mi familia: hay paella. Por la tarde estudio un poco, porque el lunes tengo un examen de inglés. ¿Y tú? ¿Qué haces los sábados?
 Un beso,
 Lucía
+* no hay clase = det er ikke skole ; el examen = prøven
 2N Hva gjør Lucía om formiddagen? | Spiller fotball | Leser til prøve | Er på skolen | Lager paella || <Por la mañana juego al fútbol>.
 2N Når spiser hun lunsj? | Klokka to | Klokka tolv | Klokka ti | Klokka fire || <A las dos como con mi familia>.
 2N Hvorfor leser hun om ettermiddagen? | Hun har engelskprøve på mandag | Hun har glemt en matteprøve på fredag | Moren hennes er lærer | Laget har fri || <Porque el lunes tengo un examen de inglés>.
@@ -545,6 +560,7 @@ Lucía
 2T Hvilken dag er det i brevet? Skriv den på spansk. | sábado / el sábado / es sábado / hoy es sábado || <Hoy es sábado>.
 #3 Camila og Andrés
 Camila y Andrés son gemelos, pero son muy diferentes. Camila es habladora y activa. Le gustan la bici y la guitarra, y tiene muchos amigos. Andrés es tranquilo y un poco tímido. No le gusta el deporte, pero le encanta el ajedrez. Los dos tienen el pelo negro y los ojos marrones. ¡Y los dos hablan mucho cuando tienen hambre!
+* gemelos = tvillinger ; diferentes = ulike ; habladora = pratsom ; el ajedrez = sjakk ; cuando = når
 3N Hva er Camila og Andrés? | Tvillinger | Venner fra skolen | Fettere | Naboer || <Son gemelos>.
 3N Hvem liker sjakk? | Andrés | Camila | Begge | Ingen av dem || <Le encanta el ajedrez> står om Andrés.
 3c Hvem passer beskrivelsen til? | Camila: snakker mye ; sykler / Andrés: er litt sjenert ; liker sjakk / Begge: har svart hår || <Los dos> betyr «begge to».
@@ -556,6 +572,7 @@ Desayunos: café con leche y tostada, 3 euros. Zumo de naranja, 2 euros con 50.
 Comidas (de 13:00 a 16:00): menú del día, 12 euros. Hoy: sopa de tomate, pollo con patatas y fruta.
 Meriendas: chocolate con churros, 4 euros.
 Los lunes está cerrado. No aceptamos tarjetas.
+* la tostada = det ristede brødet ; cerrado = stengt ; no aceptamos = vi tar ikke ; la tarjeta = bankkortet
 34N Hva koster dagens meny? | 12 euro | 3 euro | 4 euro | 16 euro || <Menú del día, 12 euros>.
 34N Du vil spise der på en mandag. Hva er problemet? | De har stengt på mandager | De har bare suppe på mandager | De åpner ikke før klokka fire på mandager || <Los lunes está cerrado>: stengt på mandager.
 34N Hvordan må du betale? | Kontant | Med kort | Med mobilen | Du kan velge || <No aceptamos tarjetas>: vi tar ikke kort.
@@ -564,25 +581,27 @@ Los lunes está cerrado. No aceptamos tarjetas.
 4N Klokka er 16.30. Hva kan du få? | Sjokolade med churros | Dagens meny med suppe og frukt | Kylling med poteter || Lunsjen serveres fra 13 til 16. <Merienda> er på ettermiddagen.
 #45 Mateo og bestemoren
 En mi casa somos tres personas y un gato. Mi madre trabaja en una farmacia y llega a casa a las siete. Por eso, después de la escuela estoy con mi abuela Carmen. Ella cocina y yo dibujo en la mesa de la cocina. A veces dibujo a Taco, pero nunca está tranquilo. Mi abuela no sabe usar el celular, y yo no sé cocinar. Así que tenemos un plan: los viernes ella me enseña una receta y yo le enseño una aplicación.
-45N Hvorfor er Mateo sammen med bestemoren etter skolen? | Moren er på jobb til klokka sju | Moren bor i en annen by enn dem | Bestemoren er lærer | Katten er syk || <Mi madre trabaja … y llega a casa a las siete. Por eso …> <Por eso> er «derfor».
+* la farmacia = apoteket ; llega a casa = kommer hjem ; después de = etter ; a veces = av og til ; no sabe usar = kan ikke bruke ; me enseña = lærer meg ; la receta = oppskriften ; la aplicación = appen
+45N Hvorfor er Mateo sammen med bestemoren etter skolen? | Moren kommer ikke hjem før klokka sju | Moren bor i en annen by enn dem | Bestemoren er lærer | Katten er syk || <Mi madre trabaja … y llega a casa a las siete. Por eso …> <Por eso> er «derfor».
 45N Hvorfor er Taco vanskelig å tegne? | Han ligger aldri stille | Han er helt svart i pelsen | Han er aldri hjemme | Han liker ikke Mateo || <Nunca está tranquilo>: han er aldri rolig.
-45N Hva er planen på fredager? | De lærer hverandre noe nytt | De lager middag til moren når hun jobber sent | De tegner sammen på kjøkkenet | De kjøper ny mobil || <Ella me enseña una receta y yo le enseño una aplicación>.
+45N Hva er planen på fredager? | De lærer hverandre noe nytt, hun matlaging og han mobil | De lager middag til moren | De tegner sammen på kjøkkenet | De kjøper ny mobil || <Ella me enseña una receta y yo le enseño una aplicación>.
 45N Hva betyr <así que>? | Så, derfor | Aldri | Kanskje | Fordi || <Así que tenemos un plan>: så vi har en plan.
 45c Hvem kan hva? | Bestemoren: lage mat / Mateo: bruke mobilen ; tegne || <Mi abuela no sabe usar el celular, y yo no sé cocinar>.
 45T Svar på spansk med hel setning: <¿Dónde trabaja la madre de Mateo?> | Trabaja en una farmacia. / La madre de Mateo trabaja en una farmacia. / En una farmacia. / Ella trabaja en una farmacia. / La madre trabaja en una farmacia. / Su madre trabaja en una farmacia. || <Trabaja en una farmacia>: hun jobber på et apotek.
 45T Hvilket ord i teksten viser at Mateo er fra Latin-Amerika? (Det betyr «mobil».) | celular / el celular || I Spania sier man <el móvil>.
 #5 En liten historie: Sekken
-Es lunes. Jonas llega a la escuela, abre la mochila y no comprende nada. No hay libros. No hay cuaderno. Hay un vestido de flamenco, unas zapatillas y una botella de agua. En ese momento suena su móvil. Es Lucía: «Jonas, estoy en la clase de baile y tengo un problema. En mi mochila hay tres libros de matemáticas y un bocadillo de queso. ¡El bocadillo está muy rico, gracias!»
-5N Hva har skjedd? | Jonas og Lucía har byttet sekk | Jonas har glemt sekken hjemme på kjøkkenet | Lucía har tatt mobilen til Jonas | Jonas skal danse flamenco || I sekken til Jonas ligger dansetøyet, og i Lucías sekk ligger bøkene hans.
+Es lunes por la tarde. Diego llega a la biblioteca, abre la mochila y no comprende nada. No hay libros. No hay cuaderno. Hay un vestido de flamenco, unas zapatillas y una botella de agua. En ese momento suena su móvil. Es Lucía: «Diego, estoy en la clase de baile y tengo un problema. En mi mochila hay tres libros de matemáticas y un bocadillo de queso. ¡El bocadillo está muy rico, gracias!»
+* llega a = kommer til ; la biblioteca = biblioteket ; abre = åpner ; un vestido = en kjole ; las zapatillas = skoene ; en ese momento = akkurat da ; suena = ringer ; muy rico = veldig godt
+5N Hva har skjedd? | Diego og Lucía har byttet sekk | Diego har glemt sekken hjemme på kjøkkenet | Lucía har tatt mobilen til Diego | Diego skal danse flamenco || I sekken til Diego ligger dansetøyet, og i Lucías sekk ligger bøkene hans.
 5N Hva har Lucía gjort med matpakka? | Spist av den | Kastet den i søpla | Gitt den til en lærer | Lagt den i kjøleskapet || <¡El bocadillo está muy rico, gracias!> Den smaker godt, og hun takker.
-5f Hva finner Jonas i sekken? | en kjole ; sko ; vann | bøker ; en baguett ; en skrivebok || <Un vestido de flamenco, unas zapatillas y una botella de agua>.
-5r Sett hendelsene i rekkefølge. | Jonas kommer til skolen / Han åpner sekken / Han finner en kjole / Lucía ringer || <Llega, abre, hay un vestido, suena su móvil>.
+5f Hva finner Diego i sekken? | en kjole ; sko ; vann | bøker ; en baguett ; en skrivebok || <Un vestido de flamenco, unas zapatillas y una botella de agua>.
+5r Sett hendelsene i rekkefølge. | Diego kommer til biblioteket / Han åpner sekken / Han finner en kjole / Lucía ringer || <Llega, abre, hay un vestido, suena su móvil>.
 5T Skriv på spansk: Hvor er Lucía når hun ringer? | en la clase de baile / está en la clase de baile / en clase de baile / Lucía está en la clase de baile / en una clase de baile || <Estoy en la clase de baile>.
-5T Hva betyr <suena su móvil>? Skriv på norsk. | mobilen hans ringer / telefonen hans ringer / mobilen ringer / telefonen ringer / mobilen til Jonas ringer / det ringer på mobilen hans / mobiltelefonen hans ringer || <Suena> er «ringer, lyder», og <su móvil> er «mobilen hans».`);
+5T Hva betyr <suena su móvil>? Skriv på norsk. | mobilen hans ringer / telefonen hans ringer / mobilen ringer / telefonen ringer / mobilen til Diego ringer / det ringer på mobilen hans / mobiltelefonen hans ringer || <Suena> er «ringer, lyder», og <su móvil> er «mobilen hans».`);
 LES.forEach(t => t.q.forEach(q => { if (q.o.sp.startsWith("Hva betyr <suena")) { delete q.o.sprak; q.o.haand = false; } }));
 ferd({ id: "es8-lese", kap: "Lese, lytte og skrive", navn: "Lese korte tekster", ikon: "📖", om: "Meldinger, en meny og små fortellinger.",
   forklar: () => [
-    { t: "Les hele teksten én gang uten å stoppe. Mange ord ligner på norsk og engelsk, og resten kan du ofte gjette.", f: tab([["I teksten", "Du kan gjette"], ["<música, chocolate, família>".replace("família", "familia"), "musikk, sjokolade, familie"], ["<interesante, problema>", "interessant, problem"], ["<momento, persona>", "øyeblikk (moment), person"]]) },
+    { t: "Les hele teksten én gang uten å stoppe. Mange ord ligner på norsk og engelsk, og resten kan du ofte gjette.", f: tab([["I teksten", "Du kan gjette"], ["<música, chocolate, familia>", "musikk, sjokolade, familie"], ["<interesante, problema>", "interessant, problem"], ["<momento, persona>", "øyeblikk (moment), person"]]) },
     { t: "Så leser du spørsmålet, og leter opp **stedet** i teksten der svaret står.", f: bokser([["Når spiser hun lunsj?", "<Por la mañana juego al fútbol. **A las dos como** con mi familia.>".replace(/\*\*/g, ""), "bla"]]) },
     { t: "Disse småordene binder teksten sammen. De forteller hva som er årsak, motsetning og rekkefølge.", f: tab([["Ord", "Betyr"], ["<porque>", "fordi"], ["<pero>", "men"], ["<por eso>, <así que>", "derfor, så"], ["<después>", "etterpå"], ["<también>", "også"]]) },
     { t: "Husk at verbet kan stå uten person. <Trabaja en una farmacia> er «hun jobber på et apotek». Se bakover for å finne ut hvem det er." }
@@ -595,7 +614,7 @@ const FRI = fri(`1 Skriv en melding til Lucía. Si hei, hva du heter, og hvor du
 1 Skriv en handleliste med fem ting på spansk. | 5 | Du har med fem ting ; Du har sjekket skrivemåten ; Du har med tall eller mengde på minst én | pan, leche, cuatro manzanas, queso y agua | brød, melk, fire epler, ost og vann
 1 Skriv tre ting du liker, i hele setninger. | 9 | Du bruker «me gusta» eller «me gustan» ; Artikkelen er med: el, la, los, las | Me gusta la música. Me gusta el fútbol. Me gustan los gatos. | Jeg liker musikk. Jeg liker fotball. Jeg liker katter.
 12 Skriv om en i familien: navn, alder og én ting personen er. | 9 | Du bruker «se llama» ; Du bruker «tiene … años» ; Adjektivet passer til personen | Mi hermano se llama Hugo. Tiene diez años. Es muy simpático. | Broren min heter Hugo. Han er ti år. Han er veldig hyggelig.
-2 Beskriv rommet ditt med minst fire ting som er der. | 12 | Du bruker «hay» ; Du skriver hvor minst én ting er ; Du bruker en farge | En mi habitación hay una cama, una mesa y dos sillas. El ordenador está en la mesa. La silla es azul. | På rommet mitt er det en seng, et bord og to stoler. Datamaskinen står på bordet. Stolen er blå.
+2 Beskriv rommet ditt med minst fire ting som er der. | 12 | Du bruker «hay» ; Du skriver hvor minst én ting er ; Du bruker en farge | En mi habitación hay una cama, una mesa y dos sillas. El ordenador está en la mesa. Las sillas son azules. | På rommet mitt er det en seng, et bord og to stoler. Datamaskinen står på bordet. Stolene er blå.
 2 Skriv til Mateo hva du gjør på en vanlig lørdag. | 12 | Du bruker minst to verb i jeg-form (-o) ; Du skriver når på dagen ; Du avslutter med et spørsmål | Por la mañana juego al fútbol. Por la tarde escucho música y leo. ¿Y tú? | Om formiddagen spiller jeg fotball. Om ettermiddagen hører jeg på musikk og leser. Og du?
 2 Inviter en venn på kino. Skriv dag og klokkeslett. | 9 | Du bruker «¿Quieres …?» ; Dagen har «el» foran ; Klokkeslettet begynner med «a las» eller «a la» | ¡Hola, Pablo! ¿Quieres ir al cine el viernes a las seis? | Hei, Pablo! Vil du gå på kino på fredag klokka seks?
 23 Beskriv deg selv: hår, øyne og to ting du er. | 11 | Du bruker «tengo» om hår og øyne ; Du bruker «soy» om hvordan du er ; Adjektivene passer | Tengo el pelo corto y los ojos marrones. Soy tranquila y un poco tímida. | Jeg har kort hår og brune øyne. Jeg er rolig og litt sjenert.
@@ -604,26 +623,26 @@ const FRI = fri(`1 Skriv en melding til Lucía. Si hei, hva du heter, og hvor du
 3 Skriv en presentasjon av en figur du har funnet på. | 16 | Du skriver navn, alder og bosted ; Du beskriver utseendet ; Du skriver hva figuren liker | Se llama Capitán Calcetín. Tiene cien años y vive en una mochila. Es verde y muy pequeño. Le gustan los churros. | Han heter Kaptein Sokk. Han er hundre år og bor i en sekk. Han er grønn og veldig liten. Han liker churros.
 34 Skriv tre spørsmål til Camila, og de svarene du tror hun gir. | 16 | Alle spørsmål har ¿ foran og ? bak ; Spørreordene har aksent ; Svarene er hele setninger | ¿Dónde vives? Vivo en Bogotá. ¿Qué te gusta hacer? Me gusta tocar la guitarra. ¿Cuántos hermanos tienes? Tengo un hermano. | Hvor bor du? Jeg bor i Bogotá. Hva liker du å gjøre? Jeg liker å spille gitar. Hvor mange søsken har du? Jeg har en bror.
 4 Sammenlikn to i familien eller to venner. Hva er likt, og hva er ulikt? | 18 | Du bruker «pero» ; Du bruker «los dos» eller «también» ; Verbene passer til personene | Mi hermana es alta y habladora, pero mi hermano es bajo y tranquilo. Los dos tienen el pelo negro y los dos comen mucho. | Søsteren min er høy og pratsom, men broren min er lav og rolig. Begge har svart hår, og begge spiser mye.
-4 Svar på meldingen fra Lucía: <¡Hola! ¿Qué haces los domingos? ¿Te gusta cocinar?> | 16 | Du svarer på begge spørsmålene ; Du gir en grunn med «porque» ; Du spør om noe tilbake | ¡Hola, Lucía! Los domingos leo y escucho música. No me gusta cocinar porque la cocina es un caos. ¿Y tú? ¿Cocinas? | Hei, Lucía! På søndager leser jeg og hører på musikk. Jeg liker ikke å lage mat fordi kjøkkenet blir kaos. Og du? Lager du mat?
+4 Svar på meldingen fra Lucía: <¡Hola! ¿Qué haces los domingos? ¿Te gusta cocinar?> | 16 | Du svarer på begge spørsmålene ; Du gir en grunn med «porque» ; Du spør om noe tilbake | ¡Hola, Lucía! Los domingos leo y escucho música. No me gusta cocinar porque la cocina es un caos. ¿Y tú? ¿Cocinas? | Hei, Lucía! På søndager leser jeg og hører på musikk. Jeg liker ikke å lage mat fordi kjøkkenet er et kaos. Og du? Lager du mat?
 4 Skriv en ukeplan i hele setninger, minst fire dager. | 20 | Dagene har «el» eller «los» foran og liten bokstav ; Verbene står i jeg-form ; Du varierer verbene | Los lunes estudio español. Los martes juego al baloncesto. Los jueves cocino con mi padre. Los sábados no hago nada. | På mandager lærer jeg spansk. På tirsdager spiller jeg basketball. På torsdager lager jeg mat med faren min. På lørdager gjør jeg ingenting.
 45 Skriv en liten historie på nåtid om et dyr som gjør noe det ikke skal. | 22 | Historien har en begynnelse og en slutt ; Du bruker minst fire ulike verb ; Du bruker «pero» eller «porque» | Son las doce de la noche. El perro abre la nevera y come el jamón. Mi madre entra en la cocina, pero el perro no está. Solo está el gato. | Klokka er tolv om natta. Hunden åpner kjøleskapet og spiser skinka. Moren min kommer inn på kjøkkenet, men hunden er ikke der. Bare katten er der.
 5 Skriv en e-post til en vertsfamilie i Spania. Presenter deg, og fortell om mat du liker og ikke liker. | 28 | Du begynner og slutter høflig ; Du forteller om deg selv ; Du skriver om mat med «me gusta» og «no me gusta» ; Du stiller minst ett spørsmål | Hola, familia Romero: Me llamo Jonas y tengo trece años. Vivo en Oslo con mi madre y mi hermana. Me gustan el pescado y la fruta, pero no me gusta la leche. ¿Tienen animales? Un saludo, Jonas | Hei, familien Romero. Jeg heter Jonas og er 13 år. Jeg bor i Oslo sammen med moren min og søsteren min. Jeg liker fisk og frukt, men jeg liker ikke melk. Har dere dyr? Hilsen Jonas
-5 Skriv om Norge til en klasse i Mexico: hvor det er, hvordan været er, og hva folk liker. | 26 | Du bruker «está en» og «es» ; Du bruker «hace frío» eller andre ord for været ; Du bruker «nos gusta» | Noruega es un país pequeño y está en el norte de Europa. En invierno hace mucho frío y hay nieve. Nos gusta esquiar y nos gusta mucho el café. | Norge er et lite land og ligger nord i Europa. Om vinteren er det veldig kaldt, og det er snø. Vi liker å gå på ski, og vi liker kaffe veldig godt.
+5 Skriv om Norge til en klasse i Mexico: hvor det er, hvordan været er, og hva folk liker. | 26 | Du bruker «está en» og «es» ; Du bruker «hace frío» eller andre ord for været ; Du bruker «nos gusta» | Noruega es un país largo y está en el norte de Europa. En invierno hace mucho frío y hay nieve. Nos gusta esquiar y nos gusta mucho el café. | Norge er et langt land og ligger nord i Europa. Om vinteren er det veldig kaldt, og det er snø. Vi liker å gå på ski, og vi liker kaffe veldig godt.
 5 Skriv om en person du beundrer. Du trenger ikke skrive hvem det er. | 26 | Du beskriver hvordan personen er ; Du skriver hva personen gjør ; Du forklarer hvorfor med «porque» | Mi abuela tiene setenta y cinco años y vive en el campo. Es muy fuerte y divertida. Trabaja en el jardín, lee mucho y habla tres idiomas. Me gusta porque siempre tiene tiempo. | Bestemoren min er 75 år og bor på landet. Hun er veldig sterk og morsom. Hun jobber i hagen, leser mye og snakker tre språk. Jeg liker henne fordi hun alltid har tid.
 5 Skriv en samtale mellom to som er uenige om hva de skal spise. | 22 | Begge sier hva de liker ; Dere bruker «a mí también», «a mí no» eller «a mí tampoco» ; Dere blir enige til slutt | – ¿Comemos pizza? – No, no me gusta el queso. ¿Comemos pescado? – A mí no me gusta el pescado. ¿Te gustan los tacos? – ¡Sí, me encantan! – Vale, tacos para los dos. | – Skal vi spise pizza? – Nei, jeg liker ikke ost. Skal vi spise fisk? – Jeg liker ikke fisk. Liker du taco? – Ja, jeg elsker det! – Ok, taco til begge.`);
-const SKSP = sp(`1R Sett meldingen i rekkefølge. | ¡Hola, Mateo! / Soy Jonas, de Noruega. / ¿Qué tal? / ¡Hasta luego! || Hilsen, hvem du er, et spørsmål og farvel.
+const SKSP = sp(`1R Sett meldingen i rekkefølge: hilsen, hvem du er, et spørsmål og farvel. | ¡Hola, Mateo! / Soy Jonas, de Noruega. / ¿Qué tal? / ¡Hasta luego! || Hei, Mateo! Jeg er Jonas, fra Norge. Hvordan går det? Vi ses!
 1N Hvilken av disse åpner en melding til en venn? | ¡Hola, Camila! | Hasta luego, | Un beso, | De nada. || De andre brukes når du slutter eller svarer på en takk.
-12G Velg bindeordet. | Me llamo Lucía [y|pero|porque] soy de Sevilla. || Jeg heter Lucía og er fra Sevilla. <Y> er «og».
-12G Velg bindeordet. | Me gusta el queso, [pero|porque|y] no me gusta la leche. || Jeg liker ost, men jeg liker ikke melk. <Pero> er «men».
-23G Velg bindeordet. | No como el bocadillo [porque|pero|y] no tengo hambre. || Jeg spiser ikke baguetten fordi jeg ikke er sulten. <Porque> er «fordi».
+12G Velg bindeordet: «Jeg heter Lucía og er fra Sevilla.» | Me llamo Lucía [y|pero|porque] soy de Sevilla. || <Y> er «og».
+12G Velg bindeordet: «Jeg liker ost, men jeg liker ikke melk.» | Me gusta el queso, [pero|porque|y] no me gusta la leche. || <Pero> er «men».
+23G Velg bindeordet: «Jeg spiser ikke baguetten fordi jeg ikke er sulten.» | No como el bocadillo [porque|pero|y] no tengo hambre. || <Porque> er «fordi».
 12P Hva betyr bindeordene? | y = og / pero = men / porque = fordi / también = også || Med disse fire kan du binde sammen nesten alt på 8. trinn.
 23C Hilsen først eller sist i en melding? | Først: ¡Hola! ; Querida Ana: ; Buenos días, / Sist: Un beso, ; Hasta pronto, ; Un saludo, || <Querida Ana> er «kjære Ana». <Un saludo> er «hilsen».
 2N Hvilken setning er skrevet riktig? | Los lunes estudio español. | Los Lunes estudio Español. | Los lunes estudio Español. | Los Lunes estudio español. || Dager, måneder og språk har liten bokstav på spansk.
-23N Hvilken setning er skrevet riktig? | ¿Qué hora es? | Qué hora es? | ¿Que hora es? | ¡Qué hora es? || <¿> foran, <?> bak, og aksent på spørreordet.
-3R Bygg avsnittet: Sett setningene i rekkefølge. | Tengo un gato. / Se llama Taco. / Es negro y muy grande. / Pero tiene miedo de los pájaros. || Først hva, så navnet, så hvordan den er, og til slutt vendingen med <pero>.
+23N Hvilken setning er skrevet riktig? | ¿Qué hora es? | Qué hora es? | ¿Que hora es? | ¿Qué hora es || <¿> foran, <?> bak, og aksent på spørreordet.
+3R Bygg avsnittet i denne rekkefølgen: hva jeg har, navnet, hvordan han er, og en vending med «men». (<miedo de> = redd for) | Tengo un gato. / Se llama Taco. / Es negro y muy grande. / Pero tiene miedo de los pájaros. || Først hva, så navnet, så hvordan den er, og til slutt vendingen med <pero>.
 34W Bind sammen til én setning: «Jeg er sulten, men jeg liker ikke fisk.» | Tengo hambre, / pero / no / me / gusta / el pescado. | porque || <Pero> er «men».
 34T Bind sammen med <porque>: «Jeg er hjemme fordi det regner.» (hjemme = en casa, det regner = llueve) | Estoy en casa porque llueve. / Yo estoy en casa porque llueve. / Estoy en casa porque está lloviendo. || <Estar> om hvor man er.
-34A Rett meldingen. Pass på store bokstaver og tegn: <hola lucia, que tal> | ¡Hola, Lucía! ¿Qué tal? / Hola, Lucía, ¿qué tal? / Hola, Lucía. ¿Qué tal? / ¡Hola, Lucía, qué tal! || Du trenger aksent på <Lucía> og <qué>, og ¿ foran spørsmålet.
+34A Rett meldingen. Pass på store bokstaver og aksenter: <hola lucia, que tal> | ¡Hola, Lucía! ¿Qué tal? / Hola, Lucía, ¿qué tal? / Hola, Lucía. ¿Qué tal? || <Lucía> og <qué> skal ha aksent. Husk også <¡> og <¿> foran.
 4N Hvorfor heter det <español e inglés>, og ikke <español y inglés>? | <Y> blir <e> foran i-lyd | <E> brukes mellom to språk | <E> er høfligere enn <y> || To i-lyder etter hverandre er tungt å si. Det samme skjer i <padre e hijo>.
 45T Bytt ut gjentakelsen. Skriv som én setning med <y>: <Lucía canta. Lucía baila.> | Lucía canta y baila. / Lucía baila y canta. || Personen trenger bare å stå én gang.
 45N Hvilken tekst flyter best? | <Me gusta nadar porque es divertido, pero no me gusta correr.> | <Me gusta nadar. Es divertido. No me gusta correr. No es divertido.> | <Me gusta nadar y es divertido y no me gusta correr y es malo.> || Bindeordene viser hvordan tankene henger sammen: grunn og motsetning.
@@ -637,48 +656,48 @@ const SKSP = sp(`1R Sett meldingen i rekkefølge. | ¡Hola, Mateo! / Soy Jonas, 
 1W Sett sammen setningen: «Jeg er tretten år og bor i Oslo.» | Tengo / trece / años / y / vivo / en / Oslo. | soy || Alder sies med <tengo>.
 2W Sett sammen setningen: «På lørdager spiller jeg fotball.» | Los / sábados / juego / al / fútbol. | en || «På lørdager» er <los sábados>, uten noe ord for «på».
 2T Skriv på spansk: Hilsen Amina (til en venn, med «en klem»; klem = abrazo). | Un abrazo, Amina / Un abrazo Amina / Un abrazo, Amina. / Abrazos, Amina || <Un abrazo> er en vanlig avslutning til venner og familie.
-3G Velg ordene som binder teksten sammen. | Me gusta mi escuela [porque|pero] los profesores son buenos, [pero|porque] las clases empiezan muy temprano. [También|Y] me gusta el comedor. || Jeg liker skolen fordi lærerne er gode, men timene begynner veldig tidlig. Jeg liker også kantina.
+3G Velg ordene som binder teksten sammen: «Jeg liker skolen fordi lærerne er gode, men timene begynner veldig tidlig. Jeg liker også kantina.» | Me gusta mi escuela [porque|pero] los profesores son buenos, [pero|porque] las clases empiezan muy temprano. [También|Y] me gusta el comedor. || <Porque> gir en grunn, <pero> en motsetning, og <también> legger til noe.
 3T Skriv på spansk: Jeg har også en katt. | También tengo un gato. / Yo también tengo un gato. / Tengo también un gato. / Tengo un gato también. / Tengo un gato, también. || <También> står ofte først eller rett foran verbet.
 4G Rett verbene: Skriv formen som passer til «hun». (Teksten var: <Soy alta, tengo el pelo rubio y vivo en Cádiz.>) | Elena [es] alta, [tiene] el pelo rubio y [vive] en Cádiz. || Fra «jeg» til «hun»: <soy, tengo, vivo> blir <es, tiene, vive>.
-4R Bygg e-posten: Sett delene i rekkefølge. | Estimado señor Romero: / Me llamo Amina y soy de Noruega. / ¿Hay una piscina cerca de su casa? / Muchas gracias. / Un saludo cordial, || Hilsen, hvem du er, spørsmålet, takk og avslutning. <Una piscina> er et svømmebasseng.
-5G Skriv bindeordene som mangler. | No voy al parque [porque] llueve, [pero] mañana hace sol [y] vamos todos. || Jeg går ikke til parken fordi det regner, men i morgen er det sol, og da drar vi alle sammen.
-5T Skriv om fra «jeg» til «hun»: <Vivo en Oslo y me gusta leer.> Begynn med <Amina>. | Amina vive en Oslo y le gusta leer. || <Vivo> blir <vive>, og <me> blir <le>.
-5W Lag setningen: «Lucía danser, og broren hennes sover fordi han er trøtt.» | Lucía / baila / y / su / hermano / duerme / porque / está / cansado. | pero || <Está cansado>: slik han har det akkurat nå. (<Duerme> er «sover».)
+4R Bygg e-posten: hilsen, hvem du er, spørsmålet, takk og avslutning. (<piscina> = svømmebasseng, <cerca de> = i nærheten av) | Estimado señor Romero: / Me llamo Amina y soy de Noruega. / ¿Hay una piscina cerca de su casa? / Muchas gracias. / Un saludo cordial, || «Kjære herr Romero: Jeg heter Amina og er fra Norge. Er det et svømmebasseng i nærheten av huset deres? Tusen takk. Vennlig hilsen»
+5G Skriv bindeordene som mangler: «Jeg går ikke til parken fordi det regner, men i morgen er det sol, og da drar vi alle sammen.» | No voy al parque [porque] llueve, [pero] mañana hace sol [y] vamos todos. || Grunn: <porque>. Motsetning: <pero>. Tillegg: <y>.
+5T Skriv om fra «jeg» til «hun»: <Vivo en Oslo y me gusta leer.> Begynn med <Amina>. | Amina vive en Oslo y le gusta leer. / Amina vive en Oslo y a ella le gusta leer. / Amina vive en Oslo, y le gusta leer. || <Vivo> blir <vive>, og <me> blir <le>.
+5W Lag setningen: «Lucía danser, og broren hennes sover fordi han er trøtt.» | Lucía / baila / y / su / hermano / duerme / porque / está / cansado. | pero || <Está cansado>: slik han har det akkurat nå. (<Duerme> er «sover», og <cansado> er «trøtt».)
 5N Du har skrevet en tekst. Hva sjekker du først? | At verbene passer til personene | At teksten er lang nok | At hver setning har et vanskelig ord || Verbene bærer setningen. Se også etter <el/la> og om adjektivene passer.`);
 ferd({ id: "es8-skrive", kap: "Lese, lytte og skrive", navn: "Skrive selv", ikon: "✍️", om: "Meldinger, beskrivelser og små historier.", lang: true, uprovd: true, unike: 11, former: 3,
   forklar: () => [
     { t: "Skriv med ord du kan. En kort og riktig setning er bedre enn en lang som du har oversatt ord for ord.", f: feilrett([["Yo soy trece años viejo.", "Tengo trece años."], ["Yo gusto música.", "Me gusta la música."]]) },
     { t: "Bind setningene sammen med fire ord.", f: tab([["Ord", "Betyr", "Eksempel"], ["<y>", "og", "<Canto y bailo.>"], ["<pero>", "men", "<Canto, pero mal.>"], ["<porque>", "fordi", "<Canto porque me gusta.>"], ["<también>", "også", "<También toco la guitarra.>"]]) },
     { t: "En melding til en venn har tre deler: hilsen, det du vil si, og en avslutning.", f: bokser([["Hilsen", "<¡Hola, Lucía!>", "bla"], ["Det du vil si", "<¿Quieres ir al cine el sábado?>", "oransje"], ["Avslutning", "<Un beso, Amina>", "gronn"]]) },
-    { t: "Sjekk til slutt: passer verbet til personen? Passer <el, la> og adjektivet til ordet? Er ¿ og ¡ med? Har dager og språk liten bokstav?", f: linje([["¿", "rod"], "Estudi", ["as", "bla", "du"], ["español", "gronn", "liten e"], "los", ["lunes", "gronn", "liten l"], ["?", "rod"]]) },
+    { t: "Sjekk til slutt: passer verbet til personen? Passer <el, la> og adjektivet til ordet? Er ¿ og ¡ med? Har dager og språk liten bokstav?", f: linje([["¿", "rod"], ["Estudias", "bla", "du"], ["español", "gronn", "liten e"], "los", ["lunes", "gronn", "liten l"], ["?", "rod"]]) },
     { t: "Når du er ferdig med en skriveoppgave, sammenlikner du med eksempelet og går gjennom punktene. Siden kan ikke rette frie tekster, så vær ærlig med deg selv." }
   ], oppgave: grader([1, 2, 3, 4, 5].map(() => [(r, n) => FRI(r, n), av(SKSP), av(SKSP)])) });
 
 /* ---------- Strategier ---------- */
-const FALSK = L(`vaso|glass|vase|Un vaso de agua, por favor.
-sopa|suppe|såpe|La sopa está caliente.
-ropa|klær|tau|Compro ropa en el centro.
-gato|katt|gate|El gato duerme en la silla.
-largo|lang|stor|Tiene el pelo largo.
-librería|bokhandel|bibliotek|Compro el libro en la librería.
-carpeta|mappe, perm|teppe|El ejercicio está en la carpeta.
-éxito|suksess|utgang|La fiesta es un éxito.
-constipado|forkjølet|treg i magen|No voy a clase, estoy constipado.
-once|elleve|en gang|Son las once.
-pie|fot|pai|Tengo un pie grande y un pie pequeño.
-red|nett|rød|El balón está en la red.
-sin|uten|sin|Un café sin leche, por favor.
-mal|dårlig|mal, mønster|Canto muy mal.
-fin|slutt|pen|Es el fin de la película.
-gris|grå|gris|Mi gorra es gris.
-sal|salt|en stor sal|La sopa necesita sal.
-leer|å lese|å le|Me gusta leer.
-idioma|språk|idiom|El español es un idioma.
-actual|nåværende|egentlig|El profesor actual es muy bueno.
-sensible|følsom|fornuftig|Hugo es muy sensible.
-parientes|slektninger|foreldre|Mis parientes viven en Chile.
-fábrica|fabrikk|stoff|Mi tío trabaja en una fábrica.
-dato|opplysning|dato|Es un dato interesante.`).map(x => { const [s, nb, tro, eks] = del(x); return { s, nb, tro, eks }; });
+const FALSK = L(`vaso|glass|vase|Un vaso de agua, por favor.|Et glass vann, takk.
+sopa|suppe|såpe|La sopa está caliente.|Suppa er varm.
+ropa|klær|tau|Compro ropa en el centro.|Jeg kjøper klær i sentrum.
+gato|katt|gate|El gato duerme en la silla.|Katten sover på stolen.
+largo|lang|stor|Tiene el pelo largo.|Hun har langt hår.
+librería|bokhandel|bibliotek|Compro el libro en la librería.|Jeg kjøper boka i bokhandelen.
+carpeta|mappe, perm|teppe|El ejercicio está en la carpeta.|Oppgaven ligger i permen.
+éxito|suksess|utgang|La fiesta es un éxito.|Festen er en suksess.
+constipado|forkjølet|treg i magen|Estoy en casa porque estoy constipado.|Jeg er hjemme fordi jeg er forkjølet.
+once|elleve|en gang|Son las once.|Klokka er elleve.
+pie|fot|pai|Tengo un pie grande y un pie pequeño.|Jeg har en stor fot og en liten fot.
+red|nett|rød|El balón está en la red.|Ballen ligger i nettet.
+sin|uten|sin|Un café sin leche, por favor.|En kaffe uten melk, takk.
+mal|dårlig|mal, mønster|Canto muy mal.|Jeg synger veldig dårlig.
+fin|slutt|pen|Es el fin de la película.|Det er slutten på filmen.
+gris|grå|gris|Mi perro es gris.|Hunden min er grå.
+sal|salt|en stor sal|La sopa necesita sal.|Suppa trenger salt.
+leer|å lese|å le|Me gusta leer.|Jeg liker å lese.
+idioma|språk|idiom|El español es un idioma.|Spansk er et språk.
+actual|nåværende|egentlig|El profesor actual es muy bueno.|Den nåværende læreren er veldig god.
+sensible|følsom|fornuftig|Hugo es muy sensible.|Hugo er veldig følsom.
+parientes|slektninger|foreldre|Mis parientes viven en Chile.|Slektningene mine bor i Chile.
+embarazada|gravid|flau|Mi tía está embarazada.|Tanta mi er gravid.
+dato|opplysning|dato|Es un dato interesante.|Det er en interessant opplysning.`).map(x => { const [s, nb, tro, eks, eksNb] = del(x); return { s, nb, tro, eks, eksNb }; });
 const LIKE = L(`información|informasjon
 situación|situasjon
 universidad|universitet
@@ -729,13 +748,13 @@ relojes|reloj|klokke|sub`).map(x => del(x)), OPPG = { verb: "Verb står i grunnf
 const lagFeil = ([s, o, , k], r) => { const l = k === "verb" ? [o.slice(0, -2) + { ar: "er", er: "ir", ir: "er" }[o.slice(-2)], s.replace(/s$|n$/, "") + "r", o.slice(0, -2) + "o"] : k === "adj" ? [o.slice(0, -1) + "a", o + "s", o.slice(0, -1) + "as"] : [s.replace(/s$/, ""), s, o + "s"]; return r.trekk([...new Set(l)].filter(x => x !== o && x !== s), 2); };
 const ABC = ["ana", "año", "arroz", "bici", "boca", "calle", "casa", "coche", "chico", "dedo", "fiesta", "gato", "hijo", "huevo", "jamón", "lápiz", "leche", "luna", "llave", "mano", "mesa", "naranja", "nube", "ojo", "pan", "pato", "perro", "queso", "rojo", "ropa", "sol", "taza", "uva", "vaca", "vaso", "zumo"].slice(1), esSort = (a, b) => a.localeCompare(b, "es");
 const ST = {
-  falsk: (r, n) => { const x = r.av(falskV(n)), a = r.trekk(FALSK.filter(y => y !== x && y.nb !== x.tro), 2); return { type: "valg", sp: `Hva betyr <${x.s}>? <${x.eks}>`, svar: x.nb, feil: [x.tro, ...a.map(y => y.nb)], losning: `<${stor(x.s)}> er ${x.nb}${x.tro === x.nb ? "" : `, ikke «${x.tro}»`}. En falsk venn ser kjent ut, men betyr noe annet.` }; },
-  falskPar: (r, n) => { const x = r.trekk(falskV(n), 4); return { type: "par", sp: "Falske venner: Koble ordet til det det **egentlig** betyr.", par: x.map(y => [`<${y.s}>`, y.nb]), losning: x.map(y => ({ t: `<${y.s}> = ${y.nb}, ikke «${y.tro}». <${y.eks}>` })) }; },
-  falskSk: (r, n) => { const x = r.av(falskV(n)); return { type: "tekst", haand: false, sp: `Skriv på norsk hva ordet <${x.s}> betyr: <${x.eks}>`, svar: [...x.nb.split(", "), ...({ glass: ["et glass"], suppe: ["suppa", "suppen"], katt: ["katten", "en katt"], "å lese": ["lese"], bokhandel: ["bokhandelen", "bokbutikk"], språk: ["et språk"], forkjølet: ["forkjøla"], suksess: ["en suksess"], nett: ["nettet", "et nett", "målnettet"], "nåværende": ["nå", "som er nå"], følsom: ["sensitiv", "vår"], fot: ["en fot"], slutt: ["slutten"], "mappe, perm": ["mappa", "mappen", "permen", "ringperm"], opplysning: ["en opplysning", "informasjon", "fakta"], slektninger: ["slekt", "slekta", "slektningene"], fabrikk: ["en fabrikk"], salt: ["saltet"], dårlig: ["dårleg"], klær: ["klærne", "tøy"], lang: ["langt"], grå: ["grått"], elleve: ["11"] }[x.nb] || [])], hint: `Det betyr ikke «${x.tro}». Bruk resten av setningen.`, losning: `<${stor(x.s)}> er ${x.nb}.` }; },
-  gjett: r => { const x = r.av(LIKE), f = r.trekk(LIKE.filter(y => y !== x), 3); return { type: "valg", sp: `Du har aldri sett ordet <${x[0]}> før. Hva betyr det mest sannsynlig?`, svar: x[1], feil: f.map(y => y[1]), losning: `<${stor(x[0])}> er ${x[1]}. Mange ord har samme opphav i flere språk, ofte latin eller gresk.` }; },
+  falsk: (r, n) => { const x = r.av(falskV(n)), a = r.trekk(FALSK.filter(y => y !== x && y.nb !== x.tro), 2); return { type: "valg", sp: `Hva betyr <${x.s}>? <${x.eks}>`, svar: x.nb, feil: [x.tro, ...a.map(y => y.nb)], losning: `<${stor(x.s)}> er ${x.nb}${x.tro === x.nb ? "" : `, ikke «${x.tro}»`}. Setningen betyr: ${x.eksNb} En falsk venn ser kjent ut, men betyr noe annet.` }; },
+  falskPar: (r, n) => { const x = r.trekk(falskV(n), 4); return { type: "par", sp: "Falske venner: Koble ordet til det det **egentlig** betyr.", par: x.map(y => [`<${y.s}>`, y.nb]), losning: x.map(y => ({ t: `<${y.s}> = ${y.nb}, ikke «${y.tro}». <${y.eks}> (${y.eksNb})` })) }; },
+  falskSk: (r, n) => { const x = r.av(falskV(n)); return { type: "tekst", haand: false, sp: `Skriv på norsk hva ordet <${x.s}> betyr: <${x.eks}>`, svar: [...x.nb.split(", "), ...({ glass: ["et glass"], suppe: ["suppa", "suppen"], katt: ["katten", "en katt"], "å lese": ["lese"], bokhandel: ["bokhandelen", "bokbutikk"], språk: ["et språk"], forkjølet: ["forkjøla"], suksess: ["en suksess"], nett: ["nettet", "et nett", "målnettet"], "nåværende": ["nå", "som er nå"], følsom: ["sensitiv", "vår"], fot: ["en fot"], slutt: ["slutten"], "mappe, perm": ["mappa", "mappen", "permen", "ringperm"], opplysning: ["en opplysning", "informasjon", "fakta"], slektninger: ["slekt", "slekta", "slektningene"], salt: ["saltet"], dårlig: ["dårleg"], klær: ["klærne", "tøy"], lang: ["langt"], grå: ["grått"], elleve: ["11"] }[x.nb] || [])], hint: `Det betyr ikke «${x.tro}». Bruk resten av setningen.`, losning: `<${stor(x.s)}> er ${x.nb}. Setningen betyr: ${x.eksNb}` }; },
+  gjett: r => { const x = r.av(LIKE), f = r.trekk(LIKE.filter(y => y !== x), 3); return { type: "valg", sp: `Tenk deg at du aldri har sett ordet <${x[0]}> før. Hva betyr det mest sannsynlig?`, svar: x[1], feil: f.map(y => y[1]), losning: `<${stor(x[0])}> er ${x[1]}. ${x[0] === "chocolate" ? "Ordet kom til Europa med spanjolene, fra Mexico." : "Mange ord har samme opphav i flere språk, ofte latin eller gresk."}` }; },
   likPar: r => { const x = r.trekk(LIKE, 4); return { type: "par", sp: "Gjett deg fram: Koble de ordene som hører sammen.", par: x.map(y => [`<${y[0]}>`, y[1]]), losning: x.map(y => ({ t: `<${y[0]}> = ${y[1]}` })) }; },
   oppslag: r => { const x = r.av(OPPSL); return { type: "valg", ...ES, sp: `Du leser <${x[0]}> i en tekst. Hvilket ord slår du opp i ordboka?`, svar: x[1], feil: lagFeil(x, r), losning: `Slå opp <${x[1]}> (${x[2]}). ${OPPG[x[3]]}` }; },
-  oppslagSk: r => { const x = r.av(OPPSL); return { type: "tekst", ...ES, sp: `Du leser <${x[0]}> i en tekst. Skriv formen du må slå opp i ordboka.`, svar: [x[1]], hint: OPPG[x[3]], losning: `Slå opp <${x[1]}> (${x[2]}). ${OPPG[x[3]]}` }; },
+  oppslagSk: r => { const x = r.av(OPPSL); return { type: "tekst", ...ES, sp: `Du leser <${x[0]}> i en tekst. Skriv formen du må slå opp i ordboka.`, svar: x[3] === "sub" ? [x[1], `el ${x[1]}`, `la ${x[1]}`] : [x[1]], hint: OPPG[x[3]], losning: `Slå opp <${x[1]}> (${x[2]}). ${OPPG[x[3]]}` }; },
   abc: (r, n) => { const l = r.trekk(ABC, n < 3 ? 3 : 4).sort(esSort); return { type: "rekke", ...ES, sp: "Sett ordene i alfabetisk rekkefølge, slik de står i ordboka.", svar: l, losning: `<${l.join(", ")}>. Ñ har sin egen plass etter n. Ch og ll sorteres nå som vanlig c + h og l + l.` }; }
 };
 const STSP = sp(`12N Hva bør du skrive når du lærer et nytt substantiv? | <la mesa> – bord | <mesa> – bord | <mesas> – bord | <mesa la> – bord || Lær artikkelen sammen med ordet, så kan du kjønnet med en gang.
@@ -756,10 +775,10 @@ const STSP = sp(`12N Hva bør du skrive når du lærer et nytt substantiv? | <la
 45N Hvilket ord gir best treff i ordboka for «løper» i «Hun løper»? | å løpe | løper | løp | en løper || Verb slås opp i grunnform også på norsk. «En løper» kan være en person eller et teppe.
 45T Mønster: <información> er informasjon. Skriv «operasjon» på spansk. | operación / la operación || -sjon blir <-ción>, med aksent på ó.
 45T Mønster: <universidad> er universitet. Skriv «realitet» på spansk. | realidad / la realidad || -tet blir ofte <-dad>: <la realidad>. Disse ordene er hunkjønn.
-45N Spansk har bare fire doble konsonanter i vanlige ord. Hvilket ord må være feil skrevet? | <proffesor> | <perro> | <calle> | <diccionario> || Bare c, r, l og (sjelden) n kan være doble. Det heter <profesor>.
+45N Spansk har bare fire doble konsonanter i vanlige ord. Hvilket ord må være feil skrevet? | <proffesor> | <perro> | <calle> | <diccionario> || Bare c, r, l og (sjelden) n kan være doble. Det heter <profesor>. (Lånord som <pizza> er unntak.)
 45N Du mangler ordet for «paraply» i en samtale. Hva er smartest? | Forklare: <la cosa para la lluvia> | Bytte til norsk | Slutte å snakke | Si «paraply» høyere || «Tingen til regnet». Slik holder du samtalen i gang. Ordet er <el paraguas>.
 45N Hva betyr <paraguas> ordrett, når <para> kommer av «stopper» og <aguas> er «vann»? | «stopper vann» | «mye vann» | «vannflaske» | «under vann» || Sammensatte ord kan ofte gjettes. <El paraguas> er altså paraply.
-5T Gjett ut fra mønsteret: <lavar> = vaske, <platos> = tallerkener. Hva er <un lavaplatos>? Skriv på norsk. | oppvaskmaskin / en oppvaskmaskin / oppvaskmaskinen || «Vasker tallerkener». I Spania sier mange <lavavajillas>.
+5T Gjett ut fra mønsteret: <lavar> = vaske, <platos> = tallerkener. Hva er <un lavaplatos>? Skriv på norsk. | oppvaskmaskin / en oppvaskmaskin / oppvaskmaskinen / en maskin som vasker tallerkener / en maskin som vasker opp || «Vasker tallerkener». I Spania sier mange <lavavajillas>.
 5N Du leser <Se me ha perdido el móvil y no sé qué hacer.> Du kan <móvil> og <no sé>. Hva er det beste neste steget? | Slå opp <perder>, for det forklarer resten | Slå opp hvert eneste ord | Gi opp setningen | Slå opp <móvil> en gang til || <Perder> er «å miste». Da faller resten på plass: mobilen er borte, og personen vet ikke hva hen skal gjøre.`);
 STSP.forEach(x => { if (/Skriv på norsk/.test(x.o.sp)) { delete x.o.sprak; x.o.haand = false; } });
 ferd({ id: "es8-strategi", kap: "Lese, lytte og skrive", navn: "Lære språk smartere", ikon: "🔎", om: "Like ord, falske venner, ordbok og gloser som sitter.",

@@ -248,7 +248,7 @@ Camila habla con [sus|su|suyas] amigas. | Camila snakker med venninnene sine. | 
 [Tus|Tu|Tuyo] calcetines están debajo de la cama. | Sokkene dine er under senga. (til en venn) | mi | Tus calcetines están {debajo de/bajo} la cama
 Prefiero esta chaqueta a [esa|ese|eso]. | Jeg liker denne jakka bedre enn den der. | <Esa> viser til <la chaqueta>, som er hunkjønn. | (Yo) prefiero esta {chaqueta/chamarra/campera} a esa
 [Estas|Estos|Esta] naranjas son de Valencia. | Disse appelsinene er fra Valencia. | este | =
-Lucía y Hugo pasean con [su|sus|suyos] perro. | Lucía og Hugo går tur med hunden sin. | De er to, men det er én hund: <su perro>. Ordet følger tingen, ikke eierne. | Lucía y Hugo pasean (a/con) su perro
+Lucía y Hugo pasean con [su|sus|suyos] perro. | Lucía og Hugo går tur med hunden sin. | De er to, men det er én hund: <su perro>. Ordet følger tingen, ikke eierne. | Lucía y Hugo pasean {a/con} su perro
 [Aquellos|Aquellas|Aquel] edificios son muy antiguos. | De bygningene der borte er veldig gamle. | aquel | =
 Mi clase es más grande que la [tuya|tu|tuyo]. | Klassen min er større enn din. | Uten substantiv etter: <la tuya> (din), fordi <clase> er hunkjønn.
 [Nuestro|Nuestra|Nuestros] profesor es de Chile. | Læreren vår er fra Chile. | nues | Nuestro {profesor/maestro} es {de Chile/chileno} ; Nuestra {profesora/maestra} es {de Chile/chilena}
@@ -287,16 +287,16 @@ Mi habitación es menos ruidosa [que|como|de] la cocina. | Rommet mitt er mindre
 Este examen es [peor|más mal|malo] que el otro. | Denne prøven er verre enn den andre. | ureg
 Es la ciudad más bonita [de|en|que] España. | Det er den fineste byen i Spania. | sup | Es la ciudad más {bonita/linda/hermosa/bella} de España
 Mateo dibuja [mejor|más bien|más bueno] que yo. | Mateo tegner bedre enn meg. | <Mejor> er også «bedre» om **hvordan** man gjør noe. | =
-Mi hermano [menor|menos|más menor] tiene cinco años. | Lillebroren min er fem år. | ureg | Mi hermano {menor/pequeño} tiene cinco años
+Mi hermano [menor|menos|más menor] tiene cinco años. | Lillebroren min er fem år. | ureg | Mi {hermano menor/hermano pequeño/hermanito} tiene cinco años
 Tengo [tantos|tan|tantas] libros como tú. | Jeg har like mange bøker som deg. | tanto | (Yo) tengo tantos libros como tú
 Jonas come [más|muy|tan] que yo. | Jonas spiser mer enn meg. | mas | =
 Las botas son [más caras|más caros|más cara] que las zapatillas. | Støvlene er dyrere enn joggeskoene. | boy | =
-Esta sopa está [buenísima|muy buenísima|buenísimo]. | Denne suppa er kjempegod. | isimo | Esta sopa está {buenísima/riquísima/deliciosa}
+Esta sopa está [buenísima|muy buenísima|buenísimo]. | Denne suppa er kjempegod. | isimo | Esta sopa {está/es} {buenísima/riquísima/deliciosa}
 El Aconcagua es la montaña [más alta|más alto|muy alta] de América. | Aconcagua er det høyeste fjellet i Amerika. | sup | =
 En Oslo hay [tanta|tanto|tan] nieve como en Bergen este año. | I Oslo er det like mye snø som i Bergen i år. | tanto
 No soy tan rápida [como|que|de] tú. | Jeg er ikke like rask som deg. (Lucía snakker) | tan | (Yo) no soy tan rápida como tú
 Es [el peor|el más peor|la peor] día de la semana. | Det er den verste dagen i uka. | <Peor> har aldri <más>. <Día> er hankjønn, selv om det slutter på -a. | =
-Mis abuelos son [mayores|mayor|más mayor] que los tuyos. | Besteforeldrene mine er eldre enn dine. | <Mayor> får <-es> i flertall. | Mis abuelos son mayores que los tuyos
+Mis abuelos son [mayores|mayor|más mayor] que los tuyos. | Besteforeldrene mine er eldre enn dine. | <Mayor> får <-es> i flertall. | Mis abuelos son {mayores/más viejos} que los tuyos
 Andrés tiene [menos|menor|tan] paciencia que Camila. | Andrés har mindre tålmodighet enn Camila. | mas | =
 Hay más [de|que|como] veinte alumnos en la clase. | Det er mer enn tjue elever i klassen. | Foran et tall heter det <más de>: <más de veinte, menos de cien>. | En la clase hay más de veinte alumnos
 Esta es la canción [más corta|más corto|muy corta] del disco. | Dette er den korteste sangen på plata. | sup
@@ -425,7 +425,7 @@ calor = color
 lluvia = llave`);
 const LNB = { pero: "men", perro: "hund", caro: "dyr", carro: "bil eller vogn", hambre: "sult", hombre: "mann", pelo: "hår", peso: "vekt", beso: "kyss", dos: "to", doce: "tolv", sesenta: "seksti", setenta: "sytti", cuatro: "fire", cuarto: "rom eller fjerdedel", niño: "gutt", nido: "reir", vino: "vin", vine: "jeg kom", mesa: "bord", misa: "messe", ojo: "øye", oro: "gull", pollo: "kylling", polo: "pol", jugo: "juice", juego: "spill", tres: "tre", trece: "tretten", sueño: "drøm", suelo: "gulv", coche: "bil", noche: "natt", cocina: "kjøkken", vecina: "nabo (kvinne)", libre: "ledig", libro: "bok", ciudad: "by", cuidado: "forsiktighet", viaje: "reise", viejo: "gammel", puerta: "dør", puerto: "havn", nuevo: "ny", nueve: "ni", calor: "varme", color: "farge", lluvia: "regn", llave: "nøkkel" };
 const likt = (r, n) => { const p = r.bland(r.av(vindu(LIKT, n, 14))), [a, b] = p; return V("Hør ordet. Hva betyr det?", LNB[a], [LNB[b], ...andre(r, Object.values(LNB), [LNB[a], LNB[b]], 1)], `Du hørte <${a}> (${LNB[a]}). Det likner på <${b}> (${LNB[b]}).`, { ...hor(a), hint: "Spill ordet sakte, og hør på hver stavelse." }); };
-const likSkriv = (r, n) => { const p = r.bland(r.av(vindu(LIKT, n, 14))), [a, b] = p; return TE("Hør ordet, og skriv det.", [a], `<${stor(a)}> betyr ${LNB[a]}. Ikke forveksle det med <${b}> (${LNB[b]}).`, { ...hor(a, `Skriv det spanske ordet for «${LNB[a]}».`), hint: `Det betyr «${LNB[a]}».` }); };
+const likSkriv = (r, n) => { const p = r.bland(r.av(vindu(LIKT, n, 14))), [a, b] = p; return TE("Hør ordet, og skriv det.", [a], `<${stor(a)}> betyr ${LNB[a]}. Ikke forveksle det med <${b}> (${LNB[b]}).`, { ...hor(a, `Skriv det spanske ordet for «${LNB[a]}». Det begynner på «${a.slice(0, 2)}» og har ${[...a].length} bokstaver.`), hint: `Det betyr «${LNB[a]}».` }); };
 const tlfSi = t => t.split(" ").map(x => T_(+x)).join(", "), tlf = (r, n) => { const nr = () => `6${r.hel(0, 9)}${r.hel(0, 9)} ${r.hel(10, 99)} ${r.hel(10, 99)} ${r.hel(10, 99)}`, a = nr(), [p, q, s, t] = a.split(" "), siffer = p.split("").map(x => T_(+x)).join(", "), tekst = `${siffer}, ${[q, s, t].map(x => T_(+x)).join(", ")}`, bytt = x => x[0] === x[1] ? String((+x + 10 - 10) % 90 + 10) : x[1] === "0" ? String(+x + 1) : x[1] + x[0]; const f = [`${p} ${bytt(q)} ${s} ${t}`, `${p} ${q} ${bytt(s)} ${t}`, `${p} ${q} ${s} ${bytt(t)}`].filter((x, i, l) => x !== a && l.indexOf(x) === i); return n < 4 ? V("Hør telefonnummeret. Hvilket er det?", a, f, `<${tekst}> = ${a}`, { ...hor(tekst), hint: "De tre første leses ett og ett, resten to og to." }) : { type: "tekst", sp: "Hør telefonnummeret, og skriv det med sifre.", ...hor(tekst), haand: false, svar: [a, a.replace(/ /g, ""), a.replace(/ /g, "").replace(/(\d{3})(?=\d)/g, "$1 ")], losning: `<${tekst}> = ${a}`, hint: "De tre første leses ett og ett, resten to og to. Skriv mens du hører." }; };
 const klHor = (r, n) => { const h = r.hel(1, 12), m = r.av(n < 3 ? [0, 15, 30, 45] : [5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55]), s = F.es.klokka(h, m) + ".", kl = (a, b) => `${a}.${String(b).padStart(2, "0")}`, f = [...new Set([kl(h % 12 + 1, m), kl(h, (60 - m) % 60 || 30), kl((h + 10) % 12 + 1, m)])].filter(x => x !== kl(h, m)); return V("Hør. Hva er klokka?", kl(h, m), f, `<${s}> = ${kl(h, m)}. ${m === 30 ? "<Y media> er halv **etter** den hele timen. <Las dos y media> er halv tre." : m > 30 ? "<Menos> trekkes fra den neste hele timen." : ""}`, { ...hor(s), hint: "<Y> legger til, <menos> trekker fra." }); };
 const LYB = bank(`¿Puedes hablar más [despacio|rápido|alto], por favor? | Kan du snakke saktere? (til en venn) | <Despacio> = sakte. <Más despacio> = saktere.
@@ -455,7 +455,7 @@ ferd({ id: "es9-lytt", kap: "Lese, lytte, snakke og skrive", navn: "Lytte", ikon
 
 /* ---------- Samtale ---------- */
 const SA_S = samtaler(`Lucía treffer Jonas på gata. :: Lucía: ¡Hola! ¿Qué tal? / Jonas: … || Bien, ¿y tú? | Soy de Oslo, ¿y tú? | Tengo quince, ¿y tú? || <¿Qué tal?> = hvordan går det?
-Læreren til moren til Hugo. :: Profesora: Buenos días. ¿Es usted la madre de Hugo? / Madre: … || Sí, encantada. | Sí, buenas noches. | Sí, tú eres Hugo. || <Encantada> = hyggelig å møte deg, sagt av en kvinne.
+Læreren møter moren til Hugo. :: Profesora: Buenos días. ¿Es usted la madre de Hugo? / Madre: … || Sí, encantada. | Sí, buenas noches. | Sí, tú eres Hugo. || <Encantada> = hyggelig å møte deg, sagt av en kvinne.
 Du skjønte ikke et ord. :: Señor: Tome la segunda a la derecha y siga hasta la rotonda. / Du: … || Perdone, no le he entendido. | Perdone, no tengo hambre. | Muchas gracias, igualmente. || <No le he entendido> = jeg forstod Dem ikke. Lær det som et fast uttrykk nå.
 Du vet ikke hva noe heter. :: Du: ¿Cómo se dice «skrue» en español? / Lucía: … || Se dice «tornillo». | Se llama Lucía. | Se dice todos los días. || <¿Cómo se dice …?> spør om et ord. <Tornillo> er en skrue.
 Du husker ikke ordet for åpner. :: Du: Necesito la cosa para abrir la lata. / Amina: … || ¡Ah, el abrelatas! | ¡Ah, la lata está abierta ya! | ¡Ah, una cosa muy buena! || Når du ikke kan ordet, forklarer du det: <la cosa para …> = tingen til å … <El abrelatas> er boksåpneren.
@@ -548,8 +548,8 @@ No [estoy|soy|tengo] de acuerdo contigo. | Jeg er ikke enig med deg. | <Estar de
 A mí [también|tampoco|además] me gusta. | Jeg liker det også. | <También> = også. <Tampoco> = heller ikke. | (A mí) también me gusta ; También me gusta a mí
 A mí [tampoco|también|nunca] me gusta. | Jeg liker det heller ikke. | <Tampoco> = heller ikke. Det står i stedet for <no>. | (A mí) tampoco me gusta ; (A mí) no me gusta tampoco
 ¿Quieres [dejar|dejas|deja]@dejar un mensaje? | Vil du legge igjen en beskjed? (til en venn) | <Querer> + infinitiv.
-Perdone, ¿[tiene|tienes|tengo]@tener hora? | Unnskyld, har De klokka? (til en voksen du ikke kjenner) | <Perdone> viser at vi bruker <usted>: <tiene>. | Perdone, ¿qué hora es?
-¿Me [dejas|dejo|dejar]@dejar tu lápiz? | Kan jeg låne blyanten din? (til en venn) | <¿Me dejas …?> = ordrett «lar du meg …?» I Latin-Amerika sier man oftere <¿Me prestas …?> | ¿Me {dejas/prestas} {tu/el} lápiz?
+Perdone, ¿[tiene|tienes|tengo]@tener hora? | Unnskyld, har De klokka? (til en voksen du ikke kjenner) | <Perdone> viser at vi bruker <usted>: <tiene>. | Perdone, ¿{tiene (la) hora/qué hora es}? ; Disculpe, ¿{tiene (la) hora/qué hora es}?
+¿Me [dejas|dejo|dejar]@dejar tu lápiz? | Kan jeg låne blyanten din? (til en venn) | <¿Me dejas …?> = ordrett «lar du meg …?» I Latin-Amerika sier man oftere <¿Me prestas …?> | ¿Me {dejas/prestas/puedes dejar/puedes prestar} {tu/el} lápiz?
 Tienes [razón|verdad|correcto]. | Du har rett. (til en venn) | <Tener razón> = ha rett. | (Tú) tienes razón
 ¡Qué [interesante|interesa|interés más]! | Så interessant! | <¡Qué> + adjektiv<!> = så …!
 Lo [siento|sento|siente], no lo sé. | Beklager, jeg vet ikke. | <Lo siento> = jeg beklager. | Lo siento, no sé
@@ -604,7 +604,7 @@ const siDet = (r, n) => sno(r.av(vindu(SNH, n, 12))), siEget = (r, n) => sno(r.a
 const siTall = (r, n) => { const x = tallNaa(r, n); return { type: "snakk", sp: `Si tallet høyt på spansk: ${tall(x)}`, svar: T_(x), skjul: true, sjekk: ["Jeg sa tallet uten å stoppe midt i", "Alle delene var med: tusener, hundrere, tiere og enere", "<Y> kom bare mellom tiere og enere"], losning: `${tall(x)} = <${T_(x)}>` }; };
 const tallNaa = (r, n) => n < 3 ? r.hel(31, 199) : n < 5 ? r.hel(200, 999) : r.hel(1001, 9999);
 const siKlokka = (r, n) => { const h = r.hel(1, 12), m = r.av(n < 3 ? [0, 15, 30, 45] : [5, 10, 20, 25, 35, 40, 50, 55]), s = F.es.klokka(h, m) + "."; return { type: "snakk", sp: "Hva er klokka? Si det høyt på spansk.", fig: F.klokke(h % 12 || 12, m), svar: s, skjul: true, sjekk: ["Jeg brukte <es la una> eller <son las …>", "Jeg brukte <y> til og med halv, og <menos> etter halv", "Det gikk uten å telle på fingrene"], losning: `<${s}>${m > 30 ? " I Latin-Amerika sier mange det med <para> i stedet for <menos>, for eksempel <diez para las tres>." : ""}` }; };
-const svarHoyt = (r, n) => { const x = r.av(vindu(SA_S.filter(y => y.l[1][1] === "…"), n, 14)), [hvem, rep1] = x.l[0]; return { type: "snakk", sp: `${x.om} ${/^Du$/.test(hvem) ? "Du" : hvem} sier: <${rep1}> Svar høyt, med dine egne ord.`, svar: x.svar, betyr: "et mulig svar", skjul: true, sjekk: ["Svaret passer til det som ble sagt", "Jeg svarte med mer enn ett ord", "Jeg sa det uten å lese opp fra skjermen"], losning: [{ t: `Et mulig svar: <${x.svar}>` }, { t: x.h }] }; };
+const svarHoyt = (r, n) => { const x = r.av(vindu(SA_S.filter(y => y.l[1][1] === "…" && y.l[0][0] !== "Du"), n, 14)), [hvem0, rep1] = x.l[0], hvem = { Señor: "Mannen", Señora: "Damen", Camarero: "Kelneren", Madre: "Moren", Padre: "Faren", Profesora: "Læreren", Profesor: "Læreren" }[hvem0] || hvem0; return { type: "snakk", sp: `${x.om} ${hvem} sier: <${rep1}> Svar høyt, med dine egne ord.`, svar: x.svar, betyr: "et mulig svar", skjul: true, sjekk: ["Svaret passer til det som ble sagt", "Jeg svarte med mer enn ett ord", "Jeg sa det uten å lese opp fra skjermen"], losning: [{ t: `Et mulig svar: <${x.svar}>` }, { t: x.h }] }; };
 ferd({ id: "es9-snakk", kap: "Lese, lytte, snakke og skrive", navn: "Snakke", ikon: "🗣️", uprovd: true, om: "Si det høyt, ta opp deg selv og sammenlikn.",
   forklar: () => [
     { t: "Man lærer å snakke ved å snakke, også alene på rommet med døra igjen. Opptaket blir bare her på siden og forsvinner når du går videre." },
@@ -628,23 +628,23 @@ S Lucía es la mejor bailarina de la clase. | Galt || Hun sier <No soy la mejor 
 S A Lucía le gusta bailar. | Sant || <Me encanta bailar.>
 T Når begynner timene? Svar med <a las …> | a las ocho y media || <Las clases empiezan a las ocho y media.>
 # Un chat de grupo
-Camila: ¿Quedamos mañana para el trabajo de Geografía?
-Thiago: Yo no puedo. Tengo partido a las cinco.
-Mateo: ¿Y el jueves? Yo estoy libre toda la tarde.
-Thiago: Por mí, perfecto.
-Camila: Vale, el jueves a las cuatro. ¿En la biblioteca o en casa de alguien?
-Mateo: En mi casa no, mi abuela está enferma.
-Camila: Entonces en la biblioteca. Mateo, ¿llevas tú el mapa?
-Mateo: Sí. Y Thiago lleva las galletas.
-Thiago: ¿Por qué yo?
-Camila: Porque tú siempre te las comes.
+Lucía: ¿Quedamos mañana para el trabajo de Geografía?
+Dani: Yo no puedo. Tengo partido a las cinco.
+Pablo: ¿Y el jueves? Yo estoy libre toda la tarde.
+Dani: Por mí, perfecto.
+Lucía: Vale, el jueves a las cuatro. ¿En la biblioteca o en casa de alguien?
+Pablo: En mi casa no, mi abuela está enferma.
+Lucía: Entonces en la biblioteca. Pablo, ¿llevas tú el mapa?
+Pablo: Sí. Y Dani lleva las galletas.
+Dani: ¿Por qué yo?
+Lucía: Porque tú siempre te las comes.
 % el trabajo = oppgaven, alguien = noen, las galletas = kjeksene
 N Hva skal de lage sammen? | En skoleoppgave | En kake | En film | Et lag || <El trabajo de Geografía> = oppgaven i geografi.
-N Hvorfor kan ikke Thiago i morgen? | Han har kamp | Han er syk | Han skal passe bestemor | Han har mistet kartet || <Tengo partido a las cinco.>
-N Når og hvor møtes de? | Torsdag klokka fire på biblioteket | I morgen klokka fem på biblioteket | Torsdag klokka fem hos Mateo | Torsdag klokka fire hos Camila || <El jueves a las cuatro> og <en la biblioteca>.
-N Hvorfor kan de ikke være hos Mateo? | Bestemoren er syk | Det er for lite plass | Han har ikke kart | Katten er borte || <Mi abuela está enferma.>
-N Hvorfor må Thiago ta med kjeksene? | Fordi det er han som pleier å spise dem opp | Fordi han baker best | Fordi han tapte kampen | Fordi han er den som bor nærmest butikken || <Porque tú siempre te las comes.> = fordi du alltid spiser dem opp.
-S Mateo va a llevar el mapa. | Sant || Camila spør om han tar med kartet, og han svarer <Sí>.
+N Hvorfor kan ikke Dani i morgen? | Han har kamp | Han er syk | Han skal passe bestemor | Han har mistet kartet || <Tengo partido a las cinco.>
+N Når og hvor møtes de? | Torsdag klokka fire på biblioteket | I morgen klokka fem på biblioteket | Torsdag klokka fem hos Pablo | Torsdag klokka fire hos Lucía || <El jueves a las cuatro> og <en la biblioteca>.
+N Hvorfor kan de ikke være hos Pablo? | Bestemoren er syk | Det er for lite plass | Han har ikke kart | Katten er borte || <Mi abuela está enferma.>
+N Hvorfor må Dani ta med kjeksene? | Fordi det er han som pleier å spise dem opp | Fordi han baker best | Fordi han tapte kampen | Fordi han er den som bor nærmest butikken || <Porque tú siempre te las comes.> = fordi du alltid spiser dem opp.
+S Pablo va a llevar el mapa. | Sant || Lucía spør om han tar med kartet, og han svarer <Sí>.
 # Normas de la piscina
 La piscina abre todos los días de diez de la mañana a ocho de la tarde. Los lunes abre a las doce.
 
@@ -675,12 +675,12 @@ R Hvordan er været gjennom dagen? | hace frío / hace sol / llueve / sale el so
 # Se busca gato
 SE BUSCA. Taco, un gato gris con una oreja blanca. Es pequeño y muy tímido. Lleva un collar rojo con un cascabel.
 
-Está perdido desde el martes. La última vez estaba… bueno, siempre está en el mercado, al lado del puesto de pescado. Le gusta mucho el atún. No le gustan los perros ni los niños que gritan.
+Está perdido desde el martes. ¿Dónde está? No lo sabemos, pero casi siempre está en el mercado, al lado del puesto de pescado. Le gusta mucho el atún. No le gustan los perros ni los niños que gritan.
 
 Si lo ves, no corras: tiene miedo. Llama a Mateo o a la señora Carmen. Hay recompensa: una bolsa de tamales hechos en casa.
-% tímido = sky, el collar = halsbåndet, el cascabel = bjella, el puesto = salgsboden, la recompensa = finnerlønn, hechos en casa = hjemmelagde
+% tímido = sky, el collar = halsbåndet, el cascabel = bjella, el puesto = salgsboden, no corras = ikke løp, la recompensa = finnerlønn, hechos en casa = hjemmelagde
 F Hvordan ser Taco ut? | grå ; ett hvitt øre ; liten | svart ; blått halsbånd || <Un gato gris con una oreja blanca. Es pequeño.>
-N Hvor er han ofte? | Ved fiskeboden på markedet | Hjemme i sofaen | På skolen | I parken, sammen med hundene || <Siempre está en el mercado, al lado del puesto de pescado.>
+N Hvor er han ofte? | Ved fiskeboden på markedet | Hjemme i sofaen | På skolen | I parken, sammen med hundene || <Casi siempre está en el mercado, al lado del puesto de pescado.>
 N Hvorfor skal man ikke løpe? | Fordi katten er redd | Fordi gulvet er glatt | Fordi markedet er stengt | Fordi katten biter || <No corras: tiene miedo.>
 N Hva får den som finner ham? | Hjemmelaget mat | Penger | En katt | En boks tunfisk || <Una bolsa de tamales hechos en casa.> Tamales er maisdeig med fyll, dampet i blader.
 S A Taco le gustan los perros. | Galt || <No le gustan los perros.>
@@ -698,7 +698,7 @@ Un abrazo,
 Jonas
 % tengo sueño = jeg er trøtt, de noche = i mørket, seco = tørket, esquiar = gå på ski, un abrazo = en klem
 N Hvorfor er Jonas trøtt? | Det er mørkt nesten hele døgnet | Han har vært på ski hele helga | Han jobber om natta | Han er syk || Han skriver at han drar til skolen i mørket og kommer hjem i mørket.
-N Hva mener Jonas om moren sin sin smak? | Han tuller litt med den | Han er helt enig med henne | Han er sint på henne | Han forstår ikke hva hun sier || Hun synes tørrfisk er vakkert også. Det er tørr humor.
+N Hva mener Jonas om smaken til moren sin? | Han tuller litt med den | Han er helt enig med henne | Han er sint på henne | Han forstår ikke hva hun sier || Hun synes at tørrfisk er vakkert også. Det er tørr humor.
 S Amina se enfada cuando se cae. | Galt || <Se ríe cuando se cae>: hun ler.
 N Hva skal de drikke etterpå? | Varm sjokolade | Kaffe | Saft | Te || <Chocolate caliente.>
 N Når skal Jonas til Sevilla? | I februar | I desember | I sommer | Til helga || <En febrero voy a ir a Sevilla.>
@@ -706,7 +706,7 @@ N Hva vil han vite? | Hva slags klær han trenger | Hva han skal spise | Hvor ha
 # La respuesta de Lucía
 Querido Jonas:
 
-¡Qué bien, vienes en febrero! Te cuento: en Sevilla en febrero no hace tanto frío como en Oslo, claro, pero tampoco hace calor. Por el día estamos a quince o dieciséis grados, y por la noche a seis. Los sevillanos llevamos abrigo y bufanda. Los noruegos van en camiseta. Así sabemos quiénes son los turistas.
+¡Qué bien, vienes en febrero! Te cuento: en Sevilla en febrero no hace tanto frío como en Oslo, claro, pero tampoco hace calor. Por el día estamos a diecisiete o dieciocho grados, y por la noche a siete. Los sevillanos llevamos abrigo y bufanda. Los noruegos van en camiseta. Así sabemos quiénes son los turistas.
 
 Un consejo: las casas aquí son más frías que las casas noruegas. Muchas no tienen calefacción. ¡Trae un pijama gordo!
 
@@ -735,27 +735,28 @@ N Hva er det vanskelige? | Å snu omeletten | Å skrelle potetene | Å knekke eg
 N Hva skjer hvis det går galt? | Man kaller det noe annet og spiser det likevel | Man må kaste alt sammen og begynne helt på nytt | Man bestiller mat | Man kaster det || <Se llama «huevos con patatas» y también está rico.>
 S La tortilla española lleva harina. | Galt || Det er ikke mel (<harina>) i lista. En <tortilla> i Mexico er derimot et flatbrød av mais eller hvete.
 # El metro de la Ciudad de México
-Mateo va al instituto en metro. El metro de la Ciudad de México tiene doce líneas, y cada estación tiene un nombre y también un dibujo. Hay una estación con un chapulín, otra con una campana y otra con un pato.
+Mateo va al instituto en metro. El metro de la Ciudad de México abre en 1969. Hoy tiene doce líneas, y cada estación tiene un nombre y también un dibujo. Hay una estación con un chapulín, otra con una campana y otra con un pato.
 
-¿Por qué hay dibujos? El metro abre en 1969, y en esa época mucha gente en México no sabe leer. Con los dibujos, todos pueden encontrar su estación. Hoy casi todos saben leer, pero los dibujos siguen ahí.
+¿Para qué sirven los dibujos? Un dibujo se entiende muy rápido, y no importa qué idioma hablas. Además, muchos dibujos cuentan algo del lugar. «Chapultepec» significa «cerro del chapulín» en náhuatl, un idioma indígena, y por eso el dibujo de esa estación es un chapulín.
 
 A Mateo le gusta dibujar, y tiene un cuaderno con todos los dibujos de su línea. «Es el libro más fácil del mundo», dice. «Puedes leerlo en cualquier idioma.»
-% el dibujo = tegningen, el chapulín = gresshoppa, la campana = klokka, el pato = anda, siguen ahí = er der fortsatt, cualquier = hvilket som helst
-N Hva har hver stasjon i tillegg til navn? | Et bilde | Et nummer | En egen farge | En sang || <Cada estación tiene un nombre y también un dibujo.>
-N Hvorfor laget de tegningene? | Mange kunne ikke lese | Turistene ba om det | Det så penere ut | Navnene var for lange || <Mucha gente en México no sabe leer.>
+% el dibujo = tegningen, el chapulín = gresshoppa, la campana = klokka, el pato = anda, ¿para qué sirven? = hva er de til?, el cerro = høyden, cualquier = hvilket som helst
+N Hva har hver stasjon i tillegg til navn? | En tegning | Et nummer | En sang | En egen vakt || <Cada estación tiene un nombre y también un dibujo.>
+N Hvorfor er tegningene nyttige? | Alle forstår dem raskt, uansett språk | De gjør at togene går fortere | De er billigere enn vanlige skilt | De viser når neste tog kommer || <Un dibujo se entiende muy rápido, y no importa qué idioma hablas.>
+N Hvorfor har Chapultepec en gresshoppe som tegning? | Navnet på stedet handler om gresshopper | Det er mange gresshopper på stasjonen | Tegneren likte insekter | Mateo har tegnet den || <Chapultepec> betyr «gresshoppehøyden» på náhuatl, språket til aztekerne.
 +Hvilket år åpnet T-banen? | 1969 || <El metro abre en 1969.> Teksten bruker nåtid om noe som har skjedd. Det gjør man ofte i fortellinger.
-N Hvorfor kaller Mateo skrivebladet «den letteste boka i verden»? | Alle kan forstå bilder, uansett språk | Den veier nesten ingenting | Den har bare tolv sider | Den er laget for små barn som ikke går på skolen || <Puedes leerlo en cualquier idioma.>
+N Hvorfor kaller Mateo skriveboka «den letteste boka i verden»? | Alle kan forstå bilder, uansett språk | Den veier nesten ingenting | Den har bare tolv sider | Den er laget for små barn som ikke går på skolen || <Puedes leerlo en cualquier idioma.>
 +Hvor mange linjer har T-banen ifølge teksten? | 12 || <Doce líneas.>
-S Hoy no hay dibujos en el metro. | Galt || <Los dibujos siguen ahí.>
+S Todas las estaciones tienen el mismo dibujo. | Galt || Én har en gresshoppe, en annen ei klokke og en tredje ei and.
 # Mate, la bebida que se comparte
 En Buenos Aires ves a gente con un vaso raro y un termo debajo del brazo: en el parque, en la oficina y hasta en el autobús. Están tomando mate.
 
-El mate es una infusión de yerba mate, una planta de Sudamérica. Se bebe con una bombilla, que es un tubo de metal. Casi nunca se toma solo. Una persona prepara el mate y lo pasa a los demás. Todos beben del mismo vaso, uno después de otro.
+El mate es una infusión de yerba mate, una planta de Sudamérica. Se bebe con una bombilla, que es un tubo de metal. Muchas veces se comparte. Una persona prepara el mate y lo pasa a los demás. Todos beben del mismo vaso, uno después de otro.
 
 Hay reglas. No se mueve la bombilla. No se tarda mucho. Y si dices «gracias», significa que no quieres más. Muchos turistas dicen «gracias» la primera vez, por educación, y después no entienden por qué nadie les da más mate.
 % un termo = en termos, una infusión = en urtedrikk, un tubo = et rør, los demás = de andre, tardar = bruke lang tid, por educación = for å være høflig
 N Hva er en <bombilla>? | Et sugerør av metall | En termos | En plante | En kopp || <Una bombilla, que es un tubo de metal.> I Spania betyr <bombilla> en lyspære.
-N Hvordan drikker man vanligvis mate? | Sammen, fra samme kopp | Alene, fra hvert sitt glass | Bare om kvelden | Bare på restaurant || <Todos beben del mismo vaso.>
+N Hvordan deler man mate? | Alle drikker etter tur av samme kopp | Alle får hvert sitt glass | Den eldste drikker opp alt | Kelneren heller i små kopper || <Todos beben del mismo vaso, uno después de otro.>
 N Hva betyr det å si <gracias> når man drikker mate? | At man ikke vil ha mer | At man vil ha mer | At det smaker vondt | At man vil betale for alle sammen || <Significa que no quieres más.>
 N Hva er misforståelsen for turistene? | De takker og får ikke mer | De flytter røret og ødelegger det | De tror det er kaffe | De drikker for fort || De sier <gracias> for å være høflige, men det betyr «nei takk, nok».
 F Hvilke regler finnes? | ikke flytt på røret ; ikke bruk for lang tid | ikke snakk ; ikke del med andre || <No se mueve la bombilla. No se tarda mucho.>
@@ -765,24 +766,24 @@ Amina está de intercambio en Sevilla y tiene un problema: el hambre. En Noruega
 
 El primer día, a la una, Amina ya está mirando la nevera. «¿Tienes hambre?», pregunta Lucía. «Es muy pronto para comer.» A las cinco de la tarde, cuando Amina piensa en la cena, Lucía dice: «¿Merendamos?». La merienda es una comida pequeña: un bocadillo, fruta o un poco de chocolate.
 
-Después de una semana, Amina entiende el sistema. No es que los españoles coman tarde. Es que comen todo el tiempo.
+Después de una semana, Amina entiende el sistema. Los españoles no comen tarde. Comen todo el tiempo.
 % de intercambio = på utveksling, comer = spise, spise lunsj, la nevera = kjøleskapet, pronto = tidlig, merendar = spise et mellommåltid
 N Hva er problemet til Amina? | Hun er sulten fordi de spiser sent | Hun liker ikke maten | Hun får ikke lov til å lage mat | Hun er allergisk || Hun er vant til å spise klokka elleve og fem.
 N Når spiser familien til Lucía middag om kvelden? | Klokka ti | Klokka fem | Klokka tre | Klokka åtte || <Cena a las diez.>
 N Hva er <la merienda>? | Et lite måltid om ettermiddagen | En lang lunsj | En frokost | En stor middag for hele familien || <Una comida pequeña: un bocadillo, fruta …>
-N Hva er konklusjonen til Amina? | At spanjoler spiser hele tida | At spanjoler spiser for lite | At hun vil hjem | At norsk mat er best || <Es que comen todo el tiempo.>
+N Hva er konklusjonen til Amina? | At spanjoler spiser hele tida | At spanjoler spiser for lite | At hun vil hjem | At norsk mat er best || <Comen todo el tiempo.> Hun overdriver litt.
 S A la una la familia de Lucía ya está comiendo. | Galt || Klokka ett sier Lucía at det er altfor tidlig.
 R Hvilke måltider kommer etter hverandre i Spania? | el desayuno / la comida / la merienda / la cena || Frokost, lunsj (ca. klokka to–tre), mellommåltid og middag.
 # Vivir a cuatro mil metros
-Hay ciudades altas, y después está El Alto, en Bolivia. Está a unos cuatro mil metros, al lado de La Paz. El aire tiene menos oxígeno, y los visitantes se cansan cuando suben una escalera. A muchos les duele la cabeza los primeros días. Los que viven allí no notan nada.
+Hay ciudades altas, y después está El Alto, en Bolivia. Está a más de cuatro mil metros, al lado de La Paz. El aire tiene menos oxígeno, y los visitantes se cansan cuando suben una escalera. A muchos les duele la cabeza los primeros días. Los que viven allí no notan nada.
 
-La Paz y El Alto tienen un transporte especial: el teleférico. En lugar de estar en un atasco, la gente vuela por encima de las casas en cabinas de colores. No es para turistas: lo usan los trabajadores y los estudiantes todos los días.
+La Paz y El Alto tienen un transporte especial: el teleférico. En lugar de estar en un atasco, la gente vuela por encima de las casas en cabinas de colores. No es solo para turistas: lo usan los trabajadores y los estudiantes todos los días.
 
-Desde arriba se ven los mercados, los campos de fútbol y, al fondo, el Illimani, una montaña con nieve todo el año. Es el viaje al instituto con mejores vistas del mundo.
+Desde arriba se ven los mercados, los campos de fútbol y, al fondo, el Illimani, una montaña con nieve todo el año. Quizás es el viaje al instituto con las mejores vistas del mundo.
 % el oxígeno = oksygen, notar = merke, el teleférico = taubanen, en lugar de = i stedet for, al fondo = i bakgrunnen, las vistas = utsikten
 N Hvorfor blir besøkende slitne i El Alto? | Det er mindre oksygen i lufta | Det er for varmt midt på dagen | Det er ingen heiser | De får ikke sove || <El aire tiene menos oxígeno.>
 N Hva er spesielt med transporten? | Folk tar taubane | Folk sykler overalt | Det går ingen busser | Alt er gratis || <Un transporte especial: el teleférico.>
-N Hvem bruker taubanen mest, ifølge teksten? | De som bor der, til jobb og skole | Turister som vil se utsikten over byen | Fjellklatrerne | Bare rike || <Lo usan los trabajadores y los estudiantes todos los días.>
+N Hvem bruker taubanen hver dag, ifølge teksten? | De som skal på jobb og skole | Turister som vil se utsikten over byen | Fjellklatrerne | Bare rike || <Lo usan los trabajadores y los estudiantes todos los días.>
 F Hva ser man ovenfra? | markeder ; fotballbaner ; et snødekt fjell | havet ; regnskogen || <Los mercados, los campos de fútbol y el Illimani.>
 S A las personas de El Alto les duele la cabeza todos los días. | Galt || Det gjelder besøkende. De som bor der, <no notan nada>.
 N Hva er Illimani? | Et fjell | En bydel | En taubane | Et marked || <Una montaña con nieve todo el año.>`);
@@ -807,12 +808,12 @@ Forklar en venn veien fra skolen til deg. | 16 | Du bruker minst tre av <sigue, 
 Skriv en samtale på restaurant mellom deg og kelneren, minst seks replikker. | 30 | Du er høflig: <quisiera, por favor> ; Du bestiller både mat og drikke ; Du ber om regningen til slutt | Camarero: Buenas tardes. ¿Qué va a tomar? / Yo: Quisiera una sopa, por favor. / Camarero: ¿Y para beber? / Yo: Agua sin gas. / Camarero: Muy bien. ¿Algo más? / Yo: No, gracias. La cuenta, por favor.
 Skriv til en utvekslingselev om planene for helga. | 24 | Du bruker <vamos a> + infinitiv minst to ganger ; Du sier når ting skjer ; Du stiller minst ett spørsmål | ¡Hola, Lucía! El sábado vamos a esquiar y por la noche vamos a ver una película. El domingo vamos a comer en casa de mi abuela. ¿Te gusta el salmón?
 Sammenlikn to ting: buss og sykkel, katt og hund, eller sommer og vinter. | 20 | Du bruker <más … que> eller <menos … que> ; Du bruker <tan … como> minst én gang ; Du sier hva du selv liker best | Los perros son más simpáticos que los gatos, pero los gatos son más tranquilos. Un gato no es tan caro como un perro. Yo prefiero los gatos.
-Hva gjør folk på bildet i hodet ditt? Beskriv en park med minst fire personer akkurat nå. | 24 | Du bruker <estar> + gerundio ; <Estar> passer til hvem det er ; Du har med minst fire personer | En el parque hay mucha gente. Una mujer está leyendo. Dos niños están jugando al fútbol. Un señor está durmiendo en un banco y una chica está corriendo.
+Se for deg en park med minst fire personer. Hva gjør de akkurat nå? | 24 | Du bruker <estar> + gerundio ; <Estar> passer til hvem det er ; Du har med minst fire personer | En el parque hay mucha gente. Una mujer está leyendo. Dos niños están jugando al fútbol. Un señor está durmiendo en un banco y una chica está corriendo.
 Skriv et brev til Lucía om en vanlig dag i Norge. | 40 | Du begynner med <Querida Lucía:> og avslutter med navnet ditt ; Du bruker minst tre klokkeslett ; Du forklarer én ting som er annerledes enn i Spania | Querida Lucía: / En Noruega las clases empiezan a las ocho y media. Comemos a las once, muy pronto. Después de clase tengo entrenamiento y a las cinco cenamos. En invierno ya es de noche a las cuatro. A las diez me acuesto. ¿Y tú? / Un abrazo, / Amina
 Skriv en etterlysning etter noe du har mistet: et dyr, en sekk eller en sokk. | 25 | Du beskriver farge og størrelse ; Du sier hvor den pleier å være ; Leseren skjønner hva som skal gjøres | SE BUSCA / Un calcetín verde con rayas blancas. Es viejo, pero lo quiero mucho. Está perdido desde el lunes. Normalmente está debajo de la cama. Si lo ves, llama a Hugo.
 Skriv om en person du kjenner godt: utseende, personlighet og hva hen gjør. | 35 | Du bruker <es> om hvordan personen er ; Adjektivene passer til personen ; Du har med noe personen gjør hver uke | Mi abuela se llama Carmen. Es baja y tiene el pelo blanco. Es muy graciosa y un poco cabezota. Los martes juega a las cartas con sus amigas y siempre gana. Cocina mejor que mi padre.
 Skriv en anmeldelse av en restaurant du finner på selv. | 35 | Du sier hva du synes om maten med <está> ; Du sier hvordan stedet er med <es> ; Du gir et råd til leseren | El restaurante Luna es pequeño y muy ruidoso. La sopa está fría, pero la tarta de limón está buenísima. Los camareros son simpáticos y lentos. Mi consejo: hay que ir sin prisa y pedir solo el postre.
-Skriv en dialog der noen ringer og avlyser en avtale. | 35 | Den som ringer, sier hvem det er ; Personen beklager og gir en grunn ; De blir enige om noe nytt | —¿Sí? / —Hola, Camila, soy Mateo. Lo siento, hoy no puedo ir. / —¿Por qué? ¿Estás enfermo? / —No, tengo que cuidar a mi hermana pequeña porque mis padres trabajan. ¿Quedamos mañana? / —Vale. ¿A las cinco en la plaza? / —Perfecto. ¡Hasta mañana!
+Skriv en dialog der noen ringer og avlyser en avtale. | 35 | Den som ringer, sier hvem det er ; Personen beklager og gir en grunn ; De blir enige om noe nytt | —¿Sí? / —Hola, Lucía, soy Pablo. Lo siento, hoy no puedo ir. / —¿Por qué? ¿Estás enfermo? / —No, tengo que cuidar a mi hermana pequeña porque mis padres trabajan. ¿Quedamos mañana? / —Vale. ¿A las cinco en la plaza? / —Perfecto. ¡Hasta mañana!
 Skriv om hva du skal gjøre til sommeren. Bruk minst fem ulike verb. | 35 | Alle planene har <ir a> + infinitiv ; Du bruker tidsord som <en julio, después> ; Du har med minst én grunn med <porque> | En julio voy a trabajar en una tienda porque quiero ahorrar dinero. Después voy a viajar a Bergen con mi primo. Vamos a nadar, aunque el agua está muy fría. En agosto no voy a hacer nada. Voy a dormir hasta las doce.
 Skriv reglene for rommet ditt eller klasserommet. Minst fem regler. | 22 | Du bruker <hay que> og <no se puede> ; Verbet etter står i infinitiv ; Minst én regel er morsom | No se puede entrar sin llamar. Hay que quitarse los zapatos. No se puede tocar la guitarra. Hay que cerrar la puerta. No se puede despertar al gato.
 Skriv en kort artikkel om et land der man snakker spansk. | 45 | Du sier hvor landet ligger med <está> ; Du har med hovedstad, natur og mat ; Du har sjekket faktaene et annet sted | Perú está en Sudamérica, al lado del océano Pacífico. La capital es Lima. En Perú hay playas, selva y montañas muy altas, los Andes. Mucha gente visita Machu Picchu, una ciudad antigua de los incas. El plato más famoso es el ceviche: pescado crudo con limón y cebolla.`).map(x => { const [q, min, s, eks] = del(x); if (!eks) throw new Error("Skriv: " + x); return { q, min: +min, s: s.split(" ; "), eks: eks.replace(/ \/ /g, "\n") }; });

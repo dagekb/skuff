@@ -22,13 +22,14 @@ const BYTT = [["el ordenador", "la computadora"], ["un ordenador", "una computad
 let FORMER = null; const formene = () => { if (FORMER) return FORMER; FORMER = {}; for (const v of Object.keys(FE().VERB)) for (const p of [0, 1, 3, 4]) { const f = FE().verb(v, p); (FORMER[f] = FORMER[f] || new Set()).add(p); } return FORMER; };
 const JEGDU = [["yo"], ["tú"], [], ["nosotros", "nosotras"], ["vosotros", "vosotras"]], VOS = v => v === "ser" ? "sos" : v === "ir" || v === "estar" || v === "dar" || v === "ver" ? null : v.slice(0, -2) + { a: "á", e: "é", i: "í" }[FE().uten(v).slice(-2, -1)] + "s";
 let TUVOS = null; const tuvos = w => { if (!TUVOS) { TUVOS = {}; for (const v of Object.keys(FE().VERB)) { const x = VOS(v); if (x) TUVOS[FE().verb(v, 1)] = x; } } return TUVOS[w]; };
+const ARTORD = /^(el|la|los|las|un|una|unos|unas|mis?|tus?|sus?|dos|tres)$/i;   // etter disse er ordet ikke et verb (las casas)
 // Med og uten personord, de to bitene i motsatt rekkefølge, og ordene de bruker i Latin-Amerika
 const utgaver = (s, alt = []) => {
   const ut = []; for (const x of [s, ...alt]) { const h = hel(x); ut.push(h); const m = /^([¿¡]?)(.+?)\s*~\s*(.+?)([.?!]*)$/.exec(x.replace(/\[([^|\]]+)[^\]]*\]/g, "$1")); if (m) ut.push(m[1] + stor(m[3]) + " " + liten(m[2]).replace(/,$/, "") + m[4]); }
   for (const x of [...ut]) { const u = x.replace(/^([¿¡]?)(Yo|Tú|Él|Ella|Nosotros|Nosotras|Vosotros|Vosotras|Ellos|Ellas) (?!y )/, "$1"); if (u !== x) ut.push(stor(u));
-    const o = u.replace(/[¿¡]/g, "").split(" "), i = o.findIndex((w, k) => k < 4 && formene()[w.toLowerCase().replace(/[^\p{L}]/gu, "")]); if (i >= 0 && !/ (yo|tú|nosotr|vosotr)/i.test(x)) for (const p of formene()[o[i].toLowerCase().replace(/[^\p{L}]/gu, "")]) for (const pr of JEGDU[p]) { const for0 = /^no, no$/i.test(o.slice(0, i).join(" ")) ? 1 : /^¿/.test(x) ? i : /^(no|me|te|nos|os)( (me|te|nos|os))?$/i.test(o.slice(0, i).join(" ")) || !i ? 0 : i, rein = o[i].replace(/[^\p{L}]/gu, ""), tegn = o[i].slice(rein.length); ut.push([...o.slice(0, for0), pr, ...o.slice(for0)].join(" "), [...o.slice(0, i), rein, pr + tegn, ...o.slice(i + 1)].join(" "), u.replace(/([.?!]*)$/, " " + pr + "$1")); } }
+    const o = u.replace(/[¿¡]/g, "").split(" "), i = o.findIndex((w, k) => k < 4 && !(k && ARTORD.test(o[k - 1])) && formene()[w.toLowerCase().replace(/[^\p{L}]/gu, "")]); if (i >= 0 && !/ (yo|tú|nosotr|vosotr)/i.test(x)) for (const p of formene()[o[i].toLowerCase().replace(/[^\p{L}]/gu, "")]) for (const pr of JEGDU[p]) { let for0 = i; while (for0 && /^(no|me|te|se|nos|os)$/i.test(o[for0 - 1])) for0--; const rein = o[i].replace(/[^\p{L}]/gu, ""), tegn = o[i].slice(rein.length); ut.push([...o.slice(0, for0), pr, ...o.slice(for0)].join(" "), [...o.slice(0, i), rein, pr + tegn, ...o.slice(i + 1)].join(" ")); if (o.length < 6 && !/,/.test(u)) ut.push(u.replace(/([.?!]*)$/, " " + pr + "$1")); } }
   for (const x of [...ut]) for (const [a, b] of BYTT) for (const [c, d] of [[a, b], [b, a]]) { const y = x.replace(new RegExp(`(^|[ ¿¡])${c}(?=[ ,.?!]|$)`, "gi"), (m, f) => f + d); if (y !== x) ut.push(y); }
-  for (const x of [...ut]) { const y = x.replace(/[\p{L}]+/gu, w => tuvos(w) || w).replace(/(^|[ ¿])tú(?=[ ?.]|$)/gi, "$1vos"); if (y !== x) ut.push(y); }
+  for (const x of [...ut]) { const y = x.split(" ").map((d, k, a) => k && ARTORD.test(a[k - 1]) ? d : d.replace(/\p{L}+/gu, w => tuvos(w) || w)).join(" ").replace(/(^|[ ¿])tú(?=[ ?.]|$)/gi, "$1vos"); if (y !== x) ut.push(y); }
   const sett = new Set(), nk1 = s => s.toLowerCase().replace(/[¿¡.?!,]/g, ""); return ut.filter(x => !sett.has(nk1(x)) && sett.add(nk1(x))).slice(0, 80);
 };
 
@@ -70,7 +71,7 @@ const FIGUR = {}, lesSp = linje => {
     case "W": return { type: "bygg", svar: D(x[0], " / "), ekstra: x[1] ? D(x[1], " / ") : [], ...(x[2] ? { ogsaa: D(x[2], " ; ") } : {}), skille: " ", ...ES, ...mer };
     case "M": return { type: "merk", tekst: x[0], ...ES, ...mer };
     case "m": return { type: "merk", biter: D(x[0], " / "), svar: x[1].split(",").map(Number), ...mer };
-    case "D": return { type: "tekst", ...ES, ...mer, sp: "Hør, og skriv det du hører.", lyd: w(D(x[0], " / ")[0]), lydtekst: `Skriv på spansk: «${sp}»`, svar: D(x[0], " / ") };
+    case "D": return { type: "tekst", ...ES, ...mer, sp: "Hør, og skriv det du hører.", lyd: w(D(x[0], " / ")[0]), lydtekst: `Skriv denne setningen på spansk: «${sp}» Ordene er, i alfabetisk rekkefølge: ${w(D(x[0], " / ")[0].replace(/[¿?¡!.,]/g, "").toLowerCase().split(/\s+/).sort((a, b) => a.localeCompare(b, "es")).join(", "))}`, svar: D(x[0], " / ") };
     case "L": case "l": return { type: "valg", ...mer, sp: x[0], lyd: w(sp), lydtekst: w(sp), svar: x[1], feil: x.slice(2), ...(k === "l" ? ES : {}) };
     case "O": return { type: "valg", ...ES, ...mer, sp: "Hør ordet. Hvordan skrives det?", lyd: w(x[0]), lydtekst: `Det høres omtrent ut som «${sp}».`, svar: x[0], feil: x.slice(1) };
   } throw new Error("Ukjent kode: " + linje); };
@@ -149,7 +150,7 @@ const HILSESP = sp(`1N Du møter en venn på gata midt på dagen. Hva passer? | 
 1N Noen gir deg en gave. Hva sier du? | <¡Gracias!> | <¡Adiós!> | <De nada.> || <Gracias> betyr takk. <De nada> er det den andre svarer.
 1N Hvordan høres bokstaven h i <hola> ut? | Den er stum, så ordet begynner på o | Som h i norsk «hei» | Som en k || H er alltid stum på spansk: <hola> uttales «ola».
 12N Hva er spesielt med spørsmål og utrop på spansk? | De har et tegn opp ned foran også: <¿Qué tal?> <¡Hola!> | De skrives med bare store bokstaver | De har to spørsmålstegn etter hverandre til slutt || Tegnet foran varsler at nå kommer det et spørsmål eller et utrop.
-12N Klokka er åtte om morgenen. Hvordan hilser du på læreren? | <Buenos días.> | <Buenas noches.> | <Hasta mañana.> || <Buenos días> brukes fram til lunsj, som er rundt klokka to i Spania.
+12N Klokka er åtte om morgenen. Hvordan hilser du på læreren? | <Buenos días.> | <Buenas noches.> | <Hasta mañana.> || <Buenos días> brukes fram til lunsj, som er rundt klokka to i Spania. I mye av Latin-Amerika skifter man klokka tolv.
 12N Klokka er fem på ettermiddagen. Hva sier du når du går inn i en butikk? | <Buenas tardes.> | <Buenos días.> | <De nada.> || Fra lunsj til det blir mørkt sier man <buenas tardes>.
 23N Klokka er ti om kvelden. Hva betyr <buenas noches> når du *kommer* til noen? | God kveld | God natt | Ha det bra || <Buenas noches> brukes både som god kveld og god natt.
 2P Hva hører sammen? | hola = hei / adiós = ha det / gracias = takk / por favor = vær så snill || De fire ordene kommer du langt med.
@@ -157,11 +158,11 @@ const HILSESP = sp(`1N Du møter en venn på gata midt på dagen. Hva passer? | 
 23C Sorter: sier du det når du kommer eller når du går? | Når du kommer: hola ; buenos días ; ¿qué tal? / Når du går: adiós ; hasta luego ; hasta mañana || <Hasta> betyr «til»: <hasta mañana> er «til i morgen».
 34C Sorter etter hva du vil si. | Hilse: hola ; buenas tardes / Være høflig: gracias ; por favor ; perdón / Ta farvel: chao ; hasta luego ; adiós || <Chao> (fra italiensk) brukes over hele den spansktalende verden, mest i Latin-Amerika.
 34R Sett samtalen i rekkefølge. | Hola, ¿qué tal? / Muy bien, gracias. ¿Y tú? / Yo, regular. Hasta luego. / Adiós, hasta mañana. || Først hilser man, så svarer man og spør tilbake, og til slutt tar man farvel.
-3T Noen sier <gracias> til deg. Skriv et høflig svar på spansk (to ord). | de nada / no hay de qué || <De nada> betyr ordrett «for ingenting».
-34T Hvordan spør du «Hvordan går det?» på spansk? | ¿Qué tal? / ¿Cómo estás? / ¿Cómo te va? / ¿Cómo está? / ¿Qué tal estás? / ¿Cómo va? || <¿Qué tal?> og <¿Cómo estás?> betyr det samme. <¿Qué tal?> er kortest.
+3T Noen sier <gracias> til deg. Skriv et høflig svar på spansk. | de nada / no hay de qué / por nada / no es nada / con gusto / con mucho gusto / a ti / a usted / gracias a ti || <De nada> betyr ordrett «for ingenting».
+34T Hvordan spør du «Hvordan går det?» på spansk? | ¿Qué tal? / ¿Cómo estás? / ¿Cómo te va? / ¿Cómo está? / ¿Cómo está usted? / ¿Qué tal estás? / ¿Cómo va? / ¿Cómo vas? / ¿Cómo andas? / ¿Qué tal todo? / ¿Qué tal te va? / Hola, ¿qué tal? || <¿Qué tal?> og <¿Cómo estás?> betyr det samme. <¿Qué tal?> er kortest.
 45T Klokka er ti om formiddagen, og du møter naboen, fru Romero. Skriv en høflig hilsen på spansk. | buenos días, señora Romero / buenos días / buenos días, señora / hola, buenos días || Om formiddagen er det <buenos días>. <Señora> gjør det ekstra høflig.
 45T Du skal legge deg. Hva sier du til familien? Skriv på spansk. | buenas noches / hasta mañana / buenas noches a todos / buenas noches, hasta mañana / buenas noches, familia || <Buenas noches> brukes når man legger seg.
-45T Svar på spansk: <¿Qué tal?> Du har det veldig bra, og du sier takk. | muy bien, gracias / estoy muy bien, gracias / genial, gracias / fenomenal, gracias / yo muy bien, gracias / bien, muy bien, gracias / muy bien, muchas gracias || <Muy bien, gracias.> Vil du holde samtalen i gang, legger du til <¿Y tú?>
+45T Svar på spansk: <¿Qué tal?> Du har det veldig bra, og du sier takk. | muy bien, gracias / estoy muy bien, gracias / genial, gracias / fenomenal, gracias / yo muy bien, gracias / bien, muy bien, gracias / muy bien, muchas gracias / muy bien, gracias, ¿y tú? / muy bien, gracias, ¿y usted? / estoy muy bien, muchas gracias / estoy muy bien, gracias, ¿y tú? / estupendo, gracias / excelente, gracias / gracias, muy bien || <Muy bien, gracias.> Vil du holde samtalen i gang, legger du til <¿Y tú?>
 45G Fyll ut samtalen. | – ¡[Hola], Mateo! ¿Qué [tal]?¶– Muy [bien], gracias. ¿Y [tú]? | ;;;vos || <¡Hola, Mateo! ¿Qué tal?> <Muy bien, gracias. ¿Y tú?> || Du skal bruke hei, «tal», bra og du.
 45G Fyll ut det som mangler. | Buenos [días], señora. Un café, por [favor]. Muchas [gracias]. || God morgen, frue. En kaffe, vær så snill. Tusen takk. || Om morgenen, og høflig.
 5N Du skal si «hyggelig å møte deg». Når sier man <encantada> i stedet for <encantado>? | Når den som snakker, er jente eller kvinne | Når man snakker til en jente eller kvinne | Når man snakker til flere samtidig | Når man møter noen om kvelden || Ordet retter seg etter den som *snakker*. Amina sier <encantada>, og Jonas sier <encantado>. <Mucho gusto> passer for alle.
@@ -190,11 +191,11 @@ Lucía: Hola, Jonas. Soy Lucía. = Hei, Jonas. Jeg er Lucía.
 Jonas: …
 Lucía: Igualmente. = I like måte.
 = Encantado, Lucía. | De nada, Lucía. | Buenas noches, Lucía. || (Hyggelig å møte deg, Lucía.) <Igualmente> betyr «i like måte».
-@2345! Thiago ringer til Camila.
-Camila: ¿Sí? = Ja?
-Thiago: Hola, Camila. Soy Thiago. = Hei, Camila. Det er Thiago.
-Camila: ¡Hola, Thiago! ¿Cómo estás? = Hei, Thiago! Hvordan har du det?
-Thiago: …
+@2345! Jonas ringer til Lucía i Sevilla.
+Lucía: ¿Sí? = Ja?
+Jonas: Hola, Lucía. Soy Jonas. = Hei, Lucía. Det er Jonas.
+Lucía: ¡Hola, Jonas! ¿Cómo estás? = Hei, Jonas! Hvordan har du det?
+Jonas: …
 = Regular. ¿Y tú? | Hasta luego. ¿Y tú? | De nada. ¿Y tú? || (Sånn passe. Og du?) <¿Cómo estás?> betyr det samme som <¿Qué tal?>
 @345 Amina går inn på en kafé i Sevilla klokka fem.
 Camarero: …
@@ -213,8 +214,8 @@ Mateo: Adiós, señora Romero. = Ha det, fru Romero.
 ferd({ id: "es8-hilse", kap: "Første møte", navn: "¡Hola! Hilse og være høflig", ikon: "¡H!", om: "De første ordene: hei, ha det, takk og hvordan går det?",
   forklar: () => [
     { t: "Det første ordet er <¡Hola!> Det betyr hei. Bokstaven **h er stum**, så du sier «ola». Legg merke til utropstegnet opp ned foran: spansk har tegn både foran og bak.", f: samt("Lucía: ¡Hola! = Hei!\nMateo: ¡Hola, Lucía! = Hei, Lucía!") },
-    { t: "Hilsenen følger klokka. **God morgen** varer til lunsj, og lunsjen er rundt klokka to i Spania.", f: tab([["Når?", "Spansk", "Norsk"], ["til lunsj", "<Buenos días>", "god morgen, god dag"], ["fra lunsj til det blir mørkt", "<Buenas tardes>", "god ettermiddag"], ["kveld og natt", "<Buenas noches>", "god kveld, god natt"]]) },
-    { t: "Så spør du hvordan det går. <¿Qué tal?> passer til alle du kjenner. Svar med ett ord, og spør tilbake med <¿Y tú?> (og du?).", f: samt("Camila: ¿Qué tal? = Hvordan går det?\nThiago: Muy bien, gracias. ¿Y tú? = Veldig bra, takk. Og du?\nCamila: Regular. = Sånn passe.") },
+    { t: "Hilsenen følger klokka. **God morgen** varer til lunsj, og lunsjen er rundt klokka to i Spania. I mye av Latin-Amerika går skillet klokka tolv.", f: tab([["Når?", "Spansk", "Norsk"], ["til lunsj", "<Buenos días>", "god morgen, god dag"], ["fra lunsj til det blir mørkt", "<Buenas tardes>", "god ettermiddag"], ["kveld og natt", "<Buenas noches>", "god kveld, god natt"]]) },
+    { t: "Så spør du hvordan det går. <¿Qué tal?> passer til alle du kjenner. Svar med ett ord, og spør tilbake med <¿Y tú?> (og du?).", f: samt("Camila: ¿Qué tal? = Hvordan går det?\nMateo: Muy bien, gracias. ¿Y tú? = Veldig bra, takk. Og du?\nCamila: Regular. = Sånn passe.") },
     { t: "Fem høflige ord redder de fleste situasjoner.", f: bokser([["<por favor>", "vær så snill", "bla"], ["<gracias>", "takk", "gronn"], ["<de nada>", "bare hyggelig (svaret på takk)", "gronn"], ["<perdón>", "unnskyld", "oransje"], ["<sí> / <no>", "ja / nei", "lilla"]]) },
     { t: "Når du går, sier du <adiós> (ha det) eller <hasta luego> (vi ses). <Hasta mañana> betyr «til i morgen».", f: samt("Jonas: Adiós, Amina. = Ha det, Amina.\nAmina: ¡Hasta mañana! = Vi ses i morgen!") }
   ], oppgave: grader([[glo(HILSE), glo(HILSE), av(HILSESP), DI.svar(HILSEDI)], [glo(HILSE), glo(HILSE), av(HILSESP), DI.svar(HILSEDI)], [glo(HILSE), glo(HILSE), av(HILSESP), DI.svar(HILSEDI), DI.rekke(HILSEDI)], [glo(HILSE), glo(HILSE), av(HILSESP), DI.svar(HILSEDI)], [glo(HILSE), glo(HILSE), av(HILSESP), av(HILSESP), DI.rekke(HILSEDI)]]), rask: raskG(HILSE) });
@@ -258,35 +259,35 @@ const TR = {
 };
 const LYDSP = sp(`1N Hvordan uttales h i <hotel>? | Den er stum | Som norsk h | Som sj | Som g || H er alltid stum på spansk.
 1N Hvordan uttales ñ i <España>? | Som nj | Som n | Som m | Som ng || <España> høres ut som «espanja». Det er samme lyd som nj i «linje».
-1N Hvordan uttales ll i <paella>? | Som norsk j | Som to l-er | Som en lang l | Som k || Dobbel l er omtrent som j: «pa-e-ja».
-1N Hvordan uttales j i <Jorge>? | Bak i halsen, som i tysk «ach» | Som norsk j i «jakke» | Som engelsk j i «jump» | Den er stum || J på spansk er en raspete h-lyd.
+1N Hvordan uttales ll i <paella>? | Som norsk j | Som to l-er | Som en lang l | Som k || Dobbel l er omtrent som j: «pa-e-ja». Bokstaven y har samme lyd: <yo> (jeg).
+1N Hvordan uttales j i <Jorge>? | Som ch i tysk «ach» | Som norsk j i «jakke» | Som engelsk j i «jump» | Den er helt stum her || J på spansk er en raspete lyd bak i halsen. I Karibia, Colombia og Mellom-Amerika er den mykere, nesten som norsk h.
 12N Hvordan uttales vokalen u i <uno> (en)? | Som norsk o i «sol» | Som norsk u i «hus» | Som norsk y | Som norsk å || Spansk u er alltid som o i «sol», aldri som norsk u.
-12N Hvordan uttales o i <no>? | Omtrent som norsk å i «gått» | Som norsk o i «sol» | Som norsk u | Som norsk ø || Spansk o er kort og rund, omtrent som å i «gått».
-12N Hvor mange vokallyder har spansk? | Fem: a, e, i, o, u | Ni, som på norsk | Tolv, som på engelsk | Tre: a, i, u || Bare fem, og de uttales likt hver gang. Det gjør spansk lettere å lese høyt enn engelsk.
+12N Hvordan uttales o i <no>? | Som norsk å i «gått» | Som norsk o i «sol» | Som norsk u i «hus» | Som norsk ø i «søt» || Spansk o er kort og rund, omtrent som å i «gått».
+12N Hvor mange vokallyder har spansk? | Fem: a, e, i, o, u | Ni, som på norsk | Sju: a, e, i, o, u, y, å | Tre: a, i, u || Bare fem, og de uttales likt hver gang. Det gjør spansk lettere å lese høyt enn engelsk.
 12N Hvordan uttales v i <vino> (vin)? | Som b | Som norsk v | Som f | Som engelsk w || B og v uttales likt på spansk. <Vino> høres ut som «bino».
 12P Hvordan uttales bokstaven? | ñ = nj / ll = j / qu = k / h = stum || <Qu> er alltid k, og u-en høres ikke: <¿qué?> er «ke».
 23P Hvordan høres ordet omtrent ut? | queso (ost) = keso / hijo (sønn) = icho / niño (gutt) = ninjo / calle (gate) = kaje || Her er ch den raspete lyden i tysk «ach».
 23N <Zumo> (juice) uttales ulikt i Spania og Latin-Amerika. Hvordan er z i det meste av Spania? | Som th i engelsk «think» | Som s i norsk «sol» | Som ts i «pizza» | Som stemt z i engelsk «zoo» || I det meste av Spania er z, og c foran e og i, lik th i «think». I Latin-Amerika og deler av Sør-Spania sier de s.
 23N Hvordan uttales c i <cine> (kino) i Mexico? | Som s | Som k | Som th i «think» | Som sj || Foran e og i er c en s-lyd i Latin-Amerika. I det meste av Spania er den som th i «think».
 23N Hvordan uttales c i <casa> (hus)? | Som k | Som s | Som th i «think» | Som g || Foran a, o og u er c alltid k.
-23N Hvordan uttales g i <gente> (folk)? | Som spansk j, bak i halsen | Som g i norsk «gate» | Som norsk j i «jente» | Som sj i «sjel» || Foran e og i er g lik spansk j. Foran a, o og u er den som norsk g: <gato>.
+23N Hvordan uttales g i <gente> (folk)? | Som spansk j i <hijo> | Som g i norsk «gate» | Som norsk j i «jente» | Som sj i «sjel» || Foran e og i er g lik spansk j. Foran a, o og u er den som norsk g: <gato>.
 23C Hvilken lyd har bokstaven c? | Som k: casa ; coche ; cuna / Som s eller th: cine ; cena ; cinco || Foran a, o, u er c som k. Foran e og i er den som s (Latin-Amerika) eller th (det meste av Spania).
 23C Hvilken lyd har bokstaven g? | Som norsk g: gato ; amigo ; guitarra / Som spansk j: gente ; Argentina ; página || I <guitarra> er u-en stum. Den står der bare for at g skal være hard.
 34C Sorter etter r-lyden. | Kort r (ett slag): pero ; caro ; tres / Rullende r: perro ; rojo ; guitarra || Rullende r har du i <rr>, og når r er først i ordet.
-34N Hva er forskjellen på <pero> og <perro>? | <Pero> betyr «men», og <perro> betyr «hund» | De betyr det samme, men <perro> brukes i Spania | <Pero> er entall, og <perro> er flertall || R-en skiller ordene. <Perro> har den rullende r-en.
-2345O gato | gato | jato | cato | gatto || <Gato> (katt) har g foran a, og da er lyden som norsk g.
-2345O ninjo | niño | nino | ninjo | nigno || <Niño> (gutt) skrives med ñ.
-2345O jamar | llamar | jamar | yamar | lamar || <Llamar> (ringe, kalle) skrives med ll. Lyden er som norsk j.
-2345O keso | queso | keso | ceso | cueso || <Queso> (ost). K-lyden foran e og i skrives qu.
-2345O ola | hola | ola | jola | holla || <Hola> (hei) har stum h. <Ola> uten h finnes også: det betyr «bølge».
-345O binte | veinte | beinte | vente | viente || <Veinte> (tjue) uttales med b-lyd og «ei» som i «bejnte».
-345O rojo, med raspete lyd i midten | rojo | roho | roco | royo || <Rojo> (rød) har spansk j i midten.
-345O gitarra | guitarra | gitarra | quitarra | guitara || <Guitarra> har stum u og rullende r.
-345O pa-e-ja | paella | paeya | paela | pajella || <Paella> skrives med ll.
+34N Hva er forskjellen på <pero> og <perro>? | <Pero> betyr «men», og <perro> betyr «hund» | De betyr det samme, men <perro> brukes i Spania | <Pero> er én hund, og <perro> er flere hunder || R-en skiller ordene. <Perro> har den rullende r-en.
+2345O gato (katt) | gato | jato | cato | gatto || <Gato> (katt) har g foran a, og da er lyden som norsk g.
+2345O ninjo (gutt) | niño | nino | ninjo | nigno || <Niño> (gutt) skrives med ñ.
+2345O jamar (ringe, kalle) | llamar | jamar | yamar | lamar || <Llamar> skrives med ll, som i <me llamo>. Y har samme lyd, men <yamar> finnes ikke.
+2345O keso (ost) | queso | keso | ceso | cueso || <Queso> (ost). K-lyden foran e og i skrives qu.
+2345O ola (hei) | hola | ola | jola | holla || <Hola> (hei) har stum h. <Ola> uten h finnes også: det betyr «bølge».
+345O be-inte (tjue) | veinte | beinte | vente | viente || <Veinte> skrives med v, men uttales med b-lyd. E og i høres begge to, i samme stavelse.
+345O rojo, med raspete lyd i midten (rød) | rojo | roho | roco | royo || <Rojo> (rød) har spansk j i midten.
+345O gitarra (gitar) | guitarra | gitarra | quitarra | guitara || <Guitarra> har stum u og rullende r.
+345O pa-e-ja (en risrett) | paella | paeya | paela | pajella || <Paella> skrives med ll.
 4N I hvilket ord er u-en *ikke* stum? | <agua> (vann) | <guitarra> (gitar) | <queso> (ost) | <quince> (femten) || U er stum i que, qui, gue og gui. I <agua> hører du den.
 4N Hvilket ord har samme j-lyd som <hijo>? | <general> (generell) | <gusto> (glede) | <guerra> (krig) | <gracias> (takk) || G foran e og i er lik spansk j. I <guerra> er g hard, fordi det står en stum u etter.
-45N Noen i Madrid sier <gracias> og noen i Bogotá sier <gracias>. Hva er forskjellen? | I Madrid er c-en som th i «think», og i Bogotá som s | I Madrid er g-en stum, og i Bogotá er den hard | I Madrid er trykket sist, og i Bogotá er det først || Begge er helt riktige. Velg den ene måten, og hold deg til den.
-45N Hvorfor må <perdón> ha aksent? | Ordet slutter på n, og uten aksent ville trykket vært på <per> | Alle ord som slutter på n, skal ha aksent | Aksenten gjør o-en lang, som i norsk || Uten aksent har ord på vokal, n eller s trykket på nest siste stavelse.
+45N Noen i Madrid sier <gracias> og noen i Bogotá sier <gracias>. Hva er forskjellen? | I Madrid er c-en som th i «think», og i Bogotá som s | I Madrid er g-en helt stum, og i Bogotá er den hard | I Madrid er trykket på siste stavelse, og i Bogotá på første || Begge er helt riktige. Velg den ene måten, og hold deg til den.
+45N Hvorfor må <perdón> ha aksent? | Uten aksent ville trykket vært på <per> | Alle ord som slutter på n, skal ha aksent | Aksenten gjør o-en lang, som i norsk || Ordet slutter på n. Uten aksent har ord på vokal, n eller s trykket på nest siste stavelse.
 45N Hvordan ville ordet <cafe> blitt uttalt uten aksent? | Med trykket på <ca> | Med trykket på <fe> | Likt på begge stavelsene || Ordet slutter på vokal. Uten aksent faller trykket på nest siste, altså <ca>.
 45F Hvilke ord har rullende r? | rosa ; perro ; Roma | caro ; pero ; tres || R er rullende først i ordet og når den er dobbel.
 45F Hvilke ord uttales med spansk j-lyd? | jamón ; gente ; hijo | gato ; guitarra ; agua || J er alltid slik, og g er det foran e og i.
@@ -297,8 +298,9 @@ const LYDSP = sp(`1N Hvordan uttales h i <hotel>? | Den er stum | Som norsk h | 
 ferd({ id: "es8-lyder", kap: "Første møte", navn: "Slik høres spansk ut", ikon: "ñ ll", om: "Stum h, raspete j, ñ, ll og hvor trykket skal ligge.",
   forklar: () => [
     { t: "Gode nyheter: spansk uttales nesten alltid slik det skrives. Det er bare **fem vokallyder**, og de er like hver gang.", f: tab([["Bokstav", "Som i norsk", "Eksempel"], ["a", "a i «katt»", "<casa> (hus)"], ["e", "e i «hest»", "<tres> (tre)"], ["i", "i i «sitt»", "<sí> (ja)"], ["o", "å i «gått»", "<no> (nei)"], ["u", "o i «sol»", "<uno> (en)"]]) },
-    { t: "Noen konsonanter må du lære på nytt. Trykk på ordene for å høre dem.", f: tab([["Skrives", "Høres ut som", "Eksempel"], ["h", "ingenting, den er stum", "<hola> (hei)"], ["ñ", "nj", "<niño> (gutt)"], ["ll", "j", "<calle> (gate)"], ["j", "ch i tysk «ach»", "<rojo> (rød)"], ["qu", "k", "<queso> (ost)"], ["v", "b", "<vino> (vin)"]]) },
-    { t: "**C** og **g** skifter lyd etter hvilken vokal som kommer etter. C foran e og i, og z, uttales på to måter: som th i «think» i det meste av Spania, og som s i Latin-Amerika og deler av Sør-Spania. Begge er riktige.", f: tab([["", "foran a, o, u", "foran e, i"], ["c", "k: <casa>", "s eller th: <cine>"], ["g", "g: <gato>", "spansk j: <gente>"]]) },
+    { t: "Noen konsonanter må du lære på nytt. Trykk på ordene for å høre dem.", f: tab([["Skrives", "Høres ut som", "Eksempel"], ["h", "ingenting, den er stum", "<hola> (hei)"], ["ñ", "nj", "<niño> (gutt)"], ["ll og y", "j", "<calle> (gate), <yo> (jeg)"], ["j", "ch i tysk «ach»", "<rojo> (rød)"], ["ch", "tsj, som i «cheese»", "<noche> (natt)"], ["qu", "k, u-en er stum", "<queso> (ost)"], ["v", "b", "<vino> (vin)"]]) },
+    { t: "Noen lyder varierer. I Buenos Aires og Uruguay høres ll og y ut som sj: «kasje» for <calle>. I Karibia, Colombia og Mellom-Amerika er j mykere, nesten som norsk h. Alt er riktig spansk.", f: tab([["", "Mange steder", "Noen steder"], ["<calle> (gate)", "«kaje»", "«kasje»"], ["<rojo> (rød)", "raspete j", "myk h"]]) },
+    { t: "**C** og **g** skifter lyd etter hvilken vokal som kommer etter. C foran e og i, og z, uttales på to måter: som th i «think» i det meste av Spania, og som s i Latin-Amerika og deler av Sør-Spania. Begge er riktige. I **gue** og **gui** er u-en stum: den viser bare at g er hard.", f: tab([["", "foran a, o, u", "foran e, i"], ["c", "k: <casa>", "s eller th: <cine>"], ["g", "g: <gato>", "spansk j: <gente>"], ["gu", "", "g: <guitarra>"]]) },
     { t: "En enkel r er ett lite slag med tungen. **Rr**, og r først i ordet, skal rulle. Det skiller ord fra hverandre.", f: linjer([[["pero", "bla", "men"], ["perro", "oransje", "hund"]], [["caro", "bla", "dyr (om pris)"], ["carro", "oransje", "bil i Latin-Amerika"]]]) },
     { t: "Trykket følger tre regler. Aksenttegnet vinner alltid.", f: bokser([["1. Aksent: trykket er der", "<café, música, adiós>", "oransje"], ["2. Slutter på vokal, n eller s: nest siste stavelse", "<casa, amigo, tardes>", "bla"], ["3. Slutter på en annen konsonant: siste stavelse", "<señor, hotel, Madrid>", "gronn"]]) }
   ], oppgave: grader([[av(LYDSP), av(LYDSP), TR.valg], [av(LYDSP), av(LYDSP), TR.valg], [av(LYDSP), av(LYDSP), TR.valg, TR.sorter], [av(LYDSP), av(LYDSP), TR.valg, TR.sorter], [av(LYDSP), av(LYDSP), TR.sorter, TR.valg]]) });
@@ -339,10 +341,10 @@ const ABCSP = sp(`12N Hvor mange bokstaver har det spanske alfabetet? | 27 | 29 
 ferd({ id: "es8-alfabet", kap: "Første møte", navn: "Alfabetet og aksentene", ikon: "ABC", om: "Stave navnet ditt, og vite når é er noe annet enn e.",
   forklar: () => [
     { t: "Det spanske alfabetet har **27 bokstaver**: de samme som det engelske, og **ñ** rett etter n. Æ, ø og å finnes ikke.", f: tab([["", "Navn", "", "Navn", "", "Navn"], ...Array.from({ length: 9 }, (_, i) => [0, 9, 18].flatMap(k => [`**${ABC[i + k][0]}**`, `<${ABC[i + k][1]}>`]))]) },
-    { t: "Noen navn er ulike rundt om i verden. V heter <uve> i Spania, men ofte <ve corta> i Latin-Amerika. W og y har også flere navn. Alle er riktige." },
+    { t: "Noen navn er ulike rundt om i verden. V heter <uve> i Spania, men ofte <ve corta> i Latin-Amerika. W og y har også flere navn. Alle er riktige.", f: tab([["", "Navn i boka", "Hører du også"], ["v", "<uve>", "<ve, ve corta>"], ["w", "<uve doble>", "<doble ve, doble u>"], ["y", "<ye>", "<i griega>"]]) },
     { t: "Skal du oppgi navnet ditt, trenger du to setninger.", f: samt("Recepcionista: ¿Cómo se escribe? = Hvordan skrives det?\nJonas: Jota, o, ene, a, ese. = J, o, n, a, s.") },
     { t: "Bare vokalene kan få **aksent**: á, é, í, ó, ú. Aksenten forteller hvor trykket er. Når du staver, sier du <con acento> (med aksent).", f: linjer([[["Lucía", "bla", "ele, u, ce, i con acento, a"]]]) },
-    { t: "I noen små ord skiller aksenten to betydninger.", f: tab([["Med", "Uten"], ["<tú> = du", "<tu> = din"], ["<sí> = ja", "<si> = hvis"], ["<él> = han", "<el> = den/det (artikkel)"]]) }
+    { t: "I noen små ord skiller aksenten to betydninger.", f: tab([["Med", "Uten"], ["<tú> = du", "<tu> = din"], ["<sí> = ja", "<si> = hvis"], ["<él> = han", "<el> = bestemt form, <el gato> (katten)"]]) }
   ], oppgave: grader([[AB.navn, AB.hor, AB.par(4), av(ABCSP)], [AB.navn, AB.hor, AB.par(5), AB.velgNavn, av(ABCSP)], [AB.velgNavn, AB.rekke, AB.par(6), av(ABCSP), AB.skrivNavn], [AB.skrivNavn, AB.rekke, av(ABCSP), AB.velgNavn], [AB.skrivNavn, AB.skrivNavn, av(ABCSP)]]) });
 
 /* ---------- Navn, land og alder ---------- */
@@ -365,7 +367,7 @@ Soy de Noruega, pero [vivo|soy|tengo] en España. | Jeg er fra Norge, men jeg bo
 Mi profesora [es|tiene|vive] de Colombia. | Læreren min er fra Colombia. | ser | (ser)
 Amina tiene trece [años|anos|año] y vive en Oslo. | Amina er 13 år og bor i Oslo. | ano || = Amina tiene 13 años y vive en Oslo.`, {
   lla: "<Me llamo> er ordrett «jeg kaller meg». <Me llamo, te llamas, se llama>: jeg heter, du heter, han eller hun heter.", ser: "<Soy de, eres de, es de>: jeg er fra, du er fra, han eller hun er fra.",
-  viv: "<Vivo, vives, vive>: jeg bor, du bor, han eller hun bor.", ten: "På spansk *har* man år: <tengo, tienes, tiene>. «Jeg er 13 år» blir ordrett «jeg har 13 år».", prep: "<De> er «fra», og <en> er «i».", ano: "<Años> med ñ og s betyr «år» i flertall. <Ano> uten ñ er et helt annet ord, nemlig rumpehull. Tilden betaler seg." });
+  viv: "<Vivo, vives, vive>: jeg bor, du bor, han eller hun bor.", ten: "På spansk *har* man år: <tengo, tienes, tiene>. «Jeg er 13 år» blir ordrett «jeg har 13 år».", prep: "<De> er «fra», og <en> er «i».", ano: "<Años> med ñ og s betyr «år» i flertall. <Ano> uten ñ er et helt annet ord, nemlig rumpehull. Derfor er tegnet over n viktig." });
 NAVN.forEach(x => { if (!x.regel) throw new Error("Regel: " + x.s); });
 const NAVNSP = sp(`12P Hvilket svar hører til spørsmålet? | ¿Cómo te llamas? = <Me llamo Ana.> / ¿De dónde eres? = <Soy de Chile.> / ¿Dónde vives? = <Vivo en Santiago.> / ¿Cuántos años tienes? = <Tengo catorce años.> || <Cómo> er hvordan, <dónde> er hvor, og <cuántos> er hvor mange.
 12N Hva betyr <Me llamo Lucía>? | Jeg heter Lucía | Ring meg, Lucía | Hun heter Lucía | Hei, Lucía || Ordrett: «jeg kaller meg Lucía».
@@ -395,10 +397,10 @@ Camila: …
 Lucía: ¿Cuántos años tienes? = Hvor gammel er du?
 Elena: …
 = Tengo trece años. | Soy trece años. | Me llamo Elena. || (Jeg er 13 år.) Alder går alltid med <tener> (ha).
-@234! Thiago og Jonas blir kjent.
-Thiago: Hola, soy Thiago, de Buenos Aires. = Hei, jeg er Thiago, fra Buenos Aires.
+@234! Mateo og Jonas blir kjent.
+Mateo: Hola, soy Mateo, de México. = Hei, jeg er Mateo, fra Mexico.
 Jonas: ¡Hola! Yo soy Jonas. = Hei! Jeg er Jonas.
-Thiago: …
+Mateo: …
 Jonas: Vivo en Oslo, en Noruega. = Jeg bor i Oslo, i Norge.
 = ¿Dónde vives, Jonas? | ¿Cómo te llamas? | ¿Cuántos años tienes? || (Hvor bor du, Jonas?) Svaret handler om stedet han bor.
 @345! Lucía spør om en gutt på et bilde.
@@ -426,11 +428,11 @@ ferd({ id: "es8-navn", kap: "Første møte", navn: "Hvem er du?", ikon: "¿?", o
 
 /* ---------- Si det høyt ---------- */
 const SNAKK = snakk(`1 Hør, og si det høyt. | ¡Hola! | Hei! | H-en er stum: «ola» ; Trykket er på «o»
-1 Hør, og si det høyt. | Buenos días. | God morgen. | B-en er myk, og o-en er kort ; Trykket er på «í» i «días»
+1 Hør, og si det høyt. | Buenos días. | God morgen. | «Bue» er én stavelse, og u-en er som o i «sol» ; Trykket er på «í» i «días»
 1 Hør, og si det høyt. | Gracias. | Takk. | Trykket er på «gra» ; C-en er som s eller som th i «think»
-1 Hør, og si det høyt. | ¿Qué tal? | Hvordan går det? | «Qué» høres ut som «ke» ; Stemmen går litt opp til slutt
+1 Hør, og si det høyt. | ¿Qué tal? | Hvordan går det? | «Qué» høres ut som «ke», uten u ; «Tal» får trykk
 1 Hør, og si det høyt. | Adiós. | Ha det. | Trykket er sist, på «diós»
-1 Hør, og si det høyt. | Muy bien, gracias. | Veldig bra, takk. | «Muy» er én stavelse, omtrent «moj» ; Setningen flyter uten lange pauser
+1 Hør, og si det høyt. | Muy bien, gracias. | Veldig bra, takk. | «Muy» er én stavelse, med u som o i «sol» ; Setningen flyter uten lange pauser
 1 Hør, og si det høyt. | Hasta mañana. | Vi ses i morgen. | H-en er stum ; Ñ høres ut som nj
 12 Hør, og si det høyt. | Buenas noches. | God natt. | Ch er som i engelsk «cheese» ; Trykket er på «no»
 12 Hør, og si det høyt. | Por favor. | Vær så snill. | V-en høres ut som en myk b ; Trykket er sist, på «vor»
@@ -457,17 +459,17 @@ const SNAKK = snakk(`1 Hør, og si det høyt. | ¡Hola! | Hei! | H-en er stum: �
 34 Si begge setningene uten å stoppe for lenge. | Me llamo Camila y soy de Colombia. | Jeg heter Camila og er fra Colombia. | Ll er j ; «y» høres ut som i
 34 Les replikken som om du var på telefonen. | Hola, soy Thiago. ¿Está Camila? | Hei, det er Thiago. Er Camila der? | Stemmen går opp i spørsmålet ; H-en er stum
 4 ! Presenter deg: navn, alder og hvor du bor. | Hola, me llamo Amina. Tengo trece años y vivo en Oslo. | Hei, jeg heter Amina. Jeg er 13 år og bor i Oslo. | Du sa navn, alder og sted ; Du brukte «tengo» om alderen ; Du sa det uten å lese
-4 ! Still tre spørsmål til en du nettopp har møtt. | ¿Cómo te llamas? ¿De dónde eres? ¿Cuántos años tienes? | Hva heter du? Hvor er du fra? Hvor gammel er du? | Verbene slutter på s ; Stemmen viser at det er spørsmål
+4 ! Still tre spørsmål til en du nettopp har møtt. | ¿Cómo te llamas? ¿De dónde eres? ¿Cuántos años tienes? | Hva heter du? Hvor er du fra? Hvor gammel er du? | Verbene slutter på s ; Du sa spørreordene tydelig
 4 ! Presenter en venn eller venninne. | Mi amigo se llama Mateo. Es de México. | Vennen min heter Mateo. Han er fra Mexico. | Du brukte «se llama» ; Du brukte «es de»
 4 ! Du kommer for sent. Si unnskyld, og si god morgen. | Perdón. Buenos días. | Unnskyld. God morgen. | Trykket er sist i «perdón» ; Trykket er på «í» i «días»
 4 Si tungekrøllen sakte først, så fortere. | Tres tristes tigres. | Tre triste tigre. | R-ene er korte ; G-en er hard, som i «gate»
 4 Si tungekrøllen sakte først, så fortere. | El cielo está enladrillado. | Himmelen er mursteinslagt (en kjent tungekrøll). | Ll er j ; Trykket er på «lla»
-45 ! Si tre ting du har i sekken. | Tengo un libro, un lápiz y una manzana. | Jeg har ei bok, en blyant og et eple. | Du brukte «tengo» ; Du brukte «un» eller «una» foran hvert ord ; «Lápiz» har trykk på «lá»
-45 ! Si tre ting om en i familien din. | Mi abuela se llama Carmen, tiene setenta años y es de México. | Bestemoren min heter Carmen, er sytti år og er fra Mexico. | Du brukte «se llama», «tiene» eller «es» ; Du sa «mi» foran personen
+45 ! Si tre ting du har i sekken. Ord du kan bruke: <un libro> (bok), <un lápiz> (blyant), <una manzana> (eple), <un móvil> (mobil), <una botella de agua> (vannflaske). | Tengo un libro, un lápiz y una manzana. | Jeg har ei bok, en blyant og et eple. | Du brukte «tengo» ; Du brukte «un» eller «una» foran hvert ord ; «Lápiz» har trykk på «lá»
+45 ! Si tre ting om en i familien din. Du kan begynne med <mi madre> (moren min), <mi padre> (faren min), <mi abuela> (bestemoren min) eller <mi hermano> (broren min). | Mi abuela se llama Carmen, tiene setenta años y es de México. | Bestemoren min heter Carmen, er sytti år og er fra Mexico. | Du brukte «se llama», «tiene» eller «es» ; Du sa «mi» foran personen
 45 Les hele replikken med innlevelse. | ¡Hola, buenas tardes! Un zumo de naranja, por favor. | Hei, god ettermiddag! En appelsinjuice, takk. | J-en i «naranja» er raspete ; Z-en er som s eller th
 5 ! Presenter deg med minst fire opplysninger, uten manus. | ¡Hola! Me llamo Jonas, tengo trece años, soy de Noruega y vivo en Oslo. ¿Y tú? | Hei! Jeg heter Jonas, er 13 år, er fra Norge og bor i Oslo. Og du? | Du sa minst fire ting ; Du sa «tengo» om alderen ; Du avsluttet med et spørsmål ; Det gikk uten lange stopp
 5 ! Du ringer til en venn i Mexico. Hils, si hvem du er, og spør hvordan det går. | ¡Hola, Mateo! Soy Amina, de Noruega. ¿Qué tal? | Hei, Mateo! Det er Amina, fra Norge. Hvordan går det? | Du hilste ; Du sa hvem du er ; Du spurte hvordan det går
-5 ! Presenter to personer for hverandre. | Lucía, él es Jonas. Jonas, ella es Lucía. | Lucía, dette er Jonas. Jonas, dette er Lucía. | «Él es» om en gutt, «ella es» om en jente ; Trykket i Lucía er på «í»
+5 ! Presenter to personer for hverandre. <Él es> betyr «han er», og <ella es> betyr «hun er». | Lucía, él es Jonas. Jonas, ella es Lucía. | Lucía, dette er Jonas. Jonas, dette er Lucía. | «Él es» om en gutt, «ella es» om en jente ; Trykket i Lucía er på «í»
 5 ! Du møter læreren til en venn. Vær høflig, og bruk <usted>. | Buenos días, señora. ¿Cómo está usted? | God morgen, frue. Hvordan har De det? | Du brukte en hilsen som passer til tiden på dagen ; Du sa «usted»
 5 ! Stav fornavnet ditt på spansk. | Jota, o, ene, a, ese. Jonas. | J, o, n, a, s. Jonas. | Du brukte de spanske navnene på bokstavene ; Du sa navnet til slutt
 5 ! Fortell om en venn: navn, alder, land og by. | Mi amiga se llama Camila. Tiene trece años. Es de Colombia y vive en Bogotá. | Venninnen min heter Camila. Hun er 13 år. Hun er fra Colombia og bor i Bogotá. | Du brukte «se llama», «tiene», «es» og «vive» ; Du sa det uten å lese
@@ -478,8 +480,8 @@ ferd({ id: "es8-snakk", kap: "Første møte", navn: "Si det høyt", ikon: "🗣�
   forklar: () => [
     { t: "Man lærer ikke å snakke av å lese. Her sier du ting høyt. Hør først, så si det samme. Vil du, kan du ta opp deg selv og sammenlikne. Opptaket blir bare her på siden." },
     { t: "Hør etter tre ting: **lydene** (ñ, ll, j, r), **trykket** og **flyten**. Spansk har jevn rytme, og ord som slutter og begynner på vokal, glir sammen.", f: linjer([[["vivo en Oslo", "bla", "vivoen-Oslo"]], [["¿Cuántos años?", "oransje", "cuántosaños"]]]) },
-    { t: "Et spørsmål høres på stemmen. I ja/nei-spørsmål går den tydelig **opp** til slutt.", f: samt("Jonas: ¿Vives en Sevilla? = Bor du i Sevilla?\nLucía: Sí, vivo en Sevilla. = Ja, jeg bor i Sevilla.") },
-    { t: "Får du ikke til den rullende r-en? Det er vanlig. Si «budder» fort på amerikansk, og kjenn hvor tungen slår. Alle forstår deg uansett." }
+    { t: "Et spørsmål høres på stemmen. I spørsmål man kan svare ja eller nei på, går den tydelig **opp** til slutt. Begynner spørsmålet med et spørreord, som <¿Dónde vives?>, går den ofte ned.", f: samt("Jonas: ¿Vives en Sevilla? = Bor du i Sevilla?\nLucía: Sí, vivo en Sevilla. = Ja, jeg bor i Sevilla.") },
+    { t: "Den korte r-en er ett raskt slag med tungespissen bak fortennene, som i «bare» på østnorsk. Den rullende er flere slag på rad: slipp tungespissen løs, og blås. Bruker du skarre-r på norsk, må du kanskje øve litt ekstra. Folk forstår deg uansett." }
   ], oppgave: (n, r) => SNAKK(r, n) });
 
 /* ============================================================ TALL OG TID ============================================================ */
@@ -496,7 +498,7 @@ const TL = {
   skriv: (r, n) => { const [x] = omf(r, n); return { type: "tekst", ...ES, sp: `Skriv **${x}** med bokstaver på spansk.`, svar: TO(x), hint: x > 30 && x % 10 ? "Tre ord, med <y> i midten." : x > 20 && x < 30 ? "Ett ord som begynner på <veinti->." : `Tallet begynner på «${TO(x)[0]}».`, losning: tallforklar(x) }; },
   regn: (r, n) => { const m = n < 4 ? 15 : 50, a = r.hel(1, m), b = r.hel(1, m), pluss = r.sjanse(.5) || a === b, [x, y] = pluss ? [a, b] : [Math.max(a, b), Math.min(a, b)], s = pluss ? x + y : x - y; return { type: "tekst", ...ES, sp: `Regn ut, og skriv svaret med bokstaver: <${TO(x)} ${pluss ? "más" : "menos"} ${TO(y)}>`, svar: [TO(s), String(s)].slice(0, 1), hint: "<Más> er pluss, og <menos> er minus.", losning: `${x} ${pluss ? "+" : "−"} ${y} = ${s}, altså <${TO(s)}>.` }; },
   neste: (r, n) => { const st = n < 4 ? r.av([1, 2]) : r.av([2, 5, 10]), a = r.hel(n < 4 ? 1 : 10, n < 4 ? 14 : 45), l = [0, 1, 2, 3].map(i => a + i * st); return { type: "valg", ...ES, sp: `Hvilket tall kommer nå? <${l.slice(0, 3).map(TO).join(", ")} …>`, svar: TO(l[3]), feil: naerTall(l[3], r, 0, 100).map(TO), losning: `Tallene øker med ${st}: ${l.join(", ")}. ${l[3]} heter <${TO(l[3])}>.` }; },
-  telefon: (r, n) => { const f = r.av([[6], [7]])[0], par = Array.from({ length: 4 }, () => r.hel(11, 99)), s = `${f}${r.hel(10, 99)}`, vis1 = `${s[0]}-${s.slice(1)} ${par.slice(0, 3).join(" ")}`, tale1 = [TO(+s[0]), TO(+s.slice(1)), ...par.slice(0, 3).map(TO)].join(", "), feil = [0, 1, 2].map(i => { const p = par.slice(0, 3), bytt = naerTall(p[i], r, 11, 99)[0]; p[i] = bytt === undefined ? p[i] + 1 : bytt; return `${s[0]}-${s.slice(1)} ${p.join(" ")}`; }); return { type: "valg", sp: "Noen leser opp et mobilnummer i Spania, to og to siffer. Hvilket nummer er det?", lyd: `<${tale1}>`, lydtekst: `<${tale1}>`, svar: vis1, feil: [...new Set(feil)].filter(x => x !== vis1), losning: `<${tale1}> blir ${vis1}.` }; }
+  telefon: (r, n) => { const f = r.av([[6], [7]])[0], par = Array.from({ length: 4 }, () => r.hel(11, 99)), s = `${f}${r.hel(10, 99)}`, vis1 = `${s} ${par.slice(0, 3).join(" ")}`, tale1 = [TO(+s[0]), TO(+s.slice(1)), ...par.slice(0, 3).map(TO)].join(", "), feil = [0, 1, 2].map(i => { const p = par.slice(0, 3), bytt = naerTall(p[i], r, 11, 99)[0]; p[i] = bytt === undefined ? p[i] + 1 : bytt; return `${s} ${p.join(" ")}`; }); return { type: "valg", sp: "Noen leser opp et mobilnummer i Spania: først ett siffer, så to og to. Hvilket nummer er det?", lyd: `<${tale1}>`, lydtekst: `<${tale1}>`, svar: vis1, feil: [...new Set(feil)].filter(x => x !== vis1), losning: `<${tale1}> blir ${vis1}.` }; }
 };
 const TALLSP = sp(`23G Velg riktig form av «en, ett». | Tengo [un|una|uno] hermano y [una|un|uno] hermana. || <Uno> er tellingen. Foran et ord blir det <un> (hankjønn) eller <una> (hunkjønn): <un hermano> (en bror), <una hermana> (en søster). || <Hermano> er hankjønn, og <hermana> er hunkjønn.
 23N Hva betyr <más> i et regnestykke? | Pluss | Minus | Er lik | Gange || <Dos más tres son cinco> er 2 + 3 = 5.
@@ -541,7 +543,7 @@ junio | juni | En [junio] termina el curso. | I juni slutter skoleåret.
 julio | juli | En [julio] no hay clase. | I juli er det ikke skole.
 agosto | august | En [agosto] hace calor en Sevilla. | I august er det varmt i Sevilla.
 septiembre | september | El curso empieza en [septiembre]. | Skoleåret begynner i september.
-octubre | oktober | Mi hermano nació en [octubre]. | Broren min ble født i oktober.
+octubre | oktober | En [octubre] llueve mucho. | I oktober regner det mye.
 noviembre | november | [Noviembre] tiene treinta días. | November har 30 dager.
 diciembre | desember | La Navidad es en [diciembre]. | Jula er i desember.
 la primavera | vår | En [primavera] hay flores. | Om våren er det blomster.
@@ -572,8 +574,8 @@ const DATOSP = sp(`12N Hva er annerledes med dager og måneder på spansk enn p�
 23E Hvordan sier du «på mandag»? | el lunes | en lunes | a lunes | de lunes || «På» oversettes ikke. <El lunes> er «på mandag», og <los lunes> er «på mandager, hver mandag».
 34N Hva er forskjellen på <el sábado> og <los sábados>? | <El sábado> er på lørdag, og <los sábados> er hver lørdag | <El sábado> er hver lørdag, og <los sábados> er på lørdag | <El sábado> er i går, og <los sábados> er i morgen || Flertall betyr at det skjer hver uke: <Los sábados no hay clase>, det er ikke skole på lørdager.
 34E Hvordan sier du «1. januar»? | el uno de enero | el uno enero | enero uno | en uno de enero || Tallet, så <de>, så måneden. Mange i Latin-Amerika sier <el primero de enero>.
-34N Thiago bor i Buenos Aires. Hvilken årstid er det der i januar? | Sommer | Vinter | Vår | Høst || Argentina ligger sør for ekvator, så årstidene er motsatt av våre. Skolens sommerferie er i januar.
-45T Svar på spansk med en hel setning: <¿Qué día es hoy?> I dag er det torsdag. | Hoy es jueves. / Es jueves. / Es jueves hoy. / Hoy es el jueves. / Hoy estamos a jueves. / Estamos a jueves. || <Hoy es jueves.>
+34N Thiago bor i Buenos Aires. Hvilken årstid er det der i januar? | Sommer | Vinter | Vår | Høst || Argentina ligger sør for ekvator, så årstidene er motsatt av våre. Den lange skoleferien er i januar og februar.
+45T Svar på spansk med en hel setning: <¿Qué día es hoy?> I dag er det torsdag. | Hoy es jueves. / Es jueves. / Es jueves hoy. / Hoy estamos a jueves. / Estamos a jueves. || <Hoy es jueves.>
 45T Svar på spansk med en hel setning: <¿Cuándo es tu cumpleaños?> Du har bursdag 10. mai. | Mi cumpleaños es el diez de mayo. / Es el diez de mayo. / El diez de mayo. / Mi cumpleaños es el 10 de mayo. / Es el 10 de mayo. / El 10 de mayo. || <Mi cumpleaños es el diez de mayo.>
 45T Still spørsmålet på spansk: Når har du bursdag? | ¿Cuándo es tu cumpleaños? / ¿Cuándo cumples años? / ¿Tu cumpleaños cuándo es? / ¿Qué día es tu cumpleaños? || <Cuándo> er «når»: <¿Cuándo es tu cumpleaños?>
 3G Fyll ut det Lucía skriver. | Mi cumpleaños [es|está|tiene] el cuatro [de|en|a] abril, en [primavera|invierno|otoño]. || Bursdagen min er 4. april, om våren.
@@ -593,8 +595,8 @@ ferd({ id: "es8-dato", kap: "Tall og tid", navn: "Dager, måneder og bursdag", i
 
 /* ---------- Klokka ---------- */
 const KT = (h, m) => F.es.klokka(h, m), kortKl = (h, m) => KT(h, m).replace(/^(Es|Son) /, "");
-const klsvar = (h, m) => { const k = KT(h, m), ut = [k, kortKl(h, m)], t = h === 1 ? "la una" : "las " + TO(h), v = h === 1 ? "Es " : "Son "; if (m) ut.push(`${v}${t} y ${TO(m)}`, `${t} y ${TO(m)}`); if (m > 30) { const nh = h % 12 + 1, nt = nh === 1 ? "la una" : "las " + TO(nh), d = m === 45 ? ["un cuarto", "cuarto", "quince"] : [TO(60 - m)]; d.forEach(x => ut.push(`${x} para ${nt}`, `Es ${x} para ${nt}`, `Son ${x} para ${nt}`, `Falta ${x} para ${nt}`, `Faltan ${x} para ${nt}`)); } if (m === 0) ut.push(k + " en punto", kortKl(h, m) + " en punto"); return [...new Set(ut)]; };
-const klnb = (h, m) => { const N = x => ["", "ett", "to", "tre", "fire", "fem", "seks", "sju", "åtte", "ni", "ti", "elleve", "tolv"][(x + 11) % 12 + 1]; return m === 0 ? N(h) : m === 30 ? "halv " + N(h + 1) : m === 15 ? "kvart over " + N(h) : m === 45 ? "kvart på " + N(h + 1) : m < 30 ? `${tallord(m)} over ${N(h)}` : `${tallord(60 - m)} på ${N(h + 1)}`; };
+const klsvar = (h, m) => { const k = KT(h, m), ut = [k, kortKl(h, m)], t = h === 1 ? "la una" : "las " + TO(h), v = h === 1 ? "Es " : "Son "; if (m) ut.push(`${v}${t} y ${TO(m)}`, `${t} y ${TO(m)}`); if (m > 30) { const nh = h % 12 + 1, nt = nh === 1 ? "la una" : "las " + TO(nh), d = m === 45 ? ["un cuarto", "cuarto", "quince"] : [TO(60 - m)]; d.forEach(x => ut.push(`${x} para ${nt}`, `Es ${x} para ${nt}`, `Son ${x} para ${nt}`, `Falta ${x} para ${nt}`, `Faltan ${x} para ${nt}`)); } if (m === 45) { const nh = h % 12 + 1, nt = nh === 1 ? "la una" : "las " + TO(nh); ut.push(`${nh === 1 ? "Es" : "Son"} ${nt} menos quince`, `${nt} menos quince`); } if (m === 0) ut.push(k + " en punto", kortKl(h, m) + " en punto"); return [...new Set(ut)]; };
+const klnb = (h, m) => { const N = x => ["", "ett", "to", "tre", "fire", "fem", "seks", "sju", "åtte", "ni", "ti", "elleve", "tolv"][(x + 11) % 12 + 1]; return m === 0 ? N(h) : m === 30 ? "halv " + N(h + 1) : m === 15 ? "kvart over " + N(h) : m === 45 ? "kvart på " + N(h + 1) : m === 25 ? "fem på halv " + N(h + 1) : m === 35 ? "fem over halv " + N(h + 1) : m < 30 ? `${tallord(m)} over ${N(h)}` : `${tallord(60 - m)} på ${N(h + 1)}`; };
 const kltid = (r, n) => [r.hel(1, 12), r.av([[0], [0, 30, 30], [0, 30, 15, 45, 15, 45], [5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55], [5, 10, 15, 20, 25, 35, 40, 45, 50, 55]][n - 1])];
 const klforklar = (h, m) => `${m > 30 ? `Etter halv sier man neste time minus minuttene: ${60 - m} minutter før ${(h % 12) + 1}. ` : m === 30 ? `Halv telles fra timen som er *gått*: ${h}.30 er <${kortKl(h, m)}>, ordrett «${h} og en halv». ` : m ? `${m} minutter over ${h}. ` : ""}<${KT(h, m)}.>`;
 const klfeil = (h, m, r) => { const f = [[h % 12 + 1, m], [(h + 10) % 12 + 1, m], ...(m ? [[h, 60 - m]] : [[h, 30]]), ...(m === 30 ? [[h, 0]] : [])].filter(([a, b]) => !(a === h && b === m) && b < 60); const s = new Set(); return r.bland(f).filter(([a, b]) => { const k = a + ":" + b; return !s.has(k) && s.add(k); }).slice(0, 3); };
@@ -609,16 +611,16 @@ const KL = {
 const KLSP = sp(`12N Hvorfor heter det <Es la una>, men <Son las dos>? | Klokka ett er entall, alle andre timer er flertall | Klokka ett er om natta, alle andre timer er om dagen | <Es> er høflig, og <son> brukes blant venner || <Es> er «er» i entall, og <son> er «er» i flertall: «det er én time», «det er to timer».
 12N Hvorfor heter det <las> dos og ikke <los> dos? | Ordet «time», <hora>, er hunkjønn | Tallet to er alltid hunkjønn | <Los> brukes bare i Mexico || <Las dos> er kort for <las dos horas>.
 23N <Son las tres y media.> Hva er klokka? | Halv fire (3.30) | Halv tre (2.30) | Tre (3.00) | Kvart på fire (3.45) || Farlig felle for nordmenn: spansk teller fra timen som er gått, «tre og en halv».
-23T Hvordan spør du hva klokka er på spansk? | ¿Qué hora es? / ¿Qué hora son? / ¿Tienes hora? / ¿Qué horas son? || <¿Qué hora es?> er det vanlige. I Mexico og flere land sier mange også <¿Qué horas son?>
+23T Hvordan spør du hva klokka er på spansk? | ¿Qué hora es? / ¿Qué horas son? / ¿Tienes hora? / ¿Tiene hora? / ¿Qué hora tienes? / ¿Qué hora tiene? / ¿Me dices la hora? || <¿Qué hora es?> er det vanlige. I Mexico og flere land sier mange også <¿Qué horas son?>
 34G Velg riktig ord. | ¿[A|En|De] qué hora es la clase? – [A|En|De] las nueve. || «Klokka ni» om når noe skjer, er <a las nueve>. <Son las nueve> er hva klokka er nå. || Når skjer det?
 34N Hva betyr <a las ocho de la tarde>? | Klokka åtte på kvelden (20.00) | Klokka åtte om morgenen (8.00) | Åtte timer om ettermiddagen | Kvart på åtte || <De la mañana> er om morgenen, <de la tarde> om ettermiddagen og tidlig kveld, <de la noche> sent på kvelden.
 34N Hva er riktig om <de la mañana> og <de la noche>? | De sier om det er morgen eller kveld, siden mange sier klokka 1–12 | De brukes bare i bryllup og andre fester | De betyr «i morgen» og «i går kveld» || <Las diez de la mañana> er 10.00, og <las diez de la noche> er 22.00.
 45G Fyll ut samtalen. | – ¿A qué [hora] es el partido?¶– A [las] cinco y [media].¶– ¡Ay, ya [son] las cinco! | ;;treinta; || Kampen er halv seks, og klokka er alt fem. <A las> sier når noe skjer, <son las> hva klokka er nå.
 45N Lucía skriver: <Nos vemos a las seis menos cuarto.> Når skal dere møtes? | 17.45 | 18.15 | 6.15 | 18.45 || <Seis menos cuarto> er kvart på seks. Vi møtes på ettermiddagen.
-45T Svar på spansk: <¿A qué hora es la clase de español?> Den er klokka ti. | A las diez. / Es a las diez. / La clase es a las diez. / La clase de español es a las diez. / A las diez en punto. / Es a las diez en punto. || <A las diez.> Når noe skjer, trenger du <a>.
+45T Svar på spansk: <¿A qué hora es la clase de español?> Den er klokka ti. | A las diez. / Es a las diez. / La clase es a las diez. / La clase de español es a las diez. / La clase empieza a las diez. / La clase de español empieza a las diez. / Empieza a las diez. / A las diez en punto. / Es a las diez en punto. || <A las diez.> Når noe skjer, trenger du <a>.
 5N Mateo i Mexico sier <Faltan diez para las cuatro.> Hva er klokka? | 3.50 | 4.10 | 4.00 | 10.04 || I store deler av Latin-Amerika sier man «det mangler ti til fire» i stedet for <las cuatro menos diez>. Begge deler er riktig.
-5T Skriv på spansk: Kampen er klokka åtte om kvelden. (Kampen = <el partido>) | El partido es a las ocho de la tarde. / El partido es a las ocho de la noche. / El partido es a las ocho. || Når noe skjer: <es a las ocho>. I Spania sier mange <de la tarde> om klokka 20, i Latin-Amerika <de la noche>.
-12P Koble til riktig del av døgnet. | las ocho de la mañana = 8.00 / la una de la tarde = 13.00 / las seis de la tarde = 18.00 / las once de la noche = 23.00 || <Mañana> er morgen, <tarde> ettermiddag og <noche> kveld og natt.`);
+5T Skriv på spansk: Kampen er klokka åtte om kvelden. (Kampen = <el partido>) | El partido es a las ocho de la tarde. / El partido es a las ocho de la noche. / El partido es a las ocho. / El partido empieza a las ocho. / El partido empieza a las ocho de la tarde. / El partido empieza a las ocho de la noche. || Når noe skjer: <es a las ocho>. I Spania sier mange <de la tarde> om klokka 20, i Latin-Amerika <de la noche>.
+12P Koble til riktig klokkeslett. | las ocho de la mañana = 8.00 / la una de la tarde = 13.00 / las seis de la tarde = 18.00 / las once de la noche = 23.00 || <Mañana> er morgen, <tarde> ettermiddag og <noche> kveld og natt.`);
 ferd({ id: "es8-klokka", kap: "Tall og tid", navn: "Hva er klokka?", ikon: "🕒", om: "Hel, halv og kvarter, og når noe skjer.",
   forklar: () => [
     { t: "<¿Qué hora es?> betyr «hva er klokka?». Hele timer er enkle: <son las> + tallet. Klokka ett er entall: <es la una>.", f: F.klokke(3, 0, { s: 130 }) + tab([["3.00", "<Son las tres.>"], ["1.00", "<Es la una.>"]], { topp: false }) },
@@ -684,11 +686,11 @@ La hermana de mi prima es mi ____. | prima | Søsteren til kusinen min er kusine
 La hija de mi abuela y hermana de mi madre es mi ____. | tía | Datteren til bestemoren min og søsteren til moren min er tanten min.`).map(x => del(x));
 const FAMSLEKT = "padre madre hermano hermana abuelo abuela tío tía primo prima".split(" "), GA = {
   velg: r => { const [q, s, nb] = r.av(GAATE); return { type: "valg", ...ES, sp: `Hvem er det? <${q}>`, svar: s, feil: r.trekk(FAMSLEKT.filter(x => x !== s), 3), losning: `${nb} Altså <${s}>.` }; },
-  skriv: r => { const [q, s, nb] = r.av(GAATE); return { type: "tekst", ...ES, sp: `Skriv ordet som mangler: <${q}>`, svar: [s, "mi " + s, (/a$|madre/.test(s) ? "la " : "el ") + s], hint: "Tegn familien opp på et ark, og følg <de> (til) ett steg om gangen.", losning: `${nb} Altså <${s}>.` }; }
+  skriv: r => { const [q, s, nb] = r.av(GAATE); return { type: "tekst", ...ES, sp: `Skriv ordet som mangler: <${q}>`, svar: [s, "mi " + s, (/a$|madre/.test(s) ? "la " : "el ") + s, ...(s === "madre" ? ["mamá"] : s === "padre" ? ["papá"] : [])], hint: "Tegn familien opp på et ark, og følg <de> (til) ett steg om gangen.", losning: `${nb} Altså <${s}>.` }; }
 };
 const FAMSP = sp(`12p Hvilke ord er et par? | <el hermano> = <la hermana> / <el tío> = <la tía> / <el primo> = <la prima> / <el hijo> = <la hija> || Bytt -o med -a, så blir gutten til en jente: bror og søster, onkel og tante.
 12N Hva betyr <los hermanos>? | Søsken, eller brødre | Bare brødre | Bare søstre | Foreldre || Når det er både gutter og jenter, brukes hankjønn flertall. <Mis hermanos> kan være en bror og en søster.
-23N Hva betyr <los padres>? | Foreldrene | Fedrene til to personer | Besteforeldrene | Prestene i byen || <El padre> er faren, men <los padres> er vanligvis mor og far.
+23N Hva betyr <los padres>? | Foreldrene | Besteforeldrene | Søsknene | Barna || <El padre> er faren, og <los padres> er vanligvis mor og far. Ordet kan også bety «fedrene».
 12C Er det en gutt/mann eller en jente/kvinne? | Gutt eller mann: el tío ; el abuelo ; el hijo / Jente eller kvinne: la prima ; la abuela ; la hija || Se på <el> og <la>, og på siste bokstav.
 23N <Mi hermano mayor> – hvem er det? | Storebroren min | Lillebroren min | Broren til faren min | Den beste vennen min || <Mayor> er eldre, <menor> er yngre.
 23E Hvordan sier du «broren til Lucía»? | el hermano de Lucía | Lucía hermano | el hermano a Lucía | la Lucías hermano || Spansk har ingen eie-s. Man sier «broren av Lucía»: <el hermano de Lucía>.
@@ -697,10 +699,10 @@ const FAMSP = sp(`12p Hvilke ord er et par? | <el hermano> = <la hermana> / <el 
 45T Skriv på spansk: Marta er tanten til Hugo. | Marta es la tía de Hugo. || Ordrett «tanten av Hugo»: <la tía de Hugo>.
 45T Skriv på spansk: Broren min heter Pablo. | Mi hermano se llama Pablo. / El nombre de mi hermano es Pablo. || <Mi hermano> er broren min, og <se llama> er «heter».
 34R Sett dem i rekkefølge, eldst først. | la abuela / la madre / la hija mayor / la hija menor || Bestemor, mor, eldste datter, yngste datter.
-45G Fyll ut det Mateo skriver. | Vivo con mi [madre] y mi [abuela] Carmen. No tengo [hermanos], pero tengo un gato. | mamá;;hermano || Jeg bor med moren min og bestemor Carmen. Jeg har ikke søsken, men jeg har en katt. || Mor, bestemor og søsken.
-45G Fyll ut det Camila skriver. | Andrés es mi [hermano]. Tenemos trece [años]. Somos gemelos. || Andrés er broren min. Vi er tretten år. Vi er tvillinger. || <Gemelos> er tvillinger.
+45G Fyll ut det Mateo skriver. | Vivo con mi [madre] y mi [abuela] Carmen. No tengo [hermanos], pero tengo un gato. | mamá || Jeg bor med moren min og bestemor Carmen. Jeg har ikke søsken, men jeg har en katt. || Mor, bestemor og søsken.
+45G Fyll ut det Camila skriver. | Andrés es mi [hermano]. Tenemos trece [años]. Somos gemelos. | gemelo || Andrés er broren min. Vi er tretten år. Vi er tvillinger. || <Gemelos> er tvillinger.
 45N Thiago skriver: <Mis padres están divorciados. Vivo una semana con mi madre y una semana con mi padre.> Hva forteller han? | Foreldrene er skilt, og han bor annenhver uke hos dem | Foreldrene er på reise, og han bor hos besteforeldrene | Foreldrene jobber mye, og han ser dem bare i helgene || <Divorciados> er skilt. <Una semana con mi madre y una semana con mi padre>: annenhver uke.
-5N Hva heter Lucía til etternavn, og hvorfor har mange i Spania *to* etternavn? | Det første er vanligvis fra faren og det andre fra moren | Det ene er et kallenavn, og det andre står bare i passet | Kvinner får mannens navn i tillegg til sitt eget når de gifter seg || En som heter Lucía Romero Díaz, har vanligvis Romero fra faren og Díaz fra moren. Rekkefølgen kan velges, og kvinner beholder navnene sine når de gifter seg.`);
+5N Folk i Spania og Latin-Amerika har som regel *to* etternavn. Hvor kommer de fra? | Det første er vanligvis fra faren og det andre fra moren | Det ene er et kallenavn, og det andre står bare i passet | Kvinner får mannens navn i tillegg til sitt eget når de gifter seg || Heter noen Lucía Romero Díaz, er Romero vanligvis fra faren og Díaz fra moren. I Spania kan foreldrene velge rekkefølgen, og de fleste beholder navnene sine når de gifter seg.`);
 const FAMDI = samtaler(`@123 Jonas ser på et bilde sammen med Lucía.
 Jonas: ¿Quién es? = Hvem er det?
 Lucía: …
@@ -762,7 +764,7 @@ el mono | ape | El [mono] come plátanos. | Apen spiser bananer.
 el oso | bjørn | El [oso] duerme en invierno. | Bjørnen sover om vinteren.
 la mascota | kjæledyr | ¿Tienes una [mascota]? | Har du et kjæledyr?
 el color | farge | ¿Qué [color] te gusta? | Hvilken farge liker du?`);
-const DYRI = BI("es-animales", "perro gato caballo vaca cerdo gallina pez pajaro conejo tortuga", FARG), DYRSAGT = DYRI.sagt(`12 pez | Vive en el agua. | Den lever i vannet.
+const DYRI = BI("es-animales", "perro gato caballo vaca cerdo gallina pez pajaro conejo tortuga", FARG), DYRSAGT = DYRI.sagt(`12 pez | Vive en el agua y no tiene patas. | Den lever i vannet og har ikke bein.
 12 pajaro | Canta y vuela. | Den synger og flyr.
 12 tortuga | Es muy lenta. | Den er veldig langsom.
 123 conejo | Tiene las orejas muy largas. | Den har veldig lange ører.
@@ -787,7 +789,7 @@ const FARGSP = sp(`12p Hvilket dyr har hvilken farge? | <el elefante> = <gris> /
 12N Hvilken farge har snø (<la nieve>)? | <blanca> | <negra> | <verde> | <roja> || Snø er hvit. <Nieve> er hunkjønn, derfor <blanca> med -a.
 23N Hvorfor heter det <la casa roja>, men <el coche rojo>? | Fargen retter seg etter om ordet er hankjønn eller hunkjønn | Hus og biler har ulike røde farger på spansk | <Roja> er flertall, og <rojo> er entall || <Casa> er hunkjønn og får -a. <Coche> er hankjønn og får -o. Du lærer mer om det i kapitlet om språket.
 23N Hvor står fargen på spansk? | Etter ordet: <un gato negro> | Foran ordet: <un negro gato> | Hvor som helst i setningen || På norsk kommer fargen først, på spansk sist: «en katt svart».
-23C Sorter dyrene. | Kjæledyr hjemme: el gato ; el perro ; el pez / På gården: la vaca ; la oveja ; el cerdo / I Afrika: el león ; el elefante || <En casa> hjemme, <en la granja> på gården, <en África> i Afrika.
+23C Hvor hører dyret helst til? Sorter. | Kjæledyr hjemme: el gato ; el perro ; el pez / På gården: la vaca ; la oveja ; el cerdo / I Afrika: el león ; el elefante || <En casa> hjemme, <en la granja> på gården, <en África> i Afrika.
 34C Har dyret fjær, fire bein eller ingen bein? | Fjær: el pájaro ; la gallina / Fire bein: el caballo ; el conejo ; el ratón / Ingen bein: la serpiente ; el pez || <Plumas> er fjær, og <patas> er bein på dyr.
 34E Hvordan sier du «en svart hund»? | un perro negro | un negro perro | una perra negro | un perro negra || Fargen står etter, og <perro> er hankjønn: <negro>.
 34E Hvordan sier du «ei hvit ku»? | una vaca blanca | una vaca blanco | una blanca vaca | un vaca blanco || <Vaca> er hunkjønn, så både <una> og <blanca> får -a.
@@ -799,8 +801,8 @@ const FARGSP = sp(`12p Hvilket dyr har hvilken farge? | <el elefante> = <gris> /
 45G Fyll ut det Lucía skriver. | Tengo un [perro]. Se llama Churro. Es [marrón] y [blanco]. | ;café; || Hunden heter Churro, og han er brun og hvit. || Hund, brun og hvit.
 45N Hvilket flagg er <rojo, amarillo y rojo>, i vannrette striper? | Spania | Mexico | Argentina | Norge || Det spanske flagget er rødt, gult og rødt. Mexico har <verde, blanco y rojo>, og Argentina har <celeste y blanco> (lyseblått og hvitt).
 5N Hva betyr <azul claro> og <azul oscuro>? | Lyseblå og mørkeblå | Himmelblå og sjøgrønn | Blå om dagen og blå om natta || <Claro> er lys, og <oscuro> er mørk. De settes etter fargen.
-5N En <príncipe azul> er ordrett en «blå prins». Hva mener man? | En drømmeprins | En trist person | En ekte adelsmann | En smurf || Uttrykket brukes om den perfekte kjæresten, som i eventyrene.`);
-ferd({ id: "es8-farger", kap: "Folk og dyr", navn: "Farger og dyr", ikon: "🎨", om: "Elleve farger, tjue dyr, og hvor fargen står i setningen.",
+5N En <príncipe azul> er ordrett en «blå prins». Hva mener man? | En drømmeprins | En trist person | En ekte adelsmann | En som liker havet || Uttrykket brukes om den perfekte kjæresten, som i eventyrene.`);
+ferd({ id: "es8-farger", kap: "Folk og dyr", navn: "Farger og dyr", ikon: "🎨", om: "Elleve farger, sytten dyr, og hvor fargen står i setningen.",
   forklar: () => [
     { t: "Her er fargene. De på **-o** får **-a** når ordet de hører til, er hunkjønn: <un gato negro, una vaca negra>.", f: tab([["Skifter o og a", "Alltid like"], ["<rojo, roja> (rød)", "<azul> (blå)"], ["<amarillo, amarilla> (gul)", "<verde> (grønn)"], ["<blanco, blanca> (hvit)", "<gris> (grå)"], ["<negro, negra> (svart)", "<marrón> (brun)"], ["<morado, morada> (lilla)", "<rosa, naranja> (rosa, oransje)"]]) },
     { t: "Fargen står **etter** ordet, motsatt av norsk.", f: linje(["un", ["gato", "bla", "katt"], ["negro", "graa", "svart"]]) + linje(["una", ["casa", "rosa", "hus"], ["blanca", "graa", "hvit"]], { d: 1.6 }) },
@@ -821,7 +823,7 @@ divertido|divertida | morsom | Mi tío es [divertido]. | Onkelen min er morsom.
 tímido|tímida | sjenert | Mateo es un poco [tímido]. | Mateo er litt sjenert.
 inteligente|listo|lista | smart | Taco es un gato [inteligente]. | Taco er en smart katt.
 trabajador|trabajadora | flittig | Es un chico [trabajador]. | Han er en flittig gutt.
-perezoso|perezosa|vago|vaga|flojo|floja | lat | El domingo soy muy [perezoso]. | På søndager er jeg veldig lat.
+perezoso|perezosa|vago|vaga|flojo|floja | lat | Los domingos soy muy [perezoso]. | På søndager er jeg veldig lat.
 serio|seria | alvorlig | El profesor es muy [serio]. | Læreren er veldig alvorlig.
 tranquilo|tranquila | rolig | Mi hermano es [tranquilo]. | Broren min er rolig.
 hablador|habladora | pratsom | Hugo es muy [hablador]. | Hugo er veldig pratsom.
@@ -832,7 +834,7 @@ las gafas|los lentes|los anteojos | briller | Thiago lleva [gafas]. | Thiago bru
 la barba | skjegg | Mi tío tiene [barba]. | Onkelen min har skjegg.
 las pecas | fregner | Jonas tiene [pecas]. | Jonas har fregner.
 rubio|rubia | blond|lys | Jonas tiene el pelo [rubio]. | Jonas har lyst hår.
-moreno|morena | mørk (hår eller hud)|mørkhåret | Mi primo es [moreno]. | Fetteren min er mørk.
+moreno|morena | mørk (hår eller hud)|mørkhåret | Mi primo es [moreno]. | Fetteren min er mørkhåret.
 pelirrojo|pelirroja | rødhåret | Mi prima no es [pelirroja]. | Kusinen min er ikke rødhåret.
 largo|larga | lang | Amina tiene el pelo [largo]. | Amina har langt hår.
 corto|corta | kort | Mateo tiene el pelo [corto]. | Mateo har kort hår.
@@ -852,7 +854,7 @@ const FOLK = ["Lucía", "Mateo", "Camila", "Thiago", "Jonas", "Amina"], HVEMER =
 234 Amina | Tiene el pelo negro y largo, en dos trenzas. | Hun har svart og langt hår, i to fletter.
 345 Camila | Tiene el pelo negro y rizado, con una cinta amarilla. | Hun har svart og krøllete hår, med et gult bånd.
 345 Thiago | Tiene el pelo ondulado y los ojos verdes, y lleva gafas. | Han har bølgete hår og grønne øyne, og han bruker briller.
-345 Jonas | No es moreno. Tiene los ojos azules y el pelo corto. | Han er ikke mørk. Han har blå øyne og kort hår.
+345 Jonas | No es moreno. Tiene los ojos azules y el pelo corto. | Han er ikke mørkhåret. Han har blå øyne og kort hår.
 45 Mateo | Es un chico moreno. No tiene pecas y no lleva gafas. | Han er en mørkhåret gutt. Han har ikke fregner og bruker ikke briller.
 45 Lucía | Es una chica. No tiene el pelo rizado y no tiene trenzas. | Hun er en jente. Hun har ikke krøllete hår, og hun har ikke fletter.
 45 Amina | Es una chica con los ojos marrones. Lleva un jersey morado. | Hun er en jente med brune øyne. Hun har på seg en lilla genser.`).map(x => { const [a, s, nb] = del(x), [g, k] = a.split(" "); return { g, k, s, nb }; });
@@ -865,25 +867,24 @@ Lucía [tiene|es|soy] el pelo largo. | Lucía har langt hår. | ten | (tener)
 Jonas [tiene|es|tienes] los ojos azules. | Jonas har blå øyne. | ten | (tener)
 Mi madre es muy [simpática|simpático]. | Moren min er veldig hyggelig. | kj | (simpático) | +amable
 Mi padre es muy [divertido|divertida]. | Faren min er veldig morsom. | kj | (divertido) | +gracioso
-Thiago [lleva|es|tiene años] gafas. | Thiago bruker briller. | lle | (llevar) | = Thiago usa gafas. / Thiago tiene gafas. / +usa / +tiene
+Thiago [lleva|es|soy] gafas. | Thiago bruker briller. | lle | (llevar) | = Thiago usa gafas. / Thiago tiene gafas. / +usa / +tiene
 Camila [es|tiene|soy] inteligente y divertida. | Camila er smart og morsom. | ser | (ser)
 Mi abuela [es|tiene|tengo] baja y muy fuerte. | Bestemoren min er lav og veldig sterk. | ser | (ser)
 Mateo es un poco [tímido|tímida]. | Mateo er litt sjenert. | kj | (tímido)
 Amina no es [tímida|tímido]. | Amina er ikke sjenert. | kj | (tímido)
 Mi tío [tiene|es|tengo] barba y poco pelo. | Onkelen min har skjegg og lite hår. | ten | (tener) | = Mi tío tiene poco pelo y barba.
-¿Cómo [es|tiene|está] tu hermana? | Hvordan er søsteren din? | ser | (ser) | = ¿Tu hermana cómo es?
+¿Cómo [es|tiene|eres] tu hermana? | Hvordan er søsteren din? | ser | (ser) | = ¿Tu hermana cómo es?
 Mi prima [es|tiene|son] pelirroja y tiene pecas. | Kusinen min er rødhåret og har fregner. | ser | (ser)
 Mi profesora es [trabajadora|trabajador] y muy seria. | Læreren min er flittig og veldig alvorlig. | kj | (trabajador) | = Mi profesora es muy seria y trabajadora.
-Lucía [tiene|es|lleva] el pelo marrón, pero su madre es rubia. | Lucía har brunt hår, men moren hennes er blond. | ten | (tener)
-Soy alto, pero mi hermano es más [alto|alta|altos]. | Jeg er høy, men broren min er høyere. | kj | (alto)`, {
-  ser: "Hvordan noen **er**, sier du med <ser>: <es alto, es simpática>.", ten: "Hår, øyne, skjegg og fregner er noe man **har**: <tiene el pelo largo>. Spansk bruker <el> og <los> der norsk ikke har noe.", kj: "Ordet retter seg etter hvem det handler om: -o om en gutt eller mann, -a om en jente eller kvinne.", lle: "Briller og klær er noe man har på seg: <lleva gafas>." });
-UTSET.forEach(x => { x.s = x.s.replace("|tiene años]", "|lleno]"); });
+Lucía [tiene|es|tengo] el pelo marrón, pero su madre es rubia. | Lucía har brunt hår, men moren hennes er blond. | cas | (tener) | = Lucía tiene el pelo castaño, pero su madre es rubia. / Lucía es castaña, pero su madre es rubia.
+Soy alto, pero mi hermano es más [alto|alta|altos]. | Jeg er høy, men broren min er høyere. | mas | (alto)`, {
+  ser: "Hvordan noen **er**, sier du med <ser>: <es alto, es simpática>.", ten: "Hår, øyne, skjegg og fregner er noe man **har**: <tiene el pelo largo>. Spansk bruker <el> og <los> der norsk ikke har noe.", kj: "Ordet retter seg etter hvem det handler om: -o om en gutt eller mann, -a om en jente eller kvinne.", mas: "<Más alto> er «høyere», ordrett «mer høy». Ordet handler om broren, og får derfor -o.", cas: "Hår er noe man **har**. Om brunt hår sier de fleste <castaño>, men <marrón> blir også forstått.", lle: "Briller og klær er noe man har på seg: <lleva gafas>." });
 const UTSP = sp(`1p Hvilke ord er motsetninger? | <alto> = <bajo> / <largo> = <corto> / <joven> = <mayor> / <rubio> = <moreno> || Høy og lav, lang og kort, ung og gammel, lys og mørk.
 12C Utseende eller personlighet? | Utseende: alto ; rubio ; guapo / Personlighet: tímido ; generoso ; simpático || <¿Cómo es?> kan spørre om begge deler.
 2p Hvilke ord er motsetninger? | <simpático> = <antipático> / <trabajador> = <perezoso> / <hablador> = <callado> / <divertido> = <aburrido> || <Callado> er stille, og <aburrido> er kjedelig.
 23N Hva spør man om med <¿Cómo es tu amigo?> | Hvordan vennen din er | Hvordan vennen din har det | Hvor vennen din er | Hva vennen din heter || <¿Cómo es?> spør om utseende og personlighet. <¿Cómo está?> spør hvordan noen har det.
 23C Hvilket verb passer? | es: alta ; simpático ; joven / tiene: el pelo corto ; los ojos verdes ; barba || Man *er* høy, men *har* kort hår.
-34E Hvordan sier du «Hun har blå øyne»? | Tiene los ojos azules. | Es los ojos azules. | Tiene azules los ojos. | Tiene el ojo azul. || Spansk bruker <los>, og fargen står etter og er i flertall.
+34E Hvordan sier du «Hun har blå øyne»? | Tiene los ojos azules. | Es los ojos azules. | Tiene los ojos azul. | Tiene ojo azul. || Spansk bruker <los>, og fargen står etter og er i flertall.
 34E Hvordan sier du «en flittig jente»? | una chica trabajadora | una trabajadora chica | una chica trabajador | un chica trabajadora || Beskrivelsen står etter ordet, og <chica> gir <una> og <trabajadora>.
 34F Hvilke ord kan brukes uendret om både en gutt og en jente? | inteligente ; fuerte ; joven | alto ; tímida ; simpático || Ord på -e, og de fleste på konsonant, er like i hankjønn og hunkjønn. <Trabajador> og <hablador> er unntak: de får -a.
 45T Skriv det motsatte: <Mi hermana es alta.> | Mi hermana es baja. / Mi hermana no es alta. / Es baja. || <Alta> er høy, og <baja> er lav. Husk -a, for det handler om en jente.

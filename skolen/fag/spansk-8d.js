@@ -70,7 +70,7 @@ const FIGUR = {}, lesSp = linje => {
     case "W": return { type: "bygg", svar: D(x[0], " / "), ekstra: x[1] ? D(x[1], " / ") : [], ...(x[2] ? { ogsaa: D(x[2], " ; ") } : {}), skille: " ", ...ES, ...mer };
     case "M": return { type: "merk", tekst: x[0], ...ES, ...mer };
     case "m": return { type: "merk", biter: D(x[0], " / "), svar: x[1].split(",").map(Number), ...mer };
-    case "D": return { type: "tekst", ...ES, ...mer, sp: "Hør, og skriv det du hører.", lyd: w(D(x[0], " / ")[0]), lydtekst: `Skriv på spansk: «${sp}»`, svar: D(x[0], " / ") };
+    case "D": return { type: "tekst", ...ES, ...mer, sp: "Hør, og skriv det du hører.", lyd: w(D(x[0], " / ")[0]), lydtekst: `Skriv denne setningen på spansk: «${sp}» Ordene er, i alfabetisk rekkefølge: ${w(D(x[0], " / ")[0].replace(/[¿?¡!.,]/g, "").toLowerCase().split(/\s+/).sort((a, b) => a.localeCompare(b, "es")).join(", "))}`, svar: D(x[0], " / ") };
     case "L": case "l": return { type: "valg", ...mer, sp: x[0], lyd: w(sp), lydtekst: w(sp), svar: x[1], feil: x.slice(2), ...(k === "l" ? ES : {}) };
     case "O": return { type: "valg", ...ES, ...mer, sp: "Hør ordet. Hvordan skrives det?", lyd: w(x[0]), lydtekst: `Det høres omtrent ut som «${sp}».`, svar: x[0], feil: x.slice(1) };
   } throw new Error("Ukjent kode: " + linje); };
@@ -105,13 +105,14 @@ const bøy = v => (r, n) => { const o = F.es.boying(v, "presente", n, r); return
 const snakk = t => { const l = L(t).map(x => { const [q, svar, betyr, s] = del(x.replace(/^\d+ /, "")), g = x.split(" ")[0]; if (!s) throw new Error("Snakk: " + x); return { g, q, svar, betyr, s: s.split(" ; ") }; }); return (r, n) => { const x = r.av(G5(l, n)), skjul = x.q[0] === "!"; return { type: "snakk", sp: skjul ? x.q.slice(1).trim() : x.q, svar: x.svar, betyr: x.betyr, sjekk: x.s, ...(skjul ? { skjul: true } : {}), losning: `<${x.svar}> (${x.betyr})` }; }; };
 const fri = t => { const l = L(t).map(x => { const [q, min, s, eks, nb] = del(x.replace(/^\d+ /, "")), g = x.split(" ")[0]; if (!nb) throw new Error("Fri: " + x); return { g, q, min: +min, s: s.split(" ; "), eks, nb }; }); return (r, n) => { const x = r.av(G5(l, n)); return { type: "fri", ...ES, sp: x.q, min: x.min, sjekk: x.s, eksempel: `<${x.eks}>`, losning: `Eksempelet på norsk: ${x.nb}`, hint: "Bruk setninger du kan fra før. Korte og riktige setninger er bedre enn lange og uklare." }; }; };
 
-/* ---------- Tekster å lese og høre ----------  «#123 Tittel», avsnitt, så spørsmålene */
-const tekster = t => t.trim().split(/\n(?=#[1-5]+ )/).map(b => { const l = b.trim().split("\n").map(x => x.trim()), m = /^#([1-5]+) (.+)$/.exec(l[0]), i = l.findIndex(x => /^[1-5]+[A-Za-z] /.test(x)); return { g: m[1], tittel: m[2], x: l.slice(1, i).join("\n").trim(), q: l.slice(i).filter(Boolean).map(lesSp) }; });
-const lesing = l => (r, n) => { const x = r.av(G5(l, n)), q = G5(x.q, n), v = r.trekk(q.map((_, i) => i), Math.min(4, q.length)); return { passasje: { tittel: x.tittel, tekst: x.x, ...ES }, deler: q.filter((_, i) => v.includes(i)).map(y => y.o) }; };
+/* ---------- Tekster å lese og høre ----------  «#123 Tittel», avsnitt, «* nytt ord = betydning ; …» når teksten har ord som ikke er lært, så spørsmålene */
+const nyeOrd = l => l.filter(x => x.startsWith("* ")).flatMap(x => x.slice(2).split(" ; ")).map(x => x.split(" = ")).map(([a, b]) => `<${a}> = ${b}`).join(", ");
+const tekster = t => t.trim().split(/\n(?=#[1-5]+ )/).map(b => { const l = b.trim().split("\n").map(x => x.trim()), m = /^#([1-5]+) (.+)$/.exec(l[0]), i = l.findIndex(x => /^[1-5]+[A-Za-z] /.test(x)); return { g: m[1], tittel: m[2], x: l.slice(1, i).filter(x => !x.startsWith("* ")).join("\n").trim(), ny: nyeOrd(l), q: l.slice(i).filter(Boolean).map(lesSp) }; });
+const lesing = l => (r, n) => { const x = r.av(G5(l, n)), q = G5(x.q, n), v = r.trekk(q.map((_, i) => i), Math.min(4, q.length)); return { passasje: { tittel: x.tittel, tekst: x.x, ...(x.ny ? { fig: `<p lang="nb" style="font-size:.88em;line-height:1.5;margin:0 0 10px;padding:6px 10px;border-left:4px solid var(--kant)"><b>Nye ord:</b> ${T(e(x.ny))}</p>` } : {}), ...ES }, deler: q.filter((_, i) => v.includes(i)).map(y => y.o) }; };
 
-// Det man hører: «#12 Hvem og hva», det som sies, «= på norsk», så spørsmålene
-const opptak = t => t.trim().split(/\n(?=#[1-5]+ )/).map(b => { const l = L(b), m = /^#([1-5]+) (.+)$/.exec(l[0]); if (l[2][0] !== "=") throw new Error("Opptak: " + l[0]); return { g: m[1], om: m[2], s: l[1], nb: l[2].slice(1).trim(), q: l.slice(3).map(lesSp) }; });
-const lytting = l => (r, n) => { const x = r.av(l.filter(y => G5(y.q, n).length && y.g.includes(String(n)))), q = r.av(G5(x.q, n)).o; return { ...q, sp: `${x.om}\n\n${q.sp}`, lyd: `<${x.s}>`, lydtekst: `<${x.s}>`, losning: `${[].concat(q.losning)[0]} Du hørte: <${x.s}> (${x.nb})` }; };
+// Det man hører: «#12 Hvem og hva», det som sies, «= på norsk», kanskje «* nytt ord = betydning», så spørsmålene
+const opptak = t => t.trim().split(/\n(?=#[1-5]+ )/).map(b => { const l = L(b), m = /^#([1-5]+) (.+)$/.exec(l[0]); if (l[2][0] !== "=") throw new Error("Opptak: " + l[0]); return { g: m[1], om: m[2], s: l[1], nb: l[2].slice(1).trim(), ny: nyeOrd(l), q: l.slice(3).filter(x => !x.startsWith("* ")).map(lesSp) }; });
+const lytting = l => (r, n) => { const x = r.av(l.filter(y => G5(y.q, n).length && y.g.includes(String(n)))), q = r.av(G5(x.q, n)).o; return { ...q, sp: `${x.om}${x.ny ? ` Nye ord: ${x.ny}.` : ""}\n\n${q.sp}`, lyd: `<${x.s}>`, lydtekst: `<${x.s}>`, losning: `${[].concat(q.losning)[0]} Du hørte: <${x.s}> (${x.nb})` }; };
 
 /* ---------- Figurer til forklaringene ---------- */
 const TT = s => T(e(s)), hx = f => FARGE[f] || f, an = (k, d, v = .5) => `class="a-${k}" style="--d:${rd(d)}s;--v:${v}s;`, tab = (l, o) => F.tabell(l.map(r => r.map(e)), o);
@@ -123,7 +124,7 @@ const feilrett = (l, { d = .2, p = .9 } = {}) => l.map(([a, b], i) => `<div ${an
 const samt = t => prat(L(t).map(x => { const i = x.indexOf(":"), [a, nb = ""] = x.slice(i + 1).split(" = "); return [x.slice(0, i), a.trim(), nb.trim()]; }), true);
 
 /* ============================================================ DER DE SNAKKER SPANSK ============================================================ */
-const LA = L(`ES|España|Madrid|Madrid|Det eneste landet i Europa med spansk som hovedspråk.
+const LA = L(`ES|España|Madrid|Madrid|Det eneste landet i Europa der spansk er offisielt språk.
 MX|México|Ciudad de México|Mexico by|Landet med flest spansktalende i verden.
 GT|Guatemala|Ciudad de Guatemala|Guatemala by|Over tjue mayaspråk lever ved siden av spansk.
 SV|El Salvador|San Salvador|San Salvador|Navnet betyr «Frelseren».
@@ -133,14 +134,14 @@ CR|Costa Rica|San José|San José|Navnet betyr «rik kyst». Landet har ikke hat
 PA|Panamá|Ciudad de Panamá|Panama by|Kanalen her knytter sammen Atlanterhavet og Stillehavet.
 CU|Cuba|La Habana|Havanna|Den største øya i Karibia.
 DO|República Dominicana|Santo Domingo|Santo Domingo|Deler øya Hispaniola med Haiti.
-CO|Colombia|Bogotá|Bogotá|Har kyst mot både Stillehavet og Det karibiske hav.
+CO|Colombia|Bogotá|Bogotá|Det eneste landet i Sør-Amerika med kyst mot både Stillehavet og Det karibiske hav.
 VE|Venezuela|Caracas|Caracas|Her er Salto Ángel, verdens høyeste fossefall.
 EC|Ecuador|Quito|Quito|Navnet betyr «ekvator».
 PE|Perú|Lima|Lima|Her ligger inkabyen Machu Picchu.
 BO|Bolivia|Sucre|Sucre|Har ikke kyst. Regjeringen holder til i La Paz.
-PY|Paraguay|Asunción|Asunción|Spansk og guaraní er offisielle språk.
+PY|Paraguay|Asunción|Asunción|De to offisielle språkene er spansk og guaraní.
 CL|Chile|Santiago|Santiago|Over 4000 km langt og veldig smalt.
-AR|Argentina|Buenos Aires|Buenos Aires|Det største landet der spansk er hovedspråk.
+AR|Argentina|Buenos Aires|Buenos Aires|Det største spansktalende landet, regnet i areal.
 UY|Uruguay|Montevideo|Montevideo|Det minste spansktalende landet i Sør-Amerika.
 GQ|Guinea Ecuatorial|Malabo|Malabo|Det eneste landet i Afrika sør for Sahara med spansk som offisielt språk.`).map(x => { const [k, s, h, nh, fakta] = del(x); return { k, s, h, nh, fakta, kart: k === "ES" ? "europa" : k === "GQ" ? "afrika" : "AR BO CL CO EC PE PY UY VE".includes(k) ? "soramerika" : "mellomamerika" }; });
 const lnb = x => LAND[x.k].navn, LETT = "ES MX CO AR PE CL CU".split(" "), MID = [...LETT, ..."VE EC UY BO PY PA CR DO".split(" ")], lv = n => LA.filter(x => (n < 2 ? LETT : n < 4 ? MID : LA.map(y => y.k)).includes(x.k)), hovedV = n => lv(n).filter(x => !["BO", "GQ"].includes(x.k)), FLAGG = "ES CO AR PE CL UY VE HN CR PA CU".split(" "), LKODE = LA.map(x => x.k);
@@ -171,14 +172,14 @@ const LANDSP = sp(`23N Dansen på bildet oppsto i havnestrøkene i Buenos Aires 
 34P Hva betyr navnene? | Costa Rica = rik kyst / Ecuador = ekvator / El Salvador = Frelseren / Puerto Rico = rik havn || Flere steder fikk navn av spanjolene.
 34P Hvor bor vennene våre? | Lucía = España / Mateo = México / Camila = Colombia / Thiago = Argentina || Sevilla, Mexico by, Bogotá og Buenos Aires.
 34F Hvilke land har ikke kyst? | Bolivia ; Paraguay | Perú ; Ecuador ; Uruguay || Bolivia og Paraguay er de eneste landene i Sør-Amerika uten kyst.
-45N Omtrent hvor mange i verden har spansk som morsmål? | 500 millioner | 50 millioner | 150 millioner | 3 milliarder || I underkant av 520 millioner ifølge Instituto Cervantes (2025). Bare mandarin har flere.
+45N Omtrent hvor mange i verden har spansk som morsmål? | 500 millioner | 50 millioner | 150 millioner | 3 milliarder || Rundt 520 millioner ifølge Instituto Cervantes (2025). Mandarin har klart flere.
 45N Puerto Rico er ikke med på lista over land. Hvorfor? | Det hører til USA, men har spansk som offisielt språk | De snakker bare engelsk der | Det er en by på Cuba || Puerto Rico har eget styre og både spansk og engelsk som offisielle språk.
 45N Bolivia har to byer som begge kalles hovedstad. Hvilke? | Sucre og La Paz | Lima og Cusco | Quito og Guayaquil | Asunción og Potosí || Sucre er hovedstad i grunnloven. Regjeringen og nasjonalforsamlingen holder til i La Paz.
 45R Sett byene i rekkefølge fra nord til sør. | Ciudad de México / Bogotá / Lima / Buenos Aires || Mexico by ligger lengst nord og Buenos Aires lengst sør.
 45N Et <jugo de naranja>, en <celular> og en <computadora>. Hvor er du sannsynligvis? | I Latin-Amerika | I Spania | I Portugal || I Spania ville du hørt <zumo, móvil> og <ordenador>. Begge deler er riktig spansk.
 5T Svar på spansk med hel setning: <¿Cuál es la capital de Perú?> | La capital de Perú es Lima. / Es Lima. / La capital del Perú es Lima. / Lima es la capital de Perú. / Lima es la capital del Perú. || <La capital> er hovedstaden.
-5T Skriv på spansk: Bogotá ligger i Colombia. | Bogotá está en Colombia. || Steder «er» et sted med <estar>: <está en>.
-5N USA har ikke spansk som offisielt språk i hele landet. Hvor mange der snakker likevel spansk hjemme? | Over 40 millioner | Rundt 400 000 | Omtrent 4 millioner | Ingen vet det || Det er flere enn i de fleste landene der spansk er offisielt språk.`);
+5T Skriv på spansk: Bogotá ligger i Colombia. | Bogotá está en Colombia. / Bogotá es una ciudad de Colombia. / La ciudad de Bogotá está en Colombia. || Steder «er» et sted med <estar>: <está en>.
+5N Spansk er ikke offisielt språk i USA. Omtrent hvor mange der snakker likevel spansk hjemme? | Over 40 millioner | Rundt 400 000 | Omtrent 4 millioner | Ingen vet det || Rundt 45 millioner (2024). Det er flere enn i de fleste landene der spansk er offisielt språk.`);
 const sorSp = ["AR", "BO", "CL", "CO", "EC", "PE", "PY", "UY", "VE"];
 ferd({ id: "es8-land", kap: "Der de snakker spansk", navn: "Land og hovedsteder", ikon: "🌎", om: "Tjue land på tre kontinenter.",
   forklar: () => [
@@ -206,7 +207,7 @@ const SPASP = sp(`12N Musikken og dansen på bildet kommer fra Andalucía, og ma
 12N Denne kirken i Barcelona har vært under bygging siden 1882. Hva heter den? | Sagrada Família | Alhambra | Notre-Dame | Santiago-katedralen || Arkitekten Antoni Gaudí jobbet med den til han døde i 1926. || || sagrada
 12F Hvilke farger er det i det spanske flagget? | rødt ; gult | grønt ; blått || To røde striper og en bred, gul stripe i midten, med riksvåpenet på.
 23N Hvor mange bor det i Spania? | Nesten 50 millioner | Rundt 10 millioner | Over 100 millioner | Omtrent 25 millioner || Rundt 49,6 millioner i 2026, omtrent ni ganger så mange som i Norge.
-23F Hvilke språk er offisielle i deler av Spania, i tillegg til spansk? | katalansk ; baskisk ; galisisk | portugisisk ; italiensk || <El catalán, el euskera, el gallego>. I Valencia kalles språket <valenciano>.
+23F Hvilke språk er offisielle i deler av Spania, i tillegg til spansk? | katalansk ; baskisk ; galisisk | portugisisk ; italiensk || <El catalán, el euskera, el gallego>. I Valencia kalles språket <valenciano>. I Arandalen i Catalonia er også oksitansk (<aranés>) offisielt.
 23P Hvor snakkes språkene? | catalán = Catalonia / gallego = Galicia / euskera = Baskerland || Barnehager, skoler, skilt og TV bruker disse språkene ved siden av spansk.
 23C Hvilken øygruppe? | Balearene: Mallorca ; Ibiza ; Menorca / Kanariøyene: Tenerife ; Gran Canaria ; Lanzarote || Balearene ligger i Middelhavet, Kanariøyene i Atlanterhavet.
 34N Hva er spesielt med baskisk, <el euskera>? | Det er ikke i slekt med noe annet kjent språk | Det er en dialekt av spansk | Det er i slekt med norsk | Det skrives med arabiske bokstaver || Spansk, katalansk og galisisk kommer fra latin. Hvor baskisk kommer fra, vet ingen sikkert.
@@ -215,14 +216,14 @@ const SPASP = sp(`12N Musikken og dansen på bildet kommer fra Andalucía, og ma
 34N Klokka er 15 i Madrid. Hva er klokka på Tenerife? | 14 | 15 | 16 | 12 || Kanariøyene ligger én time etter. På radioen i Spania sier de ofte <una hora menos en Canarias>.
 34N Hvor stort er Spania sammenliknet med Fastlands-Norge? | Større, omtrent halvannen gang | Omtrent like stort | Halvparten så stort | Ti ganger så stort || Spania er rundt 506 000 km². Fastlands-Norge er rundt 324 000 km².
 34F Hva er typisk for klimaet i Spania? | regn og mye grønt i nord ; varme, tørre somre i sør ; kalde vintre midt i landet | snø hele året ved Middelhavet || Landet er stort og har høye fjell. Det kan være 40 grader i Sevilla og 22 i Bilbao samme dag.
-45N Hva er en <comunidad autónoma>? | En region med eget parlament | Et kongelig slott | En by uten biler | En klubb for katalanere || Spania har 17 slike regioner og to selvstyrte byer, Ceuta og Melilla, på kysten av Nord-Afrika.
+45N Hva er en <comunidad autónoma>? | En region med eget parlament | Et slott som eies av kongefamilien | En by uten biler | En klubb for katalanere || Spania har 17 slike regioner og to selvstyrte byer, Ceuta og Melilla, på kysten av Nord-Afrika.
 45N Noen i Catalonia vil at regionen skal bli et eget land, andre vil ikke. Hvordan er situasjonen i dag? | Catalonia er en del av Spania, med eget parlament | Catalonia er et selvstendig land | Catalonia hører til Frankrike || Folk er uenige, også innad i Catalonia. I en samtale er det lurt å spørre og lytte heller enn å anta.
 45P Koble regionen til en by der. | Andalucía = Sevilla / Cataluña = Barcelona / País Vasco = Bilbao / Galicia = Santiago de Compostela || Alle fire er selvstyrte regioner.
-45N Mange spanske ord begynner på al-: <almohada, azúcar, algodón>. Hvorfor? | De kommer fra arabisk | De kommer fra norsk | De er forkortelser | De er nye ord fra engelsk || <Almohada> er pute, <azúcar> sukker og <algodón> bomull. Arabisk ble snakket på halvøya i mange hundre år.
-45N Mange butikker i små byer holder stengt mellom klokka 14 og 17. Hva gjør folk da? | Spiser dagens største måltid og hviler kanskje litt | Alle sover i tre timer | Går på skolen || <La comida> er hovedmåltidet. En kort hvil heter <la siesta>, men de fleste i arbeid tar den ikke til daglig.
-5T Skriv på spansk: Sevilla ligger i sør. (i sør = en el sur) | Sevilla está en el sur. || <Está> om hvor noe er.
-5T Skriv på spansk: I Barcelona snakker de katalansk og spansk. (katalansk = catalán) | En Barcelona hablan catalán y español. / En Barcelona se habla catalán y español. / En Barcelona hablan español y catalán. / Hablan catalán y español en Barcelona. / En Barcelona se habla español y catalán. / En Barcelona hablan catalán y castellano. / En Barcelona ellos hablan catalán y español. || Spansk kalles også <castellano>.
-5N Hvorfor kaller mange spansk for <castellano>? | Språket oppsto i Castilla, midt i landet | Det betyr «borgspråket» | Det er et annet språk enn spansk || Begge navnene er riktige. I regioner med flere språk er <castellano> ofte det vanligste.
+45N Mange spanske ord begynner på al-, som <almohada, algodón> og <alfombra>. Hvorfor? | Mange kommer fra arabisk | De kommer fra norsk | De er forkortelser | De er nye ord fra engelsk || <Almohada> er pute, <algodón> bomull og <alfombra> teppe. <Al> er arabisk for «den, det». Arabisk ble snakket på halvøya i mange hundre år.
+45N Mange butikker i små byer holder stengt mellom klokka 14 og 17. Hva gjør folk da? | Spiser dagens største måltid | Sover i tre timer, både store og små | Går på skolen eller tar kveldskurs || <La comida> er hovedmåltidet. En kort hvil heter <la siesta>, men de fleste i arbeid tar den ikke til daglig.
+5T Skriv på spansk: Sevilla ligger i sør. (i sør = en el sur) | Sevilla está en el sur. / Sevilla está en el sur de España. / Sevilla está al sur. || <Está> om hvor noe er.
+5T Skriv på spansk: I Barcelona snakker de katalansk og spansk. (katalansk = catalán) | En Barcelona hablan catalán y español. / En Barcelona la gente habla catalán y español. / En Barcelona se habla catalán y español. / En Barcelona hablan español y catalán. / Hablan catalán y español en Barcelona. / En Barcelona se habla español y catalán. / En Barcelona hablan catalán y castellano. / En Barcelona ellos hablan catalán y español. || Spansk kalles også <castellano>.
+5N Hvorfor kaller mange spansk for <castellano>? | Språket oppsto i Castilla | Det er et annet språk enn spansk | Det brukes bare i gamle slott || Castilla var et kongerike nord og midt i landet. Begge navnene er riktige. I regioner med flere språk er <castellano> ofte det vanligste.
 5R Sett byene i rekkefølge fra nord til sør. | Bilbao / Madrid / Granada / Málaga || Bilbao ligger ved Atlanterhavet i nord, Málaga ved Middelhavet i sør.`);
 ferd({ id: "es8-spania", kap: "Der de snakker spansk", navn: "Spania", ikon: "🏰", om: "Byene, øyene og de fire språkene.",
   forklar: () => [
@@ -242,7 +243,7 @@ Nochevieja|nyttårsaften, 31. desember|desember|I Spania spiser mange tolv druer
 los Reyes Magos|6. januar|januar|I Spania kommer de tre kongene med gaver natt til 6. januar.
 las Fallas|15.–19. mars i Valencia|mars|Store figurer av papp og tre brennes den siste natta.
 Semana Santa|uka før påske|mars eller april|Lange prosesjoner går gjennom gatene.
-San Juan|natt til 24. juni|juni|Folk tenner bål, ofte på stranda.
+San Juan|natt til 24. juni|juni|I Spania tenner mange bål, ofte på stranda.
 San Fermín|6.–14. juli i Pamplona|juli|Kjent for okseløpet, som mange er imot.
 la Tomatina|den siste onsdagen i august i Buñol|august|Tusenvis kaster modne tomater på hverandre.
 Día de Muertos|1. og 2. november i Mexico|november|Familier minnes sine døde med blomster, mat og lys.`).map(x => { const [s, naar, mnd, hva] = del(x); return { s, naar, mnd, hva }; });
@@ -257,23 +258,23 @@ const FESP = sp(`12N Hva betyr <¡Feliz Navidad!>? | God jul! | Godt nytt år! |
 12N Hva gjør mange i Spania ved midnatt på nyttårsaften? | Spiser tolv druer | Hopper i havet | Brenner juletreet | Kaster tomater || Én drue for hvert klokkeslag, <las doce uvas>. Det skal gi hell i alle de tolv månedene.
 12N På bildet kjører de gjennom gatene 5. januar og kaster godteri. Hvem er de? | De hellige tre konger | Borgermesteren og familien | Tre skuespillere fra Madrid | Julenissene || <Los Reyes Magos>: Melchor, Gaspar og Baltasar. De kommer med gaver til barna om natta. Mange familier får også besøk av <Papá Noel>. || || reyes
 23N Hva får de som ikke har vært snille, ifølge tradisjonen i Spania? | Kull | Poteter | Ingenting | Druer || I dag er kullet, <el carbón>, laget av sukker.
-23N Hva er <el roscón de Reyes>? | En ringformet kake med en liten figur inni | En hatt med tre tagger | Et tog med konger på kameler | En julesang || Den spises 6. januar. Den som finner figuren, får ofte en papirkrone.
-23N Hva er <Día de Muertos> i Mexico først og fremst? | En fest der familier minnes sine døde | Den meksikanske utgaven av Halloween | En dag for skrekkfilmer | En sørgedag uten mat || Mange venter at de døde kommer på besøk. Derfor er stemningen både varm og høytidelig.
+23N Hva er <el roscón de Reyes>? | En rund kake med en figur inni | En gullfarget hatt med tre tagger | Et tog med konger på kameler | En julesang || Den spises 6. januar. Den som finner figuren, får ofte en papirkrone.
+23N Hva er <Día de Muertos> i Mexico først og fremst? | En dag for å minnes de døde | Den meksikanske utgaven av Halloween | En dag for skrekkfilmer | En sørgedag uten mat || Mange venter at de døde kommer på besøk. Derfor er stemningen både varm og høytidelig.
 23F Hva finner du på et alter, <una ofrenda>, til <Día de Muertos>? | bilder av de døde ; lys ; oransje blomster ; mat de likte | juletre ; tolv druer || Blomstene heter <cempasúchil>. Fargen og lukten skal vise de døde veien hjem.
 34N <Día de Muertos> bygger på to tradisjoner. Hvilke? | Urfolks skikker og katolske helligdager | Amerikansk Halloween og karneval | Spansk nyttår og norsk jul || Datoene faller sammen med de katolske dagene for helgener og døde. Festen står på UNESCOs liste over immateriell kulturarv.
 23P Hvilken by eller hvilket land hører festen til? | Las Fallas = Valencia / San Fermín = Pamplona / La Tomatina = Buñol / Día de Muertos = México || Tre spanske steder og ett land.
-34R Hva skjer under <Las Fallas>? Sett i rekkefølge. | Kunstnere bygger figurer i månedsvis / Figurene settes opp i gatene / Folk stemmer fram én figur som får leve / Resten brennes natt til 20. mars || Den siste natta kalles <la cremà>. Figurene lager ofte narr av kjente folk.
-34N Hva skjer med figurene under <Las Fallas>? | De brennes, unntatt en som blir reddet | De selges til museer | De kastes i havet | De sendes til Madrid || Den som får flest stemmer, <el ninot indultat>, havner på museum.
+34R Hva skjer under <Las Fallas>? Sett i rekkefølge. | Kunstnere bygger figurer i månedsvis / Figurene settes opp i gatene / Folk går rundt og ser på dem i flere dager / Figurene brennes den siste natta || Den siste natta, 19. mars, kalles <la cremà>. Figurene lager ofte narr av kjente folk.
+34N Hva skjer med figurene under <Las Fallas>? | Nesten alle brennes | De selges til turistene | De kastes i havet | De sendes til Madrid || Publikum stemmer på forhånd fram en stor og en liten figur som skal reddes. De kalles <ninot indultat> og havner på museum.
 34F Hva kjennetegner påskeuka, <Semana Santa>, i Sevilla? | prosesjoner som varer i timevis ; store bårer med figurer ; musikk og trommer | påskekrim ; skirenn || Bårene, <los pasos>, kan veie over tusen kilo og bæres av titalls mennesker.
-34N <San Fermín> er omstridt. Hvorfor? | Oksene i løpet blir drept i arenaen samme dag | Festen er bare for turister | Musikken er for høy | Det er forbudt å kle seg i hvitt || Dyrevernere demonstrerer hvert år, og mennesker blir skadet i løpet. Andre mener festen er en viktig tradisjon. Selve okseløpet er bare en liten del av programmet.
-45N Hva mener folk i Spania om tyrefekting? | De er svært uenige | Alle er for | Alle er imot | Ingen bryr seg || Noen ser det som kultur, andre som dyreplageri. Regionene har ulike regler, og på Kanariøyene er det i praksis ikke tyrefekting.
+34N <San Fermín> er omstridt. Hvorfor? | Oksene blir drept i arenaen samme dag | Festen er bare for turister | Musikken er for høy | Det er forbudt å kle seg i hvitt || Dyrevernere demonstrerer hvert år, og mennesker blir skadet i løpet. Andre mener festen er en viktig tradisjon. Selve okseløpet er bare en liten del av programmet.
+45N Hva mener folk i Spania om tyrefekting? | De er svært uenige | Alle er for | Alle er imot | Ingen bryr seg || Noen ser det som kultur, andre som dyreplageri. Regionene har ulike regler, og på Kanariøyene har det ikke vært tyrefekting siden 1980-årene.
 45N 28. desember lurer folk i Spania og Latin-Amerika hverandre. Hva likner det på? | 1. april | Halloween | 17. mai | Fastelavn || Dagen heter <el Día de los Santos Inocentes>. En spøk kalles <una inocentada>.
 45N I Mexico går folk fra hus til hus 16.–24. desember og synger om å få komme inn. Hva heter skikken? | <Las Posadas> | <Las Fallas> | <La Tomatina> | <Los Reyes> || <Una posada> er et herberge. Sangene handler om Maria og Josef som leter etter et sted å sove.
 45N Hva er <una quinceañera>? | Ei jente som fyller 15 år, og festen for henne | En femten år gammel vin | En sang med 15 vers | En fest 15. mai || Festen er vanlig i Mexico og andre land i Latin-Amerika. <Quince> er femten.
 34N Bildet viser en bursdagslek med <una piñata>. Hva er det? | En figur full av godteri som man slår i stykker | En kake med stearinlys | En hatt til karneval | Et musikkinstrument || Den som slår, har bind for øynene. Den er vanlig på bursdager i Mexico og andre land. || || pinata
 45T Skriv på spansk: Gratulerer med dagen, Mateo! | ¡Feliz cumpleaños, Mateo! / Feliz cumpleaños Mateo / ¡Mateo, feliz cumpleaños! / ¡Felicidades, Mateo! / ¡Muchas felicidades, Mateo! || <Cumpleaños> skrives i ett ord og slutter alltid på -s.
 45T Skriv på spansk: Godt nytt år! | ¡Feliz Año Nuevo! / ¡Feliz año nuevo! / ¡Feliz año! / ¡Próspero Año Nuevo! || Pass på ñ-en: <ano> uten strek betyr noe helt annet.
-5T Skriv på spansk: Vi spiser tolv druer. (druer = uvas) | Comemos doce uvas. / Nosotros comemos doce uvas. / Nosotras comemos doce uvas. || <Comemos> er vi-formen av <comer>.
+5T Skriv på spansk: Vi spiser tolv druer. (druer = uvas) | Comemos doce uvas. / Tomamos doce uvas. / Nosotros comemos doce uvas. / Nosotras comemos doce uvas. || <Comemos> er vi-formen av <comer>.
 5T Svar på spansk: <¿Cuándo es Nochebuena?> | El 24 de diciembre. / El veinticuatro de diciembre. / Es el 24 de diciembre. / Es el veinticuatro de diciembre. / Nochebuena es el 24 de diciembre. / Nochebuena es el veinticuatro de diciembre. / 24 de diciembre || Dato sies med <el … de …>.
 5G Skriv ordene som mangler om jula i Spania. | En Nochevieja comemos [doce] uvas. El seis de [enero] es el día de los [Reyes]. | ;;reyes/Reyes Magos/reyes magos || På nyttårsaften spiser vi tolv druer. Sjette januar er dagen til kongene.`);
 const MUO = ord(`la vela | stearinlys | Hay una [vela]. | Det er et stearinlys der.
@@ -282,46 +283,51 @@ la calavera | hodeskalle | La [calavera] es de azúcar. | Hodeskallen er av sukk
 el pan de muerto | de dødes brød | El [pan de muerto] es dulce. | De dødes brød er søtt.
 las flores | blomster | Las [flores] son naranjas. | Blomstene er oransje.
 el papel picado | papir med utklipte mønstre | Hay [papel picado] de colores. | Det henger fargerikt papir med mønstre der.`), MU = BI("es-muertos", "papel foto vela calavera pan flores", MUO), MUN = { papel: "papiret med utklipte mønstre", foto: "bildet", vela: "stearinlyset", calavera: "hodeskallen", pan: "brødet", flores: "blomstene" };
-const MUS = { norsk: (r, n) => { const o = MU.trykk(r, n); return { ...o, sp: `Dette er et alter til <Día de Muertos>. ${o.sp.replace(/\.$/, "")} (${MUN[o.svar]}).` }; }, sagt: MU.sagt(`345 flores | Son naranjas y tienen un olor fuerte. | De er oransje og lukter sterkt.
+const MUS = { norsk: (r, n) => { const o = MU.trykk(r, n); return { ...o, sp: `Dette er et alter til <Día de Muertos>. ${o.sp.replace(/\.$/, "")} (${MUN[o.svar]}).` }; }, sagt: MU.sagt(`345 flores | Son naranjas y muy bonitas. | De er oransje og veldig fine.
 345 foto | Es de una persona de la familia. | Det er av en i familien.
-345 pan | Es dulce y necesitas harina. | Det er søtt, og du trenger mel.
-345 calavera | Es de azúcar, pero parece un poco peligrosa. | Den er av sukker, men ser litt farlig ut.
-345 papel | Es muy fino y tiene muchos colores. | Det er veldig tynt og har mange farger.
-45 vela | Da luz por la noche. | Det gir lys om natta.`) };
+345 pan | Comemos uno con un chocolate caliente. | Vi spiser et til en varm sjokolade.
+345 calavera | Es de azúcar y es blanca. | Den er av sukker og er hvit.
+345 papel | No es comida y tiene muchos colores. | Det er ikke mat, og det har mange farger.
+45 vela | Por la noche, sin electricidad, necesito una. | Om natta, uten strøm, trenger jeg ett.`) };
 const FETEKST = tekster(`#12 Lucía om jula
 En Navidad como con mis abuelos, mis tíos y mis primos. El 31 de diciembre comemos doce uvas. El 5 de enero por la noche pongo mis zapatos en el balcón, y el día 6 hay regalos. Mi hermano Hugo tiene carbón cada año. ¡Es de azúcar!
+* pongo = jeg setter ; los zapatos = skoene ; el balcón = balkongen ; los regalos = gavene ; el carbón = kullet
 12N Når får Lucía gaver? | 6. januar | 31. desember | 24. desember | 1. januar || <El día 6 hay regalos>: gavene kommer med de tre kongene.
 12N Hvor setter hun skoene? | På balkongen | Under juletreet | På kjøkkenet | Hos besteforeldrene || <Pongo mis zapatos en el balcón>.
 12N Hva får Hugo hvert år? | Kull av sukker | Nye sko | Druer | Ingenting || <Carbón … de azúcar>. Kull er en spøk til dem som ikke har vært helt snille.
 12f Hvem spiser hun med i jula? | besteforeldre ; onkler og tanter ; søskenbarn | naboer ; lærere || <Mis abuelos, mis tíos y mis primos>.
-2T Hvor mange druer spiser de? Skriv tallet på spansk. | doce / 12 / doce uvas || <Doce uvas>, én for hvert klokkeslag.
+2T Hvor mange druer spiser de? Skriv tallet på spansk. | doce / doce uvas || <Doce uvas>, én for hvert klokkeslag.
 #234 Thiago om jul i Buenos Aires
-En Argentina, diciembre es verano. En Nochebuena hace mucho calor, a veces treinta grados. Cenamos en el jardín con toda la familia: carne fría, ensaladas y helado. A las doce hay fuegos artificiales. Papá Noel tiene un abrigo muy grueso. ¡Pobre!
+En Argentina es verano en diciembre. En Nochebuena hace mucho calor: a veces hay treinta grados. Cenamos en el jardín con toda la familia: carne fría, ensaladas y helado. A las doce hay fuegos artificiales. Papá Noel tiene un abrigo muy grueso. ¡Pobre!
+* cenamos = vi spiser kveldsmat ; hace calor = det er varmt ; el verano = sommeren ; el abrigo = frakken ; grueso = tykk ; ¡pobre! = stakkar!
 234N Hvilken årstid er det i Argentina i desember? | Sommer | Vinter | Høst | Vår || <Diciembre es verano>. Sør for ekvator er årstidene motsatt av våre.
 234N Hvor spiser de? | I hagen | På stranda | På restaurant | På kjøkkenet || <Cenamos en el jardín>.
-234N Hvorfor synes Thiago synd på Papá Noel? | Han har tykk frakk i varmen | Han er alene | Han får ikke is | Han er redd for raketter || <Un abrigo muy grueso> er en veldig tykk frakk.
+234N Hvorfor synes Thiago synd på Papá Noel? | Han har tykk frakk i varmen | Han må jobbe alene hele natta | Han får ikke is | Han er redd for raketter || <Un abrigo muy grueso> er en veldig tykk frakk.
 234f Hva spiser de? | kaldt kjøtt ; salater ; is | suppe ; tolv druer || <Carne fría, ensaladas y helado>.
 34T Hva skjer klokka tolv? Skriv det på spansk. | fuegos artificiales / hay fuegos artificiales / los fuegos artificiales / a las doce hay fuegos artificiales || <Fuegos artificiales>, ordrett «kunstige ilder», er fyrverkeri.
-4N Hva betyr <a veces>? | av og til | aldri | alltid | i går || <A veces treinta grados>: av og til tretti grader.
+4N Hva betyr <a veces>? | av og til | aldri | alltid | i går || <A veces hay treinta grados>: av og til er det tretti grader.
 #45 To meninger om San Fermín
 Pablo: Me gusta San Fermín. Mi familia es de Pamplona y para nosotros es la mejor semana del año. Hay música, baile y comida en la calle.
 Elena: A mí me gusta la música, pero no me gusta el encierro. Es peligroso para las personas y muy malo para los toros. Quiero una fiesta sin toros.
 Pablo: Mi hermana piensa como tú. En casa hablamos mucho de eso.
+* la mejor semana del año = årets beste uke ; el encierro = okseløpet ; los toros = oksene ; malo para = dårlig for ; piensa como = tenker som ; eso = det
 45c Hvem mener hva? | Pablo: dette er årets beste uke ; familien er fra Pamplona / Elena: vil ha en fest uten okser ; løpet er farlig || Elena liker musikken, men ikke okseløpet, <el encierro>.
 45N Hva er Pablo og Elena enige om? | At musikken er bra | At løpet er farlig | At festen bør avlyses | At oksene har det bra || <A mí me gusta la música>, sier Elena, og Pablo nevner musikken først.
 45N Hva mener søsteren til Pablo? | Det samme som Elena | Det samme som Pablo | Ingenting | At musikken er dårlig || <Mi hermana piensa como tú>: hun tenker som deg.
 45T Skriv på spansk hva Elena ønsker seg: En fest uten … | sin toros / una fiesta sin toros / fiesta sin toros / quiere una fiesta sin toros / toros || <Una fiesta sin toros>. <Sin> er «uten».
-5N Hva betyr <peligroso>? | farlig | dyrt | morsomt | gammelt || <Es peligroso para las personas>: det er farlig for menneskene.
+5N Elena sier at løpet er <peligroso para las personas>. Hva betyr <peligroso>? | farlig | dyrt | morsomt | gammelt || <Es peligroso para las personas>: det er farlig for menneskene.
 #5 En invitasjon
-¡Hola, Jonas! El viernes es el cumpleaños de Hugo. ¡Once años! Hacemos una fiesta en el patio a las cinco y media. Hay una piñata con forma de dinosaurio, tarta de chocolate y demasiados niños. Necesito ayuda. Por favor, ven. Trae música y paciencia. Lucía
+¡Hola, Diego! El viernes es el cumpleaños de Hugo. ¡Once años! Hacemos una fiesta en el patio a las cinco y media. Hay una piñata con forma de dinosaurio, tarta de chocolate y demasiados niños. Necesito ayuda. Por favor, ven. Trae música y paciencia. Lucía
+* el patio = bakgården ; con forma de = formet som ; la ayuda = hjelp ; ven = kom ; trae = ta med ; la paciencia = tålmodighet
 5N Hvor gammel blir Hugo? | 11 | 10 | 12 | 8 || <¡Once años!>
-5N Hvorfor vil Lucía at Jonas skal komme? | Hun trenger hjelp | Han er god til å bake | Han har en piñata | Han er bestevennen til Hugo || <Necesito ayuda>: jeg trenger hjelp.
-5f Hva skal Jonas ta med? | musikk ; tålmodighet | kake ; en dinosaur || <Trae música y paciencia>.
+5N Hvorfor vil Lucía at Diego skal komme? | Hun trenger hjelp | Han er god til å bake | Han har en piñata | Han er bestevennen til Hugo || <Necesito ayuda>: jeg trenger hjelp.
+5f Hva skal Diego ta med? | musikk ; tålmodighet | kake ; en dinosaur || <Trae música y paciencia>.
 5N Når begynner festen? | 17.30 | 16.30 | 17.05 | 18.30 || <A las cinco y media>.
 5T Hva betyr <demasiados niños>? Skriv på norsk. | for mange barn / alt for mange barn / altfor mange barn || <Demasiados> er «for mange».
 #345 Mateo om Día de Muertos
 El 1 y el 2 de noviembre recordamos a nuestros muertos. En la sala hay una mesa con flores, velas, pan y fotos. En una foto está mi abuelo Ramón. Mi abuela pone su comida favorita: mole con pollo. También hay calaveras de azúcar con nuestros nombres. No es un día triste. Hablamos de mi abuelo, comemos y escuchamos su música.
-345N Hvem er på bildet? | Bestefaren til Mateo | Faren til Mateo | En sanger | En nabo || <En una foto está mi abuelo Ramón>.
+* nuestros muertos = våre døde ; la sala = stua ; las velas = stearinlysene ; pone = setter fram ; las calaveras = hodeskallene ; nuestros nombres = navnene våre
+345N Hvem er på bildet? | Bestefaren til Mateo | Den eldste broren til Mateo | En sanger | En nabo || <En una foto está mi abuelo Ramón>.
 345N Hvordan er dagen for Mateo? | Ikke trist | Veldig trist | Kjedelig | Skummel || <No es un día triste>: de prater, spiser og hører på musikk.
 345f Hva er på bordet? | blomster ; lys ; brød ; bilder | gaver ; druer || <Una mesa con flores, velas, pan y fotos>.
 345N Hva er hodeskallene laget av? | Sukker | Papir | Stein | Tre || <Calaveras de azúcar>: hodeskaller av sukker.
