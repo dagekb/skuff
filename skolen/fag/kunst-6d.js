@@ -321,12 +321,12 @@ Mange ideer uten kritikk # idémyldring
 /* ---------- Digital modell ---------- */
 FIG.maskin = k => F.bilde(k, { alt: "Bilde av en digital maskin" });
 const moDel = delene("skriver3d", `
-spole # spolen med tråd # Den holder på plasttråden. # 12345
-dyse # dysen # Den smelter plasten og legger den ut. # 12345
-lag # lagene # De bygger tingen nedenfra og opp. # 12345
+spole # spolen med tråd # Holder på plasttråden. # 12345
+dyse # dysen # Smelter plasten og legger den ut. # 12345
+lag # lagene # Bygger tingen nedenfra og opp. # 12345
 plate # byggeplaten # Det første laget må feste seg godt her. # 12345
-skinne # skinnene # De lar dysen flytte seg fram, tilbake og opp. # 2345
-skjerm # skjermen # Den viser hvor langt utskriften er kommet. # 1234
+skinne # skinnene # Lar dysen flytte seg fram, tilbake og opp. # 2345
+skjerm # skjermen # Viser hvor langt utskriften er kommet. # 1234
 `, { om: "3D-skriveren", hint: "Følg plasttråden fra rullen og ned til tingen." });
 const moMask = kurvene(["3D-skriver", "Laserkutter", "Vinylkutter", "Broderimaskin"], `
 0 # Et lite hus med rom inni # Skriveren bygger høyde, lag på lag. # 12345
@@ -570,12 +570,12 @@ const KO = {
 FIG.kode = k => F.kodebilde({ start: KO[k], vis: "kode" });
 FIG.bildet = k => F.kodebilde({ start: KO[k], vis: "bilde" });
 const inDel = delene("mikrokort", `
-lys # lysdiodene # De kan vise bilder og tall med små lys. # 12345
-knapp # knappen # Den merker at noen trykker. # 12345
-sensor # sensoren # Den måler for eksempel lys, varme eller bevegelse. # 12345
-hjerne # mikrokontrolleren # Den kjører programmet. # 12345
+lys # lysdiodene # Kan vise bilder og tall. # 12345
+knapp # knappen # Merker at noen trykker. # 12345
+sensor # sensoren # Måler for eksempel lys, varme eller bevegelse. # 12345
+hjerne # mikrokontrolleren # Kjører programmet. # 12345
 pinner # tilkoblingen # Her fester du klemmer eller ledende tråd. # 2345
-strom # strømmen # Den kommer inn her fra et batteri eller en kabel. # 1234
+strom # strømmen # Kommer inn her fra et batteri eller en kabel. # 1234
 `, { om: "kretskortet", hint: "Kortet får inn noe, tenker og gir ut noe. Hvor i den kjeden er delen?" });
 const inInn = kurvene(["Inngang", "Utgang"], `
 0 # Knapp som noen trykker på # Kortet får vite noe. # 12345

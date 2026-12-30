@@ -163,7 +163,7 @@ Blått og turkis # kalde farger
 /* ---------- Følelser og meninger i kunst ---------- */
 const fvSkrik = delene("verk_skrik", `
 himmel # himmelen # Lange, bølgende striper i rødt, gult og blått. # 12345
-folk # to personer # De går rolig videre og ser ikke ut til å merke noe. # 2345
+folk # to personer # Går rolig videre og ser ikke ut til å merke noe. # 2345
 bro # broa # Rette, skrå linjer leder blikket innover. # 12345
 vann # fjorden # Malt med de samme bølgene som himmelen. # 345
 figur # figuren # Holder hendene mot ansiktet, og kroppen bølger. # 123
@@ -176,10 +176,10 @@ maane # månen og speilingen # Den lager en lys søyle i vannet. # 2345
 `, { om: "«Livets dans» av Edvard Munch", jobb: "Let i «Livets dans» av Edvard Munch. Hvem eller hva er dette?", hint: "Begynn i den ene siden og gå rolig bortover." });
 const fvKamp = delene("verk_kampen", `
 brod # brødet # En hånd rekker det ut fra en dør vi bare ser litt av. # 12345
-barn # barna # De står ytterst i trengselen, lengst fra brødet, og må vente. # 2345
+barn # barna # Står ytterst i trengselen, lengst fra brødet, og må vente. # 2345
 gate # den tomme gata # Her er det god plass, men nesten ingen mennesker. # 345
-lykt # gatelykta # Den deler bildet i to: trengselen og det tomme. # 345
-spann # spannene # De skal bruke dem til å bære maten hjem i. # 123
+lykt # gatelykta # Deler bildet i to: trengselen og det tomme. # 345
+spann # spannene # Skal brukes til å bære maten hjem i. # 123
 `, { om: "«Kampen for tilværelsen» av Christian Krohg", jobb: "Let i «Kampen for tilværelsen» av Christian Krohg. Hva er dette?", hint: "Følg hendene. Hva strekker alle seg mot?" });
 const flett = (G, k) => (n, r) => r.av(G)[k](n, r), FVD = [fvSkrik, fvDans, fvKamp];
 const feVelg = (n, r) => { const L = [["spisse former og sterke kontraster, så det virker sint eller farlig", "sint", ["rolig", "glad", "trist"], "Trekanter, skrå linjer og rødt mot svart gir uro."], ["vannrette, myke bølger og få farger, så det virker rolig", "rolig", ["sint", "energisk", "glad"], "Vannrette linjer og små forskjeller mellom fargene gir ro."], ["runde former og klare, lyse farger, så det virker lystig", "glad", ["sint", "trist", "redd"], "Runde former som sprer seg, og lyse farger gjør bildet lett."], ["loddrette linjer nedover og grå, tunge farger, så det virker trist", "trist", ["energisk", "glad", "sint"], "Linjene faller nedover, og fargene er dempet."]], [t, u, f, los] = r.av(L), fro = r.hel(1, 6); return { type: "valg", sp: `Bildene har bare former og farger.\n\nHvilket bruker **${t.split(", så")[0]}**?`, svar: { f: F.uttrykk(u, { fro }) }, feil: f.map(x => ({ f: F.uttrykk(x, { fro }) })), hint: "Se på linjene først: Er de vannrette, skrå eller loddrette?", losning: `${los} Mange vil si at det virker ${{ sint: "sint eller farlig", rolig: "rolig", glad: "lystig", trist: "trist" }[u]}, men folk kan oppleve det ulikt.` }; };

@@ -380,17 +380,17 @@ Skole for kunstnere # akademi
 });
 /* ---------- Lage en utstilling ---------- */
 const utGal = delene("galleri", `
-verk # kunstverket # Det henger med luft rundt, så det får være i fred. # 123
-lys # lyskasteren # Den peker på verket og ikke i øynene til folk. # 12345
-merke # merkelappen # Den forteller hvem som har laget verket, og når. # 12345
+verk # kunstverket # Henger med luft rundt, for å få være i fred. # 123
+lys # lyskasteren # Peker på verket og ikke i øynene til folk. # 12345
+merke # merkelappen # Forteller hvem som har laget verket, og når. # 12345
 skulptur # skulpturen på sokkel # Du kan gå rundt den og se den fra alle kanter. # 1234
-publikum # publikum # De ser verket fra litt avstand først. # 123
+publikum # publikum # Ser verket fra litt avstand først. # 123
 `, { om: "Et galleri", jobb: "Dette er et galleri. Hva peker du på?", hint: "Hva hjelper den som ser?" });
 const utMus = delene("museum", `
 monter # monteren # Et glasskap beskytter mot støv, fukt og fingre. # 2345
-tekst # skiltet # Det forteller hva tingen er, og hvem som brukte den. # 12345
-maaler # måleren # Den viser varme og fukt i lufta. # 345
-drakt # drakta # Den står i svakt lys, så fargene ikke blekner. # 2345
+tekst # skiltet # Forteller hva tingen er, og hvem som brukte den. # 12345
+maaler # måleren # Viser varme og fukt i lufta. # 345
+drakt # drakta # Står i svakt lys, så fargene ikke blekner. # 2345
 guide # formidleren # Viser rundt og svarer på spørsmål. # 123
 `, { om: "Et museum", jobb: "Dette er et museum. Hva peker du på?", hint: "Hva beskytter tingene, og hva hjelper publikum?" });
 const utD = k => (n, r) => r.av([utGal, utMus])[k](n, r);
