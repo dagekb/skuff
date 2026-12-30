@@ -72,6 +72,17 @@ else:
                 if b" m\n" in for_ or b" re\n" in for_:
                     ny = overgang.sub(fyll, linje.sub(lambda m: lange.sub(tall, m[0]), for_))
                     if len(ny) < len(for_): x.write(ny)
+            # Fotografier og malerier (kunst og håndverk) legger Chromium inn ukomprimert, omtrent 1,3 MB hver. Som JPEG blir de rundt en tiendedel. Tegninger er vektorer og røres ikke
+            import io
+            from PIL import Image
+            for x in list(q.objects):
+                if not isinstance(x, pikepdf.Stream) or x.get("/Subtype") != "/Image" or x.get("/Filter") != "/FlateDecode" or "/SMask" in x or x.get("/BitsPerComponent") != 8: continue
+                bredde, hoyde = int(x.Width), int(x.Height); raa = x.read_bytes()
+                if bredde * hoyde < 20000 or len(raa) != bredde * hoyde * 3: continue
+                ut = io.BytesIO(); Image.frombytes("RGB", (bredde, hoyde), raa).save(ut, "JPEG", quality=84, optimize=True, progressive=False)
+                if ut.tell() < int(x.Length):
+                    x.write(ut.getvalue(), filter=pikepdf.Name("/DCTDecode"))
+                    if "/DecodeParms" in x: del x["/DecodeParms"]
             q.save(fil, object_stream_mode=pikepdf.ObjectStreamMode.generate, compress_streams=True)
     except ImportError: print("(pikepdf mangler: filen er ikke pakket)", file=sys.stderr)
     print(f"{len(r.pages)} sider")
