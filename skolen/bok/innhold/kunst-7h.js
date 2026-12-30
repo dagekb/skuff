@@ -88,15 +88,15 @@ return [
     { tab: [["Ord", "Spør"], ["komposisjon", "Hvor er det viktigste plassert, og hvor er det tomt?"], ["blikkfang", "Hva så du først? Hvorfor?"], ["ledelinje", "Hvilke linjer fører blikket videre?"], ["utsnitt", "Hva er kuttet bort?"], ["kontrast", "Hvor er forskjellen størst?"], ["rytme", "Hva gjentar seg?"], ["symbol", "Står noe for noe annet?"], ["avsender", "Hvem har laget det, og hvem har betalt?"], ["målgruppe", "Hvem er det laget for?"]], t: "Velg to eller tre ord om gangen." },
     "Et bilde har alltid flere svar, men ikke alle svar er like gode. Et godt svar peker på noe alle kan se. Du kan si «jeg synes det er skummelt, fordi alt lyset kommer nedenfra». Da kan de andre se etter, og kanskje være uenige med deg på en nyttig måte.",
     "Det er helt greit å ikke like et bilde. Spør likevel hva det prøver på, og om det klarer det.",
-    "### Kunst i tid",
-    "Årstallene viser når verkene ble laget. Se etter årstall som ligger tett: Da Lewis hogde i marmor i Roma, tegnet Dresser tekanner i England. Mye mangler. Ting av tre, skinn og ull råtner, og mange navn ble aldri skrevet ned.",
-    to(tid("Til 1500", "hatshepsut borgund ikon ginevra"), tid("1600 til 1850", "ester leyster merian iriser wivenhoe turner")),
-    to(tid("1850 til 1880", "navajo kalven hiawatha paris_regn dresser"), tid("1880 til 1925", "bondebegravelse hoystakker mackintosh libelleskaal vinternatt mondrian_rute")),
     "### Mine atten arbeider",
     { f: krokliste(), t: "Sett kryss når du er ferdig." },
+    "### Kunst i tid",
+    "Årstallene viser når verkene ble laget. Se etter årstall som ligger tett: Lewis hogde i marmor i Roma omtrent ti år før Dresser tegnet tekanna si i England. Mye mangler. Ting av tre, skinn og ull råtner, og mange navn ble aldri skrevet ned.",
+    to(tid("Til 1630", "hatshepsut borgund ikon ginevra ester"), tid("1630 til 1850", "leyster merian iriser wivenhoe turner")),
+    to(tid("1850 til 1890", "navajo kalven hiawatha paris_regn dresser bondebegravelse"), tid("1890 til 1925", "hoystakker mackintosh libelleskaal vinternatt mondrian_rute")),
     "### Bildene i boka",
     "Kunstverkene er ekte, og du kan besøke mange av dem. De er så gamle at opphavsretten er gått ut. Noen fotografier av verkene er nyere, og da har museet eller fotografen gitt lov til å bruke dem når navnet står der. Byen Ternevåg, Gyda Holme og alt som hører til gåten, er funnet på. Når du selv bruker bilder andre har laget, gjør du som her: Skriv hvem som har laget verket, hvor du fant bildet, og hvilken lisens det har. Står det ikke noe om lov, må du spørre.",
-    ...[[0, 22], [22, 99]].map(i => ({ f: `<div style="font-size:.94em">` + F.kunstkilder([...VERK].sort((a, b) => F.KUNST[a].t.localeCompare(F.KUNST[b].t, "nb")).slice(...i)) + "</div>" }))
+    ...[[0, 30], [30, 36], [36, 99]].map(i => ({ f: `<div style="font-size:.94em">` + F.kunstkilder([...VERK].sort((a, b) => F.KUNST[a].t.localeCompare(F.KUNST[b].t, "nb")).slice(...i)) + "</div>" }))
   ], oppg: [
     O(1, "Hvilket ord passer?\na) hvem bildet er laget for\nb) det du ser først\nc) noe som gjentar seg", "a) målgruppe  b) blikkfang  c) rytme"),
     O(2, "Hvilket av verkene på tidslinjene er eldst, og hvilket er yngst?", "Eldst er statuen av Hatshepsut. Yngst er Ruteformet komposisjon av Mondrian, fra 1921."),
