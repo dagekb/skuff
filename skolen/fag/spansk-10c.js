@@ -1092,15 +1092,15 @@ Det gjør ingenting. | No pasa nada. | Eso hace nada. | Et fast uttrykk: <No pas
 Jeg er lei meg. | Lo siento. | Soy cansado mí. | <Lo siento> brukes både til å beklage og å vise medfølelse. | Lo siento (mucho). = Estoy triste.
 Han går på skolen. (er elev) | Va al instituto. | Camina en la escuela. | <Ir a> når man er elev der. <Caminar> er å gå til fots. | (Él) va [al instituto/a la escuela/al colegio].
 Hva heter det på spansk? | ¿Cómo se dice en español? | ¿Qué se llama en español? | <¿Cómo se dice …?> er det faste uttrykket. | ¿Cómo se [dice/llama] (eso) en español? = ¿Cómo se [dice/llama] esto en español?`).map(x => del(x));
-const maskin = (r, n) => { const [nb, es, feil, h, alt] = r.av(vindu(MASK, n, 9)); if (alt && n > 3) return TE(`Et program har oversatt «${nb}» slik:\n\n<${feil}>\n\nDet er ikke god spansk. Skriv en oversettelse som er riktig.`, [...new Set([es, ...alle(alt)])], [{ t: `<${es}>` }, { t: h }], { ...ES, hint: "Hva sier man egentlig på spansk når man mener dette? Tenk på hele uttrykket, ikke ett og ett ord." }); return V(`To programmer har oversatt «${nb}» Hvilken oversettelse er riktig?`, es, [feil], h, { ...ES, hint: "Hva heter det egentlig når du sier dette på spansk? Tenk på hele uttrykket, ikke ett og ett ord." }); };
-const SLEKT = PAR(parbank(`la noche = natt || Engelsk <night>, fransk <nuit>, tysk <Nacht>.
+const maskin = (r, n) => { const [nb, es, feil, h, alt] = r.av(vindu(MASK, n, 9)); if (alt && n > 3) return TE(`Et program har oversatt «${nb}» slik:\n\n<${feil}>\n\nDet er ikke god spansk. Skriv en oversettelse som er riktig.`, [...new Set([es, ...del(alt, " = ").flatMap(utvid)])], [{ t: `<${es}>` }, { t: h }], { ...ES, hint: "Hva sier man egentlig på spansk når man mener dette? Tenk på hele uttrykket, ikke ett og ett ord." }); return V(`To programmer har oversatt «${nb}» Hvilken oversettelse er riktig?`, es, [feil], h, { ...ES, hint: "Hva heter det egentlig når du sier dette på spansk? Tenk på hele uttrykket, ikke ett og ett ord." }); };
+const SLEKT = PAR(parbank(`la noche = natt || Engelsk {en:night}, fransk «nuit», tysk «Nacht».
 el sol = sol || Samme ord på norsk og spansk.
 la universidad = universitet || <-dad> svarer ofte til «-tet».
 la nación = nasjon || <-ción> svarer ofte til «-sjon».
-la libertad = frihet || Engelsk <liberty>.
-el árbol = tre || Engelsk <arboretum>, en hage med trær.
-comenzar = begynne || Engelsk <commence>.
-la isla = øy || Engelsk <island>, «isolert» = alene som på en øy.
+la libertad = frihet || Engelsk {en:liberty}.
+el árbol = tre || Engelsk {en:arboretum}, en hage med trær.
+el nombre = navn || Engelsk {en:name}. «Nominere» = foreslå noen ved navn.
+la isla = øy || Engelsk {en:island}, «isolert» = alene som på en øy.
 la mano = hånd || «Manuell» = med hånd.
 el libro = bok || «Libretto» er en liten bok, teksten til en opera.
 el agua = vann || «Akvarium».
@@ -1109,7 +1109,7 @@ el tiempo = tid, vær || «Temporær» = midlertidig.
 el campo = land, åker || «Camping».
 la tierra = jord || «Terreng», «terrarium».
 la vida = liv || «Vitalitet», «vitamin».
-el mar = hav || «Marin», «ubåt» på engelsk: <submarine>.
+el mar = hav || «Marin», ubåt på engelsk: {en:submarine}.
 el corazón = hjerte || «Kordial» = hjertelig.`), { par: "Bruk ordene du kan på andre språk. Koble.", a: "Hvilket spansk ord betyr dette?", b: "Hva betyr ordet? Bruk ord du kjenner på norsk eller engelsk." }, "b", "Finnes det et norsk eller engelsk ord som ligner, selv om det ikke betyr akkurat det samme?");
 const VERK = spm(`v Et program har oversatt teksten din. Hva bør du gjøre før du leverer den? | Lese den, og ta bort alt du ikke selv kan forklare | Levere den med en gang | Legge til flere vanskelige ord | Oversette den til engelsk først || Teksten skal vise hva **du** kan. Kan du ikke forklare en form, er den ikke din ennå.
 v Hvordan kan du sjekke om en oversettelse stemmer? | Oversette den tilbake og se om meningen er den samme | Se om setningen er lang nok | Spørre det samme programmet om det er sikkert | Telle ordene || Tilbakeoversettelse avslører mange feil, men ikke alle. Slå opp nøkkelordene i en ordbok også.
