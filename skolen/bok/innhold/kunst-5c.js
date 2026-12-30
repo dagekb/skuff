@@ -8,12 +8,12 @@ const maane2 = () => F.svg(620, 270, G(160, 120, 1, v.maane(0, 0, 4.4, {})) + G(
 const sikte = () => F.svg(560, 250, G(330, 16, 1, Array.from({ length: 7 }, (_, i) => P(`M-10 ${i * 32}H120`, "none", 1.4, i ? `stroke-dasharray="5 5"` : "", "var(--svak)")).join("") + C(50, 16, 15, "#e9b48a") + P("M35 34H65L74 100H64L62 200H52V120H48V200H38L36 100H26Z", "#5d8fc4") + TXI(150, 20, "1", { s: 16 }) + TXI(150, 52, "2", { s: 16 }) + TXI(150, 116, "4", { s: 16 }) + TXI(150, 180, "6", { s: 16 })) + P("M20 190Q90 150 200 118", "none", 15, "", "#e9b48a") + P("M20 200Q90 160 200 128", "none", 2) + P("M20 180Q90 140 196 108", "none", 2) + G(206, 104, 1, R(-5, -58, 10, 76, "#e0a51f", 1) + P("M-5 -58L0 -72L5 -58Z", "#f4e2c0", 1.6) + E(2, 16, 13, 10, "#e9b48a", 2)) + P("M206 32L372 16M206 74L372 48", "none", 1.6, `stroke-dasharray="6 5"`, "#c0341d") + TXI(110, 232, "strak arm, ett øye lukket", { s: 17 }), { alt: "En strak arm holder en blyant loddrett. Toppen av blyanten sikter på issen og tommelen på haka til en figur lenger borte. Høyden på hodet er tatt mål av og går seks ganger i hele figuren.", maks: 560 });
 v.lysretning = lysretning;
 v.kap4 = [
-  { navn: "Månen fra siden", ferd: ["kh5-skygge"], km: "KM13539", antall: [1, 1, 1, 1, 1], inn: [
+  { navn: "Månen fra siden", ferd: ["kh5-skygge"], km: "KM13539", antall: [1, 1, 1, 0, 1], inn: [
     "Mandag 5. april går strømmen på lageret. Det blir helt svart. Samuel famler fram lommelykta og tenner den. Den treffer månen fra siden.",
     "Ingen sier noe på en stund.",
     { f: maane2(), t: "Samme måne, to ganger. Ingenting er flyttet unntatt lyset." },
     "«Den ser på oss», sier Milla.",
-    "Under malingen er det to groper og en rund topp mellom dem. Med lyset rett på er de usynlige. Med lyset fra siden kaster hver kant sin egen lille skygge. De to glatte flekkene øverst sitter akkurat der det skulle vært to ører.",
+    "Under malingen er det to groper og en rund topp mellom dem. Med lyset rett på er de usynlige. Med **sidelys**, altså lys fra siden, kaster hver kant sin egen lille skygge. De to glatte flekkene øverst sitter akkurat der det skulle vært to ører.",
     "«*Bj.*», sier Aron langsomt. «Laget av Bj. Det er ikke bjørk. Det er *bjørnen*.»",
     { gjor: "Slå opp lagerboka i kapittel 1 og 2 igjen. Hvilke ting er laget av bjørnen? Finn sporene på hver av dem: knaggene, kappa, stativet og månen. Hva var hver ting *før*?\n\nSkriv lista di her før du leser videre.", navn: "Etterforsk" },
     { linjer: 4 },
@@ -74,7 +74,7 @@ v.kap4 = [
     "«De som gikk inni», sier Samuel, «var like høye som *oss*.»",
     "### Arbeid 9: En maske som passer",
     "På scenen er det også ti vinder, tre søstre og ei trollkjerring. Masken skal ha **dine** mål, ellers ser du ingenting.",
-    { tab: [["Du trenger", "Kan byttes med"], ["Avispapir i strimler, 2 × 8 cm", "Annet tynt papir uten blank overflate"], ["Tapetklister, rørt ut i vann", "3 dl vann og 1 dl hvetemel, rørt glatt"], ["En skål eller ballong på størrelse med ansiktet ditt", "En klump sammenkrøllet avis med teip rundt"], ["Plastfolie, saks, strikk (40 cm)", ""], ["Maling, pensel og garn", ""], ["**Tid:** tre dobbelttimer med tørking imellom. **Hjelp:** en venn som måler", ""]] },
+    { tab: [["Du trenger", "Kan byttes med"], ["Avispapir i strimler, 2 × 8 cm", "Annet tynt papir uten blank overflate"], ["Tapetklister, rørt ut i vann", "3 dl vann og 1 dl hvetemel, rørt glatt"], ["En skål eller ballong på størrelse med ansiktet ditt", "En klump sammenkrøllet avis med teip rundt"], ["Plastfolie, saks, teip, strikk (40 cm)", ""], ["Maling, pensel og garn", ""], ["**Tid:** tre dobbelttimer med tørking imellom. **Hjelp:** en venn som måler", ""]] },
     { ...v.skjema([["Mål på ansiktet", 300], ["cm", 90], ["Brukes til", 250]], 4, { venstre: ["bredde ved tinningene", "midt på øye til midt på øye", "fra øynene til nesetippen", "fra øynene til haka"] }), t: "La vennen måle med et mykt målebånd eller en papirstrimmel. Ikke bruk linjal nær øynene." },
     ark("papirmasje", {}, "Tynne lag, og nesten ingen dråper."),
     { gjor: "1. Dekk formen med plastfolie, så masken slipper.\n2. Legg strimlene på kryss og tvers. **Tre lag.** La hvert lag bli tørt før det neste, eller vent til dagen etter.\n3. Bygg nese, bryn og kinn av sammenkrøllet papir og teip, og dekk med ett lag til.\n4. Når alt er tørt og hardt: Løft masken av, og klipp kanten jevn.\n5. Merk øynene etter målet ditt. Lag hullene minst **3 cm brede**. Klipp dem ut mens masken *ikke* er på ansiktet.\n6. Lag et hull på hver side, 1 cm fra kanten. Fest strikken.\n7. Mal. Husk kapitlet om lys: Mal mørkt i gropene og lyst på det som stikker fram, så synes ansiktet fra bakerste rad.", navn: "Slik gjør du" },
