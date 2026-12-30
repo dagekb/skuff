@@ -1003,7 +1003,7 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   fra dødsannonser, minnesider eller sosiale medier. Fra slekta (Oscars samling, 30. desember 2026): bare gamle bilder der alle som er navngitt er døde eller bildet er svært gammelt, bilder familien har tatt selv,
   og utsnitt fra kirkebøkene. Flyfoto og bilder merket Fylkesarkivet eller NRK er ikke fri til bruk, og bilder med levende personer legges ikke ut uten at de har sagt ja. Mange gårder har samme navn: kontroller kommune, sokn eller gårdsnummer
   (Kartverkets stedsnavn) før et bilde knyttes til en person, og skriv i teksten når folk er ukjente eller bildet bare viser bygda.
-- Innholdet bygger på eierens fars slektsbøker (2005 og 2021–22) og slektsfiler (GEDCOM, 30. desember 2026: 1241 personer i treet), folketellinger, kirkebøker, dødsregistre og
+- Innholdet bygger på eierens fars slektsbøker (2005 og 2021–22) og slektsfiler (GEDCOM, 30. desember 2026: 1242 personer i treet), folketellinger, kirkebøker, dødsregistre og
   aviser. Bøkene, slektsfilene og andre personopplysninger skal aldri inn i repoet, heller ikke skriptene som leser dem.
 - Hver person har ett kort, også når noen er ane på flere måter. `D.par2` er de som har foreldrene et annet sted i treet: kortet får «↔», og personboksen lenker
   til foreldrene. Bare to personer med barn i to ekteskap står to steder, og det står i teksten. I bøkene stopper linjen ned til den andre forelderen, med henvisning til den andre boka.
