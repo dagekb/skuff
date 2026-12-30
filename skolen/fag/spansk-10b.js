@@ -34,12 +34,13 @@ const hor = (s, tekst) => ({ lyd: `<${s}>`, lydtekst: tekst || `<${s}>` });     
 
 /* ---------- Setninger som kan sies på flere måter ----------
    (Yo) = kan være med eller ikke, [a/b] = begge er riktige, « = » mellom to hele setninger. Tidsuttrykk kan stå først eller sist. */
-const utvid = s => { const m = /\(([^()]*)\)|\[([^\[\]]*)\]/.exec(s); if (!m) return [s.replace(/\s+/g, " ").replace(/ ([.,?!])/g, "$1").trim().replace(/^([¿¡]*)(\p{L})/u, (m, a, b) => a + b.toUpperCase())]; return (m[2] !== undefined ? m[2].split("/") : ["", m[1]]).flatMap(x => utvid(s.slice(0, m.index) + x + s.slice(m.index + m[0].length))); };
+const utvid = s => { const m = /\(([^()]*)\)|\[([^\[\]]*)\]/.exec(s); if (!m) return [s.replace(/\s+/g, " ").replace(/ ([.,?!])/g, "$1").replace(/([¿¡]) /g, "$1").trim().replace(/^([¿¡]*)(\p{L})/u, (m, a, b) => a + b.toUpperCase())]; return (m[2] !== undefined ? m[2].split("/") : ["", m[1]]).flatMap(x => utvid(s.slice(0, m.index) + x + s.slice(m.index + m[0].length))); };
 const DAG = "lunes|martes|miércoles|jueves|viernes|sábado|domingo", TIDSL = `(?:ayer|anoche|anteayer|hoy(?! en)|mañana|esta (?:mañana|tarde|noche|semana)|este (?:año|mes|fin de semana|verano)|el (?:año|mes|fin de semana|verano|invierno|${DAG})(?: pasado| próximo)?|(?:la semana|el mes|el año) que viene|la semana pasada|los (?:${DAG}|sábados|domingos|fines de semana)|en (?:verano|invierno|20\\d\\d|19\\d\\d)|de (?:pequeñ[oa]|niñ[oa])|(?<!desde )hace [a-záéíóú]+ (?:años?|días?|mes(?:es)?|semanas?|horas?)|todos los (?:días|veranos|años|sábados|domingos)|normalmente|a veces|por la (?:mañana|tarde|noche)|después(?! de)|luego)`;
 const T1 = new RegExp(`^(${TIDSL}),? (.+)$`, "i"), T2 = new RegExp(`^(.+?),? (${TIDSL})$`, "i"), ordrens = s => s.replace(/[¿?¡!.,;:«»"]/g, "").replace(/\s+/g, " ").trim();
 const flytt = s => { if (/[¿?]| (pero|cuando|porque|aunque|si|que|y|mientras) /i.test(s)) return [s]; const t = ordrens(s), a = T1.exec(t), b = T2.exec(t); return [s, ...(a ? [snu(a[2], a[1])] : []), ...(b ? [snu(b[2], b[1])] : [])]; };
 const snu = (a, b) => { const l = EGNE.test(b.split(" ")[0]) ? b : b[0].toLowerCase() + b.slice(1); return a[0].toUpperCase() + a.slice(1) + " " + l; };
-const alle = s => [...new Set(del(s, " = ").flatMap(utvid).flatMap(flytt))];
+const kjonn = s => /[ai]dos\b/i.test(s) || !/\b(nosotros|vosotros|ellos)\b/i.test(s) ? [s] : [s, s.replace(/\b([NnVv]osotr|[Ee]ll)os\b/g, "$1as")];   // jenter sier nosotras
+const alle = s => [...new Set(del(s, " = ").flatMap(utvid).flatMap(kjonn).flatMap(flytt))];
 const EGNE = /^(Lucía|Mateo|Camila|Thiago|Jonas|Amina|Hugo|Andrés|Carmen|Churro|Taco|Ana|Pablo|Marta|Diego|Elena|Sara|Juan|María|Daniel|Laura|Sevilla|Madrid|Barcelona|Oslo|Bogotá|Bergen|México|España|Noruega|Colombia|Argentina|Perú|Chile|Cuba|Granada|Valencia|Buenos|Picasso|Goya|Gaudí|Frida|Colón|Europa|América|Internet|Navidad)$/;
 const brikker = s => ordrens(s).split(" ").map((w, i) => i || EGNE.test(w) ? w : w[0].toLowerCase() + w.slice(1));
 // Bygg av brikker: uten stor bokstav og tegn, så alle riktige rekkefølger godtas
@@ -64,7 +65,7 @@ const B = {   // lager oppgaver av en setningsbank l
 /* ---------- Oversett ----------  «norsk | spansk (med valgfrie ord) = annen måte | ekstra brikke / brikke || forklaring» */
 const obank = tekst => L(tekst).map(x => { const [a, h = ""] = del(x, "||"), [nb, es, mer = ""] = del(a); if (!es) throw new Error("Oversett: " + x); return { nb, es: alle(es), mer: mer ? mer.split("/").map(y => y.trim()) : [], h }; });
 const OV = (l, tid) => { const los = x => [{ t: `<${x.es[0]}>` }, ...(x.h ? [{ t: x.h }] : [])]; return {
-  bygg: (r, n) => { const x = r.av(vindu(l.filter(x => x.es[0].split(" ").length < 12), n)); return BY(`${sp("bygg", n)} «${x.nb}»`, x.es, x.mer.slice(0, n > 3 ? 3 : 1), los(x), { hint: hj("bygg", n, x.mer.length ? "Det er brikker som ikke skal være med." : `Setningen begynner med <${brikker(x.es[0])[0]}>.`) }); },
+  bygg: (r, n) => { const x = r.av(vindu(l.filter(x => x.es[0].split(" ").length < 12), n)); return BY(`${sp("bygg", n)}${tid ? ` Bruk ${tid}.` : ""} «${x.nb}»`, x.es, x.mer.slice(0, n > 3 ? 3 : 1), los(x), { hint: hj("bygg", n, x.mer.length ? "Det er brikker som ikke skal være med." : `Setningen begynner med <${brikker(x.es[0])[0]}>.`) }); },
   skriv: (r, n) => { const x = r.av(vindu(l, n)); return TE(`${sp("over", n)}${tid ? ` Bruk ${tid}.` : ""} «${x.nb}»`, x.es, los(x), { ...ES, hint: hj("over", n, `Setningen kan begynne med <${brikker(x.es[0]).slice(0, 2).join(" ")}>.`) }); }
 }; };
 /* ---------- Samtaler ----------
@@ -171,6 +172,7 @@ const ROB = {
   plass: "Pronomenet står **foran** det bøyde verbet: <Lo compro.> <No lo compro.>",
   inf: "Med infinitiv kan pronomenet henge bakpå: <Quiero verlo> eller <Lo quiero ver>. Begge er riktige.",
   imp: "I en bekreftende oppfordring henger pronomenet bakpå: <¡Cómpralo!>",
+  to: "To pronomen sammen: Personen kommer først (<me, te, le/se>), og så tingen (<lo, la, los, las>).",
   selo: "<Le> + <lo/la> går ikke. Da blir <le> til <se>: <Se lo doy> (jeg gir det til ham/henne)."
 };
 const OBJ = bank(`¿El libro? [Lo|La|Le] tengo en casa. | Boka? Jeg har den hjemme. | lo |
@@ -183,8 +185,8 @@ Mi abuela [me|yo|mí] llama todos los días. | Bestemoren min ringer meg hver da
 ¿El móvil? No [lo|le|la] encuentro. | Mobilen? Jeg finner den ikke. | lo |
 Es el cumpleaños de Ana. [Le|La|Lo] regalamos un libro. | Ana har bursdag. Vi gir henne en bok. | le |
 Hugo no vino, así que [le|lo|se] escribí un mensaje. | Hugo kom ikke, så jeg skrev en melding til ham. | le |
-Mis padres [nos|nosotros|se] llevan al cine. | Foreldrene våre tar oss med på kino. | me |
-¿[Os|Vosotros|Se] veo mañana, chicos? | Ser jeg dere i morgen, gutter? | me |
+Mis padres [nos|nosotros|se] llevan al cine. | Foreldrene mine tar oss med på kino. | me |
+¿[Os|Vosotros|Se] veo mañana, chicos? | Ser jeg dere i morgen, gutter? | me | | Los
 A mis primos [les|los|le] encanta el mar. | Fetterne mine elsker havet. | les |
 ¿Las entradas? [Las|Los|Les] compré ayer por internet. | Billettene? Jeg kjøpte dem på nettet i går. | las |
 [No lo|Lo no|No le] entiendo. ¿Puedes repetir la pregunta? | Jeg forstår det ikke. Kan du gjenta spørsmålet? | plass |
@@ -194,22 +196,22 @@ La paella está buenísima. ¿Quieres [probarla|probarlo|la probar]? | Paellaen 
 Este jersey es muy bonito. Voy a [comprarlo|comprarla|lo comprar]. | Denne genseren er veldig fin. Jeg skal kjøpe den. | inf |
 ¿La canción? ¡[Escúchala|La escucha|Escúchalo]! Es buenísima. | Sangen? Hør på den! Den er kjempebra. | imp |
 ¿El regalo? [Se lo|Le lo|Lo le] di a mi madre ayer. | Gaven? Jeg ga den til moren min i går. | selo |
-¿Las fotos? [Te las|Las te|Te los] envío esta tarde. | Bildene? Jeg sender dem til deg i ettermiddag. | selo |
+¿Las fotos? [Te las|Las te|Te los] envío esta tarde. | Bildene? Jeg sender dem til deg i ettermiddag. | to |
 A Camila [le|la|se] duele la cabeza desde esta mañana. | Camila har hatt vondt i hodet siden i morges. | le |
 ¿La verdad? No [se la|le la|la se] he dicho a nadie. | Sannheten? Jeg har ikke sagt den til noen. | selo |
 Tus amigos te esperan. ¡[Llámalos|Los llama|Llámalas]! | Vennene dine venter på deg. Ring dem! | imp |
 Ayer vi a Lucía y [la|le lo|se] invité a la fiesta. | I går så jeg Lucía og inviterte henne på festen. | la |`, ROB, "Finn ut hva pronomenet står i stedet for: Er det en ting eller en person, entall eller flertall, hankjønn eller hunkjønn?");
 const OBO = OV(obank(`Jeg kjøper den. (boka: <el libro>) | (Yo) lo compro. | la/le
-Jeg ser henne. | (Yo) la veo. = La veo a ella. | lo/ella
-Kan du hjelpe meg? | ¿Puedes ayudarme? = ¿Me puedes ayudar? = ¿Me ayudas? = ¿Podrías ayudarme? = ¿Me podrías ayudar? | yo/mí || Pronomenet kan henge på infinitiven eller stå foran det bøyde verbet.
+Jeg ser henne. | (Yo) la veo (a ella). | lo/ella
+Kan du hjelpe meg? | ¿Puedes ayudarme? = ¿Me puedes ayudar? = ¿Me ayudas? = ¿Podrías ayudarme? = ¿Me podrías ayudar? = ¿Puede ayudarme? = ¿Me puede ayudar? | yo/mí || Pronomenet kan henge på infinitiven eller stå foran det bøyde verbet.
 Jeg vet det ikke. | (Yo) no lo sé. | la/sabo
-Jeg ga henne en bok. | (Yo) le di un libro. = Le di un libro a ella. | la/doy
+Jeg ga henne en bok. | (Yo) le [di/regalé] un libro (a ella). | la/doy
 Hun elsker meg. | (Ella) me quiere. = (Ella) me ama. | yo/mi
-Vi har alt gjort dem. (leksene: <los deberes>) | (Nosotros) ya los hemos hecho. = Ya los hicimos. | las/lo
+Vi har alt gjort dem. (leksene: <los deberes>) | (Nosotros) ya los hemos hecho. = (Nosotros) los hemos hecho ya. = Ya los hicimos. = Los hicimos ya. = Ya los hemos terminado. | las/lo
 Hva sa du til ham? | ¿Qué le dijiste? = ¿Qué le dijiste a él? = ¿Qué le has dicho? | lo/él
 Jeg skal ringe deg i morgen. | Voy a llamarte mañana. = Te voy a llamar mañana. = Mañana te voy a llamar. = Mañana voy a llamarte. = Te llamo mañana. = Mañana te llamo. = Te llamaré mañana. | tú/ti
 Jeg finner dem ikke. (nøklene: <las llaves>) | (Yo) no las encuentro. | los/les
-Jeg gir den til deg. (gaven: <el regalo>) | (Yo) te lo doy. = Te lo doy a ti. | la/tú || Først til hvem, så hva: <te lo>.
+Jeg gir den til deg. (gaven: <el regalo>) | (Yo) te lo [doy/regalo] (a ti). | la/tú || Først til hvem, så hva: <te lo>.
 Vil du se den? (filmen: <la película>) | ¿Quieres verla? = ¿La quieres ver? = ¿Tú quieres verla? | lo/ella`));
 const OBG = GR(gruppebank(`lo | el móvil ; el billete ; el coche ; el jersey ; un problema ; el pan ; el mapa || Hankjønn entall. Merk at <problema> og <mapa> er hankjønn.
 la | la bici ; la verdad ; la falda ; una foto ; la canción ; la mano || Hunkjønn entall. Merk at <foto> og <mano> er hunkjønn.
@@ -226,7 +228,7 @@ V ¿Me prestas tu bici? | Sí, te la presto. | Sí, la te presto. | Sí, me la p
 v <¿Los has visto?> Hva kan <los> være? | Vennene dine | Lucía | Brillene (<las gafas>) | Døra || <Los> er hankjønn flertall eller en blandet gruppe.
 v <Le dije que no.> Hvem sa jeg nei til? | Til ham eller henne | Til deg og meg | Til dem | Til oss || <Le> er entall. Sammenhengen viser om det er han eller hun, og man kan legge til <a él> eller <a ella>.
 v <Te lo explico mañana.> Hva betyr det? | Jeg forklarer det til deg i morgen | Du forklarer det til meg i morgen | Jeg forklarer deg til ham i morgen | Han forklarer det for oss i morgen || <Te> = til deg, <lo> = det, <explico> = jeg forklarer.
-v Norsk: «Jeg ser den ikke.» Hvor skal <lo> stå på spansk? | Mellom <no> og verbet: <No lo veo.> | Helt først: <Lo no veo.> | Helt sist: <No veo lo.> | Det er det samme || <No> + pronomen + verb. Slik er det alltid.
+v Norsk: «Jeg ser den ikke.» Hvor skal <lo> stå på spansk? | Mellom <no> og verbet: <No lo veo.> | Helt først: <Lo no veo.> | Helt sist: <No veo lo.> | Det er det samme || <No> + pronomen + bøyd verb.
 M Trykk på setningen som er feil. | La conozco muy bien. / No lo he comido. / Conozco la muy bien. / Voy a verla mañana. | 2 || Foran det bøyde verbet: <La conozco.>
 M Trykk på setningen som er feil. | Le doy el libro. / Se lo doy. / Le lo doy. / Te lo doy. | 2 || <Le lo> finnes ikke. Det blir <se lo>.
 M Trykk på setningen som er feil. | Quiero comprarla. / La quiero comprar. / Quiero la comprar. / No la quiero comprar. | 2 || Enten foran <quiero> eller festet til <comprar>, aldri løst imellom.
@@ -235,7 +237,7 @@ G Fyll ut samtalen. | —¿Has hablado con Marta?\\n—Sí, ayer [la|lo|las] vi 
 G Fyll ut samtalen. | —¡Qué camiseta tan bonita!\\n—¿[Te|Tú|Se] gusta? [La|Lo|Las] compré en México.\\n—¿[Me la|La me|Me lo] dejas? || <La camiseta> → <la>. <Me la dejas> = låner du den til meg.`.replace(/\\n/g, "¶"));
 ferd({ id: "es10-objekt", kap: "Mer å si noe med", navn: "Den, det, dem: lo, la, le", ikon: "lo la", om: "Slipp å gjenta ordene, og sett pronomenet på riktig plass.",
   forklar: () => [
-    { t: "Du vil ikke si «boka» fem ganger. På norsk sier du «den» eller «dem». Spansk ser på **kjønn og tall**:", f: tab([["", "Hankjønn", "Hunkjønn"], ["Entall", "<el libro> → **<lo>**", "<la llave> → **<la>**"], ["Flertall", "<los libros> → **<los>**", "<las llaves> → **<las>**"]]) },
+    { t: "Du vil ikke si «boka» fem ganger. På norsk sier du «den» eller «dem». Spansk ser på **kjønn og tall**. I Spania hører du også <le veo> om en mann. Det er godtatt der, men <lo veo> er riktig overalt.", f: tab([["", "Hankjønn", "Hunkjønn"], ["Entall", "<el libro> → **<lo>**", "<la llave> → **<la>**"], ["Flertall", "<los libros> → **<los>**", "<las llaves> → **<las>**"]]) },
     { t: "Pronomenet står **foran** det bøyde verbet. Det er motsatt av norsk.", f: linjer([["¿El libro?", ["Lo", "rod", "den"], ["tengo", "bla", "har jeg"], "en casa."], ["No", ["lo", "rod", "den"], ["tengo", "bla", "har jeg"], "."]]) },
     { t: "Når noe går **til** noen, brukes <me, te, le, nos, os, les>. Det gjelder verb som <dar, decir, escribir, regalar> – og <gustar>, som du kan fra før.", f: linjer([[["Le", "gronn", "til henne/ham"], "doy un regalo."], [["Me", "gronn", "til meg"], "escribe todos los días."]]) },
     { t: "Med infinitiv har du to valg, og begge er like riktige:", f: linjer([["Quiero", ["verlo", "bla"], "."], [["Lo", "bla"], "quiero ver."]]) },
@@ -260,7 +262,7 @@ Me aburre. = Det kjeder meg.
 Depende. = Det kommer an på.
 ¿Qué te parece? = Hva synes du?
 Por un lado … por otro lado … = På den ene siden … på den andre siden …
-Para mí, … = For meg …
+No lo tengo claro. = Jeg er ikke helt sikker.
 Me molesta el ruido. = Bråket plager meg.
 Vale la pena. = Det er verdt det.
 Pienso lo mismo. = Jeg mener det samme.
@@ -297,15 +299,15 @@ En mi opinión, los deberes [son|sean|ser] necesarios. | Etter min mening er lek
 ¿A vosotros [os|vos|les] gustó el concierto? | Likte dere konserten? | hvem |
 Me [encantó|encantaron|encanté] la película de ayer. | Jeg elsket filmen i går. | en | encantar
 Me [parecieron|pareció|parecí] muy aburridos los dos libros. | Jeg synes begge bøkene var veldig kjedelige. | fl | parecer`, RME, "Hva er det som liker, og hva er det som blir likt? Verbet følger det som blir likt.");
-const MEO = OV(obank(`Jeg tror det er en god idé. | (Yo) creo que es una buena idea. = Me parece una buena idea. = Me parece que es una buena idea. = (Yo) pienso que es una buena idea. | ser/está
-Jeg er ikke enig. | (Yo) no estoy de acuerdo. = No estoy de acuerdo contigo. | soy/tengo
-Hva synes du? | ¿Qué te parece? = ¿Qué piensas (tú)? = ¿(Y) tú qué piensas? = ¿Qué opinas (tú)? = ¿Tú qué opinas? | tú/eres
+const MEO = OV(obank(`Jeg tror det er en god idé. | (Yo) [creo/pienso/opino] que es [una buena idea/buena idea]. = Me parece [una buena idea/buena idea]. = Me parece que es [una buena idea/buena idea]. | ser/está
+Jeg er ikke enig. | (Yo) no estoy de acuerdo (contigo). | soy/tengo
+Hva synes du? | ¿Qué te parece? = ¿(Y) a ti qué te parece? = ¿Qué te parece a ti? = ¿Qué piensas (tú)? = ¿(Y) tú qué piensas? = ¿Qué opinas (tú)? = ¿Tú qué opinas? | tú/eres
 Lucía elsker å danse. | A Lucía le encanta bailar. = Lucía ama bailar. | encantan/la
 Du har rett. | (Tú) tienes razón. | eres/estás
-Jeg er interessert i historie. | Me interesa la historia. = A mí me interesa la historia. = (Yo) estoy [interesado/interesada] en la historia. | interesan/soy
-Vi liker ikke kaldt vær. | No nos gusta el frío. = No nos gusta el tiempo frío. = A nosotros no nos gusta el frío. | gustan/nosotros
-Etter min mening er boka bedre enn filmen. | En mi opinión, el libro es mejor que la película. = En mi opinión, es mejor el libro que la película. = Para mí, el libro es mejor que la película. | más/bien
-Jeg synes bildene er fine. | Me parecen bonitas las fotos. = Las fotos me parecen bonitas. = Me parece que las fotos son bonitas. = Creo que las fotos son bonitas. | parece/bonitos
+Jeg er interessert i historie. | Me interesa la historia. = A mí me interesa la historia. = (Yo) estoy [interesado/interesada] en [la historia/historia]. | interesan/soy
+Vi liker ikke kaldt vær. | No nos gusta el frío. = No nos gusta el [tiempo/clima] frío. = A nosotros no nos gusta el frío. | gustan/nosotros
+Etter min mening er boka bedre enn filmen. | En mi opinión, el libro es mejor que la película. = En mi opinión, es mejor el libro que la película. = Para mí, el libro es mejor que la película. = [Creo/Pienso] que el libro es mejor que la película. | más/bien
+Jeg synes bildene er fine. | Me parecen [bonitas/lindas] las [fotos/imágenes]. = Las [fotos/imágenes] me parecen [bonitas/lindas]. = Me parece que las [fotos/imágenes] son [bonitas/lindas]. = Creo que las [fotos/imágenes] son [bonitas/lindas]. | parece/bonitos
 Jeg foretrekker å bo i byen, fordi det er mer å gjøre. | Prefiero vivir en la ciudad porque hay más cosas que hacer. = Prefiero vivir en la ciudad porque hay más cosas para hacer. = Prefiero vivir en la ciudad porque hay más que hacer. | es/tiene`));
 const MED = samtaler(`@ Dere diskuterer skoleuniform.
 Camila: Creo que los uniformes son una buena idea.
@@ -338,7 +340,7 @@ Tú: …
 @ Du vil vite mer.
 Hugo: Creo que los móviles son un problema en clase.
 Tú: …
-= ¿Por qué lo crees? ¿Puedes dar un ejemplo? | Mi móvil es negro y lo compré el año pasado en internet. | No tengo problema móvil. || Å be om en grunn og et eksempel er en god måte å drive samtalen på.
+= ¿Por qué crees eso? ¿Puedes dar un ejemplo? | Mi móvil es negro y lo compré el año pasado en internet. | No tengo problema móvil. || Å be om en grunn og et eksempel er en god måte å drive samtalen på.
 @ Dere planlegger en klassetur.
 Jonas: ¿Qué os parece si vamos a la montaña?
 Tú: …
@@ -390,12 +392,12 @@ No [olvides|olvidas|olvida] las llaves, Marta. | Ikke glem nøklene, Marta. | ne
 ¡No [corras|corres|corre]! El suelo está mojado, Andrés. | Ikke løp! Gulvet er vått, Andrés. | nei |
 [Llámame|Me llama|Llama me] cuando llegues, hijo. | Ring meg når du kommer fram, gutten min. | pron | llamar + me, tú
 [Firme|Firma|Firmas] usted aquí, por favor. | Skriv under her, er De snill. | usted | firmar, usted
-Chicos, [abrid|abres|abra] los libros por la página diez. | Gutter, åpne bøkene på side ti. (Spania) | vos | abrir, vosotros
-[Sé|Ser|Eres] amable con tu hermano, por favor. | Vær snill mot broren din, takk. | uten | ser, tú
+Chicos, [abrid|abres|abra] los libros por la página diez. | Gutter, åpne bøkene på side ti. | vos | abrir, vosotros
+[Sé|Ser|Eres] amable con tu hermano. | Vær grei mot broren din. | uten | ser, tú
 [Ve|Va|Vete a] al médico si te duele tanto, hermano. | Gå til legen hvis det gjør så vondt, bror. | uten | ir, tú
 No [digas|dices|di] nada a mamá. Es una sorpresa, Hugo. | Ikke si noe til mamma. Det er en overraskelse, Hugo. | nei |
-Perdone, [siga|sigue|sigues] todo recto y gire a la izquierda. | Unnskyld, gå rett fram og sving til venstre. (høflig) | usted | seguir, usted
-No me [mires|miras|mira] así, por favor, Sara. | Ikke se på meg sånn, vær så snill, Sara. | nei |`, RIP, "Er det <tú> eller <usted>? Er det <no> foran? Se hvem som får beskjeden.");
+Perdone, [siga|sigue|sigues] todo recto y gire a la izquierda. | Unnskyld, gå rett fram og sving til venstre. | usted | seguir, usted
+No me [mires|miras|mira] así, por favor, Sara. | Ikke se på meg sånn, vær så snill, Sara. | nei |`, RIP, "Er det <tú> eller <usted>? Er det <no> foran? Se hvem som får beskjeden.").map(x => ({ ...x, nb: `<${x.k === "usted" ? "usted" : x.k === "vos" ? "vosotros" : "tú"}>: ${x.nb}` }));   // familie og venner kan også være <usted>, for eksempel i Colombia
 const IPAR = PAR(parbank(`di = decir
 haz = hacer
 ve = ir
@@ -431,11 +433,11 @@ usted (høflig) | Mire esto. ; Pase, por favor. ; Dígame su nombre. ; Siéntese
 const IMS = spm(`v På en dør i Spania står det <EMPUJAR>. Hva gjør du? | Skyver | Trekker | Banker på | Ringer på || <Empujar> = skyve. <Tirar> = trekke. På skilt brukes ofte infinitiv i stedet for imperativ.
 v På et skilt i en park står det <No pisar el césped>. Hva betyr det? | Ikke gå på gresset | Ikke mat fuglene | Ikke plukk blomster | Ikke løp || <Pisar> = tråkke på, <el césped> = gresset.
 v <Prohibido fumar.> Hva betyr det? | Røyking forbudt | Røyking tillatt | Fare for brann | Ingen adgang || <Prohibido> + infinitiv = forbudt å …
-v På en maskin står det <Introduzca una moneda>. Hva skal du gjøre? | Legge på en mynt | Ta en billett | Trykke på knappen | Vente || <Introduzca> er <usted>-formen av <introducir>. Maskiner er høflige.
+v På en maskin står det <Introduzca una moneda>. Hva skal du gjøre? | Putte inn en mynt | Ta en billett | Trykke på knappen | Vente || <Introduzca> er <usted>-formen av <introducir>. Maskiner er høflige.
 v <No tocar. Pintura fresca.> Hvorfor skal du ikke ta på veggen? | Den er nymalt | Den er varm | Den er skitten | Den er gammel || <Pintura fresca> = fersk maling.
 V Una señora mayor te pregunta por la estación. ¿Qué dices? | Siga todo recto, señora. | Sigue todo recto, tía. | Seguir todo recto. | Sigo todo recto. || Til en eldre person du ikke kjenner, passer <usted>.
 V Tu amigo está nervioso por el examen. ¿Qué le dices? | ¡Tranquilo, no te preocupes! | ¡Cállese, por favor! | Prohibido el examen. | Preocúpate mucho. || <Tranquilo> = ro deg ned (til en jente: <tranquila>).
-V Tu hermana sale de casa y llueve. ¿Qué le dices? | Coge el paraguas. | No cojas el paraguas. | Coja el paraguas, señora. | El paraguas es rojo. || <Coge> er <tú>-formen. I mange land i Latin-Amerika sier man <toma> eller <lleva>, fordi <coger> er stygt der.
+V Tu hermana sale de casa y llueve. ¿Qué le dices? | Coge el paraguas. | No cojas el paraguas. | Coja el paraguas, señora. | El paraguas es rojo. || <Coge> er <tú>-formen. I mange land i Latin-Amerika sier man <toma> eller <lleva>, fordi <coger> er et grovt ord mange steder der.
 V Quieres hacerle una foto a alguien. ¿Qué dices? | ¡Sonríe! | ¡Llora! | ¡Duerme! | ¡Corre! || <Sonreír> = smile.
 R Sett oppskriften på <tortilla de patatas> i rekkefølge. | Pela las patatas y córtalas. / Fríe las patatas en aceite. / Mézclalas con los huevos. / Cocina la tortilla por los dos lados. || <Pelar> = skrelle, <freír> = steke i olje, <mezclar> = blande. Potetene blir <las> bakpå verbet.
 R Sett instruksjonen i rekkefølge. | Abre la aplicación. / Escribe tu nombre y tu contraseña. / Elige una foto. / Pulsa «Publicar». || Åpne, logg inn, velg, trykk. <La contraseña> = passordet.
@@ -446,7 +448,7 @@ G Fyll ut beskjeden fra mamma til Hugo. | Hugo: [Haz|Haces|Hace] la cama, [pon|p
 G Fyll ut det legen sier høflig. | [Abra|Abre|Abres] la boca, por favor. Ahora [respire|respira|respiras] profundo. No se [preocupe|preocupa|preocupes], no es grave. || Legen bruker <usted>: <abra, respire, no se preocupe>.
 G Fyll ut det Lucía sier til en venn. | [Mira|Mire|Mirar], es ese autobús. [Sube|Suba|Subir] rápido y [bájate|bájese|bajar] en la plaza. || Til en venn: <tú>-formen.`);
 const IMO = OV(obank(`Åpne døra! (til en venn) | Abre la puerta. | abres/abra
-Vent et øyeblikk. (til en venn) | Espera un momento. = Espera un minuto. = Espérate un momento. | esperas/espere
+Vent et øyeblikk. (til en venn) | [Espera/Espérate] un [momento/minuto/segundo/momentito]. | esperas/espere
 Kom hit! (til en venn) | Ven aquí. = Ven acá. | vienes/venga
 Ikke bekymre deg. (til en venn) | No te preocupes. | preocupas/se
 Fortell meg sannheten. (til en venn) | Dime la verdad. = Cuéntame la verdad. | di/dices
@@ -454,8 +456,8 @@ Ring meg i morgen. (til en venn) | Llámame mañana. | llama/llamas
 Gjør leksene dine. (til en venn) | Haz tus deberes. = Haz los deberes. = Haz tu tarea. = Haz la tarea. | haces/hace
 Vent et øyeblikk. (høflig) | Espere un momento. = Espere usted un momento. = Espere un momento, por favor. = Espere un minuto. | espera/esperas
 Ikke glem nøklene. (til en venn) | No olvides las llaves. = No te olvides las llaves. = No te olvides de las llaves. = No olvides tus llaves. | olvidas/olvida
-Sett deg her. (til en venn) | Siéntate aquí. | sientas/sienta
-Gå rett fram og sving til høyre. (høflig) | Siga todo recto y gire a la derecha. = Siga recto y gire a la derecha. = Vaya todo recto y gire a la derecha. = Siga derecho y [doble/gire] a la derecha. | sigue/gira`));
+Sett deg her. (til en venn) | Siéntate [aquí/acá]. | sientas/sienta
+Gå rett fram og sving til høyre. (høflig) | Siga todo recto y gire a la derecha. = Siga recto y gire a la derecha. = Vaya todo recto y gire a la derecha. = Siga (todo) [recto/derecho] y [doble/gire/tuerza] a la derecha. | sigue/gira`));
 ferd({ id: "es10-imperativo", kap: "Mer å si noe med", navn: "Be noen gjøre noe", ikon: "¡haz!", om: "Oppfordringer til venner og ukjente, skilt og faste uttrykk.",
   forklar: () => [
     { t: "Til en venn (<tú>) bruker du den samme formen som <él/ella> i nåtid. Det holder for de fleste verb: <habla, come, abre, cierra>.", f: linjer([[["Abre", "bla", "åpne"], "la ventana, por favor."], [["Escucha", "bla", "hør på"], "esta canción."]]) },
@@ -496,28 +498,28 @@ Voy a España [para|por] aprender español. | Jeg skal til Spania for å lære s
 [Para|Por] mí, la familia es lo más importante. | For meg er familien det viktigste. | mening |
 El partido se canceló [por|para] la lluvia. | Kampen ble avlyst på grunn av regnet. | aars |
 Entreno tres veces [por|para] semana. | Jeg trener tre ganger i uka. | hver |
-El tren [para|por] Sevilla sale a las nueve. | Toget til Sevilla går klokka ni. | til |
+El tren [para|por] Sevilla sale a las nueve. | Toget til Sevilla går klokka ni. | til | | a
 Había ropa [por|para] toda la habitación. | Det var klær overalt i rommet. | gj |
-¿Hay algo [para|por] beber? | Er det noe å drikke? | hen |
+¿Hay algo [para|por] beber? | Er det noe å drikke? | hen | | de
 [Por|Para] eso no vine ayer. | Det var derfor jeg ikke kom i går. | fast |
 Esta taza es [para|por] el té. | Denne koppen er til te. | bruk |
-Mi abuela lo hizo todo [por|para] sus hijos. | Bestemoren min gjorde alt for barnas skyld. | aars |
+Mi abuela dejó su trabajo [por|para] sus hijos. | Bestemoren min sluttet i jobben for barnas skyld. | aars |
 Tenemos que terminar el trabajo [para|por] mañana. | Vi må gjøre ferdig arbeidet til i morgen. | frist |
 Entramos [por|para] la ventana porque no teníamos llaves. | Vi gikk inn gjennom vinduet fordi vi ikke hadde nøkler. | gj |
-Te cambio mi bocadillo [por|para] tu manzana. | Jeg bytter matpakka mi mot eplet ditt. | bytte |
+Te cambio mi bocadillo [por|para] tu manzana. | Jeg bytter baguetten min mot eplet ditt. | bytte |
 [Por|Para] fin han llegado las vacaciones. | Endelig er ferien kommet. | fast |
 Leo un poco cada noche [para|por] relajarme. | Jeg leser litt hver kveld for å slappe av. | hen |
 Madrid es famosa [por|para] sus museos. | Madrid er kjent for museene sine. | aars |`, RPP, "Peker det **framover** mot et mål, en person eller en frist (<para>), eller **bakover** mot årsaken eller veien dit (<por>)?");
-const PPG = GR(gruppebank(`para | un regalo ___ mi madre ; estudio ___ aprender ; lo necesito ___ el viernes ; ___ mí, es fácil ; el autobús ___ el centro ; gafas ___ leer ; un vaso ___ el agua ; trabajo ___ ganar dinero || Mål, mottaker, frist og hensikt.
-por | gracias ___ todo ; ___ la noche ; viajamos ___ México ; lo vendí ___ diez euros ; ___ ejemplo ; ___ favor ; hablamos ___ videollamada ; una vez ___ mes || Årsak, vei, bytte, middel og faste uttrykk.`), { sorter: "Skal det stå <por> eller <para>? Sorter.", hvilke: "I hvilke uttrykk skal det stå **<#>**?" }, "Tenk mål (<para>) eller vei og årsak (<por>).");
+const PPG = GR(gruppebank(`para | un regalo ___ mi madre ; estudio ___ aprender ; lo necesito ___ el viernes ; ___ mí, es fácil ; una mesa ___ cuatro personas ; gafas ___ leer ; un vaso ___ el agua ; me levanto temprano ___ estudiar || Mål, mottaker, frist og hensikt.
+por | gracias ___ todo ; ayer ___ la noche ; te lo mando ___ correo ; lo vendí ___ diez euros ; ___ ejemplo ; ___ favor ; hablamos ___ videollamada ; una vez ___ mes || Årsak, vei, bytte, middel og faste uttrykk.`), { sorter: "Skal det stå <por> eller <para>? Sorter.", hvilke: "I hvilke uttrykk skal det stå **<#>**?" }, "Tenk mål (<para>) eller vei og årsak (<por>).");
 const PPU = PAR(parbank(`por favor = vær så snill
 por ejemplo = for eksempel
 por fin = endelig
 por eso = derfor
 por supuesto = selvfølgelig
 por lo menos = i det minste
-¿por qué? = hvorfor?
-¿para qué? = hva skal det være godt for?
+¿por qué? = hvorfor? (av hvilken grunn)
+¿para qué? = hvorfor? (med hvilket mål)
 por la noche = om kvelden, om natta
 por todas partes = overalt
 por primera vez = for første gang
@@ -534,8 +536,8 @@ V ¿Para qué estudias español? | Para viajar por América Latina. | Por la ma�
 V ¿Por qué llegaste tarde? | Por el tráfico. | Para el tráfico. | Para llegar tarde. | Por la tarde. || <¿Por qué?> spør om årsaken: <por> + substantiv, eller <porque> + setning.
 V En la cafetería: ¿Para tomar aquí o para llevar? | Para llevar, por favor. | Por llevar, para favor. | Me lo llevo por aquí siempre. | Para siempre. || <Para llevar> = til å ta med.
 G Fyll ut e-posten. | Hola, Mateo: Gracias [por|para] tu mensaje. Tengo una sorpresa [para|por] ti. Te la doy el sábado [por|para] la tarde. || Takk **for**, en overraskelse **til** deg, på ettermiddagen.
-G Fyll ut e-posten. | [Para|Por] mi cumpleaños mis padres me regalaron un viaje [por|para] Andalucía. Fuimos en coche [por|para] carreteras pequeñas. || <Para mi cumpleaños> = til bursdagen. Så reiste de rundt i Andalucía, langs småveier.
-G Fyll ut det guiden sier. | El palacio se construyó [para|por] la familia real. Pasamos [por|para] el jardín [para|por] llegar a la torre. || Til noen, gjennom noe, for å komme fram.
+G Fyll ut e-posten. | Este verano fuimos a Andalucía [para|por] ver a mis abuelos. Viajamos en coche [por|para] carreteras pequeñas y paramos en Ronda [para|por] comer. || For å besøke noen, langs småveier, og for å spise.
+G Fyll ut det guiden sier. | El palacio tiene un comedor [para|por] doscientas personas. Ahora pasamos [por|para] el jardín [para|por] llegar a la torre. || Beregnet på noen, gjennom noe, for å komme fram. <El comedor> = spisesalen.
 G Fyll ut. | Ahorro dinero [para|por] comprar un ordenador. Cuido a los niños de mi vecina [por|para] diez euros la hora. || Hensikt: <para>. Betaling: <por>.
 M Trykk på setningen som er feil. | Este café es para mi padre. / Gracias para la comida. / Te llamo por la noche. / Lo compré por cinco euros. | 1 || <Gracias por la comida.>
 M Trykk på setningen som er feil. | Estudio mucho para sacar buenas notas. / El examen es para el jueves. / Viajamos para toda Europa. / Por fin es viernes. | 2 || Rundt i Europa: <por toda Europa>.`);
@@ -545,7 +547,7 @@ ferd({ id: "es10-porpara", kap: "Mer å si noe med", navn: "Por eller para", iko
     { t: "Bruk <para> slik:", f: tab([["Hva", "Eksempel"], ["mottaker", "<un regalo para ti>"], ["for å", "<Estudio para aprender.>"], ["frist", "<para el lunes>"], ["mening", "<Para mí, es fácil.>"], ["retning", "<el tren para Sevilla>"]]) },
     { t: "Bruk <por> slik:", f: tab([["Hva", "Eksempel"], ["årsak", "<Gracias por la ayuda.>"], ["vei, omkring", "<Paseo por la playa.>"], ["pris, bytte", "<Lo compré por diez euros.>"], ["via", "<por teléfono, por internet>"], ["per", "<dos veces por semana>"]]) },
     { t: "Mange uttrykk med <por> læres som én bit: <por favor, por ejemplo, por fin, por eso, por la mañana, por supuesto>." },
-    { t: "Test deg selv: Kan du si «for å» på norsk, er det alltid <para>.", f: feilrett([["Voy a la tienda por comprar pan.", "Voy a la tienda para comprar pan."]]) }
+    { t: "Test deg selv: Kan du si «for å» på norsk, og det handler om et mål, er det <para>.", f: feilrett([["Voy a la tienda por comprar pan.", "Voy a la tienda para comprar pan."]]) }
   ],
   oppgave: grader([[B.fyll(PP), PPU.par(4), PPG.sorter(2, 3), PPU.b], [B.fyll(PP), PPG.sorter(2, 4), PPU.par(5), PPU.a, av(PPS)], [B.fylle(PP), PPG.hvilke, av(PPS), PPU.a, B.velg(PP)], [B.fylle(PP, 4), av(PPS), B.rett(PP), B.flere(PP)], [B.fylle(PP, 5), av(PPS), B.rett(PP), B.flere(PP)]]),
   rask: (r, n) => { const x = r.av(vindu(PPU_L, n)); return { q: `<${x.a}>`, svar: x.b, feil: andre(r, PPU_L.map(y => y.b), x.b) }; } });
@@ -562,7 +564,7 @@ cuando = når, da
 si = hvis
 aunque = selv om
 además = dessuten
-sin embargo = likevel, men
+sin embargo = likevel
 mientras = mens
 como = siden, ettersom (først i setningen)
 entonces = da, så
@@ -605,10 +607,10 @@ No solo habla español, [sino|pero|aunque] también quechua. | Hun snakker ikke 
 Voy a ir [aunque|porque|así que] no tengo ganas. | Jeg skal dra selv om jeg ikke har lyst. | aunque |
 Dice [que|–|de] no puede venir. | Hun sier (at) hun ikke kan komme. | que |
 Es vegetariana, [es decir|en cambio|aunque], no come carne. | Hun er vegetarianer, det vil si at hun ikke spiser kjøtt. | dvs |`, { ...RBI, dvs: "<Es decir> = det vil si. Det forklarer det du nettopp sa." }, "Hvordan henger de to delene sammen: grunn, følge, motsetning eller tillegg?");
-const BIG = GR(gruppebank(`legge til | y ; además ; también ; no solo … sino también ; incluso ; por otro lado || Dette kommer i tillegg.
-motsetning | pero ; sin embargo ; aunque ; en cambio ; sino ; al contrario || Noe er annerledes enn ventet.
-årsak | porque ; como ; por ; ya que ; gracias a ; a causa de || Hvorfor?
-følge | por eso ; así que ; entonces ; por lo tanto ; como resultado ; de modo que || Hva ble resultatet?`), { sorter: "Hva gjør bindeordet? Sorter.", hvilke: "Hvilke bindeord viser **#**?" }, "Lag en liten setning med hvert ord, og oversett den.");
+const BIG = GR(gruppebank(`legge til | y ; además ; también ; no solo … sino también ; incluso ; en segundo lugar || Dette kommer i tillegg. <Incluso> = til og med, <en segundo lugar> = for det andre.
+motsetning | pero ; sin embargo ; aunque ; en cambio ; sino ; al contrario || Noe er annerledes enn ventet. <Al contrario> = tvert imot.
+årsak | porque ; como ; por ; ya que ; gracias a ; a causa de || Hvorfor? <Ya que> = siden, <gracias a> = takket være, <a causa de> = på grunn av.
+følge | por eso ; así que ; entonces ; por lo tanto ; como resultado ; de modo que || Hva ble resultatet? <Por lo tanto> = derfor, <de modo que> = slik at.`), { sorter: "Hva gjør bindeordet? Sorter.", hvilke: "Hvilke bindeord viser **#**?" }, "Lag en liten setning med hvert ord, og oversett den.");
 const BIS = spm(`V Fullfør: «No fui al concierto porque…» | no tenía entrada. | fui a casa después. | por eso no fui. | además fue bueno. || <Porque> må følges av grunnen.
 V Fullfør: «Estudié mucho, así que…» | aprobé el examen. | porque el examen era difícil. | no me gusta estudiar. | pero soy alumno. || <Así que> må følges av følgen. <Aprobar> = bestå.
 V Fullfør: «Aunque era tarde, …» | seguimos bailando. | porque estábamos cansados. | nos fuimos a dormir pronto porque era tarde. | por eso era de noche. || <Aunque> varsler at det som kommer, er litt uventet.
@@ -618,9 +620,9 @@ C Årsak eller følge? | årsak: porque estaba cansado ; como llovía ; porque n
 R Sett innlegget i rekkefølge. | En primer lugar, la bici es barata. / Además, es buena para la salud. / Sin embargo, es difícil usarla cuando nieva. / En resumen, es una buena opción casi siempre. || Først, dessuten, likevel, kort sagt.
 R Sett historien i rekkefølge. | Como no había autobuses, fuimos a pie. / Entonces empezó a llover. / Por eso llegamos completamente mojados. / Sin embargo, fue el mejor día del viaje. || Årsak, hendelse, følge, og så noe uventet.
 T Bind sammen med ett ord: <Me gusta el mar. No sé nadar.> → <Me gusta el mar, ____ no sé nadar.> | pero / aunque || <Pero> eller <aunque>: Det er en motsetning.
-T Bind sammen med ett ord: <Estoy contenta. He aprobado.> → <Estoy contenta ____ he aprobado.> | porque || Hvorfor er hun glad? <Porque …>
+T Bind sammen med ett ord: <Estoy contenta. He aprobado.> → <Estoy contenta ____ he aprobado.> | porque / ya que / pues || Hvorfor er hun glad? <Porque …>
 T Bind sammen med ett ord: <Tengo un amigo. Vive en Lima.> → <Tengo un amigo ____ vive en Lima.> | que || <Que> = som. På spansk brukes det om både personer og ting.
-T Bind sammen med to ord: <Perdí el tren. Llegué tarde.> → <Perdí el tren, ____ llegué tarde.> | así que / por eso / y por eso || <Así que> eller <por eso>: Det andre er en følge av det første.
+T Bind sammen med to ord: <Perdí el tren. Llegué tarde.> → <Perdí el tren, ____ llegué tarde.> | así que / por eso / por tanto || <Así que> eller <por eso>: Det andre er en følge av det første.
 G Fyll ut. | Me gusta mi barrio [porque|pero|sino] es tranquilo, [pero|porque|e] a veces es aburrido. [Por eso|Porque|Aunque] los sábados voy al centro. || Grunn, motsetning, følge.
 G Fyll ut. | [Aunque|Porque|Si] Thiago vive en Buenos Aires, no le gusta el tango. [En cambio|Es decir|Por eso], le encanta el rock argentino. || Uventet, og så en motsetning.
 G Fyll ut. | [Cuando|Si|Aunque] era pequeña, vivía en un pueblo. [Como|Pero|Así que] no había cine, veíamos películas en la plaza. || <Cuando> = da. <Como> først i setningen = siden.
@@ -640,12 +642,12 @@ para llevar = til å ta med
 por todas partes = overalt
 por primera vez = for første gang
 por cierto = forresten`);
-const BIO = OV(obank(`Jeg vil dra, men jeg har ikke penger. | Quiero ir, pero no tengo dinero. = Quiero ir pero no tengo dinero. = Me quiero ir, pero no tengo dinero. | porque/sino
-Vi ble hjemme fordi det regnet. | Nos quedamos en casa porque llovía. = Nos quedamos en casa porque estaba lloviendo. = Porque llovía nos quedamos en casa. = Como llovía, nos quedamos en casa. | pero/quedaron
+const BIO = OV(obank(`Jeg vil dra, men jeg har ikke penger. | (Yo) quiero [ir/irme/viajar], pero no tengo dinero. = Me quiero ir, pero no tengo dinero. | porque/sino
+Vi ble hjemme fordi det regnet. | Nos quedamos en casa porque llovía. = Nos quedamos en casa porque estaba lloviendo. = Porque llovía nos quedamos en casa. = Como llovía, nos quedamos en casa. = Nos quedamos en casa porque llovió. | pero/quedaron
 Hvis du vil, kan vi gå på kino. | Si quieres, podemos ir al cine. = Podemos ir al cine si quieres. | sí/quieras
-Selv om jeg er trøtt, må jeg lese. | Aunque estoy [cansado/cansada], tengo que estudiar. = Aunque estoy [cansado/cansada], tengo que leer. = Tengo que estudiar aunque estoy [cansado/cansada]. = Aunque estoy [cansado/cansada], debo estudiar. | porque/soy
+Selv om jeg er trøtt, må jeg lese. | Aunque estoy [cansado/cansada], tengo que estudiar. = Aunque estoy [cansado/cansada], tengo que leer. = Tengo que [estudiar/leer] aunque estoy [cansado/cansada]. = Aunque estoy [cansado/cansada], debo estudiar. | porque/soy
 Jeg har en venninne som bor i Chile. | Tengo una amiga que vive en Chile. | quién/viven
-Hun mistet bussen, og derfor kom hun for sent. | (Ella) perdió el autobús y por eso llegó tarde. = (Ella) perdió el autobús, así que llegó tarde. = Perdió el autobús, por eso llegó tarde. | porque/llegaba
+Hun mistet bussen, og derfor kom hun for sent. | (Ella) perdió el [autobús/bus] y por eso llegó tarde. = (Ella) perdió el autobús, así que llegó tarde. = Perdió el autobús, por eso llegó tarde. | porque/llegaba
 Da jeg var liten, likte jeg ikke fisk. | Cuando era [pequeño/pequeña/niño/niña], no me gustaba el pescado. = De [pequeño/pequeña] no me gustaba el pescado. = No me gustaba el pescado cuando era [pequeño/pequeña/niño/niña]. | gustaban/fui
 Det er ikke dyrt, men billig. | No es caro, sino barato. = No es cara, sino barata. | pero/está || Når du retter på noe etter en nektelse, brukes <sino>.`));
 ferd({ id: "es10-bindeord", kap: "Mer å si noe med", navn: "Bindeord", ikon: "y → e", om: "Fordi, derfor, selv om, likevel: bygg lengre og bedre setninger.",
@@ -812,19 +814,19 @@ No pienso [volver|vuelvo|a volver] a ese restaurante. | Jeg har ikke tenkt å dr
 [Me gustaría|Me gusto|Yo gustaría] saber más de historia. | Jeg skulle gjerne visst mer om historie. | gust |
 Camila sueña [con dar|de dar|con da] la vuelta al mundo en bici. | Camila drømmer om å sykle jorda rundt. | sonar |
 A mis padres [les|los|le] gustaría tener una casa en la costa. | Foreldrene mine kunne tenke seg et hus ved kysten. | gust |
-¿[Piensas|Pensas|Piensa] trabajar este verano, Amina? | Har du tenkt å jobbe i sommer, Amina? | pen | pensar, tú
+¿[Piensas|Pensas|Pienso] trabajar este verano, Amina? | Har du tenkt å jobbe i sommer, Amina? | pen | pensar, tú
 No tenemos ganas de [discutir|discutimos|discutiendo]. | Vi har ikke lyst til å krangle. | ganas |
 Mi hermano [espera|esperar|espero] encontrar trabajo pronto. | Broren min håper å finne jobb snart. | inf | esperar
-[Cuando sea mayor|Cuando soy mayor|Cuando fui mayor], quiero tener un perro. | Når jeg blir voksen, vil jeg ha hund. | mayor |`, RDR, "Hva kommer etter det første verbet? Nesten alltid et verb i infinitiv.");
-const DRO = OV(obank(`Jeg vil bli lege. | (Yo) quiero ser [médico/médica]. = Me gustaría ser [médico/médica]. | un/soy || Ingen artikkel foran yrket.
-Jeg kunne tenke meg å bo i Spania. | Me gustaría vivir en España. = A mí me gustaría vivir en España. | gusta/vivo
+[Cuando sea mayor|Cuando soy mayor|Cuando fui mayor], quiero tener un perro. | Når jeg blir voksen, vil jeg ha hund. | mayor | | De mayor`, RDR, "Hva kommer etter det første verbet? Nesten alltid et verb i infinitiv.");
+const DRO = OV(obank(`Jeg vil bli lege. | (Yo) quiero ser [médico/médica/doctor/doctora]. = Me gustaría ser [médico/médica/doctor/doctora]. | un/soy || Ingen artikkel foran yrket.
+Jeg kunne tenke meg å bo i Spania. | Me gustaría vivir en España. = A mí me gustaría vivir en España. = Quisiera vivir en España. | gusta/vivo
 Hva vil du bli når du blir stor? | ¿Qué quieres ser de mayor? = ¿Qué quieres ser cuando seas mayor? = ¿Qué te gustaría ser de mayor? = De mayor, ¿qué quieres ser? | eres/quiere
-Vi har lyst til å reise til Peru. | (Nosotros) tenemos ganas de viajar a Perú. = (Nosotros) tenemos ganas de ir a Perú. | con/viajamos || <Tener ganas de> + infinitiv.
+Vi har lyst til å reise til Peru. | (Nosotros) tenemos ganas de [viajar/ir] [a/al] Perú. | con/viajamos || <Tener ganas de> + infinitiv.
 Jeg håper å se deg snart. | Espero verte pronto. | te/veo || Pronomenet henger på infinitiven: <verte>.
 Hun drømmer om å skrive en bok. | (Ella) sueña con escribir un libro. | de/escribe
 Jeg har tenkt å studere i Bergen. | Pienso estudiar en Bergen. = Tengo pensado estudiar en Bergen. = He pensado estudiar en Bergen. | estudio/de
 Lucía vil bo nær havet. | Lucía quiere vivir cerca del mar. = A Lucía le gustaría vivir cerca del mar. | vive/de
-Etter 10. trinn skal jeg ta et friår. | Después de décimo voy a tomarme un año libre. = Después de décimo voy a tomar un año libre. = Después de décimo me voy a tomar un año libre. | hacer/vamos || <Un año libre> eller <un año sabático>.
+Etter 10. trinn skal jeg ta et friår. | Después de décimo voy a [tomarme/tomar/cogerme] un año [libre/sabático]. = Después de décimo me voy a tomar un año [libre/sabático]. | hacer/vamos || <Un año libre> eller <un año sabático>.
 Vi skulle gjerne lært flere språk. | Nos gustaría aprender más idiomas. = Nos gustaría aprender más lenguas. = A nosotros nos gustaría aprender más idiomas. | gusta/aprendemos
 Jeg vet ikke hva jeg vil bli. | (Yo) no sé qué quiero ser. = No sé qué quiero ser de mayor. = No sé lo que quiero ser. | que/soy || Spørreordet har aksent også her.`));
 const DRP = PAR(parbank(`Quiero … = Jeg vil …
@@ -846,7 +848,7 @@ algún día = en dag
 en el extranjero = i utlandet
 dentro de diez años = om ti år`), { par: "Koble sammen.", a: "Hvordan sier du dette på spansk?", b: "Hva betyr dette?" });
 const DRS = spm(`R Fra det sikreste til det mest usikre. | Voy a estudiar Medicina. / Pienso estudiar Medicina. / Me gustaría estudiar Medicina. || Bestemt plan, noe man har tenkt å gjøre, og et ønske.
-R Sett sammen et svar på «¿Qué planes tienes?». | El año que viene voy a empezar el bachillerato. / Después me gustaría pasar un año en Argentina. / Y algún día sueño con abrir mi propio restaurante. || Nærmeste plan først, så ønsket, så drømmen. <El bachillerato> er den spanske videregående skolen.
+R Sett sammen et svar på «¿Qué planes tienes?». | El año que viene voy a empezar el bachillerato. / Después me gustaría pasar un año en Argentina. / Y algún día sueño con abrir mi propio restaurante. || Nærmeste plan først, så ønsket, så drømmen. <El bachillerato> er den studieforberedende videregående skolen i Spania.
 C Plan eller drøm? | plan: Voy a empezar el lunes. ; Pienso ir en tren. ; Ya he comprado el billete. / drøm: Me gustaría volar. ; Sueño con ser famosa. ; Algún día quiero vivir en Cuba. || <Voy a> og <pienso> er planer. <Me gustaría> og <sueño con> er ønsker.
 V ¿Qué quieres ser de mayor? | Todavía no lo tengo claro, pero me gustan los animales. | Tengo quince años y vivo con mis padres y mi hermana. | Soy bastante alto y tengo el pelo corto. | Sí, quiero mucho a mis padres. || Det er helt greit ikke å vite det. Si heller noe om hva du liker.
 V ¿Te gustaría trabajar en el extranjero? | Sí, me encantaría pasar un año en Chile. | Sí, me gusta el extranjero mucho bueno. | No, trabajaba ayer. | En el extranjero hay gente. || <Me encantaría> er enda sterkere enn <me gustaría>.
@@ -869,7 +871,7 @@ Tú: …
 @ Du er på jobbintervju.
 Señor: ¿Por qué te gustaría trabajar aquí?
 Tú: …
-= Porque me gusta hablar con la gente y quiero aprender. | Porque aquí. | Porque mi madre dice que tengo que venir y no paso nada de tiempo en casa. || To grunner som sier noe om deg. Den siste er kanskje sann, men hjelper deg lite.
+= Porque me gusta hablar con la gente y quiero aprender. | Porque aquí. | Porque mi madre dice que paso demasiado tiempo en casa y que tengo que salir. || To grunner som sier noe om deg. Den siste er kanskje sann, men hjelper deg lite.
 @ En venn er i tvil.
 Mateo: Sueño con ser dibujante, pero es muy difícil.
 Tú: …
@@ -966,20 +968,20 @@ V En el aeropuerto ves «Vuelo cancelado». ¿Qué pasa? | El avión no va a sal
 V ¿Qué necesitas para entrar en un país fuera de Europa? | El pasaporte. | El andén. | El retraso. | La recepción. || <El pasaporte> = pass.
 F ¿Qué puedes hacer en una estación de tren? | comprar un billete ; esperar en el andén | recoger las maletas de un vuelo ; aterrizar || <Recoger> = hente.
 F ¿Qué palabras son lugares? | la costa ; la isla ; la frontera | el retraso ; el billete || Kyst, øy og grense er steder. Forsinkelse og billett er det ikke.
-S <Un billete de ida y vuelta> sirve para ir y volver. | V || Det er tur-retur.
+S Un «billete de ida y vuelta» sirve para ir y volver. | V || Det er tur-retur.
 S Si tu vuelo tiene retraso, sale antes de la hora. | F || Da går det senere: <sale más tarde>.
 G Fyll ut reisebrevet. | El viaje empezó mal: el [vuelo|andén|asiento] tenía tres horas de [retraso|llegada|frontera]. Pero el [paisaje|billete|pasaporte] desde la ventana era increíble. || Fly, forsinkelse, landskap.
 G Fyll ut reisebrevet. | [Nos alojamos|Aterrizamos|Despegamos] en un [albergue|andén|vuelo] cerca de la playa. El último día compré un [recuerdo|retraso|asiento] para mi hermana. || <Alojarse en un albergue> = bo på vandrerhjem.
 v På skjermen står det <Salidas>. Hva finner du der? | Avgangene | Ankomstene | Utsalgene | Toalettene || <Salidas> = avganger. <Llegadas> = ankomster. Over en dør betyr <salida> utgang.
 v Mannen i luka sier <No quedan plazas>. Hva betyr det? | Det er ingen ledige plasser igjen | Billetten er billig | Toget står på plassen | Du må bytte plass || <Quedar> = være igjen, <plaza> = plass (sete).`);
-const RSO = OV(obank(`Jeg vil ha en tur-retur-billett til Granada. | Quiero un [billete/boleto/pasaje] de ida y vuelta [a/para] Granada. = Quisiera un [billete/boleto] de ida y vuelta [a/para] Granada. = Un [billete/boleto] de ida y vuelta [a/para] Granada, por favor. | de/vuelto
+const RSO = OV(obank(`Jeg vil ha en tur-retur-billett til Granada. | Quiero un [billete/boleto/pasaje] de ida y vuelta [a/para] Granada. = Quisiera un [billete/boleto/pasaje] de ida y vuelta [a/para] Granada. = Un [billete/boleto/pasaje] de ida y vuelta [a/para] Granada, por favor. | de/vuelto
 Når går neste tog? | ¿A qué hora sale el próximo tren? = ¿Cuándo sale el próximo tren? = ¿Cuándo sale el siguiente tren? = ¿A qué hora sale el siguiente tren? | son/salir
 Vi mistet flyet. | Perdimos el [vuelo/avión]. = Hemos perdido el [vuelo/avión]. | faltamos/un
-Kofferten min har ikke kommet. | Mi maleta no ha llegado. = No ha llegado mi maleta. = Mi maleta no llegó. | es/he
-Jeg har bestilt et rom for to netter. | He reservado una habitación para dos noches. = Reservé una habitación para dos noches. = Tengo reservada una habitación para dos noches. | por/un
-Er frokosten inkludert? | ¿Está incluido el desayuno? = ¿El desayuno está incluido? = ¿Incluye el desayuno? | es/incluye || <Estar incluido> = være inkludert.
-Toget er en time forsinket. | El tren tiene una hora de retraso. = El tren lleva una hora de retraso. = El tren viene con una hora de retraso. | está/tarde
-Når må vi forlate rommet? | ¿A qué hora tenemos que dejar la habitación? = ¿Cuándo tenemos que dejar la habitación? = ¿A qué hora hay que dejar la habitación? = ¿Cuándo hay que dejar la habitación? | salir/es`));
+Kofferten min har ikke kommet. | Mi [maleta/valija] no ha llegado. = No ha llegado mi [maleta/valija]. = Mi [maleta/valija] no llegó. = Mi maleta no ha llegado todavía. | es/he
+Jeg har bestilt et rom for to netter. | He reservado una habitación para dos noches. = Reservé una habitación para dos noches. = Tengo reservada una habitación para dos noches. = Tengo una reserva para dos noches. = [He reservado/Reservé] un cuarto para dos noches. | por/un
+Er frokosten inkludert? | ¿Está incluido el desayuno? = ¿El desayuno está incluido? = ¿Está el desayuno incluido? = ¿Incluye el desayuno? | es/incluye || <Estar incluido> = være inkludert.
+Toget er en time forsinket. | El tren tiene una hora de retraso. = El tren lleva una hora de retraso. = El tren [viene/llega/va] con una hora de retraso. = El tren tiene un retraso de una hora. = El tren está retrasado una hora. | está/tarde
+Når må vi forlate rommet? | ¿A qué hora tenemos que dejar la habitación? = ¿Cuándo tenemos que dejar la habitación? = ¿A qué hora hay que dejar la habitación? = ¿Cuándo hay que dejar la habitación? = [¿Cuándo/¿A qué hora] debemos dejar la habitación? | salir/es`));
 const tema = (id, kap, navn, ikon, om, G, forklar, egne) => ferd({ id, kap, navn, ikon, om, forklar, oppgave: glose(G, egne, .42), rask: (r, n) => F.es.raskGlose(G, r, n) });
 const RSB = ibilde("es-calle", `tren | Salió de la estación a las nueve y paró en Toledo. | Det dro fra stasjonen klokka ni og stoppet i Toledo. || <La estación> og et stopp i en annen by: toget.
 avion | Tuvimos que estar en el aeropuerto dos horas antes. | Vi måtte være på flyplassen to timer før. || <El aeropuerto> = flyplassen.
@@ -1000,7 +1002,7 @@ tema("es10-reise", "Temaer", "Reise og overnatting", "🧳", "Billetter, forsink
 
 const GVE = glos(`la amistad # vennskap # La [amistad] es muy importante. # Vennskap er veldig viktig.
 el mejor amigo # bestevenn # Diego es mi [mejor amigo]. # Diego er bestevennen min.
-la pareja # kjæreste|par # Hacen una [pareja] muy bonita. # De er et veldig fint par.
+la pareja # kjærestepar|par|kjæreste # Hacen una [pareja] muy bonita. # De er et veldig fint par.
 el novio # kjæreste (gutt)|kjæreste # Su [novio] se llama Pablo. # Kjæresten hennes heter Pablo.
 la novia # kjæreste (jente)|kjæreste # Vive con su [novia]. # Han bor sammen med kjæresten sin.
 la cita # date|avtale|time (hos lege o.l.) # Tengo una [cita] el viernes. # Jeg har en date på fredag.
@@ -1031,7 +1033,7 @@ echar de menos|extrañar # savne # Voy a [echar de menos] a mi hermano. # Jeg ko
 pedir perdón # be om unnskyldning|si unnskyld # Tienes que [pedir perdón]. # Du må be om unnskyldning.
 confiar en # stole på # Puedes [confiar en] mí. # Du kan stole på meg.
 quedar con # avtale å møte|møte # He decidido [quedar con] Ana. # Jeg har bestemt meg for å møte Ana.
-apoyar # støtte # Siempre me quieren [apoyar]. # De vil alltid støtte meg.
+apoyar # støtte # Te voy a [apoyar] siempre. # Jeg skal alltid støtte deg.
 casarse # gifte seg # Mis tíos van a [casarse] en mayo. # Onkelen og tanten min skal gifte seg i mai.
 solo # alene # A veces me siento [solo]. # Noen ganger føler jeg meg alene.`);
 const VEM = samtaler(`@ En venninne ringer. Hun høres trist ut.
@@ -1060,7 +1062,7 @@ Tú: …
 = Mucho, pero hablamos por videollamada todas las semanas. | Sí, de menos y de más. | No, lo eché ayer a la basura, porque ya no funcionaba. || <Echar de menos> = savne. Uttrykket kan ikke oversettes ord for ord.`);
 const VEQ = spm(`C God venn eller ikke? | un buen amigo: Es sincero. ; Guarda tus secretos. ; Te apoya siempre. / un mal amigo: Dice mentiras. ; Es muy egoísta. ; Habla mal de ti. || <Apoyar> = støtte, <hablar mal de> = baksnakke.
 C Positivt eller negativt? | positivo: fiel ; sincero ; gracioso / negativo: egoísta ; celoso ; mentiroso || <Mentiroso> = løgnaktig, av <mentira>.
-R Sett kjærlighetshistorien i rekkefølge. | Se conocieron en una fiesta. / Se enamoraron. / Se casaron en 2010. / Tuvieron dos hijos. || <Conocerse> = bli kjent, <enamorarse> = bli forelsket, <casarse> = gifte seg.
+R Sett kjærlighetshistorien i rekkefølge. | Se conocieron en una fiesta. / Se enamoraron. / Se casaron en 2010. / Dos años después tuvieron su primer hijo. || <Conocerse> = bli kjent, <enamorarse> = bli forelsket, <casarse> = gifte seg.
 R Sett historien i rekkefølge. | Ana y Marta discutieron por una tontería. / Pasaron dos semanas sin hablar. / Marta llamó y pidió perdón. / Hicieron las paces con un helado. || <Una tontería> = en bagatell. Til slutt ble de venner igjen.
 V Tu amigo dice siempre la verdad. ¿Cómo es? | sincero | tímido | celoso | gracioso || <Decir la verdad> = si sannheten.
 V A Pablo le cuesta mucho hablar con gente nueva. ¿Cómo es? | tímido | egoísta | fiel | mentiroso || <Le cuesta> = det er vanskelig for ham.
@@ -1069,17 +1071,17 @@ V ¿Qué haces después de una pelea si quieres seguir siendo amigo? | hacer las
 v <Me llevo bien con mi hermana.> Hva betyr det? | Jeg kommer godt overens med søsteren min | Jeg tar med meg søsteren min | Jeg har det bra hos søsteren min | Søsteren min bærer meg || <Llevarse bien con> er et fast uttrykk.
 v <Tengo cita con el médico.> Hva betyr det? | Jeg har time hos legen | Jeg er på date med legen | Jeg siterer legen | Legen har møtt meg || <Cita> er både date og avtale eller time.
 v <¿Quedamos mañana?> Hva spør personen om? | Om dere skal møtes i morgen | Om dere blir hjemme i morgen | Om det er noe igjen til i morgen | Om i morgen passer dårlig || <Quedar> = avtale å møtes (i Spania).
-S <Echar de menos> y <extrañar> significan lo mismo. | V || Det første er vanligst i Spania, det andre i Latin-Amerika. Begge betyr å savne.
+S «Echar de menos» y «extrañar» significan lo mismo. | V || Det første er vanligst i Spania, det andre i Latin-Amerika. Begge betyr å savne.
 S Si rompes con alguien, seguís siendo novios. | F || Da er det slutt.
 G Fyll ut e-posten til en spørrespalte. | Mi mejor amiga y yo [discutimos|quedamos|confiamos] hace una semana. Ella dijo una [mentira|cita|pandilla] sobre mí. ¿Debo [pedir|dar|hacer] perdón yo? || <Pedir perdón> = be om unnskyldning. <Debo> = bør jeg.
 G Fyll ut. | Mis abuelos se [conocieron|rompieron|discutieron] en un tren. Se [enamoraron|enamoran|enamorar] enseguida y se [casaron|cansaron|casan] un año después. || Alt skjedde en gang: indefinido. Pass på <casarse> (gifte seg) og <cansarse> (bli trøtt).`);
 const VEO = OV(obank(`Jeg savner deg. | Te echo de menos. = Te extraño. | tú/me || <Echar de menos> i Spania, <extrañar> i Latin-Amerika.
 Jeg kommer godt overens med broren min. | Me llevo bien con mi hermano. = (Yo) me llevo bien con mi hermano. | llevo/bueno
-De ble venner igjen. | (Ellos) hicieron las paces. = (Ellas) hicieron las paces. | amigos/hacen
+De ble venner igjen. | (Ellos) hicieron las paces. = (Ellos) se reconciliaron. = (Ellos) volvieron a ser amigos. = (Ellas) volvieron a ser amigas. | amigos/hacen
 Jeg stoler på deg. | (Yo) confío en ti. = Tengo confianza en ti. | tú/a || <Confiar en> + <ti>. Merk aksenten i <confío>.
-Skal vi møtes klokka seks? | ¿Quedamos a las seis? = ¿Nos vemos a las seis? = ¿Nos encontramos a las seis? | son/somos
+Skal vi møtes klokka seks? | ¿Quedamos a las seis? = ¿Nos vemos a las seis? = ¿Nos encontramos a las seis? = ¿Nos juntamos a las seis? | son/somos
 Hun ble forelsket i en musiker. | (Ella) se enamoró de un músico. = (Ella) se enamoró de una música. | en/con || <Enamorarse de>, ikke <en>.
-Kan du gi meg et råd? | ¿Me das un consejo? = ¿Me puedes dar un consejo? = ¿Puedes darme un consejo? | yo/a
+Kan du gi meg et råd? | ¿Me das un consejo? = ¿Me puedes dar un consejo? = ¿Puedes darme un consejo? = ¿Podrías darme un consejo? = ¿Me podrías dar un consejo? | yo/a
 En god venn hører på deg og dømmer deg ikke. | Un buen amigo te escucha y no te juzga. = Una buena amiga te escucha y no te juzga. | bueno/oye || <Juzgar> = dømme. <Bueno> blir <buen> foran hankjønn entall.`));
 const VEB = ibilde("es-emociones", `triste | Mi mejor amigo se mudó a otra ciudad y lo echo mucho de menos. | Bestevennen min flyttet til en annen by, og jeg savner ham mye. || Savn: <triste>.
 enfadado | Leyó mis mensajes sin permiso. ¡No me lo puedo creer! | Hen leste meldingene mine uten lov. Det er ikke til å tro! || <Sin permiso> = uten lov. <Enfadado> = sint.
@@ -1093,8 +1095,8 @@ tema("es10-venner", "Temaer", "Vennskap og forhold", "🤝", "Bli kjent, bli uve
   { t: "Ord for folk og det som er mellom dem:", f: bordL(GVE, 0, 9) },
   { t: "Et vennskap har opp- og nedturer. Verbene følger ofte dette mønsteret:", f: tab([["Spansk", "Norsk"], ["<conocerse>", "bli kjent"], ["<llevarse bien>", "komme godt overens"], ["<discutir>", "krangle"], ["<pedir perdón>", "be om unnskyldning"], ["<hacer las paces>", "bli venner igjen"]]) },
   { t: "<Quedar con> bruker du hele tiden i Spania: avtale å møtes.", f: prat([["Lucía", "¿Quedamos el sábado?"], ["Andrés", "Vale. ¿A qué hora?"], ["Lucía", "A las cinco, en la plaza."]], ["Skal vi møtes på lørdag?", "Greit. Når da?", "Klokka fem, på torget."]) },
-  { t: "Vær forsiktig med <discutir>. Det ligner på «diskutere», men betyr oftest å krangle.", f: feilrett([["Me enamoré en Pablo.", "Me enamoré de Pablo."], ["Confío a ti.", "Confío en ti."]]) },
-  { t: "Savne heter <echar de menos> i Spania og <extrañar> i Latin-Amerika. Skal du gi råd, kan du begynne med <¿Por qué no …?> (hvorfor ikke …) eller <Puedes …> (du kan …)." }
+  { t: "Vær forsiktig med <discutir>. Det ligner på «diskutere», men betyr oftest å krangle. Og pass på det lille ordet etter verbet: <enamorarse de> (forelske seg i) og <confiar en> (stole på).", f: feilrett([["Me enamoré en Pablo.", "Me enamoré de Pablo."], ["Confío a ti.", "Confío en ti."]]) },
+  { t: "Savne heter <echar de menos> i Spania og <extrañar> i Latin-Amerika. Skal du gi råd, kan du begynne med <¿Por qué no …?> (hvorfor ikke …) eller <Puedes …> (du kan …). <La pandilla> er en vanlig vennegjeng i Spania, men i Mexico og Mellom-Amerika tenker folk på en kriminell gjeng." }
 ], [[replikk(VEM), forst(VEQ, 0, 6), VEB], [replikk(VEM), forst(VEQ, 0, 10), VEB], [replikk(VEM), av(VEQ), VEO.bygg, VEB], [replikk(VEM), VEO.bygg, av(VEQ), VEO.skriv], [VEO.skriv, av(VEQ), VEO.bygg]]);
 
 const GME = glos(`la red social # sosialt medium|sosialt nettverk # Es una [red social] nueva. # Det er et nytt sosialt medium.
@@ -1109,7 +1111,7 @@ el periódico|el diario # avis # Mi abuelo lee el [periódico]. # Bestefaren min
 la revista # blad|magasin # Compro una [revista] de música. # Jeg kjøper et musikkblad.
 la prensa # presse # La [prensa] habla del partido. # Pressen skriver om kampen.
 el periodista # journalist (mann)|journalist # El [periodista] hizo una buena pregunta. # Journalisten stilte et godt spørsmål.
-el anuncio # reklame|annonse # Hay demasiados [anuncios]. # Det er for mye reklame.
+el anuncio # annonse|reklame # Hay demasiados [anuncios]. # Det er for mange annonser.
 el titular # overskrift (i avis)|overskrift # Solo leí el [titular]. # Jeg leste bare overskriften.
 la fuente # kilde # ¿Cuál es la [fuente]? # Hva er kilden?
 el vídeo|el video # video # Este [vídeo] tiene mil visitas. # Denne videoen har tusen visninger.
@@ -1152,7 +1154,7 @@ Tú: …
 Camila: Yo solo leo los titulares.
 Tú: …
 = Yo también, a veces, pero el titular no siempre cuenta toda la historia. | Los titulares juegan muy bien este año, pero perdieron el último partido. | No, yo tengo dos. || En overskrift er laget for å fange deg. <Contar> = fortelle.
-@ Du hjelper mormor Carmen.
+@ Du hjelper Carmen, mormoren til Mateo.
 Carmen: No puedo entrar en mi correo.
 Tú: …
 = ¿Recuerda la contraseña? Si no, podemos crear una nueva. | Entre usted, la puerta está abierta. | La oficina de correos está en la calle Mayor, al lado del banco. || Passordet er en god ting å begynne med. Du bruker <usted> til henne.`);
@@ -1167,15 +1169,15 @@ V ¿Quién escribe las noticias? | el periodista | el seguidor | el anuncio | el
 v En artikkel er merket <Publicidad>. Hva betyr det? | Det er betalt reklame | Det er en offentlig sak | Det er en vits | Den er publisert i dag || <Publicidad> = reklame.
 v <Me gusta> på en side ved siden av en tommel. Hva betyr det? | Liker | Følg | Del | Slett || <Dar a me gusta> = trykke liker.
 S Una noticia falsa puede parecer verdadera. | V || Derfor må man sjekke kilden.
-S <Subir una foto> y <borrar una foto> es lo mismo. | F || <Subir> = legge ut, <borrar> = slette.
+S «Subir una foto» y «borrar una foto» es lo mismo. | F || <Subir> = legge ut, <borrar> = slette.
 G Fyll ut rådet. | Usa una [contraseña|pantalla|noticia] larga, no la [compartas|descargues|grabes] con nadie y cámbiala a veces. || <No la compartas> = ikke del det.
 G Fyll ut. | Ayer Camila [subió|borró|bloqueó] un vídeo de su perro. Hoy tiene mil [seguidores|contraseñas|titulares] nuevos y muchos [comentarios|periódicos|usuario]. || La ut video, tusen nye følgere, mange kommentarer.
 G Fyll ut nettvettregelen. | Antes de [compartir|borrar|apagar] una noticia, mira la [fuente|pantalla|batería]. El [titular|móvil|seguidor] no siempre dice la verdad. || Før du deler: sjekk kilden. Overskriften kan lyve.`);
 const MEOo = OV(obank(`Jeg har glemt passordet. | He olvidado la contraseña. = Olvidé la contraseña. = Se me ha olvidado la contraseña. = Me he olvidado de la contraseña. = Se me olvidó la contraseña. | olvidada/el
-Kan du slette bildet? | ¿Puedes borrar la foto? = ¿Puedes borrar esa foto? = ¿Me puedes borrar la foto? = ¿Podrías borrar la foto? | el/borras
+Kan du slette bildet? | ¿Puedes borrar la foto? = ¿Puedes borrar esa foto? = ¿Me puedes borrar la foto? = ¿Podrías borrar la foto? = ¿Puedes eliminar la foto? = ¿Borras la foto? = ¿La foto la puedes borrar? | el/borras
 Hva er kilden? | ¿Cuál es la fuente? | qué/está || <¿Cuál es …?> når du ber om å få peke ut én, ikke <¿Qué es …?>.
-Jeg bruker mobilen for å snakke med vennene mine. | Uso el [móvil/celular] para hablar con mis [amigos/amigas]. = Utilizo el [móvil/celular] para hablar con mis amigos. | por/hablo
-Jeg er tom for strøm. (på mobilen) | No tengo batería. = Estoy sin batería. = Me he quedado sin batería. = Me quedé sin batería. | soy/nada
+Jeg bruker mobilen for å snakke med vennene mine. | Uso el [móvil/celular] para hablar con mis [amigos/amigas]. = Utilizo el [móvil/celular] para hablar con mis [amigos/amigas]. = Uso mi [móvil/celular] para hablar con mis [amigos/amigas]. | por/hablo
+Jeg er tom for strøm. (på mobilen) | No tengo batería. = Estoy sin batería. = Me he quedado sin batería. = Me quedé sin batería. = Mi [móvil/celular] no tiene batería. = No me queda batería. | soy/nada
 Ikke del bildet mitt! (til en venn) | No compartas mi foto. = ¡No compartas mi foto! | compartes/mía
 Vi bruker for mye tid foran skjermen. | Pasamos demasiado tiempo delante de la pantalla. = Pasamos demasiado tiempo frente a la pantalla. = Pasamos demasiado tiempo ante la pantalla. | mucho/para
 Ikke alt som står på internett, er sant. | No todo lo que está en internet es verdad. = No todo lo que hay en internet es verdad. = No todo lo que aparece en internet es verdad. = No todo en internet es verdad. | son/verdadera`));
@@ -1193,7 +1195,7 @@ la basura # søppel # ¿Quién saca la [basura]? # Hvem går ut med søpla?
 el reciclaje # gjenvinning|resirkulering # El [reciclaje] es fácil aquí. # Gjenvinning er lett her.
 el plástico # plast # Uso menos [plástico]. # Jeg bruker mindre plast.
 el vidrio # glass # Esta botella es de [vidrio]. # Denne flaska er av glass.
-el cambio climático # klimaendringer|klimaendringene # El [cambio climático] afecta a todos. # Klimaendringene angår alle.
+el cambio climático # klimaendringer|klimaendringene # El [cambio climático] afecta a todos. # Klimaendringene påvirker alle.
 la contaminación # forurensning # Hay mucha [contaminación]. # Det er mye forurensning.
 la energía solar # solenergi # España produce mucha [energía solar]. # Spania produserer mye solenergi.
 la sequía # tørke # La [sequía] duró dos años. # Tørken varte i to år.
@@ -1226,7 +1228,7 @@ Amina: ¿Dónde tiro esta botella de vidrio?
 Tú: …
 = En el contenedor verde. El amarillo es para el plástico. | En el contenedor azul, con el papel. | La botella es de Pablo, y creo que la trajo de su casa ayer. || I Spania er den grønne containeren til glass, den gule til emballasje og plast, og den blå til papir og papp.
 @ Dere diskuterer skoleveien.
-Thiago: Mi padre me lleva al instituto en coche. Son solo dos kilómetros.
+Hugo: Mi padre me lleva al instituto en coche. Son solo dos kilómetros.
 Tú: …
 = Podrías ir en bici. Contamina menos y llegas igual de rápido. | Dos kilómetros son muchos litros. | El coche es verde y bastante nuevo, así que no contamina nada. || Et råd med en grunn. <Podrías> = du kunne.
 @ Dere hører på nyhetene.
@@ -1244,11 +1246,11 @@ Tú: …
 @ På tur ved en elv.
 Camila: ¿Podemos bañarnos aquí?
 Tú: …
-= Mejor no. El agua está sucia por la fábrica. | Sí, porque está muy contaminada. | No, el baño está ocupado. Hay otro en la segunda planta. || <Contaminado> = forurenset. Den andre svaret gir en veldig dårlig grunn.`);
+= Mejor no. El agua está sucia por la fábrica. | Sí, porque está muy contaminada. | No, el baño está ocupado. Hay otro en la segunda planta. || <Contaminado> = forurenset. Det andre svaret gir en veldig dårlig grunn.`);
 const MIQ = spm(`C Bra eller dårlig for miljøet? | bueno: ir en bici ; reciclar ; plantar árboles ; ahorrar agua / malo: tirar comida ; contaminar el río ; dejar la luz encendida || <Dejar encendido> = la stå på.
 C Hva er av hva? | plástico: la bolsa del supermercado ; el cepillo de dientes / papel: el periódico ; el cuaderno / vidrio: la botella de vino ; la ventana || <El cepillo de dientes> = tannbørsten.
 R Fra best til dårligst for miljøet på en tur på fem kilometer. | en bici / en autobús / en coche con cuatro personas / solo en coche || Sykkelen slipper ikke ut noe. Jo flere som deler motoren, jo mindre blir det på hver.
-R Sett livet til flaska i rekkefølge. | Compras una botella de vidrio. / Bebes el zumo. / Tiras la botella al contenedor verde. / En una fábrica hacen una botella nueva. || Slik virker gjenvinning.
+R Sett livet til flaska i rekkefølge. | Compras zumo en una botella de vidrio. / Bebes el zumo. / Tiras la botella al contenedor verde. / En una fábrica hacen una botella nueva. || Slik virker gjenvinning.
 V No llueve durante muchos meses. ¿Cómo se llama eso? | una sequía | una inundación | un incendio | un reciclaje || <La sequía> = tørke.
 V Llueve muchísimo y el agua entra en las casas. ¿Cómo se llama eso? | una inundación | una sequía | una selva | un humo || <La inundación> = oversvømmelse.
 V ¿Qué energía es renovable? | la energía solar | el petróleo | el carbón | el gas natural || Sola tar ikke slutt. <Petróleo> = olje, <carbón> = kull.
@@ -1258,26 +1260,25 @@ v <Separar la basura> – hva betyr det? | Å kildesortere | Å gå ut med søpl
 v På flaska står det <Retornable>. Hva betyr det? | Den kan leveres tilbake | Den er av plast | Den er tom | Den må ikke åpnes || <Retornar> = returnere.
 S El Amazonas es una selva y también un río. | V || Elva heter <el (río) Amazonas>, og regnskogen kalles <la Amazonia> eller <la selva amazónica>. Navnet brukes om begge.
 S Reciclar y reutilizar significan lo mismo. | F || <Reciclar> = gjøre om til noe nytt. <Reutilizar> = bruke den samme tingen om igjen.
-G Fyll ut plakaten. | [Apaga|Tira|Contamina] la luz, [ahorra|tira|quema] agua y [recicla|ensucia|compra] el papel. ¡El [planeta|humo|vidrio] te lo agradece! || Slå av, spar og gjenvinn. <Agradecer> = takke for.
+G Fyll ut plakaten. | [Apaga|Tira|Contamina] la luz, [ahorra|tira|quema] agua y [recicla|ensucia|rompe] el papel. ¡El [planeta|humo|vidrio] te lo agradece! || Slå av, spar og gjenvinn. <Agradecer> = takke for.
 G Fyll ut avisnotisen. | El [incendio|vidrio|grado] empezó el lunes en el [bosque|contenedor|futuro]. Hacía mucho calor y no llovía: había una gran [sequía|inundación|botella]. || Brann i skogen i tørken.`);
-const MIO = OV(obank(`Vi må ta vare på planeten. | Tenemos que cuidar el planeta. = Hay que cuidar el planeta. = Debemos cuidar el planeta. = Tenemos que cuidar del planeta. | la/cuidamos || <El planeta> er hankjønn, selv om ordet slutter på <-a>.
+const MIO = OV(obank(`Vi må ta vare på planeten. | Tenemos que cuidar el planeta. = Hay que cuidar el planeta. = Debemos cuidar el planeta. = [Tenemos que/Debemos/Hay que] cuidar del planeta. = Tenemos que proteger el planeta. = Tenemos que cuidar nuestro planeta. | la/cuidamos || <El planeta> er hankjønn, selv om ordet slutter på <-a>.
 Biler forurenser mye. | Los coches contaminan mucho. = Los [carros/autos] contaminan mucho. | muy/contamina
-Jeg prøver å bruke mindre plast. | Intento usar menos plástico. = Trato de usar menos plástico. = Intento utilizar menos plástico. | más/uso
+Jeg prøver å bruke mindre plast. | Intento usar menos plástico. = Trato de usar menos plástico. = Intento utilizar menos plástico. = Trato de utilizar menos plástico. = Procuro usar menos plástico. | más/uso
 Hvor kan jeg kaste flaska? | ¿Dónde puedo tirar la botella? = ¿Dónde tiro la botella? = ¿Dónde puedo botar la botella? | tirarse/el
 Hvis vi går til fots, forurenser vi ikke. | Si vamos a pie, no contaminamos. = Si vamos andando, no contaminamos. = Si caminamos, no contaminamos. = No contaminamos si vamos a pie. | sí/pies
 Vi bør kaste mindre mat. | Debemos tirar menos comida. = Deberíamos tirar menos comida. = Tenemos que tirar menos comida. = Hay que tirar menos comida. | pocos/tiramos
-I dag er det varmere enn før. | Hoy hace más calor que antes. | es/mucho || Om været: <hacer calor>. Sammenligning: <más … que>.
+I dag er det varmere enn før. | Hoy hace más calor que antes. = Hoy en día hace más calor que antes. = Ahora hace más calor que antes. | es/mucho || Om været: <hacer calor>. Sammenligning: <más … que>.
 Skogen brant hele natta. | El bosque ardió toda la noche. = El bosque estuvo ardiendo toda la noche. = El bosque se quemó toda la noche. | ardía/cada`));
 tema("es10-miljo", "Temaer", "Miljø og natur", "🌍", "Vann, søppel, skog og klima, og hva man kan gjøre med det.", GMI, () => [
   { t: "Miljø er et vanlig tema på muntlig eksamen, for alle kan mene noe om det. Grunnordene:", f: bordL(GMI, 0, 10) },
   { t: "Verb du trenger når du skal foreslå noe:", f: spalter([["gjør mer", "gronn", ["<reciclar>", "<reutilizar>", "<ahorrar>", "<proteger>", "<plantar>"]], ["gjør mindre", "rod", ["<contaminar>", "<tirar comida>", "<usar plástico>"]]]) },
   { t: "Tre måter å si «vi må» på:", f: linjer([[["Hay que", "bla", "man må"], "ahorrar agua."], [["Tenemos que", "bla", "vi må"], "ahorrar agua."], [["Debemos", "bla", "vi bør, må"], "ahorrar agua."]]) },
-  { t: "I Spania har containerne farger: **grønn** til glass, **gul** til emballasje (plast, bokser og kartonger), **blå** til papir og papp, **brun** til matavfall.", f: spalter([["<verde>", "gronn", ["<el vidrio>"]], ["<amarillo>", "gul", ["<el plástico>", "<las latas>"]], ["<azul>", "bla", ["<el papel>"]], ["<marrón>", "oransje", ["<los restos de comida>"]]]) },
+  { t: "I Spania har containerne farger: **grønn** til glass, **gul** til emballasje (plast, bokser og kartonger), **blå** til papir og papp, **brun** til matavfall.", f: spalter([["<verde>", "gronn", ["<el vidrio>"]], ["<amarillo>", "gul", ["<el plástico>", "<las latas>"]], ["<azul>", "bla", ["<el papel>"]], ["<marrón>", "brun", ["<los restos de comida>"]]]) },
   { t: "Bygg et lite innlegg: problem, grunn, forslag. <Tiramos demasiada comida. Compramos más de lo que necesitamos. Por eso creo que debemos planear mejor las compras.> (Vi kaster for mye mat. Vi kjøper mer enn vi trenger. Derfor mener jeg at vi bør planlegge innkjøpene bedre.)" }
 ], [[replikk(MIS), forst(MIQ, 0, 6)], [replikk(MIS), forst(MIQ, 0, 10)], [replikk(MIS), av(MIQ), MIO.bygg], [replikk(MIS), MIO.bygg, av(MIQ), MIO.skriv], [MIO.skriv, av(MIQ), MIO.bygg]]);
 
 const GJO = glos(`el trabajo # arbeid|jobb # Busco un [trabajo] de verano. # Jeg leter etter en sommerjobb.
-el futuro # framtid # No sé nada del [futuro]. # Jeg vet ingenting om framtida.
 el sueldo # lønn # El [sueldo] es bajo. # Lønna er lav.
 el jefe # sjef (mann)|sjef # Mi [jefe] es muy justo. # Sjefen min er veldig rettferdig.
 el compañero de trabajo # kollega|arbeidskamerat # Es mi [compañero de trabajo]. # Han er kollegaen min.
@@ -1309,7 +1310,7 @@ ganar dinero # tjene penger # Quiero [ganar dinero] este verano. # Jeg vil tjene
 a tiempo parcial # på deltid|deltid # Trabaja [a tiempo parcial]. # Hun jobber deltid.
 en paro # arbeidsledig # Mi vecino está [en paro]. # Naboen min er arbeidsledig.
 encontrar # finne # Es difícil [encontrar] trabajo. # Det er vanskelig å finne jobb.
-contratar # ansette # La empresa va a [contratar] a diez personas. # Bedriften skal ansette ti personer.`).filter(g => g[0] !== "el futuro");
+contratar # ansette # La empresa va a [contratar] a diez personas. # Bedriften skal ansette ti personer.`);
 const JOP = PAR(parbank(`el bombero = apaga incendios
 la peluquera = corta el pelo
 el cocinero = prepara la comida
@@ -1356,21 +1357,21 @@ V Mi madre trabaja solo cuatro horas al día. ¿Cómo trabaja? | a tiempo parcia
 V ¿Qué escribes en un currículum? | los estudios y la experiencia | los secretos y los celos | la lista de la compra | el tiempo de mañana || Utdanning og erfaring.
 v Hvilken setning er riktig om faren din? | <Mi padre es cocinero.> | <Mi padre es un cocinero de.> | <Mi padre está cocinero.> | <Mi padre es cocinera.> || Yrker står uten artikkel, med <ser>, og i riktig kjønn.
 v <El periodista> er en mann. Hva heter en kvinne med samme jobb? | <la periodista> | <la periodisto> | <la periodistesa> | <la periodistora> || Yrker på <-ista> er like for begge: <el/la dentista, el/la artista>.
-S <La policía> puede ser una mujer policía o toda la organización. | V || Sammenhengen avgjør. <El policía> er en mannlig politibetjent.
+S «La policía» puede ser una mujer policía o toda la organización. | V || Sammenhengen avgjør. <El policía> er en mannlig politibetjent.
 S Una persona trabajadora no quiere hacer nada. | F || <Trabajador/a> = arbeidsom. Det motsatte er <perezoso> eller <vago>.
 T Han er <profesor>. Hva er hun? | profesora / la profesora || Ord på <-or> får <-a>.
 T Hun er <enfermera>. Hva er han? | enfermero / el enfermero || <-a> blir <-o>.
 T Han er <actor>. Hva er hun? | actriz / la actriz || Uregelrett, som i «aktør» og «aktrise».
 G Fyll ut søknaden. | Me gustaría trabajar en su [empresa|paro|sueldo] este verano. Soy [responsable|estresante|en paro] y hablo tres idiomas. Le envío mi [currículum|jefe|carpintero]. || <Le envío> = jeg sender Dem.
-G Fyll ut. | A mi hermana le gusta su trabajo: el [sueldo|jefe|estudio] no es alto, pero los [compañeros|incendios|andenes] son simpáticos y el [horario|humo|vuelo] es bueno. || Lønn, kolleger, arbeidstid.`);
+G Fyll ut. | A mi hermana le gusta su trabajo: el [sueldo|incendio|currículum] no es alto, pero los [compañeros|sueldos|andenes] son simpáticos y el [horario|humo|vuelo] es bueno. || Lønn, kolleger, arbeidstid.`);
 const JOO = OV(obank(`Moren min jobber på et sykehus. | Mi madre trabaja en un hospital. | a/trabajo
-Jeg leter etter en sommerjobb. | Busco un trabajo de verano. = Busco trabajo de verano. = Estoy buscando un trabajo de verano. = Busco un trabajo para el verano. | para/buscar || <Buscar> har «etter» innebygd. Ikke <buscar para>.
+Jeg leter etter en sommerjobb. | Busco un trabajo de verano. = Busco trabajo de verano. = Estoy buscando un trabajo de verano. = Busco (un) trabajo para el verano. = Estoy buscando trabajo de verano. | para/buscar || <Buscar> har «etter» innebygd. Ikke <buscar para>.
 Faren min er snekker. | Mi padre es carpintero. | un/está
 Hva jobber du med? (til en venn) | ¿En qué trabajas? = ¿A qué te dedicas? = ¿De qué trabajas? | con/qué || <¿En qué trabajas?> eller <¿A qué te dedicas?>
 Jeg vil tjene penger for å reise. | Quiero ganar dinero para viajar. | por/viajo || Hensikt: <para> + infinitiv.
-Lønna er bra, men arbeidstida er dårlig. | El sueldo es bueno, pero el horario es malo. = El salario es bueno, pero el horario es malo. | la/está
+Lønna er bra, men arbeidstida er dårlig. | El sueldo es bueno, pero el horario es malo. = El salario es bueno, pero el horario es malo. = El [sueldo/salario] está bien, pero el horario es malo. = El [sueldo/salario] es bueno, pero el horario no. | la/está
 Jeg er flittig og ansvarsfull. | (Yo) soy [trabajador/trabajadora] y responsable. = (Yo) soy responsable y [trabajador/trabajadora]. | estoy/tengo
-Hun begynte å jobbe da hun var seksten. | (Ella) empezó a trabajar cuando tenía dieciséis años. = (Ella) empezó a trabajar a los dieciséis años. = (Ella) empezó a trabajar con dieciséis años. = Cuando tenía dieciséis años empezó a trabajar. | tuvo/empezaba || Hendelsen i indefinido, alderen i imperfecto.`));
+Hun begynte å jobbe da hun var seksten. | (Ella) [empezó/comenzó] a trabajar cuando tenía dieciséis años. = (Ella) [empezó/comenzó] a trabajar a los dieciséis (años). = (Ella) empezó a trabajar con dieciséis años. = Cuando tenía dieciséis años empezó a trabajar. | tuvo/empezaba || Hendelsen i indefinido, alderen i imperfecto.`));
 tema("es10-jobb", "Temaer", "Yrker og framtid", "💼", "Yrker, sommerjobb og intervju, og hva slags arbeidsliv du ser for deg.", GJO, () => [
   { t: "Yrker har ofte to former. <-o> blir <-a>, og <-or> blir <-ora>. Ord på <-ista> og <-ante> er gjerne like for begge.", f: tab([["Han", "Hun"], ["<el cocinero>", "<la cocinera>"], ["<el profesor>", "<la profesora>"], ["<el periodista>", "<la periodista>"], ["<el actor>", "<la actriz>"]]) },
   { t: "Når du sier hva noen jobber som, er det ingen artikkel:", f: feilrett([["Mi madre es una abogada.", "Mi madre es abogada."]]) },

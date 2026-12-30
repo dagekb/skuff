@@ -34,12 +34,13 @@ const hor = (s, tekst) => ({ lyd: `<${s}>`, lydtekst: tekst || `<${s}>` });     
 
 /* ---------- Setninger som kan sies på flere måter ----------
    (Yo) = kan være med eller ikke, [a/b] = begge er riktige, « = » mellom to hele setninger. Tidsuttrykk kan stå først eller sist. */
-const utvid = s => { const m = /\(([^()]*)\)|\[([^\[\]]*)\]/.exec(s); if (!m) return [s.replace(/\s+/g, " ").replace(/ ([.,?!])/g, "$1").trim().replace(/^([¿¡]*)(\p{L})/u, (m, a, b) => a + b.toUpperCase())]; return (m[2] !== undefined ? m[2].split("/") : ["", m[1]]).flatMap(x => utvid(s.slice(0, m.index) + x + s.slice(m.index + m[0].length))); };
+const utvid = s => { const m = /\(([^()]*)\)|\[([^\[\]]*)\]/.exec(s); if (!m) return [s.replace(/\s+/g, " ").replace(/ ([.,?!])/g, "$1").replace(/([¿¡]) /g, "$1").trim().replace(/^([¿¡]*)(\p{L})/u, (m, a, b) => a + b.toUpperCase())]; return (m[2] !== undefined ? m[2].split("/") : ["", m[1]]).flatMap(x => utvid(s.slice(0, m.index) + x + s.slice(m.index + m[0].length))); };
 const DAG = "lunes|martes|miércoles|jueves|viernes|sábado|domingo", TIDSL = `(?:ayer|anoche|anteayer|hoy(?! en)|mañana|esta (?:mañana|tarde|noche|semana)|este (?:año|mes|fin de semana|verano)|el (?:año|mes|fin de semana|verano|invierno|${DAG})(?: pasado| próximo)?|(?:la semana|el mes|el año) que viene|la semana pasada|los (?:${DAG}|sábados|domingos|fines de semana)|en (?:verano|invierno|20\\d\\d|19\\d\\d)|de (?:pequeñ[oa]|niñ[oa])|(?<!desde )hace [a-záéíóú]+ (?:años?|días?|mes(?:es)?|semanas?|horas?)|todos los (?:días|veranos|años|sábados|domingos)|normalmente|a veces|por la (?:mañana|tarde|noche)|después(?! de)|luego)`;
 const T1 = new RegExp(`^(${TIDSL}),? (.+)$`, "i"), T2 = new RegExp(`^(.+?),? (${TIDSL})$`, "i"), ordrens = s => s.replace(/[¿?¡!.,;:«»"]/g, "").replace(/\s+/g, " ").trim();
 const flytt = s => { if (/[¿?]| (pero|cuando|porque|aunque|si|que|y|mientras) /i.test(s)) return [s]; const t = ordrens(s), a = T1.exec(t), b = T2.exec(t); return [s, ...(a ? [snu(a[2], a[1])] : []), ...(b ? [snu(b[2], b[1])] : [])]; };
 const snu = (a, b) => { const l = EGNE.test(b.split(" ")[0]) ? b : b[0].toLowerCase() + b.slice(1); return a[0].toUpperCase() + a.slice(1) + " " + l; };
-const alle = s => [...new Set(del(s, " = ").flatMap(utvid).flatMap(flytt))];
+const kjonn = s => /[ai]dos\b/i.test(s) || !/\b(nosotros|vosotros|ellos)\b/i.test(s) ? [s] : [s, s.replace(/\b([NnVv]osotr|[Ee]ll)os\b/g, "$1as")];   // jenter sier nosotras
+const alle = s => [...new Set(del(s, " = ").flatMap(utvid).flatMap(kjonn).flatMap(flytt))];
 const EGNE = /^(Lucía|Mateo|Camila|Thiago|Jonas|Amina|Hugo|Andrés|Carmen|Churro|Taco|Ana|Pablo|Marta|Diego|Elena|Sara|Juan|María|Daniel|Laura|Sevilla|Madrid|Barcelona|Oslo|Bogotá|Bergen|México|España|Noruega|Colombia|Argentina|Perú|Chile|Cuba|Granada|Valencia|Buenos|Picasso|Goya|Gaudí|Frida|Colón|Europa|América|Internet|Navidad)$/;
 const brikker = s => ordrens(s).split(" ").map((w, i) => i || EGNE.test(w) ? w : w[0].toLowerCase() + w.slice(1));
 // Bygg av brikker: uten stor bokstav og tegn, så alle riktige rekkefølger godtas
@@ -64,7 +65,7 @@ const B = {   // lager oppgaver av en setningsbank l
 /* ---------- Oversett ----------  «norsk | spansk (med valgfrie ord) = annen måte | ekstra brikke / brikke || forklaring» */
 const obank = tekst => L(tekst).map(x => { const [a, h = ""] = del(x, "||"), [nb, es, mer = ""] = del(a); if (!es) throw new Error("Oversett: " + x); return { nb, es: alle(es), mer: mer ? mer.split("/").map(y => y.trim()) : [], h }; });
 const OV = (l, tid) => { const los = x => [{ t: `<${x.es[0]}>` }, ...(x.h ? [{ t: x.h }] : [])]; return {
-  bygg: (r, n) => { const x = r.av(vindu(l.filter(x => x.es[0].split(" ").length < 12), n)); return BY(`${sp("bygg", n)} «${x.nb}»`, x.es, x.mer.slice(0, n > 3 ? 3 : 1), los(x), { hint: hj("bygg", n, x.mer.length ? "Det er brikker som ikke skal være med." : `Setningen begynner med <${brikker(x.es[0])[0]}>.`) }); },
+  bygg: (r, n) => { const x = r.av(vindu(l.filter(x => x.es[0].split(" ").length < 12), n)); return BY(`${sp("bygg", n)}${tid ? ` Bruk ${tid}.` : ""} «${x.nb}»`, x.es, x.mer.slice(0, n > 3 ? 3 : 1), los(x), { hint: hj("bygg", n, x.mer.length ? "Det er brikker som ikke skal være med." : `Setningen begynner med <${brikker(x.es[0])[0]}>.`) }); },
   skriv: (r, n) => { const x = r.av(vindu(l, n)); return TE(`${sp("over", n)}${tid ? ` Bruk ${tid}.` : ""} «${x.nb}»`, x.es, los(x), { ...ES, hint: hj("over", n, `Setningen kan begynne med <${brikker(x.es[0]).slice(0, 2).join(" ")}>.`) }); }
 }; };
 /* ---------- Samtaler ----------
@@ -134,8 +135,8 @@ const PAR = (l, q, norsk = "b", hint) => {   // q: { par, a, b }. «a» spør et
 /* ---------- Grupper ----------  «navn | ting ; ting ; ting || forklaring». Sorter, og «hvilke hører til …». nb: tingene er norske */
 const gruppebank = tekst => L(tekst).map(x => { const [p, h = ""] = del(x, "||"), [navn, l] = del(p); return { navn, o: l.split(" ; ").map(y => y.trim()), h }; });
 const GR = (g, q, hint, nb) => { const M = s => nb ? s : `<${s}>`, S = nb ? {} : ES; return {   // q: { sorter, hvilke }, «hvilke» med # der navnet skal stå
-  sorter: (k = 2, m = 3) => (r, n) => { const v = r.trekk(g, Math.min(k, g.length)), t = r.bland(v.flatMap((x, i) => r.trekk(vindu(x.o, n, 6), m).map(w => [w, i]))); return SO(q.sorter, v.map(x => x.navn), t, v.map((x, i) => ({ t: `**${x.navn}:** ${M(t.filter(z => z[1] === i).map(z => z[0]).join(", "))}. ${x.h}` })), { ...S, hint: hint || HINT.C }); },
-  hvilke: (r, n) => { const x = r.av(g), a = r.trekk(vindu(x.o, n, 6), r.hel(2, 3)), b = r.trekk(g.filter(y => y !== x).flatMap(y => vindu(y.o, n, 6)).filter(y => !x.o.includes(y)), 5 - a.length); return FV(q.hvilke.replace("#", x.navn), a, b, [{ t: `**${x.navn}:** ${M(a.join(", "))}. ${x.h}` }], { ...S, hint: hint || HINT.F }); }
+  sorter: (k = 2, m = 3) => (r, n) => { const v = r.trekk(g, Math.min(k, g.length)), t = r.bland(v.flatMap((x, i) => r.trekk(vindu(x.o, n, 6), m).map(w => [w, i]))); return SO(q.sorter, v.map(x => x.navn), t, v.map((x, i) => ({ t: `**${x.navn}:** ${M(t.filter(z => z[1] === i).map(z => z[0].replace(/\.$/, "")).join(", "))}. ${x.h}` })), { ...S, hint: hint || HINT.C }); },
+  hvilke: (r, n) => { const x = r.av(g), a = r.trekk(vindu(x.o, n, 6), r.hel(2, 3)), b = r.trekk(g.filter(y => y !== x).flatMap(y => vindu(y.o, n, 6)).filter(y => !x.o.includes(y)), 5 - a.length); return FV(q.hvilke.replace("#", x.navn), a, b, [{ t: `**${x.navn}:** ${M(a.map(y => y.replace(/\.$/, "")).join(", "))}. ${x.h}` }], { ...S, hint: hint || HINT.F }); }
 }; };
 /* ---------- Snakke og skrive fritt ---------- */
 const snakk = tekst => { const l = L(tekst).map(x => { const [q, svar, betyr, s] = del(x); if (!s) throw new Error("Snakk: " + x); return { q, svar, betyr, s: s.split(" ; ") }; }); return skjul => (r, n) => { const x = r.av(vindu(l, n)); return { type: "snakk", sp: x.q, svar: x.svar, betyr: x.betyr, sjekk: x.s, ...(skjul ? { skjul: true } : {}), ...ES, losning: `<${x.svar}> (${x.betyr})`, hint: skjul ? "Si det først med dine egne ord. Se på eksempelet etterpå." : "Hør hele setningen først, og ta så ett ledd om gangen." }; }; };
@@ -167,22 +168,22 @@ const RIND = {
   aks: "Aksenten avgjør: <hablo> er «jeg snakker», <habló> er «hun snakket». Trykket ligger på den siste vokalen i fortid.",
   skr: "I yo-formen skifter noen verb bokstav så lyden blir den samme: <-car> blir <-qué>, <-gar> blir <-gué> og <-zar> blir <-cé>.",
   y: "Mellom to vokaler blir <i> til <y> i tredje person: <leyó, leyeron>.",
-  nos: "Formen <-amos> og <-imos> er lik i nåtid og fortid. Tidsuttrykket viser hva som menes."
+  nos: "Verb på <-ar> og <-ir> har samme <nosotros>-form i nåtid og fortid (<hablamos, vivimos>), og da viser tidsuttrykket hva som menes. Verb på <-er> skiller: <comemos> (nåtid), <comimos> (fortid)."
 };
 const IND = bank(`Ayer [hablé|hablo|habló] con mi abuela. | I går snakket jeg med bestemoren min. | ar | hablar
 Anoche [cené|ceno|cenó] en casa de Ana. | I går kveld spiste jeg middag hjemme hos Ana. | ar | cenar
 El sábado Lucía [compró|compra|compré] unas zapatillas. | På lørdag kjøpte Lucía et par joggesko. | ar | comprar
-¿[Trabajaste|Trabajas|Trabajó] ayer? | Jobbet du i går? | ar | trabajar
+¿[Trabajaste|Trabajas|Trabajé] ayer? | Jobbet du i går? | ar | trabajar
 Ayer [comí|como|comió] una tortilla enorme. | I går spiste jeg en diger tortilla. | er | comer
 Mateo [escribió|escribe|escribí] un mensaje anoche. | Mateo skrev en melding i går kveld. | er | escribir
 Mis primos [vivieron|viven|vivió] dos años en Perú. | Fetterne mine bodde to år i Peru. | er | vivir
 El año pasado [visitamos|visitáis|visitaron] Granada. | I fjor besøkte vi Granada. | ar | visitar
-¿A qué hora [saliste|sales|salió] de casa ayer? | Når dro du hjemmefra i går? | er | salir
+¿A qué hora [saliste|sales|salí] de casa ayer? | Når dro du hjemmefra i går? | er | salir
 Los chicos [bailaron|bailan|bailó] toda la noche. | Guttene danset hele natta. | ar | bailar
 Camila [aprendió|aprende|aprendí] a tocar la guitarra en 2020. | Camila lærte å spille gitar i 2020. | er | aprender
 Ayer mi hermano [perdió|pierde|perdí] el móvil. | I går mistet broren min mobilen. | er | perder
 La semana pasada [vendimos|vendisteis|vendieron] la bici. | Forrige uke solgte vi sykkelen. | er | vender
-¿[Entendisteis|Entendéis|Entendieron] la película de ayer? | Skjønte dere filmen i går? | er | entender
+¿[Entendisteis|Entendéis|Entendió] la película de ayer? | Skjønte dere filmen i går? | er | entender | Entendieron
 Anoche [volví|vuelvo|volvió] a casa muy tarde. | I går kveld kom jeg veldig sent hjem. | er | volver
 El partido [empezó|empieza|empecé] a las ocho y terminó a las diez. | Kampen begynte klokka åtte og sluttet klokka ti. | aks |
 Mi abuelo [trabajó|trabajo|trabajé] cuarenta años en el puerto. | Bestefaren min jobbet i førti år på havna. | aks | trabajar
@@ -195,34 +196,34 @@ Ayer [saqué|sacé|saco] una buena nota en matemáticas. | I går fikk jeg en go
 [Pagué|Pagé|Pago] las entradas la semana pasada. | Jeg betalte billettene forrige uke. | skr | pagar
 En la fiesta [toqué|tocé|toco] el piano delante de todos. | På festen spilte jeg piano foran alle. | skr | tocar
 Mi padre [leyó|leió|lee] el periódico y no dijo nada. | Faren min leste avisa og sa ingenting. | y | leer
-Mis amigos no [creyeron|creieron|creen] mi historia ayer. | Vennene mine trodde ikke på historien min i går. | y | creer
+Ayer mis amigos no [creyeron|creieron|creen] mi historia. | I går trodde ikke vennene mine på historien min. | y | creer
 Hugo [se cayó|se caió|se cae] de la bici el martes. | Hugo falt av sykkelen på tirsdag. | y | caerse
 Ayer [nos levantamos|nos levantaron|se levantamos] a las siete. | I går sto vi opp klokka sju. | nos | levantarse
 El verano pasado [comimos|comisteis|comieron] pescado casi todos los días. | I fjor sommer spiste vi fisk nesten hver dag. | nos | comer
-¿Dónde [conociste|conoces|conoció] a tu mejor amiga? | Hvor ble du kjent med bestevenninnen din? | er | conocer
+¿Dónde [conociste|conoces|conocí] a tu mejor amiga? | Hvor ble du kjent med bestevenninnen din? | er | conocer
 Mis padres [se conocieron|se conocen|se conoció] en un tren en 2005. | Foreldrene mine møttes på et tog i 2005. | er | conocerse
 El camarero nos [recomendó|recomienda|recomendé] el pescado, y le hicimos caso. | Kelneren anbefalte oss fisken, og vi hørte på ham. | aks | recomendar
 Ayer [abrieron|abren|abrió] una librería nueva en mi calle. | I går åpnet de en ny bokhandel i gata mi. | er | abrir
 ¿Qué te [regalaron|regalan|regaló] tus abuelos? | Hva fikk du i gave av besteforeldrene dine? | ar | regalar
 [Navegué|Navegé|Navego] dos horas por internet y no encontré nada. | Jeg surfet to timer på nettet og fant ingenting. | skr | navegar`, RIND, "Finn først ut hvem som gjorde det, og se så på tidsuttrykket.");
 const INDO = OV(obank(`Jeg jobbet i går. | (Yo) trabajé ayer. | trabajo/trabajó
-I går snakket jeg med Ana. | Ayer hablé con Ana. | habló/hablo
+I går snakket jeg med Ana. | Ayer (yo) hablé con Ana. = (Yo) hablé ayer con Ana. = Hablé con Ana ayer. | habló/hablo
 Vi spiste på en restaurant. | (Nosotros) comimos en un restaurante. | comieron/comisteis
-Lucía kjøpte en bok i går. | Lucía compró un libro ayer. = Ayer compró Lucía un libro. = Ayer compró un libro Lucía. | compré/compra
+Lucía kjøpte en bok i går. | Lucía compró un libro ayer. = Lucía compró ayer un libro. = Ayer compró Lucía un libro. = Ayer compró un libro Lucía. | compré/compra
 Skrev du meldingen? | ¿(Tú) escribiste el mensaje? = ¿Escribiste tú el mensaje? | escribió/escribes
 De bodde i Madrid i to år. | (Ellos) vivieron dos años en Madrid. = (Ellos) vivieron en Madrid (durante) dos años. | viven/vivió
-Jeg kom sent i går. | (Yo) llegué tarde ayer. | llego/llegó || <llegar> blir <llegué>: u-en holder på g-lyden.
+Jeg kom sent i går. | (Yo) llegué tarde ayer. = Ayer (yo) llegué tarde. | llego/llegó || <llegar> blir <llegué>: u-en holder på g-lyden.
 Broren min mistet nøklene. | Mi hermano perdió las llaves. = Mi hermano perdió sus llaves. | pierde/perdí
 Vi danset hele natta. | (Nosotros) bailamos toda la noche. = Toda la noche bailamos. | bailaron/todo
 Hva spiste du i går? | ¿Qué comiste (tú) ayer? = ¿Ayer qué comiste? | comes/comió
-I fjor lærte jeg å svømme. | El año pasado aprendí a nadar. = Aprendí a nadar el año pasado. | aprendió/nado
-Foreldrene mine solgte bilen forrige uke. | Mis padres vendieron el [coche/carro/auto] la semana pasada. | vendió/venden
-Jeg begynte å studere spansk i 2024. | (Yo) empecé a estudiar español en 2024. = En 2024 empecé a estudiar español. | empezé/empezó || <empezar> blir <empecé>: z blir til c foran e.
-Mateo leste hele boka. | Mateo leyó todo el libro. = Mateo leyó el libro entero. | lee/leí
-Ringte dere i går kveld? | ¿(Vosotros) llamasteis anoche? = ¿[Llamasteis/Llamaron] (ustedes) anoche? = ¿Anoche llamasteis? | llamáis/llamó
+I fjor lærte jeg å svømme. | El año pasado (yo) aprendí a nadar. = (Yo) aprendí a nadar el año pasado. | aprendió/nado
+Foreldrene mine solgte bilen forrige uke. | Mis padres vendieron [el/su] [coche/carro/auto] la semana pasada. = Mis papás vendieron el [carro/auto] la semana pasada. | vendió/venden
+Jeg begynte å studere spansk i 2024. | (Yo) [empecé/comencé] a [estudiar/aprender] español en 2024. = En 2024 (yo) [empecé/comencé] a [estudiar/aprender] español. | empezé/empezó || <empezar> blir <empecé>: z blir til c foran e.
+Mateo leste hele boka. | Mateo leyó todo el libro. = Mateo leyó el libro [entero/completo]. | lee/leí
+Ringte dere i går kveld? | ¿(Vosotros) llamasteis anoche? = ¿Llamaron (ustedes) anoche? = ¿Ustedes llamaron anoche? = ¿Anoche [llamasteis/llamaron]? | llamáis/llamó
 Jeg lette etter deg på festen. | Te busqué en la fiesta. = Yo te busqué en la fiesta. | buscé/busco || <buscar> blir <busqué>.`), "indefinido");
 const IVERB = n => ["hablar comprar cenar trabajar visitar bailar", "comer escribir vivir aprender hablar salir abrir", "llamar beber viajar recibir perder volver", "buscar llegar jugar empezar leer sacar", "leer creer tocar pagar almorzar levantarse conocer navegar"][n - 1].split(" ");
-const INDS = GR(gruppebank(`Nåtid (presente) | hablo ; come ; escribes ; viven ; compra ; bebemos ; sale ; trabajan ; llego ; juegas || Trykket ligger på stammen.
+const INDS = GR(gruppebank(`Nåtid (presente) | hablo ; come ; escribes ; viven ; compra ; bebes ; sale ; trabajan ; llego ; juegas || Trykket ligger på stammen.
 Fortid (indefinido) | hablé ; comió ; escribiste ; vivieron ; compró ; bebisteis ; salió ; trabajaron ; llegué ; jugaste || Trykket ligger på endelsen.`), { sorter: "Nåtid eller fortid? Sorter verbene.", hvilke: "Hvilke former er **#**?" }, "Se på endelsen og på aksenten.");
 ferd({ id: "es10-indefinido", kap: "Fortelle om det som har skjedd", navn: "Fortid: indefinido", ikon: "-é -í", om: "Fortell hva du gjorde i går, med regelrette verb.",
   forklar: () => [
@@ -231,7 +232,7 @@ ferd({ id: "es10-indefinido", kap: "Fortelle om det som har skjedd", navn: "Fort
     { t: "Verb på <-er> og <-ir> har samme endelser, så det er bare to sett å lære.", f: F.es.skjema("comer", "indefinido") },
     { t: "Aksenten er ikke pynt. Den skiller mellom to setninger med helt ulik betydning:", f: linjer([[["Hablo", "bla", "jeg snakker"], "con el profesor."], [["Habló", "rod", "hun/han snakket"], "con el profesor."]]) },
     { t: "Noen verb skifter bokstav i <yo>-formen. Lyden skal være den samme foran <e>. Bare <yo> er berørt: <tú buscaste, él llegó, ella empezó>.", f: tab([["Verb", "yo", "Hvorfor"], ["<buscar>", "**<busqué>**", "c foran e uttales som i <cena>, ikke som k"], ["<llegar>", "**<llegué>**", "g foran e uttales som j i <José>, ikke som g"], ["<empezar>", "**<empecé>**", "z skrives nesten aldri foran e"]]) },
-    { t: "Tidsuttrykkene hjelper deg: <ayer> (i går), <anoche> (i går kveld), <la semana pasada> (forrige uke), <el año pasado> (i fjor), <en 2020>. Ser du et slikt ord, er det nesten alltid indefinido.", f: feilrett([["Ayer hablo con Ana.", "Ayer hablé con Ana."]]) }
+    { t: "Tidsuttrykkene hjelper deg: <ayer> (i går), <anoche> (i går kveld), <la semana pasada> (forrige uke), <el año pasado> (i fjor), <en 2020>. Sier du hva du gjorde på et slikt tidspunkt, er det indefinido.", f: feilrett([["Ayer hablo con Ana.", "Ayer hablé con Ana."]]) }
   ],
   oppgave: grader([[B.fyll(IND), (r, n) => F.es.boying(IVERB(n), "indefinido", n, r), INDS.sorter(2, 3), B.velg(IND)], [B.fyll(IND), (r, n) => F.es.boying(IVERB(n), "indefinido", n, r), INDS.hvilke, INDO.bygg, B.velg(IND)], [B.skriv(IND, "indefinido"), (r, n) => F.es.boying(IVERB(n), "indefinido", n, r), B.finn(IND), INDO.bygg, B.fylle(IND)], [B.skriv(IND, "indefinido"), (r, n) => F.es.boying(IVERB(n), "indefinido", n, r), B.rett(IND), INDO.bygg, INDO.skriv], [B.rett(IND), INDO.skriv, B.skriv(IND, "indefinido"), B.flere(IND), (r, n) => F.es.boying(IVERB(n), "indefinido", n, r)]]),
   rask: B.rask(IND) });
@@ -250,13 +251,13 @@ const RUR = {
   decir: "<Decir>: <dije, dijiste, dijo, dijimos, dijisteis, dijeron>. Merk at det heter <dijeron>, ikke <dijieron>.",
   traer: "<Traer>: <traje, trajiste, trajo, trajimos, trajisteis, trajeron>.",
   dar: "<Dar> og <ver> er korte og uten aksent: <di, diste, dio> og <vi, viste, vio>.",
-  i: "Verb på <-ir> som skifter vokal, gjør det i tredje person: <pidió, sintieron, durmió>.",
+  i: "Verb på <-ir> som skifter vokal, gjør det bare i tredje person: <pidió, sintieron, durmió>. De andre formene er som vanlig: <pedí, sentimos, dormiste>.",
   aks: "De uregelrette formene har ikke aksent: <tuvo, hizo, dijo, vino>."
 };
 const INU = bank(`Ayer [fui|voy|fue] al cine. | I går dro jeg på kino. | fui | ir
 El sábado [fuimos|vamos|fueron] a la playa. | På lørdag dro vi til stranda. | fui | ir
 La fiesta [fue|es|fui] genial. | Festen var kjempebra. | fui | ser
-¿Qué [hiciste|haces|hizo] el fin de semana? | Hva gjorde du i helga? | hacer | hacer
+¿Qué [hiciste|haces|hice] el fin de semana? | Hva gjorde du i helga? | hacer | hacer
 Ayer no [hice|hago|hizo] los deberes. | I går gjorde jeg ikke leksene. | hacer | hacer
 Anoche [tuve|tengo|tuvo] un sueño muy raro. | I natt hadde jeg en veldig rar drøm. | tener | tener
 El lunes Lucía [tuvo|tiene|tuve] un examen. | På mandag hadde Lucía en prøve. | tener | tener
@@ -264,9 +265,9 @@ El lunes Lucía [tuvo|tiene|tuve] un examen. | På mandag hadde Lucía en prøve
 Ayer [vi|veo|vio] un accidente en la calle. | I går så jeg en ulykke på gata. | dar | ver
 Mis tíos me [dieron|dan|dio] veinte euros. | Tanten og onkelen min ga meg tjue euro. | dar | dar
 Mateo no [pudo|puede|pude] venir ayer. | Mateo kunne ikke komme i går. | poder | poder
-¿Con quién [viniste|vienes|vino] a la fiesta? | Hvem kom du på festen sammen med? | venir | venir
+¿Con quién [viniste|vienes|vine] a la fiesta? | Hvem kom du sammen med på festen? | venir | venir
 Mi madre [hizo|hize|hace] una tarta para mi cumpleaños. | Moren min lagde en kake til bursdagen min. | hacer | hacer
-¿Dónde [pusiste|pones|puso] mis gafas anoche? | Hvor la du brillene mine i går kveld? | poner | poner
+¿Dónde [pusiste|pones|puse] mis gafas anoche? | Hvor la du brillene mine i går kveld? | poner | poner
 Mis amigos [trajeron|traen|trajieron] pizza a mi casa. | Vennene mine tok med pizza hjem til meg. | traer | traer
 Anoche los niños no [quisieron|quieren|quiso] cenar. | I går kveld ville ikke barna spise middag. | querer | querer
 El profesor nos [dijo|dice|dije] la verdad ayer. | Læreren fortalte oss sannheten i går. | decir | decir
@@ -276,7 +277,7 @@ Ellos [dijeron|dijieron|dicen] que no, y se fueron. | De sa nei, og så dro de. 
 Camila [pidió|pedió|pide] una sopa, y yo, una ensalada. | Camila bestilte en suppe, og jeg en salat. | i | pedir
 Anoche mi hermana [durmió|dormió|duerme] en el sofá. | I natt sov søsteren min på sofaen. | i | dormir
 Lo [supe|sé|supo] ayer, cuando me llamó Ana. | Jeg fikk vite det i går, da Ana ringte meg. | saber | saber
-¿Por qué no me [dijisteis|decís|dijeron] nada ayer? | Hvorfor sa dere ikke noe til meg i går? | decir | decir
+¿Por qué no me [dijisteis|decís|dijo] nada ayer? | Hvorfor sa dere ikke noe til meg i går? | decir | decir | dijeron
 Los dos equipos [fueron|son|fue] muy buenos, pero ganamos nosotros. | Begge lagene var veldig gode, men vi vant. | fui | ser
 Al final no [hubo|hay|hubieron] concierto. | Til slutt ble det ingen konsert. | haber | haber
 Mi abuelo [murió|morió|muere] en 2019. | Bestefaren min døde i 2019. | i | morir
@@ -285,20 +286,20 @@ Nos [sentimos|sentieron|sintimos] muy tristes cuando se fue. | Vi følte oss vel
 ¿Quién [trajo|trae|trayó] los refrescos el sábado? | Hvem tok med brusen på lørdag? | traer | traer
 En 1492 Colón [llegó|llega|llegué] a América y todo cambió. | I 1492 kom Columbus til Amerika, og alt forandret seg. | ar | llegar
 [Quise|Quiero|Quiso] llamarte, pero no tenía batería. | Jeg ville ringe deg, men jeg hadde ikke strøm. | querer | querer`, { ...RUR, haber: "<Hay> blir <hubo> i indefinido. Formen er alltid entall, akkurat som <hay>.", ar: RIND.ar }, "Dette er et uregelrett verb. Hvilken stamme har det i fortid?");
-const INUO = OV(obank(`I går dro jeg på kino. | Ayer fui al cine. | fue/voy
+const INUO = OV(obank(`I går dro jeg på kino. | Ayer (yo) fui al cine. = (Yo) fui al cine ayer. = Fui ayer al cine. | fue/voy
 Hva gjorde du i går? | ¿Qué hiciste ayer? | hizo/haces
-Festen var kjempebra. | La fiesta fue [genial/estupenda/fantástica]. | fui/estuvo
-Jeg hadde en prøve på mandag. | (Yo) tuve un examen el lunes. | tuvo/tengo
+Festen var kjempebra. | La fiesta [fue/estuvo] [genial/estupenda/fantástica/buenísima/increíble/fenomenal]. = La fiesta [fue/estuvo] muy buena. | fui/es || <Fue genial> og <estuvo genial> er like riktige når du sier hvordan festen var.
+Jeg hadde en prøve på mandag. | (Yo) tuve [un examen/una prueba] el lunes. = El lunes (yo) tuve [un examen/una prueba]. = Tuve el lunes un examen. | tuvo/tengo
 Vi var i Peru i to uker. | (Nosotros) estuvimos dos semanas en Perú. = (Nosotros) estuvimos en Perú (durante) dos semanas. | estuvieron/fueron
 De kom ikke i går. | (Ellos) no vinieron ayer. | vino/vienen
-Jeg så en god film. | (Yo) vi una película buena. = Vi una buena película. | vio/veo
-Faren min lagde middag. | Mi padre hizo la cena. | hice/hace
+Jeg så en god film. | (Yo) vi una película buena. = (Yo) vi una buena película. = (Yo) vi una [película/peli] muy buena. = Vi una buena peli. | vio/veo
+Faren min lagde middag. | Mi [padre/papá] [hizo/preparó/cocinó] la cena. | hice/hace
 Jeg kunne ikke sove. | No pude dormir. = Yo no pude dormir. | pudo/puedo
-Hva sa læreren? | ¿Qué dijo [el profesor/la profesora]? | dije/dice
-Vi måtte vente i to timer. | (Nosotros) tuvimos que esperar dos horas. | tuvieron/tenemos
-Besteforeldrene mine ga meg en klokke. | Mis abuelos me dieron un reloj. | dio/di
-Amina tok med kaffe til alle. | Amina trajo café para todos. | trae/traje
-Hvor la du nøklene? | ¿Dónde pusiste las llaves? | puso/pones
+Hva sa læreren? | ¿Qué dijo [el profesor/la profesora/el maestro/la maestra]? | dije/dice
+Vi måtte vente i to timer. | (Nosotros) tuvimos que esperar (durante) dos horas. | tuvieron/tenemos
+Besteforeldrene mine ga meg en klokke. | Mis abuelos me [dieron/regalaron] un reloj. | dio/di
+Amina tok med kaffe til alle. | Amina trajo café [para/a] todos. | trae/traje
+Hvor la du nøklene? | ¿Dónde [pusiste/dejaste] las llaves? | puso/pones
 Han bestilte en tortilla og et glass vann. | (Él) pidió una tortilla y un vaso de agua. | pidí/pide || <Pedir> skifter vokal i tredje person: <pidió>.
 De sa at de ikke ville komme. | (Ellos) dijeron que no querían venir. | dijieron/dicen || Det heter <dijeron>, uten i.`), "indefinido");
 const UVERB = n => ["ir ser hacer tener", "ir hacer tener estar ver dar", "poder venir poner decir querer estar", "decir traer saber pedir dormir hacer", "traer pedir sentirse decir morir ponerse servir venir"][n - 1].split(" ");
@@ -377,10 +378,10 @@ Los domingos [comíamos|comemos|comían] en casa de mis abuelos. | På søndager
 Mis padres [trabajaban|trabajan|trabajaba] mucho en aquella época. | Foreldrene mine jobbet mye på den tida. | ar | trabajar
 De pequeña, Camila [quería|quiere|querías] ser astronauta. | Da Camila var liten, ville hun bli astronaut. | er | querer
 Los sábados [veíamos|vemos|víamos] películas en el sofá. | På lørdager så vi film i sofaen. | ver | ver
-¿Qué [hacías|haces|hacía] cuando no había internet, abuelo? | Hva gjorde du da det ikke fantes internett, bestefar? | er | hacer
+¿Qué [hacías|haces|hacían] cuando no había internet, abuelo? | Hva gjorde du da det ikke fantes internett, bestefar? | er | hacer | hacía
 [Hacía|Hace|Hacías] sol y los pájaros cantaban. | Sola skinte, og fuglene sang. | er | hacer
 Mi hermana y yo [éramos|somos|eramos] muy tímidas. | Søsteren min og jeg var veldig sjenerte. | ser | ser
-Todas las mañanas Thiago [cogía|coge|cogían] el autobús a las siete. | Hver morgen tok Thiago bussen klokka sju. | er | coger
+Todas las mañanas Lucía [cogía|coge|cogían] el autobús a las siete. | Hver morgen tok Lucía bussen klokka sju. | er | coger
 En el pueblo [había|habían|hay] dos bares y una iglesia. | I landsbyen var det to barer og en kirke. | habia | haber
 Antes mucha gente [escribía|escribe|escribían] cartas a mano. | Før skrev mange folk brev for hånd. | er | escribir
 ¿A qué [jugabais|jugáis|jugaban] vosotros en el recreo? | Hva lekte dere i friminuttet? | ar | jugar
@@ -392,20 +393,20 @@ Vosotros siempre [llegabais|llegáis|llegaban] tarde a clase. | Dere kom alltid 
 [Eran|Era|Son] las tres de la madrugada y no podía dormir. | Klokka var tre om natta, og jeg fikk ikke sove. | ser | ser
 Mientras mi padre cocinaba, nosotros [poníamos|ponemos|poniamos] la mesa. | Mens faren min lagde mat, dekket vi bordet. | er | poner
 Cada vez que [veía|vía|veo] a mi primo, me reía mucho. | Hver gang jeg så fetteren min, lo jeg mye. | ver | ver`, RIM, "Er det en vane, eller hvordan noe var? Finn ut hvem det gjelder, og velg endelsen.");
-const IMPO = OV(obank(`Før bodde jeg i Bergen. | Antes (yo) vivía en Bergen. = Vivía en Bergen antes. | vivo/viví
-Da jeg var liten, hadde jeg en hund. | De [pequeño/pequeña/niño/niña] tenía un perro. = Cuando era [pequeño/pequeña/niño/niña], tenía un perro. = Tenía un perro cuando era [pequeño/pequeña/niño/niña]. | tengo/tuve
+const IMPO = OV(obank(`Før bodde jeg i Bergen. | Antes (yo) vivía en Bergen. = Yo antes vivía en Bergen. = (Yo) vivía en Bergen antes. = (Yo) vivía antes en Bergen. | vivo/viví
+Da jeg var liten, hadde jeg en hund. | De [pequeño/pequeña/niño/niña/chico/chica] (yo) tenía un perro. = Cuando (yo) era [pequeño/pequeña/niño/niña/chico/chica], (yo) tenía un perro. = (Yo) tenía un perro cuando (yo) era [pequeño/pequeña/niño/niña/chico/chica]. = Tenía un perro de [pequeño/pequeña]. | tengo/tuve
 Huset var stort. | La casa era grande. | es/fue
-Hver sommer dro vi til fjellet. | Todos los veranos íbamos a la montaña. = Cada verano íbamos a la montaña. | vamos/iban
-Det var mange mennesker på torget. | Había mucha gente en la plaza. = En la plaza había mucha gente. | habían/hay || <Había> er alltid entall, og <gente> er entall på spansk.
-Vi var veldig trøtte. | (Nosotros) estábamos muy cansados. = (Nosotras) estábamos muy cansadas. | éramos/estamos || Tilstander: <estar>.
+Hver sommer dro vi til fjellet. | Todos los veranos (nosotros) íbamos a [la montaña/las montañas]. = Cada verano (nosotros) íbamos a [la montaña/las montañas]. = Íbamos a la montaña cada verano. = Íbamos cada verano a la montaña. = Íbamos todos los veranos a la montaña. | vamos/iban
+Det var mange mennesker på torget. | Había mucha gente en la plaza. = En la plaza había mucha gente. = Había muchas personas en la plaza. = En la plaza había muchas personas. | habían/hay || <Había> er alltid entall, og <gente> er entall på spansk.
+Vi var veldig trøtte. | (Nosotros) estábamos muy cansados. = (Nosotras) estábamos muy cansadas. = Teníamos mucho sueño. | éramos/estamos || Tilstander: <estar>.
 Lucía ville danse. | Lucía quería bailar. | quiere/baila
 Før likte jeg ikke kaffe. | Antes no me gustaba el café. = No me gustaba el café antes. | gusta/gustaban
-På søndager spiste vi hos bestemor. | Los domingos comíamos en casa de [mi abuela/la abuela/nuestra abuela]. | comemos/comían
-Hva het hunden din? | ¿Cómo se llamaba tu perro? | llama/eras
-Vennene mine spilte fotball hver dag. | Mis amigos jugaban al fútbol todos los días. = Todos los días mis amigos jugaban al fútbol. | juegan/jugaba
+På søndager spiste vi hos bestemor. | Los domingos (nosotros) [comíamos/almorzábamos/cenábamos] en casa de [mi abuela/la abuela/nuestra abuela]. = Los domingos comíamos con [mi abuela/la abuela]. | comemos/comían
+Hva het hunden din? | ¿Cómo se llamaba tu perro? = ¿Cuál era el nombre de tu perro? | llama/eras
+Vennene mine spilte fotball hver dag. | Mis amigos [jugaban al/jugaban] fútbol todos los días. = Todos los días mis amigos [jugaban al/jugaban] fútbol. = Mis amigos [jugaban al/jugaban] fútbol cada día. = Mis amigos jugaban todos los días al fútbol. | juegan/jugaba || I Spania heter det <jugar al fútbol>. I Latin-Amerika sier mange <jugar fútbol>.
 Klokka var ti, og jeg var hjemme. | Eran las diez y (yo) estaba en casa. | era/estuve || Klokka står i flertall: <eran las diez>.
-Skolen min hadde ikke gymsal. | Mi [colegio/escuela/instituto] no tenía gimnasio. | tiene/tenían
-Da jeg var barn, leste jeg mye. | Cuando era [niño/niña/pequeño/pequeña], leía mucho. = De [niño/niña/pequeño/pequeña] leía mucho. | leo/leí`), "imperfecto");
+Skolen min hadde ikke gymsal. | Mi [colegio/escuela/instituto] no tenía (un) gimnasio. = En mi [colegio/escuela/instituto] no había gimnasio. | tiene/tenían
+Da jeg var barn, leste jeg mye. | Cuando (yo) era [niño/niña/pequeño/pequeña/chico/chica], (yo) leía mucho. = De [niño/niña/pequeño/pequeña/chico/chica] leía mucho. = Leía mucho cuando era [niño/niña/pequeño/pequeña]. | leo/leí`), "imperfecto");
 const MVERB = n => ["hablar jugar comer vivir", "trabajar tener estar hacer vivir", "ser ir ver tener querer", "ser ir ver levantarse poder saber", "ir ver ser divertirse acostarse decir"][n - 1].split(" ");
 const IMPG = GR(gruppebank(`Slik var det (imperfecto) | Siempre comíamos juntos. ; Era un niño muy tranquilo. ; Hacía mucho frío. ; Los lunes tenía clase de piano. ; De pequeña vivía en el campo. ; Mi abuelo llevaba barba. ; Todos los días íbamos al parque. ; Había mucha gente en la plaza. || Vaner, beskrivelser, vær og bakgrunn.
 Dette skjedde (indefinido) | Ayer comí paella. ; El lunes perdí el tren. ; Nací en Oslo. ; Anoche vimos una película. ; En 2022 fuimos a Cuba. ; Lucía marcó un gol. ; Me llamó a las diez. ; El sábado conocí a Pablo. || Enkelthendelser som er ferdige.`), { sorter: "Forteller setningen hvordan det **pleide å være**, eller hva som **skjedde**?", hvilke: "Hvilke setninger passer til **#**?" }, "Kan du legge til «pleide å» på norsk? Da er det imperfecto.");
@@ -433,28 +434,28 @@ const RPE = {
   ar: "Perfecto er <haber> i nåtid + partisipp. Verb på <-ar> får <-ado>: <hablado>.",
   ir: "Perfecto er <haber> i nåtid + partisipp. Verb på <-er> og <-ir> får <-ido>: <comido, vivido>.",
   hab: "<Haber> bøyes etter person: <he, has, ha, hemos, habéis, han>. Partisippet er alltid likt.",
-  ur: "Uregelrett partisipp: <hecho, visto, dicho, escrito, puesto, roto, abierto, vuelto>.",
+  ur: "Uregelrett partisipp: <hecho, visto, dicho, escrito, puesto, roto, abierto, vuelto, descubierto>.",
   plass: "Ingenting får stå mellom <he> og partisippet. <No, ya> og <me> kommer foran <he>, eller <ya> etter partisippet.",
   aks: "Etter vokal får partisippet aksent: <leído, creído, traído>."
 };
 const PER = bank(`Hoy [he comido|he comer|comido] en casa. | I dag har jeg spist hjemme. | ir | comer
-¿[Has hablado|Has hablar|Ha hablado] con Ana esta mañana? | Har du snakket med Ana i dag tidlig? | ar | hablar
+¿[Has hablado|Has hablar|He hablado] con Ana esta mañana? | Har du snakket med Ana i dag tidlig? | ar | hablar
 Esta semana Lucía [ha estudiado|he estudiado|ha estudiada] mucho. | Denne uka har Lucía lest mye. | hab | estudiar
 Nunca [he viajado|tengo viajado|soy viajado] en avión. | Jeg har aldri reist med fly. | hab | viajar
 [Hemos terminado|Hemos terminados|Han terminado] los deberes. | Vi har gjort ferdig leksene. | hab | terminar
 ¿Alguna vez [has estado|has sido|eres estado] en México? | Har du noen gang vært i Mexico? | ar | estar
 Mis padres no [han llegado|son llegados|ha llegado] todavía. | Foreldrene mine har ikke kommet ennå. | hab | llegar
 Todavía no [he hecho|he hacido|ha hecho] la cama. | Jeg har ikke redd opp senga ennå. | ur | hacer
-¿[Habéis visto|Habéis veído|Hemos visto] mis gafas? | Har dere sett brillene mine? | ur | ver
+¿[Habéis visto|Habéis veído|Hemos visto] mis gafas? | Har dere sett brillene mine? | ur | ver | Han visto
 Hoy el profesor [ha dicho|ha decido|he dicho] algo muy interesante. | I dag har læreren sagt noe veldig interessant. | ur | decir
 Mateo me [ha escrito|ha escribido|han escrito] tres veces hoy. | Mateo har skrevet til meg tre ganger i dag. | ur | escribir
-¿Dónde [has puesto|has ponido|ha puesto] las llaves? | Hvor har du lagt nøklene? | ur | poner
+¿Dónde [has puesto|has ponido|he puesto] las llaves? | Hvor har du lagt nøklene? | ur | poner
 [Se ha roto|Se ha rompido|Es roto] la pantalla del móvil. | Mobilskjermen har gått i stykker. | ur | romperse
 ¿Quién [ha abierto|ha abrido|he abierto] la ventana? | Hvem har åpnet vinduet? | ur | abrir
 Este año [hemos leído|hemos leido|hemos leyido] cinco libros en clase. | I år har vi lest fem bøker i timen. | aks | leer
 Los niños ya [han vuelto|han volvido|ha vuelto] del parque. | Barna har alt kommet tilbake fra parken. | ur | volver
 [No he visto|He no visto|He visto no] esa serie. | Jeg har ikke sett den serien. | plass |
-[Ya lo he hecho|Lo he ya hecho|He lo ya hecho]. | Jeg har alt gjort det. | plass |
+[Ya lo he hecho|Lo he ya hecho|He lo ya hecho]. | Jeg har alt gjort det. | plass | | Lo he hecho ya
 Hoy [me he levantado|he me levantado|he levantadome] a las seis. | I dag har jeg stått opp klokka seks. | plass | levantarse
 Este verano [ha hecho|ha hacido|he hecho] muchísimo calor. | Denne sommeren har det vært veldig varmt. | ur | hacer
 ¿Por qué no me [has creído|has creido|has creyido]? | Hvorfor har du ikke trodd på meg? | aks | creer
@@ -482,22 +483,22 @@ descubierto = descubrir
 leído = leer
 traído = traer`), { par: "Koble partisippet til verbet.", a: "Hva er partisippet til dette verbet?", b: "Hvilket verb kommer partisippet fra?" }, "");
 const PERO = OV(obank(`Jeg har spist. | (Yo) he comido. | ha/comer
-Har du sett denne filmen? | ¿Has visto (tú) esta película? | ha/veído
+Har du sett denne filmen? | ¿(Tú) has visto esta [película/peli]? = ¿Has visto tú esta película? | ha/veído
 Vi har ikke vært i Spania. | (Nosotros) no hemos estado en España. | sido/han
-Jeg har aldri spist paella. | (Yo) nunca he comido paella. = No he comido nunca paella. = No he comido paella nunca. | ha/como || <Nunca> foran verbet trenger ikke <no>.
+Jeg har aldri spist paella. | (Yo) nunca he comido paella. = No he comido nunca paella. = No he comido paella nunca. = Jamás he comido paella. | ha/como || <Nunca> foran verbet trenger ikke <no>.
 Hva har du gjort i dag? | ¿Qué has hecho hoy? = ¿Hoy qué has hecho? | hacido/ha
-Foreldrene mine har kjøpt en ny bil. | Mis padres han comprado un [coche/carro/auto] nuevo. = Mis padres han comprado un nuevo [coche/carro/auto]. | ha/comprar
+Foreldrene mine har kjøpt en ny bil. | Mis padres han comprado un [coche/carro/auto] nuevo. = Mis padres han comprado un nuevo [coche/carro/auto]. = Mis papás han comprado un [carro/auto] nuevo. | ha/comprar
 Lucía har skrevet et brev. | Lucía ha escrito una carta. | escribido/han
-Har dere gjort leksene? | ¿Habéis hecho los deberes? = ¿Han hecho (ustedes) [los deberes/la tarea]? = ¿Habéis hecho la tarea? | hacido/hemos
-Jeg har mistet mobilen min. | He perdido mi [móvil/celular]. = He perdido el [móvil/celular]. | ha/perder
-Toget har ikke kommet ennå. | El tren no ha llegado todavía. = El tren todavía no ha llegado. = Todavía no ha llegado el tren. = El tren aún no ha llegado. = El tren no ha llegado aún. | es/han || <Todavía no> eller <no … todavía>, begge er riktige.
+Har dere gjort leksene? | ¿Habéis hecho los deberes? = ¿Han hecho (ustedes) [los deberes/la tarea]? = ¿Ustedes han hecho [los deberes/la tarea]? = ¿Habéis hecho [la tarea/las tareas]? | hacido/hemos
+Jeg har mistet mobilen min. | (Yo) he perdido [mi/el] [móvil/celular/teléfono]. = Se me ha perdido el [móvil/celular]. | ha/perder
+Toget har ikke kommet ennå. | El tren no ha llegado todavía. = El tren todavía no ha llegado. = Todavía no ha llegado el tren. = El tren aún no ha llegado. = El tren no ha llegado aún. = Aún no ha llegado el tren. = Todavía el tren no ha llegado. = El tren [todavía/aún] no ha venido. = El tren no ha venido [todavía/aún]. | es/han || <Todavía no> eller <no … todavía>, begge er riktige.
 Har du noen gang vært i Mexico? | ¿Alguna vez has estado en México? = ¿Has estado alguna vez en México? = ¿Has estado en México alguna vez? | sido/ha
 Hvem har åpnet døra? | ¿Quién ha abierto la puerta? | abrido/han
-De har alt dratt. | (Ellos) ya se han ido. = (Ellas) ya se han ido. | son/ha
+De har alt dratt. | (Ellos) ya se han ido. = (Ellos) se han ido ya. = Ya se han marchado. | son/ha
 Jeg har stått opp sent i dag. | Hoy me he levantado tarde. = Me he levantado tarde hoy. | levantarme/ha`), "perfecto");
 const PVERB = n => ["hablar comer vivir viajar", "estar tener comprar salir beber", "hacer ver escribir decir", "poner abrir romper volver levantarse", "leer traer descubrir morir ducharse"][n - 1].split(" ");
-const PERR = spm(`v ¿Has desayunado? Hvem ville sagt dette klokka 11, samme dag? | Mange i Spania | Ingen, det er feil | Bare lærere | Bare små barn || I Spania brukes perfecto om det som har skjedd i dag.
-v En venn i Mexico spør om du har spist frokost i dag. Hva sier hen mest sannsynlig? | <¿Ya desayunaste?> | <¿Ya desayunas?> | <¿Ya desayunar?> | <¿Ya desayunabas?> || I store deler av Latin-Amerika bruker folk indefinido der man i Spania ofte bruker perfecto.
+const PERR = spm(`v ¿Has desayunado? Hvem ville sagt dette klokka 11, samme dag? | Mange i Spania | Ingen, for det er feil | Bare folk i Argentina | Folk flest i Mexico || I Spania brukes perfecto om det som har skjedd i dag.
+v En venn i Mexico spør om du har spist frokost i dag. Hva sier vennen mest sannsynlig? | <¿Ya desayunaste?> | <¿Ya desayunas?> | <¿Ya desayunar?> | <¿Ya desayunabas?> || I store deler av Latin-Amerika bruker folk indefinido der man i Spania ofte bruker perfecto.
 v <Hoy he visto a Ana> og <Hoy vi a Ana>. Hva er forskjellen? | De betyr det samme, men brukes på ulike steder | Bare den første er riktig spansk | Den andre er framtid | Den første er mer høflig || Den første er vanligst i Spania, den andre i det meste av Latin-Amerika. Begge er riktige.
 s Etter <ayer> bruker man perfecto: <Ayer he comido.> | F || <Ayer> er avsluttet tid, så det heter <Ayer comí>.
 s Partisippet i perfecto er likt for alle personer. | V || <He comido, han comido, hemos comido.>
@@ -505,13 +506,13 @@ s <Tengo comido> betyr «jeg har spist». | F || Norsk bruker «har», men spans
 s <Ella es venida> betyr «hun har kommet». | F || Noen språk bruker «er» her, men spansk bruker alltid <haber>: <Ella ha venido.>
 C Spania eller Latin-Amerika: Hvor hører du dette oftest? | Spania: Hoy he comido tarde. ; Esta mañana he visto a Ana. ; ¿Ya habéis cenado? / Latin-Amerika: Hoy comí tarde. ; Esta mañana vi a Ana. ; ¿Ya cenaron? || Samme betydning, ulik vane. Merk også <vosotros> i Spania og <ustedes> i Latin-Amerika.
 f Hvilke tidsuttrykk passer med perfecto i Spania? | hoy ; esta semana ; este año ; todavía no | ayer ; en 2015 ; la semana pasada || Perfecto brukes når tidsrommet ikke er over ennå.
-f Hvilke tidsuttrykk krever indefinido? | ayer ; el año pasado ; en 2010 | esta mañana ; hoy ; este mes || Tiden er avsluttet.
+f Hvilke tidsuttrykk passer **ikke** sammen med perfecto? | ayer ; el año pasado ; en 2010 | esta mañana ; hoy ; este mes || Tiden er avsluttet. Det som skjedde da, står i indefinido: <Ayer comí tarde.>
 C Sorter partisippene. | regelrett: hablado ; bebido ; salido / uregelrett: hecho ; roto ; puesto || <-ado> og <-ido> er regelen.
 C Sorter partisippene. | regelrett: estado ; vivido ; comprado / uregelrett: visto ; dicho ; abierto || De uregelrette må du lære utenat.
-T Hva er partisippet av <ver>? | visto || <He visto>, som i det norske ordet «visitt»: noe man går for å se.
+T Hva er partisippet av <ver>? | visto || <He visto> = jeg har sett.
 T Hva er partisippet av <hacer>? | hecho || <¿Qué has hecho?> = Hva har du gjort?
 T Hva er partisippet av <decir>? | dicho || <He dicho> = jeg har sagt.
-G Fyll ut samtalen: Klokka er fire samme dag, i Madrid. | —¿[Has comido|Comes|Has comer] ya?\\n—No, todavía no [he tenido|tengo|he tenida] tiempo. || Hun spør om noe som gjelder i dag, og svaret bruker samme tid.
+G Fyll ut samtalen: Klokka er fire samme dag, i Madrid. | —¿[Has comido|Comes|Has comer] ya?\\n—No, todavía no [he tenido|he tener|he tenida] tiempo. || Hun spør om noe som gjelder i dag, og svaret bruker samme tid.
 G Fyll ut. | Esta semana [he ido|he voy|soy ido] tres veces al gimnasio, pero ayer no [fui|he ido|voy]. || <Esta semana> er ikke over, så perfecto går fint. <Ayer> er avsluttet og krever indefinido.
 G Fyll ut. | Nunca [he estado|estoy|he sido] en Chile, pero en 2023 [visité|he visitado|visito] Perú. || <Nunca> = aldri til nå. <En 2023> er avsluttet.
 M Trykk på setningen som er feil. | Hoy he comido tarde. / Ayer he visto a Marta. / Nunca he estado en Cuba. / ¿Has terminado ya? | 1 || Etter <ayer> skal det være <vi>: <Ayer vi a Marta.>
@@ -523,7 +524,7 @@ ferd({ id: "es10-perfecto", kap: "Fortelle om det som har skjedd", navn: "Har gj
     { t: "Partisippet lages med <-ado> for <-ar> og <-ido> for <-er> og <-ir>. Disse må du lære utenat:", f: tab([["Verb", "Partisipp", "Verb", "Partisipp"], ["<hacer>", "**<hecho>**", "<poner>", "**<puesto>**"], ["<ver>", "**<visto>**", "<abrir>", "**<abierto>**"], ["<decir>", "**<dicho>**", "<romper>", "**<roto>**"], ["<escribir>", "**<escrito>**", "<volver>", "**<vuelto>**"]]) },
     { t: "Ingenting får stå mellom <he> og partisippet. Det er annerledes enn på norsk, der vi sier «har ikke spist».", f: feilrett([["He no comido.", "No he comido."], ["He siempre vivido aquí.", "Siempre he vivido aquí."]]) },
     { t: "I Spania brukes perfecto om tid som ikke er over: <hoy, esta semana, este año>, og med <ya, todavía no, nunca>. I store deler av Latin-Amerika sier folk indefinido i stedet. Begge er riktig spansk.", f: spalter([["España", "bla", ["<Hoy he comido tarde.>", "<¿Ya has cenado?>"]], ["México, Argentina …", "oransje", ["<Hoy comí tarde.>", "<¿Ya cenaste?>"]]]) },
-    { t: "Er tiden avsluttet (<ayer, en 2020, la semana pasada>), bruker alle indefinido.", f: feilrett([["Ayer he visto a Ana.", "Ayer vi a Ana."]]) }
+    { t: "Er tiden avsluttet (<ayer, en 2020, la semana pasada>), bruker man indefinido om det som skjedde, også i Spania.", f: feilrett([["Ayer he visto a Ana.", "Ayer vi a Ana."]]) }
   ],
   oppgave: grader([[B.fyll(PER), PART.par(4), PART.b, (r, n) => F.es.boying(PVERB(n), "perfecto", n, r), av(PERR)], [B.fyll(PER), PART.a, PERO.bygg, (r, n) => F.es.boying(PVERB(n), "perfecto", n, r), av(PERR)], [B.skriv(PER, "perfecto"), PERO.bygg, av(PERR), B.velg(PER), PART.a, (r, n) => F.es.boying(PVERB(n), "perfecto", n, r)], [B.skriv(PER, "perfecto"), B.rett(PER), PERO.skriv, av(PERR), (r, n) => F.es.boying(PVERB(n), "perfecto", n, r)], [B.rett(PER), PERO.skriv, B.skriv(PER, "perfecto"), av(PERR), B.fylle(PER, 3), B.flere(PER)]]),
   rask: B.rask(PER) });
@@ -545,7 +546,7 @@ El lunes [perdí|perdía] el autobús de las ocho. | På mandag mistet jeg busse
 Mientras yo [dormía|dormí], sonó el teléfono. | Mens jeg sov, ringte telefonen. | mens | dormir
 Antes mi padre siempre [llevaba|llevó] barba. | Før hadde faren min alltid skjegg. | vane | llevar
 En 2021 mis tíos [compraron|compraban] una casa en el campo. | I 2021 kjøpte tanten og onkelen min et hus på landet. | hend | comprar
-Hacía sol cuando [salimos|salíamos] de casa a las nueve en punto. | Sola skinte da vi gikk hjemmefra klokka ni presis. | mens | salir
+[Hacía|Hizo] sol cuando salimos de casa a las nueve. | Sola skinte da vi gikk hjemmefra klokka ni. | mens | hacer
 Todas las tardes mi abuela [preparaba|preparó] chocolate. | Hver ettermiddag lagde bestemoren min sjokolade. | vane | preparar
 Anoche [vi|veía] una película y me acosté. | I går kveld så jeg en film og la meg. | rekke | ver
 Yo [leía|leí] tranquilamente cuando Hugo entró gritando. | Jeg leste i ro og mak da Hugo kom ropende inn. | mens | leer
@@ -557,25 +558,25 @@ En aquella época la gente [escribía|escribió] muchas cartas. | På den tida s
 Colón [llegó|llegaba] a América en 1492. | Columbus kom til Amerika i 1492. | hend | llegar
 El hombre [llevaba|llevó] una chaqueta gris y parecía nervioso. | Mannen hadde på seg en grå jakke og virket nervøs. | skildre | llevar
 De repente [empezó|empezaba] a llover y corrimos a casa. | Plutselig begynte det å regne, og vi løp hjem. | rekke | empezar
-Cuando [llegué|llegaba] a casa, mi madre ya dormía. | Da jeg kom hjem, sov moren min allerede. | mens | llegar
+Anoche, cuando [llegué|llegaba] a casa, mi madre ya dormía. | Da jeg kom hjem i går kveld, sov moren min allerede. | mens | llegar
 Ayer [estuvimos|estábamos] toda la tarde en la playa, hasta las ocho. | I går var vi på stranda hele ettermiddagen, til klokka åtte. | tidsrom | estar
 El tren [iba|fue] muy lleno, y una señora me ofreció su asiento. | Toget var stappfullt, og en dame tilbød meg setet sitt. | skildre | ir
 Conocí a Camila en un curso: [era|fue] simpática y hablaba muy rápido. | Jeg ble kjent med Camila på et kurs: Hun var hyggelig og snakket veldig fort. | skildre | ser
 Cuando éramos pequeños, [íbamos|fuimos] cada verano a Cádiz. | Da vi var små, dro vi til Cádiz hver sommer. | vane | ir
-Como no [tenía|tuve] dinero, volví a casa a pie. | Siden jeg ikke hadde penger, gikk jeg hjem. | skildre | tener
-Los romanos [estuvieron|estaban] en la península más de seiscientos años. | Romerne var på halvøya i over seks hundre år. | tidsrom | estar
+No [llevaba|llevé] dinero encima, así que volví a casa a pie. | Jeg hadde ingen penger på meg, så jeg gikk hjem. | skildre | tener
+Los romanos [estuvieron|estaban] en la península ibérica más de seiscientos años. | Romerne var på Den iberiske halvøya i over seks hundre år. | tidsrom | estar
 El camarero nos trajo la cuenta, [pagamos|pagábamos] y nos fuimos. | Kelneren kom med regningen, vi betalte og gikk. | rekke | pagar`, RVT, "Spør deg: Er det bakgrunnen eller en vane, eller er det noe som skjedde og ble ferdig?");
 const VTG = GR(gruppebank(`Bakgrunn eller vane | Hacía mucho viento. ; Tenía quince años. ; Los viernes comíamos pizza. ; El pueblo era muy tranquilo. ; Estaba cansada. ; Eran las cinco de la tarde. ; De pequeño tenía miedo de los perros. ; Siempre llegaba tarde. ; Había mucha gente. ; Llevaba un vestido rojo. || Imperfecto.
 Hendelse | Se cayó de la bici. ; Llamé a la policía. ; Perdimos el partido. ; Me regaló un libro. ; Empezó a nevar. ; El tren salió a las dos. ; Alguien gritó. ; Compraron las entradas. ; Lucía abrió la puerta. ; Encontré las llaves. || Indefinido.`), { sorter: "Hva er **bakgrunn eller vane**, og hva er **hendelser**?", hvilke: "Hvilke setninger er **#**?" }, "Tenk på en film: Hva ser du i bildet, og hva er det som skjer?");
 const VTT = spm(`G Fyll ut fortellingen. | [Era|Fue] un día de invierno y [hacía|hizo] mucho frío. De repente, un perro [entró|entraba] en la clase. || Vær og bakgrunn i imperfecto. <De repente> (plutselig) varsler en hendelse: indefinido.
-G Fyll ut fortellingen. | Ayer [fui|iba] al mercado. [Había|Hubo] mucha gente y todos [hablaban|hablaron] a la vez. || Turen skjedde én gang. Resten er en beskrivelse av hvordan det var.
-G Fyll ut fortellingen. | Mi abuelo [trabajaba|trabajó] siempre de noche. Una noche [vio|veía] a un ladrón y [llamó|llamaba] a la policía. || <Siempre> er en vane. <Una noche> er begynnelsen på det som skjedde.
+G Fyll ut fortellingen. | Ayer [fui|iba] al mercado. [Había|Habían] mucha gente y todos [hablaban|hablaron] a la vez. || Turen skjedde én gang. Resten er en beskrivelse av hvordan det var. <Había> er alltid entall.
+G Fyll ut fortellingen. | Una noche, mientras mi abuelo [trabajaba|trabajó], alguien [abrió|abría] la puerta. Era un ladrón, y mi abuelo [llamó|llamaba] a la policía. || Arbeidet holdt på (<mientras>). Så skjedde to ting etter hverandre: Døra gikk opp, og han ringte.
 G Fyll ut fortellingen. | Cuando yo [tenía|tuve] cinco años, mi padre me [compró|compraba] una guitarra. La guitarra [era|fue] más grande que yo. || Alder og størrelse er beskrivelser. Kjøpet skjedde én gang.
-G Fyll ut fortellingen. | [Estábamos|Estuvimos] en el metro cuando el tren se [paró|paraba]. Nadie [sabía|supo] por qué. || Bakgrunn, så en hendelse, så en tilstand.
-G Fyll ut fortellingen. | Lucía [corría|corrió] por la calle porque [llegaba|llegó] tarde. En la esquina [chocó|chocaba] con un señor que [llevaba|llevó] una tarta. || Hun holdt på å løpe da det smalt. <Chocar con> = kollidere med.
+G Fyll ut fortellingen. | [Estábamos|Estuvimos] en el metro cuando el tren se [paró|paraba]. [Eran|Fueron] las once de la noche. || Bakgrunn, så en hendelse. Klokkeslett står i imperfecto.
+G Fyll ut fortellingen. | Mientras Lucía [corría|corrió] al instituto, [chocó|chocaba] con un señor que [llevaba|llevó] una tarta enorme. || Hun holdt på å løpe da det smalt, og mannen gikk der med en kake. <Chocar con> = kollidere med.
 G Fyll ut fortellingen. | El hotel [era|fue] viejo y la habitación no [tenía|tuvo] ventana. Por eso [hablamos|hablábamos] con la recepcionista, y nos [dio|daba] otra. || Først slik det var, så det de gjorde.
-G Fyll ut fortellingen. | Mateo [dibujaba|dibujó] mientras su abuela [cocinaba|cocinó]. Entonces Taco [saltó|saltaba] a la mesa y se [comió|comía] el pollo. || To ting på en gang i bakgrunnen, og så skjedde det noe. Taco er en katt.
-G Fyll ut fortellingen. | Antes no me [gustaba|gustó] viajar. Pero en 2024 [fuimos|íbamos] a Colombia y todo [cambió|cambiaba]. || Slik var det før, og så kom det som forandret alt.
+G Fyll ut fortellingen. | Mateo [estaba|estuvo] dibujando cuando Taco [saltó|saltaba] a la mesa y se [comió|comía] el pollo. || Tegningen er bakgrunnen, og så skjedde det to ting etter hverandre. Taco er en katt.
+G Fyll ut fortellingen. | Antes no me [gustaba|gustó] viajar. Pero en 2024 [fuimos|íbamos] a Colombia por primera vez y todo [cambió|cambiaba]. || Slik var det før, og så kom det som forandret alt.
 G Fyll ut fortellingen. | [Eran|Fueron] las tres de la mañana cuando [oímos|oíamos] un ruido. Mi hermano [estaba|estuvo] pálido. Yo [encendí|encendía] la luz. || Klokkeslett og utseende i imperfecto, hendelsene i indefinido.
 V ¿Qué frase continúa mejor? «Yo caminaba por el parque cuando…» | vi a mi profesora. | veía a mi profesora. | veo a mi profesora. | voy a ver a mi profesora. || Etter <cuando> kommer det som plutselig skjedde: indefinido.
 V ¿Qué frase continúa mejor? «Todos los inviernos…» | esquiábamos en la montaña. | esquiamos ayer en la montaña. | fuimos una vez a la montaña. | vamos a esquiar mañana. || <Todos los inviernos> er en vane.
@@ -586,14 +587,14 @@ s I <Mientras comía, sonó el móvil> er det mobilen som avbryter måltidet. | 
 s I en fortelling er det bare indefinido som er riktig. | F || Du trenger begge: imperfecto maler bildet, indefinido driver handlingen.
 R Sett fortellingen i riktig rekkefølge. | Era sábado y hacía sol. / Lucía decidió ir a la playa. / Cuando llegó allí, empezó a llover. / Por eso volvió a casa y vio una película. || Først bakgrunnen, så det som skjedde.
 R Sett fortellingen i riktig rekkefølge. | Eran las once de la noche y Jonas dormía. / De repente, oyó un ruido en la cocina. / Se levantó y abrió la puerta. / Era solo el gato, que tenía hambre. || Bakgrunn, hendelse, hva han gjorde, og forklaringen til slutt.`);
-const VTO = OV(obank(`Det regnet da vi kom. | Llovía cuando llegamos. = Cuando llegamos, llovía. = Estaba lloviendo cuando llegamos. = Cuando llegamos, estaba lloviendo. | llovió/llegábamos
+const VTO = OV(obank(`Det regnet allerede da vi kom. | Ya llovía cuando llegamos. = Cuando llegamos, ya llovía. = Ya estaba lloviendo cuando llegamos. = Cuando llegamos, ya estaba lloviendo. = Llovía ya cuando llegamos. | llovió/llegábamos
 Jeg sov da du ringte. | (Yo) dormía cuando (tú) llamaste. = (Yo) dormía cuando me llamaste. = (Yo) estaba durmiendo cuando (me) llamaste. = Cuando (me) llamaste, (yo) dormía. = Cuando (me) llamaste, (yo) estaba durmiendo. | dormí/llamabas
 Da jeg var ti år, bodde vi i Madrid. | Cuando (yo) tenía diez años, vivíamos en Madrid. = Vivíamos en Madrid cuando (yo) tenía diez años. | tuve/vivimos || Alder med <tener>, i imperfecto.
-Plutselig åpnet døra seg. | De repente se abrió la puerta. = De repente la puerta se abrió. = Se abrió la puerta de repente. | abría/abre
-Jeg var trøtt og gikk hjem. | (Yo) estaba [cansado/cansada] y me fui a casa. = (Yo) estaba [cansado/cansada] y fui a casa. = (Yo) estaba [cansado/cansada] y volví a casa. | estuve/iba
-Vi spilte kort da strømmen gikk. | Jugábamos a las cartas cuando se fue la luz. = Estábamos jugando a las cartas cuando se fue la luz. = Cuando se fue la luz, jugábamos a las cartas. = Cuando se fue la luz, estábamos jugando a las cartas. | jugamos/iba
-Hun var snill og snakket alltid med alle. | (Ella) era simpática y siempre hablaba con todos. = (Ella) era [amable/buena] y siempre hablaba con todos. = (Ella) era simpática y hablaba siempre con todos. | fue/habló
-Det var mange folk på toget, og jeg fant ikke noe sete. | Había mucha gente en el tren y no encontré (un) asiento. = Había mucha gente en el tren y no encontré ningún asiento. | hubo/encontraba`));
+Plutselig åpnet døra seg. | De repente se abrió la puerta. = De repente la puerta se abrió. = [Se abrió la puerta/La puerta se abrió] de repente. = De pronto se abrió la puerta. | abría/abre
+Jeg var trøtt og gikk hjem. | (Yo) estaba [cansado/cansada] y me fui a casa. = (Yo) estaba [cansado/cansada] y fui a casa. = (Yo) estaba [cansado/cansada] y [volví/regresé] a casa. = Tenía sueño y me fui a casa. | estuve/iba
+Vi holdt på å spille kort da strømmen gikk. | [Jugábamos/Estábamos jugando] [a las cartas/cartas] cuando se fue la [luz/electricidad]. = Cuando se fue la [luz/electricidad], [jugábamos/estábamos jugando] [a las cartas/cartas]. | jugamos/iba
+Hun var hyggelig og snakket alltid med alle. | (Ella) era simpática y siempre hablaba con todos. = (Ella) era [amable/buena] y siempre hablaba con todos. = (Ella) era [simpática/amable] y hablaba siempre con todos. | fue/hablando
+Det var mange folk på toget, og jeg fant ikke noe sete. | Había mucha gente en el tren y no encontré (un) asiento. = Había mucha gente en el tren y no encontré ningún asiento. = Había mucha gente en el tren y no encontré sitio. = Había muchas personas en el tren y no encontré asiento. = Había muchas personas en el tren y no encontré ningún asiento. | habían/encontraba`));
 ferd({ id: "es10-velgtid", kap: "Fortelle om det som har skjedd", navn: "Velge riktig fortid", ikon: "¿?", om: "Indefinido eller imperfecto: hendelser og bakgrunn i samme historie.",
   forklar: () => [
     { t: "Norsk har én form («jeg spilte»), spansk har to. Tenk på en film: **imperfecto** er kulissene (hvordan det så ut, hva som pågikk), **indefinido** er det som skjer.", f: tidslinje([[8, "Dormía.", "gronn", "over", 45], [34, "Sonó el teléfono.", "rod", "under"]]) },
@@ -601,7 +602,7 @@ ferd({ id: "es10-velgtid", kap: "Fortelle om det som har skjedd", navn: "Velge r
     { t: "To spørsmål hjelper nesten alltid:", f: bokser([["Kan jeg si «pleide å» eller «holdt på å»?", "Da er det imperfecto: <Los lunes tenía clase. Leía un libro.>", "gronn"], ["Kan jeg si «og så»?", "Da er det indefinido: <Entró, dijo hola y se sentó.>", "rod"]]) },
     { t: "Signalord. De er en god hjelp, men ikke en fasit:", f: spalter([["imperfecto", "gronn", ["<siempre, antes>", "<todos los días>", "<mientras>", "<de pequeño/a>"]], ["indefinido", "rod", ["<ayer, anoche>", "<de repente>", "<una vez>", "<en 2020>"]]]) },
     { t: "Pass på tidsrom: <Viví tres años en Lima> står i indefinido selv om det varte lenge. Perioden er avgrenset og over." },
-    { t: "Noen verb skifter betydning på norsk. <Conocía a Ana> = jeg kjente Ana. <Conocí a Ana> = jeg ble kjent med Ana. <Sabía> = jeg visste. <Supe> = jeg fikk vite." }
+    { t: "Noen verb oversettes ulikt i de to tidene. <Conocía a Ana> = jeg kjente Ana. <Conocí a Ana> = jeg ble kjent med Ana. <Sabía> = jeg visste. <Supe> = jeg fikk vite." }
   ],
   oppgave: grader([[B.fyll(VT), VTG.sorter(2, 2), av(VTT), B.velg(VT)], [B.fyll(VT), VTG.sorter(2, 3), av(VTT), VTG.hvilke], [B.fylle(VT), av(VTT), VTG.hvilke, B.fyll(VT), VTO.bygg], [B.fylle(VT, 3), av(VTT), VTO.bygg, B.skriv(VT, "fortid"), B.rett(VT)], [av(VTT), VTO.skriv, B.skriv(VT, "fortid"), B.fylle(VT, 4), B.rett(VT)]]) });
 
@@ -652,37 +653,37 @@ const TUB = bank(`[Hace|Desde|Durante] dos años fui a Cuba. | For to år siden 
 Trabajo aquí [desde|hace|durante] 2022. | Jeg har jobbet her siden 2022. | desde |
 La tienda está abierta [hasta|desde|hace] las nueve de la noche. | Butikken er åpen til klokka ni om kvelden. | hasta |
 Vivo en Bergen [desde hace|hace desde|desde] tres años. | Jeg har bodd i Bergen i tre år. | desdehace |
-El examen es [dentro de|hace|desde] una semana. | Prøven er om en uke. | dentro |
+El examen es [dentro de|hace|desde] una semana. | Prøven er om en uke. | dentro | | en
 Siempre me lavo las manos antes [de comer|comer|que comer]. | Jeg vasker alltid hendene før jeg spiser. | antes |
 Después [de cenar|cenar|de cené] vimos una película. | Etter middagen så vi en film. | antes |
 [Mientras|Durante|Hasta] tú cocinas, yo pongo la mesa. | Mens du lager mat, dekker jeg bordet. | men |
-[Durante|Mientras|Desde hace] las vacaciones leí cuatro libros. | I løpet av ferien leste jeg fire bøker. | durante |
+[Durante|Mientras|Desde hace] las vacaciones leí cuatro libros. | I løpet av ferien leste jeg fire bøker. | durante | | En
 [Todavía|Ya|Nunca] no he comido. | Jeg har ikke spist ennå. | ya | | Aún
 [Ya|Todavía|Nunca] he terminado, podemos salir. | Jeg er alt ferdig, så vi kan gå ut. | ya |
 Antes jugaba al tenis, pero [ya no|todavía no|ya] juego. | Før spilte jeg tennis, men jeg spiller ikke lenger. | ya |
 [Al|En|A] llegar a casa, encendí la luz. | Da jeg kom hjem, slo jeg på lyset. | al |
-Aprendo español [desde hace|hace|durante] dos años y me encanta. | Jeg har lært spansk i to år, og jeg elsker det. | desdehace |
+Aprendo español [desde hace|dentro de|durante] dos años y me encanta. | Jeg har lært spansk i to år, og jeg elsker det. | desdehace |
 Lucía [acaba de|acaba|termina] llamar. | Lucía har nettopp ringt. | acabar |
 Conocí a Mateo [hace|desde hace|dentro de] tres semanas. | Jeg ble kjent med Mateo for tre uker siden. | hace |
 Estudió medicina [durante|desde|hace] seis años. | Hun studerte medisin i seks år. | durante | | por
 No nos vemos [desde|hace|durante] el verano pasado. | Vi har ikke sett hverandre siden i fjor sommer. | desde |
-Perdimos dos partidos, pero [al final|al fin de|finalizar] ganamos la liga. | Vi tapte to kamper, men til slutt vant vi serien. | al |
-Te llamo [dentro de|en hace|desde] diez minutos. | Jeg ringer deg om ti minutter. | dentro |
-[Acabo de|Acabo|He de] salir del instituto. | Jeg har nettopp gått ut fra skolen. | acabar |
+Perdimos dos partidos, pero [al final|al fin de|finalizar] ganamos la liga. | Vi tapte to kamper, men til slutt vant vi serien. | al | | finalmente
+Te llamo [dentro de|en hace|desde] diez minutos. | Jeg ringer deg om ti minutter. | dentro | | en
+[Acabo de|Acabo|He de] salir del instituto. | Jeg har akkurat gått fra skolen. | acabar |
 ¿[Todavía|Ya no|Nunca] vives en Quito? | Bor du fortsatt i Quito? | ya | | Aún
 Antes [de salir|salir|de salgo], apaga la luz. | Slå av lyset før du går. | antes |
 No voy a parar [hasta|desde|mientras] terminar el trabajo. | Jeg gir meg ikke før jeg er ferdig med arbeidet. | hasta |`, RTU, "Handler det om et tidspunkt, et tidsrom som er over, eller noe som fortsatt varer?");
 const TUO = OV(obank(`Jeg var i Peru for to år siden. | Estuve en Perú hace dos años. = Hace dos años estuve en Perú. = Fui a Perú hace dos años. = Hace dos años fui a Perú. | desde/estoy || <Hace dos años> = for to år siden.
-Plutselig begynte det å regne. | De repente empezó a llover. = Empezó a llover de repente. = De repente comenzó a llover. | empezaba/repentino
-Jeg har studert spansk i tre år. | Estudio español desde hace tres años. = Desde hace tres años estudio español. = Hace tres años que estudio español. = Llevo tres años estudiando español. = Aprendo español desde hace tres años. | estudié/hasta || Du studerer fortsatt, derfor nåtid.
-Etterpå gikk vi hjem. | Después fuimos a casa. = Luego fuimos a casa. = Después nos fuimos a casa. = Después volvimos a casa. = Luego nos fuimos a casa. = Luego volvimos a casa. | antes/íbamos
-Prøven er om en uke. | El examen es dentro de una semana. = Dentro de una semana es el examen. = El examen es en una semana. | hace/desde
-Før jeg legger meg, leser jeg litt. | Antes de acostarme leo un poco. = Leo un poco antes de acostarme. = Antes de dormir leo un poco. = Leo un poco antes de dormir. | me/acuesto || <Antes de> + infinitiv.
-Til slutt vant vi. | Al final ganamos. = Ganamos al final. = Por fin ganamos. = Finalmente ganamos. | ganábamos/fin
-Jeg bor ikke her lenger. | Ya no vivo aquí. = Yo ya no vivo aquí. | todavía/nunca || <Ya no> = ikke lenger.
-Bor du fortsatt i Madrid? | ¿Todavía vives en Madrid? = ¿Vives todavía en Madrid? = ¿Aún vives en Madrid? = ¿Sigues viviendo en Madrid? | ya/no
+Plutselig begynte det å regne. | [De repente/De pronto] [empezó/comenzó] a llover. = [Empezó/Comenzó] a llover [de repente/de pronto]. = De repente se puso a llover. | empezaba/repentino
+Jeg har studert spansk i tre år (og gjør det fortsatt). | Estudio español desde hace tres años. = Desde hace tres años estudio español. = Hace tres años que estudio español. = Hace tres años que aprendo español. = Llevo tres años [estudiando/aprendiendo] español. = Estudio español hace tres años. = Aprendo español desde hace tres años. | estudié/hasta || Du studerer fortsatt, derfor nåtid.
+Etterpå gikk vi hjem. | Después fuimos a casa. = Luego fuimos a casa. = Después nos fuimos a casa. = Después volvimos a casa. = Luego nos fuimos a casa. = Luego volvimos a casa. = [Después/Luego] [regresamos/caminamos] a casa. | antes/íbamos
+Prøven er om en uke. | El examen es dentro de una semana. = Dentro de una semana es el examen. = La prueba es dentro de una semana. = El examen es en una semana. | hace/desde
+Før jeg legger meg, leser jeg litt. | Antes de acostarme leo un poco. = Leo un poco antes de acostarme. = Antes de dormir leo un poco. = Leo un poco antes de dormir. = Antes de irme a la cama leo un poco. = Leo un poco antes de irme a la cama. | me/acuesto || <Antes de> + infinitiv.
+Til slutt vant vi. | Al final ganamos. = Ganamos al final. = Por fin ganamos. = Al fin ganamos. = Finalmente ganamos. | ganábamos/fin
+Jeg bor ikke her lenger. | (Yo) ya no vivo [aquí/acá]. = No vivo más [aquí/acá]. | todavía/nunca || <Ya no> = ikke lenger.
+Bor du fortsatt i Madrid? | ¿Todavía vives en Madrid? = ¿Vives todavía en Madrid? = ¿Aún vives en Madrid? = ¿Vives aún en Madrid? = ¿Vives en Madrid todavía? = ¿Sigues viviendo en Madrid? | ya/no
 Jeg har nettopp spist. | Acabo de comer. = Yo acabo de comer. | comido/he || <Acabar de> + infinitiv.
-Dagen etter dro vi til fjellet. | Al día siguiente fuimos a la montaña. = Fuimos a la montaña al día siguiente. = Al otro día fuimos a la montaña. | íbamos/mañana`));
+Dagen etter dro vi til fjellet. | Al día siguiente fuimos a la montaña. = Fuimos a la montaña al día siguiente. = Al otro día fuimos a la montaña. = Al día siguiente nos fuimos a la montaña. = Al día siguiente fuimos a las montañas. | íbamos/mañana`));
 const TUS = spm(`R Sett tidsordene i rekkefølgen man bruker dem i en fortelling. | primero / luego / al final || Først, så, til slutt.
 R Fra lengst tilbake i tid til nå. | el año pasado / la semana pasada / ayer / hoy || I fjor, forrige uke, i går, i dag.
 R Fra nå og framover. | hoy / mañana / dentro de una semana / el mes que viene || I dag, i morgen, om en uke, neste måned.
@@ -691,7 +692,7 @@ R Sett fortellingen i rekkefølge. | Primero hicimos las maletas. / Luego fuimos
 R Sett fortellingen i rekkefølge. | Hace un año no sabía cocinar nada. / Un día mi abuela me enseñó a hacer tortilla. / Desde entonces cocino todos los domingos. / Hoy en día mi familia no quiere comer otra cosa. || <Hace un año> starter, <desde entonces> = siden da, og <hoy en día> avslutter.
 C Sorter tidsuttrykkene. | fortid: ayer ; hace un mes ; anoche / framtid: mañana ; dentro de una hora ; el lunes que viene || <Hace> ser bakover, <dentro de> ser framover.
 C Sorter tidsuttrykkene. | hvor ofte: a veces ; siempre ; cada semana / når: anteayer ; en mayo ; hace poco || <Cada semana> = hver uke.
-C Sorter tidsuttrykkene. | passer med indefinido: ayer ; en 2019 ; de repente / passer med imperfecto: en aquella época ; todos los veranos ; de pequeño || Hendelse eller vane.
+C Sorter tidsuttrykkene. | passer best med indefinido: ayer ; en 2019 ; de repente / passer best med imperfecto: en aquella época ; todos los veranos ; de pequeño || Hendelse eller vane.
 v <Vivo aquí desde hace un año>. Hva betyr det? | Jeg har bodd her i ett år, og bor her fortsatt | Jeg bodde her for ett år siden | Jeg skal bo her i ett år | Jeg flyttet herfra for ett år siden || <Desde hace> + nåtid: det pågår fortsatt.
 v <Hace un año vivía aquí>. Hva betyr det? | Jeg bodde her for ett år siden | Jeg har bodd her i ett år | Jeg skal bo her om ett år | Jeg har alltid bodd her || <Hace> + fortid = for … siden.
 v <Acabamos de llegar>. Hva betyr det? | Vi har nettopp kommet | Vi kommer til slutt | Vi er ferdige med å reise | Vi skal snart komme || <Acabar de> + infinitiv.
@@ -699,8 +700,8 @@ v <Hoy en día>. Hva betyr det? | Nå til dags | En dag i dag | En fin dag | I d
 v Klokka er tre. <El tren sale dentro de media hora.> Når går toget? | Halv fire | Halv tre | Klokka tre | Halv fem || <Dentro de media hora> = om en halvtime.
 v Det er torsdag. <Hablé con ella anteayer.> Hvilken dag var det? | Tirsdag | Onsdag | Mandag | Fredag || <Anteayer> = i forgårs.
 v Det er onsdag. <El concierto fue hace cuatro días.> Hvilken dag var konserten? | Lørdag | Søndag | Fredag | Tirsdag || Fire dager før onsdag er lørdag.
-G Fyll ut. | [Primero|Al final|Hace] preparamos los bocadillos, [luego|hasta|mientras] cogimos las bicis y [al final|desde|cada] llegamos al lago. || Først, så, til slutt.
-G Fyll ut. | Vivo en Oslo [desde hace|hace|dentro de] cinco años. Llegué [en|hace|desde] 2021 y [todavía|ya no|nunca] tengo contacto con mis amigos de Lima. || <Desde hace> + nåtid. <En> + årstall. <Todavía> = fortsatt.
+G Fyll ut. | [Primero|Al final|Hace] preparamos los bocadillos, [luego|hasta|nunca] cogimos las bicis y [al final|desde|cada] llegamos al lago. || Først, så, til slutt.
+G Fyll ut. | Vivo en Oslo [desde hace|hace|dentro de] cinco años. Llegué [en|de|hace] invierno y [todavía|nunca|hasta] no me gusta la nieve. || <Desde hace> + nåtid. <En> + årstid. <Todavía no> = ikke ennå.
 G Fyll ut. | [Mientras|Durante|Hasta] mi hermano dormía, yo hice los deberes. [Durante|Mientras|Cuando] la cena le conté todo. || <Mientras> + verb, <durante> + substantiv.
 G Fyll ut. | [Antes de|Antes|Después] viajar a Colombia, Jonas no hablaba con nadie. [Desde entonces|Hasta|Dentro de] habla con todo el mundo. || <Antes de> + infinitiv. <Desde entonces> = siden da.`);
 ferd({ id: "es10-tidsuttrykk", kap: "Fortelle om det som har skjedd", navn: "Tidsuttrykk", ikon: "hace", om: "For to år siden, i tre år, plutselig, til slutt: ordene som holder orden på historien.",

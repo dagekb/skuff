@@ -18,7 +18,7 @@ const TO = x => F.es.tall(x), FE = () => F.es, hel = s => s.replace(/\[([^|\]]+)
 const G5 = (l, n) => l.filter(x => x.g.includes(String(n)));
 
 /* ---------- Godtatte måter å skrive en setning på ---------- */
-const BYTT = [["el ordenador", "la computadora"], ["un ordenador", "una computadora"], ["ordenador", "computadora"], ["móvil", "celular"], ["zumo", "jugo"], ["coche", "carro"], ["coche", "auto"], ["patatas", "papas"], ["el autobús", "el bus"], ["al baloncesto", "al básquetbol"], ["al baloncesto", "al básquet"], ["gafas", "lentes"], ["bolígrafo", "boli"], ["bolígrafo", "lapicero"], ["los deberes", "la tarea"], ["la tarta", "el pastel"], ["bocadillo", "sándwich"], ["español", "castellano"], ["tomar", "beber"], ["la educación física", "educación física"]];
+const BYTT = [["el ordenador", "la computadora"], ["un ordenador", "una computadora"], ["ordenador", "computadora"], ["móvil", "celular"], ["zumo", "jugo"], ["coche", "carro"], ["coche", "auto"], ["patatas", "papas"], ["el autobús", "el bus"], ["al baloncesto", "al básquetbol"], ["al baloncesto", "al básquet"], ["gafas", "lentes"], ["bolígrafo", "boli"], ["bolígrafo", "lapicero"], ["los deberes", "la tarea"], ["la tarta", "el pastel"], ["bocadillo", "sándwich"], ["español", "castellano"], ["tomar", "beber"], ["la educación física", "educación física"], ["mi madre", "mi mamá"], ["mi padre", "mi papá"]];
 let FORMER = null; const formene = () => { if (FORMER) return FORMER; FORMER = {}; for (const v of Object.keys(FE().VERB)) for (const p of [0, 1, 3, 4]) { const f = FE().verb(v, p); (FORMER[f] = FORMER[f] || new Set()).add(p); } return FORMER; };
 const JEGDU = [["yo"], ["tú"], [], ["nosotros", "nosotras"], ["vosotros", "vosotras"]], VOS = v => v === "ser" ? "sos" : v === "ir" || v === "estar" || v === "dar" || v === "ver" ? null : v.slice(0, -2) + { a: "á", e: "é", i: "í" }[FE().uten(v).slice(-2, -1)] + "s";
 let TUVOS = null; const tuvos = w => { if (!TUVOS) { TUVOS = {}; for (const v of Object.keys(FE().VERB)) { const x = VOS(v); if (x) TUVOS[FE().verb(v, 1)] = x; } } return TUVOS[w]; };
@@ -34,7 +34,7 @@ const utgaver = (s, alt = []) => {
 };
 
 /* ---------- Oppgaver av en setningsbank ---------- */
-const setninger = (tekst, regler = {}) => L(tekst).map(x => { const [s, nb, k = "", cue = "", alt = ""] = del(x); if (!nb || !/\[/.test(s)) throw new Error("Setning: " + x); const a = alt ? alt.replace(/^=/, "").split(" / ").map(y => y.trim()) : []; return { s, nb, regel: regler[k] || k, cue: cue.replace(/[()]/g, ""), alt: a.filter(y => y[0] !== "+"), pluss: a.filter(y => y[0] === "+").map(y => y.slice(1)) }; });
+const setninger = (tekst, regler = {}) => L(tekst).map(x => { const [s, nb, k = "", cue = "", alt = ""] = del(x); if (!nb || !/\[/.test(s)) throw new Error("Setning: " + x); const a = alt ? alt.replace(/^=/, "").split(" / ").map(y => y.trim()) : []; return { s, nb, regel: regler[k] || k, cue: cue.replace(/[()]/g, ""), alt: [...a.filter(y => y[0] !== "+"), ...a.filter(y => y[0] === "+").map(y => s.replace(/\[[^\]]+\]/, y.slice(1)))], pluss: a.filter(y => y[0] === "+").map(y => y.slice(1)) }; });
 const losS = x => [{ t: `<${hel(x.s)}> (${x.nb})` }, ...(x.regel ? [{ t: x.regel }] : [])], brikker = s => /^[¿¡]/.test(s) || /[?!]/.test(s) ? s.split(" ") : (/^(Ana|Lucía|Mateo|Camila|Thiago|Jonas|Amina|Hugo|Churro|Taco|Carmen|Andrés|Pablo|Marta|Elena|Diego|Madrid|España|México|Oslo|Noruega|Sevilla|Bogotá|Colombia|Argentina)\b/.test(s) ? s : liten(s)).replace(/\.$/, "").split(" ");
 const S = {
   fyll: l => (r, n) => { const x = r.av(vindu(l, n)); return { type: "fyll", ...ES, sp: `Hvilket ord passer? «${x.nb}»`, tekst: x.s.replace(/\s*~\s*/, " "), losning: losS(x) }; },
@@ -95,10 +95,13 @@ const BI = (bilde, nokler, G) => {
     hor: (r, n) => { const k = velg(r, n); return { type: "trykk", bilde, svar: k, blant: K, sp: "Hør ordet, og trykk på det i bildet.", lyd: `<${navn(k)}>`, lydtekst: `<${navn(k)}>`, losning: los(k) }; },
     spor: (r, n) => { const k = velg(r, n), f = r.trekk(K.filter(q => navn(q) !== navn(k)), 3); return { type: "valg", ...ES, sp: "Hva heter det som er merket med spørsmålstegn?", fig: F.bilde(bilde, { spor: k, alt: "Tegning der én ting er merket med spørsmålstegn." }), svar: navn(k), feil: f.map(navn), losning: los(k) }; },
     skriv: (r, n) => { const k = velg(r, n), g = G.find(x => x[0].split("|").includes(navn(k))), a = g ? g[0].split("|") : [navn(k)]; return { type: "tekst", ...ES, sp: "Hva heter det som er merket med spørsmålstegn? Skriv ordet på spansk.", fig: F.bilde(bilde, { spor: k, alt: "Tegning der én ting er merket med spørsmålstegn." }), svar: [...new Set(a.flatMap(x => [x, x.replace(/^(el|la|los|las) /, ""), x.replace(/^el /, "un ").replace(/^la /, "una ").replace(/^los /, "unos ").replace(/^las /, "unas ")]))], hint: `Ordet begynner på «${navn(k).replace(/^(el|la|los|las) /, "")[0]}».`, losning: los(k) }; },
-    sagt: t => { const l = L(t).map(x => { const [k, s, no] = del(x.replace(/^\d+ /, "")), g = x.split(" ")[0]; return { g, k, s, no }; }); return (r, n) => { const x = r.av(G5(l, n)); return { type: "trykk", bilde, svar: x.k.includes(",") ? x.k.split(",") : x.k, blant: K, sp: `Les, og trykk på det setningen handler om.\n\n<${x.s}>`, losning: `<${x.s}> (${x.no})` }; }; }
+    sagt: t => { const l = L(t).map(x => { const [k, s, no, ny] = del(x.replace(/^\d+ /, "")), g = x.split(" ")[0]; return { g, k, s, no, ny }; }); return (r, n) => { const x = r.av(G5(l, n)); return { type: "trykk", bilde, svar: x.k.includes(",") ? x.k.split(",") : x.k, blant: K, sp: `Les, og trykk på det setningen handler om.${nyeOrd(x.ny)}\n\n<${x.s}>`, losning: `<${x.s}> (${x.no})` }; }; }
   };
 };
-const ord = t => L(t).map(x => { const g = x.split(/\s\|\s/).map(y => y.trim()); if (g.length !== 2 && (g.length !== 4 || !/\[/.test(g[2]))) throw new Error("Glose: " + x); return g; }), likStor = t => t.replace(/\[([^\]]+)\]/g, (m, x) => { const [a, ...b] = x.split("|"), f = /^\p{Lu}/u.test(a) ? stor : liten; return `[${[...new Set([a, ...b.map(f)])].join("|")}]`; }), glo = G => (r, n) => { const o = F.es.gloser(G, n, r); return o.type === "fyll" ? { ...o, tekst: likStor(o.tekst) } : o; }, raskG = G => (r, n) => F.es.raskGlose(G, r, n);
+// Skriver man et annet ord for det samme i hullet (boli, celular), er det også riktig, så lenge artikkelen foran passer
+const SAMME = { encantado: ["encantada"], "perdón": ["perdone", "disculpe"], "adiós": ["chao"], luego: ["pronto"], inteligente: ["listo"], guapo: ["lindo"], "simpático": ["amable"], perezoso: ["vago", "flojo"], mayor: ["vieja"], "marrón": ["café"], "castaño": ["marrón", "café"], naranja: ["anaranjado"], rosa: ["rosado"], morado: ["violeta", "lila"], comer: ["almorzar", "cenar"], beber: ["tomar"], ver: ["mirar"], "aquí tiene": ["aquí está"] };
+const godtaGlo = (G, o) => { const m = /\[([^|\]]+)\]/.exec(o.tekst), g = G.find(x => x[0].split("|")[0] === o.glose); if (!m || !g) return o; const w = m[1].toLowerCase(), [f, ...andre] = g[0].split("|"), art = (/^(el|la|los|las) /.exec(f) || [""])[0], l = [...(art && f.slice(art.length) === w ? andre.filter(x => x.startsWith(art)).map(x => x.slice(art.length)) : []), ...(SAMME[w] || [])]; return l.length ? { ...o, godta: [l] } : o; };
+const ord = t => L(t).map(x => { const g = x.split(/\s\|\s/).map(y => y.trim()); if (g.length !== 2 && (g.length !== 4 || !/\[/.test(g[2]))) throw new Error("Glose: " + x); return g; }), likStor = t => t.replace(/\[([^\]]+)\]/g, (m, x) => { const [a, ...b] = x.split("|"), f = /^\p{Lu}/u.test(a) ? stor : liten; return `[${[...new Set([a, ...b.map(f)])].join("|")}]`; }), glo = G => (r, n) => { const o = F.es.gloser(G, n, r); return o.type === "fyll" ? godtaGlo(G, { ...o, tekst: likStor(o.tekst) }) : o; }, raskG = G => (r, n) => F.es.raskGlose(G, r, n);
 
 const bøy = v => (r, n) => { const o = F.es.boying(v, "presente", n, r); return { ...o, sp: o.sp.replace("(være (hvem)", "(være)").replace("Tid: presente.", "(nåtid)") }; };
 
@@ -106,13 +109,8 @@ const bøy = v => (r, n) => { const o = F.es.boying(v, "presente", n, r); return
 const snakk = t => { const l = L(t).map(x => { const [q, svar, betyr, s] = del(x.replace(/^\d+ /, "")), g = x.split(" ")[0]; if (!s) throw new Error("Snakk: " + x); return { g, q, svar, betyr, s: s.split(" ; ") }; }); return (r, n) => { const x = r.av(G5(l, n)), skjul = x.q[0] === "!"; return { type: "snakk", sp: skjul ? x.q.slice(1).trim() : x.q, svar: x.svar, betyr: x.betyr, sjekk: x.s, ...(skjul ? { skjul: true } : {}), losning: `<${x.svar}> (${x.betyr})` }; }; };
 const fri = t => { const l = L(t).map(x => { const [q, min, s, eks, nb] = del(x.replace(/^\d+ /, "")), g = x.split(" ")[0]; if (!nb) throw new Error("Fri: " + x); return { g, q, min: +min, s: s.split(" ; "), eks, nb }; }); return (r, n) => { const x = r.av(G5(l, n)); return { type: "fri", ...ES, sp: x.q, min: x.min, sjekk: x.s, eksempel: `<${x.eks}>`, losning: `Eksempelet på norsk: ${x.nb}`, hint: "Bruk setninger du kan fra før. Korte og riktige setninger er bedre enn lange og uklare." }; }; };
 
-/* ---------- Tekster å lese og høre ----------  «#123 Tittel», avsnitt, så spørsmålene */
-const tekster = t => t.trim().split(/\n(?=#[1-5]+ )/).map(b => { const l = b.trim().split("\n").map(x => x.trim()), m = /^#([1-5]+) (.+)$/.exec(l[0]), i = l.findIndex(x => /^[1-5]+[A-Za-z] /.test(x)); return { g: m[1], tittel: m[2], x: l.slice(1, i).join("\n").trim(), q: l.slice(i).filter(Boolean).map(lesSp) }; });
-const lesing = l => (r, n) => { const x = r.av(G5(l, n)), q = G5(x.q, n), v = r.trekk(q.map((_, i) => i), Math.min(4, q.length)); return { passasje: { tittel: x.tittel, tekst: x.x, ...ES }, deler: q.filter((_, i) => v.includes(i)).map(y => y.o) }; };
-
-// Det man hører: «#12 Hvem og hva», det som sies, «= på norsk», så spørsmålene
-const opptak = t => t.trim().split(/\n(?=#[1-5]+ )/).map(b => { const l = L(b), m = /^#([1-5]+) (.+)$/.exec(l[0]); if (l[2][0] !== "=") throw new Error("Opptak: " + l[0]); return { g: m[1], om: m[2], s: l[1], nb: l[2].slice(1).trim(), q: l.slice(3).map(lesSp) }; });
-const lytting = l => (r, n) => { const x = r.av(l.filter(y => G5(y.q, n).length && y.g.includes(String(n)))), q = r.av(G5(x.q, n)).o; return { ...q, sp: `${x.om}\n\n${q.sp}`, lyd: `<${x.s}>`, lydtekst: `<${x.s}>`, losning: `${[].concat(q.losning)[0]} Du hørte: <${x.s}> (${x.nb})` }; };
+// Ord i oppgaven som ikke er lært ennå, med betydning: «plumas = fjær ; patas = bein»
+const nyeOrd = l => l ? ` Nye ord: ${l.split(" ; ").map(x => x.split(" = ")).map(([a, b]) => `<${a}> = ${b}`).join(", ")}.` : "";
 
 /* ---------- Figurer til forklaringene ---------- */
 const TT = s => T(e(s)), hx = f => FARGE[f] || f, an = (k, d, v = .5) => `class="a-${k}" style="--d:${rd(d)}s;--v:${v}s;`, tab = (l, o) => F.tabell(l.map(r => r.map(e)), o);
@@ -163,26 +161,26 @@ difícil | vanskelig | El examen es [difícil]. | Prøven er vanskelig.
 interesante | interessant | El libro es muy [interesante]. | Boka er veldig interessant.
 aburrido|aburrida | kjedelig | El vídeo es un poco [aburrido]. | Videoen er litt kjedelig.`);
 const KLASI = BI("es-clase", "pizarra mesa silla mochila libro cuaderno boligrafo lapiz regla tijeras reloj papelera estuche", [...SKO, ["el reloj", "klokke"], ["la papelera", "papirkurv|søppelbøtte"]]), KLASAGT = KLASI.sagt(`12 pizarra | La profesora escribe aquí. | Læreren skriver her.
-12 silla | Es para sentarse. | Den er til å sitte på.
+12 silla | Es para sentarse. | Den er til å sitte på. | sentarse = å sette seg
 123 reloj | Son las diez. | Klokka er ti.
-23 mochila | Llevas los libros aquí. | Du har bøkene her.
-234 regla | Mide treinta centímetros. | Den er tretti centimeter lang.
-234 tijeras | Es para cortar papel. | Den er til å klippe papir med.
-234 estuche | El lápiz y el bolígrafo están aquí. | Blyanten og pennen ligger her.
-345 papelera | El papel viejo va aquí. | Det gamle papiret skal hit.
-345 lapiz | Escribe, pero no es un bolígrafo. | Den skriver, men er ikke en penn.
-45 cuaderno | No es un libro, pero tiene hojas para escribir. | Det er ikke en bok, men har sider til å skrive på.
-45 libro | Tiene muchas páginas para leer. | Den har mange sider å lese.`);
+23 mochila | Llevas los libros aquí. | Du har bøkene her. | llevas = du bærer ; aquí = her
+234 regla | Mide treinta centímetros. | Den er tretti centimeter lang. | mide = måler ; treinta = tretti
+234 tijeras | Son para cortar papel. | De er til å klippe papir med. | cortar = å klippe
+234 estuche | El lápiz y el bolígrafo están aquí. | Blyanten og pennen ligger her. | aquí = her
+345 papelera | El papel viejo va aquí. | Det gamle papiret skal hit. | viejo = gammelt ; va aquí = skal hit
+345 lapiz | Es para escribir y dibujar, pero no es un bolígrafo. | Den er til å skrive og tegne med, men er ikke en penn. | dibujar = å tegne
+45 cuaderno | No es un libro, pero tiene hojas para escribir. | Det er ikke en bok, men har sider til å skrive på. | hojas = ark
+45 libro | Tiene muchas páginas para leer. | Den har mange sider å lese. | páginas = sider ; leer = å lese`);
 const PLAN8 = [["lunes", ["noruego", "matemáticas", "inglés", "música"]], ["martes", ["español", "historia", "educación física", "ciencias"]], ["miércoles", ["matemáticas", "arte", "noruego", "inglés"]], ["jueves", ["ciencias", "español", "geografía", "matemáticas"]], ["viernes", ["inglés", "noruego", "historia", "arte"]]], TIMER = ["8:30", "9:30", "11:00", "12:00"], FAGNB = { noruego: "norsk", "matemáticas": "matematikk", "inglés": "engelsk", "música": "musikk", "español": "spansk", historia: "historie", "educación física": "kroppsøving", ciencias: "naturfag", arte: "kunst", "geografía": "geografi" }, KLT = ["ocho y media", "nueve y media", "once", "doce"];
 const timeplan = () => F.tabell([["", ...PLAN8.map(d => `{es:${d[0]}}`)], ...TIMER.map((t, i) => [`**${t}**`, ...PLAN8.map(d => `{es:${d[1][i]}}`)])]);
 const TP = {
-  naar: r => { const d = r.av(PLAN8), i = r.hel(0, 3), u = PLAN8.map(x => x[0]), f = d[1][i], riktige = PLAN8.filter(x => x[1].includes(f)).map(x => x[0]), feil = u.filter(x => !riktige.includes(x)); return riktige.length > 1 ? { type: "flervalg", ...ES, sp: `Se på timeplanen til Lucía. <¿Qué días tiene ${f}?>`, fig: timeplan(), riktige, feil, losning: `${stor(FAGNB[f])} (<${f}>) står på <${riktige.join(" y ")}>.` } : { type: "valg", ...ES, sp: `Se på timeplanen til Lucía. <¿Qué día tiene ${f}?>`, fig: timeplan(), svar: riktige[0], feil: feil.slice(0, 3), losning: `${stor(FAGNB[f])} (<${f}>) står på <${riktige[0]}>.` }; },
-  hva: r => { const d = r.av(PLAN8), i = r.hel(0, 3); return { type: "valg", ...ES, sp: `Se på timeplanen til Lucía. <¿Qué clase tiene el ${d[0]} a las ${KLT[i]}?>`, fig: timeplan(), svar: d[1][i], feil: r.trekk(Object.keys(FAGNB).filter(x => x !== d[1][i]), 3), losning: `<El ${d[0]} a las ${KLT[i]}> (${TIMER[i].replace(":", ".")}) har hun <${d[1][i]}>, altså ${FAGNB[d[1][i]]}.` }; },
-  sant: r => { const d = r.av(PLAN8), i = r.hel(0, 3), f = d[1][i], ok = `El ${d[0]} tiene ${f} a las ${KLT[i]}.`, gal = [`El ${d[0]} tiene ${f} a las ${KLT[(i + 1) % 4]}.`, `El ${d[0]} tiene ${r.av(Object.keys(FAGNB).filter(x => !d[1].includes(x)))} a las ${KLT[i]}.`, (() => { const e2 = r.av(PLAN8.filter(x => x[1][i] !== f)); return `El ${e2[0]} tiene ${f} a las ${KLT[i]}.`; })()]; return { type: "valg", ...ES, sp: "Se på timeplanen til Lucía. Hvilken setning stemmer?", fig: timeplan(), svar: ok, feil: gal, losning: `<${stor(d[0])}> klokka ${TIMER[i].replace(":", ".")} står det <${f}>.` }; },
-  skriv: r => { const d = r.av(PLAN8), i = r.hel(0, 3), f = d[1][i], a = ["matemáticas", "ciencias"].includes(f) ? "las " : /a$/.test(f) ? "la " : "el "; return { type: "tekst", ...ES, sp: `Se på timeplanen til Lucía, og skriv faget: <El ${d[0]} a las ${KLT[i]} tiene ____.>`, fig: timeplan(), svar: [f, a + f, "clase de " + f, `El ${d[0]} a las ${KLT[i]} tiene ${f}.`], losning: `<${stor(d[0])}> klokka ${TIMER[i].replace(":", ".")} er det <${f}>, altså ${FAGNB[f]}.` }; }
+  naar: r => { const d = r.av(PLAN8), i = r.hel(0, 3), u = PLAN8.map(x => x[0]), f = d[1][i], riktige = PLAN8.filter(x => x[1].includes(f)).map(x => x[0]), feil = u.filter(x => !riktige.includes(x)); return riktige.length > 1 ? { type: "flervalg", ...ES, sp: `Se på timeplanen til Amina. <¿Qué días tiene ${f}?>`, fig: timeplan(), riktige, feil, losning: `${stor(FAGNB[f])} (<${f}>) står på <${riktige.join(" y ")}>.` } : { type: "valg", ...ES, sp: `Se på timeplanen til Amina. <¿Qué día tiene ${f}?>`, fig: timeplan(), svar: riktige[0], feil: feil.slice(0, 3), losning: `${stor(FAGNB[f])} (<${f}>) står på <${riktige[0]}>.` }; },
+  hva: r => { const d = r.av(PLAN8), i = r.hel(0, 3); return { type: "valg", ...ES, sp: `Se på timeplanen til Amina. <¿Qué clase tiene el ${d[0]} a las ${KLT[i]}?>`, fig: timeplan(), svar: d[1][i], feil: r.trekk(Object.keys(FAGNB).filter(x => x !== d[1][i]), 3), losning: `<El ${d[0]} a las ${KLT[i]}> (${TIMER[i].replace(":", ".")}) har hun <${d[1][i]}>, altså ${FAGNB[d[1][i]]}.` }; },
+  sant: r => { const d = r.av(PLAN8), i = r.hel(0, 3), f = d[1][i], ok = `El ${d[0]} tiene ${f} a las ${KLT[i]}.`, gal = [`El ${d[0]} tiene ${f} a las ${KLT[(i + 1) % 4]}.`, `El ${d[0]} tiene ${r.av(Object.keys(FAGNB).filter(x => !d[1].includes(x)))} a las ${KLT[i]}.`, (() => { const e2 = r.av(PLAN8.filter(x => x[1][i] !== f)); return `El ${e2[0]} tiene ${f} a las ${KLT[i]}.`; })()]; return { type: "valg", ...ES, sp: "Se på timeplanen til Amina. Hvilken setning stemmer?", fig: timeplan(), svar: ok, feil: gal, losning: `<${stor(d[0])}> klokka ${TIMER[i].replace(":", ".")} står det <${f}>.` }; },
+  skriv: r => { const d = r.av(PLAN8), i = r.hel(0, 3), f = d[1][i], a = ["matemáticas", "ciencias"].includes(f) ? "las " : /a$/.test(f) ? "la " : "el "; return { type: "tekst", ...ES, sp: `Se på timeplanen til Amina, og skriv faget: <El ${d[0]} a las ${KLT[i]} tiene ____.>`, fig: timeplan(), svar: [f, a + f, "clase de " + f, `El ${d[0]} a las ${KLT[i]} tiene ${f}.`], losning: `<${stor(d[0])}> klokka ${TIMER[i].replace(":", ".")} er det <${f}>, altså ${FAGNB[f]}.` }; }
 };
 const SKOSET = setninger(`[Tengo|Tienes|Tiene] clase a las ocho. | Jeg har time klokka åtte. | ten | (tener) | = Yo tengo clase a las ocho. / A las ocho tengo clase.
-Mi asignatura favorita [es|está|son] el inglés. | Favorittfaget mitt er engelsk. | ser | (ser) | = El inglés es mi asignatura favorita. / Mi asignatura favorita es inglés. / Mi materia favorita es el inglés.
+Mi asignatura favorita [es|está|son] el inglés. | Favorittfaget mitt er engelsk. | ser | (ser) | = El inglés es mi asignatura favorita. / Mi asignatura favorita es inglés. / Mi asignatura preferida es el inglés. / Mi materia favorita es el inglés.
 [Necesito|Necesitas|Necesita] un lápiz. | Jeg trenger en blyant. | jeg | (necesitar)
 El libro está [en|con|a] la mochila. | Boka er i sekken. | pre | 
 ¿[Tienes|Tengo|Tenemos] una goma? | Har du et viskelær? | ten | (tener)
@@ -193,17 +191,17 @@ Escribo [con|en|de] un bolígrafo. | Jeg skriver med en penn. | pre |  | = Yo es
 [En|A|De] la clase hay una pizarra. | I klasserommet er det en tavle. | pre |  | = Hay una pizarra en la clase. / En el aula hay una pizarra.
 Tenemos español dos [veces|horas|días] por semana. | Vi har spansk to ganger i uka. | gang |  | = Nosotros tenemos español dos veces por semana. / Tenemos español dos veces a la semana.
 La clase [empieza|termina|necesita] a las ocho y media. | Timen begynner halv ni. | beg |  | = La clase comienza a las ocho y media. / +comienza
-No tengo [mis|mi|los] deberes. | Jeg har ikke leksene mine. | mis |  | = No tengo mi tarea.`, {
+No tengo [mis|mi|un] deberes. | Jeg har ikke leksene mine. | mis |  | = No tengo mi tarea. / No tengo los deberes. / +los`, {
   ten: "<Tengo> jeg har, <tienes> du har, <tiene> han eller hun har, <tenemos> vi har.", ser: "Å si hva noe **er**, gjør du med <ser>: <es> i entall, <son> i flertall.", jeg: "<Necesito> er «jeg trenger». Endelsen -o viser at det er jeg.", pre: "<En> er i eller på, <con> er med, <a> er til, og <de> er av eller fra.", hay: "<Hay> betyr «det er» eller «det finnes».", mat: "<Las matemáticas> er flertall på spansk, så verbet blir <son>.", dag: "«På tirsdag» er <el martes>.", gang: "<Dos veces por semana> er «to ganger i uka».", beg: "<Empieza> begynner, <termina> slutter.", mis: "<Los deberes> er flertall, så det blir <mis> (mine)." });
 const SKOSP = sp(`12C Er det et fag eller en ting i sekken? | Fag: la historia ; el inglés ; la música / Ting: el cuaderno ; la regla ; la goma || Fagene står på timeplanen, tingene ligger i sekken.
 12C Hva skriver du med, og hva skriver du på? | Skriver med: el bolígrafo ; el lápiz / Skriver på: el cuaderno ; la pizarra ; el papel || <Con> et eller annet, <en> et eller annet: <Escribo con un lápiz en el papel>.
 23N Hvorfor heter det <las matemáticas> med <las>? | Ordet er flertall på spansk | Faget er obligatorisk for alle elever | Ordet er fellesord for gutter og jenter || Spansk har flere slike ord: <las matemáticas, las tijeras> (saks), <las gafas> (briller).
-34N I Spania går 13-åringer i <2.º de la ESO>. Hva er ESO? | Den obligatoriske ungdomsskolen, fire år | En skole for de flinkeste elevene | Et fag med idrett og friluftsliv | Den siste klassen på barneskolen || <Educación Secundaria Obligatoria> varer fra 12 til 16 år. Skolen kalles <el instituto>.
-34N Karakterene i Spania går fra 0 til 10. Hva er vanligvis det laveste for å stå? | 5 | 2 | 1 | 8 || 5 er bestått: <aprobado>. <Un diez> er toppkarakter, omtrent som en sekser hos oss.
+34N I Spania går 13-åringer i <2.º de la ESO>. Hva er ESO? | Den obligatoriske ungdomsskolen, fire år | En egen skole for de flinkeste elevene | Et fag med idrett og friluftsliv | Den siste klassen på barneskolen || <Educación Secundaria Obligatoria> varer fra 12 til 16 år. Skolen kalles <el instituto>.
+34N Prøver i Spania får vanligvis poeng fra 0 til 10. Hva er det laveste for å stå? | 5 | 2 | 1 | 8 || 5 er bestått: <aprobado>. <Un diez> er det beste man kan få. På karakterkortet står det ord, fra <insuficiente> (ikke bestått) til <sobresaliente> (fremragende).
 23N Hva er <el recreo>? | Friminuttet | En rekrutt | Skolegården | Timen før lunsj || <Recreo> er pausen. Mange spiser <un bocadillo> da.
 34E Hva sier du når du ikke vet svaret i timen? | No lo sé. | No lo es. | No soy. | No hay. || <No lo sé> betyr «jeg vet ikke».
 34E Hvordan spør du om å få låne en penn? | ¿Me dejas un bolígrafo? | ¿Me llamo un bolígrafo? | ¿Dónde es bolígrafo? | ¿Eres un bolígrafo? || <¿Me dejas …?> er «kan jeg få låne …?» I Latin-Amerika sier mange <¿Me prestas …?>
-45T Skriv på spansk: Favorittfaget mitt er musikk. | Mi asignatura favorita es la música. / Mi asignatura favorita es música. / La música es mi asignatura favorita. / Mi materia favorita es la música. / Mi materia favorita es música. / Mi clase favorita es la música. / Mi clase favorita es música. || <Asignatura> er hunkjønn, derfor <favorita>.
+45T Skriv på spansk: Favorittfaget mitt er musikk. | Mi asignatura favorita es la música. / Mi asignatura favorita es música. / La música es mi asignatura favorita. / Mi materia favorita es la música. / Mi materia favorita es música. / Mi clase favorita es la música. / Mi clase favorita es música. / Mi asignatura preferida es la música. / Mi asignatura preferida es música. || <Asignatura> er hunkjønn, derfor <favorita>.
 45T Svar på spansk: <¿A qué hora es el recreo?> Det er halv elleve. | A las diez y media. / Es a las diez y media. / El recreo es a las diez y media. || Halv elleve er «ti og en halv»: <a las diez y media>.
 45G Fyll ut det Thiago skriver. | Los lunes tengo matemáticas [a] las ocho. No me gusta, porque es muy [difícil|fácil|corto]. El [recreo|examen|libro] es a las diez, ¡por fin! || På mandager har jeg matematikk klokka åtte. Jeg liker det ikke, for det er veldig vanskelig. Friminuttet er klokka ti, endelig! || <Porque> betyr «fordi».
 45C Hva hører til hvilket fag? | las ciencias: los experimentos ; las plantas / la geografía: los países ; el mapa / la educación física: el balón ; correr || Forsøk og planter, land og kart, ball og løping.
@@ -260,12 +258,12 @@ bailar | danse | Me gusta [bailar] flamenco. | Jeg liker å danse flamenco.
 cantar | synge | Mi abuela canta y yo no sé [cantar]. | Bestemor synger, og jeg kan ikke synge.
 dibujar | tegne | A Mateo le gusta [dibujar]. | Mateo liker å tegne.
 leer | lese | A Thiago le gusta [leer]. | Thiago liker å lese.
-nadar | svømme | En verano voy a [nadar] en el mar. | Om sommeren skal jeg svømme i havet.
+nadar | svømme | En verano me gusta [nadar] en el mar. | Om sommeren liker jeg å svømme i havet.
 correr | løpe | Me gusta [correr] en el parque. | Jeg liker å løpe i parken.
 esquiar | gå på ski | En Noruega es normal [esquiar]. | I Norge er det vanlig å gå på ski.
 escuchar música | høre på musikk | Me gusta [escuchar] música en el autobús. | Jeg liker å høre på musikk på bussen.
-ver la tele|ver la televisión | se på TV | Hoy voy a [ver] la tele. | I dag skal jeg se på TV.
-salir con amigos | være ute med venner|gå ut med venner | El sábado voy a [salir] con amigos. | På lørdag skal jeg ut med venner.
+ver la tele|ver la televisión | se på TV | Hoy quiero [ver] la tele. | I dag vil jeg se på TV.
+salir con amigos | være ute med venner|gå ut med venner | El sábado quiero [salir] con amigos. | På lørdag vil jeg ut med venner.
 ir al cine | gå på kino | ¿Quieres [ir] al cine? | Vil du gå på kino?
 viajar | reise | Mis padres quieren [viajar] a Perú. | Foreldrene mine vil reise til Peru.
 cocinar | lage mat | No me gusta [cocinar]. | Jeg liker ikke å lage mat.
@@ -274,14 +272,14 @@ siempre | alltid | Hugo [siempre] gana. | Hugo vinner alltid.
 a veces | noen ganger|av og til | [A veces] juego al ajedrez. | Noen ganger spiller jeg sjakk.
 nunca | aldri | [Nunca] veo la tele. | Jeg ser aldri på TV.`);
 const DEPI = BI("es-deportes", "futbol baloncesto natacion tenis ciclismo esqui baile guitarra", [...FRI, ["el ciclismo", "sykling"], ["el esquí", "skisport"], ["el baile", "dans"], ["la danza", "dans"]]), DEPSAGT = DEPI.sagt(`12 futbol | Hay once jugadores en el equipo. | Det er elleve spillere på laget.
-12 guitarra | No es un deporte. Es para tocar música. | Det er ikke en idrett. Den er til å spille musikk på.
-12 natacion | Necesitas agua. | Du trenger vann.
-123 ciclismo | Necesitas una bicicleta. | Du trenger en sykkel.
-234 esqui | Es un deporte de invierno. | Det er en vinteridrett.
-234 baloncesto | Hay cinco jugadores en el equipo y usan las manos. | Det er fem spillere på laget, og de bruker hendene.
-345 baile | Necesitas música, pero no tocas un instrumento. | Du trenger musikk, men du spiller ikke et instrument.
-345 tenis | Hay dos o cuatro jugadores y una pelota pequeña. | Det er to eller fire spillere og en liten ball.
-45 futbol | No puedes tocar el balón con las manos, solo el portero. | Du kan ikke ta ballen med hendene, bare keeperen.
+12 guitarra | No es un deporte. Es para tocar música. | Det er ikke en idrett. Den er til å spille musikk på. | es para tocar = er til å spille på
+12 natacion | Necesitas agua. | Du trenger vann. | necesitas = du trenger
+123 ciclismo | Necesitas una bicicleta. | Du trenger en sykkel. | necesitas = du trenger
+234 esqui | Es un deporte de invierno. | Det er en vinteridrett. | invierno = vinter
+234 baloncesto | Hay cinco jugadores en el equipo y usan las manos. | Det er fem spillere på laget, og de bruker hendene. | jugadores = spillere ; las manos = hendene
+345 baile | Necesitas música, pero no tocas un instrumento. | Du trenger musikk, men du spiller ikke et instrument. | necesitas = du trenger ; pero = men
+345 tenis | Hay dos o cuatro jugadores y una pelota pequeña. | Det er to eller fire spillere og en liten ball. | jugadores = spillere ; una pelota = en ball
+45 futbol | No puedes tocar el balón con las manos, solo el portero. | Du kan ikke ta ballen med hendene, bare keeperen. | no puedes = du kan ikke ; las manos = hendene ; solo el portero = bare keeperen
 45 futbol,baloncesto,tenis | Juegas con un balón o una pelota. | Du spiller med en ball.`);
 const FRISET = setninger(`Yo [juego|toco|hago] al fútbol. | Jeg spiller fotball. | jug | (jugar)
 Camila [toca|juega|hace] la guitarra. | Camila spiller gitar. | toc | (tocar)
@@ -312,7 +310,7 @@ const FRISP = sp(`123C <Jugar> eller <tocar>? | jugar: al tenis ; al fútbol ; a
 45G Skriv verbene som mangler. | Yo [juego] al balonmano y mi hermana [toca] el violín. | ; || Jeg spiller håndball, og søsteren min spiller fiolin. || Sport og instrument har hvert sitt verb.
 45T Svar på spansk: <¿Tocas un instrumento?> Ja, du spiller gitar. | Sí, toco la guitarra. / Sí, yo toco la guitarra. / Toco la guitarra. / Sí, toco guitarra. / Sí, la guitarra. || <Tocas> er «du spiller», <toco> er «jeg spiller».
 45T Svar på spansk: <¿Juegas al fútbol?> Nei, du spiller basketball. | No, juego al baloncesto. / No, yo juego al baloncesto. / No, juego al básquetbol. / No, juego al básquet. / No, juego baloncesto. / No, juego básquetbol. / No, juego básquet. / No, no juego al fútbol. Juego al baloncesto. || <No, juego al baloncesto.> Samme verb i svaret, men i jeg-form.
-45T Skriv spørsmålet på spansk: Vil du gå på kino? | ¿Quieres ir al cine? / ¿Tú quieres ir al cine? / ¿Querés ir al cine? / ¿Vamos al cine? || <Quieres> er «du vil», og <a + el cine> blir <al cine>.
+45T Skriv spørsmålet på spansk: Vil du gå på kino? | ¿Quieres ir al cine? / ¿Tú quieres ir al cine? / ¿Querés ir al cine? / ¿Quiere ir al cine? / ¿Vamos al cine? / ¿Te apetece ir al cine? / ¿Quieres venir al cine? || <Quieres> er «du vil», og <a + el cine> blir <al cine>.
 5N Hugo skriver: <Quedamos a las cinco en el parque.> Hva mener han? | De møtes klokka fem i parken | De blir i parken til klokka fem | De har spilt fem kamper i parken || <Quedar> brukes mye i Spania når man avtaler å møtes.
 45N <Mi hermano nunca pierde al ajedrez.> Hva betyr det? | Broren min taper aldri i sjakk | Broren min mister alltid sjakkbrettet | Broren min spiller aldri sjakk | Broren min lærer meg sjakk || <Perder> er å tape eller miste, og <nunca> er aldri.
 34F Hva kan du gjøre alene, uten nett, ball og andre folk? | leer ; dibujar ; correr | jugar un partido de fútbol ; salir con amigos || Lese, tegne og løpe.
@@ -324,16 +322,16 @@ Jonas: …
 @123 Lucía foreslår noe.
 Lucía: ¿Quieres jugar al fútbol? = Vil du spille fotball?
 Amina: …
-= ¡Sí, vale! | Es azul. | A las dos es mi hermana. || (Ja, greit!) <Vale> betyr «ok» i Spania. I Mexico sier man <¡Órale!> eller <sale>, i Colombia <¡listo!>, i Argentina <¡dale!>
-@345! Thiago og Mateo avtaler noe.
-Thiago: ¿Quieres ir al cine el sábado? = Vil du gå på kino på lørdag?
+= ¡Sí, vale! | Es azul. | Tengo dos hermanas. || (Ja, greit!) <Vale> betyr «ok» i Spania. I Mexico sier man <¡Órale!> eller <sale>, i Colombia <¡listo!>, i Argentina <¡dale!>
+@345! Diego og Mateo avtaler noe.
+Diego: ¿Quieres ir al cine el sábado? = Vil du gå på kino på lørdag?
 Mateo: No puedo. Tengo un partido. = Jeg kan ikke. Jeg har kamp.
-Thiago: …
+Diego: …
 Mateo: ¡Sí! El domingo está bien. = Ja! Søndag er fint.
-Thiago: Perfecto. A las seis en mi casa. = Perfekt. Klokka seks hjemme hos meg.
+Diego: Perfecto. A las seis en mi casa. = Perfekt. Klokka seks hjemme hos meg.
 = ¿Y el domingo? | ¿Y tu hermano? | ¿Y qué hora es? || (Og på søndag?) Mateo svarer <el domingo está bien>.
 @345! Amina ringer Camila.
-Amina: ¿Tocas algún instrumento? = Spiller du noe instrument?
+Amina: ¿Tocas algún instrumento? = Spiller du et instrument?
 Camila: Sí, la guitarra. ¿Y tú? = Ja, gitar. Og du?
 Amina: …
 Camila: ¡Entonces tenemos un grupo! = Da har vi et band!
@@ -367,7 +365,7 @@ la manzana | eple | Como una [manzana] al día. | Jeg spiser et eple om dagen.
 la naranja | appelsin | El zumo es de [naranja]. | Juicen er av appelsin.
 el plátano|la banana|el banano | banan | El [plátano] es amarillo. | Bananen er gul.
 la fresa|la frutilla | jordbær | El helado es de [fresa]. | Isen har jordbærsmak.
-la uva | drue | En España comen una [uva] con cada campanada. | I Spania spiser de én drue for hvert klokkeslag.
+la uva | drue | La [uva] es pequeña y dulce. | Druen er liten og søt.
 el limón | sitron | El [limón] es muy ácido. | Sitronen er veldig sur.
 la sandía | vannmelon | En verano comemos [sandía]. | Om sommeren spiser vi vannmelon.
 la fruta | frukt | La [fruta] es barata en el mercado. | Frukten er billig på markedet.
@@ -381,35 +379,36 @@ el helado | is | En verano como mucho [helado]. | Om sommeren spiser jeg mye is.
 el azúcar | sukker | El café no lleva [azúcar]. | Det er ikke sukker i kaffen.
 la sal | salt | Las patatas llevan [sal]. | Det er salt på potetene.
 el desayuno | frokost | El [desayuno] es a las ocho. | Frokosten er klokka åtte.
-la comida|el almuerzo | mat|lunsj | La [comida] está muy buena. | Maten er veldig god.
+la comida | mat|måltid | La [comida] está muy buena. | Maten er veldig god.
+el almuerzo|la comida | lunsj | El [almuerzo] es a las dos. | Lunsjen er klokka to.
 la cena | middag (om kvelden)|kveldsmat|middag | En España la [cena] es a las nueve. | I Spania er kveldsmaten klokka ni.
 comer | spise | ¿Qué quieres [comer]? | Hva vil du spise?
 beber|tomar | drikke | ¿Qué quieres [beber]? | Hva vil du drikke?
 rico|rica|delicioso|deliciosa | god (om mat)|god | El helado está muy [rico]. | Isen er veldig god.`);
 const FRUI = BI("es-fruteria", "manzana platano naranja fresa uva tomate zanahoria lechuga patata cebolla limon sandia", MATO), FRUSAGT = FRUI.sagt(`12 platano | Es largo y amarillo. | Den er lang og gul.
-12 sandia | Es muy grande: verde por fuera y roja por dentro. | Den er veldig stor: grønn utenpå og rød inni.
-12 limon | Es amarillo y muy ácido. | Den er gul og veldig sur.
-123 zanahoria | Es larga y naranja, y le gusta al conejo. | Den er lang og oransje, og kaninen liker den.
+12 sandia | Es muy grande: verde por fuera y roja por dentro. | Den er veldig stor: grønn utenpå og rød inni. | por fuera = utenpå ; por dentro = inni
+12 limon | Es amarillo y muy ácido. | Den er gul og veldig sur. | ácido = sur
+123 zanahoria | Es larga y naranja, y le gusta al conejo. | Den er lang og oransje, og kaninen liker den. | larga = lang ; el conejo = kaninen
 234 fresa | Es pequeña y roja, y no es un tomate. | Den er liten og rød, og det er ikke en tomat.
-234 patata | Las patatas fritas son de esta verdura. | Pommes frites er laget av denne.
-345 cebolla | Muchas personas lloran con ella en la cocina. | Mange gråter av den på kjøkkenet.
-345 lechuga | Es verde y está en muchas ensaladas. | Den er grønn og er i mange salater.
-45 uva | En España comen doce en Nochevieja. | I Spania spiser de tolv av dem på nyttårsaften.
-45 tomate | El gazpacho es una sopa fría y roja de esta verdura. | Gazpacho er en kald, rød suppe av denne.
-45 naranja | Valencia es famosa por esta fruta. | Valencia er kjent for denne frukten.`);
+234 patata | Las patatas fritas son de esta verdura. | Pommes frites er laget av denne. | fritas = stekt i olje ; esta verdura = denne grønnsaken
+345 cebolla | Muchas personas lloran con ella en la cocina. | Mange gråter av den på kjøkkenet. | lloran = gråter ; la cocina = kjøkkenet
+345 lechuga | Es verde y está en muchas ensaladas. | Den er grønn og er i mange salater. | ensaladas = salater
+45 uva | En España comen doce en Nochevieja. | I Spania spiser de tolv av dem på nyttårsaften. | doce = tolv ; Nochevieja = nyttårsaften
+45 tomate | El gazpacho es una sopa fría y roja de esta verdura. | Gazpacho er en kald, rød suppe av denne. | una sopa fría = en kald suppe ; esta verdura = denne grønnsaken
+45 naranja | Valencia es famosa por esta fruta. | Valencia er kjent for denne frukten. | famosa por = kjent for ; esta fruta = denne frukten`);
 const MATSET = setninger(`Yo [como|come|comes] pan con queso. | Jeg spiser brød med ost. | jeg | (comer)
-Mi hermana [bebe|bebo|bebes] leche. | Søsteren min drikker melk. | han | (beber)
+Mi hermana [bebe|bebo|bebes] leche. | Søsteren min drikker melk. | han | (beber) | = Mi hermana toma leche. / +toma
 No [como|come|bebo] carne. | Jeg spiser ikke kjøtt. | jeg | (comer)
 Quiero un vaso [de|con|en] agua. | Jeg vil ha et glass vann. | de | 
 El zumo es [de|con|a] naranja. | Juicen er av appelsin. | de | 
-¿[Quieres|Quiere|Quiero] un helado? | Vil du ha en is? | quer | (querer)
-Tomo café [con|sin|de] leche. | Jeg drikker kaffe med melk. | con | 
+¿[Quieres|Quiero|Queremos] un helado? | Vil du ha en is? | quer | (querer) | = ¿Quiere un helado?
+Tomo café [con|sin|de] leche. | Jeg drikker kaffe med melk. | con |  | = Bebo café con leche.
 La ensalada [lleva|es|lleve] tomate y cebolla. | Det er tomat og løk i salaten. | lle | (llevar) | = La ensalada lleva cebolla y tomate. / La ensalada tiene tomate y cebolla. / +tiene
 En España [comemos|comen|como] a las dos. | I Spania spiser vi klokka to. | vi | (comer) | = Comemos a las dos en España.
 El helado [está|tiene|son] muy rico. | Isen er veldig god. | esta | (estar) | = El helado está riquísimo. / El helado está muy bueno. / El helado está delicioso.
-Mi padre toma el café [sin|con|de] azúcar. | Faren min drikker kaffen uten sukker. | con | 
-Mateo [desayuna|cena|come] fruta a las siete de la mañana. | Mateo spiser frukt til frokost klokka sju om morgenen. | des | 
-Yo no [bebo|bebe|como] café, bebo zumo. | Jeg drikker ikke kaffe, jeg drikker juice. | jeg | (beber)`, {
+Mi padre toma el café [sin|con|de] azúcar. | Faren min drikker kaffen uten sukker. | con |  | = Mi padre toma café sin azúcar. / Mi padre bebe el café sin azúcar. / Mi padre bebe café sin azúcar.
+Mateo [desayuna|cena|bebe] fruta a las siete de la mañana. | Mateo spiser frukt til frokost klokka sju om morgenen. | des |  | = Mateo come fruta a las siete de la mañana. / +come
+Yo no [bebo|bebe|como] café, bebo zumo. | Jeg drikker ikke kaffe, jeg drikker juice. | jeg | (beber) | = No tomo café, tomo zumo. / Yo no tomo café, tomo zumo. / +tomo`, {
   jeg: "<Como> jeg spiser, <bebo> jeg drikker. Endelsen -o er «jeg».", han: "<Bebe, come>: han eller hun drikker, spiser.", de: "<De> forteller hva noe er laget av, og hva det er i glasset: <un vaso de agua, zumo de naranja>.", quer: "<Quiero> jeg vil, <quieres> du vil.", con: "<Con> er «med», og <sin> er «uten».", lle: "<Lleva> brukes om hva det er i en matrett.", vi: "<Comemos> er «vi spiser».", esta: "Når mat smaker godt, bruker man <está>: <está muy rico>.", des: "<Desayunar> er å spise frokost, <cenar> å spise om kvelden." });
 FIGUR.paella = () => F.bilde("es-paella"); FIGUR.tacos = () => F.bilde("es-tacos"); FIGUR.tapas = () => F.bilde("es-tapas");
 const MATSP = sp(`12N Retten på bildet er fra Valencia og lages i en flat panne. Hva heter den? | <la paella> | <la sopa> | <el helado> | <el bocadillo> || <Paella> er ris med for eksempel kylling, bønner eller skalldyr. Ll uttales som j. || || paella
@@ -421,14 +420,14 @@ const MATSP = sp(`12N Retten på bildet er fra Valencia og lages i en flat panne
 23N Lucía sier <Tengo hambre>. Hva betyr det? | Jeg er sulten | Jeg har en hammer | Jeg er mann | Jeg er tørst || Ordrett «jeg har sult». <Tengo sed> er «jeg er tørst».
 34N Hva er <una tortilla> i Spania? | En tykk omelett med egg og potet | Et tynt, flatt brød av mais | En suppe med tomat | En kake med sjokolade || I Mexico er <tortilla> det flate brødet av mais eller hvete. Samme ord, helt ulik mat.
 34N I Spania er <la comida> dagens største måltid. Når spiser mange det? | Mellom to og halv fire | Mellom elleve og tolv | Mellom fem og seks || Lunsjen er sen og stor, og kveldsmaten, <la cena>, kommer ofte først rundt klokka ni.
-23P Hva spiser man når? | por la mañana = <el desayuno> / a las dos = <la comida> / por la noche = <la cena> || Frokost, lunsj og kveldsmat. Tidene er spanske.
+23P Hva spiser man når? | por la mañana = <el desayuno> / a las dos = <la comida> / por la noche = <la cena> || Frokost, lunsj og kveldsmat. Tidene er spanske. I Spania betyr <la comida> både «maten» og «lunsjen», og mange i Latin-Amerika sier <el almuerzo> om lunsjen.
 34P Hva er maten laget av? | la paella = ris / el gazpacho = tomat / el guacamole = avokado / la tortilla española = egg og potet || <Arroz>, <tomate>, <aguacate>, og <huevo> med <patata>.
 45N Lucía sier <zumo> og <patata>. Hva sier Camila i Bogotá? | <jugo> og <papa> | <jugo> og <plata> | <suco> og <batata> || I hele Latin-Amerika heter det <jugo> og <papa>. <La papa> er poteten, <el papa> er paven.
 45N Hvorfor heter det <el agua>, men <el agua fría>? | <Agua> er hunkjønn, men får <el> i entall fordi det er lettere å uttale | <Agua> er hankjønn, men <fría> er et unntak | <Agua> kan være begge kjønn, og man velger selv || Ord som begynner på trykksterk a, får <el> i entall: <el agua fría>, men <las aguas frías>.
 45T Skriv på spansk: Jeg er sulten. | Tengo hambre. / Yo tengo hambre. / Tengo mucha hambre. || Man *har* sult på spansk: <Tengo hambre>.
 45T Skriv på spansk: Jeg spiser ikke fisk. | No como pescado. / Yo no como pescado. || <No> står rett foran verbet. Fisk på tallerkenen heter <pescado>, mens fisk i vannet heter <pez>.
 45T Skriv på spansk: et glass melk | un vaso de leche || <Un vaso de …>: glasset er «av» melk.
-45G Fyll ut det Amina skriver til vertsfamilien. | Soy vegetariana. No [como] carne, pero me gusta mucho la [verdura|leche|carne]. Para [desayunar|dormir|jugar] tomo pan con queso. || Jeg er vegetarianer. Jeg spiser ikke kjøtt, men jeg liker grønnsaker veldig godt. Til frokost spiser jeg brød med ost.
+45G Fyll ut det Amina skriver til vertsfamilien. | Soy vegetariana. No [como] carne, pero me gusta mucho la [verdura|ventana|carne]. Para [desayunar|dormir|jugar] tomo pan con queso. || Jeg er vegetarianer. Jeg spiser ikke kjøtt, men jeg liker grønnsaker veldig godt. Til frokost spiser jeg brød med ost.
 34N Hugo sier: <Soy alérgico a los huevos.> Hva må vertsfamilien unngå? | Omelett | Appelsinjuice | Eplekake uten egg | Ris || <Huevos> er egg. Allergi er viktig å kunne si: <Soy alérgico a …>, og jenter sier <alérgica>.
 5N Spansk har fått ordene <arroz, azúcar, naranja> og <zanahoria> fra samme språk. Hvilket? | Arabisk | Gresk | Tysk | Keltisk || Store deler av Spania var under muslimsk styre i flere hundre år fra 711. Folk der dyrket ris, sukker og sitrusfrukter, og de arabiske ordene ble igjen.
 5N Hvilken av disse kom til Europa fra Amerika etter 1492? | el tomate | el arroz | el queso | la naranja || Tomat, potet, mais og kakao kom fra Amerika. Ris og appelsin kom fra Asia, og ost var her fra før.
@@ -447,7 +446,7 @@ const KAFG = ord(`el camarero|el mesero|el mozo | servitør (mann)|servitør|kel
 la camarera|la mesera|la moza | servitør (kvinne)|servitør | La [camarera] es muy amable. | Servitøren er veldig hyggelig.
 la carta|el menú | meny | ¿Me trae la [carta], por favor? | Kan jeg få menyen, takk?
 la cuenta | regning | La [cuenta], por favor. | Regningen, takk.
-el bocadillo|el sándwich|el sándwich de pan | baguett med pålegg|påsmurt baguett|baguett | Quiero un [bocadillo] de queso. | Jeg vil ha en baguett med ost.
+el bocadillo|el sándwich | baguett med pålegg|påsmurt baguett|baguett | Quiero un [bocadillo] de queso. | Jeg vil ha en baguett med ost.
 la tortilla | omelett | La [tortilla] lleva patatas y huevos. | Det er poteter og egg i omeletten.
 los churros | friterte deigstenger|churros | Los [churros] con chocolate son típicos. | Churros med sjokolade er typisk.
 la tarta|el pastel|la torta | kake | Un trozo de [tarta], por favor. | Et kakestykke, takk.
@@ -472,7 +471,7 @@ la propina | tips|driks | Dejamos una [propina]. | Vi legger igjen tips.
 la mesa | bord | Una [mesa] para cuatro, por favor. | Et bord til fire, takk.
 frío|fría | kald | El agua está muy [fría]. | Vannet er veldig kaldt.
 caliente | varm | El chocolate está [caliente]. | Sjokoladen er varm.
-otro|otra | en til|en annen | [Otro] zumo, por favor. | En juice til, takk.`.replace("|el sándwich de pan", ""));
+otro|otra | en til|en annen | [Otro] zumo, por favor. | En juice til, takk.`);
 const KAFI = BI("es-cafe", "cafe zumo agua bocadillo tortilla churros chocolate helado cuenta", [...KAFG, ...MATO]);
 const MENY = [["un café", 1, 50], ["un zumo de naranja", 3, 0], ["un agua", 2, 0], ["un chocolate", 2, 50], ["un bocadillo de jamón", 5, 0], ["un bocadillo de queso", 4, 50], ["una ración de tortilla", 4, 0], ["un helado", 3, 50], ["unos churros", 3, 0]], pris = c => { const e1 = Math.floor(c / 100), s = c % 100, h = `${e1 === 1 ? "un euro" : TO(e1) + " euros"}`; return s ? `${h} con ${TO(s)}` : h; }, sif = c => `${Math.floor(c / 100)},${String(c % 100).padStart(2, "0")} €`, cent = x => x[1] * 100 + x[2], sonEs = c => Math.floor(c / 100) === 1 ? "Es" : "Son", prisfeil = (c, r) => r.trekk([c + 100, c + 50, c - 50, c + 200, c - 100, c + 150].filter(x => x >= 100 && x !== c), 3);
 const meny = () => F.tabell([["{es:La carta}", "€"], ...MENY.map(x => [`{es:${stor(x[0].replace(/^(unos|unas|una|un) (ración de )?/, ""))}}`, sif(cent(x)).replace(" €", "")])]);
@@ -480,10 +479,10 @@ const KP = {
   kva: (r, n) => { const x = r.av(MENY), c = cent(x); return { type: "valg", sp: `Hør prisen. Hvor mye koster det?`, lyd: `<${sonEs(c)} ${pris(c)}.>`, lydtekst: `<${sonEs(c)} ${pris(c)}.>`, svar: sif(c), feil: prisfeil(c, r).map(sif), losning: `<${pris(c)}> er ${sif(c)}. <Con> skiller euro og cent.` }; },
   les: (r, n) => { const x = r.av(MENY); return { type: "valg", ...ES, sp: `Se på menyen. <¿Cuánto cuesta${x[0].startsWith("unos") ? "n" : ""} ${x[0]}?>`, fig: meny(), svar: pris(cent(x)), feil: prisfeil(cent(x), r).map(pris), losning: `${sif(cent(x))} leses <${pris(cent(x))}>.` }; },
   sum: (r, n) => { const [a, b] = r.trekk(MENY, 2), c = cent(a) + cent(b); return { type: "valg", ...ES, sp: `Se på menyen, og regn ut. <${stor(a[0])} y ${b[0]}. ¿Cuánto es?>`, fig: meny(), svar: `${sonEs(c)} ${pris(c)}.`, feil: prisfeil(c, r).map(x => `${sonEs(x)} ${pris(x)}.`), losning: `${sif(cent(a))} + ${sif(cent(b))} = ${sif(c)}: <${pris(c)}>.` }; },
-  skriv: (r, n) => { const x = r.av(MENY); return { type: "tekst", ...ES, sp: `Du er på kafé i Sevilla. Bestill **${{ "un café": "en kaffe", "un zumo de naranja": "en appelsinjuice", "un agua": "et vann", "un chocolate": "en sjokolade", "un bocadillo de jamón": "en baguett med skinke", "un bocadillo de queso": "en baguett med ost", "una ración de tortilla": "en porsjon omelett", "un helado": "en is", "unos churros": "churros" }[x[0]]}** på spansk, og vær høflig.`, svar: (() => { const v = [x[0], ...(x[0] === "un agua" ? ["una botella de agua", "un vaso de agua", "agua"] : x[0] === "unos churros" ? ["churros", "una ración de churros", "churros con chocolate"] : x[0] === "una ración de tortilla" ? ["una tortilla", "un pincho de tortilla", "una porción de tortilla"] : x[0] === "un chocolate" ? ["un chocolate caliente", "una taza de chocolate"] : x[0].includes("zumo") ? ["un jugo de naranja"] : x[0].includes("bocadillo") ? [x[0].replace("bocadillo", "sándwich")] : [])]; return v.flatMap(z => [`${stor(z)}, por favor.`, ...["Quiero", "Quisiera", "Para mí", "Me pone", "Me trae", "Póngame", "Quería", "Hola", "Buenos días", "Buenas tardes", "Me gustaría", "¿Me da", "Deme", "Hola, quiero", "Hola, quisiera", "Yo quiero", "Voy a querer", "Me da"].map(q => `${q} ${z}, por favor.`), `Por favor, ${z}.`, `Quisiera ${z}.`, `Quería ${z}.`, `Me gustaría ${z}.`]); })(), hint: "Tingen + <por favor> er nok. Du kan også begynne med <quiero>.", losning: `<${stor(x[0])}, por favor.> eller <Quiero ${x[0]}, por favor.>` }; }
+  skriv: (r, n) => { const x = r.av(MENY); return { type: "tekst", ...ES, sp: `Du er på kafé i Sevilla. Bestill **${{ "un café": "en kaffe", "un zumo de naranja": "en appelsinjuice", "un agua": "et vann", "un chocolate": "en sjokolade", "un bocadillo de jamón": "en baguett med skinke", "un bocadillo de queso": "en baguett med ost", "una ración de tortilla": "en porsjon omelett", "un helado": "en is", "unos churros": "churros" }[x[0]]}** på spansk, og vær høflig.`, svar: (() => { const v = [x[0], ...(x[0] === "un agua" ? ["una botella de agua", "un vaso de agua", "agua"] : x[0] === "unos churros" ? ["churros", "una ración de churros", "churros con chocolate"] : x[0] === "una ración de tortilla" ? ["una tortilla", "un pincho de tortilla", "una porción de tortilla"] : x[0] === "un chocolate" ? ["un chocolate caliente", "una taza de chocolate"] : x[0].includes("zumo") ? ["un jugo de naranja"] : x[0].includes("bocadillo") ? [x[0].replace("bocadillo", "sándwich")] : [])]; return v.flatMap(z => [`${stor(z)}, por favor.`, ...["Quiero", "Quisiera", "Para mí", "Me pone", "Me trae", "Póngame", "Quería", "Hola", "Buenos días", "Buenas tardes", "Me gustaría", "¿Me da", "Deme", "Hola, quiero", "Hola, quisiera", "Yo quiero", "Voy a querer", "Me da", "Me pones", "Ponme", "Me traes", "Me das", "Tomo", "Hola, me pones"].map(q => `${q} ${z}, por favor.`), `Por favor, ${z}.`, `Quisiera ${z}.`, `Quería ${z}.`, `Me gustaría ${z}.`]); })(), hint: "Tingen + <por favor> er nok. Du kan også begynne med <quiero>.", losning: `<${stor(x[0])}, por favor.> eller <Quiero ${x[0]}, por favor.>` }; }
 };
 const KAFSP = sp(`12E Du vil betale. Hva sier du? | La cuenta, por favor. | El menú, por favor. | Buenas noches. | De nada. || <La cuenta> er regningen.
-12N Servitøren spør: <¿Qué desea?> Hva vil hun vite? | Hva du vil ha | Hva du heter | Hvor du bor | Hvor gammel du er || <¿Qué desea?> er høflig: «Hva ønsker De?» Du hører også <¿Qué va a tomar?>
+12N Servitøren spør: <¿Qué desea?> Hva er det spørsmål om? | Hva du vil ha | Hva du heter | Hvor du bor | Hvor gammel du er || <¿Qué desea?> er høflig: «Hva ønsker De?» Du hører også <¿Qué va a tomar?>
 12P Hvem sier hva på kafeen? | La carta, por favor. = Gjesten vil se menyen / ¿Qué desea? = Servitøren tar bestilling / Son cinco euros. = Servitøren sier prisen / La cuenta, por favor. = Gjesten vil betale || Mønsteret er det samme på hver eneste kafé.
 12E Noen sier <gracias>. Hva svarer du? | De nada. | Por favor. | La cuenta. | Hola. || <De nada> er «bare hyggelig».
 23R Sett kafébesøket i rekkefølge. | Buenos días. / La carta, por favor. / Un zumo y un bocadillo, por favor. / La cuenta, por favor. / Adiós, gracias. || Hilse, meny, bestille, betale, ha det.
@@ -492,11 +491,11 @@ const KAFSP = sp(`12E Du vil betale. Hva sier du? | La cuenta, por favor. | El m
 34E Hvilken bestilling er mest høflig? | Quisiera un café, por favor. | Un café. | ¡Dame un café! | Café, café. || <Quisiera> er «jeg ville gjerne ha». <Quiero …, por favor> er også helt greit.
 34G Fyll ut bestillingen. | – Buenos días. ¿Qué [desea|es|está]?¶– [Quiero|Soy|Estoy] un bocadillo de queso, por [favor|nada|gracias].¶– ¿Y para [beber|dormir|leer]?¶– Un agua. || «Og å drikke?» er <¿Y para beber?>
 45G Skriv ordene som mangler. | – ¿Cuánto [es]?¶– Son siete [euros].¶– Aquí [tiene]. Muchas gracias.¶– De [nada]. | cuesta;;tienes/tienen; || Hvor mye blir det? Sju euro. Her. Tusen takk. Bare hyggelig.
-45T Skriv på spansk: Hva koster det? | ¿Cuánto cuesta? / ¿Cuánto es? / ¿Cuánto vale? / ¿Cuánto cuesta esto? / ¿Cuánto cuesta eso? / ¿Cuánto sale? || <¿Cuánto cuesta?>, <¿cuánto vale?> og <¿cuánto es?> er alle vanlige.
-45T Skriv på spansk: Regningen, takk. | La cuenta, por favor. / Por favor, la cuenta. / ¿Me trae la cuenta, por favor? / ¿Nos trae la cuenta, por favor? || Når du ber om noe, er «takk» <por favor>, ikke <gracias>.
+45T Skriv på spansk: Hva koster det? | ¿Cuánto cuesta? / ¿Cuánto es? / ¿Cuánto vale? / ¿Cuánto cuesta esto? / ¿Cuánto cuesta eso? / ¿Cuánto sale? / ¿Qué precio tiene? / ¿Cuánto vale esto? / ¿Cuánto es esto? || <¿Cuánto cuesta?>, <¿cuánto vale?> og <¿cuánto es?> er alle vanlige.
+45T Skriv på spansk: Regningen, takk. | La cuenta, por favor. / Por favor, la cuenta. / ¿Me trae la cuenta, por favor? / ¿Nos trae la cuenta, por favor? / ¿Me traes la cuenta, por favor? / ¿Nos traes la cuenta, por favor? / ¿Me cobra, por favor? / ¿Me cobras, por favor? / Quiero la cuenta, por favor. || Når du ber om noe, er «takk» <por favor>, ikke <gracias>.
 45T Skriv på spansk: Et bord til to, takk. | Una mesa para dos, por favor. / Por favor, una mesa para dos. / Una mesa para dos personas, por favor. || <Para> er «til, for»: <para dos>.
-45N Hvorfor sier mange <por favor> sjeldnere i Spania enn nordmenn venter seg? | Tonen og smilet gjør mye av jobben, men det er aldri feil å si det | Det er uhøflig å si det til en servitør | Ordet brukes bare i Latin-Amerika || <Por favor> er alltid trygt. Mange i Spania sier rett ut <¿Me pones un café?> til vanlig, og det er ikke uhøflig.
-5N Hvordan er det med tips (<propina>) i Spania og Mexico? | I Spania er det frivillig og ofte bare småpenger, i Mexico er 10–15 prosent vanlig | I Spania er 25 prosent påbudt, i Mexico er det forbudt | I begge land legges det alltid automatisk til på regningen || I Spania runder mange bare opp. I Mexico regner servitørene med tips.
+45N På en bar i Spania hører du ofte bestillinger uten <por favor>. Er det uhøflig? | Nei, vennlig tone er nok, men <por favor> er alltid trygt | Ja, og da kan servitøren nekte å ta imot bestillingen | Nei, for <por favor> brukes bare i Latin-Amerika || <Por favor> er alltid trygt. Mange i Spania sier rett ut <¿Me pones un café?> til vanlig, og det er ikke uhøflig.
+5N Hvordan er det med tips (<propina>) i Spania og Mexico? | I Spania er det frivillig og ofte bare småpenger, i Mexico er 10–15 prosent vanlig | I Spania er 25 prosent påbudt, i Mexico er det forbudt | I begge land legges 15 prosent alltid automatisk til på regningen || I Spania runder mange bare opp. I Mexico er tips også frivillig, men de fleste gir det, og servitørene regner med det.
 34N På menyen står <menú del día>. Hva er det? | Et fast måltid med flere retter til én pris | En oversikt over dagens åpningstider | Bare drikke og kaffe | Frokost til hele dagen || <Menú del día> har som regel forrett, hovedrett, og dessert eller kaffe, og er vanlig til lunsj.
 5G Fyll ut det Amina sier. | Perdone, yo no [como] carne. ¿El bocadillo [lleva] jamón? | ;tiene || Unnskyld, jeg spiser ikke kjøtt. Er det skinke på baguetten? || Spise, og «har på seg, inneholder».`);
 const KAFDI = samtaler(`@123 Lucía sitter på en kafé.
@@ -582,10 +581,9 @@ programa m program 4
 mano f hånd 4
 foto f bilde 4
 moto f motorsykkel 4
-radio f radio 4
 planeta m planet 4
 clima m klima 4`).map(x => { const [w, g, ...m] = x.split(" "); return { w, g, nb: m.slice(0, -1).join(" "), k: +m[m.length - 1] }; });
-const NBF = Object.fromEntries("bok:ei:boka hus:et:huset katt:en:katten bord:et:bordet hund:en:hunden stol:en:stolen venn:en:vennen bestemor:ei:bestemora tomat:en:tomaten appelsin:en:appelsinen juice:en:juicen skole:en:skolen skrivebok:ei:skriveboka vindu:et:vinduet ost:en:osten sykkel:en:sykkelen bil:en:bilen natt:ei:natta klasse:en:klassen far:en:faren mor:ei:mora melk:ei:melka brød:et:brødet blomst:en:blomsten blyant:en:blyanten sang:en:sangen rom:et:rommet stasjon:en:stasjonen by:en:byen universitet:et:universitetet alder:en:alderen TV:en:TV-en lærer:en:læreren farge:en:fargen datamaskin:en:datamaskinen reise:ei:reisa garasje:en:garasjen dag:en:dagen kart:et:kartet problem:et:problemet språk:et:språket program:et:programmet hånd:ei:hånda bilde:et:bildet motorsykkel:en:motorsykkelen radio:en:radioen planet:en:planeten klima:et:klimaet".split(" ").map(x => { const [a, b, c] = x.split(":"); return [a, [`${b} ${a}`, c]]; })), NO = (x, b) => NBF[x.nb][b ? 1 : 0];
+const NBF = Object.fromEntries("bok:ei:boka hus:et:huset katt:en:katten bord:et:bordet hund:en:hunden stol:en:stolen venn:en:vennen bestemor:ei:bestemora tomat:en:tomaten appelsin:en:appelsinen juice:en:juicen skole:en:skolen skrivebok:ei:skriveboka vindu:et:vinduet ost:en:osten sykkel:en:sykkelen bil:en:bilen natt:ei:natta klasse:en:klassen far:en:faren mor:ei:mora melk:ei:melka brød:et:brødet blomst:en:blomsten blyant:en:blyanten sang:en:sangen rom:et:rommet stasjon:en:stasjonen by:en:byen universitet:et:universitetet alder:en:alderen TV:en:TV-en lærer:en:læreren farge:en:fargen datamaskin:en:datamaskinen reise:ei:reisa garasje:en:garasjen dag:en:dagen kart:et:kartet problem:et:problemet språk:et:språket program:et:programmet hånd:ei:hånda bilde:et:bildet motorsykkel:en:motorsykkelen planet:en:planeten klima:et:klimaet".split(" ").map(x => { const [a, b, c] = x.split(":"); return [a, [`${b} ${a}`, c]]; })), NO = (x, b) => NBF[x.nb][b ? 1 : 0];
 const KJR = x => x.k === 1 ? `Ord på **-${x.w.slice(-1)}** er vanligvis ${x.g === "m" ? "hankjønn" : "hunkjønn"}.` : x.k === 2 ? `Ord på **-${/ción$/.test(x.w) ? "ción" : /sión$/.test(x.w) ? "sión" : /dad$/.test(x.w) ? "dad" : /aje$/.test(x.w) ? "aje" : "or"}** er vanligvis ${x.g === "m" ? "hankjønn" : "hunkjønn"}.` : x.k === 3 ? "Endelsen avslører ikke kjønnet her. Lær ordet sammen med artikkelen." : x.g === "m" ? "Dette er et unntak: ordet slutter på -a, men er hankjønn." : "Dette er et unntak: ordet slutter på -o, men er hunkjønn.";
 const ELLA = x => x.g === "m" ? ["el", "un"] : ["la", "una"], KG = n => SUB.filter(x => n === 1 ? x.k === 1 : n === 2 ? x.k < 3 : n === 3 ? x.k < 4 : true), klos = x => `<${ELLA(x)[0]} ${x.w}> (${x.nb}) er ${x.g === "m" ? "hankjønn" : "hunkjønn"}. ${KJR(x)}`;
 const KJ = {
@@ -612,17 +610,17 @@ Mira [la|el] foto de mi abuela. | Se på bildet av bestemoren min. | uf |
 Escribo con [la|el] mano derecha. | Jeg skriver med høyre hånd. | uf | 
 El español es [un|una] idioma bonito. | Spansk er et vakkert språk. | um | `, {
   m: "Ord på -o er vanligvis hankjønn: <el, un>.", f: "Ord på -a er vanligvis hunkjønn: <la, una>.", f2: "Ord på -dad og -ción er hunkjønn: <la ciudad, la canción>.", u: "Ord på -e kan være begge deler: <el coche>, men <la leche>. Lær artikkelen sammen med ordet.", um: "Et unntak: <día, mapa, problema> og <idioma> slutter på -a, men er hankjønn.", uf: "Et unntak: <mano> og <foto> slutter på -o, men er hunkjønn. <Foto> er kort for <fotografía>." });
-const KJSP = sp(`12N Hvor mange kjønn har spanske substantiv? | To: hankjønn og hunkjønn | Tre, som nynorsk | Ingen, som engelsk | Fem, ett for hver vokal || Det finnes ikke intetkjønn på spanske substantiv. «Et hus» er <una casa>, hunkjønn.
+const KJSP = sp(`12N Hvor mange kjønn har spanske substantiv? | To: hankjønn og hunkjønn | Tre, som på norsk | Ingen, som engelsk | Fem, ett for hver vokal || Det finnes ikke intetkjønn på spanske substantiv. «Et hus» er <una casa>, hunkjønn.
 12P Hva hører sammen? | el libro = boka / un libro = ei bok / la mesa = bordet / una mesa = et bord || <El> og <la> er bestemt form, <un> og <una> ubestemt.
 12N Hvilken artikkel får ord på **-o** vanligvis? | <el> | <la> | <una> || <El libro, el gato, el queso>.
 23C Hvilken endelse gir hvilket kjønn? | Vanligvis hankjønn: -o ; -or ; -aje / Vanligvis hunkjønn: -a ; -ción ; -dad || <El color, el viaje>, <la canción, la ciudad>.
 34N <Un problema, un programa, un idioma>. Hva er spesielt? | Ordene kommer fra gresk og er hankjønn selv om de slutter på -a | Ordene er hunkjønn, men kan bare brukes med <un> | Ordene er engelske og har ikke kjønn || Mange ord på -ma er greske og hankjønn: <el problema, el tema, el clima>.
 34N Hvorfor heter det <la foto> med -o? | Det er en kortform av <la fotografía> | Alle ord med f er hunkjønn | Det er en skrivefeil som er blitt vanlig || <La moto> er på samme måte kort for <la motocicleta>.
 45N Hva er forskjellen på <el capital> og <la capital>? | <El capital> er penger, <la capital> er hovedstaden | <El capital> er hovedstaden, <la capital> er pengene | De betyr det samme || Noen få ord skifter betydning med kjønnet. <Madrid es la capital de España>.
-45F Hvilke av ordene er hankjønn? | día ; mapa ; planeta | mano ; radio ; moto || <El día, el mapa, el planeta>, men <la mano, la radio, la moto>. I noen land i Latin-Amerika sier man også <el radio>.
+45F Hvilke av ordene er hankjønn? | día ; mapa ; planeta | mano ; foto ; moto || <El día, el mapa, el planeta>, men <la mano, la foto, la moto>.
 45T Skriv på spansk: et problem | un problema || <Problema> er hankjønn, enda det slutter på -a.
 45T Skriv på spansk: hånda | la mano || <La mano> er hunkjønn, enda det slutter på -o.
-5T Skriv på spansk: et kart og et bilde | un mapa y una foto / un mapa y una fotografía || To unntak i én oppgave: <un mapa>, <una foto>.
+5T Skriv på spansk: et kart og et bilde (fotografi) | un mapa y una foto / un mapa y una fotografía || To unntak i én oppgave: <un mapa>, <una foto>.
 5T Skriv på spansk: byen og stasjonen | la ciudad y la estación || Ord på -dad og -ción er hunkjønn.`);
 ferd({ id: "es8-kjonn", kap: "Slik virker språket", navn: "Hankjønn og hunkjønn", ikon: "el", om: "Når det heter el og la, un og una.",
   forklar: () => [
@@ -714,7 +712,7 @@ ferd({ id: "es8-flertall", kap: "Slik virker språket", navn: "Flertall", ikon: 
     { t: "Regelen er kort. Vokal på slutten: **-s**. Konsonant på slutten: **-es**.", f: linjer([["el gato", "→", ["los gatos", "gronn", "vokal: -s"]], ["la flor", "→", ["las flores", "bla", "konsonant: -es"]]]) },
     { t: "Artikkelen må også i flertall. <Unos> og <unas> betyr «noen».", f: tab([["Entall", "Flertall"], ["<el>", "<los>"], ["<la>", "<las>"], ["<un>", "<unos>"], ["<una>", "<unas>"]]) },
     { t: "Slutter ordet på **-z**, blir den til **-c-**. Slutter det på **-ción**, forsvinner aksenten.", f: feilrett([["los lápizes", "los lápices"], ["las canciónes", "las canciones"]]) },
-    { t: "Er det både gutter og jenter i gruppa, brukes hankjønn: <los amigos> kan være venner og venninner. Mange skriver i dag heller <los amigos y las amigas>, eller et ord som passer for alle, som <la clase>." },
+    { t: "Er det både gutter og jenter i gruppa, brukes hankjønn: <los amigos> kan være venner og venninner. Noen velger heller å skrive <los amigos y las amigas>, eller et ord som passer for alle, som <la clase>." },
     { t: "I en setning må alt som hører sammen, stå i flertall.", f: linje([["Los", "bla"], ["gatos", "bla"], ["son", "gronn"], ["negros", "bla"], "."]) }
   ], oppgave: grader([[FT.velg, FT.par, FT.art, FT.sorter, av(FLSP)], [FT.velg, FT.par, FT.sorter, S.fyll(FLSET), FT.art, av(FLSP)], [FT.velg, FT.skriv, FT.sorter, S.fylle(FLSET), av(FLSP)], [FT.skriv, FT.en, S.skriv(FLSET), S.finn(FLSET), av(FLSP)], [FT.skriv, FT.antall, S.oversett(FLSET), S.rett(FLSET), av(FLSP), av(FLSP)]]),
   rask: (r, n) => { const x = r.av(FLK(n)); return { q: `<${x.o} →>`, svar: `<${FLO(x)}>`, feil: flfeil(x).slice(0, 3).map(w => `<${w}>`) }; } });
@@ -764,11 +762,12 @@ flor f amarillo rojo blanco bonito pequeño azul`).map(x => { const [w, g, ...a]
 const SNB = { casa: "hus", coche: "bil", gato: "katt", silla: "stol", libro: "bok", chica: "jente", chico: "gutt", profesora: "lærer (kvinne)", "canción": "sang", ciudad: "by", examen: "prøve", bicicleta: "sykkel", perro: "hund", flor: "blomst" }, SFL = w => w === "examen" ? "exámenes" : F.es.flertall("la " + w).split(" ")[1], anb = a => ADJ.find(x => x[0] === a)[1];
 const atrekk = (r, n, fl = n > 1 && r.sjanse(.5)) => { const x = r.av(APAR), a = r.av(n < 3 ? x.a.filter(q => q.endsWith("o")).concat(x.a.filter(q => q === "grande")).slice(0, 6).concat(x.a.every(q => !q.endsWith("o")) ? x.a : []) : x.a); return { x, a, fl, ok: abøy(a, x.f, fl), art: (fl ? (x.f ? "unas " : "unos ") : x.f ? "una " : "un "), w: fl ? SFL(x.w) : x.w }; };
 const alos = t => `<${stor(t.art)}${t.w} ${t.ok}>: <${t.w}> er ${t.x.f ? "hunkjønn" : "hankjønn"} og ${t.fl ? "flertall" : "entall"}. ${AGR(t.a)}`;
+const ETTER = /^(rojo|blanco|negro|verde|azul|gris|español|noruego)$/;   // farger og nasjonaliteter står alltid etter; «una bonita casa» er derimot også riktig spansk
 const AT = {
   fyll: (r, n) => { const t = atrekk(r, n), f = [...new Set([...afire(t.a), t.a.endsWith("o") ? t.a.slice(0, -1) + "e" : t.a + "s"])].filter(q => q !== t.ok); return { type: "fyll", ...ES, sp: `Velg riktig form av <${t.a}> (${anb(t.a)}).`, tekst: `${t.art}${t.w} [${[t.ok, ...r.trekk(f, 3)].join("|")}]`, losning: alos(t) }; },
   skriv: (r, n) => { const t = atrekk(r, n); return { type: "tekst", ...ES, sp: `Skriv riktig form av <${t.a}> (${anb(t.a)}): <${t.art}${t.w} ____>`, svar: [t.ok, `${t.art}${t.w} ${t.ok}`], hint: `<${stor(t.w)}> er ${t.x.f ? "hunkjønn" : "hankjønn"}. Er det én eller flere?`, losning: alos(t) }; },
   sorter: (r) => { const a = r.trekk(ADJ.filter(x => x[0].endsWith("o")), 4), b = r.trekk(ADJ.filter(x => /[eslz]$/.test(x[0]) && x[0] !== "español"), 3); return { type: "sorter", sp: "Får ordet egen form i hunkjønn, eller er det likt?", kurver: ["Skifter -o til -a", "Likt i begge kjønn"], ting: r.bland([...a.map(x => [`<${x[0]}>`, 0]), ...b.map(x => [`<${x[0]}>`, 1])]), losning: `Ord på -o får -a: <${a.map(x => abøy(x[0], 1)).join(", ")}>. Ord på -e og de fleste på konsonant er like: <${b.map(x => x[0]).join(", ")}>.` }; },
-  plass: (r, n) => { const t = atrekk(r, n, false), gal = abøy(t.a, !t.x.f), l = [`${t.art}${t.ok} ${t.w}`, gal !== t.ok ? `${t.art}${t.w} ${gal}` : `${t.x.f ? "un" : "una"} ${t.w} ${t.ok}`, `${t.x.f ? "un " : "una "}${t.ok} ${t.w}`]; return { type: "valg", ...ES, sp: `Hvordan skriver du dette riktig? (${SNB[t.x.w]} + ${anb(t.a)})`, svar: `${t.art}${t.w} ${t.ok}`, feil: l, losning: `Beskrivelsen står etter substantivet. ${alos(t)}` }; },
+  plass: (r, n) => { const x = r.av(APAR.filter(y => y.a.some(q => ETTER.test(q)))), a = r.av(x.a.filter(q => ETTER.test(q))), t = { x, a, fl: false, ok: abøy(a, x.f, false), art: x.f ? "una " : "un ", w: x.w }, gal = abøy(t.a, !t.x.f), l = [`${t.art}${t.ok} ${t.w}`, gal !== t.ok ? `${t.art}${t.w} ${gal}` : `${t.x.f ? "un" : "una"} ${t.w} ${t.ok}`, `${t.x.f ? "un " : "una "}${t.ok} ${t.w}`]; return { type: "valg", ...ES, sp: `Hvordan skriver du dette riktig? (${SNB[t.x.w]} + ${anb(t.a)})`, svar: `${t.art}${t.w} ${t.ok}`, feil: l, losning: `Beskrivelsen står etter substantivet. ${alos(t)}` }; },
   feil: (r, n) => { const l = r.trekk(APAR, 4).map(x => { const a = r.av(x.a.filter(q => q.endsWith("o")).concat(x.a).slice(0, 5)); return { x, a }; }), i = l.findIndex(t => t.a.endsWith("o")), biter = l.map((t, k) => `<${t.x.f ? "una" : "un"} ${t.x.w} ${abøy(t.a, k === i ? !t.x.f : t.x.f)}>`); return i < 0 ? AT.fyll(r, n) : { type: "merk", sp: "Ett av uttrykkene har feil form. Trykk på det.", biter, svar: [i], losning: `<${l[i].x.f ? "una" : "un"} ${l[i].x.w} ${abøy(l[i].a, l[i].x.f)}>. ${AGR(l[i].a)}` }; },
   par: (r) => { const a = r.av(ADJ.filter(x => x[0].endsWith("o")).map(x => x[0])), o = afire(a), w = r.av([["el chico", "la chica", "los chicos", "las chicas"], ["un gato", "una gata", "unos gatos", "unas gatas"], ["el libro", "la casa", "los libros", "las casas"]]); return { type: "par", ...ES, sp: `Koble hver form av <${a}> til riktig ord.`, par: w.map((q, i) => [q, o[i]]), losning: AGR(a) }; }
 };
@@ -797,17 +796,17 @@ const ADSP = sp(`12N Hvor står adjektivet vanligvis på spansk? | Etter substan
 45G Fyll ut med riktig form av <bueno> og <grande>. | Es un [buen|bueno|buena] libro. Barcelona es una [gran|grande|granda] ciudad. || Foran substantivet blir <bueno> til <buen> i hankjønn, og <grande> blir <gran>. <Una gran ciudad> er en flott by. || Begge kortes ned foran substantivet.
 45T Skriv i flertall: <la chica noruega> | las chicas noruegas || Alle tre ordene får flertall.
 45T Skriv i hunkjønn: <un chico alto y simpático> | una chica alta y simpática || Artikkel, substantiv og begge adjektivene skifter.
-45T Skriv på spansk: et pent hus | una casa bonita / una casa linda / una casa hermosa / una casa guapa || <Casa> er hunkjønn: <bonita>. I Latin-Amerika sier mange <linda>.
+45T Skriv på spansk: et pent hus | una casa bonita / una casa linda / una casa hermosa / una casa preciosa / una bonita casa / una linda casa / una hermosa casa || <Casa> er hunkjønn: <bonita>. I Latin-Amerika sier mange <linda>.
 45T Skriv på spansk: to røde biler | dos coches rojos / dos carros rojos / dos autos rojos || Flertall: <rojos>, og etter substantivet.
 5T Rett setningen: <Mis hermanas son alto y rubio.> | Mis hermanas son altas y rubias. || <Hermanas> er hunkjønn flertall: <altas y rubias>.
 5T Rett setningen: <Es una difícil examen.> | Es un examen difícil. || <Examen> er hankjønn, og adjektivet står etter.
-5G Fyll ut det Mateo skriver om byen sin. (<grande, bonito, simpático>) | México es una ciudad muy [grande]. El centro es [bonito], y las personas son [simpáticas]. || Mexico by er en veldig stor by. Sentrum er pent, og menneskene er hyggelige. || <Centro> er hankjønn, og <personas> er hunkjønn flertall.`);
+5G Fyll ut det Mateo skriver om byen sin. (<grande, bonito, simpático>) | La Ciudad de México es muy [grande]. El centro es [bonito], y las personas son [simpáticas]. || Mexico by er en veldig stor by. Sentrum er pent, og menneskene er hyggelige. || <Centro> er hankjønn, og <personas> er hunkjønn flertall.`);
 ferd({ id: "es8-adjektiv", kap: "Slik virker språket", navn: "Adjektiv: hvitt hus, casa blanca", ikon: "-o/a", om: "Beskrivelsen står etter ordet og retter seg etter det.",
   forklar: () => [
     { t: "To ting er annerledes enn på norsk. Adjektivet står **etter** substantivet, og det retter seg etter både kjønn og tall.", f: linje(["una", ["casa", "rosa", "hus, hunkjønn"], ["blanca", "rosa", "hvit, hunkjønn"]]) },
     { t: "Ord på **-o** har fire former.", f: tab([["", "Entall", "Flertall"], ["hankjønn", "<un gato negro>", "<dos gatos negros>"], ["hunkjønn", "<una casa negra>", "<dos casas negras>"]]) },
     { t: "Ord på **-e** og **konsonant** er like i begge kjønn. De har bare entall og flertall.", f: tab([["Entall", "Flertall"], ["<un coche verde>, <una casa verde>", "<coches verdes>, <casas verdes>"], ["<un libro azul>, <una silla azul>", "<libros azules>, <sillas azules>"]]) },
-    { t: "Nasjonaliteter og ord på -dor er unntak: <español, española>, <trabajador, trabajadora>." },
+    { t: "Nasjonaliteter på konsonant og ord på **-dor** er unntak. De får **-a** i hunkjønn.", f: tab([["Hankjønn", "Hunkjønn"], ["<español>", "<española> (spansk)"], ["<inglés>", "<inglesa> (engelsk)"], ["<trabajador>", "<trabajadora> (flittig)"]]) },
     { t: "Regelen gjelder også når det står <es> eller <son> imellom.", f: feilrett([["Lucía es simpático.", "Lucía es simpática."], ["Los libros son caro.", "Los libros son caros."]]) }
   ], oppgave: grader([[AT.fyll, AT.plass, AT.par, AT.sorter, av(ADSP)], [AT.fyll, AT.plass, AT.par, S.fyll(ADSET), AT.sorter, av(ADSP)], [AT.fyll, AT.skriv, AT.feil, S.fyll(ADSET), av(ADSP), AT.sorter], [AT.skriv, AT.feil, S.skriv(ADSET), S.finn(ADSET), av(ADSP)], [AT.skriv, S.oversett(ADSET), S.rett(ADSET), av(ADSP), av(ADSP)]]),
   rask: (r, n) => { const t = atrekk(r, n), f = afire(t.a).filter((q, i, l) => q !== t.ok && l.indexOf(q) === i); return { q: `<${t.art}${t.w}> + <${t.a}>`, svar: `<${t.ok}>`, feil: [...f, t.a + (t.a.endsWith("o") ? "n" : "as"), t.a.slice(0, -1) + "is"].filter((q, i, l) => q !== t.ok && l.indexOf(q) === i).slice(0, 3).map(q => `<${q}>`) }; } });
@@ -816,12 +815,12 @@ ferd({ id: "es8-adjektiv", kap: "Slik virker språket", navn: "Adjektiv: hvitt h
 const SERSET = setninger(`Yo [soy|eres|es] Lucía. | Jeg er Lucía. | s | (ser)
 Mateo [es|soy|eres] de México. | Mateo er fra Mexico. | s | (ser)
 Yo [tengo|tienes|soy] un perro. | Jeg har en hund. | t | (tener)
-¿[Eres|Es|Soy] de Colombia? | Er du fra Colombia? | s | (ser)
+¿[Eres|Soy|Somos] de Colombia? | Er du fra Colombia? | s | (ser) | = ¿Es de Colombia? / ¿Es usted de Colombia? / ¿Usted es de Colombia?
 Camila [tiene|tengo|es] una guitarra. | Camila har en gitar. | t | (tener)
 [Tengo|Soy|Tiene] trece años. | Jeg er tretten år. | al | (tener)
 Mi hermano [tiene|es|tengo] diez años. | Broren min er ti år. | al | (tener)
 Nosotros [somos|sois|son] amigos. | Vi er venner. | s | (ser)
-¿[Tienes|Tiene|Eres] hermanos? | Har du søsken? | t | (tener)
+¿[Tienes|Tengo|Eres] hermanos? | Har du søsken? | t | (tener) | = ¿Tiene hermanos? / ¿Tiene usted hermanos? / ¿Usted tiene hermanos?
 Mis padres [son|es|somos] simpáticos. | Foreldrene mine er hyggelige. | s | (ser)
 Nosotros [tenemos|tenéis|somos] clase de español. | Vi har spansktime. | t | (tener) | = Tenemos clase de español.
 [Tengo|Soy|Estoy] hambre. | Jeg er sulten. | hs | (tener)
@@ -829,11 +828,10 @@ Lucía y Hugo [son|es|sois] hermanos. | Lucía og Hugo er søsken. | s | (ser)
 ¿Vosotros [sois|somos|son] de Madrid? | Er dere fra Madrid? | s | (ser) | = ¿Ustedes son de Madrid?
 Ellos [tienen|tiene|son] una casa grande. | De har et stort hus. | t | (tener)
 Mi abuela [tiene|es|tienen] sed. | Bestemoren min er tørst. | hs | (tener)
-¿[Tenéis|Tienen|Sois] un mapa, chicos? | Har dere et kart, folkens? | t | (tener) | = ¿Chicos, tenéis un mapa?
+¿[Tenéis|Tenemos|Sois] un mapa, chicos? | Har dere et kart, folkens? | t | (tener) | = ¿Chicos, tenéis un mapa? / Chicos, ¿tenéis un mapa? / +Tienen
 No [tenemos|somos|tienes] deberes hoy. | Vi har ikke lekser i dag. | t | (tener) | = Hoy no tenemos deberes.
 Mis hermanas [tienen|son|tiene] quince y dieciocho años. | Søstrene mine er femten og atten år. | al | (tener)`, {
   s: "<Ser> er «å være» om hvem noen er, hvordan de er, og hvor de er fra: <soy, eres, es, somos, sois, son>.", t: "<Tener> er «å ha»: <tengo, tienes, tiene, tenemos, tenéis, tienen>.", al: "Alder **har** man på spansk: <Tengo trece años>, ordrett «jeg har tretten år».", hs: "Sult og tørst **har** man: <tengo hambre, tengo sed>." });
-SERSET.find(x => /^¿\[Tenéis/.test(x.s)).pluss.push("Tienen");
 const SERSP = sp(`12C <Es> eller <tiene>? | es: simpático ; de Bogotá ; mi hermano / tiene: trece años ; un gato ; los ojos verdes || Hvem, hvordan og hvorfra: <es>. Ting, alder og utseende man *har*: <tiene>.
 12N Hvordan sier du hvor gammel du er på spansk? | «Jeg har tretten år» | «Jeg er tretten år» | «Jeg fyller tretten» | «Min alder er tretten» || <Tengo trece años.> Alder er noe man har.
 12N Hvorfor kan <yo> droppes i <soy de Oslo>? | Verbet viser allerede hvem det er | Det er uhøflig å snakke om seg selv | <Yo> brukes bare i spørsmål || <Soy> kan bare bety «jeg er». Personordet brukes når du vil understreke hvem.
@@ -853,7 +851,7 @@ const SERSP = sp(`12C <Es> eller <tiene>? | es: simpático ; de Bogotá ; mi her
 ferd({ id: "es8-ser", kap: "Slik virker språket", navn: "Å være og å ha: ser og tener", ikon: "ser", om: "To uregelmessige verb du bruker hele tiden.",
   forklar: () => [
     { t: "<Ser> betyr å **være**: hvem noen er, hvordan de er, og hvor de er fra. Formene må læres utenat.", f: F.es.skjema("ser", "presente") },
-    { t: "<Tener> betyr å **ha**. Se hvordan <e> blir <ie> i tre av formene.", f: F.es.skjema("tener", "presente") },
+    { t: "<Tener> betyr å **ha**. <Tengo> har fått en g, og <e> blir <ie> i tre av formene.", f: F.es.skjema("tener", "presente") },
     { t: "Verbet viser hvem det er. Derfor trenger du sjelden <yo, tú> og de andre.", f: linjer([[["Soy", "bla", "jeg er"], "de Oslo."], [["Tienes", "gronn", "du har"], "un gato."]]) },
     { t: "Her er det lett å tenke norsk. På spansk **har** man alder, sult og tørst.", f: feilrett([["Soy trece años.", "Tengo trece años."], ["Soy hambre.", "Tengo hambre."]]) },
     { t: "Det finnes ett verb til for å være: <estar>, om hvor noe er og hvordan noen har det (<¿Cómo estás?>). Det lærer du mer om på 9. trinn." }

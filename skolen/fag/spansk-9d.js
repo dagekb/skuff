@@ -173,7 +173,7 @@ K <No tiene mar, y su capital es Asunción.> Trykk på landet. | soramerika | PY
 K <Comparte el lago Titicaca con Perú.> Trykk på landet. | soramerika | BO || <Compartir> = dele. Titicacasjøen ligger på grensa mellom Peru og Bolivia.
 K <Comparte una isla con Haití.> Trykk på landet. | mellomamerika | DO || Den dominikanske republikk ligger på øya La Española (Hispaniola).
 K <Aquí está el salto Ángel, la catarata más alta del mundo.> Trykk på landet. | soramerika | VE || Salto Ángel i Venezuela er 979 meter høy.
-K <Está al sur de México, y su capital tiene el mismo nombre que el país.> Trykk på landet. | mellomamerika | GT || Guatemala grenser til Mexico, og hovedstaden heter Ciudad de Guatemala. Også Panama har en hovedstad med samme navn, men Panama ligger lenger sør.
+K <Está al lado de México, y su capital tiene el mismo nombre que el país.> Trykk på landet. | mellomamerika | GT || Guatemala grenser til Mexico, og hovedstaden heter Ciudad de Guatemala. Også Panama har en hovedstad med samme navn, men Panama grenser ikke til Mexico.
 K <Está entre Nicaragua y Panamá.> Trykk på landet. | mellomamerika | CR || Costa Rica ligger mellom Nicaragua og Panama.
 K <Las islas Galápagos son de este país.> Trykk på landet. | soramerika | EC || Galápagosøyene hører til Ecuador.
 K <Está entre Honduras y Costa Rica.> Trykk på landet. | mellomamerika | NI || Nicaragua ligger mellom Honduras og Costa Rica.`);
@@ -563,9 +563,9 @@ Camila y Andrés tienen un problema con la fiesta de su abuela. Andrés quiere r
 La cumbia es de la costa de Colombia, donde se encuentran tres mundos: las flautas de los indígenas, los tambores de los africanos y la lengua de los españoles. En los bailes tradicionales, las mujeres llevan faldas largas y a veces velas en la mano. Hoy hay cumbia en México, en Perú y en Argentina, y cada país dice que la suya es la mejor.
 
 A las nueve empiezan los tambores. A las nueve y cinco, Andrés dice que es «una canción de viejos». A las nueve y diez está bailando.
-% propia = egen, se encuentran = møtes, los indígenas = urfolkene, la lengua = språket, la suya = deres egen
+% propia = egen, se encuentran = møtes, los indígenas = urfolkene, la lengua = språket, la suya = sin egen
 N Hvem bestemmer musikken? | Bestemoren | Andrés | Camila | Naboen || <Es la fiesta de la abuela.>
-N Hva kommer trommene fra? | Afrikanerne | Urfolkene | Spanjolene | Rocken || <Los tambores de los africanos.>
+N Hvem kommer trommene fra? | Afrikanerne | Urfolkene | Spanjolene | Rocken || <Los tambores de los africanos.>
 R Hva skjer i rekkefølge? | empiezan los tambores / Andrés dice que es una canción de viejos / Andrés está bailando || Klokka ni, fem over ni og ti over ni.
 F Hva kan kvinnene ha i de tradisjonelle dansene? | lange skjørt ; stearinlys i hånda | gitarer ; hatter || <Faldas largas y a veces velas en la mano.>
 S La cumbia solo se toca en Colombia. | Galt || <Hoy hay cumbia en México, en Perú y en Argentina.>

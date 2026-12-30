@@ -18,7 +18,7 @@ const TO = x => F.es.tall(x), FE = () => F.es, hel = s => s.replace(/\[([^|\]]+)
 const G5 = (l, n) => l.filter(x => x.g.includes(String(n)));
 
 /* ---------- Godtatte måter å skrive en setning på ---------- */
-const BYTT = [["el ordenador", "la computadora"], ["un ordenador", "una computadora"], ["ordenador", "computadora"], ["móvil", "celular"], ["zumo", "jugo"], ["coche", "carro"], ["coche", "auto"], ["patatas", "papas"], ["el autobús", "el bus"], ["al baloncesto", "al básquetbol"], ["al baloncesto", "al básquet"], ["gafas", "lentes"], ["bolígrafo", "boli"], ["bolígrafo", "lapicero"], ["los deberes", "la tarea"], ["la tarta", "el pastel"], ["bocadillo", "sándwich"], ["español", "castellano"], ["tomar", "beber"], ["la educación física", "educación física"]];
+const BYTT = [["el ordenador", "la computadora"], ["un ordenador", "una computadora"], ["ordenador", "computadora"], ["móvil", "celular"], ["zumo", "jugo"], ["coche", "carro"], ["coche", "auto"], ["patatas", "papas"], ["el autobús", "el bus"], ["al baloncesto", "al básquetbol"], ["al baloncesto", "al básquet"], ["gafas", "lentes"], ["bolígrafo", "boli"], ["bolígrafo", "lapicero"], ["los deberes", "la tarea"], ["la tarta", "el pastel"], ["bocadillo", "sándwich"], ["español", "castellano"], ["tomar", "beber"], ["la educación física", "educación física"], ["mi madre", "mi mamá"], ["mi padre", "mi papá"]];
 let FORMER = null; const formene = () => { if (FORMER) return FORMER; FORMER = {}; for (const v of Object.keys(FE().VERB)) for (const p of [0, 1, 3, 4]) { const f = FE().verb(v, p); (FORMER[f] = FORMER[f] || new Set()).add(p); } return FORMER; };
 const JEGDU = [["yo"], ["tú"], [], ["nosotros", "nosotras"], ["vosotros", "vosotras"]], VOS = v => v === "ser" ? "sos" : v === "ir" || v === "estar" || v === "dar" || v === "ver" ? null : v.slice(0, -2) + { a: "á", e: "é", i: "í" }[FE().uten(v).slice(-2, -1)] + "s";
 let TUVOS = null; const tuvos = w => { if (!TUVOS) { TUVOS = {}; for (const v of Object.keys(FE().VERB)) { const x = VOS(v); if (x) TUVOS[FE().verb(v, 1)] = x; } } return TUVOS[w]; };
@@ -34,7 +34,7 @@ const utgaver = (s, alt = []) => {
 };
 
 /* ---------- Oppgaver av en setningsbank ---------- */
-const setninger = (tekst, regler = {}) => L(tekst).map(x => { const [s, nb, k = "", cue = "", alt = ""] = del(x); if (!nb || !/\[/.test(s)) throw new Error("Setning: " + x); const a = alt ? alt.replace(/^=/, "").split(" / ").map(y => y.trim()) : []; return { s, nb, regel: regler[k] || k, cue: cue.replace(/[()]/g, ""), alt: a.filter(y => y[0] !== "+"), pluss: a.filter(y => y[0] === "+").map(y => y.slice(1)) }; });
+const setninger = (tekst, regler = {}) => L(tekst).map(x => { const [s, nb, k = "", cue = "", alt = ""] = del(x); if (!nb || !/\[/.test(s)) throw new Error("Setning: " + x); const a = alt ? alt.replace(/^=/, "").split(" / ").map(y => y.trim()) : []; return { s, nb, regel: regler[k] || k, cue: cue.replace(/[()]/g, ""), alt: [...a.filter(y => y[0] !== "+"), ...a.filter(y => y[0] === "+").map(y => s.replace(/\[[^\]]+\]/, y.slice(1)))], pluss: a.filter(y => y[0] === "+").map(y => y.slice(1)) }; });
 const losS = x => [{ t: `<${hel(x.s)}> (${x.nb})` }, ...(x.regel ? [{ t: x.regel }] : [])], brikker = s => /^[¿¡]/.test(s) || /[?!]/.test(s) ? s.split(" ") : (/^(Ana|Lucía|Mateo|Camila|Thiago|Jonas|Amina|Hugo|Churro|Taco|Carmen|Andrés|Pablo|Marta|Elena|Diego|Madrid|España|México|Oslo|Noruega|Sevilla|Bogotá|Colombia|Argentina)\b/.test(s) ? s : liten(s)).replace(/\.$/, "").split(" ");
 const S = {
   fyll: l => (r, n) => { const x = r.av(vindu(l, n)); return { type: "fyll", ...ES, sp: `Hvilket ord passer? «${x.nb}»`, tekst: x.s.replace(/\s*~\s*/, " "), losning: losS(x) }; },
@@ -95,10 +95,13 @@ const BI = (bilde, nokler, G) => {
     hor: (r, n) => { const k = velg(r, n); return { type: "trykk", bilde, svar: k, blant: K, sp: "Hør ordet, og trykk på det i bildet.", lyd: `<${navn(k)}>`, lydtekst: `<${navn(k)}>`, losning: los(k) }; },
     spor: (r, n) => { const k = velg(r, n), f = r.trekk(K.filter(q => navn(q) !== navn(k)), 3); return { type: "valg", ...ES, sp: "Hva heter det som er merket med spørsmålstegn?", fig: F.bilde(bilde, { spor: k, alt: "Tegning der én ting er merket med spørsmålstegn." }), svar: navn(k), feil: f.map(navn), losning: los(k) }; },
     skriv: (r, n) => { const k = velg(r, n), g = G.find(x => x[0].split("|").includes(navn(k))), a = g ? g[0].split("|") : [navn(k)]; return { type: "tekst", ...ES, sp: "Hva heter det som er merket med spørsmålstegn? Skriv ordet på spansk.", fig: F.bilde(bilde, { spor: k, alt: "Tegning der én ting er merket med spørsmålstegn." }), svar: [...new Set(a.flatMap(x => [x, x.replace(/^(el|la|los|las) /, ""), x.replace(/^el /, "un ").replace(/^la /, "una ").replace(/^los /, "unos ").replace(/^las /, "unas ")]))], hint: `Ordet begynner på «${navn(k).replace(/^(el|la|los|las) /, "")[0]}».`, losning: los(k) }; },
-    sagt: t => { const l = L(t).map(x => { const [k, s, no] = del(x.replace(/^\d+ /, "")), g = x.split(" ")[0]; return { g, k, s, no }; }); return (r, n) => { const x = r.av(G5(l, n)); return { type: "trykk", bilde, svar: x.k.includes(",") ? x.k.split(",") : x.k, blant: K, sp: `Les, og trykk på det setningen handler om.\n\n<${x.s}>`, losning: `<${x.s}> (${x.no})` }; }; }
+    sagt: t => { const l = L(t).map(x => { const [k, s, no, ny] = del(x.replace(/^\d+ /, "")), g = x.split(" ")[0]; return { g, k, s, no, ny }; }); return (r, n) => { const x = r.av(G5(l, n)); return { type: "trykk", bilde, svar: x.k.includes(",") ? x.k.split(",") : x.k, blant: K, sp: `Les, og trykk på det setningen handler om.${nyeOrd(x.ny)}\n\n<${x.s}>`, losning: `<${x.s}> (${x.no})` }; }; }
   };
 };
-const ord = t => L(t).map(x => { const g = x.split(/\s\|\s/).map(y => y.trim()); if (g.length !== 2 && (g.length !== 4 || !/\[/.test(g[2]))) throw new Error("Glose: " + x); return g; }), likStor = t => t.replace(/\[([^\]]+)\]/g, (m, x) => { const [a, ...b] = x.split("|"), f = /^\p{Lu}/u.test(a) ? stor : liten; return `[${[...new Set([a, ...b.map(f)])].join("|")}]`; }), glo = G => (r, n) => { const o = F.es.gloser(G, n, r); return o.type === "fyll" ? { ...o, tekst: likStor(o.tekst) } : o; }, raskG = G => (r, n) => F.es.raskGlose(G, r, n);
+// Skriver man et annet ord for det samme i hullet (boli, celular), er det også riktig, så lenge artikkelen foran passer
+const SAMME = { encantado: ["encantada"], "perdón": ["perdone", "disculpe"], "adiós": ["chao"], luego: ["pronto"], inteligente: ["listo"], guapo: ["lindo"], "simpático": ["amable"], perezoso: ["vago", "flojo"], mayor: ["vieja"], "marrón": ["café"], "castaño": ["marrón", "café"], naranja: ["anaranjado"], rosa: ["rosado"], morado: ["violeta", "lila"], comer: ["almorzar", "cenar"], beber: ["tomar"], ver: ["mirar"], "aquí tiene": ["aquí está"] };
+const godtaGlo = (G, o) => { const m = /\[([^|\]]+)\]/.exec(o.tekst), g = G.find(x => x[0].split("|")[0] === o.glose); if (!m || !g) return o; const w = m[1].toLowerCase(), [f, ...andre] = g[0].split("|"), art = (/^(el|la|los|las) /.exec(f) || [""])[0], l = [...(art && f.slice(art.length) === w ? andre.filter(x => x.startsWith(art)).map(x => x.slice(art.length)) : []), ...(SAMME[w] || [])]; return l.length ? { ...o, godta: [l] } : o; };
+const ord = t => L(t).map(x => { const g = x.split(/\s\|\s/).map(y => y.trim()); if (g.length !== 2 && (g.length !== 4 || !/\[/.test(g[2]))) throw new Error("Glose: " + x); return g; }), likStor = t => t.replace(/\[([^\]]+)\]/g, (m, x) => { const [a, ...b] = x.split("|"), f = /^\p{Lu}/u.test(a) ? stor : liten; return `[${[...new Set([a, ...b.map(f)])].join("|")}]`; }), glo = G => (r, n) => { const o = F.es.gloser(G, n, r); return o.type === "fyll" ? godtaGlo(G, { ...o, tekst: likStor(o.tekst) }) : o; }, raskG = G => (r, n) => F.es.raskGlose(G, r, n);
 
 const bøy = v => (r, n) => { const o = F.es.boying(v, "presente", n, r); return { ...o, sp: o.sp.replace("(være (hvem)", "(være)").replace("Tid: presente.", "(nåtid)") }; };
 
@@ -106,13 +109,8 @@ const bøy = v => (r, n) => { const o = F.es.boying(v, "presente", n, r); return
 const snakk = t => { const l = L(t).map(x => { const [q, svar, betyr, s] = del(x.replace(/^\d+ /, "")), g = x.split(" ")[0]; if (!s) throw new Error("Snakk: " + x); return { g, q, svar, betyr, s: s.split(" ; ") }; }); return (r, n) => { const x = r.av(G5(l, n)), skjul = x.q[0] === "!"; return { type: "snakk", sp: skjul ? x.q.slice(1).trim() : x.q, svar: x.svar, betyr: x.betyr, sjekk: x.s, ...(skjul ? { skjul: true } : {}), losning: `<${x.svar}> (${x.betyr})` }; }; };
 const fri = t => { const l = L(t).map(x => { const [q, min, s, eks, nb] = del(x.replace(/^\d+ /, "")), g = x.split(" ")[0]; if (!nb) throw new Error("Fri: " + x); return { g, q, min: +min, s: s.split(" ; "), eks, nb }; }); return (r, n) => { const x = r.av(G5(l, n)); return { type: "fri", ...ES, sp: x.q, min: x.min, sjekk: x.s, eksempel: `<${x.eks}>`, losning: `Eksempelet på norsk: ${x.nb}`, hint: "Bruk setninger du kan fra før. Korte og riktige setninger er bedre enn lange og uklare." }; }; };
 
-/* ---------- Tekster å lese og høre ----------  «#123 Tittel», avsnitt, så spørsmålene */
-const tekster = t => t.trim().split(/\n(?=#[1-5]+ )/).map(b => { const l = b.trim().split("\n").map(x => x.trim()), m = /^#([1-5]+) (.+)$/.exec(l[0]), i = l.findIndex(x => /^[1-5]+[A-Za-z] /.test(x)); return { g: m[1], tittel: m[2], x: l.slice(1, i).join("\n").trim(), q: l.slice(i).filter(Boolean).map(lesSp) }; });
-const lesing = l => (r, n) => { const x = r.av(G5(l, n)), q = G5(x.q, n), v = r.trekk(q.map((_, i) => i), Math.min(4, q.length)); return { passasje: { tittel: x.tittel, tekst: x.x, ...ES }, deler: q.filter((_, i) => v.includes(i)).map(y => y.o) }; };
-
-// Det man hører: «#12 Hvem og hva», det som sies, «= på norsk», så spørsmålene
-const opptak = t => t.trim().split(/\n(?=#[1-5]+ )/).map(b => { const l = L(b), m = /^#([1-5]+) (.+)$/.exec(l[0]); if (l[2][0] !== "=") throw new Error("Opptak: " + l[0]); return { g: m[1], om: m[2], s: l[1], nb: l[2].slice(1).trim(), q: l.slice(3).map(lesSp) }; });
-const lytting = l => (r, n) => { const x = r.av(l.filter(y => G5(y.q, n).length && y.g.includes(String(n)))), q = r.av(G5(x.q, n)).o; return { ...q, sp: `${x.om}\n\n${q.sp}`, lyd: `<${x.s}>`, lydtekst: `<${x.s}>`, losning: `${[].concat(q.losning)[0]} Du hørte: <${x.s}> (${x.nb})` }; };
+// Ord i oppgaven som ikke er lært ennå, med betydning: «plumas = fjær ; patas = bein»
+const nyeOrd = l => l ? ` Nye ord: ${l.split(" ; ").map(x => x.split(" = ")).map(([a, b]) => `<${a}> = ${b}`).join(", ")}.` : "";
 
 /* ---------- Figurer til forklaringene ---------- */
 const TT = s => T(e(s)), hx = f => FARGE[f] || f, an = (k, d, v = .5) => `class="a-${k}" style="--d:${rd(d)}s;--v:${v}s;`, tab = (l, o) => F.tabell(l.map(r => r.map(e)), o);
@@ -351,11 +349,11 @@ ferd({ id: "es8-alfabet", kap: "Første møte", navn: "Alfabetet og aksentene", 
 const NAVN = setninger(`Me [llamo|llama|llamas] Jonas. | Jeg heter Jonas. | lla | (llamarse) | = Soy Jonas. / Mi nombre es Jonas.
 ¿Cómo te [llamas|llamo|llama]? | Hva heter du? | lla | (llamarse) | = ¿Cuál es tu nombre? / ¿Cómo se llama? / ¿Cómo se llama usted?
 [Soy|Eres|Es] de Noruega. | Jeg er fra Norge. | ser | (ser)
-¿De dónde [eres|soy|es]? | Hvor er du fra? | ser | (ser) | = ¿De dónde es? / ¿De dónde es usted? / ¿De qué país eres?
+¿De dónde [eres|soy|somos]? | Hvor er du fra? | ser | (ser) | = ¿De dónde es? / ¿De dónde es usted? / ¿De qué país eres?
 [Vivo|Vive|Vives] en Oslo. | Jeg bor i Oslo. | viv | (vivir)
-¿Dónde [vives|vivo|vive]? | Hvor bor du? | viv | (vivir) | = ¿Dónde vive? / ¿Dónde vive usted? / ¿En dónde vives?
+¿Dónde [vives|vivo|vivimos]? | Hvor bor du? | viv | (vivir) | = ¿Dónde vive? / ¿Dónde vive usted? / ¿En dónde vives?
 [Tengo|Tiene|Tienes] trece años. | Jeg er 13 år. | ten | (tener) | = Tengo 13 años.
-¿Cuántos años [tienes|tengo|tiene]? | Hvor gammel er du? | ten | (tener) | = ¿Cuántos años tiene? / ¿Cuántos años tiene usted? / ¿Qué edad tienes?
+¿Cuántos años [tienes|tengo|tenemos]? | Hvor gammel er du? | ten | (tener) | = ¿Cuántos años tiene? / ¿Cuántos años tiene usted? / ¿Qué edad tienes?
 Mi amiga se [llama|llamo|llamas] Camila. | Venninnen min heter Camila. | lla | (llamarse) | = El nombre de mi amiga es Camila.
 Mateo [es|soy|eres] de México. | Mateo er fra Mexico. | ser | (ser)
 Camila [vive|vivo|vives] en Bogotá. | Camila bor i Bogotá. | viv | (vivir)
@@ -765,17 +763,17 @@ el oso | bjørn | El [oso] duerme en invierno. | Bjørnen sover om vinteren.
 la mascota | kjæledyr | ¿Tienes una [mascota]? | Har du et kjæledyr?
 el color | farge | ¿Qué [color] te gusta? | Hvilken farge liker du?`);
 const DYRI = BI("es-animales", "perro gato caballo vaca cerdo gallina pez pajaro conejo tortuga", FARG), DYRSAGT = DYRI.sagt(`12 pez | Vive en el agua y no tiene patas. | Den lever i vannet og har ikke bein.
-12 pajaro | Canta y vuela. | Den synger og flyr.
-12 tortuga | Es muy lenta. | Den er veldig langsom.
-123 conejo | Tiene las orejas muy largas. | Den har veldig lange ører.
-123 perro | Es el mejor amigo del hombre. | Den er menneskets beste venn.
-234 vaca | Es grande y da leche. | Den er stor og gir melk.
-234 gallina | Tiene plumas y pone huevos. | Den har fjær og legger egg.
-345 cerdo | Es rosa, vive en la granja y come mucho. | Den er rosa, bor på gården og spiser mye.
-345 caballo | Es grande y rápido, y puedes montar en él. | Den er stor og rask, og du kan ri på den.
-45 gato | Le gustan los ratones y no le gustan los perros. | Den liker mus og liker ikke hunder.
-45 pajaro,gallina | Tienen plumas y dos patas. | De har fjær og to bein.
-45 tortuga | Lleva su casa con ella. | Den bærer huset sitt med seg.`);
+12 pajaro | Canta y vuela. | Den synger og flyr. | canta = synger ; vuela = flyr
+12 tortuga | Es muy lenta. | Den er veldig langsom. | lenta = langsom
+123 conejo | Tiene las orejas muy largas. | Den har veldig lange ører. | las orejas = ørene ; largas = lange
+123 perro | Es el mejor amigo del hombre. | Den er menneskets beste venn. | el mejor amigo = den beste vennen ; el hombre = mennesket
+234 vaca | Es grande y da leche. | Den er stor og gir melk. | da leche = gir melk
+234 gallina | Tiene plumas y pone huevos. | Den har fjær og legger egg. | plumas = fjær ; pone huevos = legger egg
+345 cerdo | Es rosa, vive en la granja y come mucho. | Den er rosa, bor på gården og spiser mye. | la granja = gården ; come mucho = spiser mye
+345 caballo | Es grande y rápido, y puedes montar en él. | Den er stor og rask, og du kan ri på den. | puedes montar = du kan ri
+45 gato | Le gustan los ratones y no le gustan los perros. | Den liker mus og liker ikke hunder. | le gustan = den liker ; los ratones = mus
+45 pajaro,gallina | Tienen plumas y dos patas. | De har fjær og to bein. | plumas = fjær ; patas = bein (på dyr)
+45 tortuga | Lleva su casa con ella. | Den bærer huset sitt med seg. | lleva = bærer ; su casa = huset sitt`);
 const HEX = { rojo: "#d32f2f", azul: "#1e5fbf", verde: "#2e8b3d", amarillo: "#f7d51d", negro: "#111111", blanco: "#ffffff", gris: "#8c8c8c", "marrón": "#6b4226", naranja: "#f57c00", rosa: "#f48fb1", morado: "#7b3fa0" }, FNB = { rojo: "rød", azul: "blå", verde: "grønn", amarillo: "gul", negro: "svart", blanco: "hvit", gris: "grå", "marrón": "brun", naranja: "oransje", rosa: "rosa", morado: "lilla" };
 const lapp = (...f) => F.svg(60 + f.length * 90, 96, f.map((x, i) => `<rect x="${30 + i * 90}" y="10" width="76" height="76" rx="10" fill="${HEX[x]}" stroke="var(--ink)" stroke-width="2.5"/>`).join(""), { alt: "Fargeprøve", maks: 60 + f.length * 80 });
 const BLAND = [["azul", "amarillo", "verde"], ["rojo", "amarillo", "naranja"], ["rojo", "azul", "morado"], ["blanco", "negro", "gris"], ["rojo", "blanco", "rosa"]], FG = {
@@ -833,6 +831,7 @@ los ojos | øyne | Thiago tiene los [ojos] verdes. | Thiago har grønne øyne.
 las gafas|los lentes|los anteojos | briller | Thiago lleva [gafas]. | Thiago bruker briller.
 la barba | skjegg | Mi tío tiene [barba]. | Onkelen min har skjegg.
 las pecas | fregner | Jonas tiene [pecas]. | Jonas har fregner.
+castaño|castaña|marrón|café | brun (om hår)|brun|brunt | Lucía tiene el pelo [castaño]. | Lucía har brunt hår.
 rubio|rubia | blond|lys | Jonas tiene el pelo [rubio]. | Jonas har lyst hår.
 moreno|morena | mørk (hår eller hud)|mørkhåret | Mi primo es [moreno]. | Fetteren min er mørkhåret.
 pelirrojo|pelirroja | rødhåret | Mi prima no es [pelirroja]. | Kusinen min er ikke rødhåret.
@@ -842,25 +841,25 @@ rizado|rizada | krøllete | Camila tiene el pelo [rizado]. | Camila har krøllet
 liso|lisa | glatt | Mateo tiene el pelo [liso]. | Mateo har glatt hår.`);
 const FOLK = ["Lucía", "Mateo", "Camila", "Thiago", "Jonas", "Amina"], HVEMER = L(`1 Jonas | Es un chico. Es rubio. | Han er en gutt. Han er blond.
 1 Jonas | Tiene los ojos azules. | Han har blå øyne.
-1 Thiago | Lleva gafas. | Han bruker briller.
+1 Thiago | Lleva gafas. | Han bruker briller. | lleva gafas = bruker briller
 1 Thiago | Tiene los ojos verdes. | Han har grønne øyne.
-12 Amina | Es una chica. Tiene dos trenzas. | Hun er en jente. Hun har to fletter.
-12 Lucía | Es una chica. Lleva un jersey rojo. | Hun er en jente. Hun har på seg en rød genser.
-12 Mateo | Es un chico. Lleva una sudadera verde. | Han er en gutt. Han har på seg en grønn hettegenser.
+12 Amina | Es una chica. Tiene dos trenzas. | Hun er en jente. Hun har to fletter. | trenzas = fletter
+12 Lucía | Es una chica. Lleva un jersey rojo. | Hun er en jente. Hun har på seg en rød genser. | lleva = har på seg ; un jersey = en genser
+12 Mateo | Es un chico. Lleva una sudadera verde. | Han er en gutt. Han har på seg en grønn hettegenser. | lleva = har på seg ; una sudadera = en hettegenser
 12 Camila | Es una chica. Tiene el pelo muy rizado. | Hun er en jente. Hun har veldig krøllete hår.
 234 Jonas | Es rubio y tiene pecas. | Han er blond og har fregner.
-234 Lucía | Tiene el pelo largo, liso y marrón. No lleva gafas. | Hun har langt, glatt og brunt hår. Hun bruker ikke briller.
+234 Lucía | Tiene el pelo largo, liso y castaño. No lleva gafas. | Hun har langt, glatt og brunt hår. Hun bruker ikke briller.
 234 Mateo | Tiene el pelo corto y negro. No lleva gafas. | Han har kort og svart hår. Han bruker ikke briller.
-234 Amina | Tiene el pelo negro y largo, en dos trenzas. | Hun har svart og langt hår, i to fletter.
-345 Camila | Tiene el pelo negro y rizado, con una cinta amarilla. | Hun har svart og krøllete hår, med et gult bånd.
-345 Thiago | Tiene el pelo ondulado y los ojos verdes, y lleva gafas. | Han har bølgete hår og grønne øyne, og han bruker briller.
+234 Amina | Tiene el pelo negro y largo, en dos trenzas. | Hun har svart og langt hår, i to fletter. | trenzas = fletter
+345 Camila | Tiene el pelo negro y rizado, con una cinta amarilla. | Hun har svart og krøllete hår, med et gult bånd. | una cinta = et bånd
+345 Thiago | Tiene el pelo ondulado y los ojos verdes, y lleva gafas. | Han har bølgete hår og grønne øyne, og han bruker briller. | ondulado = bølgete
 345 Jonas | No es moreno. Tiene los ojos azules y el pelo corto. | Han er ikke mørkhåret. Han har blå øyne og kort hår.
 45 Mateo | Es un chico moreno. No tiene pecas y no lleva gafas. | Han er en mørkhåret gutt. Han har ikke fregner og bruker ikke briller.
-45 Lucía | Es una chica. No tiene el pelo rizado y no tiene trenzas. | Hun er en jente. Hun har ikke krøllete hår, og hun har ikke fletter.
-45 Amina | Es una chica con los ojos marrones. Lleva un jersey morado. | Hun er en jente med brune øyne. Hun har på seg en lilla genser.`).map(x => { const [a, s, nb] = del(x), [g, k] = a.split(" "); return { g, k, s, nb }; });
+45 Lucía | Es una chica. No tiene el pelo rizado y no tiene trenzas. | Hun er en jente. Hun har ikke krøllete hår, og hun har ikke fletter. | trenzas = fletter
+45 Amina | Es una chica con los ojos marrones. Lleva un jersey morado. | Hun er en jente med brune øyne. Hun har på seg en lilla genser. | un jersey = en genser`).map(x => { const [a, s, nb, ny] = del(x), [g, k] = a.split(" "); return { g, k, s, nb, ny }; });
 const PO = k => F.esFolk(k, { b: 96, alt: `Portrett av en ungdom (${FOLK.indexOf(k) + 1})` }), UT = {
-  finn: (r, n) => { const x = r.av(G5(HVEMER, n)); return { type: "valg", sp: `Hvem er det snakk om?\n\n<${x.s}>`, svar: { f: PO(x.k) }, feil: r.trekk(FOLK.filter(y => y !== x.k), 3).map(y => ({ f: PO(y) })), losning: `<${x.s}> (${x.nb}) Det er ${x.k}.` }; },
-  hor: (r, n) => { const x = r.av(G5(HVEMER, n)); return { type: "valg", sp: "Hør beskrivelsen. Hvem er det snakk om?", lyd: `<${x.s}>`, lydtekst: `<${x.s}>`, svar: { f: PO(x.k) }, feil: r.trekk(FOLK.filter(y => y !== x.k), 3).map(y => ({ f: PO(y) })), losning: `<${x.s}> (${x.nb}) Det er ${x.k}.` }; }
+  finn: (r, n) => { const x = r.av(G5(HVEMER, n)); return { type: "valg", sp: `Hvem er det snakk om?${nyeOrd(x.ny)}\n\n<${x.s}>`, svar: { f: PO(x.k) }, feil: r.trekk(FOLK.filter(y => y !== x.k), 3).map(y => ({ f: PO(y) })), losning: `<${x.s}> (${x.nb}) Det er ${x.k}.` }; },
+  hor: (r, n) => { const x = r.av(G5(HVEMER, n)); return { type: "valg", sp: `Hør beskrivelsen. Hvem er det snakk om?${nyeOrd(x.ny)}`, lyd: `<${x.s}>`, lydtekst: `<${x.s}>`, svar: { f: PO(x.k) }, feil: r.trekk(FOLK.filter(y => y !== x.k), 3).map(y => ({ f: PO(y) })), losning: `<${x.s}> (${x.nb}) Det er ${x.k}.` }; }
 };
 const UTSET = setninger(`Mi hermano [es|tiene|tengo] alto. | Broren min er høy. | ser | (ser)
 Lucía [tiene|es|soy] el pelo largo. | Lucía har langt hår. | ten | (tener)
@@ -876,9 +875,9 @@ Mi tío [tiene|es|tengo] barba y poco pelo. | Onkelen min har skjegg og lite hå
 ¿Cómo [es|tiene|eres] tu hermana? | Hvordan er søsteren din? | ser | (ser) | = ¿Tu hermana cómo es?
 Mi prima [es|tiene|son] pelirroja y tiene pecas. | Kusinen min er rødhåret og har fregner. | ser | (ser)
 Mi profesora es [trabajadora|trabajador] y muy seria. | Læreren min er flittig og veldig alvorlig. | kj | (trabajador) | = Mi profesora es muy seria y trabajadora.
-Lucía [tiene|es|tengo] el pelo marrón, pero su madre es rubia. | Lucía har brunt hår, men moren hennes er blond. | cas | (tener) | = Lucía tiene el pelo castaño, pero su madre es rubia. / Lucía es castaña, pero su madre es rubia.
+Lucía [tiene|es|tengo] el pelo castaño, pero su madre es rubia. | Lucía har brunt hår, men moren hennes er blond. | cas | (tener) | = Lucía tiene el pelo marrón, pero su madre es rubia. / Lucía es castaña, pero su madre es rubia.
 Soy alto, pero mi hermano es más [alto|alta|altos]. | Jeg er høy, men broren min er høyere. | mas | (alto)`, {
-  ser: "Hvordan noen **er**, sier du med <ser>: <es alto, es simpática>.", ten: "Hår, øyne, skjegg og fregner er noe man **har**: <tiene el pelo largo>. Spansk bruker <el> og <los> der norsk ikke har noe.", kj: "Ordet retter seg etter hvem det handler om: -o om en gutt eller mann, -a om en jente eller kvinne.", mas: "<Más alto> er «høyere», ordrett «mer høy». Ordet handler om broren, og får derfor -o.", cas: "Hår er noe man **har**. Om brunt hår sier de fleste <castaño>, men <marrón> blir også forstått.", lle: "Briller og klær er noe man har på seg: <lleva gafas>." });
+  ser: "Hvordan noen **er**, sier du med <ser>: <es alto, es simpática>.", ten: "Hår, øyne, skjegg og fregner er noe man **har**: <tiene el pelo largo>. Spansk bruker <el> og <los> der norsk ikke har noe.", kj: "Ordet retter seg etter hvem det handler om: -o om en gutt eller mann, -a om en jente eller kvinne.", mas: "<Más alto> er «høyere», ordrett «mer høy». Ordet handler om broren, og får derfor -o.", cas: "Hår er noe man **har**. Om brunt hår sier man oftest <castaño>. <Marrón> passer til det meste annet.", lle: "Briller og klær er noe man har på seg: <lleva gafas>." });
 const UTSP = sp(`1p Hvilke ord er motsetninger? | <alto> = <bajo> / <largo> = <corto> / <joven> = <mayor> / <rubio> = <moreno> || Høy og lav, lang og kort, ung og gammel, lys og mørk.
 12C Utseende eller personlighet? | Utseende: alto ; rubio ; guapo / Personlighet: tímido ; generoso ; simpático || <¿Cómo es?> kan spørre om begge deler.
 2p Hvilke ord er motsetninger? | <simpático> = <antipático> / <trabajador> = <perezoso> / <hablador> = <callado> / <divertido> = <aburrido> || <Callado> er stille, og <aburrido> er kjedelig.
@@ -895,7 +894,7 @@ const UTSP = sp(`1p Hvilke ord er motsetninger? | <alto> = <bajo> / <largo> = <c
 4N Hvorfor er <mayor> et fint ord om eldre mennesker? | Det er høfligere enn <viejo>, som kan virke uhøflig | Det betyr «klok», og ikke noe om alder | Det brukes bare om folk over hundre år || <Una persona mayor> er en eldre person. <Viejo> brukes helst om ting.`);
 ferd({ id: "es8-utseende", kap: "Folk og dyr", navn: "Hvordan ser folk ut, og hvordan er de?", ikon: "👤", om: "Beskriv hår, øyne og personlighet.",
   forklar: () => [
-    { t: "Du trenger to verb. Det noen **er**, tar <es>. Det noen **har**, tar <tiene>.", f: tab([["<es> …", "<tiene> …"], ["<alto, alta> (høy)", "<el pelo largo> (langt hår)"], ["<rubio, rubia> (blond)", "<los ojos verdes> (grønne øyne)"], ["<simpático, simpática> (hyggelig)", "<barba> (skjegg)"], ["<joven> (ung)", "<pecas> (fregner)"]]) },
+    { t: "Du trenger to verb. Det noen **er**, tar <es>. Det noen **har**, tar <tiene>.", f: tab([["<es> …", "<tiene> …"], ["<alto, alta> (høy)", "<el pelo largo> (langt hår)"], ["<rubio, rubia> (blond)", "<los ojos verdes> (grønne øyne)"], ["<simpático, simpática> (hyggelig)", "<barba> (skjegg)"], ["<joven> (ung)", "<el pelo castaño> (brunt hår)"]]) },
     { t: "Slutter ordet på **-o**, får det **-a** når du snakker om en jente eller kvinne. Ord på -e og de fleste på konsonant er like.", f: linjer([["Jonas es", ["simpático", "bla", "gutt"]], ["Lucía es", ["simpática", "rosa", "jente"]], ["Jonas y Lucía son", ["inteligentes", "gronn", "flertall: -s"]]]) },
     { t: "Slik beskriver du noen. Se på bildet, og les teksten under. <Lleva gafas> betyr «bruker briller».", f: `<div style="text-align:center">${F.esFolk("Thiago", { b: 130 })}</div>` + bokser([["<Se llama Thiago. Es moreno y tiene los ojos verdes. Lleva gafas.>", "Han heter Thiago. Han er mørkhåret og har grønne øyne. Han bruker briller.", "bla"]]) },
     { t: "<¿Cómo es?> spør hvordan noen er. Legg til <muy> (veldig) eller <un poco> (litt), så blir svaret mer presist.", f: samt("Amina: ¿Cómo es tu hermano? = Hvordan er broren din?\nLucía: Es muy divertido, pero un poco perezoso. = Han er veldig morsom, men litt lat.") },
