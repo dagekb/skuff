@@ -25,7 +25,7 @@ plan("kunst", 2, {
   kap: [
     { navn: "Farger og mønster", om: "Fargesirkelen, lyst og mørkt, og mønster med to regler.", tegn: ["kunst", "handverk"], ferd: { "kh2-fargesirkel": "KM13518", "kh2-lysmork": "KM13518", "kh2-rytme": "KM13518" } },
     { navn: "Tegne og male", om: "Dyr og folk av former, og malerier i lag.", tegn: ["kunst", "handverk"], ferd: { "kh2-tegneform": "KM13519", "kh2-male": "KM13519 KM13518" } },
-    { navn: "Foto og film", om: "Nært, langt borte og nedenfra. Og bilder som blir til film.", tegn: ["kunst", "handverk", "design", "kunstverk"], ferd: { "kh2-foto": "KM13519", "kh2-fotofilm": "KM13522" } },
+    { navn: "Foto og film", om: "Nært, langt borte og nedenfra. Og bilder som blir til film.", tegn: ["kunst", "handverk", "kunstverk"], ferd: { "kh2-foto": "KM13519", "kh2-fotofilm": "KM13522" } },
     { navn: "Leire, vev og tråd", om: "En figur av leire, en vev og en knapp.", tegn: ["kunst", "handverk"], ferd: { "kh2-leire": "KM13515", "kh2-veve": "KM13515", "kh2-sy": "KM13515" } },
     { navn: "Tre og materialer", om: "Sag, test og ta vare på restene.", tegn: ["kunst", "handverk", "design"], ferd: { "kh2-sage": "KM13515", "kh2-egenskaper": "KM13516", "kh2-miljo": "KM13515" } },
     { navn: "Hus og framtid", om: "Gamme, lavvo og stabbur. Og hus ingen har sett ennå.", tegn: ["kunst", "handverk", "design"], ferd: { "kh2-gamme": "KM13520", "kh2-bygge": "KM13520", "kh2-framtid": "KM13523", "kh2-modell": "KM13523 KM13520" } },
