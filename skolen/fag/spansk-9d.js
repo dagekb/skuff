@@ -20,7 +20,7 @@ const utvid = p => { const m = /\(([^()]*)\)|\{([^{}]*)\}/.exec(p); if (!m) retu
 const hull = s => { const m = /\[([^\]]+)\]/.exec(s), l = m[1].split("|").map(x => x.trim()); return { rett: l[0].split("=").map(x => x.trim()), feil: l.slice(1).map(x => x.split("~")[0].trim()), om: Object.fromEntries(l.slice(1).filter(x => x.includes("~")).map(x => x.split("~").map(y => y.trim()))) }; };
 const med = (s, f) => s.replace(/\[[^\]]+\]/, f), hel = x => utvid(med(x.s, x.h.rett[0]))[0], alle = x => [...new Set([...x.h.rett.flatMap(q => utvid(med(x.s, q))), ...x.alt.flatMap(utvid)].flatMap(a => [a, ...medPron(x.nb, a)]))];
 // Setninger med «jeg» og «vi» kan ha pronomenet med eller ikke. I skriveoppgaver teller heller ikke punktum og komma inne i setningen
-const medPron = (nb, a) => /(^|\P{L})(yo|nosotros|nosotras|quién|(me|nos|se) (gusta|gustan|gustaría|duele|duelen|queda|quedan|toca|apetece))(?!\p{L})/iu.test(a) || /^[¿¡]/.test(a) ? [] : (/^Jeg /.test(nb) ? ["Yo"] : /^Vi /.test(nb) ? ["Nosotros", "Nosotras"] : []).map(p => `${p} ${a[0].toLowerCase()}${a.slice(1)}`);
+const medPron = (nb, a) => /(^|\P{L})(yo|nosotros|nosotras|quién|(me|nos|se) (gusta|gustan|gustaría|encanta|encantan|parece|parecen|interesa|duele|duelen|queda|quedan|toca|apetece))(?!\p{L})/iu.test(a) || /^[¿¡]/.test(a) ? [] : (/^Jeg /.test(nb) ? ["Yo"] : /^Vi /.test(nb) ? ["Nosotros", "Nosotras"] : []).map(p => `${p} ${a[0].toLowerCase()}${a.slice(1)}`);
 const tegnfri = l => [...new Set(l.flatMap(a => [a, a.replace(/[.!?](?= )/g, ","), a.replace(/[.,!?](?= )/g, "")]))];
 const vis1 = s => { const m = /\[[^\]]+\]/.exec(s); if (!m) return utvid(s)[0]; const t = utvid(med(s, "§"))[0]; return t.replace("§", m[0]); };   // hele setningen slik den vises, med hullet urørt
 const ordl = s => s.replace(/[¿?¡!.,:;«»]/g, "").toLowerCase().split(/\s+/).filter(Boolean), alfa = s => ordl(s).sort((a, b) => a.localeCompare(b, "es")).join(", ");
@@ -40,7 +40,7 @@ const los = x => [{ t: `<${hel(x)}> betyr «${x.nb}»` }, { t: x.regel }];
 const H = x => x.hint || "Les den norske setningen, og se på ordene rundt hullet.";
 const enkel = x => /^[^ ]+$/.test(x.h.rett[0]) && x.h.feil.some(f => /^[^ ]+$/.test(f));
 // Ordene eleven får oppgitt når en setning skal oversettes, så det er klart hvilket av flere mulige ord som er ment
-const nyttige = x => vis1(med(x.s, "§")).split(/\s+/).filter((w, i) => !w.includes("§") && /^[\p{L}]{5,}[.?!,]?$/u.test(w) && !(i && /^\p{Lu}/u.test(w)) && !NAVN.test(w)).map(w => w.replace(/[.?!,]/g, "").toLowerCase()).slice(0, 3), NAVN = /^(Lucía|Mateo|Camila|Thiago|Jonas|Amina|Hugo|Andrés|Nosotros|Vosotros|Cuando|Cuánto|Dónde|Entre|Sobre|Después|Antes)/;
+const nyttige = x => vis1(med(x.s, "§")).split(/\s+/).filter((w, i) => !w.includes("§") && /^[\p{L}]{5,}[.?!,]?$/u.test(w) && !(i && /^\p{Lu}/u.test(w)) && !NAVN.test(w)).map(w => w.replace(/[.?!,]/g, "").toLowerCase()).slice(0, 3), NAVN = /^(Bolivia|México|Colombia|Argentina|España|Chile|Ecuador|Uruguay|Paraguay|Venezuela|Panamá|Guatemala|Honduras|Nicaragua|Puerto|Costa|Sevilla|Madrid|Valencia|Barcelona|Bilbao|Granada|Bogotá|Buenos|Noruega|América|Churro|Lucía|Mateo|Camila|Thiago|Jonas|Amina|Hugo|Andrés|Nosotros|Vosotros|Cuando|Cuánto|Dónde|Entre|Sobre|Después|Antes)/;
 const B = {
   fyll: l => (r, n) => { const x = r.av(vindu(l, n)); return { type: "fyll", ...ES, sp: `${r.av(["Velg det som passer.", "Hva mangler?"])} «${x.nb}»`, tekst: vis1(med(x.s, `[${[x.h.rett[0], ...x.h.feil].join("|")}]`)), hvis: x.h.om, hint: H(x), losning: los(x) }; },
   fylle: (l, k = 3) => (r, n) => { const v = r.trekk(vindu(l, n), k); return { type: "fyll", ...ES, sp: `Velg det som passer i alle setningene. ${v.map((x, i) => `${i + 1}) ${x.nb}`).join(" ")}`, tekst: v.map(x => vis1(med(x.s, `[${[x.h.rett[0], ...x.h.feil].join("|")}]`))).join("\n"), hint: v[0].hint || "Ta én setning om gangen, og se på ordene rundt hullet.", losning: v.map(x => ({ t: `<${hel(x)}> ${x.regel}` })) }; },
@@ -322,12 +322,13 @@ el globo | ballong | Los niños juegan con un [globo]. | Barna leker med en ball
 los dulces = los caramelos = las golosinas | godteri = søtsaker | La piñata está llena de [dulces]. | Piñataen er full av godteri.
 el palo | kjepp = pinne | Rompe la piñata con un [palo]. | Hun slår i stykker piñataen med en kjepp.
 romper = quebrar | slå i stykker = knuse | Los niños quieren [romper] la piñata. | Barna vil slå i stykker piñataen.
-recordar = acordarse | huske = minnes | Quiero [recordar] a mi bisabuela. | Jeg vil minnes oldemoren min.
+recordar = acordarse | huske = minnes | Siempre [recuerdo] a mi bisabuela. | Jeg minnes alltid oldemoren min.
 la bisabuela | oldemor | Mi [bisabuela] está en la foto. | Oldemoren min er på bildet.
 la independencia | uavhengighet | El 16 de septiembre es el día de la [independencia]. | 16. september er uavhengighetsdagen.
 el idioma = la lengua | språk | En México se hablan muchos [idiomas]. | I Mexico snakkes det mange språk.
 gritar | rope | Todos van a [gritar] «¡Viva México!» | Alle skal rope «Leve Mexico!»
 la mariposa | sommerfugl | Las [mariposas] llegan en noviembre. | Sommerfuglene kommer i november.`);
+Object.assign(SPORSYN, { "el pan de muerto": ["el pan"], "el papel picado": ["el papel"], "la foto": ["la fotografía", "las fotos", "el retrato"], "la vela": ["las velas"], "la calavera": ["las calaveras", "la calaverita", "la calavera de azúcar"], "las flores": ["la flor", "el cempasúchil"] });
 const MXQ = quiz(`N Hva heter hovedstaden i Mexico? | Mexico by | Guadalajara | Cancún | Monterrey || <Ciudad de México> er en av verdens største byer.
 N Når feires de dødes dag i Mexico? | 1. og 2. november | 31. desember | 24. juni | 5. mai || <El Día de Muertos.> Festen er en blanding av gamle, lokale skikker og katolske helligdager.
 N Hva fyller man en <piñata> med? | Godteri | Vann | Blomster | Mais || Barna får bind for øynene og prøver å slå den i stykker.

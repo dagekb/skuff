@@ -115,7 +115,7 @@ const ordhjelp = h => h ? `<p lang="nb" style="font-size:15px;line-height:1.5;ma
 // Linjer som begynner med + er rader i en tabell
 // Grad 1 får de letteste spørsmålene til en tekst, grad 5 de vanskeligste
 const velgSp = (r, q, n, k = 4) => { const b = Math.min(q.length, k + 1), s = Math.round((n - 1) / 4 * (q.length - b)), i = r.trekk(Array.from({ length: b }, (_, j) => s + j), Math.min(k, b)); return q.filter((_, j) => i.includes(j)); };
-const medArk = l => (r, n) => { const x = r.av(l), q = lesSp(velgSp(r, x.q, n, 1)[0], true); return { ...q, fig: F.ark(x.x.split(/\n\s*\n/).map(p => p.split("\n").map(z => z ? `{es:${z}}` : "").join("\n")).join("\n\n"), { tittel: `{es:${x.tittel}}` }) + (ordhjelp(x.hjelp) || "") }; };
+const medArk = l => (r, n) => { const x = r.av(l), q = lesSp(velgSp(r, x.q, n, 1)[0], true); return { ...q, fig: `<div style="width:100%;max-width:640px">${ordhjelp(x.hjelp) || ""}${F.ark(x.x.split(/\n\s*\n/).map(p => p.split("\n").map(z => z ? `{es:${z}}` : "").join("\n")).join("\n\n"), { tittel: `{es:${x.tittel}}` })}</div>` }; };
 const leseopp = (l, ekstra, vb = 5) => (n, r) => { if (ekstra && r.sjanse(.25)) return r.av([].concat(ekstra))(r, n); const k = Math.round((n - 1) / 4 * (l.length - vb)), x = r.av(l.slice(k, k + vb)); return { passasje: { tittel: x.tittel, tekst: x.x, fig: (x.tab.length ? F.tabell(x.tab.map((q, i) => q.map(y => `{es:${i ? y : `**${y}**`}}`))) : "") + (ordhjelp(x.hjelp) || "") || undefined, ...ES }, deler: velgSp(r, x.q, n).map(q => lesSp(q, true)) }; };
 const lesing = (o, l, ekstra, vb) => ferd({ lang: true, ...o, oppgave: leseopp(l, ekstra, vb) });
 /* ---------- Lytting ----------  «det som sies | spørsmål | riktig | feil | feil || forklaring» */
@@ -134,8 +134,8 @@ const PAR = (l, q, norsk = "b", hint) => {   // q: { par, a, b }. «a» spør et
 /* ---------- Grupper ----------  «navn | ting ; ting ; ting || forklaring». Sorter, og «hvilke hører til …». nb: tingene er norske */
 const gruppebank = tekst => L(tekst).map(x => { const [p, h = ""] = del(x, "||"), [navn, l] = del(p); return { navn, o: l.split(" ; ").map(y => y.trim()), h }; });
 const GR = (g, q, hint, nb) => { const M = s => nb ? s : `<${s}>`, S = nb ? {} : ES; return {   // q: { sorter, hvilke }, «hvilke» med # der navnet skal stå
-  sorter: (k = 2, m = 3) => (r, n) => { const v = r.trekk(g, Math.min(k, g.length)), t = r.bland(v.flatMap((x, i) => r.trekk(vindu(x.o, n, 6), m).map(w => [w, i]))); return SO(q.sorter, v.map(x => x.navn), t, v.map((x, i) => ({ t: `**${x.navn}:** ${M(t.filter(z => z[1] === i).map(z => z[0]).join(", "))}. ${x.h}` })), { ...S, hint: hint || HINT.C }); },
-  hvilke: (r, n) => { const x = r.av(g), a = r.trekk(vindu(x.o, n, 6), r.hel(2, 3)), b = r.trekk(g.filter(y => y !== x).flatMap(y => vindu(y.o, n, 6)).filter(y => !x.o.includes(y)), 5 - a.length); return FV(q.hvilke.replace("#", x.navn), a, b, [{ t: `**${x.navn}:** ${M(a.join(", "))}. ${x.h}` }], { ...S, hint: hint || HINT.F }); }
+  sorter: (k = 2, m = 3) => (r, n) => { const v = r.trekk(g, Math.min(k, g.length)), t = r.bland(v.flatMap((x, i) => r.trekk(vindu(x.o, n, 6), m).map(w => [w, i]))); return SO(q.sorter, v.map(x => x.navn), t, v.map((x, i) => ({ t: `**${x.navn}:** ${M(t.filter(z => z[1] === i).map(z => z[0].replace(/\.$/, "")).join(", "))}. ${x.h}` })), { ...S, hint: hint || HINT.C }); },
+  hvilke: (r, n) => { const x = r.av(g), a = r.trekk(vindu(x.o, n, 6), r.hel(2, 3)), b = r.trekk(g.filter(y => y !== x).flatMap(y => vindu(y.o, n, 6)).filter(y => !x.o.includes(y)), 5 - a.length); return FV(q.hvilke.replace("#", x.navn), a, b, [{ t: `**${x.navn}:** ${M(a.map(y => y.replace(/\.$/, "")).join(", "))}. ${x.h}` }], { ...S, hint: hint || HINT.F }); }
 }; };
 /* ---------- Snakke og skrive fritt ---------- */
 const snakk = tekst => { const l = L(tekst).map(x => { const [q, svar, betyr, s] = del(x); if (!s) throw new Error("Snakk: " + x); return { q, svar, betyr, s: s.split(" ; ") }; }); return skjul => (r, n) => { const x = r.av(vindu(l, n)); return { type: "snakk", sp: x.q, svar: x.svar, betyr: x.betyr, sjekk: x.s, ...(skjul ? { skjul: true } : {}), ...ES, losning: `<${x.svar}> (${x.betyr})`, hint: skjul ? "Si det først med dine egne ord. Se på eksempelet etterpå." : "Hør hele setningen først, og ta så ett ledd om gangen." }; }; };
@@ -469,7 +469,7 @@ ferd({ id: "es10-fortelle", kap: "Kunne bruke det", navn: "Fortell med dine egne
     { t: "En god fortelling på nivå I er ikke lang. Den har **fem korte biter**:", f: bokser([["1. Når og hvor", "<Era sábado y estaba en casa.>", "bla"], ["2. Hvem", "<Estaba con mi primo.>", "bla"], ["3. Hva skjedde?", "<De repente se fue la luz.>", "rod"], ["4. Hva gjorde dere?", "<Buscamos velas y jugamos a las cartas.>", "oransje"], ["5. Hvordan endte det?", "<Al final fue una noche genial.>", "gronn"]]) },
     { t: "Bit 1 og 2 er bakgrunn, altså imperfecto. Bit 3 og 4 er hendelser, altså indefinido.", f: tidslinje([[6, "Estaba en casa.", "gronn", "over", 50], [36, "Se fue la luz.", "rod", "under"]]) },
     { t: "Lag stikkord, ikke hele setninger: <sábado – casa – primo – luz – velas – cartas>. Da snakker du i stedet for å lese opp." },
-    { t: "Snakk rolig, og ta pause ved punktum. En pause høres tryggere ut enn «eh». Trenger du tid, bruk <pues …> eller <a ver …>." },
+    { t: "Snakk rolig, og ta pause ved punktum. En pause høres tryggere ut enn «eh». Trenger du tid, bruk <pues …> eller <a ver …>" },
     { t: "Slik øver du her: Hør eksempelet på de første gradene, og bytt ut det som ikke passer for deg. Fra grad 3 er eksempelet skjult til du har prøvd selv. Ta gjerne opp deg selv på mobilen, og hør etter ett ledd om gangen." }
   ],
   oppgave: grader([[FTL(false), FTL(false), av(FTR)], [FTL(false), FTL(false), av(FTR)], [FTL(true), FTL(true), av(FTR)], [FTL(true), FTL(true), av(FTR)], [FTL(true), FTL(true), av(FTR)]]) });
@@ -658,7 +658,7 @@ ferd({ id: "es10-lese", kap: "Kunne bruke det", navn: "Lese lengre tekster", iko
   forklar: () => [
     { t: "Les i tre runder. Første gang uten ordbok.", f: bokser([["1. Oversikt", "Se på tittelen og ordhjelpen. Hva slags tekst er det? Hvem og hvor?", "bla"], ["2. Spørsmålet", "Les spørsmålet, og finn stedet i teksten.", "gronn"], ["3. Detaljene", "Les den setningen nøye, og se på verbtiden og småordene.", "oransje"]]) },
     { t: "Mange ord kan du gjette. Tre kilder til hjelp:", f: tab([["Hjelp", "Eksempel"], ["ord du kan på norsk eller engelsk", "<decidir, momento, familia>"], ["et ord du kjenner i samme slekt", "<panadería> ← <pan>"], ["setningen rundt", "<Llueve. Coge el paraguas.>"]]) },
-    { t: "Pass på **falske venner**. De ligner, men betyr noe annet:", f: tab([["Ordet", "Betyr", "Ikke"], ["<largo>", "lang", "stor (engelsk <large>)"], ["<éxito>", "suksess", "utgang (engelsk <exit>)"], ["<asistir a>", "være til stede", "hjelpe"], ["<rato>", "stund", "rotte"]]) },
+    { t: "Pass på **falske venner**. De ligner, men betyr noe annet:", f: tab([["Ordet", "Betyr", "Ikke"], ["<largo>", "lang", "stor (engelsk {en:large})"], ["<éxito>", "suksess", "utgang (engelsk {en:exit})"], ["<asistir a>", "være til stede", "hjelpe"], ["<rato>", "stund", "rotte"]]) },
     { t: "<No se dice> betyr at teksten **ikke sier** det. Er du nesten sikker, men finner det ikke i teksten, er det <No se dice>." },
     { t: "Verbtiden forteller deg hva som er bakgrunn (<llovía>) og hva som skjer (<sonó>). Når du leser en fortelling, kan du følge handlingen bare ved å se etter verbene i indefinido." }
   ],
@@ -682,13 +682,13 @@ S Puedes comer el menú a las cinco de la tarde. | F || Bare til klokka fire.
 V ¿Dónde es más caro comer? | en la terraza | en el comedor | en la barra | cuesta igual en todas partes || <Terraza: +10 %.>
 
 # Salidas – Estación Central
-~ la alta velocidad = høyhastighetstog · el destino = bestemmelsesstedet · la vía = sporet · puntual = i rute
-+ Hora ; Destino ; Tren ; Vía ; Observaciones
-+ 10:00 ; Sevilla ; Alta velocidad 2100 ; 5 ; puntual
-+ 10:15 ; Toledo ; Regional 8102 ; 11 ; puntual
-+ 10:30 ; Barcelona ; Alta velocidad 3103 ; 3 ; retraso 20 min
-+ 10:45 ; Málaga ; Alta velocidad 2112 ; 7 ; cancelado
-+ 11:00 ; Valencia ; Alta velocidad 5110 ; 2 ; cambio de vía: 4
+~ AV = <alta velocidad>, høyhastighetstog · R = <regional>, regiontog · el estado = her: statusen · el destino = bestemmelsesstedet · la vía = sporet · puntual = i rute
++ Hora ; Destino ; Tren ; Vía ; Estado
++ 10:00 ; Sevilla ; AV 2100 ; 5 ; puntual
++ 10:15 ; Toledo ; R 8102 ; 11 ; puntual
++ 10:30 ; Barcelona ; AV 3103 ; 3 ; retraso 20 min
++ 10:45 ; Málaga ; AV 2112 ; 7 ; cancelado
++ 11:00 ; Valencia ; AV 5110 ; 2 ; cambio de vía: 4
 Mantenga sus maletas cerca de usted. El acceso al andén cierra dos minutos antes de la salida.
 V ¿Adónde va el tren de las 10:15? | a Toledo | a Sevilla | a Málaga | a Valencia || Se på raden 10:15.
 V ¿De qué vía sale ahora el tren a Valencia? | de la 4 | de la 2 | de la 11 | de la 7 || <Cambio de vía: 4>. Det gamle sporet var 2.
@@ -1045,7 +1045,7 @@ ferd({ id: "es10-eksamen", kap: "Kunne bruke det", navn: "Klar for muntlig eksam
     { t: "Når du står fast, har du fire utveier. Ingen av dem er norsk:", f: tab([["Problem", "Si"], ["Jeg skjønte ikke", "<¿Puede repetir la pregunta?>"], ["Jeg mangler ordet", "<No me sale la palabra. Es una cosa para …>"], ["Jeg trenger tid", "<Buena pregunta. A ver …>"], ["Jeg sa feil", "<Perdón, quería decir …>"]]) },
     { t: "Svar i **tre ledd**: svaret, en grunn, et eksempel.", f: prat([["Profesora", "¿Te gusta viajar?"], ["Amina", "Sí, mucho, porque conoces a gente nueva. Por ejemplo, el año pasado conocí a Camila en Bogotá."]], ["Liker du å reise?", "Ja, veldig, for da blir du kjent med nye folk. I fjor ble jeg for eksempel kjent med Camila i Bogotá."]) },
     { t: "Vis bredden: ett verb i fortid, ett i nåtid, én plan (<voy a …>) og én mening (<creo que …>) i løpet av samtalen." },
-    { t: "Ha én sammenligning klar for hvert tema: <En Noruega es diferente: …> eller <Se parece a …>. Da går praten av seg selv." }
+    { t: "Ha én sammenligning klar for hvert tema: <En Noruega es diferente: …> eller <Se parece a …> Da går praten av seg selv." }
   ],
   oppgave: grader([[EKU.par(4), EKU.b, EKB.sorter(3, 2), EKP(false), replikk(EKR)], [EKU.par(5), EKU.a, EKB.sorter(3, 2), EKP(false), replikk(EKR), av(EKS)], [EKB.hvilke, EKU.a, EKP(true), replikk(EKR), av(EKS)], [EKP(true), replikk(EKR), av(EKS), EKU.a], [EKP(true), EKP(true), replikk(EKR), av(EKS), EKU.a]]) });
 

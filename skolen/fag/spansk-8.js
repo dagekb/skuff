@@ -103,7 +103,7 @@ const SAMME = { encantado: ["encantada"], "perdón": ["perdone", "disculpe"], "a
 const godtaGlo = (G, o) => { const m = /\[([^|\]]+)\]/.exec(o.tekst), g = G.find(x => x[0].split("|")[0] === o.glose); if (!m || !g) return o; const w = m[1].toLowerCase(), [f, ...andre] = g[0].split("|"), art = (/^(el|la|los|las) /.exec(f) || [""])[0], l = [...(art && f.slice(art.length) === w ? andre.filter(x => x.startsWith(art)).map(x => x.slice(art.length)) : []), ...(SAMME[w] || [])]; return l.length ? { ...o, godta: [l] } : o; };
 const ord = t => L(t).map(x => { const g = x.split(/\s\|\s/).map(y => y.trim()); if (g.length !== 2 && (g.length !== 4 || !/\[/.test(g[2]))) throw new Error("Glose: " + x); return g; }), likStor = t => t.replace(/\[([^\]]+)\]/g, (m, x) => { const [a, ...b] = x.split("|"), f = /^\p{Lu}/u.test(a) ? stor : liten; return `[${[...new Set([a, ...b.map(f)])].join("|")}]`; }), glo = G => (r, n) => { const o = F.es.gloser(G, n, r); return o.type === "fyll" ? godtaGlo(G, { ...o, tekst: likStor(o.tekst) }) : o; }, raskG = G => (r, n) => F.es.raskGlose(G, r, n);
 
-const bøy = v => (r, n) => { const o = F.es.boying(v, "presente", n, r); return { ...o, sp: o.sp.replace("(være (hvem)", "(være)").replace("Tid: presente.", "(nåtid)") }; };
+const bøy = v => (r, n) => { const o = F.es.boying(v, "presente", n, r); return { ...o, sp: o.sp.replace("(være, hvem, hva)", "(være)").replace("Tid: presente.", "(nåtid)") }; };
 
 /* ---------- Snakke og skrive selv ---------- */
 const snakk = t => { const l = L(t).map(x => { const [q, svar, betyr, s] = del(x.replace(/^\d+ /, "")), g = x.split(" ")[0]; if (!s) throw new Error("Snakk: " + x); return { g, q, svar, betyr, s: s.split(" ; ") }; }); return (r, n) => { const x = r.av(G5(l, n)), skjul = x.q[0] === "!"; return { type: "snakk", sp: skjul ? x.q.slice(1).trim() : x.q, svar: x.svar, betyr: x.betyr, sjekk: x.s, ...(skjul ? { skjul: true } : {}), losning: `<${x.svar}> (${x.betyr})` }; }; };
@@ -519,7 +519,7 @@ ferd({ id: "es8-tall", kap: "Tall og tid", navn: "Tallene fra 0 til 100", ikon: 
     { t: "Fra 16 til 29 bygger du tallet av ti eller tjue pluss resten, i **ett ord**. Fire av dem får aksent: 16, 22, 23 og 26.", f: tab([["Tall", "Bygd av", "Ordet"], ["16", "<diez y seis>", "<dieciséis>"], ["18", "<diez y ocho>", "<dieciocho>"], ["21", "<veinte y uno>", "<veintiuno>"], ["22", "<veinte y dos>", "<veintidós>"], ["26", "<veinte y seis>", "<veintiséis>"]]) },
     { t: "Fra 31 er det lettere: tier + <y> + ener, i **tre ord**.", f: linje([["treinta", "bla", "30"], ["y", "graa", "og"], ["cinco", "oransje", "5"]]) + tab([["30", "40", "50", "60"], ["<treinta>", "<cuarenta>", "<cincuenta>", "<sesenta>"], ["**70**", "**80**", "**90**", "**100**"], ["<setenta>", "<ochenta>", "<noventa>", "<cien>"]]) },
     { t: "**Én** heter <uno> når du teller, men <un> foran et ord i hankjønn og <una> foran hunkjønn.", f: linjer([[["uno, dos, tres", "graa", "telle"]], [["un hermano", "bla", "en bror"], ["una hermana", "rosa", "en søster"]]]) },
-    { t: "Du trenger tallene hele tiden: alder, klokka, pris og telefonnummer. I Spania leses mobilnumre ofte to og to siffer." }
+    { t: "Du trenger tallene hele tiden: alder, klokka, pris og telefonnummer. Mobilnumre i Spania har ni siffer. De leses på flere måter, ofte ett siffer først og så to og to." }
   ], oppgave: grader([[TL.tilOrd, TL.tilTall, TL.hor, TL.par(4), av(TALLSP)], [TL.tilOrd, TL.tilTall, TL.hor, TL.par(5), TL.neste, av(TALLSP)], [TL.tilTall, TL.hor, TL.skriv, TL.rekke, TL.neste, av(TALLSP)], [TL.skriv, TL.tilTall, TL.hor, TL.regn, TL.rekke, av(TALLSP)], [TL.skriv, TL.regn, TL.telefon, TL.neste, av(TALLSP)]]),
   rask: (r, n) => { const [x, a, b] = omf(r, n), t = r.sjanse(.5); return t ? { q: String(x), svar: `<${TO(x)}>`, feil: naerTall(x, r, a, b).map(y => `<${TO(y)}>`) } : { q: `<${TO(x)}>`, svar: String(x), feil: naerTall(x, r, a, b).map(String) }; } });
 
@@ -660,7 +660,7 @@ const FAMI = BI("es-familia", "abuelo abuela padre madre tio tia hermano prima p
 12 abuela | Es la abuela de Lucía. | Det er bestemoren til Lucía.
 12 perro | No es una persona. Se llama Churro. | Det er ikke en person. Han heter Churro.
 123 tio | Es el padre de la prima de Lucía. | Det er faren til kusinen til Lucía.
-234 abuelo | Es el padre del padre de Lucía. | Det er faren til faren til Lucía.
+234 abuelo | Es el padre de la madre de Lucía. | Det er faren til moren til Lucía.
 3 padre,madre | Son los padres de Hugo. | Det er foreldrene til Hugo.
 34 abuelo,abuela | Son los abuelos de Hugo. | Det er besteforeldrene til Hugo.
 345 prima | Es la hija del tío de Lucía. | Det er datteren til onkelen til Lucía.
