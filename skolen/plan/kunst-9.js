@@ -1,4 +1,4 @@
-/* Kunst og håndverk, 9. trinn: andre året mot kompetansemålene etter 10. trinn (KHV01-02).
+/* Kunst og håndverk, 9. trinn: andre året mot kompetansemålene etter 10. trinn (KHV01-03).
    Hvert kapittel lister ferdighetene og målene de øver på. Id-ene er faste: endres de, mister eleven fremgangen. */
 plan("kunst", 9, {
   sett: [],
