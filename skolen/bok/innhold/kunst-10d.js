@@ -69,7 +69,7 @@ BOKER["kunst-10"].mer = [...(BOKER["kunst-10"].mer || []), () => [
 
       Mye samisk kunst handler om det som ble tatt, og om det som lever. **Sápmi** (nordsamisk) er det samiske området i Norge, Sverige, Finland og Russland.`,
       kv("savio_sarvvis", 440),
-      `John Savio (1902–1938) skar tresnitt av mennesker, rein og ulv i en tid da få andre viste samisk liv innenfra. Han solgte lite mens han levde. I dag har han sitt eget museum i Kirkenes. **Se etter:** Tauet er bildets tynneste strek, og likevel den viktigste. Hva hadde skjedd om det var tykkere? Hva er hvitt i dette bildet: papiret eller blekket?`,
+      `John Savio (1902–1938) skar tresnitt av mennesker, rein og ulv i en tid da få andre viste samisk liv innenfra. Han solgte lite mens han levde. I dag har han sitt eget museum i Kirkenes. **Se etter:** Tauet til mannen foran er bare en tynn strek, og likevel den viktigste i bildet. Hva hadde skjedd om det var tykkere? Hva er hvitt i dette bildet: papiret eller blekket?`,
       `### En hel generasjon på én gang
       I 1978 flyttet åtte unge kunstnere sammen i bygda Máze (nordsamisk; norsk: Masi). De kalte seg **Mázejoavku**, Masi-gruppen. De ville at samisk kunst skulle være samtidskunst på egne vilkår, ikke et tillegg til norsk kunst.
 

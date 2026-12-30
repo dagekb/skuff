@@ -41,7 +41,7 @@ BOKER["kunst-10"].mer = [...(BOKER["kunst-10"].mer || []), () => [
       { f: kasse(), t: "Gang når du går ut i verden, del når du går inn på arket" },
       { tab: [["Målestokk", "1 cm på arket er", "Brukes til"], ["1 : 1", "1 cm", "skjøter, knagger, trykk"], ["1 : 5", "5 cm", "lampe, forkle"], ["1 : 10", "10 cm", "sokkel, møbler"], ["1 : 20", "20 cm", "innredning, modell"], ["1 : 50", "50 cm", "rom og små bygg"], ["1 : 100", "1 m", "hele lokalet"]], t: "Hvilken målestokk?" },
       `### Regn før du kutter`,
-      { tab: [["Du skal finne", "Regn slik", "Eksempel"], ["like mellomrom", "(vegg − alle bildene) : antall mellomrom", "(360 − 200) : 4 = 40 cm"], ["høyden på kroken", "150 + halve høyden − snora", "150 + 20 − 6 = 164 cm"], ["lengden på en rampe", "terskel · 12, helst · 15", "12 · 15 = 180 cm"], ["våt leire", "ferdig mål : (1 − krymping)", "15 : 0,9 ≈ 16,7 cm"], ["stoff med sømrom", "ferdig mål + sømrom på begge sider", "25 + 1 + 1 = 27 cm"], ["hull i en rekke", "(lengden − begge endene) : mellomrom", "(210 − 30) : 4 = 45 mm"], ["lister av ett bord", "delene + ett sagspor per kutt", "4 · 500 + 4 · 2 = 2008 mm"], ["sider i et hefte", "ark · 4", "6 · 4 = 24 sider"]], t: "Regnestykkene i boka, samlet" },
+      { tab: [["Du skal finne", "Regn slik", "Eksempel"], ["like mellomrom", "(vegg − alle bildene) : antall mellomrom", "(360 − 200) : 4 = 40 cm"], ["høyden på kroken", "150 + halve høyden − snora", "150 + 20 − 6 = 164 cm"], ["lengden på en rampe", "terskel · 12, helst · 15", "12 · 15 = 180 cm"], ["våt leire", "ferdig mål : (1 − krymping)", "15 : 0,9 ≈ 16,7 cm"], ["stoff med sømrom", "ferdig mål + sømrom på begge sider", "25 + 1 + 1 = 27 cm"], ["hull i en rekke", "(lengden − begge endene) : mellomrom", "(210 − 30) : 4 = 45 mm"], ["lister av ett bord", "delene + ett sagspor per kutt", "4 · 500 + 4 · 3 = 2012 mm"], ["sider i et hefte", "ark · 4", "6 · 4 = 24 sider"]], t: "Regnestykkene i boka, samlet" },
       `### Når tegningen ikke stemmer
       - Se på den i et speil, eller ta et bilde og snu det. Skjevheter du har vent deg til, kommer fram.
       - Hold blyanten loddrett. Hva ligger rett under hva?
@@ -120,7 +120,7 @@ BOKER["kunst-10"].mer = [...(BOKER["kunst-10"].mer || []), () => [
       `Papir har **fiberretning**, akkurat som tre. Bøy arket forsiktig begge veier: Det gir minst motstand når bretten går *langs* fibrene. Bretter du på tvers, sprekker tykt papir. Lag et riss med falsebein først.
 
       ### Knuter
-      **Båtsmannsknop** binder sammen to like tau, og er lett å løse. **Dobbelt halvstikk** fester en snor rundt en stang, og er tegnet i neste del. En **løkke som ikke glir** (pålestikk) brukes når noe skal henge trygt i en krok. Heng aldri noe over folk med bare en knute. Bruk godkjente beslag, og la en voksen kontrollere.
+      **Båtsmannsknop** binder sammen to like tau, og er lett å løse. Den kan gli opp, så den skal aldri bære noe. **Dobbelt halvstikk** fester en snor rundt en stang, og er tegnet i neste del. En **løkke som ikke glir** (pålestikk) brukes når noe skal henge trygt i en krok. Heng aldri noe over folk med bare en knute. Bruk godkjente beslag, og la en voksen kontrollere.
 
       ### Vaske, spare og reparere
       Børst bort flekken først, og vask så mildt du kan. Slitte steder forsterkes *før* det blir hull, med en lapp på vranga. Restestoff over 10 cm er verdt å spare, sortert etter fiber og ikke bare etter farge. Skriv fiberen på en teipbit. Ull og bomull oppfører seg helt ulikt i den samme vasken.`
@@ -217,7 +217,7 @@ BOKER["kunst-10"].mer = [...(BOKER["kunst-10"].mer || []), () => [
 
       Fordel de ti minuttene slik: tre minutter uten å skrive, tre minutter med blyant der du bare tegner opp hvor de største formene ligger, to minutter til spørsmålene under, og to minutter til å se på nytt. Det siste er det viktigste. Da oppdager du det du gikk forbi. Er dere to, sitter den ene med ryggen til og tegner etter det den andre forteller.`,
       `### Hun som kommer opp trappa`,
-      kv("pesta", 330),
+      kv("pesta", 260),
       `**Se:** Vi står øverst og ser ned. Hvor går linjene i panelet? Følg dem, og se hvor de slipper deg.
 
       **Undersøk:** Theodor Kittelsen brukte **fugleperspektiv**, som ofte gjør folk små. Her virker det motsatt. Hva er det med retningen hennes som gjør det? Hvor mye av bildet er nesten svart?
@@ -269,7 +269,7 @@ BOKER["kunst-10"].mer = [...(BOKER["kunst-10"].mer || []), () => [
       Dekk til den øverste tredelen av Kiellands bilde. Hva ligner det på da? Hvilket av bildene ville du helst vært alene i, og hvilket tegn i bildet er grunnen?`,
       `### Vinter som minne, vinter som vær`,
       par("dahl_vinter", "thaulow_vinter"),
-      `J.C. Dahl malte vinteren ved Sognefjorden i Dresden, etter en reise året før. Bautasteinen står alene mot fjellet, og ingen mennesker er å se. Frits Thaulow malte Simoa mer enn femti år senere, og han arbeidet mye ute. Her er det røyk, hus og en som ror.
+      `J.C. Dahl malte vinteren ved Sognefjorden i Dresden, etter en reise året før. Bautasteinen står alene mot fjellet, og ingen mennesker er å se. Frits Thaulow malte Simoa mer enn femti år senere, og han arbeidet mye ute. Her er det gjerde, hus og en som ror.
 
       Dahl *bygger* et landskap for å si noe om fortid og størrelse. Thaulow undersøker hvordan snø og vann ser ut akkurat den dagen. Finn tre farger i Thaulows snø som ikke er hvite. Hva ville skjedd med Dahls bilde om du satte inn roeren?`,
       `### Strøk som ligger, strøk som løper`,
@@ -288,7 +288,7 @@ BOKER["kunst-10"].mer = [...(BOKER["kunst-10"].mer || []), () => [
 
       Skriften i mihraben er både tekst og mønster. Finn den. Hvilket av de to prinsippene passer til en inngang, og hvilket passer til en lang korridor?`,
       `### Vevd, og tenkt som vevd`,
-      par("enhjorning", "tre_prinsesser", 460),
+      par("enhjorning", "tre_prinsesser", 390),
       `Enhjørningen er et ekte vevd teppe, nesten fire meter høyt, laget rundt 1500. *Tre prinsesser* er malt med vannfarge rundt 1892 av Gerhard Munthe. Han lot seg inspirere av gamle norske billedtepper, og flere av bildene hans ble vevd etterpå.
 
       Begge fyller flaten til kanten, og ingen av dem har skygger på bakken. Hvor mange lag av dybde finner du? Se på prinsessenes konturer. Det er en strek en vever kan følge. Hva må forenkles i *ditt* bilde hvis det skal bli tekstil?`,

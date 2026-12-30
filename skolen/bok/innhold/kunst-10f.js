@@ -111,18 +111,18 @@ BOKER["kunst-10"].mer = [...(BOKER["kunst-10"].mer || []), () => [
       En **portefølje** er laget for andre. Velg arbeider som viser ulike sider av deg, og sett det sterkeste først og sist. Vis helhet, detalj og prosess. Fotografer i dagslys fra siden, med rolig bakgrunn, kameraet i vater og noe som viser størrelsen. Oppgi hva andre har bidratt med, hvilke kilder du har brukt, og om KI er med noe sted.`,
       { f: oppslag(), t: "Ett oppslag: helheten, tre bilder fra veien og to valg", stor: true },
       { eks: "Nour skriver om sokkelen sin: «Jeg malte den hvit fordi det ble best.» Hvordan blir det en begrunnelse?", los: ["Hva ble den sammenlignet med? Hun hadde prøvd hvit, grå og ubehandlet.", "Hva så hun? På den grå forsvant kanten på leirskåla. På den ubehandlede konkurrerte årene i finéren.", "Hvem prøvde hun det på? Fire av fem pekte på skåla først når sokkelen var hvit.", "Ferdig: «Jeg malte sokkelen hvit, fordi fire av fem så skåla før de så sokkelen. På grå forsvant kanten (prøve 2, side 14).»"] },
-      arbeid(21, "en bok med japansk stikkbinding", { tid: "to økter", trenger: "12 blader i A5 (6 ark A4 delt i to) gir 24 sider, to omslag i kraftig papir, 90 cm lin- eller bomullstråd, voks, stump nål, syl eller tynt bor, to klemmer, linjal og en malerkost til å presse med.", bytt: "Uten syl: en tykk nål med korkhåndtak. Uten lintråd: tynn hyssing.", trygt: "Lag hullene mot en korkplate eller en bit avkapp, med klemmer på, aldri mot hånda." }),
+      arbeid(21, "en bok med japansk stikkbinding", { tid: "to økter", trenger: "12 blader i A5 (6 ark A4 delt i to) gir 24 sider, to omslag i kraftig papir, 90 cm lin- eller bomullstråd, voks, stump nål, syl eller tynt bor, to klemmer, linjal og noen tunge bøker til å presse med.", bytt: "Uten syl: en tykk nål med korkhåndtak. Uten lintråd: tynn hyssing.", trygt: "Lag hullene mot en korkplate eller en bit avkapp, med klemmer på, aldri mot hånda." }),
       { f: stikk(), t: "Sett fra permen: slik ligger tråden når boka er ferdig", stor: true },
       `1. Skjær eller riv arkene til 148 × 210 mm. Legg omslagene på begge sider, og bank bunken mot bordet til ryggen er jevn.
       2. Sett på klemmer. Tegn en linje 10 mm fra ryggen, og merk hullene 15, 60, 105, 150 og 195 mm fra enden. Kontroller: 15 + 4 · 45 + 15 = 210.
-      3. Lag fem hull rett ned gjennom hele bunken.
+      3. Lag fem hull rett ned gjennom hele bunken. Dra tråden over voksen et par ganger, så floker den seg mindre.
       4. Begynn på *baksiden* av hull 3, og stikk opp. La 10 cm tråd henge igjen. Gå rundt ryggen, og opp gjennom hull 3 én gang til.
       5. Gå til hull 2, ned. Rundt ryggen, ned igjen.
       6. Gå til hull 1, opp. Rundt ryggen, opp. Rundt *enden*, opp.
       7. Tilbake på oversiden til hull 2, ned. På undersiden til hull 3, opp. Nå er den ene halvdelen ferdig.
-      8. Gjør det samme den andre veien: hull 4 ned, rundt ryggen, ned. Hull 5 opp, rundt ryggen, opp, rundt enden, opp. Tilbake til 4, ned. Knyt sammen med tråden som venter ved hull 3.`,
+      8. Gjør det samme den andre veien: hull 4 ned, rundt ryggen, ned. Hull 5 opp, rundt ryggen, opp, rundt enden, opp. Tilbake til 4, ned. Knyt sammen med tråden som venter ved hull 3. Legg boka i press til neste dag.`,
       sjekk("Boka", "tråden ligger stramt og sammenhengende på begge sider, og boka tåler å bli åpnet hundre ganger.", "Er det et hull i mønsteret, har du hoppet over veien tilbake. Løser det seg opp, var tråden for slapp: Stram etter hvert hull. Boka kan ikke ligge helt flat, så hold 25 mm fri ved ryggen når du skriver.", "Finn et mønster til med ekstra hull mellom de fem. Eller lag omslaget av den første prøven din fra monotypiene."),
-      tegn(10, "tegn det samme igjen", "Bla tilbake til skissebok 1, der du tegnet hånda di uten å se på arket. Tegn den samme hånda i samme stilling, med de samme fem minuttene. Gjør så én til, der du ser på både hånda og arket. Legg de tre ved siden av hverandre, og skriv dato på dem. Du skal ikke gi karakter. Skriv to ting du *ser* nå som du ikke så i september."),
+      tegn(10, "tegn det samme igjen", "Bla tilbake til skissebok 1, der du tegnet uten å se på arket. Finn fram den samme tingen, og legg den slik den lå da. Tegn den på samme måte i tre minutter. Gjør så én til, der du ser på både tingen og arket. Legg tegningene ved siden av hverandre, og skriv dato på dem. Du skal ikke gi karakter. Skriv to ting du *ser* nå som du ikke så i september."),
       `### Protokollen
       Gunvor husket navnet på konsulenten: **Edle Ness**. Med det navnet finner arkivaren i kommunen en eske på ti minutter. Den har stått der siden 1958, under «Boligsaker, diverse».`,
       { f: protokoll(), t: "Første side av protokollen, mars 1957", stor: true },
@@ -141,7 +141,7 @@ BOKER["kunst-10"].mer = [...(BOKER["kunst-10"].mer || []), () => [
     { navn: "Vis fram arbeidet", ferd: ["kh10-presentere"], km: "KM13551", antall: [2, 2, 2, 1, 1], inn: [
       `**Hvordan** noe vises, forandrer hva det er. En kopp på kjøkkenbenken er til å drikke av. Den samme koppen alene på en hvit sokkel er noe å se på.
 
-      Midten av et bilde henger ofte omtrent **150 cm** over gulvet. Da ser mange voksne nesten rett fram, og den som sitter eller er liten, slipper å bøye hodet så mye. La det være luft rundt hvert arbeid. Lyset skal treffe verket og ikke blende.`,
+      Midten av et bilde henger ofte 145–155 cm over gulvet. Vi bruker **150 cm**. Da ser mange voksne nesten rett fram, og den som sitter eller er liten, slipper å bøye hodet så mye. La det være luft rundt hvert arbeid. Lyset skal treffe verket og ikke blende.`,
       { f: heng(), t: "Ulike størrelser, samme midtlinje", stor: true },
       { f: krok(), t: "Hvor høyt skal kroken sitte? Bildet er 40 cm høyt, og den stramme snora når opp til 6 cm under overkanten." },
       `### Naboer snakker sammen
@@ -215,7 +215,7 @@ BOKER["kunst-10"].mer = [...(BOKER["kunst-10"].mer || []), () => [
       En **anmeldelse** er en vurdering skrevet for folk som ikke har sett det. Oliwia skriver om kjøkkenet i elevavisa. Les den med blyant: Hvor beskriver hun, hvor bruker hun et kriterium, og hvor er hun uenig med rommet?`,
       { regel: `**Prøverommet, Storgata 17**
 
-      Du går inn i et kjøkken der ingenting virker, og likevel er det det mest gjennomprøvde rommet i byen. Skapene er malt i en grønnfarge som gjør at man senker skuldrene. Vasken er av papp.
+      Du går inn i et kjøkken der ingenting virker, og likevel er det det mest gjennomprøvde rommet i byen. Skapene er malt i en grønnfarge som gjør at man senker skuldrene. Komfyren er en kasse av tre.
 
       Som *funksjon* er det imponerende. På 240 cm går to personer forbi hverandre uten å si unnskyld. Som *holdbarhet* var det aldri ment å vare, og det har stått i sytti år.
 
@@ -261,7 +261,7 @@ BOKER["kunst-10"].mer = [...(BOKER["kunst-10"].mer || []), () => [
 
       ### Saken
       En ungdomsskole skal rive den gamle gymsalen fra 1961. Klassen din får én måned og 4000 kroner til å lage noe som tar vare på den, men ikke bygningen. Dere finner: en stabel ribbevegger i furu, 14 meter linoleum med fargede streker, en eske med tretti hoppetau, en bildebok der bare guttelagene har navn, og en vaktmester som har arbeidet der i 31 år og sier at han «ikke har noe å fortelle».`,
-      { f: F.designsteg({ navn: true }), t: "Sirkelen fra første kapittel virker her også" }
+      { f: F.designsteg({ navn: true }), t: "Designprosessen er en runde, og slutten på ett arbeid er begynnelsen på det neste" }
     ], oppg: [
       { grad: 1, sp: "Hvilken karakterordning gjelder i kunst og håndverk etter 10. trinn: eksamen, standpunkt eller begge?", svar: "Én standpunktkarakter. Det er ikke eksamen i faget." },
       { grad: 2, sp: "Dere vil lage 24 små bokomslag på 16 × 22 cm av linoleumen, som ligger i en bane på 14 m × 2 m. Hvor mange får dere plass til på én meter av banen når den lange siden går på tvers?", svar: "På tvers: 200 : 22 = 9 hele. Langs: 100 : 16 = 6 hele. 9 · 6 = 54 omslag på én meter. Dere trenger altså under en halv meter til 24: 24 : 9 ≈ 3 rader, og 3 · 16 = 48 cm." },

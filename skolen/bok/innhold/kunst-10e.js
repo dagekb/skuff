@@ -92,14 +92,14 @@ BOKER["kunst-10"].mer = [...(BOKER["kunst-10"].mer || []), () => [
       Tilfeldighet hjelper deg forbi vanene dine. Kast terning om fargen, dryss salt på våt maling, eller la et program velge vinkelen. Bestem reglene *før* du begynner, og velg blant resultatene *etterpå*. Da er det fortsatt ditt.
 
       **Begrensninger** virker på samme måte: bare to farger, bare rette streker, bare ti minutter. Anna Atkins laget blå avtrykk av alger uten kamera. Da ble formen alt.`,
-      kv("improvisasjon", 380),
+      kv("improvisasjon", 310),
       `Vasilij Kandinskij sammenlignet maleri med musikk. **Se etter:** To kanoner og noen skjeve hus er nesten borte i fargene. Hvor lenge kan du se før du begynner å lete etter ting? Han kunne tatt bort det siste gjenkjennelige. Hvorfor tror du han lot det stå?
 
       ### Ta vare på funnene
       Skriv bak på hver prøve: hva du brukte, hvor mye, og hva som skjedde. «Fin» hjelper ikke om en måned. «Saltet sugde fargen, stjerner på 1 cm, vått papir» gjør det.`,
       { eks: "Oliwia vil ha en grå flate som ser ut som slitt betong i trykket sitt. Hvordan planlegger hun forsøket?", los: ["Spørsmålet: Hva gir mest struktur, papiret, mengden farge eller det hun tørker av med?", "Fast: samme svarte farge, samme plate, samme trykk med skje.", "Runde 1, bare redskapet: klut, avispapir, svamp, børste. Svampen gir flekker på 2–5 mm.", "Runde 2, bare mengden, med svamp: lite, middels, mye. Lite gir hull, mye gir flyt.", "Funnet: svamp og lite farge. Sju prøver holdt. Å prøve alle blandingene, 4 · 3 = 12, hadde tatt nesten dobbelt så lang tid."] },
       arbeid(17, "tjuefire prøver", { tid: "tre økter", trenger: "en glatt plate av plast eller glass med teipede kanter (ca. 20 × 20 cm), vannbasert trykkfarge i svart og én farge, valse, tolv ark i A4 delt i to, bomullspinner, papp, klut og en treskje.", bytt: "Uten trykkfarge: tykk vannmaling med noen dråper flytende såpe. Uten valse: en flat svamp.", trygt: "Legg avispapir under, ha forkle på, og vask platen med lunkent vann. Glass skal ha teip rundt hele kanten." }),
-      steg("monotypi", { min: 210 }),
+      steg("monotypi", { min: 160 }),
       `1. Velg en enkel ting du kan tegne på tjue sekunder: en stol, en kopp, en sko.
       2. Tegn et rutenett i skisseboka med fire rader og seks kolonner. Hver rad får *ett* spørsmål, for eksempel trykk, redskap, mengde farge og hvor mye du tørker bort.
       3. Trykk de seks første. Skriv nummer og hva du gjorde bak på arket *mens fargen er våt*.
@@ -112,20 +112,21 @@ BOKER["kunst-10"].mer = [...(BOKER["kunst-10"].mer || []), () => [
       `### «Endre én ting»
       Jakub har nummerert rutene sine fra 1 til 24 og skriver «hva endret» øverst i hver rad. Så stopper han. Han legger bildet av skapdøra ved siden av.
 
-      Tolv personer. Tre bredder, med benken på samme høyde. Så fire benkhøyder, med bredden på samme sted. Skritt. Dunk. Én valgt høyde.
+      Tolv personer. Tre bredder, med benken på samme høyde. Så fire benkehøyder, med bredden på samme sted. Skritt. Dunk. Én valgt høyde.
 
       «De gjorde *dette*», sier han. «De endret én ting om gangen.»
 
-      Ingen sier noe på en stund. Så reiser Nour seg og går inn i bakrommet og stiller seg ved den liksomme vasken.
+      Ingen sier noe på en stund. Så reiser Nour seg og går inn i bakrommet og stiller seg ved liksomvasken.
 
       Det er ikke en utstilling, og det er ikke en kulisse. Noen bygde et kjøkken for å **prøve** det, i full størrelse, før de bygde det ordentlig nittiseks ganger.`,
-      { tenk: "Hvor mange forsøk blir det til sammen, når alle tolv prøvde tre bredder og fire høyder? Hvor mange måtte de hatt hvis alle skulle prøvd alle blandinger av bredde og høyde?", svar: "12 · 3 + 12 · 4 = 36 + 48 = 84 forsøk. Alle blandinger hadde vært 12 · 3 · 4 = 144. Ved å endre én ting om gangen sparte de 60 forsøk. Prisen er at de ikke fant ut om den beste høyden hadde vært en annen i et smalere rom." }
+      { tenk: "Hvor mange forsøk blir det til sammen, når alle tolv prøvde tre bredder og fire høyder? Hvor mange måtte de hatt hvis alle skulle prøvd alle blandinger av bredde og høyde?", svar: "12 · 3 + 12 · 4 = 36 + 48 = 84 forsøk. Alle blandinger hadde vært 12 · 3 · 4 = 144. Ved å endre én ting om gangen sparte de 60 forsøk. Prisen er at de ikke fant ut om den beste høyden hadde vært en annen i et smalere rom." },
+      { visste: "Rommet i Storgata 17 er funnet på, men måten å tenke på er ekte. På 1940- og 50-tallet bygde det amerikanske landbruksdepartementet hele kjøkken i et laboratorium i Beltsville. De laget mat og vasket opp i dem, og prøvde ulike benkehøyder, før tegningene ble delt ut. Sverige fikk Hemmens forskningsinstitut i 1944, og Norge hadde Statens forsøksvirksomhet i husstell på Stabekk." }
     ], oppg: [
       { grad: 1, sp: "Hva er endret, og hva er fast? «Seks trykk av samme blad på seks ulike papirer.»", svar: "Papiret er endret. Bladet, fargen og måten å trykke på skal være fast." },
       { grad: 2, sp: "Du vil prøve fire papirer og tre farger. a) Hvor mange prøver blir det hvis alle blandes? b) Hvor mange hvis du først velger papir og så farge?", svar: "a) 4 · 3 = 12 b) 4 + 3 = 7" },
       { grad: 3, sp: "Skriv et spørsmål og en plan med fem prøver for dette: «Jeg vil at vannmalingen skal se ut som tåke.»", svar: "For eksempel: Hva gjør mengden vann med kanten? Samme papir, farge og pensel hele tida. Fem strøk på papir som er tørt, så vidt fuktig, fuktig, vått og blankt av vann. Skriv hvor langt fargen flyter i mm." },
       { grad: 4, sp: "Jakub sier at et program som velger tilfeldig, er kunstneren. Oliwia sier at det er den som skrev reglene. Hva mener du? Bruk ordene regel, tilfeldighet og valg.", svar: "Et godt svar kan si at tilfeldigheten bestemmer det enkelte resultatet, men at noen har laget reglene for hva som kan skje, og at noen velger hvilke bilder som vises. Uten valgene er det bare mange bilder. Andre kan mene at æren bør deles, særlig når resultatet er noe ingen kunne tenkt ut." },
-      { grad: 5, sp: "Hva er styrken og svakheten ved å endre én ting om gangen? Bruk både stolene og kjøkkenet, og foreslå ett forsøk nummer 85.", svar: "Styrken er at du vet hva som ga virkningen. Svakheten er at to ting kan virke sammen, og at du aldri ser det: En tynn strek kan være svak på en stor stol og sterk på en liten. I kjøkkenet kunne den beste høyden vært en annen når veggen sto på 210. Forsøk 85 kan være den vanligste høyden, 85 cm, i den smaleste bredden, eller en person på 185 cm, eller to personer samtidig." }
+      { grad: 5, sp: "Hva er styrken og svakheten ved å endre én ting om gangen? Bruk både stolene og kjøkkenet, og foreslå ett forsøk nummer 85.", svar: "Styrken er at du vet hva som ga virkningen. Svakheten er at to ting kan virke sammen, og at du aldri ser det: En tynn strek kan være svak på en stor stol og sterk på en liten. I kjøkkenet kunne den beste høyden vært en annen når veggen sto på 210. Forsøk 85 kan være den laveste benken i den smaleste bredden, eller en person på 185 cm, eller to personer samtidig." }
     ] },
 
     { navn: "Et rom å gå inn i", ferd: ["kh10-opplevelse"], km: "KM13549", antall: [2, 1, 2, 2, 1], inn: [
