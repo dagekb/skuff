@@ -1,4 +1,4 @@
-/* Kunst og håndverk, 6. trinn. Målene er felles for 5.–7. trinn (KHV01-02). Trinnet bygger videre på 5. trinn med ettpunktsperspektiv, portrett, abstrakt kunst,
+/* Kunst og håndverk, 6. trinn. Målene er felles for 5.–7. trinn (KHV01-03). Trinnet bygger videre på 5. trinn med ettpunktsperspektiv, portrett, abstrakt kunst,
    metall og tekstilfarge, bruer, infografikk, reklame og skrift, duodji, og animasjon og kunst som reagerer. 7. trinn går videre med bildeanalyse, topunktsperspektiv og KI-bilder. */
 plan("kunst", 6, {
   sett: [], mot: "kunst-7", kort: "Tegne rom og ansikter, abstrakt kunst, skrift og reklame, metall og batikk, bruer, duodji, animasjon og sensorer.",
