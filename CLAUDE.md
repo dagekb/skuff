@@ -1000,10 +1000,16 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   og portretter der det er usikkert hvem det er (merkes i teksten, aldri 📷).
   Bare portretter av døde, og bilder av gårder og bygder, fra åpne arkiv (Nasjonalbiblioteket, UiB Spesialsamlingene, Riksantikvaren,
   Norsk Folkemuseum o.l.) som er falt i det fri eller har åpen lisens (ikke NC eller ND), alltid med kreditering. Ingen bilder
-  fra dødsannonser, minnesider eller sosiale medier. Mange gårder har samme navn: kontroller kommune, sokn eller gårdsnummer
+  fra dødsannonser, minnesider eller sosiale medier. Fra slekta (Oscars samling, 30. desember 2026): bare gamle bilder der alle som er navngitt er døde eller bildet er svært gammelt, bilder familien har tatt selv,
+  og utsnitt fra kirkebøkene. Flyfoto og bilder merket Fylkesarkivet eller NRK er ikke fri til bruk, og bilder med levende personer legges ikke ut uten at de har sagt ja. Mange gårder har samme navn: kontroller kommune, sokn eller gårdsnummer
   (Kartverkets stedsnavn) før et bilde knyttes til en person, og skriv i teksten når folk er ukjente eller bildet bare viser bygda.
-- Innholdet bygger på eierens fars slektsbøker (farssiden, 15 generasjoner), folketellinger, kirkebøker, dødsregistre og
-  aviser. Bøkene og andre personopplysninger skal aldri inn i repoet, heller ikke skriptene som leser dem.
+- Innholdet bygger på eierens fars slektsbøker (2005 og 2021–22) og slektsfiler (GEDCOM, 30. desember 2026: 1241 personer i treet), folketellinger, kirkebøker, dødsregistre og
+  aviser. Bøkene, slektsfilene og andre personopplysninger skal aldri inn i repoet, heller ikke skriptene som leser dem.
+- Hver person har ett kort, også når noen er ane på flere måter. `D.par2` er de som har foreldrene et annet sted i treet: kortet får «↔», og personboksen lenker
+  til foreldrene. Bare to personer med barn i to ekteskap står to steder, og det står i teksten. I bøkene stopper linjen ned til den andre forelderen, med henvisning til den andre boka.
+- Navn på slekta skal bare stå inne i `ENC`, aldri i den åpne delen av `index.html` (heller ikke i faste tekster).
+- `D.sb` er listen «Søskenbarn og tremenninger» under Om treet. Om levende: bare navn, slektskap og fødselsår, og ingen som er født etter 2008. Adresser, fullstendige fødselsdatoer og e-post fra slektsfilene skal aldri med.
+- Lenker og opplysninger i slektsfilene som er prøvd mot kildene og funnet feil, skal ikke legges inn igjen. Det gjelder også når en ny utgave av filene kommer.
 - Alle personopplysningene ligger kryptert i `ENC` (AES-GCM med en tilfeldig datanøkkel). Datanøkkelen ligger kryptert én gang per
   kode i `ENC.k` (nøkkel fra koden med PBKDF2-SHA256, 310 000 runder): hovedkoden (samme som pinkode-muren) og en familiekode (`f: 1`)
   som eieren deler med familien (15. desember 2026). Familiekoden åpner bare slektstreet og bøkene, ikke resten av skuff.no, og da
