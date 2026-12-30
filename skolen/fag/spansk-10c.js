@@ -34,12 +34,13 @@ const hor = (s, tekst) => ({ lyd: `<${s}>`, lydtekst: tekst || `<${s}>` });     
 
 /* ---------- Setninger som kan sies på flere måter ----------
    (Yo) = kan være med eller ikke, [a/b] = begge er riktige, « = » mellom to hele setninger. Tidsuttrykk kan stå først eller sist. */
-const utvid = s => { const m = /\(([^()]*)\)|\[([^\[\]]*)\]/.exec(s); if (!m) return [s.replace(/\s+/g, " ").replace(/ ([.,?!])/g, "$1").trim().replace(/^([¿¡]*)(\p{L})/u, (m, a, b) => a + b.toUpperCase())]; return (m[2] !== undefined ? m[2].split("/") : ["", m[1]]).flatMap(x => utvid(s.slice(0, m.index) + x + s.slice(m.index + m[0].length))); };
+const utvid = s => { const m = /\(([^()]*)\)|\[([^\[\]]*)\]/.exec(s); if (!m) return [s.replace(/\s+/g, " ").replace(/ ([.,?!])/g, "$1").replace(/([¿¡]) /g, "$1").trim().replace(/^([¿¡]*)(\p{L})/u, (m, a, b) => a + b.toUpperCase())]; return (m[2] !== undefined ? m[2].split("/") : ["", m[1]]).flatMap(x => utvid(s.slice(0, m.index) + x + s.slice(m.index + m[0].length))); };
 const DAG = "lunes|martes|miércoles|jueves|viernes|sábado|domingo", TIDSL = `(?:ayer|anoche|anteayer|hoy(?! en)|mañana|esta (?:mañana|tarde|noche|semana)|este (?:año|mes|fin de semana|verano)|el (?:año|mes|fin de semana|verano|invierno|${DAG})(?: pasado| próximo)?|(?:la semana|el mes|el año) que viene|la semana pasada|los (?:${DAG}|sábados|domingos|fines de semana)|en (?:verano|invierno|20\\d\\d|19\\d\\d)|de (?:pequeñ[oa]|niñ[oa])|(?<!desde )hace [a-záéíóú]+ (?:años?|días?|mes(?:es)?|semanas?|horas?)|todos los (?:días|veranos|años|sábados|domingos)|normalmente|a veces|por la (?:mañana|tarde|noche)|después(?! de)|luego)`;
 const T1 = new RegExp(`^(${TIDSL}),? (.+)$`, "i"), T2 = new RegExp(`^(.+?),? (${TIDSL})$`, "i"), ordrens = s => s.replace(/[¿?¡!.,;:«»"]/g, "").replace(/\s+/g, " ").trim();
-const flytt = s => { if (/[¿?]| (pero|cuando|porque|aunque|si|que|y|mientras) /i.test(s)) return [s]; const t = ordrens(s), a = T1.exec(t), b = T2.exec(t); return [s, ...(a ? [snu(a[2], a[1])] : []), ...(b ? [snu(b[2], b[1])] : [])]; };
+const flytt = s => { if (/[¿?]| (pero|cuando|porque|aunque|si|que|y|mientras) /i.test(s)) return [s]; const t = ordrens(s), a = T1.exec(t), b = / (a|con|de|en|hasta|para|por)$/i.test((T2.exec(t) || ["", ""])[1]) ? null : T2.exec(t); return [s, ...(a ? [snu(a[2], a[1])] : []), ...(b ? [snu(b[2], b[1])] : [])]; };
 const snu = (a, b) => { const l = EGNE.test(b.split(" ")[0]) ? b : b[0].toLowerCase() + b.slice(1); return a[0].toUpperCase() + a.slice(1) + " " + l; };
-const alle = s => [...new Set(del(s, " = ").flatMap(utvid).flatMap(flytt))];
+const kjonn = s => /[ai]dos\b/i.test(s) || !/\b(nosotros|vosotros|ellos)\b/i.test(s) ? [s] : [s, s.replace(/\b([NnVv]osotr|[Ee]ll)os\b/g, "$1as")];   // jenter sier nosotras
+const alle = s => [...new Set(del(s, " = ").flatMap(utvid).flatMap(kjonn).flatMap(flytt))];
 const EGNE = /^(Lucía|Mateo|Camila|Thiago|Jonas|Amina|Hugo|Andrés|Carmen|Churro|Taco|Ana|Pablo|Marta|Diego|Elena|Sara|Juan|María|Daniel|Laura|Sevilla|Madrid|Barcelona|Oslo|Bogotá|Bergen|México|España|Noruega|Colombia|Argentina|Perú|Chile|Cuba|Granada|Valencia|Buenos|Picasso|Goya|Gaudí|Frida|Colón|Europa|América|Internet|Navidad)$/;
 const brikker = s => ordrens(s).split(" ").map((w, i) => i || EGNE.test(w) ? w : w[0].toLowerCase() + w.slice(1));
 // Bygg av brikker: uten stor bokstav og tegn, så alle riktige rekkefølger godtas
@@ -64,7 +65,7 @@ const B = {   // lager oppgaver av en setningsbank l
 /* ---------- Oversett ----------  «norsk | spansk (med valgfrie ord) = annen måte | ekstra brikke / brikke || forklaring» */
 const obank = tekst => L(tekst).map(x => { const [a, h = ""] = del(x, "||"), [nb, es, mer = ""] = del(a); if (!es) throw new Error("Oversett: " + x); return { nb, es: alle(es), mer: mer ? mer.split("/").map(y => y.trim()) : [], h }; });
 const OV = (l, tid) => { const los = x => [{ t: `<${x.es[0]}>` }, ...(x.h ? [{ t: x.h }] : [])]; return {
-  bygg: (r, n) => { const x = r.av(vindu(l.filter(x => x.es[0].split(" ").length < 12), n)); return BY(`${sp("bygg", n)} «${x.nb}»`, x.es, x.mer.slice(0, n > 3 ? 3 : 1), los(x), { hint: hj("bygg", n, x.mer.length ? "Det er brikker som ikke skal være med." : `Setningen begynner med <${brikker(x.es[0])[0]}>.`) }); },
+  bygg: (r, n) => { const x = r.av(vindu(l.filter(x => x.es[0].split(" ").length < 12), n)); return BY(`${sp("bygg", n)}${tid ? ` Bruk ${tid}.` : ""} «${x.nb}»`, x.es, x.mer.slice(0, n > 3 ? 3 : 1), los(x), { hint: hj("bygg", n, x.mer.length ? "Det er brikker som ikke skal være med." : `Setningen begynner med <${brikker(x.es[0])[0]}>.`) }); },
   skriv: (r, n) => { const x = r.av(vindu(l, n)); return TE(`${sp("over", n)}${tid ? ` Bruk ${tid}.` : ""} «${x.nb}»`, x.es, los(x), { ...ES, hint: hj("over", n, `Setningen kan begynne med <${brikker(x.es[0]).slice(0, 2).join(" ")}>.`) }); }
 }; };
 /* ---------- Samtaler ----------
@@ -116,7 +117,7 @@ const ordhjelp = h => h ? `<p lang="nb" style="font-size:15px;line-height:1.5;ma
 // Grad 1 får de letteste spørsmålene til en tekst, grad 5 de vanskeligste
 const velgSp = (r, q, n, k = 4) => { const b = Math.min(q.length, k + 1), s = Math.round((n - 1) / 4 * (q.length - b)), i = r.trekk(Array.from({ length: b }, (_, j) => s + j), Math.min(k, b)); return q.filter((_, j) => i.includes(j)); };
 const medArk = l => (r, n) => { const x = r.av(l), q = lesSp(velgSp(r, x.q, n, 1)[0], true); return { ...q, fig: `<div style="width:100%;max-width:640px">${ordhjelp(x.hjelp) || ""}${F.ark(x.x.split(/\n\s*\n/).map(p => p.split("\n").map(z => z ? `{es:${z}}` : "").join("\n")).join("\n\n"), { tittel: `{es:${x.tittel}}` })}</div>` }; };
-const leseopp = (l, ekstra, vb = 5) => (n, r) => { if (ekstra && r.sjanse(.25)) return r.av([].concat(ekstra))(r, n); const k = Math.round((n - 1) / 4 * (l.length - vb)), x = r.av(l.slice(k, k + vb)); return { passasje: { tittel: x.tittel, tekst: x.x, fig: (x.tab.length ? F.tabell(x.tab.map((q, i) => q.map(y => `{es:${i ? y : `**${y}**`}}`))) : "") + (ordhjelp(x.hjelp) || "") || undefined, ...ES }, deler: velgSp(r, x.q, n).map(q => lesSp(q, true)) }; };
+const leseopp = (l, ekstra, vb = 5) => (n, r) => { if (ekstra && r.sjanse(.25)) return r.av([].concat(ekstra))(r, n); const k = Math.round((n - 1) / 4 * (l.length - vb)), x = r.av(l.slice(k, k + vb)); return { passasje: { tittel: x.tittel, tekst: x.x, fig: (x.tab.length ? `<style>.sptab *{hyphens:none!important;-webkit-hyphens:none!important;overflow-wrap:normal!important}</style><div class="sptab">${F.tabell(x.tab.map((q, i) => q.map(y => `{es:${i ? y : `**${y}**`}}`)))}</div>` : "") + (ordhjelp(x.hjelp) || "") || undefined, ...ES }, deler: velgSp(r, x.q, n).map(q => lesSp(q, true)) }; };
 const lesing = (o, l, ekstra, vb) => ferd({ lang: true, ...o, oppgave: leseopp(l, ekstra, vb) });
 /* ---------- Lytting ----------  «det som sies | spørsmål | riktig | feil | feil || forklaring» */
 const lytt = tekst => { const l = L(tekst).map(x => { const [a, h] = del(x, "||"), [s, q, svar, ...feil] = del(a); if (!h || !feil.length) throw new Error("Lytt: " + x); return { s, q, svar, feil, h }; }); return (r, n) => { const x = r.av(vindu(l, n)), es = /^¿/.test(x.q); return V(es ? `<${x.q}>` : x.q, x.svar, x.feil, [{ t: `<${x.s}>` }, { t: x.h }], { ...(es ? ES : {}), ...hor(x.s), hint: "Les spørsmålet først, og hør så en gang til. Lytt bare etter det du trenger." }); }; };
@@ -934,7 +935,7 @@ v Hva er lurest når du skriver på spansk? | Skrive enkle setninger du kan, og 
 v Du er ferdig med en tekst. Hva ser du etter først? | Verbene: rett person og rett tid | Om den er lang nok | Om skriften er pen | Om du har brukt nok utropstegn || Så kjønn og tall (<la casa blanca>), aksenter, og til slutt <¿> og <¡>.
 F Hvilke setninger binder teksten bedre sammen? | Además, es gratis. ; Por eso no fui. ; Al día siguiente volvimos. | Es gratis. ; No fui. ; Volvimos. || <Además, por eso, al día siguiente> viser hvordan setningen henger sammen med den før.
 M Trykk på setningen med feil i verbet. | Ayer fui al cine con Ana. / La película era muy larga. / Después comemos una pizza. / Llegué a casa a las once. | 2 || Alt skjedde i går: <Después comimos una pizza.>
-M Trykk på setningen med feil kjønn eller tall. | Tengo un problema grande. / Las casas son blancos. / Es una ciudad bonita. / Mis amigos son simpáticos. | 1 || <Las casas son blancas.> Og <problema> er hankjønn, så den første er riktig.
+M Trykk på setningen med feil kjønn eller tall. | Tengo un problema grande. / Las casas son blancos. / Es una ciudad bonita. / Mis amigos son simpáticos. | 1 || <Las casas son blancas.> <Problema> er hankjønn, så <un problema grande> er riktig.
 M Trykk på setningen som mangler noe. | ¿Dónde vives? / Creo que es verdad. / Me gusta mucho. / Cuando vienes? | 3 || <¿Cuándo vienes?> trenger <¿> foran og aksent på <cuándo>.
 T Gjør til én setning med <que>: <Tengo una hermana. Vive en Chile.> | Tengo una hermana que vive en Chile. || <Que> = som.
 T Gjør til én setning med <porque>: <No salimos. Hacía frío.> | No salimos porque hacía frío. || Årsaken etter <porque>.
@@ -979,7 +980,7 @@ Tú: …
 @ Etter presentasjonen.
 Examinadora: ¿Por qué has elegido este tema?
 Tú: …
-= Porque mi abuelo escuchaba tangos y siempre me han gustado. | Porque mi profesora me dijo que tenía que elegir uno, y este era el más corto de todos. | El tema es el tango. || Svar med en grunn som handler om deg. Den andre er kanskje ærlig, men stenger samtalen.
+= Porque mi abuelo escuchaba tangos y siempre me han gustado. | Porque mi profesora me dijo que tenía que elegir uno, y este era el más corto de todos. | El tema es el tango. || Svar med en grunn som handler om deg. At temaet var kortest, er kanskje ærlig, men det stenger samtalen.
 @ Du forstår ikke spørsmålet.
 Examinador: ¿Qué papel desempeña la familia en esta celebración?
 Tú: …
@@ -1082,7 +1083,7 @@ Jeg tar bussen klokka åtte. | Cojo el autobús a las ocho. | Tomo el autobús r
 Kan jeg få regningen? | ¿Me trae la cuenta, por favor? | ¿Puedo recibir la factura matemática? | <La cuenta> er ordet på restaurant.
 Han spiller gitar. | Toca la guitarra. | Juega guitarra. | <Tocar> om instrumenter, <jugar a> om spill og idrett. | (Él) toca la guitarra.
 Jeg har det bra. | Estoy bien. | Lo tengo bueno. | <Estar> om hvordan man har det. | (Yo) estoy bien.
-Vi har kjørt oss vill. | Nos hemos perdido. | Hemos conducido nosotros salvaje. | <Perderse> = gå eller kjøre seg vill. «Vill» er ikke <salvaje> her. | Nos hemos perdido. = Nos perdimos. = Estamos perdidos.
+Vi har kjørt oss vill. | Nos hemos perdido. | Hemos conducido nosotros salvaje. | <Perderse> = gå eller kjøre seg vill. «Vill» er ikke <salvaje> her. | Nos hemos perdido. = Nos perdimos. = Estamos [perdidos/perdidas].
 Det var gøy! | ¡Fue divertido! | ¡Era diversión! | Adjektivet <divertido> passer til opplevelsen. | ¡[Fue/Ha sido/Era] (muy) divertido!
 Kroner er pengene i Norge. | La corona es la moneda de Noruega. | Las coronas son el dinero de los reyes en Noruega. | <La moneda> = valutaen. Maskiner kan misforstå ord med flere betydninger.
 Jeg liker deg. | Me caes bien. | Te gusto. | <Te gusto> betyr «du liker meg». <Me caes bien> = jeg synes du er hyggelig.
