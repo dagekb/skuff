@@ -21,11 +21,11 @@ return [
     { tab: [["Materiale", "Kommer fra", "Kan dette"], ["tre", "planter", "sterkt langs fibrene"], ["never", "planter", "slipper ikke vann gjennom"], ["lin og bomull", "planter", "blir til tråd og stoff"], ["ull", "dyr", "varmer, og kan toves"], ["skinn", "dyr", "seigt og sterkt"], ["horn", "dyr", "hardt, kan skjæres og pusses"], ["leire", "grunnen", "mykt før brenning, hardt etterpå"], ["metall", "grunnen", "kan bøyes, hamres og smeltes"]] },
     "### Vaskemerker\nMerket inni klærne sier hvordan de skal vaskes, så de varer lenge.",
     { rad: [{ f: vm("vask40"), t: "Vask på høyst 40 grader" }, { f: vm("handvask"), t: "Vask for hånd" }, { f: vm("ikketrommel"), t: "Ikke i tørketrommel" }, { f: vm("strykmiddels"), t: "Stryk middels varmt" }] },
-    { regel: "- **Si fra** til en voksen med en gang.\n- **Kutt:** Trykk en ren klut mot såret.\n- **Brent deg:** Skyll med lunkent, rennende vann i 20 minutter.\n- **Noe i øyet:** Ikke gni.", navn: "Hvis noe skjer" }
+    { regel: "- **Si fra** til en voksen med en gang.\n- **Kutt:** Trykk en ren klut mot såret.\n- **Brent deg:** Skyll med lunkent, rennende vann i 20 minutter.\n- **Noe i øyet:** Ikke gni. Skyll med lunkent vann.", navn: "Hvis noe skjer" }
   ], oppg: [
     O(1, "Hvilket verktøy trenger du?\na) Du skal dra ut en skjev spiker.\nb) To treklosser skal holdes sammen mens limet tørker.\nc) Du skal klippe til en pose.", "", "a) knipetang b) tvinge c) stoffsaks"),
     O(2, "Se på vaskemerket i noe du har på deg. Tegn tegnene, og skriv hva de betyr.", tegnark(240, ""), "For eksempel: en balje med 40 betyr at plagget kan vaskes på høyst 40 grader. Et tegn med kryss over betyr at du ikke skal gjøre det."),
-    O(3, "Du skal lage et skilt som skal stå ute hele vinteren. Hva lager du det av, og hvordan fester du delene?", "", "For eksempel: Tre, for det er sterkt og tåler regn hvis det får tørke. Jeg skrur delene sammen, så de kan byttes hvis noe ryker."),
+    O(3, "Du skal lage et skilt som skal stå ute hele vinteren. Hva lager du det av, og hvordan fester du delene?", "", "For eksempel: Tre, for det er sterkt. Jeg maler det, så det tåler regn. Jeg skrur delene sammen, så de kan byttes hvis noe ryker."),
     O(4, "Hvorfor står det på lista at stoffsaksa *bare* er til stoff?", "", "Papir gjør saksa sløv. En sløv saks tygger stoffet i stedet for å klippe det."),
     O(5, "Lag din egen verktøyliste til et arbeid du har lyst til å lage. Tegn verktøyene, og skriv hva du må få opplæring i først.", tegnark(330, "Dette trenger jeg"), "For eksempel til et fuglebrett: sag, hammer, spiker, lim, tommestokk og vernebriller. Jeg må lære å sage først.")
   ] },
