@@ -26,7 +26,7 @@ function papirSp(o) {
     [/,? og trykk på (det|den|dem)\b(?! \w)/g, ""], [/\bTrykk på kartet\b(?=\.|$)/g, "Finn stedet på kartet"],
     [/ Trykk på det\.(?=\s|$)/g, " Sett ring rundt det."], [/\bTrykk på det som skjer/g, "Finn det som skjer"], [/(?<!legge |legger |legg )\b[Tt]rykk på(?![a-zæøå])/g, m => m[0] === "T" ? "Finn" : "finn"], [/\bTap (on )?/g, "Find "], [/\btap (on )?/g, "find "], [/\bPress\b/g, "Find"],
     [/\bi riktig kurv\b/g, "i riktig gruppe"], [/\briktig kurv\b/g, "riktig gruppe"], [/\bdra (dem|ordene|kortene|bitene|tingene) (til|i)\b/gi, "skriv dem i"], [/\bDra /g, "Flytt "],
-    [/\bStill klokka\b/gi, m => m[0] === "S" ? "Tegn viserne på klokka" : "tegn viserne på klokka"], [/\b([Bb])ygg (den|det)\b/g, (m, x, y) => (x === "B" ? "Skriv " : "skriv ") + y], [/\b([Bb])ygg /g, (m, x) => (x === "B" ? "Lag" : "lag") + " "], [/\bav brikkene\b/g, "av bitene"], [/\bmed brikkene\b/g, "med bitene"],
+    [/\bStill klokka\b/gi, m => m[0] === "S" ? "Tegn viserne på klokka" : "tegn viserne på klokka"], [/\b([Bb])ygg (den|det)\b/g, (m, x, y) => (x === "B" ? "Skriv " : "skriv ") + y], [/\bBygg (?!sås\b|er\b|og\b|som\b)/g, "Lag "], [/\bav brikkene\b/g, "av bitene"], [/\bmed brikkene\b/g, "med bitene"],
     [/\bbrikkene\b/g, "bitene"], [/ Du trenger kanskje ikke alle\./g, " Kanskje blir noe til overs."], [/\bpå skjermen\b(?=\?| skriver)/g, "på skjermen"]
   ];
   for (const [a, c] of b) s = s.replace(a, c);

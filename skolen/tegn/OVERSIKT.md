@@ -241,7 +241,8 @@ F.livslop({ ting: "tskjorte", avfall: true, spor: "reparer" })   tskjorte, krakk
 Steg: ravare lage frakt bruk reparer gjenvinn. avfall: false tar bort søpla.  
 For flaska heter reparer «Ombruk»  
 F.reparasjon("sokk", "begge", { navn })   "for", "etter" eller "begge": jakke krus knapp sokk fjol. F.REPARASJON.sokk = { navn, hvordan }  
-F.oppsirkulert("jeans", { vis: "begge", navn })   vis: "fra", "til" eller "begge". F.OPPSIRKULERT.jeans = { fra, til }: blikkboks jeans pall  
+navn: false tar bort navnet og «Før»/«Etter», og da røper heller ikke alt hva det er  
+F.oppsirkulert("jeans", { vis: "begge", navn })   vis: "fra", "til" eller "begge". navn: false som over. F.OPPSIRKULERT.jeans = { fra, til }: blikkboks jeans pall  
 glass melkekartong tskjorte stige sykkelslange skuff sokk dekk  
 F.vaskemerke("vask30", { b: 90, navn })   F.VASKEMERKE.vask30 er forklaringen: vask30 vask40 vask60 skansom30 handvask ikkevask blek  
 ikkeblek trommellav trommel ikketrommel heng ligg strykkald strykmiddels strykvarm ikkestryk rens ikkerens  
@@ -260,7 +261,7 @@ fagverk         form (uten, med, kryss), kraft 0–10: firkanten blir skeiv, tre
 bru             type (bjelke bue fagverk henge), last 0–6 biler. Rødt er trykk, blått er strekk. Forenklet  
 taarn           fot 2–12 cm, vekt (nede midt oppe), vind 0–20 m/s: står det?  
 papirprofil     form (flat kant bue brettet ror), last 0–30 klosser på 10 g. Tallene er eksempler, ikke målinger  
-utstillingsrom  hoyde 80–230 cm (midten av bildet), avstand 50–400 cm, hvem (voksen barn rullestol)  
+utstillingsrom  hoyde 80–230 cm (midten av bildet), avstand 50–400 cm, hvem (voksen barn rullestol). Avlesningen sier «i øyehøyde» innenfor 10 cm, så bruk maal: { hoyde: [øyehøyde − 10, øyehøyde + 10] }  
 lagvis          lag .1–.4 mm, overheng 0–90°, stotte (uten, med)
 - `snitt_gamme` Inne i en torvgamme: torv (torv), never (never), bjelker (buede bjelker), tverr (tverrbjelke), rokhull (røykhull), ild (ildsted (árran)), skinn (skinn og kvister), stein (steiner), raft (raftestenger)
 - `snitt_lavvo` Inne i en lavvo: stenger (stenger), duk (duken), rokhull (røykhull), ild (ildsted (árran)), kjele (kjele), skinn (reinskinn på ris), boassu (boaššu), luft (trekk)
@@ -1016,7 +1017,7 @@ grotesk: Work Sans · antikva: Libre Baskerville · blokk: Arvo · hand: Patrick
 - modell `kameravinkel` Høyden på kameraet. Stilles: hoy = Høyde på kameraet 0.1–4 m. Tall: hoyde
 - modell `kamera` Prøv innstillingene på et kamera. Stilles: bl = Blender 0/2/4/6, ti = Lukkertid (sekund) 1/3/5/7, iso = ISO 1/3/5. Tall: blender, tid, iso, lys
 - modell `mellomtegning` Mellomtegninger mellom to hovedtegninger. Stilles: motiv = Motiv ball/figur, n = Mellomtegninger 0–9, fart = Fordeling jevn/myk/opp/ned, ps = Bilder i sekundet 2–24. Tall: antall, tid. Kan spilles av
-- funksjoner: `F.fargesirkel`, `F.FARGENAVN`, `F.farge`, `F.blanding`, `F.fargetrapp`, `F.PALETT`, `F.palett`, `F.fargemotiv`, `F.STREK`, `F.strekslag`, `F.SKRAVERING`, `F.skravering`, `F.STRUKTUR`, `F.struktur`, `F.GRUNNFORM`, `F.grunnform`, `F.BYGDAV`, `F.bygdav`, `F.kroppsform`, `F.perspektiv`, `F.topunkt`, `F.ANSIKTSUTTRYKK`, `F.ansiktsuttrykk`, `F.ansiktmaal`, `F.ALDER`, `F.kroppmaal`, `F.scene`, `F.overlapping`, `F.utsnitt`, `F.UTSNITT`, `F.kameravinkel`, `F.foto`, `F.KOMPOSISJON`, `F.komposisjon`, `F.TEGNESTEG`, `F.tegnesteg`, `F.MOTIV`, `F.MONSTERREGEL`, `F.monster`, `F.motiv`, `F.RUTEFARGER`, `F.monsterrute`, `F.kodebilde`, `F.SKRIFT`, `F.skrift`, `F.PLAKATSLAG`, `F.PLAKATTEMA`, `F.plakat`, `F.PIKTOGRAM`, `F.piktogram`, `F.TING`, `F.infografikk`, `F.BILDEREKKE`, `F.bilderekke`, `F.lydord`, `F.boble`, `F.SERIER`, `F.tegneserie`, `F.UTTRYKK`, `F.uttrykk`, `F.tegnefelt` (se forklaringen øverst i filen)
+- funksjoner: `F.fargesirkel`, `F.FARGENAVN`, `F.farge`, `F.blanding`, `F.fargetrapp`, `F.PALETT`, `F.palett`, `F.fargemotiv`, `F.STREK`, `F.strekslag`, `F.SKRAVERING`, `F.skravering`, `F.STRUKTUR`, `F.struktur`, `F.GRUNNFORM`, `F.grunnform`, `F.BYGDAV`, `F.bygdav`, `F.kroppsform`, `F.perspektiv`, `F.topunkt`, `F.ANSIKTSUTTRYKK`, `F.ansiktsuttrykk`, `F.ansiktmaal`, `F.ALDER`, `F.kroppmaal`, `F.scene`, `F.overlapping`, `F.utsnitt`, `F.UTSNITT`, `F.kameravinkel`, `F.foto`, `F.KOMPOSISJON`, `F.komposisjon`, `F.TEGNESTEG`, `F.tegnesteg`, `F.MOTIV`, `F.MONSTERREGEL`, `F.monster`, `F.motiv`, `F.RUTEFARGER`, `F.monsterrute`, `F.kodebilde`, `F.SKRIFT`, `F.skrift`, `F.PLAKATSLAG`, `F.PLAKATTEMA`, `F.plakat`, `F.PIKTOGRAM`, `F.piktogram`, `F.TING`, `F.infografikk`, `F.BILDEREKKE`, `F.bilderekke`, `F.lydord`, `F.boble`, `F.SERIER`, `F.tegneserie`, `F.UTTRYKK`, `F.uttrykk`, `F.stilark`, `F.tegnefelt` (se forklaringen øverst i filen)
 
 ## kunstverk
 Stjernereisen: ekte kunstverk (kunst og håndverk)  
