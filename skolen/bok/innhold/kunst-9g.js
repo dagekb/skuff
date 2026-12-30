@@ -10,6 +10,8 @@ const lomme = () => fig(620, 250, R(4, 4, 612, 214, "#e6e0d2", 4, 2) + G(76, 92,
 const ti1 = () => G(0, 0, 1, R(-62, -52, 124, 104, TRE, 6) + strek("M-54 -38q10 -8 20 0t20 0", KOBBER, 4) + strek("M-54 -26q10 -8 20 0t20 0", KOBBER, 4) + seri(6, i => C(12 + (i % 3) * 15, -38 + Math.floor(i / 3) * 14, 4, STAL, 1.4)) + R(-52, -8, 38, 48, "#c58a66", 4, 1.8) + seri(4, i => strek(`M${2 + i * 14} -4V40`, "#dfe3e6", 6)));
 const ti2 = () => G(0, 0, 1, P("M-60 0Q-58 -44 0 -44Q34 -44 66 0Q34 44 0 44Q-58 44 -60 0Z", TRE) + E(-14, 0, 20, 15, "#c39a62", 1.8) + strek("M-50 -10q20 -22 50 -22M-50 10q20 22 50 22", "#b98f55", 1.6));
 const nrti = () => fig(620, 210, G(120, 74, 1, ti1()) + G(480, 74, 1, ti2()) + pil(220, 74, 372, 74) + TX(296, 62, "prøvd", { s: 18 }) + TX(120, 158, "første utkast", { s: 19, v: 700 }) + TX(120, 182, "fem beskjeder på én gang", { s: 17, v: 500 }) + TX(480, 158, "fjerde utkast", { s: 19, v: 700 }) + TX(480, 182, "én beskjed: denne veien", { s: 17, v: 500 }), "To utkast til nummer ti. Det første er en plate full av bølger, nagler, leire og striper. Det siste er en glatt trebit som er rund i den ene enden og smal i den andre, med en grop til tommelen.");
+// Ledelinje og varselfelt sett ovenfra
+const felt = () => fig(620, 206, [["riller: følg retningen", seri(6, i => R(16, 16 + i * 21, 248, 10, "#8d949a", 5, 1.2))], ["knotter: stopp", seri(6, r => seri(11, k => C(27 + k * 22.6 + 0, 21 + r * 21, 6.4, "#8d949a", 1.2)))]].map(([t, s], i) => G(20 + i * 310, 8, 1, R(0, 0, 280, 148, "#e3e1da", 2, 2.2) + s + TX(140, 182, t, { s: 19 }))).join(""), "To felt i bakken sett ovenfra. Det ene har lange, parallelle riller. Det andre har runde knotter i rette rader.");
 const plan6 = () => { const l = [["1", "Finne", "prøve med\nlukkede øyne"], ["2", "Skisse", "tre utkast\ni papp"], ["3", "Prøve", "materiale\nog feste"], ["4", "Lage", "hovedjobben"], ["5", "Lage", "kanter først,\nfarge sist"], ["6", "Reserve", "og prosess-\nboka ferdig"]]; return fig(640, 190, l.map(([n, a, b], i) => R(4 + i * 106, 8, 100, 128, i === 5 ? "#fff" : i > 2 ? "#e9d3b5" : "#dfe6e4", 4, 2, S, i === 5 ? 'stroke-dasharray="7 5"' : "") + TX(54 + i * 106, 38, n, { s: 22, v: 800 }) + TX(54 + i * 106, 64, a, { s: 18, v: 700 }) + TX(54 + i * 106, 90, b, { s: 14, v: 500 })).join("") + mm(4, 152, 528, 152, "fem økter arbeid: 375 min", { under: 1, s: 17 }) + mm(534, 152, 634, 152, "75 min", { under: 1, s: 17 }), "Seks økter på 75 minutter: finne, skisse, prøve, lage, lage og reserve. De fem første er til sammen 375 minutter, og den siste er reserve."); };
 // Åpningen: rommet med hyller i hoftehøyde
 const rommet = () => fig(620, 290, R(0, 0, 620, 226, "#3d4a55", 0, 0) + R(0, 226, 620, 40, "#6b5b48", 0, 0) + strek("M0 226H620", S, 2) + R(470, 60, 92, 166, "#26313a", 0, 2) + TX(516, 48, "inngang", { s: 17, f: "#e9edf0" }) + R(30, 146, 400, 10, TRE, 0, 1.8) + seri(6, i => G(64 + i * 66, 118, .42, ting([1, 2, 3, 5, 8, 9][i], { uten: 1 }))) + G(118, 226, 1, KROPP(150, "#c9a27a") + strek("M8 -100L26 -84", "#c9a27a", 9)) + G(262, 226, 1, KROPP(132, "#8fa7b3") + strek("M8 -88L20 -80", "#8fa7b3", 9)) + strek("M452 156V226M448 156h8", "#fff", 1.6) + TX(446, 196, "90 cm", { s: 16, f: "#fff", a: "end" }) + strek("M516 236H24", "#e8c25a", 5, 'stroke-dasharray="3 7"') + TX(270, 286, "tau på gulvet: følg det med foten eller stokken", { s: 18 }), "Et mørkt rom sett fra siden. Seks av tingene ligger på en hylle 90 centimeter over gulvet, og to personer kjenner på dem. Et tau på gulvet leder fra inngangen langs hylla.");
@@ -25,6 +27,15 @@ V.kap5del = () => [
       «Men stokken?» spør Selina.
 
       «Stokken sier hva som ligger på bakken», sier Oddbjørg. «Den sier ikke hvor jeg *er*.»`,
+      { regel: `- **Si hei, og si hvem du er.** Hun kan ikke se at du smiler.
+      - Snakk til *henne*, ikke til den hun går sammen med.
+      - **Spør før du hjelper**, og godta et nei. Dra aldri i en arm eller en stokk.
+      - Vil hun ha følge, tar *hun* tak i armen din over albuen og går et halvt skritt bak. Si fra om trapper, og om de går opp eller ned.
+      - Si «døra er to skritt til høyre», ikke «der borte».
+      - Si fra når du går, så hun ikke står og snakker med lufta.
+      - La førerhunder være i fred. De er på jobb.
+      - Ord som «se» og «vi ses» er helt greie. Alle bruker dem.
+      - Sett ikke sykkel, sparkesykkel eller stol i gangfeltet på fortauet. Det er der stokken går.`, navn: "Når du møter en som ikke ser" },
       { gjor: `Dette har du fått vite underveis. Strek under dem du la merke til.
 
       - Rubrikken *Funksjon: ingen* var skrevet av en som ikke hadde spurt. (Innledningen)
@@ -53,7 +64,13 @@ V.kap5del = () => [
       { rad: [{ f: F.kunstverk("labille_guiard", { tittel: true, maks: 290 }), t: "Hva sier kjolen? Hva sier de to bak?" }, { f: F.kunstverk("leyster", { tittel: true, maks: 300 }), t: "Judith Leyster ser ut som om du avbrøt henne. Etter at hun døde, ble bildene tilskrevet andre til 1893." }] },
       `I 1971 spurte kunsthistorikeren Linda Nochlin hvorfor det ikke har vært noen store kvinnelige kunstnere. Svaret hennes var at spørsmålet er stilt feil. Se på hvem som fikk gå på skolene, tegne etter modell og bli med i laugene. **Representasjon** handler om hvem som blir vist, av hvem og hvordan.
 
-      I Horten rundt 1900 drev Marie Høeg og Bolette Berg et fotostudio. Privat tok de bilder der de kledde seg ut og lekte med hva en mann og en kvinne skulle være. Frida Kahlo malte over femti selvportretter. I *De to Fridaer* fra 1939 er hun to, hånd i hånd.`,
+      Rekka av kunstnere som alltid blir nevnt, kalles **kanon**. Den er ikke falt ned fra himmelen. Noen har valgt, og noen kan velge om igjen.`,
+      `### Å stille seg ut
+      I Horten rundt 1900 drev Marie Høeg og Bolette Berg et fotostudio. Privat tok de bilder der de kledde seg ut og lekte med **kjønnsrollene**, altså reglene for hvordan en mann og en kvinne skulle være. Bildene er **iscenesatt**: bygd opp og stilt ut foran kamera, som et lite teater. I 1970-årene tok Cindy Sherman bilder av seg selv som ulike kvinner fra filmer som ikke finnes. Hun er med på alle. Ingen av dem er henne.
+
+      Et **alter ego** er et annet jeg du går inn i. David Bowie var Ziggy Stardust på scenen i 1972 og la ham bort året etter. Du driver også med **selvframstilling** hver gang du velger hvilket av tolv bilder som skal deles. Det er ikke å lyve. Men det er å velge.
+
+      Frida Kahlo malte over femti selvportretter. I *De to Fridaer* fra 1939 er hun to, hånd i hånd.`,
       `### Uten ansikt
       Portrettet trenger ikke ansikt. Ragnhild Keyser malte dette i Paris rundt 1926 og kalte det *Rustning*. Er det en person?`,
       verk("keyser", "Finn det som minner om en kropp. Hva ville skjedd om sirkelen var grå?", 190),
@@ -75,6 +92,7 @@ V.kap5del = () => [
     ], oppg: [
       { grad: 1, sp: "Hva er et attributt? Gi ett eksempel fra et bilde i dette delkapitlet.", svar: "En ting som forteller hvem personen er. For eksempel paletten og penslene til Judith Leyster." },
       { grad: 2, sp: "Hvor på hodet sitter øynene når du måler fra issen til haka?", svar: "Omtrent på midten." },
+      { grad: 2, sp: "Du møter en med hvit stokk ved et fotgjengerfelt. Hva gjør du, og hva gjør du ikke?", svar: "Du sier hei, sier hvem du er, og spør om hun vil ha følge over. Sier hun ja, byr du fram armen. Du drar ikke i henne eller stokken, og du blir ikke fornærmet hvis hun sier nei. Kanskje venter hun bare på noen." },
       { grad: 3, sp: "Hvorfor tok Labille-Guiard med de to elevene i selvportrettet?", svar: "Hun viser at hun ikke bare maler, men også utdanner andre kvinner til å bli malere. Bildet blir et argument i en debatt om hvem som fikk være med på akademiet." },
       { grad: 4, sp: "Hvordan ville avisa ha skrevet om Oddbjørg med en stereotypi? Skriv overskriften. Skriv så en bedre.", svar: "For eksempel «Blind kvinne trosser mørket». Bedre: «Platearbeider merket veien selv». Den første handler om hva hun mangler. Den andre handler om hva hun har gjort." },
       { grad: 5, sp: "Nochlin mente at spørsmålet om store kvinnelige kunstnere var stilt feil. Hvilket spørsmål stilte 9C feil fra januar til mai? Skriv det riktige.", svar: "De spurte «Hvem har laget dette, og hva skal det *forestille*?» De tok for gitt at tingene var laget for å bli sett. Et bedre spørsmål er «Hvem bruker dette, og hvordan?» Da er hånda med fra starten." }
@@ -87,15 +105,18 @@ V.kap5del = () => [
       { f: fig(560, 200, R(4, 4, 552, 192, "#fff", 2, 2.2) + TX(24, 38, "Straumhamn kommune, teknisk etat", { s: 18, a: "start", v: 500 }) + strek("M20 52H540", S, 1.4) + [["Eier", "ukjent", "Oddbjørg Kvamme"], ["Søknad", "ikke søkt om", "søkt om i 2023"], ["Funksjon", "ingen", "viser vei"]].map(([a, b, c], i) => TX(24, 86 + i * 42, a, { s: 19, a: "start", v: 700 }) + TX(140, 86 + i * 42, b, { s: 18, a: "start", v: 500, f: GRA }) + strek(`M136 ${80 + i * 42}h${b.length * 9.4 + 8}`, ROD, 2.6) + TX(270, 86 + i * 42, c, { s: 18, a: "start", f: BLA })).join(""), "Skjemaet fra teknisk etat, rettet med blå penn. Eier er endret fra ukjent til Oddbjørg Kvamme, søknad til søkt om i 2023, og funksjon fra ingen til viser vei."), t: "Tingene blir hengende. Kommunen har ansvaret for klemmene.", stor: true },
       `Det mangler bare én ting. På andre siden av Garverveien er det en bussholdeplass uten merke. Oddbjørg har aldri rukket å gjøre noe med den. Hun spør om klassen har tid.`,
       `### Begynn med et spørsmål
-      «Jeg vil lage noe i tre» er et ønske. «Hvor lite tre kan holde meg oppe?» er et spørsmål. Et spørsmål forteller deg hva du skal prøve, og når du er ferdig.
+      «Jeg vil lage noe i tre» er et ønske. «Hvor lite tre kan holde meg oppe?» er et spørsmål. Et spørsmål forteller deg hva du skal prøve, og når du er ferdig. I oppgaver på skolen heter det gjerne en **problemstilling**. Kan den besvares med ja eller nei, er den for liten. Kan den ikke besvares på seks økter, er den for stor.
 
       9C sitt spørsmål er: *Hvordan kan en hånd få vite hvilken vei bussen går?*
 
       ### Fra ønske til plan
-      Regn med at noe går galt. Sett av en **femdel** til det. Skriv hva du skal være ferdig med etter hver økt, ikke bare hva du skal gjøre.`,
+      Regn med at noe går galt. Sett av en **femdel** til det. Skriv hva du skal være ferdig med etter hver økt, ikke bare hva du skal gjøre. Det er et **delmål**, og alle delmålene med dato blir en **tidsplan**. «Jobbe med hylla» er ikke et delmål. «Begge sidene er skåret og passer sammen» er.`,
       { f: plan6(), t: "Seks økter på 75 minutter", stor: true },
       { eks: "Klassen har 6 økter à 75 minutter. En femdel er reserve. Hvor mye tid har de til å arbeide?", los: ["6 · 75 = 450 minutter.", "En femdel: 450 : 5 = 90 minutter.", "450 – 90 = 360 minutter til arbeid.", "Hovedjobben må altså ha plass i 360 minutter, og da er skisser og prøver med. Reserven bruker de den siste økta (75 minutter) og 15 minutter til."] },
-      `### Prøv på den det gjelder
+      `### Runde på runde
+      Skisse, prøve, spørre, endre. Én slik runde kalles en **iterasjon**. Mange korte runder slår én lang, for da finner du feilen mens den fortsatt er av papp. Endre helst bare én ting om gangen. Endrer du tre, vet du ikke hvilken som hjalp.
+
+      ### Prøv på den det gjelder
       Første utkast er en plate med bølger for buss, nagler for tall, en leirflate for vent og striper for retning. Klassen er stolt av den. Oddbjørg holder den lenge.
 
       «Hva er dette?» sier hun.
@@ -107,18 +128,22 @@ V.kap5del = () => [
       `Det tok tre utkast til. Den fjerde er en trebit, rund bak og smal foran, med en grop til tommelen. Den peker dit bussen kjører. Det er alt.
 
       God **tilbakemelding** får du når du spør om noe bestemt. «Hva synes du?» gir deg «fin». «Hvilken vei peker den?» gir deg et svar du kan bruke.`,
+      { regel: `**Spør før du fester noe.** Stolper, rekkverk og skilt eies av noen, som regel kommunen. Er det på et hus, er det den som eier huset. Oddbjørg fikk beholde tingene sine fordi kommunen sa ja og overtok ansvaret. Rekkefølgen bør være den motsatte: ja først, klemmer etterpå.
+
+      **Lag ikke noe som ligner offisielle merker.** I gater og på stasjoner ligger det felt du kan kjenne med foten og stokken. Riller på langs betyr *følg meg*. Rader med knotter betyr *stopp, her er det fare*. De er like overalt etter en standard, og folk stoler på dem med livet. En hjemmelaget prikkeplate på feil sted kan sende noen ut foran en buss. Det du lager, skal være et tillegg, avtalt med dem som skal bruke det.`, navn: "Før noe henges opp ute" },
+      { f: felt(), t: "To felt du ikke skal kopiere, men kjenne igjen", stor: true },
       { tab: [["Loggen", "Slik", "Ikke slik"], ["Gjorde", "Pusset forsiden med 80, 120 og 240", "Jobbet med tre"], ["Oppdaget", "Tommelen gled, gropa var for grunn", "Det gikk bra"], ["Neste gang", "Gropa ned til 6 mm, prøv med hansker", "Fortsette"]] },
       `Andre har arbeidet lenge med ett spørsmål. Claude Monet malte de samme høystakkene om og om igjen gjennom en høst og en vinter. Han spurte ikke hva en høystakk er. Han spurte hva lyset gjør.`,
       `Den som laget denne rustningen, hadde et annet spørsmål: Hvordan kan noe være hardt nok til å stoppe en pil og mykt nok til å bevege seg i? Svaret ble hundrevis av små lakkerte plater som er bundet sammen med silkesnorer.`,
       { rad: [{ f: F.kunstverk("hoystakker", { tittel: true, maks: 380 }), t: "Se på skyggene. Hvilken farge har de egentlig?" }, { f: F.kunstverk("rustning", { tittel: true, maks: 260 }), t: "Hvor kan den bøye seg? Hvor kan den ikke?" }] },
       verksted(20, "En ting for hånda", { tid: "seks økter à 75 minutter", trenger: "materiale etter valg (tre, leire, tekstil, metall, resirkulert), papp eller leire til skisser, pussepapir 80, 120 og 240, det verktøyet planen din sier, bind for øynene.", bytt: "Kort tid? Lag den i papp og hyssing på to økter. Spørsmålet er det samme.", trygt: "Bind for øynene bare når du *kjenner* på ferdige prøver, sittende. Aldri ved verktøy, trapper eller i trafikken." }),
-      `1. **Finn.** Gå rundt med øynene igjen og en venn som passer på. Hva er vanskelig å finne eller forstå med hånda? En bryter, en hylle, ditt eget skap, den riktige krydderboksen.
+      `1. **Finn.** Gå til et sted du bruker hver dag. Stå stille, lukk øynene, og kjenn etter mens en venn passer på. Hva er vanskelig å finne eller forstå med hånda? En bryter, en hylle, ditt eget skap, den riktige krydderboksen.
       2. Skriv spørsmålet ditt: *Hvordan kan en hånd få vite at …?*
       3. **Skisse** tre utkast i papp eller leire. Ikke tegn dem. Øynene liker andre ting enn fingrene.
       4. La to prøve med øynene igjen. Spør bare: «Hva forteller den deg?» Ikke forklar.
       5. **Prøv** materialet. Vått, kaldt, med votter på.
       6. **Lag** den. Ta kantene først. Vent med farge til sist, og velg den med kontrast, så også svaksynte har nytte av den.
-      7. Fest den så den kan tas ned uten merker. Spør eieren av stedet.
+      7. **Spør eieren av stedet.** Først når du har fått ja, fester du den, og bare slik at den kan tas ned uten merker.
       8. Skriv i prosessboka hva du forkastet, og hvorfor.`,
       etter("en ny person forstår hva den sier med hånda alene, på under ti sekunder", "Må du forklare den, er det for mange beskjeder. Ta bort alle unntatt én", "Lag nummer to i samme «språk», slik at den som kjenner den ene, forstår den andre"),
       `«Hvor har du lært å merke av sånn?» spør Tarek mens hun kjenner over den siste utgaven.
@@ -126,6 +151,8 @@ V.kap5del = () => [
       «På Valen», sier Oddbjørg. «Vi risset i plata før vi klippet. Da kunne du finne streken med neglen når lyset var dårlig.» Hun gir ham trebiten. «Der var lyset alltid dårlig.»`
     ], oppg: [
       { grad: 1, sp: "Gjør om til et spørsmål: «Jeg vil lage noe med gamle bukser.»", svar: "For eksempel: Hvordan kan en bukse bli til noe som tåler enda ti år? Hvor mange lommer kan én veske ha?" },
+      { grad: 2, sp: "Delmål eller bare et ønske? a) Bli ferdig med det meste. b) Alle fire hjørner er limt og i vinkel. c) Jobbe videre med lampa. d) To prøver av glasuren er brent.", svar: "b) og d) er delmål, for du kan se om de er nådd. a) og c) er ønsker." },
+      { grad: 4, sp: "Naboen din vil hjelpe en venn som ikke ser, og limer hjemmelagde prikkeplater på fortauet foran huset. Hva er galt med ideen, og hva ville du foreslått?", svar: "Knotter i bakken betyr stopp eller fare, så platene gir feil beskjed. De kan også løsne og bli noe å snuble i, og fortauet eies av kommunen. Forslag: Spør vennen hva som trengs, og ta det opp med kommunen. Et merke på naboens egen port kan de avtale selv." },
       { grad: 2, sp: "Du har 5 økter à 60 minutter. Hvor mye reserve bør du ha når du setter av en femdel?", svar: "5 · 60 = 300 minutter. 300 : 5 = 60 minutter, altså én hel økt." },
       { grad: 3, sp: "Skriv om loggen: «I dag jobbet jeg med maska. Det gikk ganske bra.» Ta med gjorde, oppdaget og neste gang.", svar: "For eksempel: Gjorde: la tre lag papir over nesa. Oppdaget: Det sprakk der papiret lå på langs. Neste gang: små biter på kryss, og tørk mellom lagene." },
       { grad: 4, sp: "Hvorfor var det fjerde utkastet til nr. 10 bedre enn det første, selv om det sa mindre? Finn et verk i boka der det samme gjelder.", svar: "Det svarte på det ene brukeren trengte å vite, fort og uten forklaring. Det samme gjelder plakaten med ett blikkfang i 2B, og Hammershøis nesten tomme rom i kapittel 3. Et godt svar viser *hva* som er utelatt, og hvorfor det hjelper." },
@@ -148,7 +175,9 @@ V.kap5del = () => [
       { f: F.utstilling({ maal: true }), t: "En vanlig utstilling for øyne. Regn ut plasseringen før du slår i den første spikeren.", stor: true },
       { eks: "En vegg er 420 cm. Tre bilder på 60 cm skal henge med like stor avstand mellom hverandre og ut til kantene. Hvor stor blir avstanden?", los: ["Bildene: 3 · 60 = 180 cm.", "Igjen: 420 – 180 = 240 cm.", "Tre bilder gir fire mellomrom: 240 : 4 = 60 cm.", "Vil du at bildene skal høre sammen, kan du ha 30 cm mellom dem og resten på sidene: (240 – 60) : 2 = 90 cm."] },
       `### Prosessboka
-      Du får ikke karakter for hvor flink du var fra før, og heller ikke for hvor fint det ble. Vurderingen ser på hva du kan, og da må du *vise* det. Prosessboka er beviset ditt. Den skal ha med det som ikke virket.`,
+      Du får ikke karakter for hvor flink du var fra før, og heller ikke for hvor fint det ble. Vurderingen ser på hva du kan, og da må du *vise* det. Prosessboka er beviset ditt. Den skal ha med det som ikke virket.
+
+      Spør læreren om **vurderingskriteriene** før du begynner, ikke etterpå. De sier hva som blir sett etter, og hva som skal til. Mot slutten av året kan du samle det beste i en **portefølje**: et utvalg, ikke alt, der hvert arbeid har en grunn til å være med. Til hvert av dem hører en **refleksjon**. Den forteller ikke hva du gjorde, for det ser vi. Den forteller hva du tenkte, hva du lærte, og hva du ville gjort nå.`,
       { tab: [["Dette viser du", "med dette i boka"], ["at du kan teknikken", "prøver med mål, tid og materiale"], ["at du kan velge", "to løsninger og grunnen til at du tok den ene"], ["at du lærer av feil", "et foto av det som sprakk, og hva du endret"], ["at du ser sammenhenger", "et verk som hjalp deg, og på hvilken måte"], ["at du kan fagordene", "tekst ved bildene, ikke bare bilder"]] },
       `Skal du **vurdere andre**, så begynn med det du ser, og ikke med det du liker. Tre setninger holder: *Jeg legger merke til … Det får meg til å … Hva skjer om du …?* Den siste er en gave. Den som får den, kan la være å bruke den.`,
       { feil: "«Jeg liker det.» «Fint.» «Litt rotete, kanskje?»", rett: "«Jeg legger merke til at øyet mitt går til hjørnet først. Det får meg til å overse ansiktet. Hva skjer om du gjør hjørnet mørkere?»" },

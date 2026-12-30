@@ -15,9 +15,9 @@ const skjev = () => fig(620, 176, [["bildene modellen har sett", 70, 0], ["bilde
 V.kap4sam = ["Tolv bilder i sekundet holder i stop motion. Tett er sakte, langt er raskt.", "Klippet lager meningen. Hold kameraet på samme side av linja.", "Et interaktivt verk merker, bestemmer og svarer.", "Beskriv før du tolker. Kan to være uenige, er det en tolkning.", "Et utsnitt kan være sant og likevel villede.", "Sett to kjente ting sammen på feil måte, og la lyset være enig.", "En bildemodell vet hva som er vanlig, ikke hva som er sant.", "Skriv alltid når noe er laget med KI, og last aldri opp bilder av andre."];
 V.kap4del = () => [
     { navn: "Surrealisme, collage og frottage", ferd: ["kh9-blikk"], antall: [1, 1, 1, 1, 1], inn: [
-      `En kopp med skål og skje, kledd i pels. Meret Oppenheim laget den i 1936. Du vet nøyaktig hva den er, og likevel kjenner du det på tunga. Hun fant ikke opp noe nytt. Hun satte sammen to ting alle kjente fra før.`,
+      `En kopp med skål og skje, kledd i pels. Meret Oppenheim laget den i 1936. Den er **absurd**, altså uten fornuftig mening: Du vet nøyaktig hva den er, og likevel kjenner du håret på tunga. Hun fant ikke opp noe nytt. Hun satte sammen to ting alle kjente fra før.`,
       `### Når fornuften tar pause
-      **Surrealismen** begynte i Paris i 1924. Etter første verdenskrig hadde mange mistet troen på at fornuften alene gjorde verden bedre. Kunstnerne hentet ideer fra drømmer, lek og tilfeldigheter. René Magritte malte i 1929 en pipe, svært nøyaktig, og skrev under på fransk at dette *ikke* er en pipe. Han hadde rett. Den kan ikke røykes.
+      **Surrealismen** begynte i Paris i 1924. Etter første verdenskrig hadde mange mistet troen på at fornuften alene gjorde verden bedre. Kunstnerne hadde lest Sigmund Freud, som mente at mye av det vi tenker og vil, foregår i **det underbevisste**, der vi ikke selv har oversikt. De lette etter ideer der: i drømmer, lek og tilfeldigheter. René Magritte malte i 1929 en pipe, svært nøyaktig, og skrev under på fransk at dette *ikke* er en pipe. Han hadde rett. Den kan ikke røykes. Bildet er et **paradoks**: Det motsier seg selv, og det stemmer likevel.
 
       Ideen om å bygge noe av noe annet er mye eldre.`,
       verk("fire_aarstider", "Giuseppe Arcimboldo, rundt 1590. Finn vinter, vår, sommer og høst i det samme hodet.", 330),
@@ -26,14 +26,16 @@ V.kap4del = () => [
       - Bytt **størrelse**: et eple som fyller stua.
       - Flytt til **feil sted**: en seng i en åker.
       - Slå **sammen** to ting: en fugl med nøkkel til hode.
-      - **Gjenta** til det blir rart: hundre dører på en strand.`,
+      - **Gjenta** til det blir rart: hundre dører på en strand.
+
+      De virker fordi hodet ikke klarer å la være å lete etter en sammenheng. Ser du en nøkkel og en fugl, tenker du på frihet, bur, hemmeligheter eller morgen. Slike sprang kalles **assosiasjoner**. Skriv dem ned i rekkefølge, fort, uten å vurdere: *nøkkel, dør, låst, stengt, vinter, rim.* Det tredje eller fjerde ordet er som regel bedre enn det første, for det første har alle.`,
       { rad: [{ f: fig(180, 150, R(0, 0, 180, 150, "#eceae0", 3, 1.6, GRA) + strek("M10 96L90 60L170 96V146H10Z", GRA, 2) + C(90, 88, 50, "#b5503f") + strek("M90 40q2 -16 14 -22", "#6b4a2c", 5) + R(30, 118, 22, 26, "#fff", 0, 1.6), "Et eple så stort at det fyller en stue"), t: "størrelse" }, { f: fig(180, 150, R(0, 0, 180, 150, "#eceae0", 3, 1.6, GRA) + P("M50 108q-10 -42 36 -46q42 -2 48 34q4 26 -40 28q-34 0 -44 -16Z", "#58758a") + P("M134 96l30 12l-28 10Z", "#58758a") + strek("M80 124v18M98 124v18", S, 3) + C(56, 42, 16, "none", 7, "#a88a3a") + strek("M60 58L70 84", "#a88a3a", 8) + strek("M63 68l-12 5M67 78l-12 5", "#a88a3a", 6), "En fugl med en nøkkel til hode"), t: "slå sammen" }, { f: fig(180, 150, R(0, 0, 180, 150, "#d5e2e6", 3, 1.6, GRA) + R(0, 92, 180, 58, "#dfd0a8", 0, 0) + seri(9, i => { const x = 14 + (i % 5) * 36 + (i > 4 ? 14 : 0), b = i > 4 ? 26 : 16, h = i > 4 ? 60 : 36, y = i > 4 ? 78 : 62; return R(x, y, b, h, ["#b5503f", "#5f7d5b", "#d9a02e"][i % 3], 0, 1.8) + C(x + b - 5, y + h / 2, 1.8, "#fff", 0); }), "Mange dører stilt opp på en strand"), t: "gjenta" }] },
       `### Collage: biter med minne
-      I en **collage** limer du sammen biter fra ulike steder. Hannah Höch klippet i aviser og ukeblader på 1920-tallet og laget **fotomontasjer** om samfunnet hun levde i. Når en bit er kjent fra før, tar den med seg betydningen sin inn i det nye bildet.
+      I en **collage** limer du sammen biter fra ulike steder. Hannah Höch klippet i aviser og ukeblader på 1920-tallet og laget **fotomontasjer** om samfunnet hun levde i. En politiker fikk kroppen til en badegjest. Det er **satire**: å overdrive og sette sammen til folk ler, og så ser hva de ler av. Når en bit er kjent fra før, tar den med seg betydningen sin inn i det nye bildet.
 
       Thorvald Hellesen gjorde noe lignende med maling. Han delte en balalaika opp i biter og viste dem alle på én gang.`,
       verk("hellesen", "Finn strengene, lydhullet og halsen. Hvor mange steder har han sett den fra?", 330),
-      `Skal en collage lure øyet et sekund, må lyset være enig. Finn ut hvor sola står i den første biten, og velg resten etter det.`,
+      `Skal en collage lure øyet et sekund, må lyset være enig. En **illusjon** er noe som ser virkelig ut uten å være det, og den ryker på skyggene lenge før den ryker på motivet. Finn ut hvor sola står i den første biten, og velg resten etter det.`,
       { f: kollasj(), stor: true },
       `### Frottage: å tegne det du ikke ser
       Max Ernst la papir på gamle gulvbord og gned over med blyant. I strukturen så han skoger og dyr han ikke hadde tenkt på. Teknikken heter **frottage** etter det franske ordet for å gni.`,
@@ -59,6 +61,7 @@ V.kap4del = () => [
       etter("en som ser det, først ser et vanlig bilde og så stopper opp", "Ser det ut som rot, er det for mange ting: Behold tre. Ser det ut som klistremerker, mangler det skygge under", "Tegn av hele collagen med blyant i én strektykkelse. Da forsvinner limkantene, og verden blir hel")
     ], oppg: [
       { grad: 1, sp: "Hvilket grep er brukt? a) en stol av kaktus b) en badering stor som en by c) et skilt midt i havet", svar: "a) materiale b) størrelse c) feil sted" },
+      { grad: 2, sp: "Begynn med ordet *stol*, og skriv seks assosiasjoner på tretti sekunder. Slå sammen det første og det siste til én ting.", svar: "For eksempel: stol, sitte, vente, lege, sprøyte, veps, vinger. En stol med vinger er mer overraskende enn en stol med pute, fordi veien dit var lengre." },
       { grad: 2, sp: "Hvordan lager du en frottage av en mynt?", svar: "Legg tynt papir over, hold det helt i ro, og gni med siden av en myk blyant." },
       { grad: 3, sp: "Velg to ting i rommet du er i, og slå dem sammen til én. Tegn den, og gi den et navn.", svar: "Et godt svar har to ting som begge er lette å kjenne igjen, og en ny ting som virker nesten brukbar. For eksempel en vannkoker med snøre som en hund." },
       { grad: 4, sp: "Magritte skrev at pipa ikke er en pipe. Forklar hva han mente, og bruk det på et bilde du har sett på nett denne uka.", svar: "Et bilde av en ting er ikke tingen. Et bilde av en fest er ikke festen: Noen har valgt øyeblikket, utsnittet og hvem som er med. Et godt svar sier hva som mangler i bildet." },
@@ -109,17 +112,23 @@ V.kap4del = () => [
       `### Hva den gjør, og hva den ikke vet
       Slike programmer har sett svært mange bilder med tekst til. De har funnet **mønstre**: hvilke former og farger som pleier å høre sammen med hvilke ord. Tallet sier hvor godt bildet ligner på det de har sett før. Det sier ikke hvor sannsynlig det er at svaret er *riktig*.
 
+      Alle bildene og tekstene modellen har lært av, kalles **treningsdata**. Det som ikke er med der, finnes ikke for den. Ingen har merket et bilde med «det her er nummer 8 i Straumhamn», så det svaret er ikke blant dem den kan gi.
+
       **Generativ KI** snur det rundt. Du skriver «katt i romdrakt», og modellen regner ut et bilde som ligner på det som pleier å høre til de ordene. Den vet ikke hva en katt er. Den har aldri blitt klort.`,
       verk("ruysch", "Rachel Ruysch satte sammen blomster som ikke blomstrer samtidig. Forskjellen er at hun visste det.", 300),
       `### Skjevhet
       Modellen gjentar det den har sett mest av. Er nesten alle bildene merket «sjef» av menn i dress, blir de nye det også. Det heter **skjevhet**, og det er vanskelig å oppdage i ett bilde. Du må telle.`,
       { f: skjev(), t: "En modell som har sett 70 like av 100, kan gi deg enda flere like. Tallene er et eksempel.", stor: true },
       { eks: "En klasse ber om 40 bilder av «en sykepleier» og får 36 kvinner. I Norge er omtrent 9 av 10 sykepleiere kvinner. De ber om 40 bilder av «en ingeniør» og får 39 menn. Er begge like skjeve?", los: ["Sykepleier: 36 : 40 = 90 %. Det er omtrent slik det er i Norge.", "Ingeniør: 39 : 40 = 97,5 %. Finn tallet for ingeniører hos Statistisk sentralbyrå, og sammenlign.", "Skjevhet er avstanden mellom bildene og virkeligheten, ikke bare at det ene er vanligst.", "Neste spørsmål er et annet: Skal bilder vise hvordan det *er*, eller hvordan det *kan* være?"] },
+      `### Hvem har laget det den har lært av?
+      Bildene i treningsdataene er laget av noen: fotografer, tegnere, folk på ferie. Mange av dem ble aldri spurt. Å la et program gå gjennom store mengder verk for å finne mønstre kalles **tekst- og datautvinning**. Stortinget vedtok i desember 2026 nye regler om det, som ennå ikke gjaldt da denne boka ble skrevet. De åpner for det når bildene er lovlig tilgjengelige, men kunstneren skal kunne si nei på forhånd.
+
+      En *stil* er ikke vernet. Et bilde som ligner for mye på ett bestemt verk, kan likevel være ulovlig, enten det er laget av deg eller av en maskin. Vær ryddig: Skriv ikke navnet på en nålevende kunstner i ledeteksten. Beskriv heller det du er ute etter, med fagordene.`,
       `### Ledeteksten er et håndverk
       Teksten du skriver, heter **ledetekst**. Vage ord gir det vanligste. Skriv som til en illustratør: motiv, sted, utsnitt, lys, teknikk, farger. Da er det ordene fra denne boka som gir deg styringen.`,
       { tab: [["Vagt", "Med fagord"], ["en fin hund", "gammel hund, sett ovenfra, kullstift, mye tomrom"], ["et kult hus", "smalt trehus i tåke, akvarell, froskeperspektiv"], ["noe trist", "tom stol, sidelys fra venstre, to toner"]] },
       `### Ekte eller ikke
-      En **deepfake** får det til å se ut som en ekte person gjør eller sier noe. Rare fingre og tekst som ikke gir mening, kan røpe et KI-bilde. Men **mangel på feil beviser ingenting**. Sjekk heller kilden:
+      En **deepfake** får det til å se ut som en ekte person gjør eller sier noe. Rare fingre og tekst som ikke gir mening, kan røpe et KI-bilde. Men **mangel på feil beviser ingenting**. Et ekte foto kan også være **manipulert**, altså endret for å villede, uten at noen maskin har funnet på det. Sjekk heller kilden:
 
       1. Hvem la det ut først?
       2. Har andre du stoler på, det samme?
@@ -127,8 +136,8 @@ V.kap4del = () => [
       4. Hvem tjener på at du tror det?
 
       Per desember 2026 har Norge ingen egen KI-lov i kraft. Vanlige lover gjelder likevel, om personvern, opphavsrett og krenkelser. Hvem som eventuelt eier et bilde som er laget av en maskin alene, er ikke helt avklart.`,
-      { regel: `- Skriv alltid at bildet er laget med KI, og hva du ba om.
-      - Last aldri opp bilder av andre. Lag aldri bilder av folk du kjenner uten at de har sagt ja.
+      { regel: `- **Åpenhet:** Skriv alltid at bildet er laget med KI, og hva du ba om.
+      - Last aldri opp bilder av andre. Lag aldri bilder av folk du kjenner uten **samtykke**. Det betyr at de vet hva bildet skal brukes til, og at de sier ja uten å bli presset. De kan ombestemme seg.
       - Bruk det aldri til å lure eller såre noen.
 
       Har noen laget et falskt eller krenkende bilde av deg, er det **aldri din skyld**. Ikke slett det før du har vist det til en voksen du stoler på. Alarmtelefonen for barn og unge, 116 111, er åpen hele døgnet.`, navn: "Det dette koster andre" },
@@ -158,6 +167,8 @@ V.kap4del = () => [
       Svarene står i 4A (1 og 2), 4B (3), 4C (4), 4D (5) og 4F (6).`, navn: "Test deg selv uten å bla" }
     ], oppg: [
       { grad: 1, sp: "Hva er en ledetekst?", svar: "Teksten du skriver for å få en bildemodell til å lage et bilde." },
+      { grad: 1, sp: "Hva er treningsdata?", svar: "Bildene og tekstene en modell har lært mønstre av." },
+      { grad: 2, sp: "En i klassen lager et morsomt KI-bilde av en venn og sier: «Hun lo jo.» Er det samtykke? Hva mangler?", svar: "Nei. Hun så det etter at det var laget. Samtykke er å bli spurt først, vite hvor bildet skal deles, og kunne si nei uten å bli ledd av." },
       { grad: 2, sp: "Skriv om «en kul bil» til en ledetekst med minst fire fagord.", svar: "For eksempel: rusten varebil, froskeperspektiv, sidelys, tresnitt i to farger, mye tomrom over." },
       { grad: 3, sp: "Du ser et bilde av en kjent idrettsutøver som sier noe sjokkerende. Hendene ser helt riktige ut. Hva gjør du før du deler det?", svar: "Riktige hender beviser ingenting. Sjekk hvem som la det ut først, om seriøse medier har det samme, og gjør et omvendt bildesøk. Er du fortsatt i tvil, lar du være å dele." },
       { grad: 4, sp: "Finn på en undersøkelse som kan vise om en bildemodell er skjev når den lager bilder av «et hjem». Hva teller dere, hvor mange bilder trenger dere, og hva sammenligner dere med?", svar: "For eksempel: Lag 40 bilder med samme ledetekst. Tell enebolig eller blokk, størrelse, land det ligner på og hvem som er med. Sammenlign med tall fra Statistisk sentralbyrå eller fra klassen. Et godt svar har noe å telle og noe å sammenligne med." },

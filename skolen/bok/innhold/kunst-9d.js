@@ -14,6 +14,9 @@ const annonse = () => fig(640, 380, klipp('<rect width="270" height="370" rx="8"
   + [[34, "1", "Hva mangler du? Teksten lager uroen selv."], [112, "2", "Varen lyser. Alt rundt er mørkt."], [262, "3", "Ni av ti hvem? Les det som er minst."], [330, "4", "Hastverk. Du skal ikke rekke å tenke."]].map(([y, n, t], i) => C(300, y, 15, ROD, 0) + TX(300, y + 6, n, { s: 18, f: "#fff", v: 700 }) + TX(326, y - 4, t.split(/(?<=[.?]) /).join("\n"), { s: 18, a: "start", v: 500 })).join(""), "En oppdiktet annonse for en drikk som heter Klar. Den lover at du er nesten der, at ni av ti merker forskjell, og at tilbudet gjelder bare denne uka. I liten skrift står det at ti ble spurt. Fire virkemidler er merket med tall.");
 const personlig = () => fig(620, 178, [["merker", "bevegelse, lyd,\ntrykk, lys", STAL], ["bestemmer", "regler:\nhvis … så …", "#efe0b8"], ["svarer", "lys, lyd, bilde,\nbevegelse", "#d9e3d5"]].map(([a, b, f], i) => R(6 + i * 212, 10, 180, 126, f, 10) + TX(96 + i * 212, 46, a, { s: 22, v: 700 }) + TX(96 + i * 212, 80, b, { s: 17, v: 500 }) + (i < 2 ? pil(190 + i * 212, 73, 214 + i * 212, 73) : "")).join("") + strek("M530 142V164H96V146", GRA, 2.4, 'stroke-dasharray="7 5"') + pil(96, 156, 96, 140, GRA), "Tre bokser etter hverandre: noe som merker, noe som bestemmer, og noe som svarer. En stiplet pil går fra svaret tilbake til den som merker.");
 
+// Tallene fra en lyssensor med grenseverdi
+const grense = () => { const v = [620, 610, 628, 600, 615, 420, 180, 140, 150, 145, 390, 605, 618, 610, 330, 460, 612, 622], X = i => 74 + i * 31, Y = t => 176 - t * .25; return fig(640, 236, strek("M60 10V176H620", S, 2.4) + [[5.35, 10.0], [13.62, 14.45]].map(([a, b]) => R(X(a), 10, X(b) - X(a), 166, "#f1dc9a", 0, 0)).join("") + strek(`M60 ${Y(380)}H620`, ROD, 2.6, 'stroke-dasharray="9 6"') + strek("M" + v.map((t, i) => `${X(i)} ${rd(Y(t))}`).join("L"), BLA, 4) + TX(52, Y(380) + 6, "380", { s: 17, a: "end", f: ROD, v: 700 }) + TX(52, Y(620) + 6, "620", { s: 17, a: "end" }) + TX(52, 182, "0", { s: 17, a: "end" }) + TX(X(7.7), 200, "lampa på", { s: 18, v: 700 }) + TX(X(14.05), 200, "på", { s: 18, v: 700 }) + TX(340, 228, "tid", { s: 18 }), "Linjediagram over tallene fra en lyssensor. Linja ligger rundt 620, faller til 140 en stund, går opp igjen og har så en kort dump. En stiplet grense står på 380, og lampa er på når linja er under."); };
+
 BOKER["kunst-9"].mer.push(() => [
 { navn: "Bilder som virker", laer: ["å planlegge og lage en kort film med utsnitt, vinkel, klipp og lyd", "å lage kunst som svarer på det publikum gjør", "å skille det du ser fra det du tror, og avsløre virkemidler i reklame", "å bruke collage, frottage og tilfeldighet til å få ideer du ikke visste at du hadde", "å bruke og avsløre bilder laget med kunstig intelligens"],
   inn: [
@@ -37,24 +40,40 @@ BOKER["kunst-9"].mer.push(() => [
       Film er stillbilder som skifter så fort at vi ser bevegelse. Vanlig film viser **24 bilder i sekundet**. Før det fantes film, satte Eadweard Muybridge opp en rekke kameraer ved siden av hverandre og fanget steg øyet er for tregt til å se.`,
       verk("muybridge", "Gå fra rute til rute. Hvor mange hover er på bakken? Tallene langs bakken viser hvor langt hesten er kommet.", 500),
       `### Utsnittet sier hva som er viktig
+      - **Ultratotal:** Hvor i verden er vi? Folk er små prikker i landskapet.
       - **Total:** Hvor er vi? Hele kroppen er med.
-      - **Halvnær:** Hvem er det, og hva gjør de?
+      - **Halvtotal:** Hvem er her sammen? Fra knærne og opp.
+      - **Halvnær:** Hvem er det, og hva gjør de? Fra livet og opp.
       - **Nær:** Hva føler de?
       - **Ultranær:** Denne ene detaljen må du ikke gå glipp av.
 
       Begynn gjerne vidt, og gå nærmere når det betyr noe. Er alt nærbilder, er ingenting nært.`,
       { rad: [{ f: F.kameravinkel("frosk", { navn: true }), t: "Lavt kamera: stor, sterk, truende" }, { f: F.kameravinkel("normal", { navn: true }), t: "Øyehøyde: som deg" }, { f: F.kameravinkel("fugl", { navn: true }), t: "Høyt kamera: liten, alene" }] },
+      `### Når kameraet flytter seg
+      Et kamera som står stille, er et valg. Beveger det seg, må det være av en grunn.
+
+      - **Panorering:** Kameraet står på samme sted og svinger sidelengs. Bruk det når noe er langt, eller når noen skal oppdages.
+      - **Tilting:** Det samme, opp eller ned. Fra skoene og opp til ansiktet er en hel presentasjon.
+      - **Kjøring:** Hele kameraet flytter seg, ved siden av eller etter noen. Da er *du* med på turen.
+
+      Hold bildet i ro i to sekunder før og etter hver bevegelse, ellers kan det ikke klippes. Tenk også over **synsvinkelen**: Hvem ser vi dette gjennom? Viser du først et ansikt og så det personen ser på, låner publikum øynene deres.`,
       `### Klippet lager mening
       Et ansikt og så en tallerken suppe: Hun er sulten. Det samme ansiktet og så en tom stol: Hun savner noen. Det er *du* som finner på sammenhengen. Filmen ga deg bare to bilder.
 
-      Snakker to personer sammen, holder du kameraet på samme side av linja mellom dem. Går du over, ser det ut som om de plutselig har byttet plass. Det heter **180-gradersregelen**.`,
+      Snakker to personer sammen, holder du kameraet på samme side av linja mellom dem. Går du over, ser det ut som om de plutselig har byttet plass. Det heter **180-gradersregelen**.
+
+      Klipper du fram og tilbake mellom to steder, tror vi at det skjer samtidig, og at de to skal møtes. Det er **kryssklipping**, og det er sånn alle jakter er laget. Pass på **kontinuiteten**: Er koppen full i ett bilde og tom i det neste, slutter publikum å høre på det folk sier. Ta et bilde av bordet før hver pause.`,
       { f: akse180(), t: "Sett ovenfra. De grønne kameraene er trygge.", stor: true },
       `### Stop motion
-      I **stop motion** flytter du en ting litt, tar et bilde, flytter litt til. Mange bruker 12 bilder i sekundet. Avstanden mellom stillingene er farten: Tett er sakte, langt er raskt. Ting i virkeligheten starter og stopper gradvis, så legg stillingene tettere i begynnelsen og slutten av hver bevegelse.`,
+      I **stop motion** flytter du en ting litt, tar et bilde, flytter litt til. Mange bruker 12 bilder i sekundet. Avstanden mellom stillingene er farten: Tett er sakte, langt er raskt. Ting i virkeligheten starter og stopper gradvis, så legg stillingene tettere i begynnelsen og slutten av hver bevegelse.
+
+      Tegner du filmen i stedet, begynner du med **hovedtegningene**: første stilling, siste stilling og ytterpunktene. Mellomtegningene kommer etterpå. Da vet du hvor bevegelsen skal ende før du har tegnet tretti bilder på vei dit.`,
       { f: takt(), t: "Ti bilder hver. Den nederste ser ut som den veier noe.", stor: true },
       { eks: "Filmen skal vare 10 sekunder med 12 bilder i sekundet. En mutter skal rulle 30 cm på 2 sekunder. Hvor mange bilder trenger du, og hvor langt flytter du mutteren hver gang?", los: ["Hele filmen: 10 · 12 = 120 bilder.", "Rullingen: 2 · 12 = 24 bilder.", "Jevn fart: 30 cm : 24 = 1,25 cm per bilde.", "Vil du ha tyngde: 0,5 cm på de fire første og fire siste, og omtrent 1,6 cm på de seksten i midten. 8 · 0,5 + 16 · 1,6 = 29,6 cm. Nært nok."] },
       `### Hør på den
-      Lyd er halve filmen. Ta opp lydene hver for seg, tett på, og legg dem på etterpå. Jostein går runden med mobilen og banker forsiktig på alle ni med en blyant. Han hadde trodd at metall var metall. Men messingen synger, stålet klirrer, kobberet skramler, treet sier *tokk*, og leira sier nesten ingenting.
+      Lyd er halve filmen. En **effektlyd** er en lyd som er lagt på etterpå for å passe til bildet, og den er sjelden laget av det du ser. Ta opp lydene hver for seg, tett på: en skje i et glass, en jakke som brettes, knust knekkebrød for skritt i grus. 
+
+      Jostein går runden med mobilen og banker forsiktig på alle ni med en blyant. Han hadde trodd at metall var metall. Men messingen synger, stålet klirrer, kobberet skramler, treet sier *tokk*, og leira sier nesten ingenting.
 
       «Du kan høre hvilken det er med øynene igjen», sier han. De andre lukker øynene, og han prøver dem. Åsne får ni av ni.`,
       skisse(6, "fem poser på tretti sekunder", `Én står, resten tegner. Tretti sekunder på hver stilling, fem stillinger, så bytter dere.
@@ -73,6 +92,7 @@ BOKER["kunst-9"].mer.push(() => [
     ], oppg: [
       { grad: 1, sp: "Hvor mange bilder trenger du til 5 sekunder stop motion med 12 bilder i sekundet?", svar: "5 · 12 = 60." },
       { grad: 2, sp: "Du vil vise at en dørnøkkel er viktig. Hvilket utsnitt bruker du, og hva viser du rett før?", svar: "Ultranær av nøkkelen. Rett før kan det være en total eller halvnær, så vi vet hvor vi er og hvem som ser den." },
+      { grad: 2, sp: "Panorering, tilting eller kjøring? a) Kameraet følger ved siden av en som sykler. b) Kameraet svinger fra døra til vinduet. c) Kameraet vippes opp langs et tårn.", svar: "a) kjøring b) panorering c) tilting" },
       { grad: 3, sp: "En kloss skal gli 20 cm på 1 sekund i jevn fart. Hvor langt flytter du den mellom hvert bilde?", svar: "20 : 12 ≈ 1,7 cm." },
       { grad: 4, sp: "Klassen sa nei til et skjult kamera. Skriv ett argument for kameraet og to imot. Hvilket veier tyngst for deg?", svar: "For: De kunne fått svar raskt, og ingen ville blitt skadet av det. Imot: Mange som ikke har noe med saken å gjøre, blir filmet uten å vite det. Den som lager tingene, kan ha en grunn til å ville være i fred. Begrunnelsen din teller mer enn hvilket du velger." },
       { grad: 5, sp: "Lag et storyboard med tre ruter der det samme bildet av en stol er med to ganger, men betyr to ulike ting. Forklar hva klippet gjør.", svar: "For eksempel: stolen, så en som reiser seg og går ut, så stolen igjen. Første gang er den en ting i et rom. Andre gang er den tom. Bildet er likt. Det er rekkefølgen som gir det mening." }
@@ -100,18 +120,25 @@ BOKER["kunst-9"].mer.push(() => [
       verk("shoowa", "Følg et felt fra kant til kant. Hvor bestemte den som broderte, seg for noe nytt?", 360),
       `**Tilfeldighet** er et tredje verktøy. Du bestemmer reglene, og en terning fyller ut. Kjør ti ganger, og velg den beste. Det valget er også kunst.
 
+      Når kunstneren lager reglene og lar dem lage bildet, kalles det **generativ kunst**. Vera Molnár var tidlig ute. Fra 1968 lot hun en datamaskin tegne rader med firkanter og bruke litt uorden på dem. For lite ble kjedelig, for mye ble rot. Hun lette etter stedet midt imellom, og det finnes det ingen formel for.
+
       ### Hvis … så …
-      Et **vilkår** er en regel som venter: *Hvis* noen går forbi, *så* slås lampa på. Et kort med sensor kan merke lys, lyd, trykk eller bevegelse. Lys kan også sys inn i stoff med **ledende tråd**. Pluss skal til pluss, og trådene må aldri berøre hverandre.`,
+      Et **vilkår** er en regel som venter: *Hvis* noen går forbi, *så* slås lampa på. Et lite kort med en **mikrokontroller**, en liten datamaskin som bare gjør én jobb, kan merke lys, lyd, trykk eller bevegelse gjennom en **sensor**.
+
+      Sensoren svarer ikke «mørkt» eller «lyst». Den svarer med et tall. Tallet lagrer du i en **variabel**, en boks med navn der innholdet kan skiftes ut. Så må du bestemme en **grenseverdi**: Hvor lavt skal tallet være før vi kaller det mørkt?`,
+      { eks: "En lampe skal slå seg på når noen skygger for sensoren. Uten skygge viser den 620, med en hånd over viser den 140. Hvilken grenseverdi velger du, og hvordan blir regelen?", los: ["Midt imellom: (620 + 140) : 2 = 380.", "Regelen: Hvis *lys* er mindre enn 380, så slå på lampa. Ellers slå den av.", "Prøv når det er overskyet også. Viser sensoren 400 uten noen hånd, er du farlig nær grensen.", "Mål på nytt i rommet der verket skal stå. Tallene fra klasserommet gjelder bare i klasserommet."] },
+      { f: grense(), t: "Under streken er lampa på. Den korte dumpen er en som gikk forbi.", stor: true },
+      `Det som lyser på slike kort, er oftest en **lysdiode** (LED). Den bruker lite strøm og blir nesten ikke varm, men strømmen går bare én vei: Det lange beinet er pluss. Lysdioder kan også sys inn i stoff med **ledende tråd**. Pluss skal til pluss, og trådene må aldri berøre hverandre.`,
       { f: F.krets_tekstil({ paa: true }), t: "Batteri på 3 volt, bryter og ett lys. Trådene går hver sin vei, uten å krysse." },
       { regel: `Bruk bare **batteri**, aldri strøm fra veggen. Berører trådene hverandre, blir det **kortslutning**, og batteriet blir varmt. Ta det ut med en gang. Knappebatterier er farlige å svelge, så de skal ikke ligge løst der småsøsken er.`, navn: "Små batterier, ordentlig varme" },
       `### Den som ikke vet
-      Du vet hvordan verket ditt virker. Publikum vet ingenting. Still fire spørsmål:
+      Alt publikum kan trykke på, dra i, se eller høre, er **grensesnittet** ditt. Det verket gir tilbake, er **responsen**. Du vet hvordan de to henger sammen. Publikum vet ingenting. Still fire spørsmål:
 
       1. Hvordan skjønner de at de *kan* gjøre noe?
       2. Svarer det så fort at de forstår at det var de som gjorde det?
       3. Hva skjer når to kommer samtidig?
       4. Kan en som ikke ser, eller ikke hører, være med?`,
-      { feil: "Et skilt der det står «Trykk her for å starte verket. Vent i ti sekunder.»", rett: "La tingen selv vise hva den vil. En hånd tegnet på gulvet får folk til å sette hånda der. Et håndtak får dem til å dra." },
+      { feil: "Et skilt der det står «Trykk her for å starte verket. Vent i ti sekunder.»", rett: "La tingen selv vise hva den vil. To fotspor på gulvet får folk til å stille seg der. Et håndtak får dem til å dra." },
       verksted(12, "Maskinen er et menneske", { tid: "to skoletimer, tre eller fire sammen", trenger: "en stor pappeske, papirkniv, tusj, ting som lager lyd, lommelykt, papirlapper.", bytt: "Har dere kort med sensor eller et blokkprogram, kan maskinen være ekte. Reglene er de samme." }),
       `1. Finn på en **handling** publikum kan gjøre uten å få beskjed: legge noe ned, komme nær, hviske, sette seg.
       2. Skriv reglene som *hvis … så …*, høyst fem. Én av dem skal ha med tilfeldighet: «Hvis noen hvisker, så kast terningen. 1–3: lys. 4–6: lyd.»
@@ -124,6 +151,7 @@ BOKER["kunst-9"].mer.push(() => [
     ], oppg: [
       { grad: 1, sp: "Hvilke tre deler har alle interaktive verk?", svar: "Noe som merker, noe som bestemmer og noe som svarer." },
       { grad: 2, sp: "Du vil ha 8 stjerner rundt i en ring. Hvor mange grader mellom hver?", svar: "360 : 8 = 45°." },
+      { grad: 2, sp: "En lydsensor viser 30 når det er stille, og 150 når noen klapper. Foreslå en grenseverdi, og skriv regelen for en lampe som skal svare på klapp.", svar: "Midt imellom: (30 + 150) : 2 = 90. Hvis lyd er større enn 90, så slå på lampa." },
       { grad: 3, sp: "Skriv to regler på formen «hvis … så …» for en dør som skal virke sjenert.", svar: "For eksempel: Hvis noen går fort mot døra, så lukker den seg litt. Hvis noen står stille i fem sekunder, så åpner den seg på gløtt." },
       { grad: 4, sp: "Et museum har en skjerm som starter når du vinker. Mange går forbi uten å vinke. Foreslå to endringer, og si hvilket av de fire spørsmålene hver av dem svarer på.", svar: "For eksempel: La skjermen bevege seg svakt når noen nærmer seg, så de skjønner at den reagerer (1). La den svare på at noen står der, ikke bare på vinking (1 og 4). La den svare innen et halvt sekund (2). Et godt svar kobler endringen til spørsmålet." },
       { grad: 5, sp: "Åsne sier: «Det var mørkt, men noen filte.» Tarek sier: «Noen har glemt å slå på lyset.» Hva er observasjon og hva er tolkning her, og hvilket spørsmål burde de ha stilt?", svar: "Observasjon: Lyset var av, og det kom lyd av en fil. Tolkning: at noen hadde glemt noe. De forutsatte at en som filer, trenger lys, eller at mørket var en feil. De burde ha spurt: Hvem er der inne, og hvorfor er det mørkt? Det enkleste hadde vært å gå inn og si hei." }
@@ -150,11 +178,18 @@ BOKER["kunst-9"].mer.push(() => [
       «Alle. Ingen av dem på sidene har noen å holde i.»`,
       verk("bondebegravelse", "Erik Werenskiold malte ute i sola gjennom tre somre. Beskriv først. Hva gjør det sterke lyset med sorgen?", 520),
       `### Utsnittet lyver ikke, men det velger
-      Alle bildene under er klippet av det samme. Ingen har endret noe.`,
+      Alle bildene under er klippet av det samme. Ingen har endret noe.
+
+      Det som er *rundt* et bilde, er med og bestemmer hva det betyr. Det kalles **kontekst**: overskriften, sida det står på, hvem som viser det, og hva du så rett før. Et bilde av en tom gate er rolig i en reisebrosjyre og urovekkende i en nyhetssending. Spør derfor alltid hvor bildet kommer fra, og let etter hele utgaven før du deler det.`,
       { f: beskjaer(), t: "Hvilken overskrift ville du satt på A? Og på B?", stor: true },
       `### Reklame vil noe
-      **Reklame** er betalt kommunikasjon som skal få deg til å gjøre noe. Mange annonser følger rekkefølgen **AIDA**: oppmerksomhet, interesse, ønske (*desire*) og handling. Reklame skal være lett å kjenne igjen som reklame, også når den kommer fra en influenser. Er den gjemt i noe annet, er det skjult reklame, og det er ikke lov.`,
+      **Reklame** er betalt kommunikasjon som skal få deg til å gjøre noe. Mange annonser følger rekkefølgen **AIDA**: oppmerksomhet, interesse, ønske (*desire*) og handling. Reklame skal være lett å kjenne igjen som reklame, også når den kommer fra en influenser. Er den gjemt i noe annet, er det skjult reklame, og det er ikke lov.
+
+      Hver annonse har en **målgruppe**, dem den er laget for å treffe. Se på hvem som er med på bildet, hvor de er, og hva de har på seg, så finner du den. Se så etter hvem som *aldri* er med. På nett kan den samme varen ha tjue annonser, og du får se den som ligner mest på deg.
+
+      Grepene er gamle og få: noen du ser opp til, et tall som høres vitenskapelig ut, noe som snart er slutt, en gruppe du vil være med i, eller en vits. Kan du sette navn på grepet, virker det dårligere på deg.`,
       { f: annonse(), t: "Annonsen er laget til denne boka. Drikken finnes ikke.", stor: true },
+      `Å **retusjere** er å endre et bilde etter at det er tatt. Det kan være å fjerne et støvkorn fra himmelen. Det kan også være å gjøre en midje smalere eller et ansikt uten porer. Du trenger ikke kunne se det for at det skal virke på deg, og derfor finnes det en regel:`,
       { regel: `Er **kroppens fasong, størrelse eller hud** endret i en reklame, skal den merkes med «Retusjert person» øverst til venstre. Det har vært regelen siden 1. juli 2022. En kropp som er laget helt av KI, er foreløpig ikke omfattet. Et bilde uten merke er altså ikke nødvendigvis ekte.`, navn: "Merket i hjørnet" },
       `En **motreklame** snur grepene mot avsenderen: samme skrift, samme farger, samme lys, men med det annonsen ikke sa. Den virker best når den er sann.`,
       { feil: "Motreklamen har dødningehode, blod og teksten «LØGNERE».", rett: "Hold tonen like blid som originalen. «Bare denne uka. Som alle andre uker.» Folk ler først, og så tenker de." },
@@ -169,6 +204,7 @@ BOKER["kunst-9"].mer.push(() => [
       `Klassen skriver til Straumhamn Avis og spør hvordan de vet at tingene er kunst. Svaret kommer etter en time. «Hva skulle det ellers være?»`
     ], oppg: [
       { grad: 1, sp: "Beskrivelse eller tolkning? a) Han sitter på en benk. b) Han er ensom. c) Det er tre vinduer. d) Rommet er uhyggelig.", svar: "a) beskrivelse b) tolkning c) beskrivelse d) tolkning" },
+      { grad: 2, sp: "Et bilde av en lang kø foran en butikk er sant. Skriv to overskrifter som gir det helt ulik mening.", svar: "For eksempel: «Alle vil ha den nye skoen» og «Byens eneste apotek stenger». Bildet er likt. Konteksten bestemmer om køen er glede eller nød." },
       { grad: 2, sp: "Hva betyr bokstavene i AIDA?", svar: "Oppmerksomhet (attention), interesse (interest), ønske (desire) og handling (action)." },
       { grad: 3, sp: "I annonsen for «Klar» står det «9 av 10 merker forskjell», og «10 spurte» i liten skrift. Skriv tre ting du må vite før tallet betyr noe.", svar: "For eksempel: Hvem ble spurt, og hvem valgte dem ut? Forskjell fra hva? Fikk de betalt? Hadde ni av ti merket forskjell på vann i samme flaske også?" },
       { grad: 4, sp: "Gjør en bildeanalyse i fire steg av En bondebegravelse. To setninger på hvert steg.", svar: "Et godt svar holder beskrivelsen fri for meninger: en liten gruppe rundt en grav i sola, en mann leser fra ei bok. Virkemidler: sterkt lys, luft mellom menneskene, mange ser ned. Tolkning med grunn: Avstanden mellom dem kan vise at hver bærer sorgen for seg selv. Sammenheng: malt i Telemark 1883–85, da mange malere ville vise vanlige folk." },

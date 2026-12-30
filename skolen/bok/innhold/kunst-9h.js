@@ -43,7 +43,7 @@ BOKER["kunst-9"].mer.push(() => [
       H betyr hard, og B betyr myk og mørk. Tallet foran sier hvor mye. Bruk 2H til hjelpelinjer og arbeidstegninger, HB til å skrive med, 2B til skisser og 4B eller 6B til skygger. En arbeidstegning med 6B blir et svart ark i løpet av en time.
 
       ### Regn mellom størrelser
-      Skal en skisse på 12 × 9 cm bli til en plakat på 40 cm i bredden, deler du 40 på 12. Det gir 3,33. Gang høyden med det samme tallet: 9 · 3,33 = 30 cm. Bruker du ulike tall på bredden og høyden, blir figurene strukket. Sjekk alltid det siste målet mot arket du faktisk har: 30 cm får plass på et A3-ark på høykant, men 40 cm gjør det så vidt.`
+      Skal en skisse på 12 × 9 cm bli til en plakat på 40 cm i bredden, deler du 40 på 12. Det gir 3,33. Gang høyden med det samme tallet: 9 · 3,33 = 30 cm. Bruker du ulike tall på bredden og høyden, blir figurene strukket. Sjekk alltid begge målene mot arket du faktisk har. Et A3-ark er 42 × 29,7 cm. Bredden på 40 cm går fint, men 30 cm er 3 mm for høyt. Gjør bredden til 39 cm, så blir høyden 9 · 3,25 = 29,25 cm.`
     ], oppg: [
       { grad: 1, sp: "Hvilken farge er komplementær til rød?", svar: "Grønn." },
       { grad: 2, sp: "En benk er 180 cm. Hvor lang er den i 1 : 20 og i 1 : 5?", svar: "180 : 20 = 9 cm. 180 : 5 = 36 cm." },

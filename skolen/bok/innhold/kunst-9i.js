@@ -126,7 +126,7 @@ V.ekstra = {
       { grad: 2, sp: "Velg vått i vått, vått på tørt eller tørr pensel: a) tåke over havna b) barken på en furu c) vinduene på en låve", svar: "a) vått i vått b) tørr pensel c) vått på tørt" },
       { grad: 3, sp: "Hvor kommer det hvite fra i et akvarellbilde? Hva betyr det for rekkefølgen du arbeider i?", svar: "Fra papiret. Du må bestemme hvor det skal være hvitt før du begynner, male rundt det og gå fra lyst til mørkt." },
       { grad: 4, sp: "Et malt eple ser ut som det svever. Finn to grunner det kan ha, og si hva du ville gjort.", svar: "For eksempel: Skyggen fra eplet mangler eller rører ikke undersiden, og da må den males inntil. Eller undersiden er like lys som oversiden, og da trengs en mørkere tone og litt farge fra bordet." },
-      { grad: 5, sp: "Josteins maleri er «helt likt», men det rare mangler. Hva kan et maleri vise om Kinnet, og hva kan det ikke vise? Hvordan kunne han ha malt annerledes?", svar: "Et maleri kan vise form, farge, lys og skygge fra ett sted. Det viser ikke vekt, temperatur, baksiden eller hvordan overflaten kjennes. Han kunne malt med tykk maling og striper som følger rillene, så den som ser, nesten kjenner dem. Et godt svar foreslår noe konkret." }
+      { grad: 5, sp: "Josteins maleri er «helt likt», men det rare mangler. Hva kan et maleri vise om Kinnet, og hva kan det ikke vise? Hvordan kunne han ha malt annerledes?", svar: "Et maleri kan vise form, farge, lys og skygge fra ett sted. Det viser ikke vekt, temperatur, baksiden eller hvordan overflaten kjennes. Han kunne malt den ru siden med tykk maling i små prikker og den glatte med tynn, jevn maling, så den som ser, nesten kjenner forskjellen. Et godt svar foreslår noe konkret." }
     ] }
   ],
   skilt: () => [
@@ -139,7 +139,7 @@ V.ekstra = {
 
       Østerrikeren Otto Neurath og tegneren Gerd Arntz laget fra 1920-årene et helt system av slike figurer, som skulle forklare samfunnet for alle uansett språk. I dag finner du etterkommerne deres på flyplasser over hele verden.`,
       { f: F.piktogram(["person", "rullestol", "buss", "mat", "bad", "stille"], { slag: "skilt" }), t: "Hva betyr hvert av dem? Er det noen du måtte lære?", stor: true },
-      `Mennesker har satt tegn foran ord lenge. I denne papyrusrullen fra Egypt er bildet og skriften laget av samme hånd, i samme linjer, og de forklarer hverandre.`,
+      `Mennesker har satt tegn foran ord lenge. I denne papyrusrullen fra Egypt står bilder og skrift side om side og forklarer hverandre. Skrifttegnene er selv små bilder.`,
       verk("nauny", "Finn vekta. Hva ligger på den? Hvem følger med?", 440),
       `### Tre slags tegn
       - Det **ligner**: en buss betyr buss.
@@ -156,7 +156,8 @@ V.ekstra = {
       4. Gjør strekene like tykke. Smalere enn én rute blir borte.
       5. Fyll. En silhuett virker på lenger avstand enn en strek.`,
       `### Hvor stort?
-      En tommelfingerregel er at en bokstav må være minst **1 cm høy for hver 2,5 meter** du skal lese den på. Det holder for den som ser godt, i godt lys. Gjør den gjerne dobbelt så stor.`,
+      En tommelfingerregel er at en bokstav må være minst **1 cm høy for hver 2,5 meter** du skal lese den på. Det holder for den som ser godt, i godt lys, og ikke for mange andre. Skilt som skal virke for flest mulig, har omtrent dobbelt så store bokstaver:`,
+      { tab: [["Avstand", "Minst", "Bedre for alle"], ["3 m", "1,2 cm", "3 cm"], ["5 m", "2 cm", "5 cm"], ["10 m", "4 cm", "7,5 cm"], ["18 m", "7,2 cm", "12 cm"]], t: "Høyden på bokstavene. Tallene til høyre er hentet fra råd om skilt for svaksynte." },
       { f: avstand(), t: "Det minste som går. Det er ikke det samme som det beste.", stor: true },
       { eks: "Et skilt over døra til Åpent verksted skal kunne leses fra andre siden av gata, 15 meter unna. Hvor høye må bokstavene være? Skiltet er 90 cm bredt, og ordet er VERKSTED med åtte bokstaver.", los: ["15 : 2,5 = 6. Bokstavene må være minst 6 cm høye. Det dobbelte er 12 cm.", "En bokstav er omtrent to tredeler så bred som den er høy: 12 · 2/3 = 8 cm.", "8 bokstaver · 8 cm = 64 cm. Det er 26 cm igjen til luft. Det går fint."] },
       `### Farge og form før ord
@@ -217,7 +218,7 @@ V.ekstra = {
       `### Ute er ikke inne
       Den samme fargen virker **lysere og sterkere** på en stor vegg i dagslys enn på en liten prøve inne. Velg derfor litt mørkere og litt gråere enn du tror. Mal en prøve på minst en halv ganger en halv meter, heng den på veggen, og se på den om morgenen, om kvelden og i regn.
 
-      Malere bruker ofte systemet **NCS** for å være sikre på at de snakker om det samme. Koden *S 2050-Y90R* betyr 20 prosent sorthet, 50 prosent kulør, og en gul som har 90 prosent rødt i seg. Det er altså en litt dempet rødfarge. «Rød som hytta til onkel» er også en kode, men bare to stykker kan lese den.`,
+      Malere bruker ofte systemet **NCS** for å være sikre på at de snakker om det samme. Koden *S 2050-Y90R* betyr 20 prosent sorthet, 50 prosent kulørthet, og en gul som har 90 prosent rødt i seg. Det er altså en litt dempet rødfarge. «Rød som hytta til onkel» er også en kode, men bare to stykker kan lese den.`,
       { eks: "En vegg er 9 m lang og 5 m høy, med seks vinduer på 1,2 m². En liter maling dekker 8 m², og veggen skal ha to strøk. Hvor mange liter trengs?", los: ["Hele veggen: 9 · 5 = 45 m².", "Vinduene: 6 · 1,2 = 7,2 m².", "Å male: 45 – 7,2 = 37,8 m².", "To strøk: 2 · 37,8 = 75,6 m².", "75,6 : 8 = 9,45. Kjøp 10 liter i samme blanding, så fargen blir lik."] },
       `### Hvem skal finne fram?
       En gate skal ikke bare være hyggelig. Dører som skiller seg fra veggen, er lettere å finne for den som er ny, for den som er gammel, og for budet med tretti pakker. Det er forskjellen i **lyshet** som hjelper, ikke at fargene er ulike. En rød dør i en grønn vegg kan bli helt borte i skumringen.`,
@@ -247,7 +248,7 @@ V.ekstra = {
     ], oppg: [
       { grad: 1, sp: "Hva er en fargetrapp på et gammelt hus?", svar: "Et sted der malingslagene er skrapt fram ett for ett, så du ser hvilke farger huset har hatt." },
       { grad: 2, sp: "Et gjerde er 20 m langt og 1,2 m høyt og skal males på begge sider, ett strøk. En liter dekker 8 m². Hvor mange liter?", svar: "20 · 1,2 = 24 m². Begge sider: 48 m². 48 : 8 = 6 liter." },
-      { grad: 3, sp: "Hva betyr NCS-koden S 1080-Y? Bruk forklaringen i teksten.", svar: "10 prosent sorthet, 80 prosent kulør og ren gul. Altså en sterk, klar gulfarge." },
+      { grad: 3, sp: "Hva betyr NCS-koden S 1080-Y? Bruk forklaringen i teksten.", svar: "10 prosent sorthet, 80 prosent kulørthet og ren gul. Altså en sterk, klar gulfarge." },
       { grad: 4, sp: "Velg gate A, B eller C, og skriv et forslag til kommunen på fem setninger. Du skal nevne både noen som bor der, og noen som er på besøk.", svar: "Et godt svar velger én, begrunner med noe som synes i figuren, og tar med en ulempe. For eksempel C: Husene er ulike nok til at beboerne kjenner sitt, dørene er lette å finne for gjester, og den som ikke vil ha blågrønn dør, må få slippe." },
       { grad: 5, sp: "Selina sier: «Folk ser dem jo. De gjør bare ikke noe mer.» Hva kunne folk ha gjort mer? Lag en liste, og velg den du ville prøvd først.", svar: "For eksempel: spørre noen, følge fra den ene til den neste, komme tilbake på et annet tidspunkt, lytte, ta på dem. Hva du velger, er opp til deg. Skriv det i skisseboka, og se om du mener det samme etter kapittel 4." }
     ] }

@@ -81,7 +81,7 @@ const forside = () => fig(1000, 680, klipp(`<rect width="1000" height="680" rx="
 /* ---------- Figurer til innledningen og kapittel 1 ---------- */
 const skjema = () => fig(640, 470, R(4, 4, 632, 460, "#fdfcf6", 3, 2.4) + TX(30, 44, "STRAUMHAMN KOMMUNE · TEKNISK ETAT", { s: 20, a: "start", v: 700 }) + TX(30, 74, "Uautoriserte gjenstander i sentrum", { s: 20, a: "start", v: 500 }) + strek("M30 90H610", S, 1.6)
   + [["Nr.", "Sted", "Meldt inn"], ["1", "Lyktestolpe, Garverveien 3", "fre. 4. sept."], ["2", "Rekkverk, Garvertrappa", "fre. 18. sept."], ["3", "Skiltstolpe ved gangfeltet", "fre. 2. okt."], ["4", "Stolpe utenfor bakeriet", "fre. 23. okt."], ["5", "Nedløpsrør, Fisketorget", "fre. 6. nov."], ["6", "Rekkverk på kaia", "fre. 20. nov."], ["7", "Port til verftet", "fre. 4. des."]].map((r, i) => TX(34, 122 + i * 32, r[0], { s: 19, a: "start", v: i ? 500 : 700 }) + TX(92, 122 + i * 32, r[1], { s: 19, a: "start", v: i ? 500 : 700 }) + TX(450, 122 + i * 32, r[2], { s: 19, a: "start", v: i ? 500 : 700 })).join("")
-  + strek("M30 364H610", S, 1.6) + TX(34, 394, "Eier: ukjent     Skade på feste: ingen (slangeklemmer)", { s: 19, a: "start", v: 500 }) + TX(34, 422, "Søknad: ikke søkt om     Funksjon: ingen", { s: 19, a: "start", v: 500 }) + TX(34, 450, "Fjernes 1. juni 2027", { s: 19, a: "start", v: 700, f: ROD }), "Et skjema fra teknisk etat med sju gjenstander, stedet de sitter, og datoen de ble meldt inn. Nederst står det: Eier ukjent, ingen skade på feste, ikke søkt om, funksjon ingen, fjernes 1. juni 2027.", 640);
+  + strek("M30 364H610", S, 1.6) + TX(34, 394, "Eier: ukjent", { s: 19, a: "start", v: 500 }) + TX(254, 394, "Skade på feste: ingen (slangeklemmer)", { s: 19, a: "start", v: 500 }) + TX(34, 422, "Søknad: ikke søkt om", { s: 19, a: "start", v: 500 }) + TX(254, 422, "Funksjon: ingen", { s: 19, a: "start", v: 500 }) + TX(34, 450, "Fjernes 1. juni 2027", { s: 19, a: "start", v: 700, f: ROD }), "Et skjema fra teknisk etat med sju gjenstander, stedet de sitter, og datoen de ble meldt inn. Nederst står det: Eier ukjent, ingen skade på feste, ikke søkt om, funksjon ingen, fjernes 1. juni 2027.", 640);
 const rekke = (fra, til, ord) => fig((til - fra + 1) * 158, 206, seri(til - fra + 1, i => G(79 + i * 158, 82, .92, ting(fra + i)) + TX(79 + i * 158, 186, `${fra + i} ${ord ? TNAVN[fra + i - 1] : ""}`, { s: 19 })), `Ting nummer ${fra} til ${til} på rad, av ${TMAT.slice(fra - 1, til).join(", ")}.`, (til - fra + 1) * 158);
 // Loddeskjøten sett forfra og bakfra
 const forbak = () => fig(620, 236, R(10, 10, 290, 176, "#eef1ec", 6, 1.6, GRA) + R(320, 10, 290, 176, "#eef1ec", 6, 1.6, GRA) + strek("M40 98H270M155 98V30", "#7d5f18", 25) + strek("M40 98H270M155 98V30", MESSING, 20) + P("M126 82q8 -18 30 -14q30 -4 32 16q8 20 -10 28q-30 12 -46 0q-14 -12 -6 -30Z", "#cfc8b4", 2) + P("M128 84q-16 26 -10 40l10 -4Z", "#5f6f52", 0) + strek("M60 90l30 14M210 92l34 10M76 104l22 -10", "#7d5f18", 1.6)
@@ -89,9 +89,78 @@ const forbak = () => fig(620, 236, R(10, 10, 290, 176, "#eef1ec", 6, 1.6, GRA) +
 const plasttall = () => fig(640, 150, [["1", "PET", "flasker"], ["2", "HDPE", "korker, kanner"], ["3", "PVC", "aldri varme"], ["4", "LDPE", "poser"], ["5", "PP", "bokser"], ["6", "PS", "begre"]].map(([n, a, b], i) => G(54 + i * 106, 0, 1, P("M0 8L34 66H-34Z", n === "3" ? "#f2d6cf" : "#fff", 4, n === "3" ? ROD : S) + TX(0, 54, n, { s: 26, v: 700 }) + TX(0, 96, a, { s: 20, v: 700 }) + TX(0, 122, b.split(" ").join(b.length > 10 ? "\n" : " "), { s: 17, v: 500 }))).join(""), "Seks trekanter med tall: 1 PET, flasker. 2 HDPE, korker og kanner. 3 PVC, skal aldri varmes. 4 LDPE, poser. 5 PP, matbokser. 6 PS, engangsbegre.", 640);
 // Trådfigur av én strek: en katt på en kloss
 const traadfigur = () => fig(620, 250, G(10, 14, 1, R(0, 0, 180, 176, "#fff", 4, 1.8) + strek("M20 150q30 -8 26 -46q-18 -26 -6 -52l14 16h26l14 -16q14 26 -4 50q34 6 40 48q30 4 24 -40q-4 -16 10 -14", S, 3.4) + TX(90, 206, "1 Én strek på papir", { s: 18 })) + G(214, 14, 1, R(0, 0, 180, 176, "#fff", 4, 1.8) + strek("M20 150q30 -8 26 -46q-18 -26 -6 -52l14 16h26l14 -16q14 26 -4 50q34 6 40 48q30 4 24 -40q-4 -16 10 -14", BLA, 7, 'opacity=".45"') + strek("M20 150q30 -8 26 -46q-18 -26 -6 -52l14 16h26", "#7d5f18", 3) + C(92, 68, 5, ROD, 0) + TX(90, 206, "2 Snor langs streken", { s: 18 })) + G(418, 14, 1, R(0, 0, 190, 176, "#fff", 4, 1.8) + strek("M36 132q24 -8 20 -36q-16 -22 -6 -44l12 14h22l12 -14q12 22 -4 42q30 6 36 40q26 4 20 -34q-4 -14 9 -12", "#7d5f18", 5) + R(26, 132, 140, 26, TRE, 3) + TX(95, 206, "3 Tråd, ned i klossen", { s: 18 })), "Tre steg: en katt tegnet med én sammenhengende strek, en snor lagt langs streken for å måle lengden, og den samme formen i metalltråd festet ned i en trekloss.", 620);
+// Punktbilde og vektor: den samme buen forstørret
+const vektor = () => fig(640, 214, R(14, 10, 170, 160, "#fff", 3, 1.6, GRA) + strek("M84 104q0 -28 28 -28", MORK, 7) + TX(99, 200, "liten", { s: 19 }) + pil(196, 90, 222, 90)
+  + R(234, 10, 190, 160, "#fff", 3, 1.6, GRA) + [[0, 6], [0, 5], [0, 4], [1, 4], [1, 3], [2, 3], [2, 2], [3, 2], [3, 1], [4, 1], [5, 1], [6, 1], [7, 1]].map(([x, y]) => R(250 + x * 20, 20 + y * 20, 20, 20, MORK, 0, 1, "#fff")).join("") + TX(329, 200, "punktbilde", { s: 19 })
+  + R(444, 10, 182, 160, "#fff", 3, 1.6, GRA) + strek("M466 158q0 -112 142 -112", MORK, 18) + strek("M466 158V46H608", BLA, 1.8, 'stroke-dasharray="6 5"') + R(460, 152, 12, 12, "#fff", 0, 2.4, BLA) + R(602, 40, 12, 12, "#fff", 0, 2.4, BLA) + C(466, 46, 6, BLA, 0) + TX(535, 200, "vektor", { s: 19 }), "En liten bue til venstre. I midten er den forstørret som punktbilde og er blitt en trapp av firkanter. Til høyre er den forstørret som vektor og er en jevn bue mellom to punkter med et styrepunkt.", 640);
 Object.assign(V, { skjema, rekke, forbak });
 
 const ORD = {
+  "assemblage": "skulptur satt sammen av ting som finnes fra før",
+  "avkapp": "det som blir igjen av materialet når delene er skåret ut",
+  "demontere": "å ta fra hverandre uten å ødelegge",
+  "grønnvasking": "å få noe til å virke mer miljøvennlig enn det er",
+  "korrosjon": "at metall reagerer med luft og vann, for eksempel rust",
+  "laghøyde": "hvor tykt hvert lag i et 3D-trykk er",
+  "land art": "kunst laget i og av landskapet",
+  "negativ form": "form der det som skal stikke ut, er en fordypning",
+  "performance": "kunst der en handling er selve verket",
+  "planlagt foreldelse": "at noe er laget slik at det må byttes ut tidligere enn nødvendig",
+  "sokkel": "det en skulptur står på",
+  "tetthet": "hvor mye én kubikkcentimeter av et stoff veier",
+  "vektorfil": "tegning lagret som linjer med mål, ikke som ruter med farge",
+  "verdiperspektiv": "at den viktigste personen er tegnet størst",
+  "ergonomi": "å tilpasse ting til kroppen som skal bruke dem",
+  "brukskunst": "ting som er laget både for å brukes og for å ses",
+  "serieproduksjon": "å lage mange like etter samme oppskrift",
+  "designvern": "enerett til utseendet på et produkt i en viss tid",
+  "logo": "fast merke for en bedrift eller en gruppe",
+  "visuell identitet": "farger, skrifter og former som alltid går igjen hos samme avsender",
+  "infografikk": "bilde som forklarer opplysninger eller tall",
+  "manipulerende design": "utforming som lurer deg til å gjøre noe du ikke ville",
+  "målgruppe": "de du lager noe for",
+  "versaler": "store bokstaver",
+  "minuskler": "små bokstaver",
+  "monogram": "merke laget av forbokstaver",
+  "fugleperspektiv": "sett ovenfra",
+  "froskeperspektiv": "sett nedenfra",
+  "luftperspektiv": "at det som er langt borte, blir lysere, blåere og mindre skarpt",
+  "forkortning": "at noe som peker mot deg, ser kortere ut enn det er",
+  "plantegning": "bygning sett ovenfra, som om taket var løftet av",
+  "fasade": "en side av en bygning sett rett forfra",
+  "situasjonsplan": "tegning som viser hvor bygningen ligger på tomta",
+  "kotelinje": "strek på et kart mellom punkter som ligger like høyt",
+  "volumstudie": "enkel modell som bare viser størrelser og mellomrom",
+  "stedsidentitet": "det som gjør at et sted er akkurat dette stedet",
+  "panorering": "at kameraet svinger sidelengs mens det står på samme sted",
+  "tilting": "at kameraet vippes opp eller ned",
+  "kryssklipping": "å klippe fram og tilbake mellom to ting som skjer samtidig",
+  "kontinuitet": "at klær, ting og lys er like fra bilde til bilde",
+  "mikrokontroller": "liten datamaskin som styrer én ting",
+  "grenseverdi": "tallet der et program bytter fra én handling til en annen",
+  "generativ kunst": "kunst der kunstneren lager regler, og regelen lager bildet",
+  "retusjere": "å endre et bilde etter at det er tatt",
+  "kontekst": "alt rundt et bilde som er med på å bestemme hva det betyr",
+  "satire": "å bruke humor og overdrivelse til å kritisere",
+  "paradoks": "noe som motsier seg selv og likevel virker sant",
+  "assosiasjon": "det som dukker opp i hodet når du tenker på noe annet",
+  "treningsdata": "bildene og tekstene en modell har lært av",
+  "samtykke": "å si ja fritt, og vite hva du sier ja til",
+  "metafor": "å la en ting stå for noe annet",
+  "aksjon": "handling som skal få folk til å reagere",
+  "antikrigskunst": "kunst som viser hva krig gjør med mennesker",
+  "dokumentarfoto": "bilde av noe som faktisk skjedde, uten at det er stilt opp",
+  "sensur": "at noen med makt stanser det du vil vise eller si",
+  "ytringsfrihet": "retten til å si, skrive og vise det du mener",
+  "proveniens": "historien om hvem som har eid en ting, og hvor den har vært",
+  "restaurere": "å sette i stand noe gammelt og ta vare på det som er ekte",
+  "nasjonalromantikk": "retning på 1800-tallet som dyrket landskap, bondeliv og norsk historie",
+  "alter ego": "en figur en kunstner går inn i som et annet jeg",
+  "iscenesettelse": "å bygge opp og stille ut noe foran kamera",
+  "kanon": "de verkene og kunstnerne som alltid blir nevnt",
+  "iterasjon": "én runde med å lage, prøve og forbedre",
+  "portefølje": "samling av arbeider som viser hva du kan",
+  "problemstilling": "spørsmålet et arbeid skal svare på",
   "aksonometri": "romtegning der parallelle linjer forblir parallelle",
   "antikva": "skrift med små føtter på enden av strekene",
   "attributt": "ting i et bilde som forteller hvem personen er",
@@ -142,7 +211,7 @@ const ORD = {
 };
 
 bok("kunst-9", { navn: "Kunst og håndverk 9", under: "Ikke søkt om", fag: ["kunst"], trinn: 9, sett: ["kunst-10"], tegn: ["kunst", "handverk", "design", "kunstverk"], forside,
-  om: "Ni små ting har dukket opp i Straumhamn. En tak-form av messing, en plate med hull, en kloss full av spiker. De er festet med slangeklemmer, ingen har søkt om lov, og teknisk etat har en dato i kalenderen: Tirsdag 1. juni skal de ned.\n\n9C får i oppdrag å registrere dem først. For å beskrive en ting må du vite hvordan den er laget, og for å vite det må du lage noe selv.\n\nBoka har tjue arbeider fra idé til ferdig, i metall, papp, gips, tekstil, tre, trykk og film. Den har et tegnekurs, over tretti ekte kunstverk og en oppslagsdel til verkstedet. Og en rubrikk i et skjema der noen har skrevet noe som må undersøkes.",
+  om: "Ni små ting har dukket opp i Straumhamn. En tak-form av messing, en plate med hull, en kloss full av spiker. De er festet med slangeklemmer, ingen har søkt om lov, og teknisk etat har en dato i kalenderen: Tirsdag 1. juni skal de ned.\n\n9C får i oppdrag å registrere dem først. For å beskrive en ting må du vite hvordan den er laget, og for å vite det må du lage noe selv.\n\nBoka har tjue arbeider fra idé til ferdig, i metall, papp, gips, tekstil, tre, trykk og film. Den har et tegnekurs, over førti ekte kunstverk og en oppslagsdel til verkstedet. Og en rubrikk i et skjema der noen har skrevet noe som må undersøkes.",
   ord: ORD
 }, () => [
 { navn: "Materialer og maskiner", laer: ["å bøye, prege og lodde metall, og kjenne igjen ulike slags plast", "å gjøre en tegning klar for en maskin, og finne feilen før maskinen gjør den", "å bygge, ta bort og støpe form, og lyssette den", "å gjøre om noe som er i veien, til noe som blir brukt", "å flette, knytte og male i lag"],
@@ -153,9 +222,9 @@ bok("kunst-9", { navn: "Kunst og håndverk 9", under: "Ikke søkt om", fag: ["ku
 
     Kåre har likevel en jobb. Det som henger på kommunens stolper, skal noen ha ansvar for. Ingen har meldt seg. Tirsdag 1. juni er det møte, og da blir tingene tatt ned hvis ikke noen finner en grunn til å la dem henge.
 
-    Før det skal alt registreres, og det er her 9C kommer inn. Hver ting skal få et ark med mål, materiale, teknikk, tegning og bilde. Som på et museum, bare med våte hansker.`,
+    Før det skal alt registreres, og det er her 9C kommer inn. Hver ting skal få et ark med mål, materiale, teknikk, tegning og bilde. Som på et museum. Rønnaug har til og med kjøpt en pakke hvite bomullshansker, for fett fra fingrene setter seg i metallet. «Dere har dem på hver gang dere tar i en av tingene», sier hun.`,
     { f: rekke(1, 4), stor: true }, { f: rekke(5, 7), t: "De sju tingene slik de henger i januar. Ingen er bredere enn en hånd.", stor: true },
-    `Klassen går runden første dag. Det tar tjue minutter, og alle fryser. Tarek skriver navn på tingene, for «nummer 4» sier ingenting om en kloss full av spikerhoder. De blir hetende Taket, Trekkspillet, Hullet, Pinnsvinet, Bølgen, Knuten og Skjeen.
+    `Klassen går runden første dag. Det tar tjue minutter, alle fryser, og de hvite hanskene er grå før de er ved kaia. Tarek skriver navn på tingene, for «nummer 4» sier ingenting om en kloss full av spikerhoder. De blir hetende Taket, Trekkspillet, Hullet, Pinnsvinet, Bølgen, Knuten og Skjeen.
 
     Åsne blar i skjemaet på vei tilbake. «Alle ble meldt inn på en fredag», sier hun.
 
@@ -173,7 +242,7 @@ bok("kunst-9", { navn: "Kunst og håndverk 9", under: "Ikke søkt om", fag: ["ku
   ],
   del: [
     { navn: "Metall og plast", ferd: ["kh9-hardt"], antall: [1, 1, 1, 1, 1], inn: [
-      `Nummer 1, Taket, er bøyd av en messingstang så tykk som en blyant. Jostein får låne den inn i klasserommet, med kvittering. Han snur den, og så snur han den tilbake.
+      `Nummer 1, Taket, er bøyd av en messingstang så tykk som en blyant. Jostein får låne den inn i klasserommet, med kvittering. Han tar på de hvite hanskene og snur den. Så snur han den tilbake.
 
       «Den er finest på feil side», sier han.`,
       { f: forbak(), t: "Skjøten på Taket, sett fra gata og fra stolpen", stor: true },
@@ -187,6 +256,11 @@ bok("kunst-9", { navn: "Kunst og håndverk 9", under: "Ikke søkt om", fag: ["ku
       `Bronse har vært brukt til skulptur i flere tusen år. Den dansende Shiva ble støpt i Sør-India på 1000-tallet. Metallet ble helt flytende inn i en form av leire. Se på armene: Fire tynne armer og et løftet bein som bare holdes på plass i den ene enden. I stein ville de knekt. I bronse kan de stå fritt ut i lufta.
 
       Å se på et materiale er å spørre: Hva kan dette som de andre ikke kan?`,
+      `### Tre ting du kan undersøke
+      **Tetthet** er hvor mye én kubikkcentimeter veier. **Smeltepunktet** er temperaturen der metallet går fra fast til flytende. Begge er faste for et rent metall, så med en vekt og en linjal kan du ofte finne ut hva noe er laget av, uten å spørre noen.`,
+      { tab: [["Metall", "Tetthet", "Smelter ved omtrent"], ["aluminium", "2,7 g/cm³", "660 °C"], ["stål", "7,8 g/cm³", "1500 °C"], ["messing", "8,5 g/cm³", "900 °C"], ["kobber", "8,9 g/cm³", "1085 °C"], ["tinn", "7,3 g/cm³", "232 °C"]], t: "Tall for legeringene varierer litt med blandingen." },
+      { eks: "En malt plate er 10 cm lang, 6 cm bred og 0,3 cm tykk. Den veier 140 g. Er den av stål eller aluminium?", los: ["Volumet: 10 · 6 · 0,3 = 18 cm³.", "Stål: 18 · 7,8 ≈ 140 g.", "Aluminium: 18 · 2,7 ≈ 49 g.", "Plata er av stål. Du trengte ikke skrape av malingen."] },
+      `Den tredje tingen er **korrosjon**: Metallet reagerer med luft og vann. Jern ruster, og rusten slipper vannet videre inn, så det fortsetter til det ikke er mer igjen. På kobber og aluminium blir det øverste laget tett og stopper resten. Det grønne på et gammelt kobbertak kalles *irr*, og det er grunnen til at taket er gammelt. Stål som skal stå ute, må derfor males, oljes eller få et lag sink.`,
       `### Bøye tråd
       Tråden får den formen den bøyes rundt. Vil du ha en jevn bue, bøyer du rundt en penn. Vil du ha et skarpt hjørne, bruker du kanten på en flattang.`,
       steg("staaltraad", { fra: 1, til: 4 }),
@@ -197,7 +271,7 @@ bok("kunst-9", { navn: "Kunst og håndverk 9", under: "Ikke søkt om", fag: ["ku
       Nummer 5, Bølgen, er en kobberplate der bølgene stikker opp. Den er **preget**: Noen har lagt plata på et mykt underlag og presset bølgene inn fra baksiden med en butt pinne. Metallfolie til hobbybruk er tynn nok til at du kan gjøre det samme med en strikkepinne.`,
       steg("folie", { fra: 1, til: 3 }),
       `### Lodde
-      Når du **lodder**, binder du to metaller sammen med et tredje som smelter lettere. Tinn smelter ved 232 grader. Kobber og messing er fortsatt helt faste da. Hemmeligheten er å varme *delene*, ikke tinnet. Er de varme nok, suges tinnet inn mellom dem.`,
+      Når du **lodder**, binder du to metaller sammen med et tredje som smelter lettere. Rent tinn smelter ved 232 grader, og blyfritt loddetinn litt før, fordi det er en legering. Kobber og messing er fortsatt helt faste da. Hemmeligheten er å varme *delene*, ikke tinnet. Er de varme nok, suges tinnet inn mellom dem.`,
       steg("lodde", { fra: 1, til: 4 }),
       { feil: "Å smelte tinn på bolten og dryppe det ned på skjøten. Tinnet stivner som en ball på kaldt metall og løsner når du drar i det.", rett: "Hold bolten mot begge delene i noen sekunder. Ta tinnet bort til delene, ikke til bolten. Blir overflaten blank og tynn i kantene, har det festet." },
       { regel: `Loddebolten er over 300 grader og ser ut akkurat som når den er kald. Den skal alltid stå i stativet. Bruk **blyfritt tinn og avsug**, så du slipper å puste inn røyken fra flussmiddelet. Vask hendene etterpå. Du lodder sammen med læreren.
@@ -221,6 +295,7 @@ bok("kunst-9", { navn: "Kunst og håndverk 9", under: "Ikke søkt om", fag: ["ku
       etter("figuren står, og noen som går rundt den, kan si hva det er fra minst to sider", "Blir buen knudrete, gni tråden mellom to tresklosser før du bøyer på nytt. Faller den, er klossen for lett eller tyngden utenfor den", "Flytt en lampe, og tegn skyggen den kaster. Er skyggen bedre enn figuren, er det skyggen du skal stille ut"),
       logg([["Baksiden er penere enn framsiden.", "Den er montert feil vei?", "Er de andre også slik?"], ["Alle kanter er filt runde.", "Noen er redd for at folk skal skade seg.", "Hvem skulle ta på dem?"], ["Sju ting, sju materialer.", "Noen viser hva de kan.", "Hvorfor aldri to like?"]])
     ], oppg: [
+      { grad: 1, sp: "Hvorfor kan du lodde messing med tinn uten at messingen mister formen?", svar: "Tinnet smelter rundt 230 grader. Messing smelter først rundt 900 grader, så den er fortsatt helt fast." },
       { grad: 1, sp: "Hvilke to metaller er messing laget av?", svar: "Kobber og sink." },
       { grad: 2, sp: "Du finner tre plastbiter med tallene 2, 3 og 5. Hvilken må aldri varmes, og hvorfor?", svar: "Tall 3, som er PVC. Den gir fra seg giftig gass når den varmes." },
       { grad: 3, sp: "Loddetinnet ligger som en rund ball på skjøten. Hva har skjedd, og hvordan retter du det?", svar: "Delene var for kalde, så tinnet stivnet før det fløt ut. Varm begge delene med bolten til tinnet smelter igjen og flyter ut. Eventuelt fjerner du ballen, renser og begynner på nytt." },
@@ -236,6 +311,8 @@ bok("kunst-9", { navn: "Kunst og håndverk 9", under: "Ikke søkt om", fag: ["ku
       `Tingene er altså laget for hånd. Men klassen er der likevel, og maskinene står på.`,
       `### Fila bestemmer
       En digital maskin gjør nøyaktig det tegningen sier, også når tegningen er dum. Feilen må derfor finnes før du starter. Alle de tre maskinene går gjennom de samme fem stegene: tegne, sjekke mål og enhet, velge innstillinger, prøve på en rest, og så lage.`,
+      `Tegningen må også være av riktig slag. Et foto er bygd av ruter med hver sin farge og kalles et **punktbilde**. En **vektorfil** er noe annet: Den husker *linjer* som mål og retninger. «Gå fra her til hit, i denne buen.» Bare en slik fil kan fortelle en laser hvor den skal kjøre, og den er like skarp enten figuren er som et frimerke eller en låvedør. Filnavnet slutter ofte på *svg* eller *dxf*.`,
+      { f: vektor(), t: "Den samme buen, gjort tolv ganger større. Punktbildet blir en trapp.", stor: true },
       { rad: [{ f: F.bilde("laserkutter", { navn: false }), t: "**Laserkutteren** brenner seg gjennom plater med lys." }, { f: F.bilde("skriver3d", { navn: false }), t: "**3D-skriveren** bygger opp av smeltet plast, lag for lag." }, { f: F.bilde("broderimaskin", { navn: false }), t: "**Broderimaskinen** flytter stoffet under en nål som står på samme sted." }] },
       { tab: [["Maskin", "Trenger", "Vanlig feil"], ["laserkutter", "strektegning (vektor)", "tynne deler brenner opp"], ["3D-skriver", "tett 3D-form", "overheng uten støtte"], ["broderi", "få, lukkede former", "stoffet rynker seg"]], t: "Tre maskiner, tre slags filer" },
       `### Laser: strålen har bredde
@@ -246,11 +323,15 @@ bok("kunst-9", { navn: "Kunst og håndverk 9", under: "Ikke søkt om", fag: ["ku
 
       Noen materialer gir giftig gass og er forbudt i maskinen: PVC og annen vinyl, ABS, kunstskinn, skumplast, polykarbonat og impregnert tre. Vet du ikke hva det er, skal det ikke inn.`, navn: "Det maskinen ikke spør om" },
       `### 3D-skriver: alt må stå på noe
-      Skriveren legger et tynt lag plast, så ett til oppå. Hvert lag må ha noe under seg. En vegg som skråner mer enn omtrent 45 grader fra loddrett, begynner å henge i lufta. Det kalles **overheng**. Da må skriveren bygge støtte som du brekker av etterpå, eller du kan snu formen.`,
+      Skriveren legger et tynt lag plast, så ett til oppå. Hvert lag må ha noe under seg. En vegg som skråner mer enn omtrent 45 grader fra loddrett, begynner å henge i lufta. Det kalles **overheng**. Da må skriveren bygge støtte som du brekker av etterpå, eller du kan snu formen.
+
+      Tykkelsen på hvert lag kalles **laghøyde**. Den er ofte 0,2 mm. En kloss på 2 cm blir da 20 : 0,2 = 100 lag. Halverer du laghøyden, blir trappetrinnene i skrå flater finere, og utskriften tar omtrent dobbelt så lang tid. Bruk grove lag til prøven og fine til det som skal stå framme.`,
       { f: fig(640, 206, [["står", (g => g)(P("M20 150V60h120v90Z", "#cfd9de"))], ["skrå på 45°", P("M50 150L20 60h120L110 150Z", "#cfd9de")], ["henger i lufta", P("M60 150V96H10V60h140v36H100v54Z", "#cfd9de") + strek("M14 100l8 30M34 100l-4 34M112 100l8 32M136 100l-6 30", ROD, 2.4)]].map(([t, s], i) => G(26 + i * 208, 10, 1, seri(1, () => s) + seri(9, k => strek(`M${i === 2 && k < 4 ? 12 : 26} ${66 + k * 9}H${i === 2 && k < 4 ? 148 : i === 2 ? 98 : 134}`, "#9fb0b8", 1, 'opacity=".55"')) + strek("M-6 152H166", S, 3) + TX(80, 190, t, { s: 19 }))).join(""), "Tre former på en byggeplate: en rett kloss, en form som skråner utover i 45 grader, og en T der armene stikker rett ut og drypper."), t: "Snu T-en på hodet, så trenger den ingen støtte.", stor: true },
       `Plasten heter ofte **PLA** og er laget av plantestoffer. Den er grei å skrive med, men blir myk i en varm bil. Vent til dysen er kald før du tar ut delen.`,
       `### Broderi: stoffet vil ikke stå stille
       Tusen sting drar i stoffet fra alle kanter. Derfor spenner du det i rammen sammen med **vlies**, et stivt mellomlag. Forenkle tegningen: få farger, lukkede former, ingen streker tynnere enn en millimeter. Sy en prøve på en rest av *samme* stoff.`,
+      `### Det som blir igjen
+      Rundt delene ligger det alltid igjen noe. Det heter **avkapp**, og det er betalt for. Legg delene tett, la rette kanter dele samme kutt, og snu dem til de passer i hverandre. Maskinen gjør ikke det for deg. Fire sirkler på 10 cm klipt ut av en plate på 20 × 20 cm bruker 314 av 400 kvadratcentimeter. Fire kvadrater på 10 cm bruker alt.`,
       { tenk: "Hva kan en maskin aldri vite om det du lager?", svar: "Hva det er til, om målet du skrev inn, var riktig målt, om det blir tungt, skarpt eller stygt, og om noen trenger det. Den kan heller ikke vite at du mente centimeter når du skrev millimeter." },
       verksted(2, "Telefonstativ uten lim", { tid: "to skoletimer", trenger: "stiv bølgepapp 25 × 35 cm, helst 3 mm tykk, linjal, blyant, papirkniv, stållinjal, skjæreunderlag. Eller: tegneprogram og laserkutter.", bytt: "To lag papp fra en eske, limt sammen med bølgene på tvers av hverandre. Mål tykkelsen etterpå.", trygt: "Tre lette drag med kniven er tryggere enn ett hardt. Hånda som holder linjalen, ligger bak bladet. Kniven inn mellom hvert kutt." }),
       { f: fig(640, 274, G(36, 32, 1.1, P("M0 160V0H120V160H93V100H90V160H33V100H30V160Z", TRE) + mm(0, -5, 120, -5, "120", { s: 16 }) + mm(-9, 160, -9, 0, "160", { s: 16 }) + mm(62, 100, 62, 160, "60", { s: 16 })) + TX(102, 246, "rygg (1 stk.)") + G(236, 208, 1.4, P("M0 0V-120H30V-60H33V-120H45V-20H90V-35H100V0Z", TRE) + mm(0, 5, 100, 5, "100", { under: 1, s: 13 }) + TX(66, -26, "20", { s: 13, f: BLA, v: 700 }) + TX(113, -20, "35", { s: 13, f: BLA, v: 700 }) + TX(62, -98, "60", { s: 13, f: BLA, v: 700 }) + TX(-14, -56, "120", { s: 13, f: BLA, v: 700 })) + TX(306, 264, "side (2 stk.)") + G(456, 208, 1.2, P("M31 0V-160h3V0Z", "#c49a60") + P("M0 0V-120H45V-20H90V-35H100V0Z", TRE) + P("M81 -20L33 -160l8 -3L89 -23Z", "#5b6670") + strek("M-14 0H128", S, 3)) + TX(520, 246, "satt sammen"), "Delene til stativet. Ryggen er 120 ganger 160 millimeter med to spor nedenfra, 60 dype. Siden er 100 lang og 120 høy, med et spor ovenfra som er 60 dypt, 30 fra bakkanten. Foran er den 20 høy med en kant på 35. Til høyre står stativet ferdig med en telefon i."), t: "Mål i mm. Sporene i ryggen begynner 30 mm fra hver kant.", stor: true },
@@ -273,7 +354,7 @@ bok("kunst-9", { navn: "Kunst og håndverk 9", under: "Ikke søkt om", fag: ["ku
     { navn: "Skulptur, relieff og installasjon", ferd: ["kh9-skulptur"], antall: [1, 1, 2, 1, 1], inn: [
       `Fredag 22. januar ringer Kåre Myhre til skolen. Det har kommet en til. Den sitter på stolpen ved hjørnet av den gamle fabrikken og er av brent leire, rund som et kinn. Den ene siden er glatt og den andre ru.
 
-      Klassen tar den med lommelykter, for klokka er halv fire og det er alt i ferd med å bli mørkt. Åsne holder lykta helt inntil stolpen, så lyset stryker bortover tingen.`,
+      Klassen tar den med lommelykter, for klokka er fire og det er alt i ferd med å bli mørkt. Åsne holder lykta helt inntil stolpen, så lyset stryker bortover tingen.`,
       { rad: [{ f: fig(200, 220, R(0, 0, 200, 176, "#2c3136", 4, 0) + G(100, 88, 1, ting(8)) + TX(100, 208, "lys rett forfra", { s: 19 }), "Ting nummer 8 lyst opp rett forfra. Den ser flat ut."), t: "" }, { f: fig(200, 220, R(0, 0, 200, 176, "#1e2226", 4, 0) + G(100, 88, 1, ting(8)) + P("M108 48q42 4 36 46q-4 34 -40 32q26 -36 4 -78Z", "#1e2226", 0, S, 'opacity=".62"') + P("M60 84q2 -28 32 -32q-20 14 -24 40Z", "#fff3dd", 0, S, 'opacity=".55"') + TX(100, 208, "lys fra siden", { s: 19 }), "Ting nummer 8 lyst opp fra venstre. Den venstre siden er lys, den høyre ligger i skygge, og formen er tydelig."), t: "" }, { f: fig(200, 220, R(0, 0, 200, 176, "#1e2226", 4, 0) + hakk(6, 12, 60, 176) + strek("M12 60H188", "#f1e6c8", 3) + TX(100, 208, "kanten under", { s: 19 }), "Undersiden av ting nummer 8, en smal kant med seks hakk."), t: "" }], t: "Den samme tingen, tre plasseringer av lykta" },
       `Da ser hun to ting ingen har skrevet opp. Øverst er det et felt på størrelse med en tommel som er blankere enn resten. Og på undersiden er det seks små hakk.
 
@@ -282,23 +363,37 @@ bok("kunst-9", { navn: "Kunst og håndverk 9", under: "Ikke søkt om", fag: ["ku
       `### Tre måter å lage form på
       Du kan **ta bort**, som når du hogger i stein og ikke angrer. Du kan **legge til**, som i leire, der alt kan gjøres om. Eller du kan **støpe**, og da er det tomrommet du lager først.`,
       { rad: [{ f: F.kunstverk("vigeland_ibsen", { tittel: true, maks: 280 }), t: "Ta bort: marmor" }, { f: F.kunstverk("nok", { tittel: true, maks: 230 }), t: "Legge til: leire" }] },
-      `Vigeland har latt steinen være ru under hodet til Ibsen, så du ser merkene etter verktøyet. Det glatte ansiktet virker glattere og mer levende ved siden av. Hodet fra Nok-kulturen i Nigeria er rundt 1500 til 2000 år gammelt. Det er bygd i leire, med hull i øynene. Formen er enkel, og blikket er sterkt likevel.
+      `Vigeland har latt steinen være ru under hodet til Ibsen, så du ser merkene etter verktøyet. Det glatte ansiktet virker glattere og mer levende ved siden av. Hodet fra Nok-kulturen i Nigeria er mellom 1400 og 2000 år gammelt. Det er bygd i leire, med hull i øynene. Formen er enkel, og blikket er sterkt likevel.
 
-      Skulpturer som står fritt, kaller vi **friskulptur**. Sitter formen fast på en flate, er det et **relieff**. En mynt er et relieff du har i lomma.`,
+      Skulpturer som står fritt, kaller vi **friskulptur**. Sitter formen fast på en flate, er det et **relieff**. En mynt er et relieff du har i lomma.
+
+      Mellom figuren og gulvet står ofte en **sokkel**. Den løfter tingen opp i øyehøyde, og den sier «se her». Noen kunstnere tar den bort med vilje, så figuren står på samme gulv som deg. Prøv med en skrutrekker: på bordet, så på en eske med hvitt papir over.
+
+      Store figurer i leire trenger et **skjelett** inni, bøyd av ståltråd eller netting, ellers siger de. Skjelettet bestemmer stillingen. Leira er bare kroppen utenpå.`,
+      `### Den viktigste er størst
+      I gamle relieffer fra Egypt og Benin er kongen ofte mye større enn soldatene ved siden av. Han var ikke det. Størrelsen viser **makt**, ikke avstand, og det kalles **verdiperspektiv**. Du finner det samme på filmplakater, der helten er på størrelse med en by.`,
       `### Tomrommet er også form
       Se på hodepryden fra Mali. Den er skåret av tre og metall og festes på en flettet hette under en dans som hyller jordbruk. Hvor er det tre, og hvor er det luft? Hornene, nakken og manken er tegnet like mye av hullene som av treet.`,
       verk("ciwara", "Dekk til figuren med hånda, og se bare på mellomrommene. De har rytme.", 250),
       `### Støping snur alt
-      Trykker du en knapp i leire og heller gips i avtrykket, får du knappen igjen. Men det du *graver* ned, kommer *opp*, og det du bygger opp, blir en grop. Venstre blir høyre. Tenk som en stempelmaker.`,
+      Trykker du en knapp i leire og heller gips i avtrykket, får du knappen igjen. Men det du *graver* ned, kommer *opp*, og det du bygger opp, blir en grop. Venstre blir høyre. Tenk som en stempelmaker.
+
+      Avtrykket i leira kalles en **negativ form**. Det du støper i den, er den *positive*. En kakeform er negativ, og kaka er positiv, helst.`,
       { f: fig(640, 200, G(10, 20, 1, P("M0 110V40H60q14 44 40 0h20l12 24l12 -24h46V110Z", LEIRE) + TX(95, 150, "leire: det dype …", { s: 19 })) + pil(218, 90, 250, 90) + G(268, 20, 1, P("M0 110V40H60q14 44 40 0h20l12 24l12 -24h46V110Z", LEIRE) + P("M0 40V0H190V40H144l-12 24l-12 -24H100q-26 44 -40 0Z", "#f3f1ea") + TX(95, 150, "hell i gips", { s: 19 })) + pil(474, 90, 498, 90) + G(512, 20, .62, P("M0 110V40H46l12 -24l12 24h20q26 -44 40 0h60V110Z", "#f3f1ea")) + TX(572, 170, "… blir høyt", { s: 19 }), "Tverrsnitt av støping. Fordypninger i leira fylles med gips. Når gipsen snus, stikker de samme formene opp."), stor: true },
       `### Større er tyngre enn du tror
       Gjør du en skulptur dobbelt så høy, blir den også dobbelt så bred og dobbelt så dyp. Da trengs 2 · 2 · 2 = 8 ganger så mye materiale, og den blir åtte ganger så tung. Derfor er store skulpturer oftest hule.`,
       { eks: "En modell av en skulptur er 20 cm høy og veier 0,6 kg i massiv gips. Den skal bli 80 cm høy. Hva ville den veid, massiv?", los: ["80 : 20 = 4 ganger så høy.", "4 · 4 · 4 = 64 ganger så mye gips.", "64 · 0,6 kg = 38,4 kg.", "Lag den hul, eller bygg den på en kjerne av isopor eller netting."] },
       `### Når rommet er materialet
-      En **installasjon** er kunst du går inn i. Kinesiske Ai Weiwei dekket i 2010 gulvet i en enorm hall i London med omtrent hundre millioner solsikkefrø av porselen, laget og malt for hånd. Ett frø er ingenting. Hundre millioner er et landskap. Mange arbeid av den typen er **stedsspesifikke**: Flytter du dem, er de noe annet.
+      En **installasjon** er kunst du går inn i. Kinesiske Ai Weiwei dekket i 2010 gulvet i en enorm hall i London med omtrent hundre millioner solsikkefrø av porselen, laget og malt for hånd. Ett frø er ingenting. Hundre millioner er et landskap. Mange arbeider av den typen er **stedsspesifikke**: Flytter du dem, er de noe annet.
+
+      Det finnes flere måter å la være å lage en figur på en sokkel:
+
+      - **Assemblage** er en skulptur satt sammen av ting som finnes. Picasso laget i 1942 et tyrehode av et sykkelsete og et styre.
+      - **Land art** er laget i og av landskapet. Robert Smithson la i 1970 en spiral av stein ut i en saltsjø i Utah. Den er over fire hundre meter lang, og i lange perioder har den ligget under vann.
+      - **Performance** er kunst der handlingen er verket. Når den er over, finnes bare minnet, og kanskje et bilde.
 
       Er de åtte tingene i Straumhamn en installasjon? Rønnaug lar spørsmålet stå på tavla.`,
-      verksted(3, "Støpt relieff", { tid: "to timer, og et døgn til tørking", trenger: "omtrent 1 kg leire, kjevle, to lister på 1 cm, pappstrimler 4 cm høye, modellerpinner, 200 g gips, 1,3 dl vann, engangsbeger, pinne til å røre med, forkle, støvmaske.", bytt: "Leira kan brukes om igjen, men ikke bland den med leire som skal brennes: Gipsrester sprenger i ovnen. Uten gips kan du stoppe ved leirplata og fotografere den i sidelys.", trygt: "Støvmaske når pulveret helles. Gips blir varm når den stivner. Støp **aldri** på hud eller rundt fingre, for det kan gi alvorlige brannskader. Gipsrester i søpla, aldri i vasken." }),
+      verksted(3, "Støpt relieff", { tid: "to timer, og et døgn til tørking", trenger: "omtrent 1 kg leire, avispapir til bordet, kjevle, to lister på 1 cm, pappstrimler 4 cm høye, modellerpinner, 200 g gips, 1,3 dl vann, engangsbeger, pinne til å røre med, bøtte med vann, forkle, støvmaske.", bytt: "Leira kan brukes om igjen, men ikke bland den med leire som skal brennes: Gipsrester sprenger i ovnen. Uten gips kan du stoppe ved leirplata og fotografere den i sidelys.", trygt: "Læreren måler opp gipsen. Støvmaske på når pulveret drysses. Gips blir varm når den stivner. Støp **aldri** på hud eller rundt fingre, for det kan gi alvorlige brannskader. Vask hendene etterpå. Gipsrester går i restavfallet, aldri i vasken." }),
       { f: fig(640, 220, [["1 Leire, 10 × 10", R(20, 60, 130, 70, LEIRE, 2) + strek("M36 84q20 -18 40 0t40 0M50 108h60", MORK, 3)], ["2 Tre dybder", R(10, 90, 150, 40, LEIRE, 2) + P("M26 90v10h26v-10M66 90v20h26v-20M108 90v30h30v-30", "#f7f2ea", 2) + TX(39, 82, "2", { s: 17, f: BLA }) + TX(79, 82, "5", { s: 17, f: BLA }) + TX(123, 82, "8", { s: 17, f: BLA })], ["3 Kant og gips", R(18, 92, 134, 40, LEIRE, 0) + R(18, 62, 134, 30, "#f3f1ea", 0) + R(10, 34, 9, 98, "#c9a469", 0) + R(151, 34, 9, 98, "#c9a469", 0)], ["4 Løft av, puss", R(24, 90, 120, 40, "#f3f1ea", 2) + P("M34 90v-8h24v8M70 90v-16h24v16M102 90v-26h28v26", "#f3f1ea", 2)]].map(([t, s], i) => G(i * 160, 20, .94, s + TX(84, 172, t, { s: 19 }))).join(""), "Fire steg i støping av relieff: en leirplate med motiv, spor i tre dybder på 2, 5 og 8 millimeter, en kant av papp med gips over leira, og det ferdige relieffet der sporene stikker opp."), stor: true },
       `1. Kjevle leira ut mellom listene. Skjær en plate på 10 × 10 cm.
       2. Velg et motiv fra et sted du går forbi hver dag: en dør, en rist, en gren mot himmelen. Tegn det **speilvendt** hvis det har bokstaver.
@@ -306,7 +401,8 @@ bok("kunst-9", { navn: "Kunst og håndverk 9", under: "Ikke søkt om", fag: ["ku
       4. Sett pappstrimler tett rundt. Tett skjøtene med leirpølser på utsiden.
       5. Ha vannet i begeret først. Dryss gipsen i, vent et minutt, og rør rolig til den er som drikkeyoghurt. Posen bestemmer hvis den sier noe annet.
       6. Hell i ett hjørne, og la det flyte. 200 cm³ gir et lag på 2 cm over 100 cm². Bank lett i bordet, så boblene stiger.
-      7. La det stå til gipsen er blitt varm og så kald igjen. Dra av leira, skyll i en bøtte, og la relieffet tørke til neste dag.`,
+      7. La det stå til gipsen er blitt varm og så kald igjen. Dra av leira, skyll relieffet i bøtta, og la det tørke til neste dag.
+      8. La bøtta stå til neste dag. Da har gipsen sunket. Hell av det klare vannet, og ha bunnfallet i restavfallet.`,
       etter("du kan peke ut hva som ligger foran, i midten og bak, også når lyset er slått av og du bare har en lykt fra siden", "Små hull er luftbobler: Fyll dem med tynn gips. Sitter leira fast i kantene, var de for bratte. Pirk ut med en tannstikker", "Lag to avstøpninger av samme form: én med blyant gnidd inn i det dype, én hvit. Eller mal den svart og puss toppene"),
       skisse(1, "tre toner", `Sett et egg eller en appelsin på et hvitt ark, med én lampe fra siden. Tegn den to ganger, 6 cm høy.
 
@@ -332,8 +428,18 @@ bok("kunst-9", { navn: "Kunst og håndverk 9", under: "Ikke søkt om", fag: ["ku
       { f: F.livslop({ ting: "tskjorte" }), t: "Hver runde innover i sirkelen er billigere enn å begynne på nytt utenfra." },
       `Tallene er store. En undersøkelse fra rundt 2016 fant at hver person i Norge eide omtrent 359 plagg i snitt, og at rundt hvert femte plagg sjelden eller aldri ble brukt. Siden 1. januar 2025 skal kommunene samle inn ødelagte tekstiler for seg, så de ikke brennes sammen med restavfallet.`,
       { eks: "En jakke til 1200 kr blir brukt 300 ganger. En genser til 300 kr blir brukt 10 ganger. Hva koster de per gang?", los: ["Jakka: 1200 : 300 = 4 kr per gang.", "Genseren: 300 : 10 = 30 kr per gang.", "Koster det 200 kr å bytte glidelåsen, og jakka blir brukt 200 ganger til, blir det (1200 + 200) : 500 = 2,80 kr per gang."] },
+      `### Laget for å gå i stykker?
+      Noen ting er vanskelige å reparere fordi ingen tenkte på det. Andre er det med vilje. Når et produkt er laget slik at det må byttes ut før det hadde trengt det, kalles det **planlagt foreldelse**. Tre spørsmål avslører mye:
+
+      - Kan den **demonteres**, altså tas fra hverandre uten å ødelegges? Skruer kan løsnes. Lim kan ikke.
+      - Finnes det **reservedeler**, og kan du kjøpe bare den delen?
+      - Hva slites først, og er det den delen som er lettest å komme til?
+
+      Tingene i Straumhamn sitter fast med slangeklemmer. Fire omdreininger med en skrutrekker, og de er løse. Den som lagde dem, visste at de skulle kunne tas av.`,
+      `### Grønt på utsiden
+      «Bevisst kolleksjon» på en lapp betyr ingenting i seg selv. Å få noe til å virke mer miljøvennlig enn det er, kalles **grønnvasking**. Se etter tall, og etter hva tallet gjelder: «30 prosent resirkulert» kan bety hele plagget, eller bare knappene. Et løfte uten tall er pynt.`,
       `### Synlig er også et valg
-      På 1800-tallet styrket japanske bønder og fiskere arbeidsklærne sine med tette rader av forsting. Lapp ble lagt på lapp, og stingene ble til mønstre. Teknikken heter **sashiko**. I dag blir den brukt av folk som vil vise at noe er reparert, i stedet for å skjule det.`,
+      På 1800-tallet styrket japanske bønder og fiskere arbeidsklærne sine med tette rader av forsting. Lapp ble lagt på lapp, og stingene ble til mønstre. Teknikken heter **sashiko**. I dag blir den brukt av folk som vil vise at noe er reparert, i stedet for å skjule det. Det kalles **synlig reparasjon**. Lappen forteller at noen brydde seg nok til å bruke en kveld på den.`,
       { f: fig(640, 210, G(10, 8, 1, R(0, 0, 190, 150, "#34506b", 3) + seri(6, r => strek(`M10 ${20 + r * 22}H180`, "#f2eee2", 3, 'stroke-dasharray="11 6"')) + TX(95, 182, "rader", { s: 19 })) + G(225, 8, 1, R(0, 0, 190, 150, "#34506b", 3) + seri(5, r => strek(`M10 ${20 + r * 27}H180`, "#f2eee2", 3, 'stroke-dasharray="11 6"')) + seri(7, k => strek(`M${15 + k * 27} 10V142`, "#f2eee2", 3, 'stroke-dasharray="11 6"')) + TX(95, 182, "ruter", { s: 19 })) + G(440, 8, 1, R(0, 0, 190, 150, "#34506b", 3) + seri(4, r => strek(`M10 ${34 + r * 32}l21 -20l21 20l21 -20l21 20l21 -20l21 20l21 -20l21 20`, "#f2eee2", 3, 'stroke-dasharray="11 6"')) + TX(95, 182, "sikksakk", { s: 19 })), "Tre mørkeblå stoffbiter med lyse forsting i rader, ruter og sikksakk."), t: "Tegn mønsteret med kritt og linjal først. Stingene på oversiden er litt lengre enn mellomrommene.", stor: true },
       `Amishkvinner i USA har sydd tepper av store, ensfargede ullstykker. Dette er fra 1892. Det er nesten to meter bredt og er bygd av firkanter og bånd. Små sting holder lagene sammen og lager et eget mønster i overflaten.`,
       verk("amishteppe", "Hvor få former er det egentlig? Tell dem.", 360),
@@ -355,6 +461,7 @@ bok("kunst-9", { navn: "Kunst og håndverk 9", under: "Ikke søkt om", fag: ["ku
     ], oppg: [
       { grad: 1, sp: "Sett i rekkefølge etter hvor mye av arbeidet som blir tatt vare på, mest først: redesign, reparasjon, materialgjenvinning.", svar: "Reparasjon, redesign, materialgjenvinning." },
       { grad: 2, sp: "Et par bukser koster 800 kr og blir brukt 200 ganger. Hva koster de per gang?", svar: "800 : 200 = 4 kr." },
+      { grad: 3, sp: "Et par hodetelefoner har batteri som er limt inn. En lapp på esken sier «Nå 100 % grønnere». Hva er problemet med batteriet, og hva er problemet med lappen?", svar: "Batteriet slites først, og når det er limt inn, kan det ikke byttes, så alt må kastes. Lappen er grønnvasking: Grønnere enn hva, og hvordan er det målt?" },
       { grad: 3, sp: "Hvorfor syr du over hjørnene i bunnen av nettet, i stedet for å la dem være spisse?", svar: "Da får nettet en flat bunn med bredde, så det kan stå, og vekta fordeles på en flate i stedet for å samles i en søm." },
       { grad: 4, sp: "Finn noe hjemme eller på skolen som er ødelagt. Skriv hva som må til for å gjøre det helt, hvor lang tid det tar, og hva som stopper folk fra å gjøre det.", svar: "For eksempel: En ryggsekk med ødelagt glidelås. Ofte er det bare løperen som er slitt, og den kan byttes på ti minutter. Folk stopper fordi de ikke vet at løperen kan kjøpes alene. Et godt svar skiller mellom det som er *vanskelig*, og det som bare er *ukjent*." },
       { grad: 5, sp: "En butikk selger nye bukser med ferdiglagde hull og påsydde lapper. Er det reparasjon, redesign eller noe annet? Begrunn.", svar: "Ingen av delene. Buksa er ny, og lappene styrker ingenting som var slitt. Butikken låner uttrykket fra reparerte klær som et tegn på at noe er levd i. Hullene gjør i tillegg at buksa varer kortere. Noen vil svare at det er en stil som alle andre, og det er greit hvis svaret sier hva lappen *betyr* i de to tilfellene." }
