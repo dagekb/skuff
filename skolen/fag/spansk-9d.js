@@ -90,9 +90,9 @@ const tekster = t => t.trim().split(/\n(?=# )/).map(b => { const l = b.split("\n
 const lesing = (l, k = 4) => (r, n) => { const x = r.av(vindu(l, n, 6, .45)); return { passasje: { tittel: x.tittel, tekst: x.tekst, ...ES, ...(x.fig ? { fig: x.fig() } : {}) }, deler: r.trekk(x.sp.map((s, i) => [i, s]), k).sort((a, b) => a[0] - b[0]).map((y, i) => i || !x.gloser ? y[1] : { ...y[1], hint: `${y[1].hint} Ord i teksten: ${x.gloser}` }) }; };
 
 /* ---------- Bilder ---------- */
-const navnPaa = (b, k) => BILDER[b].deler[k][0].replace(/-?\n/g, m => m[0] === "-" ? "" : " "), delene = b => Object.keys(BILDER[b].deler), kan = b => typeof BILDER !== "undefined" && BILDER[b];
-const TR = (b, l) => (r, n) => { if (!BILDER[b]) return TR0(b)(); const k = r.av(l || delene(b)), s = navnPaa(b, k); return r.sjanse(.4) ? { type: "trykk", bilde: b, sp: "Hør, og trykk på det du hører.", ...hor(s), svar: k, ...(l ? { blant: l } : {}), losning: `Du hørte <${s}>.`, hint: "Hør en gang til. Hvilket ord kjenner du?" } : { type: "trykk", bilde: b, sp: `Trykk på <${s}>.`, svar: k, ...(l ? { blant: l } : {}), losning: `Dette er <${s}>.`, hint: "Begynn med å utelukke det du vet hva heter." }; };
-const SPOR = (b, l) => (r, n) => { if (!BILDER[b]) return TR0(b)(); const K = l || delene(b), k = r.av(K), s = navnPaa(b, k), fig = F.bilde(b, { spor: k, anim: false }); return n < 3 ? V("Hva heter delen med spørsmålstegnet?", s, andre(r, K.map(q => navnPaa(b, q)), s), `Det er <${s}>.`, { ...ES, fig, hint: "Se på hele tegningen. Hva ligger rundt?" }) : TE("Skriv på spansk hva delen med spørsmålstegnet heter.", [s, s.replace(/^(el|la|los|las) /, "")], `Det er <${s}>.`, { fig, hint: `Ordet begynner på «${s.replace(/^(el|la|los|las) /, "")[0]}».` }); };
+const navnPaa = (b, k) => BILDER[b].deler[k][0].replace(/-?\n/g, m => m[0] === "-" ? "" : " "), delene = b => Object.keys(BILDER[b].deler).filter(k => k !== "aqui"), kan = b => typeof BILDER !== "undefined" && BILDER[b];
+const TR = (b, l) => (r, n) => { const k = r.av(l || delene(b)), s = navnPaa(b, k); return r.sjanse(.4) ? { type: "trykk", bilde: b, sp: "Hør, og trykk på det du hører.", ...hor(s), svar: k, ...(l ? { blant: l } : {}), losning: `Du hørte <${s}>.`, hint: "Hør en gang til. Hvilket ord kjenner du?" } : { type: "trykk", bilde: b, sp: `Trykk på <${s}>.`, svar: k, ...(l ? { blant: l } : {}), losning: `Dette er <${s}>.`, hint: "Begynn med å utelukke det du vet hva heter." }; };
+const SPOR = (b, l) => (r, n) => { const K = l || delene(b), k = r.av(K), s = navnPaa(b, k), fig = F.bilde(b, { spor: k, anim: false }); return n < 3 ? V("Hva heter delen med spørsmålstegnet?", s, andre(r, K.map(q => navnPaa(b, q)), s), `Det er <${s}>.`, { ...ES, fig, hint: "Se på hele tegningen. Hva ligger rundt?" }) : TE("Skriv på spansk hva delen med spørsmålstegnet heter.", [s, s.replace(/^(el|la|los|las) /, "")], `Det er <${s}>.`, { fig, hint: `Ordet begynner på «${s.replace(/^(el|la|los|las) /, "")[0]}».` }); };
 // Glosetema: litt over halvparten kommer fra gloselista, resten er egne oppgaver
 const glosetema = (o, G, egne, andel = .55) => ferd({ ...o, rask: (r, n) => F.es.raskGlose(G, r, n), oppgave: (n, r) => r.sjanse(andel) ? F.es.gloser(G, n, r) : r.av(egne[n - 1].filter(Boolean))(r, n) });
 const G = t => L(t).map(x => del(x)).map(([es, nb, s, nbs]) => { if (!nbs) throw new Error("Glose mangler noe: " + es); return [es.replace(/ = /g, "|"), nb.replace(/ = /g, "|"), s, nbs]; });
@@ -102,7 +102,6 @@ const T_ = (n, k) => F.es.tall(n, k);
 const gramtema = (o, S, [bo, let = [], van = []]) => { const b = bo ? [bo] : []; return ferd({ ...o, rask: B.rask(S.filter(x => x.h.rett[0].length < 16)), oppgave: grader([
   [...b, ...let, B.fyll(S), B.fyll(S), B.velg(S), B.betyr(S)], [...b, ...let, B.fyll(S), B.velg(S), B.finn(S), B.lytt(S)], [...b, ...let, B.hull(S), B.hull(S), B.finn(S), B.fylle(S), B.bygg(S)],
   [...b, ...van, B.hull(S), B.rett(S), B.fylle(S), B.bygg(S), B.flere(S)], [...b, ...van, B.skriv(S), B.skriv(S), B.rett(S), B.diktat(S), B.hull(S)]]) }); };
-/*DEV*/ if (true) { const b0 = F.bilde; if (!b0.dev) { const ok = b => BILDER[b]; F.bilde = (b, o) => ok(b) ? b0(b, o) : "<svg></svg>"; F.bilde.dev = 1; } } const TR0 = (b, l) => () => ({ type: "valg", sp: "MANGLER " + b, svar: "a", feil: ["b"], losning: "x" });
 
 /* ============================== DER DE SNAKKER SPANSK ============================== */
 // Påstander på spansk uten tekst: «påstand | Sant eller Galt || forklaring»
@@ -179,16 +178,16 @@ K <Está entre Nicaragua y Panamá.> Trykk på landet. | mellomamerika | CR || C
 K <Las islas Galápagos son de este país.> Trykk på landet. | soramerika | EC || Galápagosøyene hører til Ecuador.
 K <Está entre Honduras y Costa Rica.> Trykk på landet. | mellomamerika | NI || Nicaragua ligger mellom Honduras og Costa Rica.`);
 const LAQ = quiz(`N Hva heter den lange fjellkjeden på vestsiden av Sør-Amerika? | Andes | Alpene | Pyreneene | Himalaya || <La cordillera de los Andes> går fra Venezuela i nord til Chile og Argentina i sør.
-N Hva er Amazonas? | Ei elv og en regnskog | En ørken og en by | Ei øy i Karibia | En vulkan || <El río Amazonas> og <la selva amazónica>.
+N Hva er Amazonas? | Ei elv og en regnskog | En stor ørken langs kysten | Ei øy i Karibia | En vulkan || <El río Amazonas> og <la selva amazónica>.
 N Hvilket hav ligger vest for Sør-Amerika? | Stillehavet | Atlanterhavet | Middelhavet | Indiahavet || <El océano Pacífico> = Stillehavet.
 N Hvilket språk snakker flest i Brasil? | Portugisisk | Spansk | Fransk | Engelsk || Brasil var portugisisk koloni.
 B Hva kalles «Sør-Amerika» på spansk? | Sudamérica | Centroamérica | Norteamérica | Latinoamérica || <Sudamérica> eller <América del Sur>.
-N Hva er Atacama? | En av verdens tørreste ørkener | En regnskog i Brasil | En innsjø i Bolivia | Ei øy i Stillehavet || <El desierto de Atacama> ligger nord i Chile. Noen steder går det år mellom hver gang det regner.
-N Hva er spesielt med Titicacasjøen? | Den ligger ca. 3800 meter over havet | Den er verdens dypeste | Den er full av salt | Den er laget av mennesker || <El lago Titicaca> ligger høyt i Andes, og store båter går i rute der.
+N Hva er Atacama? | En av verdens tørreste ørkener | Den største regnskogen i Brasil | En innsjø i Bolivia | Ei øy i Stillehavet || <El desierto de Atacama> ligger nord i Chile. Noen steder går det år mellom hver gang det regner.
+N Hva er spesielt med Titicacasjøen? | Den ligger ca. 3800 meter over havet | Den er verdens dypeste | Den er full av salt | Den er laget av mennesker, for å gi strøm || <El lago Titicaca> ligger høyt i Andes, og store båter går i rute der.
 N Hvilket land er størst i areal av dem der spansk er hovedspråk? | Argentina | Mexico | Spania | Colombia || Argentina er ca. 2,8 millioner kvadratkilometer, Mexico ca. 2 millioner.
-N Hva er Salar de Uyuni i Bolivia? | En enorm slette av salt | En høy vulkan | En gammel inkaby | En foss || <La sal> = salt. Etter regn ligger det litt vann på sletta, og da speiler den himmelen.
+N Hva er Salar de Uyuni i Bolivia? | En enorm slette av salt | En høy vulkan | En gammel by bygd av inkaene | En foss || <La sal> = salt. Etter regn ligger det litt vann på sletta, og da speiler den himmelen.
 B Hvilket dyr bærer varer i Andes? | la llama | el cóndor | la tortuga | el jaguar || <La llama> er i slekt med kamelen og klarer seg godt i høyden.
-N Hvor ligger Patagonia? | Lengst sør i Argentina og Chile | Nord i Colombia | Midt i Mexico | På Cuba || Patagonia har isbreer, vind og få mennesker.
+N Hvor ligger Patagonia? | Lengst sør i Argentina og Chile | På grensa mellom Colombia og Panama | Midt i Mexico | På Cuba || Patagonia har isbreer, vind og få mennesker.
 N Hva heter folket som bygde Machu Picchu? | Inkaene | Mayaene | Aztekerne | Romerne || <Los incas> hadde riket sitt i Andes. Mayaene og aztekerne levde i Mellom-Amerika og Mexico.
 N Hvilken by i Bolivia har taubaner som kollektivtransport? | La Paz | Sucre | Lima | Quito || <El teleférico> går mellom La Paz og El Alto.
 N Hvorfor kalles området <Latinoamérica>? | Språkene der kommer fra latin | Romerne bodde der | De snakker latin der | Det er et urfolksord || Spansk, portugisisk og fransk er romanske språk, altså språk som stammer fra latin.
@@ -237,10 +236,10 @@ Las tortugas gigantes pueden pesar más de doscientos kilos y vivir más de cien
 
 Los animales no tienen miedo de las personas. Por eso hay muchas reglas para los turistas: hay que estar a dos metros de los animales, y no se puede llevar nada a casa. Ni una piedra.
 % existen = finnes, ningún otro lugar = ikke noe annet sted, pesar = veie, la hierba = gress, una piedra = en stein
-N Hvor ligger Galápagos? | I Stillehavet, langt fra kysten | I Karibia, nær Cuba | I en innsjø i Andes | I Atlanterhavet || <En el océano Pacífico, a unos mil kilómetros de la costa de Ecuador.>
+N Hvor ligger Galápagos? | I Stillehavet, langt fra kysten | I Karibia, nær Cuba | I en innsjø høyt oppe i Andes | I Atlanterhavet || <En el océano Pacífico, a unos mil kilómetros de la costa de Ecuador.>
 N Hva gjør skilpaddene mye? | Sover | Svømmer | Løper | Slåss || <Duermen mucho.>
 +Hvor mange meter unna dyrene må turistene holde seg? | 2 || <Hay que estar a dos metros de los animales.>
-N Hvorfor er det så mange regler? | Dyrene er ikke redde for folk | Dyrene er farlige | Øyene er private | Det er for få båter || <Los animales no tienen miedo de las personas. Por eso …>
+N Hvorfor er det så mange regler? | Dyrene er ikke redde for folk | Dyrene er farlige og kan bite folk | Øyene er private | Det er for få båter || <Los animales no tienen miedo de las personas. Por eso …>
 S Los turistas pueden llevar piedras a casa. | Galt || <No se puede llevar nada a casa. Ni una piedra.>
 F Hvilke dyr nevnes? | skilpadder ; iguaner ; pingviner | lamaer ; aper || <Tortugas, iguanas, pingüinos.>
 # Donde nunca llueve
@@ -250,9 +249,9 @@ El cielo está casi siempre limpio y no hay luz de ciudades. Por eso los astrón
 
 A veces, después de una lluvia rara, pasa algo increíble: millones de semillas despiertan y el desierto se llena de flores. Los chilenos lo llaman «el desierto florido». Dura unas semanas, y luego todo vuelve a ser arena.
 % seco = tørr, el cielo = himmelen, construir = bygge, las semillas = frøene, se llena de = fylles av, la arena = sand
-N Hvorfor bygger de teleskoper i Atacama? | Himmelen er klar og mørk | Det er mange turister | Det er billig der | Det er varmt om natta || <El cielo está casi siempre limpio y no hay luz de ciudades.>
+N Hvorfor bygger de teleskoper i Atacama? | Himmelen er klar og mørk | Det er mange turister som betaler | Det er billig der | Det er varmt om natta || <El cielo está casi siempre limpio y no hay luz de ciudades.>
 N Hva trenger turistene om natta? | Lue og hansker | Solkrem | Badetøy | Paraply || <De noche hace tanto frío que necesitan gorro y guantes.>
-N Hva er <el desierto florido>? | Når ørkenen blomstrer etter regn | En park i Santiago | Et teleskop | En storm av sand || <Millones de semillas despiertan y el desierto se llena de flores.>
+N Hva er <el desierto florido>? | Når ørkenen blomstrer etter regn | En stor park i hovedstaden Santiago | Et teleskop | En storm av sand || <Millones de semillas despiertan y el desierto se llena de flores.>
 S El desierto está siempre lleno de flores. | Galt || Det varer bare noen uker, og det skjer sjelden.
 N Hvor i Chile ligger ørkenen? | I nord | I sør | Ved hovedstaden | På ei øy || <En el norte de Chile.>
 # Un país sin ejército
@@ -264,7 +263,7 @@ Los costarricenses se llaman a sí mismos «ticos». Cuando los saludas, no dice
 % el ejército = hæren, los soldados = soldatene, protegida = vernet, los perezosos = dovendyrene, las ranas = froskene, saludar = hilse
 N Hva har Costa Rica vært uten siden 1948? | En hær | Et sykehus | En president | Skoler || <No tiene ejército desde 1948.>
 N Hvor stor del av landet er vernet natur? | Rundt en fjerdedel | Rundt halvparten | Nesten ingenting | Alt || <Una cuarta parte> = en fjerdedel.
-N Hva betyr <pura vida> ifølge teksten? | Mye forskjellig, for eksempel «bra» og «takk» | Bare «hei» | «Jeg er sliten» | «Ha det» || Det brukes som <bien, gracias, de nada, hola> og <no pasa nada>.
+N Hva betyr <pura vida> ifølge teksten? | Mye forskjellig, for eksempel «bra» og «takk» | Bare «hei» | Bare «jeg er sliten og vil hjem nå» | «Ha det» || Det brukes som <bien, gracias, de nada, hola> og <no pasa nada>.
 N Hva kaller folk fra Costa Rica seg selv? | Ticos | Gauchos | Incas | Ricos || <Se llaman a sí mismos «ticos».>
 S Costa Rica está al lado de México. | Galt || Landet ligger mellom Nicaragua og Panama.
 F Hvilke dyr nevnes? | dovendyr ; aper ; frosker | skilpadder ; bjørner || <Perezosos, monos y ranas.>
@@ -277,9 +276,9 @@ Debajo de la sal hay litio, un metal que se usa en las baterías de los móviles
 % la carretera = landeveien, conducir = kjøre, plano = flat, las señales = skiltene, un espejo = et speil, el litio = litium, el bolsillo = lomma
 N Hva jobber onkelen med? | Han kjører lastebil | Han selger salt | Han er guide | Han lager batterier || <Mi tío conduce un camión.>
 N Hva skjer når det har regnet? | Bakken blir som et speil | Saltet forsvinner | Det blir skog der | Veien stenges for alltid || <El suelo es como un espejo.>
-N Hvorfor kan det være litt av Bolivia i lomma di? | Mobilbatterier inneholder litium | Penger lages av salt | Skjermen er av salt | Alle mobiler lages i Bolivia || <Litio, un metal que se usa en las baterías de los móviles.> <Quizás> = kanskje.
+N Hvorfor kan det være litt av Bolivia i lomma di? | Mobilbatterier inneholder litium | Penger lages av salt | Skjermen er av salt | De fleste mobiler er laget i Bolivia || <Litio, un metal que se usa en las baterías de los móviles.> <Quizás> = kanskje.
 S En el Salar de Uyuni hay muchas señales. | Galt || <No hay árboles, no hay casas y no hay señales.>
-N Hva synes onkelen om saltsletta? | Vakker, men vanskelig å kjøre på | Stygg og kald | Kjedelig | Farlig på grunn av dyr || <Es muy bonito. Y es horrible para conducir.>`);
+N Hva synes onkelen om saltsletta? | Vakker, men vanskelig å kjøre på | Stygg og kald | Kjedelig | Farlig, på grunn av alle dyrene der || <Es muy bonito. Y es horrible para conducir.>`);
 const LAF = [["es-machu", "Machu Picchu, Perú"], ["es-andes", "los Andes"], ["es-chichen", "Chichén Itzá, México"], ["es-habana", "La Habana, Cuba"], ["es-alhambra", "la Alhambra, España"], ["es-sagrada", "la Sagrada Familia, España"]];
 const LAH = { "es-machu": "Inkaene bygde Machu Picchu høyt i fjellene på 1400-tallet.", "es-andes": "Andes med lamaer og en innsjø.", "es-chichen": "Trappepyramiden i Chichén Itzá er bygd av mayaene.", "es-habana": "Malecón, strandpromenaden i Havanna, med veteranbiler.", "es-alhambra": "Alhambra i Granada er et palass fra tida da muslimer styrte der.", "es-sagrada": "Kirka La Sagrada Familia i Barcelona er tegnet av Antoni Gaudí." };
 const bildeHva = l => (r, n) => { const [b, s] = r.av(LAF.filter(x => l.includes(x[0]))); return V("<¿Qué lugar es?>", s, andre(r, LAF.map(x => x[1]), s), LAH[b], { ...ES, fig: F.bilde(b, { anim: false }), hint: "Se på bygningene og landskapet. Er det fjell, by eller tropisk skog?" }); };
@@ -330,18 +329,18 @@ N Hva fyller man en <piñata> med? | Godteri | Vann | Blomster | Mais || Barna f
 N Hvilket verdenshjørne har Mexico grense mot USA i? | Nord | Sør | Øst | Vest || <México está al sur de Estados Unidos.>
 F Hva kan stå på et <altar de muertos>? | bilder av de døde ; stearinlys ; mat de likte | juletre ; påskeegg || Man setter fram det personen var glad i.
 N Hvordan er stemningen på de dødes dag? | Både minnestund og fest | Stille og helt uten mat | Skummel, som en skrekkfilm | Sint og høylytt || Man minnes dem man er glad i, med mat, musikk og latter.
-N Hva er midt i flagget til Mexico? | En ørn med en slange | En sol med ansikt | En pyramide | Fire stjerner || <Un águila, una serpiente y un cactus.> Motivet kommer fra fortellingen om hvordan aztekerne fant stedet der de skulle bygge byen sin.
+N Hva er midt i flagget til Mexico? | En ørn med en slange | En gul sol med et ansikt | En pyramide | Fire stjerner || <Un águila, una serpiente y un cactus.> Motivet kommer fra fortellingen om hvordan aztekerne fant stedet der de skulle bygge byen sin.
 N Hvilket folk bygde Chichén Itzá? | Mayaene | Inkaene | Romerne | Spanjolene || <Los mayas.> Byen ligger på Yucatánhalvøya.
 N Hva heter aztekernes by, der Mexico by ligger nå? | Tenochtitlan | Machu Picchu | Tikal | Cusco || Byen lå på ei øy i en innsjø. Spanjolene tok den i 1521 og bygde oppå.
 B Hvilket ord kommer fra náhuatl, språket til aztekerne? | chocolate | mesa | libro | ventana || <Chocolate, tomate, aguacate> og <chile> kommer fra náhuatl.
 N Når feirer Mexico uavhengighetsdagen? | 16. september | 5. mai | 12. oktober | 1. november || Kvelden før roper folk <¡Viva México!> på torgene. 5. mai er noe annet: et slag i Puebla i 1862.
 N Hva er <pan de muerto>? | Et søtt brød til de dødes dag | Gammelt brød | En suppe | En kake til bursdager || Brødet er pyntet med biter som likner knokler.
-N Hva er en <quinceañera>? | En jente som fyller femten, og festen hennes | En lærer på videregående | En dans med femten par | En matrett || Femtenårsdagen feires stort mange steder i Latin-Amerika.
+N Hva er en <quinceañera>? | En jente som fyller femten, og festen hennes | En lærer på videregående | En gammel dans der femten par danser i ring | En matrett || Femtenårsdagen feires stort mange steder i Latin-Amerika.
 F Hvilke land grenser til Mexico? | USA ; Guatemala ; Belize | Cuba ; Colombia || Mexico har USA i nord og Guatemala og Belize i sør.
 N Hva er spesielt med akkurat Mexico blant landene der de snakker spansk? | Det har flest innbyggere | Det er minst | Det ligger lengst sør | Det er det eneste med kongehus || Mexico har rundt 130 millioner innbyggere (2024), langt flere enn Spania.
 N Hva sier man i Mexico når man tar telefonen? | ¿Bueno? | ¿Diga? | ¿Aló? | ¿Qué? || I Spania sier man <¿Diga?> eller <¿Sí?>, og mange steder i Sør-Amerika <¿Aló?>
 B Hvilket ord bruker man i Mexico for PC? | computadora | ordenador | teléfono | pantalla || I Spania sier man <ordenador>. Begge er riktige.
-N Hva er <papel picado>? | Fargerikt papir med utklipte mønstre | Et krydder | En avis | En slags tortilla || Det henges opp på tvers av gata til fester.
+N Hva er <papel picado>? | Fargerikt papir med utklipte mønstre | Et krydder | En avis | En slags tortilla som fylles med grønnsaker || Det henges opp på tvers av gata til fester.
 #Hvor mange urfolksspråk regner Mexico som egne nasjonale språk? | 68 || Språkinstituttet INALI regner 68, og náhuatl er det største. Over sju millioner snakket et av språkene i 2020.
 N Hva kalles dyret <ajolote>, som lever i kanalene sør i Mexico by? | Axolotl | Leguan | Beltedyr | Kolibri || Axolotlen er en salamander som er sterkt truet i naturen. Navnet er fra náhuatl.`.replace(/^#H/m, "# H"));
 const MXP = pastand(`En México se habla español. | Sant || Spansk er det største språket, men mange snakker også et urfolksspråk.
@@ -399,7 +398,7 @@ Mateo pone una taza de café delante de la foto. También pone un cuaderno peque
 N Hvem er alteret laget for? | Bestefaren til Mateo | Katten | Bestemor Carmen | En kjent sanger || <La foto del abuelo Ramiro.>
 N Hva setter Mateo foran bildet? | En kopp kaffe | En sykkel | Et glass vann | En hatt || <Mateo pone una taza de café delante de la foto.>
 N Hva har Mateo tegnet? | Bestefaren på sykkel | Katten på bordet | Bestemoren med blomster | En hodeskalle || <El abuelo en bicicleta, con el sombrero en la mano.>
-N Hvorfor blir ingen sinte på katten? | Bestefaren likte katter | Brødet var gammelt | Katten er syk | Ingen så det || <Al abuelo también le gustan los gatos.> De snakker om ham i nåtid, som om han fortsatt er der.
+N Hvorfor blir ingen sinte på katten? | Bestefaren likte katter | Brødet var gammelt | Katten er syk og veldig tynn | Ingen så det || <Al abuelo también le gustan los gatos.> De snakker om ham i nåtid, som om han fortsatt er der.
 S Las flores son naranjas. | Sant || <Flores naranjas.>
 F Hva ligger på bordet? | stearinlys ; blomster ; brød | gaver ; fisk || <Velas, flores naranjas, pan de muerto y la foto.>
 # Una ciudad sobre un lago
@@ -412,7 +411,7 @@ Hoy la ciudad está sobre barro. Hay iglesias inclinadas y escaleras con más pe
 N Hvilket problem har Mexico by? | Den synker | Den brenner | Den mangler folk | Den har ingen T-bane || <Se hunde.>
 N Hvor bygde aztekerne byen sin? | På ei øy i en innsjø | På toppen av en vulkan | Ved havet | I ørkenen || <En una isla en medio de un lago.>
 +Hvilket år tok spanjolene byen? | 1521 || <En 1521 los españoles la conquistan.> Teksten forteller om fortida i nåtid. Det kalles historisk presens.
-N Hvorfor synker byen? | Den står på leire der det var en innsjø | Den er bygd av salt | Det er for mange turister | Vulkanen dytter den ned || <Hoy la ciudad está sobre barro.>
+N Hvorfor synker byen? | Den står på leire der det var en innsjø | Den er bygd av salt | Det er for mange turister | Vulkanen i nærheten dytter den nedover || <Hoy la ciudad está sobre barro.>
 N Hva finner de når de graver T-bane? | Templer | Gull og sølv | Dinosaurer | Vannrør || <Encuentran templos.>
 S Tenochtitlan es una ciudad pequeña. | Galt || Den var større enn nesten alle byene i Europa.
 # Las mariposas que vuelven
@@ -477,11 +476,11 @@ N Hvilket land kommer son fra? | Cuba | Peru | Spania | Uruguay || <El son cuban
 F Hvilke tre deler er flamenco satt sammen av? | sang ; dans ; gitar | trompet ; fløyte || <Cante, baile y toque.> <El toque> er gitarspillet.
 N I hvilken by ble musikken vi kaller salsa, for alvor til? | New York | Havanna | Sevilla | Mexico by || Det skjedde på 1960- og 70-tallet, blant musikere med bakgrunn fra særlig Cuba og Puerto Rico.
 B Hvilket instrument er typisk for tango? | el bandoneón | la trompeta | las maracas | la flauta || <El bandoneón> likner et trekkspill. Det ble laget i Tyskland og kom med innvandrere til Buenos Aires.
-N Hvem spiller <un mariachi>? | Et mexicansk band med trompeter, fioliner og gitarer | En spansk gitarist | Et kor fra Peru | En cubansk trommeslager || Musikerne har på seg drakter som kommer fra hesteryttere (<charros>).
+N Hvem spiller <un mariachi>? | Et mexicansk band med trompeter, fioliner og gitarer | En spansk gitarist | Et kor fra Peru | En cubansk trommeslager som går fra bord til bord || Musikerne har på seg drakter som kommer fra hesteryttere (<charros>).
 N Hvilke tre røtter har cumbiaen? | Urfolk, afrikanere og spanjoler | Tyskere, italienere og franskmenn | Inkaer, mayaer og aztekere | Englendere, arabere og spanjoler || Fløyter fra urfolk, trommer fra afrikanere og språk og klær fra Spania.
 N Hva betyr <salsa> ellers? | Saus | Salt | Skjorte | Sol || Musikken fikk navn etter sausen. Den er en blanding, og den skal ha litt futt.
-N Hva er <un cajón>? | En kasse man sitter på og slår på | En stor gitar | En dansesko | En lys trommestikke || <El cajón> kommer fra afroperuansk musikk, og ble tatt i bruk i flamenco på 1970-tallet.
-N Hvilken folkegruppe har hatt mye å si for flamencoen? | Romfolket i Andalucía (<los gitanos>) | Inkaene | Vikingene | Mayaene || Flamencoen bygger på flere kulturer i Andalucía, og <los gitanos> har vært helt sentrale.
+N Hva er <un cajón>? | En kasse man sitter på og slår på | En stor gitar med bare fire strenger | En dansesko | En lys trommestikke || <El cajón> kommer fra afroperuansk musikk, og ble tatt i bruk i flamenco på 1970-tallet.
+N Hvilken folkegruppe har hatt mye å si for flamencoen? | Romfolket i Andalucía (<los gitanos>) | Inkaene | Vikinger som slo seg ned i sør | Mayaene || Flamencoen bygger på flere kulturer i Andalucía, og <los gitanos> har vært helt sentrale.
 F Hvilke av disse står på Unescos liste over immateriell kulturarv? | flamenco ; tango ; son cubano | reguetón ; rock || Tango kom på lista i 2009, flamenco i 2010 og son i 2025.
 N Hvor kommer bachata og merengue fra? | Den dominikanske republikk | Bolivia | Spania | Uruguay || Begge er danser og musikkformer fra <la República Dominicana>.
 N Hva heter det lille strengeinstrumentet fra Andes? | charango | bandoneón | cajón | maraca || <El charango> har ti strenger. Før lagde man det ofte av skallet til et beltedyr.
@@ -516,7 +515,7 @@ La letra es el dinero del concierto. | Galt || <La letra> er teksten til en sang
 Las castañuelas se tocan con los pies. | Galt || Kastanjetter spilles med hendene. Med føttene er det skoene som lager lyd.
 En la cumbia hay tambores. | Sant || Trommene kommer fra afrikanske tradisjoner.
 Todos los españoles bailan flamenco. | Galt || Flamenco er sterkest i Andalucía. Andre deler av Spania har andre danser, for eksempel <la sardana> i Katalonia og <la jota> i Aragón.
-En el tango solo se baila con música alegre. | Galt || Mange tangoer er triste og handler om kjærlighet, savn og byen.`);
+El tango siempre es alegre. | Galt || Mange tangoer er triste og handler om kjærlighet, savn og byen.`);
 const MUB = bank(`Lucía [toca|juega|toque]@tocar la guitarra. | Lucía spiller gitar. | Instrumenter spilles med <tocar>. <Jugar a> er for sport og spill.
 A Camila le [encanta|encantan|encanto]@encantar la música. | Camila elsker musikk. | <La música> er entall: <le encanta>.
 Me [gustan|gusta|gusto]@gustar las canciones tristes. | Jeg liker triste sanger. | <Las canciones> er flertall: <gustan>.
@@ -554,12 +553,12 @@ El bandoneón no es de Argentina. Es de Alemania. En el siglo XIX, muchos emigra
 % una caja = en kasse, los botones = knappene, un pulmón = en lunge, el siglo XIX = 1800-tallet, echar de menos = savne, la mezcla = blandingen
 N Hva sammenliknes bandoneonet med? | En lunge | En båt | En gitar | Et hus || <Se abre y se cierra, como un pulmón.>
 N Hvor kommer bandoneonet fra? | Tyskland | Argentina | Italia | Uruguay || <El bandoneón no es de Argentina. Es de Alemania.>
-N Hvorfor er det vanskelig å spille? | Mange knapper bytter tone når man åpner og lukker | Det har ingen knapper | Det må være helt stille rundt | Det krever to personer || <Muchos cambian de nota cuando abres o cierras.>
+N Hvorfor er det vanskelig å spille? | Mange knapper bytter tone når man åpner og lukker | Det har ingen knapper | Strengene ryker hvis man ikke er svært forsiktig | Det krever to personer || <Muchos cambian de nota cuando abres o cierras.>
 N Hva savnet innvandrerne? | Landet sitt | Båten | Maten på skipet | Gitaren || <Echan de menos su país.>
 S El tango nace entre gente de muchos países. | Sant || <De esa mezcla sale el tango.>
-N Hva er morsomt på slutten? | Bestefaren blir glad av å spille trist musikk | Han spiller feil | Gitaren er sint | Thiago sovner || <Toca otra canción triste, muy contento.>
+N Hva er morsomt på slutten? | Bestefaren blir glad av å spille trist musikk | Han spiller feil | Bestefaren har glemt hvordan man spiller | Thiago sovner || <Toca otra canción triste, muy contento.>
 # Cumbia para todos
-Camila y Andrés tienen un problema con la fiesta de su abuela. Andrés quiere rock. Camila quiere poner su propia guitarra. La abuela quiere cumbia, y es la fiesta de la abuela.
+Camila y Andrés tienen un problema con la fiesta de su abuela. Andrés quiere rock. Camila quiere tocar su propia música. La abuela quiere cumbia, y es la fiesta de la abuela.
 
 La cumbia es de la costa de Colombia, donde se encuentran tres mundos: las flautas de los indígenas, los tambores de los africanos y la lengua de los españoles. En los bailes tradicionales, las mujeres llevan faldas largas y a veces velas en la mano. Hoy hay cumbia en México, en Perú y en Argentina, y cada país dice que la suya es la mejor.
 
@@ -577,7 +576,8 @@ glosetema({ id: "es9-musikk", kap: "Der de snakker spansk", navn: "Musikk og dan
   forklar: () => [
     { t: "**Flamenco** kommer fra Andalucía i Spania og består av sang (<el cante>), dans (<el baile>) og gitar (<el toque>). Folk klapper rytmen med <las palmas>. <Los gitanos>, romfolket i Andalucía, har vært helt sentrale i historien.", f: F.bilde("es-flamenco") },
     { t: "**Tango** vokste fram i Buenos Aires og Montevideo sent på 1800-tallet, blant innvandrere fra mange land. Den spilles på <el bandoneón> og danses tett, to og to.", f: F.bilde("es-tango") },
-    { t: "**Cumbia** er fra kysten i Colombia. Fløytene kommer fra urfolk, trommene fra afrikanere som ble ført dit som slaver, og språket fra Spania. **Mariachi** er fra Mexico.", f: F.bilde("verden_mexico") },
+    { t: "**Mariachi** er fra Mexico: trompeter, fioliner, en liten gitar (<la vihuela>) og en stor (<el guitarrón>). De spiller i bryllup, bursdager og under vinduer.", f: F.bilde("verden_mexico") },
+    { t: "**Cumbia** er fra kysten i Colombia. Fløytene kommer fra urfolk, trommene fra afrikanere som ble ført dit som slaver, og språket fra Spania.", f: F.kart("soramerika", { farg: { CO: "gronn" }, navn: ["CO"], utsnitt: [-6, -84, 14, -60] }) },
     { t: "**Son** er fra Cuba, der spansk gitar møtte afrikanske rytmer. Musikere fra blant annet Cuba og Puerto Rico tok den med til New York, og på 1960- og 70-tallet ble det **salsa** av den.", f: tab([["Musikk", "Kommer fra"], ["<el flamenco>", "<España>"], ["<el tango>", "<Argentina y Uruguay>"], ["<la cumbia>", "<Colombia>"], ["<el son>", "<Cuba>"], ["<la salsa>", "<Nueva York>, med røtter i Karibia"]]) },
     { t: "Å **spille et instrument** er <tocar>. Å spille fotball eller et spill er <jugar>. Blander du dem, forteller du folk at du leker med gitaren.", f: tab([["Spansk", "Norsk"], ["<Toco la guitarra.>", "Jeg spiller gitar."], ["<Juego al baloncesto.>", "Jeg spiller basket."], ["<Escucho música.>", "Jeg hører på musikk."]]) }
   ] }, MU_G, [
@@ -615,7 +615,7 @@ la uva | drue | Comemos doce [uvas] en Nochevieja. | Vi spiser tolv druer på ny
 la harina | mel | Los churros son de [harina], agua y sal. | Churros er av mel, vann og salt.`);
 const MKQ = quiz(`N Hva er hovedingrediensen i paella? | Ris | Pasta | Potet | Brød || <El arroz.> Paella kommer fra området rundt Valencia i Spania.
 N Hva er <tapas>? | Små retter man deler | En slags kake | En sterk saus | Frokostblanding || <Las tapas> serveres ofte til noe å drikke, og alle spiser fra de samme fatene.
-N Hva er en spansk <tortilla>? | En omelett med egg og poteter | Et flatbrød av mais | En suppe | En dessert || I Mexico er en <tortilla> derimot et flatbrød. Bestiller du «tortilla» i Madrid og venter på taco, blir du overrasket.
+N Hva er en spansk <tortilla>? | En omelett med egg og poteter | Et tynt flatbrød av mais til taco | En suppe | En dessert || I Mexico er en <tortilla> derimot et flatbrød. Bestiller du «tortilla» i Madrid og venter på taco, blir du overrasket.
 N Når spiser mange i Spania lunsj? | Klokka to–tre | Klokka elleve | Klokka fem | Klokka tolv || <La comida> er dagens største måltid, og middagen (<la cena>) kommer rundt klokka ni.
 N Hva er guacamole laget av? | Avokado | Erter | Agurk | Brokkoli || <El aguacate> = avokado. Ordet guacamole kommer fra náhuatl.
 N Hvor kommer poteten opprinnelig fra? | Andes | Irland | Spania | Norge || Folk i Andes har dyrket poteter i flere tusen år. Den kom til Europa på 1500-tallet.
@@ -623,13 +623,13 @@ F Hvilke av disse kommer opprinnelig fra Amerika? | tomat ; mais ; kakao | ris ;
 N Hvilket land er ceviche mest kjent fra? | Peru | Spania | Cuba | Paraguay || <El ceviche> er rå fisk i sitronsaft eller limesaft med løk og chili. Tradisjonen i Peru kom på Unescos liste i 2023.
 N Hva er gazpacho? | En kald suppe av tomat | En varm fiskesuppe | En kake med sjokolade | En pølse || Den kommer fra Andalucía, der det er varmt nok til at man vil ha kald suppe.
 N Hva spiser mange i Spania ved midnatt på nyttårsaften? | Tolv druer | Tolv oliven | En hel kylling | Risengrynsgrøt || Én drue for hvert klokkeslag. Det går fortere enn man tror.
-N Hva er en <arepa>? | Et rundt maisbrød fra Colombia og Venezuela | En spansk ost | En fisk fra Chile | En saus fra Mexico || De to landene er uenige om hvor den kommer fra.
-N Hva er <un asado> i Argentina? | Grillet kjøtt og en sosial begivenhet | En isdessert | En salat | En kald suppe || Et <asado> tar flere timer, og det er en del av poenget.
+N Hva er en <arepa>? | Et rundt maisbrød fra Colombia og Venezuela | En spansk ost | En fisk som fanges langs kysten av Chile | En saus fra Mexico || De to landene er uenige om hvor den kommer fra.
+N Hva er <un asado> i Argentina? | Grillet kjøtt og en sosial begivenhet | En isdessert | En salat | En kald suppe som spises om sommeren || Et <asado> tar flere timer, og det er en del av poenget.
 B Hva heter potet i Latin-Amerika? | la papa | la patata | el batido | la pata || I Spania (unntatt Kanariøyene) sier man <la patata>. <El papa> med <el> er paven.
-N Hva er i den opprinnelige paellaen fra Valencia? | Kylling, kanin og bønner | Reker og blåskjell | Pølse og ost | Tunfisk og mais || Den ble til på landet, blant bønder. Paella med sjømat kom senere.
-N Hva er <dulce de leche>? | Karamellkrem av melk og sukker | Sur melk | En ostekake | Varm sjokolade || Den er populær i blant annet Argentina og Uruguay, på brød, i kaker eller rett fra skjeen.
-N Hva er <mole>? | En tykk saus fra Mexico, ofte med chili og kakao | En dessert fra Peru | En fisk | En spansk ost || Noen moler har over tjue ingredienser.
-N Hva er <la sobremesa>? | Tida man blir sittende og snakke etter maten | Duken på bordet | Desserten | Regningen || Ordet betyr omtrent «over bordet». Det er ikke uhøflig å bli sittende. Det er meningen.
+N Hva er i den opprinnelige paellaen fra Valencia? | Kylling, kanin og bønner | Reker, blåskjell og blekksprut | Pølse og ost | Tunfisk og mais || Den ble til på landet, blant bønder. Paella med sjømat kom senere.
+N Hva er <dulce de leche>? | Karamellkrem av melk og sukker | Sur melk | En slags ostekake med bær | Varm sjokolade || Den er populær i blant annet Argentina og Uruguay, på brød, i kaker eller rett fra skjeen.
+N Hva er <mole>? | En tykk saus fra Mexico, ofte med chili og kakao | En kald dessert fra Peru, med frukt og mye is | En fisk | En spansk ost || Noen moler har over tjue ingredienser.
+N Hva er <la sobremesa>? | Tida man blir sittende og snakke etter maten | Duken på bordet | Desserten man får med seg hjem | Regningen || Ordet betyr omtrent «over bordet». Det er ikke uhøflig å bli sittende. Det er meningen.
 N Hvilket språk kommer ordene <aceite, arroz> og <azúcar> fra? | Arabisk | Náhuatl | Engelsk | Baskisk || Muslimer styrte deler av Spania i nesten 800 år. Mange ord som begynner på <a->, kommer fra arabisk.`);
 const MKPAR = parbank(`la paella = España
 el ceviche = Perú
@@ -700,7 +700,7 @@ Jonas prueba un trozo. Después prueba otro. Después pide otra tortilla.
 % la carta = menyen, pone = står det, redondo = rund, el techo = taket, plano = flat, un trozo = en bit
 N Hva ventet Jonas seg? | Noe som i taco | En suppe | En omelett | En dessert || Hjemme spiser han taco hver fredag, og der er tortillaen et flatbrød.
 N Hva er en spansk tortilla laget av? | Egg og poteter | Mais og vann | Kjøtt og ost | Mel og sukker || <La tortilla es de huevos y patatas.>
-N Hvorfor ser Lucía i taket? | Hun synes det er litt flaut og morsomt | Det drypper vann | Hun leter etter lampa | Hun er sint på kelneren || Hun skjønner misforståelsen før de andre.
+N Hvorfor ser Lucía i taket? | Hun synes det er litt flaut og morsomt | Det drypper vann | Hun leter etter lampa over bordet | Hun er sint på kelneren || Hun skjønner misforståelsen før de andre.
 N Hva synes Jonas om maten til slutt? | Han liker den | Han hater den | Den er for sterk | Han vil ha kjøtt i stedet || <Después pide otra tortilla.>
 S En México la tortilla lleva patatas. | Galt || Der er den et flatbrød av mais.
 # La guerra de la paella
@@ -710,10 +710,10 @@ La paella es de los alrededores de Valencia, donde hay muchos campos de arroz. E
 
 En la costa también se come arroz con marisco, y a los turistas les encanta. Los valencianos aceptan esa paella. Las otras no tienen nombre de plato. Se llaman, con mucho desprecio, «arroz con cosas».
 % enfadar = gjøre sint, los alrededores = området rundt, el conejo = kaninen, la leña = veden, desde luego = selvsagt, el desprecio = forakt
-N Hva gjør folk fra Valencia sinte? | Chorizo i paellaen | Kanin i paellaen | Kald paella | For mye ris || <Pon chorizo en la paella.>
+N Hva gjør folk fra Valencia sinte? | Chorizo i paellaen | Kylling og kanin i paellaen | Kald paella | For mye ris || <Pon chorizo en la paella.>
 F Hva er i den tradisjonelle paellaen? | ris ; kylling ; bønner | fisk ; løk || <Arroz, pollo, conejo y dos tipos de judías.>
 N Hvorfor kommer retten akkurat fra dette området? | Det dyrkes mye ris der | Det bor mange turister der | Det er kaldt der | Det er ingen kyst der || <Donde hay muchos campos de arroz.>
-N Hva betyr det når noen kaller retten <arroz con cosas>? | At det ikke er ekte paella | At den er ekstra god | At den er til barn | At det er dessert || «Ris med ting» er en fornærmelse.
+N Hva betyr det når noen kaller retten <arroz con cosas>? | At det ikke er ekte paella | At den er ekstra god og litt dyrere | At den er til barn | At det er dessert || «Ris med ting» er en fornærmelse.
 S A los turistas les gusta la paella con marisco. | Sant || <A los turistas les encanta.>
 # El viaje del tomate
 Imagina Italia sin tomate, Irlanda sin patatas y Suiza sin chocolate. Así es Europa antes de 1492.
@@ -725,11 +725,11 @@ Los barcos van también en la otra dirección, con trigo, arroz, vacas, cerdos y
 F Hvilke planter kom fra Amerika? | tomat ; potet ; vanilje | hvete ; ris || <El maíz, la patata, el tomate, el cacao, la vainilla.>
 N Hva trodde mange europeere om tomaten? | At den var giftig | At den var en frukt fra Asia | At den ga styrke | At den var en slags potet || <Muchos europeos creen que el tomate es venenoso.>
 N Hva brukte de den til først? | Pynt i hagen | Suppe | Medisin | Fôr til kyr || <Lo tienen en el jardín, como una flor.>
-N Hva annet tok skipene med til Amerika, ifølge slutten av teksten? | Sykdommer som drepte millioner | Tomater | Gull til urfolket | Sjokolade || <Enfermedades que matan a millones de indígenas.>
+N Hva annet tok skipene med til Amerika, ifølge slutten av teksten? | Sykdommer som drepte millioner | Tomater | Gull som de ga til urfolket | Sjokolade || <Enfermedades que matan a millones de indígenas.>
 S Las naranjas vienen de América. | Galt || Appelsintrærne ble fraktet **til** Amerika.
-N Hva mener forfatteren med siste setning? | Mathistorien har også mørke sider | Maten smakte vondt før | Historie er kjedelig | Europeisk mat er best || Handelen ga ny mat, men møtet kostet svært mange mennesker livet.`);
+N Hva mener forfatteren med siste setning? | Mathistorien har også mørke sider | Maten i Europa smakte vondt før | Historie er kjedelig | Europeisk mat er best || Handelen ga ny mat, men møtet kostet svært mange mennesker livet.`);
 const mkBilde = (r, n) => { const f = r.av([["es-paella", "la paella", "Paella: ris i ei stor, flat panne."], ["es-tacos", "los tacos", "Taco: små tortillaer med fyll."], ["es-tapas", "las tapas", "Tapas: mange små retter på bordet."]]); return V("<¿Qué comida es?>", f[1], andre(r, ["la paella", "los tacos", "las tapas", "el gazpacho", "los churros"], f[1]), f[2], { ...ES, fig: F.bilde(f[0], { anim: false }), hint: "Se på hva maten ligger i, og hva den er laget av." }); };
-glosetema({ id: "es9-mat", kap: "Der de snakker spansk", navn: "Matkultur", ikon: "🌮", om: "Hva folk spiser, når de spiser, og hvor maten kommer fra.",
+glosetema({ id: "es9-matkultur", kap: "Der de snakker spansk", navn: "Matkultur", ikon: "🌮", om: "Hva folk spiser, når de spiser, og hvor maten kommer fra.",
   forklar: () => [
     { t: "**Tapas** er små retter som deles. Man bestiller litt om gangen, og alle spiser fra de samme fatene.", f: F.bilde("es-tapas") },
     { t: "**Paella** kommer fra området rundt Valencia, der det dyrkes ris. Den tradisjonelle har kylling, kanin og bønner. Utgaven med skalldyr er også vanlig.", f: F.bilde("es-paella") },
